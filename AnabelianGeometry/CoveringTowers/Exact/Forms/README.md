@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Forms/Statement](Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `isAsymmetric_limit_iff`
 
-~~~lean
-def FormTower.IsAsymmetric {K : Type} [Field K] [NumberField K] {p g : ℕ} [Fact p.Prime]
-~~~
+In this directory, [Forms.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L17) at line 17
+- $( h : \Phi . \mathsf{IsLimit} \thinspace T )$
 
-~~~lean
-theorem exactCurveTheorem : ExactCurveTheorem :=
-~~~
+The conclusion is
+
+$$
+\Phi . \mathsf{IsAsymmetric} \thinspace \rho \leftrightarrow T . \mathsf{IsAsymmetric}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAsymmetric_limit_iff
+    (h : Φ.IsLimit T) :
+    Φ.IsAsymmetric ρ ↔ T.IsAsymmetric
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["Weights"]
+    m3["Asymmetric"]
+    m4["Conclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Forms.Statement](Statement.lean) · [Forms.Main](Main.lean) · [Forms.Weights](Weights.lean) · [Twist.Asymmetric](../Twist/Asymmetric.lean) · [Forms.Conclusion](Conclusion.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 2 | [Forms/Conclusion](Conclusion.lean) → [Eigenforms/AsymmetricTowersAreCurves](../../../ProPReciprocityLaw/Eigenforms/AsymmetricTowersAreCurves.lean) |
 | Results | 2 | [Forms/Conclusion](Conclusion.lean) → [Results/Main](../../../../Results/Main.lean) |
 | AsymmetricCurves | 1 | [Forms/Statement](Statement.lean) → [AsymmetricCurves/Statement](../AsymmetricCurves/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

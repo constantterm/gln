@@ -16,17 +16,44 @@ One exit from this directory is [CompleteCurves/LocalTheoremFromWeights](Complet
 
 [CompleteCurves/LocalTheoremFromWeights](CompleteCurves/LocalTheoremFromWeights.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompleteCurves/LocalTheoremFromWeights.lean](CompleteCurves/LocalTheoremFromWeights.lean#L16) at line 16
+## Statement of `levelSubgroup_add_le₃_atEveryPrime`
 
-~~~lean
-theorem wf_In_atEveryPrime : InAtEveryPrime p :=
-~~~
+In this subtree, [ChainStabilisers.CongruentImages](ChainStabilisers/CongruentImages.lean#L614) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompleteCurves/Main.lean](CompleteCurves/Main.lean#L38) at line 38
+The conclusion is
 
-~~~lean
-theorem closedSurfaceTowers_End_atEveryPrime : CurveOfOpenAndPointsAtEveryPrime p := CompleteCurveConclusion.as_end_atEveryPrime (closedSurfaceTowers_Same_atEveryPrime p) (closedSurfaceTowers_Fix_atEver…
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₃_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m2["ClosedGroupPair"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.ChainStabilisers.CongruentImages"]
+    m4["FreeChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelTower.Statement](LevelTower/Statement.lean) · [ChainStabilisers.CongruentImages](ChainStabilisers/CongruentImages.lean) · [ClosedSurfaceGroups.ClosedGroupPair](../../ClosedSurfaceGroups/ClosedGroupPair.lean) · [ChainStabilisers.CongruentImages](../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/ChainStabilisers/CongruentImages.lean) · [ChainStabilisers.FreeChains](ChainStabilisers/FreeChains.lean)
 
 ## Subdirectories
 
@@ -66,5 +93,3 @@ theorem closedSurfaceTowers_End_atEveryPrime : CurveOfOpenAndPointsAtEveryPrime 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InertiaLocalTheorem | 4 | [CompleteCurves/LocalTheoremFromWeights](CompleteCurves/LocalTheoremFromWeights.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

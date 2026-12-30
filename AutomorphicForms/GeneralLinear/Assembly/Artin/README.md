@@ -16,17 +16,53 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ClassFieldTh
 
 [Artin/Lemmas](Lemmas.lean) → [WeilForms/CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L99) at line 99
+## Statement of `Match.half`
 
-~~~lean
-theorem eq_zero_of_sq {l : Multiset ℂ} (h : ∀ z ∈ l, z.re = 0) (s : (l.map (· ^ 2)).sum = 0) : ∀ z ∈ l, z = 0 := fun z hz => by
-~~~
+In this directory, [Artin.Lemmas](Lemmas.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius.lean](Frobenius.lean#L13) at line 13
+- $\lbrace l \thinspace \mu \rbrace$
 
-~~~lean
-theorem s_fr : St_fr := by
-~~~
+- $( \mathsf{key} : \mathsf{Match} \thinspace l \thinspace \mu )$
+
+- $( h \mu : \mathsf{Half} \thinspace \mu )$
+
+The conclusion is
+
+$$
+\forall z \in l , \exists j : \mathbb{Z} , 2 \cdot z . \mathsf{re} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Match.half
+    {l μ}
+    (key : Match l μ)
+    (hμ : Half μ) :
+    ∀ z ∈ l, ∃ j : ℤ, 2 * z.re = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["Lemmas"]
+    m2["GammaShifts"]
+    m3["CompactModuloCentre"]
+    m4["InfinitePlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.RationalField](../Statements/RationalField.lean) · [Artin.Lemmas](Lemmas.lean) · [Artin.GammaShifts](GammaShifts.lean) · [WeilForms.CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) · [Statements.InfinitePlaces](../Statements/InfinitePlaces.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 31 | [Artin/Lemmas](Lemmas.lean) → [WeilForms/CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) |
 | Theorems | 18 | [Artin/AllFields](AllFields.lean) → [Theorems/InfinitePlacesArtin](../Theorems/InfinitePlacesArtin.lean) |
 | Statements | 1 | [Artin/Lemmas](Lemmas.lean) → [Statements/InfinitePlaces](../Statements/InfinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

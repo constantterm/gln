@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [GroupT
 
 [InverseLimit/Statement](Statement.lean) → [LowerCentralSeries/LevelRelations](../../GroupTheory/LowerCentralSeries/LevelRelations.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `continuous_limit_projection`
 
-~~~lean
-def FiniteModuleLimit.Good {D : Type} [Group D] [TopologicalSpace D] {A : Type} [AddCommGroup A]
-~~~
+In this directory, [InverseLimit.Primitives](Primitives.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( L : \mathbf{N1} \thinspace D \thinspace A )$
 
-~~~lean
-structure FiniteModuleLimit (D : Type) [Group D] [TopologicalSpace D] (A : Type) [AddCommGroup A]
-~~~
+- $( a : L . I )$
+
+Here $\mathbf{N1}$ denotes `FiniteModuleLimit`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( L . p \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_limit_projection
+    (L : FiniteModuleLimit D A)
+    (a : L.I) :
+    Continuous (L.p a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Primitives"]
+    m2["DatumReduction"]
+    m3["GradedReduction"]
+    m4["LevelRelations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InverseLimit.Statement](Statement.lean) · [InverseLimit.Primitives](Primitives.lean) · [CrossedHomomorphisms.DatumReduction](../CrossedHomomorphisms/DatumReduction.lean) · [CrossedHomomorphisms.GradedReduction](../CrossedHomomorphisms/GradedReduction.lean) · [LowerCentralSeries.LevelRelations](../../GroupTheory/LowerCentralSeries/LevelRelations.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedHomomorphisms | 6 | [InverseLimit/Part01](Part01.lean) → [CrossedHomomorphisms/DatumReduction](../CrossedHomomorphisms/DatumReduction.lean) |
 | GradedLimit | 1 | [InverseLimit/Defs](Defs.lean) → [GradedLimit/DeltaFunction](../GradedLimit/DeltaFunction.lean) |
 | GroupTheory | 1 | [InverseLimit/Statement](Statement.lean) → [LowerCentralSeries/LevelRelations](../../GroupTheory/LowerCentralSeries/LevelRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

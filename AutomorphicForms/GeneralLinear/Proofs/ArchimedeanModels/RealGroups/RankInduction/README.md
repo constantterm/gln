@@ -16,17 +16,57 @@ One exit from this directory is [FunctionalEquationStep](FunctionalEquationStep.
 
 [RankInduction/FunctionalEquationStep](FunctionalEquationStep.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FunctionalEquationStep.lean](FunctionalEquationStep.lean#L8) at line 8
+## Statement of `both`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → GeneralLinearForms.ArchimedeanRankinSelberg.St_dn → CoefficientsModerateGrowth → LowerBlockFunctionalEquatio…
-~~~
+In this directory, [RankInduction.KernelStep](KernelStep.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L6) at line 6
+- $\lbrace F \thinspace G : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : LowerBlockRestrictionSmooth → DominatedFunctionalCoefficients → St_low → ConvolvedKernelMellinTransforms → LowerBlockFunctionalEquation → St_next := by
-~~~
+- $( \mathsf{hF} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace F )$
+
+- $( \mathsf{hG} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace G )$
+
+- $( h : \exists s , F \thinspace s \ne 0 )$
+
+- $( h^{\prime} : \exists s , G \thinspace s \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , F \thinspace s \cdot G \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem both
+    {F G : ℂ → ℂ}
+    (hF : Differentiable ℂ F)
+    (hG : Differentiable ℂ G)
+    (h : ∃ s, F s ≠ 0)
+    (h' : ∃ s, G s ≠ 0) :
+    ∃ s, F s * G s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvolvedKernels"]
+    m1["KernelStep"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanModels.ConvolvedKernels](../../../../ArchimedeanModels/ConvolvedKernels.lean) · [RankInduction.KernelStep](KernelStep.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 8 | [RankInduction/FunctionalEquationStep](FunctionalEquationStep.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

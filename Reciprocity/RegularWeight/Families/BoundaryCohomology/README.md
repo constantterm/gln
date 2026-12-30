@@ -16,17 +16,49 @@ One exit from this directory is [ChebotarevPrime](ChebotarevPrime.lean), importe
 
 [BoundaryCohomology/ChebotarevPrime](ChebotarevPrime.lean) → [TorsionLimits/TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChebotarevPrime.lean](ChebotarevPrime.lean#L1336) at line 1336
+## Statement of `rightCosetClass_eq_iff`
 
-~~~lean
-theorem Classicality.auxiliary_primes_ell_exist : Classicality.T.EllEx :=
-~~~
+In this directory, [BoundaryCohomology.ChebotarevPrime](ChebotarevPrime.lean#L693) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralRounding.lean](IntegralRounding.lean#L335) at line 335
+- $\lbrace \sigma \thinspace \sigma^{\prime} : G \rbrace$
 
-~~~lean
-theorem Classicality.boundaryPoint_of_integral_of_valuesAtEll (hI : FramedDeformation.PointApproximationStatements.PtInt) (hV : FramedDeformation.ValuesAtEllStatements.ValEll) (hP : WeightedShifting.Sym…
-~~~
+The conclusion is
+
+$$
+\mathsf{kc} \thinspace H \thinspace \sigma = \mathsf{kc} \thinspace H \thinspace \sigma^{\prime} \leftrightarrow \sigma \cdot \sigma^{\prime -1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightCosetClass_eq_iff
+    {σ σ' : G} :
+    kc H σ = kc H σ' ↔ σ * σ'⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrime"]
+    m1["ChebotarevPrime"]
+    m2["CharacterDecomposition"]
+    m3["GrunwaldPrimeDegree"]
+    m4["TwistedDeterminant"]
+    m5["CentralOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundaryCohomology.SplitPrime](SplitPrime.lean) · [BoundaryCohomology.ChebotarevPrime](ChebotarevPrime.lean) · [WeilDeligne.CharacterDecomposition](../../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/CharacterDecomposition.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../../../Functoriality/SmallRank/ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [TorsionLimits.TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean) · [UnitaryCuspForms.CentralOperators](../../AutomorphicForms/UnitaryCuspForms/CentralOperators.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 4 | [BoundaryCohomology/CohomologyBounds](CohomologyBounds.lean) → [PatchedPoints/PointChoice](../../HeckeAlgebras/PatchedPoints/PointChoice.lean) |
 | ClassFieldTheory | 1 | [BoundaryCohomology/ChebotarevPrime](ChebotarevPrime.lean) → [RayClassCharacters/ScalarMatrices](../../ClassFieldTheory/RayClassCharacters/ScalarMatrices.lean) |
 | UnitTorsion | 1 | [BoundaryCohomology/ChebotarevPrime](ChebotarevPrime.lean) → [UnitTorsion/DiagonalTorusAction](../UnitTorsion/DiagonalTorusAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

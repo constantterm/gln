@@ -16,17 +16,49 @@ One exit from this directory is [IdeleClassCharacters](IdeleClassCharacters.lean
 
 [Frobenius/IdeleClassCharacters](IdeleClassCharacters.lean) → [DecompositionGroups/CharacterEulerFactors](../../../SteinbergRankThree/Shimura/DecompositionGroups/CharacterEulerFactors.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdeleClassCharacters.lean](IdeleClassCharacters.lean#L47) at line 47
+## Statement of `mem_units`
 
-~~~lean
-theorem exists_xi (χ : Cl F →ₜ* Circle) (h : ∀ τ : ℝ, (∀ c, χ c = normChar F τ c) → τ = 0) : ∃ (ψ : Hecke F) (m : ℕ) (Λ : ℂ → ℂ), ψ.IsXi m 0 Λ ∧
-~~~
+In this directory, [Frobenius.IdeleClassCharacters](IdeleClassCharacters.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L60) at line 60
+- $\lbrace c : \mathsf{Cl} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_setting : ∃ κ, Setting N κ := (exists_crossings N).imp fun _ h => h.1
-~~~
+The conclusion is
+
+$$
+c \in \mathsf{units} \thinspace F \thinspace p \leftrightarrow c \in \mathsf{unitsAt} \thinspace F \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_units
+    {c : Cl F} :
+    c ∈ units F p ↔ c ∈ unitsAt F p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["IdeleClassCharacters"]
+    m2["Defs"]
+    m3["CompactDual"]
+    m4["InducedRepresentation"]
+    m5["CharacterEulerFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ideles.Main](../../../Foundations/Ideles/Main.lean) · [Frobenius.IdeleClassCharacters](IdeleClassCharacters.lean) · [Covers.Defs](../Covers/Defs.lean) · [Hecke.CompactDual](../../../Foundations/Hecke/CompactDual.lean) · [Frobenius.InducedRepresentation](InducedRepresentation.lean) · [DecompositionGroups.CharacterEulerFactors](../../../SteinbergRankThree/Shimura/DecompositionGroups/CharacterEulerFactors.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 3 | [Frobenius/IdeleClassCharacters](IdeleClassCharacters.lean) → [DecompositionGroups/CharacterEulerFactors](../../../SteinbergRankThree/Shimura/DecompositionGroups/CharacterEulerFactors.lean) |
 | FixedLeg | 1 | [Frobenius/InducedRepresentation](InducedRepresentation.lean) → [FixedLeg/Main](../FixedLeg/Main.lean) |
 | FormsAsCovers | 1 | [Frobenius/Main](Main.lean) → [Hermite/HermiteTheorem](../../../FormsAsCovers/Correspondence/Hermite/HermiteTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

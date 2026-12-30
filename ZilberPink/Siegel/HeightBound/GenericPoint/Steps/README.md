@@ -16,17 +16,45 @@ One exit from this directory is [Part02](Part02.lean), imported by [HeightBound/
 
 [Steps/Part02](Part02.lean) → [GenericPoint/Geometry](../Geometry.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L22) at line 22
+## Statement of `eq1_mul`
 
-~~~lean
-theorem gp : GeneralPositionModPrimeOfParts := by
-~~~
+In this directory, [Steps.Part01](Part01.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L40) at line 40
+- $( \gamma \thinspace \delta : \mathsf{Sp} \thinspace g )$
 
-~~~lean
-theorem shortMonodromyOfParts_holds : ShortMonodromyOfParts := by
-~~~
+The conclusion is
+
+$$
+\mathsf{spR} \thinspace \mathbb{R} \thinspace ( \gamma \cdot \delta ) = \mathsf{spR} \thinspace \mathbb{R} \thinspace \gamma \cdot \mathsf{spR} \thinspace \mathbb{R} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq1_mul
+    (γ δ : Sp g) :
+    spR ℝ (γ * δ) = spR ℝ γ * spR ℝ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Steps.Part01"]
+    m2["EffectiveHeight<br/>Geometry.Part01"]
+    m3["Monodromy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Steps.Part04](Part04.lean) · [Steps.Part01](Part01.lean) · [EffectiveHeightGeometry.Part01](../../../../SiegelEffective/EffectiveHeightGeometry/Part01.lean) · [GenericPoint.Monodromy](../Monodromy.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Geometry.lean | 4 | [Steps/Part02](Part02.lean) → [GenericPoint/Geometry](../Geometry.lean) |
 | SiegelEffective | 3 | [Steps/Part01](Part01.lean) → [EffectiveHeightGeometry/Part01](../../../../SiegelEffective/EffectiveHeightGeometry/Part01.lean) |
 | Monodromy.lean | 1 | [Steps/Part01](Part01.lean) → [GenericPoint/Monodromy](../Monodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

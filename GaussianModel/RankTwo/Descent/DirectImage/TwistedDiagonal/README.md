@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/DirectIm
 
 [TwistedDiagonal/Main](Main.lean) → [DirectImage/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `turn_unit`
 
-~~~lean
-theorem hasFats (H : HasDiagonals S) : HasFats S := by
-~~~
+In this directory, [TwistedDiagonal.RelationPullback](RelationPullback.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleRelations.lean](ModuleRelations.lean#L21) at line 21
+- $( \Theta )$
 
-~~~lean
-theorem Data.relates [Complete k] (D : Data S T₀ 𝒜 t τ a' ε c θ γ) (sub : Y.sites ⊆ T₀) (h : HasRels f Y d β η (sys D.P D.A)) (γ0 : 0 ≤ γ) (lγ : γ ≤ β) (β1 : β ≤ 1) (d0 : 0 ≤ d)
-~~~
+- $( X : k . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{turn} \thinspace \Theta \thinspace X = \mathsf{relImage} \thinspace \Theta \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turn_unit
+    (Θ)
+    (X : k.Sub Unit) :
+    turn Θ X = relImage Θ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["RelationPullback"]
+    m2["Product"]
+    m3["Basic"]
+    m4["ModuleRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [TwistedDiagonal.RelationPullback](RelationPullback.lean) · [Hull.Product](../../../../MaassForms/Variety/Hull/Product.lean) · [Modules.Basic](../../Modules/Basic.lean) · [TwistedDiagonal.ModuleRelations](ModuleRelations.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TwistedDiagonal/Main](Main.lean) → [DirectImage/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

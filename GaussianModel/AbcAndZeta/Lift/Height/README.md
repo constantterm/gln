@@ -16,17 +16,51 @@ One exit from this directory is [Lipschitz](Lipschitz.lean), imported by [Fontai
 
 [Height/Lipschitz](Lipschitz.lean) → [Model/CentredPointBundle](../../../../Reciprocity/FontaineMazur/Model/CentredPointBundle.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lipschitz.lean](Lipschitz.lean#L296) at line 296
+## Statement of `exists_add_mul_dist_lt`
 
-~~~lean
-theorem lipschitzHeight_harderNarasimhanFibre_le {N : ℝ≥0} (one_le : 1 ≤ N)
-~~~
+In this directory, [Height.Lipschitz](Lipschitz.lean#L245) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L140) at line 140
+- $( \mathsf{lt} : H \thinspace x \lt c^{\prime} )$
 
-~~~lean
-theorem exists_height_inf_add_height_sup_eq (hξ : (ξ, c) ∈ limitHeightBounds A)
-~~~
+Here $\mathbf{N1}$ denotes `limitHeightBounds`.
+
+The conclusion is
+
+$$
+\exists \xi \thinspace c , ( \xi , c ) \in \mathbf{N1} \thinspace A \land c + \Lambda \cdot \mathsf{dist} \thinspace \xi \thinspace x \lt c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_mul_dist_lt
+    (lt : H x < c') :
+    ∃ ξ c, (ξ, c) ∈ limitHeightBounds A ∧ c + Λ * dist ξ x < c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Height.Limit"]
+    m1["Lipschitz"]
+    m2["LimitLattice"]
+    m3["FibreHeight.Limit"]
+    m4["CentredPointBundle"]
+    m5["ApproximateHeightBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Height.Limit](Limit.lean) · [Height.Lipschitz](Lipschitz.lean) · [RealFiltration.LimitLattice](../../../../ForMathlib/ValuedLattice/RealFiltration/LimitLattice.lean) · [FibreHeight.Limit](../FibreHeight/Limit.lean) · [Model.CentredPointBundle](../../../../Reciprocity/FontaineMazur/Model/CentredPointBundle.lean) · [Zeta.ApproximateHeightBound](../../Zeta/ApproximateHeightBound.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 1 | [Height/Lipschitz](Lipschitz.lean) → [Model/CentredPointBundle](../../../../Reciprocity/FontaineMazur/Model/CentredPointBundle.lean) |
 | WittVanishing | 1 | [Height/Lipschitz](Lipschitz.lean) → [DigitHeight/DivisorPairing](../../WittVanishing/DigitHeight/DivisorPairing.lean) |
 | Zeta | 1 | [Height/Lipschitz](Lipschitz.lean) → [Zeta/ApproximateHeightBound](../../Zeta/ApproximateHeightBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [TwistedConjugacyOrbits/Main](TwistedConjugacyOr
 
 [TwistedConjugacyOrbits/Main](TwistedConjugacyOrbits/Main.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TwistedConjugacyOrbits/Main.lean](TwistedConjugacyOrbits/Main.lean#L92) at line 92
+## Statement of `exists_moved`
 
-~~~lean
-theorem ArtinGalois.KA.relevantOrbitClassification_holds : ArtinGalois.KA.RelevantOrbitClassification := by
-~~~
+In this subtree, [TwistedConjugacyOrbits.MonomialAscents](TwistedConjugacyOrbits/MonomialAscents.lean#L28) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Minors/MatrixMultiplicationMap.lean](Minors/MatrixMultiplicationMap.lean#L111) at line 111
+- $( c : \mathsf{Conj} \thinspace F \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.linI_holds : ArtinGalois.GlobalWhittakerIntegral.AdelicIntegralLinearInvariance₂ := by
-~~~
+The conclusion is
+
+$$
+\exists \theta : k , c . \sigma \thinspace \theta \ne \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_moved
+    (c : Conj F k) :
+    ∃ θ : k, c.σ θ ≠ θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialReduction"]
+    m1["MonomialAscents"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TwistedConjugacyOrbits.MonomialReduction](TwistedConjugacyOrbits/MonomialReduction.lean) · [TwistedConjugacyOrbits.MonomialAscents](TwistedConjugacyOrbits/MonomialAscents.lean) · [TwistedConjugacyOrbits.Main](TwistedConjugacyOrbits/Main.lean) · [Assembly.Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Subdirectories
 
@@ -59,5 +87,3 @@ theorem ArtinGalois.GlobalWhittakerIntegral.linI_holds : ArtinGalois.GlobalWhitt
 | Analysis | 1 | [HermitianForms/DeterminantTrace](HermitianForms/DeterminantTrace.lean) → [RelativeWhitneyForms/PushedVertices](../Analysis/RelativeWhitneyForms/PushedVertices.lean) |
 | HeckeAlgebras | 1 | [Minors/MatrixMultiplicationMap](Minors/MatrixMultiplicationMap.lean) → [SelectedVectors/GenericComponents](../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
 | MeasureTheory | 1 | [Minors/MatrixMultiplicationMap](Minors/MatrixMultiplicationMap.lean) → [ProductMeasures/SumIndexEquivalence](../MeasureTheory/ProductMeasures/SumIndexEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

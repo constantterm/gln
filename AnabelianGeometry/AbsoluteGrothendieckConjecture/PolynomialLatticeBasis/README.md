@@ -16,17 +16,47 @@ One exit from this directory is [GaussNorm](GaussNorm.lean), imported by [PadicP
 
 [PolynomialLatticeBasis/GaussNorm](GaussNorm.lean) → [LatticeLemma/TatePolynomials](../PadicPeriodAnalysis/LatticeLemma/TatePolynomials.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaussNorm.lean](GaussNorm.lean#L237) at line 237
+## Statement of `gaussP_eq_zero_iff`
 
-~~~lean
-theorem divByMonic_le (f ρ : F[X]) (hρ : ρ.Monic) (h1 : abGaussP ρ ≤ 1) :
-~~~
+In this directory, [PolynomialLatticeBasis.GaussNorm](GaussNorm.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussNormRational.lean](GaussNormRational.lean#L115) at line 115
+- $( q : F [ X ] )$
 
-~~~lean
-theorem gaussR_matMul_le {m : ℕ} (A B : Matrix (Fin m) (Fin m) (RatFunc F))
-~~~
+The conclusion is
+
+$$
+\mathsf{abGaussP} \thinspace q = 0 \leftrightarrow q = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussP_eq_zero_iff
+    (q : F[X]) :
+    abGaussP q = 0 ↔ q = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraLatticeStatements"]
+    m1["GaussNorm"]
+    m2["GaussNormRational"]
+    m3["Main"]
+    m4["BasisDescent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGrothendieckConjecture.AlgebraLatticeStatements](../AlgebraLatticeStatements.lean) · [PolynomialLatticeBasis.GaussNorm](GaussNorm.lean) · [PolynomialLatticeBasis.GaussNormRational](GaussNormRational.lean) · [PolynomialLatticeBasis.Main](Main.lean) · [PolynomialLatticeBasis.BasisDescent](BasisDescent.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodAnalysis | 3 | [PolynomialLatticeBasis/GaussNorm](GaussNorm.lean) → [LatticeLemma/TatePolynomials](../PadicPeriodAnalysis/LatticeLemma/TatePolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

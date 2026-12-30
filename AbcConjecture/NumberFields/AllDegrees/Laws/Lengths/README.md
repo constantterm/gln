@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Laws/
 
 [Lengths/Main](Main.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `padicValInt_eq_natAbs`
 
-~~~lean
-theorem lengthIndex : LengthIndex :=
-~~~
+In this directory, [Lengths.LogNormSum](LogNormSum.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedIndexBound.lean](WeightedIndexBound.lean#L8) at line 8
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem supDefSumLe (h : SupDefSummable) : SupDefSumLe := by
-~~~
+- $( z : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{padicValInt} \thinspace p \thinspace z = \mathsf{padicValNat} \thinspace p \thinspace z . \mathsf{natAbs}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicValInt_eq_natAbs
+    (p : ℕ)
+    (z : ℤ) :
+    padicValInt p z = padicValNat p z.natAbs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LogNormSum"]
+    m2["Lengths.Main"]
+    m3["Laws.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Lengths.Statement](Statement.lean) · [Lengths.LogNormSum](LogNormSum.lean) · [Lengths.Main](Main.lean) · [Laws.Main](../Main.lean) · [Lengths.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Lengths/Main](Main.lean) → [Laws/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

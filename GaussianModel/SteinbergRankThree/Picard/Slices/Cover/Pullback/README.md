@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cover/Lan
 
 [Pullback/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `le_window`
 
-~~~lean
-theorem exists_pull : ∃ c c' : κ → ℕ, ∀ W, ∃ C > 0, ∀ η > 0, ∀ r, HasPair N.sec N.x N.ϖ (W + c') η r →
-~~~
+In this directory, [Pullback.GradedCoefficients](GradedCoefficients.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayRegularSequence.lean](RayRegularSequence.lean#L80) at line 80
+- $( e : a \thinspace \circ X . \pi + \mathsf{pencilDegree} \thinspace \mu = k )$
 
-~~~lean
-theorem exists_rank_ray (D) : ∃ u > 0, ∀ (E : Graded N.sec D) (m : κ → ℕ), X.ρ + m ∘ X.π ≤ D ∘ X.π →
-~~~
+- $( l : k \le D \thinspace \circ X . \pi )$
+
+The conclusion is
+
+$$
+a \le D \land \mathsf{pencilDegree} \thinspace \mu \le D \thinspace \circ X . \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_window
+    (e : a ∘ X.π + pencilDegree μ = k)
+    (l : k ≤ D ∘ X.π) :
+    a ≤ D ∧ pencilDegree μ ≤ D ∘ X.π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSums"]
+    m1["GradedCoefficients"]
+    m2["GradedPolynomialRing"]
+    m3["FreeModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Pullback.DirectSums](DirectSums.lean) · [Pullback.GradedCoefficients](GradedCoefficients.lean) · [Cover.GradedPolynomialRing](../GradedPolynomialRing.lean) · [Pullback.FreeModule](FreeModule.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LangtonFixedScale.lean | 1 | [Pullback/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

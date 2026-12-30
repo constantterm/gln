@@ -16,17 +16,50 @@ One exit from this directory is [GaussMap](GaussMap.lean), imported by [AbelianV
 
 [ProductFormula/GaussMap](GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussMap.lean](GaussMap.lean#L127) at line 127
+## Statement of `le_baseBound`
 
-~~~lean
-theorem gaussWithOf : GaussWithOf := by
-~~~
+In this directory, [ProductFormula.BaseBound](BaseBound.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisedBound.lean](NormalisedBound.lean#L36) at line 36
+- $( B : \mathbb{N} \to \mathbb{N} )$
 
-~~~lean
-theorem normalBoundWithOf : NormalBoundWithOf := by
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+B \thinspace k \le \mathsf{baseBound} \thinspace B \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_baseBound
+    (B : ℕ → ℕ)
+    (k : ℕ) :
+    B k ≤ baseBound B k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["BaseBound"]
+    m2["CalculusAtEmbedding"]
+    m3["GaussMap"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExplicitBounds.Descent](../../../AllDegrees/Vojta/ExplicitBounds/Descent.lean) · [ProductFormula.BaseBound](BaseBound.lean) · [RelativeDiscriminant.CalculusAtEmbedding](../../../RelativeDiscriminant/CalculusAtEmbedding.lean) · [ProductFormula.GaussMap](GaussMap.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeDiscriminant | 5 | [ProductFormula/BaseBound](BaseBound.lean) → [RelativeDiscriminant/CalculusAtEmbedding](../../../RelativeDiscriminant/CalculusAtEmbedding.lean) |
 | AbelianVarieties | 2 | [ProductFormula/GaussMap](GaussMap.lean) → [ThetaHeight/GaussMapHeight](../../../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
 | AlgebraicPoints | 1 | [ProductFormula/VojtaInequality](VojtaInequality.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

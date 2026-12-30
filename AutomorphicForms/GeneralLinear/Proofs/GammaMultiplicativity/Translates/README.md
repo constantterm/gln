@@ -16,17 +16,45 @@ One exit from this directory is [CongruenceConjugation](CongruenceConjugation.le
 
 [Translates/CongruenceConjugation](CongruenceConjugation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceConjugation.lean](CongruenceConjugation.lean#L115) at line 115
+## Statement of `act_one`
 
-~~~lean
-theorem main : SymmetricFunctions.St_cos → AdelicAnalysis.St_cmp → RecurrencesAndSeparation.CoefficientTranslationLinearity → AdelicAnalysis.St_bas → AdelicAnalysis.St_avg → ReductionTheory.St_mat → Mir…
-~~~
+In this directory, [Translates.Convolution](Convolution.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L159) at line 159
+- $( \Phi : H \to \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → ReductionTheory.St_mat → TranslatesPreserveLocalWhittaker := by
-~~~
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace 1 \thinspace 1 ) \thinspace \Phi = \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_one
+    (Φ : H → ℂ) :
+    act (Finsupp.single 1 1) Φ = Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaceLemmas"]
+    m1["Convolution"]
+    m2["WhittakerCutoff"]
+    m3["ColumnCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GammaMultiplicativity.FinitePlaceLemmas](../../../GammaMultiplicativity/FinitePlaceLemmas.lean) · [Translates.Convolution](Convolution.lean) · [RecurrencesAndSeparation.WhittakerCutoff](../../../RecurrencesAndSeparation/WhittakerCutoff.lean) · [TestMeasure.ColumnCoefficient](../../ArchimedeanConverse/TestMeasure/ColumnCoefficient.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [Translates/CongruenceConjugation](CongruenceConjugation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [Translates/Convolution](Convolution.lean) → [TestMeasure/ColumnCoefficient](../../ArchimedeanConverse/TestMeasure/ColumnCoefficient.lean) |
 | SphericalVectors | 1 | [Translates/UniformLevel](UniformLevel.lean) → [Unramified/Functional](../../SphericalVectors/Unramified/Functional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

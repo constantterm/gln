@@ -16,17 +16,50 @@ One exit from this directory is [Strata](Strata.lean), imported by [LinearMethod
 
 [BruhatDecomposition/Strata](Strata.lean) → [PerfectoidPolydiscs/BruhatDecomposition](../BruhatDecomposition.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Strata.lean](Strata.lean#L137) at line 137
+## Statement of `exists_bound`
 
-~~~lean
-theorem isStrat_X {V : Set (Pt p (Hol (LegDisc Λ (LegIndex F N))))} (hV : V ⊆ Apart Λ _) (hc : IsCompact V) :
-~~~
+In this directory, [BruhatDecomposition.Lemmas](Lemmas.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Annihilation.lean](Annihilation.lean#L208) at line 208
+- $( h : \mathsf{IsCompact} \thinspace V )$
 
-~~~lean
-theorem exists_kills (u : Fin N → Fin N → Kˣ) (n : ℕ) : ∃ L : List (Fin N × Fin N × ℤ), (∀ x ∈ L, x.1 ≠ x.2.1) ∧
-~~~
+- $( a : R )$
+
+The conclusion is
+
+$$
+\exists B \gt 0 , \forall x \in V , x \thinspace a \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (h : IsCompact V)
+    (a : R) :
+    ∃ B > 0, ∀ x ∈ V, x a ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lemmas"]
+    m2["BerkovichPoints"]
+    m3["Modulus"]
+    m4["Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BruhatDecomposition.Defs](Defs.lean) · [BruhatDecomposition.Lemmas](Lemmas.lean) · [PerfectoidPolydiscs.BerkovichPoints](../BerkovichPoints.lean) · [PrincipalSeries.Modulus](../../Multivectors/PrincipalSeries/Modulus.lean) · [BruhatDecomposition.Correspondence](Correspondence.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BruhatDecomposition.lean | 3 | [BruhatDecomposition/Annihilation](Annihilation.lean) → [PerfectoidPolydiscs/BruhatDecomposition](../BruhatDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

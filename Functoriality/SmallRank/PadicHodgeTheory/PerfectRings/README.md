@@ -16,17 +16,49 @@ One exit from this directory is [AdicCompletion](AdicCompletion.lean), imported 
 
 [PerfectRings/AdicCompletion](AdicCompletion.lean) → [PeriodSheaf/SiteCoefficients](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PeriodSheaf/SiteCoefficients.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdicCompletion.lean](AdicCompletion.lean#L1528) at line 1528
+## Statement of `J0_iff`
 
-~~~lean
-theorem max_facts : FunctorDescentStability.Max p :=
-~~~
+In this directory, [PerfectRings.AdicCompletion](AdicCompletion.lean#L253) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitCovers.lean](SplitCovers.lean#L466) at line 466
+- $( x : \mathsf{Ainf} \thinspace p )$
 
-~~~lean
-theorem IsBoundaryWedgeClass.isBoundaryWedgeClass_semilinearMap (a : IsBoundaryWedgeClass K w Y x) {G : C ⥤ ModuleCat.{0} S'} {q nat} {σ : S →+* S'}
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{J0} \thinspace p \leftrightarrow x . \mathsf{coeff} \thinspace 0 \in ( \mathsf{Pf} . O \thinspace p ) . \mathsf{tI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem J0_iff
+    (x : Ainf p) :
+    x ∈ J0 p ↔ x.coeff 0 ∈ (Pf.O p).tI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AdicCompletion"]
+    m2["SemisimplicialFunctors"]
+    m3["FreePerfectAlgebras"]
+    m4["WittQuotients"]
+    m5["SiteCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PerfectRings.Defs](Defs.lean) · [PerfectRings.AdicCompletion](AdicCompletion.lean) · [FunctorCohomology.SemisimplicialFunctors](../../HomologicalAlgebra/FunctorCohomology/SemisimplicialFunctors.lean) · [PerfectRings.FreePerfectAlgebras](FreePerfectAlgebras.lean) · [PerfectRings.WittQuotients](WittQuotients.lean) · [PeriodSheaf.SiteCoefficients](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PeriodSheaf/SiteCoefficients.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareLemma | 6 | [PerfectRings/AdicCompletion](AdicCompletion.lean) → [PoincareLemma/Main](../PoincareLemma/Main.lean) |
 | CrystallineComparison | 5 | [PerfectRings/AdicCompletion](AdicCompletion.lean) → [CrystallineComparison/Statement](../CrystallineComparison/Statement.lean) |
 | ToricTower | 5 | [PerfectRings/AdicCompletion](AdicCompletion.lean) → [ToricTower/FractionalPowers](../ToricTower/FractionalPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [NumberFieldStatements](NumberFieldStatements.le
 
 [KummerCharacters/NumberFieldStatements](NumberFieldStatements.lean) → [OrbifoldSurfaceGroups/StatementsCurveGroup](../OrbifoldSurfaceGroups/StatementsCurveGroup.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NumberFieldStatements.lean](NumberFieldStatements.lean#L22) at line 22
+## Statement of `mem_closedZpowers_self`
 
-~~~lean
-structure MovingCuspActionData (p : ℕ) [Fact p.Prime] (Ω P : Type) [Field Ω] [Algebra ℚ Ω] [Group P] [TopologicalSpace P] where
-~~~
+In this subtree, [RayCharacters.ClosedCyclicSubgroup](RayCharacters/ClosedCyclicSubgroup.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmMatrixZeroBlocks.lean](LogarithmMatrixZeroBlocks.lean#L7) at line 7
+- $( d : G )$
 
-~~~lean
-def LogarithmMatrixZeroBlockBound (p : ℕ) [Fact p.Prime] : Prop := ∀ (lg : ℂ_[p] → ℂ_[p]) (d l u w : ℕ) (A : Matrix (Fin d) (Fin l) ℂ_[p]), IsPadicLogOnNormOne lg →
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{closedZpowers} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closedZpowers_self
+    (d : G) :
+    d ∈ closedZpowers d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ClosedCyclicSubgroup"]
+    m2["Part03"]
+    m3["ZeroFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerCharacters.Statements](Statements.lean) · [RayCharacters.ClosedCyclicSubgroup](RayCharacters/ClosedCyclicSubgroup.lean) · [Places.Part03](../MeasureValuedCocycles/Places/Part03.lean) · [RayCharacters.ZeroFibre](RayCharacters/ZeroFibre.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 1 | [KummerCharacters/DecompositionGroupMovesRoot](DecompositionGroupMovesRoot.lean) → [KummerTheory/KummerCocycle](../Birational/KummerTheory/KummerCocycle.lean) |
 | InfiniteGeometricImage | 1 | [RayCharacters/Part15](RayCharacters/Part15.lean) → [GraphsOfSurfaceGroups/DecompositionGroupTheorem](../InfiniteGeometricImage/GraphsOfSurfaceGroups/DecompositionGroupTheorem.lean) |
 | IrreducibleLayers | 1 | [RayCharacters/ZeroFibre](RayCharacters/ZeroFibre.lean) → [Lemmas/Part01](../IrreducibleLayers/IrreducibleLayer/Lemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

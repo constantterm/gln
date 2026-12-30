@@ -18,17 +18,58 @@ One exit from this directory is [AllFields/EveryField/Main](AllFields/EveryField
 
 [EveryField/Main](AllFields/EveryField/Main.lean) → [Transfers/EveryPlace](../Reciprocity/AllWeights/AutomorphicForms/Transfers/EveryPlace.lean) → … 3 modules … → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [AllFields/EveryField/Main.lean](AllFields/EveryField/Main.lean#L19) at line 19
+### What changes with the field?
 
-~~~lean
-theorem heads : ArtinGalois.Head.Main ∧ EF.Head := main_theorems_of_automorphyLifting_input (input ordinary)
-~~~
+Fix the local correspondence data satisfying the premise of [Head](AllFields/EveryField/Statement.lean#L4). Write $S$ for the strong Artin clause, $I$ for induction and $B$ for base change with the automorphy predicate used there. The remaining quantifiers have the shape
 
-From [AllFields/EveryField/Statement.lean](AllFields/EveryField/Statement.lean#L4) at line 4
+$$
+\forall F,\quad S(F)\land
+\bigl(\forall K/F,\quad I(F,K)\land B(F,K)\bigr).
+$$
 
-~~~lean
-def Head : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → ∀ (F : Type) [Field F] [NumberField F],
-~~~
+Both fields are number fields. The correspondence is chosen before either field. Constructing a new correspondence for each extension would change this statement.
+
+## Statement of `mem_P`
+
+In this subtree, [AdicCompletion.LeftInverse](GaloisFields/Algebra/AdicCompletion/LeftInverse.lean#L102) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( q : Q \thinspace p )$
+
+The conclusion is
+
+$$
+q \in P \thinspace p \leftrightarrow \exists b , ( p : Q \thinspace p ) \cdot b = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_P
+    (q : Q p) :
+    q ∈ P p ↔ ∃ b, (p : Q p) * b = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientRing"]
+    m1["LeftInverse"]
+    m2["Cocycles"]
+    m3["SeriesOrders"]
+    m4["TensorTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicCompletion.CoefficientRing](GaloisFields/Algebra/AdicCompletion/CoefficientRing.lean) · [AdicCompletion.LeftInverse](GaloisFields/Algebra/AdicCompletion/LeftInverse.lean) · [FrobeniusAnnulus.Cocycles](GaloisFields/PadicHodgeTheory/FrobeniusAnnulus/Cocycles.lean) · [NeumannSeries.SeriesOrders](GaloisFields/PadicHodgeTheory/NeumannSeries/SeriesOrders.lean) · [AdicCompletion.TensorTorsionFree](GaloisFields/Algebra/AdicCompletion/TensorTorsionFree.lean)
 
 ## Subdirectories
 
@@ -59,5 +100,3 @@ def Head : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε r
 | Reciprocity | 6 | [EveryField/Main](AllFields/EveryField/Main.lean) → [Transfers/EveryPlace](../Reciprocity/AllWeights/AutomorphicForms/Transfers/EveryPlace.lean) |
 | Functoriality | 2 | [Layers/GaloisTheory](SolubleLayers/Main/Layers/GaloisTheory.lean) → [ClassesOfFields/Main](../Functoriality/ClassesOfFields/Main.lean) |
 | Motives | 1 | [Chow/Part04](SolubleLayers/ZetaCocycles/KroneckerCocycle/PolarisedTorus/Chow/Part04.lean) → [Algebraisation/Chow](../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

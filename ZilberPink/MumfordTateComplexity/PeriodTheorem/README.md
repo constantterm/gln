@@ -16,17 +16,47 @@ One exit from this directory is [LinearFormsAsTraces](LinearFormsAsTraces.lean),
 
 [PeriodTheorem/LinearFormsAsTraces](LinearFormsAsTraces.lean) → [MumfordTate/Algebra](../../../AbelianVarieties/UniformBounds/MumfordTate/Algebra.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LinearFormsAsTraces.lean](LinearFormsAsTraces.lean#L108) at line 108
+## Statement of `intVecCast_zero`
 
-~~~lean
-theorem k0 : K0 := by
-~~~
+In this directory, [PeriodTheorem.RationalSubspaceVanishing](RationalSubspaceVanishing.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L105) at line 105
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem period_theorem : MumfordTateComplexity.PeriodTheoremStatement := leaves.hThmP leaves.hA1 (leaves.hC2 leaves.hA1 (leaves.hA3 leaves.hA2)
-~~~
+The conclusion is
+
+$$
+\mathsf{zv} \thinspace ( 0 : \iota \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intVecCast_zero
+    {ι : Type} :
+    zv (0 : ι → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodStatements"]
+    m1["RationalSubspace<br/>Vanishing"]
+    m2["Assembly"]
+    m3["TwistedTranslations"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MumfordTateComplexity.PeriodStatements](../PeriodStatements.lean) · [PeriodTheorem.RationalSubspaceVanishing](RationalSubspaceVanishing.lean) · [PeriodTheorem.Assembly](Assembly.lean) · [PeriodTheorem.TwistedTranslations](TwistedTranslations.lean) · [PeriodTheorem.Main](../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean)
 
 ## Subdirectories
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [PeriodTheorem/Assembly](Assembly.lean) → [PeriodTheorem/Main](../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean) |
 | Siegel | 2 | [PeriodTheorem/Assembly](Assembly.lean) → [Assembly/Main](../../Siegel/Assembly/Main.lean) |
 | Shimura | 1 | [PeriodTheorem/Nondegeneracy](Nondegeneracy.lean) → [SiegelSpace/StableLatticeDenominators](../../Shimura/SiegelSpace/StableLatticeDenominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

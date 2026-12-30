@@ -16,17 +16,51 @@ One exit from this directory is [Part05](Part05.lean), imported by [Curves/Part0
 
 [Section21/Part05](Part05.lean) → [Part06/Part09](../../Part06/Part09.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L231) at line 231
+## Statement of `ker_le_maxProPUnramifiedKernel`
 
-~~~lean
-theorem genusOneTuplesLemma_of (sf : SurfaceWordLemma) (t5 : T5) (gu : GenusOneSurfaceGroupLemma) : GenusOneTuplesLemma := by
-~~~
+In this directory, [Section21.Part05](Part05.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L86) at line 86
+- $( G : \mathbf{N1} \thinspace p \thinspace C \thinspace h )$
 
-~~~lean
-theorem boundedLengthWords_holds : BoundedLengthWords := by
-~~~
+Here $\mathbf{N1}$ denotes `IsProPCurveGroup`, $\mathbf{N2}$ denotes `MaxProPUnramifiedKernel`.
+
+The conclusion is
+
+$$
+h . \mathsf{ker} \le \mathbf{N2} \thinspace M \thinspace \varnothing \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_le_maxProPUnramifiedKernel
+    (G : IsProPCurveGroup p C h) :
+    h.ker ≤ MaxProPUnramifiedKernel M ∅ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part05"]
+    m2["Part14"]
+    m3["Part09"]
+    m4["Part06"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DecompositionGroups.Main](../../../HyperbolicCurves/DecompositionGroups/Main.lean) · [Section21.Part05](Part05.lean) · [Part01.Part14](../../Part01/Part01/Part14.lean) · [LemmasTwenty.Part09](../Part09.lean) · [Section21.Part06](Part06.lean) · [Section21.Part08](Part08.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 8 | [Section21/Part01](Part01.lean) → [Part06/Part09](../../Part06/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

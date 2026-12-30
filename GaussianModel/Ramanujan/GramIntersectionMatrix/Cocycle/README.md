@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/GramIn
 
 [Cocycle/Main](Main.lean) → [GramIntersectionMatrix/IntersectionNumber](../IntersectionNumber.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `exists_homog`
 
-~~~lean
-theorem Excess.euler_eq (e : Excess U E) (F : Local) [Algebra F.𝔽 k] (hq : r * r' = F.q) (hr : F.p ∣ r) (hr' : F.p ∣ r') (zero : 0 ∉ I)
-~~~
+In this directory, [Cocycle.Bundle](Bundle.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopChernNumber.lean](TopChernNumber.lean#L30) at line 30
+- $( w \thinspace v )$
 
-~~~lean
-theorem HasChern.integral_eq (h : U.HasChern ρ c) (dim : Fintype.card ι = X.dim) (hv : U.IsVector ρ 0 v)
-~~~
+The conclusion is
+
+$$
+\exists g , \exists e \in E . \mathsf{deg} \thinspace g , C . \mathsf{coord} \thinspace w \thinspace e = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_homog
+    (w v) :
+    ∃ g, ∃ e ∈ E.deg g, C.coord w e = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ratio"]
+    m1["Bundle"]
+    m2["LocalExactnessForms"]
+    m3["Rank"]
+    m4["ChernClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cocycle.Ratio](Ratio.lean) · [Cocycle.Bundle](Bundle.lean) · [Points.LocalExactnessForms](../../Variety/Points/LocalExactnessForms.lean) · [Bundles.Rank](../../Variety/Smooth/Bundles/Rank.lean) · [Cocycle.ChernClasses](ChernClasses.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntersectionNumber.lean | 1 | [Cocycle/Main](Main.lean) → [GramIntersectionMatrix/IntersectionNumber](../IntersectionNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [SplittingFields](SplittingFields.lean), importe
 
 [Ideles/SplittingFields](SplittingFields.lean) → [Theta/Main](../Theta/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingFields.lean](SplittingFields.lean#L151) at line 151
+## Statement of `exists_rel`
 
-~~~lean
-theorem _root_.Maass.Legs.exists_splitsAt [CompleteSpace E] (p : Away ℓ) : ∃ Q : Quadratic ℓ E, Q.tr ^ 2 < 4 * Q.nm ∧ SplitsAt Q p ∧ Generates Q := by
-~~~
+In this directory, [Ideles.Main](Main.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L113) at line 113
+The conclusion is
 
-~~~lean
-theorem iSup_group {ι : Type*} {Q : ι → Quadratic ℓ E} {F : ι → Type} [∀ i, Field (F i)] [∀ i, NumberField (F i)] (D : ∀ i, AutomorphicFormDictionary (Q i) (F i))
-~~~
+$$
+( \exists t , ( z , t ) \in D . \mathsf{rel} \thinspace A ) \leftrightarrow z \in A . \mathsf{group}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rel :
+    (∃ t, (z, t) ∈ D.rel A) ↔ z ∈ A.group
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingFields"]
+    m1["Ideles.Main"]
+    m2["TransferCyclotomic<br/>Character"]
+    m3["Model"]
+    m4["Theta.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ideles.SplittingFields](SplittingFields.lean) · [Ideles.Main](Main.lean) · [Ideles.TransferCyclotomicCharacter](TransferCyclotomicCharacter.lean) · [Defs.Model](../../Defs/Model.lean) · [Theta.Main](../Theta/Main.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 3 | [Ideles/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) |
 | FormsAsCovers | 1 | [Ideles/InertPrime](InertPrime.lean) → [RadialExponents/FrobeniusSplitPrimes](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/RadialExponents/FrobeniusSplitPrimes.lean) |
 | Reciprocity | 1 | [Ideles/PrimeIdeles](PrimeIdeles.lean) → [ClassField/Main](../Reciprocity/ClassField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

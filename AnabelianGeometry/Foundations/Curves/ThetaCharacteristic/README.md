@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaCharacteristic/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `update_one_mem_repartition_zero`
 
-~~~lean
-theorem exists_thetaCharacteristic_of_divisible (hPDv : FunctionFieldLFunctionRoots₂.PDv) : PlaceDivisorFunctionFieldClause := thetaCharacteristic_of_divisible_of_charTwo hPDv G.thetaCharacteristicCharT…
-~~~
+In this directory, [ThetaCharacteristic.EvenDifferential](EvenDifferential.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacteristicTwo.lean](CharacteristicTwo.lean#L10) at line 10
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem thetaCharacteristicCharTwo_holds : ThetaVarieties.ThetaCharacteristicCharTwo := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{update} \thinspace ( 0 : \mathsf{HPlace} \thinspace k \thinspace F \to F ) \thinspace V \thinspace 1 \in \mathsf{RrA} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem update_one_mem_repartition_zero
+    (V : HPlace k F) :
+    Function.update (0 : HPlace k F → F) V 1 ∈ RrA (0 : HDiv k F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["EvenDifferential"]
+    m2["SemilinearDimension"]
+    m3["AlgebraicallyClosed"]
+    m4["Differential<br/>KillingSquares"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeilDifferentials.RiemannRoch](../Curves/WeilDifferentials/RiemannRoch.lean) · [ThetaCharacteristic.EvenDifferential](EvenDifferential.lean) · [ThetaCharacteristic.SemilinearDimension](SemilinearDimension.lean) · [RiemannRoch.AlgebraicallyClosed](../Curves/RiemannRoch/AlgebraicallyClosed.lean) · [ThetaCharacteristic.DifferentialKillingSquares](DifferentialKillingSquares.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [ThetaCharacteristic/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

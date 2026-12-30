@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [PlaceExtension/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_dom`
 
-~~~lean
-theorem ringHomExtendsToSpecialization_holds : RingHomExtendsToSpecialization := by
-~~~
+In this directory, [PlaceExtension.FunctionalGraph](FunctionalGraph.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompositeSpecialization.lean](CompositeSpecialization.lean#L100) at line 100
+- $\lbrace G : \mathsf{Subring} \thinspace ( \Omega \times L ) \rbrace$
 
-~~~lean
-theorem to_div (s : Sp Ω) {a b a' b' : Ω} (h1 : s.SpecializesTo₂ a b) (h2 : s.SpecializesTo₂ a' b') (hb : b' ≠ 0) :
-~~~
+- $\lbrace a : \Omega \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{dom} \thinspace G \leftrightarrow \exists b : L , ( a , b ) \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dom
+    {G : Subring (Ω × L)}
+    {a : Ω} :
+    a ∈ dom G ↔ ∃ b : L, (a, b) ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionalGraph"]
+    m1["MaximalGraph"]
+    m2["ExtensionCriterion"]
+    m3["LocalDomain"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[PlaceExtension.FunctionalGraph](FunctionalGraph.lean) · [PlaceExtension.MaximalGraph](MaximalGraph.lean) · [PlaceExtension.ExtensionCriterion](ExtensionCriterion.lean) · [PlaceExtension.LocalDomain](LocalDomain.lean) · [PlaceExtension.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [PlaceExtension/CompositeSpecialization](CompositeSpecialization.lean) → [ThetaProduct/RegularFunctions](../../AbelianVarieties/ThetaProduct/RegularFunctions.lean) |
 | Assembly | 2 | [PlaceExtension/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | FieldSpecialization | 1 | [PlaceExtension/Main](Main.lean) → [FieldSpecialization/FiniteOnSet](../FieldSpecialization/FiniteOnSet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

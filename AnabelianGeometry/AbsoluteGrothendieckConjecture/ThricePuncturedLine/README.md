@@ -16,17 +16,49 @@ One exit from this directory is [MarkedExtensionRigidity/GeneratorAtInfinity](Ma
 
 [MarkedExtensionRigidity/GeneratorAtInfinity](MarkedExtensionRigidity/GeneratorAtInfinity.lean) → [Classification/Instances](../NodalDataProfiniteIntegers/Classification/Instances.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MarkedExtensionRigidity/GeneratorAtInfinity.lean](MarkedExtensionRigidity/GeneratorAtInfinity.lean#L64) at line 64
+## Statement of `rho_eq_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem exists_compatible_rootsOfUnity (k : Type) [Field k] [CharZero k] : ∃ ε : ℕ+ → Kb k, Eps ε := by
-~~~
+In this subtree, [DecompositionGroups.ResidueAction](DecompositionGroups/ResidueAction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L32) at line 32
+- $( r : \mathbf{N1} \thinspace L \thinspace O )$
 
-~~~lean
-theorem threePointLineSmallPrimes_holds : ThreePointLineSmallPrimes := by
-~~~
+Here $\mathbf{N1}$ denotes `valuationRingsOverInter`, $\mathbf{N2}$ denotes `residueMapOnSubring`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace L \thinspace O \thinspace r = 0 \leftrightarrow O . \mathsf{valuation} \thinspace ( r : M ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_eq_zero_iff_valuation_lt_one
+    (r : valuationRingsOverInter L O) :
+    residueMapOnSubring L O r = 0 ↔ O.valuation (r : M) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateValuationRings"]
+    m1["ResidueAction"]
+    m2["Residue<br/>SurjectivityGeneral"]
+    m3["InertiaImages"]
+    m4["ResidueSurjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KummerExtensions.ConjugateValuationRings](../FunctionFields/KummerExtensions/ConjugateValuationRings.lean) · [DecompositionGroups.ResidueAction](DecompositionGroups/ResidueAction.lean) · [DecompositionGroups.ResidueSurjectivityGeneral](DecompositionGroups/ResidueSurjectivityGeneral.lean) · [KummerTheory.InertiaImages](../ProPCurveGroup/KummerTheory/InertiaImages.lean) · [DecompositionGroups.ResidueSurjectivity](DecompositionGroups/ResidueSurjectivity.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 1 | [MarkedExtensionRigidity/GeneratorAtInfinity](MarkedExtensionRigidity/GeneratorAtInfinity.lean) → [Classification/Instances](../NodalDataProfiniteIntegers/Classification/Instances.lean) |
 | ProPGrothendieckConjecture | 1 | [ThricePuncturedLine/Theorems](Theorems.lean) → [Statements/OnePlaceOverPrime](../../ProPGrothendieckConjecture/MeasureValuedCocycles/Statements/OnePlaceOverPrime.lean) |
 | TraceGluing | 1 | [ThricePuncturedLine/Statement02](Statement02.lean) → [TraceGluing/Statement](../TraceGluing/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

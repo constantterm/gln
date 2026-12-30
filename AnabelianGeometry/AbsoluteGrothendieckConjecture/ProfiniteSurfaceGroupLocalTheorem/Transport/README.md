@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Transport/Main](Main.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `places_eq_empty_of_fin_zero`
 
-~~~lean
-theorem tower_transport_of_curve_isomorphisms (hCur : ProfiniteSurfaceGroupLocal.Cur_Cut) (hGE : CurveSurfaceGroup.CurveGroupExists p) (hSec : CurveSurfaceGroup.Sec_Cut p) (hRho : CurveSurfaceGroup.Rho_…
-~~~
+In this directory, [Transport.TowerOfCompleteCurve](TowerOfCompleteCurve.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerOfCompleteCurve.lean](TowerOfCompleteCurve.lean#L37) at line 37
+- $\lbrace k \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_curve_of_tower_with_action (hp : p ≠ 2) (hCur : ProfiniteSurfaceGroupLocal.Cur_Cut) (hGE : CurveSurfaceGroup.CurveGroupExists p) (hSec : CurveSurfaceGroup.Sec_Cut p)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace M ]$
+
+- $\lbrace b : \mathsf{Fin} \thinspace 0 \to \mathsf{Place} \thinspace k \thinspace M \rbrace$
+
+- $\lbrace S : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace k \thinspace M ) \rbrace$
+
+- $( \mathsf{hS} : \forall V : \mathsf{Place} \thinspace k \thinspace M , V \in S \leftrightarrow \exists c : \mathsf{Fin} \thinspace 0 , b \thinspace c = V )$
+
+The conclusion is
+
+$$
+S = \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem places_eq_empty_of_fin_zero
+    {k M : Type}
+    [Field k]
+    [Field M]
+    [Algebra k M]
+    {b : Fin 0 → Place k M}
+    {S : Finset (Place k M)}
+    (hS : ∀ V : Place k M, V ∈ S ↔ ∃ c : Fin 0, b c = V) :
+    S = ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuation<br/>SubringExtension"]
+    m1["TowerOfCompleteCurve"]
+    m2["Statement"]
+    m3["TowerComparison"]
+    m4["Main"]
+    m5["GenusLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompactGroupGalois.ValuationSubringExtension](../../ProfiniteSurfaceGroup/CompactGroupGalois/ValuationSubringExtension.lean) · [Transport.TowerOfCompleteCurve](TowerOfCompleteCurve.lean) · [ProfiniteSurfaceGroupLocalTheorem.Statement](../Statement.lean) · [Transport.TowerComparison](../../ProfiniteSurfaceGroup/Transport/TowerComparison.lean) · [Transport.Main](Main.lean) · [GenusComparison.GenusLowerBound](../GenusComparison/GenusLowerBound.lean)
 
 ## Files here
 
@@ -57,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurveGroup | 1 | [Transport/TowerOfCompleteCurve](TowerOfCompleteCurve.lean) → [CompleteCurveGroup/UnramifiedQuotient](../CompleteCurveGroup/UnramifiedQuotient.lean) |
 | GenusComparison | 1 | [Transport/TowerOfCompleteCurve](TowerOfCompleteCurve.lean) → [GenusComparison/GenusLowerBound](../GenusComparison/GenusLowerBound.lean) |
 | Main.lean | 1 | [Transport/Main](Main.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

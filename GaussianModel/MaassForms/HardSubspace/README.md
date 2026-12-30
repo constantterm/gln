@@ -16,17 +16,47 @@ One exit from this directory is [Separating](Separating.lean), imported by [Lang
 
 [HardSubspace/Separating](Separating.lean) → [Models/Defs](../../LanglandsGroup/Models/Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Separating.lean](Separating.lean#L7) at line 7
+## Statement of `weight_union`
 
-~~~lean
-noncomputable def moved (X : L.Sub ι) (g : Mat (κ × ι) (κ × ι)) : ℝ :=
-~~~
+In this directory, [HardSubspace.WordCount](WordCount.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conditioning/Main.lean](Conditioning/Main.lean#L105) at line 105
+- $( A \thinspace B : \mathsf{Set} \thinspace ( \alpha \times \mathbb{N} ) )$
 
-~~~lean
-theorem existsModelWithFlag₂ [Nonempty ι] : ExistsModelWithFlag K T D := by
-~~~
+The conclusion is
+
+$$
+\mathsf{weight} \thinspace ( A \cup B ) \le \mathsf{weight} \thinspace A + \mathsf{weight} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_union
+    (A B : Set (α × ℕ)) :
+    weight (A ∪ B) ≤ weight A + weight B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Letters"]
+    m1["WordCount"]
+    m2["Volume.Main"]
+    m3["Conditioning.Main"]
+    m4["EntryOperators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HardSubspace.Letters](Letters.lean) · [HardSubspace.WordCount](WordCount.lean) · [Volume.Main](Volume/Main.lean) · [Conditioning.Main](Conditioning/Main.lean) · [Cost.EntryOperators](Cost/EntryOperators.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 9 | [HardSubspace/Separating](Separating.lean) → [Models/Defs](../../LanglandsGroup/Models/Defs.lean) |
 | RankTwo | 9 | [HardSubspace/Main](Main.lean) → [Existence/NumberFieldCodes](../../RankTwo/BaseField/Existence/NumberFieldCodes.lean) |
 | SteinbergRankThree | 9 | [HardSubspace/Existence](Existence.lean) → [Labels/GroundFields](../../SteinbergRankThree/Labels/GroundFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

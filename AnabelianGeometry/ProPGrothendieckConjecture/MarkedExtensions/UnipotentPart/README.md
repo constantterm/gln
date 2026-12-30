@@ -16,17 +16,45 @@ One exit from this directory is [LieAlgebra/Logarithm](LieAlgebra/Logarithm.lean
 
 [LieAlgebra/Logarithm](LieAlgebra/Logarithm.lean) → [LemmasPart01/Part05](../../Monodromy/LemmasPart01/Part05.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LieAlgebra/Logarithm.lean](LieAlgebra/Logarithm.lean#L112) at line 112
+## Statement of `exists_relationRowVector_ne_zero`
 
-~~~lean
-theorem sub_one_mem_of_log_mem (S : NonUnitalSubalgebra ℚ_[p] M) (h : ‖u - 1‖ ≤ (p : ℝ)⁻¹ ^ 2) (a : laL p u A) (k : A ∈ S) : u - 1 ∈ S := by
-~~~
+In this subtree, [Cocycles.RelationRow](Cocycles/RelationRow.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieAlgebra/TangentMaps.lean](LieAlgebra/TangentMaps.lean#L137) at line 137
+- $( n : \exists x , a \thinspace ( \theta \thinspace x ) \ne 1 )$
 
-~~~lean
-theorem tangentMaps_statement_holds : LA := by
-~~~
+The conclusion is
+
+$$
+\exists k , a \thinspace ( \mathsf{dm} \thinspace ( \theta \thinspace \circ L . z - 1 ) \thinspace k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_relationRowVector_ne_zero
+    (n : ∃ x, a (θ x) ≠ 1) :
+    ∃ k, a (dm (θ ∘ L.z - 1) k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousExtension"]
+    m1["RelationRow"]
+    m2["Translation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Foundations.ContinuousExtension](Foundations/ContinuousExtension.lean) · [Cocycles.RelationRow](Cocycles/RelationRow.lean) · [Determinant.Translation](Determinant/Translation.lean) · [Assembly.Main](Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -65,5 +93,3 @@ theorem tangentMaps_statement_holds : LA := by
 | LemmasTwo | 2 | [Assembly/Main](Assembly/Main.lean) → [MainResults/Part03](../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) |
 | Monodromy | 2 | [LieAlgebra/Logarithm](LieAlgebra/Logarithm.lean) → [LemmasPart01/Part05](../../Monodromy/LemmasPart01/Part05.lean) |
 | Assembly | 1 | [Assembly/Main](Assembly/Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

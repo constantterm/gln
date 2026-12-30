@@ -16,11 +16,53 @@ One exit from this directory is [Slope](Slope.lean), imported by [PotentialDiago
 
 [UnbrokenRestriction/Slope](Slope.lean) → [Unbroken/FiniteExtension](../../RankInduction/PotentialDiagonalizability/Unbroken/FiniteExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Slope.lean](Slope.lean#L100) at line 100
+## Statement of `le_map_pull`
 
-~~~lean
-theorem frobeniusMatrix_pow_of_le {n : ℕ} {H H' : Subgroup (PadicHodge.Γ p)} (hle : H' ≤ H) (ρ : PadicHodge.LRep p n) (f : ℕ)
-~~~
+In this directory, [UnbrokenRestriction.Slope](Slope.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{DecidableEq} \thinspace \beta ]$
+
+- $( g : \alpha \to \beta )$
+
+The conclusion is
+
+$$
+\forall ( M : \mathsf{Multiset} \thinspace \alpha ) \thinspace ( s : \mathsf{Multiset} \thinspace \beta ) , s \le M . \mathsf{map} \thinspace g \to \exists t \le M , t . \mathsf{map} \thinspace g = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_map_pull
+    {α β : Type}
+    [DecidableEq β]
+    (g : α → β) :
+    ∀ (M : Multiset α) (s : Multiset β), s ≤ M.map g → ∃ t ≤ M, t.map g = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["Slope"]
+    m2["BrauerNesbitt"]
+    m3["Potential<br/>DiagonalisabilityDefs"]
+    m4["FiniteExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [UnbrokenRestriction.Slope](Slope.lean) · [Basics.BrauerNesbitt](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/BrauerNesbitt.lean) · [Automorphy.PotentialDiagonalisabilityDefs](../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) · [Unbroken.FiniteExtension](../../RankInduction/PotentialDiagonalizability/Unbroken/FiniteExtension.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UnbrokenRestriction/Slope](Slope.lean) → [Unbroken/FiniteExtension](../../RankInduction/PotentialDiagonalizability/Unbroken/FiniteExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

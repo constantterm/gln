@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [InfiniteGeom
 
 [Steps/Part01](Part01.lean) → [LevelQuotients/DeepNormalSubgroups](../../LevelQuotients/DeepNormalSubgroups.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L52) at line 52
+## Statement of `conj_mem_cyclicClosure_conj`
 
-~~~lean
-theorem kf_of (pa : C.IntersectionNumbers) : OrthogonalFamiliesFinite := by
-~~~
+In this directory, [Steps.Part01](Part01.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L78) at line 78
+- $\lbrace x \thinspace c : Y . Q \rbrace$
 
-~~~lean
-theorem lf_of (pa : C.IntersectionNumbers) (v1 : V1) (v3 : V3) (v4 : V4) : SO.LF := by
-~~~
+- $( h : x \in \mathsf{Cyc} \thinspace c )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+t \cdot x \cdot t^{-1} \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_cyclicClosure_conj
+    {x c : Y.Q}
+    (h : x ∈ Cyc c)
+    (t) :
+    t * x * t⁻¹ ∈ Cyc (t * c * t⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassStabiliser"]
+    m1["Part01"]
+    m2["PairingCommuting"]
+    m3["PadicPowers"]
+    m4["Part02"]
+    m5["DeepNormalSubgroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.ClassStabiliser](../../../SurfaceGroupActions/WeightCriterion/ClassStabiliser.lean) · [Steps.Part01](Part01.lean) · [UniversalNorms.PairingCommuting](../PairingCommuting.lean) · [Lemmas.PadicPowers](../../../IrreducibleLayers/SurfaceGroupCase/Lemmas/PadicPowers.lean) · [Steps.Part02](Part02.lean) · [LevelQuotients.DeepNormalSubgroups](../../LevelQuotients/DeepNormalSubgroups.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelQuotients | 3 | [Steps/Part01](Part01.lean) → [LevelQuotients/DeepNormalSubgroups](../../LevelQuotients/DeepNormalSubgroups.lean) |
 | FixedPoints.lean | 2 | [Steps/Part01](Part01.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) |
 | WeightsOfLogarithms | 1 | [Steps/Part01](Part01.lean) → [CommonKernel/ClassStabilizer](../../WeightsOfLogarithms/CommonKernel/ClassStabilizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

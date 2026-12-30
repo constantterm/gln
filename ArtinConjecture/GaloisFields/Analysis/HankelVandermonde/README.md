@@ -16,17 +16,53 @@ One exit from this directory is [FourierSpacedPointsVandermonde](FourierSpacedPo
 
 [HankelVandermonde/FourierSpacedPointsVandermonde](FourierSpacedPointsVandermonde.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierSpacedPointsVandermonde.lean](FourierSpacedPointsVandermonde.lean#L183) at line 183
+## Statement of `det_mat`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.vandermonde_det_holds : ArtinGalois.MeanValueTheory.Vdm := ArtinGaloisProofs.A6Four.spacedPoints_vandermonde
-~~~
+In this directory, [HankelVandermonde.HankelRecurrences](HankelRecurrences.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hadamard.lean](Hadamard.lean#L154) at line 154
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.hadamard_holds : ArtinGalois.MeanValueTheory.Hadamard := fun h γ F h1 hγ hF hD => by
-~~~
+- $( F : \mathbb{N} \to \mathbb{C} )$
+
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{mat} \thinspace n \thinspace F \thinspace j ) . \mathsf{det} = \mathsf{hankelDet} \thinspace n \thinspace F \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_mat
+    (n : ℕ)
+    (F : ℕ → ℂ)
+    (j : ℕ) :
+    (mat n F j).det = hankelDet n F j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["HankelRecurrences"]
+    m2["RatioLowerBound"]
+    m3["Hadamard"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [HankelVandermonde.HankelRecurrences](HankelRecurrences.lean) · [HankelVandermonde.RatioLowerBound](RatioLowerBound.lean) · [HankelVandermonde.Hadamard](Hadamard.lean) · [ExponentialSeries.Monomials](../../LFunctions/ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [HankelVandermonde/FourierSpacedPointsVandermonde](FourierSpacedPointsVandermonde.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Decomposition](Decomposition.lean), imported by
 
 [DigitWordLemma/Decomposition](Decomposition.lean) → [PointSplitting/Statement](../../Curves/PointSplitting/Statement.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Decomposition.lean](Decomposition.lean#L58) at line 58
+## Statement of `concl_of_halves`
 
-~~~lean
-theorem digitWordLemmaGaloisCover_of (hA : DigitWordLemmaFieldPart) (hT : TraceFormulaDifference) (hB : DigitWordLemmaModelPart) (hI : InclusionInducesModelMap) (hG : HzMdG.GeoAx) (hW : WittQuotientArti…
-~~~
+In this directory, [DigitWordLemma.GenerationData](GenerationData.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordCharacter.lean](WordCharacter.lean#L15) at line 15
+- $( \mathsf{Ga} : \mathsf{Subgroup} \thinspace D . \mathsf{HH} )$
 
-~~~lean
-def wordCharacterProduct {G : Type} (ch : G → Sg → Wˣ) (g : G) (w : List Sg) : Wˣ := (w.map (ch g)).prod
-~~~
+- $( \mathsf{N0} : \forall i , \mathsf{Submodule} \thinspace D . R \thinspace ( D . E \thinspace i ) )$
+
+- $( h : \mathsf{Halves} \thinspace D \thinspace \mathsf{Ga} \thinspace \mathsf{N0} )$
+
+The conclusion is
+
+$$
+\mathsf{Concl} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem concl_of_halves
+    (Ga : Subgroup D.HH)
+    (N0 : ∀ i, Submodule D.R (D.E i))
+    (h : Halves D Ga N0) :
+    Concl D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenerationData"]
+    m1["ElementaryMatrices"]
+    m2["DeterminantOne"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DigitWordLemma.GenerationData](GenerationData.lean) · [SL2Generation.ElementaryMatrices](../../GroupTheory/SL2Generation/ElementaryMatrices.lean) · [SL2Generation.DeterminantOne](../../GroupTheory/SL2Generation/DeterminantOne.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 2 | [DigitWordLemma/Decomposition](Decomposition.lean) → [FrobeniusModels/JointEndomorphismFamilies](../../Algebra/FrobeniusModels/JointEndomorphismFamilies.lean) |
 | RepresentationTheory | 2 | [DigitWordLemma/Decomposition](Decomposition.lean) → [CornerMonoid/Statement](../../RepresentationTheory/CornerMonoid/Statement.lean) |
 | FieldTheory | 1 | [DigitWordLemma/GaloisData](GaloisData.lean) → [GaloisModel/Statement](../../FieldTheory/GaloisModel/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

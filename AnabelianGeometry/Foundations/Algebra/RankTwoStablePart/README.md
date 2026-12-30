@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Algebra/WordComp
 
 [RankTwoStablePart/Main](Main.lean) → [WordCompression/Conclusion](../WordCompression/Conclusion.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `mem_lattice_one_of_natDegree_le_three`
 
-~~~lean
-theorem HzkTwoKs_holds : IdempotentGapWordStablePart := idempotentGapWordStablePart_holds
-~~~
+In this directory, [RankTwoStablePart.TopWordsCube](TopWordsCube.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BetaOnLines.lean](BetaOnLines.lean#L46) at line 46
+- $( x : ( \mathbf{N1} \thinspace X \thinspace \mathsf{om} \thinspace 1 ) [ X ] )$
 
-~~~lean
-theorem TVk_letterBeta_on_lines (h3 : 3 ≤ qq X) :
-~~~
+- $( \mathsf{hx} : x . \mathsf{natDegree} \le 3 )$
+
+Here $\mathbf{N1}$ denotes `BaseWittLevelRing`, $\mathbf{N2}$ denotes `TargetPolynomialModel`.
+
+The conclusion is
+
+$$
+x \in ( \mathbf{N2} \thinspace X \thinspace \mathsf{om} ) . L \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lattice_one_of_natDegree_le_three
+    (x : (BaseWittLevelRing X om 1)[X])
+    (hx : x.natDegree ≤ 3) :
+    x ∈ (TargetPolynomialModel X om).L 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BetaOnLines"]
+    m1["TopWordsCube"]
+    m2["Statement"]
+    m3["TopLetterCube"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankTwoStablePart.BetaOnLines](BetaOnLines.lean) · [RankTwoStablePart.TopWordsCube](TopWordsCube.lean) · [RankTwoStablePart.Statement](Statement.lean) · [RankTwoStablePart.TopLetterCube](TopLetterCube.lean) · [RankTwoStablePart.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WordCompression | 12 | [RankTwoStablePart/Main](Main.lean) → [WordCompression/Conclusion](../WordCompression/Conclusion.lean) |
 | TruncatedWittVectors | 1 | [RankTwoStablePart/QuotientRingAnnihilators](QuotientRingAnnihilators.lean) → [TruncatedWittVectors/Units](../TruncatedWittVectors/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

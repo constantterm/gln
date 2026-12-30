@@ -16,17 +16,50 @@ One exit from this directory is [GluingPart02](GluingPart02.lean), imported by [
 
 [MatrixComplexes/GluingPart02](GluingPart02.lean) → [FiniteModel/Integral](../../Families/FiniteModel/Integral.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GluingPart02.lean](GluingPart02.lean#L14) at line 14
+## Statement of `mem_range_f_iff_mem_boundaries`
 
-~~~lean
-theorem glueP (f : toCC rankAtPoint dY ddY ⟶ X) (G : X ⟶ toCC rkZ dZ ddZ)
-~~~
+In this directory, [MatrixComplexes.LeftHomology](LeftHomology.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeftHomology.lean](LeftHomology.lean#L67) at line 67
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem hmE_nat {rk' : ℕ → ℕ} {d' : ∀ i, Matrix (Fin (rk' (i + 1))) (Fin (rk' i)) R} {dd' : ∀ i, d' (i + 1) * d' i = 0}
-~~~
+- $( x : \mathsf{Fin} \thinspace ( \mathsf{rk} \thinspace i ) \to R )$
+
+The conclusion is
+
+$$
+( \exists y , ( ( \mathsf{toCC} \thinspace \mathsf{rk} \thinspace d \thinspace \mathsf{dd} ) . \mathsf{sc} \thinspace i ) . f . \mathsf{hom} \thinspace y = x ) \leftrightarrow x \in \mathsf{Bd} \thinspace d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_f_iff_mem_boundaries
+    (i : ℕ)
+    (x : Fin (rk i) → R) :
+    (∃ y, ((toCC rk d dd).sc i).f.hom y = x) ↔ x ∈ Bd d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenLevel"]
+    m1["LeftHomology"]
+    m2["ChainMaps"]
+    m3["FiniteModel"]
+    m4["CohomologyTransport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteModel.OpenLevel](../../Statements/FiniteModel/OpenLevel.lean) · [MatrixComplexes.LeftHomology](LeftHomology.lean) · [MatrixComplexes.ChainMaps](ChainMaps.lean) · [NaturalModels.FiniteModel](../../Families/NaturalModels/FiniteModel.lean) · [ModelOperators.CohomologyTransport](../../Families/ModelOperators/CohomologyTransport.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 8 | [MatrixComplexes/GluingPart02](GluingPart02.lean) → [FiniteModel/Integral](../../Families/FiniteModel/Integral.lean) |
 | Statements | 1 | [MatrixComplexes/GluingPart02](GluingPart02.lean) → [FamilyHypotheses/NaturalFiniteModel](../../Statements/FamilyHypotheses/NaturalFiniteModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

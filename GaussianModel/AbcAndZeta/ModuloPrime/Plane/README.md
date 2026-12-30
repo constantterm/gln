@@ -16,17 +16,47 @@ One exit from this directory is [Superadditivity](Superadditivity.lean), importe
 
 [Plane/Superadditivity](Superadditivity.lean) → [CenteredPoint/SelfSimilar](../CenteredPoint/SelfSimilar.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Superadditivity.lean](Superadditivity.lean#L205) at line 205
+## Statement of `Point.exists_through_eq`
 
-~~~lean
-theorem exists_hasFibres_artinSchreierPoint :
-~~~
+In this directory, [Plane.Polynomials](Polynomials.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inequality.lean](Inequality.lean#L485) at line 485
+- $( l \thinspace l^{\prime} : \mathsf{Line} \thinspace F )$
 
-~~~lean
-theorem harderNarasimhanFibre_eq_of_norm_sq_le_chernNumber (axes : s(t, t') = s(.some 0, ∞))
-~~~
+The conclusion is
+
+$$
+\exists ( Q : \mathsf{Point} \thinspace F ) \thinspace ( s \thinspace s^{\prime} : \mathsf{OnePoint} \thinspace F ) , Q . \mathsf{through} \thinspace s = l \land Q . \mathsf{through} \thinspace s^{\prime} = l^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Point.exists_through_eq
+    (l l' : Line F) :
+    ∃ (Q : Point F) (s s' : OnePoint F), Q.through s = l ∧ Q.through s' = l'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetMatrix"]
+    m1["Polynomials"]
+    m2["Inequality"]
+    m3["HermiteTrace"]
+    m4["Superadditivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProjectiveLine.JetMatrix](../../../../ForMathlib/Polynomial/ProjectiveLine/JetMatrix.lean) · [Plane.Polynomials](Polynomials.lean) · [Plane.Inequality](Inequality.lean) · [ProjectiveLine.HermiteTrace](../../../../ForMathlib/Polynomial/ProjectiveLine/HermiteTrace.lean) · [Plane.Superadditivity](Superadditivity.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CenteredPoint | 1 | [Plane/Superadditivity](Superadditivity.lean) → [CenteredPoint/SelfSimilar](../CenteredPoint/SelfSimilar.lean) |
 | Saturation | 1 | [Plane/Superadditivity](Superadditivity.lean) → [Saturation/Basic](../Saturation/Basic.lean) |
 | SpectralMeasure | 1 | [Plane/Superadditivity](Superadditivity.lean) → [Orbit/Splitting](../SpectralMeasure/Orbit/Splitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

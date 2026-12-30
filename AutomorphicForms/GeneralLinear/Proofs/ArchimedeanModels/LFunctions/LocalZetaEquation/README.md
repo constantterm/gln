@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LocalZetaEquation/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `main`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.UnitsIntegralIsHaar → ArchimedeanWhittakerIntegrals.St_sc → ArchimedeanWhittakerIntegrals.UnitsCo…
-~~~
+In a related module on the import path, [Gaussians.SchwartzProperty](../../../ArchimedeanWhittakerIntegrals/Gaussians/SchwartzProperty.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [FourierSchwartz.lean](FourierSchwartz.lean#L28) at line 28
+Here $\mathbf{N1}$ denotes `St_rc`, $\mathbf{N2}$ denotes `GaussianIsSchwartz`.
 
-~~~lean
-theorem fmS (μ : Measure 𝕜) [μ.IsAddHaarMeasure] (Ψ : 𝓢(Mx n 𝕜, ℂ)) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_rc → GaussianIsSchwartz
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzProperty"]
+    m1["FourierSchwartz"]
+    m2["MatrixTransform"]
+    m3["CapelliZetaIntegrals"]
+    m4["RealOrComplex"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Gaussians.SchwartzProperty](../../../ArchimedeanWhittakerIntegrals/Gaussians/SchwartzProperty.lean) · [LocalZetaEquation.FourierSchwartz](FourierSchwartz.lean) · [FourierAnalysis.MatrixTransform](../../../ArchimedeanWhittakerIntegrals/FourierAnalysis/MatrixTransform.lean) · [ArchimedeanModels.CapelliZetaIntegrals](../../../../ArchimedeanModels/CapelliZetaIntegrals.lean) · [Characters.RealOrComplex](../../../ArchimedeanWhittakerIntegrals/Characters/RealOrComplex.lean) · [LocalZetaEquation.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [LocalZetaEquation/FourierSchwartz](FourierSchwartz.lean) → [GaugeClass/DominatedIntegrals](../../../ArchimedeanConverse/GaugeClass/DominatedIntegrals.lean) |
 | EveryPlace | 1 | [LocalZetaEquation/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationKernels | 1 | [LocalZetaEquation/KernelFubini](KernelFubini.lean) → [FunctionalEquationKernels/MatrixIntegrals](../FunctionalEquationKernels/MatrixIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

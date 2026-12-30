@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [UnitRoots/Main](Main.lean) → [PadicSeriesOnSheets/CharacterAndRepresentation](../../PadicSeriesOnSheets/CharacterAndRepresentation.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `compatibleRoot_pow_eq_pow_iff_natCast_eq`
 
-~~~lean
-theorem l1_holds : L1 := fun _ _ _ hp _ _ _ _ _ h => ⟨allClassesExpand_of_sheet hp h, fun _ _ _ _ z hf => ⟨l1_ex hp z h hf, fun _ _ k => l1_z z k⟩⟩
-~~~
+In this directory, [UnitRoots.OneLevel](OneLevel.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneLevel.lean](OneLevel.lean#L123) at line 123
+$$
+( z : \mathbf{N1}_{3} \thinspace r \thinspace \eta )
+$$
 
-~~~lean
-theorem l1_z (z : IsCompatibleRootsOfUnity₃ r η) {l : X.Au → ℤ_[r]} {c R} (h : A.IsKummerClassOnSheet t V ρ b η l c R) : (c = 0 ↔ A.Z0 V l) ∧ ∀ s ∈ A.J, ∀ x : ℤ_[r], s • V = V → (∀ m y, y ^ r ^ m = t → …
-~~~
+- $( m : \mathbb{N} )$
+
+- $\lbrace a \thinspace c : \mathbb{N} \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsCompatibleRootsOfUnity`.
+
+The conclusion is
+
+$$
+\eta \thinspace m^{a} = \eta \thinspace m^{c} \leftrightarrow ( a : \mathsf{ZMod} \thinspace ( r^{m} ) ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compatibleRoot_pow_eq_pow_iff_natCast_eq
+    (z : IsCompatibleRootsOfUnity₃ r η)
+    (m : ℕ)
+    {a c : ℕ} :
+    η m ^ a = η m ^ c ↔ (a : ZMod (r ^ m)) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitCovering"]
+    m1["OneLevel"]
+    m2["SheetsWithZeros"]
+    m3["Main"]
+    m4["NearIdentity"]
+    m5["FewerCusps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheetsAndReduction.SplitCovering](../../SheetsAndReduction/SplitCovering.lean) · [UnitRoots.OneLevel](OneLevel.lean) · [Statements.SheetsWithZeros](../../Statements/SheetsWithZeros.lean) · [UnitRoots.Main](Main.lean) · [InertiaAction.NearIdentity](../../SheetsAndReduction/InertiaAction/NearIdentity.lean) · [KummerClasses.FewerCusps](../FewerCusps.lean)
 
 ## Files here
 
@@ -57,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Corner | 1 | [UnitRoots/Main](Main.lean) → [Corner/KummerClass](../Corner/KummerClass.lean) |
 | CuspMatching | 1 | [UnitRoots/OneLevel](OneLevel.lean) → [SheetCentre/Places](../../CuspMatching/SheetCentre/Places.lean) |
 | FewerCusps.lean | 1 | [UnitRoots/OneLevel](OneLevel.lean) → [KummerClasses/FewerCusps](../FewerCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

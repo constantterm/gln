@@ -16,17 +16,50 @@ One exit from this directory is [AdaptedLatticeBasis](AdaptedLatticeBasis.lean),
 
 [UnitaryUniformisation/AdaptedLatticeBasis](AdaptedLatticeBasis.lean) → [HeckeMaps/IsogenyOnPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdaptedLatticeBasis.lean](AdaptedLatticeBasis.lean#L739) at line 739
+## Statement of `wt_cases`
 
-~~~lean
-theorem adaptBasis : AdaptBasis := by
-~~~
+In this directory, [UnitaryUniformisation.AdaptedLatticeBasis](AdaptedLatticeBasis.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentAction.lean](ComponentAction.lean#L653) at line 653
+- $( \mathsf{one} : \mathsf{Bool} )$
 
-~~~lean
-theorem exists_realBasis_int_comb_mem_lattice (c : UnitarySimilitudeSetting F) (x : GUa F) (ε : Fin c.D.g ≃ InfinitePlace F × RankFourIndex) :
-~~~
+- $( i : \mathsf{RankFourIndex} )$
+
+The conclusion is
+
+$$
+\mathsf{wtW} \thinspace \mathsf{one} \thinspace i = 1 \lor \mathsf{wtW} \thinspace \mathsf{one} \thinspace i = 0 \lor \mathsf{wtW} \thinspace \mathsf{one} \thinspace i = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_cases
+    (one : Bool)
+    (i : RankFourIndex) :
+    wtW one i = 1 ∨ wtW one i = 0 ∨ wtW one i = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koecher"]
+    m1["AdaptedLatticeBasis"]
+    m2["IsogenyOnPoints"]
+    m3["Main"]
+    m4["FamilyExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BailyBorel.Koecher](../BailyBorel/Koecher.lean) · [UnitaryUniformisation.AdaptedLatticeBasis](AdaptedLatticeBasis.lean) · [HeckeMaps.IsogenyOnPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) · [BailyBorel.Main](../BailyBorel/Main.lean) · [IntegralModels.FamilyExistence](../IntegralModels/FamilyExistence.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [UnitaryUniformisation/AdaptedLatticeBasis](AdaptedLatticeBasis.lean) → [HeckeMaps/IsogenyOnPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) |
 | UnitaryHeckeMaps | 2 | [UnitaryUniformisation/CoframeAction](CoframeAction.lean) → [UnitaryHeckeMaps/TwistedMarkings](../UnitaryHeckeMaps/TwistedMarkings.lean) |
 | BailyBorel | 1 | [UnitaryUniformisation/AdaptedLatticeBasis](AdaptedLatticeBasis.lean) → [BailyBorel/Main](../BailyBorel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

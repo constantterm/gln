@@ -16,17 +16,45 @@ One exit from this directory is [IntertwinerTensor](IntertwinerTensor.lean), imp
 
 [BigImage/IntertwinerTensor](IntertwinerTensor.lean) → [BigMonodromy/BigImageOnDeepLevels](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntertwinerTensor.lean](IntertwinerTensor.lean#L122) at line 122
+## Statement of `tensor_eq_zero_iff_matrix_map_zero`
 
-~~~lean
-theorem existsIntertwinerTensor_holds : ExistsIntertwinerTensor := by
-~~~
+In this directory, [BigImage.StableSubspaceTrichotomy](StableSubspaceTrichotomy.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MixedSlotWeights.lean](MixedSlotWeights.lean#L197) at line 197
+- $\lbrace D : ( \mathsf{Fin} \thinspace 4 \to m ) \to R \rbrace$
 
-~~~lean
-theorem weightsAndOrdersOfMixedSlots_holds : WeightsAndOrdersOfMixedSlots := by
-~~~
+The conclusion is
+
+$$
+D = 0 \leftrightarrow \forall X , \mathsf{pr} \thinspace D \thinspace X = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_eq_zero_iff_matrix_map_zero
+    {D : (Fin 4 → m) → R} :
+    D = 0 ↔ ∀ X, pr D X = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantProjector"]
+    m1["StableSubspaceTrichotomy"]
+    m2["BigImageTheorems"]
+    m3["BigImageOfMagnus<br/>Representation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BigImage.EquivariantProjector](EquivariantProjector.lean) · [BigImage.StableSubspaceTrichotomy](StableSubspaceTrichotomy.lean) · [BigImage.BigImageTheorems](BigImageTheorems.lean) · [BigMonodromy.BigImageOfMagnusRepresentation](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean)
 
 ## Files here
 
@@ -92,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 17 | [BigImage/BigImageOnOpenSubgroups](BigImageOnOpenSubgroups.lean) → [BigImage/WeilLayersHaveBigImage](../../ProPReciprocityLaw/Eigenforms/BigImage/WeilLayersHaveBigImage.lean) |
 | AtEveryPrime | 7 | [BigImage/IntertwinerTensor](IntertwinerTensor.lean) → [BigImage/IntertwinerTensor](../../AtEveryPrime/ProPGrothendieckConjecture/BigImage/IntertwinerTensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

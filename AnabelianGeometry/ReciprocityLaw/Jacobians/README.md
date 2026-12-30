@@ -16,17 +16,50 @@ One exit from this directory is [Unconditional](Unconditional.lean), imported by
 
 [Jacobians/Unconditional](Unconditional.lean) → [ReciprocityLaw/ComplementsMain](../ComplementsMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L15) at line 15
+## Statement of `pushforwardRel_iff_push_eq`
 
-~~~lean
-theorem quotientOfJacobian_holds : Motives.QuotientOfJacobian :=
-~~~
+In this directory, [Jacobians.Correspondences](Correspondences.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L37) at line 37
+- $\lbrace y : \mathsf{To} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-structure IsJacobian [IsScalarTower K k F] (α : Point A F) (a : ProPGrothendieck.FW.Pl k F → Point A k) :
-~~~
+- $\lbrace x : \mathsf{To} \thinspace k \thinspace F \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ph} \thinspace e \thinspace y \thinspace x \leftrightarrow h . \mathsf{push} \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pushforwardRel_iff_push_eq
+    {y : To k L}
+    {x : To k F} :
+    Ph e y x ↔ h.push y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Correspondences"]
+    m2["Main"]
+    m3["Unconditional"]
+    m4["Values"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Jacobians.Statements](Statements.lean) · [Jacobians.Correspondences](Correspondences.lean) · [Jacobians.Main](Main.lean) · [Jacobians.Unconditional](Unconditional.lean) · [Jacobians.Values](Values.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodReduction | 2 | [Jacobians/AffinePlaces](AffinePlaces.lean) → [GoodReduction/KummerDivisors](../GoodReduction/KummerDivisors.lean) |
 | SectionConjecture | 2 | [Jacobians/Defs](Defs.lean) → [Jacobians/Faltings](../../SectionConjecture/Jacobians/Faltings.lean) |
 | ComplementsMain.lean | 1 | [Jacobians/Unconditional](Unconditional.lean) → [ReciprocityLaw/ComplementsMain](../ComplementsMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

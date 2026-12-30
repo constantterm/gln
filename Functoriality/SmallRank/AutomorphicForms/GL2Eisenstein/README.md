@@ -16,17 +16,49 @@ One exit from this directory is [BottomRowHeight](BottomRowHeight.lean), importe
 
 [GL2Eisenstein/BottomRowHeight](BottomRowHeight.lean) → [LocallySymmetricDeRham/Duality](../../RealGroups/LocallySymmetricDeRham/Duality.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BottomRowHeight.lean](BottomRowHeight.lean#L524) at line 524
+## Statement of `mem_upperTriangularMatrices`
 
-~~~lean
-theorem core (lt : T → ι → ℝ) (ord : T → D) (hl : ∀ a b, lt (a * b) = lt a + lt b) (ho : ∀ a b, ord (a * b) = ord a + ord b)
-~~~
+In this directory, [GL2Eisenstein.ComplexBorelSubgroup](ComplexBorelSubgroup.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexBorelSubgroup.lean](ComplexBorelSubgroup.lean#L497) at line 497
+- $\lbrace Z : I \to \mathsf{M2} \rbrace$
 
-~~~lean
-theorem mem_centralDirections_iff (hN : 0 < N) (x : I → GL (Fin N) ℂ) :
-~~~
+The conclusion is
+
+$$
+Z \in \mathsf{ut} \thinspace I \leftrightarrow \forall i , Z \thinspace i \thinspace 1 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_upperTriangularMatrices
+    {Z : I → M2} :
+    Z ∈ ut I ↔ ∀ i, Z i 1 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductCoefficientSystem"]
+    m1["ComplexBorelSubgroup"]
+    m2["BlockTriangularMatrices"]
+    m3["AdelicHeight"]
+    m4["CoefficientSystem"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MatrixLatticeDatum.ProductCoefficientSystem](../../TraceFormula/MatrixLatticeDatum/ProductCoefficientSystem.lean) · [GL2Eisenstein.ComplexBorelSubgroup](ComplexBorelSubgroup.lean) · [CohomologyU22.BlockTriangularMatrices](../CohomologyU22/BlockTriangularMatrices.lean) · [GL2Eisenstein.AdelicHeight](AdelicHeight.lean) · [ComplexPlace.CoefficientSystem](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/CoefficientSystem.lean) · [CohomologyGL2.Main](../CohomologyGL2/Main.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [GL2Eisenstein/ComplexBorelSubgroup](ComplexBorelSubgroup.lean) → [ComplexPlace/CoefficientSystem](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/CoefficientSystem.lean) |
 | Algebra | 1 | [GL2Eisenstein/BottomRowHeight](BottomRowHeight.lean) → [FiniteAlgebras/IdealsProductZero](../../Algebra/FiniteAlgebras/IdealsProductZero.lean) |
 | ArtinConjecture | 1 | [GL2Eisenstein/ComplexBorelSubgroup](ComplexBorelSubgroup.lean) → [CentralContraction/HorizontalForms](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CentralContraction/HorizontalForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

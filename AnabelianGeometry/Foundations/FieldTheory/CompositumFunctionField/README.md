@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [CompositumFunctionField/Main](Main.lean) → [ConstantBaseChange/FromResidueFields](../../Assembly/ConstantBaseChange/FromResidueFields.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `le_galoisClosureOverAdjoin`
 
-~~~lean
-theorem compositumConstants_proof : CompositumConstants := by
-~~~
+In this directory, [CompositumFunctionField.ClosureFinite](ClosureFinite.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusFixedFinite.lean](FrobeniusFixedFinite.lean#L66) at line 66
+- $\lbrace K^{\prime} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finite_frobenius_pow_fixed_elements {k M E : Type*} [Field k] [Field M] [Field E] [Algebra k M]
-~~~
+- $[ \mathsf{Field} \thinspace K^{\prime} ]$
+
+- $( \mathsf{K2} : \mathbf{N1} \thinspace K^{\prime} \thinspace ( \mathsf{Cl} \thinspace K^{\prime} ) )$
+
+- $( k : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \mathsf{K2} ]$
+
+- $( y : \mathsf{K2} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `galoisClosureOverAdjoin`.
+
+The conclusion is
+
+$$
+\mathsf{K2} \le \mathbf{N2} \thinspace \mathsf{K2} \thinspace k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_galoisClosureOverAdjoin
+    {K' : Type}
+    [Field K']
+    (K2 : IntermediateField K' (Cl K'))
+    (k : Type)
+    [Field k]
+    [Algebra k K2]
+    (y : K2) :
+    K2 ≤ galoisClosureOverAdjoin K2 k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClosureFinite"]
+    m2["ClosureConstants"]
+    m3["Constants"]
+    m4["FourConditions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisClosureCompositum.Defs](../GaloisClosureCompositum/Defs.lean) · [CompositumFunctionField.ClosureFinite](ClosureFinite.lean) · [CompositumFunctionField.ClosureConstants](ClosureConstants.lean) · [CompositumFunctionField.Constants](Constants.lean) · [GaloisClosureCompositum.FourConditions](../GaloisClosureCompositum/FourConditions.lean)
 
 ## Files here
 
@@ -59,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [CompositumFunctionField/Main](Main.lean) → [ConstantBaseChange/FromResidueFields](../../Assembly/ConstantBaseChange/FromResidueFields.lean) |
 | Valuations | 1 | [CompositumFunctionField/FrobeniusFixedFinite](FrobeniusFixedFinite.lean) → [CompositumResidueFields/BaseField](../../Valuations/CompositumResidueFields/BaseField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

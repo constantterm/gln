@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Multipliers/Idea
 
 [Generic/Main](Main.lean) → [IdealMultipliers/Descent](../../IdealMultipliers/Descent.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `rat_of_fixed`
 
-~~~lean
-theorem eventually_small {K : Ground} (O : Origin K) : ∀ᶠ B in atTop, O.Small B := by
-~~~
+In this directory, [Generic.FlagProduct](FlagProduct.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves.lean](Curves.lean#L148) at line 148
+- $( x : S . \mathsf{Fixed} \thinspace X )$
 
-~~~lean
-theorem Separated.isGeneric (h : Separated O B) (p : O.Proper B) (z : Centre K L) : O.IsGeneric z B := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Bases} . \mathsf{Rat} \thinspace S . V . \mathsf{height} \thinspace X \land \mathsf{Bases} . \mathsf{deg} \thinspace S . V . \mathsf{height} \thinspace X = ( S . \mathsf{cls} \thinspace X ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rat_of_fixed
+    (x : S.Fixed X) :
+    Bases.Rat S.V.height X ∧ Bases.deg S.V.height X = (S.cls X).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedSums"]
+    m1["FlagProduct"]
+    m2["CentresAndBalls"]
+    m3["NefClasses"]
+    m4["Separation"]
+    m5["FlagProductSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianFlags.IteratedSums](../../../TameSystems/GaussianFlags/IteratedSums.lean) · [Generic.FlagProduct](FlagProduct.lean) · [Multipliers.CentresAndBalls](../../CentresAndBalls.lean) · [ClassCalculus.NefClasses](../../../BaseChange/ClassCalculus/NefClasses.lean) · [Generic.Separation](Separation.lean) · [Generic.FlagProductSections](../../../../SteinbergRankThree/Descent/Tower/Construction/Balls/Generic/FlagProductSections.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IdealMultipliers | 1 | [Generic/Main](Main.lean) → [IdealMultipliers/Descent](../../IdealMultipliers/Descent.lean) |
 | Main.lean | 1 | [Generic/Main](Main.lean) → [Balls/Main](../Main.lean) |
 | SharedClass | 1 | [Generic/Main](Main.lean) → [SharedClass/Main](../../SharedClass/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ConstantFieldExtension/AutomorphismTransport](C
 
 [ConstantFieldExtension/AutomorphismTransport](ConstantFieldExtension/AutomorphismTransport.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConstantFieldExtension/AutomorphismTransport.lean](ConstantFieldExtension/AutomorphismTransport.lean#L136) at line 136
+## Statement of `mem_iff_fix_primePowRoots`
 
-~~~lean
-theorem nf_of (p : ℕ) [Fact p.Prime] : IndependenceOfFieldAndEmbedding p := by
-~~~
+In this directory, [FourPuncturedLine.CuspCentraliserFixesRoots](CuspCentraliserFixesRoots.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFieldExtension/AlgebraicPointsStatements.lean](ConstantFieldExtension/AlgebraicPointsStatements.lean#L10) at line 10
+- $( e : j \thinspace u = X . M . j \thinspace q )$
 
-~~~lean
-def IsContinuousCyclotomicCocycle : Prop := Continuous a ∧ ∀ g h, a (g * h) = a g + cy p ℚ K g * a h
-~~~
+The conclusion is
+
+$$
+q \in X . \Phi . N \leftrightarrow \forall y \in \mathsf{primePowRoots} \thinspace p \thinspace t , u \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_fix_primePowRoots
+    (e : j u = X.M.j q) :
+    q ∈ X.Φ.N ↔ ∀ y ∈ primePowRoots p t, u y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerRoots"]
+    m1["CuspCentraliser<br/>FixesRoots"]
+    m2["ConditionalAssembly"]
+    m3["Main"]
+    m4["PlaceOverPrime"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FourPuncturedLine.KummerRoots](KummerRoots.lean) · [FourPuncturedLine.CuspCentraliserFixesRoots](CuspCentraliserFixesRoots.lean) · [FourPuncturedLine.ConditionalAssembly](ConditionalAssembly.lean) · [FourPuncturedLine.Main](Main.lean) · [ConstantFieldExtension.PlaceOverPrime](ConstantFieldExtension/PlaceOverPrime.lean)
 
 ## Subdirectories
 
@@ -102,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reductions | 13 | [ConstantFieldExtension/AlgebraicPointsStatements](ConstantFieldExtension/AlgebraicPointsStatements.lean) → [Part06/Statements](../Reductions/Part06/Statements.lean) |
 | Curves | 6 | [FourPuncturedLine/CentralisingLifts](CentralisingLifts.lean) → [Section12/Lemmas](../Curves/LemmasTwenty/Section12/Lemmas.lean) |
 | LemmasTwo | 4 | [ConstantFieldExtension/AutomorphismTransport](ConstantFieldExtension/AutomorphismTransport.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

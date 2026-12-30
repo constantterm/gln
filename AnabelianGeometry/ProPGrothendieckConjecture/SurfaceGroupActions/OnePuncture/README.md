@@ -16,17 +16,51 @@ One exit from this directory is [Curves/Part03](Curves/Part03.lean), imported by
 
 [Curves/Part03](Curves/Part03.lean) → [HodgeTateWeights/AbelianWeights](../../../ReciprocityLaw/HodgeTateWeights/AbelianWeights.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curves/Part03.lean](Curves/Part03.lean#L35) at line 35
+## Statement of `Pl_top_zero_iff_eq_zero`
 
-~~~lean
-theorem onePunctureCurves_LQ_holds : CentralInertiaQuotient := by
-~~~
+In this subtree, [LieElements.DualOperator](LieElements/DualOperator.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/NormalClosureDefs.lean](Assembly/NormalClosureDefs.lean#L8) at line 8
+- $\lbrace f : X . F \rbrace$
 
-~~~lean
-def Kx {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (x : Q) : Subgroup Q := (Subgroup.normalClosure {x}).topologicalClosure
-~~~
+Here $\mathbf{N1}$ denotes `IsKilledByIteratedDifferences`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \top \thinspace 0 \thinspace f \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pl_top_zero_iff_eq_zero
+    {f : X.F} :
+    IsKilledByIteratedDifferences ⊤ 0 f ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTermStatements"]
+    m1["DualOperator"]
+    m2["TensorAlgebraPairing"]
+    m3["LoopLeadingTerm"]
+    m4["DerivationPairing"]
+    m5["WordOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.LeadingTermStatements](../LeadingTermStatements.lean) · [LieElements.DualOperator](LieElements/DualOperator.lean) · [UnipotentFunctions.TensorAlgebraPairing](../UnipotentFunctions/TensorAlgebraPairing.lean) · [LieElements.LoopLeadingTerm](LieElements/LoopLeadingTerm.lean) · [LieElements.DerivationPairing](LieElements/DerivationPairing.lean) · [GenusZero.WordOperators](../GenusZero/WordOperators.lean)
 
 ## Subdirectories
 
@@ -64,5 +98,3 @@ def Kx {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (x : Q) 
 | GenusZero | 6 | [Curves/Part03](Curves/Part03.lean) → [Assembly/Part02](../GenusZero/Assembly/Part02.lean) |
 | IrreducibleLayers | 3 | [Curves/Part01](Curves/Part01.lean) → [Levels/WholeGroup](../../IrreducibleLayers/Levels/WholeGroup.lean) |
 | LemmasTwo | 2 | [Curves/FundamentalGroup](Curves/FundamentalGroup.lean) → [Lemmas/Part24](../../LemmasTwo/Part26/Part11/Lemmas/Part24.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [LocalLevelBound/Statement](Statement.lean) → [LocalLevelBound/Injectivity](../Proofs/LocalLevelBound/Injectivity.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `ord_uniq`
 
-~~~lean
-def Ord (c : ℤ → ℂ) (a : ℤ) : Prop := c (-a) ≠ 0 ∧ ∀ e < -a, c e = 0
-~~~
+In a related module on the import path, [LocalLevelBound.AdditiveCharacterConductor](../Proofs/LocalLevelBound/AdditiveCharacterConductor.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathbb{Z} \to \mathbb{C} \rbrace$
+
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
+
+- $( \mathsf{ha} : \mathsf{Ord} \thinspace c \thinspace a )$
+
+- $( \mathsf{hb} : \mathsf{Ord} \thinspace c \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_uniq
+    {c : ℤ → ℂ}
+    {a b : ℤ}
+    (ha : Ord c a)
+    (hb : Ord c b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLevel<br/>Bound.Statement"]
+    m1["AdditiveCharacter<br/>Conductor"]
+    m2["SphericalHeckeOperators"]
+    m3["WhittakerCutoff"]
+    m4["StandardFunctional<br/>Equation.Statement"]
+    m5["Injectivity"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[LocalLevelBound.Statement](Statement.lean) · [LocalLevelBound.AdditiveCharacterConductor](../Proofs/LocalLevelBound/AdditiveCharacterConductor.lean) · [LocalZetaFunction.SphericalHeckeOperators](../LocalZetaFunction/SphericalHeckeOperators.lean) · [RecurrencesAndSeparation.WhittakerCutoff](../RecurrencesAndSeparation/WhittakerCutoff.lean) · [StandardFunctionalEquation.Statement](../StandardFunctionalEquation/Statement.lean) · [LocalLevelBound.Injectivity](../Proofs/LocalLevelBound/Injectivity.lean)
 
 ## Files here
 
@@ -49,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 13 | [LocalLevelBound/Statement](Statement.lean) → [LocalLevelBound/CommonLevel](../Proofs/LocalLevelBound/CommonLevel.lean) |
 | NumberFields | 2 | [LocalLevelBound/Statement](Statement.lean) → [CompletionsAndLevels/Statement](../NumberFields/LFunctions/CompletionsAndLevels/Statement.lean) |
 | RankinSelbergExplicitLevels | 1 | [LocalLevelBound/Statement](Statement.lean) → [RankinSelbergExplicitLevels/Statement](../RankinSelbergExplicitLevels/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [GenusZeroDecomposition](GenusZeroDecomposition.
 
 [Statements/GenusZeroDecomposition](GenusZeroDecomposition.lean) → [DecompositionGroup/ActionOnConstants](../../Valuations/DecompositionGroup/ActionOnConstants.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusZeroDecomposition.lean](GenusZeroDecomposition.lean#L13) at line 13
+## Statement of `geometricAut_fix_tM`
 
-~~~lean
-def LeafA1 : Prop := ∀ (p l n : ℕ) (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-~~~
+In a related module on the import path, [DecompositionGroup.GeometricAutomorphism](../../Valuations/DecompositionGroup/GeometricAutomorphism.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusZero.lean](GenusZero.lean#L18) at line 18
+- $( \tau : \mathbf{N1} \thinspace l \thinspace a )$
 
-~~~lean
-def LocalMarkingIsFrobeniusDatum (π : E →* HE.GK K) (c : Fin n → π.ker) (PL : Set (ValuationSubring (HE.Cl K)))
-~~~
+Here $\mathbf{N1}$ denotes `MarkedLineGaloisGroup`.
+
+The conclusion is
+
+$$
+\tau \thinspace ( \mathsf{tM} \thinspace l \thinspace a ) = \mathsf{tM} \thinspace l \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricAut_fix_tM
+    (τ : MarkedLineGaloisGroup l a) :
+    τ (tM l a) = tM l a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZeroDecomposition"]
+    m1["GeometricAutomorphism"]
+    m2["GenusZero"]
+    m3["ActionOnConstants"]
+    m4["FixesConstants"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.GenusZeroDecomposition](GenusZeroDecomposition.lean) · [DecompositionGroup.GeometricAutomorphism](../../Valuations/DecompositionGroup/GeometricAutomorphism.lean) · [Statements.GenusZero](GenusZero.lean) · [DecompositionGroup.ActionOnConstants](../../Valuations/DecompositionGroup/ActionOnConstants.lean) · [DecompositionGroup.FixesConstants](../../Valuations/DecompositionGroup/FixesConstants.lean) · [DecompositionGroup.Statement](../../Valuations/DecompositionGroup/Statement.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [Statements/AllGenera](AllGenera.lean) → [CanonicalGenerators/FirstCusp](../../FundamentalGroups/CanonicalGenerators/FirstCusp.lean) |
 | MarkedCurves | 2 | [Statements/GenusZero](GenusZero.lean) → [MarkedCurves/InnerActionSubgroup](../MarkedCurves/InnerActionSubgroup.lean) |
 | CurveTypes | 1 | [Statements/AllGenera](AllGenera.lean) → [CurveTypes/ProperCase](../CurveTypes/ProperCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

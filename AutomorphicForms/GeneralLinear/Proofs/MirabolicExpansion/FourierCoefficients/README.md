@@ -16,17 +16,59 @@ One exit from this directory is [Part05](Part05.lean), imported by [EigenvectorF
 
 [FourierCoefficients/Part05](Part05.lean) → [HeckeOperators/CosetRepresentatives](../../EigenvectorFromZeros/HeckeOperators/CosetRepresentatives.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L18) at line 18
+## Statement of `col_zero`
 
-~~~lean
-theorem main : SymmetricFunctions.St_cos → St_co1 → CoefficientSatakeParameters := by
-~~~
+In this directory, [FourierCoefficients.Part04](Part04.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneStep.lean](OneStep.lean#L140) at line 140
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → St_co1 := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : \mathsf{MatApi} \thinspace R \thinspace n )$
+
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{col} \thinspace l \thinspace ( 0 : \mathsf{Fin} \thinspace l \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_zero
+    {R : Type}
+    [CommRing R]
+    {n : ℕ}
+    (hm : MatApi R n)
+    (l : ℕ) :
+    (col l (0 : Fin l → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part04"]
+    m2["ExpansionOneStep"]
+    m3["Main"]
+    m4["CuspForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MirabolicExpansion.Statement](../../../MirabolicExpansion/Statement.lean) · [FourierCoefficients.Part04](Part04.lean) · [FourierCoefficients.ExpansionOneStep](../../EisensteinSums/FourierCoefficients/ExpansionOneStep.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [Admissibility.CuspForms](../../LocalZetaFunction/Admissibility/CuspForms.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 4 | [FourierCoefficients/Invariance](Invariance.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | LocalZetaFunction | 3 | [FourierCoefficients/Invariance](Invariance.lean) → [Admissibility/CuspForms](../../LocalZetaFunction/Admissibility/CuspForms.lean) |
 | RecurrencesAndSeparation | 2 | [FourierCoefficients/Invariance](Invariance.lean) → [WhittakerFunctions/CoefficientConjugation](../../RecurrencesAndSeparation/WhittakerFunctions/CoefficientConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

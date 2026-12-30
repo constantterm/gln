@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Operators/EulerC
 
 [GaussianSeries/Main](Main.lean) → [EulerCycles/RationalPointSeries](../RationalPointSeries.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L183) at line 183
+## Statement of `hom_eq_top`
 
-~~~lean
-theorem main (lop : IsCriticalRigidDominant 𝒱 w 𝔰.s) : ∃ G β : List (MatrixSiteVertex k K N) → (Mat K N N → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p],
-~~~
+In this directory, [GaussianSeries.HomSubspaces](HomSubspaces.lean#L145) gives the following theorem. Section variables and instances remain in scope.
 
-From [Fraction.lean](Fraction.lean#L123) at line 123
+The conclusion is
 
-~~~lean
-theorem IsFr.entry (lop : IsCriticalRigidDominant 𝒱 w 𝔰.s) (E : Ent 𝒦 𝒱) : ∃ x : Data p (Idx F N) d d', 𝔈.pull (𝔰.chart N) (vec 𝔰 w (E.wl Q.ι)) = x.vec Q 𝔰.s ∧
-~~~
+$$
+\mathsf{hom} \thinspace k \thinspace F = \top \leftrightarrow F = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_eq_top :
+    hom k F = ⊤ ↔ F = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SublatticeLists"]
+    m1["HomSubspaces"]
+    m2["Components"]
+    m3["KernelDefs"]
+    m4["RelativeCocycle"]
+    m5["SymbolVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianSeries.SublatticeLists](SublatticeLists.lean) · [GaussianSeries.HomSubspaces](HomSubspaces.lean) · [Local.Components](../../../../Complexes/OrdinaryChains/Local/Components.lean) · [ZetaOperator.KernelDefs](../../../../../SolubleLayers/LinearMethod/ZetaOperator/KernelDefs.lean) · [GaussianSeries.RelativeCocycle](RelativeCocycle.lean) · [GaussianSeries.SymbolVanishing](SymbolVanishing.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankOneMainConjecture | 1 | [GaussianSeries/Main](Main.lean) → [HeckeSeries/Terms](../../RankOneMainConjecture/HeckeSeries/Terms.lean) |
 | RationalPointSeries.lean | 1 | [GaussianSeries/Main](Main.lean) → [EulerCycles/RationalPointSeries](../RationalPointSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

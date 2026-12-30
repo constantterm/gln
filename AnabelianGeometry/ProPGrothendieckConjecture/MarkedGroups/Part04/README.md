@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [Part04/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `lc_holds`
 
-~~~lean
-theorem lc_holds : LC := by
-~~~
+In this directory, [Part04.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{LC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_holds :
+    LC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part04.Main"]
+    m2["DoubleDefs"]
+    m3["FundamentalGroup"]
+    m4["FramesAnd<br/>Derivations.Main"]
+    m5["ImageOfGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.Part03](../../SurfaceGroupActions/OnePuncture/Curves/Part03.lean) · [Part04.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [Curves.FundamentalGroup](../../SurfaceGroupActions/OnePuncture/Curves/FundamentalGroup.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean) · [GraphsOfGroups.ImageOfGraph](../GraphsOfGroups/ImageOfGraph.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FramesAndDerivations | 1 | [Part04/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | GraphsOfGroups | 1 | [Part04/Main](Main.lean) → [GraphsOfGroups/ImageOfGraph](../GraphsOfGroups/ImageOfGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

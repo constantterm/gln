@@ -16,17 +16,60 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [ClosedSu
 
 [TowerPoints/Assembly](Assembly.lean) → [NonsplitClasses/TowerAndPoints](../NonsplitClasses/TowerAndPoints.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L404) at line 404
+## Statement of `mem_algebraicForms_congr_atEveryPrime`
 
-~~~lean
-theorem top_C3_atEveryPrime (h : TowerPointHypothesesAtEveryPrime p) (hP : SectionGivesBlock₂AtEveryPrime p) : TowerFormsPoints.AlgebraicFormsSpanAtEveryPrime p ∧ TowerFormsPoints.GeneratorsOpenStabilis…
-~~~
+In this directory, [TowerPoints.FormPullback](FormPullback.lean#L717) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L445) at line 445
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem pt_main_atEveryPrime : ClassPointsOfHypothesesAtEveryPrime p := by
-~~~
+- $\lbrace w \thinspace w^{\prime} : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( \mathsf{hw} : w \in \mathbf{N2} \thinspace A \thinspace V )$
+
+- $( h : \forall v \in V , w \thinspace v = w^{\prime} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `CrossedWeightOneHomsAtEveryPrime`.
+
+The conclusion is
+
+$$
+w^{\prime} \in \mathbf{N2} \thinspace A \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_algebraicForms_congr_atEveryPrime
+    {V : Subgroup X.F}
+    {w w' : X.F → ℂ_[p]}
+    (hw : w ∈ CrossedWeightOneHomsAtEveryPrime A V)
+    (h : ∀ v ∈ V, w v = w' v) :
+    w' ∈ CrossedWeightOneHomsAtEveryPrime A V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.TowerPoints.FormPullback"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.TowerPoints.FormPullback"]
+    m2["ClosedGroupPair"]
+    m3["Statement"]
+    m4["HyperplanePoint"]
+    m5["ClassFromTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerPoints.FormPullback](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/TowerPoints/FormPullback.lean) · [TowerPoints.FormPullback](FormPullback.lean) · [ClosedSurfaceGroups.ClosedGroupPair](../../../ClosedSurfaceGroups/ClosedGroupPair.lean) · [LevelTower.Statement](../LevelTower/Statement.lean) · [TowerPoints.HyperplanePoint](HyperplanePoint.lean) · [LevelTower.ClassFromTower](../LevelTower/ClassFromTower.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelTower | 2 | [TowerPoints/FormPullback](FormPullback.lean) → [LevelTower/ClassFromTower](../LevelTower/ClassFromTower.lean) |
 | NonsplitClasses | 2 | [TowerPoints/Assembly](Assembly.lean) → [NonsplitClasses/TowerAndPoints](../NonsplitClasses/TowerAndPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

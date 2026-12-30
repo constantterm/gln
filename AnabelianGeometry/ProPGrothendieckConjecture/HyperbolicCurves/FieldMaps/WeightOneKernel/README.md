@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [WeightOneKernel/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `y0_st`
 
-~~~lean
-theorem y0_of (hY : ProPGrothendieck.HyperbolicCurves.CharacterDiscOfFreeGroup ∧ ProPGrothendieck.HyperbolicCurves.ProperRingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.ProperSmallGrowthVanishing ∧…
-~~~
+In this directory, [WeightOneKernel.Elements](Elements.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elements.lean](Elements.lean#L93) at line 93
+- $( \mathsf{ch} : \mathbf{N1} \thinspace O )$
 
-~~~lean
-theorem y0_kl (ch : SubgroupLayerCondition O) (o : IsOpen (O : Set Y.Q)) {u} (m : u ∈ weightOneKernelSet A O) : u ∈ CommonHomKernel O {l | A.HasWeight₂ O 1 l} :=
-~~~
+- $( g : A . \mathbf{N2} \thinspace s \thinspace \kappa )$
+
+- $\lbrace u \rbrace$
+
+- $( m : u \in \mathbf{N3} \thinspace A \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `SubgroupLayerCondition`, $\mathbf{N2}$ denotes `IsCompatibleAutomorphismPair`, $\mathbf{N3}$ denotes `weightOneKernelSet`.
+
+The conclusion is
+
+$$
+\kappa \thinspace u \in \mathbf{N3} \thinspace A \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y0_st
+    (ch : SubgroupLayerCondition O)
+    (g : A.IsCompatibleAutomorphismPair s κ)
+    {u}
+    (m : u ∈ weightOneKernelSet A O) :
+    κ u ∈ weightOneKernelSet A O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["Elements"]
+    m2["TateWeightVectors"]
+    m3["CocycleFamily"]
+    m4["NonvanishingForms"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.Determinant](../../AffineCurves/Weights/Determinant.lean) · [WeightOneKernel.Elements](Elements.lean) · [DiscBounds.TateWeightVectors](../../DiscBounds/TateWeightVectors.lean) · [ProperCurves.CocycleFamily](../../ProperCurves/CocycleFamily.lean) · [WeightOneKernel.NonvanishingForms](NonvanishingForms.lean) · [Subdisc.Basic](../../MetabelianUnipotent/Subdisc/Basic.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [WeightOneKernel/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
 | MetabelianUnipotent | 1 | [WeightOneKernel/Elements](Elements.lean) → [Subdisc/Basic](../../MetabelianUnipotent/Subdisc/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

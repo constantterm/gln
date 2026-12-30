@@ -16,17 +16,49 @@ One exit from this directory is [LeviSubgroups](LeviSubgroups.lean), imported by
 
 [BernsteinBlocks/LeviSubgroups](LeviSubgroups.lean) → [Temperedness/CommutingEndomorphismGrowth](../../AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeviSubgroups.lean](LeviSubgroups.lean#L1662) at line 1662
+## Statement of `cw_mem_J_iff`
 
-~~~lean
-theorem IsLeviIdentification.key (L : IsLeviIdentification D DM j ν lam μ) (L' : IsLeviIdentification D DM j ν lam μ') (hs : Smooth σ) (hc : DM.Cusp σ) (hp : IsSymmetricCentralElement lam p) (x) :
-~~~
+In this directory, [BernsteinBlocks.LeviSubgroups](LeviSubgroups.lean#L217) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedSubquotients.lean](InducedSubquotients.lean#L1350) at line 1350
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem inBern0 : WhittakerFunctionals.BernsteinCentreOfBlock n v := fun 𝔤 sc => by
-~~~
+The conclusion is
+
+$$
+\mathsf{cw} \thinspace h \thinspace h^{\prime} \thinspace g \thinspace x \in \mathsf{DM} . J \thinspace m \leftrightarrow x \in \mathsf{DM}^{\prime} . J \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cw_mem_J_iff
+    {x} :
+    cw h h' g x ∈ DM.J m ↔ x ∈ DM'.J m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingNilpotents"]
+    m1["LeviSubgroups"]
+    m2["GenericSupport"]
+    m3["InducedSubquotients"]
+    m4["Commuting<br/>EndomorphismGrowth"]
+    m5["JacquetModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BernsteinBlocks.CommutingNilpotents](CommutingNilpotents.lean) · [BernsteinBlocks.LeviSubgroups](LeviSubgroups.lean) · [JacquetModules.GenericSupport](../JacquetModules/GenericSupport.lean) · [BernsteinBlocks.InducedSubquotients](InducedSubquotients.lean) · [Temperedness.CommutingEndomorphismGrowth](../../AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) · [GenericRepresentations.JacquetModules](../GenericRepresentations/JacquetModules.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [BernsteinBlocks/LeviSubgroups](LeviSubgroups.lean) → [Segments/CompactCentralElement](../../../Statements/PadicGroups/Segments/CompactCentralElement.lean) |
 | Assembly | 1 | [BernsteinBlocks/InducedSubquotients](InducedSubquotients.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | AutomorphicForms | 1 | [BernsteinBlocks/LeviSubgroups](LeviSubgroups.lean) → [Temperedness/CommutingEndomorphismGrowth](../../AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

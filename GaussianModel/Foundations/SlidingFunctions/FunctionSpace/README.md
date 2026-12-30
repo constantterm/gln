@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [FunctionSpace/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `mem_sliding`
 
-~~~lean
-theorem Tower.hasCoherence {N : ℕ} (p : 0 < N) : T.HasCoherence c (fun ζ => M.form 0 (T.galois ζ)) N := by
-~~~
+In this directory, [FunctionSpace.Linear](Linear.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-class Space : Prop where
-~~~
+$$
+\varphi \in T . \mathsf{sliding} \thinspace c \thinspace M \leftrightarrow T . \mathsf{Slide} \thinspace c \thinspace M \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sliding :
+    φ ∈ T.sliding c M ↔ T.Slide c M φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["Linear"]
+    m2["Continuous"]
+    m3["Coherence"]
+    m4["Dimension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionSpace.Constructions](Constructions.lean) · [FunctionSpace.Linear](Linear.lean) · [FunctionSpace.Continuous](Continuous.lean) · [FunctionSpace.Coherence](Coherence.lean) · [Packets.Dimension](../Packets/Dimension.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [FunctionSpace/NearIdentitySets](NearIdentitySets.lean) → [YoungMeasures/Main](../../../FiniteCovers/Rigidity/YoungMeasures/Main.lean) |
 | Packets | 2 | [FunctionSpace/Linear](Linear.lean) → [Packets/Dimension](../Packets/Dimension.lean) |
 | Assembly | 1 | [FunctionSpace/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

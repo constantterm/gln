@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PrimeTwo/ThetaFo
 
 [Conjugates/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `generator_mem`
 
-~~~lean
-theorem inertiaRepresents (congruences : CongruencesRepresent ι) : InertiaRepresents ι := by
-~~~
+In this directory, [Conjugates.Cotangent](Cotangent.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L153) at line 153
+- $( G : \mathsf{Generates} \thinspace \iota \thinspace \Omega \thinspace w )$
 
-~~~lean
-theorem map_frameGerm (s) :
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+w \thinspace i \in \mathsf{ofDegree} \thinspace \Omega \thinspace 1 \land \mathsf{SupLE} \thinspace \iota \thinspace 1 \thinspace ( w \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generator_mem
+    (G : Generates ι Ω w)
+    (i) :
+    w i ∈ ofDegree Ω 1 ∧ SupLE ι 1 (w i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Cotangent"]
+    m2["Jets"]
+    m3["Immersion"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFormalGroup.Basic](../Basic.lean) · [Conjugates.Cotangent](Cotangent.lean) · [Conjugates.Jets](Jets.lean) · [ThetaFormalGroup.Immersion](../Immersion.lean) · [Conjugates.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Conjugates/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [MattuckTheorem/D
 
 [Extension/Main](Main.lean) → [Descent/FromCompleteField](../../MattuckTheorem/Descent/FromCompleteField.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `ext_of`
 
-~~~lean
-theorem ext_of {k : Type} [Field k] [IsAlgClosed k] [CharZero k] (X : Cv k) : ExtensionStatement X := by
-~~~
+In this directory, [Extension.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $[ \mathsf{CharZero} \thinspace k ]$
+
+- $( X : \mathsf{Cv} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `ExtensionStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_of
+    {k : Type}
+    [Field k]
+    [IsAlgClosed k]
+    [CharZero k]
+    (X : Cv k) :
+    ExtensionStatement X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantFieldExtension"]
+    m1["Main"]
+    m2["Statement"]
+    m3["FromCompleteField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionFields.ConstantFieldExtension](../../FunctionFields/ConstantFieldExtension.lean) · [Extension.Main](Main.lean) · [GoodReduction.Statement](../Statement.lean) · [Descent.FromCompleteField](../../MattuckTheorem/Descent/FromCompleteField.lean)
 
 ## Files here
 
@@ -46,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [Extension/Main](Main.lean) → [Descent/FromCompleteField](../../MattuckTheorem/Descent/FromCompleteField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

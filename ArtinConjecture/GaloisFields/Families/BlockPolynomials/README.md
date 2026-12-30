@@ -16,17 +16,46 @@ One exit from this directory is [DegreeOnePlaces](DegreeOnePlaces.lean), importe
 
 [BlockPolynomials/DegreeOnePlaces](DegreeOnePlaces.lean) → [LocalOperators/Injectivity](../../HeckeAlgebras/LocalOperators/Injectivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePlaces.lean](DegreeOnePlaces.lean#L128) at line 128
+## Statement of `beta_succ`
 
-~~~lean
-theorem ex_unif (hL : LocalCorrespondence.LLC) {ar : LocalCorrespondence.ArtinMapFamily} (hA : LocalCorrespondence.IsArt ar) {n : ℕ} {i : Fin D.r} {w : RamanujanSelberg.Pl D.K}
-~~~
+In this directory, [BlockPolynomials.Main](Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L87) at line 87
+The conclusion is
 
-~~~lean
-theorem blockPolynomialsStatement_holds : ArtinGalois.Fam.N_F8_2a := by
-~~~
+$$
+\exists m , D . \beta = m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beta_succ :
+    ∃ m, D.β = m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArbitraryFrobenius"]
+    m1["Main"]
+    m2["Implications"]
+    m3["FirstConclusion"]
+    m4["FixedPrimesPreliminaries"]
+    m5["EulerOrdinary"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockPolynomials.ArbitraryFrobenius](ArbitraryFrobenius.lean) · [BlockPolynomials.Main](Main.lean) · [FamilyAssembly.Implications](../../Statements/FamilyAssembly/Implications.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [PatchedFamilies.EulerOrdinary](../../../SolubleLayers/LinearMethod/PatchedFamilies/EulerOrdinary.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [BlockPolynomials/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | AutomorphicForms | 1 | [BlockPolynomials/DegreeOnePlaces](DegreeOnePlaces.lean) → [ParametersAboveP/SplitDegree](../../AutomorphicForms/ParametersAboveP/SplitDegree.lean) |
 | AuxiliaryPlaces | 1 | [BlockPolynomials/Existence](Existence.lean) → [AuxiliaryPlaces/ParameterFrames](../AuxiliaryPlaces/ParameterFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

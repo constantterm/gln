@@ -16,17 +16,51 @@ One exit from this directory is [LocalResidues/FullStatement](LocalResidues/Full
 
 [LocalResidues/FullStatement](LocalResidues/FullStatement.lean) → [TorsorsToCurve/Statement](../../GaussFields/TorsorsToCurve/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalResidues/FullStatement.lean](LocalResidues/FullStatement.lean#L11) at line 11
+## Statement of `exists_ne_zero_valuation_aeval_lt_one`
 
-~~~lean
-def abAB_one (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] (d : ℕ) (HH : Type)
-~~~
+In this subtree, [Residues.RegularFormResidue](Residues/RegularFormResidue.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalResidues/FullStatementProof.lean](LocalResidues/FullStatementProof.lean#L97) at line 97
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem abAB_whole_thm : abAB_whole := by
-~~~
+- $\lbrace g : F \rbrace$
+
+- $( \mathsf{hg} : g \in V . 1 )$
+
+The conclusion is
+
+$$
+\exists R : k [ X ] , R \ne 0 \land V . 1 . \mathsf{valuation} \thinspace ( \mathsf{aeval} \thinspace g \thinspace R ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_valuation_aeval_lt_one
+    (V : Place k F)
+    {g : F}
+    (hg : g ∈ V.1) :
+    ∃ R : k[X], R ≠ 0 ∧ V.1.valuation (aeval g R) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniformiser<br/>DerivativeDlog"]
+    m1["RegularFormResidue"]
+    m2["HighOrderVanishing"]
+    m3["ResidueChangeOfVariable"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Residues.UniformiserDerivativeDlog](../Foundations/Residues/UniformiserDerivativeDlog.lean) · [Residues.RegularFormResidue](Residues/RegularFormResidue.lean) · [LocalResidues.HighOrderVanishing](LocalResidues/HighOrderVanishing.lean) · [LocalResidues.ResidueChangeOfVariable](LocalResidues/ResidueChangeOfVariable.lean)
 
 ## Subdirectories
 
@@ -54,5 +88,3 @@ theorem abAB_whole_thm : abAB_whole := by
 | --- | ---: | --- |
 | GaussFields | 2 | [LocalResidues/FullStatement](LocalResidues/FullStatement.lean) → [TorsorsToCurve/Statement](../../GaussFields/TorsorsToCurve/Statement.lean) |
 | AbelRelationChowForm | 1 | [LocalResidues/FullStatementProof](LocalResidues/FullStatementProof.lean) → [AbelConverseData/Defs](../../AbelRelationChowForm/AbelConverseData/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

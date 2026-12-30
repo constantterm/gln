@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GammaSpaces/Homo
 
 [EilenbergMacLane/Main](Main.lean) → [HomotopyCategory/EilenbergMacLane](../HomotopyCategory/EilenbergMacLane.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `connMap_f_iff`
 
-~~~lean
-theorem bijective_em (adj : lin (ZMod p) ⊣ GammaSpaceModel.em (ZMod p)) (X : I ⥤ GSp) (N : I ⥤ SimplicialObject (ModuleCat.{0} (ZMod p))) :
-~~~
+In a related module on the import path, [Simplicial.DiagonalLemma](../Simplicial/DiagonalLemma.lean#L312) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimplicialHomotopyEquivalence.lean](SimplicialHomotopyEquivalence.lean#L17) at line 17
+- $( c : \mathbb{N} )$
 
-~~~lean
-theorem exists_sHtpy [∀ V : A, Projective V] {X Y : SimplicialObject A} (f : X ⟶ Y) (hf : QuasiIso ((alternatingFaceMapComplex A).map f)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ConnMap} \thinspace c \thinspace S . f \leftrightarrow \forall i \lt c , \mathsf{IsZero} \thinspace ( S . X_{3} . \mathsf{homology} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma connMap_f_iff
+    (c : ℕ) :
+    ConnMap c S.f ↔ ∀ i < c, IsZero (S.X₃.homology i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalLemma"]
+    m1["SimplicialHomotopy<br/>Equivalence"]
+    m2["Main"]
+    m3["Defs"]
+    m4["MayerVietoris"]
+    m5["PerfectSimplicialModules"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Simplicial.DiagonalLemma](../Simplicial/DiagonalLemma.lean) · [EilenbergMacLane.SimplicialHomotopyEquivalence](SimplicialHomotopyEquivalence.lean) · [EilenbergMacLane.Main](Main.lean) · [Foundations.Defs](../Foundations/Defs.lean) · [CellAttachment.MayerVietoris](../CellAttachment/MayerVietoris.lean) · [Duality.PerfectSimplicialModules](../Duality/PerfectSimplicialModules.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomotopyCategory | 1 | [EilenbergMacLane/Main](Main.lean) → [HomotopyCategory/EilenbergMacLane](../HomotopyCategory/EilenbergMacLane.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

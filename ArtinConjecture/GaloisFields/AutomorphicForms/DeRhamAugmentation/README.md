@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DeRhamAugmentation/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `finitePart_finiteInclusion`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.deRhamAugmentation_holds : ArtinGalois.HarmonicFormComparison.DeRhamAugmentation := by
-~~~
+In this directory, [DeRhamAugmentation.FinitePart](FinitePart.lean#L133) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanComponents.lean](ArchimedeanComponents.lean#L347) at line 347
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-lemma twistedCoordHom_iKA (ι : D.K →+* ℂ) (γ : GL (Fin D.N) D.K) :
-~~~
+Here $\mathbf{N1}$ denotes `adelicFinitePart`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace ( \mathsf{p1} \thinspace D \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma finitePart_finiteInclusion
+    (g : FiniteAdelicGL₁₁ D) :
+    adelicFinitePart D (p1 D g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedZeroForms"]
+    m1["FinitePart"]
+    m2["Main"]
+    m3["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DeRhamAugmentation.ClosedZeroForms](ClosedZeroForms.lean) · [DeRhamAugmentation.FinitePart](FinitePart.lean) · [DeRhamAugmentation.Main](Main.lean) · [SignLemma.FromHypotheses](../SignLemma/FromHypotheses.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantTwist | 2 | [DeRhamAugmentation/AugmentationClosed](AugmentationClosed.lean) → [DeterminantTwist/IntertwiningDerivative](../DeterminantTwist/IntertwiningDerivative.lean) |
 | FormTransport | 1 | [DeRhamAugmentation/ArchimedeanComponents](ArchimedeanComponents.lean) → [FormTransport/UnconjugatedIdentification](../FormTransport/UnconjugatedIdentification.lean) |
 | HarmonicForms | 1 | [DeRhamAugmentation/ArchimedeanComponents](ArchimedeanComponents.lean) → [HarmonicForms/TranslationHecke](../HarmonicForms/TranslationHecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

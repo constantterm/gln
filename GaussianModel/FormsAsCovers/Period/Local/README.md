@@ -16,17 +16,44 @@ One exit from this directory is [DisjointFibres](DisjointFibres.lean), imported 
 
 [Local/DisjointFibres](DisjointFibres.lean) → [TotalSpace/Main](../../SheafTests/TotalSpace/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DisjointFibres.lean](DisjointFibres.lean#L32) at line 32
+## Statement of `Divides.all`
 
-~~~lean
-theorem areFibres_legs [IsPrincipalIdealRing (𝓞 (Fld n))] {P : Type} [Divisors P] {x : P → Pair n} (h : Tests.Flat.IsUnits fun p => (x p).chain) :
-~~~
+In this directory, [Local.Completion](Completion.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [InverseOfDirectImage.lean](InverseOfDirectImage.lean#L84) at line 84
+The conclusion is
 
-~~~lean
-theorem IsRestriction.embeds (o : IsRestriction φ i K K') (p : 0 ≤ K'.ord g) (h : Completes φ (K'.form g) (K.form (φ.deg g))) {n n'} (reg : RegularFrom 𝔸 n) (reg' : RegularFrom 𝔸' n') :
-~~~
+$$
+\mathsf{Divides} \thinspace F \thinspace w \thinspace 0 \thinspace 1 \to t \in F . \mathsf{sec} \thinspace D \to \mathsf{Divides} \thinspace F \thinspace w \thinspace D \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Divides.all :
+    Divides F w 0 1 → t ∈ F.sec D → Divides F w D t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseOfDirectImage"]
+    m1["Completion"]
+    m2["Fibre"]
+    m3["FibreCompletion"]
+    m4["FibreComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Local.InverseOfDirectImage](InverseOfDirectImage.lean) · [Local.Completion](Completion.lean) · [DivisorAlgebra.Fibre](../../SheafTests/DivisorAlgebra/Fibre.lean) · [DivisorAlgebra.FibreCompletion](../../SheafTests/DivisorAlgebra/FibreCompletion.lean) · [Local.FibreComplexes](FibreComplexes.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 4 | [Local/DisjointFibres](DisjointFibres.lean) → [Finite/FinitePlaces](../../MainTheorem/Fibres/Finite/FinitePlaces.lean) |
 | Cover | 2 | [Local/DisjointFibres](DisjointFibres.lean) → [Cover/Main](../../Cover/Main.lean) |
 | SheafTests | 1 | [Local/DisjointFibres](DisjointFibres.lean) → [TotalSpace/Main](../../SheafTests/TotalSpace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

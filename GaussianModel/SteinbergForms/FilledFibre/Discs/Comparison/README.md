@@ -16,17 +16,54 @@ One exit from this directory is [Sites](Sites.lean), imported by [FilledFibre/Di
 
 [Comparison/Sites](Sites.lean) → [Discs/DiagonalExistence](../DiagonalExistence.lean) → … 21 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sites.lean](Sites.lean#L61) at line 61
+## Statement of `WeightNearOne.self`
 
-~~~lean
-theorem small_of_low {α : Type} [Fintype α] {π a c : α → Bop K} {read : α → L.Fun →ₗ[(Bop K)ᵐᵒᵖ] Bop K} {ψ : L.Fun} {v : Bop K} (s : Swap T Z g) (o : Blocks T π)
-~~~
+In this directory, [Comparison.Sites](Sites.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ListEquation.lean](ListEquation.lean#L96) at line 96
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem exists_ratio {a b x κ : ℝ} (ha : a ∈ Icc 1 ((1 + ε) * 1)) (hb : b ∈ Icc x ((1 + ε) * x)) (px : 0 ≤ x) (pκ : 0 < κ * a) (pr : 0 ≤ r) (pt : 0 ≤ t) (l : ε ≤ δ) :
-~~~
+- $( h : \mathsf{WeightNearOne} \thinspace b \thinspace Y \thinspace V \thinspace D \thinspace \delta \thinspace r )$
+
+- $( i : y \in Y )$
+
+- $( l : \mathsf{apart} \thinspace y \thinspace z \le r )$
+
+The conclusion is
+
+$$
+z \in V \land - \delta \le \mathsf{low} \thinspace z \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem WeightNearOne.self
+    {y}
+    (h : WeightNearOne b Y V D δ r)
+    (i : y ∈ Y)
+    (l : apart y z ≤ r) :
+    z ∈ V ∧ -δ ≤ low z D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ListEquation"]
+    m1["Sites"]
+    m2["DiagonalExistence"]
+    m3["DiscCounts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Comparison.ListEquation](ListEquation.lean) · [Comparison.Sites](Sites.lean) · [Discs.DiagonalExistence](../DiagonalExistence.lean) · [Discs.DiscCounts](../DiscCounts.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DiagonalExistence.lean | 1 | [Comparison/Sites](Sites.lean) → [Discs/DiagonalExistence](../DiagonalExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

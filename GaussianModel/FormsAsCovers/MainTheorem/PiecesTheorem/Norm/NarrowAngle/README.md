@@ -16,17 +16,45 @@ One exit from this directory is [BoundExtension](BoundExtension.lean), imported 
 
 [NarrowAngle/BoundExtension](BoundExtension.lean) → [Norm/DivisorCutting](../DivisorCutting.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BoundExtension.lean](BoundExtension.lean#L83) at line 83
+## Statement of `sliceCostConst_pos`
 
-~~~lean
-theorem isLocal_loss (p : 0 ≤ δ) (small : δ ≤ (20 * C)⁻¹) (d : Dom A (δ • h) g) (s) : IsLocal σ (sliceCostConst r C) fun X => loss h g s X + δ * size h X := by
-~~~
+In this directory, [NarrowAngle.BoundExtension](BoundExtension.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cutting.lean](Cutting.lean#L66) at line 66
+- $( \mathsf{one} : 1 \le C )$
 
-~~~lean
-theorem IsFrame.alternate (narrow : σ.Between (-(1 / 10)) (1 / 10) E) (pos : 0 < K) (m : δ ∈ Set.Icc 0 (20 * C)⁻¹) (dom : Dom A (δ • h) (K • s.g))
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{sliceCostConst} \thinspace r \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sliceCostConst_pos
+    (one : 1 ≤ C) :
+    0 < sliceCostConst r C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cutting"]
+    m1["BoundExtension"]
+    m2["Main"]
+    m3["DivisorCutting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NarrowAngle.Cutting](Cutting.lean) · [NarrowAngle.BoundExtension](BoundExtension.lean) · [Hodge.Main](../../../Robustness/Hodge/Main.lean) · [Norm.DivisorCutting](../DivisorCutting.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DivisorCutting.lean | 1 | [NarrowAngle/BoundExtension](BoundExtension.lean) → [Norm/DivisorCutting](../DivisorCutting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

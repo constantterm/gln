@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [NearClass/RealPl
 
 [DeepTube/Main](Main.lean) → [RealPlaces/Periods](../../NearClass/RealPlaces/Periods.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `exists_tooth`
 
-~~~lean
-theorem exists_isTube [NeZero k] (U : IsUnits c) (pair : IsPair K t l) {S : Tests.Space Q} {φ : Q → P} (inj : φ.Injective)
-~~~
+In this directory, [DeepTube.EntryExitFunction](EntryExitFunction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchDivisor.lean](PatchDivisor.lean#L180) at line 180
+- $( u )$
 
-~~~lean
-theorem exists_finds (U : IsUnits c) (hε : 0 < ε) : ∃ δ > 0, ∃ d ≠ 0, ∃ C e, Finds N c ε δ C d e := by
-~~~
+The conclusion is
+
+$$
+\exists t , \forall k \ne t , \beta \thinspace w \thinspace ( \mathsf{comb} \thinspace g \thinspace ( \mathsf{int} \thinspace k ) - u ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tooth
+    (u) :
+    ∃ t, ∀ k ≠ t, β w (comb g (int k) - u) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatWithErrors"]
+    m1["EntryExitFunction"]
+    m2["UnitWithErrors"]
+    m3["GaussianBall"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DeepTube.FlatWithErrors](FlatWithErrors.lean) · [DeepTube.EntryExitFunction](EntryExitFunction.lean) · [DeepTube.UnitWithErrors](UnitWithErrors.lean) · [DeepTube.GaussianBall](GaussianBall.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspFormClass | 1 | [DeepTube/TubeCoordinates](TubeCoordinates.lean) → [Tubes/PatchRadii](../CuspFormClass/Tubes/PatchRadii.lean) |
 | MainTheorem | 1 | [DeepTube/TubeCoordinates](TubeCoordinates.lean) → [Flags/EntryExitTimes](../../MainTheorem/ExactTests/Height/Flags/EntryExitTimes.lean) |
 | NearClass | 1 | [DeepTube/Main](Main.lean) → [RealPlaces/Periods](../../NearClass/RealPlaces/Periods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

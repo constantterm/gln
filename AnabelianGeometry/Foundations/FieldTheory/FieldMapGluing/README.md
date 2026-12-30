@@ -16,17 +16,42 @@ One exit from this directory is [ConstantRatio](ConstantRatio.lean), imported by
 
 [FieldMapGluing/ConstantRatio](ConstantRatio.lean) → [LayerFieldMaps/TowerCompatibility](../../FundamentalGroups/LayerFieldMaps/TowerCompatibility.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantRatio.lean](ConstantRatio.lean#L6) at line 6
+## Statement of `glueLeaf`
 
-~~~lean
-theorem endSame_eq {R F : Type} [CommRing R] [Field F] (kc : Subfield F) (φ ψ : R →+* F)
-~~~
+In this directory, [FieldMapGluing.DirectedGluing](DirectedGluing.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [DirectedGluing.lean](DirectedGluing.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem glueLeaf : GlueLeaf := by
-~~~
+$$
+\mathsf{GlueLeaf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glueLeaf :
+    GlueLeaf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DirectedGluing"]
+    m2["CompatibleLayerMaps"]
+    m3["Gluing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FieldMapGluing.Statement](Statement.lean) · [FieldMapGluing.DirectedGluing](DirectedGluing.lean) · [GeometricTower.CompatibleLayerMaps](../../FundamentalGroups/GeometricTower/CompatibleLayerMaps.lean) · [TowerIsomorphism.Gluing](../../FundamentalGroups/TowerIsomorphism/Gluing.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 3 | [FieldMapGluing/ConstantRatio](ConstantRatio.lean) → [GeometricTower/CompatibleLayerMaps](../../FundamentalGroups/GeometricTower/CompatibleLayerMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

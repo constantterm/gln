@@ -16,17 +16,47 @@ One exit from this directory is [Satake](Satake.lean), imported by [Automorphy/H
 
 [SphericalFunctions/Satake](Satake.lean) → [Hecke/Local](../../../Reciprocity/FontaineMazur/Automorphy/Hecke/Local.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Satake.lean](Satake.lean#L116) at line 116
+## Statement of `exists_shift`
 
-~~~lean
-theorem heckeAlgebra_mul_comm (T T' : HeckeAlgebra ℂ (maximalCompact R K n)) : T * T' = T' * T := by
-~~~
+In this directory, [SphericalFunctions.Laurent](Laurent.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Whittaker.lean](Whittaker.lean#L173) at line 173
+- $( m : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
 
-~~~lean
-theorem existsUnique_whittaker (hϖ : IsUniformizer R ϖ) {ψ : AddChar K ℂ} (hψ : HasConductor R ψ)
-~~~
+The conclusion is
+
+$$
+\exists N : \mathbb{Z} , \forall i , 0 \le m \thinspace i + N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift
+    (m : Fin n → ℤ) :
+    ∃ N : ℤ, ∀ i, 0 ≤ m i + N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HallLittlewood"]
+    m1["Laurent"]
+    m2["Defs"]
+    m3["Eigen"]
+    m4["LaurentBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SphericalFunctions.HallLittlewood](HallLittlewood.lean) · [SphericalFunctions.Laurent](Laurent.lean) · [WeylIntegration.Defs](../../Analysis/WeylIntegration/Defs.lean) · [SphericalFunctions.Eigen](Eigen.lean) · [SphericalFunctions.LaurentBasis](LaurentBasis.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 4 | [SphericalFunctions/Satake](Satake.lean) → [Hecke/Local](../../../Reciprocity/FontaineMazur/Automorphy/Hecke/Local.lean) |
 | SplitGroups | 1 | [SphericalFunctions/Defs](Defs.lean) → [SplitGroups/Defs](../SplitGroups/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

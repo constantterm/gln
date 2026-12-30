@@ -16,17 +16,56 @@ One exit from this directory is [ConstantCount](ConstantCount.lean), imported by
 
 [FrobeniusElements/ConstantCount](ConstantCount.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantCount.lean](ConstantCount.lean#L38) at line 38
+## Statement of `vlt_iff`
 
-~~~lean
-theorem card_constants_intermediateField {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
-~~~
+In this directory, [FrobeniusElements.Powers](Powers.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L29) at line 29
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_place_over_and_frobenius_element (p : ℕ) [Fact p.Prime] {ka K : Type} [Field ka] [Finite ka] [Field K]
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( u : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+u . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vlt_iff
+    {F : Type}
+    [Field F]
+    (u : ValuationSubring F)
+    (x : F) :
+    u.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseLine"]
+    m1["Powers"]
+    m2["SatakeAtPlace"]
+    m3["Average"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MarkedLines.BaseLine](../../Statements/MarkedLines/BaseLine.lean) · [FrobeniusElements.Powers](Powers.lean) · [SpectralSide.SatakeAtPlace](../../TraceFormula/SpectralSide/SatakeAtPlace.lean) · [Chebotarev.Average](../../GaloisRepresentations/Chebotarev/Average.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [FrobeniusElements/ConstantCount](ConstantCount.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) |
 | FieldTheory | 1 | [FrobeniusElements/Existence](Existence.lean) → [FrobeniusElements/ResiduePowers](../../FieldTheory/FrobeniusElements/ResiduePowers.lean) |
 | GaloisRepresentations | 1 | [FrobeniusElements/InertiaMultiple](InertiaMultiple.lean) → [TameInertia/InertiaGroup](../../GaloisRepresentations/TameInertia/InertiaGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

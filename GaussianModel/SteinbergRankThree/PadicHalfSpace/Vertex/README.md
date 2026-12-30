@@ -16,17 +16,44 @@ One exit from this directory is [Jets](Jets.lean), imported by [SteinbergRankThr
 
 [Vertex/Jets](Jets.lean) → [PadicHalfSpace/VertexSections](../VertexSections.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L115) at line 115
+## Statement of `Red_le`
 
-~~~lean
-theorem nnnorm_lift_sub {χ ψ : Plane →ₐ[κ] κ} (n : χ ≠ ψ) : ‖(lift χ).1.vec - (lift ψ).1.vec‖₊ = 1 := by
-~~~
+In this directory, [Vertex.GaussLemma](GaussLemma.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [Filtration.lean](Filtration.lean#L154) at line 154
+The conclusion is
 
-~~~lean
-theorem exists_filtration : ∃ (μ : ℕ) (θ : Hs → Cl) (ω : Hs → ℝ≥0) (W : Submodule κ Plane), Polar μ θ ω ∧ Module.Finite κ W ∧ 1 ≤ W ∧
-~~~
+$$
+\mathsf{Red} \thinspace M \le H \leftrightarrow \forall f \in M , \mathsf{red} \thinspace f \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Red_le :
+    Red M ≤ H ↔ ∀ f ∈ M, red f ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResiduePlane"]
+    m1["PadicHalfSpace.<br/>Vertex.GaussLemma"]
+    m2["Jets"]
+    m3["Liouville"]
+    m4["HalfSpace.<br/>Vertex.GaussLemma"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Vertex.ResiduePlane](ResiduePlane.lean) · [Vertex.GaussLemma](GaussLemma.lean) · [Vertex.Jets](Jets.lean) · [Vertex.Liouville](Liouville.lean) · [Vertex.GaussLemma](../../../SteinbergForms/HalfSpace/Vertex/GaussLemma.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 6 | [Vertex/ResiduePlane](ResiduePlane.lean) → [Length/Hypersurface](../../../SteinbergForms/FactorTheorem/Length/Hypersurface.lean) |
 | VertexSections.lean | 2 | [Vertex/Filtration](Filtration.lean) → [PadicHalfSpace/VertexSections](../VertexSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CornerModule](CornerModule.lean), imported by [
 
 [Thickening/CornerModule](CornerModule.lean) → [IteratedAveraging/SecondCoverEstimates](../../../LongSheaves/IteratedAveraging/SecondCoverEstimates.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [CornerModule.lean](CornerModule.lean#L78) at line 78
+## Statement of `mem_sat`
 
-~~~lean
-theorem IsMiddle.exists_spot {A g c} (m : IsMiddle B H π A g c) (cv : IsConvex H) (large : IsLarge H) (small : θ ∈ Set.Ioc 0 1) {j b : ℕ} (one : 1 ≤ b)
-~~~
+In this directory, [Thickening.Saturation](Saturation.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalTestCombination.lean](LocalTestCombination.lean#L62) at line 62
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_hasCornerTestApproximation (c1 : 1 ≤ c) (c0 : 0 ≤ c₀) : ∃ N, ∃ C > 0, ∀ᶠ K in atTop, ∀ ε > 0, ∃ δ > 0, HasCornerTestApproximation z c N₀ o c₀ N C ε δ K := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{sat} \thinspace u \thinspace T \thinspace a \leftrightarrow \forall s \in \mathsf{secs} \thinspace X \thinspace a , u \thinspace s \thinspace v \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sat
+    {v} :
+    v ∈ sat u T a ↔ ∀ s ∈ secs X a, u s v ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermwiseAgreement"]
+    m1["Saturation"]
+    m2["Lengths"]
+    m3["ModuleExtension"]
+    m4["SaturatedQuotient"]
+    m5["Skoda"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeTests.TermwiseAgreement](../../../../Diagonal/LatticeTests/TermwiseAgreement.lean) · [Thickening.Saturation](Saturation.lean) · [Diagonal.Lengths](../../../../Diagonal/Lengths.lean) · [Line.ModuleExtension](../../Line/ModuleExtension.lean) · [Thickening.SaturatedQuotient](SaturatedQuotient.lean) · [SecondQuotient.Skoda](../../../LongSheaves/SecondQuotient/Skoda.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Formula | 2 | [Thickening/LiftedSolutions](LiftedSolutions.lean) → [Formula/LatticeCorners](../Formula/LatticeCorners.lean) |
 | Diagonal | 1 | [Thickening/PolynomialTests](PolynomialTests.lean) → [Diagonal/NearlyFiniteTests](../../../../Diagonal/NearlyFiniteTests.lean) |
 | Line | 1 | [Thickening/TwistInvariantTest](TwistInvariantTest.lean) → [Line/BlindEndIndependence](../../Line/BlindEndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Cover/Stage/Comp
 
 [Energy/Main](Main.lean) → [Stage/Composita](../Composita.lean) → … 5 modules … → [Results/Definitions](../../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L260) at line 260
+## Statement of `peak_pos`
 
-~~~lean
-theorem exists_poly {γ : 𝒵 →ₜ* GalQ} (M : Motives.Conductors.Matches γ c) {ρ : URep G₀} (emb : Embeds ρ) {π₀ : Onto 𝒵 (Z.flow G₀)}
-~~~
+In this directory, [Energy.ProfileBound](ProfileBound.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetSlopes.lean](JetSlopes.lean#L141) at line 141
+- $( \mathsf{pos} : 0 \lt \mathsf{peak} \thinspace s \thinspace B \thinspace z )$
 
-~~~lean
-theorem Poly.slope {m k : ℕ} (H : Poly c Λ π p m) (d : Drawn c p) (hk : 4 * m + 3 ≤ k) (o : Λ.Over (ξ - 1) ξ U) (plain : Λ.Plain U)
-~~~
+The conclusion is
+
+$$
+\exists i \in s , 0 \lt B \thinspace i \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem peak_pos
+    (pos : 0 < peak s B z) :
+    ∃ i ∈ s, 0 < B i z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialEnergy"]
+    m1["ProfileBound"]
+    m2["GaloisColourProfiles"]
+    m3["BumpFunction"]
+    m4["JetSlopes"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.PolynomialEnergy](../../../../../Covers/Curve/PolynomialEnergy.lean) · [Energy.ProfileBound](ProfileBound.lean) · [Energy.GaloisColourProfiles](GaloisColourProfiles.lean) · [Energy.BumpFunction](BumpFunction.lean) · [Energy.JetSlopes](JetSlopes.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Composita.lean | 1 | [Energy/Main](Main.lean) → [Stage/Composita](../Composita.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

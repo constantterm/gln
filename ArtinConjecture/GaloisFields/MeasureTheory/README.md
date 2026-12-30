@@ -16,17 +16,52 @@ One exit from this directory is [EulerProductMean/Main](EulerProductMean/Main.le
 
 [EulerProductMean/Main](EulerProductMean/Main.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerProductMean/Main.lean](EulerProductMean/Main.lean#L6) at line 6
+## Statement of `Ex_cover`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L6.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.L6.J :=
-~~~
+In this subtree, [WeilIntegration.BumpFunction](WeilIntegration/BumpFunction.lean#L36) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarCoordinates/DiagonalConjugation.lean](HaarCoordinates/DiagonalConjugation.lean#L31) at line 31
+- $( K : \mathbf{N1} \thinspace G )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ConjMeasurableEmbedding.conjPreservesMeasureEmbedding_holds : ArtinGalois.AutomorphicHeckeAnalysis.ConjMeasurableEmbedding.ConjPreservesMeasureEmbedding := by
-~~~
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `CompactExhaustion`, $\mathbf{N2}$ denotes `ShiftedExhaustion`.
+
+The conclusion is
+
+$$
+\exists n , g \in \mathbf{N2} \thinspace K \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Ex_cover
+    (K : CompactExhaustion G)
+    (g : G) :
+    ∃ n, g ∈ ShiftedExhaustion K n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpFunction"]
+    m1["CutoffFunction"]
+    m2["CutoffInGroup"]
+    m3["Formula"]
+    m4["GlobalCutoff"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[WeilIntegration.BumpFunction](WeilIntegration/BumpFunction.lean) · [WeilIntegration.CutoffFunction](WeilIntegration/CutoffFunction.lean) · [LocalIntegrals.CutoffInGroup](../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/CutoffInGroup.lean) · [WeilIntegration.Formula](WeilIntegration/Formula.lean) · [LocalIntegrals.GlobalCutoff](../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/GlobalCutoff.lean)
 
 ## Subdirectories
 
@@ -66,5 +101,3 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.ConjMeasurableEmbedding.conjPreserv
 | AutomorphicForms | 5 | [WeilIntegration/Main](WeilIntegration/Main.lean) → [ThetaComponents/PeterssonUnfolding](../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) |
 | TraceFormula | 5 | [LocalMean/PairsAbovePlace](LocalMean/PairsAbovePlace.lean) → [LocalMeanBound/Assembly](../TraceFormula/LocalMeanBound/Assembly.lean) |
 | HeckeAlgebras | 2 | [ProductMeasures/ShearInvariance](ProductMeasures/ShearInvariance.lean) → [SelectedVectors/GenericComponents](../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

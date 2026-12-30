@@ -16,17 +16,47 @@ One exit from this directory is [DixmierMalliavin/Euclidean](DixmierMalliavin/Eu
 
 [DixmierMalliavin/Euclidean](DixmierMalliavin/Euclidean.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DixmierMalliavin/Euclidean.lean](DixmierMalliavin/Euclidean.lean#L41) at line 41
+## Statement of `nn`
 
-~~~lean
-theorem main : LaplacianPowerFundamentalSolution := by
-~~~
+In this subtree, [SmoothTopology.LowerBlockVectorFields](SmoothTopology/LowerBlockVectorFields.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicComparison/HaarMeasureAtInfinity.lean](AdelicComparison/HaarMeasureAtInfinity.lean#L43) at line 43
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 → HaarMeasureProjectsToInfinity := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{Fin} . \mathsf{natAdd} \thinspace 1 \thinspace i : \mathsf{Fin} \thinspace ( 1 + l ) ) = \mathsf{Fin} . \mathsf{natAdd} \thinspace 1 \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn
+    {i j : Fin l} :
+    (Fin.natAdd 1 i : Fin (1 + l)) = Fin.natAdd 1 j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDeterminant"]
+    m1["LowerBlockVectorFields"]
+    m2["LowerBlockRestriction"]
+    m3["RowVectorFields"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InfinitesimalCharacter.BlockDeterminant](InfinitesimalCharacter/BlockDeterminant.lean) · [SmoothTopology.LowerBlockVectorFields](SmoothTopology/LowerBlockVectorFields.lean) · [SmoothTopology.LowerBlockRestriction](SmoothTopology/LowerBlockRestriction.lean) · [PeelingInduction.RowVectorFields](PeelingInduction/RowVectorFields.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Subdirectories
 
@@ -81,5 +111,3 @@ theorem main : AdelicAnalysis.St_cmp → ReductionTheory.ReductionTheoryDef3 →
 | ArchimedeanParameters | 15 | [AdelicComparison/EnumerationOfPlaces](AdelicComparison/EnumerationOfPlaces.lean) → [InvariantMeasure/LocalComparison](../../ArchimedeanParameters/InvariantMeasure/LocalComparison.lean) |
 | ArchimedeanConverse | 14 | [WhittakerCutoff/GroupIntegralHolomorphic](WhittakerCutoff/GroupIntegralHolomorphic.lean) → [Approximation/PureTensors](../../ArchimedeanConverse/Approximation/PureTensors.lean) |
 | HarmonicAnalysis | 6 | [PeelingInduction/WeightedDomination](PeelingInduction/WeightedDomination.lean) → [MatrixFourierTransform/FourierKernel](../HarmonicAnalysis/MatrixFourierTransform/FourierKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

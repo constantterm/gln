@@ -16,17 +16,51 @@ One exit from this directory is [FlagsOfReadings](FlagsOfReadings.lean), importe
 
 [Chart/FlagsOfReadings](FlagsOfReadings.lean) → [Averages/Basic](../../Averages/Basic.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlagsOfReadings.lean](FlagsOfReadings.lean#L178) at line 178
+## Statement of `joint_apply`
 
-~~~lean
-@[simp] theorem flag_quot {X : Type} [AddCommGroup X] [Finite X] (A : AddSubgroup X) : f.flag (S.quot A) = T.quot A := f.flag_read (isReading_leftRel A)
-~~~
+In this directory, [Chart.ReadingsPartitions](ReadingsPartitions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L308) at line 308
+- $\lbrace q : \iota \to \mathsf{Setoid} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem flag_oplus (h : S.Exact) : f.flag (S.oplus y y') = T.oplus (f.flag y) (f.flag y') := by
-~~~
+- $\lbrace s : \mathsf{Set} \thinspace \iota \rbrace$
+
+- $\lbrace x \thinspace y : \Omega \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{joint} \thinspace q \thinspace s \thinspace x \thinspace y \leftrightarrow \forall k \in s , q \thinspace k \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joint_apply
+    {q : ι → Setoid Ω}
+    {s : Set ι}
+    {x y : Ω} :
+    joint q s x y ↔ ∀ k ∈ s, q k x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReadingSpaces"]
+    m1["ReadingsPartitions"]
+    m2["FlagsOfReadings"]
+    m3["System"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Readings.ReadingSpaces](../Readings/ReadingSpaces.lean) · [Chart.ReadingsPartitions](ReadingsPartitions.lean) · [Chart.FlagsOfReadings](FlagsOfReadings.lean) · [Systems.System](../../Systems/System.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fan | 2 | [Chart/Entropy](Entropy.lean) → [Fan/BoxesModTwoPower](../../Fan/BoxesModTwoPower.lean) |
 | Noise | 2 | [Chart/Entropy](Entropy.lean) → [Noise/CellsProgressions](../../Noise/CellsProgressions.lean) |
 | Systems | 2 | [Chart/ReadingsPartitions](ReadingsPartitions.lean) → [Systems/System](../../Systems/System.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

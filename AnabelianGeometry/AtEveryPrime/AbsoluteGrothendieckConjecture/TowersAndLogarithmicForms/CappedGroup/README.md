@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CappedGroup/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `gm_mem_S`
 
-~~~lean
-theorem cap_main_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hCus : Cus_Cut_atEveryPrime p) : QuotientByCuspInertiaAtEveryPrime p := by
-~~~
+In this directory, [CappedGroup.Kernel](Kernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L76) at line 76
+- $( b : \mathsf{Fin} \thinspace ( D . m + 1 ) )$
 
-~~~lean
-theorem gm_cap (hEx : GenusZeroDataExistAtEveryPrime p) (ht : HasHodgeTateHomology D.gm_ρQ) : AbsoluteGrothendieck.CrossedProductTowers.CapAtEveryPrime D.A (D.cappedArithAction hEx ht) D.U D.y0 D.capped…
-~~~
+Here $\mathbf{N1}$ denotes `gm_S`.
+
+The conclusion is
+
+$$
+b \in D . \mathbf{N1} \leftrightarrow b = \mathsf{Fin} . \mathsf{last} \thinspace D . m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_mem_S
+    (b : Fin (D.m + 1)) :
+    b ∈ D.gm_S ↔ b = Fin.last D.m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.CappedGroup.Kernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.CappedGroup.Kernel"]
+    m3["GaloisAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CappedGroup.Defs](Defs.lean) · [CappedGroup.Kernel](Kernel.lean) · [CappedGroup.Kernel](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CappedGroup/Kernel.lean) · [CappedGroup.GaloisAction](GaloisAction.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPIsomorphisms | 2 | [CappedGroup/Main](Main.lean) → [Assembly/OpenSubgroup](../../ProPIsomorphisms/Assembly/OpenSubgroup.lean) |
 | Main.lean | 1 | [CappedGroup/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

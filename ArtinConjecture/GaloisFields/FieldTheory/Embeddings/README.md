@@ -16,17 +16,44 @@ One exit from this directory is [Conjugacy](Conjugacy.lean), imported by [Automo
 
 [Embeddings/Conjugacy](Conjugacy.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugacy.lean](Conjugacy.lean#L4) at line 4
+## Statement of `ArtinGalois.CharacterRestrictionTraces.embConj_holds`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.embConj_holds : ArtinGalois.CharacterRestrictionTraces.EmbConj := by
-~~~
+In this directory, [Embeddings.Conjugacy](Conjugacy.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisTransitivity.lean](GaloisTransitivity.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `CharacterRestrictionTraces`.
 
-~~~lean
-theorem conj {K : Type} [Field K] (F : Fld) (i i' : Qb →+* K) (hF : ∀ a : F, i' a = i a) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{EmbConj}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.CharacterRestrictionTraces.embConj_holds :
+    ArtinGalois.CharacterRestrictionTraces.EmbConj
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisTransitivity"]
+    m1["Conjugacy"]
+    m2["LayerMultiplicity.Main"]
+    m3["InductionBaseChange.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Embeddings.GaloisTransitivity](GaloisTransitivity.lean) · [Embeddings.Conjugacy](Conjugacy.lean) · [LayerMultiplicity.Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -52,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [Embeddings/Conjugacy](Conjugacy.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HeightLimitLattices/TorsionCongruence/General](
 
 [TorsionCongruence/General](HeightLimitLattices/TorsionCongruence/General.lean) → [ProPReciprocityLaw/Main](../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [HeightLimitLattices/TorsionCongruence/General.lean](HeightLimitLattices/TorsionCongruence/General.lean#L7) at line 7
+## Statement of `exists_form_le_mul_euclideanForm`
 
-~~~lean
-theorem coreGen : MumfordTateTateForms.CoreGen := by
-~~~
+In this subtree, [ComplexReduction.PositiveForms](HeightLimitLattices/ComplexReduction/PositiveForms.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranscendenceDegreeOne/Families/LocalValues/NearModulesEnv.lean](TranscendenceDegreeOne/Families/LocalValues/NearModulesEnv.lean#L156) at line 156
+- $( F : \mathsf{Form} \thinspace \iota )$
 
-~~~lean
-theorem FamilyByValues.Has.smul {θ : Matrix ι σ S} {x} (h : F.Has θ x) (f : S) : F.Has (f • θ) x := fun _ _ _ ψ => by
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall x , F \thinspace x \le C \cdot \mathsf{euc} \thinspace \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_le_mul_euclideanForm
+    (F : Form ι) :
+    ∃ C > 0, ∀ x, F x ≤ C * euc ι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PositiveForms"]
+    m2["Main"]
+    m3["FamiliesFiniteLevel"]
+    m4["OperatorsAtPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexReduction.Basic](HeightLimitLattices/ComplexReduction/Basic.lean) · [ComplexReduction.PositiveForms](HeightLimitLattices/ComplexReduction/PositiveForms.lean) · [ComplexReduction.Main](HeightLimitLattices/ComplexReduction/Main.lean) · [LimitCones.FamiliesFiniteLevel](HeightLimitLattices/LimitCones/FamiliesFiniteLevel.lean) · [LimitCones.OperatorsAtPlaces](HeightLimitLattices/LimitCones/OperatorsAtPlaces.lean)
 
 ## Subdirectories
 
@@ -58,5 +88,3 @@ theorem FamilyByValues.Has.smul {θ : Matrix ι σ S} {x} (h : F.Has θ x) (f : 
 | --- | ---: | --- |
 | AnabelianGeometry | 101 | [TorsionCongruence/General](HeightLimitLattices/TorsionCongruence/General.lean) → [ProPReciprocityLaw/Main](../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) |
 | MumfordTate | 1 | [TorsionCongruence/Torsion](HeightLimitLattices/TorsionCongruence/Torsion.lean) → [Torsion/Torsion](../MumfordTate/TateForms/AbelianVarieties/Torsion/Torsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

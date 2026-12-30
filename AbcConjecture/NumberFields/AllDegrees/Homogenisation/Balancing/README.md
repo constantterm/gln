@@ -16,17 +16,48 @@ One exit from this directory is [MultipleChoice](MultipleChoice.lean), imported 
 
 [Balancing/MultipleChoice](MultipleChoice.lean) → [Stages/LiftedRelations](../../../HeightInequalities/AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MultipleChoice.lean](MultipleChoice.lean#L93) at line 93
+## Statement of `place_le_house`
 
-~~~lean
-theorem balancedPick (h₁ : BalancedMultiple) (h₂ : BalancedLaws) : BalancedPick := by
-~~~
+In this directory, [Balancing.MultipleChoice](MultipleChoice.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $( w : \mathsf{InfinitePlace} \thinspace F )$
 
-~~~lean
-theorem calcOneOf_of_balancedElement (hE : BalancedElement) (hT : ThresholdLaws) : CalcOneOf :=
-~~~
+- $( x : F )$
+
+The conclusion is
+
+$$
+w \thinspace x \le \mathsf{house} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_le_house
+    (w : InfinitePlace F)
+    (x : F) :
+    w x ≤ house x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldStatement"]
+    m1["MultipleChoice"]
+    m2["Main"]
+    m3["LiftedRelations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Balancing.FieldStatement](FieldStatement.lean) · [Balancing.MultipleChoice](MultipleChoice.lean) · [Balancing.Main](Main.lean) · [Stages.LiftedRelations](../../../HeightInequalities/AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightInequalities | 1 | [Balancing/MultipleChoice](MultipleChoice.lean) → [Stages/LiftedRelations](../../../HeightInequalities/AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean) |
 | TwoParameters | 1 | [Balancing/Main](Main.lean) → [TwoParameters/BalancedPlaces](../../TwoParameters/BalancedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [Purity/Measures/
 
 [BlockPoles/Defs](Defs.lean) → [Measures/StableTowers](../../RankInduction/Purity/Measures/StableTowers.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `exists_emb`
 
-~~~lean
-structure Split {U V W : Rep.{0} R (GA K N)} (f : U ⟶ V) (g : V ⟶ W) : Prop where
-~~~
+In this directory, [BlockPoles.BoundedBoundary](BoundedBoundary.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicInduction.lean](ParabolicInduction.lean#L23) at line 23
+- $\lbrace J : \mathsf{Subgroup} \thinspace ( \mathsf{GA} \thinspace K \thinspace N ) \rbrace$
 
-~~~lean
-theorem thick_ps : Thick p (ps X (wild p K) δ) := by
-~~~
+- $( \mathsf{co} : \mathbf{N1} \thinspace ( \mathsf{wild} \thinspace p \thinspace K ) \thinspace J )$
+
+- $( a )$
+
+Here $\mathbf{N1}$ denotes `IsCompactOpenSubgroupAt`.
+
+The conclusion is
+
+$$
+\exists \gamma , \mathsf{part} \thinspace ( \mathsf{wild} \thinspace p \thinspace K ) \thinspace ( a^{-1} \cdot X . \mathsf{emb} \thinspace \gamma ) \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_emb
+    {J : Subgroup (GA K N)}
+    (co : IsCompactOpenSubgroupAt (wild p K) J)
+    (a) :
+    ∃ γ, part (wild p K) (a⁻¹ * X.emb γ) ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedChains"]
+    m1["BoundedBoundary"]
+    m2["GeneratorsRelations"]
+    m3["HaarMeasure"]
+    m4["FarOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BlockPoles.BoundedChains](BoundedChains.lean) · [BlockPoles.BoundedBoundary](BoundedBoundary.lean) · [BlockPoles.GeneratorsRelations](GeneratorsRelations.lean) · [LatticeCount.HaarMeasure](../../../Complexes/Boundary/LatticeCount/HaarMeasure.lean) · [BlockPoles.FarOperators](FarOperators.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactInduction | 1 | [BlockPoles/Defs](Defs.lean) → [CompactInduction/Telescopes](../CompactInduction/Telescopes.lean) |
 | PoleBlock.lean | 1 | [BlockPoles/Defs](Defs.lean) → [Operators/PoleBlock](../PoleBlock.lean) |
 | RankInduction | 1 | [BlockPoles/Defs](Defs.lean) → [Measures/StableTowers](../../RankInduction/Purity/Measures/StableTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [IdealsOverAlgebraicClosure](IdealsOverAlgebraic
 
 [WittVectors/IdealsOverAlgebraicClosure](IdealsOverAlgebraicClosure.lean) → [HodgeTate/Local](../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdealsOverAlgebraicClosure.lean](IdealsOverAlgebraicClosure.lean#L145) at line 145
+## Statement of `mem_vanishing`
 
-~~~lean
-theorem map_conj_restrict {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] (e : Ω →+* PadicAlgCl ℓ) (g : PeriodRingTheory.GalK ℚ_[ℓ])
-~~~
+In this directory, [WittVectors.IdealsOverAlgebraicClosure](IdealsOverAlgebraicClosure.lean#L123) gives the following theorem. Section variables and instances remain in scope.
 
-From [Ground.lean](Ground.lean#L194) at line 194
+The conclusion is
 
-~~~lean
-theorem loss_nonneg (j : Fin 2) (b : Fin k → O) : 0 ≤ (stacksAt W inj p k u).loss (G.pairingAt d) j b := by
-~~~
+$$
+X \in \mathsf{vanishing} \thinspace k \thinspace J \leftrightarrow \mathsf{Vanishes} \thinspace k \thinspace J \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vanishing :
+    X ∈ vanishing k J ↔ Vanishes k J X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vectors"]
+    m1["IdealsOver<br/>AlgebraicClosure"]
+    m2["PeriodRing"]
+    m3["Teichmuller"]
+    m4["AxApproximation"]
+    m5["Embeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WittVectors.Vectors](Vectors.lean) · [WittVectors.IdealsOverAlgebraicClosure](IdealsOverAlgebraicClosure.lean) · [Periods.PeriodRing](../Local/Periods/PeriodRing.lean) · [WittJet.Teichmuller](../../../ForMathlib/WittJet/Teichmuller.lean) · [WittVectors.AxApproximation](AxApproximation.lean) · [WittVectors.Embeddings](Embeddings.lean)
 
 ## Files here
 
@@ -84,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 3 | [WittVectors/CrystallinePeriods](CrystallinePeriods.lean) → [Global/CyclotomicLevels](../../../PadicHodgeTheory/DeRham/Global/CyclotomicLevels.lean) |
 | Automorphy | 1 | [WittVectors/IdealsOverAlgebraicClosure](IdealsOverAlgebraicClosure.lean) → [HodgeTate/Local](../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean) |
 | JetTransfer | 1 | [WittVectors/Curves](Curves.lean) → [Line/MovingFiltration](../JetTransfer/Line/MovingFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

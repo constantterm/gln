@@ -16,17 +16,49 @@ One exit from this directory is [WhittakerCoefficient](WhittakerCoefficient.lean
 
 [EisensteinSums/WhittakerCoefficient](WhittakerCoefficient.lean) → [InverseTranspose/SatakeParameters](../Proofs/GammaMultiplicativity/InverseTranspose/SatakeParameters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WhittakerCoefficient.lean](WhittakerCoefficient.lean#L20) at line 20
+## Statement of `uni_zero`
 
-~~~lean
-structure EisensteinWhittakerCoefficientData (c : k) (S : Finset (Pl k)) (M : (Ad k)ˣ) (b : (Blk (i + l) l → EE k) → ℝ) (Φ : G k i → ℂ) (Φ' : G k l → ℂ) : Prop extends SecD S M b Φ Φ' where
-~~~
+In a related module on the import path, [Unfolding.ColumnTranslation](../Proofs/EisensteinSums/Unfolding/ColumnTranslation.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MirabolicFourierCoefficients.lean](MirabolicFourierCoefficients.lean#L26) at line 26
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-structure UnipotentCutoffData (c : k) (S : Finset (Pl k)) (M₀ : (Ad k)ˣ) (l₀ l : ℕ) (μ : G k n →₀ ℂ) (M : (Ad k)ˣ) (U : Set (G k n)) : Prop where
-~~~
+The conclusion is
+
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_zero
+    {n j : ℕ} :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unfolding"]
+    m1["ColumnTranslation"]
+    m2["Unipotent<br/>CoefficientColumns"]
+    m3["UnipotentNormaliser"]
+    m4["Integrals"]
+    m5["IntegrationOrder"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[EisensteinSums.Unfolding](Unfolding.lean) · [Unfolding.ColumnTranslation](../Proofs/EisensteinSums/Unfolding/ColumnTranslation.lean) · [EisensteinSums.UnipotentCoefficientColumns](UnipotentCoefficientColumns.lean) · [Unfolding.UnipotentNormaliser](../Proofs/EisensteinSums/Unfolding/UnipotentNormaliser.lean) · [FourierCoefficients.Integrals](../Proofs/EisensteinSums/FourierCoefficients/Integrals.lean) · [Unfolding.IntegrationOrder](../Proofs/EisensteinSums/Unfolding/IntegrationOrder.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [EisensteinSums/RightVerticalLineSeries](RightVerticalLineSeries.lean) → [LocalZetaFunction/AutomorphicModels](../LocalZetaFunction/AutomorphicModels.lean) |
 | RecurrencesAndSeparation | 2 | [EisensteinSums/MirabolicFourierCoefficients](MirabolicFourierCoefficients.lean) → [RecurrencesAndSeparation/WhittakerCutoff](../RecurrencesAndSeparation/WhittakerCutoff.lean) |
 | ArchimedeanConverse | 1 | [EisensteinSums/RightVerticalLineSeries](RightVerticalLineSeries.lean) → [ArchimedeanConverse/EisensteinSeries](../ArchimedeanConverse/EisensteinSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

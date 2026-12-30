@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [PadicSeriesOnS
 
 [TateAlgebra/Basic](Basic.lean) → [CriticalValue/SeriesInversion](../CriticalValue/SeriesInversion.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L100) at line 100
+## Statement of `exists_Nb_of_mem_Ta`
 
-~~~lean
-theorem mem_tateAlgebra_of_mul_eq_one (t : f ∈ TateSubalgebra p) (a : HasCoeffNormBound (f - 1) M) (l : M < 1) (e : h * f = 1) : h ∈ TateSubalgebra p := NormedAddGroup.tendsto_nhds_zero.2 fun ε e0 => by
-~~~
+In this directory, [TateAlgebra.Basic](Basic.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L99) at line 99
+- $( a : f \in \mathsf{TateSubalgebra} \thinspace p )$
 
-~~~lean
-theorem smallTowerLimit_holds : SmallTowerLimit := by
-~~~
+Here $\mathbf{N1}$ denotes `HasCoeffNormBound`.
+
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathbf{N1} \thinspace f \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Nb_of_mem_Ta
+    (a : f ∈ TateSubalgebra p) :
+    ∃ M > 0, HasCoeffNormBound f M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Uniqueness"]
+    m4["Part02"]
+    m5["SeriesInversion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [TateAlgebra.Basic](Basic.lean) · [ClosedSubalgebra.Main](../../AffineCurveAndLocalFields/ClosedSubalgebra/Main.lean) · [LocalForms.Uniqueness](../../KummerClasses/LocalForms/Uniqueness.lean) · [TateAlgebra.Part02](Part02.lean) · [CriticalValue.SeriesInversion](../CriticalValue/SeriesInversion.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OneSide | 1 | [TateAlgebra/Part02](Part02.lean) → [OneSide/Part01](../OneSide/Part01.lean) |
 | SheetValues | 1 | [TateAlgebra/Basic](Basic.lean) → [SheetValues/RootsInTateAlgebra](../SheetValues/RootsInTateAlgebra.lean) |
 | WildIndex | 1 | [TateAlgebra/Basic](Basic.lean) → [WildIndex/RamificationBound](../WildIndex/RamificationBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

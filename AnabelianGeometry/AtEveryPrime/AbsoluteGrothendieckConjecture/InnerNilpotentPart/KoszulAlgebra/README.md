@@ -16,17 +16,63 @@ One exit from this directory is [NilpotentPartInner](NilpotentPartInner.lean), i
 
 [KoszulAlgebra/NilpotentPartInner](NilpotentPartInner.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NilpotentPartInner.lean](NilpotentPartInner.lean#L10) at line 10
+## Statement of `innerNilpotentAlgebraStep_of_cyclicRelation_atEveryPrime`
 
-~~~lean
-theorem innerNilpotentAlgebraStep_of_cyclicRelation_atEveryPrime {p : ℕ} [Fact p.Prime] (hBAS : BasicProperties₂AtEveryPrime p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) (hCYC : Se…
-~~~
+In this directory, [KoszulAlgebra.NilpotentPartInner](NilpotentPartInner.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightCases.lean](WeightCases.lean#L10) at line 10
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem fallingFactorialOperator_sub_adjoint_three_apply_atEveryPrime (hB : Bas p c.ρ T ⊤) (hS : IsSurfaceGroupQuotient p c.ρ ⊤ c.g (taAtEveryPrime c) (tbAtEveryPrime c)) (hC : QuadraticFunctionsCyclicI…
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+$$
+( \mathsf{hBAS} : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
+
+- $( \mathbf{N2} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hCYC} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `BasicProperties`, $\mathbf{N2}$ denotes `hsurfaceSubgroups`, $\mathbf{N3}$ denotes `OpenSubgroupSurfaceQuotientAtEveryPrime`, $\mathbf{N4}$ denotes `SenOperatorCyclicRelationAtEveryPrime`, $\mathbf{N5}$ denotes `AlgebraicStepAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N5} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerNilpotentAlgebraStep_of_cyclicRelation_atEveryPrime
+    {p : ℕ}
+    [Fact p.Prime]
+    (hBAS : BasicProperties₂AtEveryPrime p)
+    (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p)
+    (hCYC : SenOperatorCyclicRelationAtEveryPrime p) :
+    AlgebraicStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NilpotentPartTensor"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.KoszulAlgebra.NilpotentPartInner"]
+    m2["WeightCases"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.KoszulAlgebra.NilpotentPartInner"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KoszulAlgebra.NilpotentPartTensor](NilpotentPartTensor.lean) · [KoszulAlgebra.NilpotentPartInner](NilpotentPartInner.lean) · [KoszulAlgebra.WeightCases](WeightCases.lean) · [KoszulAlgebra.NilpotentPartInner](../../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/KoszulAlgebra/NilpotentPartInner.lean) · [InnerNilpotentPart.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [KoszulAlgebra/NilpotentPartInner](NilpotentPartInner.lean) → [InnerNilpotentPart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

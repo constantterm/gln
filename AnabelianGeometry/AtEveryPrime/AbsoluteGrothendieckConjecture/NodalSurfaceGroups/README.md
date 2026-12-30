@@ -16,17 +16,48 @@ One exit from this directory is [TreeAndCurves](TreeAndCurves.lean), imported by
 
 [NodalSurfaceGroups/TreeAndCurves](TreeAndCurves.lean) → [Nodes/LocalLawWithNode](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/LocalLawWithNode.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TreeAndCurves.lean](TreeAndCurves.lean#L36) at line 36
+## Statement of `nodalTheoremClosed_holds_atEveryPrime`
 
-~~~lean
-theorem nodalTheoremClosed_holds_atEveryPrime : NodalTheoremClosedAtEveryPrime p := nodalTheoremClosed_of_tree_atEveryPrime (treeWithCharacterAction_holds_atEveryPrime p) (nodal_stabiliser_theorem_atEve…
-~~~
+In this directory, [NodalSurfaceGroups.TreeAndCurves](TreeAndCurves.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [GraphOfGroups/ClosedGroupHypotheses.lean](GraphOfGroups/ClosedGroupHypotheses.lean#L39) at line 39
+Here $\mathbf{N1}$ denotes `NodalTheoremClosedAtEveryPrime`.
 
-~~~lean
-theorem inertia_section_conj_hypotheses_atEveryPrime (hp : 2 ≤ p) (π : E →* Γ) {g : ℕ} {a b : Fin g → (⊤ : Subgroup π.ker)}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodalTheoremClosed_holds_atEveryPrime :
+    NodalTheoremClosedAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["TreeAndCurves"]
+    m2["VertexCurves"]
+    m3["NodeGraph"]
+    m4["NodeTower"]
+    m5["LocalLawWithNode"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functoriality.Main](Functoriality/Main.lean) · [NodalSurfaceGroups.TreeAndCurves](TreeAndCurves.lean) · [Functoriality.VertexCurves](Functoriality/VertexCurves.lean) · [GraphOfGroups.NodeGraph](GraphOfGroups/NodeGraph.lean) · [NodalSurfaceGroups.NodeTower](NodeTower.lean) · [Nodes.LocalLawWithNode](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/LocalLawWithNode.lean)
 
 ## Subdirectories
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 1 | [NodalSurfaceGroups/TreeAndCurves](TreeAndCurves.lean) → [WeightCriterion/NodalFibre](../../ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/NodalFibre.lean) |
 | ProPReciprocityLaw | 1 | [NodalSurfaceGroups/TreeAndCurves](TreeAndCurves.lean) → [Nodes/LocalLawWithNode](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/LocalLawWithNode.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [NodalSurfaceGroups/SmoothCurveNoNode](SmoothCurveNoNode.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../ProfiniteSurfaceGroupLocalTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

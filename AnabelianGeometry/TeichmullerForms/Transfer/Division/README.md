@@ -16,17 +16,47 @@ One exit from this directory is [Sections](Sections.lean), imported by [Teichmul
 
 [Division/Sections](Sections.lean) → [Theta/PeriodMapFunctionals](../../Theta/PeriodMapFunctionals.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L88) at line 88
+## Statement of `div_mem_divBy`
 
-~~~lean
-theorem PeriodMap.fibreDivision : A.FibreDivision := by
-~~~
+In this directory, [Division.Generation](Generation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L73) at line 73
+- $( \mathsf{hs} : s \ne 0 )$
 
-~~~lean
-theorem Tower.finiteOnLevels (T : Tower p F) (hS : Skoda F) (hU : Siegel.Uniqueness p (Fin T.genus))
-~~~
+The conclusion is
+
+$$
+f / s \in \mathsf{divBy} \thinspace s \thinspace M \leftrightarrow f \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_mem_divBy
+    (hs : s ≠ 0) :
+    f / s ∈ divBy s M ↔ f ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Skoda"]
+    m1["Generation"]
+    m2["Fibres"]
+    m3["PeakSections"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Division.Skoda](Skoda.lean) · [Division.Generation](Generation.lean) · [Division.Fibres](Fibres.lean) · [Division.PeakSections](PeakSections.lean) · [Boundary.Main](../FinitePlaces/Boundary/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinitePlaces | 1 | [Division/Generation](Generation.lean) → [Boundary/Main](../FinitePlaces/Boundary/Main.lean) |
 | Main.lean | 1 | [Division/Main](Main.lean) → [Transfer/Main](../Main.lean) |
 | Theta | 1 | [Division/Sections](Sections.lean) → [Theta/PeriodMapFunctionals](../../Theta/PeriodMapFunctionals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

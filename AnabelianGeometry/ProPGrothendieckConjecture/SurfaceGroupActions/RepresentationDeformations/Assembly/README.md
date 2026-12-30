@@ -16,17 +16,58 @@ One exit from this directory is [Part03](Part03.lean), imported by [Representati
 
 [Assembly/Part03](Part03.lean) → [Assembly/Part03](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Assembly/Part03.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L38) at line 38
+## Statement of `mem_of_isClosed_of_generators_mem₄`
 
-~~~lean
-theorem uf_of_an_of_op_of_se : LogarithmConvergenceBounds → InducedOperatorExists → SenTheoryOnInertia → UniformSenWeights := fun _ _ se => uniformSenWeights_of_senEigenvectors layerCohomology_holds inv…
-~~~
+In this directory, [Assembly.GoodThickening](GoodThickening.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenImageReduction.lean](OpenImageReduction.lean#L10) at line 10
+- $( D : \mathsf{Subgroup} \thinspace X . Q )$
 
-~~~lean
-theorem fh_of_wh_of_se_of_ww_of_nf : RelativeSenInput → SenTheoryOnInertia → WW → NoFixedCyclicClass → SurfaceActionLimitTower.OpenImageImpliesWeights := fun wh se ww nf => C.limit_tower_property_of_bas…
-~~~
+- $( c : \mathsf{IsClosed} \thinspace ( D : \mathsf{Set} \thinspace X . Q ) )$
+
+- $( h : \forall i , X . z \thinspace i \in D )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+y \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isClosed_of_generators_mem₄
+    (D : Subgroup X.Q)
+    (c : IsClosed (D : Set X.Q))
+    (h : ∀ i, X.z i ∈ D)
+    (y) :
+    y ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Assembly.GoodThickening"]
+    m2["LevelProPQuotients"]
+    m3["OpenImagePart01"]
+    m4["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Assembly.GoodThickening"]
+    m5["EigenvalueDescent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [Assembly.GoodThickening](GoodThickening.lean) · [ProSigmaSurfaceGroups.LevelProPQuotients](../../../ProSigmaSurfaceGroups/LevelProPQuotients.lean) · [Assembly.OpenImagePart01](OpenImagePart01.lean) · [Assembly.GoodThickening](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Assembly/GoodThickening.lean) · [Eigenfunctions.EigenvalueDescent](../Eigenfunctions/EigenvalueDescent.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformations | 7 | [Assembly/GoodThickening](GoodThickening.lean) → [Deformations/BorderedRegularity](../Deformations/BorderedRegularity.lean) |
 | AtEveryPrime | 4 | [Assembly/OpenImageReduction](OpenImageReduction.lean) → [Assembly/OpenImageReduction](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Assembly/OpenImageReduction.lean) |
 | MarkedExtensions | 4 | [Assembly/Part01](Part01.lean) → [SurfaceGroupFibre/Main](../../../MarkedExtensions/SurfaceGroupFibre/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

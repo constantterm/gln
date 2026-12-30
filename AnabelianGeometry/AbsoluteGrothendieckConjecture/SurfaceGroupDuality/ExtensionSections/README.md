@@ -16,17 +16,46 @@ One exit from this directory is [Sections](Sections.lean), imported by [Absolute
 
 [ExtensionSections/Sections](Sections.lean) → [SurfaceGroupDuality/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L9) at line 9
+## Statement of `mem_characterOrbitSet_of_mem`
 
-~~~lean
-theorem twistedExtension_sections_exist : Sec_Cut p := by
-~~~
+In this directory, [ExtensionSections.RelatorLift](RelatorLift.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [DenseGenerators.lean](DenseGenerators.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `characterOrbitSet`.
 
-~~~lean
-theorem surface_generators_dense : Dense_Cut p := by
-~~~
+The conclusion is
+
+$$
+\forall r \in T , r \in \mathbf{N1} \thinspace \psi \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_characterOrbitSet_of_mem :
+    ∀ r ∈ T, r ∈ characterOrbitSet ψ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactSpan"]
+    m1["RelatorLift"]
+    m2["OneRelator<br/>UniversalProperty"]
+    m3["FormAndCone"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExtensionSections.CompactSpan](CompactSpan.lean) · [ExtensionSections.RelatorLift](RelatorLift.lean) · [Double.OneRelatorUniversalProperty](../../PuncturedSurfaceWeights/Double/OneRelatorUniversalProperty.lean) · [Duality.FormAndCone](../Duality/FormAndCone.lean) · [ExtensionSections.Sections](Sections.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [ExtensionSections/CrossedHomomorphisms](CrossedHomomorphisms.lean) → [SurfaceGroupDuality/Main](../Main.lean) |
 | SurfaceQuotient | 1 | [ExtensionSections/Sections](Sections.lean) → [FreeCover/FreePresentation](../../SurfaceQuotient/FreeCover/FreePresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

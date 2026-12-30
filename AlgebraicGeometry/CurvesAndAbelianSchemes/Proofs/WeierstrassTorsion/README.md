@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusCayleyHamilton](FrobeniusCayleyHamilto
 
 [WeierstrassTorsion/FrobeniusCayleyHamilton](FrobeniusCayleyHamilton.lean) → [Torsion/WeierstrassFrobeniusCayleyHamilton](../../Theorems/EllipticCurves/Torsion/WeierstrassFrobeniusCayleyHamilton.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusCayleyHamilton.lean](FrobeniusCayleyHamilton.lean#L133) at line 133
+## Statement of `eval_ΨSq_eq_zero_iff_preΨ'_specialFibre`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [WeierstrassTorsion.FinitePTorsion](FinitePTorsion.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePTorsion.lean](FinitePTorsion.lean#L213) at line 213
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
 
-~~~lean
-theorem solution {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve F} {p : ℕ}
-~~~
+- $( \mathsf{hp5} : 5 \le p )$
+
+- $\lbrace x : F \rbrace$
+
+The conclusion is
+
+$$
+( W . \Psi \mathsf{Sq} \thinspace ( p : \mathbb{Z} ) ) . \mathsf{eval} \thinspace x = 0 \leftrightarrow ( W . \mathsf{pre} \Psi^{\prime} \thinspace p ) . \mathsf{eval} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eval_ΨSq_eq_zero_iff_preΨ'_specialFibre
+    (hp : p.Prime)
+    (hp5 : 5 ≤ p)
+    {x : F} :
+    (W.ΨSq (p : ℤ)).eval x = 0 ↔ (W.preΨ' p).eval x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FinitePTorsion"]
+    m2["DivisionPolynomial<br/>Multiplication"]
+    m3["WeierstrassPrime<br/>TorsionFinite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [WeierstrassTorsion.FinitePTorsion](FinitePTorsion.lean) · [WeierstrassCurve.DivisionPolynomialMultiplication](../../Definitions/WeierstrassCurve/DivisionPolynomialMultiplication.lean) · [Torsion.WeierstrassPrimeTorsionFinite](../../Theorems/EllipticCurves/Torsion/WeierstrassPrimeTorsionFinite.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 4 | [WeierstrassTorsion/FrobeniusCayleyHamilton](FrobeniusCayleyHamilton.lean) → [Torsion/WeierstrassFrobeniusCayleyHamilton](../../Theorems/EllipticCurves/Torsion/WeierstrassFrobeniusCayleyHamilton.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

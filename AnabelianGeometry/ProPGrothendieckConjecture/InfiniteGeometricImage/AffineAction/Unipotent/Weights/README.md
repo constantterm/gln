@@ -16,17 +16,52 @@ One exit from this directory is [Coproduct](Coproduct.lean), imported by [Infini
 
 [Weights/Coproduct](Coproduct.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Coproduct.lean](Coproduct.lean#L30) at line 30
+## Statement of `apply_mem_weightAtLeastSubmodule`
 
-~~~lean
-theorem highCochainsStayHigh_holds : HighCochainsStayHigh := by
-~~~
+In this directory, [Weights.CoproductDecomposition](CoproductDecomposition.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace r \thinspace x \rbrace$
 
-~~~lean
-theorem quotientUnramifiedProP_of_measureValuedCocycles (rc : IR.SingleIrreducibleLayer.WeightedBaseCurveCase) (wl : RamifiedDeterminantPlace) : QuotientUnramifiedProP := by
-~~~
+- $( a : x \in \mathbf{N1} \thinspace \varphi \thinspace \Theta \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `weightAtLeastSubmodule`.
+
+The conclusion is
+
+$$
+\Theta \thinspace x \in \mathbf{N1} \thinspace \varphi \thinspace \Theta \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_weightAtLeastSubmodule
+    {r x}
+    (a : x ∈ weightAtLeastSubmodule φ Θ r) :
+    Θ x ∈ weightAtLeastSubmodule φ Θ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmsOnLevel"]
+    m1["CoproductDecomposition"]
+    m2["Coproduct"]
+    m3["Lemmas"]
+    m4["FrattiniQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LogarithmWeights.LogarithmsOnLevel](../../../LogarithmWeights/LogarithmsOnLevel.lean) · [Weights.CoproductDecomposition](CoproductDecomposition.lean) · [Weights.Coproduct](Coproduct.lean) · [AffineAction.Lemmas](../../Lemmas.lean) · [DerivedGroup.FrattiniQuotient](../../../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lemmas.lean | 1 | [Weights/Coproduct](Coproduct.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
 | SecondOperator | 1 | [Weights/Coproduct](Coproduct.lean) → [SecondOperator/DualRows](../SecondOperator/DualRows.lean) |
 | Unipotence | 1 | [Weights/GeneralElement](GeneralElement.lean) → [Unipotence/CongruenceMatrices](../Unipotence/CongruenceMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

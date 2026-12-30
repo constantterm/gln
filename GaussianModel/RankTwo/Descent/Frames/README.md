@@ -16,17 +16,46 @@ One exit from this directory is [AuxiliarySystemProducts](AuxiliarySystemProduct
 
 [Frames/AuxiliarySystemProducts](AuxiliarySystemProducts.lean) → [OppositeClasses/Sections](../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/OppositeClasses/Sections.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliarySystemProducts.lean](AuxiliarySystemProducts.lean#L74) at line 74
+## Statement of `turns_sys_iff`
 
-~~~lean
-theorem _root_.RankTwoForms.Change.tendsto_pads {Ω' : Lin} [Tensor Ω'] [Complete Ω'] {V : Variety Ω (Fin 2)} {V' : Variety Ω' (Fin 2)} (e : RankTwoForms.Change V V') (p : 0 < z) :
-~~~
+In this directory, [Frames.Embeddings](Embeddings.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenericSurface.lean](GenericSurface.lean#L23) at line 23
+The conclusion is
 
-~~~lean
-@[simp] theorem toMap_sys (N A : Ω.Sub Unit) : (S.toMap f).sys (Maass.sys N A) = Maass.sys (Fun.map f (S.toFun N)) (Fun.map f (S.toFun A)) := by
-~~~
+$$
+\mathsf{Turns} \thinspace k \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) \thinspace Y \leftrightarrow \exists \Theta , k \thinspace \Theta \land \mathsf{IsPacking} \thinspace \Theta \land \mathsf{sys} \thinspace ( \mathsf{turn} \thinspace \Theta \thinspace N ) \thinspace ( \mathsf{turn} \thinspace \Theta \thinspace A ) = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turns_sys_iff :
+    Turns k (sys N A) Y ↔ ∃ Θ, k Θ ∧ IsPacking Θ ∧ sys (turn Θ N) (turn Θ A) = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Embeddings"]
+    m2["Basic"]
+    m3["SubfieldConstants"]
+    m4["RoofEmbedding"]
+    m5["IsomorphismInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.Defs](Defs.lean) · [Frames.Embeddings](Embeddings.lean) · [OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [RichFields.SubfieldConstants](../../../MaassForms/RichFields/SubfieldConstants.lean) · [Frames.RoofEmbedding](RoofEmbedding.lean) · [Closure.IsomorphismInvariance](../DirectImage/Closure/IsomorphismInvariance.lean)
 
 ## Files here
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sides | 6 | [Frames/EmbeddingLemmaBox](EmbeddingLemmaBox.lean) → [AuxiliarySystems/FlatFrames](../Sides/AuxiliarySystems/FlatFrames.lean) |
 | Pairing | 4 | [Frames/GenericSurface](GenericSurface.lean) → [Pairing/ExtremalProduct](../Pairing/ExtremalProduct.lean) |
 | Lift | 3 | [Frames/EmbeddingLemmaBox](EmbeddingLemmaBox.lean) → [PaddingEmbedding/BoxEmbedding](../../Lift/NearModule/Ruzsa/PaddingEmbedding/BoxEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

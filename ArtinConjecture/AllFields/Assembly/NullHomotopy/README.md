@@ -16,17 +16,49 @@ One exit from this directory is [GroupChains](GroupChains.lean), imported by [Al
 
 [NullHomotopy/GroupChains](GroupChains.lean) → [Chains/BarComparison](../../Chains/BarComparison.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupChains.lean](GroupChains.lean#L138) at line 138
+## Statement of `exists_antideriv`
 
-~~~lean
-theorem tensor_reps {k g : ℕ} (h : ENat.card (groupHomology (P ⊗ Rep.trivial Λ Γ M) k) ≤ g) {α : Type}
-~~~
+In this directory, [NullHomotopy.Koszul](Koszul.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CayleyHamilton.lean](CayleyHamilton.lean#L52) at line 52
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem null_pow_of_restrict {J V : Type} [Fintype J] [AddCommGroup V] [Module Λ V] [Module (AddMonoidAlgebra Λ (J → ℤ)) V]
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $( f : \mathbb{Z} \to M )$
+
+The conclusion is
+
+$$
+\exists g : \mathbb{Z} \to M , \forall n , g \thinspace ( n + 1 ) = g \thinspace n + f \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_antideriv
+    {M : Type}
+    [AddCommGroup M]
+    (f : ℤ → M) :
+    ∃ g : ℤ → M, ∀ n, g (n + 1) = g n + f n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["CayleyHamilton"]
+    m2["LocalUnits"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[NullHomotopy.Koszul](Koszul.lean) · [NullHomotopy.CayleyHamilton](CayleyHamilton.lean) · [StageAnnihilator.LocalUnits](../StageAnnihilator/LocalUnits.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StageAnnihilator | 2 | [NullHomotopy/CayleyHamilton](CayleyHamilton.lean) → [StageAnnihilator/LocalUnits](../StageAnnihilator/LocalUnits.lean) |
 | Chains | 1 | [NullHomotopy/GroupChains](GroupChains.lean) → [Chains/BarComparison](../../Chains/BarComparison.lean) |
 | Chart.lean | 1 | [NullHomotopy/CayleyHamilton](CayleyHamilton.lean) → [Assembly/Chart](../Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

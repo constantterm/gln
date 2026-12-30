@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [NestedIntegrals/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `kind_mem_of_mem_levels`
 
-~~~lean
-theorem ArtinGalois.NestingAssembly.nest_holds : ArtinGalois.NestingAssembly.Nest := by
-~~~
+In this directory, [NestedIntegrals.OneLevelExpansion](OneLevelExpansion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOverKinds.lean](SumOverKinds.lean#L47) at line 47
+- $\lbrace P : \mathsf{Finset} \thinspace ( \mathsf{Kind} \thinspace B ) \rbrace$
 
-~~~lean
-theorem R1 (ms : Fin (s.card + 1) → ℕ) :
-~~~
+- $\lbrace d : \mathsf{KindTuple} \thinspace B \rbrace$
+
+- $( \mathsf{hd} : d \in \mathsf{LL} \thinspace c \thinspace P )$
+
+The conclusion is
+
+$$
+\forall a , d . 2 \thinspace a \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kind_mem_of_mem_levels
+    {P : Finset (Kind B)}
+    {d : KindTuple B}
+    (hd : d ∈ LL c P) :
+    ∀ a, d.2 a ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumOverTuples"]
+    m1["OneLevelExpansion"]
+    m2["Recursion"]
+    m3["RecursionClosedForm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NestedIntegrals.SumOverTuples](SumOverTuples.lean) · [NestedIntegrals.OneLevelExpansion](OneLevelExpansion.lean) · [NestedIntegrals.Recursion](Recursion.lean) · [NestedIntegrals.RecursionClosedForm](RecursionClosedForm.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [NestedIntegrals/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

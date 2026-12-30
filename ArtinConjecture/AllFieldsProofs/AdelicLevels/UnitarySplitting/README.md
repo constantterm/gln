@@ -16,11 +16,47 @@ One exit from this directory is [Idempotent](Idempotent.lean), imported by [Adel
 
 [UnitarySplitting/Idempotent](Idempotent.lean) → [UnitaryWeakApproximation/SplitPlaces](../UnitaryWeakApproximation/SplitPlaces.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotent.lean](Idempotent.lean#L116) at line 116
+## Statement of `ind_sq`
 
-~~~lean
-theorem split_at (n p : ℕ) (x : FiniteAdelicUnitaryGroup₃ k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) :
-~~~
+In this directory, [UnitarySplitting.Idempotent](Idempotent.lean#L81) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace k \thinspace p \cdot \mathsf{ind} \thinspace k \thinspace p = \mathsf{ind} \thinspace k \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_sq
+    (p : ℕ) :
+    ind k p * ind k p = ind k p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Idempotent"]
+    m2["SplitPlaces"]
+    m3["Reduction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UnitaryWeakApproximation.Defs](../UnitaryWeakApproximation/Defs.lean) · [UnitarySplitting.Idempotent](Idempotent.lean) · [UnitaryWeakApproximation.SplitPlaces](../UnitaryWeakApproximation/SplitPlaces.lean) · [UnitaryWeakApproximation.Reduction](../UnitaryWeakApproximation/Reduction.lean) · [UnitaryWeakApproximation.Main](../UnitaryWeakApproximation/Main.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitaryWeakApproximation | 1 | [UnitarySplitting/Idempotent](Idempotent.lean) → [UnitaryWeakApproximation/SplitPlaces](../UnitaryWeakApproximation/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

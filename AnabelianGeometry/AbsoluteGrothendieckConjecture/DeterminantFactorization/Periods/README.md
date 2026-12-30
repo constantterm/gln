@@ -16,17 +16,49 @@ One exit from this directory is [Associativity](Associativity.lean), imported by
 
 [Periods/Associativity](Associativity.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Associativity.lean](Associativity.lean#L9) at line 9
+## Statement of `integralWeightSums_of_eval`
 
-~~~lean
-theorem ascent_from_finite_index_subgroup : FourthAuxiliaryStatement p := by
-~~~
+In this directory, [Periods.Integrality](Integrality.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L71) at line 71
+- $( \mathsf{hE} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem abel_of (hD : DeterminantStatement p) (hF : FactorisationProperty p) : AbelRelationForCocycles p := by
-~~~
+Here $\mathbf{N1}$ denotes `GroupRingEvaluationRules`, $\mathbf{N2}$ denotes `IntegralWeightSums`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralWeightSums_of_eval
+    (hE : GroupRingEvaluationRules p) :
+    IntegralWeightSums p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Units"]
+    m1["Integrality"]
+    m2["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["AssociativityTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Factorization.Units](../Factorization/Units.lean) · [Periods.Integrality](Integrality.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [DeterminantFactorization.AssociativityTheorem](../AssociativityTheorem.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 3 | [Periods/Associativity](Associativity.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

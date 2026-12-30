@@ -16,17 +16,51 @@ One exit from this directory is [BasicOpenMul](BasicOpenMul.lean), imported by [
 
 [Proj/BasicOpenMul](BasicOpenMul.lean) → [ProjPresentation/ClosedImmersionOfSpan](../ProjPresentation/ClosedImmersionOfSpan.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicOpenMul.lean](BasicOpenMul.lean#L66) at line 66
+## Statement of `mem_invariantSubring`
 
-~~~lean
-theorem AlgebraicGeometry.Proj.basicOpen_mul_eq_basicOpen_awayToSection
-~~~
+In a related module on the import path, [GeometricFibreCompactification.Statement](../../../../../Functoriality/SmallRank/Schemes/GeometricFibreCompactification/Statement.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasicOpenCocycle.lean](BasicOpenCocycle.lean#L111) at line 111
+- $\lbrace x : E \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Proj.exists_cocycle_basicOpen_eq_inf_of_mem_of_pos
-~~~
+Here $\mathbf{N1}$ denotes `invariantSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{2} \thinspace H \thinspace a \leftrightarrow \forall \delta \in H , a \thinspace \delta \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invariantSubring
+    {x : E} :
+    x ∈ invariantSubring₂ H a ↔ ∀ δ ∈ H, a δ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicOpenCocycle"]
+    m1["Statement"]
+    m2["OpenCommand"]
+    m3["FiniteQuotient<br/>QuasiProjective"]
+    m4["Compactification"]
+    m5["QuasiProjective"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Proj.BasicOpenCocycle](BasicOpenCocycle.lean) · [GeometricFibreCompactification.Statement](../../../../../Functoriality/SmallRank/Schemes/GeometricFibreCompactification/Statement.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Quotients.FiniteQuotientQuasiProjective](../Quotients/FiniteQuotientQuasiProjective.lean) · [Correspondences.Compactification](../../../../../Functoriality/SmallRank/Schemes/Correspondences/Compactification.lean) · [AbelianSurfaces.QuasiProjective](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/QuasiProjective.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjPresentation | 2 | [Proj/BasicOpenMul](BasicOpenMul.lean) → [ProjPresentation/ClosedImmersionOfSpan](../ProjPresentation/ClosedImmersionOfSpan.lean) |
 | Descent | 1 | [Proj/BasicOpenMul](BasicOpenMul.lean) → [Descent/FaithfullyFlatEffectiveDescent](../Descent/FaithfullyFlatEffectiveDescent.lean) |
 | Quotients | 1 | [Proj/BasicOpenCocycle](BasicOpenCocycle.lean) → [Quotients/FiniteQuotientQuasiProjective](../Quotients/FiniteQuotientQuasiProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Tower/Mome
 
 [LagrangianHalf/Main](Main.lean) → [Tower/Moments](../Tower/Moments.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L217) at line 217
+## Statement of `exists_hasModule`
 
-~~~lean
-theorem exists_slices [AddCommGroup M] [Module k M] (x : R →+* ℂ) (hx : Function.Injective x)
-~~~
+In this directory, [LagrangianHalf.Distribution](Distribution.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L266) at line 266
+- $( \mathsf{hg} : \mathsf{Function} . \mathsf{Injective} \thinspace g )$
 
-~~~lean
-theorem IsTwist.hasSum_onGraph (hQ : IsTwist p Q) (hτ : τ ∈ upperHalfSpace n) (y : n ⊕ n → ℚ_[p]) :
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{Q} , c \ne 0 \land \mathsf{HasModule} \thinspace \mathsf{vol} \thinspace g \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasModule
+    (hg : Function.Injective g) :
+    ∃ c : ℚ, c ≠ 0 ∧ HasModule vol g c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symmetries"]
+    m1["Distribution"]
+    m2["Main"]
+    m3["Moments"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LagrangianHalf.Symmetries](Symmetries.lean) · [LagrangianHalf.Distribution](Distribution.lean) · [LagrangianHalf.Main](Main.lean) · [Tower.Moments](../Tower/Moments.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 2 | [LagrangianHalf/Main](Main.lean) → [Tower/Moments](../Tower/Moments.lean) |
 | CuspForms | 1 | [LagrangianHalf/Twist](Twist.lean) → [CuspForms/Expansion](../CuspForms/Expansion.lean) |
 | Leaves | 1 | [LagrangianHalf/Power](Power.lean) → [Leaves/Lattices](../Leaves/Lattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

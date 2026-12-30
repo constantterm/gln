@@ -16,11 +16,49 @@ One exit from this directory is [SectionNine/Assembly](SectionNine/Assembly.lean
 
 [SectionNine/Assembly](SectionNine/Assembly.lean) → [Part20/Main](../LemmasTwo/Part20/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SectionNine/Assembly.lean](SectionNine/Assembly.lean#L6) at line 6
+## Statement of `notMem_constantPoints_iff`
 
-~~~lean
-theorem l8_all : ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S.L8 := l8_pre (few_logarithms_of_nl_p0_up torsionRankAndQuaternionAction_holds p0_all up_holds) (targetLatticeFillsBound_of to…
-~~~
+In this subtree, [SectionSeven.Part03](SectionSeven/Part03.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace u : \mathsf{PtL} \thinspace a \thinspace L \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsNonconstantPoint`.
+
+The conclusion is
+
+$$
+u \notin \mathsf{skC} \thinspace \mathsf{hL} \thinspace \mathsf{ha} \leftrightarrow \mathbf{N1} \thinspace a \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_constantPoints_iff
+    {u : PtL a L} :
+    u ∉ skC hL ha ↔ IsNonconstantPoint a u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionOne.Part03"]
+    m1["SectionSeven.Part03"]
+    m2["Part02"]
+    m3["Lemmas"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionOne.Part03](SectionOne/Part03.lean) · [SectionSeven.Part03](SectionSeven/Part03.lean) · [SectionSeven.Part02](SectionSeven/Part02.lean) · [CyclotomicCharacter.Lemmas](../AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) · [SectionSeven.Part04](SectionSeven/Part04.lean)
 
 ## Subdirectories
 
@@ -56,5 +94,3 @@ theorem l8_all : ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S.L8 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [SectionNine/Assembly](SectionNine/Assembly.lean) → [Part20/Main](../LemmasTwo/Part20/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

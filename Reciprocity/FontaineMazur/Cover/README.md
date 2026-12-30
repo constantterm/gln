@@ -16,17 +16,49 @@ One exit from this directory is [Curve](Curve.lean), imported by [DeRham/FiniteG
 
 [Cover/Curve](Curve.lean) → [FiniteGeneration/Main](../DeRham/FiniteGeneration/Main.lean) → [DeRham/Main](../DeRham/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L117) at line 117
+## Statement of `val_eq`
 
-~~~lean
-theorem _root_.FontaineMazurTheory.Ground.HasCurve.hasCurve_of_isIteratedLimit (h : G.HasCurve V Q) (later : G.IsIteratedLimit G' φ) : G'.HasCurve (V.map φ) Q := by
-~~~
+In this directory, [Cover.Curve](Curve.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( \mathsf{hD} : \mathsf{IsDivisor} \thinspace D )$
 
-~~~lean
-structure IsPrecurve (V : Places P law) (d : ℝ) (S : (Pt K → ℝ) → E.Sub) : Prop where
-~~~
+The conclusion is
+
+$$
+d \cdot \mathsf{val} \thinspace ( S \thinspace D ) = \mathsf{max} \thinspace ( d - \mathsf{deg} \thinspace D ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq
+    (hD : IsDivisor D) :
+    d * val (S D) = max (d - deg D) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Curve"]
+    m2["Limit"]
+    m3["Positivity"]
+    m4["Cover.Main"]
+    m5["DegreeLowering.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Defs](Defs.lean) · [Cover.Curve](Curve.lean) · [DegreeLowering.Limit](DegreeLowering/Limit.lean) · [DegreeLowering.Positivity](DegreeLowering/Positivity.lean) · [Cover.Main](Main.lean) · [DegreeLowering.Main](DegreeLowering/Main.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 10 | [Cover/Curve](Curve.lean) → [FiniteGeneration/Main](../DeRham/FiniteGeneration/Main.lean) |
 | JetTransfer | 9 | [DegreeLowering/Amplification](DegreeLowering/Amplification.lean) → [ExactContact/Amplification](../JetTransfer/ExactContact/Amplification.lean) |
 | MonodromyGroup | 6 | [Cover/Marks](Marks.lean) → [Cover/Quotient](../MonodromyGroup/Cover/Quotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

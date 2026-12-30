@@ -16,17 +16,50 @@ One exit from this directory is [Eigenvectors](Eigenvectors.lean), imported by [
 
 [ConnectionEigenvectors/Eigenvectors](Eigenvectors.lean) → [TriangularLowerBound/Basic](../../AlmostOrthogonalBases/TriangularLowerBound/Basic.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvectors.lean](Eigenvectors.lean#L239) at line 239
+## Statement of `mono_C_mem`
 
-~~~lean
-theorem level_ind (hW : W4Norm S) (hD : S.sDom) {ι : Type*} (x y : Cp)
-~~~
+In this directory, [ConnectionEigenvectors.Eigenvectors](Eigenvectors.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingIdeal.lean](VanishingIdeal.lean#L98) at line 98
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem mem_level_ideal_of_mem_higher_level (Y : leafFunctionData S L) {n n' : ℕ} (hn : L.n0 ≤ n) (hn' : L.n0 ≤ n')
-~~~
+- $( c : \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+S . \mathsf{mono} \thinspace 0 \thinspace ( \mathsf{MvPowerSeries} . C \thinspace c ) \in S . A \thinspace n \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mono_C_mem
+    (n : ℕ)
+    (c : Cp) :
+    S.mono 0 (MvPowerSeries.C c) ∈ S.A n ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingIdeal"]
+    m1["Eigenvectors"]
+    m2["MemLp"]
+    m3["Main"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConnectionEigenvectors.VanishingIdeal](VanishingIdeal.lean) · [ConnectionEigenvectors.Eigenvectors](Eigenvectors.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Injectivity.Main](../../LeafBundles/ClassDecomposition/Injectivity/Main.lean) · [TriangularLowerBound.Basic](../../AlmostOrthogonalBases/TriangularLowerBound/Basic.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlmostOrthogonalBases | 1 | [ConnectionEigenvectors/Eigenvectors](Eigenvectors.lean) → [TriangularLowerBound/Basic](../../AlmostOrthogonalBases/TriangularLowerBound/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

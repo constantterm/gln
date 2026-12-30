@@ -16,17 +16,54 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [LevelIdentification/Construction](Construction.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L14) at line 14
+## Statement of `exists_levelVertex_ge_of_mem_levelFlags`
 
-~~~lean
-theorem level_identification_construction_of (hNu : QuotientGenusAndHomologyAction p) (hLv : LevelTrees p) (h1 : OneCaseStatement p) (hX : Exa_Cut p) (hK : LevelKernelGroupsStatement p) (hT : TwistedCon…
-~~~
+In this directory, [LevelIdentification.PairOfLevels](PairOfLevels.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L85) at line 85
+- $\lbrace X : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
 
-~~~lean
-theorem id_main (hLv : LevelTrees p) (h1 : OneCaseStatement p) (hD : InvertedEdgeVanishes p) (hE : Eq_Cut p) (hB : Bld_Cut p)
-~~~
+$$
+( h : X \in \mathsf{LevelFlags}_{2} \thinspace \pi \thinspace x \thinspace N^{\prime} )
+$$
+
+The conclusion is
+
+$$
+\exists V \in \mathsf{LevelVertices}_{2} \thinspace \pi \thinspace x \thinspace N^{\prime} , X \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_levelVertex_ge_of_mem_levelFlags
+    {X : Subgroup π.ker}
+    (h : X ∈ LevelFlags₂ π x N') :
+    ∃ V ∈ LevelVertices₂ π x N', X ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PairOfLevels"]
+    m2["LevelPairs"]
+    m3["LocalFlags"]
+    m4["Kernel"]
+    m5["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [LevelIdentification.PairOfLevels](PairOfLevels.lean) · [LevelGraphIdentification.LevelPairs](../../LevelComparison/LevelGraphIdentification/LevelPairs.lean) · [LevelIdentification.LocalFlags](LocalFlags.lean) · [TowerComparison.Kernel](../TowerComparison/Kernel.lean) · [TowerComparison.Core](../TowerComparison/Core.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TowerComparison | 3 | [LevelIdentification/LocalFlags](LocalFlags.lean) → [TowerComparison/VertexTowers](../TowerComparison/VertexTowers.lean) |
 | Main.lean | 2 | [LevelIdentification/Construction](Construction.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

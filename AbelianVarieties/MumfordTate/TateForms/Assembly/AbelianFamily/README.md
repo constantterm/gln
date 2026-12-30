@@ -14,6 +14,53 @@ One exit from this directory is [ArithmeticLemmas](ArithmeticLemmas.lean), impor
 
 [AbelianFamily/ArithmeticLemmas](ArithmeticLemmas.lean) → [EqualityCaseToChain/Part02](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Part02.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
+## Statement of `exists_one_le_low`
+
+In a related module on the import path, [HasseJets.TripleProduct](../../Heights/HasseJets/TripleProduct.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace V : \mathsf{Type} \rbrace$
+
+- $( h : \mathsf{MvPolynomial} \thinspace V \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists s , 1 \le s \land \mathsf{Low} \thinspace s \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one_le_low
+    {V : Type}
+    (h : MvPolynomial V ℤ) :
+    ∃ s, 1 ≤ s ∧ Low s h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticLemmas"]
+    m1["TripleProduct"]
+    m2["FormCoefficients"]
+    m3["NewtonIteration"]
+    m4["Polycircle<br/>CoefficientBound"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[AbelianFamily.ArithmeticLemmas](ArithmeticLemmas.lean) · [HasseJets.TripleProduct](../../Heights/HasseJets/TripleProduct.lean) · [ApproximationLemmas.FormCoefficients](../../LocalFields/ApproximationLemmas/FormCoefficients.lean) · [ApproximationLemmas.NewtonIteration](../../LocalFields/ApproximationLemmas/NewtonIteration.lean) · [ApproximationLemmas.PolycircleCoefficientBound](../../LocalFields/ApproximationLemmas/PolycircleCoefficientBound.lean) · [EqualityCaseToChain.Part02](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Part02.lean)
+
 ## Files here
 
 Imports precede their local users. The last column gives one local dependency when available, otherwise a project dependency or an external import.
@@ -47,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 2 | [AbelianFamily/ThetaGrowth](ThetaGrowth.lean) → [SeriesPairing/LegendreRelation](../../Analysis/SeriesPairing/LegendreRelation.lean) |
 | Heights | 2 | [AbelianFamily/ArithmeticLemmas](ArithmeticLemmas.lean) → [HasseJets/Presentation](../../Heights/HasseJets/Presentation.lean) |
 | Families | 1 | [AbelianFamily/ThetaGrowth](ThetaGrowth.lean) → [Jets/Defs](../../Families/Jets/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

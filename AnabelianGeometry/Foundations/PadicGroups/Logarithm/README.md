@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Nons
 
 [Logarithm/Main](Main.lean) → [NonscalarKernel/Main](../NonscalarKernel/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `isPadicLog_unique`
 
-~~~lean
-theorem compactGroupLogLieLattice_holds : CompactGroupLogLieLattice := by
-~~~
+In this directory, [Logarithm.Uniqueness](Uniqueness.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialKernel.lean](TrivialKernel.lean#L47) at line 47
+- $\lbrace g \thinspace X \thinspace Y : \mathsf{AA} \rbrace$
 
-~~~lean
-theorem eq_one_of_pDiv_two_of_isPadicLog_zero {g : AA} (h2 : IsDivisibleByPrimePow p 2 (g - 1)) (h0 : IsPadicLog p g 0) : g = 1 := by
-~~~
+- $( \mathsf{hX} : \mathsf{IsPadicLog} \thinspace p \thinspace g \thinspace X )$
+
+- $( \mathsf{hY} : \mathsf{IsPadicLog} \thinspace p \thinspace g \thinspace Y )$
+
+The conclusion is
+
+$$
+X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPadicLog_unique
+    {g X Y : AA}
+    (hX : IsPadicLog p g X)
+    (hY : IsPadicLog p g Y) :
+    X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimePowerCongruence"]
+    m1["Uniqueness"]
+    m2["Logarithm.Main"]
+    m3["NonscalarKernel.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Logarithm.PrimePowerCongruence](PrimePowerCongruence.lean) · [Logarithm.Uniqueness](Uniqueness.lean) · [Logarithm.Main](Main.lean) · [NonscalarKernel.Main](../NonscalarKernel/Main.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSubgroups | 1 | [Logarithm/TrivialKernel](TrivialKernel.lean) → [ClosedSubgroups/ConvergentSubsequence](../ClosedSubgroups/ConvergentSubsequence.lean) |
 | NonscalarKernel | 1 | [Logarithm/Main](Main.lean) → [NonscalarKernel/Main](../NonscalarKernel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

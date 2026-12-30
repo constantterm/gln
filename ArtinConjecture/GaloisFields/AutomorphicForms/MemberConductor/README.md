@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [MemberConductor/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `res_res`
 
-~~~lean
-theorem ArtinGalois.ConductorsOfSums.memberConductorOfSumBound_holds : ArtinGalois.ConductorsOfSums.MemberConductorOfSumBound := by
-~~~
+In this directory, [MemberConductor.RankEquality](RankEquality.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryBaseChange.lean](UnitaryBaseChange.lean#L10) at line 10
+- $( a : \mathsf{Dat} \thinspace F )$
 
-~~~lean
-theorem sk_facts (htemperedMember : ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces) {k k' L K : DworkFamily.St.Fld} [NumberField k] [IsCMField k] [NumberField K]
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace L \thinspace ( \mathsf{res} \thinspace M \thinspace a ) = \mathsf{res} \thinspace L \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_res
+    (a : Dat F) :
+    res L (res M a) = res L a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Concatenation"]
+    m1["RankEquality"]
+    m2["BaseChangeComposition"]
+    m3["TowerChain"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MemberConductor.Concatenation](Concatenation.lean) · [MemberConductor.RankEquality](RankEquality.lean) · [MemberConductor.BaseChangeComposition](BaseChangeComposition.lean) · [MemberConductor.TowerChain](TowerChain.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [MemberConductor/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

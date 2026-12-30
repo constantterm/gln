@@ -16,17 +16,48 @@ One exit from this directory is [FunctionalEquation](FunctionalEquation.lean), i
 
 [TateLocalTheory/FunctionalEquation](FunctionalEquation.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L230) at line 230
+## Statement of `mem_B`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headTateFE_holds : ArtinAllFieldsProofs.Z.X.HeadTateFE := by
-~~~
+In this directory, [TateLocalTheory.SchwartzFunctions](SchwartzFunctions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace n : \mathbb{Z} \rbrace$
 
-~~~lean
-def quasiCharacterFun {w : FinitePlaceType K} (c : (w.adicCompletion K)ˣ →* ℂˣ) (x : w.adicCompletion K) : ℂ :=
-~~~
+- $\lbrace x : ( w . \mathsf{adicCompletion} \thinspace K ) \rbrace$
+
+The conclusion is
+
+$$
+x \in B \thinspace w \thinspace n \leftrightarrow \mathsf{Valued} . v \thinspace x \le \mathsf{exp} \thinspace ( - n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_B
+    {n : ℤ}
+    {x : (w.adicCompletion K)} :
+    x ∈ B w n ↔ Valued.v x ≤ exp (-n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SchwartzFunctions"]
+    m2["AdditiveCharacter"]
+    m3["MeanInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TateLocalTheory.Statement](Statement.lean) · [TateLocalTheory.SchwartzFunctions](SchwartzFunctions.lean) · [Adele.AdditiveCharacter](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele/AdditiveCharacter.lean) · [TateLocalTheory.MeanInvariance](MeanInvariance.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TateZetaIntegral | 3 | [TateLocalTheory/AdditiveCharacterOnIntegers](AdditiveCharacterOnIntegers.lean) → [TateZetaIntegral/SchwartzFourierTransform](../TateZetaIntegral/SchwartzFourierTransform.lean) |
 | ClassFieldTheory | 2 | [TateLocalTheory/Statement](Statement.lean) → [AlgebraicHeckeCharacters/LocalComponentStatement](../../ClassFieldTheory/AlgebraicHeckeCharacters/LocalComponentStatement.lean) |
 | KatzMeasureExistence | 2 | [TateLocalTheory/FunctionalEquation](FunctionalEquation.lean) → [KatzMeasureExistence/RiemannSums](../KatzMeasureExistence/RiemannSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

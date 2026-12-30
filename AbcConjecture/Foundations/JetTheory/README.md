@@ -16,17 +16,51 @@ One exit from this directory is [Order](Order.lean), imported by [JetModuleSyste
 
 [JetTheory/Order](Order.lean) → [ShortVariables/EndpointAtPrime](../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/ShortVariables/EndpointAtPrime.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Order.lean](Order.lean#L324) at line 324
+## Statement of `le_iff`
 
-~~~lean
-theorem norm_le_of_leUpToDist {δ : ℝ} {y q : (NameSampleSpace → Γ) → W.M.F} (hy : Eqv y) (hq : IsNormalPoint q) (h : LeUpToDist δ y q) {E : NameSampleSpace → Γ} (hE : Unif E) :
-~~~
+In this directory, [JetTheory.Order](Order.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftOrder/Variables.lean](ShiftOrder/Variables.lean#L78) at line 78
+- $\lbrace x \thinspace y : ( \mathbf{N1} \to \Gamma ) \to W . M . F \rbrace$
 
-~~~lean
-theorem right (κ : Δ → Γ) : Free A (fun ω => D ω + κ (Z ω)) Z :=
-~~~
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+\mathsf{ShiftLe} \thinspace x \thinspace y \leftrightarrow \mathsf{LeUpToDist} \thinspace 0 \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {x y : (NameSampleSpace → Γ) → W.M.F} :
+    ShiftLe x y ↔ LeUpToDist 0 x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependenceClass"]
+    m1["Order"]
+    m2["Averages"]
+    m3["CutAndMeetMaps"]
+    m4["IndexSets"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetTheory.IndependenceClass](IndependenceClass.lean) · [JetTheory.Order](Order.lean) · [ShiftOrder.Averages](ShiftOrder/Averages.lean) · [JetTheory.CutAndMeetMaps](CutAndMeetMaps.lean) · [CutMap.IndexSets](CutMap/IndexSets.lean) · [LiftByCutting.Basic](LiftByCutting/Basic.lean)
 
 ## Subdirectories
 
@@ -126,5 +160,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarderNarasimhan | 33 | [GradedStructure/Contact](GradedStructure/Contact.lean) → [MeshLimit/SL2Structures](../HarderNarasimhan/MeshLimit/SL2Structures.lean) |
 | AbelianVarieties | 26 | [JetTheory/Order](Order.lean) → [ShortVariables/EndpointAtPrime](../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/ShortVariables/EndpointAtPrime.lean) |
 | Heights | 14 | [JetTheory/Jets](Jets.lean) → [Transfer/ZetaCone](../Heights/Transfer/ZetaCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

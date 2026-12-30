@@ -16,17 +16,44 @@ One exit from this directory is [BlockMatrices](BlockMatrices.lean), imported by
 
 [BlockRepresentation/BlockMatrices](BlockMatrices.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockMatrices.lean](BlockMatrices.lean#L98) at line 98
+## Statement of `blk_one`
 
-~~~lean
-theorem frobeniusMatrix_block {H : Subgroup (Γ p)} {f : ℕ} {θ : Γ p → (Qp p)ˣ} {wθ : (EichlerShimuraIwahori.BQ p)ˣ} {cθ : Qp p} (hθ : Per H f θ wθ cθ)
-~~~
+In this directory, [BlockRepresentation.BlockMatrices](BlockMatrices.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedPeriods.lean](UnramifiedPeriods.lean#L36) at line 36
+The conclusion is
 
-~~~lean
-theorem norm_eps (g : Γ p) : ‖((epsL g : (Qp p)ˣ) : Qp p)‖ = 1 := by
-~~~
+$$
+\mathsf{blk} \thinspace ( 1 : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R ) \thinspace ( 1 : \mathsf{Fin} \thinspace ( M + 2 ) \to R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_one :
+    blk (1 : Matrix (Fin 2) (Fin 2) R) (1 : Fin (M + 2) → R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterPeriods"]
+    m1["BlockMatrices"]
+    m2["LeavingOrdinaryComponent"]
+    m3["UnramifiedPeriods"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BlockRepresentation.CharacterPeriods](CharacterPeriods.lean) · [BlockRepresentation.BlockMatrices](BlockMatrices.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) · [BlockRepresentation.UnramifiedPeriods](UnramifiedPeriods.lean) · [Families.Statements](../../DeformationComponents/Families/Statements.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [BlockRepresentation/BlockMatrices](BlockMatrices.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

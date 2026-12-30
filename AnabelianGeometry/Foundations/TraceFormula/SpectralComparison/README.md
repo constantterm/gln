@@ -16,17 +16,60 @@ One exit from this directory is [SupportPart03](SupportPart03.lean), imported by
 
 [SpectralComparison/SupportPart03](SupportPart03.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SupportPart03.lean](SupportPart03.lean#L8) at line 8
+## Statement of `twist_mem_maximalCompact_iff`
 
-~~~lean
-theorem spectralSupport_third_of_premises : ScC → E0 → ClosureApproximationDescent → WeightLiftsMatch → TwoPlaceOperatorRelation → MapsToCuspFormsBothSides := by
-~~~
+In this directory, [SpectralComparison.TwistedFrobenius](TwistedFrobenius.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedFrobenius.lean](TwistedFrobenius.lean#L58) at line 58
+- $( h : \mathsf{E0} )$
 
-~~~lean
-theorem spectralTwistedFrobenius_of_premises : E0 → BaseChangeBasicFacts := by
-~~~
+- $( \mathsf{hX} : X . \mathbf{N1} )$
+
+- $\lbrace W \rbrace$
+
+- $\lbrace u : G \thinspace X \thinspace k \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsValidConstantExtension`.
+
+The conclusion is
+
+$$
+\mathsf{tg} \thinspace X \thinspace u \in \mathsf{Kx} \thinspace k \thinspace W \leftrightarrow u \in \mathsf{Kx} \thinspace k \thinspace ( \mathsf{pl} \thinspace X \thinspace W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twist_mem_maximalCompact_iff
+    (h : E0)
+    (hX : X.IsValidConstantExtension)
+    {W}
+    {u : G X k} :
+    tg X u ∈ Kx k W ↔ u ∈ Kx k (pl X W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSide.Part02"]
+    m1["TwistedFrobenius"]
+    m2["PlaceCycle"]
+    m3["BaseChange.Part02"]
+    m4["TestFunctionLocal"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeometricSide.Part02](../GeometricSide/Part02.lean) · [SpectralComparison.TwistedFrobenius](TwistedFrobenius.lean) · [LatticeCounting.PlaceCycle](../LatticeCounting/PlaceCycle.lean) · [BaseChange.Part02](../../Statements/BaseChange/Part02.lean) · [SpectralComparison.TestFunctionLocal](TestFunctionLocal.lean) · [BaseChange.Main](../../Assembly/BaseChange/Main.lean)
 
 ## Files here
 
@@ -76,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeRelations | 2 | [SpectralComparison/DegreeClasses](DegreeClasses.lean) → [HeckeRelations/DefectRelation](../HeckeRelations/DefectRelation.lean) |
 | LiftedWeights | 2 | [SpectralComparison/TwistedFrobenius](TwistedFrobenius.lean) → [LiftedWeights/Part03](../LiftedWeights/Part03.lean) |
 | AutomorphicForms | 1 | [SpectralComparison/DegreeClassesLemmas](DegreeClassesLemmas.lean) → [CuspidalTypes/HoweTypes](../../AutomorphicForms/CuspidalTypes/HoweTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

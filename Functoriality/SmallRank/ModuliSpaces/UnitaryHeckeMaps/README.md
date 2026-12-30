@@ -16,17 +16,59 @@ One exit from this directory is [ValuativeExtension](ValuativeExtension.lean), i
 
 [UnitaryHeckeMaps/ValuativeExtension](ValuativeExtension.lean) → [HeckeMaps/Specialisation](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/Specialisation.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuativeExtension.lean](ValuativeExtension.lean#L248) at line 248
+## Statement of `markingRel_cast_iff`
 
-~~~lean
-theorem heckeMapExtends_of_graphClosureMono (hc : HeckeGraphClosureMono) (hC : UniformisedCompactification.Cmp) : HeckeMapExtends :=
-~~~
+In this directory, [UnitaryHeckeMaps.CorrespondenceFromRelation](CorrespondenceFromRelation.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ForgetfulMap.lean](ForgetfulMap.lean#L705) at line 705
+- $( h : \sigma = \sigma^{\prime} )$
 
-~~~lean
-theorem heckeMapSurjective_holds₂ : HeckeMapSurjective := heckeMapSurjective_of Done.levelStructureCalculus_holds₃ Done.entry Done.act Done.relCalc
-~~~
+- $( a : D . G )$
+
+$$
+( p \thinspace p^{\prime} : \mathbf{N1}_{3} \thinspace D \thinspace \sigma )
+$$
+
+Here $\mathbf{N1}$ denotes `InfiniteLevelPoint`.
+
+The conclusion is
+
+$$
+\mathsf{Rel} \thinspace a \thinspace ( \mathsf{tc} \thinspace h \thinspace p ) \thinspace ( \mathsf{tc} \thinspace h \thinspace p^{\prime} ) \leftrightarrow \mathsf{Rel} \thinspace a \thinspace p \thinspace p^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markingRel_cast_iff
+    (h : σ = σ')
+    (a : D.G)
+    (p p' : InfiniteLevelPoint₃ D σ) :
+    Rel a (tc h p) (tc h p') ↔ Rel a p p'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAnalysis"]
+    m1["Correspondence<br/>FromRelation"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["ComplexPoints"]
+    m5["CMPointFrame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryShimuraVariety.ComplexAnalysis](../../Statements/UnitaryShimuraVariety/ComplexAnalysis.lean) · [UnitaryHeckeMaps.CorrespondenceFromRelation](CorrespondenceFromRelation.lean) · [UniformisedVarieties.Statement](../../EtaleCohomology/UniformisedVarieties/Statement.lean) · [ComplexUniformisation.Defs](../ComplexUniformisation/Defs.lean) · [Correspondences.ComplexPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/Correspondences/ComplexPoints.lean) · [ComplexUniformisation.CMPointFrame](../ComplexUniformisation/CMPointFrame.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [UnitaryHeckeMaps/ValuativeExtension](ValuativeExtension.lean) → [HeckeMaps/Specialisation](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/Specialisation.lean) |
 | ComplexUniformisation | 1 | [UnitaryHeckeMaps/CorrespondenceFromRelation](CorrespondenceFromRelation.lean) → [ComplexUniformisation/CMPointFrame](../ComplexUniformisation/CMPointFrame.lean) |
 | UnitaryUniformisation | 1 | [UnitaryHeckeMaps/ValuativeExtension](ValuativeExtension.lean) → [UnitaryUniformisation/HodgeBound](../UnitaryUniformisation/HodgeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

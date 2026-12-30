@@ -16,17 +16,46 @@ One exit from this directory is [DotProduct](DotProduct.lean), imported by [Rigi
 
 [LinearSystems/DotProduct](DotProduct.lean) → [LinearSystem/Main](../../RigidGeometry/LinearSystem/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DotProduct.lean](DotProduct.lean#L50) at line 50
+## Statement of `SyP_4R_holds`
 
-~~~lean
-theorem SyP_4z_holds : NonzeroKernelOfInfinitePoints := by
-~~~
+In this directory, [LinearSystems.KernelSubspace](KernelSubspace.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [KernelSubspace.lean](KernelSubspace.lean#L99) at line 99
+Here $\mathbf{N1}$ denotes `PivotRowsSpanTransporter`.
 
-~~~lean
-theorem SyP_4R_holds : PivotRowsSpanTransporter := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SyP_4R_holds :
+    PivotRowsSpanTransporter
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientField"]
+    m1["KernelSubspace"]
+    m2["LinearSystem.Main"]
+    m3["SectionEquations.Main"]
+    m4["TwoVariableSeries.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LinearSystem.CoefficientField](../../RigidGeometry/LinearSystem/CoefficientField.lean) · [LinearSystems.KernelSubspace](KernelSubspace.lean) · [LinearSystem.Main](../../RigidGeometry/LinearSystem/Main.lean) · [SectionEquations.Main](../../RigidGeometry/SectionEquations/Main.lean) · [TwoVariableSeries.Main](../../RigidGeometry/TwoVariableSeries/Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RigidGeometry | 4 | [LinearSystems/DotProduct](DotProduct.lean) → [LinearSystem/Main](../../RigidGeometry/LinearSystem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

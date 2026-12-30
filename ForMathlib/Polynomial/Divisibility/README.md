@@ -16,17 +16,56 @@ One exit from this directory is [Relations](Relations.lean), imported by [Field/
 
 [Divisibility/Relations](Relations.lean) → [Transcendence/RelationDegree](../../Field/Transcendence/RelationDegree.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Relations.lean](Relations.lean#L99) at line 99
+## Statement of `exists_isPrimitive_map_eq_C_mul`
 
-~~~lean
-theorem Polynomial.irreducible_X_pow_sub_C_of_squarefree {R : Type*} [CommRing R] [IsDomain R]
-~~~
+In this directory, [Divisibility.Resultant](Resultant.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Resultant.lean](Resultant.lean#L78) at line 78
+- $[ \mathsf{Algebra} \thinspace R \thinspace F ]$
 
-~~~lean
-theorem _root_.Irreducible.eval₂_eq_zero_iff_dvd {φ : R →+* S} {p : R[X]} {y : S}
-~~~
+- $[ \mathsf{IsFractionRing} \thinspace R \thinspace F ]$
+
+- $\lbrace d : F [ X ] \rbrace$
+
+- $( \mathsf{hd} : d \ne 0 )$
+
+The conclusion is
+
+$$
+\exists ( e : R [ X ] ) \thinspace ( c : F ) , e . \mathsf{IsPrimitive} \land c \ne 0 \land e . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace F ) = C \thinspace c \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isPrimitive_map_eq_C_mul
+    [Algebra R F]
+    [IsFractionRing R F]
+    {d : F[X]}
+    (hd : d ≠ 0) :
+    ∃ (e : R[X]) (c : F), e.IsPrimitive ∧ c ≠ 0 ∧ e.map (algebraMap R F) = C c * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Resultant"]
+    m2["Relations"]
+    m3["Main"]
+    m4["House"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Divisibility.Resultant](Resultant.lean) · [Divisibility.Relations](Relations.lean) · [JetElimination.Main](../../../GaussianModel/AbcAndZeta/WittVanishing/JetElimination/Main.lean) · [Height.House](../../Height/House.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Derivative | 1 | [Divisibility/Relations](Relations.lean) → [Derivative/Bivariate](../Derivative/Bivariate.lean) |
 | Field | 1 | [Divisibility/Relations](Relations.lean) → [Transcendence/RelationDegree](../../Field/Transcendence/RelationDegree.lean) |
 | GaussianModel | 1 | [Divisibility/Resultant](Resultant.lean) → [JetElimination/Main](../../../GaussianModel/AbcAndZeta/WittVanishing/JetElimination/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

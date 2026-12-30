@@ -16,17 +16,63 @@ One exit from this directory is [Constants](Constants.lean), imported by [Ellipt
 
 [PlaceEvaluation/Constants](Constants.lean) → [TateModule/KernelBound](../../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L21) at line 21
+## Statement of `evalAt_eq_zero_iff_one_le_ord`
 
-~~~lean
-theorem AlgebraicCurve.Place.evalAt_algebraMap {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (a : K) : v.evalAt (algebraMap K F a) = a := by p2m_exact_reverting @_root_.FermatProofs.S_…
-~~~
+In this directory, [PlaceEvaluation.ZeroIffOrderPositive](ZeroIffOrderPositive.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroIffOrderPositive.lean](ZeroIffOrderPositive.lean#L81) at line 81
+- $( x : \mathsf{Place} \thinspace K \thinspace F )$
 
-~~~lean
-theorem AlgebraicCurve.Place.evalAt_eq_zero_iff_one_le_ord
-~~~
+- $( \mathsf{hx} : x . \mathsf{IsRational} )$
+
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf0} : f \ne 0 )$
+
+- $( \mathsf{hf} : f \in x . \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+x . \mathsf{evalAt} \thinspace f = 0 \leftrightarrow 1 \le x . \mathsf{ord} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalAt_eq_zero_iff_one_le_ord
+    (x : Place K F)
+    (hx : x.IsRational)
+    {f : F}
+    (hf0 : f ≠ 0)
+    (hf : f ∈ x.toValuationSubring) :
+    x.evalAt f = 0 ↔ 1 ≤ x.ord f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonzeroOfOrderZero"]
+    m1["ZeroIffOrderPositive"]
+    m2["OpenCommand"]
+    m3["PlaceEvaluation"]
+    m4["ZerosOfCombinations"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlaceEvaluation.NonzeroOfOrderZero](NonzeroOfOrderZero.lean) · [PlaceEvaluation.ZeroIffOrderPositive](ZeroIffOrderPositive.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AlgebraicCurve.PlaceEvaluation](../../../Definitions/AlgebraicCurve/PlaceEvaluation.lean) · [MoretBailly.ZerosOfCombinations](../../../../../Functoriality/SmallRank/Curves/MoretBailly/ZerosOfCombinations.lean) · [MoretBailly.Defs](../../../../../Functoriality/SmallRank/Curves/MoretBailly/Defs.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveModel | 4 | [PlaceEvaluation/ZeroIffOrderPositive](ZeroIffOrderPositive.lean) → [CurveModel/HolomorphicLift](../CurveModel/HolomorphicLift.lean) |
 | Definitions | 3 | [PlaceEvaluation/Congruence](Congruence.lean) → [ModularCurve/SpecialFibrePlaces](../../../Definitions/ModularCurve/SpecialFibrePlaces.lean) |
 | FunctionFields | 1 | [PlaceEvaluation/NonzeroOfOrderZero](NonzeroOfOrderZero.lean) → [FunctionFields/ConstantsOfRationalPlace](../FunctionFields/ConstantsOfRationalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ValuationRings](ValuationRings.lean), imported 
 
 [UnramifiedProPExtension/ValuationRings](ValuationRings.lean) → [KummerTheory/InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationRings.lean](ValuationRings.lean#L55) at line 55
+## Statement of `exists_valuationSubring_comap_eq₂`
 
-~~~lean
-theorem valuation_conj_eq_of_mem_adjoin {O : ValuationSubring Ω} {V : Place k M} (hO : O.comap (algebraMap M Ω) = V.1) {r : Ω}
-~~~
+In this directory, [UnramifiedProPExtension.ValuationRings](ValuationRings.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterCount.lean](CharacterCount.lean#L68) at line 68
+- $( V : \mathbf{N1} \thinspace M )$
 
-~~~lean
-theorem card_unramified_characters_le_pow [IsGalois M Ω] (h : KummerStatement p k M) (S : Finset (Place k M)) (hS : S.Nonempty)
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists O : \mathbf{N1} \thinspace \Omega , O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace M \thinspace \Omega ) = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_comap_eq₂
+    (V : ValuationSubring M) :
+    ∃ O : ValuationSubring Ω, O.comap (algebraMap M Ω) = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateValuationRings"]
+    m1["ValuationRings"]
+    m2["ConjugateValue"]
+    m3["OrderAtPlace"]
+    m4["CharacterEigenvectors"]
+    m5["InertiaImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerExtensions.ConjugateValuationRings](../../FunctionFields/KummerExtensions/ConjugateValuationRings.lean) · [UnramifiedProPExtension.ValuationRings](ValuationRings.lean) · [KummerExtensions.ConjugateValue](../../FunctionFields/KummerExtensions/ConjugateValue.lean) · [FunctionFields.OrderAtPlace](../../FunctionFields/OrderAtPlace.lean) · [UnramifiedProPExtension.CharacterEigenvectors](CharacterEigenvectors.lean) · [KummerTheory.InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 2 | [UnramifiedProPExtension/CharacterCount](CharacterCount.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | ClassGroupPTorsion.lean | 1 | [UnramifiedProPExtension/Generators](Generators.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | FundamentalGroupGenerators | 1 | [UnramifiedProPExtension/ValuationRings](ValuationRings.lean) → [Schreier/PlacesAbove](../../FundamentalGroupGenerators/Schreier/PlacesAbove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

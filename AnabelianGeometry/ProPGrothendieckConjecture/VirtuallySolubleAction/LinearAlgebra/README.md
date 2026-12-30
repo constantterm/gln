@@ -16,17 +16,51 @@ One exit from this directory is [UniversalCharacter](UniversalCharacter.lean), i
 
 [LinearAlgebra/UniversalCharacter](UniversalCharacter.lean) → [StableFamilies/Inclusion](../BoundedFunctions/StableFamilies/Inclusion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L78) at line 78
+## Statement of `mem_traceFormKernel`
 
-~~~lean
-theorem characterFamilyRegularity_of (kr : BoundedRingNoetherianFactorial) : CharacterFamilyRegularity := by
-~~~
+In this directory, [LinearAlgebra.TraceFormKernel](TraceFormKernel.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineGroup.lean](AffineGroup.lean#L211) at line 211
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem tensorExtensionFoxMatrices_of (_ : SectionsFoxVectorsFibres) : TensorExtensionFoxMatrices := tensorExtensionFoxMatrices_holds
-~~~
+Here $\mathbf{N1}$ denotes `traceFormKernel`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace A \leftrightarrow a \in A \land \forall b \in A , ( a \cdot b ) . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_traceFormKernel
+    {a} :
+    a ∈ traceFormKernel A ↔ a ∈ A ∧ ∀ b ∈ A, (a * b).trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndex"]
+    m1["TraceFormKernel"]
+    m2["Regularity"]
+    m3["Assembly"]
+    m4["UnipotentCocycle"]
+    m5["LogarithmConvergence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InvariantForms.FiniteIndex](../Logarithms/InvariantForms/FiniteIndex.lean) · [LinearAlgebra.TraceFormKernel](TraceFormKernel.lean) · [Statements.Regularity](../Statements/Regularity.lean) · [LeafWeights.Assembly](../Logarithms/LeafWeights/Assembly.lean) · [CyclotomicWeights.UnipotentCocycle](../../InfiniteGeometricImage/CyclotomicWeights/UnipotentCocycle.lean) · [Weights.LogarithmConvergence](../../InfiniteGeometricImage/WeightsOfLogarithms/Weights/LogarithmConvergence.lean)
 
 ## Subdirectories
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularCocycles | 5 | [LinearAlgebra/AffineGroup](AffineGroup.lean) → [TriangularCocycles/Main](../TriangularCocycles/Main.lean) |
 | BoundedFunctions | 3 | [LinearAlgebra/ExponentialSeries](ExponentialSeries.lean) → [Pairs/GoodPair](../BoundedFunctions/Pairs/GoodPair.lean) |
 | Logarithms | 3 | [NilpotentRadical/Main](NilpotentRadical/Main.lean) → [LeafWeights/Main](../Logarithms/LeafWeights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [LocalPowers](LocalPowers.lean), imported by [Lo
 
 [RayClassCharacters/LocalPowers](LocalPowers.lean) → [WeilGroupOpenSubgroups/PowerQuotientFinite](../../LocalFields/WeilGroupOpenSubgroups/PowerQuotientFinite.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalPowers.lean](LocalPowers.lean#L65) at line 65
+## Statement of `intAt_iff`
 
-~~~lean
-theorem ideleAt_pow_mem_splitRayClassSubgroup (y : (l.adicCompletion k)ˣ) : F.atI l (y ^ m) ∈ SplitRayClassSubgroup S l m := by
-~~~
+In this directory, [RayClassCharacters.PrimeUnderPlace](PrimeUnderPlace.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( v : \mathsf{QPlace} )$
 
-~~~lean
-theorem r11_2b_holds : PrimeWithUnitPowerResidues := ArtinGaloisProofs.RayClassCharacter.r11_2b_of_ray ArtinGaloisProofs.RayClassCharacter.existsRayClassCharacter_holds
-~~~
+- $( y : k )$
+
+Here $\mathbf{N1}$ denotes `rayClassPrimeUnderPlace`.
+
+The conclusion is
+
+$$
+\mathsf{IntAt} \thinspace v \thinspace ( y : \mathsf{Qb} ) \leftrightarrow ( \mathbf{N1} \thinspace k \thinspace v ) . \mathsf{valuation} \thinspace k \thinspace y \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intAt_iff
+    (v : QPlace)
+    (y : k) :
+    IntAt v (y : Qb) ↔ (rayClassPrimeUnderPlace k v).valuation k y ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceOrbits"]
+    m1["PrimeUnderPlace"]
+    m2["NormResidueSymbol"]
+    m3["LocalPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RayClassCharacters.PlaceOrbits](PlaceOrbits.lean) · [RayClassCharacters.PrimeUnderPlace](PrimeUnderPlace.lean) · [Brauer.NormResidueSymbol](../../../SolubleLayers/SelmerGroups/Brauer/NormResidueSymbol.lean) · [RayClassCharacters.LocalPowers](LocalPowers.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [RayClassCharacters/Main](Main.lean) → [CyclicExtension/Assembly](../../GaloisRepresentations/CyclicExtension/Assembly.lean) |
 | LocalFields | 1 | [RayClassCharacters/LocalPowers](LocalPowers.lean) → [WeilGroupOpenSubgroups/PowerQuotientFinite](../../LocalFields/WeilGroupOpenSubgroups/PowerQuotientFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

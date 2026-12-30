@@ -16,17 +16,49 @@ One exit from this directory is [MeanOfNumbers](MeanOfNumbers.lean), imported by
 
 [Gauge/MeanOfNumbers](MeanOfNumbers.lean) → [CoveringMap/SpannedFamilies](../../Canonical/CoveringMap/SpannedFamilies.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanOfNumbers.lean](MeanOfNumbers.lean#L183) at line 183
+## Statement of `Fibre.pw_mem_sections_of_nonneg`
 
-~~~lean
-theorem HasCut.exists_meters (cut : Y.HasCut Z q) (s : S.Countable) (le : Y.sites ⊆ S) {Q : Partition K α} (o : ∀ i, On Sᶜ (Q i)) {a : α → Y.Pt → Bop K} {A : α → _} {ε}
-~~~
+In this directory, [Gauge.FreeGauge](FreeGauge.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeGauge.lean](FreeGauge.lean#L105) at line 105
+- $( p : 0 \le \delta )$
 
-~~~lean
-theorem eval_mem (m : s ∈ low Y c ψ a) : ρ.eval s ∈ Y.sec S (hodge n a) ∧ Y.Low ψ (ρ.eval s) := by
-~~~
+The conclusion is
+
+$$
+\uparrow ( \mathsf{pw} \thinspace \delta : Y . \mathsf{Pt} \to \mathsf{Bop} \thinspace K ) \in Y . \mathsf{sec} \thinspace S \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fibre.pw_mem_sections_of_nonneg
+    (p : 0 ≤ δ) :
+    ↑(pw δ : Y.Pt → Bop K) ∈ Y.sec S 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge.Defs"]
+    m1["FreeGauge"]
+    m2["BoundedOperators"]
+    m3["Main"]
+    m4["Cox.Defs"]
+    m5["KernelFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gauge.Defs](Defs.lean) · [Gauge.FreeGauge](FreeGauge.lean) · [Adic.BoundedOperators](../../../SteinbergRankThree/Adic/BoundedOperators.lean) · [Gauge.Main](Main.lean) · [Cox.Defs](../../Canonical/RationalModel/Cox/Defs.lean) · [Stokes.KernelFormula](../Stokes/KernelFormula.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sections | 3 | [Gauge/MeanOfNumbers](MeanOfNumbers.lean) → [Sections/Main](../Sections/Main.lean) |
 | Stokes | 3 | [Gauge/Defs](Defs.lean) → [Stokes/Defs](../Stokes/Defs.lean) |
 | FilledFibre | 1 | [Gauge/MeanOfNumbers](MeanOfNumbers.lean) → [Theta/PatternValues](../../FilledFibre/AnnulusChow/Theta/PatternValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

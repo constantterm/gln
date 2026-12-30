@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/AllNu
 
 [Assembly/Main](Main.lean) → [AllNumberFields/PartialFromTransfers](../../../GeneralLinear/NumberFields/Statements/AllNumberFields/PartialFromTransfers.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `special`
 
-~~~lean
-theorem existence_second (t : AdelicTransferComparison.Transfers) (F : Type) [Field F] [NumberField F] : ReciprocityAllWeights.GaloisAwayFromEll.AlgebraicFormsHaveRepresentations F :=
-~~~
+In this directory, [Assembly.InductionOnRank](InductionOnRank.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L34) at line 34
+- $( \mathsf{pl} : \mathbf{N1} )$
 
-~~~lean
-structure Law (R : Sys k → Prop) {ι : Type} (α : ι → Sys k) (G : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] (μ : Measure G) (Fr : Pl k → G) : Prop where
-~~~
+- $( \mathsf{seed} : \forall n \ge 2 , \mathsf{Seed} \thinspace R \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `St_places`, $\mathbf{N2}$ denotes `FunctorialLifts`.
+
+The conclusion is
+
+$$
+\forall n \ge 1 , \exists ( h : \mathbb{N} ) \thinspace ( u \thinspace w : \mathsf{Pl} \thinspace \mathbb{Q} ) , u \ne w \land \forall f : \mathsf{Form} \thinspace \mathbb{Q} , f . n = n \to \mathsf{Eigen} \thinspace f \to \mathsf{Special} \thinspace h \thinspace u \thinspace w \thinspace f \to R \thinspace \mathbb{Q} \thinspace ( \mathbf{N2}_{2} . \mathsf{sat} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem special
+    (pl : St_places)
+    (seed : ∀ n ≥ 2, Seed R n) :
+    ∀ n ≥ 1, ∃ (h : ℕ) (u w : Pl ℚ), u ≠ w ∧ ∀ f : Form ℚ, f.n = n → Eigen f → Special h u w f → R ℚ (FunctorialLifts₂.sat f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["InductionOnRank"]
+    m2["Basic"]
+    m3["Automorphy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Assembly.Statements](Statements.lean) · [Assembly.InductionOnRank](InductionOnRank.lean) · [PotentialAutomorphy.Basic](../../../GeneralLinear/NumberFields/AutomorphicForms/PotentialAutomorphy/Basic.lean) · [Assembly.Automorphy](Automorphy.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parameters | 2 | [Assembly/Statements](Statements.lean) → [Parameters/ConverseTheorem](../Parameters/ConverseTheorem.lean) |
 | Chebotarev | 1 | [Assembly/Statements](Statements.lean) → [Chebotarev/Parameters](../Chebotarev/Parameters.lean) |
 | CompactGroups | 1 | [Assembly/Statements](Statements.lean) → [CompactGroups/ParameterCharacters](../CompactGroups/ParameterCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

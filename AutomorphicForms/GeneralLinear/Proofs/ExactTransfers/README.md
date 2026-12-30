@@ -16,17 +16,50 @@ One exit from this directory is [Addition/Part01](Addition/Part01.lean), importe
 
 [Addition/Part01](Addition/Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Addition/Part01.lean](Addition/Part01.lean#L11) at line 11
+## Statement of `coord_mixedEmbedding_eq_embedding`
 
-~~~lean
-theorem main : ExactTransfers.IsobaricParameterRules → ExactTransfers.St_hlP → ExactTransfers.InfinitesimalAdditivityDescent := by
-~~~
+In this directory, [ExactTransfers.HeckeCharacterLemmas](HeckeCharacterLemmas.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Addition/Part02.lean](Addition/Part02.lean#L54) at line 54
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
 
-~~~lean
-theorem main : ProductsFromTransfers.MultisetSeparationByShifts → ArchimedeanConverse.InducedParameterProjectionFormula → PlacesAndEmbeddings.PlacesAlongEmbeddingTower → PlacesAndEmbeddings.PlacesFromEm…
-~~~
+- $( x : k )$
+
+The conclusion is
+
+$$
+\mathsf{cz} \thinspace w \thinspace ( \mathsf{mixedEmbedding} \thinspace k \thinspace x ) = w . \mathsf{embedding} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coord_mixedEmbedding_eq_embedding
+    (w : InfinitePlace k)
+    (x : k) :
+    cz w (mixedEmbedding k x) = w.embedding x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeckeCharacterLemmas"]
+    m2["CharacterShiftLemmas"]
+    m3["CapelliTestFunctions"]
+    m4["HeckeCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExactTransfers.Statement](../../ExactTransfers/Statement.lean) · [ExactTransfers.HeckeCharacterLemmas](HeckeCharacterLemmas.lean) · [CayleyRelation.CharacterShiftLemmas](../CayleyRelation/CharacterShiftLemmas.lean) · [GlobalArchimedeanVectors.CapelliTestFunctions](../GlobalArchimedeanVectors/CapelliTestFunctions.lean) · [ExactTransfers.HeckeCharacters](HeckeCharacters.lean)
 
 ## Subdirectories
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelbergMembership | 2 | [ExactTransfers/Conclusions](Conclusions.lean) → [SelbergMembership/Main](../SelbergMembership/Main.lean) |
 | BoundedCoefficients | 1 | [ExactTransfers/InfinitesimalCharacterSpace](InfinitesimalCharacterSpace.lean) → [BoundedCoefficients/UnitaryTwist](../BoundedCoefficients/UnitaryTwist.lean) |
 | GammaPoleCount | 1 | [ExactTransfers/Conclusions](Conclusions.lean) → [GammaPoleCount/Conclusions](../GammaPoleCount/Conclusions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

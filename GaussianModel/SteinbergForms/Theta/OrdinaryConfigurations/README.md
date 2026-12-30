@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Theta/Torus/Defs
 
 [OrdinaryConfigurations/Defs](Defs.lean) → [Torus/Defs](../Torus/Defs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L35) at line 35
+## Statement of `admissibleCommonKer_property_of_low`
 
-~~~lean
-theorem on_admissibleCommonKer (V) : On R.sites (admissibleCommonKer W γ R V) := by
-~~~
+In this directory, [OrdinaryConfigurations.Main](Main.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L195) at line 195
+- $( h : \mathsf{Low} \thinspace U )$
 
-~~~lean
-theorem equiv_copies {R' : Chart fun i => ι i × κ i} (f' : IsFull W R') (l : ∀ a, Low (V a)) :
-~~~
+Here $\mathbf{N1}$ denotes `admissibleCommonKer`.
+
+The conclusion is
+
+$$
+\mathsf{Bdl} \thinspace ( \mathbf{N1} \thinspace W \thinspace \gamma \thinspace R \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem admissibleCommonKer_property_of_low
+    (h : Low U) :
+    Bdl (admissibleCommonKer W γ R U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicEmbedding"]
+    m1["Main"]
+    m2["Sections"]
+    m3["MatrixHeights"]
+    m4["LiouvilleInfinite"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryConfigurations.AdicEmbedding](AdicEmbedding.lean) · [OrdinaryConfigurations.Main](Main.lean) · [Adic.Sections](../Adic/Sections.lean) · [Ordinary.MatrixHeights](../../Legs/Ordinary/MatrixHeights.lean) · [ManySolutions.LiouvilleInfinite](../ManySolutions/LiouvilleInfinite.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 2 | [OrdinaryConfigurations/AdicEmbedding](AdicEmbedding.lean) → [Reduction/LargeScaleLimits](../../Model/Reduction/LargeScaleLimits.lean) |
 | ManySolutions | 1 | [OrdinaryConfigurations/Main](Main.lean) → [ManySolutions/LiouvilleInfinite](../ManySolutions/LiouvilleInfinite.lean) |
 | Torus | 1 | [OrdinaryConfigurations/Defs](Defs.lean) → [Torus/Defs](../Torus/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [GaussFields/Existence](Existence.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L31) at line 31
+## Statement of `gaussField_theta_ne_zero₃`
 
-~~~lean
-theorem nonempty_gaussField : ∀ g : ℕ, Nonempty (GaussField₂ p g) := by
-~~~
+In this directory, [GaussFields.KummerData](KummerData.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaLinear.lean](EtaLinear.lean#L54) at line 54
+- $( k : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem etaExistsUnique_holds : EtaExistsUnique p := by
-~~~
+The conclusion is
+
+$$
+G . \theta \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussField_theta_ne_zero₃
+    (k : Fin g) :
+    G.θ k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["KummerData"]
+    m2["FixedExtension"]
+    m3["ClosedSubfield"]
+    m4["EtaUnique"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaussFields.Existence](Existence.lean) · [GaussFields.KummerData](KummerData.lean) · [GaussFields.FixedExtension](FixedExtension.lean) · [AxLemma.ClosedSubfield](../../GaussFields/HyodoTheorem/AxLemma/ClosedSubfield.lean) · [GaussFields.EtaUnique](EtaUnique.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlocksAndHolonomy | 1 | [GaussFields/Existence](Existence.lean) → [HolonomyArgument/Basic](../../BlocksAndHolonomy/HolonomyArgument/Basic.lean) |
 | ClosedGroupsModuloCusps | 1 | [GaussFields/Existence](Existence.lean) → [SenOperator/MarkedModuleExistence](../../ClosedGroupsModuloCusps/SenOperator/MarkedModuleExistence.lean) |
 | MetabelianJets | 1 | [GaussFields/Existence](Existence.lean) → [ChoiceOfRadii/TwistedLine](../../MetabelianJets/Holonomy/ChoiceOfRadii/TwistedLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

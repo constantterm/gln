@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [RationalPlaces/Statement](Statement.lean) → [RationalPlaces/Main](../Proofs/RationalPlaces/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `card_bind`
 
-~~~lean
-def RationalPlacesAndJacobiSymbol : Prop := ∃ e : Nat.Primes ≃ Pl ℚ, ∀ p, Ideal.absNorm (e p).asIdeal = p ∧ ∀ n : ℕ, ((n : 𝓞 ℚ) ∈ (e p).asIdeal ↔ (p : ℕ) ∣ n) ∧ ((p : ℕ) ≠ 2 → quadraticSymbolNat n (e p)…
-~~~
+In a related module on the import path, [Class.EulerProductOverPrimes](../Proofs/SelbergMembership/Class/EulerProductOverPrimes.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f \thinspace n : \mathbb{N} )$
+
+- $( c : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h : c . \mathsf{card} \le n )$
+
+The conclusion is
+
+$$
+( c . \mathsf{bind} \thinspace ( \mathsf{Polynomial} . \mathsf{nthRoots} \thinspace f ) ) . \mathsf{card} \le n \cdot f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma card_bind
+    (f n : ℕ)
+    (c : Multiset ℂ)
+    (h : c.card ≤ n) :
+    (c.bind (Polynomial.nthRoots f)).card ≤ n * f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EulerProductOverPrimes"]
+    m2["RealQuadraticExtension"]
+    m3["Continuation"]
+    m4["SphericalAtRealPlace"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[RationalPlaces.Statement](Statement.lean) · [Class.EulerProductOverPrimes](../Proofs/SelbergMembership/Class/EulerProductOverPrimes.lean) · [ArchimedeanConverse.RealQuadraticExtension](../ArchimedeanConverse/RealQuadraticExtension.lean) · [ArchimedeanRankinSelberg.Continuation](../ArchimedeanRankinSelberg/Continuation.lean) · [Background.SphericalAtRealPlace](../Background/SphericalAtRealPlace.lean) · [RationalPlaces.Main](../Proofs/RationalPlaces/Main.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 2 | [RationalPlaces/Statement](Statement.lean) → [RationalPlaces/Main](../Proofs/RationalPlaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

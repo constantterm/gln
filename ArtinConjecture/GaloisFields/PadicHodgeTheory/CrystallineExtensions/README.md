@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [CrystallineExtensions/Main](Main.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `co_mem`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.extPosWeightsOfInputsAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.ExtPosWeightsOfInputsAllPrimes := fun q _ => ArtinGalois.DeRhamStat…
-~~~
+In this directory, [CrystallineExtensions.ExponentialSurjective](ExponentialSurjective.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalExactSequence.lean](FundamentalExactSequence.lean#L112) at line 112
+- $( u : \mathsf{Fin} \thinspace n \to \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem e_sum (x : BdRScalarExtension p) : ∃ e ∈ EBe p, e - x ∈ EBp p := by
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace u \thinspace i \in \mathsf{EBe} \thinspace p \land \mathsf{co} \thinspace u \thinspace i \in \mathsf{EBp} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_mem
+    (u : Fin n → Qp p)
+    (i : Fin n) :
+    co u i ∈ EBe p ∧ co u i ∈ EBp p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleClass"]
+    m1["ExponentialSurjective"]
+    m2["ExtensionCriterion"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CrystallineExtensions.CocycleClass](CocycleClass.lean) · [CrystallineExtensions.ExponentialSurjective](ExponentialSurjective.lean) · [CrystallineExtensions.ExtensionCriterion](ExtensionCriterion.lean) · [CrystallineExtensions.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [CrystallineExtensions/Main](Main.lean) → [TriangularCrystalline/SeparatedWeights](../../../AllFieldsProofs/CrystallineLifting/TriangularCrystalline/SeparatedWeights.lean) |
 | TateSen | 1 | [CrystallineExtensions/FundamentalExactSequence](FundamentalExactSequence.lean) → [TateSen/Part01](../TateSen/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

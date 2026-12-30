@@ -16,17 +16,51 @@ One exit from this directory is [MomentBoundaryValues](MomentBoundaryValues.lean
 
 [LocalPairing/MomentBoundaryValues](MomentBoundaryValues.lean) → [TwistFamilies/Family](../../AutomorphicForms/TwistFamilies/Family.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MomentBoundaryValues.lean](MomentBoundaryValues.lean#L289) at line 289
+## Statement of `over_mul`
 
-~~~lean
-theorem unit_mul_jet_raw_mem_boundaryValues (I : Imports Z) (h𝒯 : 𝒯.Full) (A : Y.Jet) (hJ : Y.Probes L J) (φ) :
-~~~
+In this directory, [LocalPairing.Layer](Layer.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layer.lean](Layer.lean#L55) at line 55
+- $\lbrace f : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_layer (sp : 𝒯.Spans) : ∃ Λ, IsLayer 𝒯 Λ := by
-~~~
+- $\lbrace s \thinspace t : \Gamma \thinspace p \rbrace$
+
+- $( h : P . \mathsf{Over} \thinspace f \thinspace t \thinspace 0 )$
+
+The conclusion is
+
+$$
+P . \mathsf{Over} \thinspace f \thinspace ( s \cdot t ) = P . \mathsf{Over} \thinspace f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem over_mul
+    {f : ℕ}
+    {s t : Γ p}
+    (h : P.Over f t 0) :
+    P.Over f (s * t) = P.Over f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CriticalPoint"]
+    m1["Layer"]
+    m2["MomentBoundaryValues"]
+    m3["HolomorphicVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Local.CriticalPoint](../Local/CriticalPoint.lean) · [LocalPairing.Layer](Layer.lean) · [LocalPairing.MomentBoundaryValues](MomentBoundaryValues.lean) · [BoundaryPoints.HolomorphicVanishing](../HolomorphicVanishing.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [LocalPairing/MomentBoundaryValues](MomentBoundaryValues.lean) → [TwistFamilies/Family](../../AutomorphicForms/TwistFamilies/Family.lean) |
 | HolomorphicVanishing.lean | 1 | [LocalPairing/Layer](Layer.lean) → [BoundaryPoints/HolomorphicVanishing](../HolomorphicVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

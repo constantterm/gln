@@ -16,17 +16,49 @@ One exit from this directory is [IwahoriValuedField](IwahoriValuedField.lean), i
 
 [LUDecomposition/IwahoriValuedField](IwahoriValuedField.lean) → [LimitPoints/LocalIwahoriData](../../Families/LimitPoints/LocalIwahoriData.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriValuedField.lean](IwahoriValuedField.lean#L287) at line 287
+## Statement of `exp_bound`
 
-~~~lean
-theorem coset_fin (a : L.V → Fin m → ℤ) (ha : ∀ v, Antitone (a v)) :
-~~~
+In this directory, [LUDecomposition.IwahoriValuedField](IwahoriValuedField.lean#L275) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceUniqueness.lean](ExistenceUniqueness.lean#L78) at line 78
+- $( a : L . V \to \mathsf{Fin} \thinspace m \to \mathbb{Z} )$
 
-~~~lean
-theorem up_low_torus {n : Matrix (Fin m) (Fin m) F} (hn : IsUni n) {ϖ : F} (hϖ : ϖ ≠ 0)
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{N} , \forall v \thinspace i \thinspace j , a \thinspace v \thinspace i - a \thinspace v \thinspace j \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_bound
+    (a : L.V → Fin m → ℤ) :
+    ∃ c : ℕ, ∀ v i j, a v i - a v j ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriLocalRing"]
+    m1["IwahoriValuedField"]
+    m2["StrictMapsAndIsogenies"]
+    m3["PositiveTorus"]
+    m4["LocalIwahoriData"]
+    m5["LatticeIwahoriAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LUDecomposition.IwahoriLocalRing](IwahoriLocalRing.lean) · [LUDecomposition.IwahoriValuedField](IwahoriValuedField.lean) · [Classicality.StrictMapsAndIsogenies](../../Families/Classicality/StrictMapsAndIsogenies.lean) · [DoubleCosets.PositiveTorus](../../HeckeAlgebras/DoubleCosets/PositiveTorus.lean) · [LimitPoints.LocalIwahoriData](../../Families/LimitPoints/LocalIwahoriData.lean) · [InitialPoint.LatticeIwahoriAction](../../Families/InitialPoint/LatticeIwahoriAction.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [LUDecomposition/LeadingMinors](LeadingMinors.lean) → [PowerSeries/DecayInterpolation](../../Analysis/PowerSeries/DecayInterpolation.lean) |
 | ArtinConjecture | 1 | [LUDecomposition/ExistenceUniqueness](ExistenceUniqueness.lean) → [BorelWeil/RegularFunctions](../../../../ArtinConjecture/AllFields/Lifts/Classicality/Control/BorelWeil/RegularFunctions.lean) |
 | HeckeAlgebras | 1 | [LUDecomposition/IwahoriValuedField](IwahoriValuedField.lean) → [Refinements/LocalIwahoriSubgroup](../../HeckeAlgebras/Refinements/LocalIwahoriSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

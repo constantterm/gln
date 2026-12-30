@@ -16,17 +16,45 @@ One exit from this directory is [SeriesInversion](SeriesInversion.lean), importe
 
 [CriticalValue/SeriesInversion](SeriesInversion.lean) → [LocalExpansion/Main](../LocalExpansion/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeriesInversion.lean](SeriesInversion.lean#L69) at line 69
+## Statement of `dv_eq_raK_mul_succ`
 
-~~~lean
-theorem hasSum_series_inversion {c : ℂ_[p]} {N : ℝ} (hg : HasCoeffNormBound g M) (hK : HasCoeffNormBound K N) (l : ‖t‖ < 1) (m : ‖c‖ * M < 1) {h N'} (hh : HasCoeffNormBound h N') (e : X + C c * g = (X -…
-~~~
+In this directory, [CriticalValue.SeriesInversion](SeriesInversion.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L118) at line 118
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem criticalValueLemma_holds : OnePartnerResidues := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dv} \thinspace \varphi \thinspace z \thinspace n = \mathsf{raK} \thinspace \varphi \thinspace z \thinspace ( n + 1 ) \cdot ( n + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dv_eq_raK_mul_succ
+    (n : ℕ) :
+    dv φ z n = raK φ z (n + 1) * (n + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SeriesInversion"]
+    m2["CriticalValue.Main"]
+    m3["LocalExpansion.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateAlgebra.Basic](../TateAlgebra/Basic.lean) · [CriticalValue.SeriesInversion](SeriesInversion.lean) · [CriticalValue.Main](Main.lean) · [LocalExpansion.Main](../LocalExpansion/Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 1 | [CriticalValue/Main](Main.lean) → [Lemmas/Part32](../../../LemmasTwo/Part20/Part02/Lemmas/Part32.lean) |
 | LocalExpansion | 1 | [CriticalValue/SeriesInversion](SeriesInversion.lean) → [LocalExpansion/Main](../LocalExpansion/Main.lean) |
 | OneSide | 1 | [CriticalValue/Main](Main.lean) → [OneSide/Part01](../OneSide/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

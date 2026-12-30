@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SatakeIsomorphism/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `sa_gap`
 
-~~~lean
-theorem nSatake_holds : NSatake := by
-~~~
+In this directory, [SatakeIsomorphism.Alternants](Alternants.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Triangularity.lean](Triangularity.lean#L87) at line 87
+- $( f : \mathsf{Fin} \thinspace N \to \mathbb{Z} )$
 
-~~~lean
-theorem clause2 (ϖ : (w.adicCompletion k)ˣ) (l : Fin n → ℤ) (hϖ : RamanujanSelberg.Unif w ϖ) (hl : Antitone l) :
-~~~
+- $( h : \mathsf{StrictAnti} \thinspace f )$
+
+The conclusion is
+
+$$
+\forall d : \mathbb{N} , \forall i \thinspace j : \mathsf{Fin} \thinspace N , j . \mathsf{val} = i . \mathsf{val} + d \to f \thinspace j + d \le f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sa_gap
+    (f : Fin N → ℤ)
+    (h : StrictAnti f) :
+    ∀ d : ℕ, ∀ i j : Fin N, j.val = i.val + d → f j + d ≤ f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetSum"]
+    m1["Alternants"]
+    m2["IwasawaExponents"]
+    m3["HookSchurFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SatakeIsomorphism.DoubleCosetSum](DoubleCosetSum.lean) · [SatakeIsomorphism.Alternants](Alternants.lean) · [SatakeIsomorphism.IwasawaExponents](IwasawaExponents.lean) · [NoShifts.HookSchurFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/NoShifts/HookSchurFunctions.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [SatakeIsomorphism/DoubleCosetSum](DoubleCosetSum.lean) → [CuspidalSupport/LocalSatake](../../AutomorphicForms/CuspidalSupport/LocalSatake.lean) |
 | SpectralMeasure | 3 | [SatakeIsomorphism/Symmetry](Symmetry.lean) → [SpectralMeasure/Support](../SpectralMeasure/Support.lean) |
 | SatakePowerSums | 1 | [SatakeIsomorphism/Triangularity](Triangularity.lean) → [SatakePowerSums/MinusculeEigenvalue](../SatakePowerSums/MinusculeEigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

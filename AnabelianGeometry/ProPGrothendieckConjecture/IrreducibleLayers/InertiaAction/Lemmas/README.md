@@ -16,17 +16,55 @@ One exit from this directory is [Part07](Part07.lean), imported by [BoundedFunct
 
 [Lemmas/Part07](Part07.lean) → [Traces/UnipotentMaps](../../../VirtuallySolubleAction/BoundedFunctions/Traces/UnipotentMaps.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L16) at line 16
+## Statement of `exists_openNormalSubgroup_invariant`
 
-~~~lean
-theorem noInvariantMeasure_holds : NoInvariantMeasure := by
-~~~
+In this directory, [Lemmas.Part13](Part13.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L39) at line 39
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tr_holds : TripodTreeStatement := by
-~~~
+- $\lbrace f : Y . T \to R \rbrace$
+
+- $( c : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`, $\mathbf{N2}$ denotes `OpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+\exists N : \mathbf{N2} \thinspace Y . T , \forall n \in N , \forall y , f \thinspace ( n \cdot y ) = f \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openNormalSubgroup_invariant
+    {R : Type}
+    {f : Y.T → R}
+    (c : IsLocallyConstant f) :
+    ∃ N : OpenNormalSubgroup Y.T, ∀ n ∈ N, ∀ y, f (n * y) = f y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["Part13"]
+    m2["Part04"]
+    m3["Part03"]
+    m4["Bound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Lemmas.Part11](Part11.lean) · [Lemmas.Part13](Part13.lean) · [Assembly.Part04](../Assembly/Part04.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [AdditiveFunctions.Bound](../AdditiveFunctions/Bound.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cocycles | 1 | [Lemmas/Part11](Part11.lean) → [Cocycles/Class](../Cocycles/Class.lean) |
 | Irreducibility | 1 | [Lemmas/ClosedSurfaceCase](ClosedSurfaceCase.lean) → [Irreducibility/Part01](../Irreducibility/Part01.lean) |
 | Traces | 1 | [Lemmas/ClosedSurfaceCase](ClosedSurfaceCase.lean) → [Traces/SeparatingCharacters](../Traces/SeparatingCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

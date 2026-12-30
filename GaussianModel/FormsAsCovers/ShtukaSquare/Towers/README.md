@@ -16,17 +16,49 @@ One exit from this directory is [ThetaHodgeClass](ThetaHodgeClass.lean), importe
 
 [Towers/ThetaHodgeClass](ThetaHodgeClass.lean) → [Equation/ThetaOrder](../Equation/ThetaOrder.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaHodgeClass.lean](ThetaHodgeClass.lean#L65) at line 65
+## Statement of `exists_any_grid`
 
-~~~lean
-theorem nonempty_of_volume (det : ∀ g ∈ 𝔾, absDet g = 1) (suits : Suits 𝓖 𝔾) {𝓔 : Ground L n} (fix : ∀ g ∈ 𝔾, 𝓔.Fixes g)
-~~~
+In this directory, [Towers.CoverBases](CoverBases.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Square.lean](Square.lean#L121) at line 121
+- $( s : \mathsf{Finset} \thinspace E )$
 
-~~~lean
-theorem nonempty_hodgeSquare (le : 𝔾 ≤ special n) : Nonempty (HodgeSquare M) := by
-~~~
+The conclusion is
+
+$$
+\exists r , \exists g : \mathsf{Grid} \thinspace E \thinspace r , \forall \varphi \in s , \varphi \in g . \mathsf{group}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_any_grid
+    (s : Finset E) :
+    ∃ r, ∃ g : Grid E r, ∀ φ ∈ s, φ ∈ g.group
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CoverBases"]
+    m2["PointlessCovers"]
+    m3["SymmetryExtension"]
+    m4["LimitClassTower"]
+    m5["ScalarFreeFrame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.Defs](Defs.lean) · [Towers.CoverBases](CoverBases.lean) · [Towers.PointlessCovers](PointlessCovers.lean) · [Towers.SymmetryExtension](SymmetryExtension.lean) · [Towers.LimitClassTower](LimitClassTower.lean) · [Layers.ScalarFreeFrame](../../MainTheorem/Diagonal/Layers/ScalarFreeFrame.lean)
 
 ## Files here
 
@@ -90,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickPoint | 7 | [Towers/Square](Square.lean) → [Embedding/GeneratedSquare](../ThickPoint/Embedding/GeneratedSquare.lean) |
 | TowerDescent | 7 | [Towers/LargerTower](LargerTower.lean) → [TowerDescent/Main](../TowerDescent/Main.lean) |
 | LineHeights | 5 | [Towers/GenericFibre](GenericFibre.lean) → [LineHeights/SmallLineHeights](../LineHeights/SmallLineHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AnticyclotomicTwist](AnticyclotomicTwist.lean),
 
 [RootNumber/AnticyclotomicTwist](AnticyclotomicTwist.lean) → [EulerCycles/WildCharacter](../../../../AllFields/EveryField/Operators/EulerCycles/WildCharacter.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnticyclotomicTwist.lean](AnticyclotomicTwist.lean#L143) at line 143
+## Statement of `mem_F₀`
 
-~~~lean
-theorem exists_anti [IsIso D.B] [IsFiniteZpModule p (D.T S)] (cS : ∀ w, D.c • w ∈ S → w ∈ S) {η : Chars (Cl D.K.toSubgroup S) ℂ_[p]}
-~~~
+In this directory, [RootNumber.FunctionalEquation](FunctionalEquation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitValuesVanish.lean](LimitValuesVanish.lean#L88) at line 88
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem Pol.frob (h : Pol S q ψ) (un : ∀ g : D.GK, g.1 ∈ q.I → ψ g = 1) {φ : D.GK} (f : q.IsFrob D.K φ) : (ψ φ).1 = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ofAbsGaloisRat} \thinspace p \thinspace g \in B . E_{0} \leftrightarrow g \in \mathsf{grp} \thinspace B . F_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_F₀
+    {g} :
+    ofAbsGaloisRat p g ∈ B.E₀ ↔ g ∈ grp B.F₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameGaussSums"]
+    m1["FunctionalEquation"]
+    m2["Complex"]
+    m3["LimitValuesVanish"]
+    m4["Equation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootNumber.TameGaussSums](TameGaussSums.lean) · [RootNumber.FunctionalEquation](FunctionalEquation.lean) · [FunctionalEquation.Complex](../FunctionalEquation/Complex.lean) · [RootNumber.LimitValuesVanish](LimitValuesVanish.lean) · [Sign.Equation](../../../Complements/LinearMethod/Families/Sign/Equation.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 3 | [RootNumber/LimitValuesVanish](LimitValuesVanish.lean) → [Sign/CentralValue](../../../Complements/LinearMethod/Families/Sign/CentralValue.lean) |
 | AllFields | 1 | [RootNumber/AnticyclotomicTwist](AnticyclotomicTwist.lean) → [EulerCycles/WildCharacter](../../../../AllFields/EveryField/Operators/EulerCycles/WildCharacter.lean) |
 | Slice | 1 | [RootNumber/LimitValuesVanish](LimitValuesVanish.lean) → [Slice/Sign](../../Slice/Sign.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

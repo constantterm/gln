@@ -16,17 +16,43 @@ One exit from this directory is [DefinableLattices](DefinableLattices.lean), imp
 
 [RankSpaces/DefinableLattices](DefinableLattices.lean) → [Witness/MeasuredModule](../../../Ramanujan/HardFields/Witness/MeasuredModule.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DefinableLattices.lean](DefinableLattices.lean#L227) at line 227
+## Statement of `mem_span`
 
-~~~lean
-theorem vol_span (h : o.Open m) : v.vol (o.span m) = v.fn m := by
-~~~
+In this directory, [RankSpaces.Basic](Basic.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankLattices.lean](RankLattices.lean#L53) at line 53
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem exists_rankLattice (O : Subring Λ) (r : ∀ ⦃ι κ : Type⦄ [Fintype ι] [Fintype κ], Matrix ι κ Λ → ℝ)
-~~~
+The conclusion is
+
+$$
+y \in o . \mathsf{span} \thinspace m \leftrightarrow \exists x : \kappa \to \mathsf{Univ} \thinspace \Lambda , ( \forall k , x \thinspace k \in o . \mathsf{unit} ) \land \mathsf{act} \thinspace m \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_span
+    {y} :
+    y ∈ o.span m ↔ ∃ x : κ → Univ Λ, (∀ k, x k ∈ o.unit) ∧ act m x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DefinableLattices"]
+    m2["MeasuredModule"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RankSpaces.Basic](Basic.lean) · [RankSpaces.DefinableLattices](DefinableLattices.lean) · [Witness.MeasuredModule](../../../Ramanujan/HardFields/Witness/MeasuredModule.lean)
 
 ## Files here
 
@@ -55,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Centre | 1 | [RankSpaces/DefinableLattices](DefinableLattices.lean) → [Centre/LocalModules](../Centre/LocalModules.lean) |
 | Ramanujan | 1 | [RankSpaces/DefinableLattices](DefinableLattices.lean) → [Witness/MeasuredModule](../../../Ramanujan/HardFields/Witness/MeasuredModule.lean) |
 | Volumes | 1 | [RankSpaces/RankLattices](RankLattices.lean) → [Volumes/LatticeSquare](../Volumes/LatticeSquare.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

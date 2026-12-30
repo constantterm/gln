@@ -16,17 +16,49 @@ One exit from this directory is [StrongArtin](StrongArtin.lean), imported by [As
 
 [SolubleArtin/StrongArtin](StrongArtin.lean) → [SolubleTransfers/ArtinAndTensorProducts](../../Assembly/SolubleTransfers/ArtinAndTensorProducts.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongArtin.lean](StrongArtin.lean#L1632) at line 1632
+## Statement of `kerη`
 
-~~~lean
-theorem pAll : AxB → AxI → AxE → AxP → TensorDescentOfExists → L6 → L7 → L8 → L9 → M9 → TransitiveAutomorphyStep → AllCocyclesAutomorphyStep → VirtualAutomorphyStep → M4 → TwF → SolubleStepInductionAllD…
-~~~
+In this directory, [SolubleArtin.InductionConfiguration](InductionConfiguration.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionConfiguration.lean](InductionConfiguration.lean#L235) at line 235
+- $( g : \mathsf{Gal} \thinspace c . F )$
 
-~~~lean
-theorem axE (I : AutomorphicTensorProduct.In) (hM : MonomialRepresentationOfCocycle) (hAC : CyclicInductionAndBaseChange) (hA : MtA) (hE : Eig) (hT : TwF) (hArt : ArtinReciprocityForCharacters) (hR : Re…
-~~~
+The conclusion is
+
+$$
+c . \mathsf{sys} . \eta \thinspace g = 1 \leftrightarrow ( g : G ) \in \mathsf{Gal} \thinspace c . F_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kerη
+    (g : Gal c.F) :
+    c.sys.η g = 1 ↔ (g : G) ∈ Gal c.F₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongArtin"]
+    m1["InductionConfiguration"]
+    m2["SatakeParameters"]
+    m3["ExactnessDescent"]
+    m4["ArtinAndTensorProducts"]
+    m5["DiagonalParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SolubleArtin.StrongArtin](StrongArtin.lean) · [SolubleArtin.InductionConfiguration](InductionConfiguration.lean) · [MaassRamanujan.SatakeParameters](../../AutomorphicForms/MaassRamanujan/SatakeParameters.lean) · [TowerBaseChange.ExactnessDescent](../../AutomorphicForms/TowerBaseChange/ExactnessDescent.lean) · [SolubleTransfers.ArtinAndTensorProducts](../../Assembly/SolubleTransfers/ArtinAndTensorProducts.lean) · [SystemsOfForms.DiagonalParts](../../AutomorphicForms/SystemsOfForms/DiagonalParts.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 13 | [SolubleArtin/ArtinOverTowers](ArtinOverTowers.lean) → [SolubleCase/Part06](../../../AdmissibleClasses/SolubleCase/Part06.lean) |
 | Reciprocity | 9 | [SolubleArtin/PrescribedCharacters](PrescribedCharacters.lean) → [FinitePlaces/InertiaConjugates](../../../../Reciprocity/FontaineMazur/Automorphy/CMFields/FinitePlaces/InertiaConjugates.lean) |
 | Statements | 9 | [SolubleArtin/FrobeniusMatching](FrobeniusMatching.lean) → [ArchimedeanExactness/FrobeniusMatching](../../../Statements/ArchimedeanExactness/FrobeniusMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

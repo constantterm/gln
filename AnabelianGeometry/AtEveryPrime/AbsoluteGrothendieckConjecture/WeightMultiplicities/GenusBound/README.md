@@ -16,17 +16,47 @@ One exit from this directory is [GenusBound](GenusBound.lean), imported by [Abso
 
 [GenusBound/GenusBound](GenusBound.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenusBound.lean](GenusBound.lean#L11) at line 11
+## Statement of `genusBoundedByWeights_of_rankBound_atEveryPrime`
 
-~~~lean
-theorem genusBoundedByWeights_of_rankBound_atEveryPrime (hKZ : OrderOneMatrixRankBound p) : GenusBoundedByWeightsAtEveryPrime p := by
-~~~
+In this directory, [GenusBound.GenusBound](GenusBound.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAtCharacter.lean](RankAtCharacter.lean#L12) at line 12
+- $( \mathsf{hKZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem rankAtMostOneAtCharacter_holds_atEveryPrime : RankAtMostOneAtCharacterAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `OrderOneMatrixRankBound`, $\mathbf{N2}$ denotes `GenusBoundedByWeightsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusBoundedByWeights_of_rankBound_atEveryPrime
+    (hKZ : OrderOneMatrixRankBound p) :
+    GenusBoundedByWeightsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankAtCharacter"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.GenusBound.GenusBound"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.GenusBound.GenusBound"]
+    m3["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusBound.RankAtCharacter](RankAtCharacter.lean) · [GenusBound.GenusBound](GenusBound.lean) · [GenusBound.GenusBound](../../../../AbsoluteGrothendieckConjecture/WeightMultiplicities/GenusBound/GenusBound.lean) · [WeightMultiplicities.WeightZero](../WeightZero.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightZero.lean | 1 | [GenusBound/GenusBound](GenusBound.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

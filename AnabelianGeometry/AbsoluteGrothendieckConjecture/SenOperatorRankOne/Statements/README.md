@@ -16,17 +16,57 @@ One exit from this directory is [HodgeTateGammaModules](HodgeTateGammaModules.le
 
 [Statements/HodgeTateGammaModules](HodgeTateGammaModules.lean) → [SenData/Defs](../../SenDataFromTilt/SenData/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateGammaModules.lean](HodgeTateGammaModules.lean#L12) at line 12
+## Statement of `sub_mem_leafClassLattice₂`
 
-~~~lean
-abbrev rankOneBaseCp : W4Base p ℂ_[p] (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicInertiaSubgroup p) := AbsoluteGrothendieck.PadicGaloisTowers.Top.rankOneTateTwistBase p
-~~~
+In a related module on the import path, [PlaneSplitting.FiniteEigensectionFamily](../../ConstantClasses/PlaneSplitting/FiniteEigensectionFamily.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingClauses.lean](VanishingClauses.lean#L15) at line 15
+- $\lbrace a \thinspace b : K \rbrace$
 
-~~~lean
-def transverseVariableIdeal (S : W4Base p Cp G) (n : ℕ) : Set S.Ainf :=
-~~~
+- $( \mathsf{ha} : a \in \mathbf{N1} \thinspace S )$
+
+- $( \mathsf{hb} : b \in \mathbf{N1} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `leafClassLattice`.
+
+The conclusion is
+
+$$
+a - b \in \mathbf{N1} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_leafClassLattice₂
+    {a b : K}
+    (ha : a ∈ leafClassLattice S)
+    (hb : b ∈ leafClassLattice S) :
+    a - b ∈ leafClassLattice S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingClauses"]
+    m1["FiniteEigensectionFamily"]
+    m2["LatticeCase"]
+    m3["LeafBundle"]
+    m4["Main"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.VanishingClauses](VanishingClauses.lean) · [PlaneSplitting.FiniteEigensectionFamily](../../ConstantClasses/PlaneSplitting/FiniteEigensectionFamily.lean) · [LeafTheorem.LatticeCase](../../MultiplicativeFormalGroupLeaf/LeafTheorem/LatticeCase.lean) · [Defs.LeafBundle](../../PadicPeriodAnalysis/Defs/LeafBundle.lean) · [Equivalence.Main](../Equivalence/Main.lean) · [CleanQuotient.Statement](../../SenTheoryFullRank/CleanQuotient/Statement.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ActionDerivative | 1 | [Statements/HodgeTateGammaModules](HodgeTateGammaModules.lean) → [ActionDerivative/FunctionDerivative](../ActionDerivative/FunctionDerivative.lean) |
 | AlmostOrthogonalBases | 1 | [Statements/VanishingClauses](VanishingClauses.lean) → [AlmostOrthogonalBases/Statement](../../AlmostOrthogonalBases/Statement.lean) |
 | ConnectionEigenvectors | 1 | [Statements/VanishingClauses](VanishingClauses.lean) → [ConnectionEigenvectors/Statement](../ConnectionEigenvectors/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

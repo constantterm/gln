@@ -16,17 +16,49 @@ One exit from this directory is [RankTwo](RankTwo.lean), imported by [Main/Layer
 
 [ConverseTheorem/RankTwo](RankTwo.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankTwo.lean](RankTwo.lean#L6) at line 6
+## Statement of `realGammaFactor_zero`
 
-~~~lean
-theorem ArtinGalois.ConverseTheoremRankAtLeastTwo.converseRankGeTwoReduction_holds : ArtinGalois.ConverseTheoremRankAtLeastTwo.ConverseRankGeTwoReduction := by
-~~~
+In this directory, [ConverseTheorem.RealGammaFactor](RealGammaFactor.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L230) at line 230
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.converseTheoremReduction_holds : ArtinGalois.ConditionalReductions.ConverseTheoremReduction := ArtinGaloisProofs.ConverseTheoremSupercuspidal.converseTheoremRed…
-~~~
+Here $\mathbf{N1}$ denotes `realGammaFactor`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace 0 \thinspace s = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realGammaFactor_zero
+    (s : ℂ) :
+    realGammaFactor 0 s = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonStatements"]
+    m1["RealGammaFactor"]
+    m2["InductionDescent"]
+    m3["MeromorphicStrip"]
+    m4["TensorGammaFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompletedLFunctions.ComparisonStatements](../../../../Functoriality/Statements/Statements/CompletedLFunctions/ComparisonStatements.lean) · [ConverseTheorem.RealGammaFactor](RealGammaFactor.lean) · [CMFields.InductionDescent](../../../../Functoriality/SmallRank/Statements/CMFields/InductionDescent.lean) · [QuadraticInduction.MeromorphicStrip](../../../../Functoriality/SmallRank/AutomorphicForms/QuadraticInduction/MeromorphicStrip.lean) · [ConverseTheorem.TensorGammaFactor](TensorGammaFactor.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTwist | 1 | [ConverseTheorem/Main](Main.lean) → [ConverseTwist/UnramifiedTwists](../ConverseTwist/UnramifiedTwists.lean) |
 | SolubleLayers | 1 | [ConverseTheorem/RankTwo](RankTwo.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Statements | 1 | [ConverseTheorem/NiceTwist](NiceTwist.lean) → [ConverseTheorem/CentralCharacterArchimedeanData](../../Statements/ConverseTheorem/CentralCharacterArchimedeanData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicFor
 
 [EisensteinSeries/Basic](Basic.lean) → [IsobaricSums/Admissibility](../IsobaricSums/Admissibility.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L218) at line 218
+## Statement of `Model.evalL`
 
-~~~lean
-theorem bas_main : IsobaricSumTheory.Bas := by
-~~~
+In this directory, [EisensteinSeries.WeightedBanachSpace](WeightedBanachSpace.lean#L197) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractStatements.lean](AbstractStatements.lean#L6) at line 6
+- $( M : \mathsf{Model} \thinspace \mathsf{wt} \thinspace \mathsf{em} )$
 
-~~~lean
-def FT (μ : ι → ℂ → E →L[ℂ] ℂ) (U : Set ℂ) : Prop := ∀ t₀ ∈ U, ∃ (S : ℂ → E →L[ℂ] E) (V : Submodule ℂ E),
-~~~
+- $( g : H )$
+
+The conclusion is
+
+$$
+\exists p : E \to L [ \mathbb{C} ] \thinspace \mathbb{C} , \forall b , p \thinspace b = \mathsf{em} \thinspace b \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.evalL
+    (M : Model wt em)
+    (g : H) :
+    ∃ p : E →L[ℂ] ℂ, ∀ b, p b = em b g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["WeightedBanachSpace"]
+    m2["ConstantTermMeasure"]
+    m3["Admissibility"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EisensteinSeries.Statement](Statement.lean) · [EisensteinSeries.WeightedBanachSpace](WeightedBanachSpace.lean) · [EisensteinSeries.ConstantTermMeasure](ConstantTermMeasure.lean) · [IsobaricSums.Admissibility](../IsobaricSums/Admissibility.lean) · [EisensteinSeries.Basic](Basic.lean)
 
 ## Files here
 
@@ -86,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IsobaricSums | 8 | [EisensteinSeries/AbstractStatements](AbstractStatements.lean) → [IsobaricSums/Admissibility](../IsobaricSums/Admissibility.lean) |
 | ConstantTerm | 7 | [EisensteinSeries/Basic](Basic.lean) → [ConstantTerm/Basic](../ConstantTerm/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

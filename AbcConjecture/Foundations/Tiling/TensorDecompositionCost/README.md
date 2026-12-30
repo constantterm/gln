@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [TensorDecompositionCost/Defs](Defs.lean) → [Tiling/FunctionalLaws](../FunctionalLaws.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L35) at line 35
+## Statement of `Cat.unitTensorProduct_ne_zero`
 
-~~~lean
-theorem Cat.integral (z : Cat V) : Integral z.unitTensorProduct := Integral.integral_kroneckerPi fun _ => integral_unitOn _
-~~~
+In this directory, [TensorDecompositionCost.Defs](Defs.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruence.lean](Congruence.lean#L28) at line 28
+- $( z : \mathsf{Cat} \thinspace V )$
 
-~~~lean
-theorem HasDec.exists_congr (hG : F.g y ≤ G) (hG0 : 0 < G) (h : HasDec F ℓ G y S r) (hS : Integral S) (B : ℝ) :
-~~~
+Here $\mathbf{N1}$ denotes `unitTensorProduct`.
+
+The conclusion is
+
+$$
+z . \mathbf{N1} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cat.unitTensorProduct_ne_zero
+    (z : Cat V) :
+    z.unitTensorProduct ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedValues"]
+    m1["Defs"]
+    m2["UnitTensorProducts"]
+    m3["Divisibility"]
+    m4["FunctionalLaws"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tiling.WeightedValues](../WeightedValues.lean) · [TensorDecompositionCost.Defs](Defs.lean) · [TensorDecompositionCost.UnitTensorProducts](UnitTensorProducts.lean) · [TensorDecompositionCost.Divisibility](Divisibility.lean) · [Tiling.FunctionalLaws](../FunctionalLaws.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FunctionalLaws.lean | 4 | [TensorDecompositionCost/Congruence](Congruence.lean) → [Tiling/FunctionalLaws](../FunctionalLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

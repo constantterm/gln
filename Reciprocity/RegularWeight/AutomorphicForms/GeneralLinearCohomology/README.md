@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Stat
 
 [GeneralLinearCohomology/Statements](Statements.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1310) at line 1310
+## Statement of `iwG`
 
-~~~lean
-theorem blockKroneckerAction_one : Dm (1 : c → GL (Fin a) ℂ) (1 : c → GL (Fin b) ℂ) = 1 := by
-~~~
+In this directory, [GeneralLinearCohomology.CuspHeights](CuspHeights.lean#L1285) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraysonHeights.lean](GraysonHeights.lean#L783) at line 783
+- $( x : \mathsf{GG} \thinspace I \thinspace N )$
 
-~~~lean
-theorem projection_eq_one_of_mem_support (x : MonoidAlgebra Λ 𝒢) : ∀ g ∈ (P.piA Λ x).coeff.support, P.ep g = 1 := by
-~~~
+The conclusion is
+
+$$
+\exists p \in \mathsf{pS} \thinspace I \thinspace N \thinspace \sigma , \exists k \in S . K , x = p \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwG
+    (x : GG I N) :
+    ∃ p ∈ pS I N σ, ∃ k ∈ S.K, x = p * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraysonHeights"]
+    m1["CuspHeights"]
+    m2["Existence"]
+    m3["RealStandardModules"]
+    m4["Main"]
+    m5["LatticeHeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralLinearCohomology.GraysonHeights](GraysonHeights.lean) · [GeneralLinearCohomology.CuspHeights](CuspHeights.lean) · [LatticeDatum.Existence](../../../../Functoriality/SmallRank/AutomorphicForms/LatticeDatum/Existence.lean) · [LocalComponents.RealStandardModules](../../../../Functoriality/SmallRank/AutomorphicForms/LocalComponents/RealStandardModules.lean) · [GeneralLinearCohomology.Main](Main.lean) · [Cuspidality.LatticeHeights](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/Cuspidality/LatticeHeights.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicForms | 5 | [GeneralLinearCohomology/Statements](Statements.lean) → [HarmonicForms/LevelsAndTwists](../HarmonicForms/LevelsAndTwists.lean) |
 | NonPolarizable | 5 | [GeneralLinearCohomology/Statements](Statements.lean) → [NonPolarizable/InteriorBoundaryClasses](../NonPolarizable/InteriorBoundaryClasses.lean) |
 | QuasiSplitUnitary | 4 | [GeneralLinearCohomology/GraysonHeights](GraysonHeights.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../QuasiSplitUnitary/ParabolicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

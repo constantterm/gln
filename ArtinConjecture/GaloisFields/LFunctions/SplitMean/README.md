@@ -16,17 +16,45 @@ One exit from this directory is [TwoSidedAverage](TwoSidedAverage.lean), importe
 
 [SplitMean/TwoSidedAverage](TwoSidedAverage.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoSidedAverage.lean](TwoSidedAverage.lean#L267) at line 267
+## Statement of `exponentWeight_pos`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitWhittakerOfAverageAllFields_holds : ArtinGalois.EllipticWhittakerLocal.SplitWhittakerOfAverageAllFields := by
-~~~
+In this directory, [SplitMean.UniformBound](UniformBound.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exchange.lean](Exchange.lean#L161) at line 161
+- $( \mu : \mathsf{Fin} \thinspace r \to \mathbb{Z} )$
 
-~~~lean
-theorem splitZetaMeanExchangeClaim_holds : ArtinGalois.EllipticWhittakerLocal.SplitZetaMeanExchangeClaim := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{dd} \thinspace D \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponentWeight_pos
+    (μ : Fin r → ℤ) :
+    0 < dd D μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteQuadrature"]
+    m1["UniformBound"]
+    m2["MemLp"]
+    m3["Exchange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitMean.FiniteQuadrature](FiniteQuadrature.lean) · [SplitMean.UniformBound](UniformBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SplitMean.Exchange](Exchange.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 5 | [SplitMean/Exchange](Exchange.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | TraceFormula | 3 | [SplitMean/TwoSidedAverage](TwoSidedAverage.lean) → [SplitLastOrbit/ColumnAverageInvariance](../../TraceFormula/SplitLastOrbit/ColumnAverageInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [SmallAlgebra](SmallAlgebra.lean), imported by [
 
 [Koszul/SmallAlgebra](SmallAlgebra.lean) → [ThickComplexes/NarrowSections](../../PresentedModules/ThickComplexes/NarrowSections.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallAlgebra.lean](SmallAlgebra.lean#L75) at line 75
+## Statement of `lies_blocks`
 
-~~~lean
-theorem exists_small (comm : ∀ {S} {a b : A}, Lies S a → Lies Sᶜ b → Commute a b) (g : Y.under H) : ∃ ψ : (small e swaps).Alg H →+* F.Alg H,
-~~~
+In this directory, [Koszul.SmallAlgebra](SmallAlgebra.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowSections.lean](NarrowSections.lean#L74) at line 74
+- $( x : \mathsf{blocks} \thinspace A \thinspace e )$
 
-~~~lean
-theorem isNarrow_whole {K : Type} [OpField K] [Algebra ℚ K] (T : Tower K d P) {H : T.space.Convex} {g : T.space.under H} (nef : g.1 ∈ T.space.Convex)
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace ( . \mathsf{range} \thinspace e ) \thinspace x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_blocks
+    (x : blocks A e) :
+    Lies (.range e) x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul.NarrowSections"]
+    m1["SmallAlgebra"]
+    m2["Main"]
+    m3["ThickComplexes.<br/>NarrowSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Koszul.NarrowSections](NarrowSections.lean) · [Koszul.SmallAlgebra](SmallAlgebra.lean) · [FlatSubspaces.Main](../../SheavesAsTuples/FlatSubspaces/Main.lean) · [ThickComplexes.NarrowSections](../../PresentedModules/ThickComplexes/NarrowSections.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PresentedModules | 1 | [Koszul/SmallAlgebra](SmallAlgebra.lean) → [ThickComplexes/NarrowSections](../../PresentedModules/ThickComplexes/NarrowSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

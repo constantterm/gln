@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Minimality/Main](Main.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `ht_tr_le`
 
-~~~lean
-theorem exists_between : ∃ d : ℕ, ∀ {D Y X S : L.Sub Unit} {δ ε η : ℝ}, P D → c.Alg Y → c.Alg X → c.Alg S → 0 < δ → 0 ≤ ε → 0 < η →
-~~~
+In this directory, [Minimality.RationalDivisors](RationalDivisors.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorDifference.lean](DivisorDifference.lean#L93) at line 93
+- $( h : c . \mathsf{Expr} \thinspace B )$
 
-~~~lean
-theorem regular_compl {s : Set L.Place} (h : C.Regular A J) (h' : C.Regular A (s.indicator J)) : C.Regular A (sᶜ.indicator J) := by
-~~~
+The conclusion is
+
+$$
+\exists C , \forall z , \mathsf{ht} \thinspace ( c . \mathsf{tr} \thinspace z \thinspace B ) \le C \cdot Z . \mathsf{exp} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_tr_le
+    (h : c.Expr B) :
+    ∃ C, ∀ z, ht (c.tr z B) ≤ C * Z.exp z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RationalDivisors"]
+    m2["PurePlaces"]
+    m3["Sheaf"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MovingDivisors.Basic](../../MovingDivisors/Basic.lean) · [Minimality.RationalDivisors](RationalDivisors.lean) · [Curve.PurePlaces](../../Curve/PurePlaces.lean) · [MovingDivisors.Sheaf](../../MovingDivisors/Sheaf.lean) · [Minimality.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Moduli | 3 | [Minimality/DivisorDifference](DivisorDifference.lean) → [Regular/ThinDivisor](../../Moduli/Regular/ThinDivisor.lean) |
 | Main.lean | 1 | [Minimality/Main](Main.lean) → [Integers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CompleteLocalRings/Completeness](CompleteLocalR
 
 [CompleteLocalRings/Completeness](CompleteLocalRings/Completeness.lean) → [MainConjecture/Integers](../../AllFields/EveryField/MainConjecture/Integers.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CompleteLocalRings/Completeness.lean](CompleteLocalRings/Completeness.lean#L225) at line 225
+## Statement of `mapCoeff_id`
 
-~~~lean
-theorem chevalley_closed (f : R →+* S) {ι : Type*} (J : ι → Ideal S) (hd : Directed (· ≥ ·) J)
-~~~
+In this directory, [Algebra.IwasawaAlgebra](IwasawaAlgebra.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normality/Nagata.lean](Normality/Nagata.lean#L26) at line 26
+- $( x : \mathsf{Iwasawa} \thinspace A \thinspace G )$
 
-~~~lean
-theorem exists_normal_splits (F : Polynomial R) (hF : F.Monic) :
-~~~
+The conclusion is
+
+$$
+\mathsf{mapCoeff} \thinspace G \thinspace ( \mathsf{RingHom} . \mathsf{id} \thinspace A ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapCoeff_id
+    (x : Iwasawa A G) :
+    mapCoeff G (RingHom.id A) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaAlgebra"]
+    m1["ZpModules"]
+    m2["Integral"]
+    m3["Twists"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Algebra.IwasawaAlgebra](IwasawaAlgebra.lean) · [IwasawaAlgebra.ZpModules](IwasawaAlgebra/ZpModules.lean) · [Measures.Integral](Measures/Integral.lean) · [LinearMethod.Twists](../LinearMethod/Twists.lean)
 
 ## Subdirectories
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 92 | [CompleteLocalRings/CompleteNoetherian](CompleteLocalRings/CompleteNoetherian.lean) → [RegularityAscent/Main](../../AllFieldsProofs/RigidSpaces/RegularityAscent/Main.lean) |
 | LinearMethod | 85 | [Algebra/IwasawaAlgebra](IwasawaAlgebra.lean) → [LinearMethod/Twists](../LinearMethod/Twists.lean) |
 | FittingIdeals | 73 | [IwasawaAlgebra/Main](IwasawaAlgebra/Main.lean) → [Divisibility/IdealsAndMinors](../FittingIdeals/Divisibility/IdealsAndMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [GridLemma](GridLemma.lean), imported by [AllDeg
 
 [Substitution/GridLemma](GridLemma.lean) → [WittCalculus/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GridLemma.lean](GridLemma.lean#L13) at line 13
+## Statement of `truncate_eval`
 
-~~~lean
-theorem gridSpanWith_min : GridSpanWith fun d n M => min (Elimination.gridBound d n M) (BlockC.gridSizeBound d n M) := by
-~~~
+In this directory, [Substitution.Evaluation](Evaluation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Index.lean](Index.lean#L64) at line 64
+- $\lbrace d \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem substIndex : SubstIndex := by
-~~~
+- $\lbrace x \thinspace y : \mathsf{Fin} \thinspace d \to \mathsf{WittVector} \thinspace p \thinspace K \rbrace$
+
+- $( h : \forall i , \mathsf{WittVector} . \mathsf{truncate} \thinspace n \thinspace ( x \thinspace i ) = \mathsf{WittVector} . \mathsf{truncate} \thinspace n \thinspace ( y \thinspace i ) )$
+
+- $( P : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace ( \mathsf{WittVector} \thinspace p \thinspace K ) )$
+
+The conclusion is
+
+$$
+\mathsf{WittVector} . \mathsf{truncate} \thinspace n \thinspace ( \mathsf{eval} \thinspace x \thinspace P ) = \mathsf{WittVector} . \mathsf{truncate} \thinspace n \thinspace ( \mathsf{eval} \thinspace y \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem truncate_eval
+    {d n : ℕ}
+    {x y : Fin d → WittVector p K}
+    (h : ∀ i, WittVector.truncate n (x i) = WittVector.truncate n (y i))
+    (P : MvPolynomial (Fin d) (WittVector p K)) :
+    WittVector.truncate n (eval x P) = WittVector.truncate n (eval y P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Evaluation"]
+    m2["GridLemma"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Substitution.Statement](Statement.lean) · [Substitution.Evaluation](Evaluation.lean) · [Substitution.GridLemma](GridLemma.lean) · [WittCalculus.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Substitution/GridLemma](GridLemma.lean) → [WittCalculus/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

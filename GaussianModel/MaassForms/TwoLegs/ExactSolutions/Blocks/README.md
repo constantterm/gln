@@ -16,17 +16,49 @@ One exit from this directory is [MarkedLine/Main](MarkedLine/Main.lean), importe
 
 [MarkedLine/Main](MarkedLine/Main.lean) → [Patterns/SolutionCount](../../Patterns/SolutionCount.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkedLine/Main.lean](MarkedLine/Main.lean#L67) at line 67
+## Statement of `mem_unmarkedPoints₂`
 
-~~~lean
-theorem le_layer (X : Line 𝓜) (h : l + k ≤ m) (hρ : ρ ≠ 0) (hD : D + k * #X.pts + l * #X.unmarkedPoints₂ < α * #X.pts) :
-~~~
+In this directory, [Blocks.Defs](Defs.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bubbles/Main.lean](Bubbles/Main.lean#L105) at line 105
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem bubbles [Lines 𝓜] [Reductions L] : Bubbles 𝓜 (2 * Module.finrank ℚ K + 10) := by
-~~~
+The conclusion is
+
+$$
+a \in X . \mathsf{unmarkedPoints}_{2} \leftrightarrow a \in X . \mathsf{pts} \land X . \mathsf{mark} \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unmarkedPoints₂
+    {a} :
+    a ∈ X.unmarkedPoints₂ ↔ a ∈ X.pts ∧ X.mark a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["Defs"]
+    m2["Height"]
+    m3["BoxRadius"]
+    m4["SizeRules"]
+    m5["PolynomialModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.BlockMatrices](BlockMatrices.lean) · [Blocks.Defs](Defs.lean) · [Slopes.Height](../../../../Foundations/Slopes/Height.lean) · [Ideles.BoxRadius](../../../../Foundations/Ideles/BoxRadius.lean) · [Bubbles.SizeRules](Bubbles/SizeRules.lean) · [MarkedLine.PolynomialModule](MarkedLine/PolynomialModule.lean)
 
 ## Subdirectories
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Bubbles/Main](Bubbles/Main.lean) → [ExactSolutions/Main](../Main.lean) |
 | Patterns | 2 | [Bubbles/Main](Bubbles/Main.lean) → [Patterns/SolutionCount](../../Patterns/SolutionCount.lean) |
 | AdmissibleOperators.lean | 1 | [MarkedLine/AdmissiblePolynomials](MarkedLine/AdmissiblePolynomials.lean) → [ExactSolutions/AdmissibleOperators](../AdmissibleOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Stage](Stage.lean), imported by [GradedSheaves/
 
 [Grading/Stage](Stage.lean) → [Grading/RefinementLimit](../../BellInequality/GradedSheaves/Grading/RefinementLimit.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Stage.lean](Stage.lean#L87) at line 87
+## Statement of `piece_mono`
 
-~~~lean
-theorem price_stageDegreeExcess_eq_mul_sum : (C.stage N r n).price x (fun p => X p.2 p.1) t =
-~~~
+In this directory, [Grading.Basic](Basic.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L208) at line 208
+- $( h : A \le A^{\prime} )$
 
-~~~lean
-theorem lim_split (X : M → ℕ → K.Sub ι) (B : M → Set ℕ) : g.lim X ⊓ (g.event B).pow ι ⊔ g.lim X ⊓ (g.event fun m => (B m)ᶜ).pow ι = g.lim X := by
-~~~
+The conclusion is
+
+$$
+G . \mathsf{piece} \thinspace l \thinspace A \le G . \mathsf{piece} \thinspace l \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piece_mono
+    (h : A ≤ A') :
+    G.piece l A ≤ G.piece l A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Grading.Basic"]
+    m2["FlatSheaf.Basic"]
+    m3["Matrix"]
+    m4["Limit"]
+    m5["LabelledGrading"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Grading.Defs](Defs.lean) · [Grading.Basic](Basic.lean) · [FlatSheaf.Basic](../Basic.lean) · [Scalars.Matrix](../../../Scalars/Matrix.lean) · [Grading.Limit](Limit.lean) · [Reading.LabelledGrading](../../Reading/LabelledGrading.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BellInequality | 1 | [Grading/Stage](Stage.lean) → [Grading/RefinementLimit](../../BellInequality/GradedSheaves/Grading/RefinementLimit.lean) |
 | Main.lean | 1 | [Grading/Main](Main.lean) → [FlatSheaf/Main](../Main.lean) |
 | Reading | 1 | [Grading/Basic](Basic.lean) → [Reading/LabelledGrading](../../Reading/LabelledGrading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

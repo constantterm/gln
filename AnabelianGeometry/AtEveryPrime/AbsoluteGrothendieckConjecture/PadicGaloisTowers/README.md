@@ -16,17 +16,52 @@ One exit from this directory is [CyclotomicTowerBound/PadicNormLemmas](Cyclotomi
 
 [CyclotomicTowerBound/PadicNormLemmas](CyclotomicTowerBound/PadicNormLemmas.lean) → [NormalizedTraces/Components](../SenDataFromTilt/NormalizedTraces/Components.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicTowerBound/PadicNormLemmas.lean](CyclotomicTowerBound/PadicNormLemmas.lean#L16) at line 16
+## Statement of `twistedOperatorLowerBound_holds_atEveryPrime`
 
-~~~lean
-theorem inv_prime_le_norm_primitiveRoot_sub_one_atEveryPrime (hp2 : 2 ≤ p) {ξ : ℂ_[p]} (hξ : IsPrimitiveRoot ξ p) :
-~~~
+In this subtree, [CyclotomicTowerBound.Main](CyclotomicTowerBound/Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneLeafTheorem/Main.lean](RankOneLeafTheorem/Main.lean#L7) at line 7
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem latticeTateCondition_rankOneTateTwistBase_atEveryPrime (p : ℕ) [Fact p.Prime] (hp3 : 2 ≤ p) : AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance.latticeTateCondit…
-~~~
+- $[ \mathsf{hp} : \mathsf{Fact} \thinspace ( \mathsf{Nat} . \mathsf{Prime} \thinspace p ) ]$
+
+Here $\mathbf{N1}$ denotes `twistedOperatorLowerBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistedOperatorLowerBound_holds_atEveryPrime
+    (p : ℕ)
+    [hp : Fact (Nat.Prime p)] :
+    twistedOperatorLowerBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projection"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.CyclotomicTowerBound.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PadicGaloisTowers.CyclotomicTowerBound.Main"]
+    m4["RankOneLatticeBound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclotomicTowerBound.Projection](CyclotomicTowerBound/Projection.lean) · [CyclotomicTowerBound.Main](CyclotomicTowerBound/Main.lean) · [CyclotomicTowerBound.Statement](CyclotomicTowerBound/Statement.lean) · [CyclotomicTowerBound.Main](../../../AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicTowerBound/Main.lean) · [RankOneLatticeBound.Main](RankOneLatticeBound/Main.lean)
 
 ## Subdirectories
 
@@ -55,5 +90,3 @@ theorem latticeTateCondition_rankOneTateTwistBase_atEveryPrime (p : ℕ) [Fact p
 | CyclotomicTowerEstimates | 1 | [CyclotomicTowerBound/PadicNormLemmas](CyclotomicTowerBound/PadicNormLemmas.lean) → [CyclotomicTowerEstimates/TateSenDecomposition](../CyclotomicTowerEstimates/TateSenDecomposition.lean) |
 | SenDataFromTilt | 1 | [CyclotomicTowerBound/PadicNormLemmas](CyclotomicTowerBound/PadicNormLemmas.lean) → [NormalizedTraces/Components](../SenDataFromTilt/NormalizedTraces/Components.lean) |
 | SingleWeightOne | 1 | [RankOneLeafTheorem/Main](RankOneLeafTheorem/Main.lean) → [TateBound/TrivialRepresentation](../SingleWeightOne/TateBound/TrivialRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

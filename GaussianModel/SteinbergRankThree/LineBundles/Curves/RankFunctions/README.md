@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LineBundles/Prod
 
 [RankFunctions/Main](Main.lean) → [Product/GradedModules](../../Product/GradedModules.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `size_nonneg`
 
-~~~lean
-theorem State.exists_good (ρ : State M R e) (p : P.Good) :
-~~~
+In this directory, [RankFunctions.Rank](Rank.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Realisation.lean](Realisation.lean#L218) at line 218
+- $( p : \mathsf{good} \thinspace P )$
 
-~~~lean
-theorem length_range (p : good P) (q : good Q) (u : P ⟶ Q) : length ρ (LinearMap.range ((functor good).map u).hom) = .ofReal (ρ.rk u) := by
-~~~
+The conclusion is
+
+$$
+0 \le \rho . \mathsf{size} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_nonneg
+    (p : good P) :
+    0 ≤ ρ.size P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["Rank"]
+    m2["Realisation"]
+    m3["ModuleRanks"]
+    m4["KoszulEuler<br/>Characteristic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curves.Length](../Length.lean) · [RankFunctions.Rank](Rank.lean) · [RankFunctions.Realisation](Realisation.lean) · [RankFunctions.ModuleRanks](ModuleRanks.lean) · [FlatModuleNumbers.KoszulEulerCharacteristic](../FlatModuleNumbers/KoszulEulerCharacteristic.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 1 | [RankFunctions/Main](Main.lean) → [Product/GradedModules](../../Product/GradedModules.lean) |
 | SteinbergForms | 1 | [RankFunctions/Realisation](Realisation.lean) → [Basic/RankRealisation](../../../../SteinbergForms/Lifting/Basic/RankRealisation.lean) |
 | WildField | 1 | [RankFunctions/Realisation](Realisation.lean) → [WildField/RankFunctionImages](../../WildField/RankFunctionImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

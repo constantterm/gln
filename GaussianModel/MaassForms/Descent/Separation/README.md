@@ -16,17 +16,45 @@ One exit from this directory is [AsymptoticPoints](AsymptoticPoints.lean), impor
 
 [Separation/AsymptoticPoints](AsymptoticPoints.lean) → [Descent/Periods](../../../AllRanks/Descent/Periods.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AsymptoticPoints.lean](AsymptoticPoints.lean#L90) at line 90
+## Statement of `exists_gap`
 
-~~~lean
-theorem _root_.Maass.Descent.Special.separates {Q ℬ} (s : Special v x Q) (r : v.Rational x) (d : Distinguishes v x Q ℬ)
-~~~
+In this directory, [Separation.AsymptoticPoints](AsymptoticPoints.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( n : \neg v . \mathsf{const} \thinspace B )$
 
-~~~lean
-theorem special_of_shared (h : ∀ f : G, f • x = x → f ≠ 1 → SharedCrossings C f) : IsSpecial C x := isSpecial i fun f e o => by
-~~~
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall X , v . \mathsf{const} \thinspace X \to c \le \mathsf{dist} \thinspace B \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gap
+    (n : ¬v.const B) :
+    ∃ c > 0, ∀ X, v.const X → c ≤ dist B X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["AsymptoticPoints"]
+    m2["Main"]
+    m3["Periods"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Separation.Points](Points.lean) · [Separation.AsymptoticPoints](AsymptoticPoints.lean) · [Separation.Main](Main.lean) · [Descent.Periods](../../../AllRanks/Descent/Periods.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusion | 1 | [Separation/Main](Main.lean) → [Conclusion/Families](../Conclusion/Families.lean) |
 | Line | 1 | [Separation/Defs](Defs.lean) → [Diagonals/Crossings](../../Line/Diagonals/Crossings.lean) |
 | SteinbergRankThree | 1 | [Separation/Main](Main.lean) → [Diagonals/Main](../../../SteinbergRankThree/Line/Diagonals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

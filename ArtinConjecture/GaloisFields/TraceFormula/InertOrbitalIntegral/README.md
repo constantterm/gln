@@ -16,17 +16,50 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [InertOrbitalIntegral/CompactSupport](CompactSupport.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L4) at line 4
+## Statement of `D_col`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertLocalOrbitalPieces.hSuppI_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertLocalOrbitalPieces.HSuppI := by
-~~~
+In this directory, [InertOrbitalIntegral.CornerBlock](CornerBlock.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyConstant.lean](LocallyConstant.lean#L8) at line 8
+- $\lbrace n \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertLocalOrbitalPieces.inertOrbitalIntegral_locallyConstant_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertLocalOrbitalPieces.InertSliceLocallyConstant :…
-~~~
+- $( e \thinspace c : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace Q . x . K )$
+
+The conclusion is
+
+$$
+\forall i \thinspace l : \mathsf{Fin} \thinspace n , r \le l . \mathsf{val} \to ( ( Q . \mathsf{ul} \thinspace n \thinspace e - 1 ) \cdot Q . \mathsf{ul} \thinspace n \thinspace c ) \thinspace i \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_col
+    {n r : ℕ}
+    (e c : Matrix (Fin r) (Fin r) Q.x.K) :
+    ∀ i l : Fin n, r ≤ l.val → ((Q.ul n e - 1) * Q.ul n c) i l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertLocalField"]
+    m1["CornerBlock"]
+    m2["RightInvariance"]
+    m3["PeriodLinearity"]
+    m4["SliceLocallyConstant"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UnramifiedTestFunctions.InertLocalField](../../PadicGroups/UnramifiedTestFunctions/InertLocalField.lean) · [InertOrbitalIntegral.CornerBlock](CornerBlock.lean) · [InertOrbitalIntegral.RightInvariance](RightInvariance.lean) · [Unramified.PeriodLinearity](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/PeriodLinearity.lean) · [InertOrbitalIntegral.SliceLocallyConstant](SliceLocallyConstant.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [InertOrbitalIntegral/CompactSupport](CompactSupport.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Polarisation/Law](Polarisation/Law.lean), impor
 
 [Polarisation/Law](Polarisation/Law.lean) → [Variety/Existence](../EffectiveTheta/Variety/Existence.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Polarisation/Law.lean](Polarisation/Law.lean#L232) at line 232
+## Statement of `ex_two_mul_rat_eq_one_iff`
 
-~~~lean
-theorem exists_period_lattice_hvec_four (h : InSiegelHalfSpace₂ Ω) : ∃ Λ, (∀ a, per Ω a ∈ Λ ↔ a ∈ StandardLattice₂ g) ∧
-~~~
+In this subtree, [ThetaModels.SelfDualLattice](ThetaModels/SelfDualLattice.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddedTorus/Part02.lean](EmbeddedTorus/Part02.lean#L136) at line 136
+- $( t : \mathbb{Q} )$
 
-~~~lean
-theorem EmbeddedTorusOver.irr (h : EmbeddedTorusOver e Λ X) {p q : MvPolynomial ι ℂ} (hp : ∃ (z : E) (c : ℂ), eval (c • X z) p ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( 2 \cdot t : \mathbb{Q} ) = 1 \leftrightarrow \exists z : \mathbb{Z} , t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_two_mul_rat_eq_one_iff
+    (t : ℚ) :
+    ex (2 * t : ℚ) = 1 ↔ ∃ z : ℤ, t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Primes"]
+    m1["SelfDualLattice"]
+    m2["CharacterLemmas"]
+    m3["AbelianVarietyDefs"]
+    m4["ModelLemmas"]
+    m5["All"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Computability.Primes](Computability/Primes.lean) · [ThetaModels.SelfDualLattice](ThetaModels/SelfDualLattice.lean) · [AlgebraicTheta.CharacterLemmas](AlgebraicTheta/CharacterLemmas.lean) · [Reduction.AbelianVarietyDefs](Reduction/AbelianVarietyDefs.lean) · [PrincipalTorus.ModelLemmas](PrincipalTorus/ModelLemmas.lean) · [Assembly.All](Assembly/All.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ theorem EmbeddedTorusOver.irr (h : EmbeddedTorusOver e Λ X) {p q : MvPolynomial
 | EffectiveTheta | 23 | [Algebraization/ConjugatePoints](Algebraization/ConjugatePoints.lean) → [Variety/Existence](../EffectiveTheta/Variety/Existence.lean) |
 | UniformBounds | 4 | [PrincipalTorus/EighthPower](PrincipalTorus/EighthPower.lean) → [Markings/EighthPower](../UniformBounds/Markings/EighthPower.lean) |
 | AnabelianGeometry | 2 | [Chow/Products](Chow/Products.lean) → [ConjugateTorus/Isomorphism](../../AnabelianGeometry/TeichmullerForms/Siegel/ConjugateTorus/Isomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

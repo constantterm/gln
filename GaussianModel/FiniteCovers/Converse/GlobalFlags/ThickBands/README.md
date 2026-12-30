@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Converse/GlobalF
 
 [ThickBands/Main](Main.lean) → [GlobalFlags/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L133) at line 133
+## Statement of `exists_le`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.Converse.Scene.thick [S.Spreading] [Linear Z'] (q : Onto Z Z') (B : ℝ) : ∀ ε > 0, ∃ δ > 0, ∀ᶠ j : ℕ in atTop, ∃ t₀ ∈ Icc 0 (log j ^ 2),
-~~~
+In this directory, [ThickBands.Parts](Parts.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WidthOne.lean](WidthOne.lean#L109) at line 109
+- $( k : \mathsf{InMean} \thinspace \xi \thinspace G \thinspace c )$
 
-~~~lean
-theorem Band.Tight.norm_add [S.Spreading] {B : Band S} (t : B.Tight η R V) (s : Upto R W) (k : ∀ τ, S.Lifts B.w (W τ) (V τ) ∧ rk (V τ) ≤ rk (W τ) + η)
-~~~
+The conclusion is
+
+$$
+\exists z , G \thinspace z \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (k : InMean ξ G c) :
+    ∃ z, G z ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deficiency"]
+    m1["Parts"]
+    m2["Weights"]
+    m3["PairingStability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThickBands.Deficiency](Deficiency.lean) · [ThickBands.Parts](Parts.lean) · [Averages.Weights](../../../../Foundations/SlidingFunctions/Averages/Weights.lean) · [ThickBands.PairingStability](PairingStability.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ThickBands/Main](Main.lean) → [GlobalFlags/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

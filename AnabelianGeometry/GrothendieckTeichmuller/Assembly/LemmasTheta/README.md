@@ -16,17 +16,45 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Gro
 
 [LemmasTheta/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L75) at line 75
+## Statement of `fg_some_f0_const`
 
-~~~lean
-theorem arc2_of (h : AssemblyPremises) : ArcsWithBaseTurns := by
-~~~
+In this directory, [LemmasTheta.Part11](Part11.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L8) at line 8
+- $( z : \mathsf{FormSurface} \thinspace \iota \thinspace D . \mathsf{SurfaceFormSet} )$
 
-~~~lean
-theorem growth_near_infinity : EVo := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fg} . \mathsf{some} \thinspace ( a . \mathsf{f0} \thinspace z ) = \mathsf{fg} . \mathsf{some} \thinspace ( a . \mathsf{f0} \thinspace a . b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fg_some_f0_const
+    (z : FormSurface ι D.SurfaceFormSet) :
+    fg .some (a.f0 z) = fg .some (a.f0 a.b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part11"]
+    m2["AssemblyPart01"]
+    m3["AssemblyPart02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LemmasAlpha.Part06](../LemmasAlpha/Part06.lean) · [LemmasTheta.Part11](Part11.lean) · [ProfiniteCompletion.AssemblyPart01](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) · [ProfiniteCompletion.AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProfiniteGroups | 6 | [LemmasTheta/Part02](Part02.lean) → [ProfiniteCompletion/AssemblyPart03](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart03.lean) |
 | GrothendieckTeichmuller | 3 | [LemmasTheta/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../GrothendieckTeichmuller/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part05](Part05.lean), imported by [LemmasOne/Se
 
 [SectionFive/Part05](Part05.lean) → [SectionNine/Main](../SectionNine/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L20) at line 20
+## Statement of `ev_r`
 
-~~~lean
-theorem q8_pre (en : ObstructionVanishes) : Q8 := q8_of up_holds sk_holds (liftsAndTerms_of_obstructionBilinear sectionFive_lemma1) (latticesFilledClaim_of_pushPull (pushPullClaim_of_pullIsPullback up_h…
-~~~
+In this directory, [SectionFive.Part02](Part02.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L86) at line 86
+- $( a : \mathsf{Bd} \thinspace F )$
 
-~~~lean
-theorem d_pi (h : PathAdditiveMapCondition d) (a : Bd F) (b : Bd (dc d F)) : d (pi ξ F) = pi ξ (dc d F) + ev ξ F * d ξ := by
-~~~
+- $( b : \mathsf{Bd} \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \xi \thinspace ( F + G ) = \mathsf{ev} \thinspace \xi \thinspace F + \mathsf{ev} \thinspace \xi \thinspace G \land \mathsf{ev} \thinspace \xi \thinspace ( F \cdot G ) = \mathsf{ev} \thinspace \xi \thinspace F \cdot \mathsf{ev} \thinspace \xi \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_r
+    (a : Bd F)
+    (b : Bd G) :
+    ev ξ (F + G) = ev ξ F + ev ξ G ∧ ev ξ (F * G) = ev ξ F * ev ξ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["SectionOne.Part01"]
+    m2["Parts.Part01"]
+    m3["SectionFive.Part01"]
+    m4["Part05"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[SectionFive.Part02](Part02.lean) · [SectionOne.Part01](../SectionOne/Part01.lean) · [Parts.Part01](../Parts/Part01.lean) · [SectionFive.Part01](Part01.lean) · [SectionFive.Part05](Part05.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parts | 1 | [SectionFive/Part02](Part02.lean) → [Parts/Part01](../Parts/Part01.lean) |
 | SectionNine | 1 | [SectionFive/Part05](Part05.lean) → [SectionNine/Main](../SectionNine/Main.lean) |
 | SectionOne | 1 | [SectionFive/Part02](Part02.lean) → [SectionOne/Part01](../SectionOne/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

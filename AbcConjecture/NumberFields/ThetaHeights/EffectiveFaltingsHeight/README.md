@@ -16,17 +16,47 @@ One exit from this directory is [FrameJacobianNonvanishing](FrameJacobianNonvani
 
 [EffectiveFaltingsHeight/FrameJacobianNonvanishing](FrameJacobianNonvanishing.lean) → [ThetaHeightExplicit/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightExplicit/GoodLevel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameJacobianNonvanishing.lean](FrameJacobianNonvanishing.lean#L30) at line 30
+## Statement of `intVector_add`
 
-~~~lean
-theorem frameJacobianNonvanishingWithOf_holds : FrameJacobianNonvanishingWithOf := by
-~~~
+In this directory, [EffectiveFaltingsHeight.ThetaCongruenceTransformation](ThetaCongruenceTransformation.lean#L147) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameJacobianNonvanishingReduced.lean](FrameJacobianNonvanishingReduced.lean#L330) at line 330
+- $( u \thinspace v : \mathsf{Fin} \thinspace g \to \mathbb{Z} )$
 
-~~~lean
-theorem frameJacobianNonvanishingReducedExplicit_holds :
-~~~
+The conclusion is
+
+$$
+\mathsf{intVector} \thinspace ( u + v ) = \mathsf{intVector} \thinspace u + \mathsf{intVector} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma intVector_add
+    (u v : Fin g → ℤ) :
+    intVector (u + v) = intVector u + intVector v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate"]
+    m1["ThetaCongruence<br/>Transformation"]
+    m2["ThetaFunctionNonzero"]
+    m3["Span"]
+    m4["GoodLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.Conjugate](Levels/Conjugate.lean) · [EffectiveFaltingsHeight.ThetaCongruenceTransformation](ThetaCongruenceTransformation.lean) · [FaltingsNormBounds.ThetaFunctionNonzero](../FaltingsNormBounds/ThetaFunctionNonzero.lean) · [LevelTheta.Span](../ThetaImage/LevelTheta/Span.lean) · [ThetaHeightExplicit.GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightExplicit/GoodLevel.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 7 | [Levels/Image](Levels/Image.lean) → [ThetaSpan/ConeClosed](../../../../AbelianVarieties/ThetaSpan/ConeClosed.lean) |
 | ZilberPink | 4 | [EffectiveFaltingsHeight/FrameJacobianNonvanishing](FrameJacobianNonvanishing.lean) → [ThetaHeightExplicit/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightExplicit/GoodLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

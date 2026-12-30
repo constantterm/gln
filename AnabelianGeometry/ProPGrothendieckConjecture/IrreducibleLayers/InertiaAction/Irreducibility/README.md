@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InertiaAction/As
 
 [Irreducibility/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_mem_Zc_not_mem_Bc_of_Ge`
 
-~~~lean
-theorem d_head : (UV ∧ FX ∧ FreeFoxMatrixStatement ∧ FreeFoxMatrixProducts ∧ FreeIrreducibleIffGram ∧ F3) ∧ R1 ∧ FreeTranslateGramDetStatement ∧ T2 ∧ FreeLayerIrreducibilityStatement → J2.G2 := d_of fun…
-~~~
+In this directory, [Irreducibility.ClassesWithoutResidues](ClassesWithoutResidues.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L22) at line 22
+- $( g : Z . \mathbf{N1} \thinspace \psi )$
 
-~~~lean
-theorem d_of (i : UV → FX → FreeFoxMatrixProducts → FreeIrreducibleIffGram → TA → LayerFreeFaithfulOnHomology → U0 → ClassWithResidueExists → IC → I1) : (UV ∧ FX ∧ FreeFoxMatrixStatement ∧ FreeFoxMatrix…
-~~~
+Here $\mathbf{N1}$ denotes `IsGeneralCharacter`, $\mathbf{N2}$ denotes `ContinuousTwistedCocycles`, $\mathbf{N3}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+\exists z \in \mathbf{N2} \thinspace \psi , z \notin \mathbf{N3} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_Zc_not_mem_Bc_of_Ge
+    (g : Z.IsGeneralCharacter ψ) :
+    ∃ z ∈ ContinuousTwistedCocycles ψ, z ∉ TwistedCoboundaries ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantForm"]
+    m1["ClassesWithoutResidues"]
+    m2["InvariantFormMain"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Irreducibility.InvariantForm](InvariantForm.lean) · [Irreducibility.ClassesWithoutResidues](ClassesWithoutResidues.lean) · [Irreducibility.InvariantFormMain](InvariantFormMain.lean) · [Irreducibility.Assembly](Assembly.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Irreducibility/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

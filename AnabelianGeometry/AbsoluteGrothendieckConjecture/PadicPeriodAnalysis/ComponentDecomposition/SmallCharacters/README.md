@@ -16,17 +16,52 @@ One exit from this directory is [PowersNearOne](PowersNearOne.lean), imported by
 
 [SmallCharacters/PowersNearOne](PowersNearOne.lean) → [CharacterTranslation/CharacterExponential](../../../LeafConnection/CharacterTranslation/CharacterExponential.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowersNearOne.lean](PowersNearOne.lean#L126) at line 126
+## Statement of `base_ta_ne_zero`
 
-~~~lean
-theorem lin_ball (ι : ℤ_[p] →+* Cp) (hι : Continuous ι) {h : ℕ}
-~~~
+In this directory, [SmallCharacters.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L13) at line 13
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem exp_surj (hpC : ‖(p : Cp)‖ = (p : ℝ)⁻¹) (F : Subfield Cp)
-~~~
+- $( j : \mathsf{Fin} \thinspace ( S . d + 1 ) )$
+
+The conclusion is
+
+$$
+S . \mathsf{ta} \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_ta_ne_zero
+    (S : W4Base p Cp G)
+    (j : Fin (S.d + 1)) :
+    S.ta j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateMatrix"]
+    m1["SmallCharacters.Main"]
+    m2["PadicPowers"]
+    m3["BaseData"]
+    m4["Component<br/>Decomposition.Main"]
+    m5["RadiusEstimate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmallCharacters.HodgeTateMatrix](HodgeTateMatrix.lean) · [SmallCharacters.Main](Main.lean) · [SmallCharacters.PadicPowers](PadicPowers.lean) · [Defs.BaseData](../../Defs/BaseData.lean) · [ComponentDecomposition.Main](../Main.lean) · [Decomposition.RadiusEstimate](../../../SenTheoryFullRank/GaussPoints/Decomposition/RadiusEstimate.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerTheory | 1 | [SmallCharacters/HodgeTateMatrix](HodgeTateMatrix.lean) → [KummerTheory/VariablesFromLinearForms](../../KummerTheory/VariablesFromLinearForms.lean) |
 | Main.lean | 1 | [SmallCharacters/Main](Main.lean) → [ComponentDecomposition/Main](../Main.lean) |
 | SenDataSplitting | 1 | [SmallCharacters/HodgeTateMatrix](HodgeTateMatrix.lean) → [HodgeTateQuotient/QuotientLattice](../../../SenDataSplitting/HodgeTateQuotient/QuotientLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

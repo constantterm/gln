@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [RankTwoCoefficients/Main](Main.lean) → [FunctionalEquation/Part01](../../Assembly/FunctionalEquation/Part01.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `prodOneSubCoeffInt_high`
 
-~~~lean
-theorem bFinOf_of (hEC : EulerProductCoefficientIdentity) : BFinOf := by
-~~~
+In this directory, [RankTwoCoefficients.CoefficientReflection](CoefficientReflection.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L15) at line 15
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem npoFinOfS_cf (hEC : EulerProductCoefficientIdentity) {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K]
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+Here $\mathbf{N1}$ denotes `prodOneSubCoeffInt`.
+
+The conclusion is
+
+$$
+\forall A : \mathsf{Multiset} \thinspace F , \forall z : \mathbb{Z} , ( A . \mathsf{card} : \mathbb{Z} ) \lt z \to \mathbf{N1} \thinspace A \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prodOneSubCoeffInt_high
+    {F : Type}
+    [Field F] :
+    ∀ A : Multiset F, ∀ z : ℤ, (A.card : ℤ) < z → prodOneSubCoeffInt A z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorFunction"]
+    m1["CoefficientReflection"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionalEquation.DivisorFunction](../FunctionalEquation/DivisorFunction.lean) · [RankTwoCoefficients.CoefficientReflection](CoefficientReflection.lean) · [RankTwoCoefficients.Main](Main.lean) · [RankTwoCoefficients.Part02](Part02.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RankTwoCoefficients/Main](Main.lean) → [FunctionalEquation/Part01](../../Assembly/FunctionalEquation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [MonodromyCocycle](MonodromyCocycle.lean), impor
 
 [TriangularPaths/MonodromyCocycle](MonodromyCocycle.lean) → [SemistableFamilies/SymmetricPowerPurity](../SemistableFamilies/SymmetricPowerPurity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonodromyCocycle.lean](MonodromyCocycle.lean#L1366) at line 1366
+## Statement of `lev_le`
 
-~~~lean
-theorem baseL3_of (hS : T.StartN p) (hRb : T.Reb p) (hA : T.AttachedDatumLaws p) (hT : T.DatumTensorProducts p) (hM : T.Move p)
-~~~
+In this directory, [TriangularPaths.Triangularisation](Triangularisation.lean#L203) gives the following theorem. Section variables and instances remain in scope.
 
-From [TangentBoundIdeals.lean](TangentBoundIdeals.lean#L838) at line 838
+The conclusion is
 
-~~~lean
-theorem weilDeligneDiagonal (p : ℕ) [Fact p.Prime] : T.WeilDeligneOfDiagonalFrobenius p := by
-~~~
+$$
+\forall x \thinspace y , Y \thinspace x \thinspace y \ne 0 \to \mu . \mathsf{lev} \thinspace x \le \mu . \mathsf{lev} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_le :
+    ∀ x y, Y x y ≠ 0 → μ.lev x ≤ μ.lev y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FontaineLaffaille<br/>Statements"]
+    m1["Triangularisation"]
+    m2["UnramifiedWeilDeligne"]
+    m3["FrobeniusFlagSummand"]
+    m4["DiagonalModule"]
+    m5["LatticeDatum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingRings.FontaineLaffailleStatements](../../../../Functoriality/SmallRank/GaloisRepresentations/LiftingRings/FontaineLaffailleStatements.lean) · [TriangularPaths.Triangularisation](Triangularisation.lean) · [SemistablePeriods.UnramifiedWeilDeligne](../SemistablePeriods/UnramifiedWeilDeligne.lean) · [SemistableLattices.FrobeniusFlagSummand](../SemistableLattices/FrobeniusFlagSummand.lean) · [TriangularPaths.DiagonalModule](DiagonalModule.lean) · [SemistableLattices.LatticeDatum](../SemistableLattices/LatticeDatum.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [TriangularPaths/TangentBoundIdeals](TangentBoundIdeals.lean) → [TriangularCrystalline/DiagonalAtPoint](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/TriangularCrystalline/DiagonalAtPoint.lean) |
 | Assembly | 1 | [TriangularPaths/MonodromyCocycle](MonodromyCocycle.lean) → [Reciprocity/ConstantLabelWeights](../../Assembly/Reciprocity/ConstantLabelWeights.lean) |
 | EllipticCurves | 1 | [TriangularPaths/MonodromyCocycle](MonodromyCocycle.lean) → [MonodromyOverP/LocalPairs](../../EllipticCurves/MonodromyOverP/LocalPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

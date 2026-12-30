@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Produ
 
 [DeterminantCongruence/Main](Main.lean) → [ProductFormula/Assembly](../../LFunctions/ProductFormula/Assembly.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `sc_one`
 
-~~~lean
-theorem determinantCongruence_implication_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.DeterminantCongruenceImplication := by
-~~~
+In a related module on the import path, [BrauerInduction.TwistingFormula](../../LFunctions/BrauerInduction/TwistingFormula.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalTopTerm.lean](UniversalTopTerm.lean#L82) at line 82
+$$
+[ \mathsf{Algebra} \thinspace ( \mathbf{N1}_{5} \thinspace l ) \thinspace R ]
+$$
 
-~~~lean
-theorem res {J : Set (GK K)} (r : IsOpenKernelRepresentation H J M) (b : Ba H χ M) (De : Subgroup H) : ∃ σ : H →* Matrix (Fin d) (Fin d) R, (fun g : H => M g) = σ ∧ IsOpen {g | σ g = 1} ∧
-~~~
+Here $\mathbf{N1}$ denotes `PadicAlgClosureIntegers`.
+
+The conclusion is
+
+$$
+\mathsf{sc} \thinspace ( \mathsf{up} \thinspace R \thinspace ( 1 : \mathsf{GK} \thinspace K \to \mathbf{N1}_{5} \thinspace l ) ) \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_one
+    [Algebra (PadicAlgClosureIntegers₅ l) R] :
+    sc (up R (1 : GK K → PadicAlgClosureIntegers₅ l)) f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistingFormula"]
+    m1["UniversalTopTerm"]
+    m2["TopTermIdentity"]
+    m3["ValuationExtension"]
+    m4["Main"]
+    m5["DivisorPushforward"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[BrauerInduction.TwistingFormula](../../LFunctions/BrauerInduction/TwistingFormula.lean) · [DeterminantCongruence.UniversalTopTerm](UniversalTopTerm.lean) · [DeterminantCongruence.TopTermIdentity](TopTermIdentity.lean) · [TowerPlaces.ValuationExtension](../../FundamentalGroups/TowerPlaces/ValuationExtension.lean) · [DeterminantCongruence.Main](Main.lean) · [BrauerInduction.DivisorPushforward](../../LFunctions/BrauerInduction/DivisorPushforward.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [DeterminantCongruence/Main](Main.lean) → [ProductFormula/Assembly](../../LFunctions/ProductFormula/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ImaginaryDeterminantMaximum](ImaginaryDetermina
 
 [Reduction/ImaginaryDeterminantMaximum](ImaginaryDeterminantMaximum.lean) → [BiconeDimension/SiegelBound](../../BiconeDimension/SiegelBound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ImaginaryDeterminantMaximum.lean](ImaginaryDeterminantMaximum.lean#L331) at line 331
+## Statement of `coordinateInversion_mem`
 
-~~~lean
-theorem imagDetMaximum_holds : ImagDetMaximum := by
-~~~
+In this directory, [Reduction.SiegelReduction](SiegelReduction.lean#L163) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinkowskiReduction.lean](MinkowskiReduction.lean#L15) at line 15
+- $( k : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem minkowskiReduction_holds : MinkowskiReduction :=
-~~~
+Here $\mathbf{N1}$ denotes `coordinateInversion`, $\mathbf{N2}$ denotes `symplecticGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \in \mathbf{N2} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma coordinateInversion_mem
+    (k : Fin g) :
+    coordinateInversion k ∈ symplecticGroup (Fin g) ℤ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SiegelReduction"]
+    m2["SiegelBound"]
+    m3["Main"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Statement](../Statements/Statement.lean) · [Reduction.SiegelReduction](SiegelReduction.lean) · [BiconeDimension.SiegelBound](../../BiconeDimension/SiegelBound.lean) · [Statements.Main](../Statements/Main.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BiconeDimension | 3 | [Reduction/ImaginaryDeterminantMaximum](ImaginaryDeterminantMaximum.lean) → [BiconeDimension/SiegelBound](../../BiconeDimension/SiegelBound.lean) |
 | Torus | 3 | [Reduction/ImaginaryDeterminantMaximum](ImaginaryDeterminantMaximum.lean) → [Torus/ThetaPresentations](../../Torus/ThetaPresentations.lean) |
 | EffectiveFaltingsHeight | 1 | [Reduction/IntegralGram](IntegralGram.lean) → [Levels/Image](../../EffectiveFaltingsHeight/Levels/Image.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

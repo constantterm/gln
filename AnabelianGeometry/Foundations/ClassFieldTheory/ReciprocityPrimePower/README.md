@@ -16,17 +16,57 @@ One exit from this directory is [ReductionToCover](ReductionToCover.lean), impor
 
 [ReciprocityPrimePower/ReductionToCover](ReductionToCover.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionToCover.lean](ReductionToCover.lean#L125) at line 125
+## Statement of `mem_act_valuationSubring_iff`
 
-~~~lean
-theorem reciprocity_of_separableCover (hb1 : SeparableCoverExists) (hb3 : SeparableCoverNormOrder) : GaloisCharacterReciprocity :=
-~~~
+In this directory, [ReciprocityPrimePower.GeometricConjugacy](GeometricConjugacy.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stabilizer.lean](Stabilizer.lean#L17) at line 17
+- $( g : \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem unramifiedCharacterTrivialOnStabilizer_holds : UnramifiedCharacterTrivialOnStabilizer := by
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
+
+- $( a : \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{act} \thinspace g \thinspace u \leftrightarrow g . \mathsf{symm} \thinspace a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act_valuationSubring_iff
+    (g : GK K)
+    (u : ValuationSubring (Cl K))
+    (a : Cl K) :
+    a ∈ act g u ↔ g.symm a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GeometricConjugacy"]
+    m2["FrobeniusProduct"]
+    m3["Conjugacy"]
+    m4["Coboundary"]
+    m5["GeometricPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityPrimePower.Defs](Defs.lean) · [ReciprocityPrimePower.GeometricConjugacy](GeometricConjugacy.lean) · [ReciprocityPrimePower.FrobeniusProduct](FrobeniusProduct.lean) · [PlacesAboveCount.Conjugacy](../../Valuations/PlacesAboveCount/Conjugacy.lean) · [ReciprocityPrimePower.Coboundary](Coboundary.lean) · [ReciprocityCover.GeometricPowers](../ReciprocityCover/GeometricPowers.lean)
 
 ## Files here
 
@@ -69,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityCover | 4 | [ReciprocityPrimePower/Coboundary](Coboundary.lean) → [ReciprocityCover/Part02](../ReciprocityCover/Part02.lean) |
 | Reciprocity | 1 | [ReciprocityPrimePower/ReductionToCover](ReductionToCover.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

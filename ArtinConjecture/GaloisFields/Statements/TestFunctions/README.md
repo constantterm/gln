@@ -16,17 +16,51 @@ One exit from this directory is [SystemPieces](SystemPieces.lean), imported by [
 
 [TestFunctions/SystemPieces](SystemPieces.lean) → [AdditiveCharacter/ComplexConjugation](../../Adeles/AdditiveCharacter/ComplexConjugation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SystemPieces.lean](SystemPieces.lean#L7) at line 7
+## Statement of `exists_above`
 
-~~~lean
-def YPsiP : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → ArtinGalois.AdelicMeasuresSpectralDensities.PsiLoc → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.AutomorphicHeckeAn…
-~~~
+In a related module on the import path, [SystemExistence.ProductOverPlaces](../../AutomorphicForms/SystemExistence/ProductOverPlaces.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetRepresentatives.lean](CosetRepresentatives.lean#L12) at line 12
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-def ComparisonOutsideSplitCompact : Prop := AdelicConjugationCompatible → ConjugationOnAdelicComponents → ∀ (k : Fld) [NumberField k] [IsCMField k], BaseField k → ∀ (g : GlobalChoices k) (n : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists v : ( \mathsf{places} \thinspace k ) . V , w \in \mathsf{above} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    (w : RamanujanSelberg.Pl k) :
+    ∃ v : (places k).V, w ∈ above v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTestFunctions"]
+    m1["ProductOverPlaces"]
+    m2["StandardSystems"]
+    m3["SystemExistencePieces"]
+    m4["UniformSizeExponent"]
+    m5["SystemPieces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TestFunctions.LocalTestFunctions](LocalTestFunctions.lean) · [SystemExistence.ProductOverPlaces](../../AutomorphicForms/SystemExistence/ProductOverPlaces.lean) · [TestFunctions.StandardSystems](StandardSystems.lean) · [TestFunctions.SystemExistencePieces](SystemExistencePieces.lean) · [CompactInduction.UniformSizeExponent](../../PadicGroups/CompactInduction/UniformSizeExponent.lean) · [TestFunctions.SystemPieces](SystemPieces.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 7 | [TestFunctions/SystemPieces](SystemPieces.lean) → [AdditiveCharacter/ComplexConjugation](../../Adeles/AdditiveCharacter/ComplexConjugation.lean) |
 | PadicGroups | 6 | [TestFunctions/LocalTestFunctions](LocalTestFunctions.lean) → [TestFunctionsDeep/LocalConstruction](../../PadicGroups/TestFunctionsDeep/LocalConstruction.lean) |
 | MassFormula | 4 | [TestFunctions/LocalTestFunctions](LocalTestFunctions.lean) → [MassFormula/NormalizedMassChain](../MassFormula/NormalizedMassChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

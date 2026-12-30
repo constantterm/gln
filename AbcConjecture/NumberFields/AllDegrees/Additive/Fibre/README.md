@@ -16,17 +16,56 @@ One exit from this directory is [ComonotoneBound](ComonotoneBound.lean), importe
 
 [Fibre/ComonotoneBound](ComonotoneBound.lean) → [RootDiscriminantBound/SharpDegreeExistence](../../../RootDiscriminantBound/SharpDegreeExistence.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComonotoneBound.lean](ComonotoneBound.lean#L145) at line 145
+## Statement of `exists_bound`
 
-~~~lean
-theorem comonotoneBound : ComonotoneBound := by
-~~~
+In this directory, [Fibre.TorsionIncrement](TorsionIncrement.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoprimeIndex.lean](CoprimeIndex.lean#L106) at line 106
+- $\lbrace \kappa \thinspace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coprimeIndex : CoprimeIndex := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( f : \kappa \to \iota \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists c , 0 \le c \land \forall p \thinspace i , f \thinspace p \thinspace i \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    {κ ι : Type}
+    [Fintype κ]
+    [Fintype ι]
+    (f : κ → ι → ℝ) :
+    ∃ c, 0 ≤ c ∧ ∀ p i, f p i ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedFibreInequality"]
+    m1["TorsionIncrement"]
+    m2["SharpDegreeExistence"]
+    m3["Calculus"]
+    m4["ComonotoneBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RootDiscriminantBound.TwistedFibreInequality](../../../RootDiscriminantBound/TwistedFibreInequality.lean) · [Fibre.TorsionIncrement](TorsionIncrement.lean) · [RootDiscriminantBound.SharpDegreeExistence](../../../RootDiscriminantBound/SharpDegreeExistence.lean) · [RelativeDiscriminant.Calculus](../../../RelativeDiscriminant/Calculus.lean) · [Fibre.ComonotoneBound](ComonotoneBound.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootDiscriminantBound | 15 | [Fibre/ComonotoneBound](ComonotoneBound.lean) → [RootDiscriminantBound/SharpDegreeExistence](../../../RootDiscriminantBound/SharpDegreeExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

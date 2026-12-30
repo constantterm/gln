@@ -16,17 +16,51 @@ One exit from this directory is [ActionOnCharacters](ActionOnCharacters.lean), i
 
 [FramesAndDerivations/ActionOnCharacters](ActionOnCharacters.lean) → [AffineCurveTowers/OpenImage](../AffineCurveTowers/OpenImage.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnCharacters.lean](ActionOnCharacters.lean#L200) at line 200
+## Statement of `exists_eq_incl_mul_smallFramedPair`
 
-~~~lean
-theorem motionFiniteIndexNotInner_holds : MotionFiniteIndexNotInner := fun p _ M => ⟨not_Mo_inner, fun E _ _ _ _ κ χ hc hb => ⟨fun _ _ hG hH _ hi => memOpenCone_of_relIndex_ne_zero hb hc hG hH hi,
-~~~
+In this directory, [FramesAndDerivations.SmallFramedPairs](SmallFramedPairs.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L69) at line 69
+- $( b : B . E )$
 
-~~~lean
-theorem framesAndDerivations_head : MotionGivesWeightsNoFiniteOrbit := markedSurfaceClaim_of_markedNormalForm markedNormalForm_holds SurfaceGroupOuterActions.K.Y.motionAndWeightsConsequence_holds
-~~~
+Here $\mathbf{N1}$ denotes `smallFramedPairs`.
+
+The conclusion is
+
+$$
+\exists y , \exists a : \mathbf{N1} \thinspace N , b = B . j \thinspace y \cdot a . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_incl_mul_smallFramedPair
+    (b : B.E) :
+    ∃ y, ∃ a : smallFramedPairs N, b = B.j y * a.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoreDefs"]
+    m1["SmallFramedPairs"]
+    m2["PuncturedSurface<br/>Weights.Main"]
+    m3["FramedElements"]
+    m4["FramesAnd<br/>Derivations.Main"]
+    m5["InnerActsOnFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedGroups.CoreDefs](../CoreDefs.lean) · [FramesAndDerivations.SmallFramedPairs](SmallFramedPairs.lean) · [PuncturedSurfaceWeights.Main](../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/Main.lean) · [GenusZero.FramedElements](../../SurfaceGroupActions/GenusZero/FramedElements.lean) · [FramesAndDerivations.Main](Main.lean) · [FramesAndDerivations.InnerActsOnFibre](InnerActsOnFibre.lean)
 
 ## Subdirectories
 
@@ -103,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurveTowers | 2 | [FramesAndDerivations/ActionOnCharacters](ActionOnCharacters.lean) → [AffineCurveTowers/DeckTransformation](../AffineCurveTowers/DeckTransformation.lean) |
 | InfiniteGeometricImage | 2 | [FramesAndDerivations/Main](Main.lean) → [Assembly/Main](../../InfiniteGeometricImage/LevelQuotients/Assembly/Main.lean) |
 | MarkedCurveFamilies | 2 | [FramesAndDerivations/Main](Main.lean) → [MarkedCurveFamilies/Main](../MarkedCurveFamilies/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

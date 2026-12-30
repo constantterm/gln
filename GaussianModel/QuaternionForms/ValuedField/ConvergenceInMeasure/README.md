@@ -16,17 +16,50 @@ One exit from this directory is [Results](Results.lean), imported by [ValuedFiel
 
 [ConvergenceInMeasure/Results](Results.lean) → [Basic/TightFamilies](../../ValuedFieldLimits/Basic/TightFamilies.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `Valued.Measure.exists_rks_lt`
 
-~~~lean
-theorem NHom.lipschitz_field (φ : K →ᵣ 𝒪 E) : LipschitzWith 1 φ := .mk_one fun a b => by
-~~~
+In this directory, [ConvergenceInMeasure.Metric](Metric.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L103) at line 103
+- $( a : E )$
 
-~~~lean
-theorem poleAt (h : TendstoMean f l a) (s : ℝ) : Tendsto (fun i => poleAt s (f i)) l (𝓝 (poleAt s a)) := by
-~~~
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{rks} \thinspace s \thinspace a \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Valued.Measure.exists_rks_lt
+    (a : E)
+    (p : 0 < ε) :
+    ∃ s, rks s a < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Results"]
+    m1["Metric"]
+    m2["Limit"]
+    m3["Main"]
+    m4["RowLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Law.Results](../Law/Results.lean) · [ConvergenceInMeasure.Metric](Metric.lean) · [ConvergenceInMeasure.Limit](Limit.lean) · [ConvergenceInMeasure.Main](Main.lean) · [Row.RowLaw](../Row/RowLaw.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Plane | 1 | [ConvergenceInMeasure/Results](Results.lean) → [Basic/Defs](../../Plane/Basic/Defs.lean) |
 | Spectral | 1 | [ConvergenceInMeasure/Results](Results.lean) → [Lattice/Support](../../Spectral/Lattice/Support.lean) |
 | ValuedFieldLimits | 1 | [ConvergenceInMeasure/Results](Results.lean) → [Basic/TightFamilies](../../ValuedFieldLimits/Basic/TightFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

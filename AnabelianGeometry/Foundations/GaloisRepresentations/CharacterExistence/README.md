@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusOnConstants](FrobeniusOnConstants.lean
 
 [CharacterExistence/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [FrobeniusExistence/FrobeniusAndInertia](../../Valuations/FrobeniusExistence/FrobeniusAndInertia.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusOnConstants.lean](FrobeniusOnConstants.lean#L64) at line 64
+## Statement of `map_zero`
 
-~~~lean
-theorem act_fr {ph : GK K} {u : ValuationSubring (Cl K)} {n : ℕ} (hF : Fr p ph u n) :
-~~~
+In this directory, [CharacterExistence.PartialHom](PartialHom.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferenceUnit.lean](DifferenceUnit.lean#L31) at line 31
+$$
+( h : \mathsf{IsRingHomOn}_{2} \thinspace S \thinspace \varphi )
+$$
 
-~~~lean
-theorem key {F : Type} [Field F] (S : Subring F) {q : ℕ} (hq : 2 ≤ q) {x y : F}
-~~~
+The conclusion is
+
+$$
+\varphi \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_zero
+    (h : IsRingHomOn₂ S φ) :
+    φ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferenceUnit"]
+    m1["PartialHom"]
+    m2["GoodValuation"]
+    m3["FrobeniusOnConstants"]
+    m4["ExtendByZero"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterExistence.DifferenceUnit](DifferenceUnit.lean) · [CharacterExistence.PartialHom](PartialHom.lean) · [CharacterExistence.GoodValuation](GoodValuation.lean) · [CharacterExistence.FrobeniusOnConstants](FrobeniusOnConstants.lean) · [CharacterExistence.ExtendByZero](ExtendByZero.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [CharacterExistence/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [FrobeniusCorrespondence/ConjugateSecond](../../Curves/FrobeniusCorrespondence/ConjugateSecond.lean) |
 | GaloisCohomology | 1 | [CharacterExistence/GoodValuation](GoodValuation.lean) → [KummerReadings/ReadingConjugation](../../GaloisCohomology/KummerReadings/ReadingConjugation.lean) |
 | Valuations | 1 | [CharacterExistence/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [FrobeniusExistence/FrobeniusAndInertia](../../Valuations/FrobeniusExistence/FrobeniusAndInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

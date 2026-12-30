@@ -16,17 +16,55 @@ One exit from this directory is [ConjugationExtension](ConjugationExtension.lean
 
 [CoveringCorrespondences/ConjugationExtension](ConjugationExtension.lean) → [LemmasPart01/Part01](../../Monodromy/LemmasPart01/Part01.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationExtension.lean](ConjugationExtension.lean#L50) at line 50
+## Statement of `ge_fix`
 
-~~~lean
-theorem liftingStatement_holds : CurveAutomorphismExtensionFacts := by
-~~~
+In this directory, [CoveringCorrespondences.GroupElementAction](GroupElementAction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualIdempotents.lean](DualIdempotents.lean#L165) at line 165
+- $[ \mathsf{IsAlgClosed} \thinspace \Omega ]$
 
-~~~lean
-theorem s6_holds : S6 := by
-~~~
+- $( b : \mathsf{RingAut} \thinspace F )$
+
+- $( h : \forall z \in C , b \thinspace z = z )$
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Ge} \thinspace C , \forall z , b \thinspace z = v . 1 \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge_fix
+    [IsAlgClosed Ω]
+    (b : RingAut F)
+    (h : ∀ z ∈ C, b z = z) :
+    ∃ v : Ge C, ∀ z, b z = v.1 z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAutomorphism<br/>Statements"]
+    m1["GroupElementAction"]
+    m2["MapSubspace"]
+    m3["TransferAdditiveMap"]
+    m4["CurveGroupAction"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoveringCorrespondences.ConstantAutomorphismStatements](ConstantAutomorphismStatements.lean) · [CoveringCorrespondences.GroupElementAction](GroupElementAction.lean) · [AbsoluteGenusZero.MapSubspace](../MapSubspace.lean) · [CoveringCorrespondences.TransferAdditiveMap](TransferAdditiveMap.lean) · [CoveringCorrespondences.CurveGroupAction](CurveGroupAction.lean) · [CoveringCorrespondences.Assembly](Assembly.lean)
 
 ## Subdirectories
 
@@ -95,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 13 | [CoveringCorrespondences/ConjugationExtension](ConjugationExtension.lean) → [KummerCovering/KummerCharacters](../../FourPuncturedLine/KummerCovering/KummerCharacters.lean) |
 | CyclotomicCharacter | 10 | [CoveringCorrespondences/PullbackAlongGroupMap](PullbackAlongGroupMap.lean) → [CyclotomicCharacter/Determinant](../CyclotomicCharacter/Determinant.lean) |
 | ReciprocityLaw | 6 | [CoveringCorrespondences/DualIdempotents](DualIdempotents.lean) → [Prym/LiftingTate](../../../ReciprocityLaw/Prym/LiftingTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

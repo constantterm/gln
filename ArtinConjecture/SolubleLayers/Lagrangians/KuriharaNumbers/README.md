@@ -16,17 +16,47 @@ One exit from this directory is [LeadingTerms](LeadingTerms.lean), imported by [
 
 [KuriharaNumbers/LeadingTerms](LeadingTerms.lean) → [KatzSeries/Katz](../KatzSeries/Katz.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeadingTerms.lean](LeadingTerms.lean#L26) at line 26
+## Statement of `notMem`
 
-~~~lean
-theorem IsLead.kurihara [Fintype ι] [DecidableEq ι] [PComplete p Λ] [PComplete p A] {θ : System X.K.toSubgroup Λ} {j : Λ →+* A} {D}
-~~~
+In this directory, [KuriharaNumbers.AnticyclotomicTorus](AnticyclotomicTorus.lean#L144) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnticyclotomicTorus.lean](AnticyclotomicTorus.lean#L174) at line 174
+- $( i )$
 
-~~~lean
-lemma symmetry : (Y.set I).IsSymmetry Y.L := by
-~~~
+The conclusion is
+
+$$
+( Y . Q \thinspace i ) . w \notin Y . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma notMem
+    (i) :
+    (Y.Q i).w ∉ Y.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondIdentityFromFirst"]
+    m1["AnticyclotomicTorus"]
+    m2["Congruences"]
+    m3["NormRelationAssembly"]
+    m4["LeadingTerms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lagrangians.SecondIdentityFromFirst](../SecondIdentityFromFirst.lean) · [KuriharaNumbers.AnticyclotomicTorus](AnticyclotomicTorus.lean) · [Kurihara.Congruences](../../SelmerGroups/Kurihara/Congruences.lean) · [ZetaCocycles.NormRelationAssembly](../../ZetaCocycles/NormRelationAssembly.lean) · [KuriharaNumbers.LeadingTerms](LeadingTerms.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KatzSeries | 1 | [KuriharaNumbers/LeadingTerms](LeadingTerms.lean) → [KatzSeries/Katz](../KatzSeries/Katz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [PeriodSideAtTwo](PeriodSideAtTwo.lean), importe
 
 [Periods/PeriodSideAtTwo](PeriodSideAtTwo.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PeriodSideAtTwo.lean](PeriodSideAtTwo.lean#L22) at line 22
+## Statement of `inv_prodMatrix`
 
-~~~lean
-theorem periodSide_of {ι : ℂ ≃+* ℂ_[2]} {l : ℕ} [Fact l.Prime] (hl : l ≠ 2) (columns : ConjugatesHaveColumns ι l)
-~~~
+In this directory, [Periods.Columns](Columns.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monodromy.lean](Monodromy.lean#L41) at line 41
+- $\lbrace x \thinspace y : \mathsf{Mat} \thinspace ( g + g ) \thinspace R \rbrace$
 
-~~~lean
-theorem HasColumnBound.boundsColumns {E : Type} {source target : E → Fin (n + 1)} {Z : E → Mat g ℂ}
-~~~
+- $( \mathsf{hx} : \mathsf{IsUnit} \thinspace x )$
+
+- $( \mathsf{hy} : \mathsf{IsUnit} \thinspace y )$
+
+The conclusion is
+
+$$
+( \mathsf{prodMatrix} \thinspace x \thinspace y )^{-1} = \mathsf{prodMatrix} \thinspace x^{-1} \thinspace y^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_prodMatrix
+    {x y : Mat (g + g) R}
+    (hx : IsUnit x)
+    (hy : IsUnit y) :
+    (prodMatrix x y)⁻¹ = prodMatrix x⁻¹ y⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeInterpolation"]
+    m1["Columns"]
+    m2["Tate"]
+    m3["Statement"]
+    m4["Discs"]
+    m5["Monodromy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Periods.LagrangeInterpolation](LagrangeInterpolation.lean) · [Periods.Columns](Columns.lean) · [Varieties.Tate](../../../Family/Varieties/Tate.lean) · [PeriodBound.Statement](../../PeriodBound/Statement.lean) · [Periods.Discs](Discs.lean) · [Periods.Monodromy](Monodromy.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [Periods/PeriodSideAtTwo](PeriodSideAtTwo.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

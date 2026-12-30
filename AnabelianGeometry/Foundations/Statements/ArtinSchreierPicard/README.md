@@ -16,17 +16,52 @@ One exit from this directory is [PicardMap](PicardMap.lean), imported by [Statem
 
 [ArtinSchreierPicard/PicardMap](PicardMap.lean) → [CurveModels/Constants](../CurveModels/Constants.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardMap.lean](PicardMap.lean#L22) at line 22
+## Statement of `inL`
 
-~~~lean
-structure IsPlaneModelOfCover (Y w : F) (Y' w' : F') (G H : P2 O) (ϖ : O) : Prop where
-~~~
+In a related module on the import path, [Models.GenusInvariance](../../Curves/Models/GenusInvariance.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L11) at line 11
+- $( f : L )$
 
-~~~lean
-structure PicardTorsionBasis (l : ℕ) [Fact l.Prime] (k F : Type) [Field k] [Field F] [Algebra k F] where
-~~~
+- $( D : \mathsf{HDiv} \thinspace K \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{InL} \thinspace D \thinspace f \leftrightarrow \mathsf{InL} \thinspace ( \mathsf{dm} \thinspace e \thinspace D ) \thinspace ( e \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inL
+    (f : L)
+    (D : HDiv K L) :
+    InL D f ↔ InL (dm e D) (e f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardMap"]
+    m1["GenusInvariance"]
+    m2["Part02"]
+    m3["IndexTwoSplitting"]
+    m4["Constants"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ArtinSchreierPicard.PicardMap](PicardMap.lean) · [Models.GenusInvariance](../../Curves/Models/GenusInvariance.lean) · [ArtinSchreierPicard.Part02](Part02.lean) · [ArtinSchreierPicard.IndexTwoSplitting](IndexTwoSplitting.lean) · [CurveModels.Constants](../CurveModels/Constants.lean) · [RealCyclotomicPolynomial.Main](../../NumberFields/RealCyclotomicPolynomial/Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [ArtinSchreierPicard/Part05](Part05.lean) → [UnramifiedSections/PointMinusOne](../../FundamentalGroups/UnramifiedSections/PointMinusOne.lean) |
 | PadicHodgeTheory | 2 | [ArtinSchreierPicard/Part01](Part01.lean) → [HodgeTate/MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) |
 | CurveModels | 1 | [ArtinSchreierPicard/PicardMap](PicardMap.lean) → [CurveModels/Constants](../CurveModels/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Degeneration/Cov
 
 [KummerGroupCount/Main](Main.lean) → [CoversOfLine/ResidueKummer](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueKummer.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `card_ker_coordinateSumHom`
 
-~~~lean
-theorem twS2Count : TwS2Count := by
-~~~
+In this directory, [KummerGroupCount.SumZeroVectors](SumZeroVectors.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueSurjectivity.lean](ResidueSurjectivity.lean#L13) at line 13
+- $( \mathsf{hn} : 1 \le n )$
 
-~~~lean
-theorem exists_orderResidueHom_eq_of_sum_eq_zero (hU : ∀ V : HPlace k F, ∃ t, IsUnif V t)
-~~~
+Here $\mathbf{N1}$ denotes `coordinateSumHom`.
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathbf{N1} \thinspace \iota \thinspace n ) . \mathsf{ker} = n^{( \mathsf{Fintype} . \mathsf{card} \thinspace \iota - 1 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_ker_coordinateSumHom
+    (hn : 1 ≤ n) :
+    Nat.card (coordinateSumHom ι n).ker = n ^ (Fintype.card ι - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumZeroVectors"]
+    m1["ResidueImage"]
+    m2["ResidueSurjectivity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KummerGroupCount.SumZeroVectors](SumZeroVectors.lean) · [KummerGroupCount.ResidueImage](ResidueImage.lean) · [KummerGroupCount.ResidueSurjectivity](ResidueSurjectivity.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 9 | [KummerGroupCount/Main](Main.lean) → [CofinalLayers/PicardDivisibility](../../FundamentalGroups/CofinalLayers/PicardDivisibility.lean) |
 | ReciprocityLaw | 1 | [KummerGroupCount/Main](Main.lean) → [CoversOfLine/ResidueKummer](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

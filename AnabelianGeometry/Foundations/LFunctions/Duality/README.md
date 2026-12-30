@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [GaloisRepres
 
 [Duality/Part01](Part01.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L59) at line 59
+## Statement of `conj_mem_iff_of_mem_subgroup`
 
-~~~lean
-theorem dualityOfFrobeniusCounts_holds : DualityOfFrobeniusCounts := by
-~~~
+In this directory, [Duality.CosetSums](CosetSums.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace g \thinspace h : G \rbrace$
 
-~~~lean
-theorem du_of_e1_of_d1 (hE : FunctionFieldLanglands.ProductFormulaTraceTheory.E1) (h1 : FunctionFieldLanglands.ProductFormulaTraceTheory.D1) : FunctionFieldLanglands.ProductFormulaTraceTheory.LFunctionD…
-~~~
+- $( \mathsf{hh} : h \in A )$
+
+The conclusion is
+
+$$
+h \cdot g \cdot h^{-1} \in A \leftrightarrow g \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff_of_mem_subgroup
+    {g h : G}
+    (hh : h ∈ A) :
+    h * g * h⁻¹ ∈ A ↔ g ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFrobenius"]
+    m1["CosetSums"]
+    m2["Roots"]
+    m3["Part01"]
+    m4["Part03"]
+    m5["LinearTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BrauerInduction.LocalFrobenius](../BrauerInduction/LocalFrobenius.lean) · [Duality.CosetSums](CosetSums.lean) · [ProductFormula.Roots](../../Statements/ProductFormula/Roots.lean) · [Duality.Part01](Part01.lean) · [FrobeniusCounts.Part03](../FrobeniusCounts/Part03.lean) · [FrobeniusCounts.LinearTerms](../FrobeniusCounts/LinearTerms.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [Duality/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | GaloisCohomology | 3 | [Duality/PowerSums](PowerSums.lean) → [FrobeniusOnCocycles/Roots](../../GaloisCohomology/FrobeniusOnCocycles/Roots.lean) |
 | FrobeniusSums | 2 | [Duality/CosetSums](CosetSums.lean) → [FrobeniusSums/FrobeniusClasses](../FrobeniusSums/FrobeniusClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [EigenspaceBound/Main](Main.lean) → [CuspForms/EigenspaceBound](../EigenspaceBound.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L129) at line 129
+## Statement of `d_zero`
 
-~~~lean
-theorem gone [FiniteDimensional ℂ W] (d : ∀ k, IsKilledOffCharacter (MvPolynomial.aeval (value S V ξ Q)) (AutomorphicCohomology.coefficientCohomology a ρ ((rationalToAdelicGL₅ K N).comp φ) k)) : Gone S …
-~~~
+In this directory, [EigenspaceBound.Dual](Dual.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralizedEigenspaces.lean](GeneralizedEigenspaces.lean#L187) at line 187
+- $( x : K . X \thinspace n )$
 
-~~~lean
-theorem Step.succ (h : Step θ n H H₁) (f : ∀ k, H₂ k →ₗ[T] H₁ k) (i : Function.Injective (f 0)) (δ : ∀ k, H₁ k →ₗ[T] H₂ (k + 1))
-~~~
+The conclusion is
+
+$$
+( K . d \thinspace n \thinspace ( c . \mathsf{next} \thinspace n ) ) . \mathsf{hom} \thinspace x = 0 \leftrightarrow \exists z , ( K . \mathsf{iCycles} \thinspace n ) . \mathsf{hom} \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_zero
+    (x : K.X n) :
+    (K.d n (c.next n)).hom x = 0 ↔ ∃ z, (K.iCycles n).hom z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Dual"]
+    m2["Main"]
+    m3["HeckeRoots"]
+    m4["EigenspaceBound"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CuspForms.Defs](../Defs.lean) · [EigenspaceBound.Dual](Dual.lean) · [EigenspaceBound.Main](Main.lean) · [CuspForms.HeckeRoots](../HeckeRoots.lean) · [CuspForms.EigenspaceBound](../EigenspaceBound.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigenspaceBound.lean | 1 | [EigenspaceBound/Main](Main.lean) → [CuspForms/EigenspaceBound](../EigenspaceBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

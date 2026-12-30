@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NormMap/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_stdAlternatingForm_eq_dual`
 
-~~~lean
-theorem nr_main : Nrm_Cut p := by
-~~~
+In this directory, [NormMap.StandardAlternatingForm](StandardAlternatingForm.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplier.lean](Multiplier.lean#L25) at line 25
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem om_pullback_eq_mul {F Γ : Type} [Group F] [TopologicalSpace F] [Group Γ] [TopologicalSpace Γ]
-~~~
+- $( \varphi : \mathsf{Module} . \mathsf{Dual} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace ( \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} \mathbf{N1} [ p ] ) )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `stdAlternatingForm`.
+
+The conclusion is
+
+$$
+\exists u , \forall v , \mathbf{N2} \thinspace p \thinspace g \thinspace u \thinspace v = \varphi \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stdAlternatingForm_eq_dual
+    (g : ℕ)
+    (φ : Module.Dual ℤ_[p] (Fin (g + g) → ℤ_[p])) :
+    ∃ u, ∀ v, stdAlternatingForm p g u v = φ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootOfUnity"]
+    m1["StandardAlternatingForm"]
+    m2["QuotientForms"]
+    m3["Multiplier"]
+    m4["QuotientHomomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NormMap.RootOfUnity](RootOfUnity.lean) · [NormMap.StandardAlternatingForm](StandardAlternatingForm.lean) · [NormMap.QuotientForms](QuotientForms.lean) · [NormMap.Multiplier](Multiplier.lean) · [NormMap.QuotientHomomorphisms](QuotientHomomorphisms.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorInductionCapping.lean | 1 | [NormMap/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

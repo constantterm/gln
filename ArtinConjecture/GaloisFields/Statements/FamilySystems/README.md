@@ -16,11 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [AutomorphicForms
 
 [FamilySystems/Defs](Defs.lean) → [RankinSelberg/CollectedStatements](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CollectedStatements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L6) at line 6
+## Statement of `tw_zero`
 
-~~~lean
-abbrev In : Prop := ArtinGalois.CuspFormRankinSelbergHypotheses.All
-~~~
+In a related module on the import path, [RankinSelbergConvexity.Main](../../LFunctions/RankinSelbergConvexity/Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f \thinspace g : \mathbf{N1} . \mathsf{Form} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Tw} \thinspace f \thinspace g \thinspace 0 \leftrightarrow \mathsf{Pair} . \mathsf{Near} \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_zero
+    (f g : RamanujanSelberg.Form F) :
+    Tw f g 0 ↔ Pair.Near f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankinSelberg<br/>Convexity.Main"]
+    m2["SpectralTheorem"]
+    m3["RankinSelbergHypotheses"]
+    m4["CollectedStatements"]
+    m5["SpectralTheorem.Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FamilySystems.Defs](Defs.lean) · [RankinSelbergConvexity.Main](../../LFunctions/RankinSelbergConvexity/Main.lean) · [PoincareSeries.SpectralTheorem](../../AutomorphicForms/PoincareSeries/SpectralTheorem.lean) · [CuspForms.RankinSelbergHypotheses](../CuspForms/RankinSelbergHypotheses.lean) · [RankinSelberg.CollectedStatements](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CollectedStatements.lean) · [SpectralTheorem.Main](../../Analysis/SpectralTheorem/Main.lean)
 
 ## Files here
 
@@ -50,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [FamilySystems/Defs](Defs.lean) → [SpectralTheorem/Main](../../Analysis/SpectralTheorem/Main.lean) |
 | ConverseTheorem | 1 | [FamilySystems/Defs](Defs.lean) → [ConverseTheorem/FamilyCount](../ConverseTheorem/FamilyCount.lean) |
 | HeckeAlgebras | 1 | [FamilySystems/Defs](Defs.lean) → [SatakeIsomorphism/Main](../../HeckeAlgebras/SatakeIsomorphism/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ClassClusters](ClassClusters.lean), imported by
 
 [NearPoints/ClassClusters](ClassClusters.lean) → [Pairs/Main](../../VisiblePoints/Pairs/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassClusters.lean](ClassClusters.lean#L59) at line 59
+## Statement of `step_main_atEveryPrime`
 
-~~~lean
-theorem near_iff_eqv_of_class_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hμ : 0 ≤ μ) (hs : z.Sep s.k μ)
-~~~
+In this directory, [NearPoints.InductionStep](InductionStep.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L81) at line 81
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem st_small_atEveryPrime {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z') {μ : ℝ} (hμ : 0 < μ) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `NearPointStepReductionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    NearPointStepReductionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassClusters"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.NearPoints.InductionStep"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.NearPoints.InductionStep"]
+    m3["NearPointComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NearPoints.ClassClusters](ClassClusters.lean) · [NearPoints.InductionStep](InductionStep.lean) · [NearPoints.InductionStep](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/NearPoints/InductionStep.lean) · [TorsionTranslateInvariance.NearPointComparison](../NearPointComparison.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VisiblePoints | 5 | [NearPoints/ClassClusters](ClassClusters.lean) → [Pairs/Main](../../VisiblePoints/Pairs/Main.lean) |
 | NearPointComparison.lean | 1 | [NearPoints/InductionStep](InductionStep.lean) → [TorsionTranslateInvariance/NearPointComparison](../NearPointComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

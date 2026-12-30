@@ -16,17 +16,43 @@ One exit from this directory is [Assembly/LocalData](Assembly/LocalData.lean), i
 
 [Assembly/LocalData](Assembly/LocalData.lean) → [MaximalLeafSemisimplicity/Main](../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly/LocalData.lean](Assembly/LocalData.lean#L37) at line 37
+## Statement of `crossedHom_act_map_inv`
 
-~~~lean
-theorem as_locof : LocOf_Cut p := by
-~~~
+In this subtree, [Relations.CrossedHomomorphisms](Relations/CrossedHomomorphisms.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Abelianisation/Main.lean](Abelianisation/Main.lean#L137) at line 137
+- $( y : G )$
 
-~~~lean
-theorem ab_main : Ab_Cut p := by
-~~~
+The conclusion is
+
+$$
+\rho \thinspace y \thinspace ( \Phi \thinspace y^{-1} ) = - \Phi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedHom_act_map_inv
+    (y : G) :
+    ρ y (Φ y⁻¹) = -Φ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedHomomorphisms"]
+    m1["GeneratorAction"]
+    m2["InducedModule"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Relations.CrossedHomomorphisms](Relations/CrossedHomomorphisms.lean) · [Relations.GeneratorAction](Relations/GeneratorAction.lean) · [Relations.InducedModule](Relations/InducedModule.lean)
 
 ## Subdirectories
 
@@ -71,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | UniformWeights | 12 | [Abelianisation/Main](Abelianisation/Main.lean) → [MaximalLeafSemisimplicity/Main](../../UniformWeights/MaximalLeafSemisimplicity/Main.lean) |
 | SenOperatorTheorems.lean | 9 | [Abelianisation/Main](Abelianisation/Main.lean) → [MetabelianJets/SenOperatorTheorems](../SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

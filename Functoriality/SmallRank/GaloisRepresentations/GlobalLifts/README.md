@@ -16,17 +16,47 @@ One exit from this directory is [Adequacy](Adequacy.lean), imported by [GaloisRe
 
 [GlobalLifts/Adequacy](Adequacy.lean) → [ResidualHypotheses/SimultaneousAvoidance](../ResidualHypotheses/SimultaneousAvoidance.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adequacy.lean](Adequacy.lean#L605) at line 605
+## Statement of `mem_SL2Subgroup`
 
-~~~lean
-theorem locB : T.SteinbergLocalFamily := Kb.locB
-~~~
+In this directory, [GlobalLifts.SL2Perfect](SL2Perfect.lean#L123) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SL2Perfect.lean](SL2Perfect.lean#L126) at line 126
+- $\lbrace s : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{ZMod} \thinspace l ) \rbrace$
 
-~~~lean
-theorem perf (hl : 5 ≤ l) : Sg l ≤ ⁅Sg l, Sg l⁆ := by
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{Sg} \thinspace l \leftrightarrow s . \mathsf{val} . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_SL2Subgroup
+    {s : GL (Fin 2) (ZMod l)} :
+    s ∈ Sg l ↔ s.val.det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFields"]
+    m1["SL2Perfect"]
+    m2["Adequacy"]
+    m3["SimultaneousAvoidance"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TateModule.TorsionFields](../../EllipticCurves/TateModule/TorsionFields.lean) · [GlobalLifts.SL2Perfect](SL2Perfect.lean) · [GlobalLifts.Adequacy](Adequacy.lean) · [ResidualHypotheses.SimultaneousAvoidance](../ResidualHypotheses/SimultaneousAvoidance.lean) · [SerreNebentypus.Main](../SerreNebentypus/Main.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityWeightTwo | 8 | [GlobalLifts/Adequacy](Adequacy.lean) → [ModularityWeightTwo/SerreFlat](../ModularityWeightTwo/SerreFlat.lean) |
 | AbelianSurfaces | 4 | [GlobalLifts/Adequacy](Adequacy.lean) → [AbelianSurfaces/RankTwoSystems](../AbelianSurfaces/RankTwoSystems.lean) |
 | Reciprocity | 3 | [GlobalLifts/Adequacy](Adequacy.lean) → [Places/CMAndTotallyReal](../../../../Reciprocity/RegularWeight/NumberFields/Places/CMAndTotallyReal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

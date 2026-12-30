@@ -16,17 +16,52 @@ One exit from this directory is [CohomologyModPrimePower](CohomologyModPrimePowe
 
 [PoitouTate/CohomologyModPrimePower](CohomologyModPrimePower.lean) → [DiagonalPoints/DeRhamRestriction](../../PadicHodgeTheory/DiagonalPoints/DeRhamRestriction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CohomologyModPrimePower.lean](CohomologyModPrimePower.lean#L940) at line 940
+## Statement of `prime_in`
 
-~~~lean
-theorem exists_zmod_character_ne_zero {L : ℕ} [NeZero L] {W : Type} [AddCommGroup W] (hW : ∀ w : W, L • w = 0) {w : W}
-~~~
+In this directory, [PoitouTate.DualModulePairing](DualModulePairing.lean#L1237) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L100) at line 100
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem poitouTateModPrimePow_holds : T.PoitouTateModPrimePow :=
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{N} , q . \mathsf{Prime} \land ( q : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma prime_in
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ q : ℕ, q.Prime ∧ (q : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyModPrimePower"]
+    m1["DualModulePairing"]
+    m2["ArithmeticSide"]
+    m3["MemLp"]
+    m4["Main"]
+    m5["RealPlaceTangentBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoitouTate.CohomologyModPrimePower](CohomologyModPrimePower.lean) · [PoitouTate.DualModulePairing](DualModulePairing.lean) · [PoitouTate.ArithmeticSide](ArithmeticSide.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PoitouTate.Main](Main.lean) · [DeformationPaths.RealPlaceTangentBound](../../GaloisRepresentations/DeformationPaths/RealPlaceTangentBound.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [PoitouTate/CohomologyModPrimePower](CohomologyModPrimePower.lean) → [WeightChange/RefinedLimits](../../Statements/WeightChange/RefinedLimits.lean) |
 | HeckeAlgebras | 2 | [PoitouTate/CohomologyModPrimePower](CohomologyModPrimePower.lean) → [TaylorWilesLevel/TaylorWilesPrimes](../../HeckeAlgebras/TaylorWilesLevel/TaylorWilesPrimes.lean) |
 | AutomorphicForms | 1 | [PoitouTate/CohomologyModPrimePower](CohomologyModPrimePower.lean) → [BoundaryCohomology/LevelDescent](../../AutomorphicForms/BoundaryCohomology/LevelDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

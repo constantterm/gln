@@ -16,11 +16,45 @@ One exit from this directory is [CubicThetaContraction](CubicThetaContraction.le
 
 [PoincareRecurrence/CubicThetaContraction](CubicThetaContraction.lean) → [HeckeTranslates/SymplecticApproximationOfInertia](../SymplecticApproximationOfInertia.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CubicThetaContraction.lean](CubicThetaContraction.lean#L188) at line 188
+## Statement of `exists_mem_division`
 
-~~~lean
-theorem exists_uniform (hC : CubicThetaRelation₂) (hF : IsIntegralTheta ι F) (hG : IsIntegralTheta ι G)
-~~~
+In this directory, [PoincareRecurrence.CubicThetaContraction](CubicThetaContraction.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hx} : x \in \mathsf{depth} \thinspace g \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists N , \mathsf{Odd} \thinspace N \land x \in \mathsf{division} \thinspace g \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_division
+    (hx : x ∈ depth g 0) :
+    ∃ N, Odd N ∧ x ∈ division g N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaRecurrence<br/>Statements"]
+    m1["CubicThetaContraction"]
+    m2["Symplectic<br/>ApproximationOfInertia"]
+    m3["PoincareRecurrence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeckeTranslates.ThetaRecurrenceStatements](../ThetaRecurrenceStatements.lean) · [PoincareRecurrence.CubicThetaContraction](CubicThetaContraction.lean) · [HeckeTranslates.SymplecticApproximationOfInertia](../SymplecticApproximationOfInertia.lean) · [HeckeTranslates.PoincareRecurrence](../PoincareRecurrence.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PoincareRecurrence.lean | 1 | [PoincareRecurrence/CubicThetaContraction](CubicThetaContraction.lean) → [HeckeTranslates/PoincareRecurrence](../PoincareRecurrence.lean) |
 | SymplecticApproximationOfInertia.lean | 1 | [PoincareRecurrence/CubicThetaContraction](CubicThetaContraction.lean) → [HeckeTranslates/SymplecticApproximationOfInertia](../SymplecticApproximationOfInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

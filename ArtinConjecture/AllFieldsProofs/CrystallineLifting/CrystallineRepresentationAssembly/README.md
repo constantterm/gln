@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CrystallineRepresentationAssembly/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L297) at line 297
+## Statement of `card_roots_tilt_eq_natDegree`
 
-~~~lean
-theorem galois_frobenius_pow_comm (g : Γ p) (j : ℕ) (y : BmaxPlusWithCoefficients p A) :
-~~~
+In this directory, [CrystallineRepresentationAssembly.Main](Main.lean#L76) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\forall ( d : \mathbb{N} ) \thinspace ( f : ( \mathsf{Fl} \thinspace p ) [ X ] ) , f . \mathsf{Monic} \to f . \mathsf{natDegree} = d \to \mathsf{Multiset} . \mathsf{card} \thinspace f . \mathsf{roots} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_roots_tilt_eq_natDegree :
+    ∀ (d : ℕ) (f : (Fl p)[X]), f.Monic → f.natDegree = d → Multiset.card f.roots = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["Main"]
+    m2["GaloisAction<br/>Specialisation"]
+    m3["BreuilKisin<br/>CrystallineLattices"]
+    m4["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [CrystallineRepresentationAssembly.Main](Main.lean) · [PotentialDiagonalisability.GaloisActionSpecialisation](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/GaloisActionSpecialisation.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CrystallineRepresentationAssembly/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

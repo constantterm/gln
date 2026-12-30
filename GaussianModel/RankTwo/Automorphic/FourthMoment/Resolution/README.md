@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Four
 
 [Resolution/Main](Main.lean) → [FourthMoment/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_type`
 
-~~~lean
-theorem exists_resolution (h : Removable a) (n : 𝔞 ≠ ⊥) (A) : Nonempty (Resolution a 𝔞 A) := by
-~~~
+In this directory, [Resolution.InfinityTypes](InfinityTypes.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueCharacterOrthogonality.lean](ResidueCharacterOrthogonality.lean#L157) at line 157
+- $( h : \forall z , \mathsf{IsLog} \thinspace 1 \thinspace z \to \mathsf{plane} \thinspace \xi \thinspace z = 1 )$
 
-~~~lean
-theorem totient_pos (h : 𝔪 ≠ ⊥) : (0 : ℝ) < totient 𝔪 := have := Ideal.finiteQuotientOfFreeOfNeBot 𝔪 h; mod_cast Nat.card_pos
-~~~
+The conclusion is
+
+$$
+\exists t \thinspace n , \xi = \mathsf{typeOf} \thinspace t \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_type
+    (h : ∀ z, IsLog 1 z → plane ξ z = 1) :
+    ∃ t n, ξ = typeOf t n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacters"]
+    m1["InfinityTypes"]
+    m2["Defs"]
+    m3["SubgroupSums"]
+    m4["ConeExpansion"]
+    m5["ResidueCharacter<br/>Orthogonality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterFamilies.HeckeCharacters](../../CharacterFamilies/HeckeCharacters.lean) · [Resolution.InfinityTypes](InfinityTypes.lean) · [FourthMoment.Defs](../Defs.lean) · [HeckeCharacters.SubgroupSums](../../HeckeCharacters/SubgroupSums.lean) · [Resolution.ConeExpansion](ConeExpansion.lean) · [Resolution.ResidueCharacterOrthogonality](ResidueCharacterOrthogonality.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [Resolution/Main](Main.lean) → [LargeSieve/PrimitiveCharacters](../../../../SteinbergRankThree/Automorphic/LargeSieve/PrimitiveCharacters.lean) |
 | FormsAsCovers | 1 | [Resolution/InfinityTypes](InfinityTypes.lean) → [ConverseTheorem/HeckeCharacter](../../../../FormsAsCovers/Correspondence/ConverseTheorem/HeckeCharacter.lean) |
 | Main.lean | 1 | [Resolution/Main](Main.lean) → [FourthMoment/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

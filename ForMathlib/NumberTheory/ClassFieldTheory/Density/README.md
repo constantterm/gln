@@ -16,17 +16,58 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Cla
 
 [Density/Defs](Defs.lean) → [ClassFieldTheory/Statements](../Statements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L101) at line 101
+## Statement of `HasBoundedErrorDensity.unique`
 
-~~~lean
-theorem norm_primeIndicator_le (p : NonzeroPrime K → Prop) (v : NonzeroPrime K) : ‖primeIndicator p v‖ ≤ 1 := by
-~~~
+In this directory, [Density.Basic](Basic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equidistribution.lean](Equidistribution.lean#L121) at line 121
+- $( p : \mathsf{NonzeroPrime} \thinspace K \to \mathsf{Prop} )$
 
-~~~lean
-theorem hasBoundedErrorDensity_of_rayIdeals_le_ker [IsAbelianGalois K L] (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (hr : UnramifiedOutside L m) (h : rayIdeals m ≤ (artinMap L).ker)
-~~~
+- $( \delta \thinspace \delta^{\prime} : \mathbb{R} )$
+
+- $( \mathsf{hp} : \mathbf{N1} \thinspace p \thinspace \delta )$
+
+- $( \mathsf{hp}^{\prime} : \mathbf{N1} \thinspace p \thinspace \delta^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `HasBoundedErrorDensity`.
+
+The conclusion is
+
+$$
+\delta = \delta^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasBoundedErrorDensity.unique
+    (p : NonzeroPrime K → Prop)
+    (δ δ' : ℝ)
+    (hp : HasBoundedErrorDensity p δ)
+    (hp' : HasBoundedErrorDensity p δ') :
+    δ = δ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProduct"]
+    m1["Basic"]
+    m2["SplitPrimes"]
+    m3["PowerResidueSymbol"]
+    m4["LimitAtOne"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RayLSeries.EulerProduct](../RayLSeries/EulerProduct.lean) · [Density.Basic](Basic.lean) · [Density.SplitPrimes](SplitPrimes.lean) · [Kummer.PowerResidueSymbol](../Kummer/PowerResidueSymbol.lean) · [RayLSeries.LimitAtOne](../RayLSeries/LimitAtOne.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormIndex | 1 | [Density/Equidistribution](Equidistribution.lean) → [NormIndex/UpperBound](../NormIndex/UpperBound.lean) |
 | RayLSeries | 1 | [Density/PrimeSums](PrimeSums.lean) → [RayLSeries/EulerProduct](../RayLSeries/EulerProduct.lean) |
 | Statements.lean | 1 | [Density/Defs](Defs.lean) → [ClassFieldTheory/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

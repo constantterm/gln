@@ -16,17 +16,47 @@ One exit from this directory is [NearlyGenericPoints](NearlyGenericPoints.lean),
 
 [Generic/NearlyGenericPoints](NearlyGenericPoints.lean) → [Model/Chow](../../Definite/WangSpecialCase/Model/Chow.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NearlyGenericPoints.lean](NearlyGenericPoints.lean#L69) at line 69
+## Statement of `gain_eq_zero`
 
-~~~lean
-theorem Generic.fill (G : Generic X₁ X₂ Y (δ ^ 2 / 12) g z) (p : r.Pos) (m : z ∈ region Hs₂ 0) (d : δ ∈ Set.Ioc 0 1) (a : (X₁.fibre g 1 z).Computes c₁)
-~~~
+In this directory, [Generic.CorankIdentity](CorankIdentity.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L162) at line 162
+- $( f : c . \mathsf{Fills} \thinspace Y \thinspace Z )$
 
-~~~lean
-theorem IsBounded.mem {a} (b : IsBounded 0 a) {z : Hs m} (h : z ∈ region _ 0) : a • z ∈ region (Hs m) 0 := by
-~~~
+The conclusion is
+
+$$
+p . \mathsf{gain} \thinspace ( \mathsf{marks} \thinspace Y ) \thinspace ( \mathsf{some} \thinspace \mathsf{none} ) \thinspace Z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gain_eq_zero
+    (f : c.Fills Y Z) :
+    p.gain (marks Y) (some none) Z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionJets"]
+    m1["CorankIdentity"]
+    m2["Corank"]
+    m3["NearlyGenericPoints"]
+    m4["LatticeColength"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Theta.SolutionJets](../../Theta/SolutionJets.lean) · [Generic.CorankIdentity](CorankIdentity.lean) · [ColengthCost.Corank](../ColengthCost/Corank.lean) · [Generic.NearlyGenericPoints](NearlyGenericPoints.lean) · [Chow.LatticeColength](../Chow/LatticeColength.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 1 | [Generic/NearlyGenericPoints](NearlyGenericPoints.lean) → [Model/Chow](../../Definite/WangSpecialCase/Model/Chow.lean) |
 | Main.lean | 1 | [Generic/NearlyGenericPoints](NearlyGenericPoints.lean) → [Deformation/Main](../Main.lean) |
 | Sections | 1 | [Generic/TensorProduct](TensorProduct.lean) → [Sections/TrivialDeformation](../Sections/TrivialDeformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

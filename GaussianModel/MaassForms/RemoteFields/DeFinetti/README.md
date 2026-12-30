@@ -16,17 +16,45 @@ One exit from this directory is [Marginals](Marginals.lean), imported by [Algebr
 
 [DeFinetti/Marginals](Marginals.lean) → [DeFinetti/SymmetricStates](../../../RankTwo/Algebraicity/DeFinetti/SymmetricStates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Marginals.lean](Marginals.lean#L136) at line 136
+## Statement of `law_zero`
 
-~~~lean
-theorem meanOn_le {Z : L.Sub Unit} (d : Disjoint B A) (o : On (P.sites B)ᶜ Z) : (σ (B ∪ A)).meanOn Z ≤ ((next P)^[#B] σ A).meanOn Z := by
-~~~
+In this directory, [DeFinetti.Independence](Independence.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditionalStates.lean](ConditionalStates.lean#L115) at line 115
+- $( t )$
 
-~~~lean
-theorem exists_law (h : ∀ m ≥ r, ∃ σ, System e P b c σ ∧ θ ≤ (σ (range m)).meanOn Z) : ∃ ν : Law (Model (groups P b c0 J) L),
-~~~
+The conclusion is
+
+$$
+( \nu . p \thinspace t ) . y \thinspace ( \mathsf{some} \thinspace 0 ) = \mathsf{const} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem law_zero
+    (t) :
+    (ν.p t).y (some 0) = const 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatPoints"]
+    m1["Independence"]
+    m2["Limit"]
+    m3["ModuleField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeFinetti.FlatPoints](FlatPoints.lean) · [DeFinetti.Independence](Independence.lean) · [DeFinetti.Limit](../../../Foundations/Nullstellensatz/DeFinetti/Limit.lean) · [DeFinetti.ModuleField](../../../RankTwo/Algebraicity/DeFinetti/ModuleField.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 5 | [DeFinetti/ConditionalStates](ConditionalStates.lean) → [DeFinetti/ConditionalStates](../../../RankTwo/Algebraicity/DeFinetti/ConditionalStates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

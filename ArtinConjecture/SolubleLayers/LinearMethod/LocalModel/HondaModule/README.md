@@ -16,17 +16,45 @@ One exit from this directory is [WeilPairing](WeilPairing.lean), imported by [Li
 
 [HondaModule/WeilPairing](WeilPairing.lean) → [LocalModel/Existence](../Existence.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeilPairing.lean](WeilPairing.lean#L188) at line 188
+## Statement of `exists_rot`
 
-~~~lean
-theorem exists_curve (odd : p ≠ 2) (z : P.Roots p) : ∃ 𝔈 : Curve p, 𝔈.toRoots = z := by
-~~~
+In this directory, [HondaModule.FormalGroup](FormalGroup.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VectorSpaceCover.lean](VectorSpaceCover.lean#L118) at line 118
+- $( l : \mathbb{Z} )$
 
-~~~lean
-theorem isZeros (h : η ≠ 0) (z : ql s η = 0) : (disc p).IsZeros (fun _ => ql s) fun k : Q2 p => k • η where
-~~~
+The conclusion is
+
+$$
+\exists s \thinspace i , l = \mathsf{rot} \thinspace s + 2 \cdot i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rot
+    (l : ℤ) :
+    ∃ s i, l = rot s + 2 * i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedQuadratic"]
+    m1["FormalGroup"]
+    m2["Curve"]
+    m3["NewtonPolygon"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalModel.UnramifiedQuadratic](../UnramifiedQuadratic.lean) · [HondaModule.FormalGroup](FormalGroup.lean) · [Tower.Curve](../../../CharacterMainConjecture/ExplicitReciprocity/Tower/Curve.lean) · [HondaModule.NewtonPolygon](NewtonPolygon.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence.lean | 1 | [HondaModule/WeilPairing](WeilPairing.lean) → [LocalModel/Existence](../Existence.lean) |
 | SupersingularCoverCoordinates.lean | 1 | [HondaModule/VectorSpaceCover](VectorSpaceCover.lean) → [LocalModel/SupersingularCoverCoordinates](../SupersingularCoverCoordinates.lean) |
 | WeilPairingArtinHasse.lean | 1 | [HondaModule/WeilPairing](WeilPairing.lean) → [LocalModel/WeilPairingArtinHasse](../WeilPairingArtinHasse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

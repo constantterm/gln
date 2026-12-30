@@ -16,17 +16,49 @@ One exit from this directory is [BaseOverTranscendentalPoint](BaseOverTranscende
 
 [PeriodBound/BaseOverTranscendentalPoint](BaseOverTranscendentalPoint.lean) → [Rank/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Rank/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseOverTranscendentalPoint.lean](BaseOverTranscendentalPoint.lean#L18) at line 18
+## Statement of `d_le`
 
-~~~lean
-theorem exists_base_over_transcendental_point : ∀ K₀ n g l [Fact l.Prime] (Φ : Raw K₀ n g), Φ.Fam l → 0 < g → ∃ C : ℕ,
-~~~
+In this directory, [PeriodBound.Ties](Ties.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inputs.lean](Inputs.lean#L17) at line 17
+- $( f : \Phi . \mathsf{Fam} \thinspace l )$
 
-~~~lean
-theorem periodBound_input_holds : Eng where
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `MumfordTateTateForms`.
+
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , \forall ( K : \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C} ) \thinspace d , K_{0} \le K \to \mathbf{N2} . \mathsf{LU} . \mathsf{Bas} \thinspace \Phi \thinspace K \thinspace d \to d \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_le
+    (f : Φ.Fam l) :
+    ∃ D : ℕ, ∀ (K : IntermediateField ℚ ℂ) d, K₀ ≤ K → MumfordTateTateForms.LU.Bas Φ K d → d ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellsAndAtoms"]
+    m1["Ties"]
+    m2["BasePointEnv"]
+    m3["NodeJets"]
+    m4["LevelThree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Carriers.CellsAndAtoms](../../Analysis/Carriers/CellsAndAtoms.lean) · [PeriodBound.Ties](Ties.lean) · [LocalValues.BasePointEnv](../../Families/LocalValues/BasePointEnv.lean) · [PeriodBound.NodeJets](../../Statements/PeriodBound/NodeJets.lean) · [LegendreFamily.LevelThree](../LegendreFamily/LevelThree.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LegendreFamily | 3 | [PeriodBound/Inputs](Inputs.lean) → [LegendreFamily/LevelThree](../LegendreFamily/LevelThree.lean) |
 | AnabelianGeometry | 1 | [PeriodBound/BaseOverTranscendentalPoint](BaseOverTranscendentalPoint.lean) → [Rank/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Rank/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [CompactOpenSets/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `compactOpenSet_degree_unique`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → SpinorGroup.St_rel → SpinorGroup.AllLeviEmbeddingProperties → SpinorGroup.AllWeylElementProperties → SpinorGroup.…
-~~~
+In this directory, [CompactOpenSets.Products](Products.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compactness.lean](Compactness.lean#L79) at line 79
+- $( h : \mathsf{Kv} \thinspace \theta \thinspace r \thinspace g )$
 
-~~~lean
-theorem components_of_Kv_pp (t : (kv v)ˣ) (ht : od t.val = θ) (a : ParabolicCoordinates d n (kv v)) (r : ℤ) (h : Kv θ r (pp a)) :
-~~~
+- $( h^{\prime} : \mathsf{Kv} \thinspace \theta \thinspace r^{\prime} \thinspace g )$
+
+The conclusion is
+
+$$
+r = r^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compactOpenSet_degree_unique
+    (h : Kv θ r g)
+    (h' : Kv θ r' g) :
+    r = r'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["Products"]
+    m2["WeylElements"]
+    m3["Compactness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CompactOpenSets.Bounds](Bounds.lean) · [CompactOpenSets.Products](Products.lean) · [CompactOpenSets.WeylElements](WeylElements.lean) · [CompactOpenSets.Compactness](Compactness.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [CompactOpenSets/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [CommonExtension](CommonExtension.lean), importe
 
 [VisibleExtension/CommonExtension](CommonExtension.lean) → [TwistedOrder/Main](../TwistedOrder/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonExtension.lean](CommonExtension.lean#L20) at line 20
+## Statement of `deepLE_refl`
 
-~~~lean
-theorem exists_common_visible_extension_wild {Z S₁ S₂ : F.Lev} (d₁ : Z.DeepLE S₁) (d₂ : Z.DeepLE S₂) :
-~~~
+In this directory, [VisibleExtension.CommonExtension](CommonExtension.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : F . \mathsf{Lev} )$
+
+The conclusion is
+
+$$
+S . \mathsf{DeepLE} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deepLE_refl
+    (S : F.Lev) :
+    S.DeepLE S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["CommonExtension"]
+    m2["Annihilation"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [VisibleExtension.CommonExtension](CommonExtension.lean) · [MainConjecture.Annihilation](../../../AllFields/EveryField/MainConjecture/Annihilation.lean) · [TwistedOrder.Main](../TwistedOrder/Main.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedOrder | 1 | [VisibleExtension/CommonExtension](CommonExtension.lean) → [TwistedOrder/Main](../TwistedOrder/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

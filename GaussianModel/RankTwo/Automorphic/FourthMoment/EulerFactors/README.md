@@ -16,17 +16,53 @@ One exit from this directory is [FiniteModification](FiniteModification.lean), i
 
 [EulerFactors/FiniteModification](FiniteModification.lean) → [FourthMoment/EulerFactors](../EulerFactors.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteModification.lean](FiniteModification.lean#L128) at line 128
+## Statement of `Local.mono`
 
-~~~lean
-theorem cost_eulerFactorBound_coprime_shift (h : ∀ v, Bounded v (c v) (R v)) (n : 𝔡 ≠ ⊥) (m : 𝔨 ≠ ⊥) :
-~~~
+In this directory, [EulerFactors.FiniteModification](FiniteModification.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeSums.lean](PrimeSums.lean#L86) at line 86
+- $( h : \mathsf{Local} \thinspace v \thinspace p \thinspace q \thinspace M )$
 
-~~~lean
-theorem sparse_one : Sparse fun _ : Place F => 1 := by
-~~~
+- $( \mathsf{le} : M \le M^{\prime} )$
+
+- $( e : \forall k , r \thinspace k = q \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{Local} \thinspace v \thinspace p \thinspace r \thinspace M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Local.mono
+    (h : Local v p q M)
+    (le : M ≤ M')
+    (e : ∀ k, r k = q k) :
+    Local v p r M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteModification"]
+    m2["EulerFactors"]
+    m3["Recurrence"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FourthMoment.Defs](../Defs.lean) · [EulerFactors.FiniteModification](FiniteModification.lean) · [FourthMoment.EulerFactors](../EulerFactors.lean) · [FourthMoment.Recurrence](../Recurrence.lean) · [FourthMoment.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EulerFactors.lean | 2 | [EulerFactors/FiniteModification](FiniteModification.lean) → [FourthMoment/EulerFactors](../EulerFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

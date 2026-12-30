@@ -16,17 +16,49 @@ One exit from this directory is [SymmetricCoordinates](SymmetricCoordinates.lean
 
 [Assembly/SymmetricCoordinates](SymmetricCoordinates.lean) → [PointCount/Count](../../../SiegelEffective/PointCount/Count.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricCoordinates.lean](SymmetricCoordinates.lean#L164) at line 164
+## Statement of `idx_comm`
 
-~~~lean
-theorem HasEntryFunctionsIn.inv {n : Type} [Fintype n] [DecidableEq n] {f : X → Matrix n n ℂ} (h : HasEntryFunctionsIn 𝓜 f)
-~~~
+In this directory, [Assembly.SymmetricCoordinates](SymmetricCoordinates.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta.lean](Theta.lean#L108) at line 108
+- $( i \thinspace j : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem axSchanuel_implication : AS_of := by
-~~~
+The conclusion is
+
+$$
+\mathsf{idx} \thinspace i \thinspace j = \mathsf{idx} \thinspace j \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx_comm
+    (i j : Fin g) :
+    idx i j = idx j i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixDerivative"]
+    m1["SymmetricCoordinates"]
+    m2["ThetaModel"]
+    m3["Differentiability"]
+    m4["AlgebraicFrame"]
+    m5["AlgebraicFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.MatrixDerivative](MatrixDerivative.lean) · [Assembly.SymmetricCoordinates](SymmetricCoordinates.lean) · [Statements.ThetaModel](../Statements/ThetaModel.lean) · [LocalAnalysis.Differentiability](../LocalAnalysis/Differentiability.lean) · [Assembly.AlgebraicFrame](AlgebraicFrame.lean) · [Assembly.AlgebraicFunctions](AlgebraicFunctions.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [Assembly/AlgebraicFrame](AlgebraicFrame.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | SiegelEffective | 4 | [Assembly/SymmetricCoordinates](SymmetricCoordinates.lean) → [PointCount/Count](../../../SiegelEffective/PointCount/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

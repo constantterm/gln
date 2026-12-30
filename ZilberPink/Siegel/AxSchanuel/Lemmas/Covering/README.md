@@ -16,17 +16,50 @@ One exit from this directory is [BoundedSolutions](BoundedSolutions.lean), impor
 
 [Covering/BoundedSolutions](BoundedSolutions.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedSolutions.lean](BoundedSolutions.lean#L65) at line 65
+## Statement of `moveBy_one`
 
-~~~lean
-theorem exists_compact_meeting_solution_orbits : C1b := by
-~~~
+In this directory, [Covering.ConnectedComponents](ConnectedComponents.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectedComponents.lean](ConnectedComponents.lean#L97) at line 97
+- $( \mathsf{hJ} : \mathsf{J2g} )$
 
-~~~lean
-theorem covering_connectedComponent_implication : C2a_of := by
-~~~
+- $( x : \mathsf{Tot} \thinspace g \thinspace d \thinspace e )$
+
+The conclusion is
+
+$$
+\mathsf{moveBy} \thinspace 1 \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma moveBy_one
+    (hJ : J2g)
+    (x : Tot g d e) :
+    moveBy 1 x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ConnectedComponents"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["ComplexStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [Covering.ConnectedComponents](ConnectedComponents.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [SiegelSpace.ComplexStructure](../SiegelSpace/ComplexStructure.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [Covering/BoundedSolutions](BoundedSolutions.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

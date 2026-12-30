@@ -16,17 +16,51 @@ One exit from this directory is [Residues](Residues.lean), imported by [Heights/
 
 [ShearDivision/Residues](Residues.lean) → [Variables/Shear](../Variables/Shear.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Residues.lean](Residues.lean#L164) at line 164
+## Statement of `residue_prob_nonneg`
 
-~~~lean
-theorem hat_map [DecidableEq σ] [DecidableEq τ] {Z : σ → IntVariableSeq} {E} (h : R.Hat Z E) {Z' : τ → IntVariableSeq}
-~~~
+In this directory, [ShearDivision.Residues](Residues.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointLaw.lean](JointLaw.lean#L127) at line 127
+- $( A : \mathbf{N1} \to \mathsf{Prop} )$
 
-~~~lean
-theorem config_pair {X Y : IntVariableSeq} {x y} (hX : R.HasSize X x) (hY : R.HasSize Y y) (h : R.NearlyIndependent X fun _ : Unit => Y) :
-~~~
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+0 \le \mathsf{pr} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_prob_nonneg
+    (A : NameSampleSpace → Prop) :
+    0 ≤ pr A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointLaw"]
+    m1["Residues"]
+    m2["MostPrimes"]
+    m3["Shear"]
+    m4["OneIndex"]
+    m5["UniformShear"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ShearDivision.JointLaw](JointLaw.lean) · [ShearDivision.Residues](Residues.lean) · [Variables.MostPrimes](../Variables/MostPrimes.lean) · [Variables.Shear](../Variables/Shear.lean) · [LiftSum.OneIndex](../LiftSum/OneIndex.lean) · [Fiber.UniformShear](../../../NumberFields/Effective/Fiber/UniformShear.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 3 | [ShearDivision/JointLaw](JointLaw.lean) → [IntegerVariables/Defs](../../../NumberFields/Effective/IntegerVariables/Defs.lean) |
 | LiftSum | 1 | [ShearDivision/Residues](Residues.lean) → [LiftSum/OneIndex](../LiftSum/OneIndex.lean) |
 | Variables | 1 | [ShearDivision/Residues](Residues.lean) → [Variables/Shear](../Variables/Shear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

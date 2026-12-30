@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MultiplicativeSplitting/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_HH_of_boundedHolomorphic`
 
-~~~lean
-theorem factorisationProperty_near_one : FactorisationProperty := by
-~~~
+In this directory, [MultiplicativeSplitting.BoundedHolomorphicAlgebra](BoundedHolomorphicAlgebra.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialProducts.lean](ExponentialProducts.lean#L33) at line 33
+- $( W : \mathsf{Set} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ringHom_map_banachExp_of_continuous {A B : Type} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-~~~
+- $( f : \mathbb{C} \to E )$
+
+- $( h : \mathbf{N1} \thinspace W \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `IsBoundedHolomorphicOn`, $\mathbf{N2}$ denotes `BoundedHolomorphicSubalgebra`.
+
+The conclusion is
+
+$$
+\exists \varphi : \mathbf{N2} \thinspace E \thinspace W , \forall w : W , \varphi . 1 \thinspace w = f \thinspace w . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_HH_of_boundedHolomorphic
+    (W : Set ℂ)
+    (f : ℂ → E)
+    (h : IsBoundedHolomorphicOn W f) :
+    ∃ φ : BoundedHolomorphicSubalgebra E W, ∀ w : W, φ.1 w = f w.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Bounded<br/>HolomorphicAlgebra"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["FiniteOrderLogarithm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HolomorphicSplitting.Statement](../Statement.lean) · [MultiplicativeSplitting.BoundedHolomorphicAlgebra](BoundedHolomorphicAlgebra.lean) · [MultiplicativeSplitting.Main](Main.lean) · [HolomorphicSplitting.Theorems](../Theorems.lean) · [ExponentialGroup.FiniteOrderLogarithm](../ExponentialGroup/FiniteOrderLogarithm.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [MultiplicativeSplitting/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

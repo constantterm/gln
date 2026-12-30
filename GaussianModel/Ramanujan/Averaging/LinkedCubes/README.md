@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Averag
 
 [LinkedCubes/Main](Main.lean) → [Averaging/RoofCube](../RoofCube.lean) → … 7 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_in_turn`
 
-~~~lean
-theorem exists_linked {p : ℕ} (F : Fld p) [IsHard F.L] {Ω : Type} [MeasurableSpace Ω] (𝒞 : Colours Ω) {Γ : Type} [Group Γ] [MulAction Γ Ω]
-~~~
+In this directory, [LinkedCubes.DiagramGrid](DiagramGrid.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanFunctors.lean](MeanFunctors.lean#L126) at line 126
+- $( f : \mathsf{Fin} \thinspace s \to ( \mathsf{Fin} \thinspace s \to \mathbb{N} ) \to \mathbb{N} )$
 
-~~~lean
-theorem exists_mean : ∃ (N : Mean A C D) (e : ∀ X, N.obj X ≅ M.obj X), N.w = M.w ∧
-~~~
+- $( \mathsf{dep} : \forall i \thinspace R \thinspace R^{\prime} , ( \forall l \lt i , R \thinspace l = R^{\prime} \thinspace l ) \to f \thinspace i \thinspace R = f \thinspace i \thinspace R^{\prime} )$
+
+The conclusion is
+
+$$
+\exists R : \mathsf{Fin} \thinspace s \to \mathbb{N} , \forall i , R \thinspace i = f \thinspace i \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_in_turn
+    (f : Fin s → (Fin s → ℕ) → ℕ)
+    (dep : ∀ i R R', (∀ l < i, R l = R' l) → f i R = f i R') :
+    ∃ R : Fin s → ℕ, ∀ i, R i = f i R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagramCubes"]
+    m1["DiagramGrid"]
+    m2["Main"]
+    m3["RoofCube"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LinkedCubes.DiagramCubes](DiagramCubes.lean) · [LinkedCubes.DiagramGrid](DiagramGrid.lean) · [LinkedCubes.Main](Main.lean) · [Averaging.RoofCube](../RoofCube.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [LinkedCubes/ApproximateEquality](ApproximateEquality.lean) → [HodgeBound/ApproximateSplitting](../../../FormsAsCovers/MainTheorem/Robustness/HodgeBound/ApproximateSplitting.lean) |
 | Means.lean | 1 | [LinkedCubes/MeanFunctors](MeanFunctors.lean) → [Averaging/Means](../Means.lean) |
 | RoofCube.lean | 1 | [LinkedCubes/Main](Main.lean) → [Averaging/RoofCube](../RoofCube.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

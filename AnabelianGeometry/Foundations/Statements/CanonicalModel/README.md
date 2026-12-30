@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [NumberFields/P
 
 [CanonicalModel/Basic](Basic.lean) → [PadicEmbeddings/ValuationFromEmbedding](../../NumberFields/PadicEmbeddings/ValuationFromEmbedding.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L20) at line 20
+## Statement of `alg_eq`
 
-~~~lean
-structure ShimuraDatum (G : Type) [Group G] where
-~~~
+In a related module on the import path, [ClosureTransport.Main](../../NumberFields/ClosureTransport/Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenStabilizerQuotients.lean](OpenStabilizerQuotients.lean#L13) at line 13
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def HasBoundedPoleAtOrbit (N : ℕ+) (n : ℕ) (y : G) (z : ℍ) (a : M) : Prop := a ∈ X.K (S.ComponentFuchsianGroup N y) ∧ ∀ w k, X.HasMeromorphicOrderAt a w k → -(n : ℤ) ≤ k ∧ (k < 0 → S.LevelEquivalent N z…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( a \thinspace b : \mathsf{Algebra} \thinspace \mathbb{Q} \thinspace K )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_eq
+    {K : Type}
+    [Field K]
+    (a b : Algebra ℚ K) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenStabilizerQuotients"]
+    m1["Main"]
+    m2["GaussRingDivisors"]
+    m3["OrderTwoCharacter"]
+    m4["UnramifiedCharacters"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[CanonicalModel.OpenStabilizerQuotients](OpenStabilizerQuotients.lean) · [ClosureTransport.Main](../../NumberFields/ClosureTransport/Main.lean) · [CanonicalModel.GaussRingDivisors](GaussRingDivisors.lean) · [PrimeExponent.OrderTwoCharacter](../../ClassFieldTheory/PrimeExponent/OrderTwoCharacter.lean) · [ModTwoClasses.UnramifiedCharacters](../../GaloisCohomology/ModTwoClasses/UnramifiedCharacters.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberFields | 3 | [CanonicalModel/Basic](Basic.lean) → [PadicEmbeddings/ValuationFromEmbedding](../../NumberFields/PadicEmbeddings/ValuationFromEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

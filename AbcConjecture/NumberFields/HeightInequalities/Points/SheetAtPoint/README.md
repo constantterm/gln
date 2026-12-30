@@ -16,17 +16,48 @@ One exit from this directory is [EtaleSpecialises](EtaleSpecialises.lean), impor
 
 [SheetAtPoint/EtaleSpecialises](EtaleSpecialises.lean) → [AlgebraicPoints/SheetAtPoint](../../../AlgebraicPoints/SheetAtPoint.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EtaleSpecialises.lean](EtaleSpecialises.lean#L22) at line 22
+## Statement of `absSum_add`
 
-~~~lean
-theorem etaleSpecialises : EtaleSpecialises := by
-~~~
+In this directory, [SheetAtPoint.NormRelation](NormRelation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L70) at line 70
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sheetFactorOfParts_holds : SheetFactorOfParts := by
-~~~
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{absSum} \thinspace ( P + Q ) \le \mathsf{absSum} \thinspace P + \mathsf{absSum} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absSum_add
+    {σ : Type}
+    (P Q : MvPolynomial σ ℤ) :
+    absSum (P + Q) ≤ absSum P + absSum Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormsAndSpanning"]
+    m1["NormRelation"]
+    m2["SheetAtPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.NormsAndSpanning](Statements/NormsAndSpanning.lean) · [SheetAtPoint.NormRelation](NormRelation.lean) · [AlgebraicPoints.SheetAtPoint](../../../AlgebraicPoints/SheetAtPoint.lean) · [AlgebraicPoints.Main](../../../AlgebraicPoints/Main.lean)
 
 ## Subdirectories
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 10 | [SheetAtPoint/Assembly](Assembly.lean) → [AlgebraicPoints/SheetAtPoint](../../../AlgebraicPoints/SheetAtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

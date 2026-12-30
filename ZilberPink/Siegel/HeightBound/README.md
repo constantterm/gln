@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Siegel/ThetaHeig
 
 [HeightBound/Defs](Defs.lean) → [ThetaHeightExplicit/Defs](../ThetaHeightExplicit/Defs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L24) at line 24
+## Statement of `mem_levelFourStabiliser_iff`
 
-~~~lean
-structure Idx (g M m : ℕ) where
-~~~
+In this subtree, [Orbits.ModelCovering](Orbits/ModelCovering.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricDefs.lean](GeometricDefs.lean#L15) at line 15
+- $\lbrace \gamma : \mathsf{Sp} \thinspace g \rbrace$
 
-~~~lean
-structure El (g : ℕ) where
-~~~
+The conclusion is
+
+$$
+\gamma \in \mathsf{G4} \thinspace g \thinspace M \leftrightarrow \gamma \in \mathsf{stab} \thinspace g \thinspace M \land \mathsf{Cong} \thinspace 4 \thinspace \gamma . 1 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelFourStabiliser_iff
+    {γ : Sp g} :
+    γ ∈ G4 g M ↔ γ ∈ stab g M ∧ Cong 4 γ.1 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relations"]
+    m1["ModelCovering"]
+    m2["SimpleRootCovering"]
+    m3["PunctureStatements"]
+    m4["Part01"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Orbits.Relations](Orbits/Relations.lean) · [Orbits.ModelCovering](Orbits/ModelCovering.lean) · [Orbits.SimpleRootCovering](Orbits/SimpleRootCovering.lean) · [HeightBound.PunctureStatements](PunctureStatements.lean) · [EffectiveHeightBound.Part01](../../SiegelEffective/EffectiveHeightBound/Part01.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusDoubling | 4 | [HeightBound/ThetaConstantSystems](ThetaConstantSystems.lean) → [GenusDoubling/QuarticRelation](../GenusDoubling/QuarticRelation.lean) |
 | GaloisAction | 3 | [HeightBound/EquationStatements](EquationStatements.lean) → [GaloisAction/Action](../GaloisAction/Action.lean) |
 | ThetaNullArithmetic | 3 | [HeightBound/ArithmeticStatements](ArithmeticStatements.lean) → [ThetaNullArithmetic/DiscriminantBound](../ThetaNullArithmetic/DiscriminantBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

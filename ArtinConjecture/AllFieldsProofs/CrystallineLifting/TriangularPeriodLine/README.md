@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [TriangularPeriodLine/Main](Main.lean) → [Families/Line](../../DeformationComponents/Families/Line.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `mem_pos_iff_exists_ph_eq`
 
-~~~lean
-theorem line_main : ArtinAllFieldsProofs.CrystallinePath.ST.ordinaryPointPeriodLine (p := p) := by
-~~~
+In a related module on the import path, [SemistableBase.Main](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistableBase/Main.lean#L324) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line.lean](Line.lean#L99) at line 99
+- $( l : \mathsf{Fin} \thinspace ( n_{0} \cdot m ) )$
 
-~~~lean
-theorem tri_line {H : Subgroup (PadicHodge.Γ p)} [FiniteDimensional ℚ_[p] E] {m : ℕ} (M : PadicHodge.Γ p → Matrix (Fin m) (Fin m) (PadicHodge.OE E))
-~~~
+The conclusion is
+
+$$
+l \in \mathsf{pos} \thinspace o \thinspace t \leftrightarrow \exists x , \mathsf{ph} \thinspace o \thinspace t \thinspace c \thinspace h \thinspace x = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pos_iff_exists_ph_eq
+    (l : Fin (n₀ * m)) :
+    l ∈ pos o t ↔ ∃ x, ph o t c h x = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistableBase.Main"]
+    m1["Line"]
+    m2["Families"]
+    m3["TorsionLimits"]
+    m4["Triangular<br/>PeriodLine.Main"]
+    m5["WittIdempotents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[SemistableBase.Main](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/SemistableBase/Main.lean) · [TriangularPeriodLine.Line](Line.lean) · [Statements.Families](../../DeformationComponents/Statements/Families.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [TriangularPeriodLine.Main](Main.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TriangularPeriodLine/Main](Main.lean) → [Families/Line](../../DeformationComponents/Families/Line.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

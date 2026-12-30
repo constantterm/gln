@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [SatakeParabolic/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `mem_ad`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.LocalIwasawaDecomposition₃ → ConverseTheoremPreliminaries.St_sim → AllBlockMatrixIdentities → St_sat := by
-~~~
+In this directory, [SatakeParabolic.Main](Main.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopCoset.lean](TopCoset.lean#L60) at line 60
+- $\lbrace i \thinspace l \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem conj_top (hb : ConverseTheoremPreliminaries.St_base) (hq : 1 < q v) {ϖ : (v.adicCompletion k)ˣ} (hϖ : Unif v ϖ) (a : ℕ) {u : GL (Fin n) (v.adicCompletion k)}
-~~~
+- $\lbrace p : \mathbb{N} \times \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{ad} \thinspace i \thinspace l \thinspace j \leftrightarrow p . 1 \le i \land p . 2 \le l \land p . 1 + p . 2 = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ad
+    {i l j : ℕ}
+    {p : ℕ × ℕ} :
+    p ∈ ad i l j ↔ p.1 ≤ i ∧ p.2 ≤ l ∧ p.1 + p.2 = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopCoset"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SatakeParabolic.TopCoset](TopCoset.lean) · [SatakeParabolic.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [SatakeParabolic/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

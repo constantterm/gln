@@ -16,17 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [SpectralMeasure/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L3) at line 3
+## Statement of `lex_lt_iff'`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.xOm_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.XOm := by
-~~~
+In this directory, [SpectralMeasure.BorelSection](BorelSection.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertKernel.lean](InertKernel.lean#L13) at line 13
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L13.nKSpecI6_holds : ArtinGalois.AutomorphicHeckeAnalysis.L13.InertKernelSpectralOfPieces := by
-~~~
+- $( x \thinspace y : \mathsf{Fin} \thinspace m \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{toLex} \thinspace x \lt \mathsf{toLex} \thinspace y \leftrightarrow \exists i , ( \forall j , j \lt i \to x \thinspace j = y \thinspace j ) \land x \thinspace i \lt y \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lex_lt_iff'
+    {m : ℕ}
+    (x y : Fin m → ℝ) :
+    toLex x < toLex y ↔ ∃ i, (∀ j, j < i → x j = y j) ∧ x i < y i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferStatement"]
+    m1["BorelSection"]
+    m2["ConfigurationStabiliser"]
+    m3["ConfigurationMeasure"]
+    m4["CountableForms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpectralMeasure.TransferStatement](TransferStatement.lean) · [SpectralMeasure.BorelSection](BorelSection.lean) · [SpectralMeasure.ConfigurationStabiliser](ConfigurationStabiliser.lean) · [SpectralMeasure.ConfigurationMeasure](ConfigurationMeasure.lean) · [SpectralMeasure.CountableForms](CountableForms.lean)
 
 ## Files here
 
@@ -88,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [SpectralMeasure/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | AutomorphicForms | 2 | [SpectralMeasure/Measurability](Measurability.lean) → [ConfigurationCount/ConductorTwistInvariance](../../AutomorphicForms/ConfigurationCount/ConductorTwistInvariance.lean) |
 | RealGroups | 1 | [SpectralMeasure/SphericalParameters](SphericalParameters.lean) → [ArchimedeanConductor/Matching](../../RealGroups/ArchimedeanConductor/Matching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [GaussSeriesOrder](GaussSeriesOrder.lean), impor
 
 [GammaFactor/GaussSeriesOrder](GaussSeriesOrder.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussSeriesOrder.lean](GaussSeriesOrder.lean#L10) at line 10
+## Statement of `onJ`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → ZetaIntegralSeriesExpansion → AdelicAnalysis.St_cmp → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJac…
-~~~
+In this directory, [GammaFactor.EigenRelationSpan](EigenRelationSpan.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussSeriesPart01.lean](GaussSeriesPart01.lean#L10) at line 10
+- $( \mathsf{hcmp} : \mathsf{AdelicAnalysis} . \mathbf{N1} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → WhittakerRays.LevelVectorsFiniteDimensional → St_chr → St_ball → TruncatedZetaOperatorStability → St_conj → TruncatedOperatorFiniteSum → IntegralOperatorLevel → Le…
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( y : G \thinspace k \thinspace n )$
+
+- $( \mathsf{hy} : \mathbf{N2} \thinspace \lbrace v \rbrace \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `St_cmp`, $\mathbf{N2}$ denotes `IsTrivialOffPlaces`, $\mathbf{N3}$ denotes `finitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+y = \mathbf{N3} \thinspace v \thinspace ( \mathsf{gv} \thinspace v \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onJ
+    (hcmp : AdelicAnalysis.St_cmp)
+    (v : Pl k)
+    (y : G k n)
+    (hy : IsTrivialOffPlaces {v} y) :
+    y = finitePlaceEmbedding v (gv v y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearityWithLevel"]
+    m1["EigenRelationSpan"]
+    m2["GaussSeriesPart02"]
+    m3["LinearityOnSpan"]
+    m4["LinearFunctional"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaFactor.LinearityWithLevel](LinearityWithLevel.lean) · [GammaFactor.EigenRelationSpan](EigenRelationSpan.lean) · [GammaFactor.GaussSeriesPart02](GaussSeriesPart02.lean) · [GammaFactor.LinearityOnSpan](LinearityOnSpan.lean) · [Adjoint.LinearFunctional](../../LocalIntertwining/Adjoint/LinearFunctional.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionalEquationLevel | 1 | [GammaFactor/Nonvanishing](Nonvanishing.lean) → [FunctionalEquationLevel/DeterminantCutoff](../../FunctionalEquationLevel/DeterminantCutoff.lean) |
 | InducedModel | 1 | [GammaFactor/LinearityWithLevel](LinearityWithLevel.lean) → [InducedModel/LevelOfTranslates](../InducedModel/LevelOfTranslates.lean) |
 | LaurentSeries | 1 | [GammaFactor/LaurentVanishing](LaurentVanishing.lean) → [LaurentSeries/Basic](../LaurentSeries/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

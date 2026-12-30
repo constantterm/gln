@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [NoPole/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `derivation_pow_of_map_self`
 
-~~~lean
-theorem no_pole_holds (p : ℕ) [Fact p.Prime] : Pole_Cut p := no_pole_implication_holds p (LineEigenbases.torsion_point_generation_holds p)
-~~~
+In this directory, [NoPole.WeightFiltration](WeightFiltration.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointDivisibility.lean](TorsionPointDivisibility.lean#L33) at line 33
+- $( \mathsf{hm} : \forall a \thinspace b , E \thinspace ( a \cdot b ) = E \thinspace a \cdot b + a \cdot E \thinspace b )$
 
-~~~lean
-theorem X_pow_dvd_wedge_cusp_at_torsion_point (hG : Gen_Cut p) (H : IsCuspSplittingData p n act N U T δ ρ lam) (hζ : IsPrimePowerTorsionPoint p ζ) {io : ℂ_[p] →+* CC}
-~~~
+- $\lbrace s : O \rbrace$
+
+- $( \mathsf{hs} : E \thinspace s = s )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+E \thinspace ( s^{n} ) = n \cdot s^{n}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_pow_of_map_self
+    (hm : ∀ a b, E (a * b) = E a * b + a * E b)
+    {s : O}
+    (hs : E s = s)
+    (n : ℕ) :
+    E (s ^ n) = n * s ^ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclePolynomialOperators"]
+    m1["WeightFiltration"]
+    m2["TorsionPointDivisibility"]
+    m3["WeightOneLines"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LineEigenbases.CyclePolynomialOperators](../LineEigenbases/CyclePolynomialOperators.lean) · [NoPole.WeightFiltration](WeightFiltration.lean) · [NoPole.TorsionPointDivisibility](TorsionPointDivisibility.lean) · [LineEigenbases.WeightOneLines](../LineEigenbases/WeightOneLines.lean) · [NoPole.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [NoPole/Main](Main.lean) → [NoPole/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/NoPole/Main.lean) |
 | PlaneSplitting | 1 | [NoPole/Main](Main.lean) → [PlaneSplitting/SplittingTheorem](../PlaneSplitting/SplittingTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

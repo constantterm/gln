@@ -16,17 +16,51 @@ One exit from this directory is [ExtensionMeasurable](ExtensionMeasurable.lean),
 
 [PrincipalSeriesZeta/ExtensionMeasurable](ExtensionMeasurable.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionMeasurable.lean](ExtensionMeasurable.lean#L61) at line 61
+## Statement of `getD_ne`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [PrincipalSeriesZeta.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( \alpha : \mathsf{List} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+- $( h \alpha : ( 0 : \mathbb{C} ) \notin \alpha )$
+
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\alpha . \mathsf{getD} \thinspace i \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem getD_ne
+    (α : List ℂ)
+    (hα : (0 : ℂ) ∉ α)
+    (i : ℕ) :
+    α.getD i 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergenceRegion"]
+    m1["Main"]
+    m2["Statement"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PrincipalSeriesZeta.ConvergenceRegion](ConvergenceRegion.lean) · [PrincipalSeriesZeta.Main](Main.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [PrincipalSeriesZeta/ExtensionMeasurable](ExtensionMeasurable.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TateIntegrals | 1 | [PrincipalSeriesZeta/IntegrandMeasurable](IntegrandMeasurable.lean) → [TateIntegrals/BorelIntegration](../TateIntegrals/BorelIntegration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

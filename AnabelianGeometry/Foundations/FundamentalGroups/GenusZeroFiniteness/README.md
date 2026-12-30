@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [GenusZeroFiniteness/Defs](Defs.lean) → [GenusOneFiniteness/Statement](../GenusOneFiniteness/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `genusZero_nonempty_holds`
 
-~~~lean
-def ContainsPlacesOverPrime (l : ℕ) (S : Set (ValuationSubring K)) : Prop :=
-~~~
+In this directory, [GenusZeroFiniteness.Nonempty](Nonempty.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Orientation.lean](Orientation.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-def OrientedCuspsExist : Prop :=
-~~~
+$$
+\mathsf{Nf0NonEmpty}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZero_nonempty_holds :
+    Nf0NonEmpty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TripodExample"]
+    m1["Nonempty"]
+    m2["LocalCriterion"]
+    m3["FromReducedPlace"]
+    m4["GeometricGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusZeroFrobeniusCriterion.TripodExample](../GenusZeroFrobeniusCriterion/TripodExample.lean) · [GenusZeroFiniteness.Nonempty](Nonempty.lean) · [GenusZeroFrobeniusCriterion.LocalCriterion](../GenusZeroFrobeniusCriterion/LocalCriterion.lean) · [Specialisation.FromReducedPlace](../Specialisation/FromReducedPlace.lean) · [TripodGroup.GeometricGroup](../TripodGroup/GeometricGroup.lean)
 
 ## Files here
 
@@ -74,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TripodSections | 5 | [GenusZeroFiniteness/CoordinateChange](CoordinateChange.lean) → [TripodSections/KummerCoordinate](../TripodSections/KummerCoordinate.lean) |
 | Statements | 4 | [GenusZeroFiniteness/CosetActionStatements](CosetActionStatements.lean) → [PointsAtInertPlaces/FinitelyManySections](../../Statements/PointsAtInertPlaces/FinitelyManySections.lean) |
 | Curves | 2 | [GenusZeroFiniteness/SectionStatements](SectionStatements.lean) → [TowerPoints/Chains](../../Curves/TowerPoints/Chains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

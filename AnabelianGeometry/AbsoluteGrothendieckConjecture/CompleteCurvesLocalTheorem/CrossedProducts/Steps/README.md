@@ -16,17 +16,49 @@ One exit from this directory is [DetectingSubgroup](DetectingSubgroup.lean), imp
 
 [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Tower/Main](../Tower/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DetectingSubgroup.lean](DetectingSubgroup.lean#L204) at line 204
+## Statement of `galoisPart_mul₂`
 
-~~~lean
-theorem levelMatricesCocycle_holds₅ (hI : In p) : LevelMatricesCocycle p := by
-~~~
+In this directory, [Steps.DetectingSubgroup](DetectingSubgroup.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyExistence.lean](FamilyExistence.lean#L68) at line 68
+- $( e \thinspace e^{\prime} : \mathsf{CrossedProduct} \thinspace A )$
 
-~~~lean
-theorem approximantFamilyExists_holds₆ (hI : In p) : ApproximantFamilyExists p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gl} \thinspace ( e \cdot e^{\prime} ) = \mathsf{gl} \thinspace e \cdot \mathsf{gl} \thinspace e^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisPart_mul₂
+    (e e' : CrossedProduct A) :
+    gl (e * e') = gl e * gl e'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DetectingSubgroup"]
+    m2["Statements"]
+    m3["Part02"]
+    m4["StableChainsExist"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [Steps.DetectingSubgroup](DetectingSubgroup.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part02](../Notation/Part02.lean) · [Steps.StableChainsExist](StableChainsExist.lean) · [Tower.Main](../Tower/Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 4 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [LevelTower/FormDetection](../../../HomologyCharacter/ClosedSurfaceGroups/LevelTower/FormDetection.lean) |
 | LimitForm | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Persistence | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

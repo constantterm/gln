@@ -16,17 +16,48 @@ One exit from this directory is [ReductionToStratum](ReductionToStratum.lean), i
 
 [BlockStrata/ReductionToStratum](ReductionToStratum.lean) → [PatchedComplexes/NegligibleBlockStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleBlockStrata.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionToStratum.lean](ReductionToStratum.lean#L431) at line 431
+## Statement of `fam_bounds`
 
-~~~lean
-theorem reduce_blk {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (X : Side p K) (B : Blk N M K)
-~~~
+In this directory, [BlockStrata.ReductionToStratum](ReductionToStratum.lean#L284) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleStratumKey.lean](SingleStratumKey.lean#L10) at line 10
+- $\lbrace I : \mathsf{Pos} \thinspace K \rbrace$
 
-~~~lean
-theorem kills_key {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (X : Side p K) (B : Blk N M K)
-~~~
+- $( h : \mathsf{IsFamily} \thinspace N \thinspace I )$
+
+The conclusion is
+
+$$
+\forall v \in S , I \thinspace v \subseteq \mathsf{Finset} . \mathsf{range} \thinspace N \land ( I \thinspace v ) . \mathsf{card} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fam_bounds
+    {I : Pos K}
+    (h : IsFamily N I) :
+    ∀ v ∈ S, I v ⊆ Finset.range N ∧ (I v).card ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ReductionToStratum"]
+    m2["Shapiro"]
+    m3["NegligibleBlockStrata"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BlockStrata.Basic](Basic.lean) · [BlockStrata.ReductionToStratum](ReductionToStratum.lean) · [BlockStrata.Shapiro](Shapiro.lean) · [PatchedComplexes.NegligibleBlockStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleBlockStrata.lean)
 
 ## Subdirectories
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [BlockStrata/ReductionToStratum](ReductionToStratum.lean) → [PatchedComplexes/NegligibleBlockStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleBlockStrata.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

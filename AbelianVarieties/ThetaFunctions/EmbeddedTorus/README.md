@@ -16,17 +16,60 @@ One exit from this directory is [Part02](Part02.lean), imported by [EffectiveThe
 
 [EmbeddedTorus/Part02](Part02.lean) → [Variety/Existence](../../EffectiveTheta/Variety/Existence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L136) at line 136
+## Statement of `homogeneousComponent_mem_polynomialIdeal`
 
-~~~lean
-theorem EmbeddedTorusOver.irr (h : EmbeddedTorusOver e Λ X) {p q : MvPolynomial ι ℂ} (hp : ∃ (z : E) (c : ℂ), eval (c • X z) p ≠ 0)
-~~~
+In this directory, [EmbeddedTorus.Part01](Part01.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $[ \mathsf{Infinite} \thinspace \Omega ]$
 
-~~~lean
-structure PS {k G ι : Type} [Field k] (x : G → ι → k) : Prop where
-~~~
+- $\lbrace p : \mathsf{MvPolynomial} \thinspace \iota \thinspace k \rbrace$
+
+- $( h : p \in \mathbf{N1} \thinspace k \thinspace x )$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `polynomialIdeal`, $\mathbf{N2}$ denotes `homogeneousComponent`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace n \thinspace p \in \mathbf{N1} \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homogeneousComponent_mem_polynomialIdeal
+    [Infinite Ω]
+    {p : MvPolynomial ι k}
+    (h : p ∈ polynomialIdeal k x)
+    (n : ℕ) :
+    homogeneousComponent n p ∈ polynomialIdeal k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part01"]
+    m2["Coordinates"]
+    m3["LawPart01"]
+    m4["All"]
+    m5["Uniformization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EmbeddedTorus.Defs](Defs.lean) · [EmbeddedTorus.Part01](Part01.lean) · [Algebraization.Coordinates](../Algebraization/Coordinates.lean) · [Algebraization.LawPart01](../Algebraization/LawPart01.lean) · [Assembly.All](../Assembly/All.lean) · [ConjugateTorus.Uniformization](../ConjugateTorus/Uniformization.lean)
 
 ## Files here
 
@@ -63,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaModels | 3 | [EmbeddedTorus/TorsionAction](TorsionAction.lean) → [ThetaModels/Defs](../ThetaModels/Defs.lean) |
 | EffectiveTheta | 1 | [EmbeddedTorus/Part02](Part02.lean) → [Variety/Existence](../../EffectiveTheta/Variety/Existence.lean) |
 | Polarisation | 1 | [EmbeddedTorus/Defs](Defs.lean) → [Polarisation/Law](../Polarisation/Law.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RiemannRoch/Main](Main.lean) → [FunctionFields/RiemannRoch](../RiemannRoch.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `residueForm_mem_weilFormsOfDivisor_iff`
 
-~~~lean
-theorem dm_WW_eq_finrank_OmD (D : Dv k F) : dm k (WW D) = Module.finrank k (WeilFormsOfDivisor D) := by
-~~~
+In this directory, [RiemannRoch.WeilForms](WeilForms.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilForms.lean](WeilForms.lean#L78) at line 78
+- $( D : \mathsf{Dv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem residueFormLinearMap_inj : Function.Injective (residueFormLinearMap : F →ₗ[k] (AA k F →ₗ[k] k)) := by
-~~~
+- $( f : F )$
+
+Here $\mathbf{N1}$ denotes `WeilFormsOfDivisor`.
+
+The conclusion is
+
+$$
+\mathsf{rrW} \thinspace f \in \mathbf{N1} \thinspace D \leftrightarrow f \in \mathsf{WW} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueForm_mem_weilFormsOfDivisor_iff
+    (D : Dv k F)
+    (f : F) :
+    rrW f ∈ WeilFormsOfDivisor D ↔ f ∈ WW D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueForms"]
+    m1["WeilForms"]
+    m2["Main"]
+    m3["RiemannRoch"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RiemannRoch.ResidueForms](ResidueForms.lean) · [RiemannRoch.WeilForms](WeilForms.lean) · [RiemannRoch.Main](Main.lean) · [FunctionFields.RiemannRoch](../RiemannRoch.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RiemannRoch.lean | 1 | [RiemannRoch/Main](Main.lean) → [FunctionFields/RiemannRoch](../RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

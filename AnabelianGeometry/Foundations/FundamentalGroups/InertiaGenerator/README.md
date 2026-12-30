@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [InertiaGenerator/Main](Main.lean) → [GroupOfPairs/CuspsAndInertia](../GroupOfPairs/CuspsAndInertia.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `iff_div`
 
-~~~lean
-theorem canonical_inertia_generators : CanonicalGeneratorExistsUnique := canonical_inertia_generators_of_isProL galois_towerGroup_isProL
-~~~
+In this directory, [InertiaGenerator.Congruences](Congruences.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalGenerator.lean](CanonicalGenerator.lean#L35) at line 35
+- $\lbrace a \thinspace \zeta : T \rbrace$
 
-~~~lean
-theorem existsUnique_canonical_decomposition_generator [IsAlgClosed k] (hL : IsFunField k L) {l : ℕ} (hl : l.Prime)
-~~~
+- $( h \zeta : W . \mathsf{valuation} \thinspace \zeta = 1 )$
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace ( a - \zeta ) \lt 1 \leftrightarrow W . \mathsf{valuation} \thinspace ( a / \zeta - 1 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_div
+    {a ζ : T}
+    (hζ : W.valuation ζ = 1) :
+    W.valuation (a - ζ) < 1 ↔ W.valuation (a / ζ - 1) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruences"]
+    m1["UnitsAndResidues"]
+    m2["UniformizerQuotient"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[InertiaGenerator.Congruences](Congruences.lean) · [InertiaGenerator.UnitsAndResidues](UnitsAndResidues.lean) · [InertiaGenerator.UniformizerQuotient](UniformizerQuotient.lean)
 
 ## Files here
 
@@ -78,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [InertiaGenerator/FiniteOrderAutomorphism](FiniteOrderAutomorphism.lean) → [KummerLayers/CongruentConstants](../../FieldTheory/KummerLayers/CongruentConstants.lean) |
 | InertiaSpecialisation | 2 | [InertiaGenerator/Main](Main.lean) → [InertiaSpecialisation/CommutatorIntersection](../InertiaSpecialisation/CommutatorIntersection.lean) |
 | KummerCharacters | 2 | [InertiaGenerator/Main](Main.lean) → [KummerCharacters/CuspInertia](../KummerCharacters/CuspInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

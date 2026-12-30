@@ -16,17 +16,49 @@ One exit from this directory is [LocalRing](LocalRing.lean), imported by [Pieces
 
 [Base/LocalRing](LocalRing.lean) → [Base/LocalEquations](../../MainTheorem/PiecesTheorem/Base/LocalEquations.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalRing.lean](LocalRing.lean#L140) at line 140
+## Statement of `ore`
 
-~~~lean
-theorem on_val {X : L.Sub ι} (h : On S X) : On S (p.val X) := h.imp fun _ h => ⟨h.1, h.2.1, fun g e => by rw [← p.val_perm, h.2.2 g e]⟩
-~~~
+In this directory, [Base.Divisors](Divisors.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemilocalRing.lean](SemilocalRing.lean#L72) at line 72
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem isFirm_places {L : Lin} [World L] [Sheaves L] [Places L] {k F : SubField L} (h : k.toClass ≤ Neutral) (pack : k.HasPackings) (le : k ≤ F) (s : k.Swaps F)
-~~~
+- $( m : g \in G )$
+
+- $( x : O )$
+
+The conclusion is
+
+$$
+\exists h \in G , \exists k , x \cdot j \thinspace h = j \thinspace g \cdot j \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ore
+    {g}
+    (m : g ∈ G)
+    (x : O) :
+    ∃ h ∈ G, ∃ k, x * j h = j g * j k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisors"]
+    m1["GenericPoint"]
+    m2["SemilocalRing"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Base.Divisors](Divisors.lean) · [Base.GenericPoint](GenericPoint.lean) · [Base.SemilocalRing](SemilocalRing.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 2 | [Base/LocalRing](LocalRing.lean) → [Base/LocalEquations](../../MainTheorem/PiecesTheorem/Base/LocalEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

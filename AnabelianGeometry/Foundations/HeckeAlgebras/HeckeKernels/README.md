@@ -16,17 +16,50 @@ One exit from this directory is [KernelTrace](KernelTrace.lean), imported by [As
 
 [HeckeKernels/KernelTrace](KernelTrace.lean) → [BaseChange/Main](../../Assembly/BaseChange/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelTrace.lean](KernelTrace.lean#L82) at line 82
+## Statement of `kr_comp_eq_map_kr`
 
-~~~lean
-theorem heckeKernelTrace_of_traceFormula : E0 → ClosureApproximationDescent → E1 → WeightLiftsMatch → TwoPlaceOperatorRelation → DistinctLegsProduct → BaseChangeBasicFacts → BaseChangeAuxiliaryClaim := by
-~~~
+In this directory, [HeckeKernels.Products](Products.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L58) at line 58
+- $( l )$
 
-~~~lean
-theorem hecke_properties_of_premises : Lo.ZMu → OrbitSumCombinatorics.SubspaceSumOverFiniteField → G1 → LocalZetaHeckeIdentity → ConstantExtensionBaseChange.TwoPlaceOperatorRelation := by
-~~~
+- $( \Phi : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k \to \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\forall u , \mathsf{kr} \thinspace l \thinspace ( j \thinspace \circ \Phi ) \thinspace u = j \thinspace ( \mathsf{kr} \thinspace l \thinspace \Phi \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kr_comp_eq_map_kr
+    (l)
+    (Φ : Fam ka K k → Om) :
+    ∀ u, kr l (j ∘ Φ) u = j (kr l Φ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumsInFreeVariables"]
+    m1["Products"]
+    m2["Part02"]
+    m3["Part03"]
+    m4["PolarDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.SumsInFreeVariables](../../Statements/BaseChange/SumsInFreeVariables.lean) · [HeckeKernels.Products](Products.lean) · [BaseChange.Part02](../../Assembly/BaseChange/Part02.lean) · [BaseChange.Part03](../../Assembly/BaseChange/Part03.lean) · [ConstantExtension.PolarDivisor](../../Curves/ConstantExtension/PolarDivisor.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 7 | [HeckeKernels/KernelTrace](KernelTrace.lean) → [BaseChange/Main](../../Assembly/BaseChange/Main.lean) |
 | TraceFormula | 6 | [HeckeKernels/BiInvariance](BiInvariance.lean) → [SpectralComparison/TwoLegs](../../TraceFormula/SpectralComparison/TwoLegs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RetractionInequality/Main](RetractionInequality
 
 [RetractionInequality/Main](RetractionInequality/Main.lean) → [Congruence/Main](../../../Congruence/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RetractionInequality/Main.lean](RetractionInequality/Main.lean#L98) at line 98
+## Statement of `move_apply`
 
-~~~lean
-theorem dot_le_of_true (r : On Rᶜ Y) (y : A.S.V.Subsheaf Y) {α a} (n : Nef α) (n' : Nef ((a, 0) - α)) :
-~~~
+In this directory, [ValuationExtension.Retraction](Retraction.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compositum/Main.lean](Compositum/Main.lean#L46) at line 46
+- $( g )$
 
-~~~lean
-theorem exists_values [Countable I] [Countable V] (h : ∀ i, finitary (A i)) : ∃ (C : Type) (_ : Countable C) (val : ∀ t : Tests L, Model A V t → C → ℝ),
-~~~
+The conclusion is
+
+$$
+s . \mathsf{move} \thinspace g \thinspace X = \mathsf{perm} \thinspace g \thinspace ( s \thinspace ( \mathsf{perm} \thinspace g^{-1} \thinspace X ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_apply
+    (g) :
+    s.move g X = perm g (s (perm g⁻¹ X))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Retraction"]
+    m2["UltraproductSubfields"]
+    m3["CountableParts"]
+    m4["Retraction<br/>Inequality.Defs"]
+    m5["SecondReduction.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Basic](../../../../MaassForms/RichFields/Basic.lean) · [ValuationExtension.Retraction](Retraction.lean) · [RichFields.UltraproductSubfields](../../../../MaassForms/RichFields/UltraproductSubfields.lean) · [Galois.CountableParts](../../Orbits/Galois/CountableParts.lean) · [RetractionInequality.Defs](RetractionInequality/Defs.lean) · [SecondReduction.Defs](../../Defs.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [ValuationExtension/Retraction](Retraction.lean) → [SecondReduction/Defs](../../Defs.lean) |
 | HybridCorrelationCriterion | 1 | [ValuationExtension/Retraction](Retraction.lean) → [Degenerations/DegenerationExistence](../../../HybridCorrelationCriterion/Degenerations/DegenerationExistence.lean) |
 | Main.lean | 1 | [Compositum/Main](Compositum/Main.lean) → [SecondReduction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

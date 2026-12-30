@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Parameters/Archi
 
 [Irreducible/Main](Main.lean) → [Archimedean/Algebraic](../../Parameters/Archimedean/Algebraic.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `exists_eq_character`
 
-~~~lean
-theorem parameter_algebraic {P : Multiset (ℤ × ℝ)}
-~~~
+In this directory, [Irreducible.Diagonal](Diagonal.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterProducts.lean](CharacterProducts.lean#L117) at line 117
+- $\lbrace \chi : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_monomial [IsAlgClosed Ω] (a b : ℕ) : ∃ H Ψ, IsLine T σ H (w * a + w * b) Ψ fun k => ψ k ^ a * conj (ψ k) ^ b := by
-~~~
+- $( \mathsf{cont} : \mathsf{Continuous} \thinspace \chi )$
+
+- $( \mathsf{zero} : \chi \thinspace 0 = 1 )$
+
+- $( \mathsf{add} : \forall s \thinspace t , \chi \thinspace ( s + t ) = \chi \thinspace s \cdot \chi \thinspace t )$
+
+The conclusion is
+
+$$
+\exists a , \chi = \mathsf{character} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_character
+    {χ : ℂ → ℂ}
+    (cont : Continuous χ)
+    (zero : χ 0 = 1)
+    (add : ∀ s t, χ (s + t) = χ s * χ t) :
+    ∃ a, χ = character a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexCharacters"]
+    m1["Diagonal"]
+    m2["MatrixCoefficient"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Infinity.ComplexCharacters](../ComplexCharacters.lean) · [Irreducible.Diagonal](Diagonal.lean) · [WeilGroups.MatrixCoefficient](../../WeilGroups/MatrixCoefficient.lean) · [Irreducible.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTate | 4 | [Irreducible/Main](Main.lean) → [HodgeTate/RealisedAngles](../../HodgeTate/RealisedAngles.lean) |
 | Parameters | 1 | [Irreducible/Main](Main.lean) → [Archimedean/Algebraic](../../Parameters/Archimedean/Algebraic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

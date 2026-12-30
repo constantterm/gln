@@ -16,17 +16,42 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Kernel/Theorems](Theorems.lean) → [Cover/Kernels](../../Cover/Kernels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueField.lean](ResidueField.lean#L37) at line 37
+## Statement of `agree_iff`
 
-~~~lean
-theorem PreDisc.constResidue (g : Δ.Generated) (h : ∃ᶠ β in Profile.thin σ, ConstReduction (Δ.K β)) : ConstResidue F := by
-~~~
+In this directory, [Kernel.AgreementSubfield](AgreementSubfield.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [ThinJetValues.lean](ThinJetValues.lean#L120) at line 120
+The conclusion is
 
-~~~lean
-theorem thin_layers : ∃ L : ConstSubfield F, (∀ P, DefinedOver L (Δ.K P)) ∧ ∀ a : 𝒪 F, (a : F) ∈ L → ∀ ε > 0, ∀ᶠ β in Profile.thin σ, ∀ B,
-~~~
+$$
+\mathsf{Agree} \thinspace x \thinspace y \thinspace N \thinspace \varepsilon \thinspace b \leftrightarrow N \thinspace \varepsilon \thinspace ( x \thinspace b - y \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem agree_iff :
+    Agree x y N ε b ↔ N ε (x b - y b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AgreementSubfield"]
+    m2["Main"]
+    m3["JetLayerRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Subfield.Defs](../../Specialisation/Subfield/Defs.lean) · [Kernel.AgreementSubfield](AgreementSubfield.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [Kernel.JetLayerRanks](JetLayerRanks.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equation | 1 | [Kernel/Theorems](Theorems.lean) → [Equation/Basic](../Equation/Basic.lean) |
 | GreenMeasure | 1 | [Kernel/Theorems](Theorems.lean) → [GreenMeasure/LatticeMeasure](../GreenMeasure/LatticeMeasure.lean) |
 | TheoremOfTheSquare | 1 | [Kernel/Theorems](Theorems.lean) → [PowerSeries/Parallelogram](../../TheoremOfTheSquare/PowerSeries/Parallelogram.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

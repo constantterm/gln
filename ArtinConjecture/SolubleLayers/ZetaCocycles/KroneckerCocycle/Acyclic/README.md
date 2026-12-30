@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ZetaCocycles/Kro
 
 [Acyclic/Main](Main.lean) → [KroneckerCocycle/Acyclic](../Acyclic.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `eqn_unit`
 
-~~~lean
-theorem torsion_cm (hc : ∀ z, ∃ i, emb X.Φ z ∈ (c i).tube) (hy : IsOfFinOrder y) (l : L) (r : ℕ) (f : List I → (n × X.Φ → ℂ) → ℂ)
-~~~
+In this directory, [Acyclic.BundleSections](BundleSections.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicativeCharacter.lean](MultiplicativeCharacter.lean#L89) at line 89
+- $( \mathsf{hx} : x \in D )$
 
-~~~lean
-theorem far_mult (hL : X.IsLevel L) {y : AddChar L ℂ} (t : Triv y L') (hw : w ∈ X.mult)
-~~~
+The conclusion is
+
+$$
+v \thinspace ( \mathsf{eqn} \thinspace l \thinspace x ) = 1 \leftrightarrow \forall c \in l , v \thinspace ( c . f \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqn_unit
+    (hx : x ∈ D) :
+    v (eqn l x) = 1 ↔ ∀ c ∈ l, v (c.f x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CechAnnihilator"]
+    m1["BundleSections"]
+    m2["Main"]
+    m3["MultiplicativeCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Acyclic.CechAnnihilator](CechAnnihilator.lean) · [Acyclic.BundleSections](BundleSections.lean) · [Acyclic.Main](Main.lean) · [Acyclic.MultiplicativeCharacter](MultiplicativeCharacter.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Acyclic.lean | 2 | [Acyclic/Main](Main.lean) → [KroneckerCocycle/Acyclic](../Acyclic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

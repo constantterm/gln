@@ -16,17 +16,47 @@ One exit from this directory is [Representatives](Representatives.lean), importe
 
 [Ultraproduct/Representatives](Representatives.lean) → [Flat/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Representatives.lean](Representatives.lean#L24) at line 24
+## Statement of `nonneg_of_mono`
 
-~~~lean
-theorem Twist.exists_class (t : Twist F 𝓕) (d : F.IsTrue D) : ∃ D' : t.lim.SurfaceClass, t.lim.IsTrue D' ∧ Shorter _ _ D' D ∧
-~~~
+In this subtree, [Representatives.Positivity](Representatives/Positivity.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L22) at line 22
+- $( p : 0 \le a )$
 
-~~~lean
-theorem nonempty_twist (Φ : A.Flow) (𝓕 : Family F.V) : Nonempty (Twist F 𝓕) := by
-~~~
+The conclusion is
+
+$$
+0 \le f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_of_mono
+    (p : 0 ≤ a) :
+    0 ≤ f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NefAdjoint"]
+    m1["Positivity"]
+    m2["Representatives.Classes"]
+    m3["BaseChange.Classes"]
+    m4["Representatives"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BaseChange.NefAdjoint](../../BaseChange/NefAdjoint.lean) · [Representatives.Positivity](Representatives/Positivity.lean) · [Representatives.Classes](Representatives/Classes.lean) · [BaseChange.Classes](../../BaseChange/Classes.lean) · [Ultraproduct.Representatives](Representatives.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Ultraproduct/Representatives](Representatives.lean) → [Flat/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

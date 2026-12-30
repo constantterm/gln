@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Automorphy/Alg
 
 [WeightCharacter/Basic](Basic.lean) → [AlgebraicModule/IwahoriAction](../../../../AllFieldsProofs/EveryField/Automorphy/AlgebraicModule/IwahoriAction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L141) at line 141
+## Statement of `evalAtWeight_mul`
 
-~~~lean
-theorem pow_dvd_wpow_sub_one_of_norm_le {z : K} (h : ‖z - 1‖ ≤ (p : ℝ)⁻¹ ^ (e + 1)) : (p : R) ^ (e + 1) ∣ characterPow s R z - 1 := by
-~~~
+In this directory, [WeightCharacter.Basic](Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallLattice.lean](SmallLattice.lean#L144) at line 144
+- $( h : \forall e , \exists Q , \mathsf{Near} \thinspace K \thinspace e \thinspace \varphi \thinspace Q )$
 
-~~~lean
-theorem exists_unit {a : PadicAlgCl p} (m : a ∈ Q2 p) (ne : a ≠ 0) : ∃ k : ℤ, ‖(a * (p : PadicAlgCl p) ^ k) ^ (p ^ 2 - 1) - 1‖ ≤ (p : ℝ)⁻¹ := by
-~~~
+- $( k : \forall e , \exists Q , \mathsf{Near} \thinspace K \thinspace e \thinspace \psi \thinspace Q )$
+
+The conclusion is
+
+$$
+\mathsf{atW} \thinspace K \thinspace R \thinspace ( \varphi \cdot \psi ) = \mathsf{atW} \thinspace K \thinspace R \thinspace \varphi \cdot \mathsf{atW} \thinspace K \thinspace R \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalAtWeight_mul
+    (h : ∀ e, ∃ Q, Near K e φ Q)
+    (k : ∀ e, ∃ Q, Near K e ψ Q) :
+    atW K R (φ * ψ) = atW K R φ * atW K R ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictedSeries"]
+    m1["Basic"]
+    m2["Action"]
+    m3["IwahoriAction"]
+    m4["TaylorCoefficients"]
+    m5["BoundedSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCharacter.RestrictedSeries](RestrictedSeries.lean) · [WeightCharacter.Basic](Basic.lean) · [IwahoriHecke.Action](../IwahoriHecke/Action.lean) · [AlgebraicModule.IwahoriAction](../../../../AllFieldsProofs/EveryField/Automorphy/AlgebraicModule/IwahoriAction.lean) · [Determinant.TaylorCoefficients](../../Automorphy/CriticalPoints/Determinant/TaylorCoefficients.lean) · [Measure.BoundedSets](../Measure/BoundedSets.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Measure | 2 | [WeightCharacter/Basic](Basic.lean) → [Measure/BoundedSets](../Measure/BoundedSets.lean) |
 | Analyticity | 1 | [WeightCharacter/RestrictedSeries](RestrictedSeries.lean) → [Analyticity/Interpolation](../Analyticity/Interpolation.lean) |
 | Block | 1 | [WeightCharacter/SmallLattice](SmallLattice.lean) → [Block/LocalValuation](../Block/LocalValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

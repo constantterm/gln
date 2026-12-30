@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Units/ScalarEqua
 
 [FrobeniusStructures/Main](Main.lean) → [ScalarEquation/UniversalFamily](../ScalarEquation/UniversalFamily.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `derivative_dp`
 
-~~~lean
-theorem HasFrobenius.rational (h : HasFrobenius Y) {d : ℤ_[p][X]} {P : Matrix ι ι ℤ_[p][X]} (hd : IsUnit (d.coeff 0)) (hP : IsUnit (P.det.coeff 0))
-~~~
+In this directory, [FrobeniusStructures.Taylor](Taylor.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transport.lean](Transport.lean#L63) at line 63
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem hasFrobenius_near (Φ : Crystal T) (e : algebraMap _ _ c = α) (I : Inside T.q α) : HasFrobenius (T.near I).fund := by
-~~~
+The conclusion is
+
+$$
+\mathsf{derivative} \thinspace ( \mathsf{dp} \thinspace \delta \thinspace ( n + 1 ) ) = \mathsf{derivative} \thinspace \delta \cdot \mathsf{dp} \thinspace \delta \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivative_dp
+    (n : ℕ) :
+    derivative (dp δ (n + 1)) = derivative δ * dp δ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPoint"]
+    m1["Taylor"]
+    m2["Overconvergence"]
+    m3["Main"]
+    m4["Transport"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Overconvergent.FixedPoint](../../Frobenius/Overconvergent/FixedPoint.lean) · [FrobeniusStructures.Taylor](Taylor.lean) · [FrobeniusStructures.Overconvergence](Overconvergence.lean) · [Overconvergent.Main](../../Frobenius/Overconvergent/Main.lean) · [FrobeniusStructures.Transport](Transport.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ScalarEquation | 1 | [FrobeniusStructures/Main](Main.lean) → [ScalarEquation/UniversalFamily](../ScalarEquation/UniversalFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

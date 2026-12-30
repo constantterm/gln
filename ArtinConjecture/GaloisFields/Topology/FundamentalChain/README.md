@@ -16,17 +16,58 @@ One exit from this directory is [OrbitCombinatoricsSupport](OrbitCombinatoricsSu
 
 [FundamentalChain/OrbitCombinatoricsSupport](OrbitCombinatoricsSupport.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrbitCombinatoricsSupport.lean](OrbitCombinatoricsSupport.lean#L47) at line 47
+## Statement of `mem_hits_iff_mem_covers`
 
-~~~lean
-theorem ArtinGalois.FineFundamentalChainCap.orbitCombinatorics_support_holds : ArtinGalois.FineFundamentalChainCap.CombinatorialChainWithSupport := ArtinGaloisProofs.OrbitCombinatoricsSupport.orbitCombi…
-~~~
+In this directory, [FundamentalChain.OrbitCombinatorics](OrbitCombinatorics.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitCombinatorics.lean](OrbitCombinatorics.lean#L201) at line 201
+- $\lbrace \rho : \mathsf{Fin} \thinspace ( \mathsf{Fintype} . \mathsf{card} \thinspace X . \iota ) \to X . Z \rbrace$
 
-~~~lean
-theorem ArtinGalois.SmallTriangulationOrientation.comb_holds : ArtinGalois.SmallTriangulationOrientation.Comb := ArtinGaloisProofs.z4comb.comb
-~~~
+- $( h \rho : \rho \in T )$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+- $( z : X . Z )$
+
+The conclusion is
+
+$$
+g \in \mathsf{hits} \thinspace X \thinspace \rho \thinspace z \leftrightarrow \mathsf{tr} \thinspace X \thinspace g^{-1} \thinspace \rho \in \mathsf{covers} \thinspace X \thinspace T \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hits_iff_mem_covers
+    {ρ : Fin (Fintype.card X.ι) → X.Z}
+    (hρ : ρ ∈ T)
+    (g : GL (Fin N) K)
+    (z : X.Z) :
+    g ∈ hits X ρ z ↔ tr X g⁻¹ ρ ∈ covers X T z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeCycle"]
+    m1["OrbitCombinatorics"]
+    m2["TruncationTriangulation"]
+    m3["CycleGeometry"]
+    m4["OrbitCombinatorics<br/>Support"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativeHomology.RelativeCycle](../RelativeHomology/RelativeCycle.lean) · [FundamentalChain.OrbitCombinatorics](OrbitCombinatorics.lean) · [Triangulation.TruncationTriangulation](../../Statements/Triangulation/TruncationTriangulation.lean) · [CapProduct.CycleGeometry](../CapProduct/CycleGeometry.lean) · [FundamentalChain.OrbitCombinatoricsSupport](OrbitCombinatoricsSupport.lean) · [PoincareDuality.Main](../PoincareDuality/Main.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 1 | [FundamentalChain/OrbitCombinatorics](OrbitCombinatorics.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | RelativeChains | 1 | [FundamentalChain/OrbitCombinatoricsSupport](OrbitCombinatoricsSupport.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) |
 | SolubleLayers | 1 | [FundamentalChain/OrbitCombinatorics](OrbitCombinatorics.lean) → [RelativeCycles/BumpFunction](../../../SolubleLayers/LinearMethod/RelativeCycles/BumpFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

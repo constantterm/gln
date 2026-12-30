@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [StripIdentity/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `prod_roots`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityTemperedGeneric.xStripId9c_holds : ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityTemperedGeneric.XStripId9c := by
-~~~
+In this directory, [StripIdentity.CharpolyRoots](CharpolyRoots.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedGamma.lean](UnramifiedGamma.lean#L8) at line 8
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityDualRank.xStripId9b_holds : ArtinGalois.AutomorphicHeckeAnalysis.StripIdentityDualRank.XStripId9b := by
-~~~
+- $( Z : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+Z . \mathsf{charpoly} . \mathsf{roots} . \mathsf{prod} = Z . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prod_roots
+    {N : ℕ}
+    (Z : Matrix (Fin N) (Fin N) ℂ) :
+    Z.charpoly.roots.prod = Z.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersInOpenSubgroup"]
+    m1["CharpolyRoots"]
+    m2["StripIdentity"]
+    m3["Measurability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Slopes.PowersInOpenSubgroup](../../PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) · [StripIdentity.CharpolyRoots](CharpolyRoots.lean) · [LocalMeans.StripIdentity](../../Statements/LocalMeans/StripIdentity.lean) · [StripIdentity.Measurability](Measurability.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [StripIdentity/UnramifiedGamma](UnramifiedGamma.lean) → [EpsilonFactors/GammaHolomorphy](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/GammaHolomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

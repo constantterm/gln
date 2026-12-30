@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SimpleFactors/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `mem_cap_iff₂`
 
-~~~lean
-theorem genericPointBlockLemma_holds : GenericPointBlockLemma := by
-~~~
+In this directory, [SimpleFactors.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L151) at line 151
+- $\lbrace \mathsf{La} : \mathsf{Submodule} \thinspace k \thinspace V \rbrace$
 
-~~~lean
-theorem subquotientProperties_of_count : SubquotientProperties := by
-~~~
+- $\lbrace W : \mathsf{Submodule} \thinspace K \thinspace V \rbrace$
+
+- $\lbrace v : V \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{cap} \thinspace \mathsf{La} \thinspace W \leftrightarrow v \in \mathsf{La} \land v \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cap_iff₂
+    {La : Submodule k V}
+    {W : Submodule K V}
+    {v : V} :
+    v ∈ cap La W ↔ v ∈ La ∧ v ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["SimpleFactors.Main"]
+    m2["BlocksAndHolonomy.Main"]
+    m3["ThickLeaves.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SimpleFactors.Count](Count.lean) · [SimpleFactors.Main](Main.lean) · [BlocksAndHolonomy.Main](../Main.lean) · [ThickLeaves.Main](../../ThickLeaves/Main.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SimpleFactors/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [BaseCase](BaseCase.lean), imported by [Unipoten
 
 [FiniteIndexSubgroup/BaseCase](BaseCase.lean) → [Assembly/Main](../Assembly/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BaseCase.lean](BaseCase.lean#L6) at line 6
+## Statement of `g1_zero`
 
-~~~lean
-theorem g1_of (au : S.CompactAutomorphismMultiplier) (lg : ∀ (p : ℕ) [Fact p.Prime], ∃ f : ℤ_[p]ˣ →* Multiplicative ℤ_[p], Continuous f ∧ ∀ u, f u = 1 ↔ IsOfFinOrder u) (wr : QuotientUnramifiedProP) : G…
-~~~
+In this directory, [FiniteIndexSubgroup.Part01](Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L66) at line 66
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem geometricGroupStatement_ne_zero_of_eq_one (g1 : GeometricGroupStatement (· = 1)) : GeometricGroupStatement (· ≠ 0) := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( 0 : \mathbb{C} \mathbf{N1} [ p ] ) \in \mathsf{rt} \thinspace ( 1 : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{Q} \mathbf{N1} [ p ] )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g1_zero
+    (p : ℕ)
+    [Fact p.Prime] :
+    (0 : ℂ_[p]) ∈ rt (1 : Matrix (Fin 1) (Fin 1) ℚ_[p])
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupStatements"]
+    m1["FiniteIndex<br/>Subgroup.Part01"]
+    m2["Steps.Part01"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AffineAction.GroupStatements](../../GroupStatements.lean) · [FiniteIndexSubgroup.Part01](Part01.lean) · [Steps.Part01](../../../CyclotomicWeights/Steps/Part01.lean) · [FiniteIndexSubgroup.Part02](Part02.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [FiniteIndexSubgroup/BaseCase](BaseCase.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

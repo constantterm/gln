@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Averaging/Descen
 
 [Edge/Defs](Defs.lean) → [DescentVariety/Defs](../DescentVariety/Defs.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `exists_dehom`
 
-~~~lean
-structure IsJets (L : Fin s → X.System (Fin 2)) (I : Ideal X.A) (J : GrMod X.deg C) : Prop where
-~~~
+In this directory, [Edge.ProductOfLines](ProductOfLines.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( p : \mathsf{MvPolynomial} \thinspace \sigma \thinspace k )$
 
-~~~lean
-theorem exists_edge {k : Type} [Field k] {X : Variety k} [X.Projective] {s : ℕ} (L : Fin s → X.System (Fin 2)) (I : Ideal X.A) [X.Homog I]
-~~~
+The conclusion is
+
+$$
+\exists q : ( \mathsf{lines} \thinspace k \thinspace \sigma ) . \mathsf{Form} , \mathsf{dehom} \thinspace q . \mathsf{val} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dehom
+    (p : MvPolynomial σ k) :
+    ∃ q : (lines k σ).Form, dehom q.val = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["ProductOfLines"]
+    m2["ClosureCurve"]
+    m3["Main"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Variety.Constructions](../../Variety/Constructions.lean) · [Edge.ProductOfLines](ProductOfLines.lean) · [Edge.ClosureCurve](ClosureCurve.lean) · [Edge.Main](Main.lean) · [Varieties.Defs](../../../Varieties/Defs.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DescentVariety | 1 | [Edge/Defs](Defs.lean) → [DescentVariety/Defs](../DescentVariety/Defs.lean) |
 | RoofCube.lean | 1 | [Edge/Main](Main.lean) → [Averaging/RoofCube](../RoofCube.lean) |
 | SheavesOverRoots.lean | 1 | [Edge/GradedExtension](GradedExtension.lean) → [Averaging/SheavesOverRoots](../SheavesOverRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

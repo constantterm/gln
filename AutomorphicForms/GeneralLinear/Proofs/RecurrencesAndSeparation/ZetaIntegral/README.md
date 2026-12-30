@@ -16,17 +16,55 @@ One exit from this directory is [Local](Local.lean), imported by [GeneralLinear/
 
 [ZetaIntegral/Local](Local.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L9) at line 9
+## Statement of `ev_add`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → RaySeriesSumClosure → ZetaIntegralFiniteDecomposition → ZetaIntegralUnipotentReduction → TorusIntegralRaySeries → LocalZetaIntegralRaySerie…
-~~~
+In this directory, [ZetaIntegral.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation.lean](Translation.lean#L25) at line 25
+- $( \mathsf{Bs} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → LocalZetaFunction.…
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( x \thinspace y : v . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace v \thinspace ( x + y ) = \mathsf{ev} \thinspace v \thinspace x + \mathsf{ev} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    (Bs : AdeleComponentProperties k)
+    (v : Pl k)
+    (x y : v.adicCompletion k) :
+    ev v (x + y) = ev v x + ev v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Whittaker"]
+    m1["Main"]
+    m2["UnipotentCoefficients"]
+    m3["TorusValues"]
+    m4["Nonvanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ZetaIntegral.Whittaker](Whittaker.lean) · [ZetaIntegral.Main](Main.lean) · [Classes.UnipotentCoefficients](../../LocalZetaFunction/Classes/UnipotentCoefficients.lean) · [RankinSelbergHolomorphy.TorusValues](../../EigenvectorFromZeros/RankinSelbergHolomorphy/TorusValues.lean) · [WhittakerGrowth.Nonvanishing](../../EigenvectorFromZeros/WhittakerGrowth/Nonvanishing.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriForms | 2 | [ZetaIntegral/SphereVolume](SphereVolume.lean) → [TateIntegrals/ShellSum](../../IwahoriForms/TateIntegrals/ShellSum.lean) |
 | WhittakerFunctions | 2 | [ZetaIntegral/Main](Main.lean) → [WhittakerFunctions/UnipotentConjugation](../WhittakerFunctions/UnipotentConjugation.lean) |
 | ClassAdmissibility | 1 | [ZetaIntegral/Main](Main.lean) → [ClassAdmissibility/ClosureUnderTranslation](../../ClassAdmissibility/ClosureUnderTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

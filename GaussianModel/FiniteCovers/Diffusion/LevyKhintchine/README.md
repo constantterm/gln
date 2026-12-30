@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Dif
 
 [LevyKhintchine/Main](Main.lean) → [Diffusion/ConeProfiles](../ConeProfiles.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `square_shift`
 
-~~~lean
-theorem Explicit.energy_le (e : Explicit S κ) (b : ℝ) : ∃ C > 0, ∃ b', ∀ (α : Z → ℝ) (M : ℝ), IsOpenProfile α → α ≤ 1 →
-~~~
+In this directory, [LevyKhintchine.MeanSquareTranslation](MeanSquareTranslation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunctionEnergy.lean](TestFunctionEnergy.lean#L93) at line 93
+- $( x )$
 
-~~~lean
-theorem energy_le_of_weil (g : S.Gives 𝓔) (b : ℝ) : ∃ ϑ ∈ flowTestFunctions Z, 0 ≤ ϑ ∧ ∃ C ≥ 0, ∀ α c, IsOpenProfile α → Within b α →
-~~~
+The conclusion is
+
+$$
+\mathsf{square} \thinspace ( \mathsf{shift} \thinspace x \thinspace f ) = \mathsf{square} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem square_shift
+    (x) :
+    square (shift x f) = square f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateIdentity"]
+    m1["MeanSquareTranslation"]
+    m2["TestFunctionEnergy"]
+    m3["QuadraticForm"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LevyKhintchine.ApproximateIdentity](ApproximateIdentity.lean) · [LevyKhintchine.MeanSquareTranslation](MeanSquareTranslation.lean) · [LevyKhintchine.TestFunctionEnergy](TestFunctionEnergy.lean) · [LevyKhintchine.QuadraticForm](QuadraticForm.lean) · [LevyKhintchine.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConeProfiles.lean | 1 | [LevyKhintchine/Main](Main.lean) → [Diffusion/ConeProfiles](../ConeProfiles.lean) |
 | CostFunction | 1 | [LevyKhintchine/Main](Main.lean) → [Locality/CellSeparation](../../CostFunction/Locality/CellSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

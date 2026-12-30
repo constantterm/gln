@@ -16,17 +16,52 @@ One exit from this directory is [FramesAndShears](FramesAndShears.lean), importe
 
 [MonomialMoves/FramesAndShears](FramesAndShears.lean) → [EqualityCaseToChain/Chain](../../Heights/EqualityCaseToChain/Chain.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FramesAndShears.lean](FramesAndShears.lean#L100) at line 100
+## Statement of `Rep.fam`
 
-~~~lean
-theorem tens_map (f : S →+* S') : Aff.map f (tens t u : Aff (LtJ g δ J) C S) = tens (t.map f) (f u) := Aff.ext (by
-~~~
+In this directory, [MonomialMoves.MatricesOfFunctions](MatricesOfFunctions.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatricesOfFunctions.lean](MatricesOfFunctions.lean#L140) at line 140
+- $( r : \mathsf{Rep} \thinspace e \thinspace t \thinspace \theta )$
 
-~~~lean
-theorem Rep.up {t : Mat c.cov.S ι ι} {θ} (r : Rep e t θ) (r' : Rep e' t θ) (G : c.cov.Good e') (f : Fam e y) {o} (q : c.S.AsymptoticMatrixCondition (upM (ι.mul c.β) e' e (blk _ e o))) :
-~~~
+- $( G : c . \mathsf{cov} . \mathsf{Good} \thinspace e )$
+
+The conclusion is
+
+$$
+\mathsf{Fam} \thinspace e \thinspace ( \mathsf{mv} \thinspace e \thinspace t \thinspace y ) \leftrightarrow \mathsf{Fam} \thinspace e \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rep.fam
+    (r : Rep e t θ)
+    (G : c.cov.Good e) :
+    Fam e (mv e t y) ↔ Fam e y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteType"]
+    m1["MatricesOfFunctions"]
+    m2["DividedPowerSeries"]
+    m3["Main"]
+    m4["Sizes"]
+    m5["TwoSidesTestPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MonomialMoves.FiniteType](FiniteType.lean) · [MonomialMoves.MatricesOfFunctions](MatricesOfFunctions.lean) · [MonomialMoves.DividedPowerSeries](DividedPowerSeries.lean) · [ModuleSystems.Main](../../../JetModuleSystems/ModuleSystems/Main.lean) · [MonomialMoves.Sizes](Sizes.lean) · [EqualityCaseOverField.TwoSidesTestPoints](../../Heights/EqualityCaseOverField/TwoSidesTestPoints.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 7 | [MonomialMoves/MatricesOfFunctions](MatricesOfFunctions.lean) → [LocalValues/LowFamiliesEnv](../../Families/LocalValues/LowFamiliesEnv.lean) |
 | Algebra | 4 | [MonomialMoves/CentralMaps](CentralMaps.lean) → [AdditionLaw/Main](../../Algebra/AdditionLaw/Main.lean) |
 | FormalGeometry | 2 | [MonomialMoves/FramesAndShears](FramesAndShears.lean) → [NodeJets/ScalingComplement](../../FormalGeometry/NodeJets/ScalingComplement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [AlmostEverywhereIntegral](AlmostEverywhereInteg
 
 [MatrixComponents/AlmostEverywhereIntegral](AlmostEverywhereIntegral.lean) → [LocalComponents/FactorisedWhittaker](../../AutomorphicForms/LocalComponents/FactorisedWhittaker.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlmostEverywhereIntegral.lean](AlmostEverywhereIntegral.lean#L55) at line 55
+## Statement of `exists_eq_or_eq_conjOf_of_mem_placesAbove`
 
-~~~lean
-theorem conjugateWhittakerFunction_congr (w : RamanujanSelberg.Pl k) (Wf Wf' : ∀ w : RamanujanSelberg.Pl k, GL (Fin N) (w.adicCompletion k) → ℂ)
-~~~
+In this directory, [MatrixComponents.LocalInclusion](LocalInclusion.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalInclusion.lean](LocalInclusion.lean#L93) at line 93
+- $\lbrace E_{0} : \mathsf{Finset} \thinspace ( \mathsf{places} \thinspace k ) . V \rbrace$
 
-~~~lean
-theorem good_sum_local_rightTranslate (E₀ : Finset (places k).V) (φ : RamanujanSelberg.G k N → ℂ) (hφ : IsKFiniteUnramifiedOff E₀ φ) (w : RamanujanSelberg.Pl k) (hw : w ∈ FinitePlacesOver E₀)
-~~~
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( \mathsf{hw} : w \in \mathbf{N2} \thinspace E_{0} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `FinitePlacesOver`.
+
+The conclusion is
+
+$$
+\exists v \in E_{0} , w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_or_eq_conjOf_of_mem_placesAbove
+    {E₀ : Finset (places k).V}
+    {w : RamanujanSelberg.Pl k}
+    (hw : w ∈ FinitePlacesOver E₀) :
+    ∃ v ∈ E₀, w = v.1 ∨ w = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelSubgroupTopology"]
+    m1["LocalInclusion"]
+    m2["LeftEquivariance"]
+    m3["MultiplicityOne"]
+    m4["FactorisedWhittaker"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ApproximateIdentity.LevelSubgroupTopology](../../AutomorphicForms/ApproximateIdentity/LevelSubgroupTopology.lean) · [MatrixComponents.LocalInclusion](LocalInclusion.lean) · [WhittakerCoefficients.LeftEquivariance](../../AutomorphicForms/WhittakerCoefficients/LeftEquivariance.lean) · [TensorProductTheorem.MultiplicityOne](../../Statements/TensorProductTheorem/MultiplicityOne.lean) · [LocalComponents.FactorisedWhittaker](../../AutomorphicForms/LocalComponents/FactorisedWhittaker.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [MatrixComponents/AlmostEverywhereIntegral](AlmostEverywhereIntegral.lean) → [LocalComponents/FactorisedWhittaker](../../AutomorphicForms/LocalComponents/FactorisedWhittaker.lean) |
 | SolubleLayers | 1 | [MatrixComponents/Extensionality](Extensionality.lean) → [LocalIntegrals/InertCutoff](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/InertCutoff.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

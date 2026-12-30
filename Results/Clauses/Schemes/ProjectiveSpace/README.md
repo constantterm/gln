@@ -16,17 +16,49 @@ One exit from this directory is [GenericSmoothness](GenericSmoothness.lean), imp
 
 [ProjectiveSpace/GenericSmoothness](GenericSmoothness.lean) → [ProperMotives/AlgebraicCorrespondences](../../../AllFields/ProperMotives/AlgebraicCorrespondences.lean) → [ProperMotives/Main](../../../AllFields/ProperMotives/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [GenericSmoothness.lean](GenericSmoothness.lean#L11) at line 11
+## Statement of `exists_mem`
 
-~~~lean
-theorem isPure_of_dimension (K : Type) [Field K] [PerfectField K] (d : ℕ) (Z : Scheme.{0}) (z : Z ⟶ Spec (.of K)) [IsIntegral Z] :
-~~~
+In this directory, [ProjectiveSpace.ComponentsAndSheets](ComponentsAndSheets.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearSegreMaps.lean](LinearSegreMaps.lean#L256) at line 256
+- $( x : T )$
 
-~~~lean
-theorem st_maps : St_maps := fun R _ => ⟨fun _ _ _ M f => LinearSegreMaps.linear M f, fun _ _ _ f g h _ σ => LinearSegreMaps.segre f g h σ,
-~~~
+Here $\mathbf{N1}$ denotes `irreducibleComponents`.
+
+The conclusion is
+
+$$
+\exists C : \mathbf{N1} \thinspace T , x \in C . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem
+    (x : T) :
+    ∃ C : irreducibleComponents T, x ∈ C.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComponentsAndSheets"]
+    m2["GeometricSteps"]
+    m3["Modifications"]
+    m4["ChowUnconditionalSteps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TopForms.Statement](../../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) · [ProjectiveSpace.ComponentsAndSheets](ComponentsAndSheets.lean) · [Correspondences.GeometricSteps](../../Motives/Correspondences/GeometricSteps.lean) · [ProperCorrespondences.Modifications](../../../AllFields/ProperCorrespondences/Modifications.lean) · [Correspondences.ChowUnconditionalSteps](../../Motives/Correspondences/ChowUnconditionalSteps.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 9 | [ProjectiveSpace/ComponentsAndSheets](ComponentsAndSheets.lean) → [Correspondences/ChowUnconditionalSteps](../../Motives/Correspondences/ChowUnconditionalSteps.lean) |
 | AllFields | 5 | [ProjectiveSpace/GenericSmoothness](GenericSmoothness.lean) → [ProperMotives/AlgebraicCorrespondences](../../../AllFields/ProperMotives/AlgebraicCorrespondences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

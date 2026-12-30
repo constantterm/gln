@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [AbelianVarie
 
 [NumericalBounds/Part01](Part01.lean) → [UniformBounds/RelativeMain](../../RelativeMain.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L86) at line 86
+## Statement of `two_mul_ack_five_le_ack_seven`
 
-~~~lean
-theorem ackermannInequalities_holds₂ : AndrePinkZannierTheory.AckermannInequalities := by
-~~~
+In this directory, [NumericalBounds.Part02](Part02.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L26) at line 26
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem P.num8 : UniformBoundsDef1 := by
-~~~
+- $( \mathsf{hM} : 65536 \le M )$
+
+The conclusion is
+
+$$
+2 \cdot \mathsf{ack} \thinspace 5 \thinspace ( M + 1065 ) \le \mathsf{ack} \thinspace 7 \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_ack_five_le_ack_seven
+    {M : ℕ}
+    (hM : 65536 ≤ M) :
+    2 * ack 5 (M + 1065) ≤ ack 7 M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Main"]
+    m3["RelativeMain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformBounds.Part01](../../Part01.lean) · [NumericalBounds.Part02](Part02.lean) · [UniformBounds.Main](../../../../ZilberPink/SiegelEffective/UniformBounds/Main.lean) · [UniformBounds.RelativeMain](../../RelativeMain.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeMain.lean | 2 | [NumericalBounds/Part01](Part01.lean) → [UniformBounds/RelativeMain](../../RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

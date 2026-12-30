@@ -16,17 +16,55 @@ One exit from this directory is [Conjugacy](Conjugacy.lean), imported by [Valuat
 
 [Cusps/Conjugacy](Conjugacy.lean) → [DecompositionGroups/Closed](../../Valuations/DecompositionGroups/Closed.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugacy.lean](Conjugacy.lean#L40) at line 40
+## Statement of `actEq`
 
-~~~lean
-theorem placesOverPlaceConjugate_holds : PadicSections.G.AffineCurveCorrespondences.PlacesOverPlaceConjugate := by
-~~~
+In this directory, [Cusps.InertiaLemmas](InertiaLemmas.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaCriterion.lean](InertiaCriterion.lean#L40) at line 40
+- $\lbrace g : \mathsf{HE} . \mathsf{GK} \thinspace K \rbrace$
 
-~~~lean
-theorem inertIffFixesPlaceAndConstants_holds : InertIffFixesPlaceAndConstants := by
-~~~
+- $\lbrace w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $( h : \forall a , g \thinspace a \in w \leftrightarrow a \in w )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{act} \thinspace g \thinspace w = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actEq
+    {g : HE.GK K}
+    {w : ValuationSubring (HE.Cl K)}
+    (h : ∀ a, g a ∈ w ↔ a ∈ w) :
+    HE.act g w = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaAtCusp"]
+    m1["InertiaLemmas"]
+    m2["AutomorphismGroupCompact"]
+    m3["Lemmas"]
+    m4["Tame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cusps.InertiaAtCusp](InertiaAtCusp.lean) · [Cusps.InertiaLemmas](InertiaLemmas.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../LevelZeroDatum/AutomorphismGroupCompact.lean) · [GoodReduction.Lemmas](../../Curves/GoodReduction/Lemmas.lean) · [Ramification.Tame](../../Curves/Ramification/Tame.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [Cusps/Conjugacy](Conjugacy.lean) → [WittVectors/Part03](../../ClassFieldTheory/WittVectors/Part03.lean) |
 | Curves | 1 | [Cusps/InertiaLemmas](InertiaLemmas.lean) → [Ramification/Tame](../../Curves/Ramification/Tame.lean) |
 | NumberFields | 1 | [Cusps/Conjugacy](Conjugacy.lean) → [PlacesAndPrimes/Localization](../../NumberFields/PlacesAndPrimes/Localization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

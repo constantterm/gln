@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Subsheaf
 
 [Untwisting/Main](Main.lean) → [SubsheafSections/LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `exists_step`
 
-~~~lean
-theorem Steady.frequently_raisesSlopes_quotient (s : Steady ξ) (n : Nef ξ) (x : V.Finite X) (z : V.Finite Z) (big : 0 < V.cls Z ⬝ V.cls Z) (c0 : 0 < c) (r0 : 0 < r)
-~~~
+In this directory, [Untwisting.BaseReplacement](BaseReplacement.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LongCuts.lean](LongCuts.lean#L81) at line 81
+- $\lbrace k : \mathsf{SubField} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_norm_le (g : Riemann.Tame 𝓕 G) : ∃ C ≥ 0, ∀ P, Thin 𝓕 P → ∀ j : ℕ, 0 < j →
-~~~
+- $\lbrace K \thinspace X \thinspace W : \mathsf{Sys} \thinspace \Omega \rbrace$
+
+- $( h : K . \mathsf{IsSub} \thinspace k \thinspace ( X \cdot W ) )$
+
+The conclusion is
+
+$$
+\exists S , \mathsf{Step} \thinspace k \thinspace W \thinspace K . \mathsf{rank} \thinspace X \thinspace S \land S . \mathsf{size} = K . \mathsf{size}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_step
+    {k : SubField Ω}
+    {K X W : Sys Ω}
+    (h : K.IsSub k (X * W)) :
+    ∃ S, Step k W K.rank X S ∧ S.size = K.size
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelProduct"]
+    m1["BaseReplacement"]
+    m2["GeneratingCut"]
+    m3["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Untwisting.KernelProduct](KernelProduct.lean) · [Untwisting.BaseReplacement](BaseReplacement.lean) · [RiemannTheorem.GeneratingCut](../RiemannTheorem/GeneratingCut.lean) · [Untwisting.Degree](Degree.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Descent | 1 | [Untwisting/Main](Main.lean) → [SubsheafSections/LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

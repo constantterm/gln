@@ -16,17 +16,53 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [Vojta/Triple
 
 [Elimination/Bounds](Bounds.lean) → [TripleExponential/SectionFormulaAssembly](../Vojta/TripleExponential/SectionFormulaAssembly.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L6) at line 6
+## Statement of `mem_support_taylorMod`
 
-~~~lean
-def elimBound (r m N : ℕ) : ℕ := (r * (m + 1) + 2) * N * (r * m).factorial * (N + 1) ^ (r * m)
-~~~
+In this directory, [Elimination.IndexOfFactor](IndexOfFactor.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L49) at line 49
+- $( q : \mathsf{Ideal} \thinspace ( O \thinspace K \thinspace ( \mathsf{constDepth} \thinspace r \thinspace n ) ) )$
 
-~~~lean
-theorem gridAt (d : ℕ) : GridAt d := results.2.2.2.2 d
-~~~
+- $( F : O \thinspace K \thinspace ( \mathsf{constDepth} \thinspace r \thinspace n ) )$
+
+- $( I : \mathsf{Mon} \thinspace ( \mathsf{constDepth} \thinspace r \thinspace n ) )$
+
+The conclusion is
+
+$$
+I \in ( \mathsf{taylorMod} \thinspace p \thinspace K \thinspace q \thinspace F ) . \mathsf{support} \leftrightarrow D \thinspace p \thinspace K \thinspace I \thinspace F \notin q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_support_taylorMod
+    (q : Ideal (O K (constDepth r n)))
+    (F : O K (constDepth r n))
+    (I : Mon (constDepth r n)) :
+    I ∈ (taylorMod p K q F).support ↔ D p K I F ∉ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IndexOfFactor"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["DerivativeSupported"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Elimination.Statement](Statement.lean) · [Elimination.IndexOfFactor](IndexOfFactor.lean) · [Elimination.Main](Main.lean) · [RelativeDiscriminant.Assembly](../RelativeDiscriminant/Assembly.lean) · [Elimination.DerivativeSupported](DerivativeSupported.lean)
 
 ## Subdirectories
 
@@ -95,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BinaryForm | 1 | [Elimination/Main](Main.lean) → [Certificate/Main](../BinaryForm/Certificate/Main.lean) |
 | RelativeDiscriminant | 1 | [Elimination/Main](Main.lean) → [RelativeDiscriminant/Assembly](../RelativeDiscriminant/Assembly.lean) |
 | TripleExponential | 1 | [Elimination/Bounds](Bounds.lean) → [TripleExponential/Main](../TripleExponential/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

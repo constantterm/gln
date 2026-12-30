@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Jacq
 
 [ShuffleCount/Main](Main.lean) → [JacquetEigenspace/Main](../JacquetEigenspace/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `orbitFlag_zero`
 
-~~~lean
-theorem ArtinGalois.PrincipalSeriesJacquet.principalSeriesEigenspaceDim_holds : ArtinGalois.PrincipalSeriesJacquet.PrincipalSeriesEigenspaceDim := by
-~~~
+In this directory, [ShuffleCount.Flag](Flag.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShuffleEigenvalues.lean](ShuffleEigenvalues.lean#L122) at line 122
+- $( h : \mathsf{Stab} \thinspace ( \mathsf{PS} \thinspace C ) )$
 
-~~~lean
-theorem card_shuffles_eq_shuffleCount (h : Stab (PS C)) (hχ : IsChi c ϖ χ) (hc : 1 ≤ c) (hi : i ≤ n) (hP : IsPair χ i A B) :
-~~~
+The conclusion is
+
+$$
+\mathsf{OrbitFlag} \thinspace h \thinspace \chi \thinspace i \thinspace 0 = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitFlag_zero
+    (h : Stab (PS C)) :
+    OrbitFlag h χ i 0 = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitFiltration"]
+    m1["Flag"]
+    m2["FlagInduction"]
+    m3["LeviScalars"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShuffleCount.OrbitFiltration](OrbitFiltration.lean) · [ShuffleCount.Flag](Flag.lean) · [ShuffleCount.FlagInduction](FlagInduction.lean) · [ShuffleCount.LeviScalars](LeviScalars.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JacquetEigenspace | 1 | [ShuffleCount/Main](Main.lean) → [JacquetEigenspace/Main](../JacquetEigenspace/Main.lean) |
 | PrincipalSeriesSupport | 1 | [ShuffleCount/Main](Main.lean) → [PrincipalSeriesSupport/PairsOccur](../PrincipalSeriesSupport/PairsOccur.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

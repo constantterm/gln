@@ -16,17 +16,65 @@ One exit from this directory is [NegativeMorphism](NegativeMorphism.lean), impor
 
 [CartierStableForms/NegativeMorphism](NegativeMorphism.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NegativeMorphism.lean](NegativeMorphism.lean#L26) at line 26
+## Statement of `mul_mem_LSp_sub`
 
-~~~lean
-theorem thetaPullbackAlongNeg_of_hypotheses (hKta : Kta) (hKtb : Ktb) (hKtd : Ktd) (hKtf : Ktf) : ThetaPullbackAlongNeg := by
-~~~
+In this directory, [CartierStableForms.GaloisTransport](GaloisTransport.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateDivisors.lean](ConjugateDivisors.lean#L70) at line 70
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_algEquiv_isDivOf_conj_sub_of_kc (hKtb : Ktb) (hKtc : Ktc) (hKtf : Ktf) (hKtg : Ktg) (hp : p.Prime)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $( f : F )$
+
+- $( A \thinspace E : B . \mathsf{HDiv} \thinspace K \thinspace F )$
+
+- $( \mathsf{hf} : B . \mathsf{IsDivOf} \thinspace K \thinspace F \thinspace f \thinspace E )$
+
+The conclusion is
+
+$$
+\forall x \in B . \mathsf{LSp} \thinspace A , f \cdot x \in B . \mathsf{LSp} \thinspace ( A - E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_LSp_sub
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    (f : F)
+    (A E : B.HDiv K F)
+    (hf : B.IsDivOf K F f E) :
+    ∀ x ∈ B.LSp A, f * x ∈ B.LSp (A - E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GaloisTransport"]
+    m2["Part01"]
+    m3["Family"]
+    m4["StablePartGalois"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CartierStableForms.Statements](Statements.lean) · [CartierStableForms.GaloisTransport](GaloisTransport.lean) · [CartierStableForms.Part01](Part01.lean) · [CartierStableForms.Family](Family.lean) · [CartierProductFamily.StablePartGalois](../CartierProductFamily/StablePartGalois.lean)
 
 ## Files here
 
@@ -66,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CartierStableForms/NegativeMorphism](NegativeMorphism.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | CartierOnProduct | 1 | [CartierStableForms/Nonvanishing](Nonvanishing.lean) → [CartierOnProduct/TensorEvaluation](../CartierOnProduct/TensorEvaluation.lean) |
 | FrameExistence | 1 | [CartierStableForms/NegativeMorphism](NegativeMorphism.lean) → [FrameExistence/ThetaDivisorScalarMultiples](../FrameExistence/ThetaDivisorScalarMultiples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Tower/Groups](Tower/Groups.lean), imported by [
 
 [Tower/Groups](Tower/Groups.lean) → [MainTheorem/Pieces](../../MainTheorem/Pieces.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tower/Groups.lean](Tower/Groups.lean#L32) at line 32
+## Statement of `exists_narrow`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.LieCover.Exhausts.eventually_group {U : Set p.symmetries} (o : IsOpen U) (sub : ↑((H.action p.zone).fixing (square F k σ)) ⊆ U) :
-~~~
+In this subtree, [Densities.Cutoff](Densities/Cutoff.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower/BaseIsCover.lean](Tower/BaseIsCover.lean#L16) at line 16
+- $\lbrace W \rbrace$
 
-~~~lean
-theorem Total.emb_sqMap_refl {F : CoverField L} (x : InvertibleMatrixClass F.Sq) : InvertibleMatrixClass.emb (sqMap (le_refl F.field)) x = x := by
-~~~
+- $( c : \mathsf{Continuous} \thinspace \psi )$
+
+- $( \mathsf{ne} : \psi \ne 0 )$
+
+- $( h : \mathsf{IsPlateau} \thinspace \psi \thinspace W )$
+
+The conclusion is
+
+$$
+\exists U , \mathsf{AreNarrow} \thinspace U \land U \thinspace \psi = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_narrow
+    {W}
+    (c : Continuous ψ)
+    (ne : ψ ≠ 0)
+    (h : IsPlateau ψ W) :
+    ∃ U, AreNarrow U ∧ U ψ = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffsOnFactors"]
+    m1["Cutoff"]
+    m2["Density"]
+    m3["CoarseDensity"]
+    m4["RoundTestDensities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Densities.CutoffsOnFactors](Densities/CutoffsOnFactors.lean) · [Densities.Cutoff](Densities/Cutoff.lean) · [Fibres.Density](../../Fibres/Density.lean) · [Refinement.CoarseDensity](../../Fibres/Refinement/CoarseDensity.lean) · [Densities.RoundTestDensities](Densities/RoundTestDensities.lean)
 
 ## Subdirectories
 
@@ -72,5 +111,3 @@ theorem Total.emb_sqMap_refl {F : CoverField L} (x : InvertibleMatrixClass F.Sq)
 | MainTheorem | 4 | [Tower/Groups](Tower/Groups.lean) → [MainTheorem/Pieces](../../MainTheorem/Pieces.lean) |
 | Robustness | 4 | [Tower/BaseIsCover](Tower/BaseIsCover.lean) → [Assembly/BaseInclusion](../../Robustness/QuotientComparison/Assembly/BaseInclusion.lean) |
 | Lift | 2 | [Rays/BandOfSlope](Rays/BandOfSlope.lean) → [LiftData/FactorDivisors](../Lift/LiftData/FactorDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

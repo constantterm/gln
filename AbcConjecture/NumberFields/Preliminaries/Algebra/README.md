@@ -16,17 +16,54 @@ One exit from this directory is [LiftPoints](LiftPoints.lean), imported by [Thet
 
 [Algebra/LiftPoints](LiftPoints.lean) → [BoundedIntegral/Complex](../../ThetaHeights/ThetaRing/BoundedIntegral/Complex.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftPoints.lean](LiftPoints.lean#L34) at line 34
+## Statement of `familyCoordinate_ne_zero`
 
-~~~lean
-theorem exists_algHom_of_root {A : Type*} [CommRing A] [IsDomain A] [Algebra ℂ A] [Algebra.FiniteType ℂ A]
-~~~
+In a related module on the import path, [ThetaFamily.Defs](../../ThetaHeights/ThetaFamily/Defs.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationFraction.lean](DerivationFraction.lean#L64) at line 64
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem fractionDerivation_algebraMap {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
-~~~
+- $( c : \mathsf{Characteristic} \thinspace g \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `familyCoordinate`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace M \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem familyCoordinate_ne_zero
+    (M : ℕ)
+    (c : Characteristic g M) :
+    familyCoordinate M c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationFraction"]
+    m1["ThetaFamily.Defs"]
+    m2["Localisation"]
+    m3["FractionField"]
+    m4["ThetaForms.Defs"]
+    m5["Base"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Algebra.DerivationFraction](DerivationFraction.lean) · [ThetaFamily.Defs](../../ThetaHeights/ThetaFamily/Defs.lean) · [Projective.Localisation](../Projective/Localisation.lean) · [Algebra.FractionField](FractionField.lean) · [ThetaForms.Defs](../../ThetaHeights/ThetaForms/Defs.lean) · [GradedThetaFamily.Base](../../ThetaHeights/GradedThetaFamily/Base.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaHeights | 4 | [Algebra/LiftPoints](LiftPoints.lean) → [BoundedIntegral/Complex](../../ThetaHeights/ThetaRing/BoundedIntegral/Complex.lean) |
 | Projective | 1 | [Algebra/DerivationFraction](DerivationFraction.lean) → [Projective/Localisation](../Projective/Localisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

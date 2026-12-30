@@ -16,17 +16,54 @@ One exit from this directory is [RadiiAndCharacters](RadiiAndCharacters.lean), i
 
 [Jets/RadiiAndCharacters](RadiiAndCharacters.lean) → [MultiplicationMatrices/Lemmas](../../TorsionTranslateInvariance/MultiplicationMatrices/Lemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RadiiAndCharacters.lean](RadiiAndCharacters.lean#L124) at line 124
+## Statement of `exists_le_rho_of_lt_one`
 
-~~~lean
-theorem powerSeriesMapHypotheses_taylorCharOfLift (χ : AddChar (padicRationalSpace p S.h) ℂ_[p]) (hχ : ∀ t ∈ S.T, χ t = 1) {n : ℕ}
-~~~
+In this directory, [Jets.RadiiAndCharacters](RadiiAndCharacters.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem mem_multiIndicesDegreeLe_iff {d : ℕ} {I : Fin g →₀ ℕ} : I ∈ multiIndicesDegreeLe g d ↔ multiIndexTotalDegree I ≤ d := by
-~~~
+- $( \mathsf{hx} : x \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+\exists m , x \le \mathbf{N1} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_rho_of_lt_one
+    {x : ℝ}
+    (hx : x < 1) :
+    ∃ m, x ≤ torsionPointRadius p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RadiiAndCharacters"]
+    m2["CyclotomicRadii"]
+    m3["TaylorCoefficients"]
+    m4["Intertwining"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.Defs](Defs.lean) · [Jets.RadiiAndCharacters](RadiiAndCharacters.lean) · [FormalGroupOperator.CyclotomicRadii](../../SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) · [TorsionPointNormalForm.TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) · [Jets.Intertwining](Intertwining.lean) · [MultiplicationMatrices.Lemmas](../../TorsionTranslateInvariance/MultiplicationMatrices/Lemmas.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneSenTheory | 2 | [Jets/Defs](Defs.lean) → [Examples/Coboundary](../../RankOneSenTheory/AbelRelation/Examples/Coboundary.lean) |
 | SenTheoryFullRank | 2 | [Jets/Defs](Defs.lean) → [CleanQuotient/Statement](../../SenTheoryFullRank/CleanQuotient/Statement.lean) |
 | TaylorSeries | 2 | [Jets/TruncationEigenvectors](TruncationEigenvectors.lean) → [TaylorSeries/RingHom](../../TaylorSeries/RingHom.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Descent](Descent.lean), imported by [Representa
 
 [BrauerInduction/Descent](Descent.lean) → [CharacterInduction/Main](../CharacterInduction/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L15) at line 15
+## Statement of `rat_int`
 
-~~~lean
-theorem inducedSpanIntegerDescent_holds : InducedSpanIntegerDescent := by
-~~~
+In this directory, [BrauerInduction.IntegerRelations](IntegerRelations.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L66) at line 66
+- $( q : \mathbb{Q} )$
 
-~~~lean
-theorem inductionRestrictionComparison_of (hI : InductionPreservesVirtualCharacters) (hP : InducedSpanHasCoprimeValuedMember) (hD : InducedSpanIntegerDescent) : BrauerInductionNilpotent :=
-~~~
+- $( h : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( q : \mathbb{C} ) )$
+
+The conclusion is
+
+$$
+\exists y : \mathbb{Z} , ( y : \mathbb{Q} ) = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rat_int
+    (q : ℚ)
+    (h : IsIntegral ℤ (q : ℂ)) :
+    ∃ y : ℤ, (y : ℚ) = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerRelations"]
+    m1["Descent"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BrauerInduction.IntegerRelations](IntegerRelations.lean) · [BrauerInduction.Descent](Descent.lean) · [CharacterInduction.Main](../CharacterInduction/Main.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ElementarySubgroups | 3 | [BrauerInduction/Statements](Statements.lean) → [ElementarySubgroups/Main](../ElementarySubgroups/Main.lean) |
 | CharacterInduction | 2 | [BrauerInduction/Descent](Descent.lean) → [CharacterInduction/Main](../CharacterInduction/Main.lean) |
 | GreenLifting | 2 | [BrauerInduction/Descent](Descent.lean) → [GreenLifting/Main](../GreenLifting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [CentralCommutatorBilinear](CentralCommutatorBil
 
 [Commutators/CentralCommutatorBilinear](CentralCommutatorBilinear.lean) → [RiemannForm/LevelPairingBilinear](../../AbelianVarieties/RiemannForm/LevelPairingBilinear.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralCommutatorBilinear.lean](CentralCommutatorBilinear.lean#L57) at line 57
+## Statement of `PhiT_base`
 
-~~~lean
-theorem Subgroup.commutatorElement_eq_and_mul_and_pow_of_forall_commutatorElement_mem_of_le_center
-~~~
+In a related module on the import path, [ThetaGroup.RiemannCommutatorLevelPairingTensorPowers](../../AbelianVarieties/ThetaGroup/RiemannCommutatorLevelPairingTensorPowers.lean#L177) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( \mathsf{PhiT} \thinspace \varphi \thinspace M ) . \mathsf{base} = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PhiT_base :
+    (PhiT φ M).base = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCommutator<br/>Bilinear"]
+    m1["RiemannCommutatorLevel<br/>PairingTensorPowers"]
+    m2["OpenCommand"]
+    m3["LevelPairingBilinear"]
+    m4["LevelPairing<br/>SkewSymmetric"]
+    m5["RelativePicardZero"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Commutators.CentralCommutatorBilinear](CentralCommutatorBilinear.lean) · [ThetaGroup.RiemannCommutatorLevelPairingTensorPowers](../../AbelianVarieties/ThetaGroup/RiemannCommutatorLevelPairingTensorPowers.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannForm.LevelPairingBilinear](../../AbelianVarieties/RiemannForm/LevelPairingBilinear.lean) · [RiemannForm.LevelPairingSkewSymmetric](../../AbelianVarieties/RiemannForm/LevelPairingSkewSymmetric.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [Commutators/CentralCommutatorBilinear](CentralCommutatorBilinear.lean) → [RiemannForm/LevelPairingBilinear](../../AbelianVarieties/RiemannForm/LevelPairingBilinear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

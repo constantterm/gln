@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Relativ
 
 [ComponentFans/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `act_act_inv`
 
-~~~lean
-theorem ArtinGalois.FineOrderedFan.componentFan_holds : ArtinGalois.FineOrderedFan.OrderedFanOfComponentFan₂ := fun h => ArtinGaloisProofs.OrderedFanOfComponentFan.oFanEx_of_cFan h
-~~~
+In this directory, [ComponentFans.ConeTranslation](ConeTranslation.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeTranslation.lean](ConeTranslation.lean#L56) at line 56
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem openSimplexCone_tr_inv (X : Setup K N) {d : ℕ} (g : GL (Fin N) K) {σ : Fin d → X.Z} {y : X.H}
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+- $( y : X . H )$
+
+The conclusion is
+
+$$
+X . \mathsf{act} \thinspace g \thinspace ( X . \mathsf{act} \thinspace g^{-1} \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_act_inv
+    (X : Setup K N)
+    (g : GL (Fin N) K)
+    (y : X.H) :
+    X.act g (X.act g⁻¹ y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocallyFiniteFan"]
+    m1["ConeTranslation"]
+    m2["OrientationInvariance"]
+    m3["ComponentFan"]
+    m4["Spreading"]
+    m5["TypedFanSpreading"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComponentFans.LocallyFiniteFan](LocallyFiniteFan.lean) · [ComponentFans.ConeTranslation](ConeTranslation.lean) · [TruncationTriangulation.OrientationInvariance](../TruncationTriangulation/OrientationInvariance.lean) · [LocallySymmetricSpaces.ComponentFan](../../Statements/LocallySymmetricSpaces/ComponentFan.lean) · [ComponentFans.Spreading](Spreading.lean) · [SimplicialFans.TypedFanSpreading](../SimplicialFans/TypedFanSpreading.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 1 | [ComponentFans/Main](Main.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | RelativeHomology | 1 | [ComponentFans/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) |
 | SimplicialFans | 1 | [ComponentFans/ConeTranslation](ConeTranslation.lean) → [SimplicialFans/TypedFanSpreading](../SimplicialFans/TypedFanSpreading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

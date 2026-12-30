@@ -16,17 +16,53 @@ One exit from this directory is [HammingFlagAtPoint](HammingFlagAtPoint.lean), i
 
 [BallMass/HammingFlagAtPoint](HammingFlagAtPoint.lean) → [NearlyConstantJets/ControllingMember](../Boxes/NearlyConstantJets/ControllingMember.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HammingFlagAtPoint.lean](HammingFlagAtPoint.lean#L113) at line 113
+## Statement of `divisor_eq`
 
-~~~lean
-theorem share_hamming_le (x : (subsystemClassMk Z N A).Over k F) (y : (subsystemClassMk Z N B).Over k F) (h : ψ.share (subsystemClassMk Z N B ^ m) = 0) (l : m + s ≤ r + 1) (q : ℕ) :
-~~~
+In this directory, [BallMass.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HammingIdealPowers.lean](HammingIdealPowers.lean#L88) at line 88
+- $( x : K . S . \mathsf{FixedSub} \thinspace X )$
 
-~~~lean
-theorem Within.le_divisor (o : θ ≤ 1) (l : 1 - θ < r / 2) (room : r < X.share) : (r / 2) • S.div I ≼ S.cls X.whole - limit S X r := by
-~~~
+- $( p : 0 \le r )$
+
+- $( l : r \lt X . \mathsf{share} )$
+
+The conclusion is
+
+$$
+\mathsf{divisor} \thinspace X \thinspace r = K . S . \mathsf{cls} \thinspace X . \mathsf{whole} - \mathsf{limit} \thinspace K . S \thinspace X \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_eq
+    (x : K.S.FixedSub X)
+    (p : 0 ≤ r)
+    (l : r < X.share) :
+    divisor X r = K.S.cls X.whole - limit K.S X r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HammingIdealPowers"]
+    m1["Main"]
+    m2["Centre"]
+    m3["Axioms"]
+    m4["Mass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BallMass.HammingIdealPowers](HammingIdealPowers.lean) · [BallMass.Main](Main.lean) · [Balls.Centre](../../../../RankTwo/Multipliers/Balls/Centre.lean) · [Tower.Axioms](../Axioms.lean) · [SmallBalls.Mass](../Construction/Balls/SmallBalls/Mass.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 2 | [BallMass/HammingFlagAtPoint](HammingFlagAtPoint.lean) → [NearlyConstantJets/ControllingMember](../Boxes/NearlyConstantJets/ControllingMember.lean) |
 | Construction | 1 | [BallMass/Main](Main.lean) → [SmallBalls/Mass](../Construction/Balls/SmallBalls/Mass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

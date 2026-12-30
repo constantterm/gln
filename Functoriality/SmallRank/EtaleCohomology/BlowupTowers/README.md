@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Etal
 
 [BlowupTowers/Statements](Statements.lean) → [Duality/WeakLefschetzOpen](../Duality/WeakLefschetzOpen.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L1410) at line 1410
+## Statement of `isUnit_iff_top`
 
-~~~lean
-theorem exists_closure {B D : Type} [CommRing B] [CommRing D] (ψ : B →+* D) :
-~~~
+In this directory, [BlowupTowers.MixedExtensions](MixedExtensions.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypothesis.lean](Hypothesis.lean#L690) at line 690
+- $( s : \Gamma ( X , \top ) )$
 
-~~~lean
-theorem pt_of (hB : StBasic Λ) (_hC : ConstructibleComplexCalculus Λ) : StPt Λ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace s \leftrightarrow \forall x , x \in X . \mathsf{basicOpen} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff_top
+    (s : Γ(X, ⊤)) :
+    IsUnit s ↔ ∀ x, x ∈ X.basicOpen s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstructibleSheaves<br/>PerfectPairings"]
+    m1["MixedExtensions"]
+    m2["Defs"]
+    m3["LinearFormCoefficients"]
+    m4["Hypothesis"]
+    m5["BlowupBaseChangeExcision"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.ConstructibleSheavesPerfectPairings](../Duality/ConstructibleSheavesPerfectPairings.lean) · [BlowupTowers.MixedExtensions](MixedExtensions.lean) · [PoincareDuality.Defs](../PoincareDuality/Defs.lean) · [UnitaryShimuraModels.LinearFormCoefficients](../../ModuliSpaces/UnitaryShimuraModels/LinearFormCoefficients.lean) · [BlowupTowers.Hypothesis](Hypothesis.lean) · [BlowupTowers.BlowupBaseChangeExcision](BlowupBaseChangeExcision.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 2 | [BlowupTowers/Hypothesis](Hypothesis.lean) → [BailyBorel/UniformisedVarieties](../../ModuliSpaces/BailyBorel/UniformisedVarieties.lean) |
 | Schemes | 2 | [BlowupTowers/Hypothesis](Hypothesis.lean) → [GeometricFibreCompactification/IntegralityLocalisation](../../Schemes/GeometricFibreCompactification/IntegralityLocalisation.lean) |
 | Algebra | 1 | [BlowupTowers/Hypothesis](Hypothesis.lean) → [CommutativeAlgebra/RegularElementsGenericFibre](../../Algebra/CommutativeAlgebra/RegularElementsGenericFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

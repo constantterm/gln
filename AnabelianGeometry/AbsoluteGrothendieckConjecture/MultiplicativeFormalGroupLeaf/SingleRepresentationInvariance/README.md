@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGaloisTower
 
 [SingleRepresentationInvariance/Main](Main.lean) → [RankOneLatticeBound/Statement](../../PadicGaloisTowers/RankOneLatticeBound/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L260) at line 260
+## Statement of `gaussFieldCharacterEstimate_of_latticeTateCondition`
 
-~~~lean
-theorem almostInvariantTheorem_of_invarianceOfLatticeTate : almostInvariantTheoremMonomial := by
-~~~
+In this directory, [SingleRepresentationInvariance.Main](Main.lean#L216) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hT} : \mathbf{N1} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `latticeTateCondition`, $\mathbf{N2}$ denotes `gaussFieldCharacterEstimate`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussFieldCharacterEstimate_of_latticeTateCondition
+    (hT : latticeTateCondition S) :
+    gaussFieldCharacterEstimate S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariance"]
+    m1["Main"]
+    m2["OpenSubgroups"]
+    m3["Statement"]
+    m4["LatticeCase"]
+    m5["NormalizedTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorems.Invariance](../../LeafBundles/MainTheorems/Invariance.lean) · [SingleRepresentationInvariance.Main](Main.lean) · [Invariants.OpenSubgroups](../../PadicPeriodAnalysis/Invariants/OpenSubgroups.lean) · [RankOneLatticeBound.Statement](../../PadicGaloisTowers/RankOneLatticeBound/Statement.lean) · [LeafTheorem.LatticeCase](../LeafTheorem/LatticeCase.lean) · [TateBound.NormalizedTraces](../TateBound/NormalizedTraces.lean)
 
 ## Files here
 
@@ -50,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafTheorem | 1 | [SingleRepresentationInvariance/Main](Main.lean) → [LeafTheorem/LatticeCase](../LeafTheorem/LatticeCase.lean) |
 | PadicGaloisTowers | 1 | [SingleRepresentationInvariance/Main](Main.lean) → [RankOneLatticeBound/Statement](../../PadicGaloisTowers/RankOneLatticeBound/Statement.lean) |
 | TateBound | 1 | [SingleRepresentationInvariance/Main](Main.lean) → [TateBound/NormalizedTraces](../TateBound/NormalizedTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

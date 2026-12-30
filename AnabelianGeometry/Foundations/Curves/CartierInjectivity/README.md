@@ -16,17 +16,53 @@ One exit from this directory is [CoefficientOrder](CoefficientOrder.lean), impor
 
 [CartierInjectivity/CoefficientOrder](CoefficientOrder.lean) → [KummerHurwitz/PositiveCharacteristic](../KummerHurwitz/PositiveCharacteristic.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientOrder.lean](CoefficientOrder.lean#L11) at line 11
+## Statement of `rhZ_add_mul_mul`
 
-~~~lean
-theorem BOrdRegOutB_ord (hU : ∀ V : HPlace k F, ∃ t, IsUnif V t)
-~~~
+In this directory, [CartierInjectivity.OrderConditionShift](OrderConditionShift.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCoefficients.lean](LocalCoefficients.lean#L32) at line 32
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem valuation_eq_of_isUnif₇ {V : HPlace k F} {t t' : F} (ht : IsUnif V t) (ht' : IsUnif V t') :
-~~~
+- $( \mathsf{hl} : 0 \lt l )$
+
+- $( \mathsf{j0} \thinspace m \thinspace a : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{rhZ} \thinspace l \thinspace ( ( \mathsf{j0} + l \cdot m ) \cdot a ) = \mathsf{rhZ} \thinspace l \thinspace ( \mathsf{j0} \cdot a ) + m \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rhZ_add_mul_mul
+    (l : ℕ)
+    (hl : 0 < l)
+    (j0 m a : ℤ) :
+    rhZ l ((j0 + l * m) * a) = rhZ l (j0 * a) + m * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["OrderConditionShift"]
+    m2["BasicProperties"]
+    m3["Main"]
+    m4["ConditionalMain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CartierInjectivity.Statements](Statements.lean) · [CartierInjectivity.OrderConditionShift](OrderConditionShift.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [CartierInjectivity.Main](Main.lean) · [PRank.ConditionalMain](../PRank/ConditionalMain.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerTower | 3 | [CartierInjectivity/ComponentOrderLemmas](ComponentOrderLemmas.lean) → [KummerTower/Ramification](../KummerTower/Ramification.lean) |
 | ExactFormsMovingPoints | 1 | [CartierInjectivity/LocalCoefficients](LocalCoefficients.lean) → [ExactFormsMovingPoints/MovingDivisor](../ExactFormsMovingPoints/MovingDivisor.lean) |
 | KummerHurwitz | 1 | [CartierInjectivity/CoefficientOrder](CoefficientOrder.lean) → [KummerHurwitz/PositiveCharacteristic](../KummerHurwitz/PositiveCharacteristic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

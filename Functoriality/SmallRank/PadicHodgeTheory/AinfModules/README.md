@@ -16,17 +16,52 @@ One exit from this directory is [PhiModules](PhiModules.lean), imported by [Padi
 
 [AinfModules/PhiModules](PhiModules.lean) → [CrystallineComparison/Statement](../CrystallineComparison/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PhiModules.lean](PhiModules.lean#L839) at line 839
+## Statement of `split2`
 
-~~~lean
-theorem phiMod : T.PhiMod.{u} p := fun C _ _ d φ X a i => by
-~~~
+In this directory, [AinfModules.PhiModules](PhiModules.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spanning.lean](Spanning.lean#L402) at line 402
+- $\lbrace x : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem end' : T.End p := fun V _ _ k P W d N r hl h ⟨A, π, hπ, e⟩ => by
-~~~
+- $( h : \mathsf{nF} \thinspace x \lt 1 )$
+
+The conclusion is
+
+$$
+\exists y \thinspace z : \mathsf{Fl} \thinspace p , \mathsf{nF} \thinspace y \lt 1 \land \mathsf{nF} \thinspace z \lt 1 \land x = y \cdot z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split2
+    {x : Fl p}
+    (h : nF x < 1) :
+    ∃ y z : Fl p, nF y < 1 ∧ nF z < 1 ∧ x = y * z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LangTheorem"]
+    m1["PhiModules"]
+    m2["AinfModules.Statement"]
+    m3["Defs"]
+    m4["Main"]
+    m5["Crystalline<br/>Comparison.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AinfModules.LangTheorem](LangTheorem.lean) · [AinfModules.PhiModules](PhiModules.lean) · [AinfModules.Statement](Statement.lean) · [PerfectRings.Defs](../PerfectRings/Defs.lean) · [AinfModules.Main](Main.lean) · [CrystallineComparison.Statement](../CrystallineComparison/Statement.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineComparison | 3 | [AinfModules/PhiModules](PhiModules.lean) → [CrystallineComparison/Statement](../CrystallineComparison/Statement.lean) |
 | PoincareLemma | 2 | [AinfModules/Main](Main.lean) → [PoincareLemma/AmaxFlat](../PoincareLemma/AmaxFlat.lean) |
 | AlmostFiniteness | 1 | [AinfModules/PhiModules](PhiModules.lean) → [AlmostFiniteness/SectionExtension](../AlmostFiniteness/SectionExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

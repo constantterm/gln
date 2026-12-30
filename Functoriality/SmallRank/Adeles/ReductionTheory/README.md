@@ -16,17 +16,49 @@ One exit from this directory is [ProductFormulaRings](ProductFormulaRings.lean),
 
 [ReductionTheory/ProductFormulaRings](ProductFormulaRings.lean) → [GenericRepresentations/ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFormulaRings.lean](ProductFormulaRings.lean#L492) at line 492
+## Statement of `toG_surjective₂`
 
-~~~lean
-theorem nonempty_GMeas : Nonempty (SymplecticMeasureData F S0 n) := by
-~~~
+In this directory, [ReductionTheory.IwasawaDecomposition](IwasawaDecomposition.lean#L217) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaDecomposition.lean](IwasawaDecomposition.lean#L579) at line 579
+- $( g : \mathsf{AdelicGL} \thinspace F \thinspace \mathsf{S0} \thinspace \iota )$
 
-~~~lean
-theorem inversion (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : IsRationalAdditiveSurjection₂ Γ U p) (hf : Per f)
-~~~
+The conclusion is
+
+$$
+\exists g^{\prime} , \mathsf{toG} \thinspace g^{\prime} = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toG_surjective₂
+    (g : AdelicGL F S0 ι) :
+    ∃ g', toG g' = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormulaRings"]
+    m1["IwasawaDecomposition"]
+    m2["MinkowskiPairingBruhat"]
+    m3["BlockAlgebra"]
+    m4["GeneralLinear<br/>FiniteVolume"]
+    m5["SymplecticFiniteVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionTheory.ProductFormulaRings](ProductFormulaRings.lean) · [ReductionTheory.IwasawaDecomposition](IwasawaDecomposition.lean) · [PoincareSeries.MinkowskiPairingBruhat](../../AutomorphicForms/PoincareSeries/MinkowskiPairingBruhat.lean) · [ConstantTerms.BlockAlgebra](../../AutomorphicForms/ConstantTerms/BlockAlgebra.lean) · [ReductionTheory.GeneralLinearFiniteVolume](GeneralLinearFiniteVolume.lean) · [ReductionTheory.SymplecticFiniteVolume](SymplecticFiniteVolume.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 3 | [ReductionTheory/ProductFormulaRings](ProductFormulaRings.lean) → [RankinSelberg/DefiniteUnitaryGroup](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/DefiniteUnitaryGroup.lean) |
 | Assembly | 2 | [ReductionTheory/SymplecticFiniteVolume](SymplecticFiniteVolume.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | WeightedCovolume | 2 | [ReductionTheory/GeneralLinearFiniteVolume](GeneralLinearFiniteVolume.lean) → [WeightedCovolume/GeneralGroup](../WeightedCovolume/GeneralGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

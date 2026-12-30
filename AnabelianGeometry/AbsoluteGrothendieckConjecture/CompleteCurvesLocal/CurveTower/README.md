@@ -16,17 +16,57 @@ One exit from this directory is [TowerFromActions](TowerFromActions.lean), impor
 
 [CurveTower/TowerFromActions](TowerFromActions.lean) → [CompleteCurves/TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerFromActions.lean](TowerFromActions.lean#L98) at line 98
+## Statement of `action_algebraMap_const`
 
-~~~lean
-theorem eq_one_of_semidirectAction_fixes_place (h : CompatibleFieldActions M ac r)
-~~~
+In this directory, [CurveTower.TowerFromActions](TowerFromActions.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupConditionEquivalence.lean](GroupConditionEquivalence.lean#L35) at line 35
+- $( h : \mathbf{N1} \thinspace M \thinspace \mathsf{ac} \thinspace r )$
 
-~~~lean
-theorem completeCurveCharacterisation_of_noNode (hI : EquivalenceWithoutWeights p) (hN : N.SmoothCurveGroupNoNode p) : N.CompleteCurveCharacterisation p := by
-~~~
+- $( d : X . F )$
+
+- $( c : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CompatibleFieldActions`.
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace d \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K \thinspace c ) = \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_algebraMap_const
+    (h : CompatibleFieldActions M ac r)
+    (d : X.F)
+    (c : Qb p) :
+    ac d (algebraMap (Qb p) K c) = algebraMap (Qb p) K c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.CurveTower.TowerFromActions"]
+    m2["ProPIsomorphisms.Curve<br/>Tower.TowerFromActions"]
+    m3["TowerWithSection"]
+    m4["TowerTransport"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.CurveTower.TowerFromActions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupTowers.Defs](../SurfaceGroupTowers/Defs.lean) · [CurveTower.TowerFromActions](TowerFromActions.lean) · [CurveTower.TowerFromActions](../../ProPIsomorphisms/CurveTower/TowerFromActions.lean) · [CurveTower.TowerWithSection](TowerWithSection.lean) · [CompleteCurves.TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) · [CurveTower.TowerFromActions](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/CurveTower/TowerFromActions.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [CurveTower/GroupConditionEquivalence](GroupConditionEquivalence.lean) → [CurveTower/GroupConditionEquivalence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/CurveTower/GroupConditionEquivalence.lean) |
 | NoNodeTheorems.lean | 2 | [CurveTower/GroupConditionEquivalence](GroupConditionEquivalence.lean) → [CompleteCurvesLocal/NoNodeTheorems](../NoNodeTheorems.lean) |
 | CurveGroupIsomorphisms | 1 | [CurveTower/TowerFromActions](TowerFromActions.lean) → [CompleteCurves/TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

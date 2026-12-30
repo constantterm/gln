@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [Sections/Main](Main.lean) → [Model/Main](../../Model/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L165) at line 165
+## Statement of `mem_down`
 
-~~~lean
-theorem exists_hasDeformations (num : Qbar →+* Cl) (h : ∀ a, num (baseFieldEmbedding₂ a) = algebraMap ℚ_[ℓ] _ (embL 0 a)) :
-~~~
+In this directory, [Sections.Descent](Descent.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MixedCMPoints.lean](MixedCMPoints.lean#L195) at line 195
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem exists_isTwist (S : Setup c) : ∃ t ∈ CM.units, (∀ m : M, Commute t.1 (Alg.of _ (ofM m))) ∧ IsTwist S t := by
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{down} \thinspace O \thinspace S \leftrightarrow \mathsf{up} \thinspace R \thinspace f \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_down
+    {f} :
+    f ∈ down O S ↔ up R f ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularFunctions"]
+    m1["Descent"]
+    m2["RegularFunctionBasis"]
+    m3["RealRayClasses"]
+    m4["EtaleCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Sections.RegularFunctions](RegularFunctions.lean) · [Sections.Descent](Descent.lean) · [Sections.RegularFunctionBasis](RegularFunctionBasis.lean) · [Sections.RealRayClasses](RealRayClasses.lean) · [Sections.EtaleCoordinates](EtaleCoordinates.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 4 | [Sections/Main](Main.lean) → [Deformation/Main](../../Definite/WangSpecialCase/Deformation/Main.lean) |
 | Model | 1 | [Sections/Main](Main.lean) → [Model/Main](../../Model/Main.lean) |
 | Shells | 1 | [Sections/MixedVariety](MixedVariety.lean) → [Shells/MixedCoordinates](../Shells/MixedCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

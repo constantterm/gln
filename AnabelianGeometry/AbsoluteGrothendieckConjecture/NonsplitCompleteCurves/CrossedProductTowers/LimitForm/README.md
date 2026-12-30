@@ -16,17 +16,49 @@ One exit from this directory is [Hyperplanes](Hyperplanes.lean), imported by [Cr
 
 [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hyperplanes.lean](Hyperplanes.lean#L274) at line 274
+## Statement of `zeroExponentPoints_transport_iff`
 
-~~~lean
-theorem limitPointProperties_of_ancestorLimitsBaseLevel₂ (hI : In p) (hDec : WeightZeroOneDecomposition p) (hNL : LevelMatricesCocycle p) (hB0 : AncestorLimitsBaseLevel p) : LimitPointProperties p := by
-~~~
+In this directory, [LimitForm.ConjugatePoints](ConjugatePoints.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L291) at line 291
+- $( x : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem nv_conjugate_mem_limitPoints (hI : In p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+The conclusion is
+
+$$
+\mathsf{z1} . \mathsf{Cl} \thinspace ( t . \mathsf{map} \thinspace x ) \leftrightarrow z . \mathsf{Cl} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeroExponentPoints_transport_iff
+    (x : z.G.CC) :
+    z1.Cl (t.map x) ↔ z.Cl x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConjugatePoints"]
+    m2["Part02"]
+    m3["Statement"]
+    m4["Existence"]
+    m5["NoBasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../CompleteCurveTowers/Defs.lean) · [LimitForm.ConjugatePoints](ConjugatePoints.lean) · [Notation.Part02](../Notation/Part02.lean) · [LevelTower.Statement](../LevelTower/Statement.lean) · [LimitForm.Existence](Existence.lean) · [LimitForm.NoBasePoints](NoBasePoints.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelTower | 3 | [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) |
 | ClassVanishing | 1 | [LimitForm/Defs](Defs.lean) → [ClassVanishing/Restriction](../ClassVanishing/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,65 @@ One exit from this directory is [DegreeOverSimpleSubfield](DegreeOverSimpleSubfi
 
 [FunctionFields/DegreeOverSimpleSubfield](DegreeOverSimpleSubfield.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOverSimpleSubfield.lean](DegreeOverSimpleSubfield.lean#L11) at line 11
+## Statement of `valuation_eq_one_of_mem_of_inv_mem₂₅`
 
-~~~lean
-theorem degreeOverSimpleSubfield_holds : Z.DegreeOverSimpleSubfield.{u} := by
-~~~
+In this directory, [FunctionFields.ReductionPrincipalDivisors](ReductionPrincipalDivisors.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L11) at line 11
+- $\lbrace F : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem finiteExtensionFunctionField_holds : PadicSections.Z.FiniteExtensionIsFunctionField₃.{u} := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( B : \mathbf{N1} \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx0} : x \ne 0 )$
+
+- $( \mathsf{hx} : x \in B )$
+
+- $( \mathsf{hxi} : x^{-1} \in B )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_mem_of_inv_mem₂₅
+    {F : Type u}
+    [Field F]
+    (B : ValuationSubring F)
+    {x : F}
+    (hx0 : x ≠ 0)
+    (hx : x ∈ B)
+    (hxi : x⁻¹ ∈ B) :
+    B.valuation x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceReductionStatements"]
+    m1["Reduction<br/>PrincipalDivisors"]
+    m2["ReductionOfUnits.<br/>FromSinglePole"]
+    m3["ReductionOfUnit<br/>Divisors.FromSinglePole"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.PlaceReductionStatements](../GoodReduction/PlaceReductionStatements.lean) · [FunctionFields.ReductionPrincipalDivisors](ReductionPrincipalDivisors.lean) · [ReductionOfUnits.FromSinglePole](../../Curves/ReductionOfUnits/FromSinglePole.lean) · [ReductionOfUnitDivisors.FromSinglePole](../../Curves/Curves/ReductionOfUnitDivisors/FromSinglePole.lean)
 
 ## Files here
 
@@ -66,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCovers | 3 | [FunctionFields/DivisorOfFunction](DivisorOfFunction.lean) → [LiftingForms/ReductionOfPlacesSurjective](../../OrdinaryCovers/LiftingForms/ReductionOfPlacesSurjective.lean) |
 | ReciprocityLaw | 3 | [FunctionFields/DegreeOverSimpleSubfield](DegreeOverSimpleSubfield.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
 | ConstantExtension | 1 | [FunctionFields/UniformizerExistence](UniformizerExistence.lean) → [ConstantExtension/PoleDivisorDegree](../ConstantExtension/PoleDivisorDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

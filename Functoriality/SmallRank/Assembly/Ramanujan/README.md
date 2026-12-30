@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/EndTheo
 
 [Ramanujan/Main](Main.lean) → [EndTheorems/Part01](../EndTheorems/Part01.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `asaiPoleAll_and_signPole₂`
 
-~~~lean
-theorem main :
-~~~
+In this directory, [Ramanujan.Main](Main.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [GL2BaseChange.lean](GL2BaseChange.lean#L5) at line 5
+The conclusion is
 
-~~~lean
-theorem baseChange_gl2_finite_cuspidal_totallyReal : BaseChangeGL2FiniteExtension ∧ BaseChangeGL2CuspidalOfSymmetricPowers ∧ BaseChangeGLTwoTotallyReal := ⟨baseChange2, baseChange2C, baseChangeTotallyRe…
-~~~
+$$
+\mathsf{AsaiPoleAll} \land \mathsf{SignPole}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem asaiPoleAll_and_signPole₂ :
+    AsaiPoleAll ∧ SignPole
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleMember"]
+    m1["Assembly.Ramanujan.Main"]
+    m2["AutomorphicForms.<br/>Ramanujan.Main"]
+    m3["SignOfPole"]
+    m4["GL2BaseChange"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) · [Ramanujan.Main](Main.lean) · [Ramanujan.Main](../../AutomorphicForms/Ramanujan/Main.lean) · [RamanujanExtensions.SignOfPole](../../AutomorphicForms/RamanujanExtensions/SignOfPole.lean) · [Ramanujan.GL2BaseChange](GL2BaseChange.lean) · [EndTheorems.Part01](../EndTheorems/Part01.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EndTheorems | 2 | [Ramanujan/Main](Main.lean) → [EndTheorems/Part01](../EndTheorems/Part01.lean) |
 | EllipticCurves | 1 | [Ramanujan/GL2BaseChange](GL2BaseChange.lean) → [TotallyRealJInvariant/Main](../../EllipticCurves/TotallyRealJInvariant/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

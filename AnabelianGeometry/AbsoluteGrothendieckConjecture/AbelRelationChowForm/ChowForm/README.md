@@ -16,17 +16,48 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Cl
 
 [ChowForm/Coordinates](Coordinates.lean) → [AbelRelation/Main](../../ClosedSurfaceGroups/AbelRelation/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L86) at line 86
+## Statement of `at_rename_inl`
 
-~~~lean
-theorem abel_relation_at_point (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hDB : GenusZeroDataExistence p) (hFM : AbelRelationFormalPart p) (hDT : EigensectionDeterminantLimit p) (X : Ctx p)
-~~~
+In this directory, [ChowForm.PointSubstitution](PointSubstitution.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L71) at line 71
+- $( f : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem exists_preimage_of_pow_eq_one₂ {CC : Type} [Field CC] (io : ℂ_[p] →+* CC) {y : CC} {m : ℕ} (hm : 0 < m) (hy : y ^ m = 1) :
-~~~
+- $( t : \mathsf{Fin} \thinspace n \to \Omega )$
+
+The conclusion is
+
+$$
+\mathsf{substFirstVars} \thinspace ( \mathsf{rename} \thinspace \mathsf{Sum} . \mathsf{inl} \thinspace f ) \thinspace t = C \thinspace ( \mathsf{aeval} \thinspace t \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_rename_inl
+    (f : MvPolynomial (Fin n) R)
+    (t : Fin n → Ω) :
+    substFirstVars (rename Sum.inl f) t = C (aeval t f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PointSubstitution"]
+    m2["SubfieldDescent"]
+    m3["Bihomogeneity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ChowForm.PointSubstitution](PointSubstitution.lean) · [ChowForm.SubfieldDescent](SubfieldDescent.lean) · [ChowForm.Bihomogeneity](Bihomogeneity.lean)
 
 ## Files here
 
@@ -80,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelConverseConclusion | 2 | [ChowForm/Duality](Duality.lean) → [AbelConverseConclusion/FormsDetectVectors](../AbelConverseConclusion/FormsDetectVectors.lean) |
 | ClosedSurfaceGroups | 1 | [ChowForm/Coordinates](Coordinates.lean) → [AbelRelation/Main](../../ClosedSurfaceGroups/AbelRelation/Main.lean) |
 | CompleteCurvesLocalTheorem | 1 | [ChowForm/Coordinates](Coordinates.lean) → [AbelRelation/Main](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

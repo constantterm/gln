@@ -16,17 +16,49 @@ One exit from this directory is [TwoSides](TwoSides.lean), imported by [LFunctio
 
 [WhittakerUnfolding/TwoSides](TwoSides.lean) → [LocalFactorComparison/Part06](../../LFunctions/LocalFactorComparison/Part06.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoSides.lean](TwoSides.lean#L151) at line 151
+## Statement of `modulus_exponent_one`
 
-~~~lean
-theorem sideV (hB : (A.mul w).inv.IsPartialLFunction₄ (pl (insert x F.T)) B 0) (hP : IsMulVecEquivariant f) (c) (hG : ∀ a, hd a (k + 1) = d → G a = κ (tp F.pi a) * oV F Wh (tp F.pi a) * InverseFirstColu…
-~~~
+In this directory, [WhittakerUnfolding.Shintani](Shintani.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellDecomposition.lean](CellDecomposition.lean#L109) at line 109
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem cell (hu : IsUniformizerOfValuationSubring O π) {ε : K} (hε : ε = 1 ∨ ε = -1) (h : GL (Fin (k + 1)) K) : ∃ n, ∃ u ∈ Lo.IntegralGeneralLinearSubgroup O (k + 2), Lo.Up n ∧ Lo.sd n = ε * h⁻¹.val (F…
-~~~
+The conclusion is
+
+$$
+\mathsf{dl} \thinspace ( 1 : \mathsf{Fin} \thinspace ( k + 1 ) \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem modulus_exponent_one
+    (k : ℕ) :
+    dl (1 : Fin (k + 1) → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["Shintani"]
+    m2["Matrices"]
+    m3["FiniteCosets"]
+    m4["WhittakerEigenvalues"]
+    m5["CauchyIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldLanglands.Hypotheses](../../Statements/FunctionFieldLanglands/Hypotheses.lean) · [WhittakerUnfolding.Shintani](Shintani.lean) · [FunctionFieldLanglands.Matrices](../../Statements/FunctionFieldLanglands/Matrices.lean) · [WhittakerUnfolding.FiniteCosets](FiniteCosets.lean) · [WhittakerUnfolding.WhittakerEigenvalues](WhittakerEigenvalues.lean) · [ConverseTheorem.CauchyIdentity](../ConverseTheorem/CauchyIdentity.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WhittakerUnfolding/Main](Main.lean) → [UnramifiedCorrespondence/Part01](../../Assembly/UnramifiedCorrespondence/Part01.lean) |
 | ConstantTerm | 1 | [WhittakerUnfolding/FiniteCosets](FiniteCosets.lean) → [ConstantTerm/LocalCosetCount](../ConstantTerm/LocalCosetCount.lean) |
 | HeckeAlgebras | 1 | [WhittakerUnfolding/CellDecomposition](CellDecomposition.lean) → [Eigenforms/SatakeParameters](../../HeckeAlgebras/Eigenforms/SatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

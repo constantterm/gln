@@ -16,11 +16,48 @@ One exit from this directory is [HodgeTateSection](HodgeTateSection.lean), impor
 
 [ExtensionsWithSection/HodgeTateSection](HodgeTateSection.lean) → [Converse/ProPGroupOfCurve](../Converse/ProPGroupOfCurve.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HodgeTateSection.lean](HodgeTateSection.lean#L13) at line 13
+## Statement of `complete_curve_hodgeTate_section`
 
-~~~lean
-theorem exists_section_hodgeTate_jets_weights_atEveryPrime (hp : 2 ≤ p) {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E]
-~~~
+In a related module on the import path, [ExtensionsWithSection.HodgeTateSection](../../../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/ExtensionsWithSection/HodgeTateSection.lean#L110) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `Sec_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complete_curve_hodgeTate_section :
+    Sec_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.ExtensionsWithSection.HodgeTateSection"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ProfiniteSurface<br/>GroupLocalTheorem.ExtensionsWithSection.HodgeTateSection"]
+    m2["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.Converse.SectionAtPoint"]
+    m3["ProPGroupOfCurve"]
+    m4["Statement"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.Converse.SectionAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[ExtensionsWithSection.HodgeTateSection](../../../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/ExtensionsWithSection/HodgeTateSection.lean) · [ExtensionsWithSection.HodgeTateSection](HodgeTateSection.lean) · [Converse.SectionAtPoint](../../CompleteCurvesLocal/Converse/SectionAtPoint.lean) · [Converse.ProPGroupOfCurve](../Converse/ProPGroupOfCurve.lean) · [ProfiniteSurfaceGroupLocalTheorem.Statement](../../../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Statement.lean) · [Converse.SectionAtPoint](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/Converse/SectionAtPoint.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Converse | 1 | [ExtensionsWithSection/HodgeTateSection](HodgeTateSection.lean) → [Converse/ProPGroupOfCurve](../Converse/ProPGroupOfCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

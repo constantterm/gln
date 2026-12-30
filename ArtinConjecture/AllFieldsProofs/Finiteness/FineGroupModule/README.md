@@ -16,17 +16,59 @@ One exit from this directory is [TwistedCoefficientModule](TwistedCoefficientMod
 
 [FineGroupModule/TwistedCoefficientModule](TwistedCoefficientModule.lean) → [BlockStep/BasicTestHypotheses](../../../AllFields/EveryField/BlockStep/BasicTestHypotheses.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedCoefficientModule.lean](TwistedCoefficientModule.lean#L31) at line 31
+## Statement of `orb_inv`
 
-~~~lean
-theorem lc_classFn {T : Set (Pl K)} {χ : (Af K)ˣ →* Rˣ} (c : IsClassFn T χ) : IsLocallyConstant (χ ∘ part T) :=
-~~~
+In this directory, [FineGroupModule.FundamentalDomain](FundamentalDomain.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientModuleNaturality.lean](CoefficientModuleNaturality.lean#L163) at line 163
+- $\lbrace \Delta : \mathsf{Subgroup} \thinspace Y \rbrace$
 
-~~~lean
-theorem exists_pi (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {S T : Set (Pl K)} (le : S ⊆ T) {w : GA K n → Rˣ}
-~~~
+- $\lbrace A : \mathsf{Set} \thinspace Y \rbrace$
+
+- $\lbrace g : Y \rbrace$
+
+- $( \mathsf{hg} : g \in \Delta )$
+
+- $( x : Y )$
+
+The conclusion is
+
+$$
+g \cdot x \in \mathsf{orb} \thinspace \Delta \thinspace A \leftrightarrow x \in \mathsf{orb} \thinspace \Delta \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orb_inv
+    {Δ : Subgroup Y}
+    {A : Set Y}
+    {g : Y}
+    (hg : g ∈ Δ)
+    (x : Y) :
+    g * x ∈ orb Δ A ↔ x ∈ orb Δ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibres"]
+    m1["FundamentalDomain"]
+    m2["CompactSupportSections"]
+    m3["Main"]
+    m4["AcyclicCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Boundedness.Fibres](../../../AllFields/Complexes/OrdinaryChains/Boundedness/Fibres.lean) · [FineGroupModule.FundamentalDomain](FundamentalDomain.lean) · [FineGroupModule.CompactSupportSections](CompactSupportSections.lean) · [Boundedness.Main](../../../AllFields/Complexes/OrdinaryChains/Boundedness/Main.lean) · [FineGroupModule.AcyclicCoefficients](AcyclicCoefficients.lean)
 
 ## Subdirectories
 
@@ -68,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 17 | [Deformation/TwistedModule](Deformation/TwistedModule.lean) → [StageFrame/Main](../../EveryField/StageFrame/Main.lean) |
 | AllFields | 5 | [FineGroupModule/CoefficientModuleNaturality](CoefficientModuleNaturality.lean) → [BlockStep/BasicTestHypotheses](../../../AllFields/EveryField/BlockStep/BasicTestHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

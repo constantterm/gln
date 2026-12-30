@@ -16,17 +16,48 @@ One exit from this directory is [OrderAndResidue](OrderAndResidue.lean), importe
 
 [HondaTateConverse/OrderAndResidue](OrderAndResidue.lean) → [ConverseTheorem/Part01](../../Curves/ConverseTheorem/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderAndResidue.lean](OrderAndResidue.lean#L55) at line 55
+## Statement of `reverse_X_sub_C_complex`
 
-~~~lean
-theorem unitPartResidue_mul (V : HPlace ka K) (a b : Kˣ) :
-~~~
+In this directory, [HondaTateConverse.WeilPolynomialAlgebra](WeilPolynomialAlgebra.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompatibleRootsOfUnity.lean](CompatibleRootsOfUnity.lean#L28) at line 28
+- $( a : \mathbb{C} )$
 
-~~~lean
-theorem exists_compatible_primitiveRoots₃ {k : Type} [Field k] [IsAlgClosed k] {l : ℕ} (hl : l.Prime)
-~~~
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+( X - C \thinspace a ) . \mathsf{reverse} = C \thinspace ( - a ) \cdot ( X - C \thinspace a^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reverse_X_sub_C_complex
+    (a : ℂ)
+    (ha : a ≠ 0) :
+    (X - C a).reverse = C (-a) * (X - C a⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomologyForm"]
+    m1["WeilPolynomialAlgebra"]
+    m2["ComplexRoots"]
+    m3["ArtinSchreier"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HondaTateConverse.HomologyForm](HomologyForm.lean) · [HondaTateConverse.WeilPolynomialAlgebra](WeilPolynomialAlgebra.lean) · [BigMonodromy.ComplexRoots](../../GaloisRepresentations/BigMonodromy/ComplexRoots.lean) · [BigMonodromy.ArtinSchreier](../../GaloisRepresentations/BigMonodromy/ArtinSchreier.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [HondaTateConverse/LocalComponents](LocalComponents.lean) → [LevelNorm/Statement](../../Adeles/LevelNorm/Statement.lean) |
 | ClassFieldTheory | 1 | [HondaTateConverse/OrderAndResidue](OrderAndResidue.lean) → [FunctionFieldCharacters/LocalIdele](../../ClassFieldTheory/FunctionFieldCharacters/LocalIdele.lean) |
 | GaloisRepresentations | 1 | [HondaTateConverse/WeilPolynomialAlgebra](WeilPolynomialAlgebra.lean) → [BigMonodromy/ComplexRoots](../../GaloisRepresentations/BigMonodromy/ComplexRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Crossing/Eigenfo
 
 [FiniteRank/Main](Main.lean) → [Eigenform/FiniteTestFunction](../../Crossing/Eigenform/FiniteTestFunction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `FewSmallRayleighVectors.exists_finset`
 
-~~~lean
-theorem exists_isFinite_symm (cont : Continuous ψ) (compact : HasCompactSupport ψ) (symm : ∀ u, ψ u⁻¹ = ψ u) {N} (ne : N ≠ 0)
-~~~
+In this directory, [FiniteRank.SmallEigenvalues](SmallEigenvalues.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactQuotient.lean](CompactQuotient.lean#L53) at line 53
+- $( h : \mathbf{N1} \thinspace A \thinspace t \thinspace n )$
 
-~~~lean
-theorem Gauge.exists_space (w : Gauge G) (bump : Integrable w.bump) {ε : ℝ} (p : 0 < ε) : ∃ (f : G → ℝ) (V : Submodule ℝ (G → ℝ)),
-~~~
+Here $\mathbf{N1}$ denotes `FewSmallRayleighVectors`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace \mathbb{R} , \uparrow S = \mathsf{spectrum} \thinspace \mathbb{R} \thinspace A \cap . \mathsf{Iio} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FewSmallRayleighVectors.exists_finset
+    (h : FewSmallRayleighVectors A t n) :
+    ∃ S : Finset ℝ, ↑S = spectrum ℝ A ∩ .Iio t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallEigenvalues"]
+    m1["WeylBound"]
+    m2["LaplacianEigenvalues"]
+    m3["FiniteRankApproximation"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[FiniteRank.SmallEigenvalues](SmallEigenvalues.lean) · [FiniteRank.WeylBound](WeylBound.lean) · [FiniteRank.LaplacianEigenvalues](LaplacianEigenvalues.lean) · [FiniteRank.FiniteRankApproximation](FiniteRankApproximation.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 1 | [FiniteRank/Defs](Defs.lean) → [Currents/LeafTiling](../Currents/LeafTiling.lean) |
 | Main.lean | 1 | [FiniteRank/Main](Main.lean) → [Minors/Main](../Main.lean) |
 | MatchingRelation.lean | 1 | [FiniteRank/StepFunctions](StepFunctions.lean) → [Minors/MatchingRelation](../MatchingRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

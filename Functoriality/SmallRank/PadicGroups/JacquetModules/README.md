@@ -16,17 +16,47 @@ One exit from this directory is [Admissibility](Admissibility.lean), imported by
 
 [JacquetModules/Admissibility](Admissibility.lean) → [RestrictedTensorProducts/FinitePlace](../../../../Results/AllFields/RestrictedTensorProducts/FinitePlace.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L667) at line 667
+## Statement of `ej_eq_zero_iff_mem_cv`
 
-~~~lean
-theorem inCassL (n : ℕ) : CasselmanCriterionLevi v n := fun lam μ τ t c ht hc => by
-~~~
+In this directory, [JacquetModules.ParabolicSubgroups](ParabolicSubgroups.lean#L422) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSupport.lean](GenericSupport.lean#L730) at line 730
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem inSupp (hn : 1 ≤ n) (hW : WhittakerFunctionals.GenericAtAllFinitePlaces F n) (χ : AddChar (Fv F v) Circle) (hc : Continuous χ) (h1 : χ ≠ 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ej} \thinspace \mathsf{hs} \thinspace \mathsf{hJ} \thinspace x = 0 \leftrightarrow x \in \mathsf{cv} \thinspace \pi \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ej_eq_zero_iff_mem_cv
+    {x} :
+    ej hs hJ x = 0 ↔ x ∈ cv π J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixForm"]
+    m1["ParabolicSubgroups"]
+    m2["CuspidalSupport"]
+    m3["FiniteExtensions"]
+    m4["GroupAlgebraOperators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerAsymptotics.MatrixForm](../WhittakerAsymptotics/MatrixForm.lean) · [JacquetModules.ParabolicSubgroups](ParabolicSubgroups.lean) · [JacquetModules.CuspidalSupport](CuspidalSupport.lean) · [LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [WeightCongruences.GroupAlgebraOperators](../../AutomorphicForms/WeightCongruences/GroupAlgebraOperators.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [JacquetModules/ParabolicSubgroups](ParabolicSubgroups.lean) → [LocalLanglands/FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) |
 | AutomorphicForms | 5 | [JacquetModules/GenericSupport](GenericSupport.lean) → [Temperedness/CommutingEndomorphismGrowth](../../AutomorphicForms/Temperedness/CommutingEndomorphismGrowth.lean) |
 | TraceFormula | 4 | [JacquetModules/GenericSupport](GenericSupport.lean) → [LocalBaseChangeMatching/TwistedConjugationNorms](../../TraceFormula/LocalBaseChangeMatching/TwistedConjugationNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

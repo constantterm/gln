@@ -16,17 +16,46 @@ One exit from this directory is [UniformOverCells](UniformOverCells.lean), impor
 
 [Moduli/UniformOverCells](UniformOverCells.lean) → [ExactSubmodules/PolesAndEquations](../BaseTransport/ExactSubmodules/PolesAndEquations.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UniformOverCells.lean](UniformOverCells.lean#L131) at line 131
+## Statement of `polars_le`
 
-~~~lean
-theorem HasBase.exists_uniform_modulus_cells {𝓩} {Z G g : Deg H} (k : R.HasBase h f 𝓩) (base : Z ∈ 𝓩)
-~~~
+In this directory, [Moduli.SmallSlopeNorms](SmallSlopeNorms.lean#L141) gives the following theorem. Section variables and instances remain in scope.
 
-From [SmallSlopeNorms.lean](SmallSlopeNorms.lean#L159) at line 159
+The conclusion is
 
-~~~lean
-theorem exists_drift {n} [Grand.HasField n] {pr : P → Graph.Pair n} (calm : ζ.HasSmallDefect pr V U Z (modelConstantsCost d)) (cU : IsConvex U) (cZ : IsConvex Z) (line : IsConvex (Z - FormsAsCovers.Near…
-~~~
+$$
+\mathsf{polars} \thinspace Q \le \mathsf{Summit} . \mathsf{Exact} . \mathsf{polarisations} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polars_le :
+    polars Q ≤ Summit.Exact.polarisations Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["SmallSlopeNorms"]
+    m2["EndpointIndependence"]
+    m3["LinePolarisation"]
+    m4["UniformDepth"]
+    m5["LineRemoval"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Line.Volume](../../../Model/Line/Volume.lean) · [Moduli.SmallSlopeNorms](SmallSlopeNorms.lean) · [LineProduct.EndpointIndependence](../LineProduct/EndpointIndependence.lean) · [GeometricRank.LinePolarisation](../../../PiecesTheorem/StrongRank/GeometricRank/LinePolarisation.lean) · [GoodTest.UniformDepth](../../GoodTest/UniformDepth.lean) · [ProductWithLine.LineRemoval](../../../FarBound/TorsionSheavesShort/ProductWithLine/LineRemoval.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 1 | [Moduli/Existence](Existence.lean) → [Comparison/FreeSheafQuotients](../Comparison/FreeSheafQuotients.lean) |
 | FarBound | 1 | [Moduli/SmallSlopeNorms](SmallSlopeNorms.lean) → [ProductWithLine/LineRemoval](../../../FarBound/TorsionSheavesShort/ProductWithLine/LineRemoval.lean) |
 | GoodTest | 1 | [Moduli/SmallSlopeNorms](SmallSlopeNorms.lean) → [GoodTest/UniformDepth](../../GoodTest/UniformDepth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

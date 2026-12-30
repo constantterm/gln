@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Ration
 
 [BernsteinZelevinsky/Main](Main.lean) → [Rationality/LanglandsClassification](../../../../Results/AllFields/Rationality/LanglandsClassification.lean) → [Rationality/Main](../../../../Results/AllFields/Rationality/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `mem_sup`
 
-~~~lean
-theorem z98 (W : WeilGroupTheorems) (H : LocalLanglandsExistsPerField) : SegmentProductWhittakerType := fun x _ β π ψ G s => by
-~~~
+In this directory, [BernsteinZelevinsky.GenericEmbedding](GenericEmbedding.lean#L263) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicityOne.lean](MultiplicityOne.lean#L783) at line 783
+- $\lbrace p : \mathsf{Sg} \thinspace x \rbrace$
 
-~~~lean
-theorem GP_of_mem_of_Cu (c : Cu L) : ∀ a ∈ L, IsGenericParameter r ψ a := fun a ha => by
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{sup} \thinspace \varphi \leftrightarrow \exists c \in \varphi , p \in \mathsf{sup} \thinspace ( \mathsf{s1} \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sup
+    {p : Sg x} :
+    p ∈ sup φ ↔ ∃ c ∈ φ, p ∈ sup (s1 c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityOne"]
+    m1["GenericEmbedding"]
+    m2["UnlinkedSegments"]
+    m3["InductionInStages"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BernsteinZelevinsky.MultiplicityOne](MultiplicityOne.lean) · [BernsteinZelevinsky.GenericEmbedding](GenericEmbedding.lean) · [BernsteinZelevinsky.UnlinkedSegments](UnlinkedSegments.lean) · [Constituents.InductionInStages](../../../../Results/AllFields/Constituents/InductionInStages.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 5 | [BernsteinZelevinsky/Main](Main.lean) → [UnramifiedInduction/GenericOfSmallParameter](../../../../ArtinConjecture/GaloisFields/PadicGroups/UnramifiedInduction/GenericOfSmallParameter.lean) |
 | AutomorphicForms | 3 | [BernsteinZelevinsky/Main](Main.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) |
 | Results | 3 | [BernsteinZelevinsky/Main](Main.lean) → [Rationality/LanglandsClassification](../../../../Results/AllFields/Rationality/LanglandsClassification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

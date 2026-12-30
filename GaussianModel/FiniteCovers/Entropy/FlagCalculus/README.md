@@ -16,17 +16,47 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [FiniteCovers
 
 [FlagCalculus/Bounds](Bounds.lean) → [Entropy/Defs](../Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L89) at line 89
+## Statement of `fib_iff`
 
-~~~lean
-theorem d2_neg_add_neg : d2 (M.neg k + M.neg k') (M.neg k₀ + M.neg k₁) ≤ 7 * √η := by
-~~~
+In this directory, [FlagCalculus.Transport](Transport.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianFlagLines.lean](GaussianFlagLines.lean#L111) at line 111
+- $( x \thinspace y )$
 
-~~~lean
-theorem exists_sum {ι : Type*} {f : ι → ℝ → L.SubspaceFlag} {τ : Aut L} {U : ι → Set Site} {n : ι → ℝ} (d : Pairwise (Disjoint on U))
-~~~
+The conclusion is
+
+$$
+\mathsf{fib} \thinspace k \thinspace x = \mathsf{fib} \thinspace k \thinspace y \leftrightarrow k \thinspace x = k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib_iff
+    (x y) :
+    fib k x = fib k y ↔ k x = k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianFlagLines"]
+    m1["Transport"]
+    m2["Registers"]
+    m3["Automorphisms"]
+    m4["Sums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlagCalculus.GaussianFlagLines](GaussianFlagLines.lean) · [FlagCalculus.Transport](Transport.lean) · [FlagCalculus.Registers](Registers.lean) · [Reductions.Automorphisms](../../../Foundations/Motives/Reductions/Automorphisms.lean) · [FlagCalculus.Sums](Sums.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CostFunction | 1 | [FlagCalculus/GaussianFlagLines](GaussianFlagLines.lean) → [TestFunctions/LevelCells](../../CostFunction/TestFunctions/LevelCells.lean) |
 | Defs.lean | 1 | [FlagCalculus/Bounds](Bounds.lean) → [Entropy/Defs](../Defs.lean) |
 | LeadingDigits | 1 | [FlagCalculus/Bounds](Bounds.lean) → [LeadingDigits/Projection](../LeadingDigits/Projection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

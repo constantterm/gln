@@ -16,17 +16,49 @@ One exit from this directory is [PatchedFunctorExistence](PatchedFunctorExistenc
 
 [ChangeOfWeight/PatchedFunctorExistence](PatchedFunctorExistence.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PatchedFunctorExistence.lean](PatchedFunctorExistence.lean#L81) at line 81
+## Statement of `conj_mem_F`
 
-~~~lean
-structure PatchedFunctorComparisonData (W : ConcretePatchedFunctor l E L Λ 𝒬 J hA LB 𝔇) (W' : ConcretePatchedFunctor l E' L Λ 𝒬 J 0 LB' 𝔇') : Type where
-~~~
+In a related module on the import path, [AutomorphyLifting.CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean#L794) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedGaloisPoint.lean](PatchedGaloisPoint.lean#L28) at line 28
+- $\lbrace g : G \rbrace$
 
-~~~lean
-structure IsAdmissibleFrame (Φ : GlobalFieldFrame l L Rank.r) (S : Finset (AdelicSymplecticBasics.Pl L)) (ix : ∀ n, 𝒬.I n → AdelicSymplecticBasics.Pl L × ℕ × Bool) (Θ : ThD l L Rank.r)
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \leftrightarrow c \cdot g \cdot c^{-1} \in \mathsf{Gal} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_F
+    {g : G} :
+    g ∈ Gal F ↔ c * g * c⁻¹ ∈ Gal F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CMFieldStatements"]
+    m1["FrobeniusDensity"]
+    m2["FullComponents"]
+    m3["TorsionArgument"]
+    m4["UnramifiedDecomposition"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[AutomorphyLifting.CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean) · [ChangeOfWeight.FrobeniusDensity](FrobeniusDensity.lean) · [WeightChange.FullComponents](../WeightChange/FullComponents.lean) · [PatchedCohomology.TorsionArgument](../../HeckeAlgebras/PatchedCohomology/TorsionArgument.lean) · [PatchingBase.UnramifiedDecomposition](../../GaloisRepresentations/PatchingBase/UnramifiedDecomposition.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 5 | [ChangeOfWeight/DatumExistence](DatumExistence.lean) → [ParahoricLevel/BaseStatements](../../HeckeAlgebras/ParahoricLevel/BaseStatements.lean) |
 | WeightChange | 3 | [ChangeOfWeight/PatchedFunctorExistence](PatchedFunctorExistence.lean) → [WeightChange/AutomorphicDatumExistence](../WeightChange/AutomorphicDatumExistence.lean) |
 | Assembly | 2 | [ChangeOfWeight/PatchedFunctorExistence](PatchedFunctorExistence.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

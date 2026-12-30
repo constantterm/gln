@@ -16,17 +16,49 @@ One exit from this directory is [GaloisHeckeAction](GaloisHeckeAction.lean), imp
 
 [CochainModel/GaloisHeckeAction](GaloisHeckeAction.lean) → [CuspidalCohomology/Main](../CuspidalCohomology/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisHeckeAction.lean](GaloisHeckeAction.lean#L9) at line 9
+## Statement of `cmType_conjEmbedding_iff`
 
-~~~lean
-abbrev Alt (V : Type) [AddCommGroup V] [Module ℂ V] (i : ℕ) : Type := ComplexLieAlgebraCoordinates D [⋀^Fin i]→ₗ[ℂ] (RamanujanSelberg.G D.K D.N → V)
-~~~
+In a related module on the import path, [StarAlgebraForms.ArchimedeanCoordinates](../../../SolubleLayers/AutomorphicForms/PoincareLemma/StarAlgebraForms/ArchimedeanCoordinates.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantSpace.lean](InvariantSpace.lean#L4) at line 4
+- $( \iota )$
 
-~~~lean
-def CuspSpaceStableOfMultiplicityOne : Prop := CuspSpaceGaloisStableSatake → SatUAll → CuspSpaceGaloisStable
-~~~
+The conclusion is
+
+$$
+\mathsf{Phi} \thinspace D \thinspace j \thinspace ( \mathsf{cj} \thinspace D \thinspace \iota ) \leftrightarrow \neg \mathsf{Phi} \thinspace D \thinspace j \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_conjEmbedding_iff
+    (ι) :
+    Phi D j (cj D ι) ↔ ¬ Phi D j ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamResolution"]
+    m1["ArchimedeanCoordinates"]
+    m2["RootVectors"]
+    m3["ClassMap"]
+    m4["FiniteInfiniteCommute"]
+    m5["Cone"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[CochainModel.DeRhamResolution](DeRhamResolution.lean) · [StarAlgebraForms.ArchimedeanCoordinates](../../../SolubleLayers/AutomorphicForms/PoincareLemma/StarAlgebraForms/ArchimedeanCoordinates.lean) · [CochainModel.RootVectors](RootVectors.lean) · [CochainModel.ClassMap](ClassMap.lean) · [DeRhamDifferential.FiniteInfiniteCommute](../../AutomorphicForms/DeRhamDifferential/FiniteInfiniteCommute.lean) · [StarAlgebraForms.Cone](../../../SolubleLayers/AutomorphicForms/PoincareLemma/StarAlgebraForms/Cone.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 4 | [CochainModel/GaloisHeckeAction](GaloisHeckeAction.lean) → [AlgebraicExtension/Existence](../../RealGroups/AlgebraicExtension/Existence.lean) |
 | HeckeAlgebras | 3 | [CochainModel/InvariantSpace](InvariantSpace.lean) → [Spherical/GammaPart02](../../HeckeAlgebras/Spherical/GammaPart02.lean) |
 | HomologicalAlgebra | 3 | [CochainModel/ClassMap](ClassMap.lean) → [CoefficientSystems/AcyclicResolution](../../HomologicalAlgebra/CoefficientSystems/AcyclicResolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

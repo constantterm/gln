@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [RootDiscrimina
 
 [Variables/Basic](Basic.lean) → [Parameters/ReferenceData](../../../NumberFields/RootDiscriminantBound/Parameters/ReferenceData.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L441) at line 441
+## Statement of `mem_miss`
 
-~~~lean
-theorem IndepGroups.subgroup {ι : Type} {H : ι → Set GroupSeq} (h : IndepGroups H) (a : ι) :
-~~~
+In this directory, [Variables.MostPrimes](MostPrimes.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shear.lean](Shear.lean#L212) at line 212
+- $\lbrace A : \mathsf{Set} \thinspace ( \mathbb{N} \times \mathbb{N} ) \rbrace$
 
-~~~lean
-theorem IndepRes.shear [DecidableEq σ] {Z : σ → IntVariableSeq} (h : R.IndepRes Z) (l : ∀ α i, Loc (Z α i)) {α γ : σ}
-~~~
+- $\lbrace i \thinspace P : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+P \in R . \mathsf{miss} \thinspace A \thinspace i \leftrightarrow P \in R . \mathsf{win} \thinspace i \land ( i , P ) \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_miss
+    {A : Set (ℕ × ℕ)}
+    {i P : ℕ} :
+    P ∈ R.miss A i ↔ P ∈ R.win i ∧ (i, P) ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["MostPrimes"]
+    m2["RealUltralimit"]
+    m3["PrimesInInterval"]
+    m4["Shear"]
+    m5["Residues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variables.Basic](Basic.lean) · [Variables.MostPrimes](MostPrimes.lean) · [HadamardValuedLattices.RealUltralimit](../../HadamardValuedLattices/RealUltralimit.lean) · [PrimeCounting.PrimesInInterval](../../JetTheory/Lifts/PrimeCounting/PrimesInInterval.lean) · [Variables.Shear](Shear.lean) · [ShearDivision.Residues](../ShearDivision/Residues.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfer | 4 | [Variables/Shear](Shear.lean) → [Transfer/FlatCones](../Transfer/FlatCones.lean) |
 | PairSizes | 2 | [Variables/Shear](Shear.lean) → [PairSizes/BlockResidues](../PairSizes/BlockResidues.lean) |
 | ShearDivision | 2 | [Variables/MostPrimes](MostPrimes.lean) → [ShearDivision/Residues](../ShearDivision/Residues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

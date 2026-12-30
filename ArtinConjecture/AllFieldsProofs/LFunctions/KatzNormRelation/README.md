@@ -16,17 +16,46 @@ One exit from this directory is [PartialIdeles](PartialIdeles.lean), imported by
 
 [KatzNormRelation/PartialIdeles](PartialIdeles.lean) → [GaloisKatzMeasure/EulerProductConvergence](../GaloisKatzMeasure/EulerProductConvergence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartialIdeles.lean](PartialIdeles.lean#L252) at line 252
+## Statement of `ArtinAllFieldsProofs.Z.A.headEuler_holds`
 
-~~~lean
-theorem prime_mem (ι : ℂ →+* ℂ_[p]) (E : Type) [Field E] [NumberField E] (ιE : E →+* ℂ) [Algebra E K]
-~~~
+In this directory, [KatzNormRelation.EulerProduct](EulerProduct.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`.
 
-~~~lean
-def HeadEuler : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . Z . A . \mathsf{HeadEuler}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinAllFieldsProofs.Z.A.headEuler_holds :
+    ArtinAllFieldsProofs.Z.A.HeadEuler
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialIdeles"]
+    m1["EulerProduct"]
+    m2["Statement"]
+    m3["UniformiserValueBounds"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KatzNormRelation.PartialIdeles](PartialIdeles.lean) · [KatzNormRelation.EulerProduct](EulerProduct.lean) · [KatzNormRelation.Statement](Statement.lean) · [KatzNormRelation.UniformiserValueBounds](UniformiserValueBounds.lean) · [KatzMeasure.Reduction](../KatzMeasure/Reduction.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerProductFactorisation | 1 | [KatzNormRelation/UniformiserValueBounds](UniformiserValueBounds.lean) → [EulerProductFactorisation/FrobeniusBound](../EulerProductFactorisation/FrobeniusBound.lean) |
 | GaloisKatzMeasure | 1 | [KatzNormRelation/PartialIdeles](PartialIdeles.lean) → [GaloisKatzMeasure/EulerProductConvergence](../GaloisKatzMeasure/EulerProductConvergence.lean) |
 | KatzArtinFormalism | 1 | [KatzNormRelation/Statement](Statement.lean) → [KatzArtinFormalism/Statement](../KatzArtinFormalism/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

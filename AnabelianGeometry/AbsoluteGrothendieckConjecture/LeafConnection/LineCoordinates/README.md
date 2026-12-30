@@ -16,17 +16,45 @@ One exit from this directory is [ProductCoordinates](ProductCoordinates.lean), i
 
 [LineCoordinates/ProductCoordinates](ProductCoordinates.lean) → [BoundedConnection/Main](../../ClosedGroupsModuloCusps/BoundedConnection/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductCoordinates.lean](ProductCoordinates.lean#L213) at line 213
+## Statement of `c1_add`
 
-~~~lean
-theorem productCoordinatesExist_holds (p : ℕ) [Fact p.Prime] : ProductCoordinatesExist p := productCoordinatesExist_of_lineCoordinatesExist p (exists_line_coordinates p)
-~~~
+In this directory, [LineCoordinates.ExponentialSums](ExponentialSums.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialSize.lean](ExponentialSize.lean#L212) at line 212
+- $( \mathsf{hL} : \mathsf{Lin} \thinspace \mathsf{io} \thinspace \beta )$
 
-~~~lean
-theorem c1_nu_rho (Q : DiscCoordinates β) (hL : Lin io β) (hr : Gen β r) (y : Fin (m + 1) → Fin h → ℤ_[p]) (k : ℕ)
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace a \thinspace b , \beta \thinspace i \thinspace ( a + b ) = \beta \thinspace i \thinspace a + \beta \thinspace i \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c1_add
+    (hL : Lin io β) :
+    ∀ i a b, β i (a + b) = β i a + β i b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariableSeries"]
+    m1["ExponentialSums"]
+    m2["LogarithmDiscs"]
+    m3["GenericRadii"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LineCoordinates.OneVariableSeries](OneVariableSeries.lean) · [LineCoordinates.ExponentialSums](ExponentialSums.lean) · [LineCoordinates.LogarithmDiscs](LogarithmDiscs.lean) · [Assembly.GenericRadii](../Assembly/GenericRadii.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [LineCoordinates/ProductCoordinates](ProductCoordinates.lean) → [BoundedConnection/Main](../../ClosedGroupsModuloCusps/BoundedConnection/Main.lean) |
 | CoordinateNorm | 1 | [LineCoordinates/ExponentialSize](ExponentialSize.lean) → [CoordinateNorm/Main](../CoordinateNorm/Main.lean) |
 | CoordinatesAndNorms.lean | 1 | [LineCoordinates/ProductCoordinates](ProductCoordinates.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

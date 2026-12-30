@@ -16,17 +16,49 @@ One exit from this directory is [TensorTransport](TensorTransport.lean), importe
 
 [LegendreDisc/TensorTransport](TensorTransport.lean) → [Discs/FrameCocycle](../../../SiegelFamilies/Discs/FrameCocycle.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TensorTransport.lean](TensorTransport.lean#L116) at line 116
+## Statement of `centralCoeff_succ`
 
-~~~lean
-theorem Fam.value_deRham_eq_tensorPower (f : Φ.Fam l) (hz : z ∈ Φ.T) {C : ℕ} (h : Φ.Slow io C z) (hx : Φ.Near io z x) {k : ℕ} (e : TensorCoordinates₂ g k ℤ) (s) :
-~~~
+In this directory, [LegendreDisc.CoefficientBound](CoefficientBound.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientBound.lean](CoefficientBound.lean#L75) at line 75
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem entry_size_le_pow {p : ℕ} [hp : Fact p.Prime] (h2 : p ≠ 2) (m : ℕ) (a b : Fin 2) : ‖(((co m).2 a b : ℚ) : ℚ_[p])‖ ≤ (m + 2) ^ 2 := by
-~~~
+Here $\mathbf{N1}$ denotes `legendreDiscConstant`.
+
+The conclusion is
+
+$$
+2 \cdot ( m + 1 ) \cdot \mathbf{N1} \thinspace F \thinspace ( m + 1 ) = ( 2 \cdot m + 1 ) \cdot \mathbf{N1} \thinspace F \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centralCoeff_succ
+    (m : ℕ) :
+    2 * (m + 1) * legendreDiscConstant F (m + 1) = (2 * m + 1) * legendreDiscConstant F m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LegendreStatements"]
+    m1["CoefficientBound"]
+    m2["CubicBezout"]
+    m3["LegendreDisc.Main"]
+    m4["KedlayaFrobenius.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frobenius.LegendreStatements](../../../../MumfordTate/TateForms/EllipticCurves/Frobenius/LegendreStatements.lean) · [LegendreDisc.CoefficientBound](CoefficientBound.lean) · [Frobenius.CubicBezout](../../../../MumfordTate/TateForms/EllipticCurves/Frobenius/CubicBezout.lean) · [LegendreDisc.Main](Main.lean) · [KedlayaFrobenius.Main](../KedlayaFrobenius/Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LegendreFamily | 2 | [LegendreDisc/TensorTransport](TensorTransport.lean) → [LegendreFamily/PairsTranscendenceDegree](../LegendreFamily/PairsTranscendenceDegree.lean) |
 | Heights | 1 | [LegendreDisc/TensorTransport](TensorTransport.lean) → [IndexMap/BoundedSums](../../Heights/IndexMap/BoundedSums.lean) |
 | KedlayaFrobenius | 1 | [LegendreDisc/CoefficientBound](CoefficientBound.lean) → [KedlayaFrobenius/Main](../KedlayaFrobenius/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

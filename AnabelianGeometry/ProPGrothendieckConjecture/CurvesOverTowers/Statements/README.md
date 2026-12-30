@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [CurvesOverTo
 
 [Statements/Part01](Part01.lean) → [PadicSeriesOnSheets/OrbitOfCusps](../PadicSeriesOnSheets/OrbitOfCusps.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `exists_Nb_of_mem_Ta`
 
-~~~lean
-def HasFewCyclicDegreePExtensions (B : Subgroup (padicAbsGaloisGroup p)) : Prop := ∃ D : ℕ, ∀ H : OpenSubgroup (padicAbsGaloisGroup p), {φ : H →* Multiplicative (ZMod p) | Continuous φ ∧ ∀ σ : H, σ.1 ∈ …
-~~~
+In a related module on the import path, [TateAlgebra.Basic](../PadicSeriesOnSheets/TateAlgebra/Basic.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointValues.lean](PointValues.lean#L10) at line 10
+- $( a : f \in \mathsf{TateSubalgebra} \thinspace p )$
 
-~~~lean
-def InducedAutomorphisms (S : Set X.Ω) : Set (MulAut Q) := {κ | ∃ s ∈ X.PointwiseFixingSubgroup S, X.res s ∈ B ∧ A.IsCompatibleAutomorphismPair s κ}
-~~~
+Here $\mathbf{N1}$ denotes `HasCoeffNormBound`.
+
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathbf{N1} \thinspace f \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Nb_of_mem_Ta
+    (a : f ∈ TateSubalgebra p) :
+    ∃ M > 0, HasCoeffNormBound f M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Basic"]
+    m2["PointValues"]
+    m3["ClassesWithoutForms"]
+    m4["DifferenceSizes"]
+    m5["OrbitOfCusps"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Part01](Part01.lean) · [TateAlgebra.Basic](../PadicSeriesOnSheets/TateAlgebra/Basic.lean) · [Statements.PointValues](PointValues.lean) · [Statements.ClassesWithoutForms](ClassesWithoutForms.lean) · [Statements.DifferenceSizes](DifferenceSizes.lean) · [PadicSeriesOnSheets.OrbitOfCusps](../PadicSeriesOnSheets/OrbitOfCusps.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsAndZeros | 9 | [Statements/Graphs](Graphs.lean) → [PointsOverPoint/Fibres](../GraphsAndZeros/PointsOverPoint/Fibres.lean) |
 | LargeGroupOfPairs | 8 | [Statements/DifferenceSizes](DifferenceSizes.lean) → [LargeGroupOfPairs/IntegersModuloPrimePower](../LargeGroupOfPairs/IntegersModuloPrimePower.lean) |
 | AffineCurveAndLocalFields | 6 | [Statements/PrincipalIdeals](PrincipalIdeals.lean) → [AffineCurveAndLocalFields/Lemmas](../AffineCurveAndLocalFields/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

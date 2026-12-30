@@ -16,17 +16,67 @@ One exit from this directory is [BaseCase](BaseCase.lean), imported by [FormalGe
 
 [FrobeniusDecomposition/BaseCase](BaseCase.lean) → [WittLiftTrace/TraceOverPoints](../../FormalGeometry/WittLiftTrace/TraceOverPoints.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseCase.lean](BaseCase.lean#L21) at line 21
+## Statement of `eps_zero`
 
-~~~lean
-theorem dec0_holds : PadicSections.G.StableImageTrace.LocalizedRingFrobeniusDecomposition := by
-~~~
+In this directory, [FrobeniusDecomposition.AdjoinPrimePower](AdjoinPrimePower.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobeniusDecomposition_holds : PadicSections.G.StableImageTrace.EtaleExtensionFrobeniusDecomposition := by
-~~~
+- $[ \mathsf{CommRing} \thinspace T ]$
+
+- $( p \thinspace k : \mathbb{N} )$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( \mathsf{hpT} : ( p : T ) = 0 )$
+
+- $( x \thinspace z : T )$
+
+- $( c : T )$
+
+- $( \mathsf{hc} : x - z = c \cdot ( x - z )^{2} )$
+
+- $( \mathsf{hq} : x^{( p^{k} )} = z^{( p^{k} )} )$
+
+The conclusion is
+
+$$
+x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eps_zero
+    {T : Type}
+    [CommRing T]
+    (p k : ℕ)
+    (hp : p.Prime)
+    (hpT : (p : T) = 0)
+    (x z : T)
+    (c : T)
+    (hc : x - z = c * (x - z) ^ 2)
+    (hq : x ^ (p ^ k) = z ^ (p ^ k)) :
+    x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjoinPrimePower"]
+    m1["IteratedBasis"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FrobeniusDecomposition.AdjoinPrimePower](AdjoinPrimePower.lean) · [FrobeniusDecomposition.IteratedBasis](IteratedBasis.lean) · [FrobeniusDecomposition.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalGeometry | 1 | [FrobeniusDecomposition/BaseCase](BaseCase.lean) → [WittLiftTrace/TraceOverPoints](../../FormalGeometry/WittLiftTrace/TraceOverPoints.lean) |
 | PsiOperator | 1 | [FrobeniusDecomposition/BaseCase](BaseCase.lean) → [PsiOperator/Main](../PsiOperator/Main.lean) |
 | RigidGeometry | 1 | [FrobeniusDecomposition/Main](Main.lean) → [DworkTrace/ConditionalMain](../../RigidGeometry/DworkTrace/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

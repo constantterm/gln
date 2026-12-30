@@ -16,17 +16,58 @@ One exit from this directory is [ActionOnLetters](ActionOnLetters.lean), importe
 
 [SymbolAction/ActionOnLetters](ActionOnLetters.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnLetters.lean](ActionOnLetters.lean#L9) at line 9
+## Statement of `support_normal_of_mem_rankThreeSymbolSubgroup`
 
-~~~lean
-theorem s3actT : InducedEndLetterStep := by
-~~~
+In this directory, [SymbolAction.Products](Products.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem s3actC (hT : InducedEndLetterStep) : ActionThroughLifts :=
-~~~
+- $( \mathsf{hg} : 1 \le g )$
+
+- $\lbrace s : \mathsf{IntWordComb} \thinspace ( \mathsf{SL} \thinspace g ) \rbrace$
+
+- $( \mathsf{hs} : s \in \mathbf{N1} \thinspace g \thinspace \mathsf{hg} )$
+
+Here $\mathbf{N1}$ denotes `rankThreeSymbolSubgroup`.
+
+The conclusion is
+
+$$
+\forall l \in s . \mathsf{support} , \mathsf{SNormal} \thinspace \mathsf{hg} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_normal_of_mem_rankThreeSymbolSubgroup
+    {g : ℕ}
+    (hg : 1 ≤ g)
+    {s : IntWordComb (SL g)}
+    (hs : s ∈ rankThreeSymbolSubgroup g hg) :
+    ∀ l ∈ s.support, SNormal hg l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RewritingInduction"]
+    m1["Products"]
+    m2["SymbolSubgroup"]
+    m3["WeightRaising"]
+    m4["Commutator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymbolAction.RewritingInduction](RewritingInduction.lean) · [SymbolAction.Products](Products.lean) · [LinearData.SymbolSubgroup](../LinearData/SymbolSubgroup.lean) · [SymbolAction.WeightRaising](WeightRaising.lean) · [SymbolAction.Commutator](Commutator.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphismPowers | 2 | [SymbolAction/Statements](Statements.lean) → [AutomorphismPowers/Main](../AutomorphismPowers/Main.lean) |
 | MagnusExpansion | 2 | [SymbolAction/ActionOnLetters](ActionOnLetters.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

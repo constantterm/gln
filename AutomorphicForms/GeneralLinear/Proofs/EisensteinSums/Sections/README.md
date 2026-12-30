@@ -16,17 +16,55 @@ One exit from this directory is [SatakeParameters](SatakeParameters.lean), impor
 
 [Sections/SatakeParameters](SatakeParameters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SatakeParameters.lean](SatakeParameters.lean#L80) at line 80
+## Statement of `exists_blockDiag_mul_unipotent_eq`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.St_cos → SymmetricFunctions.LocalIwasawaDecomposition₃ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormPropert…
-~~~
+In this directory, [Sections.ParabolicEquivariance](ParabolicEquivariance.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerCoefficient.lean](WhittakerCoefficient.lean#L48) at line 48
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace i ) \thinspace R )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → MirabolicExpansion.St_c…
-~~~
+- $( d : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace l ) \thinspace R )$
+
+- $( u : \mathsf{Blk} \thinspace ( i + l ) \thinspace i \to R )$
+
+The conclusion is
+
+$$
+\exists u^{\prime \prime} : \mathsf{Blk} \thinspace ( i + l ) \thinspace i \to R , \mathsf{bl} \thinspace a \thinspace d \cdot \mathsf{uni} \thinspace u = \mathsf{uni} \thinspace u^{\prime \prime} \cdot \mathsf{bl} \thinspace a \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_blockDiag_mul_unipotent_eq
+    (a : GL (Fin i) R)
+    (d : GL (Fin l) R)
+    (u : Blk (i + l) i → R) :
+    ∃ u'' : Blk (i + l) i → R, bl a d * uni u = uni u'' * bl a d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decompositions"]
+    m1["ParabolicEquivariance"]
+    m2["Measurability"]
+    m3["UnipotentColumns"]
+    m4["WhittakerCoefficient"]
+    m5["GluingDecompositions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BigCell.Decompositions](../BigCell/Decompositions.lean) · [Sections.ParabolicEquivariance](ParabolicEquivariance.lean) · [Integrability.Measurability](../../ReductionTheory/Integrability/Measurability.lean) · [Unfolding.UnipotentColumns](../Unfolding/UnipotentColumns.lean) · [Sections.WhittakerCoefficient](WhittakerCoefficient.lean) · [Sections.GluingDecompositions](GluingDecompositions.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigCell | 3 | [Sections/WellDefined](WellDefined.lean) → [BigCell/Classes](../BigCell/Classes.lean) |
 | ArchimedeanFactor | 2 | [Sections/WhittakerFactorisation](WhittakerFactorisation.lean) → [ArchimedeanFactor/CompactBall](../ArchimedeanFactor/CompactBall.lean) |
 | EveryPlace | 1 | [Sections/SatakeParameters](SatakeParameters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

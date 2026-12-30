@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [LemmasTwenty
 
 [LemmasTwentyThree/Lemmas](Lemmas.lean) → [Section01/Part14](../LemmasTwentyTwo/Section01/Part14.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L54) at line 54
+## Statement of `p0_eq`
 
-~~~lean
-theorem w_ad (sm : IsSmoothWithCoordinate v D (fx _ T.af O) s) (l : IsLeadApproximation T v D ζ e ξ ρ) (l' : IsLeadApproximation T v D ζ e' ξ' ρ) : IsLeadApproximation T v D ζ (e * e') (ξ + ξ') ρ :=
-~~~
+In this subtree, [Part13.Part48](Part13/Part48.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace a \thinspace b : A \rbrace$
 
-~~~lean
-def IsOrdinaryCanonicalOnCusp {p : ℕ} [Fact p.Prime] {Ω Q : Type} [Field Ω] [Algebra (Qb p) Ω] [Group Q] {M : IntermediateField (Qb p) Ω} (h : Ge M →* Q) : Prop :=
-~~~
+The conclusion is
+
+$$
+r \thinspace a = r \thinspace b \leftrightarrow v \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p0_eq
+    {a b : A} :
+    r a = r b ↔ v (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part48"]
+    m2["Part25"]
+    m3["Part52"]
+    m4["Part49"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasTwentyThree.Part03](Part03.lean) · [Part13.Part48](Part13/Part48.lean) · [Part01.Part25](../Part01/Part01/Part25.lean) · [Part13.Part52](Part13/Part52.lean) · [Part13.Part49](Part13/Part49.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part24 | 15 | [Part04/Part01](Part04/Part01.lean) → [Part01/Part15](../Part24/Part01/Part15.lean) |
 | LemmasTwo | 13 | [LemmasTwentyThree/Main](Main.lean) → [Lemmas/Part07](../../LemmasTwo/Part20/Part03/Lemmas/Part07.lean) |
 | Part06 | 9 | [LemmasTwentyThree/Part10](Part10.lean) → [Part06/Part02](../Part06/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

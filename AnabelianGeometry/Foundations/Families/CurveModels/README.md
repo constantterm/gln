@@ -16,17 +16,43 @@ One exit from this directory is [PositiveGenusReduction](PositiveGenusReduction.
 
 [CurveModels/PositiveGenusReduction](PositiveGenusReduction.lean) → [GroupOfPairs/Defs](../../FundamentalGroups/GroupOfPairs/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveGenusReduction.lean](PositiveGenusReduction.lean#L156) at line 156
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem lawG1_of (hW : WeilSchmidtFrobenius) (hU : UnitRootPart) (hG : GreenBrauerCharacters.Green) (hN : LocalFieldExtensionStatement) (hH : UnramifiedRankTwoRepExists) (h0 : FiniteFieldElementStatemen…
-~~~
+In this directory, [CurveModels.ValuationOrder](ValuationOrder.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleFunctions.lean](PoleFunctions.lean#L19) at line 19
+- $( a : K )$
 
-~~~lean
-def memberLabelledPlace (c : Fin n ⊕ Fin r₀) (o : (s : {s // s ∈ PL}) × (Fin r₀ → HPlace (kF (K := K) p) (C.L s.1))) :
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (a : K) :
+    V.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationOrder"]
+    m1["LimitOrder"]
+    m2["LimitGenus"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CurveModels.ValuationOrder](ValuationOrder.lean) · [CurveModels.LimitOrder](LimitOrder.lean) · [LimitsOfCurves.LimitGenus](../../ModuliSpaces/LimitsOfCurves/LimitGenus.lean)
 
 ## Files here
 
@@ -70,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusRankSpecialisation | 3 | [CurveModels/AbstractModelGenerators](AbstractModelGenerators.lean) → [FrobeniusRankSpecialisation/Statements](../FrobeniusRankSpecialisation/Statements.lean) |
 | DefinableFunctions | 2 | [CurveModels/PositiveGenusReduction](PositiveGenusReduction.lean) → [DefinableFunctions/RiemannRochBases](../DefinableFunctions/RiemannRochBases.lean) |
 | CurveTypes | 1 | [CurveModels/ProperCaseReduction](ProperCaseReduction.lean) → [CurveTypes/ProperCase](../CurveTypes/ProperCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AffineModel](AffineModel.lean), imported by [Al
 
 [AffineReduction/AffineModel](AffineModel.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) → … 2 modules … → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [AffineModel.lean](AffineModel.lean#L77) at line 77
+## Statement of `longExact_bijective_second`
 
-~~~lean
-theorem aff : RelativeCohomologyLawsAllRings → EtaleTripleLongExactSequence → St_Chg → St_Rels → St_AffGeom → St_AffCoh → St_Aff := by
-~~~
+In this directory, [AffineReduction.UniversallyAcyclicGluing](UniversallyAcyclicGluing.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffinePairCohomology.lean](AffinePairCohomology.lean#L12) at line 12
+- $( \mathsf{hA} : \forall n , \mathsf{Subsingleton} \thinspace ( A \thinspace n ) )$
 
-~~~lean
-theorem shift : RelativeCohomologyLawsAllRings → St_Chg → St_Rels → TowerLimitLaws → St_Shift := by
-~~~
+- $( n )$
+
+The conclusion is
+
+$$
+\mathsf{Bijective} \thinspace ( b \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem longExact_bijective_second
+    (hA : ∀ n, Subsingleton (A n))
+    (n) :
+    Bijective (b n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineSpace"]
+    m1["UniversallyAcyclicGluing"]
+    m2["ExtComparison"]
+    m3["Product"]
+    m4["AffineModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProperBaseChange.AffineSpace](../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/AffineSpace.lean) · [AffineReduction.UniversallyAcyclicGluing](UniversallyAcyclicGluing.lean) · [WeilCohomology.ExtComparison](../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/ExtComparison.lean) · [WeilCohomology.Product](../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Product.lean) · [AffineReduction.AffineModel](AffineModel.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightFiltration | 4 | [AffineReduction/AffineModel](AffineModel.lean) → [WeightFiltration/Assembly](../WeightFiltration/Assembly.lean) |
 | DeRham | 1 | [AffineReduction/AffineModel](AffineModel.lean) → [DeRham/InjectionIntoDouble](../DeRham/InjectionIntoDouble.lean) |
 | NormalCone | 1 | [AffineReduction/AffineModel](AffineModel.lean) → [NormalCone/RemovingDivisor](../NormalCone/RemovingDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

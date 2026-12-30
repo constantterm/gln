@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialFiniteness](PolynomialFiniteness.lean
 
 [NormBounds/PolynomialFiniteness](PolynomialFiniteness.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialFiniteness.lean](PolynomialFiniteness.lean#L23) at line 23
+## Statement of `nrm_small_of_atEveryPrime`
 
-~~~lean
-theorem polyDifferenceFiniteDim_of_senOperatorExists_atEveryPrime (hNU : CompletedGroupRingCoordinatesAtEveryPrime p) (hsenEquivariant : SenOperatorEquivarianceAtEveryPrime p) (hEXT : SenOperatorOnFunct…
-~~~
+In this directory, [NormBounds.SmallElements](SmallElements.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{hMAG} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem nrm_of_atEveryPrime (hNU : CompletedGroupRingCoordinatesAtEveryPrime p) (hMAG : MagnusExpansion p) : FunctionNormBoundAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `MagnusExpansion`, $\mathbf{N2}$ denotes `HomSmallOnLevelAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_small_of_atEveryPrime
+    (hMAG : MagnusExpansion p) :
+    HomSmallOnLevelAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.NormBounds.SmallElements"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.NormBounds.SmallElements"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [NormBounds.SmallElements](SmallElements.lean) · [NormBounds.SmallElements](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/NormBounds/SmallElements.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [NormBounds/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | ClosedSurfaceGroups | 1 | [NormBounds/PolynomialFiniteness](PolynomialFiniteness.lean) → [ModuleJets/AugmentationPowerFinite](../../ClosedSurfaceGroups/ModuleJets/AugmentationPowerFinite.lean) |
 | FirstOrderJets | 1 | [NormBounds/PolynomialFiniteness](PolynomialFiniteness.lean) → [Norm/Finiteness](../../FirstOrderJets/PolynomialDifferences/Norm/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

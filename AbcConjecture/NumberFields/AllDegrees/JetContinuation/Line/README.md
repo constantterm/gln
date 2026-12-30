@@ -16,17 +16,47 @@ One exit from this directory is [FixedIndex](FixedIndex.lean), imported by [AllD
 
 [Line/FixedIndex](FixedIndex.lean) → [JetContinuation/LineRenaming](../LineRenaming.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FixedIndex.lean](FixedIndex.lean#L26) at line 26
+## Statement of `isUnit_iff_constantCoeff_ne_zero`
 
-~~~lean
-theorem farName : FarName := by
-~~~
+In this directory, [Line.VectorImage](VectorImage.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordsOfDigits.lean](WordsOfDigits.lean#L45) at line 45
+- $( x : \mathsf{Witt} \thinspace p )$
 
-~~~lean
-theorem wordsOfDigits : WordsOfDigits := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{WittVector} . \mathsf{constantCoeff} \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff_constantCoeff_ne_zero
+    (x : Witt p) :
+    IsUnit x ↔ WittVector.constantCoeff x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RenamingStatement"]
+    m1["VectorImage"]
+    m2["LineRenaming"]
+    m3["Renaming"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Line.RenamingStatement](RenamingStatement.lean) · [Line.VectorImage](VectorImage.lean) · [JetContinuation.LineRenaming](../LineRenaming.lean) · [Line.Renaming](Renaming.lean) · [JetContinuation.Main](../Main.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinePoints.lean | 13 | [Line/CongruentVectors](CongruentVectors.lean) → [JetContinuation/LinePoints](../LinePoints.lean) |
 | LineRenaming.lean | 13 | [Line/DisjointGradings](DisjointGradings.lean) → [JetContinuation/LineRenaming](../LineRenaming.lean) |
 | Orders | 2 | [Line/FixedIndex](FixedIndex.lean) → [Orders/LeafFine](../Orders/LeafFine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

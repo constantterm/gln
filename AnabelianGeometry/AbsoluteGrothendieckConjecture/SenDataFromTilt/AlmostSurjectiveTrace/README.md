@@ -16,17 +16,49 @@ One exit from this directory is [PadicComplex](PadicComplex.lean), imported by [
 
 [AlmostSurjectiveTrace/PadicComplex](PadicComplex.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicComplex.lean](PadicComplex.lean#L45) at line 45
+## Statement of `tilt_sharp_zero₂`
 
-~~~lean
-theorem tateSenTraceCp_of_tiltData (_hp : 3 ≤ p) (TD : CyclotomicTiltData p Cb) : tateSenTraceCp p := by
-~~~
+In this directory, [AlmostSurjectiveTrace.PadicComplex](PadicComplex.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tilt.lean](Tilt.lean#L87) at line 87
+- $( \mathsf{TD} : \mathbf{N1} \thinspace p \thinspace \mathsf{Cb} )$
 
-~~~lean
-theorem tateSenTraceTilt_of_three_le (_hp : 3 ≤ p) (TD : CyclotomicTiltData p Cb) : tateSenTraceTilt p TD := by
-~~~
+Here $\mathbf{N1}$ denotes `CyclotomicTiltData`.
+
+The conclusion is
+
+$$
+\mathsf{TD} . \mathsf{sharp} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_sharp_zero₂
+    (TD : CyclotomicTiltData p Cb) :
+    TD.sharp 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tilt"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.AlmostSurjectiveTrace.PadicComplex"]
+    m2["Theorems"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.AlmostSurjectiveTrace.PadicComplex"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AlmostSurjectiveTrace.Tilt](Tilt.lean) · [AlmostSurjectiveTrace.PadicComplex](PadicComplex.lean) · [SenDataFromTilt.Theorems](../Theorems.lean) · [DifferentiableBasis.Main](../DifferentiableBasis/Main.lean) · [AlmostSurjectiveTrace.PadicComplex](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/AlmostSurjectiveTrace/PadicComplex.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DifferentiableBasis | 1 | [AlmostSurjectiveTrace/PadicComplex](PadicComplex.lean) → [DifferentiableBasis/Main](../DifferentiableBasis/Main.lean) |
 | SingleWeightOne | 1 | [AlmostSurjectiveTrace/PadicComplex](PadicComplex.lean) → [TateBound/FixedFrameVectors](../../SingleWeightOne/TateBound/FixedFrameVectors.lean) |
 | Theorems.lean | 1 | [AlmostSurjectiveTrace/PadicComplex](PadicComplex.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

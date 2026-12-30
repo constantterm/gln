@@ -16,17 +16,52 @@ One exit from this directory is [Circle](Circle.lean), imported by [PadicHodgeTh
 
 [TwoSidedSeries/Circle](Circle.lean) → [DeRhamFamilies/ImplicationsFamilyFibres](../DeRhamFamilies/ImplicationsFamilyFibres.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Circle.lean](Circle.lean#L8) at line 8
+## Statement of `logEps_mul`
 
-~~~lean
-def gaussNormTermCp (m : ℕ) (c : ℤ → ℂ_[p]) (i : ℤ) : ℝ := ‖c i‖ * (p : ℝ) ^ (-(i : ℝ) / (p : ℝ) ^ m)
-~~~
+In a related module on the import path, [CircleDescent.CyclotomicLogarithm](../CircleDescent/CyclotomicLogarithm.lean#L235) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyWithLoss.lean](CohomologyWithLoss.lean#L8) at line 8
+- $( \mathsf{hp3} : 3 \le p )$
 
-~~~lean
-def varpiH (m : ℕ) : ℤ → ℂ_[p] := fun i => if 2 * i + 1 = 3 * (p : ℤ) ^ (m - 1) then 1 else 0
-~~~
+- $( a \thinspace b : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{logEps} \thinspace ( a \cdot b ) = \mathsf{logEps} \thinspace a + \mathsf{logEps} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logEps_mul
+    (hp3 : 3 ≤ p)
+    (a b : Γ p) :
+    logEps (a * b) = logEps a + logEps b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Circle"]
+    m1["CyclotomicLogarithm"]
+    m2["Defs"]
+    m3["CyclotomicKernel"]
+    m4["ImplicationsFamilyFibres"]
+    m5["Implications"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[TwoSidedSeries.Circle](Circle.lean) · [CircleDescent.CyclotomicLogarithm](../CircleDescent/CyclotomicLogarithm.lean) · [TwoSidedSeries.Defs](Defs.lean) · [TwoSidedSeries.CyclotomicKernel](CyclotomicKernel.lean) · [DeRhamFamilies.ImplicationsFamilyFibres](../DeRhamFamilies/ImplicationsFamilyFibres.lean) · [DeRhamFamilies.Implications](../DeRhamFamilies/Implications.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamFamilies | 3 | [TwoSidedSeries/Circle](Circle.lean) → [DeRhamFamilies/ImplicationsFamilyFibres](../DeRhamFamilies/ImplicationsFamilyFibres.lean) |
 | CircleDescent | 1 | [TwoSidedSeries/Circle](Circle.lean) → [CircleDescent/CyclotomicLogarithm](../CircleDescent/CyclotomicLogarithm.lean) |
 | FrobeniusAnnulus | 1 | [TwoSidedSeries/Defs](Defs.lean) → [FrobeniusAnnulus/Circle](../FrobeniusAnnulus/Circle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Part01](Part01.lean), imported by [EllipticCurv
 
 [TranslationPoints/Part01](Part01.lean) → [SupersingularFrobenius/Specialization](../SupersingularFrobenius/Specialization.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L166) at line 166
+## Statement of `const_mem_disc_subring`
 
-~~~lean
-theorem chord_map_of_chain_rule_of_independence (hA : SmallTranslationBound) (hB : NearPointDifferenceSize) (hC : ChordClassChainRule) (hF : ChordClassBasePointIndependence) : ChordMapOnCovers := by
-~~~
+In this directory, [TranslationPoints.UnitClass](UnitClass.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( s : S )$
 
-~~~lean
-theorem chord_map_of_two_translations (hF2 : BasePointsJoinedByTwoTranslations) : ChordMapOnCovers :=
-~~~
+The conclusion is
+
+$$
+C . c \thinspace s \in C . B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_mem_disc_subring
+    (s : S) :
+    C.c s ∈ C.B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["UnitClass"]
+    m2["SlopeIdentities"]
+    m3["ClassOfProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TranslationPoints.Part02](Part02.lean) · [TranslationPoints.UnitClass](UnitClass.lean) · [TranslationPoints.SlopeIdentities](SlopeIdentities.lean) · [SeriesFactorization.ClassOfProduct](../../RigidGeometry/SeriesFactorization/ClassOfProduct.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointsNearOrigin | 4 | [TranslationPoints/Main](Main.lean) → [PointsNearOrigin/PointToClass](../PointsNearOrigin/PointToClass.lean) |
 | SupersingularFrobenius | 2 | [TranslationPoints/Part01](Part01.lean) → [SupersingularFrobenius/Specialization](../SupersingularFrobenius/Specialization.lean) |
 | LegendreLift | 1 | [TranslationPoints/Main](Main.lean) → [LegendreLift/Main](../LegendreLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

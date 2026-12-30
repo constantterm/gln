@@ -16,17 +16,61 @@ One exit from this directory is [MagnusHomomorphismBound](MagnusHomomorphismBoun
 
 [NormBounds/MagnusHomomorphismBound](MagnusHomomorphismBound.lean) → [Periods/PeriodCharacters](../../DeterminantFactorization/Periods/PeriodCharacters.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MagnusHomomorphismBound.lean](MagnusHomomorphismBound.lean#L53) at line 53
+## Statement of `nrm_zero_of_add`
 
-~~~lean
-theorem norm_additive_le_mul_of_generators (hMAG : MagnusExpansion p) {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-~~~
+In this directory, [NormBounds.MagnusHomomorphismBound](MagnusHomomorphismBound.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $\lbrace V \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nrm_of (hNU : CompletedGroupRingCoordinates p) (hMAG : MagnusExpansion p) : FunctionNormBound p := by
-~~~
+- $[ \mathsf{Group} \thinspace V ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace A ]$
+
+- $( g : V \to A )$
+
+- $( \mathsf{hg} : \forall u \thinspace v , g \thinspace ( u \cdot v ) = g \thinspace u + g \thinspace v )$
+
+The conclusion is
+
+$$
+g \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_zero_of_add
+    {V A : Type}
+    [Group V]
+    [AddCommGroup A]
+    (g : V → A)
+    (hg : ∀ u v, g (u * v) = g u + g v) :
+    g 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["MagnusHomomorphismBound"]
+    m2["IntegralEntries"]
+    m3["LinearPartSubgroup"]
+    m4["DivisibilitySubgroup"]
+    m5["SmallElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [NormBounds.MagnusHomomorphismBound](MagnusHomomorphismBound.lean) · [NormBounds.IntegralEntries](../../SenOperatorBound/NormBounds/IntegralEntries.lean) · [Assembly.LinearPartSubgroup](../../CuspSections/Assembly/LinearPartSubgroup.lean) · [NormBounds.DivisibilitySubgroup](DivisibilitySubgroup.lean) · [NormBounds.SmallElements](SmallElements.lean)
 
 ## Files here
 
@@ -62,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [NormBounds/Main](Main.lean) → [NormBounds/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/NormBounds/Main.lean) |
 | DeterminantFactorization | 2 | [NormBounds/MagnusHomomorphismBound](MagnusHomomorphismBound.lean) → [Periods/PeriodCharacters](../../DeterminantFactorization/Periods/PeriodCharacters.lean) |
 | HomologyCharacter | 1 | [NormBounds/Main](Main.lean) → [MagnusBasis/CompletedGroupRingCoordinates](../../HomologyCharacter/MagnusBasis/CompletedGroupRingCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

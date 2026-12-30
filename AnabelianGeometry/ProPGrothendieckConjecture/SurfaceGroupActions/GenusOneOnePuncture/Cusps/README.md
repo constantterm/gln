@@ -16,17 +16,52 @@ One exit from this directory is [CharacterClass](CharacterClass.lean), imported 
 
 [Cusps/CharacterClass](CharacterClass.lean) → [Assembly/SecondReduction](../Assembly/SecondReduction.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterClass.lean](CharacterClass.lean#L45) at line 45
+## Statement of `isContinuousCocycle_apply_inv`
 
-~~~lean
-theorem nodesAtAllPoints_of_nonSplitPoint : CuspLoopProperties → NonSplitPoint → NodesAtAllPoints := by
-~~~
+In this directory, [Cusps.CompactGroupDescent](CompactGroupDescent.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaPart01.lean](InertiaPart01.lean#L29) at line 29
+- $( h : \mathbf{N1} \thinspace \psi \thinspace c )$
 
-~~~lean
-theorem le_I0 : I0 := by
-~~~
+- $( z )$
+
+Here $\mathbf{N1}$ denotes `isContinuousCharacterCocycle`.
+
+The conclusion is
+
+$$
+c \thinspace z^{-1} = - ( \psi \thinspace z^{-1} \cdot c \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isContinuousCocycle_apply_inv
+    (h : isContinuousCharacterCocycle ψ c)
+    (z) :
+    c z⁻¹ = -(ψ z⁻¹ * c z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicSubgroups"]
+    m1["CompactGroupDescent"]
+    m2["Main"]
+    m3["Nodes"]
+    m4["CharacterClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspGroups.ProcyclicSubgroups](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [Cusps.CompactGroupDescent](CompactGroupDescent.lean) · [ActionOnDouble.Main](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/ActionOnDouble/Main.lean) · [Statements.Nodes](../../Statements/Nodes.lean) · [Cusps.CharacterClass](CharacterClass.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [Cusps/CharacterClass](CharacterClass.lean) → [Assembly/SecondReduction](../Assembly/SecondReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Bihomogen
 
 [Elimination/Main](Main.lean) → [BihomogeneousRelation/Main](../../Curves/BihomogeneousRelation/Main.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `e1FreeA_key`
 
-~~~lean
-theorem eliminationTwoVariableBlocks_holds : EliminationTwoVariableBlocks := e1SumOf_holds e1Claim_holds
-~~~
+In this directory, [Elimination.NonprincipalPrimeConstant](NonprincipalPrimeConstant.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoBlocksStatement.lean](TwoBlocksStatement.lean#L7) at line 7
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-def EliminationTwoVariableBlocks : Prop :=
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsDomain} \thinspace R ]$
+
+- $[ \mathsf{IsGCDMonoid} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R [ X ] ]$
+
+- $( P : \mathsf{Ideal} \thinspace R [ X ] )$
+
+- $( \mathsf{hP} : P . \mathsf{IsPrime} )$
+
+- $( \mathsf{hnp} : \neg \mathsf{Submodule} . \mathsf{IsPrincipal} \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `UniqueFactorizationMonoid`.
+
+The conclusion is
+
+$$
+\exists c : R , c \ne 0 \land C \thinspace c \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e1FreeA_key
+    {R : Type}
+    [CommRing R]
+    [IsDomain R]
+    [IsGCDMonoid R]
+    [UniqueFactorizationMonoid R[X]]
+    (P : Ideal R[X])
+    (hP : P.IsPrime)
+    (hnp : ¬ Submodule.IsPrincipal P) :
+    ∃ c : R, c ≠ 0 ∧ C c ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nonprincipal<br/>PrimeConstant"]
+    m1["FreeCase"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Elimination.NonprincipalPrimeConstant](NonprincipalPrimeConstant.lean) · [Elimination.FreeCase](FreeCase.lean) · [Elimination.Main](Main.lean)
 
 ## Files here
 
@@ -51,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [Elimination/Main](Main.lean) → [BihomogeneousRelation/Main](../../Curves/BihomogeneousRelation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

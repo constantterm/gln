@@ -16,17 +16,53 @@ One exit from this directory is [ExactCovers](ExactCovers.lean), imported by [Fo
 
 [GaloisExtensions/ExactCovers](ExactCovers.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactCovers.lean](ExactCovers.lean#L22) at line 22
+## Statement of `Low.exists_small`
 
-~~~lean
-theorem exact_cover [Sheaves L'] [Places L'] {Θ : Theta L} {Z : Flow} {N : Cover Θ Z} (R : Realisation N L') (C : Square L' Z) [C.Wide]
-~~~
+In this directory, [GaloisExtensions.FiniteHeightDensity](FiniteHeightDensity.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L85) at line 85
+- $( l : D . \mathsf{Low} \thinspace t )$
 
-~~~lean
-theorem exists_finiteHeight (N : Cover Θ Z) {ι : Type} [Finite ι] {B : L.Sub ι} {ε : ℝ} (b : N.field B) (hε : 0 < ε) :
-~~~
+- $( B : M . \mathsf{Sub} \thinspace \iota )$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists A \thinspace C , \mathsf{dist} \thinspace B \thinspace A \le \varepsilon \land D . \mathsf{Small} \thinspace t \thinspace A \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Low.exists_small
+    (l : D.Low t)
+    (B : M.Sub ι)
+    (hε : 0 < ε) :
+    ∃ A C, dist B A ≤ ε ∧ D.Small t A C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["FiniteHeightDensity"]
+    m2["Embedding"]
+    m3["Main"]
+    m4["BoundedHeights"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisExtensions.Ultrapower](Ultrapower.lean) · [GaloisExtensions.FiniteHeightDensity](FiniteHeightDensity.lean) · [GaloisExtensions.Embedding](Embedding.lean) · [GaloisExtensions.Main](Main.lean) · [GaloisExtensions.BoundedHeights](BoundedHeights.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [GaloisExtensions/Main](Main.lean) → [Dilation/Embeddings](../../../SteinbergRankThree/Line/Dilation/Embeddings.lean) |
 | AbsoluteGalois | 1 | [GaloisExtensions/Descent](Descent.lean) → [AbsoluteGalois/Roots](../AbsoluteGalois/Roots.lean) |
 | AllRanks | 1 | [GaloisExtensions/ExactCovers](ExactCovers.lean) → [Codes/Main](../../../AllRanks/AmbientModel/Codes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

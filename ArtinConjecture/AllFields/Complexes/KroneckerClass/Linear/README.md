@@ -16,17 +16,49 @@ One exit from this directory is [Germs](Germs.lean), imported by [Operators/Maye
 
 [Linear/Germs](Germs.lean) → [MayerVietoris/EquivariantCochains](../../../EveryField/Operators/MayerVietoris/EquivariantCochains.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Germs.lean](Germs.lean#L32) at line 32
+## Statement of `pos_bot`
 
-~~~lean
-theorem exists_of_germs {O : Set X} (W : ι → Set X) (z : ι → Z) (m : ι → Set X → M) (D : X → K → Z →+ ℤ)
-~~~
+In this directory, [Linear.SubspaceLattice](SubspaceLattice.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubspaceLattice.lean](SubspaceLattice.lean#L218) at line 218
+- $\lbrace X \thinspace Y \thinspace F : \mathsf{Submodule} \thinspace E \thinspace ( J \to E ) \rbrace$
 
-~~~lean
-theorem geom_cube_rows_eq_det_mul_cube {k} (h : (lin J P χ).IsCocycle k c) (γ : GL J E) {U} (u : IsTest (punct P) U) (s : U ⊆ (geom J P χ).gen (rows o γ)) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{pos} \thinspace X \thinspace Y ) . \mathsf{core} \thinspace F = \bot \leftrightarrow F \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_bot
+    {X Y F : Submodule E (J → E)} :
+    (pos X Y).core F = ⊥ ↔ F ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantCocycles"]
+    m1["SubspaceLattice"]
+    m2["KatzMeasureDefs"]
+    m3["Basic"]
+    m4["SczechSymbol"]
+    m5["ProductOfLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Linear.EquivariantCocycles](EquivariantCocycles.lean) · [Linear.SubspaceLattice](SubspaceLattice.lean) · [KroneckerClass.KatzMeasureDefs](../KatzMeasureDefs.lean) · [KroneckerClass.Basic](../Basic.lean) · [Linear.SczechSymbol](SczechSymbol.lean) · [Linear.ProductOfLattices](ProductOfLattices.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Linear.lean | 2 | [Linear/DirectSum](DirectSum.lean) → [KroneckerClass/Linear](../Linear.lean) |
 | SphereSpectrum | 2 | [Linear/SubspaceLattice](SubspaceLattice.lean) → [Primitives/GeneralPosition](../../../SphereSpectrum/PerfectRings/Primitives/GeneralPosition.lean) |
 | KatzMeasure | 1 | [Linear/SubspaceLattice](SubspaceLattice.lean) → [KatzMeasure/IteratedPrisms](../KatzMeasure/IteratedPrisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

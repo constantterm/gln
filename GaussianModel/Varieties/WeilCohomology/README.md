@@ -16,17 +16,49 @@ One exit from this directory is [ClosedFields](ClosedFields.lean), imported by [
 
 [WeilCohomology/ClosedFields](ClosedFields.lean) → [Tate/Main](../Tate/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClosedFields.lean](ClosedFields.lean#L67) at line 67
+## Statement of `aeval_value_eq_zero`
 
-~~~lean
-theorem exists_over : ∃ (K : Type) (_ : OpField K) (φ : K →ₒ F), galAction.Over φ := by
-~~~
+In this directory, [WeilCohomology.MapsDefinedByForms](MapsDefinedByForms.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Morphisms.lean](Morphisms.lean#L95) at line 95
+- $( v )$
 
-~~~lean
-theorem isProduct_segre (P Q : Factor) : IsProduct (left P Q) (right P Q) := fun T f g => by
-~~~
+The conclusion is
+
+$$
+\forall f \in P . \mathsf{eqs} , \mathsf{aeval} \thinspace ( \mathsf{value} \thinspace g \thinspace v ) \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_value_eq_zero
+    (v) :
+    ∀ f ∈ P.eqs, aeval (value g v) f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Morphisms"]
+    m1["MapsDefinedByForms"]
+    m2["Cohomology"]
+    m3["Equations"]
+    m4["IdealPowerCycles"]
+    m5["Pullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilCohomology.Morphisms](Morphisms.lean) · [WeilCohomology.MapsDefinedByForms](MapsDefinedByForms.lean) · [WeilCohomology.Cohomology](Cohomology.lean) · [Spreading.Equations](../../Cohomology/Spreading/Equations.lean) · [WeilCohomology.IdealPowerCycles](IdealPowerCycles.lean) · [WeilCohomology.Pullback](Pullback.lean)
 
 ## Files here
 
@@ -93,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Contraction | 1 | [WeilCohomology/EllipticCurve](EllipticCurve.lean) → [Contraction/Span](../Contraction/Span.lean) |
 | CycleClasses | 1 | [WeilCohomology/EllipticCurve](EllipticCurve.lean) → [CycleClasses/Symmetries](../CycleClasses/Symmetries.lean) |
 | PointCounts | 1 | [WeilCohomology/PermutationTrace](PermutationTrace.lean) → [PointCounts/ImmanantBound](../PointCounts/ImmanantBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [RationalModel/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `nInf_apply_inf₂`
 
-~~~lean
-theorem gn_holds₃ : PlaceDivisorTowerClause := gn_of_formHasUniformizers_of_formSeparatesPlaces formHasUniformizers_holds formSeparatesPlaces_holds noFunctionOfDegreeOne_holds localRingIsLocalizationOfS…
-~~~
+In this directory, [RationalModel.Uniformizers](Uniformizers.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourthCondition.lean](FourthCondition.lean#L12) at line 12
+- $( N : \mathbb{Z} )$
 
-~~~lean
-theorem localRingIsLocalizationOfSpan_holds : LocalRingIsLocalizationOfSpan := by
-~~~
+The conclusion is
+
+$$
+( C . \mathsf{nInf} \thinspace N ) \thinspace C . \mathsf{inf} = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nInf_apply_inf₂
+    (N : ℤ) :
+    (C.nInf N) C.inf = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondOrderCongruence"]
+    m1["Uniformizers"]
+    m2["SeparatingPlaces"]
+    m3["ThirdClause"]
+    m4["PoleDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RationalModel.SecondOrderCongruence](SecondOrderCongruence.lean) · [RationalModel.Uniformizers](Uniformizers.lean) · [RationalModel.SeparatingPlaces](SeparatingPlaces.lean) · [RationalModel.ThirdClause](ThirdClause.lean) · [RationalModel.PoleDivisor](PoleDivisor.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [RationalModel/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | ChowRigidity | 2 | [RationalModel/Main](Main.lean) → [ChowRigidity/DegreePStep](../ChowRigidity/DegreePStep.lean) |
 | Correspondences | 2 | [RationalModel/Main](Main.lean) → [Correspondences/EffectivePart](../Correspondences/EffectivePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [AlmostFiniteness/Main](Main.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mon_ne`
 
-~~~lean
-theorem almostFiniteness_holds (p : ℕ) [Fact p.Prime] : T.CohomologyAlmostFiniteness p := LP.pc1' AlmostQuasiCoherent.almostFin
-~~~
+In this directory, [AlmostFiniteness.Statement](Statement.lean#L1167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1345) at line 1345
+- $( \mathsf{hN} : 0 \lt N )$
 
-~~~lean
-theorem almost_finiteness_aux_statement : T.IntegerRingApproximation p :=
-~~~
+- $\lbrace J : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( r + 1 ) ) \rbrace$
+
+- $( a : \mathsf{Twist} . \mathsf{Mon} \thinspace r \thinspace ( - ( N : \mathbb{Z} ) ) \thinspace J )$
+
+The conclusion is
+
+$$
+\exists k , k \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_ne
+    (hN : 0 < N)
+    {J : Finset (Fin (r + 1))}
+    (a : Twist.Mon r (-(N : ℤ)) J) :
+    ∃ k, k ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopForms.Statement"]
+    m1["AlmostFiniteness.<br/>Statement"]
+    m2["FrobeniusMax<br/>ToCrystalline"]
+    m3["SemisimplicialFunctors"]
+    m4["AlmostFinite"]
+    m5["SectionExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TopForms.Statement](../../Schemes/TopForms/Statement.lean) · [AlmostFiniteness.Statement](Statement.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../PeriodRings/FrobeniusMaxToCrystalline.lean) · [FunctorCohomology.SemisimplicialFunctors](../../HomologicalAlgebra/FunctorCohomology/SemisimplicialFunctors.lean) · [AlmostFiniteness.AlmostFinite](AlmostFinite.lean) · [AlmostFiniteness.SectionExtension](SectionExtension.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ToricTower | 2 | [AlmostFiniteness/Statement](Statement.lean) → [ToricTower/PullbackCalculus](../ToricTower/PullbackCalculus.lean) |
 | EtaleCohomology | 1 | [AlmostFiniteness/Statement](Statement.lean) → [SheavesToFunctors/FreeSheaves](../../EtaleCohomology/SheavesToFunctors/FreeSheaves.lean) |
 | PerfectRings | 1 | [AlmostFiniteness/Statement](Statement.lean) → [PerfectRings/FreePerfectAlgebras](../PerfectRings/FreePerfectAlgebras.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

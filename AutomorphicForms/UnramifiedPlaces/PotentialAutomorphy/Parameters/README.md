@@ -16,17 +16,58 @@ One exit from this directory is [ConverseTheorem](ConverseTheorem.lean), importe
 
 [Parameters/ConverseTheorem](ConverseTheorem.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConverseTheorem.lean](ConverseTheorem.lean#L4) at line 4
+## Statement of `isChar_of_irr`
 
-~~~lean
-theorem UnramifiedPlaces.PotentialAutomorphy.conv : UnramifiedPlaces.PotentialAutomorphy.Conv := by
-~~~
+In this directory, [Parameters.LFunctionLemmas](LFunctionLemmas.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L83) at line 83
+- $\lbrace Z : \mathsf{Flow} \rbrace$
 
-~~~lean
-theorem s_chars (one : B.One) : St_chars := by
-~~~
+- $\lbrace n \rbrace$
+
+- $\lbrace \varphi : C ( Z , \mathbb{C} ) \rbrace$
+
+- $( h : \mathsf{IsIrr} \thinspace n \thinspace \varphi )$
+
+The conclusion is
+
+$$
+1 \le n \land \mathsf{IsChar} \thinspace n \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isChar_of_irr
+    {Z : Flow}
+    {n}
+    {φ : C(Z, ℂ)}
+    (h : IsIrr n φ) :
+    1 ≤ n ∧ IsChar n φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryDiagonalisation"]
+    m1["LFunctionLemmas"]
+    m2["Decomposition"]
+    m3["InverseRoots<br/>TwistInduction"]
+    m4["RankOne"]
+    m5["TwistBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifts.UnitaryDiagonalisation](../../../GeneralLinear/Assembly/Lifts/UnitaryDiagonalisation.lean) · [Parameters.LFunctionLemmas](LFunctionLemmas.lean) · [Towers.Decomposition](../../../GeneralLinear/Assembly/Towers/Decomposition.lean) · [CompactGroupLifts.InverseRootsTwistInduction](../../../GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/InverseRootsTwistInduction.lean) · [Parameters.RankOne](RankOne.lean) · [Parameters.TwistBound](TwistBound.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [Parameters/ConverseTheorem](ConverseTheorem.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
 | DirichletMeans | 1 | [Parameters/LFunctionLemmas](LFunctionLemmas.lean) → [DirichletMeans/WeilExplicitFormula](../DirichletMeans/WeilExplicitFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

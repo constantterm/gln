@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [AnabelianGeometr
 
 [UnrestrictedRamification/Defs](Defs.lean) → [ReciprocityLaw/StrongStatement](../StrongStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `isOver_embedding`
 
-~~~lean
-def HasCoinvariants {K : Type} [Field K] {ℓ N : ℕ} [Fact ℓ.Prime]
-~~~
+In this directory, [UnrestrictedRamification.HodgeTateConditions](HodgeTateConditions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L43) at line 43
+- $[ \mathsf{NumberField} \thinspace K ]$
 
-~~~lean
-theorem onePlaceCriterion_of_steps (notNodal : Cuts.NodalIsNotCurveAt)
-~~~
+- $\lbrace v : \mathsf{Place} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsOver} \thinspace ( \mathsf{embedding} \thinspace Y \thinspace \kappa ) \thinspace v \leftrightarrow \mathsf{Induces} \thinspace \kappa \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOver_embedding
+    [NumberField K]
+    {v : Place K} :
+    IsOver (embedding Y κ) v ↔ Induces κ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateRepresentations"]
+    m1["HodgeTateConditions"]
+    m2["UnfilledLayers"]
+    m3["CurveWeights"]
+    m4["MultiplierLocalCurves"]
+    m5["WeilPairingMultiplier"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnrestrictedRamification.HodgeTateRepresentations](HodgeTateRepresentations.lean) · [UnrestrictedRamification.HodgeTateConditions](HodgeTateConditions.lean) · [UnrestrictedRamification.UnfilledLayers](UnfilledLayers.lean) · [UnrestrictedRamification.CurveWeights](CurveWeights.lean) · [UnrestrictedRamification.MultiplierLocalCurves](MultiplierLocalCurves.lean) · [UnrestrictedRamification.WeilPairingMultiplier](WeilPairingMultiplier.lean)
 
 ## Files here
 
@@ -90,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SurfaceGroupCuts | 7 | [UnrestrictedRamification/Conditional](Conditional.lean) → [SurfaceGroupCuts/Main](../SurfaceGroupCuts/Main.lean) |
 | StrongMain.lean | 2 | [UnrestrictedRamification/Composition](Composition.lean) → [ReciprocityLaw/StrongMain](../StrongMain.lean) |
 | StrongStatement.lean | 1 | [UnrestrictedRamification/Defs](Defs.lean) → [ReciprocityLaw/StrongStatement](../StrongStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

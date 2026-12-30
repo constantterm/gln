@@ -16,17 +16,50 @@ One exit from this directory is [AxLemma](AxLemma.lean), imported by [Reciprocit
 
 [TateCyclotomicTower/AxLemma](AxLemma.lean) → [DeRham/AxSenTate](../AxSenTate.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AxLemma.lean](AxLemma.lean#L71) at line 71
+## Statement of `exists_cyclotomic_eq`
 
-~~~lean
-theorem exists_eq_coe (G : OpenSubgroup (LocalGroup p)) (z : ℂ_[p]) (hz : ∀ g ∈ G, act g z = z) :
-~~~
+In this directory, [TateCyclotomicTower.Cyclotomic](Cyclotomic.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostEtale.lean](AlmostEtale.lean#L192) at line 192
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_norm_euler_le (hH : H ≤ towerGroup p) (G : OpenSubgroup (LocalGroup p)) :
-~~~
+- $( \mathsf{hk} : k . \mathsf{Coprime} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{LocalGroup} \thinspace p , \mathsf{cyclotomic} \thinspace g = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cyclotomic_eq
+    {k : ℕ}
+    (hk : k.Coprime p) :
+    ∃ g : LocalGroup p, cyclotomic g = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Cyclotomic"]
+    m2["AlmostEtale"]
+    m3["Restriction"]
+    m4["AxLemma"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DeRham.Basic](../Basic.lean) · [TateCyclotomicTower.Cyclotomic](Cyclotomic.lean) · [TateCyclotomicTower.AlmostEtale](AlmostEtale.lean) · [DeRham.Restriction](../Restriction.lean) · [TateCyclotomicTower.AxLemma](AxLemma.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AxSenTate.lean | 1 | [TateCyclotomicTower/AxLemma](AxLemma.lean) → [DeRham/AxSenTate](../AxSenTate.lean) |
 | TeichmullerForms | 1 | [TateCyclotomicTower/AlmostEtale](AlmostEtale.lean) → [Mochizuki/TateInvariants](../../../TeichmullerForms/Rigidity/Mochizuki/TateInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

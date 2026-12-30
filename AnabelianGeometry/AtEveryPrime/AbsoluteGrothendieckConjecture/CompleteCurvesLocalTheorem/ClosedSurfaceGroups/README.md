@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [ClosedSurfaceGroups/Main](Main.lean) → [NonsplitClasses/Main](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `not_exists_top_le_cyc₂_atEveryPrime`
 
-~~~lean
-theorem completeCurveLocalTheorem₂_Pt_atEveryPrime : SectionGivesBlock₂AtEveryPrime p := SectionBlock.exists_block_of_section_atEveryPrime p h
-~~~
+In this subtree, [UniversalNorms.CofinalityAndRank](UniversalNorms/CofinalityAndRank.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelRelationStatements.lean](AbelRelationStatements.lean#L12) at line 12
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-structure ClassHypotheses₂AtEveryPrime : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+\neg \exists c : X . F , ( \top : \mathsf{Subgroup} \thinspace X . F ) \le \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_exists_top_le_cyc₂_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    ¬ ∃ c : X.F, (⊤ : Subgroup X.F) ≤ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelRelationStatements"]
+    m1["CofinalityAndRank"]
+    m2["CofinalLevels"]
+    m3["Tower"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedSurfaceGroups.AbelRelationStatements](AbelRelationStatements.lean) · [UniversalNorms.CofinalityAndRank](UniversalNorms/CofinalityAndRank.lean) · [Classes.CofinalLevels](TowerOfLevels/Classes/CofinalLevels.lean) · [Statements.Tower](TowerOfLevels/Statements/Tower.lean) · [ClosedSurfaceGroups.Main](Main.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassesAtPoint | 2 | [ClosedSurfaceGroups/PairOfClosedGroup](PairOfClosedGroup.lean) → [ClassesAtPoint/ClassCocycle](../ClassesAtPoint/ClassCocycle.lean) |
 | Main.lean | 1 | [ClosedSurfaceGroups/AbelRelationStatements](AbelRelationStatements.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
 | MarkedCuspVector | 1 | [ClosedSurfaceGroups/PairOfClosedGroup](PairOfClosedGroup.lean) → [MarkedCuspVector/PlanePairing](../MarkedCuspVector/PlanePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

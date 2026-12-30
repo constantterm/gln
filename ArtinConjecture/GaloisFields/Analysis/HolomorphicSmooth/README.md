@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [HolomorphicSmooth/Main](Main.lean) → [ZetaCocycle/SecondCyclePairing](../../Assembly/ZetaCocycle/SecondCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `contDiffOn_nat`
 
-~~~lean
-theorem ArtinGalois.QuotientStokesForms.holoC_holds : ArtinGalois.QuotientStokesForms.HolomorphicImpliesSmooth := by
-~~~
+In this directory, [HolomorphicSmooth.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeHolomorphic.lean](DerivativeHolomorphic.lean#L9) at line 9
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fderiv_apply_differentiableOn {f : E → ℂ} {s : Set E} (hs : IsOpen s)
-~~~
+- $[ \mathbf{N1} \thinspace E ]$
+
+- $[ \mathsf{NormedSpace} \thinspace \mathbb{C} \thinspace E ]$
+
+- $[ \mathbf{N2} \thinspace \mathbb{C} \thinspace E ]$
+
+- $\lbrace s : \mathsf{Set} \thinspace E \rbrace$
+
+- $( \mathsf{hs} : \mathsf{IsOpen} \thinspace s )$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `NormedAddCommGroup`, $\mathbf{N2}$ denotes `FiniteDimensional`, $\mathbf{N3}$ denotes `DifferentiableOn`.
+
+The conclusion is
+
+$$
+\forall f : E \to \mathbb{C} , \mathbf{N3} \thinspace \mathbb{C} \thinspace f \thinspace s \to \mathsf{ContDiffOn} \thinspace \mathbb{C} \thinspace n \thinspace f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem contDiffOn_nat
+    {E : Type}
+    [NormedAddCommGroup E]
+    [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E]
+    {s : Set E}
+    (hs : IsOpen s)
+    (n : ℕ) :
+    ∀ f : E → ℂ, DifferentiableOn ℂ f s → ContDiffOn ℂ n f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeHolomorphic"]
+    m1["Main"]
+    m2["HolomorphicSmooth"]
+    m3["SecondCyclePairing"]
+    m4["KernelFormIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HolomorphicSmooth.DerivativeHolomorphic](DerivativeHolomorphic.lean) · [HolomorphicSmooth.Main](Main.lean) · [ZetaCocycle.HolomorphicSmooth](../../Statements/ZetaCocycle/HolomorphicSmooth.lean) · [ZetaCocycle.SecondCyclePairing](../../Assembly/ZetaCocycle/SecondCyclePairing.lean) · [ZetaCocycle.KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean)
 
 ## Files here
 
@@ -54,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [HolomorphicSmooth/Main](Main.lean) → [ZetaCocycle/SecondCyclePairing](../../Assembly/ZetaCocycle/SecondCyclePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

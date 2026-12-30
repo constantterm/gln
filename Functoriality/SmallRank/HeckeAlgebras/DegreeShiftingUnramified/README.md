@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DegreeShiftingUnramified/Main](Main.lean) → [SiegelParabolic/UnipotentKernel](../../../../Reciprocity/RegularWeight/AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1840) at line 1840
+## Statement of `exists_res_eq_residue`
 
-~~~lean
-theorem degreeShifting_unramified_of_vanishing (hV : Van) : LocalGlobalTorsion.DegreeShiftingUniformUnramified :=
-~~~
+In this directory, [DegreeShiftingUnramified.SubquotientExistence](SubquotientExistence.lean#L746) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorExistence.lean](OperatorExistence.lean#L1537) at line 1537
+- $( \mathsf{hP} : P . \mathsf{Ok} )$
 
-~~~lean
-theorem opsEx'_of (hC : LocComm) (hS : LocSat) (hLS : LocStr) (hSE : SiegEx) (hA : ActMk) (hG : LocGlob) (hB : Beta) : OpsEx' := by
-~~~
+- $( t : P . T^{\prime} )$
+
+The conclusion is
+
+$$
+\exists o , P . \mathsf{res} \thinspace ( P . i \thinspace t ) = \mathsf{rs} \thinspace P . E^{\prime} \thinspace o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_res_eq_residue
+    (hP : P.Ok)
+    (t : P.T') :
+    ∃ o, P.res (P.i t) = rs P.E' o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeShifting<br/>Unramified.Defs"]
+    m1["SubquotientExistence"]
+    m2["UnitaryU22.Defs"]
+    m3["Statements"]
+    m4["Main"]
+    m5["AuxiliaryPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeShiftingUnramified.Defs](Defs.lean) · [DegreeShiftingUnramified.SubquotientExistence](SubquotientExistence.lean) · [UnitaryU22.Defs](../../AutomorphicForms/UnitaryU22/Defs.lean) · [DegreeShifting.Statements](../DegreeShifting/Statements.lean) · [DegreeShiftingUnramified.Main](Main.lean) · [DegreeShiftingUnramified.AuxiliaryPlaces](AuxiliaryPlaces.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 3 | [DegreeShiftingUnramified/Main](Main.lean) → [SiegelParabolic/UnipotentKernel](../../../../Reciprocity/RegularWeight/AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) |
 | Assembly | 1 | [DegreeShiftingUnramified/Main](Main.lean) → [LiftingOverCMFields/Main](../../Assembly/LiftingOverCMFields/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

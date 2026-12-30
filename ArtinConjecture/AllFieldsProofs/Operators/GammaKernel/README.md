@@ -16,17 +16,48 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Operator
 
 [GammaKernel/Assembly](Assembly.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L17) at line 17
+## Statement of `mem_coordLat`
 
-~~~lean
-theorem gamma_of_nodes (h2 : NodeSep) (h3 : NodeExt) (h4 : NodeRetract)
-~~~
+In this directory, [GammaKernel.ProductFunctions](ProductFunctions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionStatement.lean](ExtensionStatement.lean#L12) at line 12
+- $\lbrace L : \mathsf{Fin} \thinspace d \to \mathsf{AddSubgroup} \thinspace k \rbrace$
 
-~~~lean
-def NodeExt : Prop := ∀ {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : ArtinSoluble.L.PField p} [FiniteDimensional ℚ_[p] K] {F : Model 𝔈 K}
-~~~
+- $\lbrace x : V \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{coordLat} \thinspace e \thinspace L \leftrightarrow \forall i , e . \mathsf{repr} \thinspace x \thinspace i \in L \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coordLat
+    {L : Fin d → AddSubgroup k}
+    {x : V} :
+    x ∈ coordLat e L ↔ ∀ i, e.repr x i ∈ L i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EisensteinKroneckerDefs"]
+    m1["ProductFunctions"]
+    m2["Defs"]
+    m3["IntegralMatrixLattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ZetaOperator.EisensteinKroneckerDefs](../../../SolubleLayers/LinearMethod/ZetaOperator/EisensteinKroneckerDefs.lean) · [GammaKernel.ProductFunctions](ProductFunctions.lean) · [GammaKernel.Defs](Defs.lean) · [GammaKernelExtension.IntegralMatrixLattice](../GammaKernelExtension/IntegralMatrixLattice.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaKernelSeparation | 2 | [GammaKernel/SeparationStatement](SeparationStatement.lean) → [GammaKernelSeparation/Separation](../GammaKernelSeparation/Separation.lean) |
 | GammaKernelAssembly | 1 | [GammaKernel/Assembly](Assembly.lean) → [GammaKernelAssembly/Main](../GammaKernelAssembly/Main.lean) |
 | GammaKernelRetraction | 1 | [GammaKernel/RetractionStatement](RetractionStatement.lean) → [GammaKernelRetraction/Retraction](../GammaKernelRetraction/Retraction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

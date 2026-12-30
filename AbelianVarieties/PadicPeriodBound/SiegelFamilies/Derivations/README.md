@@ -16,17 +16,49 @@ One exit from this directory is [HeatEquation](HeatEquation.lean), imported by [
 
 [Derivations/HeatEquation](HeatEquation.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeatEquation.lean](HeatEquation.lean#L70) at line 70
+## Statement of `rc_add`
 
-~~~lean
-theorem heatRow_of (hK : Stk) : HeatRow := by
-~~~
+In this directory, [Derivations.HeatEquation](HeatEquation.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasePointFreeTuples.lean](BasePointFreeTuples.lean#L190) at line 190
+- $( x \thinspace y : \mathsf{Vr} \thinspace g )$
 
-~~~lean
-theorem tupRow_of (hH : HeatRow) (hP : SpanRow) : TupRow := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rc} \thinspace ( x + y ) = \mathsf{rc} \thinspace x + \mathsf{rc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rc_add
+    (x y : Vr g) :
+    rc (x + y) = rc x + rc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["HeatEquation"]
+    m2["FourTermRelation"]
+    m3["BasePointFreeTuples"]
+    m4["AnalyticDerivations"]
+    m5["RingsAndSystems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionRepresentations.Restriction](../../../MumfordTate/TateForms/GaloisRepresentations/TorsionRepresentations/Restriction.lean) · [Derivations.HeatEquation](HeatEquation.lean) · [Endomorphisms.FourTermRelation](../Endomorphisms/FourTermRelation.lean) · [Derivations.BasePointFreeTuples](BasePointFreeTuples.lean) · [Derivations.AnalyticDerivations](AnalyticDerivations.lean) · [Assembly.RingsAndSystems](../Assembly/RingsAndSystems.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaEmbedding | 2 | [Derivations/HeatEquation](HeatEquation.lean) → [ThetaEmbedding/DimensionAndSpan](../ThetaEmbedding/DimensionAndSpan.lean) |
 | AnabelianGeometry | 1 | [Derivations/BasePointFreeTuples](BasePointFreeTuples.lean) → [Endomorphisms/Squares](../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Endomorphisms/Squares.lean) |
 | CechCohomology | 1 | [Derivations/HeatEquation](HeatEquation.lean) → [CechCohomology/FunctionRings](../CechCohomology/FunctionRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

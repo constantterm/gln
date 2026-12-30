@@ -16,17 +16,56 @@ One exit from this directory is [ClosedGroupStep](ClosedGroupStep.lean), importe
 
 [InductiveStep/ClosedGroupStep](ClosedGroupStep.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedGroupStep.lean](ClosedGroupStep.lean#L10) at line 10
+## Statement of `exists_beta_ne_zero_atEveryPrime`
 
-~~~lean
-theorem closed_group_step_atEveryPrime (hEx : Up.L0.MarkedGroupDataExist₂AtEveryPrime p) (hGr : Up.L0.GradedOrGrowthStatementAtEveryPrime p) (hU : Up.L0.ClassesOfPointAtEveryPrime p) (hMk : Mark_Cut_atE…
-~~~
+In this directory, [InductiveStep.ClassIsomorphism](ClassIsomorphism.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslateClasses.lean](TranslateClasses.lean#L73) at line 73
+$$
+( \mathsf{hEx} : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
 
-~~~lean
-theorem classes_on_translates_eq_atEveryPrime (hEx : MarkedGroupDataExist₂AtEveryPrime p) (hGr : GradedOrGrowthStatementAtEveryPrime p) (hMk : Mark_Cut_atEveryPrime p) (hD : Dat_Cut_atEveryPrime p) (hCm…
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `MarkedGroupDataExist`.
+
+The conclusion is
+
+$$
+\exists v , z . \beta \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_beta_ne_zero_atEveryPrime
+    (hEx : MarkedGroupDataExist₂AtEveryPrime p)
+    (z : PtAtEveryPrime M) :
+    ∃ v, z.β v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMapStepExistence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.InductiveStep.ClassIsomorphism"]
+    m2["SmallerLatticeMap"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.InductiveStep.ClassIsomorphism"]
+    m4["ClassCuspSections"]
+    m5["KernelComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InductiveStep.LatticeMapStepExistence](LatticeMapStepExistence.lean) · [InductiveStep.ClassIsomorphism](ClassIsomorphism.lean) · [InductiveStep.SmallerLatticeMap](SmallerLatticeMap.lean) · [InductiveStep.ClassIsomorphism](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/InductiveStep/ClassIsomorphism.lean) · [InductiveStep.ClassCuspSections](ClassCuspSections.lean) · [InductiveStep.KernelComparison](KernelComparison.lean)
 
 ## Files here
 
@@ -75,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneTheorems.lean | 2 | [InductiveStep/ClosedGroupStep](ClosedGroupStep.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

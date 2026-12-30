@@ -16,17 +16,45 @@ One exit from this directory is [TorsionCharacterFunctions/BoundedFunctionsLatti
 
 [TorsionCharacterFunctions/BoundedFunctionsLattice](TorsionCharacterFunctions/BoundedFunctionsLattice.lean) → [OuterActions/Finiteness](../FundamentalGroups/OuterActions/Finiteness.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorsionCharacterFunctions/BoundedFunctionsLattice.lean](TorsionCharacterFunctions/BoundedFunctionsLattice.lean#L8) at line 8
+## Statement of `sr_add`
 
-~~~lean
-abbrev Kb : Type := PadicAlgCl l
-~~~
+In this subtree, [SequenceLemmas.Part01](SequenceLemmas/Part01.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicLogarithm/Main.lean](PadicLogarithm/Main.lean#L7) at line 7
+- $( A \thinspace B : \mathsf{Multiset} \thinspace K )$
 
-~~~lean
-theorem padicLogarithm_of_oneUnitNormalForm (hN1 : N1) : N3 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sr} \thinspace ( A + B ) = \mathsf{sr} \thinspace A + \mathsf{sr} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sr_add
+    (A B : Multiset K) :
+    sr (A + B) = sr A + sr B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part01"]
+    m2["HoweMean"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [SequenceLemmas.Part01](SequenceLemmas/Part01.lean) · [CuspFormsGLn.HoweMean](../Statements/CuspFormsGLn/HoweMean.lean) · [CuspFormsGLn.Part07](../Assembly/CuspFormsGLn/Part07.lean)
 
 ## Subdirectories
 
@@ -58,5 +86,3 @@ theorem padicLogarithm_of_oneUnitNormalForm (hN1 : N1) : N3 := by
 | RigidGeometry | 4 | [PadicLogarithm/LimitFormula](PadicLogarithm/LimitFormula.lean) → [LogarithmResidue/LogarithmicDerivative](../RigidGeometry/LogarithmResidue/LogarithmicDerivative.lean) |
 | Combinatorics | 2 | [Equidistribution/FactorialResidues](Equidistribution/FactorialResidues.lean) → [DigitPatterns/DistantShifts](../Combinatorics/DigitPatterns/DistantShifts.lean) |
 | Curves | 2 | [TorsionCharacterFunctions/BoundedFunctionsLattice](TorsionCharacterFunctions/BoundedFunctionsLattice.lean) → [FiniteFields/FinitenessDuality](../Curves/FiniteFields/FinitenessDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [TorsionInjectivity/Statements](Statements.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L47) at line 47
+## Statement of `hplace_valuation_algebraMap_eq_one`
 
-~~~lean
-theorem reduction_injective_on_torsion_of_kernel_estimate (hNS : NonspecialReducedPointsExist) (hPar : VanishingDiscParameterExists)
-~~~
+In this directory, [TorsionInjectivity.InfinitelyManyReductions](InfinitelyManyReductions.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitelyManyReductions.lean](InfinitelyManyReductions.lean#L36) at line 36
+- $\lbrace K \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem infinite_reductions_of_degree_one_places (hB : CurveBasicProperties.{0}) (hRU : Api_RedUnit5G.{0}) (E : Type) [Field E]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace L ]$
+
+- $( V : \mathsf{HPlace} \thinspace K \thinspace L )$
+
+- $( c : K )$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hplace_valuation_algebraMap_eq_one
+    {K L : Type}
+    [Field K]
+    [Field L]
+    [Algebra K L]
+    (V : HPlace K L)
+    (c : K)
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap K L c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualCharacteristic<br/>Statements"]
+    m1["InfinitelyManyReductions"]
+    m2["BasicProperties"]
+    m3["RiemannRochSpaces"]
+    m4["NonspecialFrom<br/>RiemannRoch"]
+    m5["NonspecialPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReduction.EqualCharacteristicStatements](../GoodReduction/EqualCharacteristicStatements.lean) · [TorsionInjectivity.InfinitelyManyReductions](InfinitelyManyReductions.lean) · [CurveStatements.BasicProperties](../../CurvesGoodReduction/CurveStatements/BasicProperties.lean) · [TorsionReduction.RiemannRochSpaces](../../OrdinaryCovers/TorsionReduction/RiemannRochSpaces.lean) · [TorsionInjectivity.NonspecialFromRiemannRoch](NonspecialFromRiemannRoch.lean) · [TorsionInjectivity.NonspecialPoints](NonspecialPoints.lean)
 
 ## Files here
 
@@ -63,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GoodReduction | 9 | [TorsionInjectivity/DiscParameter](DiscParameter.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

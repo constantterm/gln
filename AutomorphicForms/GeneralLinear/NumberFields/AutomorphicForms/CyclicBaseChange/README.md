@@ -16,17 +16,45 @@ One exit from this directory is [SolubleTowers](SolubleTowers.lean), imported by
 
 [CyclicBaseChange/SolubleTowers](SolubleTowers.lean) → [Complements/Transfers](../../Statements/Complements/Transfers.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SolubleTowers.lean](SolubleTowers.lean#L4) at line 4
+## Statement of `rf_gm_eq_inv`
 
-~~~lean
-theorem GeneralLinearForms.Cyclic.towers : GeneralLinearForms.Fields.EndTowers := GeneralLinearForms.Fields.towers GeneralLinearForms.Cyclic.primeSteps
-~~~
+In this directory, [CyclicBaseChange.CriticalStrip](CriticalStrip.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem primeSteps : LanglandsGroupStatements.PrimeSteps := main.primeSteps
-~~~
+The conclusion is
+
+$$
+\mathsf{rf} \thinspace ( \mathsf{gm} \thinspace L ) \thinspace s = ( \mathsf{gm} \thinspace L \thinspace s )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rf_gm_eq_inv
+    (s : ℂ) :
+    rf (gm L) s = (gm L s)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RemovableSingularities"]
+    m1["CriticalStrip"]
+    m2["Main"]
+    m3["SolubleTowers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclicBaseChange.RemovableSingularities](RemovableSingularities.lean) · [CyclicBaseChange.CriticalStrip](CriticalStrip.lean) · [CyclicBaseChange.Main](Main.lean) · [CyclicBaseChange.SolubleTowers](SolubleTowers.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleFields | 2 | [CyclicBaseChange/Main](Main.lean) → [SolubleFields/InductionLemmas](../SolubleFields/InductionLemmas.lean) |
 | Statements | 1 | [CyclicBaseChange/SolubleTowers](SolubleTowers.lean) → [Complements/Transfers](../../Statements/Complements/Transfers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

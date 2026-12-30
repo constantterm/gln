@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [TateBound/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `mem_leafConstants_iff`
 
-~~~lean
-theorem tateBound_holds (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariants₃ p := by
-~~~
+In this directory, [TateBound.GaussFieldApproximation](GaussFieldApproximation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussFieldBound.lean](GaussFieldBound.lean#L11) at line 11
+- $( s : \mathsf{Src} \thinspace z )$
 
-~~~lean
-theorem tate_bound_gaussField₂ (hp3 : 3 ≤ p) (s : Src z) (H : Subgroup s.Γ) (hH : IsOpen (H : Set s.Γ)) : s.TateBoundCyclotomicPowers₂ H := by
-~~~
+- $( x : s . G . \mathsf{CC} )$
+
+The conclusion is
+
+$$
+x \in s . S . C \leftrightarrow x \in s . G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_leafConstants_iff
+    (s : Src z)
+    (x : s.G.CC) :
+    x ∈ s.S.C ↔ x ∈ s.G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantField"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.TateBound.GaussFieldApproximation"]
+    m2["PolynomialGaussNorm"]
+    m3["GaussFieldBound"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.TateBound.GaussFieldApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TateBound.ConstantField](ConstantField.lean) · [TateBound.GaussFieldApproximation](GaussFieldApproximation.lean) · [TateBound.PolynomialGaussNorm](PolynomialGaussNorm.lean) · [TateBound.GaussFieldBound](GaussFieldBound.lean) · [TateBound.GaussFieldApproximation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/TateBound/GaussFieldApproximation.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianJets | 1 | [TateBound/PolynomialGaussNorm](PolynomialGaussNorm.lean) → [Multiplicities/Tangency](../../MetabelianJets/SenOperatorWeights/Multiplicities/Tangency.lean) |
 | Nonpersistence | 1 | [TateBound/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
 | SenOperatorWeights | 1 | [TateBound/PolynomialGaussNorm](PolynomialGaussNorm.lean) → [FiniteIndexMultiplicities/TangentLine](../../SenOperatorWeights/FiniteIndexMultiplicities/TangentLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

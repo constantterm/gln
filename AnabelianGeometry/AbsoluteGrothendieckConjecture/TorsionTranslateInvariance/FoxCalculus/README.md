@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [TowerBranchPoint
 
 [FoxCalculus/Main](Main.lean) → [CuspClasses/CuspClassLemmas](../../TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `hol_iff_of_range_eq`
 
-~~~lean
-theorem foxCalculusReduction_of_sublattice (p : ℕ) [Fact p.Prime] : FoxBasisSublatticeOfInputs p → FoxSplittingSublatticeOfInputs p → FoxCalculusReduction p := by
-~~~
+In this directory, [FoxCalculus.Lemmas](Lemmas.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SublatticeRange.lean](SublatticeRange.lean#L29) at line 29
+- $\lbrace \beta : ( \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) \to \mathsf{CC} \rbrace$
 
-~~~lean
-theorem range_comp_iff_exists_cong {X : Ctx p} (M M' : Mod X) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M.IsModPowerKernel k M'.V)
-~~~
+- $\lbrace \beta^{\prime} : ( \mathsf{Fin} \thinspace h^{\prime} \to \mathbb{Z} \mathbf{N1} [ p ] ) \to \mathsf{CC} \rbrace$
+
+- $( \mathsf{hs} : \forall a , \exists a^{\prime} , \beta^{\prime} \thinspace a^{\prime} = \beta \thinspace a )$
+
+- $( \mathsf{hs}^{\prime} : \forall a^{\prime} , \exists a , \beta \thinspace a = \beta^{\prime} \thinspace a^{\prime} )$
+
+- $( f : \mathsf{PowerSeries} \thinspace \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Hol} \thinspace \beta \thinspace f \leftrightarrow \mathsf{Hol} \thinspace \beta^{\prime} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hol_iff_of_range_eq
+    {β : (Fin h → ℤ_[p]) → CC}
+    {β' : (Fin h' → ℤ_[p]) → CC}
+    (hs : ∀ a, ∃ a', β' a' = β a)
+    (hs' : ∀ a', ∃ a, β a = β' a')
+    (f : PowerSeries CC) :
+    Hol β f ↔ Hol β' f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSeries"]
+    m1["Lemmas"]
+    m2["SublatticeRange"]
+    m3["Projectors.Main"]
+    m4["Pairs.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TorsionTranslateInvariance.BoundedSeries](../BoundedSeries.lean) · [FoxCalculus.Lemmas](Lemmas.lean) · [FoxCalculus.SublatticeRange](SublatticeRange.lean) · [Projectors.Main](../../ClosedGroupsModuloCusps/Projectors/Main.lean) · [Pairs.Main](../../VisiblePoints/Pairs/Main.lean)
 
 ## Files here
 
@@ -70,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VisiblePoints | 2 | [FoxCalculus/SublatticeRange](SublatticeRange.lean) → [CoverMultiplicities/Counting](../../VisiblePoints/CoverMultiplicities/Counting.lean) |
 | ClassesOnSublattice.lean | 1 | [FoxCalculus/Main](Main.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
 | TowerBranchPoint | 1 | [FoxCalculus/Main](Main.lean) → [CuspClasses/CuspClassLemmas](../../TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

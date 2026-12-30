@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Algebrai
 
 [Representation/Main](Main.lean) → [AlgebraicClasses/LiftToCover](../LiftToCover.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `move_mul`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Model.nonempty_algebraic (o : Occurs f v) (S : Submodule ℝ 𝓜.base.SurfaceClass) [FiniteDimensional ℝ S] (ne : S ≠ ⊥)
-~~~
+In this directory, [Representation.Pairings](Pairings.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearAnalysis.lean](LinearAnalysis.lean#L44) at line 44
+- $( \varphi \thinspace \psi \thinspace B )$
 
-~~~lean
-theorem exists_coefficients {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] {S : Set C(G, ℂ)}
-~~~
+The conclusion is
+
+$$
+\mathsf{move} \thinspace \pi \thinspace ( \varphi \cdot \psi ) \thinspace B = \mathsf{move} \thinspace \pi \thinspace \psi \thinspace ( \mathsf{move} \thinspace \pi \thinspace \varphi \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_mul
+    (φ ψ B) :
+    move π (φ * ψ) B = move π ψ (move π φ B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAnalysis"]
+    m1["Pairings"]
+    m2["FrobeniusFlow"]
+    m3["MatchingPairs"]
+    m4["EigenvectorPairings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Representation.LinearAnalysis](LinearAnalysis.lean) · [Representation.Pairings](Pairings.lean) · [Shimura.FrobeniusFlow](../../../Shimura/FrobeniusFlow.lean) · [SpecialPoints.MatchingPairs](../../../Shimura/SpecialPoints/MatchingPairs.lean) · [Representation.EigenvectorPairings](EigenvectorPairings.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Picard | 2 | [Representation/LinearAnalysis](LinearAnalysis.lean) → [Picard/MultiplicityBound](../../../Picard/MultiplicityBound.lean) |
 | LiftToCover.lean | 1 | [Representation/Main](Main.lean) → [AlgebraicClasses/LiftToCover](../LiftToCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [GlobalCurve/Galo
 
 [Points/Defs](Defs.lean) → [GaloisCovers/Defs](../../GlobalCurve/GaloisCovers/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L34) at line 34
+## Statement of `mem_null`
 
-~~~lean
-@[simp] theorem coe_of {Λ : Lin} [Tensor Λ] [Complete Λ] [Products Λ] (φ : L →ₒ Op Λ) : ⇑(of φ) = φ := rfl
-~~~
+In this directory, [Points.Matrix](Matrix.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L149) at line 149
+- $\lbrace p : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace A \rbrace$
 
-~~~lean
-theorem specialisationsAgree : SpecialisationsAgree := fun L E _ _ =>
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{null} \thinspace a \thinspace p \leftrightarrow \mathsf{act} \thinspace a \thinspace p \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {p : Matrix κ ι A} :
+    u ∈ null a p ↔ act a p u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embedding"]
+    m1["Matrix"]
+    m2["Place.Main"]
+    m3["Points.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Points.Embedding](Embedding.lean) · [Points.Matrix](Matrix.lean) · [Place.Main](../Place/Main.lean) · [Points.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Points/Main](Main.lean) → [GaussPoints/Constants](../../../FormsAsCovers/ShtukaSquare/GaussPoints/Constants.lean) |
 | Arakelov | 1 | [Points/Main](Main.lean) → [Places/Classification](../../../Arakelov/Places/Classification.lean) |
 | Cone | 1 | [Points/Subfield](Subfield.lean) → [Cone/Compositum](../../Cone/Compositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

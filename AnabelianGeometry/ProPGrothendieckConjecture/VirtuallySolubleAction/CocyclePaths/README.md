@@ -16,17 +16,48 @@ One exit from this directory is [Lemmas/Part01](Lemmas/Part01.lean), imported by
 
 [Lemmas/Part01](Lemmas/Part01.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part01.lean](Lemmas/Part01.lean#L17) at line 17
+## Statement of `az`
 
-~~~lean
-theorem auxiliaryStatement_holds₃ : SimpleOfSimpleForPthPowerGrading := by
-~~~
+In this subtree, [CharacterExtension.ProperSubspace](CharacterExtension/ProperSubspace.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting/Part01.lean](Splitting/Part01.lean#L176) at line 176
+- $( g : G )$
 
-~~~lean
-theorem g8_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : X8 → J8 → G8 := g8_h…
-~~~
+- $\lbrace x : E \rbrace$
+
+The conclusion is
+
+$$
+a \thinspace g \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem az
+    (g : G)
+    {x : E} :
+    a g x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedSimple"]
+    m1["ProperSubspace"]
+    m2["CyclotomicIntegers"]
+    m3["PathsPreserveCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.GradedSimple](../Statements/GradedSimple.lean) · [CharacterExtension.ProperSubspace](CharacterExtension/ProperSubspace.lean) · [CharacterExtension.CyclotomicIntegers](../../IrreducibleLayers/FrattiniDescent/CharacterExtension/CyclotomicIntegers.lean) · [CharacterExtension.PathsPreserveCocycles](CharacterExtension/PathsPreserveCocycles.lean)
 
 ## Subdirectories
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 2 | [Steps/InverseCharacter](Steps/InverseCharacter.lean) → [LogarithmWeights/LogarithmMatrix](../../InfiniteGeometricImage/LogarithmWeights/LogarithmMatrix.lean) |
 | BoundedFunctions | 1 | [Lemmas/Part01](Lemmas/Part01.lean) → [Constituents/TraceForm](../BoundedFunctions/Constituents/TraceForm.lean) |
 | Logarithms | 1 | [Lemmas/Part01](Lemmas/Part01.lean) → [Logarithms/GroupSpan](../Logarithms/GroupSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

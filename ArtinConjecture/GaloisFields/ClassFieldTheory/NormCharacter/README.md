@@ -16,17 +16,51 @@ One exit from this directory is [AdelicAutomorphisms](AdelicAutomorphisms.lean),
 
 [NormCharacter/AdelicAutomorphisms](AdelicAutomorphisms.lean) → [RankinSelberg/CentralCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicAutomorphisms.lean](AdelicAutomorphisms.lean#L178) at line 178
+## Statement of `ideleTransport_refl`
 
-~~~lean
-theorem nu_abs (hc : ∀ v : InfinitePlace K, v.IsComplex) (z : (RamanujanSelberg.Ad K)ˣ) :
-~~~
+In this directory, [NormCharacter.IdeleNorms](IdeleNorms.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedIdeles.lean](FixedIdeles.lean#L80) at line 80
+$$
+( x : \mathsf{IdeleGroup}_{3} \thinspace K )
+$$
 
-~~~lean
-theorem descend_sq (sq : ∀ x : F₀, algebraMap F K (algebraMap F₀ F x) = algebraMap k K (algebraMap F₀ k x))
-~~~
+The conclusion is
+
+$$
+\mathsf{cjI} \thinspace ( \mathsf{RingEquiv} . \mathsf{refl} \thinspace K ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideleTransport_refl
+    (x : IdeleGroup₃ K) :
+    cjI (RingEquiv.refl K) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacter<br/>Restriction"]
+    m1["IdeleNorms"]
+    m2["NoLocalPole"]
+    m3["NormLift"]
+    m4["FixedIdeles"]
+    m5["BiquadraticNormGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticInduction.HeckeCharacterRestriction](../../../../Functoriality/SmallRank/AutomorphicForms/QuadraticInduction/HeckeCharacterRestriction.lean) · [NormCharacter.IdeleNorms](IdeleNorms.lean) · [Ramanujan.NoLocalPole](../../../../Functoriality/SmallRank/AutomorphicForms/Ramanujan/NoLocalPole.lean) · [BaseChangeGL1.NormLift](../../../../Functoriality/SmallRank/AutomorphicForms/BaseChangeGL1/NormLift.lean) · [NormCharacter.FixedIdeles](FixedIdeles.lean) · [NormCharacter.BiquadraticNormGroups](BiquadraticNormGroups.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [NormCharacter/AdelicAutomorphisms](AdelicAutomorphisms.lean) → [KatzComparison/CuspFormTwist](../../LFunctions/KatzComparison/CuspFormTwist.lean) |
 | Assembly | 1 | [NormCharacter/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | UnramifiedCharacters | 1 | [NormCharacter/Main02](Main02.lean) → [UnramifiedCharacters/TrivialOnNorms](../UnramifiedCharacters/TrivialOnNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Degree](Degree.lean), imported by [GammaSpaces/
 
 [Duality/Degree](Degree.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L28) at line 28
+## Statement of `Cls.unique`
 
-~~~lean
-theorem exists_degree (N : ℕ) (R : GSp) (hc : ∀ i < N, IsZero ((H ℤ i).obj R)) (hm : ∀ i, N < i → IsZero ((H (ZMod p) i).obj R))
-~~~
+In this directory, [Duality.ZigzagDegree](ZigzagDegree.lean#L25) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomotopyOrbits.lean](HomotopyOrbits.lean#L141) at line 141
+- $( e : \mathsf{Cls} \thinspace x \thinspace h )$
 
-~~~lean
-theorem trace_fixed (S : StableTheory p) (j : ℤ) {P : Space A} {ι : P ⟶ X} (hι : IsEquivariantMap 1 ρ ι)
-~~~
+- $( e^{\prime} : \mathsf{Cls} \thinspace x^{\prime} \thinspace h )$
+
+The conclusion is
+
+$$
+\exists y , x = \mathsf{dd} \thinspace P \thinspace ( N + 1 ) \thinspace N \thinspace y + x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Cls.unique
+    (e : Cls x h)
+    (e' : Cls x' h) :
+    ∃ y, x = dd P (N + 1) N y + x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualityEquivalence"]
+    m1["ZigzagDegree"]
+    m2["Lefschetz"]
+    m3["SphereCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Duality.DualityEquivalence](DualityEquivalence.lean) · [Duality.ZigzagDegree](ZigzagDegree.lean) · [Duality.Lefschetz](Lefschetz.lean) · [Duality.SphereCoefficients](SphereCoefficients.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Equivariant | 3 | [Duality/Degree](Degree.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) |
 | HomotopyCategory | 1 | [Duality/DegreeBockstein](DegreeBockstein.lean) → [HomotopyCategory/Suspension](../HomotopyCategory/Suspension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

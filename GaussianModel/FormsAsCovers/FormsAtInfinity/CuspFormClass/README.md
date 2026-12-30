@@ -16,17 +16,50 @@ One exit from this directory is [Line/Existence](Line/Existence.lean), imported 
 
 [Line/Existence](Line/Existence.lean) → [MainTheorem/EigenformChoices](../../MainTheorem/MainTheorem/EigenformChoices.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Line/Existence.lean](Line/Existence.lean#L115) at line 115
+## Statement of `pinched`
 
-~~~lean
-theorem exists_nonzero {Z} (real : Realises P J.numbers Z) (h : IsFamily (pair : P → _)) (three : 3 ≤ frank n) : ∀ᶠ N in atTop, ∀ [NeZero N] {μ φ S α}, IsSmoothCusp ι N μ φ →
-~~~
+In this directory, [CuspFormClass.TaylorApproximation](TaylorApproximation.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Line/Main.lean](Line/Main.lean#L93) at line 93
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem exists_exact [Meets d P] {pr : P → Pair n} (h : IsFamily pr) : ∃ s : RamanujanBound.Scale (d + 1 + 1), s.b₀ = 0 ∧
-~~~
+- $( p : 0 \lt c )$
+
+Here $\mathbf{N1}$ denotes `IsBetweenParabolas`.
+
+The conclusion is
+
+$$
+\exists r \gt 0 , r \le 1 \land \mathsf{Exact} . \mathbf{N1} \thinspace ( \mathsf{closedBall} \thinspace v \thinspace r ) \thinspace k \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pinched
+    {c}
+    (p : 0 < c) :
+    ∃ r > 0, r ≤ 1 ∧ Exact.IsBetweenParabolas (closedBall v r) k c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeScaleNorms"]
+    m1["TaylorApproximation"]
+    m2["PolynomialSizes"]
+    m3["PatchDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspFormClass.LargeScaleNorms](LargeScaleNorms.lean) · [CuspFormClass.TaylorApproximation](TaylorApproximation.lean) · [ExactTest.PolynomialSizes](../ExactTest/PolynomialSizes.lean) · [CuspFormClass.PatchDecomposition](PatchDecomposition.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 52 | [Line/Existence](Line/Existence.lean) → [MainTheorem/EigenformChoices](../../MainTheorem/MainTheorem/EigenformChoices.lean) |
 | AutomorphicForms | 1 | [HarishChandra/ConvolutionBound](Resonant/HarishChandra/ConvolutionBound.lean) → [SteinbergConverseBounds/PointwiseBound](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/PointwiseBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

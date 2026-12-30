@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Curves/Frobenius
 
 [DualCohomology/Defs](Defs.lean) → [FrobeniusStableRank/Statements](../FrobeniusStableRank/Statements.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `mem_LSp_iff_inL`
 
-~~~lean
-def GrdInOff (C : Set (HPlace k F)) (G : HDiv k F) (f : F) : Prop :=
-~~~
+In this directory, [DualCohomology.RiemannRochSpaces](RiemannRochSpaces.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldStatements.lean](FunctionFieldStatements.lean#L13) at line 13
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-def FrobeniusSurjectivityLargePrimePower : Prop :=
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp_iff_inL
+    {D : HDiv k F}
+    {f : F} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RiemannRochSpaces"]
+    m2["BasicProperties"]
+    m3["RiemannRoch"]
+    m4["SpaceIntersection"]
+    m5["DegreeSubSingle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualCohomology.Defs](Defs.lean) · [DualCohomology.RiemannRochSpaces](RiemannRochSpaces.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [WeilDifferentials.RiemannRoch](../Curves/WeilDifferentials/RiemannRoch.lean) · [DualCohomology.SpaceIntersection](SpaceIntersection.lean) · [Divisors.DegreeSubSingle](../Divisors/DegreeSubSingle.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusStableRank | 4 | [DualCohomology/Defs](Defs.lean) → [FrobeniusStableRank/Statements](../FrobeniusStableRank/Statements.lean) |
 | ClassFieldTheory | 2 | [DualCohomology/Dimension](Dimension.lean) → [UnramifiedArtinSchreier/AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean) |
 | Divisors | 1 | [DualCohomology/RiemannRochSpaces](RiemannRochSpaces.lean) → [Divisors/DegreeSubSingle](../Divisors/DegreeSubSingle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Example](Example.lean), imported by [MarkedGrou
 
 [Assembly/Example](Example.lean) → [AffineCurveTowers/OpenImageGenusOne](../../../MarkedGroups/AffineCurveTowers/OpenImageGenusOne.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Example.lean](Example.lean#L11) at line 11
+## Statement of `example_of_lineFamilyOpenImage`
 
-~~~lean
-theorem le_MLe : SurfaceActionLimitTower.OncePuncturedGenusOneExamples := SurfaceActionWeightCriterion.example_of_lineFamilyOpenImage (SurfaceActionWeightCriterion.lineFamilyOpenImage_of_oneVanishingCyc…
-~~~
+In this directory, [Assembly.ExampleFromFamily](ExampleFromFamily.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [FirstReduction.lean](FirstReduction.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `LineFamilyOpenImage`, $\mathbf{N2}$ denotes `SurfaceActionLimitTower`, $\mathbf{N3}$ denotes `OncePuncturedGenusOneExamples`.
 
-~~~lean
-theorem genusOne_cs_holds : MarkedSubgroupExists := markedSubgroupExists_of_independentFormsCriterion le_LE (form_nonzero_of_leadingTermCalculus leadingTermCalculus_holds changeOfCentre_holds power_seri…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem example_of_lineFamilyOpenImage :
+    LineFamilyOpenImage → SurfaceActionLimitTower.OncePuncturedGenusOneExamples
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenImageExample"]
+    m1["ExampleFromFamily"]
+    m2["Statement"]
+    m3["Example"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OpenImageFamilies.OpenImageExample](../../OpenImageFamilies/OpenImageExample.lean) · [Assembly.ExampleFromFamily](ExampleFromFamily.lean) · [LineFamily.Statement](../LineFamily/Statement.lean) · [Assembly.Example](Example.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups | 3 | [Assembly/Example](Example.lean) → [AffineCurveTowers/OpenImageGenusOne](../../../MarkedGroups/AffineCurveTowers/OpenImageGenusOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

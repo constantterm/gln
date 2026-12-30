@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [BaseField/Existe
 
 [Theta/Main](Main.lean) → [Existence/NumberFieldCodesDefs](../../../RankTwo/BaseField/Existence/NumberFieldCodesDefs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `mem_idelic`
 
-~~~lean
-theorem exists_reciprocity [ConstantOrbits] {I : Type} [Countable I] (Q : I → Quadratic ℓ E) (C : I → Curve 𝒞.k (Shift ℓ) (Plane ℓ))
-~~~
+In this directory, [Theta.Coordinates](Coordinates.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [FrameReduction.lean](FrameReduction.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-structure Reduces (j : ℤ) (P : ℕ → Polys 𝓜) (T : Frame k (Shift ℓ) (Plane ℓ)) : Prop where
-~~~
+$$
+\mathsf{idelic} \thinspace A \thinspace X \leftrightarrow N . \mathsf{field} \thinspace X \land \forall g , ( g , 1 ) \in A . \mathsf{rel} \to N . \mathsf{act} \thinspace g \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_idelic :
+    idelic A X ↔ N.field X ∧ ∀ g, (g, 1) ∈ A.rel → N.act g X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rationality"]
+    m1["Coordinates"]
+    m2["Main"]
+    m3["NumberFieldCodesDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Theta.Rationality](Rationality.lean) · [Theta.Coordinates](Coordinates.lean) · [Theta.Main](Main.lean) · [Existence.NumberFieldCodesDefs](../../../RankTwo/BaseField/Existence/NumberFieldCodesDefs.lean)
 
 ## Files here
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Line | 1 | [Theta/FrameReduction](FrameReduction.lean) → [Frames/ExactReduction](../../Line/Frames/ExactReduction.lean) |
 | Main.lean | 1 | [Theta/Main](Main.lean) → [TwoLegs/Main](../Main.lean) |
 | RankTwo | 1 | [Theta/Main](Main.lean) → [Existence/NumberFieldCodesDefs](../../../RankTwo/BaseField/Existence/NumberFieldCodesDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

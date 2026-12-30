@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [SurfaceRelation/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `iota_mem_freeAugmentationSubmodule`
 
-~~~lean
-theorem truncatedGroupRingExists_holds : TruncatedGroupRingExists := by
-~~~
+In this directory, [SurfaceRelation.IndependentWords](IndependentWords.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentWords.lean](IndependentWords.lean#L46) at line 46
+- $( s )$
 
-~~~lean
-theorem linearIndependent_words_avoiding_infix (c : ℕ) : LinearIndependent R fun w : {w : List S // w.length < c ∧ ¬ [a, b] <:+: w} => (w.1.map (Ideal.Quotient.mkₐ R (truncatedRelationIdeal r c) ∘ ι R))…
-~~~
+Here $\mathbf{N1}$ denotes `freeAugmentationSubmodule`.
+
+The conclusion is
+
+$$
+\iota \thinspace R \thinspace s \in \mathbf{N1} \thinspace R \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_mem_freeAugmentationSubmodule
+    (s) :
+    ι R s ∈ freeAugmentationSubmodule R S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerm"]
+    m1["IndependentWords"]
+    m2["SurfaceRelation.Main"]
+    m3["VirtuallySoluble<br/>Action.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SurfaceRelation.LeadingTerm](LeadingTerm.lean) · [SurfaceRelation.IndependentWords](IndependentWords.lean) · [SurfaceRelation.Main](Main.lean) · [VirtuallySolubleAction.Main](../../Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 5 | [SurfaceRelation/Main](Main.lean) → [InfiniteGeometricImage/Main](../../../InfiniteGeometricImage/Main.lean) |
 | Lemmas | 1 | [SurfaceRelation/Main](Main.lean) → [Lemmas/Part01](../Lemmas/Part01.lean) |
 | Main.lean | 1 | [SurfaceRelation/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

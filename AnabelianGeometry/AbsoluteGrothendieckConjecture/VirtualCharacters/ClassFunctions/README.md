@@ -16,17 +16,53 @@ One exit from this directory is [Completeness](Completeness.lean), imported by [
 
 [ClassFunctions/Completeness](Completeness.lean) → [VirtualCharacters/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completeness.lean](Completeness.lean#L45) at line 45
+## Statement of `inner_emb`
 
-~~~lean
-theorem int_of (hO : IrreducibleCharactersOrthonormal) (hV : VirtualCharacterConstituents) (hK : IrreducibleCharactersComplete) : IntegralityStatement := by
-~~~
+In this directory, [ClassFunctions.BesselInequality](BesselInequality.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormOne.lean](NormOne.lean#L54) at line 54
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unitVirtualCharacterIsHom_of_constituents (hV : VirtualCharacterConstituents) : UnitVirtualCharacterIsHom := by
-~~~
+- $[ \mathsf{Fintype} \thinspace G ]$
+
+- $( f \thinspace e : G \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{inner} \thinspace \mathbb{C} \thinspace ( \mathsf{emb} \thinspace e ) \thinspace ( \mathsf{emb} \thinspace f ) = \mathsf{ip} \thinspace f \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_emb
+    {G : Type}
+    [Fintype G]
+    (f e : G → ℂ) :
+    inner ℂ (emb e) (emb f) = ip f e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BesselInequality"]
+    m2["SchurLemmaCoverings"]
+    m3["Completeness"]
+    m4["NormOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassFunctions.Statement](Statement.lean) · [ClassFunctions.BesselInequality](BesselInequality.lean) · [CompactGroups.SchurLemmaCoverings](../CompactGroups/SchurLemmaCoverings.lean) · [ClassFunctions.Completeness](Completeness.lean) · [ClassFunctions.NormOne](NormOne.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [ClassFunctions/Completeness](Completeness.lean) → [VirtualCharacters/Main](../Main.lean) |
 | ClassMaps | 1 | [ClassFunctions/Statement](Statement.lean) → [ClassMaps/Statement](../../ClassMaps/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

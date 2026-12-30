@@ -16,17 +16,54 @@ One exit from this directory is [IndexOfSpecialtyCohomology](IndexOfSpecialtyCoh
 
 [Repartitions/IndexOfSpecialtyCohomology](IndexOfSpecialtyCohomology.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndexOfSpecialtyCohomology.lean](IndexOfSpecialtyCohomology.lean#L134) at line 134
+## Statement of `mem_adeleSpace_iff_mem_repartitions`
 
-~~~lean
-theorem indexOfSpecialty_eq_finrank_H1 {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F] (D : Divisor K F) :
-~~~
+In this directory, [Repartitions.IndexOfSpecialtyCohomology](IndexOfSpecialtyCohomology.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannStrongApproximation.lean](RiemannStrongApproximation.lean#L151) at line 151
+- $[ \mathbf{N1} \thinspace K \thinspace F ]$
 
-~~~lean
-theorem exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
-~~~
+- $\lbrace \alpha : \mathsf{Place} \thinspace K \thinspace F \to F \rbrace$
+
+Here $\mathbf{N1}$ denotes `HasPrincipalDivisors`.
+
+The conclusion is
+
+$$
+\alpha \in \mathsf{adeleSpace} \thinspace K \thinspace F \leftrightarrow \alpha \in \mathsf{repartitions} \thinspace K \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_adeleSpace_iff_mem_repartitions
+    [HasPrincipalDivisors K F]
+    {α : Place K F → F} :
+    α ∈ adeleSpace K F ↔ α ∈ repartitions K F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["IndexOfSpecialty<br/>Cohomology"]
+    m2["DivisorClassGroup"]
+    m3["Repartitions"]
+    m4["ChartVanishingH1"]
+    m5["CechDifferentialRank<br/>AlgebraicallyClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [Repartitions.IndexOfSpecialtyCohomology](IndexOfSpecialtyCohomology.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.Repartitions](../../../Definitions/AlgebraicCurve/Repartitions.lean) · [RelativePicard.ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) · [TwoAffineOpenCover.CechDifferentialRankAlgebraicallyClosed](../../Schemes/TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 1 | [Repartitions/RiemannStrongApproximation](RiemannStrongApproximation.lean) → [LineBundles/PresentationsLinearlyEquivalent](../LineBundles/PresentationsLinearlyEquivalent.lean) |
 | RelativePicard | 1 | [Repartitions/IndexOfSpecialtyCohomology](IndexOfSpecialtyCohomology.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) |
 | RiemannRoch | 1 | [Repartitions/IndexOfSpecialtyCohomology](IndexOfSpecialtyCohomology.lean) → [RiemannRoch/GenusUniqueness](../RiemannRoch/GenusUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

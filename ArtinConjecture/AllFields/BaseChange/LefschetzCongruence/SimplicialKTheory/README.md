@@ -16,17 +16,48 @@ One exit from this directory is [DualHomologyTheory](DualHomologyTheory.lean), i
 
 [SimplicialKTheory/DualHomologyTheory](DualHomologyTheory.lean) → [KTheory/SimplicialKHomology](../KTheory/SimplicialKHomology.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualHomologyTheory.lean](DualHomologyTheory.lean#L133) at line 133
+## Statement of `exists_subSq`
 
-~~~lean
-theorem toHat_isPull (Z' Z : SSet.{0}) (f : Z' ⟶ Z) (φ) : PadicCompletedKTheory.IsPull p f (toHat E Z' (φ ∘ₗ ((E 0).L.map f).hom)) (toHat E Z φ) :=
-~~~
+In this directory, [SimplicialKTheory.Pushouts](Pushouts.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSimplicialSets.lean](FiniteSimplicialSets.lean#L96) at line 96
+- $[ \mathsf{Mono} \thinspace f ]$
 
-~~~lean
-theorem bd_exact₃ : ∀ w, bd T p s i w = 0 ↔ ∃ y z, (dual T p (i + 1)).map u y + (dual T p (i + 1)).map v z = w := by
-~~~
+- $( a_{0} \thinspace b_{0} \thinspace c_{0} \thinspace d_{0} )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{SubSq} \thinspace s , a_{0} \le t . a \land b_{0} \le t . b \land c_{0} \le t . c \land d_{0} \le t . d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subSq
+    [Mono f]
+    (a₀ b₀ c₀ d₀) :
+    ∃ t : SubSq s, a₀ ≤ t.a ∧ b₀ ≤ t.b ∧ c₀ ≤ t.c ∧ d₀ ≤ t.d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitaryExtension"]
+    m1["Pushouts"]
+    m2["FiniteSimplicialSets"]
+    m3["DualHomologyTheory"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SimplicialKTheory.FinitaryExtension](FinitaryExtension.lean) · [SimplicialKTheory.Pushouts](Pushouts.lean) · [SimplicialKTheory.FiniteSimplicialSets](FiniteSimplicialSets.lean) · [SimplicialKTheory.DualHomologyTheory](DualHomologyTheory.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KTheory | 1 | [SimplicialKTheory/DualHomologyTheory](DualHomologyTheory.lean) → [KTheory/SimplicialKHomology](../KTheory/SimplicialKHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

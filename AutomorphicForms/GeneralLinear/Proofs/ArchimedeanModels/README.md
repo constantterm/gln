@@ -16,17 +16,47 @@ One exit from this directory is [RealGroups/DixmierMalliavin/Euclidean](RealGrou
 
 [DixmierMalliavin/Euclidean](RealGroups/DixmierMalliavin/Euclidean.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealGroups/DixmierMalliavin/Euclidean.lean](RealGroups/DixmierMalliavin/Euclidean.lean#L41) at line 41
+## Statement of `lowerIndex_eq_iff`
 
-~~~lean
-theorem main : LaplacianPowerFundamentalSolution := by
-~~~
+In this subtree, [RowDeterminants.FirstRowExpansion](LieTheory/RowDeterminants/FirstRowExpansion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adeles/InfinitePart/MatrixProductDecomposition.lean](Adeles/InfinitePart/MatrixProductDecomposition.lean#L90) at line 90
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → ArchimedeanProductFourierTransform := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lw} \thinspace a = \mathsf{lw} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowerIndex_eq_iff
+    {a b : Fin l} :
+    lw a = lw b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedDiagonal"]
+    m1["FirstRowExpansion"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Polynomiality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RowDeterminants.ShiftedDiagonal](LieTheory/RowDeterminants/ShiftedDiagonal.lean) · [RowDeterminants.FirstRowExpansion](LieTheory/RowDeterminants/FirstRowExpansion.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [CapelliOperator.Polynomiality](RealGroups/CapelliOperator/Polynomiality.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ theorem main : AdelicAnalysis.St_psi → ArchimedeanProductFourierTransform := b
 | ArchimedeanParameters | 19 | [AdelicComparison/EnumerationOfPlaces](RealGroups/AdelicComparison/EnumerationOfPlaces.lean) → [InvariantMeasure/LocalComparison](../ArchimedeanParameters/InvariantMeasure/LocalComparison.lean) |
 | ArchimedeanBounds | 8 | [RowDeterminants/ShiftedDiagonal](LieTheory/RowDeterminants/ShiftedDiagonal.lean) → [ArchimedeanBounds/EnvelopingIdentity](../ArchimedeanBounds/EnvelopingIdentity.lean) |
 | ArchimedeanRankinSelberg | 5 | [WhittakerCutoff/AnalyticContinuation](RealGroups/WhittakerCutoff/AnalyticContinuation.lean) → [WeakFunctionalEquation/LeftHolomorphy](../ArchimedeanRankinSelberg/WeakFunctionalEquation/LeftHolomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ShortLattice/HypothesesHold](ShortLattice/Hypot
 
 [ShortLattice/HypothesesHold](ShortLattice/HypothesesHold.lean) → [RankReadings/OddModuleShortness](../../FarBound/Wild/Square/RankReadings/OddModuleShortness.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ShortLattice/HypothesesHold.lean](ShortLattice/HypothesesHold.lean#L148) at line 148
+## Statement of `le_height`
 
-~~~lean
-theorem clears (pos : 0 < k) (long : k + 2 * D.footed.e + 3 ≤ R) (lt : R < N) (i) (comes : ∀ᶠ q in levels, D.footed.Comes (S.N q • p.Z - W.z i q).1) :
-~~~
+In this directory, [SideComparison.SlowerModelLevels](SlowerModelLevels.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactLattices/InteriorComparison.lean](ExactLattices/InteriorComparison.lean#L130) at line 130
+- $( i )$
 
-~~~lean
-theorem exists_shows : ∃ Λ : ℝ≥0, ∀ {N far k c T 𝓣 ε H} {E : Middle.Scene 𝔠 X N far} {A : Setting E H c T k 𝓣 ε} {W j ϑ K' w x ξ b} {δ : ℝ≥0} {a t : ℚ} {α D : E.I × ℕ → Deg H},
-~~~
+The conclusion is
+
+$$
+S . N \thinspace i \le 2 \cdot \mathsf{height} \thinspace S \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_height
+    (i) :
+    S.N i ≤ 2 * height S i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparabilityHypothesis"]
+    m1["SlowerModelLevels"]
+    m2["BoundTransfer"]
+    m3["DeterminantBound"]
+    m4["GoodTestBounds"]
+    m5["ConcreteSetting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SideComparison.ComparabilityHypothesis](ComparabilityHypothesis.lean) · [SideComparison.SlowerModelLevels](SlowerModelLevels.lean) · [TorsionSheavesShort.BoundTransfer](../../FarBound/TorsionSheavesShort/BoundTransfer.lean) · [Kernels.DeterminantBound](../../FarBound/TorsionSheavesShort/Kernels/DeterminantBound.lean) · [SideComparison.GoodTestBounds](GoodTestBounds.lean) · [SideComparison.ConcreteSetting](ConcreteSetting.lean)
 
 ## Subdirectories
 
@@ -90,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 16 | [ExactLattices/InteriorComparison](ExactLattices/InteriorComparison.lean) → [RankReadings/RowPlane](../../FarBound/Wild/Square/RankReadings/RowPlane.lean) |
 | Assembly | 1 | [ThetaUnits/ThetaTranslations](ThetaUnits/ThetaTranslations.lean) → [TotalSpace/Defs](../Assembly/TotalSpace/Defs.lean) |
 | GoodTest | 1 | [SideComparison/Main](Main.lean) → [GoodTest/RobustnessTheorem](../GoodTest/RobustnessTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

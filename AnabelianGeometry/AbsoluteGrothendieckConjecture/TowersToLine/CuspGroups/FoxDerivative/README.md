@@ -16,17 +16,50 @@ One exit from this directory is [ConjugatePower](ConjugatePower.lean), imported 
 
 [FoxDerivative/ConjugatePower](ConjugatePower.lean) → [CuspClasses/CappedDerivation](../../CuspClasses/CappedDerivation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugatePower.lean](ConjugatePower.lean#L65) at line 65
+## Statement of `exists_nat_add_prime_pow_mul`
 
-~~~lean
-theorem foxDerivative_conj_padicPow (hV : IsOpen (V : Set F)) (hab : ∀ i, IsHom p V (fun y => ab y i))
-~~~
+In this directory, [FoxDerivative.Approximation](Approximation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L22) at line 22
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem exists_norm_prime_pow_mul_lt (ε : ℝ) (hε : 0 < ε) : ∃ K : ℕ, ∀ b : ℤ_[p], ‖(p : ℤ_[p]) ^ K * b‖ < ε := by
-~~~
+- $( a : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( b : \mathbb{Z} \mathbf{N1} [ p ] ) , a = n + ( p : \mathbb{Z} \mathbf{N1} [ p ] )^{K} \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_add_prime_pow_mul
+    (K : ℕ)
+    (a : ℤ_[p]) :
+    ∃ (n : ℕ) (b : ℤ_[p]), a = n + (p : ℤ_[p]) ^ K * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernel"]
+    m1["Approximation"]
+    m2["MaximalIdealPowers"]
+    m3["ConjugatePower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FoxDerivative.Kernel](Kernel.lean) · [FoxDerivative.Approximation](Approximation.lean) · [FreeProPGroups.MaximalIdealPowers](../../../HodgeTateWeightsFreeProP/FreeProPGroups/MaximalIdealPowers.lean) · [FoxDerivative.ConjugatePower](ConjugatePower.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspClasses | 1 | [FoxDerivative/ConjugatePower](ConjugatePower.lean) → [CuspClasses/CappedDerivation](../../CuspClasses/CappedDerivation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Ellipt
 
 [PolarisedDeformations/Statement](Statement.lean) → [GaloisImage/Defs](../../EllipticCurves/GaloisImage/Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1518) at line 1518
+## Statement of `conj_ex`
 
-~~~lean
-theorem adEx : AdEx := fun _ _ _ _ _ _ _ _ hR =>
-~~~
+In this directory, [PolarisedDeformations.ExtendingHomomorphisms](ExtendingHomomorphisms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsAsLifts.lean](PointsAsLifts.lean#L206) at line 206
+- $( h : \mathsf{CM} \thinspace F \thinspace L )$
 
-~~~lean
-theorem D.hMext : D.HeckeOperatorsExtend := fun l a _ E L M _ _ _ _ X _ r W t Dn fd hDn hcl hr hW ht => by
-~~~
+The conclusion is
+
+$$
+\exists c \in \mathsf{Gal} \thinspace F , c \notin \mathsf{Gal} \thinspace L \land c \cdot c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_ex
+    (h : CM F L) :
+    ∃ c ∈ Gal F, c ∉ Gal L ∧ c * c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallExtensions"]
+    m1["ExtendingHomomorphisms"]
+    m2["AnalyticCurves"]
+    m3["InertiaLifting"]
+    m4["KhareWintenberger"]
+    m5["FromGaloisCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolarisedDeformations.SmallExtensions](SmallExtensions.lean) · [PolarisedDeformations.ExtendingHomomorphisms](ExtendingHomomorphisms.lean) · [LocalLiftingRings.AnalyticCurves](../LocalLiftingRings/AnalyticCurves.lean) · [CharactersWithLocalConditions.InertiaLifting](../../NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [PolarisedDeformations.KhareWintenberger](KhareWintenberger.lean) · [Patching.FromGaloisCohomology](../Patching/FromGaloisCohomology.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 7 | [PolarisedDeformations/PointsAsLifts](PointsAsLifts.lean) → [CongruenceInterpolation/Main](../../HeckeAlgebras/CongruenceInterpolation/Main.lean) |
 | GlobalLifts | 6 | [PolarisedDeformations/ExtendingHomomorphisms](ExtendingHomomorphisms.lean) → [GlobalLifts/AdjointModule](../GlobalLifts/AdjointModule.lean) |
 | TaylorWilesCM | 6 | [PolarisedDeformations/KhareWintenberger](KhareWintenberger.lean) → [TaylorWilesCM/TraceOneIdempotents](../TaylorWilesCM/TraceOneIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

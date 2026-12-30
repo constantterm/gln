@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [VisiblePoints/Statement](Statement.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `exists_mem_level_ab_eq_atEveryPrime`
 
-~~~lean
-def CommutingEndomorphismKillsPointAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (z : PtAtEveryPrime M) (x : z.G.CC) (e : M.B →ₗ[ℤ_[p]] M.B)
-~~~
+In this subtree, [Visibility.Commutation](Visibility/Commutation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicityStatements.lean](MultiplicityStatements.lean#L11) at line 11
+- $( M : \mathbf{N1} \thinspace X )$
 
-~~~lean
-def CurveUniquenessAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (d e : ℕ) (ab : X.F → Fin (d + 1 + e) → ℤ_[p])
-~~~
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_level_ab_eq_atEveryPrime
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Commutation"]
+    m2["Lemmas"]
+    m3["Cocycle"]
+    m4["Congruences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VisiblePoints.Statement](Statement.lean) · [Visibility.Commutation](Visibility/Commutation.lean) · [LevelSubgroups.Lemmas](LevelSubgroups/Lemmas.lean) · [Pairs.Cocycle](Pairs/Cocycle.lean) · [Visibility.Congruences](Visibility/Congruences.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 3 | [VisiblePoints/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerAssembly.lean) |
 | NonsplitLocalTheorem | 3 | [DepthZeroSteps/DividedLattices](DepthZeroSteps/DividedLattices.lean) → [NonsplitLocalTheorem/Notation](../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 3 | [DepthZeroSteps/DividedLattices](DepthZeroSteps/DividedLattices.lean) → [CrossedProducts/Notation](../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

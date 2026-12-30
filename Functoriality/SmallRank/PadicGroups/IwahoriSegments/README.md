@@ -16,17 +16,51 @@ One exit from this directory is [IrreducibleProducts](IrreducibleProducts.lean),
 
 [IwahoriSegments/IrreducibleProducts](IrreducibleProducts.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IrreducibleProducts.lean](IrreducibleProducts.lean#L283) at line 283
+## Statement of `irrM_map_qs_iff_unlinked`
 
-~~~lean
-theorem unitaryCuspSmallCentres_of_inputs (I : In) : UnitaryCuspSmallCentres := unitaryCuspSmallCentres_of_global I.glob I.exp
-~~~
+In this directory, [IwahoriSegments.IrreducibleProducts](IrreducibleProducts.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SegmentLFactors.lean](SegmentLFactors.lean#L437) at line 437
+- $( c : \mathbf{N1} \thinspace M )$
 
-~~~lean
-theorem segmentPairLFactors_holds : SegmentPairLFactors := fun x ψ a b M M' G h h' _ _ s s' z => by
-~~~
+Here $\mathbf{N1}$ denotes `CuspidalMultisegment`.
+
+The conclusion is
+
+$$
+\mathsf{IrrM} \thinspace \psi \thinspace ( M . \mathsf{map} \thinspace \mathsf{qs} ) \leftrightarrow \mathsf{IsUnlinked} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irrM_map_qs_iff_unlinked
+    (c : CuspidalMultisegment M) :
+    IrrM ψ (M.map qs) ↔ IsUnlinked M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentLFactors"]
+    m1["IrreducibleProducts"]
+    m2["ParahoricFixedVectors"]
+    m3["CuspidalComponents"]
+    m4["Segments"]
+    m5["FromCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriSegments.SegmentLFactors](SegmentLFactors.lean) · [IwahoriSegments.IrreducibleProducts](IrreducibleProducts.lean) · [IwahoriSegments.ParahoricFixedVectors](ParahoricFixedVectors.lean) · [UnitaryGeneric.CuspidalComponents](../UnitaryGeneric/CuspidalComponents.lean) · [IwahoriSegments.Segments](Segments.lean) · [TensorProduct.FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [IwahoriSegments/IwahoriLevel](IwahoriLevel.lean) → [IwahoriSemistable/IwahoriFixedVectors](../../../../Reciprocity/AllWeights/GaloisRepresentations/IwahoriSemistable/IwahoriFixedVectors.lean) |
 | Assembly | 5 | [IwahoriSegments/IrreducibleProducts](IrreducibleProducts.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | ArtinConjecture | 3 | [IwahoriSegments/SegmentLFactors](SegmentLFactors.lean) → [InductionSupport/UnitarySupportParameter](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/InductionSupport/UnitarySupportParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BandTameField](BandTameField.lean), imported by
 
 [TameField/BandTameField](BandTameField.lean) → [PiecesTheorem/ShallowSubmodules](../../ShallowSubmodules.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BandTameField.lean](BandTameField.lean#L19) at line 19
+## Statement of `isModuleOn_iff`
 
-~~~lean
-abbrev grounds : Grounds ((H.banded z).ground count apart) k σ where
-~~~
+In this directory, [TameField.ShallowSubmodules](ShallowSubmodules.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShallowSubmodules.lean](ShallowSubmodules.lean#L108) at line 108
+- $\lbrace T \rbrace$
 
-~~~lean
-theorem Decided.inequalities {R depth θ γ₀ ζ} (h : Decided E a mem R depth θ γ₀ ζ δ) (one : 1 ≤ C) (ζ0 : 0 < ζ) (ζε : ζ ≤ C * ε) (small : C * ε ≤ γ₀)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsModuleOn} \thinspace ( E . \mathsf{withLetters} \thinspace a \thinspace \mathsf{mem} ) \thinspace T \thinspace Y \leftrightarrow V . \mathsf{IsSubOn} \thinspace T \thinspace ( E . j \thinspace Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isModuleOn_iff
+    {T} :
+    IsModuleOn (E.withLetters a mem) T Y ↔ V.IsSubOn T (E.j Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerOfCovers"]
+    m1["ShallowSubmodules"]
+    m2["BoundedSubmodules.Main"]
+    m3["TameField.Main"]
+    m4["BoundedDegreeWords"]
+    m5["Filtration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PiecesTheorem.TowerOfCovers](../../TowerOfCovers.lean) · [TameField.ShallowSubmodules](ShallowSubmodules.lean) · [BoundedSubmodules.Main](../BoundedSubmodules/Main.lean) · [TameField.Main](Main.lean) · [ConcreteModel.BoundedDegreeWords](../../Matrices/ConcreteModel/BoundedDegreeWords.lean) · [Matrices.Filtration](../../Matrices/Filtration.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Matrices | 4 | [TameField/BandTameField](BandTameField.lean) → [ConcreteModel/BandOfCovers](../../Matrices/ConcreteModel/BandOfCovers.lean) |
 | ShallowSubmodules.lean | 1 | [TameField/BandTameField](BandTameField.lean) → [PiecesTheorem/ShallowSubmodules](../../ShallowSubmodules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Tower](Tower.lean), imported by [ClosedSurfaceG
 
 [Statements/Tower](Tower.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L13) at line 13
+## Statement of `not_exists_top_le_cyc₂_atEveryPrime`
 
-~~~lean
-def SmallSubgroupCleanQuotientRankGeThreeAtEveryPrime : Prop := ∀ X : CtxAtEveryPrime p, ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧
-~~~
+In a related module on the import path, [UniversalNorms.CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussPointClasses.lean](GaussPointClasses.lean#L78) at line 78
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-structure InCAtEveryPrime : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+\neg \exists c : X . F , ( \top : \mathsf{Subgroup} \thinspace X . F ) \le \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_exists_top_le_cyc₂_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    ¬ ∃ c : X.F, (⊤ : Subgroup X.F) ≤ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower"]
+    m1["CofinalityAndRank"]
+    m2["VisiblePoints"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower"]
+    m4["Statements"]
+    m5["ClassesAtPoint"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Tower](Tower.lean) · [UniversalNorms.CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) · [Statements.VisiblePoints](VisiblePoints.lean) · [Statements.Tower](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Tower.lean) · [Persistence.Statements](../Persistence/Statements.lean) · [TowerClasses.ClassesAtPoint](../TowerClasses/ClassesAtPoint.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerClasses | 4 | [Statements/Tower](Tower.lean) → [TowerClasses/ClassesAtPoint](../TowerClasses/ClassesAtPoint.lean) |
 | Visibility | 4 | [Statements/GaussPointClasses](GaussPointClasses.lean) → [Visibility/EtaClosed](../Visibility/EtaClosed.lean) |
 | LimitForm | 3 | [Statements/GaussPointClasses](GaussPointClasses.lean) → [LimitForm/Defs](../LimitForm/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

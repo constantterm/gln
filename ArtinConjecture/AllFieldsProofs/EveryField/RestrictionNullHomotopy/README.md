@@ -16,17 +16,47 @@ One exit from this directory is [NegligibleFamilyElement](NegligibleFamilyElemen
 
 [RestrictionNullHomotopy/NegligibleFamilyElement](NegligibleFamilyElement.lean) → [PatchedComplexes/NegligibleStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleStrata.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NegligibleFamilyElement.lean](NegligibleFamilyElement.lean#L57) at line 57
+## Statement of `snd_mk`
 
-~~~lean
-theorem exists_prod {y : Datum N (StageRingProduct R) S} (ok : y.Ok) {x : StageRingProduct R →+* A} (ae : FactorsThroughGerm x) (full : S.Full) (f : A →+* κ) (hp : (p : κ) = 0)
-~~~
+In this directory, [RestrictionNullHomotopy.NullHomotopy](NullHomotopy.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallerSupport.lean](SmallerSupport.lean#L138) at line 138
+- $( a \thinspace b )$
 
-~~~lean
-theorem rankAt_stage (Vp : RepCochainComplex R (GA K M)) (b : ℕ) (wi : Within b Vp)
-~~~
+The conclusion is
+
+$$
+\mathsf{sndAt} \thinspace \varphi \thinspace j \thinspace ( \mathsf{mkAt} \thinspace \varphi \thinspace j \thinspace k \thinspace \mathsf{hjk} \thinspace a \thinspace b ) = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_mk
+    (a b) :
+    sndAt φ j (mkAt φ j k hjk a b) = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Patching"]
+    m1["NullHomotopy"]
+    m2["SmallerSupport"]
+    m3["ThetaRules"]
+    m4["NegligibleStrata"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PatchedComplexes.Patching](../../../AllFields/EveryField/PatchedComplexes/Patching.lean) · [RestrictionNullHomotopy.NullHomotopy](NullHomotopy.lean) · [RestrictionNullHomotopy.SmallerSupport](SmallerSupport.lean) · [RankInduction.ThetaRules](../../../AllFields/EveryField/RankInduction/ThetaRules.lean) · [PatchedComplexes.NegligibleStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleStrata.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [RestrictionNullHomotopy/NegligibleFamilyElement](NegligibleFamilyElement.lean) → [PatchedComplexes/NegligibleStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleStrata.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

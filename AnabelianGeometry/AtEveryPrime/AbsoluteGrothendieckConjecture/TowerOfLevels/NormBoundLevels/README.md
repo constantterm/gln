@@ -16,17 +16,51 @@ One exit from this directory is [BlockMatrices](BlockMatrices.lean), imported by
 
 [NormBoundLevels/BlockMatrices](BlockMatrices.lean) → [StableChains/TwistWeightOne](../StableChains/TwistWeightOne.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockMatrices.lean](BlockMatrices.lean#L96) at line 96
+## Statement of `inl_mem_E0_iff₂_atEveryPrime`
 
-~~~lean
-theorem levelMatrix_succ_iota_atEveryPrime (l : ℕ) {e : ArithSemidirectProduct₂AtEveryPrime A} (he : e ∈ S.E0) (i j : S.J l) :
-~~~
+In this directory, [NormBoundLevels.BlockMatrices](BlockMatrices.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormBound.lean](NormBound.lean#L99) at line 99
+- $( v : X . F )$
 
-~~~lean
-theorem levelMatricesCocycle_of_in₂_atEveryPrime (hI : InAtEveryPrime p) : LevelMatricesCocycleAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `SemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{inl} \thinspace v \in S . \mathsf{E0} \leftrightarrow v \in S . V \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem_E0_iff₂_atEveryPrime
+    (v : X.F) :
+    SemidirectProduct.inl v ∈ S.E0 ↔ v ∈ S.V 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.NormBoundLevels.BlockMatrices"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.NormBoundLevels.BlockMatrices"]
+    m2["Main"]
+    m3["NormBound"]
+    m4["TwistWeightOne"]
+    m5["ClusterTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormBoundLevels.BlockMatrices](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/NormBoundLevels/BlockMatrices.lean) · [NormBoundLevels.BlockMatrices](BlockMatrices.lean) · [FormDecomposition.Main](../FormDecomposition/Main.lean) · [NormBoundLevels.NormBound](NormBound.lean) · [StableChains.TwistWeightOne](../StableChains/TwistWeightOne.lean) · [Classes.ClusterTransport](../Classes/ClusterTransport.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classes | 1 | [NormBoundLevels/BlockMatrices](BlockMatrices.lean) → [Classes/ClusterTransport](../Classes/ClusterTransport.lean) |
 | StabilizerIndex | 1 | [NormBoundLevels/NormBound](NormBound.lean) → [StabilizerIndex/WeightOneDivisibility](../StabilizerIndex/WeightOneDivisibility.lean) |
 | StableChains | 1 | [NormBoundLevels/BlockMatrices](BlockMatrices.lean) → [StableChains/TwistWeightOne](../StableChains/TwistWeightOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

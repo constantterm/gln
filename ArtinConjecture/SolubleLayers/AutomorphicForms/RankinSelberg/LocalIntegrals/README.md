@@ -16,17 +16,51 @@ One exit from this directory is [PeterssonPositivity](PeterssonPositivity.lean),
 
 [LocalIntegrals/PeterssonPositivity](PeterssonPositivity.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PeterssonPositivity.lean](PeterssonPositivity.lean#L26) at line 26
+## Statement of `Means.exists_ne`
 
-~~~lean
-theorem PhiIntJ_holds : ArtinGalois.AutomorphicHeckeAnalysis.PiB.PhiIntJ := by
-~~~
+In this directory, [LocalIntegrals.CutoffInGroup](CutoffInGroup.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaIntegrable.lean](ThetaIntegrable.lean#L93) at line 93
+- $( h : \mathsf{Means} \thinspace H \thinspace U \thinspace \pi \thinspace \beta \thinspace E )$
 
-~~~lean
-theorem PhiIntB_holds : ArtinGalois.AutomorphicHeckeAnalysis.PiB.PhiIntB := by
-~~~
+- $\lbrace y \rbrace$
+
+- $( \mathsf{hy} : y \in U )$
+
+The conclusion is
+
+$$
+\exists z \in U , \pi \thinspace z = \pi \thinspace y \land \forall v \in E , \beta \thinspace v \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Means.exists_ne
+    (h : Means H U π β E)
+    {y}
+    (hy : y ∈ U) :
+    ∃ z ∈ U, π z = π y ∧ ∀ v ∈ E, β v z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpFunction"]
+    m1["CutoffInGroup"]
+    m2["GlobalCutoff"]
+    m3["ProductCutoff"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeilIntegration.BumpFunction](../../../../GaloisFields/MeasureTheory/WeilIntegration/BumpFunction.lean) · [LocalIntegrals.CutoffInGroup](CutoffInGroup.lean) · [LocalIntegrals.GlobalCutoff](GlobalCutoff.lean) · [LocalIntegrals.ProductCutoff](ProductCutoff.lean)
 
 ## Subdirectories
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 3 | [LocalIntegrals/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

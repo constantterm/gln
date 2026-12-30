@@ -16,17 +16,46 @@ One exit from this directory is [Adeles](Adeles.lean), imported by [BaseField/Ex
 
 [ClassField/Adeles](Adeles.lean) → [Existence/NumberFieldCodes](../../../../RankTwo/BaseField/Existence/NumberFieldCodes.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Adeles.lean](Adeles.lean#L227) at line 227
+## Statement of `mem_fixing`
 
-~~~lean
-theorem nonempty_maps (two : finrank ℚ E = 2) : Nonempty (Maps E) := by
-~~~
+In this directory, [ClassField.KummerField](KummerField.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [ChebotarevCovers.lean](ChebotarevCovers.lean#L149) at line 149
+The conclusion is
 
-~~~lean
-theorem le_of_split [Finite Z.ker] (split : ∀ᶠ x in most Θ.primes, x ∈ θ.given → Frob N x (Z.real (Real.log x.1))) :
-~~~
+$$
+\sigma \in \mathsf{fixing} \thinspace i \leftrightarrow \forall a , \sigma \thinspace ( i \thinspace a ) = i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixing :
+    σ ∈ fixing i ↔ ∀ a, σ (i a) = i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOverPrimes"]
+    m1["KummerField"]
+    m2["FrobeniusInertia"]
+    m3["Kronecker"]
+    m4["Adeles"]
+    m5["PairedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.PlacesOverPrimes](../../Covers/PlacesOverPrimes.lean) · [ClassField.KummerField](KummerField.lean) · [Arithmetic.FrobeniusInertia](../../../../Foundations/Motives/Arithmetic/FrobeniusInertia.lean) · [Cover.Kronecker](../../../../Foundations/Motives/NumberFields/Cover/Kronecker.lean) · [ClassField.Adeles](Adeles.lean) · [ClassField.PairedPlaces](PairedPlaces.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 1 | [ClassField/Adeles](Adeles.lean) → [Existence/NumberFieldCodes](../../../../RankTwo/BaseField/Existence/NumberFieldCodes.lean) |
 | SteinbergForms | 1 | [ClassField/ChebotarevCovers](ChebotarevCovers.lean) → [Fibres/ArtinFrobeniusLifts](../../../../SteinbergForms/Crossing/Fibres/ArtinFrobeniusLifts.lean) |
 | SteinbergRankThree | 1 | [ClassField/Adeles](Adeles.lean) → [Ideles/AdelicBasis](../../../../SteinbergRankThree/Shimura/Ideles/AdelicBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

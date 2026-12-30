@@ -16,17 +16,49 @@ One exit from this directory is [ComputableCalculus](ComputableCalculus.lean), i
 
 [Bounds/ComputableCalculus](ComputableCalculus.lean) → [CurveHeightBound/FromIntegralPoint](../../CurveHeightBound/FromIntegralPoint.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComputableCalculus.lean](ComputableCalculus.lean#L22) at line 22
+## Statement of `one_le_natRadical`
 
-~~~lean
-theorem towerComp : TowerComp := by
-~~~
+In this directory, [Bounds.RationalHeight](RationalHeight.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComputableBounds.lean](ComputableBounds.lean#L22) at line 22
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem computableFieldConstant_holds : ComputableFieldConstant := fun _ _ =>
-~~~
+Here $\mathbf{N1}$ denotes `AbcVojtaHyperbolicity`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} . \mathsf{natRadical} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_natRadical
+    (m : ℕ) :
+    1 ≤ AbcVojtaHyperbolicity.natRadical m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementRational"]
+    m1["RationalHeight"]
+    m2["Bounds.Main"]
+    m3["Effective.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Bounds.StatementRational](StatementRational.lean) · [Bounds.RationalHeight](RationalHeight.lean) · [Bounds.Main](Main.lean) · [Effective.Main](../Main.lean) · [Bounds.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveHeightBound | 2 | [Bounds/ComputableBounds](ComputableBounds.lean) → [CurveHeightBound/FromIntegralPoint](../../CurveHeightBound/FromIntegralPoint.lean) |
 | Certificate | 1 | [Bounds/ComputableCalculus](ComputableCalculus.lean) → [Certificate/Computability](../Certificate/Computability.lean) |
 | Main.lean | 1 | [Bounds/Main](Main.lean) → [Effective/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

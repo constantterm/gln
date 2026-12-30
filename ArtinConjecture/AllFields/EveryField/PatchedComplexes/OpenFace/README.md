@@ -16,17 +16,50 @@ One exit from this directory is [InductionInStages](InductionInStages.lean), imp
 
 [OpenFace/InductionInStages](InductionInStages.lean) → [Duality/Boundary](../../MainConjecture/Duality/Boundary.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductionInStages.lean](InductionInStages.lean#L168) at line 168
+## Statement of `parSys_cases`
 
-~~~lean
-theorem isStep_right {B' : Sh.Blk n' M K} (hV : B.V = B'.V) (ho : ∀ v ∈ B.V, B.o v = n + B'.o v) (le : B.V ⊆ S) (V : Rep.{0} R (GA K M)) :
-~~~
+In this directory, [OpenFace.Shapiro](Shapiro.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesProduct.lean](PrincipalSeriesProduct.lean#L86) at line 86
+- $\lbrace s \thinspace f \rbrace$
 
-~~~lean
-theorem isProd_right {δ : Fin n → (Af K)ˣ →* Rˣ} (c : IsChar p S δ) (π₂ : Submodule R (GA K n' → W)) :
-~~~
+- $( m : f \in ( \mathsf{parSys} \thinspace X \thinspace S \thinspace b \thinspace \pi ) . \mathsf{sub} \thinspace s )$
+
+The conclusion is
+
+$$
+f = 0 \lor \mathsf{Shares} \thinspace s \thinspace ( \mathsf{endSub} \thinspace n \thinspace n^{\prime} \thinspace K \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parSys_cases
+    {s f}
+    (m : f ∈ (parSys X S b π).sub s) :
+    f = 0 ∨ Shares s (endSub n n' K b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePositions"]
+    m1["Shapiro"]
+    m2["FaceFunctions"]
+    m3["MiddleSystem"]
+    m4["RestrictionToEnd"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenFace.RelativePositions](RelativePositions.lean) · [OpenFace.Shapiro](Shapiro.lean) · [OpenFace.FaceFunctions](FaceFunctions.lean) · [Boundary.MiddleSystem](../../Operators/Boundary/MiddleSystem.lean) · [EndOfStep.RestrictionToEnd](../../../../AllFieldsProofs/BlockStep/EndOfStep/RestrictionToEnd.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenFace.lean | 3 | [OpenFace/InductionInStages](InductionInStages.lean) → [PatchedComplexes/OpenFace](../OpenFace.lean) |
 | RankInduction | 3 | [OpenFace/Block](Block.lean) → [BigCell/Orientation](../../RankInduction/Exchange/UnipotentRadical/BigCell/Orientation.lean) |
 | Kunneth | 2 | [OpenFace/Twist](Twist.lean) → [Kunneth/BoundaryHecke](../Kunneth/BoundaryHecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SameLimit](SameLimit.lean), imported by [Moduli
 
 [Tripod/SameLimit](SameLimit.lean) → [Integers/TripodFamilies](../Integers/TripodFamilies.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SameLimit.lean](SameLimit.lean#L89) at line 89
+## Statement of `area_le`
 
-~~~lean
-theorem cauchy_truncate : Same atTop atTop (truncate A) (truncate A) := hasGraph_iff.1 (a.diagonal.imp fun _ h => h.toIsGraph)
-~~~
+In this directory, [Tripod.GraphCriteria](GraphCriteria.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaneConstruction.lean](PlaneConstruction.lean#L277) at line 277
+- $( p : 0 \le t )$
 
-~~~lean
-theorem close {G : ℝ → (u.prod v).Sub} (g : Antitone G) (f : ∀ c ∈ grid k, ∀ t ∈ grid k, (u.plane v).Fits e (G c) c t)
-~~~
+The conclusion is
+
+$$
+\mathsf{area} \thinspace A \thinspace A^{\prime} \thinspace s \le \mathsf{area} \thinspace A \thinspace A^{\prime} \thinspace t \leftrightarrow s \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem area_le
+    (p : 0 ≤ t) :
+    area A A' s ≤ area A A' t ↔ s ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ranks"]
+    m1["GraphCriteria"]
+    m2["TruncatedProduct"]
+    m3["Graph.Main"]
+    m4["Tripod.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tripod.Ranks](Ranks.lean) · [Tripod.GraphCriteria](GraphCriteria.lean) · [Tripod.TruncatedProduct](TruncatedProduct.lean) · [Graph.Main](../../Lines/Graph/Main.lean) · [Tripod.Main](Main.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Germ | 2 | [Tripod/Basic](Basic.lean) → [Convergence/Basic](../Germ/Convergence/Basic.lean) |
 | Integers | 2 | [Tripod/SameLimit](SameLimit.lean) → [Integers/TripodFamilies](../Integers/TripodFamilies.lean) |
 | Arakelov | 1 | [Tripod/PlaneConstruction](PlaneConstruction.lean) → [Places/Rigidity](../../../Arakelov/Places/Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

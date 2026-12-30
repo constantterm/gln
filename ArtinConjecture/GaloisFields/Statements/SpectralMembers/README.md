@@ -16,17 +16,54 @@ One exit from this directory is [PeriodImpliesMember](PeriodImpliesMember.lean),
 
 [SpectralMembers/PeriodImpliesMember](PeriodImpliesMember.lean) → [ThetaComponents/CentralCharacter](../../AutomorphicForms/ThetaComponents/CentralCharacter.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodImpliesMember.lean](PeriodImpliesMember.lean#L12) at line 12
+## Statement of `iw_snd_apply_self`
 
-~~~lean
-def form {k : Fld} [NumberField k] (N : ℕ) (hN : 0 < N) (φ : RamanujanSelberg.G k N → ℂ) (h : RamanujanSelberg.IsCuspForm φ) : RamanujanSelberg.Form k :=
-~~~
+In a related module on the import path, [TranslationKernel.ConjugateEmbedding](../../TraceFormula/TranslationKernel/ConjugateEmbedding.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPeriodLinearity.lean](SplitPeriodLinearity.lean#L10) at line 10
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-def PerLin {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k} (Q : QS G)
-~~~
+- $( z : u . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `adeleSingleAtPlace`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace u \thinspace z ) . 2 \thinspace u = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iw_snd_apply_self
+    (u : RamanujanSelberg.Pl k)
+    (z : u.adicCompletion k) :
+    (adeleSingleAtPlace u z).2 u = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPeriodLinearity"]
+    m1["ConjugateEmbedding"]
+    m2["LocalConjugateSelfDual"]
+    m3["FiniteProduct<br/>Factorization"]
+    m4["Intertwiner"]
+    m5["SatakeSeparation"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[SpectralMembers.SplitPeriodLinearity](SplitPeriodLinearity.lean) · [TranslationKernel.ConjugateEmbedding](../../TraceFormula/TranslationKernel/ConjugateEmbedding.lean) · [SpectralMembers.LocalConjugateSelfDual](LocalConjugateSelfDual.lean) · [SpectralMembers.FiniteProductFactorization](FiniteProductFactorization.lean) · [TranslationKernel.Intertwiner](../../TraceFormula/TranslationKernel/Intertwiner.lean) · [TranslationKernel.SatakeSeparation](../../TraceFormula/TranslationKernel/SatakeSeparation.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 4 | [SpectralMembers/ComponentsAtRamifiedPlaces](ComponentsAtRamifiedPlaces.lean) → [ConditionalForms/Part19](../ConditionalForms/Part19.lean) |
 | Families | 2 | [SpectralMembers/SupercuspidalDual](SupercuspidalDual.lean) → [LocalComponents/Dual](../../Families/LocalComponents/Dual.lean) |
 | MassFormula | 1 | [SpectralMembers/FinitenessOverCMFields](FinitenessOverCMFields.lean) → [MassFormula/MassChain](../MassFormula/MassChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [SolubleLayers/Ma
 
 [TowerBaseChange/Defs](Defs.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `aeval_mem_of_invariant`
 
-~~~lean
-def CycTower (K K' : Fld) : Prop :=
-~~~
+In a related module on the import path, [JacquetExponents.PolynomialRoots](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/PolynomialRoots.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ToralSupport.lean](ToralSupport.lean#L13) at line 13
+- $( h : \forall w \in W , T \thinspace w \in W )$
 
-~~~lean
-def SuppTor : Prop := ∀ (k : Fld) [NumberField k] (n : ℕ) (φ : RamanujanSelberg.G k n → ℂ) (π : AutomorphicRepresentationsGL.Cusp k (Fin n)), 0 < n → π.Unitary →
-~~~
+- $( p : \mathsf{Polynomial} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall w \in W , \mathsf{Polynomial} . \mathsf{aeval} \thinspace T \thinspace p \thinspace w \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_of_invariant
+    (h : ∀ w ∈ W, T w ∈ W)
+    (p : Polynomial ℂ) :
+    ∀ w ∈ W, Polynomial.aeval T p w ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialRoots"]
+    m1["ToralSupport"]
+    m2["SplitPlaceSupport"]
+    m3["NumberTheoreticLemmas"]
+    m4["Main"]
+    m5["BoundedParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetExponents.PolynomialRoots](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/PolynomialRoots.lean) · [TowerBaseChange.ToralSupport](ToralSupport.lean) · [TowerBaseChange.SplitPlaceSupport](SplitPlaceSupport.lean) · [CuspFormVectors.NumberTheoreticLemmas](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/NumberTheoreticLemmas.lean) · [TorusSupport.Main](../../PadicGroups/TorusSupport/Main.lean) · [RamifiedPlaces.BoundedParameters](../../Statements/RamifiedPlaces/BoundedParameters.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CentralCharacter | 1 | [TowerBaseChange/Defs](Defs.lean) → [CentralCharacter/RamifiedPlaces](../CentralCharacter/RamifiedPlaces.lean) |
 | PadicGroups | 1 | [TowerBaseChange/ToralSupport](ToralSupport.lean) → [TorusSupport/Main](../../PadicGroups/TorusSupport/Main.lean) |
 | SolubleLayers | 1 | [TowerBaseChange/Defs](Defs.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

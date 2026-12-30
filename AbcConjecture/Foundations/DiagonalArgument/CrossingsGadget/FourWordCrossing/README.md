@@ -16,17 +16,42 @@ One exit from this directory is [Defs](Defs.lean), imported by [DiagonalArgument
 
 [FourWordCrossing/Defs](Defs.lean) → [CrossingsGadget/FourWordCrossing](../FourWordCrossing.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `sdOf_rv_rb`
 
-~~~lean
-abbrev Ln (x w : ℕ) := Fin x × Fin w
-~~~
+In this directory, [FourWordCrossing.RingOfNets](RingOfNets.lean#L21) gives the following lemma. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L121) at line 121
+The conclusion is
 
-~~~lean
-theorem isUniversalCrossingTable_of_block {x C C' β n b J K : ℕ} {B : Blk (Fin 4 → Fin (2 ^ n)) J (β * n)}
-~~~
+$$
+\forall s , \mathsf{sdOf} \thinspace ( \mathsf{rv} \thinspace s ) \thinspace ( \mathsf{rb} \thinspace s ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sdOf_rv_rb :
+    ∀ s, sdOf (rv s) (rb s) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSystems"]
+    m1["RingOfNets"]
+    m2["NormalForm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FourWordCrossing.BlockSystems](BlockSystems.lean) · [FourWordCrossing.RingOfNets](RingOfNets.lean) · [FourWordCrossing.NormalForm](NormalForm.lean) · [FourWordCrossing.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FourWordCrossing.lean | 2 | [FourWordCrossing/Defs](Defs.lean) → [CrossingsGadget/FourWordCrossing](../FourWordCrossing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [BlockFunctor](BlockFunctor.lean), imported by [
 
 [BlockDegree/BlockFunctor](BlockFunctor.lean) → [ChartFiniteness/BlockModPrimePower](../../PatchedComplexes/ChartFiniteness/BlockModPrimePower.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockFunctor.lean](BlockFunctor.lean#L20) at line 20
+## Statement of `ultralimit_surjective`
 
-~~~lean
-theorem stage_rank (π : Tower M D.K R) (i : StageIndex₂) {b₀ : ℕ} (hz : Within b₀ (π i)) (u b r : ℕ) (n : ℤ)
-~~~
+In a related module on the import path, [PatchedComplexes.TotalComplexLimit](../../../AllFields/EveryField/PatchedComplexes/TotalComplexLimit.lean#L96) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Surjective} \thinspace ( \mathsf{Pat} . \mathsf{ultraLimitHom} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ultralimit_surjective :
+    Function.Surjective (Pat.ultraLimitHom A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalComplexLimit"]
+    m1["BlockFunctor"]
+    m2["TotalComplexRank"]
+    m3["BlockDefs"]
+    m4["BlockModPrimePower"]
+    m5["TotalComplex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PatchedComplexes.TotalComplexLimit](../../../AllFields/EveryField/PatchedComplexes/TotalComplexLimit.lean) · [BlockDegree.BlockFunctor](BlockFunctor.lean) · [PatchedComplexes.TotalComplexRank](../../../AllFields/EveryField/PatchedComplexes/TotalComplexRank.lean) · [ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [ChartFiniteness.BlockModPrimePower](../../PatchedComplexes/ChartFiniteness/BlockModPrimePower.lean) · [PatchedComplexes.TotalComplex](../../../AllFields/EveryField/PatchedComplexes/TotalComplex.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [BlockDegree/BlockFunctor](BlockFunctor.lean) → [ChartFiniteness/BlockModPrimePower](../../PatchedComplexes/ChartFiniteness/BlockModPrimePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

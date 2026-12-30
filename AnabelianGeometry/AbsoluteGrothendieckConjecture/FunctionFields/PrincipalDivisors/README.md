@@ -16,17 +16,45 @@ One exit from this directory is [RiemannInequality](RiemannInequality.lean), imp
 
 [PrincipalDivisors/RiemannInequality](RiemannInequality.lean) → [FunctionFields/PrincipalDivisors](../PrincipalDivisors.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannInequality.lean](RiemannInequality.lean#L14) at line 14
+## Statement of `max_zero_neg_ne_zero_iff`
 
-~~~lean
-theorem deg_add_one_sub_dim_bounded : ∃ c : ℤ, ∀ D : Dv k F, deg D + 1 - dm k (LL D) ≤ c := by
-~~~
+In this directory, [PrincipalDivisors.PoleDegreeBound](PoleDegreeBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleDegreeBound.lean](PoleDegreeBound.lean#L116) at line 116
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem finrank_eq_deg_poleDivisor {f : F} (hf : Transcendental k f) :
-~~~
+The conclusion is
+
+$$
+\mathsf{max} \thinspace 0 \thinspace ( - z ) \ne 0 \leftrightarrow z \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_zero_neg_ne_zero_iff
+    (z : ℤ) :
+    max 0 (-z) ≠ 0 ↔ z < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionDegreeBound"]
+    m1["PoleDegreeBound"]
+    m2["RiemannInequality"]
+    m3["PrincipalDivisors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PrincipalDivisors.ExtensionDegreeBound](ExtensionDegreeBound.lean) · [PrincipalDivisors.PoleDegreeBound](PoleDegreeBound.lean) · [PrincipalDivisors.RiemannInequality](RiemannInequality.lean) · [FunctionFields.PrincipalDivisors](../PrincipalDivisors.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrincipalDivisors.lean | 1 | [PrincipalDivisors/RiemannInequality](RiemannInequality.lean) → [FunctionFields/PrincipalDivisors](../PrincipalDivisors.lean) |
 | TowersAndLogarithmicForms | 1 | [PrincipalDivisors/RiemannInequality](RiemannInequality.lean) → [CoordinateOnTheLine/SimplePoleFunctions](../../TowersAndLogarithmicForms/CoordinateOnTheLine/SimplePoleFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

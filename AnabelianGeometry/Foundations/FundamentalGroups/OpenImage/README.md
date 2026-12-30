@@ -16,17 +16,56 @@ One exit from this directory is [ConditionalStatement](ConditionalStatement.lean
 
 [OpenImage/ConditionalStatement](ConditionalStatement.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConditionalStatement.lean](ConditionalStatement.lean#L14) at line 14
+## Statement of `mem_eqF`
 
-~~~lean
-theorem openImageInTameExtension_of_conditionalOpenImage (h1a : InertialPairOfNontrivialImage) (h1b : InertialPairUniqueUpToInertia) (h1c : InertialPairEquivariant)
-~~~
+In this directory, [OpenImage.GaloisCompactness](GaloisCompactness.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaPart.lean](InertiaPart.lean#L10) at line 10
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem openImageInertiaPart_holds : OpenImageInertiaPart := openImageInertiaPart_of_finite_zeros finitelyManyZeros_holds proPrimeInertiaMovesTameExtension_holds
-~~~
+- $[ \mathsf{Field} \thinspace R ]$
+
+- $( a \thinspace b : \mathsf{HE} . \mathsf{GK} \thinspace R )$
+
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace R )$
+
+The conclusion is
+
+$$
+x \in \mathsf{eqF} \thinspace a \thinspace b \leftrightarrow a \thinspace x = b \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_eqF
+    {R : Type}
+    [Field R]
+    (a b : HE.GK R)
+    (x : HE.Cl R) :
+    x ∈ eqF a b ↔ a x = b x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGaloisStep"]
+    m1["GaloisCompactness"]
+    m2["AutomorphismGroupCompact"]
+    m3["GaloisPart"]
+    m4["Separability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenImage.FiniteGaloisStep](FiniteGaloisStep.lean) · [OpenImage.GaloisCompactness](GaloisCompactness.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../LevelZeroDatum/AutomorphismGroupCompact.lean) · [OpenImage.GaloisPart](GaloisPart.lean) · [OpenImage.Separability](Separability.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [OpenImage/ConditionalStatement](ConditionalStatement.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

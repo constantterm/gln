@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CuspFor
 
 [GodementJacquet/Main](Main.lean) → [CuspFormsGLn/Part08](../../Assembly/CuspFormsGLn/Part08.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `not_T`
 
-~~~lean
-theorem godement_jacquet_implication_holds : GodementJacquetImplication := by
-~~~
+In this directory, [GodementJacquet.TwistedFormula](TwistedFormula.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L42) at line 42
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem section_count_integral_holds : RiemannRochForAdelicFamily → CuspFormsFiniteSupport → SingularTermsVanish → I0 := by
-~~~
+The conclusion is
+
+$$
+V \notin F . T \leftrightarrow V \ne F . v \land V \notin F . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_T
+    {V} :
+    V ∉ F.T ↔ V ≠ F.v ∧ V ∉ F.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPlaces"]
+    m1["TwistedFormula"]
+    m2["Nonvanishing"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GodementJacquet.SplitPlaces](SplitPlaces.lean) · [GodementJacquet.TwistedFormula](TwistedFormula.lean) · [GodementJacquet.Nonvanishing](Nonvanishing.lean) · [CharacterTwists.Part02](../CharacterTwists/Part02.lean)
 
 ## Files here
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterTwists | 2 | [GodementJacquet/Nonvanishing](Nonvanishing.lean) → [CharacterTwists/Part02](../CharacterTwists/Part02.lean) |
 | HarmonicAnalysis | 1 | [GodementJacquet/MatrixPoissonSummation](MatrixPoissonSummation.lean) → [AdelicFourier/Part04](../../HarmonicAnalysis/AdelicFourier/Part04.lean) |
 | LocalFactorComparison | 1 | [GodementJacquet/Nonvanishing](Nonvanishing.lean) → [LocalFactorComparison/TwoCharacters](../LocalFactorComparison/TwoCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

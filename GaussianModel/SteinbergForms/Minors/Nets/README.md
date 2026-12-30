@@ -16,17 +16,49 @@ One exit from this directory is [IntersectionNumbers](IntersectionNumbers.lean),
 
 [Nets/IntersectionNumbers](IntersectionNumbers.lean) → [Modules/Defs](../../Definite/WangSpecialCase/Modules/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntersectionNumbers.lean](IntersectionNumbers.lean#L43) at line 43
+## Statement of `admissible_of_below`
 
-~~~lean
-theorem HasSmall.of_eventually (h : ∀ u : LeafGroup, ∀ᶠ U in (𝓝 u).smallSets, U ∈ 𝒮) : HasSmall 𝒮 := fun u =>
-~~~
+In this directory, [Nets.LaminationLines](LaminationLines.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GermBound.lean](GermBound.lean#L91) at line 91
+- $( h : \nu . \mathsf{Below} \thinspace \mu )$
 
-~~~lean
-theorem bounded {χ : Poly ι →ₗ[ℝ] ℝ} (h : (cox σ ι).IsLocal χ) : Bounded χ := fun T => by
-~~~
+The conclusion is
+
+$$
+\nu \in \mathsf{admissible} \thinspace \iota \to \mu \in \mathsf{admissible} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem admissible_of_below
+    (h : ν.Below μ) :
+    ν ∈ admissible ι → μ ∈ admissible ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalWeightRelations"]
+    m1["LaminationLines"]
+    m2["CellPoints"]
+    m3["GraphIdeals"]
+    m4["ComponentRing"]
+    m5["CoxRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Relations.LocalWeightRelations](../../../SteinbergRankThree/Picard/Nets/Relations/LocalWeightRelations.lean) · [Nets.LaminationLines](LaminationLines.lean) · [Cells.CellPoints](../../Lamination/Cells/CellPoints.lean) · [HalfSpace.GraphIdeals](../../HalfSpace/GraphIdeals.lean) · [Nets.ComponentRing](ComponentRing.lean) · [Nets.CoxRing](CoxRing.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Modules | 6 | [Nets/GermBound](GermBound.lean) → [Modules/BundleCycle](../Modules/BundleCycle.lean) |
 | Currents | 1 | [Nets/IntersectionNumbers](IntersectionNumbers.lean) → [Currents/LeafTiling](../Currents/LeafTiling.lean) |
 | FiniteRank | 1 | [Nets/IntersectionNumbers](IntersectionNumbers.lean) → [FiniteRank/StepFunctions](../FiniteRank/StepFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/CartierPr
 
 [FieldOfDefinition/Main](Main.lean) → [CartierProductFamily/BasePointRationality](../../Curves/CartierProductFamily/BasePointRationality.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_min`
 
-~~~lean
-theorem fd_of : SubspaceFieldOfDefinition := by
-~~~
+In this directory, [FieldOfDefinition.MinimalField](MinimalField.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalField.lean](MinimalField.lean#L40) at line 40
+- $( U : \mathsf{Submodule} \thinspace \Omega \thinspace ( \mathsf{Fin} \thinspace n \to \Omega ) )$
 
-~~~lean
-theorem proj_exists (K : Type) [Field K] [Algebra K Ω] (L : IntermediateField K Ω) :
-~~~
+The conclusion is
+
+$$
+\exists P : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) , \mathsf{Inj} \thinspace U \thinspace P \land \forall j \in P , \exists u \in U , u \thinspace j = 1 \land \forall i \in P , i \ne j \to u \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_min
+    (U : Submodule Ω (Fin n → Ω)) :
+    ∃ P : Finset (Fin n), Inj U P ∧ ∀ j ∈ P, ∃ u ∈ U, u j = 1 ∧ ∀ i ∈ P, i ≠ j → u i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["MinimalField"]
+    m2["Main"]
+    m3["Conjunction"]
+    m4["BasePointRationality"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CurveWithForm.PlaceDivisors](../../Curves/CurveWithForm/PlaceDivisors.lean) · [FieldOfDefinition.MinimalField](MinimalField.lean) · [FieldOfDefinition.Main](Main.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [CartierProductFamily.BasePointRationality](../../Curves/CartierProductFamily/BasePointRationality.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [FieldOfDefinition/Main](Main.lean) → [CartierProductFamily/BasePointRationality](../../Curves/CartierProductFamily/BasePointRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

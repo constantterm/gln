@@ -16,17 +16,44 @@ One exit from this directory is [CechPicardObstruction](CechPicardObstruction.le
 
 [Deformations/CechPicardObstruction](CechPicardObstruction.lean) → [LineBundles/JacobianIsomorphismOverSquareZeroExtension](../../Theorems/AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CechPicardObstruction.lean](CechPicardObstruction.lean#L20) at line 20
+## Statement of `basePointOver_coe`
 
-~~~lean
-def unitAutSection (W : Y.Opens)
-~~~
+In this directory, [Deformations.SquareZeroDeformation](SquareZeroDeformation.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [SquareZeroDeformation.lean](SquareZeroDeformation.lean#L144) at line 144
+The conclusion is
 
-~~~lean
-@[simp] theorem map_coe (φ : V →ₗ[K] W) (L : TrivialModDeformations c ε V) :
-~~~
+$$
+( \mathsf{basePointOver} \thinspace K \thinspace V ) . 1 = \mathsf{basePoint} \thinspace K \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basePointOver_coe :
+    (basePointOver K V).1 = basePoint K V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["SquareZeroDeformation"]
+    m2["SquareZero<br/>RelativeTangent"]
+    m3["Tangent<br/>CoordinatesInChart"]
+    m4["TangentCoordinatesOfPair"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RelativePicard.Functor](../RelativePicard/Functor.lean) · [Deformations.SquareZeroDeformation](SquareZeroDeformation.lean) · [Deformations.SquareZeroRelativeTangent](SquareZeroRelativeTangent.lean) · [Deformations.TangentCoordinatesInChart](TangentCoordinatesInChart.lean) · [Deformations.TangentCoordinatesOfPair](TangentCoordinatesOfPair.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 76 | [Deformations/CechPicardObstruction](CechPicardObstruction.lean) → [LineBundles/JacobianIsomorphismOverSquareZeroExtension](../../Theorems/AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

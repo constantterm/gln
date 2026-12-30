@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Zassenhaus/Main](Main.lean) → [ArithmeticGroup/Kuranishi](../Kuranishi.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `conj_mem_tangent`
 
-~~~lean
-theorem exists_generators {O : Set (ι → SL(3, ℝ))} (h : O ∈ 𝓝 1) : ∃ s : Finset (ι → SL(3, ℝ)), ↑s ⊆ O ∧ ∃ W ∈ 𝓝 1,
-~~~
+In this directory, [Zassenhaus.LieAlgebra](LieAlgebra.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieAlgebra.lean](LieAlgebra.lean#L135) at line 135
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem tangent_le_normalCore (h : ∀ g, ∀ X ∈ tangent ρ H, ρ g * X * ρ g⁻¹ ∈ tangent ρ H) : tangent ρ H ≤ tangent ρ H.normalCore := fun X m => by
-~~~
+- $( m : g \in H )$
+
+The conclusion is
+
+$$
+X \in \mathsf{tangent} \thinspace \rho \thinspace H \to \rho \thinspace g \cdot X \cdot \rho \thinspace g^{-1} \in \mathsf{tangent} \thinspace \rho \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_tangent
+    {g}
+    (m : g ∈ H) :
+    X ∈ tangent ρ H → ρ g * X * ρ g⁻¹ ∈ tangent ρ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieAlgebra"]
+    m1["Main"]
+    m2["Kuranishi"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Zassenhaus.LieAlgebra](LieAlgebra.lean) · [Zassenhaus.Main](Main.lean) · [ArithmeticGroup.Kuranishi](../Kuranishi.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kuranishi.lean | 1 | [Zassenhaus/Main](Main.lean) → [ArithmeticGroup/Kuranishi](../Kuranishi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

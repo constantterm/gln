@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [CharacterMainCon
 
 [DeepCyclotomicTwists/Defs](Defs.lean) → [CriticalTwists/Defs](../CriticalTwists/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `exists_eq_al_of_isPer_one`
 
-~~~lean
-structure IsCyc (H : Subgroup (Γ p)) (n : ℕ) (θ : Γ p → (Qp p)ˣ) : Prop where
-~~~
+In this directory, [DeepCyclotomicTwists.UpperBound](UpperBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussIntegral.lean](GaussIntegral.lean#L84) at line 84
+- $\lbrace x : \mathsf{BdR} \thinspace p \rbrace$
 
-~~~lean
-theorem norm_invGamma {δ : Rec.Char p 𝒢} {k : Emb p K → ℤ} (hk : HasIntegerWeights (δ.on A.art) k) :
-~~~
+- $( h : \mathsf{IsPer} \thinspace 1 \thinspace s \thinspace x )$
+
+The conclusion is
+
+$$
+\exists a , x = \mathsf{al} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_al_of_isPer_one
+    {x : BdR p}
+    (h : IsPer 1 s x) :
+    ∃ a, x = al a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorEstimate"]
+    m1["UpperBound"]
+    m2["Main"]
+    m3["DeepCyclotomicTwists"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DeepCyclotomicTwists.TensorEstimate](TensorEstimate.lean) · [DeepCyclotomicTwists.UpperBound](UpperBound.lean) · [DeepCyclotomicTwists.Main](Main.lean) · [CharacterMainConjecture.DeepCyclotomicTwists](../DeepCyclotomicTwists.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CriticalTwists | 2 | [DeepCyclotomicTwists/Defs](Defs.lean) → [CriticalTwists/Defs](../CriticalTwists/Defs.lean) |
 | DeepCyclotomicTwists.lean | 1 | [DeepCyclotomicTwists/Main](Main.lean) → [CharacterMainConjecture/DeepCyclotomicTwists](../DeepCyclotomicTwists.lean) |
 | LinearMethod | 1 | [DeepCyclotomicTwists/GaussIntegral](GaussIntegral.lean) → [Characters/GaussGammaFactor](../../LinearMethod/Characters/GaussGammaFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

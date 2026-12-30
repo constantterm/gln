@@ -16,17 +16,50 @@ One exit from this directory is [Ring](Ring.lean), imported by [TameKummerData/M
 
 [MagnusAlgebra/Ring](Ring.lean) → [MarkedActions/MagnusMetabelianQuotient](../MarkedActions/MagnusMetabelianQuotient.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ring.lean](Ring.lean#L110) at line 110
+## Statement of `mem_words_iff_length_le`
 
-~~~lean
-theorem conj_padicIntPow {b g : NoncommPadicPowerSeries p ι} (hb : b [] = 1) (hg : g [] = 1) (a : ℤ_[p]) :
-~~~
+In this directory, [MagnusAlgebra.SubstitutionCoefficients](SubstitutionCoefficients.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeProPGroup.lean](FreeProPGroup.lean#L75) at line 75
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem coeff_singleton_padicIntPow_of_mem {g : NoncommPadicPowerSeries p ι} (hg : g ∈ F p ι) (a : ℤ_[p]) (f : ι) :
-~~~
+- $\lbrace u : \mathsf{List} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+u \in \mathsf{tsW} \thinspace \iota \thinspace N \leftrightarrow u . \mathsf{length} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_words_iff_length_le
+    {N : ℕ}
+    {u : List ι} :
+    u ∈ tsW ι N ↔ u.length ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusCongruences"]
+    m1["SubstitutionCoefficients"]
+    m2["SubstitutionComposition"]
+    m3["MagnusMetabelianQuotient"]
+    m4["Substitution"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MagnusAlgebra.MagnusCongruences](MagnusCongruences.lean) · [MagnusAlgebra.SubstitutionCoefficients](SubstitutionCoefficients.lean) · [MagnusAlgebra.SubstitutionComposition](SubstitutionComposition.lean) · [MarkedActions.MagnusMetabelianQuotient](../MarkedActions/MagnusMetabelianQuotient.lean) · [MagnusAlgebra.Substitution](Substitution.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedActions | 6 | [MagnusAlgebra/FreeProPGroup](FreeProPGroup.lean) → [MarkedActions/DerivedAutomorphismScalar](../MarkedActions/DerivedAutomorphismScalar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

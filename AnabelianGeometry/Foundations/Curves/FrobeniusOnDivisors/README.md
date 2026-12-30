@@ -16,17 +16,64 @@ One exit from this directory is [LevelClasses](LevelClasses.lean), imported by [
 
 [FrobeniusOnDivisors/LevelClasses](LevelClasses.lean) → [GenericPoints/RiemannRochDimension](../GenericPoints/RiemannRochDimension.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelClasses.lean](LevelClasses.lean#L83) at line 83
+## Statement of `place_deg_eq_one_of_isAlgClosed₃`
 
-~~~lean
-theorem jl_sub {k L κ F : Type} [Field k] [Field L] [Algebra k L] [Field κ] [IsAlgClosed κ] [Field F]
-~~~
+In this directory, [FrobeniusOnDivisors.PrincipalOfReductions](PrincipalOfReductions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalOfReductions.lean](PrincipalOfReductions.lean#L29) at line 29
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem mem_principal_of_reductions_principal (siegelReductionExists₂ : ConstantReductionExists₂) (hGEN : GenericConstantReduction) {k L κ F : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L]
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( \mathsf{hF} : B . \mathsf{IsFunField} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\forall V : B . \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_deg_eq_one_of_isAlgClosed₃
+    {k F : Type}
+    [Field k]
+    [IsAlgClosed k]
+    [Field F]
+    [Algebra k F]
+    (hF : B.IsFunField k F) :
+    ∀ V : B.HPlace k F, V.deg = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["PrincipalOfReductions"]
+    m2["ValuationReduction"]
+    m3["DegreeInvariance"]
+    m4["DegreeAndDescent"]
+    m5["EffectiveDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [FrobeniusOnDivisors.PrincipalOfReductions](PrincipalOfReductions.lean) · [UnitRootCharacters.ValuationReduction](../../Statements/UnitRootCharacters/ValuationReduction.lean) · [PicardTorsion.DegreeInvariance](../PicardTorsion/DegreeInvariance.lean) · [FrobeniusOnDivisors.DegreeAndDescent](DegreeAndDescent.lean) · [DivisorClassLevel.EffectiveDivisors](../DivisorClassLevel/EffectiveDivisors.lean)
 
 ## Files here
 
@@ -64,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DivisorClassLevel | 3 | [FrobeniusOnDivisors/PlaceInclusion](PlaceInclusion.lean) → [DivisorClassLevel/EffectiveDivisors](../DivisorClassLevel/EffectiveDivisors.lean) |
 | GenericPoints | 1 | [FrobeniusOnDivisors/LevelClasses](LevelClasses.lean) → [GenericPoints/RiemannRochDimension](../GenericPoints/RiemannRochDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

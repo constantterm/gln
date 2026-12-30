@@ -16,17 +16,52 @@ One exit from this directory is [DeepLevel](DeepLevel.lean), imported by [TrueCo
 
 [TestFunctions/DeepLevel](DeepLevel.lean) → [RamifiedCharacter/HeckeAction](../../TrueCovers/RamifiedCharacter/HeckeAction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepLevel.lean](DeepLevel.lean#L123) at line 123
+## Statement of `exists_isTest`
 
-~~~lean
-theorem mem_cylinder {pos : N ≠ 0} : Full.toGc g ∈ (cylinder U pos).toSubgroup ↔ g ∈ core N U :=
-~~~
+In this directory, [TestFunctions.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L30) at line 30
+- $( f : \mathsf{IsForm} \thinspace a \thinspace \varphi )$
 
-~~~lean
-theorem exists_isTest (f : IsForm a φ) (ne : φ 1 ≠ 0) : ∃ U e, IsTest U e ∧ act e φ 1 ≠ 0 := by
-~~~
+- $( \mathsf{ne} : \varphi \thinspace 1 \ne 0 )$
+
+The conclusion is
+
+$$
+\exists U \thinspace e , \mathsf{IsTest} \thinspace U \thinspace e \land \mathsf{act} \thinspace e \thinspace \varphi \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isTest
+    (f : IsForm a φ)
+    (ne : φ 1 ≠ 0) :
+    ∃ U e, IsTest U e ∧ act e φ 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepLevel"]
+    m1["Main"]
+    m2["JointFiniteness"]
+    m3["NormEnlargement"]
+    m4["RealAutomorphism<br/>Invariance"]
+    m5["TestFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestFunctions.DeepLevel](DeepLevel.lean) · [TestFunctions.Main](Main.lean) · [TestFunctions.JointFiniteness](JointFiniteness.lean) · [TestFunctions.NormEnlargement](NormEnlargement.lean) · [Embeddings.RealAutomorphismInvariance](../WangSpecialCase/Embeddings/RealAutomorphismInvariance.lean) · [Forms.TestFunction](../WangSpecialCase/Forms/TestFunction.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WangSpecialCase | 3 | [TestFunctions/Main](Main.lean) → [Embeddings/RealAutomorphismInvariance](../WangSpecialCase/Embeddings/RealAutomorphismInvariance.lean) |
 | TrueCovers | 1 | [TestFunctions/DeepLevel](DeepLevel.lean) → [RamifiedCharacter/HeckeAction](../../TrueCovers/RamifiedCharacter/HeckeAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

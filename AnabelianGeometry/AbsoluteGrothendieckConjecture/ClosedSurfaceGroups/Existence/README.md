@@ -16,17 +16,49 @@ One exit from this directory is [WeightOneForms](WeightOneForms.lean), imported 
 
 [Existence/WeightOneForms](WeightOneForms.lean) → [TowerClasses/WeightOneForms](../../../ProPGrothendieckConjecture/TowerClasses/WeightOneForms.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOneForms.lean](WeightOneForms.lean#L78) at line 78
+## Statement of `exists_ne_zero_mem_Hw_top_one`
 
-~~~lean
-theorem exists_arithmeticWeightOneForm_eq (M : Mod X) (hF : M.IsFull) {ψ : M.V → ℂ_[p]} (hψh : isContinuousHomToCp p M.V ψ)
-~~~
+In this directory, [Existence.WeightOneOccurs](WeightOneOccurs.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PreimagePassage.lean](PreimagePassage.lean#L116) at line 116
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem isOpen_and_exists_pair (M : Mod X) : IsOpen (M.V : Set X.F) ∧ ∃ act : OpenInertiaAction p M.h, Pair p X.ρ M.V act M.ab := by
-~~~
+The conclusion is
+
+$$
+\exists \varphi \in \mathsf{HomsOfWeight}_{2} \thinspace p \thinspace B . \rho \thinspace \top \thinspace 1 , \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_mem_Hw_top_one
+    (B : Base p) :
+    ∃ φ ∈ HomsOfWeight₂ p B.ρ ⊤ 1, φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PerfectForm"]
+    m1["WeightOneOccurs"]
+    m2["TateVanishing"]
+    m3["FiniteDimension"]
+    m4["Existence.FullModule"]
+    m5["SenOperator.FullModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectionFormula.PerfectForm](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProjectionFormula/PerfectForm.lean) · [Existence.WeightOneOccurs](WeightOneOccurs.lean) · [Weights.TateVanishing](../../HodgeTateWeightsFreeProP/Weights/TateVanishing.lean) · [OperatorExistence.FiniteDimension](../../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) · [Existence.FullModule](FullModule.lean) · [SenOperator.FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [Existence/WeightBases](WeightBases.lean) → [SenOperator/FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean) |
 | FromExistence.lean | 1 | [Existence/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | ProPGrothendieckConjecture | 1 | [Existence/WeightOneForms](WeightOneForms.lean) → [TowerClasses/WeightOneForms](../../../ProPGrothendieckConjecture/TowerClasses/WeightOneForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

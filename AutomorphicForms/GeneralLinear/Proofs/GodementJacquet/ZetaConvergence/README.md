@@ -16,17 +16,47 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [ZetaConvergence/Integrability](Integrability.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L8) at line 8
+## Statement of `sz_pos`
 
-~~~lean
-theorem main : GeneralLinearForms.GodementJacquet.St_lin → GeneralLinearForms.GodementJacquet.ZetaIntegrandIntegrable := by
-~~~
+In this directory, [ZetaConvergence.Fubini](Fubini.lean#L37) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModerateGrowth.lean](ModerateGrowth.lean#L10) at line 10
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → ZetaIntegrandIntegrable → ZetaIntegralModerateGrowth := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{sz} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sz_pos
+    (x : GL (Fin n) K) :
+    0 < sz x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearUnit"]
+    m1["Fubini"]
+    m2["CentralCharacter"]
+    m3["DiagonalMatrices"]
+    m4["SchwartzIntegrability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RealInducedVectors.NearUnit](../RealInducedVectors/NearUnit.lean) · [ZetaConvergence.Fubini](Fubini.lean) · [Level.CentralCharacter](../../ArchimedeanParameters/Level/CentralCharacter.lean) · [Unitarity.DiagonalMatrices](../../ArchimedeanParameters/Unitarity/DiagonalMatrices.lean) · [HaarMeasure.SchwartzIntegrability](../../ArchimedeanWhittakerIntegrals/HaarMeasure/SchwartzIntegrability.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Smoothing | 3 | [ZetaConvergence/Fubini](Fubini.lean) → [Smoothing/SmoothConvolution](../Smoothing/SmoothConvolution.lean) |
 | ArchimedeanWhittakerIntegrals | 2 | [ZetaConvergence/Fubini](Fubini.lean) → [HaarMeasure/SchwartzIntegrability](../../ArchimedeanWhittakerIntegrals/HaarMeasure/SchwartzIntegrability.lean) |
 | BumpFunctions | 2 | [ZetaConvergence/SizeFunction](SizeFunction.lean) → [BumpFunctions/InducedBump](../BumpFunctions/InducedBump.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

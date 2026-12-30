@@ -16,17 +16,51 @@ One exit from this directory is [SemidirectProduct](SemidirectProduct.lean), imp
 
 [SplitExtensions/SemidirectProduct](SemidirectProduct.lean) → [RationalPoint/Pullback](../../../PadicSection/RationalPoint/Pullback.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemidirectProduct.lean](SemidirectProduct.lean#L90) at line 90
+## Statement of `semidirectKernelEquiv_apply`
 
-~~~lean
-theorem proP_of_continuous_mulEquiv (e : F ≃* K) (he : Continuous e) (hP : ProP p F) : ProP p K := by
-~~~
+In this directory, [SplitExtensions.SemidirectProduct](SemidirectProduct.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L57) at line 57
+- $( f : F )$
 
-~~~lean
-theorem twist_main (hp : p ≠ 2) : AbsoluteGrothendieck.CrossedProductTowers.GenusZeroTwistNormalizesCusp p := tw_of_splits hp (splits_main hp)
-~~~
+Here $\mathbf{N1}$ denotes `semidirectKernelEquiv`, $\mathbf{N2}$ denotes `tw_j`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \rho \thinspace f = \mathbf{N2} \thinspace \rho \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semidirectKernelEquiv_apply
+    (f : F) :
+    semidirectKernelEquiv ρ f = tw_j ρ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalizingSection"]
+    m1["SemidirectProduct"]
+    m2["Malnormality"]
+    m3["CappedGroupStatements"]
+    m4["Twist"]
+    m5["Pullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VertexGaloisAction.NormalizingSection](../../ClosedSurfaceGroups/VertexGaloisAction/NormalizingSection.lean) · [SplitExtensions.SemidirectProduct](SemidirectProduct.lean) · [CuspGroups.Malnormality](../../PuncturedSurfaceWeights/CuspGroups/Malnormality.lean) · [TowersAndLogarithmicForms.CappedGroupStatements](../CappedGroupStatements.lean) · [SplitExtensions.Twist](Twist.lean) · [RationalPoint.Pullback](../../../PadicSection/RationalPoint/Pullback.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 1 | [SplitExtensions/SemidirectProduct](SemidirectProduct.lean) → [RationalPoint/Pullback](../../../PadicSection/RationalPoint/Pullback.lean) |
 | PuncturedLine | 1 | [SplitExtensions/Splitting](Splitting.lean) → [LineGroup/Existence](../../PuncturedLine/LineGroup/Existence.lean) |
 | Reduction | 1 | [SplitExtensions/Splitting](Splitting.lean) → [Reduction/Main](../Reduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

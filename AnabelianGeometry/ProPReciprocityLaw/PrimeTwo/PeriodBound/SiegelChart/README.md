@@ -16,17 +16,44 @@ One exit from this directory is [SeparatingChart](SeparatingChart.lean), importe
 
 [SiegelChart/SeparatingChart](SeparatingChart.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../../ConditionalLawAtEveryPrime.lean) → [PrimeTwo/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeparatingChart.lean](SeparatingChart.lean#L12) at line 12
+## Statement of `exists_monic_separable`
 
-~~~lean
-theorem separatingChartExists (ι : ℂ ≃+* ℂ_[2]) : SeparatingChartExists ι := by
-~~~
+In this directory, [SiegelChart.PrimitiveElement](PrimitiveElement.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L46) at line 46
+The conclusion is
 
-~~~lean
-theorem exists_chart [Fact l.Prime] (hl : l ≠ 2) (hg : 0 < g) (hΩ : IsPeriodMatrix Ω) :
-~~~
+$$
+\exists B : S [ X ] , B . \mathsf{Monic} \land ( B . \mathsf{map} \thinspace \pi ) . \mathsf{Separable} \land \mathsf{aeval} \thinspace q \thinspace B = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_monic_separable :
+    ∃ B : S[X], B.Monic ∧ (B.map π).Separable ∧ aeval q B = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentation"]
+    m1["PrimitiveElement"]
+    m2["ChangeOfChart"]
+    m3["Construction"]
+    m4["SeparatingChart"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chart.Presentation](../../../Family/Chart/Presentation.lean) · [SiegelChart.PrimitiveElement](PrimitiveElement.lean) · [SiegelChart.ChangeOfChart](ChangeOfChart.lean) · [Chart.Construction](../../../Family/Chart/Construction.lean) · [SiegelChart.SeparatingChart](SeparatingChart.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalLawAtEveryPrime.lean | 1 | [SiegelChart/SeparatingChart](SeparatingChart.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../../ConditionalLawAtEveryPrime.lean) |
 | SmallDiscFromDyadicFamilies.lean | 1 | [SiegelChart/SeparatingChart](SeparatingChart.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) |
 | SmallTransports | 1 | [SiegelChart/Existence](Existence.lean) → [SmallTransports/OpenChart](../SmallTransports/OpenChart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

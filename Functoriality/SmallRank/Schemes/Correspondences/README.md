@@ -16,17 +16,52 @@ One exit from this directory is [Compactification](Compactification.lean), impor
 
 [Correspondences/Compactification](Compactification.lean) → [CMFields/ConjugatePlaces](../../../../Reciprocity/RegularWeight/NumberFields/CMFields/ConjugatePlaces.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compactification.lean](Compactification.lean#L713) at line 713
+## Statement of `residueNe`
 
-~~~lean
-theorem MiddleDegreeVanishing.orbFin : MiddleDegreeVanishing.OrbFin := fun _ _ _ w _ δ _ => ModularityOverCMFields.LocalComponentsOrbitFinite.orb_fin w δ
-~~~
+In this directory, [Correspondences.ResidueFieldsFiniteFibres](ResidueFieldsFiniteFibres.lean#L259) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldsFiniteFibres.lean](ResidueFieldsFiniteFibres.lean#L1040) at line 1040
+- $\lbrace w : R \rbrace$
 
-~~~lean
-theorem infFib : InfFib := by
-~~~
+- $( \mathsf{hw} : w \notin p )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace R \thinspace ( \mathsf{ResidueField} \thinspace B ) \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueNe
+    {w : R}
+    (hw : w ∉ p) :
+    algebraMap R (ResidueField B) w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ResidueFields<br/>FiniteFibres"]
+    m2["StalkRegular"]
+    m3["KrullDimensionUpperBound"]
+    m4["ReducedCountTransport"]
+    m5["IsolatedPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TopForms.Statement](../TopForms/Statement.lean) · [Correspondences.ResidueFieldsFiniteFibres](ResidueFieldsFiniteFibres.lean) · [Smooth.StalkRegular](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/Smooth/StalkRegular.lean) · [SmoothRelativeDimension.KrullDimensionUpperBound](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/SmoothRelativeDimension/KrullDimensionUpperBound.lean) · [IwahoriCells.ReducedCountTransport](../../../../Reciprocity/RegularWeight/EtaleCohomology/IwahoriCells/ReducedCountTransport.lean) · [Correspondences.IsolatedPoints](../../../../Reciprocity/RegularWeight/EtaleCohomology/Correspondences/IsolatedPoints.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 5 | [Correspondences/ResidueFieldsFiniteFibres](ResidueFieldsFiniteFibres.lean) → [UnitaryCorrespondences/FrobeniusFinite](../../ModuliSpaces/UnitaryCorrespondences/FrobeniusFinite.lean) |
 | Assembly | 2 | [Correspondences/Compactification](Compactification.lean) → [VanishingBelowMiddleDegree/TrivialCharacter](../../Assembly/VanishingBelowMiddleDegree/TrivialCharacter.lean) |
 | Adeles | 1 | [Correspondences/Compactification](Compactification.lean) → [UnitarySimilitudes/SimilitudeCharacter](../../Adeles/UnitarySimilitudes/SimilitudeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

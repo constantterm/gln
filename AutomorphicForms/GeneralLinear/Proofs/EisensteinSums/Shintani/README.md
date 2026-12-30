@@ -16,17 +16,58 @@ One exit from this directory is [CoefficientFactorisation](CoefficientFactorisat
 
 [Shintani/CoefficientFactorisation](CoefficientFactorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientFactorisation.lean](CoefficientFactorisation.lean#L12) at line 12
+## Statement of `prod_az_ne_zero`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.PieriFunctionUniqueness → SymmetricFunctions.ShintaniFormula₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → Reduct…
-~~~
+In this directory, [Shintani.EntireBoundedOnStrips](EntireBoundedOnStrips.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.PieriFunctionUniqueness → SymmetricFunctions.LocalIwasawaDecomposition₃ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_ps…
-~~~
+- $\lbrace q : \mathbb{R} \rbrace$
+
+- $( \mathsf{hq} : 1 \le q )$
+
+- $( \mathsf{ha} : ( 0 : \mathbb{C} ) \notin a )$
+
+- $( \mathsf{hb} : ( 0 : \mathbb{C} ) \notin b )$
+
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{az} \thinspace a \thinspace b \thinspace q \thinspace z ) . \mathsf{prod} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prod_az_ne_zero
+    {a b : Multiset ℂ}
+    {q : ℝ}
+    (hq : 1 ≤ q)
+    (ha : (0 : ℂ) ∉ a)
+    (hb : (0 : ℂ) ∉ b)
+    (z : ℂ) :
+    (az a b q z).prod ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireBoundedOnStrips"]
+    m1["LocalFactor"]
+    m2["AllPlaces"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Shintani.EntireBoundedOnStrips](EntireBoundedOnStrips.lean) · [Shintani.LocalFactor](LocalFactor.lean) · [Shintani.AllPlaces](AllPlaces.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [Shintani/CoefficientFactorisation](CoefficientFactorisation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaMultiplicativity | 2 | [Shintani/LocalFactor](LocalFactor.lean) → [EulerFactorization/UnipotentCharacter](../../GammaMultiplicativity/EulerFactorization/UnipotentCharacter.lean) |
 | ArchimedeanConverse | 1 | [Shintani/AllPlaces](AllPlaces.lean) → [SphericalFunction/OnePlace](../../ArchimedeanConverse/SphericalFunction/OnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

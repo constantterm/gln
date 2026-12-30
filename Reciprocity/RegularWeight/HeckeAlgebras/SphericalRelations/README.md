@@ -16,17 +16,49 @@ One exit from this directory is [Descent](Descent.lean), imported by [Assembly/R
 
 [SphericalRelations/Descent](Descent.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L624) at line 624
+## Statement of `tp_mem_doubleCoset`
 
-~~~lean
-theorem emb_of_L (hloc : Classicality.IsLoc Lc pv κ) (hM : Classicality.PlaceEmbeddingRepresentatives κ v₀ j em T) (σ₀ : Lc.K v₀ →ₐ[ℚ_[l]] Ql l)
-~~~
+In this directory, [SphericalRelations.OrbitSumsSubspaceCount](OrbitSumsSubspaceCount.lean#L764) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeSums.lean](HeckeSums.lean#L201) at line 201
+- $( g : \mathsf{GG} \thinspace v )$
 
-~~~lean
-theorem emb_eq {e e' : Lc.Emb} (h : Lc.pl e = Lc.pl e')
-~~~
+The conclusion is
+
+$$
+\exists a \in \mathsf{prL} \thinspace v \thinspace l \thinspace \mathsf{hl} \thinspace \varnothing , \exists b \in \mathsf{prL} \thinspace v \thinspace l \thinspace \mathsf{hl} \thinspace \varnothing , \mathsf{tp} \thinspace v \thinspace g = a \cdot g \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tp_mem_doubleCoset
+    (g : GG v) :
+    ∃ a ∈ prL v l hl ∅, ∃ b ∈ prL v l hl ∅, tp v g = a * g * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["OrbitSumsSubspaceCount"]
+    m2["ShimuraVariety"]
+    m3["Degrees"]
+    m4["IwahoriTracesCommute"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitarySimilitude.SubspaceProjections](../../../../Functoriality/SmallRank/HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [SphericalRelations.OrbitSumsSubspaceCount](OrbitSumsSubspaceCount.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [OrdinaryCount.Degrees](../OrdinaryCount/Degrees.lean) · [SphericalRelations.IwahoriTracesCommute](IwahoriTracesCommute.lean) · [IwahoriModels.Main](../../ModuliSpaces/IwahoriModels/Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 2 | [SphericalRelations/IwahoriTracesCommute](IwahoriTracesCommute.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) |
 | Assembly | 1 | [SphericalRelations/Descent](Descent.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | AutomorphicForms | 1 | [SphericalRelations/Descent](Descent.lean) → [SiegelParabolic/MatricesUnderExtension](../../AutomorphicForms/SiegelParabolic/MatricesUnderExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

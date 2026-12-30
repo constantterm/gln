@@ -16,17 +16,53 @@ One exit from this directory is [SmallElements](SmallElements.lean), imported by
 
 [Decomposition/SmallElements](SmallElements.lean) → [LemmasPart01/Part09](../../../Monodromy/LemmasPart01/Part09.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallElements.lean](SmallElements.lean#L46) at line 46
+## Statement of `valuation_apply_mul_sub_lt`
 
-~~~lean
-theorem eventually_exists_mul_preserves_place {K Ω : Type} [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] {L : IntermediateField K Ω} {C} (cv : Cv L C) {V : ValuationSubring Ω} (v : IsPl…
-~~~
+In this directory, [Decomposition.NormalizesInertia](NormalizesInertia.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace y \thinspace c \thinspace w : \Omega \rbrace$
 
-~~~lean
-theorem inertiaElementCriterion_of_closedAbelianProcyclic (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (ig : InfiniteImageOnCompletedLevel) (sv : PowerSurvivesOnCompletedLeve…
-~~~
+- $( \mathsf{hw} : v \thinspace w \le 1 )$
+
+- $( s : v \thinspace ( g \thinspace y - c \cdot y ) \lt v \thinspace y )$
+
+The conclusion is
+
+$$
+v \thinspace ( g \thinspace ( w \cdot y ) - c \cdot ( w \cdot y ) ) \lt v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_apply_mul_sub_lt
+    {y c w : Ω}
+    (hw : v w ≤ 1)
+    (s : v (g y - c * y) < v y) :
+    v (g (w * y) - c * (w * y)) < v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingLinearMap"]
+    m1["NormalizesInertia"]
+    m2["Part02"]
+    m3["InfiniteImage"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SubPadicFields.CommutingLinearMap](../../SubPadicFields/CommutingLinearMap.lean) · [Decomposition.NormalizesInertia](NormalizesInertia.lean) · [Part07.Part02](../../../Part07/Part02.lean) · [Reductions.InfiniteImage](../../Reductions/InfiniteImage.lean) · [Decomposition.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesOverTowers | 1 | [Decomposition/SmallElements](SmallElements.lean) → [LyingOver/ClosedField](../../../CurvesOverTowers/TowerFieldMaps/LyingOver/ClosedField.lean) |
 | LemmasTwo | 1 | [Decomposition/SmallElements](SmallElements.lean) → [Part24/Part04](../../../LemmasTwo/Part24/Part04.lean) |
 | Monodromy | 1 | [Decomposition/SmallElements](SmallElements.lean) → [LemmasPart01/Part09](../../../Monodromy/LemmasPart01/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

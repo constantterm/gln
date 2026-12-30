@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [Curves/Part0
 
 [Part04/Part02](Part02.lean) → [Part06/Part05](../../Part06/Part05.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `cm_of`
 
-~~~lean
-theorem cm_of (ti : P.OrdinaryIndexIsPrimePower) (kd : P.DiscOfPole) : X.CurveMembersProperty := by
-~~~
+In this directory, [Part04.Part02](Part02.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L12) at line 12
+- $( \mathsf{ti} : P . \mathbf{N1} )$
 
-~~~lean
-theorem curveOrLayerAlternative_at_weierstrass_point : G.ForAllValuedTowersWithCoordinate fun p _ _ T v D x => ∀ W s, IsTowerFrame T v D x ⊤ → (∀ d a, D (T.af d a) = T.af d (D a)) → CurveTowers.T.L.IsDi…
-~~~
+- $( \mathsf{kd} : P . \mathsf{DiscOfPole} )$
+
+Here $\mathbf{N1}$ denotes `OrdinaryIndexIsPrimePower`, $\mathbf{N2}$ denotes `CurveMembersProperty`.
+
+The conclusion is
+
+$$
+X . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_of
+    (ti : P.OrdinaryIndexIsPrimePower)
+    (kd : P.DiscOfPole) :
+    X.CurveMembersProperty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["Part04"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Part04.Part01](Part01.lean) · [Part04.Part02](Part02.lean) · [Part04.Part03](Part03.lean) · [Part07.Part04](../../Part07/Part04.lean) · [Part06.Part05](../../Part06/Part05.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 1 | [Part04/Part02](Part02.lean) → [Part06/Part05](../../Part06/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

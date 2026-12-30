@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [TensorNetwork/Defs](Defs.lean) → [Tiling/TensorNetworkSteps](../TensorNetworkSteps.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `acted_singleton`
 
-~~~lean
-structure Tables (D : CapData B) (Z W : Type) : Type 1 where
-~~~
+In this directory, [TensorNetwork.NetworkSums](NetworkSums.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapStep.lean](CapStep.lean#L167) at line 167
+- $\lbrace i : D . C \rbrace$
 
-~~~lean
-theorem val_step [Nonempty V] [Nonempty Z₀] {G : ℝ} (hG : Flat.V1 (D.actPlace y) ≤ G)
-~~~
+- $\lbrace q : Q \thinspace D \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Acted} \thinspace \lbrace i \rbrace \thinspace q \leftrightarrow \mathsf{partyCap} \thinspace D \thinspace q = \mathsf{some} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem acted_singleton
+    {i : D.C}
+    {q : Q D} :
+    Acted {i} q ↔ partyCap D q = some i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NetworkSums"]
+    m2["HiddenVariables"]
+    m3["Places"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorNetwork.Defs](Defs.lean) · [TensorNetwork.NetworkSums](NetworkSums.lean) · [TensorNetwork.HiddenVariables](HiddenVariables.lean) · [TensorNetwork.Places](Places.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorNetworkSteps.lean | 4 | [TensorNetwork/CapStep](CapStep.lean) → [Tiling/TensorNetworkSteps](../TensorNetworkSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

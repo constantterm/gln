@@ -16,17 +16,47 @@ One exit from this directory is [Boxes/Majorant/Flat](Boxes/Majorant/Flat.lean),
 
 [Majorant/Flat](Boxes/Majorant/Flat.lean) → [MonomialFiltrations/TorusHypotheses](../../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Boxes/Majorant/Flat.lean](Boxes/Majorant/Flat.lean#L36) at line 36
+## Statement of `Columns.mem`
 
-~~~lean
-theorem isTamed_ball {Q Q' : Type} [Divisors Q'] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) {K : Infinity.Patch.Complexify (base n) 1} (rot : K.rot = GraphBandOrders.acting (base n) i)
-~~~
+In this subtree, [Boxes.BezoutCones](Boxes/BezoutCones.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Thickening/CornerModule.lean](Thickening/CornerModule.lean#L78) at line 78
+- $( h : \mathsf{Columns} \thinspace \Gamma \thinspace T \thinspace n \thinspace c \thinspace \kappa \thinspace \nu )$
 
-~~~lean
-theorem IsMiddle.exists_spot {A g c} (m : IsMiddle B H π A g c) (cv : IsConvex H) (large : IsLarge H) (small : θ ∈ Set.Ioc 0 1) {j b : ℕ} (one : 1 ≤ b)
-~~~
+The conclusion is
+
+$$
+c \in \Gamma . \mathsf{sec} \thinspace T \thinspace n \land 0 \le \kappa \land 0 \le \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Columns.mem
+    (h : Columns Γ T n c κ ν) :
+    c ∈ Γ.sec T n ∧ 0 ≤ κ ∧ 0 ≤ ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lengths"]
+    m1["BezoutCones"]
+    m2["Poles"]
+    m3["HallInequality"]
+    m4["GaugeSandwich"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.Lengths](Boxes/Lengths.lean) · [Boxes.BezoutCones](Boxes/BezoutCones.lean) · [Boxes.Poles](Boxes/Poles.lean) · [Boxes.HallInequality](Boxes/HallInequality.lean) · [Boxes.GaugeSandwich](Boxes/GaugeSandwich.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 7 | [Boxes/CrossDensity](Boxes/CrossDensity.lean) → [Cone/Main](../../Cone/Main.lean) |
 | Wild | 7 | [Boxes/CellWords](Boxes/CellWords.lean) → [Base/LinkedModels](../../Wild/Base/LinkedModels.lean) |
 | StableLattices | 4 | [Majorant/BoundedUnits](Boxes/Majorant/BoundedUnits.lean) → [TopClass/StripPath](../../StableLattices/TopClass/StripPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

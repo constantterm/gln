@@ -16,17 +16,50 @@ One exit from this directory is [LatticeChainInduction](LatticeChainInduction.le
 
 [LatticeChain/LatticeChainInduction](LatticeChainInduction.lean) → [TriangularTateAlgebras/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeChainInduction.lean](LatticeChainInduction.lean#L173) at line 173
+## Statement of `scale_scale₂`
 
-~~~lean
-theorem residueDiscPlaces_of_stepProperties (hS : StepProperties p) (h1 : IteratedMulPVanishesModMaximal p) : DiscStatement p := by
-~~~
+In this directory, [LatticeChain.MultiplicationIterates](MultiplicationIterates.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicationIterates.lean](MultiplicationIterates.lean#L153) at line 153
+- $( c \thinspace d : K )$
 
-~~~lean
-theorem iteratedMulPVanishesModMaximal_holds : IteratedMulPVanishesModMaximal p := by
-~~~
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{scale} \thinspace c \thinspace ( \mathsf{scale} \thinspace d \thinspace f ) = \mathsf{scale} \thinspace ( c \cdot d ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scale_scale₂
+    (c d : K)
+    (f : MvPowerSeries (Fin g) K) :
+    scale c (scale d f) = scale (c * d) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MultiplicationIterates"]
+    m2["CoordinatesAndLaws"]
+    m3["GaussNormReduction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LatticeChain.MultiplicationIterates](MultiplicationIterates.lean) · [TriangularTateAlgebras.CoordinatesAndLaws](../CoordinatesAndLaws.lean) · [TriangularTateAlgebras.GaussNormReduction](../GaussNormReduction.lean) · [TriangularTateAlgebras.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [LatticeChain/LatticeChainInduction](LatticeChainInduction.lean) → [TriangularTateAlgebras/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

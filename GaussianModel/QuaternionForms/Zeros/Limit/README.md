@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Zeros/Se
 
 [Limit/Theorems](Theorems.lean) → [Series/Fibre](../Series/Fibre.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Walls.lean](Walls.lean#L143) at line 143
+## Statement of `gauss_univ`
 
-~~~lean
-theorem continuousAt_integral_gauss (p : ∀ i, 0 < s i) {f : Pt R → ℝ} (c : Continuous f) : ContinuousAt (fun s => ∫ x, f x ∂Z.gauss y s) s := by
-~~~
+In this directory, [Limit.Walls](Walls.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DelignePairing.lean](DelignePairing.lean#L170) at line 170
+- $( p : \forall i , 0 \lt s \thinspace i )$
 
-~~~lean
-theorem IsTower.fubini {W : Variety R R' κ} {P : Variety B R' ι'} {e : κ ⊕ ι ≃ ι'} (t : Z.IsTower W P e) {χ : ι' → Pt R' → ℝ≥0∞} {m : κ → ℝ≥0}
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{gauss} \thinspace y \thinspace s \thinspace \mathsf{univ} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauss_univ
+    (p : ∀ i, 0 < s i) :
+    Z.gauss y s univ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingMonomials"]
+    m1["Walls"]
+    m2["Measure"]
+    m3["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Limit.CommutingMonomials](CommutingMonomials.lean) · [Limit.Walls](Walls.lean) · [Limit.Measure](Measure.lean) · [Limit.Theorems](Theorems.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Product | 1 | [Limit/Theorems](Theorems.lean) → [Product/Zeros](../Product/Zeros.lean) |
 | Series | 1 | [Limit/Theorems](Theorems.lean) → [Series/Fibre](../Series/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [RieszRepresentation](RieszRepresentation.lean),
 
 [SplitTestFunctions/RieszRepresentation](RieszRepresentation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RieszRepresentation.lean](RieszRepresentation.lean#L24) at line 24
+## Statement of `det_conj`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.rieszS2_holds : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.RieszS2 := by
-~~~
+In this directory, [SplitTestFunctions.UnitShell](UnitShell.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantNonvanishing.lean](ConstantNonvanishing.lean#L141) at line 141
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SplitDistributionPieces.kappaNe_holds : ArtinGalois.AutomorphicHeckeAnalysis.SplitDistributionPieces.KappaNe := by
-~~~
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( t : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+- $( s : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+The conclusion is
+
+$$
+( ( t^{-1} ) . \mathsf{val} \cdot s \cdot t . \mathsf{val} ) . \mathsf{det} = s . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_conj
+    {N : ℕ}
+    {K : Type}
+    [Field K]
+    (t : GL (Fin N) K)
+    (s : Matrix (Fin N) (Fin N) K) :
+    ((t⁻¹).val * s * t.val).det = s.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalBoundedness"]
+    m1["UnitShell"]
+    m2["TestFunction<br/>Factorization"]
+    m3["MirabolicSupport"]
+    m4["DiagonalNormaliser"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestFunctionBounds.LocalBoundedness](../TestFunctionBounds/LocalBoundedness.lean) · [SplitTestFunctions.UnitShell](UnitShell.lean) · [HaarFactorization.TestFunctionFactorization](../../Adeles/HaarFactorization/TestFunctionFactorization.lean) · [WhittakerPeriods.MirabolicSupport](../../PadicGroups/WhittakerPeriods/MirabolicSupport.lean) · [SplitTestFunctions.DiagonalNormaliser](DiagonalNormaliser.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SplitTestFunctions/ConstantNonvanishing](ConstantNonvanishing.lean) → [Unramified/SplitWeights](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SplitWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

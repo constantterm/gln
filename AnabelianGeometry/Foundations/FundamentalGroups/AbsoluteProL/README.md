@@ -16,17 +16,57 @@ One exit from this directory is [GaloisFrobeniusLift](GaloisFrobeniusLift.lean),
 
 [AbsoluteProL/GaloisFrobeniusLift](GaloisFrobeniusLift.lean) → [ConstantExtensions/FrobeniusLift](../../FieldTheory/ConstantExtensions/FrobeniusLift.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisFrobeniusLift.lean](GaloisFrobeniusLift.lean#L32) at line 32
+## Statement of `exists_divisorOfFunction_eq_of_mem_prin`
 
-~~~lean
-theorem absGalois_frob : FrobeniusLiftExists := by
-~~~
+In this directory, [AbsoluteProL.DivisorOfFunction](DivisorOfFunction.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorOfFunction.lean](DivisorOfFunction.lean#L88) at line 88
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
 
-~~~lean
-theorem absDivisorC_orbit (s : ConstantPreservingAut₃ k F) (x : F) (n : ℕ) (hn : 0 < n) (hx : s.σ^[n] x = x) :
-~~~
+- $\lbrace E : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
+
+- $( \mathsf{hE} : E \in \mathsf{Prin} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `divisorOfFunction`.
+
+The conclusion is
+
+$$
+\exists f : F , f \ne 0 \land \mathbf{N1} \thinspace \mathsf{hF} \thinspace f = E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_divisorOfFunction_eq_of_mem_prin
+    (hF : IsFunField k F)
+    {E : HDiv k F}
+    (hE : E ∈ Prin k F) :
+    ∃ f : F, f ≠ 0 ∧ divisorOfFunction hF f = E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["DivisorOfFunction"]
+    m2["DegreeZeroClasses"]
+    m3["ModelPowers"]
+    m4["DiscretePlaces"]
+    m5["ReductionToCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [AbsoluteProL.DivisorOfFunction](DivisorOfFunction.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [Frobenius.ModelPowers](../../Ordinarity/Frobenius/ModelPowers.lean) · [DerivationExistence.DiscretePlaces](../../Curves/DerivationExistence/DiscretePlaces.lean) · [ReciprocityPrimePower.ReductionToCover](../../ClassFieldTheory/ReciprocityPrimePower/ReductionToCover.lean)
 
 ## Files here
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [AbsoluteProL/DivisorOfFunction](DivisorOfFunction.lean) → [DerivationExistence/DiscretePlaces](../../Curves/DerivationExistence/DiscretePlaces.lean) |
 | FieldTheory | 1 | [AbsoluteProL/GaloisFrobeniusLift](GaloisFrobeniusLift.lean) → [ConstantExtensions/FrobeniusLift](../../FieldTheory/ConstantExtensions/FrobeniusLift.lean) |
 | GaloisCohomology | 1 | [AbsoluteProL/DivisorOfFunction](DivisorOfFunction.lean) → [KummerUnits/RadicandOrders](../../GaloisCohomology/KummerUnits/RadicandOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

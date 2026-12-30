@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [Cube/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_preimage`
 
-~~~lean
-theorem initialChargedBitModelsExist_of_seedClaim (seed : Seed.Claim) : FirstChargedBitModelsExist := ⟨fun K _ _ => by
-~~~
+In this directory, [Cube.RingAction](RingAction.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Centre/Layer.lean](Centre/Layer.lean#L133) at line 133
+- $\lbrace f : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace R \rbrace$
 
-~~~lean
-theorem lift_map (f : Matrix κ ι R) : l.lift (X.map (act f)) = (l.lift X).map (act f) ⊔ l.lift ⊥ := by
-~~~
+- $\lbrace X : L . \mathsf{Sub} \thinspace \iota \rbrace$
+
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{preimage} \thinspace f \thinspace X \leftrightarrow \mathsf{act} \thinspace f \thinspace x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_preimage
+    {f : Matrix ι κ R}
+    {X : L.Sub ι}
+    {x} :
+    x ∈ preimage f X ↔ act f x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["RingAction"]
+    m2["Layer"]
+    m3["Defs"]
+    m4["DefinableSubspaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearAlgebra.Homomorphisms](../LinearAlgebra/Homomorphisms.lean) · [Cube.RingAction](RingAction.lean) · [Centre.Layer](Centre/Layer.lean) · [Cube.Defs](Defs.lean) · [Height.DefinableSubspaces](Height/DefinableSubspaces.lean)
 
 ## Subdirectories
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramanujan | 3 | [RankSpaces/DefinableLattices](RankSpaces/DefinableLattices.lean) → [Witness/MeasuredModule](../../Ramanujan/HardFields/Witness/MeasuredModule.lean) |
 | Assembly | 1 | [Cube/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) |
 | SteinbergForms | 1 | [Height/InvariantMean](Height/InvariantMean.lean) → [SpecialFibre/Duality](../../SteinbergForms/AbelianVarieties/SpecialFibre/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

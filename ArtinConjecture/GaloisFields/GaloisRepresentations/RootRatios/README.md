@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientDescent](CoefficientDescent.lean), i
 
 [RootRatios/CoefficientDescent](CoefficientDescent.lean) → [CyclicExtension/Assembly](../CyclicExtension/Assembly.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientDescent.lean](CoefficientDescent.lean#L200) at line 200
+## Statement of `exists_field`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.r15_1_holds : ArtinGalois.ReciprocityTheoremAssembly.DescentFromLargeCoefficients := by
-~~~
+In this directory, [RootRatios.CharacterFields](CharacterFields.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeCoefficients.lean](LargeCoefficients.lean#L124) at line 124
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.r15_1a_holds : ArtinGalois.ReciprocityTheoremAssembly.R15_1a := by
-~~~
+The conclusion is
+
+$$
+\exists L : \mathsf{LimitField} \thinspace p , \mathsf{IsFixedField} \thinspace L . \mathsf{toSubgroup} \land \forall h \in L , h \in \mathsf{grp} \thinspace a \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_field
+    (n : ℕ) :
+    ∃ L : LimitField p, IsFixedField L.toSubgroup ∧ ∀ h ∈ L, h ∈ grp a n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicExtension"]
+    m1["CharacterFields"]
+    m2["RatioIntegrality"]
+    m3["PrimeChoice"]
+    m4["FamilyHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisFamilies.CyclicExtension](../../Statements/GaloisFamilies/CyclicExtension.lean) · [RootRatios.CharacterFields](CharacterFields.lean) · [RootRatios.RatioIntegrality](RatioIntegrality.lean) · [RootRatios.PrimeChoice](PrimeChoice.lean) · [FixedPrimes.FamilyHypotheses](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyHypotheses.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CyclicExtension | 4 | [RootRatios/CoefficientDescent](CoefficientDescent.lean) → [CyclicExtension/Assembly](../CyclicExtension/Assembly.lean) |
 | Families | 2 | [RootRatios/IntegralTower](IntegralTower.lean) → [HidaExistence/ComponentFamily](../../Families/HidaExistence/ComponentFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

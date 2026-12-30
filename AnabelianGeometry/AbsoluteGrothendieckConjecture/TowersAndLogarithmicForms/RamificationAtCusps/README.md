@@ -16,17 +16,47 @@ One exit from this directory is [DoubleCosets](DoubleCosets.lean), imported by [
 
 [RamificationAtCusps/DoubleCosets](DoubleCosets.lean) → [Descent/ConjugationOnKernel](../../NonsplitLocalTheorem/Descent/ConjugationOnKernel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DoubleCosets.lean](DoubleCosets.lean#L104) at line 104
+## Statement of `inertiaGenerator_mem`
 
-~~~lean
-theorem sum_relIndex_doubleCoset_eq_index {G ι : Type} [Group G] (H J : Subgroup G) [H.FiniteIndex] (s : Finset ι) (t : ι → G) (K : ι → Subgroup G)
-~~~
+In this directory, [RamificationAtCusps.Representatives](Representatives.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $( O : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} )$
 
-~~~lean
-theorem lam_main (hG : GaloisTheoryStatement p) (hD : DifferentialOfPadicHom₄ p) (hC : Cus_Cut p) : GaussPointLambdaExists p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gn} \thinspace T \thinspace V \thinspace O \in V \land T . \mathsf{MapsPlaceTo}_{3} \thinspace ( \mathsf{gn} \thinspace T \thinspace V \thinspace O ) \thinspace O \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaGenerator_mem
+    (O : Place (Qb p) T.KK) :
+    gn T V O ∈ V ∧ T.MapsPlaceTo₃ (gn T V O) O O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorPowers"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.RamificationAtCusps.Representatives"]
+    m2["TorsionCuspInfiniteOrder"]
+    m3["BranchPointSum"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.RamificationAtCusps.Representatives"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RamificationAtCusps.GeneratorPowers](GeneratorPowers.lean) · [RamificationAtCusps.Representatives](Representatives.lean) · [CuspDistributions.TorsionCuspInfiniteOrder](../../PuncturedSurfaceWeights/CuspDistributions/TorsionCuspInfiniteOrder.lean) · [RamificationAtCusps.BranchPointSum](BranchPointSum.lean) · [RamificationAtCusps.Representatives](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/RamificationAtCusps/Representatives.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerElementOrders | 1 | [RamificationAtCusps/GeneratorPowers](GeneratorPowers.lean) → [KummerElementOrders/Main](../KummerElementOrders/Main.lean) |
 | Main.lean | 1 | [RamificationAtCusps/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
 | NonsplitLocalTheorem | 1 | [RamificationAtCusps/DoubleCosets](DoubleCosets.lean) → [Descent/ConjugationOnKernel](../../NonsplitLocalTheorem/Descent/ConjugationOnKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

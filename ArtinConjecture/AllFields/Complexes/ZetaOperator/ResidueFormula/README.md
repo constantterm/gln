@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/ZetaOp
 
 [ResidueFormula/Main](Main.lean) → [ZetaOperator/AmalgamResidueFormula](../AmalgamResidueFormula.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L173) at line 173
+## Statement of `Residue.left`
 
-~~~lean
-theorem main {u : Fin (r + 1) → Kˣ} {ψ : Fin (r + 1) → Chr p K} (hτ : IsBasis S u σ τ ψ) (up : IsUp κ κ') : ∃ c : Rˣ, ∀ (a : GA K n × GA K 1)
-~~~
+In this directory, [ResidueFormula.GaussLemma](GaussLemma.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeCosets.lean](LatticeCosets.lean#L136) at line 136
+- $( h : \mathsf{Residue} \thinspace t \thinspace \kappa \thinspace A \thinspace Z )$
 
-~~~lean
-theorem at_false (le : SubLat S a₁ a.1) (one : ∀ x : (Af K)ˣ, eps p .univ R x = 1) (y) {z : (translationCovering X S χ a false).Ch} (cl : d z = 0) :
-~~~
+- $( f )$
+
+Here $\mathbf{N1}$ denotes `IsInvariantCoboundary`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \kappa \thinspace f \to A \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Residue.left
+    (h : Residue t κ A Z)
+    (f) :
+    IsInvariantCoboundary₂ κ f → A f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlternatingForms"]
+    m1["GaussLemma"]
+    m2["InvariantCochains"]
+    m3["Defs"]
+    m4["AbstractPairing"]
+    m5["UnitCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidueFormula.AlternatingForms](AlternatingForms.lean) · [ResidueFormula.GaussLemma](GaussLemma.lean) · [ResidueFormula.InvariantCochains](InvariantCochains.lean) · [Frames.Defs](../../../PatchedComplexes/Frames/Defs.lean) · [ResidueFormula.AbstractPairing](AbstractPairing.lean) · [ResidueFormula.UnitCharacters](UnitCharacters.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AmalgamResidueFormula.lean | 1 | [ResidueFormula/Main](Main.lean) → [ZetaOperator/AmalgamResidueFormula](../AmalgamResidueFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

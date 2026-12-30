@@ -16,17 +16,46 @@ One exit from this directory is [FaltingsComputation](FaltingsComputation.lean),
 
 [ToricChart/FaltingsComputation](FaltingsComputation.lean) → [DeRhamComparison/HodgeTateAffinoid](../DeRhamComparison/HodgeTateAffinoid.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaltingsComputation.lean](FaltingsComputation.lean#L19) at line 19
+## Statement of `algebraMap_teichmuller_primeFlat`
 
-~~~lean
-theorem hasTwist_of_chart (h : Chart ℤ_[p] T) (q : ℕ) : HasTwist (-q : ℤ) (PointsCohomology p R q) := by
-~~~
+In this directory, [ToricChart.SpanningClasses](SpanningClasses.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [SpanningClasses.lean](SpanningClasses.lean#L81) at line 81
+Here $\mathbf{N1}$ denotes `IntegralBaseChange`.
 
-~~~lean
-theorem sum_kappa_smul {q : ℕ} (r : Sub d q → R) (t : ℤ_[p]) (γ : Fin (q + 1) → Fin d → ℤ_[p]) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace ( \mathsf{Ainf} \thinspace p ) \thinspace ( \mathbf{N1} \thinspace \iota \thinspace R ) \thinspace ( \mathsf{tm} \thinspace ( \mathsf{pb} \thinspace p ) ) = ( p : \mathbf{N1} \thinspace \iota \thinspace R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_teichmuller_primeFlat :
+    algebraMap (Ainf p) (IntegralBaseChange ι R) (tm (pb p)) = (p : IntegralBaseChange ι R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentSplitting"]
+    m1["SpanningClasses"]
+    m2["TopClass"]
+    m3["EdgeMap"]
+    m4["FaltingsComputation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ToricChart.ExponentSplitting](ExponentSplitting.lean) · [ToricChart.SpanningClasses](SpanningClasses.lean) · [CrystallineComparison.TopClass](../../../../Functoriality/SmallRank/PadicHodgeTheory/CrystallineComparison/TopClass.lean) · [CohomologyWithOperators.EdgeMap](../../HomologicalAlgebra/CohomologyWithOperators/EdgeMap.lean) · [ToricChart.FaltingsComputation](FaltingsComputation.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeRhamComparison | 1 | [ToricChart/FaltingsComputation](FaltingsComputation.lean) → [DeRhamComparison/HodgeTateAffinoid](../DeRhamComparison/HodgeTateAffinoid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

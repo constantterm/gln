@@ -16,17 +16,47 @@ One exit from this directory is [Family](Family.lean), imported by [SteinbergFor
 
 [Adic/Family](Family.lean) → [Model/MixedCMPoints](../../Model/MixedCMPoints.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L190) at line 190
+## Statement of `mul_mem_sec`
 
-~~~lean
-theorem excess_adic_ker_le [Nonempty ι] (h : 0 < w) (a) (z : 0 ≤ ν) (l : ν ≤ ν') :
-~~~
+In this directory, [Adic.Sections](Sections.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialOperators.lean](DifferentialOperators.lean#L91) at line 91
+- $\lbrace f \thinspace g \rbrace$
 
-~~~lean
-theorem exists_taylor (p : ∀ i, 0 < ω i) (ν) (m : ι →₀ ℕ) : ∃ k : (ι →₀ ℕ) → ℤ, ∀ c f,
-~~~
+The conclusion is
+
+$$
+f \in y . \mathsf{Sec} \thinspace X \to g \in y . \mathsf{Sec} \thinspace X^{\prime} \to f \cdot g \in y . \mathsf{Sec} \thinspace ( X + X^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_sec
+    {f g} :
+    f ∈ y.Sec X → g ∈ y.Sec X' → f * g ∈ y.Sec (X + X')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Sections"]
+    m2["MonomialJetHeight"]
+    m3["ZeroEstimate"]
+    m4["Family"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryConfigurations.Main](../OrdinaryConfigurations/Main.lean) · [Adic.Sections](Sections.lean) · [Torus.MonomialJetHeight](../Torus/MonomialJetHeight.lean) · [Torus.ZeroEstimate](../Torus/ZeroEstimate.lean) · [Adic.Family](Family.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 2 | [Adic/Family](Family.lean) → [ThetaSections/TaylorLogarithmKernels](../../Local/ThetaSections/TaylorLogarithmKernels.lean) |
 | Legs | 1 | [Adic/DifferentialOperators](DifferentialOperators.lean) → [Points/FlagIdeals](../../Legs/Points/FlagIdeals.lean) |
 | Model | 1 | [Adic/Family](Family.lean) → [Model/MixedCMPoints](../../Model/MixedCMPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

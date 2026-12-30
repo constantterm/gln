@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [QuotientPigeonhole/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `eval_one_finSuccEquiv_ne_zero_of_isHomogeneous`
 
-~~~lean
-theorem infinitelyManyLevelsIsomorphic_of (hFw : LevelImagesFinitelyManyEquations) (hEquivariantPointedMapAdditive : EquivariantPointedMapAdditive) (hHt : HeightStatement) (hXs : PlaceDivisorTenthStatem…
-~~~
+In this directory, [QuotientPigeonhole.Dehomogenization](Dehomogenization.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialLemmas.lean](PolynomialLemmas.lean#L19) at line 19
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem autPreservesGeneric_holds : AutPreservesGeneric := autPreservesGeneric_via_trdeg
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $\lbrace h \thinspace D : \mathbb{N} \rbrace$
+
+- $( G : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( h + 2 ) ) \thinspace L )$
+
+- $( \mathsf{hG0} : G \ne 0 )$
+
+- $( \mathsf{hG} : G . \mathsf{IsHomogeneous} \thinspace D )$
+
+The conclusion is
+
+$$
+\mathsf{Polynomial} . \mathsf{eval} \thinspace 1 \thinspace ( \mathsf{finSuccEquiv} \thinspace L \thinspace ( h + 1 ) \thinspace G ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_one_finSuccEquiv_ne_zero_of_isHomogeneous
+    {L : Type}
+    [Field L]
+    {h D : ℕ}
+    (G : MvPolynomial (Fin (h + 2)) L)
+    (hG0 : G ≠ 0)
+    (hG : G.IsHomogeneous D) :
+    Polynomial.eval 1 (finSuccEquiv L (h + 1) G) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dehomogenization"]
+    m1["FiniteRoots"]
+    m2["PolynomialLemmas"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[QuotientPigeonhole.Dehomogenization](Dehomogenization.lean) · [QuotientPigeonhole.FiniteRoots](FiniteRoots.lean) · [QuotientPigeonhole.PolynomialLemmas](PolynomialLemmas.lean)
 
 ## Files here
 
@@ -71,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [QuotientPigeonhole/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

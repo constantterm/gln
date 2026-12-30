@@ -16,17 +16,53 @@ One exit from this directory is [Nodes](Nodes.lean), imported by [Laws/CurveFibr
 
 [AbcPointBound/Nodes](Nodes.lean) → [CurveFibres/TaylorImage](../../../../NumberFields/AllDegrees/Laws/CurveFibres/TaylorImage.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Nodes.lean](Nodes.lean#L154) at line 154
+## Statement of `exists_scale`
 
-~~~lean
-theorem length_lattice_eq_mean_add (hz : IsIntegerLabel z R) : FiniteLengthSystem.lg (filtrationLattice z R) = z.mean + R * M.mass := by
-~~~
+In this directory, [AbcPointBound.RealPlace](RealPlace.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L88) at line 88
+- $( t : \mathsf{Matrix} \thinspace \mathsf{Unit} \thinspace \iota \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem below {m : ℝ} (inf4 : d.ratVolume (towerSub (E.z 0) R₀) (towerRow (c / a) R₀) ≤
-~~~
+- $\lbrace c : J \to \mathbb{Q} \rbrace$
+
+- $( \mathsf{hc} : \forall j , 0 \lt c \thinspace j )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , 0 \lt q \land \forall j , \mathsf{NormLe} \thinspace t \thinspace ( q / c \thinspace j : \mathbb{Q} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_scale
+    (t : Matrix Unit ι ℚ)
+    {c : J → ℚ}
+    (hc : ∀ j, 0 < c j) :
+    ∃ q : ℚ, 0 < q ∧ ∀ j, NormLe t (q / c j : ℚ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nodes"]
+    m1["RealPlace"]
+    m2["Sums"]
+    m3["Elements"]
+    m4["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbcPointBound.Nodes](Nodes.lean) · [AbcPointBound.RealPlace](RealPlace.lean) · [AbcPointBound.Sums](Sums.lean) · [Preparation.Elements](../../DegreeExistence/Preparation/Elements.lean) · [AbcPointBound.Tower](Tower.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 4 | [AbcPointBound/Nodes](Nodes.lean) → [CurveFibres/TaylorImage](../../../../NumberFields/AllDegrees/Laws/CurveFibres/TaylorImage.lean) |
 | AbcPointBound.lean | 1 | [AbcPointBound/LowerBound](LowerBound.lean) → [FiberBounds/AbcPointBound](../AbcPointBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

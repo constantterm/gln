@@ -16,17 +16,47 @@ One exit from this directory is [Limit/PureClassesInChart](Limit/PureClassesInCh
 
 [Limit/PureClassesInChart](Limit/PureClassesInChart.lean) → [TraceBound/Eigenforms](../TraceBound/Eigenforms.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Limit/PureClassesInChart.lean](Limit/PureClassesInChart.lean#L146) at line 146
+## Statement of `mem_line`
 
-~~~lean
-theorem _root_.ArthurParameters.Limit.transports [Fact (ringChar k).Prime] {T} (𝒦 : Cut.Carrier C T) {i} (s : 𝒦.Site i) : Transports C (𝒦.chart s) := by
-~~~
+In this directory, [Trace.Hecke](Hecke.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit/DegreeAsTrace.lean](Limit/DegreeAsTrace.lean#L102) at line 102
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem forgets_graded {μ ν : I → Frac ι} {a b : I → Satake.Sub E} {y} (hμ : ∀ i, μ i ≠ 0 → walk E (a i).1 = y) (hν : ∀ i, ν i ≠ 0 → walk E (b i).1 ≠ y)
-~~~
+The conclusion is
+
+$$
+c \in F . \mathsf{line} \leftrightarrow \forall a \in c , F . \sigma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_line
+    {c} :
+    c ∈ F.line ↔ ∀ a ∈ c, F.σ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCyclicity"]
+    m1["Hecke"]
+    m2["Main"]
+    m3["IwahoriAction"]
+    m4["CycleTests"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Trace.FrobeniusCyclicity](FrobeniusCyclicity.lean) · [Trace.Hecke](Hecke.lean) · [Trace.Main](Main.lean) · [Trace.IwahoriAction](IwahoriAction.lean) · [TraceBound.CycleTests](../TraceBound/CycleTests.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chow | 1 | [Limit/FunctionField](Limit/FunctionField.lean) → [Chow/FunctionField](../Chow/FunctionField.lean) |
 | Ramified | 1 | [Limit/SubvarietyMorphism](Limit/SubvarietyMorphism.lean) → [Ramified/HigherOrderCones](../Ramified/HigherOrderCones.lean) |
 | ShtukaModuli | 1 | [Limit/MultiplicityValuations](Limit/MultiplicityValuations.lean) → [Algebraization/Normalisation](../ShtukaModuli/Algebraization/Normalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

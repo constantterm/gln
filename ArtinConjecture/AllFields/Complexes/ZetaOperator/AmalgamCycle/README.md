@@ -16,17 +16,48 @@ One exit from this directory is [AlexanderWhitney](AlexanderWhitney.lean), impor
 
 [AmalgamCycle/AlexanderWhitney](AlexanderWhitney.lean) → [Duality/FaceMap](../../../EveryField/Operators/Duality/FaceMap.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlexanderWhitney.lean](AlexanderWhitney.lean#L36) at line 36
+## Statement of `carrier_mono₂`
 
-~~~lean
-theorem isHom_times (v : Φ.Valid) (hM : IsDifferentialGraded (Cyc R q) M) (hN : IsDifferentialGraded (Cyc R q) N) (h : IsHom 0 up) {e} (m : ω ∈ DifferentialGrading.X e) (c : d ω = 0) :
-~~~
+In this directory, [AmalgamCycle.CoveringCupProduct](CoveringCupProduct.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantRecursion.lean](EquivariantRecursion.lean#L83) at line 83
+- $\lbrace t \thinspace s \rbrace$
 
-~~~lean
-theorem IsFam.exists_norm {τ : Representation (Cyc R q) Γ M} {car e F} (h : IsFam act τ car e F) (fr : IsFree act) (cl : ∀ s, d (F s) = cob F s)
-~~~
+- $( h : t \subseteq s )$
+
+The conclusion is
+
+$$
+\mathsf{car} \thinspace \chi \thinspace T \thinspace \Delta \thinspace t \le \mathsf{car} \thinspace \chi \thinspace T \thinspace \Delta \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem carrier_mono₂
+    {t s}
+    (h : t ⊆ s) :
+    car χ T Δ t ≤ car χ T Δ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmalgamFibreDefs"]
+    m1["CoveringCupProduct"]
+    m2["AmalgamBasic"]
+    m3["AmalgamTraceSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaOperator.AmalgamFibreDefs](../AmalgamFibreDefs.lean) · [AmalgamCycle.CoveringCupProduct](CoveringCupProduct.lean) · [ZetaOperator.AmalgamBasic](../AmalgamBasic.lean) · [ZetaOperator.AmalgamTraceSection](../AmalgamTraceSection.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BocksteinCap | 1 | [AmalgamCycle/EndMap](EndMap.lean) → [BocksteinCap/TopClass](../BocksteinCap/TopClass.lean) |
 | EveryField | 1 | [AmalgamCycle/AlexanderWhitney](AlexanderWhitney.lean) → [Duality/FaceMap](../../../EveryField/Operators/Duality/FaceMap.lean) |
 | ResidueFormula | 1 | [AmalgamCycle/SlantProduct](SlantProduct.lean) → [ResidueFormula/Main](../ResidueFormula/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

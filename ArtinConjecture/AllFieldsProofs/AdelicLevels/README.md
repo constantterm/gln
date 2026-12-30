@@ -16,17 +16,49 @@ One exit from this directory is [OrdinaryCrystalline/Triangularity](OrdinaryCrys
 
 [OrdinaryCrystalline/Triangularity](OrdinaryCrystalline/Triangularity.lean) → [AutomorphicCount/OrdinaryFlag](../RankInduction/AutomorphicCount/OrdinaryFlag.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OrdinaryCrystalline/Triangularity.lean](OrdinaryCrystalline/Triangularity.lean#L242) at line 242
+## Statement of `emb_eq_iff`
 
-~~~lean
-theorem tri : ∀ (m : ℕ) (H : Subgroup (Γ p)) (W : LocalGaloisMatrixFunction p m) (v : Fin m → ℤ), StrictMono v → IsCrystallineRep H W →
-~~~
+In this subtree, [TwistingCharacter.AlgebraicHeckeCharacter](TwistingCharacter/AlgebraicHeckeCharacter.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isoclinic/WeilDeligneFrobenius.lean](Isoclinic/WeilDeligneFrobenius.lean#L176) at line 176
+- $\lbrace g \thinspace h : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem flip (B : ArtinSoluble.L.Base p) : ∃ σ : Γ p, σ (B.j B.root) = -B.j B.root := by
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace k \thinspace g = \mathsf{emb} \thinspace k \thinspace h \leftrightarrow \forall x \in k , g \thinspace x = h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_eq_iff
+    {g h : GQ} :
+    emb k g = emb k h ↔ ∀ x ∈ k, g x = h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateSelf<br/>DualDeterminant"]
+    m1["AlgebraicHeckeCharacter"]
+    m2["WeightDivisibility"]
+    m3["DeterminantWeight"]
+    m4["Existence"]
+    m5["FiniteOrderCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistingCharacter.ConjugateSelfDualDeterminant](TwistingCharacter/ConjugateSelfDualDeterminant.lean) · [TwistingCharacter.AlgebraicHeckeCharacter](TwistingCharacter/AlgebraicHeckeCharacter.lean) · [TwistingCharacter.WeightDivisibility](TwistingCharacter/WeightDivisibility.lean) · [TwistingCharacter.DeterminantWeight](TwistingCharacter/DeterminantWeight.lean) · [TwistingCharacter.Existence](TwistingCharacter/Existence.lean) · [TwistingCharacter.FiniteOrderCharacter](TwistingCharacter/FiniteOrderCharacter.lean)
 
 ## Subdirectories
 
@@ -100,5 +132,3 @@ theorem flip (B : ArtinSoluble.L.Base p) : ∃ σ : Γ p, σ (B.j B.root) = -B.j
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 51 | [Isoclinic/WeilDeligneFrobenius](Isoclinic/WeilDeligneFrobenius.lean) → [AutomorphicCount/NoBreak](../RankInduction/AutomorphicCount/NoBreak.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

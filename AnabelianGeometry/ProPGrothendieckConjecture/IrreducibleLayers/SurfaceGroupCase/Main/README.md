@@ -16,17 +16,48 @@ One exit from this directory is [InnerGroupReducible](InnerGroupReducible.lean),
 
 [Main/InnerGroupReducible](InnerGroupReducible.lean) → [Part23/Main](../../../LemmasTwo/Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InnerGroupReducible.lean](InnerGroupReducible.lean#L55) at line 55
+## Statement of `if_head`
 
-~~~lean
-theorem inner_group_not_irreducible_on_layer (fx : FX) : ForallSurfaceGroupAutomorphisms fun p _ Q _ _ _ _ => ¬ IrreducibleOnCofinalLayers p ((↑) '' ((MulAut.conj : Q →* _).range : Set (MulAut Q))) := by
-~~~
+In this directory, [Main.Main](Main.lean#L55) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompleteCurve.lean](CompleteCurve.lean#L104) at line 104
+Here $\mathbf{N1}$ denotes `IrreducibleLayersCriterion`, $\mathbf{N2}$ denotes `IrreducibleLayersExample`.
 
-~~~lean
-theorem infiniteGroupNormalisedByCurveAction_holds : InfiniteGroupNormalisedByCurveAction := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem if_head :
+    IrreducibleLayersCriterion ∧ IrreducibleLayersExample
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteCurve"]
+    m1["Main.Main"]
+    m2["Part01"]
+    m3["Conjunction"]
+    m4["VirtuallySoluble<br/>Action.Main"]
+    m5["FrattiniQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.CompleteCurve](CompleteCurve.lean) · [Main.Main](Main.lean) · [Main.Part01](Part01.lean) · [Main.Conjunction](Conjunction.lean) · [VirtuallySolubleAction.Main](../../../VirtuallySolubleAction/Main.lean) · [FiniteOrbits.FrattiniQuotient](../../../VirtuallySolubleAction/FiniteOrbits/FrattiniQuotient.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 3 | [Main/Part01](Part01.lean) → [InfiniteGeometricImage/SolubleBaseCase](../../../InfiniteGeometricImage/SolubleBaseCase.lean) |
 | VirtuallySolubleAction | 2 | [Main/Main](Main.lean) → [VirtuallySolubleAction/Main](../../../VirtuallySolubleAction/Main.lean) |
 | Weights | 2 | [Main/Main](Main.lean) → [Weights/Main](../../Weights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LyingOver/Main](LyingOver/Main.lean), imported 
 
 [LyingOver/Main](LyingOver/Main.lean) → [MainTheorems/Reduction](../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LyingOver/Main.lean](LyingOver/Main.lean#L151) at line 151
+## Statement of `f_p0`
 
-~~~lean
-theorem mapOfConstants_holds_of (ta : TA) : MapOfConstants := fun _ _ _ X Y α p2 x y af nt k =>
-~~~
+In this directory, [TowerFieldMaps.RestrictionToTower](RestrictionToTower.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $( X : \mathbf{N1} )$
 
-~~~lean
-theorem wf_of (tb : MapOfConstants) : AffineCurveIsomorphismTheorem := by
-~~~
+Here $\mathbf{N1}$ denotes `HyperbolicCurve`.
+
+The conclusion is
+
+$$
+\mathsf{IsGalois} \thinspace X . F \thinspace X . T \land \forall z \in X . \mathsf{kb} , z \in X . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f_p0
+    (X : HyperbolicCurve) :
+    IsGalois X.F X.T ∧ ∀ z ∈ X.kb, z ∈ X.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HyperbolicCurve"]
+    m1["RestrictionToTower"]
+    m2["PadicCurves"]
+    m3["FieldMapExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurvesOverTowers.HyperbolicCurve](../HyperbolicCurve.lean) · [TowerFieldMaps.RestrictionToTower](RestrictionToTower.lean) · [Assembly.PadicCurves](../../Birational/Assembly/PadicCurves.lean) · [TowerFieldMaps.FieldMapExistence](FieldMapExistence.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 3 | [LyingOver/Main](LyingOver/Main.lean) → [MainTheorems/Reduction](../MainTheorems/Reduction.lean) |
 | PadicSeriesOnSheets | 2 | [LyingOver/Main](LyingOver/Main.lean) → [PadicSeriesOnSheets/Conjugacy](../PadicSeriesOnSheets/Conjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

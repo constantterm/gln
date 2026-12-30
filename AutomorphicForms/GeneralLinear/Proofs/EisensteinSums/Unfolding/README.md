@@ -16,17 +16,47 @@ One exit from this directory is [AdelicSplitting](AdelicSplitting.lean), importe
 
 [Unfolding/AdelicSplitting](AdelicSplitting.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicSplitting.lean](AdelicSplitting.lean#L62) at line 62
+## Statement of `uni_zero`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_sa → AdelicAnalysis.St_mu → AdelicAnalysis.St_avg → St_split := by
-~~~
+In this directory, [Unfolding.ColumnTranslation](ColumnTranslation.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentNormaliser.lean](UnipotentNormaliser.lean#L168) at line 168
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_mu → AdelicAnalysis.St_avg → ReductionTheory.St_mat → WeylConjugateBlockSwap → UnipotentColumnIdentities → LeviUnipotentC…
-~~~
+The conclusion is
+
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_zero
+    {n j : ℕ} :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrationOrder"]
+    m1["ColumnTranslation"]
+    m2["Unfolding"]
+    m3["RationalUnipotentSum"]
+    m4["UnipotentInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Unfolding.IntegrationOrder](IntegrationOrder.lean) · [Unfolding.ColumnTranslation](ColumnTranslation.lean) · [EisensteinSums.Unfolding](../../../EisensteinSums/Unfolding.lean) · [Unfolding.RationalUnipotentSum](RationalUnipotentSum.lean) · [BigCell.UnipotentInvariance](../BigCell/UnipotentInvariance.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigCell | 1 | [Unfolding/ColumnTranslation](ColumnTranslation.lean) → [BigCell/UnipotentInvariance](../BigCell/UnipotentInvariance.lean) |
 | FourierCoefficients | 1 | [Unfolding/Shear](Shear.lean) → [FourierCoefficients/Integrals](../FourierCoefficients/Integrals.lean) |
 | VerticalLines | 1 | [Unfolding/Main](Main.lean) → [VerticalLines/Gluing](../VerticalLines/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

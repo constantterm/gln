@@ -16,17 +16,53 @@ One exit from this directory is [GoodLattices](GoodLattices.lean), imported by [
 
 [FundamentalFamily/GoodLattices](GoodLattices.lean) → [BrauerQuotient/FundamentalClassLeadingTerm](../FundamentalClassLeadingTerm.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GoodLattices.lean](GoodLattices.lean#L124) at line 124
+## Statement of `map_fix`
 
-~~~lean
-theorem exists_stair [MulSemiringAction G₀ K] (h : IsLayer X T Y S i σ) (sm : Smith p N (gal L σ⁻¹)) (lK : Low p N K) (lL : Low p N L) {f f₀}
-~~~
+In this directory, [FundamentalFamily.Restriction](Restriction.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowDegreeExactness.lean](LowDegreeExactness.lean#L6) at line 6
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem low (p N : ℕ) [Fact p.Prime] [NeZero N] (K : Type) [Field K] [NumberField K] [NumberField.IsTotallyComplex K] : Low p N K := by
-~~~
+- $\lbrace s : A \to A \rbrace$
+
+- $\lbrace a : \mathsf{List} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+a . \mathsf{map} \thinspace s = a \leftrightarrow \forall v \in a , s \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_fix
+    {A : Type}
+    {s : A → A}
+    {a : List A} :
+    a.map s = a ↔ ∀ v ∈ a, s v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocompactChains"]
+    m1["Restriction"]
+    m2["SmithSequences"]
+    m3["FieldFunctoriality"]
+    m4["FamilyQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FundamentalFamily.CocompactChains](CocompactChains.lean) · [FundamentalFamily.Restriction](Restriction.lean) · [FundamentalFamily.SmithSequences](SmithSequences.lean) · [OrdinaryChains.FieldFunctoriality](../../../Complexes/OrdinaryChains/FieldFunctoriality.lean) · [FundamentalFamily.FamilyQuotient](FamilyQuotient.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalClassLeadingTerm.lean | 3 | [FundamentalFamily/GoodLattices](GoodLattices.lean) → [BrauerQuotient/FundamentalClassLeadingTerm](../FundamentalClassLeadingTerm.lean) |
 | StrictOperator.lean | 1 | [FundamentalFamily/GoodLattices](GoodLattices.lean) → [BrauerQuotient/StrictOperator](../StrictOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FiniteOrderQuotient](FiniteOrderQuotient.lean),
 
 [EntireFunctions/FiniteOrderQuotient](FiniteOrderQuotient.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteOrderQuotient.lean](FiniteOrderQuotient.lean#L7) at line 7
+## Statement of `exists_halfPlane_EL_ne_zero`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanConverse.FiniteOrderInStripsOfMulExpType := by
-~~~
+In this directory, [EntireFunctions.FunctionalEquations](FunctionalEquations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $( L : \mathsf{Multiset} \thinspace \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.FiniteOrderInStripsRules → ArchimedeanWhittakerIntegrals.GammaFactorsEntireGaussianDecay → ArchimedeanRankinSelberg.RealBlockRankinSelbergContinuation → Archi…
-~~~
+Here $\mathbf{N1}$ denotes `GaussianGammaProductLeft`.
+
+The conclusion is
+
+$$
+\exists \sigma : \mathbb{R} , \forall s : \mathbb{C} , \sigma \lt s . \mathsf{re} \to \mathbf{N1} \thinspace \mathbb{R} \thinspace L \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_halfPlane_EL_ne_zero
+    (L : Multiset CharacterEntry) :
+    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → GaussianGammaProductLeft ℝ L s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireContinuation"]
+    m1["FunctionalEquations"]
+    m2["Main"]
+    m3["EulerFactorTwist"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.EntireContinuation](../../../ArchimedeanConverse/EntireContinuation.lean) · [EntireFunctions.FunctionalEquations](FunctionalEquations.lean) · [EntireFunctions.Main](Main.lean) · [GammaFactors.EulerFactorTwist](../GammaFactors/EulerFactorTwist.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [EntireFunctions/FiniteOrderQuotient](FiniteOrderQuotient.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

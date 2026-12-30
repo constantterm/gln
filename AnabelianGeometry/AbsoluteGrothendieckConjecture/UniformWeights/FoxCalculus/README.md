@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FoxCalculus/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `semidirect_mul_m`
 
-~~~lean
-theorem foxDerivativesOfRelator_holds : Fox_Cut p := foxDerivativesOfRelator_locallyConstant p
-~~~
+In this directory, [FoxCalculus.SemidirectProduct](SemidirectProduct.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DenseGenerators.lean](DenseGenerators.lean#L65) at line 65
+- $( s \thinspace t : \mathsf{semidirectPair} \thinspace p \thinspace r )$
 
-~~~lean
-theorem eq_top_of_isClosed_of_surface_generators_mem {g : ℕ} {a b : Fin g → (⊤ : Subgroup Γ)} (hP : ProP p Γ) (hS : SurfSys p ⊤ g a b)
-~~~
+The conclusion is
+
+$$
+( s \cdot t ) . m = s . m + r \thinspace s . y \thinspace t . m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semidirect_mul_m
+    (s t : semidirectPair p r) :
+    (s * t).m = s.m + r s.y t.m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidirectProduct"]
+    m1["DenseGenerators"]
+    m2["Abelianisation<br/>Coordinates"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FoxCalculus.SemidirectProduct](SemidirectProduct.lean) · [FoxCalculus.DenseGenerators](DenseGenerators.lean) · [FixedWeightOneVectors.AbelianisationCoordinates](../../ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean)
 
 ## Files here
 
@@ -66,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [FoxCalculus/DenseGenerators](DenseGenerators.lean) → [FixedWeightOneVectors/AbelianisationCoordinates](../../ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean) |
 | CompleteCurvesLocalTheorem | 2 | [FoxCalculus/DenseGenerators](DenseGenerators.lean) → [FixedWeightOneVectors/AbelianisationCoordinates](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean) |
 | TensorInductionCapping.lean | 1 | [FoxCalculus/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

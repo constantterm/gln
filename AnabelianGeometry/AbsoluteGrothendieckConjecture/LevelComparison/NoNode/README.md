@@ -16,17 +16,55 @@ One exit from this directory is [StabiliserImage](StabiliserImage.lean), importe
 
 [NoNode/StabiliserImage](StabiliserImage.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabiliserImage.lean](StabiliserImage.lean#L17) at line 17
+## Statement of `exists_place_moved_to`
 
-~~~lean
-theorem vertexImageHasNoNode_of_towerGroup (hQ : Quo_Cut p) (hL : LevelTrees p) (h1 : OneCaseStatement p) (_hK : LevelKernelGroupsProperty p) (hT : TwistedConjugationAction p)
-~~~
+In this directory, [NoNode.InducedActions](InducedActions.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerGroup.lean](TowerGroup.lean#L28) at line 28
+- $( \mathsf{hL} : \mathsf{Lin} \thinspace k \thinspace \mathsf{af} )$
 
-~~~lean
-theorem towerGroup_has_no_node : TowerGroupHasNoNode₂ p := by
-~~~
+- $( f : G )$
+
+- $( A : \mathsf{Place} \thinspace k \thinspace \mathsf{KK} )$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{Place} \thinspace k \thinspace \mathsf{KK} , \mathsf{MapsPlaceTo} \thinspace \mathsf{af} \thinspace f \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_moved_to
+    (hL : Lin k af)
+    (f : G)
+    (A : Place k KK) :
+    ∃ B : Place k KK, MapsPlaceTo af f A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenStabilisers"]
+    m1["InducedActions"]
+    m2["Conjugation"]
+    m3["QuotientAction"]
+    m4["VertexStabiliser<br/>OpenImage"]
+    m5["KernelComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NoNode.OpenStabilisers](OpenStabilisers.lean) · [NoNode.InducedActions](InducedActions.lean) · [Subgroups.Conjugation](../Subgroups/Conjugation.lean) · [Transport.QuotientAction](../../ProfiniteSurfaceGroup/Transport/QuotientAction.lean) · [NoNode.VertexStabiliserOpenImage](VertexStabiliserOpenImage.lean) · [TowerComparison.KernelComparison](../TowerComparison/KernelComparison.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 3 | [NoNode/StabiliserImage](StabiliserImage.lean) → [NoNode/StabiliserImage](../../ClosedSurfaceLevels/NoNode/StabiliserImage.lean) |
 | Main.lean | 2 | [NoNode/StabiliserImage](StabiliserImage.lean) → [LevelComparison/Main](../Main.lean) |
 | TowerComparison | 1 | [NoNode/InducedActions](InducedActions.lean) → [TowerComparison/KernelComparison](../TowerComparison/KernelComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

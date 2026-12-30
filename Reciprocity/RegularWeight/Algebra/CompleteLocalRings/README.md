@@ -16,17 +16,45 @@ One exit from this directory is [FiniteDomains](FiniteDomains.lean), imported by
 
 [CompleteLocalRings/FiniteDomains](FiniteDomains.lean) → [LocalLiftingRings/TensorDomain](../../../../ArtinConjecture/GaloisFields/Families/LocalLiftingRings/TensorDomain.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteDomains.lean](FiniteDomains.lean#L943) at line 943
+## Statement of `split_g`
 
-~~~lean
-theorem iso_main : f ∈ TameTaylorWilesSystems.Iso ρ (IwahoriSubgroup₃ v m) (TameTaylorWilesSystems.chB v (fun i : Fin m => i.val) (chi tw lam)) := by
-~~~
+In this directory, [CompleteLocalRings.LocalizationQuotient](LocalizationQuotient.lean#L684) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DepthAssociatedPrimes.lean](DepthAssociatedPrimes.lean#L981) at line 981
+- $( g : \forall n , H \thinspace n )$
 
-~~~lean
-theorem ReciprocityAssembly.sDim_holds : ChangeOfWeight.T.PowerSeriesCohenMacaulay₂ := ReciprocityAssembly.sDim_of (ReciprocityAssembly.cohenMacaulayPrimesOfDepth_holds ReciprocityAssembly.depthLeDimQuo…
-~~~
+The conclusion is
+
+$$
+\exists r : \forall n , H \thinspace n , g = \mathsf{yc} \thinspace y \thinspace \mathsf{ht} \thinspace \mathsf{hg} \thinspace 0 \thinspace g + y \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_g
+    (g : ∀ n, H n) :
+    ∃ r : ∀ n, H n, g = yc y ht hg 0 g + y * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalizationQuotient"]
+    m1["UltraproductPowers"]
+    m2["FibreVanishing"]
+    m3["LatticeFiniteness"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[CompleteLocalRings.LocalizationQuotient](LocalizationQuotient.lean) · [ChangeOfWeight.UltraproductPowers](../../Families/ChangeOfWeight/UltraproductPowers.lean) · [ClassicalModules.FibreVanishing](../../Families/ClassicalModules/FibreVanishing.lean) · [ConeFunctor.LatticeFiniteness](../../Families/ConeFunctor/LatticeFiniteness.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 5 | [CompleteLocalRings/DepthAssociatedPrimes](DepthAssociatedPrimes.lean) → [ParahoricLevel/EndpointStatements](../../HeckeAlgebras/ParahoricLevel/EndpointStatements.lean) |
 | AutomorphicForms | 3 | [CompleteLocalRings/MatrixUltralimits](MatrixUltralimits.lean) → [DefiniteUnitary/CyclotomicSplitting](../../AutomorphicForms/DefiniteUnitary/CyclotomicSplitting.lean) |
 | LiftingAlgebra | 3 | [CompleteLocalRings/JacobianDerivation](JacobianDerivation.lean) → [LiftingAlgebra/SaturatedIdeal](../LiftingAlgebra/SaturatedIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

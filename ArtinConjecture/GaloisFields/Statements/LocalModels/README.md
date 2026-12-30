@@ -16,17 +16,56 @@ One exit from this directory is [MinimalModels](MinimalModels.lean), imported by
 
 [LocalModels/MinimalModels](MinimalModels.lean) → [OrdinaryComparison/LevelChange](../../Families/OrdinaryComparison/LevelChange.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinimalModels.lean](MinimalModels.lean#L14) at line 14
+## Statement of `exists_hcor_of_chainHomotopic`
 
-~~~lean
-def MinRed : Prop := ∀ (A : Type) [CommRing A] (rk : ℕ → ℕ) (d : ∀ i, Matrix (Fin (rk (i + 1))) (Fin (rk i)) A)
-~~~
+In a related module on the import path, [InverseLimits.ComplexIsomorphism](../../Families/InverseLimits/ComplexIsomorphism.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniquenessAndRelations.lean](UniquenessAndRelations.lean#L11) at line 11
+$$
+\lbrace a \thinspace b : \forall i , \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{rk} \thinspace i ) ) \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{rk} \thinspace i ) ) \thinspace R \rbrace
+$$
 
-~~~lean
-abbrev OpenIwasawaIdeal (D : Datum B) (c : Coef B) (n : ℕ) : Type := {𝔞 : Ideal (LevelWeightDiamondAlgebra D c n) // IsOpenLevelIdeal n 𝔞}
-~~~
+- $( H : \mathsf{ChainHomotopic} \thinspace d \thinspace a \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `homotopyBoundary`.
+
+The conclusion is
+
+$$
+\exists h , \forall i , b \thinspace i = a \thinspace i - \mathbf{N1} \thinspace d \thinspace h \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hcor_of_chainHomotopic
+    {a b : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R}
+    (H : ChainHomotopic d a b) :
+    ∃ h, ∀ i, b i = a i - homotopyBoundary d h i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitAndHecke"]
+    m1["ComplexIsomorphism"]
+    m2["UniquenessAndRelations"]
+    m3["ChainEndomorphisms"]
+    m4["IsomorphismTransport"]
+    m5["AugmentationSeparated"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[LocalModels.LimitAndHecke](LimitAndHecke.lean) · [InverseLimits.ComplexIsomorphism](../../Families/InverseLimits/ComplexIsomorphism.lean) · [LocalModels.UniquenessAndRelations](UniquenessAndRelations.lean) · [HeckeActionOnComplexes.ChainEndomorphisms](../../Families/HeckeActionOnComplexes/ChainEndomorphisms.lean) · [LocalModels.IsomorphismTransport](../../Families/LocalModels/IsomorphismTransport.lean) · [InverseLimits.AugmentationSeparated](../../Families/InverseLimits/AugmentationSeparated.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 20 | [LocalModels/LimitAndHecke](LimitAndHecke.lean) → [HeckeActionOnComplexes/ChainEndomorphisms](../../Families/HeckeActionOnComplexes/ChainEndomorphisms.lean) |
 | HeckeAlgebras | 3 | [LocalModels/SummandOverLocalRing](SummandOverLocalRing.lean) → [CommutingOperators/Main](../../HeckeAlgebras/CommutingOperators/Main.lean) |
 | HomologicalAlgebra | 2 | [LocalModels/MinimalModels](MinimalModels.lean) → [MinimalComplexes/Main](../../HomologicalAlgebra/MinimalComplexes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

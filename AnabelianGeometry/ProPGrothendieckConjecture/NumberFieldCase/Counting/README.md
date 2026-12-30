@@ -16,17 +16,51 @@ One exit from this directory is [Part03](Part03.lean), imported by [RestrictedRa
 
 [Counting/Part03](Part03.lean) → [KummerCharacters/IdealClassCharacters](../../RestrictedRamification/KummerCharacters/IdealClassCharacters.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L12) at line 12
+## Statement of `root_of_unity_sub_one_mem_prime`
 
-~~~lean
-theorem fewRayCharacters_of_UC (uc : RootsOfUnityInQuotientBound) : FewRayCharacters := by
-~~~
+In this directory, [Counting.Part02](Part02.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L13) at line 13
+- $\lbrace w : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem stated_property_holds : SplitCharactersKillPrimesOverL := by
-~~~
+- $( m : w . \mathsf{IsPrime} )$
+
+- $( o : ( l : R ) \in w )$
+
+The conclusion is
+
+$$
+\zeta - 1 \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_of_unity_sub_one_mem_prime
+    {w : Ideal R}
+    (m : w.IsPrime)
+    (o : (l : R) ∈ w) :
+    ζ - 1 ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part02"]
+    m2["OrdersAtPrimes"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Counting.Part04](Part04.lean) · [Counting.Part02](Part02.lean) · [Counting.OrdersAtPrimes](OrdersAtPrimes.lean) · [Counting.Part03](Part03.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RestrictedRamification | 2 | [Counting/Part03](Part03.lean) → [KummerCharacters/IdealClassCharacters](../../RestrictedRamification/KummerCharacters/IdealClassCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

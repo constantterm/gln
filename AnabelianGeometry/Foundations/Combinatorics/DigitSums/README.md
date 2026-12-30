@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/KummerR
 
 [DigitSums/Main](Main.lean) → [KummerReduction/Main](../../Assembly/KummerReduction/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `card_pos`
 
-~~~lean
-theorem coreM_holds : CoreM := coreM_of_fixedWordsExistence fixedWordsExistence_holds
-~~~
+In this directory, [DigitSums.LetterPairs](LetterPairs.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LetterPairs.lean](LetterPairs.lean#L60) at line 60
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem d1_holds : D1 := by
-~~~
+- $( \mathsf{hq} : 2 \le q )$
+
+The conclusion is
+
+$$
+0 \lt ( \mathsf{bg} \thinspace q ) . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma card_pos
+    (q : ℕ)
+    (hq : 2 ≤ q) :
+    0 < (bg q).card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairwiseDistances"]
+    m1["LetterPairs"]
+    m2["CharacterSumRelation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DigitSums.PairwiseDistances](PairwiseDistances.lean) · [DigitSums.LetterPairs](LetterPairs.lean) · [DigitFourier.CharacterSumRelation](../DigitFourier/CharacterSumRelation.lean) · [DigitFourier.Main](../DigitFourier/Main.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DigitFourier | 5 | [DigitSums/LetterPairs](LetterPairs.lean) → [DigitFourier/CharacterSumRelation](../DigitFourier/CharacterSumRelation.lean) |
 | Assembly | 1 | [DigitSums/Main](Main.lean) → [KummerReduction/Main](../../Assembly/KummerReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

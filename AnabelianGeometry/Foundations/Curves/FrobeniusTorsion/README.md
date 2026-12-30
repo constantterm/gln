@@ -16,17 +16,45 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Ga
 
 [FrobeniusTorsion/Coordinates](Coordinates.lean) → [LatticeTransfer/PullbackInSpan](../../GaloisRepresentations/LatticeTransfer/PullbackInSpan.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L169) at line 169
+## Statement of `reverse_X_sub_C`
 
-~~~lean
-theorem place_push_pow_eq_iterate₃ (s : ConstantPreservingAut₃ k L) (j : ℕ) :
-~~~
+In this directory, [FrobeniusTorsion.ReversePolynomial](ReversePolynomial.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $( a : \mathbb{C} )$
 
-~~~lean
-theorem charpoly_on_picZero_torsion_of_parts (hPN : PolynomialNewtonIdentities) (hR : WeilPolynomialReciprocity) (hNM : NewtonCharpolyModOfPowerSums)
-~~~
+The conclusion is
+
+$$
+( X - C \thinspace a ) . \mathsf{reverse} = 1 - C \thinspace a \cdot X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reverse_X_sub_C
+    (a : ℂ) :
+    (X - C a).reverse = 1 - C a * X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ReversePolynomial"]
+    m2["Polynomial<br/>NewtonIdentities"]
+    m3["SymmetricNewton<br/>Identities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeilBound.Defs](../WeilBound/Defs.lean) · [FrobeniusTorsion.ReversePolynomial](ReversePolynomial.lean) · [FrobeniusTorsion.PolynomialNewtonIdentities](PolynomialNewtonIdentities.lean) · [FrobeniusTorsion.SymmetricNewtonIdentities](SymmetricNewtonIdentities.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilBound | 7 | [FrobeniusTorsion/BasisLifting](BasisLifting.lean) → [WeilBound/FromTraceFormula](../WeilBound/FromTraceFormula.lean) |
 | KummerTrace | 3 | [FrobeniusTorsion/Main](Main.lean) → [KummerTrace/ReciprocityDualTrace](../KummerTrace/ReciprocityDualTrace.lean) |
 | GaloisRepresentations | 1 | [FrobeniusTorsion/Coordinates](Coordinates.lean) → [LatticeTransfer/PullbackInSpan](../../GaloisRepresentations/LatticeTransfer/PullbackInSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

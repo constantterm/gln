@@ -16,17 +16,48 @@ One exit from this directory is [CentralPart](CentralPart.lean), imported by [Ga
 
 [MatrixSubalgebras/CentralPart](CentralPart.lean) → [TateTensors/ComplexStructureInStabiliser](../../GaloisRepresentations/TateTensors/ComplexStructureInStabiliser.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralPart.lean](CentralPart.lean#L245) at line 245
+## Statement of `exists_orthogonalProjection_matrix`
 
-~~~lean
-theorem exists_central_part {L : Submodule ℝ (Mat ℝ n)} (hl : ∀ X ∈ L, ∀ Y ∈ L, X * Y - Y * X ∈ L)
-~~~
+In this directory, [MatrixSubalgebras.CentralPart](CentralPart.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gain.lean](Gain.lean#L132) at line 132
+- $( V : \mathsf{Submodule} \thinspace \mathbb{R} \thinspace ( \mathsf{Mat} \thinspace \mathbb{R} \thinspace n ) )$
 
-~~~lean
-theorem exists_gain {b : Fin d → Mat ℝ (g + g)} (h : LinearIndependent ℝ b) (ha : SubAlg (lin b))
-~~~
+- $( Z : \mathsf{Mat} \thinspace \mathbb{R} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists Y \in V , \forall A \in V , \mathsf{ip} \thinspace A \thinspace ( Z - Y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_orthogonalProjection_matrix
+    (V : Submodule ℝ (Mat ℝ n))
+    (Z : Mat ℝ n) :
+    ∃ Y ∈ V, ∀ A ∈ V, ip A (Z - Y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixNorm"]
+    m1["CentralPart"]
+    m2["TraceFormBound"]
+    m3["ComplexStructure<br/>InStabiliser"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SymplecticMatrices.MatrixNorm](../../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) · [MatrixSubalgebras.CentralPart](CentralPart.lean) · [MatrixSubalgebras.TraceFormBound](TraceFormBound.lean) · [TateTensors.ComplexStructureInStabiliser](../../GaloisRepresentations/TateTensors/ComplexStructureInStabiliser.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RealGroups | 7 | [MatrixSubalgebras/Gain](Gain.lean) → [StabilizerOrbits/ManyRationalPoints](../../RealGroups/StabilizerOrbits/ManyRationalPoints.lean) |
 | GaloisRepresentations | 1 | [MatrixSubalgebras/CentralPart](CentralPart.lean) → [TateTensors/ComplexStructureInStabiliser](../../GaloisRepresentations/TateTensors/ComplexStructureInStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

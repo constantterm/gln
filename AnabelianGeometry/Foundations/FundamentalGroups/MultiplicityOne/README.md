@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [MultiplicityOne/Defs](Defs.lean) → [FrobeniusCocycles/UnramifiedSection](../FrobeniusCocycles/UnramifiedSection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `mem_mv`
 
-~~~lean
-structure Cv (l : ℕ) where
-~~~
+In this directory, [MultiplicityOne.MalnormalStabilizers](MalnormalStabilizers.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoCuspsTraceFormula.lean](NoCuspsTraceFormula.lean#L14) at line 14
+$$
+( \sigma : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
 
-~~~lean
-def CuspGroupProcyclic : Prop :=
-~~~
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
+
+- $( b : \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+b \in ( \mathsf{mv} \thinspace \sigma \thinspace W ) . 1 \leftrightarrow \sigma . \mathsf{symm} \thinspace b \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mv
+    (σ : towerGaloisGroup₂ k L A l S)
+    (W : towerPlace k L A l S)
+    (b : twT k L A l S) :
+    b ∈ (mv σ W).1 ↔ σ.symm b ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoCuspsTraceFormula"]
+    m1["MalnormalStabilizers"]
+    m2["Main"]
+    m3["CuspGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MultiplicityOne.NoCuspsTraceFormula](NoCuspsTraceFormula.lean) · [MultiplicityOne.MalnormalStabilizers](MalnormalStabilizers.lean) · [GenericTower.Main](../GenericTower/Main.lean) · [MultiplicityOne.CuspGroups](CuspGroups.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicityOneTower | 6 | [MultiplicityOne/GroupStatements](GroupStatements.lean) → [MultiplicityOneTower/TraceFormulaWeight](../MultiplicityOneTower/TraceFormulaWeight.lean) |
 | FilledCusps | 3 | [MultiplicityOne/CuspGroups](CuspGroups.lean) → [FilledCusps/CuspMalnormal](../FilledCusps/CuspMalnormal.lean) |
 | Statements | 3 | [MultiplicityOne/NoCuspsDescent](NoCuspsDescent.lean) → [MarkedLines/PlaceReduction](../../Statements/MarkedLines/PlaceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

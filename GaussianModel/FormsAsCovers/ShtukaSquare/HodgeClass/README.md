@@ -16,17 +16,45 @@ One exit from this directory is [Lattices](Lattices.lean), imported by [Robustne
 
 [HodgeClass/Lattices](Lattices.lean) → [Polytopes/GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lattices.lean](Lattices.lean#L60) at line 60
+## Statement of `IsLattice.exists_factor`
 
-~~~lean
-theorem exists_special_divisors {d : ℕ} {P : Type} [Meets d P] {c : P → Chain n} (U : IsUnits c) (f : ∀ p, (c p).IsFixed) :
-~~~
+In this directory, [HodgeClass.Periods](Periods.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Legs.lean](Legs.lean#L98) at line 98
+- $( h : \mathsf{IsLattice} \thinspace \Lambda )$
 
-~~~lean
-theorem HasLeg.anomaly_eq_zero (h : HasLeg c v) {q : ℕ} (o : ↑q ∉ v.asIdeal) : c.anomaly q = 0 :=
-~~~
+The conclusion is
+
+$$
+\exists \varphi , \varphi \thinspace 0 = 1 \land \mathsf{HasFactor} \thinspace v \thinspace \Lambda \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLattice.exists_factor
+    (h : IsLattice Λ) :
+    ∃ φ, φ 0 = 1 ∧ HasFactor v Λ φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generic"]
+    m1["Periods"]
+    m2["LocalComponents"]
+    m3["Legs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HodgeClass.Generic](Generic.lean) · [HodgeClass.Periods](Periods.lean) · [RestrictionOfScalars.LocalComponents](../../../AllRanks/RestrictionOfScalars/LocalComponents.lean) · [HodgeClass.Legs](Legs.lean)
 
 ## Files here
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 3 | [HodgeClass/Lattices](Lattices.lean) → [Polytopes/GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) |
 | TensorProducts | 3 | [HodgeClass/Unit](Unit.lean) → [Volume/Positive](../../../TensorProducts/Volume/Positive.lean) |
 | Volume | 2 | [HodgeClass/Main](Main.lean) → [Volume/BoundingPolytope](../Volume/BoundingPolytope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

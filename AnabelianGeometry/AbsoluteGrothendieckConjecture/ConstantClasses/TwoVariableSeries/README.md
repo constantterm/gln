@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientOperations](CoefficientOperations.le
 
 [TwoVariableSeries/CoefficientOperations](CoefficientOperations.lean) → [MarkedCuspVector/Main](../../CompleteCurvesLocalTheorem/MarkedCuspVector/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientOperations.lean](CoefficientOperations.lean#L94) at line 94
+## Statement of `exists_subring_coeffs_mem_subfield`
 
-~~~lean
-theorem planeExp_coeffs_mem_subfield {F : Subfield K} {b c : K} (hb : b ∈ F) (hc : c ∈ F) : InF F (ex b c) := by
-~~~
+In this directory, [TwoVariableSeries.CoefficientOperations](CoefficientOperations.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L52) at line 52
+- $( F : \mathsf{Subfield} \thinspace K )$
 
-~~~lean
-theorem planeCoeff_planeEulerOperator (f : IteratedPowerSeries K) (i j : ℕ) : co (PlaneEulerOperator f) i j = (i : K) * co f i j := by
-~~~
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Subring} \thinspace ( \mathbf{N1} \thinspace K ) , \forall f , f \in S \leftrightarrow \mathsf{InF} \thinspace F \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subring_coeffs_mem_subfield
+    (F : Subfield K) :
+    ∃ S : Subring (IteratedPowerSeries K), ∀ f, f ∈ S ↔ InF F f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coefficients"]
+    m1["CoefficientOperations"]
+    m2["GaussNormWeights"]
+    m3["All"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwoVariableSeries.Coefficients](Coefficients.lean) · [TwoVariableSeries.CoefficientOperations](CoefficientOperations.lean) · [TwoVariableSeries.GaussNormWeights](GaussNormWeights.lean) · [TwoVariableSeries.All](All.lean) · [MarkedCuspVector.Main](../../CompleteCurvesLocalTheorem/MarkedCuspVector/Main.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [TwoVariableSeries/Coefficients](Coefficients.lean) → [DegeneratePlaneSplitting/IteratedSeries](../../ClosedGroupsModuloCusps/DegeneratePlaneSplitting/IteratedSeries.lean) |
 | CompleteCurvesLocalTheorem | 1 | [TwoVariableSeries/CoefficientOperations](CoefficientOperations.lean) → [MarkedCuspVector/Main](../../CompleteCurvesLocalTheorem/MarkedCuspVector/Main.lean) |
 | Preliminaries.lean | 1 | [TwoVariableSeries/All](All.lean) → [ConstantClasses/Preliminaries](../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

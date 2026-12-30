@@ -16,17 +16,61 @@ One exit from this directory is [CentralValue](CentralValue.lean), imported by [
 
 [Sign/CentralValue](CentralValue.lean) → [Slice/Sign](../../Slice/Sign.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CentralValue.lean](CentralValue.lean#L48) at line 48
+## Statement of `bracket_zero`
 
-~~~lean
-theorem Pol.eq_zero (h : Pol S q ψ) (li : IsLift D.B ψ ψ' (centralCriticalWeights D.B W t)) {π C} (hπ : IsLim D.B W D.K π (S \ q.prime D.K) C)
-~~~
+In this directory, [Sign.Equation](Equation.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equation.lean](Equation.lean#L43) at line 43
+- $\lbrace F \rbrace$
 
-~~~lean
-theorem zero_of_root {K : IntermediateField ℚ Qb} [NumberField K] (eG : π.G = grp K) (le : π.G ≤ B.E) {Φ} (ty : ArtinGalois.Z.IsType π.G Φ) (cr : π.Critical Φ)
-~~~
+- $( h : \pi . \mathsf{IsBracket} \thinspace \varnothing \thinspace \varnothing \thinspace F )$
+
+- $( z : F \thinspace 0 = 0 )$
+
+- $( \mathsf{le} : \pi . G \le B . E )$
+
+- $( \mathsf{hS} : Z . \mathbf{N1} \thinspace \pi . G \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `IsFinitePlaceSet`.
+
+The conclusion is
+
+$$
+\pi . \mathsf{bracket} \thinspace S \thinspace \varnothing \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bracket_zero
+    {F}
+    (h : π.IsBracket ∅ ∅ F)
+    (z : F 0 = 0)
+    (le : π.G ≤ B.E)
+    (hS : Z.IsFinitePlaceSet π.G S) :
+    π.bracket S ∅ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExactness"]
+    m1["Equation"]
+    m2["AutomorphicTwists"]
+    m3["FunctionalEquation"]
+    m4["CentralValue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.LocalExactness](../../Assembly/LocalExactness.lean) · [Sign.Equation](Equation.lean) · [Families.AutomorphicTwists](../AutomorphicTwists.lean) · [RootNumber.FunctionalEquation](../../../../LinearMethod/Families/RootNumber/FunctionalEquation.lean) · [Sign.CentralValue](CentralValue.lean)
 
 ## Files here
 
@@ -57,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Slice | 1 | [Sign/CentralValue](CentralValue.lean) → [Slice/Sign](../../Slice/Sign.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

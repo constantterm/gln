@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [Tower/Main](Main.lean) → [RankTwo/Geometry](../../Geometry.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `pt_ball`
 
-~~~lean
-theorem mass_moderate {K : Ground} {A : Multi} {O : Origin K} {B : Ball} {n c : ℕ} [NeZero n] {u : ℕ → ℕ} {x : ℝ} (h : O.Small B) (low : ∀ j, K.Hom (A.ground j))
-~~~
+In this directory, [Tower.BallIntersectionNumbers](BallIntersectionNumbers.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections/Mass/ConvolutionBound.lean](Sections/Mass/ConvolutionBound.lean#L31) at line 31
+- $( k : j \le l \thinspace b )$
 
-~~~lean
-theorem prod_le_mass : ∏ j ∈ s, (O.of j).weight (rung B s.card 0) ≤ O.mass u s B := by
-~~~
+The conclusion is
+
+$$
+L . \mathsf{pt} \thinspace u \thinspace j \cdot ( e \thinspace b ) . \mathsf{cyc} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_ball
+    (k : j ≤ l b) :
+    L.pt u j * (e b).cyc = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopPowers"]
+    m1["BallIntersectionNumbers"]
+    m2["Lemmas"]
+    m3["Defs"]
+    m4["Tower.Curves"]
+    m5["Existence.Curves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.TopPowers](TopPowers.lean) · [Tower.BallIntersectionNumbers](BallIntersectionNumbers.lean) · [Balls.Lemmas](Balls/Lemmas.lean) · [Sections.Defs](Sections/Defs.lean) · [Tower.Curves](Curves.lean) · [Existence.Curves](../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Curves.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 53 | [Tower/Main](Main.lean) → [Existence/Main](../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Main.lean) |
 | Degenerations | 5 | [Tower/Defs](Defs.lean) → [Degenerations/Defs](../Degenerations/Defs.lean) |
 | Geometry.lean | 1 | [Tower/Main](Main.lean) → [RankTwo/Geometry](../../Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

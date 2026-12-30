@@ -16,17 +16,51 @@ One exit from this directory is [ConeClosed](ConeClosed.lean), imported by [Sieg
 
 [ThetaSpan/ConeClosed](ConeClosed.lean) → [ThetaHeightExplicit/GoodLevel](../../ZilberPink/Siegel/ThetaHeightExplicit/GoodLevel.lean) → … 8 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ConeClosed.lean](ConeClosed.lean#L226) at line 226
+## Statement of `classOf_classRep`
 
-~~~lean
-public theorem coneClosedWithOf : FaltingsHeightExplicit.ThetaConeClosedOffWithOf := by
-~~~
+In this directory, [ThetaSpan.ThetaProductsSpanReduced](ThetaProductsSpanReduced.lean#L21) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeImage.lean](ConeImage.lean#L215) at line 215
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem coneImageWithOf : FaltingsHeightExplicit.ThetaConeImageWithOf := by
-~~~
+- $[ \mathsf{NeZero} \thinspace n ]$
+
+- $( t : \mathsf{Fin} \thinspace g \to \mathsf{ZMod} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{classOf} \thinspace n \thinspace ( \mathsf{classRep} \thinspace n \thinspace t ) = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma classOf_classRep
+    (n : ℕ)
+    [NeZero n]
+    (t : Fin g → ZMod n) :
+    classOf n (classRep n t) = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ThetaProductsSpanReduced"]
+    m2["Image"]
+    m3["Separation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Statement](../../AbcConjecture/NumberFields/ThetaHeights/ThetaImage/Statements/Statement.lean) · [ThetaSpan.ThetaProductsSpanReduced](ThetaProductsSpanReduced.lean) · [Levels.Image](../../AbcConjecture/NumberFields/ThetaHeights/EffectiveFaltingsHeight/Levels/Image.lean) · [ThetaHeightExplicit.Separation](../../ZilberPink/Siegel/ThetaHeightExplicit/Separation.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZilberPink | 8 | [ThetaSpan/ConeClosed](ConeClosed.lean) → [ThetaHeightExplicit/GoodLevel](../../ZilberPink/Siegel/ThetaHeightExplicit/GoodLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

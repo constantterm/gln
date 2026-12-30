@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/GenericPl
 
 [NormJacobian/Main](Main.lean) → [GenericPlaceEvaluation/DivisorClassDivisible](../GenericPlaceEvaluation/DivisorClassDivisible.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `derivative_eval_zero_eq_coeff_one`
 
-~~~lean
-theorem norm_equations_jacobian_nondegenerate : HasseJacobianNonvanishing := by
-~~~
+In this directory, [NormJacobian.DirectionalDerivative](DirectionalDerivative.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelLocalRegularity.lean](KernelLocalRegularity.lean#L37) at line 37
+- $( p : k [ X ] )$
 
-~~~lean
-theorem mem_lSp_sum_single_of_regular_off {tb : Fb} {g : ℕ} (W : Fin g → HPlace k Fb) (ta : Fin g → k)
-~~~
+The conclusion is
+
+$$
+( \mathsf{derivative} \thinspace p ) . \mathsf{eval} \thinspace 0 = p . \mathsf{coeff} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivative_eval_zero_eq_coeff_one
+    (p : k[X]) :
+    (derivative p).eval 0 = p.coeff 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DirectionalDerivative"]
+    m2["Linearisation"]
+    m3["NormPolynomial.Main"]
+    m4["NormJacobian.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HenselNormLifting.Defs](../HenselNormLifting/Defs.lean) · [NormJacobian.DirectionalDerivative](DirectionalDerivative.lean) · [NormJacobian.Linearisation](Linearisation.lean) · [NormPolynomial.Main](../NormPolynomial/Main.lean) · [NormJacobian.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [NormJacobian/Main](Main.lean) → [GoodReduction/Lift](../../Assembly/GoodReduction/Lift.lean) |
 | GenericPlaceEvaluation | 1 | [NormJacobian/Main](Main.lean) → [GenericPlaceEvaluation/DivisorClassDivisible](../GenericPlaceEvaluation/DivisorClassDivisible.lean) |
 | PicardReduction | 1 | [NormJacobian/Main](Main.lean) → [PicardReduction/LiftingClasses](../PicardReduction/LiftingClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Place](Place.lean), imported by [Curves/WeilDif
 
 [MovingDivisor/Place](Place.lean) → [WeilDifferentials/Main](../WeilDifferentials/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Place.lean](Place.lean#L26) at line 26
+## Statement of `coeff_one_mem_place`
 
-~~~lean
-theorem funFieldHasPlace_holds : PadicSections.G.FunFieldHasPlace := by
-~~~
+In this directory, [MovingDivisor.PolynomialReduction](PolynomialReduction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L77) at line 77
+- $( P : \mathsf{HPlace} \thinspace k \thinspace K_{1} )$
 
-~~~lean
-theorem e3Setup_of (hVB : VBlockOut) (hPr : MovingPointDegreeZeroClass) (hPl : FunFieldHasPlace) (hX : DegreeZeroClassesAttained)
-~~~
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
+
+The conclusion is
+
+$$
+\forall d , ( 1 : \mathsf{MvPolynomial} \thinspace \sigma \thinspace K_{1} ) . \mathsf{coeff} \thinspace d \in P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_one_mem_place
+    (P : HPlace k K₁)
+    {σ : Type} :
+    ∀ d, (1 : MvPolynomial σ K₁).coeff d ∈ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosednessBihomogeneous"]
+    m1["PolynomialReduction"]
+    m2["CuttingPolynomials"]
+    m3["MemLp"]
+    m4["MovingDivisor.<br/>NetLinearForms"]
+    m5["FibreDifference.<br/>NetLinearForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MovingDivisor.ClosednessBihomogeneous](ClosednessBihomogeneous.lean) · [MovingDivisor.PolynomialReduction](PolynomialReduction.lean) · [MovingDivisor.CuttingPolynomials](CuttingPolynomials.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [MovingDivisor.NetLinearForms](NetLinearForms.lean) · [FibreDifference.NetLinearForms](../FibreDifference/NetLinearForms.lean)
 
 ## Files here
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 13 | [MovingDivisor/IndexPolynomials](IndexPolynomials.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
 | ConstantExtension | 1 | [MovingDivisor/Place](Place.lean) → [ConstantExtension/GenusInvariance](../ConstantExtension/GenusInvariance.lean) |
 | FundamentalGroups | 1 | [MovingDivisor/FiniteNonunitPlaces](FiniteNonunitPlaces.lean) → [AdditiveRelation/VanishingAtManyPlaces](../../FundamentalGroups/AdditiveRelation/VanishingAtManyPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

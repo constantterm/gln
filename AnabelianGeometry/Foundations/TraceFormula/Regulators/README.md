@@ -16,17 +16,48 @@ One exit from this directory is [BasisModuloIdeal](BasisModuloIdeal.lean), impor
 
 [Regulators/BasisModuloIdeal](BasisModuloIdeal.lean) → [ExteriorPowerEigenvalues/Main](../../LinearAlgebra/ExteriorPowerEigenvalues/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasisModuloIdeal.lean](BasisModuloIdeal.lean#L10) at line 10
+## Statement of `exteriorPower_statement_holds`
 
-~~~lean
-def BsD {R A : Type} [CommRing R] [CommRing A] [Algebra R A] (D : FrobeniusTraceFormulaData R A) (q : R) (g : Polynomial R) {k : ℕ} (v : Fin k → A) : Prop :=
-~~~
+In a related module on the import path, [ExteriorPowerEigenvalues.Main](../../LinearAlgebra/ExteriorPowerEigenvalues/Main.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [GeometricSubgroup.lean](GeometricSubgroup.lean#L18) at line 18
+Here $\mathbf{N1}$ denotes `TowerRegulators`.
 
-~~~lean
-def Γ : Set (G0 p) := {g | g ∈ E.fixingSubgroup ∧ Ge p g}
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathsf{Exd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exteriorPower_statement_holds :
+    PadicSections.G.TowerRegulators.Exd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasisModuloIdeal"]
+    m1["Main"]
+    m2["TraceFormulaStatement"]
+    m3["MatrixEntries"]
+    m4["Minors"]
+    m5["Part06"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Regulators.BasisModuloIdeal](BasisModuloIdeal.lean) · [ExteriorPowerEigenvalues.Main](../../LinearAlgebra/ExteriorPowerEigenvalues/Main.lean) · [Regulators.TraceFormulaStatement](TraceFormulaStatement.lean) · [ExteriorPowerEigenvalues.MatrixEntries](../../LinearAlgebra/ExteriorPowerEigenvalues/MatrixEntries.lean) · [ExteriorPowerEigenvalues.Minors](../../LinearAlgebra/ExteriorPowerEigenvalues/Minors.lean) · [Purity.Part06](../../GaloisRepresentations/Purity/Part06.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Regulators/GeometricSubgroup](GeometricSubgroup.lean) → [HurwitzFormula/Statement](../../Curves/HurwitzFormula/Statement.lean) |
 | LinearAlgebra | 1 | [Regulators/BasisModuloIdeal](BasisModuloIdeal.lean) → [ExteriorPowerEigenvalues/Main](../../LinearAlgebra/ExteriorPowerEigenvalues/Main.lean) |
 | Statements | 1 | [Regulators/GeometricSubgroup](GeometricSubgroup.lean) → [ProLTower/GeometricSubgroup](../../Statements/ProLTower/GeometricSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

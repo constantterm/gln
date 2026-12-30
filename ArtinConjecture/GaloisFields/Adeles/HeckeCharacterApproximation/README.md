@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HeckeCharacterApproximation/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `complexCompletionEquiv_algebraMap₂`
 
-~~~lean
-theorem ArtinGalois.HeckeCharacterApproximation.heckeApproximationReduction_holds : ArtinGalois.HeckeCharacterApproximation.HeckeApproximationReduction := by
-~~~
+In this directory, [HeckeCharacterApproximation.Uniformizers](Uniformizers.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniformizers.lean](Uniformizers.lean#L83) at line 83
+- $\lbrace w : \mathsf{InfinitePlace} \thinspace F \rbrace$
 
-~~~lean
-theorem matrix_eq_det_smul_one_of_eq_one {n : ℕ} (h : n = 1) (M : Matrix (Fin n) (Fin n) ℂ) : M = M.det • (1 : Matrix (Fin n) (Fin n) ℂ) := by
-~~~
+- $( \mathsf{hw} : w . \mathsf{IsComplex} )$
+
+- $( y : F )$
+
+The conclusion is
+
+$$
+\mathsf{eC} \thinspace \mathsf{hw} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace w . \mathsf{Completion} \thinspace y ) = w . \mathsf{embedding} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexCompletionEquiv_algebraMap₂
+    {w : InfinitePlace F}
+    (hw : w.IsComplex)
+    (y : F) :
+    eC hw (algebraMap F w.Completion y) = w.embedding y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaces"]
+    m1["Uniformizers"]
+    m2["Main"]
+    m3["PrincipalValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeckeCharacterApproximation.FinitePlaces](FinitePlaces.lean) · [HeckeCharacterApproximation.Uniformizers](Uniformizers.lean) · [HeckeCharacterApproximation.Main](Main.lean) · [AlgebraicHeckeCharacters.PrincipalValues](../../ClassFieldTheory/AlgebraicHeckeCharacters/PrincipalValues.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [HeckeCharacterApproximation/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | SolubleLayers | 2 | [HeckeCharacterApproximation/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | Assembly | 1 | [HeckeCharacterApproximation/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

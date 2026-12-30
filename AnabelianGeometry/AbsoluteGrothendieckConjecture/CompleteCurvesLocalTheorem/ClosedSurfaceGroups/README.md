@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClosedSurfaceGroups/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `not_exists_top_le_cyc₂`
 
-~~~lean
-theorem surface_hyperplanePointGivesClass : TowerFormsPoints.HyperplanePointGivesBlock p := (top_C3 h (completeCurveLocalTheorem₂_Pt h)).2.2
-~~~
+In this subtree, [UniversalNorms.CofinalityAndRank](UniversalNorms/CofinalityAndRank.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelRelation/Main.lean](AbelRelation/Main.lean#L92) at line 92
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem abelRelationClosed_holds : AbelRelationOfClassHypotheses₂ p := abelRelationClosed_of_torsionPointFibre p (TorsionPointFibre.torsion_fibre_mod_values p)
-~~~
+The conclusion is
+
+$$
+\neg \exists c : X . F , ( \top : \mathsf{Subgroup} \thinspace X . F ) \le \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_exists_top_le_cyc₂
+    (X : Ctx p) :
+    ¬ ∃ c : X.F, (⊤ : Subgroup X.F) ≤ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelRelationStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.UniversalNorms.CofinalityAndRank"]
+    m2["CofinalLevels"]
+    m3["Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.UniversalNorms.CofinalityAndRank"]
+    m5["Ranks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.AbelRelationStatements](AbelRelationStatements.lean) · [UniversalNorms.CofinalityAndRank](UniversalNorms/CofinalityAndRank.lean) · [Classes.CofinalLevels](TowerOfLevels/Classes/CofinalLevels.lean) · [ClosedSurfaceGroups.Main](Main.lean) · [UniversalNorms.CofinalityAndRank](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/UniversalNorms/CofinalityAndRank.lean) · [AbelRelation.Ranks](../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Ranks.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedProducts | 7 | [ClosedSurfaceGroups/Main](Main.lean) → [LocalTheorem/NonsplitExtension](../CrossedProducts/LocalTheorem/NonsplitExtension.lean) |
 | ClassesAtPoint | 1 | [Statements/TowerDefs](TowerOfLevels/Statements/TowerDefs.lean) → [ClassesAtPoint/ClassCocycle](../ClassesAtPoint/ClassCocycle.lean) |
 | Main.lean | 1 | [ClosedSurfaceGroups/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

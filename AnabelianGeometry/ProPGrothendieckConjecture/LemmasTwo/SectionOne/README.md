@@ -16,17 +16,52 @@ One exit from this directory is [Part24](Part24.lean), imported by [ReciprocityL
 
 [SectionOne/Part24](Part24.lean) → [Complements/WeilPairingDuality](../../../ReciprocityLaw/Complements/WeilPairingDuality.lean) → [ReciprocityLaw/ComplementsMain](../../../ReciprocityLaw/ComplementsMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part24.lean](Part24.lean#L74) at line 74
+## Statement of `exists_algebraMap_eq_of_isAlgebraic₅`
 
-~~~lean
-theorem eq_one_of_bw [Pf (Multiplicative ℤ_[p])] {Γ : Subgroup (Multiplicative ℤ_[p])} {a} (h : IR.SingleIrreducibleLayer.IsWeightedBase p Γ a) : ∀ x ∈ Γ, x = 1 := by
-~~~
+In this directory, [SectionOne.Part25](Part25.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part34.lean](Part34.lean#L78) at line 78
+- $\lbrace z : F \rbrace$
 
-~~~lean
-theorem markedExtensionsExist_holds : MarkedExtensionsExist := fun p k hp p2 h => by
-~~~
+- $( o : \mathsf{IsAlgebraic} \thinspace k \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_isAlgebraic₅
+    {z : F}
+    (o : IsAlgebraic k z) :
+    ∃ c, algebraMap k F c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part24"]
+    m1["Part25"]
+    m2["Part01"]
+    m3["TameInertia"]
+    m4["Part23"]
+    m5["Part32"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionOne.Part24](Part24.lean) · [SectionOne.Part25](Part25.lean) · [Statements.Part01](../Statements/Part01.lean) · [MarkedLine.TameInertia](../../MarkedLine/TameInertia.lean) · [SectionOne.Part23](Part23.lean) · [Lemmas.Part32](../Part26/Part11/Lemmas/Part32.lean)
 
 ## Files here
 
@@ -97,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part23 | 16 | [SectionOne/Part09](Part09.lean) → [Lemmas/Part23](../Part23/Lemmas/Part23.lean) |
 | Part26 | 15 | [SectionOne/Part12](Part12.lean) → [Lemmas/Part30](../Part26/Part11/Lemmas/Part30.lean) |
 | Part20 | 9 | [SectionOne/Part01](Part01.lean) → [Lemmas/Part04](../Part20/Lemmas/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

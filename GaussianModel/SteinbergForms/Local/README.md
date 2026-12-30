@@ -16,17 +16,49 @@ One exit from this directory is [SpecialPoints/IntegralProjections](SpecialPoint
 
 [SpecialPoints/IntegralProjections](SpecialPoints/IntegralProjections.lean) → [Fibres/WidthPullback](../Crossing/Fibres/WidthPullback.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpecialPoints/IntegralProjections.lean](SpecialPoints/IntegralProjections.lean#L44) at line 44
+## Statement of `IsAbs.bdd`
 
-~~~lean
-theorem Local.isRational [Datum] [SteinbergRankThree.Datum] {O : SteinbergRankThree.Origin} [Sheaves O.L] [Places O.L] [Legs.Claims O.W] {T : TrueCover O} [T.Large] {E E' Ek Fn : Lin} [Tensor E] [Comple…
-~~~
+In this directory, [Local.UniformLimits](UniformLimits.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialPoints/FunctionFieldEmbedding.lean](SpecialPoints/FunctionFieldEmbedding.lean#L101) at line 101
+- $( h : \mathsf{IsAbs} \thinspace A \thinspace Y \thinspace \rho )$
 
-~~~lean
-theorem ae_rational : ∀ᵐ z, ∀ ψ : SitedFieldEmbedding Fn b.V.Ω, ψ.comp a = b.emb.comp u → 𝔰.Takes (P.diag.comp 𝔊.const.toSitedFieldEmbedding) (c.fixed P.V o F.pt z) b.V.emb (ψ.comp β) →
-~~~
+The conclusion is
+
+$$
+\exists M \gt 0 , \forall s \in Y , \rho \thinspace s \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsAbs.bdd
+    (h : IsAbs A Y ρ) :
+    ∃ M > 0, ∀ s ∈ Y, ρ s ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalCoverEstimates"]
+    m1["UniformLimits"]
+    m2["FarguesFontaineCurve"]
+    m3["PointTubes"]
+    m4["AbsoluteValueTubes"]
+    m5["BerkovichTopology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Local.UniversalCoverEstimates](UniversalCoverEstimates.lean) · [Local.UniformLimits](UniformLimits.lean) · [Leaf.FarguesFontaineCurve](../Leaf/FarguesFontaineCurve.lean) · [Local.PointTubes](PointTubes.lean) · [Local.AbsoluteValueTubes](AbsoluteValueTubes.lean) · [PotentialTheory.BerkovichTopology](../Leaf/PotentialTheory/BerkovichTopology.lean)
 
 ## Subdirectories
 
@@ -96,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sheets | 8 | [RationalLines/RationalPeriodTubes](RationalLines/RationalPeriodTubes.lean) → [Sheets/GenericPointOffGraphs](../Sheets/GenericPointOffGraphs.lean) |
 | HodgeMetric | 4 | [Local/Main](Main.lean) → [Points/Main](../HodgeMetric/Points/Main.lean) |
 | Leaf | 4 | [Local/UniformLimits](UniformLimits.lean) → [PotentialTheory/BerkovichTopology](../Leaf/PotentialTheory/BerkovichTopology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [JetTra
 
 [ParabolicBundle/Reduction](Reduction.lean) → [Line/Sections](../../../../Reciprocity/FontaineMazur/JetTransfer/Line/Sections.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L85) at line 85
+## Statement of `subbundleHom_const`
 
-~~~lean
-theorem degree_le_degree_map {ι : Type} [Fintype ι] {D : ParabolicStructure M ι}
-~~~
+In this directory, [ParabolicBundle.Reduction](Reduction.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarderNarasimhan/Frobenius.lean](HarderNarasimhan/Frobenius.lean#L198) at line 198
+- $( S : M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem jet_mem_step_harderNarasimhanFibre (off : s ∉ Set.range ν) {I : Finset ι}
-~~~
+The conclusion is
+
+$$
+r . \mathsf{subbundleHom} \thinspace ( \mathsf{const} \thinspace M \thinspace S ) = \mathsf{const} \thinspace N \thinspace ( r . \mathsf{app} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subbundleHom_const
+    (S : M.Sub Unit) :
+    r.subbundleHom (const M S) = const N (r.app S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["Reduction"]
+    m2["Sections"]
+    m3["DiscPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Sections.RiemannRoch](../../Foundations/Sections/RiemannRoch.lean) · [ParabolicBundle.Reduction](Reduction.lean) · [Line.Sections](../../../../Reciprocity/FontaineMazur/JetTransfer/Line/Sections.lean) · [Pencil.DiscPairing](../../Lift/Pencil/DiscPairing.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CenteredPoint | 1 | [HarderNarasimhan/FullContact](HarderNarasimhan/FullContact.lean) → [CenteredPoint/SelfSimilar](../CenteredPoint/SelfSimilar.lean) |
 | Plane | 1 | [HarderNarasimhan/Frobenius](HarderNarasimhan/Frobenius.lean) → [Plane/Inequality](../Plane/Inequality.lean) |
 | Saturation | 1 | [HarderNarasimhan/MaximalNorm](HarderNarasimhan/MaximalNorm.lean) → [Saturation/Basic](../Saturation/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

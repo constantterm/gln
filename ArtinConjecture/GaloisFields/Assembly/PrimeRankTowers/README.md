@@ -16,17 +16,54 @@ One exit from this directory is [SatakeShape](SatakeShape.lean), imported by [LF
 
 [PrimeRankTowers/SatakeShape](SatakeShape.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeShape.lean](SatakeShape.lean#L8) at line 8
+## Statement of `conjOf_mem_iff`
 
-~~~lean
-def MemShape : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (Tw : Tower2 k) (n e : ℕ), BaseField k →
-~~~
+In a related module on the import path, [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedCase.lean](InducedCase.lean#L9) at line 9
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-def TwistEx : Prop := ∀ (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{conjOf} \thinspace w \in \mathsf{Tw} . S \leftrightarrow w \in \mathsf{Tw} . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjOf_mem_iff
+    (Tw : Tower2 k)
+    (w : RamanujanSelberg.Pl k) :
+    conjOf w ∈ Tw.S ↔ w ∈ Tw.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaData"]
+    m1["ConjugatePlaces"]
+    m2["Families"]
+    m3["SatakeShape"]
+    m4["TowerSide"]
+    m5["NormCount"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[PrimeRankTowers.GammaData](GammaData.lean) · [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [PrimeRankTowers.Families](Families.lean) · [PrimeRankTowers.SatakeShape](SatakeShape.lean) · [PrimeRankTowers.TowerSide](TowerSide.lean) · [Places.NormCount](../../NumberFields/Places/NormCount.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [PrimeRankTowers/GammaData](GammaData.lean) → [GaussianMoments/Statement](../../Analysis/GaussianMoments/Statement.lean) |
 | AutomorphicForms | 1 | [PrimeRankTowers/InducedCase](InducedCase.lean) → [Twists/Existence](../../AutomorphicForms/Twists/Existence.lean) |
 | HarmonicAnalysis | 1 | [PrimeRankTowers/GammaData](GammaData.lean) → [CompactGroupPolynomials/HaarProbability](../../HarmonicAnalysis/CompactGroupPolynomials/HaarProbability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

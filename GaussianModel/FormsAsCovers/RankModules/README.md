@@ -16,17 +16,49 @@ One exit from this directory is [Heart/TwistContinuity](Heart/TwistContinuity.le
 
 [Heart/TwistContinuity](Heart/TwistContinuity.lean) → [ThickComplexes/Cuts](../PresentedModules/ThickComplexes/Cuts.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Heart/TwistContinuity.lean](Heart/TwistContinuity.lean#L70) at line 70
+## Statement of `keeps_up`
 
-~~~lean
-theorem exists_steps.{v, u} (r : ℕ) (K : ℝ) {w : ℝ} (p : 0 < w) : ∃ N : ℕ, 0 < N ∧ ∀ {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D]
-~~~
+In this subtree, [DefinableSubspaces.Basic](DefinableSubspaces/Basic.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Koszul/SmallAlgebra.lean](Koszul/SmallAlgebra.lean#L75) at line 75
+- $\lbrace a : \mathsf{Op} \thinspace k \rbrace$
 
-~~~lean
-theorem exists_small (comm : ∀ {S} {a b : A}, Lies S a → Lies Sᶜ b → Commute a b) (g : Y.under H) : ∃ ψ : (small e swaps).Alg H →+* F.Alg H,
-~~~
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace ( \mathsf{up} \thinspace j \thinspace a ) \thinspace ( j \thinspace X ) \leftrightarrow \mathsf{Keeps} \thinspace a \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_up
+    {a : Op k} :
+    Keeps (up j a) (j X) ↔ Keeps a X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ImageRanks"]
+    m3["Mean"]
+    m4["HallLemma"]
+    m5["Shadow"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankModules.Defs](Defs.lean) · [DefinableSubspaces.Basic](DefinableSubspaces/Basic.lean) · [StableRanks.ImageRanks](../SheavesAsTuples/StableRanks/ImageRanks.lean) · [Galois.Mean](Galois/Mean.lean) · [DefinableSubspaces.HallLemma](DefinableSubspaces/HallLemma.lean) · [DefinableSubspaces.Shadow](DefinableSubspaces/Shadow.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 17 | [Ultraproducts/Operators](Ultraproducts/Operators.lean) → [AlgebraicClosure/UltraproductOperators](../MainTheorem/PiecesTheorem/AlgebraicClosure/UltraproductOperators.lean) |
 | GenericFibre | 4 | [Heart/RegularObjects](Heart/RegularObjects.lean) → [Descent/Defs](../GenericFibre/Descent/Defs.lean) |
 | PresentedModules | 2 | [Heart/TwistContinuity](Heart/TwistContinuity.lean) → [ThickComplexes/Cuts](../PresentedModules/ThickComplexes/Cuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

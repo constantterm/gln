@@ -16,17 +16,68 @@ One exit from this directory is [WithLevel](WithLevel.lean), imported by [Genera
 
 [LocalFunctionalEquation/WithLevel](WithLevel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WithLevel.lean](WithLevel.lean#L11) at line 11
+## Statement of `idt`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → St_chr → EigenformClassNonempty → ClassClosedUnderSpan → SimpleVectorExists → St_ball → TruncatedZetaOperatorStability → LevelIffLocalLev…
-~~~
+In this directory, [LocalFunctionalEquation.RationalIdentity](RationalIdentity.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedCharacter.lean](TruncatedCharacter.lean#L68) at line 68
+- $\lbrace f \thinspace g : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ballChar_eq_indicatorChar (v : Pl k) (n : ℕ) (R : ℝ) : TruncatedTraceCharacter₂ v n R = TruncatedTraceCharacter (fun x : v.adicCompletion k => psi (ev v x)) {x : Mx n (v.adicCompletion k) | ‖x‖ …
-~~~
+- $( \mathsf{hf} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
+
+- $( \mathsf{hg} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace g )$
+
+- $\lbrace U : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( \mathsf{hz} : z \in U )$
+
+- $( h : \forall s \in U , f \thinspace s = g \thinspace s )$
+
+The conclusion is
+
+$$
+f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idt
+    {f g : ℂ → ℂ}
+    (hf : Differentiable ℂ f)
+    (hg : Differentiable ℂ g)
+    {U : Set ℂ}
+    (hU : IsOpen U)
+    {z : ℂ}
+    (hz : z ∈ U)
+    (h : ∀ s ∈ U, f s = g s) :
+    f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedCharacter"]
+    m1["RationalIdentity"]
+    m2["Main"]
+    m3["WithLevel"]
+    m4["GaussSeriesPart03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalFunctionalEquation.TruncatedCharacter](TruncatedCharacter.lean) · [LocalFunctionalEquation.RationalIdentity](RationalIdentity.lean) · [LocalFunctionalEquation.Main](Main.lean) · [LocalFunctionalEquation.WithLevel](WithLevel.lean) · [GammaFactor.GaussSeriesPart03](../GammaFactor/GaussSeriesPart03.lean)
 
 ## Files here
 
@@ -58,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoleOrders | 2 | [LocalFunctionalEquation/TruncatedCharacter](TruncatedCharacter.lean) → [PoleOrders/Part03](../PoleOrders/Part03.lean) |
 | EveryPlace | 1 | [LocalFunctionalEquation/WithLevel](WithLevel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaMultiplicativity | 1 | [LocalFunctionalEquation/TruncatedCharacter](TruncatedCharacter.lean) → [InductiveStep/ShellVanishing](../../GammaMultiplicativity/InductiveStep/ShellVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

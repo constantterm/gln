@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [SectionConjectur
 
 [MovingPointSpecialisation/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `zero_iff`
 
-~~~lean
-theorem sp (hRR : RiemannRochStatement) (hR3 : R3) (hG : G) (hB : B) (hRE : RiemannExistenceStatement) (hQ : Q) (hU : U) (hC : ConstExt) (hI : I1) : GrothendieckSpecialisation := by
-~~~
+In this directory, [MovingPointSpecialisation.Places](Places.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReducedCurve.lean](ReducedCurve.lean#L118) at line 118
+The conclusion is
 
-~~~lean
-theorem above (hRR : RiemannRochStatement) (hC : ConstExt) (hF : IsCurve k F) {i₁ : F →+* F₁} (h₁ : IsConstExt k F Ω F₁ i₁) {i' : F →+* F'}
-~~~
+$$
+R . \mathsf{Sends} \thinspace x \thinspace 0 \leftrightarrow x \in R . W . \mathsf{nonunits}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_iff :
+    R.Sends x 0 ↔ x ∈ R.W.nonunits
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalGroups"]
+    m1["Places"]
+    m2["Uniqueness"]
+    m3["ReducedCurve"]
+    m4["RiemannExistence<br/>FunctionFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.FundamentalGroups](../Statement/FundamentalGroups.lean) · [MovingPointSpecialisation.Places](Places.lean) · [MovingPointSpecialisation.Uniqueness](Uniqueness.lean) · [MovingPointSpecialisation.ReducedCurve](ReducedCurve.lean) · [Layers.RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 1 | [MovingPointSpecialisation/Main](Main.lean) → [MiddleConvolution/ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean) |
 | Statement | 1 | [MovingPointSpecialisation/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

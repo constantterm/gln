@@ -16,11 +16,53 @@ One exit from this directory is [TwistMaps](TwistMaps.lean), imported by [RankIn
 
 [SolutionMaps/TwistMaps](TwistMaps.lean) → [Linking/ResidueField](../Linking/ResidueField.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistMaps.lean](TwistMaps.lean#L64) at line 64
+## Statement of `sol_map_map`
 
-~~~lean
-theorem map_twist_with_frame (φ : R →+* R') (c : R') (P : Sol F m R) (ψ : F.G → R) (s : WildPrime F → R) (ψ₂ : F.G → R') (s₂ : WildPrime F → R')
-~~~
+In this directory, [SolutionMaps.TwistMaps](TwistMaps.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : R \to R^{\prime} )$
+
+- $( g : R^{\prime} \to R^{\prime \prime} )$
+
+- $( P : \mathsf{Sol} \thinspace F \thinspace m \thinspace R )$
+
+The conclusion is
+
+$$
+( P . \mathsf{map} \thinspace f ) . \mathsf{map} \thinspace g = P . \mathsf{map} \thinspace ( g \thinspace \circ f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sol_map_map
+    (f : R → R')
+    (g : R' → R'')
+    (P : Sol F m R) :
+    (P.map f).map g = P.map (g ∘ f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionDefs"]
+    m1["TwistMaps"]
+    m2["ResidueField"]
+    m3["Levels"]
+    m4["DerivationCocycles"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [SolutionMaps.TwistMaps](TwistMaps.lean) · [Linking.ResidueField](../Linking/ResidueField.lean) · [RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [LinkingOverField.DerivationCocycles](../LinkingOverField/DerivationCocycles.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [SolutionMaps/TwistMaps](TwistMaps.lean) → [Linking/ResidueField](../Linking/ResidueField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

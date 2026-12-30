@@ -16,17 +16,53 @@ One exit from this directory is [AuxiliaryIdele](AuxiliaryIdele.lean), imported 
 
 [LevelCuts/AuxiliaryIdele](AuxiliaryIdele.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliaryIdele.lean](AuxiliaryIdele.lean#L13) at line 13
+## Statement of `mul_mul_conj_eq`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_f1 → GeneralLinearForms.LevelCuts.CharacterMeanOperatorExists := by
-~~~
+In this directory, [LevelCuts.LocalTorusSupport](LocalTorusSupport.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutExistence.lean](CutExistence.lean#L11) at line 11
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base → GeneralLinearForms.LevelCuts.SingleColumnCutOperator := by
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $( d \thinspace \kappa \thinspace e : H )$
+
+The conclusion is
+
+$$
+d \cdot \kappa \cdot ( \kappa^{-1} \cdot e \cdot \kappa ) = d \cdot e \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mul_conj_eq
+    {H : Type}
+    [Group H]
+    (d κ e : H) :
+    d * κ * (κ⁻¹ * e * κ) = d * e * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactModuloUnipotent"]
+    m1["LocalTorusSupport"]
+    m2["CompactOpen"]
+    m3["Statement"]
+    m4["WhittakerSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestMeasure.CompactModuloUnipotent](../ArchimedeanConverse/TestMeasure/CompactModuloUnipotent.lean) · [LevelCuts.LocalTorusSupport](LocalTorusSupport.lean) · [CongruenceGroups.CompactOpen](../ConverseTheoremPreliminaries/CongruenceGroups/CompactOpen.lean) · [RankinSelbergExplicitLevels.Statement](../../RankinSelbergExplicitLevels/Statement.lean) · [LevelCuts.WhittakerSupport](WhittakerSupport.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 15 | [LevelCuts/AuxiliaryIdele](AuxiliaryIdele.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

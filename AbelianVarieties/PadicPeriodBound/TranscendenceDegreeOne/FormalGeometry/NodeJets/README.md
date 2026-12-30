@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Legendr
 
 [NodeJets/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `res`
 
-~~~lean
-theorem nodeJetsMainStatement_holds : NodeJetsMainStatement := ⟨series_vanishing_holds, hurwitz_series_holds, node_values_holds, node_moves_holds, invariant_sheet_idempotents_of_node node_values_holds, …
-~~~
+In this directory, [NodeJets.IntegralJets](IntegralJets.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HurwitzSeries.lean](HurwitzSeries.lean#L118) at line 118
+- $( x : v . k )$
 
-~~~lean
-theorem hurwitz_series_holds : NodeJetsHurwitzStatement := fun n M N z => by
-~~~
+The conclusion is
+
+$$
+\exists a : \mathbb{Z} , x = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res
+    (x : v.k) :
+    ∃ a : ℤ, x = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusSurjective"]
+    m1["IntegralJets"]
+    m2["NodeJets"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NodeJets.FrobeniusSurjective](FrobeniusSurjective.lean) · [NodeJets.IntegralJets](IntegralJets.lean) · [PeriodBound.NodeJets](../../Statements/PeriodBound/NodeJets.lean) · [NodeJets.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 7 | [NodeJets/HurwitzSeries](HurwitzSeries.lean) → [BranchTransfer/BranchJets](../../Families/BranchTransfer/BranchJets.lean) |
 | Assembly | 1 | [NodeJets/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

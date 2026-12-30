@@ -16,11 +16,58 @@ One exit from this directory is [FiniteGeneratingSet](FiniteGeneratingSet.lean),
 
 [FiniteGeneration/FiniteGeneratingSet](FiniteGeneratingSet.lean) → [FrobeniusModels/WittArtinian](../../Assembly/FrobeniusModels/WittArtinian.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteGeneratingSet.lean](FiniteGeneratingSet.lean#L104) at line 104
+## Statement of `mem_ring_of_mem_teichmullerFixedPointSet`
 
-~~~lean
-theorem wkart_holds : PadicSections.G.ModelConstruction.WittQuotientArtinian := by
-~~~
+In this directory, [FiniteGeneration.FiniteGeneratingSet](FiniteGeneratingSet.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{om} : \mathbf{N1} \thinspace k \thinspace p )$
+
+- $( q : \mathbb{N} )$
+
+- $( a : \mathsf{PadicAlgCl} \thinspace p )$
+
+- $( \mathsf{ha} : a \in \mathbf{N2} \thinspace \mathsf{om} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`, $\mathbf{N2}$ denotes `teichmullerFixedPointSet`, $\mathbf{N3}$ denotes `TeichmullerWittSubring`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N3} \thinspace k \thinspace \mathsf{om} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ring_of_mem_teichmullerFixedPointSet
+    (om : TeichmullerMapData k p)
+    (q : ℕ)
+    (a : PadicAlgCl p)
+    (ha : a ∈ teichmullerFixedPointSet om q) :
+    a ∈ TeichmullerWittSubring k om q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExistenceStatement"]
+    m1["FiniteGeneratingSet"]
+    m2["WittArtinian"]
+    m3["FromHypotheses"]
+    m4["SmallElementsDivisible"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusModels.ExistenceStatement](../FrobeniusModels/ExistenceStatement.lean) · [FiniteGeneration.FiniteGeneratingSet](FiniteGeneratingSet.lean) · [FrobeniusModels.WittArtinian](../../Assembly/FrobeniusModels/WittArtinian.lean) · [FrobeniusModels.FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) · [TeichmullerRing.SmallElementsDivisible](../../LocalFields/TeichmullerRing/SmallElementsDivisible.lean)
 
 ## Files here
 
@@ -47,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [FiniteGeneration/FiniteGeneratingSet](FiniteGeneratingSet.lean) → [FrobeniusModels/WittArtinian](../../Assembly/FrobeniusModels/WittArtinian.lean) |
 | FibreFrobeniusTrace | 1 | [FiniteGeneration/FiniteGeneratingSet](FiniteGeneratingSet.lean) → [FibreFrobeniusTrace/CardinalityPower](../FibreFrobeniusTrace/CardinalityPower.lean) |
 | LocalFields | 1 | [FiniteGeneration/FiniteGeneratingSet](FiniteGeneratingSet.lean) → [TeichmullerRing/SmallElementsDivisible](../../LocalFields/TeichmullerRing/SmallElementsDivisible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

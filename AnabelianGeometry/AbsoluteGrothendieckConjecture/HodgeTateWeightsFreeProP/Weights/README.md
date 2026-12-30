@@ -16,17 +16,51 @@ One exit from this directory is [TateVanishing](TateVanishing.lean), imported by
 
 [Weights/TateVanishing](TateVanishing.lean) → [UniformWeights/WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateVanishing.lean](TateVanishing.lean#L31) at line 31
+## Statement of `chiPow_zero`
 
-~~~lean
-theorem tate_eq_zero_of_smul_eq_cyclotomicCharPow_mul (hD0 : AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p) (H : Subgroup (padicInertiaSubgroup p))
-~~~
+In this directory, [Weights.TateVanishing](TateVanishing.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsWellDefined.lean](WeightsWellDefined.lean#L62) at line 62
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem weightSum_unique : weightSumUniqueness p := by
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `cyclotomicCharPow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace \sigma \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chiPow_zero
+    (σ : padicInertiaSubgroup p) :
+    cyclotomicCharPow p σ 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TateVanishing"]
+    m2["EigenvalueEquation"]
+    m3["WeightBasesRelation"]
+    m4["WeightOrthogonality"]
+    m5["Eigenhomomorphisms<br/>KillCusps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTateWeightsFreeProP.Defs](../Defs.lean) · [Weights.TateVanishing](TateVanishing.lean) · [HodgeTateJets.EigenvalueEquation](../../SenDataFromTilt/HodgeTateJets/EigenvalueEquation.lean) · [Weights.WeightBasesRelation](WeightBasesRelation.lean) · [UniformWeights.WeightOrthogonality](../../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) · [CuspWeights.EigenhomomorphismsKillCusps](../../PuncturedSurfaceWeights/CuspWeights/EigenhomomorphismsKillCusps.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 5 | [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [Assembly/MayerVietoris](../../ClosedSurfaceGroups/Assembly/MayerVietoris.lean) |
 | Splitting | 5 | [Weights/CharacterKernel](CharacterKernel.lean) → [TorsionPointWeights/Main](../../Splitting/TorsionPointWeights/Main.lean) |
 | SenOperatorSurfaceGroup | 4 | [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [OperatorExistence/EigenBasis](../../SenOperatorSurfaceGroup/OperatorExistence/EigenBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

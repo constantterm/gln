@@ -16,17 +16,47 @@ One exit from this directory is [Cover](Cover.lean), imported by [Cone/StandardR
 
 [ArtinSchreier/Cover](Cover.lean) → [StandardRepresentation/Main](../../../QuaternionForms/Cone/StandardRepresentation/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L130) at line 130
+## Statement of `op_mem_iff`
 
-~~~lean
-theorem exists_equation {B : Frame → R} (s : ∀ (g : Sym) a, g • B a = B (g • a)) (h : ∀ a b, a ⫫ b → op (Y a b) = B a - B b) :
-~~~
+In this directory, [ArtinSchreier.Operator](Operator.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operator.lean](Operator.lean#L124) at line 124
+- $\lbrace S : \mathsf{Subring} \thinspace R \rbrace$
 
-~~~lean
-theorem _root_.GaussianFoundations.Laurent.Cover.Solves.op_eq {Y : Cover R (Cyc p)} {u} (s : Y.Solves u) {a b} (h : a ⫫ b) : op (Y a b) = op (u a) - op (u b) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{op} \thinspace u \in S \leftrightarrow u . \mathsf{In} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_mem_iff
+    {S : Subring R} :
+    op u ∈ S ↔ u.In S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scalars"]
+    m1["Operator"]
+    m2["Cover"]
+    m3["Standard<br/>Representation.Main"]
+    m4["GaloisGroup.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisGroup.Scalars](../GaloisGroup/Scalars.lean) · [ArtinSchreier.Operator](Operator.lean) · [ArtinSchreier.Cover](Cover.lean) · [StandardRepresentation.Main](../../../QuaternionForms/Cone/StandardRepresentation/Main.lean) · [GaloisGroup.Main](../GaloisGroup/Main.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | QuaternionForms | 1 | [ArtinSchreier/Cover](Cover.lean) → [StandardRepresentation/Main](../../../QuaternionForms/Cone/StandardRepresentation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

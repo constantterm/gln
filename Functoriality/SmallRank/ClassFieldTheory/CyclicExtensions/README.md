@@ -16,17 +16,49 @@ One exit from this directory is [GrunwaldPrimeDegree](GrunwaldPrimeDegree.lean),
 
 [CyclicExtensions/GrunwaldPrimeDegree](GrunwaldPrimeDegree.lean) → [UnitaryEndoscopy/RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GrunwaldPrimeDegree.lean](GrunwaldPrimeDegree.lean#L1046) at line 1046
+## Statement of `split_conjPlace_iff`
 
-~~~lean
-theorem grunwaldWangPrimeDegreeSplit_of_places (hPl : Places) : GrunwaldWangPrimeDegreeSplit := by
-~~~
+In this directory, [CyclicExtensions.GrunwaldPrimeDegree](GrunwaldPrimeDegree.lean#L886) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeDegreePlaces.lean](PrimeDegreePlaces.lean#L381) at line 381
+- $\lbrace w : \mathsf{Pl} \thinspace k \rbrace$
 
-~~~lean
-theorem comp : Comp := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Split} \thinspace ( \mathsf{cv} \thinspace w ) \leftrightarrow \mathsf{Split} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_conjPlace_iff
+    {w : Pl k} :
+    Split (cv w) ↔ Split w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GrunwaldPrimeDegree"]
+    m2["ArtinCharacters"]
+    m3["Statement"]
+    m4["LocalComponents"]
+    m5["Prescribed<br/>QuadraticCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicExtensions.Defs](Defs.lean) · [CyclicExtensions.GrunwaldPrimeDegree](GrunwaldPrimeDegree.lean) · [HeckeCharacters.ArtinCharacters](../HeckeCharacters/ArtinCharacters.lean) · [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) · [CyclicExtensions.LocalComponents](LocalComponents.lean) · [CyclicExtensions.PrescribedQuadraticCharacter](PrescribedQuadraticCharacter.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 16 | [CyclicExtensions/GrunwaldPrimeDegree](GrunwaldPrimeDegree.lean) → [Automorphy/Uniqueness](../../../../Reciprocity/RegularWeight/GaloisRepresentations/Automorphy/Uniqueness.lean) |
 | LFunctions | 10 | [CyclicExtensions/PrescribedQuadraticCharacter](PrescribedQuadraticCharacter.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | NumberFields | 10 | [CyclicExtensions/Defs](Defs.lean) → [QuadraticCMExtensions/Existence](../../NumberFields/QuadraticCMExtensions/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

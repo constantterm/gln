@@ -16,11 +16,47 @@ One exit from this directory is [Theta](Theta.lean), imported by [AbsoluteGrothe
 
 [Theta/Theta](Theta.lean) → [FiniteLevelDuality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theta.lean](Theta.lean#L268) at line 268
+## Statement of `th_L_zero`
 
-~~~lean
-theorem th_Theta : CrossedLiftCharacterVanishing p := by
-~~~
+In this directory, [Theta.Theta](Theta.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : H \to ( \mathsf{ZMod} \thinspace p ) [ X ] )$
+
+Here $\mathbf{N1}$ denotes `th_L`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace U \thinspace f \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_L_zero
+    (f : H → (ZMod p)[X]) :
+    th_L p U f 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Theta"]
+    m2["Main"]
+    m3["RelativeTheta"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FiniteLevelDuality.Statement](../Statement.lean) · [Theta.Theta](Theta.lean) · [FiniteLevelDuality.Main](../Main.lean) · [TorsionFree.RelativeTheta](../../SurfaceQuotient/TorsionFree/RelativeTheta.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Theta/Theta](Theta.lean) → [FiniteLevelDuality/Main](../Main.lean) |
 | SurfaceQuotient | 1 | [Theta/Theta](Theta.lean) → [TorsionFree/RelativeTheta](../../SurfaceQuotient/TorsionFree/RelativeTheta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

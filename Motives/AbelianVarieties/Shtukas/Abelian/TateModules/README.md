@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Abelian/
 
 [TateModules/Main](Main.lean) → [Abelian/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_eq`
 
-~~~lean
-theorem newformQuaternion_of_theoremB (H : NumberFieldAbelianVarietyTheorems) (B : TheoremB 2) : NewformQuaternion :=
-~~~
+In this directory, [TateModules.Endomorphisms](Endomorphisms.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneEmbedding.lean](WeightOneEmbedding.lean#L87) at line 87
+- $( h : \forall \sigma , \mathsf{Commute} \thinspace ( X . \rho \thinspace 2 \thinspace \sigma ) \thinspace f )$
 
-~~~lean
-theorem exists_embedding [Nontrivial V] (res : WeilRestriction K) (occ : ∀ W : WeightOne ℓ, W.Connected → W.Occurs)
-~~~
+The conclusion is
+
+$$
+\exists u , f . \mathsf{baseChange} \thinspace \Omega = F . \Phi \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (h : ∀ σ, Commute (X.ρ 2 σ) f) :
+    ∃ u, f.baseChange Ω = F.Φ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutant"]
+    m1["Endomorphisms"]
+    m2["CompatibleSystem"]
+    m3["Corollaries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TateModules.Commutant](Commutant.lean) · [TateModules.Endomorphisms](Endomorphisms.lean) · [TateModules.CompatibleSystem](CompatibleSystem.lean) · [TateModules.Corollaries](Corollaries.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalResults | 4 | [TateModules/Product](Product.lean) → [WeilRestriction/ProductOfConjugates](../../../ClassicalResults/AbelianVarieties/WeilRestriction/ProductOfConjugates.lean) |
 | Main.lean | 1 | [TateModules/Main](Main.lean) → [Abelian/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

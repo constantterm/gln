@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [RationalFrames/Main](Main.lean) → [Model/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `mem_frames`
 
-~~~lean
-theorem Embedding.exists_framed [IsRich E] {α} (e : 𝓕.Embedding v α) (one : ∀ g, α g = g) {κ} (r : v.HasRules κ) {X : J → I → Fn.Sub Unit}
-~~~
+In this subtree, [TowerProperties.TowerLimit](TowerProperties/TowerLimit.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerProperties/KernelProducts.lean](TowerProperties/KernelProducts.lean#L26) at line 26
+- $\lbrace T \rbrace$
 
-~~~lean
-theorem variety_like (n' : S'.nhd ⊆ f.range) (h : S.Like S') : (f.variety S n).Like (f.variety S' n') := ⟨fun {_ _ U} u => by
-~~~
+- $( m : T \in \Lambda . L . \mathsf{frames} )$
+
+The conclusion is
+
+$$
+\Lambda . \mathsf{up} . \mathsf{frame} \thinspace T \in \Lambda . v . \mathsf{frames}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_frames
+    {T}
+    (m : T ∈ Λ.L.frames) :
+    Λ.up.frame T ∈ Λ.v.frames
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaminationLimit"]
+    m1["TowerLimit"]
+    m2["RescalingLimit"]
+    m3["Main"]
+    m4["Limits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.LaminationLimit](../LaminationLimit.lean) · [TowerProperties.TowerLimit](TowerProperties/TowerLimit.lean) · [FactorTheorem.RescalingLimit](../../FactorTheorem/FactorTheorem/RescalingLimit.lean) · [ScalarSections.Main](../../Frames/ScalarSections/Main.lean) · [Rotations.Limits](TowerProperties/Rotations/Limits.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [TowerProperties/KernelProducts](TowerProperties/KernelProducts.lean) → [ThickPoints/Conjugates](../../Frames/ThickPoints/Conjugates.lean) |
 | LaminationLimit.lean | 1 | [TowerProperties/FaithfulGenericPoint](TowerProperties/FaithfulGenericPoint.lean) → [Model/LaminationLimit](../LaminationLimit.lean) |
 | Main.lean | 1 | [RationalFrames/Main](Main.lean) → [Model/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

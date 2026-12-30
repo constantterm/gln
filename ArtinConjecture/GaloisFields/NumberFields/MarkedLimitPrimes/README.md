@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [MarkedLimitPrimes/Existence](Existence.lean) → [Assembly/FamiliesToModel](../../../SolubleLayers/LinearMethod/Assembly/FamiliesToModel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L24) at line 24
+## Statement of `absNorm_ne_zero`
 
-~~~lean
-theorem ArtinGalois.ModelFromMarkedPrimes.marksEx_holds : ArtinGalois.ModelFromMarkedPrimes.MarksEx := by
-~~~
+In this directory, [MarkedLimitPrimes.LocalData](LocalData.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalData.lean](LocalData.lean#L35) at line 35
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem local_data (u : RamanujanSelberg.Pl F) (P : Ideal Zb) [hPm : P.IsMaximal] (hP : P.under (𝓞 F) = u.asIdeal) :
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{absNorm} \thinspace u . \mathsf{asIdeal} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absNorm_ne_zero
+    (u : RamanujanSelberg.Pl F) :
+    Ideal.absNorm u.asIdeal ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingsOverPlaces"]
+    m1["LocalData"]
+    m2["InertiaFrobenius<br/>Chebotarev"]
+    m3["FrobeniusWeilElement"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinInduction.EmbeddingsOverPlaces](../../GaloisRepresentations/ArtinInduction/EmbeddingsOverPlaces.lean) · [MarkedLimitPrimes.LocalData](LocalData.lean) · [ArtinMonomial.InertiaFrobeniusChebotarev](../../GaloisRepresentations/ArtinMonomial/InertiaFrobeniusChebotarev.lean) · [DecompositionGroups.FrobeniusWeilElement](../DecompositionGroups/FrobeniusWeilElement.lean) · [MarkedLimitPrimes.Existence](Existence.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MarkedLimitPrimes/Existence](Existence.lean) → [Assembly/FamiliesToModel](../../../SolubleLayers/LinearMethod/Assembly/FamiliesToModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

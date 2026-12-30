@@ -16,17 +16,52 @@ One exit from this directory is [AxSenTate](AxSenTate.lean), imported by [DeRham
 
 [Invariants/AxSenTate](AxSenTate.lean) → [TateSen/IntervalConditions](../TateSen/IntervalConditions.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AxSenTate.lean](AxSenTate.lean#L402) at line 402
+## Statement of `exists_frob_eq`
 
-~~~lean
-theorem mem_cyclotomicLimit_iff_fixed {b : ExtendedRobbaField p} : b ∈ CyclotomicLimitField p ↔ ∀ g ∈ (chi p).ker, g • b = b := by
-~~~
+In this directory, [Invariants.IntegralFractions](IntegralFractions.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hilbert90.lean](Hilbert90.lean#L147) at line 147
+- $\lbrace b : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_invariant_basis (cont : Continuous ρ) :
-~~~
+$$
+( h : b \in \mathsf{AI}_{0} \thinspace p )
+$$
+
+Here $\mathbf{N1}$ denotes `ExtendedRobbaInterval`.
+
+The conclusion is
+
+$$
+\exists c \in \mathsf{AI}_{0} \thinspace p , \mathsf{frob} \thinspace p \thinspace c = \mathsf{res} \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frob_eq
+    {b : ExtendedRobbaInterval p}
+    (h : b ∈ AI₀ p) :
+    ∃ c ∈ AI₀ p, frob p c = res p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxSenTate"]
+    m1["IntegralFractions"]
+    m2["UnitsAndDeterminants"]
+    m3["InvariantWittVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Invariants.AxSenTate](AxSenTate.lean) · [Invariants.IntegralFractions](IntegralFractions.lean) · [Invariants.UnitsAndDeterminants](UnitsAndDeterminants.lean) · [Invariants.InvariantWittVectors](InvariantWittVectors.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TateSen | 5 | [Invariants/AxSenTate](AxSenTate.lean) → [TateSen/IntervalConditions](../TateSen/IntervalConditions.lean) |
 | PeriodRings | 2 | [Invariants/Hilbert90](Hilbert90.lean) → [PeriodRings/Descent](../PeriodRings/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

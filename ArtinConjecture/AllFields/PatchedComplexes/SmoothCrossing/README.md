@@ -16,17 +16,44 @@ One exit from this directory is [ReflectedModules](ReflectedModules.lean), impor
 
 [SmoothCrossing/ReflectedModules](ReflectedModules.lean) → [DeepPrimes/Main](../DeepPrimes/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReflectedModules.lean](ReflectedModules.lean#L138) at line 138
+## Statement of `tr_iff`
 
-~~~lean
-theorem Refl.fixed (h : Refl a v i ρ r) (H : IsReal Pa Th) (he : e (j + 1) ↔ v.1.place ∉ E.P) : ∀ x ∈ a.T₀ e (j + 2), r x ∈ a.T₀ e (j + 2) := by
-~~~
+In this directory, [SmoothCrossing.Boundary](Boundary.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L184) at line 184
+The conclusion is
 
-~~~lean
-theorem crossing {Y} (a : At Pa σ 𝔤 c) (av : ∀ g, S.proj v (c g) = 1) (s : σ.Seed) (sp : σ.IsReflectionTransition v i ρ)
-~~~
+$$
+S . \mathsf{famIdeal} \thinspace O \thinspace I \le P . \mathsf{comap} \thinspace x \leftrightarrow \mathsf{Tr} \thinspace x \thinspace P \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_iff :
+    S.famIdeal O I ≤ P.comap x ↔ Tr x P I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SmoothCrossing.Boundary"]
+    m2["Frames.Boundary"]
+    m3["Coordinates"]
+    m4["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothCrossing.Defs](Defs.lean) · [SmoothCrossing.Boundary](Boundary.lean) · [Frames.Boundary](../Frames/Boundary.lean) · [Sheet.Coordinates](../../EisensteinDivisor/Continuation/Sheet/Coordinates.lean) · [SmoothCrossing.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -69,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SuccessiveStalks | 4 | [SmoothCrossing/Coordinates](Coordinates.lean) → [SuccessiveStalks/GoodPoints](../SuccessiveStalks/GoodPoints.lean) |
 | DeepPrimes | 3 | [SmoothCrossing/ReflectedModules](ReflectedModules.lean) → [DeepPrimes/Main](../DeepPrimes/Main.lean) |
 | Points | 1 | [SmoothCrossing/Main](Main.lean) → [Points/Sheet](../Points/Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

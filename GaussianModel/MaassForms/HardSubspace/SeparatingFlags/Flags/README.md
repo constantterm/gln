@@ -16,17 +16,55 @@ One exit from this directory is [Separating](Separating.lean), imported by [Rama
 
 [Flags/Separating](Separating.lean) → [HardFields/Separating](../../../../Ramanujan/HardFields/Separating.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Separating.lean](Separating.lean#L72) at line 72
+## Statement of `fixes_ofInvolution`
 
-~~~lean
-theorem hasSeparatingFlags [Tensor L] [Complete L] [IsAddTorsionFree L.M] {k : SubField L} (packs : k.HasPackings) (h : NoExpanders k.toClass) :
-~~~
+In this directory, [Flags.PauliOrbitCentre](PauliOrbitCentre.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PauliOrbitCentre.lean](PauliOrbitCentre.lean#L188) at line 188
+- $\lbrace f : \mathsf{Map} \thinspace \alpha \thinspace \alpha \rbrace$
 
-~~~lean
-theorem delta_pauli : (pauli B α).delta y ^ 2 = depth y := by rw [Action.delta, centre_pauli two, depth]
-~~~
+- $\lbrace e : f . \mathsf{IsEmb} \rbrace$
+
+- $\lbrace h \thinspace X \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{ofInvolution} \thinspace e \thinspace h ) . \mathsf{Fixes} \thinspace X \leftrightarrow f \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_ofInvolution
+    {f : Map α α}
+    {e : f.IsEmb}
+    {h X} :
+    (ofInvolution e h).Fixes X ↔ f X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionsAndCentres"]
+    m1["PauliOrbitCentre"]
+    m2["NearlySemistable"]
+    m3["GradingByFiniteFlag"]
+    m4["SignChanges"]
+    m5["Gradings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flags.ProjectionsAndCentres](ProjectionsAndCentres.lean) · [Flags.PauliOrbitCentre](PauliOrbitCentre.lean) · [OrthogonalCopies.NearlySemistable](../../OrthogonalCopies/NearlySemistable.lean) · [Flags.GradingByFiniteFlag](GradingByFiniteFlag.lean) · [Mixing.SignChanges](../Mixing/SignChanges.lean) · [Lists.Gradings](../Lists/Gradings.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramanujan | 4 | [Flags/Separating](Separating.lean) → [HardFields/Separating](../../../../Ramanujan/HardFields/Separating.lean) |
 | Lists | 2 | [Flags/GradingByFiniteFlag](GradingByFiniteFlag.lean) → [Lists/Gradings](../Lists/Gradings.lean) |
 | Mixing | 1 | [Flags/PauliOrbitCentre](PauliOrbitCentre.lean) → [Mixing/SignChanges](../Mixing/SignChanges.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

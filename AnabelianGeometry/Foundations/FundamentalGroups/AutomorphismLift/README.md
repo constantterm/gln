@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [AutomorphismLift/Main](Main.lean) → [SpecializationMap/Main](../SpecializationMap/Main.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `reductionToResidueAlgClosure_eq`
 
-~~~lean
-theorem GrdOne2Rho2_holds : LayerResidueAutomorphismMatched := by
-~~~
+In this directory, [AutomorphismLift.LayerComposition](LayerComposition.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerMatching.lean](LayerMatching.lean#L15) at line 15
+- $( W : \mathbf{N1} \thinspace ( \mathsf{twT} \thinspace k_{1} \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) ) )$
 
-~~~lean
-theorem exists_match_reducedTower_aut_on_layer (hLi : ResidueAutomorphismLiftsToGalois) (hI : LayerElementRootOfSplitProduct)
-~~~
+- $( a : W )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `ReductionToResidueAlgClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace W \thinspace a = \mathsf{grdOneRed} \thinspace W \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reductionToResidueAlgClosure_eq
+    (W : ValuationSubring (twT k₁ L A l (Set.range S)))
+    (a : W) :
+    ReductionToResidueAlgClosure W a = grdOneRed W a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LayerComposition"]
+    m2["Profinite"]
+    m3["ResiduesPreserved"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AutomorphismLift.Defs](Defs.lean) · [AutomorphismLift.LayerComposition](LayerComposition.lean) · [TowerGaloisGroup.Profinite](../TowerGaloisGroup/Profinite.lean) · [AutomorphismLift.ResiduesPreserved](ResiduesPreserved.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpecializationMap | 1 | [AutomorphismLift/Main](Main.lean) → [SpecializationMap/Main](../SpecializationMap/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

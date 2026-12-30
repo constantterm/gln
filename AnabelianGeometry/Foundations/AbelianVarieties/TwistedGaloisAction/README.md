@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [TwistedGaloisAction/Main](Main.lean) → [SymmetricEigenSections/Main](../SymmetricEigenSections/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `act_one`
 
-~~~lean
-theorem c3_of (hC0 : C0) (hS1 : S1) (hS2 : S2) (hS4 : S4) (hCn : ThetaFunctionFifthStatement) (hDv : Dv)
-~~~
+In this directory, [TwistedGaloisAction.Defs](Defs.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orbit.lean](Orbit.lean#L10) at line 10
+- $\lbrace p \thinspace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem orb (hC0 : C0) (hS1 : S1) (hS4 : S4) (hC2 : PadicSections.G.Statements₈.C2)
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hT} : T . \mathsf{IsThetaVariety} \thinspace p \thinspace k \thinspace h )$
+
+- $( \nu : \mathbb{N} )$
+
+- $( g : T . M \to \Omega )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace \mathsf{hT} \thinspace \nu \thinspace 1 \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_one
+    {p h : ℕ}
+    (hp : p.Prime)
+    {T : ThetaVarietyData K Ω}
+    (hT : T.IsThetaVariety p k h)
+    (ν : ℕ)
+    (g : T.M → Ω) :
+    act hT ν 1 g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplier"]
+    m1["Defs"]
+    m2["Negation"]
+    m3["Orbit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TwistedGaloisAction.Multiplier](Multiplier.lean) · [TwistedGaloisAction.Defs](Defs.lean) · [TwistedGaloisAction.Negation](Negation.lean) · [TwistedGaloisAction.Orbit](Orbit.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SymmetricEigenSections | 1 | [TwistedGaloisAction/Main](Main.lean) → [SymmetricEigenSections/Main](../SymmetricEigenSections/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

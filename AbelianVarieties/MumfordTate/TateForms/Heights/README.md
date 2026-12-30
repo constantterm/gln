@@ -16,17 +16,50 @@ One exit from this directory is [TruncatedSeries/Moving](TruncatedSeries/Moving.
 
 [TruncatedSeries/Moving](TruncatedSeries/Moving.lean) → [Cut/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TruncatedSeries/Moving.lean](TruncatedSeries/Moving.lean#L9) at line 9
+## Statement of `exists_one_le_low`
 
-~~~lean
-theorem truncatedSeriesMoving_holds : S.GeneratorAndPrimePowerElement := by
-~~~
+In this subtree, [HasseJets.TripleProduct](HasseJets/TripleProduct.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedSeries/Polynomial.lean](TruncatedSeries/Polynomial.lean#L85) at line 85
+- $\lbrace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem truncatedSeriesPolynomial_of_moving_presentation (h : S.GeneratorAndPrimePowerElement) (h' : S.PolynomialPresentation) : S.TruncatedSeriesPolynomial := by
-~~~
+- $( h : \mathsf{MvPolynomial} \thinspace V \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists s , 1 \le s \land \mathsf{Low} \thinspace s \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one_le_low
+    {V : Type}
+    (h : MvPolynomial V ℤ) :
+    ∃ s, 1 ≤ s ∧ Low s h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetOrder"]
+    m1["TripleProduct"]
+    m2["PolynomialLength"]
+    m3["ArithmeticLemmas"]
+    m4["PresentationPart01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HasseJets.JetOrder](HasseJets/JetOrder.lean) · [HasseJets.TripleProduct](HasseJets/TripleProduct.lean) · [HasseJets.PolynomialLength](HasseJets/PolynomialLength.lean) · [AbelianFamily.ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) · [HasseJets.PresentationPart01](HasseJets/PresentationPart01.lean)
 
 ## Subdirectories
 
@@ -62,5 +95,3 @@ theorem truncatedSeriesPolynomial_of_moving_presentation (h : S.GeneratorAndPrim
 | AnabelianGeometry | 12 | [TruncatedSeries/Moving](TruncatedSeries/Moving.lean) → [Cut/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) |
 | GaloisRepresentations | 4 | [SmallAlgebraicIntegers/FiniteFamilies](SmallAlgebraicIntegers/FiniteFamilies.lean) → [TorsionRepresentations/Restriction](../GaloisRepresentations/TorsionRepresentations/Restriction.lean) |
 | Motives | 3 | [SmallAlgebraicIntegers/FiniteFamilies](SmallAlgebraicIntegers/FiniteFamilies.lean) → [TateHodgeTensors/FieldExtension](../Motives/TateHodgeTensors/FieldExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

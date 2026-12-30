@@ -16,17 +16,51 @@ One exit from this directory is [Iface](Iface.lean), imported by [Shimura/Galois
 
 [Transport/Iface](Iface.lean) → [GaloisOrbits/Statements](../GaloisOrbits/Statements.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Iface.lean](Iface.lean#L11) at line 11
+## Statement of `actV_eq`
 
-~~~lean
-structure Hod (g : Geo) (p : Type) [Fintype p] [DecidableEq p] where
-~~~
+In this directory, [Transport.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L44) at line 44
+- $( \gamma : \mathsf{Sp} \thinspace g )$
 
-~~~lean
-theorem j2g : J2g := fun g v => ⟨by
-~~~
+- $\lbrace v : \mathsf{Vg} \thinspace g \rbrace$
+
+- $( h : v \in g . X )$
+
+The conclusion is
+
+$$
+\mathsf{actV} \thinspace \gamma \thinspace v = g . a \thinspace \gamma \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actV_eq
+    (γ : Sp g)
+    {v : Vg g}
+    (h : v ∈ g.X) :
+    actV γ v = g.a γ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Basic"]
+    m2["Covers"]
+    m3["Iface"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Part06](../../Siegel/AxSchanuel/Statements/Part06.lean) · [Transport.Basic](Basic.lean) · [CoversAndMonodromy.Covers](../../UniversalFamily/CoversAndMonodromy/Covers.lean) · [Transport.Iface](Iface.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisOrbits | 1 | [Transport/Iface](Iface.lean) → [GaloisOrbits/Statements](../GaloisOrbits/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

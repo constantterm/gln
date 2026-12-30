@@ -16,17 +16,47 @@ One exit from this directory is [PrimeField](PrimeField.lean), imported by [Foun
 
 [ReductionModPrime/PrimeField](PrimeField.lean) → [Places/Reduction](../Reduction.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeField.lean](PrimeField.lean#L80) at line 80
+## Statement of `mem`
 
-~~~lean
-theorem exists_reduction_zmod : Nonempty (Reduction Z.partitionPartyModelAtZero D.bars (ZMod P)) := by
-~~~
+In this directory, [ReductionModPrime.PrimeField](PrimeField.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueExtension.lean](ResidueExtension.lean#L44) at line 44
+- $( S : M . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem Reduction.exists_extend {A : LeveledPartitionPartyModel ℚ} {T : Closed} {b : Bars A.M T} (r : Reduction A b K) :
-~~~
+The conclusion is
+
+$$
+b . \mathsf{bar} \thinspace S \in T . C \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (S : M.Sub ι) :
+    b.bar S ∈ T.C ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["PrimeField"]
+    m2["Defs"]
+    m3["Residue"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReductionModPrime.Transport](Transport.lean) · [ReductionModPrime.PrimeField](PrimeField.lean) · [Reduction.Defs](../Reduction/Defs.lean) · [Places.Residue](../Residue.lean) · [Places.Reduction](../Reduction.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [ReductionModPrime/Transport](Transport.lean) → [FrobeniusLaw/RestrictionOfScalars](../../../NumberFields/AllDegrees/FieldExtension/FrobeniusLaw/RestrictionOfScalars.lean) |
 | Reduction.lean | 2 | [ReductionModPrime/PrimeField](PrimeField.lean) → [Places/Reduction](../Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

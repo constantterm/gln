@@ -16,17 +16,52 @@ One exit from this directory is [GaloisTwist](GaloisTwist.lean), imported by [Po
 
 [Perturbation/GaloisTwist](GaloisTwist.lean) → [PointDatum/Main](../../../PotentialDiagonalizability/PointDatum/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisTwist.lean](GaloisTwist.lean#L10) at line 10
+## Statement of `constantTerm_galois_ainf`
 
-~~~lean
-theorem l6Twist (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (lam : SgK B.𝒦 E → Fin n → ℕ) {A : Type}
-~~~
+In a related module on the import path, [PointDatum.Main](../../../PotentialDiagonalizability/PointDatum/Main.lean#L244) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem lemma6Coef (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ)
-~~~
+- $( a : \mathsf{Ainf} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{piA} \thinspace p \thinspace ( \sigma A \thinspace g \thinspace a ) = \sigma A \thinspace g \thinspace ( \mathsf{piA} \thinspace p \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantTerm_galois_ainf
+    (g : Γ p)
+    (a : Ainf p) :
+    piA p (σA g a) = σA g (piA p a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisTwist"]
+    m1["Main"]
+    m2["DiagonalMatrixInvariance"]
+    m3["Frame"]
+    m4["TwistedDatum"]
+    m5["Integrality"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Perturbation.GaloisTwist](GaloisTwist.lean) · [PointDatum.Main](../../../PotentialDiagonalizability/PointDatum/Main.lean) · [Perturbation.DiagonalMatrixInvariance](DiagonalMatrixInvariance.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [DatumGaloisTwist.TwistedDatum](../../../PotentialDiagonalizability/DatumGaloisTwist/TwistedDatum.lean) · [Perturbation.Integrality](Integrality.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RationalData | 2 | [Perturbation/Main](Main.lean) → [RationalData/Approximation](../RationalData/Approximation.lean) |
 | PotentialDiagonalizability | 1 | [Perturbation/GaloisTwist](GaloisTwist.lean) → [PointDatum/Main](../../../PotentialDiagonalizability/PointDatum/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

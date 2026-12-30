@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [InvariantFrame/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `kappa_mul_cocycle`
 
-~~~lean
-theorem invariantFrame_of_formalSolutionCocycleTrivial (p : ℕ) [Fact p.Prime] :
-~~~
+In this directory, [InvariantFrame.TwistedAction](TwistedAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialAtOrigin.lean](TrivialAtOrigin.lean#L12) at line 12
+- $( \sigma \thinspace \tau : D . \Gamma )$
 
-~~~lean
-theorem exists_frame_bounded_cocycle_constantCoeff_one (hO : Orth_Cut) (hL : TateAlgebraModuleAlmostOrthonormalBasisLattice) (hJ : FormalSolutionCocycleTrivialModPow p) : ∃ M : ℝ, 1 ≤ M ∧
-~~~
+The conclusion is
+
+$$
+D . \kappa \thinspace ( \sigma \cdot \tau ) = D . \kappa \thinspace \sigma + D . \mathsf{act} \thinspace \sigma \thinspace ( D . \kappa \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kappa_mul_cocycle
+    (σ τ : D.Γ) :
+    D.κ (σ * τ) = D.κ σ + D.act σ (D.κ τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.InvariantFrame.TwistedAction"]
+    m2["ConstantClasses.Invariant<br/>Frame.TwistedAction"]
+    m3["HorizontalCycles"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.InvariantFrame.TwistedAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OneCuspVector.IntermediateStatements](../IntermediateStatements.lean) · [InvariantFrame.TwistedAction](TwistedAction.lean) · [InvariantFrame.TwistedAction](../../../ConstantClasses/InvariantFrame/TwistedAction.lean) · [InvariantFrame.HorizontalCycles](HorizontalCycles.lean) · [InvariantFrame.TwistedAction](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/InvariantFrame/TwistedAction.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 8 | [InvariantFrame/Main](Main.lean) → [InvariantFrame/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/InvariantFrame/Main.lean) |
 | Main.lean | 1 | [InvariantFrame/Main](Main.lean) → [OneCuspVector/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

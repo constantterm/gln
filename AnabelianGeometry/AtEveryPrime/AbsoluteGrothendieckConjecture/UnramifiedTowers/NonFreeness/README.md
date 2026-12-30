@@ -16,17 +16,61 @@ One exit from this directory is [KeyContradiction](KeyContradiction.lean), impor
 
 [NonFreeness/KeyContradiction](KeyContradiction.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KeyContradiction.lean](KeyContradiction.lean#L28) at line 28
+## Statement of `exists_ne_zero_of_ratiosGenerateField_atEveryPrime`
 
-~~~lean
-theorem nonFreeness_contradiction_of_steps_atEveryPrime (hMo : Mono_Cut_atEveryPrime p) (hLv : Lvl_Cut_atEveryPrime p) (hLa : Lat_Cut_atEveryPrime p) (hZ : Zer_Cut_atEveryPrime p) (hO : One_Cut_atEveryP…
-~~~
+In this directory, [NonFreeness.KeyContradiction](KeyContradiction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Openness.lean](Openness.lean#L37) at line 37
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem unramifiedTowerGroupOpen_of_puncturedCurve_atEveryPrime (hB : PuncturedTowerCurveAtEveryPrime p) (hC : Core_Cut_atEveryPrime p) : OpenGroupStatementAtEveryPrime p := by
-~~~
+- $\lbrace A : \mathbf{N2} \thinspace X \rbrace$
+
+- $( T : \mathbf{N3} . \mathbf{N4} \thinspace A )$
+
+- $\lbrace S : \mathsf{Set} \thinspace T . \mathsf{KK} \rbrace$
+
+- $( h : \mathbf{N5} \thinspace T \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ArithAtEveryPrime`, $\mathbf{N3}$ denotes `CrossedProductTowers`, $\mathbf{N4}$ denotes `Pre0AtEveryPrime`, $\mathbf{N5}$ denotes `RatiosGenerateFieldAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists g \in S , g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_of_ratiosGenerateField_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {A : ArithAtEveryPrime X}
+    (T : CrossedProductTowers.Pre0AtEveryPrime A)
+    {S : Set T.KK}
+    (h : RatiosGenerateFieldAtEveryPrime T S) :
+    ∃ g ∈ S, g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["KeyContradiction"]
+    m2["FreeQuotientStatements"]
+    m3["BranchPoint<br/>FromStatements"]
+    m4["Openness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [NonFreeness.KeyContradiction](KeyContradiction.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [TowerBranchPoint.BranchPointFromStatements](../../TowerBranchPoint/BranchPointFromStatements.lean) · [UnramifiedTowers.Openness](../Openness.lean)
 
 ## Files here
 
@@ -59,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 4 | [NonFreeness/KeyContradiction](KeyContradiction.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

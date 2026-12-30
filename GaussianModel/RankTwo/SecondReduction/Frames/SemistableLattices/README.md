@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [SecondReduction/
 
 [SemistableLattices/Defs](Defs.lean) → [Frames/FlatLattices](../FlatLattices.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `le_pi_iff_term`
 
-~~~lean
-def Semistable (T : Set Site) (B : K.Mod κ) (J : K.Sub (ι × κ)) (r δ θ : ℝ) (M : α → K.Mod ι) : Prop :=
-~~~
+In this directory, [SemistableLattices.LatticeFamily](LatticeFamily.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem PencilOver.exists_semistable {B : Φ.Star.Mod κ} {J : Φ.Star.Sub (ι × κ)} {X : α → Φ.Star.Mod ι} (d : PencilOver Φ.bounded T B J X)
-~~~
+$$
+Y \le . \mathsf{pi} \thinspace X \leftrightarrow \forall a , \mathsf{term} \thinspace Y \thinspace a \le X \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_pi_iff_term :
+    Y ≤ .pi X ↔ ∀ a, term Y a ≤ X a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LatticeFamily"]
+    m2["BaseChange"]
+    m3["Main"]
+    m4["UltrapowerSemistability"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SemistableLattices.Basic](Basic.lean) · [SemistableLattices.LatticeFamily](LatticeFamily.lean) · [SemistableLattices.BaseChange](BaseChange.lean) · [SemistableLattices.Main](Main.lean) · [SemistableLattices.UltrapowerSemistability](UltrapowerSemistability.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatLattices.lean | 1 | [SemistableLattices/Defs](Defs.lean) → [Frames/FlatLattices](../FlatLattices.lean) |
 | LargePrime | 1 | [SemistableLattices/Main](Main.lean) → [LargePrime/BoundedPencils](../LargePrime/BoundedPencils.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

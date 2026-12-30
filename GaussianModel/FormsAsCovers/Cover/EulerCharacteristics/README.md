@@ -16,17 +16,45 @@ One exit from this directory is [FibreClasses](FibreClasses.lean), imported by [
 
 [EulerCharacteristics/FibreClasses](FibreClasses.lean) → [Base/PlaceExistence](../../MainTheorem/Fibres/Base/PlaceExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreClasses.lean](FibreClasses.lean#L124) at line 124
+## Statement of `deg_congr`
 
-~~~lean
-theorem exists_pos {Q : Type} [Meets (2 * frank n - 1) Q] {x : Q → _} {𝓖 𝓗 𝓒 f S} {J : Over.Total (L := L) (n := n) 𝓖 𝓗 𝓒 f} (r : Over.Realises x J.numbers S) :
-~~~
+In this directory, [EulerCharacteristics.IntersectionNumbers](IntersectionNumbers.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L128) at line 128
+- $( h : \pi \thinspace x = \pi \thinspace y )$
 
-~~~lean
-theorem euler_box (supply : IsDenseProfileMonoid 𝒯) {ψ} (m : ψ ∈ 𝒯) : ∀ᶠ T in (total P).rich, ∀ ⦃χ O b⦄, IsStructure T χ O → HasSummands T b → ∀ g ∈ T.Div,
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace x = \mathsf{deg} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_congr
+    (h : π x = π y) :
+    deg x = deg y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolytopeLimits"]
+    m1["IntersectionNumbers"]
+    m2["Shtukas"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DivisorAlgebra.PolytopeLimits](../../SheafTests/DivisorAlgebra/PolytopeLimits.lean) · [EulerCharacteristics.IntersectionNumbers](IntersectionNumbers.lean) · [Period.Shtukas](../../Period/Shtukas.lean) · [EulerCharacteristics.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 4 | [EulerCharacteristics/FibreClasses](FibreClasses.lean) → [Base/PlaceExistence](../../MainTheorem/Fibres/Base/PlaceExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

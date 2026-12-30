@@ -16,17 +16,48 @@ One exit from this directory is [Farkas](Farkas.lean), imported by [DegreeExiste
 
 [Convex/Farkas](Farkas.lean) → [InvariantDegree/InequalitySystem](../../Places/DegreeExistence/InvariantDegree/InequalitySystem.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Farkas.lean](Farkas.lean#L153) at line 153
+## Statement of `drift_mono`
 
-~~~lean
-theorem exists_invariant_solution {G : Type*} [Group G] [MulAction G A] [MulAction G B]
-~~~
+In this directory, [Convex.Farkas](Farkas.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MidpointConvex.lean](MidpointConvex.lean#L11) at line 11
+- $\lbrace s \thinspace t : \mathsf{Set} \thinspace G \rbrace$
 
-~~~lean
-theorem convexOn_univ_of_midpoint {f : ℝ → ℝ} (hc : Continuous f)
-~~~
+- $( \mathsf{hst} : s \subseteq t )$
+
+The conclusion is
+
+$$
+\mathsf{drift} \thinspace B \thinspace s \le \mathsf{drift} \thinspace B \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem drift_mono
+    {s t : Set G}
+    (hst : s ⊆ t) :
+    drift B s ≤ drift B t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["Farkas"]
+    m2["InequalitySystem"]
+    m3["InvariantDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Farkas.Cone](Farkas/Cone.lean) · [Convex.Farkas](Farkas.lean) · [InvariantDegree.InequalitySystem](../../Places/DegreeExistence/InvariantDegree/InequalitySystem.lean) · [DegreeExistence.InvariantDegree](../../Places/DegreeExistence/InvariantDegree.lean)
 
 ## Subdirectories
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HadamardValuedLattices | 1 | [Convex/MidpointConvex](MidpointConvex.lean) → [ChainDistance/TriangleInequality](../../HadamardValuedLattices/ChainDistance/TriangleInequality.lean) |
 | Places | 1 | [Convex/Farkas](Farkas.lean) → [InvariantDegree/InequalitySystem](../../Places/DegreeExistence/InvariantDegree/InequalitySystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

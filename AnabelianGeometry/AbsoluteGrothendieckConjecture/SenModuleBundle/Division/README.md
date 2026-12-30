@@ -16,17 +16,49 @@ One exit from this directory is [SenIdentities](SenIdentities.lean), imported by
 
 [Division/SenIdentities](SenIdentities.lean) → [LeafBundle/Main](../LeafBundle/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenIdentities.lean](SenIdentities.lean#L18) at line 18
+## Statement of `sF_ne_zero_of_ds_eq_one`
 
-~~~lean
-theorem secondQuotientExists_holds (D : senModuleData S L Y) : secondQuotientExists D :=
-~~~
+In this directory, [Division.Division](Division.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentitiesFromTaylor.lean](IdentitiesFromTaylor.lean#L58) at line 58
+- $( Y : \mathbf{N1} \thinspace S \thinspace L )$
 
-~~~lean
-theorem secondQuotientOfTaylor_holds {Y : leafFunctionData S L} (D : senModuleData S L Y) : secondQuotientOfTaylor D := by
-~~~
+Here $\mathbf{N1}$ denotes `leafFunctionData`.
+
+The conclusion is
+
+$$
+Y . \mathsf{sF} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sF_ne_zero_of_ds_eq_one
+    (Y : leafFunctionData S L) :
+    Y.sF ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Division"]
+    m2["CoefficientDensity"]
+    m3["IsogenyComponents"]
+    m4["TaylorTorsion<br/>PointDivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Division.Statement](Statement.lean) · [Division.Division](Division.lean) · [Invariants.CoefficientDensity](../../PadicPeriodAnalysis/Invariants/CoefficientDensity.lean) · [LeafBundleTheorem.IsogenyComponents](../../PadicPeriodAnalysis/LeafBundleTheorem/IsogenyComponents.lean) · [Division.TaylorTorsionPointDivisibility](TaylorTorsionPointDivisibility.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafBundle | 1 | [Division/SenIdentities](SenIdentities.lean) → [LeafBundle/Main](../LeafBundle/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

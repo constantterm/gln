@@ -16,17 +16,58 @@ One exit from this directory is [FiniteKernel](FiniteKernel.lean), imported by [
 
 [RelationToCuspForms/FiniteKernel](FiniteKernel.lean) → [GlobalIntegral/Main](../GlobalIntegral/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiniteKernel.lean](FiniteKernel.lean#L47) at line 47
+## Statement of `pureAt`
 
-~~~lean
-theorem leftKFiniteKernelExists_holds : LeftKFiniteKernelExists := by
-~~~
+In this directory, [RelationToCuspForms.Coefficients](Coefficients.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorKernels.lean](TensorKernels.lean#L28) at line 28
+- $( \mathsf{hp} : \mathsf{Function} . \mathsf{Surjective} \thinspace p )$
 
-~~~lean
-theorem tensorKernelsAndBumps_holds : TensorKernelsAndBumps := by
-~~~
+- $( \mathsf{h0} : \forall k , \mathbf{N1} \thinspace ( A \thinspace k ) \thinspace ( \mathsf{ur} \thinspace E ) \thinspace ( \mathsf{jj} \thinspace p \thinspace k ) \ne \bot )$
+
+- $\lbrace a : \forall k , ( A \thinspace k ) . E \rbrace$
+
+- $( \mathsf{a0} : \forall k , a \thinspace k \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `BoundedIntertwiners`.
+
+The conclusion is
+
+$$
+\exists u , u \ne 0 \land \forall k , u \in \mathsf{MEv} \thinspace ( A \thinspace k ) \thinspace ( \mathsf{ur} \thinspace E ) \thinspace ( \mathsf{jj} \thinspace p \thinspace k ) \thinspace ( a \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pureAt
+    (hp : Function.Surjective p)
+    (h0 : ∀ k, BoundedIntertwiners (A k) (ur E) (jj p k) ≠ ⊥)
+    {a : ∀ k, (A k).E}
+    (a0 : ∀ k, a k ≠ 0) :
+    ∃ u, u ≠ 0 ∧ ∀ k, u ∈ MEv (A k) (ur E) (jj p k) (a k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Coefficients"]
+    m2["PrincipalSeriesQuotient"]
+    m3["CuspFormFamily"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelationToCuspForms.Statement](Statement.lean) · [RelationToCuspForms.Coefficients](Coefficients.lean) · [RelationToCuspForms.PrincipalSeriesQuotient](PrincipalSeriesQuotient.lean) · [CyclicBaseChange.CuspFormFamily](../../SmallRank/AutomorphicForms/CyclicBaseChange/CuspFormFamily.lean) · [RelationToCuspForms.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 6 | [RelationToCuspForms/FiniteKernel](FiniteKernel.lean) → [GlobalIntegral/Main](../GlobalIntegral/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

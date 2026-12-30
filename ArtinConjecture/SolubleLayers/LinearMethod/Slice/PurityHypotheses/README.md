@@ -16,17 +16,53 @@ One exit from this directory is [ArtinFactorReduction](ArtinFactorReduction.lean
 
 [PurityHypotheses/ArtinFactorReduction](ArtinFactorReduction.lean) → [Slice/PurityHypotheses](../PurityHypotheses.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArtinFactorReduction.lean](ArtinFactorReduction.lean#L133) at line 133
+## Statement of `one`
 
-~~~lean
-theorem central (k : Ok M Q N y) (le' : N.U ≤ L.U) (le : L.U ≤ D.Kω) (s : L.Splits Q) (comm : ∀ g ∈ L.U, ∀ h ∈ D.Kω, g * h * g⁻¹ * h⁻¹ ∈ N.U)
-~~~
+In this directory, [PurityHypotheses.SimpleFactors](SimpleFactors.lean#L48) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleFactors.lean](SimpleFactors.lean#L54) at line 54
+- $\lbrace b \thinspace F \thinspace \eta \rbrace$
 
-~~~lean
-theorem eventually_simple (hM : M.Laws) (am : M.Ample) (s : (⊤ : D.Layer).Splits Q) {i j : Q} (ne : i ≠ j) {U} (is : G.IsLayer D.toR U) :
-~~~
+- $( h : \mathsf{At} \thinspace b \thinspace F \thinspace y . x \thinspace \eta \thinspace W )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+M . A \thinspace t \thinspace b \thinspace F \thinspace y . x \thinspace \eta \thinspace W \thinspace \varnothing = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one
+    {b F η}
+    (h : At b F y.x η W)
+    (t) :
+    M.A t b F y.x η W ∅ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeConic"]
+    m1["SimpleFactors"]
+    m2["BaseField"]
+    m3["InductiveStep"]
+    m4["ArtinFactorReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PurityHypotheses.SlopeConic](SlopeConic.lean) · [PurityHypotheses.SimpleFactors](SimpleFactors.lean) · [Slice.BaseField](../BaseField.lean) · [Slice.InductiveStep](../InductiveStep.lean) · [PurityHypotheses.ArtinFactorReduction](ArtinFactorReduction.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PurityHypotheses.lean | 1 | [PurityHypotheses/ArtinFactorReduction](ArtinFactorReduction.lean) → [Slice/PurityHypotheses](../PurityHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

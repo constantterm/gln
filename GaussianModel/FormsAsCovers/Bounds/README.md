@@ -16,17 +16,47 @@ One exit from this directory is [HeckeRecurrence](HeckeRecurrence.lean), importe
 
 [Bounds/HeckeRecurrence](HeckeRecurrence.lean) → [GoodPrime/NearNullDecomposition](../MainTheorem/FarBound/LongSheaves/GoodPrime/NearNullDecomposition.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeRecurrence.lean](HeckeRecurrence.lean#L73) at line 73
+## Statement of `mem_orders`
 
-~~~lean
-theorem exists_recurrence_bound (unit : ∀ z ∈ s, ‖z‖ ≤ 1) (mult : ∀ z, s.count z ≤ m + 1) :
-~~~
+In this subtree, [Realisation.RegisterRankMultiplicativity](FieldMixtures/Realisation/RegisterRankMultiplicativity.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lift/NaturalTests.lean](Lift/NaturalTests.lean#L25) at line 25
+- $\lbrace I : \mathsf{Finset} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-structure Test where
-~~~
+The conclusion is
+
+$$
+\pi \in \mathsf{orders} \thinspace I \leftrightarrow \mathsf{moved} \thinspace \pi \subseteq I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orders
+    {I : Finset Site} :
+    π ∈ orders I ↔ moved π ⊆ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RegisterRank<br/>Multiplicativity"]
+    m2["PermutationSum"]
+    m3["FormulaField"]
+    m4["PermutationConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FieldMixtures.Defs](FieldMixtures/Defs.lean) · [Realisation.RegisterRankMultiplicativity](FieldMixtures/Realisation/RegisterRankMultiplicativity.lean) · [Realisation.PermutationSum](FieldMixtures/Realisation/PermutationSum.lean) · [StableRankField.FormulaField](../SheavesAsTuples/StableRankField/FormulaField.lean) · [Realisation.PermutationConjugation](FieldMixtures/Realisation/PermutationConjugation.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 12 | [Bounds/HeckeRecurrence](HeckeRecurrence.lean) → [GoodPrime/NearNullDecomposition](../MainTheorem/FarBound/LongSheaves/GoodPrime/NearNullDecomposition.lean) |
 | Boundary | 3 | [BandSheaves/MeanRank](BandSheaves/MeanRank.lean) → [NearlyFlatSheaves/FormalLimit](../Boundary/NearlyFlatSheaves/FormalLimit.lean) |
 | SheafTests | 1 | [Lift/NaturalTests](Lift/NaturalTests.lean) → [Limit/Main](../SheafTests/Complexes/Limit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

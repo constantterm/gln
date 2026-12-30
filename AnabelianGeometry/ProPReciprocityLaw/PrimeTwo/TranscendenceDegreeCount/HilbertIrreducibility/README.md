@@ -16,17 +16,47 @@ One exit from this directory is [DenseSpecialisations](DenseSpecialisations.lean
 
 [HilbertIrreducibility/DenseSpecialisations](DenseSpecialisations.lean) → [PrimeTwo/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenseSpecialisations.lean](DenseSpecialisations.lean#L12) at line 12
+## Statement of `exists_primitive`
 
-~~~lean
-theorem hilbertApproximates {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p]) : HilbertApproximates ι :=
-~~~
+In this directory, [HilbertIrreducibility.DecompositionGroup](DecompositionGroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicApproximation.lean](PadicApproximation.lean#L68) at line 68
+- $( \mathsf{hT} : \uparrow T \subseteq \mathsf{algebraicOver} \thinspace S )$
 
-~~~lean
-theorem HilbertIrreducibility.approximates (H : HilbertIrreducibility) : HilbertApproximates ι := by
-~~~
+The conclusion is
+
+$$
+\exists \theta \in \mathsf{hull} \thinspace S , \forall E : \mathsf{Subfield} \thinspace \mathbb{C} , S \subseteq E \to \theta \in E \to \forall c \in T , c \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_primitive
+    (hT : ↑T ⊆ algebraicOver S) :
+    ∃ θ ∈ hull S, ∀ E : Subfield ℂ, S ⊆ E → θ ∈ E → ∀ c ∈ T, c ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralPoints"]
+    m1["DecompositionGroup"]
+    m2["Specialisations"]
+    m3["Lifts"]
+    m4["PadicApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HilbertIrreducibility.IntegralPoints](IntegralPoints.lean) · [HilbertIrreducibility.DecompositionGroup](DecompositionGroup.lean) · [HilbertIrreducibility.Specialisations](Specialisations.lean) · [Specialise.Lifts](../../../Index/Specialise/Lifts.lean) · [HilbertIrreducibility.PadicApproximation](PadicApproximation.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [HilbertIrreducibility/PadicApproximation](PadicApproximation.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
 | Main.lean | 1 | [HilbertIrreducibility/DenseSpecialisations](DenseSpecialisations.lean) → [PrimeTwo/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

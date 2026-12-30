@@ -16,17 +16,52 @@ One exit from this directory is [Endomorphisms](Endomorphisms.lean), imported by
 
 [DualOfDivisibleGroup/Endomorphisms](Endomorphisms.lean) → [ArtinSchreierCharTwo/FromHurwitz](../../Curves/ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Endomorphisms.lean](Endomorphisms.lean#L9) at line 9
+## Statement of `valuationRestrictRatFunc_const_le_one`
 
-~~~lean
-theorem prufer_end_eq_smul : PruferEndEqSmul := by
-~~~
+In this directory, [DualOfDivisibleGroup.RestrictedValuation](RestrictedValuation.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L46) at line 46
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace F ) ) )$
 
-~~~lean
-theorem pruferDual_lattice_free_finite_of_structure_of_end (hS : DivisiblePrimaryStructureCard) (hE : PruferEndEqSmul) : PruferDualLatticeFreeFinite := by
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `valuationRestrictRatFunc`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace w \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace ( \mathsf{RatFunc} \thinspace F ) \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationRestrictRatFunc_const_le_one
+    (w : ValuationSubring (HE.Cl (RatFunc F)))
+    (a : F) :
+    valuationRestrictRatFunc w (algebraMap F (RatFunc F) a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cyclotomic"]
+    m1["RestrictedValuation"]
+    m2["ConstantApproximation"]
+    m3["ResidueField"]
+    m4["CyclotomicCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DualOfDivisibleGroup.Cyclotomic](Cyclotomic.lean) · [DualOfDivisibleGroup.RestrictedValuation](RestrictedValuation.lean) · [DualOfDivisibleGroup.ConstantApproximation](ConstantApproximation.lean) · [DualOfDivisibleGroup.ResidueField](ResidueField.lean) · [DualOfDivisibleGroup.CyclotomicCharacter](CyclotomicCharacter.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [DualOfDivisibleGroup/Limit](Limit.lean) → [ArtinSchreierCharTwo/Limit](../../Families/ArtinSchreierCharTwo/Limit.lean) |
 | GroupTheory | 2 | [DualOfDivisibleGroup/Statement](Statement.lean) → [DivisibleTorsionGroups/StructureTheorem](../../GroupTheory/DivisibleTorsionGroups/StructureTheorem.lean) |
 | Valuations | 1 | [DualOfDivisibleGroup/ResidueField](ResidueField.lean) → [RationalFunctionClosure/Main](../../Valuations/RationalFunctionClosure/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

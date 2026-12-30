@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Automo
 
 [Generic/Main](Main.lean) → [Automorphic/Tempered](../Tempered.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_away`
 
-~~~lean
-theorem isGeneric (c : IsCuspForm φ) (u : IsUnramified v φ) (h : IsEigen α (latFun v φ)) : IsGeneric (residues (v.adicCompletionIntegers E)) α := by
-~~~
+In this directory, [Generic.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerCoefficient.lean](WhittakerCoefficient.lean#L176) at line 176
+- $( v : \mathsf{Place} \thinspace E )$
 
-~~~lean
-theorem exists_whittaker {φ : GA (n + 1) E → ℂ} (c : IsCuspForm φ) : ∃ W, Stage φ 0 W := by
-~~~
+- $( g : \mathsf{GA} \thinspace n \thinspace E )$
+
+The conclusion is
+
+$$
+\exists x \thinspace h , \mathsf{comp} \thinspace v \thinspace x = 1 \land x \cdot \mathsf{matrixAt} \thinspace v \thinspace h = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_away
+    (v : Place E)
+    (g : GA n E) :
+    ∃ x h, comp v x = 1 ∧ x * matrixAt v h = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeRelation"]
+    m1["Main"]
+    m2["WhittakerCoefficient"]
+    m3["FundamentalDomain"]
+    m4["Tempered"]
+    m5["Genericity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Generic.EdgeRelation](EdgeRelation.lean) · [Generic.Main](Main.lean) · [Generic.WhittakerCoefficient](WhittakerCoefficient.lean) · [Automorphic.FundamentalDomain](../FundamentalDomain.lean) · [Automorphic.Tempered](../Tempered.lean) · [UnramifiedPlaces.Genericity](../../../../AutomorphicForms/UnramifiedPlaces/Genericity.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Generic/WhittakerLatticeSupport](WhittakerLatticeSupport.lean) → [Whittaker/BlockSubgroups](../../../AllRanks/CuspForms/Whittaker/BlockSubgroups.lean) |
 | AutomorphicForms | 1 | [Generic/Main](Main.lean) → [UnramifiedPlaces/Genericity](../../../../AutomorphicForms/UnramifiedPlaces/Genericity.lean) |
 | Tempered.lean | 1 | [Generic/Main](Main.lean) → [Automorphic/Tempered](../Tempered.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [ReductionOfPlaces/Statements](Statements.lean) → [GoodReduction/Unconditional](../GoodReduction/Unconditional.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L58) at line 58
+## Statement of `exists_mem_red_eq_of_mem_reductionSpan`
 
-~~~lean
-theorem reductionOfPlaces_of_regularity (hK : RPlaceCut_KeyG) (hR : RegularOffPlaceMemRiemannRoch) (hO : RiemannRochRegularOffPlace)
-~~~
+In this directory, [ReductionOfPlaces.MinimalDivisorPoles](MinimalDivisorPoles.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalDivisorDefs.lean](MinimalDivisorDefs.lean#L42) at line 42
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem RPlaceK_singleG (h1 : ∀ W : HPlace K L, W.deg = 1) (c : HDiv K L)
-~~~
+- $( L : \mathsf{Submodule} \thinspace E \thinspace F )$
+
+- $\lbrace g : \mathsf{Fb} \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{ReductionSpan} \thinspace G \thinspace L )$
+
+The conclusion is
+
+$$
+\exists f \in L , f \in G . A \land G . \mathsf{red} \thinspace f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_red_eq_of_mem_reductionSpan
+    (G : GoodRed E O F Fb)
+    (L : Submodule E F)
+    {g : Fb}
+    (hg : g ∈ ReductionSpan G L) :
+    ∃ f ∈ L, f ∈ G.A ∧ G.red f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalDivisorDefs"]
+    m1["MinimalDivisorPoles"]
+    m2["Statements"]
+    m3["PlacesOfFiniteExtension"]
+    m4["Main"]
+    m5["Unconditional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionOfPlaces.MinimalDivisorDefs](MinimalDivisorDefs.lean) · [ReductionOfPlaces.MinimalDivisorPoles](MinimalDivisorPoles.lean) · [ReductionOfPlaces.Statements](Statements.lean) · [Curves.PlacesOfFiniteExtension](../../CurvesGoodReduction/Curves/PlacesOfFiniteExtension.lean) · [ReductionOfPlaces.Main](Main.lean) · [GoodReduction.Unconditional](../GoodReduction/Unconditional.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionInjectivity | 36 | [ReductionOfPlaces/Additivity](Additivity.lean) → [TorsionInjectivity/DiscParameter](../TorsionInjectivity/DiscParameter.lean) |
 | KummerCoverReduction | 12 | [ReductionOfPlaces/Additivity](Additivity.lean) → [KummerCoverReduction/Places](../KummerCoverReduction/Places.lean) |
 | KernelOfReduction | 1 | [ReductionOfPlaces/LiftRiemannRochSpace](LiftRiemannRochSpace.lean) → [KernelOfReduction/Semicontinuity](../KernelOfReduction/Semicontinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

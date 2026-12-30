@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Zilb
 
 [Counting/Statements](Statements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L122) at line 122
+## Statement of `trdeg_two`
 
-~~~lean
-theorem over_nonempty : ∃ (C : Curve 1) (P : Piece 1), Over P C :=
-~~~
+In this directory, [Counting.Curve](Curve.lean#L190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L381) at line 381
+- $( K : \mathsf{Type} )$
 
-~~~lean
-theorem E1_holds : E1 := ⟨E1a_holds, E1b_holds⟩
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace ( \mathsf{Polynomial} \thinspace ( \mathsf{Polynomial} \thinspace K ) ) = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_two
+    (K : Type)
+    [Field K] :
+    Algebra.trdeg K (Polynomial (Polynomial K)) = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Curve"]
+    m2["Main"]
+    m3["Nondegeneracy"]
+    m4["Rationality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Counting.Statements](Statements.lean) · [Counting.Curve](Curve.lean) · [Counting.Main](Main.lean) · [Counting.Nondegeneracy](Nondegeneracy.lean) · [Reduction.Rationality](../../Modular/Reduction/Rationality.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Modular | 2 | [Counting/Curve](Curve.lean) → [Reduction/Rationality](../../Modular/Reduction/Rationality.lean) |
 | Main.lean | 1 | [Counting/Main](Main.lean) → [ModularCurves/Main](../Main.lean) |
 | ModularCurvesEffective | 1 | [Counting/Statements](Statements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

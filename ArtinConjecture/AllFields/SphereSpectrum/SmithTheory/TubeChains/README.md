@@ -16,17 +16,47 @@ One exit from this directory is [Chains](Chains.lean), imported by [SphereSpectr
 
 [TubeChains/Chains](Chains.lean) → [SmithTheory/TubularNeighbourhood](../TubularNeighbourhood.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chains.lean](Chains.lean#L108) at line 108
+## Statement of `pt_of_mk`
 
-~~~lean
-theorem isPerm (triv : ∀ a : K, σ • a = a) {r} (good : B.IsGood X T r) {σS : Module.End R (inducedCoefficientModule Y S θ χ)} {rS : inducedCoefficientModule Y S θ χ →ₗ[R] inducedCoefficientModule X T θ₀…
-~~~
+In this directory, [TubeChains.Existence](Existence.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L97) at line 97
+- $( e : \mathsf{mk} \thinspace Y \thinspace S \thinspace \theta \thinspace a \thinspace q = \mathsf{mk} \thinspace Y \thinspace S \thinspace \theta \thinspace b \thinspace r )$
 
-~~~lean
-theorem exists_tube (eqv : ∀ (τ : G) a, i (τ • a) = τ • i a) (cen : ∀ τ, Commute σ τ) {k} (good : B.IsGood X T k) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace Y \thinspace S \thinspace \theta \thinspace a \thinspace q = \mathsf{pt} \thinspace Y \thinspace S \thinspace \theta \thinspace b \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_of_mk
+    (e : mk Y S θ a q = mk Y S θ b r) :
+    pt Y S θ a q = pt Y S θ b r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TubularNeighbourhoodDefs"]
+    m1["Existence"]
+    m2["FixedLocus"]
+    m3["Sections"]
+    m4["Chains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmithTheory.TubularNeighbourhoodDefs](../TubularNeighbourhoodDefs.lean) · [TubeChains.Existence](Existence.lean) · [InducedSpace.FixedLocus](../InducedSpace/FixedLocus.lean) · [InducedSpace.Sections](../InducedSpace/Sections.lean) · [TubeChains.Chains](Chains.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TubularNeighbourhood.lean | 1 | [TubeChains/Chains](Chains.lean) → [SmithTheory/TubularNeighbourhood](../TubularNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ZetaCocycles/Kro
 
 [DolbeaultComparison/Main](Main.lean) → [KroneckerCocycle/ThetaComparison](../ThetaComparison.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `wd_van`
 
-~~~lean
-theorem IsHolCocycle.compare {c} (hc : IsHolCocycle A o N c) (hd : d ≠ 0) {H : I → Matrix J J ℂ} (hH : IsMetric ρ H) :
-~~~
+In this directory, [DolbeaultComparison.SmoothFunctions](SmoothFunctions.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CechStaircase.lean](CechStaircase.lean#L50) at line 50
+- $( \mathsf{hO} : \mathsf{IsOpen} \thinspace O )$
 
-~~~lean
-theorem exists_cutOffTotalCocycle_cech (hd : d ≠ 0) {c} (hc : IsHolCocycle A o N c) : ∃ z, IsCutOffTotalCocycle A o N (fun v α => c (.ofFn v) α 0) z := by
-~~~
+- $( v : V )$
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{van} \thinspace O , \mathsf{wd} \thinspace c \thinspace v \thinspace f \in \mathsf{van} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_van
+    (hO : IsOpen O)
+    (v : V) :
+    ∀ f ∈ van O, wd c v f ∈ van O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothFunctions"]
+    m1["Staircase"]
+    m2["SectionGrowth"]
+    m3["CauchyPompeiu"]
+    m4["LocalClass"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[DolbeaultComparison.SmoothFunctions](SmoothFunctions.lean) · [DolbeaultComparison.Staircase](Staircase.lean) · [DolbeaultComparison.SectionGrowth](SectionGrowth.lean) · [DolbeaultComparison.CauchyPompeiu](CauchyPompeiu.lean) · [DolbeaultComparison.LocalClass](LocalClass.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterMainConjecture | 1 | [DolbeaultComparison/Main](Main.lean) → [CocycleValues/ThetaComparison](../../../CharacterMainConjecture/Zeta/EisensteinKronecker/CocycleValues/ThetaComparison.lean) |
 | ThetaComparison.lean | 1 | [DolbeaultComparison/Main](Main.lean) → [KroneckerCocycle/ThetaComparison](../ThetaComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

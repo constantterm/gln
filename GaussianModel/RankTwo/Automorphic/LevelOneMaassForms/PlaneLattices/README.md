@@ -16,17 +16,45 @@ One exit from this directory is [OddEigenform](OddEigenform.lean), imported by [
 
 [PlaneLattices/OddEigenform](OddEigenform.lean) → [Classical/ClassicalAdelicCorrespondence](../../../../FiniteCovers/CuspForms/Classical/ClassicalAdelicCorrespondence.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OddEigenform.lean](OddEigenform.lean#L59) at line 59
+## Statement of `mem_keeps`
 
-~~~lean
-theorem _root_.Automorphic.Plain.eigenformExists : ∃ f a, Maass.Statement.IsEigenform 1 f a := by
-~~~
+In this directory, [PlaneLattices.HeckeOperator](HeckeOperator.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactOperator.lean](CompactOperator.lean#L63) at line 63
+- $\lbrace \gamma \rbrace$
 
-~~~lean
-theorem exists_eigen [CompleteSpace V] {ι : Type} (inj : ∀ v, ∫ x, u v x * u v x ∂μ = 0 → v = 0) (A : ι → V →ₗ[ℝ] V)
-~~~
+The conclusion is
+
+$$
+\gamma \in \mathsf{keeps} \thinspace p \leftrightarrow ( \gamma \thinspace 0 \thinspace 1 : \mathsf{ZMod} \thinspace p ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_keeps
+    {γ} :
+    γ ∈ keeps p ↔ (γ 0 1 : ZMod p) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HeckeOperator"]
+    m2["LatticeCovers"]
+    m3["LatticeFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlaneLattices.Defs](Defs.lean) · [PlaneLattices.HeckeOperator](HeckeOperator.lean) · [PlaneLattices.LatticeCovers](LatticeCovers.lean) · [PlaneLattices.LatticeFunctions](LatticeFunctions.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 1 | [PlaneLattices/OddEigenform](OddEigenform.lean) → [Classical/ClassicalAdelicCorrespondence](../../../../FiniteCovers/CuspForms/Classical/ClassicalAdelicCorrespondence.lean) |
 | Main.lean | 1 | [PlaneLattices/OddEigenform](OddEigenform.lean) → [LevelOneMaassForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

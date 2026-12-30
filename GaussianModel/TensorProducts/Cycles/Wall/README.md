@@ -16,17 +16,45 @@ One exit from this directory is [OneChart](OneChart.lean), imported by [Cycles/T
 
 [Wall/OneChart](OneChart.lean) → [Tube/StandardLatticeCoordinates](../Tube/StandardLatticeCoordinates.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneChart.lean](OneChart.lean#L184) at line 184
+## Statement of `span_le`
 
-~~~lean
-theorem Slim.off_wall (u : 𝒯.Slim U) (g : 𝒯.Good x) (se : 𝒯.Slim E) (ha : ∀ k ∈ s, 𝒯.IsAge U x (a k)) (hb : ∀ k ∈ s, 𝒯.IsTailHalfBelow U x (b k))
-~~~
+In this directory, [Wall.Basis](Basis.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L23) at line 23
+- $( h : \forall l : \mathsf{Fin} \thinspace n , l \lt j \to \mathsf{real} \thinspace ( t \thinspace l ) \in \mathsf{points} \thinspace c \thinspace s )$
 
-~~~lean
-theorem Label.restrict (l : 𝒯.Label E' w) (k : 𝒯.Label E θ) (le : ∀ i, ∀ p ∈ 𝒯.good i, E i p ≤ E' i p) (g : 𝒯.Good x) (a : 𝒯.Good A) (s : 𝒯.Slim V)
-~~~
+The conclusion is
+
+$$
+\mathsf{span} \thinspace j \thinspace t \le \mathsf{points} \thinspace c \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_le
+    (h : ∀ l : Fin n, l < j → real (t l) ∈ points c s) :
+    span j t ≤ points c s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basis"]
+    m2["Points"]
+    m3["Patch"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Wall.Defs](Defs.lean) · [Wall.Basis](Basis.lean) · [CutsAndConvexity.Points](../../CutsAndConvexity/Points.lean) · [Wall.Patch](Patch.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Horocycle.lean | 1 | [Wall/Restriction](Restriction.lean) → [Cycles/Horocycle](../Horocycle.lean) |
 | LatticesOfEachRank.lean | 1 | [Wall/Patch](Patch.lean) → [Cycles/LatticesOfEachRank](../LatticesOfEachRank.lean) |
 | Tube | 1 | [Wall/OneChart](OneChart.lean) → [Tube/StandardLatticeCoordinates](../Tube/StandardLatticeCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

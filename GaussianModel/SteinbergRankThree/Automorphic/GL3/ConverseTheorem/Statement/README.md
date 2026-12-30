@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fo
 
 [Statement/Main](Main.lean) → [FormsAsCovers/Statement](../../../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_hecke_eq`
 
-~~~lean
-def Forms.SatisfiesClassicalTheorems {k : Type} [Field k] [NumberField k] (F : Forms k) : Prop :=
-~~~
+In a related module on the import path, [ConverseTheorem.RankOne](../../../../../FormsAsCovers/Correspondence/ConverseTheorem/RankOne.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicHypotheses.lean](AdelicHypotheses.lean#L10) at line 10
+- $( v : \mathsf{Place} \thinspace k )$
 
-~~~lean
-structure IsInduced (χ : Fin n → ℤ × ℂ) (Φ : G k n → ℂ) : Prop extends IsSmooth Φ where
-~~~
+The conclusion is
+
+$$
+\exists a \in \mathsf{orderSet} \thinspace 1 \thinspace v \thinspace 1 , \mathsf{hecke} \thinspace v \thinspace 1 = \mathsf{right} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hecke_eq
+    (v : Place k) :
+    ∃ a ∈ orderSet 1 v 1, hecke v 1 = right a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RankOne"]
+    m2["AdelicHypotheses"]
+    m3["ConverseTheorem"]
+    m4["FormsAsCovers.Statement"]
+    m5["GL3.Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.Main](Main.lean) · [ConverseTheorem.RankOne](../../../../../FormsAsCovers/Correspondence/ConverseTheorem/RankOne.lean) · [Statement.AdelicHypotheses](AdelicHypotheses.lean) · [Statement.ConverseTheorem](ConverseTheorem.lean) · [FormsAsCovers.Statement](../../../../../FormsAsCovers/Statement.lean) · [GL3.Statement](../../Statement.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OverRationals | 3 | [Statement/ConverseTheorem](ConverseTheorem.lean) → [OverRationals/AutomorphicInduction](../OverRationals/AutomorphicInduction.lean) |
 | WeilGroupCharacters | 3 | [Statement/ConverseTheorem](ConverseTheorem.lean) → [WeilGroupCharacters/ConverseHypotheses](../../WeilGroupCharacters/ConverseHypotheses.lean) |
 | Basic.lean | 1 | [Statement/LFunctionHypotheses](LFunctionHypotheses.lean) → [ConverseTheorem/Basic](../Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

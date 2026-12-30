@@ -16,17 +16,45 @@ One exit from this directory is [KummerCovers/Existence](KummerCovers/Existence.
 
 [KummerCovers/Existence](KummerCovers/Existence.lean) → [FunctionFieldMaps/Top](../PicardTorsionPairing/FunctionFieldMaps/Top.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KummerCovers/Existence.lean](KummerCovers/Existence.lean#L78) at line 78
+## Statement of `exists_function_with_unique_pole`
 
-~~~lean
-theorem nonempty_cyclicCoverWithGenerator (hC : ClassStatement) (hN : N ≠ 0) (hx : addOrderOf x = N)
-~~~
+In this subtree, [KummerCovers.FundamentalEquality](KummerCovers/FundamentalEquality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-structure Loc : Prop where
-~~~
+The conclusion is
+
+$$
+\exists f : F , \mathsf{ord} \thinspace V \thinspace f \lt 0 \land \forall W : \mathsf{Place} \thinspace k \thinspace F , W \ne V \to 0 \le \mathsf{ord} \thinspace W \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_function_with_unique_pole
+    (V : Place k F) :
+    ∃ f : F, ord V f < 0 ∧ ∀ W : Place k F, W ≠ V → 0 ≤ ord W f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceBelow"]
+    m1["FundamentalEquality"]
+    m2["Unramified"]
+    m3["Genus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KummerCovers.PlaceBelow](KummerCovers/PlaceBelow.lean) · [KummerCovers.FundamentalEquality](KummerCovers/FundamentalEquality.lean) · [KummerCovers.Unramified](KummerCovers/Unramified.lean) · [KummerCovers.Genus](KummerCovers/Genus.lean)
 
 ## Subdirectories
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PicardTorsionPairing | 1 | [KummerCovers/Existence](KummerCovers/Existence.lean) → [FunctionFieldMaps/Top](../PicardTorsionPairing/FunctionFieldMaps/Top.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Completion](Completion.lean), imported by [Ever
 
 [DiscreteValuationExtension/Completion](Completion.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L10) at line 10
+## Statement of `subOf_mono`
 
-~~~lean
-theorem exists_complete (W : Type) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] :
-~~~
+In this directory, [DiscreteValuationExtension.NoetherianOverring](NoetherianOverring.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionOne.lean](DimensionOne.lean#L75) at line 75
+- $( A : \mathsf{Subring} \thinspace K )$
 
-~~~lean
-theorem exists_dimOne (B : Type) [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] (h : ¬ IsField B) :
-~~~
+- $( \mathsf{hA} : \forall r : D , \mathsf{algebraMap} \thinspace D \thinspace K \thinspace r \in A )$
+
+- $\lbrace I \thinspace I^{\prime} : \mathsf{Ideal} \thinspace A \rbrace$
+
+- $( h : I \le I^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{subOf} \thinspace A \thinspace \mathsf{hA} \thinspace I \le \mathsf{subOf} \thinspace A \thinspace \mathsf{hA} \thinspace I^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subOf_mono
+    (A : Subring K)
+    (hA : ∀ r : D, algebraMap D K r ∈ A)
+    {I I' : Ideal A}
+    (h : I ≤ I') :
+    subOf A hA I ≤ subOf A hA I'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoetherianOverring"]
+    m1["DominatingValuationRing"]
+    m2["Idempotent"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DiscreteValuationExtension.NoetherianOverring](NoetherianOverring.lean) · [DiscreteValuationExtension.DominatingValuationRing](DominatingValuationRing.lean) · [BlockStep.Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean)
 
 ## Subdirectories
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [DiscreteValuationExtension/Completion](Completion.lean) → [BlockStep/Idempotent](../../../AllFields/EveryField/BlockStep/Idempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

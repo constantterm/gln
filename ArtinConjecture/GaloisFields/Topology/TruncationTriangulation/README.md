@@ -16,17 +16,47 @@ One exit from this directory is [OrientationInvariance](OrientationInvariance.le
 
 [TruncationTriangulation/OrientationInvariance](OrientationInvariance.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrientationInvariance.lean](OrientationInvariance.lean#L42) at line 42
+## Statement of `card_pos`
 
-~~~lean
-theorem ArtinGalois.SmallTriangulationOrientation.orientInv_holds : ArtinGalois.SmallTriangulationOrientation.OrientInv := by
-~~~
+In this directory, [TruncationTriangulation.FreenessReduction](FreenessReduction.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.NeighbourhoodTriangulation.geometryOfNeighbourhoodTriang_holds : ArtinGalois.NeighbourhoodTriangulation.GeometryOfNeighbourhoodTriang := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{Fintype} . \mathsf{card} \thinspace X . \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_pos
+    (X : Setup K N) :
+    0 < Fintype.card X.ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncationTriangulation"]
+    m1["FreenessReduction"]
+    m2["LatticeVectorStabilizer"]
+    m3["OrientationInvariance"]
+    m4["OrbitRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Triangulation.TruncationTriangulation](../../Statements/Triangulation/TruncationTriangulation.lean) · [TruncationTriangulation.FreenessReduction](FreenessReduction.lean) · [TruncationTriangulation.LatticeVectorStabilizer](LatticeVectorStabilizer.lean) · [TruncationTriangulation.OrientationInvariance](OrientationInvariance.lean) · [TruncationTriangulation.OrbitRepresentatives](OrbitRepresentatives.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeHomology | 2 | [TruncationTriangulation/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) |
 | CapProduct | 1 | [TruncationTriangulation/OrbitRepresentatives](OrbitRepresentatives.lean) → [CapProduct/PrismCochain](../CapProduct/PrismCochain.lean) |
 | ComponentFans | 1 | [TruncationTriangulation/OrientationInvariance](OrientationInvariance.lean) → [ComponentFans/ConeTranslation](../ComponentFans/ConeTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

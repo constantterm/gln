@@ -16,17 +16,46 @@ One exit from this directory is [ResidueField](ResidueField.lean), imported by [
 
 [FinitePlaces/ResidueField](ResidueField.lean) → [HermiteNormalForm/Main](../EigenvectorFromZeros/HermiteNormalForm/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueField.lean](ResidueField.lean#L92) at line 92
+## Statement of `ιr_ker`
 
-~~~lean
-theorem rep_inj : Function.Injective (rep v) := Function.injective_surjInv _
-~~~
+In this directory, [FinitePlaces.ResidueField](ResidueField.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [PartialEulerProduct.lean](PartialEulerProduct.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-theorem euler_more {S S' : Finset (Pl k)} {E : Pl k → ℂ → ℂ} {L : ℂ → ℂ} (hSS : S ⊆ S')
-~~~
+$$
+\mathsf{RingHom} . \mathsf{ker} \thinspace ( \iota r \thinspace v ) = v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ιr_ker :
+    RingHom.ker (ιr v) = v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedFamilyPoleOrders"]
+    m1["ResidueField"]
+    m2["Statement"]
+    m3["SatakeExponents"]
+    m4["Main"]
+    m5["LocallyCompact"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerProductPoles.ClosedFamilyPoleOrders](../../EulerProductPoles/ClosedFamilyPoleOrders.lean) · [FinitePlaces.ResidueField](ResidueField.lean) · [TwistsAndConjugates.Statement](../../TwistsAndConjugates/Statement.lean) · [Background.SatakeExponents](../../Background/SatakeExponents.lean) · [HermiteNormalForm.Main](../EigenvectorFromZeros/HermiteNormalForm/Main.lean) · [Adeles.LocallyCompact](../AdelicAnalysis/Adeles/LocallyCompact.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 1 | [FinitePlaces/ResidueField](ResidueField.lean) → [CongruenceGroups/WeakApproximation](../ConverseTheoremPreliminaries/CongruenceGroups/WeakApproximation.lean) |
 | EigenvectorFromZeros | 1 | [FinitePlaces/ResidueField](ResidueField.lean) → [HermiteNormalForm/Main](../EigenvectorFromZeros/HermiteNormalForm/Main.lean) |
 | NumberFields | 1 | [FinitePlaces/ResidueField](ResidueField.lean) → [ParahoricProjections/BraidParahoricCosets](../../NumberFields/PadicGroups/ParahoricProjections/BraidParahoricCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

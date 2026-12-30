@@ -16,17 +16,42 @@ One exit from this directory is [UpperBound](UpperBound.lean), imported by [Inte
 
 [Ranks/UpperBound](UpperBound.lean) → [Tree/LaminationFrames](../../../Modules/IntersectionNumbers/Tree/LaminationFrames.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UpperBound.lean](UpperBound.lean#L101) at line 101
+## Statement of `mem_order`
 
-~~~lean
-theorem exists_rank_le : ∃ C : ℝ, ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {F : Rooted ι} (L : Label K (ι → Hs) (ι → Γ) (ι → G)) {ψ p},
-~~~
+In this directory, [Ranks.TreeOrderMeasure](TreeOrderMeasure.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L30) at line 30
+The conclusion is
 
-~~~lean
-theorem exists_polynomial : ∃ C : ℝ, ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {F : Rooted ι} (L : Label K (ι → Hs) (ι → Γ) (ι → G)) {ψ p} {h : ι → ℝ},
-~~~
+$$
+b \in F . \mathsf{order} \leftrightarrow b \ne F . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_order :
+    b ∈ F.order ↔ b ≠ F.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TreeOrderMeasure"]
+    m2["SpanningFunctions"]
+    m3["FundamentalDomain"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ranks.Defs](Defs.lean) · [Ranks.TreeOrderMeasure](TreeOrderMeasure.lean) · [Ranks.SpanningFunctions](SpanningFunctions.lean) · [Ranks.FundamentalDomain](FundamentalDomain.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LineBundles | 1 | [Ranks/Main](Main.lean) → [Quotient/TreeTopForm](../../../../LineBundles/IntersectionForm/Quotient/TreeTopForm.lean) |
 | Modules | 1 | [Ranks/UpperBound](UpperBound.lean) → [Tree/LaminationFrames](../../../Modules/IntersectionNumbers/Tree/LaminationFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

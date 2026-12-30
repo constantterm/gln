@@ -16,17 +16,49 @@ One exit from this directory is [Mertens](Mertens.lean), imported by [AllRanks/M
 
 [DegreeOnePrimes/Mertens](Mertens.lean) → [MirrorAutomorphism/ShortDirections](../MirrorAutomorphism/ShortDirections.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Mertens.lean](Mertens.lean#L68) at line 68
+## Statement of `mem_ofNorm`
 
-~~~lean
-theorem frequently_splits : ∃ᶠ q : Nat.Primes in cofinite, SplitsIn F q := fun h => by
-~~~
+In a related module on the import path, [Codes.SplitPrimes](../AmbientModel/Codes/SplitPrimes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeIdeals.lean](PrimeIdeals.lean#L187) at line 187
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_res : ∃ res : 𝓞 F →+* ZMod q, ∀ c : 𝓞 F, ‖g c‖ ≤ 1 ∧ ‖((res c).val : PadicAlgCl q) - g c‖ < 1 := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{ofNorm} \thinspace M \thinspace p \leftrightarrow \mathsf{pnorm} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ofNorm
+    {v} :
+    v ∈ ofNorm M p ↔ pnorm v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrimes"]
+    m1["Mertens"]
+    m2["PrimeIdeals"]
+    m3["Equidistribution"]
+    m4["ShortDirections"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Codes.SplitPrimes](../AmbientModel/Codes/SplitPrimes.lean) · [DegreeOnePrimes.Mertens](Mertens.lean) · [DegreeOnePrimes.PrimeIdeals](PrimeIdeals.lean) · [Hecke.Equidistribution](../../Foundations/Hecke/Equidistribution.lean) · [MirrorAutomorphism.ShortDirections](../MirrorAutomorphism/ShortDirections.lean) · [HodgeClass.Main](../../FormsAsCovers/ShtukaSquare/HodgeClass/Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 4 | [DegreeOnePrimes/PrimeIdeals](PrimeIdeals.lean) → [Growth/CrossingCount](../Growth/CrossingCount.lean) |
 | ShtukaField | 4 | [DegreeOnePrimes/Defs](Defs.lean) → [Refinements/Cyclic](../ShtukaField/Refinements/Cyclic.lean) |
 | MirrorAutomorphism | 3 | [DegreeOnePrimes/Mertens](Mertens.lean) → [MirrorAutomorphism/ShortDirections](../MirrorAutomorphism/ShortDirections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

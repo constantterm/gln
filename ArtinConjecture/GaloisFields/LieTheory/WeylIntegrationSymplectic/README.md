@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WeylIntegrationSymplectic/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `S_monic_deg`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.weylSymplecticInput_holds : ArtinGalois.BaseChangeLemmaOfInputs.WeylSymplecticInput := by
-~~~
+In this directory, [WeylIntegrationSymplectic.WeylDenominator](WeylDenominator.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L35) at line 35
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem decomp {d : ℕ} {F : grp n False → ℂ} (hF : F ∈ WeightFiltrationSpan n d) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{Chebyshev} . S \thinspace \mathbb{C} \thinspace k ) . \mathsf{Monic} \land ( \mathsf{Chebyshev} . S \thinspace \mathbb{C} \thinspace k ) . \mathsf{natDegree} = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma S_monic_deg
+    (k : ℕ) :
+    (Chebyshev.S ℂ k).Monic ∧ (Chebyshev.S ℂ k).natDegree = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadialIdentity"]
+    m1["WeylDenominator"]
+    m2["RadialOperator"]
+    m3["TorusOrthogonality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylIntegrationSymplectic.RadialIdentity](RadialIdentity.lean) · [WeylIntegrationSymplectic.WeylDenominator](WeylDenominator.lean) · [WeylIntegrationSymplectic.RadialOperator](RadialOperator.lean) · [WeylIntegrationSymplectic.TorusOrthogonality](TorusOrthogonality.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [WeylIntegrationSymplectic/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

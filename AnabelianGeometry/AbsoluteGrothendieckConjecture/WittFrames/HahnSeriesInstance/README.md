@@ -16,11 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [HahnSeriesInstance/Main](Main.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `frob_teich`
 
-~~~lean
-theorem in_of (p : ℕ) [Fact p.Prime] (hH : HahnSeriesFieldExistence) (hA : SphericallyCompleteAlgClosedCriterion) : ExistsCompleteCurveInstance p := by
-~~~
+In this directory, [HahnSeriesInstance.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace K ]$
+
+- $[ \mathsf{CharP} \thinspace K \thinspace p ]$
+
+- $( a : K )$
+
+The conclusion is
+
+$$
+\mathsf{frobenius} \thinspace ( \mathsf{teichmuller} \thinspace p \thinspace a ) = \mathsf{teichmuller} \thinspace p \thinspace a^{p}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_teich
+    {K : Type}
+    [CommRing K]
+    [CharP K p]
+    (a : K) :
+    frobenius (teichmuller p a) = teichmuller p a ^ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameKeyLemma.Main"]
+    m1["HahnSeriesInstance.Main"]
+    m2["InstanceStatement"]
+    m3["WittFrames.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrameKeyLemma.Main](../FrameKeyLemma/Main.lean) · [HahnSeriesInstance.Main](Main.lean) · [WittFrames.InstanceStatement](../InstanceStatement.lean) · [WittFrames.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [HahnSeriesInstance/Main](Main.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

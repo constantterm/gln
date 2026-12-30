@@ -16,17 +16,50 @@ One exit from this directory is [IndependentGenericPrimes](IndependentGenericPri
 
 [Fibre/IndependentGenericPrimes](IndependentGenericPrimes.lean) → [TwistedFlags/FamilyPairings](../TwistedFlags/FamilyPairings.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentGenericPrimes.lean](IndependentGenericPrimes.lean#L71) at line 71
+## Statement of `h0_sloped`
 
-~~~lean
-theorem Fitted.meets {S u u' F F'} (h : Fitted P S b ε u A F) (k : Fitted P S b ε u' B F') (l : Light P b H B) :
-~~~
+In this directory, [Fibre.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L37) at line 37
+- $( h : P . \mathsf{Sloped} \thinspace s \thinspace X )$
 
-~~~lean
-theorem hasShare_sections (h : P.Sloped 1 X) (o : IsOpenProfile ψ) (m : mass ψ + 1 ≤ w) : HasShare (P.K w) ψ (P.Γ w X) (rk X) := fun U u =>
-~~~
+- $( l : s \le x )$
+
+The conclusion is
+
+$$
+\mathsf{h0} \thinspace \bot \thinspace X \thinspace x = x \cdot \mathsf{rk} \thinspace X - \mathsf{ht} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h0_sloped
+    (h : P.Sloped s X)
+    (l : s ≤ x) :
+    h0 ⊥ X x = x * rk X - ht X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["IndependentGenericPrimes"]
+    m3["Cells"]
+    m4["Smoothing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Fibre.Defs](Defs.lean) · [Fibre.Basic](Basic.lean) · [Fibre.IndependentGenericPrimes](IndependentGenericPrimes.lean) · [CellTests.Cells](../CellTests/Cells.lean) · [Fit.Smoothing](../Fit/Smoothing.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellTests | 2 | [Fibre/Defs](Defs.lean) → [CellTests/Defs](../CellTests/Defs.lean) |
 | Fit | 1 | [Fibre/Basic](Basic.lean) → [Fit/Smoothing](../Fit/Smoothing.lean) |
 | TwistedFlags | 1 | [Fibre/IndependentGenericPrimes](IndependentGenericPrimes.lean) → [TwistedFlags/FamilyPairings](../TwistedFlags/FamilyPairings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

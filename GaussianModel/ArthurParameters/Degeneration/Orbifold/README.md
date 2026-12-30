@@ -16,17 +16,48 @@ One exit from this directory is [SquareAveraging](SquareAveraging.lean), importe
 
 [Orbifold/SquareAveraging](SquareAveraging.lean) → [ArthurParameters/Main](../../Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareAveraging.lean](SquareAveraging.lean#L7) at line 7
+## Statement of `isQuotientSmoothAt_bot`
 
-~~~lean
-instance goodAveraging : GoodAveraging := by
-~~~
+In this directory, [Orbifold.LiftingCriterion](LiftingCriterion.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `IsQuotientSmoothAt`.
 
-~~~lean
-theorem lefschetz [GoodAveraging] {k : Type} [Field k] [IsAlgClosed k] [Countable k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \thinspace p \thinspace \bot \leftrightarrow \mathsf{Algebra} . \mathsf{IsSmoothAt} \thinspace k \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isQuotientSmoothAt_bot :
+    IsQuotientSmoothAt k p ⊥ ↔ Algebra.IsSmoothAt k p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["LiftingCriterion"]
+    m2["RegularAlong"]
+    m3["SmoothAlong"]
+    m4["BlowUp"]
+    m5["FirstJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.Constructions](../../../Ramanujan/Variety/Dimension/Constructions.lean) · [Orbifold.LiftingCriterion](LiftingCriterion.lean) · [Smooth.RegularAlong](../../../Ramanujan/Variety/Smooth/RegularAlong.lean) · [Smooth.SmoothAlong](../../../Ramanujan/Variety/Smooth/SmoothAlong.lean) · [Orbifold.BlowUp](BlowUp.lean) · [Orbifold.FirstJets](FirstJets.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Orbifold/SquareAveraging](SquareAveraging.lean) → [ArthurParameters/Main](../../Main.lean) |
 | Ramified | 1 | [Orbifold/SquareAveraging](SquareAveraging.lean) → [Ramified/Main](../../Ramified/Main.lean) |
 | ReesDegeneration | 1 | [Orbifold/Defs](Defs.lean) → [ReesDegeneration/Defs](../ReesDegeneration/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

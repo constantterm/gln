@@ -16,17 +16,55 @@ One exit from this directory is [ConstantsAndDenominators](ConstantsAndDenominat
 
 [CompletedBase/ConstantsAndDenominators](ConstantsAndDenominators.lean) → [Endomorphisms/ThetaConsequence](../Endomorphisms/ThetaConsequence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantsAndDenominators.lean](ConstantsAndDenominators.lean#L191) at line 191
+## Statement of `tot_onto`
 
-~~~lean
-theorem growRow_of (hB : BrgRow) : GrowRow := by
-~~~
+In this directory, [CompletedBase.ModelBaseRing](ModelBaseRing.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatFrame.lean](FlatFrame.lean#L129) at line 129
+- $( \mathsf{hS} : \mathsf{Std} \thinspace \Phi \thinspace Z \thinspace c )$
 
-~~~lean
-theorem dscRow_of (hF : FieldRow) (hP : PreRow) (hH : MinimalPolynomialRootsAreSheets) (h3 : ExRow) (h4 : HorRow) (h5 : MulRow) (h1 : HatRow) (h2 : LiftRow)
-~~~
+- $( h : \Phi . \mathsf{Fam} \thinspace l )$
+
+- $( \tau : \Phi . T )$
+
+The conclusion is
+
+$$
+\exists x , \forall i , \Phi . \Psi \thinspace i \thinspace x \thinspace \tau \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tot_onto
+    (hS : Std Φ Z c)
+    (h : Φ.Fam l)
+    (τ : Φ.T) :
+    ∃ x, ∀ i, Φ.Ψ i x τ 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantsAndDenominators"]
+    m1["ModelBaseRing"]
+    m2["MatrixOfLift"]
+    m3["ValueHomomorphism"]
+    m4["FlatFrame"]
+    m5["FilteredModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompletedBase.ConstantsAndDenominators](ConstantsAndDenominators.lean) · [CompletedBase.ModelBaseRing](ModelBaseRing.lean) · [CompletedBase.MatrixOfLift](MatrixOfLift.lean) · [TorsionTower.ValueHomomorphism](../../../MumfordTate/TateForms/GaloisRepresentations/TorsionTower/ValueHomomorphism.lean) · [CompletedBase.FlatFrame](FlatFrame.lean) · [DegreeBounds.FilteredModel](../DegreeBounds/FilteredModel.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscMatrix | 2 | [CompletedBase/ConstantsAndDenominators](ConstantsAndDenominators.lean) → [DiscMatrix/OnePoint](../DiscMatrix/OnePoint.lean) |
 | AnabelianGeometry | 1 | [CompletedBase/Sheets](Sheets.lean) → [Rescaling/EtaleModelOfBase](../../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/EtaleModelOfBase.lean) |
 | Assembly | 1 | [CompletedBase/FlatFrame](FlatFrame.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

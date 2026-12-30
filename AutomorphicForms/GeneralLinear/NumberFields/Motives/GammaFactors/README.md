@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/AllNu
 
 [GammaFactors/Main](Main.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `scale`
 
-~~~lean
-theorem GeneralLinearForms.Link.hodgeFactors : GeneralLinearForms.Link.HodgeFactors :=
-~~~
+In this directory, [GammaFactors.HodgeFactors](HodgeFactors.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeFactors.lean](HodgeFactors.lean#L86) at line 86
+- $( z \thinspace r : \mathbb{C} )$
 
-~~~lean
-theorem hodgeFactors_of (C : ∀ [Ground], Ground.τ.base = Ground.τ.N → ∃ (γ : Germs F R) (σ : Z → Qbar ≃+* Qbar) (T : EquivariantWeilCohomology γ modulus σ fun z => actOp z), FrobeniusCountsPoints T ∧ Ho…
-~~~
+- $( p \thinspace q : \mathbb{N} )$
+
+- $( h : \mathsf{conj} \thinspace r = r )$
+
+The conclusion is
+
+$$
+( r^{( p + q )} )^{-1} \cdot ( z^{p} \cdot \mathsf{conj} \thinspace z^{q} ) = ( z / r )^{p} \cdot \mathsf{conj} \thinspace ( z / r )^{q}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scale
+    (z r : ℂ)
+    (p q : ℕ)
+    (h : conj r = r) :
+    (r ^ (p + q))⁻¹ * (z ^ p * conj z ^ q) = (z / r) ^ p * conj (z / r) ^ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HodgeFactors"]
+    m2["RealPlace"]
+    m3["AbsoluteCover"]
+    m4["Main"]
+    m5["Steps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GammaFactors.Statement](Statement.lean) · [GammaFactors.HodgeFactors](HodgeFactors.lean) · [GammaFactors.RealPlace](RealPlace.lean) · [VarietiesOverRationals.AbsoluteCover](../VarietiesOverRationals/AbsoluteCover.lean) · [GammaFactors.Main](Main.lean) · [BettiHodgeNumbers.Steps](../BettiHodgeNumbers/Steps.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [GammaFactors/Main](Main.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) |
 | BettiHodgeNumbers | 1 | [GammaFactors/HodgeFactors](HodgeFactors.lean) → [BettiHodgeNumbers/Steps](../BettiHodgeNumbers/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Relation](Relation.lean), imported by [Ramanuja
 
 [ConicBundle/Relation](Relation.lean) → [HodgeSign/String](../String.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Relation.lean](Relation.lean#L71) at line 71
+## Statement of `mem_map_iff`
 
-~~~lean
-theorem exists_test [IsDomain W.A] (ne : ∀ j, (y j).val ≠ 0) {D : Q.V.Covering Γ} [D.Smooth] (π : D.Hom C) (e : π.toMap = Q.π) {j : Fin n}
-~~~
+In this directory, [ConicBundle.Projective](Projective.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L62) at line 62
+- $\lbrace a : W . A \rbrace$
 
-~~~lean
-theorem exists_section : ∃ σ : Map W Q.V, σ.Linear ∧ Q.π.comp σ = .id W ∧ (∀ i, σ.form (Q.u i) = 1) ∧ σ.ring (Q.v 0).val = 0 := by
-~~~
+The conclusion is
+
+$$
+Q . \pi . \mathsf{ring} \thinspace a \in P . \mathsf{map} \thinspace Q . \pi . \mathsf{ring} \leftrightarrow a \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_map_iff
+    {a : W.A} :
+    Q.π.ring a ∈ P.map Q.π.ring ↔ a ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Projective"]
+    m2["LargeDegrees"]
+    m3["Smooth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConicBundle.Defs](Defs.lean) · [ConicBundle.Projective](Projective.lean) · [Points.LargeDegrees](../../Variety/Points/LargeDegrees.lean) · [ConicBundle.Smooth](Smooth.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | String.lean | 1 | [ConicBundle/Relation](Relation.lean) → [HodgeSign/String](../String.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

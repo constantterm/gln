@@ -16,17 +16,51 @@ One exit from this directory is [Letter](Letter.lean), imported by [Purity/EdgeL
 
 [Words/Letter](Letter.lean) → [EdgeLemmas/Pure](../Pure.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Letter.lean](Letter.lean#L84) at line 84
+## Statement of `atSeed`
 
-~~~lean
-theorem cells (dp : S.IsDeep) {𝔞 : LevelAlphabet 𝔱 S} (h : 𝔞.HasKatz 𝒪 S) (U : OpenSubgroup S.LevelClassGroup) (g : S.LevelClassGroup) : ∃ l la,
-~~~
+In this directory, [Words.Letter](Letter.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatOverTorus.lean](FlatOverTorus.lean#L59) at line 59
+- $[ \mathsf{Module} . \mathsf{Finite} \thinspace W_{0} \thinspace W ]$
 
-~~~lean
-theorem flat_w {𝔣 : RankInduction₂.Frame W n S} (ν : NumberedSplittingAlgebra 𝔣) (dp : S.IsDeep) {O : Type} [CommRing O] [IsCoef p O] (δ : ArtinAllFields.Pt O (S.Tor (n + 1)) (OO ν.Λ)) (hδ : ∀ i a, δ (o…
-~~~
+Here $\mathbf{N1}$ denotes `MainConjecturePropagation`.
+
+The conclusion is
+
+$$
+\mathsf{MC} . \mathbf{N1} . \mathsf{AtSeed} \thinspace \sigma . B \thinspace ( \mathsf{Sh} . \mathsf{lim} \thinspace \nu . \Lambda ) \thinspace \nu . y . \mathsf{st} \thinspace \sigma . \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem atSeed
+    [Module.Finite W₀ W] :
+    MC.MainConjecturePropagation.AtSeed σ.B (Sh.lim ν.Λ) ν.y.st σ.δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatOffDiscriminant"]
+    m1["Letter"]
+    m2["StageComplex"]
+    m3["Defs"]
+    m4["Pure"]
+    m5["Word"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberedRoots.FlatOffDiscriminant](../../../NumberedRoots/FlatOffDiscriminant.lean) · [Words.Letter](Letter.lean) · [NumberedRoots.StageComplex](../../../NumberedRoots/StageComplex.lean) · [Propagation.Defs](../../../../MainConjecture/Propagation/Defs.lean) · [EdgeLemmas.Pure](../Pure.lean) · [EdgeLemmas.Word](../Word.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Word.lean | 2 | [Words/FlatOverTorus](FlatOverTorus.lean) → [EdgeLemmas/Word](../Word.lean) |
 | Pure.lean | 1 | [Words/Letter](Letter.lean) → [EdgeLemmas/Pure](../Pure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

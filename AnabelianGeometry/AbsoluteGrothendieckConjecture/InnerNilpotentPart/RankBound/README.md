@@ -16,17 +16,48 @@ One exit from this directory is [ClosedGroupPassage](ClosedGroupPassage.lean), i
 
 [RankBound/ClosedGroupPassage](ClosedGroupPassage.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedGroupPassage.lean](ClosedGroupPassage.lean#L39) at line 39
+## Statement of `rk_m1`
 
-~~~lean
-theorem depthThreeInnerClosedGroup_of_uniform (hU : DepthThreeInnerOfUniform p) (hFin : ClosedGroupPolynomialsFinite p) : DepthThreeInnerClosedGroup p := by
-~~~
+In this directory, [RankBound.MagnusCoordinates](MagnusCoordinates.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( u \thinspace v : V )$
 
-~~~lean
-theorem nilpotentPartRankLeTwo_of_steps (p : ℕ) [Fact p.Prime] (hAN : MatrixFamilyRankLeTwo p) (hBAS : BasicProperties₂ p) (hCYC : SenOperatorCyclicRelation p) : NilpotentPartRankLeTwo p :=
-~~~
+- $( a : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mu \thinspace ( u \cdot v ) \thinspace [ a ] = \mu \thinspace u \thinspace [ a ] + \mu \thinspace v \thinspace [ a ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_m1
+    (u v : V)
+    (a : Fin h) :
+    μ (u * v) [a] = μ u [a] + μ v [a]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusDerivative"]
+    m1["MagnusCoordinates"]
+    m2["Idempotent"]
+    m3["RankOnFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankBound.MagnusDerivative](MagnusDerivative.lean) · [RankBound.MagnusCoordinates](MagnusCoordinates.lean) · [CuspRelations.Idempotent](../../DepthTwo/CuspRelations/Idempotent.lean) · [RankBound.RankOnFunctions](RankOnFunctions.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryTheorems.lean | 1 | [RankBound/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | Main.lean | 1 | [RankBound/ClosedGroupPassage](ClosedGroupPassage.lean) → [InnerNilpotentPart/Main](../Main.lean) |
 | TwistedClasses | 1 | [RankBound/FoxModule](FoxModule.lean) → [TwistedClasses/TorsionFibres](../TwistedClasses/TorsionFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

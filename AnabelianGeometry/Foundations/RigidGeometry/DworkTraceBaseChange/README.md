@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [DworkTraceBaseChange/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `mem_wf`
 
-~~~lean
-theorem base_holds : PadicSections.G.GeoOfTrT.Base := by
-~~~
+In this directory, [DworkTraceBaseChange.Injectivity](Injectivity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Injectivity.lean](Injectivity.lean#L65) at line 65
+- $[ \mathsf{Finite} \thinspace k ]$
 
-~~~lean
-theorem injOn [Finite k] (q : ℕ) (hq : q = Nat.card k) (j κ : ℕ) (hκ : 1 ≤ κ) (Fs : Finset k) :
-~~~
+- $( q : \mathbb{N} )$
+
+- $( \mathsf{hq} : q = \mathsf{Nat} . \mathsf{card} \thinspace k )$
+
+- $( c : k )$
+
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`, $\mathbf{N2}$ denotes `TeichmullerWittSubring`.
+
+The conclusion is
+
+$$
+\mathsf{om} . \mathsf{om} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace ( \mathbf{N1} \thinspace k ) \thinspace c ) \in \mathbf{N2} \thinspace k \thinspace \mathsf{om} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wf
+    [Finite k]
+    (q : ℕ)
+    (hq : q = Nat.card k)
+    (c : k) :
+    om.om (algebraMap k (AlgebraicClosure k) c) ∈ TeichmullerWittSubring k om q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreStatements"]
+    m1["Injectivity"]
+    m2["Main"]
+    m3["TraceOverPoints"]
+    m4["FromFibrePoints"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WittLiftTrace.FibreStatements](../../FormalGeometry/WittLiftTrace/FibreStatements.lean) · [DworkTraceBaseChange.Injectivity](Injectivity.lean) · [DworkTraceBaseChange.Main](Main.lean) · [WittLiftTrace.TraceOverPoints](../../FormalGeometry/WittLiftTrace/TraceOverPoints.lean) · [FrobeniusModels.FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DworkTraceBaseChange/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

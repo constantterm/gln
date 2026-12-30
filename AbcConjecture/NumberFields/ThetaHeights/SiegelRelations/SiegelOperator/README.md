@@ -16,17 +16,53 @@ One exit from this directory is [FourierExpansion](FourierExpansion.lean), impor
 
 [SiegelOperator/FourierExpansion](FourierExpansion.lean) → [SiegelBound/CuspDecay](../SiegelBound/CuspDecay.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierExpansion.lean](FourierExpansion.lean#L456) at line 456
+## Statement of `siegel_mem_siegelDomain`
 
-~~~lean
-theorem exists_cuspLift {g M : ℕ} (j : Fin (g + 1))
-~~~
+In this directory, [SiegelOperator.GeneratorLimits](GeneratorLimits.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorLimits.lean](GeneratorLimits.lean#L255) at line 255
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem siegel_minorAt {g : ℕ} (j : Fin (g + 1))
-~~~
+- $\lbrace \tau : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
+
+- $( h \tau : \mathsf{Siegel} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\tau \in \mathsf{siegelDomain} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem siegel_mem_siegelDomain
+    {g : ℕ}
+    {τ : Matrix (Fin g) (Fin g) ℂ}
+    (hτ : Siegel τ) :
+    τ ∈ siegelDomain g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelBound"]
+    m1["GeneratorLimits"]
+    m2["FourierExpansion"]
+    m3["CuspDecay"]
+    m4["ImaginaryPartDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.SiegelBound](../Statements/SiegelBound.lean) · [SiegelOperator.GeneratorLimits](GeneratorLimits.lean) · [SiegelOperator.FourierExpansion](FourierExpansion.lean) · [SiegelBound.CuspDecay](../SiegelBound/CuspDecay.lean) · [SymplecticGroup.ImaginaryPartDeterminant](../SymplecticGroup/ImaginaryPartDeterminant.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SiegelBound | 1 | [SiegelOperator/FourierExpansion](FourierExpansion.lean) → [SiegelBound/CuspDecay](../SiegelBound/CuspDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

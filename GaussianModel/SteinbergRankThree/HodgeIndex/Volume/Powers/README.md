@@ -16,17 +16,49 @@ One exit from this directory is [Classes](Classes.lean), imported by [HodgeIndex
 
 [Powers/Classes](Classes.lean) → [Volume/BogomolovSubsystems](../BogomolovSubsystems.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L43) at line 43
+## Statement of `Variety.exists_big`
 
-~~~lean
-theorem Variety.IsSharp.pad_volume (sharp : V.IsSharp) {η : ℝ} (n : 0 < η) (e : 0 < ε) :
-~~~
+In this directory, [Powers.TermVolumes](TermVolumes.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LawOfLargeNumbers.lean](LawOfLargeNumbers.lean#L42) at line 42
+- $( V : \mathsf{Variety} \thinspace \Omega )$
 
-~~~lean
-theorem walk (z : ∑ a, c a = 0) {t ε : ℝ} (t0 : 0 ≤ t) (l : ∀ a, c a ≤ 0 ∧ e' a ≤ e a ∨ e' a + t * c a < e a) (e0 : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\exists X \thinspace w \thinspace v , V . \mathsf{Width} \thinspace X \thinspace w \land V . \mathsf{HasVolume} \thinspace X \thinspace v \land 0 \lt v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Variety.exists_big
+    (V : Variety Ω) :
+    ∃ X w v, V.Width X w ∧ V.HasVolume X v ∧ 0 < v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BogomolovHulls"]
+    m1["TermVolumes"]
+    m2["Powers"]
+    m3["SerreHodge"]
+    m4["Classes"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Volume.BogomolovHulls](../BogomolovHulls.lean) · [Powers.TermVolumes](TermVolumes.lean) · [FixedSystems.Powers](../../FixedSystems/Powers.lean) · [IntersectionForm.SerreHodge](../../IntersectionForm/SerreHodge.lean) · [Powers.Classes](Classes.lean) · [IntersectionForm.Main](../../IntersectionForm/Main.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BogomolovHulls.lean | 1 | [Powers/Main](Main.lean) → [Volume/BogomolovHulls](../BogomolovHulls.lean) |
 | BogomolovSubsystems.lean | 1 | [Powers/Classes](Classes.lean) → [Volume/BogomolovSubsystems](../BogomolovSubsystems.lean) |
 | Descent | 1 | [Powers/Concavity](Concavity.lean) → [HullGrowth/Layers](../../../Descent/Flat/Hulls/HullGrowth/Layers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

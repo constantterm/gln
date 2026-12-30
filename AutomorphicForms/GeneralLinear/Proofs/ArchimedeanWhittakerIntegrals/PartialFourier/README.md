@@ -16,17 +16,46 @@ One exit from this directory is [TriangularIntegral](TriangularIntegral.lean), i
 
 [PartialFourier/TriangularIntegral](TriangularIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TriangularIntegral.lean](TriangularIntegral.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.St_lin → UnipotentCoordinatesHaarInvariant → UnipotentFoldingHaar := by
-~~~
+In this directory, [PartialFourier.Decay](Decay.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [TriangularInversion.lean](TriangularInversion.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `St_rc`, $\mathbf{N2}$ denotes `PiSchwartzFourierInversion`, $\mathbf{N3}$ denotes `PartialFourierRapidDecay`.
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.St_lin → UnipotentCoordinatesHaarInvariant → PiSchwartzFourierInversion → ArchimedeanRankinSelberg.SchwartzPartialIntegral → ArchimedeanRankinSelberg.SchwartzMulC…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_rc → PiSchwartzFourierInversion → PartialFourierRapidDecay₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["Decay"]
+    m2["SchwartzAndHaar"]
+    m3["TriangularIntegrability"]
+    m4["PartialFourierFubini"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PartialFourier.Continuity](Continuity.lean) · [PartialFourier.Decay](Decay.lean) · [ArchimedeanWhittakerIntegrals.SchwartzAndHaar](../../../ArchimedeanWhittakerIntegrals/SchwartzAndHaar.lean) · [PartialFourier.TriangularIntegrability](TriangularIntegrability.lean) · [SchwartzFunctions.PartialFourierFubini](../../ArchimedeanRankinSelberg/SchwartzFunctions/PartialFourierFubini.lean)
 
 ## Files here
 
@@ -71,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [PartialFourier/SchwartzSection](SchwartzSection.lean) → [WhittakerModel/LinearFormExtension](../../ArchimedeanModels/RealGroups/WhittakerModel/LinearFormExtension.lean) |
 | ArchimedeanRankinSelberg | 1 | [PartialFourier/Decay](Decay.lean) → [SchwartzFunctions/PartialFourierFubini](../../ArchimedeanRankinSelberg/SchwartzFunctions/PartialFourierFubini.lean) |
 | RowReduction | 1 | [PartialFourier/Integrability](Integrability.lean) → [RowReduction/ExtensionByZero](../RowReduction/ExtensionByZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

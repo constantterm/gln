@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/P
 
 [ReductionDimension/Main](Main.lean) → [Prym/SpecialiseTorsion](../../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `residueOrZero_zero`
 
-~~~lean
-theorem finrank_reductionSpan_eq : RCore0_DimRed.{0} :=
-~~~
+In this directory, [ReductionDimension.LowerBound](LowerBound.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningFamily.lean](SpanningFamily.lean#L16) at line 16
+- $( O : \mathbf{N1} \thinspace E )$
 
-~~~lean
-theorem exists_goodFamily_spanning (G : GoodRed E O F Fb) : RDimCut_Family G := by
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{ResidueOrZero}_{3} \thinspace O \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueOrZero_zero
+    (O : ValuationSubring E) :
+    ResidueOrZero₃ O 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UpperBound"]
+    m1["LowerBound"]
+    m2["DimensionFromFamily"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ReductionDimension.UpperBound](UpperBound.lean) · [ReductionDimension.LowerBound](LowerBound.lean) · [ReductionDimension.DimensionFromFamily](DimensionFromFamily.lean) · [ReductionDimension.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCovers | 1 | [ReductionDimension/SpanningFamily](SpanningFamily.lean) → [ReductionOfDerivations/BoundedDerivation](../../../OrdinaryCovers/ReductionOfDerivations/BoundedDerivation.lean) |
 | ReciprocityLaw | 1 | [ReductionDimension/Main](Main.lean) → [Prym/SpecialiseTorsion](../../../../ReciprocityLaw/Prym/SpecialiseTorsion.lean) |
 | ReductionOfForms | 1 | [ReductionDimension/SpanningFamily](SpanningFamily.lean) → [ReductionOfForms/BoundedDerivation](../../ReductionOfForms/BoundedDerivation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

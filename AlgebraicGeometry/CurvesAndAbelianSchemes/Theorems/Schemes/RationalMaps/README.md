@@ -16,17 +16,58 @@ One exit from this directory is [KrullIndeterminacyCodimensionOne](KrullIndeterm
 
 [RationalMaps/KrullIndeterminacyCodimensionOne](KrullIndeterminacyCodimensionOne.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullIndeterminacyCodimensionOne.lean](KrullIndeterminacyCodimensionOne.lean#L172) at line 172
+## Statement of `ringKrullDim_stalk_eq_height`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.RationalMap.exists_specializes_ringKrullDim_le_one_of_not_mem_domain
-~~~
+In this directory, [RationalMaps.KrullIndeterminacyCodimensionOne](KrullIndeterminacyCodimensionOne.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DomainValuationRingStalk.lean](DomainValuationRingStalk.lean#L109) at line 109
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.PartialMap.mem_domain_toRationalMap_of_valuationRing_stalk
-~~~
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsAffineOpen} \thinspace U )$
+
+- $( a : U )$
+
+The conclusion is
+
+$$
+\mathsf{ringKrullDim} \thinspace ( X . \mathsf{presheaf} . \mathsf{stalk} \thinspace ( a : X ) ) = ( \mathsf{hU} . \mathsf{primeIdealOf} \thinspace a ) . \mathsf{asIdeal} . \mathsf{height}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringKrullDim_stalk_eq_height
+    {X : Scheme.{u}}
+    {U : X.Opens}
+    (hU : IsAffineOpen U)
+    (a : U) :
+    ringKrullDim (X.presheaf.stalk (a : X)) = (hU.primeIdealOf a).asIdeal.height
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullIndeterminacy<br/>CodimensionOne"]
+    m2["HartogsExtensionToAffine"]
+    m3["JacobianExistence<br/>OfFiniteBySections"]
+    m4["RationalMapExtension"]
+    m5["JacobianDiagonal<br/>DifferenceOpen"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RationalMaps.KrullIndeterminacyCodimensionOne](KrullIndeterminacyCodimensionOne.lean) · [Normalization.HartogsExtensionToAffine](../Normalization/HartogsExtensionToAffine.lean) · [LineBundles.JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) · [AbelianSchemes.RationalMapExtension](../../AbelianVarieties/AbelianSchemes/RationalMapExtension.lean) · [NeronModels.JacobianDiagonalDifferenceOpen](../../AbelianVarieties/NeronModels/JacobianDiagonalDifferenceOpen.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [RationalMaps/DomainValuationRingStalk](DomainValuationRingStalk.lean) → [SmoothOverDedekind/RegularStalks](../../../../../Functoriality/SmallRank/Schemes/SmoothOverDedekind/RegularStalks.lean) |
 | AnabelianGeometry | 1 | [RationalMaps/DomainValuationRingStalk](DomainValuationRingStalk.lean) → [Jacobians/SmoothIntegralCurves](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/SmoothIntegralCurves.lean) |
 | PartialActions | 1 | [RationalMaps/DomainValuationRingStalk](DomainValuationRingStalk.lean) → [PartialActions/JacobianKrullCodimensionOneImageClosure](../PartialActions/JacobianKrullCodimensionOneImageClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

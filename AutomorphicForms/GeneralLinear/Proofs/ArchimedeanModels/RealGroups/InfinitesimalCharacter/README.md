@@ -16,17 +16,49 @@ One exit from this directory is [LowerRank](LowerRank.lean), imported by [Genera
 
 [InfinitesimalCharacter/LowerRank](LowerRank.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LowerRank.lean](LowerRank.lean#L41) at line 41
+## Statement of `lowerIndex_inj`
 
-~~~lean
-theorem main : FunctionalCoefficientsSmooth → LowerBlockRestrictionSmooth → CapelliFirstRowExpansion → CapelliOperatorRowDeterminant → DetCharacterShiftsDiagonalOperators → St_low := by
-~~~
+In this directory, [InfinitesimalCharacter.RestrictionToBlock](RestrictionToBlock.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries.lean](PrincipalSeries.lean#L113) at line 113
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem main : CapelliOperatorRowDeterminant → DetCharacterShiftsDiagonalOperators → CapelliCommutesWithRightTranslation → PrincipalSeriesInfinitesimalCharacter := by
-~~~
+Here $\mathbf{N1}$ denotes `ArchimedeanModels`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} . \mathsf{lw} \thinspace b : \mathsf{Fin} \thinspace ( 1 + l ) ) = \mathbf{N1} . \mathsf{lw} \thinspace a \leftrightarrow b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowerIndex_inj
+    {a b : Fin l} :
+    (ArchimedeanModels.lw b : Fin (1 + l)) = ArchimedeanModels.lw a ↔ b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerDerivative"]
+    m1["RestrictionToBlock"]
+    m2["LowerRank"]
+    m3["Assembly"]
+    m4["MellinTranslation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InfinitesimalCharacter.WhittakerDerivative](WhittakerDerivative.lean) · [InfinitesimalCharacter.RestrictionToBlock](RestrictionToBlock.lean) · [InfinitesimalCharacter.LowerRank](LowerRank.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [PeelingInduction.MellinTranslation](../PeelingInduction/MellinTranslation.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanBounds | 1 | [InfinitesimalCharacter/InducedRepresentation](InducedRepresentation.lean) → [ArchimedeanBounds/CapelliProducts](../../../ArchimedeanBounds/CapelliProducts.lean) |
 | ArchimedeanParameters | 1 | [InfinitesimalCharacter/InducedRepresentation](InducedRepresentation.lean) → [LocalParameter/CapelliTransposeInverse](../../../ArchimedeanParameters/LocalParameter/CapelliTransposeInverse.lean) |
 | CapelliOperator | 1 | [InfinitesimalCharacter/InducedRepresentation](InducedRepresentation.lean) → [CapelliOperator/ZetaIntegralShift](../CapelliOperator/ZetaIntegralShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

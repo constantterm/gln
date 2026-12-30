@@ -16,17 +16,49 @@ One exit from this directory is [BlockMatrices](BlockMatrices.lean), imported by
 
 [Lattice/BlockMatrices](BlockMatrices.lean) → [TameFamilies/Bipolar](../../Labels/TameFamilies/Bipolar.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockMatrices.lean](BlockMatrices.lean#L104) at line 104
+## Statement of `blockMap_self`
 
-~~~lean
-theorem act_blockMap_smul {c : σ → Cl} {t : ℝ} (e : ‖scalarOp K c‖ = (ℓ : ℝ) ^ (-t)) (M) (k : OrdScalar c := by fun_prop)
-~~~
+In this directory, [Lattice.BlockMatrices](BlockMatrices.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounded.lean](Bounded.lean#L153) at line 153
+- $( a : \forall i , \mathsf{Matrix} \thinspace ( \iota \thinspace i ) \thinspace ( \iota \thinspace i ) \thinspace \mathsf{Cl} )$
 
-~~~lean
-theorem IsOrdLat.exists_lift {W : ∀ i, Submodule 𝕜.int (m i → Cl)} {V : σ → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module 𝕜.int (V i)]
-~~~
+The conclusion is
+
+$$
+\mathsf{blockMap} \thinspace K \thinspace R \thinspace a = \mathsf{ordMap} \thinspace K \thinspace R \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockMap_self
+    (a : ∀ i, Matrix (ι i) (ι i) Cl) :
+    blockMap K R a = ordMap K R a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BlockMatrices"]
+    m2["SupportDisjointness"]
+    m3["Basic"]
+    m4["Bipolar"]
+    m5["SmallForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattice.Defs](Defs.lean) · [Lattice.BlockMatrices](BlockMatrices.lean) · [Adic.SupportDisjointness](../SupportDisjointness.lean) · [Lattice.Basic](Basic.lean) · [TameFamilies.Bipolar](../../Labels/TameFamilies/Bipolar.lean) · [UpperBound.SmallForms](../../Coordinates/Algebraic/UpperBound/SmallForms.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates | 3 | [Lattice/BlockMatrices](BlockMatrices.lean) → [UpperBound/SmallForms](../../Coordinates/Algebraic/UpperBound/SmallForms.lean) |
 | Frames | 1 | [Lattice/BlockMatrices](BlockMatrices.lean) → [PassiveFactor/Semicontinuity](../../Frames/ThickPoints/Rotations/PassiveFactor/Semicontinuity.lean) |
 | Lamination | 1 | [Lattice/SmithNormalForm](SmithNormalForm.lean) → [Functions/HahnBanach](../../Lamination/Functions/HahnBanach.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [SameField/CharactersOfDeterminant](SameField/Ch
 
 [SameField/CharactersOfDeterminant](SameField/CharactersOfDeterminant.lean) → [GlobalIntegral/Gauge](../ForcedZeros/GlobalIntegral/Gauge.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SameField/CharactersOfDeterminant.lean](SameField/CharactersOfDeterminant.lean#L106) at line 106
+## Statement of `mid`
 
-~~~lean
-theorem chi_unr (hb : AdeleComponentProperties k) (hc : AdelicGLComponentProperties k n) {χ : (Ad k)ˣ →* ℂ} (h : IsChar χ) (S : Set (Pl k)) (e : Pl k → ℂ)
-~~~
+In this subtree, [Nonvanishing.LogarithmSeries](Nonvanishing/LogarithmSeries.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerFactorisation/UnipotentInvariance.lean](EulerFactorisation/UnipotentInvariance.lean#L57) at line 57
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem mv {α : Type} (hm : MatApi (Ad k) m) (F : G k m → α) (hF : IsInvariantUnipotentTrivialColumns 0 F) (t : Fin m → (Ad k)ˣ) (u h : G k m) (hu : Uni u) :
-~~~
+- $( h : 1 \lt x )$
+
+The conclusion is
+
+$$
+1 \lt ( 1 + x ) / 2 \land ( 1 + x ) / 2 \lt x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mid
+    {x : ℝ}
+    (h : 1 < x) :
+    1 < (1 + x) / 2 ∧ (1 + x) / 2 < x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorLogarithm"]
+    m1["LogarithmSeries"]
+    m2["SelfPair"]
+    m3["OnTheLine"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nonvanishing.TensorLogarithm](Nonvanishing/TensorLogarithm.lean) · [Nonvanishing.LogarithmSeries](Nonvanishing/LogarithmSeries.lean) · [Nonvanishing.SelfPair](Nonvanishing/SelfPair.lean) · [Nonvanishing.OnTheLine](Nonvanishing/OnTheLine.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ theorem mv {α : Type} (hm : MatApi (Ad k) m) (F : G k m → α) (hF : IsInvaria
 | ArchimedeanParameters | 10 | [TestFunctions/GaugeLastFactor](TestFunctions/GaugeLastFactor.lean) → [WhittakerTestVector/Growth](../ArchimedeanParameters/WhittakerTestVector/Growth.lean) |
 | EigenvectorFromZeros | 9 | [EulerFactorisation/UnipotentInvariance](EulerFactorisation/UnipotentInvariance.lean) → [BandPairing/EigenformPairing](../EigenvectorFromZeros/BandPairing/EigenformPairing.lean) |
 | LocalZetaFunction | 9 | [PairIntegral/UnequalRankCharacters](PairIntegral/UnequalRankCharacters.lean) → [SatakeParameters/CosetValues](../LocalZetaFunction/SatakeParameters/CosetValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

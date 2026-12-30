@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [AdaptedCharacters/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mkExt_f`
 
-~~~lean
-theorem ArtinGalois.EN.nAdapt_holds : ArtinGalois.EN.NAdapt := fun hD hM hB =>
-~~~
+In this directory, [AdaptedCharacters.GaloisConjugates](GaloisConjugates.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleNormCharacters.lean](IdeleNormCharacters.lean#L117) at line 117
+- $( \mathsf{hf} : \mathsf{Ex} \thinspace c \thinspace f )$
 
-~~~lean
-theorem ArtinGalois.IdeleNormCharacters.absT_holds : ArtinGalois.IdeleNormCharacters.NormPowerCharacterExists := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{mkExt} \thinspace \mathsf{hf} ) . f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mkExt_f
+    (hf : Ex c f) :
+    (mkExt hf).f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterExistence"]
+    m1["GaloisConjugates"]
+    m2["ResidueCharacteristic"]
+    m3["Construction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AdaptedCharacters.CharacterExistence](CharacterExistence.lean) · [AdaptedCharacters.GaloisConjugates](GaloisConjugates.lean) · [AdaptedCharacters.ResidueCharacteristic](ResidueCharacteristic.lean) · [AdaptedCharacters.Construction](Construction.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [AdaptedCharacters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | GaloisRepresentations | 1 | [AdaptedCharacters/IdeleNormCharacters](IdeleNormCharacters.lean) → [FrobeniusRoots/Twists](../../GaloisRepresentations/FrobeniusRoots/Twists.lean) |
 | SolubleLayers | 1 | [AdaptedCharacters/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

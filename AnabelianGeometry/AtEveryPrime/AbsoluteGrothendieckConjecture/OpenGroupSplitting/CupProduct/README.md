@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataSplitting
 
 [CupProduct/Main](Main.lean) → [PointExistence/Fullness](../../SenDataSplitting/PointExistence/Fullness.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `fullness_holds_atEveryPrime`
 
-~~~lean
-theorem cup_main_atEveryPrime (hT : TateTwistNoInvariantsAtEveryPrime p) (H1 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
-~~~
+In a related module on the import path, [PointExistence.Fullness](../../SenDataSplitting/PointExistence/Fullness.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightZeroVanishing.lean](WeightZeroVanishing.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `Full_Cut_atEveryPrime`.
 
-~~~lean
-theorem cupProduct_eq_zero_of_weight_zero_atEveryPrime (hT : TateTwistNoInvariantsAtEveryPrime p) (hp2 : 2 ≤ p) {H1 : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fullness_holds_atEveryPrime :
+    Full_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>OpenGroupSplitting.CupProduct.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.PointExistence.Fullness"]
+    m2["WeightZeroVanishing"]
+    m3["Part01"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.OpenGroupSplitting.CupProduct.Main"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.PointExistence.Fullness"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[CupProduct.Main](Main.lean) · [PointExistence.Fullness](../../SenDataSplitting/PointExistence/Fullness.lean) · [CupProduct.WeightZeroVanishing](WeightZeroVanishing.lean) · [FreeBasis.Part01](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/FreeBasis/Part01.lean) · [CupProduct.Main](../../../../AbsoluteGrothendieckConjecture/OpenGroupSplitting/CupProduct/Main.lean) · [PointExistence.Fullness](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/PointExistence/Fullness.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SenDataSplitting | 1 | [CupProduct/Main](Main.lean) → [PointExistence/Fullness](../../SenDataSplitting/PointExistence/Fullness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

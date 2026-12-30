@@ -16,11 +16,46 @@ One exit from this directory is [RowIndependence](RowIndependence.lean), importe
 
 [Independence/RowIndependence](RowIndependence.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RowIndependence.lean](RowIndependence.lean#L104) at line 104
+## Statement of `rowIndependence_holds`
 
-~~~lean
-theorem rowIndependence_holds : IrreducibleMatrixSetStatement := by
-~~~
+In this directory, [Independence.RowIndependence](RowIndependence.lean#L104) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IrreducibleMatrixSetStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowIndependence_holds :
+    IrreducibleMatrixSetStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["RowIndependence"]
+    m2["Part02"]
+    m3["Conditional"]
+    m4["Part08"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveModels.Covers](../../Statements/CurveModels/Covers.lean) · [Independence.RowIndependence](RowIndependence.lean) · [CurveModels.Part02](../../Assembly/CurveModels/Part02.lean) · [CurveModels.Conditional](../../Assembly/CurveModels/Conditional.lean) · [CurveModels.Part08](../../Statements/CurveModels/Part08.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [Independence/RowIndependence](RowIndependence.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

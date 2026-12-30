@@ -16,17 +16,58 @@ One exit from this directory is [Rational](Rational.lean), imported by [MumfordT
 
 [TateForms/Rational](Rational.lean) → [ThetaModels/PeriodLatticeSpan](../../../ThetaModels/PeriodLatticeSpan.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rational.lean](Rational.lean#L112) at line 112
+## Statement of `exists_limit`
 
-~~~lean
-theorem tateForms_rational (core : CoreStatement) [NumberField K] (u : V →+ A)
-~~~
+In this directory, [TateForms.PadicLimit](PadicLimit.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalUniform.lean](RationalUniform.lean#L11) at line 11
+- $( X : \mathsf{GalRep} \thinspace K \thinspace n )$
 
-~~~lean
-theorem tateForms_rational_uniform (core : CoreStatement) [NumberField K] (u : V →+ A)
-~~~
+- $( l : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( \gamma )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists R : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Z} \mathbf{N1} [ l ] , \forall \nu , R . \mathsf{map} \thinspace ( \mathsf{PadicInt} . \mathsf{toZModPow} \thinspace \nu ) = X . r \thinspace ( l^{\nu} ) \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_limit
+    (X : GalRep K n)
+    (l : ℕ)
+    [Fact l.Prime]
+    (γ) :
+    ∃ R : Matrix (Fin n) (Fin n) ℤ_[l], ∀ ν, R.map (PadicInt.toZModPow ν) = X.r (l ^ ν) γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortVectorInBox"]
+    m1["PadicLimit"]
+    m2["Rational"]
+    m3["PeriodLatticeSpan"]
+    m4["HodgeFormCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicSpan.ShortVectorInBox](../../Lattices/PadicSpan/ShortVectorInBox.lean) · [TateForms.PadicLimit](PadicLimit.lean) · [TateForms.Rational](Rational.lean) · [ThetaModels.PeriodLatticeSpan](../../../ThetaModels/PeriodLatticeSpan.lean) · [HodgeTensors.HodgeFormCriterion](../../Motives/HodgeTensors/HodgeFormCriterion.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaModels | 4 | [TateForms/Rational](Rational.lean) → [ThetaModels/PeriodLatticeSpan](../../../ThetaModels/PeriodLatticeSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

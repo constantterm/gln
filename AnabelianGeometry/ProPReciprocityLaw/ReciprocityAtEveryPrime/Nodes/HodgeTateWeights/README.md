@@ -16,17 +16,44 @@ One exit from this directory is [ChevalleyWeilBoundsForEigenforms](ChevalleyWeil
 
 [HodgeTateWeights/ChevalleyWeilBoundsForEigenforms](ChevalleyWeilBoundsForEigenforms.lean) → [Nodes/HodgeTateWeights](../HodgeTateWeights.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChevalleyWeilBoundsForEigenforms.lean](ChevalleyWeilBoundsForEigenforms.lean#L114) at line 114
+## Statement of `exists_bound`
 
-~~~lean
-theorem PuncturedCurve.Filling.finrank_eigenforms [RiemannExistence] {p g g' : ℕ} [Fact p.Prime] {D J : Type} [Group D]
-~~~
+In this directory, [HodgeTateWeights.SerreMapDlogLimit](SerreMapDlogLimit.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClassesFromCompleteCurves.lean](ClassesFromCompleteCurves.lean#L90) at line 90
+The conclusion is
 
-~~~lean
-theorem two_mul_genus_le [RiemannExistence] {x : Fin (k + 1) → D} (free : IsFreeBasis p x) (A : C.Filling U)
-~~~
+$$
+\exists K , \forall a \in \mathsf{regular} \thinspace k \thinspace t . \mathsf{univ} , v \thinspace a \le K \cdot \mathsf{gaussNorm} \thinspace k \thinspace t \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound :
+    ∃ K, ∀ a ∈ regular k t .univ, v a ≤ K * gaussNorm k t a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Differentials<br/>AndHodgeTateMap"]
+    m1["SerreMapDlogLimit"]
+    m2["EquivariantHodgeTateMap"]
+    m3["ChevalleyWeil<br/>BoundsForEigenforms"]
+    m4["HodgeTateWeights"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HodgeTateWeights.DifferentialsAndHodgeTateMap](DifferentialsAndHodgeTateMap.lean) · [HodgeTateWeights.SerreMapDlogLimit](SerreMapDlogLimit.lean) · [HodgeTateWeights.EquivariantHodgeTateMap](EquivariantHodgeTateMap.lean) · [HodgeTateWeights.ChevalleyWeilBoundsForEigenforms](ChevalleyWeilBoundsForEigenforms.lean) · [Nodes.HodgeTateWeights](../HodgeTateWeights.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HodgeTateWeights.lean | 4 | [HodgeTateWeights/ChevalleyWeilBoundsForEigenforms](ChevalleyWeilBoundsForEigenforms.lean) → [Nodes/HodgeTateWeights](../HodgeTateWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

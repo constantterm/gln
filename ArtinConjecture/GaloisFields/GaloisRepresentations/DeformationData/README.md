@@ -16,17 +16,57 @@ One exit from this directory is [FieldConditions](FieldConditions.lean), importe
 
 [DeformationData/FieldConditions](FieldConditions.lean) → [CrystallineDuality/Main](../../PadicHodgeTheory/CrystallineDuality/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldConditions.lean](FieldConditions.lean#L83) at line 83
+## Statement of `fix_adjoin`
 
-~~~lean
-theorem weightsAdmissible (h7 : 7 ≤ p) (d9 : I9 d8) (hcl : d9.Claims) (d10 : AuxiliaryFieldDatum d9) :
-~~~
+In this directory, [DeformationData.ProjectorsAlongTower](ProjectorsAlongTower.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L28) at line 28
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem build (hPF : ProjFacts) (h62 : LemmaB6_2) (h7 : 7 ≤ p) (fd : FiniteDimensional ℚ_[p] E) {δ s : Qb}
-~~~
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Qb} \rbrace$
+
+- $( h : \forall a \in S , g \thinspace a = a )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall x \in \mathbf{N1} . \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace S , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_adjoin
+    {g : AbsGaloisRat}
+    {S : Set Qb}
+    (h : ∀ a ∈ S, g a = a) :
+    ∀ x ∈ IntermediateField.adjoin ℚ S, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightStep"]
+    m1["ProjectorsAlongTower"]
+    m2["ResidueExtension<br/>Properties"]
+    m3["IntermediateStatements"]
+    m4["CyclotomicFixed"]
+    m5["Construction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BasePoint.WeightStep](../BasePoint/WeightStep.lean) · [DeformationData.ProjectorsAlongTower](ProjectorsAlongTower.lean) · [AuxiliaryData.ResidueExtensionProperties](../../NumberFields/AuxiliaryData/ResidueExtensionProperties.lean) · [Deformations.IntermediateStatements](../../Statements/Deformations/IntermediateStatements.lean) · [DeformationData.CyclotomicFixed](CyclotomicFixed.lean) · [DeformationData.Construction](Construction.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [DeformationData/FieldConditions](FieldConditions.lean) → [PadicCharacterModule/CosetRepresentatives](../../ClassFieldTheory/PadicCharacterModule/CosetRepresentatives.lean) |
 | GaloisCohomology | 1 | [DeformationData/FieldConditions](FieldConditions.lean) → [LevelCocycles/SignTwist](../../GaloisCohomology/LevelCocycles/SignTwist.lean) |
 | LFunctions | 1 | [DeformationData/CyclotomicFixed](CyclotomicFixed.lean) → [BrauerInduction/Core](../../LFunctions/BrauerInduction/Core.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

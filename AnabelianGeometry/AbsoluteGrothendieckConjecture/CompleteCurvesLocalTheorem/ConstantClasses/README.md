@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ConstantClasses/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `exists_coeff_one_cu0_ne_zero`
 
-~~~lean
-theorem familyContainsLevel_of_oneCusp (hX : ClosedGroupDataExist₂ p) (hC : ClassesOfPoint p) (hO : OneCaseStatement p) (hPr : TransportsAndPairsExist p) (hT : TransportPreservesMultiplicity p)
-~~~
+In this directory, [ConstantClasses.WedgeLinearTerm](WedgeLinearTerm.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneCusp.lean](OneCusp.lean#L15) at line 15
+- $( D : \mathbf{N1} \thinspace p \thinspace h \thinspace R )$
 
-~~~lean
-theorem oneCusp_of_constantClassHypotheses (H : ConstantClassHypotheses₂ p) (hPd : kernelIsLagrangian p) : One_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `ConstantClassModuloVectorData`.
+
+The conclusion is
+
+$$
+\exists r , \mathsf{PowerSeries} . \mathsf{coeff} \thinspace 1 \thinspace ( D . \mathsf{cu0} \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coeff_one_cu0_ne_zero
+    (D : ConstantClassModuloVectorData p h R) :
+    ∃ r, PowerSeries.coeff 1 (D.cu0 r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WedgeMap"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ConstantClasses.WedgeLinearTerm"]
+    m2["Wedge"]
+    m3["FieldDescent"]
+    m4["OneCusp"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ConstantClasses.WedgeLinearTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Freeness.WedgeMap](../LagrangianKernel/Freeness/WedgeMap.lean) · [ConstantClasses.WedgeLinearTerm](WedgeLinearTerm.lean) · [LagrangianKernel.Wedge](../LagrangianKernel/Wedge.lean) · [Nonpersistence.FieldDescent](../../ConstantClasses/Nonpersistence/FieldDescent.lean) · [ConstantClasses.OneCusp](OneCusp.lean) · [ConstantClasses.WedgeLinearTerm](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ConstantClasses/WedgeLinearTerm.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [ConstantClasses/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
 | SenMatrixAtOrigin | 2 | [ConstantClasses/OneCuspDefs](OneCuspDefs.lean) → [SenMatrixAtOrigin/Main](../SenMatrixAtOrigin/Main.lean) |
 | MarkedCuspVector | 1 | [ConstantClasses/OneCuspDefs](OneCuspDefs.lean) → [MarkedCuspVector/PlanePairing](../MarkedCuspVector/PlanePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

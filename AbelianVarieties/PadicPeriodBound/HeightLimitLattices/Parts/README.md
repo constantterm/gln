@@ -16,17 +16,45 @@ One exit from this directory is [Stage](Stage.lean), imported by [HeightLimitLat
 
 [Parts/Stage](Stage.lean) → [LevelData/FiniteModelExists](../LevelData/FiniteModelExists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stage.lean](Stage.lean#L93) at line 93
+## Statement of `gg_iff`
 
-~~~lean
-theorem last_eq (hM : ∀ p, Mb p ∣ N₀) (g : (Matrix (Fin n) (Fin n) (ZMod N₀))ˣ) {e e' Ψ : (Fin m → Fin n) → ZMod N₀}
-~~~
+In this directory, [Parts.Part01](Part01.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L110) at line 110
+- $( v \thinspace v^{\prime} : R \to S )$
 
-~~~lean
-theorem unif_digits [Fintype Ω] [Fintype R] [Fintype Γ] [NeZero N] [NeZero lam] (hN : N₀ = N * lam ^ I) (ρ₀ : R)
-~~~
+The conclusion is
+
+$$
+v = v^{\prime} \leftrightarrow v \thinspace \rho_{1} = v^{\prime} \thinspace \rho_{1} \land \mathsf{gg} \thinspace \eta \thinspace \rho_{1} \thinspace u \thinspace v = \mathsf{gg} \thinspace \eta \thinspace \rho_{1} \thinspace u \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gg_iff
+    (v v' : R → S) :
+    v = v' ↔ v ρ₁ = v' ρ₁ ∧ gg η ρ₁ u v = gg η ρ₁ u v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LetterChains"]
+    m1["Part01"]
+    m2["Part02"]
+    m3["ChangeOfBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Partitions.LetterChains](../Partitions/LetterChains.lean) · [Parts.Part01](Part01.lean) · [Parts.Part02](Part02.lean) · [Partitions.ChangeOfBasis](../Partitions/ChangeOfBasis.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GradedLattices | 1 | [Parts/Rows](Rows.lean) → [GradedLattices/LongChainStatements](../../GradedLattices/LongChainStatements.lean) |
 | JetGap | 1 | [Parts/Part03](Part03.lean) → [Gap/LevelEstimates](../../JetGap/Gap/LevelEstimates.lean) |
 | LevelData | 1 | [Parts/Stage](Stage.lean) → [LevelData/FiniteModelExists](../LevelData/FiniteModelExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

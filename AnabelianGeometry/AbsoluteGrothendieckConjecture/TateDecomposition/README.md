@@ -16,17 +16,49 @@ One exit from this directory is [UnitDescent](UnitDescent.lean), imported by [Se
 
 [TateDecomposition/UnitDescent](UnitDescent.lean) → [TateSenDescent/Descent](../SenDataFromTilt/TateSenDescent/Descent.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitDescent.lean](UnitDescent.lean#L100) at line 100
+## Statement of `gamma_mem_subring_of_tateDecompositionHyp`
 
-~~~lean
-theorem unitNearOneDescent_holds : unitNearOneDescent := by
-~~~
+In this directory, [TateDecomposition.Components](Components.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L25) at line 25
+- $( h : \mathbf{N1} \thinspace p \thinspace m \thinspace u \thinspace S \thinspace A \thinspace \zeta \thinspace \gamma \thinspace r \thinspace \rho \thinspace C_{2} )$
 
-~~~lean
-theorem basis_change_one_add_pi_pow : basisChangeOneAddPiPow := by
-~~~
+Here $\mathbf{N1}$ denotes `tateDecompositionHyp`.
+
+The conclusion is
+
+$$
+\forall a \in A , \gamma \thinspace a \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gamma_mem_subring_of_tateDecompositionHyp
+    (h : tateDecompositionHyp p m u S A ζ γ r ρ C₂) :
+    ∀ a ∈ A, γ a ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateDecomposition<br/>Statement"]
+    m1["Components"]
+    m2["TateOperator"]
+    m3["FieldDecomposition"]
+    m4["UnitDescent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AbsoluteGrothendieckConjecture.TateDecompositionStatement](../TateDecompositionStatement.lean) · [TateDecomposition.Components](Components.lean) · [TateDecomposition.TateOperator](TateOperator.lean) · [CharacteristicP.FieldDecomposition](../SenDataFromTilt/CharacteristicP/FieldDecomposition.lean) · [TateDecomposition.UnitDescent](UnitDescent.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenDataFromTilt | 4 | [TateDecomposition/UnitDescent](UnitDescent.lean) → [TateSenDescent/Descent](../SenDataFromTilt/TateSenDescent/Descent.lean) |
 | PadicPeriodAnalysis | 1 | [TateDecomposition/Main](Main.lean) → [BoundedMatrices/Descent](../PadicPeriodAnalysis/BoundedMatrices/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [CharactersAndRanks](CharactersAndRanks.lean), i
 
 [LocalParameters/CharactersAndRanks](CharactersAndRanks.lean) → [Global/Local](../../../EveryField/MainConjecture/Descent/Global/Local.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharactersAndRanks.lean](CharactersAndRanks.lean#L87) at line 87
+## Statement of `parameterCharacter_shift`
 
-~~~lean
-theorem unlinked_rec_and_rkP_le_sum (good : ρ.Good) {M} (s : AutomorphicTensorProduct.IsUnlinkedSegmentProduct (cl ρ) M) (card : (supp (cl ρ)).card = n) :
-~~~
+In this directory, [LocalParameters.CharactersAndRanks](CharactersAndRanks.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathbb{R} )$
+
+- $( \varphi : \mathbf{N1} . \mathsf{Par} \thinspace x )$
+
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`.
+
+The conclusion is
+
+$$
+\mathsf{chP} \thinspace x \thinspace ( \mathsf{shift} \thinspace c \thinspace \varphi ) \thinspace g = \mathsf{chP} \thinspace x \thinspace \varphi \thinspace g \cdot \mathsf{nrm} \thinspace x . k \thinspace x . P \thinspace c \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parameterCharacter_shift
+    (c : ℝ)
+    (φ : WeilDeligneTheory.Par x)
+    (g : G) :
+    chP x (shift c φ) g = chP x φ g * nrm x.k x.P c g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentParameters"]
+    m1["CharactersAndRanks"]
+    m2["WeilDeligneTwists"]
+    m3["PolarizedPairs"]
+    m4["Local"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TotallyRealFunctoriality.SegmentParameters](../../../../../Functoriality/SmallRank/AutomorphicForms/TotallyRealFunctoriality/SegmentParameters.lean) · [LocalParameters.CharactersAndRanks](CharactersAndRanks.lean) · [LocalGlobal.WeilDeligneTwists](../../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [PotentialAutomorphy.PolarizedPairs](../../../../../Functoriality/SmallRank/GaloisRepresentations/PotentialAutomorphy/PolarizedPairs.lean) · [Global.Local](../../../EveryField/MainConjecture/Descent/Global/Local.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [LocalParameters/CharactersAndRanks](CharactersAndRanks.lean) → [Global/Local](../../../EveryField/MainConjecture/Descent/Global/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankinSelberg/Te
 
 [Divisibility/Main](Main.lean) → [TestVectors/Main](../TestVectors/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `mul_mem_shell`
 
-~~~lean
-theorem exists_clears {f : Eigenform F} (R : Space f) {S : Finset (Place F)} (l : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) :
-~~~
+In this directory, [Divisibility.Shifts](Shifts.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shifts.lean](Shifts.lean#L132) at line 132
+- $\lbrace t \thinspace y : \mathsf{Idele} \thinspace F \rbrace$
 
-~~~lean
-theorem Small.lintegral_le (a : Small S Ω J) (p : 0 < s.re) : ∃ C ≠ ⊤, ∀ k ∈ Ω, ∫⁻ y, ‖body S J χ s k y‖ₑ ≤ C := by
-~~~
+- $( m : t \in \mathsf{unitsOff} \thinspace S )$
+
+The conclusion is
+
+$$
+t \cdot y \in \mathsf{shell} \thinspace S \leftrightarrow y \in \mathsf{shell} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_shell
+    {t y : Idele F}
+    (m : t ∈ unitsOff S) :
+    t * y ∈ shell S ↔ y ∈ shell S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateConvergence"]
+    m1["Shifts"]
+    m2["EulerUnramified<br/>Computation"]
+    m3["ShiftPolynomial"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StandardLFunction.TateConvergence](../../StandardLFunction/TateConvergence.lean) · [Divisibility.Shifts](Shifts.lean) · [TestVectors.EulerUnramifiedComputation](../TestVectors/EulerUnramifiedComputation.lean) · [Vectors.ShiftPolynomial](../../Vectors/ShiftPolynomial.lean) · [Divisibility.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 1 | [Divisibility/Main](Main.lean) → [GodementJacquet/RealFactor](../../../../SteinbergRankThree/Automorphic/GodementJacquet/RealFactor.lean) |
 | TestVectors | 1 | [Divisibility/Main](Main.lean) → [TestVectors/Main](../TestVectors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

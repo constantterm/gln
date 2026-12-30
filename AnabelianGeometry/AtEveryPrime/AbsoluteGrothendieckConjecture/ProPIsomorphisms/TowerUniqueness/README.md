@@ -16,17 +16,49 @@ One exit from this directory is [Rigidity](Rigidity.lean), imported by [Absolute
 
 [TowerUniqueness/Rigidity](Rigidity.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rigidity.lean](Rigidity.lean#L46) at line 46
+## Statement of `towerRigidity_of_hypotheses_atEveryPrime`
 
-~~~lean
-theorem towerRigidity_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : TowerRigidityAtEveryPrime p := by
-~~~
+In this directory, [TowerUniqueness.Rigidity](Rigidity.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L34) at line 34
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem tower_uniqueness_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : Uniqueness₂AtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `TowerRigidityAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerRigidity_of_hypotheses_atEveryPrime
+    (h : InAtEveryPrime p) :
+    TowerRigidityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.TowerUniqueness.Rigidity"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.TowerUniqueness.Rigidity"]
+    m3["CoordinateChange"]
+    m4["Deductions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPIsomorphisms.Statement](../Statement.lean) · [TowerUniqueness.Rigidity](Rigidity.lean) · [TowerUniqueness.Rigidity](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/TowerUniqueness/Rigidity.lean) · [ActionOnTower.CoordinateChange](../../TowersAndLogarithmicForms/ActionOnTower/CoordinateChange.lean) · [ProPIsomorphisms.Deductions](../Deductions.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deductions.lean | 1 | [TowerUniqueness/Rigidity](Rigidity.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | FormRatios | 1 | [TowerUniqueness/Uniqueness](Uniqueness.lean) → [FormRatios/Main](../FormRatios/Main.lean) |
 | SmoothCurveNoNode | 1 | [TowerUniqueness/Uniqueness](Uniqueness.lean) → [Assembly/TowerEmbedding](../../SmoothCurveNoNode/Assembly/TowerEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

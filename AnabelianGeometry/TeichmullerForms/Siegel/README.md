@@ -16,17 +16,49 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Anab
 
 [Siegel/Continuity](Continuity.lean) → [TeichmullerForms/Assembly](../Assembly.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L65) at line 65
+## Statement of `exists_realTheta_ne_zero`
 
-~~~lean
-theorem continuity : Continuity p n := by
-~~~
+In this directory, [Siegel.Transformation](Transformation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Immersion.lean](Immersion.lean#L11) at line 11
+- $( h \tau : \tau \in \mathsf{upperHalfSpace} \thinspace n )$
 
-~~~lean
-theorem immersion : Immersion p n := by
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{realTheta} \thinspace \tau \thinspace y \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_realTheta_ne_zero
+    (hτ : τ ∈ upperHalfSpace n) :
+    ∃ y, realTheta τ y ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Means"]
+    m1["Transformation"]
+    m2["Product"]
+    m3["Uniqueness"]
+    m4["Conjugate"]
+    m5["HeckeTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.Means](Theta/Means.lean) · [Siegel.Transformation](Transformation.lean) · [Theta.Product](Theta/Product.lean) · [Siegel.Uniqueness](Uniqueness.lean) · [Galois.Conjugate](Galois/Conjugate.lean) · [Siegel.HeckeTranslates](HeckeTranslates.lean)
 
 ## Subdirectories
 
@@ -97,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Prym | 13 | [Siegel/Basic](Basic.lean) → [Prym/Monodromy](../Prym/Monodromy.lean) |
 | Hecke | 9 | [Siegel/Continuity](Continuity.lean) → [Hecke/Main](../Hecke/Main.lean) |
 | Transfer | 5 | [Siegel/Statement](Statement.lean) → [Transfer/Statement](../Transfer/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

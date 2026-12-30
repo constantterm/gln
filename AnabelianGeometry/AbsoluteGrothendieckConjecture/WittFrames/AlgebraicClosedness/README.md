@@ -16,17 +16,47 @@ One exit from this directory is [AbsoluteValueUniqueness](AbsoluteValueUniquenes
 
 [AlgebraicClosedness/AbsoluteValueUniqueness](AbsoluteValueUniqueness.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteValueUniqueness.lean](AbsoluteValueUniqueness.lean#L37) at line 37
+## Statement of `spectralNorm_sub_comm`
 
-~~~lean
-theorem uniqueness_holds₂ : Uniqueness₂ := by
-~~~
+In this directory, [AlgebraicClosedness.ResidueLift](ResidueLift.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicallyClosed.lean](AlgebraicallyClosed.lean#L89) at line 89
+- $( x \thinspace y : L )$
 
-~~~lean
-theorem sphericallyCompleteIsAlgClosed_holds : SphericallyCompleteAlgClosedCriterion := by
-~~~
+The conclusion is
+
+$$
+\mathsf{spectralNorm} \thinspace K \thinspace L \thinspace ( x - y ) = \mathsf{spectralNorm} \thinspace K \thinspace L \thinspace ( y - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spectralNorm_sub_comm
+    (x y : L) :
+    spectralNorm K L (x - y) = spectralNorm K L (y - x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ResidueLift"]
+    m2["AlgebraicallyClosed"]
+    m3["Main"]
+    m4["AbsoluteValueUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlgebraicClosedness.Basic](Basic.lean) · [AlgebraicClosedness.ResidueLift](ResidueLift.lean) · [AlgebraicClosedness.AlgebraicallyClosed](AlgebraicallyClosed.lean) · [WittFrames.Main](../Main.lean) · [AlgebraicClosedness.AbsoluteValueUniqueness](AbsoluteValueUniqueness.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [AlgebraicClosedness/AbsoluteValueUniqueness](AbsoluteValueUniqueness.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ShortIntervals](ShortIntervals.lean), imported 
 
 [Limit/ShortIntervals](ShortIntervals.lean) → [Sheet/Limit](../Limit.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ShortIntervals.lean](ShortIntervals.lean#L72) at line 72
+## Statement of `IsBumpCurve.exists_precurve`
 
-~~~lean
-theorem of_short (short : ∀ η > 0, ∃ θ > 0, ∀ c, Weil.IsTest c → 0 ≤ c → (∀ v, c v ≠ 0 → |v| ≤ θ) →
-~~~
+In this directory, [Limit.Extension](Extension.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L155) at line 155
+- $( h : \mathsf{IsBumpCurve} \thinspace V \thinspace B \thinspace Z )$
 
-~~~lean
-theorem cut_thin (hη : 0 < η) : ∃ θ > 0, ∀ c, Weil.IsTest c → 0 ≤ c → (∀ v, c v ≠ 0 → |v| ≤ θ) →
-~~~
+The conclusion is
+
+$$
+\exists S , \mathsf{IsPrecurve} \thinspace V \thinspace 1 \thinspace S \land \forall \lbrace D \rbrace , \mathsf{IsBump} \thinspace D \to S \thinspace D = Z \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBumpCurve.exists_precurve
+    (h : IsBumpCurve V B Z) :
+    ∃ S, IsPrecurve V 1 S ∧ ∀ {D}, IsBump D → S D = Z D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fermat"]
+    m1["Extension"]
+    m2["Approximation"]
+    m3["Density"]
+    m4["ShortIntervals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeakCurve.Fermat](../../WeakCurve/Fermat.lean) · [Limit.Extension](Extension.lean) · [Divisor.Approximation](../../Divisor/Approximation.lean) · [Construction.Density](../../../BaseCurve/Construction/Density.lean) · [Limit.ShortIntervals](ShortIntervals.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Limit.lean | 2 | [Limit/ShortIntervals](ShortIntervals.lean) → [Sheet/Limit](../Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

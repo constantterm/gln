@@ -16,17 +16,49 @@ One exit from this directory is [FinitePullback](FinitePullback.lean), imported 
 
 [FrobeniusGrading/FinitePullback](FinitePullback.lean) → [Orbifold/FiniteCover](../../../ArthurParameters/Degeneration/Orbifold/FiniteCover.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePullback.lean](FinitePullback.lean#L101) at line 101
+## Statement of `cyc_of_isMax`
 
-~~~lean
-theorem degreeOn_pull_of_finite (z : X.generic ∈ C.Z) (h : t ∈ C.below ρ 1) :
-~~~
+In this directory, [FrobeniusGrading.Grading](Grading.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Grading.lean](Grading.lean#L202) at line 202
+- $( h : \mathsf{IsMax} \thinspace x )$
 
-~~~lean
-theorem Hom.pull_cyc [D.Smooth] [Y.Integral] (f : D.Hom C) {y : Y.Point} (h : f.pt y = x) (I : y.ideal = x.ideal.map f.ring)
-~~~
+The conclusion is
+
+$$
+C . \mathsf{cyc} \thinspace \rho \thinspace x = C . \mathsf{gen} \thinspace \rho \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_of_isMax
+    (h : IsMax x) :
+    C.cyc ρ x = C.gen ρ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerm"]
+    m1["Grading"]
+    m2["Basic"]
+    m3["FinitePullback"]
+    m4["ProjectiveBundle"]
+    m5["SupersingularCycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusGrading.LeadingTerm](LeadingTerm.lean) · [FrobeniusGrading.Grading](Grading.lean) · [Degree.Basic](../Degree/Basic.lean) · [FrobeniusGrading.FinitePullback](FinitePullback.lean) · [BlowUp.ProjectiveBundle](../BlowUp/ProjectiveBundle.lean) · [Primitive.SupersingularCycles](../../Primitive/SupersingularCycles.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowUp | 1 | [FrobeniusGrading/Grading](Grading.lean) → [BlowUp/ProjectiveBundle](../BlowUp/ProjectiveBundle.lean) |
 | GramIntersectionMatrix | 1 | [FrobeniusGrading/Grading](Grading.lean) → [Chern/ChernCharacter](../../GramIntersectionMatrix/Chern/ChernCharacter.lean) |
 | HodgeSign | 1 | [FrobeniusGrading/Grading](Grading.lean) → [HodgeSign/PrimitiveEigenvector](../../HodgeSign/PrimitiveEigenvector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

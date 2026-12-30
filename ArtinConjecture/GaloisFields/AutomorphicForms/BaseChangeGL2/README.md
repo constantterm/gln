@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [BaseChangeGL2/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `inv_add`
 
-~~~lean
-theorem ArtinGalois.ConverseTheoremRankAtLeastTwo.galoisBaseChangeOfConverseGeTwo_holds : ArtinGalois.ConverseTheoremRankAtLeastTwo.GaloisBaseChangeOfConverseGeTwo := by
-~~~
+In this directory, [BaseChangeGL2.InertiaInvariantsOfSums](InertiaInvariantsOfSums.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankTwo.lean](RankTwo.lean#L12) at line 12
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem rank_two (hM : Main) (hB : Base) (hOps : Ops) (hFS : FunSum) (hConv : ArtinGalois.ConverseTheoremRankAtLeastTwo.ConverseTheoremRankGeTwo) (hRamanujanRealPlaceRational : RamanujanRealPlaceRational)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace d : \mathsf{Bool} \to \mathbb{N} \rbrace$
+
+- $\lbrace V : \forall b , \mathsf{WD} \thinspace x \thinspace ( d \thinspace b ) \rbrace$
+
+- $\lbrace U : \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $( h : \mathsf{WD} . \mathsf{IsSum} \thinspace V \thinspace 0 \thinspace U )$
+
+- $( \mathsf{hV} : \forall b , ( V \thinspace b ) . \mathsf{inv} = \bot )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+U . \mathsf{inv} = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_add
+    {x : LocalCorrespondence.LF}
+    {n : ℕ}
+    {d : Bool → ℕ}
+    {V : ∀ b, WD x (d b)}
+    {U : WD x n}
+    (h : WD.IsSum V 0 U)
+    (hV : ∀ b, (V b).inv = ⊥) :
+    U.inv = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["InertiaInvariantsOfSums"]
+    m2["SumOfFamilies"]
+    m3["ConverseTheorem"]
+    m4["RemoveSummand"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IsobaricExponents.Main](../IsobaricExponents/Main.lean) · [BaseChangeGL2.InertiaInvariantsOfSums](InertiaInvariantsOfSums.lean) · [SolvableTowerCompatibility.SumOfFamilies](../SolvableTowerCompatibility/SumOfFamilies.lean) · [BaseChange.ConverseTheorem](../../Statements/BaseChange/ConverseTheorem.lean) · [BaseChangeGL2.RemoveSummand](RemoveSummand.lean)
 
 ## Files here
 
@@ -60,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [BaseChangeGL2/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Assembly | 1 | [BaseChangeGL2/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

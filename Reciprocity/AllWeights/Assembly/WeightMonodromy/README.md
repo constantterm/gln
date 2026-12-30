@@ -16,17 +16,47 @@ One exit from this directory is [AllPrimes](AllPrimes.lean), imported by [Assemb
 
 [WeightMonodromy/AllPrimes](AllPrimes.lean) → [MainTheorems/AllTheoremsAndComplements](../MainTheorems/AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllPrimes.lean](AllPrimes.lean#L10) at line 10
+## Statement of `NS_C_eq_zero`
 
-~~~lean
-theorem whole : OverPAdicFields ∧ JannsenOverPAdicFields ∧ PureAtAllPlaces ∧ JannsenOverNumberFields ∧
-~~~
+In this directory, [WeightMonodromy.JannsenPadicFields](JannsenPadicFields.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JannsenNumberFields.lean](JannsenNumberFields.lean#L6) at line 6
+- $( z : \mathsf{Bcris} \thinspace p )$
 
-~~~lean
-theorem jannsenOverNumberFields (del : DelignePurity) : JannsenOverNumberFields :=
-~~~
+The conclusion is
+
+$$
+\mathsf{BstMonodromy} \thinspace ( \mathsf{Polynomial} . C \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NS_C_eq_zero
+    (z : Bcris p) :
+    BstMonodromy (Polynomial.C z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PurityInvariance"]
+    m1["JannsenPadicFields"]
+    m2["JannsenWeight<br/>Monodromy.Statement"]
+    m3["DeRhamComparison.<br/>Statement"]
+    m4["JannsenFromDeRham"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JannsenWeightMonodromy.PurityInvariance](../../PadicHodgeTheory/JannsenWeightMonodromy/PurityInvariance.lean) · [WeightMonodromy.JannsenPadicFields](JannsenPadicFields.lean) · [JannsenWeightMonodromy.Statement](../../PadicHodgeTheory/JannsenWeightMonodromy/Statement.lean) · [DeRhamComparison.Statement](../../PadicHodgeTheory/DeRhamComparison/Statement.lean) · [WeightMonodromy.JannsenFromDeRham](JannsenFromDeRham.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 4 | [WeightMonodromy/AllPrimes](AllPrimes.lean) → [MainTheorems/AllTheoremsAndComplements](../MainTheorems/AllTheoremsAndComplements.lean) |
 | PadicHodgeTheory | 1 | [WeightMonodromy/JannsenFromDeRham](JannsenFromDeRham.lean) → [JannsenWeightMonodromy/Main](../../PadicHodgeTheory/JannsenWeightMonodromy/Main.lean) |
 | Results | 1 | [WeightMonodromy/AllPrimes](AllPrimes.lean) → [PureRepresentations/Assembly](../../../../Results/Clauses/GaloisRepresentations/PureRepresentations/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

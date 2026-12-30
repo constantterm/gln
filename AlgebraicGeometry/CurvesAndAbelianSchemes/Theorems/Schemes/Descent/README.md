@@ -16,17 +16,52 @@ One exit from this directory is [ProperFiniteTypeModel](ProperFiniteTypeModel.le
 
 [Descent/ProperFiniteTypeModel](ProperFiniteTypeModel.lean) → [GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel](../GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProperFiniteTypeModel.lean](ProperFiniteTypeModel.lean#L188) at line 188
+## Statement of `comp_eq`
 
-~~~lean
-theorem AlgebraicGeometry.IsProper.exists_fg_subalgebra_of_isProper_pullback_snd
-~~~
+In this directory, [Descent.LineBundleDirectLimit](LineBundleDirectLimit.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatedFiniteTypeModel.lean](SeparatedFiniteTypeModel.lean#L267) at line 267
+- $( a \thinspace b : \iota )$
 
-~~~lean
-theorem AlgebraicGeometry.IsSeparated.exists_fg_subalgebra_of_isSeparated_pullback_snd
-~~~
+- $( h : a \le b )$
+
+The conclusion is
+
+$$
+( g \thinspace b ) . \mathsf{comp} \thinspace ( \varphi \thinspace a \thinspace b \thinspace h ) = g \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq
+    (a b : ι)
+    (h : a ≤ b) :
+    (g b).comp (φ a b h) = g a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["LineBundleDirectLimit"]
+    m2["Monoidal"]
+    m3["SectionsTensor"]
+    m4["LineBundle<br/>AlgebraicExtension"]
+    m5["RigidifiedLine<br/>BundleDirectLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Descent.LineBundleDirectLimit](LineBundleDirectLimit.lean) · [SheafOfModules.Monoidal](../../../Definitions/SheafOfModules/Monoidal.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [Descent.LineBundleAlgebraicExtension](LineBundleAlgebraicExtension.lean) · [Descent.RigidifiedLineBundleDirectLimit](RigidifiedLineBundleDirectLimit.lean)
 
 ## Files here
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NoetherianApproximation | 5 | [Descent/ProperFiniteTypeModel](ProperFiniteTypeModel.lean) → [NoetherianApproximation/ProperFlatModel](../NoetherianApproximation/ProperFlatModel.lean) |
 | GroupLawDescent | 4 | [Descent/ProperFiniteTypeModel](ProperFiniteTypeModel.lean) → [GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel](../GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel.lean) |
 | RigidifiedLineBundles | 3 | [Descent/RigidifiedLineBundleDirectLimit](RigidifiedLineBundleDirectLimit.lean) → [RigidifiedLineBundles/PicardTrivialLocusFinitePresentation](../RigidifiedLineBundles/PicardTrivialLocusFinitePresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

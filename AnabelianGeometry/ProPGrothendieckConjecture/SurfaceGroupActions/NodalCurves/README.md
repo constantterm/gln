@@ -16,17 +16,50 @@ One exit from this directory is [FunctionFields/Norm](FunctionFields/Norm.lean),
 
 [FunctionFields/Norm](FunctionFields/Norm.lean) → [SurfaceGroupActions/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFields/Norm.lean](FunctionFields/Norm.lean#L208) at line 208
+## Statement of `inv_mem_and_residue_eq_zero_of_not_mem`
 
-~~~lean
-theorem functionAndNormValues : FunctionAndNormValues₂ := by
-~~~
+In this subtree, [Regions.Nodes](Regions/Nodes.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussValuation/Prolongation.lean](GaussValuation/Prolongation.lean#L223) at line 223
+- $\lbrace z : K \rbrace$
 
-~~~lean
-theorem gb3_of_ga1 : GaussValueGroupApproximation → DegreesAndIntegralBasis := by
-~~~
+- $( \mathsf{hz} : z \notin O )$
+
+The conclusion is
+
+$$
+z \ne 0 \land z^{-1} \in O \land \pi \thinspace z^{-1} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_and_residue_eq_zero_of_not_mem
+    {z : K}
+    (hz : z ∉ O) :
+    z ≠ 0 ∧ z⁻¹ ∈ O ∧ π z⁻¹ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["Nodes"]
+    m2["Statement"]
+    m3["Part02"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussValuation.ConstantReduction](GaussValuation/ConstantReduction.lean) · [Regions.Nodes](Regions/Nodes.lean) · [GaussValuation.Statement](GaussValuation/Statement.lean) · [Assembly.Part02](Assembly/Part02.lean) · [SurfaceGroupActions.Main](../Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +100,3 @@ theorem gb3_of_ga1 : GaussValueGroupApproximation → DegreesAndIntegralBasis :=
 | HyperbolicCurves | 11 | [Assembly/Part02](Assembly/Part02.lean) → [FixedSubspaceLimit/Main](../../HyperbolicCurves/FixedSubspaceLimit/Main.lean) |
 | CoverCurves | 9 | [ChowForm/Pullback](ChowForm/Pullback.lean) → [Comparison/Part07](../CoverCurves/Comparison/Part07.lean) |
 | GoodReduction | 7 | [FunctionFields/LogarithmicResidue](FunctionFields/LogarithmicResidue.lean) → [GoodReduction/KummerCovers](../GoodReduction/KummerCovers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

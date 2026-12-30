@@ -16,17 +16,50 @@ One exit from this directory is [VandermondeDivisibility](VandermondeDivisibilit
 
 [BasedRings/VandermondeDivisibility](VandermondeDivisibility.lean) → [BasedRings/WeylFormulas](../PotentialAutomorphy/BasedRings/WeylFormulas.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VandermondeDivisibility.lean](VandermondeDivisibility.lean#L44) at line 44
+## Statement of `eq_basis_or_neg_of_inner_self_eq_one₂`
 
-~~~lean
-theorem weyl (D : BasedRingWithPoints n) (Φ : D.A →+* WeightLaurentPolynomials n) (gn : D.IsGenericMap₂ Φ) : ∃ (L : D.Lat n) (g : WeightLaurentPolynomials n), L.DensityCondition ∧ van n = g * L.h ∧
-~~~
+In this directory, [BasedRings.BasisCoefficients](BasisCoefficients.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem core_of (lat : BasedRingLatticeStatement) (de : BasedRingDensityStatement) (om : BasedRingOmegaStatement) (rh : BasedRingRhoStatement) (lp : BasedRingSecondStatement) (wa : BasedRingWallCase) (f…
-~~~
+- $( z : d . \mathsf{ip} \thinspace v \thinspace v = 1 )$
+
+The conclusion is
+
+$$
+\exists u , v = d . b \thinspace u \lor v = - d . b \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_basis_or_neg_of_inner_self_eq_one₂
+    {v}
+    (z : d.ip v v = 1) :
+    ∃ u, v = d.b u ∨ v = -d.b u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["BasisCoefficients"]
+    m2["Main"]
+    m3["Annihilator"]
+    m4["SpanOverInvariants"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.Lemmas](Lattice/Lemmas.lean) · [BasedRings.BasisCoefficients](BasisCoefficients.lean) · [RankInduction.Main](RankInduction/Main.lean) · [Characters.Annihilator](Characters/Annihilator.lean) · [Lattice.SpanOverInvariants](Lattice/SpanOverInvariants.lean)
 
 ## Subdirectories
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PotentialAutomorphy | 1 | [BasedRings/VandermondeDivisibility](VandermondeDivisibility.lean) → [BasedRings/WeylFormulas](../PotentialAutomorphy/BasedRings/WeylFormulas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

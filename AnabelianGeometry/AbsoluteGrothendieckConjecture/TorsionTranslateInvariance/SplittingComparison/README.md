@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [SplittingComparison/Main](Main.lean) → [GradedMatrixComparison/LocalComparison](../../ClosedGroupsModuloCusps/GradedMatrixComparison/LocalComparison.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_pos_le_of_fintype`
 
-~~~lean
-theorem cmp_main : SplittingComparisonReduction p := by
-~~~
+In this directory, [SplittingComparison.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialBasisMatrix.lean](ExponentialBasisMatrix.lean#L73) at line 73
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isMatrixInExpBasis_mul (hr : 0 ≤ r) {F F' : Matrix (Fin R) (Fin R) (PowerSeries CC)}
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( \eta : \iota \to \mathbb{R} )$
+
+- $( h : \forall q , 0 \lt \eta \thinspace q )$
+
+The conclusion is
+
+$$
+\exists e : \mathbb{R} , 0 \lt e \land \forall q , e \le \eta \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_le_of_fintype
+    {ι : Type}
+    [Fintype ι]
+    (η : ι → ℝ)
+    (h : ∀ q, 0 < η q) :
+    ∃ e : ℝ, 0 < e ∧ ∀ q, e ≤ η q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateSum"]
+    m1["Main"]
+    m2["LocalComparison"]
+    m3["NearPointComparison"]
+    m4["PerturbedBasis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SplittingComparison.CoordinateSum](CoordinateSum.lean) · [SplittingComparison.Main](Main.lean) · [GradedMatrixComparison.LocalComparison](../../ClosedGroupsModuloCusps/GradedMatrixComparison/LocalComparison.lean) · [TorsionTranslateInvariance.NearPointComparison](../NearPointComparison.lean) · [EigensectionValues.PerturbedBasis](../../VisiblePoints/EigensectionValues/PerturbedBasis.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearPointComparison.lean | 1 | [SplittingComparison/Main](Main.lean) → [TorsionTranslateInvariance/NearPointComparison](../NearPointComparison.lean) |
 | TorsionTranslateClasses | 1 | [SplittingComparison/ExponentialBasisMatrix](ExponentialBasisMatrix.lean) → [TorsionTranslateClasses/HolomorphicSubring](../TorsionTranslateClasses/HolomorphicSubring.lean) |
 | VisiblePoints | 1 | [SplittingComparison/Main](Main.lean) → [EigensectionValues/PerturbedBasis](../../VisiblePoints/EigensectionValues/PerturbedBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

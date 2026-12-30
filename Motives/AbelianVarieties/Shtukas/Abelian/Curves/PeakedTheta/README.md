@@ -16,17 +16,53 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Abelian/
 
 [PeakedTheta/Assembly](Assembly.lean) → [Curves/Peaks](../Peaks.lean) → … 6 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L93) at line 93
+## Statement of `nat_le_exp`
 
-~~~lean
-theorem hasPeaks (S : P.Standard) (Br : Branches P) (bas : X.Basic) (Cr : ∀ x, P.In x → Cramer (P.tower x) P.d) :
-~~~
+In this directory, [PeakedTheta.Metric](Metric.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Branches.lean](Branches.lean#L243) at line 243
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem branches {ℓ : ℕ} [Fact ℓ.Prime] {g : ℕ} {X : Family ℓ g} {P : Patch X} (S : P.Standard) : Branches P := by
-~~~
+- $\lbrace h : \mathbb{R} \rbrace$
+
+- $( \mathsf{h0} : 0 \le h )$
+
+The conclusion is
+
+$$
+n \le \mathsf{exp} \thinspace ( n \cdot ( h + 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nat_le_exp
+    (n : ℕ)
+    {h : ℝ}
+    (h0 : 0 ≤ h) :
+    n ≤ exp (n * (h + 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Metric"]
+    m2["Assembly"]
+    m3["Peaks"]
+    m4["Branches"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PeakedTheta.Defs](Defs.lean) · [PeakedTheta.Metric](Metric.lean) · [PeakedTheta.Assembly](Assembly.lean) · [Curves.Peaks](../Peaks.lean) · [PeakedTheta.Branches](Branches.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Peaks.lean | 3 | [PeakedTheta/Assembly](Assembly.lean) → [Curves/Peaks](../Peaks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

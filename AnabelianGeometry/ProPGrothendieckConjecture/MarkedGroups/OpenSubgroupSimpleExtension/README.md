@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Gra
 
 [OpenSubgroupSimpleExtension/Main](Main.lean) → [GraphsOfGroups/VertexGroupNormalizer](../GraphsOfGroups/VertexGroupNormalizer.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `Sp_simpleExtension_field`
 
-~~~lean
-theorem openSubgroup_simpleExtension_holds : ClosedGroupLawOverCoverings := by
-~~~
+In this directory, [OpenSubgroupSimpleExtension.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{IsSubPadic} \thinspace p \thinspace W . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sp_simpleExtension_field :
+    IsSubPadic p W.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyTower"]
+    m1["OpenSubgroupSimple<br/>Extension.Main"]
+    m2["DoubleDefs"]
+    m3["BadPlacesOverConstants"]
+    m4["VertexGroupNormalizer"]
+    m5["FramesAnd<br/>Derivations.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveTowers.FamilyTower](../../SurfaceGroupActions/CurveTowers/FamilyTower.lean) · [OpenSubgroupSimpleExtension.Main](Main.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [WeightCriterion.BadPlacesOverConstants](../../SurfaceGroupActions/WeightCriterion/BadPlacesOverConstants.lean) · [GraphsOfGroups.VertexGroupNormalizer](../GraphsOfGroups/VertexGroupNormalizer.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FramesAndDerivations | 1 | [OpenSubgroupSimpleExtension/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | GraphsOfGroups | 1 | [OpenSubgroupSimpleExtension/Main](Main.lean) → [GraphsOfGroups/VertexGroupNormalizer](../GraphsOfGroups/VertexGroupNormalizer.lean) |
 | InertiaAndFiniteOrbits | 1 | [OpenSubgroupSimpleExtension/Main](Main.lean) → [InertiaAndFiniteOrbits/FiniteOrbitsDouble](../InertiaAndFiniteOrbits/FiniteOrbitsDouble.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

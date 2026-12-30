@@ -16,17 +16,55 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [ArchimedeanParameter/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L7) at line 7
+## Statement of `cuspForm_mem_span_rank_zero`
 
-~~~lean
-theorem ArtinGalois.TopN2.nParEx_holds : ArtinGalois.TopN2.NParEx := by
-~~~
+In this directory, [ArchimedeanParameter.RankZero](RankZero.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealParameter.lean](RealParameter.lean#L39) at line 39
+- $\lbrace \varphi : \mathbf{N1} . G \thinspace F \thinspace 0 \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem parR_from (e : RamanujanSelberg.G k n ≃ₜ* RamanujanSelberg.GK k n) (hE : RamanujanSelberg.IsAdelicModelComparison e) {φ : RamanujanSelberg.G k n → ℂ} {π : AutomorphicRepresentationsGL.Cusp k (Fi…
-~~~
+- $( \mathsf{hc} : \mathbf{N1} . \mathsf{IsCuspForm} \thinspace \varphi )$
+
+- $( \mathsf{hs} : \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{Sph} \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\varphi \in \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{SatakeSpan} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspForm_mem_span_rank_zero
+    {φ : RamanujanSelberg.G F 0 → ℂ}
+    (hc : RamanujanSelberg.IsCuspForm φ)
+    (hs : ArtinGalois.Aut.Sph φ) :
+    φ ∈ ArtinGalois.Aut.SatakeSpan φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankZero"]
+    m2["Existence"]
+    m3["Part01"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AutomorphicForms.Defs](../../Statements/AutomorphicForms/Defs.lean) · [ArchimedeanParameter.RankZero](RankZero.lean) · [ArchimedeanParameter.Existence](Existence.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) · [Assembly.Statements](../../../AllFieldsProofs/EveryField/Automorphy/Assembly/Statements.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [ArchimedeanParameter/Existence](Existence.lean) → [ComplexParameters/Defs](../../AutomorphicForms/ComplexParameters/Defs.lean) |
 | SolubleLayers | 1 | [ArchimedeanParameter/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

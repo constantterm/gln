@@ -16,17 +16,52 @@ One exit from this directory is [VersalFamily/AbelianSchemeFibres](VersalFamily/
 
 [VersalFamily/AbelianSchemeFibres](VersalFamily/AbelianSchemeFibres.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VersalFamily/AbelianSchemeFibres.lean](VersalFamily/AbelianSchemeFibres.lean#L46) at line 46
+## Statement of `exists_primitive`
 
-~~~lean
-theorem abelianScheme_fibre_properties : AbelianSchemeFibreProperties := by
-~~~
+In this subtree, [VersalFamily.ValuationRing](VersalFamily/ValuationRing.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VersalFamily/TorsionSpecialisation.lean](VersalFamily/TorsionSpecialisation.lean#L89) at line 89
+- $( O : \mathbf{N1} \thinspace \mathsf{Qbar} )$
 
-~~~lean
-theorem special (ℓ : ℕ) [Fact ℓ.Prime] (_h : HomomorphismMatrix ℓ) : LSpecial ℓ := by
-~~~
+- $( a : O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists f : \mathbb{Z} [ X ] , f . \mathsf{IsPrimitive} \land \mathsf{aeval} \thinspace a \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_primitive
+    (O : ValuationSubring Qbar)
+    (a : O) :
+    ∃ f : ℤ[X], f.IsPrimitive ∧ aeval a f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ValuationRing"]
+    m2["Main"]
+    m3["GoodReductionInFamily"]
+    m4["InertiaField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VersalFamily.Statements](VersalFamily/Statements.lean) · [VersalFamily.ValuationRing](VersalFamily/ValuationRing.lean) · [VersalFamilies.Main](../ModuliSpaces/VersalFamilies/Main.lean) · [CanonicalLifts.GoodReductionInFamily](../AbelianVarieties/CanonicalLifts/GoodReductionInFamily.lean) · [CanonicalLifts.InertiaField](../AbelianVarieties/CanonicalLifts/InertiaField.lean)
 
 ## Subdirectories
 
@@ -59,5 +94,3 @@ theorem special (ℓ : ℕ) [Fact ℓ.Prime] (_h : HomomorphismMatrix ℓ) : LSp
 | Heights | 18 | [Properties/Rigidity](Properties/Rigidity.lean) → [CanonicalLifts/SmallHeight](../Heights/CanonicalLifts/SmallHeight.lean) |
 | Motives | 9 | [VersalFamily/Chow](VersalFamily/Chow.lean) → [HalfTwist/HolomorphicHomomorphism](../Motives/HalfTwist/HolomorphicHomomorphism.lean) |
 | Curves | 4 | [Properties/Monodromy](Properties/Monodromy.lean) → [DivisionTower/Main](../Curves/DivisionTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

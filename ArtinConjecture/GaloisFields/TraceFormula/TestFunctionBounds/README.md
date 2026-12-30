@@ -16,17 +16,45 @@ One exit from this directory is [CayleySupport](CayleySupport.lean), imported by
 
 [TestFunctionBounds/CayleySupport](CayleySupport.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CayleySupport.lean](CayleySupport.lean#L8) at line 8
+## Statement of `low`
 
-~~~lean
-theorem cayley_support_holds : ArtinGalois.AutomorphicHeckeAnalysis.SupportNonzeroScalar.IntegralSupportOfNeZero := by
-~~~
+In this directory, [TestFunctionBounds.CayleyIntegrality](CayleyIntegrality.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalBoundedness.lean](LocalBoundedness.lean#L33) at line 33
+- $( y : \mathsf{QL} . \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-theorem bddLoc_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalSliceBound.BddLoc := by
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace j : \mathsf{Fin} \thinspace n , j \lt i \to ( ( \mathsf{QL} . \mathsf{uT0} \thinspace y )^{-1} \cdot \mathsf{QL} . \mathsf{uT0} \thinspace ( - y ) ) \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low
+    (y : QL.Tri n → K) :
+    ∀ i j : Fin n, j < i → ((QL.uT0 y)⁻¹ * QL.uT0 (-y)) i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralSupport"]
+    m1["CayleyIntegrality"]
+    m2["CayleySupport"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Orbits.IntegralSupport](../../Statements/Orbits/IntegralSupport.lean) · [TestFunctionBounds.CayleyIntegrality](CayleyIntegrality.lean) · [TestFunctionBounds.CayleySupport](CayleySupport.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [TestFunctionBounds/LocalBoundedness](LocalBoundedness.lean) → [LocalFactors/UnitaryCharacter](../../LFunctions/LocalFactors/UnitaryCharacter.lean) |
 | SolubleLayers | 1 | [TestFunctionBounds/CayleySupport](CayleySupport.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | SplitTestFunctions | 1 | [TestFunctionBounds/LocalBoundedness](LocalBoundedness.lean) → [SplitTestFunctions/UnitShell](../SplitTestFunctions/UnitShell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

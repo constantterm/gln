@@ -16,17 +16,45 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part03/Lemma
 
 [Lemmas/Part01](Part01.lean) → [Lemmas/Part01](../Part03/Lemmas/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L156) at line 156
+## Statement of `dec`
 
-~~~lean
-theorem exists_goodReductionSurfaceTower_of_genus (ft : M.FT) (q : ℕ) [hq : Fact q.Prime] (q2 : q ≠ 2) {r : ℕ} (r2 : 2 ≤ r) : ∃ (X : Fr q) (N : _), X.g = r ∧ X.IsModelOverPadicField N := by
-~~~
+In this directory, [Lemmas.Part06](Part06.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L88) at line 88
+- $( x : P )$
 
-~~~lean
-theorem vanishingCycleExists_of_tameLayersGood (tg : InertiaProPTameLayersGood) : VanishingCycleExists := by
-~~~
+The conclusion is
+
+$$
+\exists t \in I , t^{-1} \cdot x \in U . \mathsf{toSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec
+    (x : P) :
+    ∃ t ∈ I, t⁻¹ * x ∈ U.toSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part06"]
+    m2["Part04"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lemmas.Part05](Part05.lean) · [Lemmas.Part06](Part06.lean) · [Lemmas.Part04](Part04.lean) · [Lemmas.Part07](Part07.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part13 | 2 | [Lemmas/Part03](Part03.lean) → [AuxiliaryLemmas/Part02](../Part13/AuxiliaryLemmas/Part02.lean) |
 | Main | 1 | [Lemmas/Part01](Part01.lean) → [Main/Part02](../Main/Part02.lean) |
 | Part26 | 1 | [Lemmas/Part03](Part03.lean) → [Part26/PreliminariesPart01](../Part26/PreliminariesPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

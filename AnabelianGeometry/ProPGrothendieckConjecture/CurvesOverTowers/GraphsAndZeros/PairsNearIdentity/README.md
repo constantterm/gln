@@ -16,17 +16,54 @@ One exit from this directory is [IsolatedZeros](IsolatedZeros.lean), imported by
 
 [PairsNearIdentity/IsolatedZeros](IsolatedZeros.lean) → [PointsOverPoint/Conjugacy](../PointsOverPoint/Conjugacy.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsolatedZeros.lean](IsolatedZeros.lean#L85) at line 85
+## Statement of `Vo_iff_forall_dv_eq_zero`
 
-~~~lean
-theorem nearIdentity_side (lm : SimpleZerosLiftsValues) (h : HasZerosOfExactOrders A e ![d] ![μ]) (g : ∀ i, IsFormSeriesOnSheet A (E i) d (Φ i)) (fx : μ ≠ 1 → ∀ i, FormVanishesToOrder A (E i) d μ) : ∃ (…
-~~~
+In this directory, [PairsNearIdentity.IsolatedZeros](IsolatedZeros.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $\lbrace \psi \rbrace$
 
-~~~lean
-theorem auxiliary_statement_of_inputs (sh : GraphClassPullbackUnique) (lm : SimpleZerosLiftsValues) (vn : ValuesAndVerticesAtZero) (pg : GraphInertiaZeroProperty) : GraphZeroSubnormalSubgroup := by
-~~~
+- $( L : \mathbf{N1} \thinspace A \thinspace e \thinspace d \thinspace \psi )$
+
+Here $\mathbf{N1}$ denotes `IsFormSeriesOnSheet`, $\mathbf{N2}$ denotes `FormVanishesToOrder`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \thinspace e \thinspace d \thinspace \mu \leftrightarrow \forall j \lt \mu , \mathsf{dv} \thinspace \psi \thinspace d . z \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Vo_iff_forall_dv_eq_zero
+    {ψ}
+    (L : IsFormSeriesOnSheet A e d ψ) :
+    FormVanishesToOrder A e d μ ↔ ∀ j < μ, dv ψ d.z j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graphs"]
+    m1["IsolatedZeros"]
+    m2["AllIsomorphisms"]
+    m3["Main"]
+    m4["Conjugacy"]
+    m5["DistinctZeros"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Graphs](../../Statements/Graphs.lean) · [PairsNearIdentity.IsolatedZeros](IsolatedZeros.lean) · [MainTheorems.AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) · [PairsNearIdentity.Main](Main.lean) · [PointsOverPoint.Conjugacy](../PointsOverPoint/Conjugacy.lean) · [GraphsAndZeros.DistinctZeros](../DistinctZeros.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteVanishingOrder.lean | 1 | [PairsNearIdentity/IsolatedZeros](IsolatedZeros.lean) → [GraphsAndZeros/FiniteVanishingOrder](../FiniteVanishingOrder.lean) |
 | InertialGraph.lean | 1 | [PairsNearIdentity/Main](Main.lean) → [GraphsAndZeros/InertialGraph](../InertialGraph.lean) |
 | InverseGraph.lean | 1 | [PairsNearIdentity/Main](Main.lean) → [GraphsAndZeros/InverseGraph](../InverseGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Auto
 
 [Jets/Finiteness](Finiteness.lean) → [CriticalPoints/ClosedPointJets](../ClosedPointJets.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L123) at line 123
+## Statement of `nil_iff`
 
-~~~lean
-theorem exists_ring {a : σ → R} (fg : (Submodule.span O (.range a)).FG) (sm : ∀ i, ∃ c : PadicAlgCl p, ‖c‖ < 1 ∧ R.r (a i) = algebraMap _ _ c) :
-~~~
+In this directory, [Jets.Finiteness](Finiteness.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jet.lean](Jet.lean#L251) at line 251
+- $\lbrace a : R \rbrace$
 
-~~~lean
-theorem IsJet.onC (hC : Bounded O C) {V} (H : HoldsAt V (z.comp (blockP O D _ 0))) (par : ∀ d (y : 𝔹 O D →ₐ[O] R), (uB O D).map y = plainSolutionBlock d π Q → parallelBlockIdeal O D ≤ RingHom.ker y)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsNilpotent} \thinspace a \leftrightarrow R . r \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nil_iff
+    {a : R} :
+    IsNilpotent a ↔ R.r a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Finiteness"]
+    m2["Defs"]
+    m3["DomainFamilies"]
+    m4["Jet"]
+    m5["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [Jets.Finiteness](Finiteness.lean) · [CriticalPoints.Defs](../Defs.lean) · [Automorphy.DomainFamilies](../../DomainFamilies.lean) · [Jets.Jet](Jet.lean) · [Jets.Model](Model.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jets.lean | 2 | [Jets/Jet](Jet.lean) → [CriticalPoints/Jets](../Jets.lean) |
 | MatrixSolution.lean | 2 | [Jets/Characters](Characters.lean) → [CriticalPoints/MatrixSolution](../MatrixSolution.lean) |
 | ClosedPointJets.lean | 1 | [Jets/Finiteness](Finiteness.lean) → [CriticalPoints/ClosedPointJets](../ClosedPointJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

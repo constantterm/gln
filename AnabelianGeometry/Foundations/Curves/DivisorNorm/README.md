@@ -16,17 +16,51 @@ One exit from this directory is [OrdersAsMultiplicities](OrdersAsMultiplicities.
 
 [DivisorNorm/OrdersAsMultiplicities](OrdersAsMultiplicities.lean) → [HenselNormLifting/NormOrder](../HenselNormLifting/NormOrder.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdersAsMultiplicities.lean](OrdersAsMultiplicities.lean#L62) at line 62
+## Statement of `mem_and_inv_mem_of_valuation_eq_one₅`
 
-~~~lean
-theorem order_eq_multiplicity_at_place_above (Q : HPlace K F) (hQ : LNormA_res (F' := F') Q = P) {tQ : F} (ht : IsUnif Q tQ)
-~~~
+In this directory, [DivisorNorm.ValuationUnits](ValuationUnits.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAsPrimes.lean](PlacesAsPrimes.lean#L80) at line 80
+- $( R : \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem placeAboveOfHeightOnePrime₂_v (Q : HPlace K F) (hQ : LNormA_res (F' := F') Q = P) :
-~~~
+- $\lbrace x : L \rbrace$
+
+- $( h : R . \mathsf{valuation} \thinspace x = 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x \in R \land x^{-1} \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_and_inv_mem_of_valuation_eq_one₅
+    (R : ValuationSubring L)
+    {x : L}
+    (h : R.valuation x = 1) :
+    x ∈ R ∧ x⁻¹ ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationUnits"]
+    m1["ConjugateValues"]
+    m2["NormPrincipal"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DivisorNorm.ValuationUnits](ValuationUnits.lean) · [DivisorNorm.ConjugateValues](ConjugateValues.lean) · [DivisorPullback.NormPrincipal](../DivisorPullback/NormPrincipal.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MovingPoint | 4 | [DivisorNorm/Main](Main.lean) → [MovingPoint/Main](../MovingPoint/Main.lean) |
 | UnramifiedExtensions | 2 | [DivisorNorm/OrdersAsMultiplicities](OrdersAsMultiplicities.lean) → [UnramifiedExtensions/InertiaOrder](../UnramifiedExtensions/InertiaOrder.lean) |
 | HenselNormLifting | 1 | [DivisorNorm/OrdersAsMultiplicities](OrdersAsMultiplicities.lean) → [HenselNormLifting/NormOrder](../HenselNormLifting/NormOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [ReducedFlags/Main](Main.lean) → [Values/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `centre_eq`
 
-~~~lean
-theorem thick [HasModels T] [Averaging L] (B : ℝ) : ∃ C, ∀ ε > 0, ∃ h > 0, ∃ δ > 0, ∀ U ∈ 𝓝 (1 : Z), ∀ᶠ j : ℕ in atTop, ∀ H m, Tame j H →
-~~~
+In this directory, [ReducedFlags.Flags](Flags.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Packing.lean](Packing.lean#L129) at line 129
+- $\lbrace y : \mathsf{Flag} \thinspace \alpha \rbrace$
 
-~~~lean
-theorem Level.fills (l : A.Level τ r X) (o : A.At ω) (p : 0 < h) (hR : h ≤ A.R) (q : 0 < a) (e : A.ε ≤ κ) (wide : 6 * A.b ≤ κ * A.w)
-~~~
+- $( h : y . \mathsf{mean} = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{centre} \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centre_eq
+    {y : Flag α}
+    (h : y.mean = 0) :
+    centre y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Flags"]
+    m2["Symmetry"]
+    m3["Defs"]
+    m4["CommonFlag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ramps.Main](../../../Motives/Ramps/Main.lean) · [ReducedFlags.Flags](Flags.lean) · [FlagGeometry.Symmetry](../../../Motives/FlagGeometry/Symmetry.lean) · [SlidingFunctions.Defs](../../Defs.lean) · [ReducedFlags.CommonFlag](CommonFlag.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 2 | [ReducedFlags/Main](Main.lean) → [Values/ResponseConcentration](../../../../FiniteCovers/Averages/Values/ResponseConcentration.lean) |
 | Main.lean | 1 | [ReducedFlags/Main](Main.lean) → [Values/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Parseval](Parseval.lean), imported by [GeneralL
 
 [SpectralTheory/Parseval](Parseval.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Parseval.lean](Parseval.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_hs → SymmetricEigenvectorParseval := by
-~~~
+In this directory, [SpectralTheory.Parseval](Parseval.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [L1Bound.lean](L1Bound.lean#L93) at line 93
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`, $\mathbf{N2}$ denotes `ConverseTheoremPreliminaries`, $\mathbf{N3}$ denotes `St_hs`, $\mathbf{N4}$ denotes `SymmetricEigenvectorParseval`.
 
-~~~lean
-theorem l1_zero (f : X →ᵇ ℂ) (h : SquareNormIntegral μ f = 0) : ∫ x, ‖f x‖ ∂μ = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \to \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    GeneralLinearForms.ConverseTheoremPreliminaries.St_hs → SymmetricEigenvectorParseval
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenspaceProjection"]
+    m1["Parseval"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpectralTheory.EigenspaceProjection](EigenspaceProjection.lean) · [SpectralTheory.Parseval](Parseval.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [SpectralTheory/L1Bound](L1Bound.lean) → [CuspFormConvolution/InnerProduct](../../ArchimedeanModels/AutomorphicForms/CuspFormConvolution/InnerProduct.lean) |
 | EveryPlace | 1 | [SpectralTheory/Parseval](Parseval.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 1 | [SpectralTheory/Riesz](Riesz.lean) → [LocalIntertwining/InnerProductOnSpan](../../LocalIntertwining/InnerProductOnSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

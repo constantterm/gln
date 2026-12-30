@@ -16,17 +16,55 @@ One exit from this directory is [TaylorEstimates](TaylorEstimates.lean), importe
 
 [Analysis/TaylorEstimates](TaylorEstimates.lean) → [Reduction/Arcs](../../Modular/Reduction/Arcs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TaylorEstimates.lean](TaylorEstimates.lean#L140) at line 140
+## Statement of `taylorCoeffTupleAtZero_zero`
 
-~~~lean
-theorem A0d_holds : ZilberPinkModularCurves.A.A0d := fun f hf ⟨p, hp, hfp⟩ =>
-~~~
+In this directory, [Analysis.DominationMonotonicity](DominationMonotonicity.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L151) at line 151
+- $\lbrace N \thinspace \delta : \mathbb{N} \rbrace$
 
-~~~lean
-theorem theta_pos (μ : ℕ) (κ : ℝ) (hκ : 1 ≤ κ) : 0 < theta μ κ := by
-~~~
+- $( K : \mathbb{N} )$
+
+- $( g : \mathsf{Fin} \thinspace N \to \mathbb{C} \to \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `taylorCoeffTupleAtZero`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace g \thinspace ( 0 : \mathsf{Fin} \thinspace ( \delta + 1 ) \to \mathsf{Fin} \thinspace N \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylorCoeffTupleAtZero_zero
+    {N δ : ℕ}
+    (K : ℕ)
+    (g : Fin N → ℂ → ℂ) :
+    taylorCoeffTupleAtZero K g (0 : Fin (δ + 1) → Fin N → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DominationMonotonicity"]
+    m2["BoxCover"]
+    m3["CuspCover"]
+    m4["ShiftedLeadingTerms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Analysis.Statements](Statements.lean) · [Analysis.DominationMonotonicity](DominationMonotonicity.lean) · [Analysis.BoxCover](BoxCover.lean) · [Analysis.CuspCover](CuspCover.lean) · [Analysis.ShiftedLeadingTerms](ShiftedLeadingTerms.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalBranches | 1 | [Analysis/TaylorEstimates](TaylorEstimates.lean) → [LocalBranches/Dichotomy](../LocalBranches/Dichotomy.lean) |
 | Modular | 1 | [Analysis/TaylorEstimates](TaylorEstimates.lean) → [Reduction/Arcs](../../Modular/Reduction/Arcs.lean) |
 | ModularCurvesEffective | 1 | [Analysis/Statements](Statements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

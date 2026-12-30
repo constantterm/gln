@@ -16,17 +16,47 @@ One exit from this directory is [FiniteLevel](FiniteLevel.lean), imported by [Al
 
 [Zorn/FiniteLevel](FiniteLevel.lean) → [Flattening/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiniteLevel.lean](FiniteLevel.lean#L67) at line 67
+## Statement of `adm_one`
 
-~~~lean
-theorem rowZorn : RowZorn.{u} := by
-~~~
+In this directory, [Zorn.InvertibleIdeals](InvertibleIdeals.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitLocalRing.lean](LimitLocalRing.lean#L85) at line 85
+- $( I : \mathsf{Ideal} \thinspace A )$
 
-~~~lean
-lemma exists_lim (F : Submonoid (Ideal A × A)) (hM : F ≤ M I) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Adm} \thinspace I \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma adm_one
+    (I : Ideal A) :
+    Adm I 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraDefs"]
+    m1["InvertibleIdeals"]
+    m2["LimitLocalRing"]
+    m3["PresentationKernel"]
+    m4["FiniteLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Flattening.AlgebraDefs](../AlgebraDefs.lean) · [Zorn.InvertibleIdeals](InvertibleIdeals.lean) · [Zorn.LimitLocalRing](LimitLocalRing.lean) · [Flattening.PresentationKernel](../PresentationKernel.lean) · [Zorn.FiniteLevel](FiniteLevel.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Zorn/FiniteLevel](FiniteLevel.lean) → [Flattening/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

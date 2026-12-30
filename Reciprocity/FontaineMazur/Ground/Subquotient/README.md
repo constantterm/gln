@@ -16,17 +16,44 @@ One exit from this directory is [ConstantSubspaces](ConstantSubspaces.lean), imp
 
 [Subquotient/ConstantSubspaces](ConstantSubspaces.lean) → [Marks/FiltrationSubspaces](../../Marks/FiltrationSubspaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantSubspaces.lean](ConstantSubspaces.lean#L316) at line 316
+## Statement of `le_iff_mapsInto`
 
-~~~lean
-theorem Ground.nonempty_cells (G : Ground Λ) (nonneg : ∀ i, 0 ≤ w i) (sum : ∑ i, w i = 1) :
-~~~
+In this directory, [Subquotient.InducedLattices](InducedLattices.lean#L118) gives the following theorem. Section variables and instances remain in scope.
 
-From [Subquotient.lean](Subquotient.lean#L175) at line 175
+The conclusion is
 
-~~~lean
-theorem isNeutral_of_degGE [E.IsNeutral] (h : e.shift = 0) (bot : (e.sub ⊥).DegGE 0)
-~~~
+$$
+q \thinspace Y \le q \thinspace Z \leftrightarrow \mathsf{MapsInto} \thinspace \mathsf{hi} \thinspace Y \thinspace \mathsf{lo} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_mapsInto :
+    q Y ≤ q Z ↔ MapsInto hi Y lo Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["InducedLattices"]
+    m2["Subquotient"]
+    m3["FiltrationSubspaces"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Lattice.Degree](../Lattice/Degree.lean) · [Subquotient.InducedLattices](InducedLattices.lean) · [Subquotient.Subquotient](Subquotient.lean) · [Marks.FiltrationSubspaces](../../Marks/FiltrationSubspaces.lean) · [WeakCurve.Defs](../../Cover/WeakCurve/Defs.lean)
 
 ## Files here
 
@@ -77,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseCurve | 3 | [Subquotient/Opposite](Opposite.lean) → [Construction/FirstCurve](../../BaseCurve/Construction/FirstCurve.lean) |
 | Extension | 2 | [Subquotient/Product](Product.lean) → [Extension/NearlySlopePreserving](../../Extension/NearlySlopePreserving.lean) |
 | Marks | 2 | [Subquotient/ConstantSubspaces](ConstantSubspaces.lean) → [Marks/FiltrationSubspaces](../../Marks/FiltrationSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

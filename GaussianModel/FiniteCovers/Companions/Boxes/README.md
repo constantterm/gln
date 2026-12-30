@@ -16,17 +16,49 @@ One exit from this directory is [MinimalWeightPrice](MinimalWeightPrice.lean), i
 
 [Boxes/MinimalWeightPrice](MinimalWeightPrice.lean) → [Companions/ExactIdentity](../ExactIdentity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinimalWeightPrice.lean](MinimalWeightPrice.lean#L158) at line 158
+## Statement of `mem_band_iff_log_mem_Ico`
 
-~~~lean
-theorem exists_thin : ∃ c > 0, ∀ δ > 0, ∃ N > 0, ∃ h > 0, ∀ k, ∀ ε > 0, ∀ᶠ n : ℕ in atTop,
-~~~
+In this directory, [Boxes.Basic](Basic.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RandomisingGate.lean](RandomisingGate.lean#L66) at line 66
+- $( \omega \thinspace z )$
 
-~~~lean
-theorem le_moved (p : 0 < ε) : ∃ J : ℕ, ∀ k, ∃ η > 0, ∀ᶠ n in atTop, ∀ v, ‖B.real n v‖ ≤ η * ℓ ^ n → ∀ ζ, |Z.pos ζ| ≤ 1 → ∀ d : ℤ_[ℓ],
-~~~
+The conclusion is
+
+$$
+T . \theta \thinspace \omega \cdot z^{-1} \in \mathsf{unitBand} \thinspace Z \thinspace 0 \leftrightarrow \mathsf{log} \thinspace \omega . 1 \in \mathsf{Ico} \thinspace ( Z . \mathsf{pos} \thinspace z ) \thinspace ( Z . \mathsf{pos} \thinspace z + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_band_iff_log_mem_Ico
+    (ω z) :
+    T.θ ω * z⁻¹ ∈ unitBand Z 0 ↔ log ω.1 ∈ Ico (Z.pos z) (Z.pos z + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["BlindCoherenceContinuity"]
+    m3["SlidingMeans"]
+    m4["CompositumAverages"]
+    m5["Means"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Defs](Defs.lean) · [Boxes.Basic](Basic.lean) · [Rigidity.BlindCoherenceContinuity](../../Rigidity/BlindCoherenceContinuity.lean) · [Packets.SlidingMeans](../../../Foundations/SlidingFunctions/Packets/SlidingMeans.lean) · [Boxes.CompositumAverages](CompositumAverages.lean) · [Boxes.Means](Means.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactIdentity.lean | 2 | [Boxes/MinimalWeightPrice](MinimalWeightPrice.lean) → [Companions/ExactIdentity](../ExactIdentity.lean) |
 | AdicRelations.lean | 1 | [Boxes/TranslatedBox](TranslatedBox.lean) → [Companions/AdicRelations](../AdicRelations.lean) |
 | RamifiedPlaces | 1 | [Boxes/Basic](Basic.lean) → [RamifiedPlaces/ClassFunction](../RamifiedPlaces/ClassFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

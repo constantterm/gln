@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ThetaFormIntegrability/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `dform_split`
 
-~~~lean
-theorem ArtinGalois.OmegaClosedThetaDecay.omegaDerivOfThetaDecay_holds : ArtinGalois.OmegaClosedThetaDecay.OmegaDerivOfThetaDecay := by
-~~~
+In this directory, [ThetaFormIntegrability.ThetaPullback](ThetaPullback.lean#L51) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L61) at line 61
+- $( x \thinspace x^{\prime} : X . H )$
 
-~~~lean
-theorem omI_zero (hP : PullbackHasSum) {P : ∀ σ, Matrix (Fin N) (Fin N) ℂ → Matrix (Fin (X.d σ)) (Fin (X.d σ)) ℂ}
-~~~
+- $( w : X . H \times X . H )$
+
+The conclusion is
+
+$$
+X . \mathsf{formDerivative} \thinspace x \thinspace x^{\prime} \thinspace w = X . \mathsf{formDerivative} \thinspace x \thinspace x^{\prime} \thinspace ( w . 1 , 0 ) + X . \mathsf{formDerivative} \thinspace x \thinspace x^{\prime} \thinspace ( 0 , w . 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma dform_split
+    (x x' : X.H)
+    (w : X.H × X.H) :
+    X.formDerivative x x' w = X.formDerivative x x' (w.1, 0) + X.formDerivative x x' (0, w.2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scaling"]
+    m1["ThetaPullback"]
+    m2["MemLp"]
+    m3["ThetaDerivativeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFormIntegrability.Scaling](Scaling.lean) · [ThetaFormIntegrability.ThetaPullback](ThetaPullback.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ThetaFormIntegrability.ThetaDerivativeBound](ThetaDerivativeBound.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaWedgeDecay | 2 | [ThetaFormIntegrability/Vanishing](Vanishing.lean) → [ThetaWedgeDecay/ThetaCoefficient](../ThetaWedgeDecay/ThetaCoefficient.lean) |
 | Assembly | 1 | [ThetaFormIntegrability/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) |
 | RayFormIntegral | 1 | [ThetaFormIntegrability/Main](Main.lean) → [RayFormIntegral/Continuity](../RayFormIntegral/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

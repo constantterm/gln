@@ -16,17 +16,47 @@ One exit from this directory is [CrossIdentity](CrossIdentity.lean), imported by
 
 [SeriesAlongArc/CrossIdentity](CrossIdentity.lean) → [Companions/TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrossIdentity.lean](CrossIdentity.lean#L31) at line 31
+## Statement of `form_comp_one`
 
-~~~lean
-theorem join (h : Good X S x) (arc : IsArc (baseCoefficientHom j) ι) (pt : IsPoint (ctr ι)) (disc : IsDisc u w (x.map (restrictToBase ι))) (hi : High t m w) (γ : Path 𝒯 t C m) {c}
-~~~
+In this directory, [SeriesAlongArc.TwoVariableSeries](TwoVariableSeries.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaPoint.lean](IwasawaPoint.lean#L23) at line 23
+- $( c : \mathsf{Form} \thinspace G \thinspace \iota \thinspace A )$
 
-~~~lean
-theorem point (arc : IsArc (baseCoefficientHom j) ι) (pt : IsPoint (ctr ι)) (γ : Path 𝒯 t C m) :
-~~~
+The conclusion is
+
+$$
+c . \mathsf{comp} \thinspace ( 1 : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace A ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_comp_one
+    (c : Form G ι A) :
+    c.comp (1 : Matrix ι ι A) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuationOrder"]
+    m1["TwoVariableSeries"]
+    m2["Lemmas"]
+    m3["Retractions"]
+    m4["ConditionLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) · [SeriesAlongArc.TwoVariableSeries](TwoVariableSeries.lean) · [Companions.Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) · [SeriesAlongArc.ConditionLift](ConditionLift.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SeriesAlongArc/CrossIdentity](CrossIdentity.lean) → [Companions/TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

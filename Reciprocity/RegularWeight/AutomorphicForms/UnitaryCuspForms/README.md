@@ -16,17 +16,49 @@ One exit from this directory is [CentralOperators](CentralOperators.lean), impor
 
 [UnitaryCuspForms/CentralOperators](CentralOperators.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralOperators.lean](CentralOperators.lean#L111) at line 111
+## Statement of `mkQ_eq_zero`
 
-~~~lean
-theorem centralChoice_holds : Classicality.SmallDeterminantDefs.PrincipalPlacePairChoice := by
-~~~
+In this directory, [UnitaryCuspForms.RestrictionAndNorms](RestrictionAndNorms.lean#L353) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSatakeValues.lean](GenericSatakeValues.lean#L481) at line 481
+- $\lbrace x : \mathsf{Inv} \thinspace O \thinspace q \thinspace B \rbrace$
 
-~~~lean
-theorem bdZ_of_fibreTowerFinite (hA : T.BdAnn) (hF : T.FibreTowerFinite) (hP : WeightedShifting.SymmetricBoundaryPoint) : T.BdZ :=
-~~~
+The conclusion is
+
+$$
+\mathsf{mkQ} \thinspace B \thinspace \tau \thinspace x = 0 \leftrightarrow x \in J \thinspace B \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mkQ_eq_zero
+    {x : Inv O q B} :
+    mkQ B τ x = 0 ↔ x ∈ J B τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelMapStatements"]
+    m1["RestrictionAndNorms"]
+    m2["RegularElements"]
+    m3["FamilyAtAuxiliaryPrimes"]
+    m4["EquivariantCochainMaps"]
+    m5["InvariantSubalgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SiegelParabolic.KernelMapStatements](../SiegelParabolic/KernelMapStatements.lean) · [UnitaryCuspForms.RestrictionAndNorms](RestrictionAndNorms.lean) · [CochainTowers.RegularElements](../../HomologicalAlgebra/CochainTowers/RegularElements.lean) · [UnitTorsion.FamilyAtAuxiliaryPrimes](../../Families/UnitTorsion/FamilyAtAuxiliaryPrimes.lean) · [SiegelParabolic.EquivariantCochainMaps](../SiegelParabolic/EquivariantCochainMaps.lean) · [SiegelParabolic.InvariantSubalgebra](../SiegelParabolic/InvariantSubalgebra.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [UnitaryCuspForms/BlockScalar](BlockScalar.lean) → [UnitTorsion/DiagonalTorusAction](../../Families/UnitTorsion/DiagonalTorusAction.lean) |
 | GaloisRepresentations | 4 | [UnitaryCuspForms/Statements](Statements.lean) → [FrobeniusCongruences/InverseCyclotomicCharacter](../../GaloisRepresentations/FrobeniusCongruences/InverseCyclotomicCharacter.lean) |
 | Assembly | 3 | [UnitaryCuspForms/CentralOperators](CentralOperators.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

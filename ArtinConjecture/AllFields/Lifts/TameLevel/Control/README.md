@@ -16,17 +16,44 @@ One exit from this directory is [Hecke](Hecke.lean), imported by [PatchedComplex
 
 [Control/Hecke](Hecke.lean) → [CuspForms/IwahoriFactorization](../../../EveryField/PatchedComplexes/CuspForms/IwahoriFactorization.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hecke.lean](Hecke.lean#L185) at line 185
+## Statement of `it_mem_big`
 
-~~~lean
-theorem exists_stands : ∃ op : MvPolynomial (Var K p N) O →ₗ[O] MonoidAlgebra O (GLa K N), ∀ T, Rep' ι a σ τ ell T (op T) := by
-~~~
+In this directory, [Control.ContractingElements](ContractingElements.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [ContractingElements.lean](ContractingElements.lean#L50) at line 50
+The conclusion is
 
-~~~lean
-theorem anti_tail (v : Pl K) (i : Fin N) : Antitone fun j => ‖(tail v i j).1‖ := fun j l le => by
-~~~
+$$
+x \in \mathsf{big} \thinspace N \thinspace b \thinspace v \to \mathsf{it} \thinspace x \in \mathsf{big} \thinspace N \thinspace b \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem it_mem_big :
+    x ∈ big N b v → it x ∈ big N b v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contracting<br/>HeckeOperators"]
+    m1["ContractingElements"]
+    m2["Levels"]
+    m3["OrdinaryHomologyDefs"]
+    m4["Hecke"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Control.ContractingHeckeOperators](ContractingHeckeOperators.lean) · [Control.ContractingElements](ContractingElements.lean) · [Control.Levels](Levels.lean) · [TameLevel.OrdinaryHomologyDefs](../OrdinaryHomologyDefs.lean) · [Control.Hecke](Hecke.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [Control/Hecke](Hecke.lean) → [CuspForms/IwahoriFactorization](../../../EveryField/PatchedComplexes/CuspForms/IwahoriFactorization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

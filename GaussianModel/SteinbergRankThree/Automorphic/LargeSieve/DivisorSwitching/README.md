@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Larg
 
 [DivisorSwitching/Main](Main.lean) → [LargeSieve/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L211) at line 211
+## Statement of `exists_range`
 
-~~~lean
-theorem bounded (hk : IsTest k) (hw : IsTest w) (p : 0 < ε) (l : ε ≤ 1) (S N) : Bounded k w S N ε := by
-~~~
+In this directory, [DivisorSwitching.Main](Main.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DyadicTerms.lean](DyadicTerms.lean#L203) at line 203
+- $( h : \mathsf{IsTest} \thinspace w )$
 
-~~~lean
-theorem piece [HasHybrid F] [HasExpansion F] [HasSigned F] {k : Vec F → ℂ} {W : Vec F × ℝ → ℂ} (hk : IsTest k) (hW : IsTest W) (p : 0 < ε) (l : ε ≤ 1) (N : ℕ) :
-~~~
+The conclusion is
+
+$$
+\exists E \gt 0 , \forall Q \gt 0 , \forall n \gt 0 , w \thinspace ( \mathsf{log} \thinspace ( n / Q ) ) \ne 0 \to Q / E \le n \land n \le E \cdot Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_range
+    (h : IsTest w) :
+    ∃ E > 0, ∀ Q > 0, ∀ n > 0, w (log (n / Q)) ≠ 0 → Q / E ≤ n ∧ n ≤ E * Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DyadicTerms"]
+    m1["DivisorSwitching.Main"]
+    m2["LargeSieve.Main"]
+    m3["Automorphic.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorSwitching.DyadicTerms](DyadicTerms.lean) · [DivisorSwitching.Main](Main.lean) · [LargeSieve.Main](../Main.lean) · [Automorphic.Main](../../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [DivisorSwitching/Main](Main.lean) → [LargeSieve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

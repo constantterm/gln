@@ -16,17 +16,50 @@ One exit from this directory is [Part22](Part22.lean), imported by [Part13/Auxil
 
 [Section12/Part22](Part22.lean) → [AuxiliaryLemmas/Part06](../../../LemmasTwo/Part26/Part13/AuxiliaryLemmas/Part06.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part22.lean](Part22.lean#L98) at line 98
+## Statement of `den`
 
-~~~lean
-theorem abv_kummer_normal_form_sub_lt_one (h0 : η ≠ 0) (h1 : ‖η‖ < 1) (e' : η' ^ p = -(p * η)) (va : v a ≤ 1) (q : v (G - a ^ p) * ‖η‖ ^ (p - 1) < v p) :
-~~~
+In this directory, [Section12.Part03](Part03.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part31.lean](Part31.lean#L14) at line 14
+- $( m : a \in L )$
 
-~~~lean
-theorem localKummerRootsExist_holds : ProPGrothendieck.CurveTowers.T.L.LocalKummerRootsExist := localKummerRootsExist_of
-~~~
+- $( l : v \thinspace a \le 1 )$
+
+The conclusion is
+
+$$
+\exists b \in W . A , v \thinspace b = 1 \land a \cdot b \in W . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (m : a ∈ L)
+    (l : v a ≤ 1) :
+    ∃ b ∈ W.A, v b = 1 ∧ a * b ∈ W.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part24"]
+    m1["Part03"]
+    m2["Part07"]
+    m3["Part04"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Section12.Part24](Part24.lean) · [Section12.Part03](Part03.lean) · [Part02.Part07](../../Part02/Part07.lean) · [Section12.Part04](Part04.lean) · [Lemmas.Part01](../../../LemmasTwo/Part26/Part13/Lemmas/Part01.lean)
 
 ## Files here
 
@@ -103,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part11.lean | 12 | [Section12/Part01](Part01.lean) → [LemmasTwenty/Part11](../Part11.lean) |
 | LemmasTwentyTwo | 11 | [Section12/Part38](Part38.lean) → [Section01/Part11](../../LemmasTwentyTwo/Section01/Part11.lean) |
 | Part24 | 6 | [Section12/Part06](Part06.lean) → [Part03/Part06](../../Part24/Part03/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

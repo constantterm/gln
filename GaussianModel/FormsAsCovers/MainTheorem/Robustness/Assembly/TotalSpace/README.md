@@ -16,17 +16,52 @@ One exit from this directory is [AtlasTranslates](AtlasTranslates.lean), importe
 
 [TotalSpace/AtlasTranslates](AtlasTranslates.lean) → [FactorSteps/BothFactors](../../../FarBound/Wild/Square/FactorSteps/BothFactors.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AtlasTranslates.lean](AtlasTranslates.lean#L83) at line 83
+## Statement of `label_exact`
 
-~~~lean
-theorem scales : A₀.model.line.Scales A.model.line (onLine (X := A.model) f.change.hom) (Prod.map ρ id) 1 :=
-~~~
+In this directory, [TotalSpace.ExactSections](ExactSections.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseMajorant.lean](BaseMajorant.lean#L34) at line 34
+- $( g )$
 
-~~~lean
-theorem eventually_legs : ∀ᶠ A in (T.innerBase full).counted.models, ∃ v, Exact.IsBasePolytope (T.place · |>.1.det) 0 ((T.innerBase full).pull v) ∧ A.model.Pseudo (v - majorant) := by
-~~~
+- $\lbrace E \rbrace$
+
+The conclusion is
+
+$$
+\forall s \in D . \mathsf{exact} \thinspace E , \mathsf{twice} \thinspace ( D . \mathsf{label} \thinspace g ) \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem label_exact
+    (g)
+    {E} :
+    ∀ s ∈ D.exact E, twice (D.label g) s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoundBase"]
+    m1["TotalSpace.ExactSections"]
+    m2["Twists"]
+    m3["BaseEnlargement"]
+    m4["HypothesesHold"]
+    m5["RankReadings.<br/>ExactSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotalSpace.RoundBase](RoundBase.lean) · [TotalSpace.ExactSections](ExactSections.lean) · [TotalSpace.Twists](Twists.lean) · [HalvesExistence.BaseEnlargement](../../../FarBound/Wild/Square/HalvesExistence/BaseEnlargement.lean) · [ShortLattice.HypothesesHold](../../SideComparison/ShortLattice/HypothesesHold.lean) · [RankReadings.ExactSections](../../../FarBound/Wild/Square/RankReadings/ExactSections.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodTest | 2 | [TotalSpace/Main](Main.lean) → [GoodTest/PolytopeDivisors](../../GoodTest/PolytopeDivisors.lean) |
 | DeepModules.lean | 1 | [TotalSpace/RoundBase](RoundBase.lean) → [Assembly/DeepModules](../DeepModules.lean) |
 | FineSheaves | 1 | [TotalSpace/RoundBase](RoundBase.lean) → [FineSheaves/GoodFactorHypotheses](../../FineSheaves/GoodFactorHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

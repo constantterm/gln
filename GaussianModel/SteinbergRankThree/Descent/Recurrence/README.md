@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Recurrence/Main](Main.lean) → [Descent/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `Weil.aut_Fr`
 
-~~~lean
-theorem Base.LaminationFrames.exists_exact (L : 𝓜.base.LaminationFrames ξ) (adic : Adic j) (h : WideFramesNearlyContain ((·.map j) '' 𝓕) κ) (move : ∀ T ∈ 𝓕, ∀ g, T.move g ∈ 𝓕)
-~~~
+In this directory, [Recurrence.DistantTranslates](DistantTranslates.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistantTranslates.lean](DistantTranslates.lean#L79) at line 79
+- $( s \thinspace g )$
 
-~~~lean
-theorem flow_D (m' : T' ∈ 𝓜.v.frames) (d : Disjoint T.sites T'.sites) (w : 𝓜.S.Wide T ψ) (w' : 𝓜.S.Wide T' ψ) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{scaling} \thinspace ( W . \mathsf{Fr} \thinspace s ) . 1 ) . \mathsf{aut} \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Weil.aut_Fr
+    (s g) :
+    (scaling (W.Fr s).1).aut g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFlow"]
+    m1["DistantTranslates"]
+    m2["Model"]
+    m3["Limit"]
+    m4["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Shimura.FrobeniusFlow](../../Shimura/FrobeniusFlow.lean) · [Recurrence.DistantTranslates](DistantTranslates.lean) · [BaseChange.Model](../BaseChange/Model.lean) · [Recurrence.Limit](Limit.lean) · [Picard.BaseChange](../../Picard/BaseChange.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Recurrence/Main](Main.lean) → [Descent/Main](../Main.lean) |
 | Picard | 1 | [Recurrence/DistantTranslates](DistantTranslates.lean) → [Picard/BaseChange](../../Picard/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

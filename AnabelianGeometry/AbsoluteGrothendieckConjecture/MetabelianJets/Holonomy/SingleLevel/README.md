@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SingleLevel/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `levelForm_map_mul`
 
-~~~lean
-theorem hc_main : HolonomyAtOneLevel p := by
-~~~
+In this directory, [SingleLevel.LevelForms](LevelForms.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelForms.lean](LevelForms.lean#L57) at line 57
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem hc_psi {k g0 : ℕ} {G0 : GaussField₂ p g0} {ι : Fin g0 ↪ Fin Λ.g} {ψ : G0.CC →+* G.CC} (hS : Sub G Λ.lv k G0 ι ψ)
-~~~
+The conclusion is
+
+$$
+\forall v \in T . W \thinspace k , \forall v^{\prime} \in T . W \thinspace k , \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace ( v \cdot v^{\prime} ) = \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace v + \Lambda . \mathsf{bk} \thinspace G \thinspace n \thinspace k \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelForm_map_mul
+    (k : ℕ) :
+    ∀ v ∈ T.W k, ∀ v' ∈ T.W k, Λ.bk G n k (v * v') = Λ.bk G n k v + Λ.bk G n k v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointMapFoxDerivatives"]
+    m1["LevelForms"]
+    m2["SingleLevelStatement"]
+    m3["TwistedLine"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigensectionClasses.PointMapFoxDerivatives](../../../SenDataSplitting/EigensectionClasses/PointMapFoxDerivatives.lean) · [SingleLevel.LevelForms](LevelForms.lean) · [Holonomy.SingleLevelStatement](../SingleLevelStatement.lean) · [ChoiceOfRadii.TwistedLine](../ChoiceOfRadii/TwistedLine.lean) · [SingleLevel.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HolonomyTheorem.lean | 1 | [SingleLevel/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../../HolonomyTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

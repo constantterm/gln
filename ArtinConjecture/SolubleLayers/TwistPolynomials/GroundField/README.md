@@ -16,17 +16,49 @@ One exit from this directory is [Ampleness](Ampleness.lean), imported by [Slice/
 
 [GroundField/Ampleness](Ampleness.lean) → [Ampleness/GreenPairs](../../LinearMethod/Slice/Ampleness/GreenPairs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ampleness.lean](Ampleness.lean#L142) at line 142
+## Statement of `moves_mul_boolCharacter_iff`
 
-~~~lean
-theorem ampleOn : AmpleOn C w f c' := by
-~~~
+In this directory, [GroundField.ReducedPolynomials](ReducedPolynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BilinearDensity.lean](BilinearDensity.lean#L229) at line 229
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem exists_probe_ne_zero {k} (hk : k ∈ (P.U b).cocycles P.A P.S) (h0 : k ∉ LinearMap.range (cobd (P.U b).lin)) (hF : Bdd F) :
-~~~
+The conclusion is
+
+$$
+C . \mathsf{Moves} \thinspace D . K \thinspace ( P . \chi \cdot \mathsf{ob} \thinspace C \thinspace b ) \thinspace v \leftrightarrow C . \mathsf{Moves} \thinspace D . K \thinspace P . \chi \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moves_mul_boolCharacter_iff
+    (b : Bool) :
+    C.Moves D.K (P.χ * ob C b) v ↔ C.Moves D.K P.χ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BilinearDensity"]
+    m1["ReducedPolynomials"]
+    m2["Twists"]
+    m3["Basic"]
+    m4["Ampleness"]
+    m5["UnitMeasures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroundField.BilinearDensity](BilinearDensity.lean) · [GroundField.ReducedPolynomials](ReducedPolynomials.lean) · [GroundField.Twists](Twists.lean) · [TwistPolynomials.Basic](../Basic.lean) · [GroundField.Ampleness](Ampleness.lean) · [GroundField.UnitMeasures](UnitMeasures.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroundField.lean | 2 | [GroundField/CyclotomicDirection](CyclotomicDirection.lean) → [TwistPolynomials/GroundField](../GroundField.lean) |
 | LinearMethod | 2 | [GroundField/Ampleness](Ampleness.lean) → [Ampleness/GreenPairs](../../LinearMethod/Slice/Ampleness/GreenPairs.lean) |
 | CyclotomicDerivative | 1 | [GroundField/ResidueAxis](ResidueAxis.lean) → [CyclotomicDerivative/Main](../CyclotomicDerivative/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

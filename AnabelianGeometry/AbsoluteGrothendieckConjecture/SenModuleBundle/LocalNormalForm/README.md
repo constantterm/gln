@@ -16,17 +16,68 @@ One exit from this directory is [Idempotent](Idempotent.lean), imported by [SenM
 
 [LocalNormalForm/Idempotent](Idempotent.lean) → [LeafBundle/Main](../LeafBundle/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotent.lean](Idempotent.lean#L17) at line 17
+## Statement of `commute_of_senQuadraticRelation`
 
-~~~lean
-theorem idempotentTraceIdentities_holds : idempotentTraceIdentities := by
-~~~
+In this directory, [LocalNormalForm.Idempotent](Idempotent.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Identities.lean](Identities.lean#L44) at line 44
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem quotientsOfNormalFormAlgebraic_holds : quotientsOfNormalFormAlgebraic := by
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{IsDomain} \thinspace A ]$
+
+- $\lbrace R : \mathbb{N} \rbrace$
+
+- $\lbrace s : A \rbrace$
+
+- $\lbrace T \thinspace C : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace A \rbrace$
+
+- $( \mathsf{hs} : s \ne 0 )$
+
+- $( h : \mathbf{N1} \thinspace s \thinspace T \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `senQuadraticRelation`.
+
+The conclusion is
+
+$$
+T \cdot C = C \cdot T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commute_of_senQuadraticRelation
+    {A : Type}
+    [CommRing A]
+    [IsDomain A]
+    {R : ℕ}
+    {s : A}
+    {T C : Matrix (Fin R) (Fin R) A}
+    (hs : s ≠ 0)
+    (h : senQuadraticRelation s T C) :
+    T * C = C * T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Idempotent"]
+    m2["Main"]
+    m3["Bound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SenModuleBundle.Statement](../Statement.lean) · [LocalNormalForm.Idempotent](Idempotent.lean) · [LeafBundle.Main](../LeafBundle/Main.lean) · [ConnectionBound.Bound](../ConnectionBound/Bound.lean)
 
 ## Files here
 
@@ -57,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Division | 1 | [LocalNormalForm/IdentitiesAtPoint](IdentitiesAtPoint.lean) → [Division/SenIdentities](../Division/SenIdentities.lean) |
 | IdempotentImage | 1 | [LocalNormalForm/Identities](Identities.lean) → [IdempotentImage/TwistedCocycle](../IdempotentImage/TwistedCocycle.lean) |
 | LeafBundle | 1 | [LocalNormalForm/Idempotent](Idempotent.lean) → [LeafBundle/Main](../LeafBundle/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

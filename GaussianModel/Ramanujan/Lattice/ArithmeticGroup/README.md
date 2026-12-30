@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [ArithmeticGroup/Main](Main.lean) → [Arithmetic/LatticePair](../../../ArthurParameters/Arithmetic/LatticePair.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `exists_imaginary`
 
-~~~lean
-theorem exists_cocompact (p : ℕ) [Fact p.Prime] (O K : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Finite (ResidueField O)]
-~~~
+In this directory, [ArithmeticGroup.Krasner](Krasner.lean#L109) gives the following theorem. Section variables and instances remain in scope.
 
-From [Krasner.lean](Krasner.lean#L109) at line 109
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem exists_imaginary : ∃ (D : ℕ) (w : ℤ_[p]), D ≠ 0 ∧ w * w = -D := by
-~~~
+The conclusion is
+
+$$
+\exists ( D : \mathbb{N} ) \thinspace ( w : \mathbb{Z} \mathbf{N1} [ p ] ) , D \ne 0 \land w \cdot w = - D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_imaginary :
+    ∃ (D : ℕ) (w : ℤ_[p]), D ≠ 0 ∧ w * w = -D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Krasner"]
+    m1["CMOrder"]
+    m2["HermitianGenerator"]
+    m3["Descent"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroup.Krasner](Krasner.lean) · [ArithmeticGroup.CMOrder](CMOrder.lean) · [Arithmetic.HermitianGenerator](../../../ArthurParameters/Arithmetic/HermitianGenerator.lean) · [Arithmetic.Descent](../../../ArthurParameters/Arithmetic/Descent.lean) · [ArithmeticGroup.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArthurParameters | 3 | [ArithmeticGroup/Main](Main.lean) → [Arithmetic/LatticePair](../../../ArthurParameters/Arithmetic/LatticePair.lean) |
 | Main.lean | 1 | [ArithmeticGroup/Main](Main.lean) → [Lattice/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

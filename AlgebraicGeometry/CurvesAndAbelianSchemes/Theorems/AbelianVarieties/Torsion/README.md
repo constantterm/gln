@@ -16,17 +16,53 @@ One exit from this directory is [JacobianTorsionFiniteEtaleSubscheme](JacobianTo
 
 [Torsion/JacobianTorsionFiniteEtaleSubscheme](JacobianTorsionFiniteEtaleSubscheme.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianTorsionFiniteEtaleSubscheme.lean](JacobianTorsionFiniteEtaleSubscheme.lean#L147) at line 147
+## Statement of `coords_ofCoords`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [Torsion.JacobianEtaleLocalTrivialization](JacobianEtaleLocalTrivialization.lean#L2070) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianPrimaryTorsionDense.lean](JacobianPrimaryTorsionDense.lean#L339) at line 339
+- $\lbrace g \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.forall_mem_of_isClosed_of_forall_torsion_mem
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $( c : \mathsf{Fin} \thinspace ( 2 \cdot g ) \to \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{coords} \thinspace \mathsf{hn} \thinspace ( \mathsf{ofCoords} \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coords_ofCoords
+    {g n : ℕ}
+    (hn : 0 < n)
+    (c : Fin (2 * g) → Fin n) :
+    coords hn (ofCoords c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianTorsion<br/>FiniteEtaleSubscheme"]
+    m1["JacobianEtaleLocal<br/>Trivialization"]
+    m2["RelativeGroup<br/>LawBaseChange"]
+    m3["OpenCommand"]
+    m4["IsogenyRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Torsion.JacobianTorsionFiniteEtaleSubscheme](JacobianTorsionFiniteEtaleSubscheme.lean) · [Torsion.JacobianEtaleLocalTrivialization](JacobianEtaleLocalTrivialization.lean) · [GoodReductionJacobian.RelativeGroupLawBaseChange](../../../Definitions/GoodReductionJacobian/RelativeGroupLawBaseChange.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AbelianSchemes.IsogenyRelation](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyRelation.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicationMap | 1 | [Torsion/JacobianTorsionHopfAlgebra](JacobianTorsionHopfAlgebra.lean) → [MultiplicationMap/JacobianCharacterEigenspaceDecomposition](../MultiplicationMap/JacobianCharacterEigenspaceDecomposition.lean) |
 | PicZero | 1 | [Torsion/JacobianPrimaryTorsionDense](JacobianPrimaryTorsionDense.lean) → [PicZero/TorsionNontrivialOnSubvariety](../PicZero/TorsionNontrivialOnSubvariety.lean) |
 | PolarisedAbelianScheme | 1 | [Torsion/JacobianDualNumberTorsionPoint](JacobianDualNumberTorsionPoint.lean) → [PolarisedAbelianScheme/PrincipalRootDegreeNeZero](../PolarisedAbelianScheme/PrincipalRootDegreeNeZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

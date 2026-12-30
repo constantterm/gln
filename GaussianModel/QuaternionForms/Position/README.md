@@ -16,17 +16,52 @@ One exit from this directory is [UnitQuaternions/UnitQuaternionTheorems](UnitQua
 
 [UnitQuaternions/UnitQuaternionTheorems](UnitQuaternions/UnitQuaternionTheorems.lean) → [LocalFactors/UnitaryDecomposition](../LocalFactors/UnitaryDecomposition.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [QuotientsAndSubgroups/Places.lean](QuotientsAndSubgroups/Places.lean#L205) at line 205
+## Statement of `exists_ray`
 
-~~~lean
-theorem image_eq_top (h : Δ.Obeys Z) {ℓ : ℝ} (k : Scaled.Cyclic D ℓ) (e : ∀ σ : D, 0 < pos σ → Δ.crossing {τ | pos τ = pos σ} = 1) :
-~~~
+In this directory, [Position.Charts](Charts.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitQuaternions/Defs.lean](UnitQuaternions/Defs.lean#L39) at line 39
+- $( o : \Gamma . \mathsf{Cone} )$
 
-~~~lean
-theorem mem_image {N : Subgroup D} {q : S3} : q ∈ S.image N ↔ ∃ σ ∈ N, (σ, q) ∈ S.graph := by simp [image, Subgroup.mem_prod, and_comm]
-~~~
+- $( \tau \thinspace q )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{level} \thinspace a = \tau \land \mathsf{RotatesRayTo} \thinspace o \thinspace a \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ray
+    (o : Γ.Cone)
+    (τ q) :
+    ∃ a, level a = τ ∧ RotatesRayTo o a q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Charts"]
+    m2["ConeChart"]
+    m3["Poisson"]
+    m4["Main"]
+    m5["Pullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuotientsAndSubgroups.Places](QuotientsAndSubgroups/Places.lean) · [Position.Charts](Charts.lean) · [Nahm.ConeChart](Nahm/ConeChart.lean) · [Variety.Poisson](Variety/Poisson.lean) · [Position.Main](Main.lean) · [QuotientsAndSubgroups.Pullback](QuotientsAndSubgroups/Pullback.lean)
 
 ## Subdirectories
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement | 3 | [Position/Defs](Defs.lean) → [Statement/LocalGroups](../Statement/LocalGroups.lean) |
 | Tree | 2 | [Position/GenericPointsQuotientsSubgroups](GenericPointsQuotientsSubgroups.lean) → [Tree/NewtonPotential](../Tree/NewtonPotential.lean) |
 | FiniteCovers | 1 | [QuotientsAndSubgroups/Places](QuotientsAndSubgroups/Places.lean) → [InfinitePlace/CrossingMeasure](../../FiniteCovers/InfinitePlace/CrossingMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

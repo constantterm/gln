@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Generation/Trans
 
 [Nakayama/Main](Main.lean) → [Transfer/Defs](../Transfer/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `total_mono`
 
-~~~lean
-theorem exists_covers : ∃ K : ℝ≥0, ∀ (m) (t : Fin m → Plot) (S : Set (Patch t)) (C : ℕ), S.Finite → (∀ i, 7 * C ≤ (t i).width) →
-~~~
+In this directory, [Nakayama.ErrorSplitting](ErrorSplitting.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ErrorSplitting.lean](ErrorSplitting.lean#L95) at line 95
+$$
+\lbrace a \thinspace b : \mathsf{Hs} \to \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-theorem patch_step {K : ℝ≥0} (o : 0 < K) (W : ∀ i, 7 * C ≤ (t i).width) : ∀ᶠ c : ℕ in atTop, ∀ᶠ k : ℕ in atTop, ∀ R, ∀ᶠ R' in atTop,
-~~~
+- $( h : \forall y , a \thinspace y \le b \thinspace y )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+\mathsf{total} \thinspace t \thinspace n \thinspace a \thinspace y \le \mathsf{total} \thinspace t \thinspace n \thinspace b \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem total_mono
+    {a b : Hs → ℝ≥0}
+    (h : ∀ y, a y ≤ b y)
+    (y) :
+    total t n a y ≤ total t n b y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSolution"]
+    m1["ErrorSplitting"]
+    m2["Main"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nakayama.LocalSolution](LocalSolution.lean) · [Nakayama.ErrorSplitting](ErrorSplitting.lean) · [Nakayama.Main](Main.lean) · [Transfer.Defs](../Transfer/Defs.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [Nakayama/Main](Main.lean) → [Transfer/Defs](../Transfer/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

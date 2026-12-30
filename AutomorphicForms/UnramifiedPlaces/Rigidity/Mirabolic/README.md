@@ -16,17 +16,51 @@ One exit from this directory is [EisensteinUnfolding](EisensteinUnfolding.lean),
 
 [Mirabolic/EisensteinUnfolding](EisensteinUnfolding.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EisensteinUnfolding.lean](EisensteinUnfolding.lean#L96) at line 96
+## Statement of `exists_compact_preimage_mirabolicElement`
 
-~~~lean
-theorem mirabolicUnfolding_of_petersson (H : HilbertPeterssonConvolutionStatement) : MirabolicUnfolding₂ := by
-~~~
+In this directory, [Mirabolic.HaarMeasure](HaarMeasure.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fourier.lean](Fourier.lean#L188) at line 188
+- $[ \mathsf{T2Space} \thinspace R ]$
 
-~~~lean
-theorem s_fourier (H : HilbertPeterssonConvolutionStatement) : St_fourier := by
-~~~
+- $( K : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( r + 1 ) ) \thinspace R ) )$
+
+- $( \mathsf{hK} : \mathsf{IsCompact} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists K^{\prime} , \mathsf{IsCompact} \thinspace K^{\prime} \land \mathsf{pm} \thinspace^{-1\prime} \thinspace K \subseteq K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compact_preimage_mirabolicElement
+    [T2Space R]
+    (K : Set (GL (Fin (r + 1)) R))
+    (hK : IsCompact K) :
+    ∃ K', IsCompact K' ∧ pm ⁻¹' K ⊆ K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientIntegralFormula"]
+    m1["HaarMeasure"]
+    m2["EisensteinUnfolding"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Mirabolic.QuotientIntegralFormula](QuotientIntegralFormula.lean) · [Mirabolic.HaarMeasure](HaarMeasure.lean) · [Mirabolic.EisensteinUnfolding](EisensteinUnfolding.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [Mirabolic/EisensteinUnfolding](EisensteinUnfolding.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

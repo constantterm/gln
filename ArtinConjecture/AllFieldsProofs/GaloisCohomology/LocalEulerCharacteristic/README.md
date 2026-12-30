@@ -16,17 +16,44 @@ One exit from this directory is [AlgebraicClosureCoefficients](AlgebraicClosureC
 
 [LocalEulerCharacteristic/AlgebraicClosureCoefficients](AlgebraicClosureCoefficients.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicClosureCoefficients.lean](AlgebraicClosureCoefficients.lean#L51) at line 51
+## Statement of `exists_lam`
 
-~~~lean
-theorem ArtinGalois.TateEulerLimit.limitEulerOfIntegralLimit_holds : ArtinGalois.TateEulerLimit.LimitEulerOfIntegralLimit := by
-~~~
+In this directory, [LocalEulerCharacteristic.RestrictionTateDual](RestrictionTateDual.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [IntegralRepresentation.lean](IntegralRepresentation.lean#L89) at line 89
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem ArtinGalois.TateEulerIntegralRep.integralLimitOfH1Bounds_holds : ArtinGalois.TateEulerIntegralRep.IntegralLimitOfH1Bounds := ArtinGaloisProofs.IntegralLimitGrowth.integralLimitOfH1Bounds_aux
-~~~
+The conclusion is
+
+$$
+\exists l : \mathsf{Module} . \mathsf{Dual} \thinspace \mathbb{Q} \mathbf{N1} [ p ] \thinspace E , l \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lam :
+    ∃ l : Module.Dual ℚ_[p] E, l 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionMatrix"]
+    m1["RestrictionTateDual"]
+    m2["RestrictionOfScalars"]
+    m3["Tate"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalEulerCharacteristic.RestrictionMatrix](RestrictionMatrix.lean) · [LocalEulerCharacteristic.RestrictionTateDual](RestrictionTateDual.lean) · [LocalEulerCharacteristic.RestrictionOfScalars](RestrictionOfScalars.lean) · [TriangularCrystalline.Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean)
 
 ## Files here
 
@@ -72,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CrystallineLifting | 4 | [LocalEulerCharacteristic/AlgebraicClosureCoefficients](AlgebraicClosureCoefficients.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) |
 | H1UpperBound | 4 | [LocalEulerCharacteristic/DualInvariants](DualInvariants.lean) → [H1UpperBound/Main](../H1UpperBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

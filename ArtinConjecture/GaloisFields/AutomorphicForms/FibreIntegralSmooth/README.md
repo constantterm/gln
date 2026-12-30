@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [FibreIntegralSmooth/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `re_hm_diag`
 
-~~~lean
-theorem ArtinGalois.ConeSegmentHomotopy.kernelIntegralEquivariant_holds : ArtinGalois.ConeSegmentHomotopy.KernelIntegralEquivariant := ArtinGaloisProofs.FiberIntegralSmoothness.kernelIntegralEquivariant…
-~~~
+In this directory, [FibreIntegralSmooth.ExponentialDecay](ExponentialDecay.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialDecay.lean](ExponentialDecay.lean#L52) at line 52
+- $( y : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} )$
 
-~~~lean
-theorem absorb {c : ℝ} (hc : 0 < c) (L : ℕ) {T : ℝ} (hT : 0 ≤ T) :
-~~~
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+( \mathsf{hm} \thinspace y \thinspace i \thinspace i ) . \mathsf{re} = y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_hm_diag
+    (y : Fin N → Fin N → ℝ)
+    (i : Fin N) :
+    (hm y i i).re = y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandBounds"]
+    m1["ExponentialDecay"]
+    m2["DominatingFunction"]
+    m3["VectorNormBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FibreIntegralSmooth.IntegrandBounds](IntegrandBounds.lean) · [FibreIntegralSmooth.ExponentialDecay](ExponentialDecay.lean) · [FibreIntegralSmooth.DominatingFunction](DominatingFunction.lean) · [FibreIntegralDerivative.VectorNormBounds](../FibreIntegralDerivative/VectorNormBounds.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FibreIntegralDerivative | 2 | [FibreIntegralSmooth/ExponentialDecay](ExponentialDecay.lean) → [FibreIntegralDerivative/VectorNormBounds](../FibreIntegralDerivative/VectorNormBounds.lean) |
 | Assembly | 1 | [FibreIntegralSmooth/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

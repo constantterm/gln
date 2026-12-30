@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [Places/Alphabe
 
 [NormalLaw/Basic](Basic.lean) → [AlphabetModels/Representation](../AlphabetModels/Representation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L60) at line 60
+## Statement of `mean_eq`
 
-~~~lean
-theorem eq_smul_of_dist {X : Type*} [MetricSpace X] [HCone X] [Hadamard X] {x y : X} {ξ : ℝ≥0}
-~~~
+In a related module on the import path, [AlphabetModels.Representation](../AlphabetModels/Representation.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanConvergence.lean](SpanConvergence.lean#L54) at line 54
+- $\lbrace x : \mathbf{N1} \thinspace N \rbrace$
 
-~~~lean
-theorem joinDegree_mapF {K : Type} [Field K] {M N : FiniteLengthSystem.{u} K} {φ : M.toPP.Hom N.toPP} (hφ : FiniteLengthSystem.PreservesLength φ)
-~~~
+- $( \mathsf{hx} : Q \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+( F \thinspace x ) . \mathsf{mean} = 0 \land \mathsf{nrm} \thinspace ( F \thinspace x ) = x . \mathsf{norm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mean_eq
+    {x : LeveledPartitionParty N}
+    (hx : Q x) :
+    (F x).mean = 0 ∧ nrm (F x) = x.norm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Representation"]
+    m2["Defs"]
+    m3["NormalExcess"]
+    m4["IntegratedTailUniqueness"]
+    m5["JointNormality"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[NormalLaw.Basic](Basic.lean) · [AlphabetModels.Representation](../AlphabetModels/Representation.lean) · [JoinDegree.Defs](../JoinDegree/Defs.lean) · [ProbabilityLemmas.NormalExcess](../../Preliminaries/ProbabilityLemmas/NormalExcess.lean) · [Probability.IntegratedTailUniqueness](../../Preliminaries/Probability/IntegratedTailUniqueness.lean) · [ModelLaws.JointNormality](../ModelLaws/JointNormality.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlphabetModels | 2 | [NormalLaw/Basic](Basic.lean) → [AlphabetModels/Representation](../AlphabetModels/Representation.lean) |
 | ModelLaws | 1 | [NormalLaw/Basic](Basic.lean) → [ModelLaws/JointNormality](../ModelLaws/JointNormality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

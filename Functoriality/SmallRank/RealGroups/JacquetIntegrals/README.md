@@ -16,17 +16,49 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Re
 
 [JacquetIntegrals/Injectivity](Injectivity.lean) → [ArchimedeanZetaIntegrals/Main](../ArchimedeanZetaIntegrals/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L626) at line 626
+## Statement of `col_cases`
 
-~~~lean
-theorem jacquetIntegral_injective : ArchimedeanWhittakerTheory.PrincipalSeriesKirillovFaithful := fun K _ _ n lN hl => jacquetIntegral_injective_rank n lN hl
-~~~
+In this directory, [JacquetIntegrals.SchurComplement](SchurComplement.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L147) at line 147
+- $( j : \mathsf{Fin} \thinspace ( N + s ) )$
 
-~~~lean
-theorem jac0_holds : ArchimedeanWhittakerTheory.R.JacquetGindikinKarpelevichOpenCone := by
-~~~
+The conclusion is
+
+$$
+( \exists l , j = \mathsf{iL} \thinspace l ) \lor \exists a , j = \mathsf{iR} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_cases
+    (j : Fin (N + s)) :
+    (∃ l, j = iL l) ∨ ∃ a, j = iR a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInjectivity"]
+    m1["SchurComplement"]
+    m2["UnipotentCoordinates"]
+    m3["RealComplexStatement"]
+    m4["Main"]
+    m5["CuspFormFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetIntegrals.FourierInjectivity](FourierInjectivity.lean) · [JacquetIntegrals.SchurComplement](SchurComplement.lean) · [JacquetIntegrals.UnipotentCoordinates](UnipotentCoordinates.lean) · [ArchimedeanWhittaker.RealComplexStatement](../ArchimedeanWhittaker/RealComplexStatement.lean) · [ArchimedeanZetaIntegrals.Main](../ArchimedeanZetaIntegrals/Main.lean) · [CyclicBaseChange.CuspFormFamily](../../AutomorphicForms/CyclicBaseChange/CuspFormFamily.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 9 | [JacquetIntegrals/ArchimedeanHeight](ArchimedeanHeight.lean) → [ArchimedeanRankinSelberg/ConvolvedKernels](../../LFunctions/ArchimedeanRankinSelberg/ConvolvedKernels.lean) |
 | AutomorphicForms | 6 | [JacquetIntegrals/WeightedSeminorms](WeightedSeminorms.lean) → [ModerateGrowthGL2/UniformGrowth](../../AutomorphicForms/ModerateGrowthGL2/UniformGrowth.lean) |
 | ArchimedeanWhittaker | 4 | [JacquetIntegrals/ArchimedeanHeight](ArchimedeanHeight.lean) → [ArchimedeanWhittaker/Assembly](../ArchimedeanWhittaker/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

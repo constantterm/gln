@@ -16,17 +16,52 @@ One exit from this directory is [SeriesAndEntireFunctions](SeriesAndEntireFuncti
 
 [DirichletAnalysis/SeriesAndEntireFunctions](SeriesAndEntireFunctions.lean) → [DirichletAnalysis/GammaUpperBound](../Proofs/DirichletAnalysis/GammaUpperBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SeriesAndEntireFunctions.lean](SeriesAndEntireFunctions.lean#L33) at line 33
+## Statement of `L_pos`
 
-~~~lean
-structure DirichletSeriesPoleRules {ι : Type} (Q : ι → ℝ) : Prop where
-~~~
+In a related module on the import path, [DirichletAnalysis.LandauDerivatives](../Proofs/DirichletAnalysis/LandauDerivatives.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DividingOutZeros.lean](DividingOutZeros.lean#L10) at line 10
+- $( \mathsf{hQ} : \forall p , 1 \lt Q \thinspace p )$
 
-~~~lean
-def St_fac : Prop := ∀ (A : ℂ → ℂ) (s : ℂ) (T : Finset ℂ), Differentiable ℂ A → A s ≠ 0 →
-~~~
+- $( p : \iota )$
+
+The conclusion is
+
+$$
+0 \lt L \thinspace Q \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma L_pos
+    (hQ : ∀ p, 1 < Q p)
+    (p : ι) :
+    0 < L Q p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesAndEntireFunctions"]
+    m1["LandauDerivatives"]
+    m2["Statement"]
+    m3["DividingOutZeros"]
+    m4["GammaUpperBound"]
+    m5["InverseGammaHalfPlane"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[DirichletAnalysis.SeriesAndEntireFunctions](SeriesAndEntireFunctions.lean) · [DirichletAnalysis.LandauDerivatives](../Proofs/DirichletAnalysis/LandauDerivatives.lean) · [Background.Statement](../Background/Statement.lean) · [DirichletAnalysis.DividingOutZeros](DividingOutZeros.lean) · [DirichletAnalysis.GammaUpperBound](../Proofs/DirichletAnalysis/GammaUpperBound.lean) · [DirichletAnalysis.InverseGammaHalfPlane](../Proofs/DirichletAnalysis/InverseGammaHalfPlane.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Background | 1 | [DirichletAnalysis/SeriesAndEntireFunctions](SeriesAndEntireFunctions.lean) → [Background/Defs](../Background/Defs.lean) |
 | HighlyRamifiedCharacters | 1 | [DirichletAnalysis/DividingOutZeros](DividingOutZeros.lean) → [HighlyRamifiedCharacters/Statement](../HighlyRamifiedCharacters/Statement.lean) |
 | SatakeUniqueness | 1 | [DirichletAnalysis/DividingOutZeros](DividingOutZeros.lean) → [SatakeUniqueness/Statement](../SatakeUniqueness/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

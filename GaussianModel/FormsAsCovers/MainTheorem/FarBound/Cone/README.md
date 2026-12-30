@@ -16,17 +16,47 @@ One exit from this directory is [SubquotientBound](SubquotientBound.lean), impor
 
 [Cone/SubquotientBound](SubquotientBound.lean) → [GlobalComparison/GlobalWords](../Lift/GlobalComparison/GlobalWords.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubquotientBound.lean](SubquotientBound.lean#L149) at line 149
+## Statement of `into_mem`
 
-~~~lean
-theorem exists_pieces [Fintype ι] [Nonempty ι] [NeZero q] {W : ι → Word G} {A : ι → Subring F} {x : ι → G → F} {ξ} (skoda : Generates Θ ρ.cross ξ) (D0 : 0 < D) (e0 : 0 < e) (e1 : e ≤ 1)
-~~~
+In this directory, [Cone.CentralVariable](CentralVariable.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContractedRing.lean](ContractedRing.lean#L143) at line 143
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem isContracted (π : Pencils Y) (vol : X.vol = Tests.volume) (poles fibre fast) (eq : π.v⁺ = f) (le : π.u⁺ ≤ Z.A) (a : Z.Under 1 π.u⁺) (b : Z.Under 1 f) (big : 900 ≤ M)
-~~~
+The conclusion is
+
+$$
+v \in X \thinspace n \to \mathsf{into} \thinspace \varphi \thinspace n \thinspace v \in \mathsf{graded} \thinspace \varphi \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem into_mem
+    {v} :
+    v ∈ X n → into φ n v ∈ graded φ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFunctional"]
+    m1["CentralVariable"]
+    m2["Lattices"]
+    m3["Basic"]
+    m4["TwistLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chart.LinearFunctional](../../../../QuaternionForms/GlobalCurve/Chart/LinearFunctional.lean) · [Cone.CentralVariable](CentralVariable.lean) · [Words.Lattices](../Words/Lattices.lean) · [Series.Basic](../../../../Foundations/Laurent/Series/Basic.lean) · [Cone.TwistLattices](TwistLattices.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 4 | [Cone/ClosedFamily](ClosedFamily.lean) → [Lattice/ConeLattice](../LongSheaves/Lattice/ConeLattice.lean) |
 | Lift | 3 | [Cone/SubquotientBound](SubquotientBound.lean) → [GlobalComparison/GlobalWords](../Lift/GlobalComparison/GlobalWords.lean) |
 | StableLattices | 2 | [Cone/ContractedRing](ContractedRing.lean) → [TopClass/LevelData](../StableLattices/TopClass/LevelData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

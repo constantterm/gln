@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Length/M
 
 [Law/Theorems](Theorems.lean) → [Matrix/Theorems](../Theorems.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Additivity.lean](Additivity.lean#L96) at line 96
+## Statement of `exists_of_rks_lt`
 
-~~~lean
-theorem exists_fraction_right [DecidableEq κ] (a : Matrix ι κ E) : ∃ d : Matrix κ κ E, IsUnit d ∧ 0 ≤ Mx.v d ∧ 0 ≤ Mx.v (a * d) ∧ Mx.len d = Mx.pole a := by
-~~~
+In this directory, [Law.Basic](Basic.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L201) at line 201
+- $( h : \mathsf{Mx} . \mathsf{rks} \thinspace s \thinspace a \lt \varepsilon )$
 
-~~~lean
-@[simp] theorem poleAt_pad [Fits σ ι] [Fits σ κ] : Mx.poleAt s (pad σ a) = Mx.poleAt s a := by simp [Mx.poleAt]
-~~~
+The conclusion is
+
+$$
+\exists a^{\prime} , s \lt \mathsf{Mx} . v \thinspace a^{\prime} \land \mathsf{rk} \thinspace ( a - a^{\prime} ) \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_rks_lt
+    (h : Mx.rks s a < ε) :
+    ∃ a', s < Mx.v a' ∧ rk (a - a') < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Defs"]
+    m4["Transfer"]
+    m5["MapsOntoLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.Theorems](../../Theorems.lean) · [Law.Basic](Basic.lean) · [ValuedField.Main](../../../ValuedField/Main.lean) · [Matrix.Defs](../Defs.lean) · [Law.Transfer](Transfer.lean) · [Comparison.MapsOntoLattices](../../../Disc/Comparison/MapsOntoLattices.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericLattices.lean | 1 | [Law/Transfer](Transfer.lean) → [Matrix/GenericLattices](../GenericLattices.lean) |
 | Module.lean | 1 | [Law/Additivity](Additivity.lean) → [Matrix/Module](../Module.lean) |
 | Theorems.lean | 1 | [Law/Theorems](Theorems.lean) → [Matrix/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

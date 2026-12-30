@@ -16,17 +16,43 @@ One exit from this directory is [Existence](Existence.lean), imported by [Eisens
 
 [RepresentationOrder/Existence](Existence.lean) → [Ladder/Order](../../../AllFields/EisensteinDivisor/Ladder/Order.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L255) at line 255
+## Statement of `exists_ne`
 
-~~~lean
-theorem exists_representation_in_order [IsNoetherianRing R] (inj : Function.Injective (algebraMap R Ω))
-~~~
+In this directory, [RepresentationOrder.Entries](Entries.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteGeneration.lean](FiniteGeneration.lean#L8) at line 8
+- $( i \thinspace k )$
 
-~~~lean
-theorem fg_core {R Ω Γ : Type} [CommRing R] [IsNoetherianRing R] [Field Ω] [Algebra R Ω] [Group Γ] {N : ℕ}
-~~~
+The conclusion is
+
+$$
+\exists g , \rho \thinspace g \thinspace i \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    (i k) :
+    ∃ g, ρ g i k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Entries"]
+    m1["Generators"]
+    m2["Existence"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RepresentationOrder.Entries](Entries.lean) · [RepresentationOrder.Generators](Generators.lean) · [RepresentationOrder.Existence](Existence.lean)
 
 ## Files here
 
@@ -55,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [RepresentationOrder/Existence](Existence.lean) → [Ladder/Order](../../../AllFields/EisensteinDivisor/Ladder/Order.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

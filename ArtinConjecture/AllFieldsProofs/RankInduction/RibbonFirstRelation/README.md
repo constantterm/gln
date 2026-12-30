@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [RibbonFirstRelation/Main](Main.lean) → [RankInduction/FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L499) at line 499
+## Statement of `mark_element_mem_decomposition`
 
-~~~lean
-theorem rel₁_le (H : LadderSegmentFamilies 𝔜 I) (m : ℕ) : Always A fun a n b S => rel₁ O D n S ≤ I a n b S m := by
-~~~
+In this directory, [RibbonFirstRelation.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L80) at line 80
+- $( \mu : \mathsf{Mark} \thinspace F )$
 
-~~~lean
-theorem comb {k : ℕ} {B : Type} [CommRing B] [IsLocalRing B] [Algebra O B] [AnalyticLocalRing O B] (f : 𝒰 O D.K k →ₐ[O] B)
-~~~
+The conclusion is
+
+$$
+\mu . \mathsf{el} \in \mathsf{Dec} \thinspace \mu . \mathsf{prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mark_element_mem_decomposition
+    (μ : Mark F) :
+    μ.el ∈ Dec μ.prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["Main"]
+    m2["Twist"]
+    m3["LargeLevels"]
+    m4["FamilyPseudocharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RibbonFirstRelation.Jets](Jets.lean) · [RibbonFirstRelation.Main](Main.lean) · [RibbonFirstRelation.Twist](Twist.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) · [RankInduction.FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RibbonFirstRelation/Main](Main.lean) → [RankInduction/FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

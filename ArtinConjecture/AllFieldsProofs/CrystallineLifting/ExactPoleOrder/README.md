@@ -16,17 +16,50 @@ One exit from this directory is [InvariantLine](InvariantLine.lean), imported by
 
 [ExactPoleOrder/InvariantLine](InvariantLine.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantLine.lean](InvariantLine.lean#L13) at line 13
+## Statement of `ordE_initialSegment_eq_castLE`
 
-~~~lean
-theorem line (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (h𝒦 : Big C 𝒦) {w₀ : ℕ} {V : LRep p C.N}
-~~~
+In this directory, [ExactPoleOrder.ExactPole](ExactPole.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( n \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem no_per (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (E : PField p) [FiniteDimensional ℚ_[p] E]
-~~~
+- $( \mathsf{hi} : i \le n )$
+
+Here $\mathbf{N1}$ denotes `CauchyBinetCompoundMatrix`, $\mathbf{N2}$ denotes `subsetOrderEnum`.
+
+The conclusion is
+
+$$
+\mathsf{PeriodModule} . \mathbf{N1} . \mathbf{N2} \thinspace ( \mathsf{sFst} \thinspace n \thinspace i \thinspace \mathsf{hi} ) = \mathsf{Fin} . \mathsf{castLE} \thinspace \mathsf{hi}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ordE_initialSegment_eq_castLE
+    (n i : ℕ)
+    (hi : i ≤ n) :
+    PeriodModule.CauchyBinetCompoundMatrix.subsetOrderEnum (sFst n i hi) = Fin.castLE hi
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopExteriorPower"]
+    m1["ExactPole"]
+    m2["Main"]
+    m3["UniversalRing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExactPoleOrder.TopExteriorPower](TopExteriorPower.lean) · [ExactPoleOrder.ExactPole](ExactPole.lean) · [ExactPoleOrder.Main](Main.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [ExactPoleOrder/InvariantLine](InvariantLine.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

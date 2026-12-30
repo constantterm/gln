@@ -16,17 +16,54 @@ One exit from this directory is [Level](Level.lean), imported by [SelmerGroups/L
 
 [Selmer/Level](Level.lean) → [Lines/GaloisNumbers](../Lines/GaloisNumbers.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L126) at line 126
+## Statement of `IsTateTwistTwoCocycle.exists_d1`
 
-~~~lean
-theorem euler_mul_strict_le [Fact p.Prime] [DecidableEq n] (hZ : IsStable K Z) (hZ' : IsStable K Z') (hle : Z ⊆ Z')
-~~~
+In this directory, [Selmer.LocalInvariant](LocalInvariant.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplicativity.lean](Multiplicativity.lean#L107) at line 107
+- $( h : \mathbf{N1} \thinspace A \thinspace c )$
 
-~~~lean
-theorem selIdeal_res_of [DecidableEq σ] (hZ : IsBalanced E K S Z) {t : σ → 𝔾 p} (ht : IsCosetReps K.toSubgroup L t)
-~~~
+- $( \mathsf{h0} : \mathbf{N2} \thinspace A \thinspace c = 0 )$
+
+Here $\mathbf{N1}$ denotes `IsTateTwistTwoCocycle`, $\mathbf{N2}$ denotes `localInvariantCoeff`.
+
+The conclusion is
+
+$$
+\exists u , \mathsf{IsCont} \thinspace A \thinspace u \land \forall a \thinspace b , c \thinspace a \thinspace b + \mathsf{Tate} . \mathsf{d1} \thinspace A \thinspace u \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTateTwistTwoCocycle.exists_d1
+    (h : IsTateTwistTwoCocycle A c)
+    (h0 : localInvariantCoeff A c = 0) :
+    ∃ u, IsCont A u ∧ ∀ a b, c a b + Tate.d1 A u a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity"]
+    m1["LocalInvariant"]
+    m2["Completeness"]
+    m3["TatePairingDefs"]
+    m4["TatePairingLocalDuality"]
+    m5["HassePrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Selmer.Reciprocity](Reciprocity.lean) · [Selmer.LocalInvariant](LocalInvariant.lean) · [CompleteLocalRings.Completeness](../../Algebra/CompleteLocalRings/Completeness.lean) · [Duality.TatePairingDefs](../Duality/TatePairingDefs.lean) · [Duality.TatePairingLocalDuality](../Duality/TatePairingLocalDuality.lean) · [SelmerClasses.HassePrinciple](../../../AllFields/BaseChange/SelmerClasses/HassePrinciple.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 5 | [Selmer/Dimensions](Dimensions.lean) → [Duality/TatePairingLocalDuality](../Duality/TatePairingLocalDuality.lean) |
 | AllFields | 4 | [Selmer/Level](Level.lean) → [Family/Existence](../../../AllFields/EisensteinDivisor/Continuation/Family/Existence.lean) |
 | CharacterMainConjecture | 3 | [Selmer/Dimensions](Dimensions.lean) → [CharacterMainConjecture/GaloisForms](../../CharacterMainConjecture/GaloisForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

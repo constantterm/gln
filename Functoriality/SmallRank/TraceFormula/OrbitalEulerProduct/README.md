@@ -16,17 +16,53 @@ One exit from this directory is [LocalUnitaryGroups](LocalUnitaryGroups.lean), i
 
 [OrbitalEulerProduct/LocalUnitaryGroups](LocalUnitaryGroups.lean) → [DefiniteUnitary/SplitPlaceLevels](../../AutomorphicForms/DefiniteUnitary/SplitPlaceLevels.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalUnitaryGroups.lean](LocalUnitaryGroups.lean#L206) at line 206
+## Statement of `comm_conj`
 
-~~~lean
-theorem unitary_ext_of_isInertOrChosenSplit (W : UnitaryTraceComparison.Half E) {g g' : SimpleTraceFormula.GF E N} (hg : g ∈ FiniteAdelicUnitaryGroup₂ E N) (hg' : g' ∈ FiniteAdelicUnitaryGroup₂ E N) (h …
-~~~
+In this directory, [OrbitalEulerProduct.InertAndSplitPlaces](InertAndSplitPlaces.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertAndSplitPlaces.lean](InertAndSplitPlaces.lean#L381) at line 381
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem idx_eq {γ : FiniteAdelicUnitaryGroup₂ E N} (hs : ∀ w, IsInertOrChosenSplit W w → (cp w γ.1).val.charpoly.Separable) (S : Finset (Pl E)) (hSY : ∀ w ∈ S, IsInertOrChosenSplit W w)
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( k \thinspace t \thinspace x : G )$
+
+The conclusion is
+
+$$
+\mathsf{Commute} \thinspace t \thinspace ( k \cdot x \cdot k^{-1} ) \leftrightarrow \mathsf{Commute} \thinspace ( k^{-1} \cdot t \cdot k ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comm_conj
+    {G : Type}
+    [Group G]
+    (k t x : G) :
+    Commute t (k * x * k⁻¹) ↔ Commute (k⁻¹ * t * k) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalUnitaryGroups"]
+    m1["InertAndSplitPlaces"]
+    m2["GoodReduction"]
+    m3["DefiniteKappaSums"]
+    m4["EvenRankKappaSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrbitalEulerProduct.LocalUnitaryGroups](LocalUnitaryGroups.lean) · [OrbitalEulerProduct.InertAndSplitPlaces](InertAndSplitPlaces.lean) · [OrbitalEulerProduct.GoodReduction](GoodReduction.lean) · [UnitaryEndoscopy.DefiniteKappaSums](../../AutomorphicForms/UnitaryEndoscopy/DefiniteKappaSums.lean) · [UnitaryEndoscopy.EvenRankKappaSums](../../AutomorphicForms/UnitaryEndoscopy/EvenRankKappaSums.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrbitalIntegrals | 2 | [OrbitalEulerProduct/InertAndSplitPlaces](InertAndSplitPlaces.lean) → [OrbitalIntegrals/Twisted](../OrbitalIntegrals/Twisted.lean) |
 | Assembly | 1 | [OrbitalEulerProduct/Main](Main.lean) → [UnitaryGroups/GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean) |
 | HeckeAlgebras | 1 | [OrbitalEulerProduct/LocalUnitaryGroups](LocalUnitaryGroups.lean) → [SphericalOperators/Multiplicativity](../../HeckeAlgebras/SphericalOperators/Multiplicativity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

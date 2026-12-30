@@ -16,17 +16,49 @@ One exit from this directory is [LinearForms](LinearForms.lean), imported by [Pa
 
 [Measures/LinearForms](LinearForms.lean) → [Patching/LimitMap](../Patching/LimitMap.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearForms.lean](LinearForms.lean#L173) at line 173
+## Statement of `integ_of`
 
-~~~lean
-theorem integ_chr [PComplete p Λ'] (x : Pt Λ' G Λ) [IsLocalHom x] (μ : Iwasawa Λ' G) :
-~~~
+In this directory, [Measures.LinearForms](LinearForms.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support.lean](Support.lean#L7) at line 7
+- $( g : G )$
 
-~~~lean
-abbrev Fam (N : ℕ) : Type := S.primes → Finset (Fin N)
-~~~
+The conclusion is
+
+$$
+\mathsf{integ} \thinspace ( \mathsf{of} \thinspace \Lambda \thinspace g ) \thinspace l = l \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integ_of
+    (g : G) :
+    integ (of Λ g) l = l g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannSums"]
+    m1["LinearForms"]
+    m2["PointsAndMoments"]
+    m3["LimitMap"]
+    m4["Link"]
+    m5["Flatness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Measures.RiemannSums](RiemannSums.lean) · [Measures.LinearForms](LinearForms.lean) · [Monodromy.PointsAndMoments](../../Monodromy/PointsAndMoments.lean) · [Patching.LimitMap](../Patching/LimitMap.lean) · [InitialPoints.Link](../InitialPoints/Link.lean) · [RankOne.Flatness](../RankOne/Flatness.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reflection | 4 | [Measures/Support](Support.lean) → [Reflection/StalkReflection](../Reflection/StalkReflection.lean) |
 | SpecialPoints | 4 | [Measures/Katz](Katz.lean) → [SpecialPoints/LowRank](../SpecialPoints/LowRank.lean) |
 | Lifts | 3 | [Measures/Word](Word.lean) → [HeckeEigensystems/Defs](../../Lifts/HeckeEigensystems/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

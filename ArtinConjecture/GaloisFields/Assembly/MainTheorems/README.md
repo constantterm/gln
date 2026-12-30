@@ -16,17 +16,57 @@ One exit from this directory is [GaloisEmbedding](GaloisEmbedding.lean), importe
 
 [MainTheorems/GaloisEmbedding](GaloisEmbedding.lean) → [Layers/Main](../../../SolubleLayers/Main/Layers/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisEmbedding.lean](GaloisEmbedding.lean#L32) at line 32
+## Statement of `unrAt_iff`
 
-~~~lean
-theorem nEmb_holds : EmbeddingInAlgebraicClosure := by
-~~~
+In this directory, [MainTheorems.WeilDeligneSatakeParameters](WeilDeligneSatakeParameters.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalsInducible.lean](RationalsInducible.lean#L73) at line 73
+- $( \mathsf{hV} : \mathbf{N1} . \mathsf{FinPar} \thinspace \sigma \thinspace v \thinspace V \thinspace \varphi )$
 
-~~~lean
-theorem ArtinGalois.Top.kTIndQ_holds : ArtinGalois.Top.RatInducible := fun K _ h => by
-~~~
+- $( b : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h \Phi : \exists \Phi : ( \mathsf{lf} \thinspace v ) . W , \mathsf{LF} . \mathsf{deg} \thinspace \Phi = - 1 )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneDictionary`.
+
+The conclusion is
+
+$$
+\mathsf{UnrAt} \thinspace V \thinspace b \leftrightarrow \mathsf{Unr} \thinspace \varphi \land \mathsf{sat} \thinspace \varphi = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unrAt_iff
+    (hV : WeilDeligneDictionary.FinPar σ v V φ)
+    (b : Multiset ℂ)
+    (hΦ : ∃ Φ : (lf v).W, LF.deg Φ = -1) :
+    UnrAt V b ↔ Unr φ ∧ sat φ = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedRestriction"]
+    m1["WeilDeligne<br/>SatakeParameters"]
+    m2["SymmetricPowerTwists"]
+    m3["InductionUniqueness"]
+    m4["FinitePlaces"]
+    m5["UnramifiedTempered"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatakeForm.UnramifiedRestriction](../../../../Functoriality/SmallRank/AutomorphicForms/SatakeForm/UnramifiedRestriction.lean) · [MainTheorems.WeilDeligneSatakeParameters](WeilDeligneSatakeParameters.lean) · [LocalGlobal.SymmetricPowerTwists](../../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) · [LocalGlobal.InductionUniqueness](../../../../Functoriality/Statements/Assembly/LocalGlobal/InductionUniqueness.lean) · [ProjectionFormula.FinitePlaces](../../GaloisRepresentations/ProjectionFormula/FinitePlaces.lean) · [MemberShape.UnramifiedTempered](../../AutomorphicForms/MemberShape/UnramifiedTempered.lean)
 
 ## Files here
 
@@ -71,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [MainTheorems/RationalsInducible](RationalsInducible.lean) → [Transfer/RationalSubfield](../../AutomorphicForms/Transfer/RationalSubfield.lean) |
 | SolubleLayers | 7 | [MainTheorems/GaloisEmbedding](GaloisEmbedding.lean) → [Layers/Main](../../../SolubleLayers/Main/Layers/Main.lean) |
 | LFunctions | 3 | [MainTheorems/SatakeReciprocity](SatakeReciprocity.lean) → [ConjugateDual/Roots](../../LFunctions/ConjugateDual/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

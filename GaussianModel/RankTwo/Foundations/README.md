@@ -16,17 +16,45 @@ One exit from this directory is [ValuedLimits/MeanOverPlaces](ValuedLimits/MeanO
 
 [ValuedLimits/MeanOverPlaces](ValuedLimits/MeanOverPlaces.lean) → [Pascal/OperatorValues](../../Varieties/Pascal/OperatorValues.lean) → … 7 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [ValuedLimits/MeanOverPlaces.lean](ValuedLimits/MeanOverPlaces.lean#L94) at line 94
+## Statement of `IsTest.bounded`
 
-~~~lean
-theorem integral_dist_le {θ'} (l : θ' ≤ θ) : ∫ v, (testAt V v).dist θ' X Y ∂m ≤ distAt (θ • V) X Y :=
-~~~
+In this subtree, [ValuedLimits.TestConditions](ValuedLimits/TestConditions.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeBases/Operators.lean](LatticeBases/Operators.lean#L184) at line 184
+- $( h : \mathsf{IsTest} \thinspace f )$
 
-~~~lean
-theorem exists_act_lat_off {U : Set Site} (n : U.Countable) (m : Lies Uᶜ M) (w : M ≲ ball 0 := by within) :
-~~~
+The conclusion is
+
+$$
+\exists s , \mathsf{IsCompact} \thinspace s \land \forall B , f \thinspace B \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTest.bounded
+    (h : IsTest f) :
+    ∃ s, IsCompact s ∧ ∀ B, f B ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TestConditions"]
+    m2["Saturation"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ValuedLimits.Basic](ValuedLimits/Basic.lean) · [ValuedLimits.TestConditions](ValuedLimits/TestConditions.lean) · [ValuedLimits.Saturation](ValuedLimits/Saturation.lean) · [Adic.Defs](../../SteinbergRankThree/Adic/Defs.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 109 | [ValuedLimits/Main](ValuedLimits/Main.lean) → [Points/TypicalPrime](../Points/TypicalPrime.lean) |
 | SteinbergRankThree | 93 | [LatticeBases/Operators](LatticeBases/Operators.lean) → [Adic/Defs](../../SteinbergRankThree/Adic/Defs.lean) |
 | Heights | 91 | [Cuts/NewtonInequalityAtDepth](Cuts/NewtonInequalityAtDepth.lean) → [Cuts/NewtonInequality](../Heights/Frames/Cuts/NewtonInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

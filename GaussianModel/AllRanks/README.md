@@ -16,17 +16,45 @@ One exit from this directory is [RestrictionOfScalars/Adeles](RestrictionOfScala
 
 [RestrictionOfScalars/Adeles](RestrictionOfScalars/Adeles.lean) → [RuledForms/PairingOfGraphs](../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [RestrictionOfScalars/Adeles.lean](RestrictionOfScalars/Adeles.lean#L190) at line 190
+## Statement of `_root_.Grand.IsToric.exists_le`
 
-~~~lean
-theorem rationalGL_mem_linearGL {γ} : ratGL γ ∈ linearGL n ↔ γ ∈ linearIn n ℚ := by
-~~~
+In this subtree, [Toric.IntersectionNumbers](Toric/IntersectionNumbers.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictionOfScalars/Defs.lean](RestrictionOfScalars/Defs.lean#L254) at line 254
+- $( a : \mathsf{IsToric} \thinspace D )$
 
-~~~lean
-theorem fmirror_multGL (c) (φ : Exponent n) : exponentFieldMirror (multGL n c • φ) = multGL n c⁻¹ • exponentFieldMirror φ := ext (Test.fmirror_multGL ..)
-~~~
+The conclusion is
+
+$$
+\exists H , \mathsf{IsPolytope} \thinspace H \land 0 \le H \land D \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.Grand.IsToric.exists_le
+    (a : IsToric D) :
+    ∃ H, IsPolytope H ∧ 0 ≤ H ∧ D ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveMixedNumbers"]
+    m1["IntersectionNumbers"]
+    m2["Exactness"]
+    m3["MonomialModules"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Toric.PositiveMixedNumbers](Toric/PositiveMixedNumbers.lean) · [Toric.IntersectionNumbers](Toric/IntersectionNumbers.lean) · [Toric.Exactness](Toric/Exactness.lean) · [Toric.MonomialModules](Toric/MonomialModules.lean)
 
 ## Subdirectories
 
@@ -110,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 21 | [AllRanks/Main](Main.lean) → [Examples/DiscriminantSatoTate](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/DiscriminantSatoTate.lean) |
 | Results | 7 | [RestrictionOfScalars/Adeles](RestrictionOfScalars/Adeles.lean) → [RuledForms/PairingOfGraphs](../../Results/Clauses/RuledForms/PairingOfGraphs.lean) |
 | Corollaries | 3 | [EulerProduct/LeadingForms](Zeta/EulerProduct/LeadingForms.lean) → [CentralCharacter/Character](../Corollaries/CentralCharacter/Character.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

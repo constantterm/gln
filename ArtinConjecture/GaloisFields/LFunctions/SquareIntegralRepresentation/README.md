@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [SquareIntegralRepresentation/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `deg_bar`
 
-~~~lean
-theorem ArtinGalois.MonomialIntegralShift.flatAsm3_holds : ArtinGalois.MonomialIntegralShift.FlatAsm3 := by
-~~~
+In this directory, [SquareIntegralRepresentation.ConjugateSymmetry](ConjugateSymmetry.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneFamilyIdentity.lean](OneFamilyIdentity.lean#L12) at line 12
+- $( p : P . P )$
 
-~~~lean
-theorem core (hMono : ArtinGalois.MeanValueSeriesProperties.Mono) (hMexp : ArtinGalois.MeanValueSeriesProperties.FormalExponentialProperties) (hPoly : ArtinGalois.MeanValueSeriesProperties.Poly) (hMeanS…
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{deg} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bar
+    (p : P.P) :
+    deg (bar p) = deg p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesProperties"]
+    m1["ConjugateSymmetry"]
+    m2["CoefficientwiseIntegrals"]
+    m3["MixedMonomials"]
+    m4["BasicEstimates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.SeriesProperties](../../Statements/MeanValueTheory/SeriesProperties.lean) · [SquareIntegralRepresentation.ConjugateSymmetry](ConjugateSymmetry.lean) · [SquareIntegralRepresentation.CoefficientwiseIntegrals](CoefficientwiseIntegrals.lean) · [SquareIntegralRepresentation.MixedMonomials](MixedMonomials.lean) · [MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [SquareIntegralRepresentation/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

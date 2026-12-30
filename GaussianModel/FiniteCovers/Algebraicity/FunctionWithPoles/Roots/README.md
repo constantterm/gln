@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fun
 
 [Roots/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `errors`
 
-~~~lean
-theorem rootsTheorem (legs : DivisibilityMarkingTheorem) (graph : GraphTheorem) (residue : ResidueTheorem) : RootsTheorem := by
-~~~
+In this directory, [Roots.NearlyPrimaryMarking](NearlyPrimaryMarking.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [SuitablePrimes.lean](SuitablePrimes.lean#L202) at line 202
+The conclusion is
 
-~~~lean
-theorem ae_value {W K Z} (wide : L.Wide W K Z) (pos : 0 ≤ W) : ∀ᶠ p in L.big.family.ae, ∀ ⦃γ σ A₀ A₁ A₂ Q a⦄,
-~~~
+$$
+0 \lt \varepsilon \cdot L . \mu \land 1000 \cdot ( \varepsilon \cdot L . \mu ) \le L . \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem errors :
+    0 < ε * L.μ ∧ 1000 * (ε * L.μ) ≤ L.μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["NearlyPrimaryMarking"]
+    m2["Defs"]
+    m3["SuitablePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Roots.Chains](Chains.lean) · [Roots.NearlyPrimaryMarking](NearlyPrimaryMarking.lean) · [FunctionWithPoles.Defs](../Defs.lean) · [Roots.SuitablePrimes](SuitablePrimes.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Roots/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

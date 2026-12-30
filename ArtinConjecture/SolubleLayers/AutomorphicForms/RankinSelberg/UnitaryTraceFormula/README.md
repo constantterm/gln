@@ -16,17 +16,49 @@ One exit from this directory is [AdelicModel](AdelicModel.lean), imported by [Au
 
 [UnitaryTraceFormula/AdelicModel](AdelicModel.lean) → [RankinSelberg/DefiniteUnitaryGroup](../DefiniteUnitaryGroup.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicModel.lean](AdelicModel.lean#L128) at line 128
+## Statement of `co_conj`
 
-~~~lean
-theorem existsUnique_conj : ∃! c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k, ArtinGalois.AutomorphicAnalyticInputs.IsConj c := by
-~~~
+In this directory, [UnitaryTraceFormula.AdelicModel](AdelicModel.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocompactLatticeForms.lean](CocompactLatticeForms.lean#L55) at line 55
+- $( w \thinspace x )$
 
-~~~lean
-theorem Good.semisimple : ComplementedLattice (Subrepresentation (rep Γ)) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{co} \thinspace w \thinspace ( c \thinspace x ) = \mathsf{star} \thinspace ( \mathsf{co} \thinspace w \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_conj
+    (w x) :
+    co w (c x) = star (co w x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionsAnd<br/>Representations"]
+    m1["AdelicModel"]
+    m2["ConjugatePlace"]
+    m3["StandardFrame"]
+    m4["DefiniteUnitaryGroup"]
+    m5["ThetaInfinitesimal<br/>Character"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.FunctionsAndRepresentations](../../../../../Functoriality/SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [UnitaryTraceFormula.AdelicModel](AdelicModel.lean) · [UnitaryDefinitions.ConjugatePlace](../../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) · [DefiniteUnitary.StandardFrame](../../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitary/StandardFrame.lean) · [RankinSelberg.DefiniteUnitaryGroup](../DefiniteUnitaryGroup.lean) · [AutomorphicFamilies.ThetaInfinitesimalCharacter](../../AutomorphicFamilies/ThetaInfinitesimalCharacter.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DefiniteUnitaryGroup.lean | 2 | [UnitaryTraceFormula/AdelicModel](AdelicModel.lean) → [RankinSelberg/DefiniteUnitaryGroup](../DefiniteUnitaryGroup.lean) |
 | LocalIntegrals | 2 | [UnitaryTraceFormula/AdelicModel](AdelicModel.lean) → [Integrability/Majorant](../LocalIntegrals/Integrability/Majorant.lean) |
 | AutomorphicFamilies | 1 | [UnitaryTraceFormula/AdelicModel](AdelicModel.lean) → [AutomorphicFamilies/ThetaInfinitesimalCharacter](../../AutomorphicFamilies/ThetaInfinitesimalCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

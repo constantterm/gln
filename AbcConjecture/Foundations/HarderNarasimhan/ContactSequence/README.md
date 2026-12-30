@@ -16,17 +16,53 @@ One exit from this directory is [Sequence](Sequence.lean), imported by [HarderNa
 
 [ContactSequence/Sequence](Sequence.lean) → [ContactBounds/ConstantCurves](../ContactBounds/ConstantCurves.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sequence.lean](Sequence.lean#L180) at line 180
+## Statement of `index_lt`
 
-~~~lean
-theorem abs_con_sub_le (z z' : M.F) : |𝔟.con g z - 𝔟.con g z'| ≤ √𝔟.rk * dist z z' :=
-~~~
+In this directory, [ContactSequence.JetMaps](JetMaps.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SequenceLaws.lean](SequenceLaws.lean#L102) at line 102
+- $\lbrace p \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem rk_le_mass : 𝔟.rk ≤ M.mass := by
-~~~
+- $( j : \mathsf{Fin} \thinspace m )$
+
+- $( r : \mathsf{Fin} \thinspace p )$
+
+The conclusion is
+
+$$
+p \cdot j + r \lt p \cdot m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_lt
+    {p m : ℕ}
+    (j : Fin m)
+    (r : Fin p) :
+    p * j + r < p * m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetLengths"]
+    m1["JetMaps"]
+    m2["SequenceLaws"]
+    m3["Sequence"]
+    m4["LeadingCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ContactSequence.JetLengths](JetLengths.lean) · [ContactSequence.JetMaps](JetMaps.lean) · [ContactSequence.SequenceLaws](SequenceLaws.lean) · [ContactSequence.Sequence](Sequence.lean) · [ContactBounds.LeadingCoefficients](../ContactBounds/LeadingCoefficients.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ContactBounds | 3 | [ContactSequence/Sequence](Sequence.lean) → [ContactBounds/ConstantCurves](../ContactBounds/ConstantCurves.lean) |
 | Contact.lean | 1 | [ContactSequence/Offsets](Offsets.lean) → [HarderNarasimhan/Contact](../Contact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

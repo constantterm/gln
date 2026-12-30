@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Statements/Uni
 
 [Places/Basic](Basic.lean) → [UnitRootCharacters/NonOrdinaryPoint](../UnitRootCharacters/NonOrdinaryPoint.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L27) at line 27
+## Statement of `group_le_of_field_le`
 
-~~~lean
-def PlacesBasicProperties : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (X : Cv K) (w : ValuationSubring (HE.Cl K)), FiniteDimensional K X.F → w ≠ ⊤ →
-~~~
+In a related module on the import path, [TripodFamily.Restriction](../../GaloisRepresentations/TripodFamily/Restriction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallerCurve.lean](SmallerCurve.lean#L19) at line 19
+- $\lbrace Y \thinspace Z : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-def Ext (X X' : Cv K) (a : ℕ) : Prop := X'.F.toSubfield = SubfieldWithFiniteConstants p (X.F : Set (HE.Cl K)) a ∧ ∀ w, Gd X'.F X'.S w → Gd X.F X.S w
-~~~
+- $( h : Y . F \le Z . F )$
+
+The conclusion is
+
+$$
+Z . G \le Y . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem group_le_of_field_le
+    {Y Z : Cv K}
+    (h : Y.F ≤ Z.F) :
+    Z.G ≤ Y.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Restriction"]
+    m2["SmallerCurve"]
+    m3["Defs"]
+    m4["FrobeniusUnitRoots"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Places.Part02](Part02.lean) · [TripodFamily.Restriction](../../GaloisRepresentations/TripodFamily/Restriction.lean) · [Places.SmallerCurve](SmallerCurve.lean) · [AffineCurves.Defs](../../Curves/AffineCurves/Defs.lean) · [CharacterSums.FrobeniusUnitRoots](../../LFunctions/CharacterSums/FrobeniusUnitRoots.lean) · [Places.Basic](Basic.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionsOfLine | 4 | [Places/Basic](Basic.lean) → [SectionsOfLine/RationalFunctionField](../SectionsOfLine/RationalFunctionField.lean) |
 | Tripod | 3 | [Places/Basic](Basic.lean) → [Tripod/Determinant](../Tripod/Determinant.lean) |
 | FieldTheory | 2 | [Places/Basic](Basic.lean) → [KummerElements/TorsionFree](../../FieldTheory/KummerElements/TorsionFree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

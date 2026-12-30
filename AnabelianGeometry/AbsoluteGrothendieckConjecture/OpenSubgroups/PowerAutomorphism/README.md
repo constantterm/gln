@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PowerAutomorphism/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `exists_prime_zpow_neg_lt`
 
-~~~lean
-theorem generatorPowerAutExists_holds : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.GeneratorPowerAutExists p := by
-~~~
+In this directory, [PowerAutomorphism.PadicHomomorphisms](PadicHomomorphisms.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeSystemExtension.lean](FreeSystemExtension.lean#L128) at line 128
+- $( \varepsilon : \mathbb{R} )$
 
-~~~lean
-theorem exists_continuous_endomorphism_of_freeSystem {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-~~~
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , ( p : \mathbb{R} )^{( - ( k : \mathbb{Z} ) )} \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prime_zpow_neg_lt
+    (ε : ℝ)
+    (hε : 0 < ε) :
+    ∃ k : ℕ, (p : ℝ) ^ (-(k : ℤ)) < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeSystemExtension"]
+    m1["PadicHomomorphisms"]
+    m2["PowerAutomorphism.Main"]
+    m3["CompatibleFamilies"]
+    m4["OpenSubgroups.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PowerAutomorphism.FreeSystemExtension](FreeSystemExtension.lean) · [PowerAutomorphism.PadicHomomorphisms](PadicHomomorphisms.lean) · [PowerAutomorphism.Main](Main.lean) · [ProPTree.CompatibleFamilies](../../NodalCurves/ProPTree/CompatibleFamilies.lean) · [OpenSubgroups.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [PowerAutomorphism/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
 | NodalCurves | 1 | [PowerAutomorphism/FreeSystemExtension](FreeSystemExtension.lean) → [ProPTree/CompatibleFamilies](../../NodalCurves/ProPTree/CompatibleFamilies.lean) |
 | ProPTrees | 1 | [PowerAutomorphism/FreeSystemExtension](FreeSystemExtension.lean) → [OpenSubgroupClasses/SubgroupCharacters](../../ProPTrees/OpenSubgroupClasses/SubgroupCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

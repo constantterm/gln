@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [PrincipalDivisorTransfer/Statement](Statement.lean) → [KummerHurwitz/DivisorDegree](../KummerHurwitz/DivisorDegree.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L22) at line 22
+## Statement of `preservesPrincipalDivisors_of_partnerKummerCovers`
 
-~~~lean
-structure KummerCover (k F : Type) [Field k] [Field F] [Algebra k F] (n : ℕ) (h : F) : Type 1 where
-~~~
+In this directory, [PrincipalDivisorTransfer.FromTwoSidedHypothesis](FromTwoSidedHypothesis.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+- $( \mathsf{hbin} : \mathbf{N1} )$
 
-~~~lean
-theorem domCongr_mem_principal_of_mem_principal (hL2 : ReducedPrincipalDivisorsGenerate) (hgb : KummerGenusLowerBound) (hP : PrimeDegreeFunctionLemma)
-~~~
+Here $\mathbf{N1}$ denotes `PartnerKummerCoversBothWays`, $\mathbf{N2}$ denotes `PreservesPrincipalDivisorsOddChar`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem preservesPrincipalDivisors_of_partnerKummerCovers
+    (hbin : PartnerKummerCoversBothWays) :
+    PreservesPrincipalDivisorsOddChar
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionToOneField"]
+    m1["FromTwoSidedHypothesis"]
+    m2["DegreeOfPoleDivisor"]
+    m3["KummerDegree"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrincipalDivisorTransfer.ReductionToOneField](ReductionToOneField.lean) · [PrincipalDivisorTransfer.FromTwoSidedHypothesis](FromTwoSidedHypothesis.lean) · [CyclicCovers.DegreeOfPoleDivisor](../CyclicCovers/DegreeOfPoleDivisor.lean) · [CyclicCovers.KummerDegree](../CyclicCovers/KummerDegree.lean) · [OddCharacteristic.Reduction](../../FundamentalGroups/OddCharacteristic/Reduction.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [PrincipalDivisorTransfer/FromTwoSidedHypothesis](FromTwoSidedHypothesis.lean) → [OddCharacteristic/Reduction](../../FundamentalGroups/OddCharacteristic/Reduction.lean) |
 | KummerCoverData | 1 | [PrincipalDivisorTransfer/TowerFields](TowerFields.lean) → [KummerCoverData/Defs](../KummerCoverData/Defs.lean) |
 | KummerHurwitz | 1 | [PrincipalDivisorTransfer/Statement](Statement.lean) → [KummerHurwitz/DivisorDegree](../KummerHurwitz/DivisorDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

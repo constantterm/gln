@@ -16,17 +16,49 @@ One exit from this directory is [FiltrationModel](FiltrationModel.lean), importe
 
 [Models/FiltrationModel](FiltrationModel.lean) → [Tiling/Frame](../Tiling/Frame.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiltrationModel.lean](FiltrationModel.lean#L50) at line 50
+## Statement of `off_iff`
 
-~~~lean
-structure Model where
-~~~
+In a related module on the import path, [ProbabilityLemmas.Support](../Preliminaries/ProbabilityLemmas/Support.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartiesVariablesAndSystems.lean](PartiesVariablesAndSystems.lean#L13) at line 13
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace N \rbrace$
 
-~~~lean
-class Alphabet (N : Type) where
-~~~
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {ω ω' : Omega N} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["Support"]
+    m2["PartiesVariables<br/>AndSystems"]
+    m3["HadamardValuedLattices"]
+    m4["Frame"]
+    m5["CenteredFiltration"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Models.FiltrationModel](FiltrationModel.lean) · [ProbabilityLemmas.Support](../Preliminaries/ProbabilityLemmas/Support.lean) · [Models.PartiesVariablesAndSystems](PartiesVariablesAndSystems.lean) · [Foundations.HadamardValuedLattices](../HadamardValuedLattices.lean) · [Tiling.Frame](../Tiling/Frame.lean) · [TowerLimit.CenteredFiltration](../Tiling/TowerLimit/CenteredFiltration.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spectral | 6 | [Models/LiouvilleClasses](LiouvilleClasses.lean) → [Spectral/ArrayDefs](../Spectral/ArrayDefs.lean) |
 | Preliminaries | 3 | [Models/PartiesVariablesAndSystems](PartiesVariablesAndSystems.lean) → [Probability/Quadrant](../Preliminaries/Probability/Quadrant.lean) |
 | HarderNarasimhan | 2 | [Models/FiltrationModel](FiltrationModel.lean) → [HarderNarasimhan/Additivity](../HarderNarasimhan/Additivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

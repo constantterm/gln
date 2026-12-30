@@ -16,17 +16,45 @@ One exit from this directory is [Product](Product.lean), imported by [ThetaRing/
 
 [Coefficients/Product](Product.lean) → [Vanishing/Main](../Vanishing/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L108) at line 108
+## Statement of `coeffPoint_mem`
 
-~~~lean
-theorem seriesCoeff_eq_zero_of_isFormOfDegree {M : ℕ} (hM : 0 < M) {F : BaseRing g} {d : ℕ}
-~~~
+In this directory, [Coefficients.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Expansion.lean](Expansion.lean#L252) at line 252
+- $( v : \mathbb{R} \times ( \mathsf{SiegelIndex} \thinspace g \to \mathbb{R} ) )$
 
-~~~lean
-theorem IsThetaSeries.eq_zero_of_seriesCoeff {M : ℕ} (hM : 0 < M) {F : BaseRing g} (hF : IsThetaSeries ⊤ M F)
-~~~
+The conclusion is
+
+$$
+\mathsf{coeffPoint} \thinspace v \in \mathsf{baseOpen} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffPoint_mem
+    (v : ℝ × (SiegelIndex g → ℝ)) :
+    coeffPoint v ∈ baseOpen g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series.Basic"]
+    m1["Coefficients.Basic"]
+    m2["Expansion"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Series.Basic](../Series/Basic.lean) · [Coefficients.Basic](Basic.lean) · [Coefficients.Expansion](Expansion.lean) · [ThetaRelations.Defs](../../ThetaRelations/Defs.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaRelations | 3 | [Coefficients/Basic](Basic.lean) → [ThetaRelations/Defs](../../ThetaRelations/Defs.lean) |
 | Vanishing | 2 | [Coefficients/Product](Product.lean) → [Vanishing/Main](../Vanishing/Main.lean) |
 | Rational.lean | 1 | [Coefficients/Expansion](Expansion.lean) → [ThetaRing/Rational](../Rational.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

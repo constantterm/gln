@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [PrimeTwo/Main](Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_mem_division`
 
-~~~lean
-theorem proPLawAtEveryPrime : ProPLawAtEveryPrime :=
-~~~
+In this subtree, [PoincareRecurrence.CubicThetaContraction](HeckeTranslates/PoincareRecurrence/CubicThetaContraction.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cusps/Statement.lean](Cusps/Statement.lean#L8) at line 8
+- $( \mathsf{hx} : x \in \mathsf{depth} \thinspace g \thinspace 0 )$
 
-~~~lean
-def ProPLawWithCuspsAtEveryPrime : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists N , \mathsf{Odd} \thinspace N \land x \in \mathsf{division} \thinspace g \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_division
+    (hx : x ∈ depth g 0) :
+    ∃ N, Odd N ∧ x ∈ division g N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaRecurrence<br/>Statements"]
+    m1["CubicThetaContraction"]
+    m2["Symplectic<br/>ApproximationOfInertia"]
+    m3["PoincareRecurrence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HeckeTranslates.ThetaRecurrenceStatements](HeckeTranslates/ThetaRecurrenceStatements.lean) · [PoincareRecurrence.CubicThetaContraction](HeckeTranslates/PoincareRecurrence/CubicThetaContraction.lean) · [HeckeTranslates.SymplecticApproximationOfInertia](HeckeTranslates/SymplecticApproximationOfInertia.lean) · [HeckeTranslates.PoincareRecurrence](HeckeTranslates/PoincareRecurrence.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityAtEveryPrime | 14 | [PrimeTwo/ConditionalLawAtEveryPrime](ConditionalLawAtEveryPrime.lean) → [Summands/BigMembersAreNotNodal](../ReciprocityAtEveryPrime/Summands/BigMembersAreNotNodal.lean) |
 | Results | 4 | [Cusps/Main](Cusps/Main.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

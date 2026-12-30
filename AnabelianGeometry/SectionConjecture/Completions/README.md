@@ -16,17 +16,44 @@ One exit from this directory is [DecompositionAndInertia](DecompositionAndInerti
 
 [Completions/DecompositionAndInertia](DecompositionAndInertia.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DecompositionAndInertia.lean](DecompositionAndInertia.lean#L84) at line 84
+## Statement of `arch_ball`
 
-~~~lean
-theorem SectionsAndComplements.FunctionField₂.completion_decomposition_inertia : SectionsAndComplements.FunctionField₂.D where
-~~~
+In this directory, [Completions.DenseSubfields](DenseSubfields.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [FinitePlaces.lean](FinitePlaces.lean#L80) at line 80
+The conclusion is
 
-~~~lean
-theorem finite (K : Type) [Field K] [NumberField K] (H : Subgroup (Gal K)) (A : Finset (AlgebraicClosure K)) (hH : IsOpen (H : Set (Gal K))) :
-~~~
+$$
+\mathsf{Arch} \thinspace ( \mathsf{ball} \thinspace \Omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arch_ball :
+    Arch (ball Ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalGroups"]
+    m1["DenseSubfields"]
+    m2["DecompositionAndInertia"]
+    m3["GoodReduction"]
+    m4["RiemannExistence<br/>FunctionFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.FundamentalGroups](../Statement/FundamentalGroups.lean) · [Completions.DenseSubfields](DenseSubfields.lean) · [Completions.DecompositionAndInertia](DecompositionAndInertia.lean) · [CompletionReduction.GoodReduction](../CompletionReduction/GoodReduction.lean) · [Layers.RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostAllPlaces | 1 | [Completions/DecompositionAndInertia](DecompositionAndInertia.lean) → [AlmostAllPlaces/LocalPointsAndRamification](../AlmostAllPlaces/LocalPointsAndRamification.lean) |
 | CompletionReduction | 1 | [Completions/DecompositionAndInertia](DecompositionAndInertia.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) |
 | Statement | 1 | [Completions/DecompositionAndInertia](DecompositionAndInertia.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

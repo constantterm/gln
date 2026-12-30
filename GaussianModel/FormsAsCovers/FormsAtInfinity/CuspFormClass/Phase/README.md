@@ -16,17 +16,45 @@ One exit from this directory is [SiuInequality](SiuInequality.lean), imported by
 
 [Phase/SiuInequality](SiuInequality.lean) → [Polarisation/BaseCoordinates](../../../MainTheorem/Boundary/Polarisation/BaseCoordinates.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SiuInequality.lean](SiuInequality.lean#L93) at line 93
+## Statement of `reframe_framed`
 
-~~~lean
-theorem deg_le (a : BoundedAgainstNefCost Q x j α) (e : j = d + 1) : deg x ≤ α * deg (cl Q ^ (d + 1)) := by simpa [e] using a.le .one
-~~~
+In this directory, [Phase.DeterminantCharacter](DeterminantCharacter.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $( g )$
 
-~~~lean
-theorem exists_joined_inPhasePairs : ∃ (J : Joined L n) (δ₀ : Circle), ∃ ε > 0, ∃ (P : Type) (_ : PairPlaces n P), Realises P J.numbers (inPhasePairs K K' ε δ₀) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{reframe} \thinspace ( \mathsf{framed} \thinspace n \thinspace g ) = \mathsf{resGL} \thinspace n \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reframe_framed
+    (g) :
+    reframe (framed n g) = resGL n g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexDeterminant"]
+    m1["DeterminantCharacter"]
+    m2["LocalComponents"]
+    m3["PhaseOnLeaf"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Phase.ComplexDeterminant](ComplexDeterminant.lean) · [Phase.DeterminantCharacter](DeterminantCharacter.lean) · [RestrictionOfScalars.LocalComponents](../../../../AllRanks/RestrictionOfScalars/LocalComponents.lean) · [Phase.PhaseOnLeaf](PhaseOnLeaf.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [Phase/SiuInequality](SiuInequality.lean) → [Polarisation/BaseCoordinates](../../../MainTheorem/Boundary/Polarisation/BaseCoordinates.lean) |
 | Graphs | 1 | [Phase/Defs](Defs.lean) → [Graphs/IsolatingDivisor](../Graphs/IsolatingDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

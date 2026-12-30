@@ -16,17 +16,47 @@ One exit from this directory is [SumsAndProducts](SumsAndProducts.lean), importe
 
 [Tilt/SumsAndProducts](SumsAndProducts.lean) → [Transfer/IntegralMatrix](../Transfer/IntegralMatrix.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SumsAndProducts.lean](SumsAndProducts.lean#L108) at line 108
+## Statement of `tiltData_sharp_zero`
 
-~~~lean
-theorem sharpRoot_mul_matrix_congr_mod_p (TD : CyclotomicTiltData p Cb) : sharpRootMatrixMulModP p TD := by
-~~~
+In this directory, [Tilt.SumsAndProducts](SumsAndProducts.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SharpCongruences.lean](SharpCongruences.lean#L118) at line 118
+- $( \mathsf{TD} : \mathbf{N1} \thinspace p \thinspace \mathsf{Cb} )$
 
-~~~lean
-theorem norm_sharp_sub_le_of_close (TD : CyclotomicTiltData p Cb) : SharpCongruenceModPowP p TD := by
-~~~
+Here $\mathbf{N1}$ denotes `CyclotomicTiltData`.
+
+The conclusion is
+
+$$
+\mathsf{TD} . \mathsf{sharp} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiltData_sharp_zero
+    (TD : CyclotomicTiltData p Cb) :
+    TD.sharp 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SharpCongruences"]
+    m1["SumsAndProducts"]
+    m2["IntegralMatrix"]
+    m3["InvertibleColumns"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tilt.SharpCongruences](SharpCongruences.lean) · [Tilt.SumsAndProducts](SumsAndProducts.lean) · [Transfer.IntegralMatrix](../Transfer/IntegralMatrix.lean) · [Frame.InvertibleColumns](../Frame/InvertibleColumns.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [Tilt/SumsAndProducts](SumsAndProducts.lean) → [Transfer/IntegralMatrix](../Transfer/IntegralMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

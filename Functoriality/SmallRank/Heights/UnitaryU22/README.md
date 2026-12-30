@@ -16,11 +16,55 @@ One exit from this directory is [ProductFormula](ProductFormula.lean), imported 
 
 [UnitaryU22/ProductFormula](ProductFormula.lean) → [WellRoundedCells/HeightsAndCountability](../../../../ArtinConjecture/GaloisFields/Heights/WellRoundedCells/HeightsAndCountability.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFormula.lean](ProductFormula.lean#L636) at line 636
+## Statement of `localAbs_pos_of_ne_zero`
 
-~~~lean
-theorem propP : ProperlyDiscontinuousPGL := by
-~~~
+In this directory, [UnitaryU22.ProductFormula](ProductFormula.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u : \mathsf{Pl} \thinspace E )$
+
+- $( x : \mathsf{Fv} \thinspace E \thinspace u )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{absF} \thinspace u \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localAbs_pos_of_ne_zero
+    (u : Pl E)
+    (x : Fv E u)
+    (hx : x ≠ 0) :
+    0 < absF u x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortNames"]
+    m1["ProductFormula"]
+    m2["UnitaryU22.Defs"]
+    m3["ArithmeticGroup<br/>Cohomology.Defs"]
+    m4["HeightsAndCountability"]
+    m5["ProperDiscontinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [UnitaryU22.ProductFormula](ProductFormula.lean) · [UnitaryU22.Defs](../../AutomorphicForms/UnitaryU22/Defs.lean) · [ArithmeticGroupCohomology.Defs](../../HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [WellRoundedCells.HeightsAndCountability](../../../../ArtinConjecture/GaloisFields/Heights/WellRoundedCells/HeightsAndCountability.lean) · [WellRoundedCells.ProperDiscontinuity](../../../../ArtinConjecture/GaloisFields/Heights/WellRoundedCells/ProperDiscontinuity.lean)
 
 ## Files here
 
@@ -52,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [UnitaryU22/ProductFormula](ProductFormula.lean) → [VanishingBelowMiddleDegree/TrivialCharacter](../../Assembly/VanishingBelowMiddleDegree/TrivialCharacter.lean) |
 | AutomorphicForms | 1 | [UnitaryU22/ProductFormula](ProductFormula.lean) → [PGL2Cohomology/SmallLevelSystem](../../AutomorphicForms/PGL2Cohomology/SmallLevelSystem.lean) |
 | ClassFieldTheory | 1 | [UnitaryU22/ProductFormula](ProductFormula.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

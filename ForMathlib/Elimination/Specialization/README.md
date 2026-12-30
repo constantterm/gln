@@ -16,17 +16,56 @@ One exit from this directory is [TranscendenceBasis](TranscendenceBasis.lean), i
 
 [Specialization/TranscendenceBasis](TranscendenceBasis.lean) → [Polynomial/Factor](../Polynomial/Factor.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TranscendenceBasis.lean](TranscendenceBasis.lean#L23) at line 23
+## Statement of `exists_apply_eq`
 
-~~~lean
-theorem exists_comp_not_hasSmallRelation {R : Type*} [CommRing R] [IsDomain R]
-~~~
+In this directory, [Specialization.BoundedGenericPoints](BoundedGenericPoints.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BackAndForth.lean](BackAndForth.lean#L86) at line 86
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
 
-~~~lean
-theorem exists_small_polynomial_of_totalDegree_le [IsAlgClosed K'] {κ : Type*} [Fintype κ]
-~~~
+- $( \mathsf{tame} : z . \mathsf{IsGenericUpTo} \thinspace g \thinspace B )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{smallRoots} \thinspace g \thinspace ( z \thinspace^{\prime \prime} \thinspace B ) )$
+
+The conclusion is
+
+$$
+\exists a \in \mathsf{smallRoots} \thinspace g \thinspace B , z \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_eq
+    [IsAlgClosed K]
+    (tame : z.IsGenericUpTo g B)
+    {x : F}
+    (hx : x ∈ smallRoots g (z '' B)) :
+    ∃ a ∈ smallRoots g B, z a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranscendenceBasis"]
+    m1["BoundedGenericPoints"]
+    m2["Basic"]
+    m3["Basis"]
+    m4["RootRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Specialization.TranscendenceBasis](TranscendenceBasis.lean) · [Specialization.BoundedGenericPoints](BoundedGenericPoints.lean) · [Valuation.Basic](../../Valuation/Basic.lean) · [Transcendence.Basis](../../Field/Transcendence/Basis.lean) · [Ideal.RootRelations](../Ideal/RootRelations.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polynomial | 2 | [Specialization/BackAndForth](BackAndForth.lean) → [Polynomial/Factor](../Polynomial/Factor.lean) |
 | Ideal | 1 | [Specialization/BoundedGenericPoints](BoundedGenericPoints.lean) → [Ideal/RootRelations](../Ideal/RootRelations.lean) |
 | LinearAlgebra | 1 | [Specialization/TranscendenceBasis](TranscendenceBasis.lean) → [PositiveForm/Adjoint](../../LinearAlgebra/PositiveForm/Adjoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

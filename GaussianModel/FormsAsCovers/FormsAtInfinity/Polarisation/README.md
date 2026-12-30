@@ -16,17 +16,49 @@ One exit from this directory is [ResonantSeries](ResonantSeries.lean), imported 
 
 [Polarisation/ResonantSeries](ResonantSeries.lean) → [Resonant/VanishingTail](../CuspFormClass/Resonant/VanishingTail.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResonantSeries.lean](ResonantSeries.lean#L128) at line 128
+## Statement of `det_complex`
 
-~~~lean
-theorem limit_of_steps {A : Atlas n F} {Z m η} {w : ℕ → Point n → Norm.Jet n} {C θ : ℝ} (hθ : θ ∈ Set.Ioo 0 1) (each : ∀ j, A.Limit Z m (w j))
-~~~
+In this directory, [Polarisation.Atlas](Atlas.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialFrame.lean](PolynomialFrame.lean#L158) at line 158
+- $\lbrace A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathsf{GaussianInt} \rbrace$
 
-~~~lean
-theorem exists_frame [NeZero n] {δ : ℝ} (δ0 : 0 < δ) : ∃ y₀ > 0, ∃ C : ℕ, ∀ R ≥ 2, ∀ x : Point n, Within R x → ‖yAt x‖ ≤ y₀ →
-~~~
+The conclusion is
+
+$$
+( \mathsf{complex} \thinspace A ) . \mathsf{det} = 1 \leftrightarrow A . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_complex
+    {A : Matrix (Fin n) (Fin n) GaussianInt} :
+    (complex A).det = 1 ↔ A.det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SharpPolarisation"]
+    m1["Atlas"]
+    m2["RapidlyDecreasingForms"]
+    m3["Main"]
+    m4["ModulusDivisor"]
+    m5["HermiteReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polarisation.SharpPolarisation](SharpPolarisation.lean) · [Polarisation.Atlas](Atlas.lean) · [Norm.RapidlyDecreasingForms](../Norm/RapidlyDecreasingForms.lean) · [Polarisation.Main](Main.lean) · [Base.ModulusDivisor](../CuspFormClass/Base/ModulusDivisor.lean) · [ThomForm.HermiteReduction](../ThomForm/HermiteReduction.lean)
 
 ## Files here
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Polarisation/PolynomialFrame](PolynomialFrame.lean) → [ExponentBound/GammaFactorPoles](../../MainTheorem/Tempered/ExponentBound/GammaFactorPoles.lean) |
 | NearClass | 2 | [Polarisation/BasePolarisation](BasePolarisation.lean) → [Archimedean/BaseFunctions](../../NearClass/Archimedean/BaseFunctions.lean) |
 | ThomForm | 2 | [Polarisation/ResonantSeries](ResonantSeries.lean) → [ThomForm/CuspFormDecay](../ThomForm/CuspFormDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

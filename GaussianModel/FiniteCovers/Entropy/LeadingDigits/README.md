@@ -16,17 +16,45 @@ One exit from this directory is [SingleOffset](SingleOffset.lean), imported by [
 
 [LeadingDigits/SingleOffset](SingleOffset.lean) → [Entropy/LeadingDigits](../LeadingDigits.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleOffset.lean](SingleOffset.lean#L115) at line 115
+## Statement of `part_iff`
 
-~~~lean
-theorem le_pair_cut [Fintype Ω] {b : ℝ} (f : x.FactorsThrough k) (l : ∀ a, b ≤ ent fun ω => Digit.lead B (x ω + a)) :
-~~~
+In this directory, [LeadingDigits.Projection](Projection.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Offset.lean](Offset.lean#L123) at line 123
+- $\lbrace s \thinspace s^{\prime} \rbrace$
 
-~~~lean
-theorem limit_add {g : α → UnitAddCircle} (d : DependsOn x S) (d' : DependsOn k V) (D : Disjoint S V) (o : IsOfFinOrder γ)
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace T \thinspace s = \mathsf{part} \thinspace T \thinspace s^{\prime} \leftrightarrow \forall r \in T , s \thinspace r = s^{\prime} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_iff
+    {s s'} :
+    part T s = part T s' ↔ ∀ r ∈ T, s r = s' r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearestFlag"]
+    m1["Projection"]
+    m2["Bounds"]
+    m3["Offset"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeadingDigits.NearestFlag](NearestFlag.lean) · [LeadingDigits.Projection](Projection.lean) · [FlagCalculus.Bounds](../FlagCalculus/Bounds.lean) · [LeadingDigits.Offset](Offset.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeadingDigits.lean | 1 | [LeadingDigits/SingleOffset](SingleOffset.lean) → [Entropy/LeadingDigits](../LeadingDigits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

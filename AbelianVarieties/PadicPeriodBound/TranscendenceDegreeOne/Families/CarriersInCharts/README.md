@@ -16,17 +16,53 @@ One exit from this directory is [SplitPointsOnCover](SplitPointsOnCover.lean), i
 
 [CarriersInCharts/SplitPointsOnCover](SplitPointsOnCover.lean) → [EqualityCaseOverField/TestPointPositivity](../../Heights/EqualityCaseOverField/TestPointPositivity.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplitPointsOnCover.lean](SplitPointsOnCover.lean#L159) at line 159
+## Statement of `gr_iff`
 
-~~~lean
-theorem splitPointsStatement_holds : SplitPointsStatement := fun k A dg 𝒮 𝒮₁ => (at₀ k A dg 𝒮 𝒮₁).mono fun _ t _ _ _ _ _ _ _ _ _ _ _ c e₁ e₂ e₃ e₄ _ R => by
-~~~
+In this directory, [CarriersInCharts.InducedPoints](InducedPoints.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionAndCopies.lean](ReductionAndCopies.lean#L94) at line 94
+- $( u : \forall j , \mathsf{IsUnit} \thinspace ( 2 : R \thinspace j ) )$
 
-~~~lean
-theorem cyclic_copy_fixed_of_fixed {R : ℕ → Type} [∀ j, CommRing (R j)] {S : UltrafilterModuleSystem c.b R CoverAuxTypeFamily} {ψ : ∀ j, c.IntegralFunctionSubring j →+* Matrix (ν.ι j) (ν.ι j) (R j)} {w …
-~~~
+- $\lbrace d \rbrace$
+
+- $\lbrace x : S . X \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+S . \mathsf{gr} \thinspace d \thinspace 1 \thinspace x = x \leftrightarrow \forall s , S . \mathsf{op} \thinspace ( \mathsf{sg} \thinspace R \thinspace d \thinspace s ) \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_iff
+    (u : ∀ j, IsUnit (2 : R j))
+    {d}
+    {x : S.X ι} :
+    S.gr d 1 x = x ↔ ∀ s, S.op (sg R d s) x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetsToModules"]
+    m1["InducedPoints"]
+    m2["ScalesAndPlaces"]
+    m3["NodesLiftCharts"]
+    m4["TwistedInducedPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CarriersInCharts.JetsToModules](JetsToModules.lean) · [CarriersInCharts.InducedPoints](InducedPoints.lean) · [Register.ScalesAndPlaces](../../Algebra/Register/ScalesAndPlaces.lean) · [PeriodBound.NodesLiftCharts](../../Statements/PeriodBound/NodesLiftCharts.lean) · [CarriersInCharts.TwistedInducedPoint](TwistedInducedPoint.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchTransfer | 2 | [CarriersInCharts/Main](Main.lean) → [BranchTransfer/Main](../BranchTransfer/Main.lean) |
 | Statements | 2 | [CarriersInCharts/SplitPointsStatement](SplitPointsStatement.lean) → [PeriodBound/BranchTransfer](../../Statements/PeriodBound/BranchTransfer.lean) |
 | Assembly | 1 | [CarriersInCharts/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

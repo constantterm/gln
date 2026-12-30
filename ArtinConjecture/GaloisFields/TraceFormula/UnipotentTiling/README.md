@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [UnipotentTiling/Main](Main.lean) → [HidaFamilies/Unfolding](../../Assembly/HidaFamilies/Unfolding.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `rationalSlice_inv`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.yTile_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnfoldingTilingPieces.UnfoldingBoxTiling := by
-~~~
+In this directory, [UnipotentTiling.RationalMatrices](RationalMatrices.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalMatrices.lean](RationalMatrices.lean#L122) at line 122
+- $\lbrace \gamma : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace k \rbrace$
 
-~~~lean
-theorem Φ_spec (a : UnipotentCoordinateIndex N r → kA k) : AdelicOfRationalMatrix (Φ a).1 = MatrixOfRationalCoords a := (exists_Mk a).choose_spec
-~~~
+- $( h \gamma : \mathbf{N1} \thinspace N \thinspace r \thinspace \gamma )$
+
+Here $\mathbf{N1}$ denotes `IsUnipotentSliceElement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace N \thinspace r \thinspace \gamma^{-1} \land \gamma^{-1} \cdot \gamma = 1 \land \gamma \cdot \gamma^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalSlice_inv
+    {γ : Matrix (Fin N) (Fin N) k}
+    (hγ : IsUnipotentSliceElement N r γ) :
+    IsUnipotentSliceElement N r γ⁻¹ ∧ γ⁻¹ * γ = 1 ∧ γ * γ⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasurePreserving"]
+    m1["RationalMatrices"]
+    m2["Main"]
+    m3["Unfolding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentTiling.MeasurePreserving](MeasurePreserving.lean) · [UnipotentTiling.RationalMatrices](RationalMatrices.lean) · [UnipotentTiling.Main](Main.lean) · [HidaFamilies.Unfolding](../../Assembly/HidaFamilies/Unfolding.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnipotentTiling/Main](Main.lean) → [HidaFamilies/Unfolding](../../Assembly/HidaFamilies/Unfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [ModularEffecti
 
 [Pieces/Basic](Basic.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L209) at line 209
+## Statement of `exp_small`
 
-~~~lean
-theorem jInvariant_numerical_estimates_of (hR5 : ZilberPinkModular.Z.R5) : W0 := by
-~~~
+In this directory, [Pieces.Basic](Basic.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : \mathbb{R} )$
+
+- $( \mathsf{hy} : 2 \le y )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{exp} \thinspace ( - ( 2 \cdot \mathsf{Real} . \mathsf{pi} \cdot y ) ) \le 1 / 100000
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_small
+    (y : ℝ)
+    (hy : 2 ≤ y) :
+    Real.exp (-(2 * Real.pi * y)) ≤ 1 / 100000
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["CountingOrbitStatements"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.Statement](../../Modular/Reduction/Statement.lean) · [Pieces.Basic](Basic.lean) · [ModularCurves.Defs](../../ModularCurves/Defs.lean) · [ModularCurvesEffective.CountingOrbitStatements](../CountingOrbitStatements.lean) · [Assembly.Reduction](../../ModularEffective/Assembly/Reduction.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModularEffective | 1 | [Pieces/Basic](Basic.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

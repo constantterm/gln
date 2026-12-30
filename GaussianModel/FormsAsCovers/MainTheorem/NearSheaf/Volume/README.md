@@ -16,17 +16,48 @@ One exit from this directory is [TotalSpaceSquare](TotalSpaceSquare.lean), impor
 
 [Volume/TotalSpaceSquare](TotalSpaceSquare.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotalSpaceSquare.lean](TotalSpaceSquare.lean#L29) at line 29
+## Statement of `leg_or_pole`
 
-~~~lean
-theorem exists_true_profile (det : ∀ {p q}, b p = b q → (X.place p).1.det = (X.place q).1.det) {U} (ind : S.Independent U)
-~~~
+In this directory, [Volume.CoverPlaces](CoverPlaces.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L118) at line 118
+- $( v )$
 
-~~~lean
-theorem exists_profile (family : IsFamily (pair (P := P))) (rank : 2 ≤ frank n) (det : ∀ {p q}, b p = b q → (pair p).det = (pair q).det) {U} (ind : S.Independent U)
-~~~
+- $( p : P )$
+
+The conclusion is
+
+$$
+\mathsf{leg} \thinspace v \thinspace p = 0 \lor \mathsf{pole} \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leg_or_pole
+    (v)
+    (p : P) :
+    leg v p = 0 ∨ pole p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMeasure"]
+    m1["CoverPlaces"]
+    m2["VerticalDivisors"]
+    m3["TubeMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrossingNumbers.LatticeMeasure](../../../NearClass/CrossingNumbers/LatticeMeasure.lean) · [Volume.CoverPlaces](CoverPlaces.lean) · [TropicalPlaces.VerticalDivisors](../../../Cover/Model/TropicalPlaces/VerticalDivisors.lean) · [Volume.TubeMeasure](TubeMeasure.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Moments | 2 | [Volume/TotalSpaceSquare](TotalSpaceSquare.lean) → [Moments/SecondMoment](../Moments/SecondMoment.lean) |
 | ExactTests | 1 | [Volume/TotalSpaceSquare](TotalSpaceSquare.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

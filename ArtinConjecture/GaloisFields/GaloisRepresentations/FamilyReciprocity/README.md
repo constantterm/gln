@@ -16,17 +16,45 @@ One exit from this directory is [FamilyHypothesis](FamilyHypothesis.lean), impor
 
 [FamilyReciprocity/FamilyHypothesis](FamilyHypothesis.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyHypothesis.lean](FamilyHypothesis.lean#L23) at line 23
+## Statement of `good_iff`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.h_Five_holds : ArtinGalois.ReciprocityTheoremAssembly.H_Five := by
-~~~
+In this directory, [FamilyReciprocity.GaloisGroupIdentification](GaloisGroupIdentification.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.m_recip_holds : ArtinGalois.ReciprocityTheoremAssembly.M_recip := by
-~~~
+The conclusion is
+
+$$
+S . \mathsf{Good} \thinspace w \leftrightarrow S^{\prime} . \mathsf{Good} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_iff
+    (w : Place p) :
+    S.Good w ↔ S'.Good w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Models"]
+    m1["GaloisGroup<br/>Identification"]
+    m2["Identities"]
+    m3["DeterminantTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reciprocity.Models](../../Assembly/Reciprocity/Models.lean) · [FamilyReciprocity.GaloisGroupIdentification](GaloisGroupIdentification.lean) · [Determinants.Identities](../../../SolubleLayers/Algebra/Determinants/Identities.lean) · [FamilyReciprocity.DeterminantTransport](DeterminantTransport.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [FamilyReciprocity/FamilyHypothesis](FamilyHypothesis.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

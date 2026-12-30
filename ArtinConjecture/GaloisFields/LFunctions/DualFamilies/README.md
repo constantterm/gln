@@ -16,17 +16,50 @@ One exit from this directory is [DualConductor](DualConductor.lean), imported by
 
 [DualFamilies/DualConductor](DualConductor.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualConductor.lean](DualConductor.lean#L78) at line 78
+## Statement of `measureDataInvChar_psi`
 
-~~~lean
-theorem ArtinGalois.DualConjugateEpsilonInputs.dualCondN_holds : ArtinGalois.DualConjugateEpsilonInputs.DualCondN := by
-~~~
+In this directory, [DualFamilies.DualConductor](DualConductor.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelbergUnitarity.lean](RankinSelbergUnitarity.lean#L22) at line 22
+- $\lbrace x : \mathsf{LF} \rbrace$
 
-~~~lean
-theorem ArtinGalois.DualConjugateEpsilonInputs.dualConjN_holds : ArtinGalois.DualConjugateEpsilonInputs.DualConjN := by
-~~~
+- $( D : \mathsf{Ms} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `measureDataInvChar`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace D ) . \psi = D . \psi^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem measureDataInvChar_psi
+    {x : LF}
+    (D : Ms x) :
+    (measureDataInvChar D).ψ = D.ψ⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalConstants.<br/>DualConductor"]
+    m1["DualFamilies.<br/>DualConductor"]
+    m2["WeilDeligneDuality"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalConstants.DualConductor](../LocalConstants/DualConductor.lean) · [DualFamilies.DualConductor](DualConductor.lean) · [SplitLocalConstants.WeilDeligneDuality](../SplitLocalConstants/WeilDeligneDuality.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [DualFamilies/DualConductor](DualConductor.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

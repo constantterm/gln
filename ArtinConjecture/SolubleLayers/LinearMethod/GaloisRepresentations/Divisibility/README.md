@@ -16,17 +16,47 @@ One exit from this directory is [DeepPrimes](DeepPrimes.lean), imported by [Line
 
 [Divisibility/DeepPrimes](DeepPrimes.lean) → [FamilySlices/SliceRepresentation](../../FamilySlices/SliceRepresentation.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeepPrimes.lean](DeepPrimes.lean#L23) at line 23
+## Statement of `isLineMat_frobenius`
 
-~~~lean
-theorem PreRep.Descends.frob {M : PreRep X} {θ ρ} (hM : M.Descends θ ρ) (h : Laws θ) {w : Place p} (hw : w ∉ D.R) (hg : D.Good w)
-~~~
+In this directory, [Divisibility.Hartogs](Hartogs.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hartogs.lean](Hartogs.lean#L152) at line 152
+- $( i )$
 
-~~~lean
-theorem Sys.KuriharaIdentity.exists_vector [IsDomain Λ] {θ : Sys D Λ} {ρ} (h : θ.KuriharaIdentity ρ) (hρ : IsDet ρ θ.H) {γ} (hγ : Fix.IsPivot D.B D.toR ρ γ)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLineMat} \thinspace 1 \thinspace ( W \thinspace ( \mathsf{inK} \thinspace D . K \thinspace ( Q \thinspace i ) . \varphi ) ) \thinspace l \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLineMat_frobenius
+    (i) :
+    IsLineMat 1 (W (inK D.K (Q i).φ)) l 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PluckerCone"]
+    m1["Hartogs"]
+    m2["DepthOnePrimes"]
+    m3["DeepEulerFactor"]
+    m4["Summand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisRepresentations.PluckerCone](../PluckerCone.lean) · [Divisibility.Hartogs](Hartogs.lean) · [Hartogs.DepthOnePrimes](../Hartogs/DepthOnePrimes.lean) · [Divisibility.DeepEulerFactor](DeepEulerFactor.lean) · [Patching.Summand](../Patching/Summand.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilySlices | 1 | [Divisibility/DeepPrimes](DeepPrimes.lean) → [FamilySlices/SliceRepresentation](../../FamilySlices/SliceRepresentation.lean) |
 | Patching | 1 | [Divisibility/Hartogs](Hartogs.lean) → [Patching/Summand](../Patching/Summand.lean) |
 | Patching.lean | 1 | [Divisibility/DeepPrimes](DeepPrimes.lean) → [GaloisRepresentations/Patching](../Patching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

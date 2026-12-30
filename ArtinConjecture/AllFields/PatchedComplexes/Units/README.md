@@ -16,17 +16,49 @@ One exit from this directory is [Basis](Basis.lean), imported by [AllFields/Asse
 
 [Units/Basis](Basis.lean) → [Assembly/UnitRank](../../Assembly/UnitRank.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L61) at line 61
+## Statement of `unitReciprocityHom_mem`
 
-~~~lean
-theorem exists_basis (h : S.Ample) : ∃ (r : ℕ) (u : Fin (r + 1) → ∀ m, (F.StageField m)ˣ), (∀ a, u a ∈ units S) ∧ u 0 ^ F.q = 1 ∧
-~~~
+In this directory, [Units.Kummer](Kummer.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatorIdeal.lean](AnnihilatorIdeal.lean#L141) at line 141
+- $( h : u \in \mathsf{units} \thinspace S )$
 
-~~~lean
-theorem zetaOne_mem {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] {X : ArtinAllFields.Cx.Side p K} (κ : X.KroneckerData R)
-~~~
+Here $\mathbf{N1}$ denotes `unitReciprocityHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace u \in S . U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitReciprocityHom_mem
+    (h : u ∈ units S) :
+    unitReciprocityHom S u ∈ S.U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerResidueSymbol"]
+    m1["Kummer"]
+    m2["Stage"]
+    m3["FullLevel"]
+    m4["Basis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Units.PowerResidueSymbol](PowerResidueSymbol.lean) · [Units.Kummer](Kummer.lean) · [OrdinaryChains.Stage](../../Complexes/OrdinaryChains/Stage.lean) · [Units.FullLevel](../../BaseChange/Units/FullLevel.lean) · [Units.Basis](Basis.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Units/AnnihilatorIdeal](AnnihilatorIdeal.lean) → [LimitLaws/PolarLetters](../../../AllFieldsProofs/BlockStep/LimitLaws/PolarLetters.lean) |
 | Assembly | 1 | [Units/Basis](Basis.lean) → [Assembly/UnitRank](../../Assembly/UnitRank.lean) |
 | Lifts | 1 | [Units/Basis](Basis.lean) → [DirectSummands/SmoothSheetStep](../../Lifts/DirectSummands/SmoothSheetStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

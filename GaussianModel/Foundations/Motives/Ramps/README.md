@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Motives/Averages
 
 [Ramps/Main](Main.lean) → [Averages/Main](../Averages/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `Fits.cases`
 
-~~~lean
-theorem _root_.GaussianFoundations.Motives.RegularPlace.midRampPairing_add (r : RegularPlace v) (a) (s : y.In (On S ·)) (s' : y'.In (On S ·)) (i : z.In (On S ·))
-~~~
+In this directory, [Ramps.Sheaf](Sheaf.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Properties.lean](Properties.lean#L143) at line 143
+- $( h : \mathsf{Fits} \thinspace T \thinspace b \thinspace y )$
 
-~~~lean
-theorem integrates_midRampPairing (v : L.Place) (a) (y y' z : L.SubspaceFlag) :
-~~~
+- $( t )$
+
+The conclusion is
+
+$$
+y \thinspace t = \bot \lor \exists \tau \in T , t \le \tau \land y \thinspace t = y \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits.cases
+    (h : Fits T b y)
+    (t) :
+    y t = ⊥ ∨ ∃ τ ∈ T, t ≤ τ ∧ y t = y τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["Sheaf"]
+    m2["Definition"]
+    m3["Symmetry"]
+    m4["Main"]
+    m5["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ramps.Limit](Limit.lean) · [Ramps.Sheaf](Sheaf.lean) · [Averages.Definition](../Averages/Definition.lean) · [FlagGeometry.Symmetry](../FlagGeometry/Symmetry.lean) · [Ramps.Main](Main.lean) · [Averages.Degree](../Averages/Degree.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [Ramps/Main](Main.lean) → [Grading/Lattice](../../../FiniteCovers/Shadows/Grading/Lattice.lean) |
 | PolynomialValues | 2 | [Ramps/Defs](Defs.lean) → [PolynomialValues/BoundedFlagSubspace](../PolynomialValues/BoundedFlagSubspace.lean) |
 | Limits | 1 | [Ramps/Properties](Properties.lean) → [Limits/RampConvergenceInLaw](../Limits/RampConvergenceInLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

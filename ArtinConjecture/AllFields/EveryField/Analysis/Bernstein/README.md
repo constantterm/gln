@@ -16,17 +16,45 @@ One exit from this directory is [Words](Words.lean), imported by [Analysis/Iwaho
 
 [Bernstein/Words](Words.lean) → [IwahoriHecke/BernsteinRelations](../IwahoriHecke/BernsteinRelations.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Words.lean](Words.lean#L114) at line 114
+## Statement of `in_top`
 
-~~~lean
-theorem exists_tau {R : Type} [Ring R] {a b t : R} (hq : IsSMulRegular R q) (ab : Commute a b) (e : t * a * t = q • b)
-~~~
+In this directory, [Bernstein.Words](Words.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriDecompositionFactor.lean](IwahoriDecompositionFactor.lean#L54) at line 54
+- $\lbrace \Delta : \mathsf{Submonoid} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K ) \rbrace$
 
-~~~lean
-theorem factor {B C : Subgroup (GL (Fin N) K)} {β γ} (hB : ∀ g, HasValuationPattern ϖ β g → g ∈ B) (hC : ∀ g, HasValuationPattern ϖ γ g → g ∈ C)
-~~~
+The conclusion is
+
+$$
+\mathsf{ring} \thinspace \Delta \le \mathsf{ring} \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_top
+    {Δ : Submonoid (GL (Fin N) K)} :
+    ring Δ ≤ ring ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Words"]
+    m2["IwahoriMatsumoto"]
+    m3["BernsteinRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Bernstein.Algebra](Algebra.lean) · [Bernstein.Words](Words.lean) · [Bernstein.IwahoriMatsumoto](IwahoriMatsumoto.lean) · [IwahoriHecke.BernsteinRelations](../IwahoriHecke/BernsteinRelations.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IwahoriHecke | 1 | [Bernstein/Words](Words.lean) → [IwahoriHecke/BernsteinRelations](../IwahoriHecke/BernsteinRelations.lean) |
 | RankInduction | 1 | [Bernstein/IwahoriDecompositionFactor](IwahoriDecompositionFactor.lean) → [Determinant/CriticalCentralCharacter](../../RankInduction/Determinant/CriticalCentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

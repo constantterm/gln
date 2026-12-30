@@ -16,17 +16,63 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [CoefficientSystems/Existence](Existence.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L102) at line 102
+## Statement of `eq_of_cont`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainEigenclass.setupEx_holds : ArtinGalois.FundamentalChainEigenclass.SetupEx := by
-~~~
+In this directory, [CoefficientSystems.PolynomialMatching](PolynomialMatching.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialMatching.lean](PolynomialMatching.lean#L179) at line 179
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.GaussianShuffleComparison.repMatch_holds : ArtinGalois.GaussianShuffleComparison.RepMatch := by
-~~~
+- $[ \mathsf{Finite} \thinspace \alpha ]$
+
+- $( F \thinspace G : ( \alpha \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} ) \to \mathbb{C} )$
+
+- $( \mathsf{hF} : \mathsf{Continuous} \thinspace F )$
+
+- $( \mathsf{hG} : \mathsf{Continuous} \thinspace G )$
+
+- $( h : \forall U , ( \forall i , ( U \thinspace i ) . \mathsf{det} \ne 0 ) \to F \thinspace U = G \thinspace U )$
+
+- $( U : \alpha \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+F \thinspace U = G \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_cont
+    {α : Type}
+    [Finite α]
+    (F G : (α → Matrix (Fin N) (Fin N) ℂ) → ℂ)
+    (hF : Continuous F)
+    (hG : Continuous G)
+    (h : ∀ U, (∀ i, (U i).det ≠ 0) → F U = G U)
+    (U : α → Matrix (Fin N) (Fin N) ℂ) :
+    F U = G U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Locally<br/>SymmetricSpaces.Comparison"]
+    m1["PolynomialMatching"]
+    m2["Assembly.LocallySymmetric<br/>Spaces.Comparison"]
+    m3["Convergence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocallySymmetricSpaces.Comparison](../../Statements/LocallySymmetricSpaces/Comparison.lean) · [CoefficientSystems.PolynomialMatching](PolynomialMatching.lean) · [LocallySymmetricSpaces.Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) · [GaussianCocycle.Convergence](../../Analysis/GaussianCocycle/Convergence.lean)
 
 ## Files here
 
@@ -56,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [CoefficientSystems/PolynomialMatching](PolynomialMatching.lean) → [GaussianCocycle/Convergence](../../Analysis/GaussianCocycle/Convergence.lean) |
 | Assembly | 1 | [CoefficientSystems/PolynomialMatching](PolynomialMatching.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) |
 | SolubleLayers | 1 | [CoefficientSystems/Existence](Existence.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

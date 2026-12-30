@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [EigenvaluePerturbation/Main](Main.lean) → [GradedMatrixComparison/Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_closedDiscGaussNorm_eq_vecGaussNorm`
 
-~~~lean
-theorem core_main : Core_Cut := by
-~~~
+In this directory, [EigenvaluePerturbation.GaussNorm](GaussNorm.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankInequality.lean](RankInequality.lean#L24) at line 24
+- $( h : 0 \lt \mathsf{vecGaussNorm} \thinspace r \thinspace v )$
 
-~~~lean
-theorem rank_main : Rank_Cut := by
-~~~
+Here $\mathbf{N1}$ denotes `closedDiscGaussNorm`.
+
+The conclusion is
+
+$$
+\exists i , \mathbf{N1} \thinspace r \thinspace ( v \thinspace i ) = \mathsf{vecGaussNorm} \thinspace r \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_closedDiscGaussNorm_eq_vecGaussNorm
+    (h : 0 < vecGaussNorm r v) :
+    ∃ i, closedDiscGaussNorm r (v i) = vecGaussNorm r v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSeries"]
+    m1["GaussNorm"]
+    m2["EquivalenceClassSums"]
+    m3["DifferentialOperator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionTranslateInvariance.BoundedSeries](../BoundedSeries.lean) · [EigenvaluePerturbation.GaussNorm](GaussNorm.lean) · [EigenvaluePerturbation.EquivalenceClassSums](EquivalenceClassSums.lean) · [EigenvaluePerturbation.DifferentialOperator](DifferentialOperator.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [EigenvaluePerturbation/Main](Main.lean) → [GradedMatrixComparison/Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) |
 | NearPointComparison.lean | 2 | [EigenvaluePerturbation/Main](Main.lean) → [TorsionTranslateInvariance/NearPointComparison](../NearPointComparison.lean) |
 | VisiblePoints | 2 | [EigenvaluePerturbation/NearIdentityMatrix](NearIdentityMatrix.lean) → [EigensectionValues/LimitsOfSubspaces](../../VisiblePoints/EigensectionValues/LimitsOfSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

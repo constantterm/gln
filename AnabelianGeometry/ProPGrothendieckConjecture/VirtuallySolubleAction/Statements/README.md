@@ -16,17 +16,49 @@ One exit from this directory is [FiniteOrderCharacters](FiniteOrderCharacters.le
 
 [Statements/FiniteOrderCharacters](FiniteOrderCharacters.lean) → [Monodromy/Part04](../../Monodromy/Part04.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderCharacters.lean](FiniteOrderCharacters.lean#L11) at line 11
+## Statement of `cosetMean_eq_coboundary`
 
-~~~lean
-def FiniteOrderCharacters₂ (V : Type) [Group V] [TopologicalSpace V] : Set (V →* ℂ_[p]) := {ψ | IsLocallyConstant ψ}
-~~~
+In a related module on the import path, [TriangularCocycles.CosetMean](../TriangularCocycles/CosetMean.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialLayers.lean](PolynomialLayers.lean#L13) at line 13
+- $( h : \forall u \in H , \forall x , \beta \thinspace ( u \cdot x ) = \rho \thinspace u \thinspace ( \beta \thinspace x ) )$
 
-~~~lean
-def IsPolynomialAlongLayer (φ : Q → ℂ_[p]) : Prop := Continuous φ ∧ ∃ N c, IsOpenCharacteristicSubgroup N ∧ ∀ l : List Q, l.length = c → (∀ y ∈ l, y ∈ N) → SurfaceGroupOuterActions.IteratedDifference₂ l…
-~~~
+The conclusion is
+
+$$
+\exists a , \forall x , \mathsf{crT} \thinspace H \thinspace \rho \thinspace \beta \thinspace x = \rho \thinspace x \thinspace a - a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetMean_eq_coboundary
+    (h : ∀ u ∈ H, ∀ x, β (u * x) = ρ u (β x)) :
+    ∃ a, ∀ x, crT H ρ β x = ρ x a - a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["CosetMean"]
+    m2["Regularity"]
+    m3["ValueSpan"]
+    m4["Part01"]
+    m5["AdditiveMapOnBasis"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Cocycles](Cocycles.lean) · [TriangularCocycles.CosetMean](../TriangularCocycles/CosetMean.lean) · [Statements.Regularity](Regularity.lean) · [UniversalCharacter.ValueSpan](../UniversalCharacter/ValueSpan.lean) · [Lemmas.Part01](../TriangularCocycles/Lemmas/Part01.lean) · [TriangularCocycles.AdditiveMapOnBasis](../TriangularCocycles/AdditiveMapOnBasis.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularCocycles | 16 | [Statements/Cocycles](Cocycles.lean) → [TriangularCocycles/AdditiveMapOnBasis](../TriangularCocycles/AdditiveMapOnBasis.lean) |
 | CocyclePaths | 13 | [Statements/GradedSimple](GradedSimple.lean) → [CocyclePaths/ArcsWithTangent](../CocyclePaths/ArcsWithTangent.lean) |
 | BoundedFunctions | 10 | [Statements/BoundedFunctions](BoundedFunctions.lean) → [Cocycles/Part01](../BoundedFunctions/Cocycles/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

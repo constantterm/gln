@@ -16,17 +16,48 @@ One exit from this directory is [Adjoint](Adjoint.lean), imported by [GeneralLin
 
 [Admissibility/Adjoint](Adjoint.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Adjoint.lean](Adjoint.lean#L11) at line 11
+## Statement of `sep`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdmissibility.ClassInnerProductProperties → GroupIntegralInversionInvariant → KernelOperatorAdjointOnClass := by
-~~~
+In this directory, [Admissibility.AnnihilatingPolynomials](AnnihilatingPolynomials.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Averaging.lean](Averaging.lean#L15) at line 15
+- $( W : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( Y \to \mathbb{C} ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → BumpOperatorPreservesCuspidalSpace := by
-~~~
+- $[ \mathbf{N1} \thinspace \mathbb{C} \thinspace W ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace Y , \forall f \in W , ( \forall x \in s , f \thinspace x = 0 ) \to f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sep
+    (W : Submodule ℂ (Y → ℂ))
+    [FiniteDimensional ℂ W] :
+    ∃ s : Finset Y, ∀ f ∈ W, (∀ x ∈ s, f x = 0) → f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnihilatingPolynomials"]
+    m1["EquivariantFunctions"]
+    m2["InducedModels"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Admissibility.AnnihilatingPolynomials](AnnihilatingPolynomials.lean) · [Admissibility.EquivariantFunctions](EquivariantFunctions.lean) · [Admissibility.InducedModels](InducedModels.lean)
 
 ## Files here
 
@@ -87,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConvolutionOperators | 2 | [Admissibility/Main](Main.lean) → [ConvolutionOperators/NormBound](../ConvolutionOperators/NormBound.lean) |
 | AdelicComparison | 1 | [Admissibility/Embeddings](Embeddings.lean) → [AdelicComparison/EnumerationOfPlaces](../AdelicComparison/EnumerationOfPlaces.lean) |
 | ArchimedeanConverse | 1 | [Admissibility/Main](Main.lean) → [EisensteinSeries/Sections](../../../ArchimedeanConverse/EisensteinSeries/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Flat
 
 [Gap/LowerBound](LowerBound.lean) → [CentredSheaf/Realisation](../../FlatPieces/CentredSheaf/Realisation.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L65) at line 65
+## Statement of `meanOn_label`
 
-~~~lean
-theorem gap_large {Γ : (Perm (Fin h.R) → ℝ) → ℝ} (pos : 0 < n) (t : 0 < θ) (c : C⁻¹ = 8 * θ) (m : MemLp φ 2 (gaussianReal 0 1))
-~~~
+In this directory, [Gap.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L129) at line 129
+- $( a )$
 
-~~~lean
-theorem gap_le_mismatch (r : Set.range F ⊆ Set.range W) (z : H.gap G f = 0) {x : ℝ} (pos : 0 ≤ x) :
-~~~
+The conclusion is
+
+$$
+( H . \mathsf{label} \thinspace f ) . \mathsf{meanOn} \thinspace ( H \thinspace a ) = f \thinspace a \cdot \mathsf{rk} \thinspace ( H \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem meanOn_label
+    (a) :
+    (H.label f).meanOn (H a) = f a * rk (H a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSummands"]
+    m1["Basic"]
+    m2["LowerBound"]
+    m3["GeneralFibre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GradedFibre.DirectSummands](../DirectSummands.lean) · [Gap.Basic](Basic.lean) · [Gap.LowerBound](LowerBound.lean) · [CentredSheaf.GeneralFibre](../../FlatPieces/CentredSheaf/GeneralFibre.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatPieces | 3 | [Gap/LowerBound](LowerBound.lean) → [CentredSheaf/Realisation](../../FlatPieces/CentredSheaf/Realisation.lean) |
 | ForgetfulChain.lean | 1 | [Gap/LowerBound](LowerBound.lean) → [GradedFibre/ForgetfulChain](../ForgetfulChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

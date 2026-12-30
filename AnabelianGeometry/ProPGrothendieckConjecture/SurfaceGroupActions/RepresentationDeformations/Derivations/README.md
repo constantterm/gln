@@ -16,17 +16,49 @@ One exit from this directory is [InnerDerivations](InnerDerivations.lean), impor
 
 [Derivations/InnerDerivations](InnerDerivations.lean) → [Eigenfunctions/ClassTwoFunctions](../Eigenfunctions/ClassTwoFunctions.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InnerDerivations.lean](InnerDerivations.lean#L102) at line 102
+## Statement of `k0_ac_iff`
 
-~~~lean
-theorem kf_in {ρ : X.Q →* Matrix n n (PS p σ)} (f : IsIntegralResiduallyTrivial ρ) (Z) : (De ρ fun q => Z * ρ q - ρ q * Z) ∧ IsInnerUpToScalar ρ fun q => Z * ρ q - ρ q * Z := by
-~~~
+In this directory, [Derivations.AnalyticFunctionAlgebra](AnalyticFunctionAlgebra.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorExistence.lean](OperatorExistence.lean#L83) at line 83
+- $\lbrace f : X . F \rbrace$
 
-~~~lean
-theorem op_of_an_of_rp : LogarithmConvergenceBounds → FamiliesDerivationsFromGenerators → InducedOperatorExists := fun an rp p _ X w ν h => by
-~~~
+Here $\mathbf{N1}$ denotes `IsAnalyticFunction`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace f \leftrightarrow f \in \mathsf{evS} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_ac_iff
+    {f : X.F} :
+    IsAnalyticFunction₂ f ↔ f ∈ evS X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionCoefficients"]
+    m1["AnalyticFunctionAlgebra"]
+    m2["SimilitudeLifting"]
+    m3["OperatorProperties"]
+    m4["TensorAlgebraPairing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) · [Derivations.AnalyticFunctionAlgebra](AnalyticFunctionAlgebra.lean) · [CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [Derivations.OperatorProperties](OperatorProperties.lean) · [UnipotentFunctions.TensorAlgebraPairing](../../UnipotentFunctions/TensorAlgebraPairing.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenfunctions | 4 | [Derivations/InnerDerivations](InnerDerivations.lean) → [Eigenfunctions/ClassTwoFunctions](../Eigenfunctions/ClassTwoFunctions.lean) |
 | Deformations | 2 | [Derivations/InnerDerivations](InnerDerivations.lean) → [Deformations/BorderedRegularity](../Deformations/BorderedRegularity.lean) |
 | AtEveryPrime | 1 | [Derivations/OperatorExistence](OperatorExistence.lean) → [Derivations/OperatorExistence](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Derivations/OperatorExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

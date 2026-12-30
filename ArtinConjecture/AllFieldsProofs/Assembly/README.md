@@ -16,11 +16,46 @@ One exit from this directory is [Automorphy/Main](Automorphy/Main.lean), importe
 
 [Automorphy/Main](Automorphy/Main.lean) → [Automorphy/AutomorphicPoints](../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Automorphy/Main.lean](Automorphy/Main.lean#L97) at line 97
+## Statement of `step12`
 
-~~~lean
-theorem step34 : ArtinAllFieldsProofs.EfAuto.Step34 :=
-~~~
+In this subtree, [Automorphy.Main](Automorphy/Main.lean#L94) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{EfAuto} . \mathsf{Step12}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step12 :
+    ArtinAllFieldsProofs.EfAuto.Step12
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ordinary"]
+    m1["Main"]
+    m2["Chart"]
+    m3["CompactInduction"]
+    m4["AutomorphicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestComplex.Ordinary](../../AllFields/EveryField/Analysis/TestComplex/Ordinary.lean) · [Automorphy.Main](Automorphy/Main.lean) · [PatchedComplexes.Chart](../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [AlgebraicModule.CompactInduction](../EveryField/Automorphy/AlgebraicModule/CompactInduction.lean) · [Automorphy.AutomorphicPoints](../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean)
 
 ## Subdirectories
 
@@ -45,5 +80,3 @@ theorem step34 : ArtinAllFieldsProofs.EfAuto.Step34 :=
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [Automorphy/Main](Automorphy/Main.lean) → [Automorphy/AutomorphicPoints](../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

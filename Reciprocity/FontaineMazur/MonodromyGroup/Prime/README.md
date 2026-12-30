@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MonodromyGroup/R
 
 [Prime/Main](Main.lean) → [RandomBranchSample/HeightsCongruences](../RandomBranchSample/HeightsCongruences.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `mem_primes`
 
-~~~lean
-theorem exists_at_prime (base : G.HasBaseCurve P) (hR : Rational P atTop R) (hp : p.Prime) (hθ : 0 < θ) (hs : 0 < s)
-~~~
+In this directory, [Prime.MarkedFamilies](MarkedFamilies.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedFamilies.lean](MarkedFamilies.lean#L115) at line 115
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_twice_marked (base : G.HasBaseCurve P) (h₁ : Rational P atTop V₁) (h₂ : Rational P atTop V₂) (pos₁ : 0 < N₁)
-~~~
+- $\lbrace p : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{primes} \thinspace a \thinspace L \thinspace x \leftrightarrow p . \mathsf{Prime} \land a \le x - \mathsf{log} \thinspace p \land x - \mathsf{log} \thinspace p \le a + L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_primes
+    {x : ℝ}
+    {p : ℕ} :
+    p ∈ primes a L x ↔ p.Prime ∧ a ≤ x - log p ∧ x - log p ≤ a + L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sandwich"]
+    m1["MarkedFamilies"]
+    m2["Morphism"]
+    m3["Primes.Main"]
+    m4["Prime.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Prime.Sandwich](Sandwich.lean) · [Prime.MarkedFamilies](MarkedFamilies.lean) · [Slope.Morphism](../../Ground/Slope/Morphism.lean) · [Primes.Main](../../Primes/Main.lean) · [Prime.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RandomBranchSample | 1 | [Prime/Main](Main.lean) → [RandomBranchSample/HeightsCongruences](../RandomBranchSample/HeightsCongruences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

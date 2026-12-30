@@ -16,17 +16,49 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [ClassicalForms/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L135) at line 135
+## Statement of `normal_iff`
 
-~~~lean
-theorem free [Footing] : Free := ⟨newforms, dictionary, correspondence, discriminant, examples, curves⟩
-~~~
+In this directory, [ClassicalForms.DefinitionComparison](DefinitionComparison.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( e \thinspace \eta )$
 
-~~~lean
-structure IsMaassForm {N : ℕ} (χ : DirichletCharacter ℂ N) (μ : ℂ) (f : ℍ → ℂ) : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `ClassicalNewforms`.
+
+The conclusion is
+
+$$
+\mathsf{Normal} \thinspace \kappa \thinspace \chi \thinspace f \thinspace b \thinspace e \thinspace \eta \leftrightarrow \mathbf{N1} . \mathsf{Normal} \thinspace \kappa . \mathsf{nf} \thinspace \chi \thinspace f \thinspace b \thinspace e \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normal_iff
+    (e η) :
+    Normal κ χ f b e η ↔ ClassicalNewforms.Normal κ.nf χ f b e η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DefinitionComparison"]
+    m2["Basic"]
+    m3["ModularityTheorem"]
+    m4["Parameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassicalForms.Statement](Statement.lean) · [ClassicalForms.DefinitionComparison](DefinitionComparison.lean) · [Complements.Basic](../Complements/Basic.lean) · [Examples.ModularityTheorem](../../AutomorphicForms/Examples/ModularityTheorem.lean) · [ClassicalForms.Parameters](Parameters.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 2 | [ClassicalForms/Statement](Statement.lean) → [NewformSatoTate/Statement](../../../../../Results/Clauses/AutomorphicForms/NewformSatoTate/Statement.lean) |
 | Spectrum | 2 | [ClassicalForms/NewformCorrespondence](NewformCorrespondence.lean) → [Spectrum/LeastEigenvalue](../Spectrum/LeastEigenvalue.lean) |
 | Varieties | 1 | [ClassicalForms/Statement](Statement.lean) → [Varieties/EllipticCurvesStatement](../Varieties/EllipticCurvesStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

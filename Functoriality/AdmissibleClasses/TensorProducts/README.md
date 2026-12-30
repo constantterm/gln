@@ -16,17 +16,52 @@ One exit from this directory is [Descent](Descent.lean), imported by [Functorial
 
 [TensorProducts/Descent](Descent.lean) → [AllFields/TensorProducts](../../AllFields/TensorProducts.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L186) at line 186
+## Statement of `D_ex`
 
-~~~lean
-theorem tensorProduct_descent (c : TensorDescentData F k K M) : HasTensorProducts (c.h.trans c.h') := c.tp hy
-~~~
+In this directory, [TensorProducts.TemperedInduction](TemperedInduction.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPlaces.lean](SplitPlaces.lean#L131) at line 131
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem step1G (I : In) : Q.TStep1G := step1G_of I SolubleTowers.algebraicTwistSeparation_holds (SolubleTowers.ImaginaryQuadraticFields.mark SolubleTowers.xH)
-~~~
+- $( t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `SymmetricPowerDeduction`.
+
+The conclusion is
+
+$$
+\exists c , c \in \mathbf{N1} . \mathsf{RI} . D \thinspace n \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_ex
+    (n : ℕ)
+    (t : ℝ) :
+    ∃ c, c ∈ SymmetricPowerDeduction.RI.D n t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassDetermines<br/>Representation"]
+    m1["TemperedInduction"]
+    m2["Archimedean"]
+    m3["ParameterExistence"]
+    m4["ClosureProperties"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanWeilGroups.ClassDeterminesRepresentation](../../Statements/ArchimedeanWeilGroups/ClassDeterminesRepresentation.lean) · [TensorProducts.TemperedInduction](TemperedInduction.lean) · [ModelComparison.Archimedean](../../Statements/AutomorphicForms/ModelComparison/Archimedean.lean) · [AutomorphicRepresentations.ParameterExistence](../../Statements/Statements/AutomorphicRepresentations/ParameterExistence.lean) · [IteratedClass.ClosureProperties](../IteratedClass/ClosureProperties.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IteratedClass | 4 | [TensorProducts/CyclicSteps](CyclicSteps.lean) → [IteratedClass/ClosureProperties](../IteratedClass/ClosureProperties.lean) |
 | AllFields | 3 | [TensorProducts/Descent](Descent.lean) → [AllFields/TensorProducts](../../AllFields/TensorProducts.lean) |
 | ClassesOfFields | 1 | [TensorProducts/Descent](Descent.lean) → [ClassesOfFields/ExactTransferClass](../../ClassesOfFields/ExactTransferClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Height/MetricInd
 
 [Flags/Main](Main.lean) → [MetricIndependence/Main](../MetricIndependence/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `sharp_eq`
 
-~~~lean
-theorem eventually_flags (family : True.IsFamily pr) : ∃ c, ∀ᶠ N in atTop, ∀ᶠ ε in 𝓝[>] 0, (∀ g ∈ Metric.closedBall std ε, IsUnit (matOf K g)) ∧
-~~~
+In this directory, [Flags.NearlyFlatDivisors](NearlyFlatDivisors.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightRing.lean](HeightRing.lean#L115) at line 115
+- $( h : \mathsf{Sits} \thinspace c \thinspace \varepsilon \thinspace g \thinspace A \thinspace B \thinspace E )$
 
-~~~lean
-theorem Flags.Shows.agree (h : F.Shows M x) (h' : F.Shows N y) : S.greens.Agree (.of fun a b => S.co (M b a)) (.of fun a b => S.co (N a b)) := fun a b b' e f f' => by
-~~~
+- $( z : c . z = 0 )$
+
+The conclusion is
+
+$$
+A = \mathsf{age} \thinspace ( \mathsf{seen} \thinspace c \thinspace g ) \land B = \mathsf{age} \thinspace ( \mathsf{seen} \thinspace c \thinspace g ) . \mathsf{mirror}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sharp_eq
+    (h : Sits c ε g A B E)
+    (z : c.z = 0) :
+    A = age (seen c g) ∧ B = age (seen c g).mirror
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntryExitTimes"]
+    m1["NearlyFlatDivisors"]
+    m2["Tubes"]
+    m3["TubeEdge"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Flags.EntryExitTimes](EntryExitTimes.lean) · [Flags.NearlyFlatDivisors](NearlyFlatDivisors.lean) · [GroupContinuity.Tubes](../../GroupContinuity/Tubes.lean) · [Flags.TubeEdge](TubeEdge.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MetricIndependence | 5 | [Flags/Main](Main.lean) → [MetricIndependence/Main](../MetricIndependence/Main.lean) |
 | Induction | 1 | [Flags/HeightRing](HeightRing.lean) → [Induction/Defs](../Induction/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

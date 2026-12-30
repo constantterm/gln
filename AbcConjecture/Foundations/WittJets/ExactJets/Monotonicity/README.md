@@ -16,17 +16,49 @@ One exit from this directory is [Meet](Meet.lean), imported by [WittJets/ExactJe
 
 [Monotonicity/Meet](Meet.lean) → [ExactJets/Monotonicity](../Monotonicity.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Meet.lean](Meet.lean#L40) at line 40
+## Statement of `toNNReal_le_windowRadius`
 
-~~~lean
-theorem le_meet (hx : IsNormalPoint x) (hy : IsNormalPoint y) (c : ℝ≥0) (hx' : IsNormalPoint (meet W c x)) (hy' : IsNormalPoint (meet W c y))
-~~~
+In this directory, [Monotonicity.InductionStep](InductionStep.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L60) at line 60
+- $( h : \mathsf{JetTheory} . \mathsf{Par} \thinspace p \thinspace \eta \thinspace l )$
 
-~~~lean
-theorem le_step (sub : win η' l' ⊆ win η l) {G₁ G₁' q q' : UniformVariablePoint W (j + 1)} (hG₁ : Good D η l (j + 1) G₁)
-~~~
+Here $\mathbf{N1}$ denotes `WindowUpperEndNNReal`.
+
+The conclusion is
+
+$$
+l . \mathsf{toNNReal} \le \mathbf{N1} \thinspace \eta \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toNNReal_le_windowRadius
+    (h : JetTheory.Par p η l) :
+    l.toNNReal ≤ WindowUpperEndNNReal η l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Meet"]
+    m1["InductionStep"]
+    m2["Curve"]
+    m3["Lifts"]
+    m4["Monotonicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monotonicity.Meet](Meet.lean) · [Monotonicity.InductionStep](InductionStep.lean) · [Monotonicity.Curve](Curve.lean) · [WindowStep.Lifts](../../../JetTheory/WindowStep/Lifts.lean) · [ExactJets.Monotonicity](../Monotonicity.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monotonicity.lean | 2 | [Monotonicity/InductionStep](InductionStep.lean) → [ExactJets/Monotonicity](../Monotonicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

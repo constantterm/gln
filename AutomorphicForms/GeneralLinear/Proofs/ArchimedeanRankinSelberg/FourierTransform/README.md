@@ -16,17 +16,53 @@ One exit from this directory is [RectangularMatrices](RectangularMatrices.lean),
 
 [FourierTransform/RectangularMatrices](RectangularMatrices.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RectangularMatrices.lean](RectangularMatrices.lean#L38) at line 38
+## Statement of `J_eq`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_rc → ArchimedeanRankinSelberg.St_fr := by
-~~~
+In this directory, [FourierTransform.HadamardLemma](HadamardLemma.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchwartzSurjective.lean](SchwartzSurjective.lean#L47) at line 47
+- $\lbrace h : \mathbb{R} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.MatrixSchwartzFourierInversion → SchwartzTensorProduct → DoubleFourierSchwartzInversion → St_sl → ExistsDescentSchwartzFunction → ExistsDescentTestFunction :…
-~~~
+- $( \mathsf{hh} : \mathsf{Sm} \thinspace h )$
+
+- $( x : \mathbb{R} )$
+
+The conclusion is
+
+$$
+h \thinspace x = h \thinspace 0 + x \cdot J \thinspace 0 \thinspace ( \mathsf{deriv} \thinspace h ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem J_eq
+    {h : ℝ → ℂ}
+    (hh : Sm h)
+    (x : ℝ) :
+    h x = h 0 + x * J 0 (deriv h) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaReflection"]
+    m1["HadamardLemma"]
+    m2["DerivativeDecay"]
+    m3["Reflection"]
+    m4["DerivativeIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanRankinSelberg.GammaReflection](../../../ArchimedeanRankinSelberg/GammaReflection.lean) · [FourierTransform.HadamardLemma](HadamardLemma.lean) · [FourierTransform.DerivativeDecay](DerivativeDecay.lean) · [GammaFactors.Reflection](../GammaFactors/Reflection.lean) · [FourierTransform.DerivativeIntegral](DerivativeIntegral.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [FourierTransform/RectangularMatrices](RectangularMatrices.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [FourierTransform/Translation](Translation.lean) → [LocalZetaIntegrals/Nonvanishing](../../ArchimedeanConverse/LocalZetaIntegrals/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

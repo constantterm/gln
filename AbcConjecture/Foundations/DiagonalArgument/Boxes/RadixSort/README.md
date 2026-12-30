@@ -16,17 +16,50 @@ One exit from this directory is [AllPasses](AllPasses.lean), imported by [Diagon
 
 [RadixSort/AllPasses](AllPasses.lean) → [Boxes/RadixSort](../RadixSort.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllPasses.lean](AllPasses.lean#L139) at line 139
+## Statement of `consistentRecords_iff`
 
-~~~lean
-lemma cons_sorts (H₁ : Sorts (n * (β + 1)) b h s₁ a₁ P₁) (H₂ : Sorts ((G + 1) * n) ((β + 1) * b) h s₂ a₂ P₂)
-~~~
+In this directory, [RadixSort.OnePass](OnePass.lean#L53) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePass.lean](OnePass.lean#L154) at line 154
+- $( \mathsf{h1} : \forall p , Y \thinspace p \thinspace ( . \mathsf{inr} \thinspace \mathsf{none} ) = 1 \to Y \thinspace p = X \thinspace ( \mathsf{src} \thinspace p ) )$
 
-~~~lean
-theorem spec : (RealRecordsConsistent (fun p : RadixSortPlace G (2 ^ h + B) β => a (ρ p.1) p.2) ↔ RealRecordsConsistent x.curry) ∧
-~~~
+- $( \mathsf{h2} : \forall p , \exists q , X \thinspace p = Y \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `RealRecordsConsistent`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace Y \leftrightarrow \mathbf{N1} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma consistentRecords_iff
+    (h1 : ∀ p, Y p (.inr none) = 1 → Y p = X (src p))
+    (h2 : ∀ p, ∃ q, X p = Y q) :
+    RealRecordsConsistent Y ↔ RealRecordsConsistent X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SortedConsistency"]
+    m1["OnePass"]
+    m2["StableSortComplexity"]
+    m3["AllPasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RadixSort.SortedConsistency](SortedConsistency.lean) · [RadixSort.OnePass](OnePass.lean) · [RadixSort.StableSortComplexity](StableSortComplexity.lean) · [RadixSort.AllPasses](AllPasses.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RadixSort.lean | 1 | [RadixSort/AllPasses](AllPasses.lean) → [Boxes/RadixSort](../RadixSort.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

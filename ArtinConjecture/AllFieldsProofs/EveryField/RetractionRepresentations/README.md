@@ -16,11 +16,50 @@ One exit from this directory is [Components](Components.lean), imported by [Ever
 
 [RetractionRepresentations/Components](Components.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Components.lean](Components.lean#L92) at line 92
+## Statement of `cl_loc`
 
-~~~lean
-theorem isPos_away (h : Small S x) (v : B.PrimesAboveP F.K) :
-~~~
+In this directory, [RetractionRepresentations.Components](Components.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : B . \mathsf{PrimesAboveP} \thinspace F . K )$
+
+- $( g )$
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace F . G \thinspace T . \mathsf{set} \thinspace ( B . \mathsf{dec} \thinspace v . \mathsf{emb} \thinspace g . 1 ) = T . \mathsf{toCl} \thinspace ( B . \mathsf{loc} \thinspace F . K \thinspace v . \mathsf{emb} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_loc
+    (v : B.PrimesAboveP F.K)
+    (g) :
+    cl F.G T.set (B.dec v.emb g.1) = T.toCl (B.loc F.K v.emb g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["Components"]
+    m2["Annihilation"]
+    m3["Edge"]
+    m4["Retractions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [RetractionRepresentations.Components](Components.lean) · [MainConjecture.Annihilation](../../../AllFields/EveryField/MainConjecture/Annihilation.lean) · [Determinant.Edge](../../../AllFields/EveryField/MainConjecture/Determinant/Edge.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RetractionRepresentations/Components](Components.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [CarriesAndWeight](CarriesAndWeight.lean), impor
 
 [Digits/CarriesAndWeight](CarriesAndWeight.lean) → [SeparatingFunctionFibres/ExponentStatement](../../Curves/SeparatingFunctionFibres/ExponentStatement.lean) → … 26 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CarriesAndWeight.lean](CarriesAndWeight.lean#L5) at line 5
+## Statement of `sub_algebraMap_ne_zero_of_transcendental₂`
 
-~~~lean
-def GenNoCarry (p a b : ℕ) : Prop :=
-~~~
+In a related module on the import path, [SeparatingFunctionFibres.ValuationLemmas](../../Curves/SeparatingFunctionFibres/ValuationLemmas.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : L \rbrace$
+
+- $( \mathsf{hf} : \mathsf{Transcendental} \thinspace k \thinspace f )$
+
+- $( w : k )$
+
+The conclusion is
+
+$$
+f - \mathsf{algebraMap} \thinspace k \thinspace L \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_algebraMap_ne_zero_of_transcendental₂
+    {f : L}
+    (hf : Transcendental k f)
+    (w : k) :
+    f - algebraMap k L w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentStatement"]
+    m1["ValuationLemmas"]
+    m2["CarriesAndWeight"]
+    m3["BasicProperties"]
+    m4["PoleDivisorDegree"]
+    m5["GenericFibreCount"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[SeparatingFunctionFibres.ExponentStatement](../../Curves/SeparatingFunctionFibres/ExponentStatement.lean) · [SeparatingFunctionFibres.ValuationLemmas](../../Curves/SeparatingFunctionFibres/ValuationLemmas.lean) · [Digits.CarriesAndWeight](CarriesAndWeight.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [PoleOrders.PoleDivisorDegree](../../Curves/PoleOrders/PoleDivisorDegree.lean) · [SeparatingFunctionFibres.GenericFibreCount](../../Curves/SeparatingFunctionFibres/GenericFibreCount.lean)
 
 ## Files here
 
@@ -37,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [Digits/CarriesAndWeight](CarriesAndWeight.lean) → [SeparatingFunctionFibres/ExponentStatement](../../Curves/SeparatingFunctionFibres/ExponentStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

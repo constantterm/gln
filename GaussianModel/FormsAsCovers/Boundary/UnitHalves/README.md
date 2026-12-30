@@ -16,17 +16,44 @@ One exit from this directory is [FrameMeasures](FrameMeasures.lean), imported by
 
 [UnitHalves/FrameMeasures](FrameMeasures.lean) → [Boundary/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameMeasures.lean](FrameMeasures.lean#L119) at line 119
+## Statement of `mem_domain_iff`
 
-~~~lean
-theorem Degree.measures_mul (F : Fits S (halves c w) l K) (hf : IsWeight K f) {γ : Matrix (Fin (j + 1)) (Fin (j + 1)) (Fld n)} (z : γ.det ≠ 0) :
-~~~
+In this directory, [UnitHalves.FrameMeasures](FrameMeasures.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L245) at line 245
+The conclusion is
 
-~~~lean
-theorem exists_upto_sub (hw : 0 < w) {D : ℕ} [NeZero D] {φ : Test (Fin n) ℝ} (fits : (Window.of D 1).Fits φ) :
-~~~
+$$
+\mathsf{coords} \thinspace \Lambda \in \mathsf{domain} \thinspace S \thinspace c \thinspace w \thinspace l \leftrightarrow \mathsf{Near} \thinspace ( \mathsf{halves} \thinspace c \thinspace w ) \thinspace S . \mathsf{Proper} \thinspace l \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_domain_iff :
+    coords Λ ∈ domain S c w l ↔ Near (halves c w) S.Proper l Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalCoordinates"]
+    m1["FrameMeasures"]
+    m2["UnipotentOrbits"]
+    m3["Main"]
+    m4["Unfolding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitHalves.RationalCoordinates](RationalCoordinates.lean) · [UnitHalves.FrameMeasures](FrameMeasures.lean) · [WhittakerInduction.UnipotentOrbits](../WhittakerInduction/UnipotentOrbits.lean) · [Boundary.Main](../Main.lean) · [FinitePlaceVanishing.Unfolding](../FinitePlaceVanishing/Unfolding.lean)
 
 ## Files here
 
@@ -80,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalLimit | 2 | [UnitHalves/SmallCell](SmallCell.lean) → [FormalLimit/ConvexCell](../FormalLimit/ConvexCell.lean) |
 | Whittaker | 2 | [UnitHalves/Main](Main.lean) → [Whittaker/DualSubspace](../Whittaker/DualSubspace.lean) |
 | Main.lean | 1 | [UnitHalves/FrameMeasures](FrameMeasures.lean) → [Boundary/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

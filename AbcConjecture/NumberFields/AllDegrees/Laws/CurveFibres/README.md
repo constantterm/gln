@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Laws/
 
 [CurveFibres/Main](Main.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `log_one_add_le`
 
-~~~lean
-theorem curveReductionLaw : CurveReduction :=
-~~~
+In this directory, [CurveFibres.FibreHeight](FibreHeight.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreFinite.lean](FibreFinite.lean#L34) at line 34
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem fiberObject : FiberObject := fun _ _ _ _ _ _ C _ hs => ⟨FiberObject.fin C hs, FiberObject.intLab C hs⟩
-~~~
+- $( \mathsf{hx} : 0 \le x )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{log} \thinspace ( 1 + 2 \cdot x ) \le 2 \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_one_add_le
+    {x : ℝ}
+    (hx : 0 ≤ x) :
+    Real.log (1 + 2 * x) ≤ 2 * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightStatement"]
+    m1["FibreHeight"]
+    m2["CurveFibres.Main"]
+    m3["ZeroObjectDegree"]
+    m4["Laws.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CurveFibres.HeightStatement](HeightStatement.lean) · [CurveFibres.FibreHeight](FibreHeight.lean) · [CurveFibres.Main](Main.lean) · [CurveFibres.ZeroObjectDegree](ZeroObjectDegree.lean) · [Laws.Main](../Main.lean)
 
 ## Subdirectories
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreInequalities | 9 | [CurveFibres/Main](Main.lean) → [FibreInequalities/Main](../FibreInequalities/Main.lean) |
 | Additive | 6 | [CurveFibres/Main](Main.lean) → [Fibre/FibreReduction](../../Additive/Fibre/FibreReduction.lean) |
 | Main.lean | 1 | [CurveFibres/Main](Main.lean) → [Laws/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

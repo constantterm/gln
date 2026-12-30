@@ -16,17 +16,63 @@ One exit from this directory is [ValueUniqueness](ValueUniqueness.lean), importe
 
 [ReciprocityGlobal/ValueUniqueness](ValueUniqueness.lean) → [ReciprocityCover/Existence](../ReciprocityCover/Existence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValueUniqueness.lean](ValueUniqueness.lean#L87) at line 87
+## Statement of `valuation_le_valuation_iff_div_mem₂`
 
-~~~lean
-theorem place_value_unique₅ {k F : Type} [Field k] [Field F] [Algebra k F] (V : B.HPlace k F) {f : F}
-~~~
+In this directory, [ReciprocityGlobal.ConstantExtensionUniformizer](ConstantExtensionUniformizer.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtensionDivisor.lean](ConstantExtensionDivisor.lean#L14) at line 14
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem constantExtensionDivisorMultiplicity_holds : ConstantExtensionDivisorMultiplicity := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $\lbrace a \thinspace b : F \rbrace$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \le A . \mathsf{valuation} \thinspace b \leftrightarrow a / b \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_le_valuation_iff_div_mem₂
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    {a b : F}
+    (hb : b ≠ 0) :
+    A.valuation a ≤ A.valuation b ↔ a / b ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConstantExtension<br/>Uniformizer"]
+    m2["Uniformizer"]
+    m3["Main"]
+    m4["ConstantExtensionDivisor"]
+    m5["PlacesAbove"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityGlobal.Defs](Defs.lean) · [ReciprocityGlobal.ConstantExtensionUniformizer](ConstantExtensionUniformizer.lean) · [BasePoints.Uniformizer](../../WildCovers/BasePoints/Uniformizer.lean) · [FrobeniusExistence.Main](../../Valuations/FrobeniusExistence/Main.lean) · [ReciprocityGlobal.ConstantExtensionDivisor](ConstantExtensionDivisor.lean) · [ReciprocityGlobal.PlacesAbove](PlacesAbove.lean)
 
 ## Files here
 
@@ -68,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 1 | [ReciprocityGlobal/ConstantExtensionUniformizer](ConstantExtensionUniformizer.lean) → [KummerUnits/RadicandOrders](../../GaloisCohomology/KummerUnits/RadicandOrders.lean) |
 | LargeConstantExtension | 1 | [ReciprocityGlobal/ConstantExtensionUniformizer](ConstantExtensionUniformizer.lean) → [LargeConstantExtension/UniformizerDescent](../LargeConstantExtension/UniformizerDescent.lean) |
 | ReciprocityCover | 1 | [ReciprocityGlobal/ValueUniqueness](ValueUniqueness.lean) → [ReciprocityCover/Existence](../ReciprocityCover/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

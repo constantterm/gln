@@ -16,17 +16,52 @@ One exit from this directory is [KernelFormula](KernelFormula.lean), imported by
 
 [Frame/KernelFormula](KernelFormula.lean) → [Thickening/CornerModule](../Subquotient/Thickening/CornerModule.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [KernelFormula.lean](KernelFormula.lean#L218) at line 218
+## Statement of `entries_poly`
 
-~~~lean
-theorem exists_words (cH : IsConvex H) (large : IsLarge H) (halves : C.EventuallyExchanges X.first 4⁻¹) (far : C.EventuallyExchanges majorant 1) :
-~~~
+In this directory, [Frame.KernelFormula](KernelFormula.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L123) at line 123
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem carries : f.baseLink.Carries (f.seed Z) := fun D ε c p => by
-~~~
+- $( m : f \in \mathsf{entries} \thinspace q )$
+
+The conclusion is
+
+$$
+\exists D , f \in S . \mathsf{poly} \thinspace D \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entries_poly
+    {f}
+    (m : f ∈ entries q) :
+    ∃ D, f ∈ S.poly D D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClearingPolynomials"]
+    m1["KernelFormula"]
+    m2["DeepLatticeWords"]
+    m3["ProductAgreement"]
+    m4["CornerModule"]
+    m5["FactorExactness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frame.ClearingPolynomials](ClearingPolynomials.lean) · [Frame.KernelFormula](KernelFormula.lean) · [Frame.DeepLatticeWords](DeepLatticeWords.lean) · [Frame.ProductAgreement](ProductAgreement.lean) · [Thickening.CornerModule](../Subquotient/Thickening/CornerModule.lean) · [SecondQuotient.FactorExactness](../../LongSheaves/SecondQuotient/FactorExactness.lean)
 
 ## Files here
 
@@ -80,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 2 | [Frame/ProductAgreement](ProductAgreement.lean) → [Kernels/KernelFlow](../../TorsionSheavesShort/Kernels/KernelFlow.lean) |
 | Fibres | 1 | [Frame/PureLifting](PureLifting.lean) → [Subquotient/ColumnSpan](../../../Fibres/Refinement/Subquotient/ColumnSpan.lean) |
 | Line | 1 | [Frame/KoszulExactness](KoszulExactness.lean) → [Line/FrameArrows](../Line/FrameArrows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

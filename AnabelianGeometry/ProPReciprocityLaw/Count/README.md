@@ -16,17 +16,50 @@ One exit from this directory is [Members/Main](Members/Main.lean), imported by [
 
 [Members/Main](Members/Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Members/Main.lean](Members/Main.lean#L31) at line 31
+## Statement of `isFull_shift`
 
-~~~lean
-theorem membersAgree_of (odd : p ≠ 2) (count : ∀ ι : ℂ ≃+* ℂ_[p], LocalMapsAreGlobal ι)
-~~~
+In this directory, [Count.Germs](Germs.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( h : \mathsf{Normalises} \thinspace \tau \thinspace F )$
 
-~~~lean
-theorem localMapsAreGlobal {p : ℕ} [Fact p.Prime] {ι : ℂ ≃+* ℂ_[p]} (hp : p ≠ 2)
-~~~
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{IsFull} \thinspace F \thinspace ( \mathsf{shift} \thinspace \tau \thinspace i \thinspace \rho ) \leftrightarrow \mathsf{IsFull} \thinspace F \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFull_shift
+    (h : Normalises τ F)
+    (i : ℕ) :
+    IsFull F (shift τ i ρ) ↔ IsFull F ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Germs"]
+    m2["Schur"]
+    m3["Blocks"]
+    m4["Stars"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Count.Reduction](Reduction.lean) · [Count.Germs](Germs.lean) · [Forest.Schur](Forest/Schur.lean) · [Dense.Blocks](Dense/Blocks.lean) · [Forest.Stars](Forest/Stars.lean)
 
 ## Subdirectories
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Index | 7 | [Count/Defs](Defs.lean) → [Data/Fields](../Index/Data/Fields.lean) |
 | Comparison | 6 | [Count/Defs](Defs.lean) → [Comparison/Rational](../Comparison/Rational.lean) |
 | Family | 4 | [Count/Defs](Defs.lean) → [Varieties/Inertia](../Family/Varieties/Inertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

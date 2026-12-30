@@ -16,17 +16,50 @@ One exit from this directory is [RelativeGauge](RelativeGauge.lean), imported by
 
 [Rigidity/RelativeGauge](RelativeGauge.lean) → [Slice/ConstantGauge](../Slice/ConstantGauge.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativeGauge.lean](RelativeGauge.lean#L49) at line 49
+## Statement of `Rows.ne`
 
-~~~lean
-theorem Residual.equivalent (h : Residual p r S ω g G) (big : lineCountBound r (Fintype.card H) ≤ Fintype.card Q) {P : Pair (Q × H) K}
-~~~
+In this directory, [Rigidity.GaugeFixing](GaugeFixing.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisation.lean](Specialisation.lean#L65) at line 65
+- $( h : \mathsf{Rows} \thinspace g )$
 
-~~~lean
-theorem Stable.pminor_branch [Infinite K] (h : Stable g G) {ω : H →* ℤˣ} (bij : Function.Bijective ω) {b : Finset Q → K}
-~~~
+- $( z_{0} \thinspace b )$
+
+The conclusion is
+
+$$
+\exists z \ne z_{0} , g \thinspace ( \mathsf{inl} \thinspace b ) \thinspace ( \mathsf{inr} \thinspace z ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rows.ne
+    (h : Rows g)
+    (z₀ b) :
+    ∃ z ≠ z₀, g (inl b) (inr z) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RigidMatrices"]
+    m1["GaugeFixing"]
+    m2["LogarithmicDerivatives"]
+    m3["LinearAlgebra"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rigidity.RigidMatrices](RigidMatrices.lean) · [Rigidity.GaugeFixing](GaugeFixing.lean) · [Rigidity.LogarithmicDerivatives](LogarithmicDerivatives.lean) · [RankBound.LinearAlgebra](../../TwistPolynomials/RankBound/LinearAlgebra.lean) · [Rigidity.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Slice | 3 | [Rigidity/RelativeGauge](RelativeGauge.lean) → [Slice/ConstantGauge](../Slice/ConstantGauge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

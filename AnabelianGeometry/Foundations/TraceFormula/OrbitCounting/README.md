@@ -16,17 +16,48 @@ One exit from this directory is [Span](Span.lean), imported by [Assembly/Unramif
 
 [OrbitCounting/Span](Span.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Span.lean](Span.lean#L23) at line 23
+## Statement of `relIndex_stabilizer_eq_ncard_orbit`
 
-~~~lean
-theorem mem_span_of_annihilator_statement : RelationKillingKernelSpan := by
-~~~
+In this directory, [OrbitCounting.FundamentalDomain](FundamentalDomain.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductCardinality.lean](ProductCardinality.lean#L77) at line 77
+- $( U : \mathsf{Subgroup} \thinspace A )$
 
-~~~lean
-theorem restrictedProductOrbitSum_holds : OrbitSumCombinatorics.RestrictedProductOrbitSum := by
-~~~
+- $( r : X )$
+
+The conclusion is
+
+$$
+( \mathsf{stabilizer} \thinspace A \thinspace r ) . \mathsf{relIndex} \thinspace U = ( \mathsf{orbit} \thinspace U \thinspace r ) . \mathsf{ncard}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relIndex_stabilizer_eq_ncard_orbit
+    (U : Subgroup A)
+    (r : X) :
+    (stabilizer A r).relIndex U = (orbit U r).ncard
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupIndex"]
+    m1["FundamentalDomain"]
+    m2["Volume"]
+    m3["ConditionalLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OrbitCounting.SubgroupIndex](SubgroupIndex.lean) · [OrbitCounting.FundamentalDomain](FundamentalDomain.lean) · [OrbitCounting.Volume](Volume.lean) · [BaseChange.ConditionalLifting](../../Assembly/BaseChange/ConditionalLifting.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 5 | [OrbitCounting/Span](Span.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [PolyhedralFanOnRays](PolyhedralFanOnRays.lean),
 
 [InvariantFans/PolyhedralFanOnRays](PolyhedralFanOnRays.lean) → [PoincareDuality/Nondegeneracy](../PoincareDuality/Nondegeneracy.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolyhedralFanOnRays.lean](PolyhedralFanOnRays.lean#L41) at line 41
+## Statement of `exists_erase`
 
-~~~lean
-theorem ArtinGalois.TFan.pFanRays_holds : ArtinGalois.TFan.PFanRays :=
-~~~
+In this directory, [InvariantFans.SimplicialFaces](SimplicialFaces.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolyhedralFanStatements.lean](PolyhedralFanStatements.lean#L10) at line 10
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-def PFanRays : Prop :=
-~~~
+- $\lbrace l \thinspace g : \mathsf{List} \thinspace \alpha \rbrace$
+
+- $( h : l . \mathsf{Sublist} \thinspace g )$
+
+The conclusion is
+
+$$
+l \ne g \to \exists k \lt g . \mathsf{length} , l . \mathsf{Sublist} \thinspace ( g . \mathsf{eraseIdx} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_erase
+    {α : Type}
+    {l g : List α}
+    (h : l.Sublist g) :
+    l ≠ g → ∃ k < g.length, l.Sublist (g.eraseIdx k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelSetStatements"]
+    m1["SimplicialFaces"]
+    m2["SimplicialToPolyhedral"]
+    m3["DeterminantNormalisation"]
+    m4["PolyhedralFanOnRays"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InvariantFans.LevelSetStatements](LevelSetStatements.lean) · [InvariantFans.SimplicialFaces](SimplicialFaces.lean) · [InvariantFans.SimplicialToPolyhedral](SimplicialToPolyhedral.lean) · [InvariantFans.DeterminantNormalisation](DeterminantNormalisation.lean) · [InvariantFans.PolyhedralFanOnRays](PolyhedralFanOnRays.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [InvariantFans/PolyhedralFanStatements](PolyhedralFanStatements.lean) → [LocallySymmetricSpaces/CombinatorialPoincareDuality](../../Statements/LocallySymmetricSpaces/CombinatorialPoincareDuality.lean) |
 | Analysis | 1 | [InvariantFans/LevelSetStatements](LevelSetStatements.lean) → [KoszulVinberg/Defs](../../Analysis/KoszulVinberg/Defs.lean) |
 | KoecherCells | 1 | [InvariantFans/LevelSetStatements](LevelSetStatements.lean) → [KoecherCells/Statements](../KoecherCells/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

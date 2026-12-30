@@ -16,17 +16,56 @@ One exit from this directory is [SatakeParameters](SatakeParameters.lean), impor
 
 [EulerPolynomials/SatakeParameters](SatakeParameters.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeParameters.lean](SatakeParameters.lean#L72) at line 72
+## Statement of `eq_of_ofRoots`
 
-~~~lean
-theorem exists_inducedPlace {P : QPlace → Prop} (h : ∀ᶠ v in almostAll, P v) : ∃ v, P v := by
-~~~
+In this directory, [EulerPolynomials.BaseChange](BaseChange.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L81) at line 81
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ZX.unramifiedEulerBaseChangeSatake_holds : ArtinGalois.ZX.UnramifiedEulerBaseChangeSatake := by
-~~~
+- $( h : \mathsf{ofRoots} \thinspace a = \mathsf{ofRoots} \thinspace b )$
+
+- $( \mathsf{ha} : ( 0 : \mathbb{C} ) \notin a )$
+
+- $( \mathsf{hb} : ( 0 : \mathbb{C} ) \notin b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_ofRoots
+    {a b : Multiset ℂ}
+    (h : ofRoots a = ofRoots b)
+    (ha : (0 : ℂ) ∉ a)
+    (hb : (0 : ℂ) ∉ b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeParameters"]
+    m1["BaseChange"]
+    m2["BaseChangeFamilies"]
+    m3["PowerRoots"]
+    m4["WeightShiftZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EulerPolynomials.SatakeParameters](SatakeParameters.lean) · [EulerPolynomials.BaseChange](BaseChange.lean) · [HidaSlices.BaseChangeFamilies](../../Statements/HidaSlices/BaseChangeFamilies.lean) · [Polynomials.PowerRoots](../../Algebra/Polynomials/PowerRoots.lean) · [CyclicBaseChange.WeightShiftZero](../../AutomorphicForms/CyclicBaseChange/WeightShiftZero.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [EulerPolynomials/BaseChange](BaseChange.lean) → [CyclicBaseChange/WeightShiftZero](../../AutomorphicForms/CyclicBaseChange/WeightShiftZero.lean) |
 | BracketBaseChange | 1 | [EulerPolynomials/SatakeParameters](SatakeParameters.lean) → [BracketBaseChange/AbsoluteConvergence](../BracketBaseChange/AbsoluteConvergence.lean) |
 | SolubleLayers | 1 | [EulerPolynomials/SatakeParameters](SatakeParameters.lean) → [AutomorphicFamilies/TowerOfLevels](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

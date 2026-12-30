@@ -16,17 +16,52 @@ One exit from this directory is [TowerIsomorphism](TowerIsomorphism.lean), impor
 
 [FrobeniusUniqueness/TowerIsomorphism](TowerIsomorphism.lean) → [GenusOneFiniteness/Statement](../GenusOneFiniteness/Statement.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerIsomorphism.lean](TowerIsomorphism.lean#L49) at line 49
+## Statement of `action_one_apply_of_mul₃`
 
-~~~lean
-theorem solutionsDifferByFrobenius_of_noModel (h : UniquenessOfSolutionsNoModel) : SolutionsDifferByFrobenius := by
-~~~
+In this directory, [FrobeniusUniqueness.CurveWithGaloisAction](CurveWithGaloisAction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+$$
+( \mathsf{hm} : \forall g_{1} \thinspace g_{2} \thinspace x , \mathsf{mA} \thinspace ( g_{1} \cdot g_{2} ) \thinspace x = \mathsf{mA} \thinspace g_{1} \thinspace ( \mathsf{mA} \thinspace g_{2} \thinspace x ) )
+$$
 
-~~~lean
-def IsMarkedCurveSolution (l g : ℕ) {n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E]
-~~~
+- $( y : L )$
+
+The conclusion is
+
+$$
+\mathsf{mA} \thinspace 1 \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_one_apply_of_mul₃
+    (hm : ∀ g₁ g₂ x, mA (g₁ * g₂) x = mA g₁ (mA g₂ x))
+    (y : L) :
+    mA 1 y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllGeneraReduction"]
+    m1["CurveWithGaloisAction"]
+    m2["Statement"]
+    m3["FrobeniusDensity"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedCurves.AllGeneraReduction](../../Statements/MarkedCurves/AllGeneraReduction.lean) · [FrobeniusUniqueness.CurveWithGaloisAction](CurveWithGaloisAction.lean) · [FrobeniusUniqueness.Statement](Statement.lean) · [FrobeniusUniqueness.FrobeniusDensity](FrobeniusDensity.lean) · [GoodReduction.Statements](../../Curves/GoodReduction/Statements.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProSigmaLevels | 2 | [FrobeniusUniqueness/FiniteSupportCoefficients](FiniteSupportCoefficients.lean) → [ProSigmaLevels/PermutationStatement](../ProSigmaLevels/PermutationStatement.lean) |
 | Statements | 2 | [FrobeniusUniqueness/Statement](Statement.lean) → [Sections/HyperbolicCurves](../../Statements/Sections/HyperbolicCurves.lean) |
 | CyclicCoverFiniteness | 1 | [FrobeniusUniqueness/TowerIsomorphism](TowerIsomorphism.lean) → [CyclicCoverFiniteness/AutomorphismPrimaryPart](../CyclicCoverFiniteness/AutomorphismPrimaryPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

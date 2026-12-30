@@ -16,17 +16,49 @@ One exit from this directory is [Spans](Spans.lean), imported by [Places/ModelNo
 
 [SlabBounds/Spans](Spans.lean) → [ModelNorms/Slabs](../ModelNorms/Slabs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Spans.lean](Spans.lean#L78) at line 78
+## Statement of `raySpanAtHeight_mem`
 
-~~~lean
-theorem col_le_of_isCSup {A : ℝ → T.Sub Unit} (hA : ∀ b, A b ∈ T.C Unit) {U : T.Sub Unit}
-~~~
+In this directory, [SlabBounds.Slab](Slab.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slab.lean](Slab.lean#L112) at line 112
+- $( b : \mathbb{R} )$
 
-~~~lean
-theorem le_integral_rank_saturation_slab :
-~~~
+Here $\mathbf{N1}$ denotes `raySpanAtHeight`.
+
+The conclusion is
+
+$$
+R . \mathbf{N1} \thinspace s \thinspace b \in R . T . C \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem raySpanAtHeight_mem
+    (b : ℝ) :
+    R.raySpanAtHeight s b ∈ R.T.C ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Spans"]
+    m1["Slab"]
+    m2["GridAverage"]
+    m3["Span"]
+    m4["Slabs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SlabBounds.Spans](Spans.lean) · [SlabBounds.Slab](Slab.lean) · [SlabBounds.GridAverage](GridAverage.lean) · [EnfloCube.Span](../EnfloCube/Span.lean) · [ModelNorms.Slabs](../ModelNorms/Slabs.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModelNorms | 2 | [SlabBounds/Slab](Slab.lean) → [ModelNorms/Slabs](../ModelNorms/Slabs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

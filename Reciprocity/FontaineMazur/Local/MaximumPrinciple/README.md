@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Transport/
 
 [MaximumPrinciple/Main](Main.lean) → [Transport/Comparison](../Transport/Comparison.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `exists_piece`
 
-~~~lean
-theorem three_variables : ∃ C : ℕ, ∀ {K : Type} [Group K] [TowerGroup K] {Λ : DepthSpace} {G : Ground Λ}
-~~~
+In this directory, [MaximumPrinciple.SourceDivisors](SourceDivisors.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( h : w \in \mathsf{tsupport} \thinspace ( P . \mathsf{sum} \thinspace l ) )$
 
-~~~lean
-structure IsLip (g : Gauge K) (A : ℝ) (D : Pt K → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists i \lt l , w \in \mathsf{tsupport} \thinspace ( P . \mathsf{piece} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_piece
+    (h : w ∈ tsupport (P.sum l)) :
+    ∃ i < l, w ∈ tsupport (P.piece i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpFunctions"]
+    m1["SourceDivisors"]
+    m2["FlagFiltration"]
+    m3["Divisors"]
+    m4["GreenFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MaximumPrinciple.BumpFunctions](BumpFunctions.lean) · [MaximumPrinciple.SourceDivisors](SourceDivisors.lean) · [MaximumPrinciple.FlagFiltration](FlagFiltration.lean) · [MaximumPrinciple.Divisors](Divisors.lean) · [MaximumPrinciple.GreenFunction](GreenFunction.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lipschitz | 2 | [MaximumPrinciple/Defs](Defs.lean) → [Lipschitz/Main](../Lipschitz/Main.lean) |
 | Transport | 2 | [MaximumPrinciple/Main](Main.lean) → [Transport/Comparison](../Transport/Comparison.lean) |
 | PadicHodgeTheory | 1 | [MaximumPrinciple/Main](Main.lean) → [Global/MaximumPrincipleOneFrequency](../../../../PadicHodgeTheory/DeRham/Global/MaximumPrincipleOneFrequency.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

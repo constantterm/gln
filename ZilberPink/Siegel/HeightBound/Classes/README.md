@@ -16,17 +16,51 @@ One exit from this directory is [AllClasses](AllClasses.lean), imported by [Sieg
 
 [Classes/AllClasses](AllClasses.lean) → [Assembly/Main](../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllClasses.lean](AllClasses.lean#L76) at line 76
+## Statement of `exists_fin`
 
-~~~lean
-theorem rad_of : RadicalBoundOfParts := by
-~~~
+In this directory, [Classes.LevelFieldPlaces](LevelFieldPlaces.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Height.lean](Height.lean#L49) at line 49
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem smallPrimeNotDividing_holds : SmallPrimeNotDividing := by
-~~~
+- $[ \mathsf{Finite} \thinspace \alpha ]$
+
+- $( P : \alpha \to \mathsf{Prop} )$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{Finset} \thinspace \alpha , \forall a , a \in B \leftrightarrow P \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin
+    {α : Type}
+    [Finite α]
+    (P : α → Prop) :
+    ∃ B : Finset α, ∀ a, a ∈ B ↔ P a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorValues"]
+    m1["LevelFieldPlaces"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Classes.GeneratorValues](GeneratorValues.lean) · [Classes.LevelFieldPlaces](LevelFieldPlaces.lean) · [Assembly.Main](../../Assembly/Main.lean) · [EffectiveHeightBound.Part02](../../../SiegelEffective/EffectiveHeightBound/Part02.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelEffective | 7 | [Classes/Height](Height.lean) → [EffectiveHeightBound/Part01](../../../SiegelEffective/EffectiveHeightBound/Part01.lean) |
 | Assembly | 5 | [Classes/AllClasses](AllClasses.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | Branches | 1 | [Classes/GeneratorValues](GeneratorValues.lean) → [Branches/Basic](../Branches/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

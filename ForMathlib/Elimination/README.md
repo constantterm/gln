@@ -16,17 +16,49 @@ One exit from this directory is [Polynomial/Factor](Polynomial/Factor.lean), imp
 
 [Polynomial/Factor](Polynomial/Factor.lean) → [Poles/GelfondLemmaFactor](../../Reciprocity/FontaineMazur/DeRham/Algebraic/Poles/GelfondLemmaFactor.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Polynomial/Factor.lean](Polynomial/Factor.lean#L162) at line 162
+## Statement of `exists_mem_smallPolyValues_of_mem_closure`
 
-~~~lean
-theorem SameRelationsAt.irreducible_map_snd {S : Set (K × K')} {τ : Type*} [Fintype τ]
-~~~
+In this directory, [Elimination.Ball](Ball.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization/TranscendenceBasis.lean](Specialization/TranscendenceBasis.lean#L23) at line 23
+- $( \mathsf{ha} : a \in \mathsf{Subring} . \mathsf{closure} \thinspace S )$
 
-~~~lean
-theorem exists_comp_not_hasSmallRelation {R : Type*} [CommRing R] [IsDomain R]
-~~~
+Here $\mathbf{N1}$ denotes `smallPolyValues`.
+
+The conclusion is
+
+$$
+\exists g , a \in \mathbf{N1} \thinspace g \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_smallPolyValues_of_mem_closure
+    (ha : a ∈ Subring.closure S) :
+    ∃ g, a ∈ smallPolyValues g S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Combination"]
+    m1["Elimination.Ball"]
+    m2["Specialization"]
+    m3["TotalDegree"]
+    m4["Polynomial.Ball"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Polynomial.Combination](Polynomial/Combination.lean) · [Elimination.Ball](Ball.lean) · [Localization.Specialization](../CommutativeAlgebra/Localization/Specialization.lean) · [Multivariate.TotalDegree](../Polynomial/Multivariate/TotalDegree.lean) · [Polynomial.Ball](Polynomial/Ball.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearAlgebra | 3 | [Specialization/TranscendenceBasis](Specialization/TranscendenceBasis.lean) → [PositiveForm/Adjoint](../LinearAlgebra/PositiveForm/Adjoint.lean) |
 | GaussianModel | 2 | [Polynomial/Homogenize](Polynomial/Homogenize.lean) → [Gluing/Defs](../../GaussianModel/AbcAndZeta/WittVanishing/Gluing/Defs.lean) |
 | Arithmetic | 1 | [Elimination/DegreeHeightBounds](DegreeHeightBounds.lean) → [Arithmetic/DivisorBound](../Arithmetic/DivisorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

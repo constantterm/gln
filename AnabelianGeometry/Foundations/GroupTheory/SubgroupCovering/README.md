@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Kumme
 
 [SubgroupCovering/Main](Main.lean) → [KummerChebotarev/GaloisElement](../../Valuations/KummerChebotarev/GaloisElement.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `finite_group_not_union_of_large_index_subgroups`
 
-~~~lean
-theorem finite_group_not_union_of_large_index_subgroups : PadicSections.G.NotUnionOfLargeIndexSubgroups := by
-~~~
+In this directory, [SubgroupCovering.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `NotUnionOfLargeIndexSubgroups`.
 
-~~~lean
-def NotUnionOfLargeIndexSubgroups : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_group_not_union_of_large_index_subgroups :
+    PadicSections.G.NotUnionOfLargeIndexSubgroups
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["GaloisElement"]
+    m3["GaloisExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SubgroupCovering.Statement](Statement.lean) · [SubgroupCovering.Main](Main.lean) · [KummerChebotarev.GaloisElement](../../Valuations/KummerChebotarev/GaloisElement.lean) · [KummerChebotarev.GaloisExtension](../../Valuations/KummerChebotarev/GaloisExtension.lean)
 
 ## Files here
 
@@ -44,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [SubgroupCovering/Main](Main.lean) → [KummerChebotarev/GaloisElement](../../Valuations/KummerChebotarev/GaloisElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

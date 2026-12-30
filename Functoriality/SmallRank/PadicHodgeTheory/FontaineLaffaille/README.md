@@ -16,17 +16,55 @@ One exit from this directory is [CrystallineLiftsIrreducible](CrystallineLiftsIr
 
 [FontaineLaffaille/CrystallineLiftsIrreducible](CrystallineLiftsIrreducible.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineLiftsIrreducible.lean](CrystallineLiftsIrreducible.lean#L5) at line 5
+## Statement of `mem_Zsp`
 
-~~~lean
-theorem fLirr : T.FontaineLaffailleIrreducible := FontaineLaffailleLifts.fLirr_of fun p _ => fLess' p
-~~~
+In this directory, [FontaineLaffaille.WachModules](WachModules.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeReductionWeights.lean](LatticeReductionWeights.lean#L427) at line 427
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem fix {h : ℕ} (hp : 4 * h + 7 ≤ l) (X0 : GL (Fin n) (PadicHodge.OE E)) (μ : Fin n → ℕ)
-~~~
+- $\lbrace P : \mathsf{Fin} \thinspace m \to \mathsf{Prop} \rbrace$
+
+- $\lbrace v : \mathsf{Fin} \thinspace m \to F \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{Zsp} \thinspace P \leftrightarrow \forall b , P \thinspace b \to v \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Zsp
+    {m : ℕ}
+    {P : Fin m → Prop}
+    {v : Fin m → F} :
+    v ∈ Zsp P ↔ ∀ b, P b → v b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStatements"]
+    m1["WachModules"]
+    m2["TateTheorem"]
+    m3["Defs"]
+    m4["Transport"]
+    m5["LangTheoremOverTilt"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingRings.LocalStatements](../../GaloisRepresentations/LiftingRings/LocalStatements.lean) · [FontaineLaffaille.WachModules](WachModules.lean) · [PeriodRings.TateTheorem](../PeriodRings/TateTheorem.lean) · [BreuilKisinModules.Defs](../BreuilKisinModules/Defs.lean) · [FontaineLaffaille.Transport](Transport.lean) · [FontaineLaffaille.LangTheoremOverTilt](LangTheoremOverTilt.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 8 | [FontaineLaffaille/Transport](Transport.lean) → [CrystallineCharacters/DecompositionGroups](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineCharacters/DecompositionGroups.lean) |
 | FontaineLaffailleRankTwo | 6 | [FontaineLaffaille/LangTheoremOverTilt](LangTheoremOverTilt.lean) → [FontaineLaffailleRankTwo/FlatRepresentations](../FontaineLaffailleRankTwo/FlatRepresentations.lean) |
 | ArtinConjecture | 3 | [FontaineLaffaille/CrystallineLattices](CrystallineLattices.lean) → [Control/Embeddings](../../../../ArtinConjecture/AllFields/Lifts/Classicality/Control/Embeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

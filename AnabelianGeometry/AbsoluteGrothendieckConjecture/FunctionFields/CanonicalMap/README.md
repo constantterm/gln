@@ -16,17 +16,52 @@ One exit from this directory is [GenerationByDifferentials](GenerationByDifferen
 
 [CanonicalMap/GenerationByDifferentials](GenerationByDifferentials.lean) → [RationalPoint/ConfigurationGenus](../../../PadicSection/RationalPoint/ConfigurationGenus.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenerationByDifferentials.lean](GenerationByDifferentials.lean#L68) at line 68
+## Statement of `dx_ne_zero_of_transcendental`
 
-~~~lean
-theorem adjoin_ratios_union_forms_div_dx_eq_top (hg : 2 ≤ gen k F) : IntermediateField.adjoin k
-~~~
+In this directory, [CanonicalMap.GenerationByDifferentials](GenerationByDifferentials.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperellipticCase.lean](HyperellipticCase.lean#L29) at line 29
+- $\lbrace v : F \rbrace$
 
-~~~lean
-theorem canonical_subfield_ne_top_of_hyperelliptic (hg : 2 ≤ gen k F) (hH : IsHyperelliptic₂ k F) : can k F ≠ ⊤ := by
-~~~
+- $( \mathsf{hv} : \mathsf{Transcendental} \thinspace k \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{dx} \thinspace k \thinspace F \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dx_ne_zero_of_transcendental
+    {v : F}
+    (hv : Transcendental k v) :
+    dx k F v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HyperellipticCase"]
+    m1["GenerationBy<br/>Differentials"]
+    m2["Clifford"]
+    m3["RiemannHurwitz"]
+    m4["ConfigurationGenus"]
+    m5["CanonicalMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CanonicalMap.HyperellipticCase](HyperellipticCase.lean) · [CanonicalMap.GenerationByDifferentials](GenerationByDifferentials.lean) · [FunctionFields.Clifford](../Clifford.lean) · [FunctionFields.RiemannHurwitz](../RiemannHurwitz.lean) · [RationalPoint.ConfigurationGenus](../../../PadicSection/RationalPoint/ConfigurationGenus.lean) · [FunctionFields.CanonicalMap](../CanonicalMap.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CanonicalMap.lean | 1 | [CanonicalMap/GenerationByDifferentials](GenerationByDifferentials.lean) → [FunctionFields/CanonicalMap](../CanonicalMap.lean) |
 | PadicSection | 1 | [CanonicalMap/GenerationByDifferentials](GenerationByDifferentials.lean) → [RationalPoint/ConfigurationGenus](../../../PadicSection/RationalPoint/ConfigurationGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

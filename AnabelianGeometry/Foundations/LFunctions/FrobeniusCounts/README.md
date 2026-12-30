@@ -16,17 +16,44 @@ One exit from this directory is [LinearTerms](LinearTerms.lean), imported by [Ga
 
 [FrobeniusCounts/LinearTerms](LinearTerms.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearTerms.lean](LinearTerms.lean#L40) at line 40
+## Statement of `frobeniusDegree_act_normal`
 
-~~~lean
-theorem frobeniusCount_four_implication_holds : FrobeniusCountOfMonomiality := by
-~~~
+In this directory, [FrobeniusCounts.FrobeniusClasses](FrobeniusClasses.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem frobeniusCount_one_holds : C1 := by
-~~~
+$$
+\mathsf{dg} \thinspace p \thinspace N \thinspace ( \mathsf{act} \thinspace a \thinspace s ) = \mathsf{dg} \thinspace p \thinspace N \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusDegree_act_normal :
+    dg p N (act a s) = dg p N s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetSums"]
+    m1["FrobeniusClasses"]
+    m2["FieldOfCover"]
+    m3["FrobeniusTrace.Part02"]
+    m4["FrobeniusCounts.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.CosetSums](../Duality/CosetSums.lean) · [FrobeniusCounts.FrobeniusClasses](FrobeniusClasses.lean) · [RamificationBound.FieldOfCover](../../Valuations/RamificationBound/FieldOfCover.lean) · [FrobeniusTrace.Part02](../../TraceFormula/FrobeniusTrace/Part02.lean) · [FrobeniusCounts.Part02](Part02.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGammaFactor | 3 | [FrobeniusCounts/LinearTerms](LinearTerms.lean) → [LocalGammaFactor/Main](../LocalGammaFactor/Main.lean) |
 | FrobeniusSums | 1 | [FrobeniusCounts/LinearTerms](LinearTerms.lean) → [FrobeniusSums/Part04](../FrobeniusSums/Part04.lean) |
 | Valuations | 1 | [FrobeniusCounts/Part02](Part02.lean) → [FundamentalIdentity/Consequences](../../Valuations/FundamentalIdentity/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

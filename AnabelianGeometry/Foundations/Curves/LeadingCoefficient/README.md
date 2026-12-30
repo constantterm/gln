@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [LeadingCoefficient/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `placeDivisorFourthStatement_holds`
 
-~~~lean
-theorem placeDivisorFourthStatement_holds : PlaceDivisorFourthStatement := by
-~~~
+In this directory, [LeadingCoefficient.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Multiplicative.lean](Multiplicative.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `PlaceDivisorFourthStatement`.
 
-~~~lean
-theorem mul_lead (ht : IsUnif V t) (hE : ∀ f : C.F, ∃! a : ℤ → Ω, C.IsExp V t f a)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeDivisorFourthStatement_holds :
+    PlaceDivisorFourthStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplicative"]
+    m1["LeadingCoefficient.Main"]
+    m2["PlaceDivisors"]
+    m3["Part02"]
+    m4["Jacobian"]
+    m5["ThetaSymmetry.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeadingCoefficient.Multiplicative](Multiplicative.lean) · [LeadingCoefficient.Main](Main.lean) · [CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [Implications.Part02](../../Assembly/Implications/Part02.lean) · [ThetaFunctions.Jacobian](../../Assembly/ThetaFunctions/Jacobian.lean) · [ThetaSymmetry.Main](../ThetaSymmetry/Main.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DerivationLifts | 1 | [LeadingCoefficient/Main](Main.lean) → [DerivationLifts/IntegralSpan](../DerivationLifts/IntegralSpan.lean) |
 | Frames | 1 | [LeadingCoefficient/Multiplicative](Multiplicative.lean) → [Frames/UnitCoefficients](../Frames/UnitCoefficients.lean) |
 | LogarithmicDerivative | 1 | [LeadingCoefficient/Main](Main.lean) → [LogarithmicDerivative/Residue](../LogarithmicDerivative/Residue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

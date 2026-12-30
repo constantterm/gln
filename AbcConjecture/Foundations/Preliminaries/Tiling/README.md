@@ -16,11 +16,57 @@ One exit from this directory is [Local](Local.lean), imported by [Tiling/Additiv
 
 [Tiling/Local](Local.lean) → [AdditiveLaws/Laws](../../Tiling/AdditiveLaws/Laws.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L36) at line 36
+## Statement of `local_add`
 
-~~~lean
-theorem local_add {x x' : LeveledPartitionParty Bit} (hx : Local I E x) (hx' : Local I E x') : Local I E (x.add x') := by
-~~~
+In this directory, [Tiling.Local](Local.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace x^{\prime} : \mathbf{N1} \thinspace \mathsf{Bit} \rbrace$
+
+- $( \mathsf{hx} : \mathsf{Local} \thinspace I \thinspace E \thinspace x )$
+
+- $( \mathsf{hx}^{\prime} : \mathsf{Local} \thinspace I \thinspace E \thinspace x^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`.
+
+The conclusion is
+
+$$
+\mathsf{Local} \thinspace I \thinspace E \thinspace ( x . \mathsf{add} \thinspace x^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem local_add
+    {x x' : LeveledPartitionParty Bit}
+    (hx : Local I E x)
+    (hx' : Local I E x') :
+    Local I E (x.add x')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["Local"]
+    m2["OneSidedTile"]
+    m3["Laws"]
+    m4["UltrafilterLimit"]
+    m5["DisjointProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProbabilityLemmas.Support](../ProbabilityLemmas/Support.lean) · [Tiling.Local](Local.lean) · [Tiling.OneSidedTile](../../Tiling/OneSidedTile.lean) · [AdditiveLaws.Laws](../../Tiling/AdditiveLaws/Laws.lean) · [TowerLimit.UltrafilterLimit](../../Tiling/TowerLimit/UltrafilterLimit.lean) · [GeneralizedTiles.DisjointProducts](../../Tiling/GeneralizedTiles/DisjointProducts.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tiling | 3 | [Tiling/Local](Local.lean) → [AdditiveLaws/Laws](../../Tiling/AdditiveLaws/Laws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

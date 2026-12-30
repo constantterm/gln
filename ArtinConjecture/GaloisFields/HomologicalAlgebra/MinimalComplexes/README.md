@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MinimalComplexes/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `proj_chain`
 
-~~~lean
-theorem ArtinGalois.Fam.minRed_holds : ArtinGalois.Fam.MinRed := by
-~~~
+In this directory, [MinimalComplexes.GaussianElimination](GaussianElimination.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianElimination.lean](GaussianElimination.lean#L145) at line 145
+- $( \mathsf{dd} : \forall i , d \thinspace ( i + 1 ) \cdot d \thinspace i = 0 )$
 
-~~~lean
-theorem split_step (dd : ∀ i, d (i + 1) * d i = 0) (hu : IsUnit (d i₀ p q)) :
-~~~
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{proj} \thinspace d \thinspace H \thinspace ( i + 1 ) \cdot d \thinspace i = d \thinspace i \cdot \mathsf{proj} \thinspace d \thinspace H \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_chain
+    (dd : ∀ i, d (i + 1) * d i = 0)
+    (i : ℕ) :
+    proj d H (i + 1) * d i = d i * proj d H i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixComplexes"]
+    m1["GaussianElimination"]
+    m2["Main"]
+    m3["Families"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MinimalComplexes.MatrixComplexes](MatrixComplexes.lean) · [MinimalComplexes.GaussianElimination](GaussianElimination.lean) · [MinimalComplexes.Main](Main.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [MinimalComplexes/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

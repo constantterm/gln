@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Product/Main](Main.lean) → [Walls/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Factors.lean](Factors.lean#L195) at line 195
+## Statement of `exists_glue`
 
-~~~lean
-theorem IsProduct.inter_prod (p : IsProduct π) (e : ∀ j, y.comap (π j).base = y) {φ : ∀ j, (Z j).space y → ℝ} {c : ∀ j, Multiset (Form ((Z j).space y))}
-~~~
+In this directory, [Product.Factors](Factors.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProperForms.lean](ProperForms.lean#L135) at line 135
+- $( f : \forall j , I \thinspace j \to \alpha )$
 
-~~~lean
-theorem Hom.inter_legs {P : Variety B' R' ι'} (π : Z.Hom P) (e : y'.comap π.base = y) {φ q} (c : Multiset (Form (Z.space y)))
-~~~
+The conclusion is
+
+$$
+\exists F : \iota^{\prime} \to \alpha , \forall j \thinspace i , F \thinspace ( ( \pi \thinspace j ) . \mathsf{line} \thinspace i ) = f \thinspace j \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_glue
+    (f : ∀ j, I j → α) :
+    ∃ F : ι' → α, ∀ j i, F ((π j).line i) = f j i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProperForms"]
+    m1["Factors"]
+    m2["Product.Main"]
+    m3["Walls.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Product.ProperForms](ProperForms.lean) · [Product.Factors](Factors.lean) · [Product.Main](Main.lean) · [Walls.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Product/Main](Main.lean) → [Walls/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

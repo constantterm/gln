@@ -16,17 +16,49 @@ One exit from this directory is [NoPeriod](NoPeriod.lean), imported by [Deformat
 
 [AdjointPeriodVanishing/NoPeriod](NoPeriod.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoPeriod.lean](NoPeriod.lean#L104) at line 104
+## Statement of `k0_le`
 
-~~~lean
-theorem no_per (hX : EichlerShimuraIwahori.FixPhi p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {n : ℕ} {H : Subgroup (Γ p)} {f : ℕ}
-~~~
+In this directory, [AdjointPeriodVanishing.BasePointRoots](BasePointRoots.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasePointRoots.lean](BasePointRoots.lean#L76) at line 76
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem exists_integral_matrix_eq_on_fixingSubgroup {C : Const p} {𝒦 E : PField p} {V : PadicHodge.LRep p C.N}
-~~~
+Here $\mathbf{N1}$ denotes `UnramifiedQuadraticBase`.
+
+The conclusion is
+
+$$
+\mathsf{K0} \thinspace p \le \mathbf{N1} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_le
+    (C : Const p) :
+    K0 p ≤ UnramifiedQuadraticBase C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoPeriod"]
+    m1["BasePointRoots"]
+    m2["LimitFieldLemmas"]
+    m3["DegreesDigits<br/>ReciprocityWeil"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdjointPeriodVanishing.NoPeriod](NoPeriod.lean) · [AdjointPeriodVanishing.BasePointRoots](BasePointRoots.lean) · [LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [Blocks.DegreesDigitsReciprocityWeil](../../../SolubleLayers/LinearMethod/Blocks/DegreesDigitsReciprocityWeil.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [AdjointPeriodVanishing/BasePointRoots](BasePointRoots.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

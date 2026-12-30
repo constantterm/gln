@@ -16,17 +16,50 @@ One exit from this directory is [FormContinuation](FormContinuation.lean), impor
 
 [Rationality/FormContinuation](FormContinuation.lean) → [Companions/OrderSemicontinuity](../OrderSemicontinuity.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormContinuation.lean](FormContinuation.lean#L65) at line 65
+## Statement of `HasValuesAtHighPowers.unique`
 
-~~~lean
-theorem continues [IsAddTorsionFree Λ] (P : An.Par N) (Q : An.Piece K P.s P.𝒱) (hi : ∀ f, f ∈ Q.hi ↔ ∃ r, f - An.Crit.ofRow P.s P.𝒱 r ∈ Q.lo)
-~~~
+In this directory, [Rationality.RationalJets](RationalJets.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetZeroLocus.lean](JetZeroLocus.lean#L181) at line 181
+- $( h : \mathbf{N1} \thinspace q \thinspace A \thinspace a )$
 
-~~~lean
-theorem exists_ideal {Λ : Type} [CommRing Λ] [IsCNL Λ] [PComplete p Λ] [Algebra (Z2 p) Λ] [Fintype I] {f : I → GL (Fin N) K → Z2 p} (h : ∀ b, IsRow M t m 𝒱 (f b))
-~~~
+- $( k : \mathbf{N1} \thinspace q \thinspace U \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `HasValuesAtHighPowers`.
+
+The conclusion is
+
+$$
+A = U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasValuesAtHighPowers.unique
+    (h : HasValuesAtHighPowers q A a)
+    (k : HasValuesAtHighPowers q U a) :
+    A = U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Holomorphy"]
+    m1["RationalJets"]
+    m2["RationalRatios"]
+    m3["JetZeroLocus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Rationality.Holomorphy](Holomorphy.lean) · [Rationality.RationalJets](RationalJets.lean) · [Rationality.RationalRatios](RationalRatios.lean) · [Rationality.JetZeroLocus](JetZeroLocus.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrderSemicontinuity.lean | 1 | [Rationality/FormContinuation](FormContinuation.lean) → [Companions/OrderSemicontinuity](../OrderSemicontinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

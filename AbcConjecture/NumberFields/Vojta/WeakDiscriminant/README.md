@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Vojta/
 
 [WeakDiscriminant/Statement](Statement.lean) → [GaussMap/Statement](../GaussMap/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L100) at line 100
+## Statement of `vojtaWeak_of_strong`
 
-~~~lean
-theorem vojtaStrong_of (calculus : CalcOExists) (dual : DualExists) (contraction : Contraction) (gate : UniversalFrameBoundOf)
-~~~
+In this directory, [WeakDiscriminant.ProductFormulas](ProductFormulas.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductFormulas.lean](ProductFormulas.lean#L104) at line 104
+- $( h : \mathsf{VojtaStrong} )$
 
-~~~lean
-theorem vojtaWeak_of_strong (h : VojtaStrong) : VojtaWeak := fun P m k N f hf d ε hε =>
-~~~
+The conclusion is
+
+$$
+\mathsf{VojtaWeak}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vojtaWeak_of_strong
+    (h : VojtaStrong) :
+    VojtaWeak
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakDiscriminant.<br/>Statement"]
+    m1["WeakDiscriminant.<br/>ProductFormulas"]
+    m2["Statements.<br/>ProductFormulas"]
+    m3["Defs"]
+    m4["Polynomial<br/>Model.Statement"]
+    m5["Cover.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeakDiscriminant.Statement](Statement.lean) · [WeakDiscriminant.ProductFormulas](ProductFormulas.lean) · [Statements.ProductFormulas](../../SharpDiscriminant/Statements/ProductFormulas.lean) · [Effective.Defs](../Effective/Defs.lean) · [PolynomialModel.Statement](../PolynomialModel/Statement.lean) · [Cover.Statement](../Cover/Statement.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Consequences | 1 | [WeakDiscriminant/ProductFormulas](ProductFormulas.lean) → [PolarisedMaps/LimitSystem](../../Consequences/PolarisedMaps/LimitSystem.lean) |
 | Cover | 1 | [WeakDiscriminant/ProductFormulas](ProductFormulas.lean) → [Cover/Statement](../Cover/Statement.lean) |
 | Effective | 1 | [WeakDiscriminant/ProductFormulas](ProductFormulas.lean) → [Effective/Defs](../Effective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [ClassOfFlatModule](ClassOfFlatModule.lean), imp
 
 [FlatModules/ClassOfFlatModule](ClassOfFlatModule.lean) → [Lift/ExternalProductClass](../../../ArthurParameters/Tower/Lift/ExternalProductClass.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassOfFlatModule.lean](ClassOfFlatModule.lean#L112) at line 112
+## Statement of `exists_Rep`
 
-~~~lean
-theorem ColouredBase₂.cls_of (t : 𝔸.ColouredBase₂ C 𝒞) (flat : 𝔸.acyclic R C.Z X.dim M) {l} (hl : C.IsClass l) {a : X.G} (ample : X.Ample a)
-~~~
+In this directory, [FlatModules.ColourFractions](ColourFractions.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatExtension.lean](FlatExtension.lean#L143) at line 143
+- $( \mathsf{base} : X . \mathsf{zeros} \thinspace J \subseteq T . \mathsf{base} )$
 
-~~~lean
-theorem hasClass [Y.Projective] [C.Smooth] {α : O.toAlg.Action f N} {l} (hl : C.IsClass l) (junk : ∀ x (V : X.Mod), ¬ (x ∈ C.Z ∧ V.Over x) → l x V = 0)
-~~~
+- $( c )$
+
+- $( y : X . \mathsf{Point} )$
+
+The conclusion is
+
+$$
+\exists s \thinspace z , s . \mathsf{val} \notin y . \mathsf{ideal} \land O . \mathsf{Rep} \thinspace T \thinspace J \thinspace c \thinspace s \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Rep
+    (base : X.zeros J ⊆ T.base)
+    (c)
+    (y : X.Point) :
+    ∃ s z, s.val ∉ y.ideal ∧ O.Rep T J c s z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators.Defs"]
+    m1["ColourFractions"]
+    m2["Restriction"]
+    m3["TorAcyclic"]
+    m4["TorsionFunctor.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Operators.Defs](../../Laminations/Operators/Defs.lean) · [FlatModules.ColourFractions](ColourFractions.lean) · [Germs.Restriction](../../Laminations/Germs/Restriction.lean) · [Pairing.TorAcyclic](../TorAcyclic.lean) · [TorsionFunctor.Defs](../TorsionFunctor/Defs.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averaging | 2 | [FlatModules/FlatExtension](FlatExtension.lean) → [Averaging/Corner](../../Averaging/Corner.lean) |
 | Main.lean | 1 | [FlatModules/Twist](Twist.lean) → [Pairing/Main](../Main.lean) |
 | TorsionFunctor | 1 | [FlatModules/ColourFractions](ColourFractions.lean) → [TorsionFunctor/Defs](../TorsionFunctor/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

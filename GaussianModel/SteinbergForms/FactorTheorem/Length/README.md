@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Deformation/Gene
 
 [Length/Main](Main.lean) → [Generic/GenericCorankCost](../../Deformation/Generic/GenericCorankCost.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TriangularMatrices.lean](TriangularMatrices.lean#L149) at line 149
+## Statement of `exists_around_subset`
 
-~~~lean
-theorem IsLength.mono {U Y : Set P} {u} (h : IsLength K Y u) (s : U ⊆ Y) : IsLength K U u := fun Θ t ε p =>
-~~~
+In this directory, [Length.MotionLength](MotionLength.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( d : 0 \lt \delta )$
 
-~~~lean
-structure IsLaminationLengthCost (R : ℕ) (C : ℝ) (V : ℝ → Set G) (r : Fin 2 → ℝ) (u : G → LocalGL₂ → ℝ → Hs₂ → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists \delta^{\prime} \gt 1 , \forall R \thinspace z , \mathsf{around} \thinspace R \thinspace \delta^{\prime} \thinspace z \subseteq \mathsf{Deform} . \mathsf{patch} \thinspace R \thinspace \delta \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_around_subset
+    (d : 0 < δ) :
+    ∃ δ' > 1, ∀ R z, around R δ' z ⊆ Deform.patch R δ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthSuperharmonic"]
+    m1["MotionLength"]
+    m2["ArcLifting"]
+    m3["Basic"]
+    m4["TaylorShift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Length.LengthSuperharmonic](LengthSuperharmonic.lean) · [Length.MotionLength](MotionLength.lean) · [Length.ArcLifting](ArcLifting.lean) · [Length.Basic](Basic.lean) · [Length.TaylorShift](TaylorShift.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 4 | [Length/Main](Main.lean) → [Generic/GenericCorankCost](../../Deformation/Generic/GenericCorankCost.lean) |
 | Leaf | 1 | [Length/LatticeLength](LatticeLength.lean) → [LabelledFunctions/BipolarTheorem](../../Leaf/LabelledFunctions/BipolarTheorem.lean) |
 | Rotation | 1 | [Length/DensityTheorem](DensityTheorem.lean) → [Rotation/OneMatrixFunctions](../Rotation/OneMatrixFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

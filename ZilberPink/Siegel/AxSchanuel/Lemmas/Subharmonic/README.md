@@ -16,17 +16,54 @@ One exit from this directory is [ComplexStructureConstancy](ComplexStructureCons
 
 [Subharmonic/ComplexStructureConstancy](ComplexStructureConstancy.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexStructureConstancy.lean](ComplexStructureConstancy.lean#L24) at line 24
+## Statement of `one_le_kap`
 
-~~~lean
-theorem complexStructureConstancyImplication_holds : ComplexStructureConstancyImplication := by
-~~~
+In this directory, [Subharmonic.ComplexStructureGrowth](ComplexStructureGrowth.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexStructureGrowth.lean](ComplexStructureGrowth.lean#L251) at line 251
+- $\lbrace u : \mathbb{C} \rbrace$
 
-~~~lean
-theorem complexStructureGrowthOfSchwarzPick_holds : ComplexStructureGrowthOfSchwarzPick := by
-~~~
+$$
+( \mathsf{hu} : u \in \mathbf{N1}_{3} )
+$$
+
+Here $\mathbf{N1}$ denotes `UpperHalfPlaneSet`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{kap} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_le_kap
+    {u : ℂ}
+    (hu : u ∈ UpperHalfPlaneSet₃) :
+    1 ≤ kap u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ComplexStructureGrowth"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["ComplexStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [Subharmonic.ComplexStructureGrowth](ComplexStructureGrowth.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [SiegelSpace.ComplexStructure](../SiegelSpace/ComplexStructure.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 10 | [Subharmonic/ComplexStructureConstancy](ComplexStructureConstancy.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

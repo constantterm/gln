@@ -16,17 +16,51 @@ One exit from this directory is [Points](Points.lean), imported by [ProPGrothend
 
 [SplitTowers/Points](Points.lean) → [DifferentialForms/Injectivity](../../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L845) at line 845
+## Statement of `mem_conjSubgroup_iff₂`
 
-~~~lean
-theorem points_exist_of_gaussField_existence (hE : GenusZeroDataExist p) : Pnt_Cut p := points_exist_of_nonempty_gaussField p (hE.2.1 1)
-~~~
+In this directory, [SplitTowers.Conjugation](Conjugation.lean#L249) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L35) at line 35
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-structure Pre0 {X : Base p} (A : Arith X) where
-~~~
+Here $\mathbf{N1}$ denotes `GaloisSemidirectProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₂
+    (x : GaloisSemidirectProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabiliser"]
+    m1["Conjugation"]
+    m2["Forms"]
+    m3["GaloisElements"]
+    m4["CompleteCurves.Main"]
+    m5["CrossedProducts.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitTowers.PlaceStabiliser](PlaceStabiliser.lean) · [SplitTowers.Conjugation](Conjugation.lean) · [SurfaceGroupTowers.Forms](../../../CompleteCurvesLocal/SurfaceGroupTowers/Forms.lean) · [SplitTowers.GaloisElements](GaloisElements.lean) · [CompleteCurves.Main](../CompleteCurves/Main.lean) · [CrossedProducts.Main](../CrossedProducts/Main.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainStabilisers | 28 | [SplitTowers/Conjugation](Conjugation.lean) → [ChainStabilisers/Freeness](../ChainStabilisers/Freeness.lean) |
 | LimitForm | 20 | [SplitTowers/Conjugation](Conjugation.lean) → [LimitForm/Hyperplanes](../LimitForm/Hyperplanes.lean) |
 | NonsplitClasses | 16 | [SplitTowers/Conjugation](Conjugation.lean) → [NonsplitClasses/LocalTheorem](../NonsplitClasses/LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Sign/Main](Main.lean) → [MainConjecture/Stage](../Stage.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `lev_fixed`
 
-~~~lean
-theorem stage [Finite J] (hx : Small S₀ x) (l : 𝔤.X ≤ S₀) (m : Mod S₀ S) {U : OpenSubgroup S.LevelClassGroup} (tr : Triv 𝔤.X U) {𝔞 : J → Ideal R}
-~~~
+In this directory, [Sign.Limit](Limit.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Term.lean](Term.lean#L144) at line 144
+- $( N )$
 
-~~~lean
-theorem pairs_eq {x : MatRep K.G ι O} (hx : Small S₁ x) (pr : IsPrimitive (Xi B 𝔤.t Ints.unr x D.T)) {f v v'} (h : (f, v) ∈ pairs 𝔤 D k x)
-~~~
+The conclusion is
+
+$$
+\forall w \in \mathsf{lev} \thinspace K \thinspace N , w . \mathsf{IsFixed}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_fixed
+    (N) :
+    ∀ w ∈ lev K N, w.IsFixed
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relation"]
+    m1["Limit"]
+    m2["Test"]
+    m3["Continuity"]
+    m4["Term"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sign.Relation](Relation.lean) · [Sign.Limit](Limit.lean) · [Limit.Test](../Limit/Test.lean) · [Cochains.Continuity](../../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [Sign.Term](Term.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stage.lean | 1 | [Sign/Main](Main.lean) → [MainConjecture/Stage](../Stage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

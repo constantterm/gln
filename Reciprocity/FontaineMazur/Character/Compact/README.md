@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Ch
 
 [Compact/Main](Main.lean) → [Character/TraceIsCharacter](../TraceIsCharacter.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `exists_polynomial`
 
-~~~lean
-theorem isTrace_of_perfect {Q : Type} [Group Q] [Finite Q] {π : K →* Q} (onto : Function.Surjective π)
-~~~
+In this directory, [Compact.HighestWeight](HighestWeight.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CauchyEquality.lean](CauchyEquality.lean#L127) at line 127
+- $\lbrace s : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem apply_mul_eq (pos : 0 < s) {a : K} (ha : f a = f 1) (x : K) : f (a * x) = f x := by
-~~~
+- $( \mathsf{hs} : s . \mathsf{Finite} )$
+
+- $( f : \mathbb{C} \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{C} [ X ] , \forall z \in s , q . \mathsf{eval} \thinspace z = f \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polynomial
+    {s : Set ℂ}
+    (hs : s.Finite)
+    (f : ℂ → ℂ) :
+    ∃ q : ℂ[X], ∀ z ∈ s, q.eval z = f z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighestWeight"]
+    m1["Neat"]
+    m2["Multiplicity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Compact.HighestWeight](HighestWeight.lean) · [Compact.Neat](Neat.lean) · [Compact.Multiplicity](Multiplicity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Compact/Main](Main.lean) → [Completion/ExplicitFormula](../../Automorphy/Completion/ExplicitFormula.lean) |
 | Local | 1 | [Compact/Main](Main.lean) → [Towers/Unitary](../../Local/Towers/Unitary.lean) |
 | TraceIsCharacter.lean | 1 | [Compact/Main](Main.lean) → [Character/TraceIsCharacter](../TraceIsCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

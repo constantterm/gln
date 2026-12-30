@@ -16,17 +16,50 @@ One exit from this directory is [DiagonalSigns](DiagonalSigns.lean), imported by
 
 [GaugeClass/DiagonalSigns](DiagonalSigns.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiagonalSigns.lean](DiagonalSigns.lean#L55) at line 55
+## Statement of `cont_up`
 
-~~~lean
-theorem main : GaugeUnderDiagonalSigns := by
-~~~
+In this directory, [GaugeClass.Families](Families.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerCoefficient.lean](WhittakerCoefficient.lean#L81) at line 81
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → EigenvectorFromZeros.AdelicBasicFactsHold → GodementJacquet.St_ht → MirabolicExpansion.St_co1 → RecurrencesAndSeparation.CoefficientTranslationLinea…
-~~~
+- $( h : m \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{up} \thinspace h : G \thinspace k \thinspace m \to G \thinspace k \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cont_up
+    {m n : ℕ}
+    (h : m ≤ n) :
+    Continuous (up h : G k m → G k n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerProducts"]
+    m1["Families"]
+    m2["FirstSeries"]
+    m3["EulerFactorisation"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.WhittakerProducts](../../../ArchimedeanConverse/WhittakerProducts.lean) · [GaugeClass.Families](Families.lean) · [Summability.FirstSeries](../Summability/FirstSeries.lean) · [ArchimedeanConverse.EulerFactorisation](../../../ArchimedeanConverse/EulerFactorisation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [GaugeClass/DiagonalSigns](DiagonalSigns.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Kernels | 1 | [GaugeClass/DominatedIntegrals](DominatedIntegrals.lean) → [Kernels/GaugeScaling](../Kernels/GaugeScaling.lean) |
 | Summability | 1 | [GaugeClass/Families](Families.lean) → [Summability/FirstSeries](../Summability/FirstSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

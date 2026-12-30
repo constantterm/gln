@@ -16,17 +16,50 @@ One exit from this directory is [Pairs](Pairs.lean), imported by [Lift/Residue/O
 
 [Pencil/Pairs](Pairs.lean) → [Residue/OneDigit](../Residue/OneDigit.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pairs.lean](Pairs.lean#L105) at line 105
+## Statement of `lt_and_ne_of_cutBelow_ne`
 
-~~~lean
-theorem isCondition_add_degree (above : ∀ s i μ, a s i μ ≠ c s i μ → μ ≤ t) :
-~~~
+In this directory, [Pencil.Profiles](Profiles.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profiles.lean](Profiles.lean#L144) at line 144
+- $\lbrace x \thinspace i \thinspace \mu \rbrace$
 
-~~~lean
-theorem IsPencilProfile.hasLocalParabolicDegreeGE {b e : κ → DigitProfile}
-~~~
+- $( \mathsf{ne} : \mathsf{cutBelow} \thinspace a \thinspace c \thinspace t \thinspace x \thinspace i \thinspace \mu \ne c \thinspace x \thinspace i \thinspace \mu )$
+
+The conclusion is
+
+$$
+t \lt \mu \land a \thinspace x \thinspace i \thinspace \mu \ne c \thinspace x \thinspace i \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_and_ne_of_cutBelow_ne
+    {x i μ}
+    (ne : cutBelow a c t x i μ ≠ c x i μ) :
+    t < μ ∧ a x i μ ≠ c x i μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupportsAndCounts"]
+    m1["Profiles"]
+    m2["ParabolicDegree"]
+    m3["Pairs"]
+    m4["LargeBoxPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DigitProfile.SupportsAndCounts](../../ModuloPrime/DigitProfile/SupportsAndCounts.lean) · [Pencil.Profiles](Profiles.lean) · [DigitPoint.ParabolicDegree](../DigitPoint/ParabolicDegree.lean) · [Pencil.Pairs](Pairs.lean) · [Residue.LargeBoxPairs](../Residue/LargeBoxPairs.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Residue | 2 | [Pencil/Pairs](Pairs.lean) → [Residue/OneDigit](../Residue/OneDigit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClassFromTower/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `visibleClassFromTower_holds₁₂_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_holds₁₂_atEveryPrime (hI : InAtEveryPrime p) : W82.VisibleClassFromTowerAtEveryPrime p := by
-~~~
+In this directory, [ClassFromTower.Main](Main.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `VisibleClassFromTowerAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{W82} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem visibleClassFromTower_holds₁₂_atEveryPrime
+    (hI : InAtEveryPrime p) :
+    W82.VisibleClassFromTowerAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ClassFromTower.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ClassFromTower.Main"]
+    m3["Main02"]
+    m4["ArbitraryGenus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerBranchPoint.Defs](../../TowerBranchPoint/Defs.lean) · [ClassFromTower.Main](Main.lean) · [ClassFromTower.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ClassFromTower/Main.lean) · [TowerOfLevels.Main02](../Main02.lean) · [TowerOfLevels.ArbitraryGenus](../ArbitraryGenus.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArbitraryGenus.lean | 1 | [ClassFromTower/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

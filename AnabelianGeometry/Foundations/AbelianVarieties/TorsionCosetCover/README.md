@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TorsionCosetCover/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `isCoveredByStabiliserCosets_empty`
 
-~~~lean
-theorem torsionCosetCoverProperty_of (hNo : JacobianGaloisConjunction) (hFx : JacobianGaloisAuxiliaryC) (_hId : EndomorphismIdempotentProperty) : TorsionCosetCoverProperty :=
-~~~
+In this directory, [TorsionCosetCover.Statement](Statement.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L30) at line 30
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem torsionCosetCover_fourth_lemma : BoD := by
-~~~
+- $\lbrace R : \mathsf{Set} \thinspace ( \mathbf{N2} . \mathbf{N3} \thinspace T ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `ZarhinThetaJacobians`, $\mathbf{N3}$ denotes `ThetaQuotientGroup`, $\mathbf{N4}$ denotes `IsCoveredByStabiliserCosets`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace k \thinspace T \thinspace R \thinspace \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCoveredByStabiliserCosets_empty
+    {T : ThetaVarietyData K Ω}
+    {R : Set (ZarhinThetaJacobians.ThetaQuotientGroup T)} :
+    IsCoveredByStabiliserCosets k T R ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnJacobian"]
+    m1["Statement"]
+    m2["Lemmas"]
+    m3["CosetCount"]
+    m4["GaloisAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurvesAndJacobians.GaloisActionOnJacobian](../../Statements/CurvesAndJacobians/GaloisActionOnJacobian.lean) · [TorsionCosetCover.Statement](Statement.lean) · [TorsionCosetCover.Lemmas](Lemmas.lean) · [TorsionCosetCover.CosetCount](CosetCount.lean) · [TorsionCosetCover.GaloisAction](GaloisAction.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TorsionCosetCover/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

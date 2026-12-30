@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [GenericPrime/Gen
 
 [Fit/Defs](Defs.lean) → [GenericPrime/WindowWeight](../GenericPrime/WindowWeight.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `smooth_step`
 
-~~~lean
-theorem of_mem_window {ξ q} (h : q ∈ window ξ) : q.1 % 4 = 1 ∧ |log q - ξ| ≤ 1 := (mem_window.1 h).imp id fun _ => by linarith
-~~~
+In this directory, [Fit.Smoothing](Smoothing.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairings.lean](Pairings.lean#L164) at line 164
+- $( s )$
 
-~~~lean
-theorem abs_mean_le (l : ∀ q ∈ S, (F q).mean = 0) : |A.mean| ≤ 8 * b * ε := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace ( \mathsf{smooth} \thinspace ( 1 / 2 ) \thinspace ( A \thinspace s ) ) \le 7 \cdot \gamma \land \mathsf{dist} \thinspace ( \mathsf{smooth} \thinspace ( 1 / 2 ) \thinspace ( A \thinspace s ) ) \thinspace ( A \thinspace s ) \le 14 \cdot \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smooth_step
+    (s) :
+    ht (smooth (1 / 2) (A s)) ≤ 7 * γ ∧ dist (smooth (1 / 2) (A s)) (A s) ≤ 14 * γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairings"]
+    m1["Smoothing"]
+    m2["Lemmas"]
+    m3["Basic"]
+    m4["RoundedFlags"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fit.Pairings](Pairings.lean) · [Fit.Smoothing](Smoothing.lean) · [IsolatedValues.Lemmas](../../IsolatedValues/Lemmas.lean) · [Fibre.Basic](../Fibre/Basic.lean) · [Strips.RoundedFlags](../Strips/RoundedFlags.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Strips | 1 | [Fit/Smoothing](Smoothing.lean) → [Strips/RoundedFlags](../Strips/RoundedFlags.lean) |
 | Twist.lean | 1 | [Fit/Defs](Defs.lean) → [GenericPrime/Twist](../Twist.lean) |
 | TwistedTests | 1 | [Fit/Identities](Identities.lean) → [TwistedTests/CellwiseApproximation](../TwistedTests/CellwiseApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

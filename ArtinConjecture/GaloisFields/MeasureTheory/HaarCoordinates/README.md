@@ -16,17 +16,53 @@ One exit from this directory is [DiagonalConjugation](DiagonalConjugation.lean),
 
 [HaarCoordinates/DiagonalConjugation](DiagonalConjugation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalConjugation.lean](DiagonalConjugation.lean#L31) at line 31
+## Statement of `cm_dep`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ConjMeasurableEmbedding.conjPreservesMeasureEmbedding_holds : ArtinGalois.AutomorphicHeckeAnalysis.ConjMeasurableEmbedding.ConjPreservesMeasureEmbedding := by
-~~~
+In this directory, [HaarCoordinates.CayleyScaling](CayleyScaling.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CayleyScaling.lean](CayleyScaling.lean#L243) at line 243
+- $( y \thinspace y^{\prime} : \mathsf{QL} . \mathsf{Tri} \thinspace N \to K )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Fg.cayley_holds : ArtinGalois.AutomorphicHeckeAnalysis.Fg.Cayley := by
-~~~
+- $( g : \mathbb{N} )$
+
+- $( \mathsf{hy} : \forall q , \mathsf{gap} \thinspace q \le g \to y \thinspace q = y^{\prime} \thinspace q )$
+
+The conclusion is
+
+$$
+\forall i \thinspace j : \mathsf{Fin} \thinspace N , j . \mathsf{val} \le i . \mathsf{val} + g \to \mathsf{cm} \thinspace y \thinspace i \thinspace j = \mathsf{cm} \thinspace y^{\prime} \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_dep
+    (y y' : QL.Tri N → K)
+    (g : ℕ)
+    (hy : ∀ q, gap q ≤ g → y q = y' q) :
+    ∀ i j : Fin N, j.val ≤ i.val + g → cm y i j = cm y' i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityOrbit<br/>Factorization"]
+    m1["CayleyScaling"]
+    m2["ShearCoordinates"]
+    m3["RankZeroFactorization"]
+    m4["MeasureScaling"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Orbits.IdentityOrbitFactorization](../../Statements/Orbits/IdentityOrbitFactorization.lean) · [HaarCoordinates.CayleyScaling](CayleyScaling.lean) · [SplitOrbitalIntegral.ShearCoordinates](../../TraceFormula/SplitOrbitalIntegral/ShearCoordinates.lean) · [Orbits.RankZeroFactorization](../../Statements/Orbits/RankZeroFactorization.lean) · [SplitOrbitalIntegral.MeasureScaling](../../TraceFormula/SplitOrbitalIntegral/MeasureScaling.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [HaarCoordinates/DiagonalConjugation](DiagonalConjugation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 1 | [HaarCoordinates/CayleyScaling](CayleyScaling.lean) → [SplitOrbitalIntegral/ShearCoordinates](../../TraceFormula/SplitOrbitalIntegral/ShearCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Statements](Statements.lean), imported by [Fund
 
 [Restriction/Statements](Statements.lean) → [GenusOneFiniteness/MatchingDefs](../GenusOneFiniteness/MatchingDefs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L12) at line 12
+## Statement of `unramifiedTower_le_of_subset`
 
-~~~lean
-def TowerRestrictionHypotheses (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ) : Prop :=
-~~~
+In this directory, [Restriction.Continuity](Continuity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L31) at line 31
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem continuous_restrictNormalHom_krull {F E K : Type} [Field F] [Field E] [Field K] [Algebra F E] [Algebra F K]
-~~~
+- $\lbrace S_{0} \thinspace S_{1} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
+
+- $( h : S_{0} \subseteq S_{1} )$
+
+The conclusion is
+
+$$
+\mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{0} \le \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedTower_le_of_subset
+    (l : ℕ)
+    {S₀ S₁ : Set (HPlace k L)}
+    (h : S₀ ⊆ S₁) :
+    twT k L A l S₀ ≤ twT k L A l S₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Continuity"]
+    m2["NormalIntermediateFields"]
+    m3["Reduction"]
+    m4["LayerMonotone"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenericTower.Basic](../GenericTower/Basic.lean) · [Restriction.Continuity](Continuity.lean) · [Restriction.NormalIntermediateFields](NormalIntermediateFields.lean) · [Specialization.Reduction](../../Valuations/Specialization/Reduction.lean) · [LimitQuotientMap.LayerMonotone](../LimitQuotientMap/LayerMonotone.lean)
 
 ## Files here
 
@@ -83,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneFilling | 6 | [Restriction/Statements](Statements.lean) → [GenusOneFilling/Substatements](../GenusOneFilling/Substatements.lean) |
 | Curves | 3 | [Restriction/StabiliserImage](StabiliserImage.lean) → [ResidueUnramified/StabilizerBackward](../../Curves/ResidueUnramified/StabilizerBackward.lean) |
 | LimitQuotientMap | 3 | [Restriction/Continuity](Continuity.lean) → [LimitQuotientMap/LayerMonotone](../LimitQuotientMap/LayerMonotone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

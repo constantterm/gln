@@ -16,17 +16,47 @@ One exit from this directory is [RelativePicard/Functor](RelativePicard/Functor.
 
 [RelativePicard/Functor](RelativePicard/Functor.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../Theorems/AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RelativePicard/Functor.lean](RelativePicard/Functor.lean#L131) at line 131
+## Statement of `rel₃_iff_oddRec`
 
-~~~lean
-theorem pullbackAlong_congr {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-~~~
+In this subtree, [WeierstrassCurve.EllipticDivisibilitySequence](WeierstrassCurve/EllipticDivisibilitySequence.lean#L273) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodReductionJacobian/RelativePicardZero.lean](GoodReductionJacobian/RelativePicardZero.lean#L73) at line 73
+- $( m : \mathbb{Z} )$
 
-~~~lean
-theorem law_one_eq_pts_zero (B : Pic0PointsComparison A D L σ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Rel}_{3} \thinspace W \thinspace ( m + 1 ) \thinspace m \thinspace 1 \leftrightarrow \mathsf{OddRec} \thinspace W \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rel₃_iff_oddRec
+    (m : ℤ) :
+    Rel₃ W (m + 1) m 1 ↔ OddRec W m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Permutation<br/>RepresentationInertia"]
+    m1["Elliptic<br/>DivisibilitySequence"]
+    m2["WeierstrassTorsionCard"]
+    m3["Weierstrass<br/>TorsionCriterion"]
+    m4["CharacteristicEquation<br/>TraceNonzeroTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Algebra.PermutationRepresentationInertia](Algebra/PermutationRepresentationInertia.lean) · [WeierstrassCurve.EllipticDivisibilitySequence](WeierstrassCurve/EllipticDivisibilitySequence.lean) · [EllipticTorsion.WeierstrassTorsionCard](../Proofs/EllipticTorsion/WeierstrassTorsionCard.lean) · [DivisionPolynomials.WeierstrassTorsionCriterion](../Theorems/EllipticCurves/DivisionPolynomials/WeierstrassTorsionCriterion.lean) · [FrobeniusEndomorphism.CharacteristicEquationTraceNonzeroTorsion](../Proofs/FrobeniusEndomorphism/CharacteristicEquationTraceNonzeroTorsion.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ theorem law_one_eq_pts_zero (B : Pic0PointsComparison A D L σ) :
 | Functoriality | 46 | [ProjectiveSpace/Basic](ProjectiveSpace/Basic.lean) → [ProperBaseChange/AffineSpace](../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/AffineSpace.lean) |
 | ArtinConjecture | 14 | [DedekindDomain/CompletionBaseChange](DedekindDomain/CompletionBaseChange.lean) → [Completions/LocalDegree](../../../ArtinConjecture/GaloisFields/LocalFields/Completions/LocalDegree.lean) |
 | Results | 14 | [GoodReductionJacobian/RelativeGroupLawBaseChange](GoodReductionJacobian/RelativeGroupLawBaseChange.lean) → [GroupSchemes/NeronModel](../../../Results/Clauses/AbelianVarieties/GroupSchemes/NeronModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

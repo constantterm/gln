@@ -16,17 +16,50 @@ One exit from this directory is [GluedTest](GluedTest.lean), imported by [MainTh
 
 [GraphContinuity/GluedTest](GluedTest.lean) → [ExactTests/TotalSpace](../TotalSpace.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GluedTest.lean](GluedTest.lean#L59) at line 59
+## Statement of `exists_same`
 
-~~~lean
-theorem scale_moved [IsPrincipalIdealRing (NumberField.RingOfIntegers (Grand.Fld n))] [NeZero n] {p q : Graph.Pair n} {g : GL (Fin n) Grand.𝔸} (L : ℝ) (c : q.chain = g • p.chain)
-~~~
+In this directory, [GraphContinuity.LeftTranslation](LeftTranslation.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousForms.lean](ContinuousForms.lean#L92) at line 92
+- $\lbrace \Gamma \rbrace$
 
-~~~lean
-theorem eventually_close [NeZero n] (fit : True.Fit A y₀) (domain : A.Ω = Polar.domain n y₀) (uniform : IsUniform A) (cont : ContinuousOn w (dom n)) (R : ℝ) (pε : 0 < ε) :
-~~~
+- $( s : \mathsf{Same} \thinspace \Gamma \thinspace ( \mathsf{move} \thinspace h \thinspace 1 \thinspace x ) \thinspace y )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{Same} \thinspace \Gamma \thinspace x \thinspace v \land \mathsf{move} \thinspace h \thinspace 1 \thinspace v = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_same
+    {Γ}
+    (s : Same Γ (move h 1 x) y) :
+    ∃ v, Same Γ x v ∧ move h 1 v = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LeftTranslation"]
+    m2["VanishingSeriesShort"]
+    m3["ContinuousForms"]
+    m4["ThomTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tubes.Main](../../../FormsAtInfinity/CuspFormClass/Tubes/Main.lean) · [GraphContinuity.LeftTranslation](LeftTranslation.lean) · [Graphs.VanishingSeriesShort](../../../FormsAtInfinity/CuspFormClass/Graphs/VanishingSeriesShort.lean) · [GraphContinuity.ContinuousForms](ContinuousForms.lean) · [GraphContinuity.ThomTranslation](ThomTranslation.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphCorrection.lean | 1 | [GraphContinuity/Defs](Defs.lean) → [ExactTests/GraphCorrection](../GraphCorrection.lean) |
 | TotalSpace.lean | 1 | [GraphContinuity/GluedTest](GluedTest.lean) → [ExactTests/TotalSpace](../TotalSpace.lean) |
 | WallPullback.lean | 1 | [GraphContinuity/Main](Main.lean) → [ExactTests/WallPullback](../WallPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

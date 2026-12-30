@@ -16,17 +16,47 @@ One exit from this directory is [Linkage](Linkage.lean), imported by [Compressio
 
 [Rigidity/Linkage](Linkage.lean) → [LinkedModules/LinkedRigid](../LinkedModules/LinkedRigid.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Linkage.lean](Linkage.lean#L34) at line 34
+## Statement of `mem_cong`
 
-~~~lean
-theorem exists_link {O : Type*} [Ring O] [IsLocalRing R] (art : IsArtinianRing R) {c : Vec Y j} (ρ : O →+* End Y) (o : L → O) (o' : L ⊕ L' → O) (inl : ∀ l, o' (.inl l) = o l)
-~~~
+In this directory, [Rigidity.Eisenstein](Eisenstein.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L85) at line 85
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace 1 \rbrace$
 
-~~~lean
-theorem isRigid [IsLocalRing R] {φ : _ →ₛₗ[g] R} {M θ} (h : Link φ (ev g fun l => onTop b g ((𝔷.zetaAlphabet true S).op n l)) M θ)
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace 1 \leftrightarrow \mathsf{IsSUnit} \thinspace \varnothing \thinspace g . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cong
+    {g : GA K 1} :
+    g ∈ cong 1 K 1 ↔ IsSUnit ∅ g.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapProduct"]
+    m1["Eisenstein"]
+    m2["CharacterProduct"]
+    m3["ThetaLift"]
+    m4["PatchedIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EisensteinClass.CapProduct](EisensteinClass/CapProduct.lean) · [Rigidity.Eisenstein](Eisenstein.lean) · [EisensteinClass.CharacterProduct](EisensteinClass/CharacterProduct.lean) · [Rigidity.ThetaLift](ThetaLift.lean) · [Rigidity.PatchedIdentity](PatchedIdentity.lean)
 
 ## Subdirectories
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [Rigidity/FaceComparison](FaceComparison.lean) → [Comparison/FaceMap](../../../../AllFieldsProofs/EveryField/StageKoszulMaps/Comparison/FaceMap.lean) |
 | LinkedModules | 3 | [Rigidity/Linkage](Linkage.lean) → [LinkedModules/LinkedRigid](../LinkedModules/LinkedRigid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

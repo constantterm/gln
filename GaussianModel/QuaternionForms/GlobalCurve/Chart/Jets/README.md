@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Char
 
 [Jets/Main](Main.lean) → [Chart/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `jet_eq`
 
-~~~lean
-theorem Expansion.le_jets (tame : (b : L) ∈ R.tame) (o : Over c y) (d : y ⫫ X.act) (s : ∀ z ∈ y.spectrum.support, ∀ σ, (α.tp σ z).rank b < 1)
-~~~
+In this directory, [Jets.Lattice](Lattice.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Annihilation.lean](Annihilation.lean#L125) at line 125
+- $( \varphi )$
 
-~~~lean
-theorem nilpotent {y : Act (Entire L) E} {b : Entire L} (both : Both ρ χ) (k : ∀ f ∈ R.T.ideal Q, χ f = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{jet} \thinspace j \thinspace \varphi = \mathsf{row} \thinspace ( \mathsf{entire} \thinspace L ) . \mathsf{ofConst} \thinspace j \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_eq
+    (φ) :
+    jet j φ = row (entire L).ofConst j φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["Lattice"]
+    m2["Action"]
+    m3["Annihilation"]
+    m4["DensePolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Chart.Theorems](../Theorems.lean) · [Jets.Lattice](Lattice.lean) · [Jets.Action](Action.lean) · [Jets.Annihilation](Annihilation.lean) · [CrossingBounds.DensePolynomials](../CrossingBounds/DensePolynomials.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Jets/Main](Main.lean) → [Chart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

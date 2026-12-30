@@ -16,17 +16,44 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Line
 
 [InvariantPairing/Finiteness](Finiteness.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L7) at line 7
+## Statement of `ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.xPairFin_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.xPairFin_holds : ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.XPairFin := by
-~~~
+In this directory, [InvariantPairing.Finiteness](Finiteness.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [HeckeAdjoint.lean](HeckeAdjoint.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`, $\mathbf{N2}$ denotes `PairingFinitenessInputs`.
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.HeckePairingTransfer.heckeAcrossPairing_holds : ArtinGalois.AutomorphicHeckeAnalysis.HeckePairingTransfer.HeckeAcrossPairing := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2} . \mathsf{XPairFin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.xPairFin_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.PairingFinitenessInputs.XPairFin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongMultiplicityOne"]
+    m1["Finiteness"]
+    m2["Part01"]
+    m3["WeakTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PairingFiniteness.StrongMultiplicityOne](../../Statements/PairingFiniteness/StrongMultiplicityOne.lean) · [InvariantPairing.Finiteness](Finiteness.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) · [Assembly.WeakTransfer](../../../SolubleLayers/Complements/LinearMethod/Assembly/WeakTransfer.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [InvariantPairing/Finiteness](Finiteness.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

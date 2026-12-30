@@ -16,17 +16,75 @@ One exit from this directory is [FieldPullback](FieldPullback.lean), imported by
 
 [PointCount/FieldPullback](FieldPullback.lean) → [ProLTower/FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldPullback.lean](FieldPullback.lean#L281) at line 281
+## Statement of `pow_close`
 
-~~~lean
-theorem fieldPullback_second_condition (hc : ∀ c : kF (K := K) p, algebraMap Lb (HE.Cl K) (algebraMap _ Lb c) = (c : HE.Cl K))
-~~~
+In this directory, [PointCount.CardinalityTransfer](CardinalityTransfer.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CardinalityTransfer.lean](CardinalityTransfer.lean#L145) at line 145
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ncard_transfer (P : ValuationSubring Lb → Prop) :
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( V : \mathbf{N1} \thinspace E )$
+
+- $\lbrace x \thinspace y : E \rbrace$
+
+- $( \mathsf{hx} : x \in V )$
+
+- $( \mathsf{hy} : y \in V )$
+
+- $( h : V . \mathsf{valuation} \thinspace ( x - y ) \lt 1 )$
+
+- $( n : \mathbb{N} )$
+
+- $( \mathsf{hn} : 1 \le n )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace ( x^{n} - y^{n} ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_close
+    {E : Type}
+    [Field E]
+    (V : ValuationSubring E)
+    {x y : E}
+    (hx : x ∈ V)
+    (hy : y ∈ V)
+    (h : V.valuation (x - y) < 1)
+    (n : ℕ)
+    (hn : 1 ≤ n) :
+    V.valuation (x ^ n - y ^ n) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldPullback"]
+    m1["CardinalityTransfer"]
+    m2["Main"]
+    m3["ValuationPullback"]
+    m4["Hyperbolicity"]
+    m5["FixedPlacesCompositum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointCount.FieldPullback](FieldPullback.lean) · [PointCount.CardinalityTransfer](CardinalityTransfer.lean) · [ConstantExtension.Main](../../Curves/ConstantExtension/Main.lean) · [ConstantExtensionGenus.ValuationPullback](../../Curves/ConstantExtensionGenus/ValuationPullback.lean) · [ProLTower.Hyperbolicity](../../FundamentalGroups/ProLTower/Hyperbolicity.lean) · [ProLTower.FixedPlacesCompositum](../../FundamentalGroups/ProLTower/FixedPlacesCompositum.lean)
 
 ## Files here
 
@@ -56,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 4 | [PointCount/FieldPullback](FieldPullback.lean) → [ProLTower/FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

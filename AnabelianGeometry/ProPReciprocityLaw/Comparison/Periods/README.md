@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Periods/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_mapLaw_eq`
 
-~~~lean
-theorem periodMapExists : PeriodMapExists := by
-~~~
+In this directory, [Periods.Descent](Descent.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L82) at line 82
+- $( \mathsf{hR} : R \le \iota . \mathsf{range} )$
 
-~~~lean
-theorem isOver_comap [Algebra ℚ K] {G : ThetaLaw K g} (hG : (mapLaw ι G).IsOver R) :
-~~~
+- $\lbrace F : \mathsf{ThetaLaw} \thinspace L \thinspace g \rbrace$
+
+- $( \mathsf{hF} : F . \mathsf{IsOver} \thinspace R )$
+
+The conclusion is
+
+$$
+\exists G , \mathsf{mapLaw} \thinspace \iota \thinspace G = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mapLaw_eq
+    (hR : R ≤ ι.range)
+    {F : ThetaLaw L g}
+    (hF : F.IsOver R) :
+    ∃ G, mapLaw ι G = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Descent"]
+    m2["FormalGroup"]
+    m3["Integrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Comparison.Defs](../Defs.lean) · [Periods.Descent](Descent.lean) · [Periods.FormalGroup](FormalGroup.lean) · [Fontaine.Integrals](../Fontaine/Integrals.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fontaine | 2 | [Periods/Descent](Descent.lean) → [Fontaine/Integrals](../Fontaine/Integrals.lean) |
 | PrimeTwo | 2 | [Periods/Main](Main.lean) → [CrystallineComparison/FormalGroupPeriods](../../PrimeTwo/CrystallineComparison/FormalGroupPeriods.lean) |
 | Main.lean | 1 | [Periods/Main](Main.lean) → [Comparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

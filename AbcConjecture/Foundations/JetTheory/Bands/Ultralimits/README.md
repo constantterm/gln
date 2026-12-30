@@ -16,17 +16,45 @@ One exit from this directory is [Chain](Chain.lean), imported by [JetTheory/Band
 
 [Ultralimits/Chain](Chain.lean) → [Bands/Degenerations](../Degenerations.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L67) at line 67
+## Statement of `ici_mem`
 
-~~~lean
-theorem exists_ext_chain (S : ℕ → Stage K G) (E : ∀ n, Ext (S n) (S (n + 1))) :
-~~~
+In this directory, [Ultralimits.Chain](Chain.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantMaps.lean](EquivariantMaps.lean#L85) at line 85
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_moved {O P : Obj K G} (U : EquivariantUltraproduct 𝒰 (fun _ => O) P) (c : I → G) (ρ : G →* G)
-~~~
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{Ici} \thinspace n \in \mathsf{hyperfilter} \thinspace \mathbb{N}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ici_mem
+    (n : ℕ) :
+    Set.Ici n ∈ hyperfilter ℕ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantMaps"]
+    m1["Chain"]
+    m2["Degenerations"]
+    m3["Halves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ultralimits.EquivariantMaps](EquivariantMaps.lean) · [Ultralimits.Chain](Chain.lean) · [Bands.Degenerations](../Degenerations.lean) · [ExtensionChain.Halves](../ExtensionChain/Halves.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Degenerations.lean | 1 | [Ultralimits/Chain](Chain.lean) → [Bands/Degenerations](../Degenerations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

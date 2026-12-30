@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Diagonal/ShtukaM
 
 [Legs/Main](Main.lean) → [ShtukaModels/ShtukaTotalSpace](../../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `toSquare_apply`
 
-~~~lean
-theorem mem_square (m : legFunctions _ n X) : (T.source.𝓚.emb none).range (T.source.𝓚.emb (some true) X) :=
-~~~
+In this directory, [Legs.Defs](Defs.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [FibrePower.lean](FibrePower.lean#L93) at line 93
+The conclusion is
 
-~~~lean
-theorem rawHull_tower (l : 0 ≤ Λ) {N : Lin.Sub _ Unit} (m : legFunctions _ n N) (A u j) : letI P := G.tower p u
-~~~
+$$
+\mathsf{toSquare} \thinspace h \thinspace X = h . \mathsf{emb} \thinspace ( \mathsf{toOne} \thinspace L \thinspace n \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toSquare_apply :
+    toSquare h X = h.emb (toOne L n X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionOfDeterminant"]
+    m1["Defs"]
+    m2["ClassField"]
+    m3["Main"]
+    m4["FibrePower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Legs.FunctionOfDeterminant](FunctionOfDeterminant.lean) · [Legs.Defs](Defs.lean) · [ClassField.ClassField](../../../Cover/ClassField/ClassField.lean) · [Legs.Main](Main.lean) · [Legs.FibrePower](FibrePower.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Diagonal | 2 | [Legs/FibrePower](FibrePower.lean) → [ShtukaModels/ShtukaTotalSpace](../../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) |
 | Base | 1 | [Legs/Main](Main.lean) → [Base/SurfaceModel](../Base/SurfaceModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

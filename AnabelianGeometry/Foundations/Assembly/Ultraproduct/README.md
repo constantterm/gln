@@ -16,17 +16,44 @@ One exit from this directory is [ConstantExtension](ConstantExtension.lean), imp
 
 [Ultraproduct/ConstantExtension](ConstantExtension.lean) → [BaseChange/LinearDisjointness](../../Curves/BaseChange/LinearDisjointness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtension.lean](ConstantExtension.lean#L24) at line 24
+## Statement of `constant_extension_statements`
 
-~~~lean
-theorem constant_extension_statements : C0 ∧ C1 k1 KK F1 F ∧ C2 k1 KK F1 F ∧ C3 k1 KK F1 F ∧ C4 k1 KK F1 F ∧
-~~~
+In this directory, [Ultraproduct.ConstantExtension](ConstantExtension.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitFunctionField.lean](LimitFunctionField.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem ultralimit_function_field_picard (g : ℤ) (hs : Std (k := k) (L := L) g) :
-~~~
+$$
+\mathsf{C0} \land \mathsf{C1} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F \land \mathsf{C2} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F \land \mathsf{C3} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F \land \mathsf{C4} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F \land \mathsf{C6} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constant_extension_statements :
+    C0 ∧ C1 k1 KK F1 F ∧ C2 k1 KK F1 F ∧ C3 k1 KK F1 F ∧ C4 k1 KK F1 F ∧ C6 k1 KK F1 F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceExtension"]
+    m1["ConstantExtension"]
+    m2["RiemannRochDimension"]
+    m3["CountableModel"]
+    m4["LinearDisjointness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantExtension.PlaceExtension](../../Curves/ConstantExtension/PlaceExtension.lean) · [Ultraproduct.ConstantExtension](ConstantExtension.lean) · [ConstantExtension.RiemannRochDimension](../../Curves/ConstantExtension/RiemannRochDimension.lean) · [ConstantExtension.CountableModel](../../Curves/ConstantExtension/CountableModel.lean) · [BaseChange.LinearDisjointness](../../Curves/BaseChange/LinearDisjointness.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [Ultraproduct/ConstantExtension](ConstantExtension.lean) → [BaseChange/LinearDisjointness](../../Curves/BaseChange/LinearDisjointness.lean) |
 | Families | 1 | [Ultraproduct/LimitStatements](LimitStatements.lean) → [CurveModels/LimitExistence](../../Families/CurveModels/LimitExistence.lean) |
 | ModuliSpaces | 1 | [Ultraproduct/LimitFunctionField](LimitFunctionField.lean) → [LimitsOfCurves/LimitGenus](../../ModuliSpaces/LimitsOfCurves/LimitGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

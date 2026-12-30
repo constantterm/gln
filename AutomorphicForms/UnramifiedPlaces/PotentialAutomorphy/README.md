@@ -16,17 +16,47 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [AllNumberFields/PartialFromTransfers](../../GeneralLinear/NumberFields/Statements/AllNumberFields/PartialFromTransfers.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L11) at line 11
+## Statement of `disc_zero_iff`
 
-~~~lean
-theorem existence_second (t : AdelicTransferComparison.Transfers) (F : Type) [Field F] [NumberField F] : ReciprocityAllWeights.GaloisAwayFromEll.AlgebraicFormsHaveRepresentations F :=
-~~~
+In this subtree, [CompactGroups.SimpleEigenvalues](CompactGroups/SimpleEigenvalues.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletMeans/Rationals.lean](DirichletMeans/Rationals.lean#L35) at line 35
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem s_places : St_places := Places.places _ _
-~~~
+The conclusion is
+
+$$
+\mathsf{disc} \thinspace M = 0 \leftrightarrow \neg M . \mathsf{charpoly} . \mathsf{roots} . \mathsf{Nodup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma disc_zero_iff
+    (M : Matrix (Fin n) (Fin n) ℂ) :
+    disc M = 0 ↔ ¬ M.charpoly.roots.Nodup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["SimpleEigenvalues"]
+    m2["FromLatticeTheorem"]
+    m3["WithLatticeTheorem"]
+    m4["NewtonPolytopeWidths"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BasedRings.LatticeTheoremDefs](BasedRings/LatticeTheoremDefs.lean) · [CompactGroups.SimpleEigenvalues](CompactGroups/SimpleEigenvalues.lean) · [Assembly.FromLatticeTheorem](Assembly/FromLatticeTheorem.lean) · [Assembly.WithLatticeTheorem](Assembly/WithLatticeTheorem.lean) · [BasedRings.NewtonPolytopeWidths](BasedRings/NewtonPolytopeWidths.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ theorem s_places : St_places := Places.places _ _
 | --- | ---: | --- |
 | Rigidity | 4 | [DirichletMeans/HalaszMontgomery](DirichletMeans/HalaszMontgomery.lean) → [HeckeOperators/Weights](../Rigidity/HeckeOperators/Weights.lean) |
 | GeneralLinear | 1 | [Assembly/Main](Assembly/Main.lean) → [AllNumberFields/PartialFromTransfers](../../GeneralLinear/NumberFields/Statements/AllNumberFields/PartialFromTransfers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

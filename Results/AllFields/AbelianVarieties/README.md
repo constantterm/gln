@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [AbelianVarieties/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `dual_eq_one`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [AbelianVarieties.DualsAndChangeOfBasis](DualsAndChangeOfBasis.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubquotientHodgeTateWeights.lean](SubquotientHodgeTateWeights.lean#L42) at line 42
+- $( g : G )$
 
-~~~lean
-theorem weights_subset {F : CharactersWithLocalConditions.Fld} [NumberField F] {ℓ r n : ℕ} [Fact ℓ.Prime] {R : Gal(CharactersWithLocalConditions.Qb/F) →* GL (Fin r) (PadicAlgCl ℓ)} {T : Gal(CharactersWi…
-~~~
+The conclusion is
+
+$$
+\mathsf{dual} \thinspace T \thinspace g = 1 \leftrightarrow T \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_eq_one
+    (g : G) :
+    dual T g = 1 ↔ T g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicRepresentations"]
+    m1["DualsAndChangeOfBasis"]
+    m2["CohomologyStatements"]
+    m3["Defs"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormCorrespondence.AdicRepresentations](../../Clauses/AutomorphicForms/CuspFormCorrespondence/AdicRepresentations.lean) · [AbelianVarieties.DualsAndChangeOfBasis](DualsAndChangeOfBasis.lean) · [WeightMonodromy.CohomologyStatements](../../../Reciprocity/AllWeights/EtaleCohomology/WeightMonodromy/CohomologyStatements.lean) · [PureRepresentations.Defs](../../Clauses/GaloisRepresentations/PureRepresentations/Defs.lean) · [AbelianVarieties.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Constituents | 1 | [AbelianVarieties/SubquotientHodgeTateWeights](SubquotientHodgeTateWeights.lean) → [Constituents/HodgeTateSubquotients](../Constituents/HodgeTateSubquotients.lean) |
 | Main.lean | 1 | [AbelianVarieties/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Clifford](Clifford.lean), imported by [Automorp
 
 [DeepRamification/Clifford](Clifford.lean) → [RankinSelberg/DeepConductor](../DeepConductor.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Clifford.lean](Clifford.lean#L127) at line 127
+## Statement of `mul`
 
-~~~lean
-theorem invariant (le : w ∈ N) (e : ρ w = χ w • 1) (g) : χ (g⁻¹ * w * g) = χ w := smul_left_injective ℂ h.ne (by
-~~~
+In this directory, [DeepRamification.Clifford](Clifford.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtendCharacter.lean](ExtendCharacter.lean#L79) at line 79
+- $( m : w \in N )$
 
-~~~lean
-theorem exists_ext (hLLC : LLC) (hA : ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent) {a ε r} (hL : IsLocalLanglandsData a ε r) (n0 : 0 < n) {χ : x.W → ℂ}
-~~~
+- $( m^{\prime} : w^{\prime} \in N )$
+
+The conclusion is
+
+$$
+\chi \thinspace ( w \cdot w^{\prime} ) = \chi \thinspace w \cdot \chi \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul
+    (m : w ∈ N)
+    (m' : w' ∈ N) :
+    χ (w * w') = χ w * χ w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clifford"]
+    m1["DeepConductor"]
+    m2["Part01"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DeepRamification.Clifford](Clifford.lean) · [RankinSelberg.DeepConductor](../DeepConductor.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeepConductor.lean | 2 | [DeepRamification/Clifford](Clifford.lean) → [RankinSelberg/DeepConductor](../DeepConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

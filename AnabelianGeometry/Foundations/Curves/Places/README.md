@@ -16,17 +16,66 @@ One exit from this directory is [SeparatingFunction](SeparatingFunction.lean), i
 
 [Places/SeparatingFunction](SeparatingFunction.lean) → [LocalFactorisation/CoefficientBounds](../../RigidGeometry/LocalFactorisation/CoefficientBounds.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparatingFunction.lean](SeparatingFunction.lean#L10) at line 10
+## Statement of `exists_val_one_val_zero_of_ne`
 
-~~~lean
-theorem exists_val_one_val_zero_of_ne {K F : Type} [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (hF : IsFunField K F)
-~~~
+In this directory, [Places.SeparatingFunction](SeparatingFunction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingUniformiser.lean](SeparatingUniformiser.lean#L8) at line 8
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def UniformiserSeparating : Prop := ∀ (l : ℕ) (κ F : Type) [Field κ] [Field F] [Algebra κ F], l.Prime → CharP κ l → IsAlgClosed κ →
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace K \thinspace F )$
+
+- $( \mathsf{W1} \thinspace \mathsf{W2} : \mathsf{HPlace} \thinspace K \thinspace F )$
+
+- $( \mathsf{hne} : \mathsf{W1} \ne \mathsf{W2} )$
+
+The conclusion is
+
+$$
+\exists g : F , \mathsf{Val} \thinspace \mathsf{W1} \thinspace g \thinspace 1 \land \mathsf{Val} \thinspace \mathsf{W2} \thinspace g \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_val_one_val_zero_of_ne
+    {K F : Type}
+    [Field K]
+    [IsAlgClosed K]
+    [Field F]
+    [Algebra K F]
+    (hF : IsFunField K F)
+    (W1 W2 : HPlace K F)
+    (hne : W1 ≠ W2) :
+    ∃ g : F, Val W1 g 1 ∧ Val W2 g 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["SeparatingFunction"]
+    m2["DistinctDiscs"]
+    m3["CoefficientBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannRoch.Part01](../RiemannRoch/Part01.lean) · [Places.SeparatingFunction](SeparatingFunction.lean) · [LocalFactorisation.DistinctDiscs](../../RigidGeometry/LocalFactorisation/DistinctDiscs.lean) · [LocalFactorisation.CoefficientBounds](../../RigidGeometry/LocalFactorisation/CoefficientBounds.lean)
 
 ## Files here
 
@@ -55,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 1 | [Places/SeparatingUniformiser](SeparatingUniformiser.lean) → [SeparatingUniformizer/Main](../../FieldTheory/SeparatingUniformizer/Main.lean) |
 | RigidGeometry | 1 | [Places/SeparatingFunction](SeparatingFunction.lean) → [LocalFactorisation/CoefficientBounds](../../RigidGeometry/LocalFactorisation/CoefficientBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

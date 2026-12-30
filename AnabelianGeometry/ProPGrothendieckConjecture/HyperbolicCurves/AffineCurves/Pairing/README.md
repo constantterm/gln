@@ -16,17 +16,49 @@ One exit from this directory is [CongruenceSubgroups](CongruenceSubgroups.lean),
 
 [Pairing/CongruenceSubgroups](CongruenceSubgroups.lean) → [AnalyticCharacters/ExponentialLogarithm](../../AnalyticCharacters/ExponentialLogarithm.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceSubgroups.lean](CongruenceSubgroups.lean#L108) at line 108
+## Statement of `exists_character_inv`
 
-~~~lean
-theorem exists_continuous_hom_of_near_one {p : ℕ} [Fact p.Prime] [CompleteSpace R] (hp : ‖(p : R)‖ < 1) {O I : Type} [Fintype I] [Group O] [TopologicalSpace O] [IsTopologicalGroup O] {x : I → O} (hs : n…
-~~~
+In this directory, [Pairing.DualityLemmas](DualityLemmas.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutatorCocycle.lean](CommutatorCocycle.lean#L98) at line 98
+$$
+( \zeta : \mathsf{CharacterSpace}_{2} \thinspace p \thinspace O )
+$$
 
-~~~lean
-theorem pairing_commutator_cocycle_of_lemmas (hP : CharactersCocyclesFromValues ∧ RingLawsAndGerms ∧ FX ∧ SmallGrowthVanishing ∧ FreeLineConnected ∧ TT ∧ SL ∧ RestrictionCompositionFormRules ∧ InfiniteZ…
-~~~
+The conclusion is
+
+$$
+\exists \xi : \mathsf{CharacterSpace}_{2} \thinspace p \thinspace O , \xi . 1 = \zeta . 1^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_character_inv
+    (ζ : CharacterSpace₂ p O) :
+    ∃ ξ : CharacterSpace₂ p O, ξ.1 = ζ.1⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["DualityLemmas"]
+    m2["Duality"]
+    m3["SymplecticForm"]
+    m4["Wronskian"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Part01](../../Reductions/Part01.lean) · [Pairing.DualityLemmas](DualityLemmas.lean) · [Pairing.Duality](Duality.lean) · [ProperCurves.SymplecticForm](../../ProperCurves/SymplecticForm.lean) · [Genericity.Wronskian](../Genericity/Wronskian.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnalyticCharacters | 2 | [Pairing/CongruenceSubgroups](CongruenceSubgroups.lean) → [AnalyticCharacters/ExponentialLogarithm](../../AnalyticCharacters/ExponentialLogarithm.lean) |
 | IrreducibleLayers | 2 | [Pairing/CongruenceSubgroups](CongruenceSubgroups.lean) → [CharactersOfOrderP/Coordinates](../../../IrreducibleLayers/InertiaAction/CharactersOfOrderP/Coordinates.lean) |
 | DiscBounds | 1 | [Pairing/SumOfLocalTerms](SumOfLocalTerms.lean) → [DiscBounds/ZerosAndPolesCount](../../DiscBounds/ZerosAndPolesCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

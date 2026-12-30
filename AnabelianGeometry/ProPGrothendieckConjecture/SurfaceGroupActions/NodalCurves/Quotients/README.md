@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Quotients/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mem_componentStabilizer`
 
-~~~lean
-theorem quo_of_loc : ComponentQuotient → QuotientStatement := fun h => quo_join (quo_one (quo_three h)) quo_two
-~~~
+In this directory, [Quotients.ComponentStabiliser](ComponentStabiliser.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L51) at line 51
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem quo_P (γ : Γ) {v w : X.V} (h : A.V γ v = w) (P : (X.C v).FunctionFieldPlace) (Q : (X.C w).FunctionFieldPlace) :
-~~~
+Here $\mathbf{N1}$ denotes `componentStabilizer`.
+
+The conclusion is
+
+$$
+\gamma \in \mathbf{N1} \thinspace A \thinspace G \thinspace v \leftrightarrow \gamma \in G \land A . V \thinspace \gamma \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_componentStabilizer
+    (γ : Γ) :
+    γ ∈ componentStabilizer A G v ↔ γ ∈ G ∧ A.V γ v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComponentStabiliser"]
+    m2["LogarithmicResidue"]
+    m3["Components"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Quotients.Statement](Statement.lean) · [Quotients.ComponentStabiliser](ComponentStabiliser.lean) · [FunctionFields.LogarithmicResidue](../FunctionFields/LogarithmicResidue.lean) · [Quotients.Components](Components.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Quotients/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | Reduction | 1 | [Quotients/Statement](Statement.lean) → [Reduction/Action](../Reduction/Action.lean) |
 | Ultraproducts | 1 | [Quotients/Statement](Statement.lean) → [Ultraproducts/LimitPoints](../Ultraproducts/LimitPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

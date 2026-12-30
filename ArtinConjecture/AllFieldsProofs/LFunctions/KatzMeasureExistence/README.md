@@ -16,17 +16,50 @@ One exit from this directory is [Sigma](Sigma.lean), imported by [LFunctions/Ran
 
 [KatzMeasureExistence/Sigma](Sigma.lean) → [RankOneKatzMeasure/Main](../RankOneKatzMeasure/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sigma.lean](Sigma.lean#L106) at line 106
+## Statement of `field_inv`
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzInterpolationSigma_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.KatzInterpolationSigma := by
-~~~
+In this directory, [KatzMeasureExistence.TransportAtP](TransportAtP.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SigmaBar.lean](SigmaBar.lean#L5) at line 5
+- $( h : \forall g , a \cdot g \cdot a^{-1} \in G^{\prime} \leftrightarrow g \in G )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzInterpolationSigmaBar_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.KatzInterpolationSigmaBar :=
-~~~
+- $( g : \mathsf{GQ} )$
+
+The conclusion is
+
+$$
+a^{-1} \cdot g \cdot a^{-1 -1} \in G \leftrightarrow g \in G^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_inv
+    (h : ∀ g, a * g * a⁻¹ ∈ G' ↔ g ∈ G)
+    (g : GQ) :
+    a⁻¹ * g * a⁻¹⁻¹ ∈ G ↔ g ∈ G'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitKatzMeasure"]
+    m1["TransportAtP"]
+    m2["PartialLFunctionProducts"]
+    m3["Properties"]
+    m4["SigmaBarAtP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaCocycles.LimitKatzMeasure](../../../SolubleLayers/ZetaCocycles/LimitKatzMeasure.lean) · [KatzMeasureExistence.TransportAtP](TransportAtP.lean) · [ZetaCocycles.PartialLFunctionProducts](../../../SolubleLayers/ZetaCocycles/PartialLFunctionProducts.lean) · [KatzMeasureRankOne.Properties](../../Statements/KatzMeasureRankOne/Properties.lean) · [KatzMeasureExistence.SigmaBarAtP](SigmaBarAtP.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KatzMeasureRankOne | 4 | [KatzMeasureExistence/Sigma](Sigma.lean) → [KatzMeasureRankOne/Conjugation](../KatzMeasureRankOne/Conjugation.lean) |
 | RankOneKatzMeasure | 2 | [KatzMeasureExistence/Sigma](Sigma.lean) → [RankOneKatzMeasure/Main](../RankOneKatzMeasure/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

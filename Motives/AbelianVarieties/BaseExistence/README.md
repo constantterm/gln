@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Motives/AbelianV
 
 [BaseExistence/Main](Main.lean) → [AbelianVarieties/MainTheorems](../MainTheorems.lean) → [MainTheorems/Shtukas](../ClassicalResults/Assembly/MainTheorems/Shtukas.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `below_eq_iff`
 
-~~~lean
-theorem base_exists : ModelBaseHypothesis := by
-~~~
+In this directory, [BaseExistence.PlacesBelow](PlacesBelow.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionWithZones.lean](ExtensionWithZones.lean#L39) at line 39
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem exists_zoned_saturated_hasCurve_spread : ∃ (L : Lin) (_ : World L) (_ : Arith L), Zoned (matrices L) ∧ Saturated L ∧ HasCurve (thetaCode L) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{below} \thinspace n \thinspace u = s \leftrightarrow \mathsf{Above} \thinspace u \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_eq_iff
+    {s} :
+    below n u = s ↔ Above u s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelectedPrimes"]
+    m1["PlacesBelow"]
+    m2["SubfieldMatrices"]
+    m3["Frobenius"]
+    m4["ZonesOfMatrices"]
+    m5["Fibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseExistence.SelectedPrimes](SelectedPrimes.lean) · [BaseExistence.PlacesBelow](PlacesBelow.lean) · [Embedding.SubfieldMatrices](../../../GaussianModel/Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean) · [Galois.Frobenius](../Shtukas/Galois/Frobenius.lean) · [BaseExistence.ZonesOfMatrices](ZonesOfMatrices.lean) · [BaseExistence.Fibres](Fibres.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems.lean | 1 | [BaseExistence/Main](Main.lean) → [AbelianVarieties/MainTheorems](../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

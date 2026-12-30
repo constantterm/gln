@@ -16,17 +16,43 @@ One exit from this directory is [HigherDirectImages](HigherDirectImages.lean), i
 
 [CechCohomology/HigherDirectImages](HigherDirectImages.lean) → [Lefschetz/Main](../Lefschetz/Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HigherDirectImages.lean](HigherDirectImages.lean#L149) at line 149
+## Statement of `foldr_zero`
 
-~~~lean
-theorem Coherent.euler_push {k : Type} [Field k] {X Y : Variety k} [X.Projective] [Y.Projective] (f : Map Y X) [f.Linear] {N : Y.Mod}
-~~~
+In this directory, [CechCohomology.NewtonFiniteDifferences](NewtonFiniteDifferences.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSpace.lean](ProjectiveSpace.lean#L90) at line 90
+- $( l : \mathsf{List} \thinspace G )$
 
-~~~lean
-theorem spaces_h {r : ι → ℕ} (h : ∀ j, Nat.card (b ⁻¹' {j}) = r j + 1) (i : ℕ) (g : ι → ℤ) :
-~~~
+The conclusion is
+
+$$
+l . \mathsf{foldr} \thinspace \mathsf{fwdDiff} \thinspace ( 0 : G \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foldr_zero
+    (l : List G) :
+    l.foldr fwdDiff (0 : G → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonFiniteDifferences"]
+    m1["HilbertPolynomial"]
+    m2["HigherDirectImages"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CechCohomology.NewtonFiniteDifferences](NewtonFiniteDifferences.lean) · [CechCohomology.HilbertPolynomial](HilbertPolynomial.lean) · [CechCohomology.HigherDirectImages](HigherDirectImages.lean)
 
 ## Files here
 
@@ -85,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cycles | 10 | [CechCohomology/ProjectiveSpace](ProjectiveSpace.lean) → [Degree/Points](../../Cycles/Degree/Points.lean) |
 | Koszul | 8 | [CechCohomology/GoodDegrees](GoodDegrees.lean) → [Koszul/Regularity](../Koszul/Regularity.lean) |
 | Laminations | 7 | [CechCohomology/ClosedSubscheme](ClosedSubscheme.lean) → [ColouredModule/CompactSheafProduct](../../Laminations/ColouredModule/CompactSheafProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

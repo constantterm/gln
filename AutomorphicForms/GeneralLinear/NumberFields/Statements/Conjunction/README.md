@@ -16,17 +16,48 @@ One exit from this directory is [ConditionalTheorem](ConditionalTheorem.lean), i
 
 [Conjunction/ConditionalTheorem](ConditionalTheorem.lean) → [RiemannHypothesis/GrandRiemannHypothesis](../../LFunctions/RiemannHypothesis/GrandRiemannHypothesis.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConditionalTheorem.lean](ConditionalTheorem.lean#L18) at line 18
+## Statement of `all_iff`
 
-~~~lean
-theorem joinLift_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinLift :=
-~~~
+In a related module on the import path, [InfinitePlaces.HalfIntegralStatement](../../RealGroups/InfinitePlaces/HalfIntegralStatement.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [FivePartsTheorem.lean](FivePartsTheorem.lean#L19) at line 19
+Here $\mathbf{N1}$ denotes `KnownAtInfinity`.
 
-~~~lean
-theorem all_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : All :=
-~~~
+The conclusion is
+
+$$
+\mathsf{All} \leftrightarrow \mathsf{AllFrom} \thinspace \mathsf{FormsAsCovers} . \mathsf{Summit} . \mathsf{Tempered} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_iff :
+    All ↔ AllFrom FormsAsCovers.Summit.Tempered.KnownAtInfinity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FivePartsStatement"]
+    m1["HalfIntegralStatement"]
+    m2["AllFieldsStatement"]
+    m3["LiftStatement"]
+    m4["GrandRiemann<br/>HypothesisStatement"]
+    m5["FivePartsTheorem"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Conjunction.FivePartsStatement](FivePartsStatement.lean) · [InfinitePlaces.HalfIntegralStatement](../../RealGroups/InfinitePlaces/HalfIntegralStatement.lean) · [Parts.AllFieldsStatement](../Parts/AllFieldsStatement.lean) · [Towers.LiftStatement](../../AutomorphicForms/Towers/LiftStatement.lean) · [RiemannHypothesis.GrandRiemannHypothesisStatement](../../LFunctions/RiemannHypothesis/GrandRiemannHypothesisStatement.lean) · [Conjunction.FivePartsTheorem](FivePartsTheorem.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [Conjunction/FivePartsTheorem](FivePartsTheorem.lean) → [InfinitePlaces/Composition](../../RealGroups/InfinitePlaces/Composition.lean) |
 | LFunctions | 1 | [Conjunction/ConditionalTheorem](ConditionalTheorem.lean) → [RiemannHypothesis/GrandRiemannHypothesis](../../LFunctions/RiemannHypothesis/GrandRiemannHypothesis.lean) |
 | Motives | 1 | [Conjunction/FivePartsTheorem](FivePartsTheorem.lean) → [VarietiesOverRationals/Automorphy](../../Motives/VarietiesOverRationals/Automorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Compact](Compact.lean), imported by [ForMathlib
 
 [ZariskiRiemann/Compact](Compact.lean) → [Valuation/LocalAt](../LocalAt.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Compact.lean](Compact.lean#L78) at line 78
+## Statement of `exists_valuation_add_eq_one`
 
-~~~lean
-theorem exists_finset_forall_of_eventually (f : ι → K) {p : ValuationSubring K → Prop}
-~~~
+In this directory, [ZariskiRiemann.Compact](Compact.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace y : K \rbrace$
+
+- $( \mathsf{hy} : y \in O )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathsf{Fin} \thinspace 2 , O . \mathsf{valuation} \thinspace ( \varepsilon . 1 + y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_add_eq_one
+    {y : K}
+    (hy : y ∈ O) :
+    ∃ ε : Fin 2, O.valuation (ε.1 + y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Compact"]
+    m2["LocalAt"]
+    m3["HeightOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [ZariskiRiemann.Compact](Compact.lean) · [Valuation.LocalAt](../LocalAt.lean) · [IntegralClosure.HeightOne](../IntegralClosure/HeightOne.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntegralClosure | 1 | [ZariskiRiemann/Compact](Compact.lean) → [IntegralClosure/HeightOne](../IntegralClosure/HeightOne.lean) |
 | LocalAt.lean | 1 | [ZariskiRiemann/Compact](Compact.lean) → [Valuation/LocalAt](../LocalAt.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

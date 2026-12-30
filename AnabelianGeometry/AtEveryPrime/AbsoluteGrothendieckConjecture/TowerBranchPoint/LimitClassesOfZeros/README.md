@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateCocycles](ConjugateCocycles.lean), imp
 
 [LimitClassesOfZeros/ConjugateCocycles](ConjugateCocycles.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateCocycles.lean](ConjugateCocycles.lean#L61) at line 61
+## Statement of `two_le_prime_atEveryPrime`
 
-~~~lean
-theorem left_conj_inl_atEveryPrime (m : X.F) (e1 : ArithSemidirectProduct₂AtEveryPrime A) (u : X.H0) (hu : ((e1.right : A.G1) : padicAbsGaloisGroup p) = ((u : padicInertiaSubgroup p) : padicAbsGaloisGro…
-~~~
+In this directory, [LimitClassesOfZeros.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L73) at line 73
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem limitClassHasPlaceCocycle_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : LimitClassHasPlaceCocycleAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismPairs"]
+    m1["Main"]
+    m2["StabiliserIndex"]
+    m3["Statement"]
+    m4["ConjugateSectionClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LimitClassesOfZeros.AutomorphismPairs](AutomorphismPairs.lean) · [LimitClassesOfZeros.Main](Main.lean) · [LimitClassesOfZeros.StabiliserIndex](StabiliserIndex.lean) · [TowerBranchPoint.Statement](../Statement.lean) · [TowerBranchPoint.ConjugateSectionClasses](../ConjugateSectionClasses.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateSectionClasses.lean | 1 | [LimitClassesOfZeros/Main](Main.lean) → [TowerBranchPoint/ConjugateSectionClasses](../ConjugateSectionClasses.lean) |
 | NonsplitLocalTheorem | 1 | [LimitClassesOfZeros/ConjugateCocycles](ConjugateCocycles.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 1 | [LimitClassesOfZeros/ConjugateCocycles](ConjugateCocycles.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

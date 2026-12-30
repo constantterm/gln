@@ -16,17 +16,46 @@ One exit from this directory is [Decomposition/SmallElements](Decomposition/Smal
 
 [Decomposition/SmallElements](Decomposition/SmallElements.lean) → [LemmasPart01/Part09](../../Monodromy/LemmasPart01/Part09.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Decomposition/SmallElements.lean](Decomposition/SmallElements.lean#L46) at line 46
+## Statement of `one_mem_inertiaElements_empty`
 
-~~~lean
-theorem eventually_exists_mul_preserves_place {K Ω : Type} [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] {L : IntermediateField K Ω} {C} (cv : Cv L C) {V : ValuationSubring Ω} (v : IsPl…
-~~~
+In this directory, [InertiaGroups.UnramifiedCharacters](UnramifiedCharacters.lean#L76) gives the following theorem. Section variables and instances remain in scope.
 
-From [HyperbolicCompletion.lean](HyperbolicCompletion.lean#L123) at line 123
+The conclusion is
 
-~~~lean
-theorem infiniteImageOnCompletedLevel_of_finiteImageActsLinearly (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (fg : FiniteImageActsLinearly) : InfiniteImageOnCompletedLevel :…
-~~~
+$$
+1 \in \mathsf{klJ} \thinspace L \thinspace \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_inertiaElements_empty :
+    1 ∈ klJ L ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteImage"]
+    m1["UnramifiedCharacters"]
+    m2["EqualKernels"]
+    m3["Main"]
+    m4["Part01"]
+    m5["WeightZeroConsequence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.InfiniteImage](../Reductions/InfiniteImage.lean) · [InertiaGroups.UnramifiedCharacters](UnramifiedCharacters.lean) · [ProperCurves.EqualKernels](../ProperCurves/EqualKernels.lean) · [OpenSubgroupRigidity.Main](../SubPadicFields/OpenSubgroupRigidity/Main.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [Punctures.WeightZeroConsequence](../Punctures/WeightZeroConsequence.lean)
 
 ## Subdirectories
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 1 | [InertiaGroups/HyperbolicCompletion](HyperbolicCompletion.lean) → [GaloisTowers/HyperbolicCompletion](../BigImage/GaloisTowers/HyperbolicCompletion.lean) |
 | CurvesOverTowers | 1 | [Decomposition/SmallElements](Decomposition/SmallElements.lean) → [LyingOver/ClosedField](../../CurvesOverTowers/TowerFieldMaps/LyingOver/ClosedField.lean) |
 | LemmasTwo | 1 | [Decomposition/SmallElements](Decomposition/SmallElements.lean) → [Part24/Part04](../../LemmasTwo/Part24/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

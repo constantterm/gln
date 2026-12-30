@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ProPTrees/Assemb
 
 [VertexRelation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_eq_mul_of_toZMod_eq_zero`
 
-~~~lean
-theorem vertexRelation_of_existsRepresentatives (hD : ConnectingMapJumps p) (hU : CrossingHomNeZero p) (hPr : PrimitivityStatement p) (hL : TreeForOpenNormalSubgroup p)
-~~~
+In this directory, [VertexRelation.SaturatedFamilies](SaturatedFamilies.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelRelationReduction.lean](LevelRelationReduction.lean#L7) at line 7
+- $( y : \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem jumpRelationUnitCoeffsUnique_of_connectingMapJumps (hD : ConnectingMapJumps p) (hU : CrossingHomNeZero p) (hL : ModPHomLiftsToPadicInt p) : JumpRelationUnitCoeffsUnique p := by
-~~~
+- $( h : \mathsf{PadicInt} . \mathsf{toZMod} \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists y^{\prime} , y = p \cdot y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_of_toZMod_eq_zero
+    (y : ℤ_[p])
+    (h : PadicInt.toZMod y = 0) :
+    ∃ y', y = p * y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicLimit"]
+    m1["SaturatedFamilies"]
+    m2["EdgeGroupInclusion"]
+    m3["RelationModP"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VertexRelation.PadicLimit](PadicLimit.lean) · [VertexRelation.SaturatedFamilies](SaturatedFamilies.lean) · [VertexRelation.EdgeGroupInclusion](EdgeGroupInclusion.lean) · [VertexRelation.RelationModP](RelationModP.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [VertexRelation/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | RelationDescent | 2 | [VertexRelation/Defs](Defs.lean) → [RelationDescent/Main](../RelationDescent/Main.lean) |
 | AtEveryPrime | 1 | [VertexRelation/Main](Main.lean) → [VertexRelation/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/VertexRelation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

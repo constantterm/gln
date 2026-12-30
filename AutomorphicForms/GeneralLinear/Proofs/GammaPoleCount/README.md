@@ -16,17 +16,47 @@ One exit from this directory is [ArchimedeanComposition](ArchimedeanComposition.
 
 [GammaPoleCount/ArchimedeanComposition](ArchimedeanComposition.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanComposition.lean](ArchimedeanComposition.lean#L14) at line 14
+## Statement of `mem_threeShifts`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → ArchimedeanParameters.TotallyRealArchimedeanIdentification → ArchimedeanParameters.QuadraticCMExtensionExists → ArchimedeanParameters.TotallyComplexA…
-~~~
+In this directory, [GammaPoleCount.ThreeShifts](ThreeShifts.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanParameterShift.lean](ArchimedeanParameterShift.lean#L51) at line 51
+- $\lbrace e : \mathbb{Z} \times \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NormTwist.St_twInf → ConverseTheoremPreliminaries.SymmetricRealParameterUniqueness → GammaPoleCount.RealParameterRealisedByLowRankForm := by
-~~~
+The conclusion is
+
+$$
+e \in \mathsf{E3} \leftrightarrow e = 0 \lor e = ( 1 , 1 / 2 ) \lor e = ( - 1 , 1 / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_threeShifts
+    {e : ℤ × ℂ} :
+    e ∈ E3 ↔ e = 0 ∨ e = (1, 1 / 2) ∨ e = (-1, 1 / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleIndicatorEntry"]
+    m1["ThreeShifts"]
+    m2["ShiftCombinatorics"]
+    m3["PoleIndicator"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GammaPoleCount.PoleIndicatorEntry](PoleIndicatorEntry.lean) · [GammaPoleCount.ThreeShifts](ThreeShifts.lean) · [GammaPoleCount.ShiftCombinatorics](ShiftCombinatorics.lean) · [GammaPoleCount.PoleIndicator](PoleIndicator.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 12 | [GammaPoleCount/ArchimedeanComposition](ArchimedeanComposition.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

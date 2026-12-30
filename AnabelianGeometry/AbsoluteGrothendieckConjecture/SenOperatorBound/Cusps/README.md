@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Cusps/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `ev1_one`
 
-~~~lean
-theorem cuspLogarithm_holds₃ : CuspProperty p := by
-~~~
+In this directory, [Cusps.CommutatorValues](CommutatorValues.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceRelation.lean](SurfaceRelation.lean#L8) at line 8
+- $( \varphi : \mathsf{Fin} \thinspace R \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem vertexRelation_holds₃ : RelationStatement p := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{ev1} \thinspace p \thinspace ( \mathsf{truncOne} : \mathsf{W0} \thinspace R \thinspace 4 \to \mathbb{C} \mathbf{N1} [ p ] ) \thinspace \varphi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev1_one
+    (φ : Fin R → ℂ_[p]) :
+    ev1 p (truncOne : W0 R 4 → ℂ_[p]) φ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CommutatorValues"]
+    m2["MagnusTruncation"]
+    m3["MarkedBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperatorBound.Defs](../Defs.lean) · [Cusps.CommutatorValues](CommutatorValues.lean) · [TruncatedSeries.MagnusTruncation](../../CuspSections/TruncatedSeries/MagnusTruncation.lean) · [Cusps.MarkedBasis](MarkedBasis.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DepthFour.lean | 2 | [Cusps/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
 | FirstOrderJets | 1 | [Cusps/FreeBasis](FreeBasis.lean) → [Duality/Main](../../FirstOrderJets/Duality/Main.lean) |
 | InnerNilpotentPart | 1 | [Cusps/FreeBasis](FreeBasis.lean) → [RankBound/FoxDataExistence](../../InnerNilpotentPart/RankBound/FoxDataExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

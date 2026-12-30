@@ -16,17 +16,49 @@ One exit from this directory is [CompleteSpaces](CompleteSpaces.lean), imported 
 
 [Flanders/CompleteSpaces](CompleteSpaces.lean) → [MultipleCovers/FlandersLemma](../../LongSheaves/MultipleCovers/FlandersLemma.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CompleteSpaces.lean](CompleteSpaces.lean#L80) at line 80
+## Statement of `elen_submodule_eq_gauge_bot`
 
-~~~lean
-theorem exists_corner [Algebra ℚ R] {G : Type*} [AddCommMonoid G] (f : G →+ (A ⟶ B)) (l : ∀ b, rank (f b) ≤ η) (p : 0 < ε) :
-~~~
+In this directory, [Flanders.CompleteSpaces](CompleteSpaces.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthCategory.lean](LengthCategory.lean#L74) at line 74
+- $( N : \mathsf{Submodule} \thinspace R \thinspace M )$
 
-~~~lean
-theorem exists_chain (f : G →+ (A ⟶ B)) (l : ∀ b, rank (f b) ≤ η) (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\mathsf{elen} \thinspace ( . \mathsf{of} \thinspace R \thinspace N ) = \mathsf{gauge} \thinspace R \thinspace N \thinspace \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elen_submodule_eq_gauge_bot
+    (N : Submodule R M) :
+    elen (.of R N) = gauge R N ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthCategory"]
+    m1["CompleteSpaces"]
+    m2["RowModule"]
+    m3["FlandersLemma"]
+    m4["RegularityBound"]
+    m5["BlockRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flanders.LengthCategory](LengthCategory.lean) · [Flanders.CompleteSpaces](CompleteSpaces.lean) · [StabilityConditions.RowModule](../../../Transport/StabilityConditions/RowModule.lean) · [MultipleCovers.FlandersLemma](../../LongSheaves/MultipleCovers/FlandersLemma.lean) · [Lift.RegularityBound](../../Lift/RegularityBound.lean) · [Tame.BlockRanks](../Tame/BlockRanks.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 1 | [Flanders/CompleteSpaces](CompleteSpaces.lean) → [Lift/RegularityBound](../../Lift/RegularityBound.lean) |
 | LongSheaves | 1 | [Flanders/CompleteSpaces](CompleteSpaces.lean) → [MultipleCovers/FlandersLemma](../../LongSheaves/MultipleCovers/FlandersLemma.lean) |
 | Tame | 1 | [Flanders/CompleteSpaces](CompleteSpaces.lean) → [Tame/BlockRanks](../Tame/BlockRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,51 @@ One exit from this directory is [AuxiliarySubspace](AuxiliarySubspace.lean), imp
 
 [Smoothing/AuxiliarySubspace](AuxiliarySubspace.lean) → [FirstLeg/CrossRatios](../../../AllRanks/Theta/FirstLeg/CrossRatios.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliarySubspace.lean](AuxiliarySubspace.lean#L104) at line 104
+## Statement of `exists_small`
 
-~~~lean
-theorem Below.down (k : Below v K U s) (b : v.Subbundle₃ K) (u : v.const U) (l : K ≤ U) (o : On S K) : Below v (c.down K) ⊤ s := by
-~~~
+In this directory, [Smoothing.AuxiliarySubspace](AuxiliarySubspace.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( x : v . \mathsf{Subbundle}_{3} \thinspace X )
+$$
+
+The conclusion is
+
+$$
+\exists A , \mathsf{Bdl} \thinspace A \land W . \mathsf{ext} . \mathsf{emb} \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (x : v.Subbundle₃ X) :
+    ∃ A, Bdl A ∧ W.ext.emb A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["AuxiliarySubspace"]
+    m2["AmbientField"]
+    m3["CompleteLattice"]
+    m4["CrossRatios"]
+    m5["ConstantAutomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Mixture](../../RichFields/Mixture.lean) · [Smoothing.AuxiliarySubspace](AuxiliarySubspace.lean) · [RichFields.AmbientField](../../RichFields/AmbientField.lean) · [RichFields.CompleteLattice](../../RichFields/CompleteLattice.lean) · [FirstLeg.CrossRatios](../../../AllRanks/Theta/FirstLeg/CrossRatios.lean) · [Smoothing.ConstantAutomorphisms](../../Congruence/Smoothing/ConstantAutomorphisms.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllRanks | 1 | [Smoothing/AuxiliarySubspace](AuxiliarySubspace.lean) → [FirstLeg/CrossRatios](../../../AllRanks/Theta/FirstLeg/CrossRatios.lean) |
 | Congruence | 1 | [Smoothing/AuxiliarySubspace](AuxiliarySubspace.lean) → [Smoothing/ConstantAutomorphisms](../../Congruence/Smoothing/ConstantAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

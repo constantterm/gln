@@ -16,17 +16,52 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Bound/
 
 [SmallJets/Reduction](Reduction.lean) → [Cut/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L124) at line 124
+## Statement of `rho_eq_reduction_inclusion`
 
-~~~lean
-theorem auxiliary_statement_holds₇ : AtomsStatement := fun k n p _ _ _ _ _ _ _ _ K V _ _ _ c io r o w h nm hu X S => by
-~~~
+In this directory, [SmallJets.Reduction](Reduction.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L25) at line 25
+- $\lbrace j \rbrace$
 
-~~~lean
-structure HullContext.Ats (h : HullContext c V) : Prop where
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+o . \rho \thinspace j \thinspace x = o . \mathsf{rd} \thinspace j \thinspace ( \mathsf{io} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_eq_reduction_inclusion
+    {j}
+    (x) :
+    o.ρ j x = o.rd j (io x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Reduction"]
+    m2["NearModulesEnv"]
+    m3["TruncatedSeries.Main"]
+    m4["Sides"]
+    m5["Cut.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmallJets.Statement](Statement.lean) · [SmallJets.Reduction](Reduction.lean) · [LocalValues.NearModulesEnv](../LocalValues/NearModulesEnv.lean) · [TruncatedSeries.Main](../../../../MumfordTate/TateForms/Heights/TruncatedSeries/Main.lean) · [SmallJets.Sides](Sides.lean) · [Cut.Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 3 | [SmallJets/Statement](Statement.lean) → [EqualityCaseToChain/ExactCentres](../../Heights/EqualityCaseToChain/ExactCentres.lean) |
 | AnabelianGeometry | 1 | [SmallJets/Reduction](Reduction.lean) → [Cut/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/Main.lean) |
 | Statements | 1 | [SmallJets/Statement](Statement.lean) → [PeriodBound/EqualityCaseToChain](../../Statements/PeriodBound/EqualityCaseToChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [StrongCompatibility](StrongCompatibility.lean),
 
 [FrobeniusSemisimplicity/StrongCompatibility](StrongCompatibility.lean) → [ReciprocityModels/AdicReciprocity](../../../../Results/Clauses/NumberFields/ReciprocityModels/AdicReciprocity.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongCompatibility.lean](StrongCompatibility.lean#L30) at line 30
+## Statement of `isSemisimple_iff_separable`
 
-~~~lean
-theorem strongIndependence_of (one : FrobeniusSemisimplicity) (exact : Exactness) : StrongIndependence := by
-~~~
+In this directory, [FrobeniusSemisimplicity.SemisimpleMatrices](SemisimpleMatrices.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemisimpleMatrices.lean](SemisimpleMatrices.lean#L118) at line 118
+- $\lbrace A : \mathsf{Matrix} \thinspace n \thinspace n \thinspace k \rbrace$
 
-~~~lean
-theorem not_isSemisimple_block : ¬IsSemisimple (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) k) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSemisimple} \thinspace A \leftrightarrow \exists p : k [ X ] , p . \mathsf{Separable} \land \mathsf{aeval} \thinspace A \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSemisimple_iff_separable
+    {A : Matrix n n k} :
+    IsSemisimple A ↔ ∃ p : k[X], p.Separable ∧ aeval A p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PurePairs"]
+    m1["SemisimpleMatrices"]
+    m2["StrongCompatibility"]
+    m3["JordanChevalley"]
+    m4["WeilDeligneParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.PurePairs](../WeightMonodromy/PurePairs.lean) · [FrobeniusSemisimplicity.SemisimpleMatrices](SemisimpleMatrices.lean) · [FrobeniusSemisimplicity.StrongCompatibility](StrongCompatibility.lean) · [FrobeniusSemisimplicity.JordanChevalley](JordanChevalley.lean) · [WeightOneSystems.WeilDeligneParameters](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/WeilDeligneParameters.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [FrobeniusSemisimplicity/Theorems](Theorems.lean) → [MainTheorems/ConditionalSemisimplicity](../../Assembly/MainTheorems/ConditionalSemisimplicity.lean) |
 | AutomorphicForms | 1 | [FrobeniusSemisimplicity/Theorems](Theorems.lean) → [AdmissibleFields/HypothesisClasses](../../AutomorphicForms/AdmissibleFields/HypothesisClasses.lean) |
 | Motives | 1 | [FrobeniusSemisimplicity/SemisimpleMatrices](SemisimpleMatrices.lean) → [WeightOneSystems/WeilDeligneParameters](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/WeilDeligneParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

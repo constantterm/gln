@@ -16,17 +16,52 @@ One exit from this directory is [OpenRetract](OpenRetract.lean), imported by [Pr
 
 [OpenSubgroupClasses/OpenRetract](OpenRetract.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenRetract.lean](OpenRetract.lean#L14) at line 14
+## Statement of `mem_cyc_iff_coe_mem_cyc`
 
-~~~lean
-theorem finiteRankClosedSubgroupRetract_holds : FiniteRankClosedSubgroupRetract p := by
-~~~
+In this directory, [OpenSubgroupClasses.ProcyclicSubgroups](ProcyclicSubgroups.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $\lbrace W : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem classSpaceOverOpenNormal_holds : ClassSpaceOverOpenNormal p := by
-~~~
+- $( w \thinspace d : W )$
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace w \leftrightarrow ( d : F ) \in \mathsf{Cyc} \thinspace ( w : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_coe_mem_cyc
+    {W : Subgroup F}
+    (w d : W) :
+    d ∈ Cyc w ↔ (d : F) ∈ Cyc (w : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["OpenSubgroupClasses.<br/>ProcyclicSubgroups"]
+    m2["CuspGroups.<br/>ProcyclicSubgroups"]
+    m3["NormalisersIntersections"]
+    m4["ClassSpace"]
+    m5["VertexFlagGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Restriction.Main](../../GenusZeroAndOpenSubgroups/Restriction/Main.lean) · [OpenSubgroupClasses.ProcyclicSubgroups](ProcyclicSubgroups.lean) · [CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [ProcyclicSubgroups.NormalisersIntersections](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/NormalisersIntersections.lean) · [OpenSubgroupClasses.ClassSpace](ClassSpace.lean) · [GraphContraction.VertexFlagGroups](../../LevelComparison/GraphContraction/VertexFlagGroups.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedMapsCoboundaries | 1 | [OpenSubgroupClasses/Main](Main.lean) → [CrossedMapsCoboundaries/OpenNormalTree](../CrossedMapsCoboundaries/OpenNormalTree.lean) |
 | LevelComparison | 1 | [OpenSubgroupClasses/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [GraphContraction/VertexFlagGroups](../../LevelComparison/GraphContraction/VertexFlagGroups.lean) |
 | NodalCurves | 1 | [OpenSubgroupClasses/OpenRetract](OpenRetract.lean) → [VertexCurves/StabiliserWeightCondition](../../NodalCurves/VertexCurves/StabiliserWeightCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

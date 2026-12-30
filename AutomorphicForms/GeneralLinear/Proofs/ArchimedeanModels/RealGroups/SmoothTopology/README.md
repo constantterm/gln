@@ -16,17 +16,47 @@ One exit from this directory is [DeterminantTwist](DeterminantTwist.lean), impor
 
 [SmoothTopology/DeterminantTwist](DeterminantTwist.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DeterminantTwist.lean](DeterminantTwist.lean#L10) at line 10
+## Statement of `nn`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → DetCharacterShiftsDiagonalOperators → FunctionalCoefficientsSmooth := by
-~~~
+In this directory, [SmoothTopology.LowerBlockVectorFields](LowerBlockVectorFields.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBlockRestriction.lean](LowerBlockRestriction.lean#L17) at line 17
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem main : LowerBlockRestrictionSmooth := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{Fin} . \mathsf{natAdd} \thinspace 1 \thinspace i : \mathsf{Fin} \thinspace ( 1 + l ) ) = \mathsf{Fin} . \mathsf{natAdd} \thinspace 1 \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn
+    {i j : Fin l} :
+    (Fin.natAdd 1 i : Fin (1 + l)) = Fin.natAdd 1 j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDeterminant"]
+    m1["LowerBlockVectorFields"]
+    m2["LowerBlockRestriction"]
+    m3["RowVectorFields"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InfinitesimalCharacter.BlockDeterminant](../InfinitesimalCharacter/BlockDeterminant.lean) · [SmoothTopology.LowerBlockVectorFields](LowerBlockVectorFields.lean) · [SmoothTopology.LowerBlockRestriction](LowerBlockRestriction.lean) · [PeelingInduction.RowVectorFields](../PeelingInduction/RowVectorFields.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 8 | [SmoothTopology/DeterminantTwist](DeterminantTwist.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | ConvolutionDerivatives | 1 | [SmoothTopology/DerivativeStability](DerivativeStability.lean) → [ConvolutionDerivatives/DistinctPlaces](../ConvolutionDerivatives/DistinctPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

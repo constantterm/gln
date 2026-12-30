@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Divis
 
 [RestrictionToInertia/Main](Main.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `teichmullerMapData_om_one`
 
-~~~lean
-theorem res_holds : FrobeniusPowerResidueInclusion := res_of (resDec_of resOrbC_holds) resLocC_main
-~~~
+In this directory, [RestrictionToInertia.FrobeniusPowers](FrobeniusPowers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceOrbits.lean](PlaceOrbits.lean#L14) at line 14
+- $( \mathsf{om} : \mathbf{N1} \thinspace \mathsf{kk} \thinspace p )$
 
-~~~lean
-theorem resOrbB_cl (p : ℕ) [Fact p.Prime] (ka K : Type) [Field ka] [Finite ka] [CharP ka p] [Field K]
-~~~
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`.
+
+The conclusion is
+
+$$
+\mathsf{om} . \mathsf{om} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmullerMapData_om_one
+    (om : TeichmullerMapData kk p) :
+    om.om 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RatioConjugation"]
+    m1["FrobeniusPowers"]
+    m2["FiniteLevelConjugation"]
+    m3["Decomposition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RestrictionToInertia.RatioConjugation](RatioConjugation.lean) · [RestrictionToInertia.FrobeniusPowers](FrobeniusPowers.lean) · [RestrictionToInertia.FiniteLevelConjugation](FiniteLevelConjugation.lean) · [RestrictionToInertia.Decomposition](Decomposition.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [RestrictionToInertia/Main](Main.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [TestsCommute](TestsCommute.lean), imported by [
 
 [Complexes/TestsCommute](TestsCommute.lean) → [Line/Nonvanishing](../../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TestsCommute.lean](TestsCommute.lean#L95) at line 95
+## Statement of `of_eff`
 
-~~~lean
-theorem comm (π' : Patch Y k' Λ') (d : B ∈ Y.Div) : ∀ᶠ T in Y.rich, ∀ w w' χ t t' s s', π.IsFar T w B χ t → π'.IsFar T w' B χ t' →
-~~~
+In this directory, [Complexes.IsomorphismClasses](IsomorphismClasses.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L193) at line 193
+- $( h : ( K . \mathsf{objects} \thinspace R \thinspace C ) . \mathsf{Eff} \thinspace D )$
 
-~~~lean
-theorem isTest_chi (Q) : (K.sheaves reg R).IsTest Q 1 fun M => (IsomorphismClass.out M).obj.chi 0 := by
-~~~
+The conclusion is
+
+$$
+\exists g , 0 \le K . \mathsf{ord} \thinspace g \land K . \mathsf{ord} \thinspace g = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_eff
+    (h : (K.objects R C).Eff D) :
+    ∃ g, 0 ≤ K.ord g ∧ K.ord g = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConesCommute"]
+    m1["IsomorphismClasses"]
+    m2["CutMassBound"]
+    m3["Defs"]
+    m4["Main"]
+    m5["TwistColimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Complexes.ConesCommute](ConesCommute.lean) · [Complexes.IsomorphismClasses](IsomorphismClasses.lean) · [Complexes.CutMassBound](CutMassBound.lean) · [SheafTests.Defs](../Defs.lean) · [Complexes.Main](Main.lean) · [ThickComplexes.TwistColimit](../../PresentedModules/ThickComplexes/TwistColimit.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearClass | 7 | [Limit/Main](Limit/Main.lean) → [Lift/TowerRegularity](../../NearClass/Lift/TowerRegularity.lean) |
 | Boundary | 5 | [Complexes/CutPolynomialGrowth](CutPolynomialGrowth.lean) → [GoodPrimes/NarrowDivisorBound](../../Boundary/GoodPrimes/NarrowDivisorBound.lean) |
 | PresentedModules | 4 | [Complexes/IsomorphismClasses](IsomorphismClasses.lean) → [ThickComplexes/TwistColimit](../../PresentedModules/ThickComplexes/TwistColimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

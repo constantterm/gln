@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Cusps/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `vertexRelation_holds₃_atEveryPrime`
 
-~~~lean
-theorem cuspLogarithm_holds₃_atEveryPrime : CuspPropertyAtEveryPrime p := by
-~~~
+In this directory, [Cusps.SurfaceRelation](SurfaceRelation.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [SurfaceRelation.lean](SurfaceRelation.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `RelationStatementAtEveryPrime`.
 
-~~~lean
-theorem vertexRelation_holds₃_atEveryPrime : RelationStatementAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertexRelation_holds₃_atEveryPrime :
+    RelationStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.Cusps.SurfaceRelation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorBound.Cusps.SurfaceRelation"]
+    m3["DepthFour"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperatorBound.Defs](../Defs.lean) · [Cusps.SurfaceRelation](SurfaceRelation.lean) · [Cusps.SurfaceRelation](../../../../AbsoluteGrothendieckConjecture/SenOperatorBound/Cusps/SurfaceRelation.lean) · [SenOperatorBound.DepthFour](../DepthFour.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthFour.lean | 2 | [Cusps/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

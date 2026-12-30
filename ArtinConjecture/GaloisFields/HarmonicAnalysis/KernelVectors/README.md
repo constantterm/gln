@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [KernelVectors/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `IsGradedOrthonormalBasis.exists0`
 
-~~~lean
-theorem kern_holds : ArtinGalois.MeanValueTheory.Kern := by
-~~~
+In this directory, [KernelVectors.GradedBasis](GradedBasis.lean#L130) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceAndTruncation.lean](TraceAndTruncation.lean#L237) at line 237
+- $( h : \mathbf{N1} \thinspace \mu \thinspace E \thinspace L \thinspace d \thinspace e \thinspace j )$
 
-~~~lean
-theorem kernLin_holds : ArtinGalois.MeanValueTheory.KernLin := by
-~~~
+- $( \mathsf{h1} : E \thinspace 0 = \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{C} \thinspace \lbrace 1 \rbrace )$
+
+- $( x_{0} : G )$
+
+Here $\mathbf{N1}$ denotes `IsGradedOrthonormalBasis`.
+
+The conclusion is
+
+$$
+\exists a , j \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsGradedOrthonormalBasis.exists0
+    (h : IsGradedOrthonormalBasis μ E L d e j)
+    (h1 : E 0 = Submodule.span ℂ {1})
+    (x₀ : G) :
+    ∃ a, j a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerQuadraticForm"]
+    m1["GradedBasis"]
+    m2["TensorBasis"]
+    m3["HermitianBlocks"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KernelVectors.KroneckerQuadraticForm](KroneckerQuadraticForm.lean) · [KernelVectors.GradedBasis](GradedBasis.lean) · [KernelVectors.TensorBasis](TensorBasis.lean) · [KernelVectors.HermitianBlocks](HermitianBlocks.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [KernelVectors/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

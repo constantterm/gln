@@ -16,17 +16,52 @@ One exit from this directory is [OpenLevel](OpenLevel.lean), imported by [Ellipt
 
 [ModularityWeightTwo/OpenLevel](OpenLevel.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenLevel.lean](OpenLevel.lean#L215) at line 215
+## Statement of `mem_gal_conjField_iff₂`
 
-~~~lean
-theorem isHilbertWeightTwo_of_isForm (hH : Hol) [IsTotallyReal F] {φ : GT.G F → ℂ} (h : IsForm φ)
-~~~
+In this directory, [ModularityWeightTwo.UnramifiedField](UnramifiedField.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicDescent.lean](CyclicDescent.lean#L808) at line 808
+- $\lbrace g \thinspace h : G \rbrace$
 
-~~~lean
-theorem fontaineMazur_oddWeight_implication : FontaineMazurOddWeightImplication := CyclicDescentNormLemmas.fontaineMazurOddWeightImplication_holds
-~~~
+- $\lbrace K : \mathsf{Fld} \rbrace$
+
+The conclusion is
+
+$$
+h \in \mathsf{Gal} \thinspace ( \mathsf{cj} \thinspace g \thinspace K ) \leftrightarrow g \cdot h \cdot g^{-1} \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_conjField_iff₂
+    {g h : G}
+    {K : Fld} :
+    h ∈ Gal (cj g K) ↔ g * h * g⁻¹ ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldModel"]
+    m1["UnramifiedField"]
+    m2["GoodReduction"]
+    m3["AuxiliaryFields"]
+    m4["SerreFlat"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularityWeightTwo.FieldModel](FieldModel.lean) · [ModularityWeightTwo.UnramifiedField](UnramifiedField.lean) · [TateModule.GoodReduction](../../EllipticCurves/TateModule/GoodReduction.lean) · [TotallyRealModularity.AuxiliaryFields](../../EllipticCurves/TotallyRealModularity/AuxiliaryFields.lean) · [ModularityWeightTwo.SerreFlat](SerreFlat.lean) · [SerreNebentypus.Main](../SerreNebentypus/Main.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [ModularityWeightTwo/OpenLevel](OpenLevel.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
 | ModularityLiftingCM | 4 | [ModularityWeightTwo/DegreeOnePlaces](DegreeOnePlaces.lean) → [ModularityLiftingCM/PotentialModularityDescent](../ModularityLiftingCM/PotentialModularityDescent.lean) |
 | SerreFontaineMazur | 4 | [ModularityWeightTwo/DegreeOnePlaces](DegreeOnePlaces.lean) → [SerreFontaineMazur/SphericalAtResidualPrime](../SerreFontaineMazur/SphericalAtResidualPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

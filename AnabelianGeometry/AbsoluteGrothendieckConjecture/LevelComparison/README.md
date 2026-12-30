@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [ProPGrothendieck
 
 [LevelComparison/Defs](Defs.lean) → [MarkedGroups/WeightOneDefs](../../ProPGrothendieckConjecture/MarkedGroups/WeightOneDefs.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L26) at line 26
+## Statement of `conjCyc_iff_exists_conj_eq`
 
-~~~lean
-structure Lv {n : ℕ} (x : Fin n → F) (N : Subgroup F) where
-~~~
+In this subtree, [Levels.Functoriality](Levels/Functoriality.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainStatements.lean](ChainStatements.lean#L9) at line 9
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-def TreeComparison : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-~~~
+The conclusion is
+
+$$
+\mathsf{ConjCyc} \thinspace a \thinspace b \leftrightarrow \exists t : F , \mathsf{Cyc} \thinspace b = \mathsf{cj} \thinspace t \thinspace ( \mathsf{Cyc} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjCyc_iff_exists_conj_eq
+    {a b : F} :
+    ConjCyc a b ↔ ∃ t : F, Cyc b = cj t (Cyc a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Marking"]
+    m1["Functoriality"]
+    m2["CuspGroupsModKernel"]
+    m3["MarkedSystems"]
+    m4["ConjugationNaturality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.Marking](Levels/Marking.lean) · [Levels.Functoriality](Levels/Functoriality.lean) · [Malnormality.CuspGroupsModKernel](../ProfiniteSurfaceGroup/Malnormality/CuspGroupsModKernel.lean) · [VertexCurves.MarkedSystems](../NodalCurves/VertexCurves/MarkedSystems.lean) · [Levels.ConjugationNaturality](Levels/ConjugationNaturality.lean)
 
 ## Subdirectories
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexKernelTriviality | 3 | [LevelComparison/ChainStatements](ChainStatements.lean) → [MarkedExtensionTwoLevels/Main](../VertexKernelTriviality/MarkedExtensionTwoLevels/Main.lean) |
 | NodalTheorem | 2 | [LevelComparison/ChainStatements](ChainStatements.lean) → [NodalTheorem/ChainStatements](../NodalTheorem/ChainStatements.lean) |
 | ProPGrothendieckConjecture | 2 | [LevelComparison/Defs](Defs.lean) → [MarkedGroups/WeightOneDefs](../../ProPGrothendieckConjecture/MarkedGroups/WeightOneDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

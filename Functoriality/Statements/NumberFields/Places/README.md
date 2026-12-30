@@ -16,17 +16,49 @@ One exit from this directory is [Fibres](Fibres.lean), imported by [AutomorphicF
 
 [Places/Fibres](Fibres.lean) → [BaseChangeCuspidality/GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fibres.lean](Fibres.lean#L367) at line 367
+## Statement of `c_one`
 
-~~~lean
-theorem extension_family_identities : TransferCuspidality.Ext TransferCuspidality.BaseChangeSatakeIdentities := fun F K _ _ _ _ _ =>
-~~~
+In this directory, [Places.GaloisAction](GaloisAction.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L127) at line 127
+- $( b \thinspace b^{\prime} : \mathsf{Fam} \thinspace K )$
 
-~~~lean
-theorem c_rank (σ : Gal(K/F)) (b b' : Fam K) (n : ℕ) (h : IsGaloisConjugate σ b b') (hr : Rank b n) : Rank b' n := by
-~~~
+Here $\mathbf{N1}$ denotes `IsGaloisConjugate`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 1 : \mathsf{Gal} ( K / F ) ) \thinspace b \thinspace b^{\prime} \leftrightarrow \mathsf{Iso} \thinspace b \thinspace b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_one
+    (b b' : Fam K) :
+    IsGaloisConjugate (1 : Gal(K/F)) b b' ↔ Iso b b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIdentities"]
+    m1["GaloisAction"]
+    m2["FrobeniusElements"]
+    m3["RestrictionMatching"]
+    m4["MackeyFormula"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cuspidality.LocalIdentities](../../AutomorphicForms/Cuspidality/LocalIdentities.lean) · [Places.GaloisAction](GaloisAction.lean) · [Places.FrobeniusElements](FrobeniusElements.lean) · [ArtinFamilies.RestrictionMatching](../../GaloisRepresentations/ArtinFamilies/RestrictionMatching.lean) · [SatakeFamilies.MackeyFormula](../../AutomorphicForms/SatakeFamilies/MackeyFormula.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [Places/Fibres](Fibres.lean) → [BaseChangeCuspidality/GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) |
 | GaloisRepresentations | 4 | [Places/Fibres](Fibres.lean) → [ArtinFamilies/RestrictionMatching](../../GaloisRepresentations/ArtinFamilies/RestrictionMatching.lean) |
 | AdmissibleFields | 1 | [Places/Fibres](Fibres.lean) → [AdmissibleFields/SolubleTowers](../AdmissibleFields/SolubleTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

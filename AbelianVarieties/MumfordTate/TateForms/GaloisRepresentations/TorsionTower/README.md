@@ -16,17 +16,44 @@ One exit from this directory is [ValueHomomorphism](ValueHomomorphism.lean), imp
 
 [TorsionTower/ValueHomomorphism](ValueHomomorphism.lean) → [Nearby/Base](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Nearby/Base.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ValueHomomorphism.lean](ValueHomomorphism.lean#L89) at line 89
+## Statement of `Fam.dom`
 
-~~~lean
-theorem val_hom (h : Std Φ K l) (X : Tow Φ K N) (io : ℂ →+* ℂ_[p]) {z x} (hz : z ∈ Φ.T) (hg : Φ.Good io z) (hx : Φ.Near io z x) :
-~~~
+In this directory, [TorsionTower.Defs](Defs.lean#L93) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisFromTowers.lean](GaloisFromTowers.lean#L122) at line 122
+The conclusion is
 
-~~~lean
-theorem galois_of_nonempty_towers (hT : AllF fun {_ _ _} Φ K l _ => ∀ ν, Nonempty (Tow Φ K (l ^ ν))) : GalStmt := by
-~~~
+$$
+\mathsf{IsOpen} \thinspace \Phi . T \land \mathsf{IsConnected} \thinspace \Phi . T \land \forall y \in \Phi . T , \mathsf{MvPolynomial} . \mathsf{aeval} \thinspace ( \Phi . y \thinspace y ) \thinspace \Phi . d \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fam.dom :
+    IsOpen Φ.T ∧ IsConnected Φ.T ∧ ∀ y ∈ Φ.T, MvPolynomial.aeval (Φ.y y) Φ.d ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorSeries.Defs"]
+    m1["TorsionTower.Defs"]
+    m2["TensorPowers.Defs"]
+    m3["Tower"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TaylorSeries.Defs](../../Analysis/TaylorSeries/Defs.lean) · [TorsionTower.Defs](Defs.lean) · [TensorPowers.Defs](../../LinearAlgebra/TensorPowers/Defs.lean) · [TorsionTower.Tower](Tower.lean) · [PeriodBound.Statement](../../../../PadicPeriodBound/TranscendenceDegreeOne/Statements/PeriodBound/Statement.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 5 | [TorsionTower/Tower](Tower.lean) → [TruncatedSeries/Defs](../../Heights/TruncatedSeries/Defs.lean) |
 | Families | 2 | [TorsionTower/Tower](Tower.lean) → [AnalyticFunctions/Defs](../../Families/AnalyticFunctions/Defs.lean) |
 | AbelianVarieties | 1 | [TorsionTower/Tower](Tower.lean) → [ThetaQuotients/Statement](../../AbelianVarieties/ThetaQuotients/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

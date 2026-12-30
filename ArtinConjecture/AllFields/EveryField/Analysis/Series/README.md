@@ -16,17 +16,47 @@ One exit from this directory is [DiagonalAction](DiagonalAction.lean), imported 
 
 [Series/DiagonalAction](DiagonalAction.lean) → [CriticalModule/FreeSmoothCompact](../CriticalModule/FreeSmoothCompact.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiagonalAction.lean](DiagonalAction.lean#L145) at line 145
+## Statement of `Flat.mul`
 
-~~~lean
-theorem fil_row : ∃ k : ℕ, ∀ f ∈ Crit.fil (K := K) s 𝒱 ∅, ∃ r, ∀ ω : AffinoidPoint K N, ω.w = 0 → (p : ℂ_[p]) ^ k * f ω = Crit.ofRow s 𝒱 r ω := by
-~~~
+In this directory, [Series.WeightExpansion](WeightExpansion.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lipschitz.lean](Lipschitz.lean#L54) at line 54
+- $( c : \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem lipschitz : ∃ c : ℕ, ∀ e, ∀ x ∈ lev K N (e + c), ∀ (f : Crit K s 𝒱) (ω : AffinoidPoint K N), ‖f (ω.mul x) - f ω‖ ≤ (p : ℝ)⁻¹ ^ e := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Flat} \thinspace s \thinspace \varphi \to ( \forall \omega , \psi \thinspace \omega = c \cdot \varphi \thinspace \omega ) \to \mathsf{Flat} \thinspace s \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Flat.mul
+    (c : ℂ_[p]) :
+    Flat s φ → (∀ ω, ψ ω = c * φ ω) → Flat s ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffinoidPoints"]
+    m1["WeightExpansion"]
+    m2["Freeness"]
+    m3["Series"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Series.AffinoidPoints](AffinoidPoints.lean) · [Series.WeightExpansion](WeightExpansion.lean) · [Series.Freeness](Freeness.lean) · [CriticalModule.Series](../CriticalModule/Series.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CriticalModule | 5 | [Series/DiagonalAction](DiagonalAction.lean) → [CriticalModule/FreeSmoothCompact](../CriticalModule/FreeSmoothCompact.lean) |
 | AllFieldsProofs | 1 | [Series/Freeness](Freeness.lean) → [RieszFreeness/FreeBaseChange](../../../../AllFieldsProofs/Analysis/RieszFreeness/FreeBaseChange.lean) |
 | Slope | 1 | [Series/HighestVector](HighestVector.lean) → [Slope/Weights](../Slope/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

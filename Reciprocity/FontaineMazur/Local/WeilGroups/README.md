@@ -16,17 +16,47 @@ One exit from this directory is [OnePrime](OnePrime.lean), imported by [Paramete
 
 [WeilGroups/OnePrime](OnePrime.lean) → [AtEll/Decomposition](../Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OnePrime.lean](OnePrime.lean#L108) at line 108
+## Statement of `exists_mem`
 
-~~~lean
-theorem prime_eq_of_products (hq : q.Prime) (max : 𝔔.IsMaximal) (max' : 𝔔'.IsMaximal) (mem : (q : 𝓞 Ω) ∈ 𝔔)
-~~~
+In this directory, [WeilGroups.InvariantMeasure](InvariantMeasure.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L41) at line 41
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem smul_mem_iff [𝔔.IsPrime] (h : IsFrobeniusPow 𝔔 q j σ) (pos : 0 < q) {x : 𝓞 Ω} : σ • x ∈ 𝔔 ↔ x ∈ 𝔔 := by
-~~~
+The conclusion is
+
+$$
+\exists \varphi \in \mathsf{localSet} \thinspace \kappa , \varphi . u = j \cdot \mathsf{log} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem
+    (j : ℕ) :
+    ∃ φ ∈ localSet κ, φ.u = j * log q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangleInequality"]
+    m1["InvariantMeasure"]
+    m2["FinitePlaces"]
+    m3["WeilGroup"]
+    m4["WeilKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilGroups.TriangleInequality](TriangleInequality.lean) · [WeilGroups.InvariantMeasure](InvariantMeasure.lean) · [WeilGroups.FinitePlaces](FinitePlaces.lean) · [WeilGroups.WeilGroup](WeilGroup.lean) · [WeilGroups.WeilKernel](WeilKernel.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaximumPrinciple | 2 | [WeilGroups/TriangleInequality](TriangleInequality.lean) → [MaximumPrinciple/BumpFunctions](../MaximumPrinciple/BumpFunctions.lean) |
 | Automorphy | 1 | [WeilGroups/Degree](Degree.lean) → [PlacesOverEll/WeilGroup](../../Automorphy/CMFields/PlacesOverEll/WeilGroup.lean) |
 | PadicHodgeTheory | 1 | [WeilGroups/Frequencies](Frequencies.lean) → [Global/ArtinMeasure](../../../../PadicHodgeTheory/DeRham/Global/ArtinMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

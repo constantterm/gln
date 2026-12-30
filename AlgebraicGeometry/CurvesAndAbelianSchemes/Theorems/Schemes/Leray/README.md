@@ -16,17 +16,47 @@ One exit from this directory is [AugmentationCommutesWithDifferential](Augmentat
 
 [Leray/AugmentationCommutesWithDifferential](AugmentationCommutesWithDifferential.lean) → [CechFiniteness/StructureSheafIntegral](../CechFiniteness/StructureSheafIntegral.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AugmentationCommutesWithDifferential.lean](AugmentationCommutesWithDifferential.lean#L86) at line 86
+## Statement of `inter_zero`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.Leray.leray_dV_comp_biAug
-~~~
+In this directory, [Leray.ZerothDirectImageHom](ZerothDirectImageHom.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowsExact.lean](RowsExact.lean#L184) at line 184
+- $( \sigma : K^{\prime} . \mathsf{Idx} \thinspace 0 )$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.Leray.rows_exact
-~~~
+The conclusion is
+
+$$
+K^{\prime} . \mathsf{inter} \thinspace \sigma = K^{\prime} . U \thinspace ( \sigma . 1 \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inter_zero
+    (σ : K'.Idx 0) :
+    K'.inter σ = K'.U (σ.1 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ZerothDirectImageHom"]
+    m2["LerayDoubleComplex"]
+    m3["ChowShortExactSequence"]
+    m4["CoboundaryOf<br/>SliceCoboundaries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Leray.ZerothDirectImageHom](ZerothDirectImageHom.lean) · [ModulePresheaf.LerayDoubleComplex](../../../Definitions/ModulePresheaf/LerayDoubleComplex.lean) · [Leray.ChowShortExactSequence](ChowShortExactSequence.lean) · [CechCohomology.CoboundaryOfSliceCoboundaries](../CechCohomology/CoboundaryOfSliceCoboundaries.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CechFiniteness | 6 | [Leray/AugmentationCommutesWithDifferential](AugmentationCommutesWithDifferential.lean) → [CechFiniteness/StructureSheafIntegral](../CechFiniteness/StructureSheafIntegral.lean) |
 | CechCohomology | 5 | [Leray/AugmentationCommutesWithDifferential](AugmentationCommutesWithDifferential.lean) → [CechCohomology/CoboundaryOfSliceCoboundaries](../CechCohomology/CoboundaryOfSliceCoboundaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

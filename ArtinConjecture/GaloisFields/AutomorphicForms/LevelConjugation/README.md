@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LevelConjugation/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `mem_conjSubgroup_iff₁₃`
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.levConj_holds : ArtinGalois.CuspidalOccurrence.LevConj := by
-~~~
+In this directory, [LevelConjugation.StableLattice](StableLattice.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLattice.lean](StableLattice.lean#L90) at line 90
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem exists_conj (H : Subgroup (GL (Fin n) (v.adicCompletion K)))
-~~~
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
+
+- $\lbrace x : G \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cj} \thinspace g \thinspace U \leftrightarrow g^{-1} \cdot x \cdot g \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₁₃
+    {g : G}
+    {U : Subgroup G}
+    {x : G} :
+    x ∈ cj g U ↔ g⁻¹ * x * g ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelConjugation"]
+    m1["StableLattice"]
+    m2["HeckeEquivariant"]
+    m3["Main"]
+    m4["DerivativeEigenfunction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CohomologyModel.LevelConjugation](../../Statements/CohomologyModel/LevelConjugation.lean) · [LevelConjugation.StableLattice](StableLattice.lean) · [LevelConjugation.HeckeEquivariant](HeckeEquivariant.lean) · [SpectralHeckeAction.Main](../../HeckeAlgebras/SpectralHeckeAction/Main.lean) · [EigenfunctionModule.DerivativeEigenfunction](../EigenfunctionModule/DerivativeEigenfunction.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ApproximateIdentity | 2 | [LevelConjugation/StableLattice](StableLattice.lean) → [ApproximateIdentity/LevelSubgroup](../ApproximateIdentity/LevelSubgroup.lean) |
 | CohomologyOccurrence | 2 | [LevelConjugation/StableLattice](StableLattice.lean) → [CohomologyOccurrence/TorsionFreeLevel](../CohomologyOccurrence/TorsionFreeLevel.lean) |
 | EigenfunctionModule | 1 | [LevelConjugation/StableLattice](StableLattice.lean) → [EigenfunctionModule/DerivativeEigenfunction](../EigenfunctionModule/DerivativeEigenfunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/La
 
 [FixedLeg/Defs](Defs.lean) → [LanglandsGroup/Defs](../../../LanglandsGroup/Defs.lean) → [LanglandsGroup/Statement](../../../LanglandsGroup/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L69) at line 69
+## Statement of `fills_iff`
 
-~~~lean
-theorem exists_conj (x' : CoverPoint N Ω') (l : Z.HasLength x.periods ℓ) (n : x.Unramified) (l' : Z.HasLength x'.periods ℓ) :
-~~~
+In this directory, [FixedLeg.FibreRestriction](FibreRestriction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantOnOrbits.lean](ConstantOnOrbits.lean#L160) at line 160
+- $[ \mathsf{Complete} \thinspace \Omega ]$
 
-~~~lean
-theorem exists_const (l : Z.HasLength x.periods ℓ) (free : x.Unramified) (m : N.field X) : ∃ C, Neutral C ∧ x X = x C := by
-~~~
+- $[ \mathsf{Complete} \thinspace \Omega^{\prime} ]$
+
+- $( j : \mathbf{N1} \thinspace \Omega \thinspace \Omega^{\prime} )$
+
+- $\lbrace S : \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
+
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{Fills} \thinspace T \thinspace r \thinspace e \thinspace ( j \thinspace S ) \leftrightarrow \mathsf{Fills} \thinspace T \thinspace r \thinspace e \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fills_iff
+    [Complete Ω]
+    [Complete Ω']
+    (j : SitedFieldEmbedding Ω Ω')
+    {S : Ω.Sub ι} :
+    Fills T r e (j S) ↔ Fills T r e S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericTranslates"]
+    m1["FibreRestriction"]
+    m2["TwoLegFunctions"]
+    m3["Means"]
+    m4["Reduction"]
+    m5["LagrangeGenerated<br/>ByConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedLeg.GenericTranslates](GenericTranslates.lean) · [FixedLeg.FibreRestriction](FibreRestriction.lean) · [FixedLeg.TwoLegFunctions](TwoLegFunctions.lean) · [Ramps.Means](../../../Foundations/Motives/Ramps/Means.lean) · [FixedLeg.Reduction](Reduction.lean) · [ClassField.LagrangeGeneratedByConstants](../../../FormsAsCovers/Cover/ClassField/LagrangeGeneratedByConstants.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 3 | [FixedLeg/Defs](Defs.lean) → [LanglandsGroup/Defs](../../../LanglandsGroup/Defs.lean) |
 | SteinbergForms | 3 | [FixedLeg/Defs](Defs.lean) → [Sheets/Reduction](../../../SteinbergForms/Sheets/Reduction.lean) |
 | FormsAsCovers | 2 | [FixedLeg/ConstantOnOrbits](ConstantOnOrbits.lean) → [Bands/Main](../../../FormsAsCovers/FibrePowers/Bands/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

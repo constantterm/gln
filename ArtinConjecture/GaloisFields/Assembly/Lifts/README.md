@@ -16,17 +16,49 @@ One exit from this directory is [LiftsInTowers](LiftsInTowers.lean), imported by
 
 [Lifts/LiftsInTowers](LiftsInTowers.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftsInTowers.lean](LiftsInTowers.lean#L9) at line 9
+## Statement of `full2`
 
-~~~lean
-theorem c_pre2_holds : ArtinGalois.AutomorphyLiftingGlobalData.AxisLargeFieldChoiceStep := by
-~~~
+In this directory, [Lifts.FullStatement](FullStatement.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeStatements.lean](ThreeStatements.lean#L8) at line 8
+- $( H : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Claims2} )$
 
-~~~lean
-theorem reduce2 (hCl : Claims2) (hPF : ProjFacts) (hP1 : LargeFieldPreliminary) (hA : ExistsTowerUnramifiedOffP) (hB : AuxiliaryPlacesStatement) (hC : LiftUnramifiedOffP) :
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphyLiftingGlobalData`.
+
+The conclusion is
+
+$$
+\mathsf{FullAll}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem full2
+    (H : ArtinGalois.AutomorphyLiftingGlobalData.Claims2) :
+    FullAll
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxisData"]
+    m1["FullStatement"]
+    m2["FiniteExtension"]
+    m3["FullSystem"]
+    m4["LiftsInTowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GlobalData.AxisData](../../Statements/GlobalData/AxisData.lean) · [Lifts.FullStatement](FullStatement.lean) · [AuxiliaryPrimes.FiniteExtension](../../GaloisRepresentations/AuxiliaryPrimes/FiniteExtension.lean) · [AuxiliaryPrimes.FullSystem](../../GaloisRepresentations/AuxiliaryPrimes/FullSystem.lean) · [Lifts.LiftsInTowers](LiftsInTowers.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [Lifts/LiftsInTowers](LiftsInTowers.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

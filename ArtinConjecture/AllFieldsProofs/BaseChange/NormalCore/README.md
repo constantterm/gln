@@ -16,11 +16,53 @@ One exit from this directory is [KernelProduct](KernelProduct.lean), imported by
 
 [NormalCore/KernelProduct](KernelProduct.lean) → [Ladder/ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelProduct.lean](KernelProduct.lean#L107) at line 107
+## Statement of `exists_isGalPExt_le_of_layer`
 
-~~~lean
-theorem exists_mul_of_mem (S T T' : F.Lev) (h : ∀ w ∈ T, w ∈ T' → w ∈ S) {g : 𝔾 p} (hg : g ∈ pKer S) :
-~~~
+In this directory, [NormalCore.KernelProduct](KernelProduct.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace S : F . \mathsf{Lev} \rbrace$
+
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{Layer} \thinspace S \thinspace k \thinspace F^{\prime} )$
+
+The conclusion is
+
+$$
+\forall U , \mathsf{IsGalPExt} \thinspace p \thinspace F^{\prime} . G \thinspace U \to \exists V , \mathsf{IsGalPExt} \thinspace p \thinspace F . G \thinspace V \land V \le U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isGalPExt_le_of_layer
+    {S : F.Lev}
+    {k : ℕ}
+    (h : Layer S k F') :
+    ∀ U, IsGalPExt p F'.G U → ∃ V, IsGalPExt p F.G V ∧ V ≤ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["KernelProduct"]
+    m2["ProPGroup"]
+    m3["Levels"]
+    m4["InductionDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ladder.TowerDefs](../../../AllFields/EisensteinDivisor/Ladder/TowerDefs.lean) · [NormalCore.KernelProduct](KernelProduct.lean) · [Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [NormalCore/KernelProduct](KernelProduct.lean) → [Ladder/ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CrystallineDuality/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `gal_anti`
 
-~~~lean
-theorem ArtinGaloisProofs.CompletedRingCrystallineJets.crysLink_holds : ArtinGaloisProofs.CompletedRingCrystallineJets.CrysLink := by
-~~~
+In this directory, [CrystallineDuality.InverseTranspose](InverseTranspose.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePlace.lean](ConjugatePlace.lean#L31) at line 31
+- $\lbrace k \thinspace k^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem crys_bar {δ : Qb} {F : Fld} [FiniteDimensional ℚ F] {E : Cf p} {B : Type} [CommRing B] {ρc : Rep p B}
-~~~
+- $( h : k \le k^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace k^{\prime} \le \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_anti
+    {k k' : Fld}
+    (h : k ≤ k') :
+    Gal k' ≤ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualRepresentation"]
+    m1["InverseTranspose"]
+    m2["EmbeddingsKrasner"]
+    m3["Main"]
+    m4["ConjugatePlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CrystallineDuality.DualRepresentation](DualRepresentation.lean) · [CrystallineDuality.InverseTranspose](InverseTranspose.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean) · [Projectors.Main](../../GaloisRepresentations/Projectors/Main.lean) · [CrystallineDuality.ConjugatePlace](ConjugatePlace.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CrystallineDuality/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

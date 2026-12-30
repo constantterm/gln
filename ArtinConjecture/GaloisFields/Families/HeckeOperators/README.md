@@ -16,17 +16,54 @@ One exit from this directory is [AtArithmeticPoints](AtArithmeticPoints.lean), i
 
 [HeckeOperators/AtArithmeticPoints](AtArithmeticPoints.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AtArithmeticPoints.lean](AtArithmeticPoints.lean#L7) at line 7
+## Statement of `reps`
 
-~~~lean
-theorem ArtinGalois.Fam.opsPMF2_holds : ArtinGalois.Fam.OpsPMF2 := by
-~~~
+In this directory, [HeckeOperators.Uniqueness](Uniqueness.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L95) at line 95
+- $( n \thinspace \mathsf{cc} : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.opPin_holds : ArtinGalois.Fam.OpPin := by
-~~~
+$$
+( t : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
+
+The conclusion is
+
+$$
+\exists \mathsf{Rs} : \mathsf{Finset} \thinspace ( \mathsf{FiniteAdelicGL}_{11} \thinspace D ) , \mathsf{IsReps} \thinspace D \thinspace ( \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace \mathsf{cc} ) \thinspace t \thinspace \mathsf{Rs} \land \forall x \in \mathsf{Rs} , x \cdot t^{-1} \in \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace \mathsf{cc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reps
+    (n cc : ℕ)
+    (t : FiniteAdelicGL₁₁ D) :
+    ∃ Rs : Finset (FiniteAdelicGL₁₁ D), IsReps D (LevelSubgroup D n cc) t Rs ∧ ∀ x ∈ Rs, x * t⁻¹ ∈ LevelSubgroup D n cc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicExtension"]
+    m1["Uniqueness"]
+    m2["HeckeOperators"]
+    m3["Main"]
+    m4["Families"]
+    m5["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyComparison.AdelicExtension](../CohomologyComparison/AdelicExtension.lean) · [HeckeOperators.Uniqueness](Uniqueness.lean) · [ComparisonMap.HeckeOperators](../ComparisonMap/HeckeOperators.lean) · [FactorPermutation.Main](../FactorPermutation/Main.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryComparison | 2 | [HeckeOperators/OpenIdeals](OpenIdeals.lean) → [OrdinaryComparison/LevelChange](../OrdinaryComparison/LevelChange.lean) |
 | Specialization | 2 | [HeckeOperators/OpenIdeals](OpenIdeals.lean) → [Specialization/FreenessCorollary](../Specialization/FreenessCorollary.lean) |
 | FiniteModel | 1 | [HeckeOperators/UniformLevel](UniformLevel.lean) → [FiniteModel/OpennessUniformLevel](../FiniteModel/OpennessUniformLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

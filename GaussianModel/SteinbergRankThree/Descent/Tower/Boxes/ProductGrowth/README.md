@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Boxes/Main
 
 [ProductGrowth/Main](Main.lean) → [Boxes/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `rank_lift`
 
-~~~lean
-theorem Base.Ruling.count (d : 0 < δ) : ∃ γ > 0, ∀ m > 0, ∃ M : ℝ, ∀ (a : Fin 2) (T α C), B.v.tower.Fits T α → T.width ≤ 2 → α.peak ≤ γ → C ≤ T.space →
-~~~
+In this directory, [ProductGrowth.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineBundle.lean](LineBundle.lean#L68) at line 68
+- $( x : X . \mathsf{Over} \thinspace B . V . \mathsf{const} \thinspace B . V . \mathsf{field} )$
 
-~~~lean
-theorem exists_line (a) (e : 0 < ε) : ∃ Z, B.V.Finite Z ∧ 0 < B.V.cls Z ⬝ B.V.cls Z ∧ R.N a ⬝ B.V.cls Z ≤ ε ∧ ∃ γ > 0, ∀ Y, Thin B Y 10 γ → R.N a ⬝ B.V.cls Y ≤ γ →
-~~~
+- $( n )$
+
+The conclusion is
+
+$$
+( R . \mathsf{lift} \thinspace f \thinspace u \thinspace X \thinspace n ) . \mathsf{rank} = X . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_lift
+    (x : X.Over B.V.const B.V.field)
+    (n) :
+    (R.lift f u X n).rank = X.rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineBundle"]
+    m1["ProductGrowth.Main"]
+    m2["PetridisInequality"]
+    m3["Hulls"]
+    m4["Boxes.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProductGrowth.LineBundle](LineBundle.lean) · [ProductGrowth.Main](Main.lean) · [ProductGrowth.PetridisInequality](PetridisInequality.lean) · [Comparison.Hulls](../../../RuledSurface/Comparison/Hulls.lean) · [Boxes.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ProductGrowth/Main](Main.lean) → [Boxes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

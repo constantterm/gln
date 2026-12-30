@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafData/Main](Main.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `X_mul_expQuotient_eq_exp_sub_one`
 
-~~~lean
-theorem leaf_data_properties (p : ℕ) [Fact p.Prime] : BCd p := by
-~~~
+In this directory, [LeafData.ExponentialQuotient](ExponentialQuotient.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialQuotient.lean](ExponentialQuotient.lean#L43) at line 43
+- $( y : \mathsf{Fin} \thinspace 1 \to \mathsf{CC} )$
 
-~~~lean
-theorem isContinuousInForm_inv_expQuotient (hL : extendsPadicNorm CC p) (hr : ∀ i, 0 < r i) {β : Fin 1 → (Fin h → ℤ_[p]) → CC} (hl : Lin io β)
-~~~
+Here $\mathbf{N1}$ denotes `st_W`.
+
+The conclusion is
+
+$$
+\mathsf{MvPowerSeries} . X \thinspace 0 \cdot \mathbf{N1} \thinspace y = \mathsf{ex} \thinspace y - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_mul_expQuotient_eq_exp_sub_one
+    (y : Fin 1 → CC) :
+    MvPowerSeries.X 0 * st_W y = ex y - 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuityInForms"]
+    m1["ExponentialQuotient"]
+    m2["LeafData.Main"]
+    m3["DiscClasses.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeafData.ContinuityInForms](ContinuityInForms.lean) · [LeafData.ExponentialQuotient](ExponentialQuotient.lean) · [LeafData.Main](Main.lean) · [DiscClasses.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LeafData/Main](Main.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

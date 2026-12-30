@@ -16,17 +16,56 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [LocalFactors/Statement](Statement.lean) → [SymplecticTransfer/Defs](../../Statements/SymplecticTransfer/Defs.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L5) at line 5
+## Statement of `Laurent.num`
 
-~~~lean
-structure LocalLFactorData where
-~~~
+In this directory, [LocalFactors.LaurentEntire](LaurentEntire.lean#L124) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaBounds.lean](GammaBounds.lean#L157) at line 157
+- $( \mathsf{hq} : 1 \lt q )$
 
-~~~lean
-theorem partialL : PartialLFunctionEntireBounded := fun F Λ h hΛ hb =>
-~~~
+- $\lbrace F : ( \sigma \to \mathbb{C} ) \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hF} : \mathsf{Laurent} \thinspace q \thinspace F )$
+
+- $( \mathsf{h0} : F \ne 0 )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{C} , P \ne 0 \land \forall z , \mathsf{eval} \thinspace ( \mathsf{powerPoint} \thinspace q \thinspace z ) \thinspace P \ne 0 \to F \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Laurent.num
+    (hq : 1 < q)
+    {F : (σ → ℂ) → ℂ}
+    (hF : Laurent q F)
+    (h0 : F ≠ 0) :
+    ∃ P : MvPolynomial σ ℂ, P ≠ 0 ∧ ∀ z, eval (powerPoint q z) P ≠ 0 → F z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TubeRationality"]
+    m1["LaurentEntire"]
+    m2["Main"]
+    m3["RationalSeries"]
+    m4["WeilRepresentation<br/>Smoothness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalFactors.TubeRationality](TubeRationality.lean) · [LocalFactors.LaurentEntire](LaurentEntire.lean) · [LocalFactors.Main](Main.lean) · [LocalFactors.RationalSeries](RationalSeries.lean) · [LocalSections.WeilRepresentationSmoothness](../../PadicGroups/LocalSections/WeilRepresentationSmoothness.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaIntegrals | 3 | [LocalFactors/ConeSum](ConeSum.lean) → [LocalZetaIntegrals/UnramifiedComputation](../LocalZetaIntegrals/UnramifiedComputation.lean) |
 | Analysis | 2 | [LocalFactors/GammaBounds](GammaBounds.lean) → [IntegralTransforms/GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean) |
 | Assembly | 1 | [LocalFactors/Main](Main.lean) → [SymplecticTransfer/GeneratingFamily](../../Assembly/SymplecticTransfer/GeneratingFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

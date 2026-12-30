@@ -16,17 +16,49 @@ One exit from this directory is [Multivectors](Multivectors.lean), imported by [
 
 [Model/Multivectors](Multivectors.lean) → [Purity/Statement](../Statement.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Multivectors.lean](Multivectors.lean#L17) at line 17
+## Statement of `H_ne`
 
-~~~lean
-theorem hasMultivector_values_ultra (𝔰 : Source D.B) : HasMultivector₂ (Ultra ℂ_[p]) (𝔰.values D.basic) (Setup.of 𝔰 D.κ_pos).locals := hasMultivector_values _ 𝔰
-~~~
+In this directory, [Model.Norm](Norm.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( L \thinspace w )$
 
-~~~lean
-@[reducible] def sys : Sys p C where
-~~~
+The conclusion is
+
+$$
+( P . H \thinspace L \thinspace w ) . \mathsf{map} \thinspace \iota \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem H_ne
+    (L w) :
+    (P.H L w).map ι ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerLimit"]
+    m1["Model.Norm"]
+    m2["Families.Norm"]
+    m3["NormRelations"]
+    m4["Main"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.EulerLimit](EulerLimit.lean) · [Model.Norm](Norm.lean) · [Families.Norm](../../Families/Norm.lean) · [Model.NormRelations](../../../../LinearMethod/Purity/Model/NormRelations.lean) · [Model.Main](Main.lean) · [Transfer.Descent](../Transfer/Descent.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transfer | 9 | [Model/Main](Main.lean) → [Transfer/Defs](../Transfer/Defs.lean) |
 | Slice | 3 | [Model/Main](Main.lean) → [Slice/PurityTransfer](../../Slice/PurityTransfer.lean) |
 | Statement.lean | 1 | [Model/Multivectors](Multivectors.lean) → [Purity/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

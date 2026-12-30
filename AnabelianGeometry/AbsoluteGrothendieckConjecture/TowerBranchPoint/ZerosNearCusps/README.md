@@ -16,17 +16,54 @@ One exit from this directory is [IteratedUltrafilter](IteratedUltrafilter.lean),
 
 [ZerosNearCusps/IteratedUltrafilter](IteratedUltrafilter.lean) → [ZerosNearCusps/IteratedUltrafilter](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/ZerosNearCusps/IteratedUltrafilter.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IteratedUltrafilter.lean](IteratedUltrafilter.lean#L105) at line 105
+## Statement of `valuation_lt_iff_valuation_div_lt_one`
 
-~~~lean
-theorem exists_eqv_of_pairwise_not_eqv (hcl : ClassesOfPoint p) (z : Pt M) (S : z.G.CC → Prop) (hS : ∀ x x', Eqv z.β x x' → S x → S x')
-~~~
+In this directory, [ZerosNearCusps.LeadingForms](LeadingForms.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspClassesAtPoints.lean](CuspClassesAtPoints.lean#L57) at line 57
+- $( O : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem exists_cusp_classes_tendsto₂ (h : In p) (hei : VanishingCuspClass p) (hn : 2 ≤ X.n) (s : Step z1 z') (hk : s.k = 0) (hz1 : z1.Alg A)
-~~~
+- $( a \thinspace b : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace a \lt O . \mathsf{valuation} \thinspace b \leftrightarrow b \ne 0 \land O . \mathsf{valuation} \thinspace ( a / b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_iff_valuation_div_lt_one
+    (O : ValuationSubring K)
+    (a b : K) :
+    O.valuation a < O.valuation b ↔ b ≠ 0 ∧ O.valuation (a / b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinatesAtZero"]
+    m1["LeadingForms"]
+    m2["PointsAgree"]
+    m3["CuspClassesAtPoints"]
+    m4["ConjugateTowerZeros"]
+    m5["ZerosOverConstantClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassesOfZeros.CoordinatesAtZero](../ClassesOfZeros/CoordinatesAtZero.lean) · [ZerosNearCusps.LeadingForms](LeadingForms.lean) · [CuspClasses.PointsAgree](../../TowersToLine/CuspClasses/PointsAgree.lean) · [ZerosNearCusps.CuspClassesAtPoints](CuspClassesAtPoints.lean) · [ZerosNearCusps.ConjugateTowerZeros](ConjugateTowerZeros.lean) · [ZerosNearCusps.ZerosOverConstantClasses](ZerosOverConstantClasses.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchPointDeduction | 1 | [ZerosNearCusps/LeadingForms](LeadingForms.lean) → [BranchPointDeduction/PlaceCase](../BranchPointDeduction/PlaceCase.lean) |
 | BranchPointFromStatements.lean | 1 | [ZerosNearCusps/Main](Main.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | CuspGroupNormaliser.lean | 1 | [ZerosNearCusps/LeadingForms](LeadingForms.lean) → [TowerBranchPoint/CuspGroupNormaliser](../CuspGroupNormaliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

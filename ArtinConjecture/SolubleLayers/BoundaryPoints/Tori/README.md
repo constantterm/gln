@@ -16,11 +16,46 @@ One exit from this directory is [PrimeConditions](PrimeConditions.lean), importe
 
 [Tori/PrimeConditions](PrimeConditions.lean) → [BoundaryPoints/Tori](../Tori.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeConditions.lean](PrimeConditions.lean#L112) at line 112
+## Statement of `saturate`
 
-~~~lean
-theorem rich_of_thick (h : Thick K P) : Aux.Rich K {x | ∃ hx : x ∈ K, P ⟨x, hx⟩} :=
-~~~
+In a related module on the import path, [BoundaryPoints.Tori](../Tori.lean#L137) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\exists T^{\prime} , \mathsf{IsLevel} \thinspace \top \thinspace T^{\prime} \land T \subseteq T^{\prime} \land \mathsf{AuxSet} \thinspace K \thinspace g \thinspace P \thinspace T^{\prime} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem saturate :
+    ∃ T', IsLevel ⊤ T' ∧ T ⊆ T' ∧ AuxSet K g P T' Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeConditions"]
+    m1["Tori"]
+    m2["AuxiliaryPrimes"]
+    m3["Basic"]
+    m4["Tame"]
+    m5["TorusCoordinates"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[Tori.PrimeConditions](PrimeConditions.lean) · [BoundaryPoints.Tori](../Tori.lean) · [SelmerGroups.AuxiliaryPrimes](../../SelmerGroups/AuxiliaryPrimes.lean) · [Representations.Basic](../../SelmerGroups/Representations/Basic.lean) · [BoundaryPoints.Tame](../Tame.lean) · [Measures.TorusCoordinates](../../Algebra/Measures/TorusCoordinates.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tori.lean | 1 | [Tori/PrimeConditions](PrimeConditions.lean) → [BoundaryPoints/Tori](../Tori.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [FrobeniusCongruenceCriterion](FrobeniusCongruen
 
 [DecompositionInertia/FrobeniusCongruenceCriterion](FrobeniusCongruenceCriterion.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusCongruenceCriterion.lean](FrobeniusCongruenceCriterion.lean#L7) at line 7
+## Statement of `_root_.ValuationSubring.mem_center_iff`
 
-~~~lean
-theorem ValuationSubring.isFrobeniusAt_of_forall_smul_sub_pow_mem
-~~~
+In this directory, [DecompositionInertia.InertiaFieldDiscreteValuation](InertiaFieldDiscreteValuation.lean#L341) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaFromPrimeIdeal.lean](InertiaFromPrimeIdeal.lean#L6) at line 6
+- $\lbrace b : \mathbf{N1} \thinspace \mathbb{Z} \thinspace ( \mathbf{N2} \thinspace \mathbb{Q} ) \rbrace$
 
-~~~lean
-theorem ValuationSubring.exists_liesOverPrime_mem_inertiaSubgroupIn (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [𝔔.IsMaximal] {q : ℕ} (hq : q.Prime) (hq𝔔 : (q : integralClosure ℤ (AlgebraicClos…
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`, $\mathbf{N2}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+b \in A . \mathsf{center} \leftrightarrow A . \mathsf{valuation} \thinspace b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ValuationSubring.mem_center_iff
+    {b : integralClosure ℤ (AlgebraicClosure ℚ)} :
+    b ∈ A.center ↔ A.valuation b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["InertiaField<br/>DiscreteValuation"]
+    m2["Statements"]
+    m3["Ramification"]
+    m4["InertiaField"]
+    m5["ValuationRing<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [DecompositionInertia.InertiaFieldDiscreteValuation](InertiaFieldDiscreteValuation.lean) · [Compatibility.Statements](../../../../../ForMathlib/Compatibility/Statements.lean) · [FreyCurve.Ramification](../../../Definitions/FreyCurve/Ramification.lean) · [CanonicalLifts.InertiaField](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/InertiaField.lean) · [AbelianSchemes.ValuationRingHomomorphisms](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/ValuationRingHomomorphisms.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [DecompositionInertia/FrobeniusCongruenceCriterion](FrobeniusCongruenceCriterion.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
 | Henselian | 1 | [DecompositionInertia/DecompositionRestrictionSurjective](DecompositionRestrictionSurjective.lean) → [Henselian/HenselianDiscreteSubextension](../Henselian/HenselianDiscreteSubextension.lean) |
 | Proofs | 1 | [DecompositionInertia/FrobeniusOnRootsOfUnity](FrobeniusOnRootsOfUnity.lean) → [WeierstrassTateModule/DeterminantFrobenius](../../../Proofs/WeierstrassTateModule/DeterminantFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [TestFunctions/Main](Main.lean) → [MarkedExtensions/Main](../Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L162) at line 162
+## Statement of `exists_pow_fixes_of_relation`
 
-~~~lean
-theorem layersAreSpread_of_classesSeparated (sp : ProPGrothendieck.MarkedExtensions₂.CompactActionBlocks) (se : ProPGrothendieck.MarkedExtensions₂.CompactFamilyClassesSeparated) (vp : ProPGrothendieck.M…
-~~~
+In this directory, [TestFunctions.Main](Main.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : G )$
+
+- $( t : \mathsf{Fin} \thinspace j \to F )$
+
+- $( h : \mathbf{N1} \thinspace \mathsf{ac} \thinspace D \thinspace j \thinspace ( \mathsf{ac} \thinspace z \thinspace \circ t ) \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `permuteActTranslateSetoid`.
+
+The conclusion is
+
+$$
+\exists d \in D , \exists n , 0 \lt n \land \forall u \thinspace v , \mathsf{ac} \thinspace ( ( d \cdot z )^{n} ) \thinspace ( ( t \thinspace u )^{-1} \cdot t \thinspace v ) = ( t \thinspace u )^{-1} \cdot t \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_fixes_of_relation
+    (z : G)
+    (t : Fin j → F)
+    (h : permuteActTranslateSetoid ac D j (ac z ∘ t) t) :
+    ∃ d ∈ D, ∃ n, 0 < n ∧ ∀ u v, ac ((d * z) ^ n) ((t u)⁻¹ * t v) = (t u)⁻¹ * t v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClopenClassStatements"]
+    m1["TestFunctions.Main"]
+    m2["MarkedExtensions.Main"]
+    m3["UnipotentPartStatements"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MarkedExtensions.ClopenClassStatements](../ClopenClassStatements.lean) · [TestFunctions.Main](Main.lean) · [MarkedExtensions.Main](../Main.lean) · [MarkedExtensions.UnipotentPartStatements](../UnipotentPartStatements.lean) · [Assembly.Part04](../../IrreducibleLayers/InertiaAction/Assembly/Part04.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TestFunctions/Main](Main.lean) → [MarkedExtensions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

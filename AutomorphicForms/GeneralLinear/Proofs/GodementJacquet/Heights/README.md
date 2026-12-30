@@ -16,17 +16,47 @@ One exit from this directory is [Adelic](Adelic.lean), imported by [EisensteinSu
 
 [Heights/Adelic](Adelic.lean) → [HeightBounds/ScaledUnipotentCompact](../../EisensteinSums/HeightBounds/ScaledUnipotentCompact.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Adelic.lean](Adelic.lean#L201) at line 201
+## Statement of `P_inv`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → AllBlockMatrixIdentities → St_ht := by
-~~~
+In this directory, [Heights.Adelic](Adelic.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleNorm.lean](IdeleNorm.lean#L102) at line 102
+- $( g : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem ideleLogNorm_inv₂ (L : IdeleLogNormProperties k) (a : (Ad k)ˣ) : ln a⁻¹ = - ln a := by
-~~~
+The conclusion is
+
+$$
+\mathsf{FiniteHeight}_{3} \thinspace g^{-1} = \mathsf{FiniteHeight}_{3} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_inv
+    (g : G k n) :
+    FiniteHeight₃ g⁻¹ = FiniteHeight₃ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixNorms"]
+    m1["Adelic"]
+    m2["ScaledUnipotentCompact"]
+    m3["Continuity"]
+    m4["DifferenceBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heights.MatrixNorms](MatrixNorms.lean) · [Heights.Adelic](Adelic.lean) · [HeightBounds.ScaledUnipotentCompact](../../EisensteinSums/HeightBounds/ScaledUnipotentCompact.lean) · [EulerFactorization.Continuity](../../GammaMultiplicativity/EulerFactorization/Continuity.lean) · [GaugeBounds.DifferenceBound](../../GammaMultiplicativity/GaugeBounds/DifferenceBound.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 4 | [Heights/Adelic](Adelic.lean) → [EulerFactorization/Continuity](../../GammaMultiplicativity/EulerFactorization/Continuity.lean) |
 | ArchimedeanConverse | 2 | [Heights/SimpleRootBound](SimpleRootBound.lean) → [WhittakerGauge/RealPlaces](../../ArchimedeanConverse/WhittakerGauge/RealPlaces.lean) |
 | EigenvectorFromZeros | 1 | [Heights/Adelic](Adelic.lean) → [WhittakerSupport/LocalFactorBound](../../EigenvectorFromZeros/WhittakerSupport/LocalFactorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

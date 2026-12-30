@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [Patching/Statement](Statement.lean) → [Polarisable/Main](../Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L977) at line 977
+## Statement of `mem_K`
 
-~~~lean
-theorem conjSelfDual_of_satake_conjPlace_eq_inv {N : ℕ} (hN : 0 < N) {R : Rep N (Ol p)} (hR : IsRep (Gal k) R) (hss : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen R))
-~~~
+In this directory, [Patching.QuadraticFields](QuadraticFields.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticFields.lean](QuadraticFields.lean#L501) at line 501
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem qF : QuadraticStepExistence := by
-~~~
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( \mathsf{Kd} \thinspace k \thinspace \delta ) \leftrightarrow g \thinspace \delta = \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_K
+    {g : G}
+    (hg : g ∈ Gal k) :
+    g ∈ Gal (Kd k δ) ↔ g δ = δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["QuadraticFields"]
+    m2["ArtinCharacters"]
+    m3["QuadraticExtensions"]
+    m4["RamifiedCharacter"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Patching.Statement](Statement.lean) · [Patching.QuadraticFields](QuadraticFields.lean) · [HeckeCharacters.ArtinCharacters](../../ClassFieldTheory/HeckeCharacters/ArtinCharacters.lean) · [GeneralLinearGroups.QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) · [Patching.RamifiedCharacter](RamifiedCharacter.lean) · [Polarisable.Main](../Polarisable/Main.lean)
 
 ## Files here
 
@@ -95,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingOverCMFields | 9 | [Patching/PowerSeriesQuotients](PowerSeriesQuotients.lean) → [LiftingOverCMFields/LiftingTheorem](../LiftingOverCMFields/LiftingTheorem.lean) |
 | AutomorphicForms | 7 | [Patching/RamifiedCharacter](RamifiedCharacter.lean) → [UnitaryEndoscopy/RankOneForms](../../AutomorphicForms/UnitaryEndoscopy/RankOneForms.lean) |
 | LiftingAnyWeight | 7 | [Patching/PowerSeriesQuotients](PowerSeriesQuotients.lean) → [LiftingAnyWeight/MonodromyLifting](../LiftingAnyWeight/MonodromyLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

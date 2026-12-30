@@ -16,17 +16,48 @@ One exit from this directory is [KernelEulerProduct](KernelEulerProduct.lean), i
 
 [ZetaIntegrals/KernelEulerProduct](KernelEulerProduct.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelEulerProduct.lean](KernelEulerProduct.lean#L188) at line 188
+## Statement of `exists_off`
 
-~~~lean
-theorem s_factor (hloc : St_local) (hcl : St_class) (hkv : GodementJacquetKernelStatement) (heu : St_euler) (hun : St_unram) : St_factor := by
-~~~
+In this directory, [ZetaIntegrals.KernelIntegrability](KernelIntegrability.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries.lean](PowerSeries.lean#L129) at line 129
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-theorem s_only : St_only := by
-~~~
+- $( h : G \thinspace \mathbb{Q} \thinspace r )$
+
+The conclusion is
+
+$$
+\exists T , h \in \mathsf{unitsOff} \thinspace r \thinspace T \land S \subseteq T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_off
+    (S : Finset (Pl ℚ))
+    (h : G ℚ r) :
+    ∃ T, h ∈ unitsOff r T ∧ S ⊆ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquetKernels"]
+    m1["KernelIntegrability"]
+    m2["KernelBounds"]
+    m3["PowerSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaIntegrals.GodementJacquetKernels](GodementJacquetKernels.lean) · [ZetaIntegrals.KernelIntegrability](KernelIntegrability.lean) · [CircleMethodConverse.KernelBounds](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/KernelBounds.lean) · [ZetaIntegrals.PowerSeries](PowerSeries.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [ZetaIntegrals/KernelEulerProduct](KernelEulerProduct.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

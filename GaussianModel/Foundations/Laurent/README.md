@@ -16,17 +16,47 @@ One exit from this directory is [OperatorCorrespondence/InfiniteProducts](Operat
 
 [OperatorCorrespondence/InfiniteProducts](OperatorCorrespondence/InfiniteProducts.lean) → [GaloisCovers/InfiniteProducts](../../QuaternionForms/GlobalCurve/GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [OperatorCorrespondence/InfiniteProducts.lean](OperatorCorrespondence/InfiniteProducts.lean#L135) at line 135
+## Statement of `exists_unit_regular`
 
-~~~lean
-theorem hasProducts_generated {I : Type*} [Nonempty I] {x : I → Op L} (p : k.HasPackings) (l : k ≤ generated x) (c : ∀ (g : Sym) i, g • x i ∈ Set.range x)
-~~~
+In this subtree, [OperatorsAndLabels.RankComparison](OperatorsAndLabels/RankComparison.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Series/Ultrapower.lean](Series/Ultrapower.lean#L128) at line 128
+- $( x : R )$
 
-~~~lean
-theorem map_comp_reindex : (map V φ).comp (reindex f h) = (reindex f h).comp (map U φ) := hom_ext (by simp)
-~~~
+The conclusion is
+
+$$
+\exists u , \mathsf{IsUnit} \thinspace u \land x \cdot u \cdot x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit_regular
+    (x : R) :
+    ∃ u, IsUnit u ∧ x * u * x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorField"]
+    m1["RankComparison"]
+    m2["Matrix"]
+    m3["Completion"]
+    m4["Modules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OperatorsAndLabels.OperatorField](OperatorsAndLabels/OperatorField.lean) · [OperatorsAndLabels.RankComparison](OperatorsAndLabels/RankComparison.lean) · [OperatorCorrespondence.Matrix](OperatorCorrespondence/Matrix.lean) · [Series.Completion](Series/Completion.lean) · [Converse.Modules](OperatorCorrespondence/Converse/Modules.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 22 | [Poisson/Main](Poisson/Main.lean) → [Spin/ClassFunctionRank](../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean) |
 | Ramanujan | 16 | [OperatorCorrespondence/OperatorField](OperatorCorrespondence/OperatorField.lean) → [Spaces/Rank](../../Ramanujan/Field/Spaces/Rank.lean) |
 | SteinbergRankThree | 16 | [OperatorCorrespondence/OperatorField](OperatorCorrespondence/OperatorField.lean) → [Isogeny/Main](../../SteinbergRankThree/LineBundles/Isogeny/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

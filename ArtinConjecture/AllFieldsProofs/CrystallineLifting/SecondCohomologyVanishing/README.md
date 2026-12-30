@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [SecondCohomologyVanishing/Main](Main.lean) → [CrystallineLift/SecondCohomology](../../DeformationComponents/CrystallineLift/SecondCohomology.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `cs`
 
-~~~lean
-theorem kills_one (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (E : PField p) [FiniteDimensional ℚ_[p] E]
-~~~
+In this directory, [SecondCohomologyVanishing.FiniteCoefficients](FiniteCoefficients.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseLimit.lean](InverseLimit.lean#L85) at line 85
+- $( K : \mathsf{LimitField} \thinspace p )$
 
-~~~lean
-theorem kills (hres : Finite (R ⧸ maximalIdeal R)) (hp : (p : R) ∈ maximalIdeal R) (i : ℤ_[p] →+* R)
-~~~
+- $( w : \mathsf{Place} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{CompactSpace} \thinspace ( \mathsf{Tate} . \mathsf{Loc} \thinspace K . \mathsf{toSubgroup} \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cs
+    (K : LimitField p)
+    (w : Place p) :
+    CompactSpace (Tate.Loc K.toSubgroup w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TatePairingDefs"]
+    m1["FiniteCoefficients"]
+    m2["GlobalDuality"]
+    m3["Reciprocity"]
+    m4["InverseLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.TatePairingDefs](../../../SolubleLayers/SelmerGroups/Duality/TatePairingDefs.lean) · [SecondCohomologyVanishing.FiniteCoefficients](FiniteCoefficients.lean) · [PoitouTate.GlobalDuality](../../../SolubleLayers/SelmerGroups/PoitouTate/GlobalDuality.lean) · [Selmer.Reciprocity](../../../SolubleLayers/SelmerGroups/Selmer/Reciprocity.lean) · [SecondCohomologyVanishing.InverseLimit](InverseLimit.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [SecondCohomologyVanishing/Main](Main.lean) → [CrystallineLift/SecondCohomology](../../DeformationComponents/CrystallineLift/SecondCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

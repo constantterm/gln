@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurvesA
 
 [ThetaSectionDimension/Main](Main.lean) → [CurvesAndJacobians/Main](../../Assembly/CurvesAndJacobians/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_mul_eq_mul_add_one_of_coprime`
 
-~~~lean
-theorem theta_section_dimension_of_premises (hPp : MultiplicationByIntegerProperty) (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hS2 : S2) (hS3 : S3)
-~~~
+In this directory, [ThetaSectionDimension.Eigenspaces](Eigenspaces.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedPullbacks.lean](TwistedPullbacks.lean#L36) at line 36
+- $( m \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem finrank_span_sections_mono (hS0a : S0a) (hS0b : S0b) (hS0d : S0d) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω)
-~~~
+- $( \mathsf{hm} : 2 \le m )$
+
+- $( \mathsf{hcop} : \mathsf{Nat} . \mathsf{Coprime} \thinspace m \thinspace n )$
+
+The conclusion is
+
+$$
+\exists u \thinspace q : \mathbb{N} , n \cdot u = m \cdot q + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_mul_add_one_of_coprime
+    (m n : ℕ)
+    (hm : 2 ≤ m)
+    (hcop : Nat.Coprime m n) :
+    ∃ u q : ℕ, n * u = m * q + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenfunction<br/>Independence"]
+    m1["Eigenspaces"]
+    m2["PullbackInjective"]
+    m3["TorsionPairing<br/>Nondegenerate"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaSectionDimension.EigenfunctionIndependence](EigenfunctionIndependence.lean) · [ThetaSectionDimension.Eigenspaces](Eigenspaces.lean) · [ThetaSectionDimension.PullbackInjective](PullbackInjective.lean) · [ThetaSectionDimension.TorsionPairingNondegenerate](TorsionPairingNondegenerate.lean) · [ThetaSectionDimension.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaSectionDimension/Main](Main.lean) → [CurvesAndJacobians/Main](../../Assembly/CurvesAndJacobians/Main.lean) |
 | MinimalSubspace | 1 | [ThetaSectionDimension/TwistedPullbacks](TwistedPullbacks.lean) → [MinimalSubspace/SectionBasis](../MinimalSubspace/SectionBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

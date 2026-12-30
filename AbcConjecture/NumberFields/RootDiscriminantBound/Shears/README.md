@@ -16,17 +16,45 @@ One exit from this directory is [PrimePowerShear](PrimePowerShear.lean), importe
 
 [Shears/PrimePowerShear](PrimePowerShear.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimePowerShear.lean](PrimePowerShear.lean#L62) at line 62
+## Statement of `eps_nonneg`
 
-~~~lean
-theorem stepMoveOf : StepMoveOf := by
-~~~
+In this directory, [Shears.SharpLifts](SharpLifts.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowExchange.lean](RowExchange.lean#L107) at line 107
+- $( L : \mathsf{LiftScale} \thinspace A \thinspace n )$
 
-~~~lean
-theorem swapAtOf : SwapAtOf := by
-~~~
+The conclusion is
+
+$$
+0 \le L . \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps_nonneg
+    (L : LiftScale A n) :
+    0 ≤ L.ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerVariables.Main"]
+    m1["SharpLifts"]
+    m2["StageHypotheses"]
+    m3["RootDiscriminant<br/>Bound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegerVariables.Main](../../Effective/IntegerVariables/Main.lean) · [Shears.SharpLifts](SharpLifts.lean) · [RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [Shears/PrimePowerShear](PrimePowerShear.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

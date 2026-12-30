@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [DegreeOneDivisor/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `divisor_deg_sub₆`
 
-~~~lean
-theorem existsDivisorDegreeOne_of (hBase : Base) : ExistsDivisorDegreeOne := by
-~~~
+In this directory, [DegreeOneDivisor.DegreeLemmas](DegreeLemmas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeLemmas.lean](DegreeLemmas.lean#L25) at line 25
+- $( D \thinspace E : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem nonempty_place_of_isFunField₂ (hB : FunctionFieldBasicProperties ka K) (hF : B.IsFunField ka K) : Nonempty (B.HPlace ka K) := by
-~~~
+The conclusion is
+
+$$
+B . \mathsf{HDiv} . \mathsf{deg} \thinspace ( D - E ) = D . \mathsf{deg} - E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_sub₆
+    (D E : B.HDiv ka K) :
+    B.HDiv.deg (D - E) = D.deg - E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorsAndWeil<br/>Differentials"]
+    m1["DegreeLemmas"]
+    m2["Defs"]
+    m3["Main"]
+    m4["PolarDivisor"]
+    m5["PlaceDegreeDivides"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldIdeles.DivisorsAndWeilDifferentials](../../Adeles/FunctionFieldIdeles/DivisorsAndWeilDifferentials.lean) · [DegreeOneDivisor.DegreeLemmas](DegreeLemmas.lean) · [HeckeRationality.Defs](../../LFunctions/HeckeRationality/Defs.lean) · [DegreeOneDivisor.Main](Main.lean) · [ConstantExtension.PolarDivisor](../ConstantExtension/PolarDivisor.lean) · [ConstantFieldExtension.PlaceDegreeDivides](../../TraceFormula/ConstantFieldExtension/PlaceDegreeDivides.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 3 | [DegreeOneDivisor/DegreeLemmas](DegreeLemmas.lean) → [ConstantExtension/PolarDivisor](../ConstantExtension/PolarDivisor.lean) |
 | Assembly | 1 | [DegreeOneDivisor/Main](Main.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
 | LFunctions | 1 | [DegreeOneDivisor/Main](Main.lean) → [ArtinInduction/Main](../../LFunctions/ArtinInduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

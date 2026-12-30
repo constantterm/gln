@@ -16,17 +16,55 @@ One exit from this directory is [UnramifiedRoots](UnramifiedRoots.lean), importe
 
 [ProjectiveLine/UnramifiedRoots](UnramifiedRoots.lean) → [PlaceStabilisers/DecompositionImage](../../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedRoots.lean](UnramifiedRoots.lean#L90) at line 90
+## Statement of `mem_fixedField_iff_lineAction`
 
-~~~lean
-theorem root_fixed_of_stabilizes_place {O : ValuationSubring (RatFuncAlgClosure p)} (hk : ∀ c, cst p c ∈ O) {δ : RatFuncAbsGaloisGroup p} (hδ : Ine p O δ) {r : RatFuncAlgClosure p} {N : ℕ}
-~~~
+In this directory, [ProjectiveLine.Embedding](Embedding.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnRoots.lean](ActionOnRoots.lean#L79) at line 79
+- $( \mathsf{hE} : T . E = \top )$
 
-~~~lean
-theorem lineAction_padic_pow_root (hE : T.E = ⊤) {e : Multiplicative ℤ_[p] →* X.F} (he : Continuous e) {s : T.KK} {k : ℕ} (h u : ℤ_[p])
-~~~
+- $( V : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( z : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+z \in T . M \thinspace V \leftrightarrow \forall d \in V , \mathsf{lnA} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_iff_lineAction
+    (hE : T.E = ⊤)
+    (V : Subgroup X.F)
+    (z : T.KK) :
+    z ∈ T.M V ↔ ∀ d ∈ V, lnA T hE d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnRoots"]
+    m1["Embedding"]
+    m2["CuspClassCount"]
+    m3["Main"]
+    m4["RatiosAgree"]
+    m5["PowerRootsAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveLine.ActionOnRoots](ActionOnRoots.lean) · [ProjectiveLine.Embedding](Embedding.lean) · [CappedGroupWeights.CuspClassCount](../../GenusZeroAndOpenSubgroups/CappedGroupWeights/CuspClassCount.lean) · [ProjectiveLine.Main](Main.lean) · [MultiplicityOne.RatiosAgree](../../GenusBound/MultiplicityOne/RatiosAgree.lean) · [Conclusion.PowerRootsAtPlace](../../GenusBound/Conclusion/PowerRootsAtPlace.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 2 | [ProjectiveLine/Embedding](Embedding.lean) → [MultiplicityOne/RatiosAgree](../../GenusBound/MultiplicityOne/RatiosAgree.lean) |
 | HodgeTateWeights | 2 | [ProjectiveLine/Places](Places.lean) → [EigensectionCount/LineField](../../HodgeTateWeights/EigensectionCount/LineField.lean) |
 | CoordinateOnTheLine | 1 | [ProjectiveLine/Embedding](Embedding.lean) → [CoordinateOnTheLine/Preliminaries](../CoordinateOnTheLine/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

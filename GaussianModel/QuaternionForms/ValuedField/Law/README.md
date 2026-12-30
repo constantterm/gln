@@ -16,17 +16,47 @@ One exit from this directory is [Fraction](Fraction.lean), imported by [Disc/Pot
 
 [Law/Fraction](Fraction.lean) → [Potential/Harnack](../../Disc/Potential/Harnack.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fraction.lean](Fraction.lean#L74) at line 74
+## Statement of `exists_inverse_int`
 
-~~~lean
-theorem le_of_forall_ofReal {x y : ℝ≥0∞} (h : ∀ ε : ℝ, 0 < ε → x ≤ y + .ofReal ε + .ofReal ε) : x ≤ y :=
-~~~
+In this directory, [Law.Fraction](Fraction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tensor.lean](Tensor.lean#L183) at line 183
+- $( a : E )$
 
-~~~lean
-theorem exists_within_mean (l : s < r) (l' : r < s') : ∃ a : E, Within s s' a ∧ mean a = r := by
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace d , 0 \le v \thinspace b \land 0 \le v \thinspace d \land ( a + b ) \cdot d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse_int
+    (a : E) :
+    ∃ b d, 0 ≤ v b ∧ 0 ≤ v d ∧ (a + b) * d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["Fraction"]
+    m2["Results"]
+    m3["Additivity"]
+    m4["Harnack"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Law.Length](Length.lean) · [Law.Fraction](Fraction.lean) · [Residue.Results](../Residue/Results.lean) · [Law.Additivity](Additivity.lean) · [Potential.Harnack](../../Disc/Potential/Harnack.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConvergenceInMeasure | 1 | [Law/Results](Results.lean) → [ConvergenceInMeasure/Metric](../ConvergenceInMeasure/Metric.lean) |
 | Disc | 1 | [Law/Fraction](Fraction.lean) → [Potential/Harnack](../../Disc/Potential/Harnack.lean) |
 | FormsAsCovers | 1 | [Law/Tensor](Tensor.lean) → [Embedding/Toeplitz](../../../FormsAsCovers/ShtukaSquare/ThickPoint/Embedding/Toeplitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

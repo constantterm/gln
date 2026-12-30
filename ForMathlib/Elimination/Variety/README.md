@@ -16,17 +16,49 @@ One exit from this directory is [Noether](Noether.lean), imported by [ForMathlib
 
 [Variety/Noether](Noether.lean) → [Birational/Growth](../../Birational/Growth.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Noether.lean](Noether.lean#L166) at line 166
+## Statement of `exists_forall_aeval_comp_eq_zero`
 
-~~~lean
-theorem exists_monic_forall_aeval_eq_zero_iff_dvd [IsDomain A] {y : ι → A}
-~~~
+In this directory, [Variety.Perron](Perron.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Perron.lean](Perron.lean#L177) at line 177
+- $( e : \tau \to \kappa )$
 
-~~~lean
-theorem krull_principal_ideal {k L Ω ι : Type} [Field k] [Field L] [Field Ω] [Algebra k L]
-~~~
+Here $\mathbf{N1}$ denotes `IsIteratedSection`.
+
+The conclusion is
+
+$$
+\exists \Delta \in \mathsf{smallPolysOver} \thinspace ( \sigma \thinspace ( s + 8 ) ) \thinspace S \thinspace \tau , \Delta \ne 0 \land \forall w : \kappa \to L , ( \mathsf{RingHom} . \mathsf{ker} \thinspace ( \mathsf{aeval} \thinspace w ) ) . \mathbf{N1} \thinspace l \to \mathsf{aeval} \thinspace ( w \thinspace \circ e ) \thinspace \Delta = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_aeval_comp_eq_zero
+    (e : τ → κ) :
+    ∃ Δ ∈ smallPolysOver (σ (s + 8)) S τ, Δ ≠ 0 ∧ ∀ w : κ → L, (RingHom.ker (aeval w)).IsIteratedSection l → aeval (w ∘ e) Δ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Noether"]
+    m1["Perron"]
+    m2["Cramer"]
+    m3["Specialization"]
+    m4["SameSmallRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Variety.Noether](Noether.lean) · [Variety.Perron](Perron.lean) · [Ideal.Cramer](../Ideal/Cramer.lean) · [Point.Specialization](../../Field/Point/Specialization.lean) · [Elimination.SameSmallRelations](../SameSmallRelations.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SameSmallRelations.lean | 2 | [Variety/Noether](Noether.lean) → [Elimination/SameSmallRelations](../SameSmallRelations.lean) |
 | Birational | 1 | [Variety/Noether](Noether.lean) → [Birational/Growth](../../Birational/Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

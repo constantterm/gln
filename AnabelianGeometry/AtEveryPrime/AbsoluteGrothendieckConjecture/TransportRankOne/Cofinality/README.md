@@ -16,17 +16,57 @@ One exit from this directory is [WeightOneKernel](WeightOneKernel.lean), importe
 
 [Cofinality/WeightOneKernel](WeightOneKernel.lean) → [ModulesAndCusps/KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightOneKernel.lean](WeightOneKernel.lean#L79) at line 79
+## Statement of `exists_mem_ab_eq₄_atEveryPrime`
 
-~~~lean
-theorem Y_anti_atEveryPrime {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} (hM : M.IsFull) (hM' : M'.IsFull) (hle : M'.V ≤ M.V)
-~~~
+In this directory, [Cofinality.WeightOneKernel](WeightOneKernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeisenbergPart01.lean](HeisenbergPart01.lean#L20) at line 20
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem heisenberg_invariantCharacterReduction_holds_atEveryPrime : HeisenbergInvariantCharacterReductionAtEveryPrime p := by
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₄_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.Cofinality.WeightOneKernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.Cofinality.WeightOneKernel"]
+    m3["CrossedHomomorphism"]
+    m4["QuotientCharacters"]
+    m5["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [Cofinality.WeightOneKernel](WeightOneKernel.lean) · [Cofinality.WeightOneKernel](../../../../AbsoluteGrothendieckConjecture/TransportRankOne/Cofinality/WeightOneKernel.lean) · [FoxKernel.CrossedHomomorphism](FoxKernel/CrossedHomomorphism.lean) · [FoxKernel.QuotientCharacters](FoxKernel/QuotientCharacters.lean) · [FoxKernel.WeightZero](FoxKernel/WeightZero.lean)
 
 ## Subdirectories
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [Cofinality/HeisenbergPart01](HeisenbergPart01.lean) → [PeriodMapRank/InvariantCharacter](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/InvariantCharacter.lean) |
 | HomologyCharacter | 1 | [Cofinality/HeisenbergPart01](HeisenbergPart01.lean) → [AbelRelation/InvariantCharacter](../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/InvariantCharacter.lean) |
 | TowerBranchPoint | 1 | [Cofinality/WeightOneKernel](WeightOneKernel.lean) → [ModulesAndCusps/KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

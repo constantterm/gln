@@ -16,17 +16,46 @@ One exit from this directory is [Fibre/Forms](Fibre/Forms.lean), imported by [Ca
 
 [Fibre/Forms](Fibre/Forms.lean) → [CoveringMap/AlgebraicReading](../CoveringMap/AlgebraicReading.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fibre/Forms.lean](Fibre/Forms.lean#L242) at line 242
+## Statement of `unique`
 
-~~~lean
-theorem rank_value (h : f ∈ 𝒴.forms.forms D) (o : Off 𝒴.sites f) : (𝒴.value f).rank = 𝒴.mean fun x => (f x).rank := by
-~~~
+In this subtree, [FarFunctional.CommonMarkedRing](FarFunctional/CommonMarkedRing.lean#L49) gives the following theorem. Section variables and instances remain in scope.
 
-From [Fibre/Basic.lean](Fibre/Basic.lean#L180) at line 180
+The conclusion is
 
-~~~lean
-theorem tendsto (h : Goes V a b) (s t) : Tendsto (fun i => lenIn (s * M i) (t * M i) (a i) / M i) 𝒰 (𝓝 (lenIn s t b)) := by
-~~~
+$$
+L . \mathsf{Lim} \thinspace a \thinspace f \to L . \mathsf{Lim} \thinspace a \thinspace g \to f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique :
+    L.Lim a f → L.Lim a g → f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CommonMarkedRing"]
+    m2["Gauge"]
+    m3["NonSplitting"]
+    m4["ImageConvergence"]
+    m5["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fibre.Basic](Fibre/Basic.lean) · [FarFunctional.CommonMarkedRing](FarFunctional/CommonMarkedRing.lean) · [FarFunctional.Gauge](FarFunctional/Gauge.lean) · [Connectedness.NonSplitting](Connectedness/NonSplitting.lean) · [FarFunctional.ImageConvergence](FarFunctional/ImageConvergence.lean) · [Cox.Limit](../RationalModel/Cox/Limit.lean)
 
 ## Subdirectories
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Atoms | 4 | [Graph/GaussPositions](Graph/GaussPositions.lean) → [Atoms/Defs](../Atoms/Defs.lean) |
 | Purity | 4 | [Connectedness/NonSplitting](Connectedness/NonSplitting.lean) → [Lech/Kernels](../Purity/Lech/Kernels.lean) |
 | CoveringMap | 3 | [Fibre/Forms](Fibre/Forms.lean) → [CoveringMap/AlgebraicReading](../CoveringMap/AlgebraicReading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

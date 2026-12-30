@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SolvableLayers/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `map_mem_sqrtField`
 
-~~~lean
-theorem ArtinGalois.BNodes32.mainExistenceOfLayers_holds : ArtinGalois.BNodes32.MainExistenceOfLayers := by
-~~~
+In this directory, [SolvableLayers.QuadraticFieldAbelian](QuadraticFieldAbelian.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotallyRealSubfield.lean](TotallyRealSubfield.lean#L37) at line 37
+- $( a : \mathbb{Q} )$
 
-~~~lean
-theorem exists_datum_totallyReal_subfield (L0 K0 : Fld) (hL0 : FinGal L0) (hK : K0 ≤ L0) (hLay : ArtinGalois.Aut.Layer K0) (l3 : ℕ)
-~~~
+The conclusion is
+
+$$
+\forall g : \mathsf{AbsGaloisRat} , \forall x \in \mathsf{sqrtF} \thinspace a , g \thinspace x \in \mathsf{sqrtF} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_sqrtField
+    (a : ℚ) :
+    ∀ g : AbsGaloisRat, ∀ x ∈ sqrtF a, g x ∈ sqrtF a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitPrimes"]
+    m1["QuadraticFieldAbelian"]
+    m2["TotallyReal"]
+    m3["QuadraticRamification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SolvableLayers.SplitPrimes](SplitPrimes.lean) · [SolvableLayers.QuadraticFieldAbelian](QuadraticFieldAbelian.lean) · [SolvableLayers.TotallyReal](TotallyReal.lean) · [SolvableLayers.QuadraticRamification](QuadraticRamification.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SolvableLayers/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [StickelbergerWeight](StickelbergerWeight.lean),
 
 [FermatFibre/StickelbergerWeight](StickelbergerWeight.lean) → [ResiduallyIrreducible/StableLines](../ResiduallyIrreducible/StableLines.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StickelbergerWeight.lean](StickelbergerWeight.lean#L353) at line 353
+## Statement of `wb_eq_zero_or_eq_one`
 
-~~~lean
-theorem deRham_twist_cyclotomic_pow {n : ℕ} {k : Fld} {P : Ideal Zb} {R : Rep n (Ol l)} {M} (e : ℕ) (d : PadicHodge.deRhamWithHodgeTateWeights n l k P R M) :
-~~~
+In this directory, [FermatFibre.StickelbergerWeight](StickelbergerWeight.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphy.lean](Automorphy.lean#L521) at line 521
+- $( x : \mathsf{ZMod} \thinspace N )$
 
-~~~lean
-theorem seedOf : InitialAutomorphyReduction := fun stk C cc N l _ j J F ι pr h1 hl =>
-~~~
+The conclusion is
+
+$$
+\mathsf{wb} \thinspace N \thinspace x = 0 \lor \mathsf{wb} \thinspace N \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wb_eq_zero_or_eq_one
+    (x : ZMod N) :
+    wb N x = 0 ∨ wb N x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grothendieck<br/>QuasiUnipotence"]
+    m1["StickelbergerWeight"]
+    m2["RankTwoFibres"]
+    m3["EmbeddingExponents"]
+    m4["Weights"]
+    m5["StableLines"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DworkAutomorphy.GrothendieckQuasiUnipotence](../../AutomorphicForms/DworkAutomorphy/GrothendieckQuasiUnipotence.lean) · [FermatFibre.StickelbergerWeight](StickelbergerWeight.lean) · [DworkFamily.RankTwoFibres](../../EtaleCohomology/DworkFamily/RankTwoFibres.lean) · [FontaineMazurCompatibleSystems.EmbeddingExponents](../FontaineMazurCompatibleSystems/EmbeddingExponents.lean) · [FermatFibre.Weights](Weights.lean) · [ResiduallyIrreducible.StableLines](../ResiduallyIrreducible/StableLines.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PotentialAutomorphy | 1 | [FermatFibre/Automorphy](Automorphy.lean) → [PotentialAutomorphy/Main](../PotentialAutomorphy/Main.lean) |
 | ResiduallyIrreducible | 1 | [FermatFibre/StickelbergerWeight](StickelbergerWeight.lean) → [ResiduallyIrreducible/StableLines](../ResiduallyIrreducible/StableLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

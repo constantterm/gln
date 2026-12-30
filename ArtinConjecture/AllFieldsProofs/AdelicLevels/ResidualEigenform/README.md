@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [ResidualEigenform/Main](Main.lean) → [Count/ModularEigenform](../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `zd_comm`
 
-~~~lean
-theorem modEig_of (hD : SplitPlaceDecomposition) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) {p : ℕ} [Fact p.Prime] (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ)
-~~~
+In this directory, [ResidualEigenform.ResidualCharacter](ResidualCharacter.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model/Existence.lean](Model/Existence.lean#L489) at line 489
+- $( a \thinspace b : \Delta )$
 
-~~~lean
-theorem exists_coefficient_model (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) (κ : ℕ)
-~~~
+The conclusion is
+
+$$
+A . \mathsf{zd} \thinspace a \cdot A . \mathsf{zd} \thinspace b = A . \mathsf{zd} \thinspace b \cdot A . \mathsf{zd} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zd_comm
+    (a b : Δ) :
+    A.zd a * A.zd b = A.zd b * A.zd a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ResidualCharacter"]
+    m2["ResidualOperators"]
+    m3["ResidualEigenvector"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ResidualEigenform.Basic](Basic.lean) · [ResidualEigenform.ResidualCharacter](ResidualCharacter.lean) · [ResidualEigenform.ResidualOperators](ResidualOperators.lean) · [ResidualEigenform.ResidualEigenvector](ResidualEigenvector.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterCongruence | 2 | [Model/CharacterDefs](Model/CharacterDefs.lean) → [CharacterCongruence/Embeddings](../CharacterCongruence/Embeddings.lean) |
 | CharacterRationality | 2 | [Model/CharacterDefs](Model/CharacterDefs.lean) → [CharacterRationality/Main](../CharacterRationality/Main.lean) |
 | HighestWeightCharacter | 2 | [CharacterNorm/Main](Model/CharacterNorm/Main.lean) → [HighestWeightCharacter/Norm](../HighestWeightCharacter/Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

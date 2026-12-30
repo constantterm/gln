@@ -16,11 +16,47 @@ One exit from this directory is [LittlewoodRichardson/Proof/Rows](LittlewoodRich
 
 [Proof/Rows](LittlewoodRichardson/Proof/Rows.lean) → [SphericalFunctions/HallLittlewood](../../NumberTheory/SphericalFunctions/HallLittlewood.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LittlewoodRichardson/Proof/Rows.lean](LittlewoodRichardson/Proof/Rows.lean#L14) at line 14
+## Statement of `colLen_le_iff`
 
-~~~lean
-theorem card_eq_sum {lam : YoungDiagram} (h : lam.colLen 0 ≤ n) :
-~~~
+In this subtree, [Proof.Rows](LittlewoodRichardson/Proof/Rows.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \mathsf{lam} : \mathsf{YoungDiagram} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{lam} . \mathsf{colLen} \thinspace 0 \le n \leftrightarrow \mathsf{lam} . \mathsf{rowLen} \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem colLen_le_iff
+    {lam : YoungDiagram} :
+    lam.colLen 0 ≤ n ↔ lam.rowLen n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["HallLittlewood"]
+    m2["Cauchy"]
+    m3["Theorems"]
+    m4["Laurent"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Proof.Rows](LittlewoodRichardson/Proof/Rows.lean) · [SphericalFunctions.HallLittlewood](../../NumberTheory/SphericalFunctions/HallLittlewood.lean) · [SphericalFunctions.Cauchy](../../NumberTheory/SphericalFunctions/Cauchy.lean) · [SphericalFunctions.Theorems](../../NumberTheory/SphericalFunctions/Theorems.lean) · [SphericalFunctions.Laurent](../../NumberTheory/SphericalFunctions/Laurent.lean)
 
 ## Subdirectories
 
@@ -35,5 +71,3 @@ theorem card_eq_sum {lam : YoungDiagram} (h : lam.colLen 0 ≤ n) :
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 2 | [Proof/Rows](LittlewoodRichardson/Proof/Rows.lean) → [SphericalFunctions/HallLittlewood](../../NumberTheory/SphericalFunctions/HallLittlewood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

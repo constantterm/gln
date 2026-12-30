@@ -16,17 +16,47 @@ One exit from this directory is [Reformulation](Reformulation.lean), imported by
 
 [HodgeTate/Reformulation](Reformulation.lean) → [HasseWeil/Weights](../HasseWeil/Weights.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reformulation.lean](Reformulation.lean#L137) at line 137
+## Statement of `fil_eq_zero`
 
-~~~lean
-theorem artin_example (K : IntermediateField F (AlgebraicClosure F)) [FiniteDimensional F K] [IsGalois F K]
-~~~
+In this directory, [HodgeTate.Filtration](Filtration.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtration.lean](Filtration.lean#L219) at line 219
+- $\lbrace m : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem powers_iff (k : Fin r → ℤ) (w : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Fil} \thinspace e \thinspace \rho \thinspace m = \lbrace 0 \rbrace \leftrightarrow \forall d \in \mathsf{Fil} \thinspace e \thinspace \rho \thinspace m , d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_eq_zero
+    {m : ℤ} :
+    Fil e ρ m = {0} ↔ ∀ d ∈ Fil e ρ m, d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["Filtration"]
+    m2["Statement"]
+    m3["Examples"]
+    m4["Reformulation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeTate.LinearAlgebra](LinearAlgebra.lean) · [HodgeTate.Filtration](Filtration.lean) · [HodgeTateRange.Statement](../../Local/Periods/HodgeTateRange/Statement.lean) · [NonnegativeWeights.Examples](../NonnegativeWeights/Examples.lean) · [HodgeTate.Reformulation](Reformulation.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HasseWeil | 1 | [HodgeTate/Reformulation](Reformulation.lean) → [HasseWeil/Weights](../HasseWeil/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

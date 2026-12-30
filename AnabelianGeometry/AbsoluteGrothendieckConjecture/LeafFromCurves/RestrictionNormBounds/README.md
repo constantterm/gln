@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RestrictionNormBounds/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `powerSeries_scale_scale`
 
-~~~lean
-theorem curveSectionProperty_holds (p : ℕ) [Fact p.Prime] : CurveSectionProperty p := by
-~~~
+In this directory, [RestrictionNormBounds.Scaling](Scaling.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monomials.lean](Monomials.lean#L54) at line 54
+- $( a \thinspace b : K )$
 
-~~~lean
-theorem isRestricted_unitSeries_and_gaussNorm_le_one (hu : D.Pua) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) {a : padicRationalSpace p S.h}
-~~~
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{scale} \thinspace a \thinspace ( \mathsf{scale} \thinspace b \thinspace f ) = \mathsf{scale} \thinspace ( b \cdot a ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSeries_scale_scale
+    (a b : K)
+    (f : MvPowerSeries (Fin g) K) :
+    scale a (scale b f) = scale (b * a) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralSeries"]
+    m1["Scaling"]
+    m2["AdditiveTaylorMap"]
+    m3["OmegaSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RestrictionNormBounds.IntegralSeries](IntegralSeries.lean) · [RestrictionNormBounds.Scaling](Scaling.lean) · [RankOneTaylorMaps.AdditiveTaylorMap](../../MultiplicativeFormalGroupLeaf/RankOneTaylorMaps/AdditiveTaylorMap.lean) · [RestrictionNormBounds.OmegaSeries](OmegaSeries.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafFromCurvesAndDiscs.lean | 1 | [RestrictionNormBounds/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
 | TaylorCoefficients | 1 | [RestrictionNormBounds/Monomials](Monomials.lean) → [TaylorCoefficients/MultiplicationIterates](../TaylorCoefficients/MultiplicationIterates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

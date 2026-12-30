@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ChowRigidity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `functionsOver_bot_le_baseFunctionField`
 
-~~~lean
-theorem chow_rigidity_of_derivation_reduction (hAR : DerivationReductionStep) (hAv0 : LocalEquationProperties) (hKa0 : KodairaSpencerStatement) (hDr : LocalEquationAuxiliaryB) (hLeR : LocalEquationAuxil…
-~~~
+In this directory, [ChowRigidity.CommonCoordinates](CommonCoordinates.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedDivisor.lean](ReducedDivisor.lean#L28) at line 28
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem reducedRiemannRochSpanned_of (hGlB : RiemannRochBasisIndepReduction) (hGlK : PrincipalRiemannRochSpanDescent) (hKa0 : KodairaSpencerStatement) (hDe : DerivationStatement) :
-~~~
+- $( \mathsf{hC} : C . \mathsf{IsCurveModel} )$
+
+Here $\mathbf{N1}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N1} \thinspace \bot \le C . F_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionsOver_bot_le_baseFunctionField
+    (C : Cv K Ω)
+    (hC : C.IsCurveModel) :
+    C.FunctionSubfieldOver ⊥ ≤ C.F₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependenceBaseChange"]
+    m1["CommonCoordinates"]
+    m2["IntegralBasis"]
+    m3["Stability"]
+    m4["Independent<br/>ReductionBasis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChowRigidity.IndependenceBaseChange](IndependenceBaseChange.lean) · [ChowRigidity.CommonCoordinates](CommonCoordinates.lean) · [ChowRigidity.IntegralBasis](IntegralBasis.lean) · [DerivationExtension.Stability](../DerivationExtension/Stability.lean) · [DivisorSpecialization.IndependentReductionBasis](../DivisorSpecialization/IndependentReductionBasis.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ChowRigidity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | DerivationExtension | 1 | [ChowRigidity/CommonCoordinates](CommonCoordinates.lean) → [DerivationExtension/Stability](../DerivationExtension/Stability.lean) |
 | RiemannRochReduction | 1 | [ChowRigidity/CommonCoordinates](CommonCoordinates.lean) → [RiemannRochReduction/CommonDenominator](../RiemannRochReduction/CommonDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [JetsAtLongPoints/Main](Main.lean) → [LeafDensity/LatticeChart](../LatticeChart.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `zeta_mem`
 
-~~~lean
-theorem hasWindows [Countable F.I] {P : F.Chart} {Λ : Levels W} (d : Disjoint P.low.sites Λ.sites) {π : ∀ i, LocalRingAtPrime (F.p i)} {A B r} {T : F.K.Sub (Unit ⊕ Unit)} (ne : e ≠ 0)
-~~~
+In this directory, [JetsAtLongPoints.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( h : x . \mathsf{Apart} \thinspace y )$
 
-~~~lean
-def longJets (P : F.Chart) (A : F.Pt → F.K.Sub Unit) (e : Qbar) (m : ℕ) (g : G) : F.K.Res.Sub (Fin m) :=
-~~~
+Here $\mathbf{N1}$ denotes `integralSequences`.
+
+The conclusion is
+
+$$
+\mathsf{zeta} \thinspace y \thinspace x \in F . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeta_mem
+    (h : x.Apart y) :
+    zeta y x ∈ F.integralSequences
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedPoints"]
+    m1["Main"]
+    m2["ChangeOfBasis"]
+    m3["Mesh"]
+    m4["LatticeChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetsAtLongPoints.MarkedPoints](MarkedPoints.lean) · [JetsAtLongPoints.Main](Main.lean) · [ConservationLaw.ChangeOfBasis](../../../MainComponent/ConservationLaw/ChangeOfBasis.lean) · [LeafDensity.Mesh](../Mesh.lean) · [LeafDensity.LatticeChart](../LatticeChart.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jensen | 1 | [JetsAtLongPoints/Defs](Defs.lean) → [LargePrime/UpperBoundCost](../../Jensen/LargePrime/UpperBoundCost.lean) |
 | LatticeChart.lean | 1 | [JetsAtLongPoints/Main](Main.lean) → [LeafDensity/LatticeChart](../LatticeChart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

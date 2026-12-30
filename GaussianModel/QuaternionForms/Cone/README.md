@@ -16,17 +16,49 @@ One exit from this directory is [Covers](Covers.lean), imported by [QuaternionFo
 
 [Cone/Covers](Covers.lean) → [LocalFactors/ThetaCodeField](../LocalFactors/ThetaCodeField.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Covers.lean](Covers.lean#L89) at line 89
+## Statement of `Above.isOver`
 
-~~~lean
-theorem PreDisc.Obeys.exists_weilReal {Δ : Disc S} {Y} (h : Δ.Obeys Y) (l : Scaled.Line D) (bot : Y.H = ⊥) (im : Y.image (inertia D) = pin) :
-~~~
+In this directory, [Cone.GaloisExtensionPlaces](GaloisExtensionPlaces.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossingMeasureHypothesis.lean](CrossingMeasureHypothesis.lean#L59) at line 59
+- $( h : X . \mathsf{Above} \thinspace o \thinspace o_{0} )$
 
-~~~lean
-theorem exists_tower : ∃ (E : α.Extension (.prod GalQ)) (κ : Measure (Flow.prod GalQ)), Arithmetic E.β κ ∧
-~~~
+The conclusion is
+
+$$
+o . \mathsf{IsOver} \thinspace v \leftrightarrow o_{0} . \mathsf{IsOver} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Above.isOver
+    (h : X.Above o o₀) :
+    o.IsOver v ↔ o₀.IsOver v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicPlaces"]
+    m1["GaloisExtensionPlaces"]
+    m2["LocalGroups"]
+    m3["Theorems"]
+    m4["CrossingMeasure<br/>Hypothesis"]
+    m5["Compositum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cone.PeriodicPlaces](PeriodicPlaces.lean) · [Cone.GaloisExtensionPlaces](GaloisExtensionPlaces.lean) · [Statement.LocalGroups](../Statement/LocalGroups.lean) · [Cover.Theorems](../Cover/Theorems.lean) · [Cone.CrossingMeasureHypothesis](CrossingMeasureHypothesis.lean) · [Cone.Compositum](Compositum.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 5 | [Cone/ComplexPlace](ComplexPlace.lean) → [UnitQuaternionRepresentations/Complex](../Complements/Places/UnitQuaternionRepresentations/Complex.lean) |
 | WeilGroup | 3 | [Cone/Defs](Defs.lean) → [NumberFields/Defs](../WeilGroup/NumberFields/Defs.lean) |
 | PCurvature | 2 | [ExplicitFormula/GammaFactors](ExplicitFormula/GammaFactors.lean) → [Conjugation/Gamma](../../../PCurvature/Hull/Conjugation/Gamma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

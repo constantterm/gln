@@ -16,11 +16,67 @@ One exit from this directory is [Ring](Ring.lean), imported by [DeformationCompo
 
 [FramedLiftingRing/Ring](Ring.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ring.lean](Ring.lean#L126) at line 126
+## Statement of `one_of`
 
-~~~lean
-theorem exists_family (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (m N : ℕ) (I : Type) [Finite I] (E : PField p)
-~~~
+In this directory, [FramedLiftingRing.Ring](Ring.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( A : \mathbf{N2} . \mathbf{N3} \thinspace E )$
+
+- $\lbrace x : G \to \mathsf{Mat} \thinspace m \thinspace A . R \rbrace$
+
+- $( h : \mathsf{IsLift} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `LocalLiftingRing`, $\mathbf{N3}$ denotes `CompleteNoetherianLocalAlgebra`.
+
+The conclusion is
+
+$$
+x \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_of
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    {m : ℕ}
+    (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E)
+    {x : G → Mat m A.R}
+    (h : IsLift x) :
+    x 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Ring"]
+    m2["FramedBlocks"]
+    m3["TorsionLimits"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.Statements](../../DeformationComponents/Families/Statements.lean) · [FramedLiftingRing.Ring](Ring.lean) · [WeightChange.FramedBlocks](../../../../Reciprocity/RegularWeight/Families/WeightChange/FramedBlocks.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -46,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FramedLiftingRing/Ring](Ring.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

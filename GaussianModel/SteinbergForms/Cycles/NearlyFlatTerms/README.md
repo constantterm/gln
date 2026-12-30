@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifting/Absolute
 
 [NearlyFlatTerms/Defs](Defs.lean) → [AbsoluteField/BundleCombinations](../../Lifting/AbsoluteField/BundleCombinations.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L25) at line 25
+## Statement of `exists_squeezes`
 
-~~~lean
-structure Bridge where
-~~~
+In this directory, [NearlyFlatTerms.Compression](Compression.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingContraction.lean](PairingContraction.lean#L140) at line 140
+- $( y : Y . \mathsf{Valid} \thinspace F \thinspace U )$
 
-~~~lean
-theorem exists_path (le : k.GroundFieldLe F) (i : Integrable e) {s : G → G × G} (c : Continuous s) {Q : Cell G → Prop} (q : ∀ᶠ β in G.thin, Q β) (ws : List ℝ)
-~~~
+- $( n : \neg R . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists f , \exists A \subseteq R , A . \mathsf{Countable} \land \mathsf{Squeezes} \thinspace f \thinspace Y \thinspace F \thinspace ( U \cup A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_squeezes
+    (y : Y.Valid F U)
+    (n : ¬R.Countable) :
+    ∃ f, ∃ A ⊆ R, A.Countable ∧ Squeezes f Y F (U ∪ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlternatingSums"]
+    m1["Compression"]
+    m2["OrdinaryMapLaws"]
+    m3["ApproximateDiagramChase"]
+    m4["Rounding"]
+    m5["Terms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearlyFlatTerms.AlternatingSums](AlternatingSums.lean) · [NearlyFlatTerms.Compression](Compression.lean) · [Adic.OrdinaryMapLaws](../../../SteinbergRankThree/Adic/OrdinaryMapLaws.lean) · [Splitting.ApproximateDiagramChase](../Splitting/ApproximateDiagramChase.lean) · [NearlyFlatTerms.Rounding](Rounding.lean) · [Words.Terms](../../Descent/Words/Terms.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Descent | 6 | [NearlyFlatTerms/PairingContraction](PairingContraction.lean) → [Classes/CommonFramePairing](../../Descent/Classes/CommonFramePairing.lean) |
 | Lifting | 2 | [NearlyFlatTerms/Defs](Defs.lean) → [AbsoluteField/BundleCombinations](../../Lifting/AbsoluteField/BundleCombinations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

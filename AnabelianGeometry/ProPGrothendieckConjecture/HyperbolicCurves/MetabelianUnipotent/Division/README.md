@@ -16,17 +16,47 @@ One exit from this directory is [ChartRing](ChartRing.lean), imported by [Hyperb
 
 [Division/ChartRing](ChartRing.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChartRing.lean](ChartRing.lean#L141) at line 141
+## Statement of `parameter_sub_const_mem_and_eval`
 
-~~~lean
-theorem b9_holds : B9 := by
-~~~
+In this directory, [Division.MultipleZeros](MultipleZeros.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedInvariants.lean](TwistedInvariants.lean#L92) at line 92
+- $( z : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem dvd_twistedInvariant_of_quotientRegularAtZeros {J : Subgroup X.Au} (o : IsOpenUnramifiedOnChart J k) (fx : ∀ s ∈ J, s f = f) (u0 : ∀ W : k.Y, X.ev W f = 0 → W.1 ∉ k.Y0 → PadicSimpsonCocycles.IsU…
-~~~
+The conclusion is
+
+$$
+c . \tau \thinspace 0 - X . c \thinspace z \in c . \mathsf{Rb} \land \forall W : c . Y , X . \mathsf{ev} \thinspace W \thinspace ( c . \tau \thinspace 0 - X . c \thinspace z ) = X . \mathsf{ev} \thinspace W \thinspace ( c . \tau \thinspace 0 ) - z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parameter_sub_const_mem_and_eval
+    (z : Qb p) :
+    c.τ 0 - X.c z ∈ c.Rb ∧ ∀ W : c.Y, X.ev W (c.τ 0 - X.c z) = X.ev W (c.τ 0) - z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedParameter"]
+    m1["MultipleZeros"]
+    m2["TwistedInvariants"]
+    m3["Part02"]
+    m4["ChartRing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Forms.UnramifiedParameter](../../AffineCurves/Forms/UnramifiedParameter.lean) · [Division.MultipleZeros](MultipleZeros.lean) · [Division.TwistedInvariants](TwistedInvariants.lean) · [Assembly.Part02](../../Assembly/Part02.lean) · [Division.ChartRing](ChartRing.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Division/ChartRing](ChartRing.lean) → [Assembly/Part05](../../Assembly/Part05.lean) |
 | InvariantSurjection | 1 | [Division/ChartRing](ChartRing.lean) → [InvariantSurjection/FirstOrderClass](../InvariantSurjection/FirstOrderClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

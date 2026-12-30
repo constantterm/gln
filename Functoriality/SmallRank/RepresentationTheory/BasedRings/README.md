@@ -16,17 +16,49 @@ One exit from this directory is [GradedRingOfWords](GradedRingOfWords.lean), imp
 
 [BasedRings/GradedRingOfWords](GradedRingOfWords.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GradedRingOfWords.lean](GradedRingOfWords.lean#L1224) at line 1224
+## Statement of `frac`
 
-~~~lean
-theorem endF : IndependentIndexImplication := by
-~~~
+In this directory, [BasedRings.GaloisEmbeddings](GaloisEmbeddings.lean#L1729) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingLinearForm.lean](SeparatingLinearForm.lean#L1937) at line 1937
+- $( x : \mathsf{FractionRing} \thinspace A )$
 
-~~~lean
-theorem a3M : A3M := by
-~~~
+The conclusion is
+
+$$
+\exists r \thinspace s , \mathsf{ph} \thinspace A \thinspace s \ne 0 \land x \cdot \mathsf{ph} \thinspace A \thinspace s = \mathsf{ph} \thinspace A \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma frac
+    (x : FractionRing A) :
+    ∃ r s, ph A s ≠ 0 ∧ x * ph A s = ph A r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerGrading"]
+    m1["GaloisEmbeddings"]
+    m2["DeepSets"]
+    m3["Defs"]
+    m4["GaloisData"]
+    m5["OnePlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BasedRings.IntegerGrading](IntegerGrading.lean) · [BasedRings.GaloisEmbeddings](GaloisEmbeddings.lean) · [LaurentPolynomials.DeepSets](../../Algebra/LaurentPolynomials/DeepSets.lean) · [SatoTate.Defs](../../Statements/SatoTate/Defs.lean) · [BasedRings.GaloisData](GaloisData.lean) · [SatoTate.OnePlace](../../Assembly/SatoTate/OnePlace.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattices | 3 | [BasedRings/GradedRingOfWords](GradedRingOfWords.lean) → [LatticeTheorem/LevelInduction](../../Lattices/LatticeTheorem/LevelInduction.lean) |
 | WeylIntegration | 3 | [BasedRings/GradedRingOfWords](GradedRingOfWords.lean) → [WeylIntegration/UnitarySatakeParameters](../WeylIntegration/UnitarySatakeParameters.lean) |
 | Statements | 1 | [BasedRings/IntegerGrading](IntegerGrading.lean) → [SatoTate/SatakeClasses](../../Statements/SatoTate/SatakeClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Wi
 
 [FrameIndependence/Coordinates](Coordinates.lean) → [ExactJets/FrameIndependence](../FrameIndependence.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L63) at line 63
+## Statement of `exists_bound`
 
-~~~lean
-theorem exists_diag_of_fg {N : Sm p m} (h : N.FG) :
-~~~
+In this directory, [FrameIndependence.UniformSums](UniformSums.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformSums.lean](UniformSums.lean#L91) at line 91
+- $( h : \mathbf{N1} \thinspace p \thinspace \gamma )$
 
-~~~lean
-theorem le_inner_boxSum_jet (hγ : IsWindowProfile p γ) (hj : ∀ l, j l ≤ n) (hi : i ≤ n) {c : σ → ZMod (p ^ n)}
-~~~
+Here $\mathbf{N1}$ denotes `IsWindowProfile`.
+
+The conclusion is
+
+$$
+\exists \mathsf{lam} : \mathbb{R}_{\ge 0} , \forall \mu , \gamma \thinspace \mu \le \mathsf{lam}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (h : IsWindowProfile p γ) :
+    ∃ lam : ℝ≥0, ∀ μ, γ μ ≤ lam
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["UniformSums"]
+    m2["Rotation"]
+    m3["UniformFamilyDigits"]
+    m4["FrameIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShiftOrder.Variables](../../../JetTheory/ShiftOrder/Variables.lean) · [FrameIndependence.UniformSums](UniformSums.lean) · [BandMoments.Rotation](../../../JetTheory/BandMoments/Rotation.lean) · [DigitChart.UniformFamilyDigits](../../../JetTheory/DigitChart/UniformFamilyDigits.lean) · [ExactJets.FrameIndependence](../FrameIndependence.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrameIndependence.lean | 2 | [FrameIndependence/Coordinates](Coordinates.lean) → [ExactJets/FrameIndependence](../FrameIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

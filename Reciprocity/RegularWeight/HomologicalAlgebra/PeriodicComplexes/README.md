@@ -16,17 +16,52 @@ One exit from this directory is [CoinducedRetract](CoinducedRetract.lean), impor
 
 [PeriodicComplexes/CoinducedRetract](CoinducedRetract.lean) → [NormFunctor/CohomologicalTriviality](../NormFunctor/CohomologicalTriviality.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoinducedRetract.lean](CoinducedRetract.lean#L1782) at line 1782
+## Statement of `sL_zero`
 
-~~~lean
-theorem lat {G R W V N : Type} [CommRing G] [CommRing R] [IsNoetherianRing R] [AddCommGroup W] [Module G W]
-~~~
+In this directory, [PeriodicComplexes.TotalComplex](TotalComplex.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coinvariants.lean](Coinvariants.lean#L125) at line 125
+- $( l : \iota )$
 
-~~~lean
-theorem good_ext (f : V' →ₗ[R] V) (g : V →ₗ[R] V'') (hf : Function.Injective f) (hg : Function.Surjective g)
-~~~
+- $( T : \mathsf{List} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{sL} \thinspace w \thinspace M \thinspace l \thinspace T \thinspace ( 0 : ( \iota \to \mathbb{N} ) \to F ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sL_zero
+    (l : ι)
+    (T : List ι) :
+    sL w M l T (0 : (ι → ℕ) → F) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["TotalComplex"]
+    m2["Defs"]
+    m3["HeckeSystem"]
+    m4["StandardParabolics"]
+    m5["GenericElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PeriodicComplexes.TotalComplex](TotalComplex.lean) · [DeRhamCohomology.Defs](../../AutomorphicForms/DeRhamCohomology/Defs.lean) · [UnitaryU22.HeckeSystem](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/HeckeSystem.lean) · [Eigensystems.StandardParabolics](../../AutomorphicForms/Eigensystems/StandardParabolics.lean) · [Eigensystems.GenericElement](../../AutomorphicForms/Eigensystems/GenericElement.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormFunctor | 3 | [PeriodicComplexes/CoinducedRetract](CoinducedRetract.lean) → [NormFunctor/CohomologicalTriviality](../NormFunctor/CohomologicalTriviality.lean) |
 | Assembly | 1 | [PeriodicComplexes/CoinducedRetract](CoinducedRetract.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | CochainTowers | 1 | [PeriodicComplexes/MonomialModules](MonomialModules.lean) → [CochainTowers/ModuleTwist](../CochainTowers/ModuleTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

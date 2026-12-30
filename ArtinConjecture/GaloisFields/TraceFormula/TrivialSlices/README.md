@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TrivialSlices/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `cover`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L10.xMix_holds : ArtinGalois.AutomorphicHeckeAnalysis.L10.StandardSystemMixSizeOfConjugation := by
-~~~
+In this directory, [TrivialSlices.LocalIdele](LocalIdele.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HybridSize.lean](HybridSize.lean#L31) at line 31
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem xMix_main : ArtinGalois.AutomorphicHeckeAnalysis.L10.StandardSystemMixSizeOfConjugation := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists v : ( \mathsf{places} \thinspace k ) . V , w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cover
+    (w : RamanujanSelberg.Pl k) :
+    ∃ v : (places k).V, w = v.1 ∨ w = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HybridLevel"]
+    m1["LocalIdele"]
+    m2["LocalEmbedding"]
+    m3["InverseMatrixBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TrivialSlices.HybridLevel](HybridLevel.lean) · [TrivialSlices.LocalIdele](LocalIdele.lean) · [SpectralKernel.LocalEmbedding](../../AutomorphicForms/SpectralKernel/LocalEmbedding.lean) · [TrivialSlices.InverseMatrixBound](InverseMatrixBound.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TrivialSlices/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

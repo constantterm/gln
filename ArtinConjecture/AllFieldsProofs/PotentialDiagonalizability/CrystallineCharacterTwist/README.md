@@ -16,11 +16,54 @@ One exit from this directory is [Steps](Steps.lean), imported by [PotentialDiago
 
 [CrystallineCharacterTwist/Steps](Steps.lean) → [Connection/Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L223) at line 223
+## Statement of `conj_symm`
 
-~~~lean
-theorem repRelation_twist_of_crystalline {M : PField p} {H : Subgroup (Γ p)} {ψ : Γ p → (Qp p)ˣ} {n : ℕ} (hO : IsFiniteSubextensionGroup M H)
-~~~
+In this directory, [CrystallineCharacterTwist.Steps](Steps.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace M : \mathsf{PField} \thinspace p \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace a \thinspace b : \mathsf{LRep} \thinspace p \thinspace n \rbrace$
+
+- $( h : \mathsf{ConjStepM} \thinspace M \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+\mathsf{ConjStepM} \thinspace M \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_symm
+    {M : PField p}
+    {n : ℕ}
+    {a b : LRep p n}
+    (h : ConjStepM M a b) :
+    ConjStepM M b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["Steps"]
+    m2["Defs"]
+    m3["Twist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [CrystallineCharacterTwist.Steps](Steps.lean) · [Connection.Defs](../../RankInduction/PotentialDiagonalizability/Connection/Defs.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CrystallineCharacterTwist/Steps](Steps.lean) → [Connection/Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

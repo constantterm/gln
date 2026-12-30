@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [GoodRingUnion/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `grdOne2UnionExt_of`
 
-~~~lean
-theorem existsRingGoodOnPositiveGenusLayers_of_uniqueReduction (hR5 : GaloisLayerUniqueGoodReduction) : ExistsRingGoodOnPositiveGenusLayers :=
-~~~
+In this directory, [GoodRingUnion.Extension](Extension.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionStep.lean](ExtensionStep.lean#L47) at line 47
+- $( \mathsf{hUp} : \mathbf{N1} )$
 
-~~~lean
-theorem grdOne2Union_of_leaves (hR5 : GaloisLayerUniqueGoodReduction) (hD2 : GoodReductionGenusSumLe) (hGood : LayerReductionIsGood)
-~~~
+Here $\mathbf{N1}$ denotes `RingOverGoodRingIsGood`, $\mathbf{N2}$ denotes `GoodRingExtendsToLargerLayer`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grdOne2UnionExt_of
+    (hUp : RingOverGoodRingIsGood) :
+    GoodRingExtendsToLargerLayer
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["Extension"]
+    m2["ValuationExtension"]
+    m3["CofinalLayers"]
+    m4["ExtensionStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodRingUnion.Restriction](Restriction.lean) · [GoodRingUnion.Extension](Extension.lean) · [TowerPlaces.ValuationExtension](../TowerPlaces/ValuationExtension.lean) · [GoodReductionRankOne.CofinalLayers](../../Curves/GoodReductionRankOne/CofinalLayers.lean) · [GoodRingUnion.ExtensionStep](ExtensionStep.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [GoodRingUnion/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

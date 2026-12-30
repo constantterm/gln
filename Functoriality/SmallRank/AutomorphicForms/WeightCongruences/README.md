@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [WeightCongruences/Main](Main.lean) → [ConjugateSelfDual/HeckePolynomialLimits](../../GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `GroupAlgebraPairImage.gen`
 
-~~~lean
-theorem stCong' (g1 : GaloisRepWeightZeroUnitary) (ub : UnitaryBaseChangeInputs) (uq : HeckePolynomialUniqueness) (cl : CgL) : StCong := by
-~~~
+In this directory, [WeightCongruences.GroupAlgebraOperators](GroupAlgebraOperators.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDensity.lean](FrobeniusDensity.lean#L10) at line 10
+- $\lbrace g \rbrace$
 
-~~~lean
-lemma dense_set (hc : Chebotarev) {k : Fld} [NumberField k] (B : Finset ℕ) :
-~~~
+- $( h : g \in H )$
+
+Here $\mathbf{N1}$ denotes `GroupAlgebraPairImage`.
+
+The conclusion is
+
+$$
+( \rho \thinspace g , \rho^{\prime} \thinspace g ) \in \mathbf{N1} \thinspace \rho \thinspace \rho^{\prime} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GroupAlgebraPairImage.gen
+    {g}
+    (h : g ∈ H) :
+    (ρ g, ρ' g) ∈ GroupAlgebraPairImage ρ ρ' H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractCongruence"]
+    m1["GroupAlgebraOperators"]
+    m2["MemLp"]
+    m3["FixedVectors<br/>LocalComponents"]
+    m4["TypeOperator"]
+    m5["ParahoricCells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCongruences.AbstractCongruence](AbstractCongruence.lean) · [WeightCongruences.GroupAlgebraOperators](GroupAlgebraOperators.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DefiniteUnitaryGroups.FixedVectorsLocalComponents](../DefiniteUnitaryGroups/FixedVectorsLocalComponents.lean) · [WeightCongruences.TypeOperator](TypeOperator.lean) · [ParahoricTrace.ParahoricCells](../../PadicGroups/ParahoricTrace/ParahoricCells.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [WeightCongruences/TypeOperator](TypeOperator.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | EtaleCohomology | 2 | [WeightCongruences/AbstractCongruence](AbstractCongruence.lean) → [DworkFamily/PowerSums](../../EtaleCohomology/DworkFamily/PowerSums.lean) |
 | HeckeAlgebras | 2 | [WeightCongruences/Statements](Statements.lean) → [HeckePolynomials/EigenvalueUniqueness](../../HeckeAlgebras/HeckePolynomials/EigenvalueUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

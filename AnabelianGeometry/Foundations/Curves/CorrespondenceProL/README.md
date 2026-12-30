@@ -16,17 +16,67 @@ One exit from this directory is [ExponentActsTrivially](ExponentActsTrivially.le
 
 [CorrespondenceProL/ExponentActsTrivially](ExponentActsTrivially.lean) → [KummerRealisation/Main](../../FieldTheory/KummerRealisation/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentActsTrivially.lean](ExponentActsTrivially.lean#L38) at line 38
+## Statement of `frobenius_element_pow`
 
-~~~lean
-theorem exponentActsAsOne_holds : ExponentActsAsOne := by
-~~~
+In this directory, [CorrespondenceProL.Powers](Powers.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedCharacters.lean](InducedCharacters.lean#L19) at line 19
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inducedCharacterMulEquivInvariant_holds : InducedCharacterMulEquivInvariant := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( p : \mathbb{N} )$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace E )$
+
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace E ) )$
+
+- $( n : \mathbb{N} )$
+
+- $( h : \mathsf{HE} . \mathsf{Fr} \thinspace p \thinspace g \thinspace u \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\forall j , 1 \le j \to \mathsf{HE} . \mathsf{Fr} \thinspace p \thinspace ( g^{j} ) \thinspace u \thinspace ( n \cdot j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_element_pow
+    {E : Type}
+    [Field E]
+    (p : ℕ)
+    (g : HE.GK E)
+    (u : ValuationSubring (HE.Cl E))
+    (n : ℕ)
+    (h : HE.Fr p g u n) :
+    ∀ j, 1 ≤ j → HE.Fr p (g ^ j) u (n * j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Powers"]
+    m2["OfKummerSums"]
+    m3["ConditionalMain"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CorrespondenceProL.Statement](Statement.lean) · [CorrespondenceProL.Powers](Powers.lean) · [CorrespondenceProL.OfKummerSums](OfKummerSums.lean) · [ReconstructionThirdStep.ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) · [DetectingPolynomial.Main](../../FieldTheory/DetectingPolynomial/Main.lean)
 
 ## Files here
 
@@ -69,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [CorrespondenceProL/Exponent](Exponent.lean) → [InducedCharacter/KummerStep](../../FundamentalGroups/InducedCharacter/KummerStep.lean) |
 | Assembly | 1 | [CorrespondenceProL/OfKummerSums](OfKummerSums.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
 | Valuations | 1 | [CorrespondenceProL/FiniteField](FiniteField.lean) → [RootReduction/IndependenceOfRoots](../../Valuations/RootReduction/IndependenceOfRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

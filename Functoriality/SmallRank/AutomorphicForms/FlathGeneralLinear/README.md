@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [FlathGeneralLinear/Main](Main.lean) → [FourierExpansion/Main](../FourierExpansion/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L287) at line 287
+## Statement of `mem_box`
 
-~~~lean
-theorem inFlathL (hn : 1 ≤ n) (ψ : GlobalAddCharacter F S0) (l : LeviMeasureData F S0 n)
-~~~
+In this directory, [FlathGeneralLinear.RestrictedProductLemma](RestrictedProductLemma.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictedProductLemma.lean](RestrictedProductLemma.lean#L119) at line 119
+- $\lbrace m \thinspace h \rbrace$
 
-~~~lean
-theorem restrictedProductWhittakerUniqueness_holds : RestrictedProductWhittakerUniqueness R N χ := by
-~~~
+The conclusion is
+
+$$
+h \in R . \mathsf{box} \thinspace m \leftrightarrow \forall v , R . \mathsf{ev} \thinspace v \thinspace h \in R . \mathsf{Kc} \thinspace v \thinspace ( m \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_box
+    {m h} :
+    h ∈ R.box m ↔ ∀ v, R.ev v h ∈ R.Kc v (m v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restricted<br/>ProductFunctions"]
+    m1["RestrictedProductLemma"]
+    m2["AbstractFlath"]
+    m3["FinitePart"]
+    m4["ProductGroup<br/>Representations"]
+    m5["AdelicData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlathGeneralLinear.RestrictedProductFunctions](RestrictedProductFunctions.lean) · [FlathGeneralLinear.RestrictedProductLemma](RestrictedProductLemma.lean) · [UnitaryRepresentations.AbstractFlath](../../RepresentationTheory/UnitaryRepresentations/AbstractFlath.lean) · [FlathGeneralLinear.FinitePart](FinitePart.lean) · [QuaternionToUnitary.ProductGroupRepresentations](../QuaternionToUnitary/ProductGroupRepresentations.lean) · [StrongMultiplicityOne.AdelicData](../StrongMultiplicityOne/AdelicData.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlathSymplectic | 1 | [FlathGeneralLinear/RestrictedProductLemma](RestrictedProductLemma.lean) → [FlathSymplectic/WhittakerFunctional](../FlathSymplectic/WhittakerFunctional.lean) |
 | FourierExpansion | 1 | [FlathGeneralLinear/Main](Main.lean) → [FourierExpansion/Main](../FourierExpansion/Main.lean) |
 | MaassRamanujan | 1 | [FlathGeneralLinear/FinitePart](FinitePart.lean) → [MaassRamanujan/CasimirPositivity](../MaassRamanujan/CasimirPositivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

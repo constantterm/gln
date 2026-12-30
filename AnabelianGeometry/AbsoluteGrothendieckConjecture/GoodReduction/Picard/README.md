@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Picard/Main](Main.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `mem_principalDivisors_iff_exists_isDiv`
 
-~~~lean
-theorem pic_of : PicardGroupStatement X := by
-~~~
+In this directory, [Picard.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D : \mathsf{Dv} \thinspace k \thinspace X . F )$
+
+Here $\mathbf{N1}$ denotes `PrincipalDivisors`.
+
+The conclusion is
+
+$$
+D \in \mathbf{N1}_{2} \thinspace X \leftrightarrow \exists f : X . F , \mathsf{IsDiv} \thinspace X \thinspace f \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_principalDivisors_iff_exists_isDiv
+    (D : Dv k X.F) :
+    D ∈ PrincipalDivisors₂ X ↔ ∃ f : X.F, IsDiv X f D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannInequality.Main"]
+    m1["Picard.Main"]
+    m2["Statement"]
+    m3["ValuesAndClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannInequality.Main](../../ClassGroupTorsion/RiemannInequality/Main.lean) · [Picard.Main](Main.lean) · [GoodReduction.Statement](../Statement.lean) · [MattuckTheorem.ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [Picard/Main](Main.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

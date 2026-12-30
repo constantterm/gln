@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/L
 
 [ProPCurveGroup/Main](Main.lean) → [LObject/BranchCycle](../../ReciprocityLaw/LObject/BranchCycle.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `exists_effective_of_deg_eq_genus`
 
-~~~lean
-theorem localTheoremIff_of_coreStatement (h : CoreStatement₂ p) (hL : W83.LocalTheoremOpenSubgroup p) : LocalTheoremIff p := as_iff (curveGroup_hypotheses_hold p) (w86_B p) h hL
-~~~
+In this subtree, [DivisorClasses.GeneralPosition](DivisorClasses/GeneralPosition.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerTheory/MaximalProPExtension.lean](KummerTheory/MaximalProPExtension.lean#L136) at line 136
+- $\lbrace D : \mathsf{Dv} \thinspace k^{\prime} \thinspace M^{\prime} \rbrace$
 
-~~~lean
-theorem exists_factor_curveGroup_of_inertia_trivial [IsGalois M Ω] {S : Finset (Place k M)} {F : Type} [Group F] [TopologicalSpace F] [T2Space F]
-~~~
+- $( h : \mathsf{deg} \thinspace D = \mathsf{gen} \thinspace k^{\prime} \thinspace M^{\prime} )$
+
+The conclusion is
+
+$$
+\exists u : M^{\prime} , u \ne 0 \land 0 \le D + \mathsf{dv} \thinspace k^{\prime} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_effective_of_deg_eq_genus
+    {D : Dv k' M'}
+    (h : deg D = gen k' M') :
+    ∃ u : M', u ≠ 0 ∧ 0 ≤ D + dv k' u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericDivisorRigid"]
+    m1["GeneralPosition"]
+    m2["FiniteOrbits"]
+    m3["PointDifferences<br/>Divisible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorClasses.GenericDivisorRigid](DivisorClasses/GenericDivisorRigid.lean) · [DivisorClasses.GeneralPosition](DivisorClasses/GeneralPosition.lean) · [DivisorClasses.FiniteOrbits](DivisorClasses/FiniteOrbits.lean) · [DivisorClasses.PointDifferencesDivisible](DivisorClasses/PointDifferencesDivisible.lean)
 
 ## Subdirectories
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 12 | [Assembly/Existence](Assembly/Existence.lean) → [SurfaceGroupStructure/CanonicalGeneratorsModels](../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsModels.lean) |
 | ProPIsomorphisms | 11 | [Assembly/GroupAction](Assembly/GroupAction.lean) → [PlaceStabilisers/DecompositionImage](../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean) |
 | NodalCurves | 10 | [Assembly/CuspsAndCapping](Assembly/CuspsAndCapping.lean) → [VertexCurves/MarkedSystems](../NodalCurves/VertexCurves/MarkedSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

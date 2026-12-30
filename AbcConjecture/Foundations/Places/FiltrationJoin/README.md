@@ -16,11 +16,47 @@ One exit from this directory is [Join](Join.lean), imported by [Foundations/Plac
 
 [FiltrationJoin/Join](Join.lean) → [Places/LocalData](../LocalData.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Join.lean](Join.lean#L132) at line 132
+## Statement of `exists_isJoin`
 
-~~~lean
-theorem IsJoin.bar_sup_le (h : b.IsJoin y n) (h' : b.IsJoin y' n')
-~~~
+In this directory, [FiltrationJoin.Join](Join.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : M . F )$
+
+The conclusion is
+
+$$
+\exists n \in T . L \thinspace \mathsf{Unit} , b . \mathsf{IsJoin} \thinspace y \thinspace n \land T . \mathsf{toNormSys} . \mathsf{vol} \thinspace n = y . \mathsf{mean}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isJoin
+    (y : M.F) :
+    ∃ n ∈ T.L Unit, b.IsJoin y n ∧ T.toNormSys.vol n = y.mean
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bars"]
+    m1["Join"]
+    m2["SpansAndVolumes"]
+    m3["MeanIntegral"]
+    m4["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Places.Bars](../Bars.lean) · [FiltrationJoin.Join](Join.lean) · [ModelTags.SpansAndVolumes](../ModelTags/SpansAndVolumes.lean) · [Filtrations.MeanIntegral](../../Preliminaries/Filtrations/MeanIntegral.lean) · [Places.LocalData](../LocalData.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalData.lean | 1 | [FiltrationJoin/Join](Join.lean) → [Places/LocalData](../LocalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexStabilisers/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `nodeGivesChiOnH2_of_weakHypothesesSuffice_atEveryPrime`
 
-~~~lean
-theorem nodeGivesChiOnH2_of_weakHypothesesSuffice_atEveryPrime (hW : WeakMarkingCharacterEqChiOnOpenAtEveryPrime p) : NodeGivesChiOnH2AtEveryPrime p := by
-~~~
+In this directory, [VertexStabilisers.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagStabilisers.lean](FlagStabilisers.lean#L13) at line 13
+- $( \mathsf{hW} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem flag_stabiliser_pw_and_vertex_decomposition_atEveryPrime (hp : 2 ≤ p) (hH : HypW p π α β) (hG : G.Good p (nl π.ker) g) (hR : G.Rig) (u : E → ℤ_[p]ˣ)
-~~~
+Here $\mathbf{N1}$ denotes `WeakMarkingCharacterEqChiOnOpenAtEveryPrime`, $\mathbf{N2}$ denotes `NodeGivesChiOnH2AtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodeGivesChiOnH2_of_weakHypothesesSuffice_atEveryPrime
+    (hW : WeakMarkingCharacterEqChiOnOpenAtEveryPrime p) :
+    NodeGivesChiOnH2AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagStabilisers"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeakMarkings.VertexStabilisers.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.WeakMarkings.VertexStabilisers.Main"]
+    m3["HomologyCharacter.Main"]
+    m4["WeakMarkings.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VertexStabilisers.FlagStabilisers](FlagStabilisers.lean) · [VertexStabilisers.Main](Main.lean) · [VertexStabilisers.Main](../../../../AbsoluteGrothendieckConjecture/WeakMarkings/VertexStabilisers/Main.lean) · [HomologyCharacter.Main](../../HomologyCharacter/Main.lean) · [WeakMarkings.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [VertexStabilisers/Main](Main.lean) → [WeakMarkings/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

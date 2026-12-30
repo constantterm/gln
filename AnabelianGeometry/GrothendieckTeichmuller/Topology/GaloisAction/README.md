@@ -16,17 +16,50 @@ One exit from this directory is [Part01](Part01.lean), imported by [Statements/G
 
 [GaloisAction/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `exists_continuousMap_inv_of_ne_zero`
 
-~~~lean
-theorem arc_holds₂ : ArcOverCircle := by
-~~~
+In this directory, [GaloisAction.Part17](Part17.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L5) at line 5
+- $( f : C ( X , \mathbb{C} ) )$
 
-~~~lean
-theorem pC2 : C2 := by
-~~~
+- $( h : \forall x , f \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g : C ( X , \mathbb{C} ) , \forall x , g \thinspace x \cdot f \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_continuousMap_inv_of_ne_zero
+    (f : C(X, ℂ))
+    (h : ∀ x, f x ≠ 0) :
+    ∃ g : C(X, ℂ), ∀ x, g x * f x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Topology"]
+    m1["Part17"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["Algebra"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisAction.Topology](../../Statements/GaloisAction/Topology.lean) · [GaloisAction.Part17](Part17.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [GaloisAction.Algebra](../../Statements/GaloisAction/Algebra.lean)
 
 ## Files here
 
@@ -85,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 14 | [GaloisAction/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
 | GaloisActionLemmas | 2 | [GaloisAction/Part11](Part11.lean) → [GaloisActionLemmas/Part08](../GaloisActionLemmas/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

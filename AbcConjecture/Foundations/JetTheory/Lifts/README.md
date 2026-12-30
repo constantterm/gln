@@ -16,17 +16,50 @@ One exit from this directory is [WindowTowers/WindowProperties](WindowTowers/Win
 
 [WindowTowers/WindowProperties](WindowTowers/WindowProperties.lean) → [JetGap/Part02](../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WindowTowers/WindowProperties.lean](WindowTowers/WindowProperties.lean#L140) at line 140
+## Statement of `inRange_evalFil`
 
-~~~lean
-theorem nodes_Phi (s : ℤ) : dist (hZ p c (fun v => T.q j (ln E₁ E₂ (c v)) ⊞₂ hiN η l • T.G j E₂) s)
-~~~
+In this directory, [Lifts.MinimizingCurve](MinimizingCurve.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variables/TwoDigits.lean](Variables/TwoDigits.lean#L118) at line 118
+- $( s : K )$
 
-~~~lean
-theorem dbl_shift (h : Unif (pair X Y)) (v : ℤ) : ∃ g : Ren,
-~~~
+- $\lbrace \xi : \mathsf{Fil} \thinspace L . S \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{InRange} \thinspace ( L . \mathsf{evF} \thinspace s \thinspace \xi ) \thinspace R \leftrightarrow \mathsf{InRange} \thinspace \xi \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inRange_evalFil
+    (s : K)
+    {ξ : Fil L.S} :
+    InRange (L.evF s ξ) R ↔ InRange ξ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveLattice"]
+    m1["MinimizingCurve"]
+    m2["Degree"]
+    m3["UpperBound"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.CurveLattice](CurveLattice.lean) · [Lifts.MinimizingCurve](MinimizingCurve.lean) · [MinimizingCurve.Degree](MinimizingCurve/Degree.lean) · [MinimizerSplitting.UpperBound](MinimizerSplitting/UpperBound.lean) · [LeaveOneOut.Defs](LeaveOneOut/Defs.lean)
 
 ## Subdirectories
 
@@ -96,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 7 | [Lifts/Doubling](Doubling.lean) → [ExactJets/Lifts](../../WittJets/ExactJets/Lifts.lean) |
 | Lifts.lean | 4 | [Lifts/Doubling](Doubling.lean) → [JetTheory/Lifts](../Lifts.lean) |
 | Heights | 2 | [PrimeCounting/PrimesInInterval](PrimeCounting/PrimesInInterval.lean) → [Variables/MostPrimes](../../Heights/Variables/MostPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

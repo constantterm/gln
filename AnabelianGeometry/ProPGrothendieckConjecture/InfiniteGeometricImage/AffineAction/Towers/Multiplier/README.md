@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [Multiplier/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `b0_sk`
 
-~~~lean
-theorem b0_of (fr : AffineActionFrame) (km : LogNilpotencyIndexExists) (jb : JordanBlockBottomWeights) (ro : RootsMapOntoRoots) (cp : NoPositiveBottomWithOneRoot) : B0 := by
-~~~
+In this directory, [Multiplier.LongBlocks](LongBlocks.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsOnRoots.lean](FormsOnRoots.lean#L31) at line 31
+- $\lbrace \omega : \mathsf{LinearMap} . \mathsf{BilinForm} \thinspace k \thinspace V \rbrace$
 
-~~~lean
-theorem vanish_on_root_differences_of_log_eq_zero {p : ℕ} [hp : Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p} {s : MulAut Y.Q} {τ : Multiplicative ℤ_[p] →* MulAut Y.Q} {q u :…
-~~~
+- $( \mathsf{hN} : \forall u \thinspace v , \omega \thinspace ( N \thinspace u ) \thinspace v + \omega \thinspace u \thinspace ( N \thinspace v ) = 0 )$
+
+- $( r : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall x \thinspace y , \omega \thinspace ( ( N^{r} ) \thinspace x ) \thinspace y = ( - 1 )^{r} \cdot \omega \thinspace x \thinspace ( ( N^{r} ) \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b0_sk
+    {ω : LinearMap.BilinForm k V}
+    (hN : ∀ u v, ω (N u) v + ω u (N v) = 0)
+    (r : ℕ) :
+    ∀ x y, ω ((N ^ r) x) y = (-1) ^ r * ω x ((N ^ r) y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part14"]
+    m1["LongBlocks"]
+    m2["BottomWeights"]
+    m3["Main"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Steps.Part14](../../../LogarithmWeights/Steps/Part14.lean) · [Multiplier.LongBlocks](LongBlocks.lean) · [Multiplier.BottomWeights](BottomWeights.lean) · [Multiplier.Main](Main.lean) · [Assembly.Part01](../../../LogarithmWeights/Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Multiplier/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
 | Tower | 1 | [Multiplier/FormsOnRoots](FormsOnRoots.lean) → [Tower/Equivariance](../Tower/Equivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

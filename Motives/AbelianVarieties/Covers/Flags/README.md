@@ -16,17 +16,42 @@ One exit from this directory is [Steps](Steps.lean), imported by [Shtukas/Scalin
 
 [Flags/Steps](Steps.lean) → [Scaling/NeutralValueFlag](../../Shtukas/Scaling/NeutralValueFlag.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L147) at line 147
+## Statement of `le_iff_step`
 
-~~~lean
-theorem simple_floorF (hη : 0 < η) (h : Capped y) (θ : ℝ) : GaussianFoundations.Flag.IsFinite (floorF y θ hη) := by
-~~~
+In this directory, [Flags.Steps](Steps.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [LatticeCompletion.lean](LatticeCompletion.lean#L135) at line 135
+The conclusion is
 
-~~~lean
-theorem exists_steps {y : GaussianFoundations.Flag (Compl v)} {a b : ℝ} (hy : SimpleOn (Set.range (of v)) y) (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b))
-~~~
+$$
+y \le z \leftrightarrow \forall t , \mathsf{step} \thinspace y \thinspace t \le \mathsf{step} \thinspace z \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_step :
+    y ≤ z ↔ ∀ t, step y t ≤ step z t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flags"]
+    m1["Steps"]
+    m2["NeutralValueFlag"]
+    m3["Asymptotic<br/>Multiplicativity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianVarieties.Flags](../../Flags.lean) · [Flags.Steps](Steps.lean) · [Scaling.NeutralValueFlag](../../Shtukas/Scaling/NeutralValueFlag.lean) · [State.AsymptoticMultiplicativity](../../Shtukas/State/AsymptoticMultiplicativity.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 3 | [Flags/Steps](Steps.lean) → [Scaling/NeutralValueFlag](../../Shtukas/Scaling/NeutralValueFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Congruence/Fibre
 
 [Jensen/Main](Main.lean) → [Fibre/Main](../../Congruence/Fibre/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L121) at line 121
+## Statement of `cong_zero`
 
-~~~lean
-theorem eventually_loss_le (Y) : ∀ᶠ θ in atTop, ((mean 𝒰).prod (ultrafilterLimitMean (S.point t)) fun z => exc Y (V.tube X z) - excMod θ Y (V.tube X z)) ≤ 2 * r / V.p :=
-~~~
+In this directory, [Jensen.RegularRows](RegularRows.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace a \thinspace b : \mathsf{Fld} \rbrace$
 
-~~~lean
-def factors (l : ℝ) (R : Fld → K.Sub Unit) : Prop := l = 1 ∧ ∃ ε ∈ Set.Ioo (0 : ℝ) 1, R = fun a : Fld => V.polys.kernel Unit 1 (datum.emb a) ε
-~~~
+The conclusion is
+
+$$
+\mathsf{Cong} \thinspace p \thinspace 0 \thinspace a \thinspace b \leftrightarrow p . \mathsf{abv} \thinspace ( a - b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cong_zero
+    {a b : Fld} :
+    Cong p 0 a b ↔ p.abv (a - b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HahnBanach"]
+    m1["RegularRows"]
+    m2["JensenOnMostLines"]
+    m3["LineRule"]
+    m4["HullAtInfinity"]
+    m5["TwoRadii"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jensen.HahnBanach](HahnBanach.lean) · [Jensen.RegularRows](RegularRows.lean) · [Jensen.JensenOnMostLines](JensenOnMostLines.lean) · [Jensen.LineRule](LineRule.lean) · [Jensen.HullAtInfinity](HullAtInfinity.lean) · [Jensen.TwoRadii](TwoRadii.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Jensen/Statement](Statement.lean) → [SecondReduction/Defs](../Defs.lean) |
 | Frobenius | 1 | [Jensen/Diagonal](Diagonal.lean) → [Frobenius/Jets](../Frobenius/Jets.lean) |
 | Orbits | 1 | [Jensen/HermiteInterpolation](HermiteInterpolation.lean) → [Place/RankPreservation](../Orbits/Galois/Place/RankPreservation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

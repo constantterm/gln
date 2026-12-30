@@ -16,17 +16,48 @@ One exit from this directory is [Square](Square.lean), imported by [ShtukaSquare
 
 [Flows/Square](Square.lean) → [ThickDiagonal/Orders](../ThickDiagonal/Orders.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Square.lean](Square.lean#L23) at line 23
+## Statement of `Graded.exists_finite`
 
-~~~lean
-theorem square_hasVolumes (β) : (S.square mem).HasVolumes β := by
-~~~
+In this directory, [Flows.Lengths](Lengths.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L139) at line 139
+- $( z : \mathsf{Graded} \thinspace X \thinspace Z )$
 
-~~~lean
-theorem hasVolumes (H : Long.HasVolumes X) (A) : S.HasVolumes A where
-~~~
+- $( l : c \lt \mathsf{size} \thinspace X \thinspace Z \thinspace t )$
+
+The conclusion is
+
+$$
+\exists M \subseteq Z , M . \mathsf{Finite} \land c \lt \mathsf{size} \thinspace X \thinspace M \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Graded.exists_finite
+    (z : Graded X Z)
+    (l : c < size X Z t) :
+    ∃ M ⊆ Z, M.Finite ∧ c < size X M t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionLimits"]
+    m1["Lengths"]
+    m2["Bogomolov"]
+    m3["Combinations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Towers.SectionLimits](../Towers/SectionLimits.lean) · [Flows.Lengths](Lengths.lean) · [Flows.Bogomolov](Bogomolov.lean) · [Flows.Combinations](Combinations.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [Flows/Square](Square.lean) → [Layers/FactorApproximateGenerators](../../MainTheorem/Diagonal/Layers/FactorApproximateGenerators.lean) |
 | ThickDiagonal | 1 | [Flows/Square](Square.lean) → [ThickDiagonal/Orders](../ThickDiagonal/Orders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

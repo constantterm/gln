@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [AdditionLaw/Main](Main.lean) → [Separation/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `meanExcess_zero`
 
-~~~lean
-theorem translation : 𝒞.Translation good := fun a ε e => by
-~~~
+In this directory, [AdditionLaw.RandomSums](RandomSums.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( u )$
 
-~~~lean
-def Translation : Prop := ∀ a, ∀ ε > 0, ∃ (n : ℕ) (w : Fin n → RealAddress) (R₀ : ℝ), ∀ P y, good P y → ∀ v,
-~~~
+The conclusion is
+
+$$
+\mathsf{meanExcess} \thinspace P \thinspace u \thinspace 0 = \mathsf{rk} \thinspace ( P \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem meanExcess_zero
+    (u) :
+    meanExcess P u 0 = rk (P u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["RandomSums"]
+    m2["TableReadings"]
+    m3["MergingSites"]
+    m4["LagrangeFormula"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [AdditionLaw.RandomSums](RandomSums.lean) · [AdditionLaw.TableReadings](TableReadings.lean) · [Galois.MergingSites](../../../../RankTwo/SecondReduction/Orbits/Galois/MergingSites.lean) · [AdditionLaw.LagrangeFormula](LagrangeFormula.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [AdditionLaw/Main](Main.lean) → [Separation/Main](../../Main.lean) |
 | Matching | 1 | [AdditionLaw/Defs](Defs.lean) → [Matching/PairTests](../Matching/PairTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

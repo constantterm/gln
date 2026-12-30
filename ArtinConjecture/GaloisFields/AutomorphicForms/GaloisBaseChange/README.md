@@ -16,17 +16,50 @@ One exit from this directory is [RankOfTwist](RankOfTwist.lean), imported by [Au
 
 [GaloisBaseChange/RankOfTwist](RankOfTwist.lean) → [RankinSelberg/FinitePart](../../../SolubleLayers/AutomorphicForms/RankinSelberg/FinitePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOfTwist.lean](RankOfTwist.lean#L74) at line 74
+## Statement of `ofSum_single_iff`
 
-~~~lean
-theorem rank_twist (τ η τ' : RamanujanSelberg.Form F) (hτ : Sph τ.φ) (hη : Sph η.φ) (hη1 : η.n = 1) (hτ' : Sph τ'.φ)
-~~~
+In this directory, [GaloisBaseChange.NiceSums](NiceSums.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NiceTwists.lean](NiceTwists.lean#L37) at line 37
+- $( f : \mathbf{N1} . \mathsf{Form} \thinspace F )$
 
-~~~lean
-theorem twist_compatible_of_places_above (hInd : ∀ f : RamanujanSelberg.Form K, Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum ℚ, WeakInd f S)
-~~~
+- $( \varphi : \mathsf{Fam} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{OfSum} \thinspace r \thinspace ( \mathsf{single} \thinspace f ) \thinspace \varphi \leftrightarrow \mathsf{OfForm} \thinspace r \thinspace f \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofSum_single_iff
+    (f : RamanujanSelberg.Form F)
+    (φ : Fam F) :
+    OfSum r (single f) φ ↔ OfForm r f φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnshiftedIsobaricSums"]
+    m1["NiceSums"]
+    m2["RankOfTwist"]
+    m3["FinitePart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisBaseChange.UnshiftedIsobaricSums](UnshiftedIsobaricSums.lean) · [GaloisBaseChange.NiceSums](NiceSums.lean) · [GaloisBaseChange.RankOfTwist](RankOfTwist.lean) · [RankinSelberg.FinitePart](../../../SolubleLayers/AutomorphicForms/RankinSelberg/FinitePart.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChangeGL2 | 1 | [GaloisBaseChange/Main](Main.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../BaseChangeGL2/InertiaInvariantsOfSums.lean) |
 | Families | 1 | [GaloisBaseChange/RankOfTwist](RankOfTwist.lean) → [FamilyCount/ConductorExponent](../../Families/FamilyCount/ConductorExponent.lean) |
 | PeterssonProduct | 1 | [GaloisBaseChange/RankOfTwist](RankOfTwist.lean) → [PeterssonProduct/HeckeOrthogonality](../PeterssonProduct/HeckeOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

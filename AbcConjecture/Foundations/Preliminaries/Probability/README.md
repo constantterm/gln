@@ -16,17 +16,45 @@ One exit from this directory is [Quadrant](Quadrant.lean), imported by [Places/F
 
 [Probability/Quadrant](Quadrant.lean) → [Folner/Limit](../../Places/Folner/Limit.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Quadrant.lean](Quadrant.lean#L97) at line 97
+## Statement of `posPart_le_exp`
 
-~~~lean
-theorem map_sum_insert_pi {J : Type} [Fintype J] [DecidableEq J] (μ : Measure (ℝ × ℝ)) [IsProbabilityMeasure μ]
-~~~
+In this directory, [Probability.Moments](Moments.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialMoments.lean](ExponentialMoments.lean#L106) at line 106
+- $( s : \mathbb{R} )$
 
-~~~lean
-theorem mgf₂_normalPair (p q s a b : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{max} \thinspace s \thinspace 0 \le \mathsf{Real} . \mathsf{exp} \thinspace ( 2 \cdot s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posPart_le_exp
+    (s : ℝ) :
+    max s 0 ≤ Real.exp (2 * s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["Stein"]
+    m2["Basic"]
+    m3["Cells"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Probability.Moments](Moments.lean) · [Probability.Stein](Stein.lean) · [BandMoments.Basic](../../JetTheory/BandMoments/Basic.lean) · [HadamardValuedLattices.Cells](../../HadamardValuedLattices/Cells.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 5 | [Probability/Moments](Moments.lean) → [BandMoments/Basic](../../JetTheory/BandMoments/Basic.lean) |
 | NumberFields | 4 | [Probability/NormalMoments](NormalMoments.lean) → [Slope/ExactPoints](../../../NumberFields/AllDegrees/Slope/ExactPoints.lean) |
 | WittJets | 3 | [Probability/ExponentialMoments](ExponentialMoments.lean) → [GaussJointNormality/LaplaceTransform](../../WittJets/ExactJets/GaussJointNormality/LaplaceTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

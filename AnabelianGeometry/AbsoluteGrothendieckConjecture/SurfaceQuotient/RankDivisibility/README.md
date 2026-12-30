@@ -16,17 +16,47 @@ One exit from this directory is [PowerSeriesIdeals](PowerSeriesIdeals.lean), imp
 
 [RankDivisibility/PowerSeriesIdeals](PowerSeriesIdeals.lean) → [LevelRaising/Valuation](../LevelRaising/Valuation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesIdeals.lean](PowerSeriesIdeals.lean#L141) at line 141
+## Statement of `padicGroupLike_single_eq_X_add_one`
 
-~~~lean
-theorem padicMvPowerSeries_prime_natCast : Prime (p : MvPowerSeries (Fin h) ℤ_[p]) := by
-~~~
+In this directory, [RankDivisibility.PowerSeriesRank](PowerSeriesRank.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $( i : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem index_dvd_rank : Div_Cut p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 ) = X \thinspace i + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicGroupLike_single_eq_X_add_one
+    (i : Fin h) :
+    th p (Pi.single i 1) = X i + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesIdeals"]
+    m1["PowerSeriesRank"]
+    m2["ReductionModPrime"]
+    m3["SubstitutionNearIdentity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankDivisibility.PowerSeriesIdeals](PowerSeriesIdeals.lean) · [RankDivisibility.PowerSeriesRank](PowerSeriesRank.lean) · [RankDivisibility.ReductionModPrime](ReductionModPrime.lean) · [MultiplicativeLeafOperator.SubstitutionNearIdentity](../../SingleWeightOne/MultiplicativeLeafOperator/SubstitutionNearIdentity.lean) · [SurfaceQuotient.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelRaising | 2 | [RankDivisibility/PowerSeriesIdeals](PowerSeriesIdeals.lean) → [LevelRaising/Valuation](../LevelRaising/Valuation.lean) |
 | Main.lean | 2 | [RankDivisibility/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

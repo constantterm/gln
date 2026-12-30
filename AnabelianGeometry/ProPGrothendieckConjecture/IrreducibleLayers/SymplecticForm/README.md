@@ -16,17 +16,49 @@ One exit from this directory is [Row](Row.lean), imported by [LemmasTwo/Part23/M
 
 [SymplecticForm/Row](Row.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Row.lean](Row.lean#L51) at line 51
+## Statement of `mem_symplecticOrthogonal_iff`
 
-~~~lean
-theorem surfaceFoxMatrixProducts_of (fx : FX) : SurfaceFoxMatrixProducts := by
-~~~
+In this directory, [SymplecticForm.Trace](Trace.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Trace.lean](Trace.lean#L178) at line 178
+- $( w )$
 
-~~~lean
-theorem exists_int_fixed_vector_mu_scaled : ∃ (ξ : Fin 2 ⊕ Fin 2 → ℤ) (J : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ) (m : ℤ),
-~~~
+Here $\mathbf{N1}$ denotes `SymplecticOrthogonal`.
+
+The conclusion is
+
+$$
+w \in \mathbf{N1} \thinspace \xi \leftrightarrow \mathsf{mu} \thinspace \xi \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_symplecticOrthogonal_iff
+    (w) :
+    w ∈ SymplecticOrthogonal ξ ↔ mu ξ w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrixStatements"]
+    m1["Trace"]
+    m2["UniversalCharacter"]
+    m3["ScalarRatioNorm"]
+    m4["InducedAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.FoxMatrixStatements](../FoxMatrixStatements.lean) · [SymplecticForm.Trace](Trace.lean) · [Cohomology.UniversalCharacter](../SurfaceGroupCase/Cohomology/UniversalCharacter.lean) · [SemilinearAction.ScalarRatioNorm](../SurfaceGroupCase/SemilinearAction/ScalarRatioNorm.lean) · [Cohomology.InducedAction](../SurfaceGroupCase/Cohomology/InducedAction.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtuallySolubleAction | 6 | [SymplecticForm/Row](Row.lean) → [Cocycles/Action](../../VirtuallySolubleAction/BoundedFunctions/Cocycles/Action.lean) |
 | FrattiniDescent | 5 | [SymplecticForm/Row](Row.lean) → [Invariants/Main](../FrattiniDescent/Invariants/Main.lean) |
 | LemmasTwo | 3 | [SymplecticForm/Row](Row.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

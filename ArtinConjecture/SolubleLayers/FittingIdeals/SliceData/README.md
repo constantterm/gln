@@ -16,17 +16,49 @@ One exit from this directory is [MeasureHypotheses](MeasureHypotheses.lean), imp
 
 [SliceData/MeasureHypotheses](MeasureHypotheses.lean) → [Main/SliceLaws](../../Main/SliceLaws.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeasureHypotheses.lean](MeasureHypotheses.lean#L10) at line 10
+## Statement of `auxiliaryPrime_eulerPolynomial_eval_one`
 
-~~~lean
-structure Slice.Laws (X : Slice D) : Prop where
-~~~
+In this directory, [SliceData.EulerPolynomials](EulerPolynomials.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L12) at line 12
+- $( q : D . \mathsf{Probe} )$
 
-~~~lean
-structure Slice.Imports (X : Slice D) : Prop where
-~~~
+The conclusion is
+
+$$
+( X . H \thinspace q . w ) . \mathsf{eval} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem auxiliaryPrime_eulerPolynomial_eval_one
+    (q : D.Probe) :
+    (X.H q.w).eval 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureHypotheses"]
+    m1["EulerPolynomials"]
+    m2["Main"]
+    m3["Basic"]
+    m4["KuriharaNumbers"]
+    m5["KuriharaHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SliceData.MeasureHypotheses](MeasureHypotheses.lean) · [SliceData.EulerPolynomials](EulerPolynomials.lean) · [Kurihara.Main](../../SelmerGroups/Kurihara/Main.lean) · [Representations.Basic](../../SelmerGroups/Representations/Basic.lean) · [SliceData.KuriharaNumbers](KuriharaNumbers.lean) · [SliceData.KuriharaHypotheses](KuriharaHypotheses.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lagrangian | 5 | [SliceData/MatrixExistence](MatrixExistence.lean) → [Lagrangian/Main](../Lagrangian/Main.lean) |
 | BaseChange | 3 | [SliceData/EulerPolynomials](EulerPolynomials.lean) → [BaseChange/Measures](../BaseChange/Measures.lean) |
 | MainRepresentation | 3 | [SliceData/Hypotheses](Hypotheses.lean) → [MainRepresentation/Existence](../MainRepresentation/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

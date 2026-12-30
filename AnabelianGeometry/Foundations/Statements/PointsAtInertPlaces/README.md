@@ -16,17 +16,57 @@ One exit from this directory is [FinitelyManySections](FinitelyManySections.lean
 
 [PointsAtInertPlaces/FinitelyManySections](FinitelyManySections.lean) → [PrimitiveClasses/InductiveStep](../../FundamentalGroups/PrimitiveClasses/InductiveStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitelyManySections.lean](FinitelyManySections.lean#L13) at line 13
+## Statement of `mem_act`
 
-~~~lean
-def TwI : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (s : W →* TripodPairGroup ℚ 2) (σ : W →* RingAut (TM ℚ 2)), W.index = 2 →
-~~~
+In a related module on the import path, [UnramifiedTowers.Conjugation](../../FundamentalGroups/UnramifiedTowers/Conjugation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L12) at line 12
+- $( g : \mathsf{GK} \thinspace K )$
 
-~~~lean
-def H2 (X : HE.Cl ℚ → Subgroup (HE.GK ℚ) → Prop) : Prop :=
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
+
+- $( x : \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x \in \mathsf{act} \thinspace g \thinspace u \leftrightarrow g . \mathsf{symm} \thinspace x \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act
+    (g : GK K)
+    (u : ValuationSubring (Cl K))
+    (x : Cl K) :
+    x ∈ act g u ↔ g.symm x ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOffS"]
+    m1["Conjugation"]
+    m2["DegreeOnePlaces"]
+    m3["UniformiserRootInertia"]
+    m4["DegreeOneElement"]
+    m5["ResiduePoints"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[UnramifiedTowers.PlacesOffS](../../FundamentalGroups/UnramifiedTowers/PlacesOffS.lean) · [UnramifiedTowers.Conjugation](../../FundamentalGroups/UnramifiedTowers/Conjugation.lean) · [PointsAtInertPlaces.DegreeOnePlaces](DegreeOnePlaces.lean) · [PointsAtInertPlaces.UniformiserRootInertia](UniformiserRootInertia.lean) · [VirtualRepresentations.DegreeOneElement](../../GaloisRepresentations/VirtualRepresentations/DegreeOneElement.lean) · [TowerPoints.ResiduePoints](../../Curves/TowerPoints/ResiduePoints.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [PointsAtInertPlaces/FinitelyManySections](FinitelyManySections.lean) → [PrimitiveClasses/InductiveStep](../../FundamentalGroups/PrimitiveClasses/InductiveStep.lean) |
 | GaloisRepresentations | 1 | [PointsAtInertPlaces/Part06](Part06.lean) → [OuterAction/DescentToRationals](../../GaloisRepresentations/OuterAction/DescentToRationals.lean) |
 | ModTwoSections | 1 | [PointsAtInertPlaces/FinitelyManySections](FinitelyManySections.lean) → [ModTwoSections/Part04](../ModTwoSections/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

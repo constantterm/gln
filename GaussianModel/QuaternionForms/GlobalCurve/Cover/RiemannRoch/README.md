@@ -16,17 +16,45 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [GlobalCurv
 
 [RiemannRoch/Kernels](Kernels.lean) → [Cover/RiemannRochTheorems](../RiemannRochTheorems.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L212) at line 212
+## Statement of `le_iff`
 
-~~~lean
-theorem mem_D (m : M.Mild P) {d : Poly₂ (Const L)} (h : ∀ n, d n ∈ width _ k) :
-~~~
+In this directory, [RiemannRoch.ColumnModules](ColumnModules.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameBasis.lean](TameBasis.lean#L103) at line 103
+- $( x : F \thinspace X )$
 
-~~~lean
-theorem Model.dense_tame : Dense {a : L | M.tame (φ a).graph} := Metric.dense_iff.2 fun a ε e => by
-~~~
+The conclusion is
+
+$$
+\mathsf{vecs} \thinspace \varphi \thinspace X \le \mathsf{vecs} \thinspace \varphi \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (x : F X) :
+    vecs φ X ≤ vecs φ Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ColumnModules"]
+    m2["Defs"]
+    m3["TameBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OperatorCorrespondence.Main](../../../../Foundations/Laurent/OperatorCorrespondence/Main.lean) · [RiemannRoch.ColumnModules](ColumnModules.lean) · [Cover.Defs](../Defs.lean) · [RiemannRoch.TameBasis](TameBasis.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RiemannRochTheorems.lean | 1 | [RiemannRoch/Kernels](Kernels.lean) → [Cover/RiemannRochTheorems](../RiemannRochTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

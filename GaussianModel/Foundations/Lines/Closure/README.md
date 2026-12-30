@@ -16,17 +16,47 @@ One exit from this directory is [Chain](Chain.lean), imported by [Weight/Points/
 
 [Closure/Chain](Chain.lean) → [Points/ValuedFieldChains](../../../AllRanks/Weight/Points/ValuedFieldChains.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L107) at line 107
+## Statement of `covers_map`
 
-~~~lean
-theorem exists_closed {ι : T → ℕ → Type} [∀ p n, Finite (ι p n)] (Φ : ∀ p (E : Ext Ω), (∀ n, E.N.Sub (ι p n)) → Prop)
-~~~
+In this directory, [Closure.FiniteParts](FiniteParts.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RichFields.lean](RichFields.lean#L51) at line 51
+- $( j : \mathbf{N1} \thinspace \Omega \thinspace \Omega^{\prime} )$
 
-~~~lean
-theorem exists_rich_surjective_point_map (rich : (⊤ : SubField Ω).Rich) (j : SitedFieldEmbedding Ω Ω') : ∃ (E : Ext Ω) (i : SitedFieldEmbedding E.N Ω'), i.comp E.j = j ∧ (⊤ : SubField E.N).Rich ∧
-~~~
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{Covers} \thinspace ( X . \mathsf{map} \thinspace j ) \thinspace f \leftrightarrow \mathsf{Covers} \thinspace X \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem covers_map
+    (j : SitedFieldEmbedding Ω Ω') :
+    Covers (X.map j) f ↔ Covers X f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialisation"]
+    m1["FiniteParts"]
+    m2["Limit"]
+    m3["Slices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Closure.Specialisation](Specialisation.lean) · [Closure.FiniteParts](FiniteParts.lean) · [Closure.Limit](Limit.lean) · [Closure.Slices](Slices.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConcreteLines | 2 | [Closure/RichFields](RichFields.lean) → [ConcreteLines/Main](../ConcreteLines/Main.lean) |
 | AllRanks | 1 | [Closure/Chain](Chain.lean) → [Points/ValuedFieldChains](../../../AllRanks/Weight/Points/ValuedFieldChains.lean) |
 | SteinbergForms | 1 | [Closure/Chain](Chain.lean) → [Words/LangtonCommonField](../../../SteinbergForms/Descent/Words/LangtonCommonField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

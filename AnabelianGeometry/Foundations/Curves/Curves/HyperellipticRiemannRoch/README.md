@@ -16,17 +16,52 @@ One exit from this directory is [Spaces](Spaces.lean), imported by [CurvesGoodRe
 
 [HyperellipticRiemannRoch/Spaces](Spaces.lean) → [Curves/MovingLemma](../../../CurvesGoodReduction/Curves/MovingLemma.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Spaces.lean](Spaces.lean#L47) at line 47
+## Statement of `mem_riemannRochSubspace_iff`
 
-~~~lean
-theorem resid (V : PadicSections.B.HPlace K F) (hV : V.deg = 1) (a : F) (ha : a ∈ V.1) :
-~~~
+In this directory, [HyperellipticRiemannRoch.Spaces](Spaces.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionDrop.lean](DimensionDrop.lean#L39) at line 39
+- $( D : \mathsf{PadicSections} . B . \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem chain (hdeg : ∀ V : PadicSections.B.HPlace K F, V.deg = 1) (E : PadicSections.B.HDiv K F) :
-~~~
+- $( h : F )$
+
+Here $\mathbf{N1}$ denotes `RiemannRochSpace`.
+
+The conclusion is
+
+$$
+h \in \mathbf{N1}_{3} \thinspace D \leftrightarrow \mathsf{PadicSections} . B . \mathsf{InL} \thinspace D \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSubspace_iff
+    (D : PadicSections.B.HDiv K F)
+    (h : F) :
+    h ∈ RiemannRochSpace₃ D ↔ PadicSections.B.InL D h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["Spaces"]
+    m2["OneStepDown"]
+    m3["PolesAtInfinity"]
+    m4["MovingLemma"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [HyperellipticRiemannRoch.Spaces](Spaces.lean) · [HyperellipticRiemannRoch.OneStepDown](OneStepDown.lean) · [HyperellipticRiemannRoch.PolesAtInfinity](PolesAtInfinity.lean) · [Curves.MovingLemma](../../../CurvesGoodReduction/Curves/MovingLemma.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticReduction | 2 | [HyperellipticRiemannRoch/LowerBound](LowerBound.lean) → [HyperellipticReduction/Main](../HyperellipticReduction/Main.lean) |
 | FunctionFields | 1 | [HyperellipticRiemannRoch/LowerBound](LowerBound.lean) → [ArtinSchreierCurve/RiemannRochLowerBound](../../../FunctionFields/ArtinSchreierCurve/RiemannRochLowerBound.lean) |
 | HyperellipticJacobian | 1 | [HyperellipticRiemannRoch/LowerBound](LowerBound.lean) → [KernelPoints/Existence](../../../HyperellipticJacobian/KernelPoints/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

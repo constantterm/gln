@@ -16,17 +16,53 @@ One exit from this directory is [ActionOnPlaces](ActionOnPlaces.lean), imported 
 
 [FiniteFieldRank/ActionOnPlaces](ActionOnPlaces.lean) → [Reduction/Part06](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/Reduction/Part06.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnPlaces.lean](ActionOnPlaces.lean#L89) at line 89
+## Statement of `principalDivisor_mul_eq_add`
 
-~~~lean
-theorem ord_prod_pow_fin {r : ℕ} (f : Fin r → F) (hf : ∀ i : Fin r, f i ≠ 0) (a : Fin r → ℕ) (V : Place k F)
-~~~
+In this directory, [FiniteFieldRank.ActionOnPlaces](ActionOnPlaces.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace y \thinspace z : F \rbrace$
 
-~~~lean
-theorem pf (hF : FrobeniusStatement) (hZ : PRankBoundOfDivisorCount) : PicardPRankBoundFiniteFieldClosure := by
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+The conclusion is
+
+$$
+C . \mathsf{dv} \thinspace k \thinspace ( y \cdot z ) = C . \mathsf{dv} \thinspace k \thinspace y + C . \mathsf{dv} \thinspace k \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem principalDivisor_mul_eq_add
+    {y z : F}
+    (hy : y ≠ 0)
+    (hz : z ≠ 0) :
+    C.dv k (y * z) = C.dv k y + C.dv k z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ActionOnPlaces"]
+    m2["FixedPlaceBound"]
+    m3["Part06"]
+    m4["Divisibility<br/>TorsionPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RiemannInequality.Main](../RiemannInequality/Main.lean) · [FiniteFieldRank.ActionOnPlaces](ActionOnPlaces.lean) · [FiniteFieldRank.FixedPlaceBound](FixedPlaceBound.lean) · [Reduction.Part06](../../../ProPGrothendieckConjecture/LemmasTwo/Part26/Reduction/Part06.lean) · [PicardTorsionPairing.DivisibilityTorsionPairing](../../PicardTorsionPairing/DivisibilityTorsionPairing.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsionPairing | 2 | [FiniteFieldRank/ActionOnPlaces](ActionOnPlaces.lean) → [PicardTorsionPairing/DivisibilityTorsionPairing](../../PicardTorsionPairing/DivisibilityTorsionPairing.lean) |
 | ClassGroupPTorsion.lean | 1 | [FiniteFieldRank/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
 | PadicSection | 1 | [FiniteFieldRank/ActionOnPlaces](ActionOnPlaces.lean) → [Excision/ClassNumber](../../../PadicSection/Excision/ClassNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

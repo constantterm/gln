@@ -16,17 +16,45 @@ One exit from this directory is [SiegelFamily/HolomorphicMapLinear](SiegelFamily
 
 [SiegelFamily/HolomorphicMapLinear](SiegelFamily/HolomorphicMapLinear.lean) → [PeriodTheorem/GaloisActionTheta](../AbelianVarieties/PeriodTheorem/GaloisActionTheta.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelFamily/HolomorphicMapLinear.lean](SiegelFamily/HolomorphicMapLinear.lean#L210) at line 210
+## Statement of `mem_iff_q`
 
-~~~lean
-theorem lift (hA : AppellHumbertInputs) : StLift := by
-~~~
+In this subtree, [HermitianDomain.HarishChandraRealisation](HermitianDomain/HarishChandraRealisation.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelFamily/FormsSurjective.lean](SiegelFamily/FormsSurjective.lean#L58) at line 58
+- $\lbrace \tau : \mathsf{sym} \thinspace g \rbrace$
 
-~~~lean
-theorem onto : AppellHumbertInputs → StOnto := by
-~~~
+The conclusion is
+
+$$
+\tau \in \mathsf{siegel} \thinspace g \leftrightarrow \forall w , w \ne 0 \to 0 \lt q \thinspace \tau \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_q
+    {τ : sym g} :
+    τ ∈ siegel g ↔ ∀ w, w ≠ 0 → 0 < q τ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeriesConvergence"]
+    m1["HarishChandraRealisation"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SiegelFamily.ThetaSeriesConvergence](SiegelFamily/ThetaSeriesConvergence.lean) · [HermitianDomain.HarishChandraRealisation](HermitianDomain/HarishChandraRealisation.lean) · [HalfTwist.Defs](../Motives/HalfTwist/Defs.lean) · [HalfTwist.Main](../Motives/HalfTwist/Main.lean)
 
 ## Subdirectories
 
@@ -60,5 +88,3 @@ theorem onto : AppellHumbertInputs → StOnto := by
 | Heights | 21 | [SiegelFamily/HolomorphicMapLinear](SiegelFamily/HolomorphicMapLinear.lean) → [CanonicalThetaHeight/ThetaTuplesWeilPairing](../Heights/CanonicalThetaHeight/ThetaTuplesWeilPairing.lean) |
 | Curves | 4 | [SiegelFamily/PeriodMatrix](SiegelFamily/PeriodMatrix.lean) → [InAbelianSchemes/Main](../Curves/InAbelianSchemes/Main.lean) |
 | Assembly | 2 | [SiegelFamily/Main](SiegelFamily/Main.lean) → [MainTheorems/Moduli](../Assembly/MainTheorems/Moduli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

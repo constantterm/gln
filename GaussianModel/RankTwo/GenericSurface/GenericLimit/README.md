@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GenericSurface/F
 
 [GenericLimit/Main](Main.lean) → [FunctionField/Main](../FunctionField/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `exists_penalty`
 
-~~~lean
-theorem hasGeneric : Y.HasGeneric where
-~~~
+In this directory, [GenericLimit.GenericValue](GenericValue.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarLines.lean](FarLines.lean#L89) at line 89
+- $( M : \mathbb{R} )$
 
-~~~lean
-theorem generic (k : 0 < h) (c : Rows (Fin n)) (x : α → Entry (Fin n)) (B) (e : Fin n → Cls := 0) :
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \eta \gt 0 , \eta \le 1 \land \eta \cdot M \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_penalty
+    (M : ℝ)
+    (e : 0 < ε) :
+    ∃ η > 0, η ≤ 1 ∧ η * M < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FarLines"]
+    m1["GenericValue"]
+    m2["Main"]
+    m3["ApproximateConstancy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenericLimit.FarLines](FarLines.lean) · [GenericLimit.GenericValue](GenericValue.lean) · [GenericLimit.Main](Main.lean) · [LongPoints.ApproximateConstancy](../../SecondReduction/LeafDensity/LongPoints/ApproximateConstancy.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Entropy | 2 | [GenericLimit/FarLines](FarLines.lean) → [Entropy/FewRowsShortDirections](../Entropy/FewRowsShortDirections.lean) |
 | Degree | 1 | [GenericLimit/FarLines](FarLines.lean) → [Degree/LetterCongruences](../Degree/LetterCongruences.lean) |
 | FunctionField | 1 | [GenericLimit/Main](Main.lean) → [FunctionField/Main](../FunctionField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

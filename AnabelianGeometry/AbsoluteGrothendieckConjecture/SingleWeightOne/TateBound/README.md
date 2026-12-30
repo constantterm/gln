@@ -16,17 +16,50 @@ One exit from this directory is [Frames](Frames.lean), imported by [DepthTwo/Mag
 
 [TateBound/Frames](Frames.lean) → [MagnusExpansion/SenConverseStatement](../../DepthTwo/MagnusExpansion/SenConverseStatement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L36) at line 36
+## Statement of `mem_rlS`
 
-~~~lean
-theorem exists_isOpen_subgroup_hasFrameAtLevel (hp3 : 3 ≤ p) {Cb : Type} [NontriviallyNormedField Cb]
-~~~
+In this directory, [TateBound.CongruenceSubgroups](CongruenceSubgroups.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryLattice.lean](EveryLattice.lean#L7) at line 7
+- $\lbrace \nu : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tate_bound_every_lattice : AbsoluteGrothendieck.MultivariableSenOperator.Stmt.TateBoundEveryLattice :=
-~~~
+- $\lbrace \sigma : \mathbf{N1} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `repCongrSubgroup`.
+
+The conclusion is
+
+$$
+\sigma \in \mathbf{N2} \thinspace \rho \thinspace \nu \leftrightarrow \mathsf{repCongrOne} \thinspace p \thinspace \rho \thinspace \nu \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rlS
+    {ν : ℕ}
+    {σ : padicInertiaSubgroup p} :
+    σ ∈ repCongrSubgroup ρ ν ↔ repCongrOne p ρ ν σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CongruenceSubgroups"]
+    m2["RepresentationBound"]
+    m3["RepresentationAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateBound.IntermediateStatements](IntermediateStatements.lean) · [TateBound.CongruenceSubgroups](CongruenceSubgroups.lean) · [TateBound.RepresentationBound](RepresentationBound.lean) · [TateBound.RepresentationAction](RepresentationAction.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostOrthogonalBases | 1 | [TateBound/EveryLattice](EveryLattice.lean) → [TwistedTateBound/Representation](../../AlmostOrthogonalBases/TwistedTateBound/Representation.lean) |
 | GaussPointSenTheory | 1 | [TateBound/EveryLattice](EveryLattice.lean) → [RestrictionKernel/Main](../../GaussPointSenTheory/RestrictionKernel/Main.lean) |
 | SenTheoryFullRank | 1 | [TateBound/EveryLattice](EveryLattice.lean) → [LeafPullback/TateBound](../../SenTheoryFullRank/GaussPoints/LeafPullback/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Reduction/Main](Reduction/Main.lean), imported 
 
 [Reduction/Main](Reduction/Main.lean) → [Theta/Main](../Theta/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reduction/Main.lean](Reduction/Main.lean#L141) at line 141
+## Statement of `le_sheaf_iff`
 
-~~~lean
-theorem exists_reduction (V : L.Div) : ∃ (K : Lin) (_ : Ranked K) (φ : Spec L K), Complete K ∧
-~~~
+In this directory, [Sheaves.Basic](Basic.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction/Length.lean](Reduction/Length.lean#L185) at line 185
+- $( h : \mathsf{Bdl} \thinspace X )$
 
-~~~lean
-@[simp] theorem distAt_perm : distAt V (perm g X) (perm g Y) = distAt V X Y := by
-~~~
+The conclusion is
+
+$$
+F \le \mathsf{sheaf} \thinspace X \leftrightarrow \mathsf{sat} \thinspace F \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_sheaf_iff
+    (h : Bdl X) :
+    F ≤ sheaf X ↔ sat F ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Height"]
+    m3["DirectSums"]
+    m4["TorsionSheaves"]
+    m5["Presentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaves.Defs](Defs.lean) · [Sheaves.Basic](Basic.lean) · [Slopes.Height](../Slopes/Height.lean) · [Classes.DirectSums](../Classes/DirectSums.lean) · [Reduction.TorsionSheaves](Reduction/TorsionSheaves.lean) · [Sheaves.Presentations](Presentations.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 12 | [Sheaves/Main](Main.lean) → [AmbientModel/Defs](../../AllRanks/AmbientModel/Defs.lean) |
 | Motives | 11 | [Slopes/Product](Slopes/Product.lean) → [Averages/Bundle](../Motives/Averages/Bundle.lean) |
 | CodesAndCurves | 10 | [Sheaves/Main](Main.lean) → [Rigidity/RankEstimatesPrice](../CodesAndCurves/Rigidity/RankEstimatesPrice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

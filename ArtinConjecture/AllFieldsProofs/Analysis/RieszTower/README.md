@@ -16,11 +16,49 @@ One exit from this directory is [InductionTower](InductionTower.lean), imported 
 
 [RieszTower/InductionTower](InductionTower.lean) → [PatchedHomology/Devissage](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Devissage.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionTower.lean](InductionTower.lean#L64) at line 64
+## Statement of `ops_U`
 
-~~~lean
-theorem good_pieces {p N : ℕ} [Fact p.Prime] [NeZero N] {K : Type} [Field K] [NumberField K] (V : ArtinAllFields.EF.An.Places p K) {R : Type} [CommRing R] {𝒱 : Weight N}
-~~~
+In a related module on the import path, [TestComplex.Existence](../../../AllFields/EveryField/Analysis/TestComplex/Existence.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a )$
+
+The conclusion is
+
+$$
+( V . \mathsf{ops} \thinspace M \thinspace e \thinspace x ) . U \thinspace a = \mathsf{one} . \mathsf{map} \thinspace ( V . \mathsf{op} \thinspace M \thinspace e \thinspace x \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ops_U
+    (a) :
+    (V.ops M e x).U a = one.map (V.op M e x a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["InductionTower"]
+    m2["Extension"]
+    m3["Defs"]
+    m4["Devissage"]
+    m5["Riesz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestComplex.Existence](../../../AllFields/EveryField/Analysis/TestComplex/Existence.lean) · [RieszTower.InductionTower](InductionTower.lean) · [LinearForm.Extension](../../../AllFields/EveryField/Analysis/LinearForm/Extension.lean) · [PatchedHomology.Defs](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Defs.lean) · [PatchedHomology.Devissage](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Devissage.lean) · [PatchedHomology.Riesz](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Riesz.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [RieszTower/InductionTower](InductionTower.lean) → [PatchedHomology/Devissage](../../../AllFields/EveryField/Analysis/MatrixCoefficients/PatchedHomology/Devissage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

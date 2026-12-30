@@ -16,17 +16,49 @@ One exit from this directory is [ClosedGroupHomomorphisms](ClosedGroupHomomorphi
 
 [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [DerivativeBasics/Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedGroupHomomorphisms.lean](ClosedGroupHomomorphisms.lean#L78) at line 78
+## Statement of `projToImage_surjective`
 
-~~~lean
-theorem cappedGroupContext_holds : CappedGroupContextAtEveryPrime p := by
-~~~
+In this directory, [CuspidalHomomorphisms.ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOnCusps.lean](VanishingOnCusps.lean#L12) at line 12
+- $( U : \mathsf{Subgroup} \thinspace c . F )$
 
-~~~lean
-theorem exists_character_descent_projToImage (V : Subgroup c.F) (ψ : V →* ℂ_[p]ˣ) (h0 : ∀ r : V, (r : c.F) ∈ ClosedSurfaceGroupGalois.Up.L0.Rad c.x → ψ r = 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Surjective} \thinspace ( \mathsf{projToImage} \thinspace c \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projToImage_surjective
+    (U : Subgroup c.F) :
+    Function.Surjective (projToImage c U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.First<br/>OrderJets.CuspidalHomomorphisms.ClosedGroupHomomorphisms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.FirstOrder<br/>Jets.CuspidalHomomorphisms.ClosedGroupHomomorphisms"]
+    m2["WeightBasis"]
+    m3["DualityStatements"]
+    m4["VanishingOnCusps"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalHomomorphisms.ClosedGroupHomomorphisms](../../../../AbsoluteGrothendieckConjecture/FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) · [ModuleJets.WeightBasis](../../ClosedSurfaceGroups/ModuleJets/WeightBasis.lean) · [FirstOrderJets.DualityStatements](../DualityStatements.lean) · [CuspidalHomomorphisms.VanishingOnCusps](VanishingOnCusps.lean) · [DerivativeBasics.Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 9 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [Curl/Main](../../AllJets/Curl/Main.lean) |
 | InnerNilpotentPart | 7 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [DerivativeBasics/Basic](../../InnerNilpotentPart/DerivativeBasics/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

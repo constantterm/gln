@@ -16,17 +16,49 @@ One exit from this directory is [ImageComparison](ImageComparison.lean), importe
 
 [SatoTateUniqueness/ImageComparison](ImageComparison.lean) → [SatoTateConjugacy/RigidImageCases](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/RigidImageCases.lean) → [SatoTateConjugacy/Main](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ImageComparison.lean](ImageComparison.lean#L106) at line 106
+## Statement of `mem_fix`
 
-~~~lean
-theorem third (ex : ∀ᶠ v in cofinite, ∃ u, F v u) (h : SameImage F F' γ γ' ρ ρ') (h' : SameImage F F'' γ γ'' ρ ρ'') : SameImage F' F'' γ' γ'' ρ' ρ'' := by
-~~~
+In this directory, [SatoTateUniqueness.ModuloCentre](ModuloCentre.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuloCentre.lean](ModuloCentre.lean#L101) at line 101
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem models_agree_modulo_centre [Footing] (k : Foundations K) (m : IsModel K L) (m' : IsModel K L') : Unique.Same (FrK s ε) (FrK s' ε) (toGaloisGroupOfExtension s ε) (toGaloisGroupOfExtension s' ε) :=
-~~~
+The conclusion is
+
+$$
+\sigma \in \mathsf{Fix} \thinspace \varepsilon \leftrightarrow \forall a , \sigma \thinspace ( \varepsilon \thinspace a ) = \varepsilon \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    {σ} :
+    σ ∈ Fix ε ↔ ∀ a, σ (ε a) = ε a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ModuloCentre"]
+    m2["Footing"]
+    m3["Uniqueness"]
+    m4["TateTheorem"]
+    m5["HilbertNinety<br/>IdeleClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTateUniqueness.Statement](Statement.lean) · [SatoTateUniqueness.ModuloCentre](ModuloCentre.lean) · [Parts.Footing](../../Parts/Footing.lean) · [LanglandsGroup.Uniqueness](../../Statements/LanglandsGroup/Uniqueness.lean) · [TwistedDescent.TateTheorem](../../../../../Results/Clauses/AutomorphicForms/TwistedDescent/TateTheorem.lean) · [SatoTateConjugacy.HilbertNinetyIdeleClasses](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/HilbertNinetyIdeleClasses.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 10 | [SatoTateUniqueness/ImageComparison](ImageComparison.lean) → [SatoTateConjugacy/RigidImageCases](../../../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/RigidImageCases.lean) |
 | Statements | 1 | [SatoTateUniqueness/Main](Main.lean) → [LanglandsGroup/ClassFieldTheory](../../Statements/LanglandsGroup/ClassFieldTheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

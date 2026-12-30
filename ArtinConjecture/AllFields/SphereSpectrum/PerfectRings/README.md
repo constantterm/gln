@@ -16,17 +16,47 @@ One exit from this directory is [AdelicLine/Line](AdelicLine/Line.lean), importe
 
 [AdelicLine/Line](AdelicLine/Line.lean) → [SphereTwists/Endomorphisms](../SphereTwists/Endomorphisms.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicLine/Line.lean](AdelicLine/Line.lean#L83) at line 83
+## Statement of `mem_reg`
 
-~~~lean
-theorem isLine {X : CMTypeData E p} {χ : Eˣ →* Witt p} (q : Kron.IsQuad X χ) : IsLine p E (half X.conn) ∧ IsLine p E (half X.connᶜ) := by
-~~~
+In this directory, [PerfectRings.PseudoMeasures](PseudoMeasures.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L237) at line 237
+- $\lbrace g : \mathsf{PseudoMeasure} \thinspace U \thinspace k \rbrace$
 
-~~~lean
-theorem katz_apply {φ : 𝔞 × 𝔟 → k} {ψ : 𝔟 → k} (h : IsSch φ) (c : Continuous ψ) : D.katz φ ψ = D.μ fun y => φ y * ψ y.2 := D.katz_eq h c
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{reg} \thinspace U \thinspace k \leftrightarrow \exists m , \mathsf{ps} \thinspace m = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_reg
+    {g : PseudoMeasure U k} :
+    g ∈ reg U k ↔ ∃ m, ps m = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measures"]
+    m1["PseudoMeasures"]
+    m2["Defs"]
+    m3["JoinDefs"]
+    m4["ContinuousMeasures"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PerfectRings.Measures](Measures.lean) · [PerfectRings.PseudoMeasures](PseudoMeasures.lean) · [PerfectRings.Defs](Defs.lean) · [EisensteinKronecker.JoinDefs](../EisensteinKronecker/JoinDefs.lean) · [EisensteinKronecker.ContinuousMeasures](../EisensteinKronecker/ContinuousMeasures.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EisensteinKronecker | 9 | [PerfectRings/AbsoluteClass](AbsoluteClass.lean) → [EisensteinKronecker/JoinClass](../EisensteinKronecker/JoinClass.lean) |
 | SphereTwists | 3 | [AdelicLine/Line](AdelicLine/Line.lean) → [SphereTwists/Endomorphisms](../SphereTwists/Endomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

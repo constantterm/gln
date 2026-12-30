@@ -16,11 +16,50 @@ One exit from this directory is [FrobeniusDensity](FrobeniusDensity.lean), impor
 
 [Representation/FrobeniusDensity](FrobeniusDensity.lean) → [Sampling/TraceMeanSquare](../../RankTwo/Arithmetic/Sampling/TraceMeanSquare.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusDensity.lean](FrobeniusDensity.lean#L70) at line 70
+## Statement of `obeys_mono`
 
-~~~lean
-theorem mem_of_obeys (lie : Z.Lie) (ρ : Z →ₜ* Matrix (Fin d) (Fin d) ℝ) (orth : ∀ z, ρ z⁻¹ = star (ρ z)) {S} (closed : IsClosed S)
-~~~
+In this directory, [Representation.FrobeniusDensity](FrobeniusDensity.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{FrobeniusObeys} \thinspace N \thinspace Q )$
+
+- $( k : \forall p \thinspace u , Q \thinspace p \thinspace u \to R \thinspace p \thinspace u )$
+
+The conclusion is
+
+$$
+\mathsf{FrobeniusObeys} \thinspace N \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem obeys_mono
+    (h : FrobeniusObeys N Q)
+    (k : ∀ p u, Q p u → R p u) :
+    FrobeniusObeys N R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FrobeniusDensity"]
+    m2["Tower"]
+    m3["Representation"]
+    m4["TraceMeanSquare"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Integers.Main](../../Foundations/Integers/Main.lean) · [Representation.FrobeniusDensity](FrobeniusDensity.lean) · [Reductions.Tower](../../Foundations/Motives/Reductions/Tower.lean) · [Defs.Representation](../Defs/Representation.lean) · [Sampling.TraceMeanSquare](../../RankTwo/Arithmetic/Sampling/TraceMeanSquare.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [Representation/FrobeniusDensity](FrobeniusDensity.lean) → [Sampling/TraceMeanSquare](../../RankTwo/Arithmetic/Sampling/TraceMeanSquare.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

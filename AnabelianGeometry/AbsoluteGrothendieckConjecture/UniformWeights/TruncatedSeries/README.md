@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TruncatedSeries/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `exists_wordCoeff_ne_zero`
 
-~~~lean
-theorem diagonalizableSubRightMul_holds : DiagonalizableSubRightMul p := fun _ _ _ _ hR hDn hSS hℓ h2 =>
-~~~
+In this directory, [TruncatedSeries.CommutingWeights](CommutingWeights.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Centralizer.lean](Centralizer.lean#L82) at line 82
+- $\lbrace x : \mathbf{N1} \thinspace p \thinspace R \thinspace n \rbrace$
 
-~~~lean
-theorem mem_J_of_commute_generators (hR : 2 ≤ R) {l : truncatedWordSeries p R n} (hl1 : wordCoeff₂ l emptyWord = 0)
-~~~
+- $( h : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `truncatedWordSeries`.
+
+The conclusion is
+
+$$
+\exists w , \mathsf{wordCoeff}_{2} \thinspace x \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wordCoeff_ne_zero
+    {x : truncatedWordSeries p R n}
+    (h : x ≠ 0) :
+    ∃ w, wordCoeff₂ x w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivation"]
+    m1["CommutingWeights"]
+    m2["Centralizer"]
+    m3["Main"]
+    m4["Gauge"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TruncatedSeries.Derivation](Derivation.lean) · [TruncatedSeries.CommutingWeights](CommutingWeights.lean) · [TruncatedSeries.Centralizer](Centralizer.lean) · [TruncatedSeries.Main](Main.lean) · [TruncatedSeries.Gauge](Gauge.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [TruncatedSeries/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

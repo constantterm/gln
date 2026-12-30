@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Curv
 
 [Cancellation/Main](Main.lean) → [CurveSquare/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `exists_mass_one`
 
-~~~lean
-theorem V_add_le (f : C.Fin ψ) (m : mass ψ < w) (p : 0 ≤ v) (hη : 0 < η) :
-~~~
+In this directory, [Cancellation.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L85) at line 85
+The conclusion is
 
-~~~lean
-theorem h0_span_le (p : 0 ≤ v) (hη : 0 < η) : ∃ θ > 0, ∀ {F : Factor C}, Disjoint F.sites G.sites → ∀ {δ α J R}, C.Diagonal δ α →
-~~~
+$$
+\exists V , C . \mathsf{Fin} \thinspace V \land \mathsf{mass} \thinspace V = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mass_one :
+    ∃ V, C.Fin V ∧ mass V = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Cancellation.Main"]
+    m2["Energy"]
+    m3["CurveSquare.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cancellation.Sections](Sections.lean) · [Cancellation.Main](Main.lean) · [CurveSquare.Energy](../Energy.lean) · [CurveSquare.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Cancellation/Main](Main.lean) → [CurveSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

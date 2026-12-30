@@ -16,17 +16,49 @@ One exit from this directory is [Orders](Orders.lean), imported by [FormsAsCover
 
 [ThickDiagonal/Orders](Orders.lean) → [ShtukaSquare/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orders.lean](Orders.lean#L46) at line 46
+## Statement of `nonzero_of_len`
 
-~~~lean
-theorem true_layers (h : (Q.square mem).HasMonomials) : ∃ N, (Q.square mem).IsGeneric N ∧ (Q.square mem).IsLeast N ∧ ∃ β ∈ 𝓝 (1 : Label n), ∀ B ⊆ β,
-~~~
+In this directory, [ThickDiagonal.MixedLengths](MixedLengths.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LongProducts.lean](LongProducts.lean#L199) at line 199
+- $( p : 0 \lt K . \mathsf{len} \thinspace ( K . \mathsf{part} \thinspace A \thinspace 1 \thinspace D \thinspace t ) )$
 
-~~~lean
-theorem exists_trade {s s₀ : S.R} {D₀ D₁ : ℝ × ℝ} (mono : S.IsMonomial s) (mono₀ : S.IsMonomial s₀) (ms : s ∈ S.sec D₁) (m₀ : s₀ ∈ S.sec D₀) (h : S.IsDenom D σ)
-~~~
+The conclusion is
+
+$$
+\exists f \in S . \mathsf{eqns} \thinspace A \thinspace 1 \thinspace D , f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonzero_of_len
+    (p : 0 < K.len (K.part A 1 D t)) :
+    ∃ f ∈ S.eqns A 1 D, f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["MixedLengths"]
+    m2["Forms"]
+    m3["Mumford"]
+    m4["Generic"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThickDiagonal.Rows](Rows.lean) · [ThickDiagonal.MixedLengths](MixedLengths.lean) · [ThickDiagonal.Forms](Forms.lean) · [ThickDiagonal.Mumford](Mumford.lean) · [ThickDiagonal.Generic](Generic.lean) · [ThickDiagonal.Main](Main.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuleRanks | 3 | [ThickDiagonal/Separation](Separation.lean) → [Graded/SheafRelations](../ModuleRanks/Graded/SheafRelations.lean) |
 | Density | 2 | [ThickDiagonal/FiniteRank](FiniteRank.lean) → [Density/Main](../Density/Main.lean) |
 | Different | 2 | [ThickDiagonal/Defs](Defs.lean) → [Different/Defs](../Different/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

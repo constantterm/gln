@@ -16,17 +16,47 @@ One exit from this directory is [DenseSubfield](DenseSubfield.lean), imported by
 
 [AnalyticGerms/DenseSubfield](DenseSubfield.lean) → [PerfectoidPolydiscs/Stalks](../Stalks.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenseSubfield.lean](DenseSubfield.lean#L102) at line 102
+## Statement of `val_eq_zero`
 
-~~~lean
-theorem ex_iff {ω} (h : IsClosedGerm (nearOf x v) k ω) : IsExactGerm x.near k (Form.rename v ω) ↔ IsExactGerm (nearOf x v) k ω := by
-~~~
+In this directory, [AnalyticGerms.PullbackOfForms](PullbackOfForms.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoincareLemma.lean](PoincareLemma.lean#L143) at line 143
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem Sat.near_id {l} {σ : I → CylinderFunction ℂ_[p] I} (T : Thick l) (m : N ∈ l) (a : ∀ i, ⇑(σ i) ∈ germs l) (near : ∀ i ∈ s, ∀ᶠ u in l, ‖σ i u - u i‖ < δ / 2) :
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace u \thinspace \omega = 0 \leftrightarrow \forall l , \mathsf{coeff} \thinspace l \thinspace \omega \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_zero
+    {u} :
+    val u ω = 0 ↔ ∀ l, coeff l ω u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormCalculus"]
+    m1["PullbackOfForms"]
+    m2["PoincareLemma"]
+    m3["DenseSubfield"]
+    m4["AlexanderSpanierCalculus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PerfectoidPolydiscs.FormCalculus](../FormCalculus.lean) · [AnalyticGerms.PullbackOfForms](PullbackOfForms.lean) · [AnalyticGerms.PoincareLemma](PoincareLemma.lean) · [AnalyticGerms.DenseSubfield](DenseSubfield.lean) · [PerfectoidPolydiscs.AlexanderSpanierCalculus](../AlexanderSpanierCalculus.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantResidueClass | 1 | [AnalyticGerms/TaylorExpansion](TaylorExpansion.lean) → [DeterminantResidueClass/LaurentSum](../DeterminantResidueClass/LaurentSum.lean) |
 | DiscsWithHoles | 1 | [AnalyticGerms/TaylorExpansion](TaylorExpansion.lean) → [DiscsWithHoles/GermsOnLine](../DiscsWithHoles/GermsOnLine.lean) |
 | Stalks.lean | 1 | [AnalyticGerms/DenseSubfield](DenseSubfield.lean) → [PerfectoidPolydiscs/Stalks](../Stalks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

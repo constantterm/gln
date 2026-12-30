@@ -16,17 +16,48 @@ One exit from this directory is [Automorphy](Automorphy.lean), imported by [Resu
 
 [Conclusions/Automorphy](Automorphy.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Automorphy.lean](Automorphy.lean#L14) at line 14
+## Statement of `goodReduction_closure`
 
-~~~lean
-theorem FontaineMazurTheory.hasseWeil : FontaineMazurTheory.HasseWeilForPureRepresentations := FontaineMazurTheory.hasseWeilForPureRepresentations
-~~~
+In this directory, [Conclusions.EllipticCurves](EllipticCurves.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [EveryField.lean](EveryField.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`.
 
-~~~lean
-theorem FontaineMazurTheory.everyPlaceIfTransfers : FontaineMazurTheory.EveryPlaceFromTransfers := FontaineMazurTheory.everyPlaceFromTransfers
-~~~
+The conclusion is
+
+$$
+\mathsf{GoodReduction} \thinspace ( \mathbf{N1} \thinspace \mathbb{Q} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodReduction_closure :
+    GoodReduction (AlgebraicClosure ℚ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeierstrassGalois<br/>PointsEquivSignTwist"]
+    m1["EllipticCurves"]
+    m2["WeierstrassTate<br/>ParameterExists"]
+    m3["WeierstrassVariable<br/>ChangeGaloisSign"]
+    m4["EveryPlace"]
+    m5["HypothesisClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateCurve.WeierstrassGaloisPointsEquivSignTwist](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/EllipticCurves/TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) · [Conclusions.EllipticCurves](EllipticCurves.lean) · [TateCurve.WeierstrassTateParameterExists](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/EllipticCurves/TateCurve/WeierstrassTateParameterExists.lean) · [TateCurve.WeierstrassVariableChangeGaloisSign](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/EllipticCurves/TateCurve/WeierstrassVariableChangeGaloisSign.lean) · [Conclusions.EveryPlace](EveryPlace.lean) · [AdmissibleFields.HypothesisClasses](../../AllWeights/AutomorphicForms/AdmissibleFields/HypothesisClasses.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 2 | [Conclusions/EllipticCurves](EllipticCurves.lean) → [AdmissibleFields/HypothesisClasses](../../AllWeights/AutomorphicForms/AdmissibleFields/HypothesisClasses.lean) |
 | Results | 2 | [Conclusions/Automorphy](Automorphy.lean) → [Results/Main](../../../Results/Main.lean) |
 | GaussianModel | 1 | [Conclusions/EveryField](EveryField.lean) → [RankTwo/CombinedTheorems](../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

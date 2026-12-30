@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CircleDescent/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `conj_mem_Hof`
 
-~~~lean
-theorem ArtinGalois.CyclotomicTiltDescent.desc178_holds : ArtinGalois.CyclotomicTiltDescent.Desc178 := by
-~~~
+In this directory, [CircleDescent.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycles.lean](Cocycles.lean#L60) at line 60
+- $\lbrace G^{\prime} : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) \rbrace$
 
-~~~lean
-theorem gam_inv {z : Fl p} {c : ℕ} {G H : Subgroup (Γ p)} (hHG : H ≤ G)
-~~~
+The conclusion is
+
+$$
+\forall h \in \mathsf{Hof} \thinspace p \thinspace G^{\prime} , \forall g \in G^{\prime} , g^{-1} \cdot h \cdot g \in \mathsf{Hof} \thinspace p \thinspace G^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_Hof
+    {G' : Subgroup (Γ p)} :
+    ∀ h ∈ Hof p G', ∀ g ∈ G', g⁻¹ * h * g ∈ Hof p G'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCokernel"]
+    m1["Main"]
+    m2["BoundaryValueHypotheses"]
+    m3["PartsOfClass"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CircleDescent.KernelCokernel](KernelCokernel.lean) · [CircleDescent.Main](Main.lean) · [TwistFamilies.BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) · [AnnulusCohomology.PartsOfClass](../../../SolubleLayers/AutomorphicForms/TwistFamilies/AnnulusCohomology/PartsOfClass.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContinuousAction | 1 | [CircleDescent/CyclotomicLogarithm](CyclotomicLogarithm.lean) → [ContinuousAction/MultiplierContinuity](../ContinuousAction/MultiplierContinuity.lean) |
 | CyclotomicDescent | 1 | [CircleDescent/GaloisRatio](GaloisRatio.lean) → [CyclotomicDescent/RatioPowers](../CyclotomicDescent/RatioPowers.lean) |
 | SolubleLayers | 1 | [CircleDescent/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ProcyclicSubgroups](ProcyclicSubgroups.lean), i
 
 [TreeMatching/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [SurfaceGroups/FlagGenerators](../../ClosedProfiniteNodal/SurfaceGroups/FlagGenerators.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProcyclicSubgroups.lean](ProcyclicSubgroups.lean#L92) at line 92
+## Statement of `mem_procyclic_subtype_iff`
 
-~~~lean
-theorem exists_values_by_height_recursion {V B X : Type} [Finite V] (vx : B → V) (ht : V → ℕ) (b0 : V → B) (hb : ∀ v : V, vx (b0 v) = v)
-~~~
+In this directory, [TreeMatching.ProcyclicSubgroups](ProcyclicSubgroups.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingTheorem.lean](MatchingTheorem.lean#L12) at line 12
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem treeMatching_of_lifting_of_rootedTree (hL : Lift_Cut) (hT : Tree_Cut p) : Match_Cut p := by
-~~~
+- $( a \thinspace b : V )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b \leftrightarrow ( a : F ) \in \mathsf{Cyc} \thinspace ( b : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_subtype_iff
+    {V : Subgroup F}
+    (a b : V) :
+    a ∈ Cyc b ↔ (a : F) ∈ Cyc (b : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ProcyclicSubgroups"]
+    m2["MatchingSystems"]
+    m3["FlagGenerators"]
+    m4["GeneratorSystems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalTheorem.IntermediateStatements](../IntermediateStatements.lean) · [TreeMatching.ProcyclicSubgroups](ProcyclicSubgroups.lean) · [TreeMatching.MatchingSystems](MatchingSystems.lean) · [SurfaceGroups.FlagGenerators](../../ClosedProfiniteNodal/SurfaceGroups/FlagGenerators.lean) · [GraphOfGroupsAssembly.GeneratorSystems](../GraphOfGroupsAssembly/GeneratorSystems.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [TreeMatching/MatchingTheorem](MatchingTheorem.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
 | EdgelessCase | 1 | [TreeMatching/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [EdgelessCase/EdgelessGraphOfGroups](../EdgelessCase/EdgelessGraphOfGroups.lean) |
 | LevelChain | 1 | [TreeMatching/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [LevelChain/LevelFields](../LevelChain/LevelFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

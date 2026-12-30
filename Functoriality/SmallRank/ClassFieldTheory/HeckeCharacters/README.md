@@ -16,17 +16,49 @@ One exit from this directory is [ArtinCharacters](ArtinCharacters.lean), importe
 
 [HeckeCharacters/ArtinCharacters](ArtinCharacters.lean) → [Transfer/GaloisExtensions](../../../../Results/Clauses/AutomorphicForms/Transfer/GaloisExtensions.lean) → [Transfer/Main](../../../../Results/Clauses/AutomorphicForms/Transfer/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinCharacters.lean](ArtinCharacters.lean#L97) at line 97
+## Statement of `exists_hecke`
 
-~~~lean
-theorem cycOf (C : CFT) : T.CycOf := by
-~~~
+In this directory, [HeckeCharacters.Parameters](Parameters.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parameters.lean](Parameters.lean#L358) at line 358
+- $( \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace 1 ) )$
 
-~~~lean
-theorem Hecke.embeddingParam_cusp_eq (χ : Hecke K) (φ k u) (h : ∀ z : ℂˣ, (χ.χ (iE φ z) : ℂ) = chC k u z) :
-~~~
+The conclusion is
+
+$$
+\exists \chi : \mathsf{Hecke} \thinspace K , \pi = \chi . \mathsf{cusp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hecke
+    (π : Cusp K (Fin 1)) :
+    ∃ χ : Hecke K, π = χ.cusp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacter"]
+    m1["Parameters"]
+    m2["HypothesisBundles"]
+    m3["PrimitiveTraces"]
+    m4["ArtinCharacters"]
+    m5["IdeleNorm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.CentralCharacter](../../AutomorphicForms/CuspidalBasics/CentralCharacter.lean) · [HeckeCharacters.Parameters](Parameters.lean) · [Definitions.HypothesisBundles](../../AutomorphicForms/Definitions/HypothesisBundles.lean) · [WeilDeligne.PrimitiveTraces](../../GaloisRepresentations/WeilDeligne/PrimitiveTraces.lean) · [HeckeCharacters.ArtinCharacters](ArtinCharacters.lean) · [HeckeCharacters.IdeleNorm](IdeleNorm.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 15 | [HeckeCharacters/Parameters](Parameters.lean) → [ArthurClozel/StrongLifting](../../AutomorphicForms/ArthurClozel/StrongLifting.lean) |
 | ArtinConjecture | 14 | [HeckeCharacters/IdeleNorm](IdeleNorm.lean) → [IdeleCharacters/IdeleNorm](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/IdeleCharacters/IdeleNorm.lean) |
 | Statements | 9 | [HeckeCharacters/Parameters](Parameters.lean) → [ArchimedeanWeilGroups/ClassDeterminesRepresentation](../../../Statements/ArchimedeanWeilGroups/ClassDeterminesRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

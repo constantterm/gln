@@ -16,17 +16,49 @@ One exit from this directory is [DegreeRules](DegreeRules.lean), imported by [Ab
 
 [DegreeAndDifferent/DegreeRules](DegreeRules.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeRules.lean](DegreeRules.lean#L79) at line 79
+## Statement of `mem_degreeBoundReesSubring`
 
-~~~lean
-theorem weightedDegreeRules_holds : WeightedDegreeRules := by
-~~~
+In this directory, [DegreeAndDifferent.ReesAlgebra](ReesAlgebra.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentBound.lean](DifferentBound.lean#L23) at line 23
+- $( p : \mathsf{Polynomial} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace k ) )$
 
-~~~lean
-theorem integralGeneratorDifferentBound_holds₂ : IntegralGeneratorDifferentBound := by
-~~~
+Here $\mathbf{N1}$ denotes `degreeBoundReesSubring`.
+
+The conclusion is
+
+$$
+p \in \mathbf{N1} \thinspace k \thinspace g \leftrightarrow \forall e , \mathsf{DegLe} \thinspace e \thinspace ( p . \mathsf{coeff} \thinspace e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_degreeBoundReesSubring
+    (p : Polynomial (MvPolynomial (Fin g) k)) :
+    p ∈ degreeBoundReesSubring k g ↔ ∀ e, DegLe e (p.coeff e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabilityStatements"]
+    m1["ReesAlgebra"]
+    m2["ReesIntegrality"]
+    m3["DegreeRules"]
+    m4["PartStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaussFieldsAbelConverse.StabilityStatements](../StabilityStatements.lean) · [DegreeAndDifferent.ReesAlgebra](ReesAlgebra.lean) · [DegreeAndDifferent.ReesIntegrality](ReesIntegrality.lean) · [DegreeAndDifferent.DegreeRules](DegreeRules.lean) · [TransportRankOne.PartStatements](../../TransportRankOne/PartStatements.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [DegreeAndDifferent/DegreeRules](DegreeRules.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 3 | [DegreeAndDifferent/DegreeRules](DegreeRules.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | TransportRankOne | 2 | [DegreeAndDifferent/SimpleExtensions](SimpleExtensions.lean) → [CupProductCoboundary/GaussFieldGaloisExtension](../../TransportRankOne/CupProductCoboundary/GaussFieldGaloisExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

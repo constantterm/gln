@@ -16,11 +16,47 @@ One exit from this directory is [OpenNormalSubgroupReduction](OpenNormalSubgroup
 
 [GroupTheory/OpenNormalSubgroupReduction](OpenNormalSubgroupReduction.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenNormalSubgroupReduction.lean](OpenNormalSubgroupReduction.lean#L10) at line 10
+## Statement of `noStableClass_of_open_normal_subgroup_atEveryPrime`
 
-~~~lean
-theorem noStableClass_of_open_normal_subgroup_atEveryPrime (hCen : TowerFormsPoints.CentraliserPropertiesAtEveryPrime p) : Red_Cut_atEveryPrime p := by
-~~~
+In this directory, [GroupTheory.OpenNormalSubgroupReduction](OpenNormalSubgroupReduction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hCen} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `TowerFormsPoints`, $\mathbf{N2}$ denotes `CentraliserPropertiesAtEveryPrime`, $\mathbf{N3}$ denotes `Red_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noStableClass_of_open_normal_subgroup_atEveryPrime
+    (hCen : TowerFormsPoints.CentraliserPropertiesAtEveryPrime p) :
+    Red_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Smooth<br/>CurveNoNode.GroupTheory.OpenNormalSubgroupReduction"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Smooth<br/>CurveNoNode.GroupTheory.OpenNormalSubgroupReduction"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GroupTheory.OpenNormalSubgroupReduction](../../../../AbsoluteGrothendieckConjecture/SmoothCurveNoNode/GroupTheory/OpenNormalSubgroupReduction.lean) · [GroupTheory.OpenNormalSubgroupReduction](OpenNormalSubgroupReduction.lean) · [SmoothCurveNoNode.IntermediateStatements](../IntermediateStatements.lean) · [SmoothCurveNoNode.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GroupTheory/OpenNormalSubgroupReduction](OpenNormalSubgroupReduction.lean) → [SmoothCurveNoNode/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

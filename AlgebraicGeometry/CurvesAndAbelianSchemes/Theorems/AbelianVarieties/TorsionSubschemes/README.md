@@ -16,17 +16,56 @@ One exit from this directory is [JacobianKernelRank](JacobianKernelRank.lean), i
 
 [TorsionSubschemes/JacobianKernelRank](JacobianKernelRank.lean) → [GroupSchemes/QuotientIsogenyRank](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/QuotientIsogenyRank.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianKernelRank.lean](JacobianKernelRank.lean#L187) at line 187
+## Statement of `exists_finset_span_eq_top`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.isFinite_schemeKerStr_and_finrank_eq_pow_and_finrank_schemeNsmul_eq_pow
-~~~
+In this directory, [TorsionSubschemes.JacobianTorsionPointsLocalCombination](JacobianTorsionPointsLocalCombination.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianTorsionPointCardinality.lean](JacobianTorsionPointCardinality.lean#L175) at line 175
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( \mathsf{rr} : \mathsf{PrimeSpectrum} \thinspace R \to R )$
+
+- $( \mathsf{hrr} : \forall p , \mathsf{rr} \thinspace p \notin p . \mathsf{asIdeal} )$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace R , ( \uparrow T : \mathsf{Set} \thinspace R ) \subseteq \mathsf{Set} . \mathsf{range} \thinspace \mathsf{rr} \land \mathsf{Ideal} . \mathsf{span} \thinspace ( \uparrow T : \mathsf{Set} \thinspace R ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_span_eq_top
+    {R : Type}
+    [CommRing R]
+    (rr : PrimeSpectrum R → R)
+    (hrr : ∀ p, rr p ∉ p.asIdeal) :
+    ∃ T : Finset R, (↑T : Set R) ⊆ Set.range rr ∧ Ideal.span (↑T : Set R) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["JacobianTorsionPoints<br/>LocalCombination"]
+    m2["RelativeGroupLawKernel"]
+    m3["PolarisationType"]
+    m4["JacobianEtaleLocal<br/>Trivialization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TorsionSubschemes.JacobianTorsionPointsLocalCombination](JacobianTorsionPointsLocalCombination.lean) · [GoodReductionJacobian.RelativeGroupLawKernel](../../../Definitions/GoodReductionJacobian/RelativeGroupLawKernel.lean) · [AbelianSchemes.PolarisationType](../../../Definitions/AbelianSchemes/PolarisationType.lean) · [Torsion.JacobianEtaleLocalTrivialization](../Torsion/JacobianEtaleLocalTrivialization.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Torsion | 4 | [TorsionSubschemes/JacobianQuasiFiniteAfterBaseChange](JacobianQuasiFiniteAfterBaseChange.lean) → [Torsion/JacobianTorsionFiniteEtaleSubscheme](../Torsion/JacobianTorsionFiniteEtaleSubscheme.lean) |
 | Motives | 3 | [TorsionSubschemes/JacobianTorsionPointCardinality](JacobianTorsionPointCardinality.lean) → [CanonicalLifts/TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean) |
 | FramedPolarised | 2 | [TorsionSubschemes/JacobianTorsionBasisLocusClopen](JacobianTorsionBasisLocusClopen.lean) → [FramedPolarised/QuasiProjectiveRepresentability](../FramedPolarised/QuasiProjectiveRepresentability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

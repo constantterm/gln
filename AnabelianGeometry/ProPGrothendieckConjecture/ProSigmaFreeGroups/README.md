@@ -16,17 +16,47 @@ One exit from this directory is [OpenCurveFreeGroup](OpenCurveFreeGroup.lean), i
 
 [ProSigmaFreeGroups/OpenCurveFreeGroup](OpenCurveFreeGroup.lean) → [Automorphisms/CountingHomomorphisms](../HyperbolicCurves/AffineCurves/Automorphisms/CountingHomomorphisms.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpenCurveFreeGroup.lean](OpenCurveFreeGroup.lean#L84) at line 84
+## Statement of `mem_fixedField_iff_forall_fixes`
 
-~~~lean
-theorem openCurveProPFree_holds : OpenCurveProPFree := by
-~~~
+In this directory, [ProSigmaFreeGroups.GaloisTowerOfOneCurve](GaloisTowerOfOneCurve.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $( z : U . \mathsf{KK} )$
 
-~~~lean
-def aLV : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ)
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace U . \mathsf{af} \thinspace \top \leftrightarrow \forall v \in V , \mathsf{af} \thinspace v \thinspace ( \theta \thinspace z ) = \theta \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_iff_forall_fixes
+    (z : U.KK) :
+    z ∈ fx k U.af ⊤ ↔ ∀ v ∈ V, af v (θ z) = θ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GaloisTowerOfOneCurve"]
+    m2["Main"]
+    m3["FramedElementsOpen"]
+    m4["OpenCurveFreeGroup"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProSigmaFreeGroups.Statements](Statements.lean) · [ProSigmaFreeGroups.GaloisTowerOfOneCurve](GaloisTowerOfOneCurve.lean) · [ProSigmaFreeGroups.Main](Main.lean) · [GenusZero.FramedElementsOpen](../SurfaceGroupActions/GenusZero/FramedElementsOpen.lean) · [ProSigmaFreeGroups.OpenCurveFreeGroup](OpenCurveFreeGroup.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenImageReduction | 4 | [ProSigmaFreeGroups/LevelProPQuotients](LevelProPQuotients.lean) → [OpenImageReduction/SchreierFormula](../OpenImageReduction/SchreierFormula.lean) |
 | AtEveryPrime | 3 | [ProSigmaFreeGroups/FreeQuotientCusps](FreeQuotientCusps.lean) → [ProSigmaFreeGroups/FreeQuotientCusps](../../AtEveryPrime/ProPGrothendieckConjecture/ProSigmaFreeGroups/FreeQuotientCusps.lean) |
 | Birational | 3 | [ProSigmaFreeGroups/NumberFieldCase](NumberFieldCase.lean) → [AlgebraicCurves/EmbeddingOpenMap](../Birational/AlgebraicCurves/EmbeddingOpenMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

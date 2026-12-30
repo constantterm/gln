@@ -16,17 +16,59 @@ One exit from this directory is [CharTorsionFiniteField](CharTorsionFiniteField.
 
 [Torsion/CharTorsionFiniteField](CharTorsionFiniteField.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharTorsionFiniteField.lean](CharTorsionFiniteField.lean#L52) at line 52
+## Statement of `push_fix`
 
-~~~lean
-theorem pic0_char_torsion_finite_algebraic_of_cartier (hB : PadicSections.V.CurveBasicProperties.{0}) (hH0 : PadicSections.V.HolomorphicFormsDimFiniteClosure₂)
-~~~
+In this directory, [Torsion.DegreeZeroClassesTorsion](DegreeZeroClassesTorsion.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeZeroClassesTorsion.lean](DegreeZeroClassesTorsion.lean#L40) at line 40
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-theorem degreeZeroDivisorTorsion_of_model (q : ℕ) (hM : FiniteFieldModelExists.{u} q) (hP : PlaceFixedByFrobeniusPow.{u} q)
-~~~
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+- $( h : \forall V \in D . \mathsf{support} , \mathsf{HPlace} . \mathsf{push} \thinspace s \thinspace V = V )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{push} \thinspace s \thinspace D = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_fix
+    (s : ConstantPreservingAut₃ k F)
+    (D : HDiv k F)
+    (h : ∀ V ∈ D.support, HPlace.push s V = V) :
+    HDiv.push s D = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["DegreeZeroClassesTorsion"]
+    m2["ModelStatements"]
+    m3["InvariantPlace<br/>SetStatements"]
+    m4["Main"]
+    m5["FiniteOrbit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveStatements.BasicProperties](../../CurvesGoodReduction/CurveStatements/BasicProperties.lean) · [Torsion.DegreeZeroClassesTorsion](DegreeZeroClassesTorsion.lean) · [Frobenius.ModelStatements](../Frobenius/ModelStatements.lean) · [Automorphisms.InvariantPlaceSetStatements](../Automorphisms/InvariantPlaceSetStatements.lean) · [OrdinaryCover.Main](../OrdinaryCover/Main.lean) · [TorsionFaithful.FiniteOrbit](../../Curves/TorsionFaithful/FiniteOrbit.lean)
 
 ## Files here
 
@@ -65,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Characters | 1 | [Torsion/EquivalentHypotheses](EquivalentHypotheses.lean) → [Characters/AssemblyFiniteField](../Characters/AssemblyFiniteField.lean) |
 | Curves | 1 | [Torsion/DegreeZeroClassesTorsion](DegreeZeroClassesTorsion.lean) → [TorsionFaithful/FiniteOrbit](../../Curves/TorsionFaithful/FiniteOrbit.lean) |
 | Existence | 1 | [Torsion/CharTorsionFiniteField](CharTorsionFiniteField.lean) → [Existence/CommutingPowerCharTorsion](../Existence/CommutingPowerCharTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

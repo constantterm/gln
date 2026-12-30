@@ -16,17 +16,47 @@ One exit from this directory is [AbstractPairings](AbstractPairings.lean), impor
 
 [Pairing/AbstractPairings](AbstractPairings.lean) → [Marks/FiltrationSubspaces](../../Marks/FiltrationSubspaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbstractPairings.lean](AbstractPairings.lean#L181) at line 181
+## Statement of `congruentMod_iff_defect`
 
-~~~lean
-theorem le_pair_coneAdd {x u : X} {ε : ℝ} (le : P.pair u x ≤ ν * ⟪u, x⟫ + ε) (y : X) :
-~~~
+In this directory, [Pairing.Basic](Basic.lean#L422) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding.lean](Embedding.lean#L62) at line 62
+- $( h \delta : 0 \le \delta )$
 
-~~~lean
-protected theorem CongruentMod.filt (h : CongruentMod δ x x') (hδ : 0 ≤ δ) (e : Embedding E F) :
-~~~
+The conclusion is
+
+$$
+\mathsf{CongruentMod} \thinspace \delta \thinspace x \thinspace x^{\prime} \leftrightarrow \mathsf{defect} \thinspace \delta \thinspace x \thinspace x^{\prime} \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congruentMod_iff_defect
+    (hδ : 0 ≤ δ) :
+    CongruentMod δ x x' ↔ defect δ x x' ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTwistFiltration"]
+    m1["Basic"]
+    m2["Embedding"]
+    m3["DisjointDepthLattice"]
+    m4["Liouville"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Pairing.LatticeTwistFiltration](LatticeTwistFiltration.lean) · [Pairing.Basic](Basic.lean) · [Pairing.Embedding](Embedding.lean) · [Pairing.DisjointDepthLattice](DisjointDepthLattice.lean) · [Pairing.Liouville](Liouville.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonodromyGroup | 6 | [Pairing/Reduction](Reduction.lean) → [Cover/Filtration](../../MonodromyGroup/Cover/Filtration.lean) |
 | BaseCurve | 5 | [Pairing/StepHeight](StepHeight.lean) → [GaussianStairs/Defs](../../BaseCurve/GaussianStairs/Defs.lean) |
 | Windows | 4 | [Pairing/AbstractPairings](AbstractPairings.lean) → [Windows/TamePaths](../../Windows/TamePaths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

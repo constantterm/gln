@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [OrbitalFactorisation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `unitriangularOfEntries_eq_one_add_strictUpper`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Fg.yConj_holds : ArtinGalois.AutomorphicHeckeAnalysis.Fg.LocalConjugationClaim := by
-~~~
+In this directory, [OrbitalFactorisation.CayleyCoordinates](CayleyCoordinates.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralFactorisation.lean](GeneralFactorisation.lean#L11) at line 11
+- $( E : \forall i \thinspace j : \mathsf{Fin} \thinspace N , i \lt j \to R )$
 
-~~~lean
-theorem factGen_of (hAm : AntiInvariantAdelicFubini) (hCay : Cayley) (hS : IntegralSupportOfNeZero) : FactGen := by
-~~~
+Here $\mathbf{N1}$ denotes `UnitriangularOfEntries`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace E = 1 + \mathsf{SU} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangularOfEntries_eq_one_add_strictUpper
+    (E : ∀ i j : Fin N, i < j → R) :
+    UnitriangularOfEntries₂ E = 1 + SU E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CayleyCoordinates"]
+    m1["UnipotentPoints"]
+    m2["AdelicFactorisation"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[OrbitalFactorisation.CayleyCoordinates](CayleyCoordinates.lean) · [OrbitalFactorisation.UnipotentPoints](UnipotentPoints.lean) · [OrbitalFactorisation.AdelicFactorisation](AdelicFactorisation.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [OrbitalFactorisation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

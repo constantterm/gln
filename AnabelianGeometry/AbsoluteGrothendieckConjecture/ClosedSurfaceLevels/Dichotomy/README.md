@@ -16,17 +16,56 @@ One exit from this directory is [VertexInvariants](VertexInvariants.lean), impor
 
 [Dichotomy/VertexInvariants](VertexInvariants.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexInvariants.lean](VertexInvariants.lean#L49) at line 49
+## Statement of `exists_conj_swap_ends_lowerLevel`
 
-~~~lean
-theorem dichotomy_A (hL : LevelTrees p) (hE : LevelNodeIffTree p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) (hD : InvertedEdgeVanishes p) (hA : CompatibleCharactersExtend p)
-~~~
+In this directory, [Dichotomy.CardinalityBound](CardinalityBound.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( c : \mathbf{N1} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} )$
 
-~~~lean
-theorem vertexStabilizerImageDichotomy_of_invertedEdgeVanishes (hR : OpenSubgroupRank p) (hL : LevelTrees p) (hE : LevelNodeIffTree p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p)
-~~~
+- $\lbrace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} \rbrace$
+
+- $( h : \mathsf{Inv} \thinspace \pi \thinspace x \thinspace N \thinspace N^{\prime} \thinspace C )$
+
+- $( e : \mathsf{Ends} \thinspace \pi \thinspace x \thinspace N^{\prime} \thinspace C \thinspace \mathsf{V1} \thinspace \mathsf{V2} )$
+
+Here $\mathbf{N1}$ denotes `LowerLevelCombinatorics`.
+
+The conclusion is
+
+$$
+\exists o \in \mathsf{Op} \thinspace p \thinspace N , \mathsf{cj} \thinspace o \thinspace C = C \land \mathsf{cj} \thinspace o \thinspace \mathsf{V1} = \mathsf{V2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_swap_ends_lowerLevel
+    (c : LowerLevelCombinatorics π x N N')
+    {C V1 V2 : Subgroup π.ker}
+    (h : Inv π x N N' C)
+    (e : Ends π x N' C V1 V2) :
+    ∃ o ∈ Op p N, cj o C = C ∧ cj o V1 = V2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerLevelCombinatorics"]
+    m1["CardinalityBound"]
+    m2["OrbitRepresentatives"]
+    m3["EdgeCount"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Dichotomy.LowerLevelCombinatorics](LowerLevelCombinatorics.lean) · [Dichotomy.CardinalityBound](CardinalityBound.lean) · [Dichotomy.OrbitRepresentatives](OrbitRepresentatives.lean) · [Dichotomy.EdgeCount](EdgeCount.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Dichotomy/Main](Main.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
 | Chains | 1 | [Dichotomy/VertexInvariants](VertexInvariants.lean) → [Chains/Genus](../Chains/Genus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [PullbackRegular](PullbackRegular.lean), importe
 
 [RegularForms/PullbackRegular](PullbackRegular.lean) → [PRank/Main](../PRank/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackRegular.lean](PullbackRegular.lean#L8) at line 8
+## Statement of `regular_iff_pullback_regular`
 
-~~~lean
-theorem regular_iff_pullback_regular : BSplitA_PullHolo := by
-~~~
+In this directory, [RegularForms.PullbackRegular](PullbackRegular.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [PullbackSpan.lean](PullbackSpan.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `BSplitA_PullHolo`.
 
-~~~lean
-theorem differential_unif_ne_zero_and_spans {k F : Type} [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regular_iff_pullback_regular :
+    BSplitA_PullHolo
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackSpan"]
+    m1["PullbackRegular"]
+    m2["Main"]
+    m3["TorsionCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RegularForms.PullbackSpan](PullbackSpan.lean) · [RegularForms.PullbackRegular](PullbackRegular.lean) · [PRank.Main](../PRank/Main.lean) · [OddCharacteristic.TorsionCriterion](../../FundamentalGroups/OddCharacteristic/TorsionCriterion.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [RegularForms/PullbackRegular](PullbackRegular.lean) → [OddCharacteristic/TorsionCriterion](../../FundamentalGroups/OddCharacteristic/TorsionCriterion.lean) |
 | PRank | 1 | [RegularForms/PullbackRegular](PullbackRegular.lean) → [PRank/Main](../PRank/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

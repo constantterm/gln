@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Classification/Main](Main.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_mem_flagStabiliser_proj_eq`
 
-~~~lean
-theorem extensionIsoIffDataIso_of_closedNodalConverse (hS : Stab_Cut p) (hK : NodalCurveGraphOfGroups.KummerCocycleProperties p) (hT : EdgeThicknessClassStatement p) (h6 : ClosedNodalIsomorphismsFixedGr…
-~~~
+In this directory, [Classification.DatumExistence](DatumExistence.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DataToCurves.lean](DataToCurves.lean#L18) at line 18
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_curves_iso_of_datum_iso₂ (hK : NodalCurveGraphOfGroups.KummerCocycleProperties p) (hS : Stab_Cut p) (hT : EdgeThicknessClassStatement p) (hp : p ≠ 2) (hε : IsCompatiblePrimitiveRootSystem…
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $( \mathsf{hH} : \mathbf{N2} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
+
+- $( \mathsf{hG} : \mathsf{Nod} \thinspace p \thinspace \pi \thinspace x \thinspace g \thinspace G )$
+
+- $( \mathsf{h1} : \mathsf{E1} \thinspace G = \top )$
+
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
+
+- $( \sigma : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `Stab_Cut`, $\mathbf{N2}$ denotes `IsClosedSurfaceGroupExtension`.
+
+The conclusion is
+
+$$
+\exists \gamma \in \mathsf{St} \thinspace G \thinspace b , \pi \thinspace \gamma = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_flagStabiliser_proj_eq
+    (hS : Stab_Cut p)
+    (hp : p ≠ 2)
+    (hH : IsClosedSurfaceGroupExtension p π α β x)
+    (hG : Nod p π x g G)
+    (h1 : E1 G = ⊤)
+    (b : GraphFlag k n)
+    (σ : Γ) :
+    ∃ γ ∈ St G b, π γ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WithoutLegs"]
+    m1["ClosedProfiniteNodal.<br/>Classification.DatumExistence"]
+    m2["VertexCurve"]
+    m3["NodalDataProfiniteIntegers.<br/>Classification.DatumExistence"]
+    m4["ParameterChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.WithoutLegs](../Assembly/WithoutLegs.lean) · [Classification.DatumExistence](DatumExistence.lean) · [InducedIsomorphisms.VertexCurve](../InducedIsomorphisms/VertexCurve.lean) · [Classification.DatumExistence](../../NodalDataProfiniteIntegers/Classification/DatumExistence.lean) · [Classification.ParameterChange](ParameterChange.lean)
 
 ## Files here
 
@@ -60,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConverseAndClassification.lean | 1 | [Classification/Main](Main.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HomomorphismRank](HomomorphismRank.lean), impor
 
 [EdgeCount/HomomorphismRank](HomomorphismRank.lean) → [GenusZeroAndOpenSubgroups/IntermediateStatements](../../../GenusZeroAndOpenSubgroups/IntermediateStatements.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomomorphismRank.lean](HomomorphismRank.lean#L78) at line 78
+## Statement of `exists_orbitClass_edgeEnd_eq`
 
-~~~lean
-theorem finrank_surfaceHoms_le_two_mul_genus [IsTopologicalGroup F] (g : ℕ) (a b : Fin g → (⊤ : Subgroup F))
-~~~
+In this directory, [EdgeCount.OrbitCount](OrbitCount.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p \thinspace c \thinspace V \thinspace o \thinspace t )$
 
-~~~lean
-theorem countOfTwoIndependentHoms_holds : countOfTwoIndependentHoms p := countOfTwoIndependentHoms_of_extension p (vertexHomExtension_holds p)
-~~~
+- $( \omega : \mathsf{MulAction} . \mathsf{orbitRel} . \mathsf{Quotient} \thinspace F \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `isProfiniteTreeModP`, $\mathbf{N2}$ denotes `vertexOrbitClass`, $\mathbf{N3}$ denotes `baseEdgeEndpoint`.
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Fin} \thinspace k \times \mathsf{Bool} , \mathbf{N2} \thinspace F \thinspace ( \mathbf{N3} \thinspace c \thinspace o \thinspace t \thinspace s ) = \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_orbitClass_edgeEnd_eq
+    (hT : isProfiniteTreeModP p c V o t)
+    (ω : MulAction.orbitRel.Quotient F V) :
+    ∃ s : Fin k × Bool, vertexOrbitClass F (baseEdgeEndpoint c o t s) = ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomomorphismRank"]
+    m1["OrbitCount"]
+    m2["VanishingHomomorphisms"]
+    m3["VertexRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EdgeCount.HomomorphismRank](HomomorphismRank.lean) · [EdgeCount.OrbitCount](OrbitCount.lean) · [EdgeCount.VanishingHomomorphisms](VanishingHomomorphisms.lean) · [ProfiniteTree.VertexRepresentatives](../../../ProPTrees/ProfiniteTree/VertexRepresentatives.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedMaps | 1 | [EdgeCount/VertexExtension](VertexExtension.lean) → [CrossedMaps/MeasureLevels](../CrossedMaps/MeasureLevels.lean) |
 | ProPTrees | 1 | [EdgeCount/OrbitCount](OrbitCount.lean) → [ProfiniteTree/VertexRepresentatives](../../../ProPTrees/ProfiniteTree/VertexRepresentatives.lean) |
 | Reduction | 1 | [EdgeCount/Main](Main.lean) → [Reduction/FinitenessFromLemmas](../Reduction/FinitenessFromLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [MiddleConvolution/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `le_ord_derivation`
 
-~~~lean
-theorem middleConvolutionStep (hRR : RiemannRochStatement) (hCanon : Canon) (hRE : RiemannExistenceStatement) : MiddleConvolutionStep := by
-~~~
+In this directory, [MiddleConvolution.RiemannRoch](RiemannRoch.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRoch.lean](RiemannRoch.lean#L186) at line 186
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem canonicalDegree : SectionsAndComplements.FunctionField₂.Canon := by
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : 2 \le \mathsf{ord} \thinspace V \thinspace f )$
+
+The conclusion is
+
+$$
+c . d \thinspace f = 0 \lor 1 - c . K \thinspace V \le \mathsf{ord} \thinspace V \thinspace ( c . d \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ord_derivation
+    (V : Place k F)
+    {f : F}
+    (hf : 2 ≤ ord V f) :
+    c.d f = 0 ∨ 1 - c.K V ≤ ord V (c.d f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Genus"]
+    m1["RiemannRoch"]
+    m2["Canonical"]
+    m3["CanonicalDivisors"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.Genus](../Basic/Genus.lean) · [MiddleConvolution.RiemannRoch](RiemannRoch.lean) · [Covers.Canonical](../Covers/Canonical.lean) · [Hurwitz.CanonicalDivisors](../../SectionConjecture/Hurwitz/CanonicalDivisors.lean) · [PadicSection.Main](../Main.lean)
 
 ## Files here
 
@@ -85,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTateForms | 2 | [MiddleConvolution/Transfer](Transfer.lean) → [HodgeTateForms/Betti](../HodgeTateForms/Betti.lean) |
 | Main.lean | 2 | [MiddleConvolution/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

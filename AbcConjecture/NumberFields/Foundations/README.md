@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [Foundations/Statement](Statement.lean) → [AllDegrees/Statement](../AllDegrees/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `two_le_rN`
 
-~~~lean
-def natRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
-~~~
+In this directory, [Foundations.UniformReduction](UniformReduction.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiouvilleRule.lean](LiouvilleRule.lean#L16) at line 16
+- $( d \thinspace t : \mathbb{N} )$
 
-~~~lean
-inductive Letter (ι V : Type)
-~~~
+The conclusion is
+
+$$
+2 \le \mathsf{rN} \thinspace d \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_rN
+    (d t : ℕ) :
+    2 ≤ rN d t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberFieldDefs"]
+    m1["UniformReduction"]
+    m2["EtaleDescent"]
+    m3["ComputableConstants"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.NumberFieldDefs](NumberFieldDefs.lean) · [Foundations.UniformReduction](UniformReduction.lean) · [RelativeDiscriminant.EtaleDescent](../RelativeDiscriminant/EtaleDescent.lean) · [UniformInequality.ComputableConstants](../UniformInequality/ComputableConstants.lean) · [Calculus.Defs](../Calculus/Defs.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vojta | 3 | [Foundations/LiouvilleRule](LiouvilleRule.lean) → [WeakDiscriminant/Statement](../Vojta/WeakDiscriminant/Statement.lean) |
 | Consequences | 2 | [Foundations/Statement](Statement.lean) → [NumberFields/Statement](../Consequences/NumberFields/Statement.lean) |
 | CurveHeightBound | 2 | [Foundations/Statement](Statement.lean) → [CurveHeightBound/Statement](../CurveHeightBound/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

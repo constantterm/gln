@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [SpecialFibre/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `mem_cmp`
 
-~~~lean
-theorem specialFibre_of_integralModelBasis (hM1 : M1) : M2 := by
-~~~
+In this directory, [SpecialFibre.CompositeValuation](CompositeValuation.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalRing.lean](LocalRing.lean#L9) at line 9
+- $\lbrace x : F \rbrace$
 
-~~~lean
-theorem exists_chart_fraction_of_regular (hM1 : M1) {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cmp} \thinspace \mathsf{hF} \thinspace O \thinspace Q \leftrightarrow x \in Q . 1 \land \exists e \in O , \mathsf{Val} \thinspace Q \thinspace x \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cmp
+    {x : F} :
+    x ∈ cmp hF O Q ↔ x ∈ Q.1 ∧ ∃ e ∈ O, Val Q x e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointEquivalence"]
+    m1["CompositeValuation"]
+    m2["PlaceOverPoint"]
+    m3["ReductionKernel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpecialFibre.PointEquivalence](PointEquivalence.lean) · [SpecialFibre.CompositeValuation](CompositeValuation.lean) · [SpecialFibre.PlaceOverPoint](PlaceOverPoint.lean) · [SpecialFibre.ReductionKernel](ReductionKernel.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Models | 1 | [SpecialFibre/LocalRing](LocalRing.lean) → [Models/EvaluationOnIntegralFunctions](../Models/EvaluationOnIntegralFunctions.lean) |
 | SimpleZeroFunction | 1 | [SpecialFibre/LocalRing](LocalRing.lean) → [SimpleZeroFunction/Interpolation](../SimpleZeroFunction/Interpolation.lean) |
 | Valuations | 1 | [SpecialFibre/Main](Main.lean) → [GaussPoints/ResidueIndex](../../Valuations/GaussPoints/ResidueIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

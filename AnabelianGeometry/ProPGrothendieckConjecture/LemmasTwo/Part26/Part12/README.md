@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Part26/Main/Part
 
 [Part12/Main](Main.lean) → [Main/Part02](../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `proP_auxiliary_theorem_holds`
 
-~~~lean
-theorem all_holds : T1.L.D1 ∧ T1.L.NormalisingMapsMoveZeros ∧ T1.L.TM ∧ T1.L.CircleAuxiliaryStatement ∧ T1.L.CircleCoreStatement :=
-~~~
+In this directory, [Part12.Main](Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lemmas/Part07.lean](Lemmas/Part07.lean#L72) at line 72
+The conclusion is
 
-~~~lean
-theorem normalisingMapsMoveZeros_of_lemmas (_ : T.L.AllLocalLayersSmooth) (_ : T.L.LocalKummerFormExists) (pt : T.L.LocalDiscPointsLemma) (_ : T.L.LocalSheetsOfOneRadius) (_ : T.L.LocalPoleRemovalLemma)…
-~~~
+$$
+\mathsf{OfL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proP_auxiliary_theorem_holds :
+    OfL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Main"]
+    m2["Lemmas.Part02"]
+    m3["Part03"]
+    m4["Main.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part01](Lemmas/Part01.lean) · [Part12.Main](Main.lean) · [Lemmas.Part02](Lemmas/Part02.lean) · [Lemmas.Part03](Lemmas/Part03.lean) · [Main.Part02](../Main/Part02.lean)
 
 ## Subdirectories
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main | 1 | [Part12/Main](Main.lean) → [Main/Part02](../Main/Part02.lean) |
 | Part02 | 1 | [Lemmas/Part07](Lemmas/Part07.lean) → [Lemmas/Part06](../Part02/Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

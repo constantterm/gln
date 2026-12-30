@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RuledSurface/Box
 
 [Heights/Main](Main.lean) → [Boxes/Main](../Boxes/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `sheaf_fn`
 
-~~~lean
-theorem Packings.exists_height (R : B.Packings) (i) : ∃ h : Height B.V.const B.V.field, Measures h (R.N i) ∧
-~~~
+In this directory, [Heights.Flow](Flow.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubsheafSections/Kernel.lean](SubsheafSections/Kernel.lean#L34) at line 34
+- $( y : B . v . \mathsf{field} \thinspace Y )$
 
-~~~lean
-theorem exists_inverse (n : Nef ξ) (x : V.Finite (sys M A)) (p : V.Finite P) (sK : V.Sheaf K) (oM : On R M) (oA : On R A) (oK : On Rᶜ K)
-~~~
+The conclusion is
+
+$$
+B . V . \mathsf{Sheaf} \thinspace ( ( \Phi . \mathsf{fn} \thinspace s ) . \mathsf{emb} \thinspace Y ) \leftrightarrow B . V . \mathsf{Sheaf} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sheaf_fn
+    (y : B.v.field Y) :
+    B.V.Sheaf ((Φ.fn s).emb Y) ↔ B.V.Sheaf Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poles"]
+    m1["Heights.Flow"]
+    m2["RuledSurface.Flow"]
+    m3["Degrees.Main"]
+    m4["SubsheafSections.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heights.Poles](Poles.lean) · [Heights.Flow](Flow.lean) · [RuledSurface.Flow](../Flow.lean) · [Degrees.Main](Degrees/Main.lean) · [SubsheafSections.Main](SubsheafSections/Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 1 | [Heights/Main](Main.lean) → [Boxes/Main](../Boxes/Main.lean) |
 | HodgeIndex | 1 | [SubsheafSections/Kernel](SubsheafSections/Kernel.lean) → [Untwisting/ConstantDegree](../../../HodgeIndex/Untwisting/ConstantDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

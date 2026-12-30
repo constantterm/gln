@@ -16,11 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CrystallineFamilyConclusion/Main](Main.lean) → [AuxiliaryField/Degree](../../DeformationComponents/AuxiliaryField/Degree.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `mark_zpow`
 
-~~~lean
-theorem main : ST.splittingComponentIsFamily (p := p) := by
-~~~
+In this directory, [CrystallineFamilyConclusion.Main](Main.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{PField} \thinspace p \rbrace$
+
+- $\lbrace N : \mathsf{Dom} \thinspace E \rbrace$
+
+- $( a : N )$
+
+- $( t : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists ( j : \mathbb{N} ) \thinspace ( b : N ) , \forall n : N . \mathsf{Pt} , ( p : \mathsf{PadicAlgCl} \thinspace p )^{j} \cdot ( n . f \thinspace a \cdot ( p : \mathsf{PadicAlgCl} \thinspace p )^{t} ) = n . f \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mark_zpow
+    {E : PField p}
+    {N : Dom E}
+    (a : N)
+    (t : ℤ) :
+    ∃ (j : ℕ) (b : N), ∀ n : N.Pt, (p : PadicAlgCl p) ^ j * (n.f a * (p : PadicAlgCl p) ^ t) = n.f b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["CrystallineFamily<br/>Conclusion.Main"]
+    m2["Families"]
+    m3["CongruenceRelation.Main"]
+    m4["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [CrystallineFamilyConclusion.Main](Main.lean) · [Statements.Families](../../DeformationComponents/Statements/Families.lean) · [CongruenceRelation.Main](../../../../Reciprocity/RegularWeight/GaloisRepresentations/CongruenceRelation/Main.lean) · [AuxiliaryField.Degree](../../DeformationComponents/AuxiliaryField/Degree.lean)
 
 ## Files here
 
@@ -47,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [CrystallineFamilyConclusion/Main](Main.lean) → [AuxiliaryField/Degree](../../DeformationComponents/AuxiliaryField/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

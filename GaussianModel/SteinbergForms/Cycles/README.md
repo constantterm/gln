@@ -16,17 +16,49 @@ One exit from this directory is [Splitting/Defs](Splitting/Defs.lean), imported 
 
 [Splitting/Defs](Splitting/Defs.lean) → [Modules/Main](../Minors/Modules/Main.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Splitting/Defs.lean](Splitting/Defs.lean#L37) at line 37
+## Statement of `le_spaces`
 
-~~~lean
-theorem exists_splitting (v : ℝ) : ∃ w : ℝ, ∀ t : ℝ, ∃ v', ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type} [MulAction G P] {S : Variety Ω G P}
-~~~
+In this directory, [Cycles.DistributiveDiagonals](DistributiveDiagonals.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertPolynomials.lean](HilbertPolynomials.lean#L57) at line 57
+- $\lbrace X \rbrace$
 
-~~~lean
-theorem exists_quotRank_relations_le (v : ℝ) : ∃ w, ∀ t, ∃ C, ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type} [MulAction G P] {S : Variety Ω G P} [S.Smooth]
-~~~
+The conclusion is
+
+$$
+X \le \mathsf{spaces} \thinspace l \leftrightarrow \forall T \in l , X \le T . \mathsf{space}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_spaces
+    {X} :
+    X ≤ spaces l ↔ ∀ T ∈ l, X ≤ T.space
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarProperties"]
+    m1["DistributiveDiagonals"]
+    m2["PathResolution"]
+    m3["Main"]
+    m4["PathSumLimits"]
+    m5["PathEndCube"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cycles.ScalarProperties](ScalarProperties.lean) · [Cycles.DistributiveDiagonals](DistributiveDiagonals.lean) · [BundleApproximation.PathResolution](BundleApproximation/PathResolution.lean) · [Flatness.Main](Flatness/Main.lean) · [BundleApproximation.PathSumLimits](BundleApproximation/PathSumLimits.lean) · [SmallGap.PathEndCube](SmallGap/PathEndCube.lean)
 
 ## Subdirectories
 
@@ -100,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Minors | 12 | [Cycles/HilbertPolynomials](HilbertPolynomials.lean) → [Modules/Main](../Minors/Modules/Main.lean) |
 | Crossing | 9 | [LineBundles/BundleSplitting](LineBundles/BundleSplitting.lean) → [Sections/ThinSplitting](../Crossing/Sections/ThinSplitting.lean) |
 | HodgeMetric | 8 | [Cycles/LineBundles](LineBundles.lean) → [Lengths/Main](../HodgeMetric/Lengths/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

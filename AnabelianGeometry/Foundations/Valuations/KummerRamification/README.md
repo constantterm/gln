@@ -16,17 +16,54 @@ One exit from this directory is [StabilizerMovesRoot](StabilizerMovesRoot.lean),
 
 [KummerRamification/StabilizerMovesRoot](StabilizerMovesRoot.lean) → [InertiaMatching/KummerRootMoved](../../FundamentalGroups/InertiaMatching/KummerRootMoved.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StabilizerMovesRoot.lean](StabilizerMovesRoot.lean#L53) at line 53
+## Statement of `aRes5H1_exists_lt`
 
-~~~lean
-theorem aRes5H5_main (hl : l.Prime) (hlk : (l : ka) ≠ 0) (hK : IsFunField ka K)
-~~~
+In this directory, [KummerRamification.OrderViaUniformizer](OrderViaUniformizer.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalPolynomial.lean](MinimalPolynomial.lean#L78) at line 78
+- $\lbrace V : \mathbf{N1} \thinspace F \rbrace$
 
-~~~lean
-theorem exists_algEquiv_root_eq_rootOfUnity_mul₂ (W : ValuationSubring L) (hk : ∀ c : k', algebraMap k' L c ∈ W) (z y : L)
-~~~
+- $( \mathsf{hV} : V \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists a : F , a \ne 0 \land V . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aRes5H1_exists_lt
+    {V : ValuationSubring F}
+    (hV : V ≠ ⊤) :
+    ∃ a : F, a ≠ 0 ∧ V.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["OrderViaUniformizer"]
+    m2["PlacesOverAndUnder"]
+    m3["LevelCompatibility"]
+    m4["RootsOfUnityConstant"]
+    m5["PowerBasisExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerPlaces.Main](../../Curves/KummerPlaces/Main.lean) · [KummerRamification.OrderViaUniformizer](OrderViaUniformizer.lean) · [KummerPlaces.PlacesOverAndUnder](../../Curves/KummerPlaces/PlacesOverAndUnder.lean) · [PointsReconstruction.LevelCompatibility](../../Curves/PointsReconstruction/LevelCompatibility.lean) · [KummerRamification.RootsOfUnityConstant](RootsOfUnityConstant.lean) · [KummerRamification.PowerBasisExpansion](PowerBasisExpansion.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 6 | [KummerRamification/StabilizerMovesRoot](StabilizerMovesRoot.lean) → [InertiaMatching/KummerRootMoved](../../FundamentalGroups/InertiaMatching/KummerRootMoved.lean) |
 | Curves | 1 | [KummerRamification/StabilizerMovesRoot](StabilizerMovesRoot.lean) → [UnramifiedCharacters/InertiaMovesRoot](../../Curves/UnramifiedCharacters/InertiaMovesRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

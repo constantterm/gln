@@ -16,17 +16,45 @@ One exit from this directory is [BoxMoves](BoxMoves.lean), imported by [NumberFi
 
 [Moves/BoxMoves](BoxMoves.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxMoves.lean](BoxMoves.lean#L68) at line 68
+## Statement of `partialLadder_zero`
 
-~~~lean
-theorem boxMovesOf : BoxMovesOf := by
-~~~
+In this directory, [Moves.UnitriangularProduct](UnitriangularProduct.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortIntegerVectors.lean](ShortIntegerVectors.lean#L127) at line 127
+- $( u : \mathbb{Z} )$
 
-~~~lean
-theorem movesOfOf : MovesOfOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{partialLadder} \thinspace K \thinspace \mathsf{dep} \thinspace u \thinspace 0 = \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialLadder_zero
+    (u : ℤ) :
+    partialLadder K dep u 0 = id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageHypotheses"]
+    m1["UnitriangularProduct"]
+    m2["UnitArithmetic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [Moves.UnitriangularProduct](UnitriangularProduct.lean) · [RootDiscriminantBound.UnitArithmetic](../UnitArithmetic.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [Moves/BoxMoves](BoxMoves.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

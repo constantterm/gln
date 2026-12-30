@@ -16,17 +16,48 @@ One exit from this directory is [FrameLimits](FrameLimits.lean), imported by [Ge
 
 [Fibre/FrameLimits](FrameLimits.lean) → [Band/Generic](../../GenericFibre/Band/Generic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameLimits.lean](FrameLimits.lean#L125) at line 125
+## Statement of `Saturated.neglect`
 
-~~~lean
-theorem HasGens.limit {K K' S I : Type*} [Category K] [Abelian K] [SemiLength K] [Category K'] [Abelian K'] [SemiLength K'] {J : K ⥤ C} {E : K' ⥤ C} [J.Additive]
-~~~
+In this directory, [Fibre.Generators](Generators.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalFormulas.lean](UniversalFormulas.lean#L66) at line 66
+- $( \mathsf{sat} : \mathsf{Saturated} \thinspace \mathsf{is} )$
 
-~~~lean
-theorem dense_universal {S} (h : FlatOn Γ S) {U Z} (g : (universal Γ).obj U ⟶ Z) (ε : ℝ) (pos : 0 < ε) :
-~~~
+- $( h : \mathsf{Gens} \thinspace \mathsf{act} \thinspace y \thinspace \mathsf{is} \thinspace 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Saturated} \thinspace ( \mathsf{Down} \thinspace \mathsf{is} \thinspace \alpha \thinspace \beta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Saturated.neglect
+    (sat : Saturated is)
+    (h : Gens act y is 0) :
+    Saturated (Down is α β)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarSpan"]
+    m1["Generators"]
+    m2["UltraproductGenerators"]
+    m3["FrameLimits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Fibre.ScalarSpan](ScalarSpan.lean) · [Fibre.Generators](Generators.lean) · [Fibre.UltraproductGenerators](UltraproductGenerators.lean) · [Fibre.FrameLimits](FrameLimits.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericFibre | 1 | [Fibre/FrameLimits](FrameLimits.lean) → [Band/Generic](../../GenericFibre/Band/Generic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

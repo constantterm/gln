@@ -16,17 +16,47 @@ One exit from this directory is [PureFirstLeg](PureFirstLeg.lean), imported by [
 
 [Compressions/PureFirstLeg](PureFirstLeg.lean) → [ParallelLoci/Critical](../ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PureFirstLeg.lean](PureFirstLeg.lean#L11) at line 11
+## Statement of `mem_cong`
 
-~~~lean
-theorem Ctx.Ok.eventually_exists_picks {X : Ctx W A} (ok : X.Ok) : ∀ᶠ S in high A, ∃ f : X.Ops (2 * D.b) S, X.Picks f := by
-~~~
+In this subtree, [Rigidity.Eisenstein](Rigidity/Eisenstein.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChoiceOfForms.lean](ChoiceOfForms.lean#L33) at line 33
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace 1 \rbrace$
 
-~~~lean
-theorem Ctx.Ok.isFun {X : Ctx W A} (ok : X.Ok) {𝔷 k} (bd : X.Bounded 𝔷 k) (main : X.Main 𝔷 k) (faces : X.Faces 𝔷 k)
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{cong} \thinspace 1 \thinspace K \thinspace 1 \leftrightarrow \mathsf{IsSUnit} \thinspace \varnothing \thinspace g . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cong
+    {g : GA K 1} :
+    g ∈ cong 1 K 1 ↔ IsSUnit ∅ g.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapProduct"]
+    m1["Eisenstein"]
+    m2["CharacterProduct"]
+    m3["ThetaLift"]
+    m4["PatchedIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EisensteinClass.CapProduct](Rigidity/EisensteinClass/CapProduct.lean) · [Rigidity.Eisenstein](Rigidity/Eisenstein.lean) · [EisensteinClass.CharacterProduct](Rigidity/EisensteinClass/CharacterProduct.lean) · [Rigidity.ThetaLift](Rigidity/ThetaLift.lean) · [Rigidity.PatchedIdentity](Rigidity/PatchedIdentity.lean)
 
 ## Subdirectories
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 4 | [Compressions/OperatorZeta](OperatorZeta.lean) → [TrivialZeros/VanishingOrderDefs](../Automorphy/TrivialZeros/VanishingOrderDefs.lean) |
 | BlockStep | 1 | [RigidFaces/MassesMeasures](LinkedModules/RigidFaces/MassesMeasures.lean) → [Constituents/SimpleModuleAnnihilation](../BlockStep/Constituents/SimpleModuleAnnihilation.lean) |
 | Companions | 1 | [MeasureDivisibility/GenericLift](MeasureDivisibility/GenericLift.lean) → [ParallelLocusPoints/InnerPoint](../Companions/ParallelLocusPoints/InnerPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

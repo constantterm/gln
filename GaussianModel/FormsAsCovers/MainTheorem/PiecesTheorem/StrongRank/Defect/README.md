@@ -16,17 +16,48 @@ One exit from this directory is [RegularSubquotients](RegularSubquotients.lean),
 
 [Defect/RegularSubquotients](RegularSubquotients.lean) → [RankAgreement/TwistChart](../RankAgreement/TwistChart.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RegularSubquotients.lean](RegularSubquotients.lean#L127) at line 127
+## Statement of `summandIndex_inj`
 
-~~~lean
-theorem exists_defect (r n : ℕ) [NeZero r] (one : 1 ≤ n) : ∃ (N J : ℕ) (C : ℝ),
-~~~
+In this directory, [Defect.SubadditiveValuation](SubadditiveValuation.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L62) at line 62
+- $( l : \mathsf{Fintype} . \mathsf{card} \thinspace \kappa \le k )$
 
-~~~lean
-theorem exists_eventually_isSubadditivePair (r n : ℕ) [NeZero r] : ∃ (N J : ℕ) (C : ℝ),
-~~~
+- $\lbrace i \thinspace j : \kappa \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{finIndex} \thinspace k \thinspace i = \mathsf{finIndex} \thinspace k \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem summandIndex_inj
+    (l : Fintype.card κ ≤ k)
+    {i j : κ} :
+    finIndex k i = finIndex k j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallValuation"]
+    m1["SubadditiveValuation"]
+    m2["Main"]
+    m3["RegularSubquotients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Defect.SmallValuation](SmallValuation.lean) · [Defect.SubadditiveValuation](SubadditiveValuation.lean) · [Defect.Main](Main.lean) · [Defect.RegularSubquotients](RegularSubquotients.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankAgreement | 3 | [Defect/RegularSubquotients](RegularSubquotients.lean) → [RankAgreement/SequenceRing](../RankAgreement/SequenceRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ContinuousStatement](ContinuousStatement.lean),
 
 [CornerMonoid/ContinuousStatement](ContinuousStatement.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousStatement.lean](ContinuousStatement.lean#L52) at line 52
+## Statement of `exists_word_minRankIdempotent_eq`
 
-~~~lean
-theorem model_statement_of_level_descent_variant (hT : CornerMonoidDataExists) (hL : ContinuousCornerLevelCondition) (hB : BBack2) (hA : WittRingAlgebraicStatement) : DigitWordLemmaModelPart := by
-~~~
+In this directory, [CornerMonoid.IntertwinerMatrix](IntertwinerMatrix.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $( \kappa : \mathbb{N} )$
 
-~~~lean
-theorem cornerMonoidDataExists_holds : CornerMonoidDataExists := by
-~~~
+Here $\mathbf{N1}$ denotes `MinRankIdempotent`.
+
+The conclusion is
+
+$$
+\exists w : \mathsf{List} \thinspace ( \mathsf{LetterTuple} \thinspace X ) , w \ne [ ] \land \mathbf{N1} \thinspace H \thinspace j \thinspace \kappa = \mathsf{JointWordImage} \thinspace H \thinspace \kappa \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_word_minRankIdempotent_eq
+    (κ : ℕ) :
+    ∃ w : List (LetterTuple X), w ≠ [] ∧ MinRankIdempotent H j κ = JointWordImage H κ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixRepresentations"]
+    m1["IntertwinerMatrix"]
+    m2["Absorption"]
+    m3["MatrixCompatibility"]
+    m4["GroupActionOnRange"]
+    m5["IntertwinerLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CornerMonoid.MatrixRepresentations](MatrixRepresentations.lean) · [CornerMonoid.IntertwinerMatrix](IntertwinerMatrix.lean) · [CornerMonoid.Absorption](Absorption.lean) · [CornerMonoid.MatrixCompatibility](MatrixCompatibility.lean) · [CornerMonoid.GroupActionOnRange](GroupActionOnRange.lean) · [CornerMonoid.IntertwinerLemmas](IntertwinerLemmas.lean)
 
 ## Files here
 
@@ -84,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteLevel | 2 | [CornerMonoid/ContinuousStatement](ContinuousStatement.lean) → [FiniteLevel/Main](../FiniteLevel/Main.lean) |
 | LocalFields | 1 | [CornerMonoid/Defs](Defs.lean) → [WittCoefficients/Specialization](../../LocalFields/WittCoefficients/Specialization.lean) |
 | Parts | 1 | [CornerMonoid/ContinuousStatement](ContinuousStatement.lean) → [Parts/Part02](../../Parts/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Profin
 
 [SylowHomomorphism/Statement](Statement.lean) → [ClosedRelations/FieldStatements](../ClosedRelations/FieldStatements.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L33) at line 33
+## Statement of `qF_mul_eq_add`
 
-~~~lean
-theorem hasNormalizerHom_of (hK : SylowEquivariantHomOfInputs) (hA : NormalizerHomOfSylowHom) : NormalizerHomOfInputs :=
-~~~
+In this directory, [SylowHomomorphism.Equivariance](Equivariance.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( a \thinspace b : G )$
 
-~~~lean
-theorem sylowEquivariantHomOfInputs_holds : SylowEquivariantHomOfInputs := SylowEquivariantHomAssembly.sylowEquivariantHomOfInputs_of_free freeT1_holds freeT2_holds
-~~~
+- $( \mathsf{ha} : a \in N )$
+
+- $( \mathsf{hb} : b \in N )$
+
+The conclusion is
+
+$$
+\mathsf{qF} \thinspace N \thinspace \mathsf{be} \thinspace ( a \cdot b ) = \mathsf{qF} \thinspace N \thinspace \mathsf{be} \thinspace a + \mathsf{qF} \thinspace N \thinspace \mathsf{be} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qF_mul_eq_add
+    (a b : G)
+    (ha : a ∈ N)
+    (hb : b ∈ N) :
+    qF N be (a * b) = qF N be a + qF N be b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionModule"]
+    m1["Equivariance"]
+    m2["ProRElements"]
+    m3["OpenKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SylowHomomorphism.FunctionModule](FunctionModule.lean) · [SylowHomomorphism.Equivariance](Equivariance.lean) · [ClosedRelations.ProRElements](../ClosedRelations/ProRElements.lean) · [SylowHomomorphism.OpenKernel](OpenKernel.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedRelations | 1 | [SylowHomomorphism/Statement](Statement.lean) → [ClosedRelations/FieldStatements](../ClosedRelations/FieldStatements.lean) |
 | FundamentalGroups | 1 | [SylowHomomorphism/ProfiniteIdempotent](ProfiniteIdempotent.lean) → [RepresentationPullback/DegreePower](../../FundamentalGroups/RepresentationPullback/DegreePower.lean) |
 | GaloisCohomology | 1 | [SylowHomomorphism/ProfiniteIdempotent](ProfiniteIdempotent.lean) → [KummerTransfer/Basic](../../GaloisCohomology/KummerTransfer/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [FinitelyManyComponents/Main](Main.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `Dom.Pt.finite`
 
-~~~lean
-theorem exists_classes (n : ℕ) (𝒦 : PField p) (fd : FiniteDimensional ℚ_[p] 𝒦) (m : PadicHodge.Γ p → Fin (n + 1) → ℤ)
-~~~
+In a related module on the import path, [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFibreComponents.lean](GenericFibreComponents.lean#L12) at line 12
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
 
-~~~lean
-theorem exists_components {E₁ : LocalLiftingRing.Cf p} (fd : FiniteDimensional ℚ_[p] E₁) (R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E₁) (I : Ideal R.R) {ι : Type}
-~~~
+- $( b : B . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists E^{\prime} \ge E , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace E^{\prime} \land \forall a , b . f \thinspace a \in E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dom.Pt.finite
+    {B : Dom E}
+    (b : B.Pt) :
+    ∃ E' ≥ E, FiniteDimensional ℚ_[p] E' ∧ ∀ a, b.f a ∈ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["GenericFibreComponents"]
+    m2["Noetherian"]
+    m3["Main"]
+    m4["MemLp"]
+    m5["EmbeddingsKrasner"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [FinitelyManyComponents.GenericFibreComponents](GenericFibreComponents.lean) · [GenericFibre.Noetherian](../../../AllFields/PadicFamilies/GenericFibre/Noetherian.lean) · [FinitelyManyComponents.Main](Main.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FinitelyManyComponents/Main](Main.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

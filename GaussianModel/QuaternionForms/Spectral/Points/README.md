@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Points/Defs](Defs.lean) → [Zeros/Defs](../../Zeros/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L36) at line 36
+## Statement of `isUnit_hom_pt`
 
-~~~lean
-@[simp] theorem lenTo_hom (x : Pt R) (s a) : QuaternionForms.lenTo s (x a) = x.lenTo s a := by rw [← NHom.lenTo_pt, pt_hom]
-~~~
+In this directory, [Points.Values](Values.lean#L82) gives the following theorem. Section variables and instances remain in scope.
 
-From [Compactness.lean](Compactness.lean#L148) at line 148
+The conclusion is
 
-~~~lean
-theorem continuousOn_scale : ContinuousOn (fun p : ℝ × Pt R => p.2.scale p.1) {p | 0 < p.1} := by
-~~~
+$$
+\mathsf{IsUnit} \thinspace ( y . \mathsf{pt} . \mathsf{hom} \thinspace a ) \leftrightarrow \mathsf{IsUnit} \thinspace ( y \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_hom_pt :
+    IsUnit (y.pt.hom a) ↔ IsUnit (y a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Values"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["Compactness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Points.Defs](Defs.lean) · [Points.Values](Values.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [ValuedFieldLimits.Theorems](../../ValuedFieldLimits/Theorems.lean) · [Points.Compactness](Compactness.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattice | 1 | [Points/Defs](Defs.lean) → [Lattice/Defs](../Lattice/Defs.lean) |
 | Potential | 1 | [Points/Main](Main.lean) → [Potential/Continuous](../Potential/Continuous.lean) |
 | Rigid | 1 | [Points/Main](Main.lean) → [Rigid/Main](../Rigid/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

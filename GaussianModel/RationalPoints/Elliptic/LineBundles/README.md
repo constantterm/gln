@@ -16,17 +16,42 @@ One exit from this directory is [HermitianMatrices](HermitianMatrices.lean), imp
 
 [LineBundles/HermitianMatrices](HermitianMatrices.lean) → [Height/Defs](../../Height/Defs.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianMatrices.lean](HermitianMatrices.lean#L233) at line 233
+## Statement of `sq_zero`
 
-~~~lean
-theorem exists_lift {G : Type*} [AddCommGroup G] (q : (σ → GaussianInt) → G) (cube : ∀ a b c, q (a + b) + q (a + c) + q (b + c) = q a + q b + q c + q (a + b + c))
-~~~
+In this directory, [LineBundles.HermitianMatrices](HermitianMatrices.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem Adds.map_L {χ : Vect (σ → M k) → ℝ} (h : Adds χ) (low : ∀ x, 0 ≤ χ x) (N) : χ (Vect.L k N) = χ 1 := by
-~~~
+$$
+\mathsf{square} \thinspace ( 0 : \sigma \to \mathsf{GaussianInt} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_zero :
+    square (0 : σ → GaussianInt) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianMatrices"]
+    m1["DeterminantalPolynomials"]
+    m2["Defs"]
+    m3["PicardGroup"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[LineBundles.HermitianMatrices](HermitianMatrices.lean) · [LineBundles.DeterminantalPolynomials](DeterminantalPolynomials.lean) · [Height.Defs](../../Height/Defs.lean) · [Fourier.PicardGroup](../../Construction/Fourier/PicardGroup.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pencils | 2 | [LineBundles/Units](Units.lean) → [Pencils/ExactnessCriterion](../Pencils/ExactnessCriterion.lean) |
 | SquareVolumes | 2 | [LineBundles/Defs](Defs.lean) → [SquareVolumes/DeterminantalPolynomial](../../SquareVolumes/DeterminantalPolynomial.lean) |
 | ExactnessCriterion.lean | 1 | [LineBundles/Defs](Defs.lean) → [Elliptic/ExactnessCriterion](../ExactnessCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

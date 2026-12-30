@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ArchimedeanFactor/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `s21`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_mu → AdelicAnalysis.St_avg → R…
-~~~
+In this directory, [ArchimedeanFactor.BlockBound](BlockBound.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactBall.lean](CompactBall.lean#L90) at line 90
+- $( t : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( i + l ) ) \thinspace ( \mathsf{Fin} \thinspace ( i + l ) ) \thinspace R )$
 
-~~~lean
-theorem ball_cpt {n : ℕ} (ε₀ : ℝ) (h : ε₀ ≤ 1 / 2) : IsCompact {t : GL (Fin n) (EE k) | ‖t.val - 1‖ ≤ ε₀} := by
-~~~
+The conclusion is
+
+$$
+t . \mathsf{submatrix} \thinspace ( \mathsf{eC} \thinspace i \thinspace l \thinspace \circ \mathsf{Sum} . \mathsf{inr} ) \thinspace ( \mathsf{eC} \thinspace i \thinspace l \thinspace \circ \mathsf{Sum} . \mathsf{inl} ) = ( t - 1 ) . \mathsf{submatrix} \thinspace ( \mathsf{eC} \thinspace i \thinspace l \thinspace \circ \mathsf{Sum} . \mathsf{inr} ) \thinspace ( \mathsf{eC} \thinspace i \thinspace l \thinspace \circ \mathsf{Sum} . \mathsf{inl} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s21
+    (t : Matrix (Fin (i + l)) (Fin (i + l)) R) :
+    t.submatrix (eC i l ∘ Sum.inr) (eC i l ∘ Sum.inl) = (t - 1).submatrix (eC i l ∘ Sum.inr) (eC i l ∘ Sum.inl)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GluingDecompositions"]
+    m1["BlockBound"]
+    m2["MatrixNorms"]
+    m3["CompactBall"]
+    m4["NearIdentity"]
+    m5["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sections.GluingDecompositions](../Sections/GluingDecompositions.lean) · [ArchimedeanFactor.BlockBound](BlockBound.lean) · [Heights.MatrixNorms](../../GodementJacquet/Heights/MatrixNorms.lean) · [ArchimedeanFactor.CompactBall](CompactBall.lean) · [BigCell.NearIdentity](../BigCell/NearIdentity.lean) · [Sections.Bound](../Sections/Bound.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigCell | 1 | [ArchimedeanFactor/BlockBound](BlockBound.lean) → [BigCell/NearIdentity](../BigCell/NearIdentity.lean) |
 | EveryPlace | 1 | [ArchimedeanFactor/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FiniteSeries | 1 | [ArchimedeanFactor/ValueAtIdentity](ValueAtIdentity.lean) → [FiniteSeries/CharacterTriviality](../FiniteSeries/CharacterTriviality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

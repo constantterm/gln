@@ -16,17 +16,61 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Assemb
 
 [DivisorSpecialization/Reduction](Reduction.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L42) at line 42
+## Statement of `exists_div_mem_valuationSubring`
 
-~~~lean
-theorem divisorSpecialization_of_forms_pairing (hSrE : SrE) (hg : CorrespondenceFormsEquivariance) (he : CorrespondenceFormsCharacterPart) (hh : CorrespondenceFormsPairing) :
-~~~
+In this directory, [DivisorSpecialization.NormalizedCombination](NormalizedCombination.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalReduction.lean](PrincipalReduction.lean#L30) at line 30
+- $( w : \mathbf{N1} \thinspace \Omega )$
 
-~~~lean
-theorem correspondenceForms_pairing_of_reduction (hSrA : SrA) (hSrB : SrB) (hSrD : SrD) (hRa : PlaceDivisorFifthStatement) (hChw : Chw) (hHz : RepartitionIdentity)
-~~~
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( a : \iota \to \Omega )$
+
+- $( h : \exists i , a \thinspace i \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists j , a \thinspace j \ne 0 \land \forall i , a \thinspace i / a \thinspace j \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_div_mem_valuationSubring
+    (w : ValuationSubring Ω)
+    {ι : Type}
+    [Fintype ι]
+    (a : ι → Ω)
+    (h : ∃ i, a i ≠ 0) :
+    ∃ j, a j ≠ 0 ∧ ∀ i, a i / a j ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorFrom<br/>RiemannRochSpaces"]
+    m1["NormalizedCombination"]
+    m2["Main03"]
+    m3["IndependentReductions"]
+    m4["ReductionOfQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisorSpecialization.DivisorFromRiemannRochSpaces](DivisorFromRiemannRochSpaces.lean) · [DivisorSpecialization.NormalizedCombination](NormalizedCombination.lean) · [LinearDisjointness.Main03](../../FieldTheory/LinearDisjointness/Main03.lean) · [CartierRankReduction.IndependentReductions](../CartierRankReduction/IndependentReductions.lean) · [DivisorSpecialization.ReductionOfQuotient](ReductionOfQuotient.lean)
 
 ## Files here
 
@@ -73,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 8 | [DivisorSpecialization/IdentitySpecialization](IdentitySpecialization.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

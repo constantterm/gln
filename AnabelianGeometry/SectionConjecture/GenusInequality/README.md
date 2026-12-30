@@ -16,17 +16,47 @@ One exit from this directory is [SpecialisationOfPlaces](SpecialisationOfPlaces.
 
 [GenusInequality/SpecialisationOfPlaces](SpecialisationOfPlaces.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpecialisationOfPlaces.lean](SpecialisationOfPlaces.lean#L117) at line 117
+## Statement of `nonunit_iff_ord`
 
-~~~lean
-theorem i1 (hR : RiemannRochStatement) (hB : Basics) (h0 : I0) : I1 where
-~~~
+In this directory, [GenusInequality.Reductions](Reductions.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZariskiConnectedness.lean](ZariskiConnectedness.lean#L166) at line 166
+- $( f : F )$
 
-~~~lean
-theorem one (hR : RiemannRochStatement) (e : ∑ i, ((g' i : ℤ) - 1) = g - 1) (hA : Arch ρ.W) : r = 1 := by
-~~~
+The conclusion is
+
+$$
+f \in w . \mathsf{nonunits} \leftrightarrow f = 0 \lor 0 \lt \mathsf{ord} \thinspace w \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonunit_iff_ord
+    (f : F) :
+    f ∈ w.nonunits ↔ f = 0 ∨ 0 < ord w f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["Reductions"]
+    m2["ZariskiConnectedness"]
+    m3["SpecialisationOfPlaces"]
+    m4["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.ConstantReduction](../Statement/ConstantReduction.lean) · [GenusInequality.Reductions](Reductions.lean) · [GenusInequality.ZariskiConnectedness](ZariskiConnectedness.lean) · [GenusInequality.SpecialisationOfPlaces](SpecialisationOfPlaces.lean) · [RiemannRoch.FromHypotheses](../RiemannRoch/FromHypotheses.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 1 | [GenusInequality/SpecialisationOfPlaces](SpecialisationOfPlaces.lean) → [MiddleConvolution/ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean) |
 | Statement | 1 | [GenusInequality/SpecialisationOfPlaces](SpecialisationOfPlaces.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

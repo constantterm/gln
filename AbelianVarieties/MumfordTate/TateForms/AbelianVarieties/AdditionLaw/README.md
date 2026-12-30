@@ -16,17 +16,56 @@ One exit from this directory is [InertiaNeighbourhoods](InertiaNeighbourhoods.le
 
 [AdditionLaw/InertiaNeighbourhoods](InertiaNeighbourhoods.lean) → [ThetaModels/SpecialPointInertia](../../../ThetaModels/SpecialPointInertia.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaNeighbourhoods.lean](InertiaNeighbourhoods.lean#L129) at line 129
+## Statement of `AbsAtPlaceLe.inv`
 
-~~~lean
-theorem charpoly_coeff_mem {a : Matrix (Fin g) (Fin g) ℂ} {P : Polynomial ℤ} (hP : P.Monic)
-~~~
+In this directory, [AdditionLaw.JetsAtPlaces](JetsAtPlaces.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L143) at line 143
+- $( \mathsf{h0} : x \ne 0 )$
 
-~~~lean
-theorem neighbourhood_linear_relation {κ : Type} [Fintype κ] (L : κ → (Fin g → ℂ) →L[ℂ] Fin g → ℂ) (χ : κ → ℂ)
-~~~
+- $( h : \mathsf{AbsAtPlaceLe} \thinspace \pi \thinspace 1 \thinspace x^{-1} )$
+
+- $( k : \mathsf{AbsAtPlaceLe} \thinspace \pi \thinspace r \thinspace ( y - x ) )$
+
+- $( \mathsf{hr} : r \lt 1 )$
+
+The conclusion is
+
+$$
+y \ne 0 \land \mathsf{AbsAtPlaceLe} \thinspace \pi \thinspace 1 \thinspace y^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AbsAtPlaceLe.inv
+    (h0 : x ≠ 0)
+    (h : AbsAtPlaceLe π 1 x⁻¹)
+    (k : AbsAtPlaceLe π r (y - x))
+    (hr : r < 1) :
+    y ≠ 0 ∧ AbsAtPlaceLe π 1 y⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["JetsAtPlaces"]
+    m2["Basic"]
+    m3["InertiaNeighbourhoods"]
+    m4["ThetaPairingDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeTensors.Defs](../../Motives/HodgeTensors/Defs.lean) · [AdditionLaw.JetsAtPlaces](JetsAtPlaces.lean) · [AdditionLaw.Basic](Basic.lean) · [AdditionLaw.InertiaNeighbourhoods](InertiaNeighbourhoods.lean) · [ThetaSeries.ThetaPairingDefs](../ThetaSeries/ThetaPairingDefs.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaModels | 1 | [AdditionLaw/InertiaNeighbourhoods](InertiaNeighbourhoods.lean) → [ThetaModels/SpecialPointInertia](../../../ThetaModels/SpecialPointInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

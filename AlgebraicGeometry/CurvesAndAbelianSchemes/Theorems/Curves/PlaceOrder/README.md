@@ -16,17 +16,48 @@ One exit from this directory is [Uniformizer](Uniformizer.lean), imported by [Se
 
 [PlaceOrder/Uniformizer](Uniformizer.lean) → [Jacobians/Places](../../../../../AnabelianGeometry/SectionConjecture/Jacobians/Places.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Uniformizer.lean](Uniformizer.lean#L15) at line 15
+## Statement of `exists_ord_neg_and_ord_pos`
 
-~~~lean
-theorem AlgebraicCurve.Place.exists_ord_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicCurve.Place K F) :
-~~~
+In this directory, [PlaceOrder.WeakApproximation](WeakApproximation.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MemOfNonnegative.lean](MemOfNonnegative.lean#L7) at line 7
+- $\lbrace v \thinspace w : \mathsf{Place} \thinspace K \thinspace F \rbrace$
 
-~~~lean
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.mem_of_ord_nonneg {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-~~~
+- $( \mathsf{hvw} : v \ne w )$
+
+The conclusion is
+
+$$
+\exists a : F , v . \mathsf{ord} \thinspace a \lt 0 \land 0 \lt w . \mathsf{ord} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord_neg_and_ord_pos
+    {v w : Place K F}
+    (hvw : v ≠ w) :
+    ∃ a : F, v.ord a < 0 ∧ 0 < w.ord a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["WeakApproximation"]
+    m2["OpenCommand"]
+    m3["ChartedSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [PlaceOrder.WeakApproximation](WeakApproximation.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannSurface.ChartedSpace](../RiemannSurface/ChartedSpace.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 4 | [PlaceOrder/Negation](Negation.lean) → [LineBundles/PresentationsLinearlyEquivalent](../LineBundles/PresentationsLinearlyEquivalent.lean) |
 | PlaceEvaluation | 3 | [PlaceOrder/MaximalIdeal](MaximalIdeal.lean) → [PlaceEvaluation/ZeroIffOrderPositive](../PlaceEvaluation/ZeroIffOrderPositive.lean) |
 | RationalFunctionField | 3 | [PlaceOrder/Constants](Constants.lean) → [RationalFunctionField/PrincipalDivisors](../RationalFunctionField/PrincipalDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

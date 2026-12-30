@@ -16,17 +16,55 @@ One exit from this directory is [Torus](Torus.lean), imported by [Family/Varieti
 
 [ThetaEmbedding/Torus](Torus.lean) → [Varieties/Basic](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Basic.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Torus.lean](Torus.lean#L113) at line 113
+## Statement of `nu_ne`
 
-~~~lean
-theorem torusRow_of (hS : Stk) (hR : RieRow) (hP : SupRow) (hH : HalfRow) (hQ : ParRow) (hT : ShtRow) : TorusRow := fun g Ω s => by
-~~~
+In this directory, [ThetaEmbedding.CoordinateDependence](CoordinateDependence.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionAndSpan.lean](DimensionAndSpan.lean#L85) at line 85
+- $( \mathsf{hF} : \mathsf{Facts} \thinspace g )$
 
-~~~lean
-theorem spanRow_of (hS : Stk) (hR : RieRow) (hU : SupRow) (hP : PreRow) (hH : ShapeRow) : SpanRow := by
-~~~
+- $( s : \mathsf{Sieg} \thinspace \Omega )$
+
+- $( v )$
+
+The conclusion is
+
+$$
+\exists \beta , \mathsf{nu} \thinspace \Omega \thinspace v \thinspace \beta \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_ne
+    (hF : Facts g)
+    (s : Sieg Ω)
+    (v) :
+    ∃ β, nu Ω v β ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateIdeal"]
+    m1["CoordinateDependence"]
+    m2["ThetaDifferentiable"]
+    m3["Torus"]
+    m4["LevelIrreducibility"]
+    m5["Klein"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaEmbedding.ConjugateIdeal](ConjugateIdeal.lean) · [ThetaEmbedding.CoordinateDependence](CoordinateDependence.lean) · [ThetaFrames.ThetaDifferentiable](../../../MumfordTate/TateForms/AbelianVarieties/ThetaFrames/ThetaDifferentiable.lean) · [ThetaEmbedding.Torus](Torus.lean) · [ThetaEmbedding.LevelIrreducibility](LevelIrreducibility.lean) · [Discs.Klein](../Discs/Klein.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | One.lean | 2 | [ThetaEmbedding/CuspLimit](CuspLimit.lean) → [SiegelFamilies/One](../One.lean) |
 | Discs | 1 | [ThetaEmbedding/CoordinateDependence](CoordinateDependence.lean) → [Discs/Klein](../Discs/Klein.lean) |
 | Projection | 1 | [ThetaEmbedding/Torus](Torus.lean) → [Projection/NullPointCone](../Projection/NullPointCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

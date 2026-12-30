@@ -16,17 +16,47 @@ One exit from this directory is [Examples](Examples.lean), imported by [Results/
 
 [Descent/Examples](Examples.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L221) at line 221
+## Statement of `Character.exists_sub_one_ne_zero`
 
-~~~lean
-theorem exists_isGeometric (hg : 2 ≤ g) : ∃ X : Extension K, IsProSurfaceGroup p g X.Δ ∧ IsGeometric p X :=
-~~~
+In this directory, [Descent.CrossedHoms](CrossedHoms.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCurve.lean](LocalCurve.lean#L45) at line 45
+- $( \mathsf{ne} : t \ne 1 )$
 
-~~~lean
-theorem localCurveExists : LocalCurveExists p := by
-~~~
+The conclusion is
+
+$$
+\exists \gamma , ( t \thinspace \gamma ) . \mathsf{val} - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Character.exists_sub_one_ne_zero
+    (ne : t ≠ 1) :
+    ∃ γ, (t γ).val - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generic"]
+    m1["CrossedHoms"]
+    m2["Members"]
+    m3["FreeProPGroups"]
+    m4["FoxCalculus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Descent.Generic](Generic.lean) · [Descent.CrossedHoms](CrossedHoms.lean) · [Descent.Members](Members.lean) · [Nodes.FreeProPGroups](../ReciprocityAtEveryPrime/Nodes/FreeProPGroups.lean) · [RationalCohomologyFrame.FoxCalculus](../PrimeTwo/LocalBigMonodromy/RationalCohomologyFrame/FoxCalculus.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Density | 13 | [Descent/Defs](Defs.lean) → [Density/Defs](../Density/Defs.lean) |
 | Eigenforms | 13 | [Descent/Generic](Generic.lean) → [Towers/SurfaceGroup](../Eigenforms/Towers/SurfaceGroup.lean) |
 | Motives | 5 | [Descent/Members](Members.lean) → [Motives/CurveMembers](../Motives/CurveMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

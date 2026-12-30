@@ -16,17 +16,51 @@ One exit from this directory is [LimitLaw](LimitLaw.lean), imported by [GeneralL
 
 [TraceMeans/LimitLaw](LimitLaw.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitLaw.lean](LimitLaw.lean#L29) at line 29
+## Statement of `exists_mul_of_mem_ten`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_ok0 → SatakeSystems.ProductsAndWeakLiftsTransfer → St_mean → St_word → WeightedSumsLimitCriterion → St_law := by
-~~~
+In this directory, [TraceMeans.TensorWords](TensorWords.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthogonality.lean](Orthogonality.lean#L58) at line 58
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q2 → RankinSelbergIntegrals.St_ok0 → PairGroupings.MultisetTensorRulesAllFields → PairGroupings.CuspidalPairFactorData → PairGroupings.St_se…
-~~~
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( h : z \in \mathsf{ten} \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+\exists x \in a , \exists y \in b , z = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_of_mem_ten
+    {a b : Multiset ℂ}
+    {z : ℂ}
+    (h : z ∈ ten a b) :
+    ∃ x ∈ a, ∃ y ∈ b, z = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TensorWords"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TraceMeans.Statement](../../TraceMeans/Statement.lean) · [TraceMeans.TensorWords](TensorWords.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [TraceMeans/LimitLaw](LimitLaw.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | SelbergMembership | 2 | [TraceMeans/TraceBounds](TraceBounds.lean) → [MeanValues/Linearity](../SelbergMembership/MeanValues/Linearity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

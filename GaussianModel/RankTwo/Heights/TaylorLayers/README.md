@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Complete
 
 [TaylorLayers/Main](Main.lean) → [CompleteSystems/Main](../CompleteSystems/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `rk_le`
 
-~~~lean
-theorem Fills.imitates (u : Fills F P M r ε U A) {S : Set Site} (cS : S.Countable) (oS : ∀ t, On S (A t)) (c : Profile χ) (l : 0 < ℓ) (l' : sideOf ℓ ≤ 2⁻¹) (p : 0 < δ)
-~~~
+In this directory, [TaylorLayers.RankOneConstant](RankOneConstant.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [GroundFieldReduction.lean](GroundFieldReduction.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem far_atLegs [h : Q.HasMembers Y] (V : ValuedProd 𝒰 (fun _ => F.K) δ) (pos : ∀ᶠ i in 𝒰, 0 < δ i) (small : ∀ᶠ i in 𝒰, δ i ≤ 1) (large : Tendsto (σ · |>.1) 𝒰 atTop)
-~~~
+$$
+\mathsf{rk} \thinspace s . N \le \mathsf{exc} \thinspace Y \thinspace Y^{\prime} \cdot ( 1 - \mathsf{rk} \thinspace s . K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le :
+    rk s.N ≤ exc Y Y' * (1 - rk s.K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankOneConstant"]
+    m2["ReducedTests"]
+    m3["AmbientField"]
+    m4["AuxiliaryFactorChange"]
+    m5["SmallHeightLayer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TaylorLayers.Defs](Defs.lean) · [TaylorLayers.RankOneConstant](RankOneConstant.lean) · [TaylorLayers.ReducedTests](ReducedTests.lean) · [RichFields.AmbientField](../../../MaassForms/RichFields/AmbientField.lean) · [TaylorLayers.AuxiliaryFactorChange](AuxiliaryFactorChange.lean) · [TaylorLayers.SmallHeightLayer](SmallHeightLayer.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteSystems | 4 | [TaylorLayers/Main](Main.lean) → [CompleteSystems/Main](../CompleteSystems/Main.lean) |
 | Descent | 2 | [TaylorLayers/Defs](Defs.lean) → [Descent/Defs](../../Descent/Defs.lean) |
 | SurfaceAtLargePrime.lean | 1 | [TaylorLayers/NearModuleApproximation](NearModuleApproximation.lean) → [Heights/SurfaceAtLargePrime](../SurfaceAtLargePrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

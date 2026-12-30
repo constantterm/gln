@@ -16,17 +16,47 @@ One exit from this directory is [CauchyKernelHolomorphy](CauchyKernelHolomorphy.
 
 [Kernels/CauchyKernelHolomorphy](CauchyKernelHolomorphy.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CauchyKernelHolomorphy.lean](CauchyKernelHolomorphy.lean#L15) at line 15
+## Statement of `alg`
 
-~~~lean
-theorem main : JacquetFunctionals.St_hint → LineIntegralHolomorphicInParameter := by
-~~~
+In this directory, [Kernels.TwoFactorFubini](TwoFactorFubini.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvolutionFormula.lean](ConvolutionFormula.lean#L39) at line 39
+- $( a \thinspace u \thinspace p \thinspace q : G )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.UnitsConvolutionRules → ArchimedeanWhittakerIntegrals.St_kl → KernelsOfShiftedList → TwistedKerne…
-~~~
+The conclusion is
+
+$$
+a / u \cdot q = a \cdot ( p \cdot q ) / ( u \cdot p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg
+    (a u p q : G) :
+    a / u * q = a * (p * q) / (u * p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unfolding"]
+    m1["TwoFactorFubini"]
+    m2["ProductMeasurability"]
+    m3["ConvolutionFormula"]
+    m4["ProductFubini"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanRankinSelberg.Unfolding](../../../ArchimedeanRankinSelberg/Unfolding.lean) · [Kernels.TwoFactorFubini](TwoFactorFubini.lean) · [Kernels.ProductMeasurability](ProductMeasurability.lean) · [Kernels.ConvolutionFormula](ConvolutionFormula.lean) · [Kernels.ProductFubini](ProductFubini.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 6 | [Kernels/CauchyKernelHolomorphy](CauchyKernelHolomorphy.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | CauchyIntegral | 1 | [Kernels/CauchyKernelBounds](CauchyKernelBounds.lean) → [CauchyIntegral/DifferenceQuotient](../CauchyIntegral/DifferenceQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

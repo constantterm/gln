@@ -16,17 +16,47 @@ One exit from this directory is [StarRingDefs](StarRingDefs.lean), imported by [
 
 [QuasiSplitUnitaryGroups/StarRingDefs](StarRingDefs.lean) → [AdelicLatticeDegree/Polygons](../../Lattices/AdelicLatticeDegree/Polygons.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StarRingDefs.lean](StarRingDefs.lean#L188) at line 188
+## Statement of `mem_oddUnitaryParabolicRadical_iff`
 
-~~~lean
-theorem φK_star (x : E) : φK E (star x) = star (φK E x) := by
-~~~
+In this directory, [QuasiSplitUnitaryGroups.OddMatrixIdentities](OddMatrixIdentities.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagCoordinates.lean](FlagCoordinates.lean#L155) at line 155
+- $\lbrace x : \mathsf{GG} \thinspace n \thinspace A \rbrace$
 
-~~~lean
-theorem perm_ex (π : Equiv.Perm (FlagIndex n)) (h : ∀ a, π a.rev = (π a).rev) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{UQ} \thinspace n \thinspace n \thinspace A \leftrightarrow \exists y \thinspace b \thinspace h , x = \mathsf{uG} \thinspace y \thinspace b \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_oddUnitaryParabolicRadical_iff
+    {x : GG n A} :
+    x ∈ UQ n n A ↔ ∃ y b h, x = uG y b h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvenMatrixIdentities"]
+    m1["OddMatrixIdentities"]
+    m2["FixedUniformiser"]
+    m3["UnipotentLayers"]
+    m4["DiagonalConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[QuasiSplitUnitaryGroups.EvenMatrixIdentities](EvenMatrixIdentities.lean) · [QuasiSplitUnitaryGroups.OddMatrixIdentities](OddMatrixIdentities.lean) · [QuasiSplitUnitaryGroups.FixedUniformiser](FixedUniformiser.lean) · [UnitaryGroups.UnipotentLayers](../../Adeles/UnitaryGroups/UnipotentLayers.lean) · [UnitaryLift.DiagonalConjugation](../../AutomorphicForms/UnitaryLift/DiagonalConjugation.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 19 | [QuasiSplitUnitaryGroups/FlagCoordinates](FlagCoordinates.lean) → [UnitaryLift/LiftStatements](../../AutomorphicForms/UnitaryLift/LiftStatements.lean) |
 | TraceFormula | 13 | [QuasiSplitUnitaryGroups/CartanBruhatDecomposition](CartanBruhatDecomposition.lean) → [UnitaryLatticeDatum/SmoothExtensions](../../TraceFormula/UnitaryLatticeDatum/SmoothExtensions.lean) |
 | Adeles | 6 | [QuasiSplitUnitaryGroups/Topology](Topology.lean) → [AlgebrasWithInvolution/MatrixFrames](../../Adeles/AlgebrasWithInvolution/MatrixFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

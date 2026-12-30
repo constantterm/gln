@@ -16,17 +16,59 @@ One exit from this directory is [Statement](Statement.lean), imported by [LFunct
 
 [HeckeCharacterPullback/Statement](Statement.lean) → [ArtinInduction/CharacterProduct](../../LFunctions/ArtinInduction/CharacterProduct.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `valuation_lt_one_iff_inv_notMem₈`
 
-~~~lean
-def HeckeCharacterPullback : Prop :=
-~~~
+In this directory, [HeckeCharacterPullback.NormCongruence](NormCongruence.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $\lbrace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem heckeCharacterPullback_of (hB : BId) : HeckeCharacterPullback := by
-~~~
+- $[ \mathsf{Field} \thinspace B ]$
+
+- $( u : \mathbf{N1} \thinspace B )$
+
+- $\lbrace z : B \rbrace$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+u . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z^{-1} \notin u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₈
+    {B : Type}
+    [Field B]
+    (u : ValuationSubring B)
+    {z : B}
+    (hz : z ≠ 0) :
+    u.valuation z < 1 ↔ z⁻¹ ∉ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NormCongruence"]
+    m2["ContractionProper"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HeckeCharacterPullback.Defs](Defs.lean) · [HeckeCharacterPullback.NormCongruence](NormCongruence.lean) · [ReductionDescent.ContractionProper](../../Curves/ReductionDescent/ContractionProper.lean) · [HeckeCharacterPullback.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldReciprocity | 1 | [HeckeCharacterPullback/Main](Main.lean) → [FunctionFieldReciprocity/CharactersOfPrimeOrder](../FunctionFieldReciprocity/CharactersOfPrimeOrder.lean) |
 | LFunctions | 1 | [HeckeCharacterPullback/Statement](Statement.lean) → [ArtinInduction/CharacterProduct](../../LFunctions/ArtinInduction/CharacterProduct.lean) |
 | PPartDescent | 1 | [HeckeCharacterPullback/Statement](Statement.lean) → [PPartDescent/KernelFieldStatements](../PPartDescent/KernelFieldStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

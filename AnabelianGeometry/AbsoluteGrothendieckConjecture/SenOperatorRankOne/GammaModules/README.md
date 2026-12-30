@@ -16,17 +16,51 @@ One exit from this directory is [PowerNorm](PowerNorm.lean), imported by [SenDat
 
 [GammaModules/PowerNorm](PowerNorm.lean) → [DifferentiableBasis/Main](../../SenDataFromTilt/DifferentiableBasis/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerNorm.lean](PowerNorm.lean#L97) at line 97
+## Statement of `constSeriesBasisVector_same`
 
-~~~lean
-theorem normPowSubOneEq_holds : normPowSubOneEq := by
-~~~
+In this directory, [GammaModules.CocycleDerivative](CocycleDerivative.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $( j : \mathsf{Fin} \thinspace R )$
 
-~~~lean
-theorem kummer_sen_module_exists_of (hL : hodgeTateGammaModuleLeaf) (hI : kummerModuleProperties) : kummerSenModuleExists := by
-~~~
+Here $\mathbf{N1}$ denotes `constSeriesBasisVector`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace j \thinspace j = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constSeriesBasisVector_same
+    (j : Fin R) :
+    constSeriesBasisVector p j j = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CocycleDerivative"]
+    m2["Operators"]
+    m3["VectorNorms"]
+    m4["PointLimits"]
+    m5["NormConvergence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GammaModules.Main](Main.lean) · [GammaModules.CocycleDerivative](CocycleDerivative.lean) · [DifferenceQuotients.Operators](../DifferenceQuotients/Operators.lean) · [DifferenceQuotients.VectorNorms](../DifferenceQuotients/VectorNorms.lean) · [GammaModules.PointLimits](PointLimits.lean) · [GammaModules.NormConvergence](NormConvergence.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [GammaModules/DensePowers](DensePowers.lean) → [GammaModules/DensePowers](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorRankOne/GammaModules/DensePowers.lean) |
 | HodgeTateWeightsFreeProP | 2 | [GammaModules/Action](Action.lean) → [SecondMoment/TorsionPointStabilizer](../../HodgeTateWeightsFreeProP/SecondMoment/TorsionPointStabilizer.lean) |
 | RankOneSenTheory | 2 | [GammaModules/Action](Action.lean) → [Instances/DiagonalAction](../../RankOneSenTheory/TwoTateTwists/Instances/DiagonalAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

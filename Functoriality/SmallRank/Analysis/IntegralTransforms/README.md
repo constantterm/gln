@@ -16,17 +16,57 @@ One exit from this directory is [GammaVerticalStrips](GammaVerticalStrips.lean),
 
 [IntegralTransforms/GammaVerticalStrips](GammaVerticalStrips.lean) → [CuspFormVectors/FiniteVectors](../../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaVerticalStrips.lean](GammaVerticalStrips.lean#L1465) at line 1465
+## Statement of `kill_d`
 
-~~~lean
-theorem functionalEquationData_shift_product {ρ : Cusp K (Fin N)} {χ : Cusp K (Fin 1)} (D : Dat ρ χ) (hN : 2 < N) {P₁ Pd₁ : Pl K → ℂ[X]}
-~~~
+In this directory, [IntegralTransforms.GammaVerticalStrips](GammaVerticalStrips.lean#L525) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeasurableEntireFamilies.lean](MeasurableEntireFamilies.lean#L140) at line 140
+- $\lbrace \pi^{\prime} : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) \rbrace$
 
-~~~lean
-theorem int_ent {Y : Type*} [MeasurableSpace Y] {ν : Measure Y} {H : Y → ℂ → ℂ} (hd : ∀ y, Differentiable ℂ (H y))
-~~~
+- $\lbrace Q \rbrace$
+
+- $( h : \mathbf{N1} \thinspace \pi \thinspace \pi^{\prime} \thinspace Q )$
+
+Here $\mathbf{N1}$ denotes `IsPoleCancellingFactor`.
+
+The conclusion is
+
+$$
+\mathsf{Differentiable} \thinspace \mathbb{C} \thinspace Q \land Q \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill_d
+    {π' : Cusp K (Fin n)}
+    {Q}
+    (h : IsPoleCancellingFactor π π' Q) :
+    Differentiable ℂ Q ∧ Q ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["GammaVerticalStrips"]
+    m2["CharacterDecomposition"]
+    m3["UnramifiedFactors"]
+    m4["MellinHolomorphy"]
+    m5["FiniteVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) · [IntegralTransforms.GammaVerticalStrips](GammaVerticalStrips.lean) · [WeilDeligne.CharacterDecomposition](../../GaloisRepresentations/WeilDeligne/CharacterDecomposition.lean) · [RankinSelbergLocal.UnramifiedFactors](../../LFunctions/RankinSelbergLocal/UnramifiedFactors.lean) · [IntegralTransforms.MellinHolomorphy](MellinHolomorphy.lean) · [CuspFormVectors.FiniteVectors](../../AutomorphicForms/CuspFormVectors/FiniteVectors.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [IntegralTransforms/GammaVerticalStrips](GammaVerticalStrips.lean) → [CuspFormVectors/FiniteVectors](../../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) |
 | Reciprocity | 5 | [IntegralTransforms/GammaVerticalStrips](GammaVerticalStrips.lean) → [AutomorphicToGalois/TateTwist](../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/TateTwist.lean) |
 | Statements | 5 | [IntegralTransforms/GammaVerticalStrips](GammaVerticalStrips.lean) → [CompletedLFunctions/Contragredients](../../../Statements/LFunctions/CompletedLFunctions/Contragredients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

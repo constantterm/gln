@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Variation/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `exists_eq_conjugate`
 
-~~~lean
-theorem variationExists : VariationExists := by
-~~~
+In this directory, [Variation.Monodromy](Monodromy.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torsion.lean](Torsion.lean#L64) at line 64
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace K \thinspace p )$
 
-~~~lean
-theorem Transforms.map_toZModPow (hl : l ≠ 2) {γ} (hγ : IsTateMatrix (l := l) σ Ω Ω γ) {a : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `algebraicFunctions`.
+
+The conclusion is
+
+$$
+\exists y , p \thinspace y = p \thinspace x \land f \thinspace y = \sigma \thinspace ( f \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_conjugate
+    (hf : f ∈ algebraicFunctions K p) :
+    ∃ y, p y = p x ∧ f y = σ (f x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic"]
+    m1["Monodromy"]
+    m2["Liouville"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Variation.Algebraic](Algebraic.lean) · [Variation.Monodromy](Monodromy.lean) · [Analytic.Liouville](../../../TeichmullerForms/Transfer/Analytic/Liouville.lean) · [Variation.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeTwo | 4 | [Variation/Torsion](Torsion.lean) → [LargeMonodromyPartners/Existence](../../PrimeTwo/TranscendenceDegreeCount/LargeMonodromyPartners/Existence.lean) |
 | Main.lean | 1 | [Variation/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

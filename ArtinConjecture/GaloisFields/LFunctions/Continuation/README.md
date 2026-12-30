@@ -16,17 +16,47 @@ One exit from this directory is [Symmetries](Symmetries.lean), imported by [LFun
 
 [Continuation/Symmetries](Symmetries.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Symmetries.lean](Symmetries.lean#L170) at line 170
+## Statement of `place_conjPlace`
 
-~~~lean
-theorem choiceEx_holds : ArtinGalois.MeanValueTheory.ChoiceEx := by
-~~~
+In this directory, [Continuation.Symmetries](Symmetries.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderZero.lean](OrderZero.lean#L184) at line 184
+- $( p : B . P )$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.orderZeroContinuation_holds : ArtinGalois.MeanValueTheory.ClearingConclusionReduction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{pl} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_conjPlace
+    (p : B.P) :
+    pl (bar p) = pl p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["Symmetries"]
+    m2["ReductionToHighRank"]
+    m3["ComponentShift"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [Continuation.Symmetries](Symmetries.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [DiagramShift.ComponentShift](../DiagramShift/ComponentShift.lean) · [ForestBound.Main](../ForestBound/Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ForestBound | 1 | [Continuation/Symmetries](Symmetries.lean) → [ForestBound/Main](../ForestBound/Main.lean) |
 | HighRankBound | 1 | [Continuation/Symmetries](Symmetries.lean) → [HighRankBound/Integrand](../HighRankBound/Integrand.lean) |
 | IntegrandExpansion | 1 | [Continuation/Symmetries](Symmetries.lean) → [IntegrandExpansion/Main](../IntegrandExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

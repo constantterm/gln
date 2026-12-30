@@ -16,17 +16,50 @@ One exit from this directory is [PowerSums](PowerSums.lean), imported by [Galois
 
 [CuspidalMatching/PowerSums](PowerSums.lean) → [TraceUniqueness/Part01](../../GaloisRepresentations/TraceUniqueness/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSums.lean](PowerSums.lean#L115) at line 115
+## Statement of `exists_place_deg_eq_of_large`
 
-~~~lean
-theorem sat (W : Sys C l S) (c1 : W.c = 1) (V : P ka K) (hV : V.1 ∉ S) : 1 ≤ V.deg ∧ (W.sat ka V).card = W.d ∧ ∃ z ∈ RationalChartPoints C S V.deg, ∀ W : Sys C l S, W.c = 1 → W.sat ka V = W.ev V.deg z :…
-~~~
+In this directory, [CuspidalMatching.PowerSums](PowerSums.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L20) at line 20
+- $( \mathsf{xm} : \mathbf{N1} )$
 
-~~~lean
-theorem boundedDegreeExtensionImplication_holds : BoundedDegreeExtensionImplication := by
-~~~
+- $( \mathsf{hl} : l \ne C . p )$
+
+Here $\mathbf{N1}$ denotes `SimpleSystemTraceIndependence`.
+
+The conclusion is
+
+$$
+\exists n_{0} , \forall n , n_{0} \le n \to \exists V : P \thinspace \mathsf{ka} \thinspace K , V . 1 \notin S \land V . \mathsf{deg} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_deg_eq_of_large
+    (xm : SimpleSystemTraceIndependence)
+    (hl : l ≠ C.p) :
+    ∃ n₀, ∀ n, n₀ ≤ n → ∃ V : P ka K, V.1 ∉ S ∧ V.deg = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateConstituents"]
+    m1["PowerSums"]
+    m2["Part03"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CuspidalMatching.ConjugateConstituents](ConjugateConstituents.lean) · [CuspidalMatching.PowerSums](PowerSums.lean) · [CuspidalMatching.Part03](Part03.lean) · [TraceUniqueness.Part01](../../GaloisRepresentations/TraceUniqueness/Part01.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [CuspidalMatching/Main](Main.lean) → [UnramifiedCorrespondence/ConditionalTheorem](../../Assembly/UnramifiedCorrespondence/ConditionalTheorem.lean) |
 | GaloisRepresentations | 1 | [CuspidalMatching/PowerSums](PowerSums.lean) → [TraceUniqueness/Part01](../../GaloisRepresentations/TraceUniqueness/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

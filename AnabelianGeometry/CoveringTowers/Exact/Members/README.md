@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [Exact/Basic/Surf
 
 [Members/Defs](Defs.lean) → [Basic/Surface](../Basic/Surface.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L50) at line 50
+## Statement of `act_apply`
 
-~~~lean
-theorem act_apply [U.Normal] (e : E) (s : Characters p U) (x : U) :
-~~~
+In this directory, [Members.Defs](Defs.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L12) at line 12
+- $[ U . \mathsf{Normal} ]$
 
-~~~lean
-def PairingStep : Prop := ∀ M : Model Φ, Nonempty (M.Pairing ρ)
-~~~
+- $( e : E )$
+
+- $( s : \mathsf{Characters} \thinspace p \thinspace U )$
+
+- $( x : U )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace e \thinspace s \thinspace x = s \thinspace ( \mathsf{MulAut} . \mathsf{conjNormal} \thinspace e^{-1} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_apply
+    [U.Normal]
+    (e : E)
+    (s : Characters p U)
+    (x : U) :
+    act e s x = s (MulAut.conjNormal e⁻¹ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exact.Defs"]
+    m1["Members.Defs"]
+    m2["Steps"]
+    m3["Surface"]
+    m4["Characters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Exact.Defs](../Defs.lean) · [Members.Defs](Defs.lean) · [Members.Steps](Steps.lean) · [Basic.Surface](../Basic/Surface.lean) · [Basic.Characters](../Basic/Characters.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classes | 1 | [Members/Steps](Steps.lean) → [Classes/Member](../Classes/Member.lean) |
 | Deep | 1 | [Members/Steps](Steps.lean) → [Deep/Main](../Deep/Main.lean) |
 | Image | 1 | [Members/Steps](Steps.lean) → [Image/Main](../Image/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

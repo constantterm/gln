@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [BracketIntegral/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `one_mem_compactLengthSpace_one`
 
-~~~lean
-theorem ArtinGalois.CoefficientwiseIntegralClaims.bracket_integral_identity_holds : ArtinGalois.CoefficientwiseIntegralClaims.FlatImpliesSecondMeanFormula := by
-~~~
+In this directory, [BracketIntegral.TestPolynomial](TestPolynomial.lean#L51) gives the following lemma. Section variables and instances remain in scope.
 
-From [MovingLines.lean](MovingLines.lean#L265) at line 265
+The conclusion is
 
-~~~lean
-lemma Box.shift {F : (ι → ℂ) → ℂ} {lo hi : ι → ℝ} (h : Box F lo hi) (hlh : lo ≤ hi) :
-~~~
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_compactLengthSpace_one :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffTransform"]
+    m1["TestPolynomial"]
+    m2["Part11"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BracketIntegral.CutoffTransform](CutoffTransform.lean) · [BracketIntegral.TestPolynomial](TestPolynomial.lean) · [BracketIntegral.Part11](Part11.lean) · [BracketIntegral.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValueAssembly | 1 | [BracketIntegral/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | RankZeroTerm | 1 | [BracketIntegral/MovingLines](MovingLines.lean) → [RankZeroTerm/EmptyConfiguration](../RankZeroTerm/EmptyConfiguration.lean) |
 | SpectralDensity | 1 | [BracketIntegral/MovingLines](MovingLines.lean) → [SpectralDensity/LineShiftFourier](../SpectralDensity/LineShiftFourier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

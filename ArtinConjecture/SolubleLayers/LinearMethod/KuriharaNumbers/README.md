@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Bun
 
 [KuriharaNumbers/Main](Main.lean) → [Bundles/SplittingLeadingForms](../Bundles/SplittingLeadingForms.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `eq_iff`
 
-~~~lean
-theorem kuriharaNumber_empty : θ.kurihara₂ x Q ∅ = θ.val x := by
-~~~
+In this directory, [KuriharaNumbers.Ratios](Ratios.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSelmerDeterminant.lean](GaloisSelmerDeterminant.lean#L93) at line 93
+- $( u : \mathsf{IsUnit} \thinspace ( \theta . \mathsf{val} \thinspace x ) )$
 
-~~~lean
-theorem Sys.Through.kuriharaNumber_eq_unit_mul_num [IsLocalRing R] {x : BoundaryTwist B K Λ R} (h : θ.Through x Q) (tame : (x.T.S \ pPlaces p).Nonempty)
-~~~
+- $\lbrace J \thinspace a \rbrace$
+
+The conclusion is
+
+$$
+\theta . \mathsf{poly} \thinspace x \thinspace Q \thinspace J = a \leftrightarrow \theta . \mathsf{kurihara}_{2} \thinspace x \thinspace Q \thinspace J = \theta . \mathsf{val} \thinspace x \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff
+    (u : IsUnit (θ.val x))
+    {J a} :
+    θ.poly x Q J = a ↔ θ.kurihara₂ x Q J = θ.val x * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Ratios"]
+    m2["FullTorusArc"]
+    m3["SplittingLeadingForms"]
+    m4["FullFamily"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KuriharaNumbers.Main](Main.lean) · [KuriharaNumbers.Ratios](Ratios.lean) · [Slice.FullTorusArc](../Slice/FullTorusArc.lean) · [Bundles.SplittingLeadingForms](../Bundles/SplittingLeadingForms.lean) · [Slice.FullFamily](../Slice/FullFamily.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 4 | [KuriharaNumbers/Main](Main.lean) → [Bundles/SplittingLeadingForms](../Bundles/SplittingLeadingForms.lean) |
 | LeadingForms | 2 | [KuriharaNumbers/TwistByCharacter](TwistByCharacter.lean) → [LeadingForms/GroupRingElement](../LeadingForms/GroupRingElement.lean) |
 | AllFields | 1 | [KuriharaNumbers/FiniteExtension](FiniteExtension.lean) → [Smoothness/ContinuousSections](../../../AllFields/Lifts/LiftingRing/Smoothness/ContinuousSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

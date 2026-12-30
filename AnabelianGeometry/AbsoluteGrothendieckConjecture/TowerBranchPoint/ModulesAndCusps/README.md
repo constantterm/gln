@@ -16,17 +16,50 @@ One exit from this directory is [KernelChains](KernelChains.lean), imported by [
 
 [ModulesAndCusps/KernelChains](KernelChains.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelChains.lean](KernelChains.lean#L35) at line 35
+## Statement of `module_ab_one`
 
-~~~lean
-theorem chainOpenNormalCofinal_of_hypotheses (h : In p) : ChainOpenNormalCofinal p := by
-~~~
+In this directory, [ModulesAndCusps.LatticeMapFromKernels](LatticeMapFromKernels.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicCuspValues.lean](AlgebraicCuspValues.lean#L8) at line 8
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem weightOneFormsAlgebraicAtCusps_of_hypotheses (_h : In p) : WeightOneFormsAlgebraicAtCusps p := by
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+The conclusion is
+
+$$
+M . \mathsf{ab} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem module_ab_one
+    {X : Ctx p}
+    (M : Mod X) :
+    M.ab 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.ModulesAndCusps.LatticeMapFromKernels"]
+    m2["AdditiveFunctionForm"]
+    m3["LatticeKillingCusp"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.ModulesAndCusps.LatticeMapFromKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowerBranchPoint.Statement](../Statement.lean) · [ModulesAndCusps.LatticeMapFromKernels](LatticeMapFromKernels.lean) · [CuspGroups.AdditiveFunctionForm](../../TowersToLine/CuspGroups/AdditiveFunctionForm.lean) · [ModulesAndCusps.LatticeKillingCusp](LatticeKillingCusp.lean) · [ModulesAndCusps.LatticeMapFromKernels](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/ModulesAndCusps/LatticeMapFromKernels.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [ModulesAndCusps/CuspSeparationLemmas](CuspSeparationLemmas.lean) → [ModulesAndCusps/CuspSeparationLemmas](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/ModulesAndCusps/CuspSeparationLemmas.lean) |
 | BranchPointFromStatements.lean | 4 | [ModulesAndCusps/AlgebraicCuspValues](AlgebraicCuspValues.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | Multiplicities | 1 | [ModulesAndCusps/KernelChains](KernelChains.lean) → [Multiplicities/ChainStep](../Multiplicities/ChainStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

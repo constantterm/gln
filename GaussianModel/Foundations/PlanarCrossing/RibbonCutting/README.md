@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [RibbonCutting/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `paired_iff`
 
-~~~lean
-theorem narrow (hS : SurfaceClaim) (hP : PiecesClaim) : NarrowClaim := by
-~~~
+In this directory, [RibbonCutting.Glue](Glue.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialCircuit.lean](PolynomialCircuit.lean#L182) at line 182
+- $\lbrace G : \mathsf{Net} \thinspace W \rbrace$
 
-~~~lean
-lemma easy_half (ha : Easy a) (hb : Easy b) : Easy fun ω => (P ω).F.half (a ω) (b ω) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Paired} \thinspace G \leftrightarrow \mathsf{Bal} \thinspace ( \mathsf{allPorts} \thinspace G )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma paired_iff
+    {G : Net W} :
+    Paired G ↔ Bal (allPorts G)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Glue"]
+    m2["Words"]
+    m3["EdgeIncidenceWire"]
+    m4["System"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Division.Defs](../Division/Defs.lean) · [RibbonCutting.Glue](Glue.lean) · [RibbonCutting.Words](Words.lean) · [Division.EdgeIncidenceWire](../Division/EdgeIncidenceWire.lean) · [RibbonCutting.System](System.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [RibbonCutting/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [RibbonCutting/Main](Main.lean) → [WireCrossingDiagonalArgument/UniversalSystem](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/UniversalSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

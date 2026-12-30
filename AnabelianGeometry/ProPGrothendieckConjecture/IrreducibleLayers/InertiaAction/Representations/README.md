@@ -16,17 +16,50 @@ One exit from this directory is [MapOfPairs](MapOfPairs.lean), imported by [Iner
 
 [Representations/MapOfPairs](MapOfPairs.lean) → [Assembly/Part04](../Assembly/Part04.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MapOfPairs.lean](MapOfPairs.lean#L245) at line 245
+## Statement of `lift_mem_and_map_lift`
 
-~~~lean
-theorem auxiliaryStatement_of_steps (k3 : ProPGrothendieck.IR.J2.K3) (_ : ProPGrothendieck.IR.J2.K4) (_ : ProPGrothendieck.IR.J2.CocycleFaithfulRestrictionLifting) (pk : ProPGrothendieck.IR.J2.Conjugati…
-~~~
+In this directory, [Representations.KernelPowers](KernelPowers.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L16) at line 16
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem fn_of (k1 : K1) (fl : NaturalFamilyIsFunctional) : NaturalFamilyIsPoint := by
-~~~
+- $( h : \exists x \in U , q \thinspace x = e )$
+
+The conclusion is
+
+$$
+\mathsf{lf} \thinspace q \thinspace U \thinspace e \in U \land q \thinspace ( \mathsf{lf} \thinspace q \thinspace U \thinspace e ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mem_and_map_lift
+    {e}
+    (h : ∃ x ∈ U, q x = e) :
+    lf q U e ∈ U ∧ q (lf q U e) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationByPoint"]
+    m1["KernelPowers"]
+    m2["FixedVectors"]
+    m3["FixedVectorsMain"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ConjugationByPoint](../Statements/ConjugationByPoint.lean) · [Representations.KernelPowers](KernelPowers.lean) · [Representations.FixedVectors](FixedVectors.lean) · [Representations.FixedVectorsMain](FixedVectorsMain.lean) · [Representations.Part04](Part04.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 14 | [Representations/Averaging](Averaging.lean) → [Assembly/Part04](../Assembly/Part04.lean) |
 | Cocycles | 2 | [Representations/MapOfPairs](MapOfPairs.lean) → [Cocycles/Boundaries](../Cocycles/Boundaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

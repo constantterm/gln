@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Local/Parameters
 
 [Archimedean/Main](Main.lean) → [Parameters/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_mem_curvePower`
 
-~~~lean
-theorem IsComplete.isAlgebraic [Inputs.EllipticCurves] (sys : IsComplete σ 𝒮)
-~~~
+In this directory, [Archimedean.GammaFactors](GammaFactors.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanAction.lean](ArchimedeanAction.lean#L212) at line 212
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem IsComplete.ae_exists_chart (sys : IsComplete σ 𝒮) (hT : T.CarriesInfinity) (M : T.Members σ) (hΨ : IsGaussian bad Ψ)
-~~~
+The conclusion is
+
+$$
+\exists n , ( . \mathsf{induced} \thinspace k , 0 ) \in \mathsf{curvePower} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_curvePower
+    (k : ℕ) :
+    ∃ n, (.induced k, 0) ∈ curvePower n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GammaFactors"]
+    m2["Tempered"]
+    m3["KernelMoments"]
+    m4["TraceHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Parameters.Basic](../Basic.lean) · [Archimedean.GammaFactors](GammaFactors.lean) · [Archimedean.Tempered](Tempered.lean) · [Archimedean.KernelMoments](KernelMoments.lean) · [Parameters.TraceHypotheses](../TraceHypotheses.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTate | 3 | [Archimedean/Main](Main.lean) → [HodgeTate/Main](../../HodgeTate/Main.lean) |
 | Main.lean | 1 | [Archimedean/Main](Main.lean) → [Parameters/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

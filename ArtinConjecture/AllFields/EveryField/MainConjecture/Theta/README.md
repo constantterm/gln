@@ -16,17 +16,49 @@ One exit from this directory is [Patching](Patching.lean), imported by [EveryFie
 
 [Theta/Patching](Patching.lean) → [MainConjecture/Theta](../Theta.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Patching.lean](Patching.lean#L207) at line 207
+## Statement of `exists_ofQ`
 
-~~~lean
-theorem step {Θ} (h : 𝔬.patchedTheta.IsSys 𝔣 θ Θ) {x : MatRep F.G (Fin (n + 1)) R} (hx : ∀ v ∉ S.primes, H v = (x (frob v)).charpolyRev)
-~~~
+In this directory, [Theta.Dictionary](Dictionary.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dictionary.lean](Dictionary.lean#L104) at line 104
+- $( h : v . \mathsf{place} . \mathsf{IsFixed} )$
 
-~~~lean
-theorem cls_terms {c : ThetaCoefficientIndex F} {c'} (h : c.Terms c') : ∀ᶠ m in NatHyperfilter, ∀ a, 𝔫.limCl (c' m).S (fun _ => a) / (c' m).g ∈ (c' m).U ↔ cls 𝔫 c.U m a = c.g := by
-~~~
+The conclusion is
+
+$$
+\exists P , v = F . \mathsf{prime} \thinspace ( . \mathsf{ofQ} \thinspace p \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofQ
+    (h : v.place.IsFixed) :
+    ∃ P, v = F.prime (.ofQ p P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["Dictionary"]
+    m2["ThetaDefs"]
+    m3["Euler"]
+    m4["Patching"]
+    m5["FaceUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainConjecture.Limit](../Limit.lean) · [Theta.Dictionary](Dictionary.lean) · [MainConjecture.ThetaDefs](../ThetaDefs.lean) · [Limit.Euler](../Limit/Euler.lean) · [Theta.Patching](Patching.lean) · [Theta.FaceUnit](../Propagation/Theta/FaceUnit.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Operators | 5 | [Theta/Existence](Existence.lean) → [ExplicitUnit/Interpolation](../../Operators/RankOneMainConjecture/ExplicitUnit/Interpolation.lean) |
 | RankInduction | 5 | [Theta/Patching](Patching.lean) → [ModulusChange/EulerNormRelation](../../RankInduction/Purity/ModulusChange/EulerNormRelation.lean) |
 | Analysis | 4 | [Theta/Dictionary](Dictionary.lean) → [BoundedChains/WildIdeles](../../Analysis/MatrixCoefficients/BoundedChains/WildIdeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

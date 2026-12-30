@@ -16,17 +16,53 @@ One exit from this directory is [InducedConstituents](InducedConstituents.lean),
 
 [SelbergMembership/InducedConstituents](InducedConstituents.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedConstituents.lean](InducedConstituents.lean#L58) at line 58
+## Statement of `strip`
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → NumberFieldPlaces.St_up → GodementJacquet.St_fib → RecurrencesAndSeparation.PlacesOverLevelProperties → SatakeUniqueness.SatakeParametersUnique₂ → Ex…
-~~~
+In this subtree, [Class.Main](Class/Main.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Class/Main.lean](Class/Main.lean#L36) at line 36
+- $( G : \mathbb{C} \to \mathbb{C} )$
 
-~~~lean
-theorem main : WhittakerExponentBound.St_cL → RecurrencesAndSeparation.St_fs → RationalPlaces.RationalPlacesAndJacobiSymbol → EulerProductPoles.St_eul → SelbergMembership.FiniteOrderOfFiniteOrderInStrip…
-~~~
+- $( \mathsf{hd} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace G )$
+
+- $( \mathsf{h3} : G \thinspace 3 \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{C} , 0 \lt s . \mathsf{re} \land s . \mathsf{re} \lt 1 \land G \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma strip
+    (G : ℂ → ℂ)
+    (hd : Differentiable ℂ G)
+    (h3 : G 3 ≠ 0) :
+    ∃ s : ℂ, 0 < s.re ∧ s.re < 1 ∧ G s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirichletSeries"]
+    m1["Main"]
+    m2["EulerProductOverPrimes"]
+    m3["FunctionalEquation"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Class.DirichletSeries](Class/DirichletSeries.lean) · [Class.Main](Class/Main.lean) · [Class.EulerProductOverPrimes](Class/EulerProductOverPrimes.lean) · [Class.FunctionalEquation](Class/FunctionalEquation.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Subdirectories
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 9 | [Class/Main](Class/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | GammaPoleCount | 1 | [CuspForm/EulerFactors](CuspForm/EulerFactors.lean) → [GammaPoleCount/PartialLFunctionIdentity](../GammaPoleCount/PartialLFunctionIdentity.lean) |
 | NumberFields | 1 | [SelbergMembership/InducedConstituents](InducedConstituents.lean) → [WeilForms/IdeleClassGroups](../../NumberFields/ClassFieldTheory/WeilForms/IdeleClassGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

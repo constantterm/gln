@@ -16,17 +16,50 @@ One exit from this directory is [SmoothRegular](SmoothRegular.lean), imported by
 
 [Coordinates/SmoothRegular](SmoothRegular.lean) → [ProperCorrespondences/HironakaChowLemma](../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmoothRegular.lean](SmoothRegular.lean#L826) at line 826
+## Statement of `vanishesAlong_iff`
 
-~~~lean
-theorem smoothRegular_isOpen_irreducibleComponent {X : Scheme.{u}} {k : Type u} [Field k]
-~~~
+In this directory, [Coordinates.SNC](SNC.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SNCEmpty.lean](SNCEmpty.lean#L26) at line 26
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem coordinates_lemma29 {X : Scheme.{u}} {k : Type u} [Field k]
-~~~
+- $( I \thinspace J : X . \mathsf{IdealSheafData} )$
+
+The conclusion is
+
+$$
+\mathsf{VanishesAlong} \thinspace I \thinspace J \leftrightarrow I \le J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vanishesAlong_iff
+    {X : Scheme.{u}}
+    (I J : X.IdealSheafData) :
+    VanishesAlong I J ↔ I ≤ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SNC"]
+    m2["SNCEmpty"]
+    m3["SmoothRegular"]
+    m4["ChartGeom"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Resolution.Statement](../Statement.lean) · [Coordinates.SNC](SNC.lean) · [Coordinates.SNCEmpty](SNCEmpty.lean) · [Coordinates.SmoothRegular](SmoothRegular.lean) · [Coordinates.ChartGeom](ChartGeom.lean)
 
 ## Files here
 
@@ -103,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Derivations | 62 | [Coordinates/ChartAlgebra](ChartAlgebra.lean) → [Derivations/SmoothDerivBaseChange](../Derivations/SmoothDerivBaseChange.lean) |
 | MaximalContact | 44 | [Coordinates/ChartPairIncidence](ChartPairIncidence.lean) → [MaximalContact/MaxContactEtaleUnique](../MaximalContact/MaxContactEtaleUnique.lean) |
 | Charts | 43 | [Coordinates/ChartGeom](ChartGeom.lean) → [Charts/BlowupSmoothness](../Charts/BlowupSmoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

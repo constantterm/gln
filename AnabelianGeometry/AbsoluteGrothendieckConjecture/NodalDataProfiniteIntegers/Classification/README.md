@@ -16,17 +16,69 @@ One exit from this directory is [DatumExistence](DatumExistence.lean), imported 
 
 [Classification/DatumExistence](DatumExistence.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DatumExistence.lean](DatumExistence.lean#L49) at line 49
+## Statement of `exists_mem_flagStabilizer_proj_eq`
 
-~~~lean
-theorem markedExtensionHasNodalDatum_of_steps (hS : Stab_Cut p) (hV : Crv_Cut p) (hCn : Con_Cut) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₂ p) :
-~~~
+In this directory, [Classification.DatumExistence](DatumExistence.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Instances.lean](Instances.lean#L46) at line 46
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem in_instN (hEx : ProfiniteNodalDatumRealised p) : NodalInstance p := by
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $( \mathsf{hH} : \mathbf{N2} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
+
+- $( \mathsf{hG} : \mathsf{Nod} \thinspace p \thinspace \pi \thinspace x \thinspace g \thinspace G )$
+
+- $( \mathsf{h1} : \mathsf{E1} \thinspace G = \top )$
+
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
+
+- $( \sigma : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `Stab_Cut`, $\mathbf{N2}$ denotes `MarkedSurfaceExtensionHypotheses`.
+
+The conclusion is
+
+$$
+\exists \gamma \in \mathsf{St} \thinspace G \thinspace b , \pi \thinspace \gamma = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_flagStabilizer_proj_eq
+    (hS : Stab_Cut p)
+    (hp : p ≠ 2)
+    (hH : MarkedSurfaceExtensionHypotheses p π α β x)
+    (hG : Nod p π x g G)
+    (h1 : E1 G = ⊤)
+    (b : GraphFlag k n)
+    (σ : Γ) :
+    ∃ γ ∈ St G b, π γ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentOfCocycles"]
+    m1["NodalDataProfiniteIntegers.<br/>Classification.DatumExistence"]
+    m2["VertexCurve"]
+    m3["ChangeOfParameters"]
+    m4["Main"]
+    m5["ClosedProfiniteNodal.<br/>Classification.DatumExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classification.DescentOfCocycles](DescentOfCocycles.lean) · [Classification.DatumExistence](DatumExistence.lean) · [InducedIsomorphisms.VertexCurve](../InducedIsomorphisms/VertexCurve.lean) · [Classification.ChangeOfParameters](ChangeOfParameters.lean) · [NodalDataProfiniteIntegers.Main](../Main.lean) · [Classification.DatumExistence](../../ClosedProfiniteNodal/Classification/DatumExistence.lean)
 
 ## Files here
 
@@ -64,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 4 | [Classification/Instances](Instances.lean) → [Existence/NodalExtensions](../../ClosedProfiniteNodal/Existence/NodalExtensions.lean) |
 | Main.lean | 3 | [Classification/DatumExistence](DatumExistence.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [LemmasTwo/Pa
 
 [Part06/Lemmas](Lemmas.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L33) at line 33
+## Statement of `fillingKeepsWeights_holds`
 
-~~~lean
-theorem fillingKeepsWeights_holds (p : ℕ) [Fact p.Prime] : FillingKeepsWeights p := by
-~~~
+In this directory, [Part06.Lemmas](Lemmas.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $( p : \mathbb{N} )$
 
-~~~lean
-def ForAllLocalPartsOverPlace (n : ℕ) (T : ∀ (K P E E' : Type) [Field K] [CharZero K] [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [Group E] [TopologicalSpace E] [Group E'] [TopologicalSpace E'…
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `FillingKeepsWeights`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fillingKeepsWeights_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    FillingKeepsWeights p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Lemmas"]
+    m2["Part19"]
+    m3["Part06"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Part06.Statements](Statements.lean) · [Part06.Lemmas](Lemmas.lean) · [Part23.Part19](../../LemmasTwo/Part23/Part19.lean) · [LemmasPart15.Part06](../../LemmasTwo/SectionTwo/LemmasPart15/Part06.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 2 | [Part06/Lemmas](Lemmas.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

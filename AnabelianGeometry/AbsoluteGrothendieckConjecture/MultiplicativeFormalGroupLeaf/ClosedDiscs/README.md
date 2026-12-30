@@ -16,17 +16,47 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [ClosedDiscs/Substitution](Substitution.lean) → [DifferenceQuotients/Operators](../../SenOperatorRankOne/DifferenceQuotients/Operators.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L110) at line 110
+## Statement of `single_fin_one_inj`
 
-~~~lean
-theorem subst_isom (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (g g' : MvPowerSeries (Fin 1) Cp)
-~~~
+In this directory, [ClosedDiscs.ActionContinuity](ActionContinuity.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionIsometry.lean](ActionIsometry.lean#L83) at line 83
+- $( m \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem tate_binomial_mul_formalAction_mem_and_gaussNorm_le (P : discreteValuedGaloisData p Cp G) (σ : G) (c : ℤ_[p]) (r : ℝ) (hr0 : 0 ≤ r)
-~~~
+The conclusion is
+
+$$
+( \mathsf{single} \thinspace ( 0 : \mathsf{Fin} \thinspace 1 ) \thinspace m = \mathsf{single} \thinspace 0 \thinspace n ) \leftrightarrow m = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_fin_one_inj
+    (m n : ℕ) :
+    (single (0 : Fin 1) m = single 0 n) ↔ m = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionIsometry"]
+    m1["ActionContinuity"]
+    m2["GaussNorms"]
+    m3["VectorNorms"]
+    m4["TwoClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedDiscs.ActionIsometry](ActionIsometry.lean) · [ClosedDiscs.ActionContinuity](ActionContinuity.lean) · [TwistedRankOneModule.GaussNorms](../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) · [DifferenceQuotients.VectorNorms](../../SenOperatorRankOne/DifferenceQuotients/VectorNorms.lean) · [AnalyticConditions.TwoClasses](../AnalyticConditions/TwoClasses.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateRankTwoLattice | 2 | [ClosedDiscs/ActionContinuity](ActionContinuity.lean) → [TwistedRankOneModule/GaussNorms](../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) |
 | RestrictionMaps | 2 | [ClosedDiscs/Estimates](Estimates.lean) → [RestrictionMaps/TateAlgebraImage](../RestrictionMaps/TateAlgebraImage.lean) |
 | AnalyticConditions | 1 | [ClosedDiscs/ActionContinuity](ActionContinuity.lean) → [AnalyticConditions/TwoClasses](../AnalyticConditions/TwoClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussianModel/Va
 
 [Rank/Defs](Defs.lean) → [Varieties/Defs](../../Varieties/Defs.lean) → [Pascal/Field](../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `moduleDim_eq_zero_iff_realDim_nonpos`
 
-~~~lean
-class FinDim (M : Type) [AddCommGroup M] [Module R M] : Prop where
-~~~
+In this directory, [Rank.RealDimension](RealDimension.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L93) at line 93
+- $[ \mathsf{FinDim} \thinspace R \thinspace M ]$
 
-~~~lean
-theorem eq (fin : ℓ R ≠ ⊤) : ℓ M = ℓ R * moduleLength R M := by
-~~~
+The conclusion is
+
+$$
+\mathsf{moduleLength} \thinspace R \thinspace M = 0 \leftrightarrow \mathsf{rdim} \thinspace R \thinspace M \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moduleDim_eq_zero_iff_realDim_nonpos
+    [FinDim R M] :
+    moduleLength R M = 0 ↔ rdim R M ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RealDimension"]
+    m2["Comparability"]
+    m3["Solutions"]
+    m4["GradedDimension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rank.Defs](Defs.lean) · [Rank.RealDimension](RealDimension.lean) · [Rank.Comparability](Comparability.lean) · [Germ.Solutions](../../Varieties/Germ/Solutions.lean) · [CycleClasses.GradedDimension](../../Varieties/CycleClasses/GradedDimension.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericBundles | 7 | [Rank/Main](Main.lean) → [CorankLimits/Pencil](../GenericBundles/CorankLimits/Pencil.lean) |
 | Classes | 6 | [Rank/Induced](Induced.lean) → [BaseChange/Induced](../Classes/BaseChange/Induced.lean) |
 | Window | 5 | [Rank/GenericOperator](GenericOperator.lean) → [Window/Point](../Window/Point.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

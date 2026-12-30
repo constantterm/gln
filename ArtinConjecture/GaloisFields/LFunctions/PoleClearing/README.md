@@ -16,17 +16,45 @@ One exit from this directory is [IndependenceSymmetry](IndependenceSymmetry.lean
 
 [PoleClearing/IndependenceSymmetry](IndependenceSymmetry.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependenceSymmetry.lean](IndependenceSymmetry.lean#L313) at line 313
+## Statement of `y_pos_and_le`
 
-~~~lean
-theorem clearsLin_holds : ClearsLin := by
-~~~
+In this directory, [PoleClearing.FirstBlockClearing](FirstBlockClearing.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BadPairing.lean](BadPairing.lean#L28) at line 28
+- $( c : \mathsf{Consts} )$
 
-~~~lean
-theorem badPair_holds : BadPair := by
-~~~
+The conclusion is
+
+$$
+0 \lt c . y \land c . y \le 1 / 20
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y_pos_and_le
+    (c : Consts) :
+    0 < c.y ∧ c.y ≤ 1 / 20
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClearingTheorem"]
+    m1["FirstBlockClearing"]
+    m2["Main"]
+    m3["ReductionToHighRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PoleClearing.ClearingTheorem](ClearingTheorem.lean) · [PoleClearing.FirstBlockClearing](FirstBlockClearing.lean) · [PoleClearing.Main](Main.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClearingPolynomial | 1 | [PoleClearing/IndependenceSymmetry](IndependenceSymmetry.lean) → [ClearingPolynomial/LineBound](../ClearingPolynomial/LineBound.lean) |
 | Continuation | 1 | [PoleClearing/IndependenceSymmetry](IndependenceSymmetry.lean) → [Continuation/DivisionOnCircles](../Continuation/DivisionOnCircles.lean) |
 | JointContinuation | 1 | [PoleClearing/IndependenceSymmetry](IndependenceSymmetry.lean) → [JointContinuation/WeightedDecay](../JointContinuation/WeightedDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

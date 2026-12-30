@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Chart/Main](Main.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `mem_J`
 
-~~~lean
-theorem exists_atlas {D : List C.Node} {𝔖 : Setup G 𝔊 (D ++ D.reverse)} [𝔖.Wide] {E : Embedding 𝔖} (M : E.Moduli) (ne : D ≠ []) {ξ} (h : G.Contracts ξ) {K : ℕ}
-~~~
+In this directory, [Chart.SmoothHull](SmoothHull.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentInjective.lean](TangentInjective.lean#L78) at line 78
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem immersion (a : R →ₐ[𝔊.k] 𝔊.k[ε]) (unit : ∀ c, (a c).fst ≠ 0 → IsUnit c) (J : ∀ r ∈ x.J, (a r).fst = 0)
-~~~
+The conclusion is
+
+$$
+r \in J \thinspace f \leftrightarrow \mathsf{IsNilpotent} \thinspace ( \mathsf{proj} \thinspace f \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J
+    {r} :
+    r ∈ J f ↔ IsNilpotent (proj f r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Plucker"]
+    m1["SmoothHull"]
+    m2["PBases"]
+    m3["SectionValues"]
+    m4["ConeShtuka"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BottSamelson.Plucker](../../BottSamelson/Plucker.lean) · [Chart.SmoothHull](SmoothHull.lean) · [Foliations.PBases](../../../Ramanujan/Tube/FormalScheme/Foliations/PBases.lean) · [Chart.SectionValues](SectionValues.lean) · [Chart.ConeShtuka](ConeShtuka.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceBound | 5 | [Chart/Main](Main.lean) → [TraceBound/SpectralGap](../../TraceBound/SpectralGap.lean) |
 | AmbientVariety | 2 | [Chart/TangentInjective](TangentInjective.lean) → [LinearShtukas/Main](../../AmbientVariety/LinearShtukas/Main.lean) |
 | Main.lean | 1 | [Chart/Main](Main.lean) → [ShtukaModuli/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

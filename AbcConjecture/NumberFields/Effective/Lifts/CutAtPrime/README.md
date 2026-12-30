@@ -16,11 +16,52 @@ One exit from this directory is [BoxSizes](BoxSizes.lean), imported by [Effectiv
 
 [CutAtPrime/BoxSizes](BoxSizes.lean) → [Lifts/CutAtPrime](../CutAtPrime.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoxSizes.lean](BoxSizes.lean#L55) at line 55
+## Statement of `T_4n`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.ev_sizes_LocalCut (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
-~~~
+In a related module on the import path, [Lifts.Scale](../Scale.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbb{R} )$
+
+- $[ \mathsf{hx} : \mathsf{Bd} \thinspace x ]$
+
+The conclusion is
+
+$$
+4 \cdot n \cdot x \le \mathsf{LiftLevel} . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_4n
+    (x : ℝ)
+    [hx : Bd x] :
+    4 * n * x ≤ LiftLevel.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["BoxSizes"]
+    m2["BoxShifts"]
+    m3["Stability"]
+    m4["CutAtPrime"]
+    m5["PrimeCounting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Lifts.Scale](../Scale.lean) · [CutAtPrime.BoxSizes](BoxSizes.lean) · [CutAtOnePrime.BoxShifts](../../../../Foundations/JetTheory/Lifts/CutAtOnePrime/BoxShifts.lean) · [CutAtOnePrime.Stability](../../../../Foundations/JetTheory/Lifts/CutAtOnePrime/Stability.lean) · [Lifts.CutAtPrime](../CutAtPrime.lean) · [Lifts.PrimeCounting](../../../../Foundations/JetTheory/Lifts/PrimeCounting.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CutAtPrime.lean | 1 | [CutAtPrime/BoxSizes](BoxSizes.lean) → [Lifts/CutAtPrime](../CutAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

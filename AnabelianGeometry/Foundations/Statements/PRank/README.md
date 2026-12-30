@@ -16,17 +16,49 @@ One exit from this directory is [Cartier](Cartier.lean), imported by [Curves/Kum
 
 [PRank/Cartier](Cartier.lean) → [KummerRelation/SingleFieldStatements](../../Curves/KummerRelation/SingleFieldStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cartier.lean](Cartier.lean#L8) at line 8
+## Statement of `rhZ_zero`
 
-~~~lean
-def PicTorsionCardEqCartierFixed : Prop := ∀ (p : ℕ) (k F : Type) [Field k] [IsAlgClosed k] [CharP k p]
-~~~
+In a related module on the import path, [PRank.CartierFixedForms](../../Curves/PRank/CartierFixedForms.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionClassNumbers.lean](TorsionClassNumbers.lean#L8) at line 8
+- $( l : \mathbb{N} )$
 
-~~~lean
-def ClassNumberNormPowMultiple : Prop := ∀ (X : Type) (τ : Equiv.Perm X) (P0 : X) (Pr : AddSubgroup (X →₀ ℤ))
-~~~
+The conclusion is
+
+$$
+\mathsf{rhZ} \thinspace l \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rhZ_zero
+    (l : ℕ) :
+    rhZ l 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartierFixedForms"]
+    m1["Cartier"]
+    m2["SingleFieldStatements"]
+    m3["Statements"]
+    m4["GenusFromTorsion"]
+    m5["FormsCartierOperator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[PRank.CartierFixedForms](../../Curves/PRank/CartierFixedForms.lean) · [PRank.Cartier](Cartier.lean) · [KummerRelation.SingleFieldStatements](../../Curves/KummerRelation/SingleFieldStatements.lean) · [CartierInjectivity.Statements](../../Curves/CartierInjectivity/Statements.lean) · [PRankTower.GenusFromTorsion](../../Curves/PRankTower/GenusFromTorsion.lean) · [OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 16 | [PRank/Cartier](Cartier.lean) → [KummerRelation/SingleFieldStatements](../../Curves/KummerRelation/SingleFieldStatements.lean) |
 | FundamentalGroups | 1 | [PRank/TorsionClassNumbers](TorsionClassNumbers.lean) → [TowerPlaces/Statement](../../FundamentalGroups/TowerPlaces/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

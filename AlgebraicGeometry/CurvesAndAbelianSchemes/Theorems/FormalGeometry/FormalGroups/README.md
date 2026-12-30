@@ -16,17 +16,47 @@ One exit from this directory is [GroupLawOfFunctor](GroupLawOfFunctor.lean), imp
 
 [FormalGroups/GroupLawOfFunctor](GroupLawOfFunctor.lean) → [NeronModels/JacobianFormalGroupKernelOfReduction](../../AbelianVarieties/NeronModels/JacobianFormalGroupKernelOfReduction.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupLawOfFunctor.lean](GroupLawOfFunctor.lean#L849) at line 849
+## Statement of `constantCoeff_homSeries`
 
-~~~lean
-theorem MvFormalGroup.existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
-~~~
+In this directory, [FormalGroups.HomOfNaturalTransformation](HomOfNaturalTransformation.lean#L534) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomOfNaturalTransformation.lean](HomOfNaturalTransformation.lean#L664) at line 664
+- $( i : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem MvFormalGroup.existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{homSeries} \thinspace t \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_homSeries
+    (i : Fin h) :
+    constantCoeff (homSeries t i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["HomOfNatural<br/>Transformation"]
+    m2["Statements"]
+    m3["Points"]
+    m4["JacobianFormalGroup<br/>KernelOfReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FormalGroups.HomOfNaturalTransformation](HomOfNaturalTransformation.lean) · [Compatibility.Statements](../../../../../ForMathlib/Compatibility/Statements.lean) · [FormalGroup.Points](../../../Definitions/FormalGroup/Points.lean) · [NeronModels.JacobianFormalGroupKernelOfReduction](../../AbelianVarieties/NeronModels/JacobianFormalGroupKernelOfReduction.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [FormalGroups/GroupLawOfFunctor](GroupLawOfFunctor.lean) → [NeronModels/JacobianFormalGroupKernelOfReduction](../../AbelianVarieties/NeronModels/JacobianFormalGroupKernelOfReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

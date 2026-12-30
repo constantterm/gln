@@ -16,17 +16,65 @@ One exit from this directory is [PointsFromChains](PointsFromChains.lean), impor
 
 [IntegralTraces/PointsFromChains](PointsFromChains.lean) → [NonabelianHondaTate/HomologyForm](../../Adeles/NonabelianHondaTate/HomologyForm.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointsFromChains.lean](PointsFromChains.lean#L233) at line 233
+## Statement of `posWords_six`
 
-~~~lean
-theorem pointsFromIntegralTraces_of_parts (hCh : PosChainsLeaf) (hFa : PosFamLeaf) (hR : PosRamseyLeaf) (hS : PosSuppLeaf)
-~~~
+In this directory, [IntegralTraces.FewLetterChanges](FewLetterChanges.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordMeasures.lean](WordMeasures.lean#L37) at line 37
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-theorem posMid (hR : PosRamseyLeaf) (hS : PosSuppLeaf) (hW1 : LogarithmicLetterChanges)
-~~~
+- $( \mathsf{hB} : \mathbf{N2} )$
+
+- $( \mathsf{Sg} : \mathsf{Type} )$
+
+- $[ \mathsf{DecidableEq} \thinspace \mathsf{Sg} ]$
+
+- $( L : ( K : \mathbb{N} ) \to \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace K \to \mathsf{Sg} ) )$
+
+- $( C : \mathbb{N} )$
+
+- $( h : \mathsf{PosWordsHyp} \thinspace \mathsf{Sg} \thinspace L \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `LogarithmicLetterChanges`, $\mathbf{N2}$ denotes `PosWordsSixLeaf`.
+
+The conclusion is
+
+$$
+\forall w \in L \thinspace 6 , \neg ( w \thinspace 0 \ne w \thinspace 1 \land w \thinspace 2 \ne w \thinspace 3 \land w \thinspace 4 \ne w \thinspace 5 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posWords_six
+    (hA : LogarithmicLetterChanges)
+    (hB : PosWordsSixLeaf)
+    (Sg : Type)
+    [DecidableEq Sg]
+    (L : (K : ℕ) → Finset (Fin K → Sg))
+    (C : ℕ)
+    (h : PosWordsHyp Sg L C) :
+    ∀ w ∈ L 6, ¬ (w 0 ≠ w 1 ∧ w 2 ≠ w 3 ∧ w 4 ≠ w 5)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FewLetterChanges"]
+    m1["PointsFromChains"]
+    m2["WordMeasures"]
+    m3["HomologyForm"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[IntegralTraces.FewLetterChanges](FewLetterChanges.lean) · [IntegralTraces.PointsFromChains](PointsFromChains.lean) · [IntegralTraces.WordMeasures](WordMeasures.lean) · [NonabelianHondaTate.HomologyForm](../../Adeles/NonabelianHondaTate/HomologyForm.lean)
 
 ## Files here
 
@@ -55,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Adeles | 1 | [IntegralTraces/PointsFromChains](PointsFromChains.lean) → [NonabelianHondaTate/HomologyForm](../../Adeles/NonabelianHondaTate/HomologyForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

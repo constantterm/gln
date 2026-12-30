@@ -16,17 +16,49 @@ One exit from this directory is [SenOperatorExistence/Main](SenOperatorExistence
 
 [SenOperatorExistence/Main](SenOperatorExistence/Main.lean) → [WeightOneNotAlone/Main](../HomologyCharacter/WeightOneNotAlone/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SenOperatorExistence/Main.lean](SenOperatorExistence/Main.lean#L14) at line 14
+## Statement of `base_main_of_atEveryPrime`
 
-~~~lean
-theorem ext_main_atEveryPrime : SenOperatorOnFunctionsExistsAtEveryPrime p := by
-~~~
+In this subtree, [CosetEigenvectors.Main](CosetEigenvectors/Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFunctions/Naturality.lean](FiniteFunctions/Naturality.lean#L13) at line 13
+- $( \mathsf{hMAG} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem senOperatorEquivariance_holds_atEveryPrime : SenOperatorEquivarianceAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `MagnusExpansion`.
+
+The conclusion is
+
+$$
+\mathsf{BaseStep}_{2} \mathsf{AtEveryPrime} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_main_of_atEveryPrime
+    (hMAG : MagnusExpansion p) :
+    BaseStep₂AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["Main"]
+    m2["Coset"]
+    m3["TwistedDiagonalisation"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](DerivativeOnFunctions.lean) · [CosetEigenvectors.Main](CosetEigenvectors/Main.lean) · [CosetEigenvectors.Coset](CosetEigenvectors/Coset.lean) · [CosetEigenvectors.TwistedDiagonalisation](CosetEigenvectors/TwistedDiagonalisation.lean) · [Assembly.Part01](Assembly/Part01.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 6 | [FiniteFunctions/FunctionAlgebra](FiniteFunctions/FunctionAlgebra.lean) → [WeightOneNotAlone/Main](../HomologyCharacter/WeightOneNotAlone/Main.lean) |
 | DeterminantFactorization | 3 | [Assembly/Part01](Assembly/Part01.lean) → [WeightDecompositionBounds/WeightOneBound](../DeterminantFactorization/WeightDecompositionBounds/WeightOneBound.lean) |
 | InnerNilpotentPart | 2 | [Assembly/Part01](Assembly/Part01.lean) → [DerivativeBasics/FreeGroupCocycles](../InnerNilpotentPart/DerivativeBasics/FreeGroupCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

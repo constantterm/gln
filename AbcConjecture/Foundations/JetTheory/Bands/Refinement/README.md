@@ -16,17 +16,47 @@ One exit from this directory is [Curve](Curve.lean), imported by [JetTheory/Band
 
 [Refinement/Curve](Curve.lean) → [Bands/Refinement](../Refinement.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L38) at line 38
+## Statement of `mem_elements_bot`
 
-~~~lean
-theorem curve_refine (hM : M.mass = 1) {α α' : M.F} (h : Fil.Opp α α') (ϱ f : ℕ) (b : Curve M) {t : ℝ≥0} (ht : t ≠ 0)
-~~~
+In this directory, [Refinement.Tiles](Tiles.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subbundle.lean](Subbundle.lean#L79) at line 79
+- $\lbrace w : M . W \rbrace$
 
-~~~lean
-theorem subbundle_gradedFiber_refine (ϱ f : ℕ) {X : Subbundle₂ M} (hX : X.FinDeg) {η : ℝ} (hη : 0 < η) :
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{el} \thinspace ( \bot : M . \mathsf{Sub} \thinspace \mathsf{Unit} ) \leftrightarrow w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_elements_bot
+    {w : M.W} :
+    w ∈ el (⊥ : M.Sub Unit) ↔ w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elements"]
+    m1["Tiles"]
+    m2["Endomorphisms"]
+    m3["GradedSubbundleFiber"]
+    m4["LevelSetCuts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DefinableSubmodules.Elements](../../../Preliminaries/DefinableSubmodules/Elements.lean) · [Refinement.Tiles](Tiles.lean) · [DefinableSubmodules.Endomorphisms](../../../Preliminaries/DefinableSubmodules/Endomorphisms.lean) · [HarderNarasimhan.GradedSubbundleFiber](../../../HarderNarasimhan/GradedSubbundleFiber.lean) · [Refinement.LevelSetCuts](LevelSetCuts.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Refinement.lean | 1 | [Refinement/Curve](Curve.lean) → [Bands/Refinement](../Refinement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

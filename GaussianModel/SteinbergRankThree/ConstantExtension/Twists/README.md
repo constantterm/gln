@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantExtensio
 
 [Twists/Main](Main.lean) → [SmallField/PrimeImages](../SmallField/PrimeImages.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `sat_eq`
 
-~~~lean
-theorem exists_twists {L K : Lin} [World L] [Sheaves L] [Places L] [World K] {M : SubField L} {j : PartialFieldEmb M K} {P : Type} [Countable P] [Infinite P]
-~~~
+In this directory, [Twists.Sheaves](Sheaves.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [FunctionsOnPlaces.lean](FunctionsOnPlaces.lean#L138) at line 138
+The conclusion is
 
-~~~lean
-theorem exists_multiples (k : KeepsHeights j) (packs : (M ⊓ constants L).HasPackings) (swaps : (M ⊓ constants L).Swaps M) (p : 0 ≤ J) (h : ∀ t : ℝ, Signed M (t • J)) :
-~~~
+$$
+\mathsf{Same} \thinspace k \thinspace F \thinspace F^{\prime} \to \mathsf{sat} \thinspace F^{\prime} = j \thinspace ( \mathsf{sat} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sat_eq :
+    Same k F F' → sat F' = j (sat F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["Sheaves"]
+    m2["Statement"]
+    m3["FunctionsOnPlaces"]
+    m4["Maps"]
+    m5["ProportionalOrders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaves.MonoidAction](../../../Foundations/Sheaves/MonoidAction.lean) · [Twists.Sheaves](Sheaves.lean) · [ConstantExtension.Statement](../Statement.lean) · [Twists.FunctionsOnPlaces](FunctionsOnPlaces.lean) · [Lattice.Maps](../../../LanglandsGroup/Lattice/Maps.lean) · [Orders.ProportionalOrders](../../GaussPoints/Place/Primes/Orders/ProportionalOrders.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 2 | [Twists/FunctionsOnPlaces](FunctionsOnPlaces.lean) → [PrimeDivisors/DivisorImage](../../../LanglandsGroup/PrimeDivisors/DivisorImage.lean) |
 | GaussPoints | 1 | [Twists/Sheaves](Sheaves.lean) → [Orders/ProportionalOrders](../../GaussPoints/Place/Primes/Orders/ProportionalOrders.lean) |
 | SmallField | 1 | [Twists/Main](Main.lean) → [SmallField/PrimeImages](../SmallField/PrimeImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

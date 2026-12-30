@@ -16,17 +16,45 @@ One exit from this directory is [OperatorProducts](OperatorProducts.lean), impor
 
 [IwahoriHecke/OperatorProducts](OperatorProducts.lean) → [TaylorWilesLevel/TameSums](../TaylorWilesLevel/TameSums.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorProducts.lean](OperatorProducts.lean#L1343) at line 1343
+## Statement of `blockUnipotent_zero`
 
-~~~lean
-theorem tr_iff [Fintype Δ] [Finite A] [Fintype (I ⧸ TameTaylorWilesSystems.cap I K1 1)] (𝔠 : Ideal A) {x : N} (hx : x ∈ fixedVectors₂ ρ K1) :
-~~~
+In this directory, [IwahoriHecke.RelationsAndIntertwiners](RelationsAndIntertwiners.lean#L848) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalPermutation.lean](DiagonalPermutation.lean#L1313) at line 1313
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem iwahoriPowerModuleEquiv_symm_mem_of_mem_smul (𝔠 : Ideal A) (v : IwahoriPowerFixed ρ M) (hv : (v : N) ∈ 𝔠.map a • fixedVectors₂ ρ (IwahoriPowerSubgroupPi w m M)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{upG} \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace m \to K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockUnipotent_zero
+    (j : ℕ) :
+    upG j (0 : Fin m → Fin m → K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationsAndIntertwiners"]
+    m1["RelationsFrom<br/>Invertibility"]
+    m2["BlockIdempotentChain"]
+    m3["LocalIwahoriData"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[IwahoriHecke.RelationsAndIntertwiners](RelationsAndIntertwiners.lean) · [IwahoriHecke.RelationsFromInvertibility](RelationsFromInvertibility.lean) · [ParahoricLevel.BlockIdempotentChain](../ParahoricLevel/BlockIdempotentChain.lean) · [LimitPoints.LocalIwahoriData](../../Families/LimitPoints/LocalIwahoriData.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [IwahoriHecke/IwahoriSubgroup](IwahoriSubgroup.lean) → [IwahoriCongruence/Main](../../GaloisRepresentations/IwahoriCongruence/Main.lean) |
 | TaylorWilesLevel | 9 | [IwahoriHecke/OperatorProducts](OperatorProducts.lean) → [TaylorWilesLevel/TameSums](../TaylorWilesLevel/TameSums.lean) |
 | Families | 8 | [IwahoriHecke/RelationsAndIntertwiners](RelationsAndIntertwiners.lean) → [LimitPoints/LocalIwahoriData](../../Families/LimitPoints/LocalIwahoriData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

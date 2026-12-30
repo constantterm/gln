@@ -16,17 +16,48 @@ One exit from this directory is [ChartCoefficient](ChartCoefficient.lean), impor
 
 [RieszWeakDirichlet/ChartCoefficient](ChartCoefficient.lean) → [Jacobian/RieszWeakDirichlet](../RieszWeakDirichlet.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChartCoefficient.lean](ChartCoefficient.lean#L75) at line 75
+## Statement of `mem_source_base`
 
-~~~lean
-theorem bounded_baseCoeff_zero_one {S : Surf} {b : S.C → ℂ} (h : ∀ P, S.SurfaceContDiffAt 0 0 1 b P) :
-~~~
+In this directory, [RieszWeakDirichlet.ChartCoefficient](ChartCoefficient.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyIntegrable.lean](LocallyIntegrable.lean#L9) at line 9
+- $( S : \mathsf{Surf} )$
 
-~~~lean
-theorem locallyIntegrableOn_pull {S : Surf} {a : S.C → ℂ}
-~~~
+- $( P : S . C )$
+
+The conclusion is
+
+$$
+P \in ( \mathsf{chartAt} \thinspace \mathbb{C} \thinspace ( S . \mathsf{base} \thinspace P ) ) . \mathsf{source}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_source_base
+    (S : Surf)
+    (P : S.C) :
+    P ∈ (chartAt ℂ (S.base P)).source
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["ChartCoefficient"]
+    m2["Statements"]
+    m3["RieszWeakDirichlet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.Corollaries](../../Curve/Corollaries.lean) · [RieszWeakDirichlet.ChartCoefficient](ChartCoefficient.lean) · [Jacobian.Statements](../Statements.lean) · [Jacobian.RieszWeakDirichlet](../RieszWeakDirichlet.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RieszWeakDirichlet.lean | 3 | [RieszWeakDirichlet/ChartCoefficient](ChartCoefficient.lean) → [Jacobian/RieszWeakDirichlet](../RieszWeakDirichlet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Units/GeometricA
 
 [GaussDworkTraceFormula/Main](Main.lean) → [GeometricArrays/ClosureProperties](../GeometricArrays/ClosureProperties.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `exists_theta`
 
-~~~lean
-theorem geo_moment (hπ : π ^ (p - 1) = -p) : Geo fun n : ℕ => (n.factorial : ℂ_[p]) / (-π) ^ n := by
-~~~
+In this directory, [GaussDworkTraceFormula.SplittingFunction](SplittingFunction.lean#L75) gives the following theorem. Section variables and instances remain in scope.
 
-From [SplittingFunction.lean](SplittingFunction.lean#L119) at line 119
+The conclusion is
 
-~~~lean
-theorem hasSum_moment (k a : ℕ) (hk : a + k + 1 = q) : HasSum (fun j => coeff (q * j + a) θ * moment π j) (q * moment π k) := by
-~~~
+$$
+\exists \theta , \mathsf{Over} \thinspace \theta \land \theta \cdot \mathsf{expand} \thinspace p \thinspace ( \mathsf{NeZero} . \mathsf{ne} \thinspace p ) \thinspace ( \mathsf{expo} \thinspace \pi ) = \mathsf{expo} \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_theta :
+    ∃ θ, Over θ ∧ θ * expand p (NeZero.ne p) (expo π) = expo π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecayingSeries"]
+    m1["SplittingFunction"]
+    m2["Main"]
+    m3["DworkAutomaton"]
+    m4["ClosureProperties"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaussDworkTraceFormula.DecayingSeries](DecayingSeries.lean) · [GaussDworkTraceFormula.SplittingFunction](SplittingFunction.lean) · [GaussDworkTraceFormula.Main](Main.lean) · [GaussDworkTraceFormula.DworkAutomaton](DworkAutomaton.lean) · [GeometricArrays.ClosureProperties](../GeometricArrays/ClosureProperties.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GeometricArrays | 1 | [GaussDworkTraceFormula/Main](Main.lean) → [GeometricArrays/ClosureProperties](../GeometricArrays/ClosureProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

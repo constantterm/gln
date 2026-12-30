@@ -16,17 +16,49 @@ One exit from this directory is [Constructions](Constructions.lean), imported by
 
 [Dimension/Constructions](Constructions.lean) → [Product/Main](../../Laminations/Product/Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constructions.lean](Constructions.lean#L191) at line 191
+## Statement of `Point.exists_isMax_notMem`
 
-~~~lean
-@[simp] theorem dim_extend : (X.extend K).dim = X.dim := by
-~~~
+In this directory, [Dimension.ClosedPoints](ClosedPoints.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralPosition.lean](GeneralPosition.lean#L106) at line 106
+- $( h : a \notin x . \mathsf{ideal} )$
 
-~~~lean
-theorem exists_regularSeq (M : ι → X.Mod) [∀ j, Module.Finite X.A (M j)] {e : Fin d → X.G} (V : Fin d → Submodule k X.A)
-~~~
+The conclusion is
+
+$$
+\exists y , x \le y \land \mathsf{IsMax} \thinspace y \land a \notin y . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Point.exists_isMax_notMem
+    (h : a ∉ x.ideal) :
+    ∃ y, x ≤ y ∧ IsMax y ∧ a ∉ y.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Catenary"]
+    m1["ClosedPoints"]
+    m2["Constructions"]
+    m3["Ample"]
+    m4["Cone"]
+    m5["LocalSplitting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.Catenary](Catenary.lean) · [Dimension.ClosedPoints](ClosedPoints.lean) · [Variety.Constructions](../Constructions.lean) · [Points.Ample](../Points/Ample.lean) · [Dimension.Cone](Cone.lean) · [Koszul.LocalSplitting](../Koszul/LocalSplitting.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 16 | [Dimension/FlatMaps](FlatMaps.lean) → [Variety/Bertini](../../../Cohomology/Variety/Bertini.lean) |
 | Laminations | 9 | [Dimension/Constructions](Constructions.lean) → [Product/Main](../../Laminations/Product/Main.lean) |
 | Smooth | 9 | [Dimension/Family](Family.lean) → [Smooth/RegularAlong](../Smooth/RegularAlong.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MainTerm/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mem_matchings_iff`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.jMain_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.JMain := by
-~~~
+In this directory, [MainTerm.Assembly](Assembly.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrandBounded.lean](IntegrandBounded.lean#L300) at line 300
+- $\lbrace m \thinspace m^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem leftSideIntegrable_holds : LeftSideIntegrable := by
-~~~
+- $( \pi : \mathsf{Fin} \thinspace m \to \mathsf{Form} \thinspace k )$
+
+- $( \pi^{\prime} : \mathsf{Fin} \thinspace m^{\prime} \to \mathsf{Form} \thinspace k )$
+
+- $( e : \mathsf{Fin} \thinspace m \simeq \mathsf{Fin} \thinspace m^{\prime} )$
+
+The conclusion is
+
+$$
+e \in \mathsf{FormMatchings} \thinspace \pi \thinspace \pi^{\prime} \leftrightarrow \forall a , \pi^{\prime} \thinspace ( e \thinspace a ) = \pi \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_matchings_iff
+    {m m' : ℕ}
+    (π : Fin m → Form k)
+    (π' : Fin m' → Form k)
+    (e : Fin m ≃ Fin m') :
+    e ∈ FormMatchings π π' ↔ ∀ a, π' (e a) = π a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Assembly"]
+    m2["MatchedResidues"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [MainTerm.Assembly](Assembly.lean) · [ConverseTheorem.MatchedResidues](../../Statements/ConverseTheorem/MatchedResidues.lean) · [MainTerm.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MainTerm/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FrameFlip](FrameFlip.lean), imported by [Variet
 
 [Intrinsic/FrameFlip](FrameFlip.lean) → [Pascal/FramedLine](../../../../Varieties/Pascal/FramedLine.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrameFlip.lean](FrameFlip.lean#L94) at line 94
+## Statement of `improve`
 
-~~~lean
-theorem exists_flip (d : Disjoint F.sites G.sites) (p : 0 < M'.scale) (e : ε ∈ Set.Ioc 0 1) (near : |M.scale / M'.scale - 1| ≤ ε) :
-~~~
+In this directory, [Intrinsic.Limit](Limit.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialTerms.lean](PolynomialTerms.lean#L87) at line 87
+- $( e : 0 \lt \eta )$
 
-~~~lean
-theorem blocks_two (n : b ≠ b') (w : ℕ) : blocks d r m b (· + · < w + 4) ⊓ blocks d r m b (w ≤ · + · + 1) ⊓ blocks d r m b' (w ≤ · + · + 1) ≤
-~~~
+The conclusion is
+
+$$
+\exists Y , P . \mathsf{Good} \thinspace \eta \thinspace Y \land \forall \xi , \mathsf{dist} \thinspace ( X \thinspace \xi ) \thinspace ( Y \thinspace \xi ) \le \varepsilon + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem improve
+    (e : 0 < η) :
+    ∃ Y, P.Good η Y ∧ ∀ ξ, dist (X ξ) (Y ξ) ≤ ε + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingRule"]
+    m1["Limit"]
+    m2["TripodRigidity"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Intrinsic.CrossingRule](CrossingRule.lean) · [Intrinsic.Limit](Limit.lean) · [Intrinsic.TripodRigidity](TripodRigidity.lean) · [Intrinsic.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Matching | 1 | [Intrinsic/PolynomialTerms](PolynomialTerms.lean) → [Line/DiagonalMultiples](../Matching/Line/DiagonalMultiples.lean) |
 | Series | 1 | [Intrinsic/UnitPreimages](UnitPreimages.lean) → [Units/PascalLineProjections](../../Series/Units/PascalLineProjections.lean) |
 | Varieties | 1 | [Intrinsic/FrameFlip](FrameFlip.lean) → [Pascal/FramedLine](../../../../Varieties/Pascal/FramedLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

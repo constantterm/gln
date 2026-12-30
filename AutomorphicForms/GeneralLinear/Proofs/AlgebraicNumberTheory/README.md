@@ -16,17 +16,47 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Ge
 
 [AlgebraicNumberTheory/Conjugation](Conjugation.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L10) at line 10
+## Statement of `one_lt_norm`
 
-~~~lean
-theorem main : ComplexConjugationRules := by
-~~~
+In this subtree, [PlaceNorms.PrimePower](PlaceNorms/PrimePower.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlaces.lean](RealPlaces.lean#L7) at line 7
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_real := by
-~~~
+The conclusion is
+
+$$
+1 \lt \mathsf{Ideal} . \mathsf{absNorm} \thinspace v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_norm
+    (v : Pl k) :
+    1 < Ideal.absNorm v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PrimePower"]
+    m2["Part01"]
+    m3["PrimesDividing<br/>PolynomialValues"]
+    m4["LogarithmPowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberFieldPlaces.Statement](../../NumberFieldPlaces/Statement.lean) · [PlaceNorms.PrimePower](PlaceNorms/PrimePower.lean) · [PlaceNorms.Part01](PlaceNorms/Part01.lean) · [Approximation.PrimesDividingPolynomialValues](../EigenvectorFromZeros/Approximation/PrimesDividingPolynomialValues.lean) · [EulerProducts.LogarithmPowerSums](../RankinSelbergIntegrals/EulerProducts/LogarithmPowerSums.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 3 | [PlaceNorms/Part01](PlaceNorms/Part01.lean) → [TemperedLift/ShiftVanishes](../ArchimedeanParameters/TemperedLift/ShiftVanishes.lean) |
 | ConverseTheoremPreliminaries | 3 | [PlaceNorms/Part01](PlaceNorms/Part01.lean) → [SpectralTheory/Simplicity](../ConverseTheoremPreliminaries/SpectralTheory/Simplicity.lean) |
 | EisensteinSums | 3 | [AlgebraicNumberTheory/PlacesAbove](PlacesAbove.lean) → [SatakeMultisets/FiniteOrderQuotient](../EisensteinSums/SatakeMultisets/FiniteOrderQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

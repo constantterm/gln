@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [WangSpecialCase/
 
 [Modules/Main](Main.lean) → [Modules/Main](../../Definite/WangSpecialCase/Modules/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_bump`
 
-~~~lean
-theorem Over.obeys (O : Over K S) (adic : SteinbergRankThree.Picard.Adic O.ext.emb) {α m} (f : O.f = 𝔾c.incl.twist α m) (i : Integrable e) (h : Relates e c)
-~~~
+In this directory, [Modules.ThickDiagonal](ThickDiagonal.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaminationExtensions.lean](LaminationExtensions.lean#L100) at line 100
+- $( c : \mathsf{IsCompact} \thinspace C )$
 
-~~~lean
-theorem tight : Tight S := have _ := O; S.tight
-~~~
+- $( l : C \subseteq \mathsf{interior} \thinspace U )$
+
+The conclusion is
+
+$$
+\exists f : \mathsf{Bump} \thinspace U , \forall u \in C , f . 1 \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bump
+    (c : IsCompact C)
+    (l : C ⊆ interior U) :
+    ∃ f : Bump U, ∀ u ∈ C, f.1 u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalSums"]
+    m1["ThickDiagonal"]
+    m2["MatchingSections"]
+    m3["StarFrame"]
+    m4["LaminationTrees"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Flat.DiagonalSums](Flat/DiagonalSums.lean) · [Modules.ThickDiagonal](ThickDiagonal.lean) · [Modules.MatchingSections](MatchingSections.lean) · [Flat.StarFrame](Flat/StarFrame.lean) · [Modules.LaminationTrees](LaminationTrees.lean)
 
 ## Subdirectories
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 3 | [Flat/DiagonalSums](Flat/DiagonalSums.lean) → [Words/TameVarieties](../../Descent/Words/TameVarieties.lean) |
 | Main.lean | 2 | [Modules/LaminationExtensions](LaminationExtensions.lean) → [Minors/Main](../Main.lean) |
 | AbsoluteConstants | 1 | [Modules/AdicField](AdicField.lean) → [ValuedFields/Adic](../../AbsoluteConstants/ValuedFields/Adic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [LeafWeights/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `intersectionForm_eq_zero_iff_cocycleValues`
 
-~~~lean
-theorem leafWeights_of_leafTranslationRingHom (hl : LogarithmsOnPolynomialFunctions) (s2 : S2) : LeafTranslationRingHom → LA → FiniteOrderZerosOnWalls → RanksBoundedByWeights → LF := leafWeights_of_rank…
-~~~
+In this directory, [LeafWeights.LowestCoefficient](LowestCoefficient.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionsOnFlats.lean](FunctionsOnFlats.lean#L82) at line 82
+- $( w )$
 
-~~~lean
-theorem eq_zero_or_ne_zero_at_general_points (mk : FiniteOrderZerosOnWalls) (hζ : ζ ∈ FiniteOrderCharacters₂ p V) {N : ℕ} (hN : ζ ^ (N + 1) = 1) {x : V → ℂ_[p]} (xB : ∀ b ∈ B, x b = 0) (ev : (V →* ℂ_[p]…
-~~~
+Here $\mathbf{N1}$ denotes `cocycleValuesOnGenerators`.
+
+The conclusion is
+
+$$
+\mathsf{lfM} \thinspace \xi \thinspace w = 0 \leftrightarrow \exists c , \mathbf{N1} \thinspace y \thinspace \Psi \thinspace c = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intersectionForm_eq_zero_iff_cocycleValues
+    (w) :
+    lfM ξ w = 0 ↔ ∃ c, cocycleValuesOnGenerators y Ψ c = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompatiblePairs"]
+    m1["LowestCoefficient"]
+    m2["MemLp"]
+    m3["WeightsAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafWeights.CompatiblePairs](CompatiblePairs.lean) · [LeafWeights.LowestCoefficient](LowestCoefficient.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [LeafWeights.WeightsAtPoint](WeightsAtPoint.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 1 | [LeafWeights/FunctionsOnFlats](FunctionsOnFlats.lean) → [GenericPoint/KernelLifting](../../../InfiniteGeometricImage/WeightsOfLogarithms/GenericPoint/KernelLifting.lean) |
 | Main.lean | 1 | [LeafWeights/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [PoincareSeries](PoincareSeries.lean), imported 
 
 [HaarMeasure/PoincareSeries](PoincareSeries.lean) → [IntersectionForm/CornerMeasure](../CornerMeasure.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PoincareSeries.lean](PoincareSeries.lean#L57) at line 57
+## Statement of `IsTriple.chamber`
 
-~~~lean
-theorem exists_poincareSeries₅ (c : Continuous F) (p : Periodic F) (r : ∀ g, ∀ s ∈ I, F (g, s) = F (g, 1)) :
-~~~
+In this directory, [HaarMeasure.TripleProducts](TripleProducts.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [TopFormsOnFineSets.lean](TopFormsOnFineSets.lean#L148) at line 148
+The conclusion is
 
-~~~lean
-theorem exists_degree (v) : ∃ A : ℝ, ∀ (X : Cornered) (L C), NormLe univ L C →
-~~~
+$$
+\forall u \thinspace v \thinspace w , \mathsf{IsChamber} \thinspace u \thinspace v \thinspace w \to t \thinspace u \thinspace v \thinspace w = t \thinspace a \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTriple.chamber :
+    ∀ u v w, IsChamber u v w → t u v w = t a b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BuildingVertices"]
+    m1["TripleProducts"]
+    m2["TopFormsOnFineSets"]
+    m3["CornerMeasure"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicHalfSpace.BuildingVertices](../../../PadicHalfSpace/BuildingVertices.lean) · [HaarMeasure.TripleProducts](TripleProducts.lean) · [HaarMeasure.TopFormsOnFineSets](TopFormsOnFineSets.lean) · [IntersectionForm.CornerMeasure](../CornerMeasure.lean) · [Minors.Defs](../../../Picard/Minors/Defs.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CornerMeasure.lean | 2 | [HaarMeasure/PoincareSeries](PoincareSeries.lean) → [IntersectionForm/CornerMeasure](../CornerMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

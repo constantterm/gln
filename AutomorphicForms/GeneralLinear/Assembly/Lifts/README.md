@@ -16,17 +16,52 @@ One exit from this directory is [UnitaryDiagonalisation](UnitaryDiagonalisation.
 
 [Lifts/UnitaryDiagonalisation](UnitaryDiagonalisation.lean) → [WeilForms/CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitaryDiagonalisation.lean](UnitaryDiagonalisation.lean#L107) at line 107
+## Statement of `uni_conj`
 
-~~~lean
-theorem uni_card (U : unitaryGroup (Fin d) ℂ) : U.val.charpoly.roots.card = d := by
-~~~
+In this directory, [Lifts.UnitaryDiagonalisation](UnitaryDiagonalisation.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L38) at line 38
+- $( U \thinspace U^{\prime} : \mathsf{unitaryGroup} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem desc (mn : Mns) (dg : Degs) (wa : Was) (wp : WaP) (uq : SystemClassClosureAndUniqueness) (chi : Chi) (mt : Match) {R : Sys K → Prop} (hR : Ring R) (flQ : AllRanksTemperedAE ℚ) (fl : AllRanksTemp…
-~~~
+- $( h : U . \mathsf{val} . \mathsf{charpoly} . \mathsf{roots} = U^{\prime} . \mathsf{val} . \mathsf{charpoly} . \mathsf{roots} )$
+
+The conclusion is
+
+$$
+\exists W , U^{\prime} = W \cdot U \cdot W^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_conj
+    (U U' : unitaryGroup (Fin d) ℂ)
+    (h : U.val.charpoly.roots = U'.val.charpoly.roots) :
+    ∃ W, U' = W * U * W⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryProductLifts"]
+    m1["UnitaryDiagonalisation"]
+    m2["Decomposition"]
+    m3["Exactness"]
+    m4["CompactModuloCentre"]
+    m5["LGroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.UnitaryProductLifts](../Statements/UnitaryProductLifts.lean) · [Lifts.UnitaryDiagonalisation](UnitaryDiagonalisation.lean) · [Towers.Decomposition](../Towers/Decomposition.lean) · [Lifts.Exactness](Exactness.lean) · [WeilForms.CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) · [AsaiLifts.LGroup](../../NumberFields/AutomorphicForms/AsaiLifts/LGroup.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 11 | [Lifts/UnitaryDiagonalisation](UnitaryDiagonalisation.lean) → [WeilForms/CompactModuloCentre](../../NumberFields/ClassFieldTheory/WeilForms/CompactModuloCentre.lean) |
 | Theorems | 1 | [Lifts/Automorphy](Automorphy.lean) → [Theorems/Lifts](../Theorems/Lifts.lean) |
 | UnramifiedPlaces | 1 | [Lifts/UnitaryDiagonalisation](UnitaryDiagonalisation.lean) → [Parameters/LFunctionLemmas](../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/LFunctionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

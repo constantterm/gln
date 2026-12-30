@@ -16,17 +16,58 @@ One exit from this directory is [DualBasis](DualBasis.lean), imported by [Assemb
 
 [DualSystems/DualBasis](DualBasis.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualBasis.lean](DualBasis.lean#L41) at line 41
+## Statement of `exists_point_some_eq_of_coords_eq`
 
-~~~lean
-theorem B1_of (hT0 : T0) (hT1 : T1) (hE2 : E2) (hE3 : E3) (hTB : ArtinSchreierPicard.PicardTorsionBasisExists) (hX2 : X2) (hEQ : JacobianPrimaryTorsionStatement.PrimaryTorsionContainsPrufer) : B1 := by
-~~~
+In this directory, [DualSystems.PowerCoordinates](PowerCoordinates.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerCoordinates.lean](PowerCoordinates.lean#L109) at line 109
+- $\lbrace b \thinspace x \thinspace y \thinspace x^{\prime} \thinspace y^{\prime} : F \rbrace$
 
-~~~lean
-theorem exists_point_with_pow_coords_vanishing (hE2 : E2) (hE3 : E3) (hEQ : JacobianPrimaryTorsionStatement.PrimaryTorsionContainsPrufer) [IsAlgClosed κ] [CharP κ l] (hl : l.Prime)
-~~~
+- $( \mathsf{hh} : ( \mathbf{N1} \thinspace b ) . \mathsf{Nonsingular} \thinspace x \thinspace y )$
+
+- $( \mathsf{ex} : x = x^{\prime} )$
+
+- $( \mathsf{ey} : y = y^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `LegendreAffineCurve`.
+
+The conclusion is
+
+$$
+\exists h^{\prime} : ( \mathbf{N1} \thinspace b ) . \mathsf{Nonsingular} \thinspace x^{\prime} \thinspace y^{\prime} , ( \mathsf{Point} . \mathsf{some} \thinspace x \thinspace y \thinspace \mathsf{hh} : \mathsf{Pt} \thinspace b ) = \mathsf{Point} . \mathsf{some} \thinspace x^{\prime} \thinspace y^{\prime} \thinspace h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_point_some_eq_of_coords_eq
+    {b x y x' y' : F}
+    (hh : (LegendreAffineCurve b).Nonsingular x y)
+    (ex : x = x')
+    (ey : y = y') :
+    ∃ h' : (LegendreAffineCurve b).Nonsingular x' y', (Point.some x y hh : Pt b) = Point.some x' y' h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankBound"]
+    m1["PowerCoordinates"]
+    m2["AdditiveAgreement"]
+    m3["DualBasis"]
+    m4["AddConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualSystems.RankBound](RankBound.lean) · [DualSystems.PowerCoordinates](PowerCoordinates.lean) · [RationalEndomorphisms.AdditiveAgreement](../RationalEndomorphisms/AdditiveAgreement.lean) · [DualSystems.DualBasis](DualBasis.lean) · [IntegralFunctions.AddConstant](../../Curves/IntegralFunctions/AddConstant.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [DualSystems/PowerCoordinates](PowerCoordinates.lean) → [IntegralFunctions/AddConstant](../../Curves/IntegralFunctions/AddConstant.lean) |
 | Assembly | 1 | [DualSystems/DualBasis](DualBasis.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | ProPGrothendieckConjecture | 1 | [DualSystems/TorsionPoints](TorsionPoints.lean) → [SectionSeven/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionSeven/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

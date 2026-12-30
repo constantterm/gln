@@ -16,17 +16,47 @@ One exit from this directory is [ArithmeticGroups](ArithmeticGroups.lean), impor
 
 [Boundedness/ArithmeticGroups](ArithmeticGroups.lean) → [SmithTheory/UniformBoundedness](../UniformBoundedness.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArithmeticGroups.lean](ArithmeticGroups.lean#L175) at line 175
+## Statement of `cut_eq`
 
-~~~lean
-theorem hilbert (E : Ext p Γ (generalLinearEmbeddingMap (N := N) (gal L σ))) (o : orderOf σ = p) (fx : IsFixed i (Subgroup.zpowers σ)) {γ} (h : (E.ι γ * E.g) ^ p = 1) :
-~~~
+In this directory, [Boundedness.EquivariantPartitions](EquivariantPartitions.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chains.lean](Chains.lean#L79) at line 79
+- $( u : \mathsf{IsClopen} \thinspace U )$
 
-~~~lean
-theorem bdd (char : (p : R) = 0) {φ : Γ₀ →* Γ₀} (E : Ext p Γ φ) (T : Tile I E.δ P b') {𝒰} (th : Thin p Γ P 𝒰 b) {Φ : Sys R Γ₀ I (Ω → Q → R)} (v : Φ.Valid)
-~~~
+The conclusion is
+
+$$
+x \in C . \mathsf{SupportedInSet} \thinspace U \to C . \mathsf{cut} \thinspace U \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_eq
+    (u : IsClopen U) :
+    x ∈ C.SupportedInSet U → C.cut U x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainDefs"]
+    m1["EquivariantPartitions"]
+    m2["FarrellOrderP"]
+    m3["ShapiroMayerVietoris"]
+    m4["Farrell"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmithTheory.CochainDefs](../CochainDefs.lean) · [Boundedness.EquivariantPartitions](EquivariantPartitions.lean) · [Boundedness.FarrellOrderP](FarrellOrderP.lean) · [Boundedness.ShapiroMayerVietoris](ShapiroMayerVietoris.lean) · [SmithTheory.Farrell](../Farrell.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniformBoundedness.lean | 1 | [Boundedness/ArithmeticGroups](ArithmeticGroups.lean) → [SmithTheory/UniformBoundedness](../UniformBoundedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

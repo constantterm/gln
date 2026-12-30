@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Lift/BoundedDegr
 
 [Transfer/Main](Main.lean) → [BoundedDegreeSystems/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `Valid.share_move_fixed`
 
-~~~lean
-theorem hasModels (F : 𝓛.HasFrames) (F' : 𝓛.HasBaseFrames) (M : 𝓛.HasMultipliers) (Sp : 𝓛.HasSpectators) (P : 𝓛.SeesPoints) (X : 𝓛.HasExact) :
-~~~
+In this directory, [Transfer.Basic](Basic.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( n : N . \mathsf{Valid} )$
 
-~~~lean
-structure Huge.Models (ℋ : Huge S j) (𝒰 : Set (Set Lattices.Lat)) (u : MainLog) (V : Multiset Member) (κ : ℝ) (a : Fin 2 → ℝ) (A H ε : ℝ)
-~~~
+- $\lbrace g : \mathsf{Equiv} . \mathsf{Perm} \thinspace \mathsf{Site} \rbrace$
+
+- $( f : \forall s \in N . \mathsf{sites} , g \thinspace s = s )$
+
+- $( v \thinspace \theta \thinspace X )$
+
+The conclusion is
+
+$$
+N . \mathsf{share} \thinspace v \thinspace \theta \thinspace ( \mathsf{move} \thinspace g \thinspace X ) = N . \mathsf{share} \thinspace v \thinspace \theta \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Valid.share_move_fixed
+    (n : N.Valid)
+    {g : Equiv.Perm Site}
+    (f : ∀ s ∈ N.sites, g s = s)
+    (v θ X) :
+    N.share v θ (move g X) = N.share v θ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantFactor"]
+    m1["Basic"]
+    m2["LinkedFrames"]
+    m3["GenericExistence"]
+    m4["BaseRemoval"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Properties.ConstantFactor](../Properties/ConstantFactor.lean) · [Transfer.Basic](Basic.lean) · [Transfer.LinkedFrames](LinkedFrames.lean) · [Products.GenericExistence](../Products/GenericExistence.lean) · [Transfer.BaseRemoval](BaseRemoval.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Transfer/Main](Main.lean) → [BoundedDegreeSystems/Main](../Main.lean) |
 | Products | 1 | [Transfer/Defs](Defs.lean) → [Products/SystemProducts](../Products/SystemProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

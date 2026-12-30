@@ -16,17 +16,47 @@ One exit from this directory is [Pushforward](Pushforward.lean), imported by [Di
 
 [Rewriting/Pushforward](Pushforward.lean) → [Diagonalization/CellRewriting](../Diagonalization/CellRewriting.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pushforward.lean](Pushforward.lean#L106) at line 106
+## Statement of `ind_eq_one_iff`
 
-~~~lean
-lemma kept_add_of_flat {Fr : Frame} {i k h : ℕ} {w : WeightRing} (hF : Fr.Flat i (i + k) h) (he : VariablesInRange 0 i w) :
-~~~
+In this directory, [Rewriting.Flags](Flags.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flags.lean](Flags.lean#L56) at line 56
+- $( p : \mathsf{Prop} )$
 
-~~~lean
-lemma sum_index_bits_split {Q R U C : Type} [Fintype Q] [Fintype R] [Fintype U] [Fintype C]
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p : F ) = 1 \leftrightarrow p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_eq_one_iff
+    (p : Prop) :
+    (ind p : F) = 1 ↔ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpansionStep"]
+    m1["Flags"]
+    m2["Rewriting"]
+    m3["Pushforward"]
+    m4["RankBound"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DiagonalArgument.ExpansionStep](../ExpansionStep.lean) · [Rewriting.Flags](Flags.lean) · [DiagonalArgument.Rewriting](../Rewriting.lean) · [Rewriting.Pushforward](Pushforward.lean) · [Conclusion.RankBound](../Diagonalization/Conclusion/RankBound.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 2 | [Rewriting/Pushforward](Pushforward.lean) → [Boxes/Defs](../Boxes/Defs.lean) |
 | Rewriting.lean | 2 | [Rewriting/Flags](Flags.lean) → [DiagonalArgument/Rewriting](../Rewriting.lean) |
 | Diagonalization | 1 | [Rewriting/Pushforward](Pushforward.lean) → [Diagonalization/CellRewriting](../Diagonalization/CellRewriting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

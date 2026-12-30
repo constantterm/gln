@@ -16,17 +16,64 @@ One exit from this directory is [GaloisCovers](GaloisCovers.lean), imported by [
 
 [CurveTowers/GaloisCovers](GaloisCovers.lean) → [FrobeniusCounts/PrimeDivisibility](../../Families/FrobeniusCounts/PrimeDivisibility.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisCovers.lean](GaloisCovers.lean#L7) at line 7
+## Statement of `d0_of`
 
-~~~lean
-def twG (k F A : Type) [Field k] [Field F] [Field A] [Algebra k F] [Algebra F A] (Sg : Set ℕ) (τ : ℕ)
-~~~
+In a related module on the import path, [FrobeniusCounts.PrimeDivisibility](../../Families/FrobeniusCounts/PrimeDivisibility.lean#L279) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HigherGenusLevel.lean](HigherGenusLevel.lean#L7) at line 7
+- $( \mathsf{h1} : \mathsf{D1} )$
 
-~~~lean
-def MvL (k F X : Type) [Field k] [Field F] [Field X] [Algebra k F] [Algebra F X] [Algebra k X]
-~~~
+- $( \mathsf{h2} : \mathsf{D2a} )$
+
+- $( \mathsf{h3} : \mathsf{D2} )$
+
+- $( \mathsf{h4} : \mathsf{D4} )$
+
+- $( \mathsf{h5} : \mathsf{D5a} )$
+
+- $( \mathsf{h6} : \mathsf{D5b} )$
+
+The conclusion is
+
+$$
+\mathsf{D0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d0_of
+    (h1 : D1)
+    (h2 : D2a)
+    (h3 : D2)
+    (h4 : D4)
+    (h5 : D5a)
+    (h6 : D5b) :
+    D0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisCovers"]
+    m1["PrimeDivisibility"]
+    m2["HigherGenusLevel"]
+    m3["FiniteData"]
+    m4["HyperbolicCurves<br/>WithoutInertia"]
+    m5["PointsToLevel"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[CurveTowers.GaloisCovers](GaloisCovers.lean) · [FrobeniusCounts.PrimeDivisibility](../../Families/FrobeniusCounts/PrimeDivisibility.lean) · [CurveTowers.HigherGenusLevel](HigherGenusLevel.lean) · [FrobeniusCounts.FiniteData](../../Families/FrobeniusCounts/FiniteData.lean) · [ProLReconstruction.HyperbolicCurvesWithoutInertia](../ProLReconstruction/HyperbolicCurvesWithoutInertia.lean) · [FiniteLevel.PointsToLevel](../FiniteLevel/PointsToLevel.lean)
 
 ## Files here
 
@@ -54,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [CurveTowers/HigherGenusLevel](HigherGenusLevel.lean) → [ArtinSchreierGenus/PoleData](../../Curves/ArtinSchreierGenus/PoleData.lean) |
 | Families | 1 | [CurveTowers/GaloisCovers](GaloisCovers.lean) → [FrobeniusCounts/PrimeDivisibility](../../Families/FrobeniusCounts/PrimeDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

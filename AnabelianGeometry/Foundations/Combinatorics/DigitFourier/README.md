@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Combinatorics/Di
 
 [DigitFourier/Main](Main.lean) → [DigitPatterns/Main](../DigitPatterns/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `MemLp.and`
 
-~~~lean
-theorem four_holds {K : Type} [Field K] : Four (K := K) := by
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterSumRelation.lean](CharacterSumRelation.lean#L56) at line 56
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_relation_of_large_character_sum (X : Src K) (hq : 2 < qq X) (k : Fin X.t → ℤ) (b : ℕ) (ε : ℝ) (hε : 0 < ε)
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LogarithmicBound"]
+    m2["Defs"]
+    m3["SquareBound"]
+    m4["CharacterSumRelation"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DigitFourier.LogarithmicBound](LogarithmicBound.lean) · [DigitSums.Defs](../DigitSums/Defs.lean) · [DigitSums.SquareBound](../DigitSums/SquareBound.lean) · [DigitFourier.CharacterSumRelation](CharacterSumRelation.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DigitPatterns | 1 | [DigitFourier/Main](Main.lean) → [DigitPatterns/Main](../DigitPatterns/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

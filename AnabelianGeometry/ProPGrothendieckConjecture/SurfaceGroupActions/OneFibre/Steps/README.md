@@ -16,17 +16,46 @@ One exit from this directory is [Part02](Part02.lean), imported by [Curves/Part0
 
 [Steps/Part02](Part02.lean) → [Part03/Part05](../../../Curves/Part03/Part05.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L9) at line 9
+## Statement of `CF_of_decompositionGroupConj_ON`
 
-~~~lean
-theorem D2_of_LX_GP : InvariantValuationAtPoint → GeneralPointExists → D2 := by
-~~~
+In this directory, [Steps.Part01](Part01.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `DecompositionGroupConj`, $\mathbf{N2}$ denotes `GeneratedTowerStatement`, $\mathbf{N3}$ denotes `BranchedCoverFamilyProperty`.
 
-~~~lean
-theorem oneFibre_GP_holds : GeneralPointExists := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CF_of_decompositionGroupConj_ON :
+    DecompositionGroupConj → GeneratedTowerStatement → BranchedCoverFamilyProperty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictedGroup"]
+    m1["Part01"]
+    m2["OneFibre.Main"]
+    m3["AffineCurveTowers.Main"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OneFibre.RestrictedGroup](../RestrictedGroup.lean) · [Steps.Part01](Part01.lean) · [OneFibre.Main](../Main.lean) · [AffineCurveTowers.Main](../../../MarkedGroups/AffineCurveTowers/Main.lean) · [Steps.Part02](Part02.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 4 | [Steps/Part07](Part07.lean) → [MarkedGroups/ReferenceCurve](../../../IrreducibleLayers/MarkedGroups/ReferenceCurve.lean) |
 | FieldOfDefinition | 3 | [Steps/Part02](Part02.lean) → [FieldOfDefinition/FiniteOrbits](../../FieldOfDefinition/FiniteOrbits.lean) |
 | HyperbolicCurves | 3 | [Steps/Part07](Part07.lean) → [PuncturedCurves/FinitelyGeneratedFieldOpen](../../../HyperbolicCurves/PuncturedCurves/FinitelyGeneratedFieldOpen.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

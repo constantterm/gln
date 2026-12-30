@@ -16,17 +16,48 @@ One exit from this directory is [Bertini](Bertini.lean), imported by [BaseTransp
 
 [Degrees/Bertini](Bertini.lean) → [ExactSubmodules/TermQuotient](../BaseTransport/ExactSubmodules/TermQuotient.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Bertini.lean](Bertini.lean#L94) at line 94
+## Statement of `breadth_le`
 
-~~~lean
-theorem hasUnits_of_uniform [Finite ι] {F ρ : Type} [OpField F] [Consts Y.C F] [Serves Y.C F] [Fintype ρ] [DecidableEq ρ] {S : Yoneda.Exchange Y.C F} {T : Yoneda.NearSectionPair H S}
-~~~
+In this directory, [Degrees.Decomposition](Decomposition.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polytopes.lean](Polytopes.lean#L32) at line 32
+- $\lbrace u : \mathsf{Deg} \thinspace H^{\prime} \rbrace$
 
-~~~lean
-theorem polys {ρ} (f : X₀.Hom X (· ∘ ρ)) {U} (u : IsPoly X₀ U) (h : IsPoly X D) (k : IsPoly X E) {t : ℚ} (m : (t : ℝ) ∈ Icc 0 1) :
-~~~
+- $( h : \mathsf{IsLean} \thinspace u . 1 \thinspace t \thinspace \delta )$
+
+The conclusion is
+
+$$
+\mathsf{breadth} \thinspace u \le 2 \cdot ( t + \delta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem breadth_le
+    {u : Deg H'}
+    (h : IsLean u.1 t δ) :
+    breadth u ≤ 2 * (t + δ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeSheafQuotients"]
+    m1["Decomposition"]
+    m2["CellOrder"]
+    m3["SlightBases"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Comparison.FreeSheafQuotients](../Comparison/FreeSheafQuotients.lean) · [Degrees.Decomposition](Decomposition.lean) · [Degrees.CellOrder](CellOrder.lean) · [GoodTest.SlightBases](../../GoodTest/SlightBases.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Degrees/Polytopes](Polytopes.lean) → [Assembly/ComparableQuotients](../Assembly/ComparableQuotients.lean) |
 | Conversion | 1 | [Degrees/LargeScale](LargeScale.lean) → [Conversion/OrderForm](../Conversion/OrderForm.lean) |
 | PiecesTheorem | 1 | [Degrees/LargeScale](LargeScale.lean) → [RayComparison/UniformLine](../../../PiecesTheorem/StrongRank/RayComparison/UniformLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [EtaEquivariance/Equivariance](Equivariance.lean) → [CoordinateLowerBound/Main](../CoordinateLowerBound/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L74) at line 74
+## Statement of `cj_cj_inv_apply`
 
-~~~lean
-theorem eta_cocycle_chi_equivariant (hI : In p) (hq : Φ.IsLiftingSection T τ q) {V : Subgroup X.F} {h : ℕ} {b : Fin h → V} {π : X.F → Fin h → ℤ_[p]}
-~~~
+In this directory, [EtaEquivariance.Equivariance](Equivariance.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L133) at line 133
+$$
+( e : \mathbf{N1}_{2} \thinspace A )
+$$
 
-~~~lean
-theorem weightZeroFormsKillEta_of_limitPointProperties₂ (hI : In p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) (hqw : TowerStabiliserGroup p) : Pp.WeightZeroFormsKillEta₇ p := by
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace e \thinspace ( \mathsf{cj} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_cj_inv_apply
+    (e : ArithSemidirectProduct₂ A)
+    (v : X.F) :
+    cj e (cj e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroups.Main"]
+    m1["Equivariance"]
+    m2["FreeBases"]
+    m3["LevelMatrices.Main"]
+    m4["EtaEquivariance.Main"]
+    m5["Coordinate<br/>LowerBound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenSubgroups.Main](../../OpenSubgroups/Main.lean) · [EtaEquivariance.Equivariance](Equivariance.lean) · [FreeProPGroups.FreeBases](../../HodgeTateWeightsFreeProP/FreeProPGroups/FreeBases.lean) · [LevelMatrices.Main](../LevelMatrices/Main.lean) · [EtaEquivariance.Main](Main.lean) · [CoordinateLowerBound.Main](../CoordinateLowerBound/Main.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateLowerBound | 1 | [EtaEquivariance/Equivariance](Equivariance.lean) → [CoordinateLowerBound/Main](../CoordinateLowerBound/Main.lean) |
 | EtaComparison | 1 | [EtaEquivariance/Main](Main.lean) → [EtaComparison/Main](../EtaComparison/Main.lean) |
 | FiniteCentres | 1 | [EtaEquivariance/Main](Main.lean) → [FiniteCentres/ConjugationInvariance02](../FiniteCentres/ConjugationInvariance02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Skoda](Skoda.lean), imported by [Cycles/ScalarS
 
 [Lamination/Skoda](Skoda.lean) → [ScalarSections/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Skoda.lean](Skoda.lean#L70) at line 70
+## Statement of `update_join_zero_none`
 
-~~~lean
-theorem IsLam.skoda (h : IsLam S) (slides : S.Slides) : S.Skoda := fun O o => (h.exists_equations (inter_mem o S.nhd_mem)).imp fun X ⟨supp, eqs⟩ => by
-~~~
+In this directory, [Lamination.Skoda](Skoda.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ForestModule.lean](ForestModule.lean#L168) at line 168
+- $( \psi )$
 
-~~~lean
-theorem moves {o} (L : Finset V) (star : ∀ a ∈ L, ∃ e, F.src e = o ∧ F.tip e = a) (m : v ∈ (mod S R g F).dom) (n : w ∈ (mod S R g F).dom)
-~~~
+The conclusion is
+
+$$
+( d . \mathsf{join} \thinspace 0 ) . \mathsf{put} \thinspace \mathsf{none} \thinspace \psi = d . \mathsf{join} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem update_join_zero_none
+    (ψ) :
+    (d.join 0).put none ψ = d.join ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Axioms"]
+    m1["Skoda"]
+    m2["IndexGrading"]
+    m3["SkodaComplex"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lamination.Axioms](Axioms.lean) · [Lamination.Skoda](Skoda.lean) · [Lamination.IndexGrading](IndexGrading.lean) · [ScalarSections.SkodaComplex](../SkodaComplex.lean) · [ScalarSections.Main](../Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Graphs | 1 | [Lamination/ForestModule](ForestModule.lean) → [Graphs/RegularSequences](../../Graphs/RegularSequences.lean) |
 | Main.lean | 1 | [Lamination/Skoda](Skoda.lean) → [ScalarSections/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

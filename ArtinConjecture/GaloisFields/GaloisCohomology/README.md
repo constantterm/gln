@@ -16,17 +16,48 @@ One exit from this directory is [CocycleApproximation/Main](CocycleApproximation
 
 [CocycleApproximation/Main](CocycleApproximation/Main.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CocycleApproximation/Main.lean](CocycleApproximation/Main.lean#L6) at line 6
+## Statement of `mem_Kf`
 
-~~~lean
-theorem ArtinGalois.BNodes9.h1SurjectiveOfKummer_holds : ArtinGalois.BNodes9.H1SurjectiveOfKummer := by
-~~~
+In this subtree, [SmallExtensionLift.LocalData](SmallExtensionLift/LocalData.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HassePrinciple/Main.lean](HassePrinciple/Main.lean#L4) at line 4
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem ArtinGalois.BNodes9.hasse2_holds : ArtinGalois.BNodes9.Hasse2 := by
-~~~
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace ( \mathsf{Kf} \thinspace \delta \thinspace s \thinspace F \thinspace p ) )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \land g \thinspace \delta = \delta \land g \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Kf
+    {g : G}
+    (hg : g ∈ Gal (Kf δ s F p)) :
+    g ∈ Gal F ∧ g δ = δ ∧ g s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPlaces"]
+    m1["LocalData"]
+    m2["Existence"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SmallExtensionLift.AuxiliaryPlaces](SmallExtensionLift/AuxiliaryPlaces.lean) · [SmallExtensionLift.LocalData](SmallExtensionLift/LocalData.lean) · [SmallExtensionLift.Existence](SmallExtensionLift/Existence.lean) · [SmallExtensionLift.Main](SmallExtensionLift/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +104,3 @@ theorem ArtinGalois.BNodes9.hasse2_holds : ArtinGalois.BNodes9.Hasse2 := by
 | GaloisRepresentations | 6 | [InductiveLift/FiniteModule](InductiveLift/FiniteModule.lean) → [JetLattices/LatticeBound](../GaloisRepresentations/JetLattices/LatticeBound.lean) |
 | Assembly | 5 | [InductiveLift/Main](InductiveLift/Main.lean) → [AutomorphyLifting/Part02](../Assembly/AutomorphyLifting/Part02.lean) |
 | AutomorphicForms | 4 | [CocycleApproximation/Main](CocycleApproximation/Main.lean) → [Towers/FieldLemmas](../AutomorphicForms/Towers/FieldLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

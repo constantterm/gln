@@ -16,17 +16,49 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Ev
 
 [CriticalPoints/Determinant](Determinant.lean) → [ParallelLoci/Critical](../../ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L16) at line 16
+## Statement of `nil_iff`
 
-~~~lean
-theorem hasDet [Algebra (OO W) C] {𝔱 : ComplexChoices W D} (ov : Over C 𝔱) {𝔜 : Chain (OO W) A} {V 𝔩} (hV : RankInduction₂.IsLocal V 𝔩)
-~~~
+In this subtree, [Jets.Finiteness](Jets/Finiteness.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace a : R \rbrace$
 
-~~~lean
-theorem critAt [Algebra (OO W) C] {𝔱 : ComplexChoices W D} (ov : Over C 𝔱) {B : Bases (OO W) A} {𝔜 V} (un : B.Under 𝔜) (hV : RankInduction₂.IsLocal V (genericBlockIdeal (OO W) D))
-~~~
+The conclusion is
+
+$$
+\mathsf{IsNilpotent} \thinspace a \leftrightarrow R . r \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nil_iff
+    {a : R} :
+    IsNilpotent a ↔ R.r a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Finiteness"]
+    m2["MemLp"]
+    m3["DomainFamilies"]
+    m4["ClosedPointJets"]
+    m5["Jet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CriticalPoints.Defs](Defs.lean) · [Jets.Finiteness](Jets/Finiteness.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Automorphy.DomainFamilies](../DomainFamilies.lean) · [CriticalPoints.ClosedPointJets](ClosedPointJets.lean) · [Jets.Jet](Jets/Jet.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 6 | [CriticalPoints/Determinant](Determinant.lean) → [CriticalRatio/CriticalRatio](../../../../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean) |
 | ParallelLoci | 2 | [CriticalPoints/Determinant](Determinant.lean) → [ParallelLoci/Critical](../../ParallelLoci/Critical.lean) |
 | TrivialZeros | 1 | [CriticalPoints/GeneralPoints](GeneralPoints.lean) → [TrivialZeros/Main](../TrivialZeros/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

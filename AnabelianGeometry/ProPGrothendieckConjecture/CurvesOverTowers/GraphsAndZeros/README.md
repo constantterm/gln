@@ -16,17 +16,47 @@ One exit from this directory is [PointsOverPoint/Main](PointsOverPoint/Main.lean
 
 [PointsOverPoint/Main](PointsOverPoint/Main.lean) → [Lemmas/Part27](../../LemmasTwo/Part23/Lemmas/Part27.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointsOverPoint/Main.lean](PointsOverPoint/Main.lean#L8) at line 8
+## Statement of `lemmas_lemma3`
 
-~~~lean
-theorem lm_of : SimpleZerosLiftsValues := by
-~~~
+In this subtree, [Lemmas.Part03](Lemmas/Part03.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctZeros.lean](DistinctZeros.lean#L166) at line 166
+- $( c : \neg X . \mathsf{IsAffineCurve} )$
 
-~~~lean
-theorem zeroSplits_holds : ZeroSplits := zeroSplits_aux
-~~~
+The conclusion is
+
+$$
+\exists A_{0} , \mathsf{tbM} \thinspace n \thinspace X \thinspace A_{0} \thinspace \omega \thinspace \iota \land A_{0} . C = \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lemmas_lemma3
+    (c : ¬ X.IsAffineCurve) :
+    ∃ A₀, tbM n X A₀ ω ι ∧ A₀.C = ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["OrbitOfCusps"]
+    m3["Graphs"]
+    m4["GeometricRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part01](Lemmas/Part01.lean) · [Lemmas.Part03](Lemmas/Part03.lean) · [PadicSeriesOnSheets.OrbitOfCusps](../PadicSeriesOnSheets/OrbitOfCusps.lean) · [Statements.Graphs](../Statements/Graphs.lean) · [MainTheorems.GeometricRank](../MainTheorems/GeometricRank.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 12 | [ClassesWithoutForms/Main](ClassesWithoutForms/Main.lean) → [MainTheorems/GeometricRank](../MainTheorems/GeometricRank.lean) |
 | LemmasTwo | 3 | [PointsOverPoint/Main](PointsOverPoint/Main.lean) → [Lemmas/Part27](../../LemmasTwo/Part23/Lemmas/Part27.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

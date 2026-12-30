@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrimeOrderCount/Main](Main.lean) → [VertexKernelTriviality/ClosedNodalFromLevels](../ClosedNodalFromLevels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `dart_rev_ne_self`
 
-~~~lean
-theorem primeOrderCountFormula_holds (p : ℕ) [Fact p.Prime] : PrimeOrderCountFormula p := by
-~~~
+In this directory, [PrimeOrderCount.InvertedEdges](InvertedEdges.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabiliserRanks.lean](StabiliserRanks.lean#L81) at line 81
+- $( a : T . \mathsf{Ax1} \thinspace p \thinspace ( \mathsf{nil} \thinspace F ) \thinspace g \thinspace M )$
 
-~~~lean
-theorem exists_stabiliser_rank_function (a : T.Ax1 p (nil F) g M) (rk : ∀ V ∈ T.VertexSubgroups M, HasCharacterRank p (LevelTreeComparison.Op p M) V (T.dg M V + 1)) {c : F} {l : ℕ}
-~~~
+- $( d : ( \mathsf{levelGraphOf} \thinspace a ) . \mathsf{Dt} )$
+
+The conclusion is
+
+$$
+( \mathsf{levelGraphOf} \thinspace a ) . \mathsf{rev} \thinspace d \ne d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dart_rev_ne_self
+    (a : T.Ax1 p (nil F) g M)
+    (d : (levelGraphOf a).Dt) :
+    (levelGraphOf a).rev d ≠ d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["InvertedEdges"]
+    m2["StabiliserRanks"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PrimeOrderCount.Characters](Characters.lean) · [PrimeOrderCount.InvertedEdges](InvertedEdges.lean) · [PrimeOrderCount.StabiliserRanks](StabiliserRanks.lean) · [PrimeOrderCount.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedNodalFromLevels.lean | 1 | [PrimeOrderCount/Main](Main.lean) → [VertexKernelTriviality/ClosedNodalFromLevels](../ClosedNodalFromLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

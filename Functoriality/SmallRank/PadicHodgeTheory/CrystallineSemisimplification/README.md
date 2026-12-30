@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Ord
 
 [CrystallineSemisimplification/Main](Main.lean) → [OrdinaryFixedPoints/TwistedInvolution](../../TraceFormula/OrdinaryFixedPoints/TwistedInvolution.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `loc_le`
 
-~~~lean
-theorem crystallineSemisimplificationTwist_holds : CrystallineSemisimplificationTwist := fun _ _ _ _ _ _ _ _ hr hr' hc =>
-~~~
+In this directory, [CrystallineSemisimplification.DirectSums](DirectSums.lean#L182) gives the following theorem. Section variables and instances remain in scope.
 
-From [BrauerNesbitt.lean](BrauerNesbitt.lean#L72) at line 72
+The conclusion is
 
-~~~lean
-theorem partII {r r' : AutomorphyLiftingStatement.Rep n (Ol l)} (hr' : IsRep (Gal k) r') (hc : CrisBox d k P r)
-~~~
+$$
+( \mathsf{loc} \thinspace k \thinspace P : \mathsf{Set} \thinspace G ) \subseteq \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_le :
+    (loc k P : Set G) ⊆ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basics.BrauerNesbitt"]
+    m1["DirectSums"]
+    m2["DeRhamLaws"]
+    m3["Spanning"]
+    m4["CrystallineSemisimplification.<br/>BrauerNesbitt"]
+    m5["CrystallineLefschetz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basics.BrauerNesbitt](../../GaloisRepresentations/Basics/BrauerNesbitt.lean) · [CrystallineSemisimplification.DirectSums](DirectSums.lean) · [AdmissibleRepresentations.DeRhamLaws](../AdmissibleRepresentations/DeRhamLaws.lean) · [AinfModules.Spanning](../AinfModules/Spanning.lean) · [CrystallineSemisimplification.BrauerNesbitt](BrauerNesbitt.lean) · [TateModule.CrystallineLefschetz](../../EllipticCurves/TateModule/CrystallineLefschetz.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [CrystallineSemisimplification/Main](Main.lean) → [WeightCongruences/TypeOperator](../../AutomorphicForms/WeightCongruences/TypeOperator.lean) |
 | EllipticCurves | 1 | [CrystallineSemisimplification/DirectSums](DirectSums.lean) → [TateModule/CrystallineLefschetz](../../EllipticCurves/TateModule/CrystallineLefschetz.lean) |
 | TraceFormula | 1 | [CrystallineSemisimplification/Main](Main.lean) → [OrdinaryFixedPoints/TwistedInvolution](../../TraceFormula/OrdinaryFixedPoints/TwistedInvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

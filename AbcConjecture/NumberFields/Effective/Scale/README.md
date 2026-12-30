@@ -16,17 +16,45 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [RootDiscrimi
 
 [Scale/Lemmas](Lemmas.lean) → [Moves/VariableFamilies](../../RootDiscriminantBound/Moves/VariableFamilies.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L13) at line 13
+## Statement of `exists_topLevel_eq_succ`
 
-~~~lean
-theorem scalePrerequisites_holds : ScalePrerequisites where
-~~~
+In this directory, [Scale.LevelCombinatorics](LevelCombinatorics.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L105) at line 105
+- $( l : \iota )$
 
-~~~lean
-theorem slopeLawsWith_of_stages (model : ModelExists) (kits : ScalePrerequisites) (st : Stages) : MachineQ.WordSlopeLawsWith preF := by
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{rr} \thinspace K \thinspace \tau \thinspace l = c + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_topLevel_eq_succ
+    (l : ι) :
+    ∃ c, rr K τ l = c + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic"]
+    m1["LevelCombinatorics"]
+    m2["StatementPrerequisites"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Scale.Arithmetic](Arithmetic.lean) · [Scale.LevelCombinatorics](LevelCombinatorics.lean) · [Scale.StatementPrerequisites](StatementPrerequisites.lean) · [Scale.Main](Main.lean)
 
 ## Files here
 
@@ -127,5 +155,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 2 | [Scale/ShapedMove](ShapedMove.lean) → [SingleScale/ShapedFiltrations](../../AllDegrees/SingleScale/ShapedFiltrations.lean) |
 | Main.lean | 1 | [Scale/Main](Main.lean) → [Effective/Main](../Main.lean) |
 | TowerBound | 1 | [Scale/Shape](Shape.lean) → [TowerBound/Bounds](../../TowerBound/Bounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

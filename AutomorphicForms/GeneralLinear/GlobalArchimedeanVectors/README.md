@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Genera
 
 [GlobalArchimedeanVectors/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `innerProduct_conj_symm`
 
-~~~lean
-def UniformBoundSmoothCuspidalVectors : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (n : ℕ) (S : Finset (Pl k)) (a : Sys k), 0 < n → WhittakerRays.IsUnramifiedCharacterOff…
-~~~
+In a related module on the import path, [GlobalArchimedeanVectors.ClassData](../Proofs/GlobalArchimedeanVectors/ClassData.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( F \thinspace F^{\prime} : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace F \thinspace F^{\prime} = \mathsf{conj} \thinspace ( \mathsf{ip} \thinspace F^{\prime} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProduct_conj_symm
+    (F F' : G k n → ℂ) :
+    ip F F' = conj (ip F' F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalArchimedean<br/>Vectors.Statement"]
+    m1["ClassData"]
+    m2["Defs"]
+    m3["TemperedEverywhere.<br/>Statement"]
+    m4["ConjugateCharacter"]
+    m5["PoincareParseval.<br/>Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[GlobalArchimedeanVectors.Statement](Statement.lean) · [GlobalArchimedeanVectors.ClassData](../Proofs/GlobalArchimedeanVectors/ClassData.lean) · [TemperedEverywhere.Defs](../TemperedEverywhere/Defs.lean) · [TemperedEverywhere.Statement](../TemperedEverywhere/Statement.lean) · [GlobalArchimedeanVectors.ConjugateCharacter](../Proofs/GlobalArchimedeanVectors/ConjugateCharacter.lean) · [PoincareParseval.Statement](../PoincareParseval/Statement.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 4 | [GlobalArchimedeanVectors/Statement](Statement.lean) → [GlobalArchimedeanVectors/ClassData](../Proofs/GlobalArchimedeanVectors/ClassData.lean) |
 | TemperedEverywhere | 1 | [GlobalArchimedeanVectors/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

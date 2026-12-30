@@ -16,17 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Iwahor
 
 [SatakeUniqueness/Statement](Statement.lean) → [LocalField/ResidueRepresentatives](../Proofs/IwahoriForms/LocalField/ResidueRepresentatives.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `fourier_coeff_zero_eq_zero`
 
-~~~lean
-def SatakeParametersUnique₂ : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Form F) (v : Pl F) (a b : Multiset ℂ), Sat v f.φ a → Sat v f.φ b → a = b
-~~~
+In a related module on the import path, [LocalParameter.Uniqueness](../Proofs/ArchimedeanParameters/LocalParameter/Uniqueness.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Implications.lean](Implications.lean#L5) at line 5
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-def SatakeUniquenessImplication : Prop := NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → SatakeParametersUnique₂
-~~~
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourier_coeff_zero_eq_zero
+    [AdeleTopologyProperties k]
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeUniqueness.<br/>Statement"]
+    m1["Uniqueness"]
+    m2["ClosedFamilies.Statement"]
+    m3["NearlyEquivalentForms"]
+    m4["DividingOutZeros"]
+    m5["Implications"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SatakeUniqueness.Statement](Statement.lean) · [LocalParameter.Uniqueness](../Proofs/ArchimedeanParameters/LocalParameter/Uniqueness.lean) · [ClosedFamilies.Statement](../ClosedFamilies/Statement.lean) · [Background.NearlyEquivalentForms](../Background/NearlyEquivalentForms.lean) · [DirichletAnalysis.DividingOutZeros](../DirichletAnalysis/DividingOutZeros.lean) · [SatakeUniqueness.Implications](Implications.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormTwist | 1 | [SatakeUniqueness/Statement](Statement.lean) → [NormTwist/Statement](../NormTwist/Statement.lean) |
 | SphericalVectors | 1 | [SatakeUniqueness/Statement](Statement.lean) → [SphericalVectors/ArchimedeanGlobal](../SphericalVectors/ArchimedeanGlobal.lean) |
 | SphericalZetaIntegral | 1 | [SatakeUniqueness/Statement](Statement.lean) → [SphericalZetaIntegral/CompleteSymmetricFunctions](../SphericalZetaIntegral/CompleteSymmetricFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LegTransport](LegTransport.lean), imported by [
 
 [Transport/LegTransport](LegTransport.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LegTransport.lean](LegTransport.lean#L56) at line 56
+## Statement of `plain_on`
 
-~~~lean
-theorem IsValues.mixes [Laurent.Products k] (sep : HardSubspace₂.Separating (⊤ : Class k)) (flat : FlatExt f) {B} (b : N.field B) (framed : (ofCover N).Framed B) :
-~~~
+In this directory, [Transport.CountableConstants](CountableConstants.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L114) at line 114
+- $( q : Q \le \mathsf{On} \thinspace R )$
 
-~~~lean
-theorem Transports.transport {α : Type} [Finite α] (φ : α → Formula K J) {ε : ℝ} (pos : 0 < ε) : ∃ D ≥ ε,
-~~~
+The conclusion is
+
+$$
+\mathsf{plain} \thinspace i \thinspace Q \thinspace P \le \mathsf{On} \thinspace ( R \cup P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plain_on
+    (q : Q ≤ On R) :
+    plain i Q P ≤ On (R ∪ P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CountableConstants"]
+    m2["RichSubfields"]
+    m3["TypeConvergence"]
+    m4["SharedFunctions"]
+    m5["CoinTameConstants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transport.Defs](Defs.lean) · [Transport.CountableConstants](CountableConstants.lean) · [RichFields.RichSubfields](../../../MaassForms/RichFields/RichSubfields.lean) · [Transport.TypeConvergence](TypeConvergence.lean) · [Transport.SharedFunctions](SharedFunctions.lean) · [Transport.CoinTameConstants](CoinTameConstants.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Classes | 1 | [Transport/LegTransport](LegTransport.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) |
 | Samples | 1 | [Transport/Main](Main.lean) → [Samples/NarrowProductTransport](../Samples/NarrowProductTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Zet
 
 [MirabolicTest/Main](Main.lean) → [ZetaOperator/RamifiedTest](../RamifiedTest.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `of_mem_reps`
 
-~~~lean
-theorem values [IsTotallyComplex K] {𝔭 : Periods Q} (Z : Zeta F N 𝔭 X) (std : (X.level 𝒱 hU 1).IsStd p S 1) (fin : S.Finite) (sub : A.S ⊆ S) (out : ∀ w ∉ S, 𝔫 w = 0)
-~~~
+In this directory, [MirabolicTest.MirabolicMonoid](MirabolicMonoid.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MirabolicMonoid.lean](MirabolicMonoid.lean#L145) at line 145
+- $( h : g \in \mathsf{reps} \thinspace c \thinspace t )$
 
-~~~lean
-theorem count_reps [NeZero N] (ht : IsIntegralLocalMatrix₄ t.val) : (∑ g ∈ reps c t, if g⁻¹.val * x ∈ mir w N c then 1 else 0) = if x ∈ mir w N c then cnt t x else 0 := by
-~~~
+The conclusion is
+
+$$
+g . \mathsf{val} \in \mathsf{mir} \thinspace w \thinspace N \thinspace c \land \mathsf{dg} \thinspace g = \mathsf{dg} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_reps
+    (h : g ∈ reps c t) :
+    g.val ∈ mir w N c ∧ dg g = dg t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["MirabolicMonoid"]
+    m2["NewVectors"]
+    m3["DeterminantDivisor"]
+    m4["ReadingTrace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerProduct.LocalHeckeOperators](../EulerProduct/LocalHeckeOperators.lean) · [MirabolicTest.MirabolicMonoid](MirabolicMonoid.lean) · [MirabolicTest.NewVectors](NewVectors.lean) · [MirabolicTest.DeterminantDivisor](DeterminantDivisor.lean) · [Germ.ReadingTrace](../../Multivectors/Germ/ReadingTrace.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Multivectors | 1 | [MirabolicTest/MirabolicMonoid](MirabolicMonoid.lean) → [Germ/ReadingTrace](../../Multivectors/Germ/ReadingTrace.lean) |
 | RamifiedTest.lean | 1 | [MirabolicTest/Main](Main.lean) → [ZetaOperator/RamifiedTest](../RamifiedTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

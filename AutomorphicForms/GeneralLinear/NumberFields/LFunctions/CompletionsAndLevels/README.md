@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/State
 
 [CompletionsAndLevels/Main](Main.lean) → [Statement/EveryNumberField](../../Statements/Statement/EveryNumberField.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `unit`
 
-~~~lean
-theorem GeneralLinearForms.MainTheorems₃.extras : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainTheorems₃.Extras := fun t => ⟨all_number_fields_of_transfers t,
-~~~
+In this directory, [CompletionsAndLevels.StrongApproximation](StrongApproximation.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Zeros.lean](Zeros.lean#L68) at line 68
+- $\lbrace a \thinspace b \thinspace c \thinspace d : \mathsf{Ad} \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem poles_unique {l'} (W : Whole γ l T) (W' : Whole γ l' T') : T = T' :=
-~~~
+- $( h : a \cdot d - b \cdot c = 1 )$
+
+- $( \mathsf{ha} : \mathsf{pinf} \thinspace a = 1 )$
+
+- $( \mathsf{hc} : \mathsf{pinf} \thinspace c = 0 )$
+
+The conclusion is
+
+$$
+\exists x \thinspace y , ( c + x \cdot a ) \cdot y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit
+    {a b c d : Ad ℚ}
+    (h : a * d - b * c = 1)
+    (ha : pinf a = 1)
+    (hc : pinf c = 0) :
+    ∃ x y, (c + x * a) * y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["StrongApproximation"]
+    m2["Main"]
+    m3["AdelicLevel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompletionsAndLevels.Steps](Steps.lean) · [CompletionsAndLevels.StrongApproximation](StrongApproximation.lean) · [CompletionsAndLevels.Main](Main.lean) · [MaassNewformsLeastEigenvalue.AdelicLevel](../../AutomorphicForms/MaassNewformsLeastEigenvalue/AdelicLevel.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [CompletionsAndLevels/Main](Main.lean) → [Statement/EveryNumberField](../../Statements/Statement/EveryNumberField.lean) |
 | GaloisRepresentations | 2 | [CompletionsAndLevels/Poles](Poles.lean) → [ArithmeticRepresentations/PoleOrder](../../GaloisRepresentations/ArithmeticRepresentations/PoleOrder.lean) |
 | Poles | 2 | [CompletionsAndLevels/OrderOne](OrderOne.lean) → [Poles/CompleteLFunction](../Poles/CompleteLFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

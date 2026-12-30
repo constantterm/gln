@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CharacteristicPo
 
 [CharacteristicPolynomialLattice/Main](Main.lean) → [GaussField/Basic](../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/Basic.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `cornerBlockMatrix_0s`
 
-~~~lean
-theorem twoLatticesSatisfiable_holds : AbsoluteGrothendieck.twoLatticesSatisfiable := by
-~~~
+In this directory, [CharacteristicPolynomialLattice.SmithForm](SmithForm.lean#L128) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmithForm.lean](SmithForm.lean#L162) at line 162
+- $( j : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem smith_normal_form_unitBall (m : ℕ) (g g' : Matrix (Fin m) (Fin m) F) (hg : g' * g = 1) :
-~~~
+Here $\mathbf{N1}$ denotes `cornerBlockMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \thinspace N \thinspace 0 \thinspace j . \mathsf{succ} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cornerBlockMatrix_0s
+    (j : Fin m) :
+    cornerBlockMatrix x N 0 j.succ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characteristic<br/>PolynomialLattice.Basic"]
+    m1["SmithForm"]
+    m2["Main"]
+    m3["GaugeTransformation"]
+    m4["GaussField.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacteristicPolynomialLattice.Basic](Basic.lean) · [CharacteristicPolynomialLattice.SmithForm](SmithForm.lean) · [CharacteristicPolynomialLattice.Main](Main.lean) · [CharacteristicPolynomialLattice.GaugeTransformation](GaugeTransformation.lean) · [GaussField.Basic](../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/Basic.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DifferentialModules | 1 | [CharacteristicPolynomialLattice/Main](Main.lean) → [CharacteristicPolynomial/Basic](../DifferentialModules/CharacteristicPolynomial/Basic.lean) |
 | PadicPeriodAnalysis | 1 | [CharacteristicPolynomialLattice/Main](Main.lean) → [GaussField/Basic](../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

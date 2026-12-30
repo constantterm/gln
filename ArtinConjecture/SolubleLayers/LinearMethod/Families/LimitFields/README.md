@@ -16,17 +16,58 @@ One exit from this directory is [HeckeCharacters](HeckeCharacters.lean), importe
 
 [LimitFields/HeckeCharacters](HeckeCharacters.lean) → [ArithmeticHypotheses/TotallyComplex](../../../../AllFieldsProofs/EveryField/Automorphy/ArithmeticHypotheses/TotallyComplex.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeCharacters.lean](HeckeCharacters.lean#L95) at line 95
+## Statement of `LimitFieldTwists.cc_unique`
 
-~~~lean
-theorem prod_loc_artin_eq_one [Finite A] [DiscreteTopology A] {G : Subgroup GQ} (o : IsOpen (G : Set GQ)) (le : G ≤ B.E) (c : Z.IsChar G {v | v.char = p} χ)
-~~~
+In this directory, [LimitFields.AlgebraicTwists](AlgebraicTwists.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicCharacters.lean](AlgebraicCharacters.lean#L66) at line 66
+- $\lbrace \pi : \mathsf{Form} \rbrace$
 
-~~~lean
-theorem IsBasic.exists_cc : ∃ ω, IsCC B π ω ∧ HasWt B π.G ω 0 := by
-~~~
+- $\lbrace \omega \thinspace \omega^{\prime} \rbrace$
+
+- $( h : \mathsf{IsCC} \thinspace B \thinspace \pi \thinspace \omega )$
+
+- $( h^{\prime} : \mathsf{IsCC} \thinspace B \thinspace \pi \thinspace \omega^{\prime} )$
+
+The conclusion is
+
+$$
+\forall g \in \pi . G , \omega \thinspace g = \omega^{\prime} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LimitFieldTwists.cc_unique
+    {π : Form}
+    {ω ω'}
+    (h : IsCC B π ω)
+    (h' : IsCC B π ω') :
+    ∀ g ∈ π.G, ω g = ω' g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicCharacters"]
+    m1["AlgebraicTwists"]
+    m2["Characters"]
+    m3["TrivialCharacter"]
+    m4["Approximation"]
+    m5["Stage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitFields.AlgebraicCharacters](AlgebraicCharacters.lean) · [LimitFields.AlgebraicTwists](AlgebraicTwists.lean) · [LimitFields.Characters](Characters.lean) · [CharacterMainConjecture.TrivialCharacter](../../../CharacterMainConjecture/TrivialCharacter.lean) · [LimitFields.Approximation](Approximation.lean) · [Values.Stage](../Values/Stage.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 4 | [LimitFields/AlgebraicCharacters](AlgebraicCharacters.lean) → [BaseChange/OneForm](../BaseChange/OneForm.lean) |
 | RootNumber | 3 | [LimitFields/AlgebraicTwists](AlgebraicTwists.lean) → [RootNumber/AnticyclotomicTwist](../RootNumber/AnticyclotomicTwist.lean) |
 | Scalars | 3 | [LimitFields/AlgebraicTwists](AlgebraicTwists.lean) → [Scalars/GlobalTwists](../Scalars/GlobalTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

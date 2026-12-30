@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Converse/Boxes/D
 
 [DigitRamps/Defs](Defs.lean) → [Boxes/Defs](../Boxes/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Notation.lean](Notation.lean#L13) at line 13
+## Statement of `read_iff`
 
-~~~lean
-theorem lead_eq_bits (h : ℕ) (x : ZMod (2 ^ N)) : lead h x = bits (N - h) N x := by rw [bits, Nat.mod_eq_of_lt x.val_lt, lead]
-~~~
+In this directory, [DigitRamps.WeightedChart](WeightedChart.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealDigits.lean](RealDigits.lean#L74) at line 74
+- $\lbrace v \thinspace v^{\prime} : \mathsf{Point} \thinspace s \thinspace N \rbrace$
 
-~~~lean
-theorem exists_real_digitRamp {ε : ℝ} (p : 0 < ε) : ∃ η > 0, ∀ᶠ N in atTop, ∀ M : Model G (Point s N), ∀ N' ≤ N,
-~~~
+The conclusion is
+
+$$
+\mathsf{read} \thinspace P \thinspace v = \mathsf{read} \thinspace P \thinspace v^{\prime} \leftrightarrow \mathsf{Agree} \thinspace P \thinspace v \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem read_iff
+    {v v' : Point s N} :
+    read P v = read P v' ↔ Agree P v v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bits"]
+    m1["WeightedChart"]
+    m2["ThinMarks"]
+    m3["Staircase"]
+    m4["TwoAdicBits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DigitRamps.Bits](Bits.lean) · [DigitRamps.WeightedChart](WeightedChart.lean) · [Boxes.ThinMarks](../../../Foundations/Motives/Boxes/ThinMarks.lean) · [DigitRamps.Staircase](Staircase.lean) · [DigitRamps.TwoAdicBits](TwoAdicBits.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Boxes | 2 | [DigitRamps/Defs](Defs.lean) → [Boxes/Defs](../Boxes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

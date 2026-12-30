@@ -16,17 +16,52 @@ One exit from this directory is [HolomorphicIntegrals](HolomorphicIntegrals.lean
 
 [PeriodMap/HolomorphicIntegrals](HolomorphicIntegrals.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HolomorphicIntegrals.lean](HolomorphicIntegrals.lean#L2016) at line 2016
+## Statement of `zr`
 
-~~~lean
-theorem per (bc : AbelianSchemeBaseChangeExists) : UnitaryShimuraModels.UniformisationInFamilies := by
-~~~
+In this directory, [PeriodMap.HolomorphicIntegrals](HolomorphicIntegrals.lean#L1288) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveModules.lean](ProjectiveModules.lean#L760) at line 760
+- $\lbrace z : \mathsf{Fin} \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem auxiliary_statement_holds₃ : Cnt := by
-~~~
+- $( \mathsf{hz} : z \in \mathsf{ball} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{C} ) \thinspace N . r )$
+
+The conclusion is
+
+$$
+z \in \mathsf{ball} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{C} ) \thinspace R . a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zr
+    {z : Fin n → ℂ}
+    (hz : z ∈ ball (0 : Fin n → ℂ) N.r) :
+    z ∈ ball (0 : Fin n → ℂ) R.a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TangentPoints"]
+    m1["HolomorphicIntegrals"]
+    m2["HolomorphicIsSmooth"]
+    m3["CentralDegrees"]
+    m4["Main"]
+    m5["GenericSmoothness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexUniformisation.TangentPoints](../ComplexUniformisation/TangentPoints.lean) · [PeriodMap.HolomorphicIntegrals](HolomorphicIntegrals.lean) · [SeveralComplexVariables.HolomorphicIsSmooth](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Analysis/SeveralComplexVariables/HolomorphicIsSmooth.lean) · [IntegralModels.CentralDegrees](../IntegralModels/CentralDegrees.lean) · [TwistedShimuraVariety.Main](../TwistedShimuraVariety/Main.lean) · [UnitaryShimuraVariety.GenericSmoothness](../../Assembly/UnitaryShimuraVariety/GenericSmoothness.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [PeriodMap/ProjectiveModules](ProjectiveModules.lean) → [Uniformisation/AnalyticData](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/AnalyticData.lean) |
 | Analysis | 1 | [PeriodMap/HolomorphicIntegrals](HolomorphicIntegrals.lean) → [SeveralComplexVariables/Osgood](../../Analysis/SeveralComplexVariables/Osgood.lean) |
 | Assembly | 1 | [PeriodMap/HolomorphicIntegrals](HolomorphicIntegrals.lean) → [UnitaryShimuraVariety/GenericSmoothness](../../Assembly/UnitaryShimuraVariety/GenericSmoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

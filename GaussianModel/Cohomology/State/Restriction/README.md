@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/State
 
 [Restriction/Main](Main.lean) → [State/Imitation](../Imitation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `hom_mem`
 
-~~~lean
-theorem exists_restricted [X.Projective] [X.IsSmooth] (h : X.VeryAmple S.deg) (e : Submodule.span k (.range S.val) = X.deg S.deg) (long : Long S n) (pos : 0 < n) :
-~~~
+In this directory, [Restriction.Action](Action.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( h : \forall i , \varphi \thinspace ( . X \thinspace i ) = K . x \thinspace i )$
 
-~~~lean
-structure Restricted (K : GenericBundleRepresentationTester k R r L) (W : Window X (Ray.Alg S n)) where
-~~~
+The conclusion is
+
+$$
+\forall p , \varphi \thinspace p \in \mathsf{ends} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_mem
+    (h : ∀ i, φ (.X i) = K.x i) :
+    ∀ p, φ p ∈ ends K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Slopes"]
+    m1["Action"]
+    m2["Window"]
+    m3["Ideal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Restriction.Slopes](Slopes.lean) · [Restriction.Action](Action.lean) · [State.Window](../Window.lean) · [Restriction.Ideal](Ideal.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality.lean | 1 | [Restriction/Main](Main.lean) → [State/Duality](../Duality.lean) |
 | Imitation.lean | 1 | [Restriction/Main](Main.lean) → [State/Imitation](../Imitation.lean) |
 | WildSheaf.lean | 1 | [Restriction/Defs](Defs.lean) → [State/WildSheaf](../WildSheaf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

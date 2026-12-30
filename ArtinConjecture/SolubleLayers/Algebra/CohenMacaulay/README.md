@@ -16,17 +16,55 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Algebr
 
 [CohenMacaulay/Dimension](Dimension.lean) → [CompleteLocalRings/CohenStructure](../CompleteLocalRings/CohenStructure.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L161) at line 161
+## Statement of `span_range_le`
 
-~~~lean
-theorem isParam_X (σ : Type) [Fintype σ] : IsParam (MvPowerSeries.X : σ → MvPowerSeries σ R) :=
-~~~
+In this directory, [CohenMacaulay.Dimension](Dimension.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatColonIdeals.lean](FlatColonIdeals.lean#L62) at line 62
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem mem_of_fibre (I : Ideal A) [hI : I.IsPrime] {θ : C} (h : ∀ 𝔮 : Ideal C, 𝔮.IsPrime → 𝔮.comap (algebraMap A C) = I →
-~~~
+- $\lbrace x : \iota \to R \rbrace$
+
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace x ) \le I \leftrightarrow \forall i , x \thinspace i \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_range_le
+    {ι : Type}
+    {x : ι → R}
+    {I : Ideal R} :
+    Ideal.span (Set.range x) ≤ I ↔ ∀ i, x i ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Dimension"]
+    m2["AdicCompleteness"]
+    m3["CohenStructure"]
+    m4["Stalk"]
+    m5["Form"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [CohenMacaulay.Dimension](Dimension.lean) · [CommutativeAlgebra.AdicCompleteness](../CommutativeAlgebra/AdicCompleteness.lean) · [CompleteLocalRings.CohenStructure](../CompleteLocalRings/CohenStructure.lean) · [Main.Stalk](../../../AllFields/BaseChange/Main/Stalk.lean) · [Thin.Form](../../../AllFields/EveryField/MainConjecture/Thin/Form.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 8 | [CohenMacaulay/Dimension](Dimension.lean) → [Divisibility/Unmixed](../../FittingIdeals/Divisibility/Unmixed.lean) |
 | LinearMethod | 6 | [CohenMacaulay/FlatRegularElements](FlatRegularElements.lean) → [BoundaryRing/Algebra](../../LinearMethod/BoundaryRing/Algebra.lean) |
 | GaloisFields | 3 | [CohenMacaulay/Dimension](Dimension.lean) → [PowerSeriesNormality/HeightOne](../../../GaloisFields/Algebra/PowerSeriesNormality/HeightOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

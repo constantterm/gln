@@ -16,17 +16,46 @@ One exit from this directory is [PureWeightEigenvector](PureWeightEigenvector.le
 
 [Truncations/PureWeightEigenvector](PureWeightEigenvector.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PureWeightEigenvector.lean](PureWeightEigenvector.lean#L12) at line 12
+## Statement of `theta_eigenvector_of_pure_weight_atEveryPrime`
 
-~~~lean
-theorem theta_eigenvector_of_pure_weight_atEveryPrime : AbsoluteGrothendieck.CurveHodgeTateWeights.CharacterVectorIsSenEigenvectorAtEveryPrime p := by
-~~~
+In this directory, [Truncations.PureWeightEigenvector](PureWeightEigenvector.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwistedQuotientLimit.lean](TwistedQuotientLimit.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CurveHodgeTateWeights`, $\mathbf{N3}$ denotes `CharacterVectorIsSenEigenvectorAtEveryPrime`.
 
-~~~lean
-theorem twisted_difference_quotient_limit_eq_zero_atEveryPrime (hp3 : 2 ≤ p) (A : GaussFieldAbelConverse.GaussFieldArithmeticForm (G.ext hL)) (res : isometricAutFixing A.H →* A.U) (hio : A.io = G.io)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theta_eigenvector_of_pure_weight_atEveryPrime :
+    AbsoluteGrothendieck.CurveHodgeTateWeights.CharacterVectorIsSenEigenvectorAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedQuotientLimit"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.Truncations.PureWeightEigenvector"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.Truncations.PureWeightEigenvector"]
+    m3["Statement"]
+    m4["EigensectionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Truncations.TwistedQuotientLimit](TwistedQuotientLimit.lean) · [Truncations.PureWeightEigenvector](PureWeightEigenvector.lean) · [Truncations.PureWeightEigenvector](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/Truncations/PureWeightEigenvector.lean) · [HodgeTateWeights.Statement](../Statement.lean) · [HodgeTateWeights.EigensectionCount](../EigensectionCount.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigensectionCount.lean | 1 | [Truncations/PureWeightEigenvector](PureWeightEigenvector.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part10](Part10.lean), imported by [Part20/Lemma
 
 [Steps/Part10](Part10.lean) → [Lemmas/Part07](../../../LemmasTwo/Part20/Lemmas/Part07.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L120) at line 120
+## Statement of `cn_range_iff`
 
-~~~lean
-theorem s0_holds : S0 := by
-~~~
+In this directory, [Steps.Part02](Part02.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L81) at line 81
+- $\lbrace D \rbrace$
 
-~~~lean
-theorem s1_of (mx : IntersectionMeasureStatement) (ta : AtomStatement₃) (he : NoAtomAtOne) : N.S1 := by
-~~~
+Here $\mathbf{N1}$ denotes `IsVirtuallyInnerOn`, $\mathbf{N2}$ denotes `IsLocallyInnerOn`.
+
+The conclusion is
+
+$$
+N . \mathbf{N1} \thinspace \alpha . \mathsf{range} \thinspace D \leftrightarrow \mathbf{N2} \thinspace \alpha \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cn_range_iff
+    {D} :
+    N.IsVirtuallyInnerOn α.range D ↔ IsLocallyInnerOn α D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Part02"]
+    m2["LineClasses"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteOrbits.Lemmas](../Lemmas.lean) · [Steps.Part02](Part02.lean) · [Statements.LineClasses](../Statements/LineClasses.lean) · [FiniteOrbits.Main](../Main.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [Steps/Part10](Part10.lean) → [Lemmas/Part07](../../../LemmasTwo/Part20/Lemmas/Part07.lean) |
 | AutomorphismPowers.lean | 1 | [Steps/Part10](Part10.lean) → [FiniteOrbits/AutomorphismPowers](../AutomorphismPowers.lean) |
 | Members.lean | 1 | [Steps/Part10](Part10.lean) → [FiniteOrbits/Members](../Members.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

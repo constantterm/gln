@@ -16,11 +16,47 @@ One exit from this directory is [RankTwoUnramified](RankTwoUnramified.lean), imp
 
 [FlatRepresentations/RankTwoUnramified](RankTwoUnramified.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankTwoUnramified.lean](RankTwoUnramified.lean#L1273) at line 1273
+## Statement of `w01`
 
-~~~lean
-theorem gTriM (p : ℕ) [hp : Fact p.Prime] : OrdinaryCaseUnitClass p := by
-~~~
+In this directory, [FlatRepresentations.RankTwoUnramified](RankTwoUnramified.lean#L569) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w : \mathsf{Fin} \thinspace 2 )$
+
+The conclusion is
+
+$$
+w = 0 \lor w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem w01
+    (w : Fin 2) :
+    w = 0 ∨ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatRepresentations"]
+    m1["RankTwoUnramified"]
+    m2["FrobeniusDegreeKernel"]
+    m3["UnramifiedGradedModules"]
+    m4["HomomorphismOrigin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FontaineLaffailleRankTwo.FlatRepresentations](../FontaineLaffailleRankTwo/FlatRepresentations.lean) · [FlatRepresentations.RankTwoUnramified](RankTwoUnramified.lean) · [FontaineLaffailleRankTwo.FrobeniusDegreeKernel](../FontaineLaffailleRankTwo/FrobeniusDegreeKernel.lean) · [FontaineLaffailleRankTwo.UnramifiedGradedModules](../FontaineLaffailleRankTwo/UnramifiedGradedModules.lean) · [PotentialRealMultiplication.HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [FlatRepresentations/RankTwoUnramified](RankTwoUnramified.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

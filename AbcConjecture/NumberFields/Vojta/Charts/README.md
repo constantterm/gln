@@ -16,17 +16,56 @@ One exit from this directory is [Statement](Statement.lean), imported by [Vojta/
 
 [Charts/Statement](Statement.lean) → [Effective/Statement](../Effective/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L124) at line 124
+## Statement of `val_inv`
 
-~~~lean
-theorem hypersurfaceOf_of (points : PointsOffHypersurface) (prime : SmoothIsPrime) (model : ExistsModel)
-~~~
+In this directory, [Charts.CoverValues](CoverValues.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOverPlaces.lean](SumOverPlaces.lean#L100) at line 100
+- $\lbrace a : K \rbrace$
 
-~~~lean
-theorem sumOverPlaces : SumOverPlaces := by
-~~~
+- $( \mathsf{ha} : a \in z . A )$
+
+- $( \mathsf{ha}^{\prime} : a^{-1} \in z . A )$
+
+- $( \mathsf{h0} : a \ne 0 )$
+
+The conclusion is
+
+$$
+z . \mathsf{val} \thinspace a^{-1} = ( z . \mathsf{val} \thinspace a )^{-1} \land z . \mathsf{val} \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_inv
+    {a : K}
+    (ha : a ∈ z.A)
+    (ha' : a⁻¹ ∈ z.A)
+    (h0 : a ≠ 0) :
+    z.val a⁻¹ = (z.val a)⁻¹ ∧ z.val a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts.Statement"]
+    m1["CoverValues"]
+    m2["PlaceCoverBounds"]
+    m3["LocalCoverBounds"]
+    m4["Effective.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Charts.Statement](Statement.lean) · [Charts.CoverValues](CoverValues.lean) · [Charts.PlaceCoverBounds](PlaceCoverBounds.lean) · [Charts.LocalCoverBounds](LocalCoverBounds.lean) · [Effective.Statement](../Effective/Statement.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeFreeVojta | 1 | [Charts/Statement](Statement.lean) → [DegreeFreeVojta/FramesOfProductFormula](../../DegreeFreeVojta/FramesOfProductFormula.lean) |
 | Effective | 1 | [Charts/Statement](Statement.lean) → [Effective/Statement](../Effective/Statement.lean) |
 | TripleExponential | 1 | [Charts/LocalCoverBounds](LocalCoverBounds.lean) → [RationalPoints/CoverQuotientBounds](../TripleExponential/RationalPoints/CoverQuotientBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

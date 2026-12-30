@@ -16,17 +16,48 @@ One exit from this directory is [IdeleDivisors](IdeleDivisors.lean), imported by
 
 [WhittakerZetaSums/IdeleDivisors](IdeleDivisors.lean) → [FunctionFieldCharacters/DegreeCharacter](../../ClassFieldTheory/FunctionFieldCharacters/DegreeCharacter.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdeleDivisors.lean](IdeleDivisors.lean#L59) at line 59
+## Statement of `mem_LSp_iff₂`
 
-~~~lean
-theorem ideleDivisor₂_holds : IdeleDivisorProperties := by
-~~~
+In this directory, [WhittakerZetaSums.UnitInvariance](UnitInvariance.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisedSums.lean](NormalisedSums.lean#L14) at line 14
+- $\lbrace D : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-def placeWeightAtOrder (v : B.HPlace ka K) (k : ℤ) : PadicAlgCl l :=
-~~~
+- $\lbrace b : K \rbrace$
+
+The conclusion is
+
+$$
+b \in B . \mathsf{LSp} \thinspace D \leftrightarrow B . \mathsf{InL} \thinspace D \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp_iff₂
+    {D : B.HDiv ka K}
+    {b : K} :
+    b ∈ B.LSp D ↔ B.InL D b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleDivisors"]
+    m1["UnitInvariance"]
+    m2["DegreeBound"]
+    m3["Inverse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerZetaSums.IdeleDivisors](IdeleDivisors.lean) · [WhittakerZetaSums.UnitInvariance](UnitInvariance.lean) · [WeilDifferentials.DegreeBound](../../Curves/Curves/WeilDifferentials/DegreeBound.lean) · [FunctionFieldStatements.Inverse](../../Curves/FunctionFieldStatements/Inverse.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [WhittakerZetaSums/IdeleDivisors](IdeleDivisors.lean) → [FunctionFieldCharacters/DegreeCharacter](../../ClassFieldTheory/FunctionFieldCharacters/DegreeCharacter.lean) |
 | Adeles | 1 | [WhittakerZetaSums/IdeleDivisors](IdeleDivisors.lean) → [RayClassFiniteness/IdeleQuotient](../../Adeles/RayClassFiniteness/IdeleQuotient.lean) |
 | CuspidalTypes | 1 | [WhittakerZetaSums/LocalForms](LocalForms.lean) → [CuspidalTypes/ResidueClasses](../CuspidalTypes/ResidueClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ShiftedOperator](ShiftedOperator.lean), importe
 
 [GrowthVectors/ShiftedOperator](ShiftedOperator.lean) → [BoundedConnection/LaurentComponents](../../ClosedGroupsModuloCusps/BoundedConnection/LaurentComponents.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShiftedOperator.lean](ShiftedOperator.lean#L71) at line 71
+## Statement of `th_frac`
 
-~~~lean
-theorem localizedNormLe_inv_s_pow_mul_bracket_mul (hr0 : 0 < r 0) (a : Fin (m + 1) → Fin h → ℤ_[p]) {g : PS m CC} {K' : ℝ} (hg : HasGaussNormLe r g K') :
-~~~
+In this directory, [GrowthVectors.Independence](Independence.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassParts.lean](ClassParts.lean#L71) at line 71
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem growth_class_part_properties (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.BTh p := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathsf{Subring} \thinspace K )$
+
+- $( x : \mathsf{Subfield} . \mathsf{closure} \thinspace ( A : \mathsf{Set} \thinspace K ) )$
+
+The conclusion is
+
+$$
+\exists a \in A , \exists b \in A , b \ne 0 \land b \cdot ( x : K ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_frac
+    {K : Type}
+    [Field K]
+    (A : Subring K)
+    (x : Subfield.closure (A : Set K)) :
+    ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ b * (x : K) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["ClassParts"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GrowthVectors.Independence](Independence.lean) · [GrowthVectors.ClassParts](ClassParts.lean) · [DiscClasses.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [GrowthVectors/ClassParts](ClassParts.lean) → [DiscClasses/Main](../Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [GrowthVectors/ShiftedOperator](ShiftedOperator.lean) → [BoundedConnection/LaurentComponents](../../ClosedGroupsModuloCusps/BoundedConnection/LaurentComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

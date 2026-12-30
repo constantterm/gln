@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [UniversalUnramifiedNorms/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `two_le_prime_of_context_atEveryPrime₂`
 
-~~~lean
-theorem sz_S0_atEveryPrime : StableSubspaceFromPartsAtEveryPrime p := by
-~~~
+In this directory, [UniversalUnramifiedNorms.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodHomomorphism.lean](PeriodHomomorphism.lean#L38) at line 38
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem sz_P_hom_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (x : z.G.CC) (hx : z.Cl x)
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_context_atEveryPrime₂
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodHomomorphism"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.UniversalUnramifiedNorms.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.UniversalUnramifiedNorms.Main"]
+    m3["StableSubspaceStatements"]
+    m4["TransportRankOne.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniversalUnramifiedNorms.PeriodHomomorphism](PeriodHomomorphism.lean) · [UniversalUnramifiedNorms.Main](Main.lean) · [UniversalUnramifiedNorms.Main](../../../../AbsoluteGrothendieckConjecture/TransportRankOne/UniversalUnramifiedNorms/Main.lean) · [TransportRankOne.StableSubspaceStatements](../StableSubspaceStatements.lean) · [TransportRankOne.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeisenbergCoverOperators | 1 | [UniversalUnramifiedNorms/PeriodHomomorphism](PeriodHomomorphism.lean) → [HeisenbergCoverOperators/LatticeMapPullback](../HeisenbergCoverOperators/LatticeMapPullback.lean) |
 | Main.lean | 1 | [UniversalUnramifiedNorms/Main](Main.lean) → [TransportRankOne/Main](../Main.lean) |
 | TransportOfEta | 1 | [UniversalUnramifiedNorms/PeriodHomomorphism](PeriodHomomorphism.lean) → [TransportOfEta/Main](../TransportOfEta/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

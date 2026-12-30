@@ -16,17 +16,52 @@ One exit from this directory is [Count](Count.lean), imported by [Assembly/Funct
 
 [PlacesAbove/Count](Count.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L12) at line 12
+## Statement of `below_act`
 
-~~~lean
-theorem sumResidueDegreesEqIndex_holds : SumResidueDegreesEqIndex := by
-~~~
+In this directory, [PlacesAbove.Transitivity](Transitivity.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDegree.lean](ResidueDegree.lean#L19) at line 19
+- $( \sigma : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem deg_eq {p : ℕ} {ka K : Type} [Field ka] [Finite ka] [CharP ka p] [Field K] [Algebra ka K]
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{below} \thinspace ( \mathsf{HE} . \mathsf{act} \thinspace \sigma \thinspace u ) = \mathsf{HE} . \mathsf{below} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_act
+    (σ : HE.GK K)
+    (u : ValuationSubring (HE.Cl K)) :
+    HE.below (HE.act σ u) = HE.below u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteConstants"]
+    m1["Transitivity"]
+    m2["ContractionProper"]
+    m3["LocalUnitCondition"]
+    m4["DecompositionGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdditiveRelation.InfiniteConstants](../../FundamentalGroups/AdditiveRelation/InfiniteConstants.lean) · [PlacesAbove.Transitivity](Transitivity.lean) · [ReductionDescent.ContractionProper](../../Curves/ReductionDescent/ContractionProper.lean) · [ArtinInduction.LocalUnitCondition](../ArtinInduction/LocalUnitCondition.lean) · [PlacesAbove.DecompositionGroup](DecompositionGroup.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinInduction | 1 | [PlacesAbove/PlaceBelow](PlaceBelow.lean) → [ArtinInduction/Main](../ArtinInduction/Main.lean) |
 | GaloisRepresentations | 1 | [PlacesAbove/ResidueDegree](ResidueDegree.lean) → [Unipotence/ConjugacyOfPlaces](../../GaloisRepresentations/Unipotence/ConjugacyOfPlaces.lean) |
 | GaussSums | 1 | [PlacesAbove/PlaceBelow](PlaceBelow.lean) → [GaussSums/PlaceBelow](../GaussSums/PlaceBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

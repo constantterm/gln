@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [SteinbergForms/L
 
 [Cell/Defs](Defs.lean) → [Lamination/Groups](../../Lamination/Groups.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L194) at line 194
+## Statement of `supp_subset_iff`
 
-~~~lean
-@[simp] theorem mem_simplex {ψ : Profile G} : (u, a) ∈ simplex ψ ↔ a.Pos ∧ a 0 + a 1 < ψ u := .rfl
-~~~
+In this directory, [Cell.Basic](Basic.lean#L281) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tiles.lean](Tiles.lean#L110) at line 110
+- $( c : \mathsf{IsClosed} \thinspace V )$
 
-~~~lean
-theorem exists_boxes (ψ : Cell G) (v : V ∈ 𝓝 1) (d : 0 < δ) : ∃ (s : Finset (Cell G)), ψ.lower δ ≤ s.sup id ∧
-~~~
+The conclusion is
+
+$$
+\psi . \mathsf{supp} \subseteq V \leftrightarrow \forall u \thinspace a , ( u , a ) \in \psi \to u \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_subset_iff
+    (c : IsClosed V) :
+    ψ.supp ⊆ V ↔ ∀ u a, (u, a) ∈ ψ → u ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Area"]
+    m3["FundamentalDomain"]
+    m4["ThickEdgeKernels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cell.Defs](Defs.lean) · [Cell.Basic](Basic.lean) · [Cell.Area](Area.lean) · [Lists.FundamentalDomain](../../Lamination/Lists/FundamentalDomain.lean) · [Diagonals.ThickEdgeKernels](../../Lamination/Diagonals/ThickEdgeKernels.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeMetric | 2 | [Cell/Defs](Defs.lean) → [TateLimit/Defs](../../HodgeMetric/TateLimit/Defs.lean) |
 | Cell.lean | 1 | [Cell/Tiles](Tiles.lean) → [Variety/Cell](../Cell.lean) |
 | Cycles | 1 | [Cell/Basic](Basic.lean) → [LineBundles/Base](../../Cycles/LineBundles/Base.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [WellDefined](WellDefined.lean), imported by [Cu
 
 [ReductionOfForms/WellDefined](WellDefined.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WellDefined.lean](WellDefined.lean#L37) at line 37
+## Statement of `goodRed_valuation_mul_le`
 
-~~~lean
-theorem formReductionWellDefined_of_derivationCommutes (h3 : DerivationCommutesWithReduction) : FormReductionWellDefined.{0} := by
-~~~
+In this directory, [ReductionOfForms.BoundedDerivation](BoundedDerivation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedDerivation.lean](InducedDerivation.lean#L28) at line 28
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem derivation_induces_derivation_on_reduction : RFwdCut_InduceG := by
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \in G . A )$
+
+- $( g : F )$
+
+The conclusion is
+
+$$
+G . A . \mathsf{valuation} \thinspace ( f \cdot g ) \le G . A . \mathsf{valuation} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_valuation_mul_le
+    (G : GoodRed E O F Fb)
+    {f : F}
+    (hf : f ∈ G.A)
+    (g : F) :
+    G.A.valuation (f * g) ≤ G.A.valuation g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WellDefined"]
+    m1["BoundedDerivation"]
+    m2["SpanningFamily"]
+    m3["ReductionOfForms.Main"]
+    m4["TorsionKummerForms"]
+    m5["LiftingForms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionOfForms.WellDefined](WellDefined.lean) · [ReductionOfForms.BoundedDerivation](BoundedDerivation.lean) · [ReductionDimension.SpanningFamily](../Curves/ReductionDimension/SpanningFamily.lean) · [ReductionOfForms.Main](Main.lean) · [GoodReduction.TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) · [LiftingForms.Main](../LiftingForms/Main.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GoodReduction | 5 | [ReductionOfForms/BoundedDerivation](BoundedDerivation.lean) → [GoodReduction/TorsionKummerForms](../GoodReduction/TorsionKummerForms.lean) |
 | LiftingForms | 5 | [ReductionOfForms/BoundedDerivation](BoundedDerivation.lean) → [LiftingForms/Main](../LiftingForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

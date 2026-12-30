@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFibre/Lines
 
 [WindowFilling/Main](Main.lean) → [Lines/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `excess_preimage_preimage_le`
 
-~~~lean
-theorem typical_fills (R : S.Realises Y) : ∀ᶠ F : Points.Far W in typicalFar W, ∀ [F.Principal] [Countable F.I] f (r m : ℕ) (η C : ℝ), 0 < r → 0 < m → 0 < η →
-~~~
+In this directory, [WindowFilling.ThinLayers](ThinLayers.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallRowDegree.lean](SmallRowDegree.lean#L35) at line 35
+- $( f : K . \mathsf{Map} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem fills_of (pr : 0 < r) (pm : 0 < m) (pv : 0 < v) (p : 0 < η) (one : η ≤ 1) (pa : 0 < a) (thin : a ≤ 1) (rank : ∀ z, V.rank z = v)
-~~~
+- $( X \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( f . \mathsf{preimage} \thinspace X ) \thinspace ( f . \mathsf{preimage} \thinspace Y ) \le \mathsf{exc} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_preimage_preimage_le
+    (f : K.Map ι κ)
+    (X Y) :
+    exc (f.preimage X) (f.preimage Y) ≤ exc X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankDrop"]
+    m1["ThinLayers"]
+    m2["LagrangeInterpolation"]
+    m3["RankAsLengthLimit"]
+    m4["SmallRowDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lines.RankDrop](../RankDrop.lean) · [WindowFilling.ThinLayers](ThinLayers.lean) · [ConservationLaw.LagrangeInterpolation](../../../../../MainComponent/ConservationLaw/LagrangeInterpolation.lean) · [ConservationLaw.RankAsLengthLimit](../../../../../MainComponent/ConservationLaw/RankAsLengthLimit.lean) · [WindowFilling.SmallRowDegree](SmallRowDegree.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [WindowFilling/Main](Main.lean) → [Lines/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

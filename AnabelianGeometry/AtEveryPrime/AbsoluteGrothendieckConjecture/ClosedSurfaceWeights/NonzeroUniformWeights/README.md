@@ -16,17 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [PuncturedSurfa
 
 [NonzeroUniformWeights/Basic](Basic.lean) → [RankFormulas/OpenGroupMultiplicities](../../PuncturedSurfaceWeights/RankFormulas/OpenGroupMultiplicities.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L57) at line 57
+## Statement of `u1_main_atEveryPrime`
 
-~~~lean
-theorem u1_main_atEveryPrime : UniformNonzeroWeightsAtEveryPrime p := by
-~~~
+In this directory, [NonzeroUniformWeights.Basic](Basic.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [CharacterTwist.lean](CharacterTwist.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `UniformNonzeroWeightsAtEveryPrime`.
 
-~~~lean
-theorem twist_keeps_weight_multiplicity_atEveryPrime : TwistKeepsWeightMultiplicityAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u1_main_atEveryPrime :
+    UniformNonzeroWeightsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.NonzeroUniformWeights.Basic"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.NonzeroUniformWeights.Basic"]
+    m2["Statement"]
+    m3["Main"]
+    m4["OpenGroupMultiplicities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonzeroUniformWeights.Basic](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) · [NonzeroUniformWeights.Basic](Basic.lean) · [ClosedSurfaceWeights.Statement](../Statement.lean) · [SenOperatorFreeGroup.Main](../../SenOperatorFreeGroup/Main.lean) · [RankFormulas.OpenGroupMultiplicities](../../PuncturedSurfaceWeights/RankFormulas/OpenGroupMultiplicities.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZeroAndOpenSubgroups | 1 | [NonzeroUniformWeights/CharacterTwist](CharacterTwist.lean) → [WeightOneMultiplicity/TwistedClasses](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) |
 | PuncturedSurfaceWeights | 1 | [NonzeroUniformWeights/Basic](Basic.lean) → [RankFormulas/OpenGroupMultiplicities](../../PuncturedSurfaceWeights/RankFormulas/OpenGroupMultiplicities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

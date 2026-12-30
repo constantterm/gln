@@ -16,17 +16,56 @@ One exit from this directory is [AlmostAlgebraicIndependence](AlmostAlgebraicInd
 
 [ColumnIndependence/AlmostAlgebraicIndependence](AlmostAlgebraicIndependence.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlmostAlgebraicIndependence.lean](AlmostAlgebraicIndependence.lean#L9) at line 9
+## Statement of `IsIsotropic.exists_symplectic`
 
-~~~lean
-theorem columnsAreIndependent : ColumnsAreIndependent := by
-~~~
+In this directory, [ColumnIndependence.IsotropicStiefelVarieties](IsotropicStiefelVarieties.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RemezInequality.lean](RemezInequality.lean#L98) at line 98
+- $( h : \mathsf{IsIsotropic} \thinspace I )$
 
-~~~lean
-theorem pow_le_of_hasRank [Finite V] {D : ℕ} {K : Finset (Edge centre × Fin (g + g) × Fin r)} (hr : 0 < r)
-~~~
+- $( \mathsf{hp} : p \cdot I = 1 )$
+
+- $\lbrace A : \mathsf{Mat} \thinspace r \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hA} : \mathsf{IsUnit} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Mat} \thinspace ( g + g ) \thinspace \mathbb{C} , \mathsf{HasMultiplier} \thinspace u \thinspace 1 \land u \cdot I = I \cdot A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsIsotropic.exists_symplectic
+    (h : IsIsotropic I)
+    (hp : p * I = 1)
+    {A : Mat r ℂ}
+    (hA : IsUnit A) :
+    ∃ u : Mat (g + g) ℂ, HasMultiplier u 1 ∧ u * I = I * A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Isotropic<br/>StiefelVarieties"]
+    m2["Isotropy"]
+    m3["Parameters"]
+    m4["Traces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Symplectic.Basic](../Symplectic/Basic.lean) · [ColumnIndependence.IsotropicStiefelVarieties](IsotropicStiefelVarieties.lean) · [ColumnIndependence.Isotropy](Isotropy.lean) · [ColumnIndependence.Parameters](Parameters.lean) · [ColumnIndependence.Traces](Traces.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [ColumnIndependence/AlmostAlgebraicIndependence](AlmostAlgebraicIndependence.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

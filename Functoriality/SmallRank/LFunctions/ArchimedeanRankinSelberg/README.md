@@ -16,17 +16,45 @@ One exit from this directory is [ThreeCircles](ThreeCircles.lean), imported by [
 
 [ArchimedeanRankinSelberg/ThreeCircles](ThreeCircles.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThreeCircles.lean](ThreeCircles.lean#L1961) at line 1961
+## Statement of `ft_ga_eq_ga`
 
-~~~lean
-theorem facOpP : FacOp := fun K _ _ _ n π b hu =>
-~~~
+In this directory, [ArchimedeanRankinSelberg.AlgebraOfPairs](AlgebraOfPairs.lean#L526) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GodementSections.lean](GodementSections.lean#L846) at line 846
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem exists_pk_godementSection (hI : IwasawaMeasureFormula) (hP : PGF) {l : ℕ → ℤ} {μ : ℕ → ℂ} {α : ℝ} {f : Fn n} {Φ : (Fin n → Fin (n + 1) → ℂ) → ℂ}
-~~~
+The conclusion is
+
+$$
+\mathsf{ft} \thinspace b \thinspace ( \mathsf{ga} : ( \iota \to \mathbb{C} ) \to \mathbb{C} ) = \mathsf{ga}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ft_ga_eq_ga
+    (b : Bool) :
+    ft b (ga : (ι → ℂ) → ℂ) = ga
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["AlgebraOfPairs"]
+    m2["GaugeCalculus"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Parts.Part04](../../Parts/Part04.lean) · [ArchimedeanRankinSelberg.AlgebraOfPairs](AlgebraOfPairs.lean) · [GodementSections.GaugeCalculus](../../RealGroups/GodementSections/GaugeCalculus.lean) · [Ramanujan.Main](../../AutomorphicForms/Ramanujan/Main.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonVanishing | 3 | [ArchimedeanRankinSelberg/ThreeCircles](ThreeCircles.lean) → [NonVanishing/AsaiProduct](../NonVanishing/AsaiProduct.lean) |
 | TraceFormula | 3 | [ArchimedeanRankinSelberg/ThreeCircles](ThreeCircles.lean) → [GL2BaseChangeSpectral/PureTensorModification](../../TraceFormula/GL2BaseChangeSpectral/PureTensorModification.lean) |
 | Assembly | 1 | [ArchimedeanRankinSelberg/ThreeCircles](ThreeCircles.lean) → [TensorProduct/CoreHypotheses](../../Assembly/TensorProduct/CoreHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [LFunct
 
 [ClearingPolynomial/Existence](Existence.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L289) at line 289
+## Statement of `cancel`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.clearsOfHankelEstimate_holds : ArtinGalois.MeanValueTheory.ClearsOfHankelEstimate := by
-~~~
+In this directory, [ClearingPolynomial.Existence](Existence.lean#L180) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace c : \mathbb{R} \rbrace$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.last_holds : ArtinGalois.MeanValueTheory.Last := by
-~~~
+- $( \mathsf{hc} : c \ne 0 )$
+
+- $( a \thinspace e \thinspace n : \mathbb{R} )$
+
+The conclusion is
+
+$$
+c^{-1} \cdot ( a \cdot ( c \cdot e ) \cdot n ) = a \cdot e \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cancel
+    {c : ℝ}
+    (hc : c ≠ 0)
+    (a e n : ℝ) :
+    c⁻¹ * (a * (c * e) * n) = a * e * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["Existence"]
+    m2["ReductionToHighRank"]
+    m3["Main"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [ClearingPolynomial.Existence](Existence.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [MeanValueAssembly.Main](../MeanValueAssembly/Main.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 2 | [ClearingPolynomial/Existence](Existence.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [HeckeCorrespondences](HeckeCorrespondences.lean
 
 [SlantProduct/HeckeCorrespondences](HeckeCorrespondences.lean) → [ZetaOperator/ChainMap](../ChainMap.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeCorrespondences.lean](HeckeCorrespondences.lean#L95) at line 95
+## Statement of `exists_toListCochain_eq_trunc`
 
-~~~lean
-theorem cap_hecke {h} (hh : IsCor L' L'' h) (hk : IsKer L L' r k) (closed : cob k = 0) (hf : IsFund f) :
-~~~
+In this directory, [SlantProduct.InhomogeneousCochains](InhomogeneousCochains.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InhomogeneousCochains.lean](InhomogeneousCochains.lean#L123) at line 123
+- $\lbrace \eta \rbrace$
 
-~~~lean
-theorem homotopy {F} (h : NullHtpy L L' F) (Z : ArtinGalois.Z.LevelCochainComplex₄ L'.U ρ' ⟶ ArtinGalois.Z.LevelCochainComplex₄ L.U ρ) (hZ : ∀ n c, toL ρ n ((Z.f n).hom c) = F (toL ρ' n c)) :
-~~~
+- $( h : L . \mathsf{IsCo} \thinspace \eta )$
+
+- $( n )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{toL} \thinspace \rho \thinspace n \thinspace c = \mathsf{trunc} \thinspace ( n + 1 ) \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toListCochain_eq_trunc
+    {η}
+    (h : L.IsCo η)
+    (n) :
+    ∃ c, toL ρ n c = trunc (n + 1) η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapProduct"]
+    m1["InhomogeneousCochains"]
+    m2["ChainMap"]
+    m3["NeatLevels"]
+    m4["HeckeCorrespondences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SlantProduct.CapProduct](CapProduct.lean) · [SlantProduct.InhomogeneousCochains](InhomogeneousCochains.lean) · [ZetaOperator.ChainMap](../ChainMap.lean) · [CohomologyClasses.NeatLevels](../CohomologyClasses/NeatLevels.lean) · [SlantProduct.HeckeCorrespondences](HeckeCorrespondences.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChainMap.lean | 2 | [SlantProduct/HeckeCorrespondences](HeckeCorrespondences.lean) → [ZetaOperator/ChainMap](../ChainMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

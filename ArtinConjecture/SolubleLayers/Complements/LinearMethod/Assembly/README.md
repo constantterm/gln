@@ -16,17 +16,46 @@ One exit from this directory is [Families](Families.lean), imported by [Compleme
 
 [Assembly/Families](Families.lean) → [LinearMethod/MainTheorems](../MainTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L142) at line 142
+## Statement of `Main.Partner.F_proof`
 
-~~~lean
-theorem _root_.ArtinSoluble.Main.Partner.F : type_of% (@_root_.ArtinSoluble.Main.Partner.F_type _) := @_root_.ArtinSoluble.Main.Partner.F_proof
-~~~
+In this directory, [Assembly.Families](Families.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [AxisExistence.lean](AxisExistence.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem _root_.ArtinSoluble.Main.Partner.B2 : type_of% (@_root_.ArtinSoluble.Main.Partner.B2_type _) := @_root_.ArtinSoluble.Main.Partner.B2_proof
-~~~
+$$
+\mathsf{Main} . \mathsf{FamilyTheorems}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Main.Partner.F_proof :
+    Main.FamilyTheorems
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyHypotheses"]
+    m1["Complements.Linear<br/>Method.Assembly.Families"]
+    m2["SolubleLayers.Linear<br/>Method.Assembly.Families"]
+    m3["FamilyProperties"]
+    m4["SlicedTower"]
+    m5["HidaTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.FamilyHypotheses](../../Main/FamilyHypotheses.lean) · [Assembly.Families](Families.lean) · [Assembly.Families](../../../LinearMethod/Assembly/Families.lean) · [Assembly.FamilyProperties](FamilyProperties.lean) · [Assembly.SlicedTower](SlicedTower.lean) · [Assembly.HidaTower](HidaTower.lean)
 
 ## Files here
 
@@ -76,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 10 | [Assembly/FamilyForm](FamilyForm.lean) → [Germs/EulerFactors](../Multivectors/Germs/EulerFactors.lean) |
 | Crystalline | 8 | [Assembly/FamilyProperties](FamilyProperties.lean) → [RootTower/CrystallineOfKurihara](../Crystalline/RootTower/CrystallineOfKurihara.lean) |
 | FixedPrimes | 8 | [Assembly/FixedPrimes](FixedPrimes.lean) → [FixedPrimes/Main](../FixedPrimes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

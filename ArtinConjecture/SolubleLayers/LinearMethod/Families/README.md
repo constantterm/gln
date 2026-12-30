@@ -16,17 +16,47 @@ One exit from this directory is [LimitFields/HeckeCharacters](LimitFields/HeckeC
 
 [LimitFields/HeckeCharacters](LimitFields/HeckeCharacters.lean) → [ArithmeticHypotheses/TotallyComplex](../../../AllFieldsProofs/EveryField/Automorphy/ArithmeticHypotheses/TotallyComplex.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitFields/HeckeCharacters.lean](LimitFields/HeckeCharacters.lean#L95) at line 95
+## Statement of `mem_or`
 
-~~~lean
-theorem prod_loc_artin_eq_one [Finite A] [DiscreteTopology A] {G : Subgroup GQ} (o : IsOpen (G : Set GQ)) (le : G ≤ B.E) (c : Z.IsChar G {v | v.char = p} χ)
-~~~
+In this subtree, [Comparison.ResidualTwists](Comparison/ResidualTwists.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitFields/AlgebraicCharacters.lean](LimitFields/AlgebraicCharacters.lean#L66) at line 66
+- $( h : x \cdot y \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A )$
 
-~~~lean
-theorem IsBasic.exists_cc : ∃ ω, IsCC B π ω ∧ HasWt B π.G ω 0 := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A \lor y \in \mathsf{ideal} \thinspace E \thinspace X \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_or
+    (h : x * y ∈ ideal E X A) :
+    x ∈ ideal E X A ∨ y ∈ ideal E X A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Maps"]
+    m1["ResidualTwists"]
+    m2["Primitivity"]
+    m3["Diagonal"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundaryRing.Maps](../BoundaryRing/Maps.lean) · [Comparison.ResidualTwists](Comparison/ResidualTwists.lean) · [Comparison.Primitivity](Comparison/Primitivity.lean) · [LinearForm.Diagonal](../../../AllFields/EveryField/Analysis/LinearForm/Diagonal.lean) · [Primitivity.Main](Primitivity/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ theorem IsBasic.exists_cc : ∃ ω, IsCC B π ω ∧ HasWt B π.G ω 0 := by
 | PatchedFamilies | 26 | [InducedAxis/HeckePolynomials](InducedAxis/HeckePolynomials.lean) → [PatchedFamilies/PatchedForm](../PatchedFamilies/PatchedForm.lean) |
 | FixedPrimes | 20 | [Values/Main](Values/Main.lean) → [FixedPrimes/MainTheorem](../FixedPrimes/MainTheorem.lean) |
 | ZetaOperator | 14 | [LimitFields/AlgebraicCharacters](LimitFields/AlgebraicCharacters.lean) → [ZetaOperator/GaloisCentralCharacter](../ZetaOperator/GaloisCentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

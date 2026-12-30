@@ -16,17 +16,53 @@ One exit from this directory is [Osgood](Osgood.lean), imported by [AbelianVarie
 
 [Holomorphic/Osgood](Osgood.lean) → [ThetaFrames/MeromorphicSums](../../../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Osgood.lean](Osgood.lean#L185) at line 185
+## Statement of `analyticOnNhd_of_differentiableOn`
 
-~~~lean
-theorem exists_compact_maximum_off_zeros {V : Set E} (hV : IsOpen V) {x : E} (hx : x ∈ V) {b : E →
-~~~
+In this directory, [Holomorphic.Osgood](Osgood.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonDenominator.lean](CommonDenominator.lean#L17) at line 17
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
 
-~~~lean
-theorem exists_least_denominator {W : Set (Fin g → ℂ)} (hW : IsOpen W) {x} (hx : x ∈ W)
-~~~
+- $\lbrace f : E \to F \rbrace$
+
+- $( \mathsf{hf} : \mathbf{N1} \thinspace \mathbb{C} \thinspace f \thinspace U )$
+
+Here $\mathbf{N1}$ denotes `DifferentiableOn`.
+
+The conclusion is
+
+$$
+\mathsf{AnalyticOnNhd} \thinspace \mathbb{C} \thinspace f \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem analyticOnNhd_of_differentiableOn
+    (hU : IsOpen U)
+    {f : E → F}
+    (hf : DifferentiableOn ℂ f U) :
+    AnalyticOnNhd ℂ f U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Osgood"]
+    m1["Denominator"]
+    m2["MeromorphicSums"]
+    m3["QuasiPeriod"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Holomorphic.Osgood](Osgood.lean) · [Holomorphic.Denominator](Denominator.lean) · [ThetaFrames.MeromorphicSums](../../../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) · [ThetaFunction.QuasiPeriod](../ThetaFunction/QuasiPeriod.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectiveModel | 1 | [Holomorphic/Osgood](Osgood.lean) → [ProjectiveModel/ClosedField](../ProjectiveModel/ClosedField.lean) |
 | TateForms | 1 | [Holomorphic/Osgood](Osgood.lean) → [ThetaFrames/MeromorphicSums](../../../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) |
 | ThetaFunction | 1 | [Holomorphic/Osgood](Osgood.lean) → [ThetaFunction/QuasiPeriod](../ThetaFunction/QuasiPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

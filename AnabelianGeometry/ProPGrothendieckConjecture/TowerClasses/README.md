@@ -16,17 +16,51 @@ One exit from this directory is [SurfaceGroupTowers](SurfaceGroupTowers.lean), i
 
 [TowerClasses/SurfaceGroupTowers](SurfaceGroupTowers.lean) → [ProPGrothendieckConjecture/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SurfaceGroupTowers.lean](SurfaceGroupTowers.lean#L1873) at line 1873
+## Statement of `mem_conjSubgroup_iff₁₁`
 
-~~~lean
-theorem closedSurfaceTowers_Conj1 : ConjugationStatement p := DualCoordinateForms.conj_main (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+In this directory, [TowerClasses.SurfaceGroupTowers](SurfaceGroupTowers.lean#L1058) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-structure RamifiedPretower {X : Base p} (A : Arith X) extends Pre0 A where
-~~~
+Here $\mathbf{N1}$ denotes `GaloisSemidirectProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₁₁
+    (x : GaloisSemidirectProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SurfaceGroupTowers"]
+    m2["MemLp"]
+    m3["Forms"]
+    m4["Main"]
+    m5["KeyLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerClasses.Statement](Statement.lean) · [TowerClasses.SurfaceGroupTowers](SurfaceGroupTowers.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [NoNode.Forms](../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/NoNode/Forms.lean) · [ProPGrothendieckConjecture.Main](../Main.lean) · [DifferentialForms.KeyLemma](../DifferentialForms/KeyLemma.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DifferentialForms | 3 | [TowerClasses/RamifiedTowerPoints](RamifiedTowerPoints.lean) → [DifferentialForms/KeyLemma](../DifferentialForms/KeyLemma.lean) |
 | DifferentialForms.lean | 1 | [TowerClasses/Statement](Statement.lean) → [ProPGrothendieckConjecture/DifferentialForms](../DifferentialForms.lean) |
 | Main.lean | 1 | [TowerClasses/SurfaceGroupTowers](SurfaceGroupTowers.lean) → [ProPGrothendieckConjecture/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

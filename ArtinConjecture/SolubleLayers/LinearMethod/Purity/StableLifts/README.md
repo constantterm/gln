@@ -16,17 +16,49 @@ One exit from this directory is [PairRank](PairRank.lean), imported by [LinearMe
 
 [StableLifts/PairRank](PairRank.lean) → [Purity/StablePair](../StablePair.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PairRank.lean](PairRank.lean#L28) at line 28
+## Statement of `det_eq_zero`
 
-~~~lean
-theorem rank_le [M.FiniteIndex] {R : Module.End k (B.X → k)} (h : ∀ ψ, Inv M ψ → Inv M (R ψ) ∧ ∀ r, y r = x r → R ψ r = ψ r) {κ : Type} [Fintype κ] (ρ : κ → B.X)
-~~~
+In this directory, [StableLifts.Tensor](Tensor.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauge.lean](Gauge.lean#L98) at line 98
+- $( m : D \in \mathbf{N1} \thinspace N \thinspace M \thinspace T )$
 
-~~~lean
-theorem Good.stable [IsAlgClosed k] (g : Good N F T W) (t : B.Tower N ⊤ 1 F) (sa : Sat T) (hx : Inv (⊤ : Subgroup Γ) x) (on : B.VanishesOutsideSlots T (W - x)) (ne : F N 1 x ≠ 0)
-~~~
+Here $\mathbf{N1}$ denotes `EquivariantTensors`.
+
+The conclusion is
+
+$$
+A . \mathsf{det} \thinspace G \thinspace D = 0 \leftrightarrow \exists \psi \ne 0 , \mathsf{Ker} \thinspace M \thinspace \psi \thinspace G \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_eq_zero
+    (m : D ∈ EquivariantTensors N M T) :
+    A.det G D = 0 ↔ ∃ ψ ≠ 0, Ker M ψ G D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleZero"]
+    m1["Tensor"]
+    m2["Coordinates"]
+    m3["PairRank"]
+    m4["Gauge"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[StableLifts.SimpleZero](SimpleZero.lean) · [StableLifts.Tensor](Tensor.lean) · [Purity.Coordinates](../Coordinates.lean) · [StableLifts.PairRank](PairRank.lean) · [StableLifts.Gauge](Gauge.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StableLifts.lean | 2 | [StableLifts/Gauge](Gauge.lean) → [Purity/StableLifts](../StableLifts.lean) |
 | StablePair.lean | 1 | [StableLifts/PairRank](PairRank.lean) → [Purity/StablePair](../StablePair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

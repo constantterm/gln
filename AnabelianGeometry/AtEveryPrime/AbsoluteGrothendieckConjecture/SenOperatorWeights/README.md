@@ -16,17 +16,49 @@ One exit from this directory is [EulerOperator/TorsionLeafModule](EulerOperator/
 
 [EulerOperator/TorsionLeafModule](EulerOperator/TorsionLeafModule.lean) → [RadialSplitting/GaussPointLine](../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerOperator/TorsionLeafModule.lean](EulerOperator/TorsionLeafModule.lean#L102) at line 102
+## Statement of `exists_tangentForm_ne_zero_atEveryPrime`
 
-~~~lean
-theorem lfF_finrank_atEveryPrime : Module.finrank (LeafSeriesFractionField m CC) (M.lfF (shift p ζ) io β w).W1 = M.n + 1 := by
-~~~
+In this subtree, [EulerOperator.TorsionLeafModule](EulerOperator/TorsionLeafModule.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerOperator/LeafForms.lean](EulerOperator/LeafForms.lean#L52) at line 52
+- $( i : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem pt_tan_atEveryPrime : M.Tan G.io (M.bt G c b) (Fin.cons 1 w) := by
-~~~
+The conclusion is
+
+$$
+\exists r , \beta \thinspace i \thinspace ( M . \delta \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tangentForm_ne_zero_atEveryPrime
+    (i : Fin (m + 1)) :
+    ∃ r, β i (M.δ r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafRestrictionValues"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorWeights.EulerOperator.TorsionLeafModule"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorWeights.EulerOperator.TorsionLeafModule"]
+    m3["GaussPointLine"]
+    m4["WeightOneLines"]
+    m5["TorsionLineLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.LeafRestrictionValues](EulerOperator/LeafRestrictionValues.lean) · [EulerOperator.TorsionLeafModule](EulerOperator/TorsionLeafModule.lean) · [EulerOperator.TorsionLeafModule](../../../AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [RadialSplitting.GaussPointLine](../ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) · [LineEigenbases.WeightOneLines](../ClosedGroupsModuloCusps/LineEigenbases/WeightOneLines.lean) · [LeafLattices.TorsionLineLattice](../ClosedGroupsModuloCusps/LeafLattices/TorsionLineLattice.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafConnection | 5 | [EulerOperator/TorsionLeafModule](EulerOperator/TorsionLeafModule.lean) → [DirectImage/ClassSeparation](../LeafConnection/DirectImage/ClassSeparation.lean) |
 | CompleteCurvesLocalTheorem | 4 | [CocycleTwist/ActionDerivative](CocycleTwist/ActionDerivative.lean) → [FormLeibnizRule/HorizontalForm](../CompleteCurvesLocalTheorem/FormLeibnizRule/HorizontalForm.lean) |
 | AllJets | 2 | [SenOperator/BoundedQuotient](SenOperator/BoundedQuotient.lean) → [JetCoordinates/QuotientDerivative](../AllJets/JetCoordinates/QuotientDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

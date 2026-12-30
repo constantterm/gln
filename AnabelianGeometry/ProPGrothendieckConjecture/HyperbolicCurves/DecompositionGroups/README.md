@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [DecompositionGroups/Main](Main.lean) → [CommutingAutomorphisms/Main](../CommutingAutomorphisms/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L133) at line 133
+## Statement of `exists_curve_field_of_open_subgroup`
 
-~~~lean
-theorem decompositionGroups_statement_holds : LF := by
-~~~
+In this directory, [DecompositionGroups.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Cv} \thinspace M \thinspace C )$
+
+- $( U : \mathsf{Subgroup} \thinspace ( \mathbf{N1} . \mathsf{Ge} \thinspace M ) )$
+
+- $( o : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace ( \mathbf{N1} . \mathsf{Ge} \thinspace M ) ) )$
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`.
+
+The conclusion is
+
+$$
+\exists L , M \le L \land \mathsf{Cv} \thinspace L \thinspace \varnothing \land \forall u : \mathbf{N1} . \mathsf{Ge} \thinspace M , u \in U \leftrightarrow \forall z \in L , u . 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_curve_field_of_open_subgroup
+    (v : Cv M C)
+    (U : Subgroup (ProPGrothendieck.Ge M))
+    (o : IsOpen (U : Set (ProPGrothendieck.Ge M))) :
+    ∃ L, M ≤ L ∧ Cv L ∅ ∧ ∀ u : ProPGrothendieck.Ge M, u ∈ U ↔ ∀ z ∈ L, u.1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallAdditiveMap"]
+    m1["DecompositionGroups.Main"]
+    m2["Part03"]
+    m3["QuotientExtensionGroup"]
+    m4["Commuting<br/>Automorphisms.Main"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGenusZero.SmallAdditiveMap](../../AbsoluteGenusZero/SmallAdditiveMap.lean) · [DecompositionGroups.Main](Main.lean) · [Assembly.Part03](../../CurveGroupHomomorphisms/Assembly/Part03.lean) · [CurveGroupHomomorphisms.QuotientExtensionGroup](../../CurveGroupHomomorphisms/QuotientExtensionGroup.lean) · [CommutingAutomorphisms.Main](../CommutingAutomorphisms/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -52,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [DecompositionGroups/Main](Main.lean) → [Section21/Part05](../../Curves/LemmasTwenty/Section21/Part05.lean) |
 | FieldMaps | 1 | [DecompositionGroups/Main](Main.lean) → [LevelMaps/ThricePuncturedLine](../FieldMaps/LevelMaps/ThricePuncturedLine.lean) |
 | GeometricAutomorphisms | 1 | [DecompositionGroups/Main](Main.lean) → [GeometricAutomorphisms/AutomorphismsFixCurve](../GeometricAutomorphisms/AutomorphismsFixCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BlockDiagonalRoots](BlockDiagonalRoots.lean), i
 
 [CharacteristicPolynomial/BlockDiagonalRoots](BlockDiagonalRoots.lean) → [PlacesAndPoints/CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockDiagonalRoots.lean](BlockDiagonalRoots.lean#L53) at line 53
+## Statement of `charpoly_lin`
 
-~~~lean
-theorem roots_blocks {n m : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
-~~~
+In this directory, [CharacteristicPolynomial.BlockDiagonalRoots](BlockDiagonalRoots.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L91) at line 91
+- $( A : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K )$
 
-~~~lean
-theorem cyclotomicCharZPow_holds : CharpolyFactorPow := by
-~~~
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{charpoly} \thinspace ( \mathsf{Matrix} . \mathsf{toLin}^{\prime} \thinspace A ) = A . \mathsf{charpoly}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charpoly_lin
+    (A : Matrix ι ι K) :
+    LinearMap.charpoly (Matrix.toLin' A) = A.charpoly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearCharpolyFixed"]
+    m1["BlockDiagonalRoots"]
+    m2["CentredValuation"]
+    m3["ComplexRoots"]
+    m4["NotFinite"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitRootZeta.SemilinearCharpolyFixed](../../LFunctions/UnitRootZeta/SemilinearCharpolyFixed.lean) · [CharacteristicPolynomial.BlockDiagonalRoots](BlockDiagonalRoots.lean) · [PlacesAndPoints.CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) · [BigMonodromy.ComplexRoots](../../GaloisRepresentations/BigMonodromy/ComplexRoots.lean) · [Monodromy.NotFinite](../../GaloisRepresentations/Monodromy/NotFinite.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [CharacteristicPolynomial/Powers](Powers.lean) → [Pushforward/CharpolyRootsInverse](../../EtaleCohomology/Pushforward/CharpolyRootsInverse.lean) |
 | Lattices | 1 | [CharacteristicPolynomial/ConstantRankPowers](ConstantRankPowers.lean) → [MinimalRank/Bound](../../Lattices/MinimalRank/Bound.lean) |
 | MatrixRoots | 1 | [CharacteristicPolynomial/ConstantRankPowers](ConstantRankPowers.lean) → [MatrixRoots/IntegralRoots](../MatrixRoots/IntegralRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

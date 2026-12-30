@@ -16,17 +16,47 @@ One exit from this directory is [Implications](Implications.lean), imported by [
 
 [BridgeLanglandsGroup/Implications](Implications.lean) → [LanglandsGroupLocalParameters/FromTransfers](../NumberFields/GaloisRepresentations/LanglandsGroupLocalParameters/FromTransfers.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Implications.lean](Implications.lean#L10) at line 10
+## Statement of `hom_iff`
 
-~~~lean
-theorem of_claim_at {C Ω Z : Type} [CommRing C] [CommRing Ω] [TopologicalSpace C] [Fn C] [Sp C] [Group Z] [TopologicalSpace Z] {y : Fin 2 → C}
-~~~
+In this directory, [BridgeLanglandsGroup.LanglandsDatum](LanglandsDatum.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalence.lean](Equivalence.lean#L65) at line 65
+- $( f : \Omega \to \Omega )$
 
-~~~lean
-theorem ofClaim (c : Cusps) (h : Claim) : LocalLanglandsTheory.LanglandsGroup := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsHom} \thinspace f \leftrightarrow \exists \sigma , f = \mathsf{act} \thinspace \Theta \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_iff
+    (f : Ω → Ω) :
+    IsHom f ↔ ∃ σ, f = act Θ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LanglandsDatum"]
+    m2["Equivalence"]
+    m3["CompletedLFunctions"]
+    m4["Implications"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BridgeLanglandsGroup.Basic](Basic.lean) · [BridgeLanglandsGroup.LanglandsDatum](LanglandsDatum.lean) · [BridgeLanglandsGroup.Equivalence](Equivalence.lean) · [BridgeLanglandsGroup.CompletedLFunctions](CompletedLFunctions.lean) · [BridgeLanglandsGroup.Implications](Implications.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 1 | [BridgeLanglandsGroup/Implications](Implications.lean) → [LanglandsGroupLocalParameters/FromTransfers](../NumberFields/GaloisRepresentations/LanglandsGroupLocalParameters/FromTransfers.lean) |
 | Reciprocity | 1 | [BridgeLanglandsGroup/Equivalence](Equivalence.lean) → [Compatibility/InterfaceLaws](../../../Reciprocity/LocalLanglands/Compatibility/InterfaceLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

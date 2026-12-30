@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Height/MetricInd
 
 [Induction/Main](Main.lean) → [MetricIndependence/Main](../MetricIndependence/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `co_eq`
 
-~~~lean
-theorem Flags.Frozen.chern_eq_zero (h : F.Frozen N y) (two : 2 ≤ k) (d : G ∈ (whole P).Div) (grows : S.Δ ∈ growing P) (pos : 0 ≤ S.Δ) (one : 1 ≤ K)
-~~~
+In this directory, [Induction.SplitCoordinate](SplitCoordinate.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothPaths.lean](SmoothPaths.lean#L100) at line 100
+- $\lbrace f \thinspace g \rbrace$
 
-~~~lean
-theorem reals_gain (h : v ∈ S.reals) (hw : w ∈ S.reals) (neg : w ≤ 0) (le : w ≤ v) : (fun i p => gain (w i p) (v i p)) ∈ S.reals := smooth_zero (smooth_gain (smooth_const h) hw neg (le ·.1))
-~~~
+- $( a : f \in S . \mathsf{coords} )$
+
+- $( b : g \in S . \mathsf{coords} )$
+
+The conclusion is
+
+$$
+S . \mathsf{co} \thinspace f = S . \mathsf{co} \thinspace g \leftrightarrow S . \mathsf{Tiny} \thinspace ( f - g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_eq
+    {f g}
+    (a : f ∈ S.coords)
+    (b : g ∈ S.coords) :
+    S.co f = S.co g ↔ S.Tiny (f - g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MetricDeformation"]
+    m1["SplitCoordinate"]
+    m2["ProjectiveRelation"]
+    m3["CoordinateRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Induction.MetricDeformation](MetricDeformation.lean) · [Induction.SplitCoordinate](SplitCoordinate.lean) · [Induction.ProjectiveRelation](ProjectiveRelation.lean) · [Induction.CoordinateRestriction](CoordinateRestriction.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MetricIndependence | 2 | [Induction/Main](Main.lean) → [MetricIndependence/Main](../MetricIndependence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

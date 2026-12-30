@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Rigidity/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `character_characterStabilizerAction`
 
-~~~lean
-theorem rigidity_of_motiveConstantFieldExtension (ly : ProPGrothendieck.AbsoluteGenusZero.LayersGenusZero) (kr : ProPGrothendieck.AbsoluteGenusZero.RootsMovedByInertia) (xa : ProPGrothendieck.AbsoluteGe…
-~~~
+In this directory, [Rigidity.CharacterStabilizer](CharacterStabilizer.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderCharacter.lean](FiniteOrderCharacter.lean#L48) at line 48
+$$
+( \alpha : \mathbf{N1}_{3} \thinspace S \thinspace \chi )
+$$
 
-~~~lean
-theorem exists_locallyConstant_character_pow_appr {p : ℕ} [Fact p.Prime] {P : Type} [Group P] [TopologicalSpace P] (O : OpenSubgroup P) {ψ : P → ℤ_[p]} (c : ContinuousOn ψ O) (a : ∀ x ∈ O, ∀ y ∈ O, ψ (x…
-~~~
+- $( x : O )$
+
+Here $\mathbf{N1}$ denotes `characterStabilizer`, $\mathbf{N2}$ denotes `characterStabilizerAction`.
+
+The conclusion is
+
+$$
+\chi \thinspace ( \mathbf{N2} \thinspace S \thinspace \chi \thinspace \alpha \thinspace x ) = \chi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_characterStabilizerAction
+    (α : characterStabilizer₃ S χ)
+    (x : O) :
+    χ (characterStabilizerAction S χ α x) = χ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterEigenspace"]
+    m1["CharacterStabilizer"]
+    m2["Main"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Rigidity.CharacterEigenspace](CharacterEigenspace.lean) · [Rigidity.CharacterStabilizer](CharacterStabilizer.lean) · [Rigidity.Main](Main.lean) · [Part07.Part03](../../Curves/Part07/Part03.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [Rigidity/FiniteOrderCharacter](FiniteOrderCharacter.lean) → [Part07/Part01](../../Curves/Part07/Part01.lean) |
 | Assembly.lean | 1 | [Rigidity/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | Induction | 1 | [Rigidity/FiniteOrderCharacter](FiniteOrderCharacter.lean) → [Induction/GroupData](../Induction/GroupData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

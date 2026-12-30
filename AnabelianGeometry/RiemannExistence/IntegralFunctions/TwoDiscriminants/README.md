@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [TwoDiscriminants/Main](Main.lean) → [Assembly/ReductionToGenericLine](../../Assembly/ReductionToGenericLine.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_eval_ne`
 
-~~~lean
-theorem coprimePairReduction_proof : CoprimePairReduction := by
-~~~
+In this directory, [TwoDiscriminants.Separation](Separation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L186) at line 186
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_relPrimeAway_discriminants_succ (h4 : A4P) (h5 : A5P) {m : ℕ} (h : MvPolynomial (Fin (m + 1)) ℂ) (hh : h ≠ 0)
-~~~
+- $( g : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace \mathbb{C} )$
+
+- $( \mathsf{hg} : g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{MvPolynomial} . \mathsf{eval} \thinspace x \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_ne
+    {m : ℕ}
+    (g : MvPolynomial (Fin m) ℂ)
+    (hg : g ≠ 0) :
+    ∃ x, MvPolynomial.eval x g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreDiscriminant"]
+    m1["Separation"]
+    m2["Line"]
+    m3["Part01"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwoDiscriminants.FibreDiscriminant](FibreDiscriminant.lean) · [TwoDiscriminants.Separation](Separation.lean) · [TwoDiscriminants.Line](Line.lean) · [TwoDiscriminants.Part01](Part01.lean) · [TwoDiscriminants.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TwoDiscriminants/Main](Main.lean) → [Assembly/ReductionToGenericLine](../../Assembly/ReductionToGenericLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

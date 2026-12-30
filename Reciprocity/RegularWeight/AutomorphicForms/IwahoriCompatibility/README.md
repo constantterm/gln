@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Assemb
 
 [IwahoriCompatibility/Statement](Statement.lean) → [Reciprocity/LocalGlobalAtP02](../../Assembly/Reciprocity/LocalGlobalAtP02.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `frac`
 
-~~~lean
-def ForallIwahoriUnitaryForms (Φ : ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p ≃+* ℂ) (n : ℕ) (w : ℤ) (ρ : DworkFamily.St.Rep p n)
-~~~
+In this directory, [IwahoriCompatibility.LimitSupport](LimitSupport.lean#L726) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductGroupAlgebras.lean](ProductGroupAlgebras.lean#L1147) at line 1147
+- $[ \mathsf{IsFractionRing} \thinspace ( \mathsf{OE} \thinspace E ) \thinspace E ]$
 
-~~~lean
-theorem tor_inj {m : ℕ} {a a' : LA.V → Fin m → ℤ} (h : LA.tor a = LA.tor a') : a = a' := by
-~~~
+- $( x : \mathsf{Ql} \thinspace l )$
+
+- $( \mathsf{hx} : x \in E )$
+
+The conclusion is
+
+$$
+\exists a \thinspace a^{\prime} : \mathsf{OE} \thinspace E , a^{\prime} \ne 0 \land x \cdot ( a^{\prime} : \mathsf{Ql} \thinspace l ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frac
+    [IsFractionRing (OE E) E]
+    (x : Ql l)
+    (hx : x ∈ E) :
+    ∃ a a' : OE E, a' ≠ 0 ∧ x * (a' : Ql l) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalEmbeddings"]
+    m1["LimitSupport"]
+    m2["PolynomialResolution"]
+    m3["CoefficientFunctor"]
+    m4["LevelComparisonMaps"]
+    m5["HeckeValuesRationality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriCompatibility.LocalEmbeddings](LocalEmbeddings.lean) · [IwahoriCompatibility.LimitSupport](LimitSupport.lean) · [GroupCohomology.PolynomialResolution](../../HomologicalAlgebra/GroupCohomology/PolynomialResolution.lean) · [ChangeOfWeight.CoefficientFunctor](../../Families/ChangeOfWeight/CoefficientFunctor.lean) · [IwahoriCompatibility.LevelComparisonMaps](LevelComparisonMaps.lean) · [RegularAlgebraic.HeckeValuesRationality](../../Assembly/RegularAlgebraic/HeckeValuesRationality.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 2 | [IwahoriCompatibility/ProductGroupAlgebras](ProductGroupAlgebras.lean) → [BaseChange/WeilDeligneConjugation](../BaseChange/WeilDeligneConjugation.lean) |
 | GaloisRepresentations | 1 | [IwahoriCompatibility/ProductGroupAlgebras](ProductGroupAlgebras.lean) → [Automorphy/CrystallineMatching](../../GaloisRepresentations/Automorphy/CrystallineMatching.lean) |
 | HeckeAlgebras | 1 | [IwahoriCompatibility/DivisibilityBound](DivisibilityBound.lean) → [DoubleCosets/HeckeSumCongruence](../../HeckeAlgebras/DoubleCosets/HeckeSumCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

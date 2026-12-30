@@ -16,17 +16,46 @@ One exit from this directory is [CuspForms](CuspForms.lean), imported by [Famili
 
 [Hypotheses/CuspForms](CuspForms.lean) → [LimitFields/AlgebraicCharacters](../LimitFields/AlgebraicCharacters.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspForms.lean](CuspForms.lean#L16) at line 16
+## Statement of `baseChangeTowerProperties_of_ins`
 
-~~~lean
-theorem cuspForm_hypothesis_holds : HeckePolynomialsCoprime := X.d10.gammaFactor_coprimality_holds
-~~~
+In this directory, [Hypotheses.CyclicTowerBaseChange](CyclicTowerBaseChange.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [ValueLaws.lean](ValueLaws.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `AutomorphicInputs`, $\mathbf{N2}$ denotes `BaseChangeTowerProperties`.
 
-~~~lean
-structure Laws : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1} \to \mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baseChangeTowerProperties_of_ins :
+    ArtinGalois.Fam.AutomorphicInputs → ArtinGalois.Fam.BaseChangeTowerProperties
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CyclicTowerBaseChange"]
+    m2["SatakeBaseChange"]
+    m3["Conductor"]
+    m4["SatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CyclicTowerBaseChange.Main](../../../../GaloisFields/AutomorphicForms/CyclicTowerBaseChange/Main.lean) · [Hypotheses.CyclicTowerBaseChange](CyclicTowerBaseChange.lean) · [Jets.SatakeBaseChange](../../Crystalline/Jets/SatakeBaseChange.lean) · [BaseChangeOfForms.Conductor](../../../AutomorphicForms/ChainsOfForms/BaseChangeOfForms/Conductor.lean) · [Jets.SatakeParameters](../../Crystalline/Jets/SatakeParameters.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPrimes | 3 | [Hypotheses/Interpolation](Interpolation.lean) → [FixedPrimes/LimitFormsBaseChange](../../FixedPrimes/LimitFormsBaseChange.lean) |
 | Assembly | 2 | [Hypotheses/CuspForms](CuspForms.lean) → [Assembly/LocalPreliminaries](../../Assembly/LocalPreliminaries.lean) |
 | FamilySlices | 2 | [Hypotheses/Defs](Defs.lean) → [FamilySlices/Defs](../../FamilySlices/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

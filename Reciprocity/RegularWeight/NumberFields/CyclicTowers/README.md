@@ -16,17 +16,52 @@ One exit from this directory is [ResidueBoundSplitField](ResidueBoundSplitField.
 
 [CyclicTowers/ResidueBoundSplitField](ResidueBoundSplitField.lean) → [SemistableDeformations/IsomorphismInvariance](../../PadicHodgeTheory/SemistableDeformations/IsomorphismInvariance.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueBoundSplitField.lean](ResidueBoundSplitField.lean#L386) at line 386
+## Statement of `ex_max`
 
-~~~lean
-theorem towi_holds : InertTowerOfKummerStep := by
-~~~
+In this directory, [CyclicTowers.GrunwaldWangStep](GrunwaldWangStep.lean#L44) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrunwaldWangStep.lean](GrunwaldWangStep.lean#L1020) at line 1020
+- $\lbrace t : \mathbb{N} \rbrace$
 
-~~~lean
-theorem iwahoriWeightChange_holds (g0 : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (I : UnitaryTraceFormula.SpectralInputs) (hS : UnitaryTraceFormula.Seed) (hU : UnitaryTraceFormula.Up) (h…
-~~~
+- $( \mathsf{tp} : t . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Ideal} \thinspace \mathsf{Zb} , P . \mathsf{IsMaximal} \land ( t : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ex_max
+    {t : ℕ}
+    (tp : t.Prime) :
+    ∃ P : Ideal Zb, P.IsMaximal ∧ (t : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueBoundSplitField"]
+    m1["GrunwaldWangStep"]
+    m2["InertPlaces"]
+    m3["MemLp"]
+    m4["LiftingTheorems"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicTowers.ResidueBoundSplitField](ResidueBoundSplitField.lean) · [CyclicTowers.GrunwaldWangStep](GrunwaldWangStep.lean) · [CyclicTowers.InertPlaces](InertPlaces.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Reciprocity.LiftingTheorems](../../Assembly/Reciprocity/LiftingTheorems.lean) · [RankTwoBlocks.Existence](../../GaloisRepresentations/RankTwoBlocks/Existence.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [CyclicTowers/GrunwaldWangStep](GrunwaldWangStep.lean) → [RankTwoBlocks/Existence](../../GaloisRepresentations/RankTwoBlocks/Existence.lean) |
 | Assembly | 1 | [CyclicTowers/GrunwaldWangStep](GrunwaldWangStep.lean) → [Reciprocity/LiftingTheorems](../../Assembly/Reciprocity/LiftingTheorems.lean) |
 | AutomorphicForms | 1 | [CyclicTowers/ResidueBoundSplitField](ResidueBoundSplitField.lean) → [IwahoriTower/TraceFieldTower](../../AutomorphicForms/IwahoriTower/TraceFieldTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

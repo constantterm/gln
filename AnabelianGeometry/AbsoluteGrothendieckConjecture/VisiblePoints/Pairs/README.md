@@ -16,17 +16,51 @@ One exit from this directory is [ActionOnEigenvalues](ActionOnEigenvalues.lean),
 
 [Pairs/ActionOnEigenvalues](ActionOnEigenvalues.lean) → [Pairs/ActionOnEigenvalues](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/Pairs/ActionOnEigenvalues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnEigenvalues.lean](ActionOnEigenvalues.lean#L146) at line 146
+## Statement of `ps_N_mul`
 
-~~~lean
-theorem ps_D_ex (hC : ClassesOfPoint p) (hP : TransportsAndPairsExist p) (Q : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p] → Prop)
-~~~
+In this directory, [Pairs.ActionOnEigenvalues](ActionOnEigenvalues.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedInvariants.lean](TwistedInvariants.lean#L111) at line 111
+- $\lbrace v \thinspace v^{\prime} : X . F \rbrace$
 
-~~~lean
-theorem ps_uniq {N N' : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]} (l : Fin (M.d + 1))
-~~~
+- $( \mathsf{hv} : v \in W )$
+
+- $( \mathsf{hv}^{\prime} : v^{\prime} \in W )$
+
+The conclusion is
+
+$$
+D . N \thinspace ( v \cdot v^{\prime} ) = D . N \thinspace v \cdot D . N \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_N_mul
+    {v v' : X.F}
+    (hv : v ∈ W)
+    (hv' : v' ∈ W) :
+    D.N (v * v') = D.N v * D.N v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycle"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.Pairs.ActionOnEigenvalues"]
+    m2["Main"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.Pairs.ActionOnEigenvalues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Pairs.Cocycle](Cocycle.lean) · [Pairs.ActionOnEigenvalues](ActionOnEigenvalues.lean) · [Pairs.Main](Main.lean) · [Pairs.ActionOnEigenvalues](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/Pairs/ActionOnEigenvalues.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [Pairs/TwistedInvariants](TwistedInvariants.lean) → [PeriodMapRank/IsotropicForms](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/IsotropicForms.lean) |
 | CuspClasses | 1 | [Pairs/TwistedInvariants](TwistedInvariants.lean) → [CuspClasses/ConjugateSections](../CuspClasses/ConjugateSections.lean) |
 | Main.lean | 1 | [Pairs/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

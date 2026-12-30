@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [FramesAndDer
 
 [LieElements/Part01](Part01.lean) → [FramesAtMarks/Main](../../../MarkedGroups/FramesAndDerivations/FramesAtMarks/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `Pl_top_zero_iff_eq_zero`
 
-~~~lean
-theorem onePunctureLie_FM_of_AN_RP (_ : LogarithmConvergenceBounds₂) (rp : FamiliesFromGenerators₂) : GradedRingFree := by
-~~~
+In this directory, [LieElements.DualOperator](DualOperator.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualOperator.lean](DualOperator.lean#L105) at line 105
+- $\lbrace f : X . F \rbrace$
 
-~~~lean
-theorem word_lowers_level_and_dual_derivation (an : LogarithmConvergenceBounds₂) {w : WordCombination X} {m δ} (s : HasOrderWithLeadingTerm w m δ) (d : ∀ i, δ i ∈ freeAlgebraHomogeneousPart X (m + 1)) {…
-~~~
+Here $\mathbf{N1}$ denotes `IsKilledByIteratedDifferences`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \top \thinspace 0 \thinspace f \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pl_top_zero_iff_eq_zero
+    {f : X.F} :
+    IsKilledByIteratedDifferences ⊤ 0 f ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTermStatements"]
+    m1["DualOperator"]
+    m2["TensorAlgebraPairing"]
+    m3["LoopLeadingTerm"]
+    m4["DerivationPairing"]
+    m5["WordOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.LeadingTermStatements](../../LeadingTermStatements.lean) · [LieElements.DualOperator](DualOperator.lean) · [UnipotentFunctions.TensorAlgebraPairing](../../UnipotentFunctions/TensorAlgebraPairing.lean) · [LieElements.LoopLeadingTerm](LoopLeadingTerm.lean) · [LieElements.DerivationPairing](DerivationPairing.lean) · [GenusZero.WordOperators](../../GenusZero/WordOperators.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [LieElements/Brackets](Brackets.lean) → [Assembly/Implications](../Assembly/Implications.lean) |
 | GenusOneOnePuncture | 4 | [LieElements/Part01](Part01.lean) → [LeadingTerms/FirstNonvanishing](../../GenusOneOnePuncture/LeadingTerms/FirstNonvanishing.lean) |
 | GenusZero | 1 | [LieElements/DualOperator](DualOperator.lean) → [GenusZero/WordOperators](../../GenusZero/WordOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

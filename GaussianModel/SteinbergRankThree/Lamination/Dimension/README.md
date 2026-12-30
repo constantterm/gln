@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/Twist/Ma
 
 [Dimension/Main](Main.lean) → [Twist/Main](../../LineBundles/Isogeny/Twist/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L41) at line 41
+## Statement of `Jets.dim_eq_zero`
 
-~~~lean
-theorem code_apply (s) : T.code s = ∑ z ∈ T.points, T.inv z * s z := by simp [code]
-~~~
+In this directory, [Dimension.Subspaces](Subspaces.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sites.lean](Sites.lean#L30) at line 30
+- $\lbrace J : \mathsf{Jets} \thinspace K \thinspace P \rbrace$
 
-~~~lean
-theorem on_sub_ker_app {Z : Set H} (_ : MeasurableSet Z) {A} (a : IsOper A) : On T.sites (T.sub (LinearMap.ker (L.only Z * L.app A))) :=
-~~~
+- $\lbrace A : J . \mathsf{Sub} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{dim} \thinspace A = 0 \leftrightarrow A = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Jets.dim_eq_zero
+    {J : Jets K P}
+    {A : J.Sub} :
+    dim A = 0 ↔ A = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subspaces"]
+    m2["Main"]
+    m3["BoundedOperators"]
+    m4["Existence"]
+    m5["Sites"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.Defs](Defs.lean) · [Dimension.Subspaces](Subspaces.lean) · [Module.Main](Module/Main.lean) · [Adic.BoundedOperators](../../Adic/BoundedOperators.lean) · [Sources.Existence](Sources/Existence.lean) · [Dimension.Sites](Sites.lean)
 
 ## Subdirectories
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 10 | [Sources/SmallParts](Sources/SmallParts.lean) → [Cells/Frames](../../../SteinbergForms/Lamination/Cells/Frames.lean) |
 | Picard | 6 | [Dimension/Main](Main.lean) → [Nets/IntegralBasis](../../Picard/Nets/IntegralBasis.lean) |
 | Frames | 4 | [Jets/Range](Jets/Range.lean) → [Wronskians/LocalGeneration](../../Frames/Forms/Wronskians/LocalGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

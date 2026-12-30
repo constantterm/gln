@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [LocalL
 
 [LocalLanglandsCorollaries/Statement](Statement.lean) → [Conjugates/FixedLinearForms](../../../../../Reciprocity/LocalLanglands/Conjugates/FixedLinearForms.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L29) at line 29
+## Statement of `avg_irred`
 
-~~~lean
-structure WeilDeligne where
-~~~
+In this directory, [LocalLanglandsCorollaries.SpecialUnitaryMean](SpecialUnitaryMean.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L104) at line 104
+- $( h : \mathsf{Irred} \thinspace \varphi )$
 
-~~~lean
-theorem more : LocalLanglandsCorollaries ∧ OfGeneric ∧ Complements ∧ LocalLanglandsPremises := @moreOf Footing.free
-~~~
+The conclusion is
+
+$$
+\mathsf{avg} \thinspace \varphi = 0 \lor \mathsf{NoMonodromy} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem avg_irred
+    (h : Irred φ) :
+    avg φ = 0 ∨ NoMonodromy φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["SpecialUnitaryMean"]
+    m2["SymmetricPowerParameters"]
+    m3["ParameterParts"]
+    m4["SlopeMoments"]
+    m5["InertiaInvariantTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglandsCorollaries.Steps](Steps.lean) · [LocalLanglandsCorollaries.SpecialUnitaryMean](SpecialUnitaryMean.lean) · [ClassicalNewformParameters.SymmetricPowerParameters](../../AutomorphicForms/ClassicalNewformParameters/SymmetricPowerParameters.lean) · [LocalLanglandsCorollaries.ParameterParts](ParameterParts.lean) · [LocalLanglandsCorollaries.SlopeMoments](SlopeMoments.lean) · [WeilDeligne.InertiaInvariantTraces](../../GaloisRepresentations/WeilDeligne/InertiaInvariantTraces.lean)
 
 ## Files here
 
@@ -97,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [LocalLanglandsCorollaries/Main](Main.lean) → [LocalFactors/Main](../../../../../Reciprocity/LocalLanglands/LocalFactors/Main.lean) |
 | LFunctions | 2 | [LocalLanglandsCorollaries/Steps](Steps.lean) → [GodementJacquetLocalEquation/ZetaIntegralIdeal](../../LFunctions/GodementJacquetLocalEquation/ZetaIntegralIdeal.lean) |
 | LocalFields | 1 | [LocalLanglandsCorollaries/Steps](Steps.lean) → [Completions/ExtensionGlobalisation](../../LocalFields/Completions/ExtensionGlobalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [MixtureApproximation](MixtureApproximation.lean
 
 [MixtureBounds/MixtureApproximation](MixtureApproximation.lean) → [Degrees/MixtureBounds](../MixtureBounds.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MixtureApproximation.lean](MixtureApproximation.lean#L35) at line 35
+## Statement of `sub`
 
-~~~lean
-theorem exists_copies (e : S.IsCell ψ) (x : (sys N A).Over v.const v.field) (l : A ≤ N) (r : R.Countable) (oN : On R N) (oA : On R A) {η : ℝ}
-~~~
+In this directory, [MixtureBounds.Submodularity](Submodularity.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L108) at line 108
+- $( x : \mathsf{Tame} \thinspace V \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) )$
 
-~~~lean
-theorem Shares.exists_flat (s : Shares v.H R N a W K A (exc W K) D) (r : R.Countable) (x : (sys W K).Over v.const v.field) (m₀ : T₀ ∈ v.frames)
-~~~
+- $( c : V . \mathsf{const} \thinspace C )$
+
+- $( l : C \le N )$
+
+The conclusion is
+
+$$
+\mathsf{Tame} \thinspace V \thinspace ( \mathsf{sys} \thinspace C \thinspace A ) \land V . \mathsf{chern} \thinspace ( \mathsf{sys} \thinspace C \thinspace A ) \le V . \mathsf{chern} \thinspace ( \mathsf{sys} \thinspace N \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub
+    (x : Tame V (sys N A))
+    (c : V.const C)
+    (l : C ≤ N) :
+    Tame V (sys C A) ∧ V.chern (sys C A) ≤ V.chern (sys N A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Submodularity"]
+    m2["Mixtures"]
+    m3["Composites"]
+    m4["Restriction"]
+    m5["TwistedQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [MixtureBounds.Submodularity](Submodularity.lean) · [FixedSystems.Mixtures](../../../HodgeIndex/FixedSystems/Mixtures.lean) · [Inclusions.Composites](../../Inclusions/Composites.lean) · [MixtureBounds.Restriction](Restriction.lean) · [MixtureBounds.TwistedQuotients](TwistedQuotients.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MixtureBounds.lean | 2 | [MixtureBounds/MixtureApproximation](MixtureApproximation.lean) → [Degrees/MixtureBounds](../MixtureBounds.lean) |
 | ExponentialDecay.lean | 1 | [MixtureBounds/Submodularity](Submodularity.lean) → [Degrees/ExponentialDecay](../ExponentialDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

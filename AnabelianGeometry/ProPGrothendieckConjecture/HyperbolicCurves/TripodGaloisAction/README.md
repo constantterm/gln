@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [TripodGaloisAction/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `apply_eq_of_isAlgebraic_of_image_eq`
 
-~~~lean
-theorem proPExamplesConjunction_holds : ProPExamplesConjunction := fun q hq p2 =>
-~~~
+In this directory, [TripodGaloisAction.ThreePoints](ThreePoints.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reflection.lean](Reflection.lean#L43) at line 43
+- $\lbrace s \thinspace t \rbrace$
 
-~~~lean
-theorem tripodGalois_6of {p : ℕ} [Fact p.Prime] (p2 : p ≠ 2) [CharZero K] [IsAlgClosed Ω] (gs : IsGaloisOverSubPadic p K) (mi : MissesAlgebraicNumber K) (θ : Ω ≃ₐ[K] Ω) (e : θ t = 1 - t) (al : ∀ x, IsAl…
-~~~
+- $( e : j \thinspace s = j \thinspace t )$
+
+- $\lbrace w \rbrace$
+
+- $( a : \mathsf{IsAlgebraic} \thinspace K \thinspace w )$
+
+The conclusion is
+
+$$
+s \thinspace w = t \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_of_isAlgebraic_of_image_eq
+    {s t}
+    (e : j s = j t)
+    {w}
+    (a : IsAlgebraic K w) :
+    s w = t w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ThreePoints"]
+    m2["Members"]
+    m3["Main"]
+    m4["Nonemptiness"]
+    m5["TowerValuation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Part01](../Assembly/Part01.lean) · [TripodGaloisAction.ThreePoints](ThreePoints.lean) · [Statements.Members](../Statements/Members.lean) · [TripodGaloisAction.Main](Main.lean) · [AlgebraicCurves.Nonemptiness](../../Birational/AlgebraicCurves/Nonemptiness.lean) · [AlgebraicCurves.TowerValuation](../../Birational/AlgebraicCurves/TowerValuation.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 1 | [TripodGaloisAction/Reflection](Reflection.lean) → [Cubics/LineGroupNormal](../../AbsoluteProP/Cubics/LineGroupNormal.lean) |
 | Assembly | 1 | [TripodGaloisAction/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
 | LemmasTwo | 1 | [TripodGaloisAction/Reflection](Reflection.lean) → [Lemmas/Part23](../../LemmasTwo/Part20/Part02/Lemmas/Part23.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

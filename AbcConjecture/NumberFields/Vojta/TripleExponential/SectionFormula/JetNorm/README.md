@@ -16,11 +16,56 @@ One exit from this directory is [DegreeBounds](DegreeBounds.lean), imported by [
 
 [JetNorm/DegreeBounds](DegreeBounds.lean) → [SectionFormula/JetNorm](../JetNorm.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DegreeBounds.lean](DegreeBounds.lean#L359) at line 359
+## Statement of `mem_dLe_mono`
 
-~~~lean
-theorem norm_ne_zero_of_generic (hδ : levelZero p n hn c 𝓜.dl ≠ 0)
-~~~
+In this directory, [JetNorm.DegreeBounds](DegreeBounds.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
+
+- $( h : x \le y )$
+
+- $\lbrace Q : O \thinspace K \thinspace \mathsf{dep} \rbrace$
+
+- $( \mathsf{hQ} : Q \in \mathbf{N1} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace 1 \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `weightedDegreeLE`.
+
+The conclusion is
+
+$$
+Q \in \mathbf{N1} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace 1 \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dLe_mono
+    {x y : ℝ}
+    (h : x ≤ y)
+    {Q : O K dep}
+    (hQ : Q ∈ weightedDegreeLE p dep K 1 x) :
+    Q ∈ weightedDegreeLE p dep K 1 y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionFormula"]
+    m1["DegreeBounds"]
+    m2["RootLift"]
+    m3["JetNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TripleExponential.SectionFormula](../../SectionFormula.lean) · [JetNorm.DegreeBounds](DegreeBounds.lean) · [Taylor.RootLift](../../../Taylor/RootLift.lean) · [SectionFormula.JetNorm](../JetNorm.lean)
 
 ## Files here
 
@@ -46,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetNorm.lean | 1 | [JetNorm/DegreeBounds](DegreeBounds.lean) → [SectionFormula/JetNorm](../JetNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

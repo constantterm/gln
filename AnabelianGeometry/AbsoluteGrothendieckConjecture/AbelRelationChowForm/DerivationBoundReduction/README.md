@@ -16,17 +16,66 @@ One exit from this directory is [IndexInduction](IndexInduction.lean), imported 
 
 [DerivationBoundReduction/IndexInduction](IndexInduction.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndexInduction.lean](IndexInduction.lean#L125) at line 125
+## Statement of `exists_finset_orbit_card_le_relIndex`
 
-~~~lean
-theorem etaComponentsGrowthBound_of_extensionBound₃ (hC : InC p) (hS : StepProperties p) (hX : OldEtaComponentsExtensionBound p) : OldEtaComponentsGrowthBound p := by
-~~~
+In this directory, [DerivationBoundReduction.Orbits](Orbits.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem etaComponentsExtensionBound_of_reductions (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensionBound p :=
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( W^{\prime} \thinspace W^{\prime \prime} : \mathsf{Subgroup} \thinspace G . \mathsf{De} )$
+
+- $( \mathsf{hfin} : W^{\prime} . \mathsf{relIndex} \thinspace W^{\prime \prime} \ne 0 )$
+
+- $( x : G . \mathsf{CC} )$
+
+- $( \mathsf{hx} : \forall \sigma \in W^{\prime} , \sigma . 1 \thinspace x = x )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace G . \mathsf{CC} , ( \forall \sigma \in W^{\prime \prime} , \sigma . 1 \thinspace x \in s ) \land s . \mathsf{card} \le W^{\prime} . \mathsf{relIndex} \thinspace W^{\prime \prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_orbit_card_le_relIndex
+    {g : ℕ}
+    (G : GaussField₂ p g)
+    (W' W'' : Subgroup G.De)
+    (hfin : W'.relIndex W'' ≠ 0)
+    (x : G.CC)
+    (hx : ∀ σ ∈ W', σ.1 x = x) :
+    ∃ s : Finset G.CC, (∀ σ ∈ W'', σ.1 x ∈ s) ∧ s.card ≤ W'.relIndex W''
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DerivationBoundReduction.Orbits"]
+    m2["IsometricExtension"]
+    m3["OneStep"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.DerivationBoundReduction.Orbits"]
+    m5["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeterminantReduction.Main](../DeterminantReduction/Main.lean) · [DerivationBoundReduction.Orbits](Orbits.lean) · [MaximumPrinciple.IsometricExtension](../../GaussFieldsAbelConverse/MaximumPrinciple/IsometricExtension.lean) · [DerivationBoundReduction.OneStep](OneStep.lean) · [DerivationBoundReduction.Orbits](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBoundReduction/Orbits.lean) · [ClassPeriods.Restriction](../../TowerOfLevels/ClassPeriods/Restriction.lean)
 
 ## Files here
 
@@ -60,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [DerivationBoundReduction/IndexInduction](IndexInduction.lean) → [DerivationBoundReduction/IndexInduction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/DerivationBoundReduction/IndexInduction.lean) |
 | Reductions.lean | 2 | [DerivationBoundReduction/IndexInduction](IndexInduction.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
 | TowerOfLevels | 2 | [DerivationBoundReduction/Orbits](Orbits.lean) → [ClassPeriods/Restriction](../../TowerOfLevels/ClassPeriods/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

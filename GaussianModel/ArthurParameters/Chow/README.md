@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusSpecialisation](FrobeniusSpecialisatio
 
 [Chow/FrobeniusSpecialisation](FrobeniusSpecialisation.lean) → [Limit/PureClassesInChart](../Trace/Limit/PureClassesInChart.lean) → … 3 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusSpecialisation.lean](FrobeniusSpecialisation.lean#L74) at line 74
+## Statement of `exists_ne_zero`
 
-~~~lean
-theorem chi_power (x : X.Point) (n) :
-~~~
+In this directory, [Chow.FirstChernClass](FirstChernClass.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L70) at line 70
+- $( m : x \in X . \mathsf{supp} \thinspace V )$
 
-~~~lean
-theorem test_chern (o : a ∈ on (C.dom ρ c)) (g) : test C ρ c (chern g a) = Test.chern g (test C ρ c a) :=
-~~~
+The conclusion is
+
+$$
+\exists h , \exists v \in V . \mathsf{deg} \thinspace h , v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero
+    (m : x ∈ X.supp V) :
+    ∃ h, ∃ v ∈ V.deg h, v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheafCycle"]
+    m1["FirstChernClass"]
+    m2["DivisorsCommute"]
+    m3["DirectImage"]
+    m4["SectionRatio"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Chow.SheafCycle](SheafCycle.lean) · [Chow.FirstChernClass](FirstChernClass.lean) · [Chow.DivisorsCommute](DivisorsCommute.lean) · [Chow.DirectImage](DirectImage.lean) · [Chow.SectionRatio](SectionRatio.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BottSamelson | 4 | [Chow/FunctionField](FunctionField.lean) → [Cone/MiddleChamberDetector](../BottSamelson/Cone/MiddleChamberDetector.lean) |
 | Ramified | 1 | [Chow/FormalChart](FormalChart.lean) → [Ramified/CarrierClass](../Ramified/CarrierClass.lean) |
 | TraceBound | 1 | [Chow/FormalChart](FormalChart.lean) → [TraceBound/ChernCycle](../TraceBound/ChernCycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

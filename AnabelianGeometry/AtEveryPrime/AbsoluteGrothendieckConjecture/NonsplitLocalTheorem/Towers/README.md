@@ -16,17 +16,44 @@ One exit from this directory is [BranchPoint/ChainStatements](BranchPoint/ChainS
 
 [BranchPoint/ChainStatements](BranchPoint/ChainStatements.lean) → [CrossedProductTower/BranchPoint](../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BranchPoint/ChainStatements.lean](BranchPoint/ChainStatements.lean#L164) at line 164
+## Statement of `V_add_le₂_atEveryPrime`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in₂_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+In this subtree, [ClassChains.ChainCount](ClassChains/ChainCount.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [BranchPoint/Main.lean](BranchPoint/Main.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem picardReductionImplication_holds₆_atEveryPrime : NonsplitBranchPointMainStatementAtEveryPrime p := fun h hc =>
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V_add_le₂_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.ClassChains.ChainCount"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.ClassChains.ChainCount"]
+    m3["ClusterShift"]
+    m4["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](GaussFields/GaussPointClasses.lean) · [ClassChains.ChainCount](ClassChains/ChainCount.lean) · [ClassChains.ChainCount](../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/ClassChains/ChainCount.lean) · [ClassChains.ClusterShift](ClassChains/ClusterShift.lean) · [ClassChains.IndexLowerBound](ClassChains/IndexLowerBound.lean)
 
 ## Subdirectories
 
@@ -59,5 +86,3 @@ theorem picardReductionImplication_holds₆_atEveryPrime : NonsplitBranchPointMa
 | CrossedProductTower | 8 | [BranchPoint/ChainStatements](BranchPoint/ChainStatements.lean) → [CrossedProductTower/BranchPoint](../CrossedProductTower/BranchPoint.lean) |
 | BranchPointSection | 3 | [Levels/CuspConjugation](Levels/CuspConjugation.lean) → [BranchPointSection/PlaceStabiliser](../BranchPointSection/PlaceStabiliser.lean) |
 | BranchPointSection.lean | 1 | [GaussFields/GaussPointClasses](GaussFields/GaussPointClasses.lean) → [NonsplitLocalTheorem/BranchPointSection](../BranchPointSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

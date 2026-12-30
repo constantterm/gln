@@ -16,17 +16,54 @@ One exit from this directory is [ProjectiveSections](ProjectiveSections.lean), i
 
 [LocallyFree/ProjectiveSections](ProjectiveSections.lean) → [RiemannRoch/JacobianEulerCharacteristicOfTensorPower](../../AbelianVarieties/RiemannRoch/JacobianEulerCharacteristicOfTensorPower.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProjectiveSections.lean](ProjectiveSections.lean#L302) at line 302
+## Statement of `iff`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.projective_sections_of_locallyTrivial
-~~~
+In this directory, [LocallyFree.RankOneIffInvertible](RankOneIffInvertible.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneIffInvertible.lean](RankOneIffInvertible.lean#L55) at line 55
+- $( X : \mathsf{Scheme} . \lbrace u \rbrace )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.isLocallyFreeOfRank_one_iff_isInvertible
-~~~
+- $( M : X . \mathsf{Modules} )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyFreeOfRank`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace 1 \thinspace M \leftrightarrow \mathsf{IsInvertible} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff
+    (X : Scheme.{u})
+    (M : X.Modules) :
+    IsLocallyFreeOfRank 1 M ↔ IsInvertible M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["RankOneIffInvertible"]
+    m2["OpenCommand"]
+    m3["LocallyFreeOfRank"]
+    m4["FiniteMapUnitDegree"]
+    m5["CartierDivisor<br/>FromVanishingH1"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [LocallyFree.RankOneIffInvertible](RankOneIffInvertible.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SheavesOfModules.LocallyFreeOfRank](../../../Definitions/SheavesOfModules/LocallyFreeOfRank.lean) · [SmoothProperCurve.FiniteMapUnitDegree](../../Curves/SmoothProperCurve/FiniteMapUnitDegree.lean) · [RelativePicard.CartierDivisorFromVanishingH1](../../Curves/RelativePicard/CartierDivisorFromVanishingH1.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerCharacteristic | 4 | [LocallyFree/ProjectiveSections](ProjectiveSections.lean) → [EulerCharacteristic/LeadingCoefficientGenericRank](../EulerCharacteristic/LeadingCoefficientGenericRank.lean) |
 | InvertibleSheaf | 3 | [LocallyFree/ProjectiveSections](ProjectiveSections.lean) → [InvertibleSheaf/IdealSheafTensorPresentation](../InvertibleSheaf/IdealSheafTensorPresentation.lean) |
 | SheavesOfModules | 3 | [LocallyFree/LocalCriterion](LocalCriterion.lean) → [SheavesOfModules/PullbackBaseChangeIsomorphism](../SheavesOfModules/PullbackBaseChangeIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

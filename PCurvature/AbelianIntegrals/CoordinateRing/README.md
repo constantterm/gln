@@ -16,17 +16,46 @@ One exit from this directory is [PisotElements](PisotElements.lean), imported by
 
 [CoordinateRing/PisotElements](PisotElements.lean) → [AbelianIntegrals/CoordinateRing](../CoordinateRing.lean) → … 7 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [PisotElements.lean](PisotElements.lean#L125) at line 125
+## Statement of `exists_den`
 
-~~~lean
-theorem exists_pisot [CharZero K] {w : K⟦X⟧} (h : IsAlgebraic K[X] w) :
-~~~
+In this directory, [CoordinateRing.PolarPartsSimultaneousApproximation](PolarPartsSimultaneousApproximation.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarPartsSimultaneousApproximation.lean](PolarPartsSimultaneousApproximation.lean#L115) at line 115
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{rat} \thinspace K ) \rbrace$
 
-~~~lean
-theorem mem_laurent_of_mem (w : K⟦X⟧) (h : f ∈ pol K) : f ∈ laurentAdjoin w := by
-~~~
+- $( \mathsf{hs} : s . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists D \in \mathsf{pol} \thinspace K , D \ne 0 \land \forall r \in s , D \cdot r \in \mathsf{pol} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_den
+    {s : Set (rat K)}
+    (hs : s.Finite) :
+    ∃ D ∈ pol K, D ≠ 0 ∧ ∀ r ∈ s, D * r ∈ pol K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarPartsSimultaneous<br/>Approximation"]
+    m1["PisotElements"]
+    m2["CoordinateRing"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CoordinateRing.PolarPartsSimultaneousApproximation](PolarPartsSimultaneousApproximation.lean) · [CoordinateRing.PisotElements](PisotElements.lean) · [AbelianIntegrals.CoordinateRing](../CoordinateRing.lean)
 
 ## Files here
 
@@ -44,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoordinateRing.lean | 1 | [CoordinateRing/PisotElements](PisotElements.lean) → [AbelianIntegrals/CoordinateRing](../CoordinateRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

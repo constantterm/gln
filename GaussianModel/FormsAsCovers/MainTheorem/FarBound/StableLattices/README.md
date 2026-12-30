@@ -16,17 +16,47 @@ One exit from this directory is [TopClass/PathExistence](TopClass/PathExistence.
 
 [TopClass/PathExistence](TopClass/PathExistence.lean) → [SheafSequences/ComparisonHypotheses](../LongSheaves/SheafSequences/ComparisonHypotheses.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TopClass/PathExistence.lean](TopClass/PathExistence.lean#L63) at line 63
+## Statement of `_root_.FormsAsCovers.Summit.Far.Line.Widths.exists_isWide`
 
-~~~lean
-theorem eventually_stock : ∀ᶠ C : Choices G in Main.choices G, ∃ A, (∀ φ ∈ exponents C, C.exponent φ ∈ reached A) ∧ ∀ F ⊆ exponents C, F.Finite →
-~~~
+In this directory, [StableLattices.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopClass/FamilyHypotheses.lean](TopClass/FamilyHypotheses.lean#L55) at line 55
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_sets {pick : Pick w} {V a} (a0 : 0 ≤ a) (cheap : ρ.HasLocalTestBound (goodPrime C.classes) pick V ∅ a ((16 : ℝ) • ·)) :
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{Widths} \thinspace \iota \thinspace d \thinspace d^{\prime} , W . \mathsf{IsWide} \land n \le W . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.FormsAsCovers.Summit.Far.Line.Widths.exists_isWide
+    (n : ℕ) :
+    ∃ W : Widths ι d d', W.IsWide ∧ n ≤ W.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeLimit"]
+    m1["StableLattices.Main"]
+    m2["RegularBandCells"]
+    m3["SimplicityRates"]
+    m4["TopClass.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StableLattices.LatticeLimit](LatticeLimit.lean) · [StableLattices.Main](Main.lean) · [StableLattices.RegularBandCells](RegularBandCells.lean) · [StableLattices.SimplicityRates](SimplicityRates.lean) · [TopClass.Main](TopClass/Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LongSheaves | 15 | [TopClass/PathExistence](TopClass/PathExistence.lean) → [SheafSequences/ComparisonHypotheses](../LongSheaves/SheafSequences/ComparisonHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

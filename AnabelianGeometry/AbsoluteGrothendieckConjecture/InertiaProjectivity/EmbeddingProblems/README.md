@@ -16,17 +16,56 @@ One exit from this directory is [Projectivity](Projectivity.lean), imported by [
 
 [EmbeddingProblems/Projectivity](Projectivity.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Projectivity.lean](Projectivity.lean#L8) at line 8
+## Statement of `primitiveRootCharacter_one`
 
-~~~lean
-theorem inertiaProjectiveProP_of_local_inputs (hD : ExistsUniformizerFixedField p) (hU : UnitsAreNorms p) (hS : InertiaSubgroupProperty p) (h90 : InertiaHilbert90 p)
-~~~
+In this directory, [EmbeddingProblems.CosetAveragingStatement](CosetAveragingStatement.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLifting.lean](FiniteLifting.lean#L12) at line 12
+- $\lbrace \zeta : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem pGroupKernelLifting_holds : PGroupKernelLifting p :=
-~~~
+- $( h \zeta : \mathbf{N2} \thinspace \zeta \thinspace p )$
+
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N3} \thinspace p ) )$
+
+- $( h : H )$
+
+Here $\mathbf{N1}$ denotes `PadicAlgebraicClosure`, $\mathbf{N2}$ denotes `IsPrimitiveRoot`, $\mathbf{N3}$ denotes `padicInertiaSubgroup`, $\mathbf{N4}$ denotes `primitiveRootCharacter`, $\mathbf{N5}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p \thinspace h \zeta \thinspace H \thinspace h = 1 \leftrightarrow ( ( h : \mathbf{N3} \thinspace p ) : \mathbf{N5} \thinspace p ) \thinspace \zeta = \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem primitiveRootCharacter_one
+    {ζ : PadicAlgebraicClosure p}
+    (hζ : IsPrimitiveRoot ζ p)
+    (H : Subgroup (padicInertiaSubgroup p))
+    (h : H) :
+    primitiveRootCharacter p hζ H h = 1 ↔ ((h : padicInertiaSubgroup p) : padicAbsGaloisGroup p) ζ = ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PGroupKernels"]
+    m1["CosetAveragingStatement"]
+    m2["LiftingFromAveraging"]
+    m3["FiniteLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EmbeddingProblems.PGroupKernels](PGroupKernels.lean) · [EmbeddingProblems.CosetAveragingStatement](CosetAveragingStatement.lean) · [EmbeddingProblems.LiftingFromAveraging](LiftingFromAveraging.lean) · [EmbeddingProblems.FiniteLifting](FiniteLifting.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProjectivityFromCohomologyVanishing.lean | 1 | [EmbeddingProblems/Projectivity](Projectivity.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

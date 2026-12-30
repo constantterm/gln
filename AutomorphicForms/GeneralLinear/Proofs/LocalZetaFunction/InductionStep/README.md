@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [InductionStep/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `row_ne`
 
-~~~lean
-theorem main : ScaledCharacterConductor → AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → EisensteinSums.BigCellSectionLevel → EisensteinSums.BigCellSectionInvariance → LevelIffLocalLevel → AdelicUnipot…
-~~~
+In this directory, [InductionStep.LocalLemmas](LocalLemmas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L11) at line 11
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → GodementJacquet.St_ht → MirabolicExpansion.St_co1 → EisensteinSums.MirabolicCoefficientProperties → EisensteinSums.BigCellSectionInvariance → EisensteinSums.BigCel…
-~~~
+The conclusion is
+
+$$
+\exists l , \mathsf{lr} \thinspace x \thinspace l \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem row_ne
+    (x : GL (Fin (n + 1)) (v.adicCompletion k)) :
+    ∃ l, lr x l ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["LocalLemmas"]
+    m2["UnipotentMeansShear"]
+    m3["GlobalLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalZetaFunction.CongruenceSubgroups](../../../LocalZetaFunction/CongruenceSubgroups.lean) · [InductionStep.LocalLemmas](LocalLemmas.lean) · [BigCell.UnipotentMeansShear](../BigCell/UnipotentMeansShear.lean) · [InductionStep.GlobalLemmas](GlobalLemmas.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [InductionStep/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [InductionStep/EisensteinLinearity](EisensteinLinearity.lean) → [Factorization/KernelAtPlace](../../ArchimedeanConverse/Factorization/KernelAtPlace.lean) |
 | ArchimedeanModels | 1 | [InductionStep/EisensteinLinearity](EisensteinLinearity.lean) → [Admissibility/CoefficientBound](../../ArchimedeanModels/RealGroups/Admissibility/CoefficientBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

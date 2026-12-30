@@ -16,17 +16,60 @@ One exit from this directory is [FixedValues](FixedValues.lean), imported by [Sp
 
 [TorsionCocycles/FixedValues](FixedValues.lean) → [RankOneSenWeight/Main](../../Splitting/RankOneSenWeight/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedValues.lean](FixedValues.lean#L85) at line 85
+## Statement of `pow_prime_pow_pow_eq_one`
 
-~~~lean
-theorem to_fix (hE : GroupRingEvaluationRules p) {n : ℕ} {η : ℂ_[p]} (hη : η ^ p ^ n = 1) {σ : padicInertiaSubgroup p}
-~~~
+In this directory, [TorsionCocycles.FixedValues](FixedValues.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L88) at line 88
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem to_tors_of (hGR : GroupElementLinearTermRules p) (hPU : GroupRingSubstitutionRules p) (hE : GroupRingEvaluationRules p) (hS : SenWeightRules p) (hL : IntegralLogarithmRules p) (hT : TraceFunctio…
-~~~
+- $\lbrace \eta : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( h : \eta^{( p^{n} )} = 1 )$
+
+- $( i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( \eta^{( p^{i} )} )^{( p^{n} )} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_prime_pow_pow_eq_one
+    {n : ℕ}
+    {η : ℂ_[p]}
+    (h : η ^ p ^ n = 1)
+    (i : ℕ) :
+    (η ^ p ^ i) ^ p ^ n = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Units"]
+    m1["FixedValues"]
+    m2["MagnusHomomorphismBound"]
+    m3["LogarithmOfFactor"]
+    m4["WeightOfSum"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Factorization.Units](../Factorization/Units.lean) · [TorsionCocycles.FixedValues](FixedValues.lean) · [NormBounds.MagnusHomomorphismBound](../../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) · [RankOne.LogarithmOfFactor](../../HodgeTateWeightsFreeProP/RankOne/LogarithmOfFactor.lean) · [TorsionCocycles.WeightOfSum](WeightOfSum.lean) · [RankOneSenWeight.Main](../../Splitting/RankOneSenWeight/Main.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FactorizationTheorem.lean | 1 | [TorsionCocycles/Main](Main.lean) → [DeterminantFactorization/FactorizationTheorem](../FactorizationTheorem.lean) |
 | Splitting | 1 | [TorsionCocycles/FixedValues](FixedValues.lean) → [RankOneSenWeight/Main](../../Splitting/RankOneSenWeight/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

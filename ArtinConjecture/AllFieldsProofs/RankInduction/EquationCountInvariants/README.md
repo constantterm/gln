@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [EquationCountInvariants/Main](Main.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `across_univ`
 
-~~~lean
-theorem countGoal (O : Type) [CommRing O] [IsScal p O] : ArtinAllFieldsProofs.ErasingExistenceDerivation.CountGoalSym (E := E) (F := F) (n := n) O := by
-~~~
+In this directory, [EquationCountInvariants.VanishingPattern](VanishingPattern.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationCoboundary.lean](RelationCoboundary.lean#L41) at line 41
+- $\lbrace i \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_line (L : LocBasis v) {X : Type} [AddCommGroup X] [Module (ZMod p) X] (c : Dec v → Dec v → X)
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace \mathsf{Set} . \mathsf{univ} \thinspace i \thinspace k \leftrightarrow i \ne k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_univ
+    {i k : ℕ} :
+    Across Set.univ i k ↔ i ≠ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquationCount"]
+    m1["VanishingPattern"]
+    m2["CandidateLift"]
+    m3["Lift"]
+    m4["LocalDataLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ErasingExistence.EquationCount](../ErasingExistence/EquationCount.lean) · [EquationCountInvariants.VanishingPattern](VanishingPattern.lean) · [EquationCountInvariants.CandidateLift](CandidateLift.lean) · [EquationCountInvariants.Lift](Lift.lean) · [EquationCountObstructions.LocalDataLift](../EquationCountObstructions/LocalDataLift.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalBlockLemma | 2 | [EquationCountInvariants/RelationCoboundary](RelationCoboundary.lean) → [LocalBlockLemma/SmallExtensionLift](../LocalBlockLemma/SmallExtensionLift.lean) |
 | AllFields | 1 | [EquationCountInvariants/Main](Main.lean) → [RankInduction/LocalSpaces](../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [LogNormOfProducts](LogNormOfProducts.lean), imp
 
 [IdeleNorms/LogNormOfProducts](LogNormOfProducts.lean) → [ModerateGrowth/RapidDecayOnBands](../ModerateGrowth/RapidDecayOnBands.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogNormOfProducts.lean](LogNormOfProducts.lean#L49) at line 49
+## Statement of `lnd_mul_eq_add₂`
 
-~~~lean
-lemma lnd_tinv_eq_neg_lnd (hL : IdeleLogNormProperties k) (hW : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules) (g : G k n) : lnd (transposeInverse₃ g) = -lnd g := by
-~~~
+In this directory, [IdeleNorms.LogNormOfProducts](LogNormOfProducts.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarDeterminant.lean](ScalarDeterminant.lean#L27) at line 27
+- $( \mathsf{hL} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem lnd_dia_eq_mul_ln {k : Type} [Field k] [NumberField k] {n : ℕ} (hL : IdeleLogNormProperties k) (t : (Ad k)ˣ) :
-~~~
+- $( g \thinspace h : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( g \cdot h ) = \mathsf{lnd} \thinspace g + \mathsf{lnd} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma lnd_mul_eq_add₂
+    (hL : IdeleLogNormProperties k)
+    (g h : G k n) :
+    lnd (g * h) = lnd g + lnd h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightsConstantTerms"]
+    m1["LogNormOfProducts"]
+    m2["RapidDecayOnBands"]
+    m3["AlgebraicConstant<br/>Coefficient"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.HeightsConstantTerms](../../../GodementJacquet/HeightsConstantTerms.lean) · [IdeleNorms.LogNormOfProducts](LogNormOfProducts.lean) · [ModerateGrowth.RapidDecayOnBands](../ModerateGrowth/RapidDecayOnBands.lean) · [HeckeRelation.AlgebraicConstantCoefficient](../HeckeRelation/AlgebraicConstantCoefficient.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 1 | [IdeleNorms/ScalarDeterminant](ScalarDeterminant.lean) → [BandIdentity/Volume](../../EigenvectorFromZeros/BandIdentity/Volume.lean) |
 | ModerateGrowth | 1 | [IdeleNorms/LogNormOfProducts](LogNormOfProducts.lean) → [ModerateGrowth/RapidDecayOnBands](../ModerateGrowth/RapidDecayOnBands.lean) |
 | TemperedSphericalParameters | 1 | [IdeleNorms/SpecialLinearClosed](SpecialLinearClosed.lean) → [Global/LpMeans](../../TemperedSphericalParameters/Global/LpMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

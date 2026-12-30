@@ -16,17 +16,54 @@ One exit from this directory is [Patching](Patching.lean), imported by [EveryFie
 
 [LimitCore/Patching](Patching.lean) → [BlockStep/LawsInLimit](../../../AllFields/EveryField/BlockStep/LawsInLimit.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Patching.lean](Patching.lean#L112) at line 112
+## Statement of `lev_mono`
 
-~~~lean
-theorem exists_core (pos : n ≠ 0) (ch : (p : A) = 0) {y : Datum n (StageRingProduct 𝔯.R) C.S} (ok : y.Ok) {T : F.Lev} (m : IsDeepModulus C.S T) (ψ : ClassGroupModTorsion T →* StageRingProduct 𝔯.R) (smal…
-~~~
+In this directory, [LimitCore.Lemmas](Lemmas.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StageComparison.lean](StageComparison.lean#L172) at line 172
+- $( D : \mathsf{Num} \thinspace F )$
 
-~~~lean
-theorem isChar_stageCharacters {y : Datum n (StageRingProduct 𝔯.R) C.S} (ok : y.Ok) (i : StageIndex₂) : IsChar p (C.D.lev C.S i.2) (C.D.stageCharacter₂ ⟨y.δ, 0, 0⟩ i) :=
-~~~
+- $\lbrace S \thinspace T : F . \mathsf{Lev} \rbrace$
+
+- $( h : S \le T )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+D . \mathsf{lev} \thinspace S \thinspace k \subseteq D . \mathsf{lev} \thinspace T \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_mono
+    (D : Num F)
+    {S T : F.Lev}
+    (h : S ≤ T)
+    (k : ℕ) :
+    D.lev S k ⊆ D.lev T k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PatchedFunctorDefs"]
+    m1["Lemmas"]
+    m2["LawsTransfer"]
+    m3["Patching"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BlockStep.PatchedFunctorDefs](../../../AllFields/EveryField/BlockStep/PatchedFunctorDefs.lean) · [LimitCore.Lemmas](Lemmas.lean) · [BlockStep.LawsTransfer](../../../AllFields/EveryField/BlockStep/LawsTransfer.lean) · [LimitCore.Patching](Patching.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LimitLaws | 3 | [LimitCore/StageComparison](StageComparison.lean) → [LimitLaws/StageComparison](../LimitLaws/StageComparison.lean) |
 | AllFields | 1 | [LimitCore/Patching](Patching.lean) → [BlockStep/LawsInLimit](../../../AllFields/EveryField/BlockStep/LawsInLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [LocalDatum](LocalDatum.lean), imported by [Asse
 
 [Iwahori/LocalDatum](LocalDatum.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalDatum.lean](LocalDatum.lean#L2984) at line 2984
+## Statement of `posB_lt_posB`
 
-~~~lean
-theorem torus_diag {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-~~~
+In this directory, [Iwahori.BruhatDecomposition](BruhatDecomposition.lean#L1848) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L10) at line 10
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem locIw_holds : T.LocalIwahoriFactorisation := by
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{posB} \thinspace m \thinspace b \thinspace i \lt \mathsf{posB} \thinspace m \thinspace b \thinspace j \leftrightarrow i \lt j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posB_lt_posB
+    (b : Bool)
+    (i j : Fin m) :
+    posB m b i < posB m b j ↔ i < j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularMod<br/>MaximalIdeal"]
+    m1["BruhatDecomposition"]
+    m2["StrictMapsAndIsogenies"]
+    m3["Defs"]
+    m4["UnipotentRadical"]
+    m5["BinomialInterpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrices.TriangularModMaximalIdeal](../../LinearAlgebra/Matrices/TriangularModMaximalIdeal.lean) · [Iwahori.BruhatDecomposition](BruhatDecomposition.lean) · [Classicality.StrictMapsAndIsogenies](../../Families/Classicality/StrictMapsAndIsogenies.lean) · [Towers.Defs](../../HomologicalAlgebra/Towers/Defs.lean) · [Iwahori.UnipotentRadical](UnipotentRadical.lean) · [Classicality.BinomialInterpolation](../../Families/Classicality/BinomialInterpolation.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [Iwahori/IdentityTheorem](IdentityTheorem.lean) → [SiegelParabolic/KernelMaps](../../AutomorphicForms/SiegelParabolic/KernelMaps.lean) |
 | HeckeAlgebras | 3 | [Iwahori/IdentityTheorem](IdentityTheorem.lean) → [PatchedPoints/TwistFactor](../../HeckeAlgebras/PatchedPoints/TwistFactor.lean) |
 | NumberFields | 3 | [Iwahori/LocalDatum](LocalDatum.lean) → [Places/LocalDecomposition](../../NumberFields/Places/LocalDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

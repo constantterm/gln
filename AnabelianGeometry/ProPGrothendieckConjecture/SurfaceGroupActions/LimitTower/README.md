@@ -16,17 +16,49 @@ One exit from this directory is [LevelDegreeDividesIndex](LevelDegreeDividesInde
 
 [LimitTower/LevelDegreeDividesIndex](LevelDegreeDividesIndex.lean) → [OpenCurves/HomomorphismsDetectCusps](../../HyperbolicCurves/MetabelianUnipotent/OpenCurves/HomomorphismsDetectCusps.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelDegreeDividesIndex.lean](LevelDegreeDividesIndex.lean#L129) at line 129
+## Statement of `one_lev`
 
-~~~lean
-theorem relfinrank_fx_dvd_index (h : ProfiniteSurfaceGroupLocal.Lin k af) (N N' : OpenSubgroup Q) (e : N' ≤ N) :
-~~~
+In this directory, [LimitTower.OneLevelMaps](OneLevelMaps.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem c_head : GridRelationsBaseChange ∧ EqualRelationsEqualOrbits ∧ ModelOverSubfieldOfRelations ∧ UltrapowerProperties ∧ RelationMatrixOfFrame ∧ GenericPointStatement₃ ∧ allTowerFirstProperty₂ ∧ lim…
-~~~
+The conclusion is
+
+$$
+\exists N : \mathsf{OpenSubgroup} \thinspace Q , z \in \mathsf{fx} \thinspace k \thinspace T . \mathsf{af} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lev
+    (z : T.KK) :
+    ∃ N : OpenSubgroup Q, z ∈ fx k T.af N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OneLevelMaps"]
+    m2["TowerGaloisTheory"]
+    m3["CofinalSubgroups"]
+    m4["DeepLevelMaps"]
+    m5["TowerIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitTower.Statement](Statement.lean) · [LimitTower.OneLevelMaps](OneLevelMaps.lean) · [FunctionFieldTowers.TowerGaloisTheory](../../FunctionFieldTowers/TowerGaloisTheory.lean) · [Descent.CofinalSubgroups](../../CurvesBelowTowers/Descent/CofinalSubgroups.lean) · [LimitTower.DeepLevelMaps](DeepLevelMaps.lean) · [LimitTower.TowerIsomorphism](TowerIsomorphism.lean)
 
 ## Files here
 
@@ -105,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 4 | [LimitTower/TowerTheorems](TowerTheorems.lean) → [CommonInertia/SmallLifts](../../MarkedGroups/CommonInertia/SmallLifts.lean) |
 | Curves | 3 | [LimitTower/DerivationExtension](DerivationExtension.lean) → [Part03/Part12](../../Curves/Part03/Part12.lean) |
 | SmoothFibreTowers | 3 | [LimitTower/Statement](Statement.lean) → [SmoothFibreTowers/Main](../SmoothFibreTowers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

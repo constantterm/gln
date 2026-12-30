@@ -16,17 +16,53 @@ One exit from this directory is [AlgebraicClosureIsomorphisms](AlgebraicClosureI
 
 [TowerIsomorphisms/AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) → [CurveIsomorphisms/TowerIsomorphisms](../../NodalDataProfiniteIntegers/CurveIsomorphisms/TowerIsomorphisms.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicClosureIsomorphisms.lean](AlgebraicClosureIsomorphisms.lean#L65) at line 65
+## Statement of `is_cs`
 
-~~~lean
-theorem is_desc [CharZero M] [CharZero M'] [TopologicalSpace F] [T2Space F] [TopologicalSpace F'] [T2Space F']
-~~~
+In this directory, [TowerIsomorphisms.UniquenessEquivariance](UniquenessEquivariance.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniquenessEquivariance.lean](UniquenessEquivariance.lean#L45) at line 45
+- $( \mathsf{hC} : C . \mathbf{N1} \thinspace \varepsilon \thinspace \iota \thinspace \mathsf{pr} \thinspace y \thinspace h \thinspace g )$
 
-~~~lean
-theorem is_gm {G1 G1' : Subgroup (padicAbsGaloisGroup p)} {ρ : G1 →* MulAut F} {ρ' : G1' →* MulAut F'}
-~~~
+- $( e : E )$
+
+- $( s : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsCurveGaloisGroup`.
+
+The conclusion is
+
+$$
+C . \Phi \thinspace e \thinspace ( C . \mathsf{cs} \thinspace s ) = C . \mathsf{cs} \thinspace ( \mathsf{pr} \thinspace e \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem is_cs
+    (hC : C.IsCurveGaloisGroup ε ι pr y h g)
+    (e : E)
+    (s : Qb p) :
+    C.Φ e (C.cs s) = C.cs (pr e s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupSection"]
+    m1["UniquenessEquivariance"]
+    m2["Main"]
+    m3["PointsEquivariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowerIsomorphisms.OpenSubgroupSection](OpenSubgroupSection.lean) · [TowerIsomorphisms.UniquenessEquivariance](UniquenessEquivariance.lean) · [TowerIsomorphisms.Main](Main.lean) · [FieldIsomorphism.PointsEquivariance](../../CurveGroupIsomorphisms/FieldIsomorphism/PointsEquivariance.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupIsomorphisms | 2 | [TowerIsomorphisms/UniquenessEquivariance](UniquenessEquivariance.lean) → [FieldIsomorphism/PointsEquivariance](../../CurveGroupIsomorphisms/FieldIsomorphism/PointsEquivariance.lean) |
 | GluingAndThickness.lean | 1 | [TowerIsomorphisms/Main](Main.lean) → [NodalCurves/GluingAndThickness](../GluingAndThickness.lean) |
 | NodalDataProfiniteIntegers | 1 | [TowerIsomorphisms/AlgebraicClosureIsomorphisms](AlgebraicClosureIsomorphisms.lean) → [CurveIsomorphisms/TowerIsomorphisms](../../NodalDataProfiniteIntegers/CurveIsomorphisms/TowerIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

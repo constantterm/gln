@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Neu
 
 [SeesawBundles/Main](Main.lean) → [NeutralBundle/SquareLaws](../NeutralBundle/SquareLaws.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `dg_star_eq`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Av.Surface.HasSpans.seesaw (spans : Q.HasSpans) : Q.Seesaw := fun p good => by
-~~~
+In this directory, [SeesawBundles.GatedBundles](GatedBundles.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L103) at line 103
+- $( m : Y \in g . \mathsf{fixed} )$
 
-~~~lean
-theorem exists_simple (emb : IsEmb ψ) (mE : IsMarking K.Split E) {z z' μ : GaussianFoundations.Flag (W.Sub Unit)} {a b d : ℝ} (fin : height z ≠ ∞) (l : GaussianFoundations.Flag.mean z = 0) (s0 : 0 ≤ s)
-~~~
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace ( g . \mathsf{star} \thinspace N ) \thinspace ( g . \Phi \thinspace Y ) = \mathsf{dg} \thinspace N \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dg_star_eq
+    (m : Y ∈ g.fixed) :
+    dg (g.star N) (g.Φ Y) = dg N Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientGain"]
+    m1["GatedBundles"]
+    m2["HorizontalSlices"]
+    m3["PolynomialAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SeesawBundles.SubquotientGain](SubquotientGain.lean) · [SeesawBundles.GatedBundles](GatedBundles.lean) · [SeesawBundles.HorizontalSlices](HorizontalSlices.lean) · [SeesawBundles.PolynomialAction](PolynomialAction.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NeutralBundle | 1 | [SeesawBundles/Main](Main.lean) → [NeutralBundle/SquareLaws](../NeutralBundle/SquareLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Readings/Main](Main.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `dist_eq`
 
-~~~lean
-theorem readingsAgree : ReadingsAgree := fun _ _ _ _ _ => .of_forall
-~~~
+In this directory, [Readings.Transfer](Transfer.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L111) at line 111
+- $( h : \mathsf{Transfer} \thinspace w \thinspace \theta \thinspace B \thinspace R \thinspace x \thinspace x^{\prime} )$
 
-~~~lean
-theorem exists_relation [Fact l.Prime] {s : Bse c p} {D : ∀ j, Subgroup (c.X j).G} {ϱ : ℕ}
-~~~
+- $( h^{\prime} : \mathsf{Transfer} \thinspace w \thinspace \theta \thinspace B \thinspace R \thinspace y \thinspace y^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace x \thinspace y = \mathsf{dist} \thinspace x^{\prime} \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_eq
+    (h : Transfer w θ B R x x')
+    (h' : Transfer w θ B R y y') :
+    dist x y = dist x' y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoModulesDistance"]
+    m1["Transfer"]
+    m2["Steps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EqualityCaseToChain.TwoModulesDistance](../../../../AbelianVarieties/PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/TwoModulesDistance.lean) · [Readings.Transfer](Transfer.lean) · [Window.Steps](../Window/Steps.lean) · [Readings.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Readings/Main](Main.lean) → [Bound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

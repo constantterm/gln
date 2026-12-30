@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Germs/C
 
 [Germs/Main](Main.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_J0`
 
-~~~lean
-def LargeFieldHypothesesOfContinuousJets : Prop := ∀ C : ArtinSoluble.Main.Cond, ArtinSoluble.Main.FamilyTheorems → ArtinGalois.Fam.DescentsExistUnique → ArtinSoluble.Main.Middle C → ArtinGalois.BNodes3…
-~~~
+In a related module on the import path, [GermData.IntegralPowerSeries](../../Families/GermData/IntegralPowerSeries.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GermData.lean](GermData.lean#L12) at line 12
+- $\lbrace B \thinspace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-structure At where
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \iota \thinspace B \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{J0} \thinspace B \thinspace \iota \leftrightarrow \mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J0
+    {B ι : Type}
+    [CommRing B]
+    {f : MvPowerSeries ι B} :
+    f ∈ J0 B ι ↔ MvPowerSeries.constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeScalars"]
+    m1["IntegralPowerSeries"]
+    m2["ContinuousJetModels"]
+    m3["IntermediateStatements"]
+    m4["LargeScalarsWithDescent"]
+    m5["GermProperties"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Germs.LargeScalars](LargeScalars.lean) · [GermData.IntegralPowerSeries](../../Families/GermData/IntegralPowerSeries.lean) · [Germs.ContinuousJetModels](ContinuousJetModels.lean) · [Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [Germs.LargeScalarsWithDescent](LargeScalarsWithDescent.lean) · [Germs.GermProperties](../../Assembly/Germs/GermProperties.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 15 | [Germs/ContinuousLattice](ContinuousLattice.lean) → [JetLattices/ContinuousLimitLift](../../GaloisRepresentations/JetLattices/ContinuousLimitLift.lean) |
 | Families | 12 | [Germs/ContinuousJetModels](ContinuousJetModels.lean) → [GermRepresentation/ContinuousLift](../../Families/GermRepresentation/ContinuousLift.lean) |
 | Assembly | 4 | [Germs/Main](Main.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

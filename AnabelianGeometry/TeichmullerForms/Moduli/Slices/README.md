@@ -16,17 +16,48 @@ One exit from this directory is [Versality](Versality.lean), imported by [Teichm
 
 [Slices/Versality](Versality.lean) → [Moduli/SliceExistence](../SliceExistence.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Versality.lean](Versality.lean#L171) at line 171
+## Statement of `exists_derivation`
 
-~~~lean
-theorem exists_trait_of_chart (hg : 2 ≤ g) (T : Trait k) {ψ : S.chart.A →ₐ[k] T.O} {t : S.A →ₐ[k] k}
-~~~
+In this directory, [Slices.Coordinates](Coordinates.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L198) at line 198
+- $[ \mathsf{Fintype} \thinspace \iota ]$
 
-~~~lean
-theorem exists_vertical (t : S.A →ₐ[k] k) (c : S.chart.Index → k) : ∃ V ∈ vertical k S.chart.cover,
-~~~
+- $( c : \iota \to A )$
+
+The conclusion is
+
+$$
+\exists D : \mathsf{Derivation} \thinspace k \thinspace A \thinspace A , \forall i , D \thinspace ( x \thinspace i ) = c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derivation
+    [Fintype ι]
+    (c : ι → A) :
+    ∃ D : Derivation k A A, ∀ i, D (x i) = c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["Slices.Coordinates"]
+    m2["Hurwitz.Coordinates"]
+    m3["Lifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Moduli.Chart](../Chart.lean) · [Slices.Coordinates](Coordinates.lean) · [Hurwitz.Coordinates](../Hurwitz/Coordinates.lean) · [Slices.Lifts](Lifts.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalModels.lean | 1 | [Slices/Kummer](Kummer.lean) → [Moduli/LocalModels](../LocalModels.lean) |
 | SliceExistence.lean | 1 | [Slices/Versality](Versality.lean) → [Moduli/SliceExistence](../SliceExistence.lean) |
 | SlicePullback.lean | 1 | [Slices/Basic](Basic.lean) → [Moduli/SlicePullback](../SlicePullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

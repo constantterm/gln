@@ -16,17 +16,50 @@ One exit from this directory is [NonvanishingPairing](NonvanishingPairing.lean),
 
 [SmoothedCuspForms/NonvanishingPairing](NonvanishingPairing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NonvanishingPairing.lean](NonvanishingPairing.lean#L11) at line 11
+## Statement of `tw_add`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → ConverseTheoremPreliminaries.St_spec → ConverseTheoremPreliminaries.St…
-~~~
+In this directory, [SmoothedCuspForms.NormTwists](NormTwists.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothedTwists.lean](SmoothedTwists.lean#L33) at line 33
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → St_ht2 → AdelicIwasawaDecomposition₃ → ConverseTheoremPreliminaries.ConvolutionLevelProperties → ConvolutionGrowthAndCuspidalDecay → RapidDe…
-~~~
+- $( F \thinspace H : G \thinspace k \thinspace m \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace c \thinspace ( F + H ) = \mathsf{tw} \thinspace c \thinspace F + \mathsf{tw} \thinspace c \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_add
+    (c : ℂ)
+    (F H : G k m → ℂ) :
+    tw c (F + H) = tw c F + tw c H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightsConstantTerms"]
+    m1["NormTwists"]
+    m2["HeckeStability"]
+    m3["NormCharacter"]
+    m4["GrowthAndCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GodementJacquet.HeightsConstantTerms](../../../GodementJacquet/HeightsConstantTerms.lean) · [SmoothedCuspForms.NormTwists](NormTwists.lean) · [SpectralTheory.HeckeStability](../../ConverseTheoremPreliminaries/SpectralTheory/HeckeStability.lean) · [TwistsAndSmoothing.NormCharacter](../../TwistsAndSmoothing/NormCharacter.lean) · [SmoothedCuspForms.GrowthAndCharacters](GrowthAndCharacters.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [SmoothedCuspForms/NonvanishingPairing](NonvanishingPairing.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | NumberFields | 2 | [SmoothedCuspForms/NonvanishingPairing](NonvanishingPairing.lean) → [LanglandsLemma/NonvanishingPairing](../../../NumberFields/AutomorphicForms/LanglandsLemma/NonvanishingPairing.lean) |
 | RecurrencesAndSeparation | 1 | [SmoothedCuspForms/OpenStabilizer](OpenStabilizer.lean) → [Recurrences/LinearIdentities](../../RecurrencesAndSeparation/Recurrences/LinearIdentities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

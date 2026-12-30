@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Beyond](
 
 [SplitGroups/Main](Main.lean) → [Results/Beyond](../../Beyond.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_pow_zero`
 
-~~~lean
-theorem result : Result := ⟨groups, generalLinear, measures, spectrum measures⟩
-~~~
+In this directory, [SplitGroups.PlaneWave](PlaneWave.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesSpectrum.lean](PrincipalSeriesSpectrum.lean#L17) at line 17
+- $\lbrace c : K \rbrace$
 
-~~~lean
-theorem spectrum (measures : Measures) : Spectrum := fun ι κ n _ _ _ _ _ C D G E _ _ v g unit => by
-~~~
+The conclusion is
+
+$$
+c \in ( \mathsf{disc} \thinspace v ) . \mathsf{pow} \thinspace 0 \leftrightarrow c \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pow_zero
+    {c : K} :
+    c ∈ (disc v).pow 0 ↔ c ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalStructure"]
+    m1["PlaneWave"]
+    m2["PrincipalSeriesSpectrum"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitGroups.LocalStructure](LocalStructure.lean) · [SplitGroups.PlaneWave](PlaneWave.lean) · [SplitGroups.PrincipalSeriesSpectrum](PrincipalSeriesSpectrum.lean) · [SplitGroups.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Beyond.lean | 1 | [SplitGroups/Main](Main.lean) → [Results/Beyond](../../Beyond.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

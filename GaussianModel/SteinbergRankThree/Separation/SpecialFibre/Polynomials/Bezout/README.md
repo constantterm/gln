@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Pol
 
 [Bezout/Main](Main.lean) → [Polynomials/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `out_le`
 
-~~~lean
-theorem IsPolynomial.bezout (h : 𝒞.IsPolynomial) (ι : Type) [Fintype ι] [Nonempty ι] : ∃ C > 0, ∃ (k V : _) (Q : ∀ n, Partition K (Fin (n + 1))),
-~~~
+In this directory, [Bezout.SectionProduct](SectionProduct.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageSpan.lean](ImageSpan.lean#L62) at line 62
+- $( J \thinspace c \thinspace t )$
 
-~~~lean
-theorem hasImages [Complete K] [IsRich K] [Nonempty ι] {l : ι → Filter (Jets K)} (fib : ∀ k, IsFibre C (l k)) {side : I → ι} {A : I → Addr → K.Sub Unit} {w s η : I → ℝ}
-~~~
+The conclusion is
+
+$$
+P . \mathsf{out} \thinspace J \thinspace ( P . \mathsf{box} \thinspace c \thinspace t ) \le P . \mathsf{box} \thinspace c \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_le
+    (J c t) :
+    P.out J (P.box c t) ≤ P.box c t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentSubspaces"]
+    m1["SectionProduct"]
+    m2["ImageSpan"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Bezout.IndependentSubspaces](IndependentSubspaces.lean) · [Bezout.SectionProduct](SectionProduct.lean) · [Bezout.ImageSpan](ImageSpan.lean) · [Bezout.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Bezout/Main](Main.lean) → [Polynomials/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

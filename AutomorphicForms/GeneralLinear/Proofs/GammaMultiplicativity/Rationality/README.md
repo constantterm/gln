@@ -16,17 +16,56 @@ One exit from this directory is [EntireFactor](EntireFactor.lean), imported by [
 
 [Rationality/EntireFactor](EntireFactor.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EntireFactor.lean](EntireFactor.lean#L9) at line 9
+## Statement of `comp_ne`
 
-~~~lean
-theorem main : GeneralLinearForms.GammaMultiplicativity.EntireQuotientPeriodic → GeneralLinearForms.GammaMultiplicativity.St_per → GeneralLinearForms.GammaMultiplicativity.PolynomialGrowthLaurentPolynom…
-~~~
+In this directory, [Rationality.Composition](Composition.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaplaceTransform.lean](LaplaceTransform.lean#L16) at line 16
+- $\lbrace Q : \mathbb{C} [ X ] \rbrace$
 
-~~~lean
-theorem main : St_lap := by
-~~~
+- $( \mathsf{hQ} : Q \ne 0 )$
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+Q . \mathsf{comp} \thinspace ( C \thinspace a \cdot X ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma comp_ne
+    {Q : ℂ[X]}
+    (hQ : Q ≠ 0)
+    {a : ℂ}
+    (ha : a ≠ 0) :
+    Q.comp (C a * X) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesRationality"]
+    m1["Composition"]
+    m2["DualSeries"]
+    m3["RightHalfPlane"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GammaMultiplicativity.SeriesRationality](../../../GammaMultiplicativity/SeriesRationality.lean) · [Rationality.Composition](Composition.lean) · [Pairs.DualSeries](../../LocalIntertwining/Pairs/DualSeries.lean) · [Analyticity.RightHalfPlane](../Analyticity/RightHalfPlane.lean) · [Pairs.Main](../../LocalIntertwining/Pairs/Main.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 11 | [Rationality/EntireFactor](EntireFactor.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalIntertwining | 1 | [Rationality/Composition](Composition.lean) → [Pairs/DualSeries](../../LocalIntertwining/Pairs/DualSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

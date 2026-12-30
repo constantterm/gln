@@ -16,17 +16,49 @@ One exit from this directory is [GaloisGroups](GaloisGroups.lean), imported by [
 
 [Basic/GaloisGroups](GaloisGroups.lean) → [NodalFibres/VertexFieldOfDefinition](../../NodalFibres/VertexFieldOfDefinition.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GaloisGroups.lean](GaloisGroups.lean#L54) at line 54
+## Statement of `bas_ev_neg_atEveryPrime`
 
-~~~lean
-theorem finiteIndex_Fx_subgroupOf_atEveryPrime {J : Subgroup X.Au} (hJ : J ≤ X.PointwiseFixingSubgroup {t}) {S : Set X.Ω} (hS : S.Finite) : ((X.PointwiseFixingSubgroup S).subgroupOf J).FiniteIndex := by
-~~~
+In this directory, [Basic.ValueHomomorphism](ValueHomomorphism.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L12) at line 12
+- $( \mathsf{hf} : f \in V )$
 
-~~~lean
-theorem ev_holds₂_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime := fun _ _ _ _ => ⟨fun _ v => ⟨⟨placeValueRingHom v, fun f => ⟨rfl, valuation_sub_placeValue_lt_one v f.2⟩⟩, placeValue_const v, fun …
-~~~
+The conclusion is
+
+$$
+X . \mathsf{ev} \thinspace V \thinspace ( - f ) = - X . \mathsf{ev} \thinspace V \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bas_ev_neg_atEveryPrime
+    (hf : f ∈ V) :
+    X.ev V (-f) = -X.ev V f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.Basic.ValueHomomorphism"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.Basic.ValueHomomorphism"]
+    m3["TameCovers"]
+    m4["CompletedRing"]
+    m5["NormalizedTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [Basic.ValueHomomorphism](ValueHomomorphism.lean) · [Basic.ValueHomomorphism](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Basic/ValueHomomorphism.lean) · [AlmostPurity.TameCovers](../AlmostPurity/TameCovers.lean) · [TateSen.CompletedRing](../TateSen/CompletedRing.lean) · [TateSen.NormalizedTrace](../TateSen/NormalizedTrace.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TateSen | 3 | [Basic/GaloisAdjoin](GaloisAdjoin.lean) → [TateSen/NormalizedTrace](../TateSen/NormalizedTrace.lean) |
 | Assembly | 2 | [Basic/Evaluation](Evaluation.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | NodalFibres | 2 | [Basic/Evaluation](Evaluation.lean) → [NodalFibres/VertexFieldOfDefinition](../../NodalFibres/VertexFieldOfDefinition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

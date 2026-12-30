@@ -16,17 +16,52 @@ One exit from this directory is [TensorPowerMonoidal](TensorPowerMonoidal.lean),
 
 [ModulePullback/TensorPowerMonoidal](TensorPowerMonoidal.lean) → [NeronOggShafarevich/AmplenessSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmplenessSpecialisation.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TensorPowerMonoidal.lean](TensorPowerMonoidal.lean#L40) at line 40
+## Statement of `unitHom_app`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.nonempty_pullback_tensorPow_iso_monoidalV2
-~~~
+In this directory, [ModulePullback.CompUnit](CompUnit.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorPower.lean](TensorPower.lean#L40) at line 40
+- $( U : Y . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.nonempty_pullback_tensorPow_iso
-~~~
+- $( x : \Gamma ( \mathsf{SheafOfModules} . \mathsf{unit} \thinspace Y . \mathsf{ringCatSheaf} , U ) )$
+
+The conclusion is
+
+$$
+( \mathsf{unitHom} \thinspace f ) . \mathsf{app} \thinspace U \thinspace x = f . \mathsf{app} \thinspace U \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitHom_app
+    (U : Y.Opens)
+    (x : Γ(SheafOfModules.unit Y.ringCatSheaf, U)) :
+    (unitHom f).app U x = f.app U x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["CompUnit"]
+    m2["OpenCommand"]
+    m3["MappingProperty"]
+    m4["MumfordBundle<br/>DescentTorsion"]
+    m5["JacobianIsomorphism<br/>OverSquareZeroExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [ModulePullback.CompUnit](CompUnit.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NeronModels.MappingProperty](../../../Definitions/NeronModels/MappingProperty.lean) · [RiemannForm.MumfordBundleDescentTorsion](../../AbelianVarieties/RiemannForm/MumfordBundleDescentTorsion.lean) · [LineBundles.JacobianIsomorphismOverSquareZeroExtension](../../AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 6 | [ModulePullback/TensorPower](TensorPower.lean) → [NeronOggShafarevich/AmpleLineBundle](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmpleLineBundle.lean) |
 | SectionRing | 6 | [ModulePullback/AdjunctionUnitComposition](AdjunctionUnitComposition.lean) → [SectionRing/CocycleCondition](../SectionRing/CocycleCondition.lean) |
 | SmallExtension | 5 | [ModulePullback/CompUnit](CompUnit.lean) → [SmallExtension/PicardDeformationCocyclePullback](../SmallExtension/PicardDeformationCocyclePullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

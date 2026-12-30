@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InvariantForms/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_Bc_iff_eP_mem_Bd`
 
-~~~lean
-theorem ArtinGalois.Fam.invariantForms_simple_good_holds : ArtinGalois.Fam.SimplePointsOfStrongMultiplicityOne := fun _ _ hL _ _ _ _ C hC =>
-~~~
+In this directory, [InvariantForms.CohomologyAtPoint](CohomologyAtPoint.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignTransport.lean](SignTransport.lean#L36) at line 36
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-lemma sign_of (hS : SgnCmp) (hF : ∀ (B : Base) (D : Datum B), ArtinGalois.CuspidalCohomologyInputs.GaloisSignOnCohomology D) : H0_sign := by
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+x \in C . \mathsf{Bc} \thinspace ( f . \mathsf{comp} \thinspace ( \mathsf{prT} \thinspace D \thinspace c \thinspace n ) ) \thinspace i \leftrightarrow \mathsf{eP} \thinspace C \thinspace n \thinspace f \thinspace i \thinspace x \in \mathsf{Bd} \thinspace ( \mathsf{dL} \thinspace C \thinspace n \thinspace ( \mathsf{g0} \thinspace n \thinspace f ) ) \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Bc_iff_eP_mem_Bd
+    {i : ℕ}
+    (x) :
+    x ∈ C.Bc (f.comp (prT D c n)) i ↔ eP C n f i x ∈ Bd (dL C n (g0 n f)) i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction"]
+    m1["CohomologyAtPoint"]
+    m2["GoodPoints"]
+    m3["FiniteSystems"]
+    m4["InvariantPoints"]
+    m5["SimpleUnobstructed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InvariantForms.GaloisAction](GaloisAction.lean) · [InvariantForms.CohomologyAtPoint](CohomologyAtPoint.lean) · [Families.GoodPoints](../../Statements/Families/GoodPoints.lean) · [EigenSystemBounds.FiniteSystems](../EigenSystemBounds/FiniteSystems.lean) · [InvariantForms.InvariantPoints](InvariantPoints.lean) · [InvariantForms.SimpleUnobstructed](SimpleUnobstructed.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 3 | [InvariantForms/InvariantPoints](InvariantPoints.lean) → [SignComparison/InvariantEigenspace](../SignComparison/InvariantEigenspace.lean) |
 | BaseChangeMap | 2 | [InvariantForms/GoodPointsCuspidal](GoodPointsCuspidal.lean) → [BaseChangeMap/FiniteOrderCharacters](../BaseChangeMap/FiniteOrderCharacters.lean) |
 | CohomologyComparison | 2 | [InvariantForms/GaloisAction](GaloisAction.lean) → [CohomologyComparison/GaloisInverse](../CohomologyComparison/GaloisInverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

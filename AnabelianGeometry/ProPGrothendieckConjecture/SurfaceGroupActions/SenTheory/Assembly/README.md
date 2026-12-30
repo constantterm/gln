@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SurfaceGroupActi
 
 [Assembly/Main](Main.lean) → [WeightCriterion/Main](../../WeightCriterion/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `exists_algebraMap_not_mem_of_ne_top`
 
-~~~lean
-theorem senTheorem_head : ProPGrothendieck.SenPolynomialConstant ∧ ProPGrothendieck.MWs := ⟨(ws_and_wr_of_ev_pt_wi ev_holds₂ senTheory_pt wi_holds₂).1, mws_holds⟩
-~~~
+In this directory, [Assembly.Weights](Weights.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L96) at line 96
+- $\lbrace V : X . \mathsf{ValuationRings} \rbrace$
 
-~~~lean
-theorem ws_and_wr_of_ev_pt_wi : PlaceValuesAndConjugacy → UnramifiedCoordinateExists → ShiftInvarianceOverLine → SenPolynomialConstant ∧ ShiftInvariantConstant := fun ev pt wi => by
-~~~
+- $( v : V \ne \top )$
+
+The conclusion is
+
+$$
+\exists f : F , \mathsf{algebraMap} \thinspace F \thinspace X . \Omega \thinspace f \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_not_mem_of_ne_top
+    {V : X.ValuationRings}
+    (v : V ≠ ⊤) :
+    ∃ f : F, algebraMap F X.Ω f ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedFieldFrame"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.Assembly.Weights"]
+    m2["Main"]
+    m3["AtEveryPrime.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.Assembly.Weights"]
+    m4["DecompositionGroupClosed"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.ClosedFieldFrame](ClosedFieldFrame.lean) · [Assembly.Weights](Weights.lean) · [Assembly.Main](Main.lean) · [Assembly.Weights](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Assembly/Weights.lean) · [UniformAction.DecompositionGroupClosed](../../RepresentationDeformations/UniformAction/DecompositionGroupClosed.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationDeformations | 2 | [Assembly/Main](Main.lean) → [PolynomialFunctions/OrbitBound](../../RepresentationDeformations/PolynomialFunctions/OrbitBound.lean) |
 | CurvesOverTowers | 1 | [Assembly/ClosedFieldFrame](ClosedFieldFrame.lean) → [TrivialInertia/RootsOfUnity](../../../CurvesOverTowers/KummerClasses/TrivialInertia/RootsOfUnity.lean) |
 | FibreSums | 1 | [Assembly/Main](Main.lean) → [FibreSums/Main](../../FibreSums/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

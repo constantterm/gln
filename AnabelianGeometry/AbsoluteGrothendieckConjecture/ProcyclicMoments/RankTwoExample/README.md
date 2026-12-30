@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RankTwoExample/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `Pn_le_Pn_of_ge`
 
-~~~lean
-theorem haarRankTwoExample_holds : AbsoluteGrothendieck.ScaledProcyclicMoments.HaarRankTwoExample p := haarRankTwoExample_of_abelian abelian_coordinates_of_isOpen
-~~~
+In this directory, [RankTwoExample.Basic](Basic.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditionalMain.lean](ConditionalMain.lean#L12) at line 12
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem haarRankTwoExample_of_abelian (hAb : ∀ V : Subgroup (MultiplicativePadicPlane p), IsOpen (V : Set (MultiplicativePadicPlane p)) → HasAbelianisationCoordinates p V) :
-~~~
+- $( h : b \le a )$
+
+The conclusion is
+
+$$
+\mathsf{InvPrimePow}_{2} \thinspace p \thinspace a \le \mathsf{InvPrimePow}_{2} \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pn_le_Pn_of_ge
+    {a b : ℕ}
+    (h : b ≤ a) :
+    InvPrimePow₂ p a ≤ InvPrimePow₂ p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["DiagonalMaps"]
+    m3["SmallElements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProcyclicMoments.Statement](../Statement.lean) · [RankTwoExample.Basic](Basic.lean) · [VanishingCriterion.DiagonalMaps](../../SecondMomentCircles/VanishingCriterion/DiagonalMaps.lean) · [RankTwoExample.SmallElements](SmallElements.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [RankTwoExample/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

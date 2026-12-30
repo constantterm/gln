@@ -16,17 +16,49 @@ One exit from this directory is [MagnusExpansion/DerivativeExists](MagnusExpansi
 
 [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MagnusExpansion/DerivativeExists.lean](MagnusExpansion/DerivativeExists.lean#L12) at line 12
+## Statement of `two_le_prime_of_two_le_atEveryPrime`
 
-~~~lean
-theorem continuousRep_has_derivative_atEveryPrime : continuousRepHasDerivativeAtEveryPrime p := by
-~~~
+In this subtree, [CuspRelations.JetDetermination](CuspRelations/JetDetermination.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MagnusExpansion/LengthOneEigenvalues.lean](MagnusExpansion/LengthOneEigenvalues.lean#L40) at line 40
+- $( \mathsf{hp2} : 2 \le p )$
 
-~~~lean
-theorem senDeriv_cyclotomic_eigen_sum_key_atEveryPrime (hp2 : 2 ≤ p) {I : Type} [Fintype I] (H0 HW : Subgroup (padicInertiaSubgroup p))
-~~~
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_two_le_atEveryPrime
+    (hp2 : 2 ≤ p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstOrderJet"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m3["Main"]
+    m4["JetDerivative"]
+    m5["LevelIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspRelations.FirstOrderJet](CuspRelations/FirstOrderJet.lean) · [CuspRelations.JetDetermination](CuspRelations/JetDetermination.lean) · [CuspRelations.JetDetermination](../../../AbsoluteGrothendieckConjecture/DepthTwo/CuspRelations/JetDetermination.lean) · [SenMatrix.Main](../HodgeTateWeightsFreeProP/SenMatrix/Main.lean) · [MagnusExpansion.JetDerivative](MagnusExpansion/JetDerivative.lean) · [ProjectorDerivativeVanishing.LevelIndependence](../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/LevelIndependence.lean)
 
 ## Subdirectories
 
@@ -57,5 +89,3 @@ theorem senDeriv_cyclotomic_eigen_sum_key_atEveryPrime (hp2 : 2 ≤ p) {I : Type
 | InnerNilpotentPart | 7 | [CuspRelations/KernelFromRows](CuspRelations/KernelFromRows.lean) → [TwistedClasses/TorsionFibres](../InnerNilpotentPart/TwistedClasses/TorsionFibres.lean) |
 | AllJets | 5 | [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [JetCoordinates/Main](../AllJets/JetCoordinates/Main.lean) |
 | CuspSections | 2 | [MagnusExpansion/DerivativeExists](MagnusExpansion/DerivativeExists.lean) → [Derivation/Existence](../CuspSections/Derivation/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

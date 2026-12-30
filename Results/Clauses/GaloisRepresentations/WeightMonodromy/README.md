@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [WeightMonodromy/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `root_iff`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.WeightMonodromyEveryPrime.result : MainClauses.ArithmeticGeometry.Words ∧ MainClauses.ArithmeticGeometry.WeightMonodromyEveryPrime.Result :=
-~~~
+In this directory, [WeightMonodromy.ArithmeticRepresentations](ArithmeticRepresentations.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [ArithmeticRepresentations.lean](ArithmeticRepresentations.lean#L132) at line 132
+Here $\mathbf{N1}$ denotes `maxGenEigenspace`.
 
-~~~lean
-theorem arithmetic : Arithmetic := by
-~~~
+The conclusion is
+
+$$
+\Phi . \mathsf{charpoly} . \mathsf{IsRoot} \thinspace \alpha \leftrightarrow \mathbf{N1} \thinspace \Phi . \mathsf{mulVecLin} \thinspace \alpha \ne \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_iff :
+    Φ.charpoly.IsRoot α ↔ maxGenEigenspace Φ.mulVecLin α ≠ ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePrimes"]
+    m1["Arithmetic<br/>Representations"]
+    m2["IsobaricReciprocity.Main"]
+    m3["DualFunctional<br/>Equation.Main"]
+    m4["WeightMonodromy.Main"]
+    m5["Constituents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightMonodromy.ConjugatePrimes](ConjugatePrimes.lean) · [WeightMonodromy.ArithmeticRepresentations](ArithmeticRepresentations.lean) · [IsobaricReciprocity.Main](../../AutomorphicForms/IsobaricReciprocity/Main.lean) · [DualFunctionalEquation.Main](../../LFunctions/DualFunctionalEquation/Main.lean) · [WeightMonodromy.Main](Main.lean) · [Purity.Constituents](../../../AllFields/Purity/Constituents.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [WeightMonodromy/Main](Main.lean) → [SmoothProper/DeRhamPure](../../EtaleCohomology/SmoothProper/DeRhamPure.lean) |
 | Main.lean | 1 | [WeightMonodromy/Main](Main.lean) → [Results/Main](../../../Main.lean) |
 | Schemes | 1 | [WeightMonodromy/SegreEmbedding](SegreEmbedding.lean) → [ProjectiveSpace/LinearSegreMaps](../../Schemes/ProjectiveSpace/LinearSegreMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

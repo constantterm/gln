@@ -16,17 +16,46 @@ One exit from this directory is [ConstantSeriesContinuity](ConstantSeriesContinu
 
 [DeterminantLift/ConstantSeriesContinuity](ConstantSeriesContinuity.lean) → [LiftingObstruction/DeterminantLift](../LiftingObstruction/DeterminantLift.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantSeriesContinuity.lean](ConstantSeriesContinuity.lean#L8) at line 8
+## Statement of `teich_card_ne`
 
-~~~lean
-theorem cont_C {A T : Type} [CommRing A] [IsLocalRing A] [TopologicalSpace T] {m : ℕ} (h : T → A) (H : IsCont A h) :
-~~~
+In a related module on the import path, [DeterminantTwist.Teichmuller](../DeterminantTwist/Teichmuller.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProductContinuity.lean](ProductContinuity.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem cont_mul {A T : Type} [CommRing A] [TopologicalSpace T] (h₁ h₂ : T → A) (H₁ : IsCont A h₁) (H₂ : IsCont A h₂) :
-~~~
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{ResidueField} \thinspace R ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teich_card_ne :
+    Fintype.card (ResidueField R) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Teichmuller"]
+    m1["TwistLift"]
+    m2["ConstantSeriesContinuity"]
+    m3["ProductContinuity"]
+    m4["Defs"]
+    m5["DeterminantLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[DeterminantTwist.Teichmuller](../DeterminantTwist/Teichmuller.lean) · [DeterminantLift.TwistLift](TwistLift.lean) · [DeterminantLift.ConstantSeriesContinuity](ConstantSeriesContinuity.lean) · [DeterminantLift.ProductContinuity](ProductContinuity.lean) · [VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [LiftingObstruction.DeterminantLift](../LiftingObstruction/DeterminantLift.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftingObstruction | 4 | [DeterminantLift/ConstantSeriesContinuity](ConstantSeriesContinuity.lean) → [LiftingObstruction/DeterminantLift](../LiftingObstruction/DeterminantLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [PlaneSplitting/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `planeRestriction_C₂_atEveryPrime`
 
-~~~lean
-theorem planeSplittingProjectorBound_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : PlaneSplittingProjectorBound₂AtEveryPrime p := by
-~~~
+In this directory, [PlaneSplitting.PolydiscRestriction](PolydiscRestriction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelGenerators.lean](LevelGenerators.lean#L20) at line 20
+- $( a : s . G . \mathsf{CC} )$
 
-~~~lean
-theorem exists_level_eigenvector_generators_atEveryPrime (H : Subgroup s.Γ) (bp : s.BaseProperties₂ H) (hRe : realizesInCoordinates D C C' N eqv)
-~~~
+Here $\mathbf{N1}$ denotes `rhoAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace s \thinspace n \thinspace ( Y . \mathsf{jt} \thinspace n \thinspace ( \mathsf{MvPowerSeries} . C \thinspace a ) ) = \mathsf{kC} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem planeRestriction_C₂_atEveryPrime
+    (a : s.G.CC) :
+    rhoAtEveryPrime s n (Y.jt n (MvPowerSeries.C a)) = kC a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneSplitting.PolydiscRestriction"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.PlaneSplitting.PolydiscRestriction"]
+    m2["GroupLikeElements"]
+    m3["LeafPullback"]
+    m4["IdempotentEigensections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaneSplitting.PolydiscRestriction](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/PlaneSplitting/PolydiscRestriction.lean) · [PlaneSplitting.PolydiscRestriction](PolydiscRestriction.lean) · [LeafRestriction.GroupLikeElements](../LeafRestriction/GroupLikeElements.lean) · [PlaneSplitting.LeafPullback](LeafPullback.lean) · [PlaneSplitting.IdempotentEigensections](IdempotentEigensections.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [PlaneSplitting/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

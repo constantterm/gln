@@ -16,17 +16,47 @@ One exit from this directory is [CycleDegrees/Main](CycleDegrees/Main.lean), imp
 
 [CycleDegrees/Main](CycleDegrees/Main.lean) → [Line/Nonvanishing](../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CycleDegrees/Main.lean](CycleDegrees/Main.lean#L96) at line 96
+## Statement of `exists_third`
 
-~~~lean
-theorem main (h : Realises P J.numbers (tropical n)) (K : Charts {p : P | (pair p).chain.z = 0} (fun p => (pair p).chain) (fun p => graph (pair p).det) N)
-~~~
+In this subtree, [Diagonal.Product](Diagonal/Product.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlaces/LatticeTubes.lean](RealPlaces/LatticeTubes.lean#L295) at line 295
+- $( p : 0 \lt \eta )$
 
-~~~lean
-theorem Many.isQuarter {N d M} (h : IsQuarter pr N d M u) : IsQuarter (Many.pair pr) N d M fun q : Many n P j => u q.2 := fun q => by
-~~~
+The conclusion is
+
+$$
+\exists \delta , 0 \lt \delta \land \delta \le 1 \land 3 \cdot \delta \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_third
+    (p : 0 < η) :
+    ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ 3 * δ ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyPolynomialMatrices"]
+    m1["Product"]
+    m2["Main"]
+    m3["Base"]
+    m4["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Diagonal.NearlyPolynomialMatrices](Diagonal/NearlyPolynomialMatrices.lean) · [Diagonal.Product](Diagonal/Product.lean) · [Diagonal.Main](Diagonal/Main.lean) · [Diagonal.Base](Diagonal/Base.lean) · [Diagonal.Jets](Diagonal/Jets.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PresentedModules | 4 | [InverseImage/Amplitude](InverseImage/Amplitude.lean) → [ThickAlongDivisor/ThickPart](../PresentedModules/ThickAlongDivisor/ThickPart.lean) |
 | Examples | 2 | [CycleDegrees/PowerSums](CycleDegrees/PowerSums.lean) → [Examples/CrossingNumber](../Examples/CrossingNumber.lean) |
 | SheafTests | 1 | [CrossingNumbers/FibreComplexes](CrossingNumbers/FibreComplexes.lean) → [TotalSpace/StructureSheafCrossing](../SheafTests/TotalSpace/StructureSheafCrossing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

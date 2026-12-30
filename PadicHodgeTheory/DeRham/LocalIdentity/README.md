@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/LocalToGl
 
 [LocalIdentity/Main](Main.lean) → [LocalToGlobal/Main](../LocalToGlobal/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `isSmall_iff`
 
-~~~lean
-theorem localIdentity : LocalIdentity p := by
-~~~
+In this directory, [LocalIdentity.ElementaryModifications](ElementaryModifications.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+- $\lbrace a : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-def twist (ρ : PadicAbsoluteGaloisGroup₃ p →* Matrix d d ℤ_[p]) (a : ℕ) : PadicAbsoluteGaloisGroup₃ p →* Matrix d d ℤ_[p] where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSmall} \thinspace a \leftrightarrow \forall n , \mathsf{nrm} \thinspace ( a . \mathsf{coeff} \thinspace n ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSmall_iff
+    {a : Ainf p} :
+    IsSmall a ↔ ∀ n, nrm (a.coeff n) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ElementaryModifications"]
+    m2["CyclotomicPeriod"]
+    m3["Gluing"]
+    m4["TeichmullerGaussNorms"]
+    m5["ThinElements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalIdentity.Statement](Statement.lean) · [LocalIdentity.ElementaryModifications](ElementaryModifications.lean) · [PeriodRings.CyclotomicPeriod](../PeriodRings/CyclotomicPeriod.lean) · [LocalIdentity.Gluing](Gluing.lean) · [LocalIdentity.TeichmullerGaussNorms](TeichmullerGaussNorms.lean) · [LocalToGlobal.ThinElements](../LocalToGlobal/ThinElements.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalToGlobal | 3 | [LocalIdentity/Main](Main.lean) → [LocalToGlobal/Main](../LocalToGlobal/Main.lean) |
 | SenTheory | 2 | [LocalIdentity/Statement](Statement.lean) → [SenTheory/HighOrderPole](../SenTheory/HighOrderPole.lean) |
 | Reciprocity | 1 | [LocalIdentity/Statement](Statement.lean) → [DeRhamComparison/DeRhamRingComparison](../../../Reciprocity/AllWeights/PadicHodgeTheory/DeRhamComparison/DeRhamRingComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

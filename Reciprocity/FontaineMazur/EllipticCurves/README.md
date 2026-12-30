@@ -16,17 +16,44 @@ One exit from this directory is [SatoTate/Main](SatoTate/Main.lean), imported by
 
 [SatoTate/Main](SatoTate/Main.lean) → [SatoTate/Assembly](../../../Results/Clauses/EllipticCurves/SatoTate/Assembly.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SatoTate/Main.lean](SatoTate/Main.lean#L18) at line 18
+## Statement of `actsAsPower_one`
 
-~~~lean
-theorem satoTateForEllipticCurves : SatoTateForEllipticCurves := by
-~~~
+In this directory, [EllipticCurves.ValuationRing](ValuationRing.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [SatoTate/NormalisedTraces.lean](SatoTate/NormalisedTraces.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem IsTateRep.hasNormalisedTraces {ℓ : ℕ} [Fact ℓ.Prime] {ρ : Gal(AlgebraicClosure K/K) →* Matrix (Fin 2) (Fin 2) ℤ_[ℓ]}
-~~~
+$$
+\mathsf{ActsAsPower} \thinspace A \thinspace \sigma \thinspace 1 \leftrightarrow \sigma \in \mathsf{ramGroup} \thinspace K \thinspace A \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actsAsPower_one :
+    ActsAsPower A σ 1 ↔ σ ∈ ramGroup K A 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ValuationRing"]
+    m2["MaximalUnramified<br/>Subfield"]
+    m3["RamificationGroups"]
+    m4["GoodReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EllipticCurves.Defs](Defs.lean) · [EllipticCurves.ValuationRing](ValuationRing.lean) · [EllipticCurves.MaximalUnramifiedSubfield](../../../AbelianVarieties/EllipticCurves/MaximalUnramifiedSubfield.lean) · [EllipticCurves.RamificationGroups](../../../AbelianVarieties/EllipticCurves/RamificationGroups.lean) · [EllipticCurves.GoodReduction](GoodReduction.lean)
 
 ## Subdirectories
 
@@ -70,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 16 | [SatoTate/Main](SatoTate/Main.lean) → [SatoTate/Assembly](../../../Results/Clauses/EllipticCurves/SatoTate/Assembly.lean) |
 | Automorphy | 3 | [EllipticCurves/Purity](Purity.lean) → [EllipticTwists/Curves](../Automorphy/EllipticTwists/Curves.lean) |
 | Local | 1 | [FiniteField/HasseBound](FiniteField/HasseBound.lean) → [TateCurve/HasseBound](../Local/Periods/TateCurve/HasseBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

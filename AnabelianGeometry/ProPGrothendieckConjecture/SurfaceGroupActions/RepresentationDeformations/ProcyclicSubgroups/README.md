@@ -16,17 +16,53 @@ One exit from this directory is [LogarithmOfPowers](LogarithmOfPowers.lean), imp
 
 [ProcyclicSubgroups/LogarithmOfPowers](LogarithmOfPowers.lean) → [Layers/FiniteOrbitOfLines](../../../IrreducibleLayers/SurfaceGroupCase/Layers/FiniteOrbitOfLines.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogarithmOfPowers.lean](LogarithmOfPowers.lean#L60) at line 60
+## Statement of `powerFiltration_antitone₂`
 
-~~~lean
-theorem tendsto_difference_quotient_pow_mul_lg (an : LogarithmConvergenceBounds) (u : X.E) {f : X.F} (h : f ∈ evS X) (q : X.Q) (r : ℕ) :
-~~~
+In this directory, [ProcyclicSubgroups.PowerFiltration](PowerFiltration.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferenceArgument.lean](DifferenceArgument.lean#L64) at line 64
+- $( x : X . Q )$
 
-~~~lean
-theorem nf_of_an_and_go (an : LogarithmConvergenceBounds) (go : UnboundedOrbitRank) : NoFixedCyclicClass := noFixedCyclicClass_of_largeOrbitsLoewyLength (C.largeOrbitsLoewyLength_of_orbit_bounds C.o1_ho…
-~~~
+- $\lbrace k \thinspace l : \mathbb{N} \rbrace$
+
+- $( h : k \le l )$
+
+The conclusion is
+
+$$
+\mathsf{nfC} \thinspace x \thinspace l \le \mathsf{nfC} \thinspace x \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerFiltration_antitone₂
+    (x : X.Q)
+    {k l : ℕ}
+    (h : k ≤ l) :
+    nfC x l ≤ nfC x k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionCoefficients"]
+    m1["PowerFiltration"]
+    m2["ClosureOfPowers"]
+    m3["ZeroWeight"]
+    m4["LogarithmOfPowers"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) · [ProcyclicSubgroups.PowerFiltration](PowerFiltration.lean) · [ProcyclicSubgroups.ClosureOfPowers](ClosureOfPowers.lean) · [Eigenfunctions.ZeroWeight](../Eigenfunctions/ZeroWeight.lean) · [ProcyclicSubgroups.LogarithmOfPowers](LogarithmOfPowers.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ProcyclicSubgroups/DifferenceArgument](DifferenceArgument.lean) → [Assembly/OpenImagePart02](../Assembly/OpenImagePart02.lean) |
 | IrreducibleLayers | 1 | [ProcyclicSubgroups/LogarithmOfPowers](LogarithmOfPowers.lean) → [Layers/FiniteOrbitOfLines](../../../IrreducibleLayers/SurfaceGroupCase/Layers/FiniteOrbitOfLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

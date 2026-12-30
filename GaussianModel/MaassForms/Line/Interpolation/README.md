@@ -16,17 +16,46 @@ One exit from this directory is [CellLists](CellLists.lean), imported by [Line/V
 
 [Interpolation/CellLists](CellLists.lean) → [Values/Count](../Values/Count.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellLists.lean](CellLists.lean#L111) at line 111
+## Statement of `exists_nat`
 
-~~~lean
-theorem rk_le_of_marks (d : (s : Set I).PairwiseDisjoint E) (w : ∑ i ∈ s, (E i).mass ≤ T.width) (l : S ≤ T.K 0) (y : On T.sitesᶜ Y)
-~~~
+In this directory, [Interpolation.Existence](Existence.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L136) at line 136
+The conclusion is
 
-~~~lean
-theorem exists_interpolates {s : Set P} (p : 0 < T.width) (e : T.width = n * α.mass) (d : 0 ≤ δ) (u : ∃ᶠ x in far G P, x ∈ s)
-~~~
+$$
+\exists n : \mathbb{N} , 0 \lt n \land 0 \lt \alpha . \mathsf{mass} \land T . \mathsf{width} = n \cdot \alpha . \mathsf{mass}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat :
+    ∃ n : ℕ, 0 < n ∧ 0 < α.mass ∧ T.width = n * α.mass
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellLists"]
+    m1["Existence"]
+    m2["Defs"]
+    m3["Constancy"]
+    m4["Algebraicity"]
+    m5["PeriodsSeparatePoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interpolation.CellLists](CellLists.lean) · [Interpolation.Existence](Existence.lean) · [Interpolation.Defs](Defs.lean) · [Interpolation.Constancy](Constancy.lean) · [Theta.Algebraicity](../../TwoLegs/Theta/Algebraicity.lean) · [Rationality.PeriodsSeparatePoints](../Rationality/PeriodsSeparatePoints.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rationality | 1 | [Interpolation/Existence](Existence.lean) → [Rationality/PeriodsSeparatePoints](../Rationality/PeriodsSeparatePoints.lean) |
 | TwoLines | 1 | [Interpolation/Constancy](Constancy.lean) → [TwoLines/NoCommonFunction](../TwoLines/NoCommonFunction.lean) |
 | Values | 1 | [Interpolation/CellLists](CellLists.lean) → [Values/Count](../Values/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

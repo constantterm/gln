@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [EffectiveTheta/T
 
 [Tangent/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `congruent_zero_iff`
 
-~~~lean
-theorem tangentBoundEff : TangentBoundEff := by
-~~~
+In this directory, [Tangent.Basic](Basic.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L19) at line 19
+The conclusion is
 
-~~~lean
-inductive Step : Matrix ν ν ℂ → Matrix ν ν ℂ → Prop
-~~~
+$$
+\mathsf{Congruent} \thinspace N \thinspace a \thinspace 0 \leftrightarrow \exists l , a = \mathsf{torsion} \thinspace N \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem congruent_zero_iff :
+    Congruent N a 0 ↔ ∃ l, a = torsion N l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["Basic"]
+    m2["Composition"]
+    m3["Heights"]
+    m4["Conjugates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tangent.Family](Family.lean) · [Tangent.Basic](Basic.lean) · [ModularAction.Composition](../ModularAction/Composition.lean) · [Tangent.Heights](Heights.lean) · [Tangent.Conjugates](Conjugates.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fourier | 1 | [Tangent/Defs](Defs.lean) → [Fourier/Theta](../Fourier/Theta.lean) |
 | Siegel | 1 | [Tangent/Defs](Defs.lean) → [Siegel/Defs](../Siegel/Defs.lean) |
 | Theta | 1 | [Tangent/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

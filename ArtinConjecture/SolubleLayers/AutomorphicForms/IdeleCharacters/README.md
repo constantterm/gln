@@ -16,17 +16,47 @@ One exit from this directory is [CentralCharacterParameter](CentralCharacterPara
 
 [IdeleCharacters/CentralCharacterParameter](CentralCharacterParameter.lean) → [Assembly/Part02](../../LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralCharacterParameter.lean](CentralCharacterParameter.lean#L111) at line 111
+## Statement of `complexCharacter_mul`
 
-~~~lean
-theorem complexParameter_rank_one : HeckeCharComplexParameter := fun K _ _ c w hw k u h e =>
-~~~
+In this directory, [IdeleCharacters.CentralCharacterParameter](CentralCharacterParameter.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleNorm.lean](IdeleNorm.lean#L70) at line 70
+- $( k \thinspace u \thinspace x \thinspace y )$
 
-~~~lean
-theorem ideleNorm_holds : IdeleNormProperties := fun K K' _ _ _ h => by
-~~~
+The conclusion is
+
+$$
+\mathsf{chC} \thinspace k \thinspace u \thinspace ( x \cdot y ) = \mathsf{chC} \thinspace k \thinspace u \thinspace x \cdot \mathsf{chC} \thinspace k \thinspace u \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexCharacter_mul
+    (k u x y) :
+    chC k u (x * y) = chC k u x * chC k u y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacterValues"]
+    m1["CentralCharacter<br/>Parameter"]
+    m2["Part02"]
+    m3["Part04"]
+    m4["FirstConclusionClosed"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeckeCharacters.CentralCharacterValues](../../../GaloisFields/ClassFieldTheory/HeckeCharacters/CentralCharacterValues.lean) · [IdeleCharacters.CentralCharacterParameter](CentralCharacterParameter.lean) · [Assembly.Part02](../../LinearMethod/Assembly/Part02.lean) · [Assembly.Part04](../../LinearMethod/Assembly/Part04.lean) · [HidaFamilies.FirstConclusionClosed](../../../GaloisFields/Assembly/HidaFamilies/FirstConclusionClosed.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 10 | [IdeleCharacters/CentralCharacterParameter](CentralCharacterParameter.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | GaloisFields | 3 | [IdeleCharacters/CentralCharacterParameter](CentralCharacterParameter.lean) → [HidaFamilies/FirstConclusionClosed](../../../GaloisFields/Assembly/HidaFamilies/FirstConclusionClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [UnramifiedExtension/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `residue_teichmullerLift`
 
-~~~lean
-theorem ArtinGalois.UnramifiedRestrictionExistence.unrOne_holds : ArtinGalois.UnramifiedRestrictionExistence.UnrOne := by
-~~~
+In this directory, [UnramifiedExtension.TeichmullerLifts](TeichmullerLifts.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingField.lean](SplittingField.lean#L43) at line 43
+- $( r : \mathsf{kk} \thinspace y )$
 
-~~~lean
-theorem main (x : LocalCorrespondence.LF) (n : ℕ) (hn : 0 < n) : ∃ (y : LocalCorrespondence.LF) (j : LocalCorrespondence.Ext x y),
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLocalRing} . \mathsf{residue} \thinspace ( \mathsf{OO} \thinspace y ) \thinspace ( \mathsf{tO} \thinspace r ) = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_teichmullerLift
+    (r : kk y) :
+    IsLocalRing.residue (OO y) (tO r) = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetCount"]
+    m1["TeichmullerLifts"]
+    m2["WeilDeligneTwists"]
+    m3["OfAdicComplete"]
+    m4["ResidueFieldCardinality"]
+    m5["ResidueCardinality<br/>Invariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.DoubleCosetCount](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [UnramifiedExtension.TeichmullerLifts](TeichmullerLifts.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [HenselianRings.OfAdicComplete](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Algebra/HenselianRings/OfAdicComplete.lean) · [UnramifiedExtension.ResidueFieldCardinality](ResidueFieldCardinality.lean) · [UnramifiedExtension.ResidueCardinalityInvariance](ResidueCardinalityInvariance.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [UnramifiedExtension/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

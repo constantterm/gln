@@ -16,17 +16,49 @@ One exit from this directory is [DescentOfMarkedCurve](DescentOfMarkedCurve.lean
 
 [ProSigmaModels/DescentOfMarkedCurve](DescentOfMarkedCurve.lean) → [Sections/BaseChangeOfMarkedCurve](../../Statements/Sections/BaseChangeOfMarkedCurve.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DescentOfMarkedCurve.lean](DescentOfMarkedCurve.lean#L53) at line 53
+## Statement of `mem_conjugation_subgroup_iff`
 
-~~~lean
-theorem modelIsoOverFrobeniusPower_of2 (hC : ModelIsoPreservingConstantsExists) (hA : ModelIsoTwistFunctionField) : ModelIsoOverFrobeniusPower := by
-~~~
+In this directory, [ProSigmaModels.Conjugation](Conjugation.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L80) at line 80
+- $\lbrace e : E \rbrace$
 
-~~~lean
-theorem modelIsoOverFrobeniusPower_of (hC : ModelIsoPreservingConstantsExists) (hA : ModelIsoTwist) : ModelIsoOverFrobeniusPower := by
-~~~
+Here $\mathbf{N1}$ denotes `IsCompatibleTowerAutomorphism`.
+
+The conclusion is
+
+$$
+e \in \mathsf{GG} \thinspace l \thinspace \pi \thinspace F \thinspace S \thinspace \mathsf{al} \leftrightarrow \exists \mathsf{th} , \mathbf{N1} \thinspace l \thinspace \pi \thinspace F \thinspace S \thinspace \mathsf{al} \thinspace e \thinspace \mathsf{th}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugation_subgroup_iff
+    {e : E} :
+    e ∈ GG l π F S al ↔ ∃ th, IsCompatibleTowerAutomorphism l π F S al e th
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationStatement"]
+    m1["Conjugation"]
+    m2["TowerStabiliser"]
+    m3["UniquenessAndLifts"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProSigmaLevels.PermutationStatement](../ProSigmaLevels/PermutationStatement.lean) · [ProSigmaModels.Conjugation](Conjugation.lean) · [ProSigmaModels.TowerStabiliser](TowerStabiliser.lean) · [ProSigmaTower.UniquenessAndLifts](../ProSigmaTower/UniquenessAndLifts.lean) · [ProSigmaModels.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [ProSigmaModels/DescentOfMarkedCurve](DescentOfMarkedCurve.lean) → [Sections/BaseChangeOfMarkedCurve](../../Statements/Sections/BaseChangeOfMarkedCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

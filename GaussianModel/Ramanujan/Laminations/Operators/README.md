@@ -16,17 +16,55 @@ One exit from this directory is [Resolutions](Resolutions.lean), imported by [Sq
 
 [Operators/Resolutions](Resolutions.lean) → [Lamination/Pullback](../../../ArthurParameters/SquareIntegrable/Lamination/Pullback.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Resolutions.lean](Resolutions.lean#L43) at line 43
+## Statement of `std_mem`
 
-~~~lean
-theorem Resolvable.pull (h : M.Resolvable) (flat : f.FlatOn .univ) : (f.pull M).Resolvable := fun n =>
-~~~
+In this directory, [Operators.Levels](Levels.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace y : Y . A \rbrace$
 
-~~~lean
-structure Alg where
-~~~
+- $( g \thinspace w )$
+
+- $( h : y \in Y . \mathsf{deg} \thinspace ( b^{\prime} - b ) )$
+
+The conclusion is
+
+$$
+\exists w^{\prime} , L . \mathsf{incl} \thinspace g \thinspace b^{\prime} \thinspace w^{\prime} = L . \mathsf{std} \thinspace y \thinspace ( L . \mathsf{incl} \thinspace g \thinspace b \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem std_mem
+    {y : Y.A}
+    (g w)
+    (h : y ∈ Y.deg (b' - b)) :
+    ∃ w', L.incl g b' w' = L.std y (L.incl g b w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultraproduct"]
+    m1["Levels"]
+    m2["Elements"]
+    m3["Limit"]
+    m4["SymbolAction"]
+    m5["StructureSheafProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LengthCategory.Ultraproduct](../../LengthCategory/Ultraproduct.lean) · [Operators.Levels](Levels.lean) · [Sheaf.Elements](../../Sheaf/Elements.lean) · [Operators.Limit](Limit.lean) · [Theta.SymbolAction](../Theta/SymbolAction.lean) · [ColouredModule.StructureSheafProduct](../ColouredModule/StructureSheafProduct.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 3 | [Operators/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) |
 | Pairing | 2 | [Operators/Pullback](Pullback.lean) → [TorsionFunctor/Defs](../../Pairing/TorsionFunctor/Defs.lean) |
 | Averaging | 1 | [Operators/Action](Action.lean) → [Averaging/FaceClosure](../../Averaging/FaceClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

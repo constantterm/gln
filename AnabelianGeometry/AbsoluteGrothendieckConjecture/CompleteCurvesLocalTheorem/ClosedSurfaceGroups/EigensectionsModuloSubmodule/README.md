@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [EigensectionsModuloSubmodule/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `eqv_zero_iff_hol_exp`
 
-~~~lean
-theorem minorLogDerivIndependent_holds₃ : MinorLogDerivIndependent p := minorLogDerivIndependent_of_discFunction p (W71.discFunctionProperties_holds₃ p) (Der.transportDerivationReduction_holds p (W71.di…
-~~~
+In this directory, [EigensectionsModuloSubmodule.ClassCoordinates](ClassCoordinates.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionIsEigensectionKey.lean](SolutionIsEigensectionKey.lean#L17) at line 17
+$$
+( H : \mathbf{N1}_{2} \thinspace \beta )
+$$
 
-~~~lean
-theorem sc_key (H : holomorphicClosureProperties₂ β) (hB : EigBasis p β T xs ws) {a : Fin q → CC} (hW : ∀ j, IsEig β T (a j) fun r => W r j)
-~~~
+- $\lbrace y : \mathsf{CC} \rbrace$
+
+Here $\mathbf{N1}$ denotes `holomorphicClosureProperties`.
+
+The conclusion is
+
+$$
+\mathsf{Eqv} \thinspace \beta \thinspace 0 \thinspace y \leftrightarrow \mathsf{Hol} \thinspace \beta \thinspace ( \mathsf{es} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqv_zero_iff_hol_exp
+    (H : holomorphicClosureProperties₂ β)
+    {y : CC} :
+    Eqv β 0 y ↔ Hol β (es y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedVectorStatements"]
+    m1["ClassCoordinates"]
+    m2["MinorOfValues"]
+    m3["SolutionIs<br/>EigensectionKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedSurfaceGroups.TwistedVectorStatements](../TwistedVectorStatements.lean) · [EigensectionsModuloSubmodule.ClassCoordinates](ClassCoordinates.lean) · [EigensectionSubspace.MinorOfValues](../../../TransportRankOne/EigensectionSubspace/MinorOfValues.lean) · [EigensectionsModuloSubmodule.SolutionIsEigensectionKey](SolutionIsEigensectionKey.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SectionBlock | 1 | [EigensectionsModuloSubmodule/SolutionIsEigensectionKey](SolutionIsEigensectionKey.lean) → [SectionBlock/SaturationKernel](../SectionBlock/SaturationKernel.lean) |
 | UniversalNorms | 1 | [EigensectionsModuloSubmodule/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

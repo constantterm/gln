@@ -16,17 +16,62 @@ One exit from this directory is [DegreeCharacter](DegreeCharacter.lean), importe
 
 [TameDescent/DegreeCharacter](DegreeCharacter.lean) → [LocalNorms/Main](../LocalNorms/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeCharacter.lean](DegreeCharacter.lean#L54) at line 54
+## Statement of `valuation_aut_lt_one_iff_of_stabilizes`
 
-~~~lean
-theorem existsDegreeCharacter_holds : ExistsDegreeCharacter := by
-~~~
+In this directory, [TameDescent.FrobeniusLemmas](FrobeniusLemmas.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportStatements.lean](TransportStatements.lean#L101) at line 101
+- $\lbrace C : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tameExistenceDescent_of3 (hG : TameCharacterPullbackConstExt) (hC : ExistsDegreeCharacter) (hA : GaloisCharacterTransportFinite) (hD : GaloisCharacterDescentSubgroup) :
-~~~
+- $[ \mathsf{Field} \thinspace C ]$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace C )$
+
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace C ) )$
+
+- $( \mathsf{hg} : \forall a , g \thinspace a \in w \leftrightarrow a \in w )$
+
+- $( y : \mathsf{HE} . \mathsf{Cl} \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace ( g \thinspace y ) \lt 1 \leftrightarrow w . \mathsf{valuation} \thinspace y \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_aut_lt_one_iff_of_stabilizes
+    {C : Type}
+    [Field C]
+    (g : HE.GK C)
+    (w : ValuationSubring (HE.Cl C))
+    (hg : ∀ a, g a ∈ w ↔ a ∈ w)
+    (y : HE.Cl C) :
+    w.valuation (g y) < 1 ↔ w.valuation y < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["FrobeniusLemmas"]
+    m2["AlgebraicClosure"]
+    m3["PlacesBelow"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [TameDescent.FrobeniusLemmas](FrobeniusLemmas.lean) · [FrobeniusExistence.AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) · [TameDescent.PlacesBelow](PlacesBelow.lean)
 
 ## Files here
 
@@ -70,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TameConductor | 4 | [TameDescent/DegreeCharacter](DegreeCharacter.lean) → [TameConductor/DegreeOnePlace](../TameConductor/DegreeOnePlace.lean) |
 | LargeConstantExtension | 3 | [TameDescent/Statements](Statements.lean) → [LargeConstantExtension/FiniteLevels](../LargeConstantExtension/FiniteLevels.lean) |
 | CharacterExtension | 2 | [TameDescent/DegreeCharacter](DegreeCharacter.lean) → [CharacterExtension/Descent](../CharacterExtension/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

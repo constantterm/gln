@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/W
 
 [Hodge/Main](Main.lean) → [WeilInequality/Cycles](../WeilInequality/Cycles.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `framed_dilation`
 
-~~~lean
-theorem Fixed.exists_large (f : Fixed P F β ρ N q C) (α : J → ℝ) : ∃ C₀ ≥ (1 : ℝ), ∀ {ι K : Type} [Fintype K] {R : ι → ℝ} (m : Mild R f α)
-~~~
+In this directory, [Hodge.Product](Product.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L172) at line 172
+- $( t )$
 
-~~~lean
-theorem isCycle {A : ι → P → ℝ} (a : 𝒯.Actual A) (z : ∀ i p, 0 ≤ A i p) (e : ∀ i, ∀ p ∈ 𝒯.good i, A i p = strip ρ (α i) p)
-~~~
+The conclusion is
+
+$$
+\mathsf{HasDen} \thinspace 1 \thinspace ( \mathsf{dilation} \thinspace m \thinspace t ) \land \mathsf{position} \thinspace ( \mathsf{dilation} \thinspace m \thinspace t ) = - t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem framed_dilation
+    (t) :
+    HasDen 1 (dilation m t) ∧ position (dilation m t) = -t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tube"]
+    m1["Product"]
+    m2["Defs"]
+    m3["TruncatedWeights"]
+    m4["Annihilation"]
+    m5["Independence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hodge.Tube](Tube.lean) · [Hodge.Product](Product.lean) · [Hodge.Defs](Defs.lean) · [CuspForms.TruncatedWeights](../CuspForms/TruncatedWeights.lean) · [Hodge.Annihilation](Annihilation.lean) · [Volume.Independence](../Volume/Independence.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [Hodge/Defs](Defs.lean) → [Crossing/OneCuspFormFactor](../Crossing/OneCuspFormFactor.lean) |
 | Cycles | 1 | [Hodge/Datum](Datum.lean) → [Cycles/Cells](../Cycles/Cells.lean) |
 | IntersectionNumbers | 1 | [Hodge/Product](Product.lean) → [IntersectionNumbers/CuspidalTests](../IntersectionNumbers/CuspidalTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

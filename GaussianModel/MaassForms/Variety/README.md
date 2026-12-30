@@ -16,17 +16,49 @@ One exit from this directory is [IntersectionForm/ClassPolynomials](Intersection
 
 [IntersectionForm/ClassPolynomials](IntersectionForm/ClassPolynomials.lean) → [Toric/PositiveMixedNumbers](../../AllRanks/Toric/PositiveMixedNumbers.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntersectionForm/ClassPolynomials.lean](IntersectionForm/ClassPolynomials.lean#L162) at line 162
+## Statement of `exists_rep`
 
-~~~lean
-theorem moving_nonneg {c : 𝓕.Chow} (m : Moving c) (f : 𝓕.Chow →ₗ[ℝ] ℝ) (h : ∀ L, (∀ α ∈ L, Nef α) → 0 ≤ f (monomial L)) : 0 ≤ f c := by
-~~~
+In this directory, [Variety.Systems](Systems.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L190) at line 190
+- $( X : \mathsf{Sys} \thinspace \Omega )$
 
-~~~lean
-@[simp] theorem upChow_coe (k) (ξ : 𝓕.Cl) : 𝓕.upChow k ξ = 𝓕.up k ξ := SymmetricAlgebra.lift_ι_apply ..
-~~~
+The conclusion is
+
+$$
+\exists N \thinspace A , \mathsf{sys} \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep
+    (X : Sys Ω) :
+    ∃ N A, sys N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["Systems"]
+    m2["Independence"]
+    m3["Point"]
+    m4["Defs"]
+    m5["SourceKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Mixture](../RichFields/Mixture.lean) · [Variety.Systems](Systems.lean) · [Sites.Independence](../../Foundations/Sites/Independence.lean) · [RichFields.Point](../RichFields/Point.lean) · [Variety.Defs](Defs.lean) · [Hull.SourceKernel](Hull/SourceKernel.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 25 | [IntersectionForm/ClassPolynomials](IntersectionForm/ClassPolynomials.lean) → [Toric/PositiveMixedNumbers](../../AllRanks/Toric/PositiveMixedNumbers.lean) |
 | Classes | 19 | [Roof/Main](Roof/Main.lean) → [Invariance/EffectiveClasses](../Classes/Invariance/EffectiveClasses.lean) |
 | SteinbergForms | 14 | [Hull/Map](Hull/Map.lean) → [Model/RationalStructure](../../SteinbergForms/Model/RationalStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

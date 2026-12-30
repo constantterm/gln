@@ -16,17 +16,54 @@ One exit from this directory is [PrincipalDivisorDegree](PrincipalDivisorDegree.
 
 [SupersingularFrobenius/PrincipalDivisorDegree](PrincipalDivisorDegree.lean) → [BoundedDegreePoints/OpenStabiliser](../../Curves/BoundedDegreePoints/OpenStabiliser.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisorDegree.lean](PrincipalDivisorDegree.lean#L75) at line 75
+## Statement of `co_cases`
 
-~~~lean
-theorem deg_principalDivisor_eq_zero [IsAlgClosed κ] (hF : IsFunField κ F) {f : F} {D : HDiv κ F} (hf : PadicSections.G.ArtinSchreierPicard.IsPrincipalDivisorOf f D) :
-~~~
+In this directory, [SupersingularFrobenius.Iterate](Iterate.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace b : L \rbrace$
 
-~~~lean
-theorem supersingularFrobenius_holds (hPG : H.DegreeParallelogramLaw) (hHs : H.HasseRootNoTorsionStatement) : E4 := by
-~~~
+- $( P : \mathsf{Pt} \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `HasAffineCoordinates`.
+
+The conclusion is
+
+$$
+P = 0 \lor \exists x \thinspace y , \mathbf{N1}_{2} \thinspace P \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_cases
+    {b : L}
+    (P : Pt b) :
+    P = 0 ∨ ∃ x y, HasAffineCoordinates₂ P x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPoint"]
+    m1["Iterate"]
+    m2["UnramifiedTransitive"]
+    m3["Negation"]
+    m4["Main02"]
+    m5["AdditiveAgreement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveModels.GenericPoint](../../Statements/CurveModels/GenericPoint.lean) · [SupersingularFrobenius.Iterate](Iterate.lean) · [ReductionLifting.UnramifiedTransitive](../../Curves/ReductionLifting/UnramifiedTransitive.lean) · [LegendreCurve.Negation](../LegendreCurve/Negation.lean) · [SupersingularFrobenius.Main02](Main02.lean) · [RationalEndomorphisms.AdditiveAgreement](../RationalEndomorphisms/AdditiveAgreement.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 1 | [SupersingularFrobenius/Iterate](Iterate.lean) → [TiltLegendreCurve/PointActionInjective](../../PadicHodgeTheory/TiltLegendreCurve/PointActionInjective.lean) |
 | QuaternionEndomorphisms | 1 | [SupersingularFrobenius/Iterate](Iterate.lean) → [QuaternionEndomorphisms/FunctionFieldGenerators](../QuaternionEndomorphisms/FunctionFieldGenerators.lean) |
 | RationalEndomorphisms | 1 | [SupersingularFrobenius/Iterate](Iterate.lean) → [RationalEndomorphisms/AdditiveAgreement](../RationalEndomorphisms/AdditiveAgreement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

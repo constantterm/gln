@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClusterBound/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `one_le_hh`
 
-~~~lean
-theorem laminar_cluster_bound_holds : WeightedClusterFamilyBound := by
-~~~
+In this directory, [ClusterBound.Weights](Weights.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointBound.lean](PointBound.lean#L37) at line 37
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_clusters_through_point_le [DecidableEq Y] (hC : ChainTestVectorExists) (hY : 4 ≤ Fintype.card Y) {col : ι → Fin e}
-~~~
+- $( \mathsf{hn} : 4 \le n )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{hh} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_hh
+    {n : ℕ}
+    (hn : 4 ≤ n) :
+    1 ≤ hh n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Weights"]
+    m2["WeightBound"]
+    m3["PointBound"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DepthsAndLogarithms.IntermediateStatements](../IntermediateStatements.lean) · [ClusterBound.Weights](Weights.lean) · [ClusterBound.WeightBound](WeightBound.lean) · [ClusterBound.PointBound](PointBound.lean) · [IntegralLogarithm.Main](../IntegralLogarithm/Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthTheorems.lean | 1 | [ClusterBound/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

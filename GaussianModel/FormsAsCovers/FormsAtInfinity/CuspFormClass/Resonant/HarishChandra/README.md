@@ -16,17 +16,47 @@ One exit from this directory is [TemperedTest](TemperedTest.lean), imported by [
 
 [HarishChandra/TemperedTest](TemperedTest.lean) → [NewtonSeries/AllEigenforms](../../../../MainTheorem/Tempered/NewtonSeries/AllEigenforms.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TemperedTest.lean](TemperedTest.lean#L13) at line 13
+## Statement of `left_envelope`
 
-~~~lean
-theorem IsSmoothCusp.isAllowed {μ φ} (h : IsSmoothCusp ι N μ φ) (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) (e : ∀ g a b, (ι g a b).2 w = g a b)
-~~~
+In this directory, [HarishChandra.CuspidalDerivatives](CuspidalDerivatives.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvolutionBound.lean](ConvolutionBound.lean#L79) at line 79
+- $( e \thinspace a \thinspace b )$
 
-~~~lean
-theorem exists_sup (ne : N ≠ 0) : ∃ s : ℕ, ∀ {b}, IsKernel 1 b → ∃ C ≥ 0, ∀ {u : GA n E → ℂ} {A}, 0 ≤ A → IsCuspFormOfLevel N u →
-~~~
+The conclusion is
+
+$$
+\mathsf{leftDer} \thinspace e \thinspace a \thinspace b \in \mathsf{envelope} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left_envelope
+    (e a b) :
+    leftDer e a b ∈ envelope n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicConvolution"]
+    m1["CuspidalDerivatives"]
+    m2["Main"]
+    m3["ConvolutionBound"]
+    m4["TemperedTest"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HarishChandra.AdelicConvolution](AdelicConvolution.lean) · [HarishChandra.CuspidalDerivatives](CuspidalDerivatives.lean) · [HarishChandra.Main](Main.lean) · [HarishChandra.ConvolutionBound](ConvolutionBound.lean) · [HarishChandra.TemperedTest](TemperedTest.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [HarishChandra/TemperedTest](TemperedTest.lean) → [NewtonSeries/AllEigenforms](../../../../MainTheorem/Tempered/NewtonSeries/AllEigenforms.lean) |
 | AutomorphicForms | 1 | [HarishChandra/ConvolutionBound](ConvolutionBound.lean) → [SteinbergConverseBounds/PointwiseBound](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/PointwiseBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

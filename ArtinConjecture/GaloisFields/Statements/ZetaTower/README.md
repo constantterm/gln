@@ -16,17 +16,52 @@ One exit from this directory is [CriticalForms](CriticalForms.lean), imported by
 
 [ZetaTower/CriticalForms](CriticalForms.lean) → [Hypotheses/CuspForms](../../../SolubleLayers/LinearMethod/Families/Hypotheses/CuspForms.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CriticalForms.lean](CriticalForms.lean#L81) at line 81
+## Statement of `mem_gal`
 
-~~~lean
-structure KatzGen {p : ℕ} [Fact p.Prime] (B : Base p) : Prop where
-~~~
+In a related module on the import path, [FieldChains.LimitFields](../../NumberFields/FieldChains/LimitFields.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaOperator.lean](ZetaOperator.lean#L41) at line 41
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-structure MatrixComplex₂ (R : Type) [CommRing R] (rk : ℕ → ℕ) where
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainsOfFields"]
+    m1["LimitFields"]
+    m2["Defs"]
+    m3["StandardData"]
+    m4["Statement"]
+    m5["ModelHypotheses"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ZetaTower.ChainsOfFields](ChainsOfFields.lean) · [FieldChains.LimitFields](../../NumberFields/FieldChains/LimitFields.lean) · [Main.Defs](../../../SolubleLayers/Main/Defs.lean) · [KroneckerCocycle.StandardData](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/StandardData.lean) · [ZetaCocycles.Statement](../../../SolubleLayers/ZetaCocycles/Statement.lean) · [FieldChains.ModelHypotheses](../../NumberFields/FieldChains/ModelHypotheses.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 5 | [ZetaTower/LevelTowers](LevelTowers.lean) → [Slices/FieldSequences](../../Families/Slices/FieldSequences.lean) |
 | AuxiliaryFamily | 3 | [ZetaTower/LevelTowers](LevelTowers.lean) → [AuxiliaryFamily/Defs](../AuxiliaryFamily/Defs.lean) |
 | GLnCohomology | 2 | [ZetaTower/OneLevel](OneLevel.lean) → [GLnCohomology/IntegralShift](../GLnCohomology/IntegralShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [SubfieldComponents](SubfieldComponents.lean), i
 
 [MatrixLieAlgebras/SubfieldComponents](SubfieldComponents.lean) → [LocalBigMonodromy/CartanClosedSubgroup](../CartanClosedSubgroup.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubfieldComponents.lean](SubfieldComponents.lean#L7) at line 7
+## Statement of `mem_envelope`
 
-~~~lean
-theorem mem_of_components_mem (F : Type) {E ι : Type} [Field F] [Field E] [Algebra F E] [Fintype ι]
-~~~
+In this directory, [MatrixLieAlgebras.AdjointSpan](AdjointSpan.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointSpan.lean](AdjointSpan.lean#L98) at line 98
+- $\lbrace b : \mathsf{Module} . \mathsf{End} \thinspace E \thinspace ( \mathsf{Matrix} \thinspace n \thinspace n \thinspace E ) \rbrace$
 
-~~~lean
-theorem hasGram_of_ad_mem {r : ℕ} [Nontrivial (Fin r)] (a : G →* Matrix (Fin r) (Fin r) E)
-~~~
+The conclusion is
+
+$$
+b \in \mathsf{envelope} \thinspace a \leftrightarrow b \in \mathsf{span} \thinspace E \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{conjugation} \thinspace a ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_envelope
+    {b : Module.End E (Matrix n n E)} :
+    b ∈ envelope a ↔ b ∈ span E (Set.range (conjugation a))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adjoint"]
+    m1["AdjointSpan"]
+    m2["MatrixLieAlgebras"]
+    m3["Gram"]
+    m4["BigMonodromyAtTwo"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Gram.Adjoint](../../../Density/Gram/Adjoint.lean) · [MatrixLieAlgebras.AdjointSpan](AdjointSpan.lean) · [LocalBigMonodromy.MatrixLieAlgebras](../MatrixLieAlgebras.lean) · [Density.Gram](../../../Density/Gram.lean) · [LocalBigMonodromy.BigMonodromyAtTwo](../BigMonodromyAtTwo.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MatrixLieAlgebras.lean | 2 | [MatrixLieAlgebras/AdjointSpan](AdjointSpan.lean) → [LocalBigMonodromy/MatrixLieAlgebras](../MatrixLieAlgebras.lean) |
 | CartanClosedSubgroup.lean | 1 | [MatrixLieAlgebras/SubfieldComponents](SubfieldComponents.lean) → [LocalBigMonodromy/CartanClosedSubgroup](../CartanClosedSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

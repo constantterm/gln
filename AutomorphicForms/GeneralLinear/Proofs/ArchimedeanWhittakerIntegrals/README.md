@@ -16,17 +16,46 @@ One exit from this directory is [Characters/PolarCoordinates](Characters/PolarCo
 
 [Characters/PolarCoordinates](Characters/PolarCoordinates.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters/PolarCoordinates.lean](Characters/PolarCoordinates.lean#L10) at line 10
+## Statement of `exT`
 
-~~~lean
-theorem main : St_rc → ModulusCharacterKernelRules → UnitsIntegralIsHaar → St_pol := by
-~~~
+In this subtree, [EntireFunctions.PeriodicExtension](EntireFunctions/PeriodicExtension.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution/IteratedKernels.lean](Convolution/IteratedKernels.lean#L14) at line 14
+- $( A : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : ModulusCharacterKernelRules → FactorKernelDecayContourShift → KernelMellinTransforms → UnitsConvolutionRules → St_kl := by
-~~~
+- $( f : \mathbb{C} \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , \forall a \in A , f \thinspace a \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exT
+    (A : Multiset ℂ)
+    (f : ℂ → ℝ) :
+    ∃ T : ℝ, ∀ a ∈ A, f a ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicExtension"]
+    m1["ProductDifferentiability"]
+    m2["StripProductBound"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EntireFunctions.PeriodicExtension](EntireFunctions/PeriodicExtension.lean) · [EntireFunctions.ProductDifferentiability](EntireFunctions/ProductDifferentiability.lean) · [EntireFunctions.StripProductBound](EntireFunctions/StripProductBound.lean)
 
 ## Subdirectories
 
@@ -71,5 +100,3 @@ theorem main : ModulusCharacterKernelRules → FactorKernelDecayContourShift →
 | ArchimedeanRankinSelberg | 33 | [FourierAnalysis/Inversion](FourierAnalysis/Inversion.lean) → [SchwartzFunctions/PartialFourierFubini](../ArchimedeanRankinSelberg/SchwartzFunctions/PartialFourierFubini.lean) |
 | ArchimedeanParameters | 11 | [HaarMeasure/InverseNormBound](HaarMeasure/InverseNormBound.lean) → [WhittakerConvergence/Main](../ArchimedeanParameters/WhittakerConvergence/Main.lean) |
 | ArchimedeanConverse | 10 | [GammaFactors/GammaRatioEstimate](GammaFactors/GammaRatioEstimate.lean) → [EntireFunctions/Orders](../ArchimedeanConverse/EntireFunctions/Orders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

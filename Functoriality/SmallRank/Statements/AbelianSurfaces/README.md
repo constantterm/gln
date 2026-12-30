@@ -16,17 +16,49 @@ One exit from this directory is [Modularity](Modularity.lean), imported by [Galo
 
 [AbelianSurfaces/Modularity](Modularity.lean) → [AbelianSurfaces/SystemDefs](../../GaloisRepresentations/AbelianSurfaces/SystemDefs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Modularity.lean](Modularity.lean#L11) at line 11
+## Statement of `cm`
 
-~~~lean
-structure IsAbelianSurface (A : Over (Spec (.of ℚ))) [GrpObj A] : Prop where
-~~~
+In a related module on the import path, [AbelianSurfaces.GroupObjectPullback](../../AbelianVarieties/AbelianSurfaces/GroupObjectPullback.lean#L1002) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoodPrimes.lean](GoodPrimes.lean#L7) at line 7
+- $( g : G )$
 
-~~~lean
-abbrev IntegersLocalizedAtPrime (v : RamanujanSelberg.Pl ℚ) : Type := Localization.subalgebra.ofField ℚ v.asIdeal.primeCompl v.asIdeal.primeCompl_le_nonZeroDivisors
-~~~
+The conclusion is
+
+$$
+c \cdot g \cdot c \in \mathsf{Gal} \thinspace F \leftrightarrow g \in \mathsf{Gal} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm
+    (g : G) :
+    c * g * c ∈ Gal F ↔ g ∈ Gal F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPrimes"]
+    m1["GroupObjectPullback"]
+    m2["RealEndomorphisms"]
+    m3["QuasiProjective"]
+    m4["AbelianSurfaceLFunction"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[AbelianSurfaces.GoodPrimes](GoodPrimes.lean) · [AbelianSurfaces.GroupObjectPullback](../../AbelianVarieties/AbelianSurfaces/GroupObjectPullback.lean) · [AbelianSurfaces.RealEndomorphisms](RealEndomorphisms.lean) · [AbelianSurfaces.QuasiProjective](../../AbelianVarieties/AbelianSurfaces/QuasiProjective.lean) · [CMFields.AbelianSurfaceLFunction](../CMFields/AbelianSurfaceLFunction.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMFields | 3 | [AbelianSurfaces/RealEndomorphisms](RealEndomorphisms.lean) → [CMFields/AbelianSurfaceEndomorphism](../CMFields/AbelianSurfaceEndomorphism.lean) |
 | Assembly | 1 | [AbelianSurfaces/RealEndomorphisms](RealEndomorphisms.lean) → [AbelianSurfaces/PotentiallyAbelian](../../Assembly/AbelianSurfaces/PotentiallyAbelian.lean) |
 | GaloisRepresentations | 1 | [AbelianSurfaces/Modularity](Modularity.lean) → [AbelianSurfaces/SystemDefs](../../GaloisRepresentations/AbelianSurfaces/SystemDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

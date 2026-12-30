@@ -16,17 +16,47 @@ One exit from this directory is [GeneralGroundField](GeneralGroundField.lean), i
 
 [Lech/GeneralGroundField](GeneralGroundField.lean) → [LimitComparison/Defs](../../LimitComparison/Defs.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralGroundField.lean](GeneralGroundField.lean#L8) at line 8
+## Statement of `left_unit`
 
-~~~lean
-theorem eventually_swift [SteinbergRankThree.Datum] {O : SteinbergRankThree.Origin} (S : O.Stretch) (𝒱) : ∀ᶠ 𝔊 in generalGround S 𝒱, 𝔊.HasProportionalRate :=
-~~~
+In this directory, [Lech.GaussLength](GaussLength.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernels.lean](Kernels.lean#L230) at line 230
+- $( A : K . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem Sequence.Maps.nonempty_kernels [SteinbergRankThree.Datum] {n : ℕ} [n.AtLeastTwo] {G : DimGroup} {I : Type} {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Tensor (K i)]
-~~~
+The conclusion is
+
+$$
+( \mathsf{sub} \thinspace A ) . \mathsf{left} \thinspace \iota = ( \mathsf{sub} \thinspace ( A . \mathsf{pow} \thinspace \iota ) ) . \mathsf{right} \thinspace \mathsf{Unit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left_unit
+    (A : K.Sub Unit) :
+    (sub A).left ι = (sub (A.pow ι)).right Unit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussValues"]
+    m1["GaussLength"]
+    m2["FrameAbsorption"]
+    m3["Kernels"]
+    m4["Fibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lech.GaussValues](GaussValues.lean) · [Lech.GaussLength](GaussLength.lean) · [Lengths.FrameAbsorption](../../../HodgeMetric/Lengths/FrameAbsorption.lean) · [Lech.Kernels](Kernels.lean) · [Cores.Fibre](../Cores/Fibre.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatLines | 1 | [Lech/Defs](Defs.lean) → [FlatLines/Defs](../FlatLines/Defs.lean) |
 | Main.lean | 1 | [Lech/Kernels](Kernels.lean) → [Purity/Main](../Main.lean) |
 | TightSplitting | 1 | [Lech/Flow](Flow.lean) → [TightSplitting/Main](../TightSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

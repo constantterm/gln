@@ -16,17 +16,45 @@ One exit from this directory is [CurveEigensectionCount](CurveEigensectionCount.
 
 [HodgeTateWeights/CurveEigensectionCount](CurveEigensectionCount.lean) → [ProPCurveGroup/LocalEquivalence](../ProPCurveGroup/LocalEquivalence.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CurveEigensectionCount.lean](CurveEigensectionCount.lean#L8) at line 8
+## Statement of `valuation_map_lt_one_iff_comap_valuation_lt_one`
 
-~~~lean
-theorem curve_eigensection_count_holds : CurveSurfaceGroup.CoreStatement₂ p := coreImpliesCurveStatement_holds p (eigensection_count_holds p)
-~~~
+In this subtree, [FixedFieldTower.BaseFunctionField](FixedFieldTower/BaseFunctionField.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFieldTower/Main.lean](FixedFieldTower/Main.lean#L18) at line 18
+- $( a : L )$
 
-~~~lean
-theorem fixedFieldTower_holds : CoreImpliesCurveStatement p := by
-~~~
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace ( f \thinspace a ) \lt 1 \leftrightarrow ( O . \mathsf{comap} \thinspace f ) . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_map_lt_one_iff_comap_valuation_lt_one
+    (a : L) :
+    O.valuation (f a) < 1 ↔ (O.comap f).valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.FixedFieldTower.BaseFunctionField"]
+    m2["UnramifiedPoint"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.FixedFieldTower.BaseFunctionField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FixedFieldTower.Tower](FixedFieldTower/Tower.lean) · [FixedFieldTower.BaseFunctionField](FixedFieldTower/BaseFunctionField.lean) · [FixedFieldTower.UnramifiedPoint](FixedFieldTower/UnramifiedPoint.lean) · [FixedFieldTower.BaseFunctionField](../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/FixedFieldTower/BaseFunctionField.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorWeights | 3 | [SenOperator/ConstantTermRepresentation](SenOperator/ConstantTermRepresentation.lean) → [CocycleTwist/DifferentiableUnit](../SenOperatorWeights/CocycleTwist/DifferentiableUnit.lean) |
 | AllJets | 1 | [SenOperator/ConstantTermRepresentation](SenOperator/ConstantTermRepresentation.lean) → [VanishingOrder/OrderPreservation](../AllJets/VanishingOrder/OrderPreservation.lean) |
 | MarkedLineExtensions | 1 | [PointSeparation/TranscendentalValuations](PointSeparation/TranscendentalValuations.lean) → [CuspExponent/PolynomialInvariants](../MarkedLineExtensions/CuspExponent/PolynomialInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

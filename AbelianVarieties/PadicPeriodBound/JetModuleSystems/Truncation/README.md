@@ -16,17 +16,49 @@ One exit from this directory is [Cones](Cones.lean), imported by [Families/Cover
 
 [Truncation/Cones](Cones.lean) → [CoverFamilies/JoinsOfFiltrations](../../TranscendenceDegreeOne/Families/CoverFamilies/JoinsOfFiltrations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cones.lean](Cones.lean#L149) at line 149
+## Statement of `prj_fix`
 
-~~~lean
-theorem inner_projection_le {C : Set X} (k : IsClosedUnderAddSmul C) {v V n : X} (h : ∀ z ∈ C, ip v z ≤ 0) (hV : V ∈ C) (o : 0 ≤ ip v V) (hn : n ∈ C) :
-~~~
+In this directory, [Truncation.Cones](Cones.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( x )$
 
-~~~lean
-theorem _root_.JetModuleSystems.cutProperty_holds : TruncationStatement := by
-~~~
+The conclusion is
+
+$$
+\forall g \in \Gamma , g \thinspace ( \mathsf{prj} \thinspace \Gamma \thinspace x ) = \mathsf{prj} \thinspace \Gamma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prj_fix
+    (x) :
+    ∀ g ∈ Γ, g (prj Γ x) = prj Γ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductsAndReading"]
+    m1["Cones"]
+    m2["LaurentMatrices"]
+    m3["JoinsOfFiltrations"]
+    m4["AllLaws"]
+    m5["AlmostDirectSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cones.ProductsAndReading](../../HeightLimitLattices/Cones/ProductsAndReading.lean) · [Truncation.Cones](Cones.lean) · [Levels.LaurentMatrices](../Levels/LaurentMatrices.lean) · [CoverFamilies.JoinsOfFiltrations](../../TranscendenceDegreeOne/Families/CoverFamilies/JoinsOfFiltrations.lean) · [ModuleSystems.AllLaws](../ModuleSystems/AllLaws.lean) · [JetSums.AlmostDirectSums](../JetSums/AlmostDirectSums.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TranscendenceDegreeOne | 3 | [Truncation/Cones](Cones.lean) → [CoverFamilies/JoinsOfFiltrations](../../TranscendenceDegreeOne/Families/CoverFamilies/JoinsOfFiltrations.lean) |
 | JetSums | 2 | [Truncation/Cones](Cones.lean) → [JetSums/AlmostDirectSums](../JetSums/AlmostDirectSums.lean) |
 | Levels | 1 | [Truncation/Cones](Cones.lean) → [Levels/ScalesMostPlaces](../Levels/ScalesMostPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

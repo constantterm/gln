@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Induction/Main](Main.lean) → [BaseChange/Main](../../BaseChange/Main.lean) → [ArthurParameters/Main](../../Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `cls_mul`
 
-~~~lean
-theorem inSpectrum_of_tempered (h : ∀ i, ‖(g i : ℂ)‖ = 1) : G.InSpectrum v g := by
-~~~
+In this directory, [Induction.InducedSpectrum](InducedSpectrum.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeIndependence.lean](LatticeIndependence.lean#L173) at line 173
+- $( \mu )$
 
-~~~lean
-theorem _root_.ArthurParameters.Chevalley.InSpectrum.congr (h : G.InSpectrum v g) (F : Chevalley C m) : F.InSpectrum v g :=
-~~~
+- $\lbrace x \thinspace y \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace ( t \thinspace \mu \cdot x ) = \mathsf{cls} \thinspace ( t \thinspace \mu \cdot y ) \leftrightarrow \mathsf{cls} \thinspace x = \mathsf{cls} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_mul
+    (μ)
+    {x y} :
+    cls (t μ * x) = cls (t μ * y) ↔ cls x = cls y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeNormCriterion"]
+    m1["InducedSpectrum"]
+    m2["LocalParabolic"]
+    m3["WeakContainment"]
+    m4["HeckeCell"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Induction.HeckeNormCriterion](HeckeNormCriterion.lean) · [Induction.InducedSpectrum](InducedSpectrum.lean) · [Induction.LocalParabolic](LocalParabolic.lean) · [Induction.WeakContainment](WeakContainment.lean) · [SplitGroups.HeckeCell](../../../../Results/AllFields/SplitGroups/HeckeCell.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 4 | [Induction/HeckeNormCriterion](HeckeNormCriterion.lean) → [SplitGroups/FreeActionBound](../../../../Results/AllFields/SplitGroups/FreeActionBound.lean) |
 | Main.lean | 1 | [Induction/RankOne](RankOne.lean) → [Spectrum/Main](../Main.lean) |
 | Satake | 1 | [Induction/LocalParabolic](LocalParabolic.lean) → [Satake/Spherical](../../Satake/Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

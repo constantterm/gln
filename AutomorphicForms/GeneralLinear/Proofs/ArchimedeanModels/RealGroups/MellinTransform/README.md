@@ -16,17 +16,47 @@ One exit from this directory is [Continuation](Continuation.lean), imported by [
 
 [MellinTransform/Continuation](Continuation.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Continuation.lean](Continuation.lean#L80) at line 80
+## Statement of `differentiable_gp`
 
-~~~lean
-theorem main : St_ext → WhittakerMellinHolomorphic → WhittakerMellinRecursions → WhittakerMellinEntireContinuation := by
-~~~
+In this directory, [MellinTransform.ReciprocalGamma](ReciprocalGamma.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HolomorphicExtension.lean](HolomorphicExtension.lean#L25) at line 25
+- $( p : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : St_ext := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Differentiable} \thinspace \mathbb{C} \thinspace ( \mathsf{gp} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem differentiable_gp
+    (p : Multiset ℂ) :
+    Differentiable ℂ (gp p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerMellin<br/>Transforms"]
+    m1["ReciprocalGamma"]
+    m2["Continuation"]
+    m3["ShiftRelation"]
+    m4["ZetaIntegralShift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArchimedeanModels.WhittakerMellinTransforms](../../../../ArchimedeanModels/WhittakerMellinTransforms.lean) · [MellinTransform.ReciprocalGamma](ReciprocalGamma.lean) · [MellinTransform.Continuation](Continuation.lean) · [PeelingInduction.ShiftRelation](../PeelingInduction/ShiftRelation.lean) · [CapelliOperator.ZetaIntegralShift](../CapelliOperator/ZetaIntegralShift.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 4 | [MellinTransform/Continuation](Continuation.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | CapelliOperator | 1 | [MellinTransform/ReciprocalGamma](ReciprocalGamma.lean) → [CapelliOperator/ZetaIntegralShift](../CapelliOperator/ZetaIntegralShift.lean) |
 | PeelingInduction | 1 | [MellinTransform/ReciprocalGamma](ReciprocalGamma.lean) → [PeelingInduction/ShiftRelation](../PeelingInduction/ShiftRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

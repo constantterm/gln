@@ -16,17 +16,45 @@ One exit from this directory is [Places](Places.lean), imported by [FiniteCovers
 
 [QuotientsAndSubgroups/Places](Places.lean) → [InfinitePlace/CrossingMeasure](../../../FiniteCovers/InfinitePlace/CrossingMeasure.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L205) at line 205
+## Statement of `density_self_eq_top`
 
-~~~lean
-theorem image_eq_top (h : Δ.Obeys Z) {ℓ : ℝ} (k : Scaled.Cyclic D ℓ) (e : ∀ σ : D, 0 < pos σ → Δ.crossing {τ | pos τ = pos σ} = 1) :
-~~~
+In this directory, [QuotientsAndSubgroups.Uniqueness](Uniqueness.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoints.lean](GenericPoints.lean#L123) at line 123
+- $( n : a \ne 0 )$
 
-~~~lean
-theorem PreDisc.Obeys.ae_sheet (h : Δ.Obeys Z) (t : Z.image (inertia D) = ⊤) (V : Vars c d Unit) (y : Pt B) [y.IsAnchored] {z : Point c}
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{density} \thinspace a \thinspace a \thinspace 1 = \top \leftrightarrow Z . H \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem density_self_eq_top
+    (n : a ≠ 0) :
+    Z.density a a 1 = ⊤ ↔ Z.H ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["Uniqueness"]
+    m2["Places"]
+    m3["CrossingMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[QuotientsAndSubgroups.Density](Density.lean) · [QuotientsAndSubgroups.Uniqueness](Uniqueness.lean) · [QuotientsAndSubgroups.Places](Places.lean) · [InfinitePlace.CrossingMeasure](../../../FiniteCovers/InfinitePlace/CrossingMeasure.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 1 | [QuotientsAndSubgroups/GenericPoints](GenericPoints.lean) → [StandardRepresentation/GenericPoints](../../Cone/StandardRepresentation/GenericPoints.lean) |
 | FiniteCovers | 1 | [QuotientsAndSubgroups/Places](Places.lean) → [InfinitePlace/CrossingMeasure](../../../FiniteCovers/InfinitePlace/CrossingMeasure.lean) |
 | GenericPointsQuotientsSubgroups.lean | 1 | [QuotientsAndSubgroups/Pullback](Pullback.lean) → [Position/GenericPointsQuotientsSubgroups](../GenericPointsQuotientsSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

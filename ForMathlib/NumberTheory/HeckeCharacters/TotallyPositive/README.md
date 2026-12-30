@@ -16,17 +16,49 @@ One exit from this directory is [Residues](Residues.lean), imported by [NumberTh
 
 [TotallyPositive/Residues](Residues.lean) → [RayClassFields/Ideals](../../RayClassFields/Ideals.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Residues.lean](Residues.lean#L18) at line 18
+## Statement of `isTotallyPositive_iff`
 
-~~~lean
-theorem exists_isTotallyPositive_mul {q : Ideal (𝓞 K)} (hq : q ≠ ⊥) (r : 𝓞 K) {x : 𝓞 K}
-~~~
+In a related module on the import path, [FrobeniusPrimes.NormCongruence](../../FrobeniusPrimes/NormCongruence.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace x : K \rbrace$
 
-~~~lean
-def IsTotallyPositive (x : K) : Prop := ∀ σ : K →+* ℝ, 0 < σ x
-~~~
+Here $\mathbf{N1}$ denotes `IsTotallyPositive`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \leftrightarrow \forall w , 0 \lt ( \mathsf{mixedEmbedding} \thinspace K \thinspace x ) . 1 \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTotallyPositive_iff
+    {x : K} :
+    IsTotallyPositive x ↔ ∀ w, 0 < (mixedEmbedding K x).1 w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotallyPositive.Defs"]
+    m1["NormCongruence"]
+    m2["Residues"]
+    m3["HeckeCharacters.Defs"]
+    m4["ClassSum"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m1 --> m4
+```
+
+[TotallyPositive.Defs](Defs.lean) · [FrobeniusPrimes.NormCongruence](../../FrobeniusPrimes/NormCongruence.lean) · [TotallyPositive.Residues](Residues.lean) · [HeckeCharacters.Defs](../Defs.lean) · [HeckeL.ClassSum](../../HeckeL/ClassSum.lean)
 
 ## Files here
 
@@ -47,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusPrimes | 1 | [TotallyPositive/Defs](Defs.lean) → [FrobeniusPrimes/NormCongruence](../../FrobeniusPrimes/NormCongruence.lean) |
 | Generators.lean | 1 | [TotallyPositive/Residues](Residues.lean) → [HeckeCharacters/Generators](../Generators.lean) |
 | RayClassFields | 1 | [TotallyPositive/Residues](Residues.lean) → [RayClassFields/Ideals](../../RayClassFields/Ideals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

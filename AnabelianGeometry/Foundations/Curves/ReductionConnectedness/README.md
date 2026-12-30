@@ -16,17 +16,56 @@ One exit from this directory is [IntegralAtInfinity](IntegralAtInfinity.lean), i
 
 [ReductionConnectedness/IntegralAtInfinity](IntegralAtInfinity.lean) → [ResidueExtension/DecompositionSurjective](../../Valuations/ResidueExtension/DecompositionSurjective.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralAtInfinity.lean](IntegralAtInfinity.lean#L37) at line 37
+## Statement of `GrdNineCLatScale_den`
 
-~~~lean
-theorem GrdNineCShift_holds : IntegralMulInvPowIntegral := by
-~~~
+In this directory, [ReductionConnectedness.LatticeScaling](LatticeScaling.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralityStatements.lean](IntegralityStatements.lean#L11) at line 11
+- $\lbrace k_{1} : \mathsf{Type} \rbrace$
 
-~~~lean
-def valuationRingAdjoinSubring {k₁ L : Type} [Field k₁] [Field L] [Algebra k₁ L] (O : ValuationSubring k₁) (t : L) :
-~~~
+- $[ \mathsf{Field} \thinspace k_{1} ]$
+
+- $( O : \mathbf{N1} \thinspace k_{1} )$
+
+- $( S : \mathsf{Finset} \thinspace k_{1} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists c : O , c \ne 0 \land \forall \kappa \in S , ( c : k_{1} ) \cdot \kappa \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GrdNineCLatScale_den
+    {k₁ : Type}
+    [Field k₁]
+    (O : ValuationSubring k₁)
+    (S : Finset k₁) :
+    ∃ c : O, c ≠ 0 ∧ ∀ κ ∈ S, (c : k₁) * κ ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Idempotent"]
+    m1["LatticeScaling"]
+    m2["LatticeStatements"]
+    m3["OfBoundedCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReductionConnectedness.Idempotent](Idempotent.lean) · [ReductionConnectedness.LatticeScaling](LatticeScaling.lean) · [ReductionConnectedness.LatticeStatements](LatticeStatements.lean) · [ReductionConnectedness.OfBoundedCoordinates](OfBoundedCoordinates.lean)
 
 ## Files here
 
@@ -78,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [ReductionConnectedness/IntegralAtInfinity](IntegralAtInfinity.lean) → [ResidueExtension/DecompositionSurjective](../../Valuations/ResidueExtension/DecompositionSurjective.lean) |
 | ReductionGenusBound | 1 | [ReductionConnectedness/Main](Main.lean) → [ReductionGenusBound/Main](../ReductionGenusBound/Main.lean) |
 | ReductionRiemannRoch | 1 | [ReductionConnectedness/IntegralityStatements](IntegralityStatements.lean) → [ReductionRiemannRoch/MonicEquation](../ReductionRiemannRoch/MonicEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

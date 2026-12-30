@@ -16,17 +16,49 @@ One exit from this directory is [SideConditions](SideConditions.lean), imported 
 
 [ModuleRanks/SideConditions](SideConditions.lean) → [Polytopes/EnoughThetaFunctions](../../MainTheorem/Robustness/Polytopes/EnoughThetaFunctions.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SideConditions.lean](SideConditions.lean#L85) at line 85
+## Statement of `mem_rat`
 
-~~~lean
-theorem exists_setup {G : Set (GL (Fin n) 𝔸)} (sub : G ⊆ special n) (count : G.Countable) : ∃ c : Setup L n, G ⊆ c.𝔾 := by
-~~~
+In this directory, [ModuleRanks.TranslationsTwists](TranslationsTwists.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaDivisibility.lean](ThetaDivisibility.lean#L108) at line 108
+- $\lbrace s \thinspace a \rbrace$
 
-~~~lean
-theorem eventually_divides {a : Size n} {𝓖 : Setting L n} {K : Type} [OpField K] [Variety.Consts K S.F] {V : Submodule ℚ (Grand.Test (Fin n) ℝ)} {X : AddChar V S.F₁} {γ : ℕ → V}
-~~~
+The conclusion is
+
+$$
+\sigma . \mathsf{hom} \thinspace s \in ( \mathsf{sections} \thinspace R ) . \mathsf{sec} \thinspace ( a / \sigma . c ) \leftrightarrow s \in ( \mathsf{sections} \thinspace R ) . \mathsf{sec} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rat
+    {s a} :
+    σ.hom s ∈ (sections R).sec (a / σ.c) ↔ s ∈ (sections R).sec a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Modules"]
+    m1["TranslationsTwists"]
+    m2["PresentedSheaves"]
+    m3["Cokernel"]
+    m4["FreeModulesThick"]
+    m5["SheafRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModuleRanks.Modules](Modules.lean) · [ModuleRanks.TranslationsTwists](TranslationsTwists.lean) · [ModuleRanks.PresentedSheaves](PresentedSheaves.lean) · [DirectImage.Cokernel](../DirectImage/Cokernel.lean) · [ModuleRanks.FreeModulesThick](FreeModulesThick.lean) · [Graded.SheafRelations](Graded/SheafRelations.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 41 | [ModuleRanks/SideConditions](SideConditions.lean) → [Polytopes/EnoughThetaFunctions](../../MainTheorem/Robustness/Polytopes/EnoughThetaFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Zilber
 
 [ModularTorusCounting/Statement](Statement.lean) → [Tori/Defs](../../Tori/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L384) at line 384
+## Statement of `ee_add_eq_mul`
 
-~~~lean
-theorem wire_modularTorusCountingAssembly_holds : PilaWilkieModularTorusOfDescent := by
-~~~
+In this directory, [ModularTorusCounting.CountingLemmas](CountingLemmas.lean#L440) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountingLemmas.lean](CountingLemmas.lean#L1345) at line 1345
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-theorem G3g_of_holds : ZilberPinkModular.MixedModularTorusCount.G3g_of := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace ( a + b ) = \mathsf{ee} \thinspace a \cdot \mathsf{ee} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ee_add_eq_mul
+    (a b : ℂ) :
+    ee (a + b) = ee a * ee b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CountingLemmas"]
+    m2["Main"]
+    m3["ChartFrame"]
+    m4["ModularTorusPointCount"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ModularTorusCounting.Statement](Statement.lean) · [ModularTorusCounting.CountingLemmas](CountingLemmas.lean) · [ModularTorusCounting.Main](Main.lean) · [PointCounting.ChartFrame](../../Siegel/PointCounting/ChartFrame.lean) · [MainTheorems.ModularTorusPointCount](../MainTheorems/ModularTorusPointCount.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 4 | [ModularTorusCounting/CountingLemmas](CountingLemmas.lean) → [MainTheorems/ModularTorusPointCount](../MainTheorems/ModularTorusPointCount.lean) |
 | Siegel | 3 | [ModularTorusCounting/CountingLemmas](CountingLemmas.lean) → [PointCounting/ChartFrame](../../Siegel/PointCounting/ChartFrame.lean) |
 | Tori | 1 | [ModularTorusCounting/Statement](Statement.lean) → [Tori/Defs](../../Tori/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [JacobianCriterion/Basic](JacobianCriterion/Basi
 
 [JacobianCriterion/Basic](JacobianCriterion/Basic.lean) → [RankInduction/Unobstructedness](../../AllFields/EveryField/RankInduction/Unobstructedness.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [JacobianCriterion/Basic.lean](JacobianCriterion/Basic.lean#L12) at line 12
+## Statement of `lo_or_hi`
 
-~~~lean
-theorem smoothAt_of_der (e : σ → τ) (he : Function.Injective e) (f : Ser O σ →ₐ[O] Ser O τ) (hf : ∀ a, f (Ser.X O a) = Ser.X O (e a))
-~~~
+In this subtree, [TwoFlagLocus.Blocks](TwoFlagLocus/Blocks.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RibbonInductionStep/BlockFunctions.lean](RibbonInductionStep/BlockFunctions.lean#L26) at line 26
+- $( a : \mathsf{Fin} \thinspace ( k + k + 1 + 1 ) )$
 
-~~~lean
-theorem blockFunction_mem_ordinary_of_le_maximalIdeal (hb : blks O D ≤ maximalIdeal (𝔹 O D)) (v : DistinguishedWildPrimes D) (g : Dec v.1.1) : (uB O D).f v g ∈ ordinaryBlockComponent O D := by
-~~~
+The conclusion is
+
+$$
+( \exists i , \mathsf{lo} \thinspace i = a ) \lor \exists i , \mathsf{hi} \thinspace i = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_or_hi
+    (a : Fin (k + k + 1 + 1)) :
+    (∃ i, lo i = a) ∨ ∃ i, hi i = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summand"]
+    m1["Blocks"]
+    m2["TwoFlags"]
+    m3["TurnedFlag"]
+    m4["FrameChange"]
+    m5["TriangularLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Summands.Summand](../../AllFields/EveryField/RankInduction/Summands/Summand.lean) · [TwoFlagLocus.Blocks](TwoFlagLocus/Blocks.lean) · [RankInduction.TwoFlags](../../AllFields/EveryField/RankInduction/TwoFlags.lean) · [TwoFlagLocus.TurnedFlag](TwoFlagLocus/TurnedFlag.lean) · [TwoFlagLocus.FrameChange](TwoFlagLocus/FrameChange.lean) · [TwoFlags.TriangularLifts](../../AllFields/EveryField/Compressions/TwoFlags/TriangularLifts.lean)
 
 ## Subdirectories
 
@@ -147,5 +179,3 @@ theorem blockFunction_mem_ordinary_of_le_maximalIdeal (hb : blks O D ≤ maximal
 | AdelicLevels | 58 | [AutomorphicCount/Statement](AutomorphicCount/Statement.lean) → [Isoclinic/WeilDeligneFrobenius](../AdelicLevels/Isoclinic/WeilDeligneFrobenius.lean) |
 | Selmer | 44 | [VersalDeformation/Defs](VersalDeformation/Defs.lean) → [JacobianCriterion/ObstructionVanishing](../Selmer/JacobianCriterion/ObstructionVanishing.lean) |
 | EveryField | 4 | [AutomorphicCount/Statement](AutomorphicCount/Statement.lean) → [PrimeDegreeWeilDeligne/Limit](../EveryField/PrimeDegreeWeilDeligne/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

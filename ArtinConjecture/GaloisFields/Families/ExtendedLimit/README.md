@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ExtendedLimit/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `ArtinGalois.Fam.UnramifiedIwasawaPoints.n_join_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.UnramifiedIwasawaPoints.n_join_holds : ArtinGalois.Fam.UnramifiedIwasawaPoints.N_join := by
-~~~
+In this directory, [ExtendedLimit.Main](Main.lean#L95) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitUniqueness.lean](LimitUniqueness.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `UnramifiedIwasawaPoints`, $\mathbf{N2}$ denotes `N_join`.
 
-~~~lean
-theorem G_at (hIw : PIw) (hAlg : DerivativeClearsDenominators) (hNorm : TensorIntegrallyClosed) (hO : CoefficientRingProperties) (hS : WeightRingProperties) (hN2 : ArtinGalois.FA.NormalDomainTensorNormal)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.UnramifiedIwasawaPoints.n_join_holds :
+    ArtinGalois.Fam.UnramifiedIwasawaPoints.N_join
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitUniqueness"]
+    m1["Main"]
+    m2["Families"]
+    m3["SecondConclusion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ExtendedLimit.LimitUniqueness](LimitUniqueness.lean) · [ExtendedLimit.Main](Main.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [HidaFamilies.SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ExtendedLimit/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | SolubleLayers | 1 | [ExtendedLimit/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

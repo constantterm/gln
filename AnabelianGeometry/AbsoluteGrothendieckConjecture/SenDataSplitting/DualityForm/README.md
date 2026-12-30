@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DualityForm/Main](Main.lean) → [SenDataSplitting/Duality](../Duality.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `exists_basisBoundary_ne_zero`
 
-~~~lean
-theorem dualityThetaCompatibility_of_jets₂ (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProPSurfaceGroupDuality.BaseStatement) (hL : ProPSurfaceGroupDuality.LinkStatement p) (hNat : ProPSurfaceGro…
-~~~
+In this directory, [DualityForm.Main](Main.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormEquivariance.lean](FormEquivariance.lean#L42) at line 42
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem bf_equivariant_on_cycles (hNat : ProPSurfaceGroupDuality.NaturalityStatement p) (hC : ProPSurfaceGroupDuality.CoefficientProperties p) {X : Ctx p} (M : Mod X) {act : OpenInertiaAction p M.h}
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $\lbrace \mathsf{act} : \mathbf{N1} \thinspace p \thinspace M . h \rbrace$
+
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace X . \rho \thinspace M . V \thinspace \mathsf{act} \thinspace M . \mathsf{ab} )$
+
+Here $\mathbf{N1}$ denotes `OpenInertiaAction`.
+
+The conclusion is
+
+$$
+\exists r , \mathsf{basisBoundary} \thinspace M \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basisBoundary_ne_zero
+    {X : Ctx p}
+    (M : Mod X)
+    {act : OpenInertiaAction p M.h}
+    (hP : Pair p X.ρ M.V act M.ab) :
+    ∃ r, basisBoundary M r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormEquivariance"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenDataSplitting.DualityForm.Main"]
+    m2["HorizontalForm"]
+    m3["Duality"]
+    m4["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.SenDataSplitting.DualityForm.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualityForm.FormEquivariance](FormEquivariance.lean) · [DualityForm.Main](Main.lean) · [DualityForm.HorizontalForm](HorizontalForm.lean) · [SenDataSplitting.Duality](../Duality.lean) · [DualityForm.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/DualityForm/Main.lean)
 
 ## Files here
 
@@ -74,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 3 | [DualityForm/FormEquivariance](FormEquivariance.lean) → [CycleJets/GeneratorDerivatives](../../ClosedSurfaceGroups/CycleJets/GeneratorDerivatives.lean) |
 | SenOperatorWeights | 3 | [DualityForm/InversionEquivariant](InversionEquivariant.lean) → [CocycleTwist/Main](../../SenOperatorWeights/CocycleTwist/Main.lean) |
 | Splitting | 2 | [DualityForm/MaximalIdealOpen](MaximalIdealOpen.lean) → [RankOneSenWeight/Cocycle](../../Splitting/RankOneSenWeight/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

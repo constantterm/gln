@@ -16,17 +16,49 @@ One exit from this directory is [AbsoluteConvergence](AbsoluteConvergence.lean),
 
 [GodementJacquetLocal/AbsoluteConvergence](AbsoluteConvergence.lean) → [Doubling/FixedVectors](../Doubling/FixedVectors.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsoluteConvergence.lean](AbsoluteConvergence.lean#L288) at line 288
+## Statement of `tr_add`
 
-~~~lean
-theorem Hyp.intble (H : Hyp L x n σ τ B μ Φ) {φ : Fn x n} (hφ : φ ∈ MatrixSchwartzSpace x n) (a : σ.V) (b : τ.V) :
-~~~
+In this directory, [GodementJacquetLocal.AbsoluteConvergence](AbsoluteConvergence.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentPolynomialValue.lean](LaurentPolynomialValue.lean#L126) at line 126
+- $( u \thinspace l \thinspace l^{\prime} : P \thinspace x \thinspace n )$
 
-~~~lean
-theorem iOp : IOp := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace u \thinspace ( l + l^{\prime} ) = \mathsf{tr} \thinspace u \thinspace l + \mathsf{tr} \thinspace u \thinspace l^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_add
+    (u l l' : P x n) :
+    tr u (l + l') = tr u l + tr u l'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentPolynomialValue"]
+    m1["AbsoluteConvergence"]
+    m2["LocalHeckeOperators"]
+    m3["EpsilonMonomial"]
+    m4["FixedVectors"]
+    m5["Determinant<br/>PowerIntegrable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GodementJacquetLocal.LaurentPolynomialValue](LaurentPolynomialValue.lean) · [GodementJacquetLocal.AbsoluteConvergence](AbsoluteConvergence.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [LocalRankinSelberg.EpsilonMonomial](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/EpsilonMonomial.lean) · [Doubling.FixedVectors](../Doubling/FixedVectors.lean) · [LocalConvergence.DeterminantPowerIntegrable](../LocalConvergence/DeterminantPowerIntegrable.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Doubling | 1 | [GodementJacquetLocal/AbsoluteConvergence](AbsoluteConvergence.lean) → [Doubling/FixedVectors](../Doubling/FixedVectors.lean) |
 | SchwartzFactorization | 1 | [GodementJacquetLocal/LaurentPolynomialValue](LaurentPolynomialValue.lean) → [SchwartzFactorization/LeftStabiliser](../SchwartzFactorization/LeftStabiliser.lean) |
 | SolubleLayers | 1 | [GodementJacquetLocal/WhittakerUnfolding](WhittakerUnfolding.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

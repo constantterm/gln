@@ -16,17 +16,56 @@ One exit from this directory is [CauchyRiemannSolution/RieszRepresentation](Cauc
 
 [CauchyRiemannSolution/RieszRepresentation](CauchyRiemannSolution/RieszRepresentation.lean) → [OneVariable/IntegrationByParts](../Assembly/OneVariable/IntegrationByParts.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CauchyRiemannSolution/RieszRepresentation.lean](CauchyRiemannSolution/RieszRepresentation.lean#L12) at line 12
+## Statement of `dzOnCover_and_dbarOnCover_eq_zero_of_notMem_tsupport`
 
-~~~lean
-theorem solve_dbar {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S} (hc : Cov S Y p)
-~~~
+In this directory, [Analysis.InequalityFromEnergy](InequalityFromEnergy.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacteristicPolynomial.lean](CharacteristicPolynomial.lean#L38) at line 38
+- $( \mathsf{hc} : \mathsf{Cov} \thinspace S \thinspace Y \thinspace p )$
 
-~~~lean
-theorem charpoly_hol {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S} (hc : Cov S Y p)
-~~~
+- $\lbrace b : Y \to \mathbb{C} \rbrace$
+
+- $\lbrace y : Y \rbrace$
+
+- $( \mathsf{hy} : y \notin \mathsf{tsupport} \thinspace b )$
+
+The conclusion is
+
+$$
+\mathsf{dzOnCover} \thinspace p \thinspace b \thinspace y = 0 \land \mathsf{dbarOnCover} \thinspace p \thinspace b \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dzOnCover_and_dbarOnCover_eq_zero_of_notMem_tsupport
+    (hc : Cov S Y p)
+    {b : Y → ℂ}
+    {y : Y}
+    (hy : y ∉ tsupport b) :
+    dzOnCover p b y = 0 ∧ dbarOnCover p b y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PuncturedPlaneCoverings"]
+    m1["InequalityFromEnergy"]
+    m2["WeightedInequality"]
+    m3["RieszRepresentation"]
+    m4["OneVariableStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RiemannExistence.PuncturedPlaneCoverings](../PuncturedPlaneCoverings.lean) · [Analysis.InequalityFromEnergy](InequalityFromEnergy.lean) · [Analysis.WeightedInequality](WeightedInequality.lean) · [CauchyRiemannSolution.RieszRepresentation](CauchyRiemannSolution/RieszRepresentation.lean) · [RiemannExistence.OneVariableStatement](../OneVariableStatement.lean)
 
 ## Subdirectories
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 6 | [CauchyRiemannSolution/RieszRepresentation](CauchyRiemannSolution/RieszRepresentation.lean) → [OneVariable/IntegrationByParts](../Assembly/OneVariable/IntegrationByParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

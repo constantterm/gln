@@ -16,17 +16,52 @@ One exit from this directory is [AlgebraicPointSection](AlgebraicPointSection.le
 
 [GaussPoints/AlgebraicPointSection](AlgebraicPointSection.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicPointSection.lean](AlgebraicPointSection.lean#L12) at line 12
+## Statement of `dep_th_ne`
 
-~~~lean
-theorem section_of_algebraic_point : Sct_Cut p := by
-~~~
+In this directory, [GaussPoints.NumeratorZeros](NumeratorZeros.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsOverZeros.lean](PointsOverZeros.lean#L9) at line 9
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace ( d + 1 ) )
+$$
 
-~~~lean
-theorem dep_pts : Pts_Cut p := by
-~~~
+- $( j : \mathsf{Fin} \thinspace ( d + 1 ) )$
+
+The conclusion is
+
+$$
+G . \theta \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dep_th_ne
+    (G : GaussField₂ p (d + 1))
+    (j : Fin (d + 1)) :
+    G.θ j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumeratorPolynomial"]
+    m1["NumeratorZeros"]
+    m2["PointMapFoxDerivatives"]
+    m3["Pigeonhole"]
+    m4["Transcendental<br/>PointEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaussPoints.NumeratorPolynomial](NumeratorPolynomial.lean) · [GaussPoints.NumeratorZeros](NumeratorZeros.lean) · [EigensectionClasses.PointMapFoxDerivatives](../../SenDataSplitting/EigensectionClasses/PointMapFoxDerivatives.lean) · [CuspClasses.Pigeonhole](../../TowersToLine/CuspClasses/Pigeonhole.lean) · [GaussPoints.TranscendentalPointEmbeddings](TranscendentalPointEmbeddings.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 7 | [GaussPoints/AlgebraicPointSection](AlgebraicPointSection.lean) → [GaussPoints/AlgebraicPointSection](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/GaussPoints/AlgebraicPointSection.lean) |
 | EigensectionCount.lean | 2 | [GaussPoints/AlgebraicPointSection](AlgebraicPointSection.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

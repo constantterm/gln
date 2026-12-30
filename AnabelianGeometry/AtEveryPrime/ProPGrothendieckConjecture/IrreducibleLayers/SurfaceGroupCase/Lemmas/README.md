@@ -16,11 +16,48 @@ One exit from this directory is [Part03](Part03.lean), imported by [Monodromy/Le
 
 [Lemmas/Part03](Part03.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L10) at line 10
+## Statement of `th_holds_atEveryPrime`
 
-~~~lean
-theorem universalFrameExists_holds_atEveryPrime : ProPGrothendieck.IR.UniversalFrameExistsAtEveryPrime := by
-~~~
+In a related module on the import path, [LemmasPart07.Part02](../../../Monodromy/LemmasPart07/Part02.lean#L114) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `WeightZeroOneKillingOperatorAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_holds_atEveryPrime :
+    WeightZeroOneKillingOperatorAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.ProPGrothendieckConjecture.<br/>IrreducibleLayers.SurfaceGroupCase.Lemmas.Part03"]
+    m1["Part02"]
+    m2["Normalised<br/>GroupStatements"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.<br/>IrreducibleLayers.SurfaceGroupCase.Lemmas.Part03"]
+    m4["Main"]
+    m5["DualBasis"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Lemmas.Part03](Part03.lean) · [LemmasPart07.Part02](../../../Monodromy/LemmasPart07/Part02.lean) · [IrreducibleLayers.NormalisedGroupStatements](../../NormalisedGroupStatements.lean) · [Lemmas.Part03](../../../../../ProPGrothendieckConjecture/IrreducibleLayers/SurfaceGroupCase/Lemmas/Part03.lean) · [OuterAutomorphisms.Main](../../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) · [Jets.DualBasis](../Jets/DualBasis.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 1 | [Lemmas/Part03](Part03.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

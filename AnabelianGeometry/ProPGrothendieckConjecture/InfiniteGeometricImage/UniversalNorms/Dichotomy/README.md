@@ -16,17 +16,55 @@ One exit from this directory is [UniversalNorm](UniversalNorm.lean), imported by
 
 [Dichotomy/UniversalNorm](UniversalNorm.lean) → [UniversalNorms/FreeGroupCover](../../AffineAction/UniversalNorms/FreeGroupCover.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniversalNorm.lean](UniversalNorm.lean#L50) at line 50
+## Statement of `u2_lam`
 
-~~~lean
-theorem universalNorm_of_isNormFromAllLevels {L : G → ℤ_[p]} (n : isNormFromAllLevels N U L) {l : G →* Multiplicative ℤ_[p]} {c : ℤ_[p]} (e : ∀ z, (l z).toAdd = c * L z) : IsUniversalNormHom N l := fun …
-~~~
+In this directory, [Dichotomy.NormsOrDependent](NormsOrDependent.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace \Phi )$
 
-~~~lean
-theorem u2_of (_ : DualsAreNorms) (t0 : T0) (t1 : T1) : U2 := by
-~~~
+- $( \mathsf{st} : \forall i , U \thinspace ( i + 1 ) \ne U \thinspace i )$
+
+- $( h : \mathbf{N1} \thinspace R \thinspace U \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `isLevelTrivialFormCocycle`.
+
+The conclusion is
+
+$$
+\exists \beta , \mathsf{Fam} \thinspace R \thinspace U \thinspace \beta \land \forall i \thinspace y , \forall r \in R , \beta \thinspace i \thinspace ( y^{-1} \cdot r \cdot y ) - \beta \thinspace i \thinspace r = f \thinspace i \thinspace y \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u2_lam
+    (hP : ProP p Φ)
+    (st : ∀ i, U (i + 1) ≠ U i)
+    (h : isLevelTrivialFormCocycle R U f) :
+    ∃ β, Fam R U β ∧ ∀ i y, ∀ r ∈ R, β i (y⁻¹ * r * y) - β i r = f i y r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFamily"]
+    m1["NormsOrDependent"]
+    m2["UniversalNorm"]
+    m3["Part01"]
+    m4["FreeGroupCover"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Dichotomy.FixedFamily](FixedFamily.lean) · [Dichotomy.NormsOrDependent](NormsOrDependent.lean) · [Dichotomy.UniversalNorm](UniversalNorm.lean) · [ProPSurfaceExtensions.Part01](../../ProPSurfaceExtensions/Part01.lean) · [UniversalNorms.FreeGroupCover](../../AffineAction/UniversalNorms/FreeGroupCover.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineAction | 5 | [Dichotomy/UniversalNorm](UniversalNorm.lean) → [Cocycles/TopCocycleBound](../../AffineAction/Towers/Cocycles/TopCocycleBound.lean) |
 | ProPSurfaceExtensions | 3 | [Dichotomy/FixedFamily](FixedFamily.lean) → [ProPSurfaceExtensions/Part01](../../ProPSurfaceExtensions/Part01.lean) |
 | Main.lean | 1 | [Dichotomy/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

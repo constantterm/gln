@@ -16,17 +16,56 @@ One exit from this directory is [Constants](Constants.lean), imported by [Galois
 
 [FrobeniusCharacters/Constants](Constants.lean) → [KummerCharacters/Main](../KummerCharacters/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L10) at line 10
+## Statement of `exists_level_ring_containing_finite`
 
-~~~lean
-theorem kummerCharacter_constant_eq_div (p l : ℕ) (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) (ka K : Type) [Field ka]
-~~~
+In this directory, [FrobeniusCharacters.FiniteLevel](FiniteLevel.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L10) at line 10
+- $( \mathsf{hE} : \mathsf{EvAx} \thinspace p \thinspace D )$
 
-~~~lean
-theorem isMultiplicativeKummerCharacter_pow_eq_of_level (p l : ℕ) (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) (ka K : Type) [Field ka]
-~~~
+- $\lbrace S : \mathsf{Set} \thinspace D . \mathsf{Om} \rbrace$
+
+- $( \mathsf{hS} : S . \mathsf{Finite} )$
+
+- $( \mathsf{i0} : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists j , \mathsf{i0} \le j \land \forall x \in S , x \in D . R \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_ring_containing_finite
+    (hE : EvAx p D)
+    {S : Set D.Om}
+    (hS : S.Finite)
+    (i0 : ℕ) :
+    ∃ j, i0 ≤ j ∧ ∀ x ∈ S, x ∈ D.R j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["FiniteLevel"]
+    m2["EvaluationFrobeniusFixed"]
+    m3["RootsFieldCardinality"]
+    m4["FieldSizeExponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusCharacters.Evaluation](Evaluation.lean) · [FrobeniusCharacters.FiniteLevel](FiniteLevel.lean) · [FrobeniusCharacters.EvaluationFrobeniusFixed](EvaluationFrobeniusFixed.lean) · [KummerReadings.RootsFieldCardinality](../../GaloisCohomology/KummerReadings/RootsFieldCardinality.lean) · [FrobeniusNormalization.FieldSizeExponents](../../GaloisCohomology/FrobeniusNormalization/FieldSizeExponents.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 8 | [FrobeniusCharacters/Evaluation](Evaluation.lean) → [KummerMatching/Statements](../../FieldTheory/KummerMatching/Statements.lean) |
 | FundamentalGroups | 6 | [FrobeniusCharacters/Evaluation](Evaluation.lean) → [ConstantCusps/GenusZero](../../FundamentalGroups/ConstantCusps/GenusZero.lean) |
 | Valuations | 4 | [FrobeniusCharacters/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [PlacesAboveCount/InertiaResidueField](../../Valuations/PlacesAboveCount/InertiaResidueField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [TowerUp](TowerUp.lean), imported by [Fundamenta
 
 [GoodReduction/TowerUp](TowerUp.lean) → [TowerSpecialization/Main](../../FundamentalGroups/TowerSpecialization/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerUp.lean](TowerUp.lean#L9) at line 9
+## Statement of `towerGoodReduction_of_kummerStep`
 
-~~~lean
-theorem unramifiedTowerLifts_of_functionLifting (hL : DivisibleDivisorFunctionLifting) : UnramifiedLTowerLifts :=
-~~~
+In this directory, [GoodReduction.TowerDownFromKummer](TowerDownFromKummer.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lift.lean](Lift.lean#L8) at line 8
+- $( \mathsf{hStep} : \mathbf{N1} )$
 
-~~~lean
-theorem divisibleDivisorFunctionLifting_holds : DivisibleDivisorFunctionLifting := functionLifting_of_hasseJacobianNonvanishing norm_equations_jacobian_nondegenerate
-~~~
+Here $\mathbf{N1}$ denotes `KummerStepGoodReduction`, $\mathbf{N2}$ denotes `UnramifiedLTowerHasGoodReduction`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerGoodReduction_of_kummerStep
+    (hStep : KummerStepGoodReduction) :
+    UnramifiedLTowerHasGoodReduction
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselAndResidue"]
+    m1["TowerDownFromKummer"]
+    m2["EqualCharacteristic"]
+    m3["BasicProperties"]
+    m4["KummerFromHurwitz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodReduction.HenselAndResidue](HenselAndResidue.lean) · [GoodReduction.TowerDownFromKummer](TowerDownFromKummer.lean) · [GoodReduction.EqualCharacteristic](../../Curves/GoodReduction/EqualCharacteristic.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [GoodReduction.KummerFromHurwitz](KummerFromHurwitz.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 8 | [GoodReduction/Lift](Lift.lean) → [TowerSpecialization/Main](../../FundamentalGroups/TowerSpecialization/Main.lean) |
 | Curves | 5 | [GoodReduction/KummerTowerDown](KummerTowerDown.lean) → [TowerReduction/ResidueMapSurjective](../../Curves/TowerReduction/ResidueMapSurjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

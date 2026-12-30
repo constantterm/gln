@@ -16,11 +16,55 @@ One exit from this directory is [Neighbourhoods](Neighbourhoods.lean), imported 
 
 [RationalApproximation/Neighbourhoods](Neighbourhoods.lean) → [RationalData/Approximation](../../RankInduction/PotentialDiagonalizability/RationalData/Approximation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Neighbourhoods.lean](Neighbourhoods.lean#L19) at line 19
+## Statement of `deRhamSmall_neg`
 
-~~~lean
-theorem deRhamSmall_sub_comm {κ m : ℕ} {y y' : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m (y - y')) : IsSmallInDeRham p A κ m (y' - y) := by
-~~~
+In this directory, [RationalApproximation.Neighbourhoods](Neighbourhoods.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \kappa \thinspace m : \mathbb{N} \rbrace$
+
+- $\lbrace y : \mathbf{N1} \thinspace p \thinspace A \rbrace$
+
+- $( h : \mathbf{N2} \thinspace p \thinspace A \thinspace \kappa \thinspace m \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `BdRPlusWithCoefficients`, $\mathbf{N2}$ denotes `IsSmallInDeRham`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace A \thinspace \kappa \thinspace m \thinspace ( - y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deRhamSmall_neg
+    {κ m : ℕ}
+    {y : BdRPlusWithCoefficients p A}
+    (h : IsSmallInDeRham p A κ m y) :
+    IsSmallInDeRham p A κ m (-y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Neighbourhoods"]
+    m2["Approximation"]
+    m3["Twist"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [RationalApproximation.Neighbourhoods](Neighbourhoods.lean) · [RationalData.Approximation](../../RankInduction/PotentialDiagonalizability/RationalData/Approximation.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) · [RationalData.Main](../../RankInduction/PotentialDiagonalizability/RationalData/Main.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [RationalApproximation/Neighbourhoods](Neighbourhoods.lean) → [RationalData/Approximation](../../RankInduction/PotentialDiagonalizability/RationalData/Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

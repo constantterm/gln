@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [CellLists/Main](Main.lean) → [GaussPoints/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `excess_pos_of_lt`
 
-~~~lean
-theorem eventually_sharp : ∀ᶠ x in sound W σ, ∀ (𝓢 : Setting 𝓜 x) (M : Multiplicity 𝓢.V) (l : Filter 𝓢.B.Rat) [l.NeBot], Steady l (𝓢.old A) δ →
-~~~
+In this directory, [CellLists.KernelOrder](KernelOrder.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RadiusBounds.lean](RadiusBounds.lean#L129) at line 129
+- $( l : A \lt N )$
 
-~~~lean
-theorem exists_shape (contacts : 𝓜.v.HasContacts) (s : 𝓜.v.Stage) (a : s.field A) (d : 0 < δ) {ι : Type} [Finite ι]
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{exc} \thinspace N \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_pos_of_lt
+    (l : A < N) :
+    0 < exc N A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyGenericRanks"]
+    m1["KernelOrder"]
+    m2["FatPointVanishing"]
+    m3["NearlyConstantFactor"]
+    m4["SharpPacking"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CellLists.NearlyGenericRanks](NearlyGenericRanks.lean) · [CellLists.KernelOrder](KernelOrder.lean) · [Surface.FatPointVanishing](../../Surface/FatPointVanishing.lean) · [PeriodicPointCount.NearlyConstantFactor](../PeriodicPointCount/NearlyConstantFactor.lean) · [CellLists.SharpPacking](SharpPacking.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frobenius | 2 | [CellLists/RadiusBounds](RadiusBounds.lean) → [Radius/Main](../../Frobenius/Radius/Main.lean) |
 | PeriodicPointCount | 2 | [CellLists/Main](Main.lean) → [PeriodicPointCount/ThickSimpleZeros](../PeriodicPointCount/ThickSimpleZeros.lean) |
 | Main.lean | 1 | [CellLists/Main](Main.lean) → [GaussPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [StrictMapsAndIsogenies](StrictMapsAndIsogenies.
 
 [Classicality/StrictMapsAndIsogenies](StrictMapsAndIsogenies.lean) → [Matrices/TriangularModMaximalIdeal](../../LinearAlgebra/Matrices/TriangularModMaximalIdeal.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrictMapsAndIsogenies.lean](StrictMapsAndIsogenies.lean#L46) at line 46
+## Statement of `half_ex`
 
-~~~lean
-theorem conjugationCochainMap_val {N N' : Rep.{0} R Γ} (u : N ⟶ N') (g : Γ) (j : ℕ) (v : (uC π N).X j) (y) :
-~~~
+In this directory, [Classicality.ChangeOfCoefficients](ChangeOfCoefficients.lean#L244) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoefficients.lean](ChangeOfCoefficients.lean#L523) at line 523
+- $( u_{0} : \mathsf{LA} . V )$
 
-~~~lean
-theorem isLocA (hloc : IsLoc Lc pv κ) : IsLocA Lc.dbl (paD pv) (κD pv κ) where
-~~~
+The conclusion is
+
+$$
+\exists S , \mathsf{IsHalf} \thinspace \mathsf{hA} \thinspace S \land u_{0} \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_ex
+    (u₀ : LA.V) :
+    ∃ S, IsHalf hA S ∧ u₀ ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["ChangeOfCoefficients"]
+    m2["GlobalData"]
+    m3["GeneralLinearDatum"]
+    m4["LocalDataAllPlaces"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryGroups.Places](../../../../Functoriality/SmallRank/GaloisRepresentations/UnitaryGroups/Places.lean) · [Classicality.ChangeOfCoefficients](ChangeOfCoefficients.lean) · [SiegelParabolic.GlobalData](../../AutomorphicForms/SiegelParabolic/GlobalData.lean) · [SiegelStratum.GeneralLinearDatum](../SiegelStratum/GeneralLinearDatum.lean) · [Classicality.LocalDataAllPlaces](LocalDataAllPlaces.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightFlag | 10 | [Classicality/AnnihilatorChain](AnnihilatorChain.lean) → [WeightFlag/MonomialSpan](../WeightFlag/MonomialSpan.lean) |
 | Assembly | 7 | [Classicality/BinomialInterpolation](BinomialInterpolation.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | HeckeAlgebras | 7 | [Classicality/ConeAnnihilation](ConeAnnihilation.lean) → [InducedModules/LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

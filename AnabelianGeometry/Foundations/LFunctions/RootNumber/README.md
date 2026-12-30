@@ -16,17 +16,49 @@ One exit from this directory is [LimitExtension](LimitExtension.lean), imported 
 
 [RootNumber/LimitExtension](LimitExtension.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitExtension.lean](LimitExtension.lean#L91) at line 91
+## Statement of `classFunctionTraceLimitOfRoots_of`
 
-~~~lean
-theorem traceDifferenceLimitZero_holds (hFin : FunctionFieldDivisorFiniteness) (hPw : TracePrimePowerNearTwo) : TraceDifferenceLimitZero :=
-~~~
+In this directory, [RootNumber.ClassFunctionLimit](ClassFunctionLimit.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerTraceBound.lean](PowerTraceBound.lean#L36) at line 36
+- $( \mathsf{hFin} : \mathbf{N1} )$
 
-~~~lean
-theorem tracePrimePowerNearTwo_holds : TracePrimePowerNearTwo := by
-~~~
+Here $\mathbf{N1}$ denotes `FunctionFieldDivisorFiniteness`, $\mathbf{N2}$ denotes `ClassFunctionTraceLimitOfRoots`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classFunctionTraceLimitOfRoots_of
+    (hFin : FunctionFieldDivisorFiniteness) :
+    ClassFunctionTraceLimitOfRoots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClassFunctionLimit"]
+    m2["ClassFunctionLemmas"]
+    m3["LinearCombination"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RootNumber.Defs](Defs.lean) · [RootNumber.ClassFunctionLimit](ClassFunctionLimit.lean) · [RootNumber.ClassFunctionLemmas](ClassFunctionLemmas.lean) · [RootNumber.LinearCombination](LinearCombination.lean) · [RootNumber.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [RootNumber/LimitExtension](LimitExtension.lean) → [FunctionalEquation/Part04](../../Assembly/FunctionalEquation/Part04.lean) |
 | RootExponent | 3 | [RootNumber/ProductOfRoots](ProductOfRoots.lean) → [RootExponent/PrincipalUnits](../RootExponent/PrincipalUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

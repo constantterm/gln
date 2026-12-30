@@ -16,17 +16,49 @@ One exit from this directory is [Acyclicity](Acyclicity.lean), imported by [Line
 
 [DeRhamResolution/Acyclicity](Acyclicity.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Acyclicity.lean](Acyclicity.lean#L15) at line 15
+## Statement of `cutoff_translate_eq_zero_of_not_mem_sx`
 
-~~~lean
-theorem formsAcyclicOfCutoff_holds : ArtinGalois.HarmonicFormComparison.FormsAcyclicOfCutoff := by
-~~~
+In this directory, [DeRhamResolution.CutoffSum](CutoffSum.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearLeftInverse.lean](LinearLeftInverse.lean#L53) at line 53
+- $( x : \mathbf{N1} . G \thinspace D . K \thinspace D . N )$
 
-~~~lean
-theorem main : NaturalClassMapExists → DeRhamResolution → ChainG → ChainH → HarmonicCochainsAreClosedForms → CochainsGaloisStable → CochLow → CochainsHeckeStable → DeRhamGaloisHeckeComparison := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `rationalPointsToAdelic`.
+
+The conclusion is
+
+$$
+\forall \gamma \notin \mathsf{sx} \thinspace \chi \thinspace \mathsf{hsum} \thinspace x , \chi \thinspace ( ( \mathbf{N2} \thinspace D \thinspace \gamma )^{-1} \cdot x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cutoff_translate_eq_zero_of_not_mem_sx
+    (x : RamanujanSelberg.G D.K D.N) :
+    ∀ γ ∉ sx χ hsum x, χ ((rationalPointsToAdelic D γ)⁻¹ * x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChevalleyEilenberg<br/>Differential"]
+    m1["CutoffSum"]
+    m2["CutoffAverage"]
+    m3["Acyclicity"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CochainModel.ChevalleyEilenbergDifferential](../../Statements/CochainModel/ChevalleyEilenbergDifferential.lean) · [DeRhamResolution.CutoffSum](CutoffSum.lean) · [DeRhamResolution.CutoffAverage](CutoffAverage.lean) · [DeRhamResolution.Acyclicity](Acyclicity.lean) · [DeRhamCutoff.Main](../DeRhamCutoff/Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SignLemma | 2 | [DeRhamResolution/Acyclicity](Acyclicity.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 2 | [DeRhamResolution/Acyclicity](Acyclicity.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

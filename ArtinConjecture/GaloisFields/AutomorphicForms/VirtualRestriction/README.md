@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [VirtualRestriction/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `IsIntegerCombinationOfData.neg`
 
-~~~lean
-theorem ArtinGalois.EN.characterTwistVirtualSumReduction_holds : ArtinGalois.EN.CharacterTwistVirtualSumReduction := by
-~~~
+In this directory, [VirtualRestriction.GaloisOrbitSums](GaloisOrbitSums.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneConjugates.lean](RankOneConjugates.lean#L117) at line 117
+- $( h : \mathbf{N1} \thinspace P \thinspace a )$
 
-~~~lean
-theorem induced [Algebra K F] [Algebra K M] (hT : ArtinGalois.InducedDatumApproximation.Tw) (hN : NormChar) (hD : WeakTransferIffDataEq) (hA : Adj)
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegerCombinationOfData`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace P \thinspace ( - a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsIntegerCombinationOfData.neg
+    (h : IsIntegerCombinationOfData P a) :
+    IsIntegerCombinationOfData P (-a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakTransfers"]
+    m1["GaloisOrbitSums"]
+    m2["Steps"]
+    m3["ProjectionFormula"]
+    m4["RankOneCancellation"]
+    m5["PrincipalIdealValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatakeData.WeakTransfers](../../HeckeAlgebras/SatakeData/WeakTransfers.lean) · [VirtualRestriction.GaloisOrbitSums](GaloisOrbitSums.lean) · [BaseChange.Steps](../../Statements/BaseChange/Steps.lean) · [InductionAdjunction.ProjectionFormula](../../LFunctions/InductionAdjunction/ProjectionFormula.lean) · [VirtualRestriction.RankOneCancellation](RankOneCancellation.lean) · [VirtualRestriction.PrincipalIdealValues](PrincipalIdealValues.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [VirtualRestriction/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [VirtualRestriction/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

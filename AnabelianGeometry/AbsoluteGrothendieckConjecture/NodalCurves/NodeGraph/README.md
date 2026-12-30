@@ -16,17 +16,50 @@ One exit from this directory is [NodeGraph](NodeGraph.lean), imported by [Absolu
 
 [NodeGraph/NodeGraph](NodeGraph.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NodeGraph.lean](NodeGraph.lean#L60) at line 60
+## Statement of `pre_ne_ends`
 
-~~~lean
-theorem pre_main : Pre_Cut p := pre_of p (pre_delta p) (pre_asm p)
-~~~
+In this directory, [NodeGraph.TreeFixedVertices](TreeFixedVertices.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p \thinspace c \thinspace V \thinspace o \thinspace t )$
 
-~~~lean
-theorem pre_of (hDl : pre_DeltaS p) (hA : graphOfGroupsFromDouble p) : Pre_Cut p := by
-~~~
+- $( e : \mathbf{N2} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `isProfiniteTreeModP`, $\mathbf{N2}$ denotes `procyclicCosetSpace`.
+
+The conclusion is
+
+$$
+o \thinspace e \ne t \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_ne_ends
+    (hT : isProfiniteTreeModP p c V o t)
+    (e : procyclicCosetSpace c) :
+    o e ≠ t e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeStabilisers"]
+    m1["TreeFixedVertices"]
+    m2["VertexAction"]
+    m3["DoubleSides"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NodeGraph.TreeStabilisers](TreeStabilisers.lean) · [NodeGraph.TreeFixedVertices](TreeFixedVertices.lean) · [NodeGraph.VertexAction](VertexAction.lean) · [NodeGraph.DoubleSides](DoubleSides.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [NodeGraph/NodeGraph](NodeGraph.lean) → [NodeGraph/NodeGraph](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalCurves/NodeGraph/NodeGraph.lean) |
 | TreeAndVertexCurves.lean | 1 | [NodeGraph/NodeGraph](NodeGraph.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

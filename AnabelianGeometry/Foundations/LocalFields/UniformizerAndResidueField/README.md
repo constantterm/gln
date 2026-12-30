@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [UniformizerAndResidueField/Main](Main.lean) → [CorrespondenceLevels/Part01](../../GaloisRepresentations/CorrespondenceLevels/Part01.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `U0_of`
 
-~~~lean
-theorem U0_of : U0 := by
-~~~
+In this directory, [UniformizerAndResidueField.Main](Main.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Uniformizer.lean](Uniformizer.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-theorem unif (k : FinitePadicSubfield l) : ∃ ϖ : k.1, 0 < ‖(ϖ : ℂ_[l])‖ ∧ ‖(ϖ : ℂ_[l])‖ < 1 ∧
-~~~
+$$
+\mathsf{U0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem U0_of :
+    U0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteResidueField"]
+    m1["Main"]
+    m2["FinitelyManyNorms"]
+    m3["Teichmuller<br/>Representative"]
+    m4["Part01"]
+    m5["TeichmullerConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformizerAndResidueField.FiniteResidueField](FiniteResidueField.lean) · [UniformizerAndResidueField.Main](Main.lean) · [UniformizerAndResidueField.FinitelyManyNorms](FinitelyManyNorms.lean) · [UniformizerAndResidueField.TeichmullerRepresentative](TeichmullerRepresentative.lean) · [CorrespondenceLevels.Part01](../../GaloisRepresentations/CorrespondenceLevels/Part01.lean) · [FrobeniusFixedField.TeichmullerConstants](../../PadicHodgeTheory/FrobeniusFixedField/TeichmullerConstants.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [UniformizerAndResidueField/Main](Main.lean) → [UltrafilterLimits/ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) |
 | GaloisRepresentations | 1 | [UniformizerAndResidueField/Main](Main.lean) → [CorrespondenceLevels/Part01](../../GaloisRepresentations/CorrespondenceLevels/Part01.lean) |
 | RigidGeometry | 1 | [UniformizerAndResidueField/FinitelyManyNorms](FinitelyManyNorms.lean) → [TiltMap/Compactness](../../RigidGeometry/TiltMap/Compactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

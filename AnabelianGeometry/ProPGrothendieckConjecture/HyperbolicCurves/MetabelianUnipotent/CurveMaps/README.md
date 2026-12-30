@@ -16,17 +16,49 @@ One exit from this directory is [UnipotentGroupLaw](UnipotentGroupLaw.lean), imp
 
 [CurveMaps/UnipotentGroupLaw](UnipotentGroupLaw.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnipotentGroupLaw.lean](UnipotentGroupLaw.lean#L44) at line 44
+## Statement of `exists_weightOne_form_ne_zero_at`
 
-~~~lean
-theorem mu_holds : UnipotentCompletionExamples := by
-~~~
+In this directory, [CurveMaps.BasePointFree](BasePointFree.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceGroups.lean](SurfaceGroups.lean#L59) at line 59
+- $( V : A . P )$
 
-~~~lean
-theorem isProPSurfaceGroup_six_le_genus [T2Space Q] (hp : p ≠ 2) {X : ClosedCurveField p} {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [T2Space P] {M M' : IntermediateField (Qb p) X.Ω}
-~~~
+The conclusion is
+
+$$
+\exists l , A . \mathsf{HasWeight}_{2} \thinspace \top \thinspace 1 \thinspace l \land A . \mathsf{bz} \thinspace 1 \thinspace l \thinspace V \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weightOne_form_ne_zero_at
+    (V : A.P) :
+    ∃ l, A.HasWeight₂ ⊤ 1 l ∧ A.bz 1 l V ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroups"]
+    m1["BasePointFree"]
+    m2["MemLp"]
+    m3["ParameterIndependence"]
+    m4["DeterminedByForms"]
+    m5["Parameter<br/>IndependenceLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveMaps.SurfaceGroups](SurfaceGroups.lean) · [CurveMaps.BasePointFree](BasePointFree.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Forms.ParameterIndependence](../Forms/ParameterIndependence.lean) · [CurveMaps.DeterminedByForms](DeterminedByForms.lean) · [OpenCurves.ParameterIndependenceLemmas](../OpenCurves/ParameterIndependenceLemmas.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantSurjection | 4 | [CurveMaps/InducedGroupMap](InducedGroupMap.lean) → [WeightOneClasses/Surjectivity](../InvariantSurjection/WeightOneClasses/Surjectivity.lean) |
 | TangentLines | 2 | [CurveMaps/InducedGroupMap](InducedGroupMap.lean) → [TangentLines/AutomorphismLimit](../TangentLines/AutomorphismLimit.lean) |
 | CompleteCurvesBijective | 1 | [CurveMaps/UnipotentGroupLaw](UnipotentGroupLaw.lean) → [CompleteCurvesBijective/TwistExample](../CompleteCurvesBijective/TwistExample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

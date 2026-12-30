@@ -16,17 +16,50 @@ One exit from this directory is [PointConditions](PointConditions.lean), importe
 
 [OpenSubgroups/PointConditions](PointConditions.lean) → [WeightTwo/IntegralCoefficients](../../AutomorphicForms/WeightTwo/IntegralCoefficients.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointConditions.lean](PointConditions.lean#L15) at line 15
+## Statement of `finrank_Fx_eq_index`
 
-~~~lean
-def SatisfiesPointPremises {O : Type} [CommRing O] {a d s y : ℕ} {Φ : Type} [Group Φ] {O' : Type} [CommRing O']
-~~~
+In this directory, [OpenSubgroups.FixedFieldDegree](FixedFieldDegree.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFieldDegree.lean](FixedFieldDegree.lean#L30) at line 30
+- $( W : \mathsf{Subgroup} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-theorem finrank_Fx_eq_index (W : Subgroup (HE.GK ℚ)) (hW : IsOpen (W : Set (HE.GK ℚ))) :
-~~~
+- $( \mathsf{hW} : \mathsf{IsOpen} \thinspace ( W : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace \mathbb{Q} ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace ( \mathsf{Fx} \thinspace W ) = W . \mathsf{index}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_Fx_eq_index
+    (W : Subgroup (HE.GK ℚ))
+    (hW : IsOpen (W : Set (HE.GK ℚ))) :
+    Module.finrank ℚ (Fx W) = W.index
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedFieldDegree"]
+    m2["Localization"]
+    m3["FrobeniusInertia"]
+    m4["WeightPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ReesIzumi.Statement](../../Valuations/ReesIzumi/Statement.lean) · [OpenSubgroups.FixedFieldDegree](FixedFieldDegree.lean) · [PlacesAndPrimes.Localization](../PlacesAndPrimes/Localization.lean) · [PlacesAndPrimes.FrobeniusInertia](../PlacesAndPrimes/FrobeniusInertia.lean) · [WeightTwo.WeightPolynomials](../../AutomorphicForms/WeightTwo/WeightPolynomials.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [OpenSubgroups/PointConditions](PointConditions.lean) → [PowerSeriesCharts/FractionFieldCoefficients](../../Algebra/PowerSeriesCharts/FractionFieldCoefficients.lean) |
 | PlacesAndPrimes | 1 | [OpenSubgroups/FixedFieldDegree](FixedFieldDegree.lean) → [PlacesAndPrimes/Localization](../PlacesAndPrimes/Localization.lean) |
 | UnramifiedCharacters | 1 | [OpenSubgroups/PointConditions](PointConditions.lean) → [UnramifiedCharacters/CharacterRank](../UnramifiedCharacters/CharacterRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

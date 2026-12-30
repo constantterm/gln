@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Autom
 
 [AnnulusArgument/Main](Main.lean) → [Automorphy/FullLevel](../../../AllFields/EveryField/Automorphy/FullLevel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `entIn_max_iff`
 
-~~~lean
-theorem near_main (hN : ¬ p ∣ n + 1) {S₀ S : A.Level} (le : S₀ ≤ S) (full : Full n D S.1.set) (hj : 0 < j)
-~~~
+In this directory, [AnnulusArgument.GaloisChartTransport](GaloisChartTransport.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderSubalgebra.lean](OrderSubalgebra.lean#L191) at line 191
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
 
-~~~lean
-theorem ent_mem_J (Γs : Set (𝔾 p)) (ρ : 𝔾 p → (Matrix (Fin (n + 1)) (Fin (n + 1)) O)) {β e : B} {ϖ δ : O}
-~~~
+- $( M : ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace R ) )$
+
+The conclusion is
+
+$$
+\mathsf{EntIn} \thinspace ( \mathsf{maximalIdeal} \thinspace R ) \thinspace ( M - 1 ) \leftrightarrow M . \mathsf{map} \thinspace ( \mathsf{residue} \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entIn_max_iff
+    [IsLocalRing R]
+    (M : (Matrix (Fin (n + 1)) (Fin (n + 1)) R)) :
+    EntIn (maximalIdeal R) (M - 1) ↔ M.map (residue R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleLemmas"]
+    m1["GaloisChartTransport"]
+    m2["SolutionDefs"]
+    m3["LargeLevels"]
+    m4["MarkedCharts"]
+    m5["ConjugateInertia"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnnulusArgument.ModuleLemmas](ModuleLemmas.lean) · [AnnulusArgument.GaloisChartTransport](GaloisChartTransport.lean) · [Automorphy.SolutionDefs](../../../AllFields/EveryField/Automorphy/SolutionDefs.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) · [AnnulusArgument.MarkedCharts](MarkedCharts.lean) · [AnnulusArgument.ConjugateInertia](ConjugateInertia.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [AnnulusArgument/Main](Main.lean) → [Automorphy/FullLevel](../../../AllFields/EveryField/Automorphy/FullLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

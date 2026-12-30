@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [WittJets/Level
 
 [LevelCommutant/Basic](Basic.lean) → [LevelOperators/FormalSums](../FormalSums.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L125) at line 125
+## Statement of `gf_nil_eq_one`
 
-~~~lean
-theorem shear_word_product_formula {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a ≠ b) (s : ι → Kb p) (𝔴 : WittWord p m ι) (D : ℕ) (i : ι) :
-~~~
+In this directory, [LevelCommutant.Basic](Basic.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D : \mathbb{N} )$
+
+- $( i : \iota )$
+
+The conclusion is
+
+$$
+X . \mathsf{gf} \thinspace ( [ ] : \mathsf{WittWord} \thinspace p \thinspace m \thinspace \iota ) \thinspace D \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gf_nil_eq_one
+    (D : ℕ)
+    (i : ι) :
+    X.gf ([] : WittWord p m ι) D i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormula"]
+    m1["Basic"]
+    m2["GeneralLinear"]
+    m3["FormalSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelOperators.ProductFormula](../ProductFormula.lean) · [LevelCommutant.Basic](Basic.lean) · [LevelOperators.GeneralLinear](../GeneralLinear.lean) · [LevelOperators.FormalSums](../FormalSums.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormalSums.lean | 1 | [LevelCommutant/Basic](Basic.lean) → [LevelOperators/FormalSums](../FormalSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

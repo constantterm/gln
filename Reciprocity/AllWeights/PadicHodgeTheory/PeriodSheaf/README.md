@@ -16,17 +16,47 @@ One exit from this directory is [SiteCoefficients](SiteCoefficients.lean), impor
 
 [PeriodSheaf/SiteCoefficients](SiteCoefficients.lean) → [DeRhamComparison/DeRhamPeriods](../DeRhamComparison/DeRhamPeriods.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiteCoefficients.lean](SiteCoefficients.lean#L141) at line 141
+## Statement of `gr_surj`
 
-~~~lean
-theorem Coef.subquotientAction_naturality {K : Coef X} (U V : K.Sub) (g : Γ p) {c c' : X.C} (u : c ⟶ c') (x : (Coef.sqF U V).obj ((X.tw g).obj c)) :
-~~~
+In this directory, [PeriodSheaf.GradedMultiplication](GradedMultiplication.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GysinClasses.lean](GysinClasses.lean#L128) at line 128
+- $( x : Q \thinspace c \thinspace k \thinspace n \thinspace j )$
 
-~~~lean
-theorem eq_zero_of_lt (sp : UnitarySimilitudeShimura.SP N π) (e : B ≅ (EtaleCohomologyTheory.restrictScalarsSheaf (PadicInt.toZModPow n) P).obj B') {i : ℕ} (hi : N + N < i)
-~~~
+The conclusion is
+
+$$
+\exists y \thinspace \mathsf{hy} , \mathsf{gr} \thinspace c \thinspace k \thinspace n \thinspace j \thinspace y \thinspace \mathsf{hy} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_surj
+    (x : Q c k n j) :
+    ∃ y hy, gr c k n j y hy = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedStructureSheaf"]
+    m1["GradedMultiplication"]
+    m2["Defs"]
+    m3["WittVectorElements"]
+    m4["GradedPieces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodSheaf.CompletedStructureSheaf](CompletedStructureSheaf.lean) · [PeriodSheaf.GradedMultiplication](GradedMultiplication.lean) · [PeriodSheaf.Defs](Defs.lean) · [PeriodSheaf.WittVectorElements](WittVectorElements.lean) · [PeriodSheaf.GradedPieces](GradedPieces.lean)
 
 ## Files here
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 4 | [PeriodSheaf/SiteCoefficients](SiteCoefficients.lean) → [EtaleCharts/RationalCover](../../RigidGeometry/EtaleCharts/RationalCover.lean) |
 | DeRhamComparison | 3 | [PeriodSheaf/Injectivity](Injectivity.lean) → [DeRhamComparison/LatticeWeights](../DeRhamComparison/LatticeWeights.lean) |
 | HomologicalAlgebra | 3 | [PeriodSheaf/CohomologyWithOperators](CohomologyWithOperators.lean) → [CohomologyWithOperators/Functoriality](../../HomologicalAlgebra/CohomologyWithOperators/Functoriality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Stok
 
 [Montel/Main](Main.lean) → [Stokes/SectionBounds](../../FilledFibre/Stokes/SectionBounds.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `Interior.around`
 
-~~~lean
-theorem exists_extension (two : 2 ≤ m) (p : 0 < μ) (d : HasPoles W D) (n : 0 ≤ D.deg) (h : A.Inner μ W Y) (θ : ℝ) {ε : ℝ} (q : 0 < ε) :
-~~~
+In a related module on the import path, [Stokes.SectionBounds](../../FilledFibre/Stokes/SectionBounds.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EdgeJetBounds.lean](EdgeJetBounds.lean#L13) at line 13
+- $( h : \mathsf{Interior} \thinspace A \thinspace W \thinspace Y )$
 
-~~~lean
-theorem exists_edges (two : 2 ≤ m) (A : Annulus) {μ : ℚ} (p : 0 < (μ : ℝ)) : ∃ V : Finset Rim, (V : Set Rim).Pairwise Rim.Apart ∧ (∀ c ∈ V, A.Holds μ c) ∧
-~~~
+The conclusion is
+
+$$
+\exists V \in \mathsf{around} \thinspace Y , \mathsf{Interior} \thinspace A \thinspace W \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Interior.around
+    (h : Interior A W Y) :
+    ∃ V ∈ around Y, Interior A W V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SectionBounds"]
+    m2["EdgeJetBounds"]
+    m3["StableReadings"]
+    m4["Trivialisation"]
+    m5["CousinProblem"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Montel.Main](Main.lean) · [Stokes.SectionBounds](../../FilledFibre/Stokes/SectionBounds.lean) · [Montel.EdgeJetBounds](EdgeJetBounds.lean) · [Montel.StableReadings](StableReadings.lean) · [FractionOperators.Trivialisation](../../FilledFibre/FractionOperators/Trivialisation.lean) · [Stokes.CousinProblem](../../FilledFibre/Stokes/CousinProblem.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FilledFibre | 1 | [Montel/Main](Main.lean) → [Stokes/SectionBounds](../../FilledFibre/Stokes/SectionBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

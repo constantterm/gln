@@ -16,17 +16,52 @@ One exit from this directory is [Relations/Defs](Relations/Defs.lean), imported 
 
 [Relations/Defs](Relations/Defs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Relations/Defs.lean](Relations/Defs.lean#L235) at line 235
+## Statement of `evC_apply`
 
-~~~lean
-theorem differentialDeformationProperty_of : TangentVectorIsDerivationValue → DeformationProperty → DifferentialDeformationProperty := by
-~~~
+In this subtree, [Logarithms.RamanujanSystem](Logarithms/RamanujanSystem.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relations/Relation.lean](Relations/Relation.lean#L173) at line 173
+- $( s : \mathbf{N1} )$
 
-~~~lean
-theorem lift_holds : LiftingStatement₂ := by
-~~~
+- $( f : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `OpenUnitInterval`, $\mathbf{N2}$ denotes `AnalyticOnUnitIntervalAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{evC} \thinspace s \thinspace f = ( f : \mathbf{N1} \to \mathbb{C} ) \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evC_apply
+    (s : OpenUnitInterval)
+    (f : AnalyticOnUnitIntervalAlgebra) :
+    evC s f = (f : OpenUnitInterval → ℂ) s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RamanujanSystem"]
+    m2["MoebiusRelations"]
+    m3["Ultrapower"]
+    m4["Embedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModularEffective.Defs](Defs.lean) · [Logarithms.RamanujanSystem](Logarithms/RamanujanSystem.lean) · [Logarithms.MoebiusRelations](Logarithms/MoebiusRelations.lean) · [Reduction.Ultrapower](../Modular/Reduction/Ultrapower.lean) · [Logarithms.Embedding](Logarithms/Embedding.lean)
 
 ## Subdirectories
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SiegelEffective | 10 | [Relations/Defs](Relations/Defs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

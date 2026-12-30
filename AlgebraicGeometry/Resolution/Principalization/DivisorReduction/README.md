@@ -16,17 +16,60 @@ One exit from this directory is [DivisorRedCorrect](DivisorRedCorrect.lean), imp
 
 [DivisorReduction/DivisorRedCorrect](DivisorRedCorrect.lean) → [Resolution/KollarPrincipalization](../../Resolution/KollarPrincipalization.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorRedCorrect.lean](DivisorRedCorrect.lean#L185) at line 185
+## Statement of `mem_closeds_compl`
 
-~~~lean
-theorem isDivisorShiftSpec_kollarDivisorFamily (hres : BlowupRestrictsToClosedSubscheme.{u}) :
-~~~
+In this directory, [DivisorReduction.DivisorRedStepBookkeeping](DivisorRedStepBookkeeping.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorRedStep.lean](DivisorRedStep.lean#L304) at line 304
+- $\lbrace \alpha : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem stepBody_eq (hres : BlowupRestrictsToClosedSubscheme.{u})
-~~~
+- $[ \mathbf{N1} \thinspace \alpha ]$
+
+- $( S : \mathbf{N1} . \mathsf{Closeds} \thinspace \alpha )$
+
+- $( x : \alpha )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+x \in S . \mathsf{compl} \leftrightarrow x \notin S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closeds_compl
+    {α : Type u}
+    [TopologicalSpace α]
+    (S : TopologicalSpace.Closeds α)
+    (x : α) :
+    x ∈ S.compl ↔ x ∉ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorRedCenterFacts"]
+    m1["DivisorRedStep<br/>Bookkeeping"]
+    m2["DivisorRedStep"]
+    m3["DivisorRedStepRules"]
+    m4["DivisorRedPushedSmooth"]
+    m5["DivisorRedTwisted"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorReduction.DivisorRedCenterFacts](DivisorRedCenterFacts.lean) · [DivisorReduction.DivisorRedStepBookkeeping](DivisorRedStepBookkeeping.lean) · [DivisorReduction.DivisorRedStep](DivisorRedStep.lean) · [DivisorReduction.DivisorRedStepRules](DivisorRedStepRules.lean) · [DivisorReduction.DivisorRedPushedSmooth](DivisorRedPushedSmooth.lean) · [DivisorReduction.DivisorRedTwisted](DivisorRedTwisted.lean)
 
 ## Files here
 
@@ -115,5 +158,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Resolution | 2 | [DivisorReduction/DivisorRedCorrect](DivisorRedCorrect.lean) → [Resolution/KollarPrincipalization](../../Resolution/KollarPrincipalization.lean) |
 | Seq | 2 | [DivisorReduction/DivisorRedStep](DivisorRedStep.lean) → [Seq/ComponentsAlongSeq](../Seq/ComponentsAlongSeq.lean) |
 | ClosedEmbedding | 1 | [DivisorReduction/DivisorRedStep](DivisorRedStep.lean) → [ClosedEmbedding/AmbientTowerFlatBaseChange](../ClosedEmbedding/AmbientTowerFlatBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

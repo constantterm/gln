@@ -16,17 +16,49 @@ One exit from this directory is [Hard](Hard.lean), imported by [Varieties/Pascal
 
 [Code/Hard](Hard.lean) → [Pascal/Existence](../../Varieties/Pascal/Existence.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hard.lean](Hard.lean#L143) at line 143
+## Statement of `part_union`
 
-~~~lean
-theorem isHard_of_separating {P : Class L} (h : Separating P) : IsHard L := by
-~~~
+In this directory, [Code.Main](Main.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $( d : \mathsf{Disjoint} \thinspace s \thinspace t )$
 
-~~~lean
-theorem apart_part (d : Disjoint s t) : ∀ a ∈ part r s, ∀ b ∈ part r t, a ⫫ b :=
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace r \thinspace ( s \cup t ) = \mathsf{part} \thinspace r \thinspace s \cdot \mathsf{part} \thinspace r \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_union
+    (d : Disjoint s t) :
+    part r (s ∪ t) = part r s * part r t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["Main"]
+    m2["Grid"]
+    m3["IntegralGrid"]
+    m4["CodePigeonhole"]
+    m5["Matching"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Code.Cells](Cells.lean) · [Code.Main](Main.lean) · [Code.Grid](Grid.lean) · [Transport.IntegralGrid](../Transport/IntegralGrid.lean) · [Matching.CodePigeonhole](../../FormsAsCovers/QuantitativeTransport/Matching/CodePigeonhole.lean) · [Transport.Matching](../Transport/Matching.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transport | 1 | [Code/Main](Main.lean) → [Transport/Matching](../Transport/Matching.lean) |
 | Varieties | 1 | [Code/Hard](Hard.lean) → [Pascal/Existence](../../Varieties/Pascal/Existence.lean) |
 | Variety | 1 | [Code/Hard](Hard.lean) → [Variety/Shtukas](../Variety/Shtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [StabilityDegree/Descent](Descent.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L54) at line 54
+## Statement of `exists_common_denominator_range_ev`
 
-~~~lean
-theorem descentTheorem_of_etaFormProperties (hEta : EtaFormProperties) (hN : NaturalityStatement) (hR : RestrictionStatement) (hA : AxFixedFieldsTwistedInvariants) :
-~~~
+In this directory, [StabilityDegree.GaussFieldOrthogonality](GaussFieldOrthogonality.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L10) at line 10
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem degreeBound_of_orbitCountBound (hC : OrbitCountBound) (hCa : OrthonormalBasisOfNormingFunctionals) (hM : MinpolyCoeffBounds) (hF : PointEvalNormNonincreasing) : DegreeLowerBound := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( r : \mathsf{Fin} \thinspace n \to \mathsf{CC} )$
+
+$$
+( \mathsf{hr} : \forall i , r \thinspace i \in \mathsf{Subfield} . \mathsf{closure} \thinspace ( ( S . C^{\prime} : \mathsf{Set} \thinspace \mathsf{CC} ) \cup \mathsf{Set} . \mathsf{range} \thinspace S . y ) )
+$$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`.
+
+The conclusion is
+
+$$
+\exists d : \mathsf{CC} , d \ne 0 \land \forall i , d \cdot r \thinspace i \in ( \mathsf{ev} \thinspace S ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_common_denominator_range_ev
+    (S : gaussFieldSetting p CC)
+    {n : ℕ}
+    (r : Fin n → CC)
+    (hr : ∀ i, r i ∈ Subfield.closure ((S.C' : Set CC) ∪ Set.range S.y)) :
+    ∃ d : CC, d ≠ 0 ∧ ∀ i, d * r i ∈ (ev S).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialOrthogonality"]
+    m1["GaussFieldOrthogonality"]
+    m2["Orthogonality"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StabilityDegree.PolynomialOrthogonality](PolynomialOrthogonality.lean) · [StabilityDegree.GaussFieldOrthogonality](GaussFieldOrthogonality.lean) · [StabilityDegree.Orthogonality](Orthogonality.lean) · [GaussFieldsAbelConverse.Main](../Main.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [StabilityDegree/Degree](Degree.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 4 | [StabilityDegree/Degree](Degree.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | AtEveryPrime | 1 | [StabilityDegree/Descent](Descent.lean) → [StabilityDegree/Descent](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/StabilityDegree/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

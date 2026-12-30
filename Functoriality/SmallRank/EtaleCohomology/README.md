@@ -16,17 +16,49 @@ One exit from this directory is [ShimuraTower/SmoothProjectiveBaseChange](Shimur
 
 [ShimuraTower/SmoothProjectiveBaseChange](ShimuraTower/SmoothProjectiveBaseChange.lean) → [Projectors/SpreadingFiniteness](../../../Results/Clauses/Motives/Projectors/SpreadingFiniteness.lean) → [Projectors/Main](../../../Results/Clauses/Motives/Projectors/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ShimuraTower/SmoothProjectiveBaseChange.lean](ShimuraTower/SmoothProjectiveBaseChange.lean#L1587) at line 1587
+## Statement of `exists_small_3a`
 
-~~~lean
-theorem stA : StA := by
-~~~
+In this subtree, [Foundations.ProjectiveObjects](Foundations/ProjectiveObjects.lean#L496) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilCohomology/ModuleBaseChange.lean](WeilCohomology/ModuleBaseChange.lean#L532) at line 532
+- $( p : X )$
 
-~~~lean
-theorem limitPoincareFunctional_gal {d : ℕ} (f : X ⟶ Sp Qb) (hf : UnitarySimilitudeShimura.SP d f) (g : G) (γ : X ⟶ X)
-~~~
+The conclusion is
+
+$$
+\exists y : \mathsf{GPt} \thinspace X , y . \mathsf{pt} = p \land y . \mathsf{Small}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_3a
+    (p : X) :
+    ∃ y : GPt X, y.pt = p ∧ y.Small
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSheaves"]
+    m1["ProjectiveObjects"]
+    m2["LocallyConstantFunctions"]
+    m3["Main"]
+    m4["ConstantSheaf"]
+    m5["ConstructibleSheaves<br/>PerfectPairings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.EtaleSheaves](Foundations/EtaleSheaves.lean) · [Foundations.ProjectiveObjects](Foundations/ProjectiveObjects.lean) · [Sections.LocallyConstantFunctions](Sections/LocallyConstantFunctions.lean) · [ProperBaseChange.Main](ProperBaseChange/Main.lean) · [Sections.ConstantSheaf](Sections/ConstantSheaf.lean) · [Duality.ConstructibleSheavesPerfectPairings](Duality/ConstructibleSheavesPerfectPairings.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ theorem limitPoincareFunctional_gal {d : ℕ} (f : X ⟶ Sp Qb) (hf : UnitarySim
 | GaloisRepresentations | 37 | [DworkFamily/JacobiAndGaussSums](DworkFamily/JacobiAndGaussSums.lean) → [DworkMonodromy/CharacterSums](../GaloisRepresentations/DworkMonodromy/CharacterSums.lean) |
 | ModuliSpaces | 15 | [ProperBaseChange/AffineSpace](ProperBaseChange/AffineSpace.lean) → [UnitaryShimuraModels/LinearFormCoefficients](../ModuliSpaces/UnitaryShimuraModels/LinearFormCoefficients.lean) |
 | Schemes | 13 | [ProperBaseChange/ProjectiveSpace](ProperBaseChange/ProjectiveSpace.lean) → [ProjectiveSpace/StandardCharts](../Schemes/ProjectiveSpace/StandardCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

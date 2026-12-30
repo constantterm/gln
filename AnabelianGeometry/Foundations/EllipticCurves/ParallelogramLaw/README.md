@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ParallelogramLaw/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `Nc_neg_iff`
 
-~~~lean
-theorem degree_parallelogram_law_of (hCl : H.CollinearPoints) (hE1 : E1) : H.DegreeParallelogramLaw := by
-~~~
+In this directory, [ParallelogramLaw.DegreeNeg](DegreeNeg.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarForm.lean](PolarForm.lean#L246) at line 246
+- $( u : \mathsf{PtL} \thinspace a \thinspace L )$
 
-~~~lean
-theorem qa_holds : PadicSections.G.LocalCurveModels.H.QuadraticDegreeAlgebra := by
-~~~
+Here $\mathbf{N1}$ denotes `IsNonconstantPoint`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace ( - u ) \leftrightarrow \mathbf{N1} \thinspace a \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Nc_neg_iff
+    (u : PtL a L) :
+    IsNonconstantPoint a (-u) ↔ IsNonconstantPoint a u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["DegreeNeg"]
+    m2["AdditionCoordinates"]
+    m3["Part02"]
+    m4["LocalOrders"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisorPullback.Main](../DivisorPullback/Main.lean) · [ParallelogramLaw.DegreeNeg](DegreeNeg.lean) · [ParallelogramLaw.AdditionCoordinates](AdditionCoordinates.lean) · [CurveModels.Part02](../../Assembly/CurveModels/Part02.lean) · [ParallelogramLaw.LocalOrders](LocalOrders.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [ParallelogramLaw/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

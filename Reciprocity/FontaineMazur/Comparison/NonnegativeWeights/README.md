@@ -16,17 +16,47 @@ One exit from this directory is [Weights](Weights.lean), imported by [GaloisRepr
 
 [NonnegativeWeights/Weights](Weights.lean) → [DeligneNewforms/IntegralFrobenius](../../../../Results/Clauses/GaloisRepresentations/DeligneNewforms/IntegralFrobenius.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Weights.lean](Weights.lean#L92) at line 92
+## Statement of `subset_plus_iff`
 
-~~~lean
-theorem iff_weights : HasNonnegativeWeights ρ ↔ IsDeRham ρ ∧ ∀ e k, IsWeight e ρ k → 0 ≤ k := by
-~~~
+In this directory, [NonnegativeWeights.Filtration](Filtration.lean#L265) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Examples.lean](Examples.lean#L168) at line 168
+- $( \mathsf{ht} : \mathsf{Irreducible} \thinspace t )$
 
-~~~lean
-theorem norm_dvd_trace [NeZero r] (h : EffectiveRepresentationsAreArithmetic) (hρ : Geometric ρ)
-~~~
+The conclusion is
+
+$$
+\mathsf{invariants} \thinspace a \thinspace \tau \subseteq \mathsf{plus} \thinspace Q \thinspace R \thinspace B \thinspace V \leftrightarrow \forall k , \mathsf{IsJump} \thinspace t \thinspace a \thinspace \tau \thinspace k \to 0 \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subset_plus_iff
+    (ht : Irreducible t) :
+    invariants a τ ⊆ plus Q R B V ↔ ∀ k, IsJump t a τ k → 0 ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariants"]
+    m1["Filtration"]
+    m2["Weights"]
+    m3["Fontaine"]
+    m4["IntegralFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DeRham.Invariants](../DeRham/Invariants.lean) · [NonnegativeWeights.Filtration](Filtration.lean) · [NonnegativeWeights.Weights](Weights.lean) · [DeRham.Fontaine](../DeRham/Fontaine.lean) · [DeligneNewforms.IntegralFrobenius](../../../../Results/Clauses/GaloisRepresentations/DeligneNewforms/IntegralFrobenius.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTate | 1 | [NonnegativeWeights/Examples](Examples.lean) → [HodgeTate/Filtration](../HodgeTate/Filtration.lean) |
 | Results | 1 | [NonnegativeWeights/Weights](Weights.lean) → [DeligneNewforms/IntegralFrobenius](../../../../Results/Clauses/GaloisRepresentations/DeligneNewforms/IntegralFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

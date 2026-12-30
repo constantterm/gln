@@ -16,17 +16,52 @@ One exit from this directory is [SimpleRoot](SimpleRoot.lean), imported by [Auto
 
 [MeasureRatio/SimpleRoot](SimpleRoot.lean) → [TrivialZeros/VanishingOrder](../VanishingOrder.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SimpleRoot.lean](SimpleRoot.lean#L23) at line 23
+## Statement of `factor`
 
-~~~lean
-theorem simple_root {σ : Site k u} {P : Pt S N B} {a : CommonLineData N σ} {τ : Line k S} (via : a.Via P) (o : a.MatchesLineData τ) :
-~~~
+In this directory, [MeasureRatio.EulerFactor](EulerFactor.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L176) at line 176
+- $\lbrace f : \Lambda [ X ] \rbrace$
 
-~~~lean
-theorem good {ζ : OrdinaryEigenvalueData 𝔜} {σ : Site ζ.toKind u} {j} {M : L.Loc.Model 𝔈 σ.v.K} {c : Test σ P i b} {z : PlainUniversalRingEmpty O D n →ₐ[O] N.Λ}
-~~~
+- $( h : f . \mathbf{N1} \thinspace \alpha = 1 )$
+
+Here $\mathbf{N1}$ denotes `rootMultiplicity`.
+
+The conclusion is
+
+$$
+\exists Q : \Lambda [ X ] , f = ( X - . C \thinspace \alpha ) \cdot Q \land Q . \mathsf{eval} \thinspace \alpha \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor
+    {f : Λ[X]}
+    (h : f.rootMultiplicity α = 1) :
+    ∃ Q : Λ[X], f = (X - .C α) * Q ∧ Q.eval α ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureSeries"]
+    m1["EulerFactor"]
+    m2["Line"]
+    m3["Eigenvalues"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Taylor.MeasureSeries](../../../Analysis/Taylor/MeasureSeries.lean) · [MeasureRatio.EulerFactor](EulerFactor.lean) · [GenericTwists.Line](../GenericTwists/Line.lean) · [LineChoice.Eigenvalues](../LineChoice/Eigenvalues.lean) · [MeasureRatio.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VanishingOrder.lean | 2 | [MeasureRatio/Main](Main.lean) → [TrivialZeros/VanishingOrder](../VanishingOrder.lean) |
 | Span.lean | 1 | [MeasureRatio/SimpleRoot](SimpleRoot.lean) → [TrivialZeros/Span](../Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [EulerIdentity](EulerIdentity.lean), imported by
 
 [PairSeries/EulerIdentity](EulerIdentity.lean) → [RankinSelberg/NonnegativeDirichletSeries](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonnegativeDirichletSeries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerIdentity.lean](EulerIdentity.lean#L155) at line 155
+## Statement of `card_frobeniusRoots_le`
 
-~~~lean
-theorem Loc.euler (h : Loc f g η E Φ θ B G) {s : ℂ} (hs : 1 < s.re) (hT : Summable (term f g s))
-~~~
+In this directory, [PairSeries.FrobeniusRoots](FrobeniusRoots.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusRoots.lean](FrobeniusRoots.lean#L122) at line 122
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem frobeniusRoots_tensor {U : WD x n} {V : WD x m} {W : WD x l} (h : U.IsTensorProductWD V W) (Φ : x.W) :
-~~~
+- $( \Phi : x . W )$
+
+The conclusion is
+
+$$
+( \mathsf{rt} \thinspace V \thinspace \Phi ) . \mathsf{card} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_frobeniusRoots_le
+    (V : WD x n)
+    (Φ : x.W) :
+    (rt V Φ).card ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlace"]
+    m1["PairSeries.<br/>FrobeniusRoots"]
+    m2["SmallParameter"]
+    m3["DualFamilies.<br/>FrobeniusRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SmallParameters.FinitePlace](../../GaloisRepresentations/SmallParameters/FinitePlace.lean) · [PairSeries.FrobeniusRoots](FrobeniusRoots.lean) · [PairSeries.SmallParameter](SmallParameter.lean) · [DualFamilies.FrobeniusRoots](../DualFamilies/FrobeniusRoots.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [PairSeries/NormalisedTwists](NormalisedTwists.lean) → [ArchimedeanConductor/Matching](../../RealGroups/ArchimedeanConductor/Matching.lean) |
 | TraceFormula | 2 | [PairSeries/Main](Main.lean) → [SpectralMasses/PairSeriesAtZero](../../TraceFormula/SpectralMasses/PairSeriesAtZero.lean) |
 | DualFamilies | 1 | [PairSeries/FrobeniusRoots](FrobeniusRoots.lean) → [DualFamilies/FrobeniusRoots](../DualFamilies/FrobeniusRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

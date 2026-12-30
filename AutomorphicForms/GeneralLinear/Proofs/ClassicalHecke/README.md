@@ -16,17 +16,49 @@ One exit from this directory is [AdelicExtensionCharacter](AdelicExtensionCharac
 
 [ClassicalHecke/AdelicExtensionCharacter](AdelicExtensionCharacter.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicExtensionCharacter.lean](AdelicExtensionCharacter.lean#L10) at line 10
+## Statement of `hZ0`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → ClassicalMaassForms.St_q0 → ClassicalMaassForms.St_y1 → ClassicalHecke.St_cor → ClassicalHecke.St_row → ClassicalHecke.St_k0 := by
-~~~
+In this directory, [ClassicalHecke.PrimePowerEigenvalues](PrimePowerEigenvalues.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicHeckeTransfer.lean](AdelicHeckeTransfer.lean#L10) at line 10
+- $( b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ClassicalHecke.HermiteFormTriangularDet → ClassicalHecke.HermiteFormMatrixEntries → ClassicalHecke.RatFinitePlacesPrimes → ClassicalHecke.S…
-~~~
+Here $\mathbf{N1}$ denotes `SphericalZetaIntegral`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{hZ} \thinspace b \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hZ0
+    (b : Multiset ℂ) :
+    SphericalZetaIntegral.hZ b 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicLevelFunctions"]
+    m1["PrimePowerEigenvalues"]
+    m2["Assembly"]
+    m3["CornerCharacter"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ClassicalHecke.AdelicLevelFunctions](../../ClassicalHecke/AdelicLevelFunctions.lean) · [ClassicalHecke.PrimePowerEigenvalues](PrimePowerEigenvalues.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [ClassicalHecke.CornerCharacter](CornerCharacter.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 34 | [ClassicalHecke/AdelicExtensionCharacter](AdelicExtensionCharacter.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

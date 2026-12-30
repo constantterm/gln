@@ -16,17 +16,49 @@ One exit from this directory is [FlatLaws](FlatLaws.lean), imported by [HeightLi
 
 [Filtrations/FlatLaws](FlatLaws.lean) → [Partitions/DisjointFlat](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Partitions/DisjointFlat.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatLaws.lean](FlatLaws.lean#L206) at line 206
+## Statement of `Stair.exists_range`
 
-~~~lean
-theorem integral_sq_mul (hx : Φ.Rep f x) (hy : Φ.Rep g y) {c : ℝ} (hc : ∀ a, sqOn x y a = val (y.step a) * c)
-~~~
+In this directory, [Filtrations.AntitoneFamilies](AntitoneFamilies.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Associativity.lean](Associativity.lean#L94) at line 94
+- $( h : \mathsf{Stair} \thinspace s )$
 
-~~~lean
-theorem abs_mean_le_nrm (hm : mass L = 1) (x : Fil L) : |x.mean| ≤ nrm x := by
-~~~
+The conclusion is
+
+$$
+\exists R , 0 \le R \land ( \forall a \le - R , s \thinspace a = \top ) \land \forall a \ge R , s \thinspace a = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Stair.exists_range
+    (h : Stair s) :
+    ∃ R, 0 ≤ R ∧ (∀ a ≤ -R, s a = ⊤) ∧ ∀ a ≥ R, s a = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centering"]
+    m1["AntitoneFamilies"]
+    m2["StepIntegrals"]
+    m3["FiltrationRay"]
+    m4["Join"]
+    m5["SlabPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Centering](Centering.lean) · [Filtrations.AntitoneFamilies](AntitoneFamilies.lean) · [Filtrations.StepIntegrals](StepIntegrals.lean) · [UpperBounds.FiltrationRay](../../../NumberFields/RootDiscriminantBound/UpperBounds/FiltrationRay.lean) · [Place.Join](../../Places/Place/Join.lean) · [UpperBounds.SlabPoint](../../../NumberFields/RootDiscriminantBound/UpperBounds/SlabPoint.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 43 | [Filtrations/FlatLaws](FlatLaws.lean) → [BandMoments/Basic](../../JetTheory/BandMoments/Basic.lean) |
 | Places | 33 | [Filtrations/Finite](Finite.lean) → [Places/Words](../../Places/Words.lean) |
 | AbelianVarieties | 18 | [Filtrations/FlatLaws](FlatLaws.lean) → [Partitions/DisjointFlat](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Partitions/DisjointFlat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

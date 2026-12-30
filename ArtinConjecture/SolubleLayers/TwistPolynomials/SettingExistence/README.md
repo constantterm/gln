@@ -16,17 +16,45 @@ One exit from this directory is [Generators](Generators.lean), imported by [Line
 
 [SettingExistence/Generators](Generators.lean) → [Slice/GeneratorRescaling](../../LinearMethod/Slice/GeneratorRescaling.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L101) at line 101
+## Statement of `θ_inj`
 
-~~~lean
-theorem exists_log : ∃ (k : ℕ) (ℓ : 𝔾 p → ZMod p), (∀ g ∈ D.K, ∀ h ∈ D.K, ℓ (g * h) = ℓ g + ℓ h) ∧
-~~~
+In this directory, [SettingExistence.Roots](Roots.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L233) at line 233
+- $\lbrace x \thinspace y : D . W \rbrace$
 
-~~~lean
-theorem _root_.ArtinSoluble.G.exists_frame {X : R.Slice D} (h : X.Laws) (V : Values X.toSliceRing) : Nonempty (Frame X V) := by
-~~~
+The conclusion is
+
+$$
+( \theta \thinspace V \thinspace x : V . \kappa ) = \theta \thinspace V \thinspace y \leftrightarrow x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem θ_inj
+    {x y : D.W} :
+    (θ V x : V.κ) = θ V y ↔ x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generators"]
+    m1["SettingExistence.Roots"]
+    m2["FieldOfValues"]
+    m3["EulerFactors.Roots"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SettingExistence.Generators](Generators.lean) · [SettingExistence.Roots](Roots.lean) · [SettingExistence.FieldOfValues](FieldOfValues.lean) · [EulerFactors.Roots](../../LinearMethod/Slice/EulerFactors/Roots.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 3 | [SettingExistence/Generators](Generators.lean) → [Slice/GeneratorRescaling](../../LinearMethod/Slice/GeneratorRescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

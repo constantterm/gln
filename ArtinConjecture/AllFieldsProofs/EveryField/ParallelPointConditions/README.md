@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Paral
 
 [ParallelPointConditions/Main](Main.lean) → [ParallelLoci/RegularCompressions](../../../AllFields/EveryField/ParallelLoci/RegularCompressions.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `cut_le`
 
-~~~lean
-theorem parallelPointConditions_holds (X : ParallelLociChoices W A) {V} (loc : RankInduction₂.IsLocal V (genericBlockIdeal (OO W) D))
-~~~
+In a related module on the import path, [Purity.Small](../../../AllFields/EveryField/RankInduction/Purity/Small.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PurityAndSeparation.lean](PurityAndSeparation.lean#L12) at line 12
+- $( C : \mathsf{Cut} \thinspace n )$
 
-~~~lean
-theorem purity_and_separation_conditions (X : ParallelLociChoices W A) {V : ℕ → Ideal (𝔹 (OO W) D)} (loc : RankInduction₂.IsLocal V (genericBlockIdeal (OO W) D))
-~~~
+The conclusion is
+
+$$
+C . c + C . k \le n \land C . c^{\prime} + C . k^{\prime} \le n \land C . \mathsf{edge} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_le
+    (C : Cut n) :
+    C.c + C.k ≤ n ∧ C.c' + C.k' ≤ n ∧ C.edge < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Small"]
+    m1["LiftBasePoint"]
+    m2["InductiveData"]
+    m3["ParallelBasePoints"]
+    m4["Polydisc"]
+    m5["PurityAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Purity.Small](../../../AllFields/EveryField/RankInduction/Purity/Small.lean) · [ParallelPointConditions.LiftBasePoint](LiftBasePoint.lean) · [ParallelLoci.InductiveData](../../../AllFields/EveryField/ParallelLoci/InductiveData.lean) · [ParallelLoci.ParallelBasePoints](../../../AllFields/EveryField/ParallelLoci/ParallelBasePoints.lean) · [Lifting.Polydisc](../../../AllFields/EveryField/LocalAtP/Lifting/Polydisc.lean) · [ParallelPointConditions.PurityAtPoint](PurityAtPoint.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ParallelPointConditions/Main](Main.lean) → [ParallelLoci/RegularCompressions](../../../AllFields/EveryField/ParallelLoci/RegularCompressions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

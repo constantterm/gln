@@ -16,17 +16,50 @@ One exit from this directory is [JacobianKernelClosedSubscheme](JacobianKernelCl
 
 [MumfordBundle/JacobianKernelClosedSubscheme](JacobianKernelClosedSubscheme.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianKernelClosedSubscheme.lean](JacobianKernelClosedSubscheme.lean#L253) at line 253
+## Statement of `res'_mul`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [MumfordBundle.SquareRootIsMumfordBundle](SquareRootIsMumfordBundle.lean#L1561) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianTrivialKernelOverLocalRing.lean](JacobianTrivialKernelOverLocalRing.lean#L389) at line 389
+- $( r \thinspace s : \Gamma ( X , \top ) )$
 
-~~~lean
-theorem solution
-~~~
+- $( U : X . \mathsf{Opens} )$
+
+The conclusion is
+
+$$
+\mathsf{res}^{\prime} \thinspace ( r \cdot s ) \thinspace U = \mathsf{res}^{\prime} \thinspace r \thinspace U \cdot \mathsf{res}^{\prime} \thinspace s \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res'_mul
+    (r s : Γ(X, ⊤))
+    (U : X.Opens) :
+    res' (r * s) U = res' r U * res' s U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePicardZero"]
+    m1["SquareRootIs<br/>MumfordBundle"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["SymmetricBirigidified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [MumfordBundle.SquareRootIsMumfordBundle](SquareRootIsMumfordBundle.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [MumfordBundle.SymmetricBirigidified](SymmetricBirigidified.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolarisationKernel | 5 | [MumfordBundle/StabilizerIffSliceTrivial](StabilizerIffSliceTrivial.lean) → [PolarisationKernel/FiniteOfTrivial](../PolarisationKernel/FiniteOfTrivial.lean) |
 | LineBundles | 4 | [MumfordBundle/JacobianKernelSubgroupScheme](JacobianKernelSubgroupScheme.lean) → [LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic](../LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic.lean) |
 | Polarisation | 4 | [MumfordBundle/SliceAtIdentityTrivialCommRing](SliceAtIdentityTrivialCommRing.lean) → [Polarisation/KernelIffTorsion](../Polarisation/KernelIffTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

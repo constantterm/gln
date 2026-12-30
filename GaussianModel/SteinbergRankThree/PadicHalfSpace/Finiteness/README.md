@@ -16,17 +16,54 @@ One exit from this directory is [DomainImages](DomainImages.lean), imported by [
 
 [Finiteness/DomainImages](DomainImages.lean) → [Jets/CauchyBounds](../../Labels/Jets/CauchyBounds.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DomainImages.lean](DomainImages.lean#L37) at line 37
+## Statement of `not_isUnit_iff`
 
-~~~lean
-theorem Domain.inter_preimage (d : Domain 𝕜 Y) {Z : Set Q} (e : Domain 𝕜 Z) {φ : P → Q} (h : IsFn 𝕜 φ) : Domain 𝕜 (Y ∩ φ ⁻¹' Z) := by
-~~~
+In this directory, [Finiteness.Nagata](Nagata.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L19) at line 19
+- $\lbrace C : \mathsf{LocalSubring} \thinspace K \rbrace$
 
-~~~lean
-theorem Domain.glue (d : Domain 𝕜 Y) (h : ∀ ρ ∈ 𝓡, NefOn 𝕜 Y ρ) {θ : ι → P → Cl} (k : ∀ i, IsFn 𝕜 (θ i)) (u : ∀ i, IsFn 𝕜 fun z => (θ i z)⁻¹)
-~~~
+- $\lbrace V : \mathbf{N1} \thinspace K \rbrace$
+
+- $( l : C \le V . \mathsf{toLocalSubring} )$
+
+- $( c : C . 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\neg \mathsf{IsUnit} \thinspace c \leftrightarrow V . \mathsf{valuation} \thinspace c \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_isUnit_iff
+    {C : LocalSubring K}
+    {V : ValuationSubring K}
+    (l : C ≤ V.toLocalSubring)
+    (c : C.1) :
+    ¬IsUnit c ↔ V.valuation c < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nagata"]
+    m1["Conductor"]
+    m2["NoetherReesTheorem"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Finiteness.Nagata](Nagata.lean) · [Finiteness.Conductor](Conductor.lean) · [Finiteness.NoetherReesTheorem](NoetherReesTheorem.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 2 | [Finiteness/DomainImages](DomainImages.lean) → [CellDecomposition/TropicalFunctions](../../LineBundles/CellDecomposition/TropicalFunctions.lean) |
 | Adic | 1 | [Finiteness/Integers](Integers.lean) → [Lattice/SmithNormalForm](../../Adic/Lattice/SmithNormalForm.lean) |
 | Labels | 1 | [Finiteness/DomainImages](DomainImages.lean) → [Jets/CauchyBounds](../../Labels/Jets/CauchyBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

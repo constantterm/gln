@@ -16,17 +16,52 @@ One exit from this directory is [LagrangeBound](LagrangeBound.lean), imported by
 
 [SaturatedFamilies/LagrangeBound](LagrangeBound.lean) → [HarderNarasimhan/IntegerLabels](../IntegerLabels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LagrangeBound.lean](LagrangeBound.lean#L132) at line 132
+## Statement of `le_satur`
 
-~~~lean
-theorem tendsto_length_iSup_eval {a : Fam M} (h : a.Mul) {ρ C : ℝ}
-~~~
+In this directory, [SaturatedFamilies.Saturation](Saturation.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Saturation.lean](Saturation.lean#L162) at line 162
+- $( a : \mathsf{Fam} \thinspace M )$
 
-~~~lean
-theorem sat_map_formMat (γ : GL (Fin 2) K) {a : Fam M} (h : a.Sat) :
-~~~
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+a \thinspace e \le a . \mathsf{satur} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_satur
+    (a : Fam M)
+    (e : ℕ) :
+    a e ≤ a.satur e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFormLeftInverse"]
+    m1["Saturation"]
+    m2["PolynomialColumns"]
+    m3["LagrangeBound"]
+    m4["Maps"]
+    m5["NodeCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarderNarasimhan.LinearFormLeftInverse](../../Preliminaries/HarderNarasimhan/LinearFormLeftInverse.lean) · [SaturatedFamilies.Saturation](Saturation.lean) · [SubbundleJets.PolynomialColumns](../SubbundleJets/PolynomialColumns.lean) · [SaturatedFamilies.LagrangeBound](LagrangeBound.lean) · [RangeChange.Maps](../RangeChange/Maps.lean) · [RangeChange.NodeCondition](../RangeChange/NodeCondition.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegerLabels.lean | 1 | [SaturatedFamilies/LagrangeBound](LagrangeBound.lean) → [HarderNarasimhan/IntegerLabels](../IntegerLabels.lean) |
 | LevelIncrements | 1 | [SaturatedFamilies/LagrangeBound](LagrangeBound.lean) → [LevelIncrements/Increments](../LevelIncrements/Increments.lean) |
 | Subbundle.lean | 1 | [SaturatedFamilies/Saturation](Saturation.lean) → [HarderNarasimhan/Subbundle](../Subbundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

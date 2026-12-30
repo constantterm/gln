@@ -16,17 +16,45 @@ One exit from this directory is [LogBounds](LogBounds.lean), imported by [Model/
 
 [Tensor/LogBounds](LogBounds.lean) → [Geodesic/RandomPoint](../../Model/Geodesic/RandomPoint.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogBounds.lean](LogBounds.lean#L186) at line 186
+## Statement of `exists_finite`
 
-~~~lean
-theorem Functional.exists_comp_le {O : Type} [CommRing O] [ValuedDomainWithHeight O]
-~~~
+In this directory, [Tensor.AsymptoticRestriction](AsymptoticRestriction.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functional.lean](Functional.lean#L237) at line 237
+- $( h : \mathsf{IsApproximated} \thinspace B \thinspace C )$
 
-~~~lean
-@[simp] theorem dist_scale (p q : P) : (F.scale hc).dist p q = c * F.dist p q := by
-~~~
+The conclusion is
+
+$$
+\exists C^{\prime} \subseteq C , C^{\prime} . \mathsf{Finite} \land \mathsf{IsApproximated} \thinspace B \thinspace C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite
+    (h : IsApproximated B C) :
+    ∃ C' ⊆ C, C'.Finite ∧ IsApproximated B C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hull"]
+    m1["AsymptoticRestriction"]
+    m2["TensorPowerTrick"]
+    m3["Sums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tensor.Hull](Hull.lean) · [Tensor.AsymptoticRestriction](AsymptoticRestriction.lean) · [Analysis.TensorPowerTrick](../../../../ForMathlib/Analysis/TensorPowerTrick.lean) · [Tensor.Sums](Sums.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Model | 2 | [Tensor/LogBounds](LogBounds.lean) → [Geodesic/Compactness](../../Model/Geodesic/Compactness.lean) |
 | Uncrossing | 1 | [Tensor/LogBounds](LogBounds.lean) → [Uncrossing/ThinCycles](../Uncrossing/ThinCycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

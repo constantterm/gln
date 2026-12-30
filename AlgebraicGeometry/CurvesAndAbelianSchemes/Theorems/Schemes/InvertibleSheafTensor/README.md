@@ -16,17 +16,48 @@ One exit from this directory is [Tensor](Tensor.lean), imported by [AbelianVarie
 
 [InvertibleSheafTensor/Tensor](Tensor.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tensor.lean](Tensor.lean#L58) at line 58
+## Statement of `restrictFunctor'_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor {X : AlgebraicGeometry.Scheme.{u}}
-~~~
+In this directory, [InvertibleSheafTensor.Dual](Dual.lean#L211) gives the following lemma. Section variables and instances remain in scope.
 
-From [TensorPower.lean](TensorPower.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `restrictFunctor`.
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.tensorPow {X : Scheme.{u}} {L : X.Modules}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}^{\prime} \thinspace U = \mathsf{Modules} . \mathbf{N1} \thinspace U . \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma restrictFunctor'_eq :
+    restrictFunctor' U = Modules.restrictFunctor U.ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["Dual"]
+    m2["Monoidal"]
+    m3["PullbackMonoidal"]
+    m4["PullbackDual"]
+    m5["DualOfTensor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [InvertibleSheafTensor.Dual](Dual.lean) · [SheafOfModules.Monoidal](../../../Definitions/SheafOfModules/Monoidal.lean) · [SheavesOfModules.PullbackMonoidal](../../../Definitions/SheavesOfModules/PullbackMonoidal.lean) · [InvertibleSheafTensor.PullbackDual](PullbackDual.lean) · [InvertibleSheafTensor.DualOfTensor](DualOfTensor.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definitions | 10 | [InvertibleSheafTensor/ExistsInverse](ExistsInverse.lean) → [RelativePicard/AlgebraicallyTrivialSubgroup](../../../Definitions/RelativePicard/AlgebraicallyTrivialSubgroup.lean) |
 | EulerCharacteristic | 10 | [InvertibleSheafTensor/AffineSectionsTensor](AffineSectionsTensor.lean) → [EulerCharacteristic/TwistPolynomial](../EulerCharacteristic/TwistPolynomial.lean) |
 | InvertibleIdealSheaves | 9 | [InvertibleSheafTensor/BraidEvaluationAndBidualIso](BraidEvaluationAndBidualIso.lean) → [InvertibleIdealSheaves/CanonicalSectionZeroScheme](../InvertibleIdealSheaves/CanonicalSectionZeroScheme.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

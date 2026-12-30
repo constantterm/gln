@@ -16,17 +16,51 @@ One exit from this directory is [FunctionValues](FunctionValues.lean), imported 
 
 [DiscGluing/FunctionValues](FunctionValues.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionValues.lean](FunctionValues.lean#L9) at line 9
+## Statement of `exists_coeff_ne_zero_of_ne_zero`
 
-~~~lean
-theorem SyP_5_holds (hPA : ModelPatchingStatement) (hL1 : L1) : GluedEntriesValues := by
-~~~
+In this directory, [DiscGluing.NonzeroCoefficient](NonzeroCoefficient.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonzeroCoefficient.lean](NonzeroCoefficient.lean#L51) at line 51
+- $\lbrace x : F^{\prime} \rbrace$
 
-~~~lean
-theorem LtL_SyR_fin_holds : SectionDiscOrderBounded := by
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+- $( j : \mathsf{Fin} \thinspace ( r^{\prime} + 1 ) )$
+
+The conclusion is
+
+$$
+\exists i , S^{\prime} . C . \mathsf{co} \thinspace ( X^{\prime} . \mathsf{ex} \thinspace x ) \thinspace j \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coeff_ne_zero_of_ne_zero
+    {x : F'}
+    (hx : x ≠ 0)
+    (j : Fin (r' + 1)) :
+    ∃ i, S'.C.co (X'.ex x) j i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Injectivity"]
+    m1["NonzeroCoefficient"]
+    m2["BoundedOrder"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DiscGluing.Injectivity](Injectivity.lean) · [DiscGluing.NonzeroCoefficient](NonzeroCoefficient.lean) · [LinearSystem.BoundedOrder](../LinearSystem/BoundedOrder.lean) · [LinearSystem.Main](../LinearSystem/Main.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearSystem | 12 | [DiscGluing/FunctionValues](FunctionValues.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) |
 | Curves | 1 | [DiscGluing/FunctionValuesLemmas](FunctionValuesLemmas.lean) → [ReadingComparison/ValueBound](../../Curves/ReadingComparison/ValueBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

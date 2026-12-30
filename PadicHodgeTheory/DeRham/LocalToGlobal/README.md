@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/Global/Ma
 
 [LocalToGlobal/Main](Main.lean) → [Global/Main](../Global/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `root_add_pow₅`
 
-~~~lean
-theorem loc : Loc p := by
-~~~
+In this directory, [LocalToGlobal.ThinElements](ThinElements.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $( n \thinspace k : \mathbb{N} )$
 
-~~~lean
-abbrev BdR : Type := FractionRing (DeRhamPeriodRingPlus p)
-~~~
+- $( x : \mathsf{Flat} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace ( n + k ) \thinspace x^{( p^{k} )} = \mathsf{rt} \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_add_pow₅
+    (n k : ℕ)
+    (x : Flat p) :
+    rt (n + k) x ^ p ^ k = rt n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ThinElements"]
+    m2["ElementaryModifications"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalToGlobal.Statement](Statement.lean) · [LocalToGlobal.ThinElements](ThinElements.lean) · [LocalIdentity.ElementaryModifications](../LocalIdentity/ElementaryModifications.lean) · [LocalToGlobal.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Global | 4 | [LocalToGlobal/Main](Main.lean) → [Global/Main](../Global/Main.lean) |
 | Reciprocity | 2 | [LocalToGlobal/DeRhamEndomorphisms](DeRhamEndomorphisms.lean) → [HodgeTateWeights/SenFontaineTheory](../../../Reciprocity/AllWeights/PadicHodgeTheory/HodgeTateWeights/SenFontaineTheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

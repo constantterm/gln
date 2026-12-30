@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SignComparison/C
 
 [Scaling/Main](Main.lean) → [Cuts/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `map_fn`
 
-~~~lean
-theorem Halves.hasLines {η v} (h : Halves φ e η) (near : NearAt φ (huge good 0) η) (hv : ∀ X, ⟪X, v⟫ = ⟪e.prim X, η⟫) {a : Fin 2 → ℝ} {w : ℝ}
-~~~
+In this directory, [Scaling.ScalingExtension](ScalingExtension.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearClasses.lean](NearClasses.lean#L10) at line 10
+- $( e : A . \mathsf{Hom} \thinspace B )$
 
-~~~lean
-theorem Acts.near {d : Dilation (half good).coeff (huge good 0).coeff (1 / 2)} {g φ η η'} (h : d.Acts g) (e : d.emb = .id _) (n' : NearAt φ (half good) η')
-~~~
+- $( X : \Omega . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{Fun} . \mathsf{map} \thinspace e . \mathsf{emb} \thinspace ( \mathsf{fn} \thinspace S \thinspace A . f \thinspace X ) = \mathsf{fn} \thinspace S \thinspace B . f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_fn
+    (e : A.Hom B)
+    (X : Ω.Sub ι) :
+    Fun.map e.emb (fn S A.f X) = fn S B.f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ScalingExtension"]
+    m2["GenericSurface"]
+    m3["GroundFieldChange"]
+    m4["HeightsAndClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Scaling.Defs](Defs.lean) · [Scaling.ScalingExtension](ScalingExtension.lean) · [Frames.GenericSurface](../../../Descent/Frames/GenericSurface.lean) · [Bases.GroundFieldChange](../../../GenericSurface/Bases/GroundFieldChange.lean) · [Scaling.HeightsAndClasses](HeightsAndClasses.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Scaling/Main](Main.lean) → [Cuts/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

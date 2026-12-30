@@ -16,17 +16,50 @@ One exit from this directory is [AbstractModel](AbstractModel.lean), imported by
 
 [LatticeGroupHomology/AbstractModel](AbstractModel.lean) → [CuspForms/LatticeGroupHomology](../LatticeGroupHomology.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AbstractModel.lean](AbstractModel.lean#L84) at line 84
+## Statement of `mkQ_eq_zero`
 
-~~~lean
-theorem exists_tens {Γ : Type} [Group Γ] (P : Rep.{0} L Γ) :
-~~~
+In this directory, [LatticeGroupHomology.EigenvalueRank](EigenvalueRank.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantSystem.lean](ConstantSystem.lean#L91) at line 91
+- $( h : \mathbf{N1} \thinspace R \thinspace C )$
 
-~~~lean
-theorem rk_inner {p N : ℕ} {K : Type} [Field K] [NumberField K] {X : Side p K} {𝒮 : Submodule L (GA K N → A)} {h : ι → _} (v : (X.sys 𝒮 ∅).Valid)
-~~~
+- $\lbrace x \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsDifferentialGraded`.
+
+The conclusion is
+
+$$
+( \mathsf{HidaTheory} . \mathsf{dL} \thinspace h ) . \mathsf{range} . \mathsf{mkQ} \thinspace x = 0 \leftrightarrow \exists y , x = d \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mkQ_eq_zero
+    (h : IsDifferentialGraded R C)
+    {x} :
+    (HidaTheory.dL h).range.mkQ x = 0 ↔ ∃ y, x = d y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFreeComplex"]
+    m1["EigenvalueRank"]
+    m2["ConstantSystem"]
+    m3["FlatRank"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HidaTheory.TorsionFreeComplex](../../../Operators/EulerCycles/HidaTheory/TorsionFreeComplex.lean) · [LatticeGroupHomology.EigenvalueRank](EigenvalueRank.lean) · [LatticeGroupHomology.ConstantSystem](ConstantSystem.lean) · [LatticeGroupHomology.FlatRank](FlatRank.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeGroupHomology.lean | 1 | [LatticeGroupHomology/AbstractModel](AbstractModel.lean) → [CuspForms/LatticeGroupHomology](../LatticeGroupHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

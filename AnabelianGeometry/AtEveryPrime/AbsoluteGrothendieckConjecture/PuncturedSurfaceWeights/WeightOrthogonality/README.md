@@ -16,17 +16,46 @@ One exit from this directory is [BothSides](BothSides.lean), imported by [ProPTr
 
 [WeightOrthogonality/BothSides](BothSides.lean) → [Double/CuspNodeFamily](../../ProPTrees/Double/CuspNodeFamily.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BothSides.lean](BothSides.lean#L74) at line 74
+## Statement of `weights_orthogonal_in_double_atEveryPrime`
 
-~~~lean
-theorem weights_orthogonal_in_double_mirror_atEveryPrime (hGRP : MaximalityPassesToDouble p) (hliftsDescend : mirrorLiftsDescend p) (hactionExtends : actionExtendsToDoubleMirrorAtEveryPrime p)
-~~~
+In this directory, [WeightOrthogonality.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L103) at line 103
+Here $\mathbf{N1}$ denotes `WeightsOrthogonalInDoubleOfSumNeOneAtEveryPrime`.
 
-~~~lean
-theorem z1fin_of_atEveryPrime (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hPHI : ActionExtendsToDoubleAtEveryPrime p) (hSC : SC_Cut_atEveryPrime p)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weights_orthogonal_in_double_atEveryPrime :
+    WeightsOrthogonalInDoubleOfSumNeOneAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsWellDefined"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.WeightOrthogonality.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.WeightOrthogonality.Main"]
+    m3["IntermediateStatements"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [WeightOrthogonality.Main](Main.lean) · [WeightOrthogonality.Main](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/WeightOrthogonality/Main.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [WeightOrthogonality.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAndOpenSubgroups | 1 | [WeightOrthogonality/BothSides](BothSides.lean) → [CuspidalElements/MirrorDouble](../../GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean) |
 | Main.lean | 1 | [WeightOrthogonality/Assembly](Assembly.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
 | ProPTrees | 1 | [WeightOrthogonality/BothSides](BothSides.lean) → [Double/CuspNodeFamily](../../ProPTrees/Double/CuspNodeFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

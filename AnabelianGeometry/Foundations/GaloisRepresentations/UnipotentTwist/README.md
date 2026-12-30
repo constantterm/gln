@@ -16,17 +16,57 @@ One exit from this directory is [LiftsOnTorsion](LiftsOnTorsion.lean), imported 
 
 [UnipotentTwist/LiftsOnTorsion](LiftsOnTorsion.lean) → [PeriodVanishing/Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftsOnTorsion.lean](LiftsOnTorsion.lean#L11) at line 11
+## Statement of `LtL_As_grp`
 
-~~~lean
-theorem unipotentTwistProperty_holds (hU5 : U5) (hD2 : D2) (hN1 : N1) : UnipotentTwistProperty := by
-~~~
+In this directory, [UnipotentTwist.CommutatorCentralizes](CommutatorCentralizes.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutatorCentralizes.lean](CommutatorCentralizes.lean#L91) at line 91
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem commutatorTwistNotUnipotent_of_unipotentTwistProperty (hIL : CoverLatticeStatement) (hL1 : UnipotentTwistProperty) : CommutatorTwistNotUnipotent := by
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $( a \thinspace b \thinspace z : H )$
+
+- $( \mathsf{ha} : a \cdot z = z \cdot a \lor z \cdot a \cdot z = a )$
+
+- $( \mathsf{hb} : b \cdot z = z \cdot b \lor z \cdot b \cdot z = b )$
+
+The conclusion is
+
+$$
+a \cdot b \cdot a^{-1} \cdot b^{-1} \cdot z = z \cdot ( a \cdot b \cdot a^{-1} \cdot b^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LtL_As_grp
+    {H : Type}
+    [Group H]
+    (a b z : H)
+    (ha : a * z = z * a ∨ z * a * z = a)
+    (hb : b * z = z * b ∨ z * b * z = b) :
+    a * b * a⁻¹ * b⁻¹ * z = z * (a * b * a⁻¹ * b⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoprimalityContradiction"]
+    m1["CommutatorCentralizes"]
+    m2["AutomorphismMatrix"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnipotentTwist.CoprimalityContradiction](CoprimalityContradiction.lean) · [UnipotentTwist.CommutatorCentralizes](CommutatorCentralizes.lean) · [PicardTorsion.AutomorphismMatrix](../../Curves/PicardTorsion/AutomorphismMatrix.lean) · [WeilGroupCommutator.Main](../WeilGroupCommutator/Main.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeilGroupCommutator | 3 | [UnipotentTwist/CommutatorCentralizes](CommutatorCentralizes.lean) → [WeilGroupCommutator/Main](../WeilGroupCommutator/Main.lean) |
 | PadicHodgeTheory | 1 | [UnipotentTwist/LiftsOnTorsion](LiftsOnTorsion.lean) → [PeriodVanishing/Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

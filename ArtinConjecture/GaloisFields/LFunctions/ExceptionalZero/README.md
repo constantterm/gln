@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [ExceptionalZero/Main](Main.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `pair_bound`
 
-~~~lean
-theorem ArtinGalois.PW.logDerivBoundOfLandau_holds : ArtinGalois.PW.LogDerivBoundOfLandau := by
-~~~
+In this directory, [ExceptionalZero.GramEntryBound](GramEntryBound.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfLandauLemma.lean](OfLandauLemma.lean#L10) at line 10
+- $( \mathsf{hGE} : \mathbf{N1} )$
 
-~~~lean
-theorem main_of_Landau (hL : ArtinGalois.LandauGramTools.LandauLogDerivative) : ArtinGalois.PW.FirstPartOfContinuation := main_of_GE (ge_of_gram (ArtinGalois.LandauGramTools.gramJ_holds hL))
-~~~
+Here $\mathbf{N1}$ denotes `GramEntryBoundStatement`, $\mathbf{N2}$ denotes `GramEntryBoundWith`.
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \lt C \land \mathbf{N2} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_bound
+    (hGE : GramEntryBoundStatement) :
+    ∃ C : ℝ, 0 < C ∧ GramEntryBoundWith C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleZero"]
+    m1["GramEntryBound"]
+    m2["MemLp"]
+    m3["ShiftedPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExceptionalZero.SimpleZero](SimpleZero.lean) · [ExceptionalZero.GramEntryBound](GramEntryBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ExceptionalZero.ShiftedPairs](ShiftedPairs.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VerticalStripBounds | 1 | [ExceptionalZero/Main](Main.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

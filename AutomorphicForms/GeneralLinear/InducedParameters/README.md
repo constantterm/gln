@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Genera
 
 [InducedParameters/Statement](Statement.lean) → [TemperedProducts/Statement](../TemperedProducts/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `card_nth`
 
-~~~lean
-def St_prj : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] (v : Pl F) (a : Sys K), (∀ β : Sys F, (0 : ℂ) ∉ β v → ind K (fun w => ten (a w) (res K β w)) v = ten…
-~~~
+In a related module on the import path, [InducedParameters.UnramifiedPlaces](../Proofs/InducedParameters/UnramifiedPlaces.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathbb{N} )$
+
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{Multiset} . \mathsf{card} \thinspace ( \mathsf{nthRoots} \thinspace f \thinspace z ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_nth
+    (f : ℕ)
+    (z : ℂ) :
+    Multiset.card (nthRoots f z) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedParameters.<br/>Statement"]
+    m1["UnramifiedPlaces"]
+    m2["RankinSelbergFunctional<br/>Equation.Statement"]
+    m3["FieldClasses"]
+    m4["TemperedProducts.<br/>Statement"]
+    m5["EmbeddingSums"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[InducedParameters.Statement](Statement.lean) · [InducedParameters.UnramifiedPlaces](../Proofs/InducedParameters/UnramifiedPlaces.lean) · [RankinSelbergFunctionalEquation.Statement](../RankinSelbergFunctionalEquation/Statement.lean) · [Background.FieldClasses](../Background/FieldClasses.lean) · [TemperedProducts.Statement](../TemperedProducts/Statement.lean) · [IsobaricSums.EmbeddingSums](../Proofs/ExactTransfers/IsobaricSums/EmbeddingSums.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 3 | [InducedParameters/Statement](Statement.lean) → [IsobaricSums/EmbeddingSums](../Proofs/ExactTransfers/IsobaricSums/EmbeddingSums.lean) |
 | RationalPlaces | 1 | [InducedParameters/Statement](Statement.lean) → [RationalPlaces/Statement](../RationalPlaces/Statement.lean) |
 | TemperedProducts | 1 | [InducedParameters/Statement](Statement.lean) → [TemperedProducts/Statement](../TemperedProducts/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

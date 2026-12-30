@@ -16,17 +16,47 @@ One exit from this directory is [CompactSets](CompactSets.lean), imported by [Iw
 
 [Iwasawa/CompactSets](CompactSets.lean) → [InnerProducts/RamifiedRepresentatives](../../IwahoriForms/InnerProducts/RamifiedRepresentatives.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactSets.lean](CompactSets.lean#L123) at line 123
+## Statement of `sw_eq_self_iff_eq_last`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → St_mat → ReductionTheoryDef3 := by
-~~~
+In this directory, [Iwasawa.LocalRowCompletion](LocalRowCompletion.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSetEmbedding.lean](CompactSetEmbedding.lean#L21) at line 21
+- $( i \thinspace l : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem blockEmbedding_mem_compactSet {m n : ℕ} (hM : MatApi (Ad k) n) (h : m ≤ n) {C : ℝ} (o : G k m) (ho : o ∈ BoundedEntriesSet₂ C) :
-~~~
+The conclusion is
+
+$$
+\mathsf{swapWithLast} \thinspace i \thinspace l = i \leftrightarrow l = \mathsf{Fin} . \mathsf{last} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sw_eq_self_iff_eq_last
+    (i l : Fin (m + 1)) :
+    swapWithLast i l = i ↔ l = Fin.last m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LocalRowCompletion"]
+    m2["LastRowPivot"]
+    m3["CompactSets"]
+    m4["TranslationInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [Iwasawa.LocalRowCompletion](LocalRowCompletion.lean) · [Iwasawa.LastRowPivot](LastRowPivot.lean) · [Iwasawa.CompactSets](CompactSets.lean) · [DeterminantSlices.TranslationInvariance](../DeterminantSlices/TranslationInvariance.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [Iwasawa/CompactSetEmbedding](CompactSetEmbedding.lean) → [WhittakerTestVector/Growth](../../ArchimedeanParameters/WhittakerTestVector/Growth.lean) |
 | ConverseTheoremPreliminaries | 1 | [Iwasawa/CompactSets](CompactSets.lean) → [Kernels/SumOfSquares](../../ConverseTheoremPreliminaries/Kernels/SumOfSquares.lean) |
 | EigenvectorFromZeros | 1 | [Iwasawa/CompactSets](CompactSets.lean) → [CompactAveraging/FiniteIndex](../../EigenvectorFromZeros/CompactAveraging/FiniteIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

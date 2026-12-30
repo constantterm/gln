@@ -16,17 +16,61 @@ One exit from this directory is [BoundedOrderGroups](BoundedOrderGroups.lean), i
 
 [LimitsOfCurves/BoundedOrderGroups](BoundedOrderGroups.lean) → [FrobeniusMatching/AddedMarkedPlaces](../FrobeniusMatching/AddedMarkedPlaces.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedOrderGroups.lean](BoundedOrderGroups.lean#L61) at line 61
+## Statement of `rep`
 
-~~~lean
-theorem e6Q_holds : E6Q := by
-~~~
+In this directory, [LimitsOfCurves.LimitOfPoles](LimitOfPoles.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltraproductAutomorphism.lean](UltraproductAutomorphism.lean#L35) at line 35
+- $( D : \mathbf{N1} \thinspace F \thinspace U \thinspace \mathsf{ix} )$
 
-~~~lean
-theorem upMap_symm_mk (e : ∀ i, R i ≃+* R i) (f : ∀ i, R i) :
-~~~
+- $( c : \forall i , \mathsf{HPlace} \thinspace F . k \thinspace ( F . L \thinspace ( \mathsf{ix} \thinspace i ) ) )$
+
+- $( j : \mathbb{N} )$
+
+- $( w : \forall i , F . L \thinspace ( \mathsf{ix} \thinspace i ) )$
+
+$$
+( \mathsf{hw} : \forall i , \mathsf{HR} . \mathsf{PoleEx} \thinspace ( c \thinspace i ) \thinspace j \thinspace ( w \thinspace i ) \lor ( w \thinspace i = 0 \land \forall f , \neg \mathsf{HR} . \mathsf{PoleEx} \thinspace ( c \thinspace i ) \thinspace j \thinspace f ) )
+$$
+
+Here $\mathbf{N1}$ denotes `GeneralUltralimitData`, $\mathbf{N2}$ denotes `UltralimitFunctionField`.
+
+The conclusion is
+
+$$
+\exists z : D . \mathsf{Sf} , D . \mathsf{iota} \thinspace z = \mathbf{N2} . \mathsf{mk} \thinspace U \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep
+    (D : GeneralUltralimitData F U ix)
+    (c : ∀ i, HPlace F.k (F.L (ix i)))
+    (j : ℕ)
+    (w : ∀ i, F.L (ix i))
+    (hw : ∀ i, HR.PoleEx (c i) j (w i) ∨ (w i = 0 ∧ ∀ f, ¬ HR.PoleEx (c i) j f)) :
+    ∃ z : D.Sf, D.iota z = UltralimitFunctionField.mk U w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitGenus"]
+    m1["LimitOfPoles"]
+    m2["CanonicalBases"]
+    m3["FamilyOfSequence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LimitsOfCurves.LimitGenus](LimitGenus.lean) · [LimitsOfCurves.LimitOfPoles](LimitOfPoles.lean) · [LimitsOfCurves.CanonicalBases](CanonicalBases.lean) · [LimitsOfCurves.FamilyOfSequence](FamilyOfSequence.lean)
 
 ## Files here
 
@@ -64,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusMatching | 2 | [LimitsOfCurves/BoundedOrderGroups](BoundedOrderGroups.lean) → [FrobeniusMatching/AddedMarkedPlaces](../FrobeniusMatching/AddedMarkedPlaces.lean) |
 | LabelledCurves | 1 | [LimitsOfCurves/Sequences](Sequences.lean) → [LabelledCurves/Reconstruction](../LabelledCurves/Reconstruction.lean) |
 | TowerGroups | 1 | [LimitsOfCurves/Sequences](Sequences.lean) → [TowerGroups/PairStatements](../TowerGroups/PairStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

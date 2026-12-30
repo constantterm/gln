@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Mo
 
 [FrobeniusSubgroup/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `exists_measurable_nearest`
 
-~~~lean
-theorem IsNormal.exists_isCover [IsThick 𝓠] [G.SplitPlaces] (base : G.HasBaseCurve P) (h : IsNormal P 𝓜 𝓠 𝔪 y) (x : X) :
-~~~
+In this directory, [FrobeniusSubgroup.BorelSelection](BorelSelection.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaithfulAction.lean](FaithfulAction.lean#L50) at line 50
+- $\lbrace j : H \to K \rbrace$
 
-~~~lean
-theorem Frobenius.Moves.exists_on_group (moves : V.Moves atTop 𝓜) (moving : IsMoving P 𝓜 𝔪)
-~~~
+- $( \mathsf{continuous} : \mathsf{Continuous} \thinspace j )$
+
+The conclusion is
+
+$$
+\exists r : K \to H , \mathsf{Measurable} \thinspace r \land \forall g \thinspace k , \mathsf{dist} \thinspace g \thinspace ( j \thinspace ( r \thinspace g ) ) \le \mathsf{dist} \thinspace g \thinspace ( j \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_measurable_nearest
+    {j : H → K}
+    (continuous : Continuous j) :
+    ∃ r : K → H, Measurable r ∧ ∀ g k, dist g (j (r g)) ≤ dist g (j k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BorelSelection"]
+    m2["ClosedSubgroup"]
+    m3["Boxes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Marks.Defs](../Marks/Defs.lean) · [FrobeniusSubgroup.BorelSelection](BorelSelection.lean) · [FrobeniusSubgroup.ClosedSubgroup](ClosedSubgroup.lean) · [FrobeniusSubgroup.Boxes](Boxes.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Generator.lean | 1 | [FrobeniusSubgroup/Main](Main.lean) → [MonodromyGroup/Generator](../Generator.lean) |
 | Separation | 1 | [FrobeniusSubgroup/FaithfulAction](FaithfulAction.lean) → [Separation/SeparatedMarks](../Separation/SeparatedMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

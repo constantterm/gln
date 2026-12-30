@@ -16,17 +16,45 @@ One exit from this directory is [Asymptotics/Main](Asymptotics/Main.lean), impor
 
 [Asymptotics/Main](Asymptotics/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Asymptotics/Main.lean](Asymptotics/Main.lean#L40) at line 40
+## Statement of `hRz`
 
-~~~lean
-theorem main : ArchimedeanParameters.St_cc → ArchimedeanWhittaker.St_lam → ArchimedeanWhittakerIntegrals.St_sc → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → WhittakerAsymptoticLowerBound…
-~~~
+In this subtree, [GammaFactors.RealDivisor](GammaFactors/RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange/Main.lean](BaseChange/Main.lean#L88) at line 88
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem main : InductionPlaceByPlaceComparison → CMQuadraticCharacterExists → ExistsCMCharacterOfWeights → TwistedFormSatakeParameters → ArchimedeanListsOfTwist → ShiftedMultisetSeparation → Archimedean…
-~~~
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RealGammaFactors](../../ArchimedeanParameters/RealGammaFactors.lean) · [GammaFactors.RealDivisor](GammaFactors/RealDivisor.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -83,5 +111,3 @@ theorem main : InductionPlaceByPlaceComparison → CMQuadraticCharacterExists �
 | ArchimedeanConverse | 20 | [LastRowIntegration/Determinant](LastRowIntegration/Determinant.lean) → [LocalZetaIntegrals/Duality](../ArchimedeanConverse/LocalZetaIntegrals/Duality.lean) |
 | ArchimedeanRankinSelberg | 15 | [LastRowIntegration/Determinant](LastRowIntegration/Determinant.lean) → [Differentiation/Flow](../ArchimedeanRankinSelberg/Differentiation/Flow.lean) |
 | SphericalVectors | 5 | [GodementJacquet/Coefficients](GodementJacquet/Coefficients.lean) → [Archimedean/Part02](../SphericalVectors/Archimedean/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

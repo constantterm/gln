@@ -16,17 +16,45 @@ One exit from this directory is [FinitePlace](FinitePlace.lean), imported by [Ge
 
 [FourierTransform/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlace.lean](FinitePlace.lean#L12) at line 12
+## Statement of `matrixPairing_add`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMe…
-~~~
+In this directory, [FourierTransform.CharactersOnBalls](CharactersOnBalls.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunctions.lean](TestFunctions.lean#L18) at line 18
+- $( x \thinspace x^{\prime} \thinspace y : \mathsf{Mx} \thinspace n \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → St_chr → LocalTransformsPreserveTestFunctions → TransformOfTestFunctionIsTest := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace ( x + x^{\prime} ) \thinspace y = \mathsf{pr} \thinspace x \thinspace y + \mathsf{pr} \thinspace x^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixPairing_add
+    (x x' y : Mx n (v.adicCompletion k)) :
+    pr (x + x') y = pr x y + pr x' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BallIndicator"]
+    m1["CharactersOnBalls"]
+    m2["UniformlyLocallyConstant"]
+    m3["CongruenceIndicator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FourierTransform.BallIndicator](BallIndicator.lean) · [FourierTransform.CharactersOnBalls](CharactersOnBalls.lean) · [LocalTestFunctions.UniformlyLocallyConstant](../../GodementJacquet/LocalTestFunctions/UniformlyLocallyConstant.lean) · [FourierTransform.CongruenceIndicator](CongruenceIndicator.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLevelBound | 2 | [FourierTransform/CongruenceIndicator](CongruenceIndicator.lean) → [LocalLevelBound/CharactersOnBoxes](../../LocalLevelBound/CharactersOnBoxes.lean) |
 | TestFunctions | 2 | [FourierTransform/BallIndicator](BallIndicator.lean) → [TestFunctions/BallDecomposition](../TestFunctions/BallDecomposition.lean) |
 | Admissibility | 1 | [FourierTransform/IdelesAndIndices](IdelesAndIndices.lean) → [Admissibility/TranslateFactorisation](../Admissibility/TranslateFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

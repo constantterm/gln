@@ -16,17 +16,45 @@ One exit from this directory is [HomologyAndWeil](HomologyAndWeil.lean), importe
 
 [TateModule/HomologyAndWeil](HomologyAndWeil.lean) → [HalfTwist/LieMultiplicities](../../Motives/HalfTwist/LieMultiplicities.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomologyAndWeil.lean](HomologyAndWeil.lean#L25) at line 25
+## Statement of `point_zero`
 
-~~~lean
-theorem weil (φ : A.X ⟶ A.X) [IsMonHom φ] : ∀ᶠ v : Place K in cofinite, ∃ t : ℤ,
-~~~
+In this directory, [TateModule.SubvarietyLinearAlgebra](SubvarietyLinearAlgebra.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSemisimple.lean](FrobeniusSemisimple.lean#L157) at line 157
+- $( S : \mathsf{TateModule} \thinspace A \thinspace \rho )$
 
-~~~lean
-theorem frobenius_semisimple (k : Type) [Field k] [Finite k] (A₀ : AbelianVariety k)
-~~~
+The conclusion is
+
+$$
+S . \mathsf{point} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_zero
+    (S : TateModule A ρ) :
+    S.point 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateModule"]
+    m1["SubvarietyLinearAlgebra"]
+    m2["InducedMatrix"]
+    m3["EndomorphismKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statement.TateModule](../../../../Shtukas/AbelianVarieties/Statement/TateModule.lean) · [TateModule.SubvarietyLinearAlgebra](SubvarietyLinearAlgebra.lean) · [TateModules.InducedMatrix](../../../../../Results/Clauses/AbelianVarieties/TateModules/InducedMatrix.lean) · [TateModule.EndomorphismKernel](EndomorphismKernel.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rosati | 3 | [TateModule/HomologyAndWeil](HomologyAndWeil.lean) → [Rosati/TraceForm](../Rosati/TraceForm.lean) |
 | Assembly | 2 | [TateModule/EndomorphismKernel](EndomorphismKernel.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) |
 | ComplexMultiplication | 1 | [TateModule/FrobeniusSemisimple](FrobeniusSemisimple.lean) → [ComplexMultiplication/IntegralTrace](../ComplexMultiplication/IntegralTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

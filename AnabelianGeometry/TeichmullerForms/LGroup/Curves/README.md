@@ -16,17 +16,45 @@ One exit from this directory is [Constants](Constants.lean), imported by [Teichm
 
 [Curves/Constants](Constants.lean) → [LGroup/Ihara](../Ihara.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L20) at line 20
+## Statement of `exists_mul_ne`
 
-~~~lean
-theorem exists_marking_line (θ : algebraicClosure ℚ ℂ →+* k) {S : Set k} (hS : S.Finite) (h₀ : 0 ∈ S) (h₁ : 1 ∈ S) :
-~~~
+In this directory, [Curves.OuterAction](OuterAction.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model.lean](Model.lean#L106) at line 106
+- $( \mathsf{hyp} : 2 \lt 2 \cdot g + n )$
 
-~~~lean
-theorem exists_outerAction_of_model (hyp : 2 < 2 * g + n) (type : X.HasType g n) (rational : HasRationalCusps X) :
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace y : \mathsf{ProSurface} \thinspace g \thinspace n , x \cdot y \ne y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_ne
+    (hyp : 2 < 2 * g + n) :
+    ∃ x y : ProSurface g n, x * y ≠ y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["OuterAction"]
+    m2["SurfaceType"]
+    m3["Model"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curves.Continuity](Continuity.lean) · [Curves.OuterAction](OuterAction.lean) · [LGroup.SurfaceType](../SurfaceType.lean) · [Curves.Model](Model.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves.lean | 1 | [Curves/Model](Model.lean) → [LGroup/Curves](../Curves.lean) |
 | Ihara.lean | 1 | [Curves/Constants](Constants.lean) → [LGroup/Ihara](../Ihara.lean) |
 | Prym | 1 | [Curves/Embeddings](Embeddings.lean) → [Prym/Embeddings](../../Prym/Embeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

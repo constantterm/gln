@@ -16,17 +16,50 @@ One exit from this directory is [Span](Span.lean), imported by [Fibre/Generic/Sp
 
 [Composite/Span](Span.lean) → [Generic/SpecialCycles](../Generic/SpecialCycles.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Span.lean](Span.lean#L56) at line 56
+## Statement of `mem_iff_val`
 
-~~~lean
-theorem exists_links : ∃ (J : Type) (_ : Fintype J) (L : J → Link Z γ X X'), ∀ᶠ d in atTop, Submodule.span ℝ (.range fun j => γ.cl (X ⊗ X').var ((L j).comp d (L j).ψ)) = ⊤ := by
-~~~
+In this directory, [Composite.DirectImage](DirectImage.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubicSquare.lean](CubicSquare.lean#L200) at line 200
+- $\lbrace V : \mathsf{Submodule} \thinspace \mathsf{Qbar} \thinspace S . \mathsf{Ring} \rbrace$
 
-~~~lean
-theorem exists_shows : ∀ p ≤ 1, ∃ (tw n : _) (B : Chain Z 1 tw n), Shows γ p (chainClass R E.var B)
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in V . \mathsf{baseChange} \thinspace R \leftrightarrow \forall l , \mathsf{toRing} \thinspace Y \thinspace ( \mathsf{val} \thinspace Y \thinspace l \thinspace x ) \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_val
+    {V : Submodule Qbar S.Ring}
+    {x} :
+    x ∈ V.baseChange R ↔ ∀ l, toRing Y (val Y l x) ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourfoldSections"]
+    m1["DirectImage"]
+    m2["ProblemProducts"]
+    m3["MarkIdeals"]
+    m4["ChainBundle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Composite.FourfoldSections](FourfoldSections.lean) · [Composite.DirectImage](DirectImage.lean) · [CycleClasses.ProblemProducts](../../CycleClasses/ProblemProducts.lean) · [Generic.MarkIdeals](../Generic/MarkIdeals.lean) · [Composite.ChainBundle](ChainBundle.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Contraction | 1 | [Composite/Span](Span.lean) → [Contraction/Span](../../Contraction/Span.lean) |
 | Generic | 1 | [Composite/Span](Span.lean) → [Generic/SpecialCycles](../Generic/SpecialCycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

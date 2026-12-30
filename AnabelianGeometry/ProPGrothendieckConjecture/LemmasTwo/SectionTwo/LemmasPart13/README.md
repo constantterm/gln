@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part21/Main/
 
 [LemmasPart13/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L112) at line 112
+## Statement of `crossedHom_proportional_on_ker`
 
-~~~lean
-theorem severalTripods_and_singleTripodScalar (id : FirstTripodClaim) (k0 : K0) (ks : LinePreservedNearOne) : SeveralTripodsClaim ∧ (SecondTripodClaim → SingleTripodScalar) := ⟨severalTripodsClaim_of_le…
-~~~
+In this directory, [LemmasPart13.Part03](Part03.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L9) at line 9
+- $( m^{\prime} : g^{\prime} \in \mathbf{N1} \thinspace \varphi )$
 
-~~~lean
-theorem secondTripodClaim_of_lemmas (tu : RatioOftenRootOfUnity) (nm : LocalGroupNonscalarOnTripod) : SecondTripodClaim := by
-~~~
+Here $\mathbf{N1}$ denotes `ContinuousTwistedCocycles`.
+
+The conclusion is
+
+$$
+\exists \mu , \forall d , \varphi \thinspace d = 1 \to g^{\prime} \thinspace d = \mu \cdot g \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedHom_proportional_on_ker
+    (m' : g' ∈ ContinuousTwistedCocycles φ) :
+    ∃ μ, ∀ d, φ d = 1 → g' d = μ * g d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part03"]
+    m2["Statements"]
+    m3["DenseGenerators"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart13.Part02](Part02.lean) · [LemmasPart13.Part03](Part03.lean) · [CurvesBelowTowers.Statements](../../../CurvesBelowTowers/Statements.lean) · [SurfaceGroups.DenseGenerators](../../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) · [LemmasPart13.Part01](Part01.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part21 | 4 | [LemmasPart13/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) |
 | LemmasPart11 | 3 | [LemmasPart13/Part06](Part06.lean) → [LemmasPart11/Part06](../LemmasPart11/Part06.lean) |
 | LemmasPart14 | 1 | [LemmasPart13/Part05](Part05.lean) → [LemmasPart14/Part03](../LemmasPart14/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

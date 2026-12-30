@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [PolarParts/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `pt_eq_one_sub_mul_invDiscCoordinate`
 
-~~~lean
-theorem LtL_W1_C_holds : W1 := by
-~~~
+In this directory, [PolarParts.Representation](Representation.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Representation.lean](Representation.lean#L105) at line 105
+- $( C : \mathbf{N1} \thinspace D \thinspace S \thinspace K )$
 
-~~~lean
-theorem eq_sum_coeff_mul_invDiscCoordinate_pow (C : PolarGapLaurentChart D S K) (z : K) (hz : C.h z = z) :
-~~~
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
+
+- $( y : S )$
+
+Here $\mathbf{N1}$ denotes `PolarGapLaurentChart`, $\mathbf{N2}$ denotes `InvDiscCoordinate`.
+
+The conclusion is
+
+$$
+C . \mathsf{pt} \thinspace j \thinspace y = 1 - C . c \thinspace y \cdot \mathbf{N2} \thinspace C \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_one_sub_mul_invDiscCoordinate
+    (C : PolarGapLaurentChart D S K)
+    (j : Fin (r + 1))
+    (y : S) :
+    C.pt j y = 1 - C.c y * InvDiscCoordinate C j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalDecomposition"]
+    m1["Representation"]
+    m2["Main"]
+    m3["Part01"]
+    m4["HeightTwoPeriods"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean) · [PolarParts.Representation](Representation.lean) · [PolarParts.Main](Main.lean) · [CurveModels.Part01](../../Assembly/CurveModels/Part01.lean) · [CurveModels.HeightTwoPeriods](../../Statements/CurveModels/HeightTwoPeriods.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [PolarParts/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | EllipticCurves | 1 | [PolarParts/Main](Main.lean) → [GaloisEquivariance/Part01](../../EllipticCurves/GaloisEquivariance/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

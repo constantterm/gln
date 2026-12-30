@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/FiniteD
 
 [FiniteResolution/Main](Main.lean) → [FiniteDimensionality/LowDegreeCohomology](../../Topology/FiniteDimensionality/LowDegreeCohomology.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `length_of_mem_support_listBoundary`
 
-~~~lean
-theorem ArtinGalois.ArithmeticCellResolution.arithCellsJ_holds : ArtinGalois.ArithmeticCellResolution.ArithCellsJ := by
-~~~
+In this directory, [FiniteResolution.BarBoundary](BarBoundary.lean#L66) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BarToCells.lean](BarToCells.lean#L99) at line 99
+- $( s : \mathsf{List} \thinspace G )$
 
-~~~lean
-theorem ps_chain (q : ℕ) (hdim : ∀ (γ : G) (c : C), dim (γ • c) = dim c) (hc0 : dim c0 = 0)
-~~~
+The conclusion is
+
+$$
+\forall u \in ( \mathsf{bdL} \thinspace s ) . \mathsf{support} , u . \mathsf{length} + 1 = s . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma length_of_mem_support_listBoundary
+    (s : List G) :
+    ∀ u ∈ (bdL s).support, u.length + 1 = s.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFreeResolution"]
+    m1["BarBoundary"]
+    m2["FiniteEndomorphism"]
+    m3["ResolutionOfEndomorphism"]
+    m4["OfResolution"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocallySymmetricSpaces.FiniteFreeResolution](../../Statements/LocallySymmetricSpaces/FiniteFreeResolution.lean) · [FiniteResolution.BarBoundary](BarBoundary.lean) · [FiniteResolution.FiniteEndomorphism](FiniteEndomorphism.lean) · [FiniteResolution.ResolutionOfEndomorphism](ResolutionOfEndomorphism.lean) · [ArithmeticFiniteness.OfResolution](../ArithmeticFiniteness/OfResolution.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 2 | [FiniteResolution/Main](Main.lean) → [FiniteDimensionality/DeRhamCohomology](../../Topology/FiniteDimensionality/DeRhamCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

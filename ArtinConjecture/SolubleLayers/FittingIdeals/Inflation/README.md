@@ -16,17 +16,45 @@ One exit from this directory is [Acyclicity](Acyclicity.lean), imported by [Solu
 
 [Inflation/Acyclicity](Acyclicity.lean) → [FittingIdeals/Bounds](../Bounds.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Acyclicity.lean](Acyclicity.lean#L115) at line 115
+## Statement of `exists_of`
 
-~~~lean
-theorem Good.acyclic {𝔫 : Ideal A} (hX : X.Good (D.frame T.n lam) 𝔫) (hp : (p : A) ∈ 𝔫) (H : (X.tensor (A ⧸ 𝔫)).BottomClassesVanish T) {k : ℕ}
-~~~
+In this directory, [Inflation.DirectLimit](DirectLimit.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantsFunctor.lean](InvariantsFunctor.lean#L61) at line 61
+- $( v : M . \mathsf{lim} \thinspace T )$
 
-~~~lean
-theorem fn_isExact {J : Ideal A} (𝔫 : Ideal A) (f0 : ∀ L, Module.Flat A (X.C0.obj L))
-~~~
+The conclusion is
+
+$$
+\exists L \in T . \mathsf{set} , \exists x , M . \mathsf{of} \thinspace T \thinspace L \thinspace x = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of
+    (v : M.lim T) :
+    ∃ L ∈ T.set, ∃ x, M.of T L x = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DirectLimit"]
+    m2["InvariantsFunctor"]
+    m3["SpectralSequence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Complexes.Defs](../Complexes/Defs.lean) · [Inflation.DirectLimit](DirectLimit.lean) · [Inflation.InvariantsFunctor](InvariantsFunctor.lean) · [Inflation.SpectralSequence](SpectralSequence.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bounds.lean | 1 | [Inflation/Acyclicity](Acyclicity.lean) → [FittingIdeals/Bounds](../Bounds.lean) |
 | Exponent | 1 | [Inflation/CocycleRelation](CocycleRelation.lean) → [Exponent/SemilinearOperator](../Exponent/SemilinearOperator.lean) |
 | Representability | 1 | [Inflation/InvariantsFunctor](InvariantsFunctor.lean) → [Representability/DirectedSets](../Representability/DirectedSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

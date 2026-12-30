@@ -16,17 +16,51 @@ One exit from this directory is [MatrixInequalities](MatrixInequalities.lean), i
 
 [HermitianMatrices/MatrixInequalities](MatrixInequalities.lean) → [UnitaryReduction/CellsAndHeights](../../Heights/UnitaryReduction/CellsAndHeights.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixInequalities.lean](MatrixInequalities.lean#L1375) at line 1375
+## Statement of `eq_opp_iff`
 
-~~~lean
-theorem det_one_of {Γ : Subgroup (GL BlockIndex₅ F)} {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} {n : ℕ} (hA : Arith Γ Λ n)
-~~~
+In this directory, [HermitianMatrices.ConvexitySublevelSets](ConvexitySublevelSets.lean#L920) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexitySublevelSets.lean](ConvexitySublevelSets.lean#L1104) at line 1104
+$$
+( i \thinspace k : \mathsf{BlockIndex}_{5} )
+$$
 
-~~~lean
-theorem ray_van (ψ : ℂ → ℂ) (hper : ∀ w, ψ (w + 1) = ψ w) (hd : DifferentiableOn ℂ ψ {w | 0 < w.im})
-~~~
+The conclusion is
+
+$$
+i = \mathsf{dualIndex} \thinspace k \leftrightarrow k = \mathsf{dualIndex} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eq_opp_iff
+    (i k : BlockIndex₅) :
+    i = dualIndex k ↔ k = dualIndex i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixInequalities"]
+    m1["ConvexitySublevelSets"]
+    m2["HermitianProjector"]
+    m3["Rank"]
+    m4["BoundedHolomorphicLimits"]
+    m5["PerfectPairing<br/>CharacterModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HermitianMatrices.MatrixInequalities](MatrixInequalities.lean) · [HermitianMatrices.ConvexitySublevelSets](ConvexitySublevelSets.lean) · [HermitianMatrices.HermitianProjector](HermitianProjector.lean) · [UnitaryGroup.Rank](../../Adeles/UnitaryGroup/Rank.lean) · [HermitianMatrices.BoundedHolomorphicLimits](BoundedHolomorphicLimits.lean) · [IntegralDuality.PerfectPairingCharacterModule](../../HomologicalAlgebra/IntegralDuality/PerfectPairingCharacterModule.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 4 | [HermitianMatrices/MatrixInequalities](MatrixInequalities.lean) → [UnitaryDomain/BorelElements](../../RealGroups/UnitaryDomain/BorelElements.lean) |
 | Heights | 3 | [HermitianMatrices/MatrixInequalities](MatrixInequalities.lean) → [UnitaryReduction/CellsAndHeights](../../Heights/UnitaryReduction/CellsAndHeights.lean) |
 | HomologicalAlgebra | 2 | [HermitianMatrices/ConvexitySublevelSets](ConvexitySublevelSets.lean) → [IntegralDuality/PerfectPairingCharacterModule](../../HomologicalAlgebra/IntegralDuality/PerfectPairingCharacterModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

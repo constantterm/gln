@@ -16,17 +16,49 @@ One exit from this directory is [CocycleGaloisData](CocycleGaloisData.lean), imp
 
 [TwistedRankOneModule/CocycleGaloisData](CocycleGaloisData.lean) → [FreeRankOneModule/TaylorCoefficientAction](../FreeRankOneModule/TaylorCoefficientAction.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleGaloisData.lean](CocycleGaloisData.lean#L169) at line 169
+## Statement of `logSeriesGaussNorm_nn`
 
-~~~lean
-theorem galoisData_binomialSeriesMatrix (p : ℕ) [Fact p.Prime] (H0 : Subgroup (padicInertiaSubgroup p))
-~~~
+In this directory, [TwistedRankOneModule.GaussNorms](GaussNorms.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperator.lean](SenOperator.lean#L60) at line 60
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem sen_operator_binomial_cocycle_eq_smul (hp3 : 3 ≤ p) (H0 : Subgroup (padicInertiaSubgroup p)) (e : padicInertiaSubgroup p → ℤ_[p]) (lam : ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `logSeriesGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace p \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logSeriesGaussNorm_nn
+    (r : ℝ) :
+    0 ≤ logSeriesGaussNorm p r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialSeries"]
+    m1["GaussNorms"]
+    m2["FactorialNorms"]
+    m3["RadiusOfConvergence"]
+    m4["SenOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedRankOneModule.BinomialSeries](BinomialSeries.lean) · [TwistedRankOneModule.GaussNorms](GaussNorms.lean) · [ExponentialIndependence.FactorialNorms](../../LeafBundles/ClassDecomposition/ExponentialIndependence/FactorialNorms.lean) · [ExponentialIndependence.RadiusOfConvergence](../../LeafBundles/ClassDecomposition/ExponentialIndependence/RadiusOfConvergence.lean) · [TwistedRankOneModule.SenOperator](SenOperator.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FreeRankOneModule | 1 | [TwistedRankOneModule/CocycleGaloisData](CocycleGaloisData.lean) → [FreeRankOneModule/TaylorCoefficientAction](../FreeRankOneModule/TaylorCoefficientAction.lean) |
 | HodgeTateWeightsFreeProP | 1 | [TwistedRankOneModule/SenOperator](SenOperator.lean) → [RankOne/LogarithmOfFactor](../../HodgeTateWeightsFreeProP/RankOne/LogarithmOfFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

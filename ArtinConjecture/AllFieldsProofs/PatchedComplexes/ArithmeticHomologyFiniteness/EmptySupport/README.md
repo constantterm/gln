@@ -16,17 +16,50 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Arit
 
 [EmptySupport/Finiteness](Finiteness.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L15) at line 15
+## Statement of `shT_union`
 
-~~~lean
-theorem finite_homology_neat_empty_support {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} (lev : IsLev p S) {J : Subgroup (GA K N)}
-~~~
+In this directory, [EmptySupport.MayerVietoris](MayerVietoris.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagStabilizerDefs.lean](FlagStabilizerDefs.lean#L24) at line 24
+- $\lbrace T \thinspace T^{\prime} : \mathsf{Finset} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem valid_col {R W : Type} [CommRing R] [AddCommGroup W] [Module R W] (S : Set (Pl K)) (π : Submodule R (GA K N → W))
-~~~
+- $\lbrace s : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace K \thinspace N ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `SubspaceFlagVertex`.
+
+The conclusion is
+
+$$
+\mathsf{shT} \thinspace ( T \cup T^{\prime} ) \thinspace s \leftrightarrow \mathsf{shT} \thinspace T \thinspace s \land \mathsf{shT} \thinspace T^{\prime} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shT_union
+    {T T' : Finset ℕ}
+    {s : List (SubspaceFlagVertex K N)} :
+    shT (T ∪ T') s ↔ shT T s ∧ shT T' s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BijectiveChainMap"]
+    m1["MayerVietoris"]
+    m2["FlagTransitivity"]
+    m3["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EmptySupport.BijectiveChainMap](BijectiveChainMap.lean) · [EmptySupport.MayerVietoris](MayerVietoris.lean) · [EmptySupport.FlagTransitivity](FlagTransitivity.lean) · [EmptySupport.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactInduction | 1 | [EmptySupport/Finiteness](Finiteness.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) |
 | Parabolic | 1 | [EmptySupport/FlagStabilizerDefs](FlagStabilizerDefs.lean) → [Parabolic/Defs](../Parabolic/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [PlaceCaseReduction](PlaceCaseReduction.lean), i
 
 [LimitsOfEmbeddings/PlaceCaseReduction](PlaceCaseReduction.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceCaseReduction.lean](PlaceCaseReduction.lean#L25) at line 25
+## Statement of `fixedField_antitone₃_atEveryPrime`
 
-~~~lean
-theorem zeros_limit_of_placeCase_atEveryPrime (h : InAtEveryPrime p) (hpl : placeCaseAtEveryPrime p) : ThirdPartStatementAtEveryPrime p := by
-~~~
+In this directory, [LimitsOfEmbeddings.EmbeddingLimit](EmbeddingLimit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationLeibnizRule.lean](DerivationLeibnizRule.lean#L25) at line 25
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem exists_form_coordinate_eq_mul_atEveryPrime (h : InAtEveryPrime p) (T : PreAtEveryPrime A) (M : ModAtEveryPrime X) {n : ℕ} (G : GaussField₂ p n) {io : T.KK →+* G.CC}
-~~~
+- $\lbrace U \thinspace W : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hWU} : W \le U )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . M \thinspace U \le T . M \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedField_antitone₃_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    {U W : Subgroup X.F}
+    (hWU : W ≤ U) :
+    T.M U ≤ T.M W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.LimitsOfEmbeddings.EmbeddingLimit"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.LimitsOfEmbeddings.EmbeddingLimit"]
+    m3["CoordinateLimit"]
+    m4["LimitsOfZeros"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowerBranchPoint.Defs](../Defs.lean) · [LimitsOfEmbeddings.EmbeddingLimit](EmbeddingLimit.lean) · [LimitsOfEmbeddings.EmbeddingLimit](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/LimitsOfEmbeddings/EmbeddingLimit.lean) · [LimitsOfEmbeddings.CoordinateLimit](CoordinateLimit.lean) · [SimpleZeros.LimitsOfZeros](../../UnramifiedTowers/SimpleZeros/LimitsOfZeros.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BranchPointDeduction | 1 | [LimitsOfEmbeddings/ScalingFactor](ScalingFactor.lean) → [BranchPointDeduction/PlaceCase](../BranchPointDeduction/PlaceCase.lean) |
 | BranchPointFromStatements.lean | 1 | [LimitsOfEmbeddings/PlaceCaseReduction](PlaceCaseReduction.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | CuspClasses | 1 | [LimitsOfEmbeddings/DerivationLeibnizRule](DerivationLeibnizRule.lean) → [CuspClasses/UltrafilterDatum](../CuspClasses/UltrafilterDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

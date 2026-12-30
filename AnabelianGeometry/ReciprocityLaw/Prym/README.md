@@ -16,17 +16,47 @@ One exit from this directory is [Top](Top.lean), imported by [AnabelianGeometry/
 
 [Prym/Top](Top.lean) → [ReciprocityLaw/StrongMain](../StrongMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Top.lean](Top.lean#L8) at line 8
+## Statement of `conj_mem_part`
 
-~~~lean
-theorem finiteRamification : FiniteRamification :=
-~~~
+In this directory, [Prym.Basic](Basic.lean#L317) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Words.lean](Words.lean#L17) at line 17
+- $( \mathsf{he} : \mathsf{conj} \thinspace e \thinspace \theta = \theta )$
 
-~~~lean
-@[simp] theorem conj_apply (e : G) (l : G → C) (x : G) : conj e l x = l (e⁻¹ * x * e) := rfl
-~~~
+The conclusion is
+
+$$
+\forall l \in \mathsf{part} \thinspace \theta , \mathsf{conj} \thinspace e \thinspace l \in \mathsf{part} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_part
+    (he : conj e θ = θ) :
+    ∀ l ∈ part θ, conj e l ∈ part θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["Basic"]
+    m2["PartBasis"]
+    m3["JoinLayers"]
+    m4["RigidComparison"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Prym.Words](Words.lean) · [Prym.Basic](Basic.lean) · [Prym.PartBasis](PartBasis.lean) · [Prym.JoinLayers](JoinLayers.lean) · [Prym.RigidComparison](RigidComparison.lean)
 
 ## Files here
 
@@ -133,5 +163,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 1 | [Prym/SpecialiseGauss](SpecialiseGauss.lean) → [Converse/Specialization](../../ProPReciprocityLaw/Descent/Converse/Specialization.lean) |
 | StrongMain.lean | 1 | [Prym/Top](Top.lean) → [ReciprocityLaw/StrongMain](../StrongMain.lean) |
 | UnrestrictedRamification | 1 | [Prym/Words](Words.lean) → [UnrestrictedRamification/Conditional](../UnrestrictedRamification/Conditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

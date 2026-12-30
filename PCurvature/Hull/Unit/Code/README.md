@@ -16,17 +16,42 @@ One exit from this directory is [Theta](Theta.lean), imported by [Hull/Unit/Main
 
 [Code/Theta](Theta.lean) → [Unit/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theta.lean](Theta.lean#L32) at line 32
+## Statement of `mem_marked`
 
-~~~lean
-theorem exists_arith : ∃ (L : Lin) (_ : World L) (A : Grand.Arith L), A.τ = AnyUnit.scale := by
-~~~
+In this directory, [Code.Short](Short.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem exists_isTheta [PrimeFacts K] [MarksSeparate 𝓜] {u : Ideles.Class K} (u0 : pos u = 0) (ne : u ≠ 1) {𝒰}
-~~~
+$$
+b \in ( \mathsf{marked} \thinspace X ) . \mathsf{pts} \leftrightarrow X . \mathsf{mark} \thinspace b \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_marked :
+    b ∈ (marked X).pts ↔ X.mark b ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Test"]
+    m1["Short"]
+    m2["Defs"]
+    m3["Value"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Code.Test](Test.lean) · [Code.Short](Short.lean) · [Hecke.Defs](../../../../GaussianModel/Foundations/Hecke/Defs.lean) · [Code.Value](Value.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Code/Theta](Theta.lean) → [Unit/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

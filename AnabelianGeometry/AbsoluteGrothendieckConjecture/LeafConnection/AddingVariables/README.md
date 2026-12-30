@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LeafConnection/A
 
 [AddingVariables/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `firstVariablesEmbedding_zero`
 
-~~~lean
-theorem a2_acts {p : ℕ} [Fact p.Prime] {m m2 : ℕ} (Z : LeafData₂ p (m + m2)) (b : Fin m → Fin Z.M.h → ℂ_[p])
-~~~
+In this directory, [AddingVariables.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafModule.lean](LeafModule.lean#L59) at line 59
+- $( m \thinspace \mathsf{m2} : \mathbb{N} )$
 
-~~~lean
-theorem a2_acts_of (M : Dat p) (io : ℂ_[p] →+* CC) {β : Fin (m' + 1) → (Fin M.h → ℤ_[p]) → CC}
-~~~
+Here $\mathbf{N1}$ denotes `firstVariablesEmbedding`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace m \thinspace \mathsf{m2} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem firstVariablesEmbedding_zero
+    (m m2 : ℕ) :
+    firstVariablesEmbedding m m2 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafModule"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.AddingVariables.Main"]
+    m2["Assembly.Main"]
+    m3["VariableRestriction"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.AddingVariables.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AddingVariables.LeafModule](LeafModule.lean) · [AddingVariables.Main](Main.lean) · [Assembly.Main](../Assembly/Main.lean) · [LeafLattices.VariableRestriction](../../ClosedGroupsModuloCusps/LeafLattices/VariableRestriction.lean) · [AddingVariables.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/AddingVariables/Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [AddingVariables/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | AtEveryPrime | 1 | [AddingVariables/Main](Main.lean) → [AddingVariables/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/AddingVariables/Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [AddingVariables/Main](Main.lean) → [LeafLattices/VariableRestriction](../../ClosedGroupsModuloCusps/LeafLattices/VariableRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

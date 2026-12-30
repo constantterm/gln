@@ -16,17 +16,47 @@ One exit from this directory is [Flag](Flag.lean), imported by [AllFields/Galois
 
 [TorusLocalMinors/Flag](Flag.lean) → [GaloisPoints/TorusMap](../../../AllFields/GaloisPoints/TorusMap.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flag.lean](Flag.lean#L55) at line 55
+## Statement of `mem_tri'`
 
-~~~lean
-theorem exists_flag_deep [IsLocalRing R] (h : IsLocPt b S P) (hx : P.ToTorus b S ι f x) (ht : ∀ j, f (P.t j) ∈ maximalIdeal R)
-~~~
+In this directory, [TorusLocalMinors.Diagonalization](Diagonalization.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderTerm.lean](FirstOrderTerm.lean#L186) at line 186
+- $\lbrace y : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem last [IsLocalRing R] {P : GPt F (n + 1) A} {x : Pt O (S.Tor (n + 2)) R} (h : IsLocPt b S P) (hS : S.IsDeep)
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{ArtinAllFields} . \mathsf{Gal} . \mathsf{tri} \thinspace n \thinspace R \thinspace \mathsf{up} \leftrightarrow \forall i \thinspace k , \mathsf{Out} \thinspace \mathsf{up} \thinspace i \thinspace k \to y \thinspace i \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tri'
+    {y : Mat n R} :
+    y ∈ ArtinAllFields.Gal.tri n R up ↔ ∀ i k, Out up i k → y i k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["Diagonalization"]
+    m2["TorusLocalMinors.Flag"]
+    m3["ParallelLoci.Flag"]
+    m4["TorusMap"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [TorusLocalMinors.Diagonalization](Diagonalization.lean) · [TorusLocalMinors.Flag](Flag.lean) · [ParallelLoci.Flag](../../../AllFields/EveryField/LocalAtP/ParallelLoci/Flag.lean) · [GaloisPoints.TorusMap](../../../AllFields/GaloisPoints/TorusMap.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [TorusLocalMinors/FirstOrderTerm](FirstOrderTerm.lean) → [GaloisPoints/TorusMap](../../../AllFields/GaloisPoints/TorusMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

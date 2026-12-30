@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Commutato
 
 [FreeTorsionModule/Main](Main.lean) → [CommutatorPairing/Duality](../../Curves/CommutatorPairing/Duality.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `free_holds`
 
-~~~lean
-theorem free_holds : PicZeroTorsionFree := by
-~~~
+In this directory, [FreeTorsionModule.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Subgroup.lean](Subgroup.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `PicZeroTorsionFree`.
 
-~~~lean
-theorem subgroup_nonempty_addEquiv_pi_zmod {G : Type} [AddCommGroup G] (H H1 : AddSubgroup G) (l c d : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem free_holds :
+    PicZeroTorsionFree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subgroup"]
+    m1["FreeTorsionModule.Main"]
+    m2["PicardTorsion<br/>FiniteField.Main"]
+    m3["Statement"]
+    m4["Duality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FreeTorsionModule.Subgroup](Subgroup.lean) · [FreeTorsionModule.Main](Main.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) · [UnramifiedCovers.Statement](../../Curves/UnramifiedCovers/Statement.lean) · [CommutatorPairing.Duality](../../Curves/CommutatorPairing/Duality.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [FreeTorsionModule/Main](Main.lean) → [CommutatorPairing/Duality](../../Curves/CommutatorPairing/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

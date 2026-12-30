@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Li
 
 [Perfect/Main](Main.lean) → [LinearSystem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_max`
 
-~~~lean
-theorem exists_isPerfect (dims : M.DimsMultiply) (mul : M.IsMultiplicative) :
-~~~
+In this directory, [Perfect.HarderNarasimhanSlabs](HarderNarasimhanSlabs.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Saturated.lean](Saturated.lean#L185) at line 185
+- $\lbrace x_{0} : L \rbrace$
 
-~~~lean
-theorem isPerfect : (M.restrict (h.subsystem bot top)).IsPerfect :=
-~~~
+- $( h_{0} : \mathsf{fin} \thinspace x_{0} )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{fin} \thinspace x \land \forall y , \mathsf{fin} \thinspace y \to d \thinspace y \le d \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_max
+    {x₀ : L}
+    (h₀ : fin x₀) :
+    ∃ x, fin x ∧ ∀ y, fin y → d y ≤ d x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["HarderNarasimhanSlabs"]
+    m2["NearlySemistable"]
+    m3["Bundle"]
+    m4["Unstable"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ValuedLattice.Basic](../../../../ForMathlib/ValuedLattice/Basic.lean) · [Perfect.HarderNarasimhanSlabs](HarderNarasimhanSlabs.lean) · [Perfect.NearlySemistable](NearlySemistable.lean) · [Ground.Bundle](../../Ground/Bundle.lean) · [Perfect.Unstable](Unstable.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Perfect/Main](Main.lean) → [LinearSystem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

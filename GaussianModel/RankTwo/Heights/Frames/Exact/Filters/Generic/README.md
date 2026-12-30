@@ -16,17 +16,49 @@ One exit from this directory is [BoxCovers](BoxCovers.lean), imported by [Height
 
 [Generic/BoxCovers](BoxCovers.lean) → [CompleteSystems/GenericHullInvariance](../../../../CompleteSystems/GenericHullInvariance.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [BoxCovers.lean](BoxCovers.lean#L133) at line 133
+## Statement of `ratio_neg`
 
-~~~lean
-theorem absorbed_of_pows {𝓕 : Varieties (fun _ : ℕ => Ω) (Fin 2)} {B T κ} {a : Fin 2 → ℝ} (b : 𝓕.Box B a) (a0 : ∀ i, 0 < a i) (t : 𝓕.Over T) (p : ∀ n, 0 < κ n)
-~~~
+In this directory, [Generic.LegChange](LegChange.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuttingBlocks.lean](CuttingBlocks.lean#L79) at line 79
+- $( u )$
 
-~~~lean
-theorem knives_neBot {E : Lin} [Tensor E] {j : SitedFieldEmbedding S.const.lin E} {ℋ : Huge S j} {𝓢 : Surface ℋ.K ℋ.Q.toSample.P} (F : ℋ.Fits 𝓢) (i) : (cuttingBlockFilter 𝓢 i).NeBot := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ratio} \thinspace ( - u ) = ( \mathsf{ratio} \thinspace u )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratio_neg
+    (u) :
+    ratio (-u) = (ratio u)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxCovers"]
+    m1["LegChange"]
+    m2["LangtonLattices"]
+    m3["Absorption"]
+    m4["BoundedLegs"]
+    m5["StableHullDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Generic.BoxCovers](BoxCovers.lean) · [Generic.LegChange](LegChange.lean) · [Exact.LangtonLattices](../../LangtonLattices.lean) · [Frames.Absorption](../../../../../MainComponent/Frames/Absorption.lean) · [Generic.BoundedLegs](BoundedLegs.lean) · [Scaling.StableHullDegrees](../../../../../SignComparison/Twist/Scaling/StableHullDegrees.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Generic/CuttingBlocks](CuttingBlocks.lean) → [Filters/Main](../Main.lean) |
 | CompleteSystems | 1 | [Generic/BoxCovers](BoxCovers.lean) → [CompleteSystems/GenericHullInvariance](../../../../CompleteSystems/GenericHullInvariance.lean) |
 | ComponentFrames.lean | 1 | [Generic/BoundedLegs](BoundedLegs.lean) → [Filters/ComponentFrames](../ComponentFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [FixedLattice/Main](Main.lean) → [Shtukas/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `algebraMap_apply`
 
-~~~lean
-theorem HeightedPlaceSystem.hasSpeed [StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws] (W : HeightedPlaceSystem) [W.HasShtukas] [W.HasLang] : W.HasSpeed where
-~~~
+In this directory, [FixedLattice.Polynomials](Polynomials.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusWeightBound.lean](FrobeniusWeightBound.lean#L69) at line 69
+- $( m : \mathsf{Zm} \thinspace I )$
 
-~~~lean
-theorem frob_bdd (h : HasWeight V tr d w) (hs : ∀ i, 0 < s i) (hY : W.LowLattice Y s) (hp : Good V p)
-~~~
+- $( i : I )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace ( \mathsf{Zm} \thinspace I ) \thinspace ( I \to A ) \thinspace m \thinspace i = ( m . 1 \thinspace i : A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_apply
+    (m : Zm I)
+    (i : I) :
+    algebraMap (Zm I) (I → A) m i = (m.1 i : A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Size"]
+    m1["Polynomials"]
+    m2["IdempotentRank"]
+    m3["Main"]
+    m4["FrobeniusRing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Basic.Size](../Basic/Size.lean) · [FixedLattice.Polynomials](Polynomials.lean) · [FixedLattice.IdempotentRank](IdempotentRank.lean) · [Points.Main](../Gluing/Points/Main.lean) · [FixedLattice.FrobeniusRing](FrobeniusRing.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Abelian | 4 | [FixedLattice/OrdinaryFrobenius](OrdinaryFrobenius.lean) → [ReferenceVariety/Scalars](../Abelian/ReferenceVariety/Scalars.lean) |
 | Positivity | 2 | [FixedLattice/FrobeniusWeightBound](FrobeniusWeightBound.lean) → [LinearForms/FrobeniusAdjoint](../Positivity/Period/LinearForms/FrobeniusAdjoint.lean) |
 | Main.lean | 1 | [FixedLattice/Main](Main.lean) → [Shtukas/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

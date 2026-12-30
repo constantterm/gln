@@ -16,17 +16,49 @@ One exit from this directory is [KernelCochain](KernelCochain.lean), imported by
 
 [KernelFaces/KernelCochain](KernelCochain.lean) → [ThetaZeta/TwistedClassFunction](../../../../AllFieldsProofs/Operators/ThetaZeta/TwistedClassFunction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelCochain.lean](KernelCochain.lean#L233) at line 233
+## Statement of `move_invOn`
 
-~~~lean
-theorem toKer_exact (h : (site p j k N χ (wild p K)).IsCochain c) (h' : (site p j k N χ (wild p K)).IsCochain c') (e : (site p j k N χ (wild p K)).IsExact (c - c')) :
-~~~
+In this directory, [KernelFaces.KernelCochain](KernelCochain.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockMatrices.lean](BlockMatrices.lean#L181) at line 181
+- $\lbrace \gamma \rbrace$
 
-~~~lean
-theorem origin_mul_eq_add (l) : org X (γ * δ) (mvL X γ l) = org X γ (mvL X γ l) + ad (lin X γ) (org X δ l) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{move} \thinspace T \thinspace \gamma \thinspace y \in \mathsf{invOn} \thinspace N \thinspace S \leftrightarrow y \in \mathsf{invOn} \thinspace N \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_invOn
+    {γ} :
+    move T γ y ∈ invOn N S ↔ y ∈ invOn N S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousTrace"]
+    m1["KernelCochain"]
+    m2["ThetaDefs"]
+    m3["ZetaLattices"]
+    m4["VertexSupports"]
+    m5["TwistedClassFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelFaces.ContinuousTrace](ContinuousTrace.lean) · [KernelFaces.KernelCochain](KernelCochain.lean) · [Operators.ThetaDefs](../ThetaDefs.lean) · [OrdinaryChains.ZetaLattices](../../../Complexes/OrdinaryChains/ZetaLattices.lean) · [KernelFaces.VertexSupports](VertexSupports.lean) · [ThetaZeta.TwistedClassFunction](../../../../AllFieldsProofs/Operators/ThetaZeta/TwistedClassFunction.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzKernel | 2 | [KernelFaces/BlockMatrices](BlockMatrices.lean) → [KatzKernel/FaceCoordinates](../KatzKernel/FaceCoordinates.lean) |
 | EulerCycles | 1 | [KernelFaces/KernelCochain](KernelCochain.lean) → [ZetaCorrespondence/NonsmoothFunctions](../EulerCycles/ZetaCorrespondence/NonsmoothFunctions.lean) |
 | FaceKernel.lean | 1 | [KernelFaces/Main](Main.lean) → [Operators/FaceKernel](../FaceKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

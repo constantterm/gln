@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Finite
 
 [SurfaceProPGroup/Statement](Statement.lean) → [LimitSections/UnramifiedLimit](../LimitSections/UnramifiedLimit.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `pencilMatrix_neg`
 
-~~~lean
-def ThmCPure : Prop :=
-~~~
+In this directory, [SurfaceProPGroup.PencilDerivations](PencilDerivations.lean#L191) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromRankThree.lean](FromRankThree.lean#L8) at line 8
+- $( a : \mathsf{Fin} \thinspace 2 \to \mathbb{Z} )$
 
-~~~lean
-theorem pure_group_theorem_of_rank_three : PureGroupTheoremOfRankThree := DeviationSymbols.pureGroupTheoremOfRankThree_of_pencil_constants padicPencilConstants_holds conjugationGeneratorCondition_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{Mx} \thinspace \mathsf{A0} \thinspace \mathsf{A1} \thinspace ( - a ) = - \mathsf{Mx} \thinspace \mathsf{A0} \thinspace \mathsf{A1} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pencilMatrix_neg
+    (a : Fin 2 → ℤ) :
+    Mx A0 A1 (-a) = - Mx A0 A1 a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation<br/>GeneratorsStatement"]
+    m1["PencilDerivations"]
+    m2["PencilConstantsStatement"]
+    m3["PadicApproximation"]
+    m4["CompactnessReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SurfaceProPGroup.ConjugationGeneratorsStatement](ConjugationGeneratorsStatement.lean) · [SurfaceProPGroup.PencilDerivations](PencilDerivations.lean) · [SurfaceProPGroup.PencilConstantsStatement](PencilConstantsStatement.lean) · [SurfaceProPGroup.PadicApproximation](PadicApproximation.lean) · [SurfaceProPGroup.CompactnessReduction](CompactnessReduction.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 2 | [SurfaceProPGroup/FromRankThree](FromRankThree.lean) → [MainTheorem/FromArithmeticStage](../MainTheorem/FromArithmeticStage.lean) |
 | LimitSections | 1 | [SurfaceProPGroup/Statement](Statement.lean) → [LimitSections/UnramifiedLimit](../LimitSections/UnramifiedLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

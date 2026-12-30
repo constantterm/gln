@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Galois
 
 [FramedLifting/Main](Main.lean) → [GaloisPoints/FramedLifting](../FramedLifting.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `exists_cocycle`
 
-~~~lean
-theorem exists_approx {T : F.Lev} (le : S ≤ T) (fresh : ∀ w ∈ T.primes \ S.primes, Fresh w S) {a e : ℕ} (he : a < e)
-~~~
+In this directory, [FramedLifting.UnramifiedCochains](UnramifiedCochains.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCochains.lean](UnramifiedCochains.lean#L77) at line 77
+- $\lbrace e : M \rbrace$
 
-~~~lean
-theorem of_orth {a : ℕ} {ρ' : Representation ℤ F.G (M →+ ZMod (p ^ a))} (hB : IsDual ρ ρ' AddMonoidHom.eval) {y}
-~~~
+- $( \mathsf{he} : \rho \thinspace ( \mathsf{frob} \thinspace w ) \thinspace e = e )$
+
+The conclusion is
+
+$$
+\exists h \in \mathsf{Z1} \thinspace \rho \thinspace w . \mathsf{place} . D , h \thinspace ( \mathsf{tau} \thinspace w ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cocycle
+    {e : M}
+    (he : ρ (frob w) e = e) :
+    ∃ h ∈ Z1 ρ w.place.D, h (tau w) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocallyConstantCochains"]
+    m1["UnramifiedCochains"]
+    m2["LargeLevels"]
+    m3["Lemmas"]
+    m4["ObstructionAnnihilation"]
+    m5["TwistedArtinianLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FramedLifting.LocallyConstantCochains](LocallyConstantCochains.lean) · [FramedLifting.UnramifiedCochains](UnramifiedCochains.lean) · [GaloisPoints.LargeLevels](../LargeLevels.lean) · [Monodromy.Lemmas](../../Monodromy/Lemmas.lean) · [FramedLifting.ObstructionAnnihilation](ObstructionAnnihilation.lean) · [ObstructionVanishing.TwistedArtinianLift](../../../AllFieldsProofs/RankInduction/ObstructionVanishing/TwistedArtinianLift.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 9 | [FramedLifting/LocallyConstantCochains](LocallyConstantCochains.lean) → [Smoothness/SelmerAnnihilator](../../EveryField/LocalAtP/ParallelSolutions/Smoothness/SelmerAnnihilator.lean) |
 | FramedLifting.lean | 1 | [FramedLifting/Main](Main.lean) → [GaloisPoints/FramedLifting](../FramedLifting.lean) |
 | PadicFamilies | 1 | [FramedLifting/LocallyConstantCochains](LocallyConstantCochains.lean) → [Obstruction/AuxiliaryPrimes](../../PadicFamilies/Soluble/Obstruction/AuxiliaryPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

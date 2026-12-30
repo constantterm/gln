@@ -16,17 +16,46 @@ One exit from this directory is [LefschetzNumber](LefschetzNumber.lean), importe
 
 [EulerPoincareKernels/LefschetzNumber](LefschetzNumber.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LefschetzNumber.lean](LefschetzNumber.lean#L198) at line 198
+## Statement of `ex_lam`
 
-~~~lean
-theorem eulerPoincare_lefschetz_one : EulerPoincareLefschetz := by
-~~~
+In this directory, [EulerPoincareKernels.LocalCalculus](LocalCalculus.lean#L375) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConeHomotopy.lean](ConeHomotopy.lean#L887) at line 887
+The conclusion is
 
-~~~lean
-theorem eulerPoincare_homotopy : ∀ N, EulerPoincareHomotopy (N := N) := fun N δ _ _ w μ hμ => by
-~~~
+$$
+\exists l : A \to L [ \mathbb{R} ] \thinspace \iota \to \mathbb{R} , \forall i , l \thinspace ( S . Y \thinspace i ) = \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_lam :
+    ∃ l : A →L[ℝ] ι → ℝ, ∀ i, l (S.Y i) = Pi.single i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalCalculus"]
+    m2["HilbertStatement"]
+    m3["ShortNames"]
+    m4["ChainDefect"]
+    m5["ModulusOfContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerPoincareKernels.Defs](Defs.lean) · [EulerPoincareKernels.LocalCalculus](LocalCalculus.lean) · [UnitaryRepresentations.HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [EulerPoincareKernels.ChainDefect](ChainDefect.lean) · [GelfandInvariants.ModulusOfContinuity](../GelfandInvariants/ModulusOfContinuity.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainMapKernels | 9 | [EulerPoincareKernels/Differentials](Differentials.lean) → [ChainMapKernels/Convolution](../ChainMapKernels/Convolution.lean) |
 | ArtinConjecture | 5 | [EulerPoincareKernels/Defs](Defs.lean) → [CentralContraction/HorizontalForms](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CentralContraction/HorizontalForms.lean) |
 | ComplexGLnCohomology | 4 | [EulerPoincareKernels/LocalCalculus](LocalCalculus.lean) → [ComplexGLnCohomology/CasimirTensors](../ComplexGLnCohomology/CasimirTensors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Steinberg](Steinberg.lean), imported by [LocalF
 
 [TensorProductLifting/Steinberg](Steinberg.lean) → [WeilGroup/NilpotentExpLog](../../LocalFields/WeilGroup/NilpotentExpLog.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steinberg.lean](Steinberg.lean#L157) at line 157
+## Statement of `Three.inj`
 
-~~~lean
-theorem steinberg_of_simB₂ (hm : 1 ≤ m) (C : W.GaloisRepCompatibility) (T : W.AutomorphyTheorems) (L : MaassForm.ExplicitHypotheses.CitedLocalFacts W) (hG : SteinbergDeformationData W) :
-~~~
+In this directory, [TensorProductLifting.ChainOfCongruences](ChainOfCongruences.lean#L1033) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DescentStep.lean](DescentStep.lean#L12) at line 12
+$$
+( \mathsf{th} : \mathsf{Three} \thinspace c \thinspace k \thinspace D \thinspace A \thinspace B \thinspace C \thinspace w \thinspace q \thinspace t \thinspace t^{\prime} \thinspace \theta \thinspace \theta^{\prime} \thinspace b )
+$$
 
-~~~lean
-theorem ChainHypotheses.tt' (X : ChainHypotheses) (a : AutomorphicTensorProduct.WeakProductFinitePlacesNonunitary) (b : AutomorphicTensorProduct.SupportCharsFromGamma) (p : BaseChangeAndInduction.PatchI…
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace j , q \thinspace i = q \thinspace j \to i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Three.inj
+    (th : Three c k D A B C w q t t' θ θ' b) :
+    ∀ i j, q i = q j → i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleFactors"]
+    m1["ChainOfCongruences"]
+    m2["MemLp"]
+    m3["DescentStep"]
+    m4["ConjugationInvariance"]
+    m5["CharacterKernelField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProductLifting.IrreducibleFactors](IrreducibleFactors.lean) · [TensorProductLifting.ChainOfCongruences](ChainOfCongruences.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TensorProductLifting.DescentStep](DescentStep.lean) · [SingleFactorLifting.ConjugationInvariance](../SingleFactorLifting/ConjugationInvariance.lean) · [PreliminaryField.CharacterKernelField](../../../../Reciprocity/RegularWeight/GaloisRepresentations/PreliminaryField/CharacterKernelField.lean)
 
 ## Files here
 
@@ -88,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleFactorLifting | 11 | [TensorProductLifting/ChainOfCongruences](ChainOfCongruences.lean) → [SingleFactorLifting/ConjugationInvariance](../SingleFactorLifting/ConjugationInvariance.lean) |
 | EllipticCurves | 10 | [TensorProductLifting/IrreducibleFactors](IrreducibleFactors.lean) → [LocalGlobalCompatibility/FrobeniusRoots](../../EllipticCurves/LocalGlobalCompatibility/FrobeniusRoots.lean) |
 | Assembly | 9 | [TensorProductLifting/BaseCase](BaseCase.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

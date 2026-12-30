@@ -16,11 +16,45 @@ One exit from this directory is [ProductFormula](ProductFormula.lean), imported 
 
 [Elliptic/ProductFormula](ProductFormula.lean) → [Curves/Main](../../Abelian/Curves/Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductFormula.lean](ProductFormula.lean#L144) at line 144
+## Statement of `exists_integral`
 
-~~~lean
-theorem integral_posLog_le (a : Qbar) : ∫ v : AlgebraicPrime, log⁺ (v.abs a) ≤ absLogHeight₁ a := by
-~~~
+In this directory, [Elliptic.ProductFormula](ProductFormula.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : \mathsf{Qbar} )$
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace \mathbb{N} , \forall v : \mathsf{AlgebraicPrime} , v . p \notin S \to v . \mathsf{abs} \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_integral
+    (a : Qbar) :
+    ∃ S : Finset ℕ, ∀ v : AlgebraicPrime, v.p ∉ S → v.abs a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitePrimes"]
+    m1["ProductFormula"]
+    m2["Main"]
+    m3["WeightOneOccurrence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Curves.InfinitePrimes](../../Abelian/Curves/InfinitePrimes.lean) · [Elliptic.ProductFormula](ProductFormula.lean) · [Curves.Main](../../Abelian/Curves/Main.lean) · [Abelian.WeightOneOccurrence](../../Abelian/WeightOneOccurrence.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Abelian | 1 | [Elliptic/ProductFormula](ProductFormula.lean) → [Curves/Main](../../Abelian/Curves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

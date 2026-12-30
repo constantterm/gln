@@ -16,17 +16,52 @@ One exit from this directory is [Lifts](Lifts.lean), imported by [AutomorphicFor
 
 [Towers/Lifts](Lifts.lean) → [InfinitePlaces/FromEveryForm](../InfinitePlaces/FromEveryForm.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lifts.lean](Lifts.lean#L72) at line 72
+## Statement of `mem_T`
 
-~~~lean
-theorem joinLifts_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinLifts :=
-~~~
+In this directory, [Towers.Induction](Induction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L88) at line 88
+- $\lbrace w : \mathsf{Place} \thinspace k \rbrace$
 
-~~~lean
-theorem s_ind : St_ind := by
-~~~
+- $\lbrace p : \mathsf{Place} \thinspace \mathbb{Q} \rbrace$
+
+Here $\mathbf{N1}$ denotes `ResidueFieldSize`.
+
+The conclusion is
+
+$$
+w \in T \thinspace k \thinspace p \leftrightarrow \mathbf{N1} \thinspace w = \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_T
+    {w : Place k}
+    {p : Place ℚ} :
+    w ∈ T k p ↔ ResidueFieldSize w = ResidueFieldSize p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Induction"]
+    m2["Main"]
+    m3["InducedTraces"]
+    m4["ExactBaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Towers.Defs](Defs.lean) · [Towers.Induction](Induction.lean) · [Towers.Main](Main.lean) · [InfinitePlaces.InducedTraces](../../RealGroups/InfinitePlaces/InducedTraces.lean) · [AllNumberFields.ExactBaseChange](../../Statements/AllNumberFields/ExactBaseChange.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [Towers/Induction](Induction.lean) → [InfinitePlaces/InducedTraces](../../RealGroups/InfinitePlaces/InducedTraces.lean) |
 | CompactGroupLifts | 1 | [Towers/Lifts](Lifts.lean) → [CompactGroupLifts/Assembly](../CompactGroupLifts/Assembly.lean) |
 | InfinitePlaces | 1 | [Towers/Lifts](Lifts.lean) → [InfinitePlaces/FromEveryForm](../InfinitePlaces/FromEveryForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

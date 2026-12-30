@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/EveryF
 
 [Assembly/Main](Main.lean) → [EveryField/Assembly](../Assembly.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `re_of_has`
 
-~~~lean
-theorem main (P : Proportion) : EF.Head :=
-~~~
+In this directory, [Assembly.UnramifiedCharacters](UnramifiedCharacters.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L5) at line 5
+- $\lbrace V : \mathsf{WD} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-def HypAt (K₀ : DworkFamily.St.Fld) (p : ℕ) (Z : Finset ℕ) : Prop :=
-~~~
+- $\lbrace t \rbrace$
+
+- $( b : \mathsf{Bdd} \thinspace V )$
+
+- $( h : \mathsf{Has} \thinspace V \thinspace t )$
+
+The conclusion is
+
+$$
+t . \mathsf{re} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_of_has
+    {V : WD x n}
+    {t}
+    (b : Bdd V)
+    (h : Has V t) :
+    t.re = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomSpaces"]
+    m1["UnramifiedCharacters"]
+    m2["TensorFactor"]
+    m3["Main"]
+    m4["BoundedInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilDeligne.HomSpaces](../../../GaloisFields/GaloisRepresentations/WeilDeligne/HomSpaces.lean) · [Assembly.UnramifiedCharacters](UnramifiedCharacters.lean) · [SolvableTowerCompatibility.TensorFactor](../../../GaloisFields/AutomorphicForms/SolvableTowerCompatibility/TensorFactor.lean) · [BoundedParameters.Main](../../../GaloisFields/GaloisRepresentations/BoundedParameters/Main.lean) · [Assembly.BoundedInduction](BoundedInduction.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [Assembly/Main](Main.lean) → [EveryField/Assembly](../Assembly.lean) |
 | Automorphy | 1 | [Assembly/Statement](Statement.lean) → [Automorphy/Proportion](../Automorphy/Proportion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [RootsFieldCardinality](RootsFieldCardinality.le
 
 [KummerReadings/RootsFieldCardinality](RootsFieldCardinality.lean) → [LevelTransport/Reduction](../../FundamentalGroups/LevelTransport/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsFieldCardinality.lean](RootsFieldCardinality.lean#L24) at line 24
+## Statement of `add_ev`
 
-~~~lean
-theorem card_rootsField_eq_pow [CharP D.Om p] (hl : l.Prime) (hpl : p ≠ l) (b : ℕ) :
-~~~
+In this directory, [KummerReadings.FunctionModule](FunctionModule.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L229) at line 229
+- $( f \thinspace g : \mathbf{N1} \thinspace Q \thinspace r )$
 
-~~~lean
-theorem degreeCompCongrOverFields_of (h3 : ProRWitnessOverFields) : DegreeCompCongrOverFields := by
-~~~
+- $( x : Q )$
+
+Here $\mathbf{N1}$ denotes `ZModValuedFunctions`.
+
+The conclusion is
+
+$$
+( f + g ) . \mathsf{ev} \thinspace x = f . \mathsf{ev} \thinspace x + g . \mathsf{ev} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_ev
+    (f g : ZModValuedFunctions Q r)
+    (x : Q) :
+    (f + g).ev x = f.ev x + g.ev x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionModule"]
+    m1["AbstractTwoReadings"]
+    m2["Equivariance"]
+    m3["Main"]
+    m4["SecondReading"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[KummerReadings.FunctionModule](FunctionModule.lean) · [KummerReadings.AbstractTwoReadings](AbstractTwoReadings.lean) · [KummerReadings.Equivariance](Equivariance.lean) · [KummerReadings.Main](Main.lean) · [KummerReadings.SecondReading](SecondReading.lean)
 
 ## Files here
 
@@ -77,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [KummerReadings/Main](Main.lean) → [PlacesAndCharacters/Part02](../../Assembly/PlacesAndCharacters/Part02.lean) |
 | FundamentalGroups | 1 | [KummerReadings/RootsFieldCardinality](RootsFieldCardinality.lean) → [LevelTransport/Reduction](../../FundamentalGroups/LevelTransport/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

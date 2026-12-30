@@ -16,17 +16,53 @@ One exit from this directory is [Tensor](Tensor.lean), imported by [AllRanks/Var
 
 [Packing/Tensor](Tensor.lean) → [Variety/Ultrapowers](../../../AllRanks/Variety/Ultrapowers.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tensor.lean](Tensor.lean#L77) at line 77
+## Statement of `lies_iff`
 
-~~~lean
-theorem rk_pack {e : A} (P : Packing e ι) (Q : Packing e κ) (h : e ⫫ a) : rkOf (pack P Q a) = rkOf e * rk a := by
-~~~
+In this directory, [Packing.Basic](Basic.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L116) at line 116
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem exists_scalar {A : Type} [NRing A] {α : Type*} [Countable α] (c : k →ᵣ A) (a : α → Matrix ι ι A) :
-~~~
+- $[ \mathsf{Finite} \thinspace \kappa ]$
+
+- $\lbrace S \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace a \leftrightarrow \forall i \thinspace j , \mathsf{Lies} \thinspace S \thinspace ( a \thinspace i \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    [Finite ι]
+    [Finite κ]
+    {S} :
+    Lies S a ↔ ∀ i j, Lies S (a i j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length.Defs"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Operator"]
+    m4["Matrix.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Length.Defs](../Defs.lean) · [Packing.Basic](Basic.lean) · [HiddenLength.Main](../../GlobalCurve/Cover/HiddenLength/Main.lean) · [Rank.Operator](../Rank/Operator.lean) · [Matrix.Defs](../Matrix/Defs.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Packing/Main](Main.lean) → [InfinitePlaces/GenericRanks](../../../Arakelov/InfinitePlaces/GenericRanks.lean) |
 | GlobalCurve | 1 | [Packing/Basic](Basic.lean) → [HiddenLength/Main](../../GlobalCurve/Cover/HiddenLength/Main.lean) |
 | Level | 1 | [Packing/Theorems](Theorems.lean) → [Level/FiniteModules](../Level/FiniteModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

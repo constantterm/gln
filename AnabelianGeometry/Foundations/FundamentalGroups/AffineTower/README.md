@@ -16,17 +16,70 @@ One exit from this directory is [QuotientsRegularOffPlace](QuotientsRegularOffPl
 
 [AffineTower/QuotientsRegularOffPlace](QuotientsRegularOffPlace.lean) → [ZeroDivisorDegree/LowerBound](../../Curves/ZeroDivisorDegree/LowerBound.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientsRegularOffPlace.lean](QuotientsRegularOffPlace.lean#L30) at line 30
+## Statement of `memW`
 
-~~~lean
-theorem core {k L T : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L] [Field T] [Algebra L T]
-~~~
+In this directory, [AffineTower.QuotientsRegularOffPlace](QuotientsRegularOffPlace.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinSystemsInertia.lean](ArtinSystemsInertia.lean#L52) at line 52
+- $\lbrace R \thinspace T : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem artin_system_of_open_map : ArtinSystemOfOpenMap := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{Field} \thinspace T ]$
+
+- $[ \mathsf{Algebra} \thinspace R \thinspace T ]$
+
+- $( W : \mathbf{N1} \thinspace T )$
+
+- $( \mathsf{hR} : \forall r : R , \mathsf{algebraMap} \thinspace R \thinspace T \thinspace r \in W )$
+
+- $\lbrace x : T \rbrace$
+
+- $( \mathsf{hx} : \mathsf{IsIntegral} \thinspace R \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memW
+    {R T : Type}
+    [CommRing R]
+    [Field T]
+    [Algebra R T]
+    (W : ValuationSubring T)
+    (hR : ∀ r : R, algebraMap R T r ∈ W)
+    {x : T}
+    (hx : IsIntegral R x) :
+    x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOverRational"]
+    m1["QuotientsRegularOffPlace"]
+    m2["FunctionWithOnePole"]
+    m3["EqualFieldAutomorphisms"]
+    m4["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldBasics.FiniteOverRational](../../FieldTheory/FunctionFieldBasics/FiniteOverRational.lean) · [AffineTower.QuotientsRegularOffPlace](QuotientsRegularOffPlace.lean) · [AbsoluteProL.FunctionWithOnePole](../AbsoluteProL/FunctionWithOnePole.lean) · [ConstantExtension.EqualFieldAutomorphisms](../../Curves/ConstantExtension/EqualFieldAutomorphisms.lean) · [ZeroDivisorDegree.LowerBound](../../Curves/ZeroDivisorDegree/LowerBound.lean)
 
 ## Files here
 
@@ -64,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrimeToPHomForm | 2 | [AffineTower/FiniteFieldReduction](FiniteFieldReduction.lean) → [PrimeToPHomForm/Frame](../PrimeToPHomForm/Frame.lean) |
 | Curves | 1 | [AffineTower/QuotientsRegularOffPlace](QuotientsRegularOffPlace.lean) → [ZeroDivisorDegree/LowerBound](../../Curves/ZeroDivisorDegree/LowerBound.lean) |
 | Valuations | 1 | [AffineTower/ArtinSystemsInertia](ArtinSystemsInertia.lean) → [FrobeniusElements/LeastDegree](../../Valuations/FrobeniusElements/LeastDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

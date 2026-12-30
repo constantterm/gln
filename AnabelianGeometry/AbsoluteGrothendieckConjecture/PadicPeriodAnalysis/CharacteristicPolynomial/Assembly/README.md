@@ -16,17 +16,47 @@ One exit from this directory is [FromIntermediateRadius](FromIntermediateRadius.
 
 [Assembly/FromIntermediateRadius](FromIntermediateRadius.lean) → [MainTheorems/Splitting](../../../LeafBundles/MainTheorems/Splitting.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromIntermediateRadius.lean](FromIntermediateRadius.lean#L8) at line 8
+## Statement of `charPolyBoundTheorem_of_stableBasisPairRadiusChange`
 
-~~~lean
-theorem charPolyBoundTheorem_of_intermediatePolyradiusData (hmid : intermediatePolyradiusData) (hmix : radiusChangeSameOperator) : charPolyBoundTheorem :=
-~~~
+In this directory, [Assembly.FromRadiusChange](FromRadiusChange.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromCoefficients.lean](FromCoefficients.lean#L8) at line 8
+- $( \mathsf{hdp} : \mathbf{N1} )$
 
-~~~lean
-theorem charPolyBoundTheorem_of_charpolyApprox (hCD : charpolyApproxCompatibleRadii) : charPolyBoundTheorem :=
-~~~
+Here $\mathbf{N1}$ denotes `stableBasisPairRadiusChange`, $\mathbf{N2}$ denotes `charPolyBoundTheorem`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charPolyBoundTheorem_of_stableBasisPairRadiusChange
+    (hdp : stableBasisPairRadiusChange) :
+    charPolyBoundTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conditional"]
+    m1["FromRadiusChange"]
+    m2["Main"]
+    m3["SplittingTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Assembly.Conditional](Conditional.lean) · [Assembly.FromRadiusChange](FromRadiusChange.lean) · [LatticeDescent.Main](../LatticeDescent/Main.lean) · [Splitting.SplittingTheorem](../../Splitting/SplittingTheorem.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equivariance | 1 | [Assembly/Main](Main.lean) → [Equivariance/GaussPointAction](../Equivariance/GaussPointAction.lean) |
 | LeafBundles | 1 | [Assembly/FromIntermediateRadius](FromIntermediateRadius.lean) → [MainTheorems/Splitting](../../../LeafBundles/MainTheorems/Splitting.lean) |
 | StableLattice | 1 | [Assembly/Main](Main.lean) → [StableLattice/PowerDecay](../StableLattice/PowerDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

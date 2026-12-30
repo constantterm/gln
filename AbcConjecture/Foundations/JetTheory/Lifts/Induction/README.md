@@ -16,17 +16,50 @@ One exit from this directory is [ClippedMean](ClippedMean.lean), imported by [Je
 
 [Induction/ClippedMean](ClippedMean.lean) → [Lifts/Induction](../Induction.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClippedMean.lean](ClippedMean.lean#L123) at line 123
+## Statement of `exists_name_ne`
 
-~~~lean
-theorem five {j : ℕ} (hj : j < n) (a' : ℕ) :
-~~~
+In this directory, [Induction.Sizes](Sizes.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Periodicity.lean](Periodicity.lean#L146) at line 146
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem two {j : ℕ} (hj : j < n) (a' : ℕ) :
-~~~
+- $( m : \mathsf{Name} )$
+
+The conclusion is
+
+$$
+\exists l , m \ne \mathsf{nm} \thinspace q \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_name_ne
+    (q : ℕ)
+    (m : Name) :
+    ∃ l, m ≠ nm q l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Sizes"]
+    m2["Induction.Basic"]
+    m3["IterationRoundSucc"]
+    m4["Chain.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.Variables](../Variables.lean) · [Induction.Sizes](Sizes.lean) · [Induction.Basic](Basic.lean) · [Lifts.IterationRoundSucc](../../../../NumberFields/HeightInequalities/Lifts/IterationRoundSucc.lean) · [Chain.Basic](../../../../NumberFields/Effective/LiftsAtScale/Chain/Basic.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 19 | [Induction/BaseCase](BaseCase.lean) → [Chain/Part01](../../../../NumberFields/Effective/LiftsAtScale/Chain/Part01.lean) |
 | Induction.lean | 2 | [Induction/ClippedMean](ClippedMean.lean) → [Lifts/Induction](../Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

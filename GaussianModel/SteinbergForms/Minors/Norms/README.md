@@ -16,17 +16,47 @@ One exit from this directory is [DeterminantOneNorms](DeterminantOneNorms.lean),
 
 [Norms/DeterminantOneNorms](DeterminantOneNorms.lean) → [Cocycle/FlagChoices](../Cocycle/FlagChoices.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantOneNorms.lean](DeterminantOneNorms.lean#L214) at line 214
+## Statement of `exists_eq`
 
-~~~lean
-theorem root (i) : IsLogPiecewiseLinear B fun x => root (Minors.joint (y x) (z x)) i :=
-~~~
+In this directory, [Norms.FlagQuotientNorms](FlagQuotientNorms.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagQuotientNorms.lean](FlagQuotientNorms.lean#L100) at line 100
+- $( i )$
 
-~~~lean
-theorem exists_perm (σ : SL(m + 1, ℚ_[ℓ])) {N'} (k : IsNorm D N') (e : ∀ a, N' a = N (a ᵥ* σ.1)) :
-~~~
+The conclusion is
+
+$$
+\exists a \in \mathsf{pivots} \thinspace i , N \thinspace a = \mathsf{root} \thinspace N \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (i) :
+    ∃ a ∈ pivots i, N a = root N i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardChamber"]
+    m1["FlagQuotientNorms"]
+    m2["DeterminantOneNorms"]
+    m3["FlagChoices"]
+    m4["ComponentRing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Minors.StandardChamber](../StandardChamber.lean) · [Norms.FlagQuotientNorms](FlagQuotientNorms.lean) · [Norms.DeterminantOneNorms](DeterminantOneNorms.lean) · [Cocycle.FlagChoices](../Cocycle/FlagChoices.lean) · [Nets.ComponentRing](../Nets/ComponentRing.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cocycle | 1 | [Norms/DeterminantOneNorms](DeterminantOneNorms.lean) → [Cocycle/FlagChoices](../Cocycle/FlagChoices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

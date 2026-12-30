@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [KummerBounds/Main](Main.lean) → [Ultraproduct/LimitLayers](../../Assembly/Ultraproduct/LimitLayers.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `max_zero_neg_mul`
 
-~~~lean
-theorem uniformLayerBounds_holds : UniformLayerBounds := by
-~~~
+In this directory, [KummerBounds.RootDegree](RootDegree.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseLayer.lean](BaseLayer.lean#L42) at line 42
+- $\lbrace c \thinspace d : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem layerSatisfiesBounds_zero {K F E : Type} [Field K] [Field F] [Algebra K F] [Field E] [Algebra F E] {l : ℕ}
-~~~
+- $( \mathsf{hc} : 0 \le c )$
+
+The conclusion is
+
+$$
+\mathsf{max} \thinspace 0 \thinspace ( - ( c \cdot d ) ) = c \cdot \mathsf{max} \thinspace 0 \thinspace ( - d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_zero_neg_mul
+    {c d : ℤ}
+    (hc : 0 ≤ c) :
+    max 0 (-(c * d)) = c * max 0 (-d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeModPowers"]
+    m1["RootDegree"]
+    m2["IntermediateField"]
+    m3["GaloisGenerator"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerBounds.DegreeModPowers](DegreeModPowers.lean) · [KummerBounds.RootDegree](RootDegree.lean) · [KummerBounds.IntermediateField](IntermediateField.lean) · [TowerGenus.GaloisGenerator](../TowerGenus/GaloisGenerator.lean) · [KummerBounds.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [KummerBounds/BaseLayer](BaseLayer.lean) → [ReductionGenusBound/OneFunctionField](../../Curves/ReductionGenusBound/OneFunctionField.lean) |
 | KummerCriterion | 1 | [KummerBounds/Main](Main.lean) → [KummerCriterion/PlaceTransfer](../KummerCriterion/PlaceTransfer.lean) |
 | LayerDegree | 1 | [KummerBounds/Main](Main.lean) → [LayerDegree/Main](../LayerDegree/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

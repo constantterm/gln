@@ -16,17 +16,49 @@ One exit from this directory is [SeriesValues](SeriesValues.lean), imported by [
 
 [Rows/SeriesValues](SeriesValues.lean) → [SeriesCocycles/BoundedTraces](../SeriesCocycles/BoundedTraces.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeriesValues.lean](SeriesValues.lean#L96) at line 96
+## Statement of `symplecticForm_add_right₂`
 
-~~~lean
-theorem HasSeriesValuesNearZero.eq {f f' : ℂ_[p]⟦X⟧} {g g'} (H : HasSeriesValuesNearZero f g) (H' : HasSeriesValuesNearZero f' g') (e : ∀ z : ℂ_[p], ‖z‖ < (p : ℝ)⁻¹ → g z = g' z) : f = f' := by
-~~~
+In this directory, [Rows.SeriesValues](SeriesValues.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedZeros.lean](FixedZeros.lean#L29) at line 29
+- $( u \thinspace v \thinspace w : \mathsf{Ix} \thinspace h \to R )$
 
-~~~lean
-theorem lp_R2 : W0 → CocyclesWithGivenValues → FieldNaturality → CornerIsLinearForm → GG → ZeroOrderStatement → ReductionRowsStatement → R2 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sy} \thinspace u \thinspace ( v + w ) = \mathsf{sy} \thinspace u \thinspace v + \mathsf{sy} \thinspace u \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symplecticForm_add_right₂
+    (u v w : Ix h → R) :
+    sy u (v + w) = sy u v + sy u w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesCocycleStatements"]
+    m1["SeriesValues"]
+    m2["DominantCoefficient"]
+    m3["Analyticity"]
+    m4["LinePoint"]
+    m5["BoundedTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.SeriesCocycleStatements](../Assembly/SeriesCocycleStatements.lean) · [Rows.SeriesValues](SeriesValues.lean) · [SeriesGrowth.DominantCoefficient](../../SeriesGrowth/DominantCoefficient.lean) · [Rows.Analyticity](Analyticity.lean) · [Rows.LinePoint](LinePoint.lean) · [SeriesCocycles.BoundedTraces](../SeriesCocycles/BoundedTraces.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OnePuncture | 2 | [Rows/Reduction](Reduction.lean) → [Commutant/GrowthBound](../../OnePuncture/Commutant/GrowthBound.lean) |
 | Inertia | 1 | [Rows/FixedZeros](FixedZeros.lean) → [Inertia/InertiaFieldParameter](../Inertia/InertiaFieldParameter.lean) |
 | SeriesCocycles | 1 | [Rows/SeriesValues](SeriesValues.lean) → [SeriesCocycles/BoundedTraces](../SeriesCocycles/BoundedTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

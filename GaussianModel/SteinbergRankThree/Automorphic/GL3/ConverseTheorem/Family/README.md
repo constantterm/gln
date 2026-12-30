@@ -16,17 +16,51 @@ One exit from this directory is [Haar](Haar.lean), imported by [Correspondence/C
 
 [Family/Haar](Haar.lean) → [ConverseTheorem/RankOne](../../../../../FormsAsCovers/Correspondence/ConverseTheorem/RankOne.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SpectralSide/CuspidalSpace.lean](SpectralSide/CuspidalSpace.lean#L153) at line 153
+## Statement of `unipotent_iff`
 
-~~~lean
-theorem period_right (hn : 2 ≤ n) (h : φ ∈ cusp k n) {a : G k n} (ha : a ∈ real k n ⊓ Kmax k n) :
-~~~
+In this directory, [Family.Defs](Defs.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L229) at line 229
+- $\lbrace g : G \thinspace k \thinspace n \rbrace$
 
-~~~lean
-theorem hasFamilies [IsImaginaryQuadratic k] (hF : F.ImaginaryQuadraticCuspFormHypotheses) (hV : Adelic.AdelicCuspFormHypotheses F V) : HasFamilies F := by
-~~~
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+g \in \mathsf{unipotent} \thinspace k \thinspace n \leftrightarrow g . 1 . \mathbf{N1} \thinspace \mathsf{id} \land \forall i , g \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotent_iff
+    {g : G k n} :
+    g ∈ unipotent k n ↔ g.1.BlockTriangular id ∧ ∀ i, g i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["Family.Defs"]
+    m2["ConverseTheorem.Defs"]
+    m3["Smooth.Defs"]
+    m4["SpectralSide.Defs"]
+    m5["HeckePolynomialSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.Adeles](../Statement/Adeles.lean) · [Family.Defs](Defs.lean) · [ConverseTheorem.Defs](../Defs.lean) · [Smooth.Defs](Smooth/Defs.lean) · [SpectralSide.Defs](SpectralSide/Defs.lean) · [Family.HeckePolynomialSize](HeckePolynomialSize.lean)
 
 ## Subdirectories
 
@@ -90,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 4 | [Family/Haar](Haar.lean) → [ConverseTheorem/RankOne](../../../../../FormsAsCovers/Correspondence/ConverseTheorem/RankOne.lean) |
 | Main.lean | 1 | [Family/Main](Main.lean) → [ConverseTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

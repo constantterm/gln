@@ -16,17 +16,51 @@ One exit from this directory is [MainResults](MainResults.lean), imported by [Li
 
 [SpecialClasses/MainResults](MainResults.lean) → [Product/Curve](../Product/Curve.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `step_le_weighted`
 
-~~~lean
-theorem exists_isSpecial [Field F] [Infinite A.Point] [Infinite A'.Point] (hr : r ≠ r') (k l : Fin 8) (hq : 47 ≤ Fintype.card F)
-~~~
+In this directory, [SpecialClasses.Layers](Layers.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ForcedConditions.lean](ForcedConditions.lean#L51) at line 51
+- $( \mathsf{hu} : \mathsf{IsFlag} \thinspace u )$
 
-~~~lean
-theorem forced : X ≤ weighted (total (z.step k) (A.tripod l).x) (total (z'.step k') (A'.tripod l').x) (Fintype.card F / 2)
-~~~
+- $( \mathsf{hy} : \mathsf{IsFlag} \thinspace y )$
+
+- $( h \tau : 0 \lt \tau )$
+
+The conclusion is
+
+$$
+u \thinspace c \le \mathsf{weighted} \thinspace u \thinspace y \thinspace \tau \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_le_weighted
+    (hu : IsFlag u)
+    (hy : IsFlag y)
+    (hτ : 0 < τ) :
+    u c ≤ weighted u y τ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Layers"]
+    m2["SectionRanks"]
+    m3["Curves"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Graph.Main](../Graph/Main.lean) · [SpecialClasses.Layers](Layers.lean) · [SpecialClasses.SectionRanks](SectionRanks.lean) · [SpecialClasses.Curves](Curves.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Product | 1 | [SpecialClasses/MainResults](MainResults.lean) → [Product/Curve](../Product/Curve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

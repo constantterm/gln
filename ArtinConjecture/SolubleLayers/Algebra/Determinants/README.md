@@ -16,17 +16,48 @@ One exit from this directory is [Amitsur](Amitsur.lean), imported by [PatchedCom
 
 [Determinants/Amitsur](Amitsur.lean) → [CuspForms/GaloisRepresentation](../../../AllFields/EveryField/PatchedComplexes/CuspForms/GaloisRepresentation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Amitsur.lean](Amitsur.lean#L149) at line 149
+## Statement of `mem_polys`
 
-~~~lean
-theorem compare (ρ ρ' : Y →+* Matrix n n B)
-~~~
+In this directory, [Determinants.Amitsur](Amitsur.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NewtonIdentities.lean](NewtonIdentities.lean#L70) at line 70
+- $\lbrace R : \mathsf{Subring} \thinspace B \rbrace$
 
-~~~lean
-theorem isIntegral_coeff {A : Type} [CommRing A] [Algebra A B] {M : Matrix n n B} (h : IsIntegral A M) (k : ℕ) :
-~~~
+- $\lbrace f : B [ X ] \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{polys} \thinspace R \leftrightarrow \forall k , f . \mathsf{coeff} \thinspace k \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_polys
+    {R : Subring B}
+    {f : B[X]} :
+    f ∈ polys R ↔ ∀ k, f.coeff k ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Amitsur"]
+    m1["NewtonIdentities"]
+    m2["GaloisRepresentation"]
+    m3["Charpoly"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Determinants.Amitsur](Amitsur.lean) · [Determinants.NewtonIdentities](NewtonIdentities.lean) · [CuspForms.GaloisRepresentation](../../../AllFields/EveryField/PatchedComplexes/CuspForms/GaloisRepresentation.lean) · [Selmer.Charpoly](../../SelmerGroups/Selmer/Charpoly.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 7 | [Determinants/Amitsur](Amitsur.lean) → [CuspForms/GaloisRepresentation](../../../AllFields/EveryField/PatchedComplexes/CuspForms/GaloisRepresentation.lean) |
 | FittingIdeals | 7 | [Determinants/Defs](Defs.lean) → [HeckeFamily/Statement](../../FittingIdeals/HeckeFamily/Statement.lean) |
 | BoundaryPoints | 3 | [Determinants/AbsolutelyIrreducible](AbsolutelyIrreducible.lean) → [BoundaryPoints/FamilyExistence](../../BoundaryPoints/FamilyExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

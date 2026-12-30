@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [TowerMaps/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L157) at line 157
+## Statement of `n4_eq`
 
-~~~lean
-theorem n4_of (hY : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ KoszulCocycl…
-~~~
+In this directory, [TowerMaps.ClosedSubfield](ClosedSubfield.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PPowerRoots.lean](PPowerRoots.lean#L119) at line 119
+- $( H : \mathsf{n4D} \thinspace p \thinspace P \thinspace e \thinspace \varphi \thinspace j )$
 
-~~~lean
-theorem n4_root {p : ℕ} (hp : p.Prime) (pP : p ∈ P) {z : Ω} {n : ℕ} (h : MemMaximalProPExtension L P (z ^ p ^ n)) : MemMaximalProPExtension L P z := n4_in h fun g hg q hq hP a e => by
-~~~
+- $\lbrace t \thinspace u \rbrace$
+
+- $( h : j \thinspace t = j \thinspace u )$
+
+- $\lbrace x \rbrace$
+
+- $( \mathsf{hx} : \mathbf{N1} \thinspace L^{\prime} \thinspace P \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `MemMaximalProPExtension`.
+
+The conclusion is
+
+$$
+t \thinspace x = u \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n4_eq
+    (H : n4D p P e φ j)
+    {t u}
+    (h : j t = j u)
+    {x}
+    (hx : MemMaximalProPExtension L' P x) :
+    t x = u x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PPowerRoots"]
+    m1["ClosedSubfield"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerMaps.PPowerRoots](PPowerRoots.lean) · [TowerMaps.ClosedSubfield](ClosedSubfield.lean) · [TowerMaps.Main](Main.lean) · [Assembly.Part01](../../Assembly/Part01.lean)
 
 ## Files here
 
@@ -59,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 2 | [TowerMaps/Main](Main.lean) → [Transcendence/ClosedSubfieldMap](../../../Birational/Transcendence/ClosedSubfieldMap.lean) |
 | AbsoluteProP | 1 | [TowerMaps/PPowerRoots](PPowerRoots.lean) → [Cubics/RationalResidues](../../../AbsoluteProP/Cubics/RationalResidues.lean) |
 | Assembly | 1 | [TowerMaps/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

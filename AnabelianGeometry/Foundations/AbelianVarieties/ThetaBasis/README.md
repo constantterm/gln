@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [ThetaBasis/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `lam_ne_zero`
 
-~~~lean
-theorem s3_of (hDs : ThetaFunctionThirdStatement) (hS2 : S2) (hS0c : S0c) (hS0d : S0d) (hDv : Dv) : S3 := by
-~~~
+In this directory, [ThetaBasis.LatticePointOperator](LatticePointOperator.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphyFactorRational.lean](AutomorphyFactorRational.lean#L52) at line 52
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem lam_mem {p : ℕ} {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-~~~
+- $( A \thinspace B : T . M )$
+
+The conclusion is
+
+$$
+\mathsf{lam} \thinspace T \thinspace m \thinspace A \thinspace B \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lam_ne_zero
+    (m : ℕ)
+    (A B : T.M) :
+    lam T m A B ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuasiPeriodicity"]
+    m1["LatticePointOperator"]
+    m2["PairingOrthogonality"]
+    m3["GaloisEquivariance"]
+    m4["Nondegenerate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaBasis.QuasiPeriodicity](QuasiPeriodicity.lean) · [ThetaBasis.LatticePointOperator](LatticePointOperator.lean) · [ThetaBasis.PairingOrthogonality](PairingOrthogonality.lean) · [WeilPairing.GaloisEquivariance](../WeilPairing/GaloisEquivariance.lean) · [WeilPairing.Nondegenerate](../WeilPairing/Nondegenerate.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelImages | 2 | [ThetaBasis/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | QuotientPigeonhole | 2 | [ThetaBasis/AutomorphyFactorRational](AutomorphyFactorRational.lean) → [QuotientPigeonhole/Additivity](../QuotientPigeonhole/Additivity.lean) |
 | ThetaFunctions | 2 | [ThetaBasis/AutomorphyFactorRational](AutomorphyFactorRational.lean) → [ThetaFunctions/RationalTorsionLifts](../ThetaFunctions/RationalTorsionLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

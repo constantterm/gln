@@ -16,11 +16,66 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part04/State
 
 [Group01/Part01](Part01.lean) → [Statements/Part03](../Part04/Statements/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `varietyOfPlaneOverNumberField_of`
 
-~~~lean
-def Pq {p : ℕ} [Fact p.Prime] [Fact (¬ IsUnit (p : 𝓞_ℂ_[p]))] {K : Subfield (PadicAlgCl p)} (r : (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) →* S.M2 (PadicAlgCl p)) (a : (PadicAlgCl p ≃ₐ[K] PadicAlgCl p) → S.M2 (…
-~~~
+In a related module on the import path, [Lemmas.Part11](../Part05/Lemmas/Part11.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{sy} : \mathsf{SY0} )$
+
+- $( \mathsf{mb} : \mathsf{MB} )$
+
+- $( \mathsf{rs} : \mathsf{RS} )$
+
+- $( \mathsf{kf} : \mathsf{KF} )$
+
+- $( \mathsf{xa} : \mathsf{XA} )$
+
+- $( \mathsf{is} : \mathsf{IS} )$
+
+Here $\mathbf{N1}$ denotes `VarietyOfPlaneOverNumberField`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem varietyOfPlaneOverNumberField_of
+    (sy : SY0)
+    (mb : MB)
+    (rs : RS)
+    (kf : KF)
+    (xa : XA)
+    (is : IS) :
+    VarietyOfPlaneOverNumberField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part01"]
+    m1["Part11"]
+    m2["Group01.Part01"]
+    m3["Part03"]
+    m4["Main"]
+    m5["Part10"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Part01](../Part05/Statements/Part01.lean) · [Lemmas.Part11](../Part05/Lemmas/Part11.lean) · [Group01.Part01](Part01.lean) · [Statements.Part03](../Part04/Statements/Part03.lean) · [Part05.Main](../Part05/Main.lean) · [Lemmas.Part10](../Part05/Lemmas/Part10.lean)
 
 ## Files here
 
@@ -45,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part04 | 1 | [Group01/Part01](Part01.lean) → [Statements/Part03](../Part04/Statements/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

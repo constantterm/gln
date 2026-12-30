@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorFreeG
 
 [Invariance/Main](Main.lean) → [Moments/ConjugationInvariance](../../SenOperatorFreeGroup/Moments/ConjugationInvariance.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L388) at line 388
+## Statement of `mem_forwardStableCore`
 
-~~~lean
-theorem traceDistribution_invariant_of_operators (hD1 : D1_Cut p) (hC1 : C1_Cut p) : T4_Cut p := by
-~~~
+In this directory, [Invariance.Main](Main.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L8) at line 8
+- $( \varphi : \mathsf{MulAut} \thinspace F )$
 
-~~~lean
-def invarianceOfCosetIndicators : Prop :=
-~~~
+- $( \mathsf{N0} : \mathsf{Subgroup} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `forwardStableCore`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \varphi \thinspace \mathsf{N0} \leftrightarrow \forall i : \mathbb{N} , ( \varphi^{i} : \mathsf{MulAut} \thinspace F ) \thinspace x \in \mathsf{N0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_forwardStableCore
+    (φ : MulAut F)
+    (N0 : Subgroup F)
+    (x : F) :
+    x ∈ forwardStableCore φ N0 ↔ ∀ i : ℕ, (φ ^ i : MulAut F) x ∈ N0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Main"]
+    m2["LargerPowers"]
+    m3["ConjugationInvariance"]
+    m4["Assembly"]
+    m5["TraceBoundAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Invariance.Statements](Statements.lean) · [Invariance.Main](Main.lean) · [WeightEndomorphism.LargerPowers](../WeightEndomorphism/LargerPowers.lean) · [Moments.ConjugationInvariance](../../SenOperatorFreeGroup/Moments/ConjugationInvariance.lean) · [TraceDistribution.Assembly](../Assembly.lean) · [CrossedHomomorphisms.TraceBoundAssembly](../CrossedHomomorphisms/TraceBoundAssembly.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedHomomorphisms | 1 | [Invariance/Main](Main.lean) → [CrossedHomomorphisms/TraceBoundAssembly](../CrossedHomomorphisms/TraceBoundAssembly.lean) |
 | SenOperatorFreeGroup | 1 | [Invariance/Main](Main.lean) → [Moments/ConjugationInvariance](../../SenOperatorFreeGroup/Moments/ConjugationInvariance.lean) |
 | SenOperatorSurfaceGroup | 1 | [Invariance/Main](Main.lean) → [Moments/ConjugationInvariance](../../SenOperatorSurfaceGroup/Moments/ConjugationInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

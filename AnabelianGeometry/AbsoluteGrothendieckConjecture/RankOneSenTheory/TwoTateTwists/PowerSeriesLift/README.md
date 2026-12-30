@@ -16,17 +16,47 @@ One exit from this directory is [TateBound](TateBound.lean), imported by [GaussF
 
 [PowerSeriesLift/TateBound](TateBound.lean) → [TwistedCohomology/TwistedInvariants](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TateBound.lean](TateBound.lean#L26) at line 26
+## Statement of `levelRadius_pos₃`
 
-~~~lean
-theorem tate_bound_cyclotomic_twist_of_ne_zero (hp3 : 3 ≤ p) {w : ℤ} (hw : w ≠ 0) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+In this directory, [PowerSeriesLift.FieldConstants](FieldConstants.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldConstants.lean](FieldConstants.lean#L62) at line 62
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem lift_binomialSeries_mul_eq (t u : ℤ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelRadius_pos₃
+    (n : ℕ) :
+    0 < torsionPointRadius p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialCoefficients"]
+    m1["FieldConstants"]
+    m2["LipschitzBounds"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeriesLift.BinomialCoefficients](BinomialCoefficients.lean) · [PowerSeriesLift.FieldConstants](FieldConstants.lean) · [PowerSeriesLift.LipschitzBounds](LipschitzBounds.lean) · [PolydiscTransport.Main](../../../TransportRankOne/PolydiscTransport/Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussFieldsAbelConverse | 1 | [PowerSeriesLift/TateBound](TateBound.lean) → [TwistedCohomology/TwistedInvariants](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) |
 | LeafConnection | 1 | [PowerSeriesLift/RootOfUnityPoints](RootOfUnityPoints.lean) → [GaussFieldGalois/MovedElements](../../../LeafConnection/GaussFieldGalois/MovedElements.lean) |
 | TransportRankOne | 1 | [PowerSeriesLift/FieldConstants](FieldConstants.lean) → [PolydiscTransport/Main](../../../TransportRankOne/PolydiscTransport/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

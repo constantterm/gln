@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Newforms/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `two_eq`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.newforms : MainClauses.ArithmeticGeometry.Newform.LocalGlobal :=
-~~~
+In this directory, [Newforms.Assembly](Assembly.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L58) at line 58
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-theorem glue (G : LanglandsGroup) (fr : Free) (O : GeneralLinearForms.MainStatements₂.OverField ℚ) (lev : St_level) (dual : St_dual) : LocalGlobal := by
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace y , x + y = t \land x \cdot y = d \land \mathsf{two} \thinspace t \thinspace d = \lbrace x , y \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_eq
+    (t d : ℂ) :
+    ∃ x y, x + y = t ∧ x * y = d ∧ two t d = {x, y}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinEulerRoots"]
+    m1["Assembly"]
+    m2["DeligneSerreComparison"]
+    m3["Completions"]
+    m4["Main"]
+    m5["DihedralNewform"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Newforms.ArtinEulerRoots](ArtinEulerRoots.lean) · [Newforms.Assembly](Assembly.lean) · [Newforms.DeligneSerreComparison](DeligneSerreComparison.lean) · [FieldTransport.Completions](../../../../Functoriality/SmallRank/AutomorphicForms/FieldTransport/Completions.lean) · [Newforms.Main](Main.lean) · [MaassForms.DihedralNewform](../MaassForms/DihedralNewform.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 2 | [Newforms/Assembly](Assembly.lean) → [Modularity/RationalNewform](../../EllipticCurves/Modularity/RationalNewform.lean) |
 | JointSatoTate | 2 | [Newforms/Main](Main.lean) → [JointSatoTate/Main](../JointSatoTate/Main.lean) |
 | LFunctions | 1 | [Newforms/DeligneSerreComparison](DeligneSerreComparison.lean) → [Growth/SelbergDirichletSeries](../../LFunctions/Growth/SelbergDirichletSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

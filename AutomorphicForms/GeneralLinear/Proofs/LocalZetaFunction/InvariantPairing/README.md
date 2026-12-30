@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [InvariantPairing/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `span_le_of_mem`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef4 → ReductionTheory.St_right → ReductionTheory.St_trans → GodementJacquet.BandVolumeFinite → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St…
-~~~
+In this directory, [InvariantPairing.SchurLemma](SchurLemma.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchurLemma.lean](SchurLemma.lean#L41) at line 41
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → WhittakerRays.LevelVectorsFiniteDimensional → LocalZetaFunction.ClassClosedUnderSpan → LocalZetaFunction.St_cau → LocalZetaFunction.St_pi → LocalZetaFunction.St_eM…
-~~~
+- $\lbrace \varphi \thinspace \psi : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( h : \psi \in \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \psi \le \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_le_of_mem
+    (v : Pl k)
+    {φ ψ : G k n → ℂ}
+    (h : ψ ∈ spn {v} φ) :
+    spn {v} ψ ≤ spn {v} φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvectorExistence"]
+    m1["SchurLemma"]
+    m2["ModuliAndShifts"]
+    m3["SphericalHeckeOperators"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvariantPairing.EigenvectorExistence](EigenvectorExistence.lean) · [InvariantPairing.SchurLemma](SchurLemma.lean) · [LocalZetaFunction.ModuliAndShifts](../../../LocalZetaFunction/ModuliAndShifts.lean) · [LocalZetaFunction.SphericalHeckeOperators](../../../LocalZetaFunction/SphericalHeckeOperators.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [InvariantPairing/SimpleSubmodule](SimpleSubmodule.lean) → [Twists/SimpleModuleSeveralPlaces](../../GammaMultiplicativity/Twists/SimpleModuleSeveralPlaces.lean) |
 | GodementJacquet | 1 | [InvariantPairing/LocalSchurLemma](LocalSchurLemma.lean) → [GodementJacquet/TwistedEulerProduct](../GodementJacquet/TwistedEulerProduct.lean) |
 | MultiplicityOne | 1 | [InvariantPairing/LocalSchurLemma](LocalSchurLemma.lean) → [MultiplicityOne/RankOneKernel](../MultiplicityOne/RankOneKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

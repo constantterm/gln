@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Counting/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `one_lt_Qd`
 
-~~~lean
-theorem ArtinGalois.Fam.countInN5_holds : ArtinGalois.Fam.CountInN5 := by
-~~~
+In this directory, [Counting.MassPigeonhole](MassPigeonhole.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorsCount.lean](OperatorsCount.lean#L28) at line 28
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.Fam.countInN4_holds : ArtinGalois.Fam.CountInN4 := by
-~~~
+Here $\mathbf{N1}$ denotes `DeepPlaceNormProduct`.
+
+The conclusion is
+
+$$
+1 \lt \mathbf{N1} \thinspace \mathsf{Tw}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_Qd
+    (Tw : Tower2 k) :
+    1 < DeepPlaceNormProduct Tw
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MassPigeonhole"]
+    m2["Statements"]
+    m3["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Counting.MassPigeonhole](MassPigeonhole.lean) · [TwistedNonvanishing.Statements](../../LFunctions/TwistedNonvanishing/Statements.lean) · [Counting.Main02](Main02.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyComparison | 1 | [Counting/OperatorsCount](OperatorsCount.lean) → [CohomologyComparison/HeckeComparison](../CohomologyComparison/HeckeComparison.lean) |
 | LFunctions | 1 | [Counting/Main02](Main02.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | Occurrence | 1 | [Counting/OperatorsCount](OperatorsCount.lean) → [Occurrence/SatakeTransport](../Occurrence/SatakeTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

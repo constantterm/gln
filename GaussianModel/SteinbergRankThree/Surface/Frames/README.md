@@ -16,11 +16,49 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [Lamination
 
 [Frames/Kernels](Kernels.lean) → [Cells/Frame](../../Lamination/Cells/Frame.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L180) at line 180
+## Statement of `box_comm`
 
-~~~lean
-theorem D_sup (d : Disjoint T.sites T'.sites) (ψ φ) : T.D T' (ψ ⊔ φ) = T.D T' ψ ⊓ T.D T' φ := by
-~~~
+In this directory, [Frames.Kernels](Kernels.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A \thinspace B )$
+
+The conclusion is
+
+$$
+T^{\prime} . \mathsf{box} \thinspace T \thinspace x \thinspace B \thinspace A = T . \mathsf{box} \thinspace T^{\prime} \thinspace x \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_comm
+    (A B) :
+    T'.box T x B A = T.box T' x A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Kernels"]
+    m2["StrictInclusion"]
+    m3["Cells.Frame"]
+    m4["Diagonals.Frame"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Frames.Kernels](Kernels.lean) · [Profile.StrictInclusion](../Profile/StrictInclusion.lean) · [Cells.Frame](../../Lamination/Cells/Frame.lean) · [Diagonals.Frame](../../Lamination/Diagonals/Frame.lean) · [Surface.Frames](../Frames.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lamination | 5 | [Frames/Kernels](Kernels.lean) → [Cells/Frame](../../Lamination/Cells/Frame.lean) |
 | Frames | 2 | [Frames/Kernels](Kernels.lean) → [Rotations/Division](../../Frames/ThickPoints/Rotations/Division.lean) |
 | Frames.lean | 1 | [Frames/Kernels](Kernels.lean) → [Surface/Frames](../Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

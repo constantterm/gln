@@ -16,17 +16,52 @@ One exit from this directory is [KroneckerProducts](KroneckerProducts.lean), imp
 
 [Weights/KroneckerProducts](KroneckerProducts.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KroneckerProducts.lean](KroneckerProducts.lean#L360) at line 360
+## Statement of `factorDim_none`
 
-~~~lean
-theorem theta_ex {L : Fld} [NumberField L] [NumberField.IsCMField L] {m l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ}
-~~~
+In this directory, [Weights.KroneckerProducts](KroneckerProducts.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightComparison.lean](WeightComparison.lean#L310) at line 310
+- $\lbrace o : \mathsf{Option} \thinspace ( \mathsf{Ix} \times \mathsf{Bool} ) \rbrace$
 
-~~~lean
-theorem unitaryWeightDescription_holds : UnitaryWeightDescription := by
-~~~
+- $( h : o = \mathsf{none} )$
+
+The conclusion is
+
+$$
+\mathsf{factorDim} \thinspace \mathsf{dd} \thinspace o = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factorDim_none
+    {o : Option (Ix × Bool)}
+    (h : o = none) :
+    factorDim dd o = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicFormsDefs"]
+    m1["KroneckerProducts"]
+    m2["TypeOperator"]
+    m3["Main"]
+    m4["WeightComparison"]
+    m5["LevelsAndOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.AlgebraicFormsDefs](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AlgebraicFormsDefs.lean) · [Weights.KroneckerProducts](KroneckerProducts.lean) · [WeightCongruences.TypeOperator](../../../../Functoriality/SmallRank/AutomorphicForms/WeightCongruences/TypeOperator.lean) · [PotentialDiagonalisability.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main.lean) · [Weights.WeightComparison](WeightComparison.lean) · [PatchingBase.LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [Weights/KroneckerProducts](KroneckerProducts.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) |
 | AutomorphicForms | 1 | [Weights/WeightComparison](WeightComparison.lean) → [UnitaryCuspForms/InteriorToCuspForms](../../AutomorphicForms/UnitaryCuspForms/InteriorToCuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

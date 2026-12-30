@@ -16,17 +16,45 @@ One exit from this directory is [TorusStalkExtension](TorusStalkExtension.lean),
 
 [LinkedCharacters/TorusStalkExtension](TorusStalkExtension.lean) → [DirectSummands/SmoothSheetStep](../DirectSummands/SmoothSheetStep.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorusStalkExtension.lean](TorusStalkExtension.lean#L141) at line 141
+## Statement of `kill_mono`
 
-~~~lean
-theorem extended [PerfectField (ResidueField R)] [FFinite p R'] [PComplete p R'] (H : Pa.Imports) (hS : S.Ample) (par : IsPar δ) (et : PEtale p (base y))
-~~~
+In this directory, [LinkedCharacters.RingTheory](RingTheory.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordSequenceTheorem.lean](WordSequenceTheorem.lean#L139) at line 139
+- $( h : \forall t , P \thinspace t \to Q \thinspace t )$
 
-~~~lean
-theorem step (H : Pa.Imports) {δ : S.Tor (n + 2) →ₜ* Γ} (tame : TameAt Pa δ) {y₀ : Pt O _ R'} {ι 𝔞₀} (o : IsOverStalk δ (base y) y₀ ι) (cyc : IsCyc S y₀ 𝔞₀)
-~~~
+The conclusion is
+
+$$
+\mathsf{kill} \thinspace \chi \thinspace P \le \mathsf{kill} \thinspace \chi \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill_mono
+    (h : ∀ t, P t → Q t) :
+    kill χ P ≤ kill χ Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RingTheory"]
+    m2["DiamondDivision"]
+    m3["Reflections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LinkedCharacters.Defs](Defs.lean) · [LinkedCharacters.RingTheory](RingTheory.lean) · [LinkedCharacters.DiamondDivision](DiamondDivision.lean) · [LinkedCharacters.Reflections](Reflections.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DirectSummands | 3 | [LinkedCharacters/TorusStalkExtension](TorusStalkExtension.lean) → [DirectSummands/SmoothSheetStep](../DirectSummands/SmoothSheetStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

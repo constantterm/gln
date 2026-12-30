@@ -16,17 +16,55 @@ One exit from this directory is [InductionLemmas](InductionLemmas.lean), importe
 
 [DeRhamCase/InductionLemmas](InductionLemmas.lean) → [WeightChangeAtP/CrystallineRankTwo](../../PadicHodgeTheory/WeightChangeAtP/CrystallineRankTwo.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionLemmas.lean](InductionLemmas.lean#L3467) at line 3467
+## Statement of `idx_right`
 
-~~~lean
-theorem isInd_equiv {p n m : ℕ} [Fact p.Prime] {k K : Fld} {I I' : Type} (ε : I' ≃ I) {x : I → G}
-~~~
+In this directory, [DeRhamCase.InductionLemmas](InductionLemmas.lean#L950) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L578) at line 578
+- $\lbrace g \thinspace d : G \rbrace$
 
-~~~lean
-theorem realSubfieldPlacesOverPFinite_holds : RealSubfieldPlacesOverPFinite := FinitePlacesOverP.realSubfieldPlacesOverPFinite_holds
-~~~
+- $\lbrace i : \mathsf{Fin} \thinspace c \rbrace$
+
+- $( \mathsf{hd} : d \in \mathsf{Gal} \thinspace M )$
+
+The conclusion is
+
+$$
+\sigma \thinspace i \cdot ( g \cdot d ) \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace M ) \leftrightarrow \sigma \thinspace i \cdot g \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx_right
+    {g d : G}
+    {i : Fin c}
+    (hd : d ∈ Gal M) :
+    σ i * (g * d) ∈ Gal (kp M) ↔ σ i * g ∈ Gal (kp M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InductionLemmas"]
+    m2["InertiaLifting"]
+    m3["Frobenius"]
+    m4["EllipticMonodromy"]
+    m5["GridArithmetic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisImage.Defs](../../../../Functoriality/SmallRank/EllipticCurves/GaloisImage/Defs.lean) · [DeRhamCase.InductionLemmas](InductionLemmas.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [AttachedRepresentations.Frobenius](../../../../Functoriality/SmallRank/GaloisRepresentations/AttachedRepresentations/Frobenius.lean) · [DeRhamCase.EllipticMonodromy](EllipticMonodromy.lean) · [DeRhamCase.GridArithmetic](GridArithmetic.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [DeRhamCase/GridArithmetic](GridArithmetic.lean) → [Reciprocity/SemistableDegreeShifting](../../Assembly/Reciprocity/SemistableDegreeShifting.lean) |
 | Automorphy | 4 | [DeRhamCase/GridArithmetic](GridArithmetic.lean) → [Automorphy/Genericity](../Automorphy/Genericity.lean) |
 | CrystallinePotentialAutomorphy | 3 | [DeRhamCase/InductionLemmas](InductionLemmas.lean) → [CrystallinePotentialAutomorphy/DecompositionRootsOfUnity](../CrystallinePotentialAutomorphy/DecompositionRootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

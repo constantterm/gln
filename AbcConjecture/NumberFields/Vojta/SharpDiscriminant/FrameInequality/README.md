@@ -16,17 +16,42 @@ One exit from this directory is [RankOneDeterminant](RankOneDeterminant.lean), i
 
 [FrameInequality/RankOneDeterminant](RankOneDeterminant.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankOneDeterminant.lean](RankOneDeterminant.lean#L34) at line 34
+## Statement of `rankOneDet`
 
-~~~lean
-theorem rankOneDet : RankOneDet := by
-~~~
+In this directory, [FrameInequality.RankOneDeterminant](RankOneDeterminant.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L116) at line 116
+The conclusion is
 
-~~~lean
-theorem vojtaSharp_of (dual : DualExists) (ext : Bertini.DerivationExt) (contraction : Contraction)
-~~~
+$$
+\mathsf{RankOneDet}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankOneDet :
+    RankOneDet
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RankOneDeterminant"]
+    m2["Assembly"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrameInequality.Statement](Statement.lean) · [FrameInequality.RankOneDeterminant](RankOneDeterminant.lean) · [AlgebraicPoints.Assembly](../../../AlgebraicPoints/Assembly.lean) · [AlgebraicPoints.Main](../../../AlgebraicPoints/Main.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlgebraicPoints | 1 | [FrameInequality/RankOneDeterminant](RankOneDeterminant.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
 | TripleExponential | 1 | [FrameInequality/Statement](Statement.lean) → [TripleExponential/Descent](../../TripleExponential/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

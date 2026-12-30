@@ -16,17 +16,45 @@ One exit from this directory is [ConvolutionEstimate](ConvolutionEstimate.lean),
 
 [SpectralBounds/ConvolutionEstimate](ConvolutionEstimate.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvolutionEstimate.lean](ConvolutionEstimate.lean#L133) at line 133
+## Statement of `pairing_conj_symm`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.ConvolutionPairingAdjoint → ConverseTheoremPreliminaries.Convolu…
-~~~
+In this directory, [SpectralBounds.BoundedPairings](BoundedPairings.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvector.lean](Eigenvector.lean#L43) at line 43
+- $( F \thinspace F^{\prime} : G \thinspace k \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : St_eig := fun V _ _ T A P hP hA h => aux V T A hA _ P rfl hP h
-~~~
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace F^{\prime} \thinspace F = \mathsf{conj} \thinspace ( \mathsf{ip} \thinspace F \thinspace F^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairing_conj_symm
+    (F F' : G k n → ℂ) :
+    ip F' F = conj (ip F F')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["BoundedPairings"]
+    m2["DerivativeBound"]
+    m3["FirstDerivativeBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpectralBounds.Restriction](Restriction.lean) · [SpectralBounds.BoundedPairings](BoundedPairings.lean) · [SpectralBounds.DerivativeBound](DerivativeBound.lean) · [LaplaceEigenvalues.FirstDerivativeBound](../../LaplaceEigenvalues/FirstDerivativeBound.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LaplaceEigenvalues | 1 | [SpectralBounds/DerivativeBound](DerivativeBound.lean) → [LaplaceEigenvalues/FirstDerivativeBound](../../LaplaceEigenvalues/FirstDerivativeBound.lean) |
 | NumberFields | 1 | [SpectralBounds/MatrixCoefficients](MatrixCoefficients.lean) → [InfinitePlaces/PairingBound](../../../NumberFields/RealGroups/InfinitePlaces/PairingBound.lean) |
 | TemperedSphericalParameters | 1 | [SpectralBounds/MatrixCoefficients](MatrixCoefficients.lean) → [Global/MatrixCoefficients](../../TemperedSphericalParameters/Global/MatrixCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

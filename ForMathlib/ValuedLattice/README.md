@@ -16,17 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [FontaineMazur/
 
 [ValuedLattice/Basic](Basic.lean) → [Ground/Bundle](../../Reciprocity/FontaineMazur/Ground/Bundle.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L396) at line 396
+## Statement of `relVal_eq_zero_iff`
 
-~~~lean
-theorem relVal_smul (g : G) (a b : L) : relVal (g • a) (g • b) = relVal a b := by
-~~~
+In this directory, [ValuedLattice.Basic](Basic.lean#L117) gives the following theorem. Section variables and instances remain in scope.
 
-From [RealFiltration/Map.lean](RealFiltration/Map.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem map_coneAdd : (x ∔ y).map f = x.map f ∔ y.map f :=
-~~~
+$$
+\mathsf{relVal} \thinspace a \thinspace b = 0 \leftrightarrow a \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_eq_zero_iff :
+    relVal a b = 0 ↔ a ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ValuedLattice.Basic"]
+    m2["RealFiltration.Basic"]
+    m3["Closure"]
+    m4["OuterMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [ValuedLattice.Basic](Basic.lean) · [RealFiltration.Basic](RealFiltration/Basic.lean) · [ValuedLattice.Closure](Closure.lean) · [ValuedLattice.OuterMeasure](OuterMeasure.lean)
 
 ## Subdirectories
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianModel | 24 | [RealFiltration/Action](RealFiltration/Action.lean) → [Filtration/LatticePairing](../../GaussianModel/AbcAndZeta/Foundations/Filtration/LatticePairing.lean) |
 | Reciprocity | 17 | [ValuedLattice/Basic](Basic.lean) → [Ground/Bundle](../../Reciprocity/FontaineMazur/Ground/Bundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

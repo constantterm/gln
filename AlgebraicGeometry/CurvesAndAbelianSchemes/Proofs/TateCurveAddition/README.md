@@ -16,17 +16,52 @@ One exit from this directory is [PointHomomorphism](PointHomomorphism.lean), imp
 
 [TateCurveAddition/PointHomomorphism](PointHomomorphism.lean) → [TateCurveAddition/ParametrizationAdditive](../../Theorems/EllipticCurves/TateCurveAddition/ParametrizationAdditive.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointHomomorphism.lean](PointHomomorphism.lean#L461) at line 461
+## Statement of `expansionRegion_side_conditions`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [TateCurveAddition.DifferenceIdentity](DifferenceIdentity.lean#L1097) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferenceIdentity.lean](DifferenceIdentity.lean#L1811) at line 1811
+- $\lbrace q \thinspace u \thinspace v : K \rbrace$
 
-~~~lean
-theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
-~~~
+- $( \mathsf{hreg} : \mathbf{N1} \thinspace q \thinspace u \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `ExpansionRegion`.
+
+The conclusion is
+
+$$
+u \ne 0 \land v \ne 0 \land u \ne 1 \land v \ne 1 \land u \cdot v \ne 1 \land u \cdot v^{-1} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expansionRegion_side_conditions
+    {q u v : K}
+    (hreg : ExpansionRegion q u v) :
+    u ≠ 0 ∧ v ≠ 0 ∧ u ≠ 1 ∧ v ≠ 1 ∧ u * v ≠ 1 ∧ u * v⁻¹ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Proofs.TateCurveAddition.<br/>DifferenceIdentity"]
+    m2["AdditionIdentityDefsKey"]
+    m3["SymmetricAddition<br/>DistinctPoints"]
+    m4["EllipticCurves.TateCurve<br/>Addition.DifferenceIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [TateCurveAddition.DifferenceIdentity](DifferenceIdentity.lean) · [TateCurve.AdditionIdentityDefsKey](../../Definitions/TateCurve/AdditionIdentityDefsKey.lean) · [TateCurve.SymmetricAdditionDistinctPoints](../../Definitions/TateCurve/SymmetricAdditionDistinctPoints.lean) · [TateCurveAddition.DifferenceIdentity](../../Theorems/EllipticCurves/TateCurveAddition/DifferenceIdentity.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 14 | [TateCurveAddition/PointHomomorphism](PointHomomorphism.lean) → [TateCurveAddition/ParametrizationAdditive](../../Theorems/EllipticCurves/TateCurveAddition/ParametrizationAdditive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

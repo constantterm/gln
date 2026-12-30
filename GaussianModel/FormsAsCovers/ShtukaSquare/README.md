@@ -16,17 +16,45 @@ One exit from this directory is [ModuleRanks/SideConditions](ModuleRanks/SideCon
 
 [ModuleRanks/SideConditions](ModuleRanks/SideConditions.lean) → [Polytopes/EnoughThetaFunctions](../MainTheorem/Robustness/Polytopes/EnoughThetaFunctions.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModuleRanks/SideConditions.lean](ModuleRanks/SideConditions.lean#L85) at line 85
+## Statement of `mem_pow_iff`
 
-~~~lean
-theorem exists_setup {G : Set (GL (Fin n) 𝔸)} (sub : G ⊆ special n) (count : G.Countable) : ∃ c : Setup L n, G ⊆ c.𝔾 := by
-~~~
+In this subtree, [ReductionRules.Excesses](ThickPoint/ReductionRules/Excesses.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Volume/Main.lean](Volume/Main.lean#L107) at line 107
+- $\lbrace x : \iota \to E \rbrace$
 
-~~~lean
-theorem finite_volume (two : 2 ≤ frank n) (zero : φ₀ 0 = 1) (mass : ∫ x, φ₀ x = 1) : ∃ Q₀, IsPolytope Q₀ ∧ 0 ≤ Q₀ ∧ ∀ Q, IsPolytope Q → Q₀ ≤ Q →
-~~~
+The conclusion is
+
+$$
+x \in B . \mathsf{pow} \thinspace \iota \leftrightarrow \forall i , \mathsf{ran} \thinspace ( x \thinspace i ) \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pow_iff
+    {x : ι → E} :
+    x ∈ B.pow ι ↔ ∀ i, ran (x i) ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateVanishing"]
+    m1["Excesses"]
+    m2["PrimitiveRows"]
+    m3["TensorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReductionRules.ApproximateVanishing](ThickPoint/ReductionRules/ApproximateVanishing.lean) · [ReductionRules.Excesses](ThickPoint/ReductionRules/Excesses.lean) · [ReductionRules.PrimitiveRows](ThickPoint/ReductionRules/PrimitiveRows.lean) · [ReductionRules.TensorPowers](ThickPoint/ReductionRules/TensorPowers.lean)
 
 ## Subdirectories
 
@@ -96,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 3 | [HodgeClass/Unit](HodgeClass/Unit.lean) → [Volume/Positive](../../TensorProducts/Volume/Positive.lean) |
 | Cover | 2 | [LineHeights/SmallLineHeights](LineHeights/SmallLineHeights.lean) → [EulerCharacteristics/FibreClasses](../Cover/EulerCharacteristics/FibreClasses.lean) |
 | GenericFibre | 2 | [NearlyRegularModules/GradedTests](NearlyRegularModules/GradedTests.lean) → [TestFunctions/Defs](../GenericFibre/TestFunctions/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

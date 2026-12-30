@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Descent/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `geometric_iff`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.DescentOverNumberFields.result : MainClauses.ArithmeticGeometry.DescentOverNumberFields.Result :=
-~~~
+In this directory, [Descent.FontaineMazur](FontaineMazur.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspFormsAlongModels.lean](CuspFormsAlongModels.lean#L50) at line 50
+The conclusion is
 
-~~~lean
-theorem st_sums : St_sums := fun a ε rec L F _ _ => by
-~~~
+$$
+\mathsf{Geometric} \thinspace \rho \leftrightarrow \mathsf{IsGeometric} \thinspace ( \rho . \mathsf{comp} \thinspace \theta . \mathsf{toMonoidHom} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometric_iff :
+    Geometric ρ ↔ IsGeometric (ρ.comp θ.toMonoidHom)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic<br/>Representations"]
+    m1["FontaineMazur"]
+    m2["GaloisMain"]
+    m3["WeightMonodromy.Main"]
+    m4["Descent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.ArithmeticRepresentations](ArithmeticRepresentations.lean) · [Descent.FontaineMazur](FontaineMazur.lean) · [CuspFormCorrespondence.GaloisMain](../../Clauses/AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean) · [WeightMonodromy.Main](../../Clauses/GaloisRepresentations/WeightMonodromy/Main.lean) · [Descent.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvalueQuarter | 1 | [Descent/Main](Main.lean) → [EigenvalueQuarter/GaloisArtinRepresentations](../EigenvalueQuarter/GaloisArtinRepresentations.lean) |
 | Lifts | 1 | [Descent/GaloisConjugation](GaloisConjugation.lean) → [Lifts/AlongModels](../Lifts/AlongModels.lean) |
 | Main.lean | 1 | [Descent/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

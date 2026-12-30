@@ -16,17 +16,62 @@ One exit from this directory is [IntegralPoint](IntegralPoint.lean), imported by
 
 [SimplePrimes/IntegralPoint](IntegralPoint.lean) → [ArcLemmas/ComplementarySummand](../ArcLemmas/ComplementarySummand.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [IntegralPoint.lean](IntegralPoint.lean#L75) at line 75
+## Statement of `mem_domain`
 
-~~~lean
-theorem descend [IsCNL R] [CharZero (ResidueField R)] {φ : R →+* k} (inj : Injective φ) {G : 𝕋 O F n →+* R} (s : C.𝕋₃ O F →+* ResidueField R) (ι : Ser O ρ →ₐ[O] 𝕋 O F C.k')
-~~~
+In this directory, [SimplePrimes.IntegralClosure](IntegralClosure.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Occurrence.lean](Occurrence.lean#L108) at line 108
+- $[ \mathsf{IsDomain} \thinspace R ]$
 
-~~~lean
-theorem special (r : Ready 𝔱 A 𝔶 S) (al : 𝔞.Alone 𝔶 (n + 1) (Cond.locus {} 𝔶 S)) {g : 𝕋 (OO W) D.K n →+* k} (g' : 𝕋 (OO W) D.K n →+* κ) {j} (o : (𝔱.fr n S).Occurs ((𝔱.fr n S).ord 𝔱.𝔫) g j)
-~~~
+- $( M : \mathsf{Subring} \thinspace R )$
+
+- $( h \alpha : \forall a , \alpha \thinspace a \in M )$
+
+- $( \mathsf{hX} : \forall i , \psi \thinspace ( . X \thinspace i ) \in M )$
+
+- $( \mathsf{int} : \forall i , \alpha . \mathsf{IsIntegralElem} \thinspace ( \psi \thinspace ( . X \thinspace i ) ) )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+\psi \thinspace y \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_domain
+    [IsDomain R]
+    (M : Subring R)
+    (hα : ∀ a, α a ∈ M)
+    (hX : ∀ i, ψ (.X i) ∈ M)
+    (int : ∀ i, α.IsIntegralElem (ψ (.X i)))
+    (y) :
+    ψ y ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesEvaluation"]
+    m1["IntegralClosure"]
+    m2["IntegralPoint"]
+    m3["Factorisation"]
+    m4["ComplementarySummand"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HeckePoints.SeriesEvaluation](../HeckePoints/SeriesEvaluation.lean) · [SimplePrimes.IntegralClosure](IntegralClosure.lean) · [SimplePrimes.IntegralPoint](IntegralPoint.lean) · [HeckePoints.Factorisation](../HeckePoints/Factorisation.lean) · [ArcLemmas.ComplementarySummand](../ArcLemmas/ComplementarySummand.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArcLemmas | 3 | [SimplePrimes/IntegralPoint](IntegralPoint.lean) → [ArcLemmas/ComplementarySummand](../ArcLemmas/ComplementarySummand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

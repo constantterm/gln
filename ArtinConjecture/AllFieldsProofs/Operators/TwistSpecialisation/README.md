@@ -16,17 +16,44 @@ One exit from this directory is [ChangeOfSite](ChangeOfSite.lean), imported by [
 
 [TwistSpecialisation/ChangeOfSite](ChangeOfSite.lean) → [MeasureTwist/Specialisation](../MeasureTwist/Specialisation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfSite.lean](ChangeOfSite.lean#L177) at line 177
+## Statement of `continuous_cen`
 
-~~~lean
-theorem fz_supp {φ : Gu →ₜ* G} (hS : ∀ z : Kˣ, ‖(z : K)‖ = 1 → φ (Su.π z) = S.π z) (ηu : Gu →* Λuˣ)
-~~~
+In this directory, [TwistSpecialisation.ChangeOfSite](ChangeOfSite.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [AdicIntegral.lean](AdicIntegral.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem isCont_ite [T2Space X] {I : Ideal B} {U : Set X} (hU : IsCompact U) (hU' : IsOpen U) {χ : X → B}
-~~~
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{cen} \thinspace N \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_cen :
+    Continuous (cen N F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicIntegral"]
+    m1["ChangeOfSite"]
+    m2["PowerSeriesUnits"]
+    m3["ShearAlgebra"]
+    m4["Specialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistSpecialisation.AdicIntegral](AdicIntegral.lean) · [TwistSpecialisation.ChangeOfSite](ChangeOfSite.lean) · [LocalMeasure.PowerSeriesUnits](../../../AllFields/EveryField/Operators/LocalMeasure/PowerSeriesUnits.lean) · [Systems.ShearAlgebra](../../../SolubleLayers/LinearMethod/GaloisRepresentations/Systems/ShearAlgebra.lean) · [MeasureTwist.Specialisation](../MeasureTwist/Specialisation.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [TwistSpecialisation/ChangeOfSite](ChangeOfSite.lean) → [MeasureTwist/Specialisation](../MeasureTwist/Specialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

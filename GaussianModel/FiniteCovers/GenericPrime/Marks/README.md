@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Gen
 
 [Marks/Main](Main.lean) → [GenericPrime/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `words_frac`
 
-~~~lean
-theorem marksTwist (poly : F.IsPolynomial P.ι) (a1 : 1 ≤ F.a) : MarksTwist T G F := by
-~~~
+In this directory, [Marks.PositiveBoxes](PositiveBoxes.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelChoice.lean](LevelChoice.lean#L49) at line 49
+- $( e : \mathsf{Vec} \thinspace a \thinspace K_{0} )$
 
-~~~lean
-theorem exists_topRungConclusion [P.HasInfinity] (w : ℕ) : ∃ κ : ℕ, ∀ A : ℕ, ∀ δ > 0, ∃ c ≥ 1, ∀ᶠ n : ℕ in atTop, ∀ (ξ : ℝ) (t e : ℕ), κ * log n ≤ ξ →
-~~~
+The conclusion is
+
+$$
+\mathsf{words} \thinspace K_{0} \thinspace ( \mathsf{frac} \thinspace e ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem words_frac
+    (e : Vec a K₀) :
+    words K₀ (frac e) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonMultiples"]
+    m1["PositiveBoxes"]
+    m2["TopBox"]
+    m3["CommonPart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Marks.CommonMultiples](CommonMultiples.lean) · [Marks.PositiveBoxes](PositiveBoxes.lean) · [Marks.TopBox](TopBox.lean) · [Marks.CommonPart](CommonPart.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Marks/Main](Main.lean) → [GenericPrime/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ConjugateTower/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../../Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `mem_conjSubgroup_iff₃_atEveryPrime`
 
-~~~lean
-theorem conj_main_atEveryPrime (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) : ConjugationStatementAtEveryPrime p := by
-~~~
+In this directory, [ConjugateTower.Action](Action.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearForms.lean](LinearForms.lean#L34) at line 34
+$$
+( x : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace A )
+$$
 
-~~~lean
-theorem weightOne_iff_of_conjugateCharacterRel_atEveryPrime (f : ArithSemidirectProduct₂AtEveryPrime A) (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]) (hr : ConjugateCharacterRelAtEveryPrime A f V V' w w')
-~~~
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`, $\mathbf{N2}$ denotes `omEAtEveryPrime`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₃_atEveryPrime
+    (x : ArithSemidirectProduct₂AtEveryPrime A) :
+    x ∈ omEAtEveryPrime T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemidirectConjugation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.WeightOneForms.ConjugateTower.Action"]
+    m2["Field"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.WeightOneForms.ConjugateTower.Action"]
+    m4["Homomorphisms"]
+    m5["Finiteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugateTower.SemidirectConjugation](SemidirectConjugation.lean) · [ConjugateTower.Action](Action.lean) · [ConjugateTower.Field](Field.lean) · [ConjugateTower.Action](../../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/WeightOneForms/ConjugateTower/Action.lean) · [ConjugateTower.Homomorphisms](Homomorphisms.lean) · [ConjugateTower.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateOnTheLine | 1 | [ConjugateTower/SemidirectConjugation](SemidirectConjugation.lean) → [CoordinateOnTheLine/ActionOnPlaces](../../CoordinateOnTheLine/ActionOnPlaces.lean) |
 | Existence.lean | 1 | [ConjugateTower/Forms](Forms.lean) → [WeightOneForms/Existence](../Existence.lean) |
 | Main.lean | 1 | [ConjugateTower/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

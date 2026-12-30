@@ -16,11 +16,44 @@ One exit from this directory is [StrictConditionTotallyReal](StrictConditionTota
 
 [GreenbergWiles/StrictConditionTotallyReal](StrictConditionTotallyReal.lean) → [Assembly/Part02](../../LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrictConditionTotallyReal.lean](StrictConditionTotallyReal.lean#L6) at line 6
+## Statement of `greenbergWilesTotallyReal_holds`
 
-~~~lean
-theorem greenbergWilesTotallyReal_holds : ArtinGalois.Sel.GreenbergWilesTotallyReal := by
-~~~
+In this directory, [GreenbergWiles.StrictConditionTotallyReal](StrictConditionTotallyReal.lean#L6) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `GreenbergWilesTotallyReal`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Sel} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem greenbergWilesTotallyReal_holds :
+    ArtinGalois.Sel.GreenbergWilesTotallyReal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointSelmerVanishing"]
+    m1["StrictCondition<br/>TotallyReal"]
+    m2["TotallyReal"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Selmer.AdjointSelmerVanishing](../../../GaloisFields/Statements/Selmer/AdjointSelmerVanishing.lean) · [GreenbergWiles.StrictConditionTotallyReal](StrictConditionTotallyReal.lean) · [GreenbergWiles.TotallyReal](../../SelmerGroups/PoitouTate/GreenbergWiles/TotallyReal.lean) · [Assembly.Part02](../../LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [GreenbergWiles/StrictConditionTotallyReal](StrictConditionTotallyReal.lean) → [Assembly/Part02](../../LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

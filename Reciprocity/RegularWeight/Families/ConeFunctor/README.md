@@ -16,17 +16,53 @@ One exit from this directory is [CutChain](CutChain.lean), imported by [Families
 
 [ConeFunctor/CutChain](CutChain.lean) → [Patching/PrimeUniqueness](../Patching/PrimeUniqueness.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CutChain.lean](CutChain.lean#L495) at line 495
+## Statement of `phiSplit`
 
-~~~lean
-theorem piConeHolds : T.PiCone := fun _ _ _ _ _ _ _ 𝔇 t u M => ConeExactSequence.coneEx 𝔇 t u M
-~~~
+In this directory, [ConeFunctor.LatticeFiniteness](LatticeFiniteness.lean#L238) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeFiniteness.lean](LatticeFiniteness.lean#L727) at line 727
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem NonPolarizableAndCovers.plainCone_standardModules_holds : ChangeOfWeight.WeightChangeSteps.T.PcY := by
-~~~
+- $[ \mathsf{CommRing} \thinspace G ]$
+
+- $( v \thinspace u \thinspace y : G )$
+
+The conclusion is
+
+$$
+v - u \cdot ( 1 + y ) = ( v - u ) - u \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phiSplit
+    {G : Type}
+    [CommRing G]
+    (v u y : G) :
+    v - u * (1 + y) = (v - u) - u * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutChain"]
+    m1["LatticeFiniteness"]
+    m2["Defs"]
+    m3["Arithmetic"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConeFunctor.CutChain](CutChain.lean) · [ConeFunctor.LatticeFiniteness](LatticeFiniteness.lean) · [PatchingAlgebra.Defs](../../../../Functoriality/SmallRank/Algebra/PatchingAlgebra/Defs.lean) · [ImprimitiveImage.Arithmetic](../../../../Functoriality/SmallRank/GaloisRepresentations/ImprimitiveImage/Arithmetic.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonomialModules | 1 | [ConeFunctor/ExactSequence](ExactSequence.lean) → [MonomialModules/NakayamaAtPrime](../MonomialModules/NakayamaAtPrime.lean) |
 | Patching | 1 | [ConeFunctor/CutChain](CutChain.lean) → [Patching/PrimeUniqueness](../Patching/PrimeUniqueness.lean) |
 | WeightChange | 1 | [ConeFunctor/Support](Support.lean) → [WeightChange/StandardModules](../WeightChange/StandardModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

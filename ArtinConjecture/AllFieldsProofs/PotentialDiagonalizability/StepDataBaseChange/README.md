@@ -16,17 +16,52 @@ One exit from this directory is [ComponentMap](ComponentMap.lean), imported by [
 
 [StepDataBaseChange/ComponentMap](ComponentMap.lean) → [PointData/StepBaseChange](../../RankInduction/PotentialDiagonalizability/PointData/StepBaseChange.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentMap.lean](ComponentMap.lean#L37) at line 37
+## Statement of `wittCoeffSet_mono`
 
-~~~lean
-theorem j_surj_K {K E : PadicCoeffField p} [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] E] (X : DistinguishedElementData K E)
-~~~
+In this directory, [StepDataBaseChange.BreuilKisinInclusion](BreuilKisinInclusion.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BreuilKisinInclusion.lean](BreuilKisinInclusion.lean#L82) at line 82
+- $\lbrace K \thinspace K_{1} : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem breuilKisinCoeffSubmodule_incT {K K₁ E E₁ : PadicCoeffField p} (hK : K ≤ K₁) {u u₁ : Fl p} (e : ℕ) (he : 0 < e) (hx : u₁ ^ e = u)
-~~~
+- $( \mathsf{hK} : K \le K_{1} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `WittResidueFieldSet`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace K \subseteq \mathbf{N2} \thinspace K_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wittCoeffSet_mono
+    {K K₁ : PadicCoeffField p}
+    (hK : K ≤ K₁) :
+    WittResidueFieldSet K ⊆ WittResidueFieldSet K₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["BreuilKisinInclusion"]
+    m2["StepBaseChange"]
+    m3["Twist"]
+    m4["RamifiedBaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [StepDataBaseChange.BreuilKisinInclusion](BreuilKisinInclusion.lean) · [PointData.StepBaseChange](../../RankInduction/PotentialDiagonalizability/PointData/StepBaseChange.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) · [DiagonalEnds.RamifiedBaseChange](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/RamifiedBaseChange.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 6 | [StepDataBaseChange/BreuilKisinInclusion](BreuilKisinInclusion.lean) → [PointData/StepBaseChange](../../RankInduction/PotentialDiagonalizability/PointData/StepBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

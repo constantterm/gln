@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [TeichmullerRoots/Main](Main.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `teichmullerMap_mem_WF`
 
-~~~lean
-theorem mu_holds : PadicSections.G.GeoOfTrT.TruncatedWittRootsOfUnity := by
-~~~
+In this directory, [TeichmullerRoots.DifferenceDivides](DifferenceDivides.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L18) at line 18
+- $( \mathsf{om} : \mathbf{N1} \thinspace k \thinspace p )$
 
-~~~lean
-theorem mu0_holds : PadicSections.G.GeoOfTrT.TruncatedWittTeichmullerFacts := by
-~~~
+- $\lbrace Q : \mathbb{N} \rbrace$
+
+- $( \mathsf{hQ} : 1 \lt Q )$
+
+- $\lbrace x : \mathbf{N2} \thinspace k \rbrace$
+
+- $( \mathsf{hx} : x \in \mathsf{Hzk} . \mathbf{N3} . \mathbf{N4} \thinspace k \thinspace Q )$
+
+Here $\mathbf{N1}$ denotes `TeichmullerMapData`, $\mathbf{N2}$ denotes `AlgebraicClosure`, $\mathbf{N3}$ denotes `TeichmullerPowerSums`, $\mathbf{N4}$ denotes `NonzeroFrobeniusFixedRoots`, $\mathbf{N5}$ denotes `TeichmullerWittSubring`.
+
+The conclusion is
+
+$$
+\mathsf{om} . \mathsf{om} \thinspace x \in \mathbf{N5} \thinspace k \thinspace \mathsf{om} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem teichmullerMap_mem_WF
+    (om : TeichmullerMapData k p)
+    {Q : ℕ}
+    (hQ : 1 < Q)
+    {x : AlgebraicClosure k}
+    (hx : x ∈ Hzk.TeichmullerPowerSums.NonzeroFrobeniusFixedRoots k Q) :
+    om.om x ∈ TeichmullerWittSubring k om Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittVectorIntegrality"]
+    m1["DifferenceDivides"]
+    m2["TeichmullerPowerSums"]
+    m3["FibreStatements"]
+    m4["DistinctResidues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ReciprocalRoots.WittVectorIntegrality](../../LFunctions/ReciprocalRoots/WittVectorIntegrality.lean) · [TeichmullerRoots.DifferenceDivides](DifferenceDivides.lean) · [PolynomialModel.TeichmullerPowerSums](../../TraceFormula/PolynomialModel/TeichmullerPowerSums.lean) · [WittLiftTrace.FibreStatements](../../FormalGeometry/WittLiftTrace/FibreStatements.lean) · [TeichmullerRoots.DistinctResidues](DistinctResidues.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [TeichmullerRoots/Main](Main.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

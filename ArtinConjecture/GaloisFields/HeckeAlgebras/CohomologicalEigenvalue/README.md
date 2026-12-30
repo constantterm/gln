@@ -16,17 +16,49 @@ One exit from this directory is [HeckeTerms](HeckeTerms.lean), imported by [Asse
 
 [CohomologicalEigenvalue/HeckeTerms](HeckeTerms.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeTerms.lean](HeckeTerms.lean#L188) at line 188
+## Statement of `ptγ_mul`
 
-~~~lean
-theorem serJ_holds : ArtinGalois.HeckeEigenStandardLevel.HeckeTermsEqPairingOfComparison := by
-~~~
+In this directory, [CohomologicalEigenvalue.HeckeTerms](HeckeTerms.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( g \thinspace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.splitJ_holds : ArtinGalois.HeckeEigenStandardLevel.SplitJ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \gamma \thinspace X \thinspace ( g \cdot \gamma ) = X . \mathsf{act} \thinspace g \thinspace ( \mathsf{pt} \gamma \thinspace X \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptγ_mul
+    (g γ : GL (Fin N) K) :
+    ptγ X (g * γ) = X.act g (ptγ X γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["HeckeTerms"]
+    m2["ClosedForms"]
+    m3["ConeAction"]
+    m4["Eigenvalue"]
+    m5["OnLists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CohomologicalEigenvalue.HeckeTerms](HeckeTerms.lean) · [StokesOnSimplices.ClosedForms](../../Analysis/StokesOnSimplices/ClosedForms.lean) · [ConeQuotientIntegration.ConeAction](../../AutomorphicForms/ConeQuotientIntegration/ConeAction.lean) · [LocallySymmetricSpaces.Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) · [StokesOnSimplices.OnLists](../../Analysis/StokesOnSimplices/OnLists.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [CohomologicalEigenvalue/HeckeTerms](HeckeTerms.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) |
 | Topology | 3 | [CohomologicalEigenvalue/HeckeTerms](HeckeTerms.lean) → [ChainIndependence/LabellingChange](../../Topology/ChainIndependence/LabellingChange.lean) |
 | Analysis | 1 | [CohomologicalEigenvalue/HeckeTerms](HeckeTerms.lean) → [StokesOnSimplices/OnLists](../../Analysis/StokesOnSimplices/OnLists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

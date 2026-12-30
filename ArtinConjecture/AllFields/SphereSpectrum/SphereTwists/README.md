@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Sphere
 
 [SphereTwists/Main](Main.lean) → [SphereSpectrum/ZetaOperator](../ZetaOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `mem_flat`
 
-~~~lean
-theorem isSphKer [NeZero N] [Field K] [NumberField K] [IsTotallyComplex K] [Algebra E K] [Group G] [MulSemiringAction G K] [SMulCommClass G E K]
-~~~
+In this directory, [SphereTwists.LinearSphere](LinearSphere.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L27) at line 27
+- $\lbrace l : \mathsf{List} \thinspace \iota \rbrace$
 
-~~~lean
-theorem galAut_apply (σ γ) : galAut N K G σ γ = generalLinearEmbeddingMap (gal K σ) γ := rfl
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{flat} \thinspace b \thinspace l \leftrightarrow \forall i \in l , b . \mathsf{repr} \thinspace x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_flat
+    {l : List ι}
+    {x} :
+    x ∈ flat b l ↔ ∀ i ∈ l, b.repr x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orbits"]
+    m1["LinearSphere"]
+    m2["Chains"]
+    m3["ThomCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chains.Orbits](../../Chains/Orbits.lean) · [SphereTwists.LinearSphere](LinearSphere.lean) · [FiniteDomination.Chains](../../../SolubleLayers/LinearMethod/ZetaOperator/FiniteDomination/Chains.lean) · [SphereTwists.ThomCocycle](ThomCocycle.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BrauerQuotient | 1 | [SphereTwists/ThomCocycle](ThomCocycle.lean) → [FundamentalFamily/LowDegreeExactness](../BrauerQuotient/FundamentalFamily/LowDegreeExactness.lean) |
 | EisensteinKronecker | 1 | [SphereTwists/SchwartzFunctions](SchwartzFunctions.lean) → [EisensteinKronecker/SchwartzFunctions](../EisensteinKronecker/SchwartzFunctions.lean) |
 | SmithTheory | 1 | [SphereTwists/SchwartzFunctions](SchwartzFunctions.lean) → [PermutationModules/SchwartzFunctions](../SmithTheory/PermutationModules/SchwartzFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

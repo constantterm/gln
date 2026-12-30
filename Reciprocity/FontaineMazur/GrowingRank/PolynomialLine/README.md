@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [JetTransfer/Line
 
 [PolynomialLine/Main](Main.lean) → [Line/Main](../../JetTransfer/Line/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_line`
 
-~~~lean
-@[simp] theorem line_sub (pos : 0 < n) : (Φ.line pos).sub = Φ.lineSub n := (Φ.exists_line pos).choose_spec
-~~~
+In this directory, [PolynomialLine.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOrder.lean](VanishingOrder.lean#L70) at line 70
+- $( \mathsf{pos} : 0 \lt n )$
 
-~~~lean
-theorem subLim_lineSub {ι : Type} {c : Scales ι} {Λ : ι → DepthSpace} {Λ' : DepthSpace} {D : c.DepthLimit Λ Λ'}
-~~~
+The conclusion is
+
+$$
+\exists L : \mathsf{Line} \thinspace G . \mathsf{toBundle} \thinspace V \thinspace n , L . \mathsf{sub} = \Phi . \mathsf{lineSub} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_line
+    (pos : 0 < n) :
+    ∃ L : Line G.toBundle V n, L.sub = Φ.lineSub n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineAxioms"]
+    m1["PolynomialLine.Main"]
+    m2["Line.Main"]
+    m3["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PolynomialLine.LineAxioms](LineAxioms.lean) · [PolynomialLine.Main](Main.lean) · [Line.Main](../../JetTransfer/Line/Main.lean) · [Loss.Pullback](../../DeRham/Loss/Pullback.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetTransfer | 4 | [PolynomialLine/Main](Main.lean) → [Line/Main](../../JetTransfer/Line/Main.lean) |
 | DeRham | 2 | [PolynomialLine/Main](Main.lean) → [Loss/Pullback](../../DeRham/Loss/Pullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

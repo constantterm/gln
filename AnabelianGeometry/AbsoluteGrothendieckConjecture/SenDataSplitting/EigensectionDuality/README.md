@@ -16,17 +16,45 @@ One exit from this directory is [Duality](Duality.lean), imported by [AbsoluteGr
 
 [EigensectionDuality/Duality](Duality.lean) → [SenDataSplitting/Duality](../Duality.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L31) at line 31
+## Statement of `coeff_one_C_mul_X_mul_es`
 
-~~~lean
-theorem classDuality_of_classesOfPoint (hDA : DualityThetaCompatibility p) (hL : ProPSurfaceGroupDuality.LinkStatement p) (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProPSurfaceGroupDuality.BaseS…
-~~~
+In this directory, [EigensectionDuality.Radical](Radical.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionPairing.lean](EigensectionPairing.lean#L10) at line 10
+- $( c \thinspace y : \mathsf{CC} )$
 
-~~~lean
-theorem eigensectionDuality_abs (hF : ProPSurfaceGroupDuality.FormStatement) (hB : ProPSurfaceGroupDuality.BaseStatement) (hC : ProPSurfaceGroupDuality.CompactSupportCohomologyCone) (hc : holomorphicClo…
-~~~
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace 1 \thinspace ( C \thinspace c \cdot X \cdot \mathsf{es} \thinspace y ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_one_C_mul_X_mul_es
+    (c y : CC) :
+    coeff 1 (C c * X * es y) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialEquation"]
+    m1["Radical"]
+    m2["EigensectionPairing"]
+    m3["Duality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EigensectionDuality.DifferentialEquation](DifferentialEquation.lean) · [EigensectionDuality.Radical](Radical.lean) · [EigensectionDuality.EigensectionPairing](EigensectionPairing.lean) · [EigensectionDuality.Duality](Duality.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [EigensectionDuality/Duality](Duality.lean) → [EigensectionDuality/Duality](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionDuality/Duality.lean) |
 | ClosedSurfaceGroups | 2 | [EigensectionDuality/EigensectionPairing](EigensectionPairing.lean) → [Duality/CuspChains](../../ClosedSurfaceGroups/Duality/CuspChains.lean) |
 | Duality.lean | 1 | [EigensectionDuality/Duality](Duality.lean) → [SenDataSplitting/Duality](../Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

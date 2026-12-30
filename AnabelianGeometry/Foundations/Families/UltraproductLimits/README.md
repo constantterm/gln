@@ -16,17 +16,53 @@ One exit from this directory is [GeneralIsomorphism](GeneralIsomorphism.lean), i
 
 [UltraproductLimits/GeneralIsomorphism](GeneralIsomorphism.lean) → [FiniteClasses/Family](../../Assembly/FiniteClasses/Family.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralIsomorphism.lean](GeneralIsomorphism.lean#L22) at line 22
+## Statement of `ext_eq_snoc`
 
-~~~lean
-structure GeneralUltralimitData where
-~~~
+In this directory, [UltraproductLimits.LargeSets](LargeSets.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFamily.lean](RationalFamily.lean#L78) at line 78
+- $\lbrace F : \mathsf{Fam} \rbrace$
 
-~~~lean
-theorem ob_eq_ob_replace_component {r : ℕ} (x : PlaceDegreeTuple K r) (d : ℕ) (h : IsObjectPoint F x) (h' : IsObjectPoint F (x.1, d, x.2.2)) :
-~~~
+- $( o \thinspace x : \mathbf{N1} \thinspace F )$
+
+- $( h : \mathsf{Ext} \thinspace F \thinspace o \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `MarkedFamilyMember`.
+
+The conclusion is
+
+$$
+\exists ( p : \mathsf{HPlace} \thinspace F . k \thinspace ( F . L \thinspace o . i ) ) \thinspace ( \mathsf{hp} : \mathsf{New} \thinspace o \thinspace p ) , \mathsf{snocObject} \thinspace o \thinspace p \thinspace \mathsf{hp} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_eq_snoc
+    {F : Fam}
+    (o x : MarkedFamilyMember F)
+    (h : Ext F o x) :
+    ∃ (p : HPlace F.k (F.L o.i)) (hp : New o p), snocObject o p hp = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LargeSets"]
+    m2["LargeSetStatements"]
+    m3["LimitsAndFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UltraproductLimits.Statements](Statements.lean) · [UltraproductLimits.LargeSets](LargeSets.lean) · [UltraproductLimits.LargeSetStatements](LargeSetStatements.lean) · [FiniteClasses.LimitsAndFiniteness](../../Assembly/FiniteClasses/LimitsAndFiniteness.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BackAndForthArgument | 3 | [UltraproductLimits/Main](Main.lean) → [BackAndForthArgument/Main](../BackAndForthArgument/Main.lean) |
 | ModuliSpaces | 2 | [UltraproductLimits/GeneralIsomorphism](GeneralIsomorphism.lean) → [FrobeniusMatching/QuotientMatch](../../ModuliSpaces/FrobeniusMatching/QuotientMatch.lean) |
 | Statements | 2 | [UltraproductLimits/GeneralIsomorphism](GeneralIsomorphism.lean) → [MarkedCurves/DefinableFunctions](../../Statements/MarkedCurves/DefinableFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

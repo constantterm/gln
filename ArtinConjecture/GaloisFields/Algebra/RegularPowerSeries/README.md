@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [RegularPowerSeries/Main](Main.lean) → [HidaFamilies/Algebra](../../Assembly/HidaFamilies/Algebra.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_of_diag_eq`
 
-~~~lean
-theorem ArtinGalois.FA.regular_power_series_setup_holds : ArtinGalois.FA.TwistedTraceHypothesesSpecialPrime := by
-~~~
+In this directory, [RegularPowerSeries.DerivationUnique](DerivationUnique.lean#L23) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationUnique.lean](DerivationUnique.lean#L156) at line 156
+- $( x \thinspace y : \mathsf{B0} \thinspace O \thinspace m \thinspace f )$
 
-~~~lean
-lemma eq_DB_of_compatible_pderiv (i : Fin m) (D : Derivation ℤ (LocalizedBaseQuotient O m f q) (LocalizedBaseQuotient O m f q))
-~~~
+- $( h : \mathsf{diag} \thinspace O \thinspace m \thinspace f \thinspace x = \mathsf{diag} \thinspace O \thinspace m \thinspace f \thinspace y )$
+
+The conclusion is
+
+$$
+x \in q \leftrightarrow y \in q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_of_diag_eq
+    (x y : B0 O m f)
+    (h : diag O m f x = diag O m f y) :
+    x ∈ q ↔ y ∈ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedQuotientRegular"]
+    m1["DerivationUnique"]
+    m2["MemLp"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RegularPowerSeries.CompletedQuotientRegular](CompletedQuotientRegular.lean) · [RegularPowerSeries.DerivationUnique](DerivationUnique.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RegularPowerSeries.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RegularPowerSeries/Main](Main.lean) → [HidaFamilies/Algebra](../../Assembly/HidaFamilies/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

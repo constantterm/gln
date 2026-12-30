@@ -16,11 +16,57 @@ One exit from this directory is [WeightZero](WeightZero.lean), imported by [Abso
 
 [Assembly/WeightZero](WeightZero.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightZero.lean](WeightZero.lean#L94) at line 94
+## Statement of `exists_senOperator_of_isOpen_atEveryPrime`
 
-~~~lean
-theorem analyticVanishingPositiveMeasure_of_genusBound_atEveryPrime (hW : UniformMultiplicitiesBoundWeightsAtEveryPrime p) (hA : HypothesesPassToLargeGenusAtEveryPrime p) (hB : GenusBoundedByWeightsAtEv…
-~~~
+In this directory, [Assembly.WeightZero](WeightZero.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hG} : \mathbf{N1} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
+
+- $( V : \mathsf{Subgroup} \thinspace F )$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `SurfaceGroupGaloisHypothesesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists \mathsf{Th} , \mathsf{ThSpec} \thinspace p \thinspace \rho \thinspace V \thinspace \mathsf{Th}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_senOperator_of_isOpen_atEveryPrime
+    (hG : SurfaceGroupGaloisHypothesesAtEveryPrime p H0 F ρ)
+    (V : Subgroup F)
+    (hV : IsOpen (V : Set F)) :
+    ∃ Th, ThSpec p ρ V Th
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.Assembly.WeightZero"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.Assembly.WeightZero"]
+    m2["Main"]
+    m3["IntermediateStatements"]
+    m4["WeightMultiplicities.<br/>WeightZero"]
+    m5["UniformWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.WeightZero](../../../../AbsoluteGrothendieckConjecture/WeightMultiplicities/Assembly/WeightZero.lean) · [Assembly.WeightZero](WeightZero.lean) · [InertiaProjectivity.Main](../../InertiaProjectivity/Main.lean) · [WeightMultiplicities.IntermediateStatements](../IntermediateStatements.lean) · [WeightMultiplicities.WeightZero](../WeightZero.lean) · [OpenSubgroups.UniformWeights](../../Splitting/OpenSubgroups/UniformWeights.lean)
 
 ## Files here
 
@@ -49,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Splitting | 1 | [Assembly/WeightZero](WeightZero.lean) → [OpenSubgroups/UniformWeights](../../Splitting/OpenSubgroups/UniformWeights.lean) |
 | WeightZero.lean | 1 | [Assembly/WeightZero](WeightZero.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

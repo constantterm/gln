@@ -16,17 +16,45 @@ One exit from this directory is [FiniteLengthModules](FiniteLengthModules.lean),
 
 [Tensor/FiniteLengthModules](FiniteLengthModules.lean) → [LefschetzLift/SheafOverModule](../SheafOverModule.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLengthModules.lean](FiniteLengthModules.lean#L108) at line 108
+## Statement of `lies_iff`
 
-~~~lean
-theorem exists_values (K : Type) [OpField K] [Algebra ℚ K] : ∃ (W : Values) (φ : K →+* W.End), ∀ x, W.rel (LinearMap.range (φ x)) = ‖x‖ := by
-~~~
+In this directory, [Tensor.TensorOperators](TensorOperators.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L55) at line 55
+- $\lbrace x : \mathsf{Symbols} \thinspace B \rbrace$
 
-~~~lean
-theorem nonempty_extension [Algebra ℚ K] (step : ∀ W ψ, Step B O z Rel W ψ) : Nonempty (Extension B O z Rel) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace x \leftrightarrow \mathsf{Lies} \thinspace ( \mathsf{block} \thinspace S ) \thinspace ( \mathsf{val} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    {x : Symbols B} :
+    Lies S x ↔ Lies (block S) (val x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteAction"]
+    m1["TensorOperators"]
+    m2["TensorPowers"]
+    m3["SpacesToField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ultralimits.SiteAction](../../../Foundations/Ultralimits/SiteAction.lean) · [Tensor.TensorOperators](TensorOperators.lean) · [Rings.TensorPowers](../../../QuaternionForms/Rings/TensorPowers.lean) · [Tensor.SpacesToField](SpacesToField.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftSections.lean | 1 | [Tensor/SpacesToField](SpacesToField.lean) → [LefschetzLift/LiftSections](../LiftSections.lean) |
 | SheafLift.lean | 1 | [Tensor/Main](Main.lean) → [LefschetzLift/SheafLift](../SheafLift.lean) |
 | SheafOverModule.lean | 1 | [Tensor/FiniteLengthModules](FiniteLengthModules.lean) → [LefschetzLift/SheafOverModule](../SheafOverModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

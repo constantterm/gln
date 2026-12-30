@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SpectralDensity/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `zero_le_bx`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.familyCountFourthClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.FamilyCountFourthClaim :=
-~~~
+In this directory, [SpectralDensity.PolynomialBoxBounds](PolynomialBoxBounds.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedIdentity.lean](ShiftedIdentity.lean#L12) at line 12
+- $( \mathsf{lo} \thinspace \mathsf{hi} : \mathsf{Fin} \thinspace m \to \mathbb{R} )$
 
-~~~lean
-theorem pcP (R r : ℕ) : ArtinGaloisProofs.a12_s4.PcP R r := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{bx} \thinspace \mathsf{lo} \thinspace \mathsf{hi}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_le_bx
+    (lo hi : Fin m → ℝ) :
+    0 ≤ bx lo hi
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineShiftFourier"]
+    m1["PolynomialBoxBounds"]
+    m2["MemLp"]
+    m3["SeparateHolomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpectralDensity.LineShiftFourier](LineShiftFourier.lean) · [SpectralDensity.PolynomialBoxBounds](PolynomialBoxBounds.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SpectralDensity.SeparateHolomorphy](SeparateHolomorphy.lean)
 
 ## Files here
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SpectralDensity/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

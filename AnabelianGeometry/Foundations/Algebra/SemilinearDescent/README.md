@@ -16,17 +16,56 @@ One exit from this directory is [Generators](Generators.lean), imported by [Alge
 
 [SemilinearDescent/Generators](Generators.lean) → [SaturatedModules/Main](../SaturatedModules/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L7) at line 7
+## Statement of `initialCoordSubmodule_mem`
 
-~~~lean
-theorem semilinearStable_gen {A C : Type} [CommRing A] [CommRing C] [Algebra A C] [Module.Flat A C]
-~~~
+In this directory, [SemilinearDescent.Pivot](Pivot.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientAnnihilator.lean](QuotientAnnihilator.lean#L12) at line 12
+- $\lbrace C : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem mem_span_of_pow_mul_eq_zero_truncatedWitt (W : Type) [CommRing W] [IsDomain W] (p : W) (hp : p ≠ 0) (κ e : ℕ)
-~~~
+- $[ \mathsf{CommRing} \thinspace C ]$
+
+- $\lbrace n \thinspace k : \mathbb{N} \rbrace$
+
+- $\lbrace x : \mathsf{Fin} \thinspace n \to C \rbrace$
+
+Here $\mathbf{N1}$ denotes `InitialCoordSubmodule`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace C \thinspace n \thinspace k \leftrightarrow \forall l : \mathsf{Fin} \thinspace n , k \le l . \mathsf{val} \to x \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem initialCoordSubmodule_mem
+    {C : Type}
+    [CommRing C]
+    {n k : ℕ}
+    {x : Fin n → C} :
+    x ∈ InitialCoordSubmodule C n k ↔ ∀ l : Fin n, k ≤ l.val → x l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatBaseChange"]
+    m1["Pivot"]
+    m2["Part01Key"]
+    m3["Generators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SemilinearDescent.FlatBaseChange](FlatBaseChange.lean) · [SemilinearDescent.Pivot](Pivot.lean) · [Parts.Part01Key](../../Parts/Part01Key.lean) · [SemilinearDescent.Generators](Generators.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Parts | 2 | [SemilinearDescent/Pivot](Pivot.lean) → [Parts/Part01Key](../../Parts/Part01Key.lean) |
 | SaturatedModules | 2 | [SemilinearDescent/Generators](Generators.lean) → [SaturatedModules/Main](../SaturatedModules/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

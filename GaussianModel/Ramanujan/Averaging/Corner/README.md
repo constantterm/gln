@@ -16,17 +16,44 @@ One exit from this directory is [Atlas](Atlas.lean), imported by [Ramanujan/Aver
 
 [Corner/Atlas](Atlas.lean) → [Averaging/Corner](../Corner.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Atlas.lean](Atlas.lean#L123) at line 123
+## Statement of `frame_covers`
 
-~~~lean
-theorem knows_cornerJet (Q : π.Patch) : (cornerAtlas M G h).Knows (cornerChart M l G Q) (cornerJet M l G Q) := .chart (𝔄 := cornerAtlas M G h) Q
-~~~
+In this directory, [Corner.ThetaRestriction](ThetaRestriction.lean#L41) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClassConvergence.lean](ClassConvergence.lean#L84) at line 84
+The conclusion is
 
-~~~lean
-theorem converges_sum (h : ∀ a, Converges F (l a)) : Converges F (∑ a, w a • l a) := fun x V z o c =>
-~~~
+$$
+\forall x \in \pi . Z , \exists i , F . s \thinspace i \notin x . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_covers :
+    ∀ x ∈ π.Z, ∃ i, F.s i ∉ x.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartFactorisation"]
+    m1["ThetaRestriction"]
+    m2["CornerPoleBound"]
+    m3["Cohomology"]
+    m4["Corner"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Corner.ChartFactorisation](ChartFactorisation.lean) · [Corner.ThetaRestriction](ThetaRestriction.lean) · [Averaging.CornerPoleBound](../CornerPoleBound.lean) · [DescentVariety.Cohomology](../DescentVariety/Cohomology.lean) · [Averaging.Corner](../Corner.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Corner.lean | 3 | [Corner/Atlas](Atlas.lean) → [Averaging/Corner](../Corner.lean) |
 | ArthurParameters | 2 | [Corner/Atlas](Atlas.lean) → [FormalNeighbourhood/PatchLimit](../../../ArthurParameters/SquareIntegrable/Lamination/FormalNeighbourhood/PatchLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

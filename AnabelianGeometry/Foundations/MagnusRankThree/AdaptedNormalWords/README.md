@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Magn
 
 [AdaptedNormalWords/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_shortNormalWords_iff`
 
-~~~lean
-theorem adaptedNormalWords_holds : AdaptedNormalWords := by
-~~~
+In this directory, [AdaptedNormalWords.Injectivity](Injectivity.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L83) at line 83
+- $( \mathsf{hw} : 1 \le w )$
 
-~~~lean
-theorem exists_normal_mk_fromAdaptedLetters_eq (q : SurfaceWordRing p g w n) : ∃ s : IntWordComb (SL g), (∀ l ∈ s.support, SNormal (by omega) l) ∧
-~~~
+- $( l : \mathsf{List} \thinspace ( \mathsf{SL} \thinspace g ) )$
+
+Here $\mathbf{N1}$ denotes `ShortNormalWords`.
+
+The conclusion is
+
+$$
+l \in \mathbf{N1} \thinspace g \thinspace \mathsf{hg} \thinspace w \thinspace n \leftrightarrow \mathsf{SNormal} \thinspace \mathsf{hg} \thinspace l \land w \cdot l . \mathsf{length} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_shortNormalWords_iff
+    (hw : 1 ≤ w)
+    (l : List (SL g)) :
+    l ∈ ShortNormalWords g hg w n ↔ SNormal hg l ∧ w * l.length < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surjectivity"]
+    m1["Injectivity"]
+    m2["NormalWordBasis"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdaptedNormalWords.Surjectivity](Surjectivity.lean) · [AdaptedNormalWords.Injectivity](Injectivity.lean) · [MagnusExpansion.NormalWordBasis](../../MagnusExpansion/NormalWordBasis.lean) · [AdaptedNormalWords.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphismPowers | 2 | [AdaptedNormalWords/Main](Main.lean) → [AutomorphismPowers/Main](../AutomorphismPowers/Main.lean) |
 | MagnusExpansion | 1 | [AdaptedNormalWords/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
 | SymbolFiltration | 1 | [AdaptedNormalWords/Main](Main.lean) → [SymbolFiltration/Main](../SymbolFiltration/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

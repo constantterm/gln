@@ -16,17 +16,45 @@ One exit from this directory is [Zeta](Zeta.lean), imported by [EveryField/MainC
 
 [Operators/Zeta](Zeta.lean) → [MainConjecture/Theta](../MainConjecture/Theta.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Zeta.lean](Zeta.lean#L150) at line 150
+## Statement of `mem_co`
 
-~~~lean
-theorem euler (k : X.IsOrd S Ψ) {v} (hv : v ∉ S) :
-~~~
+In this subtree, [Duality.Group](Duality/Group.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theta.lean](Theta.lean#L96) at line 96
+- $\lbrace I \thinspace i \rbrace$
 
-~~~lean
-theorem _root_.ArtinAllFields.EF.Op.kappaAll_map (Q : Quad p k 𝔈) (root : ∀ v, ∃ ζ : 𝒦 v, IsPrimitiveRoot ζ p) (𝔟 : ∀ v, Bd Λ A (𝒦 v)) (𝔟' : ∀ v, Bd Λ' A' (𝒦 v)) (s)
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{co} \thinspace N \thinspace I \leftrightarrow i \lt N \land N - ( i + 1 ) \notin I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_co
+    {I i} :
+    i ∈ co N I ↔ i < N ∧ N - (i + 1) ∉ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["Group"]
+    m2["Combinatorics"]
+    m3["Chains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Local.Components](../../Complexes/OrdinaryChains/Local/Components.lean) · [Duality.Group](Duality/Group.lean) · [Positions.Combinatorics](../../Complexes/OrdinaryChains/Positions/Combinatorics.lean) · [Duality.Chains](Duality/Chains.lean)
 
 ## Subdirectories
 
@@ -123,5 +151,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainConjecture | 27 | [Operators/Theta](Theta.lean) → [MainConjecture/Theta](../MainConjecture/Theta.lean) |
 | PatchedComplexes | 14 | [EulerCycles/ArtinMap](EulerCycles/ArtinMap.lean) → [CuspForms/GaloisRepresentation](../PatchedComplexes/CuspForms/GaloisRepresentation.lean) |
 | Compressions | 10 | [Boundary/CauchySeriesTheta](Boundary/CauchySeriesTheta.lean) → [Rigidity/KatzOperatorLift](../Compressions/Rigidity/KatzOperatorLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

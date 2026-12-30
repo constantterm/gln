@@ -16,17 +16,52 @@ One exit from this directory is [LocalTateIntegrals](LocalTateIntegrals.lean), i
 
 [KatzMeasureConstruction/LocalTateIntegrals](LocalTateIntegrals.lean) → [LocalFourierInversion/Main](../../HarmonicAnalysis/LocalFourierInversion/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalTateIntegrals.lean](LocalTateIntegrals.lean#L11) at line 11
+## Statement of `mem_shell`
 
-~~~lean
-def unitSubgroupIndicator {w : FinitePlaceType K} (U : Subgroup (w.adicCompletion K)ˣ) : w.adicCompletion K → ℂ :=
-~~~
+In a related module on the import path, [TateZetaIntegral.BallIntegrals](../../LFunctions/TateZetaIntegral/BallIntegrals.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignedFundamentalDomain.lean](SignedFundamentalDomain.lean#L33) at line 33
+- $\lbrace n : \mathbb{Z} \rbrace$
 
-~~~lean
-structure StepHyp {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (E : Type) [Field E] [NumberField E] (ιE : E →+* ℂ)
-~~~
+- $\lbrace x : w . \mathsf{adicCompletion} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{shell} \thinspace w \thinspace n \leftrightarrow \mathsf{Valued} . v \thinspace x = \mathsf{exp} \thinspace ( - n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_shell
+    {n : ℤ}
+    {x : w.adicCompletion K} :
+    x ∈ shell w n ↔ Valued.v x = exp (-n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTateIntegrals"]
+    m1["BallIntegrals"]
+    m2["Statement"]
+    m3["Assembly"]
+    m4["Main"]
+    m5["LocalAboveP"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[KatzMeasureConstruction.LocalTateIntegrals](LocalTateIntegrals.lean) · [TateZetaIntegral.BallIntegrals](../../LFunctions/TateZetaIntegral/BallIntegrals.lean) · [TateLocalTheory.Statement](../../LFunctions/TateLocalTheory/Statement.lean) · [KatzMeasureConstruction.Assembly](Assembly.lean) · [LocalFourierInversion.Main](../../HarmonicAnalysis/LocalFourierInversion/Main.lean) · [TateZetaIntegral.LocalAboveP](../../LFunctions/TateZetaIntegral/LocalAboveP.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 1 | [KatzMeasureConstruction/LocalTateIntegrals](LocalTateIntegrals.lean) → [LocalFourierInversion/Main](../../HarmonicAnalysis/LocalFourierInversion/Main.lean) |
 | Lattices | 1 | [KatzMeasureConstruction/LatticeVolumeUnit](LatticeVolumeUnit.lean) → [SelfDualVolume/CompletionEmbeddings](../../Lattices/SelfDualVolume/CompletionEmbeddings.lean) |
 | NumberFields | 1 | [KatzMeasureConstruction/SignedFundamentalDomain](SignedFundamentalDomain.lean) → [SignedFundamentalDomain/Main](../../NumberFields/SignedFundamentalDomain/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

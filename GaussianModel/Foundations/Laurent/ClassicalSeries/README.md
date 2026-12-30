@@ -16,17 +16,45 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [ClassicalSeries/Substitution](Substitution.lean) → [ArtinSchreier/ScalarSeries](../ArtinSchreier/ScalarSeries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L131) at line 131
+## Statement of `exists_eq`
 
-~~~lean
-theorem root_pow (z : n ≠ 0) : root k (n ^ m) = root k n ^ m := by
-~~~
+In this directory, [ClassicalSeries.Substitution](Substitution.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries.lean](PowerSeries.lean#L75) at line 75
+- $( p : 0 \lt x . \mathsf{order} )$
 
-~~~lean
-theorem exists_expansion {V : Type*} [CommRing V] [IsDomain V] [Algebra k V] {π : V} (z : π ≠ 0) (u : ¬IsUnit π)
-~~~
+The conclusion is
+
+$$
+\exists \tau : \mathsf{Subst} \thinspace k , \tau \thinspace ( \mathsf{var} \thinspace k ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (p : 0 < x.order) :
+    ∃ τ : Subst k, τ (var k) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeries"]
+    m1["Substitution"]
+    m2["ScalarSeries"]
+    m3["Cover"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassicalSeries.PowerSeries](PowerSeries.lean) · [ClassicalSeries.Substitution](Substitution.lean) · [ArtinSchreier.ScalarSeries](../ArtinSchreier/ScalarSeries.lean) · [ArtinSchreier.Cover](../ArtinSchreier/Cover.lean)
 
 ## Files here
 
@@ -45,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinSchreier | 1 | [ClassicalSeries/Substitution](Substitution.lean) → [ArtinSchreier/ScalarSeries](../ArtinSchreier/ScalarSeries.lean) |
 | Residue | 1 | [ClassicalSeries/PowerSeries](PowerSeries.lean) → [Residue/ConnectedSubstitutions](../Residue/ConnectedSubstitutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [EntireIntegral](EntireIntegral.lean), imported 
 
 [RankinSelbergUnfolding/EntireIntegral](EntireIntegral.lean) → [Asai/Statement](../Asai/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EntireIntegral.lean](EntireIntegral.lean#L1106) at line 1106
+## Statement of `mem_iff_iT_mem`
 
-~~~lean
-theorem fin6 (hn : 0 < n) (r : ℕ) {σ : ℝ} (hσ : ((r + (n * AutomorphicRepresentationsGL.dK F + 1) + 1 : ℕ) : ℝ) ≤ σ) : ∃ N R : ℕ, ∀ {μ : Measure (G F n)} [μ.IsHaarMeasure] {D DP},
-~~~
+In this directory, [RankinSelbergUnfolding.InverseTranspose](InverseTranspose.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseTranspose.lean](InverseTranspose.lean#L373) at line 373
+- $( x : G \thinspace K \thinspace n )$
 
-~~~lean
-theorem inv : Inv := fun K _ _ m φ h => ⟨smoothCuspidal_comp_inverseTranspose h, sc_star h, smoothCuspidal_rightTranslate h, fun b g => by
-~~~
+The conclusion is
+
+$$
+x \in \Gamma R \thinspace K \thinspace n \thinspace n \leftrightarrow \mathsf{iT} \thinspace x \in \Gamma R \thinspace K \thinspace n \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_iT_mem
+    (x : G K n) :
+    x ∈ ΓR K n n ↔ iT x ∈ ΓR K n n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["InverseTranspose"]
+    m2["FundamentalDomains"]
+    m3["DensityTheorem"]
+    m4["AdditiveEulerProduct"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [RankinSelbergUnfolding.InverseTranspose](InverseTranspose.lean) · [QuotientMeasures.FundamentalDomains](../../MeasureTheory/QuotientMeasures/FundamentalDomains.lean) · [RankinSelberg.DensityTheorem](../RankinSelberg/DensityTheorem.lean) · [EulerProducts.AdditiveEulerProduct](../EulerProducts/AdditiveEulerProduct.lean) · [UnitaryExponents.Main](../../RealGroups/UnitaryExponents/Main.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinSelberg | 7 | [RankinSelbergUnfolding/EntireIntegral](EntireIntegral.lean) → [RankinSelberg/DensityTheorem](../RankinSelberg/DensityTheorem.lean) |
 | ConverseTheorem | 6 | [RankinSelbergUnfolding/InverseTranspose](InverseTranspose.lean) → [ConverseTheorem/WhittakerSeries](../ConverseTheorem/WhittakerSeries.lean) |
 | Asai | 5 | [RankinSelbergUnfolding/EntireIntegral](EntireIntegral.lean) → [Asai/Statement](../Asai/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

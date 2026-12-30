@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ResidueDiscCount/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `parameter_and_inv_mem_gaussValuation`
 
-~~~lean
-theorem residueDiscCount_of_parts (h0 : M0) (h1 : M1) (h2 : M2) (h3 : M3) (hND : NoDefect₂) : ModelConstantsStatement :=
-~~~
+In this directory, [ResidueDiscCount.SpanningFamily](SpanningFamily.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WholeDisc.lean](WholeDisc.lean#L75) at line 75
+- $( i : \mathsf{Fin} \thinspace M . n )$
 
-~~~lean
-theorem wholeDiscIdentity_of_normOne (hU : WholeDiscIdentityNormOne) (hB : ExistsApproximateInverseConstants) : WholeDiscIdentity := by
-~~~
+The conclusion is
+
+$$
+M . t \in M . V \thinspace i \land M . t^{-1} \in M . V \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parameter_and_inv_mem_gaussValuation
+    (i : Fin M.n) :
+    M.t ∈ M.V i ∧ M.t⁻¹ ∈ M.V i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormReductionStatement"]
+    m1["SpanningFamily"]
+    m2["UniformizerLemmas"]
+    m3["FiniteGeneration"]
+    m4["ProductDeterminant"]
+    m5["IntegralElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ResidueDiscCount.NormReductionStatement](NormReductionStatement.lean) · [ResidueDiscCount.SpanningFamily](SpanningFamily.lean) · [PlacesAndDivisors.UniformizerLemmas](../PlacesAndDivisors/UniformizerLemmas.lean) · [PolarGaps.FiniteGeneration](../PolarGaps/FiniteGeneration.lean) · [ResidueDiscCount.ProductDeterminant](ProductDeterminant.lean) · [FiniteOverTateAlgebra.IntegralElements](../../RigidGeometry/FiniteOverTateAlgebra/IntegralElements.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ResidueDiscCount/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | ChartChange | 1 | [ResidueDiscCount/Main](Main.lean) → [ChartChange/TransferMain](../ChartChange/TransferMain.lean) |
 | ConstantReduction | 1 | [ResidueDiscCount/Part02](Part02.lean) → [ConstantReduction/SeparatingElement](../ConstantReduction/SeparatingElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

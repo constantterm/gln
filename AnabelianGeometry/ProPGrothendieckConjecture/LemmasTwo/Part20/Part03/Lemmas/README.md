@@ -16,17 +16,68 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part11/Compl
 
 [Lemmas/Part02](Part02.lean) → [Complements/Part06](../../../Part26/Part11/Complements/Part06.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `two_le_genus_of_not_abelian`
 
-~~~lean
-theorem motivesHaveWeightsZeroOne_holds : CurveAtEachPlace.Z.SecondCurveCriterionStatement := by
-~~~
+In this directory, [Lemmas.Part07](Part07.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L68) at line 68
+- $[ \mathsf{Pf} \thinspace Q ]$
 
-~~~lean
-theorem exists_not_isOfFinOrder_cyclotomicCharacter (kb : ∀ {p : ℕ} [Fact p.Prime], p ≠ 2 → ∀ {F Ω : Type} [Field F] [Field Ω] [CharZero Ω] [Algebra F Ω] [IsAlgClosed Ω] [IsGalois F Ω], ProPGrothendieck…
-~~~
+- $[ \mathsf{IsAlgClosed} \thinspace \Omega ]$
+
+- $\lbrace g \thinspace n : \mathbb{N} \rbrace$
+
+- $( S : \mathbf{N1} . \mathbf{N2} \thinspace p \thinspace g \thinspace n \thinspace Q )$
+
+$$
+( b : \mathbf{N3} \thinspace p \thinspace \lbrace p \rbrace \thinspace ( \mathsf{CuspGroups}_{4} \thinspace S ) \thinspace M \thinspace C \thinspace h )
+$$
+
+- $( f : \neg \mathsf{commutator} \thinspace ( \mathsf{Ge} \thinspace M ) \le \mathbf{N4} \thinspace M \thinspace \varnothing \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CuspidalExtension`, $\mathbf{N2}$ denotes `ProPSurfaceGroup`, $\mathbf{N3}$ denotes `IsHyperbolicCurveProGroup`, $\mathbf{N4}$ denotes `MaxProPUnramifiedKernel`.
+
+The conclusion is
+
+$$
+2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_genus_of_not_abelian
+    [Pf Q]
+    [IsAlgClosed Ω]
+    {g n : ℕ}
+    (S : CuspidalExtension.ProPSurfaceGroup p g n Q)
+    (b : IsHyperbolicCurveProGroup p {p} (CuspGroups₄ S) M C h)
+    (f : ¬ commutator (Ge M) ≤ MaxProPUnramifiedKernel M ∅ p) :
+    2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part07"]
+    m2["DenseGenerators"]
+    m3["DoubleCoverNumberField"]
+    m4["Part10"]
+    m5["Preliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [Lemmas.Part07](Part07.lean) · [SurfaceGroups.DenseGenerators](../../../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) · [CurveGroupHomomorphisms.DoubleCoverNumberField](../../../../CurveGroupHomomorphisms/DoubleCoverNumberField.lean) · [Lemmas.Part10](../../../Part23/Lemmas/Part10.lean) · [Part20.Preliminaries](../../Preliminaries.lean)
 
 ## Files here
 
@@ -65,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part26 | 3 | [Lemmas/Part02](Part02.lean) → [Complements/Part06](../../../Part26/Part11/Complements/Part06.lean) |
 | Part23 | 2 | [Lemmas/Part05](Part05.lean) → [Lemmas/Part25](../../../Part23/Lemmas/Part25.lean) |
 | Reduction | 1 | [Lemmas/Part04](Part04.lean) → [Reduction/Part03](../../Reduction/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

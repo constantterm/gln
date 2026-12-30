@@ -16,17 +16,52 @@ One exit from this directory is [Reciprocity/PrincipalDivisorDegree](Reciprocity
 
 [Reciprocity/PrincipalDivisorDegree](Reciprocity/PrincipalDivisorDegree.lean) → [ProductFormula/CongruenceComparison](../LFunctions/ProductFormula/CongruenceComparison.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reciprocity/PrincipalDivisorDegree.lean](Reciprocity/PrincipalDivisorDegree.lean#L71) at line 71
+## Statement of `fixedFieldOfAut_mem`
 
-~~~lean
-theorem deg_eq_zero_of_isDivOf₃ (hK : B.IsFunField ka K) {a : K} (ha : a ≠ 0) {D : B.HDiv ka K}
-~~~
+In this subtree, [UnramifiedCharacterLifting.GeometricAutomorphisms](UnramifiedCharacterLifting/GeometricAutomorphisms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldReciprocity/Conditional.lean](FunctionFieldReciprocity/Conditional.lean#L16) at line 16
+- $\lbrace g : \mathbf{N1} \thinspace E \thinspace A \rbrace$
 
-~~~lean
-theorem reciprocity_of_fieldOfCoverExists (h : FieldOfCoverExists) : Rec := reciprocity_implication_holds FunctionFieldLFunctionRoots.reciprocity_holds₂ FunctionFieldLFunctionRoots₂.rayClassCharLiftsToI…
-~~~
+- $\lbrace a : A \rbrace$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `FixedFieldOfAut`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N2} \thinspace g \leftrightarrow g \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedFieldOfAut_mem
+    {g : GaloisClosureAutGroup E A}
+    {a : A} :
+    a ∈ FixedFieldOfAut g ↔ g a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportStatements"]
+    m1["GeometricAutomorphisms"]
+    m2["GeometricGroup"]
+    m3["InvariantField"]
+    m4["PicardDivisible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnramifiedCharacterLifting.TransportStatements](UnramifiedCharacterLifting/TransportStatements.lean) · [UnramifiedCharacterLifting.GeometricAutomorphisms](UnramifiedCharacterLifting/GeometricAutomorphisms.lean) · [UnramifiedCharacterLifting.GeometricGroup](UnramifiedCharacterLifting/GeometricGroup.lean) · [UnramifiedCharacterBound.InvariantField](UnramifiedCharacterBound/InvariantField.lean) · [UnramifiedCharacterLifting.PicardDivisible](UnramifiedCharacterLifting/PicardDivisible.lean)
 
 ## Subdirectories
 
@@ -91,5 +126,3 @@ theorem reciprocity_of_fieldOfCoverExists (h : FieldOfCoverExists) : Rec := reci
 | Assembly | 14 | [HeckeCharacters/Main](HeckeCharacters/Main.lean) → [FunctionalEquation/Part04](../Assembly/FunctionalEquation/Part04.lean) |
 | FieldTheory | 12 | [FunctionFieldReciprocity/DerivationPoleOrder](FunctionFieldReciprocity/DerivationPoleOrder.lean) → [Derivations/ArtinSchreierExistence](../FieldTheory/Derivations/ArtinSchreierExistence.lean) |
 | GaloisRepresentations | 10 | [FunctionFieldReciprocity/Conditional](FunctionFieldReciprocity/Conditional.lean) → [Purity/MainTheorems](../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

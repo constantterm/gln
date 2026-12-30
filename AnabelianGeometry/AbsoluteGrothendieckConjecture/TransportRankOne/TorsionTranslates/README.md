@@ -16,17 +16,50 @@ One exit from this directory is [NonvanishingOnLine/TranslationComposition](Nonv
 
 [NonvanishingOnLine/TranslationComposition](NonvanishingOnLine/TranslationComposition.lean) → [InductiveStep/TranslateClasses](../../ClosedGroupsModuloCusps/InductiveStep/TranslateClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonvanishingOnLine/TranslationComposition.lean](NonvanishingOnLine/TranslationComposition.lean#L42) at line 42
+## Statement of `Hd_and_eq_of_mem_agreementLocus`
 
-~~~lean
-theorem evZ_update_one_eq_tsum {h : ℕ} (i : Fin h) (w : ℂ_[p]) (F : padicComplexPowerSeries p h) :
-~~~
+In this subtree, [Translation.Density](Translation/Density.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation/CommutesWithPushforward.lean](Translation/CommutesWithPushforward.lean#L59) at line 59
+- $\lbrace f : \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-theorem torsionShift_pshC_comm {ζ : Fin h → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) (ζ0 : Fin h0 → ℂ_[p])
-~~~
+- $( \mathsf{hf} : f \in \mathbf{N2} \thinspace \Phi \thinspace \Psi \thinspace \mathsf{hadd} \thinspace \mathsf{hmul} \thinspace \mathsf{hC} )$
+
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `convergentAgreementSubring`, $\mathbf{N3}$ denotes `ConvergesOnOpenPolydisc`.
+
+The conclusion is
+
+$$
+\mathbf{N3}_{2} \thinspace p \thinspace f \land \Phi \thinspace f = \Psi \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Hd_and_eq_of_mem_agreementLocus
+    {f : padicComplexPowerSeries p h}
+    (hf : f ∈ convergentAgreementSubring Φ Ψ hadd hmul hC) :
+    ConvergesOnOpenPolydisc₂ p f ∧ Φ f = Ψ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmsAndCharacters"]
+    m1["Density"]
+    m2["TaylorIdentity"]
+    m3["CommutesWithPushforward"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Translation.LogarithmsAndCharacters](Translation/LogarithmsAndCharacters.lean) · [Translation.Density](Translation/Density.lean) · [Jets.TaylorIdentity](../../SingleWeightOne/Jets/TaylorIdentity.lean) · [Translation.CommutesWithPushforward](Translation/CommutesWithPushforward.lean)
 
 ## Subdirectories
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 3 | [Translation/TaylorSeries](Translation/TaylorSeries.lean) → [PlaneJets/JetsAtIdentity](../../CompleteCurvesLocalTheorem/PlaneJets/JetsAtIdentity.lean) |
 | Main.lean | 3 | [TorsionTranslates/NonvanishingOnLine](NonvanishingOnLine.lean) → [TransportRankOne/Main](../Main.lean) |
 | SenOperatorWeights | 2 | [Translation/CommutesWithPushforward](Translation/CommutesWithPushforward.lean) → [KoszulLine/TorsionTranslation](../../SenOperatorWeights/KoszulLine/TorsionTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

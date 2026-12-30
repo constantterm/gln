@@ -16,17 +16,47 @@ One exit from this directory is [CapProduct](CapProduct.lean), imported by [Comp
 
 [EisensteinClass/CapProduct](CapProduct.lean) → [Rigidity/Eisenstein](../Eisenstein.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CapProduct.lean](CapProduct.lean#L90) at line 90
+## Statement of `d_sign₂`
 
-~~~lean
-theorem exists_cap (ok : H.Ok 1) (all : H.𝓘.all = ∅) (hZ : Deg 0 Z) : ∃ C : Module.End R (X.one S (1 : (Af K)ˣ →* Rˣ)).Ch, (∀ x, d (C x) = -C (d x)) ∧
-~~~
+In this directory, [EisensteinClass.DualNumbers](DualNumbers.lean#L177) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterProduct.lean](CharacterProduct.lean#L176) at line 176
+- $( v : \Psi . \mathsf{Valid} )$
 
-~~~lean
-theorem exists_units : ∃ u : Fin (Units.rank K) → Kˣ, (∀ e : _ → ℤ, IsSUnit ∅ (princ (∏ i, u i ^ e i))) ∧ ∀ (q : ℕ) [NeZero q] (e : _ → ℤ), (∃ y, y ^ q = ∏ i, u i ^ e i) → ∀ i, (q : ℤ) ∣ e i := by
-~~~
+The conclusion is
+
+$$
+\forall x , d \thinspace ( \mathsf{sg} \thinspace \Psi \thinspace x ) = - \mathsf{sg} \thinspace \Psi \thinspace ( d \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_sign₂
+    (v : Ψ.Valid) :
+    ∀ x, d (sg Ψ x) = -sg Ψ (d x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndOperators"]
+    m1["DualNumbers"]
+    m2["CapProduct"]
+    m3["FiveComplexes"]
+    m4["Eisenstein"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrameConstruction.EndOperators](../../../../Complexes/ZetaOperator/FrameConstruction/EndOperators.lean) · [EisensteinClass.DualNumbers](DualNumbers.lean) · [EisensteinClass.CapProduct](CapProduct.lean) · [FrameConstruction.FiveComplexes](../../../../Complexes/ZetaOperator/FrameConstruction/FiveComplexes.lean) · [Rigidity.Eisenstein](../Eisenstein.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Eisenstein.lean | 2 | [EisensteinClass/CapProduct](CapProduct.lean) → [Rigidity/Eisenstein](../Eisenstein.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

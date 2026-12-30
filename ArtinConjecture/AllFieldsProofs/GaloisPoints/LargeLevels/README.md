@@ -16,11 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllFields/Galo
 
 [LargeLevels/Basic](Basic.lean) → [GaloisPoints/LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L281) at line 281
+## Statement of `frob_eps`
 
-~~~lean
-theorem eventually_L1 (F : Fld E) : ∀ᶠ T in big F, T.L1 := by
-~~~
+In this directory, [LargeLevels.Basic](Basic.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Deep} \thinspace v )$
+
+The conclusion is
+
+$$
+F . \varepsilon \thinspace ( \mathsf{frob} \thinspace v ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_eps
+    (h : Deep v) :
+    F.ε (frob v) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["LocalGenerators"]
+    m3["LargeLevels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [LargeLevels.Basic](Basic.lean) · [GaloisPoints.LocalGenerators](../../../AllFields/GaloisPoints/LocalGenerators.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LargeLevels/Basic](Basic.lean) → [GaloisPoints/LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

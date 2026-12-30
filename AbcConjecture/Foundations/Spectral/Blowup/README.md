@@ -16,17 +16,50 @@ One exit from this directory is [HalfPlane](HalfPlane.lean), imported by [Founda
 
 [Blowup/HalfPlane](HalfPlane.lean) → [Spectral/Blowup](../Blowup.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HalfPlane.lean](HalfPlane.lean#L153) at line 153
+## Statement of `ray_bounded`
 
-~~~lean
-theorem halfPlane (G : GeoPFun P) (a b q : P) (r θ : ℝ) (hr : r ∈ Set.Ioo (0 : ℝ) 1)
-~~~
+In this directory, [Blowup.Cone](Cone.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatStrip.lean](FlatStrip.lean#L129) at line 129
+- $( p : P )$
 
-~~~lean
-theorem variance {ι : Type} [Fintype ι] (F : PFun P) (f : E2 → P) (H : Set E2) (hH : Convex ℝ H)
-~~~
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists b , \forall n : \mathbb{N} , n \cdot G . d \thinspace z \thinspace ( G . \mathsf{geo} \thinspace z \thinspace p \thinspace ( \mathsf{clamp} \thinspace ( t / n ) ) ) \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ray_bounded
+    (p : P)
+    (t : ℝ) :
+    ∃ b, ∀ n : ℕ, n * G.d z (G.geo z p (clamp (t / n))) ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Geodesic"]
+    m1["Cone"]
+    m2["HalfPlane"]
+    m3["FlatStrip"]
+    m4["Blowup"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Blowup.Geodesic](Geodesic.lean) · [Blowup.Cone](Cone.lean) · [Blowup.HalfPlane](HalfPlane.lean) · [Blowup.FlatStrip](FlatStrip.lean) · [Spectral.Blowup](../Blowup.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Blowup.lean | 1 | [Blowup/HalfPlane](HalfPlane.lean) → [Spectral/Blowup](../Blowup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

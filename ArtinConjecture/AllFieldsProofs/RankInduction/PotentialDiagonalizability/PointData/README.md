@@ -16,17 +16,52 @@ One exit from this directory is [Lifting](Lifting.lean), imported by [PotentialD
 
 [PointData/Lifting](Lifting.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lifting.lean](Lifting.lean#L9) at line 9
+## Statement of `constantTerm_galois_ainf`
 
-~~~lean
-theorem liftPt (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x) {N : ℕ} (st : Fi…
-~~~
+In a related module on the import path, [PointDatum.Main](../../../PotentialDiagonalizability/PointDatum/Main.lean#L244) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DatumOfPoint.lean](DatumOfPoint.lean#L9) at line 9
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem ptDat (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x) {N : ℕ} (st : Fin…
-~~~
+- $( a : \mathsf{Ainf} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{piA} \thinspace p \thinspace ( \sigma A \thinspace g \thinspace a ) = \sigma A \thinspace g \thinspace ( \mathsf{piA} \thinspace p \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantTerm_galois_ainf
+    (g : Γ p)
+    (a : Ainf p) :
+    piA p (σA g a) = σA g (piA p a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["DatumOfPoint"]
+    m2["Frame"]
+    m3["UnbrokenSameClassProof"]
+    m4["ConnectedPointsRelated"]
+    m5["SmithForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[PointDatum.Main](../../../PotentialDiagonalizability/PointDatum/Main.lean) · [PointData.DatumOfPoint](DatumOfPoint.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [Connection.UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) · [Connection.ConnectedPointsRelated](../Connection/ConnectedPointsRelated.lean) · [PointData.SmithForm](SmithForm.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalEnds | 3 | [PointData/Lifting](Lifting.lean) → [DiagonalEnds/ConnectionToDiagonal](../DiagonalEnds/ConnectionToDiagonal.lean) |
 | PotentialDiagonalizability | 2 | [PointData/SmithForm](SmithForm.lean) → [PointDatum/Main](../../../PotentialDiagonalizability/PointDatum/Main.lean) |
 | CrystallinePoints | 1 | [PointData/DeterminantDivides](DeterminantDivides.lean) → [CrystallinePoints/FrobeniusMatrix](../CrystallinePoints/FrobeniusMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

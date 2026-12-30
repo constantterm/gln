@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [CycleProductIntegrality/Main](Main.lean) → [FrobeniusCycleProduct/Components](../FrobeniusCycleProduct/Components.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L238) at line 238
+## Statement of `descend`
 
-~~~lean
-theorem comp_main (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E)
-~~~
+In this directory, [CycleProductIntegrality.Main](Main.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \psi : \mathbf{N1} \thinspace E )$
+
+- $\lbrace y : \mathbf{N2} \thinspace E \rbrace$
+
+- $( \mathsf{hy} : \mathsf{Fr} \thinspace f \thinspace y = y )$
+
+Here $\mathbf{N1}$ denotes `SpecialFibreComponents`, $\mathbf{N2}$ denotes `IntegersTensorAinf`.
+
+The conclusion is
+
+$$
+\exists a , \mathsf{eps} \thinspace \psi \cdot y = \mathsf{eps} \thinspace \psi \cdot \mathsf{al} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem descend
+    (ψ : SpecialFibreComponents E)
+    {y : IntegersTensorAinf E}
+    (hy : Fr f y = y) :
+    ∃ a, eps ψ * y = eps ψ * al a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisFrobeniusEquation"]
+    m1["Main"]
+    m2["SwissCheeseGaussNorms"]
+    m3["Frame"]
+    m4["Components"]
+    m5["Norm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterPeriods.GaloisFrobeniusEquation](../../../../Functoriality/SmallRank/PadicHodgeTheory/CharacterPeriods/GaloisFrobeniusEquation.lean) · [CycleProductIntegrality.Main](Main.lean) · [PotentialDiagonalisability.SwissCheeseGaussNorms](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SwissCheeseGaussNorms.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [FrobeniusCycleProduct.Components](../FrobeniusCycleProduct/Components.lean) · [LocalPath.Norm](../../../AllFields/EveryField/Automorphy/LocalPath/Norm.lean)
 
 ## Files here
 
@@ -48,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [CycleProductIntegrality/Main](Main.lean) → [LocalPath/Norm](../../../AllFields/EveryField/Automorphy/LocalPath/Norm.lean) |
 | FrobeniusCycleProduct | 1 | [CycleProductIntegrality/Main](Main.lean) → [FrobeniusCycleProduct/Components](../FrobeniusCycleProduct/Components.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

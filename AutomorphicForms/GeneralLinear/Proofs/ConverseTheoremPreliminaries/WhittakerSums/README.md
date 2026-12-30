@@ -16,17 +16,55 @@ One exit from this directory is [GenericPoint](GenericPoint.lean), imported by [
 
 [WhittakerSums/GenericPoint](GenericPoint.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericPoint.lean](GenericPoint.lean#L41) at line 41
+## Statement of `lastRow_unipotent_mul₇`
 
-~~~lean
-theorem main : FourierLaplaceUniqueness → St_ap := by
-~~~
+In this directory, [WhittakerSums.MirabolicDecomposition](MirabolicDecomposition.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvanishing.lean](Nonvanishing.lean#L87) at line 87
+- $( \mathsf{hm} : \mathsf{MatApi} \thinspace R \thinspace m )$
 
-~~~lean
-theorem main : St_base → St_fam → UnfoldingNonnegative → St_ap → WhittakerSumNonvanishing := by
-~~~
+- $( y \thinspace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace R )$
+
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{lastRow}_{4} \thinspace ( y \cdot g ) = \mathsf{lastRow}_{4} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastRow_unipotent_mul₇
+    (hm : MatApi R m)
+    (y g : GL (Fin m) R)
+    (hy : Uni y) :
+    lastRow₄ (y * g) = lastRow₄ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnfoldingMellinInversion"]
+    m1["MirabolicDecomposition"]
+    m2["CharactersOfDeterminant"]
+    m3["Coefficients"]
+    m4["MirabolicTerm"]
+    m5["DeepLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConverseTheoremPreliminaries.UnfoldingMellinInversion](../../../ConverseTheoremPreliminaries/UnfoldingMellinInversion.lean) · [WhittakerSums.MirabolicDecomposition](MirabolicDecomposition.lean) · [SameField.CharactersOfDeterminant](../../RankinSelbergIntegrals/SameField/CharactersOfDeterminant.lean) · [Tower.Coefficients](../../MirabolicExpansion/Tower/Coefficients.lean) · [WhittakerSums.MirabolicTerm](MirabolicTerm.lean) · [Preliminaries.DeepLevel](../../EigenvectorFromZeros/Preliminaries/DeepLevel.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 3 | [WhittakerSums/Convergence](Convergence.lean) → [FourierCoefficients/Summability](../../EisensteinSums/FourierCoefficients/Summability.lean) |
 | EveryPlace | 2 | [WhittakerSums/GenericPoint](GenericPoint.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GodementJacquet | 2 | [WhittakerSums/SumFormula](SumFormula.lean) → [InvariantSums/Construction](../../GodementJacquet/InvariantSums/Construction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

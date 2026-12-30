@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Covers/Main](Main.lean) → [OrbifoldSurfaceGroups/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `genus_eq_of_isProPSurfaceGroup_of_le`
 
-~~~lean
-theorem localCurveCoverLemma_of : ProPSurfaceSubgroupLemma → LocalCurveCoverLemma := by
-~~~
+In this directory, [Covers.GenusUniqueness](GenusUniqueness.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspsOfCover.lean](CuspsOfCover.lean#L39) at line 39
+- $\lbrace g \thinspace g^{\prime} \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_cusps_of_cover {k : ℕ} {i : Fin k → Fin n} {q e} (h : IsOpenSubgroupCusps T O i q e) : ∃ y : Fin k → Place C.k Z, Function.Injective y ∧
-~~~
+- $( T : \mathbf{N1} . \mathbf{N2} \thinspace p \thinspace g^{\prime} \thinspace n \thinspace P )$
+
+- $( S : \mathbf{N1} . \mathbf{N2} \thinspace p \thinspace g \thinspace n \thinspace P )$
+
+- $( \mathsf{hg} : g^{\prime} \le g )$
+
+Here $\mathbf{N1}$ denotes `CuspidalExtension`, $\mathbf{N2}$ denotes `ProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+g^{\prime} = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genus_eq_of_isProPSurfaceGroup_of_le
+    {g g' n : ℕ}
+    (T : CuspidalExtension.ProPSurfaceGroup p g' n P)
+    (S : CuspidalExtension.ProPSurfaceGroup p g n P)
+    (hg : g' ≤ g) :
+    g' = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SystemsOfRoots"]
+    m1["GenusUniqueness"]
+    m2["RiemannHurwitz"]
+    m3["ArchimedeanValuation"]
+    m4["CanonicalGenerator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.SystemsOfRoots](../../CuspidalExtensions/Curves/SystemsOfRoots.lean) · [Covers.GenusUniqueness](GenusUniqueness.lean) · [FunctionFields.RiemannHurwitz](../../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannHurwitz.lean) · [Curves.ArchimedeanValuation](../../CuspidalExtensions/Curves/ArchimedeanValuation.lean) · [Covers.CanonicalGenerator](CanonicalGenerator.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Covers/Main](Main.lean) → [OrbifoldSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [Deformations/IntermediateStatements](IntermediateStatements.lean) → [Rigidity/ConditionalHypotheses](../Rigidity/ConditionalHypotheses.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L31) at line 31
+## Statement of `mem_Gal`
 
-~~~lean
-structure IsDihedralCocycle (p : ℕ) (c : AbsGaloisRat → ZMod p) (B : Finset (Ideal Zb)) : Prop where
-~~~
+In a related module on the import path, [LiftingTower.PlaceRepresentatives](../../GaloisRepresentations/LiftingTower/PlaceRepresentatives.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralModelContinuity.lean](IntegralModelContinuity.lean#L5) at line 5
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-def ToC : Prop := ∀ (p : ℕ) [Fact p.Prime] (E : Cf p) (A : Type) [CommRing A] [IsLocalRing A] [Algebra E A] (δ s : Qb) (F : Fld)
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deformations.<br/>IntermediateStatements"]
+    m1["PlaceRepresentatives"]
+    m2["IntegralForms"]
+    m3["Automorphy.<br/>IntermediateStatements"]
+    m4["RamificationBreaks"]
+    m5["ConditionalHypotheses"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Deformations.IntermediateStatements](IntermediateStatements.lean) · [LiftingTower.PlaceRepresentatives](../../GaloisRepresentations/LiftingTower/PlaceRepresentatives.lean) · [UnitaryGroups.IntegralForms](../../AutomorphicForms/UnitaryGroups/IntegralForms.lean) · [Automorphy.IntermediateStatements](../Automorphy/IntermediateStatements.lean) · [Automorphy.RamificationBreaks](../Automorphy/RamificationBreaks.lean) · [Rigidity.ConditionalHypotheses](../Rigidity/ConditionalHypotheses.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [Deformations/IntermediateStatements](IntermediateStatements.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | Rigidity | 2 | [Deformations/IntermediateStatements](IntermediateStatements.lean) → [Rigidity/ConditionalHypotheses](../Rigidity/ConditionalHypotheses.lean) |
 | SlopesAndWeights | 2 | [Deformations/IntermediateStatements](IntermediateStatements.lean) → [SlopesAndWeights/SlopeBreakFromUnitCriterion](../SlopesAndWeights/SlopeBreakFromUnitCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

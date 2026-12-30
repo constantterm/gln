@@ -16,17 +16,47 @@ One exit from this directory is [SemistableChains](SemistableChains.lean), impor
 
 [GaussianFlags/SemistableChains](SemistableChains.lean) → [NeutralBundle/LocalTerm](../../../FiniteCovers/Algebraicity/NeutralBundle/LocalTerm.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemistableChains.lean](SemistableChains.lean#L162) at line 162
+## Statement of `bdl_and_ht_le_of_tiltHt_le₂`
 
-~~~lean
-theorem mul (c : Chain S T η A A' Φ) (c' : Chain S' T' η' ⊥ ⊤ Ψ) (n : Disjoint S S') (oy : ∀ t, On S (y t)) (oz : ∀ t, On S' (z t)) :
-~~~
+In this directory, [GaussianFlags.TiltedHeights](TiltedHeights.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedSums.lean](IteratedSums.lean#L163) at line 163
+- $( h : \forall n : \mathbb{N} , \mathsf{tiltHt} \thinspace n \thinspace X \le c )$
 
-~~~lean
-theorem IsGauss.abs_rk_sub_le {ε : ℝ} (g : IsGauss k x d ρ G) (b : x.LawSupportedIn (Icc 0 1)) (p : 0 < d) (e : 0 < ε) (e' : ε ≤ 1 / 2) (r : 2 ≤ ρ * ε ^ 2) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Bdl} \thinspace X \land \mathsf{ht} \thinspace X \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdl_and_ht_le_of_tiltHt_le₂
+    (h : ∀ n : ℕ, tiltHt n X ≤ c) :
+    Bdl X ∧ ht X ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightRobustness"]
+    m1["TiltedHeights"]
+    m2["ClassIntegral"]
+    m3["Evenness"]
+    m4["PositiveHeight"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussianFlags.HeightRobustness](HeightRobustness.lean) · [GaussianFlags.TiltedHeights](TiltedHeights.lean) · [GaussianFlags.ClassIntegral](ClassIntegral.lean) · [Boxes.Evenness](../../../SteinbergRankThree/Descent/RuledSurface/Boxes/Evenness.lean) · [Block.PositiveHeight](../../Multipliers/Tails/Block/PositiveHeight.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraicity | 2 | [GaussianFlags/FlagClass](FlagClass.lean) → [GaussianFlags/ClassInvariance](../../Algebraicity/Gauss/GaussianFlags/ClassInvariance.lean) |
 | FiniteCovers | 1 | [GaussianFlags/SemistableChains](SemistableChains.lean) → [NeutralBundle/LocalTerm](../../../FiniteCovers/Algebraicity/NeutralBundle/LocalTerm.lean) |
 | HybridCorrelationCriterion | 1 | [GaussianFlags/SubsheafHeights](SubsheafHeights.lean) → [Smoothing/LevelClasses](../../HybridCorrelationCriterion/Tower/Smoothing/LevelClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

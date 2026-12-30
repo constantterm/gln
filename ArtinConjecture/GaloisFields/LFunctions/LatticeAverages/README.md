@@ -16,17 +16,49 @@ One exit from this directory is [RankOneIdentity](RankOneIdentity.lean), importe
 
 [LatticeAverages/RankOneIdentity](RankOneIdentity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneIdentity.lean](RankOneIdentity.lean#L246) at line 246
+## Statement of `box_fin`
 
-~~~lean
-theorem e5Sharp_holds : ArtinGalois.EllipticWhittakerLocal.E5Sharp := by
-~~~
+In this directory, [LatticeAverages.PreservedProperties](PreservedProperties.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PreservedProperties.lean](PreservedProperties.lean#L233) at line 233
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.x4avg_holds : ArtinGalois.EllipticWhittakerLocal.MeanAverageOfUniformGauge := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mu} \thinspace D \thinspace r \thinspace ( \mathsf{box} \thinspace x \thinspace r \thinspace l ) \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_fin
+    (l : ℕ) :
+    mu D r (box x r l) < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonMonomial"]
+    m1["PreservedProperties"]
+    m2["IwasawaDecomposition"]
+    m3["InertMean"]
+    m4["Mean"]
+    m5["LocalIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalRankinSelberg.EpsilonMonomial](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/EpsilonMonomial.lean) · [LatticeAverages.PreservedProperties](PreservedProperties.lean) · [AdelicGroups.IwasawaDecomposition](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/IwasawaDecomposition.lean) · [LocalIdentity.InertMean](../../PadicGroups/LocalIdentity/InertMean.lean) · [LatticeAverages.Mean](Mean.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SplitMean | 2 | [LatticeAverages/PreservedProperties](PreservedProperties.lean) → [SplitMean/WhittakerMean](../SplitMean/WhittakerMean.lean) |
 | EpsilonFactors | 1 | [LatticeAverages/DualLattices](DualLattices.lean) → [EpsilonFactors/FourierTransformOfBall](../EpsilonFactors/FourierTransformOfBall.lean) |
 | NonsplitZetaConvergence | 1 | [LatticeAverages/ProperSection](ProperSection.lean) → [NonsplitZetaConvergence/SupportBound](../NonsplitZetaConvergence/SupportBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

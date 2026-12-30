@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwoLevelGraphComparison/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `cj_eq_cj_inv_mul_of_cj_mul_eq`
 
-~~~lean
-theorem levelGraphOf_pair {N2 N1 : OpenSubgroup F} (a2 : T.Ax1 p x g N2.toSubgroup) (a1 : T.Ax1 p x g N1.toSubgroup)
-~~~
+In this directory, [TwoLevelGraphComparison.ImagesOfConjugates](ImagesOfConjugates.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImagesOfConjugates.lean](ImagesOfConjugates.lean#L78) at line 78
+- $\lbrace u \thinspace h \thinspace m : F \rbrace$
 
-~~~lean
-theorem exists_conj_fixing_of_dart_fixed (a1 : T.Ax1 p x g N1) {C U U' : Subgroup F} (hC : T.AreEndsOfEdge N1 C U U') {h : F} (hh : h ∈ SubgroupNormaliser N1)
-~~~
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $( e : \mathsf{cj} \thinspace ( u \cdot h ) \thinspace X = \mathsf{cj} \thinspace m \thinspace X )$
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace h \thinspace X = \mathsf{cj} \thinspace ( u^{-1} \cdot m ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_eq_cj_inv_mul_of_cj_mul_eq
+    {u h m : F}
+    {X : Subgroup F}
+    (e : cj (u * h) X = cj m X) :
+    cj h X = cj (u⁻¹ * m) X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelGraphLemmas"]
+    m1["ImagesOfConjugates"]
+    m2["TwoLevelGraph<br/>Comparison.Main"]
+    m3["LevelGraphProperties"]
+    m4["VertexKernel<br/>Triviality.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[VertexKernelTriviality.LevelGraphLemmas](../LevelGraphLemmas.lean) · [TwoLevelGraphComparison.ImagesOfConjugates](ImagesOfConjugates.lean) · [TwoLevelGraphComparison.Main](Main.lean) · [VertexKernelTriviality.LevelGraphProperties](../LevelGraphProperties.lean) · [VertexKernelTriviality.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chains | 1 | [TwoLevelGraphComparison/Main](Main.lean) → [Chains/ExtensionToKernel](../Chains/ExtensionToKernel.lean) |
 | Main.lean | 1 | [TwoLevelGraphComparison/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

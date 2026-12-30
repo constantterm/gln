@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Frobenius/Main](Main.lean) → [Series/Main](../Series/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `mem_integers_iff_abv_le_one`
 
-~~~lean
-theorem nonempty_derivatives : Nonempty S.Derivatives := by
-~~~
+In this directory, [Frobenius.PoleLength](PoleLength.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeOnLine.lean](DerivativeOnLine.lean#L119) at line 119
+- $\lbrace p : \mathsf{RayPrime} \rbrace$
 
-~~~lean
-theorem jet_shift_zero (z : 0 ≤ v) (l : v + S.m < w) (h : w ≤ 3 / 4) :
-~~~
+Here $\mathbf{N1}$ denotes `integralSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{3} \thinspace p . 1 \leftrightarrow p . \mathsf{abv} \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integers_iff_abv_le_one
+    {p : RayPrime} :
+    x ∈ integralSubring₃ p.1 ↔ p.abv x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOnePrimes"]
+    m1["PoleLength"]
+    m2["Matrices"]
+    m3["IdentityComponent"]
+    m4["AdmissibleDigits"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Lattices.DegreeOnePrimes](../../Lattices/DegreeOnePrimes.lean) · [Frobenius.PoleLength](PoleLength.lean) · [Frobenius.Matrices](Matrices.lean) · [Lattices.IdentityComponent](../../Lattices/IdentityComponent.lean) · [Frobenius.AdmissibleDigits](AdmissibleDigits.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Series | 7 | [Frobenius/Main](Main.lean) → [Series/Main](../Series/Main.lean) |
 | Jensen | 2 | [Frobenius/ShiftSubstitution](ShiftSubstitution.lean) → [LargePrime/MeshEvaluation](../Jensen/LargePrime/MeshEvaluation.lean) |
 | Orbits | 1 | [Frobenius/Defs](Defs.lean) → [Jets/TruncatedPolynomial](../Orbits/Jets/TruncatedPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

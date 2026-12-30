@@ -16,17 +16,50 @@ One exit from this directory is [Commutators](Commutators.lean), imported by [Si
 
 [Monodromy/Commutators](Commutators.lean) → [Assembly/Main](../../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Commutators.lean](Commutators.lean#L10) at line 10
+## Statement of `spR_mul_inv`
 
-~~~lean
-theorem T2_holds : T2 := by
-~~~
+In this directory, [Monodromy.StableSubspaces](StableSubspaces.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Propagation.lean](Propagation.lean#L29) at line 29
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem T3_of_holds : T3_of := by
-~~~
+- $( \gamma : \mathsf{Sp} \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{spR} \thinspace \mathbb{C} \thinspace \gamma \cdot \mathsf{spR} \thinspace \mathbb{C} \thinspace \gamma^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma spR_mul_inv
+    {g : ℕ}
+    (γ : Sp g) :
+    spR ℂ γ * spR ℂ γ⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["StableSubspaces"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["ThetaModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part04](../../Statements/Part04.lean) · [Monodromy.StableSubspaces](StableSubspaces.lean) · [Assembly.Main](../../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [Statements.ThetaModel](../../Statements/ThetaModel.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Monodromy/Commutators](Commutators.lean) → [Assembly/Main](../../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

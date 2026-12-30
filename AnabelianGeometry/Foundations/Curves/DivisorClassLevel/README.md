@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Imp
 
 [DivisorClassLevel/Part01](Part01.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L179) at line 179
+## Statement of `exists_const_of_forall_mem_place`
 
-~~~lean
-theorem divisorClassLevel_lifting_holds : ReductionLevelClassProperty := by
-~~~
+In this directory, [DivisorClassLevel.Lemmas](Lemmas.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L224) at line 224
+- $( \mathsf{hL} : B . \mathsf{IsFunField} \thinspace k \thinspace L )$
 
-~~~lean
-theorem divisorClassLevelImplication_holds : DivisorClassLevelImplication := by
-~~~
+- $( l : L )$
+
+- $( h : \forall y : B . \mathsf{HPlace} \thinspace k \thinspace L , l \in y . 1 )$
+
+The conclusion is
+
+$$
+\exists \mu : k , l = \mathsf{algebraMap} \thinspace k \thinspace L \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_of_forall_mem_place
+    (hL : B.IsFunField k L)
+    (l : L)
+    (h : ∀ y : B.HPlace k L, l ∈ y.1) :
+    ∃ μ : k, l = algebraMap k L μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationReduction"]
+    m1["Lemmas"]
+    m2["PowerResidues"]
+    m3["PrincipalDegreeZero"]
+    m4["Part01"]
+    m5["TopTermFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitRootCharacters.ValuationReduction](../../Statements/UnitRootCharacters/ValuationReduction.lean) · [DivisorClassLevel.Lemmas](Lemmas.lean) · [WeilReciprocity.PowerResidues](../../ClassFieldTheory/WeilReciprocity/PowerResidues.lean) · [FunctionFieldPlaces.PrincipalDegreeZero](../FunctionFieldPlaces/PrincipalDegreeZero.lean) · [DivisorClassLevel.Part01](Part01.lean) · [GroupRingDeterminant.TopTermFormula](../../LFunctions/GroupRingDeterminant/TopTermFormula.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [DivisorClassLevel/Part01](Part01.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | FrobeniusOnDivisors | 1 | [DivisorClassLevel/DivisorOfPower](DivisorOfPower.lean) → [FrobeniusOnDivisors/ReductionCommutes](../FrobeniusOnDivisors/ReductionCommutes.lean) |
 | LFunctions | 1 | [DivisorClassLevel/Lemmas](Lemmas.lean) → [GroupRingDeterminant/TopTermFormula](../../LFunctions/GroupRingDeterminant/TopTermFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

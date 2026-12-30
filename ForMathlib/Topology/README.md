@@ -16,17 +16,49 @@ One exit from this directory is [Ultralimit](Ultralimit.lean), imported by [ForM
 
 [Topology/Ultralimit](Ultralimit.lean) → [CatZeroCone/Ultralimit](../CatZeroCone/Ultralimit.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Ultralimit.lean](Ultralimit.lean#L5) at line 5
+## Statement of `mem_zero`
 
-~~~lean
-theorem Ultrafilter.tendsto_limUnder_of_norm_le {I F : Type*} [SeminormedAddGroup F] [ProperSpace F]
-~~~
+In this directory, [Topology.MinkowskiSum](MinkowskiSum.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProperCovering.lean](ProperCovering.lean#L68) at line 68
+- $\lbrace p : E \rbrace$
 
-~~~lean
-theorem IsCoveringMapOn.exists_continuousOn_lift {T : Type*} [TopologicalSpace T]
-~~~
+Here $\mathbf{N1}$ denotes `NonemptyCompacts`.
+
+The conclusion is
+
+$$
+p \in ( 0 : \mathbf{N1} \thinspace E ) \leftrightarrow p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_zero
+    {p : E} :
+    p ∈ (0 : NonemptyCompacts E) ↔ p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["MinkowskiSum"]
+    m2["GreenbergerHorne<br/>ZeilingerRate"]
+    m3["TypicalCurves"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [Topology.MinkowskiSum](MinkowskiSum.lean) · [Layout.GreenbergerHorneZeilingerRate](../../GaussianModel/AbcAndZeta/Model/Gaussian/Layout/GreenbergerHorneZeilingerRate.lean) · [ExactContact.TypicalCurves](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [Layout.Basic](../../GaussianModel/AbcAndZeta/Model/Gaussian/Layout/Basic.lean)
 
 ## Subdirectories
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complex | 2 | [Topology/Ultralimit](Ultralimit.lean) → [Holomorphic/Montel](../Complex/Holomorphic/Montel.lean) |
 | Reciprocity | 2 | [Topology/Ultralimit](Ultralimit.lean) → [Model/Ultraproduct](../../Reciprocity/FontaineMazur/Model/Ultraproduct.lean) |
 | CatZeroCone | 1 | [Topology/Ultralimit](Ultralimit.lean) → [CatZeroCone/Ultralimit](../CatZeroCone/Ultralimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

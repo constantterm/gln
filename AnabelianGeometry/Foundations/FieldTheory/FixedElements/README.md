@@ -16,17 +16,49 @@ One exit from this directory is [EmbeddingExtension](EmbeddingExtension.lean), i
 
 [FixedElements/EmbeddingExtension](EmbeddingExtension.lean) → [CartierProductFamily/PurelyInseparableField](../../Curves/CartierProductFamily/PurelyInseparableField.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingExtension.lean](EmbeddingExtension.lean#L45) at line 45
+## Statement of `fx_zero_point`
 
-~~~lean
-theorem fixedElementHasPowerInField_holds : FixedElementHasPowerInField := by
-~~~
+In this directory, [FixedElements.AdditiveClosure](AdditiveClosure.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixingCompositum.lean](FixingCompositum.lean#L12) at line 12
+- $\lbrace L : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem fixes_sup_fieldOfDefinition (hPs : ThetaFunctionFourthStatement) (hS0b : S0b) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω]
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `IsFixedOverSubfield`.
+
+The conclusion is
+
+$$
+T . \mathbf{N2} \thinspace L \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fx_zero_point
+    {L : IntermediateField K Ω} :
+    T.IsFixedOverSubfield L 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["AdditiveClosure"]
+    m2["SectionRatios"]
+    m3["NormalizedData"]
+    m4["Adjunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurvesAndJacobians.Part11](../../Statements/CurvesAndJacobians/Part11.lean) · [FixedElements.AdditiveClosure](AdditiveClosure.lean) · [ThetaTensorBasis.SectionRatios](../../AbelianVarieties/ThetaTensorBasis/SectionRatios.lean) · [ThetaTensorBasis.NormalizedData](../../AbelianVarieties/ThetaTensorBasis/NormalizedData.lean) · [WeilPairingAdjunction.Adjunction](../../AbelianVarieties/WeilPairingAdjunction/Adjunction.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [FixedElements/EmbeddingExtension](EmbeddingExtension.lean) → [CartierProductFamily/PurelyInseparableField](../../Curves/CartierProductFamily/PurelyInseparableField.lean) |
 | AbelianVarieties | 1 | [FixedElements/AdditiveClosure](AdditiveClosure.lean) → [ThetaTensorBasis/SectionRatios](../../AbelianVarieties/ThetaTensorBasis/SectionRatios.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

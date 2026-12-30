@@ -16,17 +16,53 @@ One exit from this directory is [BoundedHolomorphic](BoundedHolomorphic.lean), i
 
 [ExponentialGroup/BoundedHolomorphic](BoundedHolomorphic.lean) → [LocalSolution/Main](../../RiemannExistence/LocalSolution/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedHolomorphic.lean](BoundedHolomorphic.lean#L82) at line 82
+## Statement of `isUnit_of_expProduct`
 
-~~~lean
-theorem isUnit_exp_banachAlgebra (x : E) : IsUnit (exp x) :=
-~~~
+In this directory, [ExponentialGroup.FiniteProducts](FiniteProducts.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderLogarithm.lean](FiniteOrderLogarithm.lean#L41) at line 41
+- $\lbrace U : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem finiteOrderHasLog_of_algHom : FiniteOrderHasLog := by
-~~~
+- $\lbrace T : \mathbb{C} \to E \rbrace$
+
+- $( h : \mathsf{GG} \thinspace U \thinspace T )$
+
+The conclusion is
+
+$$
+\forall u \in U , \mathsf{IsUnit} \thinspace ( T \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_of_expProduct
+    {U : Set ℂ}
+    {T : ℂ → E}
+    (h : GG U T) :
+    ∀ u ∈ U, IsUnit (T u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedHolomorphic"]
+    m1["FiniteProducts"]
+    m2["Theorems"]
+    m3["LocalSolution.Main"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExponentialGroup.BoundedHolomorphic](BoundedHolomorphic.lean) · [ExponentialGroup.FiniteProducts](FiniteProducts.lean) · [HolomorphicSplitting.Theorems](../Theorems.lean) · [LocalSolution.Main](../../RiemannExistence/LocalSolution/Main.lean) · [RiemannExistence.Main](../../RiemannExistence/Main.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RiemannExistence | 2 | [ExponentialGroup/BoundedHolomorphic](BoundedHolomorphic.lean) → [LocalSolution/Main](../../RiemannExistence/LocalSolution/Main.lean) |
 | Theorems.lean | 2 | [ExponentialGroup/FiniteOrderLogarithm](FiniteOrderLogarithm.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Flags/MeasurableFamilies](Flags/MeasurableFamil
 
 [Flags/MeasurableFamilies](Flags/MeasurableFamilies.lean) → [Systems/Completeness](../../FiniteCovers/Algebraicity/Systems/Completeness.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Flags/MeasurableFamilies.lean](Flags/MeasurableFamilies.lean#L84) at line 84
+## Statement of `exists_small`
 
-~~~lean
-theorem integrates_integral_pair {y z : Ω → Flag α} {a' b'} (h : ∀ ω, (y ω).LawSupportedIn (Icc a b)) (k : ∀ ω, (z ω).LawSupportedIn (Icc a' b'))
-~~~
+In this subtree, [VonNeumannAlgebra.Factor](VonNeumannAlgebra/Factor.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flags/Basic.lean](Flags/Basic.lean#L258) at line 258
+- $( p : 0 \lt c )$
 
-~~~lean
-theorem Bdd.jensen (h : Bdd y) (l : c * rk A ≤ y.meanOn A) : rk A * exp c ≤ (flagExp y).mean := by
-~~~
+The conclusion is
+
+$$
+\exists A : \mathsf{Sp} \thinspace N , 0 \lt \mathsf{rk} \thinspace A \land \mathsf{rk} \thinspace A \lt c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (p : 0 < c) :
+    ∃ A : Sp N, 0 < rk A ∧ rk A < c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialTrace"]
+    m1["Factor"]
+    m2["PackingsAndExchanges"]
+    m3["FixedFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VonNeumannAlgebra.PartialTrace](VonNeumannAlgebra/PartialTrace.lean) · [VonNeumannAlgebra.Factor](VonNeumannAlgebra/Factor.lean) · [Constants.PackingsAndExchanges](Constants/PackingsAndExchanges.lean) · [Gates.FixedFields](../Nullstellensatz/Gates/FixedFields.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 2 | [Flags/Basic](Flags/Basic.lean) → [LargeNumbers/Event](../../MaassForms/RemoteFields/LargeNumbers/Event.lean) |
 | RankTwo | 2 | [Flags/FiniteSums](Flags/FiniteSums.lean) → [Shadows/SupermodularFlags](../../RankTwo/Planes/Shadows/SupermodularFlags.lean) |
 | SteinbergRankThree | 2 | [Flags/MeasurableFamilies](Flags/MeasurableFamilies.lean) → [ReaderField/ExchangeAutomorphism](../../SteinbergRankThree/Frames/ReaderField/ExchangeAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

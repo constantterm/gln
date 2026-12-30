@@ -16,17 +16,53 @@ One exit from this directory is [TranslationBound](TranslationBound.lean), impor
 
 [Orbits/TranslationBound](TranslationBound.lean) → [GenusZero/SubFrame](../../GenusZero/SubFrame.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TranslationBound.lean](TranslationBound.lean#L64) at line 64
+## Statement of `continuousDegreeBelowRep_apply₂`
 
-~~~lean
-theorem norm_translate_sub_le_of_degreeBelow₂ (an : LogarithmConvergenceBounds₂) {c} {f : X.F} (h : IsKilledByIteratedDifferences ⊤ c f) : ∃ M, ∀ m, ∀ n ∈ PolynomialFunctionStabiliser X c m, ∀ y, ‖f (y …
-~~~
+In this directory, [Orbits.DifferenceQuotient](DifferenceQuotient.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L73) at line 73
+- $\lbrace c \thinspace e \rbrace$
 
-~~~lean
-theorem unipotentOrbits_O1_holds : O1 := fun p _ _ => ⟨eventually_level_subset_openNormalSubgroup (exists_iteratedDifference_eq_zero_of_isPGroup p), eventually_differencesVanishAtLength⟩
-~~~
+- $( f : \mathbf{N1} \thinspace X \thinspace c )$
+
+- $( q )$
+
+Here $\mathbf{N1}$ denotes `continuousDegreeBelow`, $\mathbf{N2}$ denotes `continuousDegreeBelowRep`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} \thinspace X \thinspace c \thinspace e \thinspace f ) . 1 \thinspace q = f . 1 \thinspace ( X . \kappa \thinspace e^{-1} \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuousDegreeBelowRep_apply₂
+    {c e}
+    (f : continuousDegreeBelow X c)
+    (q) :
+    (continuousDegreeBelowRep X c e f).1 q = f.1 (X.κ e⁻¹ q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationBound"]
+    m1["DifferenceQuotient"]
+    m2["FirstOrderApproximation"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Orbits.TranslationBound](TranslationBound.lean) · [Orbits.DifferenceQuotient](DifferenceQuotient.lean) · [PolynomialFunctions.FirstOrderApproximation](../../RepresentationDeformations/PolynomialFunctions/FirstOrderApproximation.lean) · [Orbits.Part02](Part02.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Orbits/Part01](Part01.lean) → [UnipotentFunctions/Main](../Main.lean) |
 | GenusZero | 1 | [Orbits/TranslationBound](TranslationBound.lean) → [GenusZero/SubFrame](../../GenusZero/SubFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

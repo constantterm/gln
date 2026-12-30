@@ -16,17 +16,57 @@ One exit from this directory is [FiniteGroupAveraging](FiniteGroupAveraging.lean
 
 [UnitaryDescent/FiniteGroupAveraging](FiniteGroupAveraging.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteGroupAveraging.lean](FiniteGroupAveraging.lean#L285) at line 285
+## Statement of `ex_sep`
 
-~~~lean
-theorem soft4c : UnitarySimilitudeShimura.Cl.Soft4' := TameTaylorWilesSystems.soft4''
-~~~
+In this directory, [UnitaryDescent.ProductComponents](ProductComponents.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductComponents.lean](ProductComponents.lean#L243) at line 243
+- $\lbrace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isotypicAlongFactors_holds : IsotypicAlongFactors := fun E _ _ _ n A _ _ ι κ _ _ _ _ S g hr hS lg Zs X hZ hO j => by
-~~~
+- $( T : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( B \to \mathbb{C} ) )$
+
+- $[ \mathbf{N1} \thinspace \mathbb{C} \thinspace T ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Finset} \thinspace B , \forall f \in T , ( \forall b \in t , f \thinspace b = 0 ) \to f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_sep
+    {B : Type}
+    (T : Submodule ℂ (B → ℂ))
+    [FiniteDimensional ℂ T] :
+    ∃ t : Finset B, ∀ f ∈ T, (∀ b ∈ t, f b = 0) → f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ProductComponents"]
+    m2["IrreducibleFactor"]
+    m3["IwasawaDecomposition"]
+    m4["SmoothExtensions"]
+    m5["CocompactLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Admissibility.Main](../../RepresentationTheory/Admissibility/Main.lean) · [UnitaryDescent.ProductComponents](ProductComponents.lean) · [FlathSymplectic.IrreducibleFactor](../FlathSymplectic/IrreducibleFactor.lean) · [UnitaryDiscreteSeries.IwasawaDecomposition](../../RealGroups/UnitaryDiscreteSeries/IwasawaDecomposition.lean) · [UnitaryLatticeDatum.SmoothExtensions](../../TraceFormula/UnitaryLatticeDatum/SmoothExtensions.lean) · [UnitarySpectralSide.CocompactLattice](../../TraceFormula/UnitarySpectralSide/CocompactLattice.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [UnitaryDescent/FiniteGroupAveraging](FiniteGroupAveraging.lean) → [CompactInduction/FixedVectors](../../../../ArtinConjecture/GaloisFields/PadicGroups/CompactInduction/FixedVectors.lean) |
 | Assembly | 2 | [UnitaryDescent/FiniteGroupAveraging](FiniteGroupAveraging.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | GaloisRepresentations | 1 | [UnitaryDescent/FiniteGroupAveraging](FiniteGroupAveraging.lean) → [ConjugateSelfDual/LimitRepresentation](../../GaloisRepresentations/ConjugateSelfDual/LimitRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Forms/Mai
 
 [Scalars/Main](Main.lean) → [Forms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `core_subset`
 
-~~~lean
-theorem Surface.AtGeneric.hasCarriers {S₀ : Surface K 𝔾 Lam.Point} (X : S₀.AtGeneric) (lam : S₀.frames = Lam.frames K) (L : Lam.Label K Hs Γ G)
-~~~
+In this directory, [Scalars.TaylorBounds](TaylorBounds.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operators.lean](Operators.lean#L167) at line 167
+- $( m : x \in \mathsf{region} \thinspace P \thinspace 0 )$
 
-~~~lean
-theorem form_comm (b : Λ.OnBoxes) (h : Λ.Takes u v' v w') (k : Λ.Takes v v' w w') {g : Equiv.Perm Site} (e : ∀ s ∈ T.sites 0, g s = s)
-~~~
+The conclusion is
+
+$$
+\mathsf{core} \thinspace x \subseteq \mathsf{region} \thinspace P \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem core_subset
+    (m : x ∈ region P 0) :
+    core x ⊆ region P 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalWeight"]
+    m1["TaylorBounds"]
+    m2["TaylorIdentities"]
+    m3["LeadingTerm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicHalfSpace.CanonicalWeight](../../../PadicHalfSpace/CanonicalWeight.lean) · [Scalars.TaylorBounds](TaylorBounds.lean) · [Diagonals.TaylorIdentities](../../../Lamination/Diagonals/TaylorIdentities.lean) · [Scalars.LeadingTerm](LeadingTerm.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 5 | [Scalars/Operators](Operators.lean) → [ScalarSections/ScalarOperators](../../../../SteinbergForms/Frames/ScalarSections/ScalarOperators.lean) |
 | Main.lean | 1 | [Scalars/Main](Main.lean) → [Forms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

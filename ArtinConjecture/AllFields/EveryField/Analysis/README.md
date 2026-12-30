@@ -16,17 +16,49 @@ One exit from this directory is [Block/SmallSlopeClassicality](Block/SmallSlopeC
 
 [Block/SmallSlopeClassicality](Block/SmallSlopeClassicality.lean) → [Automorphy/Supports](../Automorphy/Supports.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Block/SmallSlopeClassicality.lean](Block/SmallSlopeClassicality.lean#L36) at line 36
+## Statement of `exists_div`
 
-~~~lean
-theorem control (deep : S.IsDeep) {w₁ : ℕ} (dvd : p ^ 2 - 1 ∣ w₁) {𝒱' : Weight D.N} (wt : 𝒱'.wt = D.h + Pi.single 0 (w₁ : ℤ)) :
-~~~
+In this subtree, [Taylor.MeasureSeries](Taylor/MeasureSeries.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Block/Existence.lean](Block/Existence.lean#L86) at line 86
+- $( a )$
 
-~~~lean
-theorem isOrd {R : Type} [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (deep : S.IsDeep) (j : ∀ u, NormalClosureIntegers (V.𝒦 u) →+* R) (δ : Fin D.N → S.H →* Rˣ)
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace c , a = \mathsf{inl} \thinspace p \thinspace A \thinspace G \thinspace b + \mathsf{var} \thinspace p \thinspace G \thinspace \beta \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_div
+    (a) :
+    ∃ b c, a = inl p A G b + var p G β * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetParts"]
+    m1["MeasureSeries"]
+    m2["BoundaryTwist"]
+    m3["HolomorphicCoefficients"]
+    m4["TaylorIntegrals"]
+    m5["EulerFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoVariables.CosetParts](MatrixCoefficients/TwoVariables/CosetParts.lean) · [Taylor.MeasureSeries](Taylor/MeasureSeries.lean) · [TwoVariables.BoundaryTwist](MatrixCoefficients/TwoVariables/BoundaryTwist.lean) · [Taylor.HolomorphicCoefficients](Taylor/HolomorphicCoefficients.lean) · [MeasureRatio.TaylorIntegrals](../Automorphy/TrivialZeros/MeasureRatio/TaylorIntegrals.lean) · [MeasureRatio.EulerFactor](../Automorphy/TrivialZeros/MeasureRatio/EulerFactor.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ theorem isOrd {R : Type} [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (deep : S.I
 | Companions | 22 | [Continuation/Main](Continuation/Main.lean) → [Companions/ParallelLocus](../Companions/ParallelLocus.lean) |
 | RankInduction | 12 | [Block/Existence](Block/Existence.lean) → [RankInduction/Complexes](../RankInduction/Complexes.lean) |
 | Operators | 11 | [LinearForm/Diagonal](LinearForm/Diagonal.lean) → [ExplicitUnit/TwistRetraction](../Operators/RankOneMainConjecture/ExplicitUnit/TwistRetraction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

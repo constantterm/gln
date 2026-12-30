@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Fontai
 
 [Span/Existence](Existence.lean) → [BaseCurve/Main02](../Main02.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L10) at line 10
+## Statement of `HoldsTails.spanDim_le`
 
-~~~lean
-theorem Stairs.nonempty_span {Λ : DepthSpace} {G : Ground Λ} {P : PrimeDepths Λ} (S : Stairs G.toBundle P) :
-~~~
+In this directory, [Span.Size](Size.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( h : S . \mathsf{HoldsTails} \thinspace L \thinspace F \thinspace M )$
 
-~~~lean
-structure IsShare (F F' : ℕ → Finset ℕ) (σ : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+S . \mathsf{spanDim} \thinspace L \thinspace F \le \mathsf{val} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HoldsTails.spanDim_le
+    (h : S.HoldsTails L F M) :
+    S.spanDim L F ≤ val M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatProfiles"]
+    m1["Size"]
+    m2["Main"]
+    m3["FactorProportion<br/>Subspaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Span.FlatProfiles](FlatProfiles.lean) · [Span.Size](Size.lean) · [TailFamily.Main](../TailFamily/Main.lean) · [Span.FactorProportionSubspaces](FactorProportionSubspaces.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jets | 1 | [Span/Defs](Defs.lean) → [Jets/LimitDimensions](../Jets/LimitDimensions.lean) |
 | Main02.lean | 1 | [Span/Existence](Existence.lean) → [BaseCurve/Main02](../Main02.lean) |
 | TailFamily | 1 | [Span/Defs](Defs.lean) → [TailFamily/Main](../TailFamily/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

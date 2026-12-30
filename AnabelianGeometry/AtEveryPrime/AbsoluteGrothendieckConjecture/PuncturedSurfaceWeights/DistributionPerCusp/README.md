@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DistributionPerCusp/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `oneDistributionPerCusp_of_cuspDistribution_atEveryPrime`
 
-~~~lean
-theorem oneDistributionPerCusp_of_cuspDistribution_atEveryPrime (hCuspFormOfCuspidalRep : CuspPropertiesAtEveryPrime p) (hKAP : CuspDistributionOnClassFunctionsAtEveryPrime p) (hLNK : MomentEqIndexMulDi…
-~~~
+In this directory, [DistributionPerCusp.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathbf{N1} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hKAP} : \mathbf{N3} \thinspace p )$
+
+- $( \mathsf{hLNK} : \mathbf{N4} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `hCuspFormOfCuspidalRep`, $\mathbf{N2}$ denotes `CuspPropertiesAtEveryPrime`, $\mathbf{N3}$ denotes `CuspDistributionOnClassFunctionsAtEveryPrime`, $\mathbf{N4}$ denotes `MomentEqIndexMulDistributionAtEveryPrime`, $\mathbf{N5}$ denotes `oneDistributionPerCusp`.
+
+The conclusion is
+
+$$
+\mathbf{N5}_{2} \mathsf{AtEveryPrime} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneDistributionPerCusp_of_cuspDistribution_atEveryPrime
+    (hCuspFormOfCuspidalRep : CuspPropertiesAtEveryPrime p)
+    (hKAP : CuspDistributionOnClassFunctionsAtEveryPrime p)
+    (hLNK : MomentEqIndexMulDistributionAtEveryPrime p) :
+    oneDistributionPerCusp₂AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.DistributionPerCusp.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.DistributionPerCusp.Main"]
+    m2["ClopenVanishing.Main"]
+    m3["IntermediateStatements"]
+    m4["PuncturedSurface<br/>Weights.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DistributionPerCusp.Main](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/DistributionPerCusp/Main.lean) · [DistributionPerCusp.Main](Main.lean) · [ClopenVanishing.Main](../../ClosedSurfaceWeights/ClopenVanishing/Main.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [DistributionPerCusp/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

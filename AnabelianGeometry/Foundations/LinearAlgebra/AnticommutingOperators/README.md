@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [AnticommutingOperators/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `comm_aeval`
 
-~~~lean
-theorem dimensionCount_holds : DimensionCount₃ := by
-~~~
+In this directory, [AnticommutingOperators.Commutant](Commutant.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L9) at line 9
+- $( \eta \thinspace f : \mathsf{Module} . \mathsf{End} \thinspace F \thinspace L )$
 
-~~~lean
-theorem ct4 (l d : ℕ) [Fact l.Prime] (E V W : Type) [AddCommGroup E] [AddCommGroup V] [AddCommGroup W]
-~~~
+- $( \mathsf{hf} : f \cdot \eta = \eta \cdot f )$
+
+- $( r : F [ X ] )$
+
+The conclusion is
+
+$$
+f \cdot \mathsf{aeval} \thinspace \eta \thinspace r = \mathsf{aeval} \thinspace \eta \thinspace r \cdot f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comm_aeval
+    (η f : Module.End F L)
+    (hf : f * η = η * f)
+    (r : F[X]) :
+    f * aeval η r = aeval η r * f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleDimensionFour"]
+    m1["Commutant"]
+    m2["Density"]
+    m3["CommutatorSquare"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AnticommutingOperators.SimpleDimensionFour](SimpleDimensionFour.lean) · [AnticommutingOperators.Commutant](Commutant.lean) · [AnticommutingOperators.Density](Density.lean) · [AnticommutingOperators.CommutatorSquare](CommutatorSquare.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [AnticommutingOperators/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

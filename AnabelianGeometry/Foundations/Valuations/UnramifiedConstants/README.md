@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/TameI
 
 [UnramifiedConstants/Main](Main.lean) → [TameInertia/Main](../TameInertia/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `pow_pow_mul_eq_self_of_pow_pow_eq`
 
-~~~lean
-theorem uniformizerStaysParameter_holds (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [UnramifiedConstants.RootsOfUnityRing](RootsOfUnityRing.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteResidueField.lean](FiniteResidueField.lean#L9) at line 9
+- $\lbrace p \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_valuation_frobenius_sub_lt_one (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+- $\lbrace c : A \rbrace$
+
+- $( h : c^{( p^{n} )} = c )$
+
+The conclusion is
+
+$$
+\forall k : \mathbb{N} , c^{( p^{( n \cdot k )} )} = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_pow_mul_eq_self_of_pow_pow_eq
+    {p n : ℕ}
+    {c : A}
+    (h : c ^ (p ^ n) = c) :
+    ∀ k : ℕ, c ^ (p ^ (n * k)) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TeichmullerLift"]
+    m1["RootsOfUnityRing"]
+    m2["RingDecomposition"]
+    m3["RingValues"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedConstants.TeichmullerLift](TeichmullerLift.lean) · [UnramifiedConstants.RootsOfUnityRing](RootsOfUnityRing.lean) · [UnramifiedConstants.RingDecomposition](RingDecomposition.lean) · [UnramifiedConstants.RingValues](RingValues.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TameGenerator | 1 | [UnramifiedConstants/Main](Main.lean) → [TameGenerator/Main](../TameGenerator/Main.lean) |
 | TameInertia | 1 | [UnramifiedConstants/Main](Main.lean) → [TameInertia/Main](../TameInertia/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

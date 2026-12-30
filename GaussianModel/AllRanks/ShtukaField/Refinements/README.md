@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/ShtukaF
 
 [Refinements/Main](Main.lean) → [ShtukaField/Genericity](../Genericity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `exists_real_eq`
 
-~~~lean
-theorem _root_.Grand.Far.exists_tendsto_leastCount {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) (t : FarTest L n) : ∃ c, Tendsto (leastCount W t) (stableRecedingFilter n) (𝓝 c) :=
-~~~
+In this directory, [Refinements.Level](Level.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargePrimeLattice.lean](LargePrimeLattice.lean#L132) at line 132
+- $( h : M . \mathsf{det} \ne 0 )$
 
-~~~lean
-theorem eventually_leastCount_step (t : FarTest L n) (pos : 0 < ε) : ∀ᶠ g in recedingFilter n, ∀ β : Fin n → Fld n, (embeddingInAlgebraicClosure₂ n <| β ·) ∈ linearAt g → ∀ K, IsCompact K →
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} , B . 1 = M . \mathsf{map} \thinspace ( \uparrow )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_eq
+    (h : M.det ≠ 0) :
+    ∃ B : GL (Fin n) ℝ, B.1 = M.map (↑)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Level"]
+    m2["Main"]
+    m3["GeneratorAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Refinements.Defs](Defs.lean) · [Refinements.Level](Level.lean) · [Refinements.Main](Main.lean) · [Growth.GeneratorAction](../../Growth/GeneratorAction.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Refinements/Congruence](Congruence.lean) → [ClassField/Refinement](../../../FormsAsCovers/Cover/ClassField/Refinement.lean) |
 | Growth | 2 | [Refinements/Congruence](Congruence.lean) → [Growth/LocalRelations](../../Growth/LocalRelations.lean) |
 | Genericity.lean | 1 | [Refinements/Main](Main.lean) → [ShtukaField/Genericity](../Genericity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

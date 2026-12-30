@@ -16,17 +16,47 @@ One exit from this directory is [WeaklySpecial/ComplexStructure](WeaklySpecial/C
 
 [WeaklySpecial/ComplexStructure](WeaklySpecial/ComplexStructure.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [WeaklySpecial/ComplexStructure.lean](WeaklySpecial/ComplexStructure.lean#L193) at line 193
+## Statement of `thForms_eq`
 
-~~~lean
-theorem L1_holds : L1 := fun _ =>
-~~~
+In this directory, [Siegel.CommutativeAlgebraStatements](CommutativeAlgebraStatements.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelMethodStatements.lean](SiegelMethodStatements.lean#L12) at line 12
+- $( M : \mathbb{N} )$
 
-~~~lean
-structure IsThetaLikeForm (M b : ℕ) (u : Pt g → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+( \mathsf{thForms} \thinspace M : \mathsf{Set} \thinspace ( \mathsf{Pt} \thinspace g \to \mathbb{C} ) ) = \mathsf{fm} \thinspace ( \mathsf{thetaNull}_{2} \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thForms_eq
+    (M : ℕ) :
+    (thForms M : Set (Pt g → ℂ)) = fm (thetaNull₂ M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Commutative<br/>AlgebraStatements"]
+    m2["AlgebraicityStatements"]
+    m3["AffineChart"]
+    m4["ComplexAutomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Siegel.Defs](Defs.lean) · [Siegel.CommutativeAlgebraStatements](CommutativeAlgebraStatements.lean) · [Siegel.AlgebraicityStatements](AlgebraicityStatements.lean) · [ProjectiveModels.AffineChart](ProjectiveModels/AffineChart.lean) · [ProjectiveModels.ComplexAutomorphisms](ProjectiveModels/ComplexAutomorphisms.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 13 | [Siegel/SiegelMethodStatements](SiegelMethodStatements.lean) → [Hecke/Orbits](../../AnabelianGeometry/TeichmullerForms/Hecke/Orbits.lean) |
 | Shimura | 10 | [Siegel/AuxiliaryStatements](AuxiliaryStatements.lean) → [SiegelSpace/StableLatticeDenominators](../Shimura/SiegelSpace/StableLatticeDenominators.lean) |
 | UniversalFamily | 9 | [Statements/Part06](AxSchanuel/Statements/Part06.lean) → [CoversAndMonodromy/Connectedness](../UniversalFamily/CoversAndMonodromy/Connectedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Descent](Descent.lean), imported by [SteinbergR
 
 [RationalFrames/Descent](Descent.lean) → [Frames/ExactModel](../../Frames/ExactModel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L133) at line 133
+## Statement of `exists_ground`
 
-~~~lean
-theorem adjoin_eq_top {x : Q} (l : j.range ≤ F.adjoin x) : h.ground.adjoin x = ⊤ := by
-~~~
+In this directory, [RationalFrames.Symmetries](Symmetries.lean#L183) gives the following theorem. Section variables and instances remain in scope.
 
-From [Generation.lean](Generation.lean#L103) at line 103
+The conclusion is
 
-~~~lean
-theorem RationalField.IsGround.adjoin_eq {F} (h : R.IsGround F) (r : R.Regular) : F.adjoin v.pt = R.field := by
-~~~
+$$
+\exists F , R . \mathsf{IsGround} \thinspace F \land \forall \varphi , U \thinspace \varphi \in F . \mathsf{frames}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ground :
+    ∃ F, R.IsGround F ∧ ∀ φ, U φ ∈ F.frames
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalityCriterion"]
+    m1["Symmetries"]
+    m2["GroundFieldEmbeddings"]
+    m3["ExactModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalFrames.RationalityCriterion](RationalityCriterion.lean) · [RationalFrames.Symmetries](Symmetries.lean) · [Extension.GroundFieldEmbeddings](../Extension/GroundFieldEmbeddings.lean) · [Frames.ExactModel](../../Frames/ExactModel.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [RationalFrames/Descent](Descent.lean) → [BaseChange/RationalPoints](../../Descent/BaseChange/RationalPoints.lean) |
 | Generation | 1 | [RationalFrames/Generation](Generation.lean) → [Uniformity/TameFamilies](../../Generation/Uniformity/TameFamilies.lean) |
 | SteinbergForms | 1 | [RationalFrames/Configurations](Configurations.lean) → [RationalFrames/Ultrapower](../../../SteinbergForms/Variety/RationalFrames/Ultrapower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

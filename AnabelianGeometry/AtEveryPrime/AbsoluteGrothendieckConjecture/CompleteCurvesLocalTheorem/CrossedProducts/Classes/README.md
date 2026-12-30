@@ -16,17 +16,51 @@ One exit from this directory is [AlgebraicPointsKey](AlgebraicPointsKey.lean), i
 
 [Classes/AlgebraicPointsKey](AlgebraicPointsKey.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AlgebraicPointsKey.lean](AlgebraicPointsKey.lean#L83) at line 83
+## Statement of `inertiaPartInf_le_atEveryPrime`
 
-~~~lean
-theorem exists_algebraic_point₂_atEveryPrime (hG : ∀ g : ℕ, Nonempty (GaussField₂ p g)) (M : ModAtEveryPrime X) (hP : Nonempty (PtAtEveryPrime M)) (hF : M.IsFull) :
-~~~
+In this directory, [Classes.WeightOneFormsKey](WeightOneFormsKey.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneFormsKey.lean](WeightOneFormsKey.lean#L82) at line 82
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem exists_mem_openWeightOneForms_atEveryPrime (M : ModAtEveryPrime X) (hF : M.IsFull) {ψ : M.V → ℂ_[p]} (hψh : isContinuousHomToCp p M.V ψ)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartInfAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartInf_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartInfAtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Classes.WeightOneFormsKey"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.Classes.WeightOneFormsKey"]
+    m2["PairOfClosedGroup"]
+    m3["Part01"]
+    m4["AlgebraicPointsKey"]
+    m5["NonsplitClasses.<br/>WeightOneFormsKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.WeightOneFormsKey](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Classes/WeightOneFormsKey.lean) · [Classes.WeightOneFormsKey](WeightOneFormsKey.lean) · [ClosedSurfaceGroups.PairOfClosedGroup](../../ClosedSurfaceGroups/PairOfClosedGroup.lean) · [Notation.Part01](../Notation/Part01.lean) · [Classes.AlgebraicPointsKey](AlgebraicPointsKey.lean) · [NonsplitClasses.WeightOneFormsKey](../../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/WeightOneFormsKey.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Notation | 1 | [Classes/Statements](Statements.lean) → [Notation/Part02](../Notation/Part02.lean) |
 | Symmetries | 1 | [Classes/Statements](Statements.lean) → [Symmetries/SplittingComparison](../Symmetries/SplittingComparison.lean) |
 | Towers | 1 | [Classes/Statements](Statements.lean) → [Towers/PointsAtClassesStatements](../Towers/PointsAtClassesStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [IsogenyPoints](IsogenyPoints.lean), imported by
 
 [HeckeIsogenies/IsogenyPoints](IsogenyPoints.lean) → [IwahoriLevel/IntegralPoints](../../ModuliSpaces/IwahoriLevel/IntegralPoints.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsogenyPoints.lean](IsogenyPoints.lean#L612) at line 612
+## Statement of `isogReg_of`
 
-~~~lean
-theorem isogPtsK_holds : IsogPtsK := by
-~~~
+In this directory, [HeckeIsogenies.IsogenyPoints](IsogenyPoints.lean#L551) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerIsogeny.lean](UniformizerIsogeny.lean#L510) at line 510
+- $( \mathsf{hF} : \mathsf{FamIsog} )$
 
-~~~lean
-theorem isogPi_holds : IsogPi := IsogenyValuation.isogPi_of arithPi_holds homPi_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{IsogReg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isogReg_of
+    (hF : FamIsog) :
+    IsogReg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsogenyLevelIsomorphisms"]
+    m1["IsogenyPoints"]
+    m2["HeckeMapsAndModels"]
+    m3["Defs"]
+    m4["UniformizerIsogeny"]
+    m5["IntegralPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeIsogenies.IsogenyLevelIsomorphisms](IsogenyLevelIsomorphisms.lean) · [HeckeIsogenies.IsogenyPoints](IsogenyPoints.lean) · [UnitaryShimuraVariety.HeckeMapsAndModels](../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/HeckeMapsAndModels.lean) · [AbelianSchemes.Defs](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) · [HeckeIsogenies.UniformizerIsogeny](UniformizerIsogeny.lean) · [IwahoriLevel.IntegralPoints](../../ModuliSpaces/IwahoriLevel/IntegralPoints.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 2 | [HeckeIsogenies/IsogenyPoints](IsogenyPoints.lean) → [IwahoriLevel/IntegralPoints](../../ModuliSpaces/IwahoriLevel/IntegralPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

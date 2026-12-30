@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [InvolutionDescent/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `finrank_separableClosure_eq_finSepDegree`
 
-~~~lean
-theorem nIc_of (hPu : PuP) (hL : TowerLevelProperty) (hP0a : TowerPairFirstStep) (hP0c : TowerPairThirdStep) (hHw : FunctionFieldRiemannHurwitz) : NIc :=
-~~~
+In this directory, [InvolutionDescent.PurelyInseparableDegree](PurelyInseparableDegree.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace Z \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def GenusBoundOfPicardInjection : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace Z ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace Z \thinspace F ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace Z \thinspace F ]$
+
+Here $\mathbf{N1}$ denotes `separableClosure`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace Z \thinspace ( \mathbf{N1} \thinspace Z \thinspace F ) = \mathsf{Field} . \mathsf{finSepDegree} \thinspace Z \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_separableClosure_eq_finSepDegree
+    {Z F : Type}
+    [Field Z]
+    [Field F]
+    [Algebra Z F]
+    [Algebra.IsAlgebraic Z F] :
+    Module.finrank Z (separableClosure Z F) = Field.finSepDegree Z F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesDegreeOne"]
+    m1["PurelyInseparableDegree"]
+    m2["RamificationBound"]
+    m3["IntegerDivisibility"]
+    m4["BasicProperties"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [InvolutionDescent.PurelyInseparableDegree](PurelyInseparableDegree.lean) · [InvolutionDescent.RamificationBound](RamificationBound.lean) · [InvolutionDescent.IntegerDivisibility](IntegerDivisibility.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean)
 
 ## Files here
 
@@ -88,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticInvolution | 1 | [InvolutionDescent/Statement](Statement.lean) → [HyperellipticInvolution/Reduction](../HyperellipticInvolution/Reduction.lean) |
 | IsotypicPicard | 1 | [InvolutionDescent/Statement](Statement.lean) → [IsotypicPicard/GenusContradiction](../IsotypicPicard/GenusContradiction.lean) |
 | NoInvolution | 1 | [InvolutionDescent/Statement](Statement.lean) → [NoInvolution/Reduction](../NoInvolution/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

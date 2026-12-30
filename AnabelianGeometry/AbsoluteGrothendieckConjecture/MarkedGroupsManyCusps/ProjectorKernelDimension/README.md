@@ -16,17 +16,55 @@ One exit from this directory is [FreeBasis](FreeBasis.lean), imported by [CuspSe
 
 [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [Assembly/LinearPartMap](../../CuspSections/Assembly/LinearPartMap.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeBasis.lean](FreeBasis.lean#L24) at line 24
+## Statement of `mul_mul_inv_mul_inv_eq_one_of_commGroup`
 
-~~~lean
-theorem surface_generators_free_basis : AbsoluteGrothendieck.MagnusFoxCusps.Top.SurfaceGeneratorsFreeBasis p := by
-~~~
+In this directory, [ProjectorKernelDimension.KernelDimension](KernelDimension.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelDimension.lean](KernelDimension.lean#L49) at line 49
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genus_add_le_finrank_ker_at_torsion_point {H0 : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V] [TopologicalSpace V]
-~~~
+- $[ \mathsf{CommGroup} \thinspace G ]$
+
+- $( a \thinspace b : G )$
+
+The conclusion is
+
+$$
+a \cdot b \cdot a^{-1} \cdot b^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mul_inv_mul_inv_eq_one_of_commGroup
+    {G : Type}
+    [CommGroup G]
+    (a b : G) :
+    a * b * a⁻¹ * b⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasis"]
+    m1["KernelDimension"]
+    m2["KernelDimensionTorsion"]
+    m3["Main"]
+    m4["TorsionFibres"]
+    m5["CuspidalClassCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectorKernelDimension.FreeBasis](FreeBasis.lean) · [ProjectorKernelDimension.KernelDimension](KernelDimension.lean) · [CuspRelations.KernelDimensionTorsion](../../DepthTwo/CuspRelations/KernelDimensionTorsion.lean) · [ProjectorKernelDimension.Main](Main.lean) · [TwistedClasses.TorsionFibres](../../InnerNilpotentPart/TwistedClasses/TorsionFibres.lean) · [TwistedClasses.CuspidalClassCount](../../InnerNilpotentPart/TwistedClasses/CuspidalClassCount.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MagnusSeriesIdentities | 3 | [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [FreeBasis/Part02](../MagnusSeriesIdentities/FreeBasis/Part02.lean) |
 | Assembly | 2 | [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [Assembly/Conclusion](../Assembly/Conclusion.lean) |
 | CuspSections | 2 | [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [Assembly/LinearPartMap](../../CuspSections/Assembly/LinearPartMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

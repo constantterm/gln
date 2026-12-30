@@ -16,17 +16,59 @@ One exit from this directory is [LargeLevel](LargeLevel.lean), imported by [Fund
 
 [RigidLayers/LargeLevel](LargeLevel.lean) → [FiniteGeneration/Tower](../FiniteGeneration/Tower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargeLevel.lean](LargeLevel.lean#L73) at line 73
+## Statement of `eq_one_of_forall_mem_frattini`
 
-~~~lean
-theorem exists_large_frattini_level {p : ℕ} (hk : IsAlgClosed k) (hA : IsAlgClosed A)
-~~~
+In this directory, [RigidLayers.ClosedStabiliser](ClosedStabiliser.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismGroupStatements.lean](AutomorphismGroupStatements.lean#L9) at line 9
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
 
-~~~lean
-def IsCuspPreservingAut (de : E) (c : ι → E) (ka : E ≃ₜ* E) : Prop :=
-~~~
+$$
+( x : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
+
+$$
+( \mathsf{hx} : \forall m , x \in \mathsf{FrattiniFrame} . \mathsf{frattiniSeries}_{2} \thinspace ( \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) \thinspace l \thinspace m )
+$$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_forall_mem_frattini
+    (hl : l.Prime)
+    (x : towerGaloisGroup₂ k L A l S)
+    (hx : ∀ m, x ∈ FrattiniFrame.frattiniSeries₂ (towerGaloisGroup₂ k L A l S) l m) :
+    x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ClosedStabiliser"]
+    m2["AbstractSeries"]
+    m3["TopologicalComparison"]
+    m4["LargeLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericTower.Basic](../GenericTower/Basic.lean) · [RigidLayers.ClosedStabiliser](ClosedStabiliser.lean) · [FrattiniSeries.AbstractSeries](../../ProfiniteGroups/FrattiniSeries/AbstractSeries.lean) · [FrattiniSeries.TopologicalComparison](../../ProfiniteGroups/FrattiniSeries/TopologicalComparison.lean) · [RigidLayers.LargeLevel](LargeLevel.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteGeneration | 1 | [RigidLayers/LargeLevel](LargeLevel.lean) → [FiniteGeneration/Tower](../FiniteGeneration/Tower.lean) |
 | Markings | 1 | [RigidLayers/ConstantField](ConstantField.lean) → [Markings/Main](../Markings/Main.lean) |
 | ProfiniteGroups | 1 | [RigidLayers/AutomorphismGroupStatements](AutomorphismGroupStatements.lean) → [CentralLifting/DatumAxioms](../../ProfiniteGroups/CentralLifting/DatumAxioms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

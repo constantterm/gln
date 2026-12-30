@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Rigidity/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `covering_legs_eq_zero`
 
-~~~lean
-theorem graphOfProfiniteGroups_rigid : Rig_Cut p := by
-~~~
+In this directory, [Rigidity.Coverings](Coverings.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coverings.lean](Coverings.lean#L27) at line 27
+- $( \mathsf{hC} : \mathsf{Cov} \thinspace G \thinspace N \thinspace S \thinspace A \thinspace \mathsf{pv} \thinspace \mathsf{fv} \thinspace \mathsf{pb} \thinspace \mathsf{fb} )$
 
-~~~lean
-theorem covering_invariant_function_const {p : ℕ} (hC : Cov G N S A pv fv pb fb) (hS : IsStableConnectedShape S) (b : Fin (G.r + 1) → F → ZMod p)
-~~~
+- $( \mathsf{hn} : n = 0 )$
+
+The conclusion is
+
+$$
+n^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem covering_legs_eq_zero
+    (hC : Cov G N S A pv fv pb fb)
+    (hn : n = 0) :
+    n' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["ClosedProfiniteNodal.<br/>Rigidity.Coverings"]
+    m2["NodalDataProfinite<br/>Integers.Rigidity.Coverings"]
+    m3["CoveringVertices"]
+    m4["LevelStabilisers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [Rigidity.Coverings](Coverings.lean) · [Rigidity.Coverings](../../NodalDataProfiniteIntegers/Rigidity/Coverings.lean) · [Rigidity.CoveringVertices](CoveringVertices.lean) · [Stabilisers.LevelStabilisers](../Stabilisers/LevelStabilisers.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalData.lean | 1 | [Rigidity/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
 | Stabilisers | 1 | [Rigidity/Coverings](Coverings.lean) → [Stabilisers/LevelStabilisers](../Stabilisers/LevelStabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [LocalMain](LocalMain.lean), imported by [AllFie
 
 [WeilDeligneOperations/LocalMain](LocalMain.lean) → [LawsOfLifts/Main](../LawsOfLifts/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [LocalMain.lean](LocalMain.lean#L7) at line 7
+## Statement of `pure_congr`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Rest.WeilDeligneOperations₂.resultLocal : MainClauses.ArithmeticGeometry.Rest.WeilDeligneOperations₂.ResultLocal := ⟨result, awayEll, aboveEll⟩
-~~~
+In this directory, [WeilDeligneOperations.Existence](Existence.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubquotientsAboveEll.lean](SubquotientsAboveEll.lean#L119) at line 119
+- $( h : \forall g , ( \rho^{\prime} \thinspace g ) . \mathsf{val} . \mathsf{charpoly} = ( \rho \thinspace g ) . \mathsf{val} . \mathsf{charpoly} )$
 
-~~~lean
-theorem moreAbove : SubquotientsInductionsAboveEll := fun _ _ _ _ _ _ _ _ g => ⟨fun _ => subquotient_above g, fun _ _ _ _ => induced_above g⟩
-~~~
+- $\lbrace w \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{PureOf} \thinspace i \thinspace \sigma \thinspace \rho^{\prime} \thinspace w \leftrightarrow \mathsf{PureOf} \thinspace i \thinspace \sigma \thinspace \rho \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_congr
+    (h : ∀ g, (ρ' g).val.charpoly = (ρ g).val.charpoly)
+    {w} :
+    PureOf i σ ρ' w ↔ PureOf i σ ρ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Existence"]
+    m2["EulerProducts"]
+    m3["ExactnessAboveEll"]
+    m4["Semisimplifications"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilDeligneOperations.Characters](Characters.lean) · [WeilDeligneOperations.Existence](Existence.lean) · [WeilDeligneOperations.EulerProducts](EulerProducts.lean) · [WeilDeligneOperations.ExactnessAboveEll](ExactnessAboveEll.lean) · [WeilDeligneOperations.Semisimplifications](Semisimplifications.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LawsOfLifts | 3 | [WeilDeligneOperations/LocalMain](LocalMain.lean) → [LawsOfLifts/Main](../LawsOfLifts/Main.lean) |
 | Transfers | 2 | [WeilDeligneOperations/RestrictionInduction](RestrictionInduction.lean) → [Transfers/LawsOfLifts](../Transfers/LawsOfLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllFields/Rigi
 
 [TangentVectors/Basic](Basic.lean) → [RigidSpaces/Tangent](../../../AllFields/RigidSpaces/Tangent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L349) at line 349
+## Statement of `primeClosureDim_maximalIdeal`
 
-~~~lean
-theorem exists_kernel [IsNoetherianRing A] (P : Ideal A) [P.IsPrime] :
-~~~
+In this directory, [TangentVectors.Basic](Basic.lean#L183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsLocalRing} \thinspace A ]$
+
+- $[ \mathsf{PerfectField} \thinspace ( \mathsf{ResidueField} \thinspace A ) ]$
+
+- $( \mathsf{hp} : ( p : A ) \in \mathsf{maximalIdeal} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `primeClosureDim`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{maximalIdeal} \thinspace A ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem primeClosureDim_maximalIdeal
+    [IsLocalRing A]
+    [PerfectField (ResidueField A)]
+    (hp : (p : A) ∈ maximalIdeal A) :
+    primeClosureDim (maximalIdeal A) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRings"]
+    m1["Basic"]
+    m2["Etale"]
+    m3["CohenCoefficientRings"]
+    m4["Tangent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RigidSpaces.RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) · [TangentVectors.Basic](Basic.lean) · [RigidSpaces.Etale](../../../AllFields/RigidSpaces/Etale.lean) · [CompleteLocalRings.CohenCoefficientRings](../../../SolubleLayers/Algebra/CompleteLocalRings/CohenCoefficientRings.lean) · [RigidSpaces.Tangent](../../../AllFields/RigidSpaces/Tangent.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TangentVectors/Basic](Basic.lean) → [RigidSpaces/Tangent](../../../AllFields/RigidSpaces/Tangent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ParabolicZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `one_le_sz'`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_fin1 → AllBlockMatrixIdentities → St_nu → St_lin → ZetaIntegrandIntegrable → ParabolicIwasawaIntegration → ZetaIntegralPara…
-~~~
+In this directory, [ParabolicZetaIntegral.Majorant](Majorant.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Majorant.lean](Majorant.lean#L91) at line 91
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pt_meas : Measurable (RapidDecayMajorant (n := n) (K := K) Cf m) := by
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{sz} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_sz'
+    {n : ℕ}
+    (g : GL (Fin n) K) :
+    1 ≤ sz g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMeasurability"]
+    m1["Majorant"]
+    m2["Integrand"]
+    m3["TriangularElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ParabolicZetaIntegral.BlockMeasurability](BlockMeasurability.lean) · [ParabolicZetaIntegral.Majorant](Majorant.lean) · [ParabolicZetaIntegral.Integrand](Integrand.lean) · [InvariantIntegral.TriangularElements](../InvariantIntegral/TriangularElements.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [ParabolicZetaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InvariantIntegral | 1 | [ParabolicZetaIntegral/Majorant](Majorant.lean) → [InvariantIntegral/TriangularElements](../InvariantIntegral/TriangularElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

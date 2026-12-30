@@ -16,17 +16,45 @@ One exit from this directory is [InertPlaces](InertPlaces.lean), imported by [Au
 
 [AsaiPositivity/InertPlaces](InertPlaces.lean) → [AutomorphicFamilies/AsaiValuePositive](../AsaiValuePositive.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertPlaces.lean](InertPlaces.lean#L8) at line 8
+## Statement of `sh_sh`
 
-~~~lean
-theorem inert (k : DworkFamily.St.Fld) [NumberField k] [IsCMField k] : ∃ᶠ w : RamanujanSelberg.Pl k in cofinite, ArtinGalois.PW.conjOf w = w := by
-~~~
+In this directory, [AsaiPositivity.Series](Series.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pole.lean](Pole.lean#L46) at line 46
+- $( u \thinspace v : \mathbb{C} )$
 
-~~~lean
-theorem asai (h2 : Module.finrank K L = 2) (hn : 0 < n) (hc : Cen π.1 0) : ∃ (S : Finset (Pl K)) (α : Pl L → Fin n → ℂ),
-~~~
+The conclusion is
+
+$$
+\mathsf{sh} \thinspace ( \mathsf{sh} \thinspace a \thinspace u ) \thinspace v = \mathsf{sh} \thinspace a \thinspace ( u + v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_sh
+    (u v : ℂ) :
+    sh (sh a u) v = sh a (u + v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["Series"]
+    m2["AsaiValuePositive"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AsaiGrowth.Reduction](../../../../GaloisFields/LFunctions/AsaiGrowth/Reduction.lean) · [AsaiPositivity.Series](Series.lean) · [AutomorphicFamilies.AsaiValuePositive](../AsaiValuePositive.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AsaiValuePositive.lean | 3 | [AsaiPositivity/InertPlaces](InertPlaces.lean) → [AutomorphicFamilies/AsaiValuePositive](../AsaiValuePositive.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

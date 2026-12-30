@@ -16,17 +16,49 @@ One exit from this directory is [TensorPowers](TensorPowers.lean), imported by [
 
 [Chow/TensorPowers](TensorPowers.lean) → [GaussPointTypes/ApproximateSolutions](../../Canonical/GaussPointTypes/ApproximateSolutions.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorPowers.lean](TensorPowers.lean#L192) at line 192
+## Statement of `le_sol`
 
-~~~lean
-theorem len_sol_le [∀ i, DecidableEq (κ i)] {R : Chart κ} (o : ordOp K R (fun _ => 1) = 1) {M : J → Option α → ∀ i, Matrix (κ i) (κ i) Cl} {X : J → Bop K}
-~~~
+In this directory, [Chow.TensorPowers](TensorPowers.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyFilledSubspaces.lean](NearlyFilledSubspaces.lean#L147) at line 147
+- $\lbrace M \rbrace$
 
-~~~lean
-theorem excess_columns_le [IsScaled V] {y : I → G × Shtuka Cl n} {a : I → Bop K}
-~~~
+The conclusion is
+
+$$
+M \le \mathsf{sol} \thinspace T \thinspace w \leftrightarrow \forall j , ( T \thinspace j ) . \mathsf{val} . \mathsf{act} \thinspace M \le \mathsf{ball} \thinspace ( w \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_sol
+    {M} :
+    M ≤ sol T w ↔ ∀ j, (T j).val.act M ≤ ball (w j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorCalculus"]
+    m1["TensorPowers"]
+    m2["LawOfLargeNumbers"]
+    m3["BidiagonalBlock"]
+    m4["Plurisubharmonic"]
+    m5["ApproximateSolutions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Adic.OperatorCalculus](../../../SteinbergRankThree/Adic/OperatorCalculus.lean) · [Chow.TensorPowers](TensorPowers.lean) · [TensorProducts.LawOfLargeNumbers](../../../RankTwo/Foundations/TensorProducts/LawOfLargeNumbers.lean) · [Hall.BidiagonalBlock](../../../MaassForms/RichFields/Hall/BidiagonalBlock.lean) · [Chow.Plurisubharmonic](Plurisubharmonic.lean) · [GaussPointTypes.ApproximateSolutions](../../Canonical/GaussPointTypes/ApproximateSolutions.lean)
 
 ## Files here
 
@@ -97,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnnulusChow | 4 | [Chow/ThetaConfiguration](ThetaConfiguration.lean) → [BaseFunctions/HolomorphicGraph](../AnnulusChow/BaseFunctions/HolomorphicGraph.lean) |
 | Canonical | 4 | [Chow/TensorPowers](TensorPowers.lean) → [GaussPointTypes/ApproximateSolutions](../../Canonical/GaussPointTypes/ApproximateSolutions.lean) |
 | GenericPoints | 3 | [Chow/AffinoidAtlas](AffinoidAtlas.lean) → [GenericPoints/ThetaPlurisubharmonicity](../GenericPoints/ThetaPlurisubharmonicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

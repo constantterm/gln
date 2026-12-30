@@ -16,17 +16,56 @@ One exit from this directory is [AbelianStep](AbelianStep.lean), imported by [Ge
 
 [FieldFamilies/AbelianStep](AbelianStep.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelianStep.lean](AbelianStep.lean#L9) at line 9
+## Statement of `placeProduct_ne_zero`
 
-~~~lean
-theorem main : WhittakerExponentBound.CMFieldQuadraticOverTotallyReal → SolubleTowerLemmas.St_q2 → ReachIffSolubleTowerOverTotallyReal := by
-~~~
+In this directory, [FieldFamilies.TwoPlaces](TwoPlaces.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllFields.lean](AllFields.lean#L51) at line 51
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_up → SatakeUniqueness.SatakeParametersUnique₂ → SolubleTowerLemmas.CommonBadPlaceSetExists → RecurrencesAndSeparation.St_fs → ProductsFromTransfers.CuspidalInductionH…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( B : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace B \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma placeProduct_ne_zero
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (B : Finset (Pl k)) :
+    pr B ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerLiftsInductions"]
+    m1["TwoPlaces"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["BaseField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FieldFamilies.TowerLiftsInductions](../../FieldFamilies/TowerLiftsInductions.lean) · [FieldFamilies.TwoPlaces](TwoPlaces.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [FieldFamilies.BaseField](BaseField.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 11 | [FieldFamilies/AbelianStep](AbelianStep.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

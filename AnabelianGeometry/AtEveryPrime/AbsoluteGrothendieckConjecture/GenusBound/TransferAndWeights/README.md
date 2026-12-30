@@ -16,17 +16,49 @@ One exit from this directory is [Transfer](Transfer.lean), imported by [Absolute
 
 [TransferAndWeights/Transfer](Transfer.lean) → [GenusBound/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Transfer.lean](Transfer.lean#L13) at line 13
+## Statement of `genusBound_transfer_holds_atEveryPrime`
 
-~~~lean
-theorem genusBound_transfer_holds_atEveryPrime (h : InAtEveryPrime p) : Trf_Cut_atEveryPrime p := by
-~~~
+In this directory, [TransferAndWeights.Transfer](Transfer.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weight.lean](Weight.lean#L12) at line 12
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem genusBound_weight_holds_atEveryPrime (h : InAtEveryPrime p) : Wt_Cut_atEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `Trf_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusBound_transfer_holds_atEveryPrime
+    (h : InAtEveryPrime p) :
+    Trf_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeFormula"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.TransferAndWeights.Transfer"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.GenusBound.TransferAndWeights.Transfer"]
+    m3["GaloisExtension"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TransferAndWeights.DerivativeFormula](DerivativeFormula.lean) · [TransferAndWeights.Transfer](Transfer.lean) · [TransferAndWeights.Transfer](../../../../AbsoluteGrothendieckConjecture/GenusBound/TransferAndWeights/Transfer.lean) · [GaloisTheoryOfTower.GaloisExtension](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaloisExtension.lean) · [GenusBound.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [TransferAndWeights/Transfer](Transfer.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

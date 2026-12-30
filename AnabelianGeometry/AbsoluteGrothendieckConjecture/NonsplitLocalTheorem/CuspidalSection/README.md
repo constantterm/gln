@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspidalSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `continuous_subgroupInclusion`
 
-~~~lean
-theorem splitCaseReduction_holds : AbsoluteGrothendieck.CrossedProductExtension.CuspSectionReduction p := crossedProductReduction_holds p
-~~~
+In this directory, [CuspidalSection.ConjugationAction](ConjugationAction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitCaseHypotheses.lean](SplitCaseHypotheses.lean#L53) at line 53
+- $( \mathsf{G3} : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem NS1_conj_section [CompactSpace E] (π : E →* Γ) (hπ : Continuous π) (G3 : Subgroup (padicAbsGaloisGroup p))
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaInclusion`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathbf{N2} \thinspace p \thinspace \mathsf{G3} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_subgroupInclusion
+    (G3 : Subgroup (padicAbsGaloisGroup p)) :
+    Continuous (inertiaInclusion p G3)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaAction"]
+    m1["ConjugationAction"]
+    m2["ProcyclicSubgroups"]
+    m3["CuspSections"]
+    m4["SplitCaseHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalSection.InertiaAction](InertiaAction.lean) · [CuspidalSection.ConjugationAction](ConjugationAction.lean) · [CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [NonsplitLocalTheorem.CuspSections](../CuspSections.lean) · [CuspidalSection.SplitCaseHypotheses](SplitCaseHypotheses.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitCompleteCurves | 2 | [CuspidalSection/SpanningOpenSubgroup](SpanningOpenSubgroup.lean) → [LocalSection/HomomorphismBasis](../../NonsplitCompleteCurves/LocalSection/HomomorphismBasis.lean) |
 | Main.lean | 1 | [CuspidalSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [CuspidalSection/SplitCaseHypotheses](SplitCaseHypotheses.lean) → [ExtensionsWithSection/Main](../../ProfiniteSurfaceGroupLocalTheorem/ExtensionsWithSection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

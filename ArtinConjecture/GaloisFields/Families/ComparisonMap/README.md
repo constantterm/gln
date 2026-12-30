@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ComparisonMap/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_U'`
 
-~~~lean
-theorem ArtinGalois.Fam.complexPointComparisonOfOperators_holds : ArtinGalois.Fam.ComplexPointComparisonOfOperators := by
-~~~
+In this directory, [ComparisonMap.DiagonalConjugation](DiagonalConjugation.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnCohomology.lean](OnCohomology.lean#L34) at line 34
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem core (hPhi : PhiModA) (hCoh : CohomologyEigenspaceAtPoint) (hU : PhiMatchesUOperatorsAtPoint) (hTR : PhiMatchesTOperatorsAtPoint) (hH : PhiMatchesHeckeAlgebraAtPoint) (hIota : IotaTrH)
-~~~
+The conclusion is
+
+$$
+g \in U^{\prime} \leftrightarrow \forall w , \mathsf{atW} \thinspace D \thinspace w \thinspace g \in \mathsf{Uw} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_U'
+    (g : FiniteAdelicGL₁₁ D) :
+    g ∈ U' ↔ ∀ w, atW D w g ∈ Uw w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformizerRatio"]
+    m1["DiagonalConjugation"]
+    m2["LocalElements"]
+    m3["Compatibility"]
+    m4["DiagonalOperators"]
+    m5["BracketOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorExistence.UniformizerRatio](../../HeckeAlgebras/OperatorExistence/UniformizerRatio.lean) · [ComparisonMap.DiagonalConjugation](DiagonalConjugation.lean) · [LevelSubgroups.LocalElements](../LevelSubgroups/LocalElements.lean) · [AuxiliaryOperators.Compatibility](../../HeckeAlgebras/AuxiliaryOperators/Compatibility.lean) · [ComparisonMap.DiagonalOperators](DiagonalOperators.lean) · [CohomologyComparison.BracketOperators](../CohomologyComparison/BracketOperators.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 4 | [ComparisonMap/DiagonalConjugation](DiagonalConjugation.lean) → [LocalHeckeTrace/LocalLevels](../../HeckeAlgebras/LocalHeckeTrace/LocalLevels.lean) |
 | CuspidalPoints | 2 | [ComparisonMap/OnCohomology](OnCohomology.lean) → [CuspidalPoints/CuspidalPoint](../CuspidalPoints/CuspidalPoint.lean) |
 | AuxiliaryPlaces | 1 | [ComparisonMap/DiagonalConjugation](DiagonalConjugation.lean) → [AuxiliaryPlaces/ResidualCharacter](../AuxiliaryPlaces/ResidualCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

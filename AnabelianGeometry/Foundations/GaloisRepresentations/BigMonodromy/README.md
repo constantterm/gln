@@ -16,17 +16,54 @@ One exit from this directory is [UnramifiedFunctions](UnramifiedFunctions.lean),
 
 [BigMonodromy/UnramifiedFunctions](UnramifiedFunctions.lean) → [TraceMeans/Part05](../../EtaleCohomology/TraceMeans/Part05.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedFunctions.lean](UnramifiedFunctions.lean#L186) at line 186
+## Statement of `de_fm_iff_deg`
 
-~~~lean
-theorem rk (hR : WeightZeroRankOne) (hS : Rst) (H : Subgroup (FractionFieldGaloisGroup A)) (ho : IsOpen (H : Set (FractionFieldGaloisGroup A))) (hN : G0 A ≤ H) (δ) (hδ : δ ∈ ContinuousUnramifiedFunction…
-~~~
+In this directory, [BigMonodromy.UnramifiedFunctions](UnramifiedFunctions.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VariableExtension.lean](VariableExtension.lean#L124) at line 124
+- $( \mathsf{hF} : \mathsf{Deg} \thinspace \mathsf{ka} \thinspace F \thinspace 1 )$
 
-~~~lean
-theorem rr0 (hp : Pts) (hN : Nrm) (hL : Lin) (hPu : Pull) (hD : EquidistributionPlaceCorrespondence) (hA : PointsAndPlaces l ka C S) (j : kb →ₐ[ka] Cl K) {v : MvPolynomial (Fin C.m) ka} (hc : Cut C S v)
-~~~
+- $\lbrace n \thinspace g \rbrace$
+
+Here $\mathbf{N1}$ denotes `HasFrobeniusDegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{4} \thinspace ( \mathsf{fm} \thinspace \mathsf{ka} \thinspace \mathsf{kb} \thinspace a \thinspace \mathsf{io} \thinspace F \thinspace D ) \thinspace n \thinspace g \leftrightarrow \mathsf{Deg} \thinspace \mathsf{ka} \thinspace g \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem de_fm_iff_deg
+    (hF : Deg ka F 1)
+    {n g} :
+    HasFrobeniusDegree₄ (fm ka kb a io F D) n g ↔ Deg ka g n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["UnramifiedFunctions"]
+    m2["FrobeniusElements"]
+    m3["Moments"]
+    m4["Part05"]
+    m5["ProductMeanLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BigMonodromy.RootsOfUnity](RootsOfUnity.lean) · [BigMonodromy.UnramifiedFunctions](UnramifiedFunctions.lean) · [CharacterIndependence.FrobeniusElements](../CharacterIndependence/FrobeniusElements.lean) · [BigMonodromy.Moments](Moments.lean) · [TraceMeans.Part05](../../EtaleCohomology/TraceMeans/Part05.lean) · [TraceMeans.ProductMeanLimit](../../EtaleCohomology/TraceMeans/ProductMeanLimit.lean)
 
 ## Files here
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [BigMonodromy/Main](Main.lean) → [UnramifiedCorrespondence/BigImage](../../Assembly/UnramifiedCorrespondence/BigImage.lean) |
 | Descent | 1 | [BigMonodromy/ArtinSchreier](ArtinSchreier.lean) → [Descent/GeometricSubgroup](../Descent/GeometricSubgroup.lean) |
 | Families | 1 | [BigMonodromy/VariableExtension](VariableExtension.lean) → [FrobeniusCounts/FixedPointPushforward](../../Families/FrobeniusCounts/FixedPointPushforward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

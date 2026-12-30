@@ -16,11 +16,47 @@ One exit from this directory is [Frame](Frame.lean), imported by [WittJets/Exact
 
 [Level/Frame](Frame.lean) → [ExactJets/Level](../Level.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L130) at line 130
+## Statement of `names_succ`
 
-~~~lean
-theorem le_inner_boxSum_complement (h : N ≤ low p m d) : profileInnerProduct p γ (lam • oneI p - γ) * rlen N ⊥ ≤
-~~~
+In this directory, [Level.Frame](Frame.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( q \thinspace d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{nms} \thinspace q \thinspace \iota \thinspace ( d + 1 ) = \mathsf{nms} \thinspace q \thinspace \iota \thinspace d \cup \mathsf{nmS} \thinspace q \thinspace \iota \thinspace \lbrace d \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem names_succ
+    (q d : ℕ) :
+    nms q ι (d + 1) = nms q ι d ∪ nmS q ι {d}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexSets"]
+    m1["Frame"]
+    m2["ModularIdentity"]
+    m3["FrameLevels"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CutMap.IndexSets](../../../JetTheory/CutMap/IndexSets.lean) · [Level.Frame](Frame.lean) · [ExactJets.ModularIdentity](../ModularIdentity.lean) · [FrameCones.FrameLevels](../../../JetTheory/FrameCones/FrameLevels.lean) · [ExactJets.Level](../Level.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Level.lean | 1 | [Level/Frame](Frame.lean) → [ExactJets/Level](../Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

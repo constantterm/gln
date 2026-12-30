@@ -16,17 +16,47 @@ One exit from this directory is [GlobalComparison/GlobalPairing/Main](GlobalComp
 
 [GlobalPairing/Main](GlobalComparison/GlobalPairing/Main.lean) → [Tilts/PointCharts](../TorsionSheavesShort/Tilts/PointCharts.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GlobalComparison/GlobalPairing/Main.lean](GlobalComparison/GlobalPairing/Main.lean#L151) at line 151
+## Statement of `size_le_len`
 
-~~~lean
-theorem exists_pairing {φ : J → σ.Ω} {core s} (c : Lift.PointClass X'.self.all core L.h (σ.ord <| φ ·) (σ.roots φ) s (N : ℝ)⁻¹) (Γ : σ.GlobalClass N H' D 𝓓)
-~~~
+In this directory, [Lift.PencilLength](PencilLength.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestsWithoutThickness.lean](TestsWithoutThickness.lean#L77) at line 77
+- $( X )$
 
-~~~lean
-theorem Support.isTest_mul_ripe (D : Support (F.rich H)) (sits : ∀ ⦃E : (F.axes H).Mod R⦄, D.Has E → Off o E ∧ Lies C E) (add : AddsOn o C t) (pos : 0 ≤ a)
-~~~
+The conclusion is
+
+$$
+s . \mathsf{size} \thinspace t \thinspace X \le s . K \cdot \mathsf{len} \thinspace ( \mathsf{tgt} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_le_len
+    (X) :
+    s.size t X ≤ s.K * len (tgt X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JoinsAndMeets"]
+    m1["PencilLength"]
+    m2["Sylvester"]
+    m3["RegularPencil"]
+    m4["LongPencilLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lift.JoinsAndMeets](JoinsAndMeets.lean) · [Lift.PencilLength](PencilLength.lean) · [Lift.Sylvester](Sylvester.lean) · [Lift.RegularPencil](RegularPencil.lean) · [Wild.LongPencilLift](../Wild/LongPencilLift.lean)
 
 ## Subdirectories
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 6 | [Lift/Defs](Defs.lean) → [FirstTest/Main](../../PiecesTheorem/Lift/FirstTest/Main.lean) |
 | LongSheaves | 5 | [Lift/ApproximateIsomorphismPullbackLeak](ApproximateIsomorphismPullbackLeak.lean) → [SecondQuotient/RegularLatticeQuotient](../LongSheaves/SecondQuotient/RegularLatticeQuotient.lean) |
 | TorsionSheavesShort | 5 | [GlobalPairing/Main](GlobalComparison/GlobalPairing/Main.lean) → [Tilts/PointCharts](../TorsionSheavesShort/Tilts/PointCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Abel
 
 [ProjPresentation/BaseChange](BaseChange.lean) → [LineBundles/JacobianVeryAmpleOfGeometricFibres](../../AbelianVarieties/LineBundles/JacobianVeryAmpleOfGeometricFibres.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L272) at line 272
+## Statement of `rO_mul`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_baseChange_of_isPullback
-~~~
+In this directory, [ProjPresentation.TensorPowerTwist](TensorPowerTwist.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L134) at line 134
+- $\lbrace W_{1} \thinspace W_{2} : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_projPresentation_pullback_sigma_eq_toProj_eq
-~~~
+- $( h : W_{1} \le W_{2} )$
+
+- $( a \thinspace b : \Gamma ( X , W_{2} ) )$
+
+The conclusion is
+
+$$
+\mathsf{rO} \thinspace h \thinspace ( a \cdot b ) = \mathsf{rO} \thinspace h \thinspace a \cdot \mathsf{rO} \thinspace h \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rO_mul
+    {W₁ W₂ : X.Opens}
+    (h : W₁ ≤ W₂)
+    (a b : Γ(X, W₂)) :
+    rO h (a * b) = rO h a * rO h b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjPresentation"]
+    m1["TensorPowerTwist"]
+    m2["TwistingSheaf"]
+    m3["OpenCommand"]
+    m4["EulerHilbert<br/>PolynomialMonoidal"]
+    m5["SerreVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveSpace.ProjPresentation](../../../Definitions/ProjectiveSpace/ProjPresentation.lean) · [ProjPresentation.TensorPowerTwist](TensorPowerTwist.lean) · [ProjectiveSpace.TwistingSheaf](../../../Definitions/ProjectiveSpace/TwistingSheaf.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CoherentCohomology.EulerHilbertPolynomialMonoidal](../CoherentCohomology/EulerHilbertPolynomialMonoidal.lean) · [CoherentCohomology.SerreVanishing](../CoherentCohomology/SerreVanishing.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 7 | [ProjPresentation/ClosedImmersionOfSectionBasis](ClosedImmersionOfSectionBasis.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
 | Functoriality | 5 | [ProjPresentation/IsoMatchingSections](IsoMatchingSections.lean) → [ComplexUniformisation/ValuesOfSections](../../../../../Functoriality/SmallRank/ModuliSpaces/ComplexUniformisation/ValuesOfSections.lean) |
 | ProjectiveEmbeddings | 5 | [ProjPresentation/BaseChange](BaseChange.lean) → [ProjectiveEmbeddings/ClosedImmersionBaseChange](../ProjectiveEmbeddings/ClosedImmersionBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

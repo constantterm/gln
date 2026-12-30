@@ -16,17 +16,51 @@ One exit from this directory is [IsogenyGerm](IsogenyGerm.lean), imported by [Fa
 
 [Isogenies/IsogenyGerm](IsogenyGerm.lean) → [Varieties/Frames](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Frames.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsogenyGerm.lean](IsogenyGerm.lean#L89) at line 89
+## Statement of `ev_zero`
 
-~~~lean
-theorem germ (hS : Std Φ Z 0) (hw : w ∈ Φ.T) (hw' : w' ∈ Φ.T) (h : Φ.Good io w) (h' : Φ.Good io w') {φ : Mx g ℤ} {μ : ℕ} (μ0 : μ ≠ 0)
-~~~
+In this directory, [Isogenies.ConvergentGerms](ConvergentGerms.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondOrderJets.lean](SecondOrderJets.lean#L134) at line 134
+- $( f : \mathsf{PS} \thinspace n \thinspace p )$
 
-~~~lean
-theorem jets_reg [Fact l.Prime] (hS : Std Φ Z c) (hF : Φ.Fam l) (i) : (fun t : Φ.T => Φ.θ i t 0) ∈ RegK Φ K₀ ∧ (∀ k, (fun t : Φ.T => pd k (Φ.θ i t) 0) ∈ RegK Φ K₀) ∧
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+S . \mathsf{ev} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{C} \mathbf{N1} [ p ] ) \thinspace f = \mathsf{coeff} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_zero
+    (f : PS n p) :
+    S.ev (0 : Fin n → ℂ_[p]) f = coeff 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergentSeries"]
+    m1["ConvergentGerms"]
+    m2["TensorTransport"]
+    m3["ChartDerivatives"]
+    m4["IsogenyGerm"]
+    m5["Hensel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Isogenies.ConvergentSeries](ConvergentSeries.lean) · [Isogenies.ConvergentGerms](ConvergentGerms.lean) · [LegendreDisc.TensorTransport](../../TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) · [ThetaSeries.ChartDerivatives](../ThetaSeries/ChartDerivatives.lean) · [Isogenies.IsogenyGerm](IsogenyGerm.lean) · [Centre.Hensel](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Centre/Hensel.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 12 | [Isogenies/IsogenyGerm](IsogenyGerm.lean) → [Varieties/Frames](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

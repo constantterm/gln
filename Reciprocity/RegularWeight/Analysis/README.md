@@ -16,17 +16,51 @@ One exit from this directory is [PowerSeries/AdicExponential](PowerSeries/AdicEx
 
 [PowerSeries/AdicExponential](PowerSeries/AdicExponential.lean) → [RefinedPoints/ContinuousFamilies](../PadicHodgeTheory/RefinedPoints/ContinuousFamilies.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PowerSeries/AdicExponential.lean](PowerSeries/AdicExponential.lean#L620) at line 620
+## Statement of `eq_opp_iff`
 
-~~~lean
-theorem adic_exponential (p : ℕ) [Fact p.Prime] : CompleteLocalExpLog p := by
-~~~
+In this subtree, [HermitianMatrices.ConvexitySublevelSets](HermitianMatrices/ConvexitySublevelSets.lean#L920) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HermitianMatrices/MatrixInequalities.lean](HermitianMatrices/MatrixInequalities.lean#L1375) at line 1375
+$$
+( i \thinspace k : \mathsf{BlockIndex}_{5} )
+$$
 
-~~~lean
-theorem det_one_of {Γ : Subgroup (GL BlockIndex₅ F)} {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} {n : ℕ} (hA : Arith Γ Λ n)
-~~~
+The conclusion is
+
+$$
+i = \mathsf{dualIndex} \thinspace k \leftrightarrow k = \mathsf{dualIndex} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eq_opp_iff
+    (i k : BlockIndex₅) :
+    i = dualIndex k ↔ k = dualIndex i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixInequalities"]
+    m1["ConvexitySublevelSets"]
+    m2["HermitianProjector"]
+    m3["Rank"]
+    m4["BoundedHolomorphicLimits"]
+    m5["PerfectPairing<br/>CharacterModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HermitianMatrices.MatrixInequalities](HermitianMatrices/MatrixInequalities.lean) · [HermitianMatrices.ConvexitySublevelSets](HermitianMatrices/ConvexitySublevelSets.lean) · [HermitianMatrices.HermitianProjector](HermitianMatrices/HermitianProjector.lean) · [UnitaryGroup.Rank](../Adeles/UnitaryGroup/Rank.lean) · [HermitianMatrices.BoundedHolomorphicLimits](HermitianMatrices/BoundedHolomorphicLimits.lean) · [IntegralDuality.PerfectPairingCharacterModule](../HomologicalAlgebra/IntegralDuality/PerfectPairingCharacterModule.lean)
 
 ## Subdirectories
 
@@ -59,5 +93,3 @@ theorem det_one_of {Γ : Subgroup (GL BlockIndex₅ F)} {Λ : Submodule (𝓞 F)
 | Lattices | 4 | [HermitianMatrices/MatrixInequalities](HermitianMatrices/MatrixInequalities.lean) → [GeometryOfNumbers/LocalisedLattice](../Lattices/GeometryOfNumbers/LocalisedLattice.lean) |
 | RealGroups | 4 | [HermitianMatrices/MatrixInequalities](HermitianMatrices/MatrixInequalities.lean) → [UnitaryDomain/BorelElements](../RealGroups/UnitaryDomain/BorelElements.lean) |
 | Heights | 3 | [HermitianMatrices/MatrixInequalities](HermitianMatrices/MatrixInequalities.lean) → [UnitaryReduction/CellsAndHeights](../Heights/UnitaryReduction/CellsAndHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

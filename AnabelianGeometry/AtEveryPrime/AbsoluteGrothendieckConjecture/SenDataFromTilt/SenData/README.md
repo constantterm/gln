@@ -16,11 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [SenDataFromTilt/
 
 [SenData/Defs](Defs.lean) → [CharacteristicP/Theorem](../CharacteristicP/Theorem.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `charP_tilt_descent_basis_atEveryPrime`
 
-~~~lean
-def CharPNormalCosetFamilyAtEveryPrime : Prop :=
-~~~
+In a related module on the import path, [CharacteristicP.Theorem](../CharacteristicP/Theorem.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CharPNormalCosetFamilyAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charP_tilt_descent_basis_atEveryPrime :
+    CharPNormalCosetFamilyAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.SenDataFromTilt.SenData.Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.CharacteristicP.Theorem"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenDataFromTilt.SenData.Defs"]
+    m3["DifferentiableBasis.Main"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.CharacteristicP.Theorem"]
+    m5["Decompletion.Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[SenData.Defs](Defs.lean) · [CharacteristicP.Theorem](../CharacteristicP/Theorem.lean) · [SenData.Defs](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/SenData/Defs.lean) · [DifferentiableBasis.Main](../DifferentiableBasis/Main.lean) · [CharacteristicP.Theorem](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Theorem.lean) · [Decompletion.Main](../CharacteristicP/Decompletion/Main.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacteristicP | 1 | [SenData/Defs](Defs.lean) → [CharacteristicP/Theorem](../CharacteristicP/Theorem.lean) |
 | DifferentiableBasis | 1 | [SenData/Defs](Defs.lean) → [DifferentiableBasis/Main](../DifferentiableBasis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

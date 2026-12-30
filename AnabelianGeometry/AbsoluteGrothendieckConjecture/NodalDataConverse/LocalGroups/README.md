@@ -16,17 +16,51 @@ One exit from this directory is [CurveGroup](CurveGroup.lean), imported by [Abso
 
 [LocalGroups/CurveGroup](CurveGroup.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveGroup.lean](CurveGroup.lean#L11) at line 11
+## Statement of `lc_cusp`
 
-~~~lean
-theorem lc_loc (hI : In p) (hC : SmoothCurveNoNode.CurveGroupIsMarkedExtension p) : Loc_Cut p := by
-~~~
+In this directory, [LocalGroups.CuspUnitPowers](CuspUnitPowers.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EdgeGroupExistence.lean](EdgeGroupExistence.lean#L10) at line 10
+$$
+( h : \forall c : \mathsf{Fin} \thinspace n , \exists w \thinspace s : \pi . \mathsf{ker} , \mathsf{IsPadicPower}_{4} \thinspace p \thinspace ( x \thinspace c ) \thinspace u \thinspace w \land y \thinspace c = s \cdot w \cdot s^{-1} )
+$$
 
-~~~lean
-theorem lc_edge (hK : KummerCocycleProperties p) : Edge_Cut p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cusp} \thinspace y = \mathsf{Cusp} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_cusp
+    (h : ∀ c : Fin n, ∃ w s : π.ker, IsPadicPower₄ p (x c) u w ∧ y c = s * w * s⁻¹) :
+    Cusp y = Cusp x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicPowers"]
+    m1["CuspUnitPowers"]
+    m2["MarkedSystems"]
+    m3["IntermediateStatements"]
+    m4["CurveGroup"]
+    m5["Decomposition<br/>KummerCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalCurves.PadicPowers](../../NodalCurves/PadicPowers.lean) · [LocalGroups.CuspUnitPowers](CuspUnitPowers.lean) · [VertexCurves.MarkedSystems](../../NodalCurves/VertexCurves/MarkedSystems.lean) · [NodalDataConverse.IntermediateStatements](../IntermediateStatements.lean) · [LocalGroups.CurveGroup](CurveGroup.lean) · [LocalGroups.DecompositionKummerCocycle](DecompositionKummerCocycle.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GraphFundamentalGroup.lean | 2 | [LocalGroups/CurveGroup](CurveGroup.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
 | NodalDataProfiniteIntegers | 1 | [LocalGroups/DecompositionKummerCocycle](DecompositionKummerCocycle.lean) → [KummerCocycles/DecompositionGroup](../../NodalDataProfiniteIntegers/KummerCocycles/DecompositionGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

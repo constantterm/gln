@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/BaseCha
 
 [HermiteNormalForm/Main](Main.lean) → [BaseChange/Part03](../../Assembly/BaseChange/Part03.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `det_ne_zero_of_hermiteForm`
 
-~~~lean
-theorem hermite_normal_form_holds : HermiteNormalForm := by
-~~~
+In this directory, [HermiteNormalForm.Reduction](Reduction.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L20) at line 20
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_hermiteNormalForm_range_eq : ∀ (r : ℕ) (L : Submodule k[X] (Fin r → k[X])),
-~~~
+- $\lbrace H : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace k [ X ] \rbrace$
+
+$$
+( h : \mathbf{N1}_{2} \thinspace H )
+$$
+
+Here $\mathbf{N1}$ denotes `IsHermiteNormalForm`.
+
+The conclusion is
+
+$$
+H . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_ne_zero_of_hermiteForm
+    {r : ℕ}
+    {H : Matrix (Fin r) (Fin r) k[X]}
+    (h : IsHermiteNormalForm₂ H) :
+    H.det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitSums"]
+    m1["Reduction"]
+    m2["FiniteCodimension"]
+    m3["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BaseChange.OrbitSums](../../Statements/BaseChange/OrbitSums.lean) · [HermiteNormalForm.Reduction](Reduction.lean) · [HermiteNormalForm.FiniteCodimension](FiniteCodimension.lean) · [HermiteNormalForm.Uniqueness](Uniqueness.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [HermiteNormalForm/Main](Main.lean) → [BaseChange/Part03](../../Assembly/BaseChange/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

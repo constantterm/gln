@@ -16,17 +16,47 @@ One exit from this directory is [ValuationExtensionConjugacy](ValuationExtension
 
 [FiniteSupport/ValuationExtensionConjugacy](ValuationExtensionConjugacy.lean) → [Specialization/MaximalIdeals](../../Valuations/Specialization/MaximalIdeals.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationExtensionConjugacy.lean](ValuationExtensionConjugacy.lean#L42) at line 42
+## Statement of `facInD_of`
 
-~~~lean
-theorem facInD_of (hC : ValuationSubringsOfClosureConjugate) : TowerPlaceLiftsToClosure := by
-~~~
+In this directory, [FiniteSupport.ValuationExtensionConjugacy](ValuationExtensionConjugacy.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspLefschetzStatements.lean](CuspLefschetzStatements.lean#L13) at line 13
+- $( \mathsf{hC} : \mathbf{N1} )$
 
-~~~lean
-def contragredientDeckRep {l : ℕ} {k' : Type} [Field k'] {O : Type} [CommRing O]
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubringsOfClosureConjugate`, $\mathbf{N2}$ denotes `TowerPlaceLiftsToClosure`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem facInD_of
+    (hC : ValuationSubringsOfClosureConjugate) :
+    TowerPlaceLiftsToClosure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerEmbeddingStatements"]
+    m1["Valuation<br/>ExtensionConjugacy"]
+    m2["MaximalIdeals"]
+    m3["InertiaFixesTower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteSupport.TowerEmbeddingStatements](TowerEmbeddingStatements.lean) · [FiniteSupport.ValuationExtensionConjugacy](ValuationExtensionConjugacy.lean) · [Specialization.MaximalIdeals](../../Valuations/Specialization/MaximalIdeals.lean) · [Specialization.InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BirationalSections | 1 | [FiniteSupport/SectionTrichotomy](SectionTrichotomy.lean) → [BirationalSections/TripodTowerMaps](../BirationalSections/TripodTowerMaps.lean) |
 | TripodGroup | 1 | [FiniteSupport/CuspLefschetzStatements](CuspLefschetzStatements.lean) → [TripodGroup/InertiaGenerate](../TripodGroup/InertiaGenerate.lean) |
 | Valuations | 1 | [FiniteSupport/ValuationExtensionConjugacy](ValuationExtensionConjugacy.lean) → [Specialization/MaximalIdeals](../../Valuations/Specialization/MaximalIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

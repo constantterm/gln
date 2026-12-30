@@ -16,17 +16,56 @@ One exit from this directory is [KernelGenerators](KernelGenerators.lean), impor
 
 [ClosedProPSubgroups/KernelGenerators](KernelGenerators.lean) → [Lemmas/Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelGenerators.lean](KernelGenerators.lean#L123) at line 123
+## Statement of `mem_of_isClosed_of_forall_openNormalSubgroup`
 
-~~~lean
-theorem ker_eq_closure_of_finitely_many_conjugates {p : ℕ} [Fact p.Prime] {G : Type} [Group G] [TopologicalSpace G] [Pf G] (θ : G →ₜ* Multiplicative ℤ_[p]) {F : Subgroup G} (pz : IsClosedProP p F) (s : …
-~~~
+In this directory, [ClosedProPSubgroups.KernelGenerators](KernelGenerators.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace S : \mathsf{Set} \thinspace G \rbrace$
 
-~~~lean
-def ce (g : G) : End ℤ_[p] (G → PadicQuotientModule p) := LinearMap.funLeft _ _ fun x => g⁻¹ * x * g
-~~~
+- $( c : \mathsf{IsClosed} \thinspace S )$
+
+- $\lbrace g : G \rbrace$
+
+- $( h : \forall U : \mathbf{N1} \thinspace G , \exists s \in S , s^{-1} \cdot g \in U . \mathsf{toSubgroup} )$
+
+Here $\mathbf{N1}$ denotes `OpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+g \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isClosed_of_forall_openNormalSubgroup
+    {S : Set G}
+    (c : IsClosed S)
+    {g : G}
+    (h : ∀ U : OpenNormalSubgroup G, ∃ s ∈ S, s⁻¹ * g ∈ U.toSubgroup) :
+    g ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["KernelGenerators"]
+    m2["LiftingFiniteQuotients"]
+    m3["Part24"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProPSubgroups.Statement](Statement.lean) · [ClosedProPSubgroups.KernelGenerators](KernelGenerators.lean) · [SurfaceGroups.LiftingFiniteQuotients](../../CuspidalExtensions/SurfaceGroups/LiftingFiniteQuotients.lean) · [Lemmas.Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [ClosedProPSubgroups/KernelGenerators](KernelGenerators.lean) → [Lemmas/Part24](../../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [SeparationModP](SeparationModP.lean), imported 
 
 [DifferentialsThirdKind/SeparationModP](SeparationModP.lean) → [Operators/EisensteinDifferentials](../EisensteinDifferentials.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeparationModP.lean](SeparationModP.lean#L127) at line 127
+## Statement of `const_germ`
 
-~~~lean
-theorem separate (P : IsParam Q s Ω) (E : Q.IsEis s Ω μ) (h3 : ¬ p ∣ 3) (T : Finset (Pole p Unit)) (t : Pole p Unit → ℂ_[p]) (t1 : ∀ α, ‖t α‖ ≤ 1) {α} (mα : α ∈ T)
-~~~
+In this directory, [DifferentialsThirdKind.AdditionFormula](AdditionFormula.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MontgomeryModel.lean](MontgomeryModel.lean#L66) at line 66
+- $( f )$
 
-~~~lean
-theorem integral (P : IsParam Q s Ω) (R : IsRing (Q.emb s) Λ) {σ} (h : IsMontgomeryCoord Λ x κ a) (ha : ‖Q.ι a‖ ≤ 1) (J : Jac (Q.ι a) σ) (hs : rescale (Q.ι κ) (tay Q.ι x) = σ ^ 2) :
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{germ} \thinspace \kappa \thinspace u \thinspace \iota \thinspace f ) = \iota \thinspace ( f \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_germ
+    (f) :
+    constantCoeff (germ κ u ι f) = ι (f u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MontgomeryCoordinate"]
+    m1["AdditionFormula"]
+    m2["ResidueField"]
+    m3["SeparationModP"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EllipticFunctions.MontgomeryCoordinate](../../../../SolubleLayers/LinearMethod/ZetaOperator/EllipticFunctions/MontgomeryCoordinate.lean) · [DifferentialsThirdKind.AdditionFormula](AdditionFormula.lean) · [DifferentialsThirdKind.ResidueField](ResidueField.lean) · [DifferentialsThirdKind.SeparationModP](SeparationModP.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EisensteinDifferentials.lean | 1 | [DifferentialsThirdKind/SeparationModP](SeparationModP.lean) → [Operators/EisensteinDifferentials](../EisensteinDifferentials.lean) |
 | RankOneMainConjecture | 1 | [DifferentialsThirdKind/SeparationModP](SeparationModP.lean) → [Period/Eisenstein](../RankOneMainConjecture/Period/Eisenstein.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

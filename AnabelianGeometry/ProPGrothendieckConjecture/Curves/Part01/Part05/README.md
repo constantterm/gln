@@ -16,17 +16,63 @@ One exit from this directory is [Part03](Part03.lean), imported by [Part05/Lemma
 
 [Part05/Part03](Part03.lean) → [Lemmas/Part02](../../../LemmasTwo/Part26/Part05/Lemmas/Part02.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L179) at line 179
+## Statement of `mem_closed_subgroup_iff_fixes_field_via_galois`
 
-~~~lean
-theorem exists_Sy_of_character_part (O : OpenSubgroup Q) (ψ : O.toSubgroup →* ℂ_[p]) (o : IsOpen (ψ.ker : Set O.toSubgroup)) (C : IntermediateField (Qb p) Ω)
-~~~
+In this directory, [Part05.Part02](Part02.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L89) at line 89
+- $\lbrace U : \mathsf{Subgroup} \thinspace Q \rbrace$
 
-~~~lean
-theorem ordinaryMotivicLemma_holds : OrdinaryMotivicLemma := by
-~~~
+- $( o : \mathsf{IsClosed} \thinspace ( U : \mathsf{Set} \thinspace Q ) )$
+
+- $\lbrace L : \mathbf{N1} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace \Omega \rbrace$
+
+- $( \mathsf{hL} : \forall z , z \in L \leftrightarrow \forall u , h \thinspace u \in U \to u . 1 \thinspace z = z )$
+
+- $( s )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+h \thinspace s \in U \leftrightarrow \forall z \in L , s . 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_closed_subgroup_iff_fixes_field_via_galois
+    {U : Subgroup Q}
+    (o : IsClosed (U : Set Q))
+    {L : IntermediateField (Qb p) Ω}
+    (hL : ∀ z, z ∈ L ↔ ∀ u, h u ∈ U → u.1 z = z)
+    (s) :
+    h s ∈ U ↔ ∀ z ∈ L, s.1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedGroupProP"]
+    m1["Part05.Part02"]
+    m2["Part05"]
+    m3["Part15"]
+    m4["Part03"]
+    m5["Section11.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGenusZero.MarkedGroupProP](../../../AbsoluteGenusZero/MarkedGroupProP.lean) · [Part05.Part02](Part02.lean) · [Statements.Part05](../Statements/Part05.lean) · [Part03.Part15](../Part03/Part15.lean) · [Part05.Part03](Part03.lean) · [Section11.Part02](../../LemmasTwenty/Section11/Part02.lean)
 
 ## Files here
 
@@ -64,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 3 | [Part05/Part01](Part01.lean) → [Part06/Conclusion](../../Part06/Conclusion.lean) |
 | LemmasTwenty | 2 | [Part05/Part02](Part02.lean) → [Section11/Part02](../../LemmasTwenty/Section11/Part02.lean) |
 | LemmasTwentyThree | 1 | [Part05/Part06](Part06.lean) → [Section02/Part07](../../LemmasTwentyThree/Section02/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/KatzM
 
 [LatticePairConfiguration/Main](Main.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `trace00`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headCfg_holds : ArtinAllFieldsProofs.Z.X.HeadCfg := by
-~~~
+In this directory, [LatticePairConfiguration.UnitAction](UnitAction.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportCondition.lean](SupportCondition.lean#L133) at line 133
+$$
+( u \thinspace v : \mathsf{SquareMatrix}_{2} \thinspace 1 \thinspace K )
+$$
 
-~~~lean
-theorem supp_iff (hs : Std ι E ιE) (h₁ : Induces ι (ComplexEmbedding.conjugate ιE) w₁) (h₂ : Induces ι ιE w₂)
-~~~
+The conclusion is
+
+$$
+( u \cdot v ) . \mathsf{trace} = u \thinspace 0 \thinspace 0 \cdot v \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace00
+    (u v : SquareMatrix₂ 1 K) :
+    (u * v).trace = u 0 0 * v 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCoordinates"]
+    m1["UnitAction"]
+    m2["SupportCondition"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LatticePairConfiguration.LocalCoordinates](LocalCoordinates.lean) · [LatticePairConfiguration.UnitAction](UnitAction.lean) · [LatticePairConfiguration.SupportCondition](SupportCondition.lean) · [LatticePairConfiguration.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [LatticePairConfiguration/Main](Main.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

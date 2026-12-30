@@ -16,17 +16,59 @@ One exit from this directory is [RankGenusFormula](RankGenusFormula.lean), impor
 
 [GeneratorRank/RankGenusFormula](RankGenusFormula.lean) → [FrattiniOpenness/FiniteCharacters](../FrattiniOpenness/FiniteCharacters.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankGenusFormula.lean](RankGenusFormula.lean#L36) at line 36
+## Statement of `fixedField_le_fixedField_of_le₂`
 
-~~~lean
-theorem rank_eq_two_mul_genus_add_card_sub_one (hK : TowerKummerTheory) {S : Set (HPlace k L)} (hB : twBase k L A l)
-~~~
+In this directory, [GeneratorRank.LayerExtension](LayerExtension.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchreierFormula.lean](SchreierFormula.lean#L13) at line 13
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-theorem towerGroup_insert_schreier_rank_formula (hK : TowerKummerTheory) (hT : KummerCoverHurwitzFormula) {k L A : Type} [Field k] [Field L]
-~~~
+$$
+\lbrace R \thinspace H : \mathsf{Subgroup} \thinspace ( \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) \rbrace
+$$
+
+- $( \mathsf{hle} : H \le R )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{fixedField} \thinspace R \le \mathbf{N2} . \mathsf{fixedField} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedField_le_fixedField_of_le₂
+    {S : Set (HPlace k L)}
+    {R H : Subgroup (towerGaloisGroup₂ k L A l S)}
+    (hle : H ≤ R) :
+    IntermediateField.fixedField R ≤ IntermediateField.fixedField H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LayerExtension"]
+    m2["Profinite"]
+    m3["GeneratorRank.<br/>LayerGenerator"]
+    m4["PlacesInLayers"]
+    m5["TowerGenus.<br/>LayerGenerator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericTower.Basic](../../Statements/GenericTower/Basic.lean) · [GeneratorRank.LayerExtension](LayerExtension.lean) · [TowerGaloisGroup.Profinite](../TowerGaloisGroup/Profinite.lean) · [GeneratorRank.LayerGenerator](LayerGenerator.lean) · [GeneratorRank.PlacesInLayers](PlacesInLayers.lean) · [TowerGenus.LayerGenerator](../TowerGenus/LayerGenerator.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainFixers | 2 | [GeneratorRank/RankGenusFormula](RankGenusFormula.lean) → [ChainFixers/FreeRank](../ChainFixers/FreeRank.lean) |
 | FrobeniusPower | 2 | [GeneratorRank/BaseLayer](BaseLayer.lean) → [FrobeniusPower/FiniteCharacters](../FrobeniusPower/FiniteCharacters.lean) |
 | LevelZeroFiniteness | 2 | [GeneratorRank/BaseLayer](BaseLayer.lean) → [LevelZeroFiniteness/GeneratorBound](../LevelZeroFiniteness/GeneratorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

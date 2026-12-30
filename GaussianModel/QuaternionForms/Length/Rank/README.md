@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Length/P
 
 [Rank/Theorems](Theorems.lean) → [Packing/Theorems](../Packing/Theorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Field.lean](Field.lean#L89) at line 89
+## Statement of `exists_eq_img`
 
-~~~lean
-theorem Rk_push {F : Type*} [FunLike F A B] [RingHomClass F A B] {φ : F} (h : ∀ a, rkOf (φ a) = rkOf a) (I J : RIdeal A) : Rk (I.push φ) (J.push φ) = Rk I J := by
-~~~
+In this directory, [Rank.Lattice](Lattice.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L234) at line 234
+- $( g : X . \mathsf{FG} )$
 
-~~~lean
-theorem finitePresentation_inf [Module.FinitePresentation Aᵐᵒᵖ (M ⧸ X)] [Module.FinitePresentation Aᵐᵒᵖ (M ⧸ Y)] [Module.Finite Aᵐᵒᵖ (M ⧸ X ⊓ Y)] :
-~~~
+The conclusion is
+
+$$
+\exists a : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace A , X = \mathsf{Mx} . \mathsf{img} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_img
+    (g : X.FG) :
+    ∃ a : Matrix ι ι A, X = Mx.img a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lattice"]
+    m2["Columns"]
+    m3["Field"]
+    m4["ExactRingChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rank.Basic](Basic.lean) · [Rank.Lattice](Lattice.lean) · [Rank.Columns](Columns.lean) · [Rank.Field](Field.lean) · [Packing.ExactRingChange](../Packing/ExactRingChange.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Rank/Field](Field.lean) → [UltralimitComparison/LosTheorem](../../../FormsAsCovers/MainTheorem/Robustness/UltralimitComparison/LosTheorem.lean) |
 | Level | 1 | [Rank/Theorems](Theorems.lean) → [Level/IdealProduct](../Level/IdealProduct.lean) |
 | TheoremOfTheSquare | 1 | [Rank/Theorems](Theorems.lean) → [PowerSeries/Division](../../TheoremOfTheSquare/PowerSeries/Division.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

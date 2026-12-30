@@ -16,17 +16,49 @@ One exit from this directory is [NearbyPolarisationRegularity](NearbyPolarisatio
 
 [Hodge/NearbyPolarisationRegularity](NearbyPolarisationRegularity.lean) → [FineSheaves/WildCokernelBound](../../FarBound/Wild/Square/FineSheaves/WildCokernelBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NearbyPolarisationRegularity.lean](NearbyPolarisationRegularity.lean#L113) at line 113
+## Statement of `size`
 
-~~~lean
-theorem gauge_next_row_le {N : GrMod 𝒜 (ModuleCat.{0} R)} {W W'} (l : ∀ i, W ≤ Submodule.comap (N.act a (a + 𝔸.h) (𝔸.x i)).hom W') :
-~~~
+In this directory, [Hodge.ThickComplexes](ThickComplexes.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlightDivisors.lean](SlightDivisors.lean#L86) at line 86
+- $( u : \mathsf{Under} \thinspace A \thinspace h \thinspace c \thinspace X \thinspace E )$
 
-~~~lean
-theorem abs_size_sub_le (de : Dom A h e.g) (dq : Dom A h q) (E : 𝔸.Mod R) : |size (q + e.g) E - size q E| ≤ hypersurfaceConstantCost r * loss h e.g e.x E := by
-~~~
+The conclusion is
+
+$$
+\mathsf{size} \thinspace h \thinspace X \le c \cdot \mathsf{size} \thinspace h \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size
+    (u : Under A h c X E) :
+    size h X ≤ c * size h E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmpleDegreeAxes"]
+    m1["Hodge.ThickComplexes"]
+    m2["Basic"]
+    m3["Main"]
+    m4["Line.ThickComplexes"]
+    m5["StepPolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modules.AmpleDegreeAxes](../../Transport/Modules/AmpleDegreeAxes.lean) · [Hodge.ThickComplexes](ThickComplexes.lean) · [Modules.Basic](../../Transport/Modules/Basic.lean) · [Hodge.Main](Main.lean) · [Line.ThickComplexes](../../FarBound/Local/Line/ThickComplexes.lean) · [FirstTest.StepPolynomial](../../PiecesTheorem/Lift/FirstTest/StepPolynomial.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 3 | [Hodge/SlightDivisors](SlightDivisors.lean) → [Sheaves/LatticePairs](../../Diagonal/Sheaves/LatticePairs.lean) |
 | Fibres | 3 | [Hodge/NearbyPolarisationRegularity](NearbyPolarisationRegularity.lean) → [Subquotient/ModuleRounding](../../Fibres/Refinement/Subquotient/ModuleRounding.lean) |
 | HodgeBound | 3 | [Hodge/ComparablePolarisationBound](ComparablePolarisationBound.lean) → [HodgeBound/Defs](../HodgeBound/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

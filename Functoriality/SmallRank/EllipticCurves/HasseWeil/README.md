@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [HasseWeil/Main](Main.lean) → [Conclusions/Parameters](../../../../Reciprocity/FontaineMazur/Conclusions/Parameters.lean) → [Conclusions/EveryField](../../../../Reciprocity/FontaineMazur/Conclusions/EveryField.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `roots_ex`
 
-~~~lean
-theorem auxiliaryCompatibilityDatum : TateModuleLocalGlobalCompatibility := localGlobalCompatibilityOfInputs_holds modFld LocalLanglandsCorrespondence.Top.theoremC LocalLanglandsCorrespondence.Top.local…
-~~~
+In this directory, [HasseWeil.ReductionType](ReductionType.lean#L331) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionType.lean](ReductionType.lean#L575) at line 575
+- $( x \thinspace r : \mathbb{C} )$
 
-~~~lean
-theorem oddOrderPrimesChebotarev_holds : OddOrderPrimesChebotarev := by
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta : \mathbb{C} , \alpha + \beta = x \land \alpha \cdot \beta = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma roots_ex
+    (x r : ℂ) :
+    ∃ α β : ℂ, α + β = x ∧ α * β = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodModelTransport"]
+    m1["ReductionType"]
+    m2["LucasSequences"]
+    m3["TorsionFields"]
+    m4["Main"]
+    m5["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealModularity.GoodModelTransport](../TotallyRealModularity/GoodModelTransport.lean) · [HasseWeil.ReductionType](ReductionType.lean) · [LocalGlobalCompatibility.LucasSequences](../LocalGlobalCompatibility/LucasSequences.lean) · [TateModule.TorsionFields](../TateModule/TorsionFields.lean) · [HasseWeil.Main](Main.lean) · [HasseWeil.FunctionalEquation](FunctionalEquation.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalCompatibility | 5 | [HasseWeil/ReductionType](ReductionType.lean) → [LocalGlobalCompatibility/ConstantTraceCosets](../LocalGlobalCompatibility/ConstantTraceCosets.lean) |
 | GaloisRepresentations | 3 | [HasseWeil/ReductionType](ReductionType.lean) → [Patching/Main02](../../GaloisRepresentations/Patching/Main02.lean) |
 | BadReduction | 2 | [HasseWeil/ReductionType](ReductionType.lean) → [BadReduction/TateModuleLine](../BadReduction/TateModuleLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

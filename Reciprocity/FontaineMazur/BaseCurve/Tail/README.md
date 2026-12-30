@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseCurve/Heig
 
 [Tail/Basic](Basic.lean) → [Height/SubspaceCutBySteps](../Height/SubspaceCutBySteps.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L127) at line 127
+## Statement of `relVal_le_val_left`
 
-~~~lean
-theorem tailShare_sup_le {K : Set (RealFiltration G.Sub)} (flat : IsFlat K) (h : w.IsGaussian) (hw : w ∈ K)
-~~~
+In this directory, [Tail.LevelIntegralsChernoff](LevelIntegralsChernoff.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelIntegralsChernoff.lean](LevelIntegralsChernoff.lean#L156) at line 156
+- $( a \thinspace b : L )$
 
-~~~lean
-theorem relVal_step_step_le (h : x.JointlyGaussian w) {r : ℝ} (hr : 0 ≤ r) (a b : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{relVal} \thinspace a \thinspace b \le \mathsf{val} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_le_val_left
+    (a b : L) :
+    relVal a b ≤ val a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LevelIntegralsChernoff"]
+    m2["DecreasingFamily"]
+    m3["BalancedDivisorOpposite"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tail.Defs](Defs.lean) · [Tail.LevelIntegralsChernoff](LevelIntegralsChernoff.lean) · [Tail.DecreasingFamily](DecreasingFamily.lean) · [Height.BalancedDivisorOpposite](../Height/BalancedDivisorOpposite.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Height | 2 | [Tail/Basic](Basic.lean) → [Height/SubspaceCutBySteps](../Height/SubspaceCutBySteps.lean) |
 | TailFamily | 2 | [Tail/Defs](Defs.lean) → [TailFamily/Defs](../TailFamily/Defs.lean) |
 | Jets | 1 | [Tail/Basic](Basic.lean) → [Jets/LongFactorProportions](../Jets/LongFactorProportions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

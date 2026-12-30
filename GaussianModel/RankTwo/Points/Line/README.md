@@ -16,17 +16,49 @@ One exit from this directory is [BlockRank](BlockRank.lean), imported by [MainCo
 
 [Line/BlockRank](BlockRank.lean) → [Frames/FarSurface](../../MainComponent/Frames/FarSurface.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockRank.lean](BlockRank.lean#L102) at line 102
+## Statement of `part_le`
 
-~~~lean
-theorem UnitDegree.rank_power {Y : Rules W} (u : UnitDegree Y) (R : ℝ) {γ : ℝ} (g : 0 < γ) : ∀ᶠ k : ℕ in atTop, ∃ h > 0, ∀ K : Set G, IsCompact K →
-~~~
+In this directory, [Line.AgreementPlaces](AgreementPlaces.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MemberDirections.lean](MemberDirections.lean#L143) at line 143
+- $( p : 0 \le U )$
 
-~~~lean
-theorem regular_product [Fintype α] (d : Pairwise fun a b => Disjoint (p a '' Y.sites) (p b '' Y.sites)) (q : 0 < w) (f : ∀ a, Fits l w s (m a)) (k : 0 < h)
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace W \thinspace z \thinspace U \thinspace \zeta \le \mathsf{meet} \thinspace W \thinspace z \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_le
+    (p : 0 ≤ U) :
+    part W z U ζ ≤ meet W z ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AgreementPlaces"]
+    m2["AbsoluteValues"]
+    m3["SiegelLemma"]
+    m4["LiouvilleInequality"]
+    m5["JetDivision"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Line.Defs](Defs.lean) · [Line.AgreementPlaces](AgreementPlaces.lean) · [Matrices.AbsoluteValues](../../Planes/Matrices/AbsoluteValues.lean) · [Matrices.SiegelLemma](../../Planes/Matrices/SiegelLemma.lean) · [Line.LiouvilleInequality](LiouvilleInequality.lean) · [Line.JetDivision](JetDivision.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rows | 4 | [Line/Defs](Defs.lean) → [Rows/Defs](../Rows/Defs.lean) |
 | Blocks | 2 | [Line/BlockRank](BlockRank.lean) → [Blocks/RandomSlopes](../Blocks/RandomSlopes.lean) |
 | RandomPoints | 2 | [Line/MemberDirections](MemberDirections.lean) → [RandomPoints/FixedRatioExcess](../RandomPoints/FixedRatioExcess.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

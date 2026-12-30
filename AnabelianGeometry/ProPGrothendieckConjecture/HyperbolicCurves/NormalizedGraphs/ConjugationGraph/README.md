@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [ConjugationGraph/Main](Main.lean) → [LinearRepresentations/ScalarConjugation](../../LinearRepresentations/ScalarConjugation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `exists_galois_elem_eq_of_mem_J`
 
-~~~lean
-theorem conjugation_graph_of_lemmas (hQ : CharactersCocyclesFromValues ∧ FreeLineConnected ∧ RestrictionCompositionFormRules ∧ ExistsUnramifiedContinuousMap ∧ GaloisActionAndLayers) (ubp : UB') : NZg := by
-~~~
+In this directory, [ConjugationGraph.Units](Units.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L76) at line 76
+- $( \mathsf{hI} : \mathbf{N1} \thinspace A . J \thinspace A . \pi . \mathsf{refl} \thinspace k )$
 
-~~~lean
-theorem exists_unit_off_cusps_of_ut (hp : p ≠ 2) (G : IsProPCurveGroup p C k) (hJ : A.J = X.PointwiseFixingSubgroup M) (hI : InducesGroupMap A.J A.π .refl k) (h : HasNonconstantProPUnit p M C) : ∃ u, A.…
-~~~
+- $\lbrace s \rbrace$
+
+- $( m : s \in A . J )$
+
+Here $\mathbf{N1}$ denotes `InducesGroupMap`, $\mathbf{N2}$ denotes `ProPGrothendieck`, $\mathbf{N3}$ denotes `restrictScalarsAut`.
+
+The conclusion is
+
+$$
+\exists w : \mathbf{N2} . \mathsf{Ge} \thinspace M , s = \mathbf{N3}_{2} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_elem_eq_of_mem_J
+    (hI : InducesGroupMap A.J A.π .refl k)
+    {s}
+    (m : s ∈ A.J) :
+    ∃ w : ProPGrothendieck.Ge M, s = restrictScalarsAut₂ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalStatements"]
+    m1["Units"]
+    m2["Assembly.Main"]
+    m3["ProPCoverings"]
+    m4["ConjugationGraph.Main"]
+    m5["EqualKernels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.ConditionalStatements](../../Reductions/ConditionalStatements.lean) · [ConjugationGraph.Units](Units.lean) · [Assembly.Main](../../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [TripodMaps.ProPCoverings](../../TripodMaps/ProPCoverings.lean) · [ConjugationGraph.Main](Main.lean) · [ProperCurves.EqualKernels](../../ProperCurves/EqualKernels.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 1 | [ConjugationGraph/Main](Main.lean) → [FieldMaps/TrivialAutomorphisms](../../FieldMaps/TrivialAutomorphisms.lean) |
 | LinearRepresentations | 1 | [ConjugationGraph/Main](Main.lean) → [LinearRepresentations/ScalarConjugation](../../LinearRepresentations/ScalarConjugation.lean) |
 | ProperCurves | 1 | [ConjugationGraph/Units](Units.lean) → [ProperCurves/EqualKernels](../../ProperCurves/EqualKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

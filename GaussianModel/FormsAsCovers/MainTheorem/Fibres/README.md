@@ -16,17 +16,49 @@ One exit from this directory is [FarTests/ProfileTests](FarTests/ProfileTests.le
 
 [FarTests/ProfileTests](FarTests/ProfileTests.lean) → [MainTheorem/Defs](../MainTheorem/Defs.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FarTests/ProfileTests.lean](FarTests/ProfileTests.lean#L72) at line 72
+## Statement of `IsDense.exists_represents`
 
-~~~lean
-theorem exists_flight (lift : Lifting X X' ρ) (factors : FactorBandData.AreFactors pr (w.σ ∘ ρ) (w.l.map fun x => (x.1 ∘ ρ, x.2)) (w.spare.map (· ∘ ρ)))
-~~~
+In this directory, [Fibres.ValueFromBandProfiles](ValueFromBandProfiles.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarTests/FrameRules.lean](FarTests/FrameRules.lean#L67) at line 67
+- $( \sigma )$
 
-~~~lean
-theorem TowerBands.isProfile_window (B : TowerBands Fr S pr) (e y) : B.IsProfile (|y| + 1) fun z => (∫ t, R.window e t)⁻¹ * R.window e ((Close.flow Λ).pos z - y) := by
-~~~
+The conclusion is
+
+$$
+\exists \psi \in A , \mathsf{Represents} \thinspace \mathsf{Fr} \thinspace \psi \thinspace R \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsDense.exists_represents
+    (σ) :
+    ∃ ψ ∈ A, Represents Fr ψ R σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraphAverage"]
+    m1["ValueFromBandProfiles"]
+    m2["Basic"]
+    m3["Main"]
+    m4["TwoPositions"]
+    m5["GraphValue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Correspondence.GraphAverage](../../Correspondence/GraphAverage.lean) · [Fibres.ValueFromBandProfiles](ValueFromBandProfiles.lean) · [Period.Basic](../../Period/Basic.lean) · [Recurrences.Main](../../Correspondence/Recurrences/Main.lean) · [FarTests.TwoPositions](FarTests/TwoPositions.lean) · [FarTests.GraphValue](FarTests/GraphValue.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 21 | [Functoriality/Main](Functoriality/Main.lean) → [Moments/BandIntersections](../NearSheaf/Moments/BandIntersections.lean) |
 | Robustness | 14 | [FarTests/AmpleDegree](FarTests/AmpleDegree.lean) → [HodgeBound/FiniteTest](../Robustness/HodgeBound/FiniteTest.lean) |
 | Boundary | 10 | [Base/Pencils](Base/Pencils.lean) → [Polarisation/BaseCoordinates](../Boundary/Polarisation/BaseCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

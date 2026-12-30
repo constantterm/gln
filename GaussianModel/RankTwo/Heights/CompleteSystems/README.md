@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Congruence/Fib
 
 [CompleteSystems/Basic](Basic.lean) → [FibreToQuadrics/FarSide](../../Congruence/FibreToQuadrics/FarSide.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L174) at line 174
+## Statement of `exists_height`
 
-~~~lean
-theorem balanced (p : 0 < H) (e : 0 < ε) :
-~~~
+In this directory, [CompleteSystems.Basic](Basic.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+- $( m : \mathsf{Level} )$
 
-~~~lean
-theorem _root_.RankTwoForms.Heights.Ground.AtPrime.Ready.hasModules [Q.HasMembers C] (h : 𝒜.Ready) : letI 𝓕 : Frames F.surface := (h.fits one_pos).frames
-~~~
+- $( k : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists H \gt ( 0 : \mathbb{R} ) , m \le H \land k \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_height
+    (m : Level)
+    (k : ℝ) :
+    ∃ H > (0 : ℝ), m ≤ H ∧ k ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["BalancedLatticeSections"]
+    m3["Proportions"]
+    m4["FineBox"]
+    m5["ColengthBaseInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteSystems.Defs](Defs.lean) · [CompleteSystems.Basic](Basic.lean) · [Frames.BalancedLatticeSections](../Frames/BalancedLatticeSections.lean) · [Basic.Proportions](../../MainComponent/Basic/Proportions.lean) · [NearScales.FineBox](NearScales/FineBox.lean) · [CompleteSystems.ColengthBaseInvariance](ColengthBaseInvariance.lean)
 
 ## Subdirectories
 
@@ -93,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 6 | [NearScales/Defs](NearScales/Defs.lean) → [Filters/ExactFrames](../Frames/Exact/Filters/ExactFrames.lean) |
 | LimitLinearSeries | 4 | [CompleteSystems/HasPresentations](HasPresentations.lean) → [LimitLinearSeries/Main](../LimitLinearSeries/Main.lean) |
 | MainComponent | 4 | [NearScales/Defs](NearScales/Defs.lean) → [Ruzsa/Defs](../../MainComponent/Ruzsa/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

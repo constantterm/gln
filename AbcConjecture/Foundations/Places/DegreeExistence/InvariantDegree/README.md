@@ -16,17 +16,45 @@ One exit from this directory is [InequalitySystem](InequalitySystem.lean), impor
 
 [InvariantDegree/InequalitySystem](InequalitySystem.lean) → [DegreeExistence/InvariantDegree](../InvariantDegree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InequalitySystem.lean](InequalitySystem.lean#L131) at line 131
+## Statement of `gr_eq_iff`
 
-~~~lean
-theorem exists_solution (A : Arith) : ∃ f : Iso A → ℝ, (∀ (g : GG Name) a, f (g • a) = f a) ∧
-~~~
+In this directory, [InvariantDegree.Balance](Balance.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Elements.lean](Elements.lean#L252) at line 252
+- $\lbrace a \thinspace b : \mathsf{Iso} \thinspace A \rbrace$
 
-~~~lean
-theorem tau_smul {q : ℕ} (hq : 1 ≤ q) {t : Matrix κ ι ℤ} (ht : Function.Injective t.mulVec) {S : A.M.Sub ι}
-~~~
+The conclusion is
+
+$$
+\mathsf{gr} \thinspace a = \mathsf{gr} \thinspace b \leftrightarrow \exists c , a + c = b + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_eq_iff
+    {a b : Iso A} :
+    gr a = gr b ↔ ∃ c, a + c = b + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GateAndCut"]
+    m1["Balance"]
+    m2["InequalitySystem"]
+    m3["InvariantDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantDegree.GateAndCut](GateAndCut.lean) · [InvariantDegree.Balance](Balance.lean) · [InvariantDegree.InequalitySystem](InequalitySystem.lean) · [DegreeExistence.InvariantDegree](../InvariantDegree.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantDegree.lean | 1 | [InvariantDegree/InequalitySystem](InequalitySystem.lean) → [DegreeExistence/InvariantDegree](../InvariantDegree.lean) |
 | NumberFields | 1 | [InvariantDegree/Elements](Elements.lean) → [FieldExtension/Degree](../../../../NumberFields/AllDegrees/FieldExtension/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

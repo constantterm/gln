@@ -16,17 +16,50 @@ One exit from this directory is [EdgeBound](EdgeBound.lean), imported by [LFunct
 
 [LowerBounds/EdgeBound](EdgeBound.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EdgeBound.lean](EdgeBound.lean#L9) at line 9
+## Statement of `bar_bar`
 
-~~~lean
-theorem ArtinGalois.PW.brumleyBoundOfUniformComparison_holds : ArtinGalois.PW.BrumleyBoundOfUniformComparison := by
-~~~
+In this directory, [LowerBounds.EulerProductLogBound](EulerProductLogBound.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearExceptionalZero.lean](NearExceptionalZero.lean#L34) at line 34
+- $\lbrace B : \mathsf{Places} \rbrace$
 
-~~~lean
-theorem ArtinGalois.PW.secondPartOfFirstPart_holds : ArtinGalois.PW.SecondPartOfFirstPart := by
-~~~
+- $( p : B . P )$
+
+The conclusion is
+
+$$
+\mathsf{bar} \thinspace ( \mathsf{bar} \thinspace p ) = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_bar
+    {B : Places}
+    (p : B.P) :
+    bar (bar p) = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractAxioms"]
+    m1["EulerProductLogBound"]
+    m2["VerticalLineBound"]
+    m3["NearExceptionalZero"]
+    m4["ClassicalGroups"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.AbstractAxioms](../../Statements/MeanValueTheory/AbstractAxioms.lean) · [LowerBounds.EulerProductLogBound](EulerProductLogBound.lean) · [LowerBounds.VerticalLineBound](VerticalLineBound.lean) · [LowerBounds.NearExceptionalZero](NearExceptionalZero.lean) · [LoopEquations.ClassicalGroups](../../../SolubleLayers/AutomorphicForms/GaussianMoments/LoopEquations/ClassicalGroups.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VerticalStripBounds | 2 | [LowerBounds/EdgeBound](EdgeBound.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) |
 | SolubleLayers | 1 | [LowerBounds/ContinuationOnEdge](ContinuationOnEdge.lean) → [PeterssonNorm/EulerProductResidue](../../../SolubleLayers/AutomorphicForms/RankinSelberg/PeterssonNorm/EulerProductResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HomSchemeRepresentable](HomSchemeRepresentable.
 
 [HilbertScheme/HomSchemeRepresentable](HomSchemeRepresentable.lean) → [Homomorphisms/JacobianHomSchemeHilbertPieces](../../AbelianVarieties/Homomorphisms/JacobianHomSchemeHilbertPieces.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomSchemeRepresentable.lean](HomSchemeRepresentable.lean#L2316) at line 2316
+## Statement of `Datum.exists_mem_basicOpen`
 
-~~~lean
-theorem AlgebraicGeometry.exists_scheme_represents_schemeHomOver_hilbertPieces_of_isProper_of_flat
-~~~
+In this directory, [HilbertScheme.CoproductOverHilbertPolynomials](CoproductOverHilbertPolynomials.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertPolynomialPieces.lean](HilbertPolynomialPieces.lean#L826) at line 826
+- $( D : \mathsf{Datum} \thinspace S^{\prime} )$
 
-~~~lean
-theorem solution
-~~~
+- $( x : \mathsf{Spec} \thinspace ( \mathsf{CommRingCat} . \mathsf{of} \thinspace S^{\prime} ) )$
+
+The conclusion is
+
+$$
+\exists j : D . J , x \in \mathsf{PrimeSpectrum} . \mathsf{basicOpen} \thinspace ( D . r \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Datum.exists_mem_basicOpen
+    (D : Datum S')
+    (x : Spec (CommRingCat.of S')) :
+    ∃ j : D.J, x ∈ PrimeSpectrum.basicOpen (D.r j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertPolynomial<br/>LocallyConstant"]
+    m1["CoproductOver<br/>HilbertPolynomials"]
+    m2["RelativeGroupLaw"]
+    m3["RelativePicardZero"]
+    m4["HomSchemeRepresentable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HilbertScheme.HilbertPolynomialLocallyConstant](HilbertPolynomialLocallyConstant.lean) · [HilbertScheme.CoproductOverHilbertPolynomials](CoproductOverHilbertPolynomials.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [HilbertScheme.HomSchemeRepresentable](HomSchemeRepresentable.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [HilbertScheme/HomSchemeRepresentable](HomSchemeRepresentable.lean) → [Homomorphisms/JacobianHomSchemeHilbertPieces](../../AbelianVarieties/Homomorphisms/JacobianHomSchemeHilbertPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

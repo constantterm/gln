@@ -16,17 +16,47 @@ One exit from this directory is [CyclotomicSummand](CyclotomicSummand.lean), imp
 
 [TateTensors/CyclotomicSummand](CyclotomicSummand.lean) → [ThetaModels/TateTensorRationality](../../../ThetaModels/TateTensorRationality.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclotomicSummand.lean](CyclotomicSummand.lean#L238) at line 238
+## Statement of `rat_tensor_clear_denominators`
 
-~~~lean
-theorem level_add (X : GalRep K n) : ∃ X' : GalRep K (n + 1), X'.χ = X.χ ∧
-~~~
+In this directory, [TateTensors.ComplexStructureInStabiliser](ComplexStructureInStabiliser.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateTensors.lean](ConjugateTensors.lean#L219) at line 219
+- $( v : \mathsf{Ten} \thinspace \mathbb{Q} \thinspace J \thinspace n )$
 
-~~~lean
-theorem Pt.exists_conj (hF : Facts g) (P : Pt g) {j : ℕ} {W : Submodule ℚ (Ten ℚ J (g + g))}
-~~~
+The conclusion is
+
+$$
+\exists ( D : \mathbb{N} ) \thinspace ( v^{\prime} : \mathsf{Ten} \thinspace \mathbb{Z} \thinspace J \thinspace n ) , D \ne 0 \land \forall i , ( v^{\prime} \thinspace i : \mathbb{Q} ) = D \cdot v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rat_tensor_clear_denominators
+    (v : Ten ℚ J n) :
+    ∃ (D : ℕ) (v' : Ten ℤ J n), D ≠ 0 ∧ ∀ i, (v' i : ℚ) = D * v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongOrbits"]
+    m1["ComplexStructure<br/>InStabiliser"]
+    m2["FieldExtension"]
+    m3["LieAlgebraBasis"]
+    m4["TateIffHodge"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionRepresentations.LongOrbits](../TorsionRepresentations/LongOrbits.lean) · [TateTensors.ComplexStructureInStabiliser](ComplexStructureInStabiliser.lean) · [TateHodgeTensors.FieldExtension](../../Motives/TateHodgeTensors/FieldExtension.lean) · [StabilizerOrbits.LieAlgebraBasis](../../RealGroups/StabilizerOrbits/LieAlgebraBasis.lean) · [TateHodgeTensors.TateIffHodge](../../Motives/TateHodgeTensors/TateIffHodge.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 2 | [TateTensors/ConjugateTensors](ConjugateTensors.lean) → [AuxiliaryFunction/ZerosCongruence](../../Heights/AuxiliaryFunction/ZerosCongruence.lean) |
 | ThetaModels | 2 | [TateTensors/CyclotomicSummand](CyclotomicSummand.lean) → [ThetaModels/TateTensorRationality](../../../ThetaModels/TateTensorRationality.lean) |
 | Motives | 1 | [TateTensors/ComplexStructureInStabiliser](ComplexStructureInStabiliser.lean) → [TateHodgeTensors/TateIffHodge](../../Motives/TateHodgeTensors/TateIffHodge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

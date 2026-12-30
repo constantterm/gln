@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Descent/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `completeCurve_descent_from_open_subgroup`
 
-~~~lean
-theorem completeCurve_descent_from_open_subgroup : Dsc_Of p := by
-~~~
+In this directory, [Descent.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `Dsc_Of`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeCurve_descent_from_open_subgroup :
+    Dsc_Of p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaSection"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitCompleteCurves.Descent.Main"]
+    m2["ProfiniteSections.Main"]
+    m3["OpenStabilisers"]
+    m4["LocalTheorem"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitCompleteCurves.Descent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaExtension.InertiaSection](../../ClosedSurfaceGroups/InertiaExtension/InertiaSection.lean) · [Descent.Main](Main.lean) · [ProfiniteSections.Main](../../NonsplitLocalTheorem/ProfiniteSections/Main.lean) · [Descent.OpenStabilisers](../../NonsplitLocalTheorem/Descent/OpenStabilisers.lean) · [NonsplitCompleteCurves.LocalTheorem](../LocalTheorem.lean) · [Descent.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/Descent/Main.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [Descent/Main](Main.lean) → [Descent/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/Descent/Main.lean) |
 | LocalTheorem.lean | 1 | [Descent/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

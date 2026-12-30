@@ -16,17 +16,50 @@ One exit from this directory is [GenericBoxComparison](GenericBoxComparison.lean
 
 [Boxes/GenericBoxComparison](GenericBoxComparison.lean) → [MainTheorem/PieceTests](../../../MainTheorem/PieceTests.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GenericBoxComparison.lean](GenericBoxComparison.lean#L63) at line 63
+## Statement of `exists_proj`
 
-~~~lean
-theorem isUsual_isTied [NeZero n] [IsPrincipalIdealRing (NumberField.RingOfIntegers (Fld n))] [FormsAsCovers.Graph.IsGauss (Fld n)] : (IsTied L n).IsUsual := by
-~~~
+In this directory, [Boxes.Powers](Powers.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L32) at line 32
+- $[ \mathsf{DecidableEq} \thinspace \alpha ]$
 
-~~~lean
-theorem act_restriction (u) {ι : Type} [Finite ι] {X : L.Sub ι} : M.field X → (absolute L).act u X = M.act (restriction M u) X :=
-~~~
+- $( z : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace F )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{Matrix} \thinspace \beta \thinspace \alpha \thinspace F , z \cdot w \cdot z = z \land \forall i \thinspace j , \varphi \thinspace ( ( z \cdot w ) \thinspace i \thinspace j ) \in B . \mathsf{ring}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_proj
+    [DecidableEq α]
+    (z : Matrix α β F) :
+    ∃ w : Matrix β α F, z * w * z = z ∧ ∀ i j, φ ((z * w) i j) ∈ B.ring
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedSquare"]
+    m1["Powers"]
+    m2["BandGroundField"]
+    m3["ScalarReduction"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Boxes.BalancedSquare](BalancedSquare.lean) · [Boxes.Powers](Powers.lean) · [Lengths.BandGroundField](../../Lengths/BandGroundField.lean) · [ConcreteModel.ScalarReduction](../../Matrices/ConcreteModel/ScalarReduction.lean) · [Boxes.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FinerCovers | 2 | [Boxes/Defs](Defs.lean) → [FinerCovers/InvariantShapes](../FinerCovers/InvariantShapes.lean) |
 | Robustness | 2 | [Boxes/PolynomialCountKey](PolynomialCountKey.lean) → [BaseTransport/Descent](../../../Robustness/QuotientComparison/BaseTransport/Descent.lean) |
 | Cells | 1 | [Boxes/TotalSpaceComparison](TotalSpaceComparison.lean) → [Cells/CoarseBase](../Cells/CoarseBase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

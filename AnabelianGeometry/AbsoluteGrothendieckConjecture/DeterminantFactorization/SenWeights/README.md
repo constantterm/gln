@@ -16,17 +16,46 @@ One exit from this directory is [HomomorphismWeight](HomomorphismWeight.lean), i
 
 [SenWeights/HomomorphismWeight](HomomorphismWeight.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismWeight.lean](HomomorphismWeight.lean#L113) at line 113
+## Statement of `padicIntToComplexPadic_zero₂`
 
-~~~lean
-theorem homWeightExistsUnique_holds (p : ℕ) [Fact p.Prime] : HomWeightExistsUnique p := by
-~~~
+In this directory, [SenWeights.TraceOnPowers](TraceOnPowers.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightRules.lean](WeightRules.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `padicIntToComplexPadic`.
 
-~~~lean
-theorem senWeight_rules_holds : SenWeightRules p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicIntToComplexPadic_zero₂ :
+    padicIntToComplexPadic p 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FloorFormula"]
+    m1["TraceOnPowers"]
+    m2["GroupRingStatements"]
+    m3["Derivative"]
+    m4["TraceSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenWeights.FloorFormula](FloorFormula.lean) · [SenWeights.TraceOnPowers](TraceOnPowers.lean) · [DeterminantFactorization.GroupRingStatements](../GroupRingStatements.lean) · [KummerModule.Derivative](../../SenOperatorRankOne/KummerModule/Derivative.lean) · [SenWeights.TraceSeries](TraceSeries.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AssociativityTheorem.lean | 2 | [SenWeights/HomomorphismWeight](HomomorphismWeight.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
 | FactorizationTheorem.lean | 1 | [SenWeights/TraceFunctional](TraceFunctional.lean) → [DeterminantFactorization/FactorizationTheorem](../FactorizationTheorem.lean) |
 | HodgeTateWeights | 1 | [SenWeights/Uniqueness](Uniqueness.lean) → [Truncations/TwistedDifferenceQuotients](../../HodgeTateWeights/Truncations/TwistedDifferenceQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

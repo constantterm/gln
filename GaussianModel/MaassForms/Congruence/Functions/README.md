@@ -16,17 +16,51 @@ One exit from this directory is [RatioPoles](RatioPoles.lean), imported by [Hodg
 
 [Functions/RatioPoles](RatioPoles.lean) → [Purity/NarrowSectionRows](../../../SteinbergForms/HodgeMetric/Purity/NarrowSectionRows.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RatioPoles.lean](RatioPoles.lean#L119) at line 119
+## Statement of `ht_ker`
 
-~~~lean
-theorem vanishes_of_lowers {α : Profile G} (h : Frames.Lowers α η E) (m : T ∈ v.frames) (p : 0 < α.mass) (s : tsupport α ⊆ C.nhd)
-~~~
+In this directory, [Functions.Poles](Poles.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poles.lean](Poles.lean#L172) at line 172
+- $\lbrace f : \Omega . \mathsf{Map} \thinspace \iota \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem finiteHeight_graph_of_pole {f : Ω.Map ι Unit} (h : Pole v f D δ) : v.Subbundle₃ f.graph := by
-~~~
+- $( h : \mathsf{Pole} \thinspace v \thinspace f \thinspace D \thinspace \delta )$
+
+- $( s : \mathsf{Surjective} \thinspace f )$
+
+The conclusion is
+
+$$
+v . \mathsf{Subbundle}_{3} \thinspace f . \mathsf{ker} \land v . \mathsf{ht} \thinspace f . \mathsf{ker} \le D . 2 + \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_ker
+    {f : Ω.Map ι Unit}
+    (h : Pole v f D δ)
+    (s : Surjective f) :
+    v.Subbundle₃ f.ker ∧ v.ht f.ker ≤ D.2 + δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionsPreimages"]
+    m1["Poles"]
+    m2["Defects"]
+    m3["RatioPoles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Substitution.SectionsPreimages](../../AnchoredMultipliers/Substitution/SectionsPreimages.lean) · [Functions.Poles](Poles.lean) · [Factor.Defects](../../Factor/Defects.lean) · [Functions.RatioPoles](RatioPoles.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergForms | 1 | [Functions/RatioPoles](RatioPoles.lean) → [Purity/NarrowSectionRows](../../../SteinbergForms/HodgeMetric/Purity/NarrowSectionRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [LiftDefs](LiftDefs.lean), imported by [Lifts/He
 
 [Patterns/LiftDefs](LiftDefs.lean) → [HeckeEigensystems/GaloisDefs](../HeckeEigensystems/GaloisDefs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftDefs.lean](LiftDefs.lean#L8) at line 8
+## Statement of `mem_tri`
 
-~~~lean
-def dead : Set F.G := LiftingRing.sigma '' b.null ∪ tau '' (b.ram \ b.null : Set F.Prime)
-~~~
+In a related module on the import path, [GaloisPoints.TriangularAlgebra](../../GaloisPoints/TriangularAlgebra.lean#L209) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L23) at line 23
+- $\lbrace \mathsf{up} \rbrace$
 
-~~~lean
-@[ext] structure Loc (J : Type) (n : ℕ) (R : Type) where
-~~~
+- $\lbrace y : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{tri} \thinspace n \thinspace R \thinspace \mathsf{up} \leftrightarrow \forall i \thinspace k , \mathsf{Out} \thinspace \mathsf{up} \thinspace i \thinspace k \to y \thinspace i \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tri
+    {up}
+    {y : Mat n R} :
+    y ∈ tri n R up ↔ ∀ i k, Out up i k → y i k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularAlgebra"]
+    m1["Patterns.Defs"]
+    m2["LiftDefs"]
+    m3["GroupIdentities"]
+    m4["GaloisPoints.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.TriangularAlgebra](../../GaloisPoints/TriangularAlgebra.lean) · [Patterns.Defs](Defs.lean) · [Patterns.LiftDefs](LiftDefs.lean) · [GaloisPoints.GroupIdentities](../../GaloisPoints/GroupIdentities.lean) · [GaloisPoints.Defs](../../GaloisPoints/Defs.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeEigensystems | 1 | [Patterns/LiftDefs](LiftDefs.lean) → [HeckeEigensystems/GaloisDefs](../HeckeEigensystems/GaloisDefs.lean) |
 | TwistRings | 1 | [Patterns/LiftDefs](LiftDefs.lean) → [TwistRings/Defs](../TwistRings/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

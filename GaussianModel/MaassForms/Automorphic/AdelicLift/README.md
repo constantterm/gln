@@ -16,17 +16,49 @@ One exit from this directory is [HeckeOperators](HeckeOperators.lean), imported 
 
 [AdelicLift/HeckeOperators](HeckeOperators.lean) → [LevelOneMaassForms/HeckeOperator](../../../RankTwo/Automorphic/LevelOneMaassForms/HeckeOperator.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeOperators.lean](HeckeOperators.lean#L123) at line 123
+## Statement of `parts_ne_zero`
 
-~~~lean
-theorem acts_mirror : Acts (rep (rat (mirror ℓ))) fun f z => f (J • z) :=
-~~~
+In this directory, [AdelicLift.Newform](Newform.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SelbergKernel.lean](SelbergKernel.lean#L164) at line 164
+- $( z : f \ne 0 )$
 
-~~~lean
-theorem Classic.positive (h : Classic M v f) : v ≠ 0 → ∀ᶠ δ in 𝓝[>] 0, 0 < ⟪v, selberg n (bump δ) v⟫ := Lift.positive n <| by
-~~~
+The conclusion is
+
+$$
+V \thinspace 1 \ne 0 \lor V . I \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parts_ne_zero
+    (z : f ≠ 0) :
+    V 1 ≠ 0 ∨ V .I ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelbergKernel"]
+    m1["Newform"]
+    m2["Harmonic"]
+    m3["Unfolding"]
+    m4["MultiplicityOne"]
+    m5["PrimeLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicLift.SelbergKernel](SelbergKernel.lean) · [AdelicLift.Newform](Newform.lean) · [AdelicLift.Harmonic](Harmonic.lean) · [Operators.Unfolding](../../Adelic/Operators/Unfolding.lean) · [AdelicLift.MultiplicityOne](MultiplicityOne.lean) · [NewformExistence.PrimeLevel](../NewformExistence/PrimeLevel.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NewformExistence | 4 | [AdelicLift/Main](Main.lean) → [NewformExistence/Main](../NewformExistence/Main.lean) |
 | RankTwo | 3 | [AdelicLift/HeckeOperators](HeckeOperators.lean) → [LevelOneMaassForms/HeckeOperator](../../../RankTwo/Automorphic/LevelOneMaassForms/HeckeOperator.lean) |
 | AutomorphicForms | 1 | [AdelicLift/Petersson](Petersson.lean) → [ClassicalNewforms/FundamentalDomain](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/ClassicalNewforms/FundamentalDomain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [PlacesOfGivenDegree](PlacesOfGivenDegree.lean),
 
 [DivisorFiniteness/PlacesOfGivenDegree](PlacesOfGivenDegree.lean) → [PoissonSummation/Main](../../LFunctions/PoissonSummation/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesOfGivenDegree.lean](PlacesOfGivenDegree.lean#L58) at line 58
+## Statement of `mem_riemannRochSpace_of_isDivOf_sub`
 
-~~~lean
-theorem FunctionFieldLFunctionRoots.functionFieldDivisorFiniteness_holds : FunctionFieldLFunctionRoots.FunctionFieldDivisorFiniteness := by
-~~~
+In this directory, [DivisorFiniteness.EffectiveDivisorsInClass](EffectiveDivisorsInClass.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EffectiveDivisorsAndClasses.lean](EffectiveDivisorsAndClasses.lean#L27) at line 27
+- $\lbrace f : K \rbrace$
 
-~~~lean
-theorem exists_finset_divisorClasses_deg_eq [Finite ka] (hF : IsFunField ka K) (n : ℤ) :
-~~~
+- $\lbrace E \thinspace \mathsf{E1} : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+- $( \mathsf{hE} : 0 \le E )$
+
+- $( h : \mathsf{IsDivOf} \thinspace \mathsf{ka} \thinspace K \thinspace f \thinspace ( E - \mathsf{E1} ) )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace \mathsf{E1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_of_isDivOf_sub
+    {f : K}
+    {E E1 : HDiv ka K}
+    (hE : 0 ≤ E)
+    (h : IsDivOf ka K f (E - E1)) :
+    f ∈ LSp E1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EffectiveDivisors<br/>AndClasses"]
+    m1["EffectiveDivisorsInClass"]
+    m2["PlacesOfGivenDegree"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorFiniteness.EffectiveDivisorsAndClasses](EffectiveDivisorsAndClasses.lean) · [DivisorFiniteness.EffectiveDivisorsInClass](EffectiveDivisorsInClass.lean) · [DivisorFiniteness.PlacesOfGivenDegree](PlacesOfGivenDegree.lean) · [PoissonSummation.Main](../../LFunctions/PoissonSummation/Main.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 3 | [DivisorFiniteness/PlacesOfGivenDegree](PlacesOfGivenDegree.lean) → [IdeleRayGroup/Main](../../ClassFieldTheory/IdeleRayGroup/Main.lean) |
 | TraceFormula | 3 | [DivisorFiniteness/PlacesOfGivenDegree](PlacesOfGivenDegree.lean) → [NormMap/HasseNormPrinciple](../../TraceFormula/NormMap/HasseNormPrinciple.lean) |
 | Adeles | 2 | [DivisorFiniteness/PlacesOfGivenDegree](PlacesOfGivenDegree.lean) → [ReductionTheory/UnipotentCovering](../../Adeles/ReductionTheory/UnipotentCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

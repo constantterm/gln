@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Sections/Mass/
 
 [Ideals/Basic](Basic.lean) → [Mass/SectionCount](../Sections/Mass/SectionCount.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L137) at line 137
+## Statement of `add_mul_le`
 
-~~~lean
-theorem divisor_submodular (d : IsPart 𝓕 D) (x : IsIdeal 𝓕 X) (y : IsPart 𝓕 Y) (e : IsPart 𝓕 E) (s : limShare 𝓕 D = limShare 𝓕 Y)
-~~~
+In this directory, [Ideals.LocalProportions](LocalProportions.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( K \thinspace K^{\prime} \thinspace X \thinspace Y : \mathsf{SubsystemClass} \thinspace \Omega )$
 
-~~~lean
-structure IsPart : Prop where
-~~~
+The conclusion is
+
+$$
+K \cdot K^{\prime} + X \cdot Y \le ( K + X ) \cdot ( K^{\prime} + Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mul_le
+    (K K' X Y : SubsystemClass Ω) :
+    K * K' + X * Y ≤ (K + X) * (K' + Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LocalProportions"]
+    m2["SchwarzLemma"]
+    m3["QuotientClassBound"]
+    m4["TermApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ideals.Basic](Basic.lean) · [Ideals.LocalProportions](LocalProportions.lean) · [Ideals.SchwarzLemma](SchwarzLemma.lean) · [Ideals.QuotientClassBound](QuotientClassBound.lean) · [SectionCounting.TermApproximation](../Balls/SectionCounting/TermApproximation.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Balls | 10 | [Ideals/Defs](Defs.lean) → [Balls/Defs](../Balls/Defs.lean) |
 | Sections | 3 | [Ideals/Basic](Basic.lean) → [Mass/SectionCount](../Sections/Mass/SectionCount.lean) |
 | SteinbergRankThree | 2 | [Ideals/Pullback](Pullback.lean) → [ProductBalls/ClassLimit](../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/ProductBalls/ClassLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

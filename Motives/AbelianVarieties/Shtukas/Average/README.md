@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Average/Main](Main.lean) → [Model/Main](../../Model/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_simple_ae`
 
-~~~lean
-instance heightAverageLaws₂ : HeightAverageLaws where
-~~~
+In this directory, [Average.Mean](Mean.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L807) at line 807
+- $[ \mathsf{Zero} \thinspace \alpha ]$
 
-~~~lean
-theorem HeightedPlaceSystem.Marking.rk_avg_id : ∀ {W : HeightedPlaceSystem} {I : Index} {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)]
-~~~
+- $( h : w . \mathsf{Marks} \thinspace C )$
+
+The conclusion is
+
+$$
+\exists C^{\prime} : \mathsf{AlgebraicPrime} \to \alpha , \mathsf{AlgebraicPrime} . \mathsf{Simple} \thinspace C^{\prime} \land \forall v , w . d \thinspace v \ne 0 \to C^{\prime} \thinspace v = C \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_simple_ae
+    [Zero α]
+    (h : w.Marks C) :
+    ∃ C' : AlgebraicPrime → α, AlgebraicPrime.Simple C' ∧ ∀ v, w.d v ≠ 0 → C' v = C v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Height"]
+    m1["Mean"]
+    m2["Marking"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Average.Height](Height.lean) · [Average.Mean](Mean.lean) · [Average.Marking](Marking.lean) · [Average.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 6 | [Average/Defs](Defs.lean) → [Homomorphisms/VirtualLatticeIntegralMaps](../Theta/Homomorphisms/VirtualLatticeIntegralMaps.lean) |
 | Chart | 4 | [Average/Defs](Defs.lean) → [Chart/Nakayama](../Chart/Nakayama.lean) |
 | Gluing | 2 | [Average/Defs](Defs.lean) → [Gluing/Entries](../Gluing/Entries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LeafBundles/Main
 
 [CoefficientAction/Main](Main.lean) → [MainTheorems/Invariance](../../MainTheorems/Invariance.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `OP_le_OP_of_le₂`
 
-~~~lean
-theorem embeddingActsOnSpectralNorm_of_le (F0 F : Subfield Cp) (_h1 : IsClosed (F0 : Set Cp)) (h2 : S.C ≤ F0)
-~~~
+In this directory, [CoefficientAction.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientMap.lean](CoefficientMap.lean#L108) at line 108
+- $( \mathsf{hF} : \mathsf{F0} \le F )$
 
-~~~lean
-theorem coeffwiseEmbeddingHom_fix (hσ : isIsometricEmbeddingOver F0 F σ) (g : S.PolydiscTateAlgebra F) (hg : ∀ I, coeff I (g : S.PS) ∈ F0) :
-~~~
+Here $\mathbf{N1}$ denotes `PolydiscTateAlgebra`.
+
+The conclusion is
+
+$$
+S . \mathbf{N1} \thinspace \mathsf{F0} \le S . \mathbf{N1} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem OP_le_OP_of_le₂
+    (hF : F0 ≤ F) :
+    S.PolydiscTateAlgebra F0 ≤ S.PolydiscTateAlgebra F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientMap"]
+    m1["CoefficientAction.Main"]
+    m2["Invariance"]
+    m3["SingleRepresentation<br/>Invariance.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CoefficientAction.CoefficientMap](CoefficientMap.lean) · [CoefficientAction.Main](Main.lean) · [MainTheorems.Invariance](../../MainTheorems/Invariance.lean) · [SingleRepresentationInvariance.Main](../../../MultiplicativeFormalGroupLeaf/SingleRepresentationInvariance/Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [CoefficientAction/Main](Main.lean) → [MainTheorems/Invariance](../../MainTheorems/Invariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

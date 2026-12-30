@@ -16,17 +16,47 @@ One exit from this directory is [CuspidalVectors](CuspidalVectors.lean), importe
 
 [FunctionalEquationLevel/CuspidalVectors](CuspidalVectors.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalVectors.lean](CuspidalVectors.lean#L10) at line 10
+## Statement of `weightAux`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → AdelicAnalysis.TrivialExtensionDatumExists → AdelicAnalysis.St_cusp → AdelicAnalysis.St_cmp → MirabolicExpansion.St_base → RankinSelbergInt…
-~~~
+In this directory, [FunctionalEquationLevel.GammaRecurrence](GammaRecurrence.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L15) at line 15
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_ok0 → ConverseTheoremPreliminaries.FiniteOrderInStripsRules → ArchimedeanConverse.FiniteOrderInStripsOfMulExpType → ArchimedeanWhittake…
-~~~
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace \mathbb{R} \thinspace ( - i ) = \mathsf{wt} \thinspace \mathbb{R} \thinspace i \land ( ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 0 \lor ( \mathsf{wt} \thinspace \mathbb{R} \thinspace i : \mathbb{C} ) = 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightAux
+    (i : ℤ) :
+    wt ℝ (-i) = wt ℝ i ∧ ((wt ℝ i : ℂ) = 0 ∨ (wt ℝ i : ℂ) = 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GammaRecurrence"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["RightZetaIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StandardFunctionalEquation.Statement](../../StandardFunctionalEquation/Statement.lean) · [FunctionalEquationLevel.GammaRecurrence](GammaRecurrence.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [FunctionalEquationLevel.RightZetaIntegral](RightZetaIntegral.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SelbergMembership | 4 | [FunctionalEquationLevel/FiniteOrder](FiniteOrder.lean) → [CuspForm/EulerFactors](../SelbergMembership/CuspForm/EulerFactors.lean) |
 | LevelFunctionalEquation | 3 | [FunctionalEquationLevel/DeterminantCutoff](DeterminantCutoff.lean) → [LevelFunctionalEquation/LevelRaising](../LevelFunctionalEquation/LevelRaising.lean) |
 | LocalLevelBound | 1 | [Growth/Part01](Growth/Part01.lean) → [HeckeOperator/Main](../LocalLevelBound/HeckeOperator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

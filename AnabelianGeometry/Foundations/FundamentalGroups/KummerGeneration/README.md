@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [KummerGeneration/Main](Main.lean) → [RigidLayers/LargeLevel](../RigidLayers/LargeLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `galois_apply_mem_frattiniLayer`
 
-~~~lean
-theorem towerGaloisKummerGenerated_holds : UltralimitFunctionField.TowerGaloisKummerGenerated := by
-~~~
+In this directory, [KummerGeneration.LayerStability](LayerStability.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerInRoots.lean](LayerInRoots.lean#L13) at line 13
+- $\lbrace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sub_dir [Algebra.IsAlgebraic F E] {z : F}
-~~~
+$$
+( g : \mathbf{N1}_{2} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace S )
+$$
+
+- $( w : \mathsf{twT} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace S )$
+
+- $( \mathsf{hw} : w \in \mathbf{N2} . \mathbf{N3} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace j \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `UltralimitFunctionField`, $\mathbf{N3}$ denotes `FrattiniLayerField`.
+
+The conclusion is
+
+$$
+g \thinspace w \in \mathbf{N2} . \mathbf{N3} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace j \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_apply_mem_frattiniLayer
+    {j : ℕ}
+    (g : towerGaloisGroup₂ K F E l S)
+    (w : twT K F E l S)
+    (hw : w ∈ UltralimitFunctionField.FrattiniLayerField K F E l j S) :
+    g w ∈ UltralimitFunctionField.FrattiniLayerField K F E l j S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induction"]
+    m1["LayerStability"]
+    m2["RootsInLayer"]
+    m3["FiniteOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LimitLayers.Induction](../LimitLayers/Induction.lean) · [KummerGeneration.LayerStability](LayerStability.lean) · [KummerGeneration.RootsInLayer](RootsInLayer.lean) · [KummerGeneration.FiniteOrbits](FiniteOrbits.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerBounds | 1 | [KummerGeneration/Main](Main.lean) → [KummerBounds/PicardTorsionHypothesis](../KummerBounds/PicardTorsionHypothesis.lean) |
 | MultiplicityOneTower | 1 | [KummerGeneration/Main](Main.lean) → [MultiplicityOneTower/GroupProperties](../MultiplicityOneTower/GroupProperties.lean) |
 | RigidLayers | 1 | [KummerGeneration/Main](Main.lean) → [RigidLayers/LargeLevel](../RigidLayers/LargeLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

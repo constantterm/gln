@@ -16,11 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [InertiaActio
 
 [Parts/Part01](Part01.lean) → [Cocycles/WeakLimits](../Cocycles/WeakLimits.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L191) at line 191
+## Statement of `isTwistedCocycle_apply_one`
 
-~~~lean
-theorem foxDerivativeLimit_key : ∃ (κ : Type) (U : Ultrafilter κ) (w : κ → I → FreeGroup I) (m : κ → _), (∀ i, Tendsto (fun z => π (w z i)) U (𝓝 (v (π (.of i))))) ∧
-~~~
+In this directory, [Parts.Part01](Part01.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace \varphi \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `isTwistedCocycle`.
+
+The conclusion is
+
+$$
+c \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTwistedCocycle_apply_one
+    (h : isTwistedCocycle φ c) :
+    c 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseGenerators"]
+    m1["Part01"]
+    m2["AdmissibleFunctions"]
+    m3["WeakLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroups.DenseGenerators](../../../CuspidalExtensions/SurfaceGroups/DenseGenerators.lean) · [Parts.Part01](Part01.lean) · [Statements.AdmissibleFunctions](../Statements/AdmissibleFunctions.lean) · [Cocycles.WeakLimits](../Cocycles/WeakLimits.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cocycles | 1 | [Parts/Part01](Part01.lean) → [Cocycles/WeakLimits](../Cocycles/WeakLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

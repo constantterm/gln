@@ -16,17 +16,51 @@ One exit from this directory is [MellinTransforms](MellinTransforms.lean), impor
 
 [ThetaSums/MellinTransforms](MellinTransforms.lean) → [RankinSelbergUnfolding/EntireIntegral](../../LFunctions/RankinSelbergUnfolding/EntireIntegral.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MellinTransforms.lean](MellinTransforms.lean#L175) at line 175
+## Statement of `idele_split`
 
-~~~lean
-theorem thetaMellinContinuation_functional_equation (h : FT (FT Φ) = fun x => Φ (-x)) (w : ℂ) (g : GA K ι) :
-~~~
+In this directory, [ThetaSums.MirabolicUnfolding](MirabolicUnfolding.lean#L518) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MirabolicUnfolding.lean](MirabolicUnfolding.lean#L777) at line 777
+$$
+( t : \mathsf{IdeleGroup}_{3} \thinspace K )
+$$
 
-~~~lean
-theorem lines_ex : ∃ (e : Projectivization K (ι → K) × Kˣ ≃ {ξ : ι → K // ξ ≠ 0}), ∀ p, (e p).1 = p.2.val • p.1.rep :=
-~~~
+The conclusion is
+
+$$
+\exists ( \tau : \mathbb{R} ) \thinspace ( c : \mathsf{I1} \thinspace K ) , t = \mathsf{aI} \thinspace \tau \cdot c . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idele_split
+    (t : IdeleGroup₃ K) :
+    ∃ (τ : ℝ) (c : I1 K), t = aI τ * c.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinTransforms"]
+    m1["MirabolicUnfolding"]
+    m2["BlockAlgebra"]
+    m3["OrbitIntegralVanishing"]
+    m4["Main"]
+    m5["CuspidalPairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSums.MellinTransforms](MellinTransforms.lean) · [ThetaSums.MirabolicUnfolding](MirabolicUnfolding.lean) · [ConstantTerms.BlockAlgebra](../../AutomorphicForms/ConstantTerms/BlockAlgebra.lean) · [EisensteinContinuation.OrbitIntegralVanishing](../../AutomorphicForms/EisensteinContinuation/OrbitIntegralVanishing.lean) · [UnitaryExponents.Main](../../RealGroups/UnitaryExponents/Main.lean) · [SmoothCuspForms.CuspidalPairing](../../AutomorphicForms/SmoothCuspForms/CuspidalPairing.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 17 | [ThetaSums/FiniteFourierTransform](FiniteFourierTransform.lean) → [SmoothCuspForms/CuspidalPairing](../../AutomorphicForms/SmoothCuspForms/CuspidalPairing.lean) |
 | ArtinConjecture | 5 | [ThetaSums/AdelicVectors](AdelicVectors.lean) → [RightTranslates/Level](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/RightTranslates/Level.lean) |
 | RealGroups | 4 | [ThetaSums/MirabolicUnfolding](MirabolicUnfolding.lean) → [UnitaryExponents/Main](../../RealGroups/UnitaryExponents/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

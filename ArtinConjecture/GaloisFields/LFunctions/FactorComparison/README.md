@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [FactorComparison/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L172) at line 172
+## Statement of `realCharacter_one₅`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.lEpsilonComparisonReduction_holds : ArtinGalois.LocalConstantReductions.LEpsilonComparisonReduction := by
-~~~
+In this directory, [FactorComparison.FamilyFactors](FamilyFactors.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyFactors.lean](FamilyFactors.lean#L151) at line 151
+- $( e : \mathbb{N} )$
 
-~~~lean
-theorem infFac {A : CompletedLFunctionResults.Aux F} (hc : A.c = 1) (ht : ∀ w, A.t w = w.embedding) (ε : LocalCorrespondence.EpsilonFactorFunction) {φ : Fam F}
-~~~
+- $( u : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `ArchimedeanLanglandsParameter`, $\mathbf{N2}$ denotes `realQuasiCharacter`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \thinspace e \thinspace u \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realCharacter_one₅
+    (e : ℕ)
+    (u : ℂ) :
+    ArchimedeanLanglandsParameter.realQuasiCharacter e u 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contragredient"]
+    m1["FamilyFactors"]
+    m2["ArchimedeanEquality"]
+    m3["MultiplicityIdentity"]
+    m4["Main"]
+    m5["FunctionalEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompletedLFunctions.Contragredient](../../../../Functoriality/Statements/LFunctions/CompletedLFunctions/Contragredient.lean) · [FactorComparison.FamilyFactors](FamilyFactors.lean) · [LocalComparison.ArchimedeanEquality](../LocalComparison/ArchimedeanEquality.lean) · [LocalComparison.MultiplicityIdentity](../LocalComparison/MultiplicityIdentity.lean) · [FactorComparison.Main](Main.lean) · [Convexity.FunctionalEquation](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Convexity/FunctionalEquation.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [FactorComparison/FamilyFactors](FamilyFactors.lean) → [SmallExponents/ComplexEmbeddings](../../AutomorphicForms/SmallExponents/ComplexEmbeddings.lean) |
 | ConverseNiceness | 1 | [FactorComparison/Main](Main.lean) → [ConverseNiceness/FactorComparison](../ConverseNiceness/FactorComparison.lean) |
 | CriticalFunctionalEquation | 1 | [FactorComparison/FamilyFactors](FamilyFactors.lean) → [CriticalFunctionalEquation/StandardCharacter](../CriticalFunctionalEquation/StandardCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

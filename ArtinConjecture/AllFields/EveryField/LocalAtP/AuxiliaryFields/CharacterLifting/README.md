@@ -16,17 +16,54 @@ One exit from this directory is [AnticyclotomicHomomorphisms](AnticyclotomicHomo
 
 [CharacterLifting/AnticyclotomicHomomorphisms](AnticyclotomicHomomorphisms.lean) → [AuxiliaryFields/CharacterLift](../CharacterLift.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AnticyclotomicHomomorphisms.lean](AnticyclotomicHomomorphisms.lean#L112) at line 112
+## Statement of `exists_all`
 
-~~~lean
-theorem not_dvd_index (idx : F.toSubgroup.relIndex D.F = p) : ¬ p ^ (D.a + 2) ∣ 2 * (D.extend h).K.G.relIndex D.k := by
-~~~
+In this directory, [CharacterLifting.UnramifiedLift](UnramifiedLift.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedLift.lean](UnramifiedLift.lean#L105) at line 105
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_cores {k : LimitField p} (st : IsStable k T.set) {ψ} (hψ : ψ ∈ T.homs ℤ_[p]) (wild : ∀ w ∈ pPlaces p, Van ψ w)
-~~~
+- $( l : n \lt p )$
+
+- $( c : \mathsf{Fin} \thinspace n \to F . G \to \mathsf{ZMod} \thinspace p )$
+
+- $( h : \forall i , c \thinspace i \in S . \mathsf{homs} \thinspace ( \mathsf{ZMod} \thinspace p ) \land \exists g , F . \varepsilon \thinspace g = 1 \land c \thinspace i \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g , F . \varepsilon \thinspace g = 1 \land \forall i , c \thinspace i \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_all
+    {n : ℕ}
+    (l : n < p)
+    (c : Fin n → F.G → ZMod p)
+    (h : ∀ i, c i ∈ S.homs (ZMod p) ∧ ∃ g, F.ε g = 1 ∧ c i g ≠ 0) :
+    ∃ g, F.ε g = 1 ∧ ∀ i, c i g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderLines"]
+    m1["UnramifiedLift"]
+    m2["AmpleLevels"]
+    m3["CharacterLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StableLevel.OrderLines](../../../RankInduction/StableLevel/OrderLines.lean) · [CharacterLifting.UnramifiedLift](UnramifiedLift.lean) · [Monodromy.AmpleLevels](../../../../Monodromy/AmpleLevels.lean) · [AuxiliaryFields.CharacterLift](../CharacterLift.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharacterLift.lean | 2 | [CharacterLifting/AnticyclotomicHomomorphisms](AnticyclotomicHomomorphisms.lean) → [AuxiliaryFields/CharacterLift](../CharacterLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

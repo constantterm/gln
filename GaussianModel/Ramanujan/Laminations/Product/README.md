@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Product/Main](Main.lean) → [SquareIntegrable/Main](../../../ArthurParameters/SquareIntegrable/Main.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `embed_mul`
 
-~~~lean
-theorem IsLamination.comap [C.IsLamination 𝒞] [Y.Projective] [Y.Integral] (f : Map Y X) [f.Linear] (h : Function.Surjective f.pt) :
-~~~
+In this directory, [Product.Labels](Labels.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L34) at line 34
+- $( \varphi \thinspace \psi )$
 
-~~~lean
-theorem back_bind (σ : V →ₗ[k] C.Germs (X.A ⊗[k] V')) (φ) :
-~~~
+The conclusion is
+
+$$
+f . \mathsf{embed} \thinspace u \thinspace ( \varphi \cdot \psi ) = f . \mathsf{embed} \thinspace u \thinspace \varphi \cdot f . \mathsf{embed} \thinspace u \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem embed_mul
+    (φ ψ) :
+    f.embed u (φ * ψ) = f.embed u φ * f.embed u ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colours"]
+    m1["Labels"]
+    m2["Pullback"]
+    m3["Tensor"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Product.Colours](Colours.lean) · [Product.Labels](Labels.lean) · [Product.Pullback](Pullback.lean) · [Product.Tensor](Tensor.lean) · [Product.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArthurParameters | 5 | [Product/Main](Main.lean) → [SquareIntegrable/Main](../../../ArthurParameters/SquareIntegrable/Main.lean) |
 | Averaging | 1 | [Product/Main](Main.lean) → [Averaging/Main](../../Averaging/Main.lean) |
 | HodgeSign | 1 | [Product/Main](Main.lean) → [HodgeSign/StringNumbers](../../HodgeSign/StringNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

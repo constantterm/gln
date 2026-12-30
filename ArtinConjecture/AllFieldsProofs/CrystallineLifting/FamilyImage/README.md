@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [FamilyImage/Main](Main.lean) → [AuxiliaryField/Image](../../DeformationComponents/AuxiliaryField/Image.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_poly`
 
-~~~lean
-theorem main : ST.crystallineFamilyImage (p := p) := by
-~~~
+In this directory, [FamilyImage.ClosedSubrings](ClosedSubrings.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L12) at line 12
+- $( A : \mathsf{Subalgebra} \thinspace R \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace R ) )$
 
-~~~lean
-theorem exists_gens (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] : ∃ S : Set 𝒦.fixingSubgroup, S.Finite ∧
-~~~
+- $( \mathsf{hA} : \forall i , \mathsf{MvPowerSeries} . X \thinspace i \in A )$
+
+- $( P : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace R )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists q \in A , P - q \in \mathsf{maximalIdeal} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace R )^{k}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_poly
+    (A : Subalgebra R (MvPowerSeries σ R))
+    (hA : ∀ i, MvPowerSeries.X i ∈ A)
+    (P : MvPowerSeries σ R)
+    (k : ℕ) :
+    ∃ q ∈ A, P - q ∈ maximalIdeal (MvPowerSeries σ R) ^ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["ClosedSubrings"]
+    m2["Main"]
+    m3["Generators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [FamilyImage.ClosedSubrings](ClosedSubrings.lean) · [FamilyImage.Main](Main.lean) · [FamilyImage.Generators](Generators.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FamilyImage/Main](Main.lean) → [AuxiliaryField/Image](../../DeformationComponents/AuxiliaryField/Image.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

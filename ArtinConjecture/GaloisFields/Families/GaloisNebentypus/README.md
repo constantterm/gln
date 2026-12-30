@@ -16,17 +16,56 @@ One exit from this directory is [Invariance](Invariance.lean), imported by [Fami
 
 [GaloisNebentypus/Invariance](Invariance.lean) → [GaloisEquivariantComparison/NebentypusInvariance](../GaloisEquivariantComparison/NebentypusInvariance.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariance.lean](Invariance.lean#L118) at line 118
+## Statement of `idem01`
 
-~~~lean
-theorem ArtinGalois.Fam.galoisNebentypusOfLocalNorm_holds : ArtinGalois.Fam.GaloisNebentypusOfLocalNorm := by
-~~~
+In this directory, [GaloisNebentypus.AutomorphismOnCompletions](AutomorphismOnCompletions.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicAutomorphismLocal.lean](AdelicAutomorphismLocal.lean#L9) at line 9
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.adLoc_holds : ArtinGalois.Fam.AdLoc := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $\lbrace t : L \rbrace$
+
+- $( h : t \cdot t = t )$
+
+The conclusion is
+
+$$
+t = 0 \lor t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem01
+    {L : Type}
+    [Field L]
+    {t : L}
+    (h : t * t = t) :
+    t = 0 ∨ t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SinglePlaceAdele"]
+    m1["Automorphism<br/>OnCompletions"]
+    m2["AdelicAutomorphismLocal"]
+    m3["MovingPlaces"]
+    m4["CompletionMaps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisNebentypus.SinglePlaceAdele](SinglePlaceAdele.lean) · [GaloisNebentypus.AutomorphismOnCompletions](AutomorphismOnCompletions.lean) · [GaloisNebentypus.AdelicAutomorphismLocal](AdelicAutomorphismLocal.lean) · [GaloisAction.MovingPlaces](../GaloisAction/MovingPlaces.lean) · [CyclicAction.CompletionMaps](../CyclicAction/CompletionMaps.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicAction | 1 | [GaloisNebentypus/SinglePlaceAdele](SinglePlaceAdele.lean) → [CyclicAction/CompletionMaps](../CyclicAction/CompletionMaps.lean) |
 | FiniteModel | 1 | [GaloisNebentypus/Invariance](Invariance.lean) → [FiniteModel/GaloisUniformLevel](../FiniteModel/GaloisUniformLevel.lean) |
 | GaloisEquivariantComparison | 1 | [GaloisNebentypus/Invariance](Invariance.lean) → [GaloisEquivariantComparison/NebentypusInvariance](../GaloisEquivariantComparison/NebentypusInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

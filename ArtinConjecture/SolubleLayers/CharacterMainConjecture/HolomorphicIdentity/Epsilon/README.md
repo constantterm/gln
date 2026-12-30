@@ -16,17 +16,45 @@ One exit from this directory is [Dominant](Dominant.lean), imported by [Characte
 
 [Epsilon/Dominant](Dominant.lean) → [HolomorphicIdentity/Epsilon](../Epsilon.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dominant.lean](Dominant.lean#L12) at line 12
+## Statement of `exists_std`
 
-~~~lean
-theorem bk_of_dominant (ind : F.Induces τ) (ht : t = .flip F τ) (good : t.Good) (le : t.Over K) (fixed : IsFixedField K.toSubgroup) (fr : Frame t K)
-~~~
+In this directory, [Epsilon.HodgeStarRatio](HodgeStarRatio.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralUnit.lean](IntegralUnit.lean#L104) at line 104
+- $( h : \mathsf{wd} \thinspace e \thinspace E \thinspace H \ne 0 )$
 
-~~~lean
-theorem exists_roots (sp : CanSpread t K f) (wide : Wide t K T) (z : P.Roots p) (U : Rec.Unif p E) {m m'} {s : Fin m → Γ p} {s' : Fin m' → Γ p} (hm : 0 < m) (hm' : 0 < m')
-~~~
+The conclusion is
+
+$$
+\exists I , \mathsf{wd} \thinspace e \thinspace E \thinspace ( \mathsf{std} \thinspace I ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_std
+    (h : wd e E H ≠ 0) :
+    ∃ I, wd e E (std I) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["HodgeStarRatio"]
+    m2["LocalIntegrality"]
+    m3["GenericPoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MixedTypes.Algebra](../../MixedTypes/Algebra.lean) · [Epsilon.HodgeStarRatio](HodgeStarRatio.lean) · [Epsilon.LocalIntegrality](LocalIntegrality.lean) · [Epsilon.GenericPoint](GenericPoint.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Epsilon.lean | 2 | [Epsilon/Dominant](Dominant.lean) → [HolomorphicIdentity/Epsilon](../Epsilon.lean) |
 | Main.lean | 1 | [Epsilon/Dominant](Dominant.lean) → [HolomorphicIdentity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [Exchange/Join/Pr
 
 [PrimitiveIdempotent/Main](Main.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `exists_fitting_quasi_inverse`
 
-~~~lean
-theorem exists_prim' {Ω : Type*} {α : Type} [Monoid Ω] [Finite α] (X : α → OrdinaryComplexParts B Ω) (fin : ∀ a, (X a).IsFin)
-~~~
+In this directory, [PrimitiveIdempotent.FittingDecomposition](FittingDecomposition.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdempotentSplitting.lean](IdempotentSplitting.lean#L31) at line 31
+- $\lbrace B \thinspace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_part {X P : Cx B} [∀ i, Module.Free B (P.X i)] [∀ i, Module.Finite B (P.X i)] (S : Finset ℤ)
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $[ \mathsf{ArtinSoluble} . \mathsf{CA} . \mathsf{IsCNL} \thinspace B ]$
+
+- $[ \mathsf{Ring} \thinspace E ]$
+
+- $[ \mathsf{Algebra} \thinspace B \thinspace E ]$
+
+- $[ \mathsf{Module} . \mathsf{Finite} \thinspace B \thinspace E ]$
+
+- $( x : E )$
+
+The conclusion is
+
+$$
+\exists q : B [ X ] , \mathsf{aeval} \thinspace x \thinspace q \cdot \mathsf{aeval} \thinspace x \thinspace q \cdot x = \mathsf{aeval} \thinspace x \thinspace q \land \forall y : B [ X ] , \mathsf{IsUnit} \thinspace ( 1 - \mathsf{aeval} \thinspace x \thinspace y \cdot ( x \cdot ( 1 - \mathsf{aeval} \thinspace x \thinspace q \cdot x ) ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fitting_quasi_inverse
+    {B E : Type}
+    [CommRing B]
+    [ArtinSoluble.CA.IsCNL B]
+    [Ring E]
+    [Algebra B E]
+    [Module.Finite B E]
+    (x : E) :
+    ∃ q : B[X], aeval x q * aeval x q * x = aeval x q ∧ ∀ y : B[X], IsUnit (1 - aeval x y * (x * (1 - aeval x q * x)))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["FittingDecomposition"]
+    m2["Defs"]
+    m3["FunctionalCalculus"]
+    m4["IdempotentSplitting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [PrimitiveIdempotent.FittingDecomposition](FittingDecomposition.lean) · [CompleteLocalRings.Defs](../../../SolubleLayers/Algebra/CompleteLocalRings/Defs.lean) · [RieszProjector.FunctionalCalculus](../../../AllFields/RigidSpaces/RieszProjector/FunctionalCalculus.lean) · [PrimitiveIdempotent.IdempotentSplitting](IdempotentSplitting.lean)
 
 ## Files here
 
@@ -55,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PrimitiveIdempotent/Main](Main.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

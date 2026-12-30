@@ -16,17 +16,54 @@ One exit from this directory is [Families](Families.lean), imported by [PadicGro
 
 [BrauerInduction/Families](Families.lean) → [LocalParameters/SumParameterComparison](../../PadicGroups/LocalParameters/SumParameterComparison.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L12) at line 12
+## Statement of `prim`
 
-~~~lean
-def Layers (F L : DworkFamily.St.Fld) [NumberField F] [NumberField L] (A : RamanujanSelberg.RealIsobaricSum F) : Prop :=
-~~~
+In a related module on the import path, [CharacterExtension.CompositeExtension](../../LocalFields/CharacterExtension/CompositeExtension.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L8) at line 8
+- $( E^{\prime} : \mathsf{Fld} )$
 
-~~~lean
-def SameFamL : Prop := AllL fun _ _ r => ∀ (E : DworkFamily.St.Fld) [NumberField E] (S S' : RamanujanSelberg.RealIsobaricSum E) (ψ ψ' : Fam E),
-~~~
+- $[ \mathsf{NumberField} \thinspace E^{\prime} ]$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists \theta : \mathsf{Qb} , E^{\prime} = \mathbf{N1} . \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace \lbrace \theta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prim
+    (E' : Fld)
+    [NumberField E'] :
+    ∃ θ : Qb, E' = IntermediateField.adjoin ℚ {θ}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterExtension"]
+    m1["CompositeExtension"]
+    m2["StrongMultiplicityOne"]
+    m3["Main"]
+    m4["ArtinRestriction"]
+    m5["Lift"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[BrauerInduction.CharacterExtension](CharacterExtension.lean) · [CharacterExtension.CompositeExtension](../../LocalFields/CharacterExtension/CompositeExtension.lean) · [BrauerInduction.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [BrauerInduction.Main](Main.lean) · [LocalConstants.ArtinRestriction](../../LFunctions/LocalConstants/ArtinRestriction.lean) · [Completions.Lift](../../LocalFields/Completions/Lift.lean)
 
 ## Files here
 
@@ -75,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [BrauerInduction/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [StrongMultiplicityOne/LocalParameterMatching](../../AutomorphicForms/StrongMultiplicityOne/LocalParameterMatching.lean) |
 | LFunctions | 3 | [BrauerInduction/LocalComponentExtension](LocalComponentExtension.lean) → [BrauerInduction/Multiplicities](../../LFunctions/BrauerInduction/Multiplicities.lean) |
 | ClassFieldTheory | 2 | [BrauerInduction/UnramifiedCharacters](UnramifiedCharacters.lean) → [UnramifiedCharacters/Extension](../../ClassFieldTheory/UnramifiedCharacters/Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

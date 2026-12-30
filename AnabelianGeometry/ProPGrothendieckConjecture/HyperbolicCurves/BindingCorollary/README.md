@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [BindingCorollary/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `tp_of_ts`
 
-~~~lean
-theorem completeTargetCase_of_fieldMapGluing (fz : FZ) (ts : CompleteTargetForStructures) : CompleteTargetCase := (fun _ : FZ => tp_of_ts ts) fz
-~~~
+In this directory, [BindingCorollary.Main](Main.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{ts} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `CompleteTargetForStructures`, $\mathbf{N2}$ denotes `CompleteTargetCase`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tp_of_ts
+    (ts : CompleteTargetForStructures) :
+    CompleteTargetCase
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedMap"]
+    m1["BindingCorollary.Main"]
+    m2["CurveStructures.Main"]
+    m3["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [BindingCorollary.Main](Main.lean) · [CurveStructures.Main](../../SurfaceGroupActions/CurveStructures/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomTheorem | 1 | [BindingCorollary/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

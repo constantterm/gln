@@ -16,11 +16,52 @@ One exit from this directory is [Sexb](Sexb.lean), imported by [CrossedProductTo
 
 [Parts/Sexb](Sexb.lean) → [Steps/Existence](../Steps/Existence.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sexb.lean](Sexb.lean#L70) at line 70
+## Statement of `crossedProductTower_step_exists`
 
-~~~lean
-theorem crossedProductTower_step_exists (p : ℕ) [Fact p.Prime] : StepEx_Top p := by
-~~~
+In this directory, [Parts.Sexb](Sexb.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `StepEx_Top`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedProductTower_step_exists
+    (p : ℕ)
+    [Fact p.Prime] :
+    StepEx_Top p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Sexb"]
+    m2["SplittingComparison"]
+    m3["Statement"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Notation.Part01](../Notation/Part01.lean) · [Parts.Sexb](Sexb.lean) · [Steps.SplittingComparison](../Steps/SplittingComparison.lean) · [SurfaceGroupClasses.Statement](../SurfaceGroupClasses/Statement.lean) · [Steps.Existence](../Steps/Existence.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Steps | 1 | [Parts/Sexb](Sexb.lean) → [Steps/Existence](../Steps/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

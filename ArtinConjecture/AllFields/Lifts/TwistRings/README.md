@@ -16,17 +16,52 @@ One exit from this directory is [RootsOfUnity](RootsOfUnity.lean), imported by [
 
 [TwistRings/RootsOfUnity](RootsOfUnity.lean) → [HeckeEigensystems/RamifiedClasses](../HeckeEigensystems/RamifiedClasses.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L102) at line 102
+## Statement of `exists_tors`
 
-~~~lean
-theorem mem_of_split (q : H →ₜ* G) (s : G →ₜ* H) (fin : ∀ c, IsOfFinOrder (c / s (q c))) (A : Subring (Iwasawa C H)) (h : ∀ f, push C s f ∈ A)
-~~~
+In this directory, [TwistRings.ClassGroupFrobenius](ClassGroupFrobenius.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusDecomposition.lean](TorusDecomposition.lean#L119) at line 119
+- $\lbrace c : S . \mathbf{N1} \rbrace$
 
-~~~lean
-theorem Site.exists_split : ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G) (_ : IsFiniteZpModule p G) (_ : IsMulTorsionFree G), Nonempty (Split S X.φ G) := TorusDiamondDecomposition.exists_spli…
-~~~
+- $( o : \mathsf{IsOfFinOrder} \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `LevelClassGroup`.
+
+The conclusion is
+
+$$
+\exists a , \mathsf{IsOfFinOrder} \thinspace a \land S . \mathsf{art} \thinspace a = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tors
+    {c : S.LevelClassGroup}
+    (o : IsOfFinOrder c) :
+    ∃ a, IsOfFinOrder a ∧ S.art a = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodDefs"]
+    m1["ClassGroupFrobenius"]
+    m2["Euler"]
+    m3["Retractions"]
+    m4["TorusDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistRings.GoodDefs](GoodDefs.lean) · [TwistRings.ClassGroupFrobenius](ClassGroupFrobenius.lean) · [Towers.Euler](../../BaseChange/Towers/Euler.lean) · [Restriction.Retractions](../LiftingRing/Restriction/Retractions.lean) · [TwistRings.TorusDecomposition](TorusDecomposition.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeckeEigensystems | 2 | [TwistRings/RootsOfUnity](RootsOfUnity.lean) → [HeckeEigensystems/RamifiedClasses](../HeckeEigensystems/RamifiedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

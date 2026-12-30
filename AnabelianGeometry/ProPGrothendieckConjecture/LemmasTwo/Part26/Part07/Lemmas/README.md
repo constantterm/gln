@@ -16,17 +16,53 @@ One exit from this directory is [Part09](Part09.lean), imported by [Part26/Main/
 
 [Lemmas/Part09](Part09.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part09.lean](Part09.lean#L134) at line 134
+## Statement of `autPolynomialEnd_apply_eq_zero`
 
-~~~lean
-theorem commonLatticeForCells_of (pg : TamePartOfMap) (cm : ComplementsStatement₂) : CommonLatticeForCells := fun p _ X c I D K N₀ V W₀ A _ τ z n k O S N a ci pi di cK kK nK ⟨tV, n0, fq, _, _, on⟩ l0 l1…
-~~~
+In this directory, [Lemmas.Part13](Part13.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part10.lean](Part10.lean#L75) at line 75
+- $( k : \forall d \in H , \gamma \thinspace d \in H )$
 
-~~~lean
-theorem tamePartOfMap_holds : TamePartOfMap := by
-~~~
+- $( e : \forall d \in H , E \thinspace d = 0 )$
+
+- $( f : \mathbb{Z} [ X ] )$
+
+Here $\mathbf{N1}$ denotes `autPolynomialEnd`.
+
+The conclusion is
+
+$$
+\forall d \in H , \mathbf{N1} \thinspace \gamma \thinspace f \thinspace E \thinspace d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem autPolynomialEnd_apply_eq_zero
+    (k : ∀ d ∈ H, γ d ∈ H)
+    (e : ∀ d ∈ H, E d = 0)
+    (f : ℤ[X]) :
+    ∀ d ∈ H, autPolynomialEnd γ f E d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part12"]
+    m1["Part13"]
+    m2["Part14"]
+    m3["Part11"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lemmas.Part12](Part12.lean) · [Lemmas.Part13](Part13.lean) · [Lemmas.Part14](Part14.lean) · [Lemmas.Part11](Part11.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 9 | [Lemmas/Part01](Part01.lean) → [Main/Part02](../../Main/Part02.lean) |
 | Part13 | 6 | [Lemmas/Part01](Part01.lean) → [Lemmas/Part01](../../Part13/Lemmas/Part01.lean) |
 | Part24 | 4 | [Lemmas/Part02](Part02.lean) → [FirstLemmas/Part06](../../Part24/FirstLemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

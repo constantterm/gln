@@ -16,17 +16,48 @@ One exit from this directory is [ExactEventualTerms](ExactEventualTerms.lean), i
 
 [UniformModulus/ExactEventualTerms](ExactEventualTerms.lean) → [GeometricRank/Existence](../../../PiecesTheorem/StrongRank/GeometricRank/Existence.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ExactEventualTerms.lean](ExactEventualTerms.lean#L114) at line 114
+## Statement of `broad_mul`
 
-~~~lean
-theorem Job.eventually_polar {E : Products.Lat.Stage F.frame} {κ₀} (𝒮 : Settled (groundConsts f) κ₀ E) {h : Ends.Ready 𝒮.stage} {ν ν'} (J : Job h ν ν')
-~~~
+In this directory, [UniformModulus.UnitPoleReplacement](UnitPoleReplacement.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromFirstClause.lean](FromFirstClause.lean#L25) at line 25
+- $\lbrace w \thinspace D \thinspace E : P \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem judges [Nonempty ρ] (stock : S.B.AbsorbsExponent) (N₁ N₂ o M : ℕ) : Judges g S s ρ N₁ N₂ o M := fun J => by
-~~~
+- $\lbrace s \thinspace t \rbrace$
+
+The conclusion is
+
+$$
+Y . \mathsf{IsBroad} \thinspace w \thinspace t \to \mathsf{Limit} . \mathsf{IsConvex} \thinspace D \to E + w \le D \to s \in Y . \mathsf{all} . \mathsf{sec} \thinspace E \to t \cdot s \in Y . \mathsf{all} . \mathsf{sec} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem broad_mul
+    {w D E : P → ℝ}
+    {s t} :
+    Y.IsBroad w t → Limit.IsConvex D → E + w ≤ D → s ∈ Y.all.sec E → t * s ∈ Y.all.sec D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitelyManyTerms"]
+    m1["UnitPoleReplacement"]
+    m2["ExactEventualTerms"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniformModulus.InfinitelyManyTerms](InfinitelyManyTerms.lean) · [UniformModulus.UnitPoleReplacement](UnitPoleReplacement.lean) · [UniformModulus.ExactEventualTerms](ExactEventualTerms.lean) · [GeometricRank.Existence](../../../PiecesTheorem/StrongRank/GeometricRank/Existence.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 2 | [UniformModulus/ExactEventualTerms](ExactEventualTerms.lean) → [GeometricRank/Existence](../../../PiecesTheorem/StrongRank/GeometricRank/Existence.lean) |
 | Decision | 1 | [UniformModulus/SinglePole](SinglePole.lean) → [Decision/OneFunctionalPerTerm](../Decision/OneFunctionalPerTerm.lean) |
 | Summands | 1 | [UniformModulus/InfinitelyManyTerms](InfinitelyManyTerms.lean) → [Summands/Values](../Summands/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [WeightOneEigenvectors](WeightOneEigenvectors.le
 
 [Transfer/WeightOneEigenvectors](WeightOneEigenvectors.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOneEigenvectors.lean](WeightOneEigenvectors.lean#L14) at line 14
+## Statement of `cj_mul_eq_cj_cj₂`
 
-~~~lean
-theorem orthogonalWeightOneEigenvectors_of_traceFromLevel (hBAS : BasicProperties₂ p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotient p) (hLEV : LevelProperties p) (hQ : Q12_Cut p) (hconjStableSpace : …
-~~~
+In this directory, [Transfer.ConjugationInvariance](ConjugationInvariance.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L66) at line 66
+- $( \mathsf{hV} : V . \mathsf{Normal} )$
 
-~~~lean
-theorem traceFromLevel_of_openSubgroupsAreSurfaceGroups (hsurfaceSubgroups : OpenSubgroupSurfaceQuotient p) : TransferProperties p := by
-~~~
+- $( q \thinspace q^{\prime} : F )$
+
+- $( \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace p \thinspace \mathsf{hV} \thinspace ( q \cdot q^{\prime} ) \thinspace \varphi = \mathsf{cj} \thinspace p \thinspace \mathsf{hV} \thinspace q \thinspace ( \mathsf{cj} \thinspace p \thinspace \mathsf{hV} \thinspace q^{\prime} \thinspace \varphi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_mul_eq_cj_cj₂
+    (hV : V.Normal)
+    (q q' : F)
+    (φ : V → ℂ_[p]) :
+    cj p hV (q * q') φ = cj p hV q (cj p hV q' φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corestriction"]
+    m1["ConjugationInvariance"]
+    m2["IntegralEntries"]
+    m3["Basic"]
+    m4["Main"]
+    m5["RestrictionIndices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Corestriction](Corestriction.lean) · [Transfer.ConjugationInvariance](ConjugationInvariance.lean) · [NormBounds.IntegralEntries](../../SenOperatorBound/NormBounds/IntegralEntries.lean) · [SenOperatorExistence.Basic](../../SenOperatorOnFunctions/SenOperatorExistence/Basic.lean) · [Transfer.Main](Main.lean) · [Transfer.RestrictionIndices](RestrictionIndices.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [Transfer/WeightOneEigenvectors](WeightOneEigenvectors.lean) → [Transfer/WeightOneEigenvectors](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/Transfer/WeightOneEigenvectors.lean) |
 | AuxiliaryTheorems.lean | 2 | [Transfer/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | Main.lean | 1 | [Transfer/WeightOneEigenvectors](WeightOneEigenvectors.lean) → [InnerNilpotentPart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

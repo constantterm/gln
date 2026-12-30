@@ -16,17 +16,44 @@ One exit from this directory is [MarkedGroup](MarkedGroup.lean), imported by [Cl
 
 [OneCuspCover/MarkedGroup](MarkedGroup.lean) → [SenOperator/Existence](../../ClosedGroupsModuloCusps/SenOperator/Existence.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkedGroup.lean](MarkedGroup.lean#L11) at line 11
+## Statement of `goodOfJetsHodgeTate_holds_atEveryPrime`
 
-~~~lean
-theorem exists_one_cusp_marked_group_atEveryPrime : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CapEx_Cut_atEveryPrime p := by
-~~~
+In this directory, [OneCuspCover.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `ClosedSurfaceGroupGalois`, $\mathbf{N3}$ denotes `GoodOfJetsHodgeTateAtEveryPrime`.
 
-~~~lean
-theorem goodOfJetsHodgeTate_holds_atEveryPrime : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.GoodOfJetsHodgeTateAtEveryPrime p := fun _ c hT =>
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathsf{L0} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodOfJetsHodgeTate_holds_atEveryPrime :
+    AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.GoodOfJetsHodgeTateAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ClosedSurfaceGroups.OneCuspCover.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.OneCuspCover.Main"]
+    m2["JetStatements"]
+    m3["OneCusp"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OneCuspCover.Main](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspCover/Main.lean) · [OneCuspCover.Main](Main.lean) · [ClosedSurfaceGroups.JetStatements](../JetStatements.lean) · [CycleJets.OneCusp](../CycleJets/OneCusp.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CycleJets | 2 | [OneCuspCover/Main](Main.lean) → [CycleJets/OneCusp](../CycleJets/OneCusp.lean) |
 | ClosedGroupsModuloCusps | 1 | [OneCuspCover/MarkedGroup](MarkedGroup.lean) → [SenOperator/Existence](../../ClosedGroupsModuloCusps/SenOperator/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

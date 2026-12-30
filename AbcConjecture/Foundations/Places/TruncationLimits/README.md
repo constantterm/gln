@@ -16,17 +16,50 @@ One exit from this directory is [InfimaAndSuprema](InfimaAndSuprema.lean), impor
 
 [TruncationLimits/InfimaAndSuprema](InfimaAndSuprema.lean) → [ClosedSubobjects/Truncations](../ClosedSubobjects/Truncations.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfimaAndSuprema.lean](InfimaAndSuprema.lean#L113) at line 113
+## Statement of `pow_add_of_mem_L`
 
-~~~lean
-theorem mem_L_of_rel (hS : S ∈ T.C ι) (h : T.rel (T.o.pow ι) S ≠ ∞) : S ∈ T.L ι := by
-~~~
+In this directory, [TruncationLimits.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L89) at line 89
+- $( s \thinspace t : \mathbb{R} )$
 
-~~~lean
-theorem eq_of_window (hS : S ∈ T.C ι) (hS' : S' ∈ T.C ι) (h : ∀ φ : ℝ, T.win φ S = T.win φ S') : S = S' :=
-~~~
+- $( \mathsf{hS} : S \in T . L \thinspace \iota )$
+
+The conclusion is
+
+$$
+T . \mathsf{pw} \thinspace ( s + t ) \thinspace S = T . \mathsf{pw} \thinspace s \thinspace ( T . \mathsf{pw} \thinspace t \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_add_of_mem_L
+    (s t : ℝ)
+    (hS : S ∈ T.L ι) :
+    T.pw (s + t) S = T.pw s (T.pw t S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeLengthPower"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["InfimaAndSuprema"]
+    m4["TruncatedIndex<br/>Inequalities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DefinableSubmodules.RelativeLengthPower](../../Preliminaries/DefinableSubmodules/RelativeLengthPower.lean) · [TruncationLimits.Basic](Basic.lean) · [ClosedSubobjects.Defs](../ClosedSubobjects/Defs.lean) · [TruncationLimits.InfimaAndSuprema](InfimaAndSuprema.lean) · [Exact.TruncatedIndexInequalities](../../../NumberFields/Effective/Exact/TruncatedIndexInequalities.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSubobjects | 1 | [TruncationLimits/InfimaAndSuprema](InfimaAndSuprema.lean) → [ClosedSubobjects/Truncations](../ClosedSubobjects/Truncations.lean) |
 | NumberFields | 1 | [TruncationLimits/Basic](Basic.lean) → [Exact/TruncatedIndexInequalities](../../../NumberFields/Effective/Exact/TruncatedIndexInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

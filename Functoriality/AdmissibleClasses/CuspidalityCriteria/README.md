@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Functoriality/Al
 
 [CuspidalityCriteria/Main](Main.lean) → [AllFields/Frame](../../AllFields/Frame.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L124) at line 124
+## Statement of `tenCrit`
 
-~~~lean
-theorem cuspidalityCriterionFrame_admissible (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (j : ∀ (k k' : Fld) [NumberField k] [NumberField k'], _root_.SolubleTowers.Adm k → _root_.SolubleT…
-~~~
+In this directory, [CuspidalityCriteria.FiniteOrder](FiniteOrder.lean#L266) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `CuspidalityInputs`, $\mathbf{N2}$ denotes `AdmissibleTransfers`, $\mathbf{N3}$ denotes `TensorCuspidalityCriterion`.
 
-~~~lean
-theorem CuspidalityCriteria₃.admissible_compositum : _root_.TransferCuspidality.Ext fun F K _ _ _ _ _ => SO.Admissible K → ∀ (M : Type) [Field M] [NumberField M] [Algebra F M] (i j : K →ₐ[F] M),
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}_{2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tenCrit :
+    CuspidalityInputs → AdmissibleTransfers₂ → TensorCuspidalityCriterion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FiniteOrder"]
+    m2["Dihedral"]
+    m3["Archimedean"]
+    m4["GaloisTypes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalityCriteria.Basic](Basic.lean) · [CuspidalityCriteria.FiniteOrder](FiniteOrder.lean) · [CuspidalityCriteria.Dihedral](Dihedral.lean) · [ModelComparison.Archimedean](../../Statements/AutomorphicForms/ModelComparison/Archimedean.lean) · [CuspidalityCriteria.GaloisTypes](GaloisTypes.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [CuspidalityCriteria/Main](Main.lean) → [AllFields/CyclicSteps](../../AllFields/CyclicSteps.lean) |
 | ClassesOfFields | 1 | [CuspidalityCriteria/Main](Main.lean) → [ClassesOfFields/ExactTransferClass](../../ClassesOfFields/ExactTransferClass.lean) |
 | SolubleCase | 1 | [CuspidalityCriteria/Basic](Basic.lean) → [SolubleCase/Part08](../SolubleCase/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

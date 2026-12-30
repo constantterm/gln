@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/KummerRel
 
 [OpenSubgroupField/Main](Main.lean) → [KummerRelation/PrincipalDivisors](../KummerRelation/PrincipalDivisors.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `constantFieldExtension_le_fixedField`
 
-~~~lean
-theorem tFunLeaf : TFunLeaf := by
-~~~
+In this directory, [OpenSubgroupField.FiniteDimensional](FiniteDimensional.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [DivisorDegree.lean](DivisorDegree.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `constantFieldExtension`, $\mathbf{N2}$ denotes `FixedFieldInfDelta`.
 
-~~~lean
-theorem tGen_deg : ∀ (k F : Type) [Field k] [Field F] [Algebra k F], IsAlgClosed k →
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \mathsf{ka} \thinspace K \thinspace l \le \mathbf{N2} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantFieldExtension_le_fixedField :
+    constantFieldExtension₂ ka K l ≤ FixedFieldInfDelta H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic"]
+    m1["FiniteDimensional"]
+    m2["Basic"]
+    m3["Galois"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenSubgroupField.Algebraic](Algebraic.lean) · [OpenSubgroupField.FiniteDimensional](FiniteDimensional.lean) · [FunctionFieldTower.Basic](../FunctionFieldTower/Basic.lean) · [KummerRelation.Galois](../../FieldTheory/KummerRelation/Galois.lean) · [OpenSubgroupField.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtensionGenus | 1 | [OpenSubgroupField/DivisorDegree](DivisorDegree.lean) → [ConstantExtensionGenus/DivisorPullback](../ConstantExtensionGenus/DivisorPullback.lean) |
 | FunctionFieldTower | 1 | [OpenSubgroupField/DivisorProperties](DivisorProperties.lean) → [FunctionFieldTower/PicardTorsion](../FunctionFieldTower/PicardTorsion.lean) |
 | FundamentalGroups | 1 | [OpenSubgroupField/DivisorProperties](DivisorProperties.lean) → [GeometricInertia/TrivialResidueAction](../../FundamentalGroups/GeometricInertia/TrivialResidueAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [CellFiltration](CellFiltration.lean), imported 
 
 [IwahoriFaces/CellFiltration](CellFiltration.lean) → [IwahoriLevel/GaloisStatements](../../AutomorphicForms/IwahoriLevel/GaloisStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellFiltration.lean](CellFiltration.lean#L1390) at line 1390
+## Statement of `cS_mem`
 
-~~~lean
-theorem lev_den [IsCMField F] (p : ℕ) [Fact p.Prime] (n : ℕ) (S : Finset (Pl F)) (hp : UnitaryTraceFormula.ovP F p ⊆ S)
-~~~
+In this directory, [IwahoriFaces.UnipotentConjugates](UnipotentConjugates.lean#L675) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentConjugates.lean](UnipotentConjugates.lean#L2023) at line 2023
+- $( i : \mathsf{Fin} \thinspace ( \mathsf{cellCount} \thinspace a \thinspace b ) )$
 
-~~~lean
-theorem parKillI : ParKillI := parKillI_of faceKillF parabolicCellDescent₂ (satI_of_iwahoriCellAction (iwahoriCellAction_of locGeo locCos))
-~~~
+- $( x : \mathsf{Fin} \thinspace ( a + b ) )$
+
+The conclusion is
+
+$$
+x \in \mathsf{cA} \thinspace a \thinspace b \thinspace i \leftrightarrow ( \mathsf{cS} \thinspace a \thinspace b \thinspace i \thinspace x : \mathbb{N} ) \lt a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cS_mem
+    (i : Fin (cellCount a b))
+    (x : Fin (a + b)) :
+    x ∈ cA a b i ↔ (cS a b i x : ℕ) < a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellFiltration"]
+    m1["UnipotentConjugates"]
+    m2["IwahoriOperators"]
+    m3["MemLp"]
+    m4["LeviWeylGroup"]
+    m5["DiagonalElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriFaces.CellFiltration](CellFiltration.lean) · [IwahoriFaces.UnipotentConjugates](UnipotentConjugates.lean) · [IwahoriFaces.IwahoriOperators](IwahoriOperators.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [IwahoriBruhat.LeviWeylGroup](../IwahoriBruhat/LeviWeylGroup.lean) · [IwahoriBruhat.DiagonalElements](../IwahoriBruhat/DiagonalElements.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriBruhat | 2 | [IwahoriFaces/UnipotentConjugates](UnipotentConjugates.lean) → [IwahoriBruhat/DiagonalElements](../IwahoriBruhat/DiagonalElements.lean) |
 | GaloisRepresentations | 1 | [IwahoriFaces/CellFiltration](CellFiltration.lean) → [DegreeShifting/SkewMatrixMultiple](../../GaloisRepresentations/DegreeShifting/SkewMatrixMultiple.lean) |
 | RepresentationTheory | 1 | [IwahoriFaces/CellFiltration](CellFiltration.lean) → [Weights/KroneckerProducts](../../RepresentationTheory/Weights/KroneckerProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

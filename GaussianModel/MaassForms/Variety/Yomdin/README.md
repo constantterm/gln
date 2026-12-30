@@ -16,17 +16,52 @@ One exit from this directory is [Cuts](Cuts.lean), imported by [AllRanks/Countin
 
 [Yomdin/Cuts](Cuts.lean) → [CountingFunctions/LegIncrement](../../../AllRanks/CountingFunctions/LegIncrement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cuts.lean](Cuts.lean#L108) at line 108
+## Statement of `div_add_two_lt_div_add_one_for_price`
 
-~~~lean
-theorem Moved.cuts (r : k.Rich) (v : V.Over k F) (e : h.Even V D t η) (D0 : 0 < D) (t0 : 0 ≤ t) (η0 : 0 ≤ η) (Λ0 : 0 < Λ) (ν0 : 0 ≤ ν)
-~~~
+In this directory, [Yomdin.Cuts](Cuts.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layers.lean](Layers.lean#L144) at line 144
+- $( p : 0 \lt \Lambda )$
 
-~~~lean
-theorem steps {ι : Type} (s : Finset ι) (g : ∀ M, IsSuperadditive k F fun X => G (X * M)) (r : k.Rich) (f : Fine A ε η L)
-~~~
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\Lambda / ( l + 2 ) \lt \Lambda / ( l + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_add_two_lt_div_add_one_for_price
+    (p : 0 < Λ)
+    (l : ℕ) :
+    Λ / (l + 2) < Λ / (l + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Potential"]
+    m1["Cuts"]
+    m2["SystemHeight"]
+    m3["Basic"]
+    m4["Layers"]
+    m5["LegIncrement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Yomdin.Potential](Potential.lean) · [Yomdin.Cuts](Cuts.lean) · [Degree.SystemHeight](../Degree/SystemHeight.lean) · [Hull.Basic](../Hull/Basic.lean) · [Yomdin.Layers](Layers.lean) · [CountingFunctions.LegIncrement](../../../AllRanks/CountingFunctions/LegIncrement.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableHull | 3 | [Yomdin/Main](Main.lean) → [StableHull/Existence](../StableHull/Existence.lean) |
 | AllRanks | 1 | [Yomdin/Cuts](Cuts.lean) → [CountingFunctions/LegIncrement](../../../AllRanks/CountingFunctions/LegIncrement.lean) |
 | Cut | 1 | [Yomdin/Main](Main.lean) → [Cut/Existence](../Cut/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [CuspSeparationLemmas](CuspSeparationLemmas.lean
 
 [ModulesAndCusps/CuspSeparationLemmas](CuspSeparationLemmas.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspSeparationLemmas.lean](CuspSeparationLemmas.lean#L60) at line 60
+## Statement of `module_ab_one_atEveryPrime`
 
-~~~lean
-theorem exists_mem_cusp_group_form_apply_eq_atEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {W : Subgroup X.F} {N : ℕ} {ci : Fin N → Fin X.n}
-~~~
+In this directory, [ModulesAndCusps.LatticeMapFromKernels](LatticeMapFromKernels.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelChains.lean](KernelChains.lean#L37) at line 37
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem chainOpenNormalCofinal_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : ChainOpenNormalCofinalAtEveryPrime p := by
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+M . \mathsf{ab} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem module_ab_one_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X) :
+    M.ab 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.ModulesAndCusps.LatticeMapFromKernels"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.ModulesAndCusps.LatticeMapFromKernels"]
+    m2["AdditiveFunctionForm"]
+    m3["LatticeKillingCusp"]
+    m4["CrossedProducts.Notation"]
+    m5["NonsplitLocal<br/>Theorem.Notation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModulesAndCusps.LatticeMapFromKernels](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/ModulesAndCusps/LatticeMapFromKernels.lean) · [ModulesAndCusps.LatticeMapFromKernels](LatticeMapFromKernels.lean) · [CuspGroups.AdditiveFunctionForm](../../TowersToLine/CuspGroups/AdditiveFunctionForm.lean) · [ModulesAndCusps.LatticeKillingCusp](LatticeKillingCusp.lean) · [CrossedProducts.Notation](../../WeakMarkings/CrossedProducts/Notation.lean) · [NonsplitLocalTheorem.Notation](../../NonsplitLocalTheorem/Notation.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 3 | [ModulesAndCusps/CuspSeparationLemmas](CuspSeparationLemmas.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 3 | [ModulesAndCusps/CuspSeparationLemmas](CuspSeparationLemmas.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
 | Multiplicities | 1 | [ModulesAndCusps/KernelChains](KernelChains.lean) → [Multiplicities/ChainStep](../Multiplicities/ChainStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

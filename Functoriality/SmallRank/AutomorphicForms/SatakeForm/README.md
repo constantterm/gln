@@ -16,17 +16,54 @@ One exit from this directory is [UnramifiedParameters](UnramifiedParameters.lean
 
 [SatakeForm/UnramifiedParameters](UnramifiedParameters.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedParameters.lean](UnramifiedParameters.lean#L9) at line 9
+## Statement of `two_mul_re_int_of_mem_pz_resRC`
 
-~~~lean
-theorem parU : UnramifiedParameterSatakeMatch := fun k _ π v => by
-~~~
+In this directory, [SatakeForm.TemperedParameters](TemperedParameters.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedRestriction.lean](UnramifiedRestriction.lean#L62) at line 62
+- $\lbrace \varphi : \mathsf{Multiset} \thinspace ( \mathbf{N1} . \mathsf{RI} \times \mathbb{R} ) \rbrace$
 
-~~~lean
-theorem unramifiedParameterRestriction_holds : UnramifiedParameterRestriction₂ := fun _ _ _ _ _ h hi w => ⟨UnramifiedParameterRestriction.over_w h hi w, UnramifiedParameterRestriction.main h hi w⟩
-~~~
+- $( h : \forall a \in \varphi , a . 2 = 0 )$
+
+Here $\mathbf{N1}$ denotes `SymmetricPowerDeduction`, $\mathbf{N2}$ denotes `restrictRealParameterToComplex`.
+
+The conclusion is
+
+$$
+\forall z \in \mathsf{pz} \thinspace ( \mathbf{N2} \thinspace \varphi ) , \exists m : \mathbb{Z} , 2 \cdot z . \mathsf{re} = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_re_int_of_mem_pz_resRC
+    {φ : Multiset (SymmetricPowerDeduction.RI × ℝ)}
+    (h : ∀ a ∈ φ, a.2 = 0) :
+    ∀ z ∈ pz (restrictRealParameterToComplex φ), ∃ m : ℤ, 2 * z.re = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterAlgebra"]
+    m1["TemperedParameters"]
+    m2["SegmentParameters"]
+    m3["SatakeForm"]
+    m4["Clauses"]
+    m5["Converse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymmetricPowerDeduction.ParameterAlgebra](../SymmetricPowerDeduction/ParameterAlgebra.lean) · [SatakeForm.TemperedParameters](TemperedParameters.lean) · [TotallyRealFunctoriality.SegmentParameters](../TotallyRealFunctoriality/SegmentParameters.lean) · [CuspForms.SatakeForm](../../Statements/CuspForms/SatakeForm.lean) · [SatakeForm.Clauses](Clauses.lean) · [JacquetExponents.Converse](../../PadicGroups/JacquetExponents/Converse.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [SatakeForm/Clauses](Clauses.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) |
 | LFunctions | 4 | [SatakeForm/TemperedParameters](TemperedParameters.lean) → [Asai/TemperedProducts](../../LFunctions/Asai/TemperedProducts.lean) |
 | Results | 4 | [SatakeForm/Clauses](Clauses.lean) → [Eigenforms/TemperedBounds](../../../../Results/Clauses/AutomorphicForms/Eigenforms/TemperedBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

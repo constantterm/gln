@@ -16,17 +16,47 @@ One exit from this directory is [HolomorphicClosure](HolomorphicClosure.lean), i
 
 [EigensectionIsomorphism/HolomorphicClosure](HolomorphicClosure.lean) → [ConstantTrace/Main](../../ClosedSurfaceGroups/ConstantTrace/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HolomorphicClosure.lean](HolomorphicClosure.lean#L40) at line 40
+## Statement of `comparisonMap_sub`
 
-~~~lean
-theorem holomorphicClosure_mem_KK_iff (hC : HolClosedUnderOps β) (hL : Lin io β) (T : Matrix (Fin R) (Fin R) (PowerSeries CC))
-~~~
+In this directory, [EigensectionIsomorphism.ComparisonMap](ComparisonMap.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( w \thinspace w^{\prime} : \mathsf{Fin} \thinspace R^{\prime} \to \mathsf{PowerSeries} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem kernelClassesInvariant_of_iso_of_fox : FunAuxiliaryStatement p → ClassesOfPoint p → Iso_Cut p → Fox_Cut p → KernelClassesInvariant p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{iz} \Phi \thinspace \Psi \thinspace ( w - w^{\prime} ) = \mathsf{iz} \Phi \thinspace \Psi \thinspace w - \mathsf{iz} \Phi \thinspace \Psi \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comparisonMap_sub
+    (w w' : Fin R' → PowerSeries CC) :
+    izΦ Ψ (w - w') = izΦ Ψ w - izΦ Ψ w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicClosure"]
+    m1["ComparisonMap"]
+    m2["Injective"]
+    m3["Main"]
+    m4["Surjective"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EigensectionIsomorphism.HolomorphicClosure](HolomorphicClosure.lean) · [EigensectionIsomorphism.ComparisonMap](ComparisonMap.lean) · [EigensectionIsomorphism.Injective](Injective.lean) · [ConstantTrace.Main](../../ClosedSurfaceGroups/ConstantTrace/Main.lean) · [EigensectionIsomorphism.Surjective](Surjective.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [EigensectionIsomorphism/HolomorphicClosure](HolomorphicClosure.lean) → [ConstantTrace/Main](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantTrace/Main.lean) |
 | AtEveryPrime | 1 | [EigensectionIsomorphism/Main](Main.lean) → [EigensectionIsomorphism/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EigensectionIsomorphism/Main.lean) |
 | ClosedSurfaceGroups | 1 | [EigensectionIsomorphism/HolomorphicClosure](HolomorphicClosure.lean) → [ConstantTrace/Main](../../ClosedSurfaceGroups/ConstantTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

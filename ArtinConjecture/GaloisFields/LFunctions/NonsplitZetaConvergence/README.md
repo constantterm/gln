@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitZetaConvergence/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `val_eN_inr`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yConv_holds : ArtinGalois.EllipticWhittakerLocal.YConv := ArtinGaloisProofs.a5y_conv.main
-~~~
+In this directory, [NonsplitZetaConvergence.SupportBound](SupportBound.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportBound.lean](SupportBound.lean#L151) at line 151
+- $( i : \mathsf{Fin} \thinspace ( n - r ) )$
 
-~~~lean
-theorem supp_le {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ} (hΦ : Q.Test ω Φ) (hr : r ≤ n)
-~~~
+The conclusion is
+
+$$
+( \mathsf{eN} \thinspace h \thinspace ( . \mathsf{inr} \thinspace i ) ) . \mathsf{val} = r + i . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eN_inr
+    (i : Fin (n - r)) :
+    (eN h (.inr i)).val = r + i.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxMeasure"]
+    m1["SupportBound"]
+    m2["ProperSection"]
+    m3["IntegrandBound"]
+    m4["NonsplitOrbitalConvergence.<br/>IntegrableOfProper"]
+    m5["NonsplitJointConvergence.<br/>IntegrableOfProper"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonsplitZetaConvergence.BoxMeasure](BoxMeasure.lean) · [NonsplitZetaConvergence.SupportBound](SupportBound.lean) · [LatticeAverages.ProperSection](../LatticeAverages/ProperSection.lean) · [NonsplitZetaConvergence.IntegrandBound](IntegrandBound.lean) · [NonsplitOrbitalConvergence.IntegrableOfProper](../../TraceFormula/NonsplitOrbitalConvergence/IntegrableOfProper.lean) · [NonsplitJointConvergence.IntegrableOfProper](../../TraceFormula/NonsplitJointConvergence/IntegrableOfProper.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 5 | [NonsplitZetaConvergence/SupportBound](SupportBound.lean) → [NonsplitOrbitalConvergence/IntegrableOfProper](../../TraceFormula/NonsplitOrbitalConvergence/IntegrableOfProper.lean) |
 | SolubleLayers | 1 | [NonsplitZetaConvergence/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

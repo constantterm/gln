@@ -16,17 +16,55 @@ One exit from this directory is [OpenSubgroupCusps](OpenSubgroupCusps.lean), imp
 
 [ProPQuotientSignature/OpenSubgroupCusps](OpenSubgroupCusps.lean) → [SurfaceGroupStructure/CuspCharacters](../../CurveGroupPresentation/SurfaceGroupStructure/CuspCharacters.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupCusps.lean](OpenSubgroupCusps.lean#L54) at line 54
+## Statement of `cu_mul_eq_conj`
 
-~~~lean
-theorem cuspElement_quotientKernel_eq_conj {p : ℕ} [Fact p.Prime] (hU : IsOpen (U : Set F)) {n1 : ℕ} {cb : Fin n1 → Fin n} {tb : Fin n1 → F}
-~~~
+In this directory, [ProPQuotientSignature.OpenSubgroupCusps](OpenSubgroupCusps.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace U^{\prime} : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem openSubgroupProPQuotientType_of_markingTheorem (hF : Fr_Cut) (hUp : Up_Cut) (hR : Rank_Cut) (hV : Val_Cut) (hCup : CupProductNondegenerate p) (hMk : MarkingTheorem p) :
-~~~
+- $( s \thinspace t \thinspace z : F )$
+
+- $( h : \forall i : \mathbb{Z} , s \cdot ( t \cdot z \cdot t^{-1} )^{i} \cdot s^{-1} \in U^{\prime} \leftrightarrow ( t \cdot z \cdot t^{-1} )^{i} \in U )$
+
+The conclusion is
+
+$$
+\mathsf{cu} \thinspace U^{\prime} \thinspace ( s \cdot t ) \thinspace z = s \cdot \mathsf{cu} \thinspace U \thinspace t \thinspace z \cdot s^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cu_mul_eq_conj
+    {U' : Subgroup F}
+    (s t z : F)
+    (h : ∀ i : ℤ, s * (t * z * t⁻¹) ^ i * s⁻¹ ∈ U' ↔ (t * z * t⁻¹) ^ i ∈ U) :
+    cu U' (s * t) z = s * cu U t z * s⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupCharacters"]
+    m1["OpenSubgroupCusps"]
+    m2["CuspGroupsModKernel"]
+    m3["Main"]
+    m4["CuspCharacters"]
+    m5["CoveringFlagsCusps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerTheory.OpenSubgroupCharacters](../../ProPCurveGroup/KummerTheory/OpenSubgroupCharacters.lean) · [ProPQuotientSignature.OpenSubgroupCusps](OpenSubgroupCusps.lean) · [Malnormality.CuspGroupsModKernel](../Malnormality/CuspGroupsModKernel.lean) · [ProPQuotientSignature.Main](Main.lean) · [SurfaceGroupStructure.CuspCharacters](../../CurveGroupPresentation/SurfaceGroupStructure/CuspCharacters.lean) · [WeightCondition.CoveringFlagsCusps](../../NodalDataProfiniteIntegers/WeightCondition/CoveringFlagsCusps.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 1 | [ProPQuotientSignature/OpenSubgroupCusps](OpenSubgroupCusps.lean) → [SurfaceGroupStructure/CuspCharacters](../../CurveGroupPresentation/SurfaceGroupStructure/CuspCharacters.lean) |
 | IntermediateTheorems.lean | 1 | [ProPQuotientSignature/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | NodalDataProfiniteIntegers | 1 | [ProPQuotientSignature/OpenSubgroupCusps](OpenSubgroupCusps.lean) → [WeightCondition/CoveringFlagsCusps](../../NodalDataProfiniteIntegers/WeightCondition/CoveringFlagsCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

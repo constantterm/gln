@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Heart/Mai
 
 [Complexes/Main](Main.lean) → [Heart/Main](../Main.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_add_single`
 
-~~~lean
-theorem Pencils.exists_complexes (h : 1 ≤ D) : ∃ C ≥ 0, ∀ E : Graded R.sec D, E.Regular R.x → Nonempty (Complexes R E C) := by
-~~~
+In this directory, [Complexes.RegularComplexes](RegularComplexes.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( h : 0 \lt c \thinspace k )$
 
-~~~lean
-structure Lines.IsModule {C : Type} [Triangles C] [AddAction (ι → ℤ) C] (𝓛 : Lines C ι) (D : ι → ℕ) (Y : (ι → ℕ) → C) (r : (ι → ℕ) → ℝ) (ε : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists b \lt c , b + \mathsf{Pi} . \mathsf{single} \thinspace k \thinspace 1 = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_single
+    (h : 0 < c k) :
+    ∃ b < c, b + Pi.single k 1 = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cones"]
+    m1["RegularComplexes"]
+    m2["Resolution"]
+    m3["Basic"]
+    m4["InverseTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Complexes.Cones](Cones.lean) · [Complexes.RegularComplexes](RegularComplexes.lean) · [Complexes.Resolution](Resolution.lean) · [Ranks.Basic](../Ranks/Basic.lean) · [Complexes.InverseTwist](InverseTwist.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Complexes/Main](Main.lean) → [Heart/Main](../Main.lean) |
 | NearlyRegularModules.lean | 1 | [Complexes/Defs](Defs.lean) → [Heart/NearlyRegularModules](../NearlyRegularModules.lean) |
 | SteinbergForms | 1 | [AbelianModel/Subquotients](AbelianModel/Subquotients.lean) → [Amalgam/Subquotients](../../../../../SteinbergForms/Lifting/Amalgam/Subquotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

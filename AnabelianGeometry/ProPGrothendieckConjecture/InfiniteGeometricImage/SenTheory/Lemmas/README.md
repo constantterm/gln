@@ -16,17 +16,53 @@ One exit from this directory is [Part06](Part06.lean), imported by [Part11/Lemma
 
 [Lemmas/Part06](Part06.lean) → [Lemmas/Part26](../../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L45) at line 45
+## Statement of `z_fr`
 
-~~~lean
-theorem d0_em {hv : IsNonarchimedean v} (hc : ∀ c : Qb p, v (algebraMap _ F c) = ‖c‖) (hG : ∀ c : Qb p, v (s - algebraMap _ _ c) = max 1 ‖c‖) {z : abvIntegerSubring hv} {f : (subfieldValuationIntegers h…
-~~~
+In this directory, [Lemmas.Part21](Part21.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part16.lean](Part16.lean#L144) at line 144
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem senTheory_third_statement_of_variant (sf : SPf) (rg : FieldIndependentFormsConstant) : InertiaActsAlikeAtAllPoints := by
-~~~
+- $( m : a \in L )$
+
+- $( l : w \thinspace a \le 1 )$
+
+The conclusion is
+
+$$
+\exists b \in W . A , w \thinspace b = 1 \land a \cdot b \in W . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z_fr
+    {a}
+    (m : a ∈ L)
+    (l : w a ≤ 1) :
+    ∃ b ∈ W.A, w b = 1 ∧ a * b ∈ W.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part20"]
+    m1["Part21"]
+    m2["Part23"]
+    m3["Part18"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part20](Part20.lean) · [Lemmas.Part21](Part21.lean) · [Section02.Part23](../../../Curves/LemmasTwenty/Section02/Part23.lean) · [Section02.Part18](../../../Curves/LemmasTwenty/Section02/Part18.lean) · [Lemmas.Part07](Part07.lean)
 
 ## Files here
 
@@ -79,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Lemmas/Part01](Part01.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | CurvesOverTowers | 1 | [Lemmas/Part15](Part15.lean) → [ClassesWithoutForms/Lemmas](../../../CurvesOverTowers/GraphsAndZeros/ClassesWithoutForms/Lemmas.lean) |
 | LemmasTwo | 1 | [Lemmas/Part06](Part06.lean) → [Lemmas/Part26](../../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

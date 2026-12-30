@@ -16,17 +16,47 @@ One exit from this directory is [FactorSteps/BothFactors](FactorSteps/BothFactor
 
 [FactorSteps/BothFactors](FactorSteps/BothFactors.lean) → [MainTheorem/TorsionBound](../../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FactorSteps/BothFactors.lean](FactorSteps/BothFactors.lean#L140) at line 140
+## Statement of `le_span₀`
 
-~~~lean
-theorem HasSteps.hasBlurs (steps : HasSteps G) (five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => Short.HasFive w) : ∀ᶠ C : Choices G in Main.choices G, ∀ᶠ A in atlases C.toScene,
-~~~
+In this directory, [Square.RelativeRows](RelativeRows.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( s : \mathsf{Finset} \thinspace ( P \to \mathbb{R} ) )$
 
-~~~lean
-theorem hasSteps (G : Main.Given) : HasSteps G := HasStep.hasSteps fun _ _ _ _ _ _ _ _ D rich alone slack =>
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{span}_{0} \thinspace \mathsf{id} \thinspace s \land \forall u \in s , u \le \mathsf{span}_{0} \thinspace \mathsf{id} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_span₀
+    (s : Finset (P → ℝ)) :
+    0 ≤ span₀ id s ∧ ∀ u ∈ s, u ≤ span₀ id s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeFreeness"]
+    m1["RelativeRows"]
+    m2["ThetaHalves"]
+    m3["ShallowHalf"]
+    m4["SharpFreeModules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Square.RelativeFreeness](RelativeFreeness.lean) · [Square.RelativeRows](RelativeRows.lean) · [Square.ThetaHalves](ThetaHalves.lean) · [Square.ShallowHalf](ShallowHalf.lean) · [Square.SharpFreeModules](SharpFreeModules.lean)
 
 ## Subdirectories
 
@@ -103,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 3 | [FactorSteps/BothFactors](FactorSteps/BothFactors.lean) → [SheafSequences/ComparisonHypotheses](../../LongSheaves/SheafSequences/ComparisonHypotheses.lean) |
 | MainTheorem | 2 | [FactorSteps/BothFactors](FactorSteps/BothFactors.lean) → [MainTheorem/TorsionBound](../../../MainTheorem/TorsionBound.lean) |
 | PiecesTheorem | 1 | [HalvesExistence/BigPolytope](HalvesExistence/BigPolytope.lean) → [Terms/PolesAndLegs](../../../PiecesTheorem/Terms/PolesAndLegs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

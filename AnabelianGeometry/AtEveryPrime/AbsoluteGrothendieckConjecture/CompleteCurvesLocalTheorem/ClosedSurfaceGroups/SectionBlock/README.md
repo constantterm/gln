@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [SectionBlock/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `apply_sub_eq_neg_beta_ab_of_fixes_atEveryPrime`
 
-~~~lean
-theorem exists_block_of_section_atEveryPrime (p : ℕ) [Fact p.Prime] : Pt_Of_atEveryPrime p := fun h => point_of_kernelEigensectionExists_atEveryPrime (W71.etaExistsUnique_holds₂ p) h.cl (kernelEigensect…
-~~~
+In this directory, [SectionBlock.CocycleModuloCusps](CocycleModuloCusps.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HiggsEquation.lean](HiggsEquation.lean#L111) at line 111
+- $( \delta : z . G . \mathsf{De} )$
 
-~~~lean
-theorem dd_higgs_component_eq_zero₂_atEveryPrime (hdd : ∀ v ∈ M.up.V, dd z.β M.δ (fun r => onZ z.G.io z.β (M.D v r)) = es (z.β (M.ab (X.pr v))) - 1)
-~~~
+- $( \mathsf{h0} : \delta . 1 \thinspace \mathsf{x0} = \mathsf{x0} )$
+
+The conclusion is
+
+$$
+\delta . 1 \thinspace x - x = - z . \beta \thinspace ( M . \mathsf{ab} \thinspace ( \mathsf{cc} \thinspace \delta . 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_sub_eq_neg_beta_ab_of_fixes_atEveryPrime
+    (δ : z.G.De)
+    (h0 : δ.1 x0 = x0) :
+    δ.1 x - x = -z.β (M.ab (cc δ.1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsOfWeight"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.SectionBlock.CocycleModuloCusps"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.SectionBlock.CocycleModuloCusps"]
+    m3["VanishingHiggsComponents"]
+    m4["HiggsEquation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SectionBlock.FormsOfWeight](FormsOfWeight.lean) · [SectionBlock.CocycleModuloCusps](CocycleModuloCusps.lean) · [SectionBlock.CocycleModuloCusps](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/SectionBlock/CocycleModuloCusps.lean) · [SectionBlock.VanishingHiggsComponents](VanishingHiggsComponents.lean) · [SectionBlock.HiggsEquation](HiggsEquation.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 3 | [SectionBlock/HiggsEquation](HiggsEquation.lean) → [AbelRelation/SectionBlock](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/SectionBlock.lean) |
 | Main.lean | 1 | [SectionBlock/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

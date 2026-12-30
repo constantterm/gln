@@ -16,17 +16,49 @@ One exit from this directory is [EmbeddingCount](EmbeddingCount.lean), imported 
 
 [RamifiedEmbeddingCount/EmbeddingCount](EmbeddingCount.lean) → [AuxiliaryFields/RamifiedEmbeddingCount](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedEmbeddingCount.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingCount.lean](EmbeddingCount.lean#L37) at line 37
+## Statement of `pi0_small`
 
-~~~lean
-theorem agree_U {𝒦 U K' E' : PadicCoeffField p} (hKU : 𝒦 ≤ U) (hUK : U ≤ K')
-~~~
+In a related module on the import path, [PeriodRings.AinfWithCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfWithCoefficients.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerDigitResidueDegree.lean](TeichmullerDigitResidueDegree.lean#L139) at line 139
+- $\lbrace x : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem card_components_fibre {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (hEE : E ≤ E')
-~~~
+The conclusion is
+
+$$
+\mathsf{pi0} \thinspace p \thinspace x = 0 \leftrightarrow \mathsf{nF} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi0_small
+    {x : Fl p} :
+    pi0 p x = 0 ↔ nF x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AinfWithCoefficients"]
+    m1["EmbeddingCount"]
+    m2["Frame"]
+    m3["RamifiedEmbeddingCount"]
+    m4["AinfCompleteness"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[PeriodRings.AinfWithCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfWithCoefficients.lean) · [RamifiedEmbeddingCount.EmbeddingCount](EmbeddingCount.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [AuxiliaryFields.RamifiedEmbeddingCount](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedEmbeddingCount.lean) · [PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean) · [PotentialDiagonalisability.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Statements.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [RamifiedEmbeddingCount/EmbeddingCount](EmbeddingCount.lean) → [AuxiliaryFields/RamifiedEmbeddingCount](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedEmbeddingCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [EtaSmallPlaces](EtaSmallPlaces.lean), imported 
 
 [AxisWeight/EtaSmallPlaces](EtaSmallPlaces.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaSmallPlaces.lean](EtaSmallPlaces.lean#L7) at line 7
+## Statement of `mem_gal_kF_iff_mem_and_mem`
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterHodgeTateWeights.etaSmall_holds : ArtinGalois.Fam.CharacterHodgeTateWeights.EtaSmall := by
-~~~
+In this directory, [AxisWeight.SmallEmbeddings](SmallEmbeddings.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallEmbeddings.lean](SmallEmbeddings.lean#L194) at line 194
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterHodgeTateWeights.rotationMovesCorrectedWeights_holds : ArtinGalois.Fam.CharacterHodgeTateWeights.RotationMovesCorrectedWeights := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace D . \mathsf{kF} \leftrightarrow g \in \mathsf{Gal} \thinspace B . E \land g \in \mathsf{Gal} \thinspace D . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_kF_iff_mem_and_mem
+    {g : AbsGaloisRat} :
+    g ∈ Gal D.kF ↔ g ∈ Gal B.E ∧ g ∈ Gal D.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SmallEmbeddings"]
+    m2["TotallyComplexComposite"]
+    m3["InfiniteOrderQuotients"]
+    m4["FirstConclusion"]
+    m5["HypothesisFreePart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AxisWeight.Statements](Statements.lean) · [AxisWeight.SmallEmbeddings](SmallEmbeddings.lean) · [UnitImage.TotallyComplexComposite](../../ClassFieldTheory/UnitImage/TotallyComplexComposite.lean) · [DihedralInduction.InfiniteOrderQuotients](../../GaloisRepresentations/DihedralInduction/InfiniteOrderQuotients.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [HidaFamilies.HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArithmeticCharacters | 1 | [AxisWeight/HodgeTateWeight](HodgeTateWeight.lean) → [ArithmeticCharacters/InducingEmbedding](../ArithmeticCharacters/InducingEmbedding.lean) |
 | ClassFieldTheory | 1 | [AxisWeight/SmallEmbeddings](SmallEmbeddings.lean) → [ConjugateFrobenius/SelfConjugatePrimes](../../ClassFieldTheory/ConjugateFrobenius/SelfConjugatePrimes.lean) |
 | GaloisRepresentations | 1 | [AxisWeight/NormOneUnits](NormOneUnits.lean) → [LocalGlobalCompatibility/RestrictionAboveP](../../GaloisRepresentations/LocalGlobalCompatibility/RestrictionAboveP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

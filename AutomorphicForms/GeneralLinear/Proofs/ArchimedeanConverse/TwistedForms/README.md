@@ -16,17 +16,53 @@ One exit from this directory is [ArchimedeanParameters](ArchimedeanParameters.le
 
 [TwistedForms/ArchimedeanParameters](ArchimedeanParameters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArchimedeanParameters.lean](ArchimedeanParameters.lean#L23) at line 23
+## Statement of `poleCount_realShift`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.ParameterListTensorRules → ArchimedeanParameters.St_vec → ArchimedeanParameters.St_cs → ArchimedeanModels.PrincipalSeriesModelExists → ExponentsAtInfinityAddi…
-~~~
+In this directory, [TwistedForms.TwistClasses](TwistClasses.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterTwist.lean](CharacterTwist.lean#L13) at line 13
+- $( a : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → TwistsAndConjugates.UniformiserAndDetCompatibility → NumberFieldPlaces.St_q1 → GodementJacquet.RealPlaceAdelicEmbedding → ArchimedeanRankin…
-~~~
+- $( y : \mathbb{R} )$
+
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{pc} \thinspace ( \mathsf{shR} \thinspace a \thinspace y ) \thinspace s = \mathsf{pc} \thinspace a \thinspace ( s - y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poleCount_realShift
+    (a : Multiset (ℤ × ℂ))
+    (y : ℝ)
+    (s : ℂ) :
+    pc (shR a y) s = pc a (s - y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealPlacePoles"]
+    m1["TwistClasses"]
+    m2["Eigenform"]
+    m3["PoleCountTwist"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanConverse.RealPlacePoles](../../../ArchimedeanConverse/RealPlacePoles.lean) · [TwistedForms.TwistClasses](TwistClasses.lean) · [PoleOrders.Eigenform](../PoleOrders/Eigenform.lean) · [PoleOrders.PoleCountTwist](../PoleOrders/PoleCountTwist.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [TwistedForms/ArchimedeanParameters](ArchimedeanParameters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

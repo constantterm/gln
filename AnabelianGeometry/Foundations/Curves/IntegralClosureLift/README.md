@@ -16,17 +16,49 @@ One exit from this directory is [Subalgebra](Subalgebra.lean), imported by [Curv
 
 [IntegralClosureLift/Subalgebra](Subalgebra.lean) → [SpecialFibreConductor/OrderBound](../SpecialFibreConductor/OrderBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subalgebra.lean](Subalgebra.lean#L54) at line 54
+## Statement of `mem_It_iff_mem_I`
 
-~~~lean
-lemma t_ne (M : GaussModel b F) : M.t ≠ 0 := fun h => M.ff.2.1 (by rw [h]; exact isAlgebraic_zero)
-~~~
+In this directory, [IntegralClosureLift.Subalgebra](Subalgebra.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L9) at line 9
+- $\lbrace u \thinspace a : F \rbrace$
 
-~~~lean
-theorem reductionLiftBoundedPole_holds (hM1 : M1) (hM2 : M2) (hM3 : M3) : ReductionLiftBoundedPole :=
-~~~
+Here $\mathbf{N1}$ denotes `IntegralOverChart`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace b \thinspace u \leftrightarrow a \in I \thinspace b \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_It_iff_mem_I
+    {u a : F} :
+    a ∈ IntegralOverChart b u ↔ a ∈ I b u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftReduction"]
+    m1["Subalgebra"]
+    m2["BezoutLift"]
+    m3["Reduction"]
+    m4["Shift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PolarGaps.LiftReduction](../PolarGaps/LiftReduction.lean) · [IntegralClosureLift.Subalgebra](Subalgebra.lean) · [IntegralClosureLift.BezoutLift](BezoutLift.lean) · [IntegralClosureLift.Reduction](Reduction.lean) · [IntegralClosureLift.Shift](Shift.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldData | 2 | [IntegralClosureLift/Defs](Defs.lean) → [FunctionFieldData/IntegralClosureArgument](../FunctionFieldData/IntegralClosureArgument.lean) |
 | Algebra | 1 | [IntegralClosureLift/Main](Main.lean) → [PsiTorsion/ReductionModPrime](../../Algebra/PsiTorsion/ReductionModPrime.lean) |
 | SpecialFibreConductor | 1 | [IntegralClosureLift/Subalgebra](Subalgebra.lean) → [SpecialFibreConductor/OrderBound](../SpecialFibreConductor/OrderBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

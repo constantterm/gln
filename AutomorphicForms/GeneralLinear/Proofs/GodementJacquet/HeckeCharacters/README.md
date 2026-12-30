@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [HeckeCharacters/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `avoid`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.UnitaryCharacterExtension₂ → St_hk0 → ExistsUnramifiedHeckeCharacters := by
-~~~
+In this directory, [HeckeCharacters.AvoidingRoots](AvoidingRoots.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitCharacter.lean](UnitCharacter.lean#L97) at line 97
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ExistsGenericCharacterTrivialOnUnits := by
-~~~
+- $[ \mathsf{Fintype} \thinspace J ]$
+
+- $( p : J \to \mathbb{R} [ X ] )$
+
+- $( \mathsf{hp} : \forall j , p \thinspace j \ne 0 )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , \forall j , ( p \thinspace j ) . \mathsf{eval} \thinspace ( N : \mathbb{R} ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem avoid
+    {J : Type}
+    [Fintype J]
+    (p : J → ℝ[X])
+    (hp : ∀ j, p j ≠ 0) :
+    ∃ N : ℕ, ∀ j, (p j).eval (N : ℝ) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedSystems"]
+    m1["AvoidingRoots"]
+    m2["UnitCharacter"]
+    m3["Fibres"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.InducedSystems](../../../GodementJacquet/InducedSystems.lean) · [HeckeCharacters.AvoidingRoots](AvoidingRoots.lean) · [HeckeCharacters.UnitCharacter](UnitCharacter.lean) · [SatakeParameters.Fibres](../SatakeParameters/Fibres.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [HeckeCharacters/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ComplexPlaces | 1 | [HeckeCharacters/FormOnGL1](FormOnGL1.lean) → [ComplexPlaces/HeckeCharacterPowers](../../ComplexPlaces/HeckeCharacterPowers.lean) |
 | ProductsFromTransfers | 1 | [HeckeCharacters/ArchimedeanExponent](ArchimedeanExponent.lean) → [ProductsFromTransfers/OrdersAtPlaces](../../ProductsFromTransfers/OrdersAtPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

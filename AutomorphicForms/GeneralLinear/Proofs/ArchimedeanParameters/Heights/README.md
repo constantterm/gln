@@ -16,17 +16,45 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Gene
 
 [Heights/LowerBound](LowerBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L11) at line 11
+## Statement of `gz`
 
-~~~lean
-theorem main : WhittakerAsymptoticLowerBound → GeneralLinearForms.ArchimedeanRankinSelberg.St_inf → GeneralLinearForms.ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → HeightBoundOfSquareInte…
-~~~
+In this directory, [Heights.Sorting](Sorting.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem main : St_pi → St_ab → RealInfinitesimalCharacterUnique → ArchimedeanExponentsOfDual → ArchimedeanExponentsOfCentralCharacter → ArchimedeanWhittaker.UnlinkedRearrangementUnique → ArchimedeanMode…
-~~~
+The conclusion is
+
+$$
+( \mathsf{Gamma} \mathbb{C} \thinspace s )^{-1} = 0 \leftrightarrow \exists m : \mathbb{N} , s = - m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gz
+    (s : ℂ) :
+    (Gammaℂ s)⁻¹ = 0 ↔ ∃ m : ℕ, s = -m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["Sorting"]
+    m2["BelowOneHalf"]
+    m3["Transposition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArchimedeanParameters.Uniqueness](../../../ArchimedeanParameters/Uniqueness.lean) · [Heights.Sorting](Sorting.lean) · [Heights.BelowOneHalf](BelowOneHalf.lean) · [Sorting.Transposition](../../JacquetFunctionals/Sorting/Transposition.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [Heights/WeakLift](WeakLift.lean) → [DifferenceOfSums/LocalCongruenceGroups](../../ArchimedeanConverse/DifferenceOfSums/LocalCongruenceGroups.lean) |
 | GammaPoleCount | 1 | [Heights/WeakLift](WeakLift.lean) → [GammaPoleCount/EntireIntegrals](../../GammaPoleCount/EntireIntegrals.lean) |
 | JacquetFunctionals | 1 | [Heights/Sorting](Sorting.lean) → [Sorting/Transposition](../../JacquetFunctionals/Sorting/Transposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

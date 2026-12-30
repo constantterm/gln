@@ -16,17 +16,51 @@ One exit from this directory is [CongruentMembers](CongruentMembers.lean), impor
 
 [TowerOfCovers/CongruentMembers](CongruentMembers.lean) → [InAbelianSchemes/Main](../InAbelianSchemes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruentMembers.lean](CongruentMembers.lean#L113) at line 113
+## Statement of `mem_of_fits`
 
-~~~lean
-theorem realCongruent_of (hM : M.IsModel g) (hV : LValuation) (hB : RepBasic M) (hE : PencilExpand M g) (hR : RealModel M g ℓ) :
-~~~
+In this directory, [TowerOfCovers.ComplexPoints](ComplexPoints.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisCovers.lean](GaloisCovers.lean#L78) at line 78
+- $( \mathsf{hM} : M . \mathsf{IsModel} \thinspace g )$
 
-~~~lean
-theorem realLevel_of (hM : M.IsModel g) (hB : RepBasic M) (hE : PencilEtale M g) (hD : CurveDomain M g) : RealLevel M g ℓ := by
-~~~
+- $\lbrace z \thinspace p \rbrace$
+
+- $( h : M . \mathsf{Fits} \thinspace s . \sigma \thinspace s . \upsilon \thinspace ( u . e \thinspace z ) \thinspace p )$
+
+The conclusion is
+
+$$
+z \in s . \mathsf{curve} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_fits
+    (hM : M.IsModel g)
+    {z p}
+    (h : M.Fits s.σ s.υ (u.e z) p) :
+    z ∈ s.curve u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruentMembers"]
+    m1["ComplexPoints"]
+    m2["Main"]
+    m3["Moduli"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerOfCovers.CongruentMembers](CongruentMembers.lean) · [TowerOfCovers.ComplexPoints](ComplexPoints.lean) · [InAbelianSchemes.Main](../InAbelianSchemes/Main.lean) · [MainTheorems.Moduli](../../Assembly/MainTheorems/Moduli.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InAbelianSchemes | 6 | [TowerOfCovers/ComplexPoints](ComplexPoints.lean) → [InAbelianSchemes/Main](../InAbelianSchemes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

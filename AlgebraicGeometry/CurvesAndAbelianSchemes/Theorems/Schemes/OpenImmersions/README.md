@@ -16,17 +16,52 @@ One exit from this directory is [DiscreteOfFormallySmoothStalk](DiscreteOfFormal
 
 [OpenImmersions/DiscreteOfFormallySmoothStalk](DiscreteOfFormallySmoothStalk.lean) → [NeronModels/MinimalComponentsExist](../../AbelianVarieties/NeronModels/MinimalComponentsExist.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiscreteOfFormallySmoothStalk.lean](DiscreteOfFormallySmoothStalk.lean#L235) at line 235
+## Statement of `Ideal.IsIntegral.eq_bot_of_comap_eq_bot`
 
-~~~lean
-theorem AlgebraicGeometry.exists_isOpenImmersion_of_formallySmooth_stalk_of_isFractionRing_of_isDiscreteValuationRing
-~~~
+In a related module on the import path, [Compatibility.Declarations](../../../../../ForMathlib/Compatibility/Declarations.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfStalkIsomorphism.lean](OfStalkIsomorphism.lean#L100) at line 100
+- $[ \mathsf{Nontrivial} \thinspace R ]$
 
-~~~lean
-theorem AlgebraicGeometry.exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType
-~~~
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+I . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace A ) = \bot \to I = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ideal.IsIntegral.eq_bot_of_comap_eq_bot
+    [Nontrivial R]
+    {I : Ideal A} :
+    I.comap (algebraMap R A) = ⊥ → I = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Declarations"]
+    m1["DiscreteOfFormally<br/>SmoothStalk"]
+    m2["OfStalkIsomorphism"]
+    m3["OpenCommand"]
+    m4["MinimalComponentsExist"]
+    m5["TranslationExtension<br/>FormallySmooth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Declarations](../../../../../ForMathlib/Compatibility/Declarations.lean) · [OpenImmersions.DiscreteOfFormallySmoothStalk](DiscreteOfFormallySmoothStalk.lean) · [OpenImmersions.OfStalkIsomorphism](OfStalkIsomorphism.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NeronModels.MinimalComponentsExist](../../AbelianVarieties/NeronModels/MinimalComponentsExist.lean) · [NeronModels.TranslationExtensionFormallySmooth](../../AbelianVarieties/NeronModels/TranslationExtensionFormallySmooth.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [OpenImmersions/DiscreteOfFormallySmoothStalk](DiscreteOfFormallySmoothStalk.lean) → [NeronModels/MinimalComponentsExist](../../AbelianVarieties/NeronModels/MinimalComponentsExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

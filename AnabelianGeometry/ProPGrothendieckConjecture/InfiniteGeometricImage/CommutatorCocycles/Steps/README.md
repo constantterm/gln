@@ -16,17 +16,45 @@ One exit from this directory is [Part02](Part02.lean), imported by [PairingFamil
 
 [Steps/Part02](Part02.lean) → [Steps/Part03](../../PairingFamilies/Steps/Part03.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L58) at line 58
+## Statement of `comp_inclusion_mul_eq_one`
 
-~~~lean
-theorem pairingAndRestriction_holds_of (H : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ BoundedFunctionRingProperties ∧ RisingFamiliesPersist) : PairingAndRestrictio…
-~~~
+In this directory, [Steps.Part02](Part02.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L84) at line 84
+- $( e : \chi \cdot \psi = 1 )$
 
-~~~lean
-theorem fd_holds : RelatorLayerExists := by
-~~~
+The conclusion is
+
+$$
+\chi . \mathsf{comp} \thinspace ( \mathsf{Subgroup} . \mathsf{inclusion} \thinspace h . 2 . 1 ) \cdot \psi . \mathsf{comp} \thinspace ( \mathsf{Subgroup} . \mathsf{inclusion} \thinspace h . 2 . 1 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_inclusion_mul_eq_one
+    (e : χ * ψ = 1) :
+    χ.comp (Subgroup.inclusion h.2.1) * ψ.comp (Subgroup.inclusion h.2.1) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatedCommutators"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["FixedPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CommutatorCocycles.ConjugatedCommutators](../ConjugatedCommutators.lean) · [Steps.Part02](Part02.lean) · [Steps.Part03](../../PairingFamilies/Steps/Part03.lean) · [InfiniteGeometricImage.FixedPoints](../../FixedPoints.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormArrayDescent.lean | 1 | [Steps/Part01](Part01.lean) → [CommutatorCocycles/FormArrayDescent](../FormArrayDescent.lean) |
 | PairingFamilies | 1 | [Steps/Part02](Part02.lean) → [Steps/Part03](../../PairingFamilies/Steps/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

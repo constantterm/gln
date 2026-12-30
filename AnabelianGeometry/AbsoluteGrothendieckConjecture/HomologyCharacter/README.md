@@ -16,17 +16,51 @@ One exit from this directory is [SecondHomologyWeight/AutomorphismActionOnForm](
 
 [SecondHomologyWeight/AutomorphismActionOnForm](SecondHomologyWeight/AutomorphismActionOnForm.lean) → [DeRham/Duality](../../ReciprocityLaw/DeRham/Duality.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SecondHomologyWeight/AutomorphismActionOnForm.lean](SecondHomologyWeight/AutomorphismActionOnForm.lean#L53) at line 53
+## Statement of `mem_conjSubgroup_iff_crossed`
 
-~~~lean
-theorem wt_step {W : Subgroup F} (hW : IsOpen (W : Set F)) {g : ℕ} {a b : Fin g → W}
-~~~
+In this subtree, [CrossedTowers.Conjugation](ClosedSurfaceGroups/CrossedTowers/Conjugation.lean#L606) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L33) at line 33
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem H2E_of (h : CompleteCurveLocalTheoremFromWeights p) : GlobalChiOnH2FromWeights p := NodalTheorems.ex_h2e h
-~~~
+Here $\mathbf{N1}$ denotes `GaloisCrossedProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff_crossed
+    (x : GaloisCrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteCurves.Main"]
+    m1["Conjugation"]
+    m2["Openness"]
+    m3["Basic"]
+    m4["CrossedProducts.Main"]
+    m5["Generators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurves.Main](ClosedSurfaceGroups/CompleteCurves/Main.lean) · [CrossedTowers.Conjugation](ClosedSurfaceGroups/CrossedTowers/Conjugation.lean) · [SplitTowers.Openness](ClosedSurfaceGroups/SplitTowers/Openness.lean) · [CrossedProducts.Basic](ClosedSurfaceGroups/CrossedProducts/Basic.lean) · [CrossedProducts.Main](ClosedSurfaceGroups/CrossedProducts/Main.lean) · [CrossedTowers.Generators](ClosedSurfaceGroups/CrossedTowers/Generators.lean)
 
 ## Subdirectories
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 8 | [HomologyCharacter/Main](Main.lean) → [HodgeTateWeights/AbelianWeightsUnconditional](../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsUnconditional.lean) |
 | WeakMarkings | 4 | [HomologyCharacter/CompleteCurves](CompleteCurves.lean) → [NodalSurfaceGroups/Main](../WeakMarkings/NodalSurfaceGroups/Main.lean) |
 | PadicSection | 1 | [HomologyCharacter/CompleteCurves](CompleteCurves.lean) → [RationalPoint/CurveGroupWeights](../../PadicSection/RationalPoint/CurveGroupWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

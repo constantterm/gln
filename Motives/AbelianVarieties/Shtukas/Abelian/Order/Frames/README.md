@@ -16,17 +16,46 @@ One exit from this directory is [ReferenceLattice](ReferenceLattice.lean), impor
 
 [Frames/ReferenceLattice](ReferenceLattice.lean) → [ReferenceVariety/Main](../../ReferenceVariety/Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ReferenceLattice.lean](ReferenceLattice.lean#L286) at line 286
+## Statement of `root_iff`
 
-~~~lean
-theorem framesExist {h : ℕ} {c₀ : ℝ} (pos : 0 < h) (hc : 0 < c₀) : Nonempty (Frames h c₀) := by
-~~~
+In this directory, [Frames.Basic](Basic.lean#L55) gives the following theorem. Section variables and instances remain in scope.
 
-From [Operators.lean](Operators.lean#L248) at line 248
+The conclusion is
 
-~~~lean
-theorem operators {ℓ : ℕ} [Fact ℓ.Prime] {O : Type} [Ring O] [Algebra ℤ_[ℓ] O] (T : Traced ℓ O) (H : Frames h c₀)
-~~~
+$$
+\mathsf{aeval} \thinspace z \thinspace w . P = 0 \leftrightarrow \exists k , \zeta \thinspace w \thinspace k = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_iff :
+    aeval z w.P = 0 ↔ ∃ k, ζ w k = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Size"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["Casimir"]
+    m4["PolarisationCriterion"]
+    m5["Rounding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.Size](../../../Basic/Size.lean) · [Frames.Basic](Basic.lean) · [Order.Defs](../Defs.lean) · [Frames.Casimir](Casimir.lean) · [Frames.PolarisationCriterion](PolarisationCriterion.lean) · [CanonicalLifts.Rounding](../CanonicalLifts/Rounding.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedLattice | 1 | [Frames/Operators](Operators.lean) → [FixedLattice/Vectors](../../FixedLattice/Vectors.lean) |
 | ReferenceVariety | 1 | [Frames/ReferenceLattice](ReferenceLattice.lean) → [ReferenceVariety/Main](../../ReferenceVariety/Main.lean) |
 | Vectors | 1 | [Frames/Operators](Operators.lean) → [Vectors/RootFixingSymmetries](../../Vectors/RootFixingSymmetries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

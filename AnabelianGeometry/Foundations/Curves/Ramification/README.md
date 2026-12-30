@@ -16,17 +16,58 @@ One exit from this directory is [Tame](Tame.lean), imported by [Curves/ConstantE
 
 [Ramification/Tame](Tame.lean) → [ConstantExtension/Subfield](../ConstantExtension/Subfield.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tame.lean](Tame.lean#L41) at line 41
+## Statement of `isAlgebraic_adjoinOverConstants_closure`
 
-~~~lean
-theorem adjoinedField_tame (hFund : FundamentalIdentityRamification) (hLift : WildInertiaLifting)
-~~~
+In this directory, [Ramification.Tame](Tame.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Index.lean](Index.lean#L13) at line 13
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_ramificationIndex_over_functionField (hFund : FundamentalIdentityRamification) (hLift : WildInertiaLifting) (p : ℕ) (hp : p.Prime)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p : \mathbb{N} )$
+
+- $( X : \mathsf{Cv} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `AdjoinOverConstants`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace ( \mathbf{N1} \thinspace p \thinspace X \thinspace \varnothing ) \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_adjoinOverConstants_closure
+    {K : Type}
+    [Field K]
+    (p : ℕ)
+    (X : Cv K) :
+    Algebra.IsAlgebraic (AdjoinOverConstants p X ∅) (HE.Cl K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Index"]
+    m1["Tame"]
+    m2["MemLp"]
+    m3["ValuationExtension"]
+    m4["Subfield"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ramification.Index](Index.lean) · [Ramification.Tame](Tame.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TowerPlaces.ValuationExtension](../../Valuations/TowerPlaces/ValuationExtension.lean) · [ConstantExtension.Subfield](../ConstantExtension/Subfield.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConstantExtension | 1 | [Ramification/Tame](Tame.lean) → [ConstantExtension/Subfield](../ConstantExtension/Subfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

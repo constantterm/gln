@@ -16,17 +16,55 @@ One exit from this directory is [SpectralLocalisation](SpectralLocalisation.lean
 
 [TwistedSpectralSide/SpectralLocalisation](SpectralLocalisation.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralLocalisation.lean](SpectralLocalisation.lean#L1883) at line 1883
+## Statement of `nR`
 
-~~~lean
-theorem c4b : C4b :=
-~~~
+In this directory, [TwistedSpectralSide.DeterminantTwists](DeterminantTwists.lean#L319) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedConstantTerms.lean](IteratedConstantTerms.lean#L1164) at line 1164
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eigToDat_of' (h1 : ExistsNonzeroConstantTermSmooth) (h2 : CuspidalDataOfConstantTermDegree) (h3 : SphericalOfConstantTerm) (h4 : SatakeOfConstantTerm) (h5 : InfCharOfConstantTermBlock) (h6 : Lev…
-~~~
+- $( w : \mathsf{RP} \thinspace K )$
+
+- $( a : \mathsf{GA} \thinspace K \thinspace ( \mathsf{Fin} \thinspace m ) )$
+
+The conclusion is
+
+$$
+\exists k , \forall g , \mathsf{jR} \thinspace w \thinspace g \cdot a = a \cdot \mathsf{jR} \thinspace w \thinspace ( k^{-1} \cdot g \cdot k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nR
+    {m : ℕ}
+    (w : RP K)
+    (a : GA K (Fin m)) :
+    ∃ k, ∀ g, jR w g * a = a * jR w (k⁻¹ * g * k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalData"]
+    m1["DeterminantTwists"]
+    m2["FixedVectors"]
+    m3["IteratedConstantTerms"]
+    m4["SpectralLocalisation"]
+    m5["SignCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedSpectralSide.CuspidalData](CuspidalData.lean) · [TwistedSpectralSide.DeterminantTwists](DeterminantTwists.lean) · [TwistedSpectralSide.FixedVectors](FixedVectors.lean) · [TwistedSpectralSide.IteratedConstantTerms](IteratedConstantTerms.lean) · [TwistedSpectralSide.SpectralLocalisation](SpectralLocalisation.lean) · [BaseChange.SignCharacters](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/SignCharacters.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 5 | [TwistedSpectralSide/CuspFormInvariance](CuspFormInvariance.lean) → [HilbertSchmidt/WeightedCountingBound](../../HarmonicAnalysis/HilbertSchmidt/WeightedCountingBound.lean) |
 | LieTheory | 5 | [TwistedSpectralSide/CuspidalData](CuspidalData.lean) → [PerelomovPopov/EmptyWord](../../LieTheory/PerelomovPopov/EmptyWord.lean) |
 | GlobalCochains | 3 | [TwistedSpectralSide/SpectralBound](SpectralBound.lean) → [GlobalCochains/ApproximateIdentity](../GlobalCochains/ApproximateIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Places](Places.lean), imported by [ZetaOperator
 
 [Stages/Places](Places.lean) → [KatzMeasure/BaseField](../../ZetaOperator/KatzMeasure/BaseField.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L180) at line 180
+## Statement of `ofQ_wild`
 
-~~~lean
-theorem mem_st : ∀ᶠ m in NatHyperfilter, v.st m ∈ S.st m ↔ v ∈ S.primes := by
-~~~
+In this directory, [Stages.QuadraticGenerator](QuadraticGenerator.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalReciprocity.lean](LocalReciprocity.lean#L210) at line 210
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem exists_frobenius_localArtinSymbol_uniformiser (w : Place p) : ∃ φ, w.IsFrob F.G φ ∧ S.loc w φ = S.localArtinSymbol fun m => Cx.unif ((F.prime w).st m) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace v \in \mathsf{pPlaces} \thinspace p \leftrightarrow v . \mathsf{char} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_wild
+    {v} :
+    Place.ofQ p v ∈ pPlaces p ↔ v.char = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["QuadraticGenerator"]
+    m2["StageDefs"]
+    m3["TypesAndPlaces"]
+    m4["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Stages.QuadraticGenerator](QuadraticGenerator.lean) · [OrdinaryChains.StageDefs](../StageDefs.lean) · [Zeta.TypesAndPlaces](../../../../SolubleLayers/CharacterMainConjecture/Zeta/TypesAndPlaces.lean) · [Stages.Places](Places.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StageFunctoriality.lean | 2 | [Stages/LocalReciprocity](LocalReciprocity.lean) → [OrdinaryChains/StageFunctoriality](../StageFunctoriality.lean) |
 | AllFieldsProofs | 1 | [Stages/LocalSymbol](LocalSymbol.lean) → [PrincipalSeriesSurjectivity/TriangularElements](../../../../AllFieldsProofs/EveryField/PrincipalSeriesSurjectivity/TriangularElements.lean) |
 | EveryField | 1 | [Stages/LocalReciprocity](LocalReciprocity.lean) → [Block/LocalReciprocity](../../../EveryField/Analysis/Block/LocalReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

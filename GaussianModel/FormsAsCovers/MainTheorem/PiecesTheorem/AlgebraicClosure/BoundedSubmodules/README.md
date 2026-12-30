@@ -16,17 +16,47 @@ One exit from this directory is [HallNearlyInvariantSubspace](HallNearlyInvarian
 
 [BoundedSubmodules/HallNearlyInvariantSubspace](HallNearlyInvariantSubspace.lean) → [Matrices/Filtration](../../Matrices/Filtration.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [HallNearlyInvariantSubspace.lean](HallNearlyInvariantSubspace.lean#L79) at line 79
+## Statement of `keeps_up_iff`
 
-~~~lean
-theorem exists_rounding (M : Mod L) (t : T.Countable) (stable : ∀ a ∈ Γ, ∀ b : Op L, k₀ b.graph → Lies M.sitesᶜ b → a * b ∈ Γ ∧ b * a ∈ Γ)
-~~~
+In this directory, [BoundedSubmodules.ShallowApproximation](ShallowApproximation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L176) at line 176
+- $\lbrace a : \mathsf{Op} \thinspace k \rbrace$
 
-~~~lean
-theorem exists_degree (k₀ : Lin) [Ranked k₀] [RamanujanBound.IsHard k₀] (ι : Type) [Fintype ι] {ε : ℝ} (pos : 0 < ε) : ∃ γ > 0, ∀ ζ > 0, ∃ c,
-~~~
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace ( \mathsf{up} \thinspace j \thinspace a ) \thinspace ( j \thinspace X ) \leftrightarrow \mathsf{Keeps} \thinspace a \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_up_iff
+    {a : Op k} :
+    Keeps (up j a) (j X) ↔ Keeps a X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["ShallowApproximation"]
+    m2["BoundedDepth"]
+    m3["InvariantSubspaces"]
+    m4["RegularExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Galois.Descent](../../../../RankModules/Galois/Descent.lean) · [BoundedSubmodules.ShallowApproximation](ShallowApproximation.lean) · [RationalFiltrations.BoundedDepth](../../../../RankModules/RationalFiltrations/BoundedDepth.lean) · [RationalFiltrations.InvariantSubspaces](../../../../RankModules/RationalFiltrations/InvariantSubspaces.lean) · [BoundedSubmodules.RegularExtension](RegularExtension.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Matrices | 1 | [BoundedSubmodules/HallNearlyInvariantSubspace](HallNearlyInvariantSubspace.lean) → [Matrices/Filtration](../../Matrices/Filtration.lean) |
 | TameField | 1 | [BoundedSubmodules/Main](Main.lean) → [TameField/ShallowSubmodules](../TameField/ShallowSubmodules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

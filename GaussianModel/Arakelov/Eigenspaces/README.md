@@ -16,17 +16,49 @@ One exit from this directory is [ProductsOfPowers](ProductsOfPowers.lean), impor
 
 [Eigenspaces/ProductsOfPowers](ProductsOfPowers.lean) → [InfinitePlaces/StabiliserAction](../InfinitePlaces/StabiliserAction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProductsOfPowers.lean](ProductsOfPowers.lean#L45) at line 45
+## Statement of `exists_const`
 
-~~~lean
-theorem exists_fill {J : Type} [Finite J] (σ : J → Qbar ≃+* Qbar) {q : J → ℕ} (pq : ∀ j, 0 < q j) {G : ∀ k, Finset _} (high : ∀ k, IsHigh (m k) (S.moving k) (G k) D) {d : S.ι → ℕ} (le : ∀ k, D ≤ d k)
-~~~
+In this directory, [Eigenspaces.FrameExchange](FrameExchange.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameExchange.lean](FrameExchange.lean#L88) at line 88
+- $( n : \mathsf{Neutral} \thinspace ( \mathsf{toMap} \thinspace x ) . \mathsf{graph} )$
 
-~~~lean
-theorem exists_flip [Nonempty ν] {U : Ruler} (l : Λ ↪ Site) (s : Option Λ × Bool ↪ Site) (apart : ∀ a b, l a ≠ s b) :
-~~~
+The conclusion is
+
+$$
+\exists c : R , \mathsf{toOps} \thinspace ( \mathsf{const} \thinspace c ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const
+    (n : Neutral (toMap x).graph) :
+    ∃ c : R, toOps (const c) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDescent"]
+    m1["FrameExchange"]
+    m2["Polynomials.Main"]
+    m3["Places.Main"]
+    m4["RationalSubspaces"]
+    m5["ApproximateIsometries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigenspaces.OperatorDescent](OperatorDescent.lean) · [Eigenspaces.FrameExchange](FrameExchange.lean) · [Polynomials.Main](../../RankTwo/Planes/Polynomials/Main.lean) · [Places.Main](../Places/Main.lean) · [Eigenspaces.RationalSubspaces](RationalSubspaces.lean) · [InfinitePlaces.ApproximateIsometries](../InfinitePlaces/ApproximateIsometries.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InfinitePlaces | 7 | [Eigenspaces/ProductsOfPowers](ProductsOfPowers.lean) → [InfinitePlaces/StabiliserAction](../InfinitePlaces/StabiliserAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Bezout](Bezout.lean), imported by [ZilberPink/K
 
 [Bezout/Bezout](Bezout.lean) → [Khovanskii/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bezout.lean](Bezout.lean#L87) at line 87
+## Statement of `bezoutBound_holds`
 
-~~~lean
-theorem bezoutBound_holds : PfaffianCalculusFacts → BezoutBound := by
-~~~
+In this directory, [Bezout.Bezout](Bezout.lean#L87) gives the following theorem. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `PfaffianCalculusFacts`.
 
-~~~lean
-theorem det_holds : RationalVectorsInHyperplane := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathsf{BezoutBound}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bezoutBound_holds :
+    PfaffianCalculusFacts → BezoutBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["Bezout"]
+    m2["Main"]
+    m3["ModularChains"]
+    m4["Chains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](../IndexedPointStatements.lean) · [Bezout.Bezout](Bezout.lean) · [Khovanskii.Main](../Main.lean) · [Khovanskii.ModularChains](../../ModularCurvesEffective/Khovanskii/ModularChains.lean) · [RegularZeros.Chains](../../SiegelEffective/RegularZeros/Chains.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Bezout/Bezout](Bezout.lean) → [Khovanskii/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NodeExhaustion/Main](Main.lean) → [NodalDataConverse/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `conjCyclic_flag_conjNormal`
 
-~~~lean
-theorem no_other_nodes_of_markedTreeAction (hT : MarkedTreeAction p) (hPT : PT_Cut p) (hRN : RN_Cut p) : Nod_Cut p := by
-~~~
+In this directory, [NodeExhaustion.FiniteOrbits](FiniteOrbits.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrbits.lean](FiniteOrbits.lean#L47) at line 47
+- $( h \pi : \mathsf{Continuous} \thinspace \pi )$
 
-~~~lean
-theorem memConjFlagGroup_of_finiteOrbit (hPT : PT_Cut p) (hH : Hyp p π α β x) (hG : G.Good p x g) (hE : E1 G = ⊤) {v : Fin (G.r + 1)}
-~~~
+- $( \mathsf{hE} : \mathsf{E1} \thinspace G = \top )$
+
+- $( \gamma : E )$
+
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{ConjCyc} \thinspace ( G . y \thinspace b ) \thinspace ( \mathsf{MulAut} . \mathsf{conjNormal} \thinspace \gamma \thinspace ( G . y \thinspace b ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjCyclic_flag_conjNormal
+    (hπ : Continuous π)
+    (hE : E1 G = ⊤)
+    (γ : E)
+    (b : GraphFlag k n) :
+    ConjCyc (G.y b) (MulAut.conjNormal γ (G.y b))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniqueVertexGroupKey"]
+    m1["FiniteOrbits"]
+    m2["Main"]
+    m3["VertexGroupUniquenessKey"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NodeExhaustion.UniqueVertexGroupKey](UniqueVertexGroupKey.lean) · [NodeExhaustion.FiniteOrbits](FiniteOrbits.lean) · [NodeExhaustion.Main](Main.lean) · [Nodes.VertexGroupUniquenessKey](../../ClosedProPNodal/Nodes/VertexGroupUniquenessKey.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPNodal | 2 | [NodeExhaustion/FiniteOrbits](FiniteOrbits.lean) → [Nodes/VertexGroupUniquenessKey](../../ClosedProPNodal/Nodes/VertexGroupUniquenessKey.lean) |
 | Main.lean | 1 | [NodeExhaustion/Main](Main.lean) → [NodalDataConverse/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

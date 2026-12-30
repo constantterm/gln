@@ -16,17 +16,47 @@ One exit from this directory is [CongruenceSubgroupFiniteness](CongruenceSubgrou
 
 [CharacteristicZeroChains/CongruenceSubgroupFiniteness](CongruenceSubgroupFiniteness.lean) → [Automorphy/AutomorphicPoints](../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceSubgroupFiniteness.lean](CongruenceSubgroupFiniteness.lean#L291) at line 291
+## Statement of `mem_U`
 
-~~~lean
-theorem w3Arith_holds : W3Arith := by
-~~~
+In this directory, [CharacteristicZeroChains.CongruenceSubgroupFiniteness](CongruenceSubgroupFiniteness.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteArithmeticHomology.lean](FiniteArithmeticHomology.lean#L10) at line 10
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem finiteArithW : ∀ (p N : ℕ) [Fact p.Prime] [NeZero N] (K : Type) [Field K] [NumberField K]
-~~~
+The conclusion is
+
+$$
+g \in U \thinspace p \thinspace T \thinspace J \leftrightarrow g \in \mathsf{cong} \thinspace p \thinspace K \thinspace N \land \mathsf{part} \thinspace T \thinspace g \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_U
+    {g : GA K N} :
+    g ∈ U p T J ↔ g ∈ cong p K N ∧ part T g ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Congruence<br/>SubgroupFiniteness"]
+    m2["Basic"]
+    m3["OrdinarySystems"]
+    m4["AutomorphicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacteristicZeroChains.Statement](Statement.lean) · [CharacteristicZeroChains.CongruenceSubgroupFiniteness](CongruenceSubgroupFiniteness.lean) · [Chains.Basic](../../../AllFields/Chains/Basic.lean) · [Basic.OrdinarySystems](../../../AllFields/Complexes/OrdinaryChains/Basic/OrdinarySystems.lean) · [Automorphy.AutomorphicPoints](../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [CharacteristicZeroChains/Annihilation](Annihilation.lean) → [Automorphy/Main](../../Assembly/Automorphy/Main.lean) |
 | AllFields | 2 | [CharacteristicZeroChains/CongruenceSubgroupFiniteness](CongruenceSubgroupFiniteness.lean) → [Automorphy/AutomorphicPoints](../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
 | EveryField | 1 | [CharacteristicZeroChains/Statement](Statement.lean) → [StageComplexes/Statements](../../EveryField/Automorphy/StageComplexes/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Extension](Extension.lean), imported by [Curves
 
 [AffineCurve/Extension](Extension.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L65) at line 65
+## Statement of `a1_fac`
 
-~~~lean
-theorem a3_of (a0 : A0) (a2 : A2) : A3 := by
-~~~
+In this directory, [AffineCurve.DivisorDegree](DivisorDegree.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedDivisors.lean](ReducedDivisors.lean#L89) at line 89
+- $( I : \mathsf{Ideal} \thinspace ( \mathsf{Rb} \thinspace p ) )$
 
-~~~lean
-theorem a1_holds : A1 := by
-~~~
+- $( h : I \ne \bot )$
+
+The conclusion is
+
+$$
+\exists E , 0 \le E \land \mathsf{mE} \thinspace E = I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a1_fac
+    (I : Ideal (Rb p))
+    (h : I ≠ ⊥) :
+    ∃ E, 0 ≤ E ∧ mE E = I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["DivisorDegree"]
+    m2["PoleOrder"]
+    m3["ReducedDivisors"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AffineCurve.Evaluation](Evaluation.lean) · [AffineCurve.DivisorDegree](DivisorDegree.lean) · [AffineCurve.PoleOrder](PoleOrder.lean) · [AffineCurve.ReducedDivisors](ReducedDivisors.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllIsomorphisms | 1 | [AffineCurve/PrincipalMultiples](PrincipalMultiples.lean) → [Frobenius/FourthPowerOnPoints](../../AllIsomorphisms/Frobenius/FourthPowerOnPoints.lean) |
 | ArtinSchreierCurves | 1 | [AffineCurve/ReducedDivisors](ReducedDivisors.lean) → [ArtinSchreierCurves/Defs](../../ArtinSchreierCurves/Defs.lean) |
 | SheetsAndReduction | 1 | [AffineCurve/ReducedDivisors](ReducedDivisors.lean) → [Reduction/Functions](../../SheetsAndReduction/Reduction/Functions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

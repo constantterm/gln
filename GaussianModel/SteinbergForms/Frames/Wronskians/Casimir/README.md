@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Wronskian
 
 [Casimir/Main](Main.lean) → [Wronskians/SlowlyVaryingPolynomials](../SlowlyVaryingPolynomials.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `exists_pure`
 
-~~~lean
-theorem hasDuals (𝔪) : HasDuals 𝔪 := fun h pos => by
-~~~
+In this directory, [Casimir.Eigenvalues](Eigenvalues.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Trace.lean](Trace.lean#L91) at line 91
+- $\lbrace v \thinspace e \rbrace$
 
-~~~lean
-theorem exists_duals : ∃ A : Echelon (Mono 𝔪 d), #A.bad ≤ h * Fintype.card (Mono 𝔪 d) ∧ ∀ g i, Balanced (A.row i ᵥ* rep d g) (h * Fintype.card ι * n) := by
-~~~
+- $( m : v \in U )$
+
+- $( n : v \thinspace e \ne 0 )$
+
+- $( S : \mathsf{Finset} \thinspace \alpha )$
+
+The conclusion is
+
+$$
+\exists u \in U , u \thinspace e \ne 0 \land \forall f \in S , u \thinspace f \ne 0 \to w \thinspace f = w \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pure
+    {v e}
+    (m : v ∈ U)
+    (n : v e ≠ 0)
+    (S : Finset α) :
+    ∃ u ∈ U, u e ≠ 0 ∧ ∀ f ∈ S, u f ≠ 0 → w f = w e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvalues"]
+    m1["MonomialMatrices"]
+    m2["Trace"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Casimir.Eigenvalues](Eigenvalues.lean) · [Casimir.MonomialMatrices](MonomialMatrices.lean) · [Casimir.Trace](Trace.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SlowlyVaryingPolynomials.lean | 1 | [Casimir/Main](Main.lean) → [Wronskians/SlowlyVaryingPolynomials](../SlowlyVaryingPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

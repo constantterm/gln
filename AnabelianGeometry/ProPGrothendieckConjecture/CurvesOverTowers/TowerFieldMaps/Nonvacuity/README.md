@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [Nonvacuity/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_linear_factor_of_succ_le_natDegree`
 
-~~~lean
-theorem towerFactor_of : HyperellipticAffineCurveMembers := by
-~~~
+In this directory, [Nonvacuity.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonabelianQuotients.lean](NonabelianQuotients.lean#L78) at line 78
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_commutator_not_mem_NuS {I : Type} {z : I → ProPGrothendieck.Ge L} (hz : ∀ (T : Type) [Group T] [Finite T] (a : I → T), ∃! t : ProPGrothendieck.Ge L →* T, openKernelUnramifiedOutside L C t…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $\lbrace f : k [ X ] \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( d : n + 1 \le f . \mathsf{natDegree} )$
+
+The conclusion is
+
+$$
+\exists g \thinspace h : k [ X ] , f = g \cdot h \land g . \mathsf{natDegree} = 1 \land n \le h . \mathsf{natDegree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_linear_factor_of_succ_le_natDegree
+    {k : Type}
+    [Field k]
+    [IsAlgClosed k]
+    {f : k[X]}
+    {n : ℕ}
+    (d : n + 1 ≤ f.natDegree) :
+    ∃ g h : k[X], f = g * h ∧ g.natDegree = 1 ∧ n ≤ h.natDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonabelianQuotients"]
+    m1["Nonvacuity.Main"]
+    m2["QuadraticCharacter"]
+    m3["MainTheorems.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Nonvacuity.NonabelianQuotients](NonabelianQuotients.lean) · [Nonvacuity.Main](Main.lean) · [Nonvacuity.QuadraticCharacter](QuadraticCharacter.lean) · [MainTheorems.Main](../../MainTheorems/Main.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 1 | [Nonvacuity/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
 | PadicSeriesOnSheets | 1 | [Nonvacuity/NonabelianQuotients](NonabelianQuotients.lean) → [PadicSeriesOnSheets/WildGroup](../../PadicSeriesOnSheets/WildGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

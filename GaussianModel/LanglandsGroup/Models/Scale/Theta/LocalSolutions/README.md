@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Scale/Theta/Resc
 
 [LocalSolutions/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `exists_centre`
 
-~~~lean
-theorem exists_bubbles [Lines 𝓜] [Reductions L] : ∃ C, Bubbles 𝓜 C := by
-~~~
+In this directory, [LocalSolutions.DefectComparison](DefectComparison.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [AdmissibleReduction.lean](AdmissibleReduction.lean#L84) at line 84
+The conclusion is
 
-~~~lean
-theorem reduces_zero (ha : Admissible a) {e : ℕ} (h : ∀ n k i, p.valuation K (a n k i) ≤ .exp (-(e * size n))) (hΔ : 0 < Δ)
-~~~
+$$
+\exists z \in X . \mathsf{pts} , X . \mathsf{bubble} \thinspace p \thinspace \theta \thinspace z = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_centre :
+    ∃ z ∈ X.pts, X.bubble p θ z = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defect"]
+    m1["DefectComparison"]
+    m2["Multipole"]
+    m3["Comparison"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalSolutions.Defect](Defect.lean) · [LocalSolutions.DefectComparison](DefectComparison.lean) · [LocalSolutions.Multipole](Multipole.lean) · [Bubble.Comparison](../../../../../Foundations/Theta/Bubble/Comparison.lean) · [LocalSolutions.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 5 | [LocalSolutions/Main](Main.lean) → [Model/Main](../NumberFields/Model/Main.lean) |
 | Rescaling.lean | 1 | [LocalSolutions/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

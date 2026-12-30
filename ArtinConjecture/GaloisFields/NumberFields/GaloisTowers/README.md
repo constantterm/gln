@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [GaloisTowers/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `gal_le`
 
-~~~lean
-theorem ArtinGalois.GaloisTowerLayers.fieldsC2_holds : ArtinGalois.GaloisTowerLayers.FieldsC2 := by
-~~~
+In this directory, [GaloisTowers.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CMCompositum.lean](CMCompositum.lean#L93) at line 93
+- $\lbrace E \thinspace E^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem cm_sup' (F : Fld) (hF : FiniteDimensional ℚ F) (hT : ArtinGalois.Data.TotReal F) [NumberField ↥(k ⊔ F)] :
-~~~
+- $( h : E \le E^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace E^{\prime} \le \mathsf{Gal} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {E E' : Fld}
+    (h : E ≤ E') :
+    Gal E' ≤ Gal E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CMCompositum"]
+    m1["Main"]
+    m2["Krasner"]
+    m3["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisTowers.CMCompositum](CMCompositum.lean) · [GaloisTowers.Main](Main.lean) · [RamifiedPlaces.Krasner](../../Statements/RamifiedPlaces/Krasner.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [GaloisTowers/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

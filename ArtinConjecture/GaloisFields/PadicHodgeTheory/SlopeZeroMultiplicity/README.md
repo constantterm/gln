@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SlopeZeroMultiplicity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `galoisAction_frobenius_comm`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.j_cnt_holds : ArtinGalois.AutomorphyLiftingGlobalData.J_cnt := by
-~~~
+In this directory, [SlopeZeroMultiplicity.UnitRootRows](UnitRootRows.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountBound.lean](CountBound.lean#L74) at line 74
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem count_le (hUnr : ArtinGalois.AutomorphyLiftingGlobalData.UnrRepEx) (hFS : ArtinGalois.AutomorphyLiftingGlobalData.FrobeniusPeriodicElements₂) (H : Subgroup (Γ p)) (W : LRep p n) (hc : Crys H W)
-~~~
+- $( x : \mathsf{TT} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{sT} \thinspace g \thinspace ( \mathsf{fT} \thinspace x ) = \mathsf{fT} \thinspace ( \mathsf{sT} \thinspace g \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisAction_frobenius_comm
+    (g : Γ p)
+    (x : TT p) :
+    sT g (fT x) = fT (sT g x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodMatrixFiltration"]
+    m1["UnitRootRows"]
+    m2["InertiaFixedRows"]
+    m3["CountBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SlopeZeroMultiplicity.PeriodMatrixFiltration](PeriodMatrixFiltration.lean) · [SlopeZeroMultiplicity.UnitRootRows](UnitRootRows.lean) · [SlopeZeroMultiplicity.InertiaFixedRows](InertiaFixedRows.lean) · [SlopeZeroMultiplicity.CountBound](CountBound.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [SlopeZeroMultiplicity/Main](Main.lean) → [OrdinaryCrystalline/Triangularity](../../../AllFieldsProofs/AdelicLevels/OrdinaryCrystalline/Triangularity.lean) |
 | SolubleLayers | 1 | [SlopeZeroMultiplicity/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

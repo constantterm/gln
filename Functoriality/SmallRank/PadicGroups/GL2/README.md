@@ -16,11 +16,49 @@ One exit from this directory is [HeckeCosets](HeckeCosets.lean), imported by [Au
 
 [GL2/HeckeCosets](HeckeCosets.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCosets.lean](HeckeCosets.lean#L320) at line 320
+## Statement of `zCen_comm`
 
-~~~lean
-theorem lev_Z {J : ∀ w : Pl E, Subgroup (GLv (Fin 2) w)} {v : Pl E} {z : GLv (Fin 2) v} (hz : ∀ g, z * g = g * z) :
-~~~
+In this directory, [GL2.HeckeCosets](HeckeCosets.lean#L208) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{zCen} \thinspace v \cdot g = g \cdot \mathsf{zCen} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zCen_comm
+    (g : GLv (Fin 2) v) :
+    zCen v * g = g * zCen v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["HeckeCosets"]
+    m2["AdeleRing"]
+    m3["HaarMeasures"]
+    m4["Main"]
+    m5["TorusHeckeAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.LocalField](../../Adeles/AdelicGroups/LocalField.lean) · [GL2.HeckeCosets](HeckeCosets.lean) · [FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [AdelicGroups.HaarMeasures](../../Adeles/AdelicGroups/HaarMeasures.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean) · [GL2Eisenstein.TorusHeckeAction](../../AutomorphicForms/GL2Eisenstein/TorusHeckeAction.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [GL2/HeckeCosets](HeckeCosets.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

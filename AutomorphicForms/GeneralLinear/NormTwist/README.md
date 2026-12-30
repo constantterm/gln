@@ -16,17 +16,54 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Proofs
 
 [NormTwist/Reduction](Reduction.lean) → [NormTwist/DeterminantTwist](../Proofs/NormTwist/DeterminantTwist.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L5) at line 5
+## Statement of `logNormDet_mul_eq_add₄`
 
-~~~lean
-def NormTwistReduction : Prop := NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties →…
-~~~
+In a related module on the import path, [NormTwist.DeterminantTwist](../Proofs/NormTwist/DeterminantTwist.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( \mathsf{hl} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-def St_twInf : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Form F) (S : Finset (Pl F)) (a : Sys F) (t : ℝ), Par f S a → ∃ f' : Form F, f'.n = f.n ∧ Par f' S (tw a fun v => qs v (t * I)) ∧
-~~~
+- $( a \thinspace b : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( a \cdot b ) = \mathsf{lnd} \thinspace a + \mathsf{lnd} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logNormDet_mul_eq_add₄
+    (hl : IdeleLogNormProperties k)
+    (a b : G k n) :
+    lnd (a * b) = lnd a + lnd b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["DeterminantTwist"]
+    m2["Statement"]
+    m3["UnipotentInvariance"]
+    m4["TwistedSatakeParameters"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[NormTwist.Reduction](Reduction.lean) · [NormTwist.DeterminantTwist](../Proofs/NormTwist/DeterminantTwist.lean) · [NormTwist.Statement](Statement.lean) · [EulerFactorisation.UnipotentInvariance](../Proofs/RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) · [TwistsAndConjugates.TwistedSatakeParameters](../Proofs/TwistsAndConjugates/TwistedSatakeParameters.lean) · [EveryPlace.Assembly](../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProductsFromTransfers | 1 | [NormTwist/Statement](Statement.lean) → [ProductsFromTransfers/SolubleExtensions](../ProductsFromTransfers/SolubleExtensions.lean) |
 | Proofs | 1 | [NormTwist/Reduction](Reduction.lean) → [NormTwist/DeterminantTwist](../Proofs/NormTwist/DeterminantTwist.lean) |
 | StandardFunctionalEquation | 1 | [NormTwist/Statement](Statement.lean) → [StandardFunctionalEquation/Statement](../StandardFunctionalEquation/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

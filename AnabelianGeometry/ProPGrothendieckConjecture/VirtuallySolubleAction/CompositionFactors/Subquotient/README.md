@@ -16,17 +16,58 @@ One exit from this directory is [Annihilator](Annihilator.lean), imported by [Vi
 
 [Subquotient/Annihilator](Annihilator.lean) → [CompositionFactors/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Annihilator.lean](Annihilator.lean#L48) at line 48
+## Statement of `r_top`
 
-~~~lean
-theorem r_core [IsAlgClosed C] (an : rAn P) {B A Y D Z : Submodule C X} [FiniteDimensional C A] [FiniteDimensional C Y] [FiniteDimensional C Z] (sB : isGroupInvariantSubmodule P B) (sA : isGroupInvarian…
-~~~
+In this directory, [Subquotient.Matrices](Matrices.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L77) at line 77
+- $[ \mathbf{N1} \thinspace C \thinspace S ]$
 
-~~~lean
-theorem r_sup {I : Type} (M : I → Submodule C X) (s : ∀ i, isGroupInvariantSubmodule P (M i)) (sB : isGroupInvariantSubmodule P B) (h : isSimpleSubquotient P D Z) [FiniteDimensional C Z] (l : B ≤ D) (l'…
-~~~
+- $( a : \mathbf{N2} \thinspace P \thinspace S^{\prime} )$
+
+- $( b : \mathbf{N2} \thinspace P \thinspace S )$
+
+- $( l : S^{\prime} \lt S )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `isGroupInvariantSubmodule`, $\mathbf{N3}$ denotes `isSimpleSubquotient`.
+
+The conclusion is
+
+$$
+\exists T^{\prime} , S^{\prime} \le T^{\prime} \land \mathbf{N3} \thinspace P \thinspace T^{\prime} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r_top
+    [FiniteDimensional C S]
+    (a : isGroupInvariantSubmodule P S')
+    (b : isGroupInvariantSubmodule P S)
+    (l : S' < S) :
+    ∃ T', S' ≤ T' ∧ isSimpleSubquotient P T' S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceFormGram"]
+    m1["Matrices"]
+    m2["Annihilator"]
+    m3["Part04"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Cohomology.TraceFormGram](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/TraceFormGram.lean) · [Subquotient.Matrices](Matrices.lean) · [Subquotient.Annihilator](Annihilator.lean) · [LemmasPart01.Part04](../../../Monodromy/LemmasPart01/Part04.lean) · [CompositionFactors.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JumpDivisors | 1 | [Subquotient/Sum](Sum.lean) → [JumpDivisors/UniquenessCriterion](../../JumpDivisors/UniquenessCriterion.lean) |
 | Main.lean | 1 | [Subquotient/Annihilator](Annihilator.lean) → [CompositionFactors/Main](../Main.lean) |
 | TriangularCocycles | 1 | [Subquotient/Sum](Sum.lean) → [KernelHomology/FoxVectors](../../TriangularCocycles/KernelHomology/FoxVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

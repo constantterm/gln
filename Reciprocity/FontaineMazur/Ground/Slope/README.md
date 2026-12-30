@@ -16,17 +16,44 @@ One exit from this directory is [Morphism](Morphism.lean), imported by [Cover/De
 
 [Slope/Morphism](Morphism.lean) → [DegreeLowering/Positivity](../../Cover/DegreeLowering/Positivity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Morphism.lean](Morphism.lean#L127) at line 127
+## Statement of `finLE_iff`
 
-~~~lean
-theorem slopeDeficit_sup_le (h : FinLE S' S) (h' : FinLE S' T) (t : ℝ) :
-~~~
+In this directory, [Slope.Semicontinuity](Semicontinuity.lean#L148) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L349) at line 349
+The conclusion is
 
-~~~lean
-theorem Bundle.Sub.DegGE.slopesLE [E.IsNeutral] (h : S'.DegGE 0) (fin : S.FinDeg) (le : S' ≤ S) :
-~~~
+$$
+\mathsf{FinLE} \thinspace ( e . \mathsf{sub} \thinspace S^{\prime} ) \thinspace ( e . \mathsf{sub} \thinspace S ) \leftrightarrow \mathsf{FinLE} \thinspace S^{\prime} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finLE_iff :
+    FinLE (e.sub S') (e.sub S) ↔ FinLE S' S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tensor"]
+    m1["Semicontinuity"]
+    m2["Embedding"]
+    m3["Operations"]
+    m4["QuotientSlopeEstimates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slope.Tensor](Tensor.lean) · [Slope.Semicontinuity](Semicontinuity.lean) · [Pairing.Embedding](../Pairing/Embedding.lean) · [WeakCurve.Operations](../../Cover/WeakCurve/Operations.lean) · [Square.QuotientSlopeEstimates](../../Cover/Square/QuotientSlopeEstimates.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 6 | [Slope/Basic](Basic.lean) → [Cancellation/CollidingPoints](../../DeRham/FiniteGeneration/Cancellation/CollidingPoints.lean) |
 | Extension | 6 | [Slope/Semicontinuity](Semicontinuity.lean) → [BaseChange/Slope](../../Extension/BaseChange/Slope.lean) |
 | Local | 5 | [Slope/LatticeHarderNarasimhan](LatticeHarderNarasimhan.lean) → [Fibres/Marking](../../Local/Fibres/Marking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

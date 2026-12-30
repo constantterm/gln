@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [EllipticConjugatePlace/Main](Main.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `negTransportAddChar_ne_one`
 
-~~~lean
-theorem ArtinGalois.GL.f_conj_holds : ArtinGalois.GL.F_conj := by
-~~~
+In this directory, [EllipticConjugatePlace.LocalEigenvectors](LocalEigenvectors.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightTranslates.lean](RightTranslates.lean#L98) at line 98
+- $\lbrace \psi_{0} : \mathsf{AddChar} \thinspace R \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem mem_space_of_inSpan {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {φ φ' : RamanujanSelberg.G k n → ℂ} (hs : ArtinGalois.Aut.Sph φ)
-~~~
+- $( h : \psi_{0} \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `negTransportAddChar`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{rc} \thinspace \psi_{0} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem negTransportAddChar_ne_one
+    {ψ₀ : AddChar R ℂ}
+    (h : ψ₀ ≠ 1) :
+    negTransportAddChar rc ψ₀ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate<br/>TransposeCharacter"]
+    m1["LocalEigenvectors"]
+    m2["Main"]
+    m3["NonemptyTowersLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EllipticConjugatePlace.ConjugateTransposeCharacter](ConjugateTransposeCharacter.lean) · [EllipticConjugatePlace.LocalEigenvectors](LocalEigenvectors.lean) · [EllipticConjugatePlace.Main](Main.lean) · [RankinSelberg.NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CentralCharacterLaws | 1 | [EllipticConjugatePlace/RightTranslates](RightTranslates.lean) → [CentralCharacterLaws/SplitPlace](../CentralCharacterLaws/SplitPlace.lean) |
 | CochainModel | 1 | [EllipticConjugatePlace/RightTranslates](RightTranslates.lean) → [CochainModel/HeckeStability](../CochainModel/HeckeStability.lean) |
 | Cuspidality | 1 | [EllipticConjugatePlace/RightTranslates](RightTranslates.lean) → [Cuspidality/AdelicTransport](../Cuspidality/AdelicTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

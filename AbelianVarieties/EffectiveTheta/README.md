@@ -16,17 +16,48 @@ One exit from this directory is [Variety/Existence](Variety/Existence.lean), imp
 
 [Variety/Existence](Variety/Existence.lean) → [UniformBounds/Main](../UniformBounds/Main.lean) → [TeichmullerForms/Main](../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Variety/Existence.lean](Variety/Existence.lean#L80) at line 80
+## Statement of `exists_inverse`
 
-~~~lean
-theorem varietiesExist : VarietiesExist := by
-~~~
+In this subtree, [ModularAction.Linear](ModularAction/Linear.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variety/Nonvacuity.lean](Variety/Nonvacuity.lean#L8) at line 8
+- $\lbrace U : \mathsf{Matrix} \thinspace \nu \thinspace \nu \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem exists_isExp {K : Fld} (X : AbVar K) (σ : K →+* ℂ) :
-~~~
+- $( \mathsf{hU} : \mathsf{IsUnit} \thinspace U . \mathsf{det} )$
+
+The conclusion is
+
+$$
+\exists U^{\prime} , U \cdot U^{\prime} = 1 \land U^{\prime} \cdot U = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse
+    {U : Matrix ν ν ℤ}
+    (hU : IsUnit U.det) :
+    ∃ U', U * U' = 1 ∧ U' * U = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivatives"]
+    m1["Linear"]
+    m2["Defs"]
+    m3["Generators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Theta.Derivatives](Theta/Derivatives.lean) · [ModularAction.Linear](ModularAction/Linear.lean) · [ModularAction.Defs](ModularAction/Defs.lean) · [ModularAction.Generators](ModularAction/Generators.lean)
 
 ## Subdirectories
 
@@ -64,5 +95,3 @@ theorem exists_isExp {K : Fld} (X : AbVar K) (σ : K →+* ℂ) :
 | AbcConjecture | 2 | [Torsion/Dense](Torsion/Dense.lean) → [ThetaMap/EvenLevels](../../AbcConjecture/NumberFields/ThetaHeights/ThetaMap/EvenLevels.lean) |
 | Motives | 2 | [Theta/Main](Theta/Main.lean) → [CanonicalLifts/ThetaConstantHeight](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/ThetaConstantHeight.lean) |
 | ThetaHeight | 1 | [Theta/Main](Theta/Main.lean) → [ThetaHeight/ThetaConstants](../ThetaHeight/ThetaConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

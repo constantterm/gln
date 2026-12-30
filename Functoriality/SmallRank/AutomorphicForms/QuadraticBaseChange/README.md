@@ -16,17 +16,48 @@ One exit from this directory is [RationalFieldTower](RationalFieldTower.lean), i
 
 [QuadraticBaseChange/RationalFieldTower](RationalFieldTower.lean) → [Patching/QuadraticFields](../../GaloisRepresentations/Patching/QuadraticFields.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalFieldTower.lean](RationalFieldTower.lean#L100) at line 100
+## Statement of `exists_evalAtQ_X_eq`
 
-~~~lean
-theorem splitImaginaryQuadraticTower_exists : QuadraticBaseChangeDatum.SplitImaginaryQuadraticTowerExists := by
-~~~
+In this directory, [QuadraticBaseChange.UnramifiedCharacters](UnramifiedCharacters.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalComponents.lean](SphericalComponents.lean#L736) at line 736
+- $\lbrace y : \mathbb{C} \rbrace$
 
-~~~lean
-theorem archCentralComponents_holds : ArchCentralComponents := by
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{evq} \thinspace x . v \thinspace ( X : \mathbb{C} [ X ] ) \thinspace s = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_evalAtQ_X_eq
+    {y : ℂ}
+    (hy : y ≠ 0) :
+    ∃ s, evq x.v (X : ℂ[X]) s = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["UnramifiedCharacters"]
+    m2["SphericalComponents"]
+    m3["GammaRelation<br/>Transitivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GammaFactors.Main](../../LFunctions/GammaFactors/Main.lean) · [QuadraticBaseChange.UnramifiedCharacters](UnramifiedCharacters.lean) · [QuadraticBaseChange.SphericalComponents](SphericalComponents.lean) · [CMBaseChange.GammaRelationTransitivity](../CMBaseChange/GammaRelationTransitivity.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [QuadraticBaseChange/Main](Main.lean) → [BaseChangeAndInduction/GL2](../../Assembly/BaseChangeAndInduction/GL2.lean) |
 | TemperednessGL2 | 4 | [QuadraticBaseChange/SphericalComponents](SphericalComponents.lean) → [TemperednessGL2/CentralCharacter](../TemperednessGL2/CentralCharacter.lean) |
 | PadicGroups | 3 | [QuadraticBaseChange/HeckeMatrices](HeckeMatrices.lean) → [LocalLanglands/PrescribedCompletion](../../PadicGroups/LocalLanglands/PrescribedCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

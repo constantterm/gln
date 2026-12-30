@@ -16,17 +16,54 @@ One exit from this directory is [NonOrthogonality](NonOrthogonality.lean), impor
 
 [AlgebraicClasses/NonOrthogonality](NonOrthogonality.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonOrthogonality.lean](NonOrthogonality.lean#L10) at line 10
+## Statement of `nonempty_remote`
 
-~~~lean
-theorem Stage.meets (X : Stage) (hard : Maass.HardSubspace₂.HardSubspaces (GaussianFoundations.Integers.constants X.L)) (diagonals : Descent.HasDiagonals X.S) {φ b t d} (type : Descent.IsType φ) (one : …
-~~~
+In this directory, [AlgebraicClasses.NearSeries](NearSeries.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L104) at line 104
+- $( \mathsf{same} : \forall p , \Theta . \mathsf{primes} . \mathsf{div} \thinspace p = W . \mathsf{primes} . \mathsf{div} \thinspace p )$
 
-~~~lean
-theorem meets [Q.Gluing] [Algebraicity₂.TheoremB] [Legs.Residues Q] (same : ∀ p, Θ.primes.div p = W.primes.div p) (diagonals : HasDiagonals S) (mass : S.HasMass)
-~~~
+- $\lbrace s \thinspace u \rbrace$
+
+- $( \mathsf{typ} : s \in \mathsf{typicalFar} \thinspace W )$
+
+- $( \mathsf{usu} : u \in \mathsf{usual} \thinspace \Theta \thinspace t )$
+
+The conclusion is
+
+$$
+\mathsf{Nonempty} \thinspace ( \mathsf{Remote} \thinspace Q \thinspace s \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonempty_remote
+    (same : ∀ p, Θ.primes.div p = W.primes.div p)
+    {s u}
+    (typ : s ∈ typicalFar W)
+    (usu : u ∈ usual Θ t) :
+    Nonempty (Remote Q s u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GluedTranslates"]
+    m1["NearSeries"]
+    m2["Main"]
+    m3["NearlyAlgebraic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Series.GluedTranslates](../../Lift/NearModule/Series/GluedTranslates.lean) · [AlgebraicClasses.NearSeries](NearSeries.lean) · [Descent.Main](../../Descent/Main.lean) · [AlgebraicClasses.NearlyAlgebraic](NearlyAlgebraic.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NoOppositeForm.lean | 1 | [AlgebraicClasses/NonOrthogonality](NonOrthogonality.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

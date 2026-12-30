@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Compa
 
 [ArcExistence/Main](Main.lean) → [Companions/FormalArc](../../../AllFields/EveryField/Companions/FormalArc.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `exists_extWt`
 
-~~~lean
-theorem exists_arc [Big D W] (𝔅 : LocalAtP.Bases (OO W) A) (a : ℕ) : ∀ᶠ S in RankInduction₂.high A, ∀ (𝔣 : RankInduction₂.Frame W _ S) (z : ParallelLocusPoint 𝔣 𝔫 (𝔅.P a _ 0 S)), z.IsGen →
-~~~
+In this directory, [ArcExistence.BoundedPowerSeries](BoundedPowerSeries.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedArc.lean](BoundedArc.lean#L25) at line 25
+- $( M : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-theorem exists_bounded_arc [Big D W] (𝔅 : LocalAtP.Bases (OO W) A) (a : ℕ) : ∀ᶠ S in RankInduction₂.high A, ∀ (𝔣 : RankInduction₂.Frame W (2 * D.b) S) (z : ParallelLocusPoint 𝔣 𝔫 (𝔅.P a _ 0 S)), z.IsGen →
-~~~
+The conclusion is
+
+$$
+\exists w , \mathsf{ExtWt} \thinspace w \land \forall k , k \ne 0 \to M \thinspace k \le w \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_extWt
+    (M : ℕ → ℝ) :
+    ∃ w, ExtWt w ∧ ∀ k, k ≠ 0 → M k ≤ w k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["BoundedPowerSeries"]
+    m2["BoundaryExtension"]
+    m3["GaussPoints"]
+    m4["Extension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MainConjecture.Ring](../../../AllFields/EveryField/MainConjecture/Ring.lean) · [ArcExistence.BoundedPowerSeries](BoundedPowerSeries.lean) · [ArcExistence.BoundaryExtension](BoundaryExtension.lean) · [ParallelLoci.GaussPoints](../../../AllFields/EveryField/ParallelLoci/GaussPoints.lean) · [ArcExistence.Extension](Extension.lean)
 
 ## Files here
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ArcExistence/Main](Main.lean) → [Companions/FormalArc](../../../AllFields/EveryField/Companions/FormalArc.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

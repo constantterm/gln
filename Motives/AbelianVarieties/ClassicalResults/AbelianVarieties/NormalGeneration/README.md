@@ -16,17 +16,53 @@ One exit from this directory is [MultiplicationFormula](MultiplicationFormula.le
 
 [NormalGeneration/MultiplicationFormula](MultiplicationFormula.lean) → [SiegelFamily/Main](../../ModuliSpaces/SiegelFamily/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MultiplicationFormula.lean](MultiplicationFormula.lean#L81) at line 81
+## Statement of `mem_space`
 
-~~~lean
-theorem kProduct_of : KProduct := by
-~~~
+In this directory, [NormalGeneration.ClassicalTheta](ClassicalTheta.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelSix.lean](LevelSix.lean#L7) at line 7
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem kBase_of (hC : CitedThetaStatements) (hP : KProduct) : LevelThreeProductsGenerateLevelSix := by
-~~~
+- $\lbrace u : \mathsf{Fin} \thinspace g \to \mathbb{C} \rbrace$
+
+- $\lbrace f : ( \mathsf{Fin} \thinspace g \to \mathbb{C} ) \to \mathbb{C} \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsClassicalThetaFunction`.
+
+The conclusion is
+
+$$
+f \in \mathsf{space} \thinspace d \thinspace \tau \thinspace u \leftrightarrow \mathbf{N1} \thinspace d \thinspace \tau \thinspace u \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_space
+    {d : ℕ}
+    {u : Fin g → ℂ}
+    {f : (Fin g → ℂ) → ℂ} :
+    f ∈ space d τ u ↔ IsClassicalThetaFunction d τ u f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClassicalTheta"]
+    m2["SegreProducts"]
+    m3["KoizumiTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NormalGeneration.Defs](Defs.lean) · [NormalGeneration.ClassicalTheta](ClassicalTheta.lean) · [NormalGeneration.SegreProducts](SegreProducts.lean) · [NormalGeneration.KoizumiTheorem](KoizumiTheorem.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 4 | [NormalGeneration/LevelSix](LevelSix.lean) → [SiegelFamily/Main](../../ModuliSpaces/SiegelFamily/Main.lean) |
 | Motives | 3 | [NormalGeneration/LevelSix](LevelSix.lean) → [HalfTwist/RiemannTheorem](../../Motives/HalfTwist/RiemannTheorem.lean) |
 | Algebraisation | 1 | [NormalGeneration/Defs](Defs.lean) → [Algebraisation/KoizumiNormalGeneration](../Algebraisation/KoizumiNormalGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

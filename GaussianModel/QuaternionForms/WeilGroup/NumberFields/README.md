@@ -16,17 +16,50 @@ One exit from this directory is [DecompositionGroups](DecompositionGroups.lean),
 
 [NumberFields/DecompositionGroups](DecompositionGroups.lean) → [AsaiLifts/DecompositionGroups](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/AsaiLifts/DecompositionGroups.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionGroups.lean](DecompositionGroups.lean#L147) at line 147
+## Statement of `Numbers.exists_degree`
 
-~~~lean
-theorem exists_res_iff {g : GalQ} {j : ℕ} : (∃ w, WeilGroup.deg w = j ∧ res ι w = g) ↔ ∀ x, g • x - x ^ p ^ j ∈ place ι := by
-~~~
+In this directory, [NumberFields.WeilGroupExistence](WeilGroupExistence.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profinite.lean](Profinite.lean#L53) at line 53
+- $( s : \mathsf{Splits} \thinspace \kappa \thinspace D \thinspace \mu )$
 
-~~~lean
-theorem eq_top_of_classes {H : Subgroup (WeilGroup p)} (c : IsClosed (H : Set (WeilGroup p)))
-~~~
+- $( m : z \in D \thinspace p )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{Z} , Z . \mathsf{pos} \thinspace z = n \cdot \mathsf{Real} . \mathsf{log} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Numbers.exists_degree
+    (s : Splits κ D μ)
+    (m : z ∈ D p) :
+    ∃ n : ℤ, Z.pos z = n * Real.log p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WeilGroupExistence"]
+    m2["Frobenius"]
+    m3["SchmidtIndependence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NumberFields.Defs](Defs.lean) · [NumberFields.WeilGroupExistence](WeilGroupExistence.lean) · [NumberFields.Frobenius](Frobenius.lean) · [NumberFields.SchmidtIndependence](SchmidtIndependence.lean) · [NumberFields.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [NumberFields/Theorems](Theorems.lean) → [WeilGroup/Main](../Main.lean) |
 | PCurvature | 1 | [NumberFields/Defs](Defs.lean) → [Conjugation/Gamma](../../../../PCurvature/Hull/Conjugation/Gamma.lean) |
 | WeilIdentification.lean | 1 | [NumberFields/Defs](Defs.lean) → [WeilGroup/WeilIdentification](../WeilIdentification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

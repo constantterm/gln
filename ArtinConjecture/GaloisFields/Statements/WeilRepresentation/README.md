@@ -16,17 +16,51 @@ One exit from this directory is [SplittingCharacter](SplittingCharacter.lean), i
 
 [WeilRepresentation/SplittingCharacter](SplittingCharacter.lean) → [NormCharacter/IdeleModels](../../ClassFieldTheory/NormCharacter/IdeleModels.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingCharacter.lean](SplittingCharacter.lean#L8) at line 8
+## Statement of `sg_one_mul_self`
 
-~~~lean
-def IsCMConj {k : Type} [Field k] [NumberField k] (ck : k ≃+* k) : Prop :=
-~~~
+In a related module on the import path, [PadicAvatar.LocalIdeles](../../ClassFieldTheory/PadicAvatar/LocalIdeles.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L66) at line 66
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-structure Psi (A : Type) [CommRing A] (c : A ≃+* A) where
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace v \thinspace 1 \cdot \mathsf{sg} \thinspace v \thinspace 1 = \mathsf{sg} \thinspace v \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sg_one_mul_self
+    (v : RamanujanSelberg.Pl K) :
+    sg v 1 * sg v 1 = sg v 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingCharacterAvatar"]
+    m1["LocalIdeles"]
+    m2["SplittingCharacter"]
+    m3["TeichmullerLifts"]
+    m4["AdelicGroup"]
+    m5["FiniteDifferences"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[WeilRepresentation.SplittingCharacterAvatar](SplittingCharacterAvatar.lean) · [PadicAvatar.LocalIdeles](../../ClassFieldTheory/PadicAvatar/LocalIdeles.lean) · [WeilRepresentation.SplittingCharacter](SplittingCharacter.lean) · [PadicAvatar.TeichmullerLifts](../../ClassFieldTheory/PadicAvatar/TeichmullerLifts.lean) · [CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [ConstantTerms.FiniteDifferences](../../../../Functoriality/SmallRank/AutomorphicForms/ConstantTerms/FiniteDifferences.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [WeilRepresentation/KudlaSplitting](KudlaSplitting.lean) → [WeilRepresentation/KudlaSplittingSplitPlace](../../AutomorphicForms/WeilRepresentation/KudlaSplittingSplitPlace.lean) |
 | ClassFieldTheory | 3 | [WeilRepresentation/SplittingCharacter](SplittingCharacter.lean) → [NormCharacter/IdeleModels](../../ClassFieldTheory/NormCharacter/IdeleModels.lean) |
 | LFunctions | 1 | [WeilRepresentation/Defs](Defs.lean) → [Doubling/Defs](../../LFunctions/Doubling/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

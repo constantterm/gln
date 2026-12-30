@@ -16,17 +16,51 @@ One exit from this directory is [Secant](Secant.lean), imported by [EveryField/L
 
 [FormalSecant/Secant](Secant.lean) → [LocalAtP/Tripod](../Tripod.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Secant.lean](Secant.lean#L175) at line 175
+## Statement of `ent_le`
 
-~~~lean
-theorem Pair.Ratios.good (flat : P.Flat (G 0)) (face : ∀ i S (x : P.X S), (P.co x).t = 0 → (P.co x).Crit k i → G i S x = 0)
-~~~
+In this directory, [FormalSecant.Sections](Sections.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tripod.lean](Tripod.lean#L137) at line 137
+- $\lbrace n \rbrace$
 
-~~~lean
-theorem flat_of_covers (pos : 0 < k) (nat : P.Nat (fun _ x => (P.co x).Crit k 0) G) (h : Z.Covers P G) : P.Flat G := by
-~~~
+- $\lbrace M : \mathsf{Mat} \thinspace n \thinspace A \rbrace$
+
+- $\lbrace I \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ent} \thinspace M \le I \leftrightarrow \forall i \thinspace j , M \thinspace i \thinspace j \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ent_le
+    {n}
+    {M : Mat n A}
+    {I} :
+    ent M ≤ I ↔ ∀ i j, M i j ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinianAlgebras"]
+    m1["Sections"]
+    m2["Tripod"]
+    m3["MatrixAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormalSecant.ArtinianAlgebras](ArtinianAlgebras.lean) · [FormalSecant.Sections](Sections.lean) · [FormalSecant.Tripod](Tripod.lean) · [RealPair.MatrixAlgebra](../RealPair/MatrixAlgebra.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Blocks | 1 | [FormalSecant/ArtinianAlgebras](ArtinianAlgebras.lean) → [Blocks/Ribbon](../Blocks/Ribbon.lean) |
 | Compressions | 1 | [FormalSecant/ArtinianAlgebras](ArtinianAlgebras.lean) → [TwoFlags/IntegralGerms](../../Compressions/TwoFlags/IntegralGerms.lean) |
 | JetDefs.lean | 1 | [FormalSecant/Defs](Defs.lean) → [LocalAtP/JetDefs](../JetDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

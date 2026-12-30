@@ -16,17 +16,47 @@ One exit from this directory is [HomogeneousPowerSeries](HomogeneousPowerSeries.
 
 [Polynomials/HomogeneousPowerSeries](HomogeneousPowerSeries.lean) → [ThetaQuotients/DerivativeSpan](../../AbelianVarieties/ThetaQuotients/DerivativeSpan.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HomogeneousPowerSeries.lean](HomogeneousPowerSeries.lean#L139) at line 139
+## Statement of `bound_nonneg_of_polySmall`
 
-~~~lean
-theorem coeff_zero_aeval (Z : A → MvPowerSeries σ ℂ) (R : MvPolynomial A K) :
-~~~
+In this directory, [Polynomials.CoefficientNorm](CoefficientNorm.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertRelationLift.lean](HilbertRelationLift.lean#L255) at line 255
+- $( h : \mathsf{PSm} \thinspace B \thinspace R )$
 
-~~~lean
-theorem rel_lift {Γ : Type} {l s : ℕ} [Fact l.Prime] (x : Γ → Fin s → ℤ_[l]) (h : ∀ f : MvPolynomial (Fin s) ℤ_[l],
-~~~
+The conclusion is
+
+$$
+0 \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bound_nonneg_of_polySmall
+    (h : PSm B R) :
+    0 ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["CoefficientNorm"]
+    m2["HomogeneousPowerSeries"]
+    m3["DerivativeSpan"]
+    m4["PeriodDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [Polynomials.CoefficientNorm](CoefficientNorm.lean) · [Polynomials.HomogeneousPowerSeries](HomogeneousPowerSeries.lean) · [ThetaQuotients.DerivativeSpan](../../AbelianVarieties/ThetaQuotients/DerivativeSpan.lean) · [AnalyticFunctions.PeriodDeterminant](../../Families/AnalyticFunctions/PeriodDeterminant.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [Polynomials/HomogeneousPowerSeries](HomogeneousPowerSeries.lean) → [SeriesPairing/LegendreRelation](../../Analysis/SeriesPairing/LegendreRelation.lean) |
 | GaloisRepresentations | 1 | [Polynomials/HilbertRelationLift](HilbertRelationLift.lean) → [TorsionTower/OrbitRank](../../GaloisRepresentations/TorsionTower/OrbitRank.lean) |
 | PadicPeriodBound | 1 | [Polynomials/HomogeneousPowerSeries](HomogeneousPowerSeries.lean) → [FlatFrames/CauchyEstimates](../../../../PadicPeriodBound/TranscendenceDegreeOne/Analysis/FlatFrames/CauchyEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

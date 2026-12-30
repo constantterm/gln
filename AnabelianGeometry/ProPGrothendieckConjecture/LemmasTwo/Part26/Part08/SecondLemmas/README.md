@@ -16,17 +16,54 @@ One exit from this directory is [Part04](Part04.lean), imported by [Part26/Main/
 
 [SecondLemmas/Part04](Part04.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L232) at line 232
+## Statement of `exists_pos_lower_bound_finset`
 
-~~~lean
-theorem t1h_h4 : H4 := h4_holds
-~~~
+In this directory, [SecondLemmas.Part14](Part14.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L49) at line 49
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem t1h_h2 (h1 : H1) : H2 := by
-~~~
+- $( S : \mathsf{Finset} \thinspace \alpha )$
+
+- $( f : \alpha \to \mathbb{R} )$
+
+- $( h : \forall a \in S , 0 \lt f \thinspace a )$
+
+The conclusion is
+
+$$
+\exists R \gt ( 0 : \mathbb{R} ) , \forall a \in S , R \le f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_lower_bound_finset
+    {α : Type}
+    (S : Finset α)
+    (f : α → ℝ)
+    (h : ∀ a ∈ S, 0 < f a) :
+    ∃ R > (0 : ℝ), ∀ a ∈ S, R ≤ f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part13"]
+    m1["Part14"]
+    m2["Part11"]
+    m3["Preliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SecondLemmas.Part13](Part13.lean) · [SecondLemmas.Part14](Part14.lean) · [SecondLemmas.Part11](Part11.lean) · [FirstLemmas.Preliminaries](../FirstLemmas/Preliminaries.lean)
 
 ## Files here
 
@@ -76,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThirdLemmas | 3 | [SecondLemmas/Part04](Part04.lean) → [ThirdLemmas/Part10](../ThirdLemmas/Part10.lean) |
 | Main | 1 | [SecondLemmas/Part04](Part04.lean) → [Main/Part02](../../Main/Part02.lean) |
 | Part13 | 1 | [SecondLemmas/Part10](Part10.lean) → [Lemmas/Part17](../../Part13/Lemmas/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

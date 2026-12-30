@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [LevelDecomposition/Main](Main.lean) → [Count/TransportBackward](../../RankInduction/AutomorphicCount/Count/TransportBackward.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `genD`
 
-~~~lean
-theorem dec_lev (Z : Fr E n 𝔅) {w₁ : AdelicSymplecticBasics.Pl E} (h₁ : w₁ ∉ Z.SB)
-~~~
+In a related module on the import path, [TensorProduct.CoreHypotheses](../../../../Functoriality/SmallRank/Assembly/TensorProduct/CoreHypotheses.lean#L337) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( I : \mathbf{N1} . \mathsf{In} )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`, $\mathbf{N2}$ denotes `GenericConstituentReplacement`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genD
+    (I : AutomorphicTensorProduct.In) :
+    GenericConstituentReplacement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoreHypotheses"]
+    m1["Main"]
+    m2["AscentDescent"]
+    m3["IntegralForms"]
+    m4["TransportBackward"]
+    m5["NonvanishingRightOfHalf"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[TensorProduct.CoreHypotheses](../../../../Functoriality/SmallRank/Assembly/TensorProduct/CoreHypotheses.lean) · [LevelDecomposition.Main](Main.lean) · [UnitaryBaseChange.AscentDescent](../../../../Functoriality/SmallRank/TraceFormula/UnitaryBaseChange/AscentDescent.lean) · [UnitaryGroups.IntegralForms](../../../GaloisFields/AutomorphicForms/UnitaryGroups/IntegralForms.lean) · [Count.TransportBackward](../../RankInduction/AutomorphicCount/Count/TransportBackward.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../../../Functoriality/SmallRank/LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [LevelDecomposition/Main](Main.lean) → [Count/TransportBackward](../../RankInduction/AutomorphicCount/Count/TransportBackward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

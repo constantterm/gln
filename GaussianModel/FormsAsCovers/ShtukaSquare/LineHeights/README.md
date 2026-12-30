@@ -16,17 +16,50 @@ One exit from this directory is [SmallLineHeights](SmallLineHeights.lean), impor
 
 [LineHeights/SmallLineHeights](SmallLineHeights.lean) → [EulerCharacteristics/FibreClasses](../../Cover/EulerCharacteristics/FibreClasses.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallLineHeights.lean](SmallLineHeights.lean#L119) at line 119
+## Statement of `rational_mul`
 
-~~~lean
-theorem exists_tiny (p : 0 < δ) : ∃ η > 0, ∀ X A, Rep (Sht.consts _ n) X A → 1 ∈ A → (heights (F.lines μ)).tilt X 1 ≤ η → (𝓔.fibre 𝓖).smallness.TinySet δ A := by
-~~~
+In this directory, [LineHeights.ThinMatrixSections](ThinMatrixSections.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L86) at line 86
+- $( a : s \in \mathsf{rational} \thinspace X )$
 
-~~~lean
-theorem hasFrames {M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A} (S : HodgeSquare M) {γ : ℕ → V} (mem : ∀ i, (γ i).1 ∈ thetas n)
-~~~
+- $( b : s^{\prime} \in \mathsf{rational} \thinspace X )$
+
+The conclusion is
+
+$$
+s \cdot s^{\prime} \in \mathsf{rational} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rational_mul
+    (a : s ∈ rational X)
+    (b : s' ∈ rational X) :
+    s * s' ∈ rational X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullRankRow"]
+    m1["ThinMatrixSections"]
+    m2["LargerTower"]
+    m3["Ratios"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LineHeights.FullRankRow](FullRankRow.lean) · [LineHeights.ThinMatrixSections](ThinMatrixSections.lean) · [Towers.LargerTower](../Towers/LargerTower.lean) · [TowerDescent.Ratios](../TowerDescent/Ratios.lean) · [LineHeights.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 1 | [LineHeights/SmallLineHeights](SmallLineHeights.lean) → [EulerCharacteristics/FibreClasses](../../Cover/EulerCharacteristics/FibreClasses.lean) |
 | Main.lean | 1 | [LineHeights/Main](Main.lean) → [ShtukaSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

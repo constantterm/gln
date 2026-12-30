@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [EveryField/Local
 
 [TriangularOffDiagonal/Defs](Defs.lean) → [LocalSecondCohomology/Family](../LocalSecondCohomology/Family.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `out_iff`
 
-~~~lean
-def FamilyH2Claim (F : ArtinAllFields.Fld E₁) (E : PField p) [FiniteDimensional ℚ_[p] E] : Prop :=
-~~~
+In this directory, [TriangularOffDiagonal.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $( b : \mathsf{Bool} )$
 
-~~~lean
-theorem exists_offDiagonal_fill_of_familyH2 [FiniteDimensional ℚ_[p] E] (hF : FamilyH2Claim F E) {ι : Type} [Finite ι] (v : ι → WildPrime F)
-~~~
+- $( i \thinspace k : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{Out} \thinspace b \thinspace i \thinspace k \leftrightarrow \neg \mathsf{OrientedLe} \thinspace b \thinspace i \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_iff
+    (b : Bool)
+    (i k : Fin (n + 1)) :
+    Out b i k ↔ ¬ OrientedLe b i k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TriangularOff<br/>Diagonal.Main"]
+    m2["DiagonalInduction"]
+    m3["DomainFamilies"]
+    m4["TriangularFamily.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TriangularOffDiagonal.Defs](Defs.lean) · [TriangularOffDiagonal.Main](Main.lean) · [TriangularOffDiagonal.DiagonalInduction](DiagonalInduction.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [TriangularFamily.Main](../TriangularFamily/Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalSecondCohomology | 1 | [TriangularOffDiagonal/Defs](Defs.lean) → [LocalSecondCohomology/Family](../LocalSecondCohomology/Family.lean) |
 | TriangularFamily | 1 | [TriangularOffDiagonal/Main](Main.lean) → [TriangularFamily/Main](../TriangularFamily/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

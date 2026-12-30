@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [PatchedComplex
 
 [TwistPolynomials/Basic](Basic.lean) → [Multiplicities/GeneralisedEigenspace](../../AllFields/EveryField/PatchedComplexes/Multiplicities/GeneralisedEigenspace.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L192) at line 192
+## Statement of `IsLayer.conj_mem`
 
-~~~lean
-theorem Spec.alt [IsAlgClosed K'] {G : Pair ι K} (hG : ∀ e, IsSkew id (G e)) {a : Bool × Finset ι → K'} (h : Spec (ArtinSoluble.G.polys G) a) :
-~~~
+In this directory, [TwistPolynomials.Fields](Fields.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L44) at line 44
+- $( h : \mathsf{IsLayer} \thinspace D \thinspace L )$
 
-~~~lean
-structure Rigid (G : Matrix ι ι R) : Prop where
-~~~
+The conclusion is
+
+$$
+\forall g \in D . \mathsf{Kc} , \forall x \in L , g \cdot x \cdot g^{-1} \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLayer.conj_mem
+    (h : IsLayer D L) :
+    ∀ g ∈ D.Kc, ∀ x ∈ L, g * x * g⁻¹ ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldsChebotarev"]
+    m1["Fields"]
+    m2["Congruences"]
+    m3["AdditiveCharacters"]
+    m4["EulerFactors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwistPolynomials.FieldsChebotarev](FieldsChebotarev.lean) · [TwistPolynomials.Fields](Fields.lean) · [TwistPolynomials.Congruences](Congruences.lean) · [Dominance.AdditiveCharacters](Dominance/AdditiveCharacters.lean) · [TwistPolynomials.EulerFactors](TwistPolynomials/EulerFactors.lean)
 
 ## Subdirectories
 
@@ -106,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaCocycles | 2 | [Characters/Basic](Characters/Basic.lean) → [BoundaryPointsComparison/Tori](../ZetaCocycles/BoundaryPointsComparison/Tori.lean) |
 | AllFieldsProofs | 1 | [CanonicalMatrices/Rescaling](CanonicalMatrices/Rescaling.lean) → [AnnulusArgument/GaloisChartTransport](../../AllFieldsProofs/EveryField/AnnulusArgument/GaloisChartTransport.lean) |
 | AutomorphicForms | 1 | [TwistPolynomials/Basic](Basic.lean) → [HidaFamilies/Dense](../AutomorphicForms/ChainsOfForms/HidaFamilies/Dense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

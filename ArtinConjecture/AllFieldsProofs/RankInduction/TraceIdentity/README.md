@@ -16,11 +16,52 @@ One exit from this directory is [FrobeniusSum](FrobeniusSum.lean), imported by [
 
 [TraceIdentity/FrobeniusSum](FrobeniusSum.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusSum.lean](FrobeniusSum.lean#L66) at line 66
+## Statement of `frobSum_mono`
 
-~~~lean
-theorem frobSum_trace_eq_zero (ρ : G →* Matrix ι ι R) {m : ℕ} (h : Fintype.card ι < m) :
-~~~
+In a related module on the import path, [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{frobSum} \thinspace T \thinspace m = 0 )$
+
+- $( l : m \le n )$
+
+The conclusion is
+
+$$
+\mathsf{frobSum} \thinspace T \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobSum_mono
+    (h : frobSum T m = 0)
+    (l : m ≤ n) :
+    frobSum T n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusSum"]
+    m1["Pseudocharacters"]
+    m2["InductionDefs"]
+    m3["Sums"]
+    m4["GaloisDerivations"]
+    m5["BlockSpace"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TraceIdentity.FrobeniusSum](FrobeniusSum.lean) · [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) · [RankInduction.InductionDefs](../../../AllFields/EveryField/RankInduction/InductionDefs.lean) · [AlternatingSum.Sums](../AlternatingSum/Sums.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TraceIdentity/FrobeniusSum](FrobeniusSum.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

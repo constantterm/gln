@@ -16,17 +16,47 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [FontaineMa
 
 [Hecke/Algebra](Algebra.lean) → [Automorphy/Adeles](../Adeles.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L207) at line 207
+## Statement of `schur_zero`
 
-~~~lean
-theorem push_mem_keeping {j : Γ →* Γ} (hj : ∀ k ∈ H, j k ∈ H) (inv : Function.Involutive j) {t : Alg Γ}
-~~~
+In this directory, [Hecke.Schur](Schur.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RaisingLowering.lean](RaisingLowering.lean#L307) at line 307
+- $( z : \mathsf{Fin} \thinspace k \to \mathbb{C} )$
 
-~~~lean
-theorem raise_eq_smoothSum {β : Place K → Fin n → ℂ} (ha : Omits N a) (h : ∀ v, ¬Divides v N → IsEigenAt v (β v) F)
-~~~
+The conclusion is
+
+$$
+\mathsf{schur} \thinspace z \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem schur_zero
+    (z : Fin k → ℂ) :
+    schur z (0 : Fin n → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideals"]
+    m1["Schur"]
+    m2["MemLp"]
+    m3["QuotientIntegral"]
+    m4["SphericalWhittaker"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Hecke.Ideals](Ideals.lean) · [Hecke.Schur](Schur.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalRankinSelberg.QuotientIntegral](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [Hecke.SphericalWhittaker](SphericalWhittaker.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WhittakerFunctions | 3 | [Hecke/RaisingLowering](RaisingLowering.lean) → [WhittakerFunctions/Main](../WhittakerFunctions/Main.lean) |
 | Eisenstein | 2 | [Hecke/Levi](Levi.lean) → [Eisenstein/SphericalSection](../Eisenstein/SphericalSection.lean) |
 | Spectral | 2 | [Hecke/Levi](Levi.lean) → [Spectral/HeckeOperators](../Spectral/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

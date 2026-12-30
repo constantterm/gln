@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [QuotientComparison/Main](Main.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `cm_inv1`
 
-~~~lean
-theorem cm_cmp (hFa : FaithfulActionStatement p) (malnormal_quotientKernel : Mal_Cut p) (hNum : Num_Cut p) (hTy : OpenSubgroupProPQuotientType p) (hUpC : Up_Cut)
-~~~
+In this directory, [QuotientComparison.FixedFieldAction](FixedFieldAction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusLowerBound.lean](GenusLowerBound.lean#L23) at line 23
+- $( f : F )$
 
-~~~lean
-theorem cm_low (hUpC : Up_Cut) (hFr : Fr_Cut) (hRk : Rank_Cut) (hTy : OpenSubgroupProPQuotientType p) (hGi : DeterminantFactorization.SurfaceSubgroupFirstProperty p)
-~~~
+- $( m : \mathsf{M1} )$
+
+The conclusion is
+
+$$
+\exists m^{\prime} : \mathsf{M1} , \mathsf{j1} \thinspace m^{\prime} = \mathsf{ac} \thinspace f \thinspace ( \mathsf{j1} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_inv1
+    (f : F)
+    (m : M1) :
+    ∃ m' : M1, j1 m' = ac f (j1 m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnPlaces"]
+    m1["FixedFieldAction"]
+    m2["CuspGroupsModKernel"]
+    m3["ArtinTheorem"]
+    m4["FixedField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[QuotientComparison.ActionOnPlaces](ActionOnPlaces.lean) · [QuotientComparison.FixedFieldAction](FixedFieldAction.lean) · [Malnormality.CuspGroupsModKernel](../Malnormality/CuspGroupsModKernel.lean) · [CompactGroupGalois.ArtinTheorem](../CompactGroupGalois/ArtinTheorem.lean) · [QuotientComparison.FixedField](FixedField.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelComparison | 5 | [QuotientComparison/FixedField](FixedField.lean) → [MaximalProPQuotient/PlaceStabiliserProcyclic](../../LevelComparison/MaximalProPQuotient/PlaceStabiliserProcyclic.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 3 | [QuotientComparison/PlaceRestriction](PlaceRestriction.lean) → [GenusComparison/QuotientComparison](../../ProfiniteSurfaceGroupLocalTheorem/GenusComparison/QuotientComparison.lean) |
 | Main.lean | 1 | [QuotientComparison/Main](Main.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

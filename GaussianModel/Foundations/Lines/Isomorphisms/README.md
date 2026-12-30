@@ -16,17 +16,45 @@ One exit from this directory is [MainResults](MainResults.lean), imported by [Li
 
 [Isomorphisms/MainResults](MainResults.lean) → [ConcreteLines/Field](../ConcreteLines/Field.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `takes_iff`
 
-~~~lean
-theorem Iso.exists_symmetry {b c : A.Point} (h : Iso A (A.about b.step c.step)) (n : b ≠ c) :
-~~~
+In this directory, [Isomorphisms.Action](Action.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Graphs.lean](Graphs.lean#L109) at line 109
+- $\lbrace X \thinspace Y \rbrace$
 
-~~~lean
-theorem isLine_about {b c : A.Point} (n : b ≠ c) : (A.about b.step c.step).IsLine :=
-~~~
+The conclusion is
+
+$$
+g . \mathsf{Takes} \thinspace X \thinspace Y \leftrightarrow \mathsf{act} \thinspace g \thinspace X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem takes_iff
+    {X Y} :
+    g.Takes X Y ↔ act g X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaledMaps"]
+    m1["Action"]
+    m2["ApproximateMaps"]
+    m3["Ultrapower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Isomorphisms.ScaledMaps](ScaledMaps.lean) · [Isomorphisms.Action](Action.lean) · [Isomorphisms.ApproximateMaps](ApproximateMaps.lean) · [Isomorphisms.Ultrapower](Ultrapower.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConcreteLines | 1 | [Isomorphisms/MainResults](MainResults.lean) → [ConcreteLines/Field](../ConcreteLines/Field.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

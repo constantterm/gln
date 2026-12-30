@@ -16,17 +16,45 @@ One exit from this directory is [Statements](Statements.lean), imported by [Loca
 
 [WittLift/Statements](Statements.lean) → [TeichmullerRing/Residue](../../LocalFields/TeichmullerRing/Residue.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L12) at line 12
+## Statement of `exists_phi`
 
-~~~lean
-def WRes : Prop :=
-~~~
+In this directory, [WittLift.FiltrationComplement](FiltrationComplement.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmuellerUnit.lean](TeichmuellerUnit.lean#L58) at line 58
+- $( z : \mathsf{A0} \thinspace R \thinspace Y )$
 
-~~~lean
-theorem isUnit_tk [Finite k] (om : TeichmullerMapData k p) (q : ℕ) (hq : q = Nat.card k) (a : k) (ha : a ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( V : R [ X ] ) , z = \mathsf{Phi} \thinspace Y \thinspace n \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_phi
+    (z : A0 R Y) :
+    ∃ (n : ℕ) (V : R[X]), z = Phi Y n V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationStability"]
+    m1["FiltrationComplement"]
+    m2["FiltrationProperties"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PsiOperatorTrace.FiltrationStability](../../TraceFormula/PsiOperatorTrace/FiltrationStability.lean) · [WittLift.FiltrationComplement](FiltrationComplement.lean) · [WittLift.FiltrationProperties](FiltrationProperties.lean) · [WittLiftAxioms.Main](../../FormalGeometry/WittLiftAxioms/Main.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 4 | [WittLift/Congruence](Congruence.lean) → [DworkTrace/ConditionalMain](../../RigidGeometry/DworkTrace/ConditionalMain.lean) |
 | FibreFrobeniusTrace | 3 | [WittLift/TeichmuellerUnit](TeichmuellerUnit.lean) → [FibreFrobeniusTrace/PointPairs](../FibreFrobeniusTrace/PointPairs.lean) |
 | TruncatedWittLifts | 3 | [WittLift/Statements](Statements.lean) → [TruncatedWittLifts/ReductionFromResidue](../TruncatedWittLifts/ReductionFromResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

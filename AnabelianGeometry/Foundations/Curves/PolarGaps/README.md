@@ -16,17 +16,49 @@ One exit from this directory is [FinitelyManyGaps](FinitelyManyGaps.lean), impor
 
 [PolarGaps/FinitelyManyGaps](FinitelyManyGaps.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitelyManyGaps.lean](FinitelyManyGaps.lean#L267) at line 267
+## Statement of `clear`
 
-~~~lean
-theorem finitelyManyGaps_holds (h0 : L0) (h1 : M1) (h2 : M2) (h3 : M3) : FinitelyManyGaps := by
-~~~
+In this directory, [PolarGaps.FiniteGeneration](FiniteGeneration.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EchelonFormOfPoints.lean](EchelonFormOfPoints.lean#L68) at line 68
+- $( T : \mathsf{Finset} \thinspace \Omega )$
 
-~~~lean
-theorem existsGapPolarDatum_of4 (hP : PointsOverDiscs) (hE : GapsGivenPoints) (hM : ExpansionMultiplicative) (hR : ResidueSumGivenPoints) (hS : RegularOffDiscsEchelonExpansion) (hA : EchelonSumRegularOf…
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{la} : \Omega , \mathsf{la} \ne 0 \land \mathsf{la} \in b . O \land \forall c \in T , \mathsf{la} \cdot c \in b . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clear
+    (T : Finset Ω) :
+    ∃ la : Ω, la ≠ 0 ∧ la ∈ b.O ∧ ∀ c ∈ T, la * c ∈ b.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftReduction"]
+    m1["FiniteGeneration"]
+    m2["FiniteOverRationalField"]
+    m3["UniquePointOverDisc"]
+    m4["Part02"]
+    m5["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolarGaps.LiftReduction](LiftReduction.lean) · [PolarGaps.FiniteGeneration](FiniteGeneration.lean) · [BasePoints.FiniteOverRationalField](../../WildCovers/BasePoints/FiniteOverRationalField.lean) · [SpecialFibrePoles.UniquePointOverDisc](../SpecialFibrePoles/UniquePointOverDisc.lean) · [IntegralModelBasis.Part02](../IntegralModelBasis/Part02.lean) · [IntegralClosureLift.Main02](../IntegralClosureLift/Main02.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralClosureLift | 3 | [PolarGaps/LiftReduction](LiftReduction.lean) → [IntegralClosureLift/Subalgebra](../IntegralClosureLift/Subalgebra.lean) |
 | RigidGeometry | 3 | [PolarGaps/EchelonFormOfPoints](EchelonFormOfPoints.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) |
 | IntegralModelBasis | 1 | [PolarGaps/FiniteGeneration](FiniteGeneration.lean) → [IntegralModelBasis/Part02](../IntegralModelBasis/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

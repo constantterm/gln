@@ -16,17 +16,42 @@ One exit from this directory is [IntegralBound](IntegralBound.lean), imported by
 
 [Continuation/IntegralBound](IntegralBound.lean) → [JacquetShalikaBound/ConstantTermPole](../../JacquetShalikaBound/ConstantTermPole.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralBound.lean](IntegralBound.lean#L61) at line 61
+## Statement of `pinf_comp_zero`
 
-~~~lean
-theorem int_bd (hb : AdeleComponentProperties k) (hlm : Measurable (lnd : G k m → ℝ)) (M M' : (Ad k)ˣ) (L : V →L[ℂ] AdelicBoundedContinuous k m) (v : (Fin m → EE k) → V)
-~~~
+In this directory, [Continuation.Poisson](Poisson.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [EqualRank.lean](EqualRank.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → AdelicAnalysis.ArchimedeanFourierTransform → Ade…
-~~~
+$$
+( \mathsf{pinf} \thinspace \circ ( 0 : \mathsf{Fin} \thinspace m \to \mathsf{Ad} \thinspace k ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pinf_comp_zero :
+    (pinf ∘ (0 : Fin m → Ad k)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSummability"]
+    m1["Poisson"]
+    m2["IntegralBound"]
+    m3["ConstantTermPole"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Continuation.ThetaSummability](ThetaSummability.lean) · [Continuation.Poisson](Poisson.lean) · [Continuation.IntegralBound](IntegralBound.lean) · [JacquetShalikaBound.ConstantTermPole](../../JacquetShalikaBound/ConstantTermPole.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 5 | [Continuation/Dual](Dual.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | JacquetShalikaBound | 2 | [Continuation/IntegralBound](IntegralBound.lean) → [JacquetShalikaBound/ConstantTermPole](../../JacquetShalikaBound/ConstantTermPole.lean) |
 | UniformDecay | 1 | [Continuation/EqualRank](EqualRank.lean) → [UniformDecay/BoxScaling](../../UniformDecay/BoxScaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

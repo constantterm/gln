@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CuspFormClass/Li
 
 [CycleDegrees/Main](Main.lean) → [Line/Nonvanishing](../../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L96) at line 96
+## Statement of `exists_cycles`
 
-~~~lean
-theorem main (h : Realises P J.numbers (tropical n)) (K : Charts {p : P | (pair p).chain.z = 0} (fun p => (pair p).chain) (fun p => graph (pair p).det) N)
-~~~
+In this directory, [CycleDegrees.Main](Main.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cycles.lean](Cycles.lean#L54) at line 54
+- $( \mathsf{far} : \mathsf{IsProfile} \thinspace \psi \thinspace \sigma )$
 
-~~~lean
-theorem cycle_strict (dU : U ∈ Y.Div) (dW : W ∈ Y.Div) (nU : 0 ≤ U) (nW : 0 ≤ W) (flat : X U ∈ Y.null U) (band : X W ∈ Y.null W) {N : ℝ} (pos : 0 ≤ N)
-~~~
+The conclusion is
+
+$$
+\exists G , \mathsf{IsCycles} \thinspace K \thinspace ( \mathsf{strict} \thinspace N \thinspace S \thinspace c \thinspace d \thinspace \psi ) \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cycles
+    (far : IsProfile ψ σ) :
+    ∃ G, IsCycles K (strict N S c d ψ) G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cycles"]
+    m1["Main"]
+    m2["PowerSums"]
+    m3["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CycleDegrees.Cycles](Cycles.lean) · [CycleDegrees.Main](Main.lean) · [CycleDegrees.PowerSums](PowerSums.lean) · [Line.Nonvanishing](../../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAtInfinity | 2 | [CycleDegrees/Main](Main.lean) → [Line/Nonvanishing](../../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) |
 | Examples | 1 | [CycleDegrees/PowerSums](PowerSums.lean) → [Examples/CrossingNumber](../../Examples/CrossingNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

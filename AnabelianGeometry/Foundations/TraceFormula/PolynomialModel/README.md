@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [PolynomialModel/Main](Main.lean) → [WordOperators/TargetExistence](../../Assembly/WordOperators/TargetExistence.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `mem_vOf`
 
-~~~lean
-theorem TgtTr_holds : TgtTr := by
-~~~
+In this directory, [PolynomialModel.LocalRingAtPoint](LocalRingAtPoint.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerPowerSums.lean](TeichmullerPowerSums.lean#L95) at line 95
+- $\lbrace y : L \rbrace$
 
-~~~lean
-theorem sum_teichmuller_pow [CharP k p] (om : TeichmullerMapData k p) {Q : ℕ} (hQ : 1 < Q) (hpQ : p ∣ Q) (i : ℕ) :
-~~~
+- $\lbrace r : \mathsf{RatFunc} \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+r \in \mathsf{vOf} \thinspace k \thinspace y \leftrightarrow \exists a \thinspace b : k [ X ] , \mathsf{aeval} \thinspace y \thinspace b \ne 0 \land r = \iota \thinspace a / \iota \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vOf
+    {y : L}
+    {r : RatFunc k} :
+    r ∈ vOf k y ↔ ∃ a b : k[X], aeval y b ≠ 0 ∧ r = ι a / ι b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalRingAtPoint"]
+    m1["ValuationRingUnique"]
+    m2["Points"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PolynomialModel.LocalRingAtPoint](LocalRingAtPoint.lean) · [PolynomialModel.ValuationRingUnique](ValuationRingUnique.lean) · [PolynomialModel.Points](Points.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PolynomialModel/Main](Main.lean) → [WordOperators/TargetExistence](../../Assembly/WordOperators/TargetExistence.lean) |
 | LocalFields | 1 | [PolynomialModel/TeichmullerPowerSums](TeichmullerPowerSums.lean) → [TeichmullerRoots/DifferenceDivides](../../LocalFields/TeichmullerRoots/DifferenceDivides.lean) |
 | RepresentationTheory | 1 | [PolynomialModel/TeichmullerPowerSums](TeichmullerPowerSums.lean) → [CornerDescent/NonscalarLevel](../../RepresentationTheory/CornerDescent/NonscalarLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

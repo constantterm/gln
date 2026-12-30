@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [HeisenbergFreeness/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `fr_add_one`
 
-~~~lean
-theorem fr_main : FR_Cut p := by
-~~~
+In this directory, [HeisenbergFreeness.HeisenbergMaps](HeisenbergMaps.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeisenbergMaps.lean](HeisenbergMaps.lean#L105) at line 105
+- $\lbrace U : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem fr_lc_hom {W : Subgroup F} {H : F → ℤ_[p]} (hH : IsHom p W H) (n : ℕ) :
-~~~
+- $\lbrace M : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $\lbrace f : F \to M \rbrace$
+
+- $( \mathsf{hf} : \forall y \in U , \forall z \in U , f \thinspace ( y \cdot z ) = f \thinspace y + f \thinspace z )$
+
+The conclusion is
+
+$$
+f \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_add_one
+    {U : Subgroup F}
+    {M : Type}
+    [AddCommGroup M]
+    {f : F → M}
+    (hf : ∀ y ∈ U, ∀ z ∈ U, f (y * z) = f y + f z) :
+    f 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeisenbergMaps"]
+    m2["FromPresentations"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HeisenbergFreeness.Statement](Statement.lean) · [HeisenbergFreeness.HeisenbergMaps](HeisenbergMaps.lean) · [SupportOnEigenvectors.FromPresentations](../../SecondMomentCircles/SupportOnEigenvectors/FromPresentations.lean) · [HeisenbergFreeness.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [HeisenbergFreeness/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | OrbitBound | 1 | [HeisenbergFreeness/Main](Main.lean) → [OrbitBound/Freeness](../OrbitBound/Freeness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

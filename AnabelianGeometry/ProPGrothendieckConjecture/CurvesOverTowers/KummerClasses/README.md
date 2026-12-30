@@ -16,17 +16,49 @@ One exit from this directory is [StableLevels](StableLevels.lean), imported by [
 
 [KummerClasses/StableLevels](StableLevels.lean) → [PadicSeriesOnSheets/CompatiblePairs](../PadicSeriesOnSheets/CompatiblePairs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableLevels.lean](StableLevels.lean#L49) at line 49
+## Statement of `conj_mem_group_iff_of_mem`
 
-~~~lean
-theorem h1_of (k : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildInertiaAndTameG…
-~~~
+In this directory, [KummerClasses.FewerCusps](FewerCusps.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalForms/SmallSheets.lean](LocalForms/SmallSheets.lean#L147) at line 147
+- $( j : g \in A . J )$
 
-~~~lean
-theorem l2_holds : L2 := fun _ _ X hp A t V _ _ _ _ _ h => ⟨fun _ _ _ _ => localForm_unique hp h, fun a _ _ _ k => l2_add hp h k a, fun _ _ _ k n s => ⟨l2_bd h.1 (norm_nonneg _) n, l2_lr hp h.2 k n s⟩, …
-~~~
+The conclusion is
+
+$$
+g^{-1} \cdot s \cdot g \in A . J \leftrightarrow s \in A . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_group_iff_of_mem
+    (j : g ∈ A.J) :
+    g⁻¹ * s * g ∈ A.J ↔ s ∈ A.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneLevel"]
+    m1["FewerCusps"]
+    m2["CompactAutomorphismGroup"]
+    m3["Reduction"]
+    m4["Main"]
+    m5["VanishingForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitRoots.OneLevel](UnitRoots/OneLevel.lean) · [KummerClasses.FewerCusps](FewerCusps.lean) · [CuspMatching.CompactAutomorphismGroup](../CuspMatching/CompactAutomorphismGroup.lean) · [MainTheorems.Reduction](../MainTheorems/Reduction.lean) · [RankBound.Main](../PadicSeriesOnSheets/RankBound/Main.lean) · [ZeroLocus.VanishingForms](../GraphsAndZeros/ZeroLocus/VanishingForms.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 6 | [Lifting/RootsOfAllOrders](Lifting/RootsOfAllOrders.lean) → [Lemmas/Part37](../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) |
 | AllIsomorphisms | 4 | [LocalForms/SmallSheets](LocalForms/SmallSheets.lean) → [Lemmas/Part03](../AllIsomorphisms/Lemmas/Part03.lean) |
 | GraphsAndZeros | 4 | [KummerClasses/ModuleOfClasses](ModuleOfClasses.lean) → [Lemmas/Part03](../GraphsAndZeros/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

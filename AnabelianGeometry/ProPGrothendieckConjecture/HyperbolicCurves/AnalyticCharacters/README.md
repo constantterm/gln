@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas/Part06](Lemmas/Part06.lean), imported by
 
 [Lemmas/Part06](Lemmas/Part06.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part06.lean](Lemmas/Part06.lean#L12) at line 12
+## Statement of `exists_twistedConj_eq_of_mapsTo`
 
-~~~lean
-theorem tt_holds : TT := by
-~~~
+In this directory, [AnalyticCharacters.TwistedConjugation](TwistedConjugation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L6) at line 6
+- $( h : \forall a \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace a \in A )$
 
-~~~lean
-theorem kl_holds : StableSubspacesSplitAlongLines := by
-~~~
+The conclusion is
+
+$$
+\forall a \in A , \exists b \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_twistedConj_eq_of_mapsTo
+    (h : ∀ a ∈ A, diC σ m a ∈ A) :
+    ∀ a ∈ A, ∃ b ∈ A, diC σ m b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["TwistedConjugation"]
+    m2["EigenvectorsOnLine"]
+    m3["Main"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Characters](../Reductions/Characters.lean) · [AnalyticCharacters.TwistedConjugation](TwistedConjugation.lean) · [AnalyticCharacters.EigenvectorsOnLine](EigenvectorsOnLine.lean) · [AbelianQuotient.Main](../../IrreducibleLayers/FrattiniDescent/AbelianQuotient/Main.lean) · [Assembly.Part02](../Assembly/Part02.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 4 | [Lemmas/Part03](Lemmas/Part03.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
 | DiscBounds | 2 | [AnalyticCharacters/ExponentialLogarithm](ExponentialLogarithm.lean) → [DiscBounds/CharacterExponential](../DiscBounds/CharacterExponential.lean) |
 | InfiniteGeometricImage | 2 | [AnalyticCharacters/ExponentialLogarithm](ExponentialLogarithm.lean) → [Roots/FaithfulCharacter](../../InfiniteGeometricImage/AffineAction/Unipotent/Roots/FaithfulCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

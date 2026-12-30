@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CurveTower/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_place_image_of_compatibleActions_atEveryPrime`
 
-~~~lean
-theorem curve_section_gives_tower_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) (hP : Plc_Cut p) : CurveSectionGivesTowerAtEveryPrime p := by
-~~~
+In this directory, [CurveTower.CuspPlaces](CuspPlaces.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspPlaces.lean](CuspPlaces.lean#L94) at line 94
+- $( h : \mathbf{N1} \thinspace M \thinspace \mathsf{ac} \thinspace r )$
 
-~~~lean
-theorem isFullTower_compatibleActionsTower_atEveryPrime (h : compatibleActionsAtEveryPrime M ac r) (hP : cuspPlaceStabilizersAtEveryPrime ac b) (hx : ∀ c : Fin X.n, X.x c ≠ 1)
-~~~
+- $( O : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K )$
+
+- $( g : X . F )$
+
+Here $\mathbf{N1}$ denotes `compatibleActionsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists O^{\prime} : \mathsf{Place} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K , \forall z : K , z \in O . 1 \leftrightarrow \mathsf{ac} \thinspace g \thinspace z \in O^{\prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_image_of_compatibleActions_atEveryPrime
+    (h : compatibleActionsAtEveryPrime M ac r)
+    (O : Place (Qb p) K)
+    (g : X.F) :
+    ∃ O' : Place (Qb p) K, ∀ z : K, z ∈ O.1 ↔ ac g z ∈ O'.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerFromActions"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.CurveTower.CuspPlaces"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.CurveTower.CuspPlaces"]
+    m3["Main"]
+    m4["CurveTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveTower.TowerFromActions](TowerFromActions.lean) · [CurveTower.CuspPlaces](CuspPlaces.lean) · [CurveTower.CuspPlaces](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/CurveTower/CuspPlaces.lean) · [CurveTower.Main](Main.lean) · [OpenCurveQuotient.CurveTower](../../UnramifiedTowers/OpenCurveQuotient/CurveTower.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Deductions.lean | 1 | [CurveTower/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | UnramifiedTowers | 1 | [CurveTower/CuspPlaces](CuspPlaces.lean) → [OpenCurveQuotient/CurveTower](../../UnramifiedTowers/OpenCurveQuotient/CurveTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

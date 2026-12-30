@@ -16,17 +16,45 @@ One exit from this directory is [TrueClasses](TrueClasses.lean), imported by [De
 
 [Ultrapower/TrueClasses](TrueClasses.lean) → [AlgebraicClasses/BoundedMultiplicity](../BoundedMultiplicity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TrueClasses.lean](TrueClasses.lean#L33) at line 33
+## Statement of `exists_floor`
 
-~~~lean
-theorem Over.exists_countable (y : B.SurfaceClass) :
-~~~
+In this directory, [Ultrapower.FiniteLevels](FiniteLevels.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtension.lean](ConstantExtension.lean#L51) at line 51
+- $( N \thinspace n )$
 
-~~~lean
-theorem map_pads (η) : (B.V.pads η).map (fun p => (f.sys p.1, p.2)) = C.V.pads η :=
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Floor} \thinspace A , s . \mathsf{stage} . \mathsf{level} \le G . \mathsf{toLevel} \thinspace N \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_floor
+    (N n) :
+    ∃ s : Floor A, s.stage.level ≤ G.toLevel N n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["FiniteLevels"]
+    m2["NefAdjoint"]
+    m3["TrueClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BaseChange.Model](../../BaseChange/Model.lean) · [Ultrapower.FiniteLevels](FiniteLevels.lean) · [BaseChange.NefAdjoint](../../BaseChange/NefAdjoint.lean) · [Ultrapower.TrueClasses](TrueClasses.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flat | 1 | [Ultrapower/ConstantExtension](ConstantExtension.lean) → [Rigidity/Main](../../Flat/Copies/Rigidity/Main.lean) |
 | Representation | 1 | [Ultrapower/TrueClasses](TrueClasses.lean) → [Representation/HilbertSpace](../Representation/HilbertSpace.lean) |
 | RuledSurface | 1 | [Ultrapower/ConstantExtension](ConstantExtension.lean) → [Comparison/FunctionField](../../RuledSurface/Comparison/FunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

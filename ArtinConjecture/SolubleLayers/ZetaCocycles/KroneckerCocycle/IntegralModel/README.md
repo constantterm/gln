@@ -16,17 +16,42 @@ One exit from this directory is [LocalParameters](LocalParameters.lean), importe
 
 [IntegralModel/LocalParameters](LocalParameters.lean) → [KroneckerCocycle/IntegralModel](../IntegralModel.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalParameters.lean](LocalParameters.lean#L143) at line 143
+## Statement of `mem_half`
 
-~~~lean
-theorem exists_params (fn : ∀ (c : Chart X.ι L) G, c.IsFn G ↔ IsReg L c.gen G ∧ ∀ x ∈ c.tube, ‖X.ι (G x)‖ ≤ 1)
-~~~
+In this directory, [IntegralModel.HalfPeriodEigenfunctions](HalfPeriodEigenfunctions.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Smoothness.lean](Smoothness.lean#L145) at line 145
+The conclusion is
 
-~~~lean
-theorem isGood {k n : Type} [Field k] [NumberField k] [Fintype n] (X : CMTypeData k p) {L : Submodule ℤ (n × X.Φ → ℂ)}
-~~~
+$$
+t \in \mathsf{half} \thinspace L \leftrightarrow t + t \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_half :
+    t ∈ half L ↔ t + t ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDimension"]
+    m1["HalfPeriodEigenfunctions"]
+    m2["NormalGeneration"]
+    m3["Smoothness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaFunctions.FiniteDimension](../ThetaFunctions/FiniteDimension.lean) · [IntegralModel.HalfPeriodEigenfunctions](HalfPeriodEigenfunctions.lean) · [IntegralModel.NormalGeneration](NormalGeneration.lean) · [IntegralModel.Smoothness](Smoothness.lean)
 
 ## Files here
 
@@ -68,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittRigidity | 2 | [IntegralModel/LocalParameters](LocalParameters.lean) → [WittRigidity/StandardLevel](../WittRigidity/StandardLevel.lean) |
 | Depth | 1 | [IntegralModel/IntegralThetaNorm](IntegralThetaNorm.lean) → [Depth/AffineAcyclicity](../Depth/AffineAcyclicity.lean) |
 | ResidueDiscCovers | 1 | [IntegralModel/ValuationRing](ValuationRing.lean) → [ResidueDiscCovers/PairingLocal](../ResidueDiscCovers/PairingLocal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

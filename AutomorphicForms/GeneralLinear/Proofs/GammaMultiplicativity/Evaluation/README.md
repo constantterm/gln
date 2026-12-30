@@ -16,17 +16,55 @@ One exit from this directory is [GlobalIntegral](GlobalIntegral.lean), imported 
 
 [Evaluation/GlobalIntegral](GlobalIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GlobalIntegral.lean](GlobalIntegral.lean#L26) at line 26
+## Statement of `act_one`
 
-~~~lean
-theorem main : SymmetricFunctions.St_cos → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef5 → Godem…
-~~~
+In this directory, [Evaluation.HalfPlaneBound](HalfPlaneBound.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalIntegrals.lean](LocalIntegrals.lean#L9) at line 9
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → ReductionTheory.St_mat → ExistsHeckeSumOfTranslates → WhittakerFa…
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $( w : H \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace 1 \thinspace 1 ) \thinspace w = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_one
+    {H : Type}
+    [Group H]
+    (w : H → ℂ) :
+    act (Finsupp.single 1 1) w = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongElementIntegral"]
+    m1["HalfPlaneBound"]
+    m2["Pair"]
+    m3["MirabolicLemmas"]
+    m4["TwistInvariance"]
+    m5["FourLocalIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrices.LongElementIntegral](../../ConverseTheoremPreliminaries/Matrices/LongElementIntegral.lean) · [Evaluation.HalfPlaneBound](HalfPlaneBound.lean) · [Multiplicativity.Pair](../Multiplicativity/Pair.lean) · [LocalEigenvector.MirabolicLemmas](../../EigenvectorFromZeros/LocalEigenvector/MirabolicLemmas.lean) · [Evaluation.TwistInvariance](TwistInvariance.lean) · [Evaluation.FourLocalIntegrals](FourLocalIntegrals.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalIntertwining | 1 | [Evaluation/CutoffAtPlace](CutoffAtPlace.lean) → [Pairs/Evaluation](../../LocalIntertwining/Pairs/Evaluation.lean) |
 | TestFunctions | 1 | [Evaluation/TwistInvariance](TwistInvariance.lean) → [TestFunctions/SmoothedForm](../TestFunctions/SmoothedForm.lean) |
 | Translates | 1 | [Evaluation/TwistInvariance](TwistInvariance.lean) → [Translates/CongruenceConjugation](../Translates/CongruenceConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

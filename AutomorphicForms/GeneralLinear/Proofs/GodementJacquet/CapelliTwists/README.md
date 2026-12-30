@@ -16,17 +16,50 @@ One exit from this directory is [InfinitesimalCharacterShift](InfinitesimalChara
 
 [CapelliTwists/InfinitesimalCharacterShift](InfinitesimalCharacterShift.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InfinitesimalCharacterShift.lean](InfinitesimalCharacterShift.lean#L52) at line 52
+## Statement of `cC_mul`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_r1 → DetTwistInfinitesimalCharacter := by
-~~~
+In this directory, [CapelliTwists.RealDeterminantTwist](RealDeterminantTwist.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieAlgebraAction.lean](LieAlgebraAction.lean#L48) at line 48
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_r1 → St_lie := by
-~~~
+- $( x \thinspace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{cC} \thinspace c \thinspace ( x \cdot y ) = \mathsf{cC} \thinspace c \thinspace x \cdot \mathsf{cC} \thinspace c \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cC_mul
+    (c : ℂ)
+    (x y : GL (Fin n) ℝ) :
+    cC c (x * y) = cC c x * cC c y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionToRealGroup"]
+    m1["RealDeterminantTwist"]
+    m2["ArchimedeanLogNorm"]
+    m3["Infinitesimal<br/>CharacterShift"]
+    m4["Convolution<br/>Eigenfunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CapelliTwists.ReductionToRealGroup](ReductionToRealGroup.lean) · [CapelliTwists.RealDeterminantTwist](RealDeterminantTwist.lean) · [CapelliTwists.ArchimedeanLogNorm](ArchimedeanLogNorm.lean) · [CapelliTwists.InfinitesimalCharacterShift](InfinitesimalCharacterShift.lean) · [Smoothing.ConvolutionEigenfunctions](../Smoothing/ConvolutionEigenfunctions.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [CapelliTwists/InfinitesimalCharacterShift](InfinitesimalCharacterShift.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | CapelliOperator | 1 | [CapelliTwists/IteratedOperators](IteratedOperators.lean) → [CapelliOperator/WordDerivatives](../CapelliOperator/WordDerivatives.lean) |
 | Smoothing | 1 | [CapelliTwists/ReductionToRealGroup](ReductionToRealGroup.lean) → [Smoothing/ConvolutionEigenfunctions](../Smoothing/ConvolutionEigenfunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

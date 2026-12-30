@@ -16,17 +16,48 @@ One exit from this directory is [Corollaries](Corollaries.lean), imported by [Cr
 
 [BranchPoint/Corollaries](Corollaries.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Corollaries.lean](Corollaries.lean#L157) at line 157
+## Statement of `le_curveActingSubgroup`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in (h : TowerFormsPoints.In p) : CuspClassesMultiplicityOne p := by
-~~~
+In this directory, [BranchPoint.EnlargementRamification](EnlargementRamification.lean#L160) gives the following theorem. Section variables and instances remain in scope.
 
-From [Theorems.lean](Theorems.lean#L47) at line 47
+Here $\mathbf{N1}$ denotes `curveActingSubgroup`.
 
-~~~lean
-theorem picardReductionImplication_holds₅ : GaussPointClassStatement p := fun h hc =>
-~~~
+The conclusion is
+
+$$
+T . E \le \mathbf{N1} \thinspace H \thinspace T \thinspace \mathsf{hT}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_curveActingSubgroup :
+    T.E ≤ curveActingSubgroup H T hT
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["EnlargementRamification"]
+    m2["ActionCompatibility"]
+    m3["WeightFunctionTransport"]
+    m4["EnlargementCoordinate"]
+    m5["RelationPreservingAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedProducts.Notation](../../Notation.lean) · [BranchPoint.EnlargementRamification](EnlargementRamification.lean) · [CappedGroups.ActionCompatibility](../CappedGroups/ActionCompatibility.lean) · [CappedGroups.WeightFunctionTransport](../CappedGroups/WeightFunctionTransport.lean) · [BranchPoint.EnlargementCoordinate](EnlargementCoordinate.lean) · [BranchPoint.RelationPreservingAction](RelationPreservingAction.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 27 | [BranchPoint/Corollaries](Corollaries.lean) → [BranchPoint/Corollaries](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/BranchPoint/Corollaries.lean) |
 | BranchedTower | 2 | [BranchPoint/Corollaries](Corollaries.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

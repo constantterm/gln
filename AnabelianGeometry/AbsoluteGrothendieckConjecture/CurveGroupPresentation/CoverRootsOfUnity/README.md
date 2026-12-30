@@ -16,17 +16,70 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CoverRootsOfUnity/Main](Main.lean) → [CurveGroupPresentation/RootsOfUnityTheorems](../RootsOfUnityTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `relIndex_pos_of_isOpen`
 
-~~~lean
-theorem coverRootsOfUnity_statement : Eps_Cut := by
-~~~
+In this directory, [CoverRootsOfUnity.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerCharacters.lean](KummerCharacters.lean#L48) at line 48
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem rootsOfUnitySystem_eq_of_isConj_pow (hy : Function.Injective y) (hπ : PuncturedLineGroup.Grp K y π) {ζ η : ℕ+ → Ω} {ν : Fin (m + 1) → Geo K Ω}
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $[ \mathbf{N2} \thinspace F ]$
+
+- $[ \mathsf{CompactSpace} \thinspace F ]$
+
+- $\lbrace U : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace F ) )$
+
+- $( H : \mathsf{Subgroup} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`.
+
+The conclusion is
+
+$$
+0 \lt U . \mathsf{relIndex} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relIndex_pos_of_isOpen
+    {F : Type}
+    [Group F]
+    [TopologicalSpace F]
+    [IsTopologicalGroup F]
+    [CompactSpace F]
+    {U : Subgroup F}
+    (hU : IsOpen (U : Set F))
+    (H : Subgroup F) :
+    0 < U.relIndex H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerCharacters"]
+    m1["Main"]
+    m2["InertiaOutsidePoints"]
+    m3["RootsOfUnityStatements"]
+    m4["RootsOfUnityTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoverRootsOfUnity.KummerCharacters](KummerCharacters.lean) · [CoverRootsOfUnity.Main](Main.lean) · [CoversOfLine.InertiaOutsidePoints](../CoversOfLine/InertiaOutsidePoints.lean) · [CurveGroupPresentation.RootsOfUnityStatements](../RootsOfUnityStatements.lean) · [CurveGroupPresentation.RootsOfUnityTheorems](../RootsOfUnityTheorems.lean)
 
 ## Files here
 
@@ -54,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootsOfUnityTheorems.lean | 1 | [CoverRootsOfUnity/Main](Main.lean) → [CurveGroupPresentation/RootsOfUnityTheorems](../RootsOfUnityTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

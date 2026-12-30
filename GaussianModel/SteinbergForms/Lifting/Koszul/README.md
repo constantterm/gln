@@ -16,17 +16,49 @@ One exit from this directory is [CentralCoordinates](CentralCoordinates.lean), i
 
 [Koszul/CentralCoordinates](CentralCoordinates.lean) → [Depth/DeepLattice](../../Crossing/Depth/DeepLattice.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralCoordinates.lean](CentralCoordinates.lean#L182) at line 182
+## Statement of `mem_monomials`
 
-~~~lean
-theorem defect_le_size : A.defect W N ≤ #(window κ W) * Fintype.card κ * 2 ^ n * A.size (W + n) N := by
-~~~
+In this directory, [Koszul.FreeModules](FreeModules.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologyLength.lean](HomologyLength.lean#L226) at line 226
+- $\lbrace m \rbrace$
 
-~~~lean
-theorem abs_homology_sub_le (h : A.IsChain a x) (u : M ⟶ N) : |M.homology a x - N.homology a x| ≤ ∑ I : Finset (Fin n), isoError (u.app (a #I)) := by
-~~~
+The conclusion is
+
+$$
+m \in \mathsf{monomials} \thinspace r \thinspace a \leftrightarrow m . \mathsf{degree} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_monomials
+    {m} :
+    m ∈ monomials r a ↔ m.degree = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomologyLength"]
+    m1["FreeModules"]
+    m2["Statements"]
+    m3["LinearResolution"]
+    m4["RingLevels"]
+    m5["RegularPieces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Koszul.HomologyLength](HomologyLength.lean) · [Koszul.FreeModules](FreeModules.lean) · [Lifting.Statements](../Statements.lean) · [Koszul.LinearResolution](LinearResolution.lean) · [Koszul.RingLevels](RingLevels.lean) · [Toric.RegularPieces](../Toric/RegularPieces.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Basic | 2 | [Koszul/CentralCoordinates](CentralCoordinates.lean) → [Basic/BoundedFamilies](../Basic/BoundedFamilies.lean) |
 | Rounding | 2 | [Koszul/HomologyLength](HomologyLength.lean) → [Rounding/NarrowObjectRegular](../Rounding/NarrowObjectRegular.lean) |
 | Sections | 2 | [Koszul/CentralCoordinates](CentralCoordinates.lean) → [Sections/TwistCombinations](../Sections/TwistCombinations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

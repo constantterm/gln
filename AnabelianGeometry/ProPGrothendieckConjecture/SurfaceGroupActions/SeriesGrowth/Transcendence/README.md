@@ -16,17 +16,47 @@ One exit from this directory is [SubfieldFunctionals](SubfieldFunctionals.lean),
 
 [Transcendence/SubfieldFunctionals](SubfieldFunctionals.lean) → [SeriesGrowth/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubfieldFunctionals.lean](SubfieldFunctionals.lean#L93) at line 93
+## Statement of `map_expSeries`
 
-~~~lean
-theorem descentToCountableSubfield_holds : DescentToCountableSubfield := by
-~~~
+In this directory, [Transcendence.RowGrowth](RowGrowth.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormMatrix.lean](FormMatrix.lean#L31) at line 31
+- $( u : K )$
 
-~~~lean
-theorem twoFormsKernelSpanned_holds : TwoFormsKernelSpanned := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PowerSeries} . \mathsf{map} \thinspace \varphi \thinspace ( \mathsf{ex} \thinspace u ) = \mathsf{ex} \thinspace ( \varphi \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_expSeries
+    (u : K) :
+    PowerSeries.map φ (ex u) = ex (φ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFamilies"]
+    m1["RowGrowth"]
+    m2["SeriesGrowth.Main"]
+    m3["Part01"]
+    m4["SurfaceGroupActions.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SeriesGrowth.BoundedFamilies](../BoundedFamilies.lean) · [Transcendence.RowGrowth](RowGrowth.lean) · [SeriesGrowth.Main](../Main.lean) · [Genericity.Part01](../../NodalCurves/Genericity/Part01.lean) · [SurfaceGroupActions.Main](../../Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 7 | [Transcendence/FormMatrix](FormMatrix.lean) → [SeriesGrowth/Main](../Main.lean) |
 | HyperbolicCurves | 1 | [Transcendence/SubfieldFunctionals](SubfieldFunctionals.lean) → [DerivationCoordinates/Main](../../../HyperbolicCurves/DerivationCoordinates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

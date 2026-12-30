@@ -16,11 +16,55 @@ One exit from this directory is [AdjoinRangeFiniteDimensional](AdjoinRangeFinite
 
 [FiniteExtensions/AdjoinRangeFiniteDimensional](AdjoinRangeFiniteDimensional.lean) → [SmoothProper/ConnectingPointsProper](../../Curves/SmoothProper/ConnectingPointsProper.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdjoinRangeFiniteDimensional.lean](AdjoinRangeFiniteDimensional.lean#L65) at line 65
+## Statement of `ringKrullDim_mvPolynomial_fin`
 
-~~~lean
-theorem RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
-~~~
+In a related module on the import path, [SmoothProper.ConnectingPointsProper](../../Curves/SmoothProper/ConnectingPointsProper.lean#L297) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : \mathsf{Type} \thinspace u )$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( s : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ringKrullDim} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace s ) \thinspace k ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringKrullDim_mvPolynomial_fin
+    (k : Type u)
+    [Field k]
+    (s : ℕ) :
+    ringKrullDim (MvPolynomial (Fin s) k) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjoinRange<br/>FiniteDimensional"]
+    m1["ConnectingPointsProper"]
+    m2["OpenCommand"]
+    m3["Connecting<br/>PointsSeparated"]
+    m4["MemLp"]
+    m5["CubePullbackFormula"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[FiniteExtensions.AdjoinRangeFiniteDimensional](AdjoinRangeFiniteDimensional.lean) · [SmoothProper.ConnectingPointsProper](../../Curves/SmoothProper/ConnectingPointsProper.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SmoothProper.ConnectingPointsSeparated](../../Curves/SmoothProper/ConnectingPointsSeparated.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [InvertibleSheaf.CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [FiniteExtensions/AdjoinRangeFiniteDimensional](AdjoinRangeFiniteDimensional.lean) → [SmoothProper/ConnectingPointsProper](../../Curves/SmoothProper/ConnectingPointsProper.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

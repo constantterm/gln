@@ -16,17 +16,50 @@ One exit from this directory is [InvariantBilinearForms](InvariantBilinearForms.
 
 [QuadraticRoots/InvariantBilinearForms](InvariantBilinearForms.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantBilinearForms.lean](InvariantBilinearForms.lean#L166) at line 166
+## Statement of `edgeCrossed_map_one`
 
-~~~lean
-theorem invariantBilinearFormRankOne_holds : InvariantBilinearFormRankLeOne p := by
-~~~
+In this directory, [QuadraticRoots.EdgeValues](EdgeValues.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingFunction.lean](SeparatingFunction.lean#L86) at line 86
+- $\lbrace d : F \to \mathsf{measureModP} \thinspace p \thinspace ( \mathbf{N1} \thinspace c ) \rbrace$
 
-~~~lean
-theorem exists_locallyConstant_separating_coset {k g : ℕ} {a b : Fin g → (⊤ : Subgroup F)} (c : Fin k → F)
-~~~
+- $( \mathsf{hd} : \mathbf{N2} \thinspace p \thinspace d )$
+
+Here $\mathbf{N1}$ denotes `procyclicCosetSpace`, $\mathbf{N2}$ denotes `isCrossedMeasureMap`.
+
+The conclusion is
+
+$$
+d \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem edgeCrossed_map_one
+    {d : F → measureModP p (procyclicCosetSpace c)}
+    (hd : isCrossedMeasureMap p d) :
+    d 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EdgeValues"]
+    m2["SeparatingFunction"]
+    m3["NoDoubleRoot"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reduction.Defs](../Reduction/Defs.lean) · [QuadraticRoots.EdgeValues](EdgeValues.lean) · [QuadraticRoots.SeparatingFunction](SeparatingFunction.lean) · [QuadraticRoots.NoDoubleRoot](NoDoubleRoot.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction | 2 | [QuadraticRoots/InvariantBilinearForms](InvariantBilinearForms.lean) → [Reduction/FinitenessFromLemmas](../Reduction/FinitenessFromLemmas.lean) |
 | Main.lean | 1 | [QuadraticRoots/InvariantBilinearForms](InvariantBilinearForms.lean) → [ClosedSurfaceWeights/Main](../../Main.lean) |
 | ReciprocityLaw | 1 | [QuadraticRoots/InvariantBilinearForms](InvariantBilinearForms.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

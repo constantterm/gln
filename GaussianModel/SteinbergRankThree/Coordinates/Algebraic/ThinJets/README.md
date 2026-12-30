@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/LowerB
 
 [ThinJets/Main](Main.lean) → [LowerBound/Main](../LowerBound/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `vec_mem`
 
-~~~lean
-theorem abs_length_le [Finite J] (t : ∀ a, IsThickness (A a)) (p : 0 < w) (e : 0 < ε) {C : Set G} (_ : IsCompact C) (ρ : ℕ) :
-~~~
+In this directory, [ThinJets.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BinomialJets.lean](BinomialJets.lean#L73) at line 73
+- $( j )$
 
-~~~lean
-theorem over_thinJetTests (k : 𝕜.Has z) (e : 0 < η) (p : 0 < w) (m) (A : J → Addr → ℝ) : Many.Over 𝕜 (thinJetTests σ z η m w A) :=
-~~~
+The conclusion is
+
+$$
+z . \mathsf{vec} \thinspace j \in \mathsf{coefOf} \thinspace z . \mathsf{vec} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_mem
+    (j) :
+    z.vec j ∈ coefOf z.vec 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionComparison"]
+    m1["ThinJets.Main"]
+    m2["Substitution"]
+    m3["LinearError"]
+    m4["LowerBound.Main"]
+    m5["DegreePerturbation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThinJets.SolutionComparison](SolutionComparison.lean) · [ThinJets.Main](Main.lean) · [ThinJets.Substitution](Substitution.lean) · [Algebraic.LinearError](../LinearError.lean) · [LowerBound.Main](../LowerBound/Main.lean) · [UpperBound.DegreePerturbation](../UpperBound/DegreePerturbation.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LowerBound | 2 | [ThinJets/Main](Main.lean) → [LowerBound/Main](../LowerBound/Main.lean) |
 | UpperBound | 2 | [ThinJets/Main](Main.lean) → [UpperBound/DegreePerturbation](../UpperBound/DegreePerturbation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

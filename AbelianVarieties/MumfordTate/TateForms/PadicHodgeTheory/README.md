@@ -16,17 +16,49 @@ One exit from this directory is [HodgeTate/FiniteIndexFixer](HodgeTate/FiniteInd
 
 [HodgeTate/FiniteIndexFixer](HodgeTate/FiniteIndexFixer.lean) → [Assembly/Fields](../../../PadicPeriodBound/SiegelFamilies/Assembly/Fields.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTate/FiniteIndexFixer.lean](HodgeTate/FiniteIndexFixer.lean#L152) at line 152
+## Statement of `axConstantExponent_nonneg`
 
-~~~lean
-theorem finiteIndex_fix (e : Qb →+* PadicAlgCl p) (F : IntermediateField ℚ ℂ)
-~~~
+In this subtree, [AxSenTate.AxConstant](AxSenTate/AxConstant.lean#L276) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTate/InertiaExtension.lean](HodgeTate/InertiaExtension.lean#L259) at line 259
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem Inert.extend {e : Qb →+* PadicAlgCl p} {σ : ℂ ≃+* ℂ} (h : Inert e σ) :
-~~~
+Here $\mathbf{N1}$ denotes `axConstantExponent`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma axConstantExponent_nonneg
+    (m : ℕ) :
+    0 ≤ axConstantExponent p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AxConstant"]
+    m2["AxLemma"]
+    m3["TateCharacterInertia"]
+    m4["FiniteIndexFixer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeTate.Defs](HodgeTate/Defs.lean) · [AxSenTate.AxConstant](AxSenTate/AxConstant.lean) · [AxSenTate.AxLemma](AxSenTate/AxLemma.lean) · [HodgeTate.TateCharacterInertia](HodgeTate/TateCharacterInertia.lean) · [HodgeTate.FiniteIndexFixer](HodgeTate/FiniteIndexFixer.lean)
 
 ## Subdirectories
 
@@ -56,5 +88,3 @@ theorem Inert.extend {e : Qb →+* PadicAlgCl p} {σ : ℂ ≃+* ℂ} (h : Inert
 | PadicPeriodBound | 3 | [HodgeTate/FiniteIndexFixer](HodgeTate/FiniteIndexFixer.lean) → [Assembly/Fields](../../../PadicPeriodBound/SiegelFamilies/Assembly/Fields.lean) |
 | AbelianVarieties | 2 | [HodgeTate/Defs](HodgeTate/Defs.lean) → [ThetaSystems/SpanningSystem](../AbelianVarieties/ThetaSystems/SpanningSystem.lean) |
 | ThetaModels | 2 | [HodgeTate/InertiaEigenvalue](HodgeTate/InertiaEigenvalue.lean) → [ThetaModels/HodgeTateValue](../../ThetaModels/HodgeTateValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

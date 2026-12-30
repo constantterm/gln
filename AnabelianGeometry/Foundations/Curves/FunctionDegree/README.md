@@ -16,17 +16,53 @@ One exit from this directory is [PoleDivisorDegree](PoleDivisorDegree.lean), imp
 
 [FunctionDegree/PoleDivisorDegree](PoleDivisorDegree.lean) → [FundamentalIdentity/Main](../../Valuations/FundamentalIdentity/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleDivisorDegree.lean](PoleDivisorDegree.lean#L15) at line 15
+## Statement of `exists_pole_of_not_isAlgebraic`
 
-~~~lean
-theorem fdeg_eq_deg_poleDivisor (g : ℤ) : FunctionDegreeEqDegPoleDivisor K F g := by
-~~~
+In this directory, [FunctionDegree.DivisorDegree](DivisorDegree.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleDivisor.lean](PoleDivisor.lean#L13) at line 13
+- $( \mathsf{hL0} : \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace K \thinspace F ) ) = 1 )$
 
-~~~lean
-def poleDiv (E : B.HDiv K F) : B.HDiv K F :=
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : \neg \mathsf{IsAlgebraic} \thinspace K \thinspace f )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{HPlace} \thinspace K \thinspace F , 1 \lt V . 1 . \mathsf{valuation} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pole_of_not_isAlgebraic
+    (hL0 : Module.finrank K (LSp (0 : HDiv K F)) = 1)
+    {f : F}
+    (hf : ¬ IsAlgebraic K f) :
+    ∃ V : HPlace K F, 1 < V.1.valuation f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisor"]
+    m1["DivisorDegree"]
+    m2["Main"]
+    m3["BasisOrders"]
+    m4["Transcendence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionDegree.PoleDivisor](PoleDivisor.lean) · [FunctionDegree.DivisorDegree](DivisorDegree.lean) · [FunctionDegree.Main](Main.lean) · [DefinableFunctions.BasisOrders](../../Families/DefinableFunctions/BasisOrders.lean) · [Specialization.Transcendence](../Specialization/Transcendence.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 5 | [FunctionDegree/DivisorDegree](DivisorDegree.lean) → [DefinableFunctions/BasisOrders](../../Families/DefinableFunctions/BasisOrders.lean) |
 | FieldTheory | 4 | [FunctionDegree/BoundedUniformizer](BoundedUniformizer.lean) → [Ultralimit/Dimensions](../../FieldTheory/Ultralimit/Dimensions.lean) |
 | Assembly | 3 | [FunctionDegree/BoundedUniformizer](BoundedUniformizer.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

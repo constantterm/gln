@@ -16,17 +16,49 @@ One exit from this directory is [PolydiscFrame](PolydiscFrame.lean), imported by
 
 [ThinJets/PolydiscFrame](PolydiscFrame.lean) → [Binomials/Main](../ThickBoxes/Binomials/Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolydiscFrame.lean](PolydiscFrame.lean#L142) at line 142
+## Statement of `boxExponent_inj₂`
 
-~~~lean
-theorem IsFrame.over {ν α : Type} [Fintype ν] [DecidableEq ν] {𝕜 B r z v m w u} (h : IsFrame (σ := σ) (ν := ν) (m := m) (w := w) 𝕜 B r z v u)
-~~~
+In this directory, [ThinJets.BoxPolynomials](BoxPolynomials.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxPolynomials.lean](BoxPolynomials.lean#L141) at line 141
+- $\lbrace e \thinspace d : \nu \to \mathsf{Fin} \thinspace n \rbrace$
 
-~~~lean
-theorem onBox_mulVec [Fintype ι] (b : Matrix κ ι (MvPolynomial ν Cl)) (x) : onBox n b *ᵥ cut n x = cut n (b *ᵥ x) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{expo} \thinspace e = \mathsf{expo} \thinspace d \leftrightarrow e = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boxExponent_inj₂
+    {e d : ν → Fin n} :
+    expo e = expo d ↔ e = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedTests"]
+    m1["BoxPolynomials"]
+    m2["GridBounds"]
+    m3["HasseDerivative"]
+    m4["PolydiscFrame"]
+    m5["Columns"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ManySolutions.MarkedTests](../MarkedTests.lean) · [ThinJets.BoxPolynomials](BoxPolynomials.lean) · [Analytic.GridBounds](../../../PadicHalfSpace/Analytic/GridBounds.lean) · [Interpolation.HasseDerivative](../../Interpolation/HasseDerivative.lean) · [ThinJets.PolydiscFrame](PolydiscFrame.lean) · [NearbyPoints.Columns](../NearbyPoints/Columns.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickBoxes | 3 | [ThinJets/PolydiscFrame](PolydiscFrame.lean) → [Binomials/Main](../ThickBoxes/Binomials/Main.lean) |
 | NearbyPoints | 2 | [ThinJets/BoxPolynomials](BoxPolynomials.lean) → [NearbyPoints/Columns](../NearbyPoints/Columns.lean) |
 | MeanValue | 1 | [ThinJets/Main](Main.lean) → [MeanValue/LineFrames](../MeanValue/LineFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

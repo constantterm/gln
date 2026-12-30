@@ -16,17 +16,60 @@ One exit from this directory is [CurveBound](CurveBound.lean), imported by [Abso
 
 [GaussHyperplaneBound/CurveBound](CurveBound.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveBound.lean](CurveBound.lean#L34) at line 34
+## Statement of `ne_zero_of_linProd_ne_zero`
 
-~~~lean
-theorem pencilGaussBound_of_chowFormHyperplanePoints : ChowFormExists p → ChowFormSupportEq p → ChowFormHyperplanePoints p → PencilGaussBound p := by
-~~~
+In this directory, [GaussHyperplaneBound.Hyperplanes](Hyperplanes.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportBound.lean](SupportBound.lean#L9) at line 9
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gaussHyperplaneBound_of_hyperplanePoints : ChowFormHyperplanePoints p → ChowFormGaussHyperplaneBound p := by
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $\lbrace \delta : \mathbb{N} \rbrace$
+
+- $\lbrace c : \Omega \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace \delta \to \mathsf{Fin} \thinspace n \to \Omega \rbrace$
+
+- $( h : \mathsf{linProd} \thinspace c \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+c \ne 0 \land \forall i , y \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_of_linProd_ne_zero
+    {Ω : Type}
+    [Field Ω]
+    {δ : ℕ}
+    {c : Ω}
+    {y : Fin δ → Fin n → Ω}
+    (h : linProd c y ≠ 0) :
+    c ≠ 0 ∧ ∀ i, y i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PencilPolynomial"]
+    m1["Hyperplanes"]
+    m2["SupportBound"]
+    m3["CurveBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussHyperplaneBound.PencilPolynomial](PencilPolynomial.lean) · [GaussHyperplaneBound.Hyperplanes](Hyperplanes.lean) · [GaussHyperplaneBound.SupportBound](SupportBound.lean) · [GaussHyperplaneBound.CurveBound](CurveBound.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GaussHyperplaneBound/CurveBound](CurveBound.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

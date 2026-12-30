@@ -16,17 +16,52 @@ One exit from this directory is [Part25](Part25.lean), imported by [Monodromy/Le
 
 [Lemmas/Part25](Part25.lean) → [LemmasPart03/Part05](../../../Monodromy/LemmasPart03/Part05.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part25.lean](Part25.lean#L15) at line 15
+## Statement of `topEquiv_conj_mem_homologyTrivial`
 
-~~~lean
-theorem irreducibleMotivesGiveCurve_of_proTwoSections (di : CurveAtEachPlace.CurveOrPreservedClass) (cn : ThirdMarkedMotiveStatement) (g1 : G1) (gc : CurveAtEachPlace.GraphOfClosedGroup) (ne : Irreducib…
-~~~
+In this directory, [Lemmas.Part14](Part14.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+- $\lbrace k : ( \top : \mathsf{Subgroup} \thinspace N ) \to ( \top : \mathsf{Subgroup} \thinspace N ) \rbrace$
 
-~~~lean
-theorem proTwoSectionsEllipticCurve_of_senTheoryCharts (lvl : closedLevelWithoutFiniteOrbit) (ch : AbsoluteGenusZero.PuncturedLineGeneratorStatement) (sq : SubquotientClaim) (vq : LocalDataTransfer) (wq…
-~~~
+$$
+( m : k \in \mathbf{N1}_{2} \thinspace p \thinspace ( \mathsf{cs} \thinspace ( \mathsf{iwG} \thinspace p \thinspace A \thinspace N ) ) \thinspace \top )
+$$
+
+Here $\mathbf{N1}$ denotes `HomologyTrivialStabilizer`.
+
+The conclusion is
+
+$$
+\mathsf{Subgroup} . \mathsf{topEquiv} \thinspace \circ k \thinspace \circ \mathsf{Subgroup} . \mathsf{topEquiv} . \mathsf{symm} \in \mathbf{N1}_{2} \thinspace p \thinspace ( \mathsf{cs} \thinspace A ) \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topEquiv_conj_mem_homologyTrivial
+    {k : (⊤ : Subgroup N) → (⊤ : Subgroup N)}
+    (m : k ∈ HomologyTrivialStabilizer₂ p (cs (iwG p A N)) ⊤) :
+    Subgroup.topEquiv ∘ k ∘ Subgroup.topEquiv.symm ∈ HomologyTrivialStabilizer₂ p (cs A) N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part15"]
+    m1["Part14"]
+    m2["Continuous<br/>AutomorphismTrace"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lemmas.Part15](Part15.lean) · [Lemmas.Part14](Part14.lean) · [Layers.ContinuousAutomorphismTrace](../../../PowerSeriesLayers/Layers/ContinuousAutomorphismTrace.lean) · [Part23.Main](../Main.lean)
 
 ## Files here
 
@@ -91,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 24 | [Lemmas/Part01](Part01.lean) → [Part23/Main](../Main.lean) |
 | Monodromy | 1 | [Lemmas/Part25](Part25.lean) → [LemmasPart03/Part05](../../../Monodromy/LemmasPart03/Part05.lean) |
 | Part26 | 1 | [Lemmas/Part25](Part25.lean) → [Complements/Part04](../../Part26/Part11/Complements/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

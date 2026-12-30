@@ -16,17 +16,51 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Reciproc
 
 [CurveGroupPresentation/Theorems](Theorems.lean) → [Layers/RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L50) at line 50
+## Statement of `nf_conj_iff`
 
-~~~lean
-theorem existsGraphMovingExtension_holds : ExistsMarkedExtensionInstance p := SurfaceGroupStructure.existsGraphMovingExtension_of_padicInstance p (curvePadicInstance_holds p) (curveModels_holds p)
-~~~
+In this subtree, [QuadraticWordNormalForm.FamilyNormalForms](QuadraticWordNormalForm/FamilyNormalForms.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceGroupStructure/CanonicalGeneratorsModels.lean](SurfaceGroupStructure/CanonicalGeneratorsModels.lean#L80) at line 80
+- $\lbrace K : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem as_mod (p : ℕ) [Fact p.Prime] : Mod_Cut p := by
-~~~
+- $\lbrace c \thinspace x : G \rbrace$
+
+- $( \mathsf{hc} : c \in K )$
+
+The conclusion is
+
+$$
+c \cdot x \cdot c^{-1} \in K \leftrightarrow x \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nf_conj_iff
+    {K : Subgroup G}
+    {c x : G}
+    (hc : c ∈ K) :
+    c * x * c⁻¹ ∈ K ↔ x ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FamilyNormalForms"]
+    m2["BoundarySplitting"]
+    m3["SingleWord"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveGroupPresentation.Statement](Statement.lean) · [QuadraticWordNormalForm.FamilyNormalForms](QuadraticWordNormalForm/FamilyNormalForms.lean) · [QuadraticWordNormalForm.BoundarySplitting](QuadraticWordNormalForm/BoundarySplitting.lean) · [QuadraticWordNormalForm.SingleWord](QuadraticWordNormalForm/SingleWord.lean)
 
 ## Subdirectories
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 11 | [CurveGroupPresentation/Theorems](Theorems.lean) → [Layers/RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean) |
 | NodalDataProfiniteIntegers | 7 | [CurveGroupPresentation/RootsOfUnityTheorems](RootsOfUnityTheorems.lean) → [CurveIsomorphisms/CurveGroupDescriptions](../NodalDataProfiniteIntegers/CurveIsomorphisms/CurveGroupDescriptions.lean) |
 | NodalTheorem | 4 | [CurveGroupPresentation/Theorems](Theorems.lean) → [NodalTheorem/Theorems](../NodalTheorem/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

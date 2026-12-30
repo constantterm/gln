@@ -16,17 +16,47 @@ One exit from this directory is [DiagonalLocalData](DiagonalLocalData.lean), imp
 
 [Origins/DiagonalLocalData](DiagonalLocalData.lean) → [BasePoints/ParallelCore](../../BasePoints/ParallelCore.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiagonalLocalData.lean](DiagonalLocalData.lean#L96) at line 96
+## Statement of `prm_gen_eq_zero_iff`
 
-~~~lean
-theorem IsSolutionKernel.exists_gen (h : IsSolutionKernel P I) (ok : d.Ok) (ha : d a = disc n ()) (s : IsPlainSolution d H B S P) (z : ∀ q, parameters₂ P q = 0) (Q Z) :
-~~~
+In this directory, [Origins.DiagonalLocalData](DiagonalLocalData.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisation.lean](Specialisation.lean#L78) at line 78
+- $\lbrace N \thinspace q \rbrace$
 
-~~~lean
-theorem exists_regular [IsCNL O] {I : Ideal (Ser O σ)} (h : RegAt I (maximalIdeal _)) : ∃ (B : Type) (_ : CommRing B) (_ : Algebra O B) (_ : IsCNL B) (f : Ser O σ →ₐ[O] B),
-~~~
+The conclusion is
+
+$$
+\mathsf{parameters}_{2} \thinspace ( \mathsf{gen} \thinspace N \thinspace P ) \thinspace q = 0 \leftrightarrow q \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prm_gen_eq_zero_iff
+    {N q} :
+    parameters₂ (gen N P) q = 0 ↔ q ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionKernel"]
+    m1["DiagonalLocalData"]
+    m2["Specialisation"]
+    m3["RootGenerisation"]
+    m4["ParallelCore"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Origins.SolutionKernel](SolutionKernel.lean) · [Origins.DiagonalLocalData](DiagonalLocalData.lean) · [Origins.Specialisation](Specialisation.lean) · [Origins.RootGenerisation](RootGenerisation.lean) · [BasePoints.ParallelCore](../../BasePoints/ParallelCore.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BasePoints | 1 | [Origins/DiagonalLocalData](DiagonalLocalData.lean) → [BasePoints/ParallelCore](../../BasePoints/ParallelCore.lean) |
 | Compressions | 1 | [Origins/Specialisation](Specialisation.lean) → [TwoFlags/SignInvolution](../../../Compressions/TwoFlags/SignInvolution.lean) |
 | RootAndOrigins.lean | 1 | [Origins/Sheets](Sheets.lean) → [Tripod/RootAndOrigins](../RootAndOrigins.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

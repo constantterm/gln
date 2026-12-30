@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/G
 
 [LocalTheorem/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L204) at line 204
+## Statement of `exists_normalisingProduct_ne_zero`
 
-~~~lean
-theorem FontaineMazurTheory.Z.uniformLocalImplication_holds : FontaineMazurTheory.Z.UniformLocalImplication := FontaineMazurTheory.Z.Q.uniformLocalImplication_proof
-~~~
+In this directory, [LocalTheorem.TopCharacter](TopCharacter.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualRanks.lean](EqualRanks.lean#L147) at line 147
+- $( L : \mathsf{LF} \thinspace C )$
 
-~~~lean
-theorem FontaineMazurTheory.Z.peelImplication_holds : FontaineMazurTheory.Z.PeelImplication := fun h1 h2 hG hT hE hF 𝕜 _ C L b n m M M' W w s₀ t tW tw le g p => by
-~~~
+- $( M \thinspace M^{\prime} : \mathsf{Multiset} \thinspace ( \mathsf{PP} \thinspace C ) )$
+
+The conclusion is
+
+$$
+\exists z , L . \mathsf{aa} \thinspace M \thinspace M^{\prime} \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_normalisingProduct_ne_zero
+    (L : LF C)
+    (M M' : Multiset (PP C)) :
+    ∃ z, L.aa M M' z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinTransforms"]
+    m1["TopCharacter"]
+    m2["GodementSections"]
+    m3["ApproximateIdentity"]
+    m4["EqualRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalTheorem.MellinTransforms](MellinTransforms.lean) · [LocalTheorem.TopCharacter](TopCharacter.lean) · [ArchimedeanRankinSelberg.GodementSections](../../SmallRank/LFunctions/ArchimedeanRankinSelberg/GodementSections.lean) · [GodementSections.ApproximateIdentity](../../SmallRank/RealGroups/GodementSections/ApproximateIdentity.lean) · [LocalTheorem.EqualRanks](EqualRanks.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 2 | [LocalTheorem/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [DistributionGluing](DistributionGluing.lean), i
 
 [TwistProportionality/DistributionGluing](DistributionGluing.lean) → [MeasureTwist/ProportionalityLemma](../MeasureTwist/ProportionalityLemma.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DistributionGluing.lean](DistributionGluing.lean#L103) at line 103
+## Statement of `exists_openSubgroup_of_isClopen`
 
-~~~lean
-theorem dist_of_good (m m' : (X → B) → ι → B) (hgood : ∀ W : OpenSubgroup Z, ∃! k, IsGood W m m' k) :
-~~~
+In this directory, [TwistProportionality.FreeProfiniteAction](FreeProfiniteAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L332) at line 332
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
 
-~~~lean
-theorem existsUnique_good [Module.Flat (Z2 p) B] [ArtinSoluble.PComplete p B] [ArtinAllFields.EF.Op.IsCentre p Z] [T2Space X] [TotallyDisconnectedSpace X] [LocallyCompactSpace X]
-~~~
+- $( \mathsf{hU} : \mathsf{IsClopen} \thinspace U )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{OpenSubgroup} \thinspace Z , \forall z \in U , \forall w \in W , z \cdot w \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openSubgroup_of_isClopen
+    {U : Set Z}
+    (hU : IsClopen U) :
+    ∃ W : OpenSubgroup Z, ∀ z ∈ U, ∀ w ∈ W, z * w ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FreeProfiniteAction"]
+    m2["FiniteLevel"]
+    m3["DistributionGluing"]
+    m4["WeightRepresentation<br/>Properties"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalModel.Defs](../../../SolubleLayers/LinearMethod/LocalModel/Defs.lean) · [TwistProportionality.FreeProfiniteAction](FreeProfiniteAction.lean) · [TwistProportionality.FiniteLevel](FiniteLevel.lean) · [TwistProportionality.DistributionGluing](DistributionGluing.lean) · [LocalModel.WeightRepresentationProperties](../../../SolubleLayers/LinearMethod/LocalModel/WeightRepresentationProperties.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [TwistProportionality/DistributionGluing](DistributionGluing.lean) → [MeasureTwist/ProportionalityLemma](../MeasureTwist/ProportionalityLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

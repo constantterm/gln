@@ -16,17 +16,44 @@ One exit from this directory is [MomentFunctionals](MomentFunctionals.lean), imp
 
 [LaplaceTransform/MomentFunctionals](MomentFunctionals.lean) → [LocalBigMonodromy/RationalCohomologyFrame](../RationalCohomologyFrame.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MomentFunctionals.lean](MomentFunctionals.lean#L241) at line 241
+## Statement of `mem_amiceRing`
 
-~~~lean
-theorem sum_smul_eq_of_sum_eq (hε : 0 < ε) {a θ : ι → K} {S : Finset ι} {g g' : ι → K⟦X⟧}
-~~~
+In this directory, [LaplaceTransform.AmiceRing](AmiceRing.lean#L203) gives the following theorem. Section variables and instances remain in scope.
 
-From [AmiceRing.lean](AmiceRing.lean#L204) at line 204
+The conclusion is
 
-~~~lean
-theorem mem_amiceRing : f ∈ amiceRing hω ↔ IsAnalytic ω f := Iff.rfl
-~~~
+$$
+f \in \mathsf{amiceRing} \thinspace h \omega \leftrightarrow \mathsf{IsAnalytic} \thinspace \omega \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_amiceRing :
+    f ∈ amiceRing hω ↔ IsAnalytic ω f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MomentFunctionals"]
+    m1["AmiceRing"]
+    m2["LaplaceTransform"]
+    m3["IwasawaAlgebraImage"]
+    m4["RationalCohomologyFrame"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LaplaceTransform.MomentFunctionals](MomentFunctionals.lean) · [LaplaceTransform.AmiceRing](AmiceRing.lean) · [LocalBigMonodromy.LaplaceTransform](../LaplaceTransform.lean) · [LocalBigMonodromy.IwasawaAlgebraImage](../IwasawaAlgebraImage.lean) · [LocalBigMonodromy.RationalCohomologyFrame](../RationalCohomologyFrame.lean)
 
 ## Files here
 
@@ -50,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LaplaceTransform.lean | 1 | [LaplaceTransform/AmiceRing](AmiceRing.lean) → [LocalBigMonodromy/LaplaceTransform](../LaplaceTransform.lean) |
 | RationalCohomologyFrame.lean | 1 | [LaplaceTransform/MomentFunctionals](MomentFunctionals.lean) → [LocalBigMonodromy/RationalCohomologyFrame](../RationalCohomologyFrame.lean) |
 | SemiInvariants.lean | 1 | [LaplaceTransform/MomentFunctionals](MomentFunctionals.lean) → [LocalBigMonodromy/SemiInvariants](../SemiInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

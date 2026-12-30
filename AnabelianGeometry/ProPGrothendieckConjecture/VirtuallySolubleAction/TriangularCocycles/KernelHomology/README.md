@@ -16,17 +16,63 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Virtua
 
 [KernelHomology/Reduction](Reduction.lean) → [TriangularCocycles/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L12) at line 12
+## Statement of `mem_coboundaries_of_vanish_on_ker`
 
-~~~lean
-theorem h4_of (bf : BoundedFunctionRingProperties) (ul : CommonConstituentsAreRare) (op : LineForCountablyManyWalls) (zf : OrthogonalIsFixed) (ng : NoMapsAtGeneralPairs) (xl : XL') (eg : TwoLinesCompari…
-~~~
+In this directory, [KernelHomology.FoxVectors](FoxVectors.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FoxVectors.lean](FoxVectors.lean#L75) at line 75
+- $( n : \chi \ne 1 )$
 
-~~~lean
-theorem X_pow_dvd_sub_sum_foxVector {Q : Type} [Group Q] [TopologicalSpace Q] {O : Subgroup Q} {h} {x : Fin h ⊕ Fin h → O} {ω : O →* SurfacePowerSeriesRing p h} {y α} (f : IsSurfaceFoxVector x ω y α) {e…
-~~~
+- $\lbrace c \rbrace$
+
+- $( m : c \in \mathbf{N1} \thinspace \chi )$
+
+- $( k : \psi . \mathsf{ker} \le \chi . \mathsf{ker} )$
+
+- $( h : \forall y \in \psi . \mathsf{ker} , c \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `ContinuousTwistedCocycles`, $\mathbf{N2}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N2} \thinspace \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coboundaries_of_vanish_on_ker
+    (n : χ ≠ 1)
+    {c}
+    (m : c ∈ ContinuousTwistedCocycles χ)
+    (k : ψ.ker ≤ χ.ker)
+    (h : ∀ y ∈ ψ.ker, c y = 0) :
+    c ∈ TwistedCoboundaries χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeckGroupFaithful"]
+    m1["FoxVectors"]
+    m2["Main"]
+    m3["Part05"]
+    m4["Blocks"]
+    m5["SeriesAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniversalCharacter.DeckGroupFaithful](../../UniversalCharacter/DeckGroupFaithful.lean) · [KernelHomology.FoxVectors](FoxVectors.lean) · [CompositionFactors.Main](../../CompositionFactors/Main.lean) · [Lemmas.Part05](../../../IrreducibleLayers/FrattiniDescent/Lemmas/Part05.lean) · [KernelHomology.Blocks](Blocks.lean) · [CommutatorCocycles.SeriesAction](../../../InfiniteGeometricImage/CommutatorCocycles/SeriesAction.lean)
 
 ## Files here
 
@@ -58,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 1 | [KernelHomology/FoxVectors](FoxVectors.lean) → [CommutatorCocycles/SeriesAction](../../../InfiniteGeometricImage/CommutatorCocycles/SeriesAction.lean) |
 | Main.lean | 1 | [KernelHomology/Reduction](Reduction.lean) → [TriangularCocycles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

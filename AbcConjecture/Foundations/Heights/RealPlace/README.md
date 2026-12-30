@@ -16,17 +16,45 @@ One exit from this directory is [IsometricEmbedding](IsometricEmbedding.lean), i
 
 [RealPlace/IsometricEmbedding](IsometricEmbedding.lean) → [LiouvillePoints/Defs](../../WittJets/LiouvillePoints/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsometricEmbedding.lean](IsometricEmbedding.lean#L58) at line 58
+## Statement of `dist`
 
-~~~lean
-theorem exists_embed : ∃ ι : S.X → Fil P.𝔏, PreservesConeInner ι ∧ (∀ x, (ι x).ctr = ι x) ∧
-~~~
+In this directory, [RealPlace.IsometricEmbedding](IsometricEmbedding.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L92) at line 92
+- $( x \thinspace z : X )$
 
-~~~lean
-theorem realPlace_link : InfLink u (realPlace P ι) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( \iota \thinspace x ) \thinspace ( \iota \thinspace z ) = \mathsf{dist} \thinspace x \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist
+    (x z : X) :
+    dist (ι x) (ι z) = dist x z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["IsometricEmbedding"]
+    m2["Construction"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RealPlace.Density](Density.lean) · [RealPlace.IsometricEmbedding](IsometricEmbedding.lean) · [RealPlace.Construction](Construction.lean) · [LiouvillePoints.Defs](../../WittJets/LiouvillePoints/Defs.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Transfer | 1 | [RealPlace/Construction](Construction.lean) → [Transfer/RealPlace](../Transfer/RealPlace.lean) |
 | WittJets | 1 | [RealPlace/IsometricEmbedding](IsometricEmbedding.lean) → [LiouvillePoints/Defs](../../WittJets/LiouvillePoints/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

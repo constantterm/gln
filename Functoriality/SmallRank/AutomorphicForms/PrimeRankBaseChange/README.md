@@ -16,17 +16,57 @@ One exit from this directory is [SingleMember](SingleMember.lean), imported by [
 
 [PrimeRankBaseChange/SingleMember](SingleMember.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleMember.lean](SingleMember.lean#L2063) at line 2063
+## Statement of `mem_s2`
 
-~~~lean
-theorem arthurClozel_of_baseChangeAny (h : BaseChangeAny) : CuspFormRestatements.ArthurClozel := by
-~~~
+In this directory, [PrimeRankBaseChange.SingleMember](SingleMember.lean#L1431) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L170) at line 170
+- $\lbrace a : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem infinitesimalCharacterBaseChange_holds (I : AutomorphicTensorProduct.In) (r : TotallyRealFunctoriality.ReRes) : InfinitesimalCharacterBaseChange₂ := by
-~~~
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( h : z \in \mathbf{N1} . \mathsf{sym2} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `CuspFormTheorems`.
+
+The conclusion is
+
+$$
+\exists x \in a , \exists y \in a , z = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_s2
+    {a : Multiset ℂ}
+    {z : ℂ}
+    (h : z ∈ CuspFormTheorems.sym2 a) :
+    ∃ x ∈ a, ∃ y ∈ a, z = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionAdjunction"]
+    m1["SingleMember"]
+    m2["SatakeForm"]
+    m3["SelfTwistNoncuspidal"]
+    m4["RamifiedCharacter"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PrimeRankBaseChange.InductionAdjunction](InductionAdjunction.lean) · [PrimeRankBaseChange.SingleMember](SingleMember.lean) · [PrimeRankBaseChange.SatakeForm](SatakeForm.lean) · [PrimeRankBaseChange.SelfTwistNoncuspidal](SelfTwistNoncuspidal.lean) · [Patching.RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) · [Ramanujan.Main](../Ramanujan/Main.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [PrimeRankBaseChange/Statement](Statement.lean) → [TotallyRealModularity/ExactBaseChange](../../EllipticCurves/TotallyRealModularity/ExactBaseChange.lean) |
 | Reciprocity | 4 | [PrimeRankBaseChange/SingleMember](SingleMember.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | SystemsOfForms | 3 | [PrimeRankBaseChange/InductionAdjunction](InductionAdjunction.lean) → [SystemsOfForms/DiagonalParts](../SystemsOfForms/DiagonalParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

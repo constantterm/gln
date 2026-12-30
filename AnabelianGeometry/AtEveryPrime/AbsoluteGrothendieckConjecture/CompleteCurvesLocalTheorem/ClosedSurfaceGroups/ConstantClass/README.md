@@ -16,11 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [ConstantClass/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `two_le_rank_of_level₂_atEveryPrime`
 
-~~~lean
-theorem weightZeroCycleConstantClass_of_eigensections₂_atEveryPrime (h1 : SurfaceGroupEigensections p) (h2 : MinorLogDerivIndependent p) (hTJ : ClosedSurfaceClasses.UnconditionalSenOperator.SenOperatorO…
-~~~
+In a related module on the import path, [UniversalNorms.Main](../UniversalNorms/Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( h : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
+
+- $\lbrace X : \mathbf{N2} \thinspace p \rbrace$
+
+- $\lbrace M : \mathbf{N3} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( \mathsf{hl} : z . \mathsf{Level} )$
+
+Here $\mathbf{N1}$ denotes `ClassHypotheses`, $\mathbf{N2}$ denotes `CtxAtEveryPrime`, $\mathbf{N3}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le M . h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_rank_of_level₂_atEveryPrime
+    (h : ClassHypotheses₂AtEveryPrime p)
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (hl : z.Level) :
+    2 ≤ M.h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.ConstantClass.Main"]
+    m1["UniversalNorms.Main"]
+    m2["GaussFieldsAndJets"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.ConstantClass.Main"]
+    m4["FlatConnection.Main"]
+    m5["UnramifiedNorms"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ConstantClass.Main](Main.lean) · [UniversalNorms.Main](../UniversalNorms/Main.lean) · [SenDataSplitting.GaussFieldsAndJets](../../../SenDataSplitting/GaussFieldsAndJets.lean) · [ConstantClass.Main](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/ConstantClass/Main.lean) · [FlatConnection.Main](../FlatConnection/Main.lean) · [AbelRelation.UnramifiedNorms](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/UnramifiedNorms.lean)
 
 ## Files here
 
@@ -48,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 1 | [ConstantClass/Main](Main.lean) → [AbelRelation/UnramifiedNorms](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/UnramifiedNorms.lean) |
 | UniversalNorms | 1 | [ConstantClass/Main](Main.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

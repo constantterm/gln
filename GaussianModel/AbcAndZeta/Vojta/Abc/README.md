@@ -16,17 +16,50 @@ One exit from this directory is [SlopeTwo](SlopeTwo.lean), imported by [SerreUni
 
 [Abc/SlopeTwo](SlopeTwo.lean) → [Proof/SerreUniformityQuestion](../../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SlopeTwo.lean](SlopeTwo.lean#L172) at line 172
+## Statement of `orderAtCentre_eq_zero`
 
-~~~lean
-theorem absLogHeight₁_le_slope_two (t : ℕ) {e : ℕ} (he : 11 ≤ e) {F : Type} [Field F]
-~~~
+In this directory, [Abc.Centre](Centre.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittVanishingOnLine.lean](WittVanishingOnLine.lean#L449) at line 449
+- $\lbrace v : \mathsf{Place} \thinspace F \rbrace$
 
-~~~lean
-theorem mul_sub_lt {x : F} (hx₀ : x ≠ 0) (hx₁ : x ≠ 1) {δ : Place F → ℝ}
-~~~
+- $( \mathsf{hv} : v \notin \mathsf{radicalPlaces} \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{orderAtCentre} \thinspace x \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderAtCentre_eq_zero
+    {v : Place F}
+    (hv : v ∉ radicalPlaces x) :
+    orderAtCentre x v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Centre"]
+    m2["IntegralScaling"]
+    m3["House"]
+    m4["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Abc.Centre](Centre.lean) · [Approximation.IntegralScaling](../../../../ForMathlib/NumberField/Approximation/IntegralScaling.lean) · [Height.House](../../../../ForMathlib/Height/House.lean) · [Abc.Chart](Chart.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbcConjecture | 1 | [Abc/SlopeTwo](SlopeTwo.lean) → [Proof/SerreUniformityQuestion](../../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

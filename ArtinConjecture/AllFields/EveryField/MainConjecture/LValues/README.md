@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [LValues/Main](Main.lean) → [MainConjecture/Values](../Values.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L160) at line 160
+## Statement of `deg_ne`
 
-~~~lean
-theorem prod_evFin (one : ∀ g, (ψ₀ g).1 - 1 ∈ maximalIdeal R) {S₁ : ∀ j, (F j).Lev} (md : ∀ j, Mod (S₁ j) (S.above (le j))) {θ : ∀ j, Sys (F j) R}
-~~~
+In this directory, [LValues.Euler](Euler.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [Integers.lean](Integers.lean#L172) at line 172
+The conclusion is
 
-~~~lean
-theorem takes_prod {J : Type} {x : J → Bdry (𝔪 R) X} (h : ∀ j, IsOver (x j)) (s : Finset J) :
-~~~
+$$
+\mathsf{deg} \thinspace K \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_ne :
+    deg K v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Euler"]
+    m2["MeasureSystemDefs"]
+    m3["Lemmas"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [LValues.Euler](Euler.lean) · [MainConjecture.MeasureSystemDefs](../MeasureSystemDefs.lean) · [Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [LValues.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Operators | 6 | [LValues/Integers](Integers.lean) → [EulerCycles/OverconvergentFarValues](../../Operators/EulerCycles/OverconvergentFarValues.lean) |
 | Values.lean | 1 | [LValues/Main](Main.lean) → [MainConjecture/Values](../Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

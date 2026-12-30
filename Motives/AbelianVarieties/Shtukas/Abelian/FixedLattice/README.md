@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Abelian/
 
 [FixedLattice/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `dagger_dagger`
 
-~~~lean
-theorem fixed [StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws] {W : HeightedPlaceSystem} [W.HasShtukas] [W.HasSpeed] (hM : M.Pairing)
-~~~
+In this directory, [FixedLattice.Tensors](Tensors.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vectors.lean](Vectors.lean#L145) at line 145
+- $( z )$
 
-~~~lean
-theorem fixed_of_positiveAt (hM : M.Pairing)
-~~~
+The conclusion is
+
+$$
+\mathsf{dagger} \thinspace V \thinspace g \thinspace ( \mathsf{dagger} \thinspace V \thinspace g \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dagger_dagger
+    (z) :
+    dagger V g (dagger V g z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPairingRiemannForm"]
+    m1["Tensors"]
+    m2["GaloisLevels"]
+    m3["Defs"]
+    m4["Vectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statement.WeilPairingRiemannForm](../../../../Shtukas/AbelianVarieties/Statement/WeilPairingRiemannForm.lean) · [FixedLattice.Tensors](Tensors.lean) · [Shtuka.GaloisLevels](../../Shtuka/GaloisLevels.lean) · [Vectors.Defs](../Vectors/Defs.lean) · [FixedLattice.Vectors](Vectors.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightOneOccurrence.lean | 1 | [FixedLattice/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PointDuality](PointDuality.lean), imported by [
 
 [MovingPart/PointDuality](PointDuality.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PointDuality.lean](PointDuality.lean#L224) at line 224
+## Statement of `orthogonal_antitone`
 
-~~~lean
-theorem h4p_of (kc : ConstituentPartsRise) : RisingFamiliesPersist → C0 → T0 → H4 → NoIsotropicMovingPart → H4' := by
-~~~
+In this directory, [MovingPart.PointDuality](PointDuality.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( h : X \le Y )$
 
-~~~lean
-theorem h3_of (bf : BoundedFunctionRingProperties) (_un : SpansStabiliseUniformly) (pe : RisingFamiliesPersist) (sw : SplittingSymmetries) (_yk : YK') (_ul : CommonConstituentsAreRare) (p1 : P1) (p2 : P…
-~~~
+The conclusion is
+
+$$
+\mathsf{pq} \thinspace \psi \thinspace Y \le \mathsf{pq} \thinspace \psi \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orthogonal_antitone
+    (h : X ≤ Y) :
+    pq ψ Y ≤ pq ψ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianStep"]
+    m1["PointDuality"]
+    m2["Part01"]
+    m3["Subquotient"]
+    m4["Main"]
+    m5["TranslateOrthogonal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pairs.AbelianStep](../Pairs/AbelianStep.lean) · [MovingPart.PointDuality](PointDuality.lean) · [Lemmas.Part01](../../CompositionFactors/Lemmas/Part01.lean) · [Trace.Subquotient](../../CompositionFactors/Trace/Subquotient.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [PairingFamilies.TranslateOrthogonal](../../../InfiniteGeometricImage/PairingFamilies/TranslateOrthogonal.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassRanks | 2 | [MovingPart/InverseCharacter](InverseCharacter.lean) → [ClassRanks/PureChains](../ClassRanks/PureChains.lean) |
 | CocyclePaths | 1 | [MovingPart/DeepGroups](DeepGroups.lean) → [Transitivity/Main](../../CocyclePaths/Transitivity/Main.lean) |
 | CompositionFactors | 1 | [MovingPart/InverseCharacter](InverseCharacter.lean) → [Trace/Subquotient](../../CompositionFactors/Trace/Subquotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

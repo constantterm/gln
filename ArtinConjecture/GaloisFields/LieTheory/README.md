@@ -16,17 +16,47 @@ One exit from this directory is [WeylIntegrationSpecialUnitary/Eigenvalues](Weyl
 
 [WeylIntegrationSpecialUnitary/Eigenvalues](WeylIntegrationSpecialUnitary/Eigenvalues.lean) → [Assembly/ExponentialSums](../../AllFields/EveryField/Assembly/ExponentialSums.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeylIntegrationSpecialUnitary/Eigenvalues.lean](WeylIntegrationSpecialUnitary/Eigenvalues.lean#L136) at line 136
+## Statement of `isConstantWeight_iff`
 
-~~~lean
-theorem eig (g : Matrix (Fin N) (Fin N) ℂ) (hu : g * star g = 1) (hu' : star g * g = 1) (hdet : g.det = 1) :
-~~~
+In this subtree, [WeylIntegrationSpecialUnitary.ConstantTerm](WeylIntegrationSpecialUnitary/ConstantTerm.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeylIntegrationSpecialUnitary/Main.lean](WeylIntegrationSpecialUnitary/Main.lean#L35) at line 35
+- $( w : \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.eWeylSU_holds : ArtinGalois.BaseChangeLemmaOfInputs.EWeylSU := by
-~~~
+Here $\mathbf{N1}$ denotes `IsConstantWeight`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \leftrightarrow \exists j , w = \mathsf{cst} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConstantWeight_iff
+    (w : Fin (2 * n + 1) → ℤ) :
+    IsConstantWeight w ↔ ∃ j, w = cst j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvalues"]
+    m1["ConstantTerm"]
+    m2["WeylIntegration"]
+    m3["ConstantTermVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeylIntegrationSpecialUnitary.Eigenvalues](WeylIntegrationSpecialUnitary/Eigenvalues.lean) · [WeylIntegrationSpecialUnitary.ConstantTerm](WeylIntegrationSpecialUnitary/ConstantTerm.lean) · [RelativeTraceFormula.WeylIntegration](../Statements/RelativeTraceFormula/WeylIntegration.lean) · [WeylIntegrationSpecialUnitary.ConstantTermVanishing](WeylIntegrationSpecialUnitary/ConstantTermVanishing.lean)
 
 ## Subdirectories
 
@@ -61,5 +91,3 @@ theorem ArtinGalois.BaseChangeLemmaOfInputs.eWeylSU_holds : ArtinGalois.BaseChan
 | LFunctions | 3 | [CompactSymplecticTorus/Main](CompactSymplecticTorus/Main.lean) → [MeanValueAssembly/ReductionToHighRank](../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
 | PadicGroups | 2 | [CompactSymplecticTorus/Main](CompactSymplecticTorus/Main.lean) → [LocalPeriods/SymplecticDeterminant](../PadicGroups/LocalPeriods/SymplecticDeterminant.lean) |
 | AllFields | 1 | [WeylIntegrationSpecialUnitary/Eigenvalues](WeylIntegrationSpecialUnitary/Eigenvalues.lean) → [Assembly/ExponentialSums](../../AllFields/EveryField/Assembly/ExponentialSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

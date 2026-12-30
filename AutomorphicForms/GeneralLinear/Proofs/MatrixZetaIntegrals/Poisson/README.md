@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Poisson/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `vec_surj`
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef4 → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_trans → MatrixZetaI…
-~~~
+In this directory, [Poisson.KroneckerMatrix](KroneckerMatrix.lean#L73) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixSummation.lean](MatrixSummation.lean#L71) at line 71
+- $( \xi : \mathsf{Fin} \thinspace ( n \cdot n ) \to R )$
 
-~~~lean
-theorem main : AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_poi → MatrixPoissonSummation := by
-~~~
+Here $\mathbf{N1}$ denotes `MatrixZetaIntegrals`.
+
+The conclusion is
+
+$$
+\exists X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R , \mathbf{N1} . \mathsf{vec} \thinspace X = \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma vec_surj
+    (ξ : Fin (n * n) → R) :
+    ∃ X : Matrix (Fin n) (Fin n) R, MatrixZetaIntegrals.vec X = ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["KroneckerMatrix"]
+    m2["MatrixSummation"]
+    m3["EulerProduct"]
+    m4["MatrixPoissonSummation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MatrixZetaIntegrals.Statement](../../../MatrixZetaIntegrals/Statement.lean) · [Poisson.KroneckerMatrix](KroneckerMatrix.lean) · [Poisson.MatrixSummation](MatrixSummation.lean) · [MatrixZetaIntegrals.EulerProduct](../EulerProduct.lean) · [ZetaIntegrals.MatrixPoissonSummation](../../EisensteinSums/ZetaIntegrals/MatrixPoissonSummation.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EisensteinSums | 1 | [Poisson/MatrixSummation](MatrixSummation.lean) → [ZetaIntegrals/MatrixPoissonSummation](../../EisensteinSums/ZetaIntegrals/MatrixPoissonSummation.lean) |
 | EveryPlace | 1 | [Poisson/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

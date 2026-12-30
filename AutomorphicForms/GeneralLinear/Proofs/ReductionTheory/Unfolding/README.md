@@ -16,17 +16,47 @@ One exit from this directory is [ColumnMean](ColumnMean.lean), imported by [Conv
 
 [Unfolding/ColumnMean](ColumnMean.lean) → [Unfolding/ColumnMean](../../ConverseTheoremPreliminaries/Unfolding/ColumnMean.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ColumnMean.lean](ColumnMean.lean#L28) at line 28
+## Statement of `rationalVector_add₆`
 
-~~~lean
-theorem main : AdelicAnalysis.St_avg → St_mat → ReductionTheoryDef4 → St_uni → ReductionTheoryDef1 := by
-~~~
+In this directory, [Unfolding.Periodisation](Periodisation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Periodisation.lean](Periodisation.lean#L73) at line 73
+- $( \xi \thinspace \eta : \iota \to k )$
 
-~~~lean
-theorem unfold [AdeleTopologyProperties k] (ha : St_avg) (H : (ι → Ad k) → ℂ) (h : Continuous H) (hc : HasCompactSupport H) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ra} \thinspace ( \xi + \eta ) = \mathsf{ra} \thinspace \xi + \mathsf{ra} \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalVector_add₆
+    (ξ η : ι → k) :
+    ra (ξ + η) = ra ξ + ra η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Periodisation"]
+    m2["PoissonSummation"]
+    m3["AdelicSplitting"]
+    m4["RationalUnipotentSum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [Unfolding.Periodisation](Periodisation.lean) · [Unfolding.PoissonSummation](PoissonSummation.lean) · [Unfolding.AdelicSplitting](../../EisensteinSums/Unfolding/AdelicSplitting.lean) · [Unfolding.RationalUnipotentSum](../../EisensteinSums/Unfolding/RationalUnipotentSum.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [Unfolding/ColumnMean](ColumnMean.lean) → [InductionStep/EisensteinLinearity](../../LocalZetaFunction/InductionStep/EisensteinLinearity.lean) |
 | ConverseTheoremPreliminaries | 1 | [Unfolding/ColumnMean](ColumnMean.lean) → [Unfolding/ColumnMean](../../ConverseTheoremPreliminaries/Unfolding/ColumnMean.lean) |
 | JacquetShalikaBound | 1 | [Unfolding/ColumnMean](ColumnMean.lean) → [JacquetShalikaBound/ColumnAveraging](../../JacquetShalikaBound/ColumnAveraging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

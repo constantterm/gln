@@ -16,17 +16,47 @@ One exit from this directory is [SurfaceCodes](SurfaceCodes.lean), imported by [
 
 [DiagonalTwists/SurfaceCodes](SurfaceCodes.lean) → [SectionCounts/DiagonalTwists](../DiagonalTwists.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [SurfaceCodes.lean](SurfaceCodes.lean#L60) at line 60
+## Statement of `surface_le_range`
 
-~~~lean
-theorem surface_spread {α : Type} {p : α → ℂ × ℂ} (info : ∀ φ ∈ surface F d c i, (∀ a, φ (p a) = 0) → φ = 0) (n : j ≠ i) (Ψ : ℂ × ℂ → ℂ × ℂ → M)
-~~~
+In this directory, [DiagonalTwists.SurfaceCodes](SurfaceCodes.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorCodes.lean](TensorCodes.lean#L34) at line 34
+- $( i )$
 
-~~~lean
-theorem le_realDim_tensor [Nonempty Y] (L : ∀ i, (α i → M) →ₗ[S] Y → M) (inj : ∀ i, Injective (L i)) (sub : ∀ i, N i ≤ LinearMap.range (L i))
-~~~
+The conclusion is
+
+$$
+\mathsf{surface} \thinspace F \thinspace d \thinspace c \thinspace i \le \mathsf{LinearMap} . \mathsf{range} \thinspace ( \mathsf{extend} \thinspace F \thinspace d \thinspace c \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surface_le_range
+    (i) :
+    surface F d c i ≤ LinearMap.range (extend F d c i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceSections"]
+    m1["SurfaceCodes"]
+    m2["DiagonalTwists"]
+    m3["Main"]
+    m4["LineCovers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FlatSheaves.SurfaceSections](../../SurfaceSections.lean) · [DiagonalTwists.SurfaceCodes](SurfaceCodes.lean) · [SectionCounts.DiagonalTwists](../DiagonalTwists.lean) · [SectionCounts.Main](../Main.lean) · [FlatSheaves.LineCovers](../../LineCovers.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DiagonalTwists.lean | 2 | [DiagonalTwists/SurfaceCodes](SurfaceCodes.lean) → [SectionCounts/DiagonalTwists](../DiagonalTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

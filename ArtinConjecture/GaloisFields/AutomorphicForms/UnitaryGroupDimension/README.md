@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnitaryGroupDimension/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `IsPlaceDecomposition.ec`
 
-~~~lean
-theorem ArtinGalois.UnitaryFormCount.dDim_holds : ArtinGalois.UnitaryFormCount.ConstituentContribution := by
-~~~
+In this directory, [UnitaryGroupDimension.LocalDecomposition](LocalDecomposition.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceRepresentatives.lean](PlaceRepresentatives.lean#L107) at line 107
+- $( P : \mathbf{N1} \thinspace \mathsf{act} \thinspace \mathsf{rep} \thinspace E )$
 
-~~~lean
-theorem rep_split {p : AutomorphyLiftingStatement.Pl k} (ap : rep w₁ p = p) (hc : AutomorphyLiftingStatement.conjPlace k p ≠ p) :
-~~~
+- $( H : \mathsf{FrameFacts} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `IsPlaceDecomposition`.
+
+The conclusion is
+
+$$
+\forall p \thinspace q , p \ne q \to \forall g \thinspace g^{\prime} , \mathsf{Commute} \thinspace ( E \thinspace p \thinspace g ) \thinspace ( E \thinspace q \thinspace g^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPlaceDecomposition.ec
+    (P : IsPlaceDecomposition act rep E)
+    (H : FrameFacts F) :
+    ∀ p q, p ≠ q → ∀ g g', Commute (E p g) (E q g')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectorFactorization"]
+    m1["LocalDecomposition"]
+    m2["WeightsExist"]
+    m3["IntermediateStatements"]
+    m4["RightTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryGroupDimension.FixedVectorFactorization](FixedVectorFactorization.lean) · [UnitaryGroupDimension.LocalDecomposition](LocalDecomposition.lean) · [DefiniteUnitaryGroups.WeightsExist](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/WeightsExist.lean) · [DefiniteUnitaryGroups.IntermediateStatements](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/IntermediateStatements.lean) · [UnitaryGroupDimension.RightTranslation](RightTranslation.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [UnitaryGroupDimension/PlaceRepresentatives](PlaceRepresentatives.lean) → [TypeMultiplicity/IsotypicVectors](../../../AllFieldsProofs/AdelicLevels/TypeMultiplicity/IsotypicVectors.lean) |
 | SolubleLayers | 1 | [UnitaryGroupDimension/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

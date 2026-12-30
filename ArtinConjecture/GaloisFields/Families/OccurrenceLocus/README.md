@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Bases/O
 
 [OccurrenceLocus/Main](Main.lean) → [Bases/OccurringPointsFinite](../Bases/OccurringPointsFinite.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L192) at line 192
+## Statement of `projector_succ_mul_differential`
 
-~~~lean
-theorem occurringPointsClosedOfGeneral_holds : OccurringPointsClosedOfGeneral := by
-~~~
+In this directory, [OccurrenceLocus.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PaddedMatrices.lean](PaddedMatrices.lean#L147) at line 147
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem pad_one {rk : ℕ → ℕ} {a : ℕ} (ha : ∀ n, rk n ≤ a) (v : Fin a → L) :
-~~~
+The conclusion is
+
+$$
+C . P \thinspace ( j + 1 ) \cdot C . d \thinspace j = C . d \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projector_succ_mul_differential
+    (j : ℕ) :
+    C.P (j + 1) * C.d j = C.d j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneDegree"]
+    m1["Main"]
+    m2["PaddedMatrices"]
+    m3["OccurringPointsFinite"]
+    m4["EtaleNeighbourhood.<br/>OccurrenceInvariance"]
+    m5["EtaleAtSimplePoints.<br/>OccurrenceInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OccurrenceLocus.OneDegree](OneDegree.lean) · [OccurrenceLocus.Main](Main.lean) · [OccurrenceLocus.PaddedMatrices](PaddedMatrices.lean) · [Bases.OccurringPointsFinite](../Bases/OccurringPointsFinite.lean) · [EtaleNeighbourhood.OccurrenceInvariance](../EtaleNeighbourhood/OccurrenceInvariance.lean) · [EtaleAtSimplePoints.OccurrenceInvariance](../EtaleAtSimplePoints/OccurrenceInvariance.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleAtSimplePoints | 1 | [OccurrenceLocus/Main](Main.lean) → [EtaleAtSimplePoints/OccurrenceInvariance](../EtaleAtSimplePoints/OccurrenceInvariance.lean) |
 | EtaleNeighbourhood | 1 | [OccurrenceLocus/Main](Main.lean) → [EtaleNeighbourhood/OccurrenceInvariance](../EtaleNeighbourhood/OccurrenceInvariance.lean) |
 | SimplePoints | 1 | [OccurrenceLocus/Main](Main.lean) → [SimplePoints/EigenvalueRelations](../SimplePoints/EigenvalueRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

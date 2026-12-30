@@ -16,17 +16,49 @@ One exit from this directory is [Rank](Rank.lean), imported by [Lamination/Frame
 
 [UpperBound/Rank](Rank.lean) → [FrameRank/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rank.lean](Rank.lean#L41) at line 41
+## Statement of `exists_leaves`
 
-~~~lean
-theorem Label.Source.rk_canonical_le {L : Label K Hs Γ G} {w : ℝ} (T : L.Source (canonical w)) (p : 0 < w) :
-~~~
+In this directory, [UpperBound.FundamentalDomain](FundamentalDomain.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StarBound.lean](StarBound.lean#L80) at line 80
+- $( o : \iota )$
 
-~~~lean
-theorem eventually_star_le : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, ∀ (ι : Type) [Fintype ι] (T L) (α : ι → Profile 𝔾),
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{List} \thinspace \iota , F . \mathsf{Nodup} \land \forall b , b \in F \leftrightarrow b \ne o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_leaves
+    (o : ι) :
+    ∃ F : List ι, F.Nodup ∧ ∀ b, b ∈ F ↔ b ≠ o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRegion"]
+    m1["UpperBound.<br/>FundamentalDomain"]
+    m2["Spanning"]
+    m3["FrameRank.<br/>FundamentalDomain"]
+    m4["StarDimension"]
+    m5["Ranks.FundamentalDomain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UpperBound.SmallRegion](SmallRegion.lean) · [UpperBound.FundamentalDomain](FundamentalDomain.lean) · [UpperBound.Spanning](Spanning.lean) · [FrameRank.FundamentalDomain](../FundamentalDomain.lean) · [UpperBound.StarDimension](StarDimension.lean) · [Ranks.FundamentalDomain](../../../Picard/WildClass/Trees/Ranks/FundamentalDomain.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [UpperBound/Rank](Rank.lean) → [FrameRank/Main](../Main.lean) |
 | Picard | 2 | [UpperBound/FundamentalDomain](FundamentalDomain.lean) → [Ranks/FundamentalDomain](../../../Picard/WildClass/Trees/Ranks/FundamentalDomain.lean) |
 | SteinbergForms | 1 | [UpperBound/SmallRegion](SmallRegion.lean) → [UpperBounds/FundamentalDomainReduction](../../../../SteinbergForms/Lamination/Lists/UpperBounds/FundamentalDomainReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Asse
 
 [WordCompression/Conclusion](Conclusion.lean) → [WordOperators/TargetExistence](../../Assembly/WordOperators/TargetExistence.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L37) at line 37
+## Statement of `replicate_beta_mem_gapLetters`
 
-~~~lean
-theorem polynomialModelWordCompression_holds : PolynomialModelWordCompression := by
-~~~
+In this directory, [WordCompression.PreservedLines](PreservedLines.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [WordImage.lean](WordImage.lean#L83) at line 83
+The conclusion is
 
-~~~lean
-theorem down_ker : ∀ x : (BaseWittLevelRing X om (j + 1))[X], x ∈ WordImageLattice X om j u →
-~~~
+$$
+\forall d \in \mathsf{List} . \mathsf{replicate} \thinspace N \thinspace ( \mathsf{LetterBeta} \thinspace X \thinspace \mathsf{h3} ) , d \in \mathsf{GapLetters} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem replicate_beta_mem_gapLetters :
+    ∀ d ∈ List.replicate N (LetterBeta X h3), d ∈ GapLetters X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasisOnLines"]
+    m1["PreservedLines"]
+    m2["RingGenerator"]
+    m3["AlphaGammaOnLines"]
+    m4["LowerUnipotent"]
+    m5["InverseGenerates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WordCompression.BasisOnLines](BasisOnLines.lean) · [WordCompression.PreservedLines](PreservedLines.lean) · [WordCompression.RingGenerator](RingGenerator.lean) · [RankTwoStablePart.AlphaGammaOnLines](../RankTwoStablePart/AlphaGammaOnLines.lean) · [WordCompression.LowerUnipotent](LowerUnipotent.lean) · [WordCompression.InverseGenerates](InverseGenerates.lean)
 
 ## Files here
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [WordCompression/Conclusion](Conclusion.lean) → [WordOperators/TargetExistence](../../Assembly/WordOperators/TargetExistence.lean) |
 | RankTwoStablePart | 1 | [WordCompression/WordImage](WordImage.lean) → [RankTwoStablePart/Statement](../RankTwoStablePart/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

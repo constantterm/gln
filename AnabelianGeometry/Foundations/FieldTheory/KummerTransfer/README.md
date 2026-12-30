@@ -16,17 +16,46 @@ One exit from this directory is [MainKey](MainKey.lean), imported by [Fundamenta
 
 [KummerTransfer/MainKey](MainKey.lean) → [KummerTransfer/OfCoverKey](../../FundamentalGroups/KummerTransfer/OfCoverKey.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKey.lean](MainKey.lean#L13) at line 13
+## Statement of `key_transfer_norm_of_isOpen`
 
-~~~lean
-theorem key_transfer_norm_of_isOpen : KummerTransferEqNormCharacterOpen := by
-~~~
+In this directory, [KummerTransfer.MainKey](MainKey.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [TransferOfCharacterKey.lean](TransferOfCharacterKey.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `KummerTransferEqNormCharacterOpen`.
 
-~~~lean
-theorem core [IsGalois L T] {H₁ H : Subgroup (T ≃ₐ[L] T)} (h1 : H₁ ≤ H)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem key_transfer_norm_of_isOpen :
+    KummerTransferEqNormCharacterOpen
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferOfCharacterKey"]
+    m1["MainKey"]
+    m2["PairingTransfer<br/>StatementKey"]
+    m3["GaloisLayerFinite"]
+    m4["OfCoverKey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerTransfer.TransferOfCharacterKey](TransferOfCharacterKey.lean) · [KummerTransfer.MainKey](MainKey.lean) · [KummerTransfer.PairingTransferStatementKey](../../FundamentalGroups/KummerTransfer/PairingTransferStatementKey.lean) · [TowerFrobenius.GaloisLayerFinite](../../FundamentalGroups/TowerFrobenius/GaloisLayerFinite.lean) · [KummerTransfer.OfCoverKey](../../FundamentalGroups/KummerTransfer/OfCoverKey.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [KummerTransfer/MainKey](MainKey.lean) → [KummerTransfer/OfCoverKey](../../FundamentalGroups/KummerTransfer/OfCoverKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

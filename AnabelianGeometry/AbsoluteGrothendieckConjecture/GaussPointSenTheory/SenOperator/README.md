@@ -16,17 +16,52 @@ One exit from this directory is [PinnedOperatorCommutation](PinnedOperatorCommut
 
 [SenOperator/PinnedOperatorCommutation](PinnedOperatorCommutation.lean) → [EigensectionClasses/BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PinnedOperatorCommutation.lean](PinnedOperatorCommutation.lean#L56) at line 56
+## Statement of `galoisSubstSeries_one₂`
 
-~~~lean
-theorem cocycle_mul_map_senOperator_eq (D : radiusDerivativeData Y a H U c Th E) (ha : ∀ σ τ : padicInertiaSubgroup p, a (σ * τ) = a τ * a σ) (ha1 : a 1 = 1)
-~~~
+In this directory, [SenOperator.ActionProperties](ActionProperties.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogBoundedDerivation.lean](LogBoundedDerivation.lean#L130) at line 130
+- $( \mathsf{ha1} : a \thinspace 1 = 1 )$
 
-~~~lean
-theorem log_senOperatorE_isDerivation_bounded (hHT : isHodgeTateDatum p d e act c up) {th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
-~~~
+- $( k : \mathsf{Fin} \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `galoisSubstSeries`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace a \thinspace 1 \thinspace k = X \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisSubstSeries_one₂
+    (ha1 : a 1 = 1)
+    (k : Fin g) :
+    galoisSubstSeries p a 1 k = X k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorDecomposition"]
+    m1["ActionProperties"]
+    m2["PinnedOperator<br/>Commutation"]
+    m3["DerivationEquivariance"]
+    m4["RestrictedAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperator.OperatorDecomposition](OperatorDecomposition.lean) · [SenOperator.ActionProperties](ActionProperties.lean) · [SenOperator.PinnedOperatorCommutation](PinnedOperatorCommutation.lean) · [SenOperator.DerivationEquivariance](DerivationEquivariance.lean) · [Truncations.RestrictedAction](../../HodgeTateWeights/Truncations/RestrictedAction.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenTheoryFullRank | 4 | [SenOperator/Main](Main.lean) → [GaussPoints/Assembly](../../SenTheoryFullRank/GaussPoints/Assembly.lean) |
 | SenDataSplitting | 3 | [SenOperator/PinnedOperatorCommutation](PinnedOperatorCommutation.lean) → [EigensectionClasses/BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) |
 | HodgeTateWeights | 2 | [SenOperator/ActionProperties](ActionProperties.lean) → [Truncations/RestrictedAction](../../HodgeTateWeights/Truncations/RestrictedAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

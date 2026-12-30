@@ -16,17 +16,58 @@ One exit from this directory is [LimitStatements](LimitStatements.lean), importe
 
 [JetHull/LimitStatements](LimitStatements.lean) → [PeriodBound/Chain](../../TranscendenceDegreeOne/Statements/PeriodBound/Chain.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitStatements.lean](LimitStatements.lean#L26) at line 26
+## Statement of `Bij.inv`
 
-~~~lean
-structure IndexedModules (k : ℕ → Type) [∀ j, Field (k j)] (τ : ℕ → Type) (i : ℕ → ℕ) (ι : ExponentialSizeIndexSets b) where
-~~~
+In this directory, [JetHull.BlockDiagonal](BlockDiagonal.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelStatements.lean](LevelStatements.lean#L18) at line 18
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-structure OneLevelFiltrationLaws {K : Type} [Field K] (W : LeveledPartitionPartyModel K) : Prop where
-~~~
+- $[ \mathsf{DecidableEq} \thinspace \kappa ]$
+
+- $\lbrace \theta : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace K \rbrace$
+
+- $( h : \mathsf{Bij} \thinspace \theta )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace K , s \cdot \theta = 1 \land \theta \cdot s = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Bij.inv
+    [DecidableEq ι]
+    [DecidableEq κ]
+    {θ : Matrix κ ι K}
+    (h : Bij θ) :
+    ∃ s : Matrix ι κ K, s * θ = 1 ∧ θ * s = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelStatements"]
+    m1["BlockDiagonal"]
+    m2["ConeLaws"]
+    m3["LevelEstimates"]
+    m4["BlockLaws"]
+    m5["BijectiveOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetHull.LevelStatements](LevelStatements.lean) · [JetHull.BlockDiagonal](BlockDiagonal.lean) · [ConeSystems.ConeLaws](../../ConeSystems/ConeLaws.lean) · [Gap.LevelEstimates](../../JetGap/Gap/LevelEstimates.lean) · [JetHull.BlockLaws](BlockLaws.lean) · [JetHull.BijectiveOperators](BijectiveOperators.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LowFiltrations | 2 | [JetHull/BlockLaws](BlockLaws.lean) → [LowFiltrations/DescentStep](../LowFiltrations/DescentStep.lean) |
 | Parts | 2 | [JetHull/LimitStatements](LimitStatements.lean) → [Parts/Part07](../Parts/Part07.lean) |
 | ShortVariables | 1 | [JetHull/LimitStatements](LimitStatements.lean) → [ShortVariables/Statement](../ShortVariables/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

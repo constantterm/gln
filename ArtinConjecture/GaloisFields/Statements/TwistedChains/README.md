@@ -16,17 +16,59 @@ One exit from this directory is [SmallCovering](SmallCovering.lean), imported by
 
 [TwistedChains/SmallCovering](SmallCovering.lean) → [RelativeHomology/WithoutConnectedness](../RelativeHomology/WithoutConnectedness.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallCovering.lean](SmallCovering.lean#L4) at line 4
+## Statement of `inLattice_mul_maximalCompact_iff`
 
-~~~lean
-def SmallTwistedCoverOfRelZero : Prop := ArtinGalois.FactorFourHomologousChains.RelZero4 → ArtinGalois.TwistedCoverLabelling.TwistedCoverLabelSmallConst
-~~~
+In a related module on the import path, [RightTranslation.ConjugateLevel](../../Topology/RightTranslation/ConjugateLevel.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedLatticeIndependence.lean](TwistedLatticeIndependence.lean#L11) at line 11
+$$
+\lbrace a \thinspace u : \mathbf{N1}_{2} \thinspace K \thinspace N \rbrace
+$$
 
-~~~lean
-def IndepT : Prop := ∀ (K : Type) [Field K] [NumberField K] (N : ℕ) (X : Setup K N)
-~~~
+- $( \mathsf{hu} : \forall w : \mathbf{N2} . \mathsf{Pl} \thinspace K , \mathsf{cpt} \thinspace w \thinspace u \in \mathbf{N2} . \mathsf{KO} \thinspace w \thinspace N )$
+
+- $\lbrace v : \mathsf{Fin} \thinspace N \to K \rbrace$
+
+Here $\mathbf{N1}$ denotes `FiniteAdelicGeneralLinear`, $\mathbf{N2}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Setup} . \mathsf{InLat} \thinspace ( a \cdot u ) \thinspace v \leftrightarrow \mathsf{Setup} . \mathsf{InLat} \thinspace a \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inLattice_mul_maximalCompact_iff
+    {a u : FiniteAdelicGeneralLinear₂ K N}
+    (hu : ∀ w : RamanujanSelberg.Pl K, cpt w u ∈ RamanujanSelberg.KO w N)
+    {v : Fin N → K} :
+    Setup.InLat (a * u) v ↔ Setup.InLat a v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConjugateLevel"]
+    m2["CoveringAndTranslation"]
+    m3["TwistedLattice<br/>Independence"]
+    m4["LocalField"]
+    m5["LocalHeckeOperators"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[TwistedChains.Defs](Defs.lean) · [RightTranslation.ConjugateLevel](../../Topology/RightTranslation/ConjugateLevel.lean) · [FundamentalChain.CoveringAndTranslation](../FundamentalChain/CoveringAndTranslation.lean) · [TwistedChains.TwistedLatticeIndependence](TwistedLatticeIndependence.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean)
 
 ## Files here
 
@@ -55,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Topology | 4 | [TwistedChains/SmallCovering](SmallCovering.lean) → [TwistedChains/SmallCovering](../../Topology/TwistedChains/SmallCovering.lean) |
 | RelativeHomology | 1 | [TwistedChains/SmallCovering](SmallCovering.lean) → [RelativeHomology/WithoutConnectedness](../RelativeHomology/WithoutConnectedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

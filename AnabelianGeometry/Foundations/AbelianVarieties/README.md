@@ -16,17 +16,45 @@ One exit from this directory is [ThetaStatements/Constants](ThetaStatements/Cons
 
 [ThetaStatements/Constants](ThetaStatements/Constants.lean) → [CurveModels/GenericPoint](../Statements/CurveModels/GenericPoint.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ThetaStatements/Constants.lean](ThetaStatements/Constants.lean#L14) at line 14
+## Statement of `mem_k0`
 
-~~~lean
-def cK (c : K) : F := algebraMap k F (algebraMap K k c)
-~~~
+In this subtree, [AlgebraicBaseChange.Automorphisms](AlgebraicBaseChange/Automorphisms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MorphismConstruction/Existence.lean](MorphismConstruction/Existence.lean#L56) at line 56
+- $( x : \Omega )$
 
-~~~lean
-theorem mapWithGenericValue_of_hypotheses (hPs : ThetaFunctionFourthStatement) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) (hAc : PlaceDivisorThirdStatement) (hXt : PlaceDivisorEl…
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega \leftrightarrow \exists y : k , \mathsf{algebraMap} \thinspace k \thinspace \Omega \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_k0
+    (x : Ω) :
+    x ∈ k0 K k Ω ↔ ∃ y : k, algebraMap k Ω y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicBaseChange"]
+    m1["Automorphisms"]
+    m2["Sections"]
+    m3["RationalPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurvesAndJacobians.AlgebraicBaseChange](../Statements/CurvesAndJacobians/AlgebraicBaseChange.lean) · [AlgebraicBaseChange.Automorphisms](AlgebraicBaseChange/Automorphisms.lean) · [AlgebraicBaseChange.Sections](AlgebraicBaseChange/Sections.lean) · [ConstantExtension.RationalPoints](../Curves/ConstantExtension/RationalPoints.lean)
 
 ## Subdirectories
 
@@ -132,5 +160,3 @@ theorem mapWithGenericValue_of_hypotheses (hPs : ThetaFunctionFourthStatement) (
 | Statements | 9 | [ThetaStatements/Constants](ThetaStatements/Constants.lean) → [CurveModels/GenericPoint](../Statements/CurveModels/GenericPoint.lean) |
 | Algebra | 6 | [ThetaFunctions/QuadraticAndSpecializationDefs](ThetaFunctions/QuadraticAndSpecializationDefs.lean) → [QuadraticFunctions/Vanishing](../Algebra/QuadraticFunctions/Vanishing.lean) |
 | Heights | 5 | [Homomorphisms/Basic](Homomorphisms/Basic.lean) → [HeightPairing/Adjoint](../Heights/HeightPairing/Adjoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

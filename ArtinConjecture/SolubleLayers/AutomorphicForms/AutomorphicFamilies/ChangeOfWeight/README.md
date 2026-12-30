@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Lat
 
 [ChangeOfWeight/Main](Main.lean) → [Lattices/Main](../../../LinearMethod/Lattices/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `map_mem_tensorLattice`
 
-~~~lean
-theorem weight {χ : Arith D} {W0 W} (pin : IsBuiltFromBasicWeight W0 χ W) {f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p} (ev : EvS χ 0 f0) (δ : χ.δ = 1) {I : ℕ → Ideal f0.range}
-~~~
+In this directory, [ChangeOfWeight.LatticeMaps](LatticeMaps.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoefficients.lean](ChangeOfCoefficients.lean#L42) at line 42
+- $( h : \forall i , \forall x \in A \thinspace i , f \thinspace i \thinspace x \in A^{\prime} \thinspace i )$
 
-~~~lean
-theorem Sys.change [Finite M] [Finite N] {σ : Representation R (LevelSubgroup D 0 cc) N} {z' T' U'} (h' : Sys π σ z' T' U') (α : M →ₗ[R] N)
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{tl} \thinspace A , \mathsf{map} \thinspace f \thinspace x \in \mathsf{tl} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_tensorLattice
+    (h : ∀ i, ∀ x ∈ A i, f i x ∈ A' i) :
+    ∀ x ∈ tl A, map f x ∈ tl A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartanContraction"]
+    m1["LatticeMaps"]
+    m2["QuotientFibres"]
+    m3["Fibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChangeOfWeight.CartanContraction](CartanContraction.lean) · [ChangeOfWeight.LatticeMaps](LatticeMaps.lean) · [HidaControl.QuotientFibres](../../../../GaloisFields/Families/HidaControl/QuotientFibres.lean) · [ChangeOfWeight.Fibre](Fibre.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [ChangeOfWeight/Main](Main.lean) → [Lattices/Main](../../../LinearMethod/Lattices/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

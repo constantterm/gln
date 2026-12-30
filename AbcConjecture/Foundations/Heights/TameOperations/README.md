@@ -16,17 +16,49 @@ One exit from this directory is [RoundingAndShifts](RoundingAndShifts.lean), imp
 
 [TameOperations/RoundingAndShifts](RoundingAndShifts.lean) → [Parameters/AuxiliaryPrime](../../../NumberFields/RootDiscriminantBound/Parameters/AuxiliaryPrime.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RoundingAndShifts.lean](RoundingAndShifts.lean#L129) at line 129
+## Statement of `mass_one`
 
-~~~lean
-theorem D_box_le {C : ℝ} (hC : 0 ≤ C) (box : d.BoxLaw C) {r : ℕ} (hr : 1 ≤ r) (fy : A.Fin' y) (fz : A.Fin' z)
-~~~
+In this directory, [TameOperations.RoundingAndShifts](RoundingAndShifts.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scale.lean](Scale.lean#L79) at line 79
+- $( A : \mathsf{Arith} )$
 
-~~~lean
-theorem abs_one_div_mul (i : ℕ) (a : ℝ) : |1 / (S.lam i : ℝ)| * a = a / S.lam i := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace ( A . M . \mathsf{Sub} \thinspace \mathsf{Unit} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_one
+    (A : Arith) :
+    mass (A.M.Sub Unit) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centering"]
+    m1["RoundingAndShifts"]
+    m2["DirectSum"]
+    m3["AntitoneFamilies"]
+    m4["AuxiliaryPrime"]
+    m5["Reference<br/>LatticeIncrement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Centering](../../Preliminaries/Filtrations/Centering.lean) · [TameOperations.RoundingAndShifts](RoundingAndShifts.lean) · [HarderNarasimhan.DirectSum](../../HarderNarasimhan/DirectSum.lean) · [Filtrations.AntitoneFamilies](../../Preliminaries/Filtrations/AntitoneFamilies.lean) · [Parameters.AuxiliaryPrime](../../../NumberFields/RootDiscriminantBound/Parameters/AuxiliaryPrime.lean) · [BasePoint.ReferenceLatticeIncrement](../../../NumberFields/RootDiscriminantBound/BasePoint/ReferenceLatticeIncrement.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 7 | [TameOperations/RoundingAndShifts](RoundingAndShifts.lean) → [BasePoint/ReferenceLatticeIncrement](../../../NumberFields/RootDiscriminantBound/BasePoint/ReferenceLatticeIncrement.lean) |
 | FinitePlaces | 3 | [TameOperations/RoundingAndShifts](RoundingAndShifts.lean) → [FinitePlaces/Laws](../FinitePlaces/Laws.lean) |
 | DiagonalTruncation | 2 | [TameOperations/RoundingAndShifts](RoundingAndShifts.lean) → [DiagonalTruncation/Truncation](../DiagonalTruncation/Truncation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

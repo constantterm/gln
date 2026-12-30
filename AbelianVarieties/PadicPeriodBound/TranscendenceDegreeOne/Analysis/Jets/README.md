@@ -16,17 +16,54 @@ One exit from this directory is [JetsAtReading](JetsAtReading.lean), imported by
 
 [Jets/JetsAtReading](JetsAtReading.lean) → [LocalValues/NearModulesEnv](../../Families/LocalValues/NearModulesEnv.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JetsAtReading.lean](JetsAtReading.lean#L45) at line 45
+## Statement of `unimodular_action_mem_low_iff`
 
-~~~lean
-theorem jetHom_C (r : S) : jH e (.C r) = r • 1 := by
-~~~
+In this directory, [Jets.UnimodularInvariance](UnimodularInvariance.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L178) at line 178
+- $( u : \mathbf{N1} \thinspace h )$
 
-~~~lean
-theorem jetProperty_holds : JetProperty := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e h => Cx.jets (e ▸ h)
-~~~
+- $( y )$
+
+Here $\mathbf{N1}$ denotes `IntegralMapPairCondition`.
+
+The conclusion is
+
+$$
+o_{2} \thinspace c . S \thinspace e \thinspace ( \mathsf{both} \thinspace v \thinspace K \thinspace h ) \thinspace y \in \mathsf{Lo} \thinspace s \thinspace e \leftrightarrow y \in \mathsf{Lo} \thinspace s \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unimodular_action_mem_low_iff
+    (u : IntegralMapPairCondition h)
+    (y) :
+    o₂ c.S e (both v K h) y ∈ Lo s e ↔ y ∈ Lo s e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantMatrices"]
+    m1["UnimodularInvariance"]
+    m2["ActionOnJets"]
+    m3["Tameness"]
+    m4["ActionOnReadings"]
+    m5["ExtensionAnd<br/>Orthogonality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.ConstantMatrices](ConstantMatrices.lean) · [Jets.UnimodularInvariance](UnimodularInvariance.lean) · [Jets.ActionOnJets](ActionOnJets.lean) · [Jets.Tameness](Tameness.lean) · [Jets.ActionOnReadings](ActionOnReadings.lean) · [Carriers.ExtensionAndOrthogonality](../Carriers/ExtensionAndOrthogonality.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 4 | [Jets/JetsOnBranches](JetsOnBranches.lean) → [JetsToValues/GridJets](../../RigidGeometry/JetsToValues/GridJets.lean) |
 | Carriers | 3 | [Jets/JetsAtReading](JetsAtReading.lean) → [Carriers/CentralMaps](../Carriers/CentralMaps.lean) |
 | Assembly | 2 | [Jets/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

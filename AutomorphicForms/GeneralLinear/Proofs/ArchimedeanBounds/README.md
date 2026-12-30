@@ -16,17 +16,51 @@ One exit from this directory is [CapelliDeterminant](CapelliDeterminant.lean), i
 
 [ArchimedeanBounds/CapelliDeterminant](CapelliDeterminant.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CapelliDeterminant.lean](CapelliDeterminant.lean#L39) at line 39
+## Statement of `phi_zero`
 
-~~~lean
-theorem main : ArchimedeanBounds.St_res := by
-~~~
+In this directory, [ArchimedeanBounds.Idealiser](Idealiser.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentialEquation.lean](DifferentialEquation.lean#L118) at line 118
+- $( I : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace R )$
 
-~~~lean
-theorem main : ArchimedeanBounds.LaplaceTransformODEBound := by
-~~~
+- $( \mathsf{hI} : \forall x \in I , \forall r , x \cdot r \in I )$
+
+- $( s : \mathsf{Idealiser} \thinspace R \thinspace I )$
+
+The conclusion is
+
+$$
+\mathsf{phi} \thinspace I \thinspace s = 0 \leftrightarrow s . 1 \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_zero
+    (I : Submodule ℂ R)
+    (hI : ∀ x ∈ I, ∀ r, x * r ∈ I)
+    (s : Idealiser R I) :
+    phi I s = 0 ↔ s.1 ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialDivision"]
+    m1["Idealiser"]
+    m2["NilradicalIdeal"]
+    m3["EnvelopingIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanBounds.PolynomialDivision](PolynomialDivision.lean) · [ArchimedeanBounds.Idealiser](Idealiser.lean) · [ArchimedeanBounds.NilradicalIdeal](NilradicalIdeal.lean) · [ArchimedeanBounds.EnvelopingIdentity](EnvelopingIdentity.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalArchimedeanVectors | 2 | [ArchimedeanBounds/Bootstrap](Bootstrap.lean) → [GlobalArchimedeanVectors/WhittakerCoefficientBound](../GlobalArchimedeanVectors/WhittakerCoefficientBound.lean) |
 | ExactTransfers | 1 | [ArchimedeanBounds/EnvelopingIdentity](EnvelopingIdentity.lean) → [ExactTransfers/TraceAtInfinity](../ExactTransfers/TraceAtInfinity.lean) |
 | TemperedSphericalParameters | 1 | [ArchimedeanBounds/HaarMeasure](HaarMeasure.lean) → [TemperedSphericalParameters/RadialDeterminantOperator](../TemperedSphericalParameters/RadialDeterminantOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

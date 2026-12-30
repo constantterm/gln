@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Products/NearlyR
 
 [StabilityConditions/Main](Main.lean) → [NearlyRegular/TameSheafPolynomials](../../Products/NearlyRegular/TameSheafPolynomials.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L209) at line 209
+## Statement of `tail_iff`
 
-~~~lean
-theorem exists_rounds (d : ℕ) [NeZero d] (K : ℝ) : ∀ᶠ c in atTop, 1 ≤ c ∧ ∀ ⦃P : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃H : (convex P).Convex⦄ ⦃h : Deg H⦄, X.IsBig H →
-~~~
+In this directory, [StabilityConditions.SubquotientDefect](SubquotientDefect.lean#L226) gives the following theorem. Section variables and instances remain in scope.
 
-From [EvenSites.lean](EvenSites.lean#L54) at line 54
+The conclusion is
 
-~~~lean
-theorem exists_frame (d : ℕ) [NeZero d] : ∃ C, ∀ {P : Type} [Grand.Limit.Divisors P] {X : Model P d} (Y : X.Over) {H} (R : Type) [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R]
-~~~
+$$
+\mathsf{Tail} \thinspace 0 \thinspace X \thinspace a \thinspace x \leftrightarrow \mathsf{irreg} \thinspace X \thinspace a \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_iff :
+    Tail 0 X a x ↔ irreg X a ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowModule"]
+    m1["SubquotientDefect"]
+    m2["Main"]
+    m3["LimitComplex"]
+    m4["FunctorImage"]
+    m5["RowsOverField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[StabilityConditions.RowModule](RowModule.lean) · [StabilityConditions.SubquotientDefect](SubquotientDefect.lean) · [TestFunctions.Main](../../../GenericFibre/TestFunctions/Main.lean) · [StabilityConditions.LimitComplex](LimitComplex.lean) · [StabilityConditions.FunctorImage](FunctorImage.lean) · [StabilityConditions.RowsOverField](RowsOverField.lean)
 
 ## Files here
 
@@ -71,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 11 | [StabilityConditions/LimitComplex](LimitComplex.lean) → [Terms/Existence](../../PiecesTheorem/Terms/Existence.lean) |
 | Products | 4 | [StabilityConditions/Main](Main.lean) → [NearlyRegular/TameSheafPolynomials](../../Products/NearlyRegular/TameSheafPolynomials.lean) |
 | Diagonal | 2 | [StabilityConditions/RowModule](RowModule.lean) → [LatticeTests/LatticeRounding](../../Diagonal/LatticeTests/LatticeRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

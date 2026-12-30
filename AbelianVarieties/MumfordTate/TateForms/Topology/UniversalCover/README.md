@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [Statements/Punct
 
 [UniversalCover/Defs](Defs.lean) → [PuncturedPlane/Statement](../../Statements/PuncturedPlane/Statement.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `exists_mem_sheet_of_joinedIn`
 
-~~~lean
-theorem smul_def (g : FundamentalGroup Z x) (y : UniversalCover₂ x) :
-~~~
+In this directory, [UniversalCover.Sheets](Sheets.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocompactAction.lean](CocompactAction.lean#L101) at line 101
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
 
-~~~lean
-theorem universalCover_cocompact [T2Space Z] [CompactSpace Z] :
-~~~
+$$
+( y : \mathsf{UniversalCover}_{2} \thinspace x )
+$$
+
+- $\lbrace q : Z \rbrace$
+
+- $( h : \mathsf{JoinedIn} \thinspace U \thinspace y . 1 \thinspace q )$
+
+The conclusion is
+
+$$
+\exists p \in \mathsf{sheet} \thinspace U \thinspace y , p . 1 = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_sheet_of_joinedIn
+    {U : Set Z}
+    (y : UniversalCover₂ x)
+    {q : Z}
+    (h : JoinedIn U y.1 q) :
+    ∃ p ∈ sheet U y, p.1 = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Sheets"]
+    m2["CocompactAction"]
+    m3["PathLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UniversalCover.Defs](Defs.lean) · [UniversalCover.Sheets](Sheets.lean) · [UniversalCover.CocompactAction](CocompactAction.lean) · [UniversalCover.PathLifting](PathLifting.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [UniversalCover/CocompactAction](CocompactAction.lean) → [PuncturedPlane/Cusps](../../Analysis/PuncturedPlane/Cusps.lean) |
 | Parts | 1 | [UniversalCover/Defs](Defs.lean) → [Parts/Part08](../../Parts/Part08.lean) |
 | Statements | 1 | [UniversalCover/Defs](Defs.lean) → [PuncturedPlane/Statement](../../Statements/PuncturedPlane/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

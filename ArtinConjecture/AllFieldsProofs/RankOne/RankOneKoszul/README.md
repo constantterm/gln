@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [RankOneKoszul/Main](Main.lean) → [BlockStep/RankOneKoszul](../../../AllFields/EveryField/BlockStep/RankOneKoszul.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `zmodPow_add₂`
 
-~~~lean
-theorem kos_main [IsLocalRing R] (ba : IsBasis S u 0 τ ψ) {χ : (Af K)ˣ →* Rˣ} (ok : IsChar p S fun _ : Fin 1 => χ) (ord : ∃ e, χ ^ p ^ e = 1) (root : χ (part S (princ (u 0))) = 1)
-~~~
+In this directory, [RankOneKoszul.SUnitCoordinates](SUnitCoordinates.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BocksteinCup.lean](BocksteinCup.lean#L43) at line 43
+- $( k \thinspace l : \mathsf{ZMod} \thinspace N )$
 
-~~~lean
-theorem cap_step [Algebra (ZMod p) R] (lev : IsLev p S) {τ : Chr q K} (sm : IsLocallyConstant (τ ∘ part S)) (cy : IsCyc R q)
-~~~
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace x \thinspace ( k + l ) = \mathsf{pw} \thinspace x \thinspace k \cdot \mathsf{pw} \thinspace x \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zmodPow_add₂
+    (k l : ZMod N) :
+    pw x (k + l) = pw x k * pw x l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WangSequence"]
+    m1["SUnitCoordinates"]
+    m2["Main"]
+    m3["Units"]
+    m4["RankOneKoszul"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankOneChains.WangSequence](../../../AllFields/Complexes/ZetaOperator/RankOneChains/WangSequence.lean) · [RankOneKoszul.SUnitCoordinates](SUnitCoordinates.lean) · [RankOneKoszul.Main](Main.lean) · [RankOneChains.Units](../../../AllFields/Complexes/ZetaOperator/RankOneChains/Units.lean) · [BlockStep.RankOneKoszul](../../../AllFields/EveryField/BlockStep/RankOneKoszul.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RankOneKoszul/Main](Main.lean) → [BlockStep/RankOneKoszul](../../../AllFields/EveryField/BlockStep/RankOneKoszul.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

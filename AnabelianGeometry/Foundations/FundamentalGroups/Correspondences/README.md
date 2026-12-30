@@ -16,17 +16,60 @@ One exit from this directory is [CharacterPullback](CharacterPullback.lean), imp
 
 [Correspondences/CharacterPullback](CharacterPullback.lean) → [GroupRingDeterminant/TopTermFormula](../../LFunctions/GroupRingDeterminant/TopTermFormula.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterPullback.lean](CharacterPullback.lean#L113) at line 113
+## Statement of `conj_mem_geometricGroup₄`
 
-~~~lean
-theorem exists_character_pullback_correspondence {M : Type} [CommGroup M] {Z Y' : Cv K} {C' : Subgroup (HE.GK K × HE.GK K)}
-~~~
+In this directory, [Correspondences.CentralSeriesStep](CentralSeriesStep.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSeriesStep.lean](CentralSeriesStep.lean#L45) at line 45
+- $\lbrace X : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-theorem step {X Y : Cv K} {C C₀ : Subgroup (HE.GK K × HE.GK K)} (hC : Cor p l X Y C) (hC₀ : Cor p l X Y C₀)
-~~~
+- $\lbrace F \thinspace g : \mathsf{HE} . \mathsf{GK} \thinspace K \rbrace$
+
+- $( \mathsf{hFX} : F \in X . G )$
+
+$$
+( \mathsf{hg} : g \in \mathbf{N1}_{3} \thinspace p \thinspace X )
+$$
+
+Here $\mathbf{N1}$ denotes `GeometricGaloisSubgroup`.
+
+The conclusion is
+
+$$
+F \cdot g \cdot F^{-1} \in \mathbf{N1}_{3} \thinspace p \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_geometricGroup₄
+    {X : Cv K}
+    {F g : HE.GK K}
+    (hFX : F ∈ X.G)
+    (hg : g ∈ GeometricGaloisSubgroup₃ p X) :
+    F * g * F⁻¹ ∈ GeometricGaloisSubgroup₃ p X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonFrobenius"]
+    m1["CentralSeriesStep"]
+    m2["WeightTwo"]
+    m3["InertiaClosed"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KummerTheory.CommonFrobenius](../../Statements/KummerTheory/CommonFrobenius.lean) · [Correspondences.CentralSeriesStep](CentralSeriesStep.lean) · [CuspWeights.WeightTwo](../CuspWeights/WeightTwo.lean) · [CuspWeights.InertiaClosed](../CuspWeights/InertiaClosed.lean) · [Places.Basic](../../Statements/Places/Basic.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspWeights | 1 | [Correspondences/CentralSeriesStep](CentralSeriesStep.lean) → [CuspWeights/WeightTwo](../CuspWeights/WeightTwo.lean) |
 | LFunctions | 1 | [Correspondences/CharacterPullback](CharacterPullback.lean) → [GroupRingDeterminant/TopTermFormula](../../LFunctions/GroupRingDeterminant/TopTermFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

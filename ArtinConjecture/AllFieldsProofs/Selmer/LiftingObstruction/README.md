@@ -16,17 +16,62 @@ One exit from this directory is [Pushout](Pushout.lean), imported by [Selmer/Jac
 
 [LiftingObstruction/Pushout](Pushout.lean) → [JacobianCriterion/ObstructionVanishing](../JacobianCriterion/ObstructionVanishing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pushout.lean](Pushout.lean#L195) at line 195
+## Statement of `x_one`
 
-~~~lean
-theorem der_of_lift {F₁ : ImagQuad p} {F : Fld F₁} (L : Dom E) (c : Cmp F n L) (hc : ∀ v, IsLift (c v)) (S : F.Lev)
-~~~
+In this directory, [LiftingObstruction.ScalarDefect](ScalarDefect.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilationLinearity.lean](AnnihilationLinearity.lean#L40) at line 40
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Killed.smul {a : R} (h : Killed S b a f w e) (r : R) : Killed S b (r * a) f w e := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $\lbrace S : F . \mathsf{Lev} \rbrace$
+
+- $\lbrace P : \mathsf{Sol} \thinspace F \thinspace n \thinspace R \rbrace$
+
+- $( \mathsf{hP} : \mathsf{IsSol} \thinspace S \thinspace P )$
+
+The conclusion is
+
+$$
+P . x \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_one
+    {R : Type}
+    [CommRing R]
+    [IsLocalRing R]
+    {S : F.Lev}
+    {P : Sol F n R}
+    (hP : IsSol S P) :
+    P.x 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftingObstruction.Defs"]
+    m1["ScalarDefect"]
+    m2["FiniteLayers"]
+    m3["VersalDeformation.Defs"]
+    m4["ObstructionVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftingObstruction.Defs](Defs.lean) · [LiftingObstruction.ScalarDefect](ScalarDefect.lean) · [LiftingObstruction.FiniteLayers](FiniteLayers.lean) · [VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [JacobianCriterion.ObstructionVanishing](../JacobianCriterion/ObstructionVanishing.lean)
 
 ## Files here
 
@@ -72,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContinuousSections | 2 | [LiftingObstruction/DeterminantLift](DeterminantLift.lean) → [ContinuousSections/IntegerUnits](../ContinuousSections/IntegerUnits.lean) |
 | DualSelmerCondition | 2 | [LiftingObstruction/Defs](Defs.lean) → [DualSelmerCondition/FiniteLayers](../DualSelmerCondition/FiniteLayers.lean) |
 | DualSelmerObstruction | 2 | [LiftingObstruction/Defs](Defs.lean) → [DualSelmerObstruction/AdjointModule](../DualSelmerObstruction/AdjointModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

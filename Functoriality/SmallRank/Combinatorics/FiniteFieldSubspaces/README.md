@@ -16,11 +16,45 @@ One exit from this directory is [ComplementCount](ComplementCount.lean), importe
 
 [FiniteFieldSubspaces/ComplementCount](ComplementCount.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../../EtaleCohomology/HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplementCount.lean](ComplementCount.lean#L1383) at line 1383
+## Statement of `em_zero`
 
-~~~lean
-theorem ordinaryVanishing_holds : MiddleDegreeVanishing.OrdinaryNonOrdinaryFamilies.OrdinaryHeckeProductVanishing := MiddleDegreeVanishing.EichlerShimuraLattice.ordinaryVanishing_of_heckeTensorDecomp (e…
-~~~
+In this directory, [FiniteFieldSubspaces.ComplementCount](ComplementCount.lean#L571) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{Zero} \thinspace R ]$
+
+The conclusion is
+
+$$
+\mathsf{em} \thinspace ( 0 : \mathsf{Fin} \thinspace 2 \to R ) \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_zero
+    [Zero R] :
+    em (0 : Fin 2 → R) 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["ComplementCount"]
+    m2["LatticeOperators<br/>Resultant"]
+    m3["Frobenius<br/>PolynomialIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitarySimilitude.SubspaceProjections](../../HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [FiniteFieldSubspaces.ComplementCount](ComplementCount.lean) · [HeckeOperatorsOnStrata.LatticeOperatorsResultant](../../EtaleCohomology/HeckeOperatorsOnStrata/LatticeOperatorsResultant.lean) · [HeckeOperatorsOnStrata.FrobeniusPolynomialIdentity](../../EtaleCohomology/HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EtaleCohomology | 1 | [FiniteFieldSubspaces/ComplementCount](ComplementCount.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../../EtaleCohomology/HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

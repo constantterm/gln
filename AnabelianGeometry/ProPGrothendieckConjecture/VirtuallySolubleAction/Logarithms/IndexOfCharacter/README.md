@@ -16,17 +16,52 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [IndexOfCharacter/ExtensionByZero](ExtensionByZero.lean) → [OuterAutomorphisms/GradedPairs](../../../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L71) at line 71
+## Statement of `extensionByZero_coe`
 
-~~~lean
-theorem exists_cocycle_log_extensionByZero (o : IsOpen (U : Set Q)) {ψ : U →* ℂ_[p]} (l : ψ ∈ FiniteOrderCharacters₂ p U) {c} (m : c ∈ ContinuousTwistedCocycles ψ) : ∃ c' ∈ ContinuousTwistedCocycles ψ, …
-~~~
+In this directory, [IndexOfCharacter.ExtensionByZero](ExtensionByZero.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L118) at line 118
+- $( c : U \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem indexHasOrderFour_of_nodalCurveReduction (lG : LogarithmsOnPolynomialFunctions) : IndexHasOrderFour := by
-~~~
+- $( y : U )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{odE} \thinspace U \thinspace c \thinspace y = c \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extensionByZero_coe
+    (c : U → ℂ_[p])
+    (y : U) :
+    odE U c y = c y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralFunctions"]
+    m1["ExtensionByZero"]
+    m2["Main"]
+    m3["GradedPairs"]
+    m4["Part34"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IndexOfCharacter.IntegralFunctions](IntegralFunctions.lean) · [IndexOfCharacter.ExtensionByZero](ExtensionByZero.lean) · [IndexOfCharacter.Main](Main.lean) · [OuterAutomorphisms.GradedPairs](../../../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) · [Lemmas.Part34](../../../LemmasTwo/Part20/Lemmas/Part34.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 2 | [IndexOfCharacter/ExtensionByZero](ExtensionByZero.lean) → [OuterAutomorphisms/GradedPairs](../../../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) |
 | LemmasTwo | 1 | [IndexOfCharacter/ExtensionByZero](ExtensionByZero.lean) → [Lemmas/Part34](../../../LemmasTwo/Part20/Lemmas/Part34.lean) |
 | Main.lean | 1 | [IndexOfCharacter/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

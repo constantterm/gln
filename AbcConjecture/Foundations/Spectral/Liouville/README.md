@@ -16,17 +16,45 @@ One exit from this directory is [Duality](Duality.lean), imported by [Foundation
 
 [Liouville/Duality](Duality.lean) → [Spectral/Liouville](../Liouville.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L79) at line 79
+## Statement of `mem_offPairs`
 
-~~~lean
-theorem exists_net_family (F : Flat) (hF : F.MonotoneModOne) (hF' : F.Homog) {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+In this directory, [Liouville.Duality](Duality.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NetAndAxes.lean](NetAndAxes.lean#L76) at line 76
+- $\lbrace p \thinspace q : \Lambda \rbrace$
 
-~~~lean
-theorem three_cases (F : Flat) {ι : Type} (l : ι → Placed E2) (hl : ∀ i v, ‖(l i).y v‖ ≤ 1) {δ κ : ℝ}
-~~~
+The conclusion is
+
+$$
+( p , q ) \in \mathsf{offPairs} \thinspace e \leftrightarrow p \ne q \land \mathsf{OffAxes} \thinspace e \thinspace p \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_offPairs
+    {p q : Λ} :
+    (p, q) ∈ offPairs e ↔ p ≠ q ∧ OffAxes e p q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryDirectSum"]
+    m1["Duality"]
+    m2["NetAndAxes"]
+    m3["Liouville"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Liouville.AuxiliaryDirectSum](AuxiliaryDirectSum.lean) · [Liouville.Duality](Duality.lean) · [Liouville.NetAndAxes](NetAndAxes.lean) · [Spectral.Liouville](../Liouville.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Liouville.lean | 1 | [Liouville/Duality](Duality.lean) → [Spectral/Liouville](../Liouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

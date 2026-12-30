@@ -16,17 +16,46 @@ One exit from this directory is [Decomposition](Decomposition.lean), imported by
 
 [BigCell/Decomposition](Decomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Decomposition.lean](Decomposition.lean#L12) at line 12
+## Statement of `unipotentBlock_zero`
 
-~~~lean
-theorem main : St_cell := by
-~~~
+In this directory, [BigCell.Decompositions](Decompositions.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [Decompositions.lean](Decompositions.lean#L103) at line 103
+The conclusion is
 
-~~~lean
-theorem near_k (hb : St_bas) (hc : St_cmp) (S : Finset (Pl k)) (M : (Ad k)ˣ) (hM : IsModulus₂ S M) (κ : G k n) (h1 : glInfiniteComponent κ = 1) (h2 : ∀ v, gv v κ ∈ KO v n) (h3 : ∀ v ∈ S, gv v κ = 1) : N…
-~~~
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentBlock_zero :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["Decompositions"]
+    m2["TotallyRealField"]
+    m3["TwistedSatakeParameters"]
+    m4["ProductIntegral"]
+    m5["ScaledUnipotentCompact"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BigCell.Blocks](Blocks.lean) · [BigCell.Decompositions](Decompositions.lean) · [IwasawaDecomposition.TotallyRealField](../../GodementJacquet/IwasawaDecomposition/TotallyRealField.lean) · [EisensteinSeries.TwistedSatakeParameters](../EisensteinSeries/TwistedSatakeParameters.lean) · [PoissonSummation.ProductIntegral](../../ArchimedeanModels/LFunctions/PoissonSummation/ProductIntegral.lean) · [HeightBounds.ScaledUnipotentCompact](../HeightBounds/ScaledUnipotentCompact.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSeries | 3 | [BigCell/Classes](Classes.lean) → [EisensteinSeries/Automorphy](../EisensteinSeries/Automorphy.lean) |
 | ArchimedeanConverse | 1 | [BigCell/Uniqueness](Uniqueness.lean) → [EisensteinSeries/OneLine](../../ArchimedeanConverse/EisensteinSeries/OneLine.lean) |
 | ArchimedeanModels | 1 | [BigCell/Decompositions](Decompositions.lean) → [PoissonSummation/ProductIntegral](../../ArchimedeanModels/LFunctions/PoissonSummation/ProductIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

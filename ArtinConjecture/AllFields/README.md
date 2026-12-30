@@ -16,17 +16,49 @@ One exit from this directory is [EveryField/Main](EveryField/Main.lean), importe
 
 [EveryField/Main](EveryField/Main.lean) → [Transfers/EveryPlace](../../Reciprocity/AllWeights/AutomorphicForms/Transfers/EveryPlace.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [EveryField/Main.lean](EveryField/Main.lean#L19) at line 19
+## Statement of `FrobIs.iff`
 
-~~~lean
-theorem heads : ArtinGalois.Head.Main ∧ EF.Head := main_theorems_of_automorphyLifting_input (input ordinary)
-~~~
+In this subtree, [Ladder.ProPGroup](EisensteinDivisor/Ladder/ProPGroup.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EveryField/FieldsWeightsLevelsLemmas.lean](EveryField/FieldsWeightsLevelsLemmas.lean#L178) at line 178
+- $( H : \mathsf{FrobIs} \thinspace S \thinspace w \thinspace g )$
 
-~~~lean
-theorem Level.split (S : A.Level) (h : w ∈ S.1) : w.Split D.F D.L :=
-~~~
+The conclusion is
+
+$$
+\mathsf{FrobIs} \thinspace S \thinspace w \thinspace h \leftrightarrow g^{-1} \cdot h \in \mathsf{pKer} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FrobIs.iff
+    (H : FrobIs S w g) :
+    FrobIs S w h ↔ g⁻¹ * h ∈ pKer S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["ProPGroup"]
+    m2["KernelProduct"]
+    m3["Main"]
+    m4["Levels"]
+    m5["CentreAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ladder.TowerDefs](EisensteinDivisor/Ladder/TowerDefs.lean) · [Ladder.ProPGroup](EisensteinDivisor/Ladder/ProPGroup.lean) · [NormalCore.KernelProduct](../AllFieldsProofs/BaseChange/NormalCore/KernelProduct.lean) · [ProPGroups.Main](../AllFieldsProofs/BaseChange/ProPGroups/Main.lean) · [RankInduction.Levels](EveryField/RankInduction/Levels.lean) · [Determinant.CentreAction](EveryField/RankInduction/Determinant/CentreAction.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ theorem Level.split (S : A.Level) (h : w ∈ S.1) : w.Split D.F D.L :=
 | --- | ---: | --- |
 | AllFieldsProofs | 2,320 | [CriticalPoints/Determinant](EveryField/Automorphy/CriticalPoints/Determinant.lean) → [CriticalRatio/CriticalRatio](../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean) |
 | Reciprocity | 6 | [EveryField/Main](EveryField/Main.lean) → [Transfers/EveryPlace](../../Reciprocity/AllWeights/AutomorphicForms/Transfers/EveryPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

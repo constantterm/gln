@@ -16,17 +16,50 @@ One exit from this directory is [InertiaLifting](InertiaLifting.lean), imported 
 
 [CharactersWithLocalConditions/InertiaLifting](InertiaLifting.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaLifting.lean](InertiaLifting.lean#L723) at line 723
+## Statement of `mem_Gal`
 
-~~~lean
-theorem splitAt_iff {k N : Fld} [NumberField k] [FiniteDimensional ℚ N]
-~~~
+In this directory, [CharactersWithLocalConditions.InertiaLifting](InertiaLifting.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-abbrev Qb : Type := AlgebraicClosure ℚ
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["InertiaLifting"]
+    m2["InductiveStep"]
+    m3["StatementComparison"]
+    m4["InductionAndRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharactersWithLocalConditions.Statement](Statement.lean) · [CharactersWithLocalConditions.InertiaLifting](InertiaLifting.lean) · [CharactersWithLocalConditions.InductiveStep](InductiveStep.lean) · [Conductor.StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 28 | [CharactersWithLocalConditions/PoitouTateCriterion](PoitouTateCriterion.lean) → [WeilDeligne/Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) |
 | EllipticCurves | 15 | [CharactersWithLocalConditions/InertiaLifting](InertiaLifting.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
 | ClassFieldTheory | 7 | [CharactersWithLocalConditions/InductiveStep](InductiveStep.lean) → [AlgebraicCharacters/SplitPlaces](../../ClassFieldTheory/AlgebraicCharacters/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

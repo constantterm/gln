@@ -16,17 +16,59 @@ One exit from this directory is [ArtinReciprocity](ArtinReciprocity.lean), impor
 
 [Reciprocity/ArtinReciprocity](ArtinReciprocity.lean) → [RayClassFields/Theorems](../../RayClassFields/Theorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinReciprocity.lean](ArtinReciprocity.lean#L67) at line 67
+## Statement of `exists_coprime_gal_apply_eq_pow`
 
-~~~lean
-theorem artin_reciprocity (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-~~~
+In this directory, [Reciprocity.CyclotomicTower](CyclotomicTower.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cyclic.lean](Cyclic.lean#L203) at line 203
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem ker_artinMap_inf_le_normGroup [IsAbelianGalois K L] [IsCyclic Gal(L/K)] (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (hr : UnramifiedOutside L m) :
-~~~
+- $[ \mathsf{NeZero} \thinspace k ]$
+
+- $( \zeta : M )$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace k )$
+
+- $( g : \mathsf{Gal} ( M / K ) )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists s : \mathbb{N} , s . \mathsf{Coprime} \thinspace k \land g \thinspace \zeta = \zeta^{s}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coprime_gal_apply_eq_pow
+    (k : ℕ)
+    [NeZero k]
+    (ζ : M)
+    (hζ : IsPrimitiveRoot ζ k)
+    (g : Gal(M/K)) :
+    ∃ s : ℕ, s.Coprime k ∧ g ζ = ζ ^ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cyclotomic"]
+    m1["CyclotomicTower"]
+    m2["GaloisExtensions"]
+    m3["Cyclic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassFieldTheory.Cyclotomic](../Cyclotomic.lean) · [Reciprocity.CyclotomicTower](CyclotomicTower.lean) · [NumberField.GaloisExtensions](../../NumberField/GaloisExtensions.lean) · [Reciprocity.Cyclic](Cyclic.lean)
 
 ## Files here
 
@@ -59,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chebotarev.lean | 1 | [Reciprocity/ArtinReciprocity](ArtinReciprocity.lean) → [ClassFieldTheory/Chebotarev](../Chebotarev.lean) |
 | Kummer | 1 | [Reciprocity/ArtinReciprocity](ArtinReciprocity.lean) → [Kummer/Existence](../Kummer/Existence.lean) |
 | RayClassFields | 1 | [Reciprocity/ArtinReciprocity](ArtinReciprocity.lean) → [RayClassFields/Theorems](../../RayClassFields/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [PowerSeriesIntegrality/Substitution](Substitution.lean) → [MarkedActions/PowerSubstitution](../MarkedActions/PowerSubstitution.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L345) at line 345
+## Statement of `isOneModDegreeTwo_iff_order_sub_one`
 
-~~~lean
-theorem d_sig_local (c : ℤ_[p]) {F G : PadicBivariateSeries p} {k : Fin 2 →₀ ℕ}
-~~~
+In this directory, [PowerSeriesIntegrality.Basic](Basic.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L110) at line 110
+- $\lbrace F : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem d_pow_norm {c : ℤ_[p]} (hc : ‖c - 1‖ < 1) (m : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `PadicBivariateSeries`, $\mathbf{N2}$ denotes `IsOneModDegreeTwo`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace F \leftrightarrow \mathsf{dOrd} \thinspace p \thinspace 2 \thinspace ( F - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOneModDegreeTwo_iff_order_sub_one
+    {F : PadicBivariateSeries p} :
+    IsOneModDegreeTwo p F ↔ dOrd p 2 (F - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DworkLemma"]
+    m1["Basic"]
+    m2["Substitution"]
+    m3["MarkedActionsRankTwo"]
+    m4["PowerSubstitution"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TameKummerData.DworkLemma](../DworkLemma.lean) · [PowerSeriesIntegrality.Basic](Basic.lean) · [PowerSeriesIntegrality.Substitution](Substitution.lean) · [TameKummerData.MarkedActionsRankTwo](../MarkedActionsRankTwo.lean) · [MarkedActions.PowerSubstitution](../MarkedActions/PowerSubstitution.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedActions | 1 | [PowerSeriesIntegrality/Substitution](Substitution.lean) → [MarkedActions/PowerSubstitution](../MarkedActions/PowerSubstitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

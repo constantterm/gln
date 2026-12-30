@@ -16,17 +16,53 @@ One exit from this directory is [PlacesCharZero](PlacesCharZero.lean), imported 
 
 [KummerTheory/PlacesCharZero](PlacesCharZero.lean) → [FunctionFields/DivisorOfFunction](../FunctionFields/DivisorOfFunction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesCharZero.lean](PlacesCharZero.lean#L113) at line 113
+## Statement of `mem_range_algebraMap_of_isAlgebraic₂`
 
-~~~lean
-theorem mem_range_algebraMap_of_inL_zero [IsAlgClosed k] (h : B.IsFunField k F) (q : F) (hq : B.InL (0 : B.HDiv k F) q) :
-~~~
+In this directory, [KummerTheory.ConstantExtension](ConstantExtension.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L75) at line 75
+- $[ \mathsf{IsAlgClosed} \thinspace \mathsf{Om} ]$
 
-~~~lean
-theorem kummerCharacterSurjective_holds : ContinuousCharacterIsKummerCharacter := by
-~~~
+- $( a : F )$
+
+- $( \mathsf{ha} : \mathsf{IsAlgebraic} \thinspace \mathsf{Om} \thinspace a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \mathsf{Om} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_of_isAlgebraic₂
+    [IsAlgClosed Om]
+    (a : F)
+    (ha : IsAlgebraic Om a) :
+    a ∈ Set.range (algebraMap Om F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConstantExtension"]
+    m2["Main"]
+    m3["Scaling"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Tower.Defs](../Tower/Defs.lean) · [KummerTheory.ConstantExtension](ConstantExtension.lean) · [KummerTheory.Main](Main.lean) · [GaussRing.Scaling](../GaussRing/Scaling.lean) · [Shafarevich.Statement](../../Curves/Shafarevich/Statement.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 1 | [KummerTheory/PlacesCharZero](PlacesCharZero.lean) → [FunctionFields/DivisorOfFunction](../FunctionFields/DivisorOfFunction.lean) |
 | GaussRing | 1 | [KummerTheory/Main](Main.lean) → [GaussRing/Scaling](../GaussRing/Scaling.lean) |
 | Parts | 1 | [KummerTheory/PlacesCharZero](PlacesCharZero.lean) → [Parts/Part01](../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

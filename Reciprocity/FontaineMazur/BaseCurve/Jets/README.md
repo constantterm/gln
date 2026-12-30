@@ -16,17 +16,51 @@ One exit from this directory is [CellCongruence](CellCongruence.lean), imported 
 
 [Jets/CellCongruence](CellCongruence.lean) → [BaseCurve/Main02](../Main02.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellCongruence.lean](CellCongruence.lean#L183) at line 183
+## Statement of `exists_le_isShare`
 
-~~~lean
-theorem tendsto_J_cell (pos : ∀ j ∈ I, 0 ≤ d j) (hs' : 0 ≤ s') (hδ : 0 < δ)
-~~~
+In this directory, [Jets.LongFactorProportions](LongFactorProportions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepDivisors.lean](StepDivisors.lean#L96) at line 96
+- $( h : \mathsf{IsShare} \thinspace T . F \thinspace F \thinspace \sigma )$
 
-~~~lean
-theorem tendsto_J_contact (hp : p.Prime) (ab : a < b) (bc : b < a + log p) (pos : 0 < s) (le : s ≤ 1 / (3 * log p))
-~~~
+- $( \mathsf{pos} : 0 \le \sigma^{\prime} )$
+
+- $( \mathsf{le} : \sigma^{\prime} \le \sigma )$
+
+The conclusion is
+
+$$
+\exists F^{\prime} \le F , \mathsf{IsShare} \thinspace T . F \thinspace F^{\prime} \thinspace \sigma^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_isShare
+    (h : IsShare T.F F σ)
+    (pos : 0 ≤ σ')
+    (le : σ' ≤ σ) :
+    ∃ F' ≤ F, IsShare T.F F' σ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["LongFactorProportions"]
+    m2["Basic"]
+    m3["RiemannRoch"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Jets.Order](Order.lean) · [Jets.LongFactorProportions](LongFactorProportions.lean) · [Tail.Basic](../Tail/Basic.lean) · [Jets.RiemannRoch](RiemannRoch.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main02.lean | 1 | [Jets/CellCongruence](CellCongruence.lean) → [BaseCurve/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

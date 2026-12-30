@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Threefold/Algebr
 
 [Curve/Main](Main.lean) → [Algebra/Main](../Algebra/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `star_row_self`
 
-~~~lean
-structure TestOn (φ : X → ℝ) (U : Set X) : Prop extends IsTest φ where
-~~~
+In this directory, [Curve.GramSchmidt](GramSchmidt.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Star.lean](Star.lean#L166) at line 166
+- $( n \thinspace j )$
 
-~~~lean
-theorem IsStar.integral {u : (∀ j, A j) → ℝ} {K : ∀ j, Set (A j)} {f g : ∀ j, A j → ℝ} (j k) (s : ∀ j, IsCompact (K j) ∧ K j ⊆ V j)
-~~~
+The conclusion is
+
+$$
+\mathsf{star} \thinspace ( \mathsf{row} \thinspace p \thinspace n \thinspace n ) \cdot \mathsf{row} \thinspace p \thinspace n \thinspace j = p \thinspace n \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem star_row_self
+    (n j) :
+    star (row p n n) * row p n j = p n j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertSpace"]
+    m1["GramSchmidt"]
+    m2["Frame"]
+    m3["GradientExistence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Curve.HilbertSpace](HilbertSpace.lean) · [Curve.GramSchmidt](GramSchmidt.lean) · [Curve.Frame](Frame.lean) · [Curve.GradientExistence](GradientExistence.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Algebra | 2 | [Curve/Defs](Defs.lean) → [Algebra/Form](../Algebra/Form.lean) |
 | Position | 1 | [Curve/Main](Main.lean) → [Gradient/Cone](../../Position/Gradient/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

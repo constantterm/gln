@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SignComparison/T
 
 [Volume/Main](Main.lean) → [Twist/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `exists_hasSteps`
 
-~~~lean
-theorem hasMixtures (B : Shallow S) : HasMixtures B := by
-~~~
+In this directory, [Volume.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( h : \mathsf{IsType} \thinspace \varphi )$
 
-~~~lean
-structure HasSteps (φ : Lattices.Lat → ℝ) (M : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathsf{HasSteps} \thinspace \varphi \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasSteps
+    (h : IsType φ) :
+    ∃ M > 0, HasSteps φ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Volume.Main"]
+    m2["LineBundleProductBound"]
+    m3["NearClasses"]
+    m4["Twist.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Volume.Defs](Defs.lean) · [Volume.Main](Main.lean) · [Volume.LineBundleProductBound](LineBundleProductBound.lean) · [Sides.NearClasses](../../../Descent/Sides/NearClasses.lean) · [Twist.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Volume/Main](Main.lean) → [Twist/Main](../Main.lean) |
 | RatioCount.lean | 1 | [Volume/Defs](Defs.lean) → [Twist/RatioCount](../RatioCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DistributionalDerivative/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `oneParameterSubgroup_add₂`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Hd.xHDer2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Hd.SmoothEquivariantDerivOfUnimodular := by
-~~~
+In this directory, [DistributionalDerivative.OneParameterSubgroups](OneParameterSubgroups.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIdentities.lean](ApproximateIdentities.lean#L13) at line 13
+- $( a : \mathbf{N1} \thinspace k \thinspace r )$
 
-~~~lean
-theorem testApproximateIdentities_holds : ArtinGalois.AutomorphicHeckeAnalysis.TestApproximateIdentities := by
-~~~
+- $( s \thinspace t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `LieAlgebraBasisIndex`.
+
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace a \thinspace ( s + t ) = \mathsf{ee} \thinspace a \thinspace s \cdot \mathsf{ee} \thinspace a \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneParameterSubgroup_add₂
+    (a : LieAlgebraBasisIndex k r)
+    (s t : ℝ) :
+    ee a (s + t) = ee a s * ee a t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equivariant<br/>MapDerivatives"]
+    m1["OneParameterSubgroups"]
+    m2["IntegrationByParts"]
+    m3["ContinuousDerivative"]
+    m4["SliceMeasureTransport"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpectralDecomposition.EquivariantMapDerivatives](../../Statements/SpectralDecomposition/EquivariantMapDerivatives.lean) · [DistributionalDerivative.OneParameterSubgroups](OneParameterSubgroups.lean) · [DistributionalDerivative.IntegrationByParts](IntegrationByParts.lean) · [DistributionalDerivative.ContinuousDerivative](ContinuousDerivative.lean) · [Slices.SliceMeasureTransport](../../Statements/Slices/SliceMeasureTransport.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [DistributionalDerivative/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

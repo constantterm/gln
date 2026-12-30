@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MarkedExtensionSingleLevel/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_conjSubgroup_iff₁₄`
 
-~~~lean
-theorem markedExtension_singleLevel_of_levelTrees (h1 : LevelTreeComparison.LevelTrees p) (h2 : LevelTreeComparison.OneCaseStatement p) (h3 : LevelTreeComparison.LevelKernelGroupsProperty p) : OneLevelP…
-~~~
+In this directory, [MarkedExtensionSingleLevel.Conjugation](Conjugation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterCountInvariance.lean](CharacterCountInvariance.lean#L51) at line 51
+- $\lbrace g \thinspace d : F \rbrace$
 
-~~~lean
-theorem treeData_dg_eq_of_Rk {n : ℕ} (x : Fin n → π.ker) {N V : Subgroup π.ker} {d : ℕ} (h : LevelTreeComparison.HasCharacterRank p (LevelTreeComparison.Op p N) V (d + 1)) :
-~~~
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
+
+The conclusion is
+
+$$
+d \in \mathsf{cj} \thinspace g \thinspace X \leftrightarrow g^{-1} \cdot d \cdot g \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₁₄
+    {g d : F}
+    {X : Subgroup F} :
+    d ∈ cj g X ↔ g⁻¹ * d * g ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupTreeDefs"]
+    m1["Conjugation"]
+    m2["CharacterCountInvariance"]
+    m3["OperatorsNearOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[VertexKernelTriviality.SubgroupTreeDefs](../SubgroupTreeDefs.lean) · [MarkedExtensionSingleLevel.Conjugation](Conjugation.lean) · [MarkedExtensionSingleLevel.CharacterCountInvariance](CharacterCountInvariance.lean) · [DistinguishedOperator.OperatorsNearOne](../DistinguishedOperator/OperatorsNearOne.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chains | 1 | [MarkedExtensionSingleLevel/CharacterCountInvariance](CharacterCountInvariance.lean) → [Chains/OneLevelTrees](../Chains/OneLevelTrees.lean) |
 | DistinguishedOperator | 1 | [MarkedExtensionSingleLevel/Conjugation](Conjugation.lean) → [DistinguishedOperator/OperatorsNearOne](../DistinguishedOperator/OperatorsNearOne.lean) |
 | Main.lean | 1 | [MarkedExtensionSingleLevel/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

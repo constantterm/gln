@@ -16,17 +16,58 @@ One exit from this directory is [UnramifiedExtension](UnramifiedExtension.lean),
 
 [Statements/UnramifiedExtension](UnramifiedExtension.lean) → [Steps/Part05](../Steps/Part05.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnramifiedExtension.lean](UnramifiedExtension.lean#L12) at line 12
+## Statement of `map_mem_of_continuous_of_mapsTo`
 
-~~~lean
-def IsUnramifiedGaloisExtension : Prop := ∃ (K Ω : Type) (_ : Field K) (_ : CharZero K) (_ : Field Ω) (_ : Algebra K Ω) (_ : IsAlgClosed Ω) (A : Finset Ω) (_ : Algebra.IsAlgebraic (adjoin K (A : Set Ω))…
-~~~
+In a related module on the import path, [UnramifiedExtensions.InvariantClassLimit](../InvariantClassLimit.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L8) at line 8
+- $\lbrace O : \mathsf{Subgroup} \thinspace U \rbrace$
 
-~~~lean
-abbrev Fr := ∀ (Q E : Type) [Group Q] [TopologicalSpace Q] [Group E] [TopologicalSpace E], (Q →* E) → (E →* MulAut Q) → Subgroup E → Prop
-~~~
+- $( k : \mathsf{MulAut} \thinspace U )$
+
+- $( c : \mathsf{Continuous} \thinspace k )$
+
+- $( h : \forall u \in O , k \thinspace u \in O )$
+
+The conclusion is
+
+$$
+\forall u \in \mathsf{wF} \thinspace p \thinspace O , k \thinspace u \in \mathsf{wF} \thinspace p \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_of_continuous_of_mapsTo
+    {O : Subgroup U}
+    (k : MulAut U)
+    (c : Continuous k)
+    (h : ∀ u ∈ O, k u ∈ O) :
+    ∀ u ∈ wF p O, k u ∈ wF p O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoLevelNodes"]
+    m1["InvariantClassLimit"]
+    m2["NoFiniteOrbit"]
+    m3["Defs"]
+    m4["ArithmeticStatement"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Statements.TwoLevelNodes](TwoLevelNodes.lean) · [UnramifiedExtensions.InvariantClassLimit](../InvariantClassLimit.lean) · [Statements.NoFiniteOrbit](NoFiniteOrbit.lean) · [GraphsOfSurfaceGroups.Defs](../../GraphsOfSurfaceGroups/Defs.lean) · [InfiniteGeometricImage.ArithmeticStatement](../../ArithmeticStatement.lean) · [Statements.Frames](Frames.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclotomicCharacterOrder.lean | 1 | [Statements/Frames](Frames.lean) → [UnramifiedExtensions/CyclotomicCharacterOrder](../CyclotomicCharacterOrder.lean) |
 | FiniteGeneration.lean | 1 | [Statements/TwoLevelNodes](TwoLevelNodes.lean) → [UnramifiedExtensions/FiniteGeneration](../FiniteGeneration.lean) |
 | FlagStability.lean | 1 | [Statements/Frames](Frames.lean) → [UnramifiedExtensions/FlagStability](../FlagStability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

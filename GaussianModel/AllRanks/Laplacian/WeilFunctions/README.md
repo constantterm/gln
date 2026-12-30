@@ -16,17 +16,53 @@ One exit from this directory is [KernelZeroLattice](KernelZeroLattice.lean), imp
 
 [WeilFunctions/KernelZeroLattice](KernelZeroLattice.lean) → [Laplacian/ExactQuotient](../ExactQuotient.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelZeroLattice.lean](KernelZeroLattice.lean#L125) at line 125
+## Statement of `deep`
 
-~~~lean
-theorem exists_part (s : c.Spans a) {φ : Profile G} (l : φ ≤ Sections.cross c.ψ c.α) {O} (o : IsOpen O) (sub : tsupport φ ⊆ O) {ε : ℝ} (p : 0 < ε) :
-~~~
+In this directory, [WeilFunctions.ExponentTails](ExponentTails.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L87) at line 87
+- $\lbrace j \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem nonempty_weil {K ε} (k : K ∈ 𝓝 0) (ε0 : 0 < ε) : Nonempty ((stage F).Weil K ε) := by
-~~~
+- $( p : 0 \lt r )$
+
+- $( l : r \le \mathsf{cap} \thinspace T . \mathsf{le} \thinspace k \thinspace x - \mathsf{cap} \thinspace T . \mathsf{le} \thinspace j \thinspace x )$
+
+The conclusion is
+
+$$
+j + r \le k \land \tau \lt S . \mathsf{tail} \thinspace a \thinspace ( j + r ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep
+    {j k : ℕ}
+    (p : 0 < r)
+    (l : r ≤ cap T.le k x - cap T.le j x) :
+    j + r ≤ k ∧ τ < S.tail a (j + r) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compact"]
+    m1["ExponentTails"]
+    m2["LatticeLaw"]
+    m3["Zeros"]
+    m4["ScaleLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Points.Compact](../../Weight/Points/Compact.lean) · [WeilFunctions.ExponentTails](ExponentTails.lean) · [Weight.LatticeLaw](../../Weight/LatticeLaw.lean) · [Sections.Zeros](../../Weight/Sections/Zeros.lean) · [WeilFunctions.ScaleLimits](ScaleLimits.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExactQuotient.lean | 1 | [WeilFunctions/KernelZeroLattice](KernelZeroLattice.lean) → [Laplacian/ExactQuotient](../ExactQuotient.lean) |
 | Main.lean | 1 | [WeilFunctions/Main](Main.lean) → [Laplacian/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/MainComp
 
 [RaisingExponents/Main](Main.lean) → [MainComponent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `van_mono_kernel`
 
-~~~lean
-theorem Surface.IsFrame.raise (h : 𝓢.IsFrame 𝒰 N.familySample κ a b) (hk : 0 ≤ k) (hm : 0 ≤ m) (l : m ≤ m') :
-~~~
+In this directory, [RaisingExponents.CutDegree](CutDegree.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeCost.lean](LatticeCost.lean#L66) at line 66
+- $( h : \forall z , A \thinspace z \le B \thinspace z )$
 
-~~~lean
-theorem latticeBound_of_interpolating_cuts (n : 𝓢.Scaled N.familySample κ) (e : 𝓢.Even V.familySample) (v : G.Plain 𝒰 V a B) (o : N.IsSupportedOn S) (o' : V.IsSupportedOn T) (cS : ∀ i, (S i).Countable)
-~~~
+- $\lbrace \omega \thinspace s \thinspace t \rbrace$
+
+The conclusion is
+
+$$
+C . \mathsf{van} \thinspace A \thinspace \omega \thinspace s \thinspace t \thinspace \theta \le C . \mathsf{van} \thinspace B \thinspace \omega \thinspace s \thinspace t \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_mono_kernel
+    (h : ∀ z, A z ≤ B z)
+    {ω s t} :
+    C.van A ω s t θ ≤ C.van B ω s t θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PetridisMinimiser"]
+    m1["CutDegree"]
+    m2["Multiplication"]
+    m3["Lattice"]
+    m4["LatticeCost"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RaisingExponents.PetridisMinimiser](PetridisMinimiser.lean) · [RaisingExponents.CutDegree](CutDegree.lean) · [Basic.Multiplication](../Basic/Multiplication.lean) · [Basic.Lattice](../Basic/Lattice.lean) · [RaisingExponents.LatticeCost](LatticeCost.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Leaf | 1 | [RaisingExponents/LatticeCost](LatticeCost.lean) → [Spans/NearlyGeneratingSublattice](../../Leaf/ColumnBlocks/Spans/NearlyGeneratingSublattice.lean) |
 | Main.lean | 1 | [RaisingExponents/Main](Main.lean) → [MainComponent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

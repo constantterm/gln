@@ -16,17 +16,49 @@ One exit from this directory is [OffDiagonal](OffDiagonal.lean), imported by [Al
 
 [PoincareDuality/OffDiagonal](OffDiagonal.lean) → [NormalCone/ZeroSection](../../../../Results/AllFields/NormalCone/ZeroSection.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OffDiagonal.lean](OffDiagonal.lean#L1562) at line 1562
+## Statement of `res_tri_iff`
 
-~~~lean
-theorem ind_uniq (g : V ⟶ X) [IsOpenImmersion g] {T : Set V} {TX : Set X} (hT : IsClosed T)
-~~~
+In this directory, [PoincareDuality.OffDiagonal](OffDiagonal.lean#L213) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClopenPoints.lean](ClopenPoints.lean#L1370) at line 1370
+- $( R : \mathsf{Tri} \thinspace J \thinspace K \thinspace P )$
 
-~~~lean
-theorem vanOn_extensionByZero_compl_range {j : U ⟶ X} [IsOpenImmersion j] {B' : D Λ U} {B : D Λ X} {e : DerivedArrowOver j 0 B' B} (he : e.IsExt0)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSub} \thinspace T \thinspace R . a \leftrightarrow \mathsf{IsRes} \thinspace T \thinspace R . b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_tri_iff
+    (R : Tri J K P) :
+    IsSub T R.a ↔ IsRes T R.b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CartesianVanishing"]
+    m1["OffDiagonal"]
+    m2["Defs"]
+    m3["InductionLemmas"]
+    m4["ClopenPoints"]
+    m5["ZeroSection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoincareDuality.CartesianVanishing](CartesianVanishing.lean) · [PoincareDuality.OffDiagonal](OffDiagonal.lean) · [PoincareDuality.Defs](Defs.lean) · [PoincareDuality.InductionLemmas](InductionLemmas.lean) · [PoincareDuality.ClopenPoints](ClopenPoints.lean) · [NormalCone.ZeroSection](../../../../Results/AllFields/NormalCone/ZeroSection.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowupTowers | 9 | [PoincareDuality/CartesianBounds](CartesianBounds.lean) → [BlowupTowers/Hypothesis](../BlowupTowers/Hypothesis.lean) |
 | Duality | 8 | [PoincareDuality/CartesianBounds](CartesianBounds.lean) → [Duality/WeakLefschetzOpen](../Duality/WeakLefschetzOpen.lean) |
 | HeckeOperatorsOnStrata | 7 | [PoincareDuality/ArrowCategory](ArrowCategory.lean) → [HeckeOperatorsOnStrata/Localisation](../HeckeOperatorsOnStrata/Localisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

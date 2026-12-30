@@ -16,17 +16,51 @@ One exit from this directory is [DualCharacters](DualCharacters.lean), imported 
 
 [MarkedElements/DualCharacters](DualCharacters.lean) → [TripodGroup/GeometricGroup](../TripodGroup/GeometricGroup.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualCharacters.lean](DualCharacters.lean#L9) at line 9
+## Statement of `lastMarkedUnitValue_of_dualCharacters`
 
-~~~lean
-theorem inertiaDualCharacters_holds : TypeZeroMarkedElements.InertiaDualCharacters := exists_dual_characters_unit_on_last
-~~~
+In this directory, [MarkedElements.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L65) at line 65
+- $( \mathsf{hK} : \mathbf{N1} )$
 
-~~~lean
-theorem lastMarkedUnitValue_of_inertiaDualCharacters (hK : TypeZeroMarkedElements.InertiaDualCharacters) : LastMarkedUnitValue := TypeZeroMarkedElements.lastMarkedUnitValue_of_dualCharacters hK
-~~~
+Here $\mathbf{N1}$ denotes `InertiaDualCharacters`, $\mathbf{N2}$ denotes `LastMarkedUnitValue`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastMarkedUnitValue_of_dualCharacters
+    (hK : InertiaDualCharacters) :
+    LastMarkedUnitValue
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centralizers"]
+    m1["Main"]
+    m2["Marks"]
+    m3["TorsionFree"]
+    m4["GeometricGroup"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedElements.Centralizers](Centralizers.lean) · [MarkedElements.Main](Main.lean) · [MarkedElements.Marks](Marks.lean) · [MarkedElements.TorsionFree](TorsionFree.lean) · [TripodGroup.GeometricGroup](../TripodGroup/GeometricGroup.lean) · [GenusZero.Reduction](../GenusZero/Reduction.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZero | 2 | [MarkedElements/DualCharacters](DualCharacters.lean) → [GenusZero/FromFrobeniusDensity](../GenusZero/FromFrobeniusDensity.lean) |
 | TripodGroup | 2 | [MarkedElements/DualCharacters](DualCharacters.lean) → [TripodGroup/GeometricGroup](../TripodGroup/GeometricGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

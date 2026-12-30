@@ -16,17 +16,47 @@ One exit from this directory is [DescentRatios](DescentRatios.lean), imported by
 
 [Descent/DescentRatios](DescentRatios.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DescentRatios.lean](DescentRatios.lean#L52) at line 52
+## Statement of `ht_rat`
 
-~~~lean
-theorem descentRatios : DescentRatios := by
-~~~
+In this directory, [Descent.FramesAtRationalPoints](FramesAtRationalPoints.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FramesAtRationalPoints.lean](FramesAtRationalPoints.lean#L103) at line 103
+- $( q : \mathbb{Q} )$
 
-~~~lean
-theorem framesRatOf : FramesRatOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace q = \mathsf{logHeight}_{1} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_rat
+    (q : ℚ) :
+    ht q = logHeight₁ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["FramesAtRationalPoints"]
+    m2["FrameInequality"]
+    m3["Main"]
+    m4["TowerNumbers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.Descent](../../../Vojta/TripleExponential/Descent.lean) · [Descent.FramesAtRationalPoints](FramesAtRationalPoints.lean) · [AlgebraicPoints.FrameInequality](../../../AlgebraicPoints/FrameInequality.lean) · [AlgebraicPoints.Main](../../../AlgebraicPoints/Main.lean) · [Descent.TowerNumbers](TowerNumbers.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 5 | [Descent/DescentRatios](DescentRatios.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

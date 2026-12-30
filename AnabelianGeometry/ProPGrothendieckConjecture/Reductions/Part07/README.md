@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Reduct
 
 [Part07/Statement](Statement.lean) → [Part06/Statement](../Part06/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Type of `cu`
 
-~~~lean
-def IsUnramifiedOutside₅ (N : ℕ) : Prop := N ≠ 0 ∧ ∀ w : Ideal (𝓞 K), w.IsMaximal → (N : 𝓞 K) ∉ w → ∀ g ∈ w.inertia (K ≃ₐ[ℚ] K), ∃ e, M.π e = g ∧ ∀ q, Commute e (M.j q)
-~~~
+In a related module on the import path, [FourPuncturedLine.MovingPointInvolution](../../FourPuncturedLine/MovingPointInvolution.lean#L41) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace F : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( u \thinspace x : F )$
+
+The result has type
+
+$$
+\mathsf{Fin} \thinspace 4 \to F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def cu
+    {F : Type}
+    [Field F]
+    (u x : F) :
+    Fin 4 → F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingPointInvolution"]
+    m1["ConstantField<br/>Extension.Statement"]
+    m2["Part07.Statement"]
+    m3["Part06.Statement"]
+    m4["ConstantAutomorphism<br/>Statements"]
+    m5["TestFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[FourPuncturedLine.MovingPointInvolution](../../FourPuncturedLine/MovingPointInvolution.lean) · [ConstantFieldExtension.Statement](../../FourPuncturedLine/ConstantFieldExtension/Statement.lean) · [Part07.Statement](Statement.lean) · [Part06.Statement](../Part06/Statement.lean) · [CoveringCorrespondences.ConstantAutomorphismStatements](../../AbsoluteGenusZero/CoveringCorrespondences/ConstantAutomorphismStatements.lean) · [Statements.TestFunctions](../../MeasureValuedCocycles/Statements/TestFunctions.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 1 | [Part07/Statement](Statement.lean) → [Part06/Statement](../Part06/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

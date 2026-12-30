@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Comparison/Tra
 
 [SeriesSummation/Basic](Basic.lean) → [Transport/Integration](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Transport/Integration.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L204) at line 204
+## Statement of `seriesSum_X`
 
-~~~lean
-theorem seriesSum_X (x : Fin n → F) (i : Fin n) : sm x (X i) = x i := by
-~~~
+In this directory, [SeriesSummation.Basic](Basic.lean#L204) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralRoots.lean](IntegralRoots.lean#L89) at line 89
+- $( x : \mathsf{Fin} \thinspace n \to F )$
 
-~~~lean
-theorem root_int {F : Type} [NormedField F] [IsUltrametricDist F] {n : ℕ} (A : Polynomial (MvPowerSeries (Fin n) F))
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{sm} \thinspace x \thinspace ( X \thinspace i ) = x \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesSum_X
+    (x : Fin n → F)
+    (i : Fin n) :
+    sm x (X i) = x i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Integration"]
+    m3["TensorTransport"]
+    m4["LowExponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SeriesSummation.Defs](Defs.lean) · [SeriesSummation.Basic](Basic.lean) · [Transport.Integration](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Transport/Integration.lean) · [LegendreDisc.TensorTransport](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) · [TruncatedSections.LowExponents](../../Heights/TruncatedSections/LowExponents.lean)
 
 ## Files here
 
@@ -48,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 2 | [SeriesSummation/Basic](Basic.lean) → [Transport/Integration](../../../../../AnabelianGeometry/ProPReciprocityLaw/Comparison/Transport/Integration.lean) |
 | Families | 2 | [SeriesSummation/Basic](Basic.lean) → [AnalyticFunctions/SeriesEvaluation](../../Families/AnalyticFunctions/SeriesEvaluation.lean) |
 | PadicPeriodBound | 2 | [SeriesSummation/Basic](Basic.lean) → [LegendreDisc/TensorTransport](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

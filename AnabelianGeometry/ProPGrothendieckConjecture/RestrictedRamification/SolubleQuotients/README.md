@@ -16,11 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Part03
 
 [SolubleQuotients/Statement](Statement.lean) → [Statements/Part01](../../Reductions/Part03/Statements/Part01.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Type of `PrimitiveCharactersOfSign`
 
-~~~lean
-def Sk (k : ℕ) (M : IntermediateField K N) : IntermediateField K N := sSup {F | F ≤ M ∧ FiniteDimensional K F ∧ IsGalois K F ∧ derivedSeries (F ≃ₐ[K] F) k = ⊥}
-~~~
+In a related module on the import path, [RestrictedRamification.DescentStatements](../DescentStatements.lean#L30) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( Q : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `DirichletCharacter`.
+
+The result has type
+
+$$
+\mathsf{Finset} \thinspace ( \mathbf{N1} \thinspace \mathbb{C} \thinspace Q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def PrimitiveCharactersOfSign
+    (Q : ℕ) :
+    Finset (DirichletCharacter ℂ Q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentStatements"]
+    m1["AbelianFieldStatements"]
+    m2["Statement"]
+    m3["Part01"]
+    m4["CongruenceStatements"]
+    m5["SupportSpanStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m4 --> m0
+    m5 --> m1
+```
+
+[RestrictedRamification.DescentStatements](../DescentStatements.lean) · [RestrictedRamification.AbelianFieldStatements](../AbelianFieldStatements.lean) · [SolubleQuotients.Statement](Statement.lean) · [Statements.Part01](../../Reductions/Part03/Statements/Part01.lean) · [RestrictedRamification.CongruenceStatements](../CongruenceStatements.lean) · [IwasawaAlgebraRigidity.SupportSpanStatements](../../IwasawaAlgebraRigidity/SupportSpanStatements.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions | 1 | [SolubleQuotients/Statement](Statement.lean) → [Statements/Part01](../../Reductions/Part03/Statements/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [CompactInvariance](CompactInvariance.lean), imp
 
 [SphericalFunction/CompactInvariance](CompactInvariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactInvariance.lean](CompactInvariance.lean#L77) at line 77
+## Statement of `red_y`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → SymmetricFunctions.St_cos → SphericalWhittakerFactorisation → SphericalWhittakerInvariance := by
-~~~
+In this directory, [SphericalFunction.Splitting](Splitting.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L98) at line 98
+- $( y \thinspace g : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.PieriFunctionUniqueness → SymmetricFunctions.ShintaniFormula₂ → SymmetricFunctions.LocalIwasawaDecomposition₃ → AdelicAnalysis.St_bas → Adelic…
-~~~
+- $( \mathsf{h1} : \mathsf{gv} \thinspace u \thinspace y = 1 )$
+
+- $( \mathsf{h2} : \mathsf{gv} \thinspace u^{\prime} \thinspace y = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace u \thinspace u^{\prime} \thinspace ( y \cdot g ) = y \cdot \mathsf{red} \thinspace u \thinspace u^{\prime} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_y
+    (y g : G k n)
+    (h1 : gv u y = 1)
+    (h2 : gv u' y = 1) :
+    red u u' (y * g) = y * red u u' g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeTranslateVanishing"]
+    m1["Splitting"]
+    m2["CosetRepresentatives"]
+    m3["ScalarUnits"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.HeckeTranslateVanishing](../../../ArchimedeanConverse/HeckeTranslateVanishing.lean) · [SphericalFunction.Splitting](Splitting.lean) · [Evaluation.CosetRepresentatives](../../SphericalZetaIntegral/Evaluation/CosetRepresentatives.lean) · [SphericalFunction.ScalarUnits](ScalarUnits.lean) · [Evaluation.Main](../../SphericalZetaIntegral/Evaluation/Main.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [SphericalFunction/CompactInvariance](CompactInvariance.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | SphericalZetaIntegral | 1 | [SphericalFunction/Splitting](Splitting.lean) → [Evaluation/CosetRepresentatives](../../SphericalZetaIntegral/Evaluation/CosetRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

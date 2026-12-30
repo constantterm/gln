@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Boun
 
 [Finite/Main](Main.lean) → [Boundary/RoundLatticeTruncation](../../Boundary/RoundLatticeTruncation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `forall_iff`
 
-~~~lean
-theorem congr_weight {σ'} (w : IsShort f σ) (v : IsShort g σ') (div : D ∈ (whole P).Div)
-~~~
+In this directory, [Finite.FinitePlaces](FinitePlaces.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePlaces.lean](FinitePlaces.lean#L163) at line 163
+- $\lbrace p : I . S . \mathsf{Ob} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-@[simp] theorem extend_comp (s) : I.extend s ∘ I.ι = s := funext (I.extend_apply s)
-~~~
+The conclusion is
+
+$$
+( \forall M , I . S . \mathsf{LiesOn} \thinspace Z \thinspace M \to p \thinspace M ) \leftrightarrow \forall M , p \thinspace ( I . \iota \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_iff
+    {p : I.S.Ob → Prop} :
+    (∀ M, I.S.LiesOn Z M → p M) ↔ ∀ M, p (I.ι M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FinitePlaces"]
+    m2["DisjointFibres"]
+    m3["ConcaveDivisors"]
+    m4["PatchTest"]
+    m5["AmpleDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Finite.Defs](Defs.lean) · [Finite.FinitePlaces](FinitePlaces.lean) · [Local.DisjointFibres](../../../Period/Local/DisjointFibres.lean) · [FinitePlaces.ConcaveDivisors](../../../FormsAtInfinity/CuspFormClass/FinitePlaces/ConcaveDivisors.lean) · [Finite.PatchTest](PatchTest.lean) · [FarTests.AmpleDegree](../FarTests/AmpleDegree.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 1 | [Finite/Main](Main.lean) → [Boundary/RoundLatticeTruncation](../../Boundary/RoundLatticeTruncation.lean) |
 | FibreIndependence.lean | 1 | [Finite/Main](Main.lean) → [Fibres/FibreIndependence](../FibreIndependence.lean) |
 | Functoriality | 1 | [Finite/Main](Main.lean) → [Functoriality/ChartNets](../Functoriality/ChartNets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

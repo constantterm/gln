@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Models/Main](Main.lean) → [Values/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_flat`
 
-~~~lean
-theorem hasModels : HasModels T := inferInstance
-~~~
+In this directory, [Models.Levels](Levels.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L94) at line 94
+- $( c )$
 
-~~~lean
-theorem norm_limit {B ξ₀} (h : IsMarking B ξ₀ m) : ∃ a, ∀ ε > 0, ∀ᶠ ξ in atTop, ∀ t, ∫ z in unitBand Z ξ, |‖T.avg m t z‖ ^ 2 - a| ≤ ε := by
-~~~
+The conclusion is
+
+$$
+\exists \tau \in \mathsf{Icc} \thinspace c \thinspace ( c + A . \varepsilon ) , \exists r , P . \mathsf{Flat} \thinspace \tau \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_flat
+    (c) :
+    ∃ τ ∈ Icc c (c + A.ε), ∃ r, P.Flat τ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["Levels"]
+    m2["Norm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Models.Chains](Chains.lean) · [Models.Levels](Levels.lean) · [Models.Norm](Norm.lean) · [Models.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BackgroundMarking | 2 | [Models/Ranks](Ranks.lean) → [BackgroundMarking/Averages](../BackgroundMarking/Averages.lean) |
 | FiniteCovers | 1 | [Models/Norm](Norm.lean) → [Values/BackgroundExistence](../../../../FiniteCovers/Averages/Values/BackgroundExistence.lean) |
 | Main.lean | 1 | [Models/Main](Main.lean) → [Values/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

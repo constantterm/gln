@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LevelOneMaassFor
 
 [NewformExistence/Main](Main.lean) → [PlaneLattices/CompactOperator](../../../RankTwo/Automorphic/LevelOneMaassForms/PlaneLattices/CompactOperator.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `fold_fold`
 
-~~~lean
-theorem newformsExist (h : ∀ (ℓ : ℕ) [Fact ℓ.Prime], Adelic.Decay ℓ) : NewformsExist := fun _ p => have := Fact.mk p; exists_newform
-~~~
+In this directory, [NewformExistence.HeckeCommutativity](HeckeCommutativity.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeLevel.lean](PrimeLevel.lean#L99) at line 99
+- $( z : p \ne 0 )$
 
-~~~lean
-theorem petersson_oldform_eq_zero (h : Classic 1 v f) (b : ∃ C, ∀ z, ‖f z‖ ≤ C) {g} (k : IsCuspForm 1 g) (odd : Bool) :
-~~~
+- $( d \thinspace F \thinspace w )$
+
+The conclusion is
+
+$$
+\mathsf{fold} \thinspace p \thinspace ( \mathsf{fold} \thinspace d \thinspace F ) \thinspace w = \mathsf{fold} \thinspace ( p \cdot d ) \thinspace F \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fold_fold
+    (z : p ≠ 0)
+    (d F w) :
+    fold p (fold d F) w = fold (p * d) F w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperators"]
+    m1["HeckeCommutativity"]
+    m2["PrimeLevel"]
+    m3["HeckeOperator"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AdelicLift.HeckeOperators](../AdelicLift/HeckeOperators.lean) · [NewformExistence.HeckeCommutativity](HeckeCommutativity.lean) · [NewformExistence.PrimeLevel](PrimeLevel.lean) · [LevelOneMaassForms.HeckeOperator](../../../RankTwo/Automorphic/LevelOneMaassForms/HeckeOperator.lean) · [NewformExistence.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 1 | [NewformExistence/Main](Main.lean) → [PlaneLattices/CompactOperator](../../../RankTwo/Automorphic/LevelOneMaassForms/PlaneLattices/CompactOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Cohomol
 
 [LocalNorm/Main](Main.lean) → [CohomologyComparison/Part03](../../Families/CohomologyComparison/Part03.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `v_le_exp_neg_one`
 
-~~~lean
-theorem ArtinGalois.Fam.locNorm_holds : ArtinGalois.Fam.LocNorm := by
-~~~
+In this directory, [LocalNorm.NormRelation](NormRelation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormRelation.lean](NormRelation.lean#L105) at line 105
+- $\lbrace a : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem part3 (k : ℕ) : ∃ m : ℕ, ∀ (x : (w.adicCompletionIntegers K)ˣ) (y : (v.adicCompletionIntegers F)ˣ),
-~~~
+- $( \mathsf{ha} : a \lt 1 )$
+
+The conclusion is
+
+$$
+a \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v_le_exp_neg_one
+    {a : WithZero (Multiplicative ℤ)}
+    (ha : a < 1) :
+    a ≤ WithZero.exp (-1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormAsProduct"]
+    m1["NormRelation"]
+    m2["PadicEmbedding"]
+    m3["UltrametricProducts"]
+    m4["Main"]
+    m5["UnitaryInvolution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalNorm.NormAsProduct](NormAsProduct.lean) · [LocalNorm.NormRelation](NormRelation.lean) · [LocalNorm.PadicEmbedding](PadicEmbedding.lean) · [LocalNorm.UltrametricProducts](UltrametricProducts.lean) · [LocalNorm.Main](Main.lean) · [CoefficientLattice.UnitaryInvolution](../../AutomorphicForms/CoefficientLattice/UnitaryInvolution.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 11 | [LocalNorm/Main](Main.lean) → [CohomologyComparison/Part03](../../Families/CohomologyComparison/Part03.lean) |
 | AutomorphicForms | 1 | [LocalNorm/NormRelation](NormRelation.lean) → [CoefficientLattice/UnitaryInvolution](../../AutomorphicForms/CoefficientLattice/UnitaryInvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ModelComparison/Archimedean](ModelComparison/Ar
 
 [ModelComparison/Archimedean](ModelComparison/Archimedean.lean) → [RestrictedTensorProducts/LocalOperators](../../../Results/AllFields/RestrictedTensorProducts/LocalOperators.lean) → [RestrictedTensorProducts/Main](../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModelComparison/Archimedean.lean](ModelComparison/Archimedean.lean#L659) at line 659
+## Statement of `ts0`
 
-~~~lean
-theorem langlands (h : A2I) : AutomorphicRepresentation.Langlands := langlandsFromModuleComparison_holds e0 e1 e2 e3 dnR ofR h
-~~~
+In this subtree, [IsobaricSums.Admissibility](IsobaricSums/Admissibility.lean#L518) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTerm/Admissibility.lean](ConstantTerm/Admissibility.lean#L675) at line 675
+- $( \eta : \mathsf{Fa} \thinspace K \thinspace n )$
 
-~~~lean
-theorem admissible : AutomorphicRepresentation.Admissibility := admissibility IsobaricSumTheory.inducedModule_admissible
-~~~
+The conclusion is
+
+$$
+\forall g \notin \mathsf{tsupport} \thinspace \eta , \eta \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ts0
+    (η : Fa K n) :
+    ∀ g ∉ tsupport η, η g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantTwist"]
+    m1["IsobaricSums.<br/>Admissibility"]
+    m2["AbstractStatements"]
+    m3["EisensteinSeries.Basic"]
+    m4["ConstantTerm.<br/>Admissibility"]
+    m5["ConstantTerm.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CentralCharacter.DeterminantTwist](CentralCharacter/DeterminantTwist.lean) · [IsobaricSums.Admissibility](IsobaricSums/Admissibility.lean) · [EisensteinSeries.AbstractStatements](EisensteinSeries/AbstractStatements.lean) · [EisensteinSeries.Basic](EisensteinSeries/Basic.lean) · [ConstantTerm.Admissibility](ConstantTerm/Admissibility.lean) · [ConstantTerm.Basic](ConstantTerm/Basic.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ theorem admissible : AutomorphicRepresentation.Admissibility := admissibility Is
 | LFunctions | 40 | [AdjointLift/FrobeniusEigenvalues](AdjointLift/FrobeniusEigenvalues.lean) → [ArtinLFunctions/DirichletCharacter](../LFunctions/ArtinLFunctions/DirichletCharacter.lean) |
 | ArtinConjecture | 37 | [LocalGlobal/Part02](LocalGlobal/Part02.lean) → [WeilDeligne/DirectSum](../../../ArtinConjecture/GaloisFields/GaloisRepresentations/WeilDeligne/DirectSum.lean) |
 | Assembly | 33 | [AdmissibleFields/HypothesisExamples](AdmissibleFields/HypothesisExamples.lean) → [AutomorphicRepresentations/Functoriality](../Assembly/AutomorphicRepresentations/Functoriality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

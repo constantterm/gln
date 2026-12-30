@@ -16,17 +16,49 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [AllF
 
 [Duality/Uniqueness](Uniqueness.lean) → [Covers/ExistenceOfData](../../../Results/AllFields/Covers/ExistenceOfData.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L32) at line 32
+## Statement of `finite`
 
-~~~lean
-theorem IsCup.eq (C : CurveOf k N) (e : Presentation (line (k := k))) {ω ω' ε ε'} (a : h.IsCup ω ε) (b : h.IsCup ω' ε') (u u' v v') :
-~~~
+In this directory, [Duality.BesselInequality](BesselInequality.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L33) at line 33
+- $( t )$
 
-~~~lean
-theorem pointsAreZeros : PointsAreZeros := by
-~~~
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , R . \mathsf{mult} \thinspace \sigma \thinspace t = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite
+    (t) :
+    ∃ k : ℕ, R.mult σ t = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactOperators"]
+    m1["BesselInequality"]
+    m2["CupProduct"]
+    m3["SeparatingTestFunctions"]
+    m4["DiscreteDecomposition"]
+    m5["MultiplicityBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.CompactOperators](CompactOperators.lean) · [Duality.BesselInequality](BesselInequality.lean) · [Duality.CupProduct](CupProduct.lean) · [Duality.SeparatingTestFunctions](SeparatingTestFunctions.lean) · [Duality.DiscreteDecomposition](DiscreteDecomposition.lean) · [Duality.MultiplicityBounds](MultiplicityBounds.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 1 | [Duality/Uniqueness](Uniqueness.lean) → [Covers/ExistenceOfData](../../../Results/AllFields/Covers/ExistenceOfData.lean) |
 | SharpPoints | 1 | [Duality/Defs](Defs.lean) → [SharpPoints/SpannedRepresentation](../SharpPoints/SpannedRepresentation.lean) |
 | SquareVolumes | 1 | [Duality/CompactOperators](CompactOperators.lean) → [SquareVolumes/Main](../SquareVolumes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

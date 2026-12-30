@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Canonical/Coveri
 
 [Stokes/Defs](Defs.lean) → [CoveringMap/Defs](../../Canonical/CoveringMap/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `twist_total`
 
-~~~lean
-structure Annulus.Rich (𝒜 : Annulus Y) : Prop where
-~~~
+In this directory, [Stokes.FilteredModules](FilteredModules.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleCopies.lean](ModuleCopies.lean#L129) at line 129
+- $( s : \mathbb{N} )$
 
-~~~lean
-theorem Fibre.height_standard {K : Lin} [Tensor K] [ValuedField K] (Y : Fibre n K) (w) : Y.gauss.height (.std n w) = 0 := by
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{twist} \thinspace ( s \cdot \theta ) \thinspace ( Q . \mathsf{step} \thinspace 0 \thinspace a ) \le Q . \mathsf{step} \thinspace s \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twist_total
+    (s : ℕ)
+    (a) :
+    twist (s * θ) (Q.step 0 a) ≤ Q.step s a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageQuotient"]
+    m1["FilteredModules"]
+    m2["NearbyLattices"]
+    m3["Annulus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Stokes.ImageQuotient](ImageQuotient.lean) · [Stokes.FilteredModules](FilteredModules.lean) · [Stokes.NearbyLattices](NearbyLattices.lean) · [Stokes.Annulus](Annulus.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 2 | [Stokes/Defs](Defs.lean) → [Fibres/PackedFamilies](../Fibres/PackedFamilies.lean) |
 | Averaging | 1 | [Stokes/ConjugateMean](ConjugateMean.lean) → [Averaging/FarNumber](../Averaging/FarNumber.lean) |
 | Depth | 1 | [Stokes/ImageQuotient](ImageQuotient.lean) → [Depth/DirectSums](../Depth/DirectSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

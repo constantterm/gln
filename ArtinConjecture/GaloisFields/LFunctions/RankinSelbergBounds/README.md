@@ -16,17 +16,45 @@ One exit from this directory is [PowerSumData](PowerSumData.lean), imported by [
 
 [RankinSelbergBounds/PowerSumData](PowerSumData.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSumData.lean](PowerSumData.lean#L12) at line 12
+## Statement of `bar_bar`
 
-~~~lean
-def dl (f : RamanujanSelberg.Form k) (w : RamanujanSelberg.Pl k) (m : ℕ+) : ℂ :=
-~~~
+In this directory, [RankinSelbergBounds.NormSquareMonotone](NormSquareMonotone.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConclusionPart04.lean](ConclusionPart04.lean#L5) at line 5
+- $( p : B . P )$
 
-~~~lean
-def SecondEstimateOfBridge : Prop := A4q → SecondEstimateOfMajorant
-~~~
+The conclusion is
+
+$$
+\mathsf{bar} \thinspace ( \mathsf{bar} \thinspace p ) = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_bar
+    (p : B.P) :
+    bar (bar p) = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormSquareMajorant"]
+    m1["NormSquareMonotone"]
+    m2["RankZero"]
+    m3["DiagonalContinuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankinSelbergBounds.NormSquareMajorant](NormSquareMajorant.lean) · [RankinSelbergBounds.NormSquareMonotone](NormSquareMonotone.lean) · [RankinSelbergBounds.RankZero](RankZero.lean) · [RankinSelbergBounds.DiagonalContinuation](DiagonalContinuation.lean)
 
 ## Files here
 
@@ -97,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [RankinSelbergBounds/ConclusionPart04](ConclusionPart04.lean) → [PrimeRankTowers/TowerSide](../../Assembly/PrimeRankTowers/TowerSide.lean) |
 | ExceptionalZero | 3 | [RankinSelbergBounds/FromLandauLemma](FromLandauLemma.lean) → [ExceptionalZero/Main](../ExceptionalZero/Main.lean) |
 | MainTermExpansion | 3 | [RankinSelbergBounds/Continuation](Continuation.lean) → [MainTermExpansion/Holomorphy](../MainTermExpansion/Holomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [EmbeddingLemma](EmbeddingLemma.lean), imported 
 
 [FieldTowers/EmbeddingLemma](EmbeddingLemma.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EmbeddingLemma.lean](EmbeddingLemma.lean#L8) at line 8
+## Statement of `d2`
 
-~~~lean
-theorem main : St_em1 := by
-~~~
+In this directory, [FieldTowers.SymmetricGroupFourSoluble](SymmetricGroupFourSoluble.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [Embeddings.lean](Embeddings.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem main : St_pt → St_em1 → St_em := by
-~~~
+$$
+\mathsf{derivedSeries} \thinspace ( \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace 4 ) ) \thinspace 2 \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d2 :
+    derivedSeries (Perm (Fin 4)) 2 ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesInTowers"]
+    m1["SymmetricGroup<br/>FourSoluble"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RecurrencesAndSeparation.PlacesInTowers](../../../RecurrencesAndSeparation/PlacesInTowers.lean) · [FieldTowers.SymmetricGroupFourSoluble](SymmetricGroupFourSoluble.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [FieldTowers.Steps](Steps.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 8 | [FieldTowers/EmbeddingLemma](EmbeddingLemma.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

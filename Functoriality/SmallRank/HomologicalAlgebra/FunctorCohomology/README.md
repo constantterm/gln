@@ -16,17 +16,49 @@ One exit from this directory is [SemisimplicialFunctors](SemisimplicialFunctors.
 
 [FunctorCohomology/SemisimplicialFunctors](SemisimplicialFunctors.lean) → [CrystallineComparison/Statement](../../PadicHodgeTheory/CrystallineComparison/Statement.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemisimplicialFunctors.lean](SemisimplicialFunctors.lean#L492) at line 492
+## Statement of `koszulHomotopy_zero`
 
-~~~lean
-theorem Cl.ref (a : Cl u hu F d φ x) {k₀ : C ⥤ Type} (v : k₀ ⟶ h) (hv) (s : k₀ ⟶ h₀) (e : v = s ≫ u) :
-~~~
+In this directory, [FunctorCohomology.Statement](Statement.lean#L898) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1717) at line 1717
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace d ) )$
 
-~~~lean
-theorem torsion_cok_pow_smul_eq_zero (N : Sm.{u} R (Fin d → ℤ_[p])) (n : ℕ) (h : ∀ x : N.N, p ^ n • x = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{hk} \thinspace u \thinspace ( 0 : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace d ) \to N ) \thinspace S = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszulHomotopy_zero
+    (S : Finset (Fin d)) :
+    hk u (0 : Finset (Fin d) → N) S = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemisimplicialFunctors"]
+    m1["Statement"]
+    m2["EdgeMap"]
+    m3["AcyclicModels"]
+    m4["KoszulComplexes"]
+    m5["ProjectiveResolutions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctorCohomology.SemisimplicialFunctors](SemisimplicialFunctors.lean) · [FunctorCohomology.Statement](Statement.lean) · [FunctorCohomology.EdgeMap](EdgeMap.lean) · [FunctorCohomology.AcyclicModels](AcyclicModels.lean) · [FunctorCohomology.KoszulComplexes](KoszulComplexes.lean) · [FunctorCohomology.ProjectiveResolutions](ProjectiveResolutions.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 30 | [FunctorCohomology/SemisimplicialFunctors](SemisimplicialFunctors.lean) → [CrystallineComparison/Statement](../../PadicHodgeTheory/CrystallineComparison/Statement.lean) |
 | Reciprocity | 11 | [FunctorCohomology/Statement](Statement.lean) → [PrimitiveComparison/TopClass](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/TopClass.lean) |
 | EtaleCohomology | 1 | [FunctorCohomology/ProjectiveResolutions](ProjectiveResolutions.lean) → [SheavesToFunctors/FreeSheaves](../../EtaleCohomology/SheavesToFunctors/FreeSheaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

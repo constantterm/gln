@@ -16,17 +16,47 @@ One exit from this directory is [ComplexPrincipalSeries](ComplexPrincipalSeries.
 
 [TateThesis/ComplexPrincipalSeries](ComplexPrincipalSeries.lean) → [BaseChangeAndInduction/GL2](../../Assembly/BaseChangeAndInduction/GL2.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexPrincipalSeries.lean](ComplexPrincipalSeries.lean#L37) at line 37
+## Statement of `conductor_localComponent_eq_zero_iff`
 
-~~~lean
-theorem tateLocR {f : ℝ → ℂ} (hf : TCR f) (hf' : TCR (FTR f)) (e : ℕ) {w : ℂ} (h0 : 0 < w.re) (h1 : w.re < 1) :
-~~~
+In this directory, [TateThesis.HarmonicGaussians](HarmonicGaussians.lean#L911) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacters.lean](HeckeCharacters.lean#L338) at line 338
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem tate_thesis_unitary_hecke : TateG := fun k _ χ u => ⟨TateHarmonicGaussians.ex_at u, fun e t l r a b h hG s _ s1 => by
-~~~
+The conclusion is
+
+$$
+\mathsf{cond} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace ( \mathsf{lc} \thinspace \omega \thinspace v ) = 0 \leftrightarrow \mathsf{UnrAt} \thinspace \omega \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma conductor_localComponent_eq_zero_iff
+    {v} :
+    cond (ptV k v) (lc ω v) = 0 ↔ UnrAt ω v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chebotarev"]
+    m1["HarmonicGaussians"]
+    m2["ShortNames"]
+    m3["FunctionalEquation"]
+    m4["HeckeCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reciprocity.Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean) · [TateThesis.HarmonicGaussians](HarmonicGaussians.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [Hecke.FunctionalEquation](../Hecke/FunctionalEquation.lean) · [TateThesis.HeckeCharacters](HeckeCharacters.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [TateThesis/ComplexPrincipalSeries](ComplexPrincipalSeries.lean) → [BaseChangeAndInduction/GL2](../../Assembly/BaseChangeAndInduction/GL2.lean) |
 | QuadraticBaseChangeGL2 | 2 | [TateThesis/ComplexPrincipalSeries](ComplexPrincipalSeries.lean) → [QuadraticBaseChangeGL2/GammaIntegrals](../QuadraticBaseChangeGL2/GammaIntegrals.lean) |
 | GL2ConverseTheorem | 1 | [TateThesis/HeckeCharacters](HeckeCharacters.lean) → [GL2ConverseTheorem/Main](../GL2ConverseTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Uniformizer](Uniformizer.lean), imported by [He
 
 [CompletionEmbeddings/Uniformizer](Uniformizer.lean) → [ConvolutionOperators/OperatorExistence](../../HeckeAlgebras/ConvolutionOperators/OperatorExistence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniformizer.lean](Uniformizer.lean#L23) at line 23
+## Statement of `ArtinGalois.Fam.eUnif_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.eUnif_holds : ArtinGalois.Fam.EUnif := by
-~~~
+In this directory, [CompletionEmbeddings.Uniformizer](Uniformizer.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [ResidueDegreeOne.lean](ResidueDegreeOne.lean#L5) at line 5
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.resOne_holds : ArtinGalois.Fam.ResOne := by
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{EUnif}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.eUnif_holds :
+    ArtinGalois.Fam.EUnif
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["Uniformizer"]
+    m2["GaloisOperators"]
+    m3["OperatorExistence"]
+    m4["BracketOperators"]
+    m5["LocalTranslations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompletionEmbeddings.Continuity](Continuity.lean) · [CompletionEmbeddings.Uniformizer](Uniformizer.lean) · [CochainOperators.GaloisOperators](../../Statements/CochainOperators/GaloisOperators.lean) · [ConvolutionOperators.OperatorExistence](../../HeckeAlgebras/ConvolutionOperators/OperatorExistence.lean) · [CohomologyComparison.BracketOperators](../../Families/CohomologyComparison/BracketOperators.lean) · [CuspidalPoints.LocalTranslations](../../Families/CuspidalPoints/LocalTranslations.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 20 | [CompletionEmbeddings/ResidueDegreeOne](ResidueDegreeOne.lean) → [CohomologyComparison/BracketOperators](../../Families/CohomologyComparison/BracketOperators.lean) |
 | HeckeAlgebras | 8 | [CompletionEmbeddings/ResidueDegreeOne](ResidueDegreeOne.lean) → [LocalOperators/IdentityDoubleCoset](../../HeckeAlgebras/LocalOperators/IdentityDoubleCoset.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SeparationOfVariables](SeparationOfVariables.le
 
 [EulerProductComparison/SeparationOfVariables](SeparationOfVariables.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparationOfVariables.lean](SeparationOfVariables.lean#L315) at line 315
+## Statement of `exists_evq_ne_zero`
 
-~~~lean
-theorem IsUnramifiedOfDegree.g1 (hτ : IsPrimitiveRoot ((SymplecticTransfer.qv x.v : ℂ) ^ (-τ)) f) (h : nPsi x (psi x) = 0) (h' : nPsi y (psi y) = 0)
-~~~
+In this directory, [EulerProductComparison.SeparationOfVariables](SeparationOfVariables.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L507) at line 507
+- $\lbrace P : \mathbb{C} [ X ] \rbrace$
 
-~~~lean
-theorem gammaComparisonOverExtensions_of_functionalEquation (fe : RankinSelbergTheory.GlobalFunctionalEquation₂) (pt : RankinSelbergTheory.Part) (gl : Glob) : GammaComparisonOverExtensions := by
-~~~
+- $( h : P \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{evq} \thinspace v \thinspace P \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_evq_ne_zero
+    {P : ℂ[X]}
+    (h : P ≠ 0) :
+    ∃ s, evq v P s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MackeyDecomposition"]
+    m1["SeparationOfVariables"]
+    m2["Main"]
+    m3["Global"]
+    m4["FunctionalEquation"]
+    m5["LocalFactorsOfPairs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EpsilonFactors.MackeyDecomposition](../EpsilonFactors/MackeyDecomposition.lean) · [EulerProductComparison.SeparationOfVariables](SeparationOfVariables.lean) · [GammaFactors.Main](../GammaFactors/Main.lean) · [BaseChangeAndInduction.Global](../../Statements/BaseChangeAndInduction/Global.lean) · [EulerProductComparison.FunctionalEquation](FunctionalEquation.lean) · [EulerProductComparison.LocalFactorsOfPairs](LocalFactorsOfPairs.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [EulerProductComparison/FunctionalEquation](FunctionalEquation.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | GaloisRepresentations | 7 | [EulerProductComparison/LocalFactorsOfPairs](LocalFactorsOfPairs.lean) → [SolubleArtin/DescentFrobeniusTraces](../../GaloisRepresentations/SolubleArtin/DescentFrobeniusTraces.lean) |
 | EllipticCurves | 5 | [EulerProductComparison/LocalFactorsOfPairs](LocalFactorsOfPairs.lean) → [RealJInvariant/QuadraticCharacter](../../EllipticCurves/RealJInvariant/QuadraticCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

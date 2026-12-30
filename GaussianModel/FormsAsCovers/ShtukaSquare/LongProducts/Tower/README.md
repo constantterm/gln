@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaSquare/Flo
 
 [Tower/Main](Main.lean) → [Flows/Square](../../Flows/Square.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L192) at line 192
+## Statement of `Scalars.exists_full`
 
-~~~lean
-theorem HasCube.hasVolumes [NeZero d] [Nonempty σ] [Serves K F] {E : Type} [AddCommGroup E] [Module ℚ E] {x : AddChar E F} {ψ v} (h : HasCube X x ψ v) : HasVolumes X := by
-~~~
+In this directory, [Tower.SystemHull](SystemHull.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubeRulings.lean](CubeRulings.lean#L101) at line 101
+- $( h : \mathsf{Scalars} \thinspace X \thinspace a \thinspace C )$
 
-~~~lean
-theorem exists_cube : ∃ Q : Cube (h.monos 𝓣) (d * Fintype.card σ), ∀ a, Pos a → ∃ (C : _) (Z : Fam 𝓣.k late), Full X a C ∧ (∀ n, 𝓣.IsSpannedBy (Z.1 n) (C n)) ∧ Q.Covers Z ∧ Q.ruled.Big Z := by
-~~~
+- $( p : \mathsf{Pos} \thinspace a )$
+
+The conclusion is
+
+$$
+\exists C^{\prime} \ge C , \mathsf{Full} \thinspace X \thinspace a \thinspace C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Scalars.exists_full
+    (h : Scalars X a C)
+    (p : Pos a) :
+    ∃ C' ≥ C, Full X a C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSets"]
+    m1["SystemHull"]
+    m2["StableHulls"]
+    m3["CubeRulings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tower.FiniteSets](FiniteSets.lean) · [Tower.SystemHull](SystemHull.lean) · [Tower.StableHulls](StableHulls.lean) · [Tower.CubeRulings](CubeRulings.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Flows | 1 | [Tower/Main](Main.lean) → [Flows/Square](../../Flows/Square.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

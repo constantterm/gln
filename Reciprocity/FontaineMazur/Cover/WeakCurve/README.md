@@ -16,17 +16,47 @@ One exit from this directory is [Fermat](Fermat.lean), imported by [FontaineMazu
 
 [WeakCurve/Fermat](Fermat.lean) → [Cover/Curve](../Curve.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fermat.lean](Fermat.lean#L192) at line 192
+## Statement of `isBaseCurveOf_one`
 
-~~~lean
-theorem exists_touches_atBot (hc : Continuous c) (int : Integrable c) (h0 : 0 ≤ c) (lt : a < Weil.wt c) :
-~~~
+In this directory, [WeakCurve.Dilation](Dilation.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseDivisors.lean](BaseDivisors.lean#L164) at line 164
+- $( \mathsf{one} : E . \mathsf{dim} = 1 )$
 
-~~~lean
-theorem exists_slopes_base (hD : Weil.IsTest D) (h0 : 0 ≤ D) (lt : Weil.deg D < d) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsBaseCurveOf} \thinspace P \thinspace 1 \thinspace T \leftrightarrow \mathsf{IsBaseCurve} \thinspace P \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBaseCurveOf_one
+    (one : E.dim = 1) :
+    IsBaseCurveOf P 1 T ↔ IsBaseCurve P T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Dilation"]
+    m2["ExactHeights"]
+    m3["Divisor.Basic"]
+    m4["WeakCurve.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cover.Defs](../Defs.lean) · [WeakCurve.Dilation](Dilation.lean) · [BaseCurve.ExactHeights](../../BaseCurve/ExactHeights.lean) · [Divisor.Basic](../Divisor/Basic.lean) · [WeakCurve.Basic](Basic.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarFibre | 4 | [WeakCurve/BaseDivisors](BaseDivisors.lean) → [FarFibre/Fibre](../FarFibre/Fibre.lean) |
 | Product | 4 | [WeakCurve/Defs](Defs.lean) → [Product/BoundedSlopes](../Product/BoundedSlopes.lean) |
 | Quadratic | 4 | [WeakCurve/Shift](Shift.lean) → [Quadratic/Multiplication](../Quadratic/Multiplication.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

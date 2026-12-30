@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GlobalSolution/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `so_sol`
 
-~~~lean
-theorem so_sol : BanachHolomorphicSplitting.BirkhoffFactorisationAnnulus → Log_Cut → Strip_Cut → Far_Cut → Sol_Cut := by
-~~~
+In this directory, [GlobalSolution.Main](Main.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `BanachHolomorphicSplitting`, $\mathbf{N2}$ denotes `BirkhoffFactorisationAnnulus`, $\mathbf{N3}$ denotes `Log_Cut`, $\mathbf{N4}$ denotes `Strip_Cut`, $\mathbf{N5}$ denotes `Far_Cut`, $\mathbf{N6}$ denotes `Sol_Cut`.
 
-~~~lean
-theorem glue (hA : BanachHolomorphicSplitting.BirkhoffFactorisationAnnulus) (J : ℂ → E) (hJ : ∀ u : ℂ, IsUnit (J u)) (D : Set ℂ) (R : ℝ) (hR : 0 < R)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5} \to \mathbf{N6}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem so_sol :
+    BanachHolomorphicSplitting.BirkhoffFactorisationAnnulus → Log_Cut → Strip_Cut → Far_Cut → Sol_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["GlobalSolution.Main"]
+    m2["RiemannExistence.Main"]
+    m3["FreenessMarkingDescent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GlobalSolution.Gluing](Gluing.lean) · [GlobalSolution.Main](Main.lean) · [RiemannExistence.Main](../Main.lean) · [PuncturedLine.FreenessMarkingDescent](../../PuncturedLine/FreenessMarkingDescent.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GlobalSolution/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

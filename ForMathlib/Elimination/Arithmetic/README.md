@@ -16,17 +16,49 @@ One exit from this directory is [Height](Height.lean), imported by [Elimination/
 
 [Arithmetic/Height](Height.lean) → [Root/Bound](../Root/Bound.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L123) at line 123
+## Statement of `absLogHeight₁_le_of_mem_smallRoots`
 
-~~~lean
-theorem exists_absLogHeight₁_le_and_mem_smallRoots {K L : Type*} [Field K] [NumberField K] [Field L]
-~~~
+In this directory, [Arithmetic.HeightBound](HeightBound.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightBound.lean](HeightBound.lean#L90) at line 90
+- $( \mathsf{ha} : a \in \mathsf{smallRoots} \thinspace g \thinspace ( \mathsf{range} \thinspace c ) )$
 
-~~~lean
-theorem _root_.GrowthScale.affineLogHeight_add_one_le [Fintype κ] (σ : GrowthScale) {s : ℕ} {J : ℝ}
-~~~
+Here $\mathbf{N1}$ denotes `affineLogHeight`.
+
+The conclusion is
+
+$$
+\mathsf{absLogHeight}_{1} \thinspace a \le 2 \cdot g \cdot ( \mathbf{N1} \thinspace c + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absLogHeight₁_le_of_mem_smallRoots
+    (ha : a ∈ smallRoots g (range c)) :
+    absLogHeight₁ a ≤ 2 * g * (affineLogHeight c + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["HeightBound"]
+    m2["Size"]
+    m3["Height"]
+    m4["BallSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Height.Roots](../../Height/Roots.lean) · [Arithmetic.HeightBound](HeightBound.lean) · [Elimination.Size](../Size.lean) · [Arithmetic.Height](Height.lean) · [House.BallSize](../../NumberField/House/BallSize.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 2 | [Arithmetic/HeightBound](HeightBound.lean) → [House/BallSize](../../NumberField/House/BallSize.lean) |
 | Polynomial | 1 | [Arithmetic/Height](Height.lean) → [Polynomial/Support](../Polynomial/Support.lean) |
 | Root | 1 | [Arithmetic/Height](Height.lean) → [Root/Bound](../Root/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

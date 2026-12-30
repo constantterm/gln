@@ -16,17 +16,47 @@ One exit from this directory is [Count](Count.lean), imported by [ForMathlib/Cla
 
 [Ideal/Count](Count.lean) → [ClassField/RayClassGroup](../../ClassField/RayClassGroup.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L33) at line 33
+## Statement of `exists_ord_eq`
 
-~~~lean
-theorem exists_ord_sub_mem_Icc {n : HeightOneSpectrum (𝓞 K) → ℤ} (hn : n.HasFiniteSupport) :
-~~~
+In a related module on the import path, [Discrete.Dedekind](../../Valuation/Discrete/Dedekind.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L95) at line 95
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem adjoin_le_of_pow_mem {V : ℕ → Submodule ℤ (𝓞 F)} [SetLike.GradedMonoid V]
-~~~
+The conclusion is
+
+$$
+\exists x : K , x \ne 0 \land v . \mathsf{ord} \thinspace x = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord_eq
+    (n : ℤ) :
+    ∃ x : K, x ≠ 0 ∧ v.ord x = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dedekind"]
+    m1["Count"]
+    m2["RayClassGroup"]
+    m3["Basic"]
+    m4["Order"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+```
+
+[Discrete.Dedekind](../../Valuation/Discrete/Dedekind.lean) · [Ideal.Count](Count.lean) · [ClassField.RayClassGroup](../../ClassField/RayClassGroup.lean) · [Discrete.Basic](../../Valuation/Discrete/Basic.lean) · [NumberField.Order](../Order.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassField | 1 | [Ideal/Count](Count.lean) → [ClassField/RayClassGroup](../../ClassField/RayClassGroup.lean) |
 | GaussianModel | 1 | [Ideal/Generators](Generators.lean) → [CriticalValue/SmallMultiples](../../../GaussianModel/AbcAndZeta/WittVanishing/CriticalValue/SmallMultiples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [DiagonalArgument
 
 [RemovalExchange/Defs](Defs.lean) → [CrossingsGadget/RemovalExchange](../RemovalExchange.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `ind_zero_iff`
 
-~~~lean
-def StOf {R : Type} (a : Bool ⊕ R → F) (s : UseState) : Prop := ∀ c, a (.inl c) = ind (s = some c)
-~~~
+In this directory, [RemovalExchange.Masks](Masks.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrandExchange.lean](StrandExchange.lean#L138) at line 138
+- $\lbrace p : \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem swap_of_sq (hx : x' ≤ x) (hs : w ≤ s) : Swap D i p x x' w (1000 * (x + 2) ^ 2 * (s + 1)) := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p : F ) = 0 \leftrightarrow \neg p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_zero_iff
+    {p : Prop} :
+    (ind p : F) = 0 ↔ ¬ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Masks"]
+    m2["IterationNets"]
+    m3["StrandExchange"]
+    m4["WireRemoval"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RemovalExchange.Defs](Defs.lean) · [RemovalExchange.Masks](Masks.lean) · [RemovalExchange.IterationNets](IterationNets.lean) · [RemovalExchange.StrandExchange](StrandExchange.lean) · [RemovalExchange.WireRemoval](WireRemoval.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RemovalExchange.lean | 3 | [RemovalExchange/Defs](Defs.lean) → [CrossingsGadget/RemovalExchange](../RemovalExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

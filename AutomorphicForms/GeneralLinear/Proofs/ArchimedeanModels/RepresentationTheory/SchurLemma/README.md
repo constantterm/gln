@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [SchurLemma/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `self_mem`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdmissibility.ClassInnerProductProperties → KernelOperatorPreservesInvariantSpace → BumpProductMapsToSmoothVectors → BumpOperat…
-~~~
+In this directory, [SchurLemma.Eigenspaces](Eigenspaces.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDimensionality.lean](FiniteDimensionality.lean#L88) at line 88
+- $( \psi : U )$
 
-~~~lean
-theorem fd (β : ι → Mx f.n 𝕜 → ℝ) (c : ι → ℂ) (Tj : ι → Module.End ℂ 𝒰) (hTj : ∀ j (φ : 𝒰), ⇑(Tj j φ).1 = cJ μ A j (fun x => (β j x.val : ℂ)) φ.1)
-~~~
+Here $\mathbf{N1}$ denotes `OrbitDoubleOrthogonal`.
+
+The conclusion is
+
+$$
+\psi \in \mathbf{N1} \thinspace s \thinspace P \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem
+    (ψ : U) :
+    ψ ∈ OrbitDoubleOrthogonal s P ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspFormCompleteness"]
+    m1["Eigenspaces"]
+    m2["ScalarCommutant"]
+    m3["RealScalarSlab"]
+    m4["ProductEigenvalue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConverseTheoremPreliminaries.CuspFormCompleteness](../../../../ConverseTheoremPreliminaries/CuspFormCompleteness.lean) · [SchurLemma.Eigenspaces](Eigenspaces.lean) · [SchurLemma.ScalarCommutant](ScalarCommutant.lean) · [SpectralTheory.RealScalarSlab](../../../ConverseTheoremPreliminaries/SpectralTheory/RealScalarSlab.lean) · [SchurLemma.ProductEigenvalue](ProductEigenvalue.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [SchurLemma/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

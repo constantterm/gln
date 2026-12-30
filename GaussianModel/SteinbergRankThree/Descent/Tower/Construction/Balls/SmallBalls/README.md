@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Nag
 
 [SmallBalls/Main](Main.lean) → [Nagata/ConditionCount](../../Nagata/ConditionCount.lean) → … 15 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `Moves.error_eq₃`
 
-~~~lean
-theorem error_hamming (l : B' ≤ B) {m : ℕ} (p : 0 < m) : O.error z B u (fun n => O.ham z B' (m * u n)) = 0 := by
-~~~
+In this directory, [SmallBalls.FixedTerms](FixedTerms.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldIndependence.lean](FieldIndependence.lean#L62) at line 62
+- $( h : \mathsf{Moves} \thinspace X \thinspace Y )$
 
-~~~lean
-theorem variation_map (f : K.Hom K') (p : K.S.V.family.Over P) : (O.map f).variation B u (fun n => (Fun.map f.emb).sysMap (P n)) = O.variation B u P := by
-~~~
+$$
+( O : \mathsf{Origin}_{3} \thinspace K )
+$$
+
+- $( z \thinspace B \thinspace u )$
+
+The conclusion is
+
+$$
+O . \mathsf{error} \thinspace z \thinspace B \thinspace u \thinspace X = O . \mathsf{error} \thinspace z \thinspace B \thinspace u \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moves.error_eq₃
+    (h : Moves X Y)
+    (O : Origin₃ K)
+    (z B u) :
+    O.error z B u X = O.error z B u Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallBall.FixedTerms"]
+    m1["SmallBalls.FixedTerms"]
+    m2["ErrorCalculus"]
+    m3["RadiusContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmallBall.FixedTerms](../../../../../../RankTwo/Multipliers/Balls/SmallBall/FixedTerms.lean) · [SmallBalls.FixedTerms](FixedTerms.lean) · [Balls.ErrorCalculus](../ErrorCalculus.lean) · [SmallBalls.RadiusContinuity](RadiusContinuity.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence | 3 | [SmallBalls/Mass](Mass.lean) → [ProductBalls/ClassLimit](../../Existence/ProductBalls/ClassLimit.lean) |
 | Nagata | 3 | [SmallBalls/Main](Main.lean) → [Nagata/ConditionCount](../../Nagata/ConditionCount.lean) |
 | GaussianFlags | 1 | [SmallBalls/Main](Main.lean) → [GaussianFlags/Main](../GaussianFlags/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

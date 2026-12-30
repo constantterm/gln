@@ -16,17 +16,47 @@ One exit from this directory is [Length](Length.lean), imported by [Ruzsa/Paddin
 
 [TensorProducts/Length](Length.lean) → [PaddingEmbedding/NegligibleDefect](../../Lift/NearModule/Ruzsa/PaddingEmbedding/NegligibleDefect.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Length.lean](Length.lean#L235) at line 235
+## Statement of `apart_reindex`
 
-~~~lean
-theorem smul_le_smul_iff_of_fibreRank' (n : frk Y ≠ 0) (h : Apart I Y := by sites) (h' : Apart J Y := by sites) : I • Y ≤ J • Y ↔ I ≤ J := by
-~~~
+In this directory, [TensorProducts.Multiplication](Multiplication.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentDistribution.lean](ExponentDistribution.lean#L168) at line 168
+- $( e : \iota \simeq \alpha )$
 
-~~~lean
-theorem len_eq_mean (l : Y ≤ M) (w : M ≲ Y := by within) : len M Y = frk M * ∫ e, e ∂expLaw M Y := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Apart} \thinspace ( Y . \mathsf{reindex} \thinspace e ) \thinspace Z \leftrightarrow \mathsf{Apart} \thinspace Y \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apart_reindex
+    (e : ι ≃ α) :
+    Apart (Y.reindex e) Z ↔ Apart Y Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["Multiplication"]
+    m2["Length"]
+    m3["Basis"]
+    m4["Space"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TensorProducts.TensorProduct](TensorProduct.lean) · [TensorProducts.Multiplication](Multiplication.lean) · [TensorProducts.Length](Length.lean) · [TensorProducts.Basis](Basis.lean) · [Frames.Space](../../Heights/Frames/Space.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 10 | [TensorProducts/LawOfLargeNumbers](LawOfLargeNumbers.lean) → [Cuts/GeneratingSubsystems](../../Heights/Frames/Cuts/GeneratingSubsystems.lean) |
 | SecondReduction | 9 | [TensorProducts/TensorProduct](TensorProduct.lean) → [SemistableLattices/Defs](../../SecondReduction/Frames/SemistableLattices/Defs.lean) |
 | Points | 7 | [TensorProducts/Length](Length.lean) → [Cuts/RowDegree](../../Points/Cuts/RowDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

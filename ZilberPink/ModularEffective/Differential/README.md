@@ -16,17 +16,55 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ModularEffec
 
 [Differential/Lemmas](Lemmas.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L177) at line 177
+## Statement of `fg_cnt`
 
-~~~lean
-theorem core_true_of_accumulationSpecialization : K2 → AccumulationSpecialization → ZilberPinkAuxStatement → EffectiveModularPolynomials → Core True := by
-~~~
+In this directory, [Differential.Lemmas](Lemmas.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamanujanDerivatives.lean](RamanujanDerivatives.lean#L107) at line 107
+- $\lbrace D : \mathbb{N} \rbrace$
 
-~~~lean
-theorem acc_holds : TangentPointEmbedsInComplex → RationalStatement → EffectiveModularPolynomials → EffectiveFiniteness → AccumulationSpecialization := by
-~~~
+- $\lbrace K : \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C} \rbrace$
+
+- $( h : \mathbf{N2} \thinspace D \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `IsFiniteOverRationalFunctions`.
+
+The conclusion is
+
+$$
+\mathsf{Countable} \thinspace K \land 1 \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fg_cnt
+    {D : ℕ}
+    {K : IntermediateField ℚ ℂ}
+    (h : IsFiniteOverRationalFunctions D K) :
+    Countable K ∧ 1 ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arcs"]
+    m1["Lemmas"]
+    m2["Defs"]
+    m3["Relation"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.Arcs](../../Modular/Reduction/Arcs.lean) · [Differential.Lemmas](Lemmas.lean) · [Relations.Defs](../Relations/Defs.lean) · [Relations.Relation](../Relations/Relation.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Differential/Lemmas](Lemmas.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

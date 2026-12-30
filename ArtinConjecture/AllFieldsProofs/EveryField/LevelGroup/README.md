@@ -16,17 +16,47 @@ One exit from this directory is [TransitionMaps](TransitionMaps.lean), imported 
 
 [LevelGroup/TransitionMaps](TransitionMaps.lean) → [BlockStep/XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransitionMaps.lean](TransitionMaps.lean#L63) at line 63
+## Statement of `toG_eq_one_iff_isOfFinOrder`
 
-~~~lean
-theorem not_dvd_push (h : IsDeepModulus S T) (l : S.Large) :
-~~~
+In this directory, [LevelGroup.TransitionMaps](TransitionMaps.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBound.lean](RankBound.lean#L109) at line 109
+- $\lbrace g : F . G \rbrace$
 
-~~~lean
-theorem exists_free (T : F.Lev) : ∃ r ≥ 2, ∃ f : T.LevelClassGroup →ₜ* Multiplicative (Fin r → ℤ_[p]),
-~~~
+The conclusion is
+
+$$
+\mathsf{toG} \thinspace T \thinspace g = 1 \leftrightarrow \mathsf{IsOfFinOrder} \thinspace ( T . \mathsf{toCl} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toG_eq_one_iff_isOfFinOrder
+    {g : F.G} :
+    toG T g = 1 ↔ IsOfFinOrder (T.toCl g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankBound"]
+    m1["TransitionMaps"]
+    m2["Euler"]
+    m3["XiMeasureDefs"]
+    m4["XiMeasures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelGroup.RankBound](RankBound.lean) · [LevelGroup.TransitionMaps](TransitionMaps.lean) · [Towers.Euler](../../../AllFields/BaseChange/Towers/Euler.lean) · [BlockStep.XiMeasureDefs](../../../AllFields/EveryField/BlockStep/XiMeasureDefs.lean) · [BlockStep.XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LevelGroup/TransitionMaps](TransitionMaps.lean) → [BlockStep/XiMeasures](../../../AllFields/EveryField/BlockStep/XiMeasures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

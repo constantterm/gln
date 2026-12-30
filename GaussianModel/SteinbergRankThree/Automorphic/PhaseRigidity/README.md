@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [PhaseRigidity/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `mem_block`
 
-~~~lean
-theorem phase_div (A A' : Series S) : (fun Q ψ t => A.phase (Q ^ 2) ψ t / A'.phase (Q ^ 2) ψ t) =
-~~~
+In this directory, [PhaseRigidity.Defs](Defs.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOverModuli.lean](SumOverModuli.lean#L29) at line 29
+- $\lbrace v : \mathsf{Place} \thinspace F \rbrace$
 
-~~~lean
-theorem Small.count [HasSieve F] [Sieve.HasExpansion F] (h : Small c) (zero : ∀ v, c v 0 = 0) (ne : ∃ᶠ v in cofinite, c v ≠ 0) (S : Finset (Place F))
-~~~
+- $\lbrace i \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{block} \thinspace F \thinspace i \leftrightarrow \mathsf{level} \thinspace v = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_block
+    {v : Place F}
+    {i} :
+    v ∈ block F i ↔ level v = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphic.Defs"]
+    m1["PhaseRigidity.Defs"]
+    m2["Basic"]
+    m3["Coefficients"]
+    m4["NonatomicTerm"]
+    m5["ShortPolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphic.Defs](../Defs.lean) · [PhaseRigidity.Defs](Defs.lean) · [Ideals.Basic](../../../RankTwo/Automorphic/Ideals/Basic.lean) · [PhaseRigidity.Coefficients](Coefficients.lean) · [PhaseRigidity.NonatomicTerm](NonatomicTerm.lean) · [PhaseRigidity.ShortPolynomials](ShortPolynomials.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PhaseRigidity/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

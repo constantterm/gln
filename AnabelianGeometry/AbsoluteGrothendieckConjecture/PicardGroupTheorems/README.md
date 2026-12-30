@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [PicardGroupTheorems/Statement](Statement.lean) → [PicardTorsionPairing/DivisibilityTorsionPairing](../PicardTorsionPairing/DivisibilityTorsionPairing.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L43) at line 43
+## Statement of `val_const`
 
-~~~lean
-theorem PicZeroTheorems₂.of (h : Inputs) : PicZeroTheorems₂ where
-~~~
+In a related module on the import path, [PicardTorsionPairing.FunctionValues](../PicardTorsionPairing/FunctionValues.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
+
+- $( c : k )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace V \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_const
+    (V : Place k F)
+    (c : k) :
+    val V (algebraMap k F c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisibility<br/>TorsionPairing"]
+    m1["FunctionValues"]
+    m2["Statement"]
+    m3["PicardStatements"]
+    m4["NormConorm"]
+    m5["ValuesAndMovingDivisors"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m1
+    m1 --> m5
+```
+
+[PicardTorsionPairing.DivisibilityTorsionPairing](../PicardTorsionPairing/DivisibilityTorsionPairing.lean) · [PicardTorsionPairing.FunctionValues](../PicardTorsionPairing/FunctionValues.lean) · [PicardGroupTheorems.Statement](Statement.lean) · [DivisorClasses.PicardStatements](../DivisorClasses/PicardStatements.lean) · [Norm.NormConorm](../DivisorClasses/Norm/NormConorm.lean) · [FunctionFieldMaps.ValuesAndMovingDivisors](../PicardTorsionPairing/FunctionFieldMaps/ValuesAndMovingDivisors.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PicardTorsionPairing | 1 | [PicardGroupTheorems/Statement](Statement.lean) → [PicardTorsionPairing/DivisibilityTorsionPairing](../PicardTorsionPairing/DivisibilityTorsionPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

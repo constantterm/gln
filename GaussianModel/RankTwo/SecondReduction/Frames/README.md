@@ -16,17 +16,52 @@ One exit from this directory is [FlatLattices](FlatLattices.lean), imported by [
 
 [Frames/FlatLattices](FlatLattices.lean) → [SecondReduction/Defs](../Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatLattices.lean](FlatLattices.lean#L181) at line 181
+## Statement of `torsion_le`
 
-~~~lean
-theorem Pencils.exists_flat [Nonempty α] {𝓒 : Class (Data.lin K)} (o : ∀ z, On 𝒜.sitesᶜ (A z))
-~~~
+In this directory, [Frames.RandomMarkedPoint](RandomMarkedPoint.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RandomMarkedPoint.lean](RandomMarkedPoint.lean#L134) at line 134
+- $( z : 0 \le D )$
 
-~~~lean
-theorem orders (t : Scaled x) {β : Type} [Fintype β] {Y : β → K.Mod Unit} {o : β → G → ℝ} {s δ : β → ℝ} (le : ∀ j, Y j ≤ ball 0) (off : ∀ j, Lies 𝒜.sitesᶜ (Y j))
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+x . \mathsf{torsion} \thinspace ( B \thinspace g ) \thinspace D \thinspace ( \sigma \thinspace g ) \le \mathsf{mass} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsion_le
+    (z : 0 ≤ D)
+    (g) :
+    x.torsion (B g) D (σ g) ≤ mass D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orders"]
+    m1["RandomMarkedPoint"]
+    m2["HorocycleMeans"]
+    m3["SmallErrors"]
+    m4["ThinCollisions"]
+    m5["LatticeLeafDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.Orders](Orders.lean) · [Frames.RandomMarkedPoint](RandomMarkedPoint.lean) · [Lattices.HorocycleMeans](../../Lattices/HorocycleMeans.lean) · [LeafDensity.SmallErrors](../LeafDensity/SmallErrors.lean) · [Frames.ThinCollisions](ThinCollisions.lean) · [Frames.LatticeLeafDensity](LatticeLeafDensity.lean)
 
 ## Subdirectories
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafDensity | 4 | [Frames/Circles](Circles.lean) → [JetsAtLongPoints/MarkedPoints](../LeafDensity/JetsAtLongPoints/MarkedPoints.lean) |
 | Defs.lean | 2 | [Frames/FlatLattices](FlatLattices.lean) → [SecondReduction/Defs](../Defs.lean) |
 | Jensen | 1 | [Frames/Circles](Circles.lean) → [LargePrime/JetDilates](../Jensen/LargePrime/JetDilates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

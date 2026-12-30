@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Rotations/Deep
 
 [PassiveFactor/Basic](Basic.lean) → [DeepJetRank/SubspacesAndSections](../DeepJetRank/SubspacesAndSections.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Semicontinuity.lean](Semicontinuity.lean#L46) at line 46
+## Statement of `mem_opsIn`
 
-~~~lean
-theorem dim_quot_le_of_tendsto {N : J.Sub} (f : dim N ≠ ⊤) (t : ∀ s ∈ M, ∀ z, Tendsto (Ψ · s z) atTop (𝓝 (Φ s z)))
-~~~
+In this directory, [PassiveFactor.Module](Module.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Surjectivity.lean](Surjectivity.lean#L166) at line 166
+- $\lbrace a : \mathsf{Bop} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_takesJets : ∃ (B : NNReal) (C : ℝ), ∀ (T : Framing K) V p t, MeasurableSet V → Sparse B (onLeaf 1 '' V) → C * t ≤ T.w → TakesJets T V p t := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{opsIn} \thinspace Z \leftrightarrow ( \mathsf{Bop} . \mathsf{val} \thinspace a ) . \mathsf{range} \le Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_opsIn
+    {a : Bop K} :
+    a ∈ opsIn Z ↔ (Bop.val a).range ≤ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorLift"]
+    m1["Module"]
+    m2["Subspaces"]
+    m3["Surjectivity"]
+    m4["Operators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PassiveFactor.OperatorLift](OperatorLift.lean) · [PassiveFactor.Module](Module.lean) · [Dimension.Subspaces](../../../../Lamination/Dimension/Subspaces.lean) · [PassiveFactor.Surjectivity](Surjectivity.lean) · [PassiveFactor.Operators](Operators.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeepJetRank | 1 | [PassiveFactor/Basic](Basic.lean) → [DeepJetRank/SubspacesAndSections](../DeepJetRank/SubspacesAndSections.lean) |
 | SteinbergForms | 1 | [PassiveFactor/Semicontinuity](Semicontinuity.lean) → [Koszul/SectionCount](../../../../../SteinbergForms/FactorTheorem/Koszul/SectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

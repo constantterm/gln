@@ -16,17 +16,44 @@ One exit from this directory is [HeightLaws](HeightLaws.lean), imported by [Numb
 
 [NumericalConstants/HeightLaws](HeightLaws.lean) → [Effective/NumericalConstants](../NumericalConstants.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeightLaws.lean](HeightLaws.lean#L13) at line 13
+## Statement of `RR_eq_zero_or_one_le`
 
-~~~lean
-theorem heightLaws_ge {A : Arith} (d : Degree A) {C : ℝ} (hP : (3 + 4 * √normalM4) * Real.pi ≤ C)
-~~~
+In this directory, [NumericalConstants.NodeBound](NodeBound.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Remainder.lean](Remainder.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem _root_.AbcNumberFields.E.Numerals.abcPointLaw_ge {C : ℝ} (hC : 200 + 8 * 90 + 2 * 160 + 329 ≤ C) : d.AbcPointLaw C :=
-~~~
+$$
+E . \mathsf{RR} = 0 \lor ( 1 : \mathbb{R} ) \le E . \mathsf{RR} \land ( 1 : \mathbb{R} ) \le E . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RR_eq_zero_or_one_le :
+    E.RR = 0 ∨ (1 : ℝ) ≤ E.RR ∧ (1 : ℝ) ≤ E.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionLaws"]
+    m1["NodeBound"]
+    m2["Centering"]
+    m3["Primes"]
+    m4["Remainder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NumericalConstants.ReductionLaws](ReductionLaws.lean) · [NumericalConstants.NodeBound](NodeBound.lean) · [Filtrations.Centering](../../../Foundations/Preliminaries/Filtrations/Centering.lean) · [PointEvaluation.Primes](../../../Foundations/Places/FiberBounds/PointEvaluation/Primes.lean) · [NumericalConstants.Remainder](Remainder.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumericalConstants.lean | 1 | [NumericalConstants/HeightLaws](HeightLaws.lean) → [Effective/NumericalConstants](../NumericalConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

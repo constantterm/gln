@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Au
 
 [Twists/Main](Main.lean) → [Automorphy/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `smallSeries_of_twistBound`
 
-~~~lean
-theorem smallSeries_of_twistBound (bad : AreBadPrimes E M p) (ha : IsUnitary a) (h : ∀ r > n, TwistBound a M p r ν) :
-~~~
+In this directory, [Twists.Main](Main.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypothesis.lean](Hypothesis.lean#L19) at line 19
+- $( \mathsf{bad} : \mathsf{AreBadPrimes} \thinspace E \thinspace M \thinspace p )$
 
-~~~lean
-structure AreBadPrimes (M p : ℕ) : Prop where
-~~~
+- $( \mathsf{ha} : \mathsf{IsUnitary} \thinspace a )$
+
+- $( h : \forall r \gt n , \mathsf{TwistBound} \thinspace a \thinspace M \thinspace p \thinspace r \thinspace \nu )$
+
+The conclusion is
+
+$$
+\exists \theta \gt 0 , \forall j \gt 0 , \mathsf{SmallSeries} \thinspace a \thinspace j \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smallSeries_of_twistBound
+    (bad : AreBadPrimes E M p)
+    (ha : IsUnitary a)
+    (h : ∀ r > n, TwistBound a M p r ν) :
+    ∃ θ > 0, ∀ j > 0, SmallSeries a j θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffFunction"]
+    m1["Twists.Main"]
+    m2["Spectral.Main"]
+    m3["Automorphy.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Twists.CutoffFunction](CutoffFunction.lean) · [Twists.Main](Main.lean) · [Spectral.Main](Spectral/Main.lean) · [Automorphy.Main](../Main.lean)
 
 ## Subdirectories
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [Twists/Hypothesis](Hypothesis.lean) → [Descent/Main](../Descent/Main.lean) |
 | Galois | 1 | [Twists/Hypothesis](Hypothesis.lean) → [Twists/Main](../Galois/Twists/Main.lean) |
 | Main.lean | 1 | [Twists/Main](Main.lean) → [Automorphy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

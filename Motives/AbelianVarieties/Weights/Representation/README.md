@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Representation/Main](Main.lean) → [Weights/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L288) at line 288
+## Statement of `mem_part_linHom`
 
-~~~lean
-theorem charpoly_overClosure (ρ : Representation ℚ_[ℓ] G T) (g : G) :
-~~~
+In this directory, [Representation.Semisimple](Semisimple.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Semisimple.lean](Semisimple.lean#L34) at line 34
+- $\lbrace f : \mathsf{End} \thinspace k \thinspace V \rbrace$
 
-~~~lean
-theorem irreducible_iff (ρ : Representation k G V) :
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{part} \thinspace 1 \thinspace ( \rho . \mathsf{linHom} \thinspace \rho ) \leftrightarrow \forall g \thinspace v , f \thinspace ( \rho \thinspace g \thinspace v ) = \rho \thinspace g \thinspace ( f \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_part_linHom
+    {f : End k V} :
+    f ∈ part 1 (ρ.linHom ρ) ↔ ∀ g v, f (ρ g v) = ρ g (f v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Semisimple"]
+    m2["Eigenvalues"]
+    m3["ChevalleyTensorProducts"]
+    m4["IndependenceOfEll"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Representation.Basic](Basic.lean) · [Representation.Semisimple](Semisimple.lean) · [Representation.Eigenvalues](Eigenvalues.lean) · [AbelianVarieties.ChevalleyTensorProducts](../../ChevalleyTensorProducts.lean) · [Representation.IndependenceOfEll](IndependenceOfEll.lean) · [LFunction.Main](../LFunction/Main.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTate | 2 | [Representation/Basic](Basic.lean) → [SatoTate/Main](../SatoTate/Main.lean) |
 | Comparison | 1 | [Representation/Basic](Basic.lean) → [Comparison/CharacterMultiplicity](../../Comparison/CharacterMultiplicity.lean) |
 | LFunction | 1 | [Representation/Semisimple](Semisimple.lean) → [LFunction/Main](../LFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

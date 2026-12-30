@@ -16,17 +16,46 @@ One exit from this directory is [Height](Height.lean), imported by [Descent/Wall
 
 [Slopes/Height](Height.lean) → [Walls/FiltrationProducts](../FiltrationProducts.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L99) at line 99
+## Statement of `degree_le`
 
-~~~lean
-theorem _root_.RankTwoForms.Surf.SlopeBound.cls_le {α} (h : S.SlopeBound α A B μ) (nef : Nef α) (a : S.V.Subsheaf A) (l : A ≤ B) (n : S.V.const N) (le : N ≤ B)
-~~~
+In this directory, [Slopes.Height](Height.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [WildSubsheafShadow.lean](WildSubsheafShadow.lean#L63) at line 63
+The conclusion is
 
-~~~lean
-theorem Safe.dot_cl (h : Safe e α) (β) : dot α (e.cl β) = dot (1, 0) β := by
-~~~
+$$
+( \mathsf{degree} \thinspace S ) . \mathsf{Le} \thinspace A \thinspace B \thinspace \mu \leftrightarrow S . \mathsf{SlopeBound} \thinspace ( 1 , 0 ) \thinspace A \thinspace B \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_le :
+    (degree S).Le A B μ ↔ S.SlopeBound (1, 0) A B μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupermodularMaxima"]
+    m1["Height"]
+    m2["HarderNarasimhanSteps"]
+    m3["Main"]
+    m4["WildSubsheafShadow"]
+    m5["FiltrationProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Smoothing.SupermodularMaxima](../../../../Foundations/CurveSquare/Smoothing/SupermodularMaxima.lean) · [Slopes.Height](Height.lean) · [Slopes.HarderNarasimhanSteps](../../../../Foundations/Slopes/HarderNarasimhanSteps.lean) · [ClassCalculus.Main](../../../../RankTwo/BaseChange/ClassCalculus/Main.lean) · [Slopes.WildSubsheafShadow](WildSubsheafShadow.lean) · [Walls.FiltrationProducts](../FiltrationProducts.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiltrationProducts.lean | 2 | [Slopes/Height](Height.lean) → [Walls/FiltrationProducts](../FiltrationProducts.lean) |
 | Kernel | 1 | [Slopes/WildSubsheafShadow](WildSubsheafShadow.lean) → [Kernel/SlopeRefinement](../Kernel/SlopeRefinement.lean) |
 | RationalApproximation | 1 | [Slopes/Main](Main.lean) → [Pieces/Slopes](../../RationalApproximation/Pieces/Slopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

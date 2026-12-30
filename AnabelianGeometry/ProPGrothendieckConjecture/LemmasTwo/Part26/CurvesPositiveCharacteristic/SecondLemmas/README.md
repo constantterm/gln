@@ -16,17 +16,58 @@ One exit from this directory is [Part01](Part01.lean), imported by [CurvesPositi
 
 [SecondLemmas/Part01](Part01.lean) → [Assembly/Part02](../Assembly/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L42) at line 42
+## Statement of `u2_div`
 
-~~~lean
-theorem u0_holds : U0 := by
-~~~
+In this directory, [SecondLemmas.Part06](Part06.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L49) at line 49
+- $( m : a \in L )$
 
-~~~lean
-theorem u1_holds : U1 := by
-~~~
+- $( l : v \thinspace a \le 1 )$
+
+- $( n : s \in L )$
+
+- $( o : v \thinspace s = 1 )$
+
+The conclusion is
+
+$$
+r \thinspace s \ne 0 \land r \thinspace ( a / s ) = r \thinspace a / r \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u2_div
+    (m : a ∈ L)
+    (l : v a ≤ 1)
+    (n : s ∈ L)
+    (o : v s = 1) :
+    r s ≠ 0 ∧ r (a / s) = r a / r s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part17"]
+    m1["Part06"]
+    m2["Part21"]
+    m3["Part05"]
+    m4["Part23"]
+    m5["Part15"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.Part17](../../Reduction/Part17.lean) · [SecondLemmas.Part06](Part06.lean) · [Part05.Part21](../../../../Curves/Part05/Part21.lean) · [SecondLemmas.Part05](Part05.lean) · [Lemmas.Part23](../../Part13/Lemmas/Part23.lean) · [SecondLemmas.Part15](../../Part24/SecondLemmas/Part15.lean)
 
 ## Files here
 
@@ -73,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part13 | 4 | [SecondLemmas/Part01](Part01.lean) → [Lemmas/Part12](../../Part13/Lemmas/Part12.lean) |
 | Main | 3 | [SecondLemmas/Part01](Part01.lean) → [Main/Part02](../../Main/Part02.lean) |
 | Part26 | 2 | [SecondLemmas/Part01](Part01.lean) → [Part26/PreliminariesPart02](../../Part26/PreliminariesPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

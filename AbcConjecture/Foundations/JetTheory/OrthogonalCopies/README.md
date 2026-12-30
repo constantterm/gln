@@ -16,17 +16,47 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [OrthogonalCopies/Independence](Independence.lean) → [JetTheory/IndependenceClass](../IndependenceClass.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L175) at line 175
+## Statement of `exists_powerFunctional_le`
 
-~~~lean
-theorem inner_eq_zero_of_livesOn_livesOff {I : Finset Name} {x y : W.M.F} (hN : InInvariantPolarCone x) (hx : LivesOn I x) (hy : LivesOff W I y) :
-~~~
+In this directory, [OrthogonalCopies.PowerFunctional](PowerFunctional.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordVanishing.lean](WordVanishing.lean#L134) at line 134
+- $( S : M . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem inner_ind_eq_mul_mean_of_indep {U : W.M.Sub Unit} {x : W.M.F} (h : ∀ a, lg (U ⊓ x.step a) = lg U * lg (x.step a)) :
-~~~
+The conclusion is
+
+$$
+\exists C , 0 \le C \land \forall x : M . F , \mathsf{fv} \thinspace x \thinspace S \le C \cdot \mathsf{nrm} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_powerFunctional_le
+    (S : M.Sub ι) :
+    ∃ C, 0 ≤ C ∧ ∀ x : M.F, fv x S ≤ C * nrm x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepAdditivity"]
+    m1["PowerFunctional"]
+    m2["GeneratedSystems"]
+    m3["RelativeLengthPower"]
+    m4["WordVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.StepAdditivity](../../Preliminaries/Filtrations/StepAdditivity.lean) · [OrthogonalCopies.PowerFunctional](PowerFunctional.lean) · [HadamardValuedLattices.GeneratedSystems](../../HadamardValuedLattices/GeneratedSystems.lean) · [DefinableSubmodules.RelativeLengthPower](../../Preliminaries/DefinableSubmodules/RelativeLengthPower.lean) · [OrthogonalCopies.WordVanishing](WordVanishing.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IndependenceClass.lean | 1 | [OrthogonalCopies/Independence](Independence.lean) → [JetTheory/IndependenceClass](../IndependenceClass.lean) |
 | NumberFields | 1 | [OrthogonalCopies/Independence](Independence.lean) → [Line/DisjointGradings](../../../NumberFields/AllDegrees/JetContinuation/Line/DisjointGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

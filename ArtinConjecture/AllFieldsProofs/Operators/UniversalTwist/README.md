@@ -16,11 +16,51 @@ One exit from this directory is [Gluing](Gluing.lean), imported by [Operators/Me
 
 [UniversalTwist/Gluing](Gluing.lean) → [MeasureTwist/Main](../MeasureTwist/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gluing.lean](Gluing.lean#L63) at line 63
+## Statement of `MemLp.and`
 
-~~~lean
-theorem glue (η : G →* Λˣ) (hη : ∀ g, (η g : Λ) - 1 ∈ maximalIdeal Λ) [Module.Flat (Z2 p) (E.𝔸 Λ)]
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
+
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["UniversalCharacter"]
+    m2["Gluing"]
+    m3["BoundaryRingFlat"]
+    m4["CentreAction"]
+    m5["Main"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [MeasureTwist.UniversalCharacter](../MeasureTwist/UniversalCharacter.lean) · [UniversalTwist.Gluing](Gluing.lean) · [MeasureTwist.BoundaryRingFlat](../MeasureTwist/BoundaryRingFlat.lean) · [MeasureTwist.CentreAction](../MeasureTwist/CentreAction.lean) · [MeasureTwist.Main](../MeasureTwist/Main.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [UniversalTwist/Gluing](Gluing.lean) → [MeasureTwist/Main](../MeasureTwist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

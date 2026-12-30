@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [LocalPresentation/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `discr_ne_zero_of_nodup`
 
-~~~lean
-theorem localPresentationReduction_proof : LocalPresentationReduction := by
-~~~
+In this directory, [LocalPresentation.FibrePolynomial](FibrePolynomial.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibrePolynomial.lean](FibrePolynomial.lean#L108) at line 108
+- $( P : \mathsf{Polynomial} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem open_onto_image {n : ℕ} {h : MvPolynomial (Fin n) ℂ} {Y : Type} [TopologicalSpace Y]
-~~~
+- $( \mathsf{hP} : P . \mathsf{Monic} )$
+
+- $( \mathsf{hpos} : 0 \lt P . \mathsf{degree} )$
+
+- $( \mathsf{hn} : P . \mathsf{roots} . \mathsf{Nodup} )$
+
+The conclusion is
+
+$$
+P . \mathsf{discr} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discr_ne_zero_of_nodup
+    (P : Polynomial ℂ)
+    (hP : P.Monic)
+    (hpos : 0 < P.degree)
+    (hn : P.roots.Nodup) :
+    P.discr ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreCardinality"]
+    m1["FibrePolynomial"]
+    m2["RootsCovering"]
+    m3["LocalPresentation<br/>Statement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegralFunctions.FibreCardinality](../FibreCardinality.lean) · [LocalPresentation.FibrePolynomial](FibrePolynomial.lean) · [IntegralFunctions.RootsCovering](../RootsCovering.lean) · [RiemannExistence.LocalPresentationStatement](../../LocalPresentationStatement.lean) · [LocalPresentation.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [LocalPresentation/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) |
 | FiniteEtale | 1 | [LocalPresentation/Main](Main.lean) → [FiniteEtale/PrimitiveElement](../../FiniteEtale/PrimitiveElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

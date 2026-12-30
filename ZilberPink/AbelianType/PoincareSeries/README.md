@@ -16,11 +16,46 @@ One exit from this directory is [Numerator](Numerator.lean), imported by [Shimur
 
 [PoincareSeries/Numerator](Numerator.lean) → [Structure/Statements](../../Shimura/Structure/Statements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Numerator.lean](Numerator.lean#L97) at line 97
+## Statement of `Num.automorphyFactor_ne_zero₂`
 
-~~~lean
-theorem Num.ne (hx : x ∈ X) (h0 : h x ≠ 0) (hz : ∀ γ, μ x ≤ μ (a γ x) → a γ x ≠ x → h (a γ x) = 0) :
-~~~
+In this directory, [PoincareSeries.Numerator](Numerator.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \gamma : G )$
+
+- $( \mathsf{hx} : x \in X )$
+
+The conclusion is
+
+$$
+j \thinspace \gamma \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Num.automorphyFactor_ne_zero₂
+    (γ : G)
+    (hx : x ∈ X) :
+    j γ x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Numerator"]
+    m1["Structure.Statements"]
+    m2["LevelReduction.<br/>Statements"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PoincareSeries.Numerator](Numerator.lean) · [Structure.Statements](../../Shimura/Structure/Statements.lean) · [LevelReduction.Statements](../../ShimuraEffective/LevelReduction/Statements.lean)
 
 ## Files here
 
@@ -37,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shimura | 1 | [PoincareSeries/Numerator](Numerator.lean) → [Structure/Statements](../../Shimura/Structure/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

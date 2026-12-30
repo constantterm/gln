@@ -16,17 +16,44 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [TraceFormula
 
 [TwistedConstantTerm/Bounds](Bounds.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L1187) at line 1187
+## Statement of `vv_eq_xiM`
 
-~~~lean
-theorem cts : ConstantTermStep := by
-~~~
+In this directory, [TwistedConstantTerm.Twist](Twist.lean#L234) gives the following theorem. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L326) at line 326
+The conclusion is
 
-~~~lean
-theorem tr_zero (hI : IsThetaStableBreakSet N I) (B : CochainMatrix N δ) : (TwistedTraceOperator w * (LeftZeroOrderTerm I w * B)).trace + (TwistedTraceOperator w * (B * RightZeroOrderTerm w I)).trace = …
-~~~
+$$
+\mathsf{vv} \thinspace I = \mathsf{xiM} \thinspace ( \mathsf{vd} \thinspace I : \mathsf{Fin} \thinspace N \to \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vv_eq_xiM :
+    vv I = xiM (vd I : Fin N → ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactConjugation"]
+    m1["Twist"]
+    m2["HermitianProjection"]
+    m3["ParabolicModulus"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TwistedConstantTerm.CompactConjugation](CompactConjugation.lean) · [TwistedConstantTerm.Twist](Twist.lean) · [TwistedConstantTerm.HermitianProjection](HermitianProjection.lean) · [TwistedConstantTerm.ParabolicModulus](ParabolicModulus.lean) · [TwistedTruncation.Main](../../TraceFormula/TwistedTruncation/Main.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 3 | [TwistedConstantTerm/Bounds](Bounds.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

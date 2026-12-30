@@ -16,17 +16,63 @@ One exit from this directory is [Augmentation](Augmentation.lean), imported by [
 
 [CoefficientEnlargement/Augmentation](Augmentation.lean) → [SeparatingHeckeElement/CoefficientExtension](../SeparatingHeckeElement/CoefficientExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Augmentation.lean](Augmentation.lean#L78) at line 78
+## Statement of `isUnit_congr`
 
-~~~lean
-theorem map_HW_coefficient_enlargement (w : ℕ → RamanujanSelberg.Pl D.K) : (LimitHeckePolynomial₂ D c w).map (ι D h) = LimitHeckePolynomial₂ D c' w := by
-~~~
+In this directory, [CoefficientEnlargement.InjectiveLocal](InjectiveLocal.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaLimits.lean](IwasawaLimits.lean#L76) at line 76
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isLimS {s : bS D c} {x : WeightDiamondIwasawaAlgebra D c} (hx : IsLimS D c s x) :
-~~~
+- $[ \mathsf{Ring} \thinspace R ]$
+
+- $\lbrace \mathsf{S1} \thinspace \mathsf{S2} : \mathsf{Subring} \thinspace R \rbrace$
+
+- $( h : \mathsf{S1} = \mathsf{S2} )$
+
+- $( a : \mathsf{S1} )$
+
+- $( b : \mathsf{S2} )$
+
+- $( \mathsf{hab} : ( a : R ) = b )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace a \leftrightarrow \mathsf{IsUnit} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_congr
+    {R : Type}
+    [Ring R]
+    {S1 S2 : Subring R}
+    (h : S1 = S2)
+    (a : S1)
+    (b : S2)
+    (hab : (a : R) = b) :
+    IsUnit a ↔ IsUnit b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EnlargedAxis"]
+    m1["InjectiveLocal"]
+    m2["FamilyEmbedding"]
+    m3["FamilyHypothesis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CoefficientEnlargement.EnlargedAxis](EnlargedAxis.lean) · [CoefficientEnlargement.InjectiveLocal](InjectiveLocal.lean) · [CoefficientEnlargement.FamilyEmbedding](FamilyEmbedding.lean) · [FamilyReciprocity.FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean)
 
 ## Files here
 
@@ -70,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SeparatingHeckeElement | 3 | [CoefficientEnlargement/Augmentation](Augmentation.lean) → [SeparatingHeckeElement/CoefficientExtension](../SeparatingHeckeElement/CoefficientExtension.lean) |
 | HeckeRingBaseChange | 1 | [CoefficientEnlargement/UniversalCharacterCoordinates](UniversalCharacterCoordinates.lean) → [HeckeRingBaseChange/CoordinatesCoefficientChange](../HeckeRingBaseChange/CoordinatesCoefficientChange.lean) |
 | PointLifting | 1 | [CoefficientEnlargement/Enlargement](Enlargement.lean) → [PointLifting/HeckePolynomials](../PointLifting/HeckePolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

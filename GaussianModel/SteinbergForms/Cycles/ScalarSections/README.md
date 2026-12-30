@@ -16,17 +16,45 @@ One exit from this directory is [UltraproductRanks](UltraproductRanks.lean), imp
 
 [ScalarSections/UltraproductRanks](UltraproductRanks.lean) → [Modules/LaminationExtensions](../../Minors/Modules/LaminationExtensions.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UltraproductRanks.lean](UltraproductRanks.lean#L21) at line 21
+## Statement of `mem_present`
 
-~~~lean
-theorem exists_twin [s : S.Smooth] (h : S.IsFamily U) : ∃ (N N' : Lin) (_ : Tensor N) (_ : Complete N) (_ : Tensor N') (_ : Complete N') (_ : IsRich N') (Q Q' : Type)
-~~~
+In this directory, [ScalarSections.NarrowBranches](NarrowBranches.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L29) at line 29
+- $\lbrace e \thinspace s \rbrace$
 
-~~~lean
-theorem Scalar.eventually_scalars [HasLabels K] : ∀ᶠ U in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (Lam.frames K) b U).Scalars := by
-~~~
+The conclusion is
+
+$$
+e \in F . \mathsf{present} \thinspace s \leftrightarrow \forall i , e \in F . \mathsf{edges} \thinspace i \to i \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_present
+    {e s} :
+    e ∈ F.present s ↔ ∀ i, e ∈ F.edges i → i ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ForestRank"]
+    m1["NarrowBranches"]
+    m2["InjectivityOnForests"]
+    m3["OperatorSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ScalarSections.ForestRank](ForestRank.lean) · [ScalarSections.NarrowBranches](NarrowBranches.lean) · [ScalarSections.InjectivityOnForests](InjectivityOnForests.lean) · [Module.OperatorSections](Module/OperatorSections.lean)
 
 ## Subdirectories
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 3 | [ScalarSections/UltraproductRanks](UltraproductRanks.lean) → [Words/StarCoranks](../../Descent/Words/StarCoranks.lean) |
 | PointAxioms | 3 | [ScalarSections/Main](Main.lean) → [PointAxioms/Lamination](../PointAxioms/Lamination.lean) |
 | GeneralSections | 2 | [ScalarSections/MinimalCohomology](MinimalCohomology.lean) → [GeneralSections/StarCohomology](../GeneralSections/StarCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

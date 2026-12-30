@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [SenOpe
 
 [SenModuleBundle/Statement](Statement.lean) → [Statements/HodgeTateGammaModules](../SenOperatorRankOne/Statements/HodgeTateGammaModules.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L16) at line 16
+## Statement of `twistedCocycleMatrix_one`
 
-~~~lean
-def taylorExpansionRingHom (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) : Prop :=
-~~~
+In this subtree, [IdempotentImage.TwistedCocycle](IdempotentImage/TwistedCocycle.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $( D : \mathsf{senModuleData} \thinspace S \thinspace L \thinspace Y )$
 
-~~~lean
-structure senModuleData (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) where
-~~~
+Here $\mathbf{N1}$ denotes `twistedCocycleMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistedCocycleMatrix_one
+    (D : senModuleData S L Y) :
+    twistedCocycleMatrix D 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateAction"]
+    m1["TwistedCocycle"]
+    m2["TwistedAction"]
+    m3["Identities"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IdempotentImage.CoordinateAction](IdempotentImage/CoordinateAction.lean) · [IdempotentImage.TwistedCocycle](IdempotentImage/TwistedCocycle.lean) · [IdempotentImage.TwistedAction](IdempotentImage/TwistedAction.lean) · [LocalNormalForm.Identities](LocalNormalForm/Identities.lean) · [LeafBundle.Main](LeafBundle/Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenTheoryFullRank | 5 | [SenModuleBundle/Defs](Defs.lean) → [TateAlgebras/Lemmas](../SenTheoryFullRank/CleanQuotient/TateAlgebras/Lemmas.lean) |
 | SenDataSplitting | 2 | [SenModuleBundle/Defs](Defs.lean) → [RestrictionSplitting/ConnectionBlocks](../SenDataSplitting/RestrictionSplitting/ConnectionBlocks.lean) |
 | GaussPointSenTheory | 1 | [LeafBundle/Main](LeafBundle/Main.lean) → [Assembly/Main](../GaussPointSenTheory/Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [TotalDegree](TotalDegree.lean), imported by [Po
 
 [Multivariate/TotalDegree](TotalDegree.lean) → [Norm/Growth](../Norm/Growth.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TotalDegree.lean](TotalDegree.lean#L58) at line 58
+## Statement of `taylor_X`
 
-~~~lean
-theorem totalDegree_det_le (hA : ∀ i j, (A i j).totalDegree ≤ D i) : A.det.totalDegree ≤
-~~~
+In this directory, [Multivariate.Taylor](Taylor.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L47) at line 47
+- $( i )$
 
-~~~lean
-theorem exists_eval_eq_dual (π : Module.Dual k L) : ∃ g : MvPolynomial σ k, g.support ⊆ f.support ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{taylor} \thinspace x \thinspace ( X \thinspace i ) = X \thinspace i + C \thinspace ( x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylor_X
+    (i) :
+    taylor x (X i) = X i + C (x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Taylor"]
+    m2["TaylorMatrix"]
+    m3["Separation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Multivariate.Taylor](Taylor.lean) · [Multivariate.TaylorMatrix](TaylorMatrix.lean) · [Presentation.Separation](../../NumberField/Presentation/Separation.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 2 | [Multivariate/Taylor](Taylor.lean) → [Presentation/Separation](../../NumberField/Presentation/Separation.lean) |
 | CommutativeAlgebra | 1 | [Multivariate/Descent](Descent.lean) → [Localization/Specialization](../../CommutativeAlgebra/Localization/Specialization.lean) |
 | Homogeneous | 1 | [Multivariate/TotalDegree](TotalDegree.lean) → [Homogeneous/Homogenize](../Homogeneous/Homogenize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

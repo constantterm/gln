@@ -16,17 +16,52 @@ One exit from this directory is [ReciprocityModels/Main](ReciprocityModels/Main.
 
 [ReciprocityModels/Main](ReciprocityModels/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [ReciprocityModels/Main.lean](ReciprocityModels/Main.lean#L16) at line 16
+## Statement of `algebraic_iff`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.modelsAdic : MainClauses.ArithmeticGeometry.ModelsAdic := ⟨MainClauses.ArithmeticGeometry.models, fun _ _ _ L F _ _ ℓ r _ ι => adic inputs (s_forms inputs) L F ℓ r ι⟩
-~~~
+In this subtree, [ReciprocityModels.AdicReciprocity](ReciprocityModels/AdicReciprocity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HasseWeilTransport/Main.lean](HasseWeilTransport/Main.lean#L15) at line 15
+- $( e : \mathsf{Transfer} . \mathsf{Embeddings} )$
 
-~~~lean
-theorem result : Result := glue inputs st_galois st_factors st_geometry
-~~~
+- $( h : \mathsf{Has} \thinspace \sigma \thinspace \psi \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{Algebraic} \thinspace \psi \leftrightarrow \mathsf{IsLAlgebraic} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraic_iff
+    (e : Transfer.Embeddings)
+    (h : Has σ ψ A) :
+    Algebraic ψ ↔ IsLAlgebraic A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicStatement"]
+    m1["AdicReciprocity"]
+    m2["AdicTransport"]
+    m3["SymmetricPowerTwists"]
+    m4["Main"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityModels.AdicStatement](ReciprocityModels/AdicStatement.lean) · [ReciprocityModels.AdicReciprocity](ReciprocityModels/AdicReciprocity.lean) · [ReciprocityModels.AdicTransport](ReciprocityModels/AdicTransport.lean) · [LocalGlobal.SymmetricPowerTwists](../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) · [ReciprocityModels.Main](ReciprocityModels/Main.lean) · [HasseWeilTransport.Assembly](HasseWeilTransport/Assembly.lean)
 
 ## Subdirectories
 
@@ -58,5 +93,3 @@ theorem result : Result := glue inputs st_galois st_factors st_geometry
 | AnabelianGeometry | 2 | [HasseWeilTransport/Defs](HasseWeilTransport/Defs.lean) → [ReciprocityLaw/EntirenessStatement](../../../AnabelianGeometry/ReciprocityLaw/EntirenessStatement.lean) |
 | AutomorphicForms | 2 | [ReciprocityModels/FiniteGroupUnitary](ReciprocityModels/FiniteGroupUnitary.lean) → [Eigenforms/ArtinRepresentations](../AutomorphicForms/Eigenforms/ArtinRepresentations.lean) |
 | EtaleCohomology | 2 | [HasseWeilTransport/Main](HasseWeilTransport/Main.lean) → [SmoothProper/AbstractNumberField](../EtaleCohomology/SmoothProper/AbstractNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

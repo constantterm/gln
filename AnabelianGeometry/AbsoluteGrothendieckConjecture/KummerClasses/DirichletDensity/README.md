@@ -16,17 +16,52 @@ One exit from this directory is [DegreeOnePrimes](DegreeOnePrimes.lean), importe
 
 [DirichletDensity/DegreeOnePrimes](DegreeOnePrimes.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePrimes.lean](DegreeOnePrimes.lean#L53) at line 53
+## Statement of `th_F_nonneg`
 
-~~~lean
-theorem th_z1 (hZ : Z_Cut) : DegreeOnePrimesOffThinEstimate := by
-~~~
+In this directory, [DirichletDensity.Basic](Basic.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DensityBound.lean](DensityBound.lean#L62) at line 62
+- $( S : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem th_den (hZ : Z_Cut) : TH_Cut := by
-~~~
+- $( s : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `th_F`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace S \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_F_nonneg
+    (S : Set ℕ)
+    (s : ℝ) :
+    0 ≤ th_F S s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Basic"]
+    m2["DensityZero"]
+    m3["PrimeZetaSum"]
+    m4["RationalPrimeBelow"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[KummerClasses.IntermediateStatements](../IntermediateStatements.lean) · [DirichletDensity.Basic](Basic.lean) · [DirichletDensity.DensityZero](DensityZero.lean) · [DirichletDensity.PrimeZetaSum](PrimeZetaSum.lean) · [DirichletDensity.RationalPrimeBelow](RationalPrimeBelow.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [DirichletDensity/DegreeOnePrimes](DegreeOnePrimes.lean) → [KummerClasses/Main](../Main.lean) |
 | Fibres | 1 | [DirichletDensity/Basic](Basic.lean) → [Fibres/Main](../Fibres/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CompanionMatrices](CompanionMatrices.lean), imp
 
 [TwistedNorms/CompanionMatrices](CompanionMatrices.lean) → [TwistedTraceFormula/Main](../TwistedTraceFormula/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompanionMatrices.lean](CompanionMatrices.lean#L36) at line 36
+## Statement of `IsCyclicCompletion.tr`
 
-~~~lean
-theorem s_comp : St_comp where
-~~~
+In this directory, [TwistedNorms.CyclicActionOnCompletion](CyclicActionOnCompletion.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnAdeles.lean](GaloisActionOnAdeles.lean#L66) at line 66
+- $( x )$
 
-~~~lean
-theorem s_ad : St_ad k K := by
-~~~
+The conclusion is
+
+$$
+\exists c , l \thinspace c = \mathsf{Tr} \thinspace s \thinspace ( \mathsf{finrank} \thinspace k \thinspace K ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCyclicCompletion.tr
+    (x) :
+    ∃ c, l c = Tr s (finrank k K) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleComponents"]
+    m1["CyclicActionOnCompletion"]
+    m2["AdeleEmbedding"]
+    m3["AdelicMatching"]
+    m4["GaloisActionOnAdeles"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TwistedNorms.AdeleComponents](AdeleComponents.lean) · [TwistedNorms.CyclicActionOnCompletion](CyclicActionOnCompletion.lean) · [TwistedNorms.AdeleEmbedding](AdeleEmbedding.lean) · [TwistedMatching.AdelicMatching](../TwistedMatching/AdelicMatching.lean) · [TwistedNorms.GaloisActionOnAdeles](GaloisActionOnAdeles.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TwistedTraceFormula | 7 | [TwistedNorms/CompanionMatrices](CompanionMatrices.lean) → [TwistedTraceFormula/Main](../TwistedTraceFormula/Main.lean) |
 | TwistedMatching | 6 | [TwistedNorms/AdeleComponents](AdeleComponents.lean) → [TwistedMatching/AdelicMatching](../TwistedMatching/AdelicMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

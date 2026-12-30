@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [AlgebraicGeo
 
 [OpenSubschemes/Part01](Part01.lean) → [Flattening/NagataMain](../NagataMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L60) at line 60
+## Statement of `cpt`
 
-~~~lean
-theorem rowOpen1 (hO : HeadOpen.{u}) (hM : RowModify.{u}) (hG : RowGraph.{u})
-~~~
+In this directory, [OpenSubschemes.Part02](Part02.lean#L89) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L10) at line 10
+- $[ \mathbf{N1} \thinspace S ]$
 
-~~~lean
-theorem rowOpen2 (hM : RowComap.{u}) (hC : CartierLocalCriterion.{u}) (hE : RowExt.{u}) (hO : HeadOpen.{u})
-~~~
+- $( h : \mathsf{Apart} \thinspace c_{1} \thinspace c_{2} \thinspace O_{1} \thinspace O_{2} )$
+
+Here $\mathbf{N1}$ denotes `QuasiSeparatedSpace`.
+
+The conclusion is
+
+$$
+\mathsf{CompactSpace} \thinspace ( \mathsf{core} \thinspace c_{1} \thinspace c_{2} \thinspace O_{1} \thinspace O_{2} ) . \mathsf{toScheme}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cpt
+    [QuasiSeparatedSpace S]
+    (h : Apart c₁ c₂ O₁ O₂) :
+    CompactSpace (core c₁ c₂ O₁ O₂).toScheme
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NagataStatements"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["AffineBlowup"]
+    m4["NagataMain"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Flattening.NagataStatements](../NagataStatements.lean) · [OpenSubschemes.Part02](Part02.lean) · [OpenSubschemes.Part03](Part03.lean) · [Flattening.AffineBlowup](../AffineBlowup.lean) · [Flattening.NagataMain](../NagataMain.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NagataMain.lean | 2 | [OpenSubschemes/Part01](Part01.lean) → [Flattening/NagataMain](../NagataMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

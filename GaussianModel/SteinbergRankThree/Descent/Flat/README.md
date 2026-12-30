@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Algebrai
 
 [Flat/Main](Main.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `In.exists_countable`
 
-~~~lean
-theorem Ruling.exists_flat_true (ρ : A.self.Ruling) {T : RankTwoForms.Surf F.k} (c : ρ.surf.IsChange T F.incl.emb) (d : F.IsTrue D)
-~~~
+In this subtree, [Slabs.Grading](Matrices/Slabs/Grading.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L12) at line 12
+- $( h : \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace P ) )$
 
-~~~lean
-structure Imitated {K F : RankTwoForms.Ground} (e : K.Hom F) (D : F.S.Prim) where
-~~~
+The conclusion is
+
+$$
+\exists S \subseteq P , S . \mathsf{Countable} \land \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem In.exists_countable
+    (h : γ.In (On P)) :
+    ∃ S ⊆ P, S.Countable ∧ γ.In (On S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistableExtensions"]
+    m1["Grading"]
+    m2["Padding"]
+    m3["Module"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Matrices.SemistableExtensions](Matrices/SemistableExtensions.lean) · [Slabs.Grading](Matrices/Slabs/Grading.lean) · [Slabs.Padding](Matrices/Slabs/Padding.lean) · [Matrices.Module](Matrices/Module.lean) · [Slabs.Main](Matrices/Slabs/Main.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClasses | 1 | [Flat/Main](Main.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) |
 | Picard | 1 | [Translates/Classes](Jets/Translates/Classes.lean) → [Volumes/Translates](../../Picard/Modules/IntersectionNumbers/Volumes/Translates.lean) |
 | RationalApproximation | 1 | [Flat/Hypotheses](Hypotheses.lean) → [RationalApproximation/Main](../RationalApproximation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

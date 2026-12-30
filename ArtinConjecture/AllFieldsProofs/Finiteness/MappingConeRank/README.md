@@ -16,11 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [MappingConeRank/Main](Main.lean) → [ChartFiniteness/MappingCone](../../PatchedComplexes/ChartFiniteness/MappingCone.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `isSt_st`
 
-~~~lean
-theorem rankAt_cone_deg {R : Type} [CommRing R] {Y Y' : ArtinAllFields.OperatorCalculus.Cx R} (f : Y ⟶ Y') (u : R) (k m : ℕ) (n : ℤ) {a b : ℕ}
-~~~
+In a related module on the import path, [PatchedComplexes.Patching](../../../AllFields/EveryField/PatchedComplexes/Patching.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsLocalRing} \thinspace A ]$
+
+- $[ \mathbf{N1} \thinspace A ]$
+
+- $( h : \neg \mathsf{IsUnit} \thinspace ( p : A ) )$
+
+- $( j )$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`, $\mathbf{N2}$ denotes `TruncatedStageRing`.
+
+The conclusion is
+
+$$
+\mathsf{IsSt} \thinspace p \thinspace ( \mathbf{N2} \thinspace A \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSt_st
+    [IsLocalRing A]
+    [IsNoetherianRing A]
+    (h : ¬ IsUnit (p : A))
+    (j) :
+    IsSt p (TruncatedStageRing A j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Patching"]
+    m1["Main"]
+    m2["MappingCone"]
+    m3["Families"]
+    m4["FiniteFreeModel"]
+    m5["PatchingDefs"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[PatchedComplexes.Patching](../../../AllFields/EveryField/PatchedComplexes/Patching.lean) · [MappingConeRank.Main](Main.lean) · [ChartFiniteness.MappingCone](../../PatchedComplexes/ChartFiniteness/MappingCone.lean) · [PatchedComplexes.Families](../../../AllFields/EveryField/PatchedComplexes/Families.lean) · [PatchedComplexes.FiniteFreeModel](../../../AllFields/EveryField/PatchedComplexes/FiniteFreeModel.lean) · [PatchedComplexes.PatchingDefs](../../../AllFields/EveryField/PatchedComplexes/PatchingDefs.lean)
 
 ## Files here
 
@@ -45,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [MappingConeRank/Main](Main.lean) → [ChartFiniteness/MappingCone](../../PatchedComplexes/ChartFiniteness/MappingCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

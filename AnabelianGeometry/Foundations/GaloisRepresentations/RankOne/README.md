@@ -16,17 +16,47 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Ga
 
 [RankOne/Determinant](Determinant.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L47) at line 47
+## Statement of `nrm_of`
 
-~~~lean
-theorem det_of (h1 : WeightZeroRankOne) : Det := by
-~~~
+In this directory, [RankOne.Normalization](Normalization.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalization.lean](Normalization.lean#L54) at line 54
+- $( \mathsf{h1} : \mathbf{N1} )$
 
-~~~lean
-theorem nrm_of (h1 : WeightZeroRankOne) : Nrm := by
-~~~
+Here $\mathbf{N1}$ denotes `WeightZeroRankOne`.
+
+The conclusion is
+
+$$
+\mathsf{Nrm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_of
+    (h1 : WeightZeroRankOne) :
+    Nrm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["Normalization"]
+    m2["CharacterLogarithm"]
+    m3["HigherDimensional"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankOne.Determinant](Determinant.lean) · [RankOne.Normalization](Normalization.lean) · [RankOne.CharacterLogarithm](CharacterLogarithm.lean) · [UnramifiedCorrespondence.HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 2 | [RankOne/CharacterLogarithm](CharacterLogarithm.lean) → [LocalSystems/RankOne](../../EtaleCohomology/LocalSystems/RankOne.lean) |
 | Purity | 1 | [RankOne/Determinant](Determinant.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
 | Weights | 1 | [RankOne/Determinant](Determinant.lean) → [Weights/RealSystemsOnCurves](../Weights/RealSystemsOnCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

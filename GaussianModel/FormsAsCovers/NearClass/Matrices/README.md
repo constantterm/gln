@@ -16,17 +16,45 @@ One exit from this directory is [Module](Module.lean), imported by [PiecesTheore
 
 [Matrices/Module](Module.lean) → [AlgebraicClosure/SampleHeights](../../MainTheorem/PiecesTheorem/AlgebraicClosure/SampleHeights.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Module.lean](Module.lean#L226) at line 226
+## Statement of `pairs`
 
-~~~lean
-theorem commutes {s γ} (k : C.Acts η s γ d) (p : 0 < η) (l : u + d ≤ C.top) (M : R) (r : ℝ) : ∀ᶠ x in (C.jets T).curry C.thin, ∀ ⦃Q⦄, C.IsSeed M r x.2 Q →
-~~~
+In this directory, [Matrices.Swap](Swap.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Swap.lean](Swap.lean#L145) at line 145
+- $( w )$
 
-~~~lean
-theorem Symmetric.intertwines (h : C.Symmetric) (k : C.Acts η s γ d) (p : 0 < η) (l : u + d ≤ C.top) : ∀ᶠ x in C.jets T,
-~~~
+The conclusion is
+
+$$
+C . \mathsf{pairs} \thinspace t \thinspace w \cdot c = c \cdot C . V \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairs
+    (w) :
+    C.pairs t w * c = c * C.V w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallErrors"]
+    m1["Swap"]
+    m2["Module"]
+    m3["CellPacking"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Matrices.SmallErrors](SmallErrors.lean) · [Matrices.Swap](Swap.lean) · [Matrices.Module](Module.lean) · [Matrices.CellPacking](../../MainTheorem/PiecesTheorem/Matrices/CellPacking.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Diagonal | 3 | [Matrices/ExactSections](ExactSections.lean) → [Diagonal/TailTerms](../Diagonal/TailTerms.lean) |
 | MainTheorem | 3 | [Matrices/Module](Module.lean) → [AlgebraicClosure/SampleHeights](../../MainTheorem/PiecesTheorem/AlgebraicClosure/SampleHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

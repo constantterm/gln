@@ -16,17 +16,42 @@ One exit from this directory is [Types](Types.lean), imported by [Descent/Classe
 
 [FunctionField/Types](Types.lean) → [Classes/PairingContinuity](../../Descent/Classes/PairingContinuity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Types.lean](Types.lean#L163) at line 163
+## Statement of `adjoin_le`
 
-~~~lean
-theorem le_D_iff {T T' ψ} (m : T ∈ v.frames) (m' : T' ∈ v.frames) (d : Disjoint T.sites T'.sites) (f : S.Fits T ψ) (f' : S.Fits T' ψ) {X}
-~~~
+In this directory, [FunctionField.Basic](Basic.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [ThickKernels.lean](ThickKernels.lean#L73) at line 73
+The conclusion is
 
-~~~lean
-theorem Stable.kernel (v : V ∈ 𝓝 (1 : G)) (b : ℝ) (h : ∀ W ∈ F.frames, ∀ ψ, S.Fits W ψ → ψ.supp ⊆ V → b • ψ.peak ≤ W.width → p (W.K · ψ))
-~~~
+$$
+F . \mathsf{adjoin} \thinspace x \le N \leftrightarrow F . \mathsf{const} \le N \land \forall T \in F . \mathsf{frames} , \forall \psi , N \thinspace ( T . K \thinspace x \thinspace \psi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adjoin_le :
+    F.adjoin x ≤ N ↔ F.const ≤ N ∧ ∀ T ∈ F.frames, ∀ ψ, N (T.K x ψ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitsOfTypes"]
+    m1["Basic"]
+    m2["Frames"]
+    m3["ThickKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.LimitsOfTypes](../../../MaassForms/RichFields/LimitsOfTypes.lean) · [FunctionField.Basic](Basic.lean) · [Variety.Frames](../Frames.lean) · [FunctionField.ThickKernels](ThickKernels.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Connected.lean | 1 | [FunctionField/ThickKernels](ThickKernels.lean) → [Variety/Connected](../Connected.lean) |
 | Cycles | 1 | [FunctionField/ConstantApproximation](ConstantApproximation.lean) → [LineBundles/GenericPoints](../../Cycles/LineBundles/GenericPoints.lean) |
 | Descent | 1 | [FunctionField/Types](Types.lean) → [Classes/PairingContinuity](../../Descent/Classes/PairingContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

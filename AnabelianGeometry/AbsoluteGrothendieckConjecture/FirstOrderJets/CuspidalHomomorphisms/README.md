@@ -16,17 +16,49 @@ One exit from this directory is [ClosedGroupHomomorphisms](ClosedGroupHomomorphi
 
 [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [Generators/LevelBound](../../AllJets/Generators/LevelBound.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedGroupHomomorphisms.lean](ClosedGroupHomomorphisms.lean#L79) at line 79
+## Statement of `projToImage_surjective`
 
-~~~lean
-theorem cappedGroupContext_holds : CappedGroupContext p := by
-~~~
+In this directory, [CuspidalHomomorphisms.ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedWeightOneClasses.lean](TwistedWeightOneClasses.lean#L51) at line 51
+- $( U : \mathsf{Subgroup} \thinspace c . F )$
 
-~~~lean
-theorem exists_twisted_weightOne_classes {s : ℤ → ℕ} (hU : SenWeightsSurfaceGroups.Unif p B.ρ s) (hW : HomologyHodgeTateZeroOne p c.ρ) {V : Subgroup c.F} (hVo : IsOpen (V : Set c.F))
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Surjective} \thinspace ( \mathsf{projToImage} \thinspace c \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projToImage_surjective
+    (U : Subgroup c.F) :
+    Function.Surjective (projToImage c U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["ClosedGroupHomomorphisms"]
+    m2["Main"]
+    m3["WeightBasis"]
+    m4["VanishingOnCusps"]
+    m5["LevelBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeBasis.Part01](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/FreeBasis/Part01.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [ModuleJets.WeightBasis](../../ClosedSurfaceGroups/ModuleJets/WeightBasis.lean) · [CuspidalHomomorphisms.VanishingOnCusps](VanishingOnCusps.lean) · [Generators.LevelBound](../../AllJets/Generators/LevelBound.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 5 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [DirectionInvariance/Main](../../AllJets/DirectionInvariance/Main.lean) |
 | AtEveryPrime | 2 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) |
 | CuspsJetsWeights | 1 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](ClosedGroupHomomorphisms.lean) → [CuspsJetsWeights/HomologyWeights](../CuspsJetsWeights/HomologyWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

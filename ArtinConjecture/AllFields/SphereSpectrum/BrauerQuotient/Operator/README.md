@@ -16,17 +16,50 @@ One exit from this directory is [LeadingOperator](LeadingOperator.lean), importe
 
 [Operator/LeadingOperator](LeadingOperator.lean) → [BrauerQuotient/StrictOperator](../StrictOperator.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeadingOperator.lean](LeadingOperator.lean#L149) at line 149
+## Statement of `famAct_inv`
 
-~~~lean
-theorem operator_brauerQuotient (c₀ : Ctx G₀ X T (la ∘ ideleMap i)) (om : m ^ p = 1) (mem : ∀ φ ∈ π, galFn σ m φ ∈ π) (mem₀ : ∀ φ ∈ π, r ∘ φ ∘ adelicGeneralLinearMap i ∈ π₀)
-~~~
+In this directory, [Operator.StaircasePairing](StaircasePairing.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorPairing.lean](OperatorPairing.lean#L113) at line 113
+- $( \tau : G )$
 
-~~~lean
-theorem exists_pairing (oσ : σ ^ p = 1) (om : m ^ p = 1) : ∃ c, IsPairing Y S σ (op Y S π la) bd c (ofDeg _ _) (strictOperators G Y S π) ∧ (∀ F, c 0 F = F) ∧
-~~~
+- $( A : \mathsf{Fam} \thinspace p \thinspace N \thinspace L \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{famAct} \thinspace \tau \thinspace ( \mathsf{famAct} \thinspace \tau^{-1} \thinspace A ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem famAct_inv
+    (τ : G)
+    (A : Fam p N L G) :
+    famAct τ (famAct τ⁻¹ A) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StaircaseDefs"]
+    m1["StaircasePairing"]
+    m2["Cellwise"]
+    m3["OperatorPairing"]
+    m4["KernelLeadingTerm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BrauerQuotient.StaircaseDefs](../StaircaseDefs.lean) · [Operator.StaircasePairing](StaircasePairing.lean) · [Operator.Cellwise](Cellwise.lean) · [Operator.OperatorPairing](OperatorPairing.lean) · [BrauerQuotient.KernelLeadingTerm](../KernelLeadingTerm.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StrictOperator.lean | 2 | [Operator/LeadingOperator](LeadingOperator.lean) → [BrauerQuotient/StrictOperator](../StrictOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

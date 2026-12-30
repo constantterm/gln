@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [Restriction/Main](Main.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `zC_comp_pairing_mul`
 
-~~~lean
-theorem restriction_layer_of_rootsMapOntoRoots (ro : RootsMapOntoRoots) : LongestWordsRestrictToLayer := restriction_to_layer_of_roots (SO.U.rootsOfFiniteOrder_of VirtuallySolubleAction.sectionsFoxVecto…
-~~~
+In this directory, [Restriction.RootTransport](RootTransport.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L105) at line 105
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem indicator_mem_Fa (o : IsOpen (O : Set Y.Q)) (le : O ≤ U) {f} (hf : f ∈ LongestWordImages D k U) : Set.indicator O f ∈ LongestWordImages D k O := by
-~~~
+- $( \mathsf{ma} : a \in U )$
+
+- $( \mathsf{mb} : b \in U )$
+
+The conclusion is
+
+$$
+\mathsf{zC} \thinspace p \thinspace \circ I \thinspace U \thinspace ( a \cdot b ) = \mathsf{zC} \thinspace p \thinspace \circ I \thinspace U \thinspace a + \mathsf{zC} \thinspace p \thinspace \circ I \thinspace U \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zC_comp_pairing_mul
+    {a b}
+    (ma : a ∈ U)
+    (mb : b ∈ U) :
+    zC p ∘ I U (a * b) = zC p ∘ I U a + zC p ∘ I U b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RootTransport"]
+    m2["TowerIndex"]
+    m3["RootsFromBelow"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Restriction.Part01](Part01.lean) · [Restriction.RootTransport](RootTransport.lean) · [Centralizers.TowerIndex](../../../Centralizers/TowerIndex.lean) · [Restriction.RootsFromBelow](RootsFromBelow.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Nondegeneracy.lean | 1 | [Restriction/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
 | Preliminaries.lean | 1 | [Restriction/Main](Main.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
 | RootDualNorms | 1 | [Restriction/Part01](Part01.lean) → [RootDualNorms/LongestWord](../RootDualNorms/LongestWord.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

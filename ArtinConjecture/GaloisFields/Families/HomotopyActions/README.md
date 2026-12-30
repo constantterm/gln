@@ -16,17 +16,54 @@ One exit from this directory is [GaloisComposition](GaloisComposition.lean), imp
 
 [HomotopyActions/GaloisComposition](GaloisComposition.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisComposition.lean](GaloisComposition.lean#L53) at line 53
+## Statement of `exists_ne_zero_of_convolution_ne_zero₃`
 
-~~~lean
-theorem ArtinGalois.Fam.galoisMulOfPermUnique_holds : ArtinGalois.Fam.GaloisMulOfPermUnique := by
-~~~
+In this directory, [HomotopyActions.HeckeConvolution](HeckeConvolution.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisHeckeCommutation.lean](GaloisHeckeCommutation.lean#L189) at line 189
+$$
+\lbrace g : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
 
-~~~lean
-theorem ArtinGalois.Fam.galois_hecke_commute_up_to_homotopy : ArtinGalois.Fam.GaloisHeckeOfLift := by
-~~~
+- $( \mathsf{hg} : \mathsf{cv} \thinspace \mathsf{hh} \thinspace \mathsf{hh}^{\prime} \thinspace \mathsf{Rs} \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x \in \mathsf{Rs} , \mathsf{hh} . h \thinspace x \ne 0 \land \mathsf{hh}^{\prime} . h \thinspace ( x^{-1} \cdot g ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_of_convolution_ne_zero₃
+    {g : FiniteAdelicGL₁₁ D}
+    (hg : cv hh hh' Rs g ≠ 0) :
+    ∃ x ∈ Rs, hh.h x ≠ 0 ∧ hh'.h (x⁻¹ * g) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvolutionOperator"]
+    m1["HeckeConvolution"]
+    m2["ComparisonAndCount"]
+    m3["HeckeProductOpenIdeal"]
+    m4["CochainNaturality"]
+    m5["HeckeOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorExistence.ConvolutionOperator](../../HeckeAlgebras/OperatorExistence/ConvolutionOperator.lean) · [HomotopyActions.HeckeConvolution](HeckeConvolution.lean) · [FamilyComplexes.ComparisonAndCount](../../Statements/FamilyComplexes/ComparisonAndCount.lean) · [HomotopyActions.HeckeProductOpenIdeal](HeckeProductOpenIdeal.lean) · [OrdinaryComparison.CochainNaturality](../OrdinaryComparison/CochainNaturality.lean) · [SemilinearTransport.HeckeOperators](../SemilinearTransport/HeckeOperators.lean)
 
 ## Files here
 
@@ -75,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [HomotopyActions/GaloisCompositionExact](GaloisCompositionExact.lean) → [Weights/LongestElement](../../AutomorphicForms/Weights/LongestElement.lean) |
 | FiniteModel | 1 | [HomotopyActions/HeckeConvolution](HeckeConvolution.lean) → [FiniteModel/OperatorNaturality](../FiniteModel/OperatorNaturality.lean) |
 | OccurringSystems | 1 | [HomotopyActions/FiniteOrderCharacters](FiniteOrderCharacters.lean) → [OccurringSystems/IsobaricLevelZero](../OccurringSystems/IsobaricLevelZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [NormMain](NormMain.lean), imported by [Curves/C
 
 [TsenTheorem/NormMain](NormMain.lean) → [CommutatorPairing/FromEvaluationAndFamily](../../Curves/CommutatorPairing/FromEvaluationAndFamily.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormMain.lean](NormMain.lean#L31) at line 31
+## Statement of `height_max`
 
-~~~lean
-theorem normStatement_holds : NormOrNormalizerStatement := by
-~~~
+In this directory, [TsenTheorem.CommonZero](CommonZero.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormSurjective.lean](NormSurjective.lean#L48) at line 48
+- $( k : \mathsf{Type} )$
 
-~~~lean
-theorem exists_ne_zero_algebraNorm_eq (k K F F' : Type) [Field k] [IsAlgClosed k] [Field K] [Field F] [Field F']
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+The conclusion is
+
+$$
+\forall ( n : \mathbb{N} ) \thinspace ( M : \mathsf{Ideal} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace k ) ) , M . \mathsf{IsMaximal} \to M . \mathsf{height} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_max
+    (k : Type)
+    [Field k] :
+    ∀ (n : ℕ) (M : Ideal (MvPolynomial (Fin n) k)), M.IsMaximal → M.height = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CommonZero"]
+    m2["HomogeneousCoefficients"]
+    m3["PolynomialRing"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TsenTheorem.CommonZero](CommonZero.lean) · [TsenTheorem.HomogeneousCoefficients](HomogeneousCoefficients.lean) · [TsenTheorem.PolynomialRing](PolynomialRing.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [TsenTheorem/NormMain](NormMain.lean) → [CommutatorPairing/FromEvaluationAndFamily](../../Curves/CommutatorPairing/FromEvaluationAndFamily.lean) |
 | ClassFieldTheory | 1 | [TsenTheorem/NormMain](NormMain.lean) → [ReciprocityCover/Part04](../../ClassFieldTheory/ReciprocityCover/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

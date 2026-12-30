@@ -16,17 +16,54 @@ One exit from this directory is [UniversalEdge](UniversalEdge.lean), imported by
 
 [RankOne/UniversalEdge](UniversalEdge.lean) → [GrunwaldWangRetraction/DeepPrimeRetraction](../../../../AllFieldsProofs/EveryField/GrunwaldWangRetraction/DeepPrimeRetraction.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniversalEdge.lean](UniversalEdge.lean#L84) at line 84
+## Statement of `unique`
 
-~~~lean
-theorem HalfMap.exists_dual [Algebra (Iwasawa A G) κ] (hf : ∀ a : Iwasawa A G, f (algebraMap _ _ a) = algebraMap _ _ a)
-~~~
+In this directory, [RankOne.LinearFormExtension](LinearFormExtension.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConditions.lean](LocalConditions.lean#L149) at line 149
+- $( s : \mathbf{N1} \thinspace E \thinspace r \thinspace x^{\prime} \thinspace x )$
 
-~~~lean
-theorem exists_xi {ν : Ch K} {s : K.toSubgroup →* ℤˣ} (hν : ∀ g, (ν g : ℂ_[p]) = (s g : ℤ)) (fix : ∀ g : K.toSubgroup, toAbsoluteGalois p g = 1 → s g = 1)
-~~~
+- $( t : \mathbf{N1} \thinspace E \thinspace r \thinspace x^{\prime} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `LinearFormMapsTo`.
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (s : LinearFormMapsTo E r x' x)
+    (t : LinearFormMapsTo E r x' y) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LinearFormExtension"]
+    m2["Specialisation"]
+    m3["CoefficientExtension"]
+    m4["LocalUnitDescent"]
+    m5["Overconvergence<br/>InjectionSurjection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [RankOne.LinearFormExtension](LinearFormExtension.lean) · [BoundaryRing.Specialisation](../../BoundaryRing/Specialisation.lean) · [RankOne.CoefficientExtension](CoefficientExtension.lean) · [RankOneMainConjecture.LocalUnitDescent](../../../../AllFields/EveryField/Operators/RankOneMainConjecture/LocalUnitDescent.lean) · [Germ.OverconvergenceInjectionSurjection](../../Multivectors/Germ/OverconvergenceInjectionSurjection.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 2 | [RankOne/Main](Main.lean) → [RankOne/Main](../../../Complements/LinearMethod/Families/RankOne/Main.lean) |
 | Galois | 2 | [RankOne/LocalConditions](LocalConditions.lean) → [Galois/UniformBoundaryCondition](../Galois/UniformBoundaryCondition.lean) |
 | Multivectors | 1 | [RankOne/LinearFormExtension](LinearFormExtension.lean) → [Germ/OverconvergenceInjectionSurjection](../../Multivectors/Germ/OverconvergenceInjectionSurjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

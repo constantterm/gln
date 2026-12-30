@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicH
 
 [Specialisation/Statement](Statement.lean) → [HodgeTate/CharacterOnNorm](../../PadicHodgeTheory/HodgeTate/CharacterOnNorm.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `lift_w`
 
-~~~lean
-def ExistsSpecialisationIsomorphism : Prop :=
-~~~
+In this directory, [Specialisation.Surjection](Surjection.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Datum.lean](Datum.lean#L70) at line 70
+- $( P : \mathsf{Pre} \thinspace l \thinspace a \thinspace u )$
 
-~~~lean
-theorem existsSpecialisationIsomorphism_of (hE : ExistsSpecialisationDatum) (hC : SpecialisationRespectsInertia) (hR : SpecialisationRespectsReduction) : ExistsSpecialisationIsomorphism := by
-~~~
+- $( \mathsf{ho} : \forall y : \mathbf{N1} \thinspace l \thinspace ( \mathsf{abar} \thinspace u \thinspace a ) , \exists m , P . j \thinspace m = y )$
+
+- $( y : \mathbf{N1} \thinspace l \thinspace ( \mathsf{abar} \thinspace u \thinspace a ) )$
+
+Here $\mathbf{N1}$ denotes `MarkedLineTower`.
+
+The conclusion is
+
+$$
+\exists x : P . w , P . j \thinspace ( \mathsf{IsLocalRing} . \mathsf{residue} \thinspace P . w \thinspace x ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_w
+    (P : Pre l a u)
+    (ho : ∀ y : MarkedLineTower l (abar u a), ∃ m, P.j m = y)
+    (y : MarkedLineTower l (abar u a)) :
+    ∃ x : P.w, P.j (IsLocalRing.residue P.w x) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Surjection"]
+    m2["TowerGalois"]
+    m3["OrbitSum"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Specialisation.Surjection](Surjection.lean) · [ConjugationContinuity.TowerGalois](../../FieldTheory/ConjugationContinuity/TowerGalois.lean) · [TowerReduction.OrbitSum](../TowerReduction/OrbitSum.lean) · [Specialisation.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainLifting | 2 | [Specialisation/Existence](Existence.lean) → [ChainLifting/MoebiusCoordinate](../ChainLifting/MoebiusCoordinate.lean) |
 | DecompositionGroup | 1 | [Specialisation/Existence](Existence.lean) → [DecompositionGroup/Defs](../DecompositionGroup/Defs.lean) |
 | GaloisRepresentations | 1 | [Specialisation/Statement](Statement.lean) → [OuterAction/DescentToRationals](../../GaloisRepresentations/OuterAction/DescentToRationals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Bertini](Bertini.lean), imported by [SectionCon
 
 [Places/Bertini](Bertini.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bertini.lean](Bertini.lean#L65) at line 65
+## Statement of `ord_eq_zero_iff`
 
-~~~lean
-theorem bertini (rr : RiemannRochStatement) : Bertini := by
-~~~
+In this directory, [Places.OrderFunction](OrderFunction.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L12) at line 12
+- $\lbrace x : F \rbrace$
 
-~~~lean
-theorem basics (rr : RiemannRochStatement) : Basics where
-~~~
+The conclusion is
+
+$$
+\mathsf{ord} \thinspace w \thinspace x = 0 \leftrightarrow x \in w \land x^{-1} \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_eq_zero_iff
+    {x : F} :
+    ord w x = 0 ↔ x ∈ w ∧ x⁻¹ ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["OrderFunction"]
+    m2["RiemannRochConsequences"]
+    m3["CuspsAndCentre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statement.ConstantReduction](../Statement/ConstantReduction.lean) · [Places.OrderFunction](OrderFunction.lean) · [Places.RiemannRochConsequences](RiemannRochConsequences.lean) · [FundamentalGroups.CuspsAndCentre](../FundamentalGroups/CuspsAndCentre.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement | 2 | [Places/Basic](Basic.lean) → [Statement/Composition](../Statement/Composition.lean) |
 | FundamentalGroups | 1 | [Places/OrderFunction](OrderFunction.lean) → [FundamentalGroups/CuspsAndCentre](../FundamentalGroups/CuspsAndCentre.lean) |
 | OpenCurves | 1 | [Places/GaloisRamificationIndex](GaloisRamificationIndex.lean) → [OpenCurves/Limit](../OpenCurves/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

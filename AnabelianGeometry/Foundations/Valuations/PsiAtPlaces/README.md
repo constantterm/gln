@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Algebra/PsiTorsi
 
 [PsiAtPlaces/Main](Main.lean) → [PsiTorsion/Main](../../Algebra/PsiTorsion/Main.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `ceilSubDiv_le`
 
-~~~lean
-theorem theta_iterate_mem_image_add_prime_ideal : ThetaNilpotence.A8P := by
-~~~
+In this directory, [PsiAtPlaces.CeilingIteration](CeilingIteration.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedImageModule.lean](ReducedImageModule.lean#L82) at line 82
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem exists_pow_mul_mem_reducedThetaImage (hG : X.Good n0 x0) {a : X.A} (ha : a ∈ TT hX n0 x0 D hC) :
-~~~
+- $( \mathsf{hq} : 0 \lt q )$
+
+- $( o \thinspace N \thinspace m : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{CeilSubDiv} \thinspace q \thinspace o \thinspace N \le m \leftrightarrow N - o \le m \cdot q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ceilSubDiv_le
+    (q : ℕ)
+    (hq : 0 < q)
+    (o N m : ℤ) :
+    CeilSubDiv q o N ≤ m ↔ N - o ≤ m * q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CeilingIteration"]
+    m1["Lemmas"]
+    m2["FractionalIdealImage"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PsiAtPlaces.CeilingIteration](CeilingIteration.lean) · [PsiAtPlaces.Lemmas](Lemmas.lean) · [PsiAtPlaces.FractionalIdealImage](FractionalIdealImage.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebra | 1 | [PsiAtPlaces/Main](Main.lean) → [PsiTorsion/Main](../../Algebra/PsiTorsion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

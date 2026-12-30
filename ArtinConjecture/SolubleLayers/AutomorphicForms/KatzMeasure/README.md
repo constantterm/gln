@@ -16,17 +16,56 @@ One exit from this directory is [PartialNorms/Padic](PartialNorms/Padic.lean), i
 
 [PartialNorms/Padic](PartialNorms/Padic.lean) → [Epsilon/Norm](../../../AllFields/Complexes/OrdinaryChains/Epsilon/Norm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartialNorms/Padic.lean](PartialNorms/Padic.lean#L109) at line 109
+## Statement of `IsInt.eq`
 
-~~~lean
-theorem mem_witt : ι (∏ᶠ w ∈ T, ‖z.val w‖ : ℝ) * ∏ σ ∈ Φ, padicEmb ι σ z.val ∈ Witt p := by
-~~~
+In this directory, [KatzMeasure.HaarModulus](HaarModulus.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFourierDefs.lean](PartialFourierDefs.lean#L42) at line 42
+- $( H : \mathsf{IsInt} \thinspace I )$
 
-~~~lean
-structure IsDist {Y : Type} [TopologicalSpace Y] (μ : (Y → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) : Prop where
-~~~
+$$
+( s : \mathbf{N1}_{2} \thinspace h )
+$$
+
+Here $\mathbf{N1}$ denotes `IsSchwartzBruhat`.
+
+The conclusion is
+
+$$
+I \thinspace h = I \thinspace ( \mathsf{Set} . \mathsf{indicator} \thinspace ( \mathsf{lat} \thinspace K \thinspace N ) \thinspace 1 ) \cdot J \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsInt.eq
+    (H : IsInt I)
+    (s : IsSchwartzBruhat₂ h) :
+    I h = I (Set.indicator (lat K N) 1) * J h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialFourierDefs"]
+    m1["HaarModulus"]
+    m2["AdditiveEulerProduct"]
+    m3["SchwartzBruhatPoisson"]
+    m4["FourierTransformOneBox"]
+    m5["TestFunctionUnitAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KatzMeasure.PartialFourierDefs](PartialFourierDefs.lean) · [KatzMeasure.HaarModulus](HaarModulus.lean) · [EulerProducts.AdditiveEulerProduct](../../../../Functoriality/SmallRank/LFunctions/EulerProducts/AdditiveEulerProduct.lean) · [ThetaSums.SchwartzBruhatPoisson](../../../../Functoriality/SmallRank/Adeles/ThetaSums/SchwartzBruhatPoisson.lean) · [SchwartzBoxes.FourierTransformOneBox](../../../AllFieldsProofs/HarmonicAnalysis/SchwartzBoxes/FourierTransformOneBox.lean) · [KatzMeasureConstruction.TestFunctionUnitAction](../../../AllFieldsProofs/LFunctions/KatzMeasureConstruction/TestFunctionUnitAction.lean)
 
 ## Subdirectories
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 17 | [KatzMeasure/PartialFourierDefs](PartialFourierDefs.lean) → [AlgebraicHeckeCharacters/NormCharacterEulerPolynomial](../../../AllFieldsProofs/ClassFieldTheory/AlgebraicHeckeCharacters/NormCharacterEulerPolynomial.lean) |
 | AllFields | 3 | [PartialNorms/Padic](PartialNorms/Padic.lean) → [KatzMeasure/ImaginaryQuadraticField](../../../AllFields/Complexes/KroneckerClass/KatzMeasure/ImaginaryQuadraticField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

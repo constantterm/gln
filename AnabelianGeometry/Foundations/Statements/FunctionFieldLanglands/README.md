@@ -16,17 +16,49 @@ One exit from this directory is [BoundedDegreeNumbers](BoundedDegreeNumbers.lean
 
 [FunctionFieldLanglands/BoundedDegreeNumbers](BoundedDegreeNumbers.lean) → [PurityGLn/GaloisSide](../PurityGLn/GaloisSide.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedDegreeNumbers.lean](BoundedDegreeNumbers.lean#L26) at line 26
+## Statement of `productFormulaForAll_of`
 
-~~~lean
-theorem langlandsCorrespondenceForAll_of (oc : OmC) (ke : ExponentialSumFacts) (ks : CurveSystemFacts) (xe : FrobeniusStableSystemExtends) (rc : LocalSystemEquidistribution.RealC) (rs : RankinSelbergFor…
-~~~
+In this directory, [FunctionFieldLanglands.Assembly](Assembly.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L41) at line 41
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem join (ke : ExponentialSumFacts) (ks : CurveSystemFacts) (kf : CuspFormHypothesesConjunction) (kl : LocalAlgebraFacts) (kc : CharacterFacts) (pr : VirtualProductForAll) (bg : TestCharactersExist)…
-~~~
+Here $\mathbf{N1}$ denotes `UniformProductFormulaForAll`, $\mathbf{N2}$ denotes `ProductFormulaForAll`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem productFormulaForAll_of
+    (h : UniformProductFormulaForAll) :
+    ProductFormulaForAll
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["Assembly"]
+    m2["BoundedDegreeNumbers"]
+    m3["GaloisCharacter"]
+    m4["RankOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFieldLanglands.Hypotheses](Hypotheses.lean) · [FunctionFieldLanglands.Assembly](Assembly.lean) · [FunctionFieldLanglands.BoundedDegreeNumbers](BoundedDegreeNumbers.lean) · [LocalFactorComparison.GaloisCharacter](../../LFunctions/LocalFactorComparison/GaloisCharacter.lean) · [ProductFormula.RankOne](../ProductFormula/RankOne.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 7 | [FunctionFieldLanglands/VirtualRepresentations](VirtualRepresentations.lean) → [Equidistribution/WeightZeroSystems](../../GaloisRepresentations/Equidistribution/WeightZeroSystems.lean) |
 | LFunctions | 7 | [FunctionFieldLanglands/LocalNorms](LocalNorms.lean) → [LocalZeta/NoPole](../../LFunctions/LocalZeta/NoPole.lean) |
 | RepresentationTheory | 6 | [FunctionFieldLanglands/Hypotheses](Hypotheses.lean) → [Induction/InducedMatrices](../../RepresentationTheory/Induction/InducedMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [OnePlaceZetaIntegrals/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `conj_innerProduct`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.MatrixSchwartzFourierInversion → KernelsHeckeCharacters.St_sa2 → AdelicAnalysis.St_char → Whittak…
-~~~
+In a related module on the import path, [OrthogonalComplement.InnerProductFunctional](../../AutomorphicForms/OrthogonalComplement/InnerProductFunctional.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientContinuity.lean](CoefficientContinuity.lean#L44) at line 44
+- $( a \thinspace b : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem continuous_matrixCoefficient [IsFiniteMeasure (mu0 k n)] (A : UniformInfinitePlaces k 𝕜 ι) (φ v' : AdelicBoundedContinuous k n) (hc : Continuous fun x : GL (Fin n) (RankinSelbergDefinitions.EE k…
-~~~
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{ip} \thinspace ( a : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace b ) = \mathsf{ip} \thinspace ( b : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_innerProduct
+    (a b : AdelicBoundedContinuous k n) :
+    conj (ip (a : G k n → ℂ) b) = ip (b : G k n → ℂ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InnerProductFunctional"]
+    m1["CoefficientContinuity"]
+    m2["ElementFromParts"]
+    m3["Main"]
+    m4["AdelicKernels"]
+    m5["TransferContinuousOrbit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[OrthogonalComplement.InnerProductFunctional](../../AutomorphicForms/OrthogonalComplement/InnerProductFunctional.lean) · [OnePlaceZetaIntegrals.CoefficientContinuity](CoefficientContinuity.lean) · [OnePlaceZetaIntegrals.ElementFromParts](ElementFromParts.lean) · [OnePlaceZetaIntegrals.Main](Main.lean) · [ArchimedeanModels.AdelicKernels](../../../../ArchimedeanModels/AdelicKernels.lean) · [FunctionalEquationKernels.TransferContinuousOrbit](../FunctionalEquationKernels/TransferContinuousOrbit.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [OnePlaceZetaIntegrals/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

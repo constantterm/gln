@@ -16,17 +16,51 @@ One exit from this directory is [LocalFunctionalEquation](LocalFunctionalEquatio
 
 [GodementSections/LocalFunctionalEquation](LocalFunctionalEquation.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFunctionalEquation.lean](LocalFunctionalEquation.lean#L249) at line 249
+## Statement of `section_of_mem_godementSections`
 
-~~~lean
-theorem functional_equations : R.FEs := functionalEquations_of_slice_bound SchwartzFourierTransform.sliceM asmJ (godementEqJacquetIntegral_of_iw_of_gk0 iwasawaMeasureFormula_holds gk0)
-~~~
+In this directory, [GodementSections.LocalFunctionalEquation](LocalFunctionalEquation.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaugeCalculus.lean](GaugeCalculus.lean#L2060) at line 2060
+- $( \mathsf{hJ} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem gauge_torus_integral : ArchimedeanWhittakerTheory.GaugeTorusIntegral.TorusIntegralBound₂ := by
-~~~
+Here $\mathbf{N1}$ denotes `GodementSections`, $\mathbf{N2}$ denotes `GodementEqJacquetIntegral`.
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{DD} \thinspace C \thinspace D \thinspace \mathsf{eR} \thinspace \mathsf{eC} \thinspace e \thinspace l \thinspace \mu , \mathsf{Sect} \thinspace e \thinspace l \thinspace \mu \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem section_of_mem_godementSections
+    (hJ : GodementSections.GodementEqJacquetIntegral) :
+    ∀ f ∈ DD C D eR eC e l μ, Sect e l μ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateIdentity"]
+    m1["LocalFunctionalEquation"]
+    m2["Density"]
+    m3["FiniteDifferences"]
+    m4["MainTheorems"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GodementSections.ApproximateIdentity](ApproximateIdentity.lean) · [GodementSections.LocalFunctionalEquation](LocalFunctionalEquation.lean) · [GodementSections.Density](Density.lean) · [GodementSections.FiniteDifferences](FiniteDifferences.lean) · [LocalLanglands.MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) · [Ramanujan.Main](../../AutomorphicForms/Ramanujan/Main.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [GodementSections/LocalFunctionalEquation](LocalFunctionalEquation.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) |
 | TraceFormula | 4 | [GodementSections/GaugeCalculus](GaugeCalculus.lean) → [GL2BaseChangeSpectral/Statement](../../TraceFormula/GL2BaseChangeSpectral/Statement.lean) |
 | ArchimedeanZetaIntegrals | 2 | [GodementSections/LocalFunctionalEquation](LocalFunctionalEquation.lean) → [ArchimedeanZetaIntegrals/Main](../ArchimedeanZetaIntegrals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

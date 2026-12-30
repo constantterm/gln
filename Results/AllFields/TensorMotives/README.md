@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [TensorMotives/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `degree_bot`
 
-~~~lean
-theorem tensorResult : TensorResult := by
-~~~
+In this directory, [TensorMotives.GradedRing](GradedRing.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L42) at line 42
+- $( X : \mathsf{Variety} \thinspace k )$
 
-~~~lean
-structure Basic : Prop where
-~~~
+- $( v : \mathsf{Place} \thinspace E )$
+
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+n \lt 0 \lor 2 \cdot X . d \lt n \to X . \mathsf{degree} \thinspace v \thinspace n = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_bot
+    (X : Variety k)
+    (v : Place E)
+    (n : ℤ) :
+    n < 0 ∨ 2 * X.d < n → X.degree v n = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grading"]
+    m1["GradedRing"]
+    m2["Steps"]
+    m3["AlgebraicFamilies"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TensorMotives.Grading](Grading.lean) · [TensorMotives.GradedRing](GradedRing.lean) · [TensorMotives.Steps](Steps.lean) · [ProperCorrespondences.AlgebraicFamilies](../ProperCorrespondences/AlgebraicFamilies.lean) · [TensorMotives.Main](Main.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Kunneth | 5 | [TensorMotives/Steps](Steps.lean) → [Kunneth/FubiniIntegralVarieties](../Kunneth/FubiniIntegralVarieties.lean) |
 | Main.lean | 1 | [TensorMotives/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

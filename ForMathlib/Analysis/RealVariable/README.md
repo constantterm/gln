@@ -16,17 +16,49 @@ One exit from this directory is [Superadditive](Superadditive.lean), imported by
 
 [RealVariable/Superadditive](Superadditive.lean) → [CenteredPoint/SelfSimilar](../../../GaussianModel/AbcAndZeta/ModuloPrime/CenteredPoint/SelfSimilar.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Superadditive.lean](Superadditive.lean#L14) at line 14
+## Statement of `exists_mul_sqrt_eq`
 
-~~~lean
-theorem eq_mul_of_superadditive {g : ℝ≥0 → ℝ} {r : ℝ≥0} (nonneg : ∀ v, 0 ≤ g v)
-~~~
+In this directory, [RealVariable.Superadditive](Superadditive.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Supergradient.lean](Supergradient.lean#L6) at line 6
+$$
+( s \thinspace t : \mathbb{R}_{\ge 0} )
+$$
 
-~~~lean
-theorem Antitone.integral_eq_sub_of_sub_mem {φ g : ℝ → ℝ} (anti : Antitone g) {a b : ℝ} (le : a ≤ b)
-~~~
+The conclusion is
+
+$$
+\exists a : \mathsf{Fin} \thinspace 2 \to \mathbb{R}_{\ge 0} , a \thinspace 0^{2} + a \thinspace 1^{2} = 1 \land a \thinspace 0 \cdot . \mathsf{sqrt} \thinspace ( s + t ) = . \mathsf{sqrt} \thinspace s \land a \thinspace 1 \cdot . \mathsf{sqrt} \thinspace ( s + t ) = . \mathsf{sqrt} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_sqrt_eq
+    (s t : ℝ≥0) :
+    ∃ a : Fin 2 → ℝ≥0, a 0 ^ 2 + a 1 ^ 2 = 1 ∧ a 0 * .sqrt (s + t) = .sqrt s ∧ a 1 * .sqrt (s + t) = .sqrt t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Superadditive"]
+    m2["SelfSimilar"]
+    m3["TypicalCurves"]
+    m4["EntropyConeModuloPrime"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [RealVariable.Superadditive](Superadditive.lean) · [CenteredPoint.SelfSimilar](../../../GaussianModel/AbcAndZeta/ModuloPrime/CenteredPoint/SelfSimilar.lean) · [ExactContact.TypicalCurves](../../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [CenteredPoint.EntropyConeModuloPrime](../../../GaussianModel/AbcAndZeta/ModuloPrime/CenteredPoint/EntropyConeModuloPrime.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 3 | [RealVariable/Superadditive](Superadditive.lean) → [CenteredPoint/SelfSimilar](../../../GaussianModel/AbcAndZeta/ModuloPrime/CenteredPoint/SelfSimilar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

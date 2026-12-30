@@ -16,17 +16,51 @@ One exit from this directory is [Balancing](Balancing.lean), imported by [Diagon
 
 [FiniteFieldNets/Balancing](Balancing.lean) → [Splitting/CloudRouting](../../../Foundations/DiagonalArgument/Splitting/CloudRouting.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Balancing.lean](Balancing.lean#L158) at line 158
+## Statement of `rk_inj`
 
-~~~lean
-theorem bal : Bal := by
-~~~
+In this directory, [FiniteFieldNets.Basic](Basic.lean#L20) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L14) at line 14
+- $( h : S \thinspace i )$
 
-~~~lean
-def Bal : Prop := ∀ a k, k ≤ a * a → ∃ (g : Fin (2 * 4 ^ a) → Bits k) (m C : ℕ),
-~~~
+- $( h^{\prime} : S \thinspace j )$
+
+- $( e : \mathsf{rk} \thinspace S \thinspace i = \mathsf{rk} \thinspace S \thinspace j )$
+
+The conclusion is
+
+$$
+i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rk_inj
+    (h : S i)
+    (h' : S j)
+    (e : rk S i = rk S j) :
+    i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BitVariables"]
+    m1["Basic"]
+    m2["Statements"]
+    m3["Balancing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteFieldNets.BitVariables](BitVariables.lean) · [FiniteFieldNets.Basic](Basic.lean) · [FiniteFieldNets.Statements](Statements.lean) · [FiniteFieldNets.Balancing](Balancing.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Foundations | 1 | [FiniteFieldNets/Balancing](Balancing.lean) → [Splitting/CloudRouting](../../../Foundations/DiagonalArgument/Splitting/CloudRouting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

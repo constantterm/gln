@@ -16,17 +16,49 @@ One exit from this directory is [StructureMorphism](StructureMorphism.lean), imp
 
 [GeometricPoints/StructureMorphism](StructureMorphism.lean) → [Algebraization/UniformizationExponential](../Algebraization/UniformizationExponential.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StructureMorphism.lean](StructureMorphism.lean#L14) at line 14
+## Statement of `id_comp_algebraMap`
 
-~~~lean
-theorem mor_comp {A : AbVar K} {i : K →+* R} (P : AdditiveValuedPoints A i) : P.mor ≫ A.X.hom = specMap i :=
-~~~
+In this directory, [GeometricPoints.BaseChange](BaseChange.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedField.lean](FixedField.lean#L46) at line 46
+- $( K : \mathsf{Fld} )$
 
-~~~lean
-theorem mem_of_fixed [NumberField K] {z : Qb} (h : ∀ g : Gal K, g.1 z = z) : z ∈ K := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{RingHom} . \mathsf{id} \thinspace \mathsf{Qb} ) . \mathsf{comp} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{Qb} ) = \mathsf{algebraMap} \thinspace K \thinspace \mathsf{Qb}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_comp_algebraMap
+    (K : Fld) :
+    (RingHom.id Qb).comp (algebraMap K Qb) = algebraMap K Qb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StructureMorphism"]
+    m1["BaseChange"]
+    m2["LawPart02"]
+    m3["PolynomialLemmas"]
+    m4["BaseChangeMorphism"]
+    m5["AdditionRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeometricPoints.StructureMorphism](StructureMorphism.lean) · [GeometricPoints.BaseChange](BaseChange.lean) · [Algebraization.LawPart02](../Algebraization/LawPart02.lean) · [Algebraization.PolynomialLemmas](../Algebraization/PolynomialLemmas.lean) · [GeometricPoints.BaseChangeMorphism](BaseChangeMorphism.lean) · [Algebraization.AdditionRelations](../Algebraization/AdditionRelations.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 16 | [GeometricPoints/Defs](Defs.lean) → [Assembly/All](../Assembly/All.lean) |
 | Algebraization | 12 | [GeometricPoints/FixedField](FixedField.lean) → [Algebraization/UniformizationExponential](../Algebraization/UniformizationExponential.lean) |
 | Exponential | 10 | [GeometricPoints/ExponentialLatticeStatement](ExponentialLatticeStatement.lean) → [Exponential/Lattice](../Exponential/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

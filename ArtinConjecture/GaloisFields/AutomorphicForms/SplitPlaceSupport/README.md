@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SplitPlaceSupport/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `fix_k`
 
-~~~lean
-theorem ArtinGalois.Fam.splitSupp_holds : ArtinGalois.Fam.SplitSupp := by
-~~~
+In this directory, [SplitPlaceSupport.OrbitSum](OrbitSum.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries.lean](PrincipalSeries.lean#L98) at line 98
+- $( C : \mathsf{CycExt} \thinspace k \thinspace k^{\prime} \thinspace d \thinspace s \thinspace \sigma \thinspace \eta )$
 
-~~~lean
-theorem clause2 (C : CycExt k k' d s σ η) (hd : d.Prime) {v : AutomorphicTensorProduct.Pl k} {w : AutomorphicTensorProduct.Pl k'} (hw : und C.le w = v)
-~~~
+- $( a : k )$
+
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{incl} \thinspace C . \mathsf{le} \thinspace a ) = \mathsf{incl} \thinspace C . \mathsf{le} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_k
+    (C : CycExt k k' d s σ η)
+    (a : k) :
+    σ (incl C.le a) = incl C.le a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterMultiplicities"]
+    m1["OrbitSum"]
+    m2["MackeyIdentity"]
+    m3["CharacterClauses"]
+    m4["PrincipalSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SplitPlaceSupport.CharacterMultiplicities](CharacterMultiplicities.lean) · [SplitPlaceSupport.OrbitSum](OrbitSum.lean) · [CyclicBaseChange.MackeyIdentity](../../../../Functoriality/SmallRank/AutomorphicForms/CyclicBaseChange/MackeyIdentity.lean) · [LocalBaseChange.CharacterClauses](../../../../Functoriality/SmallRank/AutomorphicForms/LocalBaseChange/CharacterClauses.lean) · [SplitPlaceSupport.PrincipalSeries](PrincipalSeries.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 5 | [SplitPlaceSupport/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Assembly | 1 | [SplitPlaceSupport/Main](Main.lean) → [HidaFamilies/AutomorphicHypotheses02](../../Assembly/HidaFamilies/AutomorphicHypotheses02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

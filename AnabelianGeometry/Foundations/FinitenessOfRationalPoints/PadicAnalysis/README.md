@@ -16,17 +16,56 @@ One exit from this directory is [StrassmannWronskianStatements](StrassmannWronsk
 
 [PadicAnalysis/StrassmannWronskianStatements](StrassmannWronskianStatements.lean) → [ArithmeticStage/VariableConclusion](../ArithmeticStage/VariableConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrassmannWronskianStatements.lean](StrassmannWronskianStatements.lean#L10) at line 10
+## Statement of `exists_lt_bound`
 
-~~~lean
-def StrassmannFiniteZeros : Prop := ∀ (q : ℕ) [Fact q.Prime] (a : ℕ → ℂ_[q]),
-~~~
+In this directory, [PadicAnalysis.Strassmann](Strassmann.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalCurveBranches.lean](CanonicalCurveBranches.lean#L12) at line 12
+- $( x : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-noncomputable def PadicIntToPadicComplex₇ : ℤ_[q] →+* ℂ_[q] :=
-~~~
+- $( C : \mathbb{R} )$
+
+- $( \mathsf{hx} : \forall n , x \thinspace n \lt C )$
+
+- $( M : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall \mathsf{r0} \lt C , ( \forall n , M \le n \to x \thinspace n \le \mathsf{r0} ) \to \exists r \lt C , \forall n , x \thinspace n \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_bound
+    (x : ℕ → ℝ)
+    (C : ℝ)
+    (hx : ∀ n, x n < C)
+    (M : ℕ) :
+    ∀ r0 < C, (∀ n, M ≤ n → x n ≤ r0) → ∃ r < C, ∀ n, x n ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Strassmann<br/>WronskianStatements"]
+    m1["Strassmann"]
+    m2["Part03"]
+    m3["Part08"]
+    m4["VariableConclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicAnalysis.StrassmannWronskianStatements](StrassmannWronskianStatements.lean) · [PadicAnalysis.Strassmann](Strassmann.lean) · [SymmetricFunctions.Part03](../../Algebra/SymmetricFunctions/Part03.lean) · [UnramifiedCorrespondence.Part08](../../Assembly/UnramifiedCorrespondence/Part08.lean) · [ArithmeticStage.VariableConclusion](../ArithmeticStage/VariableConclusion.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [PadicAnalysis/Strassmann](Strassmann.lean) → [SymmetricFunctions/Part03](../../Algebra/SymmetricFunctions/Part03.lean) |
 | ArithmeticStage | 1 | [PadicAnalysis/StrassmannWronskianStatements](StrassmannWronskianStatements.lean) → [ArithmeticStage/VariableConclusion](../ArithmeticStage/VariableConclusion.lean) |
 | MainTheorem | 1 | [PadicAnalysis/DependenceExchange](DependenceExchange.lean) → [MainTheorem/FromStages](../MainTheorem/FromStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

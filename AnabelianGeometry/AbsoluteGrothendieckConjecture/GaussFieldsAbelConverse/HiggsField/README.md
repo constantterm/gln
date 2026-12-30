@@ -16,17 +16,52 @@ One exit from this directory is [Naturality](Naturality.lean), imported by [Abso
 
 [HiggsField/Naturality](Naturality.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Naturality.lean](Naturality.lean#L41) at line 41
+## Statement of `zp_mem_FF`
 
-~~~lean
-theorem et_nat (hE : ExtensionStatement) (hK : KummerStatement) (hEta : EtaFormProperties) : NaturalityStatement := by
-~~~
+In this directory, [HiggsField.LinearCombinations](LinearCombinations.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaVanishing.lean](InertiaVanishing.lean#L23) at line 23
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem et_k (hS : GaussFieldStable) (hK : KummerStatement) (hEta : EtaFormProperties) : HiggsFieldZeroKillsInertia := by
-~~~
+- $( a : \mathbb{Z} \mathbf{N2} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+S . \mathsf{zp} \thinspace a \in S . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zp_mem_FF
+    (S : gaussFieldSetting p CC)
+    (a : ℤ_[p]) :
+    S.zp a ∈ S.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientVector"]
+    m1["LinearCombinations"]
+    m2["RootsOfUnityChange"]
+    m3["Closed"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HiggsField.CoefficientVector](CoefficientVector.lean) · [HiggsField.LinearCombinations](LinearCombinations.lean) · [HiggsField.RootsOfUnityChange](RootsOfUnityChange.lean) · [HiggsField.Closed](Closed.lean) · [HiggsField.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TheoremsRestated.lean | 3 | [HiggsField/InertiaVanishing](InertiaVanishing.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | AbelRelationChowForm | 2 | [HiggsField/Bound](Bound.lean) → [DerivationBounds/FiniteDegree](../../AbelRelationChowForm/DerivationBounds/FiniteDegree.lean) |
 | SenDataSplitting | 1 | [HiggsField/Naturality](Naturality.lean) → [GaussFields/Existence](../../SenDataSplitting/GaussFields/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

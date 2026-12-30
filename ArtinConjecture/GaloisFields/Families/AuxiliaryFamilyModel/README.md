@@ -16,17 +16,51 @@ One exit from this directory is [FamilyModel](FamilyModel.lean), imported by [Li
 
 [AuxiliaryFamilyModel/FamilyModel](FamilyModel.lean) → [Assembly/FamiliesToModel](../../../SolubleLayers/LinearMethod/Assembly/FamiliesToModel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyModel.lean](FamilyModel.lean#L4) at line 4
+## Statement of `map_refl`
 
-~~~lean
-theorem ArtinGalois.ModelFromHalves.family_model_holds : ArtinGalois.ModelFromHalves.ModelFirstHalfOfFamily := by
-~~~
+In this directory, [AuxiliaryFamilyModel.Construction](Construction.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeModel.lean](HeckeModel.lean#L5) at line 5
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ModelFromMarkedPrimes.hecke_model_holds : ArtinGalois.ModelFromMarkedPrimes.ModelSecondHalfOfMarkedPrimes := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( P : R [ X ] )$
+
+The conclusion is
+
+$$
+P . \mathsf{map} \thinspace ( \mathsf{RingEquiv} . \mathsf{refl} \thinspace R ) . \mathsf{toRingHom} = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_refl
+    {R : Type}
+    [CommRing R]
+    (P : R[X]) :
+    P.map (RingEquiv.refl R).toRingHom = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Construction"]
+    m2["Reduction"]
+    m3["HeckeModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AuxiliaryFamilyModel.Defs](Defs.lean) · [AuxiliaryFamilyModel.Construction](Construction.lean) · [AuxiliaryFamilyModel.Reduction](Reduction.lean) · [AuxiliaryFamilyModel.HeckeModel](HeckeModel.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [AuxiliaryFamilyModel/FamilyModel](FamilyModel.lean) → [Assembly/FamiliesToModel](../../../SolubleLayers/LinearMethod/Assembly/FamiliesToModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

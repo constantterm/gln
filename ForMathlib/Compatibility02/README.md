@@ -16,17 +16,45 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [JetTransfer/
 
 [Compatibility02/Lemmas](Lemmas.lean) → [ExactContact/TypicalCurves](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L197) at line 197
+## Statement of `one_le_exp_iff`
 
-~~~lean
-theorem IsDiscreteValuationRing.maximalIdeal_valuation_isEquiv {F : Type*} [Field F]
-~~~
+In this directory, [Compatibility02.ScopedAutomation](ScopedAutomation.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LemmasPart03.lean](LemmasPart03.lean#L105) at line 105
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem constantCoeff_subst_of_constantCoeff_zero {R S τ : Type*} [CommRing R] [CommRing S]
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{WithZero} . \mathsf{exp} \thinspace n \leftrightarrow 0 \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_exp_iff
+    (n : ℤ) :
+    1 ≤ WithZero.exp n ↔ 0 ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Aliases"]
+    m1["ScopedAutomation"]
+    m2["Lemmas"]
+    m3["TypicalCurves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Compatibility02.Aliases](Aliases.lean) · [Compatibility02.ScopedAutomation](ScopedAutomation.lean) · [Compatibility02.Lemmas](Lemmas.lean) · [ExactContact.TypicalCurves](../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearAlgebra | 21 | [Compatibility02/Lemmas](Lemmas.lean) → [LinearAlgebra/MatrixPolynomial](../LinearAlgebra/MatrixPolynomial.lean) |
 | NumberField | 16 | [Compatibility02/Lemmas](Lemmas.lean) → [House/MeanLogNorm](../NumberField/House/MeanLogNorm.lean) |
 | Polynomial | 11 | [Compatibility02/Lemmas](Lemmas.lean) → [Homogeneous/Basic](../Polynomial/Homogeneous/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

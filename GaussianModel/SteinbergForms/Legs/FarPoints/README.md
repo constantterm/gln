@@ -16,17 +16,45 @@ One exit from this directory is [CoordinateSymmetries](CoordinateSymmetries.lean
 
 [FarPoints/CoordinateSymmetries](CoordinateSymmetries.lean) → [Legs/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateSymmetries.lean](CoordinateSymmetries.lean#L143) at line 143
+## Statement of `rk_box`
 
-~~~lean
-theorem tendsToType_cmValue : TendsToType (C.genericAt x) (fun _ => C.farLegs.emb.invOn) (fun g (q : NeutralPattern O × CM.Label) => C.cmValue x q.1 (g * q.2.1, q.2.2))
-~~~
+In this directory, [FarPoints.TranslateCoordinates](TranslateCoordinates.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShimuraReciprocity.lean](ShimuraReciprocity.lean#L45) at line 45
+- $( c \thinspace t )$
 
-~~~lean
-theorem exists_mixed : ∃ γ, C.Z.pos γ = 0 ∧ (∀ g ∈ fits {column}, ∀ T : C.Test, (∀ b, (T.label b).1 ∈ fits {column}) →
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( \mathsf{box} \thinspace x \thinspace p \thinspace l \thinspace c \thinspace t ) = \mathsf{rk} \thinspace ( \mathsf{box} \thinspace x \thinspace p \thinspace l \thinspace c \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_box
+    (c t) :
+    rk (box x p l c t) = rk (box x p l c 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestsAtCMPoints"]
+    m1["TranslateCoordinates"]
+    m2["CodeLimit"]
+    m3["ShimuraReciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FarPoints.TestsAtCMPoints](TestsAtCMPoints.lean) · [FarPoints.TranslateCoordinates](TranslateCoordinates.lean) · [Values.CodeLimit](../Values/CodeLimit.lean) · [FarPoints.ShimuraReciprocity](ShimuraReciprocity.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 1 | [FarPoints/ShimuraReciprocity](ShimuraReciprocity.lean) → [Reduction/GroundFieldPoints](../../Model/Reduction/GroundFieldPoints.lean) |
 | Sheets | 1 | [FarPoints/ShimuraReciprocity](ShimuraReciprocity.lean) → [GaloisClosure/Main](../../Sheets/GaloisClosure/Main.lean) |
 | Theta | 1 | [FarPoints/CoordinateSymmetries](CoordinateSymmetries.lean) → [Faithful/RatioAdele](../../Theta/Faithful/RatioAdele.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

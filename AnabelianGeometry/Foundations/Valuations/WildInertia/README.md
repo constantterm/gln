@@ -16,17 +16,52 @@ One exit from this directory is [WildIsProP](WildIsProP.lean), imported by [Valu
 
 [WildInertia/WildIsProP](WildIsProP.lean) → [InertiaConjugacy/Main](../InertiaConjugacy/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WildIsProP.lean](WildIsProP.lean#L8) at line 8
+## Statement of `fixesValuationSubring_iff_forall_apply_mem`
 
-~~~lean
-theorem wildInertiaIsProP_holds : WildInertiaIsProP p ka E A := by
-~~~
+In this directory, [WildInertia.CompactnessLemmas](CompactnessLemmas.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compactness.lean](Compactness.lean#L8) at line 8
+- $( u : \mathbf{N1} \thinspace E \thinspace A )$
 
-~~~lean
-theorem wildInertiaCompactness_holds : WildInertiaCompactness p ka E A := by
-~~~
+- $( W : \mathbf{N2} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `ValuationSubring`, $\mathbf{N3}$ denotes `FixesValuationSubring`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace u \thinspace W \leftrightarrow \forall a : A , ( u \thinspace a \in W \leftrightarrow a \in W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixesValuationSubring_iff_forall_apply_mem
+    (u : GaloisClosureAutGroup E A)
+    (W : ValuationSubring A) :
+    FixesValuationSubring u W ↔ ∀ a : A, (u a ∈ W ↔ a ∈ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CompactnessLemmas"]
+    m2["ClosedConditions"]
+    m3["Reduction"]
+    m4["Compactness"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InertiaConjugacy.Statements](../InertiaConjugacy/Statements.lean) · [WildInertia.CompactnessLemmas](CompactnessLemmas.lean) · [WildInertia.ClosedConditions](ClosedConditions.lean) · [InertiaConjugacy.Reduction](../InertiaConjugacy/Reduction.lean) · [WildInertia.Compactness](Compactness.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InertiaConjugacy | 6 | [WildInertia/Compactness](Compactness.lean) → [InertiaConjugacy/Main](../InertiaConjugacy/Main.lean) |
 | Parts | 1 | [WildInertia/WildIsProP](WildIsProP.lean) → [Parts/Part01](../../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

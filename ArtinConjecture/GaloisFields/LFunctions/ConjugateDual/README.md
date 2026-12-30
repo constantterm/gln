@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [ConjugateDual/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L5) at line 5
+## Statement of `deg_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ConjDualFormConditional.conjDualExistsOfParameters_holds : ArtinGalois.AutomorphicHeckeAnalysis.ConjDualFormConditional.ConjDualExistsOfParameters := by
-~~~
+In this directory, [ConjugateDual.WeilDeligneDeterminant](WeilDeligneDeterminant.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L51) at line 51
+- $( a \thinspace b : x . W )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.DualRootsConditional.dualRootsB2_holds : ArtinGalois.AutomorphicHeckeAnalysis.DualRootsConditional.DualRootsB2 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( a \cdot b ) = \mathsf{deg} \thinspace a + \mathsf{deg} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mul
+    (a b : x.W) :
+    deg (a * b) = deg a + deg b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityIdentity"]
+    m1["WeilDeligneDeterminant"]
+    m2["LocalFactorsIndependent"]
+    m3["IsomorphismInvariance"]
+    m4["ConjugatePlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalComparison.MultiplicityIdentity](../LocalComparison/MultiplicityIdentity.lean) · [ConjugateDual.WeilDeligneDeterminant](WeilDeligneDeterminant.lean) · [CriticalFunctionalEquation.LocalFactorsIndependent](../CriticalFunctionalEquation/LocalFactorsIndependent.lean) · [LocalFactors.IsomorphismInvariance](../LocalFactors/IsomorphismInvariance.lean) · [ConjugateDual.ConjugatePlace](ConjugatePlace.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [ConjugateDual/Existence](Existence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

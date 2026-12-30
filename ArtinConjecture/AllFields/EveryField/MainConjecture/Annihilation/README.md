@@ -16,17 +16,46 @@ One exit from this directory is [PowerSeriesValues](PowerSeriesValues.lean), imp
 
 [Annihilation/PowerSeriesValues](PowerSeriesValues.lean) → [Thin/Point](../Thin/Point.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerSeriesValues.lean](PowerSeriesValues.lean#L114) at line 114
+## Statement of `tameKer_top`
 
-~~~lean
-theorem power_zero : power (p := p) (0 : R) = 1 := MonoidHom.ext fun a => by simpa using power_pow (zero_mem (maximalIdeal R)) 0 a
-~~~
+In this directory, [Annihilation.AuxiliaryLevel](AuxiliaryLevel.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [WildBalancedCondition.lean](WildBalancedCondition.lean#L99) at line 99
+The conclusion is
 
-~~~lean
-theorem even_index : 2 ∣ F.K.toSubgroup.index := E.index_eq ▸ Subgroup.index_dvd_of_le F.le
-~~~
+$$
+\mathsf{tameKer} \thinspace X . \mathsf{set} \thinspace Q . \mathsf{set} \thinspace S = \top \leftrightarrow \mathsf{Tm} \thinspace X \thinspace Q \thinspace S = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tameKer_top :
+    tameKer X.set Q.set S = ⊤ ↔ Tm X Q S = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AuxiliaryLevel"]
+    m2["XiElementDefs"]
+    m3["WideLevels"]
+    m4["Twist"]
+    m5["WildPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [Annihilation.AuxiliaryLevel](AuxiliaryLevel.lean) · [MainConjecture.XiElementDefs](../XiElementDefs.lean) · [Levels.WideLevels](../../../../SolubleLayers/CharacterMainConjecture/Levels/WideLevels.lean) · [Annihilation.Twist](Twist.lean) · [TameSplitting.WildPart](../../../../AllFieldsProofs/EveryField/TwistedOrder/TameSplitting/WildPart.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [Annihilation/PowerSeriesValues](PowerSeriesValues.lean) → [BoundedChains/LaurentSeries](../../Analysis/MatrixCoefficients/BoundedChains/LaurentSeries.lean) |
 | Annihilation.lean | 1 | [Annihilation/Main](Main.lean) → [MainConjecture/Annihilation](../Annihilation.lean) |
 | LocalAtP | 1 | [Annihilation/PowerSeriesValues](PowerSeriesValues.lean) → [SummandTwists/CyclotomicPowerSeries](../../LocalAtP/Tripod/SummandTwists/CyclotomicPowerSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

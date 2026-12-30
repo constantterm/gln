@@ -16,17 +16,52 @@ One exit from this directory is [GaloisSubextension](GaloisSubextension.lean), i
 
 [FunctionFieldDescent/GaloisSubextension](GaloisSubextension.lean) → [FrobeniusUniqueness/FrobeniusDensity](../../FundamentalGroups/FrobeniusUniqueness/FrobeniusDensity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisSubextension.lean](GaloisSubextension.lean#L27) at line 27
+## Statement of `ratFuncXDivXSubOne_not_const`
 
-~~~lean
-theorem exists_finite_isGalois_fixingSubgroup_le {K : Type} [Field K] (N : Subgroup (HE.GK K))
-~~~
+In this directory, [FunctionFieldDescent.Mobius](Mobius.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem rankTwoRepLevelCoverDescent_holds : RankTwoRepLevelCoverDescent := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+Here $\mathbf{N1}$ denotes `ratFuncXDivXSubOne`.
+
+The conclusion is
+
+$$
+\neg \exists c : F , \mathbf{N1} \thinspace F = \mathsf{RatFunc} . C \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratFuncXDivXSubOne_not_const
+    (F : Type)
+    [Field F] :
+    ¬ ∃ c : F, ratFuncXDivXSubOne F = RatFunc.C c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Mobius"]
+    m2["Main"]
+    m3["OddCharacteristicOfParts"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [FunctionFieldDescent.Mobius](Mobius.lean) · [FunctionFieldDescent.Main](Main.lean) · [ArtinSchreierFamily.OddCharacteristicOfParts](../../Curves/ArtinSchreierFamily/OddCharacteristicOfParts.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [FunctionFieldDescent/Main](Main.lean) → [ArtinSchreierCharTwo/Statements](../../Curves/ArtinSchreierCharTwo/Statements.lean) |
 | ClassFieldTheory | 1 | [FunctionFieldDescent/GaloisSubextension](GaloisSubextension.lean) → [FrobeniusElements/Density](../../ClassFieldTheory/FrobeniusElements/Density.lean) |
 | FundamentalGroups | 1 | [FunctionFieldDescent/GaloisSubextension](GaloisSubextension.lean) → [FrobeniusUniqueness/FrobeniusDensity](../../FundamentalGroups/FrobeniusUniqueness/FrobeniusDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

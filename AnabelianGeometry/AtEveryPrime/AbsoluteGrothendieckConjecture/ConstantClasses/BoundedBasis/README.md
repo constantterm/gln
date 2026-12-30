@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [BoundedBasis/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `mem_levelSubring_iff_atEveryPrime`
 
-~~~lean
-theorem boundedBasis_of_orthogonality_atEveryPrime (p : ℕ) [Fact p.Prime] : Orth_Cut → AlmostInvariantFunctionsSmallAtEveryPrime p → GramInverseNormBoundAtEveryPrime p := by
-~~~
+In this directory, [BoundedBasis.FractionField](FractionField.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedAction.lean](TwistedAction.lean#L88) at line 88
+- $\lbrace f : \mathbf{N1} \thinspace D . K \rbrace$
 
-~~~lean
-theorem fractionTwist_toFractionField_atEveryPrime (σ : D.Γ) (v : Fin R → IteratedPowerSeries D.K) (hv : ∀ r, D.A n D.F (v r)) :
-~~~
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `bkSAtEveryPrime`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace D \thinspace n \leftrightarrow D . A \thinspace n \thinspace D . F \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelSubring_iff_atEveryPrime
+    {f : IteratedPowerSeries D.K} :
+    f ∈ bkSAtEveryPrime D n ↔ D.A n D.F f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralNorm"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BoundedBasis.FractionField"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BoundedBasis.FractionField"]
+    m3["FractionFieldEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LevelRings.SpectralNorm](../LevelRings/SpectralNorm.lean) · [BoundedBasis.FractionField](FractionField.lean) · [BoundedBasis.FractionField](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/BoundedBasis/FractionField.lean) · [BoundedBasis.FractionFieldEmbedding](FractionFieldEmbedding.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 5 | [BoundedBasis/Main](Main.lean) → [BoundedBasis/Main](../../ClosedSurfaceGroups/OneCuspVector/BoundedBasis/Main.lean) |
 | CompleteCurvesLocalTheorem | 4 | [BoundedBasis/Main](Main.lean) → [BoundedBasis/Main](../../CompleteCurvesLocalTheorem/LagrangianKernel/BoundedBasis/Main.lean) |
 | Nonpersistence | 1 | [BoundedBasis/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

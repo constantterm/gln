@@ -16,17 +16,47 @@ One exit from this directory is [EigenformParameter](EigenformParameter.lean), i
 
 [ClassicalNewformParameters/EigenformParameter](EigenformParameter.lean) → [Examples/DiscriminantForm](../Examples/DiscriminantForm.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EigenformParameter.lean](EigenformParameter.lean#L75) at line 75
+## Statement of `roots_good`
 
-~~~lean
-theorem form (hE : Equipped L) (a : IsAbsolute N) (κ M) (χ : DirichletCharacter ℂ M) (f b) (h : IsEigen κ χ f b) : ∃ ρ : Rep Z 2, (∀ t, ρ (Z.real t) = 1) ∧
-~~~
+In this directory, [ClassicalNewformParameters.SymmetricRoots](SymmetricRoots.lean#L48) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricPowerParameters.lean](SymmetricPowerParameters.lean#L49) at line 49
+- $( h : \chi \thinspace p \ne 0 )$
 
-~~~lean
-theorem exists_sym (m : ℕ) : ∃ T : Param (unitaryGroup (Fin 2) ℂ) (m + 1), (∀ u, (T u).1.charpoly.roots = sym m u.1.charpoly.roots) ∧
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace y , x + y = b \thinspace p \land x \cdot y = \chi \thinspace p \land \mathsf{roots} \thinspace \chi \thinspace b \thinspace p = \lbrace x , y \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma roots_good
+    (h : χ p ≠ 0) :
+    ∃ x y, x + y = b p ∧ x * y = χ p ∧ roots χ b p = {x, y}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SymmetricRoots"]
+    m2["SymmetricPowerParameters"]
+    m3["ChebyshevPolynomial"]
+    m4["IsobaricSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassicalNewforms.Statement](../ClassicalNewforms/Statement.lean) · [ClassicalNewformParameters.SymmetricRoots](SymmetricRoots.lean) · [ClassicalNewformParameters.SymmetricPowerParameters](SymmetricPowerParameters.lean) · [ClassicalNewformParameters.ChebyshevPolynomial](ChebyshevPolynomial.lean) · [ClassicalNewformParameters.IsobaricSums](IsobaricSums.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Examples | 2 | [ClassicalNewformParameters/EigenformParameter](EigenformParameter.lean) → [Examples/DiscriminantForm](../Examples/DiscriminantForm.lean) |
 | MaassNewformsLeastEigenvalue | 2 | [ClassicalNewformParameters/SwanRationality](SwanRationality.lean) → [MaassNewformsLeastEigenvalue/SwanExponent](../MaassNewformsLeastEigenvalue/SwanExponent.lean) |
 | PadicGroups | 2 | [ClassicalNewformParameters/SymmetricPowerParameters](SymmetricPowerParameters.lean) → [LocalLanglandsCorollaries/WeilDeligneOperations](../../PadicGroups/LocalLanglandsCorollaries/WeilDeligneOperations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [UnramifiedCompositum/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `MV_eq_gen`
 
-~~~lean
-theorem tame_extension_coordinate_change_holds : PadicSections.G.MobiusCoordinateExtensionNormal := by
-~~~
+In this directory, [UnramifiedCompositum.Defs](Defs.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootMembership.lean](RootMembership.lean#L72) at line 72
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem root_mem (p : ℕ) [Fact p.Prime] [CharP (HE.Cl (RatFunc F)) p]
-~~~
+- $( c : F )$
+
+Here $\mathbf{N1}$ denotes `MaximalSolvablePrimeToPExtension`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathbf{N1}_{2} \thinspace p \thinspace c = \mathsf{gen} \thinspace p \thinspace ( \mathsf{HE} . \mathsf{OffFour} \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MV_eq_gen
+    (p : ℕ)
+    (c : F) :
+    HE.MaximalSolvablePrimeToPExtension₂ p c = gen p (HE.OffFour c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Intermediate<br/>FieldPreimage"]
+    m1["Defs"]
+    m2["Transport"]
+    m3["RootMembership"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedCompositum.IntermediateFieldPreimage](IntermediateFieldPreimage.lean) · [UnramifiedCompositum.Defs](Defs.lean) · [UnramifiedCompositum.Transport](Transport.lean) · [UnramifiedCompositum.RootMembership](RootMembership.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [UnramifiedCompositum/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
 | LinearFactorRoots | 1 | [UnramifiedCompositum/RootMembership](RootMembership.lean) → [LinearFactorRoots/RootMembership](../LinearFactorRoots/RootMembership.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Continuation/Sec
 
 [Law/Main](Main.lean) → [SectionFive/LastStep](../SectionFive/LastStep.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L207) at line 207
+## Statement of `loc_zero`
 
-~~~lean
-theorem Close.regAt {p : ℕ} {𝔶 : Ideal Λ} [𝔶.IsPrime] (hp : (p : Λ) ∈ 𝔶) {ψ : Λ →+* D} {γ : U → D}
-~~~
+In this directory, [Law.LinearCompactness](LinearCompactness.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adjugate.lean](Adjugate.lean#L95) at line 95
+- $( N : \mathsf{Submodule} \thinspace \Lambda \thinspace D )$
 
-~~~lean
-theorem positive (h : S.PositiveFor 𝔶 ψ B B' γ) : S.Positive 𝔶 ψ γ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{loc} \thinspace ( \mathsf{maximalIdeal} \thinspace \Lambda ) \thinspace 0 \thinspace N = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_zero
+    (N : Submodule Λ D) :
+    loc (maximalIdeal Λ) 0 N = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalisedSubmodules"]
+    m1["LinearCompactness"]
+    m2["Completeness"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Law.LocalisedSubmodules](LocalisedSubmodules.lean) · [Law.LinearCompactness](LinearCompactness.lean) · [CompleteLocalRings.Completeness](../../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [Law.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Twist | 2 | [Law/Main](Main.lean) → [Twist/LocalHartogs](../Twist/LocalHartogs.lean) |
 | Germ | 1 | [Law/Main](Main.lean) → [Germ/Main](../Germ/Main.lean) |
 | Pencil | 1 | [Law/Adjugate](Adjugate.lean) → [Pencil/TripleProduct](../Pencil/TripleProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ReducedNormAbsoluteValue](ReducedNormAbsoluteVa
 
 [CentralSimpleAlgebras/ReducedNormAbsoluteValue](ReducedNormAbsoluteValue.lean) → [DefiniteUnitaryGroups/Torsion](../../AutomorphicForms/DefiniteUnitaryGroups/Torsion.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReducedNormAbsoluteValue.lean](ReducedNormAbsoluteValue.lean#L180) at line 180
+## Statement of `exists_dual`
 
-~~~lean
-theorem exists_abs (hn : 0 < n) (hd : Module.finrank k D = n ^ 2) (hu : IsUnit (n : k))
-~~~
+In this directory, [CentralSimpleAlgebras.OrdersInSplitAlgebra](OrdersInSplitAlgebra.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDivisionRamification.lean](LocalDivisionRamification.lean#L469) at line 469
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tDiv : LocalDivisionAlgebraProperties := by
-~~~
+- $( e : \mathsf{Module} . \mathsf{Basis} \thinspace \kappa \thinspace E \thinspace B )$
+
+The conclusion is
+
+$$
+\exists e^{\prime} : \kappa \to B , \forall x \thinspace i , \mathsf{trL} \thinspace E \thinspace B \thinspace ( x \cdot e^{\prime} \thinspace i ) = e . \mathsf{repr} \thinspace x \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual
+    {κ : Type}
+    (e : Module.Basis κ E B) :
+    ∃ e' : κ → B, ∀ x i, trL E B (x * e' i) = e.repr x i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryGroupDefs"]
+    m1["OrdersInSplitAlgebra"]
+    m2["Hermitian<br/>MatricesLocalRing"]
+    m3["HeckeData"]
+    m4["ArchimedeanData"]
+    m5["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean) · [CentralSimpleAlgebras.OrdersInSplitAlgebra](OrdersInSplitAlgebra.lean) · [HyperspecialSubgroups.HermitianMatricesLocalRing](../../PadicGroups/HyperspecialSubgroups/HermitianMatricesLocalRing.lean) · [DefiniteUnitaryGroups.HeckeData](../../AutomorphicForms/DefiniteUnitaryGroups/HeckeData.lean) · [DivisionAlgebra.ArchimedeanData](../../Adeles/DivisionAlgebra/ArchimedeanData.lean) · [DefiniteUnitaryGroups.Frame](../../AutomorphicForms/DefiniteUnitaryGroups/Frame.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 6 | [CentralSimpleAlgebras/CyclicExtensionChoice](CyclicExtensionChoice.lean) → [BrauerGroup/KrasnerGlobalisation](../../ClassFieldTheory/BrauerGroup/KrasnerGlobalisation.lean) |
 | TraceFormula | 5 | [CentralSimpleAlgebras/LocalDivisionRamification](LocalDivisionRamification.lean) → [LocalBaseChangeMatching/IwahoriFiltration](../../TraceFormula/LocalBaseChangeMatching/IwahoriFiltration.lean) |
 | Adeles | 4 | [CentralSimpleAlgebras/LocalDivisionRamification](LocalDivisionRamification.lean) → [AlgebrasWithInvolution/Landherr](../../Adeles/AlgebrasWithInvolution/Landherr.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

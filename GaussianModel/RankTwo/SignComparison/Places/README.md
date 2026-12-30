@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/SignComp
 
 [Places/Main](Main.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_depth`
 
-~~~lean
-theorem exists_opposes (same : ∀ p, Θ.primes.div p = W.primes.div p) {b : RayPrime → ℝ} {θ : AddChar LogLeg Circle} (phase : Continuous θ)
-~~~
+In this directory, [Places.CongruentEmbeddings](CongruentEmbeddings.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L127) at line 127
+- $( b : C . \mathsf{field} \thinspace B )$
 
-~~~lean
-theorem Evaluates.prim_eq (a : 𝔈.Evaluates 1 e) (b : 𝔈.Evaluates g e') (ν) : e'.prim ν = e.prim ((𝔈.conj Q g).prim ν) := by
-~~~
+- $\lbrace \varepsilon \rbrace$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists h \gt 0 , \mathsf{distMod} \thinspace h \thinspace ( P . \alpha \thinspace B ) \thinspace ( P . \beta \thinspace B ) \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_depth
+    (b : C.field B)
+    {ε}
+    (e : 0 < ε) :
+    ∃ h > 0, distMod h (P.α B) (P.β B) ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["CongruentEmbeddings"]
+    m2["DirectIntegralTests"]
+    m3["Reciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.Covers](Covers.lean) · [Places.CongruentEmbeddings](CongruentEmbeddings.lean) · [Places.DirectIntegralTests](DirectIntegralTests.lean) · [Places.Reciprocity](Reciprocity.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClasses | 1 | [Places/Basic](Basic.lean) → [AlgebraicClasses/UltrafilterIteration](../AlgebraicClasses/UltrafilterIteration.lean) |
 | Legs | 1 | [Places/Basic](Basic.lean) → [Legs/FarField](../Legs/FarField.lean) |
 | NoOppositeForm.lean | 1 | [Places/Main](Main.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

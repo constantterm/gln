@@ -16,17 +16,49 @@ One exit from this directory is [LarsenPink/TypeAStatement](LarsenPink/TypeAStat
 
 [LarsenPink/TypeAStatement](LarsenPink/TypeAStatement.lean) → [LocalLanglands/Models](../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Models.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LarsenPink/TypeAStatement.lean](LarsenPink/TypeAStatement.lean#L1497) at line 1497
+## Statement of `ex_s`
 
-~~~lean
-theorem galPart (h : TameStruct) : GalPart := by
-~~~
+In this subtree, [LarsenPink.RootSubgroupPermutation](LarsenPink/RootSubgroupPermutation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LarsenPink/RootSubgroupPermutation.lean](LarsenPink/RootSubgroupPermutation.lean#L522) at line 522
+- $[ \mathsf{Infinite} \thinspace k ]$
 
-~~~lean
-theorem prop92' (h : LarsenPinkRecognition) (hE : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.EmertonGeeBreuilKisinModules p) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2)
-~~~
+The conclusion is
+
+$$
+\exists s : k , s \ne 0 \land s \ne 1 \land s \ne - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_s
+    [Infinite k] :
+    ∃ s : k, s ≠ 0 ∧ s ≠ 1 ∧ s ≠ -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TypeAStatement"]
+    m1["RootSubgroupPermutation"]
+    m2["LangTheorem"]
+    m3["SesquilinearForm"]
+    m4["RegularNilpotent<br/>JordanForm"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LarsenPink.TypeAStatement](LarsenPink/TypeAStatement.lean) · [LarsenPink.RootSubgroupPermutation](LarsenPink/RootSubgroupPermutation.lean) · [LarsenPink.LangTheorem](LarsenPink/LangTheorem.lean) · [LarsenPink.SesquilinearForm](LarsenPink/SesquilinearForm.lean) · [LarsenPink.RegularNilpotentJordanForm](LarsenPink/RegularNilpotentJordanForm.lean) · [BreuilKisinModules.Main](../PadicHodgeTheory/BreuilKisinModules/Main.lean)
 
 ## Subdirectories
 
@@ -60,5 +92,3 @@ theorem prop92' (h : LarsenPinkRecognition) (hE : ∀ (p : ℕ) [Fact p.Prime], 
 | ArtinConjecture | 7 | [ArithmeticGroups/ReductionTheoryPGL2](ArithmeticGroups/ReductionTheoryPGL2.lean) → [CohomologyLattice/OpenCompactLevel](../../../ArtinConjecture/GaloisFields/Families/CohomologyLattice/OpenCompactLevel.lean) |
 | PadicHodgeTheory | 5 | [LarsenPink/RootSubgroupPermutation](LarsenPink/RootSubgroupPermutation.lean) → [BreuilKisinModules/Main](../PadicHodgeTheory/BreuilKisinModules/Main.lean) |
 | Assembly | 3 | [ResidualImage/AdjointStatement](ResidualImage/AdjointStatement.lean) → [GaloisComparison/ReducedHypotheses](../Assembly/GaloisComparison/ReducedHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

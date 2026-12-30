@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DoubleAveraging/
 
 [Graded/Main](Main.lean) → [WeakRank/GenericFibre](../../DoubleAveraging/WeakRank/GenericFibre.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mem`
 
-~~~lean
-theorem grades : Grades c := by
-~~~
+In this directory, [Graded.SectionValueProducts](SectionValueProducts.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankedLayers.lean](RankedLayers.lean#L104) at line 104
+- $( a : \mathbf{N1} \thinspace \mathsf{const} \thinspace k \thinspace Z \thinspace Z^{\prime} )$
 
-~~~lean
-theorem exists_ranked [Countable 𝔾] [IsDirectedOrder ℒ] (near : P.IsNear β) (ne : 𝓓.Nonempty) (inside : ∀ t ∈ 𝓓, Set.Icc (t - P.b) t ⊆ P.𝓔 ∧ t ≤ P.top) (m : ℝ≥0) {ε : ℝ} (pε : 0 < ε) :
-~~~
+- $\lbrace \xi \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsUnitTranslate`.
+
+The conclusion is
+
+$$
+\mathsf{const} \thinspace ( k \thinspace D ) . 1 \thinspace \xi \in Z^{\prime} \thinspace D \leftrightarrow \xi \in Z \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (a : IsUnitTranslate const k Z Z')
+    {ξ} :
+    const (k D).1 ξ ∈ Z' D ↔ ξ ∈ Z D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowCommutation"]
+    m1["SectionValueProducts"]
+    m2["FactorLengths"]
+    m3["ColumnFiltration"]
+    m4["LayerSides"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Graded.RowCommutation](../../../../ShtukaSquare/ModuleRanks/Graded/RowCommutation.lean) · [Graded.SectionValueProducts](SectionValueProducts.lean) · [Graded.FactorLengths](FactorLengths.lean) · [Graded.ColumnFiltration](ColumnFiltration.lean) · [Graded.LayerSides](../../../../ShtukaSquare/ModuleRanks/Graded/LayerSides.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DirectImagesAgree.lean | 1 | [Graded/Defs](Defs.lean) → [FormalSheaves/DirectImagesAgree](../DirectImagesAgree.lean) |
 | FormalModuleIdentification.lean | 1 | [Graded/Defs](Defs.lean) → [FormalSheaves/FormalModuleIdentification](../FormalModuleIdentification.lean) |
 | Main.lean | 1 | [Graded/Main](Main.lean) → [FormalSheaves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

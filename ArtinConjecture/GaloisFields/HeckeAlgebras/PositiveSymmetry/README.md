@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Cohomol
 
 [PositiveSymmetry/Main](Main.lean) → [CohomologyComparison/Part01](../../Families/CohomologyComparison/Part01.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `pos_y`
 
-~~~lean
-theorem ArtinGalois.Fam.posSymJ_holds : ArtinGalois.Fam.PosSymJ := by
-~~~
+In this directory, [PositiveSymmetry.LocalCount](LocalCount.lean#L78) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveDiagonal.lean](PositiveDiagonal.lean#L43) at line 43
+- $\lbrace l \thinspace y : H \rbrace$
 
-~~~lean
-theorem positive_of_diagonal_valuation_le (J : Subgroup (LocalGeneralLinear D w)) (hJ : ∀ g, g ∈ J ↔ g ∈ ParahoricSideSet p) {l : LocalGeneralLinear D w} {d : Fin D.N → w.adicCompletion D.K}
-~~~
+- $( \mathsf{hl} : \mathsf{Pos} \thinspace S \thinspace l )$
+
+$$
+( h : \mathsf{InDoubleCoset}_{2} \thinspace S . \mathsf{L0} \thinspace l \thinspace y )
+$$
+
+The conclusion is
+
+$$
+\forall n \in S . \mathsf{N0} , y \cdot n \cdot y^{-1} \in S . \mathsf{N0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pos_y
+    {l y : H}
+    (hl : Pos S l)
+    (h : InDoubleCoset₂ S.L0 l y) :
+    ∀ n ∈ S.N0, y * n * y⁻¹ ∈ S.N0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GelfandTrick"]
+    m1["LocalCount"]
+    m2["GlobalCount"]
+    m3["ParahoricSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SphericalCommutativity.GelfandTrick](../SphericalCommutativity/GelfandTrick.lean) · [PositiveSymmetry.LocalCount](LocalCount.lean) · [PositiveSymmetry.GlobalCount](GlobalCount.lean) · [PositiveSymmetry.ParahoricSubgroup](ParahoricSubgroup.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 2 | [PositiveSymmetry/Main](Main.lean) → [CohomologyComparison/Part01](../../Families/CohomologyComparison/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

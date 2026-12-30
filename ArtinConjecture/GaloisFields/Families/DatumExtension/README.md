@@ -16,17 +16,46 @@ One exit from this directory is [Splitting](Splitting.lean), imported by [Galois
 
 [DatumExtension/Splitting](Splitting.lean) → [LevelCocycles/UltrafilterPigeonhole](../../GaloisCohomology/LevelCocycles/UltrafilterPigeonhole.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L120) at line 120
+## Statement of `exists_max`
 
-~~~lean
-theorem split : ArtinGaloisProofs.rks_one.Split := by
-~~~
+In this directory, [DatumExtension.MatrixValuationTorsion](MatrixValuationTorsion.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitFrobeniusReindexing.lean](SplitFrobeniusReindexing.lean#L9) at line 9
+- $[ \mathsf{Nonempty} \thinspace \iota ]$
 
-~~~lean
-theorem ArtinGaloisProofs.rks_one.reidx_holds : ArtinGaloisProofs.rks_one.InjectiveReindexing := ArtinGaloisProofs.SplitUltrafilterReindexing.reidx
-~~~
+- $( X : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace L )$
+
+The conclusion is
+
+$$
+\exists i \thinspace j , v \thinspace ( X \thinspace i \thinspace j ) = \mathsf{nrm} \thinspace v \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_max
+    [Nonempty ι]
+    (X : Matrix ι ι L) :
+    ∃ i j, v (X i j) = nrm v X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixValuationTorsion"]
+    m1["TorsionFreeLevel"]
+    m2["NeatLevel"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DatumExtension.MatrixValuationTorsion](MatrixValuationTorsion.lean) · [DatumExtension.TorsionFreeLevel](TorsionFreeLevel.lean) · [DatumExtension.NeatLevel](NeatLevel.lean)
 
 ## Files here
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleSmoothness | 1 | [DatumExtension/SplitCompletely](SplitCompletely.lean) → [EtaleSmoothness/PlaceAbove](../EtaleSmoothness/PlaceAbove.lean) |
 | GaloisCohomology | 1 | [DatumExtension/Splitting](Splitting.lean) → [LevelCocycles/UltrafilterPigeonhole](../../GaloisCohomology/LevelCocycles/UltrafilterPigeonhole.lean) |
 | LinkSpecialisation | 1 | [DatumExtension/SplitFrobeniusReindexing](SplitFrobeniusReindexing.lean) → [LinkSpecialisation/FrobeniusAtTamePrimes](../LinkSpecialisation/FrobeniusAtTamePrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

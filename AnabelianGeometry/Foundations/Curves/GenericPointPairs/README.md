@@ -16,17 +16,50 @@ One exit from this directory is [ResidueFieldEquality](ResidueFieldEquality.lean
 
 [GenericPointPairs/ResidueFieldEquality](ResidueFieldEquality.lean) → [NoInvolution/Main](../NoInvolution/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueFieldEquality.lean](ResidueFieldEquality.lean#L35) at line 35
+## Statement of `k0_le`
 
-~~~lean
-theorem aEq (hCf : CurveWithFormSecondClause) (hGn : PlaceDivisorTowerClause) (hGv : GenericValuesStatement) (hAc : PlaceDivisorThirdStatement) (hC0 : C0) (hDe : DerivationStatement) (hDe2 : DerivationS…
-~~~
+In this directory, [GenericPointPairs.FixedResidueField](FixedResidueField.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedElementsPurelyInseparable.lean](FixedElementsPurelyInseparable.lean#L28) at line 28
+- $\lbrace C : \mathsf{Cv} \thinspace k \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_pow_char_pow_mem_of_fixed (hC0 : C0) {p : ℕ} (hp : p.Prime) (hU : IsUniversalDomain p k k Ω) (A : IntermediateField k Ω)
-~~~
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+The conclusion is
+
+$$
+\mathsf{k0} \thinspace k \thinspace k \thinspace \Omega \le C . \mathsf{ptF} \thinspace ( \mathsf{k0} \thinspace k \thinspace k \thinspace \Omega ) \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_le
+    {C : Cv k Ω}
+    (V : C.CurvePlace₂) :
+    k0 k k Ω ≤ C.ptF (k0 k k Ω) V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSwap"]
+    m1["FixedResidueField"]
+    m2["FixedElements<br/>PurelyInseparable"]
+    m3["ResidueFieldEquality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GenericPointPairs.GaloisSwap](GaloisSwap.lean) · [GenericPointPairs.FixedResidueField](FixedResidueField.lean) · [GenericPointPairs.FixedElementsPurelyInseparable](FixedElementsPurelyInseparable.lean) · [GenericPointPairs.ResidueFieldEquality](ResidueFieldEquality.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NoInvolution | 1 | [GenericPointPairs/ResidueFieldEquality](ResidueFieldEquality.lean) → [NoInvolution/Main](../NoInvolution/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

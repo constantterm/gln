@@ -16,17 +16,49 @@ One exit from this directory is [GodementJacquet](GodementJacquet.lean), importe
 
 [LocalZetaIntegrals/GodementJacquet](GodementJacquet.lean) → [ZetaTower/LocalDuality](../ZetaTower/LocalDuality.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GodementJacquet.lean](GodementJacquet.lean#L9) at line 9
+## Statement of `val_unipotentGL`
 
-~~~lean
-abbrev Fn (x : LF) (n : ℕ) : Type := Matrix (Fin n) (Fin n) x.K → ℂ
-~~~
+In this directory, [LocalZetaIntegrals.Unfolding](Unfolding.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L21) at line 21
+- $( v : \mathsf{UnipotentIndex} \thinspace n \to x . K )$
 
-~~~lean
-theorem val_unipotentGL (v : UnipotentIndex n → x.K) : (unipotentGL₂ v).val = unip v := rfl
-~~~
+The conclusion is
+
+$$
+( \mathsf{unipotentGL}_{2} \thinspace v ) . \mathsf{val} = \mathsf{unip} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_unipotentGL
+    (v : UnipotentIndex n → x.K) :
+    (unipotentGL₂ v).val = unip v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GrowthAndConvergence"]
+    m1["Unfolding"]
+    m2["Consistency"]
+    m3["CompanionMatrix"]
+    m4["IwasawaHaarMeasure"]
+    m5["WhittakerUnfolding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalZetaIntegrals.GrowthAndConvergence](GrowthAndConvergence.lean) · [LocalZetaIntegrals.Unfolding](Unfolding.lean) · [LocalLanglands.Consistency](../../../../Functoriality/Statements/Statements/LocalLanglands/Consistency.lean) · [LocalZetaIntegrals.CompanionMatrix](CompanionMatrix.lean) · [UnipotentUnfolding.IwasawaHaarMeasure](../../PadicGroups/UnipotentUnfolding/IwasawaHaarMeasure.lean) · [GodementJacquetLocal.WhittakerUnfolding](../../LFunctions/GodementJacquetLocal/WhittakerUnfolding.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaCocycle | 2 | [LocalZetaIntegrals/Unfolding](Unfolding.lean) → [ZetaCocycle/CocycleHypotheses](../ZetaCocycle/CocycleHypotheses.lean) |
 | AutomorphicForms | 1 | [LocalZetaIntegrals/GrowthAndConvergence](GrowthAndConvergence.lean) → [ThetaPullback/PolynomialExtension](../../AutomorphicForms/ThetaPullback/PolynomialExtension.lean) |
 | HarmonicAnalysis | 1 | [LocalZetaIntegrals/Unfolding](Unfolding.lean) → [HessenbergFourier/UnipotentInverse](../../HarmonicAnalysis/HessenbergFourier/UnipotentInverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

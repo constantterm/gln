@@ -16,17 +16,50 @@ One exit from this directory is [CharacteristicEquation](CharacteristicEquation.
 
 [FrobeniusEndomorphism/CharacteristicEquation](CharacteristicEquation.lean) → [FrobeniusEndomorphism/CharacteristicEquationOnPoints](../../Theorems/EllipticCurves/FrobeniusEndomorphism/CharacteristicEquationOnPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacteristicEquation.lean](CharacteristicEquation.lean#L14) at line 14
+## Statement of `exists_pos_natCast_lift`
 
-~~~lean
-theorem solution {R : Type*} [CommRing R] {F : Type*} [Field F] [Fintype F] {k : Type*} [Field k] [DecidableEq k]
-~~~
+In this directory, [FrobeniusEndomorphism.TraceDeterminantOnTorsion](TraceDeterminantOnTorsion.lean#L94) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacteristicEquationOfLine.lean](CharacteristicEquationOfLine.lean#L15) at line 15
+- $( \mathsf{hpK} : ( p : K ) \ne 0 )$
 
-~~~lean
-theorem solution {R : Type*} [CommRing R] {F : Type*} [Field F] [Fintype F] {k : Type*} [Field k] [DecidableEq k]
-~~~
+- $( c : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , 1 \le m \land m \le 2 \cdot p \land ( m : K ) \ne 0 \land ( m : \mathsf{ZMod} \thinspace p ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_pos_natCast_lift
+    (hpK : (p : K) ≠ 0)
+    (c : ZMod p) :
+    ∃ m : ℕ, 1 ≤ m ∧ m ≤ 2 * p ∧ (m : K) ≠ 0 ∧ (m : ZMod p) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Proofs.FrobeniusEndomorphism.<br/>TraceDeterminantOnTorsion"]
+    m2["FrobeniusEndomorphism"]
+    m3["KernelDegreeDivisibility"]
+    m4["EllipticCurves.FrobeniusEndomorphism.<br/>TraceDeterminantOnTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [FrobeniusEndomorphism.TraceDeterminantOnTorsion](TraceDeterminantOnTorsion.lean) · [EllipticCurve.FrobeniusEndomorphism](../../Definitions/EllipticCurve/FrobeniusEndomorphism.lean) · [FrobeniusEndomorphism.KernelDegreeDivisibility](../../Theorems/EllipticCurves/FrobeniusEndomorphism/KernelDegreeDivisibility.lean) · [FrobeniusEndomorphism.TraceDeterminantOnTorsion](../../Theorems/EllipticCurves/FrobeniusEndomorphism/TraceDeterminantOnTorsion.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 15 | [FrobeniusEndomorphism/CharacteristicEquation](CharacteristicEquation.lean) → [FrobeniusEndomorphism/CharacteristicEquationOnPoints](../../Theorems/EllipticCurves/FrobeniusEndomorphism/CharacteristicEquationOnPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

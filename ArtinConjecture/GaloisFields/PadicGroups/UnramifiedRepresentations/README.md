@@ -16,17 +16,45 @@ One exit from this directory is [CharacterExistence](CharacterExistence.lean), i
 
 [UnramifiedRepresentations/CharacterExistence](CharacterExistence.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterExistence.lean](CharacterExistence.lean#L32) at line 32
+## Statement of `transposeGL_mul₂`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.URep2.unramifiedCharactersExist_holds : ArtinGalois.AutomorphicHeckeAnalysis.URep2.UnramifiedCharactersExist := by
-~~~
+In this directory, [UnramifiedRepresentations.TransposeInverse](TransposeInverse.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Contragredient.lean](Contragredient.lean#L4) at line 4
+- $( x \thinspace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitPlace.uDualSt_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedFamilySplitPlace.UDualSt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{trG} \thinspace ( x \cdot y ) = \mathsf{trG} \thinspace y \cdot \mathsf{trG} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transposeGL_mul₂
+    (x y : GL (Fin n) R) :
+    trG (x * y) = trG y * trG x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symmetry"]
+    m1["TransposeInverse"]
+    m2["LocalFamily"]
+    m3["InvariantLinearForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SatakeIsomorphism.Symmetry](../../HeckeAlgebras/SatakeIsomorphism/Symmetry.lean) · [UnramifiedRepresentations.TransposeInverse](TransposeInverse.lean) · [UnramifiedFamilies.LocalFamily](../../Statements/UnramifiedFamilies/LocalFamily.lean) · [UnramifiedRepresentations.InvariantLinearForm](InvariantLinearForm.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [UnramifiedRepresentations/CharacterExistence](CharacterExistence.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitUnipotentFourier/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `E1l`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitWhittakerPointwiseAllFields_holds : ArtinGalois.EllipticWhittakerLocal.SplitWhittakerPointwiseAllFields := by
-~~~
+In this directory, [SplitUnipotentFourier.BlockForm](BlockForm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularChange.lean](TriangularChange.lean#L92) at line 92
+- $( i : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem low_mp {R r : ℕ} (a : QL.Tri r → Q.x.K) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{E1} \thinspace h \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace i ) ) . \mathsf{val} = i . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E1l
+    (i : Fin r) :
+    (E1 h (Sum.inl i)).val = i.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularChange"]
+    m1["BlockForm"]
+    m2["CompactSupport"]
+    m3["Continuity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SplitUnipotentFourier.TriangularChange](TriangularChange.lean) · [SplitUnipotentFourier.BlockForm](BlockForm.lean) · [SplitUnipotentFourier.CompactSupport](CompactSupport.lean) · [SplitLatticeAverageFubini.Continuity](../SplitLatticeAverageFubini/Continuity.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ColumnFourierInversion | 1 | [SplitUnipotentFourier/TriangularChange](TriangularChange.lean) → [ColumnFourierInversion/SelfDualMeasure](../ColumnFourierInversion/SelfDualMeasure.lean) |
 | ColumnMove | 1 | [SplitUnipotentFourier/TriangularChange](TriangularChange.lean) → [ColumnMove/ColumnUnipotent](../ColumnMove/ColumnUnipotent.lean) |
 | LFunctions | 1 | [SplitUnipotentFourier/TriangularChange](TriangularChange.lean) → [LocalUniqueness/SplitInvariance](../../LFunctions/LocalUniqueness/SplitInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [NumberFields
 
 [Chain/Part01](Part01.lean) → [Effective/LiftsAtScale](../../LiftsAtScale.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L73) at line 73
+## Statement of `_root_.AbcNumberFields.LiftsT.Large.invPowT_pos`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.one (a' : ℕ)
-~~~
+In this directory, [Chain.NumericalBounds](NumericalBounds.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L151) at line 151
+- $( c : \mathbb{N} )$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.two {j : ℕ} (hj : j < n) (a' : ℕ)
-~~~
+The conclusion is
+
+$$
+0 \lt s . \mathsf{ti} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AbcNumberFields.LiftsT.Large.invPowT_pos
+    (c : ℕ) :
+    0 < s.ti c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["NumericalBounds"]
+    m2["Sizes"]
+    m3["Scale"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lifts.Variables](../../../../Foundations/JetTheory/Lifts/Variables.lean) · [Chain.NumericalBounds](NumericalBounds.lean) · [Induction.Sizes](../../../../Foundations/JetTheory/Lifts/Induction/Sizes.lean) · [LiftsAtScale.Scale](../Scale.lean) · [Chain.Basic](Basic.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftsAtScale.lean | 3 | [Chain/Part01](Part01.lean) → [Effective/LiftsAtScale](../../LiftsAtScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

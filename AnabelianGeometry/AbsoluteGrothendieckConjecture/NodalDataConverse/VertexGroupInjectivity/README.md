@@ -16,17 +16,51 @@ One exit from this directory is [FiniteQuotientMaps](FiniteQuotientMaps.lean), i
 
 [VertexGroupInjectivity/FiniteQuotientMaps](FiniteQuotientMaps.lean) → [VertexGroupInjectivity/Main](../../ClosedProPNodal/VertexGroupInjectivity/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteQuotientMaps.lean](FiniteQuotientMaps.lean#L74) at line 74
+## Statement of `mem_cyclicClosure_of_conj_mem`
 
-~~~lean
-theorem exists_vertexHom_with_values_trivial_on_ker (hV : ProPVertexGroupsMarked p y α β) (hU : IsProPFundamentalGroup p y i t) {P : Type} [Group P] [Finite P] (hP : IsPGroup p P)
-~~~
+In this directory, [VertexGroupInjectivity.FlagGroupsMalnormal](FlagGroupsMalnormal.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedSubgroupsProjective.lean](ClosedSubgroupsProjective.lean#L79) at line 79
+- $( s : F )$
 
-~~~lean
-theorem projective_subgroup_of_freeProP (hP : ProP p F) (hF : IsFreeProP p (⊤ : Subgroup F)) (G : Subgroup F) : PuncturedLineInertia.Proj p G := by
-~~~
+- $\lbrace a \thinspace b : F \rbrace$
+
+- $( h : s \cdot a \cdot s^{-1} \in \mathsf{Cyc} \thinspace ( s \cdot b \cdot s^{-1} ) )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyclicClosure_of_conj_mem
+    (s : F)
+    {a b : F}
+    (h : s * a * s⁻¹ ∈ Cyc (s * b * s⁻¹)) :
+    a ∈ Cyc b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedEdges"]
+    m1["FlagGroupsMalnormal"]
+    m2["EdgeGroupClasses"]
+    m3["EdgeGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[VertexGroupInjectivity.FixedEdges](FixedEdges.lean) · [VertexGroupInjectivity.FlagGroupsMalnormal](FlagGroupsMalnormal.lean) · [VertexGroupInjectivity.EdgeGroupClasses](EdgeGroupClasses.lean) · [GraphOfGroups.EdgeGroups](../../ClosedProPNodal/GraphOfGroups/EdgeGroups.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProPNodal | 5 | [VertexGroupInjectivity/FiniteQuotientMaps](FiniteQuotientMaps.lean) → [VertexGroupInjectivity/Main](../../ClosedProPNodal/VertexGroupInjectivity/Main.lean) |
 | GraphFundamentalGroup.lean | 2 | [VertexGroupInjectivity/EdgeGroupClasses](EdgeGroupClasses.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
 | ClosedSurfaceLevels | 1 | [VertexGroupInjectivity/ClosedSubgroupsProjective](ClosedSubgroupsProjective.lean) → [Projectivity/InfiniteIndexProjective](../../ClosedSurfaceLevels/Projectivity/InfiniteIndexProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

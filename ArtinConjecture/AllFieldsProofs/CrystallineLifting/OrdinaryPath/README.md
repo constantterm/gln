@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [OrdinaryPath/Main](Main.lean) → [WeightChoice/PathConclusion](../../DeformationComponents/WeightChoice/PathConclusion.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `gap_h`
 
-~~~lean
-theorem join_main : ST.join (p := p) := by
-~~~
+In this directory, [OrdinaryPath.LargerFields](LargerFields.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentContainment.lean](ComponentContainment.lean#L137) at line 137
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem containsCompanionCrystallineReps_main {C : Const p} {w : ℕ} {𝒦 Ka Kb : PField p} [FiniteDimensional ℚ_[p] 𝒦] [FiniteDimensional ℚ_[p] Kb]
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace j : \mathsf{Fin} \thinspace ( 2 \cdot C . b + 1 ) , j . \mathsf{val} = i . \mathsf{val} + 1 \to C . h \thinspace j + 2 \le C . h \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap_h
+    (C : Const p) :
+    ∀ i j : Fin (2 * C.b + 1), j.val = i.val + 1 → C.h j + 2 ≤ C.h i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnbrokenRepresentations"]
+    m1["LargerFields"]
+    m2["ComponentConnects"]
+    m3["ComponentExists"]
+    m4["ComponentContainment"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryPath.UnbrokenRepresentations](UnbrokenRepresentations.lean) · [OrdinaryPath.LargerFields](LargerFields.lean) · [Components.ComponentConnects](../../DeformationComponents/Components/ComponentConnects.lean) · [Components.ComponentExists](../../DeformationComponents/Components/ComponentExists.lean) · [OrdinaryPath.ComponentContainment](ComponentContainment.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [OrdinaryPath/Main](Main.lean) → [WeightChoice/PathConclusion](../../DeformationComponents/WeightChoice/PathConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

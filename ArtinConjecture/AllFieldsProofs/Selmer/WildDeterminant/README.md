@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Selmer/Determina
 
 [WildDeterminant/Main](Main.lean) → [DeterminantLift/WildCharacterExtension](../DeterminantLift/WildCharacterExtension.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `isDeep`
 
-~~~lean
-theorem assemble {D : Setting p} {A : D.Cls} {S : D.K.Lev} (hSA : D.IsLevel A.set S) (hl : S.L1) (L : Dom E)
-~~~
+In this directory, [WildDeterminant.DeepLevel](DeepLevel.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassGroupExtension.lean](ClassGroupExtension.lean#L12) at line 12
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ext_cl {p : ℕ} [Fact p.Prime] {D : Setting p} {S : D.K.Lev} (hS : S.L1) (hd : S.IsDeep)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace D : \mathsf{Setting} \thinspace p \rbrace$
+
+- $\lbrace A : D . \mathsf{Cls} \rbrace$
+
+- $\lbrace S : D . K . \mathsf{Lev} \rbrace$
+
+- $( \mathsf{hSA} : D . \mathsf{IsLevel} \thinspace A . \mathsf{set} \thinspace S )$
+
+The conclusion is
+
+$$
+S . \mathsf{IsDeep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDeep
+    {p : ℕ}
+    [Fact p.Prime]
+    {D : Setting p}
+    {A : D.Cls}
+    {S : D.K.Lev}
+    (hSA : D.IsLevel A.set S) :
+    S.IsDeep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DeepLevel"]
+    m2["Main"]
+    m3["Jacobian"]
+    m4["WildCharacterExtension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [WildDeterminant.DeepLevel](DeepLevel.lean) · [WildDeterminant.Main](Main.lean) · [VersalDeformation.Jacobian](../../RankInduction/VersalDeformation/Jacobian.lean) · [DeterminantLift.WildCharacterExtension](../DeterminantLift/WildCharacterExtension.lean)
 
 ## Files here
 
@@ -61,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantLift | 1 | [WildDeterminant/Main](Main.lean) → [DeterminantLift/WildCharacterExtension](../DeterminantLift/WildCharacterExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

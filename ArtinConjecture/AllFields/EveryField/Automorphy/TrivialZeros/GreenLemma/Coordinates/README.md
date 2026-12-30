@@ -16,17 +16,57 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Triv
 
 [Coordinates/Evaluation](Evaluation.lean) → [MeasureRatio/FractionValues](../../MeasureRatio/FractionValues.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L167) at line 167
+## Statement of `isUnit_inW_iff_ne_zero`
 
-~~~lean
-theorem good_smul {a a'} (h : c.IsGood 𝔈 a a') (x : 𝕆 N.Λ) {y : 𝕆 N.Λ} (n : P.ι y ≠ 0) : c.IsGood 𝔈 (algebraMap _ _ x * a) (algebraMap _ _ y * a') := by
-~~~
+In this directory, [Coordinates.Evaluation](Evaluation.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L115) at line 115
+- $\lbrace E : \mathsf{Scal} \thinspace O \rbrace$
 
-~~~lean
-theorem Thick.two {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {E : L.Edge p G} (F : Frames f 1 e) {φ : An.Two E Λ →+* An.Two E B} {ψ : An.Two E B →+* An.Two E Λ}
-~~~
+- $\lbrace R : \mathbf{N1} \thinspace E . \kappa \rbrace$
+
+- $( a )$
+
+Here $\mathbf{N1}$ denotes `ArtinLocalAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{GenericTwists} . \mathsf{inW} \thinspace R \thinspace a ) \leftrightarrow a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_inW_iff_ne_zero
+    {E : Scal O}
+    {R : ArtinLocalAlgebra E.κ}
+    (a) :
+    IsUnit (GenericTwists.inW R a) ↔ a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Evaluation"]
+    m2["LinearForms"]
+    m3["ZariskiDensity"]
+    m4["FractionValues"]
+    m5["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Coordinates.BaseChange](BaseChange.lean) · [Coordinates.Evaluation](Evaluation.lean) · [Coordinates.LinearForms](LinearForms.lean) · [Coordinates.ZariskiDensity](ZariskiDensity.lean) · [MeasureRatio.FractionValues](../../MeasureRatio/FractionValues.lean) · [GreenLemma.Coordinates](../Coordinates.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates.lean | 2 | [Coordinates/Evaluation](Evaluation.lean) → [GreenLemma/Coordinates](../Coordinates.lean) |
 | MeasureRatio | 2 | [Coordinates/Evaluation](Evaluation.lean) → [MeasureRatio/FractionValues](../../MeasureRatio/FractionValues.lean) |
 | SectionsCocycles.lean | 1 | [Coordinates/BaseChange](BaseChange.lean) → [GreenLemma/SectionsCocycles](../SectionsCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Conjugation/ConjugateCharacters](Conjugation/Co
 
 [Conjugation/ConjugateCharacters](Conjugation/ConjugateCharacters.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation/ConjugateCharacters.lean](Conjugation/ConjugateCharacters.lean#L34) at line 34
+## Statement of `card_blk`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this subtree, [HeckeOperators.CosetCount](HeckeOperators/CosetCount.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation/ConjugateClass.lean](Conjugation/ConjugateClass.lean#L12) at line 12
+- $( n \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem main : SatakeUniqueness.SatakeParametersUnique₂ → ConjugateIsCuspForm → ConjugateSatakeParameters → ConjugationMapsClassToClass := by
-~~~
+- $( \mathsf{hi} : i \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{Blk} \thinspace n \thinspace i ) = i \cdot ( n - i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    (n i : ℕ)
+    (hi : i ≤ n) :
+    Nat.card (Blk n i) = i * (n - i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriHeckeOperators"]
+    m1["CosetCount"]
+    m2["Part05"]
+    m3["Columns"]
+    m4["OperatorProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriForms.IwahoriHeckeOperators](../../IwahoriForms/IwahoriHeckeOperators.lean) · [HeckeOperators.CosetCount](HeckeOperators/CosetCount.lean) · [FourierCoefficients.Part05](../MirabolicExpansion/FourierCoefficients/Part05.lean) · [SupportCutting.Columns](../LocalZetaFunction/SupportCutting/Columns.lean) · [IwahoriVectors.OperatorProduct](../GammaMultiplicativity/IwahoriVectors/OperatorProduct.lean)
 
 ## Subdirectories
 
@@ -70,5 +103,3 @@ theorem main : SatakeUniqueness.SatakeParametersUnique₂ → ConjugateIsCuspFor
 | TemperedEverywhere | 4 | [HeckeOperators/OpenStabiliser](HeckeOperators/OpenStabiliser.lean) → [IwahoriVectors/Main](../TemperedEverywhere/IwahoriVectors/Main.lean) |
 | ArchimedeanConverse | 3 | [Twists/TwistedForm](Twists/TwistedForm.lean) → [CuspidalSubspaces/Cuspidality](../ArchimedeanConverse/CuspidalSubspaces/Cuspidality.lean) |
 | GammaMultiplicativity | 3 | [HeckeOperators/CosetCount](HeckeOperators/CosetCount.lean) → [IwahoriVectors/OperatorProduct](../GammaMultiplicativity/IwahoriVectors/OperatorProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Com
 
 [XiRegularPoints/Basic](Basic.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L33) at line 33
+## Statement of `IsPos.isForm_iff`
 
-~~~lean
-theorem regular_base [IsCNL Λ] [IsCNL A] [IsLocalRing A'] [PComplete p Λ] [Algebra Λ Λ'] [IsCNL Λ'] [PComplete p Λ'] {f : Λ →+* A} {r : MatRep K.fixingSubgroup ι Λ} (h : AtEdge f r)
-~~~
+In a related module on the import path, [MainConjecture.Position](../../../AllFields/EveryField/MainConjecture/Position.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualRowsTransfer.lean](DualRowsTransfer.lean#L69) at line 69
+- $( k : \mathsf{IsPos} \thinspace t \thinspace j \thinspace f \thinspace r \thinspace c )$
 
-~~~lean
-theorem on_map (hp : (p : Λ) ∈ maximalIdeal Λ) (c : r.Cont Λ) (φ₀ : ℤ_[p] →+* Λ) {f : Λ →+* A} (h : Regular f r fun g => φ₀ (fixingCyclotomicCharacter g))
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $( h : \mathsf{AtEdge} \thinspace f \thinspace r )$
+
+The conclusion is
+
+$$
+\mathsf{IsForm} \thinspace t \thinspace j \thinspace f \thinspace r \thinspace d \leftrightarrow \mathsf{Spanned} \thinspace f \thinspace r \thinspace c \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPos.isForm_iff
+    (k : IsPos t j f r c)
+    (hp : p ≠ 2)
+    (h : AtEdge f r) :
+    IsForm t j f r d ↔ Spanned f r c d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Position"]
+    m1["Basic"]
+    m2["GlobalTwistDefs"]
+    m3["PointsAndMoments"]
+    m4["Retractions"]
+    m5["CharacterPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[MainConjecture.Position](../../../AllFields/EveryField/MainConjecture/Position.lean) · [XiRegularPoints.Basic](Basic.lean) · [Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [Monodromy.PointsAndMoments](../../../AllFields/Monodromy/PointsAndMoments.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) · [Monodromy.CharacterPoints](../../../AllFields/Monodromy/CharacterPoints.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [XiRegularPoints/Basic](Basic.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

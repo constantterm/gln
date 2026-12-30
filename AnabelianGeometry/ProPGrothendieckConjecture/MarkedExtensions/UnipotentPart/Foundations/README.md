@@ -16,17 +16,51 @@ One exit from this directory is [Minimum](Minimum.lean), imported by [UnipotentP
 
 [Foundations/Minimum](Minimum.lean) → [Assembly/Average](../Assembly/Average.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Minimum.lean](Minimum.lean#L113) at line 113
+## Statement of `ker_stable_under_action`
 
-~~~lean
-theorem df_holds : GeometricDeterminantsFinite := by
-~~~
+In this directory, [Foundations.ContinuousExtension](ContinuousExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletenessRoot.lean](CompletenessRoot.lean#L148) at line 148
+- $( n : W . G . \mathsf{Normal} )$
 
-~~~lean
-theorem dn_of (r0 : ProPGrothendieck.MarkedExtensions₂.B.R0) (ev : ProPGrothendieck.MarkedExtensions₂.B.SubstitutionsAndPoints) : ProPGrothendieck.MarkedExtensions₂.B.TorsionPointsDense := by
-~~~
+- $( e \thinspace x )$
+
+- $( h : L . l \thinspace x = 1 )$
+
+The conclusion is
+
+$$
+L . l \thinspace ( L . \kappa \thinspace e \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_stable_under_action
+    (n : W.G.Normal)
+    (e x)
+    (h : L.l x = 1) :
+    L.l (L.κ e x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitExtension"]
+    m1["ContinuousExtension"]
+    m2["RelationRow"]
+    m3["Translation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cocycles.SplitExtension](../Cocycles/SplitExtension.lean) · [Foundations.ContinuousExtension](ContinuousExtension.lean) · [Cocycles.RelationRow](../Cocycles/RelationRow.lean) · [Determinant.Translation](../Determinant/Translation.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 2 | [Foundations/Minimum](Minimum.lean) → [Lemmas/Part04](../../../IrreducibleLayers/IrreducibleLayer/Lemmas/Part04.lean) |
 | Determinant | 1 | [Foundations/WeakContinuity](WeakContinuity.lean) → [Determinant/FiniteDeterminant](../Determinant/FiniteDeterminant.lean) |
 | FrobeniusLifts | 1 | [Foundations/WeakContinuity](WeakContinuity.lean) → [StableSubspace/HomomorphismExtension](../../FrobeniusLifts/StableSubspace/HomomorphismExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

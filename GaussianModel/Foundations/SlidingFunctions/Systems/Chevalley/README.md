@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Chevalley/Main](Main.lean) → [Systems/Products](../Products.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `card_eq`
 
-~~~lean
-theorem semisimple {G : Type} [Group G] {n : ℕ} (π : G →* Matrix (Fin n) (Fin n) ℂ)
-~~~
+In this directory, [Chevalley.Corlette](Corlette.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mostow.lean](Mostow.lean#L7) at line 7
+- $\lbrace A : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem mostow {G : Type} [Group G] {n : ℕ} (ρ : G →* Matrix (Fin n) (Fin n) ℂ) (h : IsSemisimple ρ) :
-~~~
+- $( b : \mathsf{Function} . \mathsf{Bijective} \thinspace A . \mathsf{mulVec} )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace \kappa = \mathsf{Fintype} . \mathsf{card} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_eq
+    {A : Matrix ι κ ℂ}
+    (b : Function.Bijective A.mulVec) :
+    Fintype.card κ = Fintype.card ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedConjugate"]
+    m1["Corlette"]
+    m2["Main"]
+    m3["Products"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Chevalley.BalancedConjugate](BalancedConjugate.lean) · [Chevalley.Corlette](Corlette.lean) · [Chevalley.Main](Main.lean) · [Systems.Products](../Products.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [Chevalley/Main](Main.lean) → [AbelianVarieties/ChevalleyTensorProducts](../../../../../Motives/AbelianVarieties/ChevalleyTensorProducts.lean) |
 | Products.lean | 1 | [Chevalley/Main](Main.lean) → [Systems/Products](../Products.lean) |
 | SatoTate | 1 | [Chevalley/Mostow](Mostow.lean) → [SatoTate/Kernel](../../SatoTate/Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [Germ](Germ.lean), imported by [AbsoluteGenusZer
 
 [Correspondences/Germ](Germ.lean) → [CoveringCorrespondences/BasisSurjection](../BasisSurjection.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Germ.lean](Germ.lean#L60) at line 60
+## Statement of `exists_conj_of_mapsTo`
 
-~~~lean
-theorem j1_le (ge : GermsNatural) (cv : Cv C ∅) {X} (cx : Cv X ∅) (h : C ≤ X) {x} (m : x ∈ GermSpanOfClasses p C) : x ∈ GermSpanOfClasses p X := by
-~~~
+In this directory, [Correspondences.Germ](Germ.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarExtension.lean](ScalarExtension.lean#L70) at line 70
+- $\lbrace C^{\prime} : \mathbf{N1} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace F \rbrace$
 
-~~~lean
-theorem j1_in {C : IntermediateField (Qb p) F} {a : RingAut F} {l l' : Ge C → ℂ_[p]} (h : ∀ x y, l' (x * y) = l' x + l' y) (w : Ge C) (e : CarriesFunctionTo a l l') : CarriesFunctionTo ((liftTrivialOnCo…
-~~~
+- $( a : \mathsf{RingAut} \thinspace F )$
+
+- $( h : \forall z \in C , a \thinspace z \in C^{\prime} )$
+
+- $( v : \mathsf{Ge} \thinspace C^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Ge} \thinspace C , \forall z , v . 1 \thinspace ( a \thinspace z ) = a \thinspace ( u . 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj_of_mapsTo
+    {C' : IntermediateField (Qb p) F}
+    (a : RingAut F)
+    (h : ∀ z ∈ C, a z ∈ C')
+    (v : Ge C') :
+    ∃ u : Ge C, ∀ z, v.1 (a z) = a (u.1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantMapsToImages"]
+    m1["Germ"]
+    m2["GroupGenus"]
+    m3["SmallAdditiveMap"]
+    m4["CorrespondenceParts"]
+    m5["BasisSurjection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Correspondences.EquivariantMapsToImages](EquivariantMapsToImages.lean) · [Correspondences.Germ](Germ.lean) · [AbsoluteGenusZero.GroupGenus](../../GroupGenus.lean) · [AbsoluteGenusZero.SmallAdditiveMap](../../SmallAdditiveMap.lean) · [Correspondences.CorrespondenceParts](CorrespondenceParts.lean) · [CoveringCorrespondences.BasisSurjection](../BasisSurjection.lean)
 
 ## Files here
 
@@ -64,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupAction.lean | 1 | [Correspondences/Germ](Germ.lean) → [CoveringCorrespondences/CurveGroupAction](../CurveGroupAction.lean) |
 | Curves | 1 | [Correspondences/ScalarExtension](ScalarExtension.lean) → [Part08/Part04](../../../Curves/Part08/Part04.lean) |
 | LemmasTwo | 1 | [Correspondences/Main](Main.lean) → [Lemmas/Part05](../../../LemmasTwo/Part25/Lemmas/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Points/Basic](Points/Basic.lean), imported by [
 
 [Points/Basic](Points/Basic.lean) → [Model/FixingAdeles](../Model/FixingAdeles.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/Basic.lean](Points/Basic.lean#L190) at line 190
+## Statement of `mem_ofNorm`
 
-~~~lean
-theorem exists_regular_point {s g B} (k : s = ∅ ∨ s = {column} ∧ B = 1) (f : g ∈ fits s) : ∃ d c, ∀ (p : Pattern L D) γ t, p.Regular (family W s g B γ t) d c :=
-~~~
+In this subtree, [Heights.Mertens](Heights/Mertens.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarPoints/CoordinateSymmetries.lean](FarPoints/CoordinateSymmetries.lean#L143) at line 143
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem tendsToType_cmValue : TendsToType (C.genericAt x) (fun _ => C.farLegs.emb.invOn) (fun g (q : NeutralPattern O × CM.Label) => C.cmValue x q.1 (g * q.2.1, q.2.2))
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{ofNorm} \thinspace M \thinspace p \leftrightarrow \mathsf{pnorm} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ofNorm
+    {v} :
+    v ∈ ofNorm M p ↔ pnorm v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionsAtInfinity"]
+    m1["Mertens"]
+    m2["Defs"]
+    m3["PrimeSums"]
+    m4["SharpHeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Heights.ReductionsAtInfinity](Heights/ReductionsAtInfinity.lean) · [Heights.Mertens](Heights/Mertens.lean) · [Hecke.Defs](../../Foundations/Hecke/Defs.lean) · [Lattices.PrimeSums](../../RankTwo/Lattices/PrimeSums.lean) · [Points.SharpHeight](Heights/Points/SharpHeight.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sheets | 5 | [Legs/WeilGroups](WeilGroups.lean) → [GaloisClosure/FrobeniusClassWeil](../Sheets/GaloisClosure/FrobeniusClassWeil.lean) |
 | Model | 4 | [Legs/Main](Main.lean) → [Model/FixingAdeles](../Model/FixingAdeles.lean) |
 | Crossing | 3 | [Points/DenseNeighbours](Points/DenseNeighbours.lean) → [Fibres/DegreeOnePrimes](../Crossing/Fibres/DegreeOnePrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

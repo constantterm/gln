@@ -16,17 +16,51 @@ One exit from this directory is [Cochain](Cochain.lean), imported by [Zeta/Mixed
 
 [EisensteinKronecker/Cochain](Cochain.lean) → [MixedLevelCochains/Level](../MixedLevelCochains/Level.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cochain.lean](Cochain.lean#L13) at line 13
+## Statement of `loc_exact`
 
-~~~lean
-theorem exists_cochain : ∃ (c : ℕ) (s : ℤˣ), ∀ N, ∃ C : ℝ, ∀ (G Y D : Type) [CommGroup G] [Fintype Y] [MulAction G Y] [AddCommGroup D]
-~~~
+In this directory, [EisensteinKronecker.Exactness](Exactness.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Staircases/Alternating.lean](Staircases/Alternating.lean#L149) at line 149
+- $( \mathsf{hr} : r + 1 \lt d )$
 
-~~~lean
-theorem double [IsAddTorsionFree V] [DistribMulAction G D] [Module.Projective ℤ D] (dd : ∀ v, d (d v) = 0) (dL : ∀ g v, d (L g v) = L g (d v))
-~~~
+- $( \mathsf{hc} : c \in \mathsf{loc} \thinspace X \thinspace N \thinspace y \thinspace ( r + 1 ) )$
+
+- $( h : \mathsf{dC} \thinspace c = 0 )$
+
+The conclusion is
+
+$$
+\exists b \in \mathsf{loc} \thinspace X \thinspace N \thinspace y \thinspace r , \mathsf{dC} \thinspace b = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_exact
+    (hr : r + 1 < d)
+    (hc : c ∈ loc X N y (r + 1))
+    (h : dC c = 0) :
+    ∃ b ∈ loc X N y r, dC b = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Global"]
+    m1["Exactness"]
+    m2["Cocycle"]
+    m3["Kuhn"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalCohomology.Global](LocalCohomology/Global.lean) · [EisensteinKronecker.Exactness](Exactness.lean) · [CocycleValues.Cocycle](CocycleValues/Cocycle.lean) · [CocycleValues.Kuhn](CocycleValues/Kuhn.lean)
 
 ## Subdirectories
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MixedLevelCochains | 2 | [EisensteinKronecker/Cochain](Cochain.lean) → [MixedLevelCochains/Level](../MixedLevelCochains/Level.lean) |
 | LinearMethod | 1 | [Staircases/Alternating](Staircases/Alternating.lean) → [AcyclicCarriers/Homotopy](../../../LinearMethod/ZetaOperator/AcyclicCarriers/Homotopy.lean) |
 | ZetaCocycles | 1 | [Evaluation/Connection](Evaluation/Connection.lean) → [Uniformisation/Eigenfunctions](../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/Uniformisation/Eigenfunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

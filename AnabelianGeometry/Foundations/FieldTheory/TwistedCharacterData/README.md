@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [TwistedCharacterData/Main](Main.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `atMostOne`
 
-~~~lean
-theorem freeP2_holds : FreeP2 := by
-~~~
+In this directory, [TwistedCharacterData.ExceptionalConstants](ExceptionalConstants.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rationality.lean](Rationality.lean#L93) at line 93
+- $\lbrace D : \mathsf{FreeP2Datum} \rbrace$
 
-~~~lean
-theorem freeRat_holds : FreeRat := by
-~~~
+- $( P : D . \mathsf{k0} \to \mathsf{Prop} )$
+
+- $( \mathsf{hP} : \forall e \thinspace e^{\prime} , P \thinspace e \to P \thinspace e^{\prime} \to e = e^{\prime} )$
+
+The conclusion is
+
+$$
+\exists b , \forall e , P \thinspace e \to e = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem atMostOne
+    {D : FreeP2Datum}
+    (P : D.k0 → Prop)
+    (hP : ∀ e e', P e → P e' → e = e') :
+    ∃ b, ∀ e, P e → e = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistComposition"]
+    m1["ExceptionalConstants"]
+    m2["TwistUniqueness"]
+    m3["Operations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TwistedCharacterData.TwistComposition](TwistComposition.lean) · [TwistedCharacterData.ExceptionalConstants](ExceptionalConstants.lean) · [TwistedCharacterData.TwistUniqueness](TwistUniqueness.lean) · [TwistedCharacterData.Operations](Operations.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 2 | [TwistedCharacterData/Rationality](Rationality.lean) → [FrobeniusNormalization/FrobeniusPower](../../GaloisCohomology/FrobeniusNormalization/FrobeniusPower.lean) |
 | Assembly | 1 | [TwistedCharacterData/Main](Main.lean) → [FunctionFieldHomomorphisms/Part01](../../Assembly/FunctionFieldHomomorphisms/Part01.lean) |
 | FundamentalGroups | 1 | [TwistedCharacterData/Rationality](Rationality.lean) → [ConstantMapUniqueness/FrobeniusPowerLevels](../../FundamentalGroups/ConstantMapUniqueness/FrobeniusPowerLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

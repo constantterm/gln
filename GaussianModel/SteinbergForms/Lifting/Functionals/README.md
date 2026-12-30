@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Crossing/Stokes/
 
 [Functionals/Main](Main.lean) → [Stokes/Defs](../../Crossing/Stokes/Defs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L223) at line 223
+## Statement of `NearIso.regular`
 
-~~~lean
-theorem total_empty [IsEmpty ι] {C : LenCat ℚ} (N : (prod Y).Mod C) : total γ N.ranks = len (N.obj 0) := by
-~~~
+In this directory, [Functionals.TorsionModules](TorsionModules.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalProperties.lean](FunctionalProperties.lean#L83) at line 83
+- $( h : \mathsf{NearIso} \thinspace e \thinspace u )$
 
-~~~lean
-theorem comap (ι' κ' : Type) [Fintype κ'] [DecidableEq κ'] (n' m : ℕ) (d : (κ → ℕ) →+ κ' → ℕ) : ∃ V : ℕ, ∀ {A : Nets κ n} {S : ι → A.Parts} {ν}
-~~~
+The conclusion is
+
+$$
+\mathsf{Regular} \thinspace e \thinspace M \leftrightarrow \mathsf{Regular} \thinspace e \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NearIso.regular
+    (h : NearIso e u) :
+    Regular e M ↔ Regular e N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TorsionModules"]
+    m2["ApproximateExactness"]
+    m3["NearlyAdditiveFunctions"]
+    m4["SplittingFactors"]
+    m5["SummandModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functionals.Defs](Defs.lean) · [Functionals.TorsionModules](TorsionModules.lean) · [Koszul.ApproximateExactness](../Koszul/ApproximateExactness.lean) · [Functionals.NearlyAdditiveFunctions](NearlyAdditiveFunctions.lean) · [Functionals.SplittingFactors](SplittingFactors.lean) · [AbsoluteField.SummandModules](../AbsoluteField/SummandModules.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteField | 4 | [Functionals/Main](Main.lean) → [AbsoluteField/LiftedFactors](../AbsoluteField/LiftedFactors.lean) |
 | Crossing | 3 | [Functionals/Main](Main.lean) → [Stokes/Defs](../../Crossing/Stokes/Defs.lean) |
 | Toric | 1 | [Functionals/RoundingHypotheses](RoundingHypotheses.lean) → [Toric/RegularPieces](../Toric/RegularPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

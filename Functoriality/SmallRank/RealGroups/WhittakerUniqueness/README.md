@@ -16,17 +16,48 @@ One exit from this directory is [BigCell](BigCell.lean), imported by [Automorphi
 
 [WhittakerUniqueness/BigCell](BigCell.lean) → [StrongMultiplicityOne/Main](../../AutomorphicForms/StrongMultiplicityOne/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BigCell.lean](BigCell.lean#L1226) at line 1226
+## Statement of `off_t`
 
-~~~lean
-theorem uniq (hP : IsBoundedIntertwiner P) (hP' : IsBoundedIntertwiner P') (l : ∀ a, IsContinuousCompactSupport₂ a → ∀ u, M.InUnipotentRadical u → P (fun g => a (u * g)) = M.χ u • P a)
-~~~
+In this directory, [WhittakerUniqueness.BigCell](BigCell.lean#L1034) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Intertwiners.lean](Intertwiners.lean#L937) at line 937
+- $\lbrace K \rbrace$
 
-~~~lean
-theorem gm_der (h : Uni u) {Y : Mx n} (hY : ∀ i j : Fin n, Y i j ≠ 0 → (i : ℕ) = j + 1) {a0 a1 : Fin n}
-~~~
+- $( h : \forall g \notin K , f \thinspace g = 0 )$
+
+The conclusion is
+
+$$
+\forall g \notin M . t \thinspace^{\prime \prime} \thinspace K , f \thinspace ( M . t \thinspace g ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_t
+    {K}
+    (h : ∀ g ∉ K, f g = 0) :
+    ∀ g ∉ M.t '' K, f (M.t g) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Intertwiners"]
+    m1["BigCell"]
+    m2["CompactQuotient"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerUniqueness.Intertwiners](Intertwiners.lean) · [WhittakerUniqueness.BigCell](BigCell.lean) · [AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [StrongMultiplicityOne.Main](../../AutomorphicForms/StrongMultiplicityOne/Main.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [WhittakerUniqueness/BigCell](BigCell.lean) → [StrongMultiplicityOne/Main](../../AutomorphicForms/StrongMultiplicityOne/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

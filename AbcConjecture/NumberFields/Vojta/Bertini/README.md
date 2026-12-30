@@ -16,17 +16,53 @@ One exit from this directory is [DerivationExtensionality](DerivationExtensional
 
 [Bertini/DerivationExtensionality](DerivationExtensionality.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivationExtensionality.lean](DerivationExtensionality.lean#L34) at line 34
+## Statement of `exists_valuationSubring`
 
-~~~lean
-theorem derivationExt : DerivationExt := by
-~~~
+In this directory, [Bertini.Normalisation](Normalisation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscretePole.lean](DiscretePole.lean#L193) at line 193
+- $\lbrace P : \mathsf{Subring} \thinspace K \rbrace$
 
-~~~lean
-theorem discretePole : DiscretePole := by
-~~~
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : \neg \mathsf{IsIntegral} \thinspace P \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists O : \mathbf{N1} \thinspace K , P \le O . \mathsf{toSubring} \land x \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring
+    {P : Subring K}
+    {x : K}
+    (hx : ¬ IsIntegral P x) :
+    ∃ O : ValuationSubring K, P ≤ O.toSubring ∧ x ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Normalisation"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Bertini.Statement](Statement.lean) · [Bertini.Normalisation](Normalisation.lean) · [Bertini.Main](Main.lean) · [AlgebraicPoints.Assembly](../../AlgebraicPoints/Assembly.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogarithmicDerivations | 1 | [Bertini/Statement](Statement.lean) → [LogarithmicDerivations/Statement](../LogarithmicDerivations/Statement.lean) |
 | SharpDiscriminant | 1 | [Bertini/Statement](Statement.lean) → [Ultralimit/Statement](../SharpDiscriminant/Ultralimit/Statement.lean) |
 | TripleExponential | 1 | [Bertini/Statement](Statement.lean) → [TripleExponential/NormalFields](../TripleExponential/NormalFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

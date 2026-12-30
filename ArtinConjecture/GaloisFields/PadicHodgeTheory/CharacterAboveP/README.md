@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [CharacterAboveP/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `eq_one_of_tr`
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterUnramifiedAtP.n_join_holds : ArtinGalois.Fam.CharacterUnramifiedAtP.N_join := by
-~~~
+In this directory, [CharacterAboveP.CrystallineUnramified](CrystallineUnramified.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallUnits.lean](SmallUnits.lean#L12) at line 12
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterUnramifiedAtP.smallUnits_holds : ArtinGalois.Fam.CharacterUnramifiedAtP.SmallUnits := by
-~~~
+- $( h : M . \mathsf{trace} = 1 )$
+
+The conclusion is
+
+$$
+M = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_tr
+    {M : Matrix (Fin 1) (Fin 1) ℂ}
+    (h : M.trace = 1) :
+    M = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CrystallineUnramified"]
+    m2["HodgeTateWeights"]
+    m3["WittIdempotents"]
+    m4["Crystalline"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterAboveP.Statement](Statement.lean) · [CharacterAboveP.CrystallineUnramified](CrystallineUnramified.lean) · [AdmissibleRepresentations.HodgeTateWeights](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/HodgeTateWeights.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [CharacterAboveP.Crystalline](Crystalline.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [CharacterAboveP/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | ClassFieldTheory | 1 | [CharacterAboveP/Statement](Statement.lean) → [SmallPlaceValues/Statement](../../ClassFieldTheory/SmallPlaceValues/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

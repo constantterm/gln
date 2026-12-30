@@ -16,11 +16,57 @@ One exit from this directory is [Defs](Defs.lean), imported by [Valuations/Frobe
 
 [AffineCurves/Defs](Defs.lean) → [FrobeniusElements/ConstantCount](../../Valuations/FrobeniusElements/ConstantCount.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `mem_act`
 
-~~~lean
-structure Cv (K : Type) [Field K] where
-~~~
+In a related module on the import path, [Powers.CoprimePart](../../Algebra/Powers/CoprimePart.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{HE} . \mathsf{act} \thinspace \sigma \thinspace w \leftrightarrow \sigma^{-1} \thinspace a \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act
+    (σ : HE.GK K)
+    (w : ValuationSubring (HE.Cl K))
+    (a : HE.Cl K) :
+    a ∈ HE.act σ w ↔ σ⁻¹ a ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CoprimePart"]
+    m2["Gauss"]
+    m3["Hypotheses"]
+    m4["ConstantCount"]
+    m5["InertiaStatements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[AffineCurves.Defs](Defs.lean) · [Powers.CoprimePart](../../Algebra/Powers/CoprimePart.lean) · [CharacterSums.Gauss](../../LFunctions/CharacterSums/Gauss.lean) · [Tripod.Hypotheses](../../Statements/Tripod/Hypotheses.lean) · [FrobeniusElements.ConstantCount](../../Valuations/FrobeniusElements/ConstantCount.lean) · [Cusps.InertiaStatements](../../FundamentalGroups/Cusps/InertiaStatements.lean)
 
 ## Files here
 
@@ -50,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 2 | [AffineCurves/Defs](Defs.lean) → [ConstantExtension/Main02](../ConstantExtension/Main02.lean) |
 | LFunctions | 2 | [AffineCurves/Defs](Defs.lean) → [CharacterSums/ExactRoots](../../LFunctions/CharacterSums/ExactRoots.lean) |
 | Algebra | 1 | [AffineCurves/Defs](Defs.lean) → [Powers/CoprimePart](../../Algebra/Powers/CoprimePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

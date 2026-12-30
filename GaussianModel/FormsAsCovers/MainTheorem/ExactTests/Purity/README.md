@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [Purity/Main](Main.lean) → [ExactTests/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `exp_le_nine`
 
-~~~lean
-theorem Stock.purity (h : Stock κ m q z V W ζ t l F Z τ Z' V' π) (ν : Series n m F.z (W ∘ down) (point (V ∘ down) coord) π (origin ∘ down)) {Z₀} (base : IsPureBase z V Z₀)
-~~~
+In this directory, [Purity.UnitSlope](UnitSlope.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchHeights.lean](PatchHeights.lean#L44) at line 44
+- $( h : a \le 2 )$
 
-~~~lean
-theorem TubeFamily.IsBand.series (band : A.IsBand o ψ V) (h : True.IsFamily pr) (pε : 0 < ε) (wide : A.IsWide) (height : A.HasHeight) (f) :
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace a \le 9
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_le_nine
+    (h : a ≤ 2) :
+    exp a ≤ 9
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BallMass"]
+    m1["UnitSlope"]
+    m2["ThetaUnit"]
+    m3["UnitPole"]
+    m4["DivisorBound"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Poles.BallMass](../../../FormsAtInfinity/Poles/BallMass.lean) · [Purity.UnitSlope](UnitSlope.lean) · [Purity.ThetaUnit](ThetaUnit.lean) · [Poles.UnitPole](../../../FormsAtInfinity/Poles/UnitPole.lean) · [Purity.DivisorBound](DivisorBound.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 3 | [Purity/Defs](Defs.lean) → [GlobalPolarisation/GreenPolynomial](../../FarBound/LongSheaves/GlobalPolarisation/GreenPolynomial.lean) |
 | Main.lean | 3 | [Purity/Main](Main.lean) → [ExactTests/Main](../Main.lean) |
 | AnalysisAtInfinity.lean | 2 | [Purity/Defs](Defs.lean) → [ExactTests/AnalysisAtInfinity](../AnalysisAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

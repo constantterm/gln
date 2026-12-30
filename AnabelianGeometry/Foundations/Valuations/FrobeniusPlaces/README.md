@@ -16,17 +16,50 @@ One exit from this directory is [Chebotarev](Chebotarev.lean), imported by [Fund
 
 [FrobeniusPlaces/Chebotarev](Chebotarev.lean) → [FrobeniusUniqueness/FrobeniusDensity](../../FundamentalGroups/FrobeniusUniqueness/FrobeniusDensity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chebotarev.lean](Chebotarev.lean#L18) at line 18
+## Statement of `act_eq_iff`
 
-~~~lean
-theorem exists_place_frobenius_agreeing_of_chebotarev (p : ℕ) (hp : p.Prime) {ka : Type} [Field ka] [Finite ka] [CharP ka p] [Algebra ka K]
-~~~
+In this directory, [FrobeniusPlaces.FiniteFieldEndomorphisms](FiniteFieldEndomorphisms.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniquenessAtGoodPlaces.lean](UniquenessAtGoodPlaces.lean#L72) at line 72
+- $( g : \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem uniq (x : (T ≃ₐ[K] T) → T) (hx : ∀ τ, τ ≠ 1 → τ (x τ) ≠ x τ) (u : ValuationSubring (Cl K))
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace g \thinspace u = u \leftrightarrow \forall a , g \thinspace a \in u \leftrightarrow a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_eq_iff
+    (g : GK K)
+    (u : ValuationSubring (Cl K)) :
+    act g u = u ↔ ∀ a, g a ∈ u ↔ a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Datum"]
+    m1["FiniteFieldEndomorphisms"]
+    m2["FrobeniusIterates"]
+    m3["DecompositionResidue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisHomomorphism.Datum](../../FieldTheory/GaloisHomomorphism/Datum.lean) · [FrobeniusPlaces.FiniteFieldEndomorphisms](FiniteFieldEndomorphisms.lean) · [FrobeniusPlaces.FrobeniusIterates](FrobeniusIterates.lean) · [FrobeniusPlaces.DecompositionResidue](DecompositionResidue.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [FrobeniusPlaces/Chebotarev](Chebotarev.lean) → [FrobeniusUniqueness/FrobeniusDensity](../../FundamentalGroups/FrobeniusUniqueness/FrobeniusDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ProportionalRanks](ProportionalRanks.lean), imp
 
 [Matrices/ProportionalRanks](ProportionalRanks.lean) → [Rounding/DeepTermRounding](../Rounding/DeepTermRounding.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ProportionalRanks.lean](ProportionalRanks.lean#L72) at line 72
+## Statement of `power_fin`
 
-~~~lean
-theorem koszul (x : Tracks V M Ω n ε 𝒮) (one : 1 ≤ n) (ε0 : 0 ≤ ε) (δ0 : 0 ≤ δ) (𝔹 : Axes 𝒜 r) (rows : ∀ k ≤ r + 1, c + k • 𝔹.h ∈ Ω) (secs : 1 ∈ 𝒮 ∧ ∀ U T, (Koszul.coef 𝔹.cen U T).1 ∈ 𝒮)
-~~~
+In this directory, [Matrices.SylvesterFunction](SylvesterFunction.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixPencils.lean](MatrixPencils.lean#L143) at line 143
+- $( M : \mathsf{Carrier} \thinspace K \thinspace R )$
 
-~~~lean
-theorem rank_even_sections [DecidableEq β] {V : Type*} [Category V] [Abelian V] [SemiLength V] {Λ : Ops (Far.Lift.Sym (X.self.all.rich H)) (Spaces Kᵐᵒᵖ) ⥤ V} {c} (syl : IsSylvester c) (l : Lifts Λ c)
-~~~
+The conclusion is
+
+$$
+\mathsf{moduleLength} \thinspace R \thinspace ( \iota \to M . V ) \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem power_fin
+    (M : Carrier K R) :
+    moduleLength R (ι → M.V) ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SylvesterFunctionWild"]
+    m1["SylvesterFunction"]
+    m2["RowFolding"]
+    m3["WildTensor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Matrices.SylvesterFunctionWild](SylvesterFunctionWild.lean) · [Matrices.SylvesterFunction](SylvesterFunction.lean) · [FieldExtension.RowFolding](../../../NearSheaf/FieldExtension/RowFolding.lean) · [Constants.WildTensor](../Constants/WildTensor.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functor | 2 | [Matrices/MatrixPencils](MatrixPencils.lean) → [Functor/TermOfCell](../Functor/TermOfCell.lean) |
 | Comparison | 1 | [Matrices/Corners](Corners.lean) → [FaceValues/Main](../../Comparison/FaceValues/Main.lean) |
 | Quotients | 1 | [Matrices/Corners](Corners.lean) → [Quotients/Embedding](../Quotients/Embedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [IteratedShift](IteratedShift.lean), imported by
 
 [ShiftOperators/IteratedShift](IteratedShift.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IteratedShift.lean](IteratedShift.lean#L100) at line 100
+## Statement of `main`
 
-~~~lean
-theorem main : St_k1 → InducedSpaceStability → PartitionOfUnityLeibnizRule → DerivativeProductNormBound → JacquetFunctionals.St_hs → ExponentListShiftRules → LoweringOperatorIterate := by
-~~~
+In this directory, [ShiftOperators.Stability](Stability.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [SingleStep.lean](SingleStep.lean#L17) at line 17
+Here $\mathbf{N1}$ denotes `ExponentListShiftRules`, $\mathbf{N2}$ denotes `LoweringOperatorIterate`, $\mathbf{N3}$ denotes `St_step`, $\mathbf{N4}$ denotes `St_stab`.
 
-~~~lean
-theorem main : InducedSpaceStability → ExponentListShiftRules → St_ext → PartitionOfUnityLeibnizRule → FirstRowIntegralConvergence → RestrictionOfDerivative → FirstRowIntegralWhittakerType → WhittakerTy…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    ExponentListShiftRules → LoweringOperatorIterate → St_step → St_stab
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductiveStep"]
+    m1["Stability"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["SmoothExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.InductiveStep](../../../JacquetFunctionals/InductiveStep.lean) · [ShiftOperators.Stability](Stability.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Preliminaries.SmoothExtension](../Preliminaries/SmoothExtension.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [ShiftOperators/IteratedShift](IteratedShift.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | BolIdentity | 1 | [ShiftOperators/OperatorBounds](OperatorBounds.lean) → [BolIdentity/InvariantFields](../BolIdentity/InvariantFields.lean) |
 | Uniqueness | 1 | [ShiftOperators/OperatorBounds](OperatorBounds.lean) → [Uniqueness/LowerRankFunctional](../Uniqueness/LowerRankFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

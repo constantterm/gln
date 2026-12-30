@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [CentralElement/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `mem_tangentSubmodule_iff`
 
-~~~lean
-theorem LocalSystemEquidistribution.cen_holds : PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.Cen := by
-~~~
+In this directory, [CentralElement.TangentSpace](TangentSpace.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentSpace.lean](TangentSpace.lean#L173) at line 173
+- $( P : \mathsf{Submonoid} \thinspace B )$
 
-~~~lean
-theorem mem_tangentSubmodule_iff (P : Submonoid B) (X : B) : X ∈ TangentSubmodule r P ↔ X ∈ TangentVectorSet r P := Iff.rfl
-~~~
+- $( X : B )$
+
+Here $\mathbf{N1}$ denotes `TangentSubmodule`, $\mathbf{N2}$ denotes `TangentVectorSet`.
+
+The conclusion is
+
+$$
+X \in \mathbf{N1} \thinspace r \thinspace P \leftrightarrow X \in \mathbf{N2} \thinspace r \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tangentSubmodule_iff
+    (P : Submonoid B)
+    (X : B) :
+    X ∈ TangentSubmodule r P ↔ X ∈ TangentVectorSet r P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TangentSpace"]
+    m1["Approximation<br/>NearIdentity"]
+    m2["CharacterLogarithm"]
+    m3["RankOne"]
+    m4["CentralizerProduct"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[CentralElement.TangentSpace](TangentSpace.lean) · [CentralElement.ApproximationNearIdentity](ApproximationNearIdentity.lean) · [RankOne.CharacterLogarithm](../../GaloisRepresentations/RankOne/CharacterLogarithm.lean) · [LocalSystems.RankOne](../../EtaleCohomology/LocalSystems/RankOne.lean) · [CentralElement.CentralizerProduct](CentralizerProduct.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [CentralElement/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | RepresentationTheory | 2 | [CentralElement/Main](Main.lean) → [CliffordTheory/GeometricLimit](../../RepresentationTheory/CliffordTheory/GeometricLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

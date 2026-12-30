@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Con
 
 [TowerConstruction/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `ι_mem`
 
-~~~lean
-theorem exists_scene (i : IsInfinite S.E.toCover ι) : ∃ (L' : Lin) (_ : World L') (_ : Sheaves L') (_ : Places L') (P : Scene L' Z),
-~~~
+In this directory, [TowerConstruction.InfinitePlace](InfinitePlace.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitePlace.lean](InfinitePlace.lean#L123) at line 123
+- $( u )$
 
-~~~lean
-theorem support (R : Realisation S.E.toCover L') (G : (whole i).Gauss) {q : Onto Z Z'} {χ : Z' → ℂ} (lie : Z'.Lie) (c : Continuous χ)
-~~~
+The conclusion is
+
+$$
+\Lambda . \iota \thinspace u \in G . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ι_mem
+    (u) :
+    Λ.ι u ∈ G.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientCurves"]
+    m1["InfinitePlace"]
+    m2["Main"]
+    m3["CharactersAtInfinity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Diffusion.AmbientCurves](../../Diffusion/AmbientCurves.lean) · [TowerConstruction.InfinitePlace](InfinitePlace.lean) · [TowerConstruction.Main](Main.lean) · [Converse.CharactersAtInfinity](../CharactersAtInfinity.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharactersAtInfinity.lean | 1 | [TowerConstruction/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

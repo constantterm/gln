@@ -16,17 +16,54 @@ One exit from this directory is [Lamination](Lamination.lean), imported by [Stei
 
 [Orbit/Lamination](Lamination.lean) → [Separation/FibredModels](../FibredModels.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lamination.lean](Lamination.lean#L9) at line 9
+## Statement of `Extends.exists_rational`
 
-~~~lean
-theorem hasUniformTests_lamination (A : Set Point) : Frame.HasUniformTests (frames K) (Set.range G.toGt) A := fun W => by
-~~~
+In this directory, [Orbit.SpecialTestLocus](SpecialTestLocus.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transport.lean](Transport.lean#L71) at line 71
+- $[ \mathsf{IsRich} \thinspace \Omega ]$
 
-~~~lean
-theorem of_hom (h : HasUniformTests F'.frames H (Set.range cm')) : HasUniformTests F.frames H (Set.range cm) := fun W => by
-~~~
+- $( h : \mathsf{Extends} \thinspace j \thinspace z )$
+
+- $\lbrace y \rbrace$
+
+- $( r : v . \mathsf{Rational} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists z^{\prime} , \mathsf{Extends} \thinspace j \thinspace z^{\prime} \land \forall T \in v . \mathsf{frames} , \forall \psi , S . \mathsf{Fits} \thinspace T \thinspace \psi \to z^{\prime} \thinspace ( T . K \thinspace v . \mathsf{pt} \thinspace \psi ) = j \thinspace ( T . K \thinspace y \thinspace \psi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Extends.exists_rational
+    [IsRich Ω]
+    (h : Extends j z)
+    {y}
+    (r : v.Rational y) :
+    ∃ z', Extends j z' ∧ ∀ T ∈ v.frames, ∀ ψ, S.Fits T ψ → z' (T.K v.pt ψ) = j (T.K y ψ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SpecialTestLocus"]
+    m2["ExactPairs"]
+    m3["CellMembership"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Orbit.Defs](Defs.lean) · [Orbit.SpecialTestLocus](SpecialTestLocus.lean) · [Contacts.ExactPairs](../Contacts/ExactPairs.lean) · [Orbit.CellMembership](CellMembership.lean)
 
 ## Subdirectories
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibredModels.lean | 1 | [Orbit/Lamination](Lamination.lean) → [Separation/FibredModels](../FibredModels.lean) |
 | Frames | 1 | [Orbit/Model](Model.lean) → [Frames/LaminationAxioms](../../Frames/LaminationAxioms.lean) |
 | Main.lean | 1 | [Orbit/Main](Main.lean) → [Separation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

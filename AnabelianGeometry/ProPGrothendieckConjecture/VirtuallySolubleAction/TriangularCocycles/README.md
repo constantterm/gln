@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [TriangularCocycles/Main](Main.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `cosetMean_eq_coboundary`
 
-~~~lean
-theorem h4_holds : H4 :=
-~~~
+In this directory, [TriangularCocycles.CosetMean](CosetMean.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveMapOnBasis.lean](AdditiveMapOnBasis.lean#L91) at line 91
+- $( h : \forall u \in H , \forall x , \beta \thinspace ( u \cdot x ) = \rho \thinspace u \thinspace ( \beta \thinspace x ) )$
 
-~~~lean
-theorem lineDenseInHull_holds : LineDenseInHull := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ hQ _ _ _ _ _ _ _ _ uv => expSeries_relation_of_ker_le (ub_of_uv hQ uv)
-~~~
+The conclusion is
+
+$$
+\exists a , \forall x , \mathsf{crT} \thinspace H \thinspace \rho \thinspace \beta \thinspace x = \rho \thinspace x \thinspace a - a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetMean_eq_coboundary
+    (h : ∀ u ∈ H, ∀ x, β (u * x) = ρ u (β x)) :
+    ∃ a, ∀ x, crT H ρ β x = ρ x a - a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocyclesWithGivenValues"]
+    m1["CosetMean"]
+    m2["Cocycles"]
+    m3["ConnectingClass"]
+    m4["SeriesAction"]
+    m5["ConjugatedCommutators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cohomology.CocyclesWithGivenValues](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) · [TriangularCocycles.CosetMean](CosetMean.lean) · [Statements.Cocycles](../Statements/Cocycles.lean) · [TriangularCocycles.ConnectingClass](ConnectingClass.lean) · [CommutatorCocycles.SeriesAction](../../InfiniteGeometricImage/CommutatorCocycles/SeriesAction.lean) · [CommutatorCocycles.ConjugatedCommutators](../../InfiniteGeometricImage/CommutatorCocycles/ConjugatedCommutators.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 11 | [TriangularCocycles/AdditiveMapOnBasis](AdditiveMapOnBasis.lean) → [Steps/Part03](../../InfiniteGeometricImage/PairingFamilies/Steps/Part03.lean) |
 | Main.lean | 1 | [TriangularCocycles/Main](Main.lean) → [VirtuallySolubleAction/Main](../Main.lean) |
 | Statements | 1 | [TriangularCocycles/FractionFieldSections](FractionFieldSections.lean) → [Statements/Slices](../Statements/Slices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

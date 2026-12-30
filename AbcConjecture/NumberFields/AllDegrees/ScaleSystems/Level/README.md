@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Rel
 
 [Level/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `liftDegreeError_nonneg_and_le`
 
-~~~lean
-theorem continuedLevelOf : ContinuedLevelOf := existsContinuedLevel_of_existsContinued
-~~~
+In this directory, [Level.Assembly](Assembly.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuedExactSystems.lean](ContinuedExactSystems.lean#L29) at line 29
+- $\lbrace A : \mathsf{Arith} \rbrace$
 
-~~~lean
-theorem exists_tiled_continued {A : Arith} {d : Degree A} {n : ℕ} {J t : ℝ} {b C : ℕ} {θ : ℝ}
-~~~
+- $\lbrace d : \mathsf{Degree} \thinspace A \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( W : \mathsf{FreeScale} . \mathsf{FreeScaleData} \thinspace d \thinspace n )$
+
+The conclusion is
+
+$$
+0 \le W . \mathsf{aLW} \land W . \mathsf{aLW} \le ( ( \mathsf{lamOf} \thinspace W . b \thinspace W . t : \mathbb{N} ) : \mathbb{R} )^{2} \cdot W . J / W . t^{17}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liftDegreeError_nonneg_and_le
+    {A : Arith}
+    {d : Degree A}
+    {n : ℕ}
+    (W : FreeScale.FreeScaleData d n) :
+    0 ≤ W.aLW ∧ W.aLW ≤ ((lamOf W.b W.t : ℕ) : ℝ) ^ 2 * W.J / W.t ^ 17
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeLawStatements"]
+    m1["Assembly"]
+    m2["Main"]
+    m3["Calculus"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AllDegrees.SlopeLawStatements](../../SlopeLawStatements.lean) · [Level.Assembly](Assembly.lean) · [Level.Main](Main.lean) · [RelativeDiscriminant.Calculus](../../../RelativeDiscriminant/Calculus.lean) · [TwoParameters.Defs](../../TwoParameters/Defs.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 1 | [Level/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

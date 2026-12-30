@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [OpenGroupSplitti
 
 [Jets/Main](Main.lean) → [Assembly/LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `jet_T_X`
 
-~~~lean
-theorem jet_main : JetMapSpans p := by
-~~~
+In this directory, [Jets.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{taylorRingHom} \thinspace z \thinspace \mathsf{hz} \thinspace ( X \thinspace i ) = X \thinspace i + C \thinspace ( z \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_T_X
+    (i : Fin h) :
+    taylorRingHom z hz (X i) = X i + C (z i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["Main"]
+    m2["TorsionSubstitution"]
+    m3["TaylorIdentity"]
+    m4["LinkingStatement"]
+    m5["JetMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [Jets.Main](Main.lean) · [TaylorSeries.TorsionSubstitution](../../TaylorSeries/TorsionSubstitution.lean) · [Jets.TaylorIdentity](../../SingleWeightOne/Jets/TaylorIdentity.lean) · [Assembly.LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) · [JetCoordinates.JetMap](../../AllJets/JetCoordinates/JetMap.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 1 | [Jets/Main](Main.lean) → [JetCoordinates/JetMap](../../AllJets/JetCoordinates/JetMap.lean) |
 | OpenGroupSplitting | 1 | [Jets/Main](Main.lean) → [Assembly/LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

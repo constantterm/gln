@@ -16,17 +16,45 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [GaloisAction/Assembly](../GrothendieckTeichmuller/Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L8) at line 8
+## Statement of `fin_Q`
 
-~~~lean
-theorem riemannExistence_holds : RiemannExistenceTheorem := riemannExistence_of_trivialisationReduction genericLineReduction_proof
-~~~
+In this subtree, [CauchyRiemannSolution.Traces](Analysis/CauchyRiemannSolution/Traces.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L22) at line 22
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem Pts.continuous_res {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing B] [Algebra ℂ B]
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Finset} \thinspace ( \mathbb{N} \times \mathbb{N} ) , \forall k \notin F , z \notin \mathsf{sh} . Q \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_Q
+    (z : ℂ) :
+    ∃ F : Finset (ℕ × ℕ), ∀ k ∉ F, z ∉ sh.Q k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheets"]
+    m1["Traces"]
+    m2["SolutionFromInequality"]
+    m3["RieszRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CauchyRiemannSolution.Sheets](Analysis/CauchyRiemannSolution/Sheets.lean) · [CauchyRiemannSolution.Traces](Analysis/CauchyRiemannSolution/Traces.lean) · [CauchyRiemannSolution.SolutionFromInequality](Analysis/CauchyRiemannSolution/SolutionFromInequality.lean) · [CauchyRiemannSolution.RieszRepresentation](Analysis/CauchyRiemannSolution/RieszRepresentation.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GrothendieckTeichmuller | 2 | [Assembly/Main](Assembly/Main.lean) → [GaloisAction/Assembly](../GrothendieckTeichmuller/Statements/GaloisAction/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

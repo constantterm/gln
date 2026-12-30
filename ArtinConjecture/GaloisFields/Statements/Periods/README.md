@@ -16,17 +16,51 @@ One exit from this directory is [LocalInvarianceHypotheses](LocalInvarianceHypot
 
 [Periods/LocalInvarianceHypotheses](LocalInvarianceHypotheses.lean) → [LocalComponents/InertWhittakerFunctions](../../AutomorphicForms/LocalComponents/InertWhittakerFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalInvarianceHypotheses.lean](LocalInvarianceHypotheses.lean#L11) at line 11
+## Statement of `ab_mul`
 
-~~~lean
-def GlobalPeriodNonvanishing : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-~~~
+In a related module on the import path, [PeriodInvariance.CentralInvariance](../../AutomorphicForms/PeriodInvariance/CentralInvariance.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertDistinction.lean](InertDistinction.lean#L12) at line 12
+- $( x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-def InertDistinctionOfSystemMembers : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{ab} \thinspace ( x \cdot y ) = \mathsf{ab} \thinspace x \cdot \mathsf{ab} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_mul
+    (x y : RamanujanSelberg.G k N) :
+    ab (x * y) = ab x * ab y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodInvariance"]
+    m1["CentralInvariance"]
+    m2["LocalFactorization"]
+    m3["FiniteCentralCharacter"]
+    m4["LocalFactorization<br/>Assembly"]
+    m5["SphericalLineInert"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Periods.PeriodInvariance](PeriodInvariance.lean) · [PeriodInvariance.CentralInvariance](../../AutomorphicForms/PeriodInvariance/CentralInvariance.lean) · [Periods.LocalFactorization](LocalFactorization.lean) · [ThetaSystems.FiniteCentralCharacter](../ThetaSystems/FiniteCentralCharacter.lean) · [Periods.LocalFactorizationAssembly](LocalFactorizationAssembly.lean) · [UnramifiedComputations.SphericalLineInert](../UnramifiedComputations/SphericalLineInert.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 4 | [Periods/LocalFactorization](LocalFactorization.lean) → [HaarFactorization/LocalConjugation](../../Adeles/HaarFactorization/LocalConjugation.lean) |
 | PadicGroups | 2 | [Periods/LocalReplacement](LocalReplacement.lean) → [LocalPeriods/InvarianceByReplacement](../../PadicGroups/LocalPeriods/InvarianceByReplacement.lean) |
 | Families | 1 | [Periods/InertDistinction](InertDistinction.lean) → [Matching/AllMembers](../../Families/Matching/AllMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

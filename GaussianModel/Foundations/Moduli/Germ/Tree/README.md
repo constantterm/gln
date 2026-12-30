@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Germ/Fami
 
 [Tree/Main](Main.lean) → [Germ/Family](../Family.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `side_add`
 
-~~~lean
-theorem isFamily [CompleteSpace β] :
-~~~
+In this directory, [Tree.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotient.lean](Quotient.lean#L70) at line 70
+- $( l : j \lt i )$
 
-~~~lean
-theorem isLegs : IsLegs fun S Y => Y ∈ closure (q '' {X | lies S X}) where
-~~~
+The conclusion is
+
+$$
+\mathsf{side} \thinspace N \thinspace j + N \le \mathsf{side} \thinspace N \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_add
+    (l : j < i) :
+    side N j + N ≤ side N i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quotient"]
+    m1["Tree.Main"]
+    m2["Family"]
+    m3["Germ.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tree.Quotient](Quotient.lean) · [Tree.Main](Main.lean) · [Germ.Family](../Family.lean) · [Germ.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Family.lean | 1 | [Tree/Main](Main.lean) → [Germ/Family](../Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

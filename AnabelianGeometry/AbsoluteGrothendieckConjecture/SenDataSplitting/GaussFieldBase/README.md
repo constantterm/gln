@@ -16,17 +16,47 @@ One exit from this directory is [Unconditional](Unconditional.lean), imported by
 
 [GaussFieldBase/Unconditional](Unconditional.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L6) at line 6
+## Statement of `isometricAut_mem_constants`
 
-~~~lean
-theorem base_all (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.L0.BaseStatement p := leafBaseOverGaussField_of_restriction p AbsoluteGrothendieck.GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂
-~~~
+In this directory, [GaussFieldBase.GroupAction](GroupAction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+- $( \sigma : \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace G \thinspace K \thinspace \mathsf{hU} ) )$
 
-~~~lean
-theorem leafBaseOverGaussField_of_restriction (p : ℕ) [Fact p.Prime] (hRes : GaussFieldAbelConverse.RestrictionStatement) : AbsoluteGrothendieck.L0.BaseStatement p := by
-~~~
+Here $\mathbf{N1}$ denotes `isometricAutFixing`, $\mathbf{N2}$ denotes `gaussFixedSubfield`.
+
+The conclusion is
+
+$$
+\forall x \in G . C^{\prime} , \sigma . 1 \thinspace x \in G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometricAut_mem_constants
+    (σ : isometricAutFixing (gaussFixedSubfield G K hU)) :
+    ∀ x ∈ G.C', σ.1 x ∈ G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fields"]
+    m1["GroupAction"]
+    m2["Approximations"]
+    m3["Construction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussFieldBase.Fields](Fields.lean) · [GaussFieldBase.GroupAction](GroupAction.lean) · [GaussFieldBase.Approximations](Approximations.lean) · [GaussFieldBase.Construction](Construction.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlocksAndHolonomy | 1 | [GaussFieldBase/MonomialValuations](MonomialValuations.lean) → [HolonomyArgument/Basic](../../BlocksAndHolonomy/HolonomyArgument/Basic.lean) |
 | GaussFieldsAndJets.lean | 1 | [GaussFieldBase/Unconditional](Unconditional.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
 | MetabelianJets | 1 | [GaussFieldBase/MonomialValuations](MonomialValuations.lean) → [ChoiceOfRadii/TwistedLine](../../MetabelianJets/Holonomy/ChoiceOfRadii/TwistedLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

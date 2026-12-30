@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Automo
 
 [BoundedForms/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `unipotent_inv`
 
-~~~lean
-theorem squareIntegrableSuffices (n : ℕ) : SquareIntegrableSuffices n := by
-~~~
+In this directory, [BoundedForms.LipschitzBumps](LipschitzBumps.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostEverywhere.lean](AlmostEverywhere.lean#L101) at line 101
+- $\lbrace k \rbrace$
 
-~~~lean
-theorem ae_constant_term (m : Measurable φ) (left : ∀ γ, ∀ᵐ g ∂haar, φ (global γ * g) = φ g) (k) : ∀ᵐ g ∂haar,
-~~~
+- $( x : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathsf{Adele} \thinspace E )$
+
+The conclusion is
+
+$$
+( \mathsf{unipotent} \thinspace k \thinspace x )^{-1} = \mathsf{unipotent} \thinspace k \thinspace ( - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotent_inv
+    {k}
+    (x : Fin n → Fin n → Adele E) :
+    (unipotent k x)⁻¹ = unipotent k (-x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convolution"]
+    m1["LipschitzBumps"]
+    m2["ConvolutionGrowth"]
+    m3["AlmostEverywhere"]
+    m4["ModerateGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BoundedForms.Convolution](Convolution.lean) · [BoundedForms.LipschitzBumps](LipschitzBumps.lean) · [BoundedForms.ConvolutionGrowth](ConvolutionGrowth.lean) · [BoundedForms.AlmostEverywhere](AlmostEverywhere.lean) · [BoundedForms.ModerateGrowth](ModerateGrowth.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 2 | [BoundedForms/ConvolutionGrowth](ConvolutionGrowth.lean) → [CuspForms/Defs](../../../AllRanks/CuspForms/Defs.lean) |
 | Main.lean | 1 | [BoundedForms/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
 | Spectrum | 1 | [BoundedForms/Convolution](Convolution.lean) → [Spectrum/CongruenceSubgroups](../Spectrum/CongruenceSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

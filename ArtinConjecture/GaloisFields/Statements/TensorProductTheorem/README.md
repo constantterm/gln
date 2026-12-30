@@ -16,17 +16,57 @@ One exit from this directory is [Pieces](Pieces.lean), imported by [AutomorphicF
 
 [TensorProductTheorem/Pieces](Pieces.lean) → [WhittakerCoefficients/Injectivity](../../AutomorphicForms/WhittakerCoefficients/Injectivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pieces.lean](Pieces.lean#L10) at line 10
+## Statement of `exists_eq_or_eq_conjOf_of_mem_placesAbove`
 
-~~~lean
-def WhittakerCoefficientInjective₂ : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-~~~
+In a related module on the import path, [MatrixComponents.LocalInclusion](../../Adeles/MatrixComponents/LocalInclusion.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanFactors.lean](ArchimedeanFactors.lean#L11) at line 11
+- $\lbrace E_{0} : \mathsf{Finset} \thinspace ( \mathsf{places} \thinspace k ) . V \rbrace$
 
-~~~lean
-def T2 : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∀ κ (Tw : Tower2 k), Tw.N = 2 * n + 1 →
-~~~
+- $\lbrace w : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( \mathsf{hw} : w \in \mathbf{N2} \thinspace E_{0} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `FinitePlacesOver`.
+
+The conclusion is
+
+$$
+\exists v \in E_{0} , w = v . 1 \lor w = \mathsf{conjOf} \thinspace v . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_or_eq_conjOf_of_mem_placesAbove
+    {E₀ : Finset (places k).V}
+    {w : RamanujanSelberg.Pl k}
+    (hw : w ∈ FinitePlacesOver E₀) :
+    ∃ v ∈ E₀, w = v.1 ∨ w = conjOf v.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityOne"]
+    m1["LocalInclusion"]
+    m2["OnePlace"]
+    m3["LevelSubgroupTopology"]
+    m4["LeftEquivariance"]
+    m5["FactorisedWhittaker"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[TensorProductTheorem.MultiplicityOne](MultiplicityOne.lean) · [MatrixComponents.LocalInclusion](../../Adeles/MatrixComponents/LocalInclusion.lean) · [TensorProductTheorem.OnePlace](OnePlace.lean) · [ApproximateIdentity.LevelSubgroupTopology](../../AutomorphicForms/ApproximateIdentity/LevelSubgroupTopology.lean) · [WhittakerCoefficients.LeftEquivariance](../../AutomorphicForms/WhittakerCoefficients/LeftEquivariance.lean) · [LocalComponents.FactorisedWhittaker](../../AutomorphicForms/LocalComponents/FactorisedWhittaker.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 1 | [TensorProductTheorem/Pieces](Pieces.lean) → [ConditionalForms/Part18](../ConditionalForms/Part18.lean) |
 | MassFormula | 1 | [TensorProductTheorem/Pieces](Pieces.lean) → [MassFormula/IntegrabilityFiniteVolume](../MassFormula/IntegrabilityFiniteVolume.lean) |
 | SolubleLayers | 1 | [TensorProductTheorem/Pieces](Pieces.lean) → [TensorProductTheorem/WhittakerModel](../../../SolubleLayers/AutomorphicForms/RankinSelberg/TensorProductTheorem/WhittakerModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

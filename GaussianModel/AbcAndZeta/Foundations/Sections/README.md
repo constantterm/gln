@@ -16,17 +16,47 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Je
 
 [Sections/RiemannRoch](RiemannRoch.lean) → [Line/Sections](../../../../Reciprocity/FontaineMazur/JetTransfer/Line/Sections.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L147) at line 147
+## Statement of `pullback_mem_finiteDegree`
 
-~~~lean
-theorem norm_harderNarasimhanFiltration_le :
-~~~
+In this directory, [Sections.Subbundle](Subbundle.lean#L368) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDegree.lean](LocalDegree.lean#L187) at line 187
+- $( \mathsf{hx} : x \in \mathsf{finiteDegree} \thinspace M )$
 
-~~~lean
-theorem mul_localDegree_le (pos : 0 < m) (ramified : m ≤ φ.multiplicity s (φ s)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pullback} \thinspace \varphi \thinspace x \in \mathsf{finiteDegree} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullback_mem_finiteDegree
+    (hx : x ∈ finiteDegree M) :
+    pullback φ x ∈ finiteDegree M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturated"]
+    m1["Subbundle"]
+    m2["TensorPowerTrick"]
+    m3["Ultralimit"]
+    m4["HarderNarasimhan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sections.Saturated](Saturated.lean) · [Sections.Subbundle](Subbundle.lean) · [Analysis.TensorPowerTrick](../../../../ForMathlib/Analysis/TensorPowerTrick.lean) · [Topology.Ultralimit](../../../../ForMathlib/Topology/Ultralimit.lean) · [Sections.HarderNarasimhan](HarderNarasimhan.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuloPrime | 5 | [Sections/RiemannRoch](RiemannRoch.lean) → [ParabolicBundle/Reduction](../../ModuloPrime/ParabolicBundle/Reduction.lean) |
 | Model | 2 | [Sections/HarderNarasimhan](HarderNarasimhan.lean) → [Pencil/Evaluation](../../Model/Adelic/Pencil/Evaluation.lean) |
 | Reciprocity | 1 | [Sections/RiemannRoch](RiemannRoch.lean) → [Line/Sections](../../../../Reciprocity/FontaineMazur/JetTransfer/Line/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

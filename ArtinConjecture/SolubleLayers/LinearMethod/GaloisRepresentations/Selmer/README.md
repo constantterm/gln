@@ -16,17 +16,53 @@ One exit from this directory is [SplittingDefs](SplittingDefs.lean), imported by
 
 [Selmer/SplittingDefs](SplittingDefs.lean) → [Assembly/HypothesisDefs](../Assembly/HypothesisDefs.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplittingDefs.lean](SplittingDefs.lean#L11) at line 11
+## Statement of `exists_cover`
 
-~~~lean
-structure IsSys (b : Bool) (θ : System D.K.toSubgroup (BoundaryRing D X.Λ)) : Prop where
-~~~
+In this directory, [Selmer.SectionsCover](SectionsCover.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( \mathsf{hy} : D . \mathsf{MemOpenSet} \thinspace y )$
 
-~~~lean
-structure SelmerModules where
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hn} : n \le 5 )$
+
+The conclusion is
+
+$$
+\exists K : D . \mathsf{Cover} \thinspace X \thinspace n , \forall i , K . f \thinspace i \notin y . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cover
+    (hy : D.MemOpenSet y)
+    {n : ℕ}
+    (hn : n ≤ 5) :
+    ∃ K : D.Cover X n, ∀ i, K.f i ∉ y.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Codimension"]
+    m1["SectionsCover"]
+    m2["Sections"]
+    m3["Points"]
+    m4["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Points.Codimension](../../../FittingIdeals/Points/Codimension.lean) · [Selmer.SectionsCover](SectionsCover.lean) · [Selmer.Sections](Sections.lean) · [FittingIdeals.Points](../../../FittingIdeals/Points.lean) · [SelmerLift.Comparison](../SelmerLift/Comparison.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Selmer/SplittingDefs](SplittingDefs.lean) → [Assembly/HypothesisDefs](../Assembly/HypothesisDefs.lean) |
 | FittingBounds | 1 | [Selmer/SplittingDefs](SplittingDefs.lean) → [FittingBounds/UniversalCharacter](../FittingBounds/UniversalCharacter.lean) |
 | Stalk | 1 | [Selmer/StalkDefs](StalkDefs.lean) → [Stalk/BarResolution](../Stalk/BarResolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

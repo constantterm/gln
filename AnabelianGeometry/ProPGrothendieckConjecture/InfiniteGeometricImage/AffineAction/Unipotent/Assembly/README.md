@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [InfiniteGeom
 
 [Assembly/Part03](Part03.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L200) at line 200
+## Statement of `layerMatrixRepresentations_holds`
 
-~~~lean
-theorem cusp_statement_holds : PairDefectNilpotent := by
-~~~
+In this directory, [Assembly.Main](Main.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+Here $\mathbf{N1}$ denotes `LayerMatrixRepresentations`.
 
-~~~lean
-theorem law_of (ro : RootsMapOntoRoots) (nd : CommonNodeExists) (rs : LongestWordsRestrictToLayer) (an : InnerLayerFiniteOrderMultiplier) (fs : StablePieceAtOne) (gd : DoubleWeightGoodPoint) (mg : Gauge…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerMatrixRepresentations_holds :
+    LayerMatrixRepresentations
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Main"]
+    m2["FixedField"]
+    m3["CombinedWeights"]
+    m4["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Part01](Part01.lean) · [Assembly.Main](Main.lean) · [Layers.FixedField](../Layers/FixedField.lean) · [RationalPlane.CombinedWeights](../../RationalPlane/CombinedWeights.lean) · [AffineAction.Lemmas](../../Lemmas.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lemmas.lean | 2 | [Assembly/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
 | BoundedCoefficients | 1 | [Assembly/Part03](Part03.lean) → [BoundedCoefficients/Main](../BoundedCoefficients/Main.lean) |
 | PowerSeries | 1 | [Assembly/Part03](Part03.lean) → [PowerSeries/Main](../PowerSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

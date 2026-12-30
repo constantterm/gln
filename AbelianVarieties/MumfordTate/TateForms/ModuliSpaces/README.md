@@ -16,17 +16,52 @@ One exit from this directory is [SiegelHodgeLocus/SubexponentialGrowth](SiegelHo
 
 [SiegelHodgeLocus/SubexponentialGrowth](SiegelHodgeLocus/SubexponentialGrowth.lean) → [ThetaSeries/NullValueDependence](../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/NullValueDependence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelHodgeLocus/SubexponentialGrowth.lean](SiegelHodgeLocus/SubexponentialGrowth.lean#L144) at line 144
+## Statement of `loc_act`
 
-~~~lean
-theorem tensorEval_inverseFrame_add_smul {S : Mat ℤ g} (hw : der (blk 0 0 S 0) w = 0) (τ : ℂ) :
-~~~
+In this subtree, [SiegelHodgeLocus.Grading](SiegelHodgeLocus/Grading.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelHodgeLocus/ThetaJetDecay.lean](SiegelHodgeLocus/ThetaJetDecay.lean#L98) at line 98
+- $( h \beta : \mathbf{N1} \thinspace \beta )$
 
-~~~lean
-theorem norm_thetaJet_le_exp_neg_diagonal_im (C : ℝ) {M : ℕ} (hM : M ≠ 0) : ∃ c C' : ℝ, 0 < c ∧ ∀ (u : Mat ℂ g) (p : FactorCharacteristic g) i,
-~~~
+- $( h : \mathsf{Act} \thinspace \beta \thinspace \Omega \thinspace u \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `IsSymplecticMatrix`.
+
+The conclusion is
+
+$$
+\Omega \in \mathsf{Loc} \thinspace w \leftrightarrow u \in \mathsf{Loc} \thinspace ( \mathsf{ev} \thinspace w \thinspace \beta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_act
+    (hβ : IsSymplecticMatrix β)
+    (h : Act β Ω u A) :
+    Ω ∈ Loc w ↔ u ∈ Loc (ev w β)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Grading"]
+    m2["Existence"]
+    m3["DerivationBaseChange"]
+    m4["SubexponentialGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SiegelHodgeLocus.Defs](SiegelHodgeLocus/Defs.lean) · [SiegelHodgeLocus.Grading](SiegelHodgeLocus/Grading.lean) · [SymplecticFrames.Existence](../RealGroups/SymplecticFrames/Existence.lean) · [HodgeTensors.DerivationBaseChange](../Motives/HodgeTensors/DerivationBaseChange.lean) · [SiegelHodgeLocus.SubexponentialGrowth](SiegelHodgeLocus/SubexponentialGrowth.lean)
 
 ## Subdirectories
 
@@ -59,5 +94,3 @@ theorem norm_thetaJet_le_exp_neg_diagonal_im (C : ℝ) {M : ℕ} (hM : M ≠ 0) 
 | Heights | 2 | [SiegelSpace/RationalReductionCred](SiegelSpace/RationalReductionCred.lean) → [AuxiliaryFunction/ZerosCongruence](../Heights/AuxiliaryFunction/ZerosCongruence.lean) |
 | RealGroups | 2 | [SiegelSpace/ThickPart](SiegelSpace/ThickPart.lean) → [StabilizerOrbits/ManyRationalPoints](../RealGroups/StabilizerOrbits/ManyRationalPoints.lean) |
 | Motives | 1 | [SpecialPoints/Density](SpecialPoints/Density.lean) → [TateHodgeTensors/TateIffHodge](../Motives/TateHodgeTensors/TateIffHodge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

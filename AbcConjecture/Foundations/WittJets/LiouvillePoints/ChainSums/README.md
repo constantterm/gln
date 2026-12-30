@@ -16,11 +16,52 @@ One exit from this directory is [Chain](Chain.lean), imported by [RootDiscrimina
 
 [ChainSums/Chain](Chain.lean) → [UpperBounds/FiltrationRay](../../../../NumberFields/RootDiscriminantBound/UpperBounds/FiltrationRay.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L176) at line 176
+## Statement of `comono_ind`
 
-~~~lean
-theorem exists_clip (fy : A.Fin' y) (hy : HarderNarasimhan.IsIntegerLabel y ρ) (a : ℝ≥0) : ∃ w, A.Fin' w ∧ d.D w ≤ d.D y ∧
-~~~
+In this directory, [ChainSums.Chain](Chain.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace U \thinspace U^{\prime} : L \rbrace$
+
+- $( h : U^{\prime} \le U )$
+
+The conclusion is
+
+$$
+\mathsf{Comonotone} \thinspace ( \mathsf{Fil} . \mathsf{ind} \thinspace U ) \thinspace ( \mathsf{Fil} . \mathsf{ind} \thinspace U^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comono_ind
+    {U U' : L}
+    (h : U' ≤ U) :
+    Comonotone (Fil.ind U) (Fil.ind U')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoundingAndShifts"]
+    m1["Chain"]
+    m2["Steps"]
+    m3["FiltrationEmbedding"]
+    m4["FiltrationRay"]
+    m5["ChainAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TameOperations.RoundingAndShifts](../../../Heights/TameOperations/RoundingAndShifts.lean) · [ChainSums.Chain](Chain.lean) · [MergeDefects.Steps](../../../Places/MergeDefects/Steps.lean) · [LiouvillePoints.FiltrationEmbedding](../FiltrationEmbedding.lean) · [UpperBounds.FiltrationRay](../../../../NumberFields/RootDiscriminantBound/UpperBounds/FiltrationRay.lean) · [LiouvillePoints.ChainAdditivity](../ChainAdditivity.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [ChainSums/Chain](Chain.lean) → [UpperBounds/FiltrationRay](../../../../NumberFields/RootDiscriminantBound/UpperBounds/FiltrationRay.lean) |
 | ChainAdditivity.lean | 1 | [ChainSums/Chain](Chain.lean) → [LiouvillePoints/ChainAdditivity](../ChainAdditivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

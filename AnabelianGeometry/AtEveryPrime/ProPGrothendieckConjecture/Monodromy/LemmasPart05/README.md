@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityAtEve
 
 [LemmasPart05/Main](Main.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `ringAction_eq_one_of_mem_ker_atEveryPrime`
 
-~~~lean
-theorem weightsGiveSimpleParts_holds_atEveryPrime : WeightsGiveSimplePartsAtEveryPrime := P.sp_of_ls_atEveryPrime simpleAtGeneralPoints_holds_atEveryPrime
-~~~
+In this directory, [LemmasPart05.Part05](Part05.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L16) at line 16
+- $\lbrace e : G \rbrace$
 
-~~~lean
-theorem simpleAtGeneralPoints_of_lemmas_atEveryPrime (fk : ConeFrameCocyclesAtEveryPrime) (sg : NormalSubgroupSimpleOrScalarAtEveryPrime) (s2 : S.S2AtEveryPrime) (ys : CommonScalarOnFinitePointsAtEveryP…
-~~~
+- $( h : e \in X . g . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+X . \sigma \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringAction_eq_one_of_mem_ker_atEveryPrime
+    {e : G}
+    (h : e ∈ X.g.ker) :
+    X.σ e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart05.Part05"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart05.Part05"]
+    m2["StatementPart02"]
+    m3["Part02"]
+    m4["Part03"]
+    m5["IntertwinerTensor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart05.Part05](../../../../ProPGrothendieckConjecture/Monodromy/LemmasPart05/Part05.lean) · [LemmasPart05.Part05](Part05.lean) · [LemmasPart02.StatementPart02](../LemmasPart02/StatementPart02.lean) · [LemmasPart05.Part02](Part02.lean) · [LemmasPart05.Part03](Part03.lean) · [BigImage.IntertwinerTensor](../../BigImage/IntertwinerTensor.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart06 | 3 | [LemmasPart05/Part01](Part01.lean) → [LemmasPart06/Main](../LemmasPart06/Main.lean) |
 | ProPReciprocityLaw | 3 | [LemmasPart05/Main](Main.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | FiniteOrderPoints | 2 | [LemmasPart05/Part05](Part05.lean) → [FiniteOrderPoints/TangentFormSimilitude](../FiniteOrderPoints/TangentFormSimilitude.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

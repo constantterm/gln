@@ -16,17 +16,53 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [BasePointWeights/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L5) at line 5
+## Statement of `neg_le_gA_and_gA_le`
 
-~~~lean
-theorem ArtinGalois.BNodes13.spreadWeightsExist_holds : ArtinGalois.BNodes13.SpreadWeightsExist :=
-~~~
+In this directory, [BasePointWeights.WeightsAtEmbeddings](WeightsAtEmbeddings.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetRepresentatives.lean](CosetRepresentatives.lean#L39) at line 39
+- $\lbrace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cos_holds : CosAll := by
-~~~
+- $( \mathsf{hb} : p = 2 \cdot b + 1 )$
+
+- $( a : \mathsf{Fin} \thinspace p )$
+
+The conclusion is
+
+$$
+- ( b : \mathbb{Z} ) \le \mathsf{gA} \thinspace b \thinspace a \land \mathsf{gA} \thinspace b \thinspace a \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_le_gA_and_gA_le
+    {b : ℕ}
+    (hb : p = 2 * b + 1)
+    (a : Fin p) :
+    -(b : ℤ) ≤ gA b a ∧ gA b a ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOfEmbeddings"]
+    m1["WeightsAtEmbeddings"]
+    m2["WeightConditions"]
+    m3["CocycleDistinct"]
+    m4["CMUnramified"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BasePointWeights.PlacesOfEmbeddings](PlacesOfEmbeddings.lean) · [BasePointWeights.WeightsAtEmbeddings](WeightsAtEmbeddings.lean) · [BasePointWeights.WeightConditions](WeightConditions.lean) · [ModelHeckeData.CocycleDistinct](../../Families/ModelHeckeData/CocycleDistinct.lean) · [BasePointWeights.CMUnramified](CMUnramified.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [BasePointWeights/PlacesOfEmbeddings](PlacesOfEmbeddings.lean) → [ModelHeckeData/CocycleDistinct](../../Families/ModelHeckeData/CocycleDistinct.lean) |
 | LinearWeights | 1 | [BasePointWeights/CosetRepresentatives](CosetRepresentatives.lean) → [LinearWeights/Existence](../LinearWeights/Existence.lean) |
 | SolubleLayers | 1 | [BasePointWeights/Existence](Existence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

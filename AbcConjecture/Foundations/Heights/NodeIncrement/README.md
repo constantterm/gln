@@ -16,17 +16,47 @@ One exit from this directory is [IncrementAtZero](IncrementAtZero.lean), importe
 
 [NodeIncrement/IncrementAtZero](IncrementAtZero.lean) → [Transfer/NodeIncrementLimit](../Transfer/NodeIncrementLimit.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IncrementAtZero.lean](IncrementAtZero.lean#L35) at line 35
+## Statement of `label_zero`
 
-~~~lean
-theorem step (hn : 0 < R.n) {𝔭 : LimitPlaceIndex} (hne : α ≠ γ) (hZ : R.Config Z z)
-~~~
+In this directory, [NodeIncrement.Limit](Limit.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L138) at line 138
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem place_ineq {𝔭 : LimitPlaceIndex} (h : 𝔭.IsAdmissiblePlace R) (hy : S.Rep y x.1)
-~~~
+The conclusion is
+
+$$
+( F . E \thinspace i ) . z \thinspace 0 = F . \mathsf{zt} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem label_zero
+    (i : ℕ) :
+    (F.E i).z 0 = F.zt i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightInequality"]
+    m1["Limit"]
+    m2["Scale"]
+    m3["FiberBounds"]
+    m4["IncrementAtZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodeIncrement.HeightInequality](HeightInequality.lean) · [NodeIncrement.Limit](Limit.lean) · [NodeIncrement.Scale](Scale.lean) · [Transfer.FiberBounds](../Transfer/FiberBounds.lean) · [NodeIncrement.IncrementAtZero](IncrementAtZero.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [NodeIncrement/IncrementAtZero](IncrementAtZero.lean) → [Transfer/NodeIncrementLimit](../Transfer/NodeIncrementLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

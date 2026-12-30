@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Opera
 
 [KappaSymmetry/Main](Main.lean) → [Operators/Local](../Local.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L173) at line 173
+## Statement of `cen_comm`
 
-~~~lean
-theorem kappa_symm (U) : kappa F s b a S Λ (Prod.swap ⁻¹' U) = kappa F s a b S Λ U := by
-~~~
+In this directory, [KappaSymmetry.ReferenceFunction](ReferenceFunction.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecreasingWeights.lean](DecreasingWeights.lean#L96) at line 96
+- $( z )$
 
-~~~lean
-theorem exists_cob (inj : Injective ι) (hS : S.IsUniv) : ∃ (A : Type) (_ : CommGroup A) (j : (E.𝔸 Λ)ˣ →* A) (sc : ∀ N, (Fin N → ℤ) → ((Z2 p)ˣ →* Λˣ) → A), Injective j ∧
-~~~
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{cen} \thinspace N \thinspace F \thinspace z \cdot g = g \cdot \mathsf{cen} \thinspace N \thinspace F \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cen_comm
+    (z)
+    (g : GL (Fin N) K) :
+    cen N F z * g = g * cen N F z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReferenceFunctionRows"]
+    m1["ReferenceFunction"]
+    m2["DecreasingWeights"]
+    m3["Main"]
+    m4["JoinedWeightBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AnalyticProduct.ReferenceFunctionRows](../../../../AllFieldsProofs/Analysis/AnalyticProduct/ReferenceFunctionRows.lean) · [KappaSymmetry.ReferenceFunction](ReferenceFunction.lean) · [KappaSymmetry.DecreasingWeights](DecreasingWeights.lean) · [KappaSymmetry.Main](Main.lean) · [AnalyticProduct.JoinedWeightBound](../../../../AllFieldsProofs/Analysis/AnalyticProduct/JoinedWeightBound.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Local.lean | 1 | [KappaSymmetry/Main](Main.lean) → [Operators/Local](../Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

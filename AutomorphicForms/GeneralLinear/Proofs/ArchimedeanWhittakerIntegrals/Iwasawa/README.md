@@ -16,17 +16,53 @@ One exit from this directory is [Decay](Decay.lean), imported by [GeneralLinear/
 
 [Iwasawa/Decay](Decay.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Decay.lean](Decay.lean#L10) at line 10
+## Statement of `P_split`
 
-~~~lean
-theorem main : IwasawaDecompositionExists → LowerTriangularMinorBound → BlockLowerTriangularMinors → St_cc → St_dec := by
-~~~
+In this directory, [Iwasawa.TorusEntryBounds](TorusEntryBounds.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionBounds.lean](DecompositionBounds.lean#L52) at line 52
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : IwasawaHeightBound := by
-~~~
+- $( f : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+P \thinspace f \thinspace j . \mathsf{val} = f \thinspace j \cdot P \thinspace f \thinspace ( j . \mathsf{val} + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_split
+    {n : ℕ}
+    (f : Fin n → ℝ)
+    (j : Fin n) :
+    P f j.val = f j * P f (j.val + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzAndHaar"]
+    m1["TorusEntryBounds"]
+    m2["HeightBound"]
+    m3["BigCell"]
+    m4["Decay"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanWhittakerIntegrals.SchwartzAndHaar](../../../ArchimedeanWhittakerIntegrals/SchwartzAndHaar.lean) · [Iwasawa.TorusEntryBounds](TorusEntryBounds.lean) · [Iwasawa.HeightBound](HeightBound.lean) · [Nonvanishing.BigCell](../../ArchimedeanParameters/Nonvanishing/BigCell.lean) · [Iwasawa.Decay](Decay.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 4 | [Iwasawa/Decomposition](Decomposition.lean) → [InducedPairing/Restriction](../../ArchimedeanModels/RealGroups/InducedPairing/Restriction.lean) |
 | ArchimedeanRankinSelberg | 4 | [Iwasawa/EntryBound](EntryBound.lean) → [Descent/GroupMeasure](../../ArchimedeanRankinSelberg/Descent/GroupMeasure.lean) |
 | ArchimedeanConverse | 1 | [Iwasawa/Decomposition](Decomposition.lean) → [Cutoff/IwasawaIntegral](../../ArchimedeanConverse/Cutoff/IwasawaIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

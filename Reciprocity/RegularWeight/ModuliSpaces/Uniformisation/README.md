@@ -16,17 +16,49 @@ One exit from this directory is [FamilyFibres](FamilyFibres.lean), imported by [
 
 [Uniformisation/FamilyFibres](FamilyFibres.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyFibres.lean](FamilyFibres.lean#L1356) at line 1356
+## Statement of `den_int`
 
-~~~lean
-theorem van_ofA (hA : HeckeCorrMapExists) (xt : StepTypesPreserved) (hZ : UnitaryVanishing.MainZ) (hD : UnitaryVanishing.DK) (hM : UnitaryVanishing.ModelSchemeHypotheses) (hGW : UnitaryVanishing.ModelSy…
-~~~
+In this directory, [Uniformisation.Main](Main.lean#L199) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverContext.lean](CoverContext.lean#L626) at line 626
+- $( a : F )$
 
-~~~lean
-theorem disc_neg {F : Type} [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) :
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , 0 \lt n \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( n : F ) \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_int
+    (a : F) :
+    ∃ n : ℕ, 0 < n ∧ IsIntegral ℤ ((n : F) * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticData"]
+    m1["Main"]
+    m2["ComplexTorusLattice"]
+    m3["CoverContext"]
+    m4["FamilyFibres"]
+    m5["MarkingRealMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Uniformisation.AnalyticData](AnalyticData.lean) · [Uniformisation.Main](Main.lean) · [Uniformisation.ComplexTorusLattice](ComplexTorusLattice.lean) · [Uniformisation.CoverContext](CoverContext.lean) · [Uniformisation.FamilyFibres](FamilyFibres.lean) · [Uniformisation.MarkingRealMap](MarkingRealMap.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [Uniformisation/CoverContext](CoverContext.lean) → [UnitaryGroup/IntegralAdelesLattice](../../Adeles/UnitaryGroup/IntegralAdelesLattice.lean) |
 | HeckeMaps | 2 | [Uniformisation/MajorantPositivity](MajorantPositivity.lean) → [HeckeMaps/IsogenyOnPoints](../HeckeMaps/IsogenyOnPoints.lean) |
 | AbelianVarieties | 1 | [Uniformisation/CoverContext](CoverContext.lean) → [LocalTheory/OrdinaryCMPoints](../../AbelianVarieties/LocalTheory/OrdinaryCMPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

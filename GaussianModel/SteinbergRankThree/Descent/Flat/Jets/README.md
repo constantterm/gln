@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/GenericJets
 
 [Jets/Main](Main.lean) → [GenericJets/Main](../GenericJets/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `shift_apply`
 
-~~~lean
-theorem Twist.exists_jets (t : Twist F 𝓕) {c : ℝ} (plus : Nef (c • F.H + D)) (minus : Nef (c • F.H - D)) {T} (m : T ∈ A.v.frames)
-~~~
+In this directory, [Jets.Translates](Translates.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translates.lean](Translates.lean#L123) at line 123
+- $( u \thinspace X \thinspace n )$
 
-~~~lean
-theorem exists_dot_shift (x : 𝓕.Rational X) (plus : Variety.Nef (c • v.H + D)) (minus : Variety.Nef (c • v.H - D)) (e : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+v . \mathsf{shift} \thinspace u \thinspace X \thinspace n = v . \mathsf{shifted} \thinspace ( u \thinspace n ) \thinspace ( X \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_apply
+    (u X n) :
+    v.shift u X n = v.shifted (u n) (X n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["Translates"]
+    m2["Projection"]
+    m3["Main"]
+    m4["Terms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Translates.Classes](Translates/Classes.lean) · [Jets.Translates](Translates.lean) · [Flat.Projection](../Projection.lean) · [Jets.Main](Main.lean) · [Representatives.Terms](../Ultraproduct/Representatives/Terms.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericJets | 1 | [Jets/Main](Main.lean) → [GenericJets/Main](../GenericJets/Main.lean) |
 | Picard | 1 | [Translates/Classes](Translates/Classes.lean) → [Volumes/Translates](../../../Picard/Modules/IntersectionNumbers/Volumes/Translates.lean) |
 | Ultraproduct | 1 | [Jets/Translates](Translates.lean) → [Representatives/Terms](../Ultraproduct/Representatives/Terms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

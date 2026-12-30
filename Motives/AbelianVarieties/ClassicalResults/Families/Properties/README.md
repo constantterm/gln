@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [AbelianVarieti
 
 [Properties/Basic](Basic.lean) → [PeriodTheorem/MasserWustholz](../../AbelianVarieties/PeriodTheorem/MasserWustholz.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L73) at line 73
+## Statement of `gal_inv_mul`
 
-~~~lean
-theorem isUnit_betti (hx : X.IsPointOfBase x) (e : Qbar →+* ℂ) : IsUnit (X.betti x e) := by
-~~~
+In this directory, [Properties.Basic](Basic.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L7) at line 7
+- $( \mathsf{hx} : X . \mathsf{IsPointOfBase} \thinspace x )$
 
-~~~lean
-theorem lRigid (ℓ : ℕ) [Fact ℓ.Prime] : LRigid ℓ := by
-~~~
+- $( \sigma : \mathsf{GalQ} )$
+
+The conclusion is
+
+$$
+X . \mathsf{gal} \thinspace \sigma^{-1} \thinspace ( \sigma \thinspace \circ x ) \cdot X . \mathsf{gal} \thinspace \sigma \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_inv_mul
+    (hx : X.IsPointOfBase x)
+    (σ : GalQ) :
+    X.gal σ⁻¹ (σ ∘ x) * X.gal σ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Properties.Basic"]
+    m2["Abelian.Basic"]
+    m3["Rigidity"]
+    m4["WeilPairingGalois"]
+    m5["MasserWustholz"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Properties.Defs](Defs.lean) · [Properties.Basic](Basic.lean) · [Abelian.Basic](../../../Shtukas/Abelian/Basic.lean) · [Properties.Rigidity](Rigidity.lean) · [Properties.WeilPairingGalois](WeilPairingGalois.lean) · [PeriodTheorem.MasserWustholz](../../AbelianVarieties/PeriodTheorem/MasserWustholz.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [Properties/Monodromy](Monodromy.lean) → [DivisionTower/Main](../../Curves/DivisionTower/Main.lean) |
 | Heights | 3 | [Properties/Rigidity](Rigidity.lean) → [CanonicalLifts/SmallHeight](../../Heights/CanonicalLifts/SmallHeight.lean) |
 | ModuliSpaces | 2 | [Properties/Defs](Defs.lean) → [SiegelFamily/Defs](../../ModuliSpaces/SiegelFamily/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

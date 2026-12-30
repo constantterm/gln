@@ -16,17 +16,53 @@ One exit from this directory is [LayerDefs](LayerDefs.lean), imported by [Linear
 
 [RootTower/LayerDefs](LayerDefs.lean) → [Crystalline/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LayerDefs.lean](LayerDefs.lean#L13) at line 13
+## Statement of `euler_deg`
 
-~~~lean
-structure Floor (hF : Main.FamilyTheorems) (𝔰 : Fam.Source B) (R : Root J.p C A) (M : Model G B) (f : M.Y.𝕋W →+* R.Λ) where
-~~~
+In this directory, [RootTower.Satake](Satake.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerZeta.lean](LayerZeta.lean#L20) at line 20
+- $( h : \mathsf{IsGerm} \thinspace G . \mathsf{fam} \thinspace f )$
 
-~~~lean
-@[reducible] def Floor.zeta (F : Floor hF 𝔰 R M f) (h2 : Main.PartB2 Δ) : R.Zeta M.setting where
-~~~
+- $\lbrace w \thinspace Q \rbrace$
+
+- $( e : \mathsf{EulerAt} \thinspace G . \mathsf{fam} \thinspace f \thinspace w \thinspace Q )$
+
+The conclusion is
+
+$$
+Q . \mathsf{coeff} \thinspace 0 = 1 \land Q . \mathsf{natDegree} \le J . p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem euler_deg
+    (h : IsGerm G.fam f)
+    {w Q}
+    (e : EulerAt G.fam f w Q) :
+    Q.coeff 0 = 1 ∧ Q.natDegree ≤ J.p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeBaseChange"]
+    m1["Satake"]
+    m2["SatakeInduced"]
+    m3["EulerFactors"]
+    m4["CrystallineOfKurihara"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RootTower.SatakeBaseChange](SatakeBaseChange.lean) · [RootTower.Satake](Satake.lean) · [RootTower.SatakeInduced](SatakeInduced.lean) · [Germs.EulerFactors](../../Multivectors/Germs/EulerFactors.lean) · [RootTower.CrystallineOfKurihara](CrystallineOfKurihara.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [RootTower/CrystallineOfKurihara](CrystallineOfKurihara.lean) → [Crystalline/Main](../Main.lean) |
 | Multivectors | 2 | [RootTower/LayerDefs](LayerDefs.lean) → [InitialForms/BaseLayer](../../Multivectors/InitialForms/BaseLayer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

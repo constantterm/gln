@@ -16,17 +16,52 @@ One exit from this directory is [SimpleModules/UniqueMaximalSubmodule](SimpleMod
 
 [SimpleModules/UniqueMaximalSubmodule](SimpleModules/UniqueMaximalSubmodule.lean) → [LanglandsQuotients/Uniqueness](../RealGroups/LanglandsQuotients/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SimpleModules/UniqueMaximalSubmodule.lean](SimpleModules/UniqueMaximalSubmodule.lean#L72) at line 72
+## Statement of `rho_simp`
 
-~~~lean
-theorem umO : UmO := fun 𝕜 _ n χ P le gP => by
-~~~
+In this subtree, [SimpleModules.TensorProducts](SimpleModules/TensorProducts.lean#L335) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleModules/Isotypic.lean](SimpleModules/Isotypic.lean#L665) at line 665
+- $( W : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathbf{N1} \thinspace \pi \thinspace h \thinspace v ) )$
 
-~~~lean
-theorem irrMultFreeOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LanglandsQuotient.IrrMultFree := (bridgeOf hG).2.2.1 uniqueMaximal_of_no_repetition
-~~~
+- $( \mathsf{hW} : \forall p , \forall x \in W , \mathsf{rhoP} \thinspace \pi \thinspace h \thinspace v \thinspace p \thinspace x \in W )$
+
+Here $\mathbf{N1}$ denotes `LocalTensorSpace`.
+
+The conclusion is
+
+$$
+W = \bot \lor W = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_simp
+    (W : Submodule ℂ (LocalTensorSpace π h v))
+    (hW : ∀ p, ∀ x ∈ W, rhoP π h v p x ∈ W) :
+    W = ⊥ ∨ W = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedEmbeddings"]
+    m1["TensorProducts"]
+    m2["OrthogonalProjection"]
+    m3["IrreducibilityStatements"]
+    m4["Isotypic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.InducedEmbeddings](../../SmallRank/PadicGroups/LocalLanglands/InducedEmbeddings.lean) · [SimpleModules.TensorProducts](SimpleModules/TensorProducts.lean) · [InducedModules.OrthogonalProjection](../AutomorphicForms/InducedModules/OrthogonalProjection.lean) · [LanglandsQuotients.IrreducibilityStatements](../Statements/LanglandsQuotients/IrreducibilityStatements.lean) · [SimpleModules.Isotypic](SimpleModules/Isotypic.lean)
 
 ## Subdirectories
 
@@ -56,5 +91,3 @@ theorem irrMultFreeOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary)
 | GaloisRepresentations | 4 | [FiniteGroups/ArtinPoleFormula](FiniteGroups/ArtinPoleFormula.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | RealGroups | 3 | [SimpleModules/Isotypic](SimpleModules/Isotypic.lean) → [LanglandsQuotients/Uniqueness](../RealGroups/LanglandsQuotients/Uniqueness.lean) |
 | AdmissibleClasses | 1 | [FiniteGroups/ArtinPoleFormula](FiniteGroups/ArtinPoleFormula.lean) → [CuspidalityCriteria/Mackey](../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

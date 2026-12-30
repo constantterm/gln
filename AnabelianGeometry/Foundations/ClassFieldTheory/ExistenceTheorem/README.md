@@ -16,17 +16,53 @@ One exit from this directory is [TameReduction](TameReduction.lean), imported by
 
 [ExistenceTheorem/TameReduction](TameReduction.lean) → [LocalNorms/UnramifiedCharacter](../LocalNorms/UnramifiedCharacter.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameReduction.lean](TameReduction.lean#L107) at line 107
+## Statement of `valuation_eq_one_of_sub_one_lt_one₄`
 
-~~~lean
-theorem heckeCharacterHasGaloisCharacter_of_tame_unramified_count (hR : ArtinReciprocityCharacters) (hI : ChebotarevGaloisCharacterUnique) (hB : TameCharacterCount) (hD : TameExistenceDescent)
-~~~
+In this directory, [ExistenceTheorem.ReciprocityLemmas](ReciprocityLemmas.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromReciprocity.lean](FromReciprocity.lean#L20) at line 20
+- $( x : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem heckeCharacterHasGaloisCharacter_of_reciprocity (hId : BId) (hRD : GaloisCharacterReciprocity) (hB : TameCharacterCount) (hD : TameExistenceDescent) (hP : UnramifiedPCharacterCount) :
-~~~
+- $\lbrace a : K \rbrace$
+
+- $( \mathsf{ha} : x . 1 . \mathsf{valuation} \thinspace ( a - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+x . 1 . \mathsf{valuation} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_sub_one_lt_one₄
+    (x : B.HPlace ka K)
+    {a : K}
+    (ha : x.1.valuation (a - 1) < 1) :
+    x.1.valuation a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameReduction"]
+    m1["ReciprocityLemmas"]
+    m2["ReciprocityMap"]
+    m3["Reciprocity"]
+    m4["UnramifiedCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ExistenceTheorem.TameReduction](TameReduction.lean) · [ExistenceTheorem.ReciprocityLemmas](ReciprocityLemmas.lean) · [ExistenceTheorem.ReciprocityMap](ReciprocityMap.lean) · [ExistenceTheorem.Reciprocity](Reciprocity.lean) · [LocalNorms.UnramifiedCharacter](../LocalNorms/UnramifiedCharacter.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldCharacters | 1 | [ExistenceTheorem/TameAndPPart](TameAndPPart.lean) → [FunctionFieldCharacters/Lemmas](../FunctionFieldCharacters/Lemmas.lean) |
 | KummerSelmerCount | 1 | [ExistenceTheorem/TameReduction](TameReduction.lean) → [KummerSelmerCount/Defs](../KummerSelmerCount/Defs.lean) |
 | LocalNorms | 1 | [ExistenceTheorem/TameReduction](TameReduction.lean) → [LocalNorms/UnramifiedCharacter](../LocalNorms/UnramifiedCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

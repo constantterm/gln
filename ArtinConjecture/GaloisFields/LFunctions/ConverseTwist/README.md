@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ConverseTwist/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exponent_of_mem_tensor`
 
-~~~lean
-theorem ArtinGaloisProofs.ConverseTheoremNiceness.twistP_holds : ArtinGaloisProofs.ConverseTheoremNiceness.TwistP := ArtinGaloisProofs.ConverseTwistedParameters.main
-~~~
+In this directory, [ConverseTwist.TensorExponents](TensorExponents.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedFamily.lean](TwistedFamily.lean#L17) at line 17
+- $\lbrace l : \mathbf{N1} . \mathsf{Loc} \rbrace$
 
-~~~lean
-theorem main : ArtinGaloisProofs.ConverseTheoremNiceness.TwistP := by
-~~~
+- $\lbrace \varphi \thinspace \psi : l . \mathsf{Par} \rbrace$
+
+- $\lbrace a : l . \mathsf{Irr} \times \mathbb{R} \rbrace$
+
+- $( h : a \in \mathsf{tenP} \thinspace \varphi \thinspace \psi )$
+
+Here $\mathbf{N1}$ denotes `SymmetricPowerDeduction`.
+
+The conclusion is
+
+$$
+\exists b \in \varphi , \exists c \in \psi , a . 2 = b . 2 + c . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponent_of_mem_tensor
+    {l : SymmetricPowerDeduction.Loc}
+    {φ ψ : l.Par}
+    {a : l.Irr × ℝ}
+    (h : a ∈ tenP φ ψ) :
+    ∃ b ∈ φ, ∃ c ∈ ψ, a.2 = b.2 + c.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerFactorRoots"]
+    m1["TensorExponents"]
+    m2["RealGammaFactors"]
+    m3["UnramifiedTwists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConverseTwist.EulerFactorRoots](EulerFactorRoots.lean) · [ConverseTwist.TensorExponents](TensorExponents.lean) · [CompletedLFunctions.RealGammaFactors](../../../../Functoriality/Statements/LFunctions/CompletedLFunctions/RealGammaFactors.lean) · [ConverseTwist.UnramifiedTwists](UnramifiedTwists.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ConverseTwist/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [ConverseTwist/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

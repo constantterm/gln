@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [MainConjecture/D
 
 [Descent/Defs](Defs.lean) → [Descent/Defs](../../../AllFields/EveryField/MainConjecture/Descent/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `q_pos`
 
-~~~lean
-def IsOne {F : Type} [Field F] [NumberField F] (S : RamanujanSelberg.RealIsobaricSum F) : Prop :=
-~~~
+In this directory, [Descent.ShiftedStrongMultiplicityOne](ShiftedStrongMultiplicityOne.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicBaseChange.lean](CyclicBaseChange.lean#L292) at line 292
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem step (h : F ≤ K) (hF : IsTotallyComplexField F) {e : ℕ} (he : CycExt e F K) (Sd : RamanujanSelberg.RealIsobaricSum F)
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : RamanujanSelberg.Pl F) :
+    0 < RamanujanSelberg.q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatchingRelations"]
+    m1["ShiftedStrong<br/>MultiplicityOne"]
+    m2["IndependentDescentStep"]
+    m3["UnitarySumParameters"]
+    m4["ShiftedBase<br/>ChangeInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.MatchingRelations](MatchingRelations.lean) · [Descent.ShiftedStrongMultiplicityOne](ShiftedStrongMultiplicityOne.lean) · [CyclicDescent.IndependentDescentStep](../../../GaloisFields/AutomorphicForms/CyclicDescent/IndependentDescentStep.lean) · [WeakBaseChange.UnitarySumParameters](../../../GaloisFields/AutomorphicForms/WeakBaseChange/UnitarySumParameters.lean) · [Descent.ShiftedBaseChangeInduction](ShiftedBaseChangeInduction.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 6 | [Descent/CyclicBaseChange](CyclicBaseChange.lean) → [Global/Lift](../../../AllFields/EveryField/MainConjecture/Descent/Global/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

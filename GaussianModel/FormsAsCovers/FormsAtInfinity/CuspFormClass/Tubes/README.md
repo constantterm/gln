@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAtInfinity/
 
 [Tubes/Main](Main.lean) → [CuspFormClass/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `of_dist`
 
-~~~lean
-theorem Planar.exists_isFibreComponentAtlas {ι} (m : Matches K ι) : ∀ᶠ y₀ in 𝓝[>] (0 : ℝ), ∀ (N : ℕ) [NeZero N], 3 ≤ N → ∀ {φ μ}, Tests.Cusp.IsTame N φ →
-~~~
+In this directory, [Tubes.PatchRadii](PatchRadii.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TubeEdges.lean](TubeEdges.lean#L157) at line 157
+- $( h : n \cdot \mathsf{dist} \thinspace ( \mathsf{columns} \thinspace ( \mathsf{toReal} \thinspace K \thinspace ( \mathsf{of} \thinspace x . 1 ) ) ) \thinspace \mathsf{std} \le r )$
 
-~~~lean
-theorem exists_true : ∀ᶠ N in atTop, ∀ᶠ j in atTop, ∀ᶠ ε in 𝓝[>] 0, ∃ δ > 0, ∃ d ≠ 0, ∃ M ≥ 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{drift} \thinspace K \thinspace x \le r \land \mathsf{error} \thinspace K \thinspace x \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_dist
+    (h : n * dist (columns (toReal K (of x.1))) std ≤ r) :
+    drift K x ≤ r ∧ error K x ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThomPolynomialDivisors"]
+    m1["PatchRadii"]
+    m2["LatticePartitionOfUnity"]
+    m3["TubeCoordinates"]
+    m4["Weights"]
+    m5["Patch"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tubes.ThomPolynomialDivisors](ThomPolynomialDivisors.lean) · [Tubes.PatchRadii](PatchRadii.lean) · [RealPlaces.LatticePartitionOfUnity](../../../NearClass/RealPlaces/LatticePartitionOfUnity.lean) · [DeepTube.TubeCoordinates](../../DeepTube/TubeCoordinates.lean) · [Tubes.Weights](Weights.lean) · [Tubes.Patch](Patch.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 6 | [Tubes/TubeEdges](TubeEdges.lean) → [ExactTests/DeepBandEdges](../../../MainTheorem/ExactTests/DeepBandEdges.lean) |
 | Main.lean | 1 | [Tubes/Main](Main.lean) → [CuspFormClass/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [FourierTransform/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `integralAdele_congr`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_psi → AdelicAnalysis.ArchimedeanFourierTransform → AdelicAnalysis.CongruenceIndicatorFourierTransform → BumpFourierTransf…
-~~~
+In this directory, [FourierTransform.Modulation](Modulation.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modulation.lean](Modulation.lean#L52) at line 52
+- $\lbrace x \thinspace y : \mathsf{Ad} \thinspace k \rbrace$
 
-~~~lean
-theorem ft_modulation_eq_shift [AdeleTopologyProperties k] {m : ℕ} (hadd : ∀ x y : Ad k, psi (x + y) = psi x * psi y) (c0 : ℂ) (F : (Fin m → Ad k) → ℂ)
-~~~
+- $( h : \forall v , \mathsf{pv} \thinspace v \thinspace x = \mathsf{pv} \thinspace v \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace x \leftrightarrow \mathbf{N1}_{2} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralAdele_congr
+    {x y : Ad k}
+    (h : ∀ v, pv v x = pv v y) :
+    IsIntegralAdele₂ x ↔ IsIntegralAdele₂ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Modulation"]
+    m2["ExplicitFormula"]
+    m3["AdelicPhase"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MatrixZetaIntegrals.Statement](../../../MatrixZetaIntegrals/Statement.lean) · [FourierTransform.Modulation](Modulation.lean) · [FourierTransform.ExplicitFormula](ExplicitFormula.lean) · [TestFunctions.AdelicPhase](../../LocalZetaFunction/TestFunctions/AdelicPhase.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [FourierTransform/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [FourierTransform/Modulation](Modulation.lean) → [TestFunctions/AdelicPhase](../../LocalZetaFunction/TestFunctions/AdelicPhase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

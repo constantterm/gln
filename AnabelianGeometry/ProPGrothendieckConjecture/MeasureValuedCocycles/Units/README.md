@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [MeasureValue
 
 [Units/Part01](Part01.lean) → [Assembly/Measures](../Assembly/Measures.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L48) at line 48
+## Statement of `mk_surj`
 
-~~~lean
-theorem thH1 : H1 := by
-~~~
+In this directory, [Units.Part07](Part07.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem thH2 : H1 → H2 := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( m : \mathsf{MM} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists u , m = \mathsf{mk}^{\prime} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_surj
+    {K : Type}
+    [Field K]
+    (m : MM K) :
+    ∃ u, m = mk' u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["Part07"]
+    m2["TestFunctions"]
+    m3["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Measures.PadicContinuity](../Measures/PadicContinuity.lean) · [Units.Part07](Part07.lean) · [Statements.TestFunctions](../Statements/TestFunctions.lean) · [Assembly.Measures](../Assembly/Measures.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 10 | [Units/Part01](Part01.lean) → [Assembly/Measures](../Assembly/Measures.lean) |
 | RestrictedRamification | 1 | [Units/Part10](Part10.lean) → [DecompositionGroups/UnitTrace](../../RestrictedRamification/DecompositionGroups/UnitTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [ContractionDecay](ContractionDecay.lean), impor
 
 [MeasureTheory/ContractionDecay](ContractionDecay.lean) → [NumberField/SiegelVolume](../NumberField/SiegelVolume.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContractionDecay.lean](ContractionDecay.lean#L137) at line 137
+## Statement of `shell_zero_eq`
 
-~~~lean
-theorem measure_lt_top_of_measure_inter_lt_top (μ : Measure G) [μ.IsMulLeftInvariant]
-~~~
+In this directory, [MeasureTheory.ContractionDecay](ContractionDecay.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingDichotomy.lean](ScalingDichotomy.lean#L70) at line 70
+- $( S : \mathsf{Set} \thinspace G )$
 
-~~~lean
-theorem measure_eq_zero_or_top_of_mul_preimage_eq (μ : Measure G) [μ.IsMulLeftInvariant]
-~~~
+- $( \varphi : G \to \mathbb{R} )$
+
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $( r : \mathbb{R} )$
+
+- $( \mathsf{hSc} : \forall g \in S , c \le \varphi \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{shell} \thinspace S \thinspace \varphi \thinspace c \thinspace r \thinspace 0 = S \cap \varphi \thinspace^{-1\prime} \thinspace \mathsf{Iio} \thinspace ( r \cdot c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shell_zero_eq
+    (S : Set G)
+    (φ : G → ℝ)
+    {c : ℝ}
+    (r : ℝ)
+    (hSc : ∀ g ∈ S, c ≤ φ g) :
+    shell S φ c r 0 = S ∩ φ ⁻¹' Iio (r * c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContractionDecay"]
+    m1["SiegelVolume"]
+    m2["StandardMeasureData"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MeasureTheory.ContractionDecay](ContractionDecay.lean) · [NumberField.SiegelVolume](../NumberField/SiegelVolume.lean) · [AutomorphicForm.StandardMeasureData](../AutomorphicForm/StandardMeasureData.lean)
 
 ## Files here
 
@@ -44,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberField | 2 | [MeasureTheory/ContractionDecay](ContractionDecay.lean) → [NumberField/SiegelVolume](../NumberField/SiegelVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

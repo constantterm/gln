@@ -16,17 +16,52 @@ One exit from this directory is [HilbertStatement](HilbertStatement.lean), impor
 
 [UnitaryRepresentations/HilbertStatement](HilbertStatement.lean) → [ArchimedeanComponents/UnitarisedComponent](../../../../Results/AllFields/ArchimedeanComponents/UnitarisedComponent.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HilbertStatement.lean](HilbertStatement.lean#L1227) at line 1227
+## Statement of `mem_back`
 
-~~~lean
-theorem ext_iso (hD : IsFundamentalDomain Γ D μ) (hΓ : ∀ K : Set X, IsCompact K → (K ∩ Γ).Finite)
-~~~
+In this directory, [UnitaryRepresentations.HilbertStatement](HilbertStatement.lean#L834) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractFlath.lean](AbstractFlath.lean#L364) at line 364
+- $\lbrace Z \rbrace$
 
-~~~lean
-theorem smoothFlathProperty_holds : SmoothFlathProperty H := fun G1 G2 _ _ _ _ _ _ j1 j2 f Y _ _ τ ipY ha hi pd inv =>
-~~~
+- $( \varphi : \sigma )$
+
+The conclusion is
+
+$$
+\varphi . 1 \in \mathsf{back} \thinspace h \sigma \thinspace Z \leftrightarrow \mathsf{jH} \thinspace h \sigma \thinspace \varphi \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_back
+    {Z}
+    (φ : σ) :
+    φ.1 ∈ back hσ Z ↔ jH hσ φ ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactQuotient"]
+    m1["HilbertStatement"]
+    m2["Statement"]
+    m3["HeckeOperators"]
+    m4["AbstractFlath"]
+    m5["PositiveForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [UnitaryRepresentations.HilbertStatement](HilbertStatement.lean) · [AnalyticHypotheses.Statement](../../Assembly/AnalyticHypotheses/Statement.lean) · [CuspFormSeparation.HeckeOperators](../../AutomorphicForms/CuspFormSeparation/HeckeOperators.lean) · [UnitaryRepresentations.AbstractFlath](AbstractFlath.lean) · [UnitaryRepresentations.PositiveForms](PositiveForms.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 8 | [UnitaryRepresentations/HilbertStatement](HilbertStatement.lean) → [EulerPoincareKernels/Defs](../../RealGroups/EulerPoincareKernels/Defs.lean) |
 | LFunctions | 3 | [UnitaryRepresentations/HilbertStatement](HilbertStatement.lean) → [ConverseTheorem/SpectralExpansion](../../LFunctions/ConverseTheorem/SpectralExpansion.lean) |
 | PadicGroups | 3 | [UnitaryRepresentations/HilbertStatement](HilbertStatement.lean) → [DivisionAlgebraUnits/Topology](../../PadicGroups/DivisionAlgebraUnits/Topology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

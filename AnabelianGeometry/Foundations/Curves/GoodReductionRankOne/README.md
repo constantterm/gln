@@ -16,17 +16,67 @@ One exit from this directory is [UniqueGoodRingStatements](UniqueGoodRingStateme
 
 [GoodReductionRankOne/UniqueGoodRingStatements](UniqueGoodRingStatements.lean) → [KummerGenus/StepGenus](../KummerGenus/StepGenus.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniqueGoodRingStatements.lean](UniqueGoodRingStatements.lean#L62) at line 62
+## Statement of `grdOne2R5_genus_unique`
 
-~~~lean
-theorem grdOne2R5_good_unique {k₁ F : Type} [Field k₁] [Field F] {ι : k₁ →+* F}
-~~~
+In this directory, [GoodReductionRankOne.UniqueGoodRingStatements](UniqueGoodRingStatements.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerSubgroups.lean](LayerSubgroups.lean#L16) at line 16
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def grdOneD (W : ValuationSubring (twT k₁ L A l (Set.range S))) : Subgroup (towerGaloisGroup₂ k₁ L A l (Set.range S)) where
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $\lbrace g \thinspace g^{\prime} : \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+- $( h^{\prime} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g^{\prime} )$
+
+The conclusion is
+
+$$
+g = g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grdOne2R5_genus_unique
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    {g g' : ℤ}
+    (h : IsGenus K F g)
+    (h' : IsGenus K F g') :
+    g = g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLayerStatements"]
+    m1["UniqueGoodRingStatements"]
+    m2["LayerSubgroups"]
+    m3["FixedFieldFinite"]
+    m4["UniqueGoodRing"]
+    m5["StepGenus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionRankOne.FiniteLayerStatements](FiniteLayerStatements.lean) · [GoodReductionRankOne.UniqueGoodRingStatements](UniqueGoodRingStatements.lean) · [GoodReductionRankOne.LayerSubgroups](LayerSubgroups.lean) · [GoodReductionRankOne.FixedFieldFinite](FixedFieldFinite.lean) · [GoodReductionRankOne.UniqueGoodRing](UniqueGoodRing.lean) · [KummerGenus.StepGenus](../KummerGenus/StepGenus.lean)
 
 ## Files here
 
@@ -78,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [GoodReductionRankOne/GoodRingBelow](GoodRingBelow.lean) → [GoodReductionRankOne/Part02](../../Assembly/GoodReductionRankOne/Part02.lean) |
 | ResidueTower | 6 | [GoodReductionRankOne/Conjugation](Conjugation.lean) → [ResidueTower/ResidueCurve](../ResidueTower/ResidueCurve.lean) |
 | GoodReduction | 5 | [GoodReductionRankOne/CofinalLayers](CofinalLayers.lean) → [GoodReduction/GaussRingStatements](../GoodReduction/GaussRingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

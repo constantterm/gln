@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Condi
 
 [Hull/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) → [PCurvature/Main](../Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `Factors.count_le`
 
-~~~lean
-theorem scales {F : Type} [Field F] [NumberField F] (m σ : Type) [Fintype m] [Fintype σ] [DecidableEq σ] [Nonempty σ] {ι : F →+* ℂ}
-~~~
+In this subtree, [Lengths.Smith](Lengths/Smith.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L16) at line 16
+- $[ \mathsf{Finite} \thinspace R ]$
 
-~~~lean
-structure Box (m σ : Type) where
-~~~
+The conclusion is
+
+$$
+\mathsf{Factors} \thinspace a \thinspace b \to \mathsf{count} \thinspace a \le \mathsf{count} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Factors.count_le
+    [Finite R] :
+    Factors a b → count a ≤ count b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Smith"]
+    m2["Project"]
+    m3["Dictionary"]
+    m4["Near"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Hull.Statement](Statement.lean) · [Lengths.Smith](Lengths/Smith.lean) · [Lengths.Project](Lengths/Project.lean) · [Lengths.Dictionary](Lengths/Dictionary.lean) · [Infinity.Near](Infinity/Near.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalBoxes | 2 | [Hull/Statement](Statement.lean) → [UniversalBoxes/Defs](../UniversalBoxes/Defs.lean) |
 | Conditional.lean | 1 | [Hull/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) |
 | ZeroEstimate | 1 | [Hull/Statement](Statement.lean) → [Liouville/Values](../ZeroEstimate/Liouville/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

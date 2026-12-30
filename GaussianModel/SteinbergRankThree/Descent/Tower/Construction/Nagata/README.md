@@ -16,17 +16,47 @@ One exit from this directory is [ImposedConditions](ImposedConditions.lean), imp
 
 [Nagata/ImposedConditions](ImposedConditions.lean) → [Factor/Main](../Existence/Sections/Factor/Main.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ImposedConditions.lean](ImposedConditions.lean#L34) at line 34
+## Statement of `degree_map`
 
-~~~lean
-theorem eventually_colength_ball_le_weight {P} (x : (fam K u).Tame X) (r : (fam K u).Rational P) (c : Counts u w ρ (up z.toHom X) (up z.toHom P)) (thin : l * O.degree B < w) (ρ0 : 0 < ρ) :
-~~~
+In this directory, [Nagata.NefDifference](NefDifference.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NefDifference.lean](NefDifference.lean#L44) at line 44
+- $( f : K . \mathsf{Hom} \thinspace L )$
 
-~~~lean
-theorem nef_sub_sum (n : Nef ξ) (w0 : ∀ i, 0 ≤ w i) (thin : ∀ i, 4 * O.degree B * w i ≤ t)
-~~~
+The conclusion is
+
+$$
+( O . \mathsf{map} \thinspace f ) . \mathsf{degree} \thinspace B = O . \mathsf{degree} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_map
+    (f : K.Hom L) :
+    (O.map f).degree B = O.degree B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleBall"]
+    m1["NefDifference"]
+    m2["NefProperty"]
+    m3["Main"]
+    m4["Surface"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nagata.SingleBall](SingleBall.lean) · [Nagata.NefDifference](NefDifference.lean) · [Nagata.NefProperty](../../../../../RankTwo/Multipliers/Nagata/NefProperty.lean) · [Factor.Main](../Existence/Sections/Factor/Main.lean) · [Grid.Surface](../Existence/ProductBalls/Grid/Surface.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Existence | 8 | [Nagata/ImposedConditions](ImposedConditions.lean) → [Factor/Main](../Existence/Sections/Factor/Main.lean) |
 | Jets | 2 | [Nagata/ConditionCount](ConditionCount.lean) → [Jets/VanishingDescent](../Jets/VanishingDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

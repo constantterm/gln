@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaSymmetry/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mul_mem_riemannRochSpace_add₂`
 
-~~~lean
-theorem thetaSymmetry_of (hUq : PlaceDivisorEighthStatement) : J3c := by
-~~~
+In this directory, [ThetaSymmetry.RiemannRochProducts](RiemannRochProducts.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualRelation.lean](DualRelation.lean#L14) at line 14
+- $\lbrace A \thinspace B^{\prime} : C . \mathsf{Dv} \rbrace$
 
-~~~lean
-theorem exists_Rr_dual (hC : C.IsCurveModelWithThetaCharacteristic) (hc : C.HasLaurentCoefficients) (Φ : C.Frm) (d : C.Dv → Ω)
-~~~
+- $\lbrace f \thinspace h : C . F \rbrace$
+
+- $( \mathsf{hf} : f \in B . \mathsf{LSp} \thinspace A )$
+
+- $( \mathsf{hh} : h \in B . \mathsf{LSp} \thinspace B^{\prime} )$
+
+The conclusion is
+
+$$
+f \cdot h \in B . \mathsf{LSp} \thinspace ( A + B^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_riemannRochSpace_add₂
+    {A B' : C.Dv}
+    {f h : C.F}
+    (hf : f ∈ B.LSp A)
+    (hh : h ∈ B.LSp B') :
+    f * h ∈ B.LSp (A + B')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["RiemannRochProducts"]
+    m2["UniformizerPowers"]
+    m3["CanonicalPlusPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [ThetaSymmetry.RiemannRochProducts](RiemannRochProducts.lean) · [SupportRationality.UniformizerPowers](../SupportRationality/UniformizerPowers.lean) · [ThetaSymmetry.CanonicalPlusPoint](CanonicalPlusPoint.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [ThetaSymmetry/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

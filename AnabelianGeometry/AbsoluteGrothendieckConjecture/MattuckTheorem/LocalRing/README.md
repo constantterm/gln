@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LocalRing/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `lc_ne`
 
-~~~lean
-theorem local_ring_at_simple_point : EigenbasisWeightCount X := by
-~~~
+In this directory, [LocalRing.PlaneModelEquation](PlaneModelEquation.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimplePoint.lean](SimplePoint.lean#L76) at line 76
+- $\lbrace Z : \mathsf{Place} \thinspace k \thinspace X . F \rbrace$
 
-~~~lean
-theorem lc_frac {Z W : Place k X.F} {u y : X.F} {a b : k} {G : k[X][X]} (h : Gd Z u y) (hu : Val W u a) (hy : Val W y b)
-~~~
+- $\lbrace u \thinspace y : X . F \rbrace$
+
+- $( h : \mathsf{Gd} \thinspace Z \thinspace u \thinspace y )$
+
+- $( a : k )$
+
+The conclusion is
+
+$$
+u - \mathsf{algebraMap} \thinspace k \thinspace X . F \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_ne
+    {Z : Place k X.F}
+    {u y : X.F}
+    (h : Gd Z u y)
+    (a : k) :
+    u - algebraMap k X.F a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuesAndClasses"]
+    m1["PlaneModelEquation"]
+    m2["SimplePoint"]
+    m3["Main"]
+    m4["Action"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MattuckTheorem.ValuesAndClasses](../ValuesAndClasses.lean) · [LocalRing.PlaneModelEquation](PlaneModelEquation.lean) · [LocalRing.SimplePoint](SimplePoint.lean) · [LocalRing.Main](Main.lean) · [Index.Action](../../../PadicSection/Index/Action.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChartsAtSimplePoint.lean | 1 | [LocalRing/Main](Main.lean) → [MattuckTheorem/ChartsAtSimplePoint](../ChartsAtSimplePoint.lean) |
 | FromDivisibility.lean | 1 | [LocalRing/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

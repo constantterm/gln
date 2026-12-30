@@ -16,17 +16,47 @@ One exit from this directory is [MorphismFromSections](MorphismFromSections.lean
 
 [ProjectiveEmbeddings/MorphismFromSections](MorphismFromSections.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MorphismFromSections.lean](MorphismFromSections.lean#L816) at line 816
+## Statement of `exists_mem_nonvanishingOpen`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.exists_projPresentation_of_iSup_eq_top
-~~~
+In this directory, [ProjectiveEmbeddings.ClosedImmersionLocalOnBase](ClosedImmersionLocalOnBase.lean#L581) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePullback.lean](FinitePullback.lean#L135) at line 135
+- $( x : A )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.FiniteBySections.pullback_of_isFinite
-~~~
+The conclusion is
+
+$$
+\exists i , x \in \mathsf{Ug} \thinspace ( r \thinspace i ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_nonvanishingOpen
+    (x : A) :
+    ∃ i, x ∈ Ug (r i) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MorphismFromSections"]
+    m1["ClosedImmersion<br/>LocalOnBase"]
+    m2["OpenCommand"]
+    m3["BaseChange"]
+    m4["ZariskiGluingRigidified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProjectiveEmbeddings.MorphismFromSections](MorphismFromSections.lean) · [ProjectiveEmbeddings.ClosedImmersionLocalOnBase](ClosedImmersionLocalOnBase.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ProjectiveSpace.BaseChange](../ProjectiveSpace/BaseChange.lean) · [PolarisedDescent.ZariskiGluingRigidified](../../AbelianVarieties/PolarisedDescent/ZariskiGluingRigidified.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 6 | [ProjectiveEmbeddings/FiniteIsomorphismInvariance](FiniteIsomorphismInvariance.lean) → [NeronOggShafarevich/AmpleLineBundle](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmpleLineBundle.lean) |
 | Results | 3 | [ProjectiveEmbeddings/FiniteIsomorphismInvariance](FiniteIsomorphismInvariance.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) |
 | Immersions | 1 | [ProjectiveEmbeddings/MorphismFromSections](MorphismFromSections.lean) → [Immersions/QuasiProjectiveFromCocycle](../Immersions/QuasiProjectiveFromCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

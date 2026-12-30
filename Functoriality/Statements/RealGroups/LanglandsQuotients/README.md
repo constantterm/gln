@@ -16,17 +16,47 @@ One exit from this directory is [SumOfImages](SumOfImages.lean), imported by [Al
 
 [LanglandsQuotients/SumOfImages](SumOfImages.lean) → [RestrictedTensorProducts/LocalOperators](../../../../Results/AllFields/RestrictedTensorProducts/LocalOperators.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumOfImages.lean](SumOfImages.lean#L609) at line 609
+## Statement of `k0`
 
-~~~lean
-theorem quotientMapImplication_holds : QuotientMapImplication := fun _ _ K _ _ n W V hI hF =>
-~~~
+In this directory, [LanglandsQuotients.TranslationStep](TranslationStep.lean#L185) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L610) at line 610
+- $( h : \mathsf{Card} \thinspace \beta \thinspace a )$
 
-~~~lean
-theorem stdAll : LanglandsQuotient.StdAll := ⟨brS.1, (brS.2 ontoA).2 uniqueMaximal_all⟩
-~~~
+The conclusion is
+
+$$
+\forall q \in \mathsf{AA} \thinspace \beta , 0 \lt \mathsf{kap} \thinspace \beta \thinspace a \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0
+    (h : Card β a) :
+    ∀ q ∈ AA β, 0 < kap β a q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSwaps"]
+    m1["TranslationStep"]
+    m2["RealQuotients"]
+    m3["LastBlock"]
+    m4["GeneralCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[StandardModules.BlockSwaps](../StandardModules/BlockSwaps.lean) · [LanglandsQuotients.TranslationStep](TranslationStep.lean) · [LanglandsQuotients.RealQuotients](../../Statements/LanglandsQuotients/RealQuotients.lean) · [LanglandsQuotients.LastBlock](LastBlock.lean) · [LanglandsQuotients.GeneralCase](GeneralCase.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [LanglandsQuotients/SumOfImages](SumOfImages.lean) → [RestrictedTensorProducts/LocalOperators](../../../../Results/AllFields/RestrictedTensorProducts/LocalOperators.lean) |
 | Assembly | 2 | [LanglandsQuotients/ParameterUnique](ParameterUnique.lean) → [AutomorphicRepresentations/CuspidalTheorems](../../Assembly/AutomorphicRepresentations/CuspidalTheorems.lean) |
 | AutomorphicRepresentations | 2 | [LanglandsQuotients/QuotientComposition](QuotientComposition.lean) → [AutomorphicRepresentations/RankOneQuotientMaps](../../AutomorphicRepresentations/RankOneQuotientMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

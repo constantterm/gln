@@ -16,17 +16,47 @@ One exit from this directory is [InducedOperators](InducedOperators.lean), impor
 
 [SubquotientOperators/InducedOperators](InducedOperators.lean) → [LengthDimension/FiniteGradings](../FiniteGradings.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedOperators.lean](InducedOperators.lean#L118) at line 118
+## Statement of `cls_eq_zero`
 
-~~~lean
-theorem eq_zero_iff (hg : Induces h f g) (ha : a.mapEnd f ≤ a) : g = 0 ↔ a.mapEnd f ≤ b := by
-~~~
+In this directory, [SubquotientOperators.InducedOperators](InducedOperators.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorImage.lean](TensorImage.lean#L76) at line 76
+- $\lbrace x : a . 1 \rbrace$
 
-~~~lean
-theorem mem_tensorSpan {U : M.Sub Unit} {x : ι → M.toPP.W} :
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace h \thinspace x = 0 \leftrightarrow x . 1 \in b . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq_zero
+    {x : a.1} :
+    cls h x = 0 ↔ x.1 ∈ b.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Calculus"]
+    m1["InducedOperators"]
+    m2["HadamardValuedLattices"]
+    m3["Endomorphisms"]
+    m4["FiniteGradings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DefinableSubmodules.Calculus](../../../Preliminaries/DefinableSubmodules/Calculus.lean) · [SubquotientOperators.InducedOperators](InducedOperators.lean) · [Foundations.HadamardValuedLattices](../../../HadamardValuedLattices.lean) · [ChainGraded.Endomorphisms](../../../HadamardValuedLattices/ChainGraded/Endomorphisms.lean) · [LengthDimension.FiniteGradings](../FiniteGradings.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteGradings.lean | 2 | [SubquotientOperators/InducedOperators](InducedOperators.lean) → [LengthDimension/FiniteGradings](../FiniteGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

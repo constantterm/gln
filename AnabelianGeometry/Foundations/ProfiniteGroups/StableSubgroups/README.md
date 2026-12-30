@@ -16,17 +16,51 @@ One exit from this directory is [TopologicalGenerators](TopologicalGenerators.le
 
 [StableSubgroups/TopologicalGenerators](TopologicalGenerators.lean) → [FiniteGeneration/Tower](../../FundamentalGroups/FiniteGeneration/Tower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopologicalGenerators.lean](TopologicalGenerators.lean#L31) at line 31
+## Statement of `cgStab_holds`
 
-~~~lean
-theorem cgTopGen_holds (l : ℕ) : PadicSections.G.DenseGenerationOfCharacterCount l := by
-~~~
+In this directory, [StableSubgroups.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem cgStab_holds (l : ℕ) : StableOpenNormalSubgroup l := by
-~~~
+Here $\mathbf{N1}$ denotes `StableOpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cgStab_holds
+    (l : ℕ) :
+    StableOpenNormalSubgroup l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedIndex"]
+    m1["StableSubgroups.Main"]
+    m2["Generators"]
+    m3["Statement"]
+    m4["ProLGroups.Main"]
+    m5["ProcyclicTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableSubgroups.BoundedIndex](BoundedIndex.lean) · [StableSubgroups.Main](Main.lean) · [StableSubgroups.Generators](Generators.lean) · [ProLGroups.Statement](../ProLGroups/Statement.lean) · [ProLGroups.Main](../ProLGroups/Main.lean) · [MarkedGroups.ProcyclicTorsionFree](../../FundamentalGroups/MarkedGroups/ProcyclicTorsionFree.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [StableSubgroups/TopologicalGenerators](TopologicalGenerators.lean) → [FiniteGeneration/Tower](../../FundamentalGroups/FiniteGeneration/Tower.lean) |
 | GaloisCohomology | 1 | [StableSubgroups/Main](Main.lean) → [CrossedHomomorphisms/InfiniteTorsionFree](../../GaloisCohomology/CrossedHomomorphisms/InfiniteTorsionFree.lean) |
 | ProLGroups | 1 | [StableSubgroups/Main](Main.lean) → [ProLGroups/Main](../ProLGroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

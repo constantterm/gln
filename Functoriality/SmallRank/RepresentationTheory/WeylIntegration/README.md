@@ -16,17 +16,52 @@ One exit from this directory is [Alternants](Alternants.lean), imported by [Auto
 
 [WeylIntegration/Alternants](Alternants.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Alternants.lean](Alternants.lean#L684) at line 684
+## Statement of `ex_ord`
 
-~~~lean
-theorem bridge : Bridge := by
-~~~
+In this directory, [WeylIntegration.Alternants](Alternants.lean#L615) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchingRule.lean](BranchingRule.lean#L744) at line 744
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem end2 : UltralimitSheetImplication := by
-~~~
+- $( h : a . \mathsf{card} = n )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Fin} \thinspace n \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace t = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ord
+    (a : Multiset ℂ)
+    (h : a.card = n) :
+    ∃ t : Fin n → ℂ, Finset.univ.val.map t = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeClasses"]
+    m1["Alternants"]
+    m2["LeadingTermUnits"]
+    m3["MassAndWeights"]
+    m4["Orthogonality"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTate.SatakeClasses](../../Statements/SatoTate/SatakeClasses.lean) · [WeylIntegration.Alternants](Alternants.lean) · [LaurentPolynomials.LeadingTermUnits](../../Algebra/LaurentPolynomials/LeadingTermUnits.lean) · [LaurentPolynomials.MassAndWeights](../../Algebra/LaurentPolynomials/MassAndWeights.lean) · [WeylIntegration.Orthogonality](Orthogonality.lean) · [SatoTate.Main](../../AutomorphicForms/SatoTate/Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [WeylIntegration/BranchingRule](BranchingRule.lean) → [SatoTate/Dichotomy](../../Assembly/SatoTate/Dichotomy.lean) |
 | BasedRings | 1 | [WeylIntegration/BranchingRule](BranchingRule.lean) → [BasedRings/GradedRingOfWords](../BasedRings/GradedRingOfWords.lean) |
 | Lattices | 1 | [WeylIntegration/BranchingRule](BranchingRule.lean) → [LatticeTheorem/LevelInduction](../../Lattices/LatticeTheorem/LevelInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

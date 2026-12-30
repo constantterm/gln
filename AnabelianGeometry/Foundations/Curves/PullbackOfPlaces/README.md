@@ -16,17 +16,61 @@ One exit from this directory is [FiniteFibres](FiniteFibres.lean), imported by [
 
 [PullbackOfPlaces/FiniteFibres](FiniteFibres.lean) → [ModelCharts/Main](../ModelCharts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFibres.lean](FiniteFibres.lean#L43) at line 43
+## Statement of `valuation_lt_one_iff_inv_not_mem₉`
 
-~~~lean
-theorem matchingPlaceForAlmostAll_holds (h2 : M2) (h3 : M3) (h7 : M7) : MatchingPlaceForAlmostAll := by
-~~~
+In this directory, [PullbackOfPlaces.ReductionOfValues](ReductionOfValues.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteValues.lean](FiniteValues.lean#L31) at line 31
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem badAndPoleValuesFinite_holds (h2 : M2) (h3 : M3) : BadAndPoleValuesFinite := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₉
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    {x : K}
+    (hx : x ≠ 0) :
+    A.valuation x < 1 ↔ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFibres"]
+    m1["ReductionOfValues"]
+    m2["ConverseTheorem.Part01"]
+    m3["PlaceBelow02"]
+    m4["PullbackOfPlaces.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PullbackOfPlaces.FiniteFibres](FiniteFibres.lean) · [PullbackOfPlaces.ReductionOfValues](ReductionOfValues.lean) · [ConverseTheorem.Part01](../ConverseTheorem/Part01.lean) · [DivisorPullback.PlaceBelow02](../DivisorPullback/PlaceBelow02.lean) · [PullbackOfPlaces.Part01](Part01.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralFunctions | 1 | [PullbackOfPlaces/FiniteFibres](FiniteFibres.lean) → [IntegralFunctions/AddConstant](../IntegralFunctions/AddConstant.lean) |
 | MovingDivisors | 1 | [PullbackOfPlaces/FiniteFibres](FiniteFibres.lean) → [MovingDivisors/Statement](../MovingDivisors/Statement.lean) |
 | Valuations | 1 | [PullbackOfPlaces/FiniteValues](FiniteValues.lean) → [GaussPointRestriction/FiniteFibresOfPlaces](../../Valuations/GaussPointRestriction/FiniteFibresOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

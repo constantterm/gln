@@ -16,17 +16,49 @@ One exit from this directory is [WeierstrassTorsionCriterion](WeierstrassTorsion
 
 [DivisionPolynomials/WeierstrassTorsionCriterion](WeierstrassTorsionCriterion.lean) → [EllipticTorsion/WeierstrassReductionInjective](../../../Proofs/EllipticTorsion/WeierstrassReductionInjective.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassTorsionCriterion.lean](WeierstrassTorsionCriterion.lean#L38) at line 38
+## Statement of `rel₃_iff_oddRec`
 
-~~~lean
-theorem WeierstrassCurve.Affine.Point.smul_some_eq_zero_iff
-~~~
+In a related module on the import path, [WeierstrassCurve.EllipticDivisibilitySequence](../../../Definitions/WeierstrassCurve/EllipticDivisibilitySequence.lean#L273) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassOddTorsionCriterion.lean](WeierstrassOddTorsionCriterion.lean#L34) at line 34
+- $( m : \mathbb{Z} )$
 
-~~~lean
-theorem WeierstrassCurve.Affine.Point.nsmul_some_eq_zero_iff_eval_prePsi {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hn : Odd n) {x y : F} (h : W.toAffine.Nons…
-~~~
+The conclusion is
+
+$$
+\mathsf{Rel}_{3} \thinspace W \thinspace ( m + 1 ) \thinspace m \thinspace 1 \leftrightarrow \mathsf{OddRec} \thinspace W \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rel₃_iff_oddRec
+    (m : ℤ) :
+    Rel₃ W (m + 1) m 1 ↔ OddRec W m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elliptic<br/>DivisibilitySequence"]
+    m1["Weierstrass<br/>TorsionCriterion"]
+    m2["OpenCommand"]
+    m3["WeierstrassOdd<br/>TorsionCriterion"]
+    m4["Weierstrass<br/>ReductionInjective"]
+    m5["CharacteristicEquation<br/>TraceZeroTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeierstrassCurve.EllipticDivisibilitySequence](../../../Definitions/WeierstrassCurve/EllipticDivisibilitySequence.lean) · [DivisionPolynomials.WeierstrassTorsionCriterion](WeierstrassTorsionCriterion.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [DivisionPolynomials.WeierstrassOddTorsionCriterion](WeierstrassOddTorsionCriterion.lean) · [EllipticTorsion.WeierstrassReductionInjective](../../../Proofs/EllipticTorsion/WeierstrassReductionInjective.lean) · [FrobeniusEndomorphism.CharacteristicEquationTraceZeroTorsion](../../../Proofs/FrobeniusEndomorphism/CharacteristicEquationTraceZeroTorsion.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 21 | [DivisionPolynomials/WeierstrassTorsionCriterion](WeierstrassTorsionCriterion.lean) → [EllipticTorsion/WeierstrassReductionInjective](../../../Proofs/EllipticTorsion/WeierstrassReductionInjective.lean) |
 | Functoriality | 1 | [DivisionPolynomials/WeierstrassOddTorsionCriterion](WeierstrassOddTorsionCriterion.lean) → [TwistedModularCurve/DivisionPolynomialRoots](../../../../../Functoriality/SmallRank/EllipticCurves/TwistedModularCurve/DivisionPolynomialRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

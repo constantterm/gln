@@ -16,17 +16,54 @@ One exit from this directory is [Filter](Filter.lean), imported by [SteinbergFor
 
 [Generic/Filter](Filter.lean) → [Variety/Generic](../Generic.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Filter.lean](Filter.lean#L134) at line 134
+## Statement of `exists_add_lt`
 
-~~~lean
-theorem rk_diagonals_inf_le_of_frequently {T₀} (m : T₀ ∈ S.frames) (d : ∀ i, Disjoint T₀.sites (T i).sites) {X} (o : On T₀.sitesᶜ X) {c : ℝ}
-~~~
+In this directory, [Generic.Filter](Filter.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerBound.lean](LayerBound.lean#L59) at line 59
+- $( h : S . \mathsf{IsMeet} \thinspace f )$
 
-~~~lean
-theorem rk_le_sub (h : ShareLe S Z ⊥ c) (k : ShareLe S Z Q' (c - d)) (o : On S Q) : rk (Z ⊓ Q.pow ι) ≤ c * rk Q - d * exc Q Q' := by
-~~~
+- $( k : S . \mathsf{IsMeet} \thinspace g )$
+
+- $( x \thinspace y )$
+
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists z , f \thinspace z + g \thinspace z \lt f \thinspace x + g \thinspace y + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_lt
+    (h : S.IsMeet f)
+    (k : S.IsMeet g)
+    (x y)
+    (p : 0 < ε) :
+    ∃ z, f z + g z < f x + g y + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Irreducible"]
+    m1["Filter"]
+    m2["Generic"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Generic.Irreducible](Irreducible.lean) · [Generic.Filter](Filter.lean) · [Variety.Generic](../Generic.lean) · [Kernel.Main](../../Deformation/Kernel/Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FunctionField | 1 | [Generic/LayerBound](LayerBound.lean) → [FunctionField/ApproximateCores](../FunctionField/ApproximateCores.lean) |
 | Generic.lean | 1 | [Generic/Filter](Filter.lean) → [Variety/Generic](../Generic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

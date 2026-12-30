@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Equivaria
 
 [UnramifiedCover/Main](Main.lean) → [EquivariantFrame/Main](../EquivariantFrame/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `fixedFunctionDescendsInCover_of`
 
-~~~lean
-theorem unramifiedGaloisIsCover_of (hEx2 : CurveMapExistence) (hPv : PlaceDivisorSecondStatement) (hGv : GenericValuesStatement) (hMp0 : FunctionFieldMapProperties) (hDe : DerivationStatement) (hDe2 : D…
-~~~
+In this directory, [UnramifiedCover.FixedFunctions](FixedFunctions.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `FixedFunctionDescendsInCover`.
 
-~~~lean
-def UnramifiedGaloisIsCover : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedFunctionDescendsInCover_of :
+    FixedFunctionDescendsInCover
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeBound"]
+    m1["FixedFunctions"]
+    m2["Main"]
+    m3["UniformizerPullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnramifiedCover.DegreeBound](DegreeBound.lean) · [UnramifiedCover.FixedFunctions](FixedFunctions.lean) · [UnramifiedCover.Main](Main.lean) · [UnramifiedCover.UniformizerPullback](UniformizerPullback.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EquivariantFrame | 1 | [UnramifiedCover/Main](Main.lean) → [EquivariantFrame/Main](../EquivariantFrame/Main.lean) |
 | IsotypicPicard | 1 | [UnramifiedCover/Statement](Statement.lean) → [IsotypicPicard/CartierInjectiveCover](../IsotypicPicard/CartierInjectiveCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

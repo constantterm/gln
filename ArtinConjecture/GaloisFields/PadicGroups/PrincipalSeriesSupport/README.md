@@ -16,17 +16,53 @@ One exit from this directory is [PrincipalSeriesStability](PrincipalSeriesStabil
 
 [PrincipalSeriesSupport/PrincipalSeriesStability](PrincipalSeriesStability.lean) → [PrincipalSeries/Quotient](../PrincipalSeries/Quotient.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalSeriesStability.lean](PrincipalSeriesStability.lean#L7) at line 7
+## Statement of `t_lev`
 
-~~~lean
-theorem pSStab_holds : ArtinGalois.PrincipalSeriesJacquet.PrincipalSeriesStable := by
-~~~
+In this directory, [PrincipalSeriesSupport.CellFunctional](CellFunctional.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairsOccur.lean](PairsOccur.lean#L16) at line 16
+- $\lbrace \nu : \mathsf{Fin} \thinspace n \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ParahoricJacquetModule.principalSeriesEigenspaceNeZero_holds₂ : ArtinGalois.ParahoricJacquetModule.PrincipalSeriesEigenspaceNeZero :=
-~~~
+- $( h : \mathbf{N1} \thinspace D \thinspace \nu )$
+
+- $( \mu \thinspace z : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `IsLeviSubgroupDatum`.
+
+The conclusion is
+
+$$
+D . t \thinspace z \in D . L \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t_lev
+    {ν : Fin n → ℤ}
+    (h : IsLeviSubgroupDatum D ν)
+    (μ z : Fin n → ℤ) :
+    D.t z ∈ D.L μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviSubgroups"]
+    m1["CellFunctional"]
+    m2["BlockWeight"]
+    m3["CuspidalDatumEigenvector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BernsteinBlocks.LeviSubgroups](../../../../Functoriality/SmallRank/PadicGroups/BernsteinBlocks/LeviSubgroups.lean) · [PrincipalSeriesSupport.CellFunctional](CellFunctional.lean) · [JacquetModules.BlockWeight](../JacquetModules/BlockWeight.lean) · [PrincipalSeriesSupport.CuspidalDatumEigenvector](CuspidalDatumEigenvector.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrincipalSeries | 3 | [PrincipalSeriesSupport/PrincipalSeriesStability](PrincipalSeriesStability.lean) → [PrincipalSeries/Quotient](../PrincipalSeries/Quotient.lean) |
 | HeckeAlgebras | 2 | [PrincipalSeriesSupport/Main](Main.lean) → [SelectedVectors/EigenspaceSupport](../../HeckeAlgebras/SelectedVectors/EigenspaceSupport.lean) |
 | SolubleLayers | 2 | [PrincipalSeriesSupport/PairsOccur](PairsOccur.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

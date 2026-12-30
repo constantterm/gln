@@ -16,17 +16,42 @@ One exit from this directory is [SpectralPoint](SpectralPoint.lean), imported by
 
 [PlacedFunctional/SpectralPoint](SpectralPoint.lean) → [Spectral/PlacedFunctional](../PlacedFunctional.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralPoint.lean](SpectralPoint.lean#L87) at line 87
+## Statement of `pushVal_zero`
 
-~~~lean
-theorem log_pushVal_onePlace (T : (∀ v, X v) → ℚ) (hy : ∀ u v, y u = y v) : Real.log (pushVal φ y T) = 0 := by
-~~~
+In this directory, [PlacedFunctional.SpectralPoint](SpectralPoint.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorRelations.lean](TensorRelations.lean#L74) at line 74
+The conclusion is
 
-~~~lean
-theorem nonpos_of_mul_le {a c : ℝ} (h : ∀ n : ℕ, n * a ≤ c) : a ≤ 0 := by
-~~~
+$$
+\mathsf{pushVal} \thinspace \varphi \thinspace y \thinspace ( 0 : ( \forall v , X \thinspace v ) \to \mathbb{Q} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pushVal_zero :
+    pushVal φ y (0 : (∀ v, X v) → ℚ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorRelations"]
+    m1["SpectralPoint"]
+    m2["Metric"]
+    m3["PlacedFunctional"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlacedFunctional.TensorRelations](TensorRelations.lean) · [PlacedFunctional.SpectralPoint](SpectralPoint.lean) · [SpectralPoints.Metric](../../../Preliminaries/Tensor/SpectralPoints/Metric.lean) · [Spectral.PlacedFunctional](../PlacedFunctional.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlacedFunctional.lean | 1 | [PlacedFunctional/SpectralPoint](SpectralPoint.lean) → [Spectral/PlacedFunctional](../PlacedFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

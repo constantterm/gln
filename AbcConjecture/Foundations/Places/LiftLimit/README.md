@@ -16,17 +16,51 @@ One exit from this directory is [MonotoneLimit](MonotoneLimit.lean), imported by
 
 [LiftLimit/MonotoneLimit](MonotoneLimit.lean) → [Pointed/Limit](../Pointed/Limit.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonotoneLimit.lean](MonotoneLimit.lean#L97) at line 97
+## Statement of `scale`
 
-~~~lean
-theorem isModel_liftLim (m : ModelOn N) {𝒰 : Ultrafilter ℝ} (h𝒰 : (𝒰 : Filter ℝ) ≤ atTop) :
-~~~
+In this directory, [LiftLimit.MonotoneLimit](MonotoneLimit.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L153) at line 153
+- $\lbrace \xi : \mathbb{R} \rbrace$
 
-~~~lean
-theorem towers {Δ Δ' : ℕ → SysFun N} (h : Towers LeveledPartitionParty.Chain f Δ)
-~~~
+- $( h \xi : 0 \lt \xi )$
+
+- $( \mathsf{hs} : s . \mathsf{Valid} \thinspace \mathsf{Plus} )$
+
+The conclusion is
+
+$$
+J^{\prime} \thinspace ( s . \mathsf{scale} \thinspace \xi ) = \xi \cdot J^{\prime} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scale
+    {ξ : ℝ}
+    (hξ : 0 < ξ)
+    (hs : s.Valid Plus) :
+    J' (s.scale ξ) = ξ * J' s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laws"]
+    m1["MonotoneLimit"]
+    m2["Limit"]
+    m3["ProductLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LiftLimit.Laws](Laws.lean) · [LiftLimit.MonotoneLimit](MonotoneLimit.lean) · [Pointed.Limit](../Pointed/Limit.lean) · [Pointed.ProductLaw](../Pointed/ProductLaw.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Pointed | 1 | [LiftLimit/MonotoneLimit](MonotoneLimit.lean) → [Pointed/Limit](../Pointed/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

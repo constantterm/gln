@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [SteinbergRankThr
 
 [ExactModel/Defs](Defs.lean) → [Frames/ExactModel](../ExactModel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `HasGrids.of_comp`
 
-~~~lean
-structure NearModel (W : Weil Z) (σ : Action Z K) (v : S.Var) extends v.RationalField W.pairs where
-~~~
+In a related module on the import path, [RationalFrames.Grids](../../Surface/RationalFrames/Grids.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : J \to I )$
+
+- $( h : S . \mathsf{HasGrids} \thinspace ( c \thinspace \circ f ) )$
+
+The conclusion is
+
+$$
+S . \mathsf{HasGrids} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasGrids.of_comp
+    (f : J → I)
+    (h : S.HasGrids (c ∘ f)) :
+    S.HasGrids c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grids"]
+    m1["Defs"]
+    m2["Model"]
+    m3["NearlyRational"]
+    m4["ExactModel"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFrames.Grids](../../Surface/RationalFrames/Grids.lean) · [ExactModel.Defs](Defs.lean) · [Frames.Model](../Model.lean) · [Surface.NearlyRational](../../Surface/NearlyRational.lean) · [Frames.ExactModel](../ExactModel.lean) · [ReaderField.Main](../ReaderField/Main.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 2 | [ExactModel/Defs](Defs.lean) → [Orbit/Model](../../Separation/Orbit/Model.lean) |
 | ExactModel.lean | 1 | [ExactModel/Defs](Defs.lean) → [Frames/ExactModel](../ExactModel.lean) |
 | ReaderField | 1 | [ExactModel/Defs](Defs.lean) → [ReaderField/Main](../ReaderField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

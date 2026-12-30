@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [PatchingAlgebra/Defs](Defs.lean) → [LiftingRings/LocalStatements](../../GaloisRepresentations/LiftingRings/LocalStatements.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L731) at line 731
+## Statement of `mem_van`
 
-~~~lean
-theorem PolarisedDeformation.C.patch : PolarisedDeformation.C.Patch := fun _ _ _ R R₀ h d κ _ _ 𝔞 ψ₀ π φ ψ fd =>
-~~~
+In this directory, [PatchingAlgebra.FullSupport](FullSupport.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleProducts.lean](IrreducibleProducts.lean#L875) at line 875
+- $\lbrace r : A . R \rbrace$
 
-~~~lean
-theorem PolarisedDeformation.C.tanDim : PolarisedDeformation.C.TanDim := fun l _ E A I y e fd hy =>
-~~~
+The conclusion is
+
+$$
+r \in \mathsf{van} \thinspace A \thinspace Z \leftrightarrow \forall x \in Z , x \thinspace r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_van
+    {r : A.R} :
+    r ∈ van A Z ↔ ∀ x ∈ Z, x r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupportAndPoints"]
+    m1["FullSupport"]
+    m2["LocalLifts"]
+    m3["FromGaloisCohomology"]
+    m4["MinimalLifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PatchingAlgebra.SupportAndPoints](SupportAndPoints.lean) · [PatchingAlgebra.FullSupport](FullSupport.lean) · [LiftingRings.LocalLifts](../../GaloisRepresentations/LiftingRings/LocalLifts.lean) · [Patching.FromGaloisCohomology](../../GaloisRepresentations/Patching/FromGaloisCohomology.lean) · [Patching.MinimalLifting](../../GaloisRepresentations/Patching/MinimalLifting.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 6 | [PatchingAlgebra/Defs](Defs.lean) → [LocalLiftingRings/KisinRingPoints](../../../../ArtinConjecture/GaloisFields/Families/LocalLiftingRings/KisinRingPoints.lean) |
 | PadicHodgeTheory | 6 | [PatchingAlgebra/IrreducibleProducts](IrreducibleProducts.lean) → [CrystallineLiftingRings/Dimension](../../PadicHodgeTheory/CrystallineLiftingRings/Dimension.lean) |
 | HomologicalAlgebra | 4 | [PatchingAlgebra/Defs](Defs.lean) → [DerivedPatching/FreeComplexes](../../HomologicalAlgebra/DerivedPatching/FreeComplexes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

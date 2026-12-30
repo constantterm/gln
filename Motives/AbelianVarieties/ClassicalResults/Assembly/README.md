@@ -16,17 +16,49 @@ One exit from this directory is [MainTheorems/Main](MainTheorems/Main.lean), imp
 
 [MainTheorems/Main](MainTheorems/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTheorems/Main.lean](MainTheorems/Main.lean#L13) at line 13
+## Statement of `Known₂'.moduli'`
 
-~~~lean
-theorem theorem1_of_transfers (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields := theorem1_of_transfers₂ t known₂
-~~~
+In this subtree, [MainTheorems.Moduli](MainTheorems/Moduli.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorems/Shtukas.lean](MainTheorems/Shtukas.lean#L10) at line 10
+$$
+( K : \mathsf{Known}_{2}^{\prime} )
+$$
 
-~~~lean
-theorem shtukas : Shtukas := by
-~~~
+The conclusion is
+
+$$
+\exists M : \mathsf{Moduli}^{\prime} \thinspace 2 , \forall g , 0 \lt g \to \mathsf{Curves} . \mathsf{HasCurves}^{\prime} \thinspace ( M . \mathsf{family} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Known₂'.moduli'
+    (K : Known₂') :
+    ∃ M : Moduli' 2, ∀ g, 0 < g → Curves.HasCurves' (M.family g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyStatements"]
+    m1["Moduli"]
+    m2["InAbelianSchemes.Main"]
+    m3["SiegelFamily.Main"]
+    m4["OfSecondHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainTheorems.FamilyStatements](MainTheorems/FamilyStatements.lean) · [MainTheorems.Moduli](MainTheorems/Moduli.lean) · [InAbelianSchemes.Main](../Curves/InAbelianSchemes/Main.lean) · [SiegelFamily.Main](../ModuliSpaces/SiegelFamily/Main.lean) · [MainTheorems.OfSecondHypotheses](MainTheorems/OfSecondHypotheses.lean)
 
 ## Subdirectories
 
@@ -56,5 +88,3 @@ theorem shtukas : Shtukas := by
 | AbelianVarieties | 1 | [MainTheorems/SecondHypotheses](MainTheorems/SecondHypotheses.lean) → [PeriodTheorem/Defs](../AbelianVarieties/PeriodTheorem/Defs.lean) |
 | AnabelianGeometry | 1 | [MainTheorems/Main](MainTheorems/Main.lean) → [GaloisRepresentations/ModularityHypotheses](../../../../AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/ModularityHypotheses.lean) |
 | Heights | 1 | [MainTheorems/SecondHypotheses](MainTheorems/SecondHypotheses.lean) → [CanonicalLifts/Defs](../Heights/CanonicalLifts/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

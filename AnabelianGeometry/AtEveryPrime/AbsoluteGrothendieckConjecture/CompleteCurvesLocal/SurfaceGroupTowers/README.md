@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [TowerOfLevels/De
 
 [SurfaceGroupTowers/Defs](Defs.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `exists_open_mem_fixedField_atEveryPrime`
 
-~~~lean
-structure Pre0AtEveryPrime {X : BaseAtEveryPrime p} (A : ArithAtEveryPrime X) where
-~~~
+In this directory, [SurfaceGroupTowers.GaloisAction](GaloisAction.lean#L335) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forms.lean](Forms.lean#L1030) at line 1030
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem closedSurfaceTowers_Conj_atEveryPrime : ConjugationStatementAtEveryPrime p := OM.conj_main_atEveryPrime (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.SurfaceGroupTowers.GaloisAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.SurfaceGroupTowers.GaloisAction"]
+    m3["Statements"]
+    m4["ClosureEmbedding"]
+    m5["PlaceStabilizers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupTowers.Defs](Defs.lean) · [SurfaceGroupTowers.GaloisAction](GaloisAction.lean) · [SurfaceGroupTowers.GaloisAction](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/SurfaceGroupTowers/GaloisAction.lean) · [GenusZero.Statements](../../GenusZero/Statements.lean) · [SurfaceGroupTowers.ClosureEmbedding](ClosureEmbedding.lean) · [SurfaceGroupTowers.PlaceStabilizers](PlaceStabilizers.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurveRecognition | 2 | [SurfaceGroupTowers/ClosureEmbedding](ClosureEmbedding.lean) → [CompleteCurveRecognition/TowerOfCompleteCurve](../CompleteCurveRecognition/TowerOfCompleteCurve.lean) |
 | CompleteCurvesLocalTheorem | 2 | [SurfaceGroupTowers/Notation](Notation.lean) → [ClosedSurfaceGroups/PairOfClosedGroup](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PairOfClosedGroup.lean) |
 | CurveGroupIsomorphisms | 2 | [SurfaceGroupTowers/GaloisElements](GaloisElements.lean) → [CompleteCurves/TowerRigidity](../../CurveGroupIsomorphisms/CompleteCurves/TowerRigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

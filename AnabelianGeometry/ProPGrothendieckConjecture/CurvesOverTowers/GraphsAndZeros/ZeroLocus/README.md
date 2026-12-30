@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [ZeroLocus/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `localForm_residue_eq_zero`
 
-~~~lean
-theorem zeroCountLowerBound_holds : ZeroCountLowerBound := by
-~~~
+In this directory, [ZeroLocus.VanishingForms](VanishingForms.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialEquation.lean](PolynomialEquation.lean#L16) at line 16
+- $\lbrace e \thinspace c \thinspace \varphi \rbrace$
 
-~~~lean
-theorem exists_zeros_root_of_polynomial (p2 : p ≠ 2) (c0 : A.C = ∅) (hy : A.IsHyperbolic₂) {r c k : ℕ} (er : A.RankCuspCondition r c) (r0 : r ≠ 0) {e : Fin k → X.Au → ℤ_[p]} (sp : ∀ x, A.IsPadicClass p …
-~~~
+- $( o : A . \mathsf{Lo} \thinspace t \thinspace V \thinspace \rho \thinspace b \thinspace e \thinspace c \thinspace \varphi )$
+
+The conclusion is
+
+$$
+c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localForm_residue_eq_zero
+    {e c φ}
+    (o : A.Lo t V ρ b e c φ) :
+    c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["VanishingForms"]
+    m2["Graphs"]
+    m3["ChangeOfCentre"]
+    m4["DisjointSheets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalExpansion.Main](../../PadicSeriesOnSheets/LocalExpansion/Main.lean) · [ZeroLocus.VanishingForms](VanishingForms.lean) · [Statements.Graphs](../../Statements/Graphs.lean) · [PadicSeriesOnSheets.ChangeOfCentre](../../PadicSeriesOnSheets/ChangeOfCentre.lean) · [ZeroLocus.DisjointSheets](DisjointSheets.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [ZeroLocus/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LimitField/RankMultiplicativity](LimitField/Ran
 
 [LimitField/RankMultiplicativity](LimitField/RankMultiplicativity.lean) → [PiecesTheorem/WildSpace](../../MainTheorem/PiecesTheorem/WildSpace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitField/RankMultiplicativity.lean](LimitField/RankMultiplicativity.lean#L12) at line 12
+## Statement of `e_join`
 
-~~~lean
-theorem acts_of_keeps (h : ∀ {ι : Type} [Finite ι] {X : N.Sub ι} {S : Set Site} {a : Op k}, On S X → Lies Sᶜ a →
-~~~
+In this directory, [WildModules.GradingRelation](GradingRelation.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( l : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-structure Relates {N : Lin} [Ranked N] (a : ι → Op N) (η : ℝ) {n : ℕ} (X X' : ℕ → N.Sub Unit) (R : N.Sub (Fin n ⊕ Fin n)) : Prop where
-~~~
+The conclusion is
+
+$$
+G . e \thinspace l \thinspace ( \mathsf{join} \thinspace G \thinspace v ) = G . e \thinspace l \thinspace ( v \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_join
+    (l : Fin n) :
+    G.e l (join G v) = G.e l (v l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WildModules.Defs"]
+    m1["GradingRelation"]
+    m2["Ultralimits.Defs"]
+    m3["ImageRanks"]
+    m4["TestComparison"]
+    m5["ConjugateMean"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WildModules.Defs](Defs.lean) · [WildModules.GradingRelation](GradingRelation.lean) · [Ultralimits.Defs](../../../Foundations/Ultralimits/Defs.lean) · [StableRanks.ImageRanks](../../SheavesAsTuples/StableRanks/ImageRanks.lean) · [WildModules.TestComparison](TestComparison.lean) · [BoundedSubmodules.ConjugateMean](../../MainTheorem/PiecesTheorem/AlgebraicClosure/BoundedSubmodules/ConjugateMean.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [LimitField/Defs](LimitField/Defs.lean) → [RankModules/Main](../Main.lean) |
 | RationalSubmodules | 1 | [WildModules/Defs](Defs.lean) → [RationalSubmodules/Main](../RationalSubmodules/Main.lean) |
 | WildCopies.lean | 1 | [WildModules/Defs](Defs.lean) → [RankModules/WildCopies](../WildCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

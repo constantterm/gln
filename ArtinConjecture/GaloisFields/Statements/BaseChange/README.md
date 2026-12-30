@@ -16,17 +16,49 @@ One exit from this directory is [ArtinInduction](ArtinInduction.lean), imported 
 
 [BaseChange/ArtinInduction](ArtinInduction.lean) → [ArtinInduction/Main](../../GaloisRepresentations/ArtinInduction/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinInduction.lean](ArtinInduction.lean#L9) at line 9
+## Statement of `fz_eq_ap_or_am`
 
-~~~lean
-def ArtinInductionCompatibility : Prop := ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K) (n : ℕ) (ρ : AbsGaloisRat → GL (Fin n) ℂ), letI := Top.alg h
-~~~
+In a related module on the import path, [ArtinInduction.RealParameterSigns](../../GaloisRepresentations/ArtinInduction/RealParameterSigns.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RanksAndTraces.lean](RanksAndTraces.lean#L8) at line 8
+- $( z : \mathbb{C} )$
 
-~~~lean
-def Ranks : Prop := (AllExt fun F K _ _ _ _ _ => ∀ (φ' : Fam K) (φ : Fam F), Ind φ' φ → φ.n = Module.finrank F K * φ'.n) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{fz} \thinspace z = \mathsf{ap} \lor \mathsf{fz} \thinspace z = \mathsf{am}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fz_eq_ap_or_am
+    (z : ℂ) :
+    fz z = ap ∨ fz z = am
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinInduction"]
+    m1["RealParameterSigns"]
+    m2["RanksAndTraces"]
+    m3["InducedCharacter"]
+    m4["AbelianCharacters"]
+    m5["InducedDeterminant"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[BaseChange.ArtinInduction](ArtinInduction.lean) · [ArtinInduction.RealParameterSigns](../../GaloisRepresentations/ArtinInduction/RealParameterSigns.lean) · [BaseChange.RanksAndTraces](RanksAndTraces.lean) · [BaseChange.InducedCharacter](InducedCharacter.lean) · [BaseChange.AbelianCharacters](AbelianCharacters.lean) · [BaseChange.InducedDeterminant](InducedDeterminant.lean)
 
 ## Files here
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalStatements | 18 | [BaseChange/AbelianCharacters](AbelianCharacters.lean) → [ConditionalStatements/LocalTheory](../ConditionalStatements/LocalTheory.lean) |
 | LFunctions | 18 | [BaseChange/ConverseTheorem](ConverseTheorem.lean) → [ConverseTheorem/RankTwo](../../LFunctions/ConverseTheorem/RankTwo.lean) |
 | Assembly | 7 | [BaseChange/TwistComparison](TwistComparison.lean) → [StrongArtinGalois/StrongArtin](../../Assembly/StrongArtinGalois/StrongArtin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SphericalWhittaker](SphericalWhittaker.lean), i
 
 [WhittakerFunctions/SphericalWhittaker](SphericalWhittaker.lean) → [RankinSelbergLocal/UnramifiedFactors](../../LFunctions/RankinSelbergLocal/UnramifiedFactors.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalWhittaker.lean](SphericalWhittaker.lean#L571) at line 571
+## Statement of `localConjugation_mul`
 
-~~~lean
-theorem blockWeylElement_mem_integralGL (hm : m ≤ n) : partialLongWeylElement₂ n m v ∈ IntegralGLSubgroup v (Fin n) := weylElement_eq_inv_tailReversal (v := v) hm ▸ inv_mem (permGL_mem _)
-~~~
+In this directory, [WhittakerFunctions.ShintaniFormula](ShintaniFormula.lean#L356) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorisation.lean](Factorisation.lean#L209) at line 209
+- $( a \thinspace b : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace v )$
 
-~~~lean
-theorem facEx (sc : ScOf) : FacEx := fun K _ _ n π b hn hu => by
-~~~
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace v \thinspace ( a \cdot b ) = \mathsf{cj} \thinspace v \thinspace a \cdot \mathsf{cj} \thinspace v \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localConjugation_mul
+    (a b : GLv (Fin 2) v) :
+    cj v (a * b) = cj v a * cj v b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedFactors"]
+    m1["ShintaniFormula"]
+    m2["CasselmanShalika"]
+    m3["Defs"]
+    m4["SeparatingWeights"]
+    m5["LocalSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergLocal.UnramifiedFactors](../../LFunctions/RankinSelbergLocal/UnramifiedFactors.lean) · [WhittakerFunctions.ShintaniFormula](ShintaniFormula.lean) · [SphericalRepresentations.CasselmanShalika](../../HeckeAlgebras/SphericalRepresentations/CasselmanShalika.lean) · [RankinSelberg.Defs](../../LFunctions/RankinSelberg/Defs.lean) · [RankinSelberg.SeparatingWeights](../../LFunctions/RankinSelberg/SeparatingWeights.lean) · [BorelEisenstein.LocalSections](../BorelEisenstein/LocalSections.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 6 | [WhittakerFunctions/Factorisation](Factorisation.lean) → [UnitaryDescent/Construction](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/UnitaryDescent/Construction.lean) |
 | PadicGroups | 3 | [WhittakerFunctions/SphericalWhittaker](SphericalWhittaker.lean) → [ParahoricTypes/CuspidalSupport](../../PadicGroups/ParahoricTypes/CuspidalSupport.lean) |
 | UnitaryWhittaker | 2 | [WhittakerFunctions/Factorisation](Factorisation.lean) → [UnitaryWhittaker/DualWhittakerFunction](../UnitaryWhittaker/DualWhittakerFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

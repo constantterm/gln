@@ -16,17 +16,45 @@ One exit from this directory is [PBases](PBases.lean), imported by [ShtukaModuli
 
 [Foliations/PBases](PBases.lean) → [Chart/SmoothHull](../../../../ArthurParameters/ShtukaModuli/Chart/SmoothHull.lean) → … 6 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PBases.lean](PBases.lean#L63) at line 63
+## Statement of `mk_X`
 
-~~~lean
-theorem exists_jacobian {x : Fin e ⊕ Fin d → A} (h : IsPBasis p x) (f : Fin d → A) : ∃ Δ : A,
-~~~
+In this directory, [Foliations.AdjoinRoots](AdjoinRoots.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completion.lean](Completion.lean#L123) at line 123
+- $( i : \sigma )$
 
-~~~lean
-theorem exists_pow (p : ℕ) [Fact p.Prime] [CharDvd S p] [Algebra.FiniteType k P] (φ : AdicCompletion I P →ₐ[k] S) (fin : φ.Finite) (n : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace Q \thinspace c \thinspace ( X \thinspace i ) = Y \thinspace Q \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_X
+    (i : σ) :
+    mk Q c (X i) = Y Q c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerBases"]
+    m1["AdjoinRoots"]
+    m2["PBases"]
+    m3["InvariantCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Frobenius.PowerBases](../../../Variety/Smooth/Frobenius/PowerBases.lean) · [Foliations.AdjoinRoots](AdjoinRoots.lean) · [Foliations.PBases](PBases.lean) · [Foliations.InvariantCoordinates](InvariantCoordinates.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArthurParameters | 2 | [Foliations/PBases](PBases.lean) → [Chart/SmoothHull](../../../../ArthurParameters/ShtukaModuli/Chart/SmoothHull.lean) |
 | Foliation.lean | 1 | [Foliations/Main](Main.lean) → [FormalScheme/Foliation](../Foliation.lean) |
 | FormalSchemes | 1 | [Foliations/Completion](Completion.lean) → [Completion/AdicCompletion](../../../FormalSchemes/Completion/AdicCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

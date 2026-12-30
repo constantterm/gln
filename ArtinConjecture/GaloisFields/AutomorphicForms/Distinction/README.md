@@ -16,11 +16,46 @@ One exit from this directory is [MatchingForm](MatchingForm.lean), imported by [
 
 [Distinction/MatchingForm](MatchingForm.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatchingForm.lean](MatchingForm.lean#L15) at line 15
+## Statement of `inertDistinctionOfMatching_holds`
 
-~~~lean
-theorem inertDistinctionOfMatching_holds : InertDistinctionOfMatching := by
-~~~
+In this directory, [Distinction.MatchingForm](MatchingForm.lean#L15) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `InertDistinctionOfMatching`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertDistinctionOfMatching_holds :
+    InertDistinctionOfMatching
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPointIsomorphism"]
+    m1["MatchingForm"]
+    m2["Main"]
+    m3["Invariance"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Conjugation.FixedPointIsomorphism](../../Adeles/Conjugation/FixedPointIsomorphism.lean) · [Distinction.MatchingForm](MatchingForm.lean) · [PeriodInvariance.Main](../PeriodInvariance/Main.lean) · [LocalPeriods.Invariance](../../PadicGroups/LocalPeriods/Invariance.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [Distinction/MatchingForm](MatchingForm.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

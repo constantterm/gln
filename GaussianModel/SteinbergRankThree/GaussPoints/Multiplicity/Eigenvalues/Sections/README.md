@@ -16,17 +16,51 @@ One exit from this directory is [Index](Index.lean), imported by [Multiplicity/E
 
 [Sections/Index](Index.lean) → [Eigenvalues/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Index.lean](Index.lean#L89) at line 89
+## Statement of `cutLat_le`
 
-~~~lean
-theorem level_rk (pk : k.HasPackings) (c : R.Countable) (x : X.toSys.Over k ⊤) {Y : F.Sub ι} (o : On Rᶜ Y) (z : 0 < η) :
-~~~
+In this directory, [Sections.Index](Index.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relations.lean](Relations.lean#L67) at line 67
+- $\lbrace N : E . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem exists_test (pk : k.HasPackings) (c : R.Countable) {X : F.Sub ι} (o : On Rᶜ X) : ∃ Y : Sys F, Y.Over k ⊤ ∧
-~~~
+- $( p : 0 \lt \theta )$
+
+- $( l : K \le N )$
+
+The conclusion is
+
+$$
+\mathsf{cutLat} \thinspace \theta \thinspace N \thinspace K \le \mathsf{lat} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cutLat_le
+    {N : E.Sub Unit}
+    (p : 0 < θ)
+    (l : K ≤ N) :
+    cutLat θ N K ≤ lat N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionAction"]
+    m1["Index"]
+    m2["Main"]
+    m3["SubsystemWords"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sections.FunctionAction](FunctionAction.lean) · [Sections.Index](Index.lean) · [Eigenvalues.Main](../Main.lean) · [Multiplicity.SubsystemWords](../../SubsystemWords.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Sections/Index](Index.lean) → [Eigenvalues/Main](../Main.lean) |
 | Picard | 1 | [Sections/Relations](Relations.lean) → [StableDimension/TupleHulls](../../../../Picard/Modules/Flat/StableDimension/TupleHulls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

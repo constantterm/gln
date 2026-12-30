@@ -16,11 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [OpenImage/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `pow_toZModPow_pow_appr`
 
-~~~lean
-theorem crossRatioTransport_of_layersGenusZero (ly : LayersGenusZero) (ex : SubfieldMapExtension) (sa : RootsInFiniteCyclotomicExtension) : CrossRatioTransport := by
-~~~
+In this directory, [OpenImage.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $\lbrace z : k \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : z^{( p^{n} )} = 1 )$
+
+- $( s \thinspace t : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+( z^{( \mathsf{toZModPow} \thinspace n \thinspace s )} . \mathsf{val} )^{t . \mathsf{appr}} \thinspace n = z^{( s \cdot t )} . \mathsf{appr} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_toZModPow_pow_appr
+    {k : Type}
+    [Field k]
+    {z : k}
+    {n : ℕ}
+    (h : z ^ p ^ n = 1)
+    (s t : ℤ_[p]) :
+    (z ^ (toZModPow n s).val) ^ t.appr n = z ^ (s * t).appr n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["Main"]
+    m2["CrossRatioCovering"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [OpenImage.Main](Main.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [OpenImage/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LinearPrimes](LinearPrimes.lean), imported by [
 
 [ProjectiveLine/LinearPrimes](LinearPrimes.lean) → [CoversOfLine/Residue](../../../ReciprocityLaw/Degeneration/CoversOfLine/Residue.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearPrimes.lean](LinearPrimes.lean#L135) at line 135
+## Statement of `exists_one_lt_wv`
 
-~~~lean
-theorem fourPlaces_subset_places [Finite k] (c : k) : FourPuncturePlaces k c ⊆ PlacesOverSubfield (K := RatFunc k) k := by
-~~~
+In this directory, [ProjectiveLine.Places](Places.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusZero.lean](GenusZero.lean#L169) at line 169
+- $( o : \mathsf{Option} \thinspace ( \mathbf{N1} \thinspace k [ X ] ) )$
 
-~~~lean
-theorem isGenus : B.IsGenus k (RatFunc k) 0 := by
-~~~
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`.
+
+The conclusion is
+
+$$
+\exists x : \mathsf{RatFunc} \thinspace k , 1 \lt \mathsf{wv} \thinspace o \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one_lt_wv
+    (o : Option (HeightOneSpectrum k[X])) :
+    ∃ x : RatFunc k, 1 < wv o x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["Places"]
+    m2["FiniteResidues"]
+    m3["FinitePlaceOverPoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ProjectiveLine.Places](Places.lean) · [ProjectiveLine.FiniteResidues](FiniteResidues.lean) · [ProjectiveLinePlaces.FinitePlaceOverPoint](../ProjectiveLinePlaces/FinitePlaceOverPoint.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CubicCover | 2 | [ProjectiveLine/GenusZero](GenusZero.lean) → [CubicCover/GenusOne](../CubicCover/GenusOne.lean) |
 | ProjectiveLinePlaces | 2 | [ProjectiveLine/LinearPrimes](LinearPrimes.lean) → [ProjectiveLinePlaces/FinitePlaceOverPoint](../ProjectiveLinePlaces/FinitePlaceOverPoint.lean) |
 | FieldTheory | 1 | [ProjectiveLine/LinearPrimes](LinearPrimes.lean) → [KummerOnChains/CanonicalGenerator](../../FieldTheory/KummerOnChains/CanonicalGenerator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

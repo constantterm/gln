@@ -16,17 +16,50 @@ One exit from this directory is [Isogenies/Covers/GaloisGroupInvariance](Isogeni
 
 [Covers/GaloisGroupInvariance](Isogenies/Covers/GaloisGroupInvariance.lean) → [RayClass/Extension](../../RankTwo/BaseField/RayClass/Extension.lean) → … 7 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Isogenies/Covers/GaloisGroupInvariance.lean](Isogenies/Covers/GaloisGroupInvariance.lean#L9) at line 9
+## Statement of `exists_spread`
 
-~~~lean
-theorem exists_sameCover (keeps : φ.KeepsSlopes) : ∃ N' : Cover (Θ.map φ.weak) Z, SameCover φ N N' := by
-~~~
+In this subtree, [Smoothing.CountableSites](Smoothing/CountableSites.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isogenies/Covers/Defs.lean](Isogenies/Covers/Defs.lean#L12) at line 12
+- $\lbrace V \rbrace$
 
-~~~lean
-structure Contains (N' : Cover Θ Z') (N : Cover Θ Z) (q : Z' →ₜ* Z) : Prop where
-~~~
+- $( h : \mathsf{GraphIso} \thinspace \Theta \thinspace \bot \thinspace \top \thinspace \bot \thinspace V )$
+
+The conclusion is
+
+$$
+\exists f : \Omega . \mathsf{Map} \thinspace \iota \thinspace ( \iota \times \kappa ) , f . \mathsf{graph} = \mathsf{spread} \thinspace \iota \thinspace \Theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spread
+    {V}
+    (h : GraphIso Θ ⊥ ⊤ ⊥ V) :
+    ∃ f : Ω.Map ι (ι × κ), f.graph = spread ι Θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantAutomorphisms"]
+    m1["CountableSites"]
+    m2["Ultraproduct<br/>Representatives"]
+    m3["SubsheafTerms"]
+    m4["BoundedBasisChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Smoothing.ConstantAutomorphisms](Smoothing/ConstantAutomorphisms.lean) · [Smoothing.CountableSites](Smoothing/CountableSites.lean) · [RichFields.UltraproductRepresentatives](../RichFields/UltraproductRepresentatives.lean) · [LosTheorem.SubsheafTerms](../../RankTwo/HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) · [Limits.BoundedBasisChange](../../RankTwo/Leaf/ColumnBlocks/Limits/BoundedBasisChange.lean)
 
 ## Subdirectories
 
@@ -58,5 +91,3 @@ structure Contains (N' : Cover Θ Z') (N : Cover Θ Z) (q : Z' →ₜ* Z) : Prop
 | SteinbergRankThree | 2 | [Covers/Defs](Isogenies/Covers/Defs.lean) → [DecompositionGroups/EulerArtinReciprocity](../../SteinbergRankThree/Shimura/DecompositionGroups/EulerArtinReciprocity.lean) |
 | FormsAsCovers | 1 | [Covers/GaloisGroupInvariance](Isogenies/Covers/GaloisGroupInvariance.lean) → [ClassField/RankOneShtukas](../../FormsAsCovers/Cover/ClassField/RankOneShtukas.lean) |
 | SteinbergForms | 1 | [Functions/RatioPoles](Functions/RatioPoles.lean) → [Purity/NarrowSectionRows](../../SteinbergForms/HodgeMetric/Purity/NarrowSectionRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Exc
 
 [RiemannRoch/Main](Main.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `rc_i_mem`
 
-~~~lean
-theorem curveRiemannRoch_holds : RiemannRochFunctionField := fun _ _ _ _ _ _ _ _ _ _ hg => riemann_roch_exists_canonical_divisor hg
-~~~
+In this directory, [RiemannRoch.Part01](Part01.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilFormDivisor.lean](WeilFormDivisor.lean#L77) at line 77
+- $( f : F )$
 
-~~~lean
-theorem rc_onto {γ : ℤ} (hγ : IsRiemannGenus k F γ) {ω ω' : functionFieldAdeles k F →ₗ[k] k} {K D : Dv k F} (h0 : ω ≠ 0) (hK : ω ∈ weilForms₂ K)
-~~~
+- $( E : \mathsf{Dv} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `rc_i`, $\mathbf{N2}$ denotes `rc_A`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \thinspace f \in \mathbf{N2} \thinspace E \leftrightarrow f \in \mathsf{LL} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rc_i_mem
+    (f : F)
+    (E : Dv k F) :
+    rc_i k f ∈ rc_A E ↔ f ∈ LL E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part01"]
+    m2["Part02"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RiemannRoch.Defs](Defs.lean) · [RiemannRoch.Part01](Part01.lean) · [RiemannRoch.Part02](Part02.lean) · [RiemannRoch.Part03](Part03.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [RiemannRoch/Main](Main.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LefschetzCongrue
 
 [Koszul/Main](Main.lean) → [Lefschetz/TraceCongruence](../Lefschetz/TraceCongruence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mk_surjective`
 
-~~~lean
-theorem Tower.exists_cut (hp : p ≠ 2) (T : Tower p κ n σ) {R : Type} [CommRing R] (φ : WittVector p κ →+* R) (f : MonoidAlgebra R Λ)
-~~~
+In this directory, [Koszul.Defs](Defs.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layers.lean](Layers.lean#L148) at line 148
+- $( y : ( \mathsf{space} \thinspace T \thinspace m ) . V . \mathsf{obj} \thinspace d )$
 
-~~~lean
-theorem Tower.isKoszul_cut [CharP κ p] [PerfectRing κ p] (hp : p ≠ 2) {R : Type} [CommRing R] (φ : WittVector p κ →+* R) (hk : k ≤ n) :
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace x , \mathsf{mk} \thinspace T \thinspace m \thinspace a \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_surjective
+    (y : (space T m).V.obj d) :
+    ∃ a x, mk T m a x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MooreSpace"]
+    m1["Defs"]
+    m2["CyclicTowerDefs"]
+    m3["FiniteDimension"]
+    m4["Layers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Koszul.MooreSpace](MooreSpace.lean) · [Koszul.Defs](Defs.lean) · [Spaces.CyclicTowerDefs](../Spaces/CyclicTowerDefs.lean) · [Spaces.FiniteDimension](../Spaces/FiniteDimension.lean) · [Koszul.Layers](Layers.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lefschetz | 1 | [Koszul/Main](Main.lean) → [Lefschetz/TraceCongruence](../Lefschetz/TraceCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

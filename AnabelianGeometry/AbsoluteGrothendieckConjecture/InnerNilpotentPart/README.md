@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [InnerNilpotentPart/Main](Main.lean) → [AllJets/Main](../AllJets/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_cap_one_cusp_genus_eq`
 
-~~~lean
-theorem depthThreeInnerClosedGroup_holds : DepthThreeInnerClosedGroup p := RankLeTwo.depthThreeInnerClosedGroup_of_uniform (depthThreeInnerOfUniform_holds p) (closedGroupPolynomialsFinite_holds₂ p)
-~~~
+In this subtree, [SurfaceGroups.OpenSubgroups](SurfaceGroups/OpenSubgroups.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryTheorems.lean](AuxiliaryTheorems.lean#L52) at line 52
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem closedGroupPolynomialsFinite_holds₂ : ClosedGroupPolynomialsFinite p := HasTateGaussNormLe.closedGroupPolynomialsFinite_holds p
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{Cap} \thinspace p \thinspace B , \mathsf{One} \thinspace c \land c . g = B . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cap_one_cusp_genus_eq
+    (B : Base p) :
+    ∃ c : Cap p B, One c ∧ c.g = B.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupStatements"]
+    m1["SurfaceGroups.<br/>OpenSubgroups"]
+    m2["MarkedGroup"]
+    m3["CycleJets.OpenSubgroups"]
+    m4["FreeGroup"]
+    m5["FreeGroupOverImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InnerNilpotentPart.GroupStatements](GroupStatements.lean) · [SurfaceGroups.OpenSubgroups](SurfaceGroups/OpenSubgroups.lean) · [OneCuspCover.MarkedGroup](../ClosedSurfaceGroups/OneCuspCover/MarkedGroup.lean) · [CycleJets.OpenSubgroups](../ClosedSurfaceGroups/CycleJets/OpenSubgroups.lean) · [SurfaceGroups.FreeGroup](SurfaceGroups/FreeGroup.lean) · [SurfaceGroups.FreeGroupOverImage](SurfaceGroups/FreeGroupOverImage.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 40 | [InnerNilpotentPart/Main](Main.lean) → [InnerNilpotentPart/Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/Main.lean) |
 | AllJets | 18 | [InnerNilpotentPart/Main](Main.lean) → [AllJets/Main](../AllJets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [TwistLemmas](TwistLemmas.lean), imported by [Cl
 
 [CharacterExtension/TwistLemmas](TwistLemmas.lean) → [TameConductor/Reciprocity](../TameConductor/Reciprocity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistLemmas.lean](TwistLemmas.lean#L40) at line 40
+## Statement of `multisetPowerSum_add`
 
-~~~lean
-theorem coe_mul_pow_ideleCharacter_apply {R : Type} [CommRing R] (th ch0 : Ide ka K →* Rˣ) (i : ℕ)
-~~~
+In this directory, [CharacterExtension.PowerSums](PowerSums.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem galoisCharacterDescentSubgroup_of_reciprocity (hR : ArtinReciprocityCharacters) (hHK : HeckeLFunctionRoots) (hW : WeilDifferentialExists) (hFin : FunctionFieldDivisorFiniteness) : GaloisCharacte…
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( A \thinspace B^{\prime} : \mathsf{Multiset} \thinspace R )$
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ps} \thinspace ( A + B^{\prime} ) \thinspace m = \mathsf{ps} \thinspace A \thinspace m + \mathsf{ps} \thinspace B^{\prime} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetPowerSum_add
+    {R : Type}
+    [CommRing R]
+    (A B' : Multiset R)
+    (m : ℕ) :
+    ps (A + B') m = ps A m + ps B' m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PowerSums"]
+    m2["TwistLemmas"]
+    m3["Reciprocity"]
+    m4["PrincipalDivisorDegree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FunctionalEquation.Defs](../../LFunctions/FunctionalEquation/Defs.lean) · [CharacterExtension.PowerSums](PowerSums.lean) · [CharacterExtension.TwistLemmas](TwistLemmas.lean) · [TameConductor.Reciprocity](../TameConductor/Reciprocity.lean) · [Reciprocity.PrincipalDivisorDegree](../Reciprocity/PrincipalDivisorDegree.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExistenceTheorem | 1 | [CharacterExtension/Main](Main.lean) → [ExistenceTheorem/WithArtinSchreierCount](../ExistenceTheorem/WithArtinSchreierCount.lean) |
 | TameConductor | 1 | [CharacterExtension/TwistLemmas](TwistLemmas.lean) → [TameConductor/Reciprocity](../TameConductor/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

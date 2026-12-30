@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ToralDimension/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `iwasawa_decomposition₆`
 
-~~~lean
-theorem ArtinGalois.Fam.torDimOf_holds : ArtinGalois.Fam.TorDimOf := by
-~~~
+In this directory, [ToralDimension.PrincipalSeriesAveraging](PrincipalSeriesAveraging.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroups.lean](CongruenceSubgroups.lean#L172) at line 172
+- $( g : x . G \thinspace n )$
 
-~~~lean
-theorem fix_top {σ : LocalCorrespondence.Irr x n} {S : Set (x.G n)} (h : ∀ k ∈ S, k = 1) : ArtinGalois.Fam.FixedVectorsOfSet σ S = ⊤ :=
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists b \in \mathsf{BorelSubgroup}_{3} , \exists k \in \mathbf{N1} . \mathsf{KO} \thinspace x . v \thinspace n , g = b \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa_decomposition₆
+    (g : x.G n) :
+    ∃ b ∈ BorelSubgroup₃, ∃ k ∈ RamanujanSelberg.KO x.v n, g = b * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrincipalSeriesAveraging"]
+    m2["ZetaIntegralGL1"]
+    m3["Basic"]
+    m4["CongruenceSubgroups"]
+    m5["Commutative<br/>ImageCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ToralDimension.PrincipalSeriesAveraging](PrincipalSeriesAveraging.lean) · [GodementJacquet.ZetaIntegralGL1](../../LFunctions/GodementJacquet/ZetaIntegralGL1.lean) · [PrincipalSeries.Basic](../../Statements/PrincipalSeries/Basic.lean) · [ToralDimension.CongruenceSubgroups](CongruenceSubgroups.lean) · [ToralDimension.CommutativeImageCharacters](CommutativeImageCharacters.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [ToralDimension/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Families | 1 | [ToralDimension/CommutativeImageCharacters](CommutativeImageCharacters.lean) → [RamifiedDescent/InertiaSurjection](../../Families/RamifiedDescent/InertiaSurjection.lean) |
 | SplitPlaceTestFunctions | 1 | [ToralDimension/CongruenceSubgroups](CongruenceSubgroups.lean) → [SplitPlaceTestFunctions/IntegralCongruence](../SplitPlaceTestFunctions/IntegralCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

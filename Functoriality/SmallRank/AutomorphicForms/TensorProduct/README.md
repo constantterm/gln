@@ -16,17 +16,52 @@ One exit from this directory is [LocalFactorsOnClasses](LocalFactorsOnClasses.le
 
 [TensorProduct/LocalFactorsOnClasses](LocalFactorsOnClasses.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactorsOnClasses.lean](LocalFactorsOnClasses.lean#L1076) at line 1076
+## Statement of `sph_add`
 
-~~~lean
-theorem od_dual_le_sum_od (I : In) (A B : Isob K) (x : CF K) (ux : x.f.Unitary)
-~~~
+In this directory, [TensorProduct.UnitaryIsobaricSums](UnitaryIsobaricSums.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakProductRanks.lean](WeakProductRanks.lean#L424) at line 424
+- $\lbrace X \thinspace Z : \mathsf{Isob} \thinspace k \rbrace$
 
-~~~lean
-theorem mu_ex' [Fact CharCusp] (I : In) (T : Types k (2 * n + 1)) (l : ArithProgressionWeights k) {X Z : Isob k}
-~~~
+- $\lbrace v : \mathsf{Pl} \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{SphI} \thinspace ( X + Z ) \thinspace v \leftrightarrow \mathsf{SphI} \thinspace X \thinspace v \land \mathsf{SphI} \thinspace Z \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sph_add
+    {X Z : Isob k}
+    {v : Pl k} :
+    SphI (X + Z) v ↔ SphI X v ∧ SphI Z v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFactorsOnClasses"]
+    m1["UnitaryIsobaricSums"]
+    m2["MaassForms"]
+    m3["ConjugateSelfTwists"]
+    m4["FromCohomology"]
+    m5["PrincipalSeriesReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.LocalFactorsOnClasses](LocalFactorsOnClasses.lean) · [TensorProduct.UnitaryIsobaricSums](UnitaryIsobaricSums.lean) · [TensorProduct.MaassForms](MaassForms.lean) · [TensorProduct.ConjugateSelfTwists](ConjugateSelfTwists.lean) · [TensorProduct.FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) · [Ramanujan.PrincipalSeriesReduction](../Ramanujan/PrincipalSeriesReduction.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 14 | [TensorProduct/WeakProductRanks](WeakProductRanks.lean) → [JacquetExponents/Segments](../../PadicGroups/JacquetExponents/Segments.lean) |
 | Assembly | 12 | [TensorProduct/EnlargingTypes](EnlargingTypes.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | TowerBaseChange | 11 | [TensorProduct/SeparatingCharacters](SeparatingCharacters.lean) → [TowerBaseChange/PrincipalSeriesQuadraticStep](../TowerBaseChange/PrincipalSeriesQuadraticStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

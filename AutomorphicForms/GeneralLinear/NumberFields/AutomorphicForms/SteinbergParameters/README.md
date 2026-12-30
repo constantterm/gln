@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [TraceFormula
 
 [SteinbergParameters/Lemmas](Lemmas.lean) → [TwistedTraceFormula/GeometricSideComplex](../../TraceFormula/TwistedTraceFormula/GeometricSideComplex.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L80) at line 80
+## Statement of `power_eq_exp_logNormDet`
 
-~~~lean
-theorem exists_pi (iw : ∀ v : Pl k, IwahoriCosetRules v n) (Q : (G k n → ℂ) → Prop) (T : Finset (Pl k))
-~~~
+In this directory, [SteinbergParameters.TrivialCentralCharacter](TrivialCentralCharacter.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalClass.lean](CuspidalClass.lean#L52) at line 52
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem s_cls (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_cls k where
-~~~
+- $( g : G \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{power} \thinspace s \thinspace g = \mathsf{exp} \thinspace ( s \cdot \mathsf{lnd} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem power_eq_exp_logNormDet
+    (s : ℂ)
+    (g : G k n) :
+    power s g = exp (s * lnd g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["TrivialCentralCharacter"]
+    m2["CuspFormComparison"]
+    m3["FromCyclicAlgebra"]
+    m4["SupercuspidalCriterion"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SteinbergParameters.Steps](Steps.lean) · [SteinbergParameters.TrivialCentralCharacter](TrivialCentralCharacter.lean) · [CircleMethodZetaIntegrals.CuspFormComparison](../../LFunctions/CircleMethodZetaIntegrals/CuspFormComparison.lean) · [SteinbergParameters.FromCyclicAlgebra](FromCyclicAlgebra.lean) · [CyclicBaseChange.SupercuspidalCriterion](../CyclicBaseChange/SupercuspidalCriterion.lean) · [SteinbergConverse.Assembly](../SteinbergConverse/Assembly.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 4 | [SteinbergParameters/Steps](Steps.lean) → [IwahoriSubgroup/EisensteinCosets](../../PadicGroups/IwahoriSubgroup/EisensteinCosets.lean) |
 | LFunctions | 2 | [SteinbergParameters/CuspidalClass](CuspidalClass.lean) → [ConductorGrowth/ArchimedeanShift](../../LFunctions/ConductorGrowth/ArchimedeanShift.lean) |
 | RationalField | 2 | [SteinbergParameters/FromCyclicAlgebra](FromCyclicAlgebra.lean) → [RationalField/Assembly](../RationalField/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

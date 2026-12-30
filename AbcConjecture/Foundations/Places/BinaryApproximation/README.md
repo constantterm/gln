@@ -16,17 +16,48 @@ One exit from this directory is [Bits](Bits.lean), imported by [Places/Alphabets
 
 [BinaryApproximation/Bits](Bits.lean) → [Alphabets/BitApproximants](../Alphabets/BitApproximants.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bits.lean](Bits.lean#L187) at line 187
+## Statement of `exists_top`
 
-~~~lean
-theorem probOn_not_fine_le (hk : k ≤ k') (hJ : Name.bits k I ⊆ J) :
-~~~
+In this directory, [BinaryApproximation.Pullback](Pullback.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pullback.lean](Pullback.lean#L225) at line 225
+- $( h : x . \mathsf{IsOn} \thinspace I )$
 
-~~~lean
-theorem exists_renaming_approx {g : Equiv.Perm (Omega Name)} (hg : Renaming g I) :
-~~~
+- $( h^{\prime} : x^{\prime} . \mathsf{IsOn} \thinspace I )$
+
+The conclusion is
+
+$$
+\exists T , 0 \lt T \land x \thinspace T = \top \land x^{\prime} \thinspace T = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_top
+    (h : x.IsOn I)
+    (h' : x'.IsOn I) :
+    ∃ T, 0 < T ∧ x T = ⊤ ∧ x' T = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bits"]
+    m1["Pullback"]
+    m2["Distance"]
+    m3["BitApproximants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BinaryApproximation.Bits](Bits.lean) · [BinaryApproximation.Pullback](Pullback.lean) · [BinaryApproximation.Distance](Distance.lean) · [Alphabets.BitApproximants](../Alphabets/BitApproximants.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Alphabets | 2 | [BinaryApproximation/Bits](Bits.lean) → [Alphabets/BitApproximants](../Alphabets/BitApproximants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [LiftTests](LiftTests.lean), imported by [Strong
 
 [FaceValues/LiftTests](LiftTests.lean) → [Faces/GroundRingTests](../../StrongRank/Faces/GroundRingTests.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LiftTests.lean](LiftTests.lean#L33) at line 33
+## Statement of `invariant`
 
-~~~lean
-theorem eventually_above : ∀ᶠ H : (Summit.convex C.Top).Convex in polars C.Top, (∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) → ∀ (Y : C.top.Over) {z W : Deg H} (o) {t : Summit.Generic.Test (C.top.self.all.…
-~~~
+In this directory, [FaceValues.TwistedFreeModule](TwistedFreeModule.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayForLiftTests.lean](RayForLiftTests.lean#L17) at line 17
+- $( m )$
 
-~~~lean
-theorem eventually_lent : ∀ᶠ H : (Summit.convex C.Top).Convex in polars C.Top, (∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) → ∀ {A : C.base.counted.Atlas}
-~~~
+- $\lbrace n \rbrace$
+
+- $( D \thinspace E : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace h . \mathsf{ring} )$
+
+The conclusion is
+
+$$
+\mathsf{letI} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariant
+    (m)
+    {n}
+    (D E : Matrix (Fin n) (Fin n) h.ring) :
+    letI ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelRows"]
+    m1["TwistedFreeModule"]
+    m2["GenericKernel"]
+    m3["RoundBracket"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankAgreement.KernelRows](../../StrongRank/RankAgreement/KernelRows.lean) · [FaceValues.TwistedFreeModule](TwistedFreeModule.lean) · [RankAgreement.GenericKernel](../../StrongRank/RankAgreement/GenericKernel.lean) · [FaceValues.RoundBracket](RoundBracket.lean)
 
 ## Files here
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StrongRank | 5 | [FaceValues/LiftTests](LiftTests.lean) → [Faces/GroundRingTests](../../StrongRank/Faces/GroundRingTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

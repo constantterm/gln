@@ -16,17 +16,58 @@ One exit from this directory is [ExtremeCell](ExtremeCell.lean), imported by [Et
 
 [Specialisation/ExtremeCell](ExtremeCell.lean) → [MiddleDegreeVanishing/EndStatementAssembly](../MiddleDegreeVanishing/EndStatementAssembly.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtremeCell.lean](ExtremeCell.lean#L1389) at line 1389
+## Statement of `unit_iff`
 
-~~~lean
-theorem galoisPushforwardDevissage_of_halves (hG : GaloisPushforwardStalk) (hA : PGroupSheafDevissage) : GaloisPushforwardDevissage := by
-~~~
+In this directory, [Specialisation.ExtremeCell](ExtremeCell.lean#L395) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoefficients.lean](ChangeOfCoefficients.lean#L230) at line 230
+- $( \nu : \mathsf{TraitValuation} \thinspace O )$
 
-~~~lean
-theorem derivedCoefficientChange_holds : DerivedCoefficientChange := by
-~~~
+- $[ \mathsf{IsDomain} \thinspace O ]$
+
+- $( a : O )$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace a \leftrightarrow \neg 0 \lt \nu . v \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (ν : TraitValuation O)
+    [IsDomain O]
+    (a : O)
+    (ha : a ≠ 0) :
+    IsUnit a ↔ ¬ 0 < ν.v a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ExtremeCell"]
+    m2["ShriekVanishing"]
+    m3["ArrowCalculus"]
+    m4["ChangeOfCoefficients"]
+    m5["SpecialFibre<br/>Correspondence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Specialisation.ExtremeCell](ExtremeCell.lean) · [AffineLine.ShriekVanishing](../../../../Functoriality/SmallRank/EtaleCohomology/AffineLine/ShriekVanishing.lean) · [Foundations.ArrowCalculus](../../../../Functoriality/SmallRank/EtaleCohomology/Foundations/ArrowCalculus.lean) · [Specialisation.ChangeOfCoefficients](ChangeOfCoefficients.lean) · [Specialisation.SpecialFibreCorrespondence](SpecialFibreCorrespondence.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearbyCycles | 5 | [Specialisation/ChangeOfCoefficients](ChangeOfCoefficients.lean) → [NearbyCycles/RestrictionOfScalars](../NearbyCycles/RestrictionOfScalars.lean) |
 | MiddleDegreeVanishing | 4 | [Specialisation/ChangeOfCoefficients](ChangeOfCoefficients.lean) → [MiddleDegreeVanishing/EndStatementAssembly](../MiddleDegreeVanishing/EndStatementAssembly.lean) |
 | ModuliSpaces | 1 | [Specialisation/ExtremeCell](ExtremeCell.lean) → [ParahoricCells/AmbientModelCovering](../../ModuliSpaces/ParahoricCells/AmbientModelCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

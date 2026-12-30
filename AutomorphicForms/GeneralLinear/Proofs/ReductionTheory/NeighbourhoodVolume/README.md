@@ -16,17 +16,48 @@ One exit from this directory is [FinitePlaceNets](FinitePlaceNets.lean), importe
 
 [NeighbourhoodVolume/FinitePlaceNets](FinitePlaceNets.lean) → [WhittakerSums/MirabolicDecomposition](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicDecomposition.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlaceNets.lean](FinitePlaceNets.lean#L107) at line 107
+## Statement of `pos_lb`
 
-~~~lean
-theorem mat_net {n : ℕ} (hC : AdelicGLComponentProperties k n) (hq : 1 < q v) (m : v.adicCompletion k) (hm0 : m ≠ 0) (hm1 : ‖m‖ ≤ 1) :
-~~~
+In this directory, [NeighbourhoodVolume.LowerBound](LowerBound.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( s : \mathsf{Finset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_sa → AdelicAnalysis.AllIdeleLogNormProperties → St_mat → ReductionTheor…
-~~~
+- $( \mathsf{hs} : \forall x \in s , 0 \lt x )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathbb{R} , 0 \lt \delta \land \forall x \in s , \delta \lt x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_lb
+    (s : Finset ℝ)
+    (hs : ∀ x ∈ s, 0 < x) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ s, δ < x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covering"]
+    m1["LowerBound"]
+    m2["RationalPointsNearOne"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NeighbourhoodVolume.Covering](Covering.lean) · [NeighbourhoodVolume.LowerBound](LowerBound.lean) · [NeighbourhoodVolume.RationalPointsNearOne](RationalPointsNearOne.lean) · [NeighbourhoodVolume.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 3 | [NeighbourhoodVolume/FinitePlaceNets](FinitePlaceNets.lean) → [Places/AdditiveCharacterConductor](../../ConverseTheoremPreliminaries/Places/AdditiveCharacterConductor.lean) |
 | InducedSystems | 1 | [NeighbourhoodVolume/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | LocalSphericalIntegrals | 1 | [NeighbourhoodVolume/FinitePlaceNets](FinitePlaceNets.lean) → [HaarMeasure/Preservation](../../LocalSphericalIntegrals/HaarMeasure/Preservation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

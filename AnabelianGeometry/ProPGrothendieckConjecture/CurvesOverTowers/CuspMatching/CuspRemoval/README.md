@@ -16,17 +16,59 @@ One exit from this directory is [Levels](Levels.lean), imported by [CurvesOverTo
 
 [CuspRemoval/Levels](Levels.lean) → [OpenMaps/NonabelianCovering](../../OpenMaps/NonabelianCovering.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L66) at line 66
+## Statement of `mem_geometric_iff_of_mem_graph`
 
-~~~lean
-theorem exists_Pw_succ_of_Le_right (lv : LevelsRanksParameters) (sb : TransportAlongGraphCoverings) (p2 : p ≠ 2) (w : A.IsClosedIsomorphismGraph₂ A' n R) (l : A'.IsCoveringWithSameCusps A₁') : ∃ A₁ R₁, …
-~~~
+In this directory, [CuspRemoval.Levels](Levels.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L88) at line 88
+$$
+( w : A . \mathbf{N1}_{2} \thinspace A^{\prime} \thinspace n \thinspace R )
+$$
 
-~~~lean
-theorem cuspResiduesMatched_of_eulerRank (lv : LevelsRanksParameters) (eu : EulerRankExistsUnique) (l1 : L1) (sb : TransportAlongGraphCoverings) (zs : KeptPowerLinesTrivialSubnormal) : CuspResiduesMatch…
-~~~
+- $\lbrace s \thinspace s^{\prime} \rbrace$
+
+- $( m : ( s , s^{\prime} ) \in R )$
+
+Here $\mathbf{N1}$ denotes `IsClosedIsomorphismGraph`.
+
+The conclusion is
+
+$$
+s \in A . J \leftrightarrow s^{\prime} \in A^{\prime} . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_geometric_iff_of_mem_graph
+    (w : A.IsClosedIsomorphismGraph₂ A' n R)
+    {s s'}
+    (m : (s, s') ∈ R) :
+    s ∈ A.J ↔ s' ∈ A'.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["Levels"]
+    m2["Characters"]
+    m3["Main"]
+    m4["NonabelianCovering"]
+    m5["FourCusps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Measures.PadicContinuity](../../../MeasureValuedCocycles/Measures/PadicContinuity.lean) · [CuspRemoval.Levels](Levels.lean) · [OpenKernel.Characters](../OpenKernel/Characters.lean) · [CuspRemoval.Main](Main.lean) · [OpenMaps.NonabelianCovering](../../OpenMaps/NonabelianCovering.lean) · [CuspMatching.FourCusps](../FourCusps.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 1 | [CuspRemoval/Levels](Levels.lean) → [Lemmas/Part29](../../../LemmasTwo/Part20/Part02/Lemmas/Part29.lean) |
 | MainTheorems | 1 | [CuspRemoval/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | OpenMaps | 1 | [CuspRemoval/Levels](Levels.lean) → [OpenMaps/NonabelianCovering](../../OpenMaps/NonabelianCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

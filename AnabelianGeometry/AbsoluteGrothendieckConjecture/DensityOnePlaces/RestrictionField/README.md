@@ -16,17 +16,55 @@ One exit from this directory is [Places](Places.lean), imported by [PuncturedLin
 
 [RestrictionField/Places](Places.lean) → [Curves/QuotientField](../../PuncturedLine/Curves/QuotientField.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L10) at line 10
+## Statement of `qc_q`
 
-~~~lean
-theorem restrictionField_places_trivial_stabilizer {p : ℕ} [Fact p.Prime] {M : Type} [Field M] [Algebra (RatFunc (Qb p)) M]
-~~~
+In this directory, [RestrictionField.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceStabilizerGenerator.lean](PlaceStabilizerGenerator.lean#L51) at line 51
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem qc_img (hc : Continuous π) (hε : ProfiniteSurfaceGroupLocal.IsCompatiblePrimitiveRootSystem₃ ε) (hγ : Ine V O γ)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hQ} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `LocalLinesDensityOne`, $\mathbf{N2}$ denotes `Quo_Cut`, $\mathbf{N3}$ denotes `Q_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qc_q
+    (p : ℕ)
+    [Fact p.Prime]
+    (hQ : LocalLinesDensityOne.Quo_Cut p) :
+    Q_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Main"]
+    m2["CuspGroupsModKernel"]
+    m3["RestrictionKernel"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RestrictionField.Places](Places.lean) · [RestrictionField.Main](Main.lean) · [Malnormality.CuspGroupsModKernel](../../ProfiniteSurfaceGroup/Malnormality/CuspGroupsModKernel.lean) · [Eigenforms.RestrictionKernel](../Eigenforms/RestrictionKernel.lean) · [DensityOnePlaces.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 1 | [RestrictionField/Places](Places.lean) → [InertiaAndFiniteOrbits/FullCurveGroup](../../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/FullCurveGroup.lean) |
 | PuncturedLine | 1 | [RestrictionField/Places](Places.lean) → [Curves/QuotientField](../../PuncturedLine/Curves/QuotientField.lean) |
 | Theorems.lean | 1 | [RestrictionField/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

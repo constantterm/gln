@@ -16,17 +16,47 @@ One exit from this directory is [Spectral](Spectral.lean), imported by [Operator
 
 [WeylIntegration/Spectral](Spectral.lean) → [QuantumControl/UnitaryGroups](../../Operators/QuantumControl/UnitaryGroups.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spectral.lean](Spectral.lean#L275) at line 275
+## Statement of `exists_perm_hermEigenvalues_hermDiag`
 
-~~~lean
-theorem measurable_eigenangles {n : ℕ} : Measurable (eigenangles (n := n)) := by
-~~~
+In this directory, [WeylIntegration.Spectral](Spectral.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L95) at line 95
+- $( x : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
 
-~~~lean
-theorem Herm.isHermitian {n : ℕ} (H : Herm n) : (H : Matrix (Fin n) (Fin n) ℂ).IsHermitian := H.2
-~~~
+Here $\mathbf{N1}$ denotes `hermEigenvalues`.
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) , \mathbf{N1} \thinspace ( \mathsf{hermDiag} \thinspace x ) = x \thinspace \circ \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_perm_hermEigenvalues_hermDiag
+    (x : Fin n → ℝ) :
+    ∃ σ : Equiv.Perm (Fin n), hermEigenvalues (hermDiag x) = x ∘ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cayley"]
+    m1["Spectral"]
+    m2["Matrices"]
+    m3["UnitaryGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeylIntegration.Cayley](Cayley.lean) · [WeylIntegration.Spectral](Spectral.lean) · [StarAlgebras.Matrices](../../Algebra/StarAlgebras/Matrices.lean) · [QuantumControl.UnitaryGroups](../../Operators/QuantumControl/UnitaryGroups.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberTheory | 2 | [WeylIntegration/Defs](Defs.lean) → [SphericalFunctions/Laurent](../../NumberTheory/SphericalFunctions/Laurent.lean) |
 | Operators | 1 | [WeylIntegration/Spectral](Spectral.lean) → [QuantumControl/UnitaryGroups](../../Operators/QuantumControl/UnitaryGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Nullstellensatz/
 
 [Shadow/Defs](Defs.lean) → [RoughLabels/UltraproductLimits](../RoughLabels/UltraproductLimits.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L200) at line 200
+## Statement of `exists_countable`
 
-~~~lean
-theorem nearestOn_map (j : SitedFieldEmbedding L K) (T : Set Site) (X : L.Sub ι) : nearestOn T (j X) = j (nearestOn T X) := by
-~~~
+In this directory, [Shadow.Defs](Defs.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L265) at line 265
+- $( o : \forall t , \mathsf{On} \thinspace U \thinspace ( C \thinspace t ) )$
 
-~~~lean
-theorem integrates_mix (F : Finset J) (w : J → ℝ) (C : J → Flag α) (z : Flag α) :
-~~~
+The conclusion is
+
+$$
+\exists S \subseteq U , S . \mathsf{Countable} \land \forall t , \mathsf{On} \thinspace S \thinspace ( C \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (o : ∀ t, On U (C t)) :
+    ∃ S ⊆ U, S.Countable ∧ ∀ t, On S (C t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["Defs"]
+    m2["MeanField"]
+    m3["Gibbs"]
+    m4["Limit"]
+    m5["UltraproductLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shadow.Lattice](Lattice.lean) · [Shadow.Defs](Defs.lean) · [Nullstellensatz.MeanField](../../Statement/Nullstellensatz/MeanField.lean) · [Shadow.Gibbs](Gibbs.lean) · [Shadow.Limit](Limit.lean) · [RoughLabels.UltraproductLimits](../RoughLabels/UltraproductLimits.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 6 | [Shadow/Defs](Defs.lean) → [DeFinetti/Flags](../../../RankTwo/Algebraicity/DeFinetti/Flags.lean) |
 | FiniteCovers | 4 | [Shadow/Defs](Defs.lean) → [Shadows/Notation](../../../FiniteCovers/Shadows/Notation.lean) |
 | CavityMethod | 2 | [Shadow/Limit](Limit.lean) → [CavityMethod/LongRangeOrder](../CavityMethod/LongRangeOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

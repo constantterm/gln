@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SectionConjectur
 
 [ExtensionOfASection/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_liftΩ`
 
-~~~lean
-theorem exists_extension_of_section (hS : GrothendieckSpecialisation) (hM : M) (hRE : RiemannExistenceStatement) (hU : U) (hC : ConstExt) (hR : RiemannRochStatement) : E := by
-~~~
+In this directory, [ExtensionOfASection.InertiaLifts](InertiaLifts.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaLifts.lean](InertiaLifts.lean#L127) at line 127
+- $( \tau : \mathbf{N1} \thinspace K \thinspace F \thinspace \varnothing )$
 
-~~~lean
-theorem loc (hS : GrothendieckSpecialisation) {s : Gal K →ₜ* FundamentalGroupOutside K F ∅} (hs : ∀ σ a, s σ (ι a) = ι (σ a))
-~~~
+Here $\mathbf{N1}$ denotes `FundamentalGroupOutside`.
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Gal} \thinspace F , \forall a : \mathsf{unr} \thinspace K \thinspace F \thinspace \varnothing , \sigma \thinspace a = \tau \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_liftΩ
+    (τ : FundamentalGroupOutside K F ∅) :
+    ∃ σ : Gal F, ∀ a : unr K F ∅, σ a = τ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalPoint"]
+    m1["InertiaLifts"]
+    m2["Main"]
+    m3["Composition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExtensionOfASection.DiagonalPoint](DiagonalPoint.lean) · [ExtensionOfASection.InertiaLifts](InertiaLifts.lean) · [ExtensionOfASection.Main](Main.lean) · [Statement.Composition](../Statement/Composition.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statement | 1 | [ExtensionOfASection/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

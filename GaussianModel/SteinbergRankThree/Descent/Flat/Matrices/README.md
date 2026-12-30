@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Flat/GenericJets
 
 [Matrices/Defs](Defs.lean) → [GenericJets/TermSections](../GenericJets/TermSections.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `In.exists_countable`
 
-~~~lean
-structure Spread (k : SubField Ω) (S P : Set Site) (ε : ℝ) where
-~~~
+In this subtree, [Slabs.Grading](Slabs/Grading.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( h : \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace P ) )$
 
-~~~lean
-theorem nonempty_flatCopy (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (e : ∀ i, SitedFieldEmbedding (K i) (F i)) (A : J → ∀ i, (F i).Sub Unit)
-~~~
+The conclusion is
+
+$$
+\exists S \subseteq P , S . \mathsf{Countable} \land \gamma . \mathsf{In} \thinspace ( \mathsf{On} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem In.exists_countable
+    (h : γ.In (On P)) :
+    ∃ S ⊆ P, S.Countable ∧ γ.In (On S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistableExtensions"]
+    m1["Grading"]
+    m2["Padding"]
+    m3["Module"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Matrices.SemistableExtensions](SemistableExtensions.lean) · [Slabs.Grading](Slabs/Grading.lean) · [Slabs.Padding](Slabs/Padding.lean) · [Matrices.Module](Module.lean) · [Slabs.Main](Slabs/Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Copies | 2 | [Matrices/Main](Main.lean) → [Dense/Sections](../Copies/Dense/Sections.lean) |
 | GenericJets | 1 | [Matrices/Defs](Defs.lean) → [GenericJets/TermSections](../GenericJets/TermSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

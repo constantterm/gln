@@ -16,17 +16,49 @@ One exit from this directory is [HilbertPolynomials](HilbertPolynomials.lean), i
 
 [Toric/HilbertPolynomials](HilbertPolynomials.lean) → [Sections/TwistCombinations](../Sections/TwistCombinations.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HilbertPolynomials.lean](HilbertPolynomials.lean#L219) at line 219
+## Statement of `rees_cases`
 
-~~~lean
-theorem eventually_bound {ι : Type*} {l : Filter ι} {r : ι → Chow n} {s} (h : ∀ χ : Chow n →ₗ[ℝ] ℝ, Tendsto (fun i => χ (r i)) l (𝓝 (χ s))) {η}
-~~~
+In this directory, [Toric.MonomialIdeals](MonomialIdeals.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L69) at line 69
+- $( h : s \in \mathsf{rees} \thinspace Y \thinspace g )$
 
-~~~lean
-theorem Scheme.beta_eq_zero (n q : ℕ) [NeZero n] [NeZero q] : ∃ W : ℕ, ∀ {Y : Scheme n} (γ : Y.Cut q) {C : LenCat ℚ} (N : Y.forms.Mod C),
-~~~
+The conclusion is
+
+$$
+s = 0 \lor \exists w , \mathsf{signed} \thinspace w = g . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rees_cases
+    (h : s ∈ rees Y g) :
+    s = 0 ∨ ∃ w, signed w = g.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChernClassVanishing"]
+    m1["MonomialIdeals"]
+    m2["Defs"]
+    m3["HilbertPolynomials"]
+    m4["BoundedDegreeIdeals"]
+    m5["FanBlowup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Toric.ChernClassVanishing](ChernClassVanishing.lean) · [Toric.MonomialIdeals](MonomialIdeals.lean) · [Lifting.Defs](../Defs.lean) · [Toric.HilbertPolynomials](HilbertPolynomials.lean) · [Toric.BoundedDegreeIdeals](BoundedDegreeIdeals.lean) · [Toric.FanBlowup](FanBlowup.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sections | 2 | [Toric/HilbertPolynomials](HilbertPolynomials.lean) → [Sections/TwistCombinations](../Sections/TwistCombinations.lean) |
 | Functionals | 1 | [Toric/RegularPieces](RegularPieces.lean) → [Functionals/RegularPieces](../Functionals/RegularPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

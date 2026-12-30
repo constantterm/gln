@@ -16,17 +16,45 @@ One exit from this directory is [CompoundMatrices](CompoundMatrices.lean), impor
 
 [CycleProductMinors/CompoundMatrices](CompoundMatrices.lean) → [FrobeniusCycleProduct/Minors](../FrobeniusCycleProduct/Minors.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompoundMatrices.lean](CompoundMatrices.lean#L133) at line 133
+## Statement of `compoundMatrix_mul`
 
-~~~lean
-theorem exists_compound_list_prod_eq_smul {N : ℕ} (d : Fin N → R) (a : Fin N → ℕ) (g : Fin N → Matrix (Fin n) (Fin n) R) :
-~~~
+In this directory, [CycleProductMinors.CompoundMatrices](CompoundMatrices.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CycleReduction.lean](CycleReduction.lean#L169) at line 169
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem e_inj (e : IntegersTensorAinf E) (ψ : SpecialFibreComponents E) (he1 : PadicHodge.red ψ e = 1) (a b : OE E)
-~~~
+The conclusion is
+
+$$
+\mathsf{mi} \thinspace i \thinspace ( A \cdot B ) = \mathsf{mi} \thinspace i \thinspace A \cdot \mathsf{mi} \thinspace i \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compoundMatrix_mul
+    (A B : Matrix (Fin n) (Fin n) R) :
+    mi i (A * B) = mi i A * mi i B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompoundMatrices"]
+    m1["CycleReduction"]
+    m2["Main"]
+    m3["Minors"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[CycleProductMinors.CompoundMatrices](CompoundMatrices.lean) · [CycleProductMinors.CycleReduction](CycleReduction.lean) · [CycleProductMinors.Main](Main.lean) · [FrobeniusCycleProduct.Minors](../FrobeniusCycleProduct/Minors.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusCycleProduct | 3 | [CycleProductMinors/CompoundMatrices](CompoundMatrices.lean) → [FrobeniusCycleProduct/Minors](../FrobeniusCycleProduct/Minors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

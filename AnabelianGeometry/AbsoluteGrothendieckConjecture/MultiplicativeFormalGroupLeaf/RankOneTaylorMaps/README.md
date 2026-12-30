@@ -16,17 +16,47 @@ One exit from this directory is [RestrictionCompatibility](RestrictionCompatibil
 
 [RankOneTaylorMaps/RestrictionCompatibility](RestrictionCompatibility.lean) → [FormalLogarithm/AdditionFormula](../FormalLogarithm/AdditionFormula.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionCompatibility.lean](RestrictionCompatibility.lean#L56) at line 56
+## Statement of `addTaylor_const`
 
-~~~lean
-theorem map_levelRestriction_levelTaylorMap (n : ℕ)
-~~~
+In this directory, [RankOneTaylorMaps.AdditiveTaylorMap](AdditiveTaylorMap.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogExp.lean](LogExp.lean#L51) at line 51
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R )$
 
-~~~lean
-theorem scaledLogTaylorFormula_holds₂ (p : ℕ) (hp : (p : Cp) ≠ 0) : scaledLogTaylorFormula p Cp :=
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{addTaylor} \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem addTaylor_const
+    (f : MvPowerSeries (Fin 1) R) :
+    constantCoeff (addTaylor f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpLogSeries"]
+    m1["AdditiveTaylorMap"]
+    m2["Basic"]
+    m3["Defs"]
+    m4["Scaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RestrictionMaps.ExpLogSeries](../RestrictionMaps/ExpLogSeries.lean) · [RankOneTaylorMaps.AdditiveTaylorMap](AdditiveTaylorMap.lean) · [HasseDerivatives.Basic](../HasseDerivatives/Basic.lean) · [RankOneTaylorMaps.Defs](Defs.lean) · [RestrictionNormBounds.Scaling](../../LeafFromCurves/RestrictionNormBounds/Scaling.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafFromCurves | 1 | [RankOneTaylorMaps/AdditiveTaylorMap](AdditiveTaylorMap.lean) → [RestrictionNormBounds/Scaling](../../LeafFromCurves/RestrictionNormBounds/Scaling.lean) |
 | SenDataSplitting | 1 | [RankOneTaylorMaps/LogExp](LogExp.lean) → [SenOperatorJets/CoordinateAutomorphism](../../SenDataSplitting/SenOperatorJets/CoordinateAutomorphism.lean) |
 | SingleWeightOne | 1 | [RankOneTaylorMaps/LogExp](LogExp.lean) → [Restriction/Injectivity](../../SingleWeightOne/MultiplicativeFormalGroup/Restriction/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

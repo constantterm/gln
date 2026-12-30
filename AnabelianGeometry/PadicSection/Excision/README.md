@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Excision/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `mem_ker_subOne`
 
-~~~lean
-theorem excisionStep : ExcisionStep := by
-~~~
+In this directory, [Excision.ClassNumber](ClassNumber.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvalues.lean](Eigenvalues.lean#L140) at line 140
+- $\lbrace x : J \thinspace X \rbrace$
 
-~~~lean
-theorem exists_annihilates (hv : X.IsTypeTwo v) (hl : p < l) (hγ : γ ∈ decomposition Z v)
-~~~
+The conclusion is
+
+$$
+x \in ( \mathsf{subOne} \thinspace \varphi ) . \mathsf{ker} \leftrightarrow \mathsf{aJ} \thinspace \varphi \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker_subOne
+    {x : J X} :
+    x ∈ (subOne φ).ker ↔ aJ φ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProduct"]
+    m1["ClassNumber"]
+    m2["ActionOnPlaces"]
+    m3["FixedPeriodicPlaces"]
+    m4["Chevalley"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisorCounting.EulerProduct](../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/DivisorCounting/EulerProduct.lean) · [Excision.ClassNumber](ClassNumber.lean) · [FiniteFieldRank.ActionOnPlaces](../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/FiniteFieldRank/ActionOnPlaces.lean) · [FrobeniusPlaces.FixedPeriodicPlaces](../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/FrobeniusPlaces/FixedPeriodicPlaces.lean) · [Excision.Chevalley](Chevalley.lean)
 
 ## Files here
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Excision/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

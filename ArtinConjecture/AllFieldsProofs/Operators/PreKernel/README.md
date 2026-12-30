@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ope
 
 [PreKernel/Basic](Basic.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L27) at line 27
+## Statement of `orb_eq_or_disjoint`
 
-~~~lean
-theorem Stage.Twist.isNilpotent_p (τ : 𝔰.Twist Λ A) : IsNilpotent (p : A) := by
-~~~
+In a related module on the import path, [PreKernelLift.BoxDecomposition](../PreKernelLift/BoxDecomposition.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L19) at line 19
+- $( y \thinspace y^{\prime} : \mathsf{Mat} \thinspace K \thinspace ( a + b ) \thinspace ( a + b ) )$
 
-~~~lean
-theorem isPre_sub_exact (N : ℕ) [NeZero N] {c c' : List (MatrixSiteVertex k K N) → Set (Mat K N N) → A} (h : τ.IsPre c) (h' : τ.IsPre c') :
-~~~
+The conclusion is
+
+$$
+\mathsf{orb} \thinspace W \thinspace G \thinspace m \thinspace y = \mathsf{orb} \thinspace W \thinspace G \thinspace m \thinspace y^{\prime} \lor \mathsf{Disjoint} \thinspace ( \mathsf{orb} \thinspace W \thinspace G \thinspace m \thinspace y ) \thinspace ( \mathsf{orb} \thinspace W \thinspace G \thinspace m \thinspace y^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orb_eq_or_disjoint
+    (y y' : Mat K (a + b) (a + b)) :
+    orb W G m y = orb W G m y' ∨ Disjoint (orb W G m y) (orb W G m y')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxDecomposition"]
+    m1["Uniqueness"]
+    m2["MatrixCocycleDefs"]
+    m3["LimitUniqueness"]
+    m4["BoundaryTwistKernel"]
+    m5["CompletionIntegers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PreKernelLift.BoxDecomposition](../PreKernelLift/BoxDecomposition.lean) · [PreKernel.Uniqueness](Uniqueness.lean) · [Operators.MatrixCocycleDefs](../../../AllFields/EveryField/Operators/MatrixCocycleDefs.lean) · [PreKernelBoxes.LimitUniqueness](../PreKernelBoxes/LimitUniqueness.lean) · [Operators.BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) · [PreKernelLift.CompletionIntegers](../PreKernelLift/CompletionIntegers.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [PreKernel/Basic](Basic.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

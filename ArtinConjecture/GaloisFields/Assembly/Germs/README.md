@@ -16,17 +16,48 @@ One exit from this directory is [ContinuousJetModels](ContinuousJetModels.lean),
 
 [Germs/ContinuousJetModels](ContinuousJetModels.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousJetModels.lean](ContinuousJetModels.lean#L44) at line 44
+## Statement of `impAtC2`
 
-~~~lean
-theorem ArtinGalois.ContinuousJetModels₂.largeFieldHypothesesOfContinuousJets_holds : ArtinGalois.ContinuousJetModels₂.LargeFieldHypothesesOfContinuousJets := by
-~~~
+In this directory, [Germs.ContinuousJetModels](ContinuousJetModels.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [GermProperties.lean](GermProperties.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `IntegralGermMap`.
 
-~~~lean
-theorem ArtinGalois.IntegralGermMap.germ_properties_holds : ArtinGalois.IntegralGermMap.LargeScalarJetModelAssembly := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{ImpAtC2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem impAtC2 :
+    ArtinGalois.IntegralGermMap.ImpAtC2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GermProperties"]
+    m1["ContinuousJetModels"]
+    m2["DataExistence"]
+    m3["EnlargedScalarField"]
+    m4["Part02"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Germs.GermProperties](GermProperties.lean) · [Germs.ContinuousJetModels](ContinuousJetModels.lean) · [LargeScalars.DataExistence](../LargeScalars/DataExistence.lean) · [LargeScalars.EnlargedScalarField](../LargeScalars/EnlargedScalarField.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.Part04](../../../SolubleLayers/LinearMethod/Assembly/Part04.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [Germs/ContinuousJetModels](ContinuousJetModels.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

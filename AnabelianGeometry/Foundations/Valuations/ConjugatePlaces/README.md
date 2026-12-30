@@ -16,17 +16,44 @@ One exit from this directory is [SameValuationRing](SameValuationRing.lean), imp
 
 [ConjugatePlaces/SameValuationRing](SameValuationRing.lean) → [WittVectors/UnitTrace](../../ClassFieldTheory/WittVectors/UnitTrace.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SameValuationRing.lean](SameValuationRing.lean#L13) at line 13
+## Statement of `placesConjugateInNormalExtension_holds`
 
-~~~lean
-theorem exists_algEquiv_stabilizer_conj_residue_maps (K L Ω : Type*) [Field K] [Field L] [Algebra K L] [IsGalois K L]
-~~~
+In this directory, [ConjugatePlaces.Main](Main.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+Here $\mathbf{N1}$ denotes `placesConjugateInNormalExtension`.
 
-~~~lean
-theorem placesConjugateInNormalExtension_holds : placesConjugateInNormalExtension := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placesConjugateInNormalExtension_holds :
+    placesConjugateInNormalExtension
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisCase"]
+    m1["Main"]
+    m2["Statement"]
+    m3["Lifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugatePlaces.GaloisCase](GaloisCase.lean) · [ConjugatePlaces.Main](Main.lean) · [ConjugatePlaces.Statement](Statement.lean) · [SpecializationIsomorphism.Lifting](../../FundamentalGroups/SpecializationIsomorphism/Lifting.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [ConjugatePlaces/Main](Main.lean) → [SpecializationIsomorphism/Lifting](../../FundamentalGroups/SpecializationIsomorphism/Lifting.lean) |
 | NumberFields | 1 | [ConjugatePlaces/SameValuationRing](SameValuationRing.lean) → [UnramifiedCharacters/FrobeniusAtPlace](../../NumberFields/UnramifiedCharacters/FrobeniusAtPlace.lean) |
 | Specialization | 1 | [ConjugatePlaces/SameValuationRing](SameValuationRing.lean) → [Specialization/MaximalIdeals](../Specialization/MaximalIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

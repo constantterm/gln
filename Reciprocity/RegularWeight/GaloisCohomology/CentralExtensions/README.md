@@ -16,17 +16,55 @@ One exit from this directory is [GaloisFixedElement](GaloisFixedElement.lean), i
 
 [CentralExtensions/GaloisFixedElement](GaloisFixedElement.lean) → [LinearPaths/Scalars](../../GaloisRepresentations/LinearPaths/Scalars.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisFixedElement.lean](GaloisFixedElement.lean#L1429) at line 1429
+## Statement of `conj_stable`
 
-~~~lean
-theorem epsInf_holds : EpsInf := by
-~~~
+In this directory, [CentralExtensions.GaloisFixedElement](GaloisFixedElement.lean#L1390) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HassePrinciple.lean](HassePrinciple.lean#L1402) at line 1402
+- $( K : \mathsf{Fld} )$
 
-~~~lean
-theorem exists_quot (F M₀ : Fld) (hgo : GalOver F M₀) (hfd : FiniteDimensional ℚ M₀) :
-~~~
+- $[ h : \mathsf{Normal} \thinspace \mathbb{Q} \thinspace K ]$
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+\forall k \in \mathsf{Gal} \thinspace K , g \cdot k \cdot g^{-1} \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_stable
+    (K : Fld)
+    [h : Normal ℚ K]
+    (g : G) :
+    ∀ k ∈ Gal K, g * k * g⁻¹ ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HassePrinciple"]
+    m1["GaloisFixedElement"]
+    m2["ReciprocityStatements"]
+    m3["Chebotarev"]
+    m4["Realisation"]
+    m5["Scalars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CentralExtensions.HassePrinciple](HassePrinciple.lean) · [CentralExtensions.GaloisFixedElement](GaloisFixedElement.lean) · [ArtinMap.ReciprocityStatements](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [Reciprocity.Chebotarev](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Chebotarev.lean) · [CentralExtensions.Realisation](Realisation.lean) · [LinearPaths.Scalars](../../GaloisRepresentations/LinearPaths/Scalars.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 9 | [CentralExtensions/GaloisFixedElement](GaloisFixedElement.lean) → [IwahoriPatching/TaylorWilesInertia](../../GaloisRepresentations/IwahoriPatching/TaylorWilesInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Fro
 
 [Ultraproduct/Main](Main.lean) → [FrobeniusAntecedent/Main](../FrobeniusAntecedent/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `jetRank_le`
 
-~~~lean
-theorem bounded_estimate (C : ℕ) {n : ℕ} (hn : 0 < n) :
-~~~
+In this directory, [Ultraproduct.LimitFamily](LimitFamily.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitFamily.lean](LimitFamily.lean#L97) at line 97
+- $( n \thinspace u : \mathbb{N} )$
 
-~~~lean
-theorem thick {d : ℕ} (h : ∀ᶠ k in hyperfilter ℕ, (V k).Thick d i) : F.Thick d i := by
-~~~
+The conclusion is
+
+$$
+\exists k , \mathsf{jetRank} \thinspace K \thinspace n \thinspace u \thinspace F . Z \le \mathsf{jetRank} \thinspace ( \kappa \thinspace k ) \thinspace n \thinspace u \thinspace ( V \thinspace k ) . Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetRank_le
+    (n u : ℕ) :
+    ∃ k, jetRank K n u F.Z ≤ jetRank (κ k) n u (V k).Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatedUltraproduct"]
+    m1["LimitFamily"]
+    m2["Ultraproduct.Main"]
+    m3["FrobeniusAntecedent.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ultraproduct.SeparatedUltraproduct](SeparatedUltraproduct.lean) · [Ultraproduct.LimitFamily](LimitFamily.lean) · [Ultraproduct.Main](Main.lean) · [FrobeniusAntecedent.Main](../FrobeniusAntecedent/Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusAntecedent | 1 | [Ultraproduct/Main](Main.lean) → [FrobeniusAntecedent/Main](../FrobeniusAntecedent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

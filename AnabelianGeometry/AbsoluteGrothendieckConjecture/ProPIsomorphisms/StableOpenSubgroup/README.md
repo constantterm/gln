@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [StableOpenSubgroup/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_cyc_iff_coe_mem_cyc₂`
 
-~~~lean
-theorem exists_stable_open_subgroup_two_cusps (h : In p) (hZ : Zen_Cut p) : Sub_Cut p := by
-~~~
+In this directory, [StableOpenSubgroup.ProcyclicAndRank](ProcyclicAndRank.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cusps.lean](Cusps.lean#L68) at line 68
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem two_le_card_cusps (A : Arith X) (hCus : Cus_Cut p) (hV : IsOpen (V : Set X.F)) {N : Subgroup X.F} (hN : V ≤ N)
-~~~
+- $( a \thinspace b : V )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b \leftrightarrow ( a : F ) \in \mathsf{Cyc} \thinspace ( b : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_coe_mem_cyc₂
+    {V : Subgroup F}
+    (a b : V) :
+    a ∈ Cyc b ↔ (a : F) ∈ Cyc (b : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.StableOpenSubgroup.ProcyclicAndRank"]
+    m2["IntermediateStatements"]
+    m3["SchreierFormula"]
+    m4["Cusps"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.ProP<br/>Isomorphisms.StableOpenSubgroup.ProcyclicAndRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Rank](../../ProPCurveGroup/Assembly/Rank.lean) · [StableOpenSubgroup.ProcyclicAndRank](ProcyclicAndRank.lean) · [ProPIsomorphisms.IntermediateStatements](../IntermediateStatements.lean) · [RankFormulas.SchreierFormula](../../PuncturedSurfaceWeights/RankFormulas/SchreierFormula.lean) · [StableOpenSubgroup.Cusps](Cusps.lean) · [StableOpenSubgroup.ProcyclicAndRank](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPIsomorphisms/StableOpenSubgroup/ProcyclicAndRank.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [StableOpenSubgroup/Cusps](Cusps.lean) → [Assembly/OpenSubgroup](../Assembly/OpenSubgroup.lean) |
 | Deductions.lean | 1 | [StableOpenSubgroup/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | MarkedLineExtensions | 1 | [StableOpenSubgroup/ProcyclicAndRank](ProcyclicAndRank.lean) → [AbelianCover/CommonKernel](../../MarkedLineExtensions/AbelianCover/CommonKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [ProfileLaw](ProfileLaw.lean), imported by [Mode
 
 [Model/ProfileLaw](ProfileLaw.lean) → [Tower/Restriction](../../../Reciprocity/FontaineMazur/Model/Tower/Restriction.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfileLaw.lean](ProfileLaw.lean#L1197) at line 1197
+## Statement of `exists_eq`
 
-~~~lean
-theorem scalar_eq {m : ℕ} (hm : m ≠ 0) (𝔭 : Prime K) : ∀ᶠ n : ℕ in atTop,
-~~~
+In this directory, [Model.ProfileLaw](ProfileLaw.lean#L603) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantHeightModelPrice.lean](InvariantHeightModelPrice.lean#L5) at line 5
+- $\lbrace G : \mathsf{GaussianModel} \thinspace K \rbrace$
 
-~~~lean
-theorem price_exists_invariant_height_model (K : Type) [Field K] [NumberField K] : ∃ A : AdelicModel K,
-~~~
+- $\lbrace S \rbrace$
+
+- $( h : S \in G . \mathbf{N1} \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `definableSubspaces`.
+
+The conclusion is
+
+$$
+\exists \varphi : \mathsf{Formula} \thinspace K \thinspace \iota , \varphi . \mathsf{eval} \thinspace G = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    {G : GaussianModel K}
+    {S}
+    (h : S ∈ G.definableSubspaces ι) :
+    ∃ φ : Formula K ι, φ.eval G = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantHeight<br/>ModelPrice"]
+    m1["ProfileLaw"]
+    m2["Entropy"]
+    m3["Reduction"]
+    m4["Restriction"]
+    m5["DiagonalMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.InvariantHeightModelPrice](InvariantHeightModelPrice.lean) · [Model.ProfileLaw](ProfileLaw.lean) · [Family.Entropy](../../../GaussianModel/AbcAndZeta/ModuloPrime/Family/Entropy.lean) · [Adelic.Reduction](../../../GaussianModel/AbcAndZeta/Model/Adelic/Reduction.lean) · [Tower.Restriction](../../../Reciprocity/FontaineMazur/Model/Tower/Restriction.lean) · [Model.DiagonalMatrices](../../../Reciprocity/FontaineMazur/Model/DiagonalMatrices.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 3 | [Model/ProfileLaw](ProfileLaw.lean) → [Model/DiagonalMatrices](../../../Reciprocity/FontaineMazur/Model/DiagonalMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicallyClosedField](AlgebraicallyClosedFi
 
 [Henselian/AlgebraicallyClosedField](AlgebraicallyClosedField.lean) → [Lefschetz/TraceExtension](../../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceExtension.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicallyClosedField.lean](AlgebraicallyClosedField.lean#L131) at line 131
+## Statement of `valO'_lt_one_iff`
 
-~~~lean
-theorem ValuationSubring.henselianLocalRing_of_isAlgClosed {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) : HenselianLocalRing A := by p2m_exact_reverting @_root_.FermatProofs.S_Valuatio…
-~~~
+In this directory, [Henselian.HenselianDiscreteSubextension](HenselianDiscreteSubextension.lean#L344) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueValuationExtension.lean](UniqueValuationExtension.lean#L199) at line 199
+- $( a : E )$
 
-~~~lean
-theorem ValuationSubring.forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
-~~~
+The conclusion is
+
+$$
+O^{\prime} . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace E \thinspace F \thinspace a ) \lt 1 \leftrightarrow O . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valO'_lt_one_iff
+    (a : E) :
+    O'.valuation (algebraMap E F a) < 1 ↔ O.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["HenselianDiscrete<br/>Subextension"]
+    m2["Ramification"]
+    m3["KrullAkizuki"]
+    m4["ValuationRing<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Henselian.HenselianDiscreteSubextension](HenselianDiscreteSubextension.lean) · [FreyCurve.Ramification](../../../Definitions/FreyCurve/Ramification.lean) · [Subalgebras.KrullAkizuki](../../Algebra/Subalgebras/KrullAkizuki.lean) · [AbelianSchemes.ValuationRingHomomorphisms](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/ValuationRingHomomorphisms.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 8 | [Henselian/AlgebraicallyClosedField](AlgebraicallyClosedField.lean) → [Lefschetz/SpecializationData](../../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/SpecializationData.lean) |
 | Motives | 2 | [Henselian/InertiaFixedField](InertiaFixedField.lean) → [CanonicalLifts/InertiaField](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/InertiaField.lean) |
 | Reciprocity | 1 | [Henselian/AlgebraicallyClosedField](AlgebraicallyClosedField.lean) → [NearbyCycles/GaussValuation](../../../../../Reciprocity/RegularWeight/EtaleCohomology/NearbyCycles/GaussValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

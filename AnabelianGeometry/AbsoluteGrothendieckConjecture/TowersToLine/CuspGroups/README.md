@@ -16,17 +16,51 @@ One exit from this directory is [PadicPowers](PadicPowers.lean), imported by [Sm
 
 [CuspGroups/PadicPowers](PadicPowers.lean) → [IndependentForms/Main](../../SmoothCurveNoNode/IndependentForms/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicPowers.lean](PadicPowers.lean#L92) at line 92
+## Statement of `mem_capPreimage`
 
-~~~lean
-theorem padicPowers_of_in (p : ℕ) [Fact p.Prime] (_h : In p) : PadicPowers p := padicPowers_proof
-~~~
+In this directory, [CuspGroups.CappedGroupPreimage](CappedGroupPreimage.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Span.lean](Span.lean#L48) at line 48
+- $( \mathsf{hc} : \mathsf{Cap} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem algebraicFormsSpan_of_in (p : ℕ) [Fact p.Prime] (h : In p) : AlgebraicFormsSpan p := by
-~~~
+- $( V^{\prime} : \mathsf{Subgroup} \thinspace Y . F )$
+
+- $( v : X . F )$
+
+The conclusion is
+
+$$
+v \in \mathsf{capPreimage} \thinspace \mathsf{hc} \thinspace V^{\prime} \leftrightarrow v \in U \land \pi \thinspace v \in V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_capPreimage
+    (hc : Cap A A' U y0 π)
+    (V' : Subgroup Y.F)
+    (v : X.F) :
+    v ∈ capPreimage hc V' ↔ v ∈ U ∧ π v ∈ V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspGroups.CappedGroupPreimage"]
+    m2["CappedDerivation"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.CuspGroups.CappedGroupPreimage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowersToLine.Statement](../Statement.lean) · [CuspGroups.CappedGroupPreimage](CappedGroupPreimage.lean) · [CuspClasses.CappedDerivation](../CuspClasses/CappedDerivation.lean) · [CuspGroups.CappedGroupPreimage](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersToLine/CuspGroups/CappedGroupPreimage.lean)
 
 ## Subdirectories
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 3 | [CuspGroups/AdditiveFunctionForm](AdditiveFunctionForm.lean) → [ModulesAndCusps/LatticeMapFromKernels](../../TowerBranchPoint/ModulesAndCusps/LatticeMapFromKernels.lean) |
 | Main.lean | 2 | [CuspGroups/Rank](Rank.lean) → [TowersToLine/Main](../Main.lean) |
 | BranchResidues | 1 | [CuspGroups/PadicPowers](PadicPowers.lean) → [BranchResidues/WeightOneCuspForm](../BranchResidues/WeightOneCuspForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

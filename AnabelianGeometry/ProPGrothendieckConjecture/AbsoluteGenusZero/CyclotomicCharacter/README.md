@@ -16,17 +16,51 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Re
 
 [CyclotomicCharacter/Determinant](Determinant.lean) → [Prym/LiftingLattices](../../../ReciprocityLaw/Prym/LiftingLattices.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L41) at line 41
+## Statement of `exists_const_of_divisor_zero`
 
-~~~lean
-theorem lq_of (s1 : S1) (s2 : S2) (s3 : S3) (s4 : S4) (s5 : S5) (s6 : S6) (pk : CurveActionAssembly) : CurveActionMainStatement := by
-~~~
+In this directory, [CyclotomicCharacter.KummerClasses](KummerClasses.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L162) at line 162
+- $( a : \mathbf{N1} \thinspace f \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace L ) )$
 
-~~~lean
-theorem hHL_H3 : ExistsChartChange := existsChartChange_holds hU6 hM6 hM1 hM3 hM0
-~~~
+Here $\mathbf{N1}$ denotes `IsPrincipalDivisorOf`.
+
+The conclusion is
+
+$$
+\exists c , \mathsf{algebraMap} \thinspace k \thinspace L \thinspace c = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_of_divisor_zero
+    (a : IsPrincipalDivisorOf f (0 : HDiv k L)) :
+    ∃ c, algebraMap k L c = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["KummerClasses"]
+    m2["Steps"]
+    m3["KummerEmbedding"]
+    m4["Main"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclotomicCharacter.Lemmas](Lemmas.lean) · [CyclotomicCharacter.KummerClasses](KummerClasses.lean) · [CyclotomicCharacter.Steps](Steps.lean) · [CyclotomicCharacter.KummerEmbedding](KummerEmbedding.lean) · [CyclotomicCharacter.Main](Main.lean) · [Part05.Part04](../../LemmasTwo/ThirdPart/Part05/Part04.lean)
 
 ## Files here
 
@@ -86,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 6 | [CyclotomicCharacter/Basic](Basic.lean) → [Part05/Part04](../../LemmasTwo/ThirdPart/Part05/Part04.lean) |
 | PartOne | 3 | [CyclotomicCharacter/CoverBase](CoverBase.lean) → [Lemmas/Part09](../../PartOne/Lemmas/Part09.lean) |
 | ReciprocityLaw | 2 | [CyclotomicCharacter/Determinant](Determinant.lean) → [Prym/LiftingLattices](../../../ReciprocityLaw/Prym/LiftingLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

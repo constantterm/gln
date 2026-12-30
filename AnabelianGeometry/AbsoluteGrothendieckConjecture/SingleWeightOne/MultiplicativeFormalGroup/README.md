@@ -16,17 +16,52 @@ One exit from this directory is [Restriction/Basic](Restriction/Basic.lean), imp
 
 [Restriction/Basic](Restriction/Basic.lean) → [LeafFromCurves/Reductions](../../LeafFromCurves/Reductions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Restriction/Basic.lean](Restriction/Basic.lean#L129) at line 129
+## Statement of `linearFormAddHom_apply`
 
-~~~lean
-theorem ainfExpMapScaled_succ (n : ℕ) (x : S.Ainf) :
-~~~
+In this directory, [MultiplicativeFormalGroup.AdditiveFormsLinear](AdditiveFormsLinear.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction/Substitution.lean](Restriction/Substitution.lean#L55) at line 55
+- $( j : \mathsf{Fin} \thinspace S . g )$
 
-~~~lean
-theorem subst_gauss (ρ : Fin g1 → ℝ) (hρ : ∀ j, 0 < ρ j) (r : Fin g2 → ℝ)
-~~~
+- $( a : \mathbf{N1} \thinspace p \thinspace S . h )$
+
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `linearFormAddHom`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S \thinspace j \thinspace a = S . \mathsf{lin} \thinspace a \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem linearFormAddHom_apply
+    (j : Fin S.g)
+    (a : padicRationalSpace p S.h) :
+    linearFormAddHom S j a = S.lin a j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AdditiveFormsLinear"]
+    m2["Main"]
+    m3["LeafFromCurvesAndDiscs"]
+    m4["LeafStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MultiplicativeFormalGroup.IntermediateStatements](IntermediateStatements.lean) · [MultiplicativeFormalGroup.AdditiveFormsLinear](AdditiveFormsLinear.lean) · [LogarithmOverBase.Main](../../LeafFromCurves/LogarithmOverBase/Main.lean) · [LeafFromCurves.LeafFromCurvesAndDiscs](../../LeafFromCurves/LeafFromCurvesAndDiscs.lean) · [LeafFromCurves.LeafStatements](../../LeafFromCurves/LeafStatements.lean)
 
 ## Subdirectories
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneSenTheory | 3 | [Restriction/Basic](Restriction/Basic.lean) → [SenOperatorForm/ConstantTerms](../../RankOneSenTheory/AbelRelation/SenOperatorForm/ConstantTerms.lean) |
 | DepthTwo | 2 | [Hasse/BinomialPowers](Hasse/BinomialPowers.lean) → [CuspRelations/LogarithmOfProduct](../../DepthTwo/CuspRelations/LogarithmOfProduct.lean) |
 | GaussPointSenTheory | 2 | [Restriction/Basic](Restriction/Basic.lean) → [SenOperator/LogarithmAction](../../GaussPointSenTheory/SenOperator/LogarithmAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

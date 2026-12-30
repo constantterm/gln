@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllDeg
 
 [NumberField/Statement](Statement.lean) → [BinaryForms/Statement](../../AllDegrees/BinaryForms/Statement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `shear_neg_shear_X_zero`
 
-~~~lean
-def PairHeight : Prop := ∀ (F : Type) [Field F] [NumberField F] (x y : 𝓞 F), y ≠ 0 →
-~~~
+In this directory, [NumberField.ShearAlgebra](ShearAlgebra.lean#L65) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShearAlgebra.lean](ShearAlgebra.lean#L83) at line 83
+- $( j : R )$
 
-~~~lean
-theorem shearAlgebra : AbcNumberFields.BinaryForm.ShearAlgebra := by
-~~~
+The conclusion is
+
+$$
+\mathsf{shear} \thinspace ( - j ) \thinspace ( \mathsf{shear} \thinspace j \thinspace ( X \thinspace 0 ) ) = X \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma shear_neg_shear_X_zero
+    (j : R) :
+    shear (-j) (shear j (X 0)) = X 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ShearAlgebra"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["ShearDiscriminant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NumberField.Statement](Statement.lean) · [NumberField.ShearAlgebra](ShearAlgebra.lean) · [BinaryForms.Assembly](../../AllDegrees/BinaryForms/Assembly.lean) · [PointElements.Main](../../AllDegrees/BinaryForms/PointElements/Main.lean) · [BinaryForms.ShearDiscriminant](../../AllDegrees/BinaryForms/ShearDiscriminant.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllDegrees | 19 | [NumberField/Statement](Statement.lean) → [BinaryForms/Statement](../../AllDegrees/BinaryForms/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

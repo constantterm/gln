@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/Weil/
 
 [Motive/Main](Main.lean) → [Weil/Cohomology](../Weil/Cohomology.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `exists_ample`
 
-~~~lean
-theorem ClassSpace.bijective_map (e : R →ₒ[k] S) : Bijective (map (X := X) e.alg) :=
-~~~
+In this directory, [Motive.Cohomology](Cohomology.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [ScalarExtension.lean](ScalarExtension.lean#L71) at line 71
+The conclusion is
 
-~~~lean
-protected theorem IsProj.change {p : CorrespondenceSpace X X R} (P : IsProj p) : IsProj (change (hf.prodMap hf) e.toRingHom p) :=
-~~~
+$$
+\exists g , E . \mathsf{Ample} \thinspace g \land \forall u \in \mathsf{oddPart} \thinspace X \thinspace o , \mathsf{pull} \thinspace ( E . \mathsf{fst} \thinspace X ) \thinspace ( \mathsf{logLine} \thinspace g ) \cdot u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ample :
+    ∃ g, E.Ample g ∧ ∀ u ∈ oddPart X o, pull (E.fst X) (logLine g) * u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["Cohomology"]
+    m2["Main"]
+    m3["Hyperplane"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Motive.Decomposition](Decomposition.lean) · [Motive.Cohomology](Cohomology.lean) · [Motive.Main](Main.lean) · [Weil.Hyperplane](../Weil/Hyperplane.lean)
 
 ## Files here
 
@@ -73,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Weil | 4 | [Motive/CorrespondenceLaws](CorrespondenceLaws.lean) → [Weil/Transversal](../Weil/Transversal.lean) |
 | CommutingProjectors | 3 | [Motive/ScalarExtension](ScalarExtension.lean) → [CommutingProjectors/Main](../CommutingProjectors/Main.lean) |
 | Arakelov | 2 | [Motive/Main](Main.lean) → [Places/EllipticCurveRepresentation](../../Arakelov/Places/EllipticCurveRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

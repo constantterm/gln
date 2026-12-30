@@ -16,17 +16,55 @@ One exit from this directory is [Main02](Main02.lean), imported by [Automorphy/D
 
 [CyclicDescent/Main02](Main02.lean) → [Descent/CyclicDescent](../../../AllFields/EveryField/Automorphy/Descent/CyclicDescent.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L9) at line 9
+## Statement of `pow_mem_iff`
 
-~~~lean
-theorem ArtinGalois.BNodes.multiplicityOneReduction_holds : ArtinGalois.BNodes.MultiplicityOneReduction := by
-~~~
+In this directory, [CyclicDescent.PlacesAbove](PlacesAbove.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentDescentStep.lean](IndependentDescentStep.lean#L115) at line 115
+- $( \mathsf{hc} : \mathsf{CycExt} \thinspace e \thinspace F \thinspace E )$
 
-~~~lean
-theorem hyp_up {T0 T1 : Finset ℕ} {K : Fld} [NumberField K] {m0 : ℕ} {t : ℕ → Fld}
-~~~
+- $\lbrace g \thinspace h : G \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace F )$
+
+The conclusion is
+
+$$
+g \cdot h \cdot g^{-1} \in \mathsf{Gal} \thinspace E \leftrightarrow h \in \mathsf{Gal} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_mem_iff
+    (hc : CycExt e F E)
+    {g h : G}
+    (hg : g ∈ Gal F) :
+    g * h * g⁻¹ ∈ Gal E ↔ h ∈ Gal E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspFormClasses"]
+    m1["PlacesAbove"]
+    m2["AuxiliaryField"]
+    m3["WeierstrassTwists"]
+    m4["InductionBase<br/>ChangeParameters"]
+    m5["WeightsUnderEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicDescent.CuspFormClasses](CuspFormClasses.lean) · [CyclicDescent.PlacesAbove](PlacesAbove.lean) · [LocalGlobalCompatibility.AuxiliaryField](../../../../Functoriality/SmallRank/EllipticCurves/LocalGlobalCompatibility/AuxiliaryField.lean) · [RealJInvariant.WeierstrassTwists](../../../../Functoriality/SmallRank/EllipticCurves/RealJInvariant/WeierstrassTwists.lean) · [CyclicDescent.InductionBaseChangeParameters](InductionBaseChangeParameters.lean) · [WeightStep.WeightsUnderEmbeddings](../../PadicHodgeTheory/WeightStep/WeightsUnderEmbeddings.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [CyclicDescent/CharacterTwists](CharacterTwists.lean) → [ArtinReciprocityRankOne/GlobalHeckeCharacter](../../ClassFieldTheory/ArtinReciprocityRankOne/GlobalHeckeCharacter.lean) |
 | CyclicBaseChange | 2 | [CyclicDescent/CharacterTwists](CharacterTwists.lean) → [CyclicBaseChange/Fibres](../CyclicBaseChange/Fibres.lean) |
 | NumberFields | 2 | [CyclicDescent/IndependentDescentStep](IndependentDescentStep.lean) → [CompositeTower/BadPrimesFinite](../../NumberFields/CompositeTower/BadPrimesFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

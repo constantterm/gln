@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [RayFormIntegral/Main](Main.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `hm_zero_eq_zero`
 
-~~~lean
-theorem ArtinGalois.RayForm.omegaIntegralEqRayFormWedgeOfTheta_holds : ArtinGalois.RayForm.OmegaIntegralEqRayFormWedgeOfTheta := ArtinGaloisProofs.RayFormEdgeVectors.omegaIntegralEqRayFormWedgeOfTheta_o…
-~~~
+In this directory, [RayFormIntegral.LogarithmicDifferential](LogarithmicDifferential.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [OfPointwiseIdentity.lean](OfPointwiseIdentity.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem omegaIntegralEqRayFormWedgeOfTheta_of_rayPt (h : RayPt) : ArtinGalois.RayForm.OmegaIntegralEqRayFormWedgeOfTheta := by
-~~~
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hm_zero_eq_zero :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayIntegrandReduction"]
+    m1["LogarithmicDifferential"]
+    m2["EulerPermutationSum"]
+    m3["ShuffleSum"]
+    m4["AlternatingSumIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RayFormIntegral.RayIntegrandReduction](RayIntegrandReduction.lean) · [RayFormIntegral.LogarithmicDifferential](LogarithmicDifferential.lean) · [RayFormIntegral.EulerPermutationSum](EulerPermutationSum.lean) · [RayFormIntegral.ShuffleSum](ShuffleSum.lean) · [RayFormIntegral.AlternatingSumIdentity](AlternatingSumIdentity.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RayFormIntegral/Main](Main.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

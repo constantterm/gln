@@ -16,17 +16,49 @@ One exit from this directory is [AdelicGroups](AdelicGroups.lean), imported by [
 
 [Automorphic/AdelicGroups](AdelicGroups.lean) → [RestrictionOfScalars/Adeles](../../AllRanks/RestrictionOfScalars/Adeles.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicGroups.lean](AdelicGroups.lean#L113) at line 113
+## Statement of `back_eq`
 
-~~~lean
-theorem isCuspidal_iff {φ : GA n E → ℂ} (c : Continuous φ) (left : ∀ γ g, φ (global γ * g) = φ g) :
-~~~
+In this directory, [Automorphic.FundamentalDomain](FundamentalDomain.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeLatticeSums.lean](HeckeLatticeSums.lean#L134) at line 134
+- $\lbrace g \thinspace \gamma \rbrace$
 
-~~~lean
-theorem isEigen_latFun (c : IsCuspForm φ) (h : HasSatake v φ α) : IsEigen α⁻¹ (latFun v φ) :=
-~~~
+The conclusion is
+
+$$
+D . \mathsf{back} \thinspace g = \gamma \leftrightarrow \mathsf{globalSL} \thinspace \gamma \cdot g \in D . \mathsf{set}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem back_eq
+    {g γ} :
+    D.back g = γ ↔ globalSL γ * g ∈ D.set
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeLatticeSums"]
+    m1["Automorphic.<br/>FundamentalDomain"]
+    m2["Volume.Main"]
+    m3["Measure.<br/>FundamentalDomain"]
+    m4["AdelicAction"]
+    m5["Generic.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphic.HeckeLatticeSums](HeckeLatticeSums.lean) · [Automorphic.FundamentalDomain](FundamentalDomain.lean) · [Volume.Main](Volume/Main.lean) · [Measure.FundamentalDomain](../../MaassForms/Adelic/Measure/FundamentalDomain.lean) · [Automorphic.AdelicAction](AdelicAction.lean) · [Generic.Main](Generic/Main.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 11 | [Automorphic/Main](Main.lean) → [Line/Existence](../../FormsAsCovers/FormsAtInfinity/CuspFormClass/Line/Existence.lean) |
 | AutomorphicForms | 6 | [Volume/Reduction](Volume/Reduction.lean) → [Round/Part09](../../../AutomorphicForms/GeneralLinear/Proofs/Round/Part09.lean) |
 | SteinbergForms | 5 | [Automorphic/HeckeLatticeSums](HeckeLatticeSums.lean) → [StandardLFunction/Tamagawa](../../SteinbergForms/Automorphic/StandardLFunction/Tamagawa.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

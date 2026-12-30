@@ -16,17 +16,52 @@ One exit from this directory is [RamifiedExponentRemoval](RamifiedExponentRemova
 
 [GammaMultiplicativity/RamifiedExponentRemoval](RamifiedExponentRemoval.lean) → [Twists/OperatorScalars](../Proofs/GammaMultiplicativity/Twists/OperatorScalars.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RamifiedExponentRemoval.lean](RamifiedExponentRemoval.lean#L11) at line 11
+## Statement of `lo_uni`
 
-~~~lean
-def TwistedOrderGivesRationalSeries : Prop := ∀ (k : Type) [Field k] [NumberField k] [TrivialFieldCondition k] [AdeleTopologyProperties k] (v : Pl k) (μ : Measure (v.adicCompletion k)) [μ.IsAddHaarMeasu…
-~~~
+In a related module on the import path, [InductiveStep.LowerBlockEmbedding](../Proofs/GammaMultiplicativity/InductiveStep/LowerBlockEmbedding.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZariskiDensityLaurent.lean](ZariskiDensityLaurent.lean#L10) at line 10
+- $( h : i + ( l + 1 ) = n )$
 
-~~~lean
-def IteratedInfiniteSetZariskiDense : Prop := ∀ (n : ℕ) (D : Set (Fin n → ℂ)), ItD n D → IsZariskiDenseSet D
-~~~
+- $( x : \mathsf{Blk} \thinspace ( l + 1 ) \thinspace 1 \to R )$
+
+The conclusion is
+
+$$
+\mathsf{Uni} \thinspace ( \mathsf{lo} \thinspace h \thinspace ( \mathsf{uni} \thinspace x ) ) \land \mathsf{sup} \thinspace ( i + 1 ) \thinspace ( \mathsf{lo} \thinspace h \thinspace ( \mathsf{uni} \thinspace x ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_uni
+    (h : i + (l + 1) = n)
+    (x : Blk (l + 1) 1 → R) :
+    Uni (lo h (uni x)) ∧ sup (i + 1) (lo h (uni x)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentRemoval"]
+    m1["LowerBlockEmbedding"]
+    m2["ExponentRemovalDefs"]
+    m3["JointEigenvector"]
+    m4["FirstRowUnfolding"]
+    m5["MinimalRecurrence"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[GammaMultiplicativity.ExponentRemoval](ExponentRemoval.lean) · [InductiveStep.LowerBlockEmbedding](../Proofs/GammaMultiplicativity/InductiveStep/LowerBlockEmbedding.lean) · [GammaMultiplicativity.ExponentRemovalDefs](ExponentRemovalDefs.lean) · [GammaMultiplicativity.JointEigenvector](JointEigenvector.lean) · [GammaMultiplicativity.FirstRowUnfolding](FirstRowUnfolding.lean) · [Polynomials.MinimalRecurrence](../Proofs/GammaMultiplicativity/Polynomials/MinimalRecurrence.lean)
 
 ## Files here
 
@@ -92,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [GammaMultiplicativity/SmoothingProduct](SmoothingProduct.lean) → [ArchimedeanConverse/EulerFactorisation](../ArchimedeanConverse/EulerFactorisation.lean) |
 | ArchimedeanModels | 2 | [GammaMultiplicativity/GlobalIntegralsDefs](GlobalIntegralsDefs.lean) → [ArchimedeanModels/SchurLemma](../ArchimedeanModels/SchurLemma.lean) |
 | LocalIntertwining | 2 | [GammaMultiplicativity/LevelsIsobaricSums](LevelsIsobaricSums.lean) → [LocalIntertwining/LocalPairSeries](../LocalIntertwining/LocalPairSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

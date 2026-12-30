@@ -16,11 +16,51 @@ One exit from this directory is [Notation](Notation.lean), imported by [ClosedSu
 
 [Definitions/Notation](Notation.lean) → [Classes/LocalTheorem](../../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GaussPointStatements.lean](GaussPointStatements.lean#L14) at line 14
+## Statement of `two_le_prime_of_towerOfLevels_atEveryPrime`
 
-~~~lean
-def SectionGivesBlockAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (z : PtAtEveryPrime M) (L : Subfield z.G.CC) (x0 : z.G.CC)
-~~~
+In a related module on the import path, [Classes.ClassesOfPoint](../Classes/ClassesOfPoint.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( X : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_towerOfLevels_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.TowerOfLevels.Definitions.Notation"]
+    m1["ClassesOfPoint"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.TowerOfLevels.Definitions.Notation"]
+    m3["AbelRelationChow<br/>Form.Statement"]
+    m4["ClosedSurface<br/>Groups.Statement"]
+    m5["GaussPointStatements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Definitions.Notation](Notation.lean) · [Classes.ClassesOfPoint](../Classes/ClassesOfPoint.lean) · [Definitions.Notation](../../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) · [AbelRelationChowForm.Statement](../../../AbelRelationChowForm/Statement.lean) · [ClosedSurfaceGroups.Statement](../../Statement.lean) · [Definitions.GaussPointStatements](GaussPointStatements.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classes | 1 | [Definitions/Notation](Notation.lean) → [Classes/ClassesOfPoint](../Classes/ClassesOfPoint.lean) |
 | CompleteCurvesLocalTheorem | 1 | [Definitions/Notation](Notation.lean) → [Notation/Part02](../../../CompleteCurvesLocalTheorem/CrossedProducts/Notation/Part02.lean) |
 | NonsplitCompleteCurves | 1 | [Definitions/GaussPointStatements](GaussPointStatements.lean) → [Notation/Part02](../../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

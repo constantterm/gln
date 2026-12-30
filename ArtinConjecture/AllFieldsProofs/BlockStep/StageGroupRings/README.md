@@ -16,17 +16,45 @@ One exit from this directory is [IwasawaLimit](IwasawaLimit.lean), imported by [
 
 [StageGroupRings/IwasawaLimit](IwasawaLimit.lean) → [BlockStep/TwistRings](../../../AllFields/EveryField/BlockStep/TwistRings.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwasawaLimit.lean](IwasawaLimit.lean#L308) at line 308
+## Statement of `intGroupRingLift_of`
 
-~~~lean
-theorem nonempty_iwasawa {W : Type} [CommRing W] [IsCoef p W] (𝔯 : ArtinAllFields.EF.BlockStep₂.Rings p W) : Nonempty (𝔯.IwasawaLimitData G) := by
-~~~
+In this directory, [StageGroupRings.Presentation](Presentation.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalDisc.lean](FormalDisc.lean#L13) at line 13
+- $( q : Q )$
 
-~~~lean
-theorem formal {𝔒 : Type} [CommRing 𝔒] (𝔡 : Disc C 𝔯 𝔒) : ∃ η : 𝔯.mod 𝔡.f ⋙ (ArtinAllFields.OperatorCalculus.tens (MvPowerSeries.C : 𝔒 →+* DiscRing₂ 𝔒)).F ⟶
-~~~
+Here $\mathbf{N1}$ denotes `intGroupRingLift`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \omega \thinspace ( \mathsf{MonoidAlgebra} . \mathsf{of} \thinspace \mathbb{Z} \thinspace Q \thinspace q ) = \omega \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intGroupRingLift_of
+    (q : Q) :
+    intGroupRingLift ω (MonoidAlgebra.of ℤ Q q) = ω q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentation"]
+    m1["FormalNeighbourhood"]
+    m2["FormalDisc"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[StageGroupRings.Presentation](Presentation.lean) · [StageGroupRings.FormalNeighbourhood](FormalNeighbourhood.lean) · [StageGroupRings.FormalDisc](FormalDisc.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [StageGroupRings/FormalDisc](FormalDisc.lean) → [BlockStep/TwistRings](../../../AllFields/EveryField/BlockStep/TwistRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

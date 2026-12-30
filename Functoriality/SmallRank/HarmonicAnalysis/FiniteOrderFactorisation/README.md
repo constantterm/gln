@@ -16,17 +16,45 @@ One exit from this directory is [KernelDecay](KernelDecay.lean), imported by [Au
 
 [FiniteOrderFactorisation/KernelDecay](KernelDecay.lean) → [CuspidalSpectrum/RapidDecay](../../AutomorphicForms/CuspidalSpectrum/RapidDecay.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelDecay.lean](KernelDecay.lean#L241) at line 241
+## Statement of `D_sub`
 
-~~~lean
-theorem conv_decay_of_contDiffKernel (P : KD D ι) [Countable Γ] (μ : Measure H) [μ.IsHaarMeasure] {S : Set H}
-~~~
+In this directory, [FiniteOrderFactorisation.TaylorKernels](TaylorKernels.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smoothing.lean](Smoothing.lean#L64) at line 64
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem smoothing_bounded_of_finite_order (sf : AdelicGroupProperties) (K : Type) [Field K] [NumberField K] (n : ℕ) (c : ℝ) [LG (GA K (Fin n))] [Countable (Gam K n c)]
-~~~
+The conclusion is
+
+$$
+\mathsf{tsupport} \thinspace ( \mathsf{iteratedDeriv} \thinspace i \thinspace h ) \subseteq \mathsf{tsupport} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_sub
+    (i : ℕ) :
+    tsupport (iteratedDeriv i h) ⊆ tsupport h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealAlgebraUnits"]
+    m1["TaylorKernels"]
+    m2["ArchimedeanGroup"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HaarMeasure.RealAlgebraUnits](../../MeasureTheory/HaarMeasure/RealAlgebraUnits.lean) · [FiniteOrderFactorisation.TaylorKernels](TaylorKernels.lean) · [FiniteOrderFactorisation.ArchimedeanGroup](ArchimedeanGroup.lean) · [CMBaseChange.Main](../../TraceFormula/CMBaseChange/Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [FiniteOrderFactorisation/KernelDecay](KernelDecay.lean) → [CuspidalSpectrum/RapidDecay](../../AutomorphicForms/CuspidalSpectrum/RapidDecay.lean) |
 | TraceFormula | 2 | [FiniteOrderFactorisation/ArchimedeanGroup](ArchimedeanGroup.lean) → [CMBaseChange/Main](../../TraceFormula/CMBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

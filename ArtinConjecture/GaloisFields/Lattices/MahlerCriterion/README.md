@@ -16,17 +16,49 @@ One exit from this directory is [LatticeLengthInvariance](LatticeLengthInvarianc
 
 [MahlerCriterion/LatticeLengthInvariance](LatticeLengthInvariance.lean) → [ChainPullback/FiniteCovering](../../Topology/ChainPullback/FiniteCovering.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeLengthInvariance.lean](LatticeLengthInvariance.lean#L135) at line 135
+## Statement of `cs_cases`
 
-~~~lean
-theorem vector_length_natCast_mul (n : ℕ) (x : X.H) (v : Fin N → K) :
-~~~
+In this directory, [MahlerCriterion.InfinitePlaceTuples](InfinitePlaceTuples.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactTruncation.lean](CompactTruncation.lean#L74) at line 74
+- $( \sigma : X . \Phi )$
 
-~~~lean
-theorem ArtinGalois.FundamentalChainSplit.truncCpt_holds : ArtinGalois.FundamentalChainSplit.TruncCpt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cs} \thinspace X \thinspace \sigma = \mathsf{RingHom} . \mathsf{id} \thinspace \mathbb{C} \lor \mathsf{cs} \thinspace X \thinspace \sigma = \mathsf{starRingEnd} \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cs_cases
+    (σ : X.Φ) :
+    cs X σ = RingHom.id ℂ ∨ cs X σ = starRingEnd ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionAndMeasure"]
+    m1["InfinitePlaceTuples"]
+    m2["Triangulation<br/>AndUnfolding"]
+    m3["HadamardMahler"]
+    m4["CompactTruncation"]
+    m5["FineChain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConeQuotientIntegration.ActionAndMeasure](../../AutomorphicForms/ConeQuotientIntegration/ActionAndMeasure.lean) · [MahlerCriterion.InfinitePlaceTuples](InfinitePlaceTuples.lean) · [FundamentalChain.TriangulationAndUnfolding](../../Statements/FundamentalChain/TriangulationAndUnfolding.lean) · [Triangulation.HadamardMahler](../../Statements/Triangulation/HadamardMahler.lean) · [MahlerCriterion.CompactTruncation](CompactTruncation.lean) · [FundamentalChain.FineChain](../../Assembly/FundamentalChain/FineChain.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [MahlerCriterion/InfinitePlaceTuples](InfinitePlaceTuples.lean) → [FundamentalChain/FineChain](../../Assembly/FundamentalChain/FineChain.lean) |
 | BumpFunction | 1 | [MahlerCriterion/LatticeLengthInvariance](LatticeLengthInvariance.lean) → [BumpFunction/TriangularForm](../BumpFunction/TriangularForm.lean) |
 | HomologicalAlgebra | 1 | [MahlerCriterion/LatticeLengthInvariance](LatticeLengthInvariance.lean) → [ArithmeticFiniteness/FiniteTest](../../HomologicalAlgebra/ArithmeticFiniteness/FiniteTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

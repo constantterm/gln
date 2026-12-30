@@ -16,17 +16,57 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [TowerOfLevel
 
 [ClassPeriods/Lemmas](Lemmas.lean) → [ClassPeriods/Lemmas](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ClassPeriods/Lemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L53) at line 53
+## Statement of `form_pi_single`
 
-~~~lean
-theorem apply_eq_zero_of_mem_span_weight_zero₂ {X : Ctx p} {V : Subgroup X.F} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω]
-~~~
+In this directory, [ClassPeriods.FormsHigherLevel](FormsHigherLevel.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnPoints.lean](ActionOnPoints.lean#L30) at line 30
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_eventually_coset_and_congr (W : Subgroup X.F) (hW : IsOpen (W : Set X.F)) {h : ℕ} (k : ℕ) (v : ℕ → X.F)
-~~~
+- $( c : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( r : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace c \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace r \thinspace 1 ) = c \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_pi_single
+    {h : ℕ}
+    (c : Fin h → ℂ_[p])
+    (r : Fin h) :
+    form c (Pi.single r 1) = c r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ClassPeriods.FormsHigherLevel"]
+    m2["CompositeSteps"]
+    m3["ArithmeticFormsBasic"]
+    m4["VanishingClasses"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ClassPeriods.FormsHigherLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassPeriods.Lemmas](Lemmas.lean) · [ClassPeriods.FormsHigherLevel](FormsHigherLevel.lean) · [ClassPeriods.CompositeSteps](CompositeSteps.lean) · [GaloisRestriction.ArithmeticFormsBasic](../../GaussFieldsAbelConverse/GaloisRestriction/ArithmeticFormsBasic.lean) · [ClassPeriods.VanishingClasses](VanishingClasses.lean) · [ClassPeriods.FormsHigherLevel](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ClassPeriods/FormsHigherLevel.lean)
 
 ## Files here
 
@@ -71,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 15 | [ClassPeriods/ActionOnPoints](ActionOnPoints.lean) → [ClassPeriods/ActionOnPoints](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ClassPeriods/ActionOnPoints.lean) |
 | Equivariance | 1 | [ClassPeriods/Statements](Statements.lean) → [Equivariance/PeriodEquivariance](../Equivariance/PeriodEquivariance.lean) |
 | Results.lean | 1 | [ClassPeriods/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

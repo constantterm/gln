@@ -16,11 +16,42 @@ One exit from this directory is [SenOperator/SenFinitenessTheorem](SenOperator/S
 
 [SenOperator/SenFinitenessTheorem](SenOperator/SenFinitenessTheorem.lean) → [LemmasPart01/Part05](../../Monodromy/LemmasPart01/Part05.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SenOperator/SenFinitenessTheorem.lean](SenOperator/SenFinitenessTheorem.lean#L537) at line 537
+## Statement of `zmod_two_add_eq_zero_of_ne_zero`
 
-~~~lean
-theorem ProPGrothendieck.SO.G.sen_finiteness_of_senOperator_zero_atEveryPrime {p : ℕ} [Fact p.Prime] (hp : 2 ≤ p) {H : Subgroup (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicInertiaSubgr…
-~~~
+In this subtree, [SenOperator.SenFinitenessTheorem](SenOperator/SenFinitenessTheorem.lean#L194) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\forall x \thinspace y : \mathsf{ZMod} \thinspace 2 , \neg x = 0 \to \neg y = 0 \to x + y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zmod_two_add_eq_zero_of_ne_zero :
+    ∀ x y : ZMod 2, ¬ x = 0 → ¬ y = 0 → x + y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finiteness"]
+    m1["SenFinitenessTheorem"]
+    m2["Part05"]
+    m3["WeightsAndLocalLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SenOperator.Finiteness](SenOperator/Finiteness.lean) · [SenOperator.SenFinitenessTheorem](SenOperator/SenFinitenessTheorem.lean) · [LemmasPart01.Part05](../../Monodromy/LemmasPart01/Part05.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Subdirectories
 
@@ -44,5 +75,3 @@ theorem ProPGrothendieck.SO.G.sen_finiteness_of_senOperator_zero_atEveryPrime {p
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 1 | [SenOperator/SenFinitenessTheorem](SenOperator/SenFinitenessTheorem.lean) → [LemmasPart01/Part05](../../Monodromy/LemmasPart01/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

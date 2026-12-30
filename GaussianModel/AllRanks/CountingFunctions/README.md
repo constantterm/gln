@@ -16,17 +16,44 @@ One exit from this directory is [PolynomialGrowth](PolynomialGrowth.lean), impor
 
 [CountingFunctions/PolynomialGrowth](PolynomialGrowth.lean) → [Cover/Units](../Variety/Cover/Units.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PolynomialGrowth.lean](PolynomialGrowth.lean#L189) at line 189
+## Statement of `over_top`
 
-~~~lean
-theorem Sizes.UpLow.hasRays {d 𝒯} (u : H.UpLow d 𝒯) (r : k.Rich) (sc : ∀ h ∈ H, φ.Scales h) (g : ∀ N, 𝒯 N → N.Over k ⊤ → φ.Grows E N) : H.HasRays := by
-~~~
+In this directory, [CountingFunctions.Entropy](Entropy.lean#L92) gives the following theorem. Section variables and instances remain in scope.
 
-From [RoughBase.lean](RoughBase.lean#L88) at line 88
+The conclusion is
 
-~~~lean
-theorem exists_rough : ∃ K ≥ 1, ∀ s : Finset (Sys Ω), ∃ X κ, H.Size X K ∧ 0 < κ ∧ κ ≤ X.hull k κ ∧
-~~~
+$$
+( \mathsf{sys} \thinspace \top \thinspace A ) . \mathsf{Over} \thinspace k \thinspace \top \leftrightarrow A \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem over_top :
+    (sys ⊤ A).Over k ⊤ ↔ A ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hull"]
+    m1["Counting<br/>Functions.Entropy"]
+    m2["GainingSystems"]
+    m3["RuzsaInequality<br/>FieldExtensions"]
+    m4["Growth.Entropy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CountingFunctions.Hull](Hull.lean) · [CountingFunctions.Entropy](Entropy.lean) · [CountingFunctions.GainingSystems](GainingSystems.lean) · [CountingFunctions.RuzsaInequalityFieldExtensions](RuzsaInequalityFieldExtensions.lean) · [Growth.Entropy](../Growth/Entropy.lean)
 
 ## Files here
 
@@ -76,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 3 | [CountingFunctions/Entropy](Entropy.lean) → [Growth/Entropy](../Growth/Entropy.lean) |
 | Variety | 1 | [CountingFunctions/PolynomialGrowth](PolynomialGrowth.lean) → [Cover/Units](../Variety/Cover/Units.lean) |
 | Volume | 1 | [CountingFunctions/Statement](Statement.lean) → [Volume/FiniteOperatorSets](../Volume/FiniteOperatorSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

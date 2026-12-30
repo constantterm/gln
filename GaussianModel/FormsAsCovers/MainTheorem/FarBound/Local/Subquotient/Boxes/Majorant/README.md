@@ -16,17 +16,55 @@ One exit from this directory is [Flat](Flat.lean), imported by [LongSheaves/Mono
 
 [Majorant/Flat](Flat.lean) → [MonomialFiltrations/TorusHypotheses](../../../../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) → … 9 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Flat.lean](Flat.lean#L36) at line 36
+## Statement of `square_chainWeight`
 
-~~~lean
-theorem isTamed_ball {Q Q' : Type} [Divisors Q'] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) {K : Infinity.Patch.Complexify (base n) 1} (rot : K.rot = GraphBandOrders.acting (base n) i)
-~~~
+In this directory, [Majorant.Main](Main.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedUnits.lean](BoundedUnits.lean#L63) at line 63
+- $[ \mathsf{RankOne} \thinspace n ]$
 
-~~~lean
-theorem isTamed_pole {V ψ M} (h : IsPolar K c V ψ M) : IsTamed K c {p | IsQuaternion (c p) ∧ 0 < V p} := fun o large => by
-~~~
+- $( c : \mathsf{Chain} \thinspace n )$
+
+- $( m )$
+
+The conclusion is
+
+$$
+( \mathsf{square} \thinspace c ) . \mathsf{zp} \thinspace m = c . \mathsf{zp} \thinspace m \land ( \mathsf{square} \thinspace c ) . \mathsf{mirror} . \mathsf{zp} \thinspace m = c . \mathsf{mirror} . \mathsf{zp} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem square_chainWeight
+    [RankOne n]
+    (c : Chain n)
+    (m) :
+    (square c).zp m = c.zp m ∧ (square c).mirror.zp m = c.mirror.zp m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlace"]
+    m1["Main"]
+    m2["HalfBallCover"]
+    m3["BoundedUnits"]
+    m4["RegularUnitSeries"]
+    m5["Polytope"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Majorant.FinitePlace](FinitePlace.lean) · [Majorant.Main](Main.lean) · [LocalTests.HalfBallCover](../../../../LongSheaves/LocalTests/HalfBallCover.lean) · [Majorant.BoundedUnits](BoundedUnits.lean) · [Majorant.RegularUnitSeries](RegularUnitSeries.lean) · [Prime.Polytope](../Prime/Polytope.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 2 | [Majorant/Flat](Flat.lean) → [LocalComparison/PointGeometryExistence](../../../../TorsionSheavesShort/LocalComparison/PointGeometryExistence.lean) |
 | LongSheaves | 1 | [Majorant/Flat](Flat.lean) → [MonomialFiltrations/TorusHypotheses](../../../../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) |
 | SizeFormula.lean | 1 | [Majorant/Flat](Flat.lean) → [Boxes/SizeFormula](../SizeFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

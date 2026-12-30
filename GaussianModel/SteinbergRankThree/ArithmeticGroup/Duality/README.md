@@ -16,11 +16,48 @@ One exit from this directory is [KroneckerAdeles](KroneckerAdeles.lean), importe
 
 [Duality/KroneckerAdeles](KroneckerAdeles.lean) → [ArithmeticGroup/Kronecker](../Kronecker.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KroneckerAdeles.lean](KroneckerAdeles.lean#L60) at line 60
+## Statement of `eq_zero_of_psi`
 
-~~~lean
-theorem denseRange {X : Type*} [AddCommGroup X] [TopologicalSpace X] (φ : (ι → Adele F) →+ X) (c : Continuous φ) (d : DenseRange φ)
-~~~
+In this directory, [Duality.KroneckerAdeles](KroneckerAdeles.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace z : \mathsf{Adele} \thinspace F \rbrace$
+
+- $( h : \forall r , \mathsf{psi} \thinspace ( r \cdot z ) = 1 )$
+
+The conclusion is
+
+$$
+z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_psi
+    {z : Adele F}
+    (h : ∀ r, psi (r * z) = 1) :
+    z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierSeries"]
+    m1["KroneckerAdeles"]
+    m2["CompactDual"]
+    m3["Kronecker"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Poisson.FourierSeries](../../../RankTwo/Automorphic/Measure/Poisson/FourierSeries.lean) · [Duality.KroneckerAdeles](KroneckerAdeles.lean) · [Hecke.CompactDual](../../../Foundations/Hecke/CompactDual.lean) · [ArithmeticGroup.Kronecker](../Kronecker.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Kronecker.lean | 1 | [Duality/KroneckerAdeles](KroneckerAdeles.lean) → [ArithmeticGroup/Kronecker](../Kronecker.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

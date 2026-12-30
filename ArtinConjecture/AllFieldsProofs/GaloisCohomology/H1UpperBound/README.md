@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [H1UpperBound/Main](Main.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `padicIntVecCoe_zero`
 
-~~~lean
-theorem ArtinGalois.TateEulerIntegralRep.h1CardUpperBoundAllPrimes_holds : ArtinGalois.TateEulerIntegralRep.H1CardUpperBoundAllPrimes := by
-~~~
+In this directory, [H1UpperBound.IntegralCocycleClasses](IntegralCocycleClasses.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [LiftableClassCount.lean](LiftableClassCount.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem liftSmall_holds : LiftSmall p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{iq} \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathbb{Z} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicIntVecCoe_zero :
+    iq (0 : Fin m → ℤ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftStabilization"]
+    m1["IntegralCocycleClasses"]
+    m2["IntegralCoboundaries"]
+    m3["SubmoduleGenerators"]
+    m4["CocycleDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[H1UpperBound.LiftStabilization](LiftStabilization.lean) · [H1UpperBound.IntegralCocycleClasses](IntegralCocycleClasses.lean) · [H1UpperBound.IntegralCoboundaries](IntegralCoboundaries.lean) · [H1UpperBound.SubmoduleGenerators](SubmoduleGenerators.lean) · [H1UpperBound.CocycleDecomposition](CocycleDecomposition.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrystallineLifting | 1 | [H1UpperBound/Main](Main.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [WeightsAndLocalLaw](WeightsAndLocalLaw.lean), i
 
 [Weights/WeightsAndLocalLaw](WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightsAndLocalLaw.lean](WeightsAndLocalLaw.lean#L49) at line 49
+## Statement of `exists_eigenvalues`
 
-~~~lean
-theorem localLaw : LocalLaw p := by
-~~~
+In this directory, [Weights.CupProductMultiplier](CupProductMultiplier.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilLayersArePureAndHodgeTate.lean](WeilLayersArePureAndHodgeTate.lean#L64) at line 64
+- $( h : \mathsf{HasMultiplier} \thinspace s \thinspace u )$
 
-~~~lean
-theorem weilIsFramed (weil : Galois.AbelianIffWeil) (curves : Step.AbelianFromCurves) (duality : LayersAreDual p)
-~~~
+The conclusion is
+
+$$
+\exists \gamma \thinspace \delta , \gamma \cdot \delta = \mathsf{zC} \thinspace p \thinspace u \land \mathsf{IsEigenvalue} \thinspace \top \thinspace s \thinspace \gamma \land \mathsf{IsEigenvalue} \thinspace \top \thinspace s \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eigenvalues
+    (h : HasMultiplier s u) :
+    ∃ γ δ, γ * δ = zC p u ∧ IsEigenvalue ⊤ s γ ∧ IsEigenvalue ⊤ s δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightsAndLocal<br/>LawStatements"]
+    m1["CupProductMultiplier"]
+    m2["Multiplier"]
+    m3["CyclotomicMultiplier"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Weights.WeightsAndLocalLawStatements](WeightsAndLocalLawStatements.lean) · [Weights.CupProductMultiplier](CupProductMultiplier.lean) · [Weights.Multiplier](../../Eigenforms/Weights/Multiplier.lean) · [Weights.CyclotomicMultiplier](CyclotomicMultiplier.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityAtEveryPrime.lean | 2 | [Weights/WeightsAndLocalLaw](WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
 | BigMonodromy | 1 | [Weights/FrameOfWeilLayers](FrameOfWeilLayers.lean) → [BigMonodromy/BigLevelsOfWeilLayers](../BigMonodromy/BigLevelsOfWeilLayers.lean) |
 | Nodes | 1 | [Weights/FrameOfWeilLayers](FrameOfWeilLayers.lean) → [GraphOfPuncturedCurves/LocalLawHypotheses](../Nodes/GraphOfPuncturedCurves/LocalLawHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

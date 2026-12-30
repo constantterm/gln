@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/CycleC
 
 [StandardConditions/Main](Main.lean) → [CycleClasses/Truncation](../../../Varieties/CycleClasses/Truncation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `isLin_iff_isLinear`
 
-~~~lean
-theorem exists_reduction : ∃ N : ℕ, ∃ C ≥ (0 : ℝ), ∀ {R : Type} [Ring R] [Norm R] [Neumann R] [Algebra k R] (μ : FiniteComplexes X R → ℝ), ∀ c ≥ 0,
-~~~
+In this directory, [StandardConditions.ProjectiveSpace](ProjectiveSpace.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L121) at line 121
+- $\lbrace N : \mathsf{GrMod} \thinspace X . \mathsf{deg} \thinspace ( \mathsf{ModuleCat} . \lbrace 0 \rbrace \thinspace R ) \rbrace$
 
-~~~lean
-theorem complete : σ.Complete σ.mass := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLin} \thinspace N \leftrightarrow N . \mathsf{IsLinear} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLin_iff_isLinear
+    {N : GrMod X.deg (ModuleCat.{0} R)} :
+    IsLin N ↔ N.IsLinear k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ProjectiveSpace"]
+    m2["FiniteResolution"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StandardConditions.Basic](Basic.lean) · [StandardConditions.ProjectiveSpace](ProjectiveSpace.lean) · [Free.FiniteResolution](../../../Ramanujan/Module/Free/FiniteResolution.lean) · [StandardConditions.Existence](Existence.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limit | 1 | [StandardConditions/Main](Main.lean) → [Limit/Cohomology](../Limit/Cohomology.lean) |
 | SheafComparison | 1 | [StandardConditions/Main](Main.lean) → [SheafComparison/Main](../SheafComparison/Main.lean) |
 | Support | 1 | [StandardConditions/Main](Main.lean) → [Support/TruncationWithSupports](../Support/TruncationWithSupports.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

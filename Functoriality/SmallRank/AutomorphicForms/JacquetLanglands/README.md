@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [JacquetLanglands/Main](Main.lean) → [Patching/Main02](../../GaloisRepresentations/Patching/Main02.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `mem_kFiniteSubspace`
 
-~~~lean
-theorem main_of_shimuraVariety (sv : TwistedShimuraCohomology.ShVar) : Main := main_from (galU_of_shimuraVariety sv) QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds QuaternionJacquetLan…
-~~~
+In this directory, [JacquetLanglands.KFiniteVectors](KFiniteVectors.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightTranslationTrace.lean](RightTranslationTrace.lean#L1868) at line 1868
+- $\lbrace \psi \rbrace$
 
-~~~lean
-theorem traceIdentityOnModels_of (hTI : HeckeTraceIdentity) (hAl : ExistsPositiveLevelElement) (hSK : SatakeTransformFacts) (hTE : TensorFunctionTrace) (hH : HolomorphicFormsSemisimple) (hFD : Holomorph…
-~~~
+Here $\mathbf{N1}$ denotes `KFiniteSubspace`.
+
+The conclusion is
+
+$$
+\psi \in \mathbf{N1} \thinspace \pi \leftrightarrow \psi \in \pi . \mathsf{fin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kFiniteSubspace
+    {ψ} :
+    ψ ∈ KFiniteSubspace π ↔ ψ ∈ π.fin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionsAnd<br/>Representations"]
+    m1["KFiniteVectors"]
+    m2["DifferentialOperators"]
+    m3["GoodModelTransport"]
+    m4["TraceIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspForms.FunctionsAndRepresentations](../../Assembly/CuspForms/FunctionsAndRepresentations.lean) · [JacquetLanglands.KFiniteVectors](KFiniteVectors.lean) · [Capelli.DifferentialOperators](../../RealGroups/Capelli/DifferentialOperators.lean) · [TotallyRealModularity.GoodModelTransport](../../EllipticCurves/TotallyRealModularity/GoodModelTransport.lean) · [JacquetLanglands.TraceIdentity](TraceIdentity.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [JacquetLanglands/Main](Main.lean) → [EndTheorems/Part01](../../Assembly/EndTheorems/Part01.lean) |
 | EllipticCurves | 1 | [JacquetLanglands/Main](Main.lean) → [TotallyRealModularity/Assembly](../../EllipticCurves/TotallyRealModularity/Assembly.lean) |
 | Statements | 1 | [JacquetLanglands/HolomorphicFormsSubspace](HolomorphicFormsSubspace.lean) → [JacquetLanglands/TotallyRealFields](../../Statements/JacquetLanglands/TotallyRealFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

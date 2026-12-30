@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IwahoriEigenvectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `tr_mul`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → WhittakerRays.LevelVectorsFiniteDimensional → WhittakerRays.LevelAnnihilatorDependsOnClass → LocalZetaFunction.ClassNonemptyWithParameters → LocalZetaFunction.Clas…
-~~~
+In this directory, [IwahoriEigenvectors.RightTranslation](RightTranslation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriSet.lean](IwahoriSet.lean#L67) at line 67
+- $( y \thinspace z : H )$
 
-~~~lean
-theorem act_filter (v : Pl k) (ε : G k n →₀ ℂ) (F : G k n → ℂ) (g x : G k n) (hx : x ∈ J v n) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace y \cdot \mathsf{tr} \thinspace z = \mathsf{tr} \thinspace ( y \cdot z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_mul
+    (y z : H) :
+    tr y * tr z = tr (y * z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RightTranslation"]
+    m2["IwahoriSet"]
+    m3["HeckeRelations"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WhittakerRays.Defs](../../../WhittakerRays/Defs.lean) · [IwahoriEigenvectors.RightTranslation](RightTranslation.lean) · [IwahoriEigenvectors.IwahoriSet](IwahoriSet.lean) · [Unramified.HeckeRelations](../../SphericalVectors/Unramified/HeckeRelations.lean) · [WhittakerRays.Statement](../../../WhittakerRays/Statement.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphericalVectors | 4 | [IwahoriEigenvectors/IwahoriSet](IwahoriSet.lean) → [Unramified/HeckeRelations](../../SphericalVectors/Unramified/HeckeRelations.lean) |
 | EveryPlace | 1 | [IwahoriEigenvectors/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InvariantPairing | 1 | [IwahoriEigenvectors/HeckeOperators](HeckeOperators.lean) → [InvariantPairing/SchurLemma](../InvariantPairing/SchurLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

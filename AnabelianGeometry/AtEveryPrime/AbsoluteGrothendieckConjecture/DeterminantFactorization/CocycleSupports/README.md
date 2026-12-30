@@ -16,17 +16,55 @@ One exit from this directory is [LevelWeights](LevelWeights.lean), imported by [
 
 [CocycleSupports/LevelWeights](LevelWeights.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelWeights.lean](LevelWeights.lean#L12) at line 12
+## Statement of `levelCoeff_add_atEveryPrime`
 
-~~~lean
-theorem levelWeightCoefficients_of_weight_rules_atEveryPrime (hEV : GroupRingEvaluationRulesAtEveryPrime p) (hSW : SenWeightRulesAtEveryPrime p) : LevelWeightCoefficientsAtEveryPrime p := by
-~~~
+In this directory, [CocycleSupports.CocycleCoefficients](CocycleCoefficients.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{hEV} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem cocycleSupportDecomposition_of_homWeight_atEveryPrime (hPU : GroupRingSubstitutionRules p) (hPC : SubstitutionJointContinuity p) (hEV : GroupRingEvaluationRulesAtEveryPrime p) (hSW : SenWeightRu…
-~~~
+- $\lbrace h \thinspace m : \mathbb{N} \rbrace$
+
+- $( f \thinspace g : \mathbf{N2} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `GroupRingEvaluationRulesAtEveryPrime`, $\mathbf{N2}$ denotes `padicIntMvPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{levelCoeff}_{2} \thinspace m \thinspace ( f + g ) = \mathsf{levelCoeff}_{2} \thinspace m \thinspace f + \mathsf{levelCoeff}_{2} \thinspace m \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelCoeff_add_atEveryPrime
+    (hEV : GroupRingEvaluationRulesAtEveryPrime p)
+    {h m : ℕ}
+    (f g : padicIntMvPowerSeries p h) :
+    levelCoeff₂ m (f + g) = levelCoeff₂ m f + levelCoeff₂ m g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DeterminantFactorization.CocycleSupports.CocycleCoefficients"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Determinant<br/>Factorization.CocycleSupports.CocycleCoefficients"]
+    m2["GroupRingStatements"]
+    m3["CoefficientHomomorphisms"]
+    m4["LevelDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CocycleSupports.CocycleCoefficients](../../../../AbsoluteGrothendieckConjecture/DeterminantFactorization/CocycleSupports/CocycleCoefficients.lean) · [CocycleSupports.CocycleCoefficients](CocycleCoefficients.lean) · [DeterminantFactorization.GroupRingStatements](../GroupRingStatements.lean) · [CocycleSupports.CoefficientHomomorphisms](CoefficientHomomorphisms.lean) · [CocycleSupports.LevelDecomposition](LevelDecomposition.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AssociativityTheorem.lean | 1 | [CocycleSupports/LevelWeights](LevelWeights.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
 | FactorizationTheorem.lean | 1 | [CocycleSupports/Main](Main.lean) → [DeterminantFactorization/FactorizationTheorem](../FactorizationTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

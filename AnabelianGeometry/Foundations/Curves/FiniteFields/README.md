@@ -16,11 +16,54 @@ One exit from this directory is [FinitenessDuality](FinitenessDuality.lean), imp
 
 [FiniteFields/FinitenessDuality](FinitenessDuality.lean) → [CyclicCovers/TowerLift](../../FundamentalGroups/CyclicCovers/TowerLift.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitenessDuality.lean](FinitenessDuality.lean#L16) at line 16
+## Statement of `eventuallyZeroIdeal_isMaximal`
 
-~~~lean
-def IsFrobeniusFieldAut {k L : Type} [Field k] [Field L] [Algebra k L] (Q : ℕ) (th : L ≃+* L) : Prop :=
-~~~
+In a related module on the import path, [Ultraproduct.Defs](../../FieldTheory/Ultraproduct/Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( R : \mathbb{N} \to \mathsf{Type} )$
+
+- $[ \forall i , \mathsf{Field} \thinspace ( R \thinspace i ) ]$
+
+Here $\mathbf{N1}$ denotes `eventuallyZeroIdeal`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace U \thinspace R ) . \mathsf{IsMaximal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eventuallyZeroIdeal_isMaximal
+    (R : ℕ → Type)
+    [∀ i, Field (R i)] :
+    (eventuallyZeroIdeal U R).IsMaximal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FinitenessDuality"]
+    m2["TorsionAutomorphisms"]
+    m3["LowerCentralSeries"]
+    m4["TowerLift"]
+    m5["DualNumberCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultraproduct.Defs](../../FieldTheory/Ultraproduct/Defs.lean) · [FiniteFields.FinitenessDuality](FinitenessDuality.lean) · [CurveStatements.TorsionAutomorphisms](../../CurvesGoodReduction/CurveStatements/TorsionAutomorphisms.lean) · [FrobeniusCocycles.LowerCentralSeries](../../FundamentalGroups/FrobeniusCocycles/LowerCentralSeries.lean) · [CyclicCovers.TowerLift](../../FundamentalGroups/CyclicCovers/TowerLift.lean) · [OuterAction.DualNumberCocycle](../../FundamentalGroups/OuterAction/DualNumberCocycle.lean)
 
 ## Files here
 
@@ -48,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 3 | [FiniteFields/FinitenessDuality](FinitenessDuality.lean) → [CyclicCovers/TowerLift](../../FundamentalGroups/CyclicCovers/TowerLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

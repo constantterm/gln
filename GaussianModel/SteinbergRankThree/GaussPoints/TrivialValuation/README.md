@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [TrivialValuation/Main](Main.lean) → [GaussPoints/TrivialValuation](../TrivialValuation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `atZero_mono`
 
-~~~lean
-theorem exists_valued [Complete k] [IsRich k] : ∃ (L : Lin) (_ : Tensor L) (_ : ValuedField L) (j : SitedFieldEmbedding k L),
-~~~
+In this directory, [TrivialValuation.PointAtZero](PointAtZero.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointAtZero.lean](PointAtZero.lean#L60) at line 60
+- $( l : A \le B )$
 
-~~~lean
-theorem exists_origin : ∃ z : Galois.Point F k, (∀ {ι : Type} [Finite ι] (X : k.Sub ι), z (j X) = X) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{atZero} \thinspace j \thinspace t \thinspace A \le \mathsf{atZero} \thinspace j \thinspace t \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem atZero_mono
+    (l : A ≤ B) :
+    atZero j t A ≤ atZero j t B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["PointAtZero"]
+    m2["LeadingTerms"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RealExponentField.Field](../Place/Primes/RealExponentField/Field.lean) · [TrivialValuation.PointAtZero](PointAtZero.lean) · [RealExponentField.LeadingTerms](../Place/Primes/RealExponentField/LeadingTerms.lean) · [TrivialValuation.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TrivialValuation.lean | 1 | [TrivialValuation/Main](Main.lean) → [GaussPoints/TrivialValuation](../TrivialValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

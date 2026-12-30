@@ -16,17 +16,48 @@ One exit from this directory is [GaloisStability](GaloisStability.lean), importe
 
 [WeightFrames/GaloisStability](GaloisStability.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisStability.lean](GaloisStability.lean#L12) at line 12
+## Statement of `functionNormBound_holds₃_atEveryPrime`
 
-~~~lean
-theorem frame_gal_of_atEveryPrime (hFr : FrameExistsAtEveryPrime p) : GaloisActionStepAtEveryPrime p := by
-~~~
+In a related module on the import path, [Assembly.Part01](../Assembly/Part01.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `FunctionNormBoundAtEveryPrime`.
 
-~~~lean
-theorem frame_of_atEveryPrime (hE : SenOperatorOnFunctionsExistsAtEveryPrime p) (hW : WeightVectorIsEigenvectorAtEveryPrime p) (hF : PolyDifferenceFiniteDimAtEveryPrime p) (hM : MagnusExpansion p) : Fra…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionNormBound_holds₃_atEveryPrime :
+    FunctionNormBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorOnFunctions.WeightFrames.GaloisStability"]
+    m1["Part01"]
+    m2["DerivativeOnFunctions"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.WeightFrames.GaloisStability"]
+    m4["Main"]
+    m5["FunctionAlgebra"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[WeightFrames.GaloisStability](GaloisStability.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [WeightFrames.GaloisStability](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/WeightFrames/GaloisStability.lean) · [WeightFrames.Main](Main.lean) · [FiniteFunctions.FunctionAlgebra](../FiniteFunctions/FunctionAlgebra.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [WeightFrames/GaloisStability](GaloisStability.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

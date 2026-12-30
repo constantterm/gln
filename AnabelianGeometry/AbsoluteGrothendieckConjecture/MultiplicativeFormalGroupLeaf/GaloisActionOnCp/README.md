@@ -16,17 +16,52 @@ One exit from this directory is [UnramifiedExtension](UnramifiedExtension.lean),
 
 [GaloisActionOnCp/UnramifiedExtension](UnramifiedExtension.lean) → [SurfaceGroupActions/TraceOneStatements](../../../ProPGrothendieckConjecture/SurfaceGroupActions/TraceOneStatements.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedExtension.lean](UnramifiedExtension.lean#L82) at line 82
+## Statement of `exists_padicAlgCl_coe_eq_of_isIntegral`
 
-~~~lean
-theorem inertiaCyclotomicChar_triv (σ : padicInertiaSubgroup p) (hσ : ∀ x : ℂ_[p], σ • x = x) : inertiaCyclotomicChar p σ = 1 :=
-~~~
+In this directory, [GaloisActionOnCp.CyclotomicCharacter](CyclotomicCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L63) at line 63
+- $( x : \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem padicAbsGalois_subgroup_smul_algebraMap (h : H) (q : ℚ_[p]) :
-~~~
+- $( \mathsf{hx} : \mathsf{IsIntegral} \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists a : \mathsf{PadicAlgCl} \thinspace p , ( a : \mathbb{C} \mathbf{N1} [ p ] ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_padicAlgCl_coe_eq_of_isIntegral
+    (x : ℂ_[p])
+    (hx : IsIntegral (PadicAlgCl p) x) :
+    ∃ a : PadicAlgCl p, (a : ℂ_[p]) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["CyclotomicCharacter"]
+    m2["UnramifiedExtension"]
+    m3["TraceOneStatements"]
+    m4["EtaNaturality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisActionOnCp.Continuity](Continuity.lean) · [GaloisActionOnCp.CyclotomicCharacter](CyclotomicCharacter.lean) · [GaloisActionOnCp.UnramifiedExtension](UnramifiedExtension.lean) · [SurfaceGroupActions.TraceOneStatements](../../../ProPGrothendieckConjecture/SurfaceGroupActions/TraceOneStatements.lean) · [GaussFamilies.EtaNaturality](../../SenDataSplitting/GaussFamilies/EtaNaturality.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedLine | 3 | [GaloisActionOnCp/Continuity](Continuity.lean) → [HodgeTateDescent/CyclotomicCharacter](../../PuncturedLine/HodgeTateDescent/CyclotomicCharacter.lean) |
 | SenDataSplitting | 3 | [GaloisActionOnCp/CyclotomicCharacter](CyclotomicCharacter.lean) → [GaussFamilies/EtaNaturality](../../SenDataSplitting/GaussFamilies/EtaNaturality.lean) |
 | GaussPointSenTheory | 2 | [GaloisActionOnCp/Continuity](Continuity.lean) → [GaussPointBase/CompletedUnramifiedField](../../GaussPointSenTheory/GaussPointBase/CompletedUnramifiedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

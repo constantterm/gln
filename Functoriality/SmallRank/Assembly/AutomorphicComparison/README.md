@@ -16,17 +16,53 @@ One exit from this directory is [IrreducibleSubquotients](IrreducibleSubquotient
 
 [AutomorphicComparison/IrreducibleSubquotients](IrreducibleSubquotients.lean) → [Rationality/RestrictedProductExistence](../../../../Results/AllFields/Rationality/RestrictedProductExistence.lean) → [Rationality/Main](../../../../Results/AllFields/Rationality/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IrreducibleSubquotients.lean](IrreducibleSubquotients.lean#L135) at line 135
+## Statement of `rightTranslate_rightTranslate₂`
 
-~~~lean
-theorem smooth_rightTranslate (h : H) {f : H → X} (a : FSmooth f) : FSmooth (rt h f) := by
-~~~
+In this directory, [AutomorphicComparison.IrreducibleSubquotients](IrreducibleSubquotients.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalStatement.lean](LocalStatement.lean#L11) at line 11
+- $\lbrace Z : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Rp (H : Type) [Group H] where
-~~~
+- $( a \thinspace h : H )$
+
+- $( f : H \to Z )$
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace a \thinspace ( \mathsf{rt} \thinspace h \thinspace f ) = \mathsf{rt} \thinspace ( a \cdot h ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslate_rightTranslate₂
+    {Z : Type}
+    (a h : H)
+    (f : H → Z) :
+    rt a (rt h f) = rt (a * h) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalStatement"]
+    m1["IrreducibleSubquotients"]
+    m2["LocalNonvanishing"]
+    m3["Restricted<br/>ProductExistence"]
+    m4["SphericalEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AutomorphicComparison.GlobalStatement](GlobalStatement.lean) · [AutomorphicComparison.IrreducibleSubquotients](IrreducibleSubquotients.lean) · [AutomorphicComparison.LocalNonvanishing](LocalNonvanishing.lean) · [Rationality.RestrictedProductExistence](../../../../Results/AllFields/Rationality/RestrictedProductExistence.lean) · [RankinSelbergLocal.SphericalEmbedding](../../LFunctions/RankinSelbergLocal/SphericalEmbedding.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 5 | [AutomorphicComparison/LocalStatement](LocalStatement.lean) → [ParabolicInduction/SphericalLine](../../../Statements/PadicGroups/ParabolicInduction/SphericalLine.lean) |
 | GlobalComparison | 4 | [AutomorphicComparison/ExponentBound](ExponentBound.lean) → [GlobalComparison/UnitaryModels](../GlobalComparison/UnitaryModels.lean) |
 | GaloisRepresentations | 3 | [AutomorphicComparison/LocalStatement](LocalStatement.lean) → [WeilDeligne/Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

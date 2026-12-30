@@ -16,17 +16,49 @@ One exit from this directory is [LinearCoordinates](LinearCoordinates.lean), imp
 
 [ThetaModels/LinearCoordinates](LinearCoordinates.lean) → [PrincipalTorus/ModelLemmas](../PrincipalTorus/ModelLemmas.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LinearCoordinates.lean](LinearCoordinates.lean#L82) at line 82
+## Statement of `ex_two_mul_rat_eq_one_iff`
 
-~~~lean
-theorem RationalLinearCommutant.lin (h : RationalLinearCommutant Ω P J j) (h' : RationalLinearCommutant Ω' P' J' j') {φ : RationalVectorPair n →ₗ[ℚ] RationalVectorPair n'} :
-~~~
+In this directory, [ThetaModels.SelfDualLattice](SelfDualLattice.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicNorms.lean](PadicNorms.lean#L65) at line 65
+- $( t : \mathbb{Q} )$
 
-~~~lean
-theorem padicAlgCl_norm_natCast_eq_one_of_not_dvd {p D : ℕ} [Fact p.Prime] (h : ¬ p ∣ D) : ‖(D : PadicAlgCl p)‖ = 1 :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( 2 \cdot t : \mathbb{Q} ) = 1 \leftrightarrow \exists z : \mathbb{Z} , t = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_two_mul_rat_eq_one_iff
+    (t : ℚ) :
+    ex (2 * t : ℚ) = 1 ↔ ∃ z : ℤ, t = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Primes"]
+    m1["SelfDualLattice"]
+    m2["CharacterLemmas"]
+    m3["AbelianVarietyDefs"]
+    m4["Part01"]
+    m5["ModelLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Computability.Primes](../Computability/Primes.lean) · [ThetaModels.SelfDualLattice](SelfDualLattice.lean) · [AlgebraicTheta.CharacterLemmas](../AlgebraicTheta/CharacterLemmas.lean) · [Reduction.AbelianVarietyDefs](../Reduction/AbelianVarietyDefs.lean) · [ThetaModels.Part01](Part01.lean) · [PrincipalTorus.ModelLemmas](../PrincipalTorus/ModelLemmas.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrincipalTorus | 8 | [ThetaModels/LinearCoordinates](LinearCoordinates.lean) → [PrincipalTorus/EighthPower](../PrincipalTorus/EighthPower.lean) |
 | ThetaModel | 5 | [ThetaModels/Averaging](Averaging.lean) → [ThetaModel/Reindexing](../ThetaModel/Reindexing.lean) |
 | ConjugateTorus | 2 | [ThetaModels/Defs](Defs.lean) → [ConjugateTorus/AbelianVariety](../ConjugateTorus/AbelianVariety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

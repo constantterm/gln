@@ -16,17 +16,47 @@ One exit from this directory is [UltrametricStatement](UltrametricStatement.lean
 
 [AlmostPurity/UltrametricStatement](UltrametricStatement.lean) → [BoundedMatrices/Statement](../../../PadicPeriodAnalysis/BoundedMatrices/Statement.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UltrametricStatement.lean](UltrametricStatement.lean#L8) at line 8
+## Statement of `exists_trG_ne_zero`
 
-~~~lean
-noncomputable def wittCoeffValuationTerm {p : ℕ} [Fact p.Prime] {L : Type*} [Field L] (v : Valuation L ℝ≥0)
-~~~
+In this directory, [AlmostPurity.PerfectField](PerfectField.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $[ \mathsf{FaithfulSMul} \thinspace G \thinspace L ]$
 
-~~~lean
-def trG (G : Type*) [Group G] [Fintype G] {L : Type*} [Field L] [MulSemiringAction G L]
-~~~
+The conclusion is
+
+$$
+\exists x : L , \mathsf{trG} \thinspace G \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trG_ne_zero
+    [FaithfulSMul G L] :
+    ∃ x : L, trG G x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PerfectField"]
+    m2["Main"]
+    m3["Statements"]
+    m4["UltrametricStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlmostPurity.Statement](Statement.lean) · [AlmostPurity.PerfectField](PerfectField.lean) · [AlmostPurity.Main](Main.lean) · [Foundations.Statements](../Statements.lean) · [AlmostPurity.UltrametricStatement](UltrametricStatement.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements.lean | 10 | [AlmostPurity/AdditiveClosure](AdditiveClosure.lean) → [Foundations/Statements](../Statements.lean) |
 | PadicPeriodAnalysis | 1 | [AlmostPurity/UltrametricStatement](UltrametricStatement.lean) → [BoundedMatrices/Statement](../../../PadicPeriodAnalysis/BoundedMatrices/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [LocalLattices](LocalLattices.lean), imported by
 
 [HermitianSpaces/LocalLattices](LocalLattices.lean) → [HermitianSpaces/SchwartzFunctions](../../Statements/HermitianSpaces/SchwartzFunctions.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalLattices.lean](LocalLattices.lean#L11) at line 11
+## Statement of `cob_add`
 
-~~~lean
-abbrev LL : Type := Submodule (w.adicCompletionIntegers k) (m → w.adicCompletion k)
-~~~
+In a related module on the import path, [SmoothComplex.Defs](../../HomologicalAlgebra/SmoothComplex/Defs.lean#L76) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $\lbrace I \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-structure TChart where
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace A ]$
+
+- $( s : \mathsf{List} \thinspace I )$
+
+The conclusion is
+
+$$
+\forall f \thinspace g : \mathsf{List} \thinspace I \to A , \mathsf{cob} \thinspace ( f + g ) \thinspace s = \mathsf{cob} \thinspace f \thinspace s + \mathsf{cob} \thinspace g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cob_add
+    {I A : Type}
+    [AddCommGroup A]
+    (s : List I) :
+    ∀ f g : List I → A, cob (f + g) s = cob f s + cob g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermitianSpaces.Defs"]
+    m1["SmoothComplex.Defs"]
+    m2["ComplexMultiplication"]
+    m3["ThetaFunctionsDefs"]
+    m4["Heisenberg"]
+    m5["LocalLattices"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[HermitianSpaces.Defs](Defs.lean) · [SmoothComplex.Defs](../../HomologicalAlgebra/SmoothComplex/Defs.lean) · [KroneckerCocycle.ComplexMultiplication](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/ComplexMultiplication.lean) · [KroneckerCocycle.ThetaFunctionsDefs](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/ThetaFunctionsDefs.lean) · [Lagrangians.Heisenberg](../../../SolubleLayers/Lagrangians/Heisenberg.lean) · [HermitianSpaces.LocalLattices](LocalLattices.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologicalAlgebra | 2 | [HermitianSpaces/ChartActions](ChartActions.lean) → [SmoothComplex/ThetaOnClasses](../../HomologicalAlgebra/SmoothComplex/ThetaOnClasses.lean) |
 | Statements | 2 | [HermitianSpaces/LocalLattices](LocalLattices.lean) → [HermitianSpaces/SchwartzFunctions](../../Statements/HermitianSpaces/SchwartzFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

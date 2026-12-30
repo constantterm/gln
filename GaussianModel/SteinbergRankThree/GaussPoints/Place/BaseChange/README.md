@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPoints/Plac
 
 [BaseChange/Main](Main.lean) → [Place/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `Place.exists_degree`
 
-~~~lean
-theorem Over.exists_action (𝓞 : Over 𝓜 x.old) : ∃ act : Action x.pairs 𝓞.F,
-~~~
+In this directory, [BaseChange.Main](Main.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L134) at line 134
+- $( x : \mathsf{Place} \thinspace W \thinspace \sigma )$
 
-~~~lean
-theorem map_act (g) (X : 𝓞.F.Sub ι) : 𝓞.map 𝓞' e h (𝓞.v.act g X) = 𝓞'.v.act g (𝓞.map 𝓞' e h X) :=
-~~~
+The conclusion is
+
+$$
+\exists d : x . \mathsf{pairs} \to \mathbb{Z} , \mathsf{Continuous} \thinspace d \land \forall \varphi \thinspace j , \varphi . 1 . 1 = x . \theta^{j} \leftrightarrow d \thinspace \varphi = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Place.exists_degree
+    (x : Place W σ) :
+    ∃ d : x.pairs → ℤ, Continuous d ∧ ∀ φ j, φ.1.1 = x.θ ^ j ↔ d φ = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["BaseChange.Main"]
+    m2["Extension"]
+    m3["Place.Main"]
+    m4["Values.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.FunctionField](FunctionField.lean) · [BaseChange.Main](Main.lean) · [Surface.Extension](../../../Surface/Extension.lean) · [Place.Main](../Main.lean) · [Values.Main](../Values/Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [BaseChange/Main](Main.lean) → [Place/Main](../Main.lean) |
 | ValuedLimit.lean | 1 | [BaseChange/SpecialPointValues](SpecialPointValues.lean) → [Place/ValuedLimit](../ValuedLimit.lean) |
 | Values | 1 | [BaseChange/Main](Main.lean) → [Values/Main](../Values/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

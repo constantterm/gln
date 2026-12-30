@@ -16,17 +16,51 @@ One exit from this directory is [Part04](Part04.lean), imported by [GaloisRepres
 
 [FunctionalEquation/Part04](Part04.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L26) at line 26
+## Statement of `heckeLFunctionRoots_of_BGG`
 
-~~~lean
-theorem functionalEquationOfRepresentation_of_mackey_of_normResidue (hX : LratX) (hCF : HeckeCharacterHasGaloisCharacter) (hGG : GaussSumInverseCharacterProduct) (hRD : GaloisCharacterReciprocity) (hSou…
-~~~
+In this directory, [FunctionalEquation.Part04](Part04.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L27) at line 27
+- $( \mathsf{hGG} : \mathbf{N1} )$
 
-~~~lean
-theorem functionalEquationOfRepresentation_of_heckePullback (hSourceGaloisDataForLargePrimes : HeckeCharacterPullback) (h1 : ArtinSchreierClassesFiniteTorsion) (h2 : OrderPHeckeCountBoundSep) (hR : Unra…
-~~~
+Here $\mathbf{N1}$ denotes `GaussSumInverseCharacterProduct`, $\mathbf{N2}$ denotes `HeckeLFunctionRoots`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeLFunctionRoots_of_BGG
+    (hGG : GaussSumInverseCharacterProduct) :
+    HeckeLFunctionRoots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part04"]
+    m2["HeckeCharacters.Main"]
+    m3["LocalNorms.Main"]
+    m4["Part05"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionalEquation.Part03](Part03.lean) · [FunctionalEquation.Part04](Part04.lean) · [HeckeCharacters.Main](../../ClassFieldTheory/HeckeCharacters/Main.lean) · [LocalNorms.Main](../../ClassFieldTheory/LocalNorms/Main.lean) · [FunctionalEquation.Part05](Part05.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [FunctionalEquation/Part04](Part04.lean) → [FunctionFieldCharacters/Lemmas](../../ClassFieldTheory/FunctionFieldCharacters/Lemmas.lean) |
 | GaloisRepresentations | 2 | [FunctionalEquation/Part04](Part04.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | LFunctions | 2 | [FunctionalEquation/Part04](Part04.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

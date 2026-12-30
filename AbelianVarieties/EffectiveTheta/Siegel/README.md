@@ -16,17 +16,48 @@ One exit from this directory is [HermiteReduction](HermiteReduction.lean), impor
 
 [Siegel/HermiteReduction](HermiteReduction.lean) → [LatticeBounds/HermiteReduction](../../UniformBounds/LatticeBounds/HermiteReduction.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HermiteReduction.lean](HermiteReduction.lean#L66) at line 66
+## Statement of `exists_minimal_basis`
 
-~~~lean
-theorem exists_hermiteReduced {Y : Matrix (Fin g) (Fin g) ℝ} (h : Y.PosDef) :
-~~~
+In this directory, [Siegel.ShortestBasisVector](ShortestBasisVector.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L48) at line 48
+- $( h : Y . \mathsf{PosDef} )$
 
-~~~lean
-theorem reduction : Reduction :=
-~~~
+- $( k : \nu )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{GL} \thinspace \nu \thinspace \mathbb{Z} , \forall ( W : \mathsf{GL} \thinspace \nu \thinspace \mathbb{Z} ) \thinspace i , \mathsf{inBasis} \thinspace U \thinspace Y \thinspace k \thinspace k \le \mathsf{inBasis} \thinspace W \thinspace Y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_minimal_basis
+    (h : Y.PosDef)
+    (k : ν) :
+    ∃ U : GL ν ℤ, ∀ (W : GL ν ℤ) i, inBasis U Y k k ≤ inBasis W Y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ShortestBasisVector"]
+    m2["GaussianMajorant"]
+    m3["HermiteReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Siegel.Defs](Defs.lean) · [Siegel.ShortestBasisVector](ShortestBasisVector.lean) · [ThetaSeries.GaussianMajorant](../../ThetaFunctions/ThetaSeries/GaussianMajorant.lean) · [Siegel.HermiteReduction](HermiteReduction.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tangent | 1 | [Siegel/Main](Main.lean) → [Tangent/Main](../Tangent/Main.lean) |
 | UniformBounds | 1 | [Siegel/HermiteReduction](HermiteReduction.lean) → [LatticeBounds/HermiteReduction](../../UniformBounds/LatticeBounds/HermiteReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

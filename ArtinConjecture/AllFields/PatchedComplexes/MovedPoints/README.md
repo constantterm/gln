@@ -16,17 +16,51 @@ One exit from this directory is [Tower](Tower.lean), imported by [PatchedComplex
 
 [MovedPoints/Tower](Tower.lean) → [Points/SpecialPointSubsequentRanks](../Points/SpecialPointSubsequentRanks.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L232) at line 232
+## Statement of `low_sub`
 
-~~~lean
-theorem tow (H : Pa.Imports) (le : k ≤ n) : Tow Pa e z (n + 1) := by
-~~~
+In this directory, [MovedPoints.LowRank](LowRank.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $( h : \mathsf{Pa} . \mathsf{LowVal} \thinspace z \thinspace e \thinspace \delta \thinspace y \thinspace l \thinspace r )$
 
-~~~lean
-theorem Word.df (hw : Word Pa z e δ y ⊥ w) (h : Pa.IsGoodPt z e δ y) : WordsDefineIdeal Pa e δ y w (Pa.movedModuleIdeal z e δ y) := wordsDefineIdeal_movedModuleIdeal H h w (isMoveWord_iff.2 hw.mono)
-~~~
+Here $\mathbf{N1}$ denotes `lowestRankIdeal`.
+
+The conclusion is
+
+$$
+\mathsf{Pa} . \mathsf{LowVal} \thinspace z \thinspace e \thinspace \delta \thinspace y \thinspace l \thinspace r^{\prime} \leftrightarrow r - r^{\prime} \in \mathbf{N1} \thinspace \mathsf{Pa} \thinspace z \thinspace \delta \thinspace e \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_sub
+    (h : Pa.LowVal z e δ y l r) :
+    Pa.LowVal z e δ y l r' ↔ r - r' ∈ lowestRankIdeal Pa z δ e y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FramePower"]
+    m1["LowRank"]
+    m2["Words"]
+    m3["InitialPoint"]
+    m4["RankStep"]
+    m5["Katz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MovedPoints.FramePower](FramePower.lean) · [MovedPoints.LowRank](LowRank.lean) · [MovedPoints.Words](Words.lean) · [Points.InitialPoint](../Points/InitialPoint.lean) · [MovedPoints.RankStep](RankStep.lean) · [MeasureSequences.Katz](../MeasureSequences/Katz.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureSequences | 2 | [MovedPoints/LowRank](LowRank.lean) → [MeasureSequences/Katz](../MeasureSequences/Katz.lean) |
 | Points | 2 | [MovedPoints/Main](Main.lean) → [Points/MovedPoint](../Points/MovedPoint.lean) |
 | AllFieldsProofs | 1 | [MovedPoints/Tower](Tower.lean) → [SpecialPointModules/LowestModuleIdeal](../../../AllFieldsProofs/PatchedComplexes/SpecialPointModules/LowestModuleIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

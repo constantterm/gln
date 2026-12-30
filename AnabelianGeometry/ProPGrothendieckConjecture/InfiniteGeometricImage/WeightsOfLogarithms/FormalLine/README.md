@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [FormalLine/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `exists_le_cr_of_isOpen_subgroup`
 
-~~~lean
-theorem formalLine_statement_of (_ : LogarithmsOnPolynomialFunctions) (_ : P.CocyclesFromFoxValues) : OneRootOnLine := formalLine_statement_holds
-~~~
+In this directory, [FormalLine.Brackets](Brackets.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleRoot.lean](SingleRoot.lean#L95) at line 95
+- $( O : \mathsf{Subgroup} \thinspace Y . Q )$
 
-~~~lean
-theorem formalLine_single_root (θ0 : θ ≠ 0) [Fintype ι] [DecidableEq ι] {b : ι → ContinuousTwistedCocycles Ψ} (B : ulB (cocycleCoordinates z q) b η) {s k : MulAut Y.Q} (ss : HyperbolicCurves.ActsTrivial…
-~~~
+- $( o : \mathsf{IsOpen} \thinspace ( O : \mathsf{Set} \thinspace Y . Q ) )$
+
+Here $\mathbf{N1}$ denotes `IsOpenCharacteristicSubgroup`.
+
+The conclusion is
+
+$$
+\exists N \le O , \mathbf{N1} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_cr_of_isOpen_subgroup
+    (O : Subgroup Y.Q)
+    (o : IsOpen (O : Set Y.Q)) :
+    ∃ N ≤ O, IsOpenCharacteristicSubgroup N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerOperator"]
+    m1["Brackets"]
+    m2["UnipotentCommutators"]
+    m3["RootsOfFiniteOrder"]
+    m4["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormalLine.EulerOperator](EulerOperator.lean) · [FormalLine.Brackets](Brackets.lean) · [LeafAction.UnipotentCommutators](../../../VirtuallySolubleAction/Logarithms/LeafAction/UnipotentCommutators.lean) · [UniversalNorms.RootsOfFiniteOrder](../../UniversalNorms/RootsOfFiniteOrder.lean) · [FormalLine.Frame](Frame.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FormalLine/Main](Main.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | Planes | 1 | [FormalLine/Main](Main.lean) → [Planes/Main](../Planes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [ClassPoint](ClassPoint.lean), imported by [Towe
 
 [ComponentSums/ClassPoint](ClassPoint.lean) → [CuspClasses/CurveSum](../CuspClasses/CurveSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassPoint.lean](ClassPoint.lean#L63) at line 63
+## Statement of `isAlgebraicOverSubfield_iff_isAlgebraic`
 
-~~~lean
-theorem at_iff_exists_smul {x : z.G.CC} (hl : z.Level) (hx : z.Cl x) {r : z.G.CC} {q : Fin (M.d + 1) → z.G.CC}
-~~~
+In this directory, [ComponentSums.Specialisation](Specialisation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisation.lean](Specialisation.lean#L117) at line 117
+- $\lbrace \mathsf{CC} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_sum_rankOne_eq_of_mem_line {α K : Type} [Field K] {m : ℕ} (s : Finset α) (a : α → K) (w : α → Fin m → K) (v : Fin m → K)
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{CC} ]$
+
+- $\lbrace K : \mathsf{Subfield} \thinspace \mathsf{CC} \rbrace$
+
+- $\lbrace s : \mathsf{CC} \rbrace$
+
+Here $\mathbf{N1}$ denotes `isAlgebraicOverSubfield`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace s \leftrightarrow \mathsf{IsAlgebraic} \thinspace K \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraicOverSubfield_iff_isAlgebraic
+    {CC : Type}
+    [Field CC]
+    {K : Subfield CC}
+    {s : CC} :
+    isAlgebraicOverSubfield K s ↔ IsAlgebraic K s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassPoint"]
+    m1["Specialisation"]
+    m2["ClosedSubfields"]
+    m3["SpecialisationHom"]
+    m4["CurveSum"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComponentSums.ClassPoint](ClassPoint.lean) · [ComponentSums.Specialisation](Specialisation.lean) · [LogDerivative.ClosedSubfields](../../GaussFields/HyodoTheorem/LogDerivative/ClosedSubfields.lean) · [CuspClasses.SpecialisationHom](../CuspClasses/SpecialisationHom.lean) · [CuspClasses.CurveSum](../CuspClasses/CurveSum.lean) · [Lemmas.Part02](../../../ProPGrothendieckConjecture/MetabelianQuotients/Lemmas/Part02.lean)
 
 ## Files here
 
@@ -60,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 5 | [ComponentSums/ClassPoint](ClassPoint.lean) → [CuspClasses/CurveSum](../CuspClasses/CurveSum.lean) |
 | AtEveryPrime | 1 | [ComponentSums/ClassPoint](ClassPoint.lean) → [ComponentSums/ClassPoint](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersToLine/ComponentSums/ClassPoint.lean) |
 | ProPGrothendieckConjecture | 1 | [ComponentSums/Specialisation](Specialisation.lean) → [Lemmas/Part02](../../../ProPGrothendieckConjecture/MetabelianQuotients/Lemmas/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

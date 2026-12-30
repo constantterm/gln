@@ -16,17 +16,40 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Line
 
 [PolynomialModel/Main](Main.lean) → [Lines/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `mem_basisSpan`
 
-~~~lean
-theorem exists_model : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (A : Flags Ω) (_ : A.IsLine) (P : K ↪ A.Point),
-~~~
+In this directory, [PolynomialModel.Expansion](Expansion.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorPower.lean](TensorPower.lean#L165) at line 165
+The conclusion is
 
-~~~lean
-theorem exists_packing {E : Type} (e : B ≃ ι × E) : ∃ Φ : (lin K B).Sub (ι ⊕ Unit), IsPacking Φ := by
-~~~
+$$
+x \in \mathsf{sp} \thinspace e \thinspace S \leftrightarrow \forall i \notin S , e . \mathsf{repr} \thinspace x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_basisSpan :
+    x ∈ sp e S ↔ ∀ i ∉ S, e.repr x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Expansion"]
+    m1["Ultralimit"]
+    m2["Grading"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PolynomialModel.Expansion](Expansion.lean) · [PolynomialModel.Ultralimit](Ultralimit.lean) · [PolynomialModel.Grading](Grading.lean)
 
 ## Files here
 
@@ -66,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [PolynomialModel/Main](Main.lean) → [Lines/Main](../Main.lean) |
 | Nullstellensatz | 1 | [PolynomialModel/TensorPower](TensorPower.lean) → [OrdinaryFields/Embeddings](../../Nullstellensatz/OrdinaryFields/Embeddings.lean) |
 | Statement | 1 | [PolynomialModel/TensorPower](TensorPower.lean) → [Nullstellensatz/OrdinaryFields](../../Statement/Nullstellensatz/OrdinaryFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

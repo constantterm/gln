@@ -16,17 +16,47 @@ One exit from this directory is [CupProductNonvanishing/HilbertNinety](CupProduc
 
 [CupProductNonvanishing/HilbertNinety](CupProductNonvanishing/HilbertNinety.lean) → [Index/HilbertTame](../../PadicSection/Index/HilbertTame.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CupProductNonvanishing/HilbertNinety.lean](CupProductNonvanishing/HilbertNinety.lean#L20) at line 20
+## Statement of `cl_surj`
 
-~~~lean
-theorem hilbertNinetyOpenSubgroups_holds : HilbertNinetyOpenSubgroups p := by
-~~~
+In this directory, [SteinbergSymbols.Basic](Basic.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalUnitLevel/Main.lean](CriticalUnitLevel/Main.lean#L57) at line 57
+- $( w : \mathsf{UnitsModPowers} \thinspace K \thinspace m )$
 
-~~~lean
-theorem filtrationPartBOfBase_holds : FiltrationPartBOfBase p := by
-~~~
+The conclusion is
+
+$$
+\exists x : K , x \ne 0 \land \mathsf{cl} \thinspace m \thinspace x = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_surj
+    (w : UnitsModPowers K m) :
+    ∃ x : K, x ≠ 0 ∧ cl m x = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Basic"]
+    m2["Orthogonality"]
+    m3["LocallyConstant"]
+    m4["SteinbergIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SteinbergSymbols.IntermediateStatements](IntermediateStatements.lean) · [SteinbergSymbols.Basic](Basic.lean) · [CupProductNonvanishing.Orthogonality](CupProductNonvanishing/Orthogonality.lean) · [CupProduct.LocallyConstant](CupProduct/LocallyConstant.lean) · [MooreUniqueness.SteinbergIdentity](MooreUniqueness/SteinbergIdentity.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 6 | [CriticalUnitLevel/Main](CriticalUnitLevel/Main.lean) → [Index/HilbertWild](../../PadicSection/Index/HilbertWild.lean) |
 | BirationalSections | 2 | [SteinbergSymbols/IntermediateStatements](IntermediateStatements.lean) → [BirationalSections/IntermediateStatements](../BirationalSections/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

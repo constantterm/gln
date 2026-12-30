@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [KFiniteSmoothness/Main](Main.lean) → [HarmonicForms/Smoothness](../HarmonicForms/Smoothness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `piLeftMul_eq_piRightMul`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.kFiniteSmoothOfModule_holds : ArtinGalois.HarmonicFormComparison.KFiniteSmoothOfModule := by
-~~~
+In this directory, [KFiniteSmoothness.JointSmoothness](JointSmoothness.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointSmoothness.lean](JointSmoothness.lean#L157) at line 157
+- $( y \thinspace z : \mathbf{N1} \thinspace K \thinspace n )$
 
-~~~lean
-theorem joint' (hn : 0 < n) (hu : P.Unitary) {ψ : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ} (hψ : ψ ∈ P.fin) : JSm ψ := fun g =>
-~~~
+Here $\mathbf{N1}$ denotes `ComplexPlaceCoordinateSpace`.
+
+The conclusion is
+
+$$
+\mathsf{piLeftMul} \thinspace z \thinspace y = \mathsf{piRightMul} \thinspace y \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piLeftMul_eq_piRightMul
+    (y z : ComplexPlaceCoordinateSpace K n) :
+    piLeftMul z y = piRightMul y z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectionalDerivatives"]
+    m1["JointSmoothness"]
+    m2["Main"]
+    m3["Smoothness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KFiniteSmoothness.DirectionalDerivatives](DirectionalDerivatives.lean) · [KFiniteSmoothness.JointSmoothness](JointSmoothness.lean) · [KFiniteSmoothness.Main](Main.lean) · [HarmonicForms.Smoothness](../HarmonicForms/Smoothness.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicForms | 1 | [KFiniteSmoothness/Main](Main.lean) → [HarmonicForms/Smoothness](../HarmonicForms/Smoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

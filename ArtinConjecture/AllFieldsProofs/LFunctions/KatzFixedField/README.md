@@ -16,17 +16,42 @@ One exit from this directory is [AssociatedDescent](AssociatedDescent.lean), imp
 
 [KatzFixedField/AssociatedDescent](AssociatedDescent.lean) → [RankOneKatzMeasure/SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AssociatedDescent.lean](AssociatedDescent.lean#L145) at line 145
+## Statement of `seqHom_null`
 
-~~~lean
-theorem descent_holds : ArtinAllFieldsProofs.C.Fixed.Descent := by
-~~~
+In this directory, [KatzFixedField.UltrapowerExtension](UltrapowerExtension.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+The conclusion is
 
-~~~lean
-theorem holds (hO : Spec.Omega) (hL : Spec.Lift) (hLoc : Spec.Local) (hT : Spec.TwistRep) (hExt : Ext)
-~~~
+$$
+\forall a \in \mathsf{UltraRing} . \mathsf{null} \thinspace W , \mathsf{seqHom} \thinspace \mathsf{hb} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seqHom_null :
+    ∀ a ∈ UltraRing.null W, seqHom hb a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientStatement"]
+    m1["UltrapowerExtension"]
+    m2["CompletedUltrapower"]
+    m3["SpecialisedTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KatzFixedField.CoefficientStatement](CoefficientStatement.lean) · [KatzFixedField.UltrapowerExtension](UltrapowerExtension.lean) · [Ultrapowers.CompletedUltrapower](../../../SolubleLayers/SelmerGroups/Ultrapowers/CompletedUltrapower.lean) · [RankOneKatzMeasure.SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankOneKatzMeasure | 5 | [KatzFixedField/AssociatedDescent](AssociatedDescent.lean) → [RankOneKatzMeasure/SpecialisedTheorem](../RankOneKatzMeasure/SpecialisedTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [KrullProperModelOfValuation](KrullProperModelOf
 
 [Birational/KrullProperModelOfValuation](KrullProperModelOfValuation.lean) → [PartialActions/JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullProperModelOfValuation.lean](KrullProperModelOfValuation.lean#L939) at line 939
+## Statement of `θ_mem`
 
-~~~lean
-theorem AlgebraicGeometry.exists_isProper_ringKrullDim_stalk_eq_one_of_valuationSubring_functionField
-~~~
+In this directory, [Birational.KrullProperModelOfValuation](KrullProperModelOfValuation.lean#L557) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullStalkIsoCodimensionOne.lean](KrullStalkIsoCodimensionOne.lean#L132) at line 132
+- $( c : k )$
 
-~~~lean
-theorem AlgebraicGeometry.exists_base_eq_isIso_stalkMap_of_isProper_of_ringKrullDim_stalk_eq_one
-~~~
+The conclusion is
+
+$$
+\theta \thinspace p \thinspace c \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma θ_mem
+    (c : k) :
+    θ p c ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullProper<br/>ModelOfValuation"]
+    m2["ChartAlgHom"]
+    m3["Basic"]
+    m4["JacobianStable<br/>SubsetOfNonProper"]
+    m5["JacobianKrullCodimension<br/>OneImageClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Birational.KrullProperModelOfValuation](KrullProperModelOfValuation.lean) · [ProjectiveSpace.ChartAlgHom](../ProjectiveSpace/ChartAlgHom.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [PartialActions.JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) · [PartialActions.JacobianKrullCodimensionOneImageClosure](../PartialActions/JacobianKrullCodimensionOneImageClosure.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PartialActions | 3 | [Birational/KrullProperModelOfValuation](KrullProperModelOfValuation.lean) → [PartialActions/JacobianStableSubsetOfNonProper](../PartialActions/JacobianStableSubsetOfNonProper.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

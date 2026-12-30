@@ -16,17 +16,52 @@ One exit from this directory is [EmbeddingOpenMap](EmbeddingOpenMap.lean), impor
 
 [AlgebraicCurves/EmbeddingOpenMap](EmbeddingOpenMap.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingOpenMap.lean](EmbeddingOpenMap.lean#L70) at line 70
+## Statement of `isAlgebraic_int_iff_mem_constants`
 
-~~~lean
-theorem w0_holds : W0 := by
-~~~
+In this directory, [AlgebraicCurves.ConjugateEmbedding](ConjugateEmbedding.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonemptiness.lean](Nonemptiness.lean#L35) at line 35
+- $( X : \mathsf{Bd} )$
 
-~~~lean
-theorem thricePuncturedLineOverAlgebraicFields_holds : ThricePuncturedLineOverAlgebraicFields := fun L _ _ _ ncl => by
-~~~
+- $( z : X . T )$
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Z} \thinspace z \leftrightarrow ( z : X . \Omega ) \in X . \mathsf{kb}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_int_iff_mem_constants
+    (X : Bd)
+    (z : X.T) :
+    IsAlgebraic ℤ z ↔ (z : X.Ω) ∈ X.kb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FractionMapStatements"]
+    m1["ConjugateEmbedding"]
+    m2["Reflection"]
+    m3["Stabilizer"]
+    m4["AlgebraicCurves"]
+    m5["RangeCore"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Birational.FractionMapStatements](../FractionMapStatements.lean) · [AlgebraicCurves.ConjugateEmbedding](ConjugateEmbedding.lean) · [TripodGaloisAction.Reflection](../../HyperbolicCurves/TripodGaloisAction/Reflection.lean) · [GeometricIsomorphism.Stabilizer](../GeometricIsomorphism/Stabilizer.lean) · [Assembly.AlgebraicCurves](../Assembly/AlgebraicCurves.lean) · [PadicCurves.RangeCore](../PadicCurves/RangeCore.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 13 | [AlgebraicCurves/CentralizerCorollary](CentralizerCorollary.lean) → [Assembly/AlgebraicCurves](../Assembly/AlgebraicCurves.lean) |
 | PadicCurves | 7 | [AlgebraicCurves/Nonemptiness](Nonemptiness.lean) → [PadicCurves/Nonemptiness](../PadicCurves/Nonemptiness.lean) |
 | LemmasTwo | 1 | [AlgebraicCurves/EmbeddingOpenMap](EmbeddingOpenMap.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

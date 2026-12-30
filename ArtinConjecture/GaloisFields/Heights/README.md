@@ -16,17 +16,49 @@ One exit from this directory is [WellRoundedCells/HeightsAndCountability](WellRo
 
 [WellRoundedCells/HeightsAndCountability](WellRoundedCells/HeightsAndCountability.lean) → [SpectralHeckeAction/Main](../HeckeAlgebras/SpectralHeckeAction/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WellRoundedCells/HeightsAndCountability.lean](WellRoundedCells/HeightsAndCountability.lean#L240) at line 240
+## Statement of `complexCellAction_one`
 
-~~~lean
-theorem cosetCountability_holds : ArtinGalois.RCt.CountableCosetsGL := fun _ _ _ _ N K hK => countable_adelicGL_quotient_level₂ N K hK
-~~~
+In this subtree, [WellRoundedCells.Orientation](WellRoundedCells/Orientation.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WellRoundedCells/ProperDiscontinuity.lean](WellRoundedCells/ProperDiscontinuity.lean#L123) at line 123
+- $( Q : \mathbf{N1} \thinspace E \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.RCt.propAll_holds : ArtinGalois.RCt.PropAll := by
-~~~
+Here $\mathbf{N1}$ denotes `PosDefHermitianCell`, $\mathbf{N2}$ denotes `complexCellAction`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace 1 \thinspace Q = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexCellAction_one
+    (Q : PosDefHermitianCell E N) :
+    complexCellAction 1 Q = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearGeometry"]
+    m1["Orientation"]
+    m2["HermitianMatrixCells"]
+    m3["Stabilizer<br/>ResolutionOpenLevel"]
+    m4["ResolutionFromGeometry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TotallyComplexFields.GeneralLinearGeometry](../Statements/TotallyComplexFields/GeneralLinearGeometry.lean) · [WellRoundedCells.Orientation](WellRoundedCells/Orientation.lean) · [SymmetricSpaces.HermitianMatrixCells](../../../Functoriality/SmallRank/RealGroups/SymmetricSpaces/HermitianMatrixCells.lean) · [CohomologyFiniteness.StabilizerResolutionOpenLevel](../Families/CohomologyFiniteness/StabilizerResolutionOpenLevel.lean) · [CohomologyFiniteness.ResolutionFromGeometry](../Families/CohomologyFiniteness/ResolutionFromGeometry.lean)
 
 ## Subdirectories
 
@@ -54,5 +86,3 @@ theorem ArtinGalois.RCt.propAll_holds : ArtinGalois.RCt.PropAll := by
 | Families | 10 | [WellRoundedCells/HeightGeometry](WellRoundedCells/HeightGeometry.lean) → [CohomologyFiniteness/ResolutionFromGeometry](../Families/CohomologyFiniteness/ResolutionFromGeometry.lean) |
 | AutomorphicForms | 1 | [WellRoundedCells/ProperDiscontinuity](WellRoundedCells/ProperDiscontinuity.lean) → [DeRhamCutoff/ArithmeticGroupFiniteness](../AutomorphicForms/DeRhamCutoff/ArithmeticGroupFiniteness.lean) |
 | HeckeAlgebras | 1 | [WellRoundedCells/HeightsAndCountability](WellRoundedCells/HeightsAndCountability.lean) → [SpectralHeckeAction/Main](../HeckeAlgebras/SpectralHeckeAction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

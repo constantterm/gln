@@ -16,17 +16,45 @@ One exit from this directory is [TwistedModel02](TwistedModel02.lean), imported 
 
 [FrobeniusTwist/TwistedModel02](TwistedModel02.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedModel02.lean](TwistedModel02.lean#L22) at line 22
+## Statement of `mem_F₀`
 
-~~~lean
-theorem modelOfIrreducibleSub_of (hKp : PlaceDivisorFunctionFieldClause) (hSp0 : RingHomExtendsToSpecialization) (hJR : CurveWithFormFifthStatement) (hJ8 : J8) (hJ8L : J8L) :
-~~~
+In this directory, [FrobeniusTwist.TwistedCurve](TwistedCurve.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceForModels.lean](ExistenceForModels.lean#L13) at line 13
+- $( y : ( \mathsf{tw} \thinspace C \thinspace \tau ) . F )$
 
-~~~lean
-theorem frobeniusTwistModel_holds : PadicSections.G.ModelCopyAndTwist.TwM := by
-~~~
+The conclusion is
+
+$$
+y \in ( \mathsf{tw} \thinspace C \thinspace \tau ) . F_{0} \leftrightarrow ( \mathsf{eT} \thinspace C \thinspace \tau ) . \mathsf{symm} \thinspace y \in C . F_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_F₀
+    (y : (tw C τ).F) :
+    y ∈ (tw C τ).F₀ ↔ (eT C τ).symm y ∈ C.F₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedField"]
+    m1["TwistedCurve"]
+    m2["TwistedModel"]
+    m3["ExistenceForModels"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusTwist.TwistedField](TwistedField.lean) · [FrobeniusTwist.TwistedCurve](TwistedCurve.lean) · [FrobeniusTwist.TwistedModel](TwistedModel.lean) · [FrobeniusTwist.ExistenceForModels](ExistenceForModels.lean)
 
 ## Files here
 
@@ -89,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Forms | 1 | [FrobeniusTwist/Composition](Composition.lean) → [Forms/Existence](../Forms/Existence.lean) |
 | FrameFrobeniusTwist | 1 | [FrobeniusTwist/Composition](Composition.lean) → [FrameFrobeniusTwist/TwistedSubfield](../FrameFrobeniusTwist/TwistedSubfield.lean) |
 | InseparableDescent | 1 | [FrobeniusTwist/SubfieldImage](SubfieldImage.lean) → [InseparableDescent/PBasisExists](../InseparableDescent/PBasisExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

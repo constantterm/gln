@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [LocalFields/Cycl
 
 [EigenvalueFunctions/Defs](Defs.lean) → [CyclotomicIntegers/Statement](../../LocalFields/CyclotomicIntegers/Statement.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `support_one_mem_valuationSubring`
 
-~~~lean
-def PadicCyclotomicIntegers (N : ℕ) : Subring (PadicAlgCl l) :=
-~~~
+In this directory, [EigenvalueFunctions.RingMembership](RingMembership.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductPart02.lean](EulerProductPart02.lean#L12) at line 12
+- $( \mathsf{PP} : \mathbf{N1} \thinspace \mathsf{Qb} )$
 
-~~~lean
-def Eu : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\forall z \in ( 1 : \mathsf{UnitsGroupRing}_{2} ) . \mathsf{coeff} . \mathsf{support} , ( z : \mathsf{Qb} ) \in \mathsf{PP}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_one_mem_valuationSubring
+    (PP : ValuationSubring Qb) :
+    ∀ z ∈ (1 : UnitsGroupRing₂).coeff.support, (z : Qb) ∈ PP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealizedFunctions"]
+    m1["RingMembership"]
+    m2["Statement"]
+    m3["FixedPlaceStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EigenvalueFunctions.RealizedFunctions](RealizedFunctions.lean) · [EigenvalueFunctions.RingMembership](RingMembership.lean) · [WeightPushforward.Statement](../../Curves/WeightPushforward/Statement.lean) · [WeightPushforward.FixedPlaceStatements](../../Curves/WeightPushforward/FixedPlaceStatements.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [EigenvalueFunctions/EulerProductPart02](EulerProductPart02.lean) → [FrobeniusTraces/Statement](../../Families/FrobeniusTraces/Statement.lean) |
 | FundamentalGroups | 1 | [EigenvalueFunctions/Defs](Defs.lean) → [TowerInstance/Defs](../../FundamentalGroups/TowerInstance/Defs.lean) |
 | LocalFields | 1 | [EigenvalueFunctions/Defs](Defs.lean) → [CyclotomicIntegers/Statement](../../LocalFields/CyclotomicIntegers/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

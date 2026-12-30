@@ -16,17 +16,49 @@ One exit from this directory is [WeilBound](WeilBound.lean), imported by [Galois
 
 [AbelianSurfaces/WeilBound](WeilBound.lean) → [AbelianSurfaces/Defs](../../GaloisRepresentations/AbelianSurfaces/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilBound.lean](WeilBound.lean#L1424) at line 1424
+## Statement of `cm`
 
-~~~lean
-theorem weilBoundAbelianVariety_holds : T.WeilBoundAbelianVariety := by
-~~~
+In this directory, [AbelianSurfaces.GroupObjectPullback](GroupObjectPullback.lean#L1002) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupObjectPullback.lean](GroupObjectPullback.lean#L1535) at line 1535
+- $( g : G )$
 
-~~~lean
-theorem invariantCharIsDirichletOnInertia_holds : T.InvariantCharIsDirichletOnInertia := by
-~~~
+The conclusion is
+
+$$
+c \cdot g \cdot c \in \mathsf{Gal} \thinspace F \leftrightarrow g \in \mathsf{Gal} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm
+    (g : G) :
+    c * g * c ∈ Gal F ↔ g ∈ Gal F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilBound"]
+    m1["GroupObjectPullback"]
+    m2["QuasiProjective"]
+    m3["MemLp"]
+    m4["GoodReductionTorsion"]
+    m5["AuxiliaryCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSurfaces.WeilBound](WeilBound.lean) · [AbelianSurfaces.GroupObjectPullback](GroupObjectPullback.lean) · [AbelianSurfaces.QuasiProjective](QuasiProjective.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [AbelianSurfaces.GoodReductionTorsion](GoodReductionTorsion.lean) · [AbelianSurfaceModularity.AuxiliaryCurve](../../AutomorphicForms/AbelianSurfaceModularity/AuxiliaryCurve.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 11 | [AbelianSurfaces/GroupObjectPullback](GroupObjectPullback.lean) → [AbelianSurfaceModularity/AuxiliaryCurve](../../AutomorphicForms/AbelianSurfaceModularity/AuxiliaryCurve.lean) |
 | PotentialRealMultiplication | 5 | [AbelianSurfaces/GroupObjectPullback](GroupObjectPullback.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../PotentialRealMultiplication/HomomorphismOrigin.lean) |
 | GaloisRepresentations | 4 | [AbelianSurfaces/WeilBound](WeilBound.lean) → [AbelianSurfaces/Defs](../../GaloisRepresentations/AbelianSurfaces/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

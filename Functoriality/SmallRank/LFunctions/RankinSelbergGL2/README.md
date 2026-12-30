@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Anal
 
 [RankinSelbergGL2/Statements](Statements.lean) → [IntegralTransforms/GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L552) at line 552
+## Statement of `exists_expG_eq_complex_fin_one`
 
-~~~lean
-theorem sphChar : SphChar := fun K _ _ h v β hb => by
-~~~
+In this directory, [RankinSelbergGL2.Statements](Statements.lean#L234) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalAndEisenstein.lean](CuspidalAndEisenstein.lean#L459) at line 459
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem euler_data_glTwo_eisenstein {ρ : Cusp K (Fin 2)} {χ : Cusp K (Fin 1)} (D : Dat ρ χ) {P₁ Pd₁ : Pl K → ℂ[X]}
-~~~
+The conclusion is
+
+$$
+\exists X , \mathsf{matrixExpGL} \thinspace X \thinspace 1 = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_expG_eq_complex_fin_one
+    (y : GL (Fin 1) ℂ) :
+    ∃ X, matrixExpGL X 1 = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists"]
+    m1["Statements"]
+    m2["IsotypicModules"]
+    m3["Parameters"]
+    m4["WhittakerCoefficient"]
+    m5["GammaVerticalStrips"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.Twists](../../PadicGroups/LocalLanglands/Twists.lean) · [RankinSelbergGL2.Statements](Statements.lean) · [LocalComponents.IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) · [HeckeCharacters.Parameters](../../ClassFieldTheory/HeckeCharacters/Parameters.lean) · [RankinSelbergGL2.WhittakerCoefficient](WhittakerCoefficient.lean) · [IntegralTransforms.GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [RankinSelbergGL2/Statements](Statements.lean) → [ArchimedeanWhittaker/Defs](../../RealGroups/ArchimedeanWhittaker/Defs.lean) |
 | TraceFormula | 3 | [RankinSelbergGL2/Statements](Statements.lean) → [UnitaryGeometricSide/SumInterchange](../../TraceFormula/UnitaryGeometricSide/SumInterchange.lean) |
 | Analysis | 1 | [RankinSelbergGL2/Statements](Statements.lean) → [IntegralTransforms/GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

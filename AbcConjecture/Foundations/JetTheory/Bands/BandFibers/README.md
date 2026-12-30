@@ -16,17 +16,51 @@ One exit from this directory is [CommutingMembers](CommutingMembers.lean), impor
 
 [BandFibers/CommutingMembers](CommutingMembers.lean) → [Bands/Opposites](../Opposites.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommutingMembers.lean](CommutingMembers.lean#L61) at line 61
+## Statement of `exists_cast`
 
-~~~lean
-theorem nonpos_of_second_diff {u : ℝ≥0 → ℝ} {c D : ℝ} (hu : Tendsto (fun ε => u ε / ε) (𝓝[>] 0) (𝓝 0))
-~~~
+In this directory, [BandFibers.CommutingMembers](CommutingMembers.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fiber.lean](Fiber.lean#L81) at line 81
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
 
-~~~lean
-theorem fibre_eq (hX : d.Carries X X') (hK : Φ.KeptBy X 0) (hγ : d.Carries Y (B.prof γ))
-~~~
+- $( h : Y_{1} = Y_{2} )$
+
+- $( \Phi : \mathsf{Fib} \thinspace Y_{1} \thinspace \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \Psi : \mathsf{Fib} \thinspace Y_{2} \thinspace \varepsilon , \Psi . \mathsf{sig} = \Phi . \mathsf{sig} \land \Psi . \mathsf{bl} = \Phi . \mathsf{bl}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cast
+    {ε : ℝ}
+    (h : Y₁ = Y₂)
+    (Φ : Fib Y₁ ε) :
+    ∃ Ψ : Fib Y₂ ε, Ψ.sig = Φ.sig ∧ Ψ.bl = Φ.bl
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfileLevels"]
+    m1["CommutingMembers"]
+    m2["GradedFiberProperties"]
+    m3["Opposites"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BandFibers.ProfileLevels](ProfileLevels.lean) · [BandFibers.CommutingMembers](CommutingMembers.lean) · [Bands.GradedFiberProperties](../GradedFiberProperties.lean) · [Bands.Opposites](../Opposites.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Opposites.lean | 1 | [BandFibers/CommutingMembers](CommutingMembers.lean) → [Bands/Opposites](../Opposites.lean) |
 | Squeeze.lean | 1 | [BandFibers/Fiber](Fiber.lean) → [Bands/Squeeze](../Squeeze.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

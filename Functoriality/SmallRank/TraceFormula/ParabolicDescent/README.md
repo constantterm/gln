@@ -16,17 +16,52 @@ One exit from this directory is [Resultant](Resultant.lean), imported by [Automo
 
 [ParabolicDescent/Resultant](Resultant.lean) → [DefiniteUnitary/SplitPlaceLevels](../../AutomorphicForms/DefiniteUnitary/SplitPlaceLevels.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Resultant.lean](Resultant.lean#L1830) at line 1830
+## Statement of `Tc_conj_conj_iff`
 
-~~~lean
-theorem weylCharacterFormulaGeneralLinear_holds : WeylCharacterFormulaGeneralLinear := by
-~~~
+In this directory, [ParabolicDescent.Resultant](Resultant.lean#L1504) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L516) at line 516
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem desc : ParabolicDescent₂ := by
-~~~
+- $( h \thinspace t \thinspace \gamma : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace w )$
+
+The conclusion is
+
+$$
+\mathsf{Tc} \thinspace ( h^{-1} \cdot t \cdot h ) \thinspace ( h^{-1} \cdot \gamma \cdot h ) \leftrightarrow \mathsf{Tc} \thinspace t \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tc_conj_conj_iff
+    {n : ℕ}
+    (h t γ : GLv (Fin n) w) :
+    Tc (h⁻¹ * t * h) (h⁻¹ * γ * h) ↔ Tc t γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Resultant"]
+    m2["AdeleRing"]
+    m3["IwasawaDecomposition"]
+    m4["Classes"]
+    m5["SplitPlaceLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ParabolicDescent.Resultant](Resultant.lean) · [FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [AdelicGroups.IwasawaDecomposition](../../Adeles/AdelicGroups/IwasawaDecomposition.lean) · [ParabolicDescent.Classes](Classes.lean) · [DefiniteUnitary.SplitPlaceLevels](../../AutomorphicForms/DefiniteUnitary/SplitPlaceLevels.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [ParabolicDescent/Resultant](Resultant.lean) → [SupercuspidalTypes/Statements](../../../../Reciprocity/RegularWeight/PadicGroups/SupercuspidalTypes/Statements.lean) |
 | Assembly | 2 | [ParabolicDescent/Classes](Classes.lean) → [UnitaryGroups/GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean) |
 | UnitaryClasses | 2 | [ParabolicDescent/Resultant](Resultant.lean) → [UnitaryClasses/SignPatterns](../UnitaryClasses/SignPatterns.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

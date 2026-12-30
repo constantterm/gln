@@ -16,17 +16,47 @@ One exit from this directory is [SecondIdentityFromFirst](SecondIdentityFromFirs
 
 [Lagrangians/SecondIdentityFromFirst](SecondIdentityFromFirst.lean) → [Main/Hypotheses](../Main/Hypotheses.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SecondIdentityFromFirst.lean](SecondIdentityFromFirst.lean#L86) at line 86
+## Statement of `exists_maxIso`
 
-~~~lean
-theorem lagrangianInFamily_of_lagrangianAtClassicalPoint (hT : LagrangianAtClassicalPoint B) : LagrangianInFamily B := by
-~~~
+In this directory, [Lagrangians.Hermitian](Hermitian.lean#L144) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $( h : A \le \mathsf{perp} \thinspace A )$
 
-~~~lean
-structure Setting (B : Base p) (ι Γ : Type) [CommGroup Γ] [TopologicalSpace Γ] where
-~~~
+The conclusion is
+
+$$
+\exists B , A \le B \land \mathsf{MaxIso} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_maxIso
+    (h : A ≤ perp A) :
+    ∃ B, A ≤ B ∧ MaxIso B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hermitian"]
+    m1["Heisenberg"]
+    m2["HermitianTensorProduct"]
+    m3["Defs"]
+    m4["MixedModel"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Lagrangians.Hermitian](Hermitian.lean) · [Lagrangians.Heisenberg](Heisenberg.lean) · [Lagrangians.HermitianTensorProduct](HermitianTensorProduct.lean) · [HermitianSpaces.Defs](../../GaloisFields/AutomorphicForms/HermitianSpaces/Defs.lean) · [Lagrangians.MixedModel](MixedModel.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 2 | [Lagrangians/Heisenberg](Heisenberg.lean) → [HermitianSpaces/Defs](../../GaloisFields/AutomorphicForms/HermitianSpaces/Defs.lean) |
 | BoundaryPoints | 1 | [Lagrangians/Identities](Identities.lean) → [BoundaryPoints/Hypotheses](../BoundaryPoints/Hypotheses.lean) |
 | TwistPolynomials | 1 | [Lagrangians/Identities](Identities.lean) → [TwistPolynomials/Hypotheses](../TwistPolynomials/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

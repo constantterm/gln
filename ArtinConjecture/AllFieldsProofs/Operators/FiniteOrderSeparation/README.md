@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Operators/Measur
 
 [FiniteOrderSeparation/Main](Main.lean) → [MeasureTwist/FiniteOrderSeparation](../MeasureTwist/FiniteOrderSeparation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `ev_of`
 
-~~~lean
-theorem sep_main {E : Edge p G} [IsLocalRing (UnivRing p G)] [IsNoetherianRing (UnivRing p G)]
-~~~
+In this directory, [FiniteOrderSeparation.FiniteOrderPoint](FiniteOrderPoint.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundaryRingSeparation.lean](BoundaryRingSeparation.lean#L29) at line 29
+- $( g : G )$
 
-~~~lean
-theorem sep_bdry (E : Edge p G) (b : E.𝔸 (ArtinSoluble.Iwasawa (Z2 p) G))
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace U \thinspace \varphi \thinspace ( \mathsf{of} \thinspace ( \mathsf{Z2} \thinspace p ) \thinspace g ) = \varphi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_of
+    (g : G) :
+    ev U φ (of (Z2 p) g) = φ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteQuotient"]
+    m1["FiniteOrderPoint"]
+    m2["Measure"]
+    m3["BoundaryRingSeparation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiniteOrderSeparation.CompleteQuotient](CompleteQuotient.lean) · [FiniteOrderSeparation.FiniteOrderPoint](FiniteOrderPoint.lean) · [Operators.Measure](../../../AllFields/EveryField/Operators/Measure.lean) · [FiniteOrderSeparation.BoundaryRingSeparation](BoundaryRingSeparation.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [FiniteOrderSeparation/Main](Main.lean) → [MeasureTwist/FiniteOrderSeparation](../MeasureTwist/FiniteOrderSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

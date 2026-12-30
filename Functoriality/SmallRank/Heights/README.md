@@ -16,17 +16,49 @@ One exit from this directory is [RationalPoints/BoundedHeightCount](RationalPoin
 
 [RationalPoints/BoundedHeightCount](RationalPoints/BoundedHeightCount.lean) → [CuspFormDecay/Abstract](../AutomorphicForms/CuspFormDecay/Abstract.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RationalPoints/BoundedHeightCount.lean](RationalPoints/BoundedHeightCount.lean#L248) at line 248
+## Statement of `ev_sub`
 
-~~~lean
-theorem tSm : TSm := by
-~~~
+In this subtree, [SymplecticFrames.Defs](SymplecticFrames/Defs.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymplecticFrames/Defs.lean](SymplecticFrames/Defs.lean#L84) at line 84
+- $( x \thinspace y : \kappa \to F )$
 
-~~~lean
-theorem dirichlet (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (κ : Type) [Fintype κ]
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( x - y ) = \mathsf{ev} \thinspace x - \mathsf{ev} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_sub
+    (x y : κ → F) :
+    ev (x - y) = ev x - ev y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussExpansion"]
+    m1["Defs"]
+    m2["SymplecticBasic"]
+    m3["LocalIntegrality"]
+    m4["RealPlaces"]
+    m5["IntegralSumExchange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CellEstimates.GaussExpansion](../AutomorphicForms/CellEstimates/GaussExpansion.lean) · [SymplecticFrames.Defs](SymplecticFrames/Defs.lean) · [PoincareSeries.SymplecticBasic](../AutomorphicForms/PoincareSeries/SymplecticBasic.lean) · [SymplecticFrames.LocalIntegrality](SymplecticFrames/LocalIntegrality.lean) · [SymplecticFrames.RealPlaces](SymplecticFrames/RealPlaces.lean) · [SymplecticTransfer.IntegralSumExchange](../Assembly/SymplecticTransfer/IntegralSumExchange.lean)
 
 ## Subdirectories
 
@@ -59,5 +91,3 @@ theorem dirichlet (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (κ : T
 | ArtinConjecture | 2 | [UnitaryU22/ProductFormula](UnitaryU22/ProductFormula.lean) → [WellRoundedCells/HeightsAndCountability](../../../ArtinConjecture/GaloisFields/Heights/WellRoundedCells/HeightsAndCountability.lean) |
 | Reciprocity | 2 | [UnitaryU22/ProductFormula](UnitaryU22/ProductFormula.lean) → [UnitaryReduction/CellsAndHeights](../../../Reciprocity/RegularWeight/Heights/UnitaryReduction/CellsAndHeights.lean) |
 | ClassFieldTheory | 1 | [UnitaryU22/ProductFormula](UnitaryU22/ProductFormula.lean) → [ChevalleyCongruence/DegreeOneModuli](../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

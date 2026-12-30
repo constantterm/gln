@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [CurveGroupIsomor
 
 [TowerTransport/Main](Main.lean) → [CompleteCurves/TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `transportCharacterRel_mem`
 
-~~~lean
-theorem tr_main : ChangeOfSection p := by
-~~~
+In this directory, [TowerTransport.GroupIsomorphism](GroupIsomorphism.lean#L397) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupIsomorphism.lean](GroupIsomorphism.lean#L534) at line 534
+- $( \mathsf{hr} : \mathbf{N1} \thinspace \sigma \thinspace \varphi \thinspace V \thinspace V^{\prime} \thinspace w \thinspace w^{\prime} )$
 
-~~~lean
-theorem op_transportPretower (hT : T.HasOpenGroup) : (transportPretower h T).HasOpenGroup := by
-~~~
+- $( v : X^{\prime} . F )$
+
+Here $\mathbf{N1}$ denotes `transportCharacterRel`.
+
+The conclusion is
+
+$$
+v \in V^{\prime} \leftrightarrow \varphi . \mathsf{symm} \thinspace v \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportCharacterRel_mem
+    (hr : transportCharacterRel σ φ V V' w w')
+    (v : X'.F) :
+    v ∈ V' ↔ φ.symm v ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalEquivalence"]
+    m1["GroupIsomorphism"]
+    m2["Statement"]
+    m3["Forms"]
+    m4["TowerTransport.Main"]
+    m5["Converse.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPCurveGroup.LocalEquivalence](../../ProPCurveGroup/LocalEquivalence.lean) · [TowerTransport.GroupIsomorphism](GroupIsomorphism.lean) · [CompleteCurvesLocal.Statement](../Statement.lean) · [SurfaceGroupTowers.Forms](../SurfaceGroupTowers/Forms.lean) · [TowerTransport.Main](Main.lean) · [Converse.Main](../../NonsplitCompleteCurves/Converse/Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitCompleteCurves | 2 | [TowerTransport/GroupIsomorphism](GroupIsomorphism.lean) → [Converse/Main](../../NonsplitCompleteCurves/Converse/Main.lean) |
 | CurveGroupIsomorphisms | 1 | [TowerTransport/Main](Main.lean) → [CompleteCurves/TowerTransport](../../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) |
 | Theorems.lean | 1 | [TowerTransport/Main](Main.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

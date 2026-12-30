@@ -16,17 +16,45 @@ One exit from this directory is [Covers](Covers.lean), imported by [GaussianMode
 
 [Diffusion/Covers](Covers.lean) → [FiniteCovers/MainTheoremPart01](../MainTheoremPart01.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Covers.lean](Covers.lean#L7) at line 7
+## Statement of `exists_lt_cut_of_lt_cutoffProfile`
 
-~~~lean
-theorem covers_have_vanishing_quadratic_part : Statement.NoCoverHasDiffusion where
-~~~
+In this directory, [Diffusion.CutoffProfiles](CutoffProfiles.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( h : c \in \mathsf{Ico} \thinspace 0 \thinspace ( \mathsf{cutoffProfile} \thinspace \alpha \thinspace f \thinspace u \thinspace \theta ) )$
 
-~~~lean
-theorem noDiffusion [P.HasInfinity] : HasNoDiffusionPart P.energy P.ι := by
-~~~
+The conclusion is
+
+$$
+\exists t \ge 0 , f \thinspace \theta \thinspace t \lt u \land c \lt \mathsf{cut} \thinspace \alpha \thinspace t \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_cut_of_lt_cutoffProfile
+    (h : c ∈ Ico 0 (cutoffProfile α f u θ)) :
+    ∃ t ≥ 0, f θ t < u ∧ c < cut α t θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profile"]
+    m1["CutoffProfiles"]
+    m2["Tower"]
+    m3["PieceEstimates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveSquare.Profile](../../Foundations/CurveSquare/Profile.lean) · [Diffusion.CutoffProfiles](CutoffProfiles.lean) · [Diffusion.Tower](Tower.lean) · [Diffusion.PieceEstimates](PieceEstimates.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averages | 1 | [Diffusion/Main](Main.lean) → [Values/AmbientInstances](../Averages/Values/AmbientInstances.lean) |
 | Converse | 1 | [Diffusion/AmbientCurves](AmbientCurves.lean) → [TowerConstruction/InfinitePlace](../Converse/TowerConstruction/InfinitePlace.lean) |
 | CostFunction | 1 | [LevyKhintchine/Main](LevyKhintchine/Main.lean) → [Locality/CellSeparation](../CostFunction/Locality/CellSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

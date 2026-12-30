@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [GenusOneFilling/Statement](Statement.lean) → [GenusOneFiniteness/MatchingDefs](../GenusOneFiniteness/MatchingDefs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `profiniteQuotientIsProfinite_holds`
 
-~~~lean
-def CuspFillingKeepsHypotheses : Prop :=
-~~~
+In this directory, [GenusOneFilling.ProfiniteQuotient](ProfiniteQuotient.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProfiniteQuotient.lean](ProfiniteQuotient.lean#L35) at line 35
+Here $\mathbf{N1}$ denotes `ProfiniteQuotientIsProfinite`.
 
-~~~lean
-theorem profiniteQuotientIsProfinite_holds : ProfiniteQuotientIsProfinite := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profiniteQuotientIsProfinite_holds :
+    ProfiniteQuotientIsProfinite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Substatements"]
+    m1["ProfiniteQuotient"]
+    m2["Main"]
+    m3["TowerLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GenusOneFilling.Substatements](Substatements.lean) · [GenusOneFilling.ProfiniteQuotient](ProfiniteQuotient.lean) · [FilledCusps.Main](../FilledCusps/Main.lean) · [CyclicCovers.TowerLift](../CyclicCovers/TowerLift.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FilledCusps | 7 | [GenusOneFilling/ProfiniteQuotient](ProfiniteQuotient.lean) → [FilledCusps/Main](../FilledCusps/Main.lean) |
 | GenusOneFiniteness | 1 | [GenusOneFilling/Statement](Statement.lean) → [GenusOneFiniteness/MatchingDefs](../GenusOneFiniteness/MatchingDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

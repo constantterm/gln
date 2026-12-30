@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [BlockLifts/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L117) at line 117
+## Statement of `from_to`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [BlockLifts.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependenceOfSplitting.lean](IndependenceOfSplitting.lean#L60) at line 60
+- $( a : \mathsf{LGroupOver} \thinspace R \thinspace k \thinspace E \thinspace n )$
 
-~~~lean
-theorem lifts (C : ComplexLifts) (al : Algebraic) (sp : Splittings) : Lifts := fun k _ s E _ h A n => by
-~~~
+The conclusion is
+
+$$
+\mathsf{fromComplex} \thinspace \sigma \thinspace ( \mathsf{toComplex} \thinspace \sigma . \mathsf{toRingHom} \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem from_to
+    (a : LGroupOver R k E n) :
+    fromComplex σ (toComplex σ.toRingHom a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependenceOfSplitting"]
+    m1["BlockLifts.Main"]
+    m2["LGroup.Main"]
+    m3["Results.Main"]
+    m4["AlmostAllPlaces"]
+    m5["Asai"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockLifts.IndependenceOfSplitting](IndependenceOfSplitting.lean) · [BlockLifts.Main](Main.lean) · [LGroup.Main](../../Clauses/GaloisRepresentations/LGroup/Main.lean) · [Results.Main](../../Main.lean) · [LawsOfLifts.AlmostAllPlaces](../LawsOfLifts/AlmostAllPlaces.lean) · [Lifts.Asai](../Lifts/Asai.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilFormLifts | 2 | [BlockLifts/Embedding](Embedding.lean) → [WeilFormLifts/CompactPullback](../WeilFormLifts/CompactPullback.lean) |
 | Main.lean | 1 | [BlockLifts/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | SatoTate | 1 | [BlockLifts/Main](Main.lean) → [SatoTate/Weights](../SatoTate/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

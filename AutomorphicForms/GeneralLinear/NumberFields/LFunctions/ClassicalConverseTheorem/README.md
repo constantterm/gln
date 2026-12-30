@@ -16,17 +16,48 @@ One exit from this directory is [CharacterCombinations](CharacterCombinations.le
 
 [ClassicalConverseTheorem/CharacterCombinations](CharacterCombinations.lean) → [LocalFactors/NewformsComparison](../../Statements/LocalFactors/NewformsComparison.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterCombinations.lean](CharacterCombinations.lean#L123) at line 123
+## Statement of `U_half`
 
-~~~lean
-lemma exists_chars {M : ℕ} [NeZero M] (φ : ZMod M → ℂ) : ∃ t : DirichletCharacter ℂ M → ℂ, ∀ y, IsUnit y → φ y = ∑ ψ, t ψ * ψ y := by
-~~~
+In this directory, [ClassicalConverseTheorem.SeriesHolomorphy](SeriesHolomorphy.lean#L45) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace p : \mathbb{C} \times \mathbb{C} \rbrace$
 
-~~~lean
-structure Datum (κ : ArchimedeanType) where
-~~~
+- $( \mathsf{hp} : p \in U \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , p \in U \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma U_half
+    {p : ℂ × ℂ}
+    (hp : p ∈ U 0) :
+    ∃ δ > 0, p ∈ U δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BesselWhittaker<br/>MellinTransform"]
+    m1["SeriesHolomorphy"]
+    m2["Series"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClassicalNewforms.BesselWhittakerMellinTransform](../../AutomorphicForms/ClassicalNewforms/BesselWhittakerMellinTransform.lean) · [ClassicalConverseTheorem.SeriesHolomorphy](SeriesHolomorphy.lean) · [ClassicalConverseTheorem.Series](Series.lean) · [ClassicalNewforms.Main](../../AutomorphicForms/ClassicalNewforms/Main.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 13 | [ClassicalConverseTheorem/ArtinToNewforms](ArtinToNewforms.lean) → [ClassicalNewforms/Main](../../AutomorphicForms/ClassicalNewforms/Main.lean) |
 | Statements | 1 | [ClassicalConverseTheorem/CharacterCombinations](CharacterCombinations.lean) → [LocalFactors/NewformsComparison](../../Statements/LocalFactors/NewformsComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

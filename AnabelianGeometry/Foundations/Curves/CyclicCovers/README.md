@@ -16,17 +16,55 @@ One exit from this directory is [DegreeOfPoleDivisor](DegreeOfPoleDivisor.lean),
 
 [CyclicCovers/DegreeOfPoleDivisor](DegreeOfPoleDivisor.lean) → [KummerHurwitz/PlacesAbove](../KummerHurwitz/PlacesAbove.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOfPoleDivisor.lean](DegreeOfPoleDivisor.lean#L19) at line 19
+## Statement of `functionDegree_eq_zero_of_isAlgebraic`
 
-~~~lean
-theorem degreeEqPoleDegree_holds : DegreeEqPoleDegree := by
-~~~
+In this directory, [CyclicCovers.GenusBoundAbove](GenusBoundAbove.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerDegree.lean](KummerDegree.lean#L51) at line 51
+- $( \mathsf{hE} : \mathsf{IsFunField} \thinspace k \thinspace E )$
 
-~~~lean
-theorem kummerCoverDegree_holds : KummerCoverDegree := by
-~~~
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : \mathsf{IsAlgebraic} \thinspace k \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldElementDegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \thinspace E \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionDegree_eq_zero_of_isAlgebraic
+    (hE : IsFunField k E)
+    {x : E}
+    (hx : IsAlgebraic k x) :
+    FunctionFieldElementDegree k E x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpaces"]
+    m1["GenusBoundAbove"]
+    m2["Statement"]
+    m3["ExistenceOfZero"]
+    m4["FromTwoSidedHypothesis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearEquivalence.RiemannRochSpaces](../LinearEquivalence/RiemannRochSpaces.lean) · [CyclicCovers.GenusBoundAbove](GenusBoundAbove.lean) · [PrincipalDivisorTransfer.Statement](../PrincipalDivisorTransfer/Statement.lean) · [ZeroDivisorDegree.ExistenceOfZero](../../WildCovers/ZeroDivisorDegree/ExistenceOfZero.lean) · [PrincipalDivisorTransfer.FromTwoSidedHypothesis](../PrincipalDivisorTransfer/FromTwoSidedHypothesis.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerHurwitz | 5 | [CyclicCovers/DegreeOfPoleDivisor](DegreeOfPoleDivisor.lean) → [KummerHurwitz/PlacesAbove](../KummerHurwitz/PlacesAbove.lean) |
 | FundamentalGroups | 4 | [CyclicCovers/MainKey](MainKey.lean) → [KummerTransfer/MainKey](../../FundamentalGroups/KummerTransfer/MainKey.lean) |
 | ReductionLifting | 4 | [CyclicCovers/KummerDegree](KummerDegree.lean) → [ReductionLifting/GeneratorDivisorDivisible](../ReductionLifting/GeneratorDivisorDivisible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

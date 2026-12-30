@@ -16,17 +16,52 @@ One exit from this directory is [FamilyAssembly](FamilyAssembly.lean), imported 
 
 [CurveTowers/FamilyAssembly](FamilyAssembly.lean) → [PuncturedCurves/GluingOfFillings](../../../ProPReciprocityLaw/PuncturedCurves/GluingOfFillings.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyAssembly.lean](FamilyAssembly.lean#L20) at line 20
+## Statement of `map_mem_fx_iff`
 
-~~~lean
-theorem fm_holds₃ : SurfaceActionLimitTower.HyperbolicOneFibreCriterion := fm_of_f0_b1_km curveTower_F0 (curveTower_B1 SurfaceActionLimitTower.surfaceGroupActions_fu_holds familyTower_holds) levelsCore_…
-~~~
+In this directory, [CurveTowers.ConstantsTransport](ConstantsTransport.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveTower.lean](CurveTower.lean#L6) at line 6
+- $( V : \mathsf{Subgroup} \thinspace Q )$
 
-~~~lean
-theorem curveTower_F0 : F0 := fun p _ P K Ω Q _ _ _ _ _ _ _ _ _ _ _ M C h hp hm hι hC hc hs hk T e hT =>
-~~~
+- $( z : L )$
+
+The conclusion is
+
+$$
+J \thinspace z \in \mathsf{fx} \thinspace k^{\prime} \thinspace \mathsf{af}^{\prime} \thinspace V \leftrightarrow z \in \mathsf{fx} \thinspace k \thinspace \mathsf{af} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_fx_iff
+    (V : Subgroup Q)
+    (z : L) :
+    J z ∈ fx k' af' V ↔ z ∈ fx k af V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Genus"]
+    m1["ConstantsTransport"]
+    m2["Levels"]
+    m3["QuotientTower"]
+    m4["GroupGenus"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldTowers.Genus](../../FunctionFieldTowers/Genus.lean) · [CurveTowers.ConstantsTransport](ConstantsTransport.lean) · [Statements.Levels](../Statements/Levels.lean) · [CurveTowers.QuotientTower](QuotientTower.lean) · [AbsoluteGenusZero.GroupGenus](../../AbsoluteGenusZero/GroupGenus.lean) · [Levels.BaseChange](../../IrreducibleLayers/Levels/BaseChange.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 16 | [CurveTowers/DeepLevelGenus](DeepLevelGenus.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) |
 | AbsoluteGenusZero | 8 | [CurveTowers/CompleteCurveCharacters](CompleteCurveCharacters.lean) → [AbsoluteGenusZero/GroupGenus](../../AbsoluteGenusZero/GroupGenus.lean) |
 | LemmasTwo | 6 | [CurveTowers/OpenKernel](OpenKernel.lean) → [Part23/Part40](../../LemmasTwo/Part23/Part40.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

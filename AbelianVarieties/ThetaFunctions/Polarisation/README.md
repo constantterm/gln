@@ -16,17 +16,51 @@ One exit from this directory is [Law](Law.lean), imported by [EffectiveTheta/Var
 
 [Polarisation/Law](Law.lean) → [Variety/Existence](../../EffectiveTheta/Variety/Existence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Law.lean](Law.lean#L232) at line 232
+## Statement of `mem_standardLattice_iff_eq_lat`
 
-~~~lean
-theorem exists_period_lattice_hvec_four (h : InSiegelHalfSpace₂ Ω) : ∃ Λ, (∀ a, per Ω a ∈ Λ ↔ a ∈ StandardLattice₂ g) ∧
-~~~
+In this directory, [Polarisation.Law](Law.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace a : V \thinspace ( \mathsf{Fin} \thinspace g ) \rbrace$
 
-~~~lean
-structure CartierLocalSections (Λ : AddSubgroup (Fin g → ℂ))
-~~~
+Here $\mathbf{N1}$ denotes `StandardLattice`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1}_{2} \thinspace g \leftrightarrow \exists l , a = \mathsf{lat} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_standardLattice_iff_eq_lat
+    {a : V (Fin g)} :
+    a ∈ StandardLattice₂ g ↔ ∃ l, a = lat l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Law"]
+    m2["AdditionLaw"]
+    m3["Part01"]
+    m4["Existence"]
+    m5["All"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polarisation.Defs](Defs.lean) · [Polarisation.Law](Law.lean) · [AlgebraicTheta.AdditionLaw](../AlgebraicTheta/AdditionLaw.lean) · [AlgebraicTheta.Part01](../AlgebraicTheta/Part01.lean) · [Variety.Existence](../../EffectiveTheta/Variety/Existence.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Uniformization | 10 | [Polarisation/Basis](Basis.lean) → [Uniformization/ComplexTorus](../Uniformization/ComplexTorus.lean) |
 | EffectiveTheta | 1 | [Polarisation/Law](Law.lean) → [Variety/Existence](../../EffectiveTheta/Variety/Existence.lean) |
 | PrincipalTorus | 1 | [Polarisation/Law](Law.lean) → [PrincipalTorus/Periods](../PrincipalTorus/Periods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

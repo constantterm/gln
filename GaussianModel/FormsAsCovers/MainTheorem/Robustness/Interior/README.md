@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Robustness/Hilbe
 
 [Interior/Defs](Defs.lean) → [HilbertFunctional/Defs](../HilbertFunctional/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `member_iff`
 
-~~~lean
-structure Cover where
-~~~
+In this directory, [Interior.TwistLipschitz](TwistLipschitz.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistLipschitz.lean](TwistLipschitz.lean#L126) at line 126
+- $( \mathsf{am} : \mathsf{IsAmple} \thinspace ( C \thinspace i ) . A \thinspace h )$
 
-~~~lean
-theorem IsTest.twist (test : IsTest 𝒰 C Z h t) (deep : HasDeepSizeBound 𝒰 h Q) (pos : 0 < ξ) (one : ξ ≤ 1) (m1 : 1 ≤ m)
-~~~
+The conclusion is
+
+$$
+( \mathsf{kind} \thinspace ( Z \thinspace i ) ) . \mathsf{Has} \thinspace h \thinspace E \leftrightarrow \mathsf{Member} \thinspace C \thinspace Z \thinspace i \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem member_iff
+    (am : IsAmple (C i).A h) :
+    (kind (Z i)).Has h E ↔ Member C Z i E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NestedRows"]
+    m1["TwistLipschitz"]
+    m2["ConesCommute"]
+    m3["DeepRounding"]
+    m4["TwistInvariantTest"]
+    m5["DeepNormComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interior.NestedRows](NestedRows.lean) · [Interior.TwistLipschitz](TwistLipschitz.lean) · [Complexes.ConesCommute](../../../SheafTests/Complexes/ConesCommute.lean) · [Interior.DeepRounding](DeepRounding.lean) · [Thickening.TwistInvariantTest](../../FarBound/Local/Subquotient/Thickening/TwistInvariantTest.lean) · [Sheaves.DeepNormComparison](../../Diagonal/Sheaves/DeepNormComparison.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 1 | [Interior/AlmostRegularComplex](AlmostRegularComplex.lean) → [Covers/ModuleComplexSpans](../Covers/ModuleComplexSpans.lean) |
 | FarBound | 1 | [Interior/TwistLipschitz](TwistLipschitz.lean) → [Thickening/TwistInvariantTest](../../FarBound/Local/Subquotient/Thickening/TwistInvariantTest.lean) |
 | HilbertFunctional | 1 | [Interior/Defs](Defs.lean) → [HilbertFunctional/Defs](../HilbertFunctional/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

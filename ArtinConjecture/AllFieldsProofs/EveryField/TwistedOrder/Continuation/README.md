@@ -16,17 +16,59 @@ One exit from this directory is [Order](Order.lean), imported by [EveryField/Twi
 
 [Continuation/Order](Order.lean) → [TwistedOrder/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Order.lean](Order.lean#L22) at line 22
+## Statement of `p_mem_maximalIdeal`
 
-~~~lean
-theorem order_le_iff_not_X_pow_dvd_jet (pt : IsPt p ι) {b : ℤ} (hb : ∀ σ ∈ cmType u.K t, b ≤ m σ) {ω : Rˣ} {k : ℕ} {γ : Path 𝒯 t C m}
-~~~
+In this directory, [Continuation.CharacterContinuity](CharacterContinuity.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PushforwardTwist.lean](PushforwardTwist.lean#L20) at line 20
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem push_tw {G H : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [CommGroup H] [TopologicalSpace H] [IsFiniteZpModule p H]
-~~~
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $[ \mathsf{PComplete} \thinspace p \thinspace R ]$
+
+The conclusion is
+
+$$
+( p : R ) \in \mathsf{maximalIdeal} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_mem_maximalIdeal
+    (p : ℕ)
+    {R : Type}
+    [CommRing R]
+    [IsLocalRing R]
+    [PComplete p R] :
+    (p : R) ∈ maximalIdeal R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rules"]
+    m1["CharacterContinuity"]
+    m2["CharacterExistence"]
+    m3["ContinuationOrder"]
+    m4["Twist"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Continuation.Rules](../../../../AllFields/EveryField/Analysis/Continuation/Rules.lean) · [Continuation.CharacterContinuity](CharacterContinuity.lean) · [Continuation.CharacterExistence](CharacterExistence.lean) · [Companions.ContinuationOrder](../../../../AllFields/EveryField/Companions/ContinuationOrder.lean) · [Continuation.Twist](Twist.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Persistence | 5 | [Continuation/JetContinuity](JetContinuity.lean) → [Persistence/Main](../Persistence/Main.lean) |
 | Main.lean | 3 | [Continuation/Order](Order.lean) → [TwistedOrder/Main](../Main.lean) |
 | GenericOrder | 1 | [Continuation/CharacterExistence](CharacterExistence.lean) → [GenericOrder/JetTransfer](../GenericOrder/JetTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

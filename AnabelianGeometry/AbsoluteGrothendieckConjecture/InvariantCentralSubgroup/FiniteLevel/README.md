@@ -16,17 +16,52 @@ One exit from this directory is [ProLQuotient](ProLQuotient.lean), imported by [
 
 [FiniteLevel/ProLQuotient](ProLQuotient.lean) → [InvariantCentralSubgroup/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProLQuotient.lean](ProLQuotient.lean#L27) at line 27
+## Statement of `asc_top`
 
-~~~lean
-theorem FormC_of (p : ℕ) [Fact p.Prime] (hH : SurfaceGroupHnnPresentation l) (hO : InvariantCentralNonProcyclic l) (hUp : ProfiniteSurfaceGroupLocal.Up_Cut)
-~~~
+In this directory, [FiniteLevel.UnipotentAction](UnipotentAction.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSubgroup.lean](CentralSubgroup.lean#L77) at line 77
+- $[ \mathsf{Finite} \thinspace V ]$
 
-~~~lean
-theorem FormO_of (h1 : SurfaceGroupHnnPresentation l) (hM : SurfaceGroupMagnusLeadingForms l) (hA : AssemblyStatement l) (hI : ExistsCompleteCurveInstance l)
-~~~
+- $( \mathsf{hQ} : \mathsf{IsPGroup} \thinspace l \thinspace Q )$
+
+Here $\mathbf{N1}$ denotes `ascendingFixedSeries`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , \mathbf{N1} \thinspace l \thinspace r \thinspace N = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem asc_top
+    [Finite V]
+    (hQ : IsPGroup l Q) :
+    ∃ N : ℕ, ascendingFixedSeries l r N = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["UnipotentAction"]
+    m2["Reductions"]
+    m3["CentralSubgroup"]
+    m4["ProLSurfaceGroups"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InvariantCentralSubgroup.IntermediateStatements](../IntermediateStatements.lean) · [FiniteLevel.UnipotentAction](UnipotentAction.lean) · [InvariantCentralSubgroup.Reductions](../Reductions.lean) · [FiniteLevel.CentralSubgroup](CentralSubgroup.lean) · [InvariantCentralSubgroup.ProLSurfaceGroups](../ProLSurfaceGroups.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reductions.lean | 2 | [FiniteLevel/CentralSubgroup](CentralSubgroup.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) |
 | Main.lean | 1 | [FiniteLevel/ProLQuotient](ProLQuotient.lean) → [InvariantCentralSubgroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

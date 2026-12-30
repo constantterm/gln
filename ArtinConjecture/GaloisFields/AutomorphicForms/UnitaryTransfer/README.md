@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnitaryTransfer/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ex_of_finrank`
 
-~~~lean
-theorem ArtinGalois.GL.f_transfer_holds : ArtinGalois.GL.F_transfer := by
-~~~
+In this directory, [UnitaryTransfer.Stabiliser](Stabiliser.lean#L197) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorBound.lean](ConductorBound.lean#L51) at line 51
+- $\lbrace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem condLe_of (hSp : ArtinGalois.GL.SmoothEigenvectorAmongTranslates) {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] (f : RamanujanSelberg.Form k) {w : RamanujanSelberg.Pl k}
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace \mathbb{C} \thinspace V ]$
+
+- $\lbrace s : \mathsf{Set} \thinspace V \rbrace$
+
+- $( h : \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{C} \thinspace ( \mathsf{Submodule} . \mathsf{span} \thinspace \mathbb{C} \thinspace s ) \ne 0 )$
+
+The conclusion is
+
+$$
+\exists a \in s , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_of_finrank
+    {V : Type}
+    [AddCommGroup V]
+    [Module ℂ V]
+    {s : Set V}
+    (h : Module.finrank ℂ (Submodule.span ℂ s) ≠ 0) :
+    ∃ a ∈ s, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitComponentUnique"]
+    m1["Stabiliser"]
+    m2["ConductorBound"]
+    m3["NonemptyTowersLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitaryTransfer.SplitComponentUnique](SplitComponentUnique.lean) · [UnitaryTransfer.Stabiliser](Stabiliser.lean) · [UnitaryTransfer.ConductorBound](ConductorBound.lean) · [RankinSelberg.NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [UnitaryTransfer/ConductorBound](ConductorBound.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) |
 | AllFieldsProofs | 1 | [UnitaryTransfer/Main](Main.lean) → [DefiniteTransfer/LocalComponents](../../../AllFieldsProofs/AdelicLevels/DefiniteTransfer/LocalComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

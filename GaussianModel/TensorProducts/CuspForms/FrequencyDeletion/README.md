@@ -16,11 +16,51 @@ One exit from this directory is [CauchyIdentity](CauchyIdentity.lean), imported 
 
 [FrequencyDeletion/CauchyIdentity](CauchyIdentity.lean) → [CuspForms/FrequencyDeletion](../FrequencyDeletion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CauchyIdentity.lean](CauchyIdentity.lean#L120) at line 120
+## Statement of `equivariant_trunc`
 
-~~~lean
-theorem act_trunc (e : IsWhittakerEquivariant₂ ψ w) (d : Dual O ψ) (eig : ∀ h, act O h w = value α h • w) (A : Lat O K n) :
-~~~
+In this directory, [FrequencyDeletion.CauchyIdentity](CauchyIdentity.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( e : \mathbf{N1}_{2} \thinspace \psi \thinspace w )
+$$
+
+Here $\mathbf{N1}$ denotes `IsWhittakerEquivariant`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \psi \thinspace ( \mathsf{trunc} \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem equivariant_trunc
+    (e : IsWhittakerEquivariant₂ ψ w) :
+    IsWhittakerEquivariant₂ ψ (trunc w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pieri"]
+    m1["CauchyIdentity"]
+    m2["FrequencyDeletion"]
+    m3["NormsToLattices"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Whittaker.Pieri](../../../Ramanujan/BaseChange/Whittaker/Pieri.lean) · [FrequencyDeletion.CauchyIdentity](CauchyIdentity.lean) · [CuspForms.FrequencyDeletion](../FrequencyDeletion.lean) · [Whittaker.NormsToLattices](../../../Ramanujan/BaseChange/Whittaker/NormsToLattices.lean) · [CuspForms.Basic](../Basic.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrequencyDeletion.lean | 1 | [FrequencyDeletion/CauchyIdentity](CauchyIdentity.lean) → [CuspForms/FrequencyDeletion](../FrequencyDeletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

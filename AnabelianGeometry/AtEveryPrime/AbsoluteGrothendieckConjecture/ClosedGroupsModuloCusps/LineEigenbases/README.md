@@ -16,17 +16,50 @@ One exit from this directory is [CyclePolynomialOperators](CyclePolynomialOperat
 
 [LineEigenbases/CyclePolynomialOperators](CyclePolynomialOperators.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclePolynomialOperators.lean](CyclePolynomialOperators.lean#L114) at line 114
+## Statement of `cycle_stability_holds_atEveryPrime`
 
-~~~lean
-theorem cycle_stability_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : Stab_Cut_atEveryPrime p := cycle_stability_of_generation_atEveryPrime p (torsion_point_generation_holds_atEveryPrime p)
-~~~
+In this directory, [LineEigenbases.CyclePolynomialOperators](CyclePolynomialOperators.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneLines.lean](WeightOneLines.lean#L12) at line 12
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem weight_one_line_eigenbasis_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : L1_Cut_atEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Stab_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cycle_stability_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    Stab_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionPointData"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedGroups<br/>ModuloCusps.LineEigenbases.CyclePolynomialOperators"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.LineEigenbases.CyclePolynomialOperators"]
+    m3["ClassTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LineEigenbases.TorsionPointData](TorsionPointData.lean) · [LineEigenbases.CyclePolynomialOperators](CyclePolynomialOperators.lean) · [LineEigenbases.CyclePolynomialOperators](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LineEigenbases/CyclePolynomialOperators.lean) · [ClosedGroupsModuloCusps.ClassTheorems](../ClassTheorems.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassTheorems.lean | 2 | [LineEigenbases/CyclePolynomialOperators](CyclePolynomialOperators.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | NoPole | 1 | [LineEigenbases/TorsionPointData](TorsionPointData.lean) → [NoPole/TorsionPointDivisibility](../NoPole/TorsionPointDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HeckeAction](HeckeAction.lean), imported by [Wa
 
 [RamifiedCharacter/HeckeAction](HeckeAction.lean) → [Forms/StrongForm](../../Definite/WangSpecialCase/Forms/StrongForm.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeAction.lean](HeckeAction.lean#L99) at line 99
+## Statement of `component_apply`
 
-~~~lean
-theorem exists_hecke {U e N} (t : IsTest U e) (support : ∀ g, e (Full.toGc g) ≠ 0 → g ∈ Definite.Tests.silent ⊔ NormOneGroup.level D ∅ 1) (pos : N ≠ 0)
-~~~
+In this directory, [RamifiedCharacter.FunctionalEquationRatio](FunctionalEquationRatio.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hecke.lean](Hecke.lean#L177) at line 177
+- $( a )$
 
-~~~lean
-theorem satake {α} (h : ∀ j, hecke ι j φ = heckeValue (pnorm v) α j • φ) (g) : Satake (fun a => φ.1 (fullUnits (g * gl ι a))) α where
-~~~
+The conclusion is
+
+$$
+\mathsf{component} \thinspace v \thinspace \chi \thinspace a = \mathsf{pull} \thinspace \chi \thinspace ( \mathsf{det} \thinspace ( \mathsf{atPrime} \thinspace v \thinspace a ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem component_apply
+    (a) :
+    component v χ a = pull χ (det (atPrime v a))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProducts"]
+    m1["FunctionalEquationRatio"]
+    m2["Twists"]
+    m3["Main"]
+    m4["Hecke"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RamifiedCharacter.EulerProducts](EulerProducts.lean) · [RamifiedCharacter.FunctionalEquationRatio](FunctionalEquationRatio.lean) · [RamifiedCharacter.Twists](Twists.lean) · [RamifiedCharacter.Main](Main.lean) · [RamifiedCharacter.Hecke](Hecke.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definite | 1 | [RamifiedCharacter/HeckeAction](HeckeAction.lean) → [Forms/StrongForm](../../Definite/WangSpecialCase/Forms/StrongForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

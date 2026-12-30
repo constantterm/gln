@@ -16,17 +16,49 @@ One exit from this directory is [ZetaAlphabetDefs](ZetaAlphabetDefs.lean), impor
 
 [Purity/ZetaAlphabetDefs](ZetaAlphabetDefs.lean) → [ParallelLoci/BlockChoiceDefs](../../ParallelLoci/BlockChoiceDefs.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ZetaAlphabetDefs.lean](ZetaAlphabetDefs.lean#L15) at line 15
+## Statement of `cut_le`
 
-~~~lean
-structure ZetaOperatorFamily where
-~~~
+In this directory, [Purity.Small](Small.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Small.lean](Small.lean#L89) at line 89
+- $( C : \mathsf{Cut} \thinspace n )$
 
-~~~lean
-theorem Has.locus_eq {𝔠 : Cond D.K} (s : 𝔠.Std n b) : ∀ᶠ S in high A, 𝔠.locus 𝔶 S = 𝔠.locus (𝔜.pt a n) S :=
-~~~
+The conclusion is
+
+$$
+C . c + C . k \le n \land C . c^{\prime} + C . k^{\prime} \le n \land C . \mathsf{edge} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_le
+    (C : Cut n) :
+    C.c + C.k ≤ n ∧ C.c' + C.k' ≤ n ∧ C.edge < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clear"]
+    m1["Small"]
+    m2["InitialPoint"]
+    m3["WildCharacters"]
+    m4["GenericDiagonalPoint"]
+    m5["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Purity.Clear](Clear.lean) · [Purity.Small](Small.lean) · [ClearPoints.InitialPoint](ClearPoints/InitialPoint.lean) · [ClearPoints.WildCharacters](ClearPoints/WildCharacters.lean) · [Purity.GenericDiagonalPoint](GenericDiagonalPoint.lean) · [Purity.Induction](Induction.lean)
 
 ## Subdirectories
 
@@ -135,5 +167,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 10 | [Purity/Interior](Interior.lean) → [PatchedComplexes/InductionSteps](../../PatchedComplexes/InductionSteps.lean) |
 | AllFieldsProofs | 7 | [Purity/Constituents](Constituents.lean) → [ParallelPointConditions/BlockGoodPoint](../../../../AllFieldsProofs/EveryField/ParallelPointConditions/BlockGoodPoint.lean) |
 | ParallelLoci | 7 | [Purity/Small](Small.lean) → [ParallelLoci/InductiveData](../../ParallelLoci/InductiveData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

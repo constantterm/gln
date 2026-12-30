@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EigenspaceRank/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `mem_baseChangedBoundaries_zero_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.simplePointSummandProperty_holds : ArtinGalois.Fam.SimplePointSummandProperty := by
-~~~
+In this directory, [EigenspaceRank.IdempotentFixesEigenvectors](IdempotentFixesEigenvectors.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarLocus.lean](ScalarLocus.lean#L37) at line 37
+- $\lbrace x : \mathsf{Fin} \thinspace ( r \thinspace 0 ) \to L \rbrace$
 
-~~~lean
-theorem main {B : Base} {D : Datum B} {c : Coef B} {H : Type} (C : Cx D c H) {R : Type} [CommRing R]
-~~~
+Here $\mathbf{N1}$ denotes `BaseChangedBoundaries`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{2} \thinspace \mathsf{yb} \thinspace d \thinspace 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_baseChangedBoundaries_zero_iff
+    {x : Fin (r 0) → L} :
+    x ∈ BaseChangedBoundaries₂ yb d 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Defs"]
+    m1["IdempotentFixes<br/>Eigenvectors"]
+    m2["QuotientOperators"]
+    m3["RankCount"]
+    m4["TowerBaseChange.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Defs](../Statements/Defs.lean) · [EigenspaceRank.IdempotentFixesEigenvectors](IdempotentFixesEigenvectors.lean) · [EigenspaceRank.QuotientOperators](QuotientOperators.lean) · [EigenspaceRank.RankCount](RankCount.lean) · [TowerBaseChange.Defs](../TowerBaseChange/Defs.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [EigenspaceRank/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

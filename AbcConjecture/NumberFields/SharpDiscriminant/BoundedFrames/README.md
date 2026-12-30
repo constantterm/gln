@@ -16,17 +16,44 @@ One exit from this directory is [ProductFormulas](ProductFormulas.lean), importe
 
 [BoundedFrames/ProductFormulas](ProductFormulas.lean) → [EffectiveDescent/Statements](../EffectiveDescent/Statements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFormulas.lean](ProductFormulas.lean#L152) at line 152
+## Statement of `algMain_iff`
 
-~~~lean
-theorem frameInequalityWith_of {B : ℕ → ℕ} {size₀ : ℕ → ℕ → ℕ} {size₁ size₂ size₃ : ℕ → ℕ} (hB : CalcWith B)
-~~~
+In this directory, [BoundedFrames.ProductFormulas](ProductFormulas.lean#L118) gives the following theorem. Section variables and instances remain in scope.
 
-From [SharpInequality.lean](SharpInequality.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-theorem atSharp_of {kap size G : ℕ → ℕ} {thr : ℕ → ℕ → ℕ} (hV : FrameInequalityWith kap thr) (hF : FramesWithOf size)
-~~~
+$$
+\mathsf{AlgMain} \leftrightarrow \forall s \thinspace n \thinspace k : \mathbb{N} , 0 \lt n \to \exists t : \mathbb{N} , \forall a : \mathbb{N} , \exists \kappa \thinspace E \thinspace k^{\prime} : \mathbb{N} , \mathsf{AlgMainAt} \thinspace s \thinspace n \thinspace k \thinspace t \thinspace a \thinspace \kappa \thinspace E \thinspace k^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algMain_iff :
+    AlgMain ↔ ∀ s n k : ℕ, 0 < n → ∃ t : ℕ, ∀ a : ℕ, ∃ κ E k' : ℕ, AlgMainAt s n k t a κ E k'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExplicitBounds"]
+    m1["ProductFormulas"]
+    m2["Implications"]
+    m3["SharpInequality"]
+    m4["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[UniformInequality.ExplicitBounds](../../UniformInequality/ExplicitBounds.lean) · [BoundedFrames.ProductFormulas](ProductFormulas.lean) · [Statements.Implications](../Statements/Implications.lean) · [BoundedFrames.SharpInequality](SharpInequality.lean) · [EffectiveDescent.Statements](../EffectiveDescent/Statements.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EffectiveDescent | 1 | [BoundedFrames/ProductFormulas](ProductFormulas.lean) → [EffectiveDescent/Statements](../EffectiveDescent/Statements.lean) |
 | ExplicitBounds | 1 | [BoundedFrames/SharpInequality](SharpInequality.lean) → [ExplicitBounds/DescentBounds](../ExplicitBounds/DescentBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

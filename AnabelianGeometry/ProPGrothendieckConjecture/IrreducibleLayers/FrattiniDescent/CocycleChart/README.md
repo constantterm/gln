@@ -16,17 +16,46 @@ One exit from this directory is [UniformCoefficient](UniformCoefficient.lean), i
 
 [CocycleChart/UniformCoefficient](UniformCoefficient.lean) → [Logarithms/Translation](../../../VirtuallySolubleAction/Logarithms/Translation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformCoefficient.lean](UniformCoefficient.lean#L15) at line 15
+## Statement of `y2_one`
 
-~~~lean
-theorem y2_pt {p : ℕ} [Fact p.Prime] {I : Type} [Finite I] (f : MvPowerSeries (I × Bool) ℤ_[p]) (f0 : f ≠ 0) : ∃ g : MvPowerSeries I ℤ_[p], g ≠ 0 ∧ ∀ (ev : MvPowerSeries I ℤ_[p] →+* ℂ_[p]) (ζ ζ' : I → ℂ…
-~~~
+In this directory, [CocycleChart.SecondFoxExpression](SecondFoxExpression.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+Here $\mathbf{N1}$ denotes `unipotentShapeMatrix`.
 
-~~~lean
-theorem y2_of (f2 : ProPGrothendieck.IR.F2) (f3 : ProPGrothendieck.IR.F3) : ProPGrothendieck.IR.Y2 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \chi \thinspace \psi \thinspace v \thinspace c \thinspace 1 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y2_one :
+    unipotentShapeMatrix χ ψ v c 1 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SecondFoxExpression"]
+    m2["Row"]
+    m3["FoxCalculus"]
+    m4["UniformCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [CocycleChart.SecondFoxExpression](SecondFoxExpression.lean) · [SymplecticForm.Row](../../SymplecticForm/Row.lean) · [Cohomology.FoxCalculus](../../SurfaceGroupCase/Cohomology/FoxCalculus.lean) · [CocycleChart.UniformCoefficient](UniformCoefficient.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayer | 1 | [CocycleChart/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [CocycleChart/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
 | VirtuallySolubleAction | 1 | [CocycleChart/UniformCoefficient](UniformCoefficient.lean) → [Logarithms/Translation](../../../VirtuallySolubleAction/Logarithms/Translation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

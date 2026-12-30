@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/ModEl
 
 [CharacterPullback/Main](Main.lean) → [ModEllCongruence/FromTraceKummerResidue](../../LFunctions/ModEllCongruence/FromTraceKummerResidue.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₆`
 
-~~~lean
-theorem pull_of (hg : PadicSections.G.TameCoverOfLine.OpenNormalSubgroupTameQuotient) (hr : PadicSections.G.TameCoverOfLine.RootsMemTameExtension) : SourceGaloisDataForLargePrimes := by
-~~~
+In this directory, [CharacterPullback.InertiaConjugation](InertiaConjugation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L13) at line 13
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_algEquiv_frobenius_pow_on_constants (p : ℕ) [Fact p.Prime] (kk K Om : Type) [Field kk] [Finite kk] [CharP kk p]
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( A : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₆
+    {L : Type}
+    [Field L]
+    (A : ValuationSubring L)
+    (x : L) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["InertiaConjugation"]
+    m2["InertiaLemmas"]
+    m3["KernelLemmas"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [CharacterPullback.InertiaConjugation](InertiaConjugation.lean) · [CharacterPullback.InertiaLemmas](InertiaLemmas.lean) · [CharacterPullback.KernelLemmas](KernelLemmas.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean)
 
 ## Files here
 
@@ -73,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [CharacterPullback/Main](Main.lean) → [ModEllCongruence/FromTraceKummerResidue](../../LFunctions/ModEllCongruence/FromTraceKummerResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

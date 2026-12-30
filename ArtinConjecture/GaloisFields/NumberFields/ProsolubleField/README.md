@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ProsolubleField/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_Gal`
 
-~~~lean
-theorem omega2_holds : ArtinGalois.BNodes5.Omega2 := ArtinGaloisProofs.b1_omega.omega2
-~~~
+In this directory, [ProsolubleField.MaximalAllowedFields](MaximalAllowedFields.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullTopology.lean](KrullTopology.lean#L138) at line 138
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem TotReal_cyc {e : ℕ} (ho : Odd e) {F' F'' : Fld} (hT : TotReal F') (h : CycExt e F' F'') : TotReal F'' := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["MaximalAllowedFields"]
+    m2["DataSlopesBreaks"]
+    m3["GaloisClosure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [ProsolubleField.MaximalAllowedFields](MaximalAllowedFields.lean) · [Families.DataSlopesBreaks](../../Statements/Families/DataSlopesBreaks.lean) · [ProsolubleField.GaloisClosure](GaloisClosure.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [ProsolubleField/BaseFields](BaseFields.lean) → [DatumGalois/CharacterWeights](../../Families/DatumGalois/CharacterWeights.lean) |
 | ClassFieldTheory | 1 | [ProsolubleField/BaseFields](BaseFields.lean) → [PadicHomomorphism/FixedInfinitePlace](../../ClassFieldTheory/PadicHomomorphism/FixedInfinitePlace.lean) |
 | SolubleLayers | 1 | [ProsolubleField/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

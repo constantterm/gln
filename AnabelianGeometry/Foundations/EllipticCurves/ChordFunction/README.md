@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ChordFunction/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `U8_of`
 
-~~~lean
-theorem U8_of (hG : G1) (hL : L1) (hN : N1) : U8 :=
-~~~
+In this directory, [ChordFunction.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( \mathsf{hG} : \mathsf{G1} )$
 
-~~~lean
-def ChordFunctionFactorisation : Prop := ∀ (l f : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ : Type) [NormedCommRing R] [Field Ω] [Field κ]
-~~~
+- $( \mathsf{hL} : \mathsf{L1} )$
+
+- $( \mathsf{hN} : \mathsf{N1} )$
+
+The conclusion is
+
+$$
+\mathsf{U8}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem U8_of
+    (hG : G1)
+    (hL : L1)
+    (hN : N1) :
+    U8
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factorisation"]
+    m1["Main"]
+    m2["Part02"]
+    m3["QuotientByLinearFactor"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ChordFunction.Factorisation](Factorisation.lean) · [ChordFunction.Main](Main.lean) · [RootInDisc.Part02](../../RigidGeometry/RootInDisc/Part02.lean) · [RootInDisc.QuotientByLinearFactor](../../RigidGeometry/RootInDisc/QuotientByLinearFactor.lean) · [CurveModels.Part04](../../Assembly/CurveModels/Part04.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChordFunctionClass | 2 | [ChordFunction/Statement](Statement.lean) → [ChordFunctionClass/Part01](../ChordFunctionClass/Part01.lean) |
 | Assembly | 1 | [ChordFunction/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
 | RigidGeometry | 1 | [ChordFunction/UnitAndRootStatements](UnitAndRootStatements.lean) → [RootInDisc/PowerSeriesNorm](../../RigidGeometry/RootInDisc/PowerSeriesNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [SurfaceSubgroupLift](SurfaceSubgroupLift.lean),
 
 [CrossedHomomorphisms/SurfaceSubgroupLift](SurfaceSubgroupLift.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SurfaceSubgroupLift.lean](SurfaceSubgroupLift.lean#L65) at line 65
+## Statement of `lev_bar_surj`
 
-~~~lean
-theorem modulePresentationSurfaceCase_of_liftPrimePowLinear (hUN : liftPrimePowLinearCongrOne p) (_hR1S : surfaceCoordsBijOnKer p) : modulePresentationSurfaceCase p := by
-~~~
+In this directory, [CrossedHomomorphisms.LevelSubgroup](LevelSubgroup.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelSubgroup.lean](LevelSubgroup.lean#L148) at line 148
+- $( \mathsf{hc} : \mathbf{N1} \thinspace p \thinspace V \thinspace h \thinspace \pi )$
 
-~~~lean
-theorem levelSubgroupIsKernel_holds : levelSubgroupIsKernel p := by
-~~~
+- $( n : \mathbb{N} )$
+
+$$
+( q : \mathbf{N2}_{2} \thinspace p \thinspace h \thinspace n )
+$$
+
+Here $\mathbf{N1}$ denotes `isAbelianizationCoords`, $\mathbf{N2}$ denotes `levelQuotientGroup`.
+
+The conclusion is
+
+$$
+\exists x \in V , \mathsf{levelClass}_{2} \thinspace p \thinspace \pi \thinspace n \thinspace x = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_bar_surj
+    (hc : isAbelianizationCoords p V h π)
+    (n : ℕ)
+    (q : levelQuotientGroup₂ p h n) :
+    ∃ x ∈ V, levelClass₂ p π n x = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LevelSubgroup"]
+    m2["AugmentationIdealSpan"]
+    m3["PowerOnClasses"]
+    m4["IdentityCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CrossedHomomorphisms.Defs](Defs.lean) · [CrossedHomomorphisms.LevelSubgroup](LevelSubgroup.lean) · [CrossedHomomorphisms.AugmentationIdealSpan](AugmentationIdealSpan.lean) · [CrossedHomomorphisms.PowerOnClasses](PowerOnClasses.lean) · [CrossedHomomorphisms.IdentityCoefficient](IdentityCoefficient.lean)
 
 ## Files here
 
@@ -82,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceWeights | 1 | [CrossedHomomorphisms/SurfaceSubgroupLift](SurfaceSubgroupLift.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) |
 | CompleteCurvesLocal | 1 | [CrossedHomomorphisms/SurfaceSystem](SurfaceSystem.lean) → [CompleteCurveRecognition/TheoremsFromClasses](../../CompleteCurvesLocal/CompleteCurveRecognition/TheoremsFromClasses.lean) |
 | FromModuleStatements.lean | 1 | [CrossedHomomorphisms/Main](Main.lean) → [TraceDistribution/FromModuleStatements](../FromModuleStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

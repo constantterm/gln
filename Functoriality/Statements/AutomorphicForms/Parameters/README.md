@@ -16,17 +16,47 @@ One exit from this directory is [TemperedInfinitePlace](TemperedInfinitePlace.le
 
 [Parameters/TemperedInfinitePlace](TemperedInfinitePlace.lean) → [ArchimedeanComponents/Components](../../../../Results/AllFields/ArchimedeanComponents/Components.lean) → [ArchimedeanComponents/Main](../../../../Results/AllFields/ArchimedeanComponents/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TemperedInfinitePlace.lean](TemperedInfinitePlace.lean#L107) at line 107
+## Statement of `sort_ex`
 
-~~~lean
-theorem tTi : TTi := by
-~~~
+In this directory, [Parameters.TransferUniqueness](TransferUniqueness.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L189) at line 189
+- $( r : \mathsf{Fin} \thinspace k \to \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem tLt : TLt := by
-~~~
+The conclusion is
+
+$$
+\exists ( j : \mathsf{Fin} \thinspace ( k + 1 ) ) \thinspace ( \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace k ) ) , r \thinspace \circ \sigma = \mathsf{stdTuple} \thinspace k \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sort_ex
+    (r : Fin k → Fin 2) :
+    ∃ (j : Fin (k + 1)) (σ : Equiv.Perm (Fin k)), r ∘ σ = stdTuple k j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalityStatements"]
+    m1["TransferUniqueness"]
+    m2["FrobeniusEigenvalues"]
+    m3["CuspidalityCriteria"]
+    m4["SatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AutomorphicRepresentations.CuspidalityStatements](../../Statements/AutomorphicRepresentations/CuspidalityStatements.lean) · [Parameters.TransferUniqueness](TransferUniqueness.lean) · [AdjointLift.FrobeniusEigenvalues](../AdjointLift/FrobeniusEigenvalues.lean) · [AutomorphicRepresentations.CuspidalityCriteria](../../Assembly/AutomorphicRepresentations/CuspidalityCriteria.lean) · [CuspidalRepresentations.SatakeParameters](../CuspidalRepresentations/SatakeParameters.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleClasses | 7 | [Parameters/TemperedInfinitePlace](TemperedInfinitePlace.lean) → [MainClauses/Clauses](../../../AdmissibleClasses/MainClauses/Clauses.lean) |
 | ArtinConjecture | 7 | [Parameters/SatakeInductionRestriction](SatakeInductionRestriction.lean) → [InducedConductors/Main](../../../../ArtinConjecture/GaloisFields/LocalFields/InducedConductors/Main.lean) |
 | Assembly | 6 | [Parameters/SatakeInductionRestriction](SatakeInductionRestriction.lean) → [AutomorphicRepresentations/CuspidalityCriteria](../../Assembly/AutomorphicRepresentations/CuspidalityCriteria.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

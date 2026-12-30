@@ -16,17 +16,58 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [AbsoluteGr
 
 [LatticeSliceGrowth/Theorem](Theorem.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L20) at line 20
+## Statement of `mem_slice_zero_of_mem_slice`
 
-~~~lean
-theorem latticePass_holds : LatticePass p :=
-~~~
+In this directory, [LatticeSliceGrowth.PartitionTraceBound](PartitionTraceBound.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartitionTraceBound.lean](PartitionTraceBound.lean#L206) at line 206
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pc1 : SliceOrbitPartitionTrace p := pc1_of normOneAddPowPowSubOne_holds
-~~~
+- $\lbrace y_{0} : \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+- $\lbrace z : \mathsf{Lat} \thinspace p \thinspace \iota \rbrace$
+
+- $( h : z \in \mathsf{SL} \thinspace p \thinspace s \thinspace s^{\prime \prime} \thinspace k \thinspace C_{0} \thinspace m \thinspace y_{0} )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+z \in \mathsf{SL} \thinspace p \thinspace s \thinspace s^{\prime \prime} \thinspace k \thinspace C_{0} \thinspace 0 \thinspace y_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_slice_zero_of_mem_slice
+    {m : ℕ}
+    {y₀ : ℤ_[p]}
+    {z : Lat p ι}
+    (h : z ∈ SL p s s'' k C₀ m y₀) :
+    z ∈ SL p s s'' k C₀ 0 y₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumSplitting"]
+    m1["PartitionTraceBound"]
+    m2["PartitionAndTrace"]
+    m3["PowerNorm"]
+    m4["Theorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeSliceGrowth.LatticeSumSplitting](LatticeSumSplitting.lean) · [LatticeSliceGrowth.PartitionTraceBound](PartitionTraceBound.lean) · [LatticeSliceGrowth.PartitionAndTrace](PartitionAndTrace.lean) · [LatticeSliceGrowth.PowerNorm](PowerNorm.lean) · [LatticeSliceGrowth.Theorem](Theorem.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [LatticeSliceGrowth/Theorem](Theorem.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | OrderOneVanishing | 1 | [LatticeSliceGrowth/Theorem](Theorem.lean) → [OrderOneVanishing/Assembly](../OrderOneVanishing/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

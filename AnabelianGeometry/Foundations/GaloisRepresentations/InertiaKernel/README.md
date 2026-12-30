@@ -16,17 +16,49 @@ One exit from this directory is [TrivialOnInertia](TrivialOnInertia.lean), impor
 
 [InertiaKernel/TrivialOnInertia](TrivialOnInertia.lean) → [LefschetzRationality/WeightedTrace](../../LFunctions/LefschetzRationality/WeightedTrace.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialOnInertia.lean](TrivialOnInertia.lean#L27) at line 27
+## Statement of `entriesNormLePow_zero`
 
-~~~lean
-theorem normalizedRepTrivialOnInertia_holds : NormalizedRepTrivialOnInertia := by
-~~~
+In this directory, [InertiaKernel.CongruenceSubgroups](CongruenceSubgroups.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem normalizedRepTrivialOverTower_holds : NormalizedRepTrivialOverTower :=
-~~~
+Here $\mathbf{N1}$ denotes `EntriesNormLePow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l \thinspace m \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entriesNormLePow_zero
+    (m : ℕ) :
+    EntriesNormLePow l m 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CongruenceSubgroups"]
+    m2["DeterminantAndTrace"]
+    m3["FixedField"]
+    m4["CongruenceContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertiaKernel.Statement](Statement.lean) · [InertiaKernel.CongruenceSubgroups](CongruenceSubgroups.lean) · [DualInvariants.DeterminantAndTrace](../DualInvariants/DeterminantAndTrace.lean) · [FourPuncturedLine.FixedField](../../FundamentalGroups/FourPuncturedLine/FixedField.lean) · [InertiaKernel.CongruenceContinuity](CongruenceContinuity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricTower | 1 | [InertiaKernel/Main](Main.lean) → [GeometricTower/FromPlacesAndOrder](../GeometricTower/FromPlacesAndOrder.lean) |
 | LFunctions | 1 | [InertiaKernel/TrivialOnInertia](TrivialOnInertia.lean) → [LefschetzRationality/WeightedTrace](../../LFunctions/LefschetzRationality/WeightedTrace.lean) |
 | Openness | 1 | [InertiaKernel/CongruenceContinuity](CongruenceContinuity.lean) → [Openness/NormDivisibility](../Openness/NormDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CongruenceLevels](CongruenceLevels.lean), impor
 
 [Variety/CongruenceLevels](CongruenceLevels.lean) → [Holder/LipschitzBumps](../../Descent/Tower/Holder/LipschitzBumps.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceLevels.lean](CongruenceLevels.lean#L29) at line 29
+## Statement of `Scaling.inner_aut`
 
-~~~lean
-theorem G.frequently_fixes : ∃ᶠ α in thin 𝔾, ∃ N n, (G.toLevel N n).Fixes α := fun h => by
-~~~
+In this directory, [Variety.Defs](Defs.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FittingKernelClass.lean](FittingKernelClass.lean#L69) at line 69
+- $( g \thinspace u : G )$
 
-~~~lean
-theorem tendsto_pad_of_peak {I : Type*} {l : Filter I} {ψ : I → Profile G} (f : ∀ᶠ i in l, s.Fits T (ψ i))
-~~~
+The conclusion is
+
+$$
+( \mathsf{inner} \thinspace g ) . \mathsf{aut} \thinspace u = g^{-1} \cdot u \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Scaling.inner_aut
+    (g u : G) :
+    (inner g).aut u = g⁻¹ * u * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polarisation.Defs"]
+    m1["Variety.Defs"]
+    m2["VanishingFamilies"]
+    m3["GenericPoints"]
+    m4["RationalField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Polarisation.Defs](../Polarisation/Defs.lean) · [Variety.Defs](Defs.lean) · [Variety.VanishingFamilies](VanishingFamilies.lean) · [Place.GenericPoints](../../GaussPoints/Place/GenericPoints.lean) · [Frames.RationalField](../../Frames/RationalField.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [Variety/CongruenceLevels](CongruenceLevels.lean) → [Frames/Classes](../../Frames/Classes.lean) |
 | GaussPoints | 2 | [Variety/Defs](Defs.lean) → [Place/GenericPoints](../../GaussPoints/Place/GenericPoints.lean) |
 | Variety.lean | 2 | [Variety/FittingKernelClass](FittingKernelClass.lean) → [Surface/Variety](../Variety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

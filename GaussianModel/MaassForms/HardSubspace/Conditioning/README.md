@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Points/HardSubsp
 
 [Conditioning/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `harmless_step`
 
-~~~lean
-theorem existsModelWithFlag₂ [Nonempty ι] : ExistsModelWithFlag K T D := by
-~~~
+In this directory, [Conditioning.Induction](Induction.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( r : \mathsf{Name} \thinspace \Gamma )$
 
-~~~lean
-class HasFlags : Prop where
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+\forall u , \mathsf{cov} \thinspace ( \omega . X \thinspace r ) \thinspace ( \omega . F . y \thinspace s \thinspace u ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem harmless_step
+    (r : Name Γ)
+    (s) :
+    ∀ u, cov (ω.X r) (ω.F.y s u) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VarianceMaximisation"]
+    m1["Induction"]
+    m2["Subspaces"]
+    m3["ProductSlopes"]
+    m4["OptimalExistence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Conditioning.VarianceMaximisation](VarianceMaximisation.lean) · [Conditioning.Induction](Induction.lean) · [Conditioning.Subspaces](Subspaces.lean) · [Conditioning.ProductSlopes](ProductSlopes.lean) · [Conditioning.OptimalExistence](OptimalExistence.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Conditioning/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Main.lean | 1 | [Conditioning/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
 | Ramanujan | 1 | [Conditioning/Main](Main.lean) → [HardFields/Conditioning](../../../Ramanujan/HardFields/Conditioning.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

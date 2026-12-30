@@ -16,17 +16,45 @@ One exit from this directory is [Bundles](Bundles.lean), imported by [MaassForms
 
 [RiemannRoch/Bundles](Bundles.lean) → [Curve/Sections](../Sections.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bundles.lean](Bundles.lean#L189) at line 189
+## Statement of `exists_above`
 
-~~~lean
-theorem cost_markedH0_sub_mono {M N : Marking Ω G P ι} {E : Divisor G P} (k : v.IsMarking M) (n : v.IsMarking N) (d : v.Div E) (free : ∀ m ∈ M, Disjoint m.1 E)
-~~~
+In this directory, [RiemannRoch.Basic](Basic.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L137) at line 137
+- $( k : F . \mathsf{IsMarking} \thinspace M )$
 
-~~~lean
-theorem Var.markedStep_tens_le (v : C.Var) (k : v.IsMarking M) (n : v.IsMarking N) (l : v.IsMarking L)
-~~~
+The conclusion is
+
+$$
+\exists E , F . \mathsf{Div} \thinspace E \land \forall m \in M , m . 1 \le E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    (k : F.IsMarking M) :
+    ∃ E, F.Div E ∧ ∀ m ∈ M, m.1 ≤ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["GenericPoint"]
+    m3["Multiplication"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RiemannRoch.Defs](Defs.lean) · [RiemannRoch.Basic](Basic.lean) · [RiemannRoch.GenericPoint](GenericPoint.lean) · [RiemannRoch.Multiplication](Multiplication.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sections.lean | 1 | [RiemannRoch/Bundles](Bundles.lean) → [Curve/Sections](../Sections.lean) |
 | Slopes | 1 | [RiemannRoch/Product](Product.lean) → [Slopes/Additivity](../Slopes/Additivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

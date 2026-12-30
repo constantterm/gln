@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwistedUniformWeights/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `isotypicWeightMultiplicity_of_lefschetzTraceEqTwo_atEveryPrime`
 
-~~~lean
-theorem isotypicWeightMultiplicity_of_lefschetzTraceEqTwo_atEveryPrime (hU0 : U0coreAtEveryPrime p) (hT : GaloisSenOperatorTraceEqOneAtEveryPrime p) (hLf : LefschetzTraceEqTwo p) : IsotypicWeightMultipl…
-~~~
+In this directory, [TwistedUniformWeights.Main](Main.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hU0} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hT} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hLf} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `U0coreAtEveryPrime`, $\mathbf{N2}$ denotes `GaloisSenOperatorTraceEqOneAtEveryPrime`, $\mathbf{N3}$ denotes `LefschetzTraceEqTwo`, $\mathbf{N4}$ denotes `IsotypicWeightMultiplicityAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isotypicWeightMultiplicity_of_lefschetzTraceEqTwo_atEveryPrime
+    (hU0 : U0coreAtEveryPrime p)
+    (hT : GaloisSenOperatorTraceEqOneAtEveryPrime p)
+    (hLf : LefschetzTraceEqTwo p) :
+    IsotypicWeightMultiplicityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.TwistedUniformWeights.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.TwistedUniformWeights.Main"]
+    m2["Statement"]
+    m3["SenOperator<br/>SurfaceGroup.Main"]
+    m4["ClosedSurface<br/>Weights.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedUniformWeights.Main](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/TwistedUniformWeights/Main.lean) · [TwistedUniformWeights.Main](Main.lean) · [ClosedSurfaceWeights.Statement](../Statement.lean) · [SenOperatorSurfaceGroup.Main](../../SenOperatorSurfaceGroup/Main.lean) · [ClosedSurfaceWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -48,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [TwistedUniformWeights/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

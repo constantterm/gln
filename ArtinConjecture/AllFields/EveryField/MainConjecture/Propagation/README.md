@@ -16,17 +16,54 @@ One exit from this directory is [Simple](Simple.lean), imported by [EveryField/M
 
 [Propagation/Simple](Simple.lean) → [MainConjecture/Sheet](../Sheet.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Simple.lean](Simple.lean#L53) at line 53
+## Statement of `exists_zetaKernel_eq_of_isNilpotent`
 
-~~~lean
-theorem simple (rel : rel₀ _ n S ≤ RingHom.ker g) (poor : 𝔫.MultiplicitySumUpperBound ⊤ (eig 𝔣 g) ⊥) : Simple 𝔣 𝔫 (RingHom.ker g) := by
-~~~
+In this directory, [Propagation.KatzLowering](KatzLowering.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Standard.lean](Standard.lean#L117) at line 117
+- $( \kappa : X . \mathsf{KroneckerData} \thinspace W )$
 
-~~~lean
-theorem interior (h : Sh.IsRep S P) (u : C →+* L) (ind : ∀ j, ∃ 𝔯 : Ideal R, 𝔯.IsPrime ∧ RingHom.ker (u.comp f) ≤ 𝔯 ∧ 𝔯 ≤ 𝔰 ∧ ∀ i, P.t i ∈ 𝔯 ↔ i ≠ j) :
-~~~
+- $( \mathsf{nil} : \mathsf{IsNilpotent} \thinspace ( p : B ) )$
+
+Here $\mathbf{N1}$ denotes `StageRingComparison`.
+
+The conclusion is
+
+$$
+\exists k : X . \mathsf{KroneckerData} \thinspace B , \mathsf{Zeta} . \mathsf{kernel} \thinspace k \thinspace 1 \thinspace 1 = \mathbf{N1} . \mathsf{ker} \thinspace 1 \thinspace B \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zetaKernel_eq_of_isNilpotent
+    (κ : X.KroneckerData W)
+    (nil : IsNilpotent (p : B)) :
+    ∃ k : X.KroneckerData B, Zeta.kernel k 1 1 = StageRingComparison.ker 1 B κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["KatzLowering"]
+    m2["KatzBoundary"]
+    m3["KatzZero"]
+    m4["Katz"]
+    m5["KatzMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Propagation.Defs](Defs.lean) · [Propagation.KatzLowering](KatzLowering.lean) · [Propagation.KatzBoundary](KatzBoundary.lean) · [Propagation.KatzZero](KatzZero.lean) · [Propagation.Katz](Katz.lean) · [RankOneLetters.KatzMeasure](../../RankInduction/Purity/RankOneLetters/KatzMeasure.lean)
 
 ## Subdirectories
 
@@ -86,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 4 | [Theta/FaceUnit](Theta/FaceUnit.lean) → [FaceUnit/BlockOrder](../../Automorphy/TrivialZeros/FaceUnit/BlockOrder.lean) |
 | Duality | 4 | [Theta/RankOneFactorization](Theta/RankOneFactorization.lean) → [Duality/RankOne](../Duality/RankOne.lean) |
 | Product.lean | 4 | [Propagation/Splitting](Splitting.lean) → [MainConjecture/Product](../Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

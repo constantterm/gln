@@ -16,17 +16,45 @@ One exit from this directory is [TensorFunctions](TensorFunctions.lean), importe
 
 [SurfaceCount/TensorFunctions](TensorFunctions.lean) → [LimitSheaf/PieceSections](../PieceSections.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TensorFunctions.lean](TensorFunctions.lean#L96) at line 96
+## Statement of `exists_pt`
 
-~~~lean
-theorem realDim_tensor (E : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ E] : realDim (tensor R H E) = finrank ℂ E * realDim (⊤ : Submodule R H) := by
-~~~
+In this directory, [SurfaceCount.Lines](Lines.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L85) at line 85
+- $( h : \mathsf{offset} \thinspace \kappa \thinspace w = b )$
 
-~~~lean
-theorem exists_count (q : Pair ι) (a : q.s ≠ 0) (b : q.t ≠ 0) (h : q.f = q.f' → ∃ i j, q.s i * q.t j ≠ q.s j * q.t i) :
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{pt} \thinspace \kappa \thinspace b \thinspace y = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pt
+    (h : offset κ w = b) :
+    ∃ y, pt κ b y = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixtureChain"]
+    m1["Lines"]
+    m2["ClassCoefficients"]
+    m3["LineCodimensionCost"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LimitSheaf.MixtureChain](../MixtureChain.lean) · [SurfaceCount.Lines](Lines.lean) · [SurfaceCount.ClassCoefficients](ClassCoefficients.lean) · [SurfaceCount.LineCodimensionCost](LineCodimensionCost.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BellInequality | 1 | [SurfaceCount/TensorFunctions](TensorFunctions.lean) → [Mixture/DirectSums](../BellInequality/Mixture/DirectSums.lean) |
 | PieceSections.lean | 1 | [SurfaceCount/TensorFunctions](TensorFunctions.lean) → [LimitSheaf/PieceSections](../PieceSections.lean) |
 | PieceSelection | 1 | [SurfaceCount/Main](Main.lean) → [PieceSelection/NearlyFlatFamily](../PieceSelection/NearlyFlatFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

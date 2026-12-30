@@ -16,17 +16,55 @@ One exit from this directory is [JacobianMain](JacobianMain.lean), imported by [
 
 [ThetaSpecialization/JacobianMain](JacobianMain.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacobianMain.lean](JacobianMain.lean#L8) at line 8
+## Statement of `mapDomain_divisor_eq_self`
 
-~~~lean
-theorem jacobianThetaSpecialization_of (hGn : PlaceDivisorTowerClause) (hCr : PlaceDivisorNinthStatement) (hLd : PlaceDivisorFourthStatement) (hQb : Qb) (hJa : CurveWithFormFirstStatement) (hJh : PlaceD…
-~~~
+In this directory, [ThetaSpecialization.DivisorPushforward](DivisorPushforward.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearCombinationMap.lean](LinearCombinationMap.lean#L49) at line 49
+$$
+( \mathsf{rp} : C . \mathsf{CurvePlace}_{2} \to C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem jacobianThetaSpecialization_of_thetaSpecialization (hJ7c : J7c) (hGn : PlaceDivisorTowerClause) (hPv : PlaceDivisorSecondStatement) : J7b := by
-~~~
+- $( D : C . \mathsf{Dv} )$
+
+- $( h : \forall V \in D . \mathsf{support} , \mathsf{rp} \thinspace V = V )$
+
+The conclusion is
+
+$$
+\mathsf{Finsupp} . \mathsf{mapDomain} \thinspace \mathsf{rp} \thinspace D = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapDomain_divisor_eq_self
+    (rp : C.CurvePlace₂ → C.CurvePlace₂)
+    (D : C.Dv)
+    (h : ∀ V ∈ D.support, rp V = V) :
+    Finsupp.mapDomain rp D = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clauses"]
+    m1["DivisorPushforward"]
+    m2["Main"]
+    m3["UniformizerPowers"]
+    m4["FixedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaSpecialization.Clauses](Clauses.lean) · [ThetaSpecialization.DivisorPushforward](DivisorPushforward.lean) · [LaurentExpansion.Main](../LaurentExpansion/Main.lean) · [SupportRationality.UniformizerPowers](../SupportRationality/UniformizerPowers.lean) · [ThetaSpecialization.FixedPlaces](FixedPlaces.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 1 | [ThetaSpecialization/LinearCombinationMap](LinearCombinationMap.lean) → [Correspondences/TrivialSpecialization](../Correspondences/TrivialSpecialization.lean) |
 | GaloisOrbits | 1 | [ThetaSpecialization/LinearCombinationMap](LinearCombinationMap.lean) → [GaloisOrbits/EffectivePartFixed](../GaloisOrbits/EffectivePartFixed.lean) |
 | Parts | 1 | [ThetaSpecialization/LeadingCoefficients](LeadingCoefficients.lean) → [Parts/Part08](../../Parts/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [Part01](Part01.lean), imported by [Assembly/Cus
 
 [Irreducibility/Part01](Part01.lean) → [CuspFormsGLn/Part04](../../Assembly/CuspFormsGLn/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `ad_and_exists_translate_eq_mul`
 
-~~~lean
-theorem howeVectorEigenformProperty_of_lemmas : FiniteCuspDataOfLevel → CuspFormOrthogonalUnlessDual → Howe → DoubleCosetMass.MassLevelChange → DoubleCosetMass.M0 → G0 → G1 → CuspFormsFiniteSupport → Lo…
-~~~
+In this directory, [Irreducibility.EigenformProjection](EigenformProjection.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralLinearity.lean](IntegralLinearity.lean#L69) at line 69
+- $( h : \mathbf{N1} \thinspace N \thinspace \varphi )$
 
-~~~lean
-theorem degreeClassIntegral_linear_combination {n : ℕ} (h : IsCuspFormWithoutCentralCharacter N F) (f : Fin n → Fam ka K k → Om) (c : Fin n → Om) (e : ∀ g, IsAdelicFamily g → φ g = ∑ i, c i * f i g) (d) :
-~~~
+- $( S : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) )$
+
+- $( y : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k )$
+
+- $( \mathsf{h0} : \forall V , V \notin S \to \mathsf{Cong} \thinspace V \thinspace ( N \thinspace V ) \thinspace ( y \thinspace V ) )$
+
+$$
+( \mathsf{h1} : \forall V \in S , \exists a , \forall g , \mathsf{IsAdelicFamily} \thinspace g \to \varphi \thinspace ( g \cdot \mathsf{Pi} . \mathsf{mulSingle} \thinspace V \thinspace ( y \thinspace V ) ) = a \cdot \varphi \thinspace g )
+$$
+
+Here $\mathbf{N1}$ denotes `IsCuspFormWithoutCentralCharacter`.
+
+The conclusion is
+
+$$
+\mathsf{IsAdelicFamily} \thinspace y \land \exists a , \forall g , \mathsf{IsAdelicFamily} \thinspace g \to \varphi \thinspace ( g \cdot y ) = a \cdot \varphi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_and_exists_translate_eq_mul
+    (h : IsCuspFormWithoutCentralCharacter N φ)
+    (S : Finset (P ka K))
+    (y : Fam ka K k)
+    (h0 : ∀ V, V ∉ S → Cong V (N V) (y V))
+    (h1 : ∀ V ∈ S, ∃ a, ∀ g, IsAdelicFamily g → φ (g * Pi.mulSingle V (y V)) = a * φ g) :
+    IsAdelicFamily y ∧ ∃ a, ∀ g, IsAdelicFamily g → φ (g * y) = a * φ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralLinearity"]
+    m1["EigenformProjection"]
+    m2["Part01"]
+    m3["CosetRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Irreducibility.IntegralLinearity](IntegralLinearity.lean) · [Irreducibility.EigenformProjection](EigenformProjection.lean) · [Irreducibility.Part01](Part01.lean) · [HoweVectors.CosetRepresentatives](../HoweVectors/CosetRepresentatives.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [Irreducibility/IntegralLinearity](IntegralLinearity.lean) → [TraceUniqueness/Part03](../../GaloisRepresentations/TraceUniqueness/Part03.lean) |
 | HeckeAlgebras | 1 | [Irreducibility/Part01](Part01.lean) → [Eigenforms/Diagonalization](../../HeckeAlgebras/Eigenforms/Diagonalization.lean) |
 | HoweVectors | 1 | [Irreducibility/EigenformProjection](EigenformProjection.lean) → [HoweVectors/CosetRepresentatives](../HoweVectors/CosetRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

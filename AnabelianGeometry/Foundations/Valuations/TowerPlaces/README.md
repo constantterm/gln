@@ -16,17 +16,47 @@ One exit from this directory is [ValuationExtension](ValuationExtension.lean), i
 
 [TowerPlaces/ValuationExtension](ValuationExtension.lean) → [DivisorPushforward/FibreSum](../../EllipticCurves/DivisorPushforward/FibreSum.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationExtension.lean](ValuationExtension.lean#L47) at line 47
+## Statement of `exists_valuationSubring_const_mem_comap_eq`
 
-~~~lean
-theorem map_mem_iff_of_comap_eq {F E : Type} [Field F] [Field E] (φ : F →+* E) {P : ValuationSubring F}
-~~~
+In this directory, [TowerPlaces.PlaceOverConstantPoint](PlaceOverConstantPoint.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingElement.lean](SeparatingElement.lean#L12) at line 12
+- $( \mathsf{hres} : \forall v \in V , \exists c : k , V . \mathsf{valuation} \thinspace ( v - \kappa \thinspace c ) \lt 1 )$
 
-~~~lean
-theorem exists_separating_transcendental₂ {k L : Type} [Field k] [Field L] [Algebra k L] [IsAlgClosed k]
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists B : \mathbf{N1} \thinspace M , ( \forall a , \alpha \thinspace a \in B ) \land B . \mathsf{comap} \thinspace \mathsf{io} = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_const_mem_comap_eq
+    (hres : ∀ v ∈ V, ∃ c : k, V.valuation (v - κ c) < 1) :
+    ∃ B : ValuationSubring M, (∀ a, α a ∈ B) ∧ B.comap io = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueRepresentation"]
+    m1["PlaceOverConstantPoint"]
+    m2["Main"]
+    m3["PlacesExist"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TowerPlaces.ResidueRepresentation](ResidueRepresentation.lean) · [TowerPlaces.PlaceOverConstantPoint](PlaceOverConstantPoint.lean) · [TowerPlaces.Main](Main.lean) · [TowerReductionResidue.PlacesExist](../../FundamentalGroups/TowerReductionResidue/PlacesExist.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [TowerPlaces/ValuationExtension](ValuationExtension.lean) → [SpectralSide/SatakeAtPlace](../../TraceFormula/SpectralSide/SatakeAtPlace.lean) |
 | AbelianLayerFibre | 1 | [TowerPlaces/ValuationExtension](ValuationExtension.lean) → [AbelianLayerFibre/FibreIndex](../AbelianLayerFibre/FibreIndex.lean) |
 | Assembly | 1 | [TowerPlaces/Main](Main.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

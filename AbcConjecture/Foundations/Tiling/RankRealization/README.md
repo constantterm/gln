@@ -16,17 +16,48 @@ One exit from this directory is [Finite](Finite.lean), imported by [Foundations/
 
 [RankRealization/Finite](Finite.lean) → [Tiling/Realization](../Realization.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finite.lean](Finite.lean#L118) at line 118
+## Statement of `base_le_full`
 
-~~~lean
-theorem exists_windowRealization_finite : Nonempty (LengthRealization r) := by
-~~~
+In this directory, [RankRealization.SylvesterRank](SylvesterRank.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ultraproduct.lean](Ultraproduct.lean#L110) at line 110
+- $( \tau : \iota \to \mathsf{Pres} \thinspace C \thinspace R )$
 
-~~~lean
-theorem windowRealization_of_finite (h : ∀ (s : Finset C) (t : Finset R), Nonempty (LengthRealization (r.pull (incl s) (incl t)))) :
-~~~
+- $( t : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{base} \thinspace r \thinspace \tau \le \mathsf{full} \thinspace r \thinspace \tau \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_le_full
+    (τ : ι → Pres C R)
+    (t : Matrix κ ι ℚ) :
+    base r τ ≤ full r τ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Submodularity"]
+    m1["SylvesterRank"]
+    m2["Finite"]
+    m3["Realization"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankRealization.Submodularity](Submodularity.lean) · [RankRealization.SylvesterRank](SylvesterRank.lean) · [RankRealization.Finite](Finite.lean) · [Tiling.Realization](../Realization.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Realization.lean | 2 | [RankRealization/Finite](Finite.lean) → [Tiling/Realization](../Realization.lean) |
 | ScaleFree | 1 | [RankRealization/ColumnSums](ColumnSums.lean) → [ScaleFree/PencilImages](../ScaleFree/PencilImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

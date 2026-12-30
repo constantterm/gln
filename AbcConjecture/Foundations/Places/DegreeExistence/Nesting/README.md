@@ -16,17 +16,45 @@ One exit from this directory is [GatingRule](GatingRule.lean), imported by [Plac
 
 [Nesting/GatingRule](GatingRule.lean) → [DegreeExistence/Nesting](../Nesting.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GatingRule.lean](GatingRule.lean#L194) at line 194
+## Statement of `mem_bot`
 
-~~~lean
-theorem gate {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
-~~~
+In this directory, [Nesting.Basic](Basic.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NestingRule.lean](NestingRule.lean#L123) at line 123
+- $\lbrace x : \iota \to M . W \rbrace$
 
-~~~lean
-theorem nest {T : A.M.Sub κ} {a' : κ → ℝ} {c' : κ → ℕ} {X' y'} (h' : A.Closes κ T a' c' X' y')
-~~~
+The conclusion is
+
+$$
+x \in ( \bot : M . \mathsf{Sub} \thinspace \iota ) . 1 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {x : ι → M.W} :
+    x ∈ (⊥ : M.Sub ι).1 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Runs"]
+    m1["Basic"]
+    m2["NestingRule"]
+    m3["GatingRule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DegreeExistence.Runs](../Runs.lean) · [Nesting.Basic](Basic.lean) · [Nesting.NestingRule](NestingRule.lean) · [Nesting.GatingRule](GatingRule.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nesting.lean | 2 | [Nesting/GatingRule](GatingRule.lean) → [DegreeExistence/Nesting](../Nesting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

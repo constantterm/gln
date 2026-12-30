@@ -16,17 +16,50 @@ One exit from this directory is [PrescribedSplitting/RealCyclotomicField](Prescr
 
 [PrescribedSplitting/RealCyclotomicField](PrescribedSplitting/RealCyclotomicField.lean) → [Assembly/VaryingPrime](../../AllFields/EveryField/Assembly/VaryingPrime.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PrescribedSplitting/RealCyclotomicField.lean](PrescribedSplitting/RealCyclotomicField.lean#L53) at line 53
+## Statement of `mem_iff_fix`
 
-~~~lean
-theorem tr {x : AlgebraicClosure ℚ} {m : ℕ} (hm : 0 < m) (hx : x ^ m = 1) :
-~~~
+In this subtree, [DihedralField.CyclicExtension](DihedralField/CyclicExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrescribedSplitting/Main.lean](PrescribedSplitting/Main.lean#L7) at line 7
+- $( L : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.EL.prescribed_splitting_fields_holds : ArtinGalois.EL.PrescribedLocalFields := by
-~~~
+- $( x : \mathsf{Qb} )$
+
+The conclusion is
+
+$$
+x \in L \leftrightarrow \forall h \in \mathsf{Gal} \thinspace L , h \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_fix
+    (L : Fld)
+    (x : Qb) :
+    x ∈ L ↔ ∀ h ∈ Gal L, h x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cosets"]
+    m1["CyclicExtension"]
+    m2["Decomposition<br/>OnSquareRoots"]
+    m3["FrobeniusSquares"]
+    m4["CyclicChain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DihedralField.Cosets](DihedralField/Cosets.lean) · [DihedralField.CyclicExtension](DihedralField/CyclicExtension.lean) · [DihedralField.DecompositionOnSquareRoots](DihedralField/DecompositionOnSquareRoots.lean) · [DihedralField.FrobeniusSquares](DihedralField/FrobeniusSquares.lean) · [LinkSpecialisation.CyclicChain](../Families/LinkSpecialisation/CyclicChain.lean)
 
 ## Subdirectories
 
@@ -73,5 +106,3 @@ theorem ArtinGalois.EL.prescribed_splitting_fields_holds : ArtinGalois.EL.Prescr
 | Families | 16 | [AuxiliaryData/ResidueExtensionProperties](AuxiliaryData/ResidueExtensionProperties.lean) → [DatumExistence/Main](../Families/DatumExistence/Main.lean) |
 | AutomorphicForms | 11 | [AuxiliaryData/QuadraticFieldsExistence](AuxiliaryData/QuadraticFieldsExistence.lean) → [WeakBaseChange/SatakeData](../AutomorphicForms/WeakBaseChange/SatakeData.lean) |
 | Assembly | 10 | [AuxiliaryData/BaseFieldProperties](AuxiliaryData/BaseFieldProperties.lean) → [PartnerRepresentation/Properties](../Assembly/PartnerRepresentation/Properties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ConjugatorsNearOne](ConjugatorsNearOne.lean), i
 
 [VertexGroupAction/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugatorsNearOne.lean](ConjugatorsNearOne.lean#L31) at line 31
+## Statement of `stab_main_atEveryPrime`
 
-~~~lean
-theorem cyclotomicActionWeightOne_holds_atEveryPrime : CyclotomicActionWeightOne₂AtEveryPrime p := by
-~~~
+In this directory, [VertexGroupAction.ConjugatorsNearOne](ConjugatorsNearOne.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConstantExponent.lean](ConstantExponent.lean#L75) at line 75
+Here $\mathbf{N1}$ denotes `StabilityStepAtEveryPrime`.
 
-~~~lean
-theorem edgeGroupsCyclotomicAction_holds_atEveryPrime : EdgeGroupsCyclotomicActionAtEveryPrime p := edgeGroupsCyclotomicAction_of_existsNormalisingSection_atEveryPrime p (sec_main_atEveryPrime p) (verte…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_main_atEveryPrime :
+    StabilityStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPTrees.VertexGroupAction.ConjugatorsNearOne"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPTrees.VertexGroupAction.ConjugatorsNearOne"]
+    m2["TreeStatements"]
+    m3["ClassPreservation<br/>Statements"]
+    m4["Reduction"]
+    m5["InertiaReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VertexGroupAction.ConjugatorsNearOne](../../../../AbsoluteGrothendieckConjecture/ProPTrees/VertexGroupAction/ConjugatorsNearOne.lean) · [VertexGroupAction.ConjugatorsNearOne](ConjugatorsNearOne.lean) · [ProPTrees.TreeStatements](../TreeStatements.lean) · [ProPTrees.ClassPreservationStatements](../ClassPreservationStatements.lean) · [Assembly.Reduction](../Assembly/Reduction.lean) · [ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [VertexGroupAction/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | ClosedSurfaceGroups | 1 | [VertexGroupAction/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [ClosedSurfaceGroups/InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) |
 | TowersAndLogarithmicForms | 1 | [VertexGroupAction/ConjugatorsNearOne](ConjugatorsNearOne.lean) → [Reduction/Lemmas](../../TowersAndLogarithmicForms/Reduction/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

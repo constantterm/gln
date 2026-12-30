@@ -16,17 +16,57 @@ One exit from this directory is [Statements](Statements.lean), imported by [Fund
 
 [CompatibleCharacters/Statements](Statements.lean) → [ValueComparison/Statement](../../FundamentalGroups/ValueComparison/Statement.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L10) at line 10
+## Statement of `exists_pow_mem_of_isOpen_subgroup`
 
-~~~lean
-def IsCompatibleGeometricCharSystem (p l : ℕ) (U : Subgroup (GK K)) (Xi : ℕ → GK K → Cl K) : Prop :=
-~~~
+In this directory, [CompatibleCharacters.PowerInOpenSubgroup](PowerInOpenSubgroup.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstClauseFromFrobenius.lean](FirstClauseFromFrobenius.lean#L18) at line 18
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem equivariantCharSystemTrivial_of_kummerPicard (hB : KummerPicardCorrespondence) (hb : CharSystemRestrictionInjective) (hFr : FrobeniusFixingFiniteExtension) : EquivariantCharSystemTrivial := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( U^{\prime} : \mathsf{Subgroup} \thinspace ( \mathsf{GK} \thinspace K ) )$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U^{\prime} : \mathsf{Set} \thinspace ( \mathsf{GK} \thinspace K ) ) )$
+
+- $( g : \mathsf{GK} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , 1 \le N \land g^{N} \in U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pow_mem_of_isOpen_subgroup
+    {K : Type}
+    [Field K]
+    (U' : Subgroup (GK K))
+    (hU : IsOpen (U' : Set (GK K)))
+    (g : GK K) :
+    ∃ N : ℕ, 1 ≤ N ∧ g ^ N ∈ U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["PowerInOpenSubgroup"]
+    m2["GeometricPowers"]
+    m3["CompositumStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [CompatibleCharacters.PowerInOpenSubgroup](PowerInOpenSubgroup.lean) · [CompatibleCharacters.GeometricPowers](GeometricPowers.lean) · [ConstantFieldExtension.CompositumStatements](../../FieldTheory/ConstantFieldExtension/CompositumStatements.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 3 | [CompatibleCharacters/ThirdClause](ThirdClause.lean) → [KummerDatum/Normalization](../../GaloisCohomology/KummerDatum/Normalization.lean) |
 | Curves | 2 | [CompatibleCharacters/Statements](Statements.lean) → [KummerPicardTorsion/Statement](../../Curves/KummerPicardTorsion/Statement.lean) |
 | KummerCharacters | 1 | [CompatibleCharacters/FirstClauseFromFrobenius](FirstClauseFromFrobenius.lean) → [KummerCharacters/Frobenius](../KummerCharacters/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

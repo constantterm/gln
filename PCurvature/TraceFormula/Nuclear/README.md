@@ -16,17 +16,50 @@ One exit from this directory is [Formal](Formal.lean), imported by [Units/Eigenv
 
 [Nuclear/Formal](Formal.lean) → [Eigenvalues/OverconvergentOrbit](../../Units/Eigenvalues/OverconvergentOrbit.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Formal.lean](Formal.lean#L97) at line 97
+## Statement of `vec_mem_rows`
 
-~~~lean
-theorem IsFrobenius.dwork_nabla (h : IsFrobenius S Q g) (f : ι → K⟦X⟧) :
-~~~
+In this directory, [Nuclear.Compress](Compress.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L35) at line 35
+- $( \mathsf{hq} : \mathsf{Unital} \thinspace q )$
 
-~~~lean
-theorem IsCrystal.lefschetz [IsAlgClosed K] (h : IsCrystal S Q g) {κ₀ κ₁ : Type*} [Fintype κ₀] [Fintype κ₁] {v₀ v₁} {B₀ : Matrix κ₀ κ₀ K}
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{vec} \thinspace q \thinspace n \thinspace a \in \mathsf{rows} \thinspace q \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_mem_rows
+    (hq : Unital q)
+    (a) :
+    vec q n a ∈ rows q ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Euler"]
+    m1["Compress"]
+    m2["Extend"]
+    m3["Dwork.Main"]
+    m4["Nuclear.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Nuclear.Euler](Euler.lean) · [Nuclear.Compress](Compress.lean) · [Nuclear.Extend](Extend.lean) · [Dwork.Main](../Dwork/Main.lean) · [Nuclear.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FrobeniusPowers | 2 | [Nuclear/Main](Main.lean) → [FrobeniusPowers/Main](../FrobeniusPowers/Main.lean) |
 | Units | 1 | [Nuclear/Formal](Formal.lean) → [Eigenvalues/OverconvergentOrbit](../../Units/Eigenvalues/OverconvergentOrbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

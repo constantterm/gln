@@ -16,17 +16,45 @@ One exit from this directory is [ConstantFieldCardinality](ConstantFieldCardinal
 
 [FrobeniusLifts/ConstantFieldCardinality](ConstantFieldCardinality.lean) → [AffineModels/Part01](../AffineModels/Part01.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantFieldCardinality.lean](ConstantFieldCardinality.lean#L27) at line 27
+## Statement of `exists_frobenius_mem_open_subgroup`
 
-~~~lean
-theorem card_fixed_constants_eq_card [Finite k] [Algebra k K] [Algebra K Ω] [Normal K Ω] (h : algebraicClosure k K = ⊥) :
-~~~
+In this subtree, [StableSubspace.CharacterTwist](StableSubspace/CharacterTwist.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusLift/Main.lean](FrobeniusLift/Main.lean#L67) at line 67
+- $( o : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace E ) )$
 
-~~~lean
-theorem kf_holds : FrobeniusElementsStatement := by
-~~~
+The conclusion is
+
+$$
+\exists ( x : U ) \thinspace ( q : \mathbb{R} ) , ( x . 1 , q ) \in W . \mathsf{Ph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frobenius_mem_open_subgroup
+    (o : IsOpen (U : Set E)) :
+    ∃ (x : U) (q : ℝ), (x.1, q) ∈ W.Ph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomomorphismExtension"]
+    m1["CharacterTwist"]
+    m2["StableSubspace.Main"]
+    m3["Assembly.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StableSubspace.HomomorphismExtension](StableSubspace/HomomorphismExtension.lean) · [StableSubspace.CharacterTwist](StableSubspace/CharacterTwist.lean) · [StableSubspace.Main](StableSubspace/Main.lean) · [Assembly.Main](../UnipotentPart/Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineModels | 3 | [FrobeniusLifts/ConstantFieldCardinality](ConstantFieldCardinality.lean) → [AffineModels/Part01](../AffineModels/Part01.lean) |
 | Assembly | 1 | [FrobeniusLifts/ConstantFieldCardinality](ConstantFieldCardinality.lean) → [Assembly/Lemmas](../Assembly/Lemmas.lean) |
 | Curves | 1 | [FrobeniusLift/Main](FrobeniusLift/Main.lean) → [Part19/Part48](../../Curves/LemmasTwentyThree/Part19/Part48.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

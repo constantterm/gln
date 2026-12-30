@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Inf
 
 [GaussianPrimes/Main](Main.lean) → [InfinitePlace/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `half_inv`
 
-~~~lean
-theorem Stage.exists_gauss (S : Stage L Z) : ∃ (d : ℕ) (π : Z →ₜ* Matrix.unitaryGroup (Fin d) ℂ), (∀ t, π (Z.real t) = 1) ∧
-~~~
+In this directory, [GaussianPrimes.DihedralSplitting](DihedralSplitting.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EllipticRepresentation.lean](EllipticRepresentation.lean#L60) at line 60
+- $( z )$
 
-~~~lean
-theorem exists_elliptic {W : WeierstrassCurve ℤ} (n : W.Δ ≠ 0) : ∃ π : Z →ₜ* Matrix.unitaryGroup (Fin 2) ℂ, (∀ t, π (Z.real t) = 1) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{half} \thinspace \pi \thinspace j \thinspace z^{-1} = \mathsf{conj} \thinspace ( \mathsf{half} \thinspace \pi \thinspace j \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_inv
+    (z) :
+    half π j z⁻¹ = conj (half π j z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DihedralSplitting"]
+    m1["GaussianPrimes.Main"]
+    m2["InfinitePlace.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GaussianPrimes.DihedralSplitting](DihedralSplitting.lean) · [GaussianPrimes.Main](Main.lean) · [InfinitePlace.Main](../Main.lean)
 
 ## Files here
 
@@ -64,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GaussianPrimes/Main](Main.lean) → [Purity/AllPrimes](../../Assembly/Purity/AllPrimes.lean) |
 | Converse | 2 | [GaussianPrimes/EllipticRepresentation](EllipticRepresentation.lean) → [Systems/Exponents](../../Converse/Systems/Exponents.lean) |
 | Main.lean | 1 | [GaussianPrimes/Main](Main.lean) → [InfinitePlace/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

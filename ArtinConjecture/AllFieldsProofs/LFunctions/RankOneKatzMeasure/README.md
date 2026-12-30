@@ -16,17 +16,48 @@ One exit from this directory is [UniversalCharacterTheorem](UniversalCharacterTh
 
 [RankOneKatzMeasure/UniversalCharacterTheorem](UniversalCharacterTheorem.lean) → [KatzMeasure/Hypotheses](../../../AllFields/Complexes/ZetaOperator/KatzMeasure/Hypotheses.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalCharacterTheorem.lean](UniversalCharacterTheorem.lean#L13) at line 13
+## Statement of `hasKatz_iff`
 
-~~~lean
-theorem universalCharacterTheorem_of_rankOneKatzMeasure {p : ℕ} [Fact p.Prime] (B : ArtinSoluble.Z.Base p) (h : B.IsStd) (z : RankOneKatzMeasure B) : ArtinSoluble.C.KatzTypeMainConjecture B :=
-~~~
+In this directory, [RankOneKatzMeasure.SequenceLimits](SequenceLimits.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialSequence.lean](TrivialSequence.lean#L67) at line 67
+- $( \mathsf{hf} : \mathsf{IsLimFn} \thinspace S \thinspace f )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.C.trivNorm_holds : ArtinAllFieldsProofs.C.TrivNorm := by
-~~~
+- $\lbrace z \rbrace$
+
+The conclusion is
+
+$$
+B . \mathsf{HasKatz} \thinspace \mathsf{star} \thinspace \pi \thinspace S \thinspace f \thinspace z \leftrightarrow z = B . \mathsf{lim} \thinspace \mathsf{star} \thinspace \pi \thinspace S \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasKatz_iff
+    (hf : IsLimFn S f)
+    {z} :
+    B.HasKatz star π S f z ↔ z = B.lim star π S f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["SequenceLimits"]
+    m2["KatzMeasures"]
+    m3["TrivialSequence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankOneKatzMeasure.Lemmas](Lemmas.lean) · [RankOneKatzMeasure.SequenceLimits](SequenceLimits.lean) · [CharacterMainConjecture.KatzMeasures](../../../SolubleLayers/CharacterMainConjecture/KatzMeasures.lean) · [RankOneKatzMeasure.TrivialSequence](TrivialSequence.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [RankOneKatzMeasure/UniversalCharacterTheorem](UniversalCharacterTheorem.lean) → [KatzMeasure/Hypotheses](../../../AllFields/Complexes/ZetaOperator/KatzMeasure/Hypotheses.lean) |
 | KatzSpecialisation | 1 | [RankOneKatzMeasure/Statement](Statement.lean) → [KatzSpecialisation/Main](../KatzSpecialisation/Main.lean) |
 | Statements | 1 | [RankOneKatzMeasure/Defs](Defs.lean) → [KatzMeasureRankOne/Properties](../../Statements/KatzMeasureRankOne/Properties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

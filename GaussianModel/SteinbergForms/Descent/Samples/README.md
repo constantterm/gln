@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Classes/
 
 [Samples/Main](Main.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `mem_row`
 
-~~~lean
-theorem Transports.samples (T : Transports e) : Samples e := fun d N => by
-~~~
+In this directory, [Samples.FactorOperations](FactorOperations.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $\lbrace k \rbrace$
 
-~~~lean
-structure Sampling (X : Input e ((Fin h × Fin s) × Fin n) α d δ) (B ε η : ℝ) where
-~~~
+The conclusion is
+
+$$
+k \in \mathsf{row} \thinspace i \thinspace S \leftrightarrow ( i , k ) \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_row
+    {k} :
+    k ∈ row i S ↔ (i, k) ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleModuleCube"]
+    m1["FactorOperations"]
+    m2["Kunneth"]
+    m3["Product"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Samples.SimpleModuleCube](SimpleModuleCube.lean) · [Samples.FactorOperations](FactorOperations.lean) · [Samples.Kunneth](Kunneth.lean) · [Samples.Product](Product.lean)
 
 ## Files here
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Classes | 1 | [Samples/Main](Main.lean) → [Classes/WildGenericLimit](../Classes/WildGenericLimit.lean) |
 | Langton.lean | 1 | [Samples/Defs](Defs.lean) → [Descent/Langton](../Langton.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

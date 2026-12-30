@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [LocalConverse/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `deg_mul`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nLocConv_holds : ArtinGalois.ComparisonReductions.NLocConv := by
-~~~
+In this directory, [LocalConverse.IrreducibleTensorInvariants](IrreducibleTensorInvariants.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleTensorInvariants.lean](IrreducibleTensorInvariants.lean#L134) at line 134
+- $( a \thinspace b : x . W )$
 
-~~~lean
-theorem dual_inv {V : WD x n} {W : WD x m} {U Ud : WD x l} (hV : V.Irr) (hm : m < n) (h : V.IsTensorProductWD W U)
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( a \cdot b ) = \mathsf{deg} \thinspace a + \mathsf{deg} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mul
+    (a b : x.W) :
+    deg (a * b) = deg a + deg b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerOrthogonality"]
+    m1["Irreducible<br/>TensorInvariants"]
+    m2["Main"]
+    m3["GaloisSide"]
+    m4["InertiaInvariantsOfSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalConstants.BrauerOrthogonality](../../Statements/LocalConstants/BrauerOrthogonality.lean) · [LocalConverse.IrreducibleTensorInvariants](IrreducibleTensorInvariants.lean) · [LocalConverse.Main](Main.lean) · [EpsilonFactors.GaloisSide](../EpsilonFactors/GaloisSide.lean) · [BaseChangeGL2.InertiaInvariantsOfSums](../../AutomorphicForms/BaseChangeGL2/InertiaInvariantsOfSums.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [LocalConverse/IrreducibleTensorInvariants](IrreducibleTensorInvariants.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../../AutomorphicForms/BaseChangeGL2/InertiaInvariantsOfSums.lean) |
 | EpsilonFactors | 1 | [LocalConverse/IrreducibleTensorInvariants](IrreducibleTensorInvariants.lean) → [EpsilonFactors/GaloisSide](../EpsilonFactors/GaloisSide.lean) |
 | GaloisRepresentations | 1 | [LocalConverse/Main](Main.lean) → [ConductorBounds/CongruenceElements](../../GaloisRepresentations/ConductorBounds/CongruenceElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

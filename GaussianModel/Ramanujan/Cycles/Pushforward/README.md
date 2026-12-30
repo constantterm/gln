@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Cycles/BlowUp/
 
 [Pushforward/Basic](Basic.lean) → [BlowUp/ProjectiveBundle](../BlowUp/ProjectiveBundle.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L111) at line 111
+## Statement of `exists_of_le`
 
-~~~lean
-theorem map_below (s : C.Z ⊆ X.zeros (RingHom.ker f.ring)) : (D.below ρ j).map f.push = C.below ρ j := by
-~~~
+In this directory, [Pushforward.ClosedImmersion](ClosedImmersion.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivedComparison.lean](DerivedComparison.lean#L56) at line 56
+- $( l : f . \mathsf{pt} \thinspace y \le x )$
 
-~~~lean
-theorem IsExact.like_tor (h : IsExact Φ) (h' : IsExact Ψ) {T' : X'.RightExact Y'} (θ : Φ ⋙ T.1 ⟶ T'.1 ⋙ Ψ) (o : ∀ V, Y.IsoOn U (θ.app V).hom)
-~~~
+The conclusion is
+
+$$
+\exists z , y \le z \land f . \mathsf{pt} \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_le
+    (l : f.pt y ≤ x) :
+    ∃ z, y ≤ z ∧ f.pt z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["ClosedImmersion"]
+    m2["Support"]
+    m3["RestrictScalars"]
+    m4["CartierDivisor"]
+    m5["Smoothness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.Constructions](../../Variety/Constructions.lean) · [Pushforward.ClosedImmersion](ClosedImmersion.lean) · [Points.Support](../../Variety/Points/Support.lean) · [Pushforward.RestrictScalars](RestrictScalars.lean) · [Pushforward.CartierDivisor](CartierDivisor.lean) · [Frames.Smoothness](../../GramIntersectionMatrix/Frames/Smoothness.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowUp | 2 | [Pushforward/Basic](Basic.lean) → [BlowUp/ProjectiveBundle](../BlowUp/ProjectiveBundle.lean) |
 | HodgeSign | 2 | [Pushforward/Gysin](Gysin.lean) → [HodgeSign/StringDatum](../../HodgeSign/StringDatum.lean) |
 | Degree | 1 | [Pushforward/Basic](Basic.lean) → [Degree/DirectImage](../Degree/DirectImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

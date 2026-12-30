@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [Assembly/LocalTh
 
 [ArchimedeanTestFunction/Defs](Defs.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `Lm_GL`
 
-~~~lean
-def IsInPrincipalSeries (l : Fin N → ℤ) (v : Matrix (Fin N) (Fin N) ℂ → ℂ) : Prop :=
-~~~
+In a related module on the import path, [OrbitDecay.RightDerivativeWords](../OrbitDecay/RightDerivativeWords.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralConvolution.lean](CentralConvolution.lean#L9) at line 9
+$$
+\lbrace g : \mathbf{N1}_{2} \thinspace N \rbrace
+$$
 
-~~~lean
-def TestGL {N : ℕ} (h : Matrix (Fin N) (Fin N) ℂ → ℂ) : Prop :=
-~~~
+- $( \mathsf{hg} : \mathsf{IsUnit} \thinspace g . \mathsf{det} )$
+
+Here $\mathbf{N1}$ denotes `ComplexMatrixSpace`, $\mathbf{N2}$ denotes `OrthogonalLeftMulMap`.
+
+The conclusion is
+
+$$
+\forall o , \forall M \in \mathsf{GLs} \thinspace N , \mathbf{N2} \thinspace g \thinspace o \thinspace M \in \mathsf{GLs} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lm_GL
+    {g : ComplexMatrixSpace₂ N}
+    (hg : IsUnit g.det) :
+    ∀ o, ∀ M ∈ GLs N, OrthogonalLeftMulMap g o M ∈ GLs N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativesDecay"]
+    m1["RightDerivativeWords"]
+    m2["WhittakerNonvanishing<br/>Conclusion"]
+    m3["UnitaryAveraging"]
+    m4["ParametricDerivative"]
+    m5["TestFunctionAverage"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[ArchimedeanTestFunction.DerivativesDecay](DerivativesDecay.lean) · [OrbitDecay.RightDerivativeWords](../OrbitDecay/RightDerivativeWords.lean) · [ArchimedeanTestFunction.WhittakerNonvanishingConclusion](WhittakerNonvanishingConclusion.lean) · [ArchimedeanTestFunction.UnitaryAveraging](UnitaryAveraging.lean) · [OrbitDecay.ParametricDerivative](../OrbitDecay/ParametricDerivative.lean) · [UnitaryAverages.TestFunctionAverage](../UnitaryAverages/TestFunctionAverage.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrthogonalIntegrals | 4 | [ArchimedeanTestFunction/PositivityInjectivity](PositivityInjectivity.lean) → [OrthogonalIntegrals/NormalisedSection](../OrthogonalIntegrals/NormalisedSection.lean) |
 | UnitaryAverages | 4 | [ArchimedeanTestFunction/AveragedVector](AveragedVector.lean) → [UnitaryAverages/PrincipalSeriesAverage](../UnitaryAverages/PrincipalSeriesAverage.lean) |
 | WhittakerInjectivity | 3 | [ArchimedeanTestFunction/PositivityInjectivity](PositivityInjectivity.lean) → [WhittakerInjectivity/FourierInjectivity](../WhittakerInjectivity/FourierInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

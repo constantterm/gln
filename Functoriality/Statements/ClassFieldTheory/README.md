@@ -16,11 +16,52 @@ One exit from this directory is [HeckeCharacters/FiniteOrderReciprocity](HeckeCh
 
 [HeckeCharacters/FiniteOrderReciprocity](HeckeCharacters/FiniteOrderReciprocity.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeCharacters/FiniteOrderReciprocity.lean](HeckeCharacters/FiniteOrderReciprocity.lean#L472) at line 472
+## Statement of `cuspForm_gl1_mul`
 
-~~~lean
-theorem rk1 : RankOneAlmostUnramified := by
-~~~
+In this subtree, [HeckeCharacters.FiniteOrderReciprocity](HeckeCharacters/FiniteOrderReciprocity.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h \varphi : \mathsf{IsCuspForm} \thinspace \varphi )$
+
+- $( g \thinspace h : G \thinspace F \thinspace 1 )$
+
+The conclusion is
+
+$$
+\varphi \thinspace ( g \cdot h ) \cdot \varphi \thinspace 1 = \varphi \thinspace g \cdot \varphi \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspForm_gl1_mul
+    (hφ : IsCuspForm φ)
+    (g h : G F 1) :
+    φ (g * h) * φ 1 = φ g * φ h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity"]
+    m1["FiniteOrderReciprocity"]
+    m2["PrimeBaseChange"]
+    m3["FiniteOrderCharacters"]
+    m4["InductionMatching"]
+    m5["Mackey"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cuspidality.Reciprocity](../AutomorphicForms/Cuspidality/Reciprocity.lean) · [HeckeCharacters.FiniteOrderReciprocity](HeckeCharacters/FiniteOrderReciprocity.lean) · [Cuspidality.PrimeBaseChange](../Statements/Cuspidality/PrimeBaseChange.lean) · [Cuspidality.FiniteOrderCharacters](../AutomorphicForms/Cuspidality/FiniteOrderCharacters.lean) · [ArtinFamilies.InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) · [CuspidalityCriteria.Mackey](../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean)
 
 ## Subdirectories
 
@@ -45,5 +86,3 @@ theorem rk1 : RankOneAlmostUnramified := by
 | --- | ---: | --- |
 | AdmissibleClasses | 1 | [HeckeCharacters/FiniteOrderReciprocity](HeckeCharacters/FiniteOrderReciprocity.lean) → [CuspidalityCriteria/Mackey](../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) |
 | GaloisRepresentations | 1 | [HeckeCharacters/FiniteOrderReciprocity](HeckeCharacters/FiniteOrderReciprocity.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [SmashProduct](SmashProduct.lean), imported by [
 
 [TensorProduct/SmashProduct](SmashProduct.lean) → [SphericalLifts/SmashProduct](../SphericalLifts/SmashProduct.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmashProduct.lean](SmashProduct.lean#L187) at line 187
+## Statement of `tensor_swap_swap`
 
-~~~lean
-theorem exists_tens : ∃ T : ∀ X Y : Cx p I, GammaLift X → GammaLift Y → GammaLift (auxComplex X Y),
-~~~
+In this directory, [TensorProduct.Complexes](Complexes.lean#L150) gives the following theorem. Section variables and instances remain in scope.
 
-From [DayConvolution.lean](DayConvolution.lean#L159) at line 159
+The conclusion is
 
-~~~lean
-theorem weakEquiv_dayTensorHom [Fact p.Prime] {f : A ⟶ A'} {g : B ⟶ B'} (hf : stableHomologyEquivalences p I (FlatGammaDiagram.ι.map f)) (hg : stableHomologyEquivalences p I (FlatGammaDiagram.ι.map g)) …
-~~~
+$$
+\forall i \thinspace z , \mathsf{swp} \thinspace Y \thinspace X \thinspace i \thinspace ( \mathsf{swp} \thinspace X \thinspace Y \thinspace i \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_swap_swap :
+    ∀ i z, swp Y X i (swp X Y i z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["Complexes"]
+    m2["DerivedCategory"]
+    m3["DayConvolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chains.TensorProduct](../../Chains/TensorProduct.lean) · [TensorProduct.Complexes](Complexes.lean) · [SphericalLifts.DerivedCategory](../SphericalLifts/DerivedCategory.lean) · [TensorProduct.DayConvolution](DayConvolution.lean)
 
 ## Files here
 
@@ -58,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DayConvolution | 1 | [TensorProduct/DayConvolution](DayConvolution.lean) → [DayConvolution/HomotopyCategory](../DayConvolution/HomotopyCategory.lean) |
 | SphericalLifts | 1 | [TensorProduct/SmashProduct](SmashProduct.lean) → [SphericalLifts/SmashProduct](../SphericalLifts/SmashProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

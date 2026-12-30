@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [EtaleCohomology/
 
 [LogarithmicDerivative/Main](Main.lean) → [LefschetzTrace/LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `logDerivativeLaws_holds`
 
-~~~lean
-theorem logDerivativeLaws_holds : PadicSections.G.EulerProductAndPowerSums.LogDerivativeLaws := by
-~~~
+In this directory, [LogarithmicDerivative.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [TraceCoefficients.lean](TraceCoefficients.lean#L18) at line 18
+Here $\mathbf{N1}$ denotes `EulerProductAndPowerSums`, $\mathbf{N2}$ denotes `LogDerivativeLaws`.
 
-~~~lean
-theorem X_trace {R J : Type} [CommRing R] [Fintype J] [DecidableEq J] (M : Matrix J J R) :
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDerivativeLaws_holds :
+    PadicSections.G.EulerProductAndPowerSums.LogDerivativeLaws
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruence"]
+    m1["Main"]
+    m2["ReverseCharpoly"]
+    m3["TraceCoefficients"]
+    m4["LogarithmicDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LogarithmicDerivative.Congruence](Congruence.lean) · [LogarithmicDerivative.Main](Main.lean) · [LogarithmicDerivative.ReverseCharpoly](ReverseCharpoly.lean) · [LogarithmicDerivative.TraceCoefficients](TraceCoefficients.lean) · [LefschetzTrace.LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EtaleCohomology | 1 | [LogarithmicDerivative/Main](Main.lean) → [LefschetzTrace/LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [ValueComparison/Statement](Statement.lean) → [AdditiveRelation/CommonResidue](../AdditiveRelation/CommonResidue.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L24) at line 24
+## Statement of `keepLt`
 
-~~~lean
-theorem unitValuesAtInertialPairs_of_inertialPair (hV : UnitValuesOfCompatibleCharacters) (h3 : EquivariantCharSystemTrivial) (h1 : InertialPairOfNontrivialImage) : UnitValuesAtInertialPairs := by
-~~~
+In this directory, [ValueComparison.RootApproximation](RootApproximation.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( W : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem unitValuesAtInertialPairs_of_nontrivialImage (h1 : InertialPairOfNontrivialImage) : UnitValuesAtInertialPairs :=
-~~~
+- $( \sigma : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( h \sigma : \forall x , \sigma \thinspace x \in W \leftrightarrow x \in W )$
+
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace ( \sigma \thinspace x ) \lt 1 \leftrightarrow W . \mathsf{valuation} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keepLt
+    (W : ValuationSubring (HE.Cl K))
+    (σ : HE.GK K)
+    (hσ : ∀ x, σ x ∈ W ↔ x ∈ W)
+    (x : HE.Cl K) :
+    W.valuation (σ x) < 1 ↔ W.valuation x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricPart"]
+    m1["RootApproximation"]
+    m2["FrobeniusConjugation"]
+    m3["CommonEllPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ValueComparison.GeometricPart](GeometricPart.lean) · [ValueComparison.RootApproximation](RootApproximation.lean) · [FrobeniusCorrespondenceLevels.FrobeniusConjugation](../FrobeniusCorrespondenceLevels/FrobeniusConjugation.lean) · [ValueComparison.CommonEllPart](CommonEllPart.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ValueComparison/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
 | AdditiveRelation | 1 | [ValueComparison/Statement](Statement.lean) → [AdditiveRelation/CommonResidue](../AdditiveRelation/CommonResidue.lean) |
 | OpenImage | 1 | [ValueComparison/Basic](Basic.lean) → [OpenImage/InertiaReduction](../OpenImage/InertiaReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

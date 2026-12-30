@@ -16,17 +16,46 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Stei
 
 [Dilation/Embeddings](Embeddings.lean) → [Shimura/Main](../../Shimura/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L49) at line 49
+## Statement of `const_eq_top`
 
-~~~lean
-theorem Stretches.neutral (h : Stretches N Λ ψ) (n : Neutral X) : Neutral (ψ X) := h.const n ▸ neutral_const Λ n
-~~~
+In this directory, [Dilation.Embeddings](Embeddings.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+The conclusion is
 
-~~~lean
-theorem _root_.SteinbergRankThree.Stretches.box {Z : GaussianFoundations.Flow} {Θ : Integers.Theta L} {N : Cover Θ Z} {ψ} (h : Stretches N Λ ψ) {A : Artin Z F}
-~~~
+$$
+\mathsf{const} \thinspace \Lambda \thinspace X = \top \leftrightarrow X = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_eq_top :
+    const Λ X = ⊤ ↔ X = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferFromExtension"]
+    m1["Embeddings"]
+    m2["GaloisExtensions.Main"]
+    m3["Statement"]
+    m4["ExactLines"]
+    m5["Shimura.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LargeExtensions.TransferFromExtension](../../../Foundations/LargeExtensions/TransferFromExtension.lean) · [Dilation.Embeddings](Embeddings.lean) · [GaloisExtensions.Main](../../../Foundations/Integers/GaloisExtensions/Main.lean) · [SmallSubfields.Statement](../SmallSubfields/Statement.lean) · [Dilation.ExactLines](ExactLines.lean) · [Shimura.Main](../../Shimura/Main.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 3 | [Dilation/Embeddings](Embeddings.lean) → [ConstantLabels/GroundFields](../../../SteinbergForms/ConstantLabels/GroundFields.lean) |
 | Shimura | 1 | [Dilation/Embeddings](Embeddings.lean) → [Shimura/Main](../../Shimura/Main.lean) |
 | SmallSubfields | 1 | [Dilation/Main](Main.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

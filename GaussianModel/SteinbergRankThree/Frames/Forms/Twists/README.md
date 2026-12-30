@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Forms/Mai
 
 [Twists/Main](Main.lean) → [Forms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L162) at line 162
+## Statement of `exists_lower`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Surface.AtGeneric.twists (X : S₀.AtGeneric) (o : 1 ∈ L.window) (c : X.v.HasCopies) (k : X.v.Corrects) : X.v.Twists :=
-~~~
+In this directory, [Twists.ThickRootCell](ThickRootCell.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafToRoot.lean](LeafToRoot.lean#L92) at line 92
+- $( z : \psi \ne 0 )$
 
-~~~lean
-theorem exists_margin (ψ : Profile 𝔾) (p : 0 < δ) : ∃ N ∈ 𝓝 (1 : G), ∀ᶠ β : Profile 𝔾 in thin 𝔾, ∀ g ∈ N, ∀ g' u, 0 < β (onLeaf u g) →
-~~~
+- $( l : 1 \lt c )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \psi . \mathsf{lower} \thinspace \delta \ne 0 \land \psi . \mathsf{area} \le c \cdot ( \psi . \mathsf{lower} \thinspace \delta ) . \mathsf{area}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lower
+    (z : ψ ≠ 0)
+    (l : 1 < c) :
+    ∃ δ > 0, ψ.lower δ ≠ 0 ∧ ψ.area ≤ c * (ψ.lower δ).area
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThinFrameJets"]
+    m1["ThickRootCell"]
+    m2["Basic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetShadows.ThinFrameJets](../../JetShadows/ThinFrameJets.lean) · [Twists.ThickRootCell](ThickRootCell.lean) · [Inclusions.Basic](../../Inclusions/Basic.lean) · [Twists.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Twists/Main](Main.lean) → [Forms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

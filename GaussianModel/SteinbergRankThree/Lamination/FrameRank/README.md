@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Lamination/Cells
 
 [FrameRank/Main](Main.lean) → [Cells/Frame](../Cells/Frame.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_onChart`
 
-~~~lean
-theorem Label.Source.rk_canonical (T : L.Source (canonical w)) (p : 0 < w) : rk T.space = L.cellUnit * (rate * w) ^ 2 :=
-~~~
+In this directory, [FrameRank.FundamentalDomain](FundamentalDomain.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L135) at line 135
+- $\lbrace W : \mathsf{Set} \thinspace ( I \to G ) \rbrace$
 
-~~~lean
-theorem exists_charts {W : Set (I → G)} (o : IsOpen W) (n : W.Nonempty) {S : Set (I → Gt)} (m : MeasurableSet S) (c : IsCompact (closure S))
-~~~
+- $( o : \mathsf{IsOpen} \thinspace W )$
+
+- $( n : W . \mathsf{Nonempty} )$
+
+- $( h : I \to \mathsf{Gt} )$
+
+The conclusion is
+
+$$
+\exists \delta , h \in \mathsf{onChart} \thinspace \delta \thinspace^{\prime \prime} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_onChart
+    {W : Set (I → G)}
+    (o : IsOpen W)
+    (n : W.Nonempty)
+    (h : I → Gt) :
+    ∃ δ, h ∈ onChart δ '' W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BuildingVertices"]
+    m1["FrameRank.<br/>FundamentalDomain"]
+    m2["Cells.Points"]
+    m3["DecayingInterpolation"]
+    m4["UpperBound.<br/>FundamentalDomain"]
+    m5["Transfer.Points"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrameRank.BuildingVertices](BuildingVertices.lean) · [FrameRank.FundamentalDomain](FundamentalDomain.lean) · [Cells.Points](../Cells/Points.lean) · [FrameRank.DecayingInterpolation](DecayingInterpolation.lean) · [UpperBound.FundamentalDomain](UpperBound/FundamentalDomain.lean) · [Transfer.Points](../../Generation/Transfer/Points.lean)
 
 ## Subdirectories
 
@@ -74,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 2 | [UpperBound/StarBound](UpperBound/StarBound.lean) → [Stars/BoxBounds](../../Frames/Forms/Stars/BoxBounds.lean) |
 | Main.lean | 2 | [FrameRank/TilingJets](TilingJets.lean) → [Lamination/Main](../Main.lean) |
 | Cells | 1 | [FrameRank/Main](Main.lean) → [Cells/Frame](../Cells/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

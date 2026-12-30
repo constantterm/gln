@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/DivisionF
 
 [SmallLoss/Main](Main.lean) → [DivisionFields/Cyclotomic](../DivisionFields/Cyclotomic.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `deg_intervalDivisor`
 
-~~~lean
-theorem exists_losesNothing : ∃ C : ℕ, ∀ {Λ : DepthSpace} {G : Ground Λ} [Registers G] {P : PrimeDepths Λ}
-~~~
+In this directory, [SmallLoss.SectionLemmas](SectionLemmas.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepMarkings.lean](StepMarkings.lean#L80) at line 80
+- $( u \thinspace \sigma : \mathbb{R} )$
 
-~~~lean
-theorem exists_loss_le (C : ℕ) : ∃ C' : ℕ, ∀ {Λ : DepthSpace} {W : Bundle Λ} [IsSpace W] {P : PrimeDepths Λ}
-~~~
+- $( h : 0 \le r )$
+
+Here $\mathbf{N1}$ denotes `intervalDivisor`.
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathbf{N1} \thinspace u \thinspace r \thinspace \sigma : \mathsf{Pt} \thinspace K \to \mathbb{R} ) = r \cdot \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_intervalDivisor
+    (u σ : ℝ)
+    (h : 0 ≤ r) :
+    deg (intervalDivisor u r σ : Pt K → ℝ) = r * σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionCount"]
+    m1["SectionLemmas"]
+    m2["Curve"]
+    m3["GaloisPairingConductor"]
+    m4["NonpositiveWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallLoss.SectionCount](SectionCount.lean) · [SmallLoss.SectionLemmas](SectionLemmas.lean) · [Cover.Curve](../../Cover/Curve.lean) · [Zeros.GaloisPairingConductor](../../Zeros/GaloisPairingConductor.lean) · [SmallLoss.NonpositiveWeights](NonpositiveWeights.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DivisionFields | 1 | [SmallLoss/Main](Main.lean) → [DivisionFields/Cyclotomic](../DivisionFields/Cyclotomic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

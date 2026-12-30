@@ -16,17 +16,45 @@ One exit from this directory is [Units](Units.lean), imported by [Base/UnitsOnBa
 
 [DivisorEquations/Units](Units.lean) → [UnitsOnBand/Main](../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Units.lean](Units.lean#L218) at line 218
+## Statement of `deg_nonneg`
 
-~~~lean
-theorem AreEquations.agree {D u} (h : AreEquations R D u) (rich : (consts R.curve).Rich) (χ) {e : ℕ → Formula R.curve (Unit ⊕ Unit)} {X : Copy L' L → ℕ → InvertibleMatrixClass (𝔽).Sq}
-~~~
+In this directory, [DivisorEquations.DivisorDegrees](DivisorDegrees.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorDegrees.lean](DivisorDegrees.lean#L147) at line 147
+- $( h : \mathsf{Effective} \thinspace R \thinspace D )$
 
-~~~lean
-theorem Sized.slice (h : Sized R D s) (f : y.Fine) : ∀ E ∈ ({D, D.flip} : Set _), Integrable (E.slice y) ∧ ∫ v, |E.slice y v| ≤ 2 * s := by
-~~~
+The conclusion is
+
+$$
+0 \le D . \mathsf{deg}_{1} \land 0 \le D . \mathsf{deg}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg
+    (h : Effective R D) :
+    0 ≤ D.deg₁ ∧ 0 ≤ D.deg₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlowStability"]
+    m1["DivisorDegrees"]
+    m2["PolynomialRatio"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DivisorEquations.FlowStability](FlowStability.lean) · [DivisorEquations.DivisorDegrees](DivisorDegrees.lean) · [DivisorEquations.PolynomialRatio](PolynomialRatio.lean) · [RankOneComparison.Main](../RankOneComparison/Main.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankOneComparison | 3 | [DivisorEquations/DivisorDegrees](DivisorDegrees.lean) → [RankOneComparison/Main](../RankOneComparison/Main.lean) |
 | MainTheorem | 1 | [DivisorEquations/Units](Units.lean) → [UnitsOnBand/Main](../../MainTheorem/PiecesTheorem/Base/UnitsOnBand/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FrattiniQuotient](FrattiniQuotient.lean), impor
 
 [DerivedGroup/FrattiniQuotient](FrattiniQuotient.lean) → [FiniteOrbits/DoubleCells](../../FiniteOrbits/DoubleCells.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrattiniQuotient.lean](FrattiniQuotient.lean#L124) at line 124
+## Statement of `fd_z`
 
-~~~lean
-theorem fdW.r (w : fdW W) : fdW (W.map (fdR S)) := by
-~~~
+In this directory, [DerivedGroup.WordAnnihilators](WordAnnihilators.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $\lbrace n \thinspace v \rbrace$
 
-~~~lean
-theorem fd_of : LogarithmsOnPolynomialFunctions → CocyclesFromFoxValues → OneRootOnLine → ExistsWeightOneDerivation := fun _ _ _ => fd_holds
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fdZ} \thinspace \iota \thinspace K \thinspace ( n + 1 ) \leftrightarrow \forall b \in K , \iota \thinspace b \thinspace v \in \mathsf{fdZ} \thinspace \iota \thinspace K \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fd_z
+    {n v} :
+    v ∈ fdZ ι K (n + 1) ↔ ∀ b ∈ K, ι b v ∈ fdZ ι K n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorValueStatements"]
+    m1["WordAnnihilators"]
+    m2["Vanishing"]
+    m3["FrattiniQuotient"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InfiniteGeometricImage.GeneratorValueStatements](../../GeneratorValueStatements.lean) · [DerivedGroup.WordAnnihilators](WordAnnihilators.lean) · [DerivedGroup.Vanishing](Vanishing.lean) · [DerivedGroup.FrattiniQuotient](FrattiniQuotient.lean) · [DerivedGroup.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [DerivedGroup/Cocycles](Cocycles.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | FiniteOrbits | 1 | [DerivedGroup/FrattiniQuotient](FrattiniQuotient.lean) → [FiniteOrbits/DoubleCells](../../FiniteOrbits/DoubleCells.lean) |
 | Planes | 1 | [DerivedGroup/Main](Main.lean) → [Planes/Main](../Planes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

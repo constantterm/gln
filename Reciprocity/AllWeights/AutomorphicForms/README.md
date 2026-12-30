@@ -16,17 +16,49 @@ One exit from this directory is [AdmissibleFields/ExistenceTheorem](AdmissibleFi
 
 [AdmissibleFields/ExistenceTheorem](AdmissibleFields/ExistenceTheorem.lean) → [RankTwo/SupplementaryTheorems](../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdmissibleFields/ExistenceTheorem.lean](AdmissibleFields/ExistenceTheorem.lean#L4) at line 4
+## Statement of `isConjugate_iff`
 
-~~~lean
-theorem ReciprocityAllWeights.AdmissibleFields₃.claim : ReciprocityAllWeights.AdmissibleFields₃.Claim := ReciprocityAllWeights.AdmissibleFields₃.claim_of_existence GeneralLinearForms.Reciprocity.existen…
-~~~
+In this subtree, [GaloisConjugates.Main](GaloisConjugates/Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisConjugates/Main.lean](GaloisConjugates/Main.lean#L88) at line 88
+- $( h : \mathsf{Matches} \thinspace \sigma \thinspace \rho \thinspace P )$
 
-~~~lean
-theorem fromReciprocity_of : FromReciprocity := fun seam reciprocity descend F _ r P pos algebraic => by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsConjugate} \thinspace \gamma \thinspace P \thinspace P^{\prime} \leftrightarrow \mathsf{Matches} \thinspace ( \sigma . \mathsf{trans} \thinspace \gamma ) \thinspace \rho \thinspace P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConjugate_iff
+    (h : Matches σ ρ P) :
+    IsConjugate γ P P' ↔ Matches (σ.trans γ) ρ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexAutomorphisms"]
+    m1["GaloisConjugates.Main"]
+    m2["UniformWeilDeligne"]
+    m3["UnramifiedParameters"]
+    m4["ArithmeticCuspForms"]
+    m5["Conjugates.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisConjugates.ComplexAutomorphisms](GaloisConjugates/ComplexAutomorphisms.lean) · [GaloisConjugates.Main](GaloisConjugates/Main.lean) · [GaloisConjugates.UniformWeilDeligne](GaloisConjugates/UniformWeilDeligne.lean) · [GaloisConjugates.UnramifiedParameters](GaloisConjugates/UnramifiedParameters.lean) · [AdmissibleFields.ArithmeticCuspForms](AdmissibleFields/ArithmeticCuspForms.lean) · [Conjugates.Main](../../LocalLanglands/Conjugates/Main.lean)
 
 ## Subdirectories
 
@@ -60,5 +92,3 @@ theorem fromReciprocity_of : FromReciprocity := fun seam reciprocity descend F _
 | GaloisRepresentations | 6 | [Descent/Main](Descent/Main.lean) → [AutomorphicToGalois/Uniqueness](../GaloisRepresentations/AutomorphicToGalois/Uniqueness.lean) |
 | LocalLanglands | 3 | [GaloisConjugates/Main](GaloisConjugates/Main.lean) → [Conjugates/InfinitePlaces](../../LocalLanglands/Conjugates/InfinitePlaces.lean) |
 | GaussianModel | 1 | [AdmissibleFields/ExistenceTheorem](AdmissibleFields/ExistenceTheorem.lean) → [RankTwo/SupplementaryTheorems](../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

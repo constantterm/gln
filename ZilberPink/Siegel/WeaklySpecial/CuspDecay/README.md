@@ -16,17 +16,53 @@ One exit from this directory is [HolomorphyOnLines](HolomorphyOnLines.lean), imp
 
 [CuspDecay/HolomorphyOnLines](HolomorphyOnLines.lean) → [WeaklySpecial/CuspDecay](../CuspDecay.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HolomorphyOnLines.lean](HolomorphyOnLines.lean#L72) at line 72
+## Statement of `add_mem_siegel_iff`
 
-~~~lean
-theorem holomorphicOnSiegel_pow {u : Pt g → ℂ} (hu : HolomorphicOnSiegel u) (n : ℕ) : HolomorphicOnSiegel (fun τ => u τ ^ n) :=
-~~~
+In this directory, [CuspDecay.ThetaCuspTransport](ThetaCuspTransport.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PhragmenLindelofHalfPlane.lean](PhragmenLindelofHalfPlane.lean#L10) at line 10
+- $( \sigma : \mathsf{Pt} \thinspace g )$
 
-~~~lean
-theorem norm_le_at_zero {F : ℂ → ℂ} {η A B : ℝ} (hη : 0 ≤ η)
-~~~
+- $\lbrace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} \rbrace$
+
+- $( \mathsf{hB} : B . \mathsf{IsSymm} )$
+
+The conclusion is
+
+$$
+\sigma + B . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{C} ) \in \mathsf{siegel} \thinspace g \leftrightarrow \sigma \in \mathsf{siegel} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_mem_siegel_iff
+    (σ : Pt g)
+    {B : Matrix (Fin g) (Fin g) ℤ}
+    (hB : B.IsSymm) :
+    σ + B.map (Int.cast : ℤ → ℂ) ∈ siegel g ↔ σ ∈ siegel g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelMethodStatements"]
+    m1["ThetaCuspTransport"]
+    m2["CuspDecay"]
+    m3["Orbits"]
+    m4["UniquenessSets"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Siegel.SiegelMethodStatements](../../SiegelMethodStatements.lean) · [CuspDecay.ThetaCuspTransport](ThetaCuspTransport.lean) · [WeaklySpecial.CuspDecay](../CuspDecay.lean) · [Hecke.Orbits](../../../../AnabelianGeometry/TeichmullerForms/Hecke/Orbits.lean) · [WeaklySpecial.UniquenessSets](../UniquenessSets.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CuspDecay.lean | 3 | [CuspDecay/HolomorphyOnLines](HolomorphyOnLines.lean) → [WeaklySpecial/CuspDecay](../CuspDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

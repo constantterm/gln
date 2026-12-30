@@ -16,17 +16,47 @@ One exit from this directory is [Background](Background.lean), imported by [Anab
 
 [Density/Background](Background.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Background.lean](Background.lean#L91) at line 91
+## Statement of `mem_traceless`
 
-~~~lean
-theorem localDensity (hp : p ≠ 2) : LocalDensity p := by
-~~~
+In this directory, [Density.Clifford](Clifford.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace X : \mathsf{Mat} \thinspace r \thinspace k \rbrace$
 
-~~~lean
-theorem localBigMonodromy (density : ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → LocalDensity p) :
-~~~
+The conclusion is
+
+$$
+X \in \mathsf{traceless} \thinspace k \thinspace r \leftrightarrow X . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_traceless
+    {X : Mat r k} :
+    X ∈ traceless k r ↔ X.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Clifford"]
+    m2["Main"]
+    m3["Blichfeldt<br/>MonomialArgument"]
+    m4["Torelli"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Density.Steps](Steps.lean) · [Density.Clifford](Clifford.lean) · [Density.Main](Main.lean) · [StableLines.BlichfeldtMonomialArgument](../ReciprocityAtEveryPrime/Nodes/StableLines/BlichfeldtMonomialArgument.lean) · [BigImage.Torelli](../Eigenforms/BigImage/Torelli.lean)
 
 ## Subdirectories
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityAtEveryPrime | 7 | [Density/Assembly](Assembly.lean) → [StableLines/TorelliLifts](../ReciprocityAtEveryPrime/Nodes/StableLines/TorelliLifts.lean) |
 | Count | 3 | [Density/Levels](Levels.lean) → [Members/Main](../Count/Members/Main.lean) |
 | Assembly.lean | 1 | [Density/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [EveryField/O
 
 [ThetaKernelChangeOfRings/Kernel](Kernel.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L161) at line 161
+## Statement of `move_invOn`
 
-~~~lean
-theorem isLift_map {c : List (MatrixSiteVertex k K N) → Set (Mat K N N) → A} (h : τ.IsLift c) : τ'.IsLift fun t V => φ (c t V) := by
-~~~
+In a related module on the import path, [KernelFaces.KernelCochain](../../../AllFields/EveryField/Operators/KernelFaces/KernelCochain.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vector.lean](Vector.lean#L58) at line 58
+- $\lbrace \gamma \rbrace$
 
-~~~lean
-theorem mu_map (𝔠 : Bd Λ' A' L) {χ : Lˣ →* Aˣ} {χ' : Lˣ →* A'ˣ} (hχ : ∀ u : Lˣ, ‖u.val‖ = 1 → χ u = 𝔟.char u)
-~~~
+The conclusion is
+
+$$
+\mathsf{move} \thinspace T \thinspace \gamma \thinspace y \in \mathsf{invOn} \thinspace N \thinspace S \leftrightarrow y \in \mathsf{invOn} \thinspace N \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_invOn
+    {γ} :
+    move T γ y ∈ invOn N S ↔ y ∈ invOn N S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCochain"]
+    m1["Kernel"]
+    m2["Vector"]
+    m3["LocalValuation"]
+    m4["Theta"]
+    m5["ThetaDefs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[KernelFaces.KernelCochain](../../../AllFields/EveryField/Operators/KernelFaces/KernelCochain.lean) · [ThetaKernelChangeOfRings.Kernel](Kernel.lean) · [ThetaKernelChangeOfRings.Vector](Vector.lean) · [Block.LocalValuation](../../../AllFields/EveryField/Analysis/Block/LocalValuation.lean) · [Operators.Theta](../../../AllFields/EveryField/Operators/Theta.lean) · [Operators.ThetaDefs](../../../AllFields/EveryField/Operators/ThetaDefs.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ThetaKernelChangeOfRings/Kernel](Kernel.lean) → [Operators/Theta](../../../AllFields/EveryField/Operators/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

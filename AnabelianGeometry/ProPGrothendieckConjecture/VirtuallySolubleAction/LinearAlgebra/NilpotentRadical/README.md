@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Logarithms/LeafW
 
 [NilpotentRadical/Main](Main.lean) → [LeafWeights/Main](../../Logarithms/LeafWeights/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `mapMatrix_mem_of_mem_span`
 
-~~~lean
-theorem gr_of (s2 : S2) : NilpotentLiftRankLowerBound := by
-~~~
+In this directory, [NilpotentRadical.TraceVanishing](TraceVanishing.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceVanishing.lean](TraceVanishing.lean#L146) at line 146
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace R ) \rbrace$
 
-~~~lean
-theorem gr_b0 {C : Type} [Field C] {r n : ℕ} {J : Submodule C (Matrix (Fin r) (Fin r) C)} (z : J ^ n * ⊤ = ⊥) {h y a} (s : h ∈ grT J 0) (t : y * a - a * y ∈ J) (o : (y * a).trace = 0) : ((h * y - y * h …
-~~~
+- $\lbrace y \rbrace$
+
+- $( h : y \in \mathsf{span} \thinspace R \thinspace S )$
+
+The conclusion is
+
+$$
+\varphi . \mathsf{mapMatrix} \thinspace y \in \mathsf{grS} \thinspace \varphi \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapMatrix_mem_of_mem_span
+    {S : Set (Matrix (Fin r) (Fin r) R)}
+    {y}
+    (h : y ∈ span R S) :
+    φ.mapMatrix y ∈ grS φ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagStep"]
+    m1["TraceVanishing"]
+    m2["UnipotentCommutators"]
+    m3["Regularity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NilpotentRadical.FlagStep](FlagStep.lean) · [NilpotentRadical.TraceVanishing](TraceVanishing.lean) · [NilpotentRadical.UnipotentCommutators](UnipotentCommutators.lean) · [Statements.Regularity](../../Statements/Regularity.lean) · [NilpotentRadical.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Logarithms | 1 | [NilpotentRadical/Main](Main.lean) → [LeafWeights/Main](../../Logarithms/LeafWeights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

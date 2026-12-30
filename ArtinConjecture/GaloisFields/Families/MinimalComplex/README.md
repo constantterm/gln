@@ -16,17 +16,50 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Line
 
 [MinimalComplex/BaseChange](BaseChange.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L32) at line 32
+## Statement of `evS_apply`
 
-~~~lean
-theorem summandDataBaseChange_holds : ArtinGalois.Fam.SummandDataBaseChange := by
-~~~
+In this directory, [MinimalComplex.MatrixEntries](MatrixEntries.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldSplitting.lean](FieldSplitting.lean#L143) at line 143
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.idempotentImageLocallyFree_holds : ArtinGalois.Fam.IdempotentImageLocallyFree := by
-~~~
+- $( f : \mathsf{bS} \thinspace D \thinspace c )$
+
+The conclusion is
+
+$$
+\mathsf{evS} \thinspace n \thinspace f = f \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evS_apply
+    (n : ℕ)
+    (f : bS D c) :
+    evS n f = f n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalComplex"]
+    m1["MatrixEntries"]
+    m2["Part02"]
+    m3["Families"]
+    m4["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EtaleLocalStructure.MinimalComplex](../../Statements/EtaleLocalStructure/MinimalComplex.lean) · [MinimalComplex.MatrixEntries](MatrixEntries.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 20 | [MinimalComplex/BaseChange](BaseChange.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

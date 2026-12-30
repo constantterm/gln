@@ -16,17 +16,66 @@ One exit from this directory is [Hyperplanes](Hyperplanes.lean), imported by [Cl
 
 [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hyperplanes.lean](Hyperplanes.lean#L1143) at line 1143
+## Statement of `exists_isLimitChowForm`
 
-~~~lean
-theorem limitPointProperties_of_ancestorLimitsBaseLevel₄ (hI : In p) (hDec : WeightZeroOneDecomposition p) (hNL : LevelMatricesCocycle p) (hB0 : AncestorLimitsBaseLevel p) : LimitPointProperties p := by
-~~~
+In this directory, [LimitForm.Existence](Existence.lean#L679) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L1202) at line 1202
+- $( \mathsf{hI} : \mathsf{In} \thinspace p )$
 
-~~~lean
-theorem conjugate_mem_limitPoints₃ (hI : In p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+- $( \mathsf{hDec} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hNL} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hG} : \mathsf{G0} \thinspace X )$
+
+- $( \Phi : \mathsf{Fam} \thinspace A )$
+
+- $( l : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `WeightZeroOneDecomposition`, $\mathbf{N2}$ denotes `LevelMatricesCocycle`, $\mathbf{N3}$ denotes `IsLimitChowForm`.
+
+The conclusion is
+
+$$
+\exists \delta \thinspace \mathsf{Ch} \thinspace \mathsf{Cht} , \mathbf{N3} \thinspace \Phi \thinspace l \thinspace \delta \thinspace \mathsf{Ch} \thinspace \mathsf{Cht}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isLimitChowForm
+    (hI : In p)
+    (hDec : WeightZeroOneDecomposition p)
+    (hNL : LevelMatricesCocycle p)
+    (hG : G0 X)
+    (Φ : Fam A)
+    (l : ℕ) :
+    ∃ δ Ch Cht, IsLimitChowForm Φ l δ Ch Cht
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePoints"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.ClosedSurfaceGroups.LimitForm.Existence"]
+    m2["Defs"]
+    m3["Main"]
+    m4["Hyperplanes"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.LimitForm.Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitForm.ConjugatePoints](ConjugatePoints.lean) · [LimitForm.Existence](Existence.lean) · [LimitForm.Defs](Defs.lean) · [CompleteCurves.Main](../CompleteCurves/Main.lean) · [LimitForm.Hyperplanes](Hyperplanes.lean) · [LimitForm.Existence](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/LimitForm/Existence.lean)
 
 ## Files here
 
@@ -60,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [LimitForm/Hyperplanes](Hyperplanes.lean) → [LimitForm/Hyperplanes](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/LimitForm/Hyperplanes.lean) |
 | LevelTower | 4 | [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

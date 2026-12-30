@@ -16,17 +16,45 @@ One exit from this directory is [Unconditional](Unconditional.lean), imported by
 
 [LObject/Unconditional](Unconditional.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L11) at line 11
+## Statement of `IsCosetFamily.exists_minimal`
 
-~~~lean
-theorem lObjectArtinValues : LObjectArtinValues := LObject.lObjectArtinValues
-~~~
+In this directory, [LObject.ArtinIntegration](ArtinIntegration.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspSequence.lean](CuspSequence.lean#L194) at line 194
+- $( h : \mathsf{IsCosetFamily} \thinspace S )$
 
-~~~lean
-theorem cuspSequence : CuspSequence := by
-~~~
+The conclusion is
+
+$$
+\exists T \subseteq S , \mathsf{Minimal} \thinspace \mathsf{IsCosetFamily} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCosetFamily.exists_minimal
+    (h : IsCosetFamily S) :
+    ∃ T ⊆ S, Minimal IsCosetFamily T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Topology"]
+    m1["ArtinIntegration"]
+    m2["ArtinCochains"]
+    m3["WeilPairingMultiplier"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LObject.Topology](Topology.lean) · [LObject.ArtinIntegration](ArtinIntegration.lean) · [LObject.ArtinCochains](ArtinCochains.lean) · [LObjectEntireness.WeilPairingMultiplier](../LObjectEntireness/WeilPairingMultiplier.lean)
 
 ## Files here
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LObjectStatement.lean | 1 | [LObject/Defs](Defs.lean) → [ReciprocityLaw/LObjectStatement](../LObjectStatement.lean) |
 | Results | 1 | [LObject/Unconditional](Unconditional.lean) → [Results/Main](../../../Results/Main.lean) |
 | SurfaceGroupCuts | 1 | [LObject/BranchCycle](BranchCycle.lean) → [SurfaceGroupCuts/LocalModel](../SurfaceGroupCuts/LocalModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

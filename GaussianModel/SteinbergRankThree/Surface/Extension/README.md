@@ -16,17 +16,47 @@ One exit from this directory is [GroundFieldEmbeddings](GroundFieldEmbeddings.le
 
 [Extension/GroundFieldEmbeddings](GroundFieldEmbeddings.lean) → [RationalFrames/CauchyConvergence](../RationalFrames/CauchyConvergence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroundFieldEmbeddings.lean](GroundFieldEmbeddings.lean#L102) at line 102
+## Statement of `fits_iff`
 
-~~~lean
-theorem image_le (b) : (f.image b).GroundLe F' := ⟨f.emb.range_le.2 fun _ _ _ => f.const, Set.image_subset_iff.2 fun _ => f.mem⟩
-~~~
+In this directory, [Extension.Basic](Basic.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L129) at line 129
+- $( m : T \in S . \mathsf{frames} )$
 
-~~~lean
-theorem fieldAt_var (v : S.Var) (U : Level G) : (e.var v).fieldAt U = (v.fieldAt U).image e.emb :=
-~~~
+The conclusion is
+
+$$
+S^{\prime} . \mathsf{Fits} \thinspace ( e . \mathsf{frame} \thinspace T ) \thinspace \psi \leftrightarrow S . \mathsf{Fits} \thinspace T \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fits_iff
+    (m : T ∈ S.frames) :
+    S'.Fits (e.frame T) ψ ↔ S.Fits T ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["Basic"]
+    m2["GenericPoints"]
+    m3["Generation"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Surface.FunctionField](../FunctionField.lean) · [Extension.Basic](Basic.lean) · [Extension.GenericPoints](GenericPoints.lean) · [RationalFrames.Generation](../RationalFrames/Generation.lean) · [BaseChange.Defs](../../Frames/BaseChange/Defs.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 5 | [Extension/GroundFieldEmbeddings](GroundFieldEmbeddings.lean) → [Lamination/Descent](../../Frames/Lamination/Descent.lean) |
 | Descent | 4 | [Extension/GroundFieldEmbeddings](GroundFieldEmbeddings.lean) → [BaseChange/GroundFieldComparison](../../Descent/BaseChange/GroundFieldComparison.lean) |
 | Extension.lean | 3 | [Extension/Flatness](Flatness.lean) → [Surface/Extension](../Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

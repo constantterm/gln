@@ -16,17 +16,48 @@ One exit from this directory is [InertiaGenerator](InertiaGenerator.lean), impor
 
 [HerrComplex/InertiaGenerator](InertiaGenerator.lean) → [Blocks/Summands](../Summands.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaGenerator.lean](InertiaGenerator.lean#L97) at line 97
+## Statement of `rel_zero`
 
-~~~lean
-theorem Gen.exists_cocycle (G : Gen γ) {x} (hx : x ∈ D J ρ) : ∃ c ∈ CyclotomicQuotientCocycles J ρ, c γ = x := by
-~~~
+In this directory, [HerrComplex.WeilComparison](WeilComparison.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L173) at line 173
+- $\lbrace x \thinspace c \rbrace$
 
-~~~lean
-theorem IsMap.isBaseChange_invariantsMap {F : Ann p R J →+* Ann p S J} (m : IsMap h F) (o : Over f ρ ρ') (b : ∀ x, ‖f x‖ ≤ ‖x‖) : IsBC (m.onD o) := by
-~~~
+- $( r : ( x , c ) \in \mathsf{rel} \thinspace \rho \thinspace \gamma \thinspace h )$
+
+The conclusion is
+
+$$
+c = 0 \leftrightarrow \exists y , ( \mathsf{sq} \thinspace \rho \thinspace \gamma \thinspace h ) . d_{0} \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_zero
+    {x c}
+    (r : (x, c) ∈ rel ρ γ h) :
+    c = 0 ↔ ∃ y, (sq ρ γ h).d₀ y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaGenerator"]
+    m1["WeilComparison"]
+    m2["Basic"]
+    m3["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HerrComplex.InertiaGenerator](InertiaGenerator.lean) · [HerrComplex.WeilComparison](WeilComparison.lean) · [HerrComplex.Basic](Basic.lean) · [HerrComplex.BaseChange](BaseChange.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SecondCohomology | 2 | [HerrComplex/Basic](Basic.lean) → [SecondCohomology/WeilGroup](../SecondCohomology/WeilGroup.lean) |
 | FiniteComplex.lean | 1 | [HerrComplex/BaseChange](BaseChange.lean) → [Blocks/FiniteComplex](../FiniteComplex.lean) |
 | Summands.lean | 1 | [HerrComplex/InertiaGenerator](InertiaGenerator.lean) → [Blocks/Summands](../Summands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

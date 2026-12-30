@@ -16,17 +16,47 @@ One exit from this directory is [RuzsaBound](RuzsaBound.lean), imported by [Cong
 
 [HullPreservation/RuzsaBound](RuzsaBound.lean) → [Fibre/FarSubsystems](../../FarSubsystems.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RuzsaBound.lean](RuzsaBound.lean#L9) at line 9
+## Statement of `pad_add`
 
-~~~lean
-theorem padded [Counted 𝓢] (alg : 𝓕.Algebraic Q) (R : Near.Rules Q 𝓢) (keep : Q.KeepsShares 𝓢.g) (B : 𝓕.Blocks) (both : 𝓕.AbsorbsBoth Q) : Padded Q 𝓕 := by
-~~~
+In this directory, [HullPreservation.CountableDensity](CountableDensity.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformFrameSequence.lean](UniformFrameSequence.lean#L32) at line 32
+- $( s \thinspace u )$
 
-~~~lean
-theorem Padded.absorbs [Heights.Complete.Counted 𝓢] (h : ∀ t, Padded (Q.turn t) 𝓕) (g : Q.IsGeneric 𝓢.g) : Fibre.Absorbs Q 𝓕 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pad} \thinspace Q \thinspace \sigma \thinspace ( s + u ) = \mathsf{pad} \thinspace Q \thinspace \sigma \thinspace s \cdot \mathsf{pad} \thinspace Q \thinspace \sigma \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pad_add
+    (s u) :
+    pad Q σ (s + u) = pad Q σ s * pad Q σ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CountableDensity"]
+    m2["SystemLattices"]
+    m3["CountableTests"]
+    m4["UpperBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Skew.Defs](../../../../Points/Skew/Defs.lean) · [HullPreservation.CountableDensity](CountableDensity.lean) · [Values.SystemLattices](../../../../Points/Values/SystemLattices.lean) · [Values.CountableTests](../../../../Points/Values/CountableTests.lean) · [HullPreservation.UpperBounds](UpperBounds.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeadingTerms | 4 | [HullPreservation/FarDimensions](FarDimensions.lean) → [LeadingTerms/KindSequences](../../LeadingTerms/KindSequences.lean) |
 | FarSubsystems.lean | 2 | [HullPreservation/RuzsaBound](RuzsaBound.lean) → [Fibre/FarSubsystems](../../FarSubsystems.lean) |
 | Main.lean | 1 | [HullPreservation/Main](Main.lean) → [GaussFibre/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

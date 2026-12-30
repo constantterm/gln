@@ -16,17 +16,57 @@ One exit from this directory is [InvolutionOnCharacters](InvolutionOnCharacters.
 
 [ConjugationAction/InvolutionOnCharacters](InvolutionOnCharacters.lean) → [GaussRing/ExtensionClosedConstants](../../../CurvesGoodReduction/GaussRing/ExtensionClosedConstants.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvolutionOnCharacters.lean](InvolutionOnCharacters.lean#L75) at line 75
+## Statement of `divisorClass_eq_zero_iff₂`
 
-~~~lean
-theorem restr_spec (s : S3M Om F E p ≃+* S3M Om F E p) (h1 : Keep s) (h2 : Keep s.symm) (a : F) :
-~~~
+In this directory, [ConjugationAction.FrobeniusRelationLemmas](FrobeniusRelationLemmas.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionAndCocycle.lean](ActionAndCocycle.lean#L75) at line 75
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isCocycle_of_two_lifts (τ : Γ → (Om ≃+* Om)) (s₀ s : Γ →* (S3M Om F E p ≃+* S3M Om F E p))
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $( E : B . \mathsf{HDiv} \thinspace K \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{DivisorClass}_{2} \thinspace E = 0 \leftrightarrow E \in B . \mathsf{Prin} \thinspace K \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorClass_eq_zero_iff₂
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    (E : B.HDiv K F) :
+    DivisorClass₂ E = 0 ↔ E ∈ B.Prin K F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvolutionIsMinusOne"]
+    m1["FrobeniusRelationLemmas"]
+    m2["Statements"]
+    m3["TrivialDivisorPower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugationAction.InvolutionIsMinusOne](InvolutionIsMinusOne.lean) · [ConjugationAction.FrobeniusRelationLemmas](FrobeniusRelationLemmas.lean) · [HyperellipticReduction.Statements](../../Curves/HyperellipticReduction/Statements.lean) · [PointsReconstruction.TrivialDivisorPower](../../PointsReconstruction/TrivialDivisorPower.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointsReconstruction | 2 | [ConjugationAction/FrobeniusRelationLemmas](FrobeniusRelationLemmas.lean) → [PointsReconstruction/TrivialDivisorPower](../../PointsReconstruction/TrivialDivisorPower.lean) |
 | FundamentalGroups | 1 | [ConjugationAction/InvolutionIsMinusOne](InvolutionIsMinusOne.lean) → [UnramifiedEigencharacters/PicardInjection](../../../FundamentalGroups/UnramifiedEigencharacters/PicardInjection.lean) |
 | Specialization | 1 | [ConjugationAction/Main](Main.lean) → [Specialization/FromGaussRing](../Specialization/FromGaussRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HasseNormTheorem](HasseNormTheorem.lean), impor
 
 [HasseSchilling/HasseNormTheorem](HasseNormTheorem.lean) → [HasseNorm/Main](../../../SteinbergForms/ArithmeticGroups/HasseNorm/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseNormTheorem.lean](HasseNormTheorem.lean#L65) at line 65
+## Statement of `exists_nat_mul`
 
-~~~lean
-theorem exists_norm {t : 𝓞 F} (d : ((L.r ^ 6 : ℕ) : 𝓞 F) ∣ t - 1) (p : Pos (t : F)) {𝔞 : Ideal (𝓞 K)}
-~~~
+In this directory, [HasseSchilling.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $( x : F )$
 
-~~~lean
-theorem exists_divisionReducedNorm_eq (a : E) : ∃ x, divisionReducedNorm x = a := by
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \ne 0 \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( n \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_mul
+    (x : F) :
+    ∃ n : ℕ, n ≠ 0 ∧ IsIntegral ℤ (n * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruentToOne"]
+    m1["Main"]
+    m2["Kummer"]
+    m3["SymbolAlgebras"]
+    m4["HasseSchilling"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HasseSchilling.CongruentToOne](CongruentToOne.lean) · [HasseSchilling.Main](Main.lean) · [HasseSchilling.Kummer](Kummer.lean) · [HasseSchilling.SymbolAlgebras](SymbolAlgebras.lean) · [ArithmeticGroup.HasseSchilling](../HasseSchilling.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [HasseSchilling/HasseNormTheorem](HasseNormTheorem.lean) → [HasseNorm/Main](../../../SteinbergForms/ArithmeticGroups/HasseNorm/Main.lean) |
 | HasseSchilling.lean | 1 | [HasseSchilling/Main](Main.lean) → [ArithmeticGroup/HasseSchilling](../HasseSchilling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [IntegerMultiples](IntegerMultiples.lean), impor
 
 [CorrespondenceLevels/IntegerMultiples](IntegerMultiples.lean) → [PicardFrobeniusEigenpart/InfinitelyManyValues](../../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerMultiples.lean](IntegerMultiples.lean#L174) at line 174
+## Statement of `ct_zero₂`
 
-~~~lean
-theorem Uc_zsmul (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i : Fin M.n)
-~~~
+In this directory, [CorrespondenceLevels.IntegerMultiples](IntegerMultiples.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L44) at line 44
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem existsLevelAbove_holds (hD1 : D1) (hP4 : P4) (hG3 : G3) (hC1 : C1) (hCN : EquivariantMapCountStatement₂) (hLA : LA) : ExistsLevelAbove := by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace \kappa \thinspace L ]$
+
+The conclusion is
+
+$$
+\mathsf{ct} \thinspace a \thinspace ( 0 : \mathsf{Pt} \thinspace a ) = ( 0 : \mathsf{PtL} \thinspace a \thinspace L )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ct_zero₂
+    {L : Type}
+    [Field L]
+    [Algebra κ L] :
+    ct a (0 : Pt a) = (0 : PtL a L)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["IntegerMultiples"]
+    m2["Covers"]
+    m3["Part03"]
+    m4["Part04"]
+    m5["InfinitelyManyValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CorrespondenceLevels.IntegerMultiples](IntegerMultiples.lean) · [CurveModels.Covers](../../Statements/CurveModels/Covers.lean) · [CorrespondenceLevels.Part03](Part03.lean) · [CorrespondenceLevels.Part04](Part04.lean) · [PicardFrobeniusEigenpart.InfinitelyManyValues](../../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquivariantCorrespondence | 5 | [CorrespondenceLevels/Part02](Part02.lean) → [EquivariantCorrespondence/Main](../EquivariantCorrespondence/Main.lean) |
 | RigidGeometry | 4 | [CorrespondenceLevels/IntegerMultiples](IntegerMultiples.lean) → [ChordDivisor/NonconstantLift](../../RigidGeometry/ChordDivisor/NonconstantLift.lean) |
 | PadicHodgeTheory | 2 | [CorrespondenceLevels/Part01](Part01.lean) → [PeriodCoordinates/InertiaElement](../../PadicHodgeTheory/PeriodCoordinates/InertiaElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

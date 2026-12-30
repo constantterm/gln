@@ -16,17 +16,47 @@ One exit from this directory is [AdelicTopology](AdelicTopology.lean), imported 
 
 [UnitaryGroups/AdelicTopology](AdelicTopology.lean) → [RingAutomorphisms/Homeomorphism](../RingAutomorphisms/Homeomorphism.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicTopology.lean](AdelicTopology.lean#L173) at line 173
+## Statement of `cocpt`
 
-~~~lean
-theorem eq_one_of_mem_depthCongruenceSubgroup₂ {m : ℕ} (hm : ∀ a c, wt a - wt c < m) {k : ℕ} (hk : m ≤ k) {g : UnitaryAdelicPoints₂ D} (h : g ∈ DepthCongruenceSubgroup₂ u hw k) : g = 1 := by
-~~~
+In this directory, [UnitaryGroups.DiscreteCocompact](DiscreteCocompact.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticExtensionAdeles.lean](QuadraticExtensionAdeles.lean#L123) at line 123
+- $( d : \mathsf{Kp} )$
 
-~~~lean
-theorem ArtinGalois.QuasiSplitUnitaryReduction.adIso_holds : ArtinGalois.QuasiSplitUnitaryReduction.AdIso := by
-~~~
+The conclusion is
+
+$$
+\exists C : \mathsf{Set} \thinspace ( \mathsf{AKd} \thinspace d ) , \mathsf{IsCompact} \thinspace C \land \forall x , \exists q , x + \varphi d \thinspace d \thinspace q \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocpt
+    (d : Kp) :
+    ∃ C : Set (AKd d), IsCompact C ∧ ∀ x, ∃ q, x + φd d q ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalDomain"]
+    m1["DiscreteCocompact"]
+    m2["UnimodularityFromLattice"]
+    m3["HeightProperties"]
+    m4["AdelicTopology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdelicDefinitionsGL2.FundamentalDomain](../../../../Functoriality/SmallRank/AutomorphicForms/AdelicDefinitionsGL2/FundamentalDomain.lean) · [UnitaryGroups.DiscreteCocompact](DiscreteCocompact.lean) · [UnitaryGroups.UnimodularityFromLattice](../../../../Functoriality/SmallRank/Adeles/UnitaryGroups/UnimodularityFromLattice.lean) · [UnitaryGroups.HeightProperties](../../Statements/UnitaryGroups/HeightProperties.lean) · [UnitaryGroups.AdelicTopology](AdelicTopology.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [UnitaryGroups/QuadraticExtensionAdeles](QuadraticExtensionAdeles.lean) → [WeilRepresentation/PoissonSummation](../../AutomorphicForms/WeilRepresentation/PoissonSummation.lean) |
 | RingAutomorphisms | 1 | [UnitaryGroups/AdelicTopology](AdelicTopology.lean) → [RingAutomorphisms/Homeomorphism](../RingAutomorphisms/Homeomorphism.lean) |
 | TraceFormula | 1 | [UnitaryGroups/AdelicTopology](AdelicTopology.lean) → [OrbitalFactorisation/AdelicHaarMeasures](../../TraceFormula/OrbitalFactorisation/AdelicHaarMeasures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

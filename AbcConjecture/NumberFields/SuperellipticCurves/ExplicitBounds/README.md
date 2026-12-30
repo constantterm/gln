@@ -16,17 +16,51 @@ One exit from this directory is [GridAvoidance](GridAvoidance.lean), imported by
 
 [ExplicitBounds/GridAvoidance](GridAvoidance.lean) → [SheetAtPoint/MinimalFactor](../../HeightInequalities/Points/SheetAtPoint/MinimalFactor.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GridAvoidance.lean](GridAvoidance.lean#L169) at line 169
+## Statement of `polyCount_mono`
 
-~~~lean
-theorem gridWith : GridWith := by
-~~~
+In this directory, [ExplicitBounds.GridAvoidance](GridAvoidance.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family/SystemSize.lean](Family/SystemSize.lean#L99) at line 99
+- $\lbrace m \thinspace m^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem systemSize : SystemSize := by
-~~~
+- $( h : m \le m^{\prime} )$
+
+- $( r : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{polyCount} \thinspace m \thinspace r \le \mathsf{polyCount} \thinspace m^{\prime} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polyCount_mono
+    {m m' : ℕ}
+    (h : m ≤ m')
+    (r : ℕ) :
+    polyCount m r ≤ polyCount m' r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["GridAvoidance"]
+    m2["MinimalFactor"]
+    m3["Equations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statements.Family](Statements/Family.lean) · [ExplicitBounds.GridAvoidance](GridAvoidance.lean) · [SheetAtPoint.MinimalFactor](../../HeightInequalities/Points/SheetAtPoint/MinimalFactor.lean) · [Systems.Equations](../../HeightInequalities/Towers/NormalFields/Systems/Equations.lean)
 
 ## Subdirectories
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 3 | [ExplicitBounds/GridAvoidance](GridAvoidance.lean) → [SheetAtPoint/MinimalFactor](../../HeightInequalities/Points/SheetAtPoint/MinimalFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

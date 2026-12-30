@@ -16,17 +16,53 @@ One exit from this directory is [Map](Map.lean), imported by [EveryField/Compani
 
 [Edge/Map](Map.lean) → [Companions/CharacterSumInduction](../../../Companions/CharacterSumInduction.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Map.lean](Map.lean#L26) at line 26
+## Statement of `clear`
 
-~~~lean
-theorem determinantAboveP_eq {P : Par F n R} {ω : (wildLev F).H →* Rˣ} (h : ∀ (v : WildPrime F) (g : Gal.Dec v.1), (ω ((wildLev F).loc v.1.place g.1)).1 = ∏ i, P.δ v g i) : determinantAboveP P = ω := by
-~~~
+In this directory, [Edge.Algebra](Algebra.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unit.lean](Unit.lean#L96) at line 96
+- $( \mathsf{fr} : \forall a , \exists x \thinspace c , c \ne 0 \land \varphi \thinspace c \cdot a = \varphi \thinspace x )$
 
-~~~lean
-theorem exists_kap {a b : ℕ} (e : a + b + 1 = n) (y : ∀ c k, c + k ≤ n → SimpleBase A (summand 𝔶 c k)) (y' : SimpleBase A 𝔶) :
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( a : \mathsf{Fin} \thinspace m \to K )$
+
+The conclusion is
+
+$$
+\exists ( b : \mathsf{Fin} \thinspace m \to B ) \thinspace ( e : B ) , e \ne 0 \land \forall i , \varphi \thinspace ( b \thinspace i ) = \varphi \thinspace e \cdot a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clear
+    (fr : ∀ a, ∃ x c, c ≠ 0 ∧ φ c * a = φ x)
+    {m : ℕ}
+    (a : Fin m → K) :
+    ∃ (b : Fin m → B) (e : B), e ≠ 0 ∧ ∀ i, φ (b i) = φ e * a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureRelations"]
+    m1["Algebra"]
+    m2["Value"]
+    m3["Edge"]
+    m4["BoundaryPoint"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FaceLemmas.MeasureRelations](../../../RankInduction/Purity/FaceLemmas/MeasureRelations.lean) · [Edge.Algebra](Algebra.lean) · [Edge.Value](Value.lean) · [MainConjecture.Edge](../../Edge.lean) · [ParallelLocusPoints.BoundaryPoint](../../../Companions/ParallelLocusPoints/BoundaryPoint.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Edge.lean | 2 | [Edge/Unit](Unit.lean) → [MainConjecture/Edge](../../Edge.lean) |
 | Companions | 1 | [Edge/Map](Map.lean) → [Companions/CharacterSumInduction](../../../Companions/CharacterSumInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

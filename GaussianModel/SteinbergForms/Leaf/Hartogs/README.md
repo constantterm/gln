@@ -16,17 +16,47 @@ One exit from this directory is [BumpProduct](BumpProduct.lean), imported by [Fi
 
 [Hartogs/BumpProduct](BumpProduct.lean) → [Irreducible/Potentials](../../FilledFibre/Irreducible/Potentials.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BumpProduct.lean](BumpProduct.lean#L47) at line 47
+## Statement of `exists_wall_le`
 
-~~~lean
-theorem exists_bump (three : 3 ≤ n) (m : f ∈ s.fns n) (b : ∀ z, ‖f z‖₊ ≤ C) (p : 0 < k) (supp : Bounded f.support) : ∃ B, Bounded B ∧
-~~~
+In this directory, [Hartogs.Runge](Runge.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L74) at line 74
+- $( k \thinspace a )$
 
-~~~lean
-theorem Fun.LocallyNear.exists_cut {φ : L.Fun} {U V V' : Set (Pt n)} {w} (h : φ.LocallyNear (U ∩ V) w) (b : Bounded V) (s : Special V) (s' : Special V')
-~~~
+The conclusion is
+
+$$
+\exists C , \forall z \in U , z . \mathsf{wall} \thinspace k \thinspace a \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wall_le
+    (k a) :
+    ∃ C, ∀ z ∈ U, z.wall k a ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Runge"]
+    m2["BumpProduct"]
+    m3["ApproximateSurjectivity"]
+    m4["Regions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Hartogs.Main](Main.lean) · [Hartogs.Runge](Runge.lean) · [Hartogs.BumpProduct](BumpProduct.lean) · [Cells.ApproximateSurjectivity](../../FilledFibre/Cells/ApproximateSurjectivity.lean) · [DiagonalSchwarz.Regions](../../FilledFibre/Cells/DiagonalSchwarz/Regions.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PotentialTheory | 2 | [Hartogs/CompactMonodromyBumps](CompactMonodromyBumps.lean) → [PotentialTheory/BerkovichTopology](../PotentialTheory/BerkovichTopology.lean) |
 | Montel | 1 | [Hartogs/NarrowFrame](NarrowFrame.lean) → [Montel/EdgeJetBounds](../Montel/EdgeJetBounds.lean) |
 | Morse | 1 | [Hartogs/LocallyNearlyAnalytic](LocallyNearlyAnalytic.lean) → [Morse/RowsOnCharts](../Morse/RowsOnCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

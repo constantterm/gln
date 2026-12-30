@@ -16,17 +16,45 @@ One exit from this directory is [PeriodTheorem/Main](PeriodTheorem/Main.lean), i
 
 [PeriodTheorem/Main](PeriodTheorem/Main.lean) → [MainTheorems/OfVojtaInequality](../Assembly/MainTheorems/OfVojtaInequality.lean) → [MainTheorems/Main](../Assembly/MainTheorems/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodTheorem/Main.lean](PeriodTheorem/Main.lean#L44) at line 44
+## Statement of `exp_eq_one_iff_int`
 
-~~~lean
-theorem faltings : MainClauses.AbelianCuspForms.Faltings :=
-~~~
+In this subtree, [AppellHumbert.LineBundleKernel](AppellHumbert/LineBundleKernel.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeronOggShafarevich/AmpleLineBundle.lean](NeronOggShafarevich/AmpleLineBundle.lean#L58) at line 58
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem ample : LAmple := by
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( 2 \cdot \pi \cdot I \cdot r ) = 1 \leftrightarrow \exists m : \mathbb{Z} , r = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_eq_one_iff_int
+    (r : ℝ) :
+    exp (2 * π * I * r) = 1 ↔ ∃ m : ℤ, r = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LineBundleKernel"]
+    m2["LevelPairingKernel"]
+    m3["WeilPairingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AppellHumbert.Defs](AppellHumbert/Defs.lean) · [AppellHumbert.LineBundleKernel](AppellHumbert/LineBundleKernel.lean) · [RiemannForm.LevelPairingKernel](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/RiemannForm/LevelPairingKernel.lean) · [AppellHumbert.WeilPairingTheorems](AppellHumbert/WeilPairingTheorems.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ theorem ample : LAmple := by
 | ModuliSpaces | 28 | [Algebraisation/AdditionFormulas](Algebraisation/AdditionFormulas.lean) → [SiegelFamily/Main](../ModuliSpaces/SiegelFamily/Main.lean) |
 | Curves | 14 | [AppellHumbert/ComplexFibres](AppellHumbert/ComplexFibres.lean) → [InAbelianSchemes/Main](../Curves/InAbelianSchemes/Main.lean) |
 | AnabelianGeometry | 10 | [PeriodTheorem/Main](PeriodTheorem/Main.lean) → [GaloisRepresentations/ModularityHypotheses](../../../../AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/ModularityHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

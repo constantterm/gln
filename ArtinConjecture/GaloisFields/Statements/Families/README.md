@@ -16,17 +16,52 @@ One exit from this directory is [GoodPoints](GoodPoints.lean), imported by [Solu
 
 [Families/GoodPoints](GoodPoints.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodPoints.lean](GoodPoints.lean#L12) at line 12
+## Statement of `mem_Gal`
 
-~~~lean
-def eigensystemAtPoint {L : Type} [Field L] (y : bT D c →+* L) (w : RamanujanSelberg.Pl D.K) (j : ℕ) : L := y (heckeOperatorFamily w j)
-~~~
+In a related module on the import path, [ProsolubleField.MaximalAllowedFields](../../NumberFields/ProsolubleField/MaximalAllowedFields.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DataSlopesBreaks.lean](DataSlopesBreaks.lean#L35) at line 35
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-structure I1 where
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DataSlopesBreaks"]
+    m1["MaximalAllowedFields"]
+    m2["LocalGlobalCompatibility"]
+    m3["Defs"]
+    m4["MainTheoremsDescent"]
+    m5["PowerLemma"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Families.DataSlopesBreaks](DataSlopesBreaks.lean) · [ProsolubleField.MaximalAllowedFields](../../NumberFields/ProsolubleField/MaximalAllowedFields.lean) · [EndStatements.LocalGlobalCompatibility](../../../../Reciprocity/RegularWeight/Statements/EndStatements/LocalGlobalCompatibility.lean) · [AutomorphicForms.Defs](../AutomorphicForms/Defs.lean) · [Automorphy.MainTheoremsDescent](../Automorphy/MainTheoremsDescent.lean) · [Preliminaries.PowerLemma](../../GaloisRepresentations/Preliminaries/PowerLemma.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 6 | [Families/DataSlopesBreaks](DataSlopesBreaks.lean) → [Preliminaries/PowerLemma](../../GaloisRepresentations/Preliminaries/PowerLemma.lean) |
 | GlobalData | 4 | [Families/DataSlopesBreaks](DataSlopesBreaks.lean) → [GlobalData/HassePrinciple](../GlobalData/HassePrinciple.lean) |
 | NumberFields | 4 | [Families/DataSlopesBreaks](DataSlopesBreaks.lean) → [AuxiliaryData/MultiquadraticGenerators](../../NumberFields/AuxiliaryData/MultiquadraticGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

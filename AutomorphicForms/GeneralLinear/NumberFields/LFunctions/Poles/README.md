@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Statements/P
 
 [Poles/Lemmas](Lemmas.lean) → [Parameters/FrobeniusElements](../../Statements/Parameters/FrobeniusElements.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L65) at line 65
+## Statement of `centralTwist_add`
 
-~~~lean
-theorem s_flow : St_flow Λ := by
-~~~
+In this directory, [Poles.Lifts](Lifts.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( t : J \to \mathbb{R} )$
 
-~~~lean
-theorem pairPole (t : AdelicTransferComparison.Transfers) (K : Type) [Field K] [NumberField K] : PairPole K := pairPole_of final t K
-~~~
+- $( y \thinspace y^{\prime} : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{zt} \thinspace n \thinspace t \thinspace ( y + y^{\prime} ) = \mathsf{zt} \thinspace n \thinspace t \thinspace y \cdot \mathsf{zt} \thinspace n \thinspace t \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centralTwist_add
+    (t : J → ℝ)
+    (y y' : ℝ) :
+    zt n t (y + y') = zt n t y * zt n t y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Lifts"]
+    m2["Main"]
+    m3["FrobeniusElements"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Poles.Lemmas](Lemmas.lean) · [Poles.Lifts](Lifts.lean) · [Poles.Main](Main.lean) · [Parameters.FrobeniusElements](../../Statements/Parameters/FrobeniusElements.lean) · [Representations.Steps](../../Statements/Representations/Steps.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [Poles/LabelledModel](LabelledModel.lean) → [SatoTateComponents/Steps](../../GaloisRepresentations/SatoTateComponents/Steps.lean) |
 | Statements | 2 | [Poles/Lemmas](Lemmas.lean) → [Parameters/FrobeniusElements](../../Statements/Parameters/FrobeniusElements.lean) |
 | AutomorphicForms | 1 | [Poles/LabelledModel](LabelledModel.lean) → [Cuspidality/ChebotarevFiniteImages](../../AutomorphicForms/Cuspidality/ChebotarevFiniteImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

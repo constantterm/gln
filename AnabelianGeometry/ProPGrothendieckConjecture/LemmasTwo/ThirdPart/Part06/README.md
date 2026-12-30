@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ReciprocityL
 
 [Part06/Lemmas](Lemmas.lean) → [HodgeTateWeights/FillingCurve](../../../../ReciprocityLaw/HodgeTateWeights/FillingCurve.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L83) at line 83
+## Statement of `curveOfFilledLayers_of_padicSubfieldFreeCriterion`
 
-~~~lean
-theorem curveOfFilledLayers_of_padicSubfieldFreeCriterion (fl : T1.K.FilledLayersClosedSurfaces) : CurveOfFilledLayers := by
-~~~
+In this directory, [Part06.Lemmas](Lemmas.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $( \mathsf{fl} : \mathsf{T1} . K . \mathbf{N1} )$
 
-~~~lean
-def CorrespondenceCutsOutClasses (Λ : Set ℕ) (p : ℕ) {K Ω Q E : Type} [Field K] [Field Ω] [Algebra K Ω] [Group Q] [TopologicalSpace Q] [Group E] [TopologicalSpace E] (S : Set Q) (j : Q →* E) (π : E →* (…
-~~~
+Here $\mathbf{N1}$ denotes `FilledLayersClosedSurfaces`, $\mathbf{N2}$ denotes `CurveOfFilledLayers`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfFilledLayers_of_padicSubfieldFreeCriterion
+    (fl : T1.K.FilledLayersClosedSurfaces) :
+    CurveOfFilledLayers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Lemmas"]
+    m2["Part01"]
+    m3["Part07"]
+    m4["FillingCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Part06.Statements](Statements.lean) · [Part06.Lemmas](Lemmas.lean) · [Lemmas.Part01](../../Part26/Part11/Lemmas/Part01.lean) · [Lemmas.Part07](../../Part26/Part11/Lemmas/Part07.lean) · [HodgeTateWeights.FillingCurve](../../../../ReciprocityLaw/HodgeTateWeights/FillingCurve.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReciprocityLaw | 1 | [Part06/Lemmas](Lemmas.lean) → [HodgeTateWeights/FillingCurve](../../../../ReciprocityLaw/HodgeTateWeights/FillingCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,45 @@ One exit from this directory is [Determinants/DeterminantValuation](Determinants
 
 [Determinants/DeterminantValuation](Determinants/DeterminantValuation.lean) → [IsogenyChains/Defs](../AbelianVarieties/IsogenyChains/Defs.lean) → … 17 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Determinants/DeterminantValuation.lean](Determinants/DeterminantValuation.lean#L579) at line 579
+## Statement of `sig_inr`
 
-~~~lean
-theorem invSym (n b : ℕ) (hn : 0 < n) (hbn : b ≤ n) : ∃ (c D : ℕ) (q : ℕ → MvPolynomial (Fin n) ℤ),
-~~~
+In this subtree, [Determinants.DeterminantValuation](Determinants/DeterminantValuation.lean#L290) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : M )$
+
+The conclusion is
+
+$$
+\mathsf{sig} \thinspace \Phi \thinspace A \thinspace ( \mathsf{inr} \thinspace x ) = \mathsf{gM} \thinspace \Phi \thinspace A \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sig_inr
+    (x : M) :
+    sig Φ A (inr x) = gM Φ A x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantValuation"]
+    m1["Defs"]
+    m2["FiniteAlgebra<br/>Localisation"]
+    m3["PrimaryParts"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Determinants.DeterminantValuation](Determinants/DeterminantValuation.lean) · [IsogenyChains.Defs](../AbelianVarieties/IsogenyChains/Defs.lean) · [IsogenyChains.FiniteAlgebraLocalisation](../AbelianVarieties/IsogenyChains/FiniteAlgebraLocalisation.lean) · [MonogenicSubgroups.PrimaryParts](../AbelianVarieties/MonogenicSubgroups/PrimaryParts.lean)
 
 ## Subdirectories
 
@@ -36,5 +70,3 @@ theorem invSym (n b : ℕ) (hn : 0 < n) (hbn : b ≤ n) : ∃ (c D : ℕ) (q : �
 | --- | ---: | --- |
 | AbelianVarieties | 4 | [Determinants/DeterminantValuation](Determinants/DeterminantValuation.lean) → [IsogenyChains/Defs](../AbelianVarieties/IsogenyChains/Defs.lean) |
 | ModuliSpaces | 1 | [Determinants/DeterminantValuation](Determinants/DeterminantValuation.lean) → [IwahoriModels/SubgroupSchemeMap](../ModuliSpaces/IwahoriModels/SubgroupSchemeMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

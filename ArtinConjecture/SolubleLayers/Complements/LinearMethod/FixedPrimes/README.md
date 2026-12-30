@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [Complements/Line
 
 [FixedPrimes/Main](Main.lean) → [LinearMethod/Assembly](../Assembly.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `model_at_type`
 
-~~~lean
-theorem fixedPrimes {c} (hc : Δ.Large c) {G : Main.Ground Δ c} (low : G.D.F = Δ.d9.F) (M : Model G B) : R.FixedPrimes M.Y := by
-~~~
+In this directory, [FixedPrimes.Hypotheses02](Hypotheses02.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Preliminaries.lean](Preliminaries.lean#L8) at line 8
+- $\lbrace J : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Base} \rbrace$
 
-~~~lean
-theorem input : Fam.Input M.setting (𝔰.values _) (𝔰.values _) := Fam.Source.input (D := M.setting) 𝔰
-~~~
+- $\lbrace \Delta : \mathsf{Main} . \mathsf{Data} \thinspace J \rbrace$
+
+- $\lbrace c : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Coef} \thinspace J \rbrace$
+
+- $\lbrace G : \mathsf{Ground} \thinspace \Delta \thinspace c \rbrace$
+
+- $\lbrace \mathsf{Bz} : Z . \mathsf{Base} \thinspace J . p \rbrace$
+
+- $( \mathsf{hF} : \mathsf{FamilyTheorems} )$
+
+- $( \mathsf{hB} : \mathsf{Bz} . \mathsf{Fits} )$
+
+- $\lbrace S : R . \mathsf{Setting} \thinspace J . p \rbrace$
+
+- $( \mathsf{hS} : G . \mathsf{Fits} \thinspace S )$
+
+The conclusion is
+
+$$
+\exists M : G . \mathsf{Model} \thinspace \mathsf{Bz} , M . S = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem model_at_type
+    {J : ArtinGalois.Fam.Base}
+    {Δ : Main.Data J}
+    {c : ArtinGalois.Fam.Coef J}
+    {G : Ground Δ c}
+    {Bz : Z.Base J.p}
+    (hF : FamilyTheorems)
+    (hB : Bz.Fits)
+    {S : R.Setting J.p}
+    (hS : G.Fits S) :
+    ∃ M : G.Model Bz, M.S = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyExistence"]
+    m1["Hypotheses02"]
+    m2["FixedPrimes"]
+    m3["Model"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FixedPrimes.FamilyExistence](../../../LinearMethod/FixedPrimes/FamilyExistence.lean) · [FixedPrimes.Hypotheses02](Hypotheses02.lean) · [Assembly.FixedPrimes](../Assembly/FixedPrimes.lean) · [Assembly.Model](../Assembly/Model.lean)
 
 ## Subdirectories
 
@@ -75,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 1 | [FixedPrimes/Preliminaries](Preliminaries.lean) → [RootTower/LayerZeta](../Crystalline/RootTower/LayerZeta.lean) |
 | Multivectors | 1 | [FixedPrimes/Preliminaries](Preliminaries.lean) → [InitialForms/BaseLayer](../Multivectors/InitialForms/BaseLayer.lean) |
 | Slice | 1 | [FixedPrimes/ArtinNorm](ArtinNorm.lean) → [Slice/MeasureOfLayers](../Slice/MeasureOfLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

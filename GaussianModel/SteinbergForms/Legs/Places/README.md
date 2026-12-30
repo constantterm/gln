@@ -16,17 +16,49 @@ One exit from this directory is [AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.
 
 [Places/AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.lean) → [Points/DegreeOnePrimes](../Heights/Points/DegreeOnePrimes.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicIntegerPrimes.lean](AlgebraicIntegerPrimes.lean#L85) at line 85
+## Statement of `mem_under`
 
-~~~lean
-theorem eq_of_stabilisers {Z : Type} [Group Z] {f g : Z →* GalQ} (onto : Function.Surjective g) (h : ∀ z x, g z x = x ↔ f z x = x) : f = g := by
-~~~
+In this directory, [Places.AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedPlaces.lean](TwistedPlaces.lean#L173) at line 173
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem artin (i : F →+* Qbar) {V : Set (Ideles.Class F)} (v : V ∈ 𝓝 1) : ∀ᶠ t in twisted C, ∀ c, (t.u, c) ∈ (C.W.artin i).rel →
-~~~
+The conclusion is
+
+$$
+x \in ( P . \mathsf{under} \thinspace i ) . \mathsf{asIdeal} \leftrightarrow \mathsf{mapRingHom} \thinspace i \thinspace x \in P . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_under
+    {x} :
+    x ∈ (P.under i).asIdeal ↔ mapRingHom i x ∈ P.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOverPrimes"]
+    m1["AlgebraicIntegerPrimes"]
+    m2["FrobeniusInertia"]
+    m3["Defs"]
+    m4["PrimeOfPlace"]
+    m5["DegreeOnePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.PlacesOverPrimes](../../../MaassForms/TwoLegs/Covers/PlacesOverPrimes.lean) · [Places.AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.lean) · [Arithmetic.FrobeniusInertia](../../../Foundations/Motives/Arithmetic/FrobeniusInertia.lean) · [Models.Defs](../Models/Defs.lean) · [Places.PrimeOfPlace](PrimeOfPlace.lean) · [Points.DegreeOnePrimes](../Heights/Points/DegreeOnePrimes.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ordinary | 1 | [Places/AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.lean) → [Ordinary/PolarisedVarietyCongruences](../Ordinary/PolarisedVarietyCongruences.lean) |
 | Points | 1 | [Places/AlgebraicIntegerPrimes](AlgebraicIntegerPrimes.lean) → [Points/ResidueAvoidingHyperplanes](../Points/ResidueAvoidingHyperplanes.lean) |
 | Theta | 1 | [Places/PrimeOfPlace](PrimeOfPlace.lean) → [ManySolutions/LiouvilleFinite](../../Theta/ManySolutions/LiouvilleFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

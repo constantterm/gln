@@ -16,17 +16,48 @@ One exit from this directory is [PermutingSatakeParameters](PermutingSatakeParam
 
 [GindikinKarpelevich/PermutingSatakeParameters](PermutingSatakeParameters.lean) → [ShiftedNonvanishing/Main](../../LFunctions/ShiftedNonvanishing/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PermutingSatakeParameters.lean](PermutingSatakeParameters.lean#L230) at line 230
+## Statement of `low_add`
 
-~~~lean
-theorem laurent_eq_zero_of_vanish_on_re_eq (hq : 1 < q) {F : (σ → ℂ) → ℂ} (hF : LocalFactorsTheory.Laurent q F) (t₀ : ℝ)
-~~~
+In this directory, [GindikinKarpelevich.RankOneIntegral](RankOneIntegral.lean#L274) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitCase.lean](SplitCase.lean#L112) at line 112
+- $( S )$
 
-~~~lean
-theorem tMsph : FlatFamiliesAll → CasselmanShalikaFamiliesAll → SectionPropertiesAll → IntertwiningRationalityAll → SphericalIntertwiningFactorAll := fun hF hC hS hR E _ _ _ n v ψ hn hok 𝔉 𝒲 =>
-~~~
+- $( \beta \thinspace \gamma : \kappa \times \kappa \to \mathsf{Fv} \thinspace F \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{low} \thinspace S \thinspace ( \beta + \gamma ) = \mathsf{low} \thinspace S \thinspace \beta \cdot \mathsf{low} \thinspace S \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low_add
+    (S)
+    (β γ : κ × κ → Fv F v) :
+    low S (β + γ) = low S β * low S γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaExponents"]
+    m1["RankOneIntegral"]
+    m2["CharacterStatements"]
+    m3["CasselmanShalikaAverage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Decompositions.IwasawaExponents](../Decompositions/IwasawaExponents.lean) · [GindikinKarpelevich.RankOneIntegral](RankOneIntegral.lean) · [ClassicalGroupCharacters.CharacterStatements](../../RepresentationTheory/ClassicalGroupCharacters/CharacterStatements.lean) · [GindikinKarpelevich.CasselmanShalikaAverage](CasselmanShalikaAverage.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [GindikinKarpelevich/SplitCase](SplitCase.lean) → [UnitaryLift/UnramifiedTheorems](../../AutomorphicForms/UnitaryLift/UnramifiedTheorems.lean) |
 | LFunctions | 1 | [GindikinKarpelevich/PermutingSatakeParameters](PermutingSatakeParameters.lean) → [ShiftedNonvanishing/Main](../../LFunctions/ShiftedNonvanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

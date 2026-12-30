@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [SecondOperator/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_eq_variable_mul_of_coeff_zero`
 
-~~~lean
-theorem fs_of (_ : HighCochainsStayHigh) (nk : PairDefectNilpotent) : StablePieceAtOne := by
-~~~
+In this directory, [SecondOperator.ConstantTrace](ConstantTrace.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L163) at line 163
+- $( h : \forall n \thinspace j , \mathsf{cf} \thinspace 0 \thinspace n \thinspace j \thinspace f = 0 )$
 
-~~~lean
-theorem Fg_comap_Fk : ForallSecondOperatorData fun p _ _ _ _ K θ d α β U x a => ∃ N, ∀ t ∈ FiniteOrderCharacters₂ p U, (∀ y : U, x y = 0 → t y = 1) → ∀ r (b : Fin r → _) μ B, Ba θ d α β (PlaneCharacter …
-~~~
+The conclusion is
+
+$$
+\exists f^{\prime} , f = \mathsf{ww} \thinspace k \cdot f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_variable_mul_of_coeff_zero
+    (h : ∀ n j, cf 0 n j f = 0) :
+    ∃ f', f = ww k * f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bracket"]
+    m1["ConstantTrace"]
+    m2["StableRow"]
+    m3["GradedBasis"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GradedFrames.Bracket](../../../WeightsOfLogarithms/GradedFrames/Bracket.lean) · [SecondOperator.ConstantTrace](ConstantTrace.lean) · [SecondOperator.StableRow](StableRow.lean) · [SecondOperator.GradedBasis](GradedBasis.lean) · [GradedFrames.Main](../../../WeightsOfLogarithms/GradedFrames/Main.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SecondOperator/Basic](Basic.lean) → [Assembly/Part03](../Assembly/Part03.lean) |
 | Lemmas.lean | 1 | [SecondOperator/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
 | RootProjectorStatements.lean | 1 | [SecondOperator/Basic](Basic.lean) → [AffineAction/RootProjectorStatements](../../RootProjectorStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

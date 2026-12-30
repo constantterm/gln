@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CommutatorClass/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `ab_surjOn_V`
 
-~~~lean
-theorem commutator_class_moved (p : ℕ) [Fact p.Prime] : I_Of p := by
-~~~
+In this directory, [CommutatorClass.CongruenceSubgroups](CongruenceSubgroups.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentCommutator.lean](IndependentCommutator.lean#L41) at line 41
+- $( a : M . B )$
 
-~~~lean
-theorem false_of_linearIndependent_of_forall_isModPowerKernel (hI : ClassHypotheses p) (h3 : 3 ≤ M.h) (g1 g2 w c y : M.V) (hc : c = g1 * g2 * g1⁻¹ * g2⁻¹)
-~~~
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_surjOn_V
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingOnCommutator"]
+    m1["CongruenceSubgroups"]
+    m2["SurfaceGroupStatements"]
+    m3["IndependentCommutator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CommutatorClass.NonvanishingOnCommutator](NonvanishingOnCommutator.lean) · [CommutatorClass.CongruenceSubgroups](CongruenceSubgroups.lean) · [ClosedSurfaceGroups.SurfaceGroupStatements](../SurfaceGroupStatements.lean) · [CommutatorClass.IndependentCommutator](IndependentCommutator.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [CommutatorClass/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

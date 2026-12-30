@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Lengths/Con
 
 [Descent/Main](Main.lean) → [Lengths/Conjugates](../Lengths/Conjugates.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_near`
 
-~~~lean
-theorem Descends.hull [Ground] {F m σ γ α : Type} [Field F] [NumberField F] [Algebra F Qbar] [Fintype σ] [DecidableEq σ] [Finite m]
-~~~
+In this directory, [Descent.Field](Field.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L22) at line 22
+- $( y : \mathsf{field} \thinspace \mathsf{matrices} \thinspace Y )$
 
-~~~lean
-structure Board where
-~~~
+- $( h : \forall g \in \mathsf{fixing} \thinspace F , \mathsf{dist} \thinspace Y \thinspace ( \mathsf{translate} \thinspace \mathsf{matrices} \thinspace 0 \thinspace g \thinspace Y ) \le \varepsilon )$
+
+The conclusion is
+
+$$
+\exists X , \mathsf{KF} \thinspace F \thinspace X \land \mathsf{dist} \thinspace Y \thinspace X \le 2 \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    (y : field matrices Y)
+    (h : ∀ g ∈ fixing F, dist Y (translate matrices 0 g Y) ≤ ε) :
+    ∃ X, KF F X ∧ dist Y X ≤ 2 * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Field"]
+    m2["SlopeAdditivityPrice"]
+    m3["Flow"]
+    m4["Words"]
+    m5["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.Defs](Defs.lean) · [Descent.Field](Field.lean) · [ProfileCalculus.SlopeAdditivityPrice](../../../GaussianModel/RationalPoints/ProfileCalculus/SlopeAdditivityPrice.lean) · [Constants.Flow](../../../GaussianModel/QuaternionForms/Complements/Completions/Constants/Flow.lean) · [Descent.Words](Words.lean) · [Descent.Model](Model.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lucas | 2 | [Descent/Main](Main.lean) → [Lucas/Covariant](../Lucas/Covariant.lean) |
 | Lengths | 1 | [Descent/Main](Main.lean) → [Lengths/Conjugates](../Lengths/Conjugates.lean) |
 | Single | 1 | [Descent/Defs](Defs.lean) → [Single/Main](../Single/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HyperplaneModule](HyperplaneModule.lean), impor
 
 [Rule/HyperplaneModule](HyperplaneModule.lean) → [JetContinuation/LineRenaming](../LineRenaming.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HyperplaneModule.lean](HyperplaneModule.lean#L33) at line 33
+## Statement of `unimodular_iff`
 
-~~~lean
-theorem hypZeta : HypZeta := by
-~~~
+In this directory, [Rule.IntegerChangeOfVariables](IntegerChangeOfVariables.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusLevelRenaming.lean](TorusLevelRenaming.lean#L41) at line 41
+- $( v : \mathsf{WittVec} \thinspace p )$
 
-~~~lean
-theorem torusLevelMove : TorusLevelMove := by
-~~~
+The conclusion is
+
+$$
+v . \mathsf{Unimodular} \leftrightarrow \mathsf{residue} \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unimodular_iff
+    (v : WittVec p) :
+    v.Unimodular ↔ residue v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LawsStatement"]
+    m1["IntegerChangeOfVariables"]
+    m2["SystemRule"]
+    m3["Rule.Main"]
+    m4["JetContinuation.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Rule.LawsStatement](LawsStatement.lean) · [Rule.IntegerChangeOfVariables](IntegerChangeOfVariables.lean) · [JetContinuation.SystemRule](../SystemRule.lean) · [Rule.Main](Main.lean) · [JetContinuation.Main](../Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafOrders.lean | 2 | [Rule/HyperplaneModule](HyperplaneModule.lean) → [JetContinuation/LeafOrders](../LeafOrders.lean) |
 | Line | 1 | [Rule/Lemmas](Lemmas.lean) → [Line/RenamingStatement](../Line/RenamingStatement.lean) |
 | LineRenaming.lean | 1 | [Rule/HyperplaneModule](HyperplaneModule.lean) → [JetContinuation/LineRenaming](../LineRenaming.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

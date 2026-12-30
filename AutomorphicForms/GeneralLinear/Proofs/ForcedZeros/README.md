@@ -16,17 +16,47 @@ One exit from this directory is [BaseVector](BaseVector.lean), imported by [Gene
 
 [ForcedZeros/BaseVector](BaseVector.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseVector.lean](BaseVector.lean#L85) at line 85
+## Statement of `tensor_comm₅`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → SymmetricFunctions.LocalIwasawaDecomposition₃ → MirabolicExpansi…
-~~~
+In this directory, [ForcedZeros.TensorCommutativity](TensorCommutativity.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockFactorization/Main.lean](BlockFactorization/Main.lean#L11) at line 11
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → ForcedZeros.St_zFc := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace b = \mathsf{ten} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_comm₅
+    (a b : Multiset ℂ) :
+    ten a b = ten b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctionZeros"]
+    m1["TensorCommutativity"]
+    m2["ForcedZeros"]
+    m3["BaseVector"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ForcedZeros.PartialLFunctionZeros](../../ForcedZeros/PartialLFunctionZeros.lean) · [ForcedZeros.TensorCommutativity](TensorCommutativity.lean) · [ForcedZeros.ForcedZeros](ForcedZeros.lean) · [ForcedZeros.BaseVector](BaseVector.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 2 | [ForcedZeros/ConjugateCoefficients](ConjugateCoefficients.lean) → [FormOperations/Conjugate](../ArchimedeanParameters/FormOperations/Conjugate.lean) |
 | WhittakerExponentBound | 2 | [BlockFactorization/SuperdiagonalDifference](BlockFactorization/SuperdiagonalDifference.lean) → [Denominators/LeadingTerms](../WhittakerExponentBound/Denominators/LeadingTerms.lean) |
 | GlobalArchimedeanVectors | 1 | [ForcedZeros/ConjugateCoefficients](ConjugateCoefficients.lean) → [GlobalArchimedeanVectors/ConjugateCharacter](../GlobalArchimedeanVectors/ConjugateCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

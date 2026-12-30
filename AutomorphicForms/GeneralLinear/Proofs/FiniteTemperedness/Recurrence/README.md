@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Recurrence/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `orbitSpan_le_of_mem`
 
-~~~lean
-theorem main : FiniteTemperedness.St_alg → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → ConverseTheoremPreliminaries.LocalCartanDecomposition → Iwahor…
-~~~
+In this directory, [Recurrence.BernsteinBound](BernsteinBound.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightTranslation.lean](RightTranslation.lean#L64) at line 64
+- $\lbrace \varphi \thinspace x : V \rbrace$
 
-~~~lean
-theorem mu {K : Subgroup (GL (Fin n) (v.adicCompletion k))} (C : AdelicGLComponentProperties k n) (P : Pts K) (s : Finset ℕ) (a : ℕ → ℂ) (g : ℕ → GL (Fin n) (v.adicCompletion k)) :
-~~~
+- $( \mathsf{hx} : x \in \mathsf{Sp} \thinspace \rho \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\mathsf{Sp} \thinspace \rho \thinspace x \le \mathsf{Sp} \thinspace \rho \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitSpan_le_of_mem
+    {φ x : V}
+    (hx : x ∈ Sp ρ φ) :
+    Sp ρ x ≤ Sp ρ φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectors"]
+    m1["BernsteinBound"]
+    m2["WhittakerStep"]
+    m3["MultivariateShift"]
+    m4["DominantMonoid"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Recurrence.FixedVectors](FixedVectors.lean) · [Recurrence.BernsteinBound](BernsteinBound.lean) · [Recurrence.WhittakerStep](WhittakerStep.lean) · [FiniteTemperedness.MultivariateShift](../MultivariateShift.lean) · [Recurrence.DominantMonoid](DominantMonoid.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultivariateShift.lean | 1 | [Recurrence/FixedVectors](FixedVectors.lean) → [FiniteTemperedness/MultivariateShift](../MultivariateShift.lean) |
 | TorusBound.lean | 1 | [Recurrence/RightTranslation](RightTranslation.lean) → [FiniteTemperedness/TorusBound](../TorusBound.lean) |
 | TorusGrowth.lean | 1 | [Recurrence/RightTranslation](RightTranslation.lean) → [FiniteTemperedness/TorusGrowth](../TorusGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

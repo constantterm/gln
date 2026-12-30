@@ -16,17 +16,57 @@ One exit from this directory is [RankOneFiniteOrder](RankOneFiniteOrder.lean), i
 
 [FrattiniLayer/RankOneFiniteOrder](RankOneFiniteOrder.lean) → [Part03/Part09](../../Curves/Part03/Part09.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneFiniteOrder.lean](RankOneFiniteOrder.lean#L100) at line 100
+## Statement of `eq_zero_of_finiteOrderPoint_vanishing`
 
-~~~lean
-theorem exists_pow_eq_one_of_rank_one [Fintype I] [DecidableEq I] [Nontrivial I] (Γ : Set (MvPowerSeries I ℤ_[p])) (σ : ℕ → MvPowerSeries I ℤ_[p] →+* MvPowerSeries I ℤ_[p]) (A : Matrix I I ℤ_[p]) (hA : …
-~~~
+In this directory, [FrattiniLayer.RankOneFiniteOrder](RankOneFiniteOrder.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologyTriviality.lean](HomologyTriviality.lean#L21) at line 21
+- $[ \mathsf{Finite} \thinspace I ]$
 
-~~~lean
-theorem auxiliaryStatement_of_irreducibleLayersCriterion (t2 : ProPGrothendieck.IR.T2) (r4 : ProPGrothendieck.IR.R4) (vg : ProPGrothendieck.IR.CofinalIrreducibilityCriterion) (hif : ProPGrothendieck.IR.…
-~~~
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace I \thinspace \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+- $( h : \forall e , \mathbf{N2} \thinspace e \to e \thinspace f = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isFiniteOrderPoint`.
+
+The conclusion is
+
+$$
+f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_finiteOrderPoint_vanishing
+    [Finite I]
+    {f : MvPowerSeries I ℤ_[p]}
+    (h : ∀ e, isFiniteOrderPoint e → e f = 0) :
+    f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainRule"]
+    m1["RankOneFiniteOrder"]
+    m2["Part02"]
+    m3["RankOne"]
+    m4["Part09"]
+    m5["Continuous<br/>AutomorphismTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.ChainRule](../SurfaceGroupCase/Jets/ChainRule.lean) · [FrattiniLayer.RankOneFiniteOrder](RankOneFiniteOrder.lean) · [Lemmas.Part02](../SurfaceGroupCase/Lemmas/Part02.lean) · [FrattiniLayer.RankOne](RankOne.lean) · [Part03.Part09](../../Curves/Part03/Part09.lean) · [Layers.ContinuousAutomorphismTrace](../../PowerSeriesLayers/Layers/ContinuousAutomorphismTrace.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclotomicCharacter | 1 | [FrattiniLayer/HomologyTriviality](HomologyTriviality.lean) → [CyclotomicCharacter/Part01](../CyclotomicCharacter/Part01.lean) |
 | IrreducibleLayer | 1 | [FrattiniLayer/RankOne](RankOne.lean) → [Normalizer/Part02](../IrreducibleLayer/Normalizer/Part02.lean) |
 | IwasawaAlgebraRigidity | 1 | [FrattiniLayer/RankOneFiniteOrder](RankOneFiniteOrder.lean) → [TwistedRanks/TorsionPointsContinuous](../../IwasawaAlgebraRigidity/TwistedRanks/TorsionPointsContinuous.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DiscFunctors](DiscFunctors.lean), imported by [
 
 [PatchedFunctors/DiscFunctors](DiscFunctors.lean) → [BlockStep/DualEnd](../DualEnd.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiscFunctors.lean](DiscFunctors.lean#L96) at line 96
+## Statement of `IsAlgebraCompatible.prod`
 
-~~~lean
-theorem quo_mod (g : 𝔯.Λ →+* A) {M N : ∀ i : StageIndex₂, ModuleCat.{0} (𝔯.R i.1)} (f : M ⟶ N) (h : ∀ i, Quo p (f i).hom) : Quo p ((𝔯.mod g).map f).hom :=
-~~~
+In this directory, [PatchedFunctors.FunctorsWithLetters](FunctorsWithLetters.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StageFunctors.lean](StageFunctors.lean#L115) at line 115
+- $( w : \mathsf{List} \thinspace \iota )$
 
-~~~lean
-theorem exists_res (pos : n ≠ 0) (w : B.V ⊆ wild p K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J) (h₀ : IsCompactOpenSubgroupAt B.V J₀) : ∃ 𝔫 : NeatLevel p B,
-~~~
+The conclusion is
+
+$$
+\rho \thinspace ( w . \mathsf{map} \thinspace a ) . \mathsf{prod} \thinspace ( w . \mathsf{map} \thinspace b ) . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsAlgebraCompatible.prod
+    (w : List ι) :
+    ρ (w.map a).prod (w.map b).prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalComplex"]
+    m1["FunctorsWithLetters"]
+    m2["CoefficientDefs"]
+    m3["LawsTransfer"]
+    m4["TotalComplexPatching"]
+    m5["StageFunctors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.TotalComplex](../../PatchedComplexes/TotalComplex.lean) · [PatchedFunctors.FunctorsWithLetters](FunctorsWithLetters.lean) · [BlockStep.CoefficientDefs](../CoefficientDefs.lean) · [BlockStep.LawsTransfer](../LawsTransfer.lean) · [PatchedFunctors.TotalComplexPatching](TotalComplexPatching.lean) · [PatchedFunctors.StageFunctors](StageFunctors.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 7 | [PatchedFunctors/StageFunctors](StageFunctors.lean) → [EndOfStep/SplitRestrictions](../../../../AllFieldsProofs/BlockStep/EndOfStep/SplitRestrictions.lean) |
 | DualEnd.lean | 1 | [PatchedFunctors/DiscFunctors](DiscFunctors.lean) → [BlockStep/DualEnd](../DualEnd.lean) |
 | Main.lean | 1 | [PatchedFunctors/BlockComplex](BlockComplex.lean) → [BlockStep/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

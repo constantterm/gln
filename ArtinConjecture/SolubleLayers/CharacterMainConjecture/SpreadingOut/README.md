@@ -16,17 +16,48 @@ One exit from this directory is [Chart](Chart.lean), imported by [CharacterMainC
 
 [SpreadingOut/Chart](Chart.lean) → [CriticalTwists/Coefficients](../CriticalTwists/Coefficients.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chart.lean](Chart.lean#L241) at line 241
+## Statement of `mem_J`
 
-~~~lean
-theorem exists_tw {𝒞 : Z.Coeffs B} (h : Inside W 𝒞) (ℓ) : ∃ y : _ → Iwasawa W (Cl K.toSubgroup T) →+* 𝒞.C,
-~~~
+In this directory, [SpreadingOut.BlochKatoMultivector](BlochKatoMultivector.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlochKatoMultivector.lean](BlochKatoMultivector.lean#L221) at line 221
+- $\lbrace \tau \rbrace$
 
-~~~lean
-theorem sect_false (w : S.BranchWeightCondition false ψ) (reg : S.Reg false ψ) (hX : ∀ ξ ∈ X, ∀ s ∈ S.typ, P.wt (S.ch ξ) s = P.wt (S.ch ψ) s) :
-~~~
+- $( o : P . \mathsf{Over} \thinspace f \thinspace s \thinspace \tau )$
+
+The conclusion is
+
+$$
+\tau \in S . J \leftrightarrow s \notin S . \mathsf{typ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J
+    {τ}
+    (o : P.Over f s τ) :
+    τ ∈ S.J ↔ s ∉ S.typ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annihilators"]
+    m1["BlochKatoMultivector"]
+    m2["BoundaryValues"]
+    m3["SpreadingIdentities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpreadingOut.Annihilators](Annihilators.lean) · [SpreadingOut.BlochKatoMultivector](BlochKatoMultivector.lean) · [SpreadingOut.BoundaryValues](BoundaryValues.lean) · [MixedTypes.SpreadingIdentities](../MixedTypes/SpreadingIdentities.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [SpreadingOut/BoundaryValues](BoundaryValues.lean) → [TwistFamilies/FamilyExponentials](../../AutomorphicForms/TwistFamilies/FamilyExponentials.lean) |
 | ExponentialDuality | 1 | [SpreadingOut/Chart](Chart.lean) → [ExponentialDuality/DualExponential](../ExponentialDuality/DualExponential.lean) |
 | HolomorphicIdentity | 1 | [SpreadingOut/Chart](Chart.lean) → [HolomorphicIdentity/Defs](../HolomorphicIdentity/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

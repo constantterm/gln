@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Filters/Ex
 
 [HullInvariance/Main](Main.lean) → [Filters/ExactFrames](../ExactFrames.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `exists_copy_iso`
 
-~~~lean
-theorem gauss (units : 𝓡.HasUnits) {V : Space K P} (k : ℝ) (pa : 0 < a) (pb : 0 < b) (o : t ∈ Ioo 0 1) (e : 0 < ε) (v : V.Valid) (pad : 𝓡.Pad V.toSample₂) :
-~~~
+In this directory, [HullInvariance.Basic](Basic.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L64) at line 64
+- $( n : N . \mathsf{Valid} )$
 
-~~~lean
-theorem Raw.points (𝓡 : Raw 𝓢) (fits : 𝓢.Fits Q) (pad : ∀ s, 𝓡.Pad (Q.plain s)) (m : Level) (pa : 0 < a) (pb : 0 < b) (o : t ∈ Ioo 0 1) (p : 0 < ε) :
-~~~
+$$
+( i : N . \mathsf{toSample}_{2} . \mathsf{Iso} \thinspace Y )
+$$
+
+- $( c : U . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists M : \mathsf{Space} \thinspace K \thinspace P , M . \mathsf{Valid} \land \mathsf{Disjoint} \thinspace U \thinspace M . \mathsf{sites} \land M . \mathsf{toSample}_{2} = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_copy_iso
+    (n : N.Valid)
+    (i : N.toSample₂.Iso Y)
+    (c : U.Countable) :
+    ∃ M : Space K P, M.Valid ∧ Disjoint U M.sites ∧ M.toSample₂ = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HullInvariance.Basic"]
+    m2["CompleteSystems.Basic"]
+    m3["ProportionComparison"]
+    m4["Points"]
+    m5["GaussMultiplicities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HullInvariance.Defs](Defs.lean) · [HullInvariance.Basic](Basic.lean) · [CompleteSystems.Basic](../../../../CompleteSystems/Basic.lean) · [Exact.ProportionComparison](../../ProportionComparison.lean) · [HullInvariance.Points](Points.lean) · [HullInvariance.GaussMultiplicities](GaussMultiplicities.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExactFrames.lean | 1 | [HullInvariance/Main](Main.lean) → [Filters/ExactFrames](../ExactFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

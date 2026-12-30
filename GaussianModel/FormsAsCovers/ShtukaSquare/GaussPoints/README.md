@@ -16,17 +16,53 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [ThickPoint
 
 [GaussPoints/Kernels](Kernels.lean) → [SpreadLaw/ThinWords](../ThickPoint/SpreadLaw/ThinWords.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L35) at line 35
+## Statement of `le_iff_dist`
 
-~~~lean
-theorem Cycle.ruled (Λ : Lifts p σ δ) (e : Root p) {X : L.Sub Unit} {T} (o : On T X) (c : T.Countable) (apart : Disjoint (levels (matrices L)).sites T)
-~~~
+In this directory, [GaussPoints.Line](Line.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Schwarz.lean](Schwarz.lean#L180) at line 180
+- $\lbrace K : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem sum_le (few : M ≤ δ * p) {a : P → σ → ZMod p} (simple : Zero.IsSimple M a) : ∑ j, 𝔼 i, d.defect q (Z (ε.point (Λ.lift (a j) i) (Λ.u i))) C ≤
-~~~
+- $[ \mathsf{Ranked} \thinspace K ]$
+
+- $\lbrace X \thinspace Y : K . \mathsf{Sub} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+X \le Y \leftrightarrow \mathsf{dist} \thinspace Y \thinspace X \le \mathsf{rk} \thinspace Y - \mathsf{rk} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_dist
+    {K : Lin}
+    [Ranked K]
+    {X Y : K.Sub ι} :
+    X ≤ Y ↔ dist Y X ≤ rk Y - rk X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialModel"]
+    m1["Line"]
+    m2["RiemannInequality"]
+    m3["ShortDirectionMarks"]
+    m4["Depth"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Pencil.MonomialModel](../../../AllRanks/Heights/Pencil/MonomialModel.lean) · [GaussPoints.Line](Line.lean) · [GaussPoints.RiemannInequality](RiemannInequality.lean) · [ShortVectors.ShortDirectionMarks](../../../AllRanks/Heights/ShortVectors/ShortDirectionMarks.lean) · [GaussPoints.Depth](Depth.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThickPoint | 12 | [GaussPoints/Kernels](Kernels.lean) → [SpreadLaw/ThinWords](../ThickPoint/SpreadLaw/ThinWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

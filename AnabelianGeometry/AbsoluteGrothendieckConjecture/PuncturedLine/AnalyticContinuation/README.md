@@ -16,17 +16,49 @@ One exit from this directory is [AnalyticMonodromy](AnalyticMonodromy.lean), imp
 
 [AnalyticContinuation/AnalyticMonodromy](AnalyticMonodromy.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticMonodromy.lean](AnalyticMonodromy.lean#L79) at line 79
+## Statement of `gl_big`
 
-~~~lean
-theorem analyticGenerators_of_largeCircleInertia : LargeCircleInertiaAtInfinity → AbsoluteGrothendieck.PuncturedLineGroup.AnalyticStatement := by
-~~~
+In this directory, [AnalyticContinuation.Gluing](Gluing.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L44) at line 44
+- $( D : \mathsf{Finset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem gl_glue : AbsoluteGrothendieck.PuncturedLineGroup.Glue_Cut := by
-~~~
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , 0 \lt T \land \forall e \in D , ( e . \mathsf{re} \lt T \land - T \lt e . \mathsf{re} ) \land ( e . \mathsf{im} \lt T \land - T \lt e . \mathsf{im} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_big
+    (D : Finset ℂ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ e ∈ D, (e.re < T ∧ -T < e.re) ∧ (e.im < T ∧ -T < e.im)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Comparison"]
+    m1["Gluing"]
+    m2["ConvexSections"]
+    m3["SectionUniqueness"]
+    m4["AnalyticMonodromy"]
+    m5["FreenessMarkingDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnalyticContinuation.Comparison](Comparison.lean) · [AnalyticContinuation.Gluing](Gluing.lean) · [PlaneCovering.ConvexSections](../../FundamentalGroupGenerators/PlaneCovering/ConvexSections.lean) · [PlaneCovering.SectionUniqueness](../../FundamentalGroupGenerators/PlaneCovering/SectionUniqueness.lean) · [AnalyticContinuation.AnalyticMonodromy](AnalyticMonodromy.lean) · [PuncturedLine.FreenessMarkingDescent](../FreenessMarkingDescent.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [AnalyticContinuation/AnalyticMonodromy](AnalyticMonodromy.lean) → [PuncturedLine/Main](../Main.lean) |
 | Foundations | 1 | [AnalyticContinuation/AnalyticMonodromy](AnalyticMonodromy.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | RootMonodromy | 1 | [AnalyticContinuation/AnalyticMonodromy](AnalyticMonodromy.lean) → [RootMonodromy/ActionOnRoots](../RootMonodromy/ActionOnRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [CuspForms](CuspForms.lean), imported by [Automo
 
 [AutomorphicRepresentations/CuspForms](CuspForms.lean) → [CuspidalBasics/FieldIsomorphismTransport](../../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspForms.lean](CuspForms.lean#L8) at line 8
+## Statement of `p_left`
 
-~~~lean
-def Inv : Prop := ∀ (K : Type) [Field K] [NumberField K] (ι : Type) [Fintype ι] [DecidableEq ι]
-~~~
+In this directory, [AutomorphicRepresentations.CompatibleSystems](CompatibleSystems.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassificationAndLFunctions.lean](ClassificationAndLFunctions.lean#L29) at line 29
+- $\lbrace a \thinspace b \thinspace c : \mathsf{Type} \rbrace$
 
-~~~lean
-structure EssentiallyCuspidalLeviDatum (K : Type) [Field K] [NumberField K] (n : ℕ) where
-~~~
+- $[ \mathsf{Fintype} \thinspace b ]$
+
+- $( A : \mathsf{Matrix} \thinspace a \thinspace b \thinspace K )$
+
+- $( M : \mathsf{Matrix} \thinspace b \thinspace c \thinspace L )$
+
+The conclusion is
+
+$$
+( A . \mathsf{map} \thinspace K . \mathsf{subtype} \cdot M ) . \mathsf{map} \thinspace p = A \cdot M . \mathsf{map} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_left
+    {a b c : Type}
+    [Fintype b]
+    (A : Matrix a b K)
+    (M : Matrix b c L) :
+    (A.map K.subtype * M).map p = A * M.map p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HypothesisBundles"]
+    m1["AutomorphicRepresentations.<br/>CompatibleSystems"]
+    m2["PotentialAutomorphy"]
+    m3["DensityOfFrobenii"]
+    m4["PotentialAutomorphy.<br/>CompatibleSystems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Definitions.HypothesisBundles](../../AutomorphicForms/Definitions/HypothesisBundles.lean) · [AutomorphicRepresentations.CompatibleSystems](CompatibleSystems.lean) · [AutomorphicRepresentations.PotentialAutomorphy](PotentialAutomorphy.lean) · [Patching.DensityOfFrobenii](../../GaloisRepresentations/Patching/DensityOfFrobenii.lean) · [PotentialAutomorphy.CompatibleSystems](../../GaloisRepresentations/PotentialAutomorphy/CompatibleSystems.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 7 | [AutomorphicRepresentations/PotentialAutomorphy](PotentialAutomorphy.lean) → [Conjugates/Statement](../../../../Reciprocity/LocalLanglands/Conjugates/Statement.lean) |
 | LFunctions | 2 | [AutomorphicRepresentations/ClassificationAndLFunctions](ClassificationAndLFunctions.lean) → [RankinSelberg/Statements](../../LFunctions/RankinSelberg/Statements.lean) |
 | Assembly | 1 | [AutomorphicRepresentations/PadicHodgeTheory](PadicHodgeTheory.lean) → [GlobalComparison/UnitaryModels](../../Assembly/GlobalComparison/UnitaryModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

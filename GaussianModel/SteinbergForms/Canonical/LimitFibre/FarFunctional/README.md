@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/LimitC
 
 [FarFunctional/Main](Main.lean) → [LimitComparison/Charts](../../LimitComparison/Charts.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `unique`
 
-~~~lean
-theorem exists_far : ∀ᶠ W in atTop, ∀ [SteinbergRankThree.Datum] {I G : Type} [Group G] {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)]
-~~~
+In this directory, [FarFunctional.CommonMarkedRing](CommonMarkedRing.lean#L49) gives the following theorem. Section variables and instances remain in scope.
 
-From [CommonMarkedRing.lean](CommonMarkedRing.lean#L165) at line 165
+The conclusion is
 
-~~~lean
-theorem exists_actions (pos : 0 < c) (cS : S.Countable) (le : L.sites ⊆ S) (sep : ∀ i, (𝒯 i).Separated (Z i) q (3 * q * c * M i)) :
-~~~
+$$
+L . \mathsf{Lim} \thinspace a \thinspace f \to L . \mathsf{Lim} \thinspace a \thinspace g \to f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique :
+    L.Lim a f → L.Lim a g → f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["CommonMarkedRing"]
+    m2["Basic"]
+    m3["ImageConvergence"]
+    m4["Limit"]
+    m5["NonSplitting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FarFunctional.Gauge](Gauge.lean) · [FarFunctional.CommonMarkedRing](CommonMarkedRing.lean) · [Fibre.Basic](../Fibre/Basic.lean) · [FarFunctional.ImageConvergence](ImageConvergence.lean) · [Cox.Limit](../../RationalModel/Cox/Limit.lean) · [Connectedness.NonSplitting](../Connectedness/NonSplitting.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Connectedness | 1 | [FarFunctional/CommonMarkedRing](CommonMarkedRing.lean) → [Connectedness/NonSplitting](../Connectedness/NonSplitting.lean) |
 | LimitComparison | 1 | [FarFunctional/Main](Main.lean) → [LimitComparison/Charts](../../LimitComparison/Charts.lean) |
 | Purity | 1 | [FarFunctional/CommonMarkedRing](CommonMarkedRing.lean) → [FlatLines/TranslateLimit](../../Purity/FlatLines/TranslateLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

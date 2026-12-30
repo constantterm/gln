@@ -16,17 +16,47 @@ One exit from this directory is [RealWeights](RealWeights.lean), imported by [Je
 
 [RankTwoBounds/RealWeights](RealWeights.lean) → [RankTwo/WeightIntervals](../../JetTheory/RankTwo/WeightIntervals.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealWeights.lean](RealWeights.lean#L163) at line 163
+## Statement of `natDegree_left_le_lineDegree`
 
-~~~lean
-theorem exists_line_of_pos (h : 0 < deltaStar N ω) : ∃ (a : ℕ) (f g : (ZMod p)[X]), Even a ∧ IsCoprime f g ∧
-~~~
+In this directory, [RankTwoBounds.Orders](Orders.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NodeSymmetry.lean](NodeSymmetry.lean#L96) at line 96
+- $( f \thinspace g : k [ X ] )$
 
-~~~lean
-theorem lineVal_six (hp : 7 ≤ p) {a : ℕ} (ha : Even a) {f g : (ZMod p)[X]} (h : IsCoprime f g)
-~~~
+The conclusion is
+
+$$
+f . \mathsf{natDegree} \le \mathsf{lineDegree}_{2} \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_left_le_lineDegree
+    (f g : k[X]) :
+    f.natDegree ≤ lineDegree₂ f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankTwo.Defs"]
+    m1["Orders"]
+    m2["RiemannHurwitzWronskian"]
+    m3["Frobenius"]
+    m4["GradedStructure.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankTwo.Defs](../../JetTheory/RankTwo/Defs.lean) · [RankTwoBounds.Orders](Orders.lean) · [RankTwoBounds.RiemannHurwitzWronskian](RiemannHurwitzWronskian.lean) · [RankTwoBounds.Frobenius](Frobenius.lean) · [GradedStructure.Defs](../../JetTheory/GradedStructure/Defs.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 1 | [RankTwoBounds/RealWeights](RealWeights.lean) → [RankTwo/WeightIntervals](../../JetTheory/RankTwo/WeightIntervals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

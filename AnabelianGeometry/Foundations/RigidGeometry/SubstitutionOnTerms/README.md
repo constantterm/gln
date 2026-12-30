@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [SubstitutionOnTerms/Main](Main.lean) → [CurveModels/Part13](../../Assembly/CurveModels/Part13.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `coeffwiseEquivSymm_mem_powerSeriesSubring`
 
-~~~lean
-theorem substitution_on_classes : O6e := substitution_on_classes_of (compatibleSeqPadicLinearity_holds oneUnitNormalForm_holds compatibleSystemsLimit_holds)
-~~~
+In this directory, [SubstitutionOnTerms.InverseOnCoefficients](InverseOnCoefficients.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootOnDisc.lean](RootOnDisc.lean#L62) at line 62
+- $\lbrace x : W . K \rbrace$
 
-~~~lean
-theorem substitutionRoot_Is (hN4 : N4) (T : Tm E S S') (ζ : S.K ≃+* S.K) (h : ∀ t, ‖ζ t‖ ≤ ‖t‖) (h' : ∀ t, ‖ζ.symm t‖ ≤ ‖t‖)
-~~~
+- $( \mathsf{hx} : x \in W . C . B )$
+
+Here $\mathbf{N1}$ denotes `CoeffwiseEquivSymm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace W \thinspace \zeta \thinspace h \thinspace h^{\prime} \thinspace x \in W . C . B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffwiseEquivSymm_mem_powerSeriesSubring
+    {x : W.K}
+    (hx : x ∈ W.C.B) :
+    CoeffwiseEquivSymm W ζ h h' x ∈ W.C.B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientMap"]
+    m1["InverseOnCoefficients"]
+    m2["DerivativeOfLogarithm"]
+    m3["Statement"]
+    m4["TransportedTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SubstitutionOnTerms.CoefficientMap](CoefficientMap.lean) · [SubstitutionOnTerms.InverseOnCoefficients](InverseOnCoefficients.lean) · [LogarithmicDerivative.DerivativeOfLogarithm](../LogarithmicDerivative/DerivativeOfLogarithm.lean) · [DiscAutomorphisms.Statement](../DiscAutomorphisms/Statement.lean) · [SubstitutionOnTerms.TransportedTerm](TransportedTerm.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SubstitutionOnTerms/Main](Main.lean) → [CurveModels/Part13](../../Assembly/CurveModels/Part13.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

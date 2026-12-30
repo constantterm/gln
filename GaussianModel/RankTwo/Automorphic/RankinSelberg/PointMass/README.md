@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Rank
 
 [PointMass/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `inv_mul_withArch`
 
-~~~lean
-theorem exists_mass (C : ℕ → ℝ) (N : ℕ) : ∃ (h k : 𝓢(mixedSpace F, ℂ)) (D : ℝ), ∀ {H : GA F → ℂ} {S b χ s₀}, Decays H C → Smooth H b C → Large S b →
-~~~
+In this directory, [PointMass.MellinDifferences](MellinDifferences.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveVectors.lean](PrimitiveVectors.lean#L98) at line 98
+- $( b : \mathsf{Idele} \thinspace F )$
 
-~~~lean
-theorem pairing_eq_primitive {H : GA F → ℂ} {C χ} {s : ℂ} (d : Decays H C) (r : Tate.Rapid Φ) (p : Plain S Φ) (h : s.re = 4) :
-~~~
+- $( u : \mathsf{mixedSpace} \thinspace F )$
+
+The conclusion is
+
+$$
+b^{-1} . 1 \cdot \mathsf{withArch} \thinspace u \thinspace 0 = \mathsf{withArch} \thinspace ( \mathsf{arch} \thinspace b^{-1} . 1 \cdot u ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mul_withArch
+    (b : Idele F)
+    (u : mixedSpace F) :
+    b⁻¹.1 * withArch u 0 = withArch (arch b⁻¹.1 * u) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerProducts"]
+    m1["MellinDifferences"]
+    m2["MellinTransform"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankinSelberg.EulerProducts](../EulerProducts.lean) · [PointMass.MellinDifferences](MellinDifferences.lean) · [Tate.MellinTransform](../Tate/MellinTransform.lean) · [PointMass.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Divisibility | 1 | [PointMass/PrimitiveVectors](PrimitiveVectors.lean) → [Divisibility/HeightMoments](../Divisibility/HeightMoments.lean) |
 | LocalContinuation.lean | 1 | [PointMass/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

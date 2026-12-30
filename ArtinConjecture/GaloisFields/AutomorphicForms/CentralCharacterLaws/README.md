@@ -16,17 +16,56 @@ One exit from this directory is [Global](Global.lean), imported by [LinearMethod
 
 [CentralCharacterLaws/Global](Global.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L7) at line 7
+## Statement of `irr_sub`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Cen2.globLaw_holds : ArtinGalois.AutomorphicHeckeAnalysis.Cen2.GlobLaw := by
-~~~
+In this directory, [CentralCharacterLaws.SplitPlace](SplitPlace.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertPlace.lean](InertPlace.lean#L90) at line 90
+- $\lbrace \rho : \mathsf{Representation} \thinspace \mathbb{C} \thinspace G \thinspace V \rbrace$
 
-~~~lean
-theorem locI_holds : ArtinGalois.AutomorphicHeckeAnalysis.Cen2.InertCentralLawUnramified := by
-~~~
+- $( h \rho : \rho . \mathsf{IsIrreducible} )$
+
+- $( S : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace V )$
+
+- $( \mathsf{hS} : \forall g , \forall v \in S , \rho \thinspace g \thinspace v \in S )$
+
+The conclusion is
+
+$$
+S = \bot \lor S = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irr_sub
+    {ρ : Representation ℂ G V}
+    (hρ : ρ.IsIrreducible)
+    (S : Submodule ℂ V)
+    (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) :
+    S = ⊥ ∨ S = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacter<br/>LocalLaws"]
+    m1["SplitPlace"]
+    m2["RightTranslates"]
+    m3["LocalComponentVectors"]
+    m4["UnitaryCentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaSystems.CentralCharacterLocalLaws](../../Statements/ThetaSystems/CentralCharacterLocalLaws.lean) · [CentralCharacterLaws.SplitPlace](SplitPlace.lean) · [EllipticConjugatePlace.RightTranslates](../EllipticConjugatePlace/RightTranslates.lean) · [FamilyFunctionalEquation.LocalComponentVectors](../../LFunctions/FamilyFunctionalEquation/LocalComponentVectors.lean) · [LocalComponents.UnitaryCentralCharacter](../LocalComponents/UnitaryCentralCharacter.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [CentralCharacterLaws/Global](Global.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | LocalComponents | 1 | [CentralCharacterLaws/SplitPlace](SplitPlace.lean) → [LocalComponents/UnitaryCentralCharacter](../LocalComponents/UnitaryCentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

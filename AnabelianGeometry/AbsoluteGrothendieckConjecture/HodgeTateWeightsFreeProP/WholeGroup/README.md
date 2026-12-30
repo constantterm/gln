@@ -16,17 +16,60 @@ One exit from this directory is [WeightOne](WeightOne.lean), imported by [HodgeT
 
 [WholeGroup/WeightOne](WeightOne.lean) → [Weights/WeightsExist](../Weights/WeightsExist.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightOne.lean](WeightOne.lean#L228) at line 228
+## Statement of `mem_level_zero_subgroup`
 
-~~~lean
-theorem hodgeTate_weights_level_zero (p : ℕ) [Fact p.Prime] : hodgeTateWeightsLevelZero p := by
-~~~
+In this directory, [WholeGroup.WeightOne](WeightOne.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def existsFreeProPRankTwo (p : ℕ) [Fact p.Prime] : Prop :=
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $( u : F )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `zmodPrimePowHomKernel`.
+
+The conclusion is
+
+$$
+u \in \mathbf{N2} \thinspace p \thinspace F \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_level_zero_subgroup
+    {F : Type}
+    [Group F]
+    [TopologicalSpace F]
+    (u : F) :
+    u ∈ zmodPrimePowHomKernel p F 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["WeightOne"]
+    m2["DifferenceQuotients.Main"]
+    m3["NormalizedTraces.Main"]
+    m4["WeightsExist"]
+    m5["SenOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WholeGroup.Statement](Statement.lean) · [WholeGroup.WeightOne](WeightOne.lean) · [DifferenceQuotients.Main](../../SenDataFromTilt/DifferenceQuotients/Main.lean) · [NormalizedTraces.Main](../../SenDataFromTilt/NormalizedTraces/Main.lean) · [Weights.WeightsExist](../Weights/WeightsExist.lean) · [ModuleJets.SenOperator](../../ClosedSurfaceGroups/ModuleJets/SenOperator.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOne | 1 | [WholeGroup/WeightOne](WeightOne.lean) → [RankOne/CrossedHomDetermined](../RankOne/CrossedHomDetermined.lean) |
 | SupportLemma | 1 | [WholeGroup/WeightOne](WeightOne.lean) → [SupportLemma/CoverLemmas](../SupportLemma/CoverLemmas.lean) |
 | Weights | 1 | [WholeGroup/WeightOne](WeightOne.lean) → [Weights/WeightsExist](../Weights/WeightsExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

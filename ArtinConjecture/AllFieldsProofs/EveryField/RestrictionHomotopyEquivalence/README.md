@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Patch
 
 [RestrictionHomotopyEquivalence/Main](Main.lean) → [PatchedComplexes/NegligibleStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleStrata.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `castDeg`
 
-~~~lean
-theorem isHomotopyEquivalence_restriction (le : 𝒜' ≤ 𝒜) (su : ∀ m, D.X.IsSupp (D.lev S m) (𝒜 m) ∧ D.X.IsSupp (D.lev S m) (𝒜' m))
-~~~
+In this directory, [RestrictionHomotopyEquivalence.SplitSurjection](SplitSurjection.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportStages.lean](SupportStages.lean#L9) at line 9
+- $\lbrace m \thinspace n : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem isog_res {p N : ℕ} [Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R]
-~~~
+- $\lbrace x : Y \rbrace$
+
+- $( k : x \in \mathbf{N1} . X \thinspace m )$
+
+- $( e : m = n )$
+
+Here $\mathbf{N1}$ denotes `DifferentialGrading`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} . X \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem castDeg
+    {m n : ℤ}
+    {x : Y}
+    (k : x ∈ DifferentialGrading.X m)
+    (e : m = n) :
+    x ∈ DifferentialGrading.X n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedField"]
+    m1["SplitSurjection"]
+    m2["InducedModules"]
+    m3["Strata"]
+    m4["SupportStages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.FixedField](../../../AllFields/EveryField/PatchedComplexes/FixedField.lean) · [RestrictionHomotopyEquivalence.SplitSurjection](SplitSurjection.lean) · [PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [OrdinaryChains.Strata](../../../AllFields/Complexes/OrdinaryChains/Strata.lean) · [RestrictionHomotopyEquivalence.SupportStages](SupportStages.lean)
 
 ## Files here
 
@@ -53,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RestrictionHomotopyEquivalence/Main](Main.lean) → [PatchedComplexes/NegligibleStrata](../../../AllFields/EveryField/PatchedComplexes/NegligibleStrata.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ExistsPullback](ExistsPullback.lean), imported 
 
 [PolarisedAbelianScheme/ExistsPullback](ExistsPullback.lean) → [AbelianSchemes/DescentFromPoints](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/DescentFromPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExistsPullback.lean](ExistsPullback.lean#L220) at line 220
+## Statement of `mem_homSubgroup`
 
-~~~lean
-theorem AlgebraicGeometry.PolarisedAbelianScheme.exists_isPullback
-~~~
+In this directory, [PolarisedAbelianScheme.SpreadingOutAutomorphism](SpreadingOutAutomorphism.lean#L641) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackComposition.lean](PullbackComposition.lean#L65) at line 65
+- $[ \mathsf{IsComm} \thinspace G ]$
 
-~~~lean
-theorem AlgebraicGeometry.PolarisedAbelianScheme.IsPullback.trans
-~~~
+- $\lbrace u : \mathsf{Endo} \thinspace G \rbrace$
+
+The conclusion is
+
+$$
+u \in \mathsf{homSubgroup} \leftrightarrow \mathsf{IsHom} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_homSubgroup
+    [IsComm G]
+    {u : Endo G} :
+    u ∈ homSubgroup ↔ IsHom u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroup<br/>LawBaseChange"]
+    m1["SpreadingOutAutomorphism"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["SpreadingOut<br/>PolarisedAutomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodReductionJacobian.RelativeGroupLawBaseChange](../../../Definitions/GoodReductionJacobian/RelativeGroupLawBaseChange.lean) · [PolarisedAbelianScheme.SpreadingOutAutomorphism](SpreadingOutAutomorphism.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [PolarisedAbelianScheme.SpreadingOutPolarisedAutomorphism](SpreadingOutPolarisedAutomorphism.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaGroup | 12 | [PolarisedAbelianScheme/ExistsPullbackUniverse](ExistsPullbackUniverse.lean) → [ThetaGroup/LocalThetaStructureOfSymmetric](../ThetaGroup/LocalThetaStructureOfSymmetric.lean) |
 | Functoriality | 6 | [PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed](AutomorphismFiniteOrderAlgClosed.lean) → [HeckeAction/LevelGroupConjugation](../../../../../Functoriality/SmallRank/ModuliSpaces/HeckeAction/LevelGroupConjugation.lean) |
 | FramedPolarised | 1 | [PolarisedAbelianScheme/ExistsPullbackUniverse](ExistsPullbackUniverse.lean) → [FramedPolarised/PullbackExists](../FramedPolarised/PullbackExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

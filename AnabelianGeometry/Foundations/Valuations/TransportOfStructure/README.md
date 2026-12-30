@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Su
 
 [TransportOfStructure/Main](Main.lean) → [SubstitutionOnClasses/Main](../../RigidGeometry/SubstitutionOnClasses/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `algebraMap_mem_V_iff`
 
-~~~lean
-theorem semilinearAutPreservesPicSubgroup_holds : SemilinearAutPreservesPicSubgroup := by
-~~~
+In this directory, [TransportOfStructure.IntegralConstants](IntegralConstants.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L35) at line 35
+- $( i : \mathsf{Fin} \thinspace M . n )$
 
-~~~lean
-theorem push_df (s : ConstantPreservingAut₃ Ω F) (Q Q' : HPlace Ω F) :
-~~~
+- $( c : \Omega )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c \in M . V \thinspace i \leftrightarrow c \in b . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_V_iff
+    (i : Fin M.n)
+    (c : Ω) :
+    algebraMap Ω F c ∈ M.V i ↔ c ∈ b.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationRingMap"]
+    m1["IntegralConstants"]
+    m2["Part08"]
+    m3["DiscTransport"]
+    m4["ResidueFieldMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TransportOfStructure.ValuationRingMap](ValuationRingMap.lean) · [TransportOfStructure.IntegralConstants](IntegralConstants.lean) · [CurveModels.Part08](../../Statements/CurveModels/Part08.lean) · [TransportOfStructure.DiscTransport](DiscTransport.lean) · [SemilinearSubstitution.ResidueFieldMap](../../RigidGeometry/SemilinearSubstitution/ResidueFieldMap.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 8 | [TransportOfStructure/Part02](Part02.lean) → [MovingDivisors/FixedPlaces](../../Curves/MovingDivisors/FixedPlaces.lean) |
 | RigidGeometry | 6 | [TransportOfStructure/Main](Main.lean) → [SubstitutionOnClasses/Main](../../RigidGeometry/SubstitutionOnClasses/Main.lean) |
 | GaloisRepresentations | 2 | [TransportOfStructure/Main](Main.lean) → [TateModuleLift/Main](../../GaloisRepresentations/TateModuleLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

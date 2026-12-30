@@ -16,11 +16,65 @@ One exit from this directory is [OpenContainingMaximalIdeals](OpenContainingMaxi
 
 [PrimeSpectrum/OpenContainingMaximalIdeals](OpenContainingMaximalIdeals.lean) → [HopfAlgebras/GroupLikeRankBound](../HopfAlgebras/GroupLikeRankBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenContainingMaximalIdeals.lean](OpenContainingMaximalIdeals.lean#L66) at line 66
+## Statement of `solution`
 
-~~~lean
-theorem PrimeSpectrum.eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-~~~
+In this directory, [PrimeSpectrum.OpenContainingMaximalIdeals](OpenContainingMaximalIdeals.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace A : \mathsf{Type} \thinspace u \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{IsJacobsonRing} \thinspace A ]$
+
+- $( U : \mathsf{Set} \thinspace ( \mathsf{PrimeSpectrum} \thinspace A ) )$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
+
+- $( \mathsf{hne} : U . \mathsf{Nonempty} )$
+
+- $( \mathsf{htrans} : \forall P \thinspace Q : \mathsf{PrimeSpectrum} \thinspace A , P . \mathsf{asIdeal} . \mathsf{IsMaximal} \to Q . \mathsf{asIdeal} . \mathsf{IsMaximal} \to P \in U \to Q \in U )$
+
+The conclusion is
+
+$$
+U = \mathsf{Set} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solution
+    {A : Type u}
+    [CommRing A]
+    [IsJacobsonRing A]
+    (U : Set (PrimeSpectrum A))
+    (hU : IsOpen U)
+    (hne : U.Nonempty)
+    (htrans : ∀ P Q : PrimeSpectrum A, P.asIdeal.IsMaximal → Q.asIdeal.IsMaximal → P ∈ U → Q ∈ U) :
+    U = Set.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["OpenContaining<br/>MaximalIdeals"]
+    m2["GroupLikeRankBound"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["TorsionCount"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [PrimeSpectrum.OpenContainingMaximalIdeals](OpenContainingMaximalIdeals.lean) · [HopfAlgebras.GroupLikeRankBound](../HopfAlgebras/GroupLikeRankBound.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [CanonicalLifts.TorsionCount](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/TorsionCount.lean)
 
 ## Files here
 
@@ -45,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HopfAlgebras | 1 | [PrimeSpectrum/OpenContainingMaximalIdeals](OpenContainingMaximalIdeals.lean) → [HopfAlgebras/GroupLikeRankBound](../HopfAlgebras/GroupLikeRankBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

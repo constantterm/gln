@@ -16,17 +16,49 @@ One exit from this directory is [Lines](Lines.lean), imported by [JetTheory/Grad
 
 [SteinbergRelations/Lines](Lines.lean) → [GradedStructure/Action](../../JetTheory/GradedStructure/Action.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lines.lean](Lines.lean#L58) at line 58
+## Statement of `cases`
 
-~~~lean
-theorem keepsSub_automorphism {u : M.toPP.defEndˣ} {x x' : M.F} {T : M.Sub Unit} (hT : Stab u.1 T)
-~~~
+In this directory, [SteinbergRelations.RootGroup](RootGroup.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientAction.lean](QuotientAction.lean#L100) at line 100
+- $( i \thinspace j : \mathbb{Z} )$
 
-~~~lean
-theorem quot_flag_eq_restrict (s : OnePoint K) : (S.quot h hρ).wh s = inducedFiltration₂ ⊤ O le_top (S.wh s) := by
-~~~
+The conclusion is
+
+$$
+\varepsilon \cdot ( j - i ) \lt 0 \lor \exists l : \mathbb{N} , j = i + \varepsilon \cdot l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cases
+    (i j : ℤ) :
+    ε * (j - i) < 0 ∨ ∃ l : ℕ, j = i + ε * l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["RootGroup"]
+    m2["Defs"]
+    m3["WeylElements"]
+    m4["QuotientAction"]
+    m5["Tails"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SteinbergRelations.Blocks](Blocks.lean) · [SteinbergRelations.RootGroup](RootGroup.lean) · [GradedStructure.Defs](../../JetTheory/GradedStructure/Defs.lean) · [SteinbergRelations.WeylElements](WeylElements.lean) · [SteinbergRelations.QuotientAction](QuotientAction.lean) · [SteinbergRelations.Tails](Tails.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 4 | [SteinbergRelations/Lines](Lines.lean) → [GradedStructure/Action](../../JetTheory/GradedStructure/Action.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

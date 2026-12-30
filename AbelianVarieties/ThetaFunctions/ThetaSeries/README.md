@@ -16,17 +16,44 @@ One exit from this directory is [OsgoodLemma](OsgoodLemma.lean), imported by [Th
 
 [ThetaSeries/OsgoodLemma](OsgoodLemma.lean) → [EmbeddedTorus/Part02](../EmbeddedTorus/Part02.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OsgoodLemma.lean](OsgoodLemma.lean#L139) at line 139
+## Statement of `lat_zero`
 
-~~~lean
-theorem analytic_tsum (hU : IsOpen U) {ι : Type} {f : ι → E → F}
-~~~
+In this directory, [ThetaSeries.TorsionValues](TorsionValues.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-abbrev V (n : Type) : Type := (n → ℝ) × (n → ℝ)
-~~~
+$$
+\mathsf{lat} \thinspace ( 0 : ( n \to \mathbb{Z} ) \times ( n \to \mathbb{Z} ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_zero :
+    lat (0 : (n → ℤ) × (n → ℤ)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["TorsionValues"]
+    m2["ProjectiveMap"]
+    m3["ProjectiveMapLemmas"]
+    m4["All"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaSeries.Sections](Sections.lean) · [ThetaSeries.TorsionValues](TorsionValues.lean) · [ThetaSeries.ProjectiveMap](ProjectiveMap.lean) · [ThetaSeries.ProjectiveMapLemmas](ProjectiveMapLemmas.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 9 | [ThetaSeries/Defs](Defs.lean) → [Polarisation/Defs](../Polarisation/Defs.lean) |
 | AlgebraicTheta | 4 | [ThetaSeries/ProjectiveMap](ProjectiveMap.lean) → [AlgebraicTheta/Part02](../AlgebraicTheta/Part02.lean) |
 | ThetaModels | 4 | [ThetaSeries/GaussianMajorant](GaussianMajorant.lean) → [ThetaModels/Products](../ThetaModels/Products.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

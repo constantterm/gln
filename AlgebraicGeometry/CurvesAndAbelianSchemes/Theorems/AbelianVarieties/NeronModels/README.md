@@ -16,17 +16,47 @@ One exit from this directory is [GenericFibreRestrictionInjective](GenericFibreR
 
 [NeronModels/GenericFibreRestrictionInjective](GenericFibreRestrictionInjective.lean) → [Homomorphisms/JacobianExtensionFromGenericFibre](../Homomorphisms/JacobianExtensionFromGenericFibre.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericFibreRestrictionInjective.lean](GenericFibreRestrictionInjective.lean#L81) at line 81
+## Statement of `exists_inv`
 
-~~~lean
-theorem NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated
-~~~
+In this directory, [NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen](JacobianAffineNeighbourhoodOfFibreDenseOpen.lean#L746) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianSchemeIsNeronModel.lean](AbelianSchemeIsNeronModel.lean#L723) at line 723
+- $( r : R )$
 
-~~~lean
-theorem NeronModelInfra.NeronModelPropertyBundle.of_abelianSchemePropertyBundle
-~~~
+The conclusion is
+
+$$
+\exists r^{\prime} : R , s \thinspace r^{\prime} = t \thinspace r \land t \thinspace r^{\prime} = s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r : R) :
+    ∃ r' : R, s r' = t r ∧ t r' = s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianAffineNeighbourhood<br/>OfFibreDenseOpen"]
+    m2["OpenCommand"]
+    m3["FiniteLocallyFree<br/>QuotientBaseChange"]
+    m4["JacobianAffine<br/>NeighbourhoodHenselian"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen](JacobianAffineNeighbourhoodOfFibreDenseOpen.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Morphisms.FiniteLocallyFreeQuotientBaseChange](../../Schemes/Morphisms/FiniteLocallyFreeQuotientBaseChange.lean) · [NeronModels.JacobianAffineNeighbourhoodHenselian](JacobianAffineNeighbourhoodHenselian.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 3 | [NeronModels/JacobianAbelianSchemeOfProperIdentityComponent](JacobianAbelianSchemeOfProperIdentityComponent.lean) → [CanonicalLifts/NeronOggShafarevich](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/NeronOggShafarevich.lean) |
 | Homomorphisms | 2 | [NeronModels/AbelianSchemeIsNeronModel](AbelianSchemeIsNeronModel.lean) → [Homomorphisms/JacobianExtensionFromGenericFibre](../Homomorphisms/JacobianExtensionFromGenericFibre.lean) |
 | RelativeGroupLaw | 1 | [NeronModels/JacobianFormalGroupKernelOfReduction](JacobianFormalGroupKernelOfReduction.lean) → [RelativeGroupLaw/JacobianInfinitesimalPointsTorsion](../RelativeGroupLaw/JacobianInfinitesimalPointsTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

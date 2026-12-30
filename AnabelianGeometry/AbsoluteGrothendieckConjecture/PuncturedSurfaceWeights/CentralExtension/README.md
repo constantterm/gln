@@ -16,17 +16,51 @@ One exit from this directory is [Splitting](Splitting.lean), imported by [GenusZ
 
 [CentralExtension/Splitting](Splitting.lean) → [CuspFormNondegeneracy/HeisenbergMaps](../../GenusZeroAndOpenSubgroups/CuspFormNondegeneracy/HeisenbergMaps.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L58) at line 58
+## Statement of `contHomZMod_map_one`
 
-~~~lean
-theorem centralRetractionKillsForm_holds : centralRetractionKillsForm p := by
-~~~
+In this directory, [CentralExtension.Defs](Defs.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L112) at line 112
+- $( l : \mathbf{N1} \thinspace p \thinspace F )$
 
-~~~lean
-theorem cupExtensionProj_surjective : Function.Surjective (cupExtensionProj l l') := fun x => ⟨cupExtensionMk l l' x 0, rfl⟩
-~~~
+Here $\mathbf{N1}$ denotes `locallyConstantHomsZMod`.
+
+The conclusion is
+
+$$
+( l : F \to \mathsf{ZMod} \thinspace p ) \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem contHomZMod_map_one
+    (l : locallyConstantHomsZMod p F) :
+    (l : F → ZMod p) 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Defs"]
+    m2["GenusBound"]
+    m3["VertexExtension"]
+    m4["Splitting"]
+    m5["HomomorphismExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [CentralExtension.Defs](Defs.lean) · [EdgeCount.GenusBound](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/EdgeCount/GenusBound.lean) · [EdgeCount.VertexExtension](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/EdgeCount/VertexExtension.lean) · [CentralExtension.Splitting](Splitting.lean) · [CentralExtension.HomomorphismExtension](HomomorphismExtension.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SharpCount | 4 | [CentralExtension/Defs](Defs.lean) → [SharpCount/SurfaceGroupHomomorphisms](../SharpCount/SurfaceGroupHomomorphisms.lean) |
 | ProPTrees | 2 | [CentralExtension/Defs](Defs.lean) → [ProPTrees/TreeStatements](../../ProPTrees/TreeStatements.lean) |
 | GenusZeroAndOpenSubgroups | 1 | [CentralExtension/Splitting](Splitting.lean) → [CuspFormNondegeneracy/HeisenbergMaps](../../GenusZeroAndOpenSubgroups/CuspFormNondegeneracy/HeisenbergMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

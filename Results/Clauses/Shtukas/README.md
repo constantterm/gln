@@ -16,17 +16,46 @@ One exit from this directory is [OverIntegers](OverIntegers.lean), imported by [
 
 [Shtukas/OverIntegers](OverIntegers.lean) → [Results/Definitions](../../Definitions.lean) → [Results/All](../../All.lean)
 
-From [OverIntegers.lean](OverIntegers.lean#L14) at line 14
+## Statement of `ext'`
 
-~~~lean
-def lentFrame : GL (Fin n) MainClauses.ShtukasOverIntegers.Adele →* GL (Fin n) Grand.𝔸 :=
-~~~
+In this directory, [Shtukas.Defs](Defs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L120) at line 120
+- $\lbrace A \thinspace B : \mathsf{JetFiltration} \thinspace K \thinspace n \rbrace$
 
-~~~lean
-theorem existsUnique_right (T : BandFunction K n) (c : PositiveReals) :
-~~~
+- $( h : \forall j , A . W \thinspace j = B . W \thinspace j )$
+
+The conclusion is
+
+$$
+A = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext'
+    {A B : JetFiltration K n}
+    (h : ∀ j, A.W j = B.W j) :
+    A = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OverIntegers"]
+    m2["Definitions"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Shtukas.Defs](Defs.lean) · [Shtukas.OverIntegers](OverIntegers.lean) · [Results.Definitions](../../Definitions.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definitions.lean | 1 | [Shtukas/OverIntegers](OverIntegers.lean) → [Results/Definitions](../../Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

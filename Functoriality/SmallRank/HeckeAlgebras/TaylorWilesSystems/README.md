@@ -16,17 +16,55 @@ One exit from this directory is [JointEigenvaluesModuloPrimes](JointEigenvaluesM
 
 [TaylorWilesSystems/JointEigenvaluesModuloPrimes](JointEigenvaluesModuloPrimes.lean) → [ConjugateSelfDual/FrobeniusElements](../../GaloisRepresentations/ConjugateSelfDual/FrobeniusElements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JointEigenvaluesModuloPrimes.lean](JointEigenvaluesModuloPrimes.lean#L189) at line 189
+## Statement of `mem_cap`
 
-~~~lean
-theorem M4 {ι' : Type} (Ls : Finset ι') (V : ι' → B) (hP : IsNilpotent (∏ L ∈ Ls, V L)) (D : ℕ) (hD : 1 ≤ D)
-~~~
+In this directory, [TaylorWilesSystems.IdempotentFactorisation](IdempotentFactorisation.lean#L419) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractAutomorphicData.lean](AbstractAutomorphicData.lean#L1555) at line 1555
+- $\lbrace U \thinspace V : \mathsf{Subgroup} \thinspace ( \mathsf{Gv} \thinspace v \thinspace a ) \rbrace$
 
-~~~lean
-theorem hkR_preserves_level_and_commute_tr (hF : TameTaylorWilesSystems.T.FinIdx) (h1 : τ 1 = 1) (hinv : ∀ w, Gd F T w → ∀ g h, τ (g * D.i w h) = τ g)
-~~~
+- $\lbrace g : \mathsf{Gv} \thinspace v \thinspace a \rbrace$
+
+- $\lbrace x : U \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cap} \thinspace U \thinspace V \thinspace g \leftrightarrow g^{-1} \cdot x \cdot g \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cap
+    {U V : Subgroup (Gv v a)}
+    {g : Gv v a}
+    {x : U} :
+    x ∈ cap U V g ↔ g⁻¹ * x * g ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetCount"]
+    m1["IdempotentFactorisation"]
+    m2["Statements"]
+    m3["AbstractAutomorphicData"]
+    m4["ResidualFormsOperators"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.DoubleCosetCount](../../GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [TaylorWilesSystems.IdempotentFactorisation](IdempotentFactorisation.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [TaylorWilesSystems.AbstractAutomorphicData](AbstractAutomorphicData.lean) · [TaylorWilesSystems.ResidualFormsOperators](ResidualFormsOperators.lean) · [CongruenceInterpolation.Main](../CongruenceInterpolation/Main.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [TaylorWilesSystems/AbstractAutomorphicData](AbstractAutomorphicData.lean) → [DefiniteUnitaryGroups/MainTheorem](../../AutomorphicForms/DefiniteUnitaryGroups/MainTheorem.lean) |
 | CongruenceInterpolation | 10 | [TaylorWilesSystems/IdempotentFactorisation](IdempotentFactorisation.lean) → [CongruenceInterpolation/Main](../CongruenceInterpolation/Main.lean) |
 | PadicGroups | 8 | [TaylorWilesSystems/IdempotentFactorisation](IdempotentFactorisation.lean) → [ParahoricTypes/LocalFieldParahorics](../../PadicGroups/ParahoricTypes/LocalFieldParahorics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

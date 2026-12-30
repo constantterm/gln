@@ -16,17 +16,47 @@ One exit from this directory is [GeneralLinearSide](GeneralLinearSide.lean), imp
 
 [UnitaryUnfolding/GeneralLinearSide](GeneralLinearSide.lean) → [UnitaryBaseChange/ZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ZetaIntegralTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralLinearSide.lean](GeneralLinearSide.lean#L1539) at line 1539
+## Statement of `dd'_le`
 
-~~~lean
-theorem allEntireAndUnfolding_of_levi_fourier_measure (hA : SiegelSectionAdmissibility) (hB : TBasic) (hL : SiegelLeviProperty) (hF : UnitaryUnfolding.UnipotentFourierExpansionAll) (hM : UnfoldingIntegr…
-~~~
+In this directory, [UnitaryUnfolding.GeneralLinearSide](GeneralLinearSide.lean#L530) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSetsEmbedding.lean](SiegelSetsEmbedding.lean#L1450) at line 1450
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem stEnt (base : Base) (hU : Unr E) (hpl : PlaceDecomposition ψ n) (hsm : SmoothedVectorProperties ψ m) : StEnt m := by
-~~~
+The conclusion is
+
+$$
+\exists A : \mathbb{R} , 1 \le A \land \forall h : \mathsf{GA} \thinspace F \thinspace ( \mathsf{Fin} \thinspace n ) , \mathsf{dd}^{\prime} \thinspace h \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dd'_le
+    (hn : 0 < n) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ h : GA F (Fin n), dd' h ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierExpansion<br/>Statement"]
+    m1["GeneralLinearSide"]
+    m2["ReductionToPureSections"]
+    m3["SiegelSetsEmbedding"]
+    m4["ZetaIntegralTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryUnfolding.FourierExpansionStatement](FourierExpansionStatement.lean) · [UnitaryUnfolding.GeneralLinearSide](GeneralLinearSide.lean) · [UnitaryUnfolding.ReductionToPureSections](ReductionToPureSections.lean) · [UnitaryUnfolding.SiegelSetsEmbedding](SiegelSetsEmbedding.lean) · [UnitaryBaseChange.ZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ZetaIntegralTheorems.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryZetaIntegrals | 4 | [UnitaryUnfolding/SiegelSetsEmbedding](SiegelSetsEmbedding.lean) → [UnitaryZetaIntegrals/ArchimedeanNonvanishing](../UnitaryZetaIntegrals/ArchimedeanNonvanishing.lean) |
 | Adeles | 3 | [UnitaryUnfolding/FourierExpansionStatement](FourierExpansionStatement.lean) → [UnitaryGroups/SiegelParabolicDatum](../../Adeles/UnitaryGroups/SiegelParabolicDatum.lean) |
 | Assembly | 3 | [UnitaryUnfolding/GeneralLinearSide](GeneralLinearSide.lean) → [UnitaryBaseChange/ZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ZetaIntegralTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

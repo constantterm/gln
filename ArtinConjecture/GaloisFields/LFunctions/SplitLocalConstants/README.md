@@ -16,17 +16,47 @@ One exit from this directory is [WeilDeligneDuality](WeilDeligneDuality.lean), i
 
 [SplitLocalConstants/WeilDeligneDuality](WeilDeligneDuality.lean) → [DualFamilies/DualConductor](../DualFamilies/DualConductor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilDeligneDuality.lean](WeilDeligneDuality.lean#L12) at line 12
+## Statement of `nPsiInv`
 
-~~~lean
-theorem wdEpsDual {a : ArtinMapFamily} {ε : EpsilonFactorFunction} {r : Rec} (hL : IsLocalLanglandsData a ε r) {x : LF} {n : ℕ} {V U : WD x n}
-~~~
+In this directory, [SplitLocalConstants.TateDuality](TateDuality.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarisedParameters.lean](PolarisedParameters.lean#L69) at line 69
+- $( \psi : \mathsf{AddChar} \thinspace x . K \thinspace \mathsf{Circle} )$
 
-~~~lean
-theorem par_pair {c : K ≃+* K} {π : Form K} (hp : π.Pol c) (hn : 0 < π.f.n) (w' : RamanujanSelberg.Pl K) :
-~~~
+The conclusion is
+
+$$
+\mathsf{nPsi} \thinspace x \thinspace \psi^{-1} = \mathsf{nPsi} \thinspace x \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nPsiInv
+    (ψ : AddChar x.K Circle) :
+    nPsi x ψ⁻¹ = nPsi x ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TateDuality"]
+    m2["GaloisSide"]
+    m3["BrauerInduction"]
+    m4["DeligneDuality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EpsilonFactors.Statement](../../../../Functoriality/SmallRank/LFunctions/EpsilonFactors/Statement.lean) · [SplitLocalConstants.TateDuality](TateDuality.lean) · [LocalLanglandsRankOne.GaloisSide](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglandsRankOne/GaloisSide.lean) · [EpsilonFactors.BrauerInduction](../../../../Functoriality/SmallRank/LFunctions/EpsilonFactors/BrauerInduction.lean) · [SplitLocalConstants.DeligneDuality](DeligneDuality.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [SplitLocalConstants/PolarisedParameters](PolarisedParameters.lean) → [LocalComponents/ConjugateDual02](../../AutomorphicForms/LocalComponents/ConjugateDual02.lean) |
 | DualFamilies | 1 | [SplitLocalConstants/WeilDeligneDuality](WeilDeligneDuality.lean) → [DualFamilies/DualConductor](../DualFamilies/DualConductor.lean) |
 | KatzComparison | 1 | [SplitLocalConstants/EpsilonProduct](EpsilonProduct.lean) → [KatzComparison/CuspFormTwist](../KatzComparison/CuspFormTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

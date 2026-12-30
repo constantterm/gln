@@ -16,17 +16,45 @@ One exit from this directory is [ContinuousUltralimit](ContinuousUltralimit.lean
 
 [LevelCocycles/ContinuousUltralimit](ContinuousUltralimit.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousUltralimit.lean](ContinuousUltralimit.lean#L59) at line 59
+## Statement of `em_add`
 
-~~~lean
-theorem ArtinGaloisProofs.EtaPartContinuity.levelJ_holds : ArtinGaloisProofs.EtaPartContinuity.LevelJ := by
-~~~
+In this directory, [LevelCocycles.EtaPart](EtaPart.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L48) at line 48
+- $( z \thinspace z^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace p ) \thinspace ( \mathsf{Fin} \thinspace p ) \thinspace E )$
 
-~~~lean
-theorem ArtinGaloisProofs.RigidityModEta.finite_oneCocycles_holds : ArtinGaloisProofs.RigidityModEta.FiniteContinuousCocycles := by
-~~~
+The conclusion is
+
+$$
+\mathsf{em} \thinspace \eta \thinspace ( z + z^{\prime} ) = \mathsf{em} \thinspace \eta \thinspace z + \mathsf{em} \thinspace \eta \thinspace z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_add
+    (z z' : Matrix (Fin p) (Fin p) E) :
+    em η (z + z') = em η z + em η z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignTwist"]
+    m1["EtaPart"]
+    m2["LevelFunctions"]
+    m3["CoefficientModule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelCocycles.SignTwist](SignTwist.lean) · [LevelCocycles.EtaPart](EtaPart.lean) · [LevelCocycles.LevelFunctions](LevelFunctions.lean) · [LevelCocycles.CoefficientModule](CoefficientModule.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 7 | [LevelCocycles/ContinuousUltralimit](ContinuousUltralimit.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

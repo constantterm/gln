@@ -16,17 +16,49 @@ One exit from this directory is [MultisetTilings](MultisetTilings.lean), importe
 
 [LiftingRings/MultisetTilings](MultisetTilings.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MultisetTilings.lean](MultisetTilings.lean#L224) at line 224
+## Statement of `taylor0`
 
-~~~lean
-theorem rw : T.InducedCharacterLiftingRing := TameTaylorWilesSystems.rw
-~~~
+In this directory, [LiftingRings.PowerSeriesCriterion](PowerSeriesCriterion.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypeEquationsFromCongruences.lean](TypeEquationsFromCongruences.lean#L308) at line 308
+- $( p : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace E )$
 
-~~~lean
-theorem g4 (hUD : T.DefiniteUnitaryDatumExists) (hAO : T.AutOf) (hI : T.InterpolationModPower) (hAt : PolarisedDeformation.K.At) (hLo : PolarisedDeformation.K.Lo) (hGl : BaseChangeAndInduction.Glob)
-~~~
+The conclusion is
+
+$$
+\exists c_{0} : E , p - C \thinspace c_{0} \in \mathsf{idealOfVars} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylor0
+    (p : MvPolynomial (Fin n) E) :
+    ∃ c₀ : E, p - C c₀ ∈ idealOfVars (Fin n) E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusReciprocity"]
+    m1["PowerSeriesCriterion"]
+    m2["FlagStatement"]
+    m3["Arithmetic"]
+    m4["AnalyticCurves"]
+    m5["DiagonalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingRings.FrobeniusReciprocity](FrobeniusReciprocity.lean) · [LiftingRings.PowerSeriesCriterion](PowerSeriesCriterion.lean) · [LiftingRings.FlagStatement](FlagStatement.lean) · [ImprimitiveImage.Arithmetic](../ImprimitiveImage/Arithmetic.lean) · [LocalLiftingRings.AnalyticCurves](../LocalLiftingRings/AnalyticCurves.lean) · [PotentialDiagonalisability.DiagonalPoint](../../PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 6 | [LiftingRings/PowerSeriesCriterion](PowerSeriesCriterion.lean) → [PotentialDiagonalisability/DiagonalPoint](../../PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean) |
 | TameLiftingRings | 6 | [LiftingRings/FontaineLaffailleStatements](FontaineLaffailleStatements.lean) → [TameLiftingRings/CoefficientExtension](../TameLiftingRings/CoefficientExtension.lean) |
 | TensorProductLifting | 6 | [LiftingRings/MultisetTilings](MultisetTilings.lean) → [TensorProductLifting/Hypotheses](../TensorProductLifting/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [HeckeActionStatements](HeckeActionStatements.le
 
 [DegreeShifting/HeckeActionStatements](HeckeActionStatements.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeActionStatements.lean](HeckeActionStatements.lean#L660) at line 660
+## Statement of `uCoch_zero`
 
-~~~lean
-theorem sum_sub {b : ℕ} {M : Type} [AddCommGroup M] (g : (Fin b → Fin R) → M) :
-~~~
+In this directory, [DegreeShifting.LatticeMonomialCochains](LatticeMonomialCochains.lean#L629) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistLemmas.lean](TwistLemmas.lean#L141) at line 141
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pull_inj (hs : Function.Surjective pr)
-~~~
+The conclusion is
+
+$$
+\mathsf{uCoch} \thinspace M \thinspace s \thinspace ( 0 : ( \mathsf{Fin} \thinspace q \to Q ) \to M . V ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uCoch_zero
+    {q : ℕ} :
+    uCoch M s (0 : (Fin q → Q) → M.V) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeActionStatements"]
+    m1["LatticeMonomialCochains"]
+    m2["HeckeSystem"]
+    m3["MultilinearCocycle"]
+    m4["CupInjective"]
+    m5["QuadraticCuspidal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeShifting.HeckeActionStatements](HeckeActionStatements.lean) · [DegreeShifting.LatticeMonomialCochains](LatticeMonomialCochains.lean) · [UnitaryU22.HeckeSystem](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/HeckeSystem.lean) · [ArithmeticGroupCohomology.MultilinearCocycle](../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/MultilinearCocycle.lean) · [DegreeShifting.CupInjective](CupInjective.lean) · [BaseChange.QuadraticCuspidal](../../AutomorphicForms/BaseChange/QuadraticCuspidal.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [DegreeShifting/HeckeActionStatements](HeckeActionStatements.lean) → [SatakeMaps/LocalHeckeOperators](../../HeckeAlgebras/SatakeMaps/LocalHeckeOperators.lean) |
 | Families | 2 | [DegreeShifting/HeckeActionStatements](HeckeActionStatements.lean) → [Classicality/CentralElements](../../Families/Classicality/CentralElements.lean) |
 | Statements | 2 | [DegreeShifting/HeckeActionStatements](HeckeActionStatements.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

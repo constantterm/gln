@@ -16,17 +16,53 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [ChebotarevTwist/FunctionField](FunctionField.lean) → [PlacesAndDivisors/UniformizerLemmas](../PlacesAndDivisors/UniformizerLemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L46) at line 46
+## Statement of `closed`
 
-~~~lean
-theorem funField [IsAlgClosed k] (hE : B.IsFunField ka E) [FiniteDimensional E E₁]
-~~~
+In this directory, [ChebotarevTwist.ClosedConstants](ClosedConstants.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedConstants.lean](ClosedConstants.lean#L50) at line 50
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem closed [IsAlgClosed k] (a : L) (ha : IsAlgebraic k a) : a ∈ Set.range (algebraMap k L) :=
-~~~
+- $( a : L )$
+
+- $( \mathsf{ha} : \mathsf{IsAlgebraic} \thinspace k \thinspace a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace L )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closed
+    [IsAlgClosed k]
+    (a : L)
+    (ha : IsAlgebraic k a) :
+    a ∈ Set.range (algebraMap k L)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["ClosedConstants"]
+    m2["ChebotarevTwist.<br/>FunctionField"]
+    m3["FiniteExtension.<br/>FunctionField"]
+    m4["LocalDataExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ChebotarevTwist.ClosedConstants](ClosedConstants.lean) · [ChebotarevTwist.FunctionField](FunctionField.lean) · [FiniteExtension.FunctionField](../../GaloisRepresentations/FiniteExtension/FunctionField.lean) · [ConstantExtension.LocalDataExistence](../ConstantExtension/LocalDataExistence.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [ChebotarevTwist/ClosedConstants](ClosedConstants.lean) → [FiniteExtension/FunctionField](../../GaloisRepresentations/FiniteExtension/FunctionField.lean) |
 | GoodReductionLayer | 2 | [ChebotarevTwist/FunctionField](FunctionField.lean) → [GoodReductionLayer/FiniteIndex](../GoodReductionLayer/FiniteIndex.lean) |
 | Chebotarev | 1 | [ChebotarevTwist/Main](Main.lean) → [Chebotarev/Main](../Chebotarev/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

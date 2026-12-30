@@ -16,17 +16,47 @@ One exit from this directory is [ReferenceFunction](ReferenceFunction.lean), imp
 
 [Classical/ReferenceFunction](ReferenceFunction.lean) → [ReferenceFunction/Continuity](../../../../AllFieldsProofs/EveryField/ReferenceFunction/Continuity.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReferenceFunction.lean](ReferenceFunction.lean#L167) at line 167
+## Statement of `highestWeightFunction_transpose`
 
-~~~lean
-theorem exists_hiIn (hp : 2 < p) {Λ : Type} [CommRing Λ] [PComplete p Λ] [Algebra (Z2 p) Λ] [Algebra (NormalClosureIntegers K)[X] Λ] [HasQuad K] [IsScalarTower (Z2 p) (NormalClosureIntegers K)[X] Λ]
-~~~
+In this directory, [Classical.ReferenceFunction](ReferenceFunction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L109) at line 109
+- $( a )$
 
-~~~lean
-theorem isScal {l} (u : IsUnit l) {f : lat K (Z2 p) 𝒱} (n : HasNebentypus₂ F 𝒱 1 f) (e : ∀ α, l * mu F s S (Z2 p) (algebraMap (Z2 p) _ ∘ f.1) α = V.a S _ s f α)
-~~~
+The conclusion is
+
+$$
+\mathsf{hwf} \thinspace a \thinspace y . \mathsf{transpose} = \mathsf{hwf} \thinspace a \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem highestWeightFunction_transpose
+    (a) :
+    hwf a y.transpose = hwf a y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralActionLattice"]
+    m1["ReferenceFunction"]
+    m2["Main"]
+    m3["Continuity"]
+    m4["Subquotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classical.CentralActionLattice](CentralActionLattice.lean) · [Classical.ReferenceFunction](ReferenceFunction.lean) · [Classical.Main](Main.lean) · [ReferenceFunction.Continuity](../../../../AllFieldsProofs/EveryField/ReferenceFunction/Continuity.lean) · [TwoVariables.Subquotient](../MatrixCoefficients/TwoVariables/Subquotient.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContinuationRules | 1 | [Classical/ReferenceFunction](ReferenceFunction.lean) → [ContinuationRules/ConstantTerm](../ContinuationRules/ConstantTerm.lean) |
 | MatrixCoefficients | 1 | [Classical/ReferenceFunction](ReferenceFunction.lean) → [TwoVariables/Subquotient](../MatrixCoefficients/TwoVariables/Subquotient.lean) |
 | Operators | 1 | [Classical/Main](Main.lean) → [ConstantTermRatio/TestFunction](../../Operators/ConstantTermRatio/TestFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

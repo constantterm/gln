@@ -16,17 +16,45 @@ One exit from this directory is [Copies/Basic](Copies/Basic.lean), imported by [
 
 [Copies/Basic](Copies/Basic.lean) → [Trees/FullFrames](../Picard/WildClass/Trees/FullFrames.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Copies/Basic.lean](Copies/Basic.lean#L202) at line 202
+## Statement of `mem_bot`
 
-~~~lean
-theorem exists_unit (T : Frame Ω G P) {u : ℝ} (p : 0 < u) (l : u * T.width ^ 2 ≤ 1) (c : R.Countable) :
-~~~
+In this directory, [Surface.Level](Level.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFrames/Descent.lean](RationalFrames/Descent.lean#L133) at line 133
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem adjoin_eq_top {x : Q} (l : j.range ≤ F.adjoin x) : h.ground.adjoin x = ⊤ := by
-~~~
+The conclusion is
+
+$$
+g \in ( \bot : \mathsf{Level} \thinspace G ) \leftrightarrow g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {g : G} :
+    g ∈ (⊥ : Level G) ↔ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Level"]
+    m2["ThinProfiles"]
+    m3["GroundField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Surface.Defs](Defs.lean) · [Surface.Level](Level.lean) · [Profile.ThinProfiles](Profile/ThinProfiles.lean) · [Surface.GroundField](GroundField.lean)
 
 ## Subdirectories
 
@@ -97,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 26 | [Copies/Basic](Copies/Basic.lean) → [Trees/FullFrames](../Picard/WildClass/Trees/FullFrames.lean) |
 | GaussPoints | 24 | [Surface/Flatness](Flatness.lean) → [LoomisWhitney/SubexponentialGrowth](../GaussPoints/Multiplicity/LoomisWhitney/SubexponentialGrowth.lean) |
 | Lamination | 13 | [Frames/Kernels](Frames/Kernels.lean) → [Cells/Frame](../Lamination/Cells/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

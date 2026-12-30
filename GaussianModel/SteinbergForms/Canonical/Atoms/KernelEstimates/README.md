@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Atoms/
 
 [KernelEstimates/Main](Main.lean) → [Atoms/Main](../Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `M_pos`
 
-~~~lean
-theorem alike {I : Type} (π : I → ℕ) (F : ∀ i, letI f := A.mapping s (π i); Cover.Framed (A.fibre (π i)).Y.toFibre (𝓜.variety f.σ) (f.φ.mapped f.σ).pt)
-~~~
+In a related module on the import path, [LimitComparison.Limit](../../LimitComparison/Limit.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformTile.lean](UniformTile.lean#L56) at line 56
+- $( i )$
 
-~~~lean
-theorem tiles (e : 0 < ε) : ∃ κ > 0, ∀ M ∈ 𝓝 (1 : H), ∀ t > 0, ∀ᶠ τ in 𝓝[>] 0, ∃ β : Cell H,
-~~~
+The conclusion is
+
+$$
+0 \lt A . M \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M_pos
+    (i) :
+    0 < A.M i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["KernelEstimates.Main"]
+    m2["Scales"]
+    m3["UniformTile"]
+    m4["SlowVariation.Main"]
+    m5["Atoms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[LimitComparison.Limit](../../LimitComparison/Limit.lean) · [KernelEstimates.Main](Main.lean) · [KernelEstimates.Scales](Scales.lean) · [KernelEstimates.UniformTile](UniformTile.lean) · [SlowVariation.Main](../../../Local/SlowVariation/Main.lean) · [Atoms.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [KernelEstimates/Main](Main.lean) → [Atoms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

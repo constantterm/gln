@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [ConstantLabels/Main](Main.lean) → [Model/Main](../Model/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `exists_glue`
 
-~~~lean
-theorem exists_label (m : MeasurableSet Z₀) (pos : volume Z₀ ≠ 0) (fin : volume Z₀ ≠ ⊤) : ∃ 𝓛 : ConstLabel 𝔊.K Γ Z₀, 𝓛.LiesOverSubfield 𝔊.const.range :=
-~~~
+In this directory, [ConstantLabels.Limit](Limit.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroundFields.lean](GroundFields.lean#L50) at line 50
+- $( c : T \to R )$
 
-~~~lean
-theorem test_const {κ : Type} [Finite κ] (f : GaussianFoundations.Mat ι κ) {X : O.L.Sub ι} {θ : ℝ} (h : Neutral X) (p : 0 < θ) :
-~~~
+The conclusion is
+
+$$
+\exists x , \forall \lbrace t \thinspace B \rbrace , \mathsf{MeasurableSet} \thinspace B \to ( \forall \omega \in B , f \thinspace \omega = t ) \to x \cdot e \thinspace B = c \thinspace t \cdot e \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_glue
+    (c : T → R) :
+    ∃ x, ∀ {t B}, MeasurableSet B → (∀ ω ∈ B, f ω = t) → x * e B = c t * e B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingLabels"]
+    m1["Limit"]
+    m2["RankOneCompression"]
+    m3["Ultrapower"]
+    m4["DescentToConstants"]
+    m5["Criterion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantLabels.RingLabels](RingLabels.lean) · [ConstantLabels.Limit](Limit.lean) · [ConstantLabels.RankOneCompression](RankOneCompression.lean) · [OperatorCorrespondence.Ultrapower](../../Foundations/Laurent/OperatorCorrespondence/Ultrapower.lean) · [ConstantLabels.DescentToConstants](DescentToConstants.lean) · [AbsoluteField.Criterion](../Lifting/AbsoluteField/Criterion.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lamination | 2 | [ConstantLabels/AdelicActions](AdelicActions.lean) → [Lamination/Labels](../Lamination/Labels.lean) |
 | Sheets | 2 | [ConstantLabels/GroundFields](GroundFields.lean) → [Lines/GroundFieldPoint](../Sheets/Lines/GroundFieldPoint.lean) |
 | AbsoluteConstants | 1 | [ConstantLabels/GroundFields](GroundFields.lean) → [GroundFields/Defs](../AbsoluteConstants/GroundFields/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

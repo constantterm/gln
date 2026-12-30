@@ -16,17 +16,53 @@ One exit from this directory is [PadicIntegersFreeProP](PadicIntegersFreeProP.le
 
 [CoverHomologyAutomorphisms/PadicIntegersFreeProP](PadicIntegersFreeProP.lean) → [ProPGroups/PadicPowers](../PuncturedLine/ProPGroups/PadicPowers.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PadicIntegersFreeProP.lean](PadicIntegersFreeProP.lean#L105) at line 105
+## Statement of `padicHomOn_one`
 
-~~~lean
-theorem padicInt_freeProP : IsFreeProP p (⊤ : Subgroup (Multiplicative ℤ_[p])) := ⟨1, _, padicInt_freeSystem_one p⟩
-~~~
+In this directory, [CoverHomologyAutomorphisms.ContinuousHomomorphisms](ContinuousHomomorphisms.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousHomomorphisms.lean](ContinuousHomomorphisms.lean#L59) at line 59
+- $( R : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem padicHomOn_padic_power (R : Subgroup G) (l : G → ℤ_[p]) (hl : IsHom p R l)
-~~~
+- $( l : G \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace R \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+l \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicHomOn_one
+    (R : Subgroup G)
+    (l : G → ℤ_[p])
+    (hl : IsHom p R l) :
+    l 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ContinuousHomomorphisms"]
+    m2["AdditiveFunctionForm"]
+    m3["Kernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SecondMomentCircles.Statement](../SecondMomentCircles/Statement.lean) · [CoverHomologyAutomorphisms.ContinuousHomomorphisms](ContinuousHomomorphisms.lean) · [CuspGroups.AdditiveFunctionForm](../TowersToLine/CuspGroups/AdditiveFunctionForm.lean) · [FoxDerivative.Kernel](../TowersToLine/CuspGroups/FoxDerivative/Kernel.lean)
 
 ## Subdirectories
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 1 | [CoverHomologyAutomorphisms/PadicIntegersFreeProP](PadicIntegersFreeProP.lean) → [Generators/CommutatorGeneration](../AllJets/Generators/CommutatorGeneration.lean) |
 | HodgeTateWeights | 1 | [FoxCalculus/FoxDerivatives](FoxCalculus/FoxDerivatives.lean) → [KummerCharacters/FieldAction](../HodgeTateWeights/KummerCharacters/FieldAction.lean) |
 | PuncturedLine | 1 | [CoverHomologyAutomorphisms/PadicIntegersFreeProP](PadicIntegersFreeProP.lean) → [ProPGroups/PadicPowers](../PuncturedLine/ProPGroups/PadicPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

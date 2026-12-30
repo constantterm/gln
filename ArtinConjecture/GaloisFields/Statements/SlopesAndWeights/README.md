@@ -16,17 +16,55 @@ One exit from this directory is [SlopesAndUnitCriterion](SlopesAndUnitCriterion.
 
 [SlopesAndWeights/SlopesAndUnitCriterion](SlopesAndUnitCriterion.lean) → [Slopes/PowersInOpenSubgroup](../../PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SlopesAndUnitCriterion.lean](SlopesAndUnitCriterion.lean#L8) at line 8
+## Statement of `exists_eq_mul_of_mem_stepWeights`
 
-~~~lean
-def lam {n : ℕ} (i : ℕ) {R : Type} [CommRing R] (A : Matrix (Fin n) (Fin n) R) :
-~~~
+In a related module on the import path, [ExteriorPowers.LargestWeights](../../PadicHodgeTheory/ExteriorPowers/LargestWeights.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditivityInExtensions.lean](AdditivityInExtensions.lean#L6) at line 6
+- $\lbrace b \thinspace \kappa : \mathbb{N} \rbrace$
 
-~~~lean
-def SlopesExt : Prop := ∀ (p k n : ℕ) [Fact p.Prime] (H : Subgroup (Γ p)) (U : LocalGaloisMatrixFunction p (k + n)) (U₁ : LocalGaloisMatrixFunction p k) (U₂ : LocalGaloisMatrixFunction p n)
-~~~
+- $\lbrace x : \mathbb{Z} \rbrace$
+
+- $( h : x \in \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{stepWeights} \thinspace b \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{Z} , - ( b : \mathbb{Z} ) \le j \land j \le b \land x = j \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_of_mem_stepWeights
+    {b κ : ℕ}
+    {x : ℤ}
+    (h : x ∈ ArtinGalois.Data.stepWeights b κ) :
+    ∃ j : ℤ, -(b : ℤ) ≤ j ∧ j ≤ b ∧ x = j * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopesAndUnitCriterion"]
+    m1["LargestWeights"]
+    m2["IntermediateStatements"]
+    m3["AdditivityInExtensions"]
+    m4["PowersInOpenSubgroup"]
+    m5["WeilDeligneInvertible"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[SlopesAndWeights.SlopesAndUnitCriterion](SlopesAndUnitCriterion.lean) · [ExteriorPowers.LargestWeights](../../PadicHodgeTheory/ExteriorPowers/LargestWeights.lean) · [Deformations.IntermediateStatements](../Deformations/IntermediateStatements.lean) · [SlopesAndWeights.AdditivityInExtensions](AdditivityInExtensions.lean) · [Slopes.PowersInOpenSubgroup](../../PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) · [BreakCriterion.WeilDeligneInvertible](../../PadicHodgeTheory/BreakCriterion/WeilDeligneInvertible.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 15 | [SlopesAndWeights/SlopesAndUnitCriterion](SlopesAndUnitCriterion.lean) → [BreakCriterion/WeilDeligneInvertible](../../PadicHodgeTheory/BreakCriterion/WeilDeligneInvertible.lean) |
 | AutomorphyLifting | 2 | [SlopesAndWeights/AdditivityInExtensions](AdditivityInExtensions.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

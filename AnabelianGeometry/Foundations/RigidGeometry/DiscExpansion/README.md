@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [DiscExpansion/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `coeff_neg_eq_zero_of_regular`
 
-~~~lean
-theorem D1_holds (h0 : M0) (h1 : M1) (h2 : M2) (h3 : M3) (h4 : M4) (h9 : M9)
-~~~
+In this directory, [DiscExpansion.IntegralityCriterion](IntegralityCriterion.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L55) at line 55
+- $( a : F )$
 
-~~~lean
-theorem D1_of : ExistsDiscExpansion → PointsOverDiscs → ExistsGapPolarDatum → DiscDivisorClassComparison → D1 := by
-~~~
+- $( \mathsf{ha} : \mathbf{N1} \thinspace M \thinspace \mathsf{wj} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IsRegularOverDisc`.
+
+The conclusion is
+
+$$
+\forall n \lt ( 0 : \mathbb{Z} ) , L . \mathsf{co} \thinspace ( \mathsf{ex} \thinspace a ) \thinspace 0 \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_neg_eq_zero_of_regular
+    (a : F)
+    (ha : IsRegularOverDisc M wj a) :
+    ∀ n < (0 : ℤ), L.co (ex a) 0 n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingHomExtension"]
+    m1["IntegralityCriterion"]
+    m2["GaloisFixedPlaces"]
+    m3["CoefficientField"]
+    m4["NoNegativeCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiscExpansion.RingHomExtension](RingHomExtension.lean) · [DiscExpansion.IntegralityCriterion](IntegralityCriterion.lean) · [SpecialFibrePoles.GaloisFixedPlaces](../../Curves/SpecialFibrePoles/GaloisFixedPlaces.lean) · [DiscExpansion.CoefficientField](CoefficientField.lean) · [DiscExpansion.NoNegativeCoefficients](NoNegativeCoefficients.lean)
 
 ## Files here
 
@@ -90,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscPoints | 4 | [DiscExpansion/Main02](Main02.lean) → [DiscPoints/ValueAtPoint](../DiscPoints/ValueAtPoint.lean) |
 | LocalDivisibility | 3 | [DiscExpansion/CoefficientShift](CoefficientShift.lean) → [LocalDivisibility/DiscCentre](../LocalDivisibility/DiscCentre.lean) |
 | LocalExpansion | 3 | [DiscExpansion/CoefficientField](CoefficientField.lean) → [LocalExpansion/Main](../LocalExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [FrattiniSeries/Basic](FrattiniSeries/Basic.lean
 
 [FrattiniSeries/Basic](FrattiniSeries/Basic.lean) → [MultiplicityOne/Defs](../FundamentalGroups/MultiplicityOne/Defs.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrattiniSeries/Basic.lean](FrattiniSeries/Basic.lean#L131) at line 131
+## Statement of `exists_open_normal_notMem_of_ne_one`
 
-~~~lean
-theorem frame_extSz (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop) (U : Ultrafilter ℕ) :
-~~~
+In this subtree, [CentralLifting.OpenNormalSubgroups](CentralLifting/OpenNormalSubgroups.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProLGroups/Defs.lean](ProLGroups/Defs.lean#L6) at line 6
+- $( z : G )$
 
-~~~lean
-def CgProL (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] : Prop :=
-~~~
+- $( \mathsf{hz} : z \ne 1 )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{Subgroup} \thinspace G , V . \mathsf{Normal} \land \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace G ) \land z \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_normal_notMem_of_ne_one
+    (z : G)
+    (hz : z ≠ 1) :
+    ∃ V : Subgroup G, V.Normal ∧ IsOpen (V : Set G) ∧ z ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenNormalSubgroups"]
+    m1["ProEllExponent"]
+    m2["InertiaOverBase"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CentralLifting.OpenNormalSubgroups](CentralLifting/OpenNormalSubgroups.lean) · [LevelTransport.ProEllExponent](../FundamentalGroups/LevelTransport/ProEllExponent.lean) · [LevelTransport.InertiaOverBase](../FundamentalGroups/LevelTransport/InertiaOverBase.lean)
 
 ## Subdirectories
 
@@ -82,5 +111,3 @@ def CgProL (l : ℕ) (G : Type) [Group G] [TopologicalSpace G] : Prop :=
 | Valuations | 19 | [ProfinitePowers/AdicProjectionProL](ProfinitePowers/AdicProjectionProL.lean) → [SamePlace/Main](../Valuations/SamePlace/Main.lean) |
 | TraceFormula | 9 | [CentralLifting/SeparatingCharacters](CentralLifting/SeparatingCharacters.lean) → [FiniteLevels/FreeProLGroup](../TraceFormula/FiniteLevels/FreeProLGroup.lean) |
 | Assembly | 7 | [FrattiniSeries/Basic](FrattiniSeries/Basic.lean) → [FiniteClasses/Family](../Assembly/FiniteClasses/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

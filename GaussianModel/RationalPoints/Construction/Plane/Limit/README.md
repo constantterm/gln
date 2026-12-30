@@ -16,17 +16,53 @@ One exit from this directory is [BoundedChains](BoundedChains.lean), imported by
 
 [Limit/BoundedChains](BoundedChains.lean) → [Plane/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedChains.lean](BoundedChains.lean#L26) at line 26
+## Statement of `mem_bind`
 
-~~~lean
-theorem Good.exists_bounded (h : Good W D) {Q : ∀ ω, Matrix (I ω) (Fin 2) ℝ → Mixture _} (pos : ∀ ω L, (Q ω L).Positive (dirs e (I ω)).forms) :
-~~~
+In this directory, [Limit.EnsembleMeans](EnsembleMeans.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flatness.lean](Flatness.lean#L90) at line 90
+- $\lbrace Q : X \to \mathsf{Mixture} \thinspace Y \rbrace$
 
-~~~lean
-theorem isFlat : IsFlat W D := by
-~~~
+- $\lbrace y \rbrace$
+
+- $( h : y \in ( \mathsf{bind} \thinspace P \thinspace Q ) . \mathsf{support} )$
+
+The conclusion is
+
+$$
+\exists x \in P . \mathsf{support} , y \in ( Q \thinspace x ) . \mathsf{support}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bind
+    {Q : X → Mixture Y}
+    {y}
+    (h : y ∈ (bind P Q).support) :
+    ∃ x ∈ P.support, y ∈ (Q x).support
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["EnsembleMeans"]
+    m2["ChernFormApproximation"]
+    m3["Flatness"]
+    m4["PositiveMixture"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[QuadraticForms.Mixture](../../QuadraticForms/Mixture.lean) · [Limit.EnsembleMeans](EnsembleMeans.lean) · [Limit.ChernFormApproximation](ChernFormApproximation.lean) · [Limit.Flatness](Flatness.lean) · [QuadraticForms.PositiveMixture](../../QuadraticForms/PositiveMixture.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Limit/BoundedChains](BoundedChains.lean) → [Plane/Main](../Main.lean) |
 | MemberInstability.lean | 1 | [Limit/SummandFlags](SummandFlags.lean) → [Plane/MemberInstability](../MemberInstability.lean) |
 | Transport | 1 | [Limit/PlaneInequality](PlaneInequality.lean) → [Transport/GeneralPoint](../../Transport/GeneralPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

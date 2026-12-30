@@ -16,17 +16,49 @@ One exit from this directory is [FiniteImage](FiniteImage.lean), imported by [Ga
 
 [FiniteOrderGL2/FiniteImage](FiniteImage.lean) → [FiniteInertiaImage/NonscalarCase](../../GaloisRepresentations/FiniteInertiaImage/NonscalarCase.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteImage.lean](FiniteImage.lean#L16) at line 16
+## Statement of `exists_add_eq_and_mul_eq_of_isAlgClosed`
 
-~~~lean
-theorem finite_inertia_image_of_tame_relation [IsAlgClosed K] [CharZero K] {G : Type} [Group G]
-~~~
+In this directory, [FiniteOrderGL2.NilpotentPowers](NilpotentPowers.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralizerFiniteness.lean](CentralizerFiniteness.lean#L13) at line 13
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
 
-~~~lean
-theorem finite_centralizer_conj_eq_pow_mul [IsAlgClosed K] [CharZero K] (x : Matrix (Fin 2) (Fin 2) K)
-~~~
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $( t \thinspace d : K )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b : K , a + b = t \land a \cdot b = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_eq_and_mul_eq_of_isAlgClosed
+    [IsAlgClosed K]
+    [CharZero K]
+    (t d : K) :
+    ∃ a b : K, a + b = t ∧ a * b = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NilpotentPowers"]
+    m1["Scalar"]
+    m2["Diagonalization"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FiniteOrderGL2.NilpotentPowers](NilpotentPowers.lean) · [FiniteOrderGL2.Scalar](Scalar.lean) · [FiniteOrderGL2.Diagonalization](Diagonalization.lean)
 
 ## Files here
 
@@ -49,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [FiniteOrderGL2/FiniteImage](FiniteImage.lean) → [FiniteInertiaImage/NonscalarCase](../../GaloisRepresentations/FiniteInertiaImage/NonscalarCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

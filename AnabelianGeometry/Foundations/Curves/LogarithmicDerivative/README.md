@@ -16,17 +16,49 @@ One exit from this directory is [LocalEquations](LocalEquations.lean), imported 
 
 [LogarithmicDerivative/LocalEquations](LocalEquations.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalEquations.lean](LocalEquations.lean#L46) at line 46
+## Statement of `eh_map_add`
 
-~~~lean
-theorem localEquationExistence₂_of : LocalEquationExistence₂ := localEquationExistence_of_existsFunctionOfOrder existsFunctionOfOrder_holds
-~~~
+In this directory, [LogarithmicDerivative.Part05](Part05.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( x \thinspace y : C . F )$
 
-~~~lean
-theorem localEquationProperties_of (hDe2 : DerivationStatementTwo) (hCa0 : CartierOperatorStatement) (hRs : ResidueStatement) : LocalEquationProperties :=
-~~~
+The conclusion is
+
+$$
+\Delta . \mathsf{eh} \thinspace \rho \thinspace \varepsilon \thinspace ( x + y ) = \Delta . \mathsf{eh} \thinspace \rho \thinspace \varepsilon \thinspace x + \Delta . \mathsf{eh} \thinspace \rho \thinspace \varepsilon \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eh_map_add
+    (x y : C.F) :
+    Δ.eh ρ ε (x + y) = Δ.eh ρ ε x + Δ.eh ρ ε y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientLinearMap"]
+    m1["Part05"]
+    m2["Frobenius"]
+    m3["Part06"]
+    m4["LinearProjection"]
+    m5["VanishingResidue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogarithmicDerivative.CoefficientLinearMap](CoefficientLinearMap.lean) · [LogarithmicDerivative.Part05](Part05.lean) · [LogarithmicDerivative.Frobenius](Frobenius.lean) · [LogarithmicDerivative.Part06](Part06.lean) · [LogarithmicDerivative.LinearProjection](LinearProjection.lean) · [LogarithmicDerivative.VanishingResidue](VanishingResidue.lean)
 
 ## Files here
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DerivationLifts | 2 | [LogarithmicDerivative/Powers](Powers.lean) → [DerivationLifts/ModifiedLift](../DerivationLifts/ModifiedLift.lean) |
 | DivisorSpecialization | 1 | [LogarithmicDerivative/ResidueRational](ResidueRational.lean) → [DivisorSpecialization/IdentitySpecialization](../DivisorSpecialization/IdentitySpecialization.lean) |
 | FormChainPoints | 1 | [LogarithmicDerivative/ResidueRational](ResidueRational.lean) → [FormChainPoints/LogarithmicDifferential](../FormChainPoints/LogarithmicDifferential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

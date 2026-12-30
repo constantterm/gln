@@ -16,17 +16,48 @@ One exit from this directory is [Results](Results.lean), imported by [Cover/Valu
 
 [Residue/Results](Results.lean) → [ValuationExtension/Main](../../Cover/ValuationExtension/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotent.lean](Idempotent.lean#L152) at line 152
+## Statement of `exists_idem`
 
-~~~lean
-theorem isClosed_divides (a : E) : IsClosed {b | a ∣ᵥ b} := by
-~~~
+In this directory, [Residue.Field](Field.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L177) at line 177
+- $\lbrace x : \mathsf{Quo} \thinspace E \rbrace$
 
-~~~lean
-@[simp] theorem ValuedFieldHom.res_red (φ : E →ᵥ E') (a : 𝒪 E) : φ.res (red a) = red (φ.int a) := (exists_res φ).choose_spec a
-~~~
+- $( i : x \cdot x = x )$
+
+The conclusion is
+
+$$
+\exists e , \mathsf{cls} \thinspace e = x \land e \cdot e = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_idem
+    {x : Quo E}
+    (i : x * x = x) :
+    ∃ e, cls e = x ∧ e * e = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subring"]
+    m1["Field"]
+    m2["Splittings"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Rings.Subring](../../Rings/Subring.lean) · [Residue.Field](Field.lean) · [Splitting.Splittings](../Splitting/Splittings.lean) · [Residue.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Residue/Main](Main.lean) → [Points/Reduction](../../../AllRanks/Weight/Points/Reduction.lean) |
 | Cover | 1 | [Residue/Results](Results.lean) → [ValuationExtension/Main](../../Cover/ValuationExtension/Main.lean) |
 | Depth | 1 | [Residue/Results](Results.lean) → [Depth/Ratio](../Depth/Ratio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [AdelicLatticeDegree/Defs](AdelicLatticeDegree/D
 
 [AdelicLatticeDegree/Defs](AdelicLatticeDegree/Defs.lean) → [TwistedAssembly/Main](../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicLatticeDegree/Defs.lean](AdelicLatticeDegree/Defs.lean#L660) at line 660
+## Statement of `exists_rank`
 
-~~~lean
-theorem deg1 : DegreeInvariance := by
-~~~
+In this subtree, [AdelicLatticeDegree.PluckerVector](AdelicLatticeDegree/PluckerVector.lean#L540) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicLatticeDegree/Polygons.lean](AdelicLatticeDegree/Polygons.lean#L781) at line 781
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem der : DegreeHermitianDerivative := by
-~~~
+- $( \mathsf{hk} : k \le \mathsf{finrank} \thinspace K \thinspace V )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Submodule} \thinspace K \thinspace V , \mathsf{finrank} \thinspace K \thinspace W = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rank
+    {k : ℕ}
+    (hk : k ≤ finrank K V) :
+    ∃ W : Submodule K V, finrank K W = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PluckerVector"]
+    m1["Polygons"]
+    m2["Defs"]
+    m3["Compactness"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[AdelicLatticeDegree.PluckerVector](AdelicLatticeDegree/PluckerVector.lean) · [AdelicLatticeDegree.Polygons](AdelicLatticeDegree/Polygons.lean) · [AdelicLatticeDegree.Defs](AdelicLatticeDegree/Defs.lean) · [AdelicLatticeDegree.Compactness](AdelicLatticeDegree/Compactness.lean)
 
 ## Subdirectories
 
@@ -63,5 +94,3 @@ theorem der : DegreeHermitianDerivative := by
 | Reciprocity | 16 | [ClassNumberFiniteness/AdelicLatticeFiniteness](ClassNumberFiniteness/AdelicLatticeFiniteness.lean) → [Twists/BoundedDenominators](../../../Reciprocity/FontaineMazur/Automorphy/Galois/Twists/BoundedDenominators.lean) |
 | ModuliSpaces | 10 | [ClassNumberFiniteness/AdelicLatticeFiniteness](ClassNumberFiniteness/AdelicLatticeFiniteness.lean) → [TwistedShimuraVariety/TwistedForm](../ModuliSpaces/TwistedShimuraVariety/TwistedForm.lean) |
 | Adeles | 6 | [ClassNumberFiniteness/AdelicLatticeFiniteness](ClassNumberFiniteness/AdelicLatticeFiniteness.lean) → [UnitarySimilitudeGroup/SimilitudeFactor](../Adeles/UnitarySimilitudeGroup/SimilitudeFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

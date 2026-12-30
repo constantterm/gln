@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Combinatorics/Di
 
 [DigitPatterns/Main](Main.lean) → [DigitSums/FromSourceMatrices](../DigitSums/FromSourceMatrices.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `apply_lt_of_mem_backgroundLetters`
 
-~~~lean
-theorem d6b_holds {K : Type} [Field K] : D6b (K := K) :=
-~~~
+In a related module on the import path, [DigitUnionBound.BlockEntries](../DigitUnionBound/BlockEntries.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L124) at line 124
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem d6b_of_cut (hP : Pos (K := K)) (hR : Rot (K := K)) (hF : Four (K := K)) (hB : Box (K := K))
-~~~
+- $\lbrace l : \mathsf{Fin} \thinspace 3 \to \mathbb{N} \rbrace$
+
+- $( h : l \in \mathbf{N1} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `backgroundLetters`.
+
+The conclusion is
+
+$$
+\forall w , l \thinspace w \lt q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_lt_of_mem_backgroundLetters
+    {q : ℕ}
+    {l : Fin 3 → ℕ}
+    (h : l ∈ backgroundLetters q) :
+    ∀ w, l w < q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["BlockEntries"]
+    m2["ReadingStatement"]
+    m3["Main"]
+    m4["Positions"]
+    m5["Rotation"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[DigitPatterns.Reduction](Reduction.lean) · [DigitUnionBound.BlockEntries](../DigitUnionBound/BlockEntries.lean) · [DigitPatterns.ReadingStatement](ReadingStatement.lean) · [DigitPatterns.Main](Main.lean) · [DigitPatterns.Positions](Positions.lean) · [DigitPatterns.Rotation](Rotation.lean)
 
 ## Files here
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DigitFourier | 2 | [DigitPatterns/Reduction](Reduction.lean) → [DigitFourier/Main](../DigitFourier/Main.lean) |
 | CutWords | 1 | [DigitPatterns/Defs](Defs.lean) → [CutWords/DisjointArcs](../CutWords/DisjointArcs.lean) |
 | DigitSums | 1 | [DigitPatterns/Main](Main.lean) → [DigitSums/FromSourceMatrices](../DigitSums/FromSourceMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

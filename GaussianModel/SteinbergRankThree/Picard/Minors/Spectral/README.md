@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Picard/Minors/Di
 
 [Spectral/Main](Main.lean) → [Minors/DiagonalTranslates](../DiagonalTranslates.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `exists_compact`
 
-~~~lean
-theorem exists_imitates (c : Continuous ψ) (s : HasCompactSupport ψ) (symm : ∀ u, ψ u⁻¹ = ψ u) (n : t ≠ 0) : ∃ lim : (Γ → ℝ) → (Fin 2 → G) → ℝ,
-~~~
+In this directory, [Spectral.LocalFunctions](LocalFunctions.lean#L70) gives the following theorem. Section variables and instances remain in scope.
 
-From [StepFunctions.lean](StepFunctions.lean#L54) at line 54
+The conclusion is
 
-~~~lean
-theorem integral_step (d : Continuous k) : Integrable (fun u => step c u * k u) ∧ (c.sum fun U a => a * ∫ u in U, k u) = ∫ u, step c u * k u := by
-~~~
+$$
+\exists K , \mathsf{IsCompact} \thinspace K \land \mathsf{support} \thinspace \varphi \subseteq \Gamma . \mathsf{toSL} \thinspace^{-1\prime} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compact :
+    ∃ K, IsCompact K ∧ support φ ⊆ Γ.toSL ⁻¹' K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SteinbergFormLemmas"]
+    m1["LocalFunctions"]
+    m2["KernelsCurrents"]
+    m3["FiniteRankLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticGroup.SteinbergFormLemmas](../../../ArithmeticGroup/SteinbergFormLemmas.lean) · [Spectral.LocalFunctions](LocalFunctions.lean) · [Minors.KernelsCurrents](../KernelsCurrents.lean) · [Spectral.FiniteRankLimit](FiniteRankLimit.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DiagonalTranslates.lean | 1 | [Spectral/Main](Main.lean) → [Minors/DiagonalTranslates](../DiagonalTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

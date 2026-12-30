@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [JetCoordinates/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `jetCoord_H`
 
-~~~lean
-theorem coordinatesExist_holds : MatrixStep p := by
-~~~
+In this directory, [JetCoordinates.JetMap](JetMap.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Naturality.lean](Naturality.lean#L11) at line 11
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem jetMap_derivative_eq_jetMap_senOperator (hS : Sen p act N U T) {n m m' : ℕ} {z : Fin h → ℂ_[p]} (hz : ∀ i, (1 + z i) ^ p ^ n = 1)
-~~~
+- $\lbrace v : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace p \thinspace h \rbrace$
+
+- $( \mathsf{hv} : \forall r , v \thinspace r \in \mathbf{N2} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `openDiscConvergentSubring`, $\mathbf{N3}$ denotes `convergentVectors`, $\mathbf{N4}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+v \in \mathbf{N3} \thinspace p \thinspace h \thinspace R \thinspace ( \mathbf{N4} \thinspace p \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetCoord_H
+    (m : ℕ)
+    {v : Fin R → padicComplexPowerSeries p h}
+    (hv : ∀ r, v r ∈ openDiscConvergentSubring p h) :
+    v ∈ convergentVectors p h R (torsionPointRadius p m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientDerivative"]
+    m1["JetMap"]
+    m2["DerivativeDerivation"]
+    m3["LinkingStatement"]
+    m4["Naturality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetCoordinates.QuotientDerivative](QuotientDerivative.lean) · [JetCoordinates.JetMap](JetMap.lean) · [MagnusExpansion.DerivativeDerivation](../../DepthTwo/MagnusExpansion/DerivativeDerivation.lean) · [Assembly.LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) · [JetCoordinates.Naturality](Naturality.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [JetCoordinates/Main](Main.lean) → [JetCoordinates/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/JetCoordinates/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [JetCoordinates/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | TorsionPointJets | 1 | [JetCoordinates/Main](Main.lean) → [TorsionPointJets/Main](../TorsionPointJets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

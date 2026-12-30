@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Assem
 
 [WeilGroupOpenSubgroups/Main](Main.lean) → [Assembly/SolubleTotallyRealField](../../../AllFields/EveryField/Assembly/SolubleTotallyRealField.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `closure_norm_eq_zero_iff`
 
-~~~lean
-theorem ArtinGalois.WeilRepBoundedConductorFiniteness.nFinSub_holds : ArtinGalois.WeilRepBoundedConductorFiniteness.NFinSub := by
-~~~
+In this directory, [WeilGroupOpenSubgroups.InertiaAndWildInertia](InertiaAndWildInertia.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivedChain.lean](DerivedChain.lean#L80) at line 80
+- $\lbrace z : x . \mathsf{Kb} \rbrace$
 
-~~~lean
-theorem index_normalCore_le (H : Subgroup x.W) (hpos : 0 < H.index) : H.normalCore.index ≤ H.index.factorial := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nK} \thinspace x \thinspace z = 0 \leftrightarrow z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closure_norm_eq_zero_iff
+    {z : x.Kb} :
+    nK x z = 0 ↔ z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndexSubgroups"]
+    m1["InertiaAndWildInertia"]
+    m2["WeilGroupDegrees"]
+    m3["TeichmullerLift"]
+    m4["WildElementOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilGroupOpenSubgroups.FiniteIndexSubgroups](FiniteIndexSubgroups.lean) · [WeilGroupOpenSubgroups.InertiaAndWildInertia](InertiaAndWildInertia.lean) · [KrasnerGlobalization.WeilGroupDegrees](../KrasnerGlobalization/WeilGroupDegrees.lean) · [UnramifiedExtensions.TeichmullerLift](../UnramifiedExtensions/TeichmullerLift.lean) · [WeilGroupOpenSubgroups.WildElementOrder](WildElementOrder.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [WeilGroupOpenSubgroups/Main](Main.lean) → [Assembly/SolubleTotallyRealField](../../../AllFields/EveryField/Assembly/SolubleTotallyRealField.lean) |
 | Assembly | 1 | [WeilGroupOpenSubgroups/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | LFunctions | 1 | [WeilGroupOpenSubgroups/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ThetaPairingDefs](ThetaPairingDefs.lean), impor
 
 [ThetaSeries/ThetaPairingDefs](ThetaPairingDefs.lean) → [AuxiliaryFunctions/Defs](../AuxiliaryFunctions/Defs.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaPairingDefs.lean](ThetaPairingDefs.lean#L105) at line 105
+## Statement of `Sieg.exists_reg`
 
-~~~lean
-structure Facts (g : ℕ) : Prop where
-~~~
+In this directory, [ThetaSeries.Holomorphy](Holomorphy.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Holomorphy.lean](Holomorphy.lean#L276) at line 276
+- $\lbrace \Omega : \mathsf{Mat} \thinspace \mathbb{C} \thinspace g \rbrace$
 
-~~~lean
-theorem holomorphic_thetaSeries_period (x : Fin (g + g) → ℝ) : Hol fun T => thetaConstantWithChar (per T) x := by
-~~~
+- $( h : \mathsf{Sieg} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists H , 1 \le H \land \mathsf{Reg} \thinspace H \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sieg.exists_reg
+    {Ω : Mat ℂ g}
+    (h : Sieg Ω) :
+    ∃ H, 1 ≤ H ∧ Reg H Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianBound"]
+    m1["Holomorphy"]
+    m2["PeriodMapDifferentiable"]
+    m3["Defs"]
+    m4["ThetaDifferentiable"]
+    m5["StrictCauchySchwarz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.GaussianBound](GaussianBound.lean) · [ThetaSeries.Holomorphy](Holomorphy.lean) · [ThetaSeries.PeriodMapDifferentiable](PeriodMapDifferentiable.lean) · [AuxiliaryFunctions.Defs](../AuxiliaryFunctions/Defs.lean) · [ThetaFrames.ThetaDifferentiable](../ThetaFrames/ThetaDifferentiable.lean) · [ThetaSections.StrictCauchySchwarz](../ThetaSections/StrictCauchySchwarz.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 3 | [ThetaSeries/GaussianBound](GaussianBound.lean) → [SiegelHodgeLocus/ThetaJetDifferentiable](../../ModuliSpaces/SiegelHodgeLocus/ThetaJetDifferentiable.lean) |
 | LinearAlgebra | 2 | [ThetaSeries/ThetaPairingDefs](ThetaPairingDefs.lean) → [SymplecticMatrices/MatrixNorm](../../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) |
 | Heights | 1 | [ThetaSeries/Holomorphy](Holomorphy.lean) → [AuxiliaryFunction/SiegelLemma](../../Heights/AuxiliaryFunction/SiegelLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

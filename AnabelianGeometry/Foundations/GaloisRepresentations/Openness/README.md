@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Openness/Main](Main.lean) → [GeometricTower/FromPlacesAndOrder](../GeometricTower/FromPlacesAndOrder.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `towerRepOpenKernels_holds`
 
-~~~lean
-theorem towerRepOpenKernels_holds : TowerRepOpenKernels := by
-~~~
+In this directory, [Openness.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormDivisibility.lean](NormDivisibility.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `TowerRepOpenKernels`.
 
-~~~lean
-theorem exists_eq_prime_pow_mul_of_norm_le₂ {l : ℕ} [Fact l.Prime] {O : Type} [CommRing O] [IsDomain O]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerRepOpenKernels_holds :
+    TowerRepOpenKernels
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormDivisibility"]
+    m1["Main"]
+    m2["FromPlacesAndOrder"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Openness.NormDivisibility](NormDivisibility.lean) · [Openness.Main](Main.lean) · [GeometricTower.FromPlacesAndOrder](../GeometricTower/FromPlacesAndOrder.lean) · [FunctionalEquation.Part05](../../Assembly/FunctionalEquation/Part05.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GeometricTower | 1 | [Openness/Main](Main.lean) → [GeometricTower/FromPlacesAndOrder](../GeometricTower/FromPlacesAndOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

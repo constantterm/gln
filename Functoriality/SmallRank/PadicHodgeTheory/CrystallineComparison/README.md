@@ -16,17 +16,52 @@ One exit from this directory is [EtaleCohomology](EtaleCohomology.lean), importe
 
 [CrystallineComparison/EtaleCohomology](EtaleCohomology.lean) → [WeilCohomology/EtalePropertiesLemmas](../../EtaleCohomology/WeilCohomology/EtalePropertiesLemmas.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EtaleCohomology.lean](EtaleCohomology.lean#L23) at line 23
+## Statement of `σZ_apply`
 
-~~~lean
-structure EtIn (W : UnitarySimilitudeShimura.Coh l) : Prop where
-~~~
+In this directory, [CrystallineComparison.InverseLimits](InverseLimits.lean#L486) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L68) at line 68
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem maxPeriodRingEquiv_holds : T.MaxPeriodRingEquiv p := ⟨Q.eM p, Q.eM_alg, Q.eM_σ⟩
-~~~
+- $( x : \mathsf{AmaxRing} \thinspace p )$
+
+The conclusion is
+
+$$
+\sigma Z \thinspace g \thinspace x = \sigma M \thinspace g \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σZ_apply
+    (g : Γ p)
+    (x : AmaxRing p) :
+    σZ g x = σM g x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["InverseLimits"]
+    m2["Main"]
+    m3["TopClass"]
+    m4["SubquotientFunctors"]
+    m5["PeriodRingOfPiece"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrystallineComparison.Statement](Statement.lean) · [CrystallineComparison.InverseLimits](InverseLimits.lean) · [AinfModules.Main](../AinfModules/Main.lean) · [CrystallineComparison.TopClass](TopClass.lean) · [CrystallineClasses.SubquotientFunctors](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineClasses/SubquotientFunctors.lean) · [CrystallineClasses.PeriodRingOfPiece](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineClasses/PeriodRingOfPiece.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareLemma | 3 | [CrystallineComparison/Statement](Statement.lean) → [PoincareLemma/AmaxFlat](../PoincareLemma/AmaxFlat.lean) |
 | PerfectRings | 2 | [CrystallineComparison/Statement](Statement.lean) → [PerfectRings/CohomologyOfSums](../PerfectRings/CohomologyOfSums.lean) |
 | Assembly | 1 | [CrystallineComparison/Main](Main.lean) → [TensorProduct/FromEtaleCohomology](../../Assembly/TensorProduct/FromEtaleCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

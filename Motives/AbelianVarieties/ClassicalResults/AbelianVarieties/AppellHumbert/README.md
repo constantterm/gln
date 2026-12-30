@@ -16,17 +16,45 @@ One exit from this directory is [SymplecticBasis](SymplecticBasis.lean), importe
 
 [AppellHumbert/SymplecticBasis](SymplecticBasis.lean) → [PeriodTheorem/LatticeReductionShortBasis](../PeriodTheorem/LatticeReductionShortBasis.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SymplecticBasis.lean](SymplecticBasis.lean#L67) at line 67
+## Statement of `exp_eq_one_iff_int`
 
-~~~lean
-theorem symplectic : StSymplectic := by
-~~~
+In this directory, [AppellHumbert.LineBundleKernel](LineBundleKernel.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnalyticStatements.lean](AnalyticStatements.lean#L22) at line 22
+- $( r : \mathbb{R} )$
 
-~~~lean
-structure IsFactor (Ω : Period g) (e : (HomologyBasisIndex g → ℤ) → E g → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( 2 \cdot \pi \cdot I \cdot r ) = 1 \leftrightarrow \exists m : \mathbb{Z} , r = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_eq_one_iff_int
+    (r : ℝ) :
+    exp (2 * π * I * r) = 1 ↔ ∃ m : ℤ, r = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LineBundleKernel"]
+    m2["LevelPairingKernel"]
+    m3["WeilPairingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AppellHumbert.Defs](Defs.lean) · [AppellHumbert.LineBundleKernel](LineBundleKernel.lean) · [RiemannForm.LevelPairingKernel](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/RiemannForm/LevelPairingKernel.lean) · [AppellHumbert.WeilPairingTheorems](WeilPairingTheorems.lean)
 
 ## Files here
 
@@ -91,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CanonicalLifts | 10 | [AppellHumbert/WeilPairingTheorems](WeilPairingTheorems.lean) → [CanonicalLifts/Main](../CanonicalLifts/Main.lean) |
 | Algebraisation | 6 | [AppellHumbert/Defs](Defs.lean) → [Algebraisation/Defs](../Algebraisation/Defs.lean) |
 | Motives | 6 | [AppellHumbert/Uniformisation](Uniformisation.lean) → [HalfTwist/BettiHomology](../../Motives/HalfTwist/BettiHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

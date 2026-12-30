@@ -16,17 +16,69 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [ProcyclicStabiliser/ExtensionByZero](ExtensionByZero.lean) → [ProcyclicStabiliser/ExtensionByZero](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ProcyclicStabiliser/ExtensionByZero.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L57) at line 57
+## Statement of `card_le_relIndex_of_distinct_cosets`
 
-~~~lean
-theorem extension_by_zero_relation [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (hii : WeightOneFixedVector p)
-~~~
+In this directory, [ProcyclicStabiliser.IndependentFunctions](IndependentFunctions.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem limitSubgroupInProcyclic_holds₃ (hI : In p) (hNL : LevelMatricesCocycle p) (hF : ApproximantFamilyExists p) (hB0 : AncestorLimitsBaseLevel p) : Cn.limitSubgroupInProcyclic p hNL := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( V \thinspace S : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{h0} : V . \mathsf{relIndex} \thinspace S \ne 0 )$
+
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( g : \iota \to G )$
+
+- $( \mathsf{hg} : \forall m , g \thinspace m \in S )$
+
+- $( \mathsf{hi} : \forall m \thinspace m^{\prime} , ( g \thinspace m )^{-1} \cdot g \thinspace m^{\prime} \in V \to m = m^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace \iota \le V . \mathsf{relIndex} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_le_relIndex_of_distinct_cosets
+    {G : Type}
+    [Group G]
+    (V S : Subgroup G)
+    (h0 : V.relIndex S ≠ 0)
+    {ι : Type}
+    [Fintype ι]
+    (g : ι → G)
+    (hg : ∀ m, g m ∈ S)
+    (hi : ∀ m m', (g m)⁻¹ * g m' ∈ V → m = m') :
+    Fintype.card ι ≤ V.relIndex S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["IndependentFunctions"]
+    m2["Statement02"]
+    m3["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightDecompositionBounds.Saturation](../../DeterminantFactorization/WeightDecompositionBounds/Saturation.lean) · [ProcyclicStabiliser.IndependentFunctions](IndependentFunctions.lean) · [TowerOfLevels.Statement02](../Statement02.lean) · [ProcyclicStabiliser.IndexLowerBound](IndexLowerBound.lean)
 
 ## Files here
 
@@ -62,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [ProcyclicStabiliser/ExtensionByZero](ExtensionByZero.lean) → [ProcyclicStabiliser/ExtensionByZero](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ProcyclicStabiliser/ExtensionByZero.lean) |
 | Main02.lean | 1 | [ProcyclicStabiliser/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

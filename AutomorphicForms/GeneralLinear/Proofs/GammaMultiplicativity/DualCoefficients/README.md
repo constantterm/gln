@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [DualCoefficients/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `th_mul`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → ConverseTheoremPreliminaries.InverseTr…
-~~~
+In this directory, [DualCoefficients.Factorization](Factorization.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L47) at line 47
+- $( g \thinspace x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → ReductionTheory.St_mat → WhittakerOfDualFunction → DualWhittakerFactorisation := by
-~~~
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace ( g \cdot x ) = \mathsf{th} \thinspace g \cdot \mathbf{N1}_{3} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_mul
+    (g x : GL (Fin n) R) :
+    th (g * x) = th g * transposeInverse₃ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaceLemmas"]
+    m1["Factorization"]
+    m2["DualClass"]
+    m3["MeasureAndConvolution"]
+    m4["InverseTransposeDual"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaMultiplicativity.FinitePlaceLemmas](../../../GammaMultiplicativity/FinitePlaceLemmas.lean) · [DualCoefficients.Factorization](Factorization.lean) · [Duality.DualClass](../../IwahoriForms/Duality/DualClass.lean) · [InverseTranspose.MeasureAndConvolution](../InverseTranspose/MeasureAndConvolution.lean) · [ZetaIntegrals.InverseTransposeDual](../ZetaIntegrals/InverseTransposeDual.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InverseTranspose | 1 | [DualCoefficients/Factorization](Factorization.lean) → [InverseTranspose/MeasureAndConvolution](../InverseTranspose/MeasureAndConvolution.lean) |
 | IwahoriForms | 1 | [DualCoefficients/Factorization](Factorization.lean) → [Duality/DualClass](../../IwahoriForms/Duality/DualClass.lean) |
 | ZetaIntegrals | 1 | [DualCoefficients/Factorization](Factorization.lean) → [ZetaIntegrals/InverseTransposeDual](../ZetaIntegrals/InverseTransposeDual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Part11/Lemmas/Pa
 
 [CurveTowers/Main](Main.lean) → [Lemmas/Part02](../../LemmasTwo/Part26/Part11/Lemmas/Part02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `movingTowerCurveCriterion_of`
 
-~~~lean
-theorem st_of (sp : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharZero K], (⊤ : IntermediateField ℚ K).FG → IsSubPadic p K) (nd : NodeGivesPadicHom) (lv : CodimensionOneCriterion) (vt : MarkedSurfa…
-~~~
+In this directory, [CurveTowers.Main](Main.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreKilledByCharacters.lean](FibreKilledByCharacters.lean#L7) at line 7
+- $( \mathsf{st} : \mathsf{ST} )$
 
-~~~lean
-theorem curveImpliesPadicHomsKillFibre_of (ab : SingleIrreducibleLayer.CharacterFiniteOrderOverAlgebraic) : CurveImpliesPadicHomsKillFibre := by
-~~~
+- $( \mathsf{tg} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `CurveTowerKillsFibre`, $\mathbf{N2}$ denotes `MovingTowerCurveCriterion`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem movingTowerCurveCriterion_of
+    (st : ST)
+    (tg : CurveTowerKillsFibre) :
+    MovingTowerCurveCriterion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreKilledByCharacters"]
+    m1["Main"]
+    m2["Floors"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveTowers.FibreKilledByCharacters](FibreKilledByCharacters.lean) · [CurveTowers.Main](Main.lean) · [CurveTowers.Floors](Floors.lean) · [Lemmas.Part02](../../LemmasTwo/Part26/Part11/Lemmas/Part02.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [CurveTowers/Main](Main.lean) → [Lemmas/Part02](../../LemmasTwo/Part26/Part11/Lemmas/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

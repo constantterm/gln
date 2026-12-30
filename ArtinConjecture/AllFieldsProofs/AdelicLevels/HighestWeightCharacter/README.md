@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [HighestWeightCharacter/Main](Main.lean) → [Count/ModularEigenform](../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `complexConj_complexConj_apply`
 
-~~~lean
-theorem chi_facts (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (p : ℕ)
-~~~
+In a related module on the import path, [CharacterNorm.ChosenEmbeddings](../ResidualEigenform/Model/CharacterNorm/ChosenEmbeddings.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $( x : k )$
 
-~~~lean
-structure HighestWeightCharacterHypotheses (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n p : ℕ) [Fact p.Prime] (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) (κ : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace k \thinspace ( \mathsf{cj} \thinspace k \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexConj_complexConj_apply
+    (x : k) :
+    cj k (cj k x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ChosenEmbeddings"]
+    m2["CharacterDefs"]
+    m3["Congruence"]
+    m4["Norm"]
+    m5["RationalValues"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HighestWeightCharacter.Defs](Defs.lean) · [CharacterNorm.ChosenEmbeddings](../ResidualEigenform/Model/CharacterNorm/ChosenEmbeddings.lean) · [Model.CharacterDefs](../ResidualEigenform/Model/CharacterDefs.lean) · [HighestWeightCharacter.Congruence](Congruence.lean) · [HighestWeightCharacter.Norm](Norm.lean) · [HighestWeightCharacter.RationalValues](RationalValues.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterCongruence | 1 | [HighestWeightCharacter/Defs](Defs.lean) → [CharacterCongruence/Main](../CharacterCongruence/Main.lean) |
 | RankInduction | 1 | [HighestWeightCharacter/Main](Main.lean) → [Count/ModularEigenform](../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) |
 | ResidualEigenform | 1 | [HighestWeightCharacter/Defs](Defs.lean) → [CharacterNorm/ChosenEmbeddings](../ResidualEigenform/Model/CharacterNorm/ChosenEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Ind
 
 [Norm/Main](Main.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_lifts_of_forall_eval_mem_place`
 
-~~~lean
-theorem norm_divisor_and_values : Nrm_Cut := by
-~~~
+In this directory, [Norm.PolynomialReduction](PolynomialReduction.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormValue.lean](NormValue.lean#L60) at line 60
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem val_norm_eq_prod_val_pow_ord {V : Place k F} {S : Finset (Place k F')} (hS : ∀ W : Place k F', W ∈ S ↔ placeBelowExtension F W = V)
-~~~
+- $( P : F [ X ] )$
+
+- $( h : \forall c : k , P . \mathsf{eval} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) \in V . 1 )$
+
+The conclusion is
+
+$$
+P \in \mathsf{lifts} \thinspace ( \mathsf{algebraMap} \thinspace V . 1 \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lifts_of_forall_eval_mem_place
+    (V : Place k F)
+    (P : F[X])
+    (h : ∀ c : k, P.eval (algebraMap k F c) ∈ V.1) :
+    P ∈ lifts (algebraMap V.1 F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionValues"]
+    m1["PolynomialReduction"]
+    m2["Characteristic<br/>PolynomialReduction"]
+    m3["ValuesAndMovingDivisors"]
+    m4["NormValue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PicardTorsionPairing.FunctionValues](../FunctionValues.lean) · [Norm.PolynomialReduction](PolynomialReduction.lean) · [Norm.CharacteristicPolynomialReduction](CharacteristicPolynomialReduction.lean) · [FunctionFieldMaps.ValuesAndMovingDivisors](../FunctionFieldMaps/ValuesAndMovingDivisors.lean) · [Norm.NormValue](NormValue.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [Norm/Main](Main.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

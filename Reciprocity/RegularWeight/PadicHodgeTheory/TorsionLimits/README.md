@@ -16,17 +16,44 @@ One exit from this directory is [FrobeniusRelation](FrobeniusRelation.lean), imp
 
 [TorsionLimits/FrobeniusRelation](FrobeniusRelation.lean) → [CongruenceRelation/CentralCharacters](../../GaloisRepresentations/CongruenceRelation/CentralCharacters.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusRelation.lean](FrobeniusRelation.lean#L8) at line 8
+## Statement of `frobeniusSumVec_zero`
 
-~~~lean
-theorem torsionLimitKeepsRelation_of_fixPhi_span_max (p : ℕ) [Fact p.Prime] (h1 : FixPhi p) (h2 : Span p) (h3 : Max p) : TorsionLimitKeepsRelation p := by
-~~~
+In this directory, [TorsionLimits.AdmissibleLattices](AdmissibleLattices.lean#L277) gives the following theorem. Section variables and instances remain in scope.
 
-From [RestrictionOfScalars.lean](RestrictionOfScalars.lean#L793) at line 793
+Here $\mathbf{N1}$ denotes `frobeniusSumVec`.
 
-~~~lean
-theorem tLE (p : ℕ) [Fact p.Prime] (h0 : EichlerShimuraIwahori.TorsionLimitKeepsRelation p) (h3 : EichlerShimuraIwahori.Max p) (h4 : EichlerShimuraIwahori.SubQ p) (h5 : EichlerShimuraIwahori.Laws p) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \thinspace f \thinspace E \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{M0}^{\prime} \thinspace p ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusSumVec_zero :
+    frobeniusSumVec A f E (0 : Fin N → M0' p) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AdmissibleLattices"]
+    m2["Statements"]
+    m3["FrobeniusRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrystallineFrobenius.Statement](../CrystallineFrobenius/Statement.lean) · [TorsionLimits.AdmissibleLattices](AdmissibleLattices.lean) · [CrystallineBox.Statements](../CrystallineBox/Statements.lean) · [TorsionLimits.FrobeniusRelation](FrobeniusRelation.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [TorsionLimits/FrobeniusRelation](FrobeniusRelation.lean) → [CongruenceRelation/CentralCharacters](../../GaloisRepresentations/CongruenceRelation/CentralCharacters.lean) |
 | HeckeAlgebras | 1 | [TorsionLimits/ApproximateTraceRelations](ApproximateTraceRelations.lean) → [IwahoriHecke/OperatorsCommute](../../HeckeAlgebras/IwahoriHecke/OperatorsCommute.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

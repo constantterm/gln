@@ -16,17 +16,46 @@ One exit from this directory is [ResidueFieldOfClosedField](ResidueFieldOfClosed
 
 [HyperellipticReduction/ResidueFieldOfClosedField](ResidueFieldOfClosedField.lean) → [Tower/RankOneValuationRing](../../../CurvesGoodReduction/Tower/RankOneValuationRing.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueFieldOfClosedField.lean](ResidueFieldOfClosedField.lean#L15) at line 15
+## Statement of `lift`
 
-~~~lean
-theorem isAlgClosed_residueField_valuationSubring₇ {Om : Type u} [Field Om] [IsAlgClosed Om] (O : ValuationSubring Om) :
-~~~
+In this directory, [HyperellipticReduction.ScalingPolynomials](ScalingPolynomials.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L14) at line 14
+- $( P : \mathsf{Om} [ X ] )$
 
-~~~lean
-def ConstantOfOneSimplePole : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (f : K[X])
-~~~
+- $( \mathsf{hP} : \forall j , O . \mathsf{valuation} \thinspace ( P . \mathsf{coeff} \thinspace j ) \le 1 )$
+
+The conclusion is
+
+$$
+\exists p : O [ X ] , p . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace O \thinspace \mathsf{Om} ) = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift
+    (P : Om[X])
+    (hP : ∀ j, O.valuation (P.coeff j) ≤ 1) :
+    ∃ p : O[X], p.map (algebraMap O Om) = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalingPolynomials"]
+    m1["ReductionOfClasses"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[HyperellipticReduction.ScalingPolynomials](ScalingPolynomials.lean) · [HyperellipticReduction.ReductionOfClasses](ReductionOfClasses.lean) · [HyperellipticReduction.Main](Main.lean)
 
 ## Files here
 
@@ -87,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 3 | [HyperellipticReduction/Main](Main.lean) → [ArtinSchreierCurve/GenusLowerBound](../../../FunctionFields/ArtinSchreierCurve/GenusLowerBound.lean) |
 | HyperellipticPicardDivisibility | 2 | [HyperellipticReduction/Statements](Statements.lean) → [HyperellipticPicardDivisibility/Statements](../HyperellipticPicardDivisibility/Statements.lean) |
 | CurvesGoodReduction | 1 | [HyperellipticReduction/ResidueFieldOfClosedField](ResidueFieldOfClosedField.lean) → [Tower/RankOneValuationRing](../../../CurvesGoodReduction/Tower/RankOneValuationRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

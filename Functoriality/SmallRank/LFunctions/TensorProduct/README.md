@@ -16,17 +16,55 @@ One exit from this directory is [ArchimedeanFactor](ArchimedeanFactor.lean), imp
 
 [TensorProduct/ArchimedeanFactor](ArchimedeanFactor.lean) → [SolubleTransfers/PlaceComparison](../../AutomorphicForms/SolubleTransfers/PlaceComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanFactor.lean](ArchimedeanFactor.lean#L819) at line 819
+## Statement of `pole_non`
 
-~~~lean
-theorem ord_tau [Fact CharCusp] (I : In) {τ : Cusp k (Fin n)} (hn : 0 < n) (u : τ.Unitary) {χ : Hecke k} (hχ : Fin0 χ)
-~~~
+In this directory, [TensorProduct.ArchimedeanFactor](ArchimedeanFactor.lean#L743) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L124) at line 124
+- $\lbrace t : \mathbb{C} \rbrace$
 
-~~~lean
-theorem strongMultiplicityOneNonunitary_holds (I : In) : StrongMultiplicityOneNonunitary := by
-~~~
+- $( h : \forall m : \mathbb{Z} , t \ne m )$
+
+- $( m : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{pole} \thinspace ( t + m ) = 0 \land \mathsf{pole} \thinspace ( m - t ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_non
+    {t : ℂ}
+    (h : ∀ m : ℤ, t ≠ m)
+    (m : ℤ) :
+    pole (t + m) = 0 ∧ pole (m - t) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ArchimedeanFactor"]
+    m2["GammaVerticalStrips"]
+    m3["LocalFactorsOnClasses"]
+    m4["ConverseTheorem<br/>Conclusion"]
+    m5["EulerProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalComponents.Basic](../../AutomorphicForms/LocalComponents/Basic.lean) · [TensorProduct.ArchimedeanFactor](ArchimedeanFactor.lean) · [IntegralTransforms.GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean) · [TensorProduct.LocalFactorsOnClasses](../../AutomorphicForms/TensorProduct/LocalFactorsOnClasses.lean) · [TensorProduct.ConverseTheoremConclusion](ConverseTheoremConclusion.lean) · [TensorProduct.EulerProduct](EulerProduct.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 8 | [TensorProduct/ArchimedeanFactor](ArchimedeanFactor.lean) → [EpsilonFactors/StandardCharacterFactors](../../../Statements/LFunctions/EpsilonFactors/StandardCharacterFactors.lean) |
 | ArtinConjecture | 6 | [TensorProduct/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [AlgebraicCentralCharacter/OccurringSystem](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/AlgebraicCentralCharacter/OccurringSystem.lean) |
 | GaloisRepresentations | 3 | [TensorProduct/ArchimedeanFactor](ArchimedeanFactor.lean) → [HilbertBaseChange/InertPlace](../../GaloisRepresentations/HilbertBaseChange/InertPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

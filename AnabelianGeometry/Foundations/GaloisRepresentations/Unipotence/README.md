@@ -16,17 +16,50 @@ One exit from this directory is [ConjugacyOfPlaces](ConjugacyOfPlaces.lean), imp
 
 [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [WittVectors/TraceOneElement](../../ClassFieldTheory/WittVectors/TraceOneElement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugacyOfPlaces.lean](ConjugacyOfPlaces.lean#L25) at line 25
+## Statement of `galois_apply_inv_apply₃`
 
-~~~lean
-theorem unipotentInertiaLevel_of_tame (hT : TameInertiaRelation) : UnipotentInertiaLevel :=
-~~~
+In this directory, [Unipotence.InertiaFrobenius](InertiaFrobenius.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaFrobenius.lean](InertiaFrobenius.lean#L65) at line 65
+- $( F : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem two_le_card_residueField_of_frobAt {F : HE.GK K} {w : ValuationSubring (HE.Cl K)} (hF : HE.FrobAt F w) :
-~~~
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+The conclusion is
+
+$$
+F \thinspace ( F^{-1} \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_apply_inv_apply₃
+    (F : HE.GK K)
+    (a : HE.Cl K) :
+    F (F⁻¹ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnPlaces"]
+    m1["Unipotence.<br/>InertiaFrobenius"]
+    m2["Main"]
+    m3["GL1Converse"]
+    m4["TameConductor.<br/>InertiaFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MarkedCurves.GaloisActionOnPlaces](../../Families/MarkedCurves/GaloisActionOnPlaces.lean) · [Unipotence.InertiaFrobenius](InertiaFrobenius.lean) · [Unipotence.Main](Main.lean) · [ConverseTheorem.GL1Converse](../../Curves/ConverseTheorem/GL1Converse.lean) · [TameConductor.InertiaFrobenius](../../ClassFieldTheory/TameConductor/InertiaFrobenius.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 3 | [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [WittVectors/ResidueEmbedding](../../ClassFieldTheory/WittVectors/ResidueEmbedding.lean) |
 | Curves | 2 | [Unipotence/ConjugacyOfPlaces](ConjugacyOfPlaces.lean) → [ConverseTheorem/GL1Converse](../../Curves/ConverseTheorem/GL1Converse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [UnitaryDatum](UnitaryDatum.lean), imported by [
 
 [QuaternionToUnitary/UnitaryDatum](UnitaryDatum.lean) → [PrimeRankBaseChange/SingleMember](../PrimeRankBaseChange/SingleMember.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitaryDatum.lean](UnitaryDatum.lean#L678) at line 678
+## Statement of `mem_U2`
 
-~~~lean
-theorem uDat : UnitaryGroupLatticeProperties → RestrictionToUnitaryGroup → UnitaryFormsSpannedByQuaternionic → UnitaryGroupTwoDatumExists := fun hS hR hP F L _ _ _ _ _ C Q ha hf => by
-~~~
+In this directory, [QuaternionToUnitary.Statement](Statement.lean#L226) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductGroupRepresentations.lean](ProductGroupRepresentations.lean#L698) at line 698
+- $\lbrace g : \mathbf{N1} \thinspace L \rbrace$
 
-~~~lean
-theorem uSoft : UnitaryGroupLatticeProperties := QuaternionJacquetLanglands.uSoft alg cls hil
-~~~
+Here $\mathbf{N1}$ denotes `FiniteAdelicGL2`.
+
+The conclusion is
+
+$$
+g \in \mathsf{U2} \thinspace C \leftrightarrow \theta \thinspace C \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_U2
+    {g : FiniteAdelicGL2 L} :
+    g ∈ U2 C ↔ θ C g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Statement"]
+    m2["Global"]
+    m3["StrongApproximation"]
+    m4["UnitaryDatum"]
+    m5["QuadraticExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralLinearGroup.Basic](../../Adeles/GeneralLinearGroup/Basic.lean) · [QuaternionToUnitary.Statement](Statement.lean) · [BaseChangeAndInduction.Global](../../Statements/BaseChangeAndInduction/Global.lean) · [DefiniteQuaternionAlgebras.StrongApproximation](../DefiniteQuaternionAlgebras/StrongApproximation.lean) · [QuaternionToUnitary.UnitaryDatum](UnitaryDatum.lean) · [QuaternionToUnitary.QuadraticExtension](QuadraticExtension.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetLanglands | 3 | [QuaternionToUnitary/ProductGroupRepresentations](ProductGroupRepresentations.lean) → [JacquetLanglands/LocalTheorems](../JacquetLanglands/LocalTheorems.lean) |
 | PrimeRankBaseChange | 3 | [QuaternionToUnitary/ProductGroupRepresentations](ProductGroupRepresentations.lean) → [PrimeRankBaseChange/SingleMember](../PrimeRankBaseChange/SingleMember.lean) |
 | Reciprocity | 2 | [QuaternionToUnitary/UnitaryDatum](UnitaryDatum.lean) → [AuxiliaryFields/SolubleChainField](../../../../Reciprocity/RegularWeight/FieldTheory/AuxiliaryFields/SolubleChainField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

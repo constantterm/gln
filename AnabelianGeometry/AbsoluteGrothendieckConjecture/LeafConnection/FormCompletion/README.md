@@ -16,17 +16,51 @@ One exit from this directory is [QuotientSections](QuotientSections.lean), impor
 
 [FormCompletion/QuotientSections](QuotientSections.lean) → [LeafLattices/OpenStabiliser](../../ClosedGroupsModuloCusps/LeafLattices/OpenStabiliser.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientSections.lean](QuotientSections.lean#L126) at line 126
+## Statement of `ex_ac_one`
 
-~~~lean
-theorem ex_ac_cont {H : Subgroup (padicInertiaSubgroup p)} (hH : H ≤ M.act.G) (a : Fin M.h → ℤ_[p]) :
-~~~
+In this directory, [FormCompletion.QuotientSections](QuotientSections.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointForms.lean](PointForms.lean#L65) at line 65
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem ex_main (p : ℕ) [Fact p.Prime] : ExtensionStatement p := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{acZ} \thinspace p \thinspace M . \mathsf{act} \thinspace 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ac_one
+    (a : Fin M.h → ℤ_[p]) :
+    acZ p M.act 1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafForms"]
+    m1["QuotientSections"]
+    m2["LeafModuleStatements"]
+    m3["PureWeightForms"]
+    m4["QuotientLattice"]
+    m5["OpenStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.LeafForms](../../SenOperatorWeights/EulerOperator/LeafForms.lean) · [FormCompletion.QuotientSections](QuotientSections.lean) · [LeafConnection.LeafModuleStatements](../LeafModuleStatements.lean) · [FormCompletion.PureWeightForms](PureWeightForms.lean) · [FormCompletion.QuotientLattice](QuotientLattice.lean) · [LeafLattices.OpenStabiliser](../../ClosedGroupsModuloCusps/LeafLattices/OpenStabiliser.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 3 | [FormCompletion/PointForms](PointForms.lean) → [LeafLattices/FormCompletion](../../ClosedGroupsModuloCusps/LeafLattices/FormCompletion.lean) |
 | AddingVariables | 1 | [FormCompletion/AddingVariables](AddingVariables.lean) → [AddingVariables/LeafModule](../AddingVariables/LeafModule.lean) |
 | CoordinatesAndNorms.lean | 1 | [FormCompletion/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

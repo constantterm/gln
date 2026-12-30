@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ZetaOperator/Kat
 
 [RankOne/Main](Main.lean) → [KatzMeasure/Hypotheses](../Complexes/ZetaOperator/KatzMeasure/Hypotheses.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_fun`
 
-~~~lean
-theorem c01 : ArtinAllFieldsProofs.C.Main := ArtinAllFieldsProofs.C.main_of_rankOneKatzMeasure rankOneKatzMeasure_of_isStd₂
-~~~
+In this directory, [RankOne.TateGammaInductivity](TateGammaInductivity.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicComparison.lean](AdelicComparison.lean#L68) at line 68
+- $( h \chi : \mathsf{Continuous} \thinspace \chi )$
 
-~~~lean
-theorem bridge (p : ℕ) [Fact p.Prime] (hN : NormRelationReduction (p := p)) (hA : ArtinFormalismReduction (p := p)) : Bridge (p := p) := by
-~~~
+Here $\mathbf{N1}$ denotes `IsLocalQuasiCharacter`, $\mathbf{N2}$ denotes `AgreesWithCharacter`.
+
+The conclusion is
+
+$$
+\exists f , \mathbf{N1} \thinspace w \thinspace f \land f \thinspace 0 = 0 \land M . \mathbf{N2} \thinspace f \thinspace \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fun
+    (hχ : Continuous χ) :
+    ∃ f, IsLocalQuasiCharacter w f ∧ f 0 = 0 ∧ M.AgreesWithCharacter f χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleTransport"]
+    m1["TateGammaInductivity"]
+    m2["TateLocalFactors"]
+    m3["GammaOffZero"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankOne.IdeleTransport](IdeleTransport.lean) · [RankOne.TateGammaInductivity](TateGammaInductivity.lean) · [RankOne.TateLocalFactors](TateLocalFactors.lean) · [GammaFactorProduct.GammaOffZero](../../AllFieldsProofs/LFunctions/GammaFactorProduct/GammaOffZero.lean) · [RankOne.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Complexes | 1 | [RankOne/Main](Main.lean) → [KatzMeasure/Hypotheses](../Complexes/ZetaOperator/KatzMeasure/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

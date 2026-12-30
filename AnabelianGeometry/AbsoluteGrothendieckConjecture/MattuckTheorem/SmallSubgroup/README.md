@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SmallSubgroup/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `co_cs_zero`
 
-~~~lean
-theorem small_subgroup_of_charts_of_reflection (X : Cv C) (hE : PlaceIsSimplePointOfPlaneModel X) (hN : ExistsNonspecialDivisor X) (hC : PlaceChartsExist X) (hR : NonspecialDivisorReflection X)
-~~~
+In this directory, [SmallSubgroup.ChartAutomorphisms](ChartAutomorphisms.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartAutomorphisms.lean](ChartAutomorphisms.lean#L61) at line 61
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem co_refl (hR : NonspecialDivisorReflection X) {g : ℕ} (hg : IsRiemannGenus C X.F g) {A : Type} [Fintype A] {u y : Place C X.F → X.F}
-~~~
+- $[ \mathsf{Fintype} \thinspace I ]$
+
+- $( p : I \to C \to \mathsf{Place} \thinspace C \thinspace X . F )$
+
+The conclusion is
+
+$$
+\mathsf{cs} \thinspace p \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_cs_zero
+    {I : Type}
+    [Fintype I]
+    (p : I → C → Place C X.F) :
+    cs p 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupLawFromReflections"]
+    m1["ChartAutomorphisms"]
+    m2["ValuesAndClasses"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SmallSubgroup.GroupLawFromReflections](GroupLawFromReflections.lean) · [SmallSubgroup.ChartAutomorphisms](ChartAutomorphisms.lean) · [MattuckTheorem.ValuesAndClasses](../ValuesAndClasses.lean) · [SmallSubgroup.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromDivisibility.lean | 1 | [SmallSubgroup/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

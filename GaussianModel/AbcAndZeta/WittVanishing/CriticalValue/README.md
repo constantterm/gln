@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [WittVanishing/In
 
 [CriticalValue/Main](Main.lean) → [Interpolant/Subrings](../Interpolant/Subrings.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `taylor_mem_ofDegreeLE`
 
-~~~lean
-theorem IntegerVarPolynomial.exists_taylorMatrix_mulVec_eq {S : Finset (𝓞 F)} {k d : ℕ}
-~~~
+In this directory, [CriticalValue.ShortRelations](ShortRelations.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L188) at line 188
+- $( h \Theta : \Theta \in \mathsf{ofDegreeLE} \thinspace F \thinspace S \thinspace j )$
 
-~~~lean
-theorem isCriticalValue_of_forall_sub_mem
-~~~
+The conclusion is
+
+$$
+\mathsf{taylor} \thinspace ( \uparrow ) \thinspace \Theta \in \mathsf{ofDegreeLE} \thinspace F \thinspace S \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylor_mem_ofDegreeLE
+    (hΘ : Θ ∈ ofDegreeLE F S j) :
+    taylor (↑) Θ ∈ ofDegreeLE F S j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallMultiples"]
+    m1["ShortRelations"]
+    m2["LemmasPart03"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CriticalValue.SmallMultiples](SmallMultiples.lean) · [CriticalValue.ShortRelations](ShortRelations.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [CriticalValue.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Atlas | 1 | [CriticalValue/Defs](Defs.lean) → [Atlas/OrderWithModulus](../Atlas/OrderWithModulus.lean) |
 | Interpolant | 1 | [CriticalValue/Main](Main.lean) → [Interpolant/Subrings](../Interpolant/Subrings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

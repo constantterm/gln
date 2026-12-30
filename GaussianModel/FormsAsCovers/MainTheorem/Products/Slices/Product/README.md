@@ -16,17 +16,49 @@ One exit from this directory is [ApproximateTestInvariance](ApproximateTestInvar
 
 [Product/ApproximateTestInvariance](ApproximateTestInvariance.lean) → [SecondSlices/SliceSum](../SecondSlices/SliceSum.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ApproximateTestInvariance.lean](ApproximateTestInvariance.lean#L156) at line 156
+## Statement of `grid_flat`
 
-~~~lean
-theorem test_copy (bounds : F.Bounds (grid q 1 1 1) τ A) (s' : Suits 𝒟' U q) (m : c.Maps π 𝒟 𝒟') (prep : c.IsPrepared) (h : 𝒟.Def g I) :
-~~~
+In this directory, [Product.Defs](Defs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $( q \thinspace a \thinspace b )$
 
-~~~lean
-theorem exists_value_le [NeZero d] (U : Setup F) (q A) {C' : ℝ} (pos : 0 ≤ C') : ∃ C ≥ (0 : ℝ), ∀ {W W' : Stage F} {𝒟 : Family W} {𝒟' : Family W'} {c : Copy W W'} {π g A' B Y e} {R : ℕ} {f : ℚ≥0},
-~~~
+The conclusion is
+
+$$
+\mathsf{grid} \thinspace q \thinspace a \thinspace b \thinspace 0 . \mathsf{slow} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grid_flat
+    (q a b) :
+    grid q a b 0 .slow = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientOfSpans"]
+    m1["Product.Defs"]
+    m2["Slices.Defs"]
+    m3["ClosedSubspaces"]
+    m4["ConvergentSequences"]
+    m5["Rounding.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FibreFiltration.QuotientOfSpans](../../FibreFiltration/QuotientOfSpans.lean) · [Product.Defs](Defs.lean) · [Slices.Defs](../Defs.lean) · [Product.ClosedSubspaces](ClosedSubspaces.lean) · [Product.ConvergentSequences](ConvergentSequences.lean) · [Rounding.Defs](../Rounding/Defs.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rounding | 3 | [Product/Defs](Defs.lean) → [Rounding/Defs](../Rounding/Defs.lean) |
 | SecondSlices | 3 | [Product/ApproximateTestInvariance](ApproximateTestInvariance.lean) → [SecondSlices/SliceSum](../SecondSlices/SliceSum.lean) |
 | SingleSlice | 3 | [Product/Main](Main.lean) → [SingleSlice/Main](../SingleSlice/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

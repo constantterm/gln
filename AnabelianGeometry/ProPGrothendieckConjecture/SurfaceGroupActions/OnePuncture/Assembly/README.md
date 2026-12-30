@@ -16,17 +16,46 @@ One exit from this directory is [NormalClosureDefs](NormalClosureDefs.lean), imp
 
 [Assembly/NormalClosureDefs](NormalClosureDefs.lean) → [Curves/Part03](../Curves/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalClosureDefs.lean](NormalClosureDefs.lean#L8) at line 8
+## Statement of `onePuncture_loopLeadingTerm_holds`
 
-~~~lean
-def Kx {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (x : Q) : Subgroup Q := (Subgroup.normalClosure {x}).topologicalClosure
-~~~
+In this directory, [Assembly.Reduction](Reduction.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `LeadingTermCalculusVariant`.
 
-~~~lean
-def OnePunctureFrame.TwoMinorsCondition₂ {p : ℕ} [Fact p.Prime] {X : Fr p} (M : OnePunctureFrame X) {σ n : Type} [Fintype n] [DecidableEq n] (b : Prop) (ρ : X.Q →* Matrix n n (PS p σ)) (i : ℕ) : Prop :=…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onePuncture_loopLeadingTerm_holds :
+    LeadingTermCalculusVariant
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveReduction"]
+    m1["Reduction"]
+    m2["Implications"]
+    m3["FamilyAssembly"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.CurveReduction](CurveReduction.lean) · [Assembly.Reduction](Reduction.lean) · [Assembly.Implications](Implications.lean) · [CurveTowers.FamilyAssembly](../../CurveTowers/FamilyAssembly.lean) · [Assembly.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 4 | [Assembly/NormalClosureDefs](NormalClosureDefs.lean) → [MarkedGroups/DoubleDefs](../../../MarkedGroups/DoubleDefs.lean) |
 | LieElements | 2 | [Assembly/Defs](Defs.lean) → [LieElements/InnerOperator](../LieElements/InnerOperator.lean) |
 | Statements | 2 | [Assembly/Defs](Defs.lean) → [Statements/Nodes](../../Statements/Nodes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

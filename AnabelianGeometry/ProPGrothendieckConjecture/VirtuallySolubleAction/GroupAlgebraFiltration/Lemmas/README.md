@@ -16,11 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [Lemmas/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L81) at line 81
+## Statement of `cl_holds`
 
-~~~lean
-theorem cl_holds : ConjugateOfRationallyConjugate := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L81) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ConjugateOfRationallyConjugate`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_holds :
+    ConjugateOfRationallyConjugate
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceRelation.Main"]
+    m1["Part01"]
+    m2["VirtuallySoluble<br/>Action.Main"]
+    m3["InfiniteGeometric<br/>Image.Main"]
+    m4["Centralizer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceRelation.Main](../SurfaceRelation/Main.lean) · [Lemmas.Part01](Part01.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [InfiniteGeometricImage.Main](../../../InfiniteGeometricImage/Main.lean) · [InfiniteGeometricImage.Centralizer](../../../InfiniteGeometricImage/Centralizer.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 5 | [Lemmas/Part01](Part01.lean) → [InfiniteGeometricImage/Main](../../../InfiniteGeometricImage/Main.lean) |
 | Main.lean | 1 | [Lemmas/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

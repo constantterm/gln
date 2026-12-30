@@ -16,17 +16,53 @@ One exit from this directory is [Basic](Basic.lean), imported by [Trace/Limit/Su
 
 [Cone/Basic](Basic.lean) → [Limit/SubvarietyMorphism](../../Trace/Limit/SubvarietyMorphism.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L59) at line 59
+## Statement of `map_end_aeval`
 
-~~~lean
-theorem degree_twist (n : ℤ) (t : T.K) : T.degree y (KGroup.twist ((0, n) : T.B.G × ℤ) t) = T.degree y t := by
-~~~
+In this directory, [Cone.InnerSolution](InnerSolution.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( h : \forall t , \varphi \thinspace ( u \thinspace t ) = v \thinspace ( \varphi \thinspace t ) )$
 
-~~~lean
-structure Scaling where
-~~~
+- $( P : \mathbb{C} [ X ] )$
+
+- $( t : A )$
+
+The conclusion is
+
+$$
+\varphi \thinspace ( \mathsf{aeval} \thinspace u \thinspace P \thinspace t ) = \mathsf{aeval} \thinspace v \thinspace P \thinspace ( \varphi \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_end_aeval
+    (h : ∀ t, φ (u t) = v (φ t))
+    (P : ℂ[X])
+    (t : A) :
+    φ (aeval u P t) = aeval v P (φ t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["InnerSolution"]
+    m2["DivisorRestriction"]
+    m3["SubvarietyMorphism"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Cone.Basic](Basic.lean) · [Cone.InnerSolution](InnerSolution.lean) · [Gluing.DivisorRestriction](../Gluing/DivisorRestriction.lean) · [Limit.SubvarietyMorphism](../../Trace/Limit/SubvarietyMorphism.lean) · [Gluing.Main](../Gluing/Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gluing | 1 | [Cone/InnerSolution](InnerSolution.lean) → [Gluing/DivisorRestriction](../Gluing/DivisorRestriction.lean) |
 | Specialisation | 1 | [Cone/Basic](Basic.lean) → [Specialisation/AdditiveFunctions](../Specialisation/AdditiveFunctions.lean) |
 | Trace | 1 | [Cone/Basic](Basic.lean) → [Limit/SubvarietyMorphism](../../Trace/Limit/SubvarietyMorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

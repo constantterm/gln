@@ -16,17 +16,52 @@ One exit from this directory is [EigenclassDecomposition](EigenclassDecompositio
 
 [FundamentalChain/EigenclassDecomposition](EigenclassDecomposition.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenclassDecomposition.lean](EigenclassDecomposition.lean#L12) at line 12
+## Statement of `tau_mem`
 
-~~~lean
-def ptγ (X : Setup K N) (γ : GL (Fin N) K) : X.H := fun σ => un (γ.val.map σ.1 * (γ.val.map σ.1)ᴴ)
-~~~
+In this directory, [FundamentalChain.TypeChangePullback](TypeChangePullback.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Realisation.lean](Realisation.lean#L11) at line 11
+$$
+( h^{\prime} : \mathsf{IsCMType}_{2} \thinspace \Psi )
+$$
 
-~~~lean
-def Pkg (X : Setup K N) (o : Fin (Fintype.card X.ι) ≃ X.ι) (c : ℝ) (ch : (Fin (Fintype.card X.ι) → X.Z) →₀ ℤ)
-~~~
+- $( s : \Psi )$
+
+The conclusion is
+
+$$
+( \mathsf{tau} \thinspace h \thinspace s ) . 1 \in \Psi \leftrightarrow s . 1 \in \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tau_mem
+    (h' : IsCMType₂ Ψ)
+    (s : Ψ) :
+    (tau h s).1 ∈ Ψ ↔ s.1 ∈ Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoveringAndTranslation"]
+    m1["TypeChangePullback"]
+    m2["Independence"]
+    m3["CoordinateChange"]
+    m4["FibreSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalChain.CoveringAndTranslation](CoveringAndTranslation.lean) · [FundamentalChain.TypeChangePullback](TypeChangePullback.lean) · [ChainIndependence.Independence](../ChainIndependence/Independence.lean) · [ChainPullback.CoordinateChange](../../Topology/ChainPullback/CoordinateChange.lean) · [ChainPullback.FibreSums](../../Topology/ChainPullback/FibreSums.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattices | 6 | [FundamentalChain/TriangulationAndUnfolding](TriangulationAndUnfolding.lean) → [MahlerCriterion/CompactTruncation](../../Lattices/MahlerCriterion/CompactTruncation.lean) |
 | DeRhamDuality | 3 | [FundamentalChain/EigenclassDecomposition](EigenclassDecomposition.lean) → [DeRhamDuality/PoincareDuality](../DeRhamDuality/PoincareDuality.lean) |
 | Adeles | 2 | [FundamentalChain/Realisation](Realisation.lean) → [LevelSubgroups/ConjugateNeat](../../Adeles/LevelSubgroups/ConjugateNeat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

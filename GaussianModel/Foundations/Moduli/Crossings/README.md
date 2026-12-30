@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Modu
 
 [Crossings/Main](Main.lean) → [Moduli/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_below`
 
-~~~lean
-instance infinitelyMany : InfinitelyMany := ⟨fun c => Crossings.infinite c⟩
-~~~
+In this directory, [Crossings.WindowSums](WindowSums.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Primes.lean](Primes.lean#L61) at line 61
+The conclusion is
 
-~~~lean
-theorem almostAll [Zeros.Riemann] : c.AlmostAllPrimes := by
-~~~
+$$
+n \in \mathsf{below} \thinspace x \leftrightarrow 0 \lt n \land \mathsf{log} \thinspace n \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_below :
+    n ∈ below x ↔ 0 < n ∧ log n ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExceptionalPrimes"]
+    m1["WindowSums"]
+    m2["Landau"]
+    m3["LowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannZeta.ExceptionalPrimes](../../Zeros/RiemannZeta/ExceptionalPrimes.lean) · [Crossings.WindowSums](WindowSums.lean) · [Crossings.Landau](Landau.lean) · [Crossings.LowerBound](LowerBound.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Crossings/Main](Main.lean) → [Moduli/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ActionOnGroupAlgebra](ActionOnGroupAlgebra.lean
 
 [Example/ActionOnGroupAlgebra](ActionOnGroupAlgebra.lean) → [SenWeights/ElementaryRules](../../DeterminantFactorization/SenWeights/ElementaryRules.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnGroupAlgebra.lean](ActionOnGroupAlgebra.lean#L164) at line 164
+## Statement of `cc_expLin`
 
-~~~lean
-theorem ainfAction_mono₂ (S : W4Base p Cp G) (σ : G) (a : padicRationalSpace p S.h) (f : S.PS) :
-~~~
+In this directory, [Example.Evaluation](Evaluation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisData.lean](GaloisData.lean#L7) at line 7
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-structure discreteValuedGaloisData (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-~~~
+- $( \mathsf{lam} : \mathsf{Fin} \thinspace S . g \to \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( S . \mathsf{expLin} \thinspace \mathsf{lam} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_expLin
+    (S : W4Base p Cp G)
+    (lam : Fin S.g → Cp) :
+    constantCoeff (S.expLin lam) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafData"]
+    m1["Evaluation"]
+    m2["ActionOnPowerSeries"]
+    m3["TaylorCoefficients"]
+    m4["LogExpSubstitution"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Defs.LeafData](../../PadicPeriodAnalysis/Defs/LeafData.lean) · [Example.Evaluation](Evaluation.lean) · [Example.ActionOnPowerSeries](ActionOnPowerSeries.lean) · [TorsionPointNormalForm.TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) · [RestrictionIdentities.LogExpSubstitution](../../MultiplicativeFormalGroupLeaf/RestrictionIdentities/LogExpSubstitution.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostOrthogonalBases | 3 | [Example/ActionOnGroupAlgebra](ActionOnGroupAlgebra.lean) → [AlmostOrthogonalBases/Statement](../../AlmostOrthogonalBases/Statement.lean) |
 | DepthTwo | 2 | [Example/ActionOnGroupAlgebra](ActionOnGroupAlgebra.lean) → [MagnusExpansion/RelatorFixed](../../DepthTwo/MagnusExpansion/RelatorFixed.lean) |
 | SenOperatorRankOne | 2 | [Example/Evaluation](Evaluation.lean) → [TorsionPointNormalForm/TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

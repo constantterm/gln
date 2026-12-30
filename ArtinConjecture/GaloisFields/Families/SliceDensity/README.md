@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SliceDensity/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `mem_Obr_of_T`
 
-~~~lean
-theorem ArtinGalois.Fam.sliceExistenceAndDensity_holds : ArtinGalois.Fam.N_F11_2b := by
-~~~
+In this directory, [SliceDensity.FiniteMaps](FiniteMaps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceOffHypersurface.lean](SliceOffHypersurface.lean#L123) at line 123
+- $\lbrace O : \mathsf{Subring} \thinspace ( \mathsf{Ql} \thinspace B . p ) \rbrace$
 
-~~~lean
-theorem exists_slice (hO : CoefficientRingProperties) (hS : WeightRingProperties) (a : Axis A 𝓕) (b : FiniteOrderDiamondBase D c) [IsDomain 𝓕.HeckeRingScalarExtension]
-~~~
+- $\lbrace t : \mathbb{C} \mathbf{N1} [ B . p ] \rbrace$
+
+- $( h : \mathbf{N2} \thinspace B . p \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsTeichmuellerElement`.
+
+The conclusion is
+
+$$
+t \in \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Obr} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Obr_of_T
+    {O : Subring (Ql B.p)}
+    {t : ℂ_[B.p]}
+    (h : IsTeichmuellerElement B.p t) :
+    t ∈ ArtinGalois.Fam.Obr O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingMeasures"]
+    m1["FiniteMaps"]
+    m2["Completeness"]
+    m3["BaseMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SliceDensity.SeparatingMeasures](SeparatingMeasures.lean) · [SliceDensity.FiniteMaps](FiniteMaps.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [SliceDensity.BaseMap](BaseMap.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [SliceDensity/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | SolubleLayers | 1 | [SliceDensity/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

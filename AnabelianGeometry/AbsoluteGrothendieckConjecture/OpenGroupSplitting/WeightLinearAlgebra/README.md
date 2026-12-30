@@ -16,17 +16,60 @@ One exit from this directory is [StableSubspaceBasis](StableSubspaceBasis.lean),
 
 [WeightLinearAlgebra/StableSubspaceBasis](StableSubspaceBasis.lean) → [EigensectionCount/LineCase](../../HodgeTateWeights/EigensectionCount/LineCase.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableSubspaceBasis.lean](StableSubspaceBasis.lean#L30) at line 30
+## Statement of `openActionSubstAlgHom_apply`
 
-~~~lean
-theorem stableSubspaceWeightBasis_holds : StableSubspaceWeightBasis p := by
-~~~
+In this directory, [WeightLinearAlgebra.ActionModuloSaturation](ActionModuloSaturation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenvectors.lean](Eigenvectors.lean#L32) at line 32
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem weightVectorsOfFunctionals_holds : WeightVectorsOfFunctionals p := by
-~~~
+- $( \mathsf{act} : \mathbf{N1} \thinspace p \thinspace h )$
+
+- $( \sigma : \mathbf{N2} \thinspace p )$
+
+- $( f : \mathbf{N3} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `OpenInertiaAction`, $\mathbf{N2}$ denotes `padicInertiaSubgroup`, $\mathbf{N3}$ denotes `padicIntMvPowerSeries`, $\mathbf{N4}$ denotes `openActionSubstAlgHom`, $\mathbf{N5}$ denotes `openActionSubst`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p \thinspace \mathsf{act} \thinspace \sigma \thinspace f = \mathbf{N5} \thinspace p \thinspace \mathsf{act} \thinspace \sigma \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openActionSubstAlgHom_apply
+    {h : ℕ}
+    (act : OpenInertiaAction p h)
+    (σ : padicInertiaSubgroup p)
+    (f : padicIntMvPowerSeries p h) :
+    openActionSubstAlgHom p act σ f = openActionSubst p act σ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateStatements"]
+    m1["ActionModuloSaturation"]
+    m2["BinomialSeries.Main"]
+    m3["CoordinateMap"]
+    m4["OneCuspCover.Main"]
+    m5["ActionMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenGroupSplitting.HodgeTateStatements](../HodgeTateStatements.lean) · [WeightLinearAlgebra.ActionModuloSaturation](ActionModuloSaturation.lean) · [BinomialSeries.Main](../../IwasawaAlgebraModules/BinomialSeries/Main.lean) · [Filtration.CoordinateMap](../../IwasawaAlgebraModules/Filtration/CoordinateMap.lean) · [OneCuspCover.Main](../../ClosedSurfaceGroups/OneCuspCover/Main.lean) · [JetCoordinates.ActionMatrices](../../AllJets/JetCoordinates/ActionMatrices.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 2 | [WeightLinearAlgebra/ActionModuloSaturation](ActionModuloSaturation.lean) → [JetCoordinates/ActionMatrices](../../AllJets/JetCoordinates/ActionMatrices.lean) |
 | Splitting | 2 | [WeightLinearAlgebra/StableSubspaceBasis](StableSubspaceBasis.lean) → [Tower/QuotientSenMatrix](../../Splitting/Tower/QuotientSenMatrix.lean) |
 | ClosedGroupsModuloCusps | 1 | [WeightLinearAlgebra/StableSubspaceBasis](StableSubspaceBasis.lean) → [SenOperator/FullModule](../../ClosedGroupsModuloCusps/SenOperator/FullModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

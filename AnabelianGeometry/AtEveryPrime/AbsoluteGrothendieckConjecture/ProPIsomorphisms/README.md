@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProducts/
 
 [ProPIsomorphisms/Main](Main.lean) → [CuspReduction/Main](../WeakMarkings/CrossedProducts/CuspReduction/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `mem_cyc_iff_coe_of_compactSpace_atEveryPrime`
 
-~~~lean
-theorem tower_restriction_holds_atEveryPrime : Res_Cut_atEveryPrime p := tower_restriction_deduced_atEveryPrime (isomorphism_hypotheses_hold_atEveryPrime p)
-~~~
+In this subtree, [Assembly.Conjugation](Assembly/Conjugation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneCuspStatement.lean](OneCuspStatement.lean#L10) at line 10
+- $[ \mathsf{CompactSpace} \thinspace V ]$
 
-~~~lean
-def CuspSectionTransportAtEveryPrime : Prop := ∀ (X X' : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (A' : ArithAtEveryPrime X') (σ : padicAbsGaloisGroup p) (φ : X.F ≃* X'.F) (T : PreAtEveryPrime A)
-~~~
+- $( w \thinspace v : V )$
+
+The conclusion is
+
+$$
+v \in \mathsf{Cyc} \thinspace w \leftrightarrow ( v : X . F ) \in \mathsf{Cyc} \thinspace ( w : X . F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_iff_coe_of_compactSpace_atEveryPrime
+    [CompactSpace V]
+    (w v : V) :
+    v ∈ Cyc w ↔ (v : X.F) ∈ Cyc (w : X.F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.Assembly.Conjugation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.Assembly.Conjugation"]
+    m3["OneCuspLocal"]
+    m4["OneCuspTowerComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPIsomorphisms.IntermediateStatements](IntermediateStatements.lean) · [Assembly.Conjugation](Assembly/Conjugation.lean) · [Assembly.Conjugation](../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/Assembly/Conjugation.lean) · [Assembly.OneCuspLocal](Assembly/OneCuspLocal.lean) · [Assembly.OneCuspTowerComparison](Assembly/OneCuspTowerComparison.lean)
 
 ## Subdirectories
 
@@ -83,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocal | 2 | [ProPIsomorphisms/Main](Main.lean) → [PuncturedCurveTower/FullTower](../CompleteCurvesLocal/PuncturedCurveTower/FullTower.lean) |
 | UnramifiedTowers | 2 | [CurveTower/CuspPlaces](CurveTower/CuspPlaces.lean) → [OpenCurveQuotient/CurveTower](../UnramifiedTowers/OpenCurveQuotient/CurveTower.lean) |
 | CurveGroupIsomorphisms | 1 | [ProPIsomorphisms/Main](Main.lean) → [Assembly/GermsToIsomorphisms](../CurveGroupIsomorphisms/Assembly/GermsToIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

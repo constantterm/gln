@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [AbelRelation/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `block_beta_mem_FF_atEveryPrime`
 
-~~~lean
-theorem abelRelationClosed_holds_atEveryPrime : AbelRelationOfClassHypotheses₂AtEveryPrime p := abelRelationClosed_of_torsionPointFibre_atEveryPrime p (TorsionPointFibre.torsion_fibre_mod_values_atEvery…
-~~~
+In this directory, [AbelRelation.DeterminantDefs](DeterminantDefs.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantFormula.lean](DeterminantFormula.lean#L126) at line 126
+- $( a : M . B )$
 
-~~~lean
-theorem eigensectionDeterminantFormula_holds₂_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) : eigensectionDeterminantFormula₂AtEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace a \in z . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem block_beta_mem_FF_atEveryPrime
+    (a : M.B) :
+    z.β a ∈ z.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.AbelRelation.DeterminantDefs"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.AbelRelation.DeterminantDefs"]
+    m3["ExistenceStatement"]
+    m4["EigenbasisClasses"]
+    m5["Determinant<br/>FirstCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeCover.Notation](../../FreeCover/Notation.lean) · [AbelRelation.DeterminantDefs](DeterminantDefs.lean) · [AbelRelation.DeterminantDefs](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/DeterminantDefs.lean) · [DualityAndTransport.ExistenceStatement](../../FreeCover/DualityAndTransport/ExistenceStatement.lean) · [AbelRelation.EigenbasisClasses](EigenbasisClasses.lean) · [AbelRelation.DeterminantFirstCoefficient](DeterminantFirstCoefficient.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 2 | [AbelRelation/DeterminantFormula](DeterminantFormula.lean) → [AbelRelation/Relation](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Relation.lean) |
 | Main.lean | 1 | [AbelRelation/Main](Main.lean) → [ClosedSurfaceGroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [Thickening/Defs](Defs.lean) → [Tiling/ThickTiles](../ThickTiles.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L37) at line 37
+## Statement of `exists_of_hold_ne_zero`
 
-~~~lean
-structure ChainTile (T : (∀ v, X v) → ℚ) (ξ : E → ℝ) (Y : ℝ) (Γ : Type) [Group Γ]
-~~~
+In this directory, [Thickening.KernelDependence](KernelDependence.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Thickness.lean](Thickness.lean#L137) at line 137
+- $\lbrace w : \Omega \to \mathbb{Q} \rbrace$
 
-~~~lean
-theorem thickAt_chain (hD : 0 ≤ D) (hδ : 0 ≤ δ) :
-~~~
+- $\lbrace f : \forall p , \Omega \to Z \thinspace p \rbrace$
+
+- $\lbrace z : \forall p , Z \thinspace p \rbrace$
+
+- $( h : \mathsf{hold} \thinspace w \thinspace f \thinspace z \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , \forall p , z \thinspace p = f \thinspace p \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_hold_ne_zero
+    {w : Ω → ℚ}
+    {f : ∀ p, Ω → Z p}
+    {z : ∀ p, Z p}
+    (h : hold w f z ≠ 0) :
+    ∃ x, ∀ p, z p = f p x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolderIncrement"]
+    m1["KernelDependence"]
+    m2["LabelCommunicationCost"]
+    m3["WeightedTensorLaws"]
+    m4["RegisterLabelChains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Tiling.HolderIncrement](../HolderIncrement.lean) · [Thickening.KernelDependence](KernelDependence.lean) · [Thickening.LabelCommunicationCost](LabelCommunicationCost.lean) · [Tiling.WeightedTensorLaws](../WeightedTensorLaws.lean) · [Thickening.RegisterLabelChains](RegisterLabelChains.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThickTiles.lean | 2 | [Thickening/Defs](Defs.lean) → [Tiling/ThickTiles](../ThickTiles.lean) |
 | OneBody | 1 | [Thickening/Defs](Defs.lean) → [OneBody/Basic](../OneBody/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Jet](Jet.lean), imported by [Crystalline/Kuriha
 
 [ArtinFormalism/Jet](Jet.lean) → [Kurihara/Artin](../Kurihara/Artin.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Jet.lean](Jet.lean#L27) at line 27
+## Statement of `π_eq`
 
-~~~lean
-theorem above_of_base (hL : ∀ g ∈ L₁.toSubgroup, a * g * a⁻¹ ∈ L.toSubgroup) (h : Above a (Multivectors.base W 1 η) (Multivectors.base W 1 η₁)) : Above a η η₁ :=
-~~~
+In this directory, [ArtinFormalism.SplitPositions](SplitPositions.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L38) at line 38
+- $( g )$
 
-~~~lean
-theorem exists_link (le : D'.K ≤ D.K) (w : D'.B.PrimesAboveP D'.K) : ∃ (v : D.B.PrimesAboveP D.K) (s : _) (U : Under L.geo L'.geo v w s),
-~~~
+The conclusion is
+
+$$
+E . \varphi \thinspace ( S^{\prime} . \pi \thinspace u^{\prime} \thinspace g ) = S . \pi \thinspace u \thinspace ( U . c \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem π_eq
+    (g) :
+    E.φ (S'.π u' g) = S.π u (U.c g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalBlocks"]
+    m1["SplitPositions"]
+    m2["Shapiro"]
+    m3["GlobalDefs"]
+    m4["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinFormalism.LocalBlocks](LocalBlocks.lean) · [ArtinFormalism.SplitPositions](SplitPositions.lean) · [Blocks.Shapiro](../../Blocks/Shapiro.lean) · [Crystalline.GlobalDefs](../GlobalDefs.lean) · [ArtinFormalism.Places](Places.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Kurihara | 2 | [ArtinFormalism/Jet](Jet.lean) → [Kurihara/Artin](../Kurihara/Artin.lean) |
 | Complements | 1 | [ArtinFormalism/Jet](Jet.lean) → [Artin/Jet](../../../Complements/LinearMethod/Crystalline/Artin/Jet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

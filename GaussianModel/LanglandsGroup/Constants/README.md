@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [Constants/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `exists_closure_le`
 
-~~~lean
-theorem Interpolates.generator_mem [Integers.Large L₀] [Integers.Large L] (h : Interpolates 𝔽) (absolute : IsAbsolute N₀) (e : Extends 𝔽 N j f)
-~~~
+In this directory, [Constants.GaloisClosure](GaloisClosure.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closure.lean](Closure.lean#L46) at line 46
+- $( h : \mathsf{IsClosure} \thinspace K \thinspace N )$
 
-~~~lean
-theorem Interpolates.exists_closure {𝔽 : SmallField N₀} {j j' f f'} (h : Interpolates 𝔽) (e : Extends 𝔽 N j f) (e' : Extends 𝔽 N' j' f')
-~~~
+- $( \mathsf{rich} : F . \mathsf{Rich} )$
+
+- $( l : F \le K )$
+
+The conclusion is
+
+$$
+\exists E \le N , \mathsf{IsClosure} \thinspace F \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_closure_le
+    (h : IsClosure K N)
+    (rich : F.Rich)
+    (l : F ≤ K) :
+    ∃ E ≤ N, IsClosure F E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GaloisClosure"]
+    m2["Subfield"]
+    m3["SubfieldConstants"]
+    m4["Closure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Galois.Main](../../Foundations/Galois/Main.lean) · [Constants.GaloisClosure](GaloisClosure.lean) · [RichFields.Subfield](../../MaassForms/RichFields/Subfield.lean) · [RichFields.SubfieldConstants](../../MaassForms/RichFields/SubfieldConstants.lean) · [Constants.Closure](Closure.lean)
 
 ## Subdirectories
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Germs | 1 | [Constants/Closure](Closure.lean) → [Germs/Main](../Germs/Main.lean) |
 | TransferCountabilityGerms.lean | 1 | [Constants/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

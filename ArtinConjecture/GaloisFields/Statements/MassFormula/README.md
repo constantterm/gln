@@ -16,17 +16,54 @@ One exit from this directory is [NormalizedMassChain](NormalizedMassChain.lean),
 
 [MassFormula/NormalizedMassChain](NormalizedMassChain.lean) → [RankinSelberg/PeterssonProduct](../../../SolubleLayers/AutomorphicForms/RankinSelberg/PeterssonProduct.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalizedMassChain.lean](NormalizedMassChain.lean#L14) at line 14
+## Statement of `chosen_xor`
 
-~~~lean
-def EOk {k : Fld} [NumberField k] [IsCMField k] {k' L K : Fld} [NumberField K] [NumberField L] {hS : Setting k k' L K}
-~~~
+In a related module on the import path, [FormalDegreeBounds.SplitPlaces](../../PadicGroups/FormalDegreeBounds/SplitPlaces.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrabilityFiniteVolume.lean](IntegrabilityFiniteVolume.lean#L11) at line 11
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-def PhiIntB : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → ArtinGalois.AutomorphicAnalyticInputs.Tree → ArtinGalois.AutomorphicAnalyticInputs.SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.FamCount →
-~~~
+- $( h : \mathsf{conjOf} \thinspace w \ne w )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( \mathsf{Chosen} \thinspace w \leftrightarrow \neg \mathsf{Chosen} \thinspace ( \mathsf{conjOf} \thinspace w ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chosen_xor
+    (w : RamanujanSelberg.Pl k)
+    (h : conjOf w ≠ w) :
+    (Chosen w ↔ ¬ Chosen (conjOf w))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MassChain"]
+    m1["SplitPlaces"]
+    m2["VanishingComponents"]
+    m3["AdelicFubini"]
+    m4["FinitenessOverCMFields"]
+    m5["NormalizedMassChain"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[MassFormula.MassChain](MassChain.lean) · [FormalDegreeBounds.SplitPlaces](../../PadicGroups/FormalDegreeBounds/SplitPlaces.lean) · [MassFormula.VanishingComponents](VanishingComponents.lean) · [AdelicMeasures.AdelicFubini](../AdelicMeasures/AdelicFubini.lean) · [SpectralMembers.FinitenessOverCMFields](../SpectralMembers/FinitenessOverCMFields.lean) · [MassFormula.NormalizedMassChain](NormalizedMassChain.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 7 | [MassFormula/NormalizedMassChain](NormalizedMassChain.lean) → [GeometricSide/Systems](../../TraceFormula/GeometricSide/Systems.lean) |
 | ConditionalForms | 6 | [MassFormula/IntegrabilityFiniteVolume](IntegrabilityFiniteVolume.lean) → [ConditionalForms/Part22](../ConditionalForms/Part22.lean) |
 | Periods | 6 | [MassFormula/IntegrabilityFiniteVolume](IntegrabilityFiniteVolume.lean) → [Periods/LocalFactorization](../Periods/LocalFactorization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

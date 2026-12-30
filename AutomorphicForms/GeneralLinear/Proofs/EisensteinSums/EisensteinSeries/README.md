@@ -16,17 +16,52 @@ One exit from this directory is [Automorphy](Automorphy.lean), imported by [Gene
 
 [EisensteinSeries/Automorphy](Automorphy.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Automorphy.lean](Automorphy.lean#L30) at line 30
+## Statement of `exists_parabolic_out_rightMul`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.St_cos → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → GodementJacquet.St_ht → EisensteinSumAutomorphic := by
-~~~
+In this directory, [EisensteinSeries.Automorphy](Automorphy.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Majorant.lean](Majorant.lean#L28) at line 28
+- $( \gamma_{0} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( i + l ) ) \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → GodementJacquet.St_ht → St_cell → BigCellSectionWellDefined → BigCellSectionInvariance → BigCellSectionBound → Cra…
-~~~
+- $( x : \mathbf{N1} \thinspace k \thinspace i \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `RationalParabolicCosets`, $\mathbf{N2}$ denotes `RationalParabolicSubgroup`.
+
+The conclusion is
+
+$$
+\exists q \in \mathbf{N2} \thinspace k \thinspace i \thinspace l , ( \mathsf{rm} \thinspace \gamma_{0} \thinspace x ) . \mathsf{out} = q \cdot ( x . \mathsf{out} \cdot \gamma_{0} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_parabolic_out_rightMul
+    (γ₀ : GL (Fin (i + l)) k)
+    (x : RationalParabolicCosets k i l) :
+    ∃ q ∈ RationalParabolicSubgroup k i l, (rm γ₀ x).out = q * (x.out * γ₀)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["Automorphy"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Majorant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BigCell.Classes](../BigCell/Classes.lean) · [EisensteinSeries.Automorphy](Automorphy.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [EisensteinSeries.Majorant](Majorant.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [EisensteinSeries/Automorphy](Automorphy.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [EisensteinSeries/Main](Main.lean) → [EisensteinSeries/OneLine](../../ArchimedeanConverse/EisensteinSeries/OneLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

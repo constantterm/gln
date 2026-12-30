@@ -16,17 +16,55 @@ One exit from this directory is [Part06](Part06.lean), imported by [Assembly/Gro
 
 [GaloisActionLemmas/Part06](Part06.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L144) at line 144
+## Statement of `exists_notMem_range_planeConfiguration`
 
-~~~lean
-theorem galoisActionAuxStatement_holds : GaloisActionAuxStatement := by
-~~~
+In this directory, [GaloisActionLemmas.Part11](Part11.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L154) at line 154
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fundamentalGroupAction_fifth_holds : EquivarianceMonotone := by
-~~~
+- $[ \mathsf{Finite} \thinspace I ]$
+
+- $( a : \mathbf{N1} \thinspace I )$
+
+Here $\mathbf{N1}$ denotes `PlaneConfiguration`.
+
+The conclusion is
+
+$$
+\exists z : \mathbb{C} , z \notin \mathsf{Set} . \mathsf{range} \thinspace a . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_notMem_range_planeConfiguration
+    {I : Type}
+    [Finite I]
+    (a : PlaneConfiguration I) :
+    ∃ z : ℂ, z ∉ Set.range a.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction<br/>Lemmas.Part05"]
+    m1["Part11"]
+    m2["Main"]
+    m3["AssemblyPart02"]
+    m4["RationalGauge.Part05"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisActionLemmas.Part05](Part05.lean) · [GaloisActionLemmas.Part11](Part11.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [ProfiniteCompletion.AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean) · [RationalGauge.Part05](../RationalGauge/Part05.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 14 | [GaloisActionLemmas/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | ProfiniteGroups | 13 | [GaloisActionLemmas/Part01](Part01.lean) → [ProfiniteCompletion/AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean) |
 | RationalGauge | 3 | [GaloisActionLemmas/Part05](Part05.lean) → [RationalGauge/Statement](../RationalGauge/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

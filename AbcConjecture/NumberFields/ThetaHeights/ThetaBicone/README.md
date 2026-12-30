@@ -16,17 +16,51 @@ One exit from this directory is [ThetaFunctions/FourierSeriesUnique](ThetaFuncti
 
 [ThetaFunctions/FourierSeriesUnique](ThetaFunctions/FourierSeriesUnique.lean) → [Torus/BiconeFourierCoefficients](../Torus/BiconeFourierCoefficients.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaFunctions/FourierSeriesUnique.lean](ThetaFunctions/FourierSeriesUnique.lean#L28) at line 28
+## Statement of `exists_natAbs_add_two_mul_lt`
 
-~~~lean
-public theorem torusSeriesUnique_holds : TorusSeriesUnique := by
-~~~
+In this subtree, [CongruenceSubgroup.LevelTwoGenerators](CongruenceSubgroup/LevelTwoGenerators.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bicone/FourierExpansion.lean](Bicone/FourierExpansion.lean#L58) at line 58
+- $( x \thinspace y : \mathbb{Z} )$
 
-~~~lean
-theorem biconeFourierExpansionOf_holds : BiconeFourierExpansionOf := by
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+- $( h : y . \mathsf{natAbs} \lt x . \mathsf{natAbs} )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{Z} , ( x + 2 \cdot k \cdot y ) . \mathsf{natAbs} \lt x . \mathsf{natAbs}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_natAbs_add_two_mul_lt
+    (x y : ℤ)
+    (hy : y ≠ 0)
+    (h : y.natAbs < x.natAbs) :
+    ∃ k : ℤ, (x + 2 * k * y).natAbs < x.natAbs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelTwo<br/>ElementaryMatrices"]
+    m1["LevelTwoGenerators"]
+    m2["NullFactorLevelTwo"]
+    m3["LevelFourValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CongruenceSubgroup.LevelTwoElementaryMatrices](CongruenceSubgroup/LevelTwoElementaryMatrices.lean) · [CongruenceSubgroup.LevelTwoGenerators](CongruenceSubgroup/LevelTwoGenerators.lean) · [Presentations.NullFactorLevelTwo](../FaltingsThetaComparison/Presentations/NullFactorLevelTwo.lean) · [ThetaNullFactor.LevelFourValue](ThetaNullFactor/LevelFourValue.lean)
 
 ## Subdirectories
 
@@ -64,5 +98,3 @@ theorem biconeFourierExpansionOf_holds : BiconeFourierExpansionOf := by
 | --- | ---: | --- |
 | FaltingsThetaComparison | 76 | [Bicone/BihomogeneousComponents](Bicone/BihomogeneousComponents.lean) → [Presentations/Main](../FaltingsThetaComparison/Presentations/Main.lean) |
 | Torus | 6 | [Bicone/FourierExpansion](Bicone/FourierExpansion.lean) → [Torus/BiconeFourierCoefficients](../Torus/BiconeFourierCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

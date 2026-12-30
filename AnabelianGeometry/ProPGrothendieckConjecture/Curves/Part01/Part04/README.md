@@ -16,17 +16,51 @@ One exit from this directory is [Part03](Part03.lean), imported by [CurvesPositi
 
 [Part04/Part03](Part03.lean) → [Divisors/TwoPointsTorsion](../../../LemmasTwo/Part26/CurvesPositiveCharacteristic/Divisors/TwoPointsTorsion.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L128) at line 128
+## Statement of `valuation_lt_one_iff_value_eq_zero`
 
-~~~lean
-theorem l1_of (l0 : L0) : L1 := by
-~~~
+In this directory, [Part04.Part11](Part11.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L70) at line 70
+$$
+( h : \mathsf{hasValueAt}_{2} \thinspace W \thinspace a \thinspace c )
+$$
 
-~~~lean
-theorem l3_loc (w : IsPlaceTrivialOnConstants X.k W) {D} (D0 : 0 ≤ D) (Dw : D (l3c V w) = 0) (m : a ∈ l3L D) : ∃ u v u' v' : X.k[X],
-~~~
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_value_eq_zero
+    (h : hasValueAt₂ W a c) :
+    W.valuation a < 1 ↔ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part21"]
+    m1["Part11"]
+    m2["Part04"]
+    m3["Part18"]
+    m4["Part12"]
+    m5["Part22"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasNineteen.Part21](../../LemmasNineteen/Part21.lean) · [Part04.Part11](Part11.lean) · [Statements.Part04](../Statements/Part04.lean) · [LemmasNineteen.Part18](../../LemmasNineteen/Part18.lean) · [Part04.Part12](Part12.lean) · [Part13.Part22](../../LemmasTwentyThree/Part13/Part22.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwentyThree | 11 | [Part04/Part03](Part03.lean) → [Part24/Part10](../../LemmasTwentyThree/Part24/Part10.lean) |
 | LemmasTwo | 1 | [Part04/Part03](Part03.lean) → [Divisors/TwoPointsTorsion](../../../LemmasTwo/Part26/CurvesPositiveCharacteristic/Divisors/TwoPointsTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

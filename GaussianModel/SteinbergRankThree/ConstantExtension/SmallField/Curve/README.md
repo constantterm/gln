@@ -16,17 +16,52 @@ One exit from this directory is [ThinKernels](ThinKernels.lean), imported by [La
 
 [Curve/ThinKernels](ThinKernels.lean) → [SlopeSteps/Subbundles](../../../../LanglandsGroup/SlopeSteps/Subbundles.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThinKernels.lean](ThinKernels.lean#L57) at line 57
+## Statement of `exists_bdl_dist_lt₂`
 
-~~~lean
-theorem eventually_serves (x0 : 0 < x) (e : 0 < ε) {s : Finset (L.Sub Unit)} (h : ∀ X ∈ s, N.field X) :
-~~~
+In this directory, [Curve.ThinKernels](ThinKernels.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullInvariance.lean](HullInvariance.lean#L39) at line 39
+- $( y : N . \mathsf{field} \thinspace Y )$
 
-~~~lean
-theorem frequently_good : ∃ᶠ 𝔽 : SmallField N in atTop, ∀ x > 0, (good (height 𝔽) x).NeBot := by
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists X , N . \mathsf{field} \thinspace X \land \mathsf{Bdl} \thinspace X \land \mathsf{dist} \thinspace Y \thinspace X \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bdl_dist_lt₂
+    (y : N.field Y)
+    (e : 0 < ε) :
+    ∃ X, N.field X ∧ Bdl X ∧ dist Y X < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopePreserving"]
+    m1["ThinKernels"]
+    m2["UltrapowerRealisation"]
+    m3["HullInvariance"]
+    m4["Subbundles"]
+    m5["Cover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curve.SlopePreserving](SlopePreserving.lean) · [Curve.ThinKernels](ThinKernels.lean) · [Curve.UltrapowerRealisation](../../Curve/UltrapowerRealisation.lean) · [Curve.HullInvariance](HullInvariance.lean) · [SlopeSteps.Subbundles](../../../../LanglandsGroup/SlopeSteps/Subbundles.lean) · [Curve.Cover](../../../../SteinbergForms/Descent/Transport/Curve/Cover.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve.lean | 1 | [Curve/HullInvariance](HullInvariance.lean) → [SmallField/Curve](../Curve.lean) |
 | FormsAsCovers | 1 | [Curve/HullInvariance](HullInvariance.lean) → [AlgebraicClosure/CountableFamily](../../../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/CountableFamily.lean) |
 | SteinbergForms | 1 | [Curve/ThinKernels](ThinKernels.lean) → [Curve/Cover](../../../../SteinbergForms/Descent/Transport/Curve/Cover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

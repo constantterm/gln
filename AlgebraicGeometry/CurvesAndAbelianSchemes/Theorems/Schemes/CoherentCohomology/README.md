@@ -16,17 +16,49 @@ One exit from this directory is [GlobalSectionsBaseChange](GlobalSectionsBaseCha
 
 [CoherentCohomology/GlobalSectionsBaseChange](GlobalSectionsBaseChange.lean) → [NeronOggShafarevich/GlobalGeneration](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/GlobalGeneration.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GlobalSectionsBaseChange.lean](GlobalSectionsBaseChange.lean#L226) at line 226
+## Statement of `exists_mem_pullbackChart`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.exists_linearEquiv_tensorProduct_sections_pullback_of_isPullback
-~~~
+In this directory, [CoherentCohomology.EulerHilbertPolynomialMonoidal](EulerHilbertPolynomialMonoidal.lean#L347) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveSectionsOfVanishing.lean](ProjectiveSectionsOfVanishing.lean#L443) at line 443
+- $( x : X )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.finite_projective_sections_and_baseChange_of_vanishing
-~~~
+The conclusion is
+
+$$
+\exists i , x \in \mathsf{ProjSpace} . \mathsf{pullbackChart} \thinspace \varphi \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_pullbackChart
+    (x : X) :
+    ∃ i, x ∈ ProjSpace.pullbackChart φ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjPresentation"]
+    m1["EulerHilbert<br/>PolynomialMonoidal"]
+    m2["TwistingSheaf"]
+    m3["Functor"]
+    m4["FiniteOfFiniteBySections"]
+    m5["TorsionNontrivial<br/>OnSubvariety"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveSpace.ProjPresentation](../../../Definitions/ProjectiveSpace/ProjPresentation.lean) · [CoherentCohomology.EulerHilbertPolynomialMonoidal](EulerHilbertPolynomialMonoidal.lean) · [ProjectiveSpace.TwistingSheaf](../../../Definitions/ProjectiveSpace/TwistingSheaf.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [PolarisationKernel.FiniteOfFiniteBySections](../../AbelianVarieties/PolarisationKernel/FiniteOfFiniteBySections.lean) · [PicZero.TorsionNontrivialOnSubvariety](../../AbelianVarieties/PicZero/TorsionNontrivialOnSubvariety.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [CoherentCohomology/AffineSectionsBaseChange](AffineSectionsBaseChange.lean) → [RelativePicard/CounitNonzeroOnFibres](../../Curves/RelativePicard/CounitNonzeroOnFibres.lean) |
 | Functoriality | 2 | [CoherentCohomology/GlobalSectionsBaseChange](GlobalSectionsBaseChange.lean) → [AbelianSchemes/GoodReduction](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/GoodReduction.lean) |
 | TwoAffineOpenCover | 2 | [CoherentCohomology/AffineSectionsBaseChange](AffineSectionsBaseChange.lean) → [TwoAffineOpenCover/SectionsBaseChangeLocallyTrivial](../TwoAffineOpenCover/SectionsBaseChangeLocallyTrivial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

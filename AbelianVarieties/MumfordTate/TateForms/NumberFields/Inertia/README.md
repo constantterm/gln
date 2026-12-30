@@ -16,17 +16,49 @@ One exit from this directory is [PlacesAndInertia](PlacesAndInertia.lean), impor
 
 [Inertia/PlacesAndInertia](PlacesAndInertia.lean) → [PadicCharacters/UnramifiedFinite](../../ClassFieldTheory/PadicCharacters/UnramifiedFinite.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlacesAndInertia.lean](PlacesAndInertia.lean#L38) at line 38
+## Statement of `lmC5_int_iff`
 
-~~~lean
-theorem Inert.pow {q : ℕ} [Fact q.Prime] {ι : Qb →+* PadicAlgCl q} {σ : ℂ ≃+* ℂ} (h : Inert ι σ)
-~~~
+In this directory, [Inertia.PrimeOfEmbedding](PrimeOfEmbedding.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameInertia.lean](TameInertia.lean#L152) at line 152
+- $( x : \mathsf{Qb} )$
 
-~~~lean
-theorem inertia_pow_eq_one {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \mathbb{Z} \thinspace \mathsf{Qb} \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lmC5_int_iff
+    (x : Qb) :
+    x ∈ integralClosure ℤ Qb ↔ IsIntegral ℤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["PrimeOfEmbedding"]
+    m2["Defs"]
+    m3["ResidueAutomorphismLift"]
+    m4["ValuationRing<br/>Localization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [Inertia.PrimeOfEmbedding](PrimeOfEmbedding.lean) · [HodgeTensors.Defs](../../Motives/HodgeTensors/Defs.lean) · [Inertia.ResidueAutomorphismLift](ResidueAutomorphismLift.lean) · [Inertia.ValuationRingLocalization](ValuationRingLocalization.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 8 | [Inertia/PlacesAndInertia](PlacesAndInertia.lean) → [PadicCharacters/PotentiallyUnramifiedFinite](../../ClassFieldTheory/PadicCharacters/PotentiallyUnramifiedFinite.lean) |
 | SplitPrimes | 2 | [Inertia/PlacesAndInertia](PlacesAndInertia.lean) → [SplitPrimes/Main](../SplitPrimes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

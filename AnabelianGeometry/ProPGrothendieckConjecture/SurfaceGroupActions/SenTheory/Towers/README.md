@@ -16,17 +16,52 @@ One exit from this directory is [RootsExistence](RootsExistence.lean), imported 
 
 [Towers/RootsExistence](RootsExistence.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootsExistence.lean](RootsExistence.lean#L25) at line 25
+## Statement of `kummerCocycle_eq_zero_iff`
 
-~~~lean
-theorem me_holds₃ : ChartExamples := by
-~~~
+In this directory, [Towers.Kummer](Kummer.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L93) at line 93
+- $\lbrace s : X . \mathsf{Au} \rbrace$
 
-~~~lean
-theorem exists_unit_pow_eq_one_add_prime_pow_mul {n : ℕ} (h : n ≠ 0) : ∃ m : ℕ, (n : ℤ_[p]) ∣ p ^ m ∧ ∀ b : ℤ_[p], ∃ u : ℤ_[p]ˣ, (u : ℤ_[p]) ^ n = 1 + p ^ m * b := by
-~~~
+- $( \mathsf{hs} : s \in c . G )$
+
+The conclusion is
+
+$$
+c . \kappa \thinspace s = 0 \leftrightarrow \forall m , s \thinspace ( c . \tau \thinspace m ) = c . \tau \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerCocycle_eq_zero_iff
+    {s : X.Au}
+    (hs : s ∈ c.G) :
+    c.κ s = 0 ↔ ∀ m, s (c.τ m) = c.τ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.Towers.Kummer"]
+    m2["LevelShift"]
+    m3["Main"]
+    m4["InertiaKilled"]
+    m5["AtEveryPrime.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.SenTheory.Towers.Kummer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.RootsOfUnity](RootsOfUnity.lean) · [Towers.Kummer](Kummer.lean) · [Towers.LevelShift](LevelShift.lean) · [Assembly.Main](../Assembly/Main.lean) · [FibreSums.InertiaKilled](../../FibreSums/InertiaKilled.lean) · [Towers.Kummer](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/Kummer.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [Towers/Kummer](Kummer.lean) → [Towers/Kummer](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/Kummer.lean) |
 | Curves | 4 | [Towers/RootsExistence](RootsExistence.lean) → [LemmasTwentyTwo/Part05](../../../Curves/LemmasTwentyTwo/Part05.lean) |
 | MarkedGroups | 4 | [Towers/RootsExistence](RootsExistence.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

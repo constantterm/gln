@@ -16,17 +16,49 @@ One exit from this directory is [Places](Places.lean), imported by [Automorphy/F
 
 [Lift/Places](Places.lean) → [FunctionalEquations/Global](../../FunctionalEquations/Global.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L132) at line 132
+## Statement of `isOver_iff`
 
-~~~lean
-theorem IsCuspidalTest.quotientNorm_lt_top_of_isCuspidalTest {χ : UnitaryLift.Psi v} {f : UnitaryLift.LocalOddUnitary r v → ℂ} (hf : IsCuspidalTest χ f) :
-~~~
+In this directory, [Lift.Places](Places.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L68) at line 68
+- $( w : \mathsf{UnitaryLift} . \mathsf{Ov} \thinspace v )$
 
-~~~lean
-theorem exists_inner (bad : AreBadPrimes E M p) (hψ : ψ.χ = psi E) (hr : 1 ≤ r) (h : TwistBound a M p r ν)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsOver} \thinspace M \thinspace v \leftrightarrow \mathsf{Divides} \thinspace w . 1 \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOver_iff
+    (w : UnitaryLift.Ov v) :
+    IsOver M v ↔ Divides w.1 M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Places"]
+    m2["Main"]
+    m3["FamilyDefs"]
+    m4["Centre"]
+    m5["SeparatingTestFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lift.Defs](Defs.lean) · [Lift.Places](Places.lean) · [UnitaryLift.Main](../../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryLift/Main.lean) · [UnitaryPoincareSeries.FamilyDefs](../../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryPoincareSeries/FamilyDefs.lean) · [Lift.Centre](Centre.lean) · [Lift.SeparatingTestFunctions](SeparatingTestFunctions.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Spectral | 3 | [Lift/Main](Main.lean) → [Spectral/Main](../Spectral/Main.lean) |
 | FunctionalEquations | 1 | [Lift/Places](Places.lean) → [FunctionalEquations/Global](../../FunctionalEquations/Global.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProPGrothend
 
 [Part07/Part02](Part02.lean) → [ProSigmaHomConjecture/NonabelianOpenSubgroups](../ProSigmaHomConjecture/NonabelianOpenSubgroups.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L196) at line 196
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂`
 
-~~~lean
-theorem trivialPlace_algebraicClosure_rat_example : ∃ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ x,
-~~~
+In this directory, [Part07.Part02](Part02.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L42) at line 42
+- $( V : \mathbf{N1} \thinspace \Omega )$
 
-~~~lean
-theorem ab : FiniteCharactersSeePrincipalUnits := by
-~~~
+- $( x : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂
+    (V : ValuationSubring Ω)
+    (x : Ω) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part07"]
+    m1["Part02"]
+    m2["NonabelianOpenSubgroups"]
+    m3["FieldOfConstants"]
+    m4["QuotientsThroughProP"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPGrothendieckConjecture.Part07](../Part07.lean) · [Part07.Part02](Part02.lean) · [ProSigmaHomConjecture.NonabelianOpenSubgroups](../ProSigmaHomConjecture/NonabelianOpenSubgroups.lean) · [LargerConstantsAction.FieldOfConstants](../AbsoluteGenusZero/LargerConstantsAction/FieldOfConstants.lean) · [CurvesBelowTowers.QuotientsThroughProP](../CurvesBelowTowers/QuotientsThroughProP.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 9 | [Part07/Part05](Part05.lean) → [Lemmas/PadicPowers](../IrreducibleLayers/SurfaceGroupCase/Lemmas/PadicPowers.lean) |
 | MarkedLine | 8 | [Part07/Part01](Part01.lean) → [MarkedLine/CharacterComparison](../MarkedLine/CharacterComparison.lean) |
 | Curves | 7 | [Part07/Part05](Part05.lean) → [Part03/Part01](../Curves/Part03/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

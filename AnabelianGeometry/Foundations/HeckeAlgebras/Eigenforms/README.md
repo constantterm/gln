@@ -16,17 +16,52 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Asse
 
 [Eigenforms/Conclusion](Conclusion.lean) → [CuspFormsGLn/Part09](../../Assembly/CuspFormsGLn/Part09.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L8) at line 8
+## Statement of `localInclusion_mem_iff_cong`
 
-~~~lean
-theorem heckeClosureImplication_holds : CuspidalClosureImplication := by
-~~~
+In this directory, [Eigenforms.CommutingOperators](CommutingOperators.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Diagonalization.lean](Diagonalization.lean#L9) at line 9
+- $( \mathsf{gJ} : \forall h , h \in J \leftrightarrow \mathbf{N1} \thinspace N \thinspace h )$
 
-~~~lean
-theorem diagonalization_implication_holds : DiagOf := by
-~~~
+- $( x )$
+
+Here $\mathbf{N1}$ denotes `IsInPrincipalCongruenceLevel`, $\mathbf{N2}$ denotes `LocalInclusionAtPlace`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace k \thinspace V \thinspace x \in J \leftrightarrow \mathsf{Cong} \thinspace V \thinspace ( N \thinspace V ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localInclusion_mem_iff_cong
+    (gJ : ∀ h, h ∈ J ↔ IsInPrincipalCongruenceLevel N h)
+    (x) :
+    LocalInclusionAtPlace k V x ∈ J ↔ Cong V (N V) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MassByDegree"]
+    m1["CommutingOperators"]
+    m2["SatakeParameters"]
+    m3["Main"]
+    m4["LevelPullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Eigenforms.MassByDegree](MassByDegree.lean) · [Eigenforms.CommutingOperators](CommutingOperators.lean) · [Eigenforms.SatakeParameters](SatakeParameters.lean) · [Eigenforms.Main](Main.lean) · [SpectralComparison.LevelPullback](../../TraceFormula/SpectralComparison/LevelPullback.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Eigenforms/Conclusion](Conclusion.lean) → [CuspFormsGLn/Part09](../../Assembly/CuspFormsGLn/Part09.lean) |
 | AutomorphicForms | 2 | [Eigenforms/MassByDegree](MassByDegree.lean) → [Twists/AdjointHeckeOperator](../../AutomorphicForms/Twists/AdjointHeckeOperator.lean) |
 | TraceFormula | 1 | [Eigenforms/CommutingOperators](CommutingOperators.lean) → [SpectralComparison/LevelPullback](../../TraceFormula/SpectralComparison/LevelPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

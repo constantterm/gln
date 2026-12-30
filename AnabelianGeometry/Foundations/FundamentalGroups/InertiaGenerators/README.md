@@ -16,17 +16,64 @@ One exit from this directory is [Marking](Marking.lean), imported by [Fundamenta
 
 [InertiaGenerators/Marking](Marking.lean) → [CanonicalGenerators/CyclotomicSetClosed](../CanonicalGenerators/CyclotomicSetClosed.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Marking.lean](Marking.lean#L177) at line 177
+## Statement of `conj_mem_kset`
 
-~~~lean
-theorem pin (hsep : InertiaGroupsSeparated) (hb1 : 1 < l ^ b) {v u : ℤ}
-~~~
+In this directory, [InertiaGenerators.ConjugacyStableSet](ConjugacyStableSet.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( c : G )$
 
-~~~lean
-def existsRootOfParameterUpToUnit : Prop :=
-~~~
+- $( N : \mathbb{N} )$
+
+- $( v : \mathbb{Z} )$
+
+- $( h : G )$
+
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : g \in \mathbf{N1} \thinspace c \thinspace N \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `conjugateCosetSet`.
+
+The conclusion is
+
+$$
+h \cdot g \cdot h^{-1} \in \mathbf{N1} \thinspace c \thinspace N \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_kset
+    (c : G)
+    (N : ℕ)
+    (v : ℤ)
+    (h : G)
+    {g : G}
+    (hg : g ∈ conjugateCosetSet c N v) :
+    h * g * h⁻¹ ∈ conjugateCosetSet c N v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicClosure"]
+    m1["ConjugacyStableSet"]
+    m2["Conjugates"]
+    m3["Marking"]
+    m4["CanonicalGenerators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InertiaGenerators.CyclicClosure](CyclicClosure.lean) · [InertiaGenerators.ConjugacyStableSet](ConjugacyStableSet.lean) · [InertiaGenerators.Conjugates](Conjugates.lean) · [InertiaGenerators.Marking](Marking.lean) · [InertiaGenerators.CanonicalGenerators](CanonicalGenerators.lean)
 
 ## Files here
 
@@ -61,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CanonicalGenerators | 3 | [InertiaGenerators/Marking](Marking.lean) → [CanonicalGenerators/CyclotomicSetClosed](../CanonicalGenerators/CyclotomicSetClosed.lean) |
 | UniformiserRoot | 1 | [InertiaGenerators/Statement](Statement.lean) → [UniformiserRoot/TwoPlaces](../UniformiserRoot/TwoPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

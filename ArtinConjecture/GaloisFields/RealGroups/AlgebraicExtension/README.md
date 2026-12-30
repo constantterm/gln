@@ -16,11 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Automo
 
 [AlgebraicExtension/Existence](Existence.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L166) at line 166
+## Statement of `dd_ne_zero₃`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.extEx_holds : ArtinGalois.HarmonicFormComparison.ExtEx := by
-~~~
+In this directory, [AlgebraicExtension.Existence](Existence.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : I \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dd_ne_zero₃
+    (k : I → GL (Fin n) ℂ) :
+    dd k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisHeckeAction"]
+    m1["Existence"]
+    m2["FromHypotheses"]
+    m3["EigenvectorWeight"]
+    m4["AdeleCoordinate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CochainModel.GaloisHeckeAction](../../Statements/CochainModel/GaloisHeckeAction.lean) · [AlgebraicExtension.Existence](Existence.lean) · [SignLemma.FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) · [Weights.EigenvectorWeight](../../AutomorphicForms/Weights/EigenvectorWeight.lean) · [HarmonicForms.AdeleCoordinate](../../AutomorphicForms/HarmonicForms/AdeleCoordinate.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 3 | [AlgebraicExtension/Existence](Existence.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

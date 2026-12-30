@@ -16,17 +16,47 @@ One exit from this directory is [CentralCharacters](CentralCharacters.lean), imp
 
 [Centre/CentralCharacters](CentralCharacters.lean) → [Determinant/CentreAction](../../RankInduction/Determinant/CentreAction.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralCharacters.lean](CentralCharacters.lean#L68) at line 68
+## Statement of `ctr_mul_comm`
 
-~~~lean
-theorem centre_blk {B : Blk N M D.K} (le : B.V ⊆ wild p _) (o : Fin M → Fin N) (ho : ∀ v ∈ B.V, ∀ k, B.idx v k = o k) {π : Tower M D.K (TruncatedStageRing Λ)}
-~~~
+In this directory, [Centre.Chains](Chains.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L151) at line 151
+- $( z \thinspace a )$
 
-~~~lean
-theorem centre (ok : y.st.Ok) (W : D.WildCentre τ t I Ω) (T : TameCentre y Ω) {x : StageRingProduct (TruncatedStageRing Λ) →+* A} (ae : FactorsThroughGerm x) (k : ∀ r ∈ I, x (algebraMap _ _ r) = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{ctr} \thinspace N \thinspace X \thinspace z \cdot a = a \cdot \mathsf{ctr} \thinspace N \thinspace X \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ctr_mul_comm
+    (z a) :
+    ctr N X z * a = a * ctr N X z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarActions"]
+    m1["Chains"]
+    m2["Epsilon"]
+    m3["TotalComplexLimit"]
+    m4["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Centre.ScalarActions](ScalarActions.lean) · [Centre.Chains](Chains.lean) · [OrdinaryChains.Epsilon](../../../Complexes/OrdinaryChains/Epsilon.lean) · [PatchedComplexes.TotalComplexLimit](../TotalComplexLimit.lean) · [Centre.Chart](Chart.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankInduction | 2 | [Centre/CentralCharacters](CentralCharacters.lean) → [Determinant/CentreAction](../../RankInduction/Determinant/CentreAction.lean) |
 | Compressions | 1 | [Centre/Chart](Chart.lean) → [Rigidity/CentralUnitAction](../../Compressions/Rigidity/CentralUnitAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

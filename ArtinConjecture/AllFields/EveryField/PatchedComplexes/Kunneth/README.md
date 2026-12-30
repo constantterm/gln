@@ -16,17 +16,48 @@ One exit from this directory is [PatchedElements](PatchedElements.lean), importe
 
 [Kunneth/PatchedElements](PatchedElements.lean) → [WildPlaces/PatchedIsogeny](../../../../AllFieldsProofs/EveryField/Automorphy/WildPlaces/PatchedIsogeny.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PatchedElements.lean](PatchedElements.lean#L105) at line 105
+## Statement of `Gen.val`
 
-~~~lean
-theorem isFin {u : StageRingProduct R} {t} (ab : ∀ i, Above t (Y i)) (pr : ∀ (i : StageIndex₂) j, Module.Projective (R i.1) ((Y i).X j))
-~~~
+In this directory, [Kunneth.RowTensor](RowTensor.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundaryHecke.lean](BoundaryHecke.lean#L49) at line 49
+- $\lbrace x : L \rbrace$
 
-~~~lean
-theorem PatchedKunneth.Bd.isBd_hecke {v : F.Prime} (hv : v ∉ S.primes) (k : ℕ) (b 𝒵₁ 𝒵₂) :
-~~~
+- $( g : \mathsf{Gen} \thinspace s \thinspace 0 \thinspace a \thinspace n \thinspace x )$
+
+The conclusion is
+
+$$
+\exists i \thinspace y , a + i = n \land h . \mathsf{val} \thinspace i \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gen.val
+    {x : L}
+    (g : Gen s 0 a n x) :
+    ∃ i y, a + i = n ∧ h.val i y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowPresentation"]
+    m1["RowTensor"]
+    m2["TotalComplex"]
+    m3["RowProductModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kunneth.RowPresentation](RowPresentation.lean) · [Kunneth.RowTensor](RowTensor.lean) · [PatchedComplexes.TotalComplex](../TotalComplex.lean) · [Kunneth.RowProductModule](RowProductModule.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kunneth.lean | 5 | [Kunneth/BoundaryHecke](BoundaryHecke.lean) → [PatchedComplexes/Kunneth](../Kunneth.lean) |
 | AllFieldsProofs | 4 | [Kunneth/PatchedElements](PatchedElements.lean) → [WildPlaces/PatchedIsogeny](../../../../AllFieldsProofs/EveryField/Automorphy/WildPlaces/PatchedIsogeny.lean) |
 | MainConjecture | 4 | [Kunneth/RowFaceData](RowFaceData.lean) → [Propagation/KatzLowering](../../MainConjecture/Propagation/KatzLowering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

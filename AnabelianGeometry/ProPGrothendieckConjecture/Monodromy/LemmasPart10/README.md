@@ -16,17 +16,54 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [ProPGrot
 
 [LemmasPart10/Assembly](Assembly.lean) → [Monodromy/Part01](../Part01.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L50) at line 50
+## Statement of `x_z`
 
-~~~lean
-theorem eulerProductWidestForm_of_generalTraceTheorem (lv : ∀ S, MonotoneInFirstFourClauses S → ForallGeneralSurfaceExtensions S → X.LevelsAreCurvesNearOneFiveClauses S) (ra : K.SecondHyperbolicReductio…
-~~~
+In this directory, [LemmasPart10.Assembly](Assembly.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L9) at line 9
+- $\lbrace C \thinspace V \thinspace \Gamma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem levelsAreCurvesNearOne_of_padicSubfieldFreeCriterion {S} (hS : MonotoneInFirstFourClauses S) (cp : ForallGeneralSurfaceExtensions S) (fl : K.FilledLayersClosedSurfaces) : X.LevelsAreCurvesNearOn…
-~~~
+- $[ \mathsf{Field} \thinspace C ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace C \thinspace V ]$
+
+The conclusion is
+
+$$
+\exists \rho : \Gamma \to \mathsf{Module} . \mathsf{End} \thinspace C \thinspace V , \forall e , ( 0 : \Gamma \to C ) \thinspace e = ( \rho \thinspace e ) . \mathsf{trace} \thinspace C \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_z
+    {C V Γ : Type}
+    [Field C]
+    [AddCommGroup V]
+    [Module C V] :
+    ∃ ρ : Γ → Module.End C V, ∀ e, (0 : Γ → C) e = (ρ e).trace C V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart10.Part01"]
+    m1["LemmasPart10.Assembly"]
+    m2["LemmasPart08.Assembly"]
+    m3["Monodromy.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LemmasPart10.Part01](Part01.lean) · [LemmasPart10.Assembly](Assembly.lean) · [LemmasPart08.Assembly](../LemmasPart08/Assembly.lean) · [Monodromy.Part01](../Part01.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part01.lean | 2 | [LemmasPart10/Assembly](Assembly.lean) → [Monodromy/Part01](../Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

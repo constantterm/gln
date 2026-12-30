@@ -16,17 +16,49 @@ One exit from this directory is [Conjugate](Conjugate.lean), imported by [Mumfor
 
 [ComplexTorus/Conjugate](Conjugate.lean) → [ThetaModels/ThetaQuasiPeriodicity](../../ThetaQuasiPeriodicity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conjugate.lean](Conjugate.lean#L461) at line 461
+## Statement of `mem_realLattice_iff_exists`
 
-~~~lean
-theorem additionLaws_conjugate {T J : Type} [AddCommGroup T] {x : T → J →
-~~~
+In this directory, [ComplexTorus.Conjugate](Conjugate.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L491) at line 491
+- $\lbrace x : \mathsf{RealVector} \thinspace ( \mathsf{Fin} \thinspace g ) \rbrace$
 
-~~~lean
-theorem exists_differentiable_hermitianForm_period (hΩ : IsPeriodMatrix Ω) (h : H.IsHermitian)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{realLattice} \thinspace g \leftrightarrow \exists l , x = \mathsf{latticeVector} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_realLattice_iff_exists
+    {x : RealVector (Fin g)} :
+    x ∈ realLattice g ↔ ∃ l, x = latticeVector l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Conjugate"]
+    m2["Embedding"]
+    m3["Cone"]
+    m4["RiemannForm"]
+    m5["ThetaQuasiPeriodicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexTorus.Basic](Basic.lean) · [ComplexTorus.Conjugate](Conjugate.lean) · [Galois.Embedding](../Galois/Embedding.lean) · [Constructible.Cone](../Constructible/Cone.lean) · [ComplexTorus.RiemannForm](RiemannForm.lean) · [ThetaModels.ThetaQuasiPeriodicity](../../ThetaQuasiPeriodicity.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaFunction | 3 | [ComplexTorus/Basic](Basic.lean) → [ThetaFunction/AdditionLaw](../ThetaFunction/AdditionLaw.lean) |
 | ThetaQuasiPeriodicity.lean | 1 | [ComplexTorus/Conjugate](Conjugate.lean) → [ThetaModels/ThetaQuasiPeriodicity](../../ThetaQuasiPeriodicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [IrreducibleWeilDeligne/Main](Main.lean) → [Count/WeilDeligneSupercuspidal](../../RankInduction/AutomorphicCount/Count/WeilDeligneSupercuspidal.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L177) at line 177
+## Statement of `sc`
 
-~~~lean
-theorem wd_irr (k : DworkFamily.St.Fld) [NumberField k] {n : ℕ} (ι : DworkFamily.St.Ql p ≃+* ℂ) (ρ : DworkFamily.St.Rep p n)
-~~~
+In a related module on the import path, [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean#L1048) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{Irr} \thinspace x \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\sigma . \mathsf{SC} \leftrightarrow \mathbf{N1} . \mathsf{SCusp} \thinspace \sigma . \mathsf{rp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc
+    (σ : Irr x n) :
+    σ.SC ↔ AutomorphicRepresentationsGL.SCusp σ.rp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligneTwists"]
+    m1["Main"]
+    m2["Statement"]
+    m3["LocalCorrespondence<br/>Exists"]
+    m4["WeilDeligneSupercuspidal"]
+    m5["FunctionsAnd<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [IrreducibleWeilDeligne.Main](Main.lean) · [AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [AutomorphicFamilies.LocalCorrespondenceExists](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalCorrespondenceExists.lean) · [Count.WeilDeligneSupercuspidal](../../RankInduction/AutomorphicCount/Count/WeilDeligneSupercuspidal.lean) · [CuspForms.FunctionsAndRepresentations](../../../../Functoriality/SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean)
 
 ## Files here
 
@@ -48,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [IrreducibleWeilDeligne/Main](Main.lean) → [Count/WeilDeligneSupercuspidal](../../RankInduction/AutomorphicCount/Count/WeilDeligneSupercuspidal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

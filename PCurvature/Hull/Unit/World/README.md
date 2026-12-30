@@ -16,17 +16,45 @@ One exit from this directory is [Near](Near.lean), imported by [Hull/Unit/Main](
 
 [World/Near](Near.lean) → [Unit/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Near.lean](Near.lean#L7) at line 7
+## Statement of `gate_index'`
 
-~~~lean
-theorem exists_near (𝒱 : Ultrafilter ℕ) (h : (𝒱 : Filter ℕ) ≤ atTop) : ∃ _ : AnyUnit, 𝒰 = 𝒱 ∧ Tendsto (fun n : ℕ => (n : ℝ) / N n) atTop (𝓝 1) := by
-~~~
+In this directory, [World.First](First.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( h : \mathsf{IsGate} \thinspace \uparrow I \thinspace \gamma )$
 
-~~~lean
-theorem exists_world [AnyUnit] : ∃ (L : Lin) (_ : World L) (_ : AllFields scale L), (Neutral : Class L).HasSwaps ∧ HasReadings L ∧
-~~~
+The conclusion is
+
+$$
+\sigma \in \mathsf{finitary} \to \mathsf{Commute} \thinspace ( W . \mathsf{gate} \thinspace \gamma ) \thinspace ( W . \mathsf{index} \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gate_index'
+    (h : IsGate ↑I γ) :
+    σ ∈ finitary → Commute (W.gate γ) (W.index σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrices"]
+    m1["First"]
+    m2["Charged"]
+    m3["Carry"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[World.Matrices](Matrices.lean) · [World.First](First.lean) · [World.Charged](Charged.lean) · [World.Carry](Carry.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Line | 2 | [World/Large](Large.lean) → [Line/Divided](../Line/Divided.lean) |
 | Code | 1 | [World/Main](Main.lean) → [Code/Theta](../Code/Theta.lean) |
 | Main.lean | 1 | [World/Near](Near.lean) → [Unit/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [SymmetricFunctions](SymmetricFunctions.lean), i
 
 [Matching/SymmetricFunctions](SymmetricFunctions.lean) → [Tower/NearFibres](../NearFibres.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricFunctions.lean](SymmetricFunctions.lean#L37) at line 37
+## Statement of `pi_eq_zero`
 
-~~~lean
-theorem exists_symmetric (B : P.Params) [P.Projective] [Infinite k] : ∃ R : Roots B, Symmetric R :=
-~~~
+In this directory, [Matching.EquationsColouring](EquationsColouring.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem matches' (sm : P.SmoothAlong π.I) (nonneg : ∀ j < (0 : ℤ), ℜ.deg j = ⊥) (β : B.generic.CMBound) (b : ℕ) (d : P.Point → P.Mod → ℝ) :
-~~~
+- $\lbrace X : \iota \to C \rbrace$
+
+- $\lbrace u \rbrace$
+
+The conclusion is
+
+$$
+u = 0 \leftrightarrow \forall i , \mathsf{ap} \thinspace ( \mathsf{biproduct} . \pi \thinspace X \thinspace i ) \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_eq_zero
+    [Finite ι]
+    {X : ι → C}
+    {u} :
+    u = 0 ↔ ∀ i, ap (biproduct.π X i) u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheets"]
+    m1["EquationsColouring"]
+    m2["Elements"]
+    m3["Links"]
+    m4["LocalEquations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Matching.Sheets](Sheets.lean) · [Matching.EquationsColouring](EquationsColouring.lean) · [Sheaf.Elements](../../../Ramanujan/Sheaf/Elements.lean) · [Matching.Links](Links.lean) · [Matching.LocalEquations](LocalEquations.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NearFibres.lean | 2 | [Matching/Main](Main.lean) → [Tower/NearFibres](../NearFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

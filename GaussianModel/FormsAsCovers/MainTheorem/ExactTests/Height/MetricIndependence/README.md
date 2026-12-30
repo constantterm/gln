@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ExactTests/Heigh
 
 [MetricIndependence/Main](Main.lean) → [Height/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `val_star`
 
-~~~lean
-theorem exists_height (two : 2 ≤ k) : ∃ Q R : MvPolynomial Bool ℝ, Q.IsHomogeneous (k - 2) ∧ R.IsHomogeneous (k - 2) ∧ ∀ {P Λ : Type} [Divisors P] [PseudoMetricSpace Λ] {z W G : P → ℝ}
-~~~
+In this directory, [MetricIndependence.EdgeFunctions](EdgeFunctions.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PathIndependence.lean](PathIndependence.lean#L218) at line 218
+- $( m : f \in \mathsf{good} \thinspace S \thinspace \Omega )$
 
-~~~lean
-theorem value_const {m : Mat k} (u : IsUnit m) (le : k ≤ j + 1) : value j F g₀ (fun _ => m) = value j F g₀ fun _ => 1 :=
-~~~
+The conclusion is
+
+$$
+\mathsf{star} \thinspace ( \mathsf{val} \thinspace S \thinspace f ) = \mathsf{val} \thinspace S \thinspace ( \mathsf{star} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_star
+    (m : f ∈ good S Ω) :
+    star (val S f) = val S (star f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NegligibleClasses.Main"]
+    m1["EdgeFunctions"]
+    m2["PathIndependence"]
+    m3["MetricIndependence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NegligibleClasses.Main](../NegligibleClasses/Main.lean) · [MetricIndependence.EdgeFunctions](EdgeFunctions.lean) · [MetricIndependence.PathIndependence](PathIndependence.lean) · [MetricIndependence.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [MetricIndependence/Main](Main.lean) → [Height/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FarBound/Torsion
 
 [Lifts/Main](Main.lean) → [TorsionSheavesShort/ChangeOfRing](../../../TorsionSheavesShort/ChangeOfRing.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `exists_lifts`
 
-~~~lean
-theorem exists_lifts (d' : ℕ) [NeZero d'] : ∃ L > (numbers d').N + d', ∃ C ≥ 0, HasLifts d' L C := by
-~~~
+In this directory, [Lifts.Main](Main.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialsAndScalars.lean](PolynomialsAndScalars.lean#L70) at line 70
+- $( d^{\prime} : \mathbb{N} )$
 
-~~~lean
-theorem poly_onPairs {G T : Type} {𝒱} [Module (FormsAsCovers.Bound.Flat.Values.R 𝒱) A] {W : Words.Pair A 𝒱} {e : T → _} {a : G → (RamanujanBound.Ops.mk (spaceOf W) e ⟶ ⟨spaceOf W, e⟩)}
-~~~
+- $[ \mathsf{NeZero} \thinspace d^{\prime} ]$
+
+The conclusion is
+
+$$
+\exists L \gt ( \mathsf{numbers} \thinspace d^{\prime} ) . N + d^{\prime} , \exists C \ge 0 , \mathsf{HasLifts} \thinspace d^{\prime} \thinspace L \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lifts
+    (d' : ℕ)
+    [NeZero d'] :
+    ∃ L > (numbers d').N + d', ∃ C ≥ 0, HasLifts d' L C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateRelation"]
+    m1["Main"]
+    m2["ChangeOfRing"]
+    m3["Excess"]
+    m4["RayRowControl"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lifts.CoordinateRelation](CoordinateRelation.lean) · [Lifts.Main](Main.lean) · [TorsionSheavesShort.ChangeOfRing](../../../TorsionSheavesShort/ChangeOfRing.lean) · [Formula.Excess](../Formula/Excess.lean) · [Cone.RayRowControl](../../../LongSheaves/Cone/RayRowControl.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Thickening | 4 | [Lifts/ConstantCorner](ConstantCorner.lean) → [Thickening/StableConstants](../Thickening/StableConstants.lean) |
 | LongSheaves | 3 | [Lifts/Blocks](Blocks.lean) → [Cone/RayRowControl](../../../LongSheaves/Cone/RayRowControl.lean) |
 | TorsionSheavesShort | 2 | [Lifts/Flow](Flow.lean) → [Kernels/KernelFlow](../../../TorsionSheavesShort/Kernels/KernelFlow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

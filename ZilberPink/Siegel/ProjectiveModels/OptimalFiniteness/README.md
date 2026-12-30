@@ -16,11 +16,45 @@ One exit from this directory is [AlgebraicOverAdjoin](AlgebraicOverAdjoin.lean),
 
 [OptimalFiniteness/AlgebraicOverAdjoin](AlgebraicOverAdjoin.lean) → [ProjectiveModels/OptimalFiniteness](../OptimalFiniteness.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicOverAdjoin.lean](AlgebraicOverAdjoin.lean#L27) at line 27
+## Statement of `isAlgClosed_algebraicClosure`
 
-~~~lean
-theorem mem_algebraicClosure_of_not_algebraicIndependent_cons {E K : Subfield ℂ} {w : ℕ}
-~~~
+In this directory, [OptimalFiniteness.AlgebraicOverAdjoin](AlgebraicOverAdjoin.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( E : \mathsf{Subfield} \thinspace \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgClosed} \thinspace ( \mathbf{N1} \thinspace E \thinspace \mathbb{C} ) . \mathsf{toSubfield}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgClosed_algebraicClosure
+    (E : Subfield ℂ) :
+    IsAlgClosed (algebraicClosure E ℂ).toSubfield
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicOverAdjoin"]
+    m1["OptimalFiniteness"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[OptimalFiniteness.AlgebraicOverAdjoin](AlgebraicOverAdjoin.lean) · [ProjectiveModels.OptimalFiniteness](../OptimalFiniteness.lean) · [Assembly.Main](../../Assembly/Main.lean)
 
 ## Files here
 
@@ -37,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OptimalFiniteness.lean | 1 | [OptimalFiniteness/AlgebraicOverAdjoin](AlgebraicOverAdjoin.lean) → [ProjectiveModels/OptimalFiniteness](../OptimalFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

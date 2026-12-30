@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [CoverPairing/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `kodairaSpencerUniqueness_of_hypothesis`
 
-~~~lean
-theorem fPr_of (hKd0 : CoverDifferentialsFirstProperty) (hKd1 : CoverDifferentialsSecondProperty) (hKd2 : CoverDifferentialsThirdProperty) (hKsE : KsE) (hPPk : PPk) (hKta : Kta)
-~~~
+In this directory, [CoverPairing.TraceFunctionalUniqueness](TraceFunctionalUniqueness.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceFunctionalUniqueness.lean](TraceFunctionalUniqueness.lean#L9) at line 9
+- $( \mathsf{hKsE} : \mathsf{KsE} )$
 
-~~~lean
-theorem kodairaSpencerUniqueness_of_hypothesis (hKsE : KsE) : KodairaSpencerUniqueness := by
-~~~
+Here $\mathbf{N1}$ denotes `KodairaSpencerUniqueness`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kodairaSpencerUniqueness_of_hypothesis
+    (hKsE : KsE) :
+    KodairaSpencerUniqueness
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusStatements"]
+    m1["TraceFunctional<br/>Uniqueness"]
+    m2["Part07"]
+    m3["Main"]
+    m4["BaseIndependence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Models.GenusStatements](../Models/GenusStatements.lean) · [CoverPairing.TraceFunctionalUniqueness](TraceFunctionalUniqueness.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [CurveModels.Main](../../Assembly/CurveModels/Main.lean) · [Isotriviality.BaseIndependence](../Isotriviality/BaseIndependence.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverOrdinarity | 2 | [CoverPairing/Part01](Part01.lean) → [CoverOrdinarity/Injectivity](../CoverOrdinarity/Injectivity.lean) |
 | AbelianVarieties | 1 | [CoverPairing/Part01](Part01.lean) → [MorphismMultiples/IntegerMultiples](../../AbelianVarieties/MorphismMultiples/IntegerMultiples.lean) |
 | TameCoverForms | 1 | [CoverPairing/Part02](Part02.lean) → [TameCoverForms/Part02](../TameCoverForms/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

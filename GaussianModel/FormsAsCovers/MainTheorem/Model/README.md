@@ -16,17 +16,55 @@ One exit from this directory is [Gradings/Roofs](Gradings/Roofs.lean), imported 
 
 [Gradings/Roofs](Gradings/Roofs.lean) → [MainTheorem/FilteredMeans](../MainTheorem/FilteredMeans.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gradings/Roofs.lean](Gradings/Roofs.lean#L127) at line 127
+## Statement of `mem_convex`
 
-~~~lean
-theorem hasRoofs_of_sliceHasRoof (spare : Transport.IsHardWithSpares X) (n₀) : HasRoofs X n₀ := fun e η η0 => by
-~~~
+In this directory, [Model.Tower](Tower.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreSquare/ChartApproximation.lean](FibreSquare/ChartApproximation.lean#L49) at line 49
+- $\lbrace P : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Over.inscribes {S : Square b m} {X} (O : S.Over X) (h : X.NearlyContainsPolytopes) (e : X.weak = Graph.weak) : O.model.NearlyContainsPolytopes := fun _ c ε z => O.weak ▸
-~~~
+- $[ \mathsf{Divisors} \thinspace P ]$
+
+- $\lbrace u : P \to \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+u \in ( \mathsf{convex} \thinspace P ) . \mathsf{Convex} \leftrightarrow \mathsf{IsConvex} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_convex
+    {P : Type}
+    [Divisors P]
+    {u : P → ℝ} :
+    u ∈ (convex P).Convex ↔ IsConvex u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["Tower"]
+    m2["ConvexDivisors"]
+    m3["TowerFiltration"]
+    m4["Defs"]
+    m5["Volume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.Chart](Chart.lean) · [Model.Tower](Tower.lean) · [Limit.ConvexDivisors](../../../AllRanks/Limit/ConvexDivisors.lean) · [DivisorAlgebra.TowerFiltration](../../SheafTests/DivisorAlgebra/TowerFiltration.lean) · [Model.Defs](Defs.lean) · [Line.Volume](Line/Volume.lean)
 
 ## Subdirectories
 
@@ -88,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 34 | [FibreSquare/GeneratedField](FibreSquare/GeneratedField.lean) → [ShtukaModels/ShtukaTotalSpace](../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) |
 | FarBound | 33 | [Line/Main](Line/Main.lean) → [TorsionSheavesShort/SequenceAndBoundaryBounds](../FarBound/TorsionSheavesShort/SequenceAndBoundaryBounds.lean) |
 | NearSheaf | 30 | [Model/DirectImage](DirectImage.lean) → [SecondLift/OddLift](../NearSheaf/SecondLift/OddLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

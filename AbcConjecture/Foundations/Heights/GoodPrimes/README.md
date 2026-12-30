@@ -16,17 +16,51 @@ One exit from this directory is [FiberContact](FiberContact.lean), imported by [
 
 [GoodPrimes/FiberContact](FiberContact.lean) → [Fiber/Defs](../../../NumberFields/Effective/Fiber/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiberContact.lean](FiberContact.lean#L73) at line 73
+## Statement of `nrm_K_eq`
 
-~~~lean
-theorem generic_contact (hk : 2 ≤ k) (hN : ∀ v, N v < 0) {x₀ : S.X} {y₀ : ℕ → S.A.M.F} (hy₀ : S.Rep y₀ x₀.1)
-~~~
+In this directory, [GoodPrimes.Cone](Cone.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneConfiguration.lean](OneConfiguration.lean#L84) at line 84
+- $( \mathsf{hZ} : \mathsf{Fam} \thinspace R \thinspace Z )$
 
-~~~lean
-theorem generic_stepAt (hn : 0 < R.n) (hZ : R.Config Z z) (hne : α ≠ γ) (gap : Gap R (z α) (z γ)) :
-~~~
+- $( \mathsf{hZ}^{\prime} : \mathsf{Fam} \thinspace R \thinspace Z^{\prime} )$
+
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace ( W . K \thinspace Z^{\prime} \thinspace a ) = \mathsf{nrm} \thinspace ( W . K \thinspace Z \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_K_eq
+    (hZ : Fam R Z)
+    (hZ' : Fam R Z')
+    (a) :
+    nrm (W.K Z' a) = nrm (W.K Z a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossDefect"]
+    m1["Cone"]
+    m2["FlatCones"]
+    m3["PrimePlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LimitSpace.CrossDefect](../LimitSpace/CrossDefect.lean) · [GoodPrimes.Cone](Cone.lean) · [LimitSpace.FlatCones](../LimitSpace/FlatCones.lean) · [GoodPrimes.PrimePlace](PrimePlace.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 1 | [GoodPrimes/FiberContact](FiberContact.lean) → [Fiber/Defs](../../../NumberFields/Effective/Fiber/Defs.lean) |
 | Transfer | 1 | [GoodPrimes/OneConfiguration](OneConfiguration.lean) → [Transfer/GoodPrimes](../Transfer/GoodPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

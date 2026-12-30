@@ -16,17 +16,46 @@ One exit from this directory is [ScalesAndPlaces](ScalesAndPlaces.lean), importe
 
 [Register/ScalesAndPlaces](ScalesAndPlaces.lean) → [EqualityCaseToChain/Centres](../../Heights/EqualityCaseToChain/Centres.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ScalesAndPlaces.lean](ScalesAndPlaces.lean#L151) at line 151
+## Statement of `affM_one`
 
-~~~lean
-theorem inP : ∀ᶠ P in c.mostP, ∀ᶠ j in c.UU, c.LP 1 j ≤ (P j).p.1 ∧ (P j).p.1 ≤ 2 * c.LP 1 j :=
-~~~
+In this directory, [Register.SubstitutionMatrices](SubstitutionMatrices.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-structure Rc (A : Arith) (F : Fld) (k : ℕ) (ℛ 𝒞 : Type) [Fintype ℛ] [DecidableEq ℛ] [Fintype 𝒞] [DecidableEq 𝒞] where
-~~~
+$$
+\mathsf{affM} \thinspace v \thinspace j \thinspace ( 1 : \mathbb{N} \to c . \mathsf{LevelAffineMap} \thinspace j \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem affM_one :
+    affM v j (1 : ℕ → c.LevelAffineMap j R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalesAndPlaces"]
+    m1["SubstitutionMatrices"]
+    m2["WeightPreserving"]
+    m3["DigitMatrices"]
+    m4["IntegralRowChange"]
+    m5["IntegralMapsModQ"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Register.ScalesAndPlaces](ScalesAndPlaces.lean) · [Register.SubstitutionMatrices](SubstitutionMatrices.lean) · [SubstitutionMatrices.WeightPreserving](../../../JetModuleSystems/SubstitutionMatrices/WeightPreserving.lean) · [Register.DigitMatrices](DigitMatrices.lean) · [Register.IntegralRowChange](IntegralRowChange.lean) · [Register.IntegralMapsModQ](IntegralMapsModQ.lean)
 
 ## Files here
 
@@ -77,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 7 | [Register/ScalesAndPlaces](ScalesAndPlaces.lean) → [EqualityCaseToChain/Centres](../../Heights/EqualityCaseToChain/Centres.lean) |
 | MeasureTheory | 7 | [Register/ScalesAndPlaces](ScalesAndPlaces.lean) → [HullPoints/SmallPolynomials](../../MeasureTheory/HullPoints/SmallPolynomials.lean) |
 | LinearAlgebra | 5 | [Register/DigitMatrices](DigitMatrices.lean) → [Nodes/PointsOnBlocks](../../LinearAlgebra/Nodes/PointsOnBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

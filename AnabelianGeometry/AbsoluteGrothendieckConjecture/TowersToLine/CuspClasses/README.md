@@ -16,17 +16,58 @@ One exit from this directory is [NormalisesCuspGroup](NormalisesCuspGroup.lean),
 
 [CuspClasses/NormalisesCuspGroup](NormalisesCuspGroup.lean) → [Assembly/FullTowerNoNode](../../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalisesCuspGroup.lean](NormalisesCuspGroup.lean#L123) at line 123
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₅`
 
-~~~lean
-theorem normalises_cuspGroup_of_preserves_place (hc : CentraliserProperties p) (T : Pre A) {O : Place (Qb p) T.KK} {c : Fin X.n} {t v ν y : X.F}
-~~~
+In this directory, [CuspClasses.LimitPlace](LimitPlace.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitPlace.lean](LimitPlace.lean#L88) at line 88
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_limit_element_preserving_place (T : Pre0 A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (O : Place (Qb p) T.KK)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( O : \mathbf{N1} \thinspace K )$
+
+- $( a : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₅
+    {K : Type}
+    [Field K]
+    (O : ValuationSubring K)
+    (a : K) :
+    O.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LimitPlace"]
+    m2["NormalisesCuspGroup"]
+    m3["PlaneRelation"]
+    m4["RegularForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowersToLine.Statement](../Statement.lean) · [CuspClasses.LimitPlace](LimitPlace.lean) · [CuspClasses.NormalisesCuspGroup](NormalisesCuspGroup.lean) · [CuspClasses.PlaneRelation](PlaneRelation.lean) · [CuspClasses.RegularForms](RegularForms.lean)
 
 ## Files here
 
@@ -85,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 6 | [CuspClasses/BranchPlaces](BranchPlaces.lean) → [TowersToLine/Main](../Main.lean) |
 | GenusBound | 5 | [CuspClasses/NearbyPoints](NearbyPoints.lean) → [FunctionFields/ZerosNearPlace](../../GenusBound/FunctionFields/ZerosNearPlace.lean) |
 | BranchResidues | 4 | [CuspClasses/PointsAgree](PointsAgree.lean) → [BranchResidues/NonzeroMultiplier](../BranchResidues/NonzeroMultiplier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

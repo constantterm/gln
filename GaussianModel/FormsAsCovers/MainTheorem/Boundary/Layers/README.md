@@ -16,17 +16,51 @@ One exit from this directory is [BoundedLayers](BoundedLayers.lean), imported by
 
 [Layers/BoundedLayers](BoundedLayers.lean) → [FarTests/TameSheaves](../../Fibres/FarTests/TameSheaves.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedLayers.lean](BoundedLayers.lean#L126) at line 126
+## Statement of `killedByEquation_iff`
 
-~~~lean
-theorem bounded_even {K : ℕ} (K0 : 0 < K) (p : 0 ≤ G.1) (dom : Dom (X.self.all.rich H) (slight d • h) (K • G)) (w : Weighs b θ (1 / 2)) (a0 : 0 ≤ a) (a1 : 0 ≤ a')
-~~~
+In this directory, [Layers.ConeRounding](ConeRounding.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeRounding.lean](ConeRounding.lean#L186) at line 186
+- $( p : 0 \le Z . 1 )$
 
-~~~lean
-theorem eventually_killed (d : ℕ) [NeZero d] (K : ℝ) : ∀ᶠ c : ℝ in atTop, ∀ ⦃P : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃Y : X.Over⦄ ⦃H : (convex P).Convex⦄ ⦃h Z : Deg H⦄ ⦃D⦄
-~~~
+Here $\mathbf{N1}$ denotes `KilledByEquation`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace Z \thinspace E \leftrightarrow \mathsf{Shear} . \mathsf{sec} \thinspace ( Y . \mathsf{all} . \mathsf{cen} \thinspace Z \thinspace 1 ) \thinspace Z \thinspace E = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem killedByEquation_iff
+    (p : 0 ≤ Z.1) :
+    KilledByEquation Z E ↔ Shear.sec (Y.all.cen Z 1) Z E = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ConeRounding"]
+    m2["Quotient"]
+    m3["BoundedLayers"]
+    m4["Slices"]
+    m5["FineSheafApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[StabilityConditions.Main](../../Transport/StabilityConditions/Main.lean) · [Layers.ConeRounding](ConeRounding.lean) · [Model.Quotient](../../Model/Quotient.lean) · [Layers.BoundedLayers](BoundedLayers.lean) · [LongSheaves.Slices](../../FarBound/LongSheaves/Slices.lean) · [Tame.FineSheafApproximation](../../FarBound/Wild/Tame/FineSheafApproximation.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 1 | [Layers/BoundedLayers](BoundedLayers.lean) → [FarTests/TameSheaves](../../Fibres/FarTests/TameSheaves.lean) |
 | GenericPencils.lean | 1 | [Layers/Main](Main.lean) → [Boundary/GenericPencils](../GenericPencils.lean) |
 | Robustness | 1 | [Layers/ExactTest](ExactTest.lean) → [LineProduct/EndpointIndependence](../../Robustness/QuotientComparison/LineProduct/EndpointIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

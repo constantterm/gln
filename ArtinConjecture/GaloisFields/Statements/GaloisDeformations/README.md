@@ -16,17 +16,55 @@ One exit from this directory is [CrystallineLiftingRings](CrystallineLiftingRing
 
 [GaloisDeformations/CrystallineLiftingRings](CrystallineLiftingRings.lean) → [Automorphy/PotentialDiagonalisabilityDefs](../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineLiftingRings.lean](CrystallineLiftingRings.lean#L30) at line 30
+## Statement of `exists_refl`
 
-~~~lean
-structure CrysRing (E : Cf p) (k : Fld) (P : Ideal Zb) (h : HodgeTateWeightFamily p) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R) (I : Ideal R.R) :
-~~~
+In a related module on the import path, [Projectors.Main](../../GaloisRepresentations/Projectors/Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedGroupLifts.lean](TwistedGroupLifts.lean#L24) at line 24
+- $\lbrace \delta \thinspace s : \mathsf{Qb} \rbrace$
 
-~~~lean
-structure IsCompleteNoetherianLocal₅ (p : ℕ) (A : Type) [CommRing A] : Prop where
-~~~
+- $\lbrace F : \mathsf{Fld} \rbrace$
+
+- $( \mathsf{ok} : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_refl
+    {δ s : Qb}
+    {F : Fld}
+    (ok : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedGroupLifts"]
+    m1["Main"]
+    m2["CrystallineLiftingRings"]
+    m3["NewtonMethod"]
+    m4["IdempotentTrace"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[GaloisDeformations.TwistedGroupLifts](TwistedGroupLifts.lean) · [Projectors.Main](../../GaloisRepresentations/Projectors/Main.lean) · [GaloisDeformations.CrystallineLiftingRings](CrystallineLiftingRings.lean) · [Obstructions.NewtonMethod](../../GaloisCohomology/Obstructions/NewtonMethod.lean) · [Projectors.IdempotentTrace](../../GaloisRepresentations/Projectors/IdempotentTrace.lean) · [AutomorphyLifting.Part02](../../Assembly/AutomorphyLifting/Part02.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 4 | [GaloisDeformations/TwistedGroupLifts](TwistedGroupLifts.lean) → [Obstructions/NewtonMethod](../../GaloisCohomology/Obstructions/NewtonMethod.lean) |
 | AllFieldsProofs | 3 | [GaloisDeformations/CrystallineLiftingRings](CrystallineLiftingRings.lean) → [KisinRingDomain/GeometricComponent](../../../AllFieldsProofs/PotentialDiagonalizability/KisinRingDomain/GeometricComponent.lean) |
 | Automorphy | 3 | [GaloisDeformations/CrystallineLiftingRings](CrystallineLiftingRings.lean) → [Automorphy/MainTheoremsDescent](../Automorphy/MainTheoremsDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

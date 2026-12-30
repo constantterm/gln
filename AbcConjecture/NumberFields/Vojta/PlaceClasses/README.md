@@ -16,17 +16,59 @@ One exit from this directory is [LocalSizes](LocalSizes.lean), imported by [Numb
 
 [PlaceClasses/LocalSizes](LocalSizes.lean) → [RelativeDiscriminant/ChartAtPlace](../../RelativeDiscriminant/ChartAtPlace.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalSizes.lean](LocalSizes.lean#L25) at line 25
+## Statement of `logHeight₁_natCast_le`
 
-~~~lean
-theorem localSizes : LocalSizes := by
-~~~
+In this directory, [PlaceClasses.NaturalNumberHeight](NaturalNumberHeight.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L43) at line 43
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem modelFrameBoundOf_of (localForms : ∀ (p : ℕ) [Fact p.Prime], AbcNumberFields.SharpDiscriminant.Forms.LocalForms p (JetTheory.Kb p))
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $( m : \mathbb{N} )$
+
+- $( \mathsf{hm} : m \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Height} . \mathsf{logHeight}_{1} \thinspace ( m : F ) \le \mathsf{finrank} \thinspace \mathbb{Q} \thinspace F \cdot \mathsf{Real} . \mathsf{log} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logHeight₁_natCast_le
+    (F : Type)
+    [Field F]
+    [NumberField F]
+    (m : ℕ)
+    (hm : m ≠ 0) :
+    Height.logHeight₁ (m : F) ≤ finrank ℚ F * Real.log m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["NaturalNumberHeight"]
+    m2["ChartChoice"]
+    m3["Main"]
+    m4["LocalSizes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PlaceClasses.Statement](Statement.lean) · [PlaceClasses.NaturalNumberHeight](NaturalNumberHeight.lean) · [RelativeDiscriminant.ChartChoice](../../RelativeDiscriminant/ChartChoice.lean) · [RelativeDiscriminant.Main](../../RelativeDiscriminant/Main.lean) · [PlaceClasses.LocalSizes](LocalSizes.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeFreeVojta | 1 | [PlaceClasses/Main](Main.lean) → [DegreeFreeVojta/Sections](../../DegreeFreeVojta/Sections.lean) |
 | Effective | 1 | [PlaceClasses/Main](Main.lean) → [ProductFormula/PlaceClasses](../Effective/ProductFormula/PlaceClasses.lean) |
 | Taylor | 1 | [PlaceClasses/Statement](Statement.lean) → [Taylor/Statement](../Taylor/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

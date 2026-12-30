@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/Motiv
 
 [State/Main](Main.lean) → [Motive/PairingNondegeneracy](../Motive/PairingNondegeneracy.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `mem_iff_mul`
 
-~~~lean
-theorem isClosed_range_map : IsClosed (Set.range (map (X := X) φ.alg)) := (isClosedEmbedding_map X φ).isClosed_range
-~~~
+In this directory, [State.WildSheaf](WildSheaf.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Imitation.lean](Imitation.lean#L41) at line 41
+- $( h : \mathsf{Presents} \thinspace \top \thinspace V \thinspace p \thinspace q )$
 
-~~~lean
-theorem exists_spins : ∃ (r n : ℕ) (S : X.System (Fin (r + 1))) (long : Long S n), 0 < n ∧
-~~~
+The conclusion is
+
+$$
+x \in V \leftrightarrow x \cdot q = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_mul
+    (h : Presents ⊤ V p q) :
+    x ∈ V ↔ x * q = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WildSheaf"]
+    m2["NearlyRegular"]
+    m3["Window"]
+    m4["Power"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Restriction.Defs](Restriction/Defs.lean) · [State.WildSheaf](WildSheaf.lean) · [State.NearlyRegular](NearlyRegular.lean) · [State.Window](Window.lean) · [State.Power](Power.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motive | 1 | [State/Main](Main.lean) → [Motive/PairingNondegeneracy](../Motive/PairingNondegeneracy.lean) |
 | Spreading | 1 | [State/Duality](Duality.lean) → [Spreading/GenericClasses](../Spreading/GenericClasses.lean) |
 | Varieties | 1 | [State/Koszul](Koszul.lean) → [Toric/Angles](../../Varieties/Heart/Toric/Angles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

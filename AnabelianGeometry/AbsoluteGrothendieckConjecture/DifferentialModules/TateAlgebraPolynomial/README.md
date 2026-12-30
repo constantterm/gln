@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TateAlgebraPolynomial/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `isClosed_range_edge_iota`
 
-~~~lean
-theorem edgePolynomialExists_of_polynomialExistsUnique (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [TateAlgebraPolynomial.Projectors](Projectors.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralBaseChange.lean](IntegralBaseChange.lean#L57) at line 57
+- $( y : \mathsf{Point} \thinspace \mathsf{CC} \thinspace \mu 0 \thinspace r )$
 
-~~~lean
-theorem exists_det_ne_zero_of_span_range_eq {S : Type} [Field S] {m : ℕ} (v b : Fin m → Fin r → S)
-~~~
+- $( E : \mathsf{Edge} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{IsClosed} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace E . \iota )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isClosed_range_edge_iota
+    (y : Point CC μ0 r)
+    (E : Edge y) :
+    IsClosed (Set.range E.ι)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GrowthVectors"]
+    m1["Projectors"]
+    m2["TateCompleteness"]
+    m3["GaussFieldLattice"]
+    m4["ProjectorMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TateAlgebraPolynomial.GrowthVectors](GrowthVectors.lean) · [TateAlgebraPolynomial.Projectors](Projectors.lean) · [GaussField.TateCompleteness](../../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/TateCompleteness.lean) · [LatticeDescent.GaussFieldLattice](../../PadicPeriodAnalysis/CharacteristicPolynomial/LatticeDescent/GaussFieldLattice.lean) · [TateAlgebraPolynomial.ProjectorMatrices](ProjectorMatrices.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [TateAlgebraPolynomial/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Minors](Minors.lean), imported by [EisensteinDi
 
 [GramDeterminant/Minors](Minors.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minors.lean](Minors.lean#L207) at line 207
+## Statement of `det_padCol`
 
-~~~lean
-theorem full_case (x : ConeRepresentation n Γ Ω) (r : Γ →* Cone n (X : Ω⟦X⟧))
-~~~
+In this directory, [GramDeterminant.Minors](Minors.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Option} \thinspace \iota ) \thinspace \iota \thinspace R )$
+
+The conclusion is
+
+$$
+( \mathsf{padCol} \thinspace A ) . \mathsf{det} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_padCol
+    (A : Matrix (Option ι) ι R) :
+    (padCol A).det = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["Minors"]
+    m2["Lift"]
+    m3["ArcDefs"]
+    m4["Arc"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Ladder.Cone](../../../AllFields/EisensteinDivisor/Ladder/Cone.lean) · [GramDeterminant.Minors](Minors.lean) · [Ladder.Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) · [Ladder.ArcDefs](../../../AllFields/EisensteinDivisor/Ladder/ArcDefs.lean) · [Ladder.Arc](../../../AllFields/EisensteinDivisor/Ladder/Arc.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [GramDeterminant/Minors](Minors.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

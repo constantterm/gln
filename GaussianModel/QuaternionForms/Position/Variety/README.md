@@ -16,17 +16,55 @@ One exit from this directory is [Poisson](Poisson.lean), imported by [Quaternion
 
 [Variety/Poisson](Poisson.lean) → [Position/Charts](../Charts.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Poisson.lean](Poisson.lean#L125) at line 125
+## Statement of `mem_space`
 
-~~~lean
-theorem exists_calculus (e : conf y m = Γ.pt) : ∃ (Y : Cut (chosen Γ m V y) (punctured Δ V y)) (G : Y.Gradient) (_ : Calculus Γ.Cone),
-~~~
+In this directory, [Variety.ConeCovering](ConeCovering.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeCovering.lean](ConeCovering.lean#L123) at line 123
+- $\lbrace V : \mathsf{Vars} \thinspace c \thinspace d \thinspace \kappa \rbrace$
 
-~~~lean
-theorem linear (curve : Y.IsCurve) : Linear D G (position Γ m V y) where
-~~~
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $( x : ( \Delta . \mathsf{variety} \thinspace V ) . \mathsf{space} \thinspace y )$
+
+The conclusion is
+
+$$
+x . 1 . \mathsf{comap} \thinspace V . \mathsf{alg} = y \land \forall i , 0 \lt ( V . \mathsf{var} \thinspace i ) . \mathsf{depthAt} \thinspace x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_space
+    {V : Vars c d κ}
+    [Fintype κ]
+    (x : (Δ.variety V).space y) :
+    x.1.comap V.alg = y ∧ ∀ i, 0 < (V.var i).depthAt x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hessian"]
+    m1["ConeCovering"]
+    m2["AffinePotential"]
+    m3["GenericPoints"]
+    m4["TwoVariables"]
+    m5["RelativePosition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.Hessian](Hessian.lean) · [Variety.ConeCovering](ConeCovering.lean) · [Gradient.AffinePotential](../Gradient/AffinePotential.lean) · [RichConfiguration.GenericPoints](../RichConfiguration/GenericPoints.lean) · [Variety.TwoVariables](TwoVariables.lean) · [Algebra.RelativePosition](../Algebra/RelativePosition.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Algebra | 1 | [Variety/ConeCovering](ConeCovering.lean) → [Algebra/RelativePosition](../Algebra/RelativePosition.lean) |
 | Charts.lean | 1 | [Variety/Poisson](Poisson.lean) → [Position/Charts](../Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

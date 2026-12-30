@@ -16,17 +16,55 @@ One exit from this directory is [FieldSizeExponents](FieldSizeExponents.lean), i
 
 [FrobeniusNormalization/FieldSizeExponents](FieldSizeExponents.lean) → [FrobeniusDegree/CyclotomicFieldOrder](../../Valuations/FrobeniusDegree/CyclotomicFieldOrder.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldSizeExponents.lean](FieldSizeExponents.lean#L44) at line 44
+## Statement of `GLa_antitone`
 
-~~~lean
-theorem exponent_dvd_of_Qb_eq_pow (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) [CharP D.Om p] (b a a' : ℕ)
-~~~
+In this directory, [FrobeniusNormalization.RootsOfConstants](RootsOfConstants.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacter.lean](TrivialCharacter.lean#L45) at line 45
+- $( \mathsf{hO} : \mathsf{OmAx} \thinspace l \thinspace D )$
 
-~~~lean
-theorem triv (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) [CharP D.Om p] [Fact p.Prime]
-~~~
+- $\lbrace m \thinspace M \thinspace b : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : m \le M )$
+
+The conclusion is
+
+$$
+\mathsf{GLa} \thinspace l \thinspace D \thinspace M \thinspace b \le \mathsf{GLa} \thinspace l \thinspace D \thinspace m \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GLa_antitone
+    (hO : OmAx l D)
+    {m M b : ℕ}
+    (hm : m ≤ M) :
+    GLa l D M b ≤ GLa l D m b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerRelationReduction"]
+    m1["RootsOfConstants"]
+    m2["FrobeniusFixedField"]
+    m3["FiniteLevel"]
+    m4["CharacterEvaluation"]
+    m5["InertiaOverBase"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusNormalization.PowerRelationReduction](PowerRelationReduction.lean) · [FrobeniusNormalization.RootsOfConstants](RootsOfConstants.lean) · [FrobeniusNormalization.FrobeniusFixedField](FrobeniusFixedField.lean) · [FrobeniusCharacters.FiniteLevel](../../GaloisRepresentations/FrobeniusCharacters/FiniteLevel.lean) · [FrobeniusNormalization.CharacterEvaluation](CharacterEvaluation.lean) · [LevelTransport.InertiaOverBase](../../FundamentalGroups/LevelTransport/InertiaOverBase.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [FrobeniusNormalization/RootsOfConstants](RootsOfConstants.lean) → [LevelTransport/InertiaOverBase](../../FundamentalGroups/LevelTransport/InertiaOverBase.lean) |
 | Assembly | 1 | [FrobeniusNormalization/Main](Main.lean) → [FunctionFieldHomomorphisms/Part02](../../Assembly/FunctionFieldHomomorphisms/Part02.lean) |
 | GaloisRepresentations | 1 | [FrobeniusNormalization/TrivialCharacter](TrivialCharacter.lean) → [KummerCharacters/DegreeConstruction](../../GaloisRepresentations/KummerCharacters/DegreeConstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

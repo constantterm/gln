@@ -16,17 +16,52 @@ One exit from this directory is [FixedVectors](FixedVectors.lean), imported by [
 
 [Eigensystems/FixedVectors](FixedVectors.lean) → [TotallyComplexCohomology/ParameterInduction](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectors.lean](FixedVectors.lean#L700) at line 700
+## Statement of `f_zero`
 
-~~~lean
-theorem poly {L : Level Λ 𝒢} {T : Type} [CommRing T] [Algebra Λ T] (a : L.Act T) (e : G →* 𝒢) (φ : Λ →+* ℂ)
-~~~
+In this directory, [Eigensystems.FixedVectors](FixedVectors.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionComparison.lean](FunctionComparison.lean#L1369) at line 1369
+- $\lbrace c : \mathsf{Frm} \thinspace G \thinspace \mathsf{Gf} \thinspace \iota \thinspace \delta \rbrace$
 
-~~~lean
-theorem asm (h0 : CharZeroLiftStatements.BridgeOf) (h1 : SphericalLevelStatements.IntegralWeightModelExists) (h4 : LocalEigenvalueOccurrenceOfInputs) (h3 : ActDesc) (h5 : SphericalLevelStatements.Devis)
-~~~
+- $( \mathsf{hc} : \mathsf{Form} \thinspace w \thinspace \Gamma \thinspace L \thinspace c )$
+
+The conclusion is
+
+$$
+\mathsf{Form} \thinspace w \thinspace \Gamma \thinspace L \thinspace 0 \land \mathsf{dExt} \thinspace w \thinspace ( 0 : \mathsf{Frm} \thinspace G \thinspace \mathsf{Gf} \thinspace \iota \thinspace \delta ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f_zero
+    {c : Frm G Gf ι δ}
+    (hc : Form w Γ L c) :
+    Form w Γ L 0 ∧ dExt w (0 : Frm G Gf ι δ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvectors"]
+    m1["FixedVectors"]
+    m2["Main"]
+    m3["AscentDescent"]
+    m4["DoubleCosetPushforward"]
+    m5["FunctionComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigensystems.Eigenvectors](Eigenvectors.lean) · [Eigensystems.FixedVectors](FixedVectors.lean) · [LanglandsClassification.Main](../../../../Functoriality/SmallRank/RealGroups/LanglandsClassification/Main.lean) · [UnitaryDefinitions.AscentDescent](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/AscentDescent.lean) · [Eigensystems.DoubleCosetPushforward](DoubleCosetPushforward.lean) · [Eigensystems.FunctionComparison](FunctionComparison.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundaryAnnihilator | 5 | [Eigensystems/FixedVectors](FixedVectors.lean) → [BoundaryAnnihilator/IwahoriLevel](../BoundaryAnnihilator/IwahoriLevel.lean) |
 | CharacteristicZeroLift | 4 | [Eigensystems/DoubleCosetPushforward](DoubleCosetPushforward.lean) → [CharacteristicZeroLift/Main](../CharacteristicZeroLift/Main.lean) |
 | IwahoriLevel | 4 | [Eigensystems/DoubleCosetPushforward](DoubleCosetPushforward.lean) → [IwahoriLevel/TwistingCharacter](../IwahoriLevel/TwistingCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

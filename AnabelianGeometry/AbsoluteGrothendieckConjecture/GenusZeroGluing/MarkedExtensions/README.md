@@ -16,17 +16,54 @@ One exit from this directory is [GeneratorsAtInfinity](GeneratorsAtInfinity.lean
 
 [MarkedExtensions/GeneratorsAtInfinity](GeneratorsAtInfinity.lean) → [FundamentalGroup/LineOverCompletions](../../PuncturedLine/FundamentalGroup/LineOverCompletions.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorsAtInfinity.lean](GeneratorsAtInfinity.lean#L53) at line 53
+## Statement of `co_anti`
 
-~~~lean
-theorem generators_at_infinity_conj : GeneratorsAtInfinityConjugate := by
-~~~
+In this directory, [MarkedExtensions.Devissage](Devissage.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoMarkedMaps.lean](TwoMarkedMaps.lean#L126) at line 126
+- $( \mathsf{hF} : \mathsf{Filt} \thinspace l \thinspace w \thinspace J \thinspace I \thinspace \varphi )$
 
-~~~lean
-theorem co_loc (hHopf : Hopf_Cut l) (hKer : Ker_Cut l) (hCan : Can_Cut) (hDcp : Dcp_Cut) : Loc_Cut l := by
-~~~
+- $\lbrace j \thinspace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hj} : 1 \le j )$
+
+- $( h : j \le m )$
+
+The conclusion is
+
+$$
+J \thinspace m \le J \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_anti
+    (hF : Filt l w J I φ)
+    {j m : ℕ}
+    (hj : 1 ≤ j)
+    (h : j ≤ m) :
+    J m ≤ J j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Devissage"]
+    m2["FreeGroupOuterActions"]
+    m3["DivisibleElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenusZeroGluing.IntermediateStatements](../IntermediateStatements.lean) · [MarkedExtensions.Devissage](Devissage.lean) · [MarkedExtensions.FreeGroupOuterActions](FreeGroupOuterActions.lean) · [MarkedExtensionRigidity.DivisibleElements](../../ThricePuncturedLine/MarkedExtensionRigidity/DivisibleElements.lean)
 
 ## Files here
 
@@ -75,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DensityOnePlaces | 4 | [MarkedExtensions/GluingAtInfinity](GluingAtInfinity.lean) → [LocalToGlobal/CoprimeLevels](../../DensityOnePlaces/LocalToGlobal/CoprimeLevels.lean) |
 | LineGroup | 3 | [MarkedExtensions/GaloisActionOnGenerators](GaloisActionOnGenerators.lean) → [LineGroup/Existence](../LineGroup/Existence.lean) |
 | PuncturedLine | 3 | [MarkedExtensions/GeneratorsAtInfinity](GeneratorsAtInfinity.lean) → [FundamentalGroup/LineOverCompletions](../../PuncturedLine/FundamentalGroup/LineOverCompletions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

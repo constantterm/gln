@@ -16,17 +16,48 @@ One exit from this directory is [LimitLength](LimitLength.lean), imported by [Fo
 
 [LengthUltraproduct/LimitLength](LimitLength.lean) → [HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitLength.lean](LimitLength.lean#L130) at line 130
+## Statement of `sym_triangle`
 
-~~~lean
-theorem exists_len (hc : ∃ s : ℕ → Set I, (∀ n, s n ∈ 𝒰) ∧ ∀ i, (∀ n, i ∈ s n) → (M i).Complete) :
-~~~
+In this directory, [LengthUltraproduct.LimitLength](LimitLength.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductEndomorphisms.lean](ProductEndomorphisms.lean#L13) at line 13
+- $( N : \mathsf{PreLen} . \lbrace u \rbrace \thinspace R )$
 
-~~~lean
-theorem piSub_pow (S : ∀ i, (M i).Sub Unit) : piSub (fun i => (S i).pow ι) = (piSub S).pow ι :=
-~~~
+- $( A \thinspace B \thinspace C : N . \mathsf{toPP} . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{sym} \thinspace N \thinspace A \thinspace C \le \mathsf{sym} \thinspace N \thinspace A \thinspace B + \mathsf{sym} \thinspace N \thinspace B \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sym_triangle
+    (N : PreLen.{u} R)
+    (A B C : N.toPP.Sub ι) :
+    sym N A C ≤ sym N A B + sym N B C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealUltralimit"]
+    m1["LimitLength"]
+    m2["RelativeLengthLemmas"]
+    m3["Ultraproduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HadamardValuedLattices.RealUltralimit](../RealUltralimit.lean) · [LengthUltraproduct.LimitLength](LimitLength.lean) · [HadamardValuedLattices.RelativeLengthLemmas](../RelativeLengthLemmas.lean) · [HadamardValuedLattices.Ultraproduct](../Ultraproduct.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ultraproduct.lean | 2 | [LengthUltraproduct/LimitLength](LimitLength.lean) → [HadamardValuedLattices/Ultraproduct](../Ultraproduct.lean) |
 | UltraproductMaps.lean | 1 | [LengthUltraproduct/Subquotients](Subquotients.lean) → [HadamardValuedLattices/UltraproductMaps](../UltraproductMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Model](Model.lean), imported by [Exact/Asymmetr
 
 [Basic/Model](Model.lean) → [AsymmetricCurves/JohnsonMagnusFirstOrder](../AsymmetricCurves/JohnsonMagnusFirstOrder.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L95) at line 95
+## Statement of `exists_duality_apply_eq`
 
-~~~lean
-theorem conj_torelli (c : torelli Φ) : M.conj c f = M.magnus c * f * M.magnus c⁻¹ := rfl
-~~~
+In this directory, [Basic.Matlis](Matlis.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L78) at line 78
+- $( l : \mathsf{Module} . \mathsf{Dual} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace ( \mathsf{DualModule} \thinspace \Phi ) )$
 
-~~~lean
-theorem eq_one_of_layerAction_pow_eq (he : IsGeneral ρ (Φ.proj e)) {j : ℕ} (hj : 0 < j)
-~~~
+The conclusion is
+
+$$
+\exists v , \forall s , M . \mathsf{duality} \thinspace s \thinspace v = l \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_duality_apply_eq
+    (l : Module.Dual (ZMod p) (DualModule Φ)) :
+    ∃ v, ∀ s, M.duality s v = l s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Module"]
+    m1["Matlis"]
+    m2["Topology"]
+    m3["Faithful"]
+    m4["Transpose"]
+    m5["Cokernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.Module](Module.lean) · [Basic.Matlis](Matlis.lean) · [Crowell.Topology](../../Crowell/Topology.lean) · [Basic.Faithful](Faithful.lean) · [Basic.Transpose](Transpose.lean) · [Fixed.Cokernel](../Fixed/Cokernel.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fixed | 6 | [Basic/CupPrimitive](CupPrimitive.lean) → [Fixed/Main](../Fixed/Main.lean) |
 | Image | 5 | [Basic/Model](Model.lean) → [Image/Asymmetry](../Image/Asymmetry.lean) |
 | Span | 5 | [Basic/Coordinates](Coordinates.lean) → [Span/Torus](../Span/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

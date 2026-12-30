@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Unit/Line/Thin](
 
 [Line/Main](Main.lean) → [Line/Thin](../../Thin.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `index_inj`
 
-~~~lean
-theorem le_layer (X : Line 𝓜) (h : l + k ≤ m) (hρ : ρ ≠ 0) (hD : D + k * #X.pts + l * #X.readers < α * #X.pts) :
-~~~
+In this directory, [Line.Action](Action.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L191) at line 191
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_exc_step (X : Line 𝓜) {Z : L.Sub Unit} (m D) (h : X.mark a = ⊤) (hZ : On {𝓜.site}ᶜ Z) :
-~~~
+- $\lbrace p \thinspace q : \mathsf{Fin} \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+k \cdot N + p = l \cdot N + q \leftrightarrow k = l \land p = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_inj
+    {N : ℕ}
+    {p q : Fin N} :
+    k * N + p = l * N + q ↔ k = l ∧ p = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tame"]
+    m1["Action"]
+    m2["Defs"]
+    m3["Hermite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Line.Tame](Tame.lean) · [Line.Action](Action.lean) · [Copy.Defs](../Defs.lean) · [Line.Hermite](Hermite.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Thin.lean | 1 | [Line/Main](Main.lean) → [Line/Thin](../../Thin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

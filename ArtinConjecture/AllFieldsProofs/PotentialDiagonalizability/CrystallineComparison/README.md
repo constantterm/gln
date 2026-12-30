@@ -16,17 +16,44 @@ One exit from this directory is [FrobeniusConjugacy](FrobeniusConjugacy.lean), i
 
 [CrystallineComparison/FrobeniusConjugacy](FrobeniusConjugacy.lean) → [Unbroken/FrobeniusComparison](../../RankInduction/PotentialDiagonalizability/Unbroken/FrobeniusComparison.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusConjugacy.lean](FrobeniusConjugacy.lean#L73) at line 73
+## Statement of `algebraMap_tensor_bcris_injective`
 
-~~~lean
-theorem algebraMap_tensor_bcris_injective : Function.Injective (algebraMap (Qp p) (EichlerShimuraIwahori.BQ p)) := by
-~~~
+In this directory, [CrystallineComparison.FrobeniusConjugacy](FrobeniusConjugacy.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [InvariantBasis.lean](InvariantBasis.lean#L56) at line 56
+Here $\mathbf{N1}$ denotes `EichlerShimuraIwahori`.
 
-~~~lean
-theorem cmpUnit {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (G : BmaxPlusWithCoefficients p (OE E) →+* Qp p ⊗[ℤ_[p]] Bcris p)
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Qp} \thinspace p ) \thinspace ( \mathbf{N1} . \mathsf{BQ} \thinspace p ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_tensor_bcris_injective :
+    Function.Injective (algebraMap (Qp p) (EichlerShimuraIwahori.BQ p))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantBasis"]
+    m1["FrobeniusConjugacy"]
+    m2["UnramifiedCrystalline"]
+    m3["FrobeniusComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrystallineComparison.InvariantBasis](InvariantBasis.lean) · [CrystallineComparison.FrobeniusConjugacy](FrobeniusConjugacy.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [Unbroken.FrobeniusComparison](../../RankInduction/PotentialDiagonalizability/Unbroken/FrobeniusComparison.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CrystallineComparison/FrobeniusConjugacy](FrobeniusConjugacy.lean) → [Unbroken/FrobeniusComparison](../../RankInduction/PotentialDiagonalizability/Unbroken/FrobeniusComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

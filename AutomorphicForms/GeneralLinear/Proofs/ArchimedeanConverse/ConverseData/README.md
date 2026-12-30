@@ -16,17 +16,57 @@ One exit from this directory is [FiniteWhittaker](FiniteWhittaker.lean), importe
 
 [ConverseData/FiniteWhittaker](FiniteWhittaker.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteWhittaker.lean](FiniteWhittaker.lean#L11) at line 11
+## Statement of `cS_mul`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → MirabolicExpansion.St_co1 → EisensteinSums.St_sh → EisensteinSums.WhittakerFactorisationAtPlace → St_kap := by
-~~~
+In this directory, [ConverseData.PartsOnAndOff](PartsOnAndOff.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( \mathsf{hc} : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → MirabolicExpansion.St_co1 → RecurrencesAndSeparation.CoefficientTranslationLinearity → GammaMultiplicativity.WhittakerOfDualFunction → GaugeUnderDia…
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+- $( g \thinspace h : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`.
+
+The conclusion is
+
+$$
+\mathsf{cS} \thinspace S \thinspace ( g \cdot h ) = \mathsf{cS} \thinspace S \thinspace g \cdot \mathsf{cS} \thinspace S \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cS_mul
+    (hc : AdelicGLComponentProperties k n)
+    (S : Finset (Pl k))
+    (g h : G k n) :
+    cS S (g * h) = cS S g * cS S h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorisableVectors"]
+    m1["PartsOnAndOff"]
+    m2["Part01"]
+    m3["WhittakerCoefficient"]
+    m4["FiniteWhittaker"]
+    m5["UnipotentParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanConverse.FactorisableVectors](../../../ArchimedeanConverse/FactorisableVectors.lean) · [ConverseData.PartsOnAndOff](PartsOnAndOff.lean) · [PlaceNorms.Part01](../../AlgebraicNumberTheory/PlaceNorms/Part01.lean) · [TranslateSums.WhittakerCoefficient](../../EisensteinSums/TranslateSums/WhittakerCoefficient.lean) · [ConverseData.FiniteWhittaker](FiniteWhittaker.lean) · [Weights.UnipotentParts](../Weights/UnipotentParts.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [ConverseData/FiniteWhittaker](FiniteWhittaker.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LevelFunctionalEquation | 1 | [ConverseData/WhittakerCoefficient](WhittakerCoefficient.lean) → [LevelFunctionalEquation/ConstantZetaIntegral](../../LevelFunctionalEquation/ConstantZetaIntegral.lean) |
 | Weights | 1 | [ConverseData/PartsOnAndOff](PartsOnAndOff.lean) → [Weights/UnipotentParts](../Weights/UnipotentParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

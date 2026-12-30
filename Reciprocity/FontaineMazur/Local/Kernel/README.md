@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [FontaineMazur/Lo
 
 [Kernel/Defs](Defs.lean) → [Local/Tower](../Tower.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `exists_cover`
 
-~~~lean
-structure Off (f : Pt K → ℝ) : Prop extends IsBump f where
-~~~
+In this directory, [Kernel.Germs](Germs.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $( h : \mathsf{Off} \thinspace f )$
 
-~~~lean
-theorem comap {K' : Type} [Group K'] [SheetGroup K'] {law' : FrobeniusLaw K'} {V' : Places P law'} {Q' : Form K'}
-~~~
+The conclusion is
+
+$$
+\exists \chi , \mathsf{IsTestDivisor} \thinspace \chi \land \mathsf{Off} \thinspace \chi \land \forall x \in \mathsf{tsupport} \thinspace f , \chi \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cover
+    (h : Off f) :
+    ∃ χ, IsTestDivisor χ ∧ Off χ ∧ ∀ x ∈ tsupport f, χ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameDivisors"]
+    m1["Germs"]
+    m2["DepthsOverPrime"]
+    m3["Schwarz"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Kernel.TameDivisors](TameDivisors.lean) · [Kernel.Germs](Germs.lean) · [Kernel.DepthsOverPrime](DepthsOverPrime.lean) · [Kernel.Schwarz](Schwarz.lean) · [ScalarPlaces.Main](../ScalarPlaces/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lipschitz | 2 | [Kernel/Main](Main.lean) → [Lipschitz/Curves](../Lipschitz/Curves.lean) |
 | Tower.lean | 1 | [Kernel/Defs](Defs.lean) → [Local/Tower](../Tower.lean) |
 | Towers | 1 | [Kernel/Main](Main.lean) → [Towers/Measures](../Towers/Measures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DeRhamCoefficients](DeRhamCoefficients.lean), i
 
 [PeriodRings/DeRhamCoefficients](DeRhamCoefficients.lean) → [AdmissibleRepresentations/UnramifiedCrystalline](../AdmissibleRepresentations/UnramifiedCrystalline.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeRhamCoefficients.lean](DeRhamCoefficients.lean#L738) at line 738
+## Statement of `M0_dec`
 
-~~~lean
-theorem hasHT_of_invariant_columns (γ : Γ p) (hH : IsOpen (H : Set (Γ p)))
-~~~
+In this directory, [PeriodRings.AinfCompleteness](AinfCompleteness.lean#L1302) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaxToDeRham.lean](MaxToDeRham.lean#L873) at line 873
+- $( y : \mathsf{M0} \thinspace p \thinspace A )$
 
-~~~lean
-theorem fs : T.FundamentalExactSequenceAllCoeffs p := fun A _ _ hA =>
-~~~
+The conclusion is
+
+$$
+\exists r \thinspace y^{\prime} , y = \mathsf{a0} \thinspace p \thinspace A \thinspace r + \mathsf{T0} \thinspace p \thinspace A \cdot y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M0_dec
+    (y : M0 p A) :
+    ∃ r y', y = a0 p A r + T0 p A * y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateTheorem"]
+    m1["AinfCompleteness"]
+    m2["TiltNorm"]
+    m3["SpecialFibre"]
+    m4["AinfWithCoefficients"]
+    m5["DeRhamCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodRings.TateTheorem](TateTheorem.lean) · [PeriodRings.AinfCompleteness](AinfCompleteness.lean) · [PeriodRings.TiltNorm](TiltNorm.lean) · [PotentialDiagonalisability.SpecialFibre](../PotentialDiagonalisability/SpecialFibre.lean) · [PeriodRings.AinfWithCoefficients](AinfWithCoefficients.lean) · [PeriodRings.DeRhamCoefficients](DeRhamCoefficients.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdmissibleRepresentations | 7 | [PeriodRings/DeRhamCoefficients](DeRhamCoefficients.lean) → [AdmissibleRepresentations/UnramifiedCrystalline](../AdmissibleRepresentations/UnramifiedCrystalline.lean) |
 | PotentialDiagonalisability | 6 | [PeriodRings/AinfWithCoefficients](AinfWithCoefficients.lean) → [PotentialDiagonalisability/Main02](../PotentialDiagonalisability/Main02.lean) |
 | FontaineLaffaille | 3 | [PeriodRings/AinfWithCoefficients](AinfWithCoefficients.lean) → [FontaineLaffaille/LangTheoremOverTilt](../FontaineLaffaille/LangTheoremOverTilt.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

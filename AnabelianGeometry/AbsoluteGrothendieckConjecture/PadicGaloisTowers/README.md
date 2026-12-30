@@ -16,17 +16,49 @@ One exit from this directory is [GaloisAutomorphisms/FiniteExtensionAutomorphism
 
 [GaloisAutomorphisms/FiniteExtensionAutomorphisms](GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean) → [MetabelianRigidity/CyclotomicCharacter](../JacobiSumWeights/MetabelianRigidity/CyclotomicCharacter.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean](GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean#L36) at line 36
+## Statement of `basisImageVectorSet_stab`
 
-~~~lean
-theorem conjugateInducedByInertia_holds (p : ℕ) [Fact p.Prime] : conjugateInducedByInertia p := by
-~~~
+In this subtree, [RankOneLatticeBound.ConjugateVectors](RankOneLatticeBound/ConjugateVectors.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicTower/CyclotomicCharacterSurjective.lean](CyclotomicTower/CyclotomicCharacterSurjective.lean#L29) at line 29
+- $[ \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace p ) \thinspace M ]$
 
-~~~lean
-theorem cyclotomicCharacterSurjectiveMod_of_galoisAut (galK : AbsoluteGrothendieck.PadicGaloisTowers.Gal.galoisAutInducedByInertia p) : cyclotomicCharacterSurjectiveMod p := by
-~~~
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `completedMaxUnramified`, $\mathbf{N3}$ denotes `basisImageVectorSet`.
+
+The conclusion is
+
+$$
+\exists \mathsf{n1} , \forall m , \mathsf{n1} \le m \to \mathbf{N3} \thinspace b \thinspace m = \mathbf{N3} \thinspace b \thinspace \mathsf{n1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basisImageVectorSet_stab
+    [FiniteDimensional (completedMaxUnramified p) M] :
+    ∃ n1, ∀ m, n1 ≤ m → basisImageVectorSet b m = basisImageVectorSet b n1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeBoundUnfolded"]
+    m1["ConjugateVectors"]
+    m2["RankOneLattice<br/>Bound.Lifts"]
+    m3["TateLatticeBound.Lifts"]
+    m4["Cocycles"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankOneLatticeBound.LatticeBoundUnfolded](RankOneLatticeBound/LatticeBoundUnfolded.lean) · [RankOneLatticeBound.ConjugateVectors](RankOneLatticeBound/ConjugateVectors.lean) · [RankOneLatticeBound.Lifts](RankOneLatticeBound/Lifts.lean) · [TateLatticeBound.Lifts](TateLatticeBound/Lifts.lean) · [WeightZero.Cocycles](../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean)
 
 ## Subdirectories
 
@@ -65,5 +97,3 @@ theorem cyclotomicCharacterSurjectiveMod_of_galoisAut (galK : AbsoluteGrothendie
 | AtEveryPrime | 8 | [CyclotomicTowerBound/PadicNormLemmas](CyclotomicTowerBound/PadicNormLemmas.lean) → [CyclotomicTowerBound/PadicNormLemmas](../../AtEveryPrime/AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) |
 | GaussFieldsAbelConverse | 8 | [GaloisAutomorphisms/Main](GaloisAutomorphisms/Main.lean) → [TwistedCohomology/TwistedOperator](../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | GaussPointSenTheory | 6 | [RankOneLeafTheorem/GaloisPreliminaries](RankOneLeafTheorem/GaloisPreliminaries.lean) → [GaussField/RelativelyAlgebraicallyClosed](../GaussPointSenTheory/GaussPointBase/GaussField/RelativelyAlgebraicallyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

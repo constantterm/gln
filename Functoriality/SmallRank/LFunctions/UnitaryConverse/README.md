@@ -16,17 +16,49 @@ One exit from this directory is [SemilocalStatements](SemilocalStatements.lean),
 
 [UnitaryConverse/SemilocalStatements](SemilocalStatements.lean) → [ClassConverseTheorem/CommonSubquotient](../ClassConverseTheorem/CommonSubquotient.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilocalStatements.lean](SemilocalStatements.lean#L573) at line 573
+## Statement of `exists_pure_one`
 
-~~~lean
-theorem UnitaryConverseTheorem.tSpec : UnitaryConverseTheorem.LeviDiscreteSpectrumComponents := fun K _ _ n l f hf h0 => by
-~~~
+In this directory, [UnitaryConverse.SemilocalStatements](SemilocalStatements.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertPlaces.lean](InertPlaces.lean#L401) at line 401
+- $( \mathsf{hP} : \mathsf{LocFam} \thinspace P )$
 
-~~~lean
-theorem kne {b0 : ℝ} (φ : Datum σ0.S n b0) (pk : UnitaryLift.LocalPack m σ0 φ) {ς : ℝ} (hς : b0 + 1 < ς) :
-~~~
+The conclusion is
+
+$$
+\exists W , \mathsf{Pure} \thinspace P \thinspace W \land \mathsf{productOutside} \thinspace W \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pure_one
+    (hP : LocFam P) :
+    ∃ W, Pure P W ∧ productOutside W 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleRing"]
+    m1["SemilocalStatements"]
+    m2["Main"]
+    m3["StrongApproximation"]
+    m4["Northcott"]
+    m5["WhittakerLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlathNumberField.AdeleRing](../../AutomorphicForms/FlathNumberField/AdeleRing.lean) · [UnitaryConverse.SemilocalStatements](SemilocalStatements.lean) · [FlathNumberField.Main](../../AutomorphicForms/FlathNumberField/Main.lean) · [AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [UnitaryConverse.Northcott](Northcott.lean) · [UnitaryConverse.WhittakerLaws](WhittakerLaws.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheorem | 8 | [UnitaryConverse/Minors](Minors.lean) → [ConverseTheorem/Convergence](../ConverseTheorem/Convergence.lean) |
 | ArtinConjecture | 6 | [UnitaryConverse/AveragedIdentity](AveragedIdentity.lean) → [CuspForms/RankinSelbergHypotheses](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CuspForms/RankinSelbergHypotheses.lean) |
 | Reciprocity | 6 | [UnitaryConverse/IrreducibleWhittakerModels](IrreducibleWhittakerModels.lean) → [Twists/HeckeEigenvalues](../../../../Reciprocity/FontaineMazur/Automorphy/Galois/Twists/HeckeEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

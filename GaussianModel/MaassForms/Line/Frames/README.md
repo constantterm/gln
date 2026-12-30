@@ -16,17 +16,47 @@ One exit from this directory is [ExactReduction](ExactReduction.lean), imported 
 
 [Frames/ExactReduction](ExactReduction.lean) → [Theta/Main](../../TwoLegs/Theta/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactReduction.lean](ExactReduction.lean#L164) at line 164
+## Statement of `eval_zeros_ne_zero`
 
-~~~lean
-theorem exists_bridge [Legs.ExactLines] {𝓦 : Wide τ ℚ L} {Λ : SitedUltraproduct 𝒱 (fun _ => L) Ω} (𝒞 : Adic.Completion 𝓦 Λ E) (Q : Quadratic ℓ E) (𝓜 : Wide τ F L)
-~~~
+In this directory, [Frames.LaurentSeries](LaurentSeries.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentSeries.lean](LaurentSeries.lean#L111) at line 111
+- $( h : n \thinspace b = 0 )$
 
-~~~lean
-theorem jets_eq_zero {D i x} : P.jets F D i *ᵥ x = 0 ↔ F.zeros (orders (r i) (σ.N i) D) ∣ P.numerator F i x := by
-~~~
+The conclusion is
+
+$$
+( F . \mathsf{zeros} \thinspace n ) . \mathsf{eval} \thinspace ( F . \mathsf{pos} \thinspace b ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_zeros_ne_zero
+    (h : n b = 0) :
+    (F.zeros n).eval (F.pos b) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Poles"]
+    m1["LaurentSeries"]
+    m2["AdmissibleBasis"]
+    m3["JetEstimates"]
+    m4["LaurentPartialFractions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sites.Poles](../Sites/Poles.lean) · [Frames.LaurentSeries](LaurentSeries.lean) · [Frames.AdmissibleBasis](AdmissibleBasis.lean) · [Frames.JetEstimates](JetEstimates.lean) · [Frames.LaurentPartialFractions](../../../SteinbergRankThree/Line/Frames/LaurentPartialFractions.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonals | 1 | [Frames/Main](Main.lean) → [Diagonals/LineIsCurve](../Diagonals/LineIsCurve.lean) |
 | TwoLegs | 1 | [Frames/ExactReduction](ExactReduction.lean) → [Theta/Main](../../TwoLegs/Theta/Main.lean) |
 | TwoLines | 1 | [Frames/Main](Main.lean) → [TwoLines/NoCommonFunction](../TwoLines/NoCommonFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

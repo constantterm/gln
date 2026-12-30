@@ -16,17 +16,58 @@ One exit from this directory is [MaximalProPExtension](MaximalProPExtension.lean
 
 [KummerTheory/MaximalProPExtension](MaximalProPExtension.lean) → [Layers/FundamentalGroup](../../../ReciprocityLaw/Layers/FundamentalGroup.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaximalProPExtension.lean](MaximalProPExtension.lean#L136) at line 136
+## Statement of `exists_place_intermediateField_comap_eq`
 
-~~~lean
-theorem exists_factor_curveGroup_of_inertia_trivial [IsGalois M Ω] {S : Finset (Place k M)} {F : Type} [Group F] [TopologicalSpace F] [T2Space F]
-~~~
+In this directory, [KummerTheory.PrescribedValues](PrescribedValues.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaImages.lean](InertiaImages.lean#L16) at line 16
+- $( L : \mathbf{N1} \thinspace M \thinspace \Omega )$
 
-~~~lean
-theorem inertia_image_finite_pGroup : Pow_Cut p := by
-~~~
+- $\lbrace V : \mathsf{Place} \thinspace k \thinspace M \rbrace$
+
+- $\lbrace O : \mathbf{N2} \thinspace \Omega \rbrace$
+
+- $( \mathsf{hO} : O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace M \thinspace \Omega ) = V . 1 )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Place} \thinspace k \thinspace L , O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace \Omega ) = P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_intermediateField_comap_eq
+    (L : IntermediateField M Ω)
+    {V : Place k M}
+    {O : ValuationSubring Ω}
+    (hO : O.comap (algebraMap M Ω) = V.1) :
+    ∃ P : Place k L, O.comap (algebraMap L Ω) = P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalGenerators"]
+    m1["PrescribedValues"]
+    m2["OpenSubgroupCharacters"]
+    m3["KummerCharacters"]
+    m4["CuspValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerTheory.CanonicalGenerators](CanonicalGenerators.lean) · [KummerTheory.PrescribedValues](PrescribedValues.lean) · [KummerTheory.OpenSubgroupCharacters](OpenSubgroupCharacters.lean) · [KummerTheory.KummerCharacters](KummerCharacters.lean) · [KummerTheory.CuspValues](CuspValues.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 5 | [KummerTheory/CanonicalGenerators](CanonicalGenerators.lean) → [SurfaceGroupStructure/CanonicalGeneratorsExistence](../../CurveGroupPresentation/SurfaceGroupStructure/CanonicalGeneratorsExistence.lean) |
 | ProfiniteSurfaceGroup | 5 | [KummerTheory/OpenSubgroupCharacters](OpenSubgroupCharacters.lean) → [ProPQuotientSignature/OpenSubgroupCusps](../../ProfiniteSurfaceGroup/ProPQuotientSignature/OpenSubgroupCusps.lean) |
 | LevelComparison | 4 | [KummerTheory/CyclicInertia](CyclicInertia.lean) → [MaximalProPQuotient/PlaceStabiliserProcyclic](../../LevelComparison/MaximalProPQuotient/PlaceStabiliserProcyclic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

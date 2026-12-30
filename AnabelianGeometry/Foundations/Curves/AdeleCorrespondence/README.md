@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [AdeleCorrespondence/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `adelePairing_zero_left`
 
-~~~lean
-theorem adeleCorrespondence_of_localEquations (hLeR : LocalEquationAuxiliaryC) (hRs : ResidueStatement) (hVx : LocalEquationAuxiliaryA) : SrB :=
-~~~
+In this directory, [AdeleCorrespondence.Existence](Existence.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PairingIndependence.lean](PairingIndependence.lean#L43) at line 43
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem adelePairing_add_left (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {C : Cv K Ω} (hC : C.IsCurveModel) (Δ : CoordinateDerivation₂ C)
-~~~
+$$
+( \Delta : \mathbf{N1}_{2} \thinspace C )
+$$
+
+- $( h : C . F )$
+
+Here $\mathbf{N1}$ denotes `CoordinateDerivation`.
+
+The conclusion is
+
+$$
+\Delta . \mathsf{pr} \thinspace 0 \thinspace h = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adelePairing_zero_left
+    {C : Cv K Ω}
+    (Δ : CoordinateDerivation₂ C)
+    (h : C.F) :
+    Δ.pr 0 h = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualBasis"]
+    m1["Existence"]
+    m2["Main"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AdeleCorrespondence.DualBasis](DualBasis.lean) · [AdeleCorrespondence.Existence](Existence.lean) · [AdeleCorrespondence.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CorrespondenceAdditivity | 2 | [AdeleCorrespondence/PairingIndependence](PairingIndependence.lean) → [CorrespondenceAdditivity/AdelesStatement](../CorrespondenceAdditivity/AdelesStatement.lean) |
 | ResiduePairingSpecialization | 2 | [AdeleCorrespondence/FromParts](FromParts.lean) → [ResiduePairingSpecialization/Corollaries](../ResiduePairingSpecialization/Corollaries.lean) |
 | Assembly | 1 | [AdeleCorrespondence/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

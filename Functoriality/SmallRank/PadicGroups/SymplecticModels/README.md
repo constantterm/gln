@@ -16,17 +16,48 @@ One exit from this directory is [MirabolicDescent](MirabolicDescent.lean), impor
 
 [SymplecticModels/MirabolicDescent](MirabolicDescent.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MirabolicDescent.lean](MirabolicDescent.lean#L175) at line 175
+## Statement of `mem_cj_iff₂`
 
-~~~lean
-theorem res2_top {ρ : Representation ℂ (GG (k + 1) v) V} {π : Representation ℂ (Sp (k + 1) (Fv F v)) V'}
-~~~
+In this directory, [SymplecticModels.CompactOpenIndices](CompactOpenIndices.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactOpenIndices.lean](CompactOpenIndices.lean#L304) at line 304
+- $\lbrace g \thinspace x : G \rbrace$
 
-~~~lean
-theorem exists_isStandardSection {J : Subgroup G} {y} (h : IsFixedByInter E J y) : ∃ f, IsStandardSection E J y f ∧ (∀ (p : P) g, f (p * g) = E p (f g)) ∧
-~~~
+- $\lbrace J : \mathsf{Subgroup} \thinspace G \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cj} \thinspace g \thinspace J \leftrightarrow g^{-1} \cdot x \cdot g \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cj_iff₂
+    {g x : G}
+    {J : Subgroup G} :
+    x ∈ cj g J ↔ g⁻¹ * x * g ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixGroups"]
+    m1["CompactOpenIndices"]
+    m2["FourierJacobiUniqueness"]
+    m3["CompactInduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdelicGroups.MatrixGroups](../../Adeles/AdelicGroups/MatrixGroups.lean) · [SymplecticModels.CompactOpenIndices](CompactOpenIndices.lean) · [AnalyticHypotheses.FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) · [UnitaryUniqueness.CompactInduction](../UnitaryUniqueness/CompactInduction.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitaryUniqueness | 3 | [SymplecticModels/CompactOpenIndices](CompactOpenIndices.lean) → [UnitaryUniqueness/CompactInduction](../UnitaryUniqueness/CompactInduction.lean) |
 | Assembly | 2 | [SymplecticModels/CompactOpenIndices](CompactOpenIndices.lean) → [AnalyticHypotheses/FourierJacobiUniqueness](../../Assembly/AnalyticHypotheses/FourierJacobiUniqueness.lean) |
 | AutomorphicForms | 1 | [SymplecticModels/LeviGelfandKazhdan](LeviGelfandKazhdan.lean) → [SymplecticTransfer/WhittakerHeredity](../../AutomorphicForms/SymplecticTransfer/WhittakerHeredity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

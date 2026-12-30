@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [DeterminantSquareRoot/Main](Main.lean) → [FunctionalEquation/Part03](../../Assembly/FunctionalEquation/Part03.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `functionalEquationOfRepresentation_of_artin_of_gaussSum`
 
-~~~lean
-theorem determinantSqrtExists_holds : DeterminantSqrtExists := by
-~~~
+In a related module on the import path, [FunctionalEquation.Part03](../../Assembly/FunctionalEquation/Part03.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L49) at line 49
+- $( \mathsf{h1} : \mathbf{N1} )$
 
-~~~lean
-theorem continuous_algHom_det_rep {l : ℕ} [Fact l.Prime] {C E : Type} [Field C] [Field E] [Algebra ℚ_[l] E]
-~~~
+- $( \mathsf{hArt} : \mathbf{N2} )$
+
+- $( \mathsf{h3} : \mathbf{N3} )$
+
+- $( \mathsf{hGG} : \mathbf{N4} )$
+
+Here $\mathbf{N1}$ denotes `TwistedLFunctionPolynomial`, $\mathbf{N2}$ denotes `ArtinInducedLFunctionRoots`, $\mathbf{N3}$ denotes `RootProductEqEpsilonSq`, $\mathbf{N4}$ denotes `GaussSumInverseCharacterProduct`, $\mathbf{N5}$ denotes `FunctionalEquationOfRepresentation`.
+
+The conclusion is
+
+$$
+\mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionalEquationOfRepresentation_of_artin_of_gaussSum
+    (h1 : TwistedLFunctionPolynomial)
+    (hArt : ArtinInducedLFunctionRoots)
+    (h3 : RootProductEqEpsilonSq)
+    (hGG : GaussSumInverseCharacterProduct) :
+    FunctionalEquationOfRepresentation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part03"]
+    m2["Continuity"]
+    m3["Part02"]
+    m4["Tau"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[DeterminantSquareRoot.Main](Main.lean) · [FunctionalEquation.Part03](../../Assembly/FunctionalEquation/Part03.lean) · [DeterminantSquareRoot.Continuity](Continuity.lean) · [FunctionalEquation.Part02](../../Assembly/FunctionalEquation/Part02.lean) · [FunctionalEquation.Tau](../../LFunctions/FunctionalEquation/Tau.lean) · [FunctionalEquation.Part04](../../Assembly/FunctionalEquation/Part04.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFields | 2 | [DeterminantSquareRoot/NormBound](NormBound.lean) → [SquareRoots/Main](../../LocalFields/SquareRoots/Main.lean) |
 | Assembly | 1 | [DeterminantSquareRoot/Main](Main.lean) → [FunctionalEquation/Part03](../../Assembly/FunctionalEquation/Part03.lean) |
 | LFunctions | 1 | [DeterminantSquareRoot/Continuity](Continuity.lean) → [PoleChebotarev/ContinuityConstants](../../LFunctions/PoleChebotarev/ContinuityConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

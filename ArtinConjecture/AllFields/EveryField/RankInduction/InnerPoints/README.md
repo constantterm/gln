@@ -16,17 +16,45 @@ One exit from this directory is [TraceRigidity](TraceRigidity.lean), imported by
 
 [InnerPoints/TraceRigidity](TraceRigidity.lean) → [RankInduction/InnerPoints](../InnerPoints.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TraceRigidity.lean](TraceRigidity.lean#L111) at line 111
+## Statement of `fs_apply`
 
-~~~lean
-theorem charpoly_const {B : Type} [CommRing B] [IsDomain B] [CharZero B] [Algebra O B] {f : 𝒰 O D.K n →ₐ[O] B} {S} (l : sols O n S ≤ RingHom.ker f)
-~~~
+In this directory, [InnerPoints.RigidFlags](RigidFlags.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlaggedVectors.lean](FlaggedVectors.lean#L83) at line 83
+- $( i \thinspace j )$
 
-~~~lean
-theorem exists_flagged_tangent_vector {wt : WildPrime D.K → ℕ → Option ℤ} (l : Cond.all O n { wt } S ≤ Y) [IsDomain B] [IsCNL B] [Algebra O B] (f : 𝒰 O D.K n →ₐ[O] B) [IsLocalHom f]
-~~~
+The conclusion is
+
+$$
+\mathsf{fs} \thinspace a \thinspace i \thinspace j = ( a \thinspace i \thinspace j ) . \mathsf{fst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fs_apply
+    (i j) :
+    fs a i j = (a i j).fst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularAlgebra"]
+    m1["RigidFlags"]
+    m2["Basic"]
+    m3["LocalConditions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaloisPoints.TriangularAlgebra](../../../GaloisPoints/TriangularAlgebra.lean) · [InnerPoints.RigidFlags](RigidFlags.lean) · [InnerPoints.Basic](Basic.lean) · [Dimension.LocalConditions](../../PatchedComplexes/AutomorphicLocus/Dimension/LocalConditions.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 2 | [InnerPoints/RigidFlags](RigidFlags.lean) → [Dimension/LocalConditions](../../PatchedComplexes/AutomorphicLocus/Dimension/LocalConditions.lean) |
 | AllFieldsProofs | 1 | [InnerPoints/InvariantTraces](InvariantTraces.lean) → [AuxiliaryPrimes/UniformChoice](../../../../AllFieldsProofs/RankInduction/AuxiliaryPrimes/UniformChoice.lean) |
 | MainConjecture | 1 | [InnerPoints/Basic](Basic.lean) → [Edge/Unit](../../MainConjecture/Propagation/Edge/Unit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

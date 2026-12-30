@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [BaseChange/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `nthRoots_one_eq_singleton₂`
 
-~~~lean
-theorem main : InductionPlaceByPlaceComparison → CMQuadraticCharacterExists → ExistsCMCharacterOfWeights → TwistedFormSatakeParameters → ArchimedeanListsOfTwist → ShiftedMultisetSeparation → Archimedean…
-~~~
+In a related module on the import path, [QuadraticInduction.InducedRestriction](../QuadraticInduction/InducedRestriction.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsobaricConcatenation.lean](IsobaricConcatenation.lean#L95) at line 95
+- $( a : \mathbb{C} )$
 
-~~~lean
-theorem cat_sat (r : ℕ) (Y : Fin r → RealIsobaricSum F) (v : Pl F) (c : Fin r → Multiset ℂ) (h : ∀ i, (Y i).HasIsobaricSatakeParameters v (c i)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Polynomial} . \mathsf{nthRoots} \thinspace 1 \thinspace a = \lbrace a \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nthRoots_one_eq_singleton₂
+    (a : ℂ) :
+    Polynomial.nthRoots 1 a = {a}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricConcatenation"]
+    m1["InducedRestriction"]
+    m2["UnitaryWeakLifts"]
+    m3["Statement"]
+    m4["SatakeParameters"]
+    m5["InducedTrivialSystem"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[BaseChange.IsobaricConcatenation](IsobaricConcatenation.lean) · [QuadraticInduction.InducedRestriction](../QuadraticInduction/InducedRestriction.lean) · [ArchimedeanParameters.UnitaryWeakLifts](../../../ArchimedeanParameters/UnitaryWeakLifts.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [BaseChange.SatakeParameters](SatakeParameters.lean) · [QuadraticCharacter.InducedTrivialSystem](../QuadraticCharacter/InducedTrivialSystem.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuadraticCharacter | 1 | [BaseChange/IsobaricConcatenation](IsobaricConcatenation.lean) → [QuadraticCharacter/InducedTrivialSystem](../QuadraticCharacter/InducedTrivialSystem.lean) |
 | QuadraticInduction | 1 | [BaseChange/IsobaricConcatenation](IsobaricConcatenation.lean) → [QuadraticInduction/InducedRestriction](../QuadraticInduction/InducedRestriction.lean) |
 | TemperedLift | 1 | [BaseChange/IsobaricConcatenation](IsobaricConcatenation.lean) → [TemperedLift/UnitaryShift](../TemperedLift/UnitaryShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

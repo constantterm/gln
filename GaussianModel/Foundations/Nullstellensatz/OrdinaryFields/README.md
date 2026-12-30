@@ -16,17 +16,45 @@ One exit from this directory is [ClassicalGaloisGroup](ClassicalGaloisGroup.lean
 
 [OrdinaryFields/ClassicalGaloisGroup](ClassicalGaloisGroup.lean) → [Nullstellensatz/Corollaries](../Corollaries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassicalGaloisGroup.lean](ClassicalGaloisGroup.lean#L79) at line 79
+## Statement of `mem_numbers`
 
-~~~lean
-theorem ordinaryGalois : OrdinaryGalois := by
-~~~
+In this directory, [OrdinaryFields.Numbers](Numbers.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generation.lean](Generation.lean#L168) at line 168
+- $\lbrace a : \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-theorem IsDense.separablyClosed [IsSepClosed F] (d : IsDense e) : SeparablyClosed K := fun E g ι _ X => by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{numbers} \thinspace L \leftrightarrow \mathsf{On} \thinspace \varnothing \thinspace a . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_numbers
+    {a : Op L} :
+    a ∈ numbers L ↔ On ∅ a.graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Numbers"]
+    m2["Basic"]
+    m3["Generation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.Main](../../Galois/Main.lean) · [OrdinaryFields.Numbers](Numbers.lean) · [OperatorCorrespondence.Basic](../../Laurent/OperatorCorrespondence/Basic.lean) · [OrdinaryFields.Generation](Generation.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Corollaries.lean | 1 | [OrdinaryFields/ClassicalGaloisGroup](ClassicalGaloisGroup.lean) → [Nullstellensatz/Corollaries](../Corollaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

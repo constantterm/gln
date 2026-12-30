@@ -16,17 +16,52 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [Weight/Approximation](Approximation.lean) → [Stokes/JoiningAffinoidNetwork](../../FilledFibre/Stokes/JoiningAffinoidNetwork.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L219) at line 219
+## Statement of `exists_negPower_between`
 
-~~~lean
-theorem IsPeriod.exists_rooted (h : IsPeriod U w) (s : Steady U) (p : Above U w) {η : ℝ} (e : 0 < η) : ∃ v, Rooted U v ∧ ∀ z ∈ U, w z ≤ v z ∧ pw η * v z ≤ w z := by
-~~~
+In this directory, [Weight.Approximation](Approximation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L56) at line 56
+$$
+\lbrace a \thinspace b : \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-@[simp] theorem nnnorm_scalar (q) : ‖scalar q‖₊ = pw q := (exists_scalar q).choose_spec
-~~~
+- $( h : a \lt b )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , a \lt \mathsf{pw} \thinspace q \land \mathsf{pw} \thinspace q \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_negPower_between
+    {a b : ℝ≥0}
+    (h : a < b) :
+    ∃ q : ℚ, a < pw q ∧ pw q < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodWeightReadings"]
+    m1["Approximation"]
+    m2["InadmissibleCodimension"]
+    m3["JoiningAffinoidNetwork"]
+    m4["IncidenceFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Weight.GoodWeightReadings](GoodWeightReadings.lean) · [Weight.Approximation](Approximation.lean) · [Weight.InadmissibleCodimension](InadmissibleCodimension.lean) · [Stokes.JoiningAffinoidNetwork](../../FilledFibre/Stokes/JoiningAffinoidNetwork.lean) · [Points.IncidenceFunctions](../../HodgeMetric/Points/IncidenceFunctions.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lists | 5 | [Weight/VertexCoordinates](VertexCoordinates.lean) → [Lists/GridBarrier](../Lists/GridBarrier.lean) |
 | Hartogs | 4 | [Weight/CutoffIdeal](CutoffIdeal.lean) → [Hartogs/ZoneEdges](../Hartogs/ZoneEdges.lean) |
 | Canonical | 1 | [Weight/LinearForms](LinearForms.lean) → [Tubes/DiagonalCongruence](../../Canonical/Atoms/Tubes/DiagonalCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [AdjoinRoot](AdjoinRoot.lean), imported by [Defo
 
 [AdjoiningFrobeniusRoot/AdjoinRoot](AdjoinRoot.lean) → [AuxiliaryField/Root](../../DeformationComponents/AuxiliaryField/Root.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjoinRoot.lean](AdjoinRoot.lean#L100) at line 100
+## Statement of `IsExt.down`
 
-~~~lean
-theorem IsQuot.geo (q : IsQuot X Z ι θ P) (hm : P.Monic) (geo : GeomIrr X)
-~~~
+In this directory, [AdjoiningFrobeniusRoot.ScalarExtension](ScalarExtension.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootIndependence.lean](RootIndependence.lean#L19) at line 19
+- $( h : \mathsf{IsExt} \thinspace X \thinspace X^{\prime} \thinspace j )$
 
-~~~lean
-theorem roots_unique {n : ℕ} (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] {V : 𝒦.fixingSubgroup → Mat n (PadicAlgCl p)}
-~~~
+- $( b^{\prime} : X^{\prime} . \mathsf{Pt} )$
+
+The conclusion is
+
+$$
+\exists b : X . \mathsf{Pt} , b^{\prime} . f . \mathsf{comp} \thinspace j = b . f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsExt.down
+    (h : IsExt X X' j)
+    (b' : X'.Pt) :
+    ∃ b : X.Pt, b'.f.comp j = b.f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["ScalarExtension"]
+    m2["Families"]
+    m3["AdjoinRoot"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [AdjoiningFrobeniusRoot.ScalarExtension](ScalarExtension.lean) · [Statements.Families](../../DeformationComponents/Statements/Families.lean) · [AdjoiningFrobeniusRoot.AdjoinRoot](AdjoinRoot.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [AdjoiningFrobeniusRoot/AdjoinRoot](AdjoinRoot.lean) → [AuxiliaryField/Root](../../DeformationComponents/AuxiliaryField/Root.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

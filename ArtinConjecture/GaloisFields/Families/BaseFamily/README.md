@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [BaseFamily/Existence](Existence.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L128) at line 128
+## Statement of `exists_open`
 
-~~~lean
-theorem ArtinGalois.ZV.baseFamilyExists_holds : ArtinGalois.ZV.SliceBaseFamilyOfHypotheses := by
-~~~
+In this directory, [BaseFamily.FiniteOrderNorms](FiniteOrderNorms.lean#L76) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseExists.lean](BaseExists.lean#L48) at line 48
+The conclusion is
 
-~~~lean
-theorem base_ex : Nonempty ArtinGalois.Fam.Base := by
-~~~
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace G , \forall g \in U , f \thinspace ( \mathsf{of} \thinspace A \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open :
+    ∃ U : OpenSubgroup G, ∀ g ∈ U, f (of A g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteOrderNorms"]
+    m2["Main"]
+    m3["FiniteOrderCharacters"]
+    m4["SlicePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BaseFamily.FiniteOrderNorms](FiniteOrderNorms.lean) · [CoefficientRings.Main](../../LocalFields/CoefficientRings/Main.lean) · [CompletedUltrapower.FiniteOrderCharacters](../CompletedUltrapower/FiniteOrderCharacters.lean) · [BaseFamily.SlicePoints](SlicePoints.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [BaseFamily/BaseExists](BaseExists.lean) → [EulerPolynomials/BaseChange](../../LFunctions/EulerPolynomials/BaseChange.lean) |
 | SolubleLayers | 1 | [BaseFamily/Existence](Existence.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

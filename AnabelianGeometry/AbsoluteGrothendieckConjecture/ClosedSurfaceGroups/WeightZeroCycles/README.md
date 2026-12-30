@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightZeroCycles/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `apply_eq_add_beta_PP`
 
-~~~lean
-theorem weightZeroCycleConstantClass_of_eigensections (h1 : SurfaceGroupEigensections p) (h2 : MinorLogDerivIndependent p) : WeightZeroCycleConstantClass₂ p := by
-~~~
+In this directory, [WeightZeroCycles.ClassHomomorphism](ClassHomomorphism.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassHomomorphism.lean](ClassHomomorphism.lean#L92) at line 92
+- $\lbrace g \thinspace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem PP_coord_isHom {g h : ℕ} (G : GaussField₂ p g) (β : (Fin h → ℤ_[p]) → G.CC) (hinj : Function.Injective β)
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( \beta : ( \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) \to G . \mathsf{CC} )$
+
+- $( x : G . \mathsf{CC} )$
+
+- $( \sigma : G . \mathsf{De} )$
+
+- $( h : \mathsf{Eqv} \thinspace \beta \thinspace x \thinspace ( \sigma . 1 \thinspace x ) )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\sigma . 1 \thinspace x = x + \beta \thinspace ( G . \mathsf{PP} \thinspace \beta \thinspace x \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_add_beta_PP
+    {g h : ℕ}
+    (G : GaussField₂ p g)
+    (β : (Fin h → ℤ_[p]) → G.CC)
+    (x : G.CC)
+    (σ : G.De)
+    (h : Eqv β x (σ.1 x)) :
+    σ.1 x = x + β (G.PP β x σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatConnection.Main"]
+    m1["ClassHomomorphism"]
+    m2["WeightZeroCycles.Main"]
+    m3["TowerAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FlatConnection.Main](../FlatConnection/Main.lean) · [WeightZeroCycles.ClassHomomorphism](ClassHomomorphism.lean) · [WeightZeroCycles.Main](Main.lean) · [ClosedSurfaceGroups.TowerAssembly](../TowerAssembly.lean)
 
 ## Files here
 
@@ -52,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerAssembly.lean | 1 | [WeightZeroCycles/Main](Main.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

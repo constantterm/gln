@@ -16,17 +16,47 @@ One exit from this directory is [CharpolyFrobenius](CharpolyFrobenius.lean), imp
 
 [WeierstrassTateModule/CharpolyFrobenius](CharpolyFrobenius.lean) → [TateModule/WeierstrassFrobeniusCharacteristicPolynomial](../../Theorems/EllipticCurves/TateModule/WeierstrassFrobeniusCharacteristicPolynomial.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharpolyFrobenius.lean](CharpolyFrobenius.lean#L53) at line 53
+## Statement of `algebraMap_intLocalization_apply`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [WeierstrassTateModule.UnramifiedAtGoodPrime](UnramifiedAtGoodPrime.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedAtGoodPrime.lean](UnramifiedAtGoodPrime.lean#L133) at line 133
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem solution (W : WeierstrassCurve ℤ) (p : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace ( \mathsf{Zq} \thinspace q ) \thinspace \mathbb{Q} \thinspace ( \mathsf{algebraMap} \thinspace \mathbb{Z} \thinspace ( \mathsf{Zq} \thinspace q ) \thinspace z ) = \mathsf{algebraMap} \thinspace \mathbb{Z} \thinspace \mathbb{Q} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_intLocalization_apply
+    (z : ℤ) :
+    algebraMap (Zq q) ℚ (algebraMap ℤ (Zq q) z) = algebraMap ℤ ℚ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["UnramifiedAtGoodPrime"]
+    m2["TateModule"]
+    m3["Modularity"]
+    m4["WeierstrassUnramified<br/>AtGoodPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [WeierstrassTateModule.UnramifiedAtGoodPrime](UnramifiedAtGoodPrime.lean) · [EllipticCurve.TateModule](../../Definitions/EllipticCurve/TateModule.lean) · [FreyCurve.Modularity](../../Definitions/FreyCurve/Modularity.lean) · [TateModule.WeierstrassUnramifiedAtGoodPrimes](../../Theorems/EllipticCurves/TateModule/WeierstrassUnramifiedAtGoodPrimes.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 4 | [WeierstrassTateModule/CharpolyFrobenius](CharpolyFrobenius.lean) → [TateModule/WeierstrassFrobeniusCharacteristicPolynomial](../../Theorems/EllipticCurves/TateModule/WeierstrassFrobeniusCharacteristicPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

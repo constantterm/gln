@@ -16,17 +16,48 @@ One exit from this directory is [LastOrbitEmptyBlock](LastOrbitEmptyBlock.lean),
 
 [SplitSectionStep/LastOrbitEmptyBlock](LastOrbitEmptyBlock.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LastOrbitEmptyBlock.lean](LastOrbitEmptyBlock.lean#L33) at line 33
+## Statement of `v1_eq`
 
-~~~lean
-theorem splitFactoredLastOrbitAllFields_holds : ArtinGalois.EllipticWhittakerLocal.SplitFactoredLastOrbitAllFields := by
-~~~
+In this directory, [SplitSectionStep.HeightDependence](HeightDependence.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( x : \mathsf{PP} \thinspace r \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitFibrewiseChangeAllFields_holds : ArtinGalois.EllipticWhittakerLocal.SplitFibrewiseChangeAllFields := by
-~~~
+- $( c : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{v1} \thinspace n \thinspace r \thinspace j \thinspace x \thinspace a \thinspace c = \mathsf{v1} \thinspace n \thinspace r \thinspace j \thinspace x \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v1_eq
+    (x : PP r K)
+    (c : ℕ) :
+    v1 n r j x a c = v1 n r j x b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearIncrements"]
+    m1["HeightDependence"]
+    m2["CoordinateExchange"]
+    m3["FirstEntrywiseIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SplitSectionStep.ShearIncrements](ShearIncrements.lean) · [SplitSectionStep.HeightDependence](HeightDependence.lean) · [SplitSectionStep.CoordinateExchange](CoordinateExchange.lean) · [SplitSectionChange.FirstEntrywiseIdentity](../SplitSectionChange/FirstEntrywiseIdentity.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [SplitSectionStep/LastOrbitEmptyBlock](LastOrbitEmptyBlock.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | SplitSectionChange | 2 | [SplitSectionStep/MatrixCoordinates](MatrixCoordinates.lean) → [SplitSectionChange/SectionEntries](../SplitSectionChange/SectionEntries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

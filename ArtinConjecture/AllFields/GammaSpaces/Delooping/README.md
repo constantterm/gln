@@ -16,17 +16,45 @@ One exit from this directory is [StableRange](StableRange.lean), imported by [Ga
 
 [Delooping/StableRange](StableRange.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableRange.lean](StableRange.lean#L52) at line 52
+## Statement of `copower_inclusion_apply`
 
-~~~lean
-theorem exists_stableRangeL : ∃ σ : reducedChains R ⟶ ch R, (∀ X : GSp, (∀ n, StableRange.Lin (X.obj n)) → QuasiIso (σ.app X)) ∧
-~~~
+In this directory, [Delooping.Defs](Defs.lean#L23) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphereDefs.lean](SphereDefs.lean#L45) at line 45
+- $( x : \mathsf{cop} \thinspace A \thinspace K )$
 
-~~~lean
-lemma toDeloopSphere_naturality (N : ℕ) (hX : Reduced X) (hY : Reduced Y) (f : X ⟶ Y) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{cin} \thinspace A \thinspace K \thinspace x . 1 . 1 ) . \mathsf{fn} \thinspace x . 2 = \mathsf{some} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma copower_inclusion_apply
+    (x : cop A K) :
+    (cin A K x.1.1).fn x.2 = some x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["Defs"]
+    m2["Cone"]
+    m3["ExtIsomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Foundations.Operations](../Foundations/Operations.lean) · [Delooping.Defs](Defs.lean) · [StableRange.Cone](../StableRange/Cone.lean) · [CellAttachment.ExtIsomorphisms](../CellAttachment/ExtIsomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableRange | 4 | [Delooping/SphereDefs](SphereDefs.lean) → [StableRange/Stabilization](../StableRange/Stabilization.lean) |
 | CellAttachment | 3 | [Delooping/StableRange](StableRange.lean) → [CellAttachment/StableRange](../CellAttachment/StableRange.lean) |
 | Equivariant | 1 | [Delooping/StableRange](StableRange.lean) → [Equivariant/Trace](../Equivariant/Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

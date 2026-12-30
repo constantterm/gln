@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [InfiniteGeom
 
 [Tower/Lemmas](Lemmas.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L23) at line 23
+## Statement of `exists_eq_aeval_of_isCoprime`
 
-~~~lean
-theorem hs_of (fr : AffineActionFrame) (ro : RootsMapOntoRoots) (tx : RootTowerProperties) : HS := by
-~~~
+In this directory, [Tower.FixedVectors](FixedVectors.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $\lbrace P \thinspace Q : F [ X ] \rbrace$
 
-~~~lean
-theorem rootTowerProperties_of_weightCounting (fr : AffineActionFrame) (ro : RootsMapOntoRoots) (gr : FixingNormalSubgroupKillsImage) (ct : WeightCountingStatement) : RootTowerProperties := by
-~~~
+- $( h : \mathsf{IsCoprime} \thinspace P \thinspace Q )$
+
+- $\lbrace a : H \rbrace$
+
+- $( z : \mathsf{aeval} \thinspace S \thinspace Q \thinspace a = 0 )$
+
+The conclusion is
+
+$$
+\exists a^{\prime} , a = \mathsf{aeval} \thinspace S \thinspace P \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_aeval_of_isCoprime
+    {P Q : F[X]}
+    (h : IsCoprime P Q)
+    {a : H}
+    (z : aeval S Q a = 0) :
+    ∃ a', a = aeval S P a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectors"]
+    m1["NormalSubgroups"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Tower.FixedVectors](FixedVectors.lean) · [Tower.NormalSubgroups](NormalSubgroups.lean) · [Tower.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Preliminaries.lean | 4 | [Tower/Lemmas](Lemmas.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [RankLift](RankLift.lean), imported by [NearShea
 
 [Gluing/RankLift](RankLift.lean) → [FieldExtension/NearlyExactLift](../../MainTheorem/NearSheaf/FieldExtension/NearlyExactLift.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankLift.lean](RankLift.lean#L142) at line 142
+## Statement of `le_len`
 
-~~~lean
-theorem rk_le_of_above (near : σ.Turns σ'.toSlicing id η) (pos : 0 ≤ η) (small : |φ - θ| + η ≤ π) (l : θ - π / 2 ≤ α - η) {c : ℝ} (c0 : 0 ≤ c)
-~~~
+In this directory, [Gluing.ExactFunctors](ExactFunctors.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HallVariants.lean](HallVariants.lean#L77) at line 77
+- $( X : \mathsf{Tri} \thinspace \Phi \thinspace \Phi^{\prime} )$
 
-~~~lean
-theorem hall_near (E : J → Affine R ι) (P : K → Affine R ι) (pos : 0 < ε) : ∃ δ > 0, ∀ (C : Type u) [Category.{v} C] [Abelian C] [SemiLength C] (X : C)
-~~~
+The conclusion is
+
+$$
+\mathsf{nu} \thinspace \Phi \thinspace \Phi^{\prime} \thinspace X \le \mathsf{len} \thinspace ( ( H ) . \mathsf{obj} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_len
+    (X : Tri Φ Φ') :
+    nu Φ Φ' X ≤ len ((H).obj X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommaCategory"]
+    m1["ExactFunctors"]
+    m2["Defs"]
+    m3["SplitCategories"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Gluing.CommaCategory](CommaCategory.lean) · [Gluing.ExactFunctors](ExactFunctors.lean) · [Gluing.Defs](Defs.lean) · [Spaces.SplitCategories](../../../Ramanujan/Field/Spaces/SplitCategories.lean) · [Gluing.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 4 | [Gluing/SelfGluing](SelfGluing.lean) → [Rank/GenericOperator](../../../Cohomology/Rank/GenericOperator.lean) |
 | Angles | 2 | [Gluing/RingActions](RingActions.lean) → [Angles/Pencil](../Angles/Pencil.lean) |
 | Arakelov | 1 | [Gluing/Main](Main.lean) → [Existence/WildFieldSplitting](../../../Arakelov/ThetaMultipliers/Existence/WildFieldSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

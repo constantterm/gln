@@ -16,11 +16,44 @@ One exit from this directory is [CharacterTheory](CharacterTheory.lean), importe
 
 [NormCharacters/CharacterTheory](CharacterTheory.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterTheory.lean](CharacterTheory.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : Rq.St_leg → Rq.St_dir → NumberFieldPlaces.St_chrT := fun a b F _ _ =>
-~~~
+In this directory, [NormCharacters.CharacterTheory](CharacterTheory.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `St_leg`, $\mathbf{N2}$ denotes `St_dir`, $\mathbf{N3}$ denotes `NumberFieldPlaces`, $\mathbf{N4}$ denotes `St_chrT`.
+
+The conclusion is
+
+$$
+\mathsf{Rq} . \mathbf{N1} \to \mathsf{Rq} . \mathbf{N2} \to \mathbf{N3} . \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    Rq.St_leg → Rq.St_dir → NumberFieldPlaces.St_chrT
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["CharacterTheory"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Group01.Part01](../../Group01/Part01.lean) · [NormCharacters.CharacterTheory](CharacterTheory.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [NormCharacters/CharacterTheory](CharacterTheory.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

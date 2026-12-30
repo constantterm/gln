@@ -16,17 +16,67 @@ One exit from this directory is [CharacterLemma](CharacterLemma.lean), imported 
 
 [AlgebraicCharacterExistence/CharacterLemma](CharacterLemma.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterLemma.lean](CharacterLemma.lean#L10) at line 10
+## Statement of `zeta_notin`
 
-~~~lean
-theorem ArtinGalois.BNodes14.characterExistsOfAlgebraic_holds : ArtinGalois.BNodes14.CharacterExistsOfAlgebraic := by
-~~~
+In this directory, [AlgebraicCharacterExistence.AuxiliaryPlace](AuxiliaryPlace.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( K : \mathsf{Fld} )$
 
-~~~lean
-theorem ArtinGalois.BNodes14.algEx_holds : ArtinGalois.BNodes14.AlgEx := by
-~~~
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hp3} : 3 \le p )$
+
+- $( \mathsf{hu} : \mathsf{UnrIn} \thinspace K \thinspace p )$
+
+- $( \zeta : \mathsf{Qb} )$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\zeta \notin K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeta_notin
+    (K : Fld)
+    (p : ℕ)
+    [Fact p.Prime]
+    (hp3 : 3 ≤ p)
+    (hu : UnrIn K p)
+    (ζ : Qb)
+    (hζ : IsPrimitiveRoot ζ p) :
+    ζ ∉ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AuxiliaryPlace"]
+    m2["MemLp"]
+    m3["InertiaLifting"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicCharacterExistence.Defs](Defs.lean) · [AlgebraicCharacterExistence.AuxiliaryPlace](AuxiliaryPlace.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [AlgebraicCharacterExistence.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [AlgebraicCharacterExistence/CharacterLemma](CharacterLemma.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

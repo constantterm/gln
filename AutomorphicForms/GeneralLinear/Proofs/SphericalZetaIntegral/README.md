@@ -16,17 +16,45 @@ One exit from this directory is [CompleteHomogeneous](CompleteHomogeneous.lean),
 
 [SphericalZetaIntegral/CompleteHomogeneous](CompleteHomogeneous.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteHomogeneous.lean](CompleteHomogeneous.lean#L63) at line 63
+## Statement of `hZ_zero_eq_one`
 
-~~~lean
-theorem main : CompleteSymmetricPowerSeries := by
-~~~
+In this directory, [SphericalZetaIntegral.CompleteHomogeneousRecursion](CompleteHomogeneousRecursion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation/Main.lean](Evaluation/Main.lean#L10) at line 10
+- $( b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : EigenvectorFromZeros.AdelicBasicFactsHold → GodementJacquet.St_lcF2 → GodementJacquet.ZetaIntegrandIntegrable → GodementJacquet.FinitePlaceAdelicEmbedding → CompleteSymmetricPowerSeries →…
-~~~
+The conclusion is
+
+$$
+\mathsf{hZ} \thinspace b \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hZ_zero_eq_one
+    (b : Multiset ℂ) :
+    hZ b 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobiTrudi"]
+    m1["CompleteHomogeneous<br/>Recursion"]
+    m2["TamagawaSum"]
+    m3["HeckeSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EigenvectorFromZeros.JacobiTrudi](../../EigenvectorFromZeros/JacobiTrudi.lean) · [SphericalZetaIntegral.CompleteHomogeneousRecursion](CompleteHomogeneousRecursion.lean) · [SphericalZetaIntegral.TamagawaSum](../../SphericalZetaIntegral/TamagawaSum.lean) · [ClassicalHecke.HeckeSeries](../ClassicalHecke/HeckeSeries.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [SphericalZetaIntegral/CompleteHomogeneous](CompleteHomogeneous.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | ClassicalHecke | 1 | [SphericalZetaIntegral/CompleteHomogeneousRecursion](CompleteHomogeneousRecursion.lean) → [ClassicalHecke/HeckeSeries](../ClassicalHecke/HeckeSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [UnramifiedAwayFromEll](UnramifiedAwayFromEll.le
 
 [LocalGlobalCompatibility/UnramifiedAwayFromEll](UnramifiedAwayFromEll.lean) → [IsobaricReciprocity/WeilDeligneDirectSum](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/WeilDeligneDirectSum.lean) → [IsobaricReciprocity/Main](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedAwayFromEll.lean](UnramifiedAwayFromEll.lean#L60) at line 60
+## Statement of `HasWeights.unique`
 
-~~~lean
-theorem exists_charpoly_eq (hV : WeilDeligneTheory.IsAttachedWeilDeligne F (WeilDeligneTheory.ptV F v).P (matrixOf R) V) (u : IsUnramifiedWeilDeligne V) {𝔓 : Ideal (𝓞 CharactersWithLocalConditions.Qb)}
-~~~
+In this directory, [LocalGlobalCompatibility.HodgeTateWeights](HodgeTateWeights.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormParameters.lean](FormParameters.lean#L85) at line 85
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem exists_heckeM (h : (P.loc v).Sph) : ∃ α, AutomorphicRepresentationsGL.HeckeM (P.loc v) α := RankinSelbergTheory.hecke_ex (LocalCoefficients.locF_holds _ _ P v).1.1 h
-~~~
+- $( h : \mathsf{HasWeights} \thinspace R \thinspace e \thinspace a )$
+
+- $( k : \mathsf{HasWeights} \thinspace R \thinspace e \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasWeights.unique
+    {a b : Multiset ℤ}
+    (h : HasWeights R e a)
+    (k : HasWeights R e b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateTwistDefs"]
+    m1["HodgeTateWeights"]
+    m2["Local"]
+    m3["Main"]
+    m4["Assembly"]
+    m5["HodgeTateTrichotomy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalCompatibility.TateTwistDefs](TateTwistDefs.lean) · [LocalGlobalCompatibility.HodgeTateWeights](HodgeTateWeights.lean) · [HodgeTate.Local](../../../FontaineMazur/Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean) · [LocalGlobalCompatibility.Main](Main.lean) · [IsobaricReciprocity.Assembly](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Assembly.lean) · [WeightOneSystems.HodgeTateTrichotomy](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/HodgeTateTrichotomy.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PeriodRingComparison | 4 | [LocalGlobalCompatibility/Main](Main.lean) → [PeriodRingComparison/CompatibilityAtEll](../PeriodRingComparison/CompatibilityAtEll.lean) |
 | Assembly | 2 | [LocalGlobalCompatibility/GoodPlaces](GoodPlaces.lean) → [MainTheorems/ConditionalReciprocity](../../Assembly/MainTheorems/ConditionalReciprocity.lean) |
 | Motives | 2 | [LocalGlobalCompatibility/GoodPlaces](GoodPlaces.lean) → [WeightOneSystems/WeilDeligneReading](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/WeilDeligneReading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

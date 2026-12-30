@@ -16,17 +16,50 @@ One exit from this directory is [LowerBoundTheorem](LowerBoundTheorem.lean), imp
 
 [CharacterCounting/LowerBoundTheorem](LowerBoundTheorem.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerBoundTheorem.lean](LowerBoundTheorem.lean#L57) at line 57
+## Statement of `mem_edgeStabiliser_iff_conj_eq`
 
-~~~lean
-theorem rank_lower_bound_of_levelTrees (hL : LevelTrees p) (h1 : OneCaseStatement p) (hK : LevelKernelGroupsProperty p) (hE : Exa_Cut p) : A_Cut p := by
-~~~
+In this directory, [CharacterCounting.InvariantFamilies](InvariantFamilies.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupPowers.lean](OpenSubgroupPowers.lean#L65) at line 65
+- $\lbrace j : \mathsf{Fin} \thinspace b \rbrace$
 
-~~~lean
-theorem exists_pow_mem_of_isOpen₃ [CompactSpace F] {N' : Subgroup F} (ho : IsOpen (N' : Set F)) :
-~~~
+- $\lbrace t : N \rbrace$
+
+The conclusion is
+
+$$
+t \in D . R \thinspace j \leftrightarrow \mathsf{cj} \thinspace ( t : F ) \thinspace ( C \thinspace j ) = C \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_edgeStabiliser_iff_conj_eq
+    {j : Fin b}
+    {t : N} :
+    t ∈ D.R j ↔ cj (t : F) (C j) = C j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupFamily"]
+    m1["InvariantFamilies"]
+    m2["Exactness"]
+    m3["LowerBoundTheorem"]
+    m4["RankUpperBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CharacterCounting.SubgroupFamily](SubgroupFamily.lean) · [CharacterCounting.InvariantFamilies](InvariantFamilies.lean) · [CharacterCounting.Exactness](Exactness.lean) · [CharacterCounting.LowerBoundTheorem](LowerBoundTheorem.lean) · [CharacterCounting.RankUpperBound](RankUpperBound.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceLevels | 5 | [CharacterCounting/OpenSubgroupPowers](OpenSubgroupPowers.lean) → [Unramified/GoingUp](../../ClosedSurfaceLevels/Unramified/GoingUp.lean) |
 | Main.lean | 3 | [CharacterCounting/LowerBoundTheorem](LowerBoundTheorem.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

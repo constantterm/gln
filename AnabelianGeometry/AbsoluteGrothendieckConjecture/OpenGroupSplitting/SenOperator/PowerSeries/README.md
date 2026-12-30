@@ -16,17 +16,51 @@ One exit from this directory is [LogarithmDerivative](LogarithmDerivative.lean),
 
 [PowerSeries/LogarithmDerivative](LogarithmDerivative.lean) → [JetExtension/Main](../../../AllJets/JetExtension/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogarithmDerivative.lean](LogarithmDerivative.lean#L48) at line 48
+## Statement of `linearFormMatrixInv_mul_linearFormMatrix`
 
-~~~lean
-theorem log_derivation_E_linear_and_bounded (hHT : openActionHodgeTateData p d e act c up) {th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
-~~~
+In this directory, [PowerSeries.LogarithmUniqueness](LogarithmUniqueness.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmUniqueness.lean](LogarithmUniqueness.lean#L82) at line 82
+- $( \mathsf{hHT} : \mathbf{N1} \thinspace p \thinspace d \thinspace e \thinspace \mathsf{act} \thinspace c \thinspace \mathsf{up} )$
 
-~~~lean
-theorem u_eq_logCoordinate_natAdd₂ (hHT : openActionHodgeTateData p d e act c up) {th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
-~~~
+Here $\mathbf{N1}$ denotes `openActionHodgeTateData`, $\mathbf{N2}$ denotes `linearFormMatrixInv`, $\mathbf{N3}$ denotes `linearFormMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace c \thinspace \mathsf{up} \cdot \mathbf{N3} \thinspace c \thinspace \mathsf{up} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem linearFormMatrixInv_mul_linearFormMatrix
+    (hHT : openActionHodgeTateData p d e act c up) :
+    linearFormMatrixInv c up * linearFormMatrix c up = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenAction"]
+    m1["LogarithmUniqueness"]
+    m2["LogarithmMatrix"]
+    m3["ActionMatrixCoercion"]
+    m4["LogarithmDerivative"]
+    m5["LogarithmAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenGroupSplitting.OpenAction](../../OpenAction.lean) · [PowerSeries.LogarithmUniqueness](LogarithmUniqueness.lean) · [SenOperator.LogarithmMatrix](../../../GaussPointSenTheory/SenOperator/LogarithmMatrix.lean) · [SenOperator.ActionMatrixCoercion](../ActionMatrixCoercion.lean) · [PowerSeries.LogarithmDerivative](LogarithmDerivative.lean) · [PowerSeries.LogarithmAction](LogarithmAction.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelRelationChowForm | 2 | [PowerSeries/LogarithmUniqueness](LogarithmUniqueness.lean) → [ChowForm/Duality](../../../AbelRelationChowForm/ChowForm/Duality.lean) |
 | SenDeterminant | 2 | [PowerSeries/Main](Main.lean) → [SenDeterminant/Main](../../SenDeterminant/Main.lean) |
 | SenOperatorWeights | 2 | [PowerSeries/DerivationEquivariance](DerivationEquivariance.lean) → [CocycleTwist/ExponentialTwist](../../../SenOperatorWeights/CocycleTwist/ExponentialTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

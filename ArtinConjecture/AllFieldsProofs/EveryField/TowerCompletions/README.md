@@ -16,17 +16,53 @@ One exit from this directory is [LimitGroup](LimitGroup.lean), imported by [Ever
 
 [TowerCompletions/LimitGroup](LimitGroup.lean) → [Automorphy/RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitGroup.lean](LimitGroup.lean#L52) at line 52
+## Statement of `R.le`
 
-~~~lean
-theorem exists_limitFieldSteps [Fact p.Prime] {F : LimitField p} (fx : IsFixedField F.toSubgroup) (real : ∀ g, g * complexConjugation p * g⁻¹ ∈ F)
-~~~
+In this directory, [TowerCompletions.AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean#L336) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbsoluteGaloisGroup.lean](AbsoluteGaloisGroup.lean#L342) at line 342
+- $\lbrace T \thinspace T^{\prime} : \mathsf{Finset} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_tower [Finite ι] (p : ℕ) [Fact p.Prime] (T T' : Finset ℕ) (o0 : IsOpen (A0 : Set GQ)) (r0 : Real A0)
-~~~
+- $\lbrace A \thinspace A^{\prime} : \mathsf{Subgroup} \thinspace \mathsf{GQ} \rbrace$
+
+- $( h : \mathsf{Relation} . \mathsf{TransGen} \thinspace ( R \thinspace T \thinspace T^{\prime} ) \thinspace A \thinspace A^{\prime} )$
+
+The conclusion is
+
+$$
+A^{\prime} \le A \land \mathsf{IsOpen} \thinspace ( A^{\prime} : \mathsf{Set} \thinspace \mathsf{GQ} ) \land \mathsf{Real} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R.le
+    {T T' : Finset ℕ}
+    {A A' : Subgroup GQ}
+    (h : Relation.TransGen (R T T') A A') :
+    A' ≤ A ∧ IsOpen (A' : Set GQ) ∧ Real A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measures"]
+    m1["AbsoluteGaloisGroup"]
+    m2["LimitFields.Main"]
+    m3["KummerCharacters.Main"]
+    m4["LimitGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LimitFields.Measures](../../../SolubleLayers/SelmerGroups/LimitFields/Measures.lean) · [TowerCompletions.AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) · [LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean) · [KummerCharacters.Main](../../../GaloisFields/ClassFieldTheory/KummerCharacters/Main.lean) · [TowerCompletions.LimitGroup](LimitGroup.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TowerCompletions/LimitGroup](LimitGroup.lean) → [Automorphy/RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [CanonicalDivisor](CanonicalDivisor.lean), impor
 
 [Differentials/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannRoch/FirstConsequences](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CanonicalDivisor.lean](CanonicalDivisor.lean#L1876) at line 1876
+## Statement of `valSubringEssFiniteType_iff_finiteTypeModel`
 
-~~~lean
-theorem AlgebraicCurve.hasCanonicalDivisor_of_isCurveOver
-~~~
+In this directory, [Differentials.UniformizerGenerates](UniformizerGenerates.lean#L367) gives the following theorem. Section variables and instances remain in scope.
 
-From [UniformizerGenerates.lean](UniformizerGenerates.lean#L1247) at line 1247
+Here $\mathbf{N1}$ denotes `ValSubringEssFiniteType`, $\mathbf{N2}$ denotes `ValSubringFiniteTypeModel`.
 
-~~~lean
-theorem dCoordGenerates_of_isCurveOver {K F : Type*} [Field K] [Field F] [Algebra K F]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace F \leftrightarrow \mathbf{N2} \thinspace K \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valSubringEssFiniteType_iff_finiteTypeModel :
+    ValSubringEssFiniteType K F ↔ ValSubringFiniteTypeModel K F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsCurveOver"]
+    m1["UniformizerGenerates"]
+    m2["CanonicalDivisor"]
+    m3["OpenCommand"]
+    m4["FirstConsequences"]
+    m5["CanonicalDivisorGenus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [Differentials.UniformizerGenerates](UniformizerGenerates.lean) · [ModularCurve.CanonicalDivisor](../../../Definitions/ModularCurve/CanonicalDivisor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannRoch.FirstConsequences](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean) · [RiemannRoch.CanonicalDivisorGenus](../RiemannRoch/CanonicalDivisorGenus.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 2 | [Differentials/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannRoch/FirstConsequences](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean) |
 | RiemannRoch | 2 | [Differentials/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannRoch/CanonicalDivisorGenus](../RiemannRoch/CanonicalDivisorGenus.lean) |
 | RiemannSurface | 2 | [Differentials/CanonicalDivisor](CanonicalDivisor.lean) → [RiemannSurface/Connected](../RiemannSurface/Connected.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

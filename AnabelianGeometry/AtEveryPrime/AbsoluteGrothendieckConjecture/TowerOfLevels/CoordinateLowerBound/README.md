@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [TowerOfLevels/Pr
 
 [CoordinateLowerBound/Main](Main.lean) → [ProcyclicStabiliser/IndexUpperBound](../ProcyclicStabiliser/IndexUpperBound.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `coordinate_lower_bound_of_towerStabiliserGroup_atEveryPrime`
 
-~~~lean
-theorem coordinate_lower_bound_of_towerStabiliserGroup_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hqw : TowerStabiliserGroupAtEveryPrime p) : Rm.levelCurveFormBound…
-~~~
+In this directory, [CoordinateLowerBound.Main](Main.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
+
+- $( \mathsf{hyy} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hqw} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `LimitPointPropertiesAtEveryPrime`, $\mathbf{N2}$ denotes `TowerStabiliserGroupAtEveryPrime`, $\mathbf{N3}$ denotes `levelCurveFormBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{Rm} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinate_lower_bound_of_towerStabiliserGroup_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (hyy : LimitPointPropertiesAtEveryPrime p)
+    (hqw : TowerStabiliserGroupAtEveryPrime p) :
+    Rm.levelCurveFormBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.CoordinateLowerBound.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.CoordinateLowerBound.Main"]
+    m2["LevelZero02"]
+    m3["Equivariance"]
+    m4["IndexUpperBound"]
+    m5["InvariantLift02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoordinateLowerBound.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/CoordinateLowerBound/Main.lean) · [CoordinateLowerBound.Main](Main.lean) · [Classes.LevelZero02](../Classes/LevelZero02.lean) · [EtaEquivariance.Equivariance](../EtaEquivariance/Equivariance.lean) · [ProcyclicStabiliser.IndexUpperBound](../ProcyclicStabiliser/IndexUpperBound.lean) · [FiniteCentres.InvariantLift02](../FiniteCentres/InvariantLift02.lean)
 
 ## Files here
 
@@ -49,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCentres | 1 | [CoordinateLowerBound/Main](Main.lean) → [FiniteCentres/InvariantLift02](../FiniteCentres/InvariantLift02.lean) |
 | ProcyclicStabiliser | 1 | [CoordinateLowerBound/Main](Main.lean) → [ProcyclicStabiliser/IndexUpperBound](../ProcyclicStabiliser/IndexUpperBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FamilyClasses](FamilyClasses.lean), imported by
 
 [PolynomialValues/FamilyClasses](FamilyClasses.lean) → [CoverFamilies/JoinsOfFiltrations](../../TranscendenceDegreeOne/Families/CoverFamilies/JoinsOfFiltrations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyClasses.lean](FamilyClasses.lean#L117) at line 117
+## Statement of `cl_surj`
 
-~~~lean
-theorem Gd.full (g : Gd e (u.step c) F) {w : Mat R ν μ} (q : S.AsymptoticMatrixCondition (ι := (ι.mul e.ix).mul μ) (κ := ι.mul ν) fun j => cyc _ _ (ψ j) (w j)) :
-~~~
+In this directory, [PolynomialValues.FamilyClasses](FamilyClasses.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericModuleLaws.lean](GenericModuleLaws.lean#L57) at line 57
+- $( a : S . N \thinspace \iota )$
 
-~~~lean
-theorem genM (hL : ModuleSystemLawsStatement) : GenericModularStatement := fun b R G _ _ S =>
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{cl} \thinspace \iota \thinspace y = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_surj
+    (a : S.N ι) :
+    ∃ y, cl ι y = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families"]
+    m1["FamilyClasses"]
+    m2["FixedRepresentatives"]
+    m3["GenericToModular"]
+    m4["JoinsOfFiltrations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PolynomialValues.Families](Families.lean) · [PolynomialValues.FamilyClasses](FamilyClasses.lean) · [ModuleSystems.FixedRepresentatives](../ModuleSystems/FixedRepresentatives.lean) · [PolynomialValues.GenericToModular](GenericToModular.lean) · [CoverFamilies.JoinsOfFiltrations](../../TranscendenceDegreeOne/Families/CoverFamilies/JoinsOfFiltrations.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Levels | 1 | [PolynomialValues/GenericModuleLaws](GenericModuleLaws.lean) → [Levels/CoefficientGrid](../Levels/CoefficientGrid.lean) |
 | Parts | 1 | [PolynomialValues/TruncatedPolynomials](TruncatedPolynomials.lean) → [Parts/Part04](../Parts/Part04.lean) |
 | SeriesMatrices | 1 | [PolynomialValues/SectionBound](SectionBound.lean) → [SeriesMatrices/SmallSubspaces](../SeriesMatrices/SmallSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

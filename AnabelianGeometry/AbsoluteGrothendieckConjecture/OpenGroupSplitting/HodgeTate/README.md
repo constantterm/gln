@@ -16,17 +16,57 @@ One exit from this directory is [AbelianizationFactoring](AbelianizationFactorin
 
 [HodgeTate/AbelianizationFactoring](AbelianizationFactoring.lean) → [MarkedCuspVector/PlanePairing](../../CompleteCurvesLocalTheorem/MarkedCuspVector/PlanePairing.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelianizationFactoring.lean](AbelianizationFactoring.lean#L19) at line 19
+## Statement of `ht_hom_inv`
 
-~~~lean
-theorem ht_factor [IsTopologicalGroup F] [CompactSpace F] (hV : IsOpen (V : Set F))
-~~~
+In this directory, [HodgeTate.HomomorphismLinearity](HomomorphismLinearity.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionContinuity.lean](ActionContinuity.lean#L26) at line 26
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem ht_cont (hP : Pair p ρ V act ab) (hA : isJointlyContinuousAction p H0 F ρ) (a : padicRationalSpace p h) :
-~~~
+- $( h \varphi : \mathbf{N2} \thinspace p \thinspace V \thinspace \varphi )$
+
+- $( x : V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isContinuousHomToCp`.
+
+The conclusion is
+
+$$
+\varphi \thinspace x^{-1} = - \varphi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_hom_inv
+    {φ : V → ℂ_[p]}
+    (hφ : isContinuousHomToCp p V φ)
+    (x : V) :
+    φ x⁻¹ = -φ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedAdditiveVanishing"]
+    m1["HomomorphismLinearity"]
+    m2["RankThreeLemmas"]
+    m3["AbelianizationFactoring"]
+    m4["FunctionSpace"]
+    m5["ConjugateSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTate.BoundedAdditiveVanishing](BoundedAdditiveVanishing.lean) · [HodgeTate.HomomorphismLinearity](HomomorphismLinearity.lean) · [RankOne.RankThreeLemmas](../../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) · [HodgeTate.AbelianizationFactoring](AbelianizationFactoring.lean) · [HodgeTate.FunctionSpace](FunctionSpace.lean) · [CuspClasses.ConjugateSections](../../VisiblePoints/CuspClasses/ConjugateSections.lean)
 
 ## Files here
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerOfLevels | 2 | [HodgeTate/AbelianizationFactoring](AbelianizationFactoring.lean) → [FormDecomposition/WeightSplitting](../../TowerOfLevels/FormDecomposition/WeightSplitting.lean) |
 | UnramifiedTowers | 2 | [HodgeTate/ActionContinuity](ActionContinuity.lean) → [FreeQuotientModule/Main](../../UnramifiedTowers/FreeQuotientModule/Main.lean) |
 | ClosedSurfaceGroups | 1 | [HodgeTate/AbelianizationFactoring](AbelianizationFactoring.lean) → [Existence/WeightBases](../../ClosedSurfaceGroups/Existence/WeightBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

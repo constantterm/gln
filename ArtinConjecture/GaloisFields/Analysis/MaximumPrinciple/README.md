@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MaximumPrinciple/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.MaximumPrincipleInput := by
-~~~
+In this directory, [MaximumPrinciple.Main](Main.lean#L5) gives the following theorem. Section variables and instances remain in scope.
 
-From [SeparatedPolydisc.lean](SeparatedPolydisc.lean#L123) at line 123
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`, $\mathbf{N2}$ denotes `MaximumPrincipleInput`.
 
-~~~lean
-theorem multivariableMaximumPrinciple_main : ∀ (m : ℕ) (θ : ℝ), 0 < θ → ∃ ρ > (0 : ℝ), ∀ (F : (Fin m → ℂ) → ℂ) (w : Fin m → ℂ) (A : ℝ),
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Pl} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.maximumPrincipleInput_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.Pl.MaximumPrincipleInput
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatedPolydisc"]
+    m1["Main"]
+    m2["TestPolynomialMeanBound"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MaximumPrinciple.SeparatedPolydisc](SeparatedPolydisc.lean) · [MaximumPrinciple.Main](Main.lean) · [ConverseTheorem.TestPolynomialMeanBound](../../Statements/ConverseTheorem/TestPolynomialMeanBound.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -52,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MaximumPrinciple/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

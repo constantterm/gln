@@ -16,17 +16,50 @@ One exit from this directory is [FourWordCrossing](FourWordCrossing.lean), impor
 
 [CrossingsGadget/FourWordCrossing](FourWordCrossing.lean) → [Boxes/Defs](../Boxes/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourWordCrossing.lean](FourWordCrossing.lean#L18) at line 18
+## Statement of `nd_eq_zero_iff_forall_not_isDg`
 
-~~~lean
-theorem quad_of (h : RatedCrossingExpansion) (x : ℕ) : ∃ n₀ β K : ℕ, 0 < K ∧ ∀ C C' n : ℕ, 1 ≤ C → 32 * (x + 1) * (C + β) ≤ C' →
-~~~
+In this directory, [CrossingsGadget.BlockWords](BlockWords.lean#L150) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockWords.lean](BlockWords.lean#L216) at line 216
+- $\lbrace \mathsf{st} : \mathsf{Bl} \to \mathsf{BlockWordState} \thinspace J \thinspace z \rbrace$
 
-~~~lean
-theorem word_tri [Fintype Bl] {B : Blk X J z} {lo hi acc D i κ : ℕ} {I : X → Prop} (h : B.Spec lo hi acc I)
-~~~
+- $\lbrace c : \mathsf{Fin} \thinspace 3 \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{nd} \thinspace \mathsf{st} \thinspace c = 0 \leftrightarrow \forall b , \neg \mathsf{IsDigitOfKind} \thinspace c \thinspace ( \mathsf{st} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nd_eq_zero_iff_forall_not_isDg
+    {st : Bl → BlockWordState J z}
+    {c : Fin 3} :
+    nd st c = 0 ↔ ∀ b, ¬ IsDigitOfKind c (st b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpansionStep"]
+    m1["BlockWords"]
+    m2["DroppedParts"]
+    m3["Defs"]
+    m4["RouterCodes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiagonalArgument.ExpansionStep](../ExpansionStep.lean) · [CrossingsGadget.BlockWords](BlockWords.lean) · [ExpansionStep.DroppedParts](../ExpansionStep/DroppedParts.lean) · [FourWordCrossing.Defs](FourWordCrossing/Defs.lean) · [CrossingRouterGadget.RouterCodes](../Splitting/CrossingRouterGadget/RouterCodes.lean)
 
 ## Subdirectories
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 3 | [CrossingsGadget/FourWordCrossing](FourWordCrossing.lean) → [Boxes/Defs](../Boxes/Defs.lean) |
 | Splitting | 3 | [CrossingsGadget/FourWordCrossing](FourWordCrossing.lean) → [Splitting/CrossingRouterGadget](../Splitting/CrossingRouterGadget.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

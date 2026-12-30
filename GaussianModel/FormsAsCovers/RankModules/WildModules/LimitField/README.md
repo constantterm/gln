@@ -16,17 +16,47 @@ One exit from this directory is [RankMultiplicativity](RankMultiplicativity.lean
 
 [LimitField/RankMultiplicativity](RankMultiplicativity.lean) → [PiecesTheorem/WildSpace](../../../MainTheorem/PiecesTheorem/WildSpace.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankMultiplicativity.lean](RankMultiplicativity.lean#L12) at line 12
+## Statement of `exists_shift_eq`
 
-~~~lean
-theorem acts_of_keeps (h : ∀ {ι : Type} [Finite ι] {X : N.Sub ι} {S : Set Site} {a : Op k}, On S X → Lies Sᶜ a →
-~~~
+In this directory, [LimitField.WildPieces](WildPieces.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( o : \mathsf{On} \thinspace S \thinspace X )$
 
-~~~lean
-structure IsGain (R : Set Site) (b : N.Sub Unit → N.Sub Unit → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists g , \mathsf{shift} \thinspace N \thinspace f \thinspace X = \mathsf{perm} \thinspace g \thinspace X \land \mathsf{On} \thinspace ( f \thinspace^{\prime \prime} \thinspace S ) \thinspace ( \mathsf{shift} \thinspace N \thinspace f \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift_eq
+    (o : On S X) :
+    ∃ g, shift N f X = perm g X ∧ On (f '' S) (shift N f X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["WildPieces"]
+    m2["ExtremalPieces"]
+    m3["RankMultiplicativity"]
+    m4["Limit"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LimitField.Basic](Basic.lean) · [LimitField.WildPieces](WildPieces.lean) · [LimitField.ExtremalPieces](ExtremalPieces.lean) · [LimitField.RankMultiplicativity](RankMultiplicativity.lean) · [LimitField.Limit](Limit.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [LimitField/Defs](Defs.lean) → [RankModules/Main](../../Main.lean) |
 | MainTheorem | 1 | [LimitField/RankMultiplicativity](RankMultiplicativity.lean) → [PiecesTheorem/WildSpace](../../../MainTheorem/PiecesTheorem/WildSpace.lean) |
 | Regularity.lean | 1 | [LimitField/Main](Main.lean) → [WildModules/Regularity](../Regularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

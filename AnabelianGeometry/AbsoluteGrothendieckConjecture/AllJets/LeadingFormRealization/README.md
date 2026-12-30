@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeadingFormRealization/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `additive_map_one_and_map_inv`
 
-~~~lean
-theorem leadingFormRealization_holds (p : ℕ) [Fact p.Prime] : LeadingFormRealization p := by
-~~~
+In this directory, [LeadingFormRealization.FoxRelatorSum](FoxRelatorSum.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractGroup.lean](AbstractGroup.lean#L30) at line 30
+- $\lbrace x : G \to K \rbrace$
 
-~~~lean
-theorem exists_function_with_leading_form [N.Normal] (hD : generatesDenselyWithSubgroup N b) (hP : ∀ i : Fin g, i.val = 0 → P i = 1)
-~~~
+- $( \mathsf{hx} : \forall u \thinspace v , x \thinspace ( u \cdot v ) = x \thinspace u + x \thinspace v )$
+
+The conclusion is
+
+$$
+x \thinspace 1 = 0 \land \forall u , x \thinspace u^{-1} = - x \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_map_one_and_map_inv
+    {x : G → K}
+    (hx : ∀ u v, x (u * v) = x u + x v) :
+    x 1 = 0 ∧ ∀ u, x u⁻¹ = -x u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDegreeFunctions"]
+    m1["FoxRelatorSum"]
+    m2["AbstractGroup"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeadingFormRealization.BoundedDegreeFunctions](BoundedDegreeFunctions.lean) · [LeadingFormRealization.FoxRelatorSum](FoxRelatorSum.lean) · [LeadingFormRealization.AbstractGroup](AbstractGroup.lean) · [LeadingFormRealization.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [LeadingFormRealization/Main](Main.lean) → [LeadingFormRealization/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/LeadingFormRealization/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [LeadingFormRealization/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

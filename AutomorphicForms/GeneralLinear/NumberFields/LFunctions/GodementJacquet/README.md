@@ -16,17 +16,47 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [LFunctions
 
 [GodementJacquet/Theorem](Theorem.lean) → [GodementJacquetRankinSelberg/LocalComponentFactors](../GodementJacquetRankinSelberg/LocalComponentFactors.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L5) at line 5
+## Statement of `lin`
 
-~~~lean
-theorem GeneralLinearForms.GodementJacquetLocalFactors.result (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : GeneralLinearForms.GodementJacquetLocalFactors.Result := ⟨GeneralLinearForms.G…
-~~~
+In this directory, [GodementJacquet.MatrixCoefficients](MatrixCoefficients.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalModel.lean](LocalModel.lean#L123) at line 123
+- $( y : V )$
 
-~~~lean
-theorem s_model (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K] : St_model K := fun _ _ _ _ _ _ _ c =>
-~~~
+The conclusion is
+
+$$
+\exists l : \mathsf{Module} . \mathsf{Dual} \thinspace \mathbb{C} \thinspace V , \forall x , l \thinspace x = b . \mathsf{inner} \thinspace y \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin
+    (y : V) :
+    ∃ l : Module.Dual ℂ V, ∀ x, l x = b.inner y x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["MatrixCoefficients"]
+    m2["UnconditionalFactors"]
+    m3["LocalModel"]
+    m4["RankinSelbergFactors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.Steps](Steps.lean) · [GodementJacquet.MatrixCoefficients](MatrixCoefficients.lean) · [GodementJacquet.UnconditionalFactors](UnconditionalFactors.lean) · [GodementJacquet.LocalModel](LocalModel.lean) · [GodementJacquetRankinSelberg.RankinSelbergFactors](../GodementJacquetRankinSelberg/RankinSelbergFactors.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 2 | [GodementJacquet/LocalModel](LocalModel.lean) → [LocalLanglandsComparison/LocalComponent](../../PadicGroups/LocalLanglandsComparison/LocalComponent.lean) |
 | RankinSelbergGlobal | 1 | [GodementJacquet/LocalComponent](LocalComponent.lean) → [RankinSelbergGlobal/FactorisedWhittakerFunctions](../RankinSelbergGlobal/FactorisedWhittakerFunctions.lean) |
 | Statements | 1 | [GodementJacquet/Theorem](Theorem.lean) → [Representations/Steps](../../Statements/Representations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

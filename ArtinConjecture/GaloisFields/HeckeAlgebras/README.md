@@ -16,17 +16,45 @@ One exit from this directory is [SatakeData/WeakTransfers](SatakeData/WeakTransf
 
 [SatakeData/WeakTransfers](SatakeData/WeakTransfers.lean) → [BaseChange/SolvableCase](../Assembly/BaseChange/SolvableCase.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SatakeData/WeakTransfers.lean](SatakeData/WeakTransfers.lean#L150) at line 150
+## Statement of `mem_conjLevel_iff`
 
-~~~lean
-theorem weakTransferIffDataEq_holds : WeakTransferIffDataEq := fun _ _ _ _ _ _ _ =>
-~~~
+In this subtree, [LevelConjugation.ConjugatedLevel](LevelConjugation/ConjugatedLevel.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeData/NewtonUniqueness.lean](SatakeData/NewtonUniqueness.lean#L162) at line 162
+- $\lbrace v : G \rbrace$
 
-~~~lean
-theorem sat_spec {n : ℕ} {φ : RamanujanSelberg.G F n → ℂ} {v : RamanujanSelberg.Pl F} (hx : ∃ a, RamanujanSelberg.Sat v φ a) : RamanujanSelberg.Sat v φ (sat φ v) := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{cj} \thinspace a \thinspace U \leftrightarrow a \cdot v \cdot a^{-1} \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjLevel_iff
+    {v : G} :
+    v ∈ cj a U ↔ a * v * a⁻¹ ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConjugatedLevel"]
+    m2["Eigenvalue"]
+    m3["TransportOfClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [LevelConjugation.ConjugatedLevel](LevelConjugation/ConjugatedLevel.lean) · [CocycleOperator.Eigenvalue](../Statements/CocycleOperator/Eigenvalue.lean) · [LevelConjugation.TransportOfClasses](LevelConjugation/TransportOfClasses.lean)
 
 ## Subdirectories
 
@@ -104,5 +132,3 @@ theorem sat_spec {n : ℕ} {φ : RamanujanSelberg.G F n → ℂ} {v : RamanujanS
 | AutomorphicForms | 98 | [SatakeData/WeakTransfers](SatakeData/WeakTransfers.lean) → [BaseChangeFibres/CuspFormPairings](../AutomorphicForms/BaseChangeFibres/CuspFormPairings.lean) |
 | PadicGroups | 23 | [FlathDecomposition/LocalFixedSpaces](FlathDecomposition/LocalFixedSpaces.lean) → [CompactInduction/InvariantPairingMap](../PadicGroups/CompactInduction/InvariantPairingMap.lean) |
 | LFunctions | 15 | [FlathDecomposition/LocalFixedSpaces](FlathDecomposition/LocalFixedSpaces.lean) → [Doubling/FixedVectors](../LFunctions/Doubling/FixedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

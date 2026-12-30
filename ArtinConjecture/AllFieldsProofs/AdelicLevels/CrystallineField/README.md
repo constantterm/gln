@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [CrystallineField/Main](Main.lean) → [AutomorphicCount/AuxiliaryField](../../RankInduction/AutomorphicCount/AuxiliaryField.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `fix_fixed`
 
-~~~lean
-theorem field {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ} (hk : IsGround C k)
-~~~
+In this directory, [CrystallineField.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathsf{Subgroup} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) \rbrace$
+
+- $( \mathsf{hc} : \mathsf{IsClosed} \thinspace ( G : \mathsf{Set} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} . \mathsf{fixedField} \thinspace G ) . \mathsf{fixingSubgroup} = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_fixed
+    {G : Subgroup (PadicHodge.Γ p)}
+    (hc : IsClosed (G : Set (PadicHodge.Γ p))) :
+    (IntermediateField.fixedField G).fixingSubgroup = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorems"]
+    m1["Main"]
+    m2["Statement"]
+    m3["AuxiliaryField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.MainTheorems](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/MainTheorems.lean) · [CrystallineField.Main](Main.lean) · [AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [AutomorphicCount.AuxiliaryField](../../RankInduction/AutomorphicCount/AuxiliaryField.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CrystallineField/Main](Main.lean) → [AutomorphicCount/AuxiliaryField](../../RankInduction/AutomorphicCount/AuxiliaryField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

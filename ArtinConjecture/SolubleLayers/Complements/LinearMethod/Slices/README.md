@@ -16,17 +16,42 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [Slices/Existence](Existence.lean) → [GaloisRepresentations/Main](../GaloisRepresentations/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L12) at line 12
+## Statement of `clean`
 
-~~~lean
-theorem exists_slices {a : M.Y.𝕋W} (ha : a ≠ 0) : ∃ s : M.Slices, s.cut.f a ≠ 0 := by
-~~~
+In this directory, [Slices.Normalisation](Normalisation.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [ThetaPrimitive.lean](ThetaPrimitive.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-theorem Slices.prim (s : M.Slices) (hV : Input M.setting V V₁) : Prim M.setting V (s.𝒯.forms (Z.reached_K _)) :=
-~~~
+$$
+\mathsf{Clean} \thinspace A \thinspace r . \mathsf{fam}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clean :
+    Clean A r.fam
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisationPoint"]
+    m1["Normalisation"]
+    m2["TowerEulerPolynomials"]
+    m3["BasicForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Slices.NormalisationPoint](NormalisationPoint.lean) · [Slices.Normalisation](Normalisation.lean) · [FamilySlices.TowerEulerPolynomials](../../../LinearMethod/FamilySlices/TowerEulerPolynomials.lean) · [Slices.BasicForm](BasicForm.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [Slices/Existence](Existence.lean) → [GaloisRepresentations/Main](../GaloisRepresentations/Main.lean) |
 | Bundles | 2 | [Slices/BasicForm](BasicForm.lean) → [Bundles/AmplePure](../Bundles/AmplePure.lean) |
 | Slice | 1 | [Slices/ThetaPrimitive](ThetaPrimitive.lean) → [Slice/GaloisSystem](../Slice/GaloisSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

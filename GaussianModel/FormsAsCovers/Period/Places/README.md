@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Cover/Base/Theta
 
 [Places/Defs](Defs.lean) → [Base/ThetaApproximation](../../Cover/Base/ThetaApproximation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L93) at line 93
+## Statement of `band_le_band_iff`
 
-~~~lean
-theorem isDenseProfileMonoid_tame : IsDenseProfileMonoid (tame Λ R) := ⟨And.left, fun {φ ψ} a b h => by
-~~~
+In this directory, [Places.Defs](Defs.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L153) at line 153
+Here $\mathbf{N1}$ denotes `extendedProfile`.
 
-~~~lean
-theorem frequently_stab (d : 0 < ddeg V) (m : z ∈ periods N V) (k : g ∈ Λ.group) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \Lambda \thinspace \varphi \le \mathbf{N1} \thinspace \Lambda \thinspace \psi \leftrightarrow \varphi \le \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem band_le_band_iff :
+    extendedProfile Λ φ ≤ extendedProfile Λ ψ ↔ φ ≤ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["Defs"]
+    m2["WeilSubgroupLabels"]
+    m3["AlmostScalarMatrix"]
+    m4["Transfer"]
+    m5["ThetaApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.Depth](Depth.lean) · [Places.Defs](Defs.lean) · [Correspondence.WeilSubgroupLabels](../../Correspondence/WeilSubgroupLabels.lean) · [RankOneUnits.AlmostScalarMatrix](../../ShtukaGraph/RankOneUnits/AlmostScalarMatrix.lean) · [Places.Transfer](Transfer.lean) · [Base.ThetaApproximation](../../Cover/Base/ThetaApproximation.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover.lean | 1 | [Places/Main](Main.lean) → [Period/Cover](../Cover.lean) |
 | Main.lean | 1 | [Places/OrdinaryPrimes](OrdinaryPrimes.lean) → [Period/Main](../Main.lean) |
 | MainTheorem | 1 | [Places/Transfer](Transfer.lean) → [FixedFunctions/Density](../../MainTheorem/PiecesTheorem/Matrices/FixedFunctions/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

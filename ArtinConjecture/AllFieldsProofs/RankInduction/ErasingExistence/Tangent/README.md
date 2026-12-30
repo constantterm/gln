@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Bl
 
 [Tangent/Main](Main.lean) → [BlockTangentBound/Main](../../BlockTangentBound/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `chi_one`
 
-~~~lean
-theorem tanGoal (O : Type) [CommRing O] [IsScal p O] : TanGoal (F := F) (n := n) O := by
-~~~
+In this directory, [Tangent.DiagonalCharacters](DiagonalCharacters.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+- $( v : \mathsf{WildPrime} \thinspace F )$
 
-~~~lean
-def TanAt (L : ∀ v : WildPrime F, LocBasis v.1) (𝔠 : Cond F) (Z : WildPrime F → Set ℕ) (𝔭 : Ideal (𝕃 O F n)) [𝔭.IsPrime]
-~~~
+- $( j : \mathsf{Fin} \thinspace ( n + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace \mathsf{hcl} \thinspace v \thinspace j \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_one
+    (v : WildPrime F)
+    (j : Fin (n + 1)) :
+    chi hcl v j 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycle"]
+    m1["DiagonalCharacters"]
+    m2["ContinuityMaps"]
+    m3["ContinuousCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tangent.Cocycle](Cocycle.lean) · [Tangent.DiagonalCharacters](DiagonalCharacters.lean) · [ErasingExistence.ContinuityMaps](../ContinuityMaps.lean) · [Tangent.ContinuousCocycle](ContinuousCocycle.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Tangent/Main](Main.lean) → [RankInduction/LocalSpaces](../../../../AllFields/EveryField/RankInduction/LocalSpaces.lean) |
 | BlockTangentBound | 1 | [Tangent/Main](Main.lean) → [BlockTangentBound/Main](../../BlockTangentBound/Main.lean) |
 | Main.lean | 1 | [Tangent/Statement](Statement.lean) → [ErasingExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

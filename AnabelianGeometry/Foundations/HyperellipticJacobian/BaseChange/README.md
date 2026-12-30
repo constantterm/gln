@@ -16,17 +16,50 @@ One exit from this directory is [ClassMap](ClassMap.lean), imported by [Curves/H
 
 [BaseChange/ClassMap](ClassMap.lean) → [HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints](../../Curves/Curves/HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassMap.lean](ClassMap.lean#L175) at line 175
+## Statement of `place_comap_valuation_lt_one_iff`
 
-~~~lean
-theorem exists_class_map_of_embedding (hPt : K.PlaceAtSomeChartPoint.{u}) (hOn : K.PlacePointOnCurve.{u}) (hU : K.CurvePointPlaceUnique.{u})
-~~~
+In this directory, [BaseChange.ClassMap](ClassMap.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L15) at line 15
+- $( V^{\prime} : B . \mathsf{HPlace} \thinspace \mathsf{Om}^{\prime} \thinspace F^{\prime} )$
 
-~~~lean
-theorem s4Exists_proof : HyperellipticFunctionFieldExists.{u} := by
-~~~
+- $( a : F )$
+
+The conclusion is
+
+$$
+( V^{\prime} . 1 . \mathsf{comap} \thinspace \varphi ) . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow V^{\prime} . 1 . \mathsf{valuation} \thinspace ( \varphi \thinspace a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_comap_valuation_lt_one_iff
+    (V' : B.HPlace Om' F')
+    (a : F) :
+    (V'.1.comap φ).valuation a < 1 ↔ V'.1.valuation (φ a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["ClassMap"]
+    m2["MemLp"]
+    m3["ChartAtInfinity"]
+    m4["TorsionAtAlgebraicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.Classes](Classes.lean) · [BaseChange.ClassMap](ClassMap.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [HyperellipticOctic.ChartAtInfinity](../../Curves/Curves/HyperellipticOctic/ChartAtInfinity.lean) · [HyperellipticPicardDivisibility.TorsionAtAlgebraicPoints](../../Curves/Curves/HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 3 | [BaseChange/ClassMap](ClassMap.lean) → [HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints](../../Curves/Curves/HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

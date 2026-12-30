@@ -16,17 +16,50 @@ One exit from this directory is [AlgebraicHomomorphisms](AlgebraicHomomorphisms.
 
 [AbelianVariety/AlgebraicHomomorphisms](AlgebraicHomomorphisms.lean) → [ThetaModels/TateRationalStatement](../../TateRationalStatement.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicHomomorphisms.lean](AlgebraicHomomorphisms.lean#L413) at line 413
+## Statement of `moves_iff_action_eq`
 
-~~~lean
-theorem eq_zero_of_isAlgebraicMap_of_torsion {φ : GeometricPoint A →+ GeometricPoint B}
-~~~
+In this directory, [AbelianVariety.Point](Point.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointHom.lean](PointHom.lean#L129) at line 129
+- $( \psi : \mathsf{pointwiseFixer} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace i ) )$
 
-~~~lean
-theorem differential_combination_tensor [Algebra F S] {Ω : Type} [Field Ω] [Algebra F Ω]
-~~~
+- $\lbrace P \thinspace Q : A . \mathsf{Points} \thinspace i \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Carries} \thinspace \psi . 1 \thinspace P \thinspace Q \leftrightarrow \mathsf{pointAction} \thinspace A \thinspace \psi \thinspace P = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moves_iff_action_eq
+    (ψ : pointwiseFixer (Set.range i))
+    {P Q : A.Points i} :
+    Carries ψ.1 P Q ↔ pointAction A ψ P = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicNumbers"]
+    m1["Point"]
+    m2["ComplexTopology"]
+    m3["LocalLogarithm"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Galois.AlgebraicNumbers](../Galois/AlgebraicNumbers.lean) · [AbelianVariety.Point](Point.lean) · [AbelianVariety.ComplexTopology](ComplexTopology.lean) · [AbelianVariety.LocalLogarithm](LocalLogarithm.lean) · [ProjectiveModel.Basic](../ProjectiveModel/Basic.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexTorus | 1 | [AbelianVariety/Point](Point.lean) → [ComplexTorus/Smoothing](../ComplexTorus/Smoothing.lean) |
 | Galois | 1 | [AbelianVariety/PointHom](PointHom.lean) → [Galois/ComplexAutomorphism](../Galois/ComplexAutomorphism.lean) |
 | Holomorphic | 1 | [AbelianVariety/Point](Point.lean) → [Holomorphic/CommonDenominator](../Holomorphic/CommonDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

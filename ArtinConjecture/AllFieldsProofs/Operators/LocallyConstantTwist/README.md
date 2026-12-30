@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Operators/Measur
 
 [LocallyConstantTwist/Main](Main.lean) → [MeasureTwist/LocallyConstantShift](../MeasureTwist/LocallyConstantShift.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `nearSet_anti`
 
-~~~lean
-theorem far_shift' (F : Model 𝔈 K) (s : Bool) (𝒱 : Weight N) (S : Site K E) (θ : Chars G ℂ_[p]) (hlc : IsLocallyConstant θ)
-~~~
+In a related module on the import path, [BoundaryRing.EdgeFilters](../../../SolubleLayers/LinearMethod/BoundaryRing/EdgeFilters.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : c \le c^{\prime} )$
+
+The conclusion is
+
+$$
+E . \mathsf{nearSet} \thinspace C \thinspace c^{\prime} \subseteq E . \mathsf{nearSet} \thinspace C \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nearSet_anti
+    (h : c ≤ c') :
+    E.nearSet C c' ⊆ E.nearSet C c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeFilters"]
+    m1["Main"]
+    m2["WeightLemmas"]
+    m3["Defs"]
+    m4["LocallyConstantShift"]
+    m5["BoundaryRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[BoundaryRing.EdgeFilters](../../../SolubleLayers/LinearMethod/BoundaryRing/EdgeFilters.lean) · [LocallyConstantTwist.Main](Main.lean) · [LinearMethod.WeightLemmas](../../../SolubleLayers/LinearMethod/WeightLemmas.lean) · [BoundaryVectors.Defs](../../../SolubleLayers/LinearMethod/BoundaryVectors/Defs.lean) · [MeasureTwist.LocallyConstantShift](../MeasureTwist/LocallyConstantShift.lean) · [LinearMethod.BoundaryRing](../../../SolubleLayers/LinearMethod/BoundaryRing.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [LocallyConstantTwist/Main](Main.lean) → [MeasureTwist/LocallyConstantShift](../MeasureTwist/LocallyConstantShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

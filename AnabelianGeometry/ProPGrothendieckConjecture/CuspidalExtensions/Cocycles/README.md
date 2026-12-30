@@ -16,17 +16,56 @@ One exit from this directory is [LeftTranslation](LeftTranslation.lean), importe
 
 [Cocycles/LeftTranslation](LeftTranslation.lean) → [Assembly/FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeftTranslation.lean](LeftTranslation.lean#L32) at line 32
+## Statement of `generators_mem_of_modified_mem`
 
-~~~lean
-theorem boundaryPairsWithRelation_holds : BoundaryPairsWithRelation := by
-~~~
+In this directory, [Cocycles.CocycleKillsBoundaries](CocycleKillsBoundaries.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueOfContinuousFunction.lean](ResidueOfContinuousFunction.lean#L130) at line 130
+- $( H : \mathsf{Subgroup} \thinspace D )$
 
-~~~lean
-theorem thL2 : SurfaceGroupBasicProperties → SurfaceDualityFormula → PowerSeriesCocycleLemma → L2 := by
-~~~
+- $( a \thinspace b : \mathsf{Fin} \thinspace g \to D )$
+
+- $( c : \mathsf{Fin} \thinspace n \to D )$
+
+- $( h : \forall s , \mathsf{DualGenerators} \thinspace a \thinspace b \thinspace c \thinspace s \in H )$
+
+The conclusion is
+
+$$
+( \forall i , a \thinspace i \in H ) \land ( \forall i , b \thinspace i \in H ) \land \forall k , c \thinspace k \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generators_mem_of_modified_mem
+    (H : Subgroup D)
+    (a b : Fin g → D)
+    (c : Fin n → D)
+    (h : ∀ s, DualGenerators a b c s ∈ H) :
+    (∀ i, a i ∈ H) ∧ (∀ i, b i ∈ H) ∧ ∀ k, c k ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FilledCusp"]
+    m1["CocycleKillsBoundaries"]
+    m2["Duality"]
+    m3["UniquenessReduction"]
+    m4["DenseGenerators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.FilledCusp](../Statements/FilledCusp.lean) · [Cocycles.CocycleKillsBoundaries](CocycleKillsBoundaries.lean) · [Cocycles.Duality](Duality.lean) · [Assembly.UniquenessReduction](../Assembly/UniquenessReduction.lean) · [SurfaceGroups.DenseGenerators](../SurfaceGroups/DenseGenerators.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 13 | [Cocycles/Count](Count.lean) → [Assembly/FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean) |
 | Pairing | 1 | [Cocycles/Duality](Duality.lean) → [Pairing/SurfaceWithAddedCusp](../Pairing/SurfaceWithAddedCusp.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

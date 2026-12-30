@@ -16,17 +16,49 @@ One exit from this directory is [CentralCharacterValuation](CentralCharacterValu
 
 [BasicWeight/CentralCharacterValuation](CentralCharacterValuation.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralCharacterValuation.lean](CentralCharacterValuation.lean#L44) at line 44
+## Statement of `expUnit_add₄`
 
-~~~lean
-theorem ArtinGalois.Fam.centralCharacterIntegral_holds : ArtinGalois.Fam.CentralCharacterIntegral := by
-~~~
+In this directory, [BasicWeight.CentralCharacterAtInfinity](CentralCharacterAtInfinity.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularAlgebraicSphericalVector.lean](RegularAlgebraicSphericalVector.lean#L84) at line 84
+- $( s \thinspace t : \mathbb{R} )$
 
-~~~lean
-theorem ArtinGalois.Fam.regularAlgebraicVectorSameSatake_holds : ArtinGalois.Fam.RegularAlgebraicVectorSameSatake := by
-~~~
+The conclusion is
+
+$$
+\mathsf{eu} \thinspace ( s + t ) = \mathsf{eu} \thinspace s \cdot \mathsf{eu} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expUnit_add₄
+    (s t : ℝ) :
+    eu (s + t) = eu s * eu t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalCuspidal"]
+    m1["CentralCharacter<br/>AtInfinity"]
+    m2["SatakeAndInfinity"]
+    m3["Integrality"]
+    m4["CentralCharacter<br/>FiniteOrder"]
+    m5["FrobeniusValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormSpan.SphericalCuspidal](../CuspFormSpan/SphericalCuspidal.lean) · [BasicWeight.CentralCharacterAtInfinity](CentralCharacterAtInfinity.lean) · [Rationality.SatakeAndInfinity](../Rationality/SatakeAndInfinity.lean) · [CohomologyComparison.Integrality](../../Statements/CohomologyComparison/Integrality.lean) · [BasicWeight.CentralCharacterFiniteOrder](CentralCharacterFiniteOrder.lean) · [CentralCharacter.FrobeniusValues](../../Families/CentralCharacter/FrobeniusValues.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [BasicWeight/CentralCharacterAtInfinity](CentralCharacterAtInfinity.lean) → [CentralCharacter/FrobeniusValues](../../Families/CentralCharacter/FrobeniusValues.lean) |
 | CohomologicalWeights | 1 | [BasicWeight/RegularAlgebraicSphericalVector](RegularAlgebraicSphericalVector.lean) → [CohomologicalWeights/UnramifiedPlaces](../CohomologicalWeights/UnramifiedPlaces.lean) |
 | Weights | 1 | [BasicWeight/CentralCharacterUnitary](CentralCharacterUnitary.lean) → [Weights/ScalarAction](../Weights/ScalarAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

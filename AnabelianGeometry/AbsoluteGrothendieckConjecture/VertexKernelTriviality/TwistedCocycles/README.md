@@ -16,17 +16,50 @@ One exit from this directory is [CountFromGenerators](CountFromGenerators.lean),
 
 [TwistedCocycles/CountFromGenerators](CountFromGenerators.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountFromGenerators.lean](CountFromGenerators.lean#L89) at line 89
+## Statement of `le_normaliser_of_conj_mem`
 
-~~~lean
-theorem exists_fixedPointFree_commutative_quotient (p : ℕ) [Fact p.Prime] : Z_Cut p := by
-~~~
+In this directory, [TwistedCocycles.CommonZeroSet](CommonZeroSet.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonZeroSet.lean](CommonZeroSet.lean#L107) at line 107
+- $( N \thinspace B : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem exists_relIndex_commonZeroSubgroup_eq_pow [Finite (locallyConstantTwistedCocycles N L)] (l m : ℕ) (hl : l.Prime) (hK : Nat.card K = l ^ m) :
-~~~
+- $( h : \forall g \in N , \forall s \in B , g \cdot s \cdot g^{-1} \in B )$
+
+Here $\mathbf{N1}$ denotes `SubgroupNormaliser`.
+
+The conclusion is
+
+$$
+N \le \mathbf{N1} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_normaliser_of_conj_mem
+    (N B : Subgroup F)
+    (h : ∀ g ∈ N, ∀ s ∈ B, g * s * g⁻¹ ∈ B) :
+    N ≤ SubgroupNormaliser B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cardinality"]
+    m1["CommonZeroSet"]
+    m2["FaithfulCharacter"]
+    m3["CountFromGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwistedCocycles.Cardinality](Cardinality.lean) · [TwistedCocycles.CommonZeroSet](CommonZeroSet.lean) · [TwistedCocycles.FaithfulCharacter](FaithfulCharacter.lean) · [TwistedCocycles.CountFromGenerators](CountFromGenerators.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GraphSystemTheorems.lean | 1 | [TwistedCocycles/CountFromGenerators](CountFromGenerators.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) |
 | SurfaceGroupCharacters | 1 | [TwistedCocycles/CountFromGenerators](CountFromGenerators.lean) → [SurfaceGroupCharacters/TwistedCocycleCount](../SurfaceGroupCharacters/TwistedCocycleCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

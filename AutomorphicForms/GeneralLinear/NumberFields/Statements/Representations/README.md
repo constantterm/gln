@@ -16,17 +16,48 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Automorphi
 
 [Representations/Theorem](Theorem.lean) → [CuspFormCorrespondence/Main](../../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/Main.lean) → [CuspFormCorrespondence/GaloisMain](../../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L21) at line 21
+## Statement of `mem`
 
-~~~lean
-theorem GeneralLinearForms.MainStatements₂.representations_theorem_of_transfers : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.MainStatements₂.Result :=
-~~~
+In this directory, [Representations.LanglandsGroup](LanglandsGroup.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L365) at line 365
+- $( h : S . \mathsf{Carries} \thinspace x \thinspace \varepsilon )$
 
-~~~lean
-theorem norm_pow_sub {F : Type*} [NormedField F] [IsUltrametricDist F] {x y : F} (a : ‖x‖ ≤ 1) (b : ‖y‖ ≤ 1) (n : ℕ) : ‖x ^ n - y ^ n‖ ≤ ‖x - y‖ := by
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+z \in S . L . \mathsf{sub} \thinspace \varepsilon \leftrightarrow x^{-1} \cdot z \cdot x \in S . M . H \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (h : S.Carries x ε)
+    (z) :
+    z ∈ S.L.sub ε ↔ x⁻¹ * z * x ∈ S.M.H F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["LanglandsGroup"]
+    m2["Theorem"]
+    m3["GroupAndPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Representations.Steps](Steps.lean) · [Representations.LanglandsGroup](LanglandsGroup.lean) · [Representations.Theorem](Theorem.lean) · [RepresentationsGoodField.GroupAndPlaces](../RepresentationsGoodField/GroupAndPlaces.lean)
 
 ## Files here
 
@@ -80,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 8 | [Representations/Theorem](Theorem.lean) → [CuspFormCorrespondence/Main](../../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/Main.lean) |
 | LocalFactors | 3 | [Representations/ConductorRootNumber](ConductorRootNumber.lean) → [LocalFactors/GodementJacquetConstants](../LocalFactors/GodementJacquetConstants.lean) |
 | Complements | 2 | [Representations/Theorem](Theorem.lean) → [Complements/Basic](../Complements/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

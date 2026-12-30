@@ -16,17 +16,52 @@ One exit from this directory is [Building/Vertices](Building/Vertices.lean), imp
 
 [Building/Vertices](Building/Vertices.lean) → [Tubes/LimitDeformation](../Deformation/Tubes/LimitDeformation.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Building/Vertices.lean](Building/Vertices.lean#L67) at line 67
+## Statement of `form_eq_zero`
 
-~~~lean
-theorem spread_eq_one_of_iwahori (h : ∀ i j, ‖δ i j‖₊ ≤ 1 ∧ (i < j → ‖δ i j‖₊ < 1)) (M : z ∈ chamber) : spread (δ • z) z = 1 := by
-~~~
+In this directory, [HalfSpace.Defs](Defs.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Building/Peaks.lean](Building/Peaks.lean#L157) at line 157
+- $\lbrace z : \mathsf{Hs} \thinspace m \rbrace$
 
-~~~lean
-theorem exists_centre : ∃ c > (0 : ℝ), ∃ K : ℝ≥0, ∀ (n) (γ : Fin n → GL (Fin (m + 1)) ℚ_[ℓ]), ∃ x, ∀ z,
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+z . \mathsf{form} \thinspace a = 0 \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_eq_zero
+    {z : Hs m}
+    {a} :
+    z.form a = 0 ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OnePrime"]
+    m1["Defs"]
+    m2["NefWeights"]
+    m3["NormDistance"]
+    m4["ResidueAffineSpace"]
+    m5["StepFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HalfSpace.OnePrime](OnePrime.lean) · [HalfSpace.Defs](Defs.lean) · [PadicHalfSpace.NefWeights](../../SteinbergRankThree/PadicHalfSpace/NefWeights.lean) · [Building.NormDistance](Building/NormDistance.lean) · [Vertex.ResidueAffineSpace](Vertex/ResidueAffineSpace.lean) · [Lists.StepFunctions](../Lamination/Lists/StepFunctions.lean)
 
 ## Subdirectories
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 7 | [Building/Vertices](Building/Vertices.lean) → [Tubes/LimitDeformation](../Deformation/Tubes/LimitDeformation.lean) |
 | Frames | 5 | [HalfSpace/GraphIdeals](GraphIdeals.lean) → [ScalarSections/PeakCutoff](../Frames/ScalarSections/PeakCutoff.lean) |
 | Minors | 3 | [HalfSpace/CanonicalWeight](CanonicalWeight.lean) → [Minors/StandardChamber](../Minors/StandardChamber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

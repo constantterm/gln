@@ -16,17 +16,52 @@ One exit from this directory is [LocalSlicePieces](LocalSlicePieces.lean), impor
 
 [Slices/LocalSlicePieces](LocalSlicePieces.lean) → [AutomorphicFamilies/SliceCount](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SliceCount.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalSlicePieces.lean](LocalSlicePieces.lean#L12) at line 12
+## Statement of `blockSwap_blockSwap`
 
-~~~lean
-def SlMin : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (g : GlobalChoices k) (n j : ℕ), BaseField k → ∃ M₁ : ℝ, ∀ M₀ ≥ M₁, ∃ κ₀, ∀ κ ≥ κ₀,
-~~~
+In a related module on the import path, [AutomorphicFamilies.SliceCount](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SliceCount.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelContinuity.lean](KernelContinuity.lean#L9) at line 9
+- $( h : 2 \cdot r \le N )$
 
-~~~lean
-def IntegrandPointwiseContinuous : Prop := ArtinGalois.AutomorphicHeckeAnalysis.Th.ArchReg → ArtinGalois.AdelicMeasuresSpectralDensities.Unimod → ArtinGalois.BaseChangeLemmaOfInputs.ConjStd →
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+\mathsf{blockSwap}_{2} \thinspace h \thinspace ( \mathsf{blockSwap}_{2} \thinspace h \thinspace i ) = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockSwap_blockSwap
+    (h : 2 * r ≤ N)
+    (i) :
+    blockSwap₂ h (blockSwap₂ h i) = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSlicePieces"]
+    m1["SliceCount"]
+    m2["UniformOrder<br/>CentralCharacter"]
+    m3["StandardConjugation"]
+    m4["Unimodularity"]
+    m5["PointwiseMajorant"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Slices.LocalSlicePieces](LocalSlicePieces.lean) · [AutomorphicFamilies.SliceCount](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SliceCount.lean) · [Slices.UniformOrderCentralCharacter](UniformOrderCentralCharacter.lean) · [ThetaSystems.StandardConjugation](../ThetaSystems/StandardConjugation.lean) · [AdelicMeasures.Unimodularity](../AdelicMeasures/Unimodularity.lean) · [Slices.PointwiseMajorant](PointwiseMajorant.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 2 | [Slices/UniformOrderCentralCharacter](UniformOrderCentralCharacter.lean) → [ConditionalForms/Part01](../ConditionalForms/Part01.lean) |
 | ConverseTheorem | 2 | [Slices/UniformOrderCentralCharacter](UniformOrderCentralCharacter.lean) → [ConverseTheorem/AdmissibleTranslations](../ConverseTheorem/AdmissibleTranslations.lean) |
 | Orbits | 2 | [Slices/UniformOrderCentralCharacter](UniformOrderCentralCharacter.lean) → [Orbits/OrbitsWithCentralCharacter](../Orbits/OrbitsWithCentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

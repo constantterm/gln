@@ -16,17 +16,51 @@ One exit from this directory is [DegenerationBoundKey](DegenerationBoundKey.lean
 
 [WeightedValues/DegenerationBoundKey](DegenerationBoundKey.lean) → [Tiling/WeightedValues](../WeightedValues.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegenerationBoundKey.lean](DegenerationBoundKey.lean#L148) at line 148
+## Statement of `type_of_part_ne_zero`
 
-~~~lean
-theorem PartBound.letterWeightedValue_le_of_partBound {φ : IntegralFunctional V} (h : φ.PartBound T wt s C) (h0 : T ≠ 0) : φ.letterWeightedValue T wt ≤ s :=
-~~~
+In this directory, [WeightedValues.Parts](Parts.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $\lbrace \tau : \forall v , \Lambda \thinspace v \to \mathbb{N} \rbrace$
 
-~~~lean
-structure IntegralFunctional (V : Type) [Fintype V] [DecidableEq V] where
-~~~
+- $\lbrace z : \forall v , \mathsf{Fin} \thinspace n \to X \thinspace v \rbrace$
+
+- $( h : \mathsf{part} \thinspace c \thinspace T \thinspace n \thinspace \tau \thinspace z \ne 0 )$
+
+The conclusion is
+
+$$
+\forall v , \mathsf{cnt} \thinspace ( c \thinspace v ) \thinspace ( z \thinspace v ) = \tau \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem type_of_part_ne_zero
+    {τ : ∀ v, Λ v → ℕ}
+    {z : ∀ v, Fin n → X v}
+    (h : part c T n τ z ≠ 0) :
+    ∀ v, cnt (c v) (z v) = τ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Parts"]
+    m2["DegenerationBoundKey"]
+    m3["TypeClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeightedValues.Defs](Defs.lean) · [WeightedValues.Parts](Parts.lean) · [WeightedValues.DegenerationBoundKey](DegenerationBoundKey.lean) · [PowerParts.TypeClasses](../PowerParts/TypeClasses.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightedValues.lean | 2 | [WeightedValues/Defs](Defs.lean) → [Tiling/WeightedValues](../WeightedValues.lean) |
 | FunctionalLaws.lean | 1 | [WeightedValues/Degenerations](Degenerations.lean) → [Tiling/FunctionalLaws](../FunctionalLaws.lean) |
 | PowerParts | 1 | [WeightedValues/Parts](Parts.lean) → [PowerParts/TypeClasses](../PowerParts/TypeClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

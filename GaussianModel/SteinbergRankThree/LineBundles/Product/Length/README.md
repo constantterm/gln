@@ -16,17 +16,45 @@ One exit from this directory is [Interiors](Interiors.lean), imported by [Isogen
 
 [Length/Interiors](Interiors.lean) → [Twist/SegreRowKernel](../../Isogeny/Twist/SegreRowKernel.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Interiors.lean](Interiors.lean#L180) at line 180
+## Statement of `outer_zero`
 
-~~~lean
-theorem Shallow.relLength_ne_top (w : Shallow A B) (f : relLength A (deep 1 A) ≠ ⊤) : relLength A B ≠ ⊤ := by
-~~~
+In this directory, [Length.TensorProduct](TensorProduct.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedLattices.lean](BoundedLattices.lean#L148) at line 148
+- $( m : M )$
 
-~~~lean
-theorem exists_proj_matrix (c : S.Countable) {X : K.Sub ι} (o : On Sᶜ X) :
-~~~
+The conclusion is
+
+$$
+\mathsf{outer} \thinspace ( 0 : \alpha \to \mathsf{Bop} \thinspace K ) \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outer_zero
+    (m : M) :
+    outer (0 : α → Bop K) m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticesOffSites"]
+    m1["TensorProduct"]
+    m2["Uniqueness"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Length.LatticesOffSites](LatticesOffSites.lean) · [Length.TensorProduct](TensorProduct.lean) · [Length.Uniqueness](Uniqueness.lean) · [Length.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Permutation | 2 | [Length/Defs](Defs.lean) → [Permutation/Defs](../Permutation/Defs.lean) |
 | GradedModules.lean | 1 | [Length/Main](Main.lean) → [Product/GradedModules](../GradedModules.lean) |
 | SteinbergForms | 1 | [Length/BoundedLattices](BoundedLattices.lean) → [Splitting/Hensel](../../../../SteinbergForms/Sheets/Splitting/Hensel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

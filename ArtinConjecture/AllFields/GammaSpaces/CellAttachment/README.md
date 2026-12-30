@@ -16,17 +16,47 @@ One exit from this directory is [MayerVietoris](MayerVietoris.lean), imported by
 
 [CellAttachment/MayerVietoris](MayerVietoris.lean) → [PatchedLimit/ComplexColimit](../../SphereSpectrum/PatchedLimit/ComplexColimit.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MayerVietoris.lean](MayerVietoris.lean#L75) at line 75
+## Statement of `redMk_base`
 
-~~~lean
-lemma mv_quasiIso (s : IsPushout f g u v) (hf : QuasiIso f) : QuasiIso v := by
-~~~
+In this directory, [CellAttachment.ReducedSuspensionSpectrum](ReducedSuspensionSpectrum.lean#L44) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableRange.lean](StableRange.lean#L130) at line 130
+$$
+( X : \mathsf{GammaSet}_{2} )
+$$
 
-~~~lean
-theorem exists_cells {U : SimplicialGSet (Γ × κˣ)} {d : ℕ} (hU : Dim U d) (hZ : ∀ o, Reduced (Z.obj o)) (f : toK.obj U ⋙ free ⟶ Z)
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{bases} \thinspace X , \mathsf{redMk} \thinspace R \thinspace X \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma redMk_base
+    (X : GammaSet₂) :
+    ∀ x ∈ bases X, redMk R X x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MappingCylinder"]
+    m1["ReducedSuspension<br/>Spectrum"]
+    m2["SphereDefs"]
+    m3["StableRange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CellAttachment.MappingCylinder](MappingCylinder.lean) · [CellAttachment.ReducedSuspensionSpectrum](ReducedSuspensionSpectrum.lean) · [Delooping.SphereDefs](../Delooping/SphereDefs.lean) · [CellAttachment.StableRange](StableRange.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equivariant | 1 | [CellAttachment/StableRange](StableRange.lean) → [Equivariant/FreeCells](../Equivariant/FreeCells.lean) |
 | SphereSpectrum | 1 | [CellAttachment/MayerVietoris](MayerVietoris.lean) → [PatchedLimit/ComplexColimit](../../SphereSpectrum/PatchedLimit/ComplexColimit.lean) |
 | TwistedChains | 1 | [CellAttachment/Retractions](Retractions.lean) → [TwistedChains/Induction](../TwistedChains/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

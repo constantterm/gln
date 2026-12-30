@@ -16,17 +16,45 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Line
 
 [InducingDimension/LowerBound](LowerBound.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L58) at line 58
+## Statement of `mem_Cen`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.typeDimensionLowerBoundClaim_holds : ArtinGalois.EllipticWhittakerLocal.TypeDimensionLowerBoundClaim := by
-~~~
+In this directory, [InducingDimension.Centraliser](Centraliser.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $\lbrace \beta \thinspace A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace k \rbrace$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.typeDimensionOfBounds_holds : ArtinGalois.EllipticWhittakerLocal.TypeDimensionOfBounds := by
-~~~
+The conclusion is
+
+$$
+A \in \mathsf{Cen} \thinspace \beta \leftrightarrow A \cdot \beta = \beta \cdot A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Cen
+    {β A : Matrix (Fin n) (Fin n) k} :
+    A ∈ Cen β ↔ A * β = β * A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceElements"]
+    m1["Centraliser"]
+    m2["IsotypicPart"]
+    m3["LocalRingLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducingDimension.CongruenceElements](CongruenceElements.lean) · [InducingDimension.Centraliser](Centraliser.lean) · [InducingDimension.IsotypicPart](IsotypicPart.lean) · [InducingDimension.LocalRingLowerBound](LocalRingLowerBound.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 6 | [InducingDimension/LowerBound](LowerBound.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) |
 | HeckeAlgebras | 1 | [InducingDimension/Reduction](Reduction.lean) → [SatakePowerSums/DiagonalCosets](../../HeckeAlgebras/SatakePowerSums/DiagonalCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

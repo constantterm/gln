@@ -16,17 +16,62 @@ One exit from this directory is [BoundedFibres](BoundedFibres.lean), imported by
 
 [Alignment/BoundedFibres](BoundedFibres.lean) → [Places/ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFibres.lean](BoundedFibres.lean#L28) at line 28
+## Statement of `valuationSubring_pow_mem_iff₈`
 
-~~~lean
-theorem boundedFibersConstantExtension_holds : boundedFibersConstantExtension := by
-~~~
+In this directory, [Alignment.FibreViaFrobeniusPower](FibreViaFrobeniusPower.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreViaFrobeniusPower.lean](FibreViaFrobeniusPower.lean#L22) at line 22
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem boundedFibersFixedElement_of_constantExtension (hKk : boundedFibersConstantExtension) : boundedFibersFixedElement := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( u : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( \mathsf{hk} : k \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+x^{k} \in u \leftrightarrow x \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubring_pow_mem_iff₈
+    {F : Type}
+    [Field F]
+    (u : ValuationSubring F)
+    (x : F)
+    {k : ℕ}
+    (hk : k ≠ 0) :
+    x ^ k ∈ u ↔ x ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPlace"]
+    m1["FibreViaFrobeniusPower"]
+    m2["FixedElements"]
+    m3["ConstantCompositum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Alignment.GenericPlace](GenericPlace.lean) · [Alignment.FibreViaFrobeniusPower](FibreViaFrobeniusPower.lean) · [PointsFromCrossedMaps.FixedElements](../../FundamentalGroups/PointsFromCrossedMaps/FixedElements.lean) · [Places.ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 2 | [Alignment/BoundedFibres](BoundedFibres.lean) → [Places/ConstantCompositum](../../Valuations/Places/ConstantCompositum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

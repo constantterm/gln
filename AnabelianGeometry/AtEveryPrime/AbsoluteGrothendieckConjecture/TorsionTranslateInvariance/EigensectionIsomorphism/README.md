@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigensectionIsomorphism/Main](Main.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `foxCalculusReduction_holds_atEveryPrime`
 
-~~~lean
-theorem kernelClassesInvariant_of_iso_of_fox_atEveryPrime : FunAuxiliaryStatement p → ClassesOfPointAtEveryPrime p → Iso_Cut p → Fox_Cut_atEveryPrime p → KernelClassesInvariantAtEveryPrime p := by
-~~~
+In a related module on the import path, [TorsionTranslateInvariance.ClassesOnSublattice](../ClassesOnSublattice.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FoxCalculusReductionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxCalculusReduction_holds_atEveryPrime :
+    FoxCalculusReductionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Torsion<br/>TranslateInvariance.EigensectionIsomorphism.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.ClassesOnSublattice"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.EigensectionIsomorphism.Main"]
+    m3["Statement"]
+    m4["DeterminantOperator"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.ClassesOnSublattice"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[EigensectionIsomorphism.Main](Main.lean) · [TorsionTranslateInvariance.ClassesOnSublattice](../ClassesOnSublattice.lean) · [EigensectionIsomorphism.Main](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EigensectionIsomorphism/Main.lean) · [TorsionTranslateInvariance.Statement](../Statement.lean) · [Assembly.DeterminantOperator](../../OpenGroupSplitting/Assembly/DeterminantOperator.lean) · [TorsionTranslateInvariance.ClassesOnSublattice](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/ClassesOnSublattice.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassesOnSublattice.lean | 1 | [EigensectionIsomorphism/Main](Main.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

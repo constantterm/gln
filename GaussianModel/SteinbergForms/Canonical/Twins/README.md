@@ -16,17 +16,51 @@ One exit from this directory is [SectionsInLattice](SectionsInLattice.lean), imp
 
 [Twins/SectionsInLattice](SectionsInLattice.lean) → [Separation/TwinSeparation](../Separation/TwinSeparation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionsInLattice.lean](SectionsInLattice.lean#L154) at line 154
+## Statement of `exists_small`
 
-~~~lean
-theorem exists_solution (W : Wide X σ.div) (packs : X.Packs σ.div) {c t a I} {B : Y.Pt → K.Sub (Fin N)} (h : (σ.chart Y).IsLine θ η w q c t a B)
-~~~
+In this directory, [Twins.GaussLengths](GaussLengths.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L121) at line 121
+- $( p : v . \mathsf{Pos} )$
 
-~~~lean
-theorem Twigs.slow [Finite ι] (X : Twigs Q) (Z : ∀ p, (C p).Twinned) (pure : X.Pure) (frames : ∀ {δ T}, T ∈ X.frames δ → ∀ p, T.From (Z p) δ)
-~~~
+- $( C : \mathbb{R} )$
+
+- $( z : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists e \gt 0 , e \le 1 \land C \cdot e \le \varepsilon \land \forall i , e \lt v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (p : v.Pos)
+    (C : ℝ)
+    (z : 0 < ε) :
+    ∃ e > 0, e ≤ 1 ∧ C * e ≤ ε ∧ ∀ i, e < v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalReadings"]
+    m1["GaussLengths"]
+    m2["FormsToJets"]
+    m3["WideLines"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Twins.DiagonalReadings](DiagonalReadings.lean) · [Twins.GaussLengths](GaussLengths.lean) · [Twins.FormsToJets](FormsToJets.lean) · [Twins.WideLines](WideLines.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalModel | 6 | [Twins/SectionsInLattice](SectionsInLattice.lean) → [RationalFunctions/Spans](../RationalModel/RationalFunctions/Spans.lean) |
 | Separation | 4 | [Twins/SectionsInLattice](SectionsInLattice.lean) → [Separation/TwinSeparation](../Separation/TwinSeparation.lean) |
 | CoveringMap | 3 | [Twins/Main](Main.lean) → [CoveringMap/ChartsOnLimitFibres](../CoveringMap/ChartsOnLimitFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

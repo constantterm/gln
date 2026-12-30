@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Pol
 
 [SpecialPoints/Main](Main.lean) → [Polynomials/PatternCoordinates](../../Separation/SpecialFibre/Polynomials/PatternCoordinates.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `mem_matricesWithRowsInSubgroup`
 
-~~~lean
-theorem exists_coord (eig : ∀ a, Q.pos a = x.eig a) (line : IsLine Q (adic K 𝕜) m C) (full : C.IsFull) (ample : Line.Ample 𝒰) (p : Coordinates.Pattern L)
-~~~
+In this directory, [SpecialPoints.StandardVertex](StandardVertex.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace c \thinspace m \rbrace$
 
-~~~lean
-def Ample (𝒰 : Set (Maass.Frame L (Shift v) (Away v))) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `matricesWithRowsInSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{matL} \thinspace ( e \thinspace c ) \in \mathbf{N1} \thinspace m \leftrightarrow \forall j , c \thinspace j \in \mathsf{Line} . \mathsf{disc} \thinspace v \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_matricesWithRowsInSubgroup
+    {c m} :
+    matL (e c) ∈ matricesWithRowsInSubgroup m ↔ ∀ j, c j ∈ Line.disc v m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelsAndLattice"]
+    m1["StandardVertex"]
+    m2["Defs"]
+    m3["Discs"]
+    m4["RationalCoordinates"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticGroup.LevelsAndLattice](../../ArithmeticGroup/LevelsAndLattice.lean) · [SpecialPoints.StandardVertex](StandardVertex.lean) · [Interpolation.Defs](../Interpolation/Defs.lean) · [Sites.Discs](../../Line/Sites/Discs.lean) · [SpecialPoints.RationalCoordinates](RationalCoordinates.lean) · [SpecialPoints.Frames](Frames.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraic | 1 | [SpecialPoints/Main](Main.lean) → [CoordinateFunctions/ShimuraReciprocity](../Algebraic/CoordinateFunctions/ShimuraReciprocity.lean) |
 | Separation | 1 | [SpecialPoints/Main](Main.lean) → [Polynomials/PatternCoordinates](../../Separation/SpecialFibre/Polynomials/PatternCoordinates.lean) |
 | Shimura | 1 | [SpecialPoints/Defs](Defs.lean) → [Shimura/ReciprocityLaw](../../Shimura/ReciprocityLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

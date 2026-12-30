@@ -16,17 +16,47 @@ One exit from this directory is [CurveClass](CurveClass.lean), imported by [Tore
 
 [CurvesInTori/CurveClass](CurveClass.lean) → [Curve/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CurveClass.lean](CurveClass.lean#L64) at line 64
+## Statement of `minimal_iff_minimalIn_top`
 
-~~~lean
-theorem curveClassLemmas_holds : CurveClassLemmasOf := by
-~~~
+In this directory, [CurvesInTori.MinimalInFactor](MinimalInFactor.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedded.lean](Embedded.lean#L344) at line 344
+- $( c : \mathsf{Curve} \thinspace \Lambda )$
 
-~~~lean
-theorem curveEmbeddingLemmas_holds : CurveEmbeddingLemmasOf := by
-~~~
+The conclusion is
+
+$$
+c . \mathsf{Minimal} \leftrightarrow c . \mathsf{MinimalIn} \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma minimal_iff_minimalIn_top
+    (c : Curve Λ) :
+    c.Minimal ↔ c.MinimalIn ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["MinimalInFactor"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [CurvesInTori.MinimalInFactor](MinimalInFactor.lean) · [Curve.Main](../Main.lean) · [Jacobian.Main](../../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 8 | [CurvesInTori/CurveClass](CurveClass.lean) → [Curve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

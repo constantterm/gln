@@ -16,17 +16,56 @@ One exit from this directory is [CharactersAndWeights/WeightExistence](Character
 
 [CharactersAndWeights/WeightExistence](CharactersAndWeights/WeightExistence.lean) → [UnrestrictedRamification/HeckeCharacter](../../ReciprocityLaw/UnrestrictedRamification/HeckeCharacter.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CharactersAndWeights/WeightExistence.lean](CharactersAndWeights/WeightExistence.lean#L68) at line 68
+## Statement of `em_lt`
 
-~~~lean
-theorem weightsExistUnique_of_weightDataExists (_ck : ProPGrothendieck.NumberFieldCase₂.CharacterClosedLeCyclotomicKer) (_fr : ProPGrothendieck.NumberFieldCase₂.WeightDataExists) : ProPGrothendieck.Numb…
-~~~
+In this subtree, [AbsoluteForm.Embeddings](AbsoluteForm/Embeddings.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharactersAndWeights/FrobeniusData.lean](CharactersAndWeights/FrobeniusData.lean#L99) at line 99
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobeniusData_unique_of_coprime {A : Type} [CommGroup A] {m : ℕ} {ψ : (Ω ≃ₐ[K] Ω) →* A} {d d'} (h : Fd m ψ d) (h' : Fd m ψ d') {I} (c : IsNonzeroCoprimeIdeal m I) : om d I = om d' I := idealExte…
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( V : \mathbf{N1} \thinspace \Omega )$
+
+- $( x : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_lt
+    {Ω : Type}
+    [Field Ω]
+    (V : ValuationSubring Ω)
+    (x : Ω) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingFixedElements"]
+    m1["Embeddings"]
+    m2["ValuationRing<br/>Localisation"]
+    m3["PlaceOverPrime"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbsoluteForm.EmbeddingFixedElements](AbsoluteForm/EmbeddingFixedElements.lean) · [AbsoluteForm.Embeddings](AbsoluteForm/Embeddings.lean) · [Tower.ValuationRingLocalisation](../FourPuncturedLine/Tower/ValuationRingLocalisation.lean) · [ConstantFieldExtension.PlaceOverPrime](../FourPuncturedLine/ConstantFieldExtension/PlaceOverPrime.lean)
 
 ## Subdirectories
 
@@ -72,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 3 | [AbsoluteForm/CharacterNormalisedAtPlace](AbsoluteForm/CharacterNormalisedAtPlace.lean) → [AlgebraicCurves/TowerValuation](../Birational/AlgebraicCurves/TowerValuation.lean) |
 | Curves | 2 | [AbsoluteForm/CharacterNormalisedAtPlace](AbsoluteForm/CharacterNormalisedAtPlace.lean) → [Part02/Part08](../Curves/Part02/Part08.lean) |
 | FourPuncturedLine | 2 | [AbsoluteForm/Embeddings](AbsoluteForm/Embeddings.lean) → [Tower/ValuationRingLocalisation](../FourPuncturedLine/Tower/ValuationRingLocalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Logarithm](Logarithm.lean), imported by [Analys
 
 [MultiplicativeGroup/Logarithm](Logarithm.lean) → [WeightCharacter/ExpLog](../../../../AllFields/EveryField/Analysis/WeightCharacter/ExpLog.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Logarithm.lean](Logarithm.lean#L175) at line 175
+## Statement of `dual_idem`
 
-~~~lean
-theorem exists_tilts (le : ∀ n, ‖a n‖ ≤ 1) (h : ∀ n N, ‖a (n + N) ^ p ^ N - a n‖ ≤ ‖(p : ℂ_[p])‖) : ∃ T, Tilts T a := by
-~~~
+In this directory, [MultiplicativeGroup.Generator](Generator.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $( N )$
 
-~~~lean
-theorem exists_gen [DecidableEq ι] (h : G.IsMult w c) {z : P.Roots p} (U : Unif p K) {I : ι → Emb p K} {v : G.X}
-~~~
+The conclusion is
+
+$$
+S . \mathsf{dual} \thinspace N \cdot S . \mathsf{dual} \thinspace N = S . \mathsf{dual} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_idem
+    (N) :
+    S.dual N * S.dual N = S.dual N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterCover"]
+    m1["Generator"]
+    m2["Statement"]
+    m3["Hartogs"]
+    m4["Main"]
+    m5["Measure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultiplicativeGroup.CharacterCover](CharacterCover.lean) · [MultiplicativeGroup.Generator](Generator.lean) · [Covers.Statement](../Covers/Statement.lean) · [Families.Hartogs](../Families/Hartogs.lean) · [MultiplicativeGroup.Main](Main.lean) · [MultiplicativeGroup.Measure](Measure.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 3 | [MultiplicativeGroup/Logarithm](Logarithm.lean) → [Tower/ArtinHasse](../Tower/ArtinHasse.lean) |
 | ZetaCocycles | 3 | [MultiplicativeGroup/Measure](Measure.lean) → [StandardCover/MultiplicativePlace](../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/StandardCover/MultiplicativePlace.lean) |
 | AllFields | 1 | [MultiplicativeGroup/Logarithm](Logarithm.lean) → [WeightCharacter/ExpLog](../../../../AllFields/EveryField/Analysis/WeightCharacter/ExpLog.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

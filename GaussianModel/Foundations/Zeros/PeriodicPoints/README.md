@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Zero
 
 [PeriodicPoints/Main](Main.lean) → [Zeros/Primes](../Primes.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `pos_of_classes`
 
-~~~lean
-theorem Orbits.le_measure (h : Orbits x H ℓ) (k : C.energy.Crosses κ) (n : 0 ≤ ℓ) (p : 0 < t) (ex : ∀ i, ∃ θ ∈ H i, Z.pos θ = t)
-~~~
+In this directory, [PeriodicPoints.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitPiece.lean](OrbitPiece.lean#L49) at line 49
+- $\lbrace H : \mathsf{Subgroup} \thinspace Z \rbrace$
 
-~~~lean
-theorem piece {Φ : Lin} [Tensor Φ] (x : PPoint C.Const C.Alg Φ) {θ : Z} (period : ∀ X : L.Sub Unit, C.Alg X → x (C.tr θ⁻¹ X) = x X)
-~~~
+- $\lbrace z \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{classes} \thinspace H \thinspace t \to Z . \mathsf{pos} \thinspace z = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_of_classes
+    {H : Subgroup Z}
+    {z} :
+    z ∈ classes H t → Z.pos z = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitPiece"]
+    m1["Main"]
+    m2["Primes"]
+    m3["Periods"]
+    m4["Support"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PeriodicPoints.OrbitPiece](OrbitPiece.lean) · [PeriodicPoints.Main](Main.lean) · [Zeros.Primes](../Primes.lean) · [Frobenius.Periods](../../../MaassForms/TwoLegs/Frobenius/Periods.lean) · [DecompositionGroups.Support](../../../SteinbergRankThree/Shimura/DecompositionGroups/Support.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Primes.lean | 1 | [PeriodicPoints/Main](Main.lean) → [Zeros/Primes](../Primes.lean) |
 | QuaternionForms | 1 | [PeriodicPoints/OrbitPiece](OrbitPiece.lean) → [Triangle/TwoFactors](../../../QuaternionForms/GlobalCurve/Cover/Triangle/TwoFactors.lean) |
 | SteinbergRankThree | 1 | [PeriodicPoints/Main](Main.lean) → [DecompositionGroups/Support](../../../SteinbergRankThree/Shimura/DecompositionGroups/Support.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

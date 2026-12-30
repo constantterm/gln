@@ -16,17 +16,42 @@ One exit from this directory is [DeepModuleScaling](DeepModuleScaling.lean), imp
 
 [FineSheaves/DeepModuleScaling](DeepModuleScaling.lean) → [InductiveStep/Main](../InductiveStep/Main.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [DeepModuleScaling.lean](DeepModuleScaling.lean#L38) at line 38
+## Statement of `map_mem_units`
 
-~~~lean
-theorem exists_module (K0 : 0 ≤ K) : ∀ᶠ k : ℝ in atTop, ∀ s > 0, ∃ w > (0 : ℝ), ∃ C > (0 : ℝ), ∀ (ρ : Fibres.Polytope.Broad.Root), ∀ l ≥ (1 : ℝ), ∀ x ∈ Ioc (0 : ℝ) 1, ∃ ω, Tendsto ω (𝓝[>] 0) (𝓝 0) ∧
-~~~
+In this directory, [FineSheaves.ModulusApproximation](ModulusApproximation.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [InteriorLength.lean](InteriorLength.lean#L54) at line 54
+The conclusion is
 
-~~~lean
-theorem interior_le (mem' : w + A.x ≤ t' ∧ (t' + a : ℝ) ≤ K - 1) : Far.Fine.depth (A.input γ) j a t b.1 ≤ .ofReal Λ + 2 * .ofReal c.η ∧
-~~~
+$$
+\forall s \in \mathsf{units} \thinspace Y \thinspace H , ( \mathsf{evenMoves} \thinspace Y \thinspace H ) . \mathsf{map} \thinspace s \in \mathsf{units} \thinspace Y \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_units :
+    ∀ s ∈ units Y H, (evenMoves Y H).map s ∈ units Y H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmpleDegreeThinness"]
+    m1["ModulusApproximation"]
+    m2["KernelQuotients"]
+    m3["ComplexTestBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FineSheaves.AmpleDegreeThinness](AmpleDegreeThinness.lean) · [FineSheaves.ModulusApproximation](ModulusApproximation.lean) · [FineSheaves.KernelQuotients](KernelQuotients.lean) · [FineSheaves.ComplexTestBound](ComplexTestBound.lean)
 
 ## Files here
 
@@ -78,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InductiveStep | 6 | [FineSheaves/DeepModuleScaling](DeepModuleScaling.lean) → [InductiveStep/Main](../InductiveStep/Main.lean) |
 | FactorSteps | 1 | [FineSheaves/HodgeBound](HodgeBound.lean) → [FactorSteps/ConcaveThinness](../FactorSteps/ConcaveThinness.lean) |
 | SquareData.lean | 1 | [FineSheaves/Regrading](Regrading.lean) → [Square/SquareData](../SquareData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AlongCurve](AlongCurve.lean), imported by [Gene
 
 [WhittakerValue/AlongCurve](AlongCurve.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlongCurve.lean](AlongCurve.lean#L64) at line 64
+## Statement of `eval_zero_PP_eq_one`
 
-~~~lean
-theorem main : St_curve → St_rev → LiouvilleTypeTheorem → CasselmanShalikaUnitTorus := by
-~~~
+In this directory, [WhittakerValue.AlongCurve](AlongCurve.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( u : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → LocalIntertwining.FamilyWhittakerIsLaurentPolynomial → SphericalVectors.St_S → SphericalVectors.SphericalWhittakerConstantTerm → SphericalVectors.SphericalWhitta…
-~~~
+The conclusion is
+
+$$
+( \mathsf{PP} \thinspace u ) . \mathsf{eval} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_zero_PP_eq_one
+    (u : Fin n → Fin n → ℂ) :
+    (PP u).eval 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerValue"]
+    m1["AlongCurve"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Curve"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SphericalVectors.WhittakerValue](../../../SphericalVectors/WhittakerValue.lean) · [WhittakerValue.AlongCurve](AlongCurve.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Polynomials.Curve](../Polynomials/Curve.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [WhittakerValue/AlongCurve](AlongCurve.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

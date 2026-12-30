@@ -16,17 +16,45 @@ One exit from this directory is [LocalUnits](LocalUnits.lean), imported by [AllF
 
 [StageAnnihilator/LocalUnits](LocalUnits.lean) → [Assembly/ConstantLimitField](../ConstantLimitField.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalUnits.lean](LocalUnits.lean#L82) at line 82
+## Statement of `tq_eq_one_iff`
 
-~~~lean
-theorem null_eqEnd_of_dvd {B V Γ Δ : Type} [CommRing B] [Algebra Λ B] [AddCommGroup V] [Module Λ V] [Module B V] [IsScalarTower Λ B V] [Group Γ]
-~~~
+In this directory, [StageAnnihilator.TorusModule](TorusModule.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $\lbrace t : \mathsf{Tor} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem Deep.stage (H : Deep S A S₀ A₀ χ χ₀ w) (hA : CompactOpen S₀ A₀) (two : IsUnit (2 : Λ)) {I : Ideal Λ} (hI : I ≠ ⊤)
-~~~
+The conclusion is
+
+$$
+\mathsf{tq} \thinspace S \thinspace A \thinspace t = 1 \leftrightarrow \forall v \in S , \forall i , t \thinspace v \thinspace i \in A \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tq_eq_one_iff
+    {t : Tor K N} :
+    tq S A t = 1 ↔ ∀ v ∈ S, ∀ i, t v i ∈ A v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureTensors"]
+    m1["TorusModule"]
+    m2["CoefficientModules"]
+    m3["FreeTorusAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StageAnnihilator.PureTensors](PureTensors.lean) · [StageAnnihilator.TorusModule](TorusModule.lean) · [Induction.CoefficientModules](../Induction/CoefficientModules.lean) · [StageAnnihilator.FreeTorusAction](FreeTorusAction.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [StageAnnihilator/LocalUnits](LocalUnits.lean) → [ChartModule/DiamondOperators](../../../AllFieldsProofs/PatchedComplexes/ChartModule/DiamondOperators.lean) |
 | ConstantLimitField.lean | 1 | [StageAnnihilator/LocalUnits](LocalUnits.lean) → [Assembly/ConstantLimitField](../ConstantLimitField.lean) |
 | SingleStage.lean | 1 | [StageAnnihilator/Main](Main.lean) → [Assembly/SingleStage](../SingleStage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

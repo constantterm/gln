@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Character/Means/
 
 [Mean/Main](Main.lean) → [Means/IrreducibleMean](../../Character/Means/IrreducibleMean.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L150) at line 150
+## Statement of `log_sub_mem`
 
-~~~lean
-theorem hasMean_zero (no : ∀ β, T.w = 2 * β → T.tate β ∉ T.lattice.hull.space) : Character.HasMean a 0 := by
-~~~
+In this directory, [Mean.GrowingSequences](GrowingSequences.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Recurrence.lean](Recurrence.lean#L55) at line 55
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem AdicRep.Reader.IsRealVector.tendsto_recurrence (ha : R.IsRealVector W ι β a) (balanced : R.IsBalanced)
-~~~
+- $\lbrace w : \mathbb{R} \rbrace$
+
+- $( h : p \in \mathsf{window} \thinspace w \thinspace ( \mathsf{exp} \thinspace x ) )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{log} \thinspace p - x \land \mathsf{log} \thinspace p - x \le w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_sub_mem
+    {p : ℕ}
+    {w : ℝ}
+    (h : p ∈ window w (exp x)) :
+    0 ≤ log p - x ∧ log p - x ≤ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graph"]
+    m1["GrowingSequences"]
+    m2["Negligible"]
+    m3["Kernel"]
+    m4["MarkedClasses"]
+    m5["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Mean.Graph](Graph.lean) · [Mean.GrowingSequences](GrowingSequences.lean) · [Mean.Negligible](Negligible.lean) · [RandomWalk.Kernel](../RandomWalk/Kernel.lean) · [Mean.MarkedClasses](MarkedClasses.lean) · [Mean.Frobenius](Frobenius.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Character | 1 | [Mean/Main](Main.lean) → [Means/IrreducibleMean](../../Character/Means/IrreducibleMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

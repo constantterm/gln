@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [MonomialAction/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_blkOne`
 
-~~~lean
-theorem ArtinGalois.Fam.affineWeylFaithfulAction_holds : ArtinGalois.Fam.AffineWeylFaithfulAction := by
-~~~
+In this directory, [MonomialAction.ElementarySymmetric](ElementarySymmetric.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Faithful.lean](Faithful.lean#L67) at line 67
+- $( a : \mathsf{Fin} \thinspace ( 2 \cdot b + 1 ) )$
 
-~~~lean
-theorem faithful [Fintype P] {T : Finset (P → Equiv.Perm (Fin (2 * b + 1)))} (hT : IsTr T) {φ : MWt P b → R}
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{blkOne} \thinspace b \leftrightarrow a . \mathsf{val} \lt b + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_blkOne
+    (a : Fin (2 * b + 1)) :
+    a ∈ blkOne b ↔ a.val < b + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cardinalities"]
+    m1["ElementarySymmetric"]
+    m2["Faithful"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MonomialAction.Cardinalities](Cardinalities.lean) · [MonomialAction.ElementarySymmetric](ElementarySymmetric.lean) · [MonomialAction.Faithful](Faithful.lean) · [MonomialAction.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [MonomialAction/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

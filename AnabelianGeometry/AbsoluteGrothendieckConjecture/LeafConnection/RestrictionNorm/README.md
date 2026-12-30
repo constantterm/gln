@@ -16,11 +16,51 @@ One exit from this directory is [LeafRestriction](LeafRestriction.lean), importe
 
 [RestrictionNorm/LeafRestriction](LeafRestriction.lean) → [LevelZeroModule/ConnectionBound](../LevelZeroModule/ConnectionBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeafRestriction.lean](LeafRestriction.lean#L37) at line 37
+## Statement of `nu_down`
 
-~~~lean
-theorem nu_leaf_restriction_le_polyradiusGaussNorm [CharZero CC] {io : ℂ_[p] →+* CC} {β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC}
-~~~
+In a related module on the import path, [CoordinateNorm.Scaling](../CoordinateNorm/Scaling.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hG} : \mathsf{Gen} \thinspace \beta \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `HolomorphicFunctions`.
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall f \in \mathbf{N1} \thinspace \beta \thinspace r , \mathsf{HLe} \thinspace \beta \thinspace r \thinspace f \thinspace ( C \cdot Q . \mathsf{nu} \thinspace r \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_down
+    (hG : Gen β r) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ f ∈ HolomorphicFunctions β r, HLe β r f (C * Q.nu r f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scaling"]
+    m1["LeafRestriction"]
+    m2["Collected"]
+    m3["ConnectionBound"]
+    m4["RadiiNorms"]
+    m5["GroupRingDensity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[CoordinateNorm.Scaling](../CoordinateNorm/Scaling.lean) · [RestrictionNorm.LeafRestriction](LeafRestriction.lean) · [ThickLeafFunctions.Collected](../../SenOperatorWeights/ThickLeafFunctions/Collected.lean) · [LevelZeroModule.ConnectionBound](../LevelZeroModule/ConnectionBound.lean) · [DegeneratePlaneSplitting.RadiiNorms](../../ClosedGroupsModuloCusps/DegeneratePlaneSplitting/RadiiNorms.lean) · [CoordinateNorm.GroupRingDensity](../CoordinateNorm/GroupRingDensity.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [RestrictionNorm/LeafRestriction](LeafRestriction.lean) → [DegeneratePlaneSplitting/RadiiNorms](../../ClosedGroupsModuloCusps/DegeneratePlaneSplitting/RadiiNorms.lean) |
 | LevelZeroModule | 1 | [RestrictionNorm/LeafRestriction](LeafRestriction.lean) → [LevelZeroModule/ConnectionBound](../LevelZeroModule/ConnectionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CentralRepresentative/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `cK_add_eq_mul`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.centralInvariantRepresentative_holds : ArtinGalois.HarmonicFormComparison.CentralInvariantRepresentative := by
-~~~
+In this directory, [CentralRepresentative.CentralDirection](CentralDirection.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportIsForm.lean](TransportIsForm.lean#L69) at line 69
+- $( s \thinspace t : \mathbb{R} )$
 
-~~~lean
-theorem form (hI : IsStandardIdentification j M (iota M)) (hY : IsBasisVectorTransport j M (iota M) Yf) (hwt : ArtinGalois.RCt.IsWt wt σ) (hE : IsArchimedeanExtension D j σ ρi)
-~~~
+The conclusion is
+
+$$
+\mathsf{cK} \thinspace D \thinspace j \thinspace ( s + t ) = \mathsf{cK} \thinspace D \thinspace j \thinspace s \cdot \mathsf{cK} \thinspace D \thinspace j \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cK_add_eq_mul
+    (s t : ℝ) :
+    cK D j (s + t) = cK D j s * cK D j t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonMap"]
+    m1["CentralDirection"]
+    m2["ClosedZeroForms"]
+    m3["Chevalley<br/>EilenbergLinearity"]
+    m4["SmoothVectorFunctions"]
+    m5["DeterminantNorm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarmonicForms.ComparisonMap](../../Statements/HarmonicForms/ComparisonMap.lean) · [CentralRepresentative.CentralDirection](CentralDirection.lean) · [DeRhamAugmentation.ClosedZeroForms](../DeRhamAugmentation/ClosedZeroForms.lean) · [DeRhamDifferential.ChevalleyEilenbergLinearity](../DeRhamDifferential/ChevalleyEilenbergLinearity.lean) · [CentralRepresentative.SmoothVectorFunctions](SmoothVectorFunctions.lean) · [CentralRepresentative.DeterminantNorm](DeterminantNorm.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarmonicForms | 1 | [CentralRepresentative/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [LevelInduction](LevelInduction.lean), imported 
 
 [LatticeTheorem/LevelInduction](LevelInduction.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelInduction.lean](LevelInduction.lean#L1819) at line 1819
+## Statement of `S_surj`
 
-~~~lean
-theorem endM3 : EndM3 := by
-~~~
+In this directory, [LatticeTheorem.LevelInduction](LevelInduction.lean#L1026) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassSums.lean](ClassSums.lean#L998) at line 998
+- $\lbrace s : \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace N ) \rbrace$
 
-~~~lean
-theorem SchurFunctorLifts.lt : SchurFunctorLifts.LatticeTheorem :=
-~~~
+- $( \mathsf{hs} : Y \thinspace \mathsf{blk} \thinspace s )$
+
+The conclusion is
+
+$$
+\exists p , S \thinspace e \thinspace p = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S_surj
+    {s : Perm (Fin N)}
+    (hs : Y blk s) :
+    ∃ p, S e p = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LevelInduction"]
+    m2["GradedRingOfWords"]
+    m3["BranchingRule"]
+    m4["ClassSums"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [LatticeTheorem.LevelInduction](LevelInduction.lean) · [BasedRings.GradedRingOfWords](../../RepresentationTheory/BasedRings/GradedRingOfWords.lean) · [WeylIntegration.BranchingRule](../../RepresentationTheory/WeylIntegration/BranchingRule.lean) · [LatticeTheorem.ClassSums](ClassSums.lean) · [SatoTate.Main](../../AutomorphicForms/SatoTate/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [LatticeTheorem/ClassSums](ClassSums.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) |
 | RepresentationTheory | 1 | [LatticeTheorem/LevelInduction](LevelInduction.lean) → [WeylIntegration/UnitarySatakeParameters](../../RepresentationTheory/WeylIntegration/UnitarySatakeParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

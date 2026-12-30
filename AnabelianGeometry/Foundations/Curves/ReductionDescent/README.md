@@ -16,17 +16,51 @@ One exit from this directory is [ContractionProper](ContractionProper.lean), imp
 
 [ReductionDescent/ContractionProper](ContractionProper.lean) → [FrobeniusTwists/PlacesInExtension](../FrobeniusTwists/PlacesInExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContractionProper.lean](ContractionProper.lean#L38) at line 38
+## Statement of `isIntegral_over_intermediateField`
 
-~~~lean
-theorem comap_ne_top_of_finiteDimensional {K L : Type} [Field K] [Field L] [Algebra K L]
-~~~
+In this directory, [ReductionDescent.PlacesInTower](PlacesInTower.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( K : \mathbf{N1} \thinspace F \thinspace F^{\prime} )$
 
-~~~lean
-def GaloisTransitiveOnValuationSubrings : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall x : F^{\prime} , \mathsf{IsIntegral} \thinspace K \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIntegral_over_intermediateField
+    (K : IntermediateField F F') :
+    ∀ x : F', IsIntegral K x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionHypothesis"]
+    m1["PlacesInTower"]
+    m2["PlaceRestriction"]
+    m3["PlaceTrace"]
+    m4["Induction"]
+    m5["UnramifiedIntermediate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionDescent.InductionHypothesis](InductionHypothesis.lean) · [ReductionDescent.PlacesInTower](PlacesInTower.lean) · [QuotientCurve.PlaceRestriction](../../FunctionFields/QuotientCurve/PlaceRestriction.lean) · [KummerCover.PlaceTrace](../../FunctionFields/KummerCover/PlaceTrace.lean) · [ReductionDescent.Induction](Induction.lean) · [TowerReductionPlaces.UnramifiedIntermediate](../../FundamentalGroups/TowerReductionPlaces/UnramifiedIntermediate.lean)
 
 ## Files here
 
@@ -81,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [ReductionDescent/Defs](Defs.lean) → [GaloisTransitivity/Main](../../Valuations/GaloisTransitivity/Main.lean) |
 | ClassFieldTheory | 1 | [ReductionDescent/ContractionProper](ContractionProper.lean) → [HeckeCharacterPullback/NormCongruence](../../ClassFieldTheory/HeckeCharacterPullback/NormCongruence.lean) |
 | CubicCover | 1 | [ReductionDescent/KummerStepGenus](KummerStepGenus.lean) → [CubicCover/GenusOne](../CubicCover/GenusOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

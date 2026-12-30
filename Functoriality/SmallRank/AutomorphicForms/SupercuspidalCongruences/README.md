@@ -16,17 +16,52 @@ One exit from this directory is [EigenformCharacter](EigenformCharacter.lean), i
 
 [SupercuspidalCongruences/EigenformCharacter](EigenformCharacter.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenformCharacter.lean](EigenformCharacter.lean#L1338) at line 1338
+## Statement of `primeBelow_prime_and_mem`
 
-~~~lean
-theorem primeRankTameTypeExistence₂ (hup : UnitaryBaseChange.UnitaryBaseChangeAscent) (hdn : UnitaryBaseChange.UnitaryBaseChangeDescent) (hJL : SimpleTraceFormula.LocalJacquetLanglandsTransfer) (hab : B…
-~~~
+In this directory, [SupercuspidalCongruences.EigenformCharacter](EigenformCharacter.lean#L262) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibilityCorollary.lean](IrreducibilityCorollary.lean#L144) at line 144
+- $( P : \mathsf{Ideal} \thinspace \mathsf{Zb} )$
 
-~~~lean
-theorem irr_of_shape {l a : ℕ} [Fact l.Prime] {K k' : Fld} {P : Ideal Zb} {ρb : Rep a (kl l)}
-~~~
+- $( h : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+( \mathsf{prU} \thinspace P ) . \mathsf{Prime} \land ( \mathsf{prU} \thinspace P : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem primeBelow_prime_and_mem
+    (P : Ideal Zb)
+    (h : P.IsMaximal) :
+    (prU P).Prime ∧ (prU P : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibilityCorollary"]
+    m1["EigenformCharacter"]
+    m2["Hypotheses"]
+    m3["IntegralAdelicDatum"]
+    m4["FromCohomology"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalCongruences.IrreducibilityCorollary](IrreducibilityCorollary.lean) · [SupercuspidalCongruences.EigenformCharacter](EigenformCharacter.lean) · [SupercuspidalCongruences.Hypotheses](Hypotheses.lean) · [SupercuspidalCongruences.IntegralAdelicDatum](IntegralAdelicDatum.lean) · [TensorProduct.FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) · [LiftingRings.Main](../../GaloisRepresentations/LiftingRings/Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DefiniteUnitaryGroups | 1 | [SupercuspidalCongruences/Hypotheses](Hypotheses.lean) → [DefiniteUnitaryGroups/CyclicDivisionAlgebra](../DefiniteUnitaryGroups/CyclicDivisionAlgebra.lean) |
 | NumberFields | 1 | [SupercuspidalCongruences/EigenformCharacter](EigenformCharacter.lean) → [CMFields/CMChainDegree](../../NumberFields/CMFields/CMChainDegree.lean) |
 | PadicGroups | 1 | [SupercuspidalCongruences/HeckeData](HeckeData.lean) → [ParahoricTypes/SphericalHeckeOperators](../../PadicGroups/ParahoricTypes/SphericalHeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

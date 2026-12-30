@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [ParabolicStabiliser/Main](Main.lean) → [GaussPoints/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L134) at line 134
+## Statement of `of_finite`
 
-~~~lean
-theorem eventually_limit (k : Kernel R) (sep : 𝓜.Separated) (n : N ≠ 0) (level : ∀ u ∈ G.level N, 𝓜.v.act (G.toGt u) k.B = k.B) (lt : δ < k.a / 2) :
-~~~
+In this directory, [ParabolicStabiliser.Cells](Cells.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryPoints.lean](OrdinaryPoints.lean#L116) at line 116
+- $( h : a . \mathsf{Finite} \thinspace v . \mathsf{variety} )$
 
-~~~lean
-theorem exists_limit (M : Multiplicity 𝓢.V) : ∃ 𝒰 : Ultrafilter CMPoint, ↑𝒰 ≤ most x O ∧ ∃ u ∈ G.level N, let ξ := ζ.move 𝓢.ρ (G.toGt u)
-~~~
+The conclusion is
+
+$$
+\exists d \gt 0 , \mathsf{Degree} \thinspace v \thinspace a \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_finite
+    (h : a.Finite v.variety) :
+    ∃ d > 0, Degree v a d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Cells"]
+    m2["Bezout"]
+    m3["Image"]
+    m4["CentralFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cells.Main](../Cells/Main.lean) · [ParabolicStabiliser.Cells](Cells.lean) · [OrderCalculus.Bezout](../OrderCalculus/Bezout.lean) · [Cells.Image](../Cells/Image.lean) · [ParabolicStabiliser.CentralFrobenius](CentralFrobenius.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ParabolicStabiliser/Main](Main.lean) → [GaussPoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

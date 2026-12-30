@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [WhittakerTwoPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `split`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EisensteinSums.MirabolicCoefficientProperties → RecurrencesAndSeparation.CoefficientTranslationLinearity → HeckePolynomialsAreTranslateSums → HeckeSumsFiniteReprese…
-~~~
+In this directory, [WhittakerTwoPlaces.LastRowFactorisation](LastRowFactorisation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L20) at line 20
+- $( \mathsf{hc} : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → LocalIwasawaMirabolicDecomposition := by
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`, $\mathbf{N2}$ denotes `glInfiniteComponent`.
+
+The conclusion is
+
+$$
+\exists p \thinspace y : G \thinspace k \thinspace n , \mathsf{OnI} \thinspace S \thinspace p \land \mathsf{Ofs} \thinspace S \thinspace y \land \mathbf{N2} \thinspace y = 1 \land g = p \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split
+    (hc : AdelicGLComponentProperties k n)
+    (S : Finset (Pl k))
+    (g : G k n) :
+    ∃ p y : G k n, OnI S p ∧ Ofs S y ∧ glInfiniteComponent y = 1 ∧ g = p * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicBasics"]
+    m1["LastRowFactorisation"]
+    m2["SeveralPlaceOperators"]
+    m3["WhittakerCoefficient"]
+    m4["TorusVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenvectorFromZeros.AdelicBasics](../../../EigenvectorFromZeros/AdelicBasics.lean) · [WhittakerTwoPlaces.LastRowFactorisation](LastRowFactorisation.lean) · [EigenvectorFromZeros.SeveralPlaceOperators](../../../EigenvectorFromZeros/SeveralPlaceOperators.lean) · [EisensteinSums.WhittakerCoefficient](../../../EisensteinSums/WhittakerCoefficient.lean) · [WhittakerTwoPlaces.TorusVanishing](TorusVanishing.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximation | 1 | [WhittakerTwoPlaces/Decomposition](Decomposition.lean) → [Approximation/WeakApproximation](../Approximation/WeakApproximation.lean) |
 | EveryPlace | 1 | [WhittakerTwoPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | HeckeSeries | 1 | [WhittakerTwoPlaces/Decomposition](Decomposition.lean) → [HeckeSeries/FirstSeriesConvergence](../HeckeSeries/FirstSeriesConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

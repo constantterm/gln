@@ -16,17 +16,63 @@ One exit from this directory is [ValuationUnits](ValuationUnits.lean), imported 
 
 [ReciprocityTame/ValuationUnits](ValuationUnits.lean) → [ReciprocityPrimePower/Stabilizer](../ReciprocityPrimePower/Stabilizer.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationUnits.lean](ValuationUnits.lean#L54) at line 54
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₁₈`
 
-~~~lean
-theorem valuation_eq_one_iff_mem_and_inv_mem₁₈ {F : Type} [Field F] (w : ValuationSubring F) {z : F} (hz : z ≠ 0) :
-~~~
+In this directory, [ReciprocityTame.ValuationUnits](ValuationUnits.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableRoot.lean](StableRoot.lean#L40) at line 40
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frobeniusQuotientMemConstantExt_holds : FrobeniusQuotientMemConstantExt := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( w : \mathbf{N1} \thinspace F )$
+
+- $\lbrace z : F \rbrace$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace z = 1 \leftrightarrow z \in w \land z^{-1} \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₁₈
+    {F : Type}
+    [Field F]
+    (w : ValuationSubring F)
+    {z : F}
+    (hz : z ≠ 0) :
+    w.valuation z = 1 ↔ z ∈ w ∧ z⁻¹ ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ValuationUnits"]
+    m2["PoleDegree"]
+    m3["Uniformizer"]
+    m4["StableRoot"]
+    m5["Values"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityTame.Defs](Defs.lean) · [ReciprocityTame.ValuationUnits](ValuationUnits.lean) · [RiemannRoch.PoleDegree](../../Curves/Curves/RiemannRoch/PoleDegree.lean) · [BasePoints.Uniformizer](../../WildCovers/BasePoints/Uniformizer.lean) · [ReciprocityTame.StableRoot](StableRoot.lean) · [ReciprocityTame.Values](Values.lean)
 
 ## Files here
 
@@ -68,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityCover | 2 | [ReciprocityTame/StableRoot](StableRoot.lean) → [ReciprocityCover/Part05](../ReciprocityCover/Part05.lean) |
 | ReciprocityLocal | 2 | [ReciprocityTame/StableRoot](StableRoot.lean) → [ReciprocityLocal/Congruences](../ReciprocityLocal/Congruences.lean) |
 | UnramifiedArtinSchreier | 2 | [ReciprocityTame/Defs](Defs.lean) → [UnramifiedArtinSchreier/Statement](../UnramifiedArtinSchreier/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

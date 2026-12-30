@@ -16,11 +16,47 @@ One exit from this directory is [GeometricGrid](GeometricGrid.lean), imported by
 
 [StepFunctionDensity/GeometricGrid](GeometricGrid.lean) → [ExactJets/StepFunctionDensity](../StepFunctionDensity.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeometricGrid.lean](GeometricGrid.lean#L170) at line 170
+## Statement of `exists_centre`
 
-~~~lean
-theorem exists_cells (hp : 7 ≤ p) (hU : IsOpen U) (hU' : U ⊆ Set.Ioo 2 (p / 2 : ℝ)) (hg : Continuous g)
-~~~
+In this directory, [StepFunctionDensity.GeometricGrid](GeometricGrid.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hl} : l \in \mathsf{cells} \thinspace p \thinspace U \thinspace \eta )$
+
+The conclusion is
+
+$$
+\exists k , \mathsf{centre} \thinspace 1 \thinspace \eta \thinspace 2 \thinspace k = l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_centre
+    (hl : l ∈ cells p U η) :
+    ∃ k, centre 1 η 2 k = l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasure"]
+    m1["GeometricGrid"]
+    m2["Tiling"]
+    m3["FlatCone"]
+    m4["StepFunctionDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PowerMap.HaarMeasure](../../../JetTheory/PowerMap/HaarMeasure.lean) · [StepFunctionDensity.GeometricGrid](GeometricGrid.lean) · [LiftSum.Tiling](../../../Heights/LiftSum/Tiling.lean) · [WindowJets.FlatCone](../../../JetTheory/WindowJets/FlatCone.lean) · [ExactJets.StepFunctionDensity](../StepFunctionDensity.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StepFunctionDensity.lean | 1 | [StepFunctionDensity/GeometricGrid](GeometricGrid.lean) → [ExactJets/StepFunctionDensity](../StepFunctionDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

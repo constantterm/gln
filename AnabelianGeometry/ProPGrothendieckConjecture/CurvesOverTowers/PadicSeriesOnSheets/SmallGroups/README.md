@@ -16,17 +16,51 @@ One exit from this directory is [AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.le
 
 [SmallGroups/AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.lean) → [Lemmas/Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbsoluteGroupNotSmall.lean](AbsoluteGroupNotSmall.lean#L170) at line 170
+## Statement of `exists_choice_mem_subgroup_rel`
 
-~~~lean
-theorem smallGroupProperties_holds : SmallGroupProperties := fun p _ p2 => by
-~~~
+In this directory, [SmallGroups.MatrixGroupsBoundedRank](MatrixGroupsBoundedRank.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L22) at line 22
+- $\lbrace \Lambda : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem smallGraphTransport_of_smallGroupProperties (sm : SmallGroupProperties) : SmallGraphTransport := by
-~~~
+- $( T : \mathsf{Subgroup} \thinspace E )$
+
+- $( R : \Lambda \to E \to \mathsf{Prop} )$
+
+The conclusion is
+
+$$
+\exists x : \Lambda \to E , \forall i , x \thinspace i \in T \land \forall t \in T , R \thinspace i \thinspace t \to R \thinspace i \thinspace ( x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_choice_mem_subgroup_rel
+    {Λ : Type}
+    (T : Subgroup E)
+    (R : Λ → E → Prop) :
+    ∃ x : Λ → E, ∀ i, x i ∈ T ∧ ∀ t ∈ T, R i t → R i (x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["MatrixGroupsBoundedRank"]
+    m2["Part01"]
+    m3["AbsoluteGroupNotSmall"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SmallGroups.MatrixGroupsBoundedRank](MatrixGroupsBoundedRank.lean) · [Statements.Part01](../../Statements/Part01.lean) · [SmallGroups.AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 3 | [SmallGroups/AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.lean) → [Lemmas/Part22](../../../LemmasTwo/Part20/Part02/Lemmas/Part22.lean) |
 | AllIsomorphisms | 2 | [SmallGroups/AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.lean) → [AllIsomorphisms/OpenGroupAndInertia](../../AllIsomorphisms/OpenGroupAndInertia.lean) |
 | MainTheorems | 2 | [SmallGroups/AbsoluteGroupNotSmall](AbsoluteGroupNotSmall.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

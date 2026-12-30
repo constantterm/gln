@@ -16,17 +16,50 @@ One exit from this directory is [Connection](Connection.lean), imported by [Zilb
 
 [ThetaDerivatives/Connection](Connection.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Connection.lean](Connection.lean#L51) at line 51
+## Statement of `sym_symm`
 
-~~~lean
-theorem der_of : ThetaDerivativeOfInputs := by
-~~~
+In this directory, [ThetaDerivatives.Derivatives](Derivatives.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( v : \mathbf{N1} \thinspace g )$
 
-~~~lean
-theorem pkg_of : ThetaPackageOfInputs := by
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `SymmetricCoordinateSpace`.
+
+The conclusion is
+
+$$
+\mathsf{sym} \thinspace v \thinspace j \thinspace i = \mathsf{sym} \thinspace v \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sym_symm
+    (v : SymmetricCoordinateSpace g)
+    (i j : Fin g) :
+    sym v j i = sym v i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["Derivatives"]
+    m2["Connection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaDerivatives.Jets](Jets.lean) · [ThetaDerivatives.Derivatives](Derivatives.lean) · [ThetaDerivatives.Connection](Connection.lean) · [ThetaDerivatives.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveBound.lean | 2 | [ThetaDerivatives/Connection](Connection.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
 | PeriodMatrixEstimates | 1 | [ThetaDerivatives/Basic](Basic.lean) → [PeriodMatrixEstimates/SymmetricMatrices](../PeriodMatrixEstimates/SymmetricMatrices.lean) |
 | ThetaEquations | 1 | [ThetaDerivatives/Basic](Basic.lean) → [ThetaEquations/BoundedDegree](../ThetaEquations/BoundedDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

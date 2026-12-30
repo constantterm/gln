@@ -16,17 +16,49 @@ One exit from this directory is [EulerProduct/LeadingForms](EulerProduct/Leading
 
 [EulerProduct/LeadingForms](EulerProduct/LeadingForms.lean) → [CentralCharacter/Character](../../Corollaries/CentralCharacter/Character.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EulerProduct/LeadingForms.lean](EulerProduct/LeadingForms.lean#L96) at line 96
+## Statement of `exists_under`
 
-~~~lean
-theorem IsPartialLFunction₂.exists_pair (h : IsPartialLFunction₂ S α L) (two : 2 ≤ n) (c : IsForm S α f) (ne : f ≠ 0) (l : n / 2 < s.re) (r : s.re < (n + 1) / 2) (z : L s = 0) :
-~~~
+In this directory, [Zeta.FunctionalEquation](FunctionalEquation.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProduct/InverseTranspose.lean](EulerProduct/InverseTranspose.lean#L104) at line 104
+- $( h : \mathsf{IsBruhat} \thinspace \Phi )$
 
-~~~lean
-theorem IsInside.exists_dual (h : IsInside φ) (S) (small : δ < 1) (w : ℂ) : ∃ ψ : 𝓢(RealMat n n E, ℂ), IsInside ψ ∧
-~~~
+The conclusion is
+
+$$
+\exists N \ne 0 , \forall k , \exists C , \mathsf{Under} \thinspace N \thinspace k \thinspace C \thinspace \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_under
+    (h : IsBruhat Φ) :
+    ∃ N ≠ 0, ∀ k, ∃ C, Under N k C Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Holomorphic"]
+    m1["FunctionalEquation"]
+    m2["ShortBasisConvergence"]
+    m3["Dual"]
+    m4["EulerProductHypotheses"]
+    m5["DeterminantPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Zeta.Holomorphic](Holomorphic.lean) · [Zeta.FunctionalEquation](FunctionalEquation.lean) · [Zeta.ShortBasisConvergence](ShortBasisConvergence.lean) · [CuspForms.Dual](../CuspForms/Dual.lean) · [Zeta.EulerProductHypotheses](EulerProductHypotheses.lean) · [Zeta.DeterminantPeriods](DeterminantPeriods.lean)
 
 ## Subdirectories
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Corollaries | 1 | [EulerProduct/LeadingForms](EulerProduct/LeadingForms.lean) → [CentralCharacter/Character](../../Corollaries/CentralCharacter/Character.lean) |
 | CuspForms | 1 | [Zeta/Main](Main.lean) → [CuspForms/Main](../CuspForms/Main.lean) |
 | FormsAsCovers | 1 | [EulerProduct/LeadingForms](EulerProduct/LeadingForms.lean) → [CuspidalSpectrum/Main](../../FormsAsCovers/Correspondence/CuspidalSpectrum/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

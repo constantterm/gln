@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Local/Main](Main.lean) → [ReciprocityLaw/LocalMain](../LocalMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `act_eq_iff`
 
-~~~lean
-theorem localLaw_of (model : CurveIffModel) : LocalLaw := fun p _ _ _ _ _ _ =>
-~~~
+In this directory, [Local.Weights](Weights.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L27) at line 27
+- $( r : R . \mathsf{toSubgroup} )$
 
-~~~lean
-theorem localLawOver_of [FiniteDimensional ℚ_[p] K] (model : CurveIffModel) (weights : WeightsAgree p)
-~~~
+- $( f : \mathsf{space} \thinspace p \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace c \thinspace w \thinspace r \thinspace f = f \leftrightarrow \mathsf{Equivariant} \thinspace c \thinspace w \thinspace f . 1 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_eq_iff
+    (r : R.toSubgroup)
+    (f : space p R) :
+    act c w r f = f ↔ Equivariant c w f.1 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Weights"]
+    m2["Embeddings"]
+    m3["BothWeightsDescent"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Local.Statements](Statements.lean) · [Local.Weights](Weights.lean) · [HodgeTateWeights.Embeddings](../HodgeTateWeights/Embeddings.lean) · [HodgeTateWeights.BothWeightsDescent](../HodgeTateWeights/BothWeightsDescent.lean) · [Local.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalMain.lean | 1 | [Local/Main](Main.lean) → [ReciprocityLaw/LocalMain](../LocalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

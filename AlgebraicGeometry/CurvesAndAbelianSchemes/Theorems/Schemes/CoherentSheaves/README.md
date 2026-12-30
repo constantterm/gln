@@ -16,17 +16,47 @@ One exit from this directory is [LocallyTrivialQuasicoherent](LocallyTrivialQuas
 
 [CoherentSheaves/LocallyTrivialQuasicoherent](LocallyTrivialQuasicoherent.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocallyTrivialQuasicoherent.lean](LocallyTrivialQuasicoherent.lean#L30) at line 30
+## Statement of `range_zero_eq_bot`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.isQuasicoherent_ofModules_of_locallyTrivial
-~~~
+In this directory, [CoherentSheaves.FiltrationByShortExactSequences](FiltrationByShortExactSequences.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyTrivialCoherent.lean](LocallyTrivialCoherent.lean#L31) at line 31
+- $( U : V . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.isCoherent_ofModules_of_locallyTrivial
-~~~
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{range} \thinspace ( ( \mathsf{sumHom} \thinspace E \thinspace F \thinspace \iota \thinspace 0 ) . \mathsf{app} \thinspace U ) = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_zero_eq_bot
+    (U : V.Opens) :
+    LinearMap.range ((sumHom E F ι 0).app U) = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiltrationByShort<br/>ExactSequences"]
+    m2["Constructions"]
+    m3["Hom"]
+    m4["JacobianPushforward<br/>Filtration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CoherentSheaves.FiltrationByShortExactSequences](FiltrationByShortExactSequences.lean) · [ModulePresheaf.Constructions](../../../Definitions/ModulePresheaf/Constructions.lean) · [ModulePresheaf.Hom](../../../Definitions/ModulePresheaf/Hom.lean) · [MultiplicationMap.JacobianPushforwardFiltration](../../AbelianVarieties/MultiplicationMap/JacobianPushforwardFiltration.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CechFiniteness | 7 | [CoherentSheaves/LocallyTrivialCoherent](LocallyTrivialCoherent.lean) → [CechFiniteness/LocallyTrivial](../CechFiniteness/LocallyTrivial.lean) |
 | CoherentCohomology | 7 | [CoherentSheaves/LocallyTrivialQuasicoherent](LocallyTrivialQuasicoherent.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean) |
 | CechCohomology | 6 | [CoherentSheaves/LocallyTrivialQuasicoherent](LocallyTrivialQuasicoherent.lean) → [CechCohomology/FinrankIsoPullback](../CechCohomology/FinrankIsoPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [HyperbolicCurv
 
 [GaloisTowers/Basic](Basic.lean) → [Assembly/Tower](../../Assembly/Tower.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L31) at line 31
+## Statement of `sc_tr`
 
-~~~lean
-theorem galois_tower_basic_holds : GT' := fun _ n _ K K' _ _ _ h => ⟨⟨K, _, _, inferInstance, h⟩, gt_of_fg_extension n K K' h, exists_algebraic_base_sp_of_gt n K h⟩
-~~~
+In this directory, [GaloisTowers.OneClosedField](OneClosedField.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureEmbedding.lean](ClosureEmbedding.lean#L14) at line 14
+- $( d : \mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace \Omega = 1 )$
 
-~~~lean
-theorem towerCoveringProperty_all (gtp : ProPGrothendieck.HyperbolicCurves.GT') : ∀ n, ProPGrothendieck.HyperbolicCurves.TowerCoveringProperty n := by
-~~~
+- $( T : \mathsf{Finset} \thinspace \Omega )$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace ( \mathsf{adjoin} \thinspace K \thinspace ( T : \mathsf{Set} \thinspace \Omega ) ) \thinspace \Omega ]$
+
+The conclusion is
+
+$$
+\exists t \in T , \mathsf{Transcendental} \thinspace K \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_tr
+    (d : Algebra.trdeg K Ω = 1)
+    (T : Finset Ω)
+    [Algebra.IsAlgebraic (adjoin K (T : Set Ω)) Ω] :
+    ∃ t ∈ T, Transcendental K t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnCurveGroup"]
+    m1["OneClosedField"]
+    m2["SubPadicClosure"]
+    m3["Curves"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisTowers.GaloisActionOnCurveGroup](GaloisActionOnCurveGroup.lean) · [GaloisTowers.OneClosedField](OneClosedField.lean) · [GaloisTowers.SubPadicClosure](SubPadicClosure.lean) · [GaloisTowers.Curves](Curves.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 5 | [GaloisTowers/Basic](Basic.lean) → [PadicCurves/FixedFields](../../../Birational/PadicCurves/FixedFields.lean) |
 | LemmasTwo | 2 | [GaloisTowers/GaloisActionOnCurveGroup](GaloisActionOnCurveGroup.lean) → [Lemmas/Part19](../../../LemmasTwo/Part20/Part01/Lemmas/Part19.lean) |
 | LinearRepresentations | 1 | [GaloisTowers/ChangeOfConstants](ChangeOfConstants.lean) → [LinearRepresentations/ConstantsFixedByKernel](../../LinearRepresentations/ConstantsFixedByKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ConvolutionStability](ConvolutionStability.lean
 
 [EigenfunctionModule/ConvolutionStability](ConvolutionStability.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvolutionStability.lean](ConvolutionStability.lean#L68) at line 68
+## Statement of `der_zero`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mo.goodUnderConvolutionOfUnimodular_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mo.GoodUnderConvolutionOfUnimodular := by
-~~~
+In this directory, [EigenfunctionModule.DerivativeStability](DerivativeStability.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueTransfer.lean](EigenvalueTransfer.lean#L11) at line 11
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem eigenfunctionTransportClaim_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mo.EigenfunctionTransportClaim := by
-~~~
+- $( l : \mathsf{List} \thinspace ( \mathbf{N2} \thinspace k \thinspace r ) )$
+
+Here $\mathbf{N1}$ denotes `IsTotallyComplex`, $\mathbf{N2}$ denotes `LieAlgebraBasisIndex`, $\mathbf{N3}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{der} \thinspace l \thinspace ( 0 : \mathbf{N3} . G \thinspace k \thinspace r \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_zero
+    [IsTotallyComplex k]
+    (l : List (LieAlgebraBasisIndex k r)) :
+    der l (0 : RamanujanSelberg.G k r → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteArchimedeanFactors"]
+    m1["DerivativeStability"]
+    m2["DerivativeEigenfunction"]
+    m3["ArchimedeanPlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EigenfunctionModule.FiniteArchimedeanFactors](FiniteArchimedeanFactors.lean) · [EigenfunctionModule.DerivativeStability](DerivativeStability.lean) · [EigenfunctionModule.DerivativeEigenfunction](DerivativeEigenfunction.lean) · [RightTranslates.ArchimedeanPlace](../RightTranslates/ArchimedeanPlace.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 2 | [EigenfunctionModule/ConvolutionEigenfunction](ConvolutionEigenfunction.lean) → [SpectralFibres/SmoothingAdjointKey](../../HarmonicAnalysis/SpectralFibres/SmoothingAdjointKey.lean) |
 | RightTranslates | 2 | [EigenfunctionModule/DerivativeEigenfunction](DerivativeEigenfunction.lean) → [RightTranslates/FiniteAndArchimedean](../RightTranslates/FiniteAndArchimedean.lean) |
 | ApproximateIdentity | 1 | [EigenfunctionModule/ConvolutionEigenfunction](ConvolutionEigenfunction.lean) → [ApproximateIdentity/ArchimedeanCoordinates](../ApproximateIdentity/ArchimedeanCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

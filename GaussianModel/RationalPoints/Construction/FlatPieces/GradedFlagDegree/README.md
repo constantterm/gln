@@ -16,17 +16,52 @@ One exit from this directory is [HarderNarasimhanLattice](HarderNarasimhanLattic
 
 [GradedFlagDegree/HarderNarasimhanLattice](HarderNarasimhanLattice.lean) → [CentredSheaf/Degree](../CentredSheaf/Degree.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HarderNarasimhanLattice.lean](HarderNarasimhanLattice.lean#L89) at line 89
+## Statement of `stairs_mono`
 
-~~~lean
-theorem exists_steps [CompleteSpace α] (k : IsClosedDegree C d) (a : C A) (b : C B) (le : A ≤ B) (lt : l < h)
-~~~
+In this directory, [GradedFlagDegree.SubquotientProduct](SubquotientProduct.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePosition.lean](OnePosition.lean#L59) at line 59
+- $( q : Q^{\prime} \le Y )$
 
-~~~lean
-theorem deg_eq (z σ i) {Y : L.Sub s.ι} (h : (s.vars univ).SubsheafClass Y) (p : Y ≤ (s.fibre l).upper ρ) {V x} (v : V = s.vars ((kept ρ (σ, i)).image fun ℓ => (σ, ℓ, i)))
-~~~
+- $( a : A \le X )$
+
+The conclusion is
+
+$$
+\mathsf{stairs} \thinspace Q^{\prime} \thinspace Q \thinspace A \thinspace B \le \mathsf{stairs} \thinspace Y \thinspace Q \thinspace X \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stairs_mono
+    (q : Q' ≤ Y)
+    (a : A ≤ X) :
+    stairs Q' Q A B ≤ stairs Y Q X B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSums"]
+    m1["SubquotientProduct"]
+    m2["Independence"]
+    m3["ConstantFactors"]
+    m4["PairSlopes"]
+    m5["MatchedPair"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.DirectSums](../../../../Foundations/Classes/DirectSums.lean) · [GradedFlagDegree.SubquotientProduct](SubquotientProduct.lean) · [Sites.Independence](../../../../Foundations/Sites/Independence.lean) · [GradedFlagDegree.ConstantFactors](ConstantFactors.lean) · [GradedFlagDegree.PairSlopes](PairSlopes.lean) · [GradedFlagDegree.MatchedPair](MatchedPair.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GradedFlagDegree.lean | 3 | [GradedFlagDegree/MemberSteps](MemberSteps.lean) → [FlatPieces/GradedFlagDegree](../GradedFlagDegree.lean) |
 | CentredSheaf | 2 | [GradedFlagDegree/HarderNarasimhanLattice](HarderNarasimhanLattice.lean) → [CentredSheaf/Degree](../CentredSheaf/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

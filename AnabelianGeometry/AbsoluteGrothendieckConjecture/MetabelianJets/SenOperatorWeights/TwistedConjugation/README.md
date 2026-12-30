@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwistedConjugation/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `act_mem_comap_pr_iff`
 
-~~~lean
-theorem twistedConj_acts_on_character_disc : TwAOf_Cut p := by
-~~~
+In this directory, [TwistedConjugation.ConjugateAction](ConjugateAction.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianMatrix.lean](JacobianMatrix.lean#L33) at line 33
+- $\lbrace \tau : X . \mathsf{H0} \rbrace$
 
-~~~lean
-theorem foxDerivation_liftTwistedConj_eq_mulVec {X : SurfaceGroupLiftData p} (M : OpenSubgroupAugmentationModule X) (w : X.Ph) (σ : X.H0) (π : Fin M.h → Fin M.h → ℤ_[p])
-~~~
+- $( h \tau : ( \tau : \mathbf{N1} \thinspace p ) \in H )$
+
+- $( y : X . \mathsf{Ph} )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+X . \rho t \thinspace \tau \thinspace y \in M . V . \mathsf{comap} \thinspace X . \mathsf{pr} \leftrightarrow y \in M . V . \mathsf{comap} \thinspace X . \mathsf{pr}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mem_comap_pr_iff
+    {τ : X.H0}
+    (hτ : (τ : padicInertiaSubgroup p) ∈ H)
+    (y : X.Ph) :
+    X.ρt τ y ∈ M.V.comap X.pr ↔ y ∈ M.V.comap X.pr
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianMatrix"]
+    m1["ConjugateAction"]
+    m2["Main"]
+    m3["RestrictedAction"]
+    m4["KernelCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedConjugation.JacobianMatrix](JacobianMatrix.lean) · [TwistedConjugation.ConjugateAction](ConjugateAction.lean) · [FoxCalculus.Main](../../../OpenGroupSplitting/FoxCalculus/Main.lean) · [PointExistence.RestrictedAction](../../../SenDataSplitting/PointExistence/RestrictedAction.lean) · [TwistedConjugation.KernelCocycle](KernelCocycle.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multiplicities | 2 | [TwistedConjugation/JacobianMatrix](JacobianMatrix.lean) → [Multiplicities/LeafColumns](../Multiplicities/LeafColumns.lean) |
 | CosetComponents | 1 | [TwistedConjugation/JacobianMatrix](JacobianMatrix.lean) → [CosetComponents/InclusionMatrix](../CosetComponents/InclusionMatrix.lean) |
 | SenOperatorTheorems.lean | 1 | [TwistedConjugation/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

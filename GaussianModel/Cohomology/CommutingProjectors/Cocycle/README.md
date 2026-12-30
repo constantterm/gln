@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/Commu
 
 [Cocycle/Main](Main.lean) → [CommutingProjectors/ProjectorCovariance](../ProjectorCovariance.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_nat`
 
-~~~lean
-theorem Overlap.exists_events {R : Type} [OpField R] [AlgClosed R] {κ b : ℝ} (o : Overlap R κ b) (p : 0 < κ) :
-~~~
+In this directory, [Cocycle.HiddenVectors](HiddenVectors.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrthogonalCocycle.lean](OrthogonalCocycle.lean#L93) at line 93
+- $( \mathsf{pos} : 0 \lt \kappa )$
 
-~~~lean
-theorem exists_vector [AlgClosed R] : ∃ v : Frame →[Sym] Label R E,
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , b = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat
+    (pos : 0 < κ) :
+    ∃ n : ℕ, b = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalBases"]
+    m1["HiddenVectors"]
+    m2["Overlap"]
+    m3["OrthogonalCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cocycle.OrthonormalBases](OrthonormalBases.lean) · [Cocycle.HiddenVectors](HiddenVectors.lean) · [CommutingProjectors.Overlap](../Overlap.lean) · [Cocycle.OrthogonalCocycle](OrthogonalCocycle.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Varieties | 2 | [Cocycle/OrthogonalCocycle](OrthogonalCocycle.lean) → [Descent/HiddenVectorRationality](../../../Varieties/Descent/HiddenVectorRationality.lean) |
 | ProjectorCovariance.lean | 1 | [Cocycle/Main](Main.lean) → [CommutingProjectors/ProjectorCovariance](../ProjectorCovariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [BaseChange/Main](Main.lean) → [PuncturedCurves/ClosedConstants](../../PuncturedCurves/ClosedConstants.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `transcendental_map_baseChange`
 
-~~~lean
-theorem normalized_graph_base_change_of_lemmas (hQ : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.FreeLineConnected ∧ ProPGrothendieck.HyperbolicCur…
-~~~
+In this directory, [BaseChange.Main](Main.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding.lean](Embedding.lean#L57) at line 57
+- $\lbrace y : \Omega \rbrace$
 
-~~~lean
-theorem exists_embedding_near_one_descends {p : ℕ} [Fact p.Prime] {k K Ω : Type} [Field k] [Field K] [IsAlgClosed K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra k K] [Algebra.IsAlgebraic k K] [Alge…
-~~~
+- $( \mathsf{hy} : \mathsf{Transcendental} \thinspace K \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( J \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transcendental_map_baseChange
+    {y : Ω}
+    (hy : Transcendental K y) :
+    Transcendental (Qb p) (J y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embedding"]
+    m1["Main"]
+    m2["PadicClosure"]
+    m3["Constants<br/>QuadraticExtension"]
+    m4["ClosedConstants"]
+    m5["SubPadicClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Embedding](Embedding.lean) · [BaseChange.Main](Main.lean) · [BaseChange.PadicClosure](PadicClosure.lean) · [CurveGroupHomomorphisms.ConstantsQuadraticExtension](../../../CurveGroupHomomorphisms/ConstantsQuadraticExtension.lean) · [PuncturedCurves.ClosedConstants](../../PuncturedCurves/ClosedConstants.lean) · [FieldMaps.SubPadicClosure](../../FieldMaps/SubPadicClosure.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 1 | [BaseChange/Main](Main.lean) → [FieldMaps/SubPadicClosure](../../FieldMaps/SubPadicClosure.lean) |
 | GeometricAutomorphisms | 1 | [BaseChange/Main](Main.lean) → [GeometricAutomorphisms/AutomorphismsFixCurve](../../GeometricAutomorphisms/AutomorphismsFixCurve.lean) |
 | MetabelianUnipotent | 1 | [BaseChange/Main](Main.lean) → [CompleteCurvesBijective/ConstantDescent](../../MetabelianUnipotent/CompleteCurvesBijective/ConstantDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

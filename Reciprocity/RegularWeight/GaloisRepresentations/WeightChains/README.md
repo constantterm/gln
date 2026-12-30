@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Recipro
 
 [WeightChains/Main](Main.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `mem_gal_conjEmb`
 
-~~~lean
-theorem FramedDeformation.galoisSetting_of_stepCongruent (hRdy : ∀ (l : ℕ) [Fact l.Prime], @PeriodModule.StepCongruentOnDeepGroups l _) : ChangeOfWeight.GaloisSetting.ChangeOfWeightGaloisSetting :=
-~~~
+In this directory, [WeightChains.LocalChain](LocalChain.lean#L243) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardBase.lean](StandardBase.lean#L162) at line 162
+- $\lbrace L^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ChangeOfWeight.weight_chain_input_holds : ChangeOfWeight.T.NeedAOf := by
-~~~
+- $\lbrace \gamma \thinspace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( \mathsf{conjEmb} \thinspace L^{\prime} \thinspace \gamma ) . \mathsf{fieldRange} \leftrightarrow \gamma \cdot g \cdot \gamma^{-1} \in \mathsf{Gal} \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal_conjEmb
+    {L' : Fld}
+    {γ g : G} :
+    g ∈ Gal (conjEmb L' γ).fieldRange ↔ γ * g * γ⁻¹ ∈ Gal L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainFromStartPoint"]
+    m1["LocalChain"]
+    m2["GaloisDatum"]
+    m3["ComplexConjugation"]
+    m4["Main"]
+    m5["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightChains.ChainFromStartPoint](ChainFromStartPoint.lean) · [WeightChains.LocalChain](LocalChain.lean) · [WeightChains.GaloisDatum](GaloisDatum.lean) · [WeightChains.ComplexConjugation](ComplexConjugation.lean) · [WeightChains.Main](Main.lean) · [ParahoricLevel.LocalData](../../HeckeAlgebras/ParahoricLevel/LocalData.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [WeightChains/Main](Main.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | HeckeAlgebras | 4 | [WeightChains/GaloisDatum](GaloisDatum.lean) → [ParahoricLevel/FrobeniusFlagRoots](../../HeckeAlgebras/ParahoricLevel/FrobeniusFlagRoots.lean) |
 | AutomorphicForms | 1 | [WeightChains/GaloisDatum](GaloisDatum.lean) → [UnitaryCuspForms/GenericSatakeValues](../../AutomorphicForms/UnitaryCuspForms/GenericSatakeValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

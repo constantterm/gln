@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HarmonicForms/Main](Main.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `trace_ne`
 
-~~~lean
-def ClassSquareOfParts : Prop := CentralInvariantRepresentative → ClassTransportWellDefined → ClassTransportInjective → ClassTransportAdditive → ClassTransportGenEigenspace → ClassTransportKunneth → Coc…
-~~~
+In a related module on the import path, [HarmonicCochains.TwistHalfExponent](../../AutomorphicForms/HarmonicCochains/TwistHalfExponent.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonMap.lean](ComparisonMap.lean#L11) at line 11
+- $( m : \mathbb{N} )$
 
-~~~lean
-def RepresentsByHorizontalForm {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))}
-~~~
+Here $\mathbf{N1}$ denotes `HermitianBasisMatrix`.
+
+The conclusion is
+
+$$
+\exists q : \mathsf{Sy} . \iota P \thinspace ( m + 1 ) , ( \mathsf{Sy} . \mathbf{N1}_{2} \thinspace q ) . \mathsf{trace} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_ne
+    (m : ℕ) :
+    ∃ q : Sy.ιP (m + 1), (Sy.HermitianBasisMatrix₂ q).trace ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonMap"]
+    m1["TwistHalfExponent"]
+    m2["Transport"]
+    m3["ComparisonProperties"]
+    m4["IntegralLevels"]
+    m5["HarmonicToCochain"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HarmonicForms.ComparisonMap](ComparisonMap.lean) · [HarmonicCochains.TwistHalfExponent](../../AutomorphicForms/HarmonicCochains/TwistHalfExponent.lean) · [HarmonicForms.Transport](Transport.lean) · [HarmonicForms.ComparisonProperties](ComparisonProperties.lean) · [HarmonicForms.IntegralLevels](IntegralLevels.lean) · [HarmonicCochains.HarmonicToCochain](../../AutomorphicForms/HarmonicCochains/HarmonicToCochain.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 44 | [HarmonicForms/Main](Main.lean) → [HarmonicForms/Main](../../AutomorphicForms/HarmonicForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

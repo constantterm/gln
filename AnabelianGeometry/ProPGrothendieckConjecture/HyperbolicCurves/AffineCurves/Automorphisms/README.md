@@ -16,17 +16,57 @@ One exit from this directory is [CountingHomomorphisms](CountingHomomorphisms.le
 
 [Automorphisms/CountingHomomorphisms](CountingHomomorphisms.lean) → [PadicCurves/ClosedConstants](../../../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CountingHomomorphisms.lean](CountingHomomorphisms.lean#L76) at line 76
+## Statement of `mk_pi`
 
-~~~lean
-theorem groupInvariantUnderConstantChange_holds : GroupInvariantUnderConstantChange := by
-~~~
+In this directory, [Automorphisms.FieldOfCovering](FieldOfCovering.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedTower.lean](FixedTower.lean#L106) at line 106
+- $\lbrace s : X . \mathsf{Au} \rbrace$
 
-~~~lean
-theorem fixed_tower_of_lemmas (_hP : CharactersCocyclesFromValues ∧ RingLawsAndGerms ∧ FX ∧ SmallGrowthVanishing ∧ FreeLineConnected ∧ TT ∧ SL ∧ RestrictionCompositionFormRules ∧ InfiniteZerosVanishing …
-~~~
+- $\lbrace u : \mathbf{N1} . \mathsf{Ge} \thinspace M \rbrace$
+
+- $( e : \forall z , s \thinspace z = u . 1 \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`.
+
+The conclusion is
+
+$$
+s \in A . J \land A . \pi \thinspace s = k \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_pi
+    {s : X.Au}
+    {u : ProPGrothendieck.Ge M}
+    (e : ∀ z, s z = u.1 z) :
+    s ∈ A.J ∧ A.π s = k u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Genus"]
+    m1["FieldOfCovering"]
+    m2["Part01"]
+    m3["LocalEquivalence"]
+    m4["CountingCusps"]
+    m5["WeightZeroPreserved"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldTowers.Genus](../../../FunctionFieldTowers/Genus.lean) · [Automorphisms.FieldOfCovering](FieldOfCovering.lean) · [Reductions.Part01](../../Reductions/Part01.lean) · [ProPCurveGroup.LocalEquivalence](../../../../AbsoluteGrothendieckConjecture/ProPCurveGroup/LocalEquivalence.lean) · [Automorphisms.CountingCusps](CountingCusps.lean) · [CurveMaps.WeightZeroPreserved](../../MetabelianUnipotent/CurveMaps/WeightZeroPreserved.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricAutomorphisms | 4 | [Automorphisms/ActionOnPlaces](ActionOnPlaces.lean) → [GeometricAutomorphisms/AutomorphismsFixCurve](../../GeometricAutomorphisms/AutomorphismsFixCurve.lean) |
 | PuncturedCurves | 3 | [Automorphisms/CountingHomomorphisms](CountingHomomorphisms.lean) → [PuncturedCurves/OpenLifting](../../PuncturedCurves/OpenLifting.lean) |
 | DiscBounds | 2 | [Automorphisms/ActionOnPlaces](ActionOnPlaces.lean) → [DiscBounds/CharacterExponential](../../DiscBounds/CharacterExponential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

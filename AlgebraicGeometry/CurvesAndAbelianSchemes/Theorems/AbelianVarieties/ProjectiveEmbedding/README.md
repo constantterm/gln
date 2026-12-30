@@ -16,17 +16,58 @@ One exit from this directory is [CubeFiniteBySections](CubeFiniteBySections.lean
 
 [ProjectiveEmbedding/CubeFiniteBySections](CubeFiniteBySections.lean) → [NeronOggShafarevich/AmplenessSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmplenessSpecialisation.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CubeFiniteBySections.lean](CubeFiniteBySections.lean#L154) at line 154
+## Statement of `exists_isClosed_singleton_mem_of_isOpen`
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.finiteBySections_of_iso_tensorPow_three_of_finite_kernelPts_of_finrank_pos
-~~~
+In this directory, [ProjectiveEmbedding.TensorPowerBasePointFree](TensorPowerBasePointFree.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedImmersionBySections.lean](ClosedImmersionBySections.lean#L108) at line 108
+- $[ \mathsf{JacobsonSpace} \thinspace X ]$
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.closedImmersionBySections_of_iso_tensorPow_of_kernelTrivial_of_finrank_pos
-~~~
+- $\lbrace O : \mathsf{Set} \thinspace X \rbrace$
+
+- $( \mathsf{hO} : \mathsf{IsOpen} \thinspace O )$
+
+- $( \mathsf{hne} : O . \mathsf{Nonempty} )$
+
+The conclusion is
+
+$$
+\exists x \in O , \mathsf{IsClosed} \thinspace ( \lbrace x \rbrace : \mathsf{Set} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isClosed_singleton_mem_of_isOpen
+    [JacobsonSpace X]
+    {O : Set X}
+    (hO : IsOpen O)
+    (hne : O.Nonempty) :
+    ∃ x ∈ O, IsClosed ({x} : Set X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupObject"]
+    m1["TensorPowerBasePointFree"]
+    m2["Functor"]
+    m3["OpenCommand"]
+    m4["ClosedImmersion<br/>BySections"]
+    m5["StabilizerOf<br/>DualNumberPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.GroupObject](../../../Definitions/AbelianSchemes/GroupObject.lean) · [ProjectiveEmbedding.TensorPowerBasePointFree](TensorPowerBasePointFree.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ProjectiveEmbedding.ClosedImmersionBySections](ClosedImmersionBySections.lean) · [ProjectiveEmbedding.StabilizerOfDualNumberPoints](StabilizerOfDualNumberPoints.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 5 | [ProjectiveEmbedding/CubeFiniteBySections](CubeFiniteBySections.lean) → [Polarisation/SymmetricTensorPowerVanishing](../Polarisation/SymmetricTensorPowerVanishing.lean) |
 | Motives | 3 | [ProjectiveEmbedding/CubeFiniteBySections](CubeFiniteBySections.lean) → [NeronOggShafarevich/AmplenessSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmplenessSpecialisation.lean) |
 | Functoriality | 1 | [ProjectiveEmbedding/ClosedImmersionBySections](ClosedImmersionBySections.lean) → [AbelianSchemes/IsogenyRelation](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

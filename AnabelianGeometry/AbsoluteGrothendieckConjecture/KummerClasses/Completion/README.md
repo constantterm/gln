@@ -16,17 +16,50 @@ One exit from this directory is [AutomorphismExtension](AutomorphismExtension.le
 
 [Completion/AutomorphismExtension](AutomorphismExtension.lean) → [NumberFields/BoundedDegreeCompactness](../../MattuckTheorem/NumberFields/BoundedDegreeCompactness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismExtension.lean](AutomorphismExtension.lean#L49) at line 49
+## Statement of `ext`
 
-~~~lean
-theorem ext (q : ℕ) [Fact q.Prime] : ExtensionStatement q := fun _ _ _ _ j =>
-~~~
+In this directory, [Completion.AutomorphismExtension](AutomorphismExtension.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L37) at line 37
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem dense {k : Type} [Field k] [CharZero k] [IsAlgClosed k] (j : k →+* ℂ_[q]) : DenseRange j := by
-~~~
+- $[ \mathsf{Fact} \thinspace q . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `ExtensionStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext
+    (q : ℕ)
+    [Fact q.Prime] :
+    ExtensionStatement q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["AutomorphismExtension"]
+    m2["BoundedDegreeCompactness"]
+    m3["GaloisOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Completion.Density](Density.lean) · [Completion.AutomorphismExtension](AutomorphismExtension.lean) · [NumberFields.BoundedDegreeCompactness](../../MattuckTheorem/NumberFields/BoundedDegreeCompactness.lean) · [NumberFields.GaloisOrbits](../../MattuckTheorem/NumberFields/GaloisOrbits.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [Completion/AutomorphismExtension](AutomorphismExtension.lean) → [NumberFields/BoundedDegreeCompactness](../../MattuckTheorem/NumberFields/BoundedDegreeCompactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

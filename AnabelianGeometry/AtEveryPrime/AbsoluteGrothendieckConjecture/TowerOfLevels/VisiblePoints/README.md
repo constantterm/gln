@@ -16,17 +16,47 @@ One exit from this directory is [Conjugates](Conjugates.lean), imported by [Towe
 
 [VisiblePoints/Conjugates](Conjugates.lean) → [Classes/TransportedPoint](../Classes/TransportedPoint.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conjugates.lean](Conjugates.lean#L86) at line 86
+## Statement of `classesAtPoint_transport_map_iff_atEveryPrime`
 
-~~~lean
-theorem nv_conjugate_mem_limit_points_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+In this directory, [VisiblePoints.Transport](Transport.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismExtension.lean](AutomorphismExtension.lean#L69) at line 69
+- $( x : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem exists_aut_extending_level_zero_atEveryPrime (hI : InAtEveryPrime p) (l : ℕ) {e : ArithSemidirectProduct₂AtEveryPrime A} (he : e ∈ Φ.E0) (γ0 : Φ.C 0 →+* Φ.C 0) (g1 : ∀ a, ‖γ0 a‖ = ‖a‖)
-~~~
+The conclusion is
+
+$$
+\mathsf{z1} . \mathsf{Cl} \thinspace ( t . \mathsf{map} \thinspace x ) \leftrightarrow z . \mathsf{Cl} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classesAtPoint_transport_map_iff_atEveryPrime
+    (x : z.G.CC) :
+    z1.Cl (t.map x) ↔ z.Cl x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.VisiblePoints.Transport"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.VisiblePoints.Transport"]
+    m3["AutomorphismExtension"]
+    m4["ClusterTransport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [VisiblePoints.Transport](Transport.lean) · [VisiblePoints.Transport](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/VisiblePoints/Transport.lean) · [VisiblePoints.AutomorphismExtension](AutomorphismExtension.lean) · [Classes.ClusterTransport](../Classes/ClusterTransport.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classes | 3 | [VisiblePoints/AutomorphismExtension](AutomorphismExtension.lean) → [Classes/TransportChains](../Classes/TransportChains.lean) |
 | LimitChowForm | 3 | [VisiblePoints/NoBasePoints](NoBasePoints.lean) → [LimitChowForm/LinearIndependence](../LimitChowForm/LinearIndependence.lean) |
 | PointsOverBase | 1 | [VisiblePoints/Conjugates](Conjugates.lean) → [PointsOverBase/SaturatedClassSum](../PointsOverBase/SaturatedClassSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

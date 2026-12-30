@@ -16,17 +16,45 @@ One exit from this directory is [OrdersOfPoles](OrdersOfPoles.lean), imported by
 
 [LandauLemma/OrdersOfPoles](OrdersOfPoles.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdersOfPoles.lean](OrdersOfPoles.lean#L83) at line 83
+## Statement of `Z_eq`
 
-~~~lean
-theorem orders_holds : ArtinGalois.InducedDatumApproximation.Orders := by
-~~~
+In this directory, [LandauLemma.OrdersOfPoles](OrdersOfPoles.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmContinuation.lean](LogarithmContinuation.lean#L126) at line 126
+- $( a \thinspace a^{\prime} : \mathsf{Dat} \thinspace F )$
 
-~~~lean
-theorem log_cont {Z G : ℂ → ℂ} (hZ : DifferentiableOn ℂ Z {z : ℂ | 0 < z.re}) (hG : MeromorphicAt G 0)
-~~~
+The conclusion is
+
+$$
+Z \thinspace a \thinspace a^{\prime} = \mathsf{ser} \thinspace ( \mathsf{cf} \thinspace a \thinspace a^{\prime} ) \thinspace \mathsf{lg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z_eq
+    (a a' : Dat F) :
+    Z a a' = ser (cf a a') lg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmContinuation"]
+    m1["OrdersOfPoles"]
+    m2["Approximation"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LandauLemma.LogarithmContinuation](LogarithmContinuation.lean) · [LandauLemma.OrdersOfPoles](OrdersOfPoles.lean) · [InducedDatum.Approximation](../../Statements/InducedDatum/Approximation.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LandauLemma/OrdersOfPoles](OrdersOfPoles.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

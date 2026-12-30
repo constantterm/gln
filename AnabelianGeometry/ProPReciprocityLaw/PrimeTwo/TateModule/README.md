@@ -16,17 +16,44 @@ One exit from this directory is [TwistedHomologyInAbelianVarieties](TwistedHomol
 
 [TateModule/TwistedHomologyInAbelianVarieties](TwistedHomologyInAbelianVarieties.lean) → [PrimeTwo/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedHomologyInAbelianVarieties.lean](TwistedHomologyInAbelianVarieties.lean#L10) at line 10
+## Statement of `exists_inverse`
 
-~~~lean
-theorem globalMembersAreParts_holds (p : ℕ) [Fact p.Prime] : ProP.Motives.GlobalMembersAreParts p :=
-~~~
+In this directory, [TateModule.Basic](Basic.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Motives.lean](Motives.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-theorem globalMembersAreParts (tate : AxSenTate p) (approximation : Approximation)
-~~~
+$$
+\exists \delta , \mathsf{IsTateMatrix} \thinspace \sigma^{-1} \thinspace \Omega^{\prime} \thinspace \Omega \thinspace \delta \land \delta \cdot \gamma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse :
+    ∃ δ, IsTateMatrix σ⁻¹ Ω' Ω δ ∧ δ * γ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tate"]
+    m1["Basic"]
+    m2["Eigenspaces"]
+    m3["PolarisationAnd<br/>Endomorphisms"]
+    m4["PrymEigenspaces<br/>OnJacobians"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Varieties.Tate](../../Family/Varieties/Tate.lean) · [TateModule.Basic](Basic.lean) · [TateModule.Eigenspaces](Eigenspaces.lean) · [TateModule.PolarisationAndEndomorphisms](PolarisationAndEndomorphisms.lean) · [TateModule.PrymEigenspacesOnJacobians](PrymEigenspacesOnJacobians.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalLawAtEveryPrime.lean | 1 | [TateModule/Motives](Motives.lean) → [PrimeTwo/ConditionalLawAtEveryPrime](../ConditionalLawAtEveryPrime.lean) |
 | CrystallineComparison | 1 | [TateModule/PolarisationAndEndomorphisms](PolarisationAndEndomorphisms.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) |
 | Main.lean | 1 | [TateModule/TwistedHomologyInAbelianVarieties](TwistedHomologyInAbelianVarieties.lean) → [PrimeTwo/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

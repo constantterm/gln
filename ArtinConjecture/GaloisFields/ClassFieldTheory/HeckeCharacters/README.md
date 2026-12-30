@@ -16,17 +16,57 @@ One exit from this directory is [NormAndCentralCharacter](NormAndCentralCharacte
 
 [HeckeCharacters/NormAndCentralCharacter](NormAndCentralCharacter.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormAndCentralCharacter.lean](NormAndCentralCharacter.lean#L16) at line 16
+## Statement of `ne_at`
 
-~~~lean
-theorem ArtinGalois.Fam.F8B_hk2.n_j2_holds : ArtinGalois.Fam.F8B_hk2.N_j2 := by
-~~~
+In this directory, [HeckeCharacters.CentralCharacterValues](CentralCharacterValues.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryCharacters.lean](AuxiliaryCharacters.lean#L143) at line 143
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.nMarkers_holds : ArtinGalois.EN.NMarkers := by
-~~~
+- $\lbrace \psi : \mathbf{N1} . G \thinspace K \thinspace n \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hne} : \psi \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists g , \psi \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_at
+    {n : ℕ}
+    {ψ : RamanujanSelberg.G K n → ℂ}
+    (hne : ψ ≠ 0) :
+    ∃ g, ψ g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormOfCharacter"]
+    m1["CentralCharacterValues"]
+    m2["HeckeCharacterStatements"]
+    m3["CentralSatakeParameters"]
+    m4["CentralCharacter<br/>Parameter"]
+    m5["FiniteOnUnits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeCharacters.FormOfCharacter](../../Adeles/HeckeCharacters/FormOfCharacter.lean) · [HeckeCharacters.CentralCharacterValues](CentralCharacterValues.lean) · [ArtinReciprocityRankOne.HeckeCharacterStatements](../ArtinReciprocityRankOne/HeckeCharacterStatements.lean) · [HeckeCharacters.CentralSatakeParameters](CentralSatakeParameters.lean) · [IdeleCharacters.CentralCharacterParameter](../../../SolubleLayers/AutomorphicForms/IdeleCharacters/CentralCharacterParameter.lean) · [HalfIntegralShift.FiniteOnUnits](../../AutomorphicForms/HalfIntegralShift/FiniteOnUnits.lean)
 
 ## Files here
 
@@ -72,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [HeckeCharacters/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [BaseChangeMap/FiniteOrderCharacters](../../Families/BaseChangeMap/FiniteOrderCharacters.lean) |
 | ArtinReciprocityRankOne | 2 | [HeckeCharacters/NormAndCentralCharacter](NormAndCentralCharacter.lean) → [ArtinReciprocityRankOne/ComplexPlaceIdeles](../ArtinReciprocityRankOne/ComplexPlaceIdeles.lean) |
 | AutomorphicForms | 2 | [HeckeCharacters/AuxiliaryCharacters](AuxiliaryCharacters.lean) → [WeakInduction/IntegralUnits](../../AutomorphicForms/WeakInduction/IntegralUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

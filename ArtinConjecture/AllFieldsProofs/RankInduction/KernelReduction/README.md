@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [KernelReduction/Basic](Basic.lean) → [ArtinianLifting/DescendedObstruction](../ArtinianLifting/DescendedObstruction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L53) at line 53
+## Statement of `sub_mem_of_map_quotient_eq`
 
-~~~lean
-theorem cancel (X : D.K.G →* MatrixVectorAlgebra n R₀) (x : El n C) (a : D.K.G) (hres : Resid N x (X a))
-~~~
+In this directory, [KernelReduction.Basic](Basic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g \thinspace g^{\prime} : \mathsf{El} \thinspace n \thinspace C \rbrace$
+
+$$
+( h : g . \mathsf{map} \thinspace ( \mathsf{Ideal} . \mathsf{Quotient} . \mathsf{mk} \thinspace N ) = g^{\prime} . \mathsf{map} \thinspace ( \mathsf{Ideal} . \mathsf{Quotient} . \mathsf{mk} \thinspace N ) )
+$$
+
+The conclusion is
+
+$$
+g - g^{\prime} \in \mathsf{el} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_of_map_quotient_eq
+    {g g' : El n C}
+    (h : g.map (Ideal.Quotient.mk N) = g'.map (Ideal.Quotient.mk N)) :
+    g - g' ∈ el N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity"]
+    m1["Basic"]
+    m2["Kernel"]
+    m3["DescendedObstruction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Selmer.Reciprocity](../../../SolubleLayers/SelmerGroups/Selmer/Reciprocity.lean) · [KernelReduction.Basic](Basic.lean) · [ArtinianLifting.Kernel](../ArtinianLifting/Kernel.lean) · [ArtinianLifting.DescendedObstruction](../ArtinianLifting/DescendedObstruction.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArtinianLifting | 1 | [KernelReduction/Basic](Basic.lean) → [ArtinianLifting/DescendedObstruction](../ArtinianLifting/DescendedObstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

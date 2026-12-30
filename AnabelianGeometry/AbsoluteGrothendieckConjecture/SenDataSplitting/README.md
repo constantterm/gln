@@ -16,17 +16,47 @@ One exit from this directory is [PointExistence/WeightsOnInertia](PointExistence
 
 [PointExistence/WeightsOnInertia](PointExistence/WeightsOnInertia.lean) → [Assembly/ExtensionFromSection](../SmoothCurveNoNode/Assembly/ExtensionFromSection.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PointExistence/WeightsOnInertia.lean](PointExistence/WeightsOnInertia.lean#L23) at line 23
+## Statement of `isometricAut_mem_constants`
 
-~~~lean
-theorem coeff_eq_zero_of_weight_ne_one (hT : TateTwistNoInvariants p) (hp : p ≠ 2) {Y : Type} (a : padicInertiaSubgroup p → Y → Y)
-~~~
+In this subtree, [GaussFieldBase.GroupAction](GaussFieldBase/GroupAction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L12) at line 12
+- $( \sigma : \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace G \thinspace K \thinspace \mathsf{hU} ) )$
 
-~~~lean
-theorem classDuality_holds₂ : ClassDuality p := EigensectionDuality₂.classDuality_of_classesOfPoint (dualityThetaCompatibility_holds₄ p) (ProPSurfaceGroupDuality.cuspGroupConditionsImply_holds p) ProPSu…
-~~~
+Here $\mathbf{N1}$ denotes `isometricAutFixing`, $\mathbf{N2}$ denotes `gaussFixedSubfield`.
+
+The conclusion is
+
+$$
+\forall x \in G . C^{\prime} , \sigma . 1 \thinspace x \in G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isometricAut_mem_constants
+    (σ : isometricAutFixing (gaussFixedSubfield G K hU)) :
+    ∀ x ∈ G.C', σ.1 x ∈ G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fields"]
+    m1["GroupAction"]
+    m2["Approximations"]
+    m3["Construction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussFieldBase.Fields](GaussFieldBase/Fields.lean) · [GaussFieldBase.GroupAction](GaussFieldBase/GroupAction.lean) · [GaussFieldBase.Approximations](GaussFieldBase/Approximations.lean) · [GaussFieldBase.Construction](GaussFieldBase/Construction.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 24 | [EigensectionClasses/BasisMultiplicitiesAction](EigensectionClasses/BasisMultiplicitiesAction.lean) → [MarkedCuspVector/PlanePairing](../CompleteCurvesLocalTheorem/MarkedCuspVector/PlanePairing.lean) |
 | SenOperatorWeights | 24 | [EigensectionClasses/PointMapFoxDerivatives](EigensectionClasses/PointMapFoxDerivatives.lean) → [EulerOperator/LeafForms](../SenOperatorWeights/EulerOperator/LeafForms.lean) |
 | ClosedSurfaceGroups | 23 | [SenDataSplitting/FunctionsAndSplittings](FunctionsAndSplittings.lean) → [ConstantTrace/Main](../ClosedSurfaceGroups/ConstantTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

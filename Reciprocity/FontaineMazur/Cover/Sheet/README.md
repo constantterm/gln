@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [Sheet/Main](Main.lean) → [Cover/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_eq_base_test`
 
-~~~lean
-theorem exists_weakCurve (base : G.HasBaseCurve P) (marks : G.HasMarks V Set.univ) :
-~~~
+In this directory, [Sheet.Separation](Separation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneSheet.lean](OneSheet.lean#L158) at line 158
+- $( h : \mathsf{IsTestDivisor} \thinspace D )$
 
-~~~lean
-theorem _root_.FontaineMazurTheory.Ground.HasBaseCurve.exists_line {G : Ground Λ} (h : G.HasBaseCurve P) {d : ℝ} (pos : 0 < d) :
-~~~
+The conclusion is
+
+$$
+\exists c , D = \mathsf{base} \thinspace c \land \mathsf{Weil} . \mathsf{IsTest} \thinspace c \land 0 \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_base_test
+    (h : IsTestDivisor D) :
+    ∃ c, D = base c ∧ Weil.IsTest c ∧ 0 ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Separation"]
+    m2["SlopeDefect"]
+    m3["RiemannRoch"]
+    m4["Tower"]
+    m5["RationalFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheet.Defs](Defs.lean) · [Sheet.Separation](Separation.lean) · [Sheet.SlopeDefect](SlopeDefect.lean) · [FarFibre.RiemannRoch](../FarFibre/RiemannRoch.lean) · [Limit.Tower](Limit/Tower.lean) · [Sheet.RationalFamily](RationalFamily.lean)
 
 ## Subdirectories
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 1 | [Sheet/OneSheet](OneSheet.lean) → [Lipschitz/Equidistributed](../../Local/Lipschitz/Equidistributed.lean) |
 | Main.lean | 1 | [Sheet/Main](Main.lean) → [Cover/Main](../Main.lean) |
 | MonodromyGroup | 1 | [Sheet/OneSheet](OneSheet.lean) → [Barycentre/FibreTheoremWeilPairing](../../MonodromyGroup/Barycentre/FibreTheoremWeilPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

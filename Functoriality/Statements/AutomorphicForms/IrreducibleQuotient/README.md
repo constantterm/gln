@@ -16,17 +16,52 @@ One exit from this directory is [OpenSubgroups](OpenSubgroups.lean), imported by
 
 [IrreducibleQuotient/OpenSubgroups](OpenSubgroups.lean) → [RestrictedTensorProducts/LocalGroups](../../../../Results/AllFields/RestrictedTensorProducts/LocalGroups.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L10) at line 10
+## Statement of `rt_mem_trS`
 
-~~~lean
-theorem exists_finset_trivial_at_mem_open_subgroup {J : Subgroup (GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles₄ K))} (Jo : IsOpen (J : Set (GL (Fin n) (AutomorphicRepresentationsGL.FiniteAdeles…
-~~~
+In this directory, [IrreducibleQuotient.Main](Main.lean#L319) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L496) at line 496
+- $( \mathsf{Kg} : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem lQ4 (h : InducedModuleAdmissible) (a : A2I) : AutomorphicRepComparison.LanglandsQuotientAllPlaces := (((asEnd ind0 indSt finSp locFin locQ).2 a (irreducible_quotient_of_admissible h) fgFin infA …
-~~~
+- $( S : \mathsf{Set} \thinspace ( G \to Y ) )$
+
+The conclusion is
+
+$$
+\forall k \in \mathsf{Kg} , \forall z \in \mathsf{trS} \thinspace \mathsf{Kg} \thinspace S , \mathsf{rt} \thinspace k \thinspace z \in \mathsf{trS} \thinspace \mathsf{Kg} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rt_mem_trS
+    (Kg : Subgroup G)
+    (S : Set (G → Y)) :
+    ∀ k ∈ Kg, ∀ z ∈ trS Kg S, rt k z ∈ trS Kg S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Projection"]
+    m1["Main"]
+    m2["FinitelyGenerated"]
+    m3["LocalRelations"]
+    m4["Functoriality"]
+    m5["FinitePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IrreducibleQuotient.Projection](Projection.lean) · [IrreducibleQuotient.Main](Main.lean) · [IrreducibleQuotient.FinitelyGenerated](FinitelyGenerated.lean) · [IrreducibleQuotient.LocalRelations](LocalRelations.lean) · [AutomorphicRepresentations.Functoriality](../../Assembly/AutomorphicRepresentations/Functoriality.lean) · [Parameters.FinitePlaces](../Parameters/FinitePlaces.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedModules | 2 | [IrreducibleQuotient/OpenSubgroups](OpenSubgroups.lean) → [InducedModules/FiniteAverage](../InducedModules/FiniteAverage.lean) |
 | Parameters | 2 | [IrreducibleQuotient/Main](Main.lean) → [Parameters/FinitePlaces](../Parameters/FinitePlaces.lean) |
 | Results | 2 | [IrreducibleQuotient/OpenSubgroups](OpenSubgroups.lean) → [RestrictedTensorProducts/LocalGroups](../../../../Results/AllFields/RestrictedTensorProducts/LocalGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

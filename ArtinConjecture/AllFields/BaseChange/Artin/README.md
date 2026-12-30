@@ -16,17 +16,51 @@ One exit from this directory is [Unique](Unique.lean), imported by [BaseChange/M
 
 [Artin/Unique](Unique.lean) → [Main/Assembly](../Main/Assembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unique.lean](Unique.lean#L157) at line 157
+## Statement of `exists_moves`
 
-~~~lean
-theorem katzUnique (P : Th.ComplexesTheorems) : Th.KatzUnique := by
-~~~
+In this directory, [Artin.Unique](Unique.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L167) at line 167
+- $( \mathsf{hS} : S . \mathsf{Full} )$
 
-~~~lean
-theorem artin (P : Th.ComplexesTheorems) (C : Th.Congruence) : Th.Artin := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists \psi \in S . \mathsf{homs} \thinspace \mathbb{Z} \mathbf{N1} [ p ] , \exists g , F . \varepsilon \thinspace g = 1 \land \mathsf{bar} \thinspace \psi \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_moves
+    (hS : S.Full) :
+    ∃ ψ ∈ S.homs ℤ_[p], ∃ g, F.ε g = 1 ∧ bar ψ g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniqueRaise"]
+    m1["Unique"]
+    m2["VanishingOrder.Main"]
+    m3["ConicCount.Main"]
+    m4["Assembly"]
+    m5["Masses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Artin.UniqueRaise](UniqueRaise.lean) · [Artin.Unique](Unique.lean) · [VanishingOrder.Main](../VanishingOrder/Main.lean) · [ConicCount.Main](../ConicCount/Main.lean) · [Main.Assembly](../Main/Assembly.lean) · [Agreement.Masses](../../EisensteinDivisor/Ladder/Agreement/Masses.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [Artin/Step](Step.lean) → [DistinguishedPolynomials/Level](../../../AllFieldsProofs/BaseChange/DistinguishedPolynomials/Level.lean) |
 | Main | 2 | [Artin/Main](Main.lean) → [Main/Assembly](../Main/Assembly.lean) |
 | FormalExpansion | 1 | [Artin/UniversalTwist](UniversalTwist.lean) → [FormalExpansion/Expansion](../FormalExpansion/Expansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

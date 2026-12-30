@@ -16,17 +16,45 @@ One exit from this directory is [AtFixedPlace](AtFixedPlace.lean), imported by [
 
 [Window/AtFixedPlace](AtFixedPlace.lean) → [Window/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AtFixedPlace.lean](AtFixedPlace.lean#L75) at line 75
+## Statement of `length_placeReduction`
 
-~~~lean
-theorem window_at_fixed_place : WindowSecondProperty := fun A dg b K _ _ W m _ p _ io r o => by
-~~~
+In this directory, [Window.PlaceOfExtension](PlaceOfExtension.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L58) at line 58
+- $( x )$
 
-~~~lean
-theorem freeGeneratorClaim_of_lemmas (h : WindowSecondProperty) (g : WgStmt) : FixedPlaceWindowProperty := g.imp fun _ g A dg b K _ _ W m l p _ io r o =>
-~~~
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace ( \mathsf{rK} \thinspace Z \thinspace \mathsf{mo} \thinspace \rho \thinspace \iota \thinspace x ) = \mathsf{lg} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_placeReduction
+    (x) :
+    lg (rK Z mo ρ ι x) = lg x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtOneLevel"]
+    m1["PlaceOfExtension"]
+    m2["AtFixedPlace"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Window.AtOneLevel](AtOneLevel.lean) · [Window.PlaceOfExtension](PlaceOfExtension.lean) · [Window.AtFixedPlace](AtFixedPlace.lean) · [Window.Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 1 | [Window/AtFixedPlace](AtFixedPlace.lean) → [Window/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Main.lean) |
 | Assembly | 1 | [Window/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | Heights | 1 | [Window/Statement](Statement.lean) → [SmallIndexReductions/Statement](../../Heights/SmallIndexReductions/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

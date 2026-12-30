@@ -16,17 +16,51 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [Assembly/Fun
 
 [KummerDatum/Kernel](Kernel.lean) → [FunctionFieldHomomorphisms/Part02](../../Assembly/FunctionFieldHomomorphisms/Part02.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L9) at line 9
+## Statement of `mOf_mem`
 
-~~~lean
-theorem kummerZeroIffTrivialFamily_holds : KummerZeroIffTrivialFamily := by
-~~~
+In this directory, [KummerDatum.CharacterMultiplicativity](CharacterMultiplicativity.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalization.lean](Normalization.lean#L9) at line 9
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
 
-~~~lean
-theorem existsKummerDatumNormalisation_of (hA : TwistsDifferByFrobenius) (hM2 : KummerZeroIffTrivialFamily) : ExistsKummerDatumNormalisation :=
-~~~
+- $( \mathsf{hall} : \forall x : D . \mathsf{Om} , \exists m , x \in D . \mathsf{Omm} \thinspace m )$
+
+- $( x : D . \mathsf{Om} )$
+
+The conclusion is
+
+$$
+x \in D . \mathsf{Omm} \thinspace ( \mathsf{mOf} \thinspace D \thinspace \mathsf{hall} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mOf_mem
+    (D : HE.Datum K)
+    (hall : ∀ x : D.Om, ∃ m, x ∈ D.Omm m)
+    (x : D.Om) :
+    x ∈ D.Omm (mOf D hall x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerMapEquivariance"]
+    m1["Character<br/>Multiplicativity"]
+    m2["CharacterMap"]
+    m3["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KummerDatum.KummerMapEquivariance](KummerMapEquivariance.lean) · [KummerDatum.CharacterMultiplicativity](CharacterMultiplicativity.lean) · [KummerDatum.CharacterMap](CharacterMap.lean) · [KummerDatum.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusNormalization | 3 | [KummerDatum/Reduction](Reduction.lean) → [FrobeniusNormalization/Main](../FrobeniusNormalization/Main.lean) |
 | DegenerateKummerCase | 2 | [KummerDatum/Main](Main.lean) → [DegenerateKummerCase/Reduction](../DegenerateKummerCase/Reduction.lean) |
 | FieldTheory | 2 | [KummerDatum/Constants](Constants.lean) → [KummerMatching/Extension](../../FieldTheory/KummerMatching/Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

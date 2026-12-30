@@ -16,17 +16,60 @@ One exit from this directory is [FirstIdentity](FirstIdentity.lean), imported by
 
 [RankinSelbergSmoothing/FirstIdentity](FirstIdentity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstIdentity.lean](FirstIdentity.lean#L62) at line 62
+## Statement of `unitriangular_iff_blockTriangular_and_diag`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.boxSmoothingZetaIdentityClaim_holds : ArtinGalois.EllipticWhittakerLocal.BoxSmoothingZetaIdentityClaim := by
-~~~
+In this directory, [RankinSelbergSmoothing.UniformSupport](UniformSupport.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexShift.lean](IndexShift.lean#L28) at line 28
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.jShift3_holds : ArtinGalois.EllipticWhittakerLocal.JShift3 := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+\mathsf{UniT} \thinspace u \leftrightarrow u . \mathsf{val} . \mathbf{N1} \thinspace \mathsf{id} \land \forall i , u . \mathsf{val} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangular_iff_blockTriangular_and_diag
+    {K : Type}
+    [Field K]
+    {m : ℕ}
+    (u : GL (Fin m) K) :
+    UniT u ↔ u.val.BlockTriangular id ∧ ∀ i, u.val i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientIntegral"]
+    m1["UniformSupport"]
+    m2["SemidefiniteForms"]
+    m3["RowwiseSmoothing"]
+    m4["FirstIdentity"]
+    m5["InverseTranspose"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalRankinSelberg.QuotientIntegral](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [RankinSelbergSmoothing.UniformSupport](UniformSupport.lean) · [GelfandKazhdan.SemidefiniteForms](../../../../Functoriality/SmallRank/PadicGroups/GelfandKazhdan/SemidefiniteForms.lean) · [RankinSelbergIntegrals.RowwiseSmoothing](../RankinSelbergIntegrals/RowwiseSmoothing.lean) · [RankinSelbergSmoothing.FirstIdentity](FirstIdentity.lean) · [RankinSelbergSmoothing.InverseTranspose](InverseTranspose.lean)
 
 ## Files here
 
@@ -67,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 4 | [RankinSelbergSmoothing/TestFunctionAverage](TestFunctionAverage.lean) → [OrbitalIntegralUnfolding/LatticeLimit](../../PadicGroups/OrbitalIntegralUnfolding/LatticeLimit.lean) |
 | LatticeAverages | 1 | [RankinSelbergSmoothing/TestFunctionAverage](TestFunctionAverage.lean) → [LatticeAverages/ProperSection](../LatticeAverages/ProperSection.lean) |
 | SplitMean | 1 | [RankinSelbergSmoothing/TestFunctionAverage](TestFunctionAverage.lean) → [SplitMean/TwoSidedAverage](../SplitMean/TwoSidedAverage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

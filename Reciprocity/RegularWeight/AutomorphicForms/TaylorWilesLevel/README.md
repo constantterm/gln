@@ -16,17 +16,53 @@ One exit from this directory is [CongruenceGeometricDatum](CongruenceGeometricDa
 
 [TaylorWilesLevel/CongruenceGeometricDatum](CongruenceGeometricDatum.lean) → [FiniteType/ChainComplexComparison](../../HomologicalAlgebra/FiniteType/ChainComplexComparison.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceGeometricDatum.lean](CongruenceGeometricDatum.lean#L282) at line 282
+## Statement of `conjPlace_mem_iff`
 
-~~~lean
-theorem topC_of (hG : GeneralLinearGeometricData) (hP : PartGL) (hS : GeometricDatumSLevel) (hF : FinTop) (hB : BaseCh) (hSh : ShP) (hV : CohomologySeparatedness)
-~~~
+In this directory, [TaylorWilesLevel.EigenvalueLifting](EigenvalueLifting.lean#L319) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidualCohomologyFinite.lean](ResidualCohomologyFinite.lean#L142) at line 142
+- $\lbrace S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace E ) \rbrace$
 
-~~~lean
-theorem topFin_of (hG : GeneralLinearGeometricData) (hP : PartGL) (hS : GeometricDatumSLevel) (hF : FinTop) : NormFunctor.TopFin := by
-~~~
+- $( \mathsf{hS} : \forall v \in S , \mathsf{cP} \thinspace v \ne v \land \mathsf{cP} \thinspace v \in S )$
+
+- $( v : \mathsf{Pl} \thinspace E )$
+
+The conclusion is
+
+$$
+\mathsf{cP} \thinspace v \in S \leftrightarrow v \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjPlace_mem_iff
+    {S : Finset (Pl E)}
+    (hS : ∀ v ∈ S, cP v ≠ v ∧ cP v ∈ S)
+    (v : Pl E) :
+    cP v ∈ S ↔ v ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["EigenvalueLifting"]
+    m2["FunctionComparison"]
+    m3["UniversalResultant"]
+    m4["DeepLevelFromVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsClassification.Main](../../../../Functoriality/SmallRank/RealGroups/LanglandsClassification/Main.lean) · [TaylorWilesLevel.EigenvalueLifting](EigenvalueLifting.lean) · [Eigensystems.FunctionComparison](../Eigensystems/FunctionComparison.lean) · [CommutativeRings.UniversalResultant](../../Algebra/CommutativeRings/UniversalResultant.lean) · [LocalGlobalCompatibility.DeepLevelFromVanishing](../../Assembly/LocalGlobalCompatibility/DeepLevelFromVanishing.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 5 | [TaylorWilesLevel/CongruenceGeometricDatum](CongruenceGeometricDatum.lean) → [FiniteType/ChainComplexComparison](../../HomologicalAlgebra/FiniteType/ChainComplexComparison.lean) |
 | PadicGroups | 3 | [TaylorWilesLevel/DeepLevelOperators](DeepLevelOperators.lean) → [JacquetModules/CommutingActions](../../PadicGroups/JacquetModules/CommutingActions.lean) |
 | BoundaryFaces | 2 | [TaylorWilesLevel/DeepLevelOperators](DeepLevelOperators.lean) → [BoundaryFaces/FlagStabiliserAnnihilation](../BoundaryFaces/FlagStabiliserAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [LocalSection/InertiaWeights](LocalSection/Inert
 
 [LocalSection/InertiaWeights](LocalSection/InertiaWeights.lean) → [NodalTheorems/InertiaSecondHomologyCharacter](../HomologyCharacter/NodalTheorems/InertiaSecondHomologyCharacter.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalSection/InertiaWeights.lean](LocalSection/InertiaWeights.lean#L15) at line 15
+## Statement of `inl_inj`
 
-~~~lean
-theorem weights_zero_one_of_inertia_section_atEveryPrime (hp : 2 ≤ p) (π : E →* Γ) (G3 : Subgroup (padicAbsGaloisGroup p)) (hG3 : IsOpen (G3 : Set (padicAbsGaloisGroup p)))
-~~~
+In this directory, [NonsplitCompleteCurves.CrossedProducts](CrossedProducts.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedProductTowers/CompleteCurveTowers/Defs.lean](CrossedProductTowers/CompleteCurveTowers/Defs.lean#L13) at line 13
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-structure Pre0AtEveryPrime {X : BaseAtEveryPrime p} (A : ArithAtEveryPrime X) where
-~~~
+Here $\mathbf{N1}$ denotes `CrossedProductAtEveryPrime`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : CrossedProductAtEveryPrime A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitCompleteCurves.CrossedProducts"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitCompleteCurves.CrossedProducts"]
+    m2["GaloisAction"]
+    m3["CrossedProduct<br/>OfSetSection"]
+    m4["Part01"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonsplitCompleteCurves.CrossedProducts](../../../AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/CrossedProducts.lean) · [NonsplitCompleteCurves.CrossedProducts](CrossedProducts.lean) · [ClosedSurfaceGroups.GaloisAction](../ClosedSurfaceGroups/GaloisAction.lean) · [LocalSection.CrossedProductOfSetSection](LocalSection/CrossedProductOfSetSection.lean) · [Notation.Part01](CrossedProductTowers/Notation/Part01.lean) · [CrossedProducts.Basic](../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Basic.lean)
 
 ## Subdirectories
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 8 | [CompleteCurveTowers/ConjugateTowers](CrossedProductTowers/CompleteCurveTowers/ConjugateTowers.lean) → [Towers/TowerFromParts](../CompleteCurvesLocalTheorem/CrossedProducts/Towers/TowerFromParts.lean) |
 | HomologyCharacter | 7 | [LocalSection/InertiaWeights](LocalSection/InertiaWeights.lean) → [InertiaLocalTheorem/InertiaHypotheses](../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

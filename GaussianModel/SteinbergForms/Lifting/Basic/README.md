@@ -16,17 +16,46 @@ One exit from this directory is [MatrixRanks](MatrixRanks.lean), imported by [Li
 
 [Basic/MatrixRanks](MatrixRanks.lean) → [Functionals/LargerCoefficients](../Functionals/LargerCoefficients.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixRanks.lean](MatrixRanks.lean#L163) at line 163
+## Statement of `isZero_iff`
 
-~~~lean
-theorem exists_copy [LocallySmall.{0} C] (N : A.Mod C) : ∃ (D : LenCat ℚ) (M : A.Mod D), M.ranks = N.ranks :=
-~~~
+In this directory, [Basic.AbelianCategory](AbelianCategory.lean#L158) gives the following theorem. Section variables and instances remain in scope.
 
-From [BoundedFamilies.lean](BoundedFamilies.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem tendsto_defect : Tendsto (fun i => A.defect W (N.term i)) 𝒰 (𝓝 (A.defect W N)) :=
-~~~
+$$
+\mathsf{IsZero} \thinspace N \leftrightarrow \forall a , \mathsf{IsZero} \thinspace ( N . \mathsf{obj} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isZero_iff :
+    IsZero N ↔ ∀ a, IsZero (N.obj a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["AbelianCategory"]
+    m2["GradedModules"]
+    m3["HomologyLength"]
+    m4["UniversalQuotient"]
+    m5["GeneratedSubmodules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LengthCategory.Product](../../../Ramanujan/LengthCategory/Product.lean) · [Basic.AbelianCategory](AbelianCategory.lean) · [Lifting.GradedModules](../GradedModules.lean) · [Koszul.HomologyLength](../Koszul/HomologyLength.lean) · [Rounding.UniversalQuotient](../Rounding/UniversalQuotient.lean) · [Toric.GeneratedSubmodules](../Toric/GeneratedSubmodules.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rounding | 2 | [Basic/MatrixRanks](MatrixRanks.lean) → [Rounding/LargeCategory](../Rounding/LargeCategory.lean) |
 | Toric | 2 | [Basic/AbelianCategory](AbelianCategory.lean) → [Toric/GeneratedSubmodules](../Toric/GeneratedSubmodules.lean) |
 | Koszul | 1 | [Basic/AbelianCategory](AbelianCategory.lean) → [Koszul/HomologyLength](../Koszul/HomologyLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

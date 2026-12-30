@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Cut/Main](Main.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `apply_mem`
 
-~~~lean
-theorem existsCut : ExistsCut := by
-~~~
+In this directory, [Cut.FlatSection](FlatSection.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polynomials.lean](Polynomials.lean#L17) at line 17
+- $( f : \mathsf{RegK} \thinspace \Phi \thinspace K )$
 
-~~~lean
-theorem IsEvaluation.exists_polynomials (h : IsEvaluation io z x φ) (hΦ : MumfordTateTateForms.LG.Std Φ K l)
-~~~
+Here $\mathbf{N1}$ denotes `padicClosureField`.
+
+The conclusion is
+
+$$
+\varphi \thinspace f \in \mathbf{N1} \thinspace p \thinspace \mathsf{io} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem
+    (f : RegK Φ K) :
+    φ f ∈ padicClosureField p io K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["FlatSection"]
+    m2["Quotients"]
+    m3["Height"]
+    m4["Polynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cut.Sections](Sections.lean) · [Cut.FlatSection](FlatSection.lean) · [TruncatedSections.Quotients](../../../../AbelianVarieties/MumfordTate/TateForms/Heights/TruncatedSections/Quotients.lean) · [TruncatedSeries.Height](../../../../AbelianVarieties/MumfordTate/TateForms/Heights/TruncatedSeries/Height.lean) · [Cut.Polynomials](Polynomials.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Cut/Main](Main.lean) → [Bound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

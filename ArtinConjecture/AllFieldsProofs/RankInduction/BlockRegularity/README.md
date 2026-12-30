@@ -16,17 +16,52 @@ One exit from this directory is [Components](Components.lean), imported by [Ever
 
 [BlockRegularity/Components](Components.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Components.lean](Components.lean#L48) at line 48
+## Statement of `mul_one'`
 
-~~~lean
-theorem triangularBlocks_le_ordinaryBlocks : ordinaryBlockIdeal O D ≤ ordinaryBlockComponent O D := by
-~~~
+In this directory, [BlockRegularity.LiftCorrection](LiftCorrection.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L65) at line 65
+- $\lbrace X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace A \rbrace$
 
-~~~lean
-theorem regAt_core [pr : 𝔩.IsPrime] (h0 : (p : 𝔹 O D) ∉ 𝔩)
-~~~
+- $( \mathsf{hX} : X \in \mathbf{N1} \thinspace V \thinspace Z . T )$
+
+Here $\mathbf{N1}$ denotes `supportedIdealMatrices`.
+
+The conclusion is
+
+$$
+X \cdot L . s \thinspace 1 = X \land L . s \thinspace 1 \cdot X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_one'
+    {X : Matrix (Fin N) (Fin N) A}
+    (hX : X ∈ supportedIdealMatrices V Z.T) :
+    X * L.s 1 = X ∧ L.s 1 * X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterLifts"]
+    m1["LiftCorrection"]
+    m2["ObstructionClass"]
+    m3["Pushout"]
+    m4["Coinvariants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BlockRegularity.CharacterLifts](CharacterLifts.lean) · [BlockRegularity.LiftCorrection](LiftCorrection.lean) · [BlockRegularity.ObstructionClass](ObstructionClass.lean) · [BlockRegularity.Pushout](Pushout.lean) · [BlockRegularity.Coinvariants](Coinvariants.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BlockRegularity/Components](Components.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

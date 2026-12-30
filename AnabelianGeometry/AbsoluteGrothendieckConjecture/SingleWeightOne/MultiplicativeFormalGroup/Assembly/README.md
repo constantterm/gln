@@ -16,17 +16,52 @@ One exit from this directory is [LeafData](LeafData.lean), imported by [LeafFrom
 
 [Assembly/LeafData](LeafData.lean) → [LeafAssembly/RestrictionInverse](../../../LeafFromCurves/LeafAssembly/RestrictionInverse.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeafData.lean](LeafData.lean#L26) at line 26
+## Statement of `monoC_mem`
 
-~~~lean
-theorem mulGroupLeafExists_of_level_statements (hd : S.d = 0) (hN : W4Norm S) (hsd : S.sDom)
-~~~
+In this directory, [Assembly.InverseMaps](InverseMaps.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseMaps.lean](InverseMaps.lean#L78) at line 78
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem mono_mem_A_of_mem_lat {n : ℕ} {a : padicRationalSpace p S.h} (ha : a ∈ S.lat n) {f : S.PS} (hf : f ∈ S.PolydiscTateAlgebra ⊤) :
-~~~
+- $( c : \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+S . \mathsf{mono} \thinspace 0 \thinspace ( C \thinspace c ) \in S . A \thinspace n \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoC_mem
+    (n : ℕ)
+    (c : Cp) :
+    S.mono 0 (C c) ∈ S.A n ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Radii"]
+    m1["InverseMaps"]
+    m2["SupNorm"]
+    m3["IntermediateStatements"]
+    m4["LeafData"]
+    m5["Derivation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafWitness.Radii](../../../MultiplicativeFormalGroupLeaf/LeafWitness/Radii.lean) · [Assembly.InverseMaps](InverseMaps.lean) · [Invariants.SupNorm](../../../PadicPeriodAnalysis/Invariants/SupNorm.lean) · [MultiplicativeFormalGroup.IntermediateStatements](../IntermediateStatements.lean) · [Assembly.LeafData](LeafData.lean) · [MultiplicativeFormalGroup.Derivation](../Derivation.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Derivation.lean | 1 | [Assembly/InverseMaps](InverseMaps.lean) → [MultiplicativeFormalGroup/Derivation](../Derivation.lean) |
 | LeafFromCurves | 1 | [Assembly/LeafData](LeafData.lean) → [LeafAssembly/RestrictionInverse](../../../LeafFromCurves/LeafAssembly/RestrictionInverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

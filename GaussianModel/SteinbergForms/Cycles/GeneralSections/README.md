@@ -16,17 +16,47 @@ One exit from this directory is [StarCohomology](StarCohomology.lean), imported 
 
 [GeneralSections/StarCohomology](StarCohomology.lean) → [ScalarSections/ThinSections](../ScalarSections/ThinSections.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StarCohomology.lean](StarCohomology.lean#L147) at line 147
+## Statement of `unit_pos`
 
-~~~lean
-theorem positive (coh : (twigs t s e).CohLe (frames R t _) (ρ ·) (Icc 1 #e) c) (d : Disjoint s e) :
-~~~
+In this directory, [GeneralSections.ThinStars](ThinStars.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinStars.lean](ThinStars.lean#L204) at line 204
+- $( s )$
 
-~~~lean
-theorem kernel_le (d : Disjoint s e) : letI Φ (x : α → _) := exc (span R t s ⊓ e.inf fun a => x a ⊓ FrameWithGenericSections.frameDiagonalSum R t (insert a s)) (FrameWithGenericSections.frameDiagonalSum…
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{unit} \thinspace R \thinspace t \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_pos
+    (s) :
+    0 < unit R t s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HallExchange"]
+    m1["ThinStars"]
+    m2["KernelPreservingMaps"]
+    m3["ScalarSectionAxioms"]
+    m4["StarCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GeneralSections.HallExchange](HallExchange.lean) · [GeneralSections.ThinStars](ThinStars.lean) · [Cycles.KernelPreservingMaps](../KernelPreservingMaps.lean) · [LineBundles.ScalarSectionAxioms](../LineBundles/ScalarSectionAxioms.lean) · [GeneralSections.StarCohomology](StarCohomology.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ScalarSections | 1 | [GeneralSections/StarCohomology](StarCohomology.lean) → [ScalarSections/ThinSections](../ScalarSections/ThinSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

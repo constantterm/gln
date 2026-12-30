@@ -16,17 +16,48 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [RankinSe
 
 [KernelUnfolding/Assembly](Assembly.lean) → [LocalIntegrals/ThetaIntegrable](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/ThetaIntegrable.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L15) at line 15
+## Statement of `h90`
 
-~~~lean
-theorem unf2_of_thU_fixIso_phiInt : ArtinGalois.AutomorphicHeckeAnalysis.Sq.ThU → ArtinGalois.AutomorphicHeckeAnalysis.Wl.FixIso → ArtinGalois.AutomorphicHeckeAnalysis.ThetaSlabIntegrability.PhiInt → Ev…
-~~~
+In this directory, [KernelUnfolding.Hilbert90](Hilbert90.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedVectors.lean](BoundedVectors.lean#L9) at line 9
+- $( t : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace k )$
 
-~~~lean
-theorem rational_invariant_and_bounded_of_mem_space {F : Type} [Field F] [NumberField F] {n : ℕ} (f : RamanujanSelberg.G F n → ℂ) (φ : RamanujanSelberg.G F n → ℂ)
-~~~
+- $( \mathsf{ht} : t \cdot \mathsf{sgG} \thinspace k \thinspace N \thinspace t = 1 )$
+
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace k , t = \gamma^{-1} \cdot \mathsf{sgG} \thinspace k \thinspace N \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h90
+    (t : GL (Fin N) k)
+    (ht : t * sgG k N t = 1) :
+    ∃ γ : GL (Fin N) k, t = γ⁻¹ * sgG k N γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["Hilbert90"]
+    m2["CocycleInjective"]
+    m3["RationalEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KernelUnfolding.Gluing](Gluing.lean) · [KernelUnfolding.Hilbert90](Hilbert90.lean) · [KernelUnfolding.CocycleInjective](CocycleInjective.lean) · [KernelUnfolding.RationalEmbedding](RationalEmbedding.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [KernelUnfolding/Assembly](Assembly.lean) → [ThetaComponents/PeterssonUnfolding](../../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) |
 | SolubleLayers | 5 | [KernelUnfolding/Assembly](Assembly.lean) → [LocalIntegrals/ThetaIntegrable](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/ThetaIntegrable.lean) |
 | MeasureTheory | 1 | [KernelUnfolding/Assembly](Assembly.lean) → [JointMeasurability/BoundedIntegrable](../../MeasureTheory/JointMeasurability/BoundedIntegrable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [QuadraticConjugation](QuadraticConjugation.lean
 
 [SymmetricSpaceMinors/QuadraticConjugation](QuadraticConjugation.lean) → [ArchimedeanTestFunction/Defs](../../RealGroups/ArchimedeanTestFunction/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticConjugation.lean](QuadraticConjugation.lean#L7) at line 7
+## Statement of `diag_le_D`
 
-~~~lean
-structure Conj (F k : Type) [Field F] [Field k] [Algebra F k] where
-~~~
+In a related module on the import path, [SymmetricSpaceMinors.EntryBoundByMinors](../../RealGroups/SymmetricSpaceMinors/EntryBoundByMinors.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialPoints.lean](ExponentialPoints.lean#L8) at line 8
+- $( i : \mathsf{Fin} \thinspace N )$
 
-~~~lean
-def BoundAtPolarPoints : Prop := ∀ (N : ℕ) (l : Fin N → ℤ) (κ : ℕ), 0 < N → 1 ≤ κ → (∀ i j : Fin N, i < j → (κ : ℤ) ≤ l j - l i) →
-~~~
+Here $\mathbf{N1}$ denotes `PrincipalMinorProduct`.
+
+The conclusion is
+
+$$
+( p \thinspace i \thinspace i ) . \mathsf{re} \le \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diag_le_D
+    (i : Fin N) :
+    (p i i).re ≤ PrincipalMinorProduct p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticConjugation"]
+    m1["EntryBoundByMinors"]
+    m2["ExponentialPoints"]
+    m3["Defs"]
+    m4["ComplexPlaceCoordinates"]
+    m5["MemLp"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[SymmetricSpaceMinors.QuadraticConjugation](QuadraticConjugation.lean) · [SymmetricSpaceMinors.EntryBoundByMinors](../../RealGroups/SymmetricSpaceMinors/EntryBoundByMinors.lean) · [SymmetricSpaceMinors.ExponentialPoints](ExponentialPoints.lean) · [ArchimedeanTestFunction.Defs](../../RealGroups/ArchimedeanTestFunction/Defs.lean) · [IntegrandMajorant.ComplexPlaceCoordinates](../../Adeles/IntegrandMajorant/ComplexPlaceCoordinates.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -48,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearAlgebra | 1 | [SymmetricSpaceMinors/QuadraticConjugation](QuadraticConjugation.lean) → [TwistedConjugacyOrbits/RankOneStep](../../LinearAlgebra/TwistedConjugacyOrbits/RankOneStep.lean) |
 | PadicGroups | 1 | [SymmetricSpaceMinors/QuadraticConjugation](QuadraticConjugation.lean) → [LocalIdentity/InertObjects](../../PadicGroups/LocalIdentity/InertObjects.lean) |
 | TraceFormula | 1 | [SymmetricSpaceMinors/QuadraticConjugation](QuadraticConjugation.lean) → [IrrelevantOrbits/OrbitMoves](../../TraceFormula/IrrelevantOrbits/OrbitMoves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

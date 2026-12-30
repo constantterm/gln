@@ -16,11 +16,52 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Potentia
 
 [DiagonalEndUnramified/Pullback](Pullback.lean) → [DiagonalEnds/UnramifiedPullback](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedPullback.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L259) at line 259
+## Statement of `divNat_finProdFinEquiv₂`
 
-~~~lean
-theorem injective_prevComponent {E : PadicCoeffField p} : Function.Injective (frobeniusInvComponent : SpecialFibreComponents E → SpecialFibreComponents E) := fun _ _ e =>
-~~~
+In this directory, [DiagonalEndUnramified.Pullback](Pullback.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace N \thinspace d : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{Fin} \thinspace N \times \mathsf{Fin} \thinspace d )$
+
+Here $\mathbf{N1}$ denotes `finProdFinEquiv`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace x ) . \mathsf{divNat} = x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divNat_finProdFinEquiv₂
+    {N d : ℕ}
+    (x : Fin N × Fin d) :
+    (finProdFinEquiv x).divNat = x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubdivisionDefs"]
+    m1["Pullback"]
+    m2["UnramifiedPullback"]
+    m3["RamifiedBaseChange"]
+    m4["UnramifiedStep"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DiagonalEnds.SubdivisionDefs](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/SubdivisionDefs.lean) · [DiagonalEndUnramified.Pullback](Pullback.lean) · [DiagonalEnds.UnramifiedPullback](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedPullback.lean) · [DiagonalEnds.RamifiedBaseChange](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/RamifiedBaseChange.lean) · [DiagonalEnds.UnramifiedStep](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedStep.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DiagonalEndUnramified/Pullback](Pullback.lean) → [DiagonalEnds/UnramifiedPullback](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

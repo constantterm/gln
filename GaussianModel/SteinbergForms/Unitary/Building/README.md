@@ -16,17 +16,48 @@ One exit from this directory is [Hecke](Hecke.lean), imported by [SteinbergForms
 
 [Building/Hecke](Hecke.lean) → [Definite/Defs](../../Definite/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hecke.lean](Hecke.lean#L120) at line 120
+## Statement of `type_row`
 
-~~~lean
-theorem isHecke [FiniteDimensional ℝ N] {j : J} (inner : ∀ x ≠ 0, ∃ B, IsInner (fun k => h.op (j, k)) B ∧ B x x ≠ 0)
-~~~
+In this directory, [Building.Types](Types.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChambersOnWall.lean](ChambersOnWall.lean#L175) at line 175
+- $( p : x \in \mathsf{stab} \thinspace k )$
 
-~~~lean
-theorem exists_lastRow (k : Fin n) : ∃ x : SL(n, ℚ_[ℓ]), lastRow ᵥ* x.1 = Pi.single k 1 := by
-~~~
+- $( q : x \in \mathsf{stab} \thinspace ( \mathsf{type} \thinspace ( x . 1 \thinspace k ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{type} \thinspace ( x . 1 \thinspace k ) = k \land x \in \mathsf{stab} \thinspace ( k + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem type_row
+    (p : x ∈ stab k)
+    (q : x ∈ stab (type (x.1 k))) :
+    type (x.1 k) = k ∧ x ∈ stab (k + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialLinear"]
+    m1["Types"]
+    m2["TropicalCocycles"]
+    m3["ChambersOnWall"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticGroups.SpecialLinear](../../ArithmeticGroups/SpecialLinear.lean) · [Building.Types](Types.lean) · [Cocycle.TropicalCocycles](../../Minors/Cocycle/TropicalCocycles.lean) · [Building.ChambersOnWall](ChambersOnWall.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definite | 5 | [Building/Hecke](Hecke.lean) → [Definite/Defs](../../Definite/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

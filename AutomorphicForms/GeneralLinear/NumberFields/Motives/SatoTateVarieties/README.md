@@ -16,17 +16,51 @@ One exit from this directory is [NumberFields](NumberFields.lean), imported by [
 
 [SatoTateVarieties/NumberFields](NumberFields.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NumberFields.lean](NumberFields.lean#L4) at line 4
+## Statement of `joinLawVarieties_of`
 
-~~~lean
-theorem GeneralLinearForms.Link.ST.joinLawAt (K : Type) [Field K] [NumberField K] : GeneralLinearForms.Link.ST.JoinLawAt K := GeneralLinearForms.Link.ST.joinLawAt_of GeneralLinearForms.Link.varietiesAre…
-~~~
+In this directory, [SatoTateVarieties.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L4) at line 4
+- $( C : V . \mathsf{Core} )$
 
-~~~lean
-theorem GeneralLinearForms.Link.ST.joinLawVarieties : GeneralLinearForms.Link.ST.JoinLawVarieties := GeneralLinearForms.Link.ST.joinLawVarieties_of GeneralLinearForms.Link.V.holds
-~~~
+Here $\mathbf{N1}$ denotes `JoinLawVarieties`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joinLawVarieties_of
+    (C : V.Core) :
+    JoinLawVarieties
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["AlgebraicParameters"]
+    m3["Automorphy"]
+    m4["NumberFields"]
+    m5["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTateVarieties.Statement](Statement.lean) · [SatoTateVarieties.Main](Main.lean) · [SatoTateVarieties.AlgebraicParameters](AlgebraicParameters.lean) · [VarietiesOverRationals.Automorphy](../VarietiesOverRationals/Automorphy.lean) · [SatoTateVarieties.NumberFields](NumberFields.lean) · [SatoTateVarieties.Main02](Main02.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [SatoTateVarieties/Main02](Main02.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) |
 | GaloisRepresentations | 2 | [SatoTateVarieties/NumberFields](NumberFields.lean) → [SatoTateComponents/AllRanks](../../GaloisRepresentations/SatoTateComponents/AllRanks.lean) |
 | VarietiesAutomorphy | 1 | [SatoTateVarieties/TrivialCentralFactor](TrivialCentralFactor.lean) → [VarietiesAutomorphy/WeightsCompatibleSystems](../VarietiesAutomorphy/WeightsCompatibleSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

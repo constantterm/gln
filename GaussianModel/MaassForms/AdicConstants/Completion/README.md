@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [AdicConstants/La
 
 [Completion/Defs](Defs.lean) → [LargeMatrices/Main](../LargeMatrices/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `unique`
 
-~~~lean
-structure Completion (𝓦 : Wide τ ℚ L) (Λ : SitedUltraproduct 𝒱 (fun _ => L) Ω) (E : Type) [NormedField E] where
-~~~
+In this directory, [Completion.Value](Value.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L58) at line 58
+- $( h : \mathsf{Reduces} \thinspace \mathsf{hat} \thinspace f \thinspace g )$
 
-~~~lean
-theorem exists_extend (𝒜 : Adic σ K k) (e : E →+* Scalars k) (lies : ∀ c, e (algebraMap K E c) = 𝒜.scalars bounded_scalar c) :
-~~~
+- $( h^{\prime} : \mathsf{Reduces} \thinspace \mathsf{hat} \thinspace f \thinspace g^{\prime} )$
+
+The conclusion is
+
+$$
+g = g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (h : Reduces hat f g)
+    (h' : Reduces hat f g') :
+    g = g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Point"]
+    m1["Value"]
+    m2["UltralimitMaps"]
+    m3["FiniteExtension"]
+    m4["GeneralPlace"]
+    m5["TensorOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Point](../../RichFields/Point.lean) · [Completion.Value](Value.lean) · [RichFields.UltralimitMaps](../../RichFields/UltralimitMaps.lean) · [Completion.FiniteExtension](FiniteExtension.lean) · [Completion.GeneralPlace](GeneralPlace.lean) · [ValuationRanks.TensorOperators](../../Reduction/ValuationRanks/TensorOperators.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction | 2 | [Completion/Value](Value.lean) → [ValuationRanks/TensorOperators](../../Reduction/ValuationRanks/TensorOperators.lean) |
 | LargeMatrices | 1 | [Completion/Defs](Defs.lean) → [LargeMatrices/Main](../LargeMatrices/Main.lean) |
 | SteinbergForms | 1 | [Completion/GeneralPlace](GeneralPlace.lean) → [OrdinaryConfigurations/AdicEmbedding](../../../SteinbergForms/Theta/OrdinaryConfigurations/AdicEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

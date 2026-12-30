@@ -16,17 +16,49 @@ One exit from this directory is [Constants](Constants.lean), imported by [ProPRe
 
 [Layers/Constants](Constants.lean) → [Descent/Examples](../../ProPReciprocityLaw/Descent/Examples.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L155) at line 155
+## Statement of `mem_coverField`
 
-~~~lean
-theorem Model.nonempty_of_isAlgebraic (M : X.Model k) (k' : Type) [Field k'] [Algebra K k']
-~~~
+In this directory, [Layers.Covers](Covers.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L259) at line 259
+- $( x : C . \Omega )$
 
-~~~lean
-theorem baseChange : Step.BaseChange :=
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{coverField} \thinspace C \thinspace H \leftrightarrow \forall s \in H , s \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coverField
+    (x : C.Ω) :
+    x ∈ coverField C H ↔ ∀ s ∈ H, s x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Covers"]
+    m2["Cusps"]
+    m3["Levels"]
+    m4["Completions"]
+    m5["CoverField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Layers.Places](Places.lean) · [Layers.Covers](Covers.lean) · [Layers.Cusps](Cusps.lean) · [Layers.Levels](Levels.lean) · [Layers.Completions](Completions.lean) · [Complements.CoverField](../Complements/CoverField.lean)
 
 ## Files here
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 12 | [Layers/FundamentalGroupComparison](FundamentalGroupComparison.lean) → [Complements/Uniqueness](../Complements/Uniqueness.lean) |
 | LObject | 11 | [Layers/FundamentalGroupComparison](FundamentalGroupComparison.lean) → [LObject/CuspCyclotomic](../LObject/CuspCyclotomic.lean) |
 | UnrestrictedRamification | 10 | [Layers/RiemannExistence](RiemannExistence.lean) → [UnrestrictedRamification/Composition](../UnrestrictedRamification/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

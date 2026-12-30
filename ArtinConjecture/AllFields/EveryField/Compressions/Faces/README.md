@@ -16,17 +16,45 @@ One exit from this directory is [CurveOperators](CurveOperators.lean), imported 
 
 [Faces/CurveOperators](CurveOperators.lean) → [CriticalRatio/CriticalRatio](../../../../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CurveOperators.lean](CurveOperators.lean#L12) at line 12
+## Statement of `exists_wrap_eq_of_isUnit_lin`
 
-~~~lean
-theorem named [Algebra (ArtinSoluble.L.Op.Witt p) W] [MC.Ints p W] [MC.Fits p W] (𝔷 : Purity₃.ZetaOperatorFamily X.𝔱) (hZ : X.Z = fun n S => (𝔷.zetaAlphabet true S).set n) (j : 𝔷.J) (d : Bool) :
-~~~
+In this directory, [Faces.CoefficientPolynomials](CoefficientPolynomials.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompressionGluing.lean](CompressionGluing.lean#L98) at line 98
+- $( \mathsf{un} : \mathsf{IsUnit} \thinspace ( \mathsf{lin} \thinspace x \thinspace v \thinspace ( g \cdot g ) ) )$
 
-~~~lean
-theorem exists_point (ok : X.Ok) (inp : Purity₃.Input X.𝔜 𝔷) (s : IsSeg D 0 n (C.c + b)) (s₁ : IsSeg D C.c C.k b) (pos : 0 < m) : ∀ᶠ S in high A,
-~~~
+The conclusion is
+
+$$
+\exists K , \forall T , \mathsf{wrap} \thinspace v \thinspace K \thinspace ( \mathsf{mapRingHom} \thinspace M \thinspace x \thinspace g ) \thinspace T = x \thinspace ( a \thinspace T )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wrap_eq_of_isUnit_lin
+    (un : IsUnit (lin x v (g * g))) :
+    ∃ K, ∀ T, wrap v K (mapRingHom M x g) T = x (a T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientPairDefs"]
+    m1["CoefficientPolynomials"]
+    m2["Compression<br/>Specialization"]
+    m3["GluingAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Faces.CoefficientPairDefs](CoefficientPairDefs.lean) · [Faces.CoefficientPolynomials](CoefficientPolynomials.lean) · [Faces.CompressionSpecialization](CompressionSpecialization.lean) · [Faces.GluingAlgebra](GluingAlgebra.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAreMeasures.lean | 4 | [Faces/CompressionGluing](CompressionGluing.lean) → [Compressions/FormsAreMeasures](../FormsAreMeasures.lean) |
 | ThinPolynomials | 2 | [Faces/SummandMaps](SummandMaps.lean) → [ThinPolynomials/HeckeRingRegularity](../ThinPolynomials/HeckeRingRegularity.lean) |
 | AllFieldsProofs | 1 | [Faces/CurveOperators](CurveOperators.lean) → [CriticalRatio/CriticalRatio](../../../../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

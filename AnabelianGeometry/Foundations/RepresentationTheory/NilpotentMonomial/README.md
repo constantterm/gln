@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [NilpotentMonomial/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `IsCharacterIdempotent.supp`
 
-~~~lean
-theorem nilpotentMonomial_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.Monomiality := monomialityImplication_holds nilpotentMonomial_algClosed_holds inducedCharpoly_holds
-~~~
+In this directory, [NilpotentMonomial.CentralElement](CentralElement.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicallyClosed.lean](AlgebraicallyClosed.lean#L71) at line 71
+- $( m : \mathbf{N1} \thinspace H \thinspace \varphi \thinspace s )$
 
-~~~lean
-theorem nilpotentMonomial_algClosed_implication_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.ImprimitivityImplication := fun _ => nilpotentMonomial_algClosed_holds
-~~~
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `IsCharacterIdempotent`.
+
+The conclusion is
+
+$$
+s . \mathsf{coeff} \thinspace g \ne 0 \leftrightarrow g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCharacterIdempotent.supp
+    (m : IsCharacterIdempotent H φ s)
+    (g : G) :
+    s.coeff g ≠ 0 ↔ g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Imprimitivity"]
+    m1["CentralElement"]
+    m2["IdempotentSplitting"]
+    m3["IdempotentFamily"]
+    m4["Reindexing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProductFormula.Imprimitivity](../../Statements/ProductFormula/Imprimitivity.lean) · [NilpotentMonomial.CentralElement](CentralElement.lean) · [NilpotentMonomial.IdempotentSplitting](IdempotentSplitting.lean) · [NilpotentMonomial.IdempotentFamily](IdempotentFamily.lean) · [NilpotentMonomial.Reindexing](Reindexing.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [NilpotentMonomial/Main](Main.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
 | CharacterInduction | 1 | [NilpotentMonomial/Main](Main.lean) → [CharacterInduction/Main](../CharacterInduction/Main.lean) |
 | GaloisRepresentations | 1 | [NilpotentMonomial/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

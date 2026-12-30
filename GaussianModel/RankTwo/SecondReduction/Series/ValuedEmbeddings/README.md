@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ValuationExtensi
 
 [ValuedEmbeddings/Main](Main.lean) → [Compositum/Main](../../TwoPrimes/ValuationExtension/Compositum/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `mod_le_iff`
 
-~~~lean
-theorem HugePrime.exists_terms {Φ : HugePrime Q W} {X : Φ.Star.Sub ι} {S V : Set Site} (o : On S X) (c : S.Countable) (v : V.Infinite) (d : Disjoint S V) :
-~~~
+In this directory, [ValuedEmbeddings.ExtensionToSubmodules](ExtensionToSubmodules.lean#L186) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedSubfields.lean](ValuedSubfields.lean#L182) at line 182
+- $( m : P . \mathsf{mods} \thinspace M )$
 
-~~~lean
-theorem hasTwists (t : P.HasTwists) : σ.range.HasTwists := fun s p =>
-~~~
+- $( n : P . \mathsf{mods} \thinspace N )$
+
+The conclusion is
+
+$$
+h . \mathsf{mod} \thinspace M \le h . \mathsf{mod} \thinspace N \leftrightarrow M \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mod_le_iff
+    (m : P.mods M)
+    (n : P.mods N) :
+    h.mod M ≤ h.mod N ↔ M ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedSubfields"]
+    m1["ExtensionToSubmodules"]
+    m2["GreatestSubspace"]
+    m3["ExtensionToFibres"]
+    m4["CyclicVariable"]
+    m5["CountableFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuedEmbeddings.ValuedSubfields](ValuedSubfields.lean) · [ValuedEmbeddings.ExtensionToSubmodules](ExtensionToSubmodules.lean) · [LatticeBases.GreatestSubspace](../../../Foundations/LatticeBases/GreatestSubspace.lean) · [ValuedEmbeddings.ExtensionToFibres](ExtensionToFibres.lean) · [Gauss.CyclicVariable](../Gauss/CyclicVariable.lean) · [Layers.CountableFamilies](../Layers/CountableFamilies.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 3 | [ValuedEmbeddings/SingleSiteAutomorphism](SingleSiteAutomorphism.lean) → [SemistableLattices/Main](../../Frames/SemistableLattices/Main.lean) |
 | Gauss | 3 | [ValuedEmbeddings/Defs](Defs.lean) → [Gauss/Main](../Gauss/Main.lean) |
 | Layers | 3 | [ValuedEmbeddings/ExtensionToFibres](ExtensionToFibres.lean) → [Layers/CommutingClasses](../Layers/CommutingClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

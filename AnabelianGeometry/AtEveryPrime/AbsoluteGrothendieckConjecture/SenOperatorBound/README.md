@@ -16,17 +16,49 @@ One exit from this directory is [Bound](Bound.lean), imported by [HomologyCharac
 
 [SenOperatorBound/Bound](Bound.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L14) at line 14
+## Statement of `depthFourStatement_of_senOperatorBoundFirst_atEveryPrime`
 
-~~~lean
-theorem senOperator_traceBound_holds_atEveryPrime : BoundStatementAtEveryPrime p :=
-~~~
+In this directory, [SenOperatorBound.DepthFour](DepthFour.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( \mathsf{hS} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def BoundStatementAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-~~~
+Here $\mathbf{N1}$ denotes `SenOperatorBoundFirstAtEveryPrime`, $\mathbf{N2}$ denotes `DepthFourStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depthFourStatement_of_senOperatorBoundFirst_atEveryPrime
+    (hS : SenOperatorBoundFirstAtEveryPrime p) :
+    DepthFourStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cusps.Main"]
+    m1["DepthFour"]
+    m2["SurfaceRelation"]
+    m3["DepthFourReduction"]
+    m4["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cusps.Main](Cusps/Main.lean) · [SenOperatorBound.DepthFour](DepthFour.lean) · [Cusps.SurfaceRelation](Cusps/SurfaceRelation.lean) · [SenOperatorBound.DepthFourReduction](DepthFourReduction.lean) · [Assembly.Main](../SenOperatorOnFunctions/Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [SenOperatorBound/Bound](Bound.lean) → [WeightDecompositionBounds/WeightOneBound](../DeterminantFactorization/WeightDecompositionBounds/WeightOneBound.lean) |
 | FirstOrderJets | 1 | [SenOperatorBound/Bound](Bound.lean) → [InductionSteps/Bound](../FirstOrderJets/InductionSteps/Bound.lean) |
 | HomologyCharacter | 1 | [SenOperatorBound/Bound](Bound.lean) → [MagnusBasis/Main](../HomologyCharacter/MagnusBasis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WeylModuleLattice/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `supp_bound`
 
-~~~lean
-theorem ArtinGalois.UnitaryFormCount.weylLat_holds : ArtinGalois.UnitaryFormCount.WeylLat := by
-~~~
+In this directory, [WeylModuleLattice.Intertwiner](Intertwiner.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DominanceNormBound.lean](DominanceNormBound.lean#L202) at line 202
+- $( Q : \mathsf{Fin} \thinspace d \to \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem norm_dom {K : Type} [NormedField K] {a μ : Fin n → ℤ}
-~~~
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , \forall j , \forall m \in ( Q \thinspace j ) . \mathsf{support} , \forall p , m \thinspace p \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_bound
+    (Q : Fin d → MvPolynomial (Fin n × Fin n) ℚ) :
+    ∃ D : ℕ, ∀ j, ∀ m ∈ (Q j).support, ∀ p, m p ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DominanceNormBound"]
+    m1["Intertwiner"]
+    m2["MonomialMatrices"]
+    m3["RationalSpanLattice"]
+    m4["IntegralModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeylModuleLattice.DominanceNormBound](DominanceNormBound.lean) · [WeylModuleLattice.Intertwiner](Intertwiner.lean) · [WeylModuleLattice.MonomialMatrices](MonomialMatrices.lean) · [WeylModuleLattice.RationalSpanLattice](RationalSpanLattice.lean) · [WeylModuleLattice.IntegralModel](IntegralModel.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 4 | [WeylModuleLattice/Main](Main.lean) → [Count/CongruentEigenform](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/CongruentEigenform.lean) |
 | AutomorphicForms | 1 | [WeylModuleLattice/DominanceNormBound](DominanceNormBound.lean) → [Weights/EigenvectorWeight](../../AutomorphicForms/Weights/EigenvectorWeight.lean) |
 | SolubleLayers | 1 | [WeylModuleLattice/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

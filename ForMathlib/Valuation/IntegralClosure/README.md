@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [ForMathlib/Hei
 
 [IntegralClosure/Basic](Basic.lean) → [Height/Roots](../../Height/Roots.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L94) at line 94
+## Statement of `mem_normalization`
 
-~~~lean
-theorem ValuationSubring.exists_isIntegral_mul_of_isAlgebraic {K Ω : Type*} [Field K] [Field Ω]
-~~~
+In this directory, [IntegralClosure.Normalization](Normalization.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalization.lean](Normalization.lean#L25) at line 25
+- $\lbrace a : K \rbrace$
 
-~~~lean
-theorem normalization_le [IsIntegrallyClosedIn B K] (hAB : A ≤ B) : normalization A ≤ B :=
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{normalization} \thinspace A \leftrightarrow \mathsf{IsIntegral} \thinspace A \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_normalization
+    {a : K} :
+    a ∈ normalization A ↔ IsIntegral A a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralClosure.Basic"]
+    m1["Normalization"]
+    m2["Valuation.Basic"]
+    m3["Specialization"]
+    m4["LocalAt"]
+    m5["Growth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralClosure.Basic](Basic.lean) · [IntegralClosure.Normalization](Normalization.lean) · [Valuation.Basic](../Basic.lean) · [Point.Specialization](../../Field/Point/Specialization.lean) · [Valuation.LocalAt](../LocalAt.lean) · [Integral.Growth](../../Elimination/Integral/Growth.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteValue | 1 | [IntegralClosure/Domination](Domination.lean) → [AbsoluteValue/ValuativeCriteria](../AbsoluteValue/ValuativeCriteria.lean) |
 | Elimination | 1 | [IntegralClosure/Normalization](Normalization.lean) → [Integral/Growth](../../Elimination/Integral/Growth.lean) |
 | Extension | 1 | [IntegralClosure/Basic](Basic.lean) → [Extension/Basic](../Extension/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

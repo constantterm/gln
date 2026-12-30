@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PerfectoidPolydi
 
 [PuncturedDisc/Main](Main.lean) → [IteratedIntegrals/Blocks](../IteratedIntegrals/Blocks.lean) → … 23 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `mem_inv_iff`
 
-~~~lean
-theorem exists_normal (ram : ∃ u : Kˣ, ‖(u : K)‖ = 1 ∧ ϑ u ≠ 1) (N : ℕ) (b : Fn.Z1 Λ δ) : ∃ (h g : Fn Λ R) (c : Kˣ → Fn Λ R) (r : Emb p K → R), Continuous c ∧
-~~~
+In this directory, [PuncturedDisc.InvariantAlgebra](InvariantAlgebra.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionAlgebra.lean](FunctionAlgebra.lean#L45) at line 45
+- $\lbrace x \rbrace$
 
-~~~lean
-@[fun_prop] theorem continuous_tw {X : Type} [TopologicalSpace X] {u : X → Kˣ} {f : X → Fn Λ R} (hu : Continuous u) (hf : Continuous f) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Inv} \thinspace K \thinspace R \leftrightarrow \exists f : \mathsf{Fn} \thinspace \Lambda \thinspace R , \mathsf{toPer} \thinspace f = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inv_iff
+    {x} :
+    x ∈ Inv K R ↔ ∃ f : Fn Λ R, toPer f = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentSeriesValues"]
+    m1["InvariantAlgebra"]
+    m2["FunctionAlgebra"]
+    m3["TowerFrame"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PuncturedDisc.LaurentSeriesValues](LaurentSeriesValues.lean) · [PuncturedDisc.InvariantAlgebra](InvariantAlgebra.lean) · [PuncturedDisc.FunctionAlgebra](FunctionAlgebra.lean) · [PuncturedDisc.TowerFrame](TowerFrame.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IteratedIntegrals | 3 | [PuncturedDisc/Main](Main.lean) → [IteratedIntegrals/Blocks](../IteratedIntegrals/Blocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

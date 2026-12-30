@@ -16,17 +16,44 @@ One exit from this directory is [Values](Values.lean), imported by [BaseCases/Tr
 
 [PowerOfFamily/Values](Values.lean) → [Transport/Point](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Transport/Point.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L134) at line 134
+## Statement of `siegel_blockDiagonal_iff`
 
-~~~lean
-theorem Pw.sends (hg : ∀ a, Φ.Good io (z ∘ e a)) (hx : Φ'.Near io z x) (σ : ℂ_[p] →+* ℂ_[p]) {ρ : Fin r → Mx g ℤ_[l]}
-~~~
+In this directory, [PowerOfFamily.Defs](Defs.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [KrasnerField.lean](KrasnerField.lean#L112) at line 112
+The conclusion is
 
-~~~lean
-theorem ex_K (io : ℂ ≃+* ℂ_[p]) (hd : Dense (io '' Qb)) (x : Fin n → ℂ_[p]) (hx : ∀ i, IsIntegral ℚ_[p] (x i)) :
-~~~
+$$
+\mathsf{Sieg} \thinspace ( \mathsf{bk} \thinspace \mathsf{fp} \thinspace \mathsf{fp} \thinspace \Omega ) \leftrightarrow \forall a , \mathsf{Sieg} \thinspace ( \Omega \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem siegel_blockDiagonal_iff :
+    Sieg (bk fp fp Ω) ↔ ∀ a, Sieg (Ω a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["Defs"]
+    m2["ConstantsAndDenominators"]
+    m3["Generator"]
+    m4["ShapeAndBase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PowerOfFamily.Blocks](Blocks.lean) · [PowerOfFamily.Defs](Defs.lean) · [CompletedBase.ConstantsAndDenominators](../CompletedBase/ConstantsAndDenominators.lean) · [PowerOfFamily.Generator](Generator.lean) · [PowerOfFamily.ShapeAndBase](ShapeAndBase.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnabelianGeometry | 4 | [PowerOfFamily/KrasnerField](KrasnerField.lean) → [Periods/Lefschetz](../../../../AnabelianGeometry/ProPReciprocityLaw/Count/Periods/Lefschetz.lean) |
 | Parts | 2 | [PowerOfFamily/Generator](Generator.lean) → [Parts/Part01](../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

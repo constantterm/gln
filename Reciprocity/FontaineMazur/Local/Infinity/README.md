@@ -16,17 +16,43 @@ One exit from this directory is [Irreducible/Main](Irreducible/Main.lean), impor
 
 [Irreducible/Main](Irreducible/Main.lean) → [Archimedean/Algebraic](../Parameters/Archimedean/Algebraic.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Irreducible/Main.lean](Irreducible/Main.lean#L89) at line 89
+## Statement of `exists_involution`
 
-~~~lean
-theorem parameter_algebraic {P : Multiset (ℤ × ℝ)}
-~~~
+In this subtree, [Sign.Involution](Sign/Involution.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sign/Main.lean](Sign/Main.lean#L145) at line 145
+- $( \mathsf{tr} : \forall a \in O , a . \mathsf{trace} = 0 )$
 
-~~~lean
-theorem Tower.Realises.trace_conjugation (hU : T.Realises σ ⊤ w τ U) (conductor : T.LogConductor) (ar : IsArithmetic bad ⊤ w τ)
-~~~
+The conclusion is
+
+$$
+\exists S , \mathsf{Anti} \thinspace O \thinspace S \land S \cdot S = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_involution
+    (tr : ∀ a ∈ O, a.trace = 0) :
+    ∃ S, Anti O S ∧ S * S = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involution"]
+    m1["VanishingTrace"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Sign.Involution](Sign/Involution.lean) · [Sign.VanishingTrace](Sign/VanishingTrace.lean) · [Sign.Main](Sign/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTate | 8 | [Irreducible/Main](Irreducible/Main.lean) → [HodgeTate/RealisedAngles](../HodgeTate/RealisedAngles.lean) |
 | Parameters | 2 | [Irreducible/Main](Irreducible/Main.lean) → [Archimedean/Algebraic](../Parameters/Archimedean/Algebraic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

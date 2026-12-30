@@ -16,17 +16,47 @@ One exit from this directory is [AtomTightness](AtomTightness.lean), imported by
 
 [Words/AtomTightness](AtomTightness.lean) → [RootDiscriminantBound/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AtomTightness.lean](AtomTightness.lean#L70) at line 70
+## Statement of `val_zero`
 
-~~~lean
-theorem atomTightOf : AtomTightOf := by
-~~~
+In this directory, [Words.DepthOneCongruence](DepthOneCongruence.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DepthOneCongruence.lean](DepthOneCongruence.lean#L192) at line 192
+- $( K : \mathsf{Ctx} \thinspace A \thinspace n )$
 
-~~~lean
-theorem congruenceOf : CongruenceOf := by
-~~~
+The conclusion is
+
+$$
+K . \mathsf{val} \thinspace ( 0 : K . C \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_zero
+    (K : Ctx A n) :
+    K.val (0 : K.C → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedLatticeLemmas"]
+    m1["DepthOneCongruence"]
+    m2["Locality"]
+    m3["StageHypotheses"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HadamardValuedLattices.ValuedLatticeLemmas](../../../Foundations/HadamardValuedLattices/ValuedLatticeLemmas.lean) · [Words.DepthOneCongruence](DepthOneCongruence.lean) · [LiouvillePoints.Locality](../../../Foundations/WittJets/LiouvillePoints/Locality.lean) · [RootDiscriminantBound.StageHypotheses](../StageHypotheses.lean) · [RootDiscriminantBound.Main](../Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 12 | [Words/AtomTightness](AtomTightness.lean) → [RootDiscriminantBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

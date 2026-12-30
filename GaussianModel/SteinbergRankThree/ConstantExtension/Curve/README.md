@@ -16,17 +16,49 @@ One exit from this directory is [Heights](Heights.lean), imported by [ConstantEx
 
 [Curve/Heights](Heights.lean) → [SmallField/Curve](../SmallField/Curve.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heights.lean](Heights.lean#L65) at line 65
+## Statement of `algOf_apply`
 
-~~~lean
-theorem computes : letI := B.world; B.frames.Computes := Frames.height_le_iff _
-~~~
+In this directory, [Curve.Defs](Defs.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullInvariance.lean](HullInvariance.lean#L51) at line 51
+- $\lbrace X : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem const_of_fixed [World L] [Sheaves L] [Places L] (c : GaussianFoundations.Curve L Z) {X : L.Sub ι} (a : c.Alg X) (h : ∀ z, c.tr z X = X) : c.C X := by
-~~~
+The conclusion is
+
+$$
+\mathsf{algOf} \thinspace c \thinspace X \leftrightarrow c . \mathsf{Alg} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algOf_apply
+    {X : L.Sub ι} :
+    algOf c X ↔ c.Alg X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graphs.Main"]
+    m1["Defs"]
+    m2["Integers.Main"]
+    m3["CurveSquare.Main"]
+    m4["HullInvariance"]
+    m5["FlatFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Graphs.Main](../../../Foundations/Graphs/Main.lean) · [Curve.Defs](Defs.lean) · [Integers.Main](../../../Foundations/Integers/Main.lean) · [CurveSquare.Main](../../../Foundations/CurveSquare/Main.lean) · [Curve.HullInvariance](HullInvariance.lean) · [Curve.FlatFrames](FlatFrames.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmallField | 4 | [Curve/Heights](Heights.lean) → [SmallField/Curve](../SmallField/Curve.lean) |
 | FormsAsCovers | 2 | [Curve/HullInvariance](HullInvariance.lean) → [AlgebraicClosure/OneLeg](../../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/OneLeg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

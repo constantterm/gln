@@ -16,17 +16,45 @@ One exit from this directory is [Variants](Variants.lean), imported by [Results/
 
 [EquivalentForms/Variants](Variants.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Variants.lean](Variants.lean#L58) at line 58
+## Statement of `exists_iterate_mem`
 
-~~~lean
-theorem Grothendieck.scalarForm (h : Grothendieck) : ScalarForm := by
-~~~
+In this directory, [EquivalentForms.EtaleDerivative](EtaleDerivative.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse.lean](Converse.lean#L49) at line 49
+- $( y : L )$
 
-~~~lean
-theorem not_zeroCurvature_exp {p : ℕ} (hp : p.Prime) : ¬ ZeroCurvature (1 : (𝓞 K)[X]) !![1] p := fun h => by
-~~~
+The conclusion is
+
+$$
+\exists v , \forall p : \mathbb{N} , p . \mathsf{Prime} \to D^{[} p ] \thinspace y / p \in \mathsf{Algebra} . \mathsf{adjoin} \thinspace R [ X ] \thinspace \lbrace y , v \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_iterate_mem
+    (y : L) :
+    ∃ v, ∀ p : ℕ, p.Prime → D^[p] y / p ∈ Algebra.adjoin R[X] {y, v}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eisenstein"]
+    m1["EtaleDerivative"]
+    m2["FundamentalMatrix"]
+    m3["Converse"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EquivalentForms.Eisenstein](Eisenstein.lean) · [EquivalentForms.EtaleDerivative](EtaleDerivative.lean) · [Basic.FundamentalMatrix](../Basic/FundamentalMatrix.lean) · [EquivalentForms.Converse](Converse.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conditional.lean | 2 | [EquivalentForms/Converse](Converse.lean) → [PCurvature/Conditional](../Conditional.lean) |
 | AbelianIntegrals | 1 | [EquivalentForms/Eisenstein](Eisenstein.lean) → [AbelianIntegrals/Main](../AbelianIntegrals/Main.lean) |
 | Results | 1 | [EquivalentForms/Variants](Variants.lean) → [Results/Definitions](../../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [KillingCohomology](KillingCohomology.lean), imp
 
 [UnitTorsion/KillingCohomology](KillingCohomology.lean) → [RayClassCharacters/PrincipalElements](../../ClassFieldTheory/RayClassCharacters/PrincipalElements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KillingCohomology.lean](KillingCohomology.lean#L193) at line 193
+## Statement of `mem_cls`
 
-~~~lean
-theorem cone_kill {S : Type} [CommRing S] {C C' : NonnegCochainComplex S} {φ : NonnegCochainMap C C} {φ' : NonnegCochainMap C' C'} (F : NonnegCochainMap C C')
-~~~
+In this directory, [UnitTorsion.VandermondeInterpolationDigits](VandermondeInterpolationDigits.lean#L258) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L563) at line 563
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem unitTors_holds (hFinQ : T.OperatorQuotientFinite) : T.UnitTors := LyingOverUnitTorsion.unitTors hFinQ
-~~~
+- $\lbrace l : \mathsf{Mo} \rbrace$
+
+The conclusion is
+
+$$
+l \in \mathsf{cls} \thinspace \mathsf{deg} \thinspace \mathsf{hfin} \thinspace d \leftrightarrow \mathsf{deg} \thinspace l = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cls
+    {d : ℕ}
+    {l : Mo} :
+    l ∈ cls deg hfin d ↔ deg l = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictMapsAndIsogenies"]
+    m1["Vandermonde<br/>InterpolationDigits"]
+    m2["CoefficientExtension"]
+    m3["BinomialInterpolation"]
+    m4["ChangeOfCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classicality.StrictMapsAndIsogenies](../Classicality/StrictMapsAndIsogenies.lean) · [UnitTorsion.VandermondeInterpolationDigits](VandermondeInterpolationDigits.lean) · [UnitTorsion.CoefficientExtension](CoefficientExtension.lean) · [Classicality.BinomialInterpolation](../Classicality/BinomialInterpolation.lean) · [Classicality.ChangeOfCoefficients](../Classicality/ChangeOfCoefficients.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 8 | [UnitTorsion/Dilation](Dilation.lean) → [WeightChains/GaloisDatum](../../GaloisRepresentations/WeightChains/GaloisDatum.lean) |
 | ClassFieldTheory | 7 | [UnitTorsion/KillingCohomology](KillingCohomology.lean) → [RayClassCharacters/PrincipalElements](../../ClassFieldTheory/RayClassCharacters/PrincipalElements.lean) |
 | HeckeAlgebras | 6 | [UnitTorsion/ProductPointApproximation](ProductPointApproximation.lean) → [SiegelParabolic/OccurrenceIdealTransfer](../../HeckeAlgebras/SiegelParabolic/OccurrenceIdealTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

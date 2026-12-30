@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Duality/Main](Main.lean) → [MainConjecture/Dual](../Dual.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `permuteConds_map`
 
-~~~lean
-theorem main [Ints p W] [Fits p W] (𝔬 : FieldChoices 𝔨 𝔫) (inp : Inputs) (hn : 0 < n) (y : IsBase A 𝔶) (h : IsPBase 0 A 𝔭 X) (hX : DistinguishedWildPrimes D ⊆ X) (l : Lifts 𝔶 𝔭)
-~~~
+In this directory, [Duality.XiElement](XiElement.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L30) at line 30
+- $( c : \mathsf{Conds} \thinspace B \thinspace F \thinspace \iota \thinspace \Lambda )$
 
-~~~lean
-theorem rank_one [Algebra (OO W) R] {g : 𝕋 (OO W) F 0 →ₐ[OO W] R} [IsLocalHom g] {Θ} (dp : S.IsDeep) (v : IsOpChar 𝔣 𝔫 g.toRingHom θ)
-~~~
+The conclusion is
+
+$$
+( \mathsf{pc} \thinspace \sigma \thinspace c ) . \mathsf{map} \thinspace f = \mathsf{pc} \thinspace \sigma \thinspace ( c . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem permuteConds_map
+    (c : Conds B F ι Λ) :
+    (pc σ c).map f = pc σ (c.map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureSystem"]
+    m1["XiElement"]
+    m2["Duality.Main"]
+    m3["Dual"]
+    m4["ProductFormula.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MainConjecture.MeasureSystem](../MeasureSystem.lean) · [Duality.XiElement](XiElement.lean) · [Duality.Main](Main.lean) · [MainConjecture.Dual](../Dual.lean) · [ProductFormula.Main](../../Automorphy/TrivialZeros/ProductFormula/Main.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 3 | [Duality/Laws](Laws.lean) → [CriticalZero/GeneralPoint](../../Automorphy/TrivialZeros/CriticalZero/GeneralPoint.lean) |
 | Dual.lean | 2 | [Duality/Main](Main.lean) → [MainConjecture/Dual](../Dual.lean) |
 | Analysis | 1 | [Duality/Eigenvalue](Eigenvalue.lean) → [PatchedHomology/CycleCocycle](../../Analysis/MatrixCoefficients/PatchedHomology/CycleCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

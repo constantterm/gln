@@ -16,17 +16,49 @@ One exit from this directory is [ResidueTheorem](ResidueTheorem.lean), imported 
 
 [RationalFunctionField/ResidueTheorem](ResidueTheorem.lean) → [AlgebraicCurves/ResidueTheorem](../../../Proofs/AlgebraicCurves/ResidueTheorem.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueTheorem.lean](ResidueTheorem.lean#L16) at line 16
+## Statement of `_root_.AlgebraicCurve.RationalFunctionField.exists_restrict_eq`
 
-~~~lean
-theorem AlgebraicCurve.residueTheoremK_ratFunc_of_isAlgClosed
-~~~
+In this directory, [RationalFunctionField.StichtenothGenusExists](StichtenothGenusExists.lean#L2483) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveInstance.lean](CurveInstance.lean#L208) at line 208
+- $( v : \mathsf{Place} \thinspace K \thinspace ( \mathsf{RatFunc} \thinspace K ) )$
 
-~~~lean
-theorem AlgebraicCurve.instIsCurveOverRatFunc (K : Type*) [Field K] :
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Place} \thinspace K \thinspace F , w . \mathsf{restrict} \thinspace ( \mathsf{RatFunc} \thinspace K ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AlgebraicCurve.RationalFunctionField.exists_restrict_eq
+    (v : Place K (RatFunc K)) :
+    ∃ w : Place K F, w.restrict (RatFunc K) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceAtInfinityOrder"]
+    m1["RationalFunctionField.<br/>StichtenothGenusExists"]
+    m2["PlaceAtInfinityDegree"]
+    m3["PlaceClassification"]
+    m4["RiemannRoch.<br/>StichtenothGenusExists"]
+    m5["RiemannIndexOfCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFunctionField.PlaceAtInfinityOrder](PlaceAtInfinityOrder.lean) · [RationalFunctionField.StichtenothGenusExists](StichtenothGenusExists.lean) · [RationalFunctionField.PlaceAtInfinityDegree](PlaceAtInfinityDegree.lean) · [RationalFunctionField.PlaceClassification](PlaceClassification.lean) · [RiemannRoch.StichtenothGenusExists](../RiemannRoch/StichtenothGenusExists.lean) · [RiemannRoch.RiemannIndexOfCurve](../RiemannRoch/RiemannIndexOfCurve.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 2 | [RationalFunctionField/IsCurve](IsCurve.lean) → [TateModule/KernelBound](../../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) |
 | PlaceOrder | 2 | [RationalFunctionField/NonfinitePlaceExistence](NonfinitePlaceExistence.lean) → [PlaceOrder/PoleOfTranscendental](../PlaceOrder/PoleOfTranscendental.lean) |
 | AnabelianGeometry | 1 | [RationalFunctionField/CurveInstance](CurveInstance.lean) → [RiemannRoch/FirstConsequences](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

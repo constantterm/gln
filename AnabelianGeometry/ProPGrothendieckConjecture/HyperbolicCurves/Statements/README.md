@@ -16,17 +16,49 @@ One exit from this directory is [SubPadicGalois](SubPadicGalois.lean), imported 
 
 [Statements/SubPadicGalois](SubPadicGalois.lean) → [Reductions/FieldClass](../Reductions/FieldClass.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubPadicGalois.lean](SubPadicGalois.lean#L8) at line 8
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₁₁`
 
-~~~lean
-def IsGaloisOverSubPadic : Prop := ∃ (k : Type) (_ : Field k) (_ : Algebra k K), IsGalois k K ∧ IsSubPadic p k
-~~~
+In a related module on the import path, [TripodMaps.ProPCoverings](../TripodMaps/ProPCoverings.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonconstantUnit.lean](NonconstantUnit.lean#L5) at line 5
+- $( z : y \ne 0 )$
 
-~~~lean
-def HasNonconstantProPUnit (p : ℕ) {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (L : IntermediateField K Ω) (C : Set (ValuationSubring L)) : Prop :=
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace y = 1 \leftrightarrow y \in V \land y^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₁₁
+    (z : y ≠ 0) :
+    V.valuation y = 1 ↔ y ∈ V ∧ y⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["ProPCoverings"]
+    m2["CompleteCurveProPGroup"]
+    m3["NonconstantUnit"]
+    m4["CyclicSubgroups"]
+    m5["HyperbolicTarget"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.ProPGroup](ProPGroup.lean) · [TripodMaps.ProPCoverings](../TripodMaps/ProPCoverings.lean) · [SurfaceGroupActions.CompleteCurveProPGroup](../../SurfaceGroupActions/CompleteCurveProPGroup.lean) · [Statements.NonconstantUnit](NonconstantUnit.lean) · [Statements.CyclicSubgroups](CyclicSubgroups.lean) · [Statements.HyperbolicTarget](HyperbolicTarget.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TripodGaloisAction | 3 | [Statements/Members](Members.lean) → [TripodGaloisAction/InducedAutomorphisms](../TripodGaloisAction/InducedAutomorphisms.lean) |
 | BigImage | 2 | [Statements/CyclicSubgroups](CyclicSubgroups.lean) → [BigImage/TowerDefs](../BigImage/TowerDefs.lean) |
 | SubPadicFields | 2 | [Statements/SubPadicGalois](SubPadicGalois.lean) → [SubPadicFields/AlgebraicNumbersDense](../SubPadicFields/AlgebraicNumbersDense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

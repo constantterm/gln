@@ -16,17 +16,52 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [Tower/Coefficients](Coefficients.lean) → [JacquetShalikaBound/BesselInequality](../../JacquetShalikaBound/BesselInequality.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L110) at line 110
+## Statement of `conj_mul_psi`
 
-~~~lean
-theorem coef (hψ : AdelicCharacterRules k) {p : ℕ} (hav : AdelicAverageProperties k (Fin p)) (hA : MatApi (Ad k) m) (hk : MatApi k m) (hp : MatApi k p) (H : Half c a)
-~~~
+In this directory, [Tower.Coefficients](Coefficients.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierSum.lean](FourierSum.lean#L22) at line 22
+- $( h : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem core (hpsi : St_psi) (havg : St_avg) (hfour : St_four) (hmat : St_mat) (hrep : St_rep) (h1 : St_co1) (h2 : St_co2)
-~~~
+- $( x : \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdelicCharacterRules`.
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{psi} \thinspace x ) \cdot \mathsf{psi} \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mul_psi
+    (h : AdelicCharacterRules k)
+    (x : Ad k) :
+    conj (psi x) * psi x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Coefficients"]
+    m2["Convergence"]
+    m3["BesselInequality"]
+    m4["MirabolicDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MirabolicExpansion.Statement](../../../MirabolicExpansion/Statement.lean) · [Tower.Coefficients](Coefficients.lean) · [Tower.Convergence](Convergence.lean) · [JacquetShalikaBound.BesselInequality](../../JacquetShalikaBound/BesselInequality.lean) · [WhittakerSums.MirabolicDecomposition](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicDecomposition.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 2 | [Tower/Coefficients](Coefficients.lean) → [WhittakerSums/MirabolicDecomposition](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicDecomposition.lean) |
 | EigenvectorFromZeros | 2 | [Tower/FourierSum](FourierSum.lean) → [TestVector/ColumnAverageEquivariance](../../EigenvectorFromZeros/TestVector/ColumnAverageEquivariance.lean) |
 | JacquetShalikaBound | 2 | [Tower/Coefficients](Coefficients.lean) → [JacquetShalikaBound/BesselInequality](../../JacquetShalikaBound/BesselInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

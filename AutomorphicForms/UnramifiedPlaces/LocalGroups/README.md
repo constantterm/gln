@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialAutomor
 
 [LocalGroups/Main](Main.lean) → [DirichletMeans/WeilExplicitFormula](../PotentialAutomorphy/DirichletMeans/WeilExplicitFormula.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `exists_root`
 
-~~~lean
-theorem UnramifiedPlaces.exists_places {L : Lin} [World L] [Large L] {Z : Flow} {Θ : Theta L} {N : Cover Θ Z}
-~~~
+In this directory, [LocalGroups.WeightOneLemmas](WeightOneLemmas.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalMaps.lean](LocalMaps.lean#L4) at line 4
+- $( b : \mathbb{C} )$
 
-~~~lean
-theorem UnramifiedPlaces.sig_of (W : UnramifiedPlaces.WeightTwoAll) : GeneralLinearForms.B.St_sig := fun _ _ _ _ _ N h _ =>
-~~~
+The conclusion is
+
+$$
+\exists u : \mathbb{C} , u \ne 0 \land u + u^{-1} = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_root
+    (b : ℂ) :
+    ∃ u : ℂ, u ≠ 0 ∧ u + u⁻¹ = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOneLemmas"]
+    m1["WeightOne"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LocalGroups.WeightOneLemmas](WeightOneLemmas.lean) · [LocalGroups.WeightOne](WeightOne.lean) · [LocalGroups.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [LocalGroups/AlgebraicCuspForms](AlgebraicCuspForms.lean) → [GaloisRepresentations/AlgebraicCuspForms](../GaloisRepresentations/AlgebraicCuspForms.lean) |
 | PotentialAutomorphy | 2 | [LocalGroups/LocalMaps](LocalMaps.lean) → [DirichletMeans/WeilExplicitFormula](../PotentialAutomorphy/DirichletMeans/WeilExplicitFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

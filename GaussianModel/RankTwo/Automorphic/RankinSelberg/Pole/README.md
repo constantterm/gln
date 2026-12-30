@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Automorp
 
 [Pole/Main](Main.lean) → [Automorphic/Main](../../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `denominator_ne`
 
-~~~lean
-theorem saving (h : ∀ v ∉ S, ¬v.asIdeal ∣ f.level) : ∃ θ < (1 / 2 : ℝ), ∀ v ∉ S, rootSize f v ≤ (pnorm v : ℝ) ^ θ := by
-~~~
+In this directory, [Pole.Convergence](Convergence.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvanishing.lean](Nonvanishing.lean#L58) at line 58
+- $( \psi : \mathsf{Hecke} \thinspace F )$
 
-~~~lean
-theorem ne_zero (e : s.re = 1) : Q.R 1 s ≠ 0 := fun z => by
-~~~
+- $( l : 1 \lt s . \mathsf{re} )$
+
+The conclusion is
+
+$$
+( s - \mathsf{drift} \thinspace \psi \cdot I ) \cdot ( s - \mathsf{drift} \thinspace \psi \cdot I - 1 ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem denominator_ne
+    (ψ : Hecke F)
+    (l : 1 < s.re) :
+    (s - drift ψ * I) * (s - drift ψ * I - 1) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Landau"]
+    m1["Convergence"]
+    m2["BoundaryResidues"]
+    m3["Defs"]
+    m4["Nonvanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Nonvanishing.Landau](../../HeckeCharacters/Nonvanishing/Landau.lean) · [Pole.Convergence](Convergence.lean) · [Ideals.BoundaryResidues](../../Ideals/BoundaryResidues.lean) · [RankinSelberg.Defs](../Defs.lean) · [Pole.Nonvanishing](Nonvanishing.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Pole/Main](Main.lean) → [Automorphic/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

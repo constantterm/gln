@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Loca
 
 [CMFields/Main](Main.lean) → [LocalLanglands/MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `tensor`
 
-~~~lean
-theorem theoremC (O : Open) : TotallyRealAndCMFunctoriality.FunctorialityTheorems := O.op4.op3.thmC O.aiW O.bcW O.c3b
-~~~
+In this directory, [CMFields.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functoriality.lean](Functoriality.lean#L36) at line 36
+- $( O : \mathsf{Open} )$
 
-~~~lean
-theorem thmC (c : TotallyRealAndCMFunctoriality.SolubleExtensionFieldCase) : TotallyRealAndCMFunctoriality.FunctorialityTheorems :=
-~~~
+Here $\mathbf{N1}$ denotes `TensorProductLocalParameters`, $\mathbf{N2}$ denotes `SatakeTensorOverCMFields`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{T2} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor
+    (O : Open) :
+    TensorProductLocalParameters.T2 ∧ SatakeTensorOverCMFields
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanReduction"]
+    m1["Main"]
+    m2["Main02"]
+    m3["Induction"]
+    m4["MainTheorems"]
+    m5["TensorProductMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.ArchimedeanReduction](ArchimedeanReduction.lean) · [CMFields.Main](Main.lean) · [CyclicBaseChange.Main02](../../AutomorphicForms/CyclicBaseChange/Main02.lean) · [TotallyRealBaseChange.Induction](../../AutomorphicForms/TotallyRealBaseChange/Induction.lean) · [LocalLanglands.MainTheorems](../../PadicGroups/LocalLanglands/MainTheorems.lean) · [Asai.TensorProductMain](../../LFunctions/Asai/TensorProductMain.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [CMFields/FontaineMazurFromComparison](FontaineMazurFromComparison.lean) → [PotentialRealMultiplication/HomomorphismOrigin](../../AbelianVarieties/PotentialRealMultiplication/HomomorphismOrigin.lean) |
 | AutomorphicForms | 1 | [CMFields/Main](Main.lean) → [RamanujanExtensions/CentralCharacter](../../AutomorphicForms/RamanujanExtensions/CentralCharacter.lean) |
 | EndTheorems | 1 | [CMFields/Main02](Main02.lean) → [EndTheorems/Part03](../EndTheorems/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [BlockStrata/Radi
 
 [Induction/Main](Main.lean) → [Radical/UnipotentTrivial](../Radical/UnipotentTrivial.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteLevelReduction.lean](FiniteLevelReduction.lean#L109) at line 109
+## Statement of `isUnit_of_mem_parRel`
 
-~~~lean
-theorem unipotentOnCycles_reduce_to_trivial (B : Blk N M K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J) (h₀ : IsCompactOpenSubgroupAt B.V J₀) :
-~~~
+In this directory, [Induction.ExactChains](ExactChains.lean#L103) gives the following theorem. Section variables and instances remain in scope.
 
-From [DimensionShift.lean](DimensionShift.lean#L209) at line 209
+The conclusion is
 
-~~~lean
-theorem shift {u : Kˣ} {I₀ : Pos K} (hS : IsChar p S δ) {J J' : Subgroup (GA K M)} (le : J' ≤ J) (hJ : IsCompactOpenSubgroupAt B.V J)
-~~~
+$$
+\forall b \in \mathsf{parRel} \thinspace X \thinspace S \thinspace \delta \thinspace B , \mathsf{IsUnit} \thinspace b . 2 . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_of_mem_parRel :
+    ∀ b ∈ parRel X S δ B, IsUnit b.2.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainsExact"]
+    m1["ExactChains"]
+    m2["CompactSection"]
+    m3["Shapiro"]
+    m4["DimensionShift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.ChainsExact](../../../../AllFields/EveryField/PatchedComplexes/ChainsExact.lean) · [Induction.ExactChains](ExactChains.lean) · [ParabolicInduction.CompactSection](../../../../AllFields/EveryField/PatchedComplexes/ParabolicInduction/CompactSection.lean) · [BlockStrata.Shapiro](../Shapiro.lean) · [Induction.DimensionShift](DimensionShift.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Parabolic | 1 | [Induction/Main](Main.lean) → [Parabolic/Defs](../Parabolic/Defs.lean) |
 | Radical | 1 | [Induction/Main](Main.lean) → [Radical/UnipotentTrivial](../Radical/UnipotentTrivial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [ForestDimension](ForestDimension.lean), importe
 
 [Quotient/ForestDimension](ForestDimension.lean) → [LeadingTerm/Main](../../Isogeny/LeadingTerm/Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ForestDimension.lean](ForestDimension.lean#L128) at line 128
+## Statement of `IsVertical.ω_neg_le`
 
-~~~lean
-theorem hasDim_of_le [DecidableEq κ] (h : D.Wide w) {𝔉 n} {C : ℝ} (g : ∀ᶠ k : ℕ in atTop,
-~~~
+In this directory, [Quotient.LatticeSums](LatticeSums.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TreeTopForm.lean](TreeTopForm.lean#L65) at line 65
+- $( h : \mathsf{IsVertical} \thinspace \Delta \thinspace \delta )$
 
-~~~lean
-theorem isTopForm {Φ} (t : (R.tree E h).IsTop (n := n + 2) Φ) {ω : Fin n → _} (o : ∀ i, ω i ∈ (weights I).nef) :
-~~~
+- $( o : 0 \le \delta )$
+
+- $( g \thinspace z )$
+
+The conclusion is
+
+$$
+( - \mathsf{vert} \thinspace \Delta \thinspace \delta ) . \omega \thinspace g \thinspace z \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsVertical.ω_neg_le
+    (h : IsVertical Δ δ)
+    (o : 0 ≤ δ)
+    (g z) :
+    (-vert Δ δ).ω g z ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrianconSkoda"]
+    m1["LatticeSums"]
+    m2["OpenLattices"]
+    m3["Main"]
+    m4["ForestSupport"]
+    m5["ChineseRemainder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Forests.BrianconSkoda](../../../Lamination/Forests/BrianconSkoda.lean) · [Quotient.LatticeSums](LatticeSums.lean) · [ThetaKoszul.OpenLattices](../../Product/ThetaKoszul/OpenLattices.lean) · [FlatGraphs.Main](../FlatGraphs/Main.lean) · [Quotient.ForestSupport](ForestSupport.lean) · [Distributive.ChineseRemainder](../../Product/TestIdeals/Distributive/ChineseRemainder.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 2 | [Quotient/SaturatedQuotient](SaturatedQuotient.lean) → [Product/SaturatedSums](../../Product/SaturatedSums.lean) |
 | Isogeny | 1 | [Quotient/ForestDimension](ForestDimension.lean) → [LeadingTerm/Main](../../Isogeny/LeadingTerm/Main.lean) |
 | Picard | 1 | [Quotient/TreeTopForm](TreeTopForm.lean) → [Invariants/RankDifferences](../../../Picard/WildClass/Trees/Invariants/RankDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Families/StableP
 
 [Nodes/Main](Main.lean) → [StablePoints/HigherJets](../../Families/StablePoints/HigherJets.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L241) at line 241
+## Statement of `binomialMatrix_zero_of_ne`
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.nodes_of_register_and_names (r : RegisterStatement) (m : VariableNamesStatement) : NodesStatement := fun k A dg 𝒮 𝒮₁ => by
-~~~
+In this directory, [Nodes.BinomialMatrices](BinomialMatrices.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MapsOfJetRows.lean](MapsOfJetRows.lean#L179) at line 179
+- $\lbrace w : \mathbb{N} \rbrace$
 
-~~~lean
-theorem act_sum {B : Type} [Fintype B] (o : B → ℕ) (a : ∀ j, B → Matrix _ _ (WittJetRing v q j)) (b : ∀ j, B → Matrix _ _ (WittJetRing v q j)) {h : JetRowMapType v q}
-~~~
+- $\lbrace \alpha \thinspace \beta \rbrace$
+
+- $( e : \alpha \ne \beta )$
+
+The conclusion is
+
+$$
+\mathsf{bn} \thinspace w \thinspace ( 0 : I \to R ) \thinspace \alpha \thinspace \beta = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialMatrix_zero_of_ne
+    {w : ℕ}
+    {α β}
+    (e : α ≠ β) :
+    bn w (0 : I → R) α β = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientsPlaces"]
+    m1["BinomialMatrices"]
+    m2["MapsOfJetRows"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Levels.AmbientsPlaces](../../../JetModuleSystems/Levels/AmbientsPlaces.lean) · [Nodes.BinomialMatrices](BinomialMatrices.lean) · [Nodes.MapsOfJetRows](MapsOfJetRows.lean) · [StablePoints.Main](../../Families/StablePoints/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [Nodes/Main](Main.lean) → [StablePoints/HigherJets](../../Families/StablePoints/HigherJets.lean) |
 | Assembly | 1 | [Nodes/Main](Main.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | FormalGeometry | 1 | [Nodes/MapsOfJetRows](MapsOfJetRows.lean) → [NodeJets/ScalingComplement](../../FormalGeometry/NodeJets/ScalingComplement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

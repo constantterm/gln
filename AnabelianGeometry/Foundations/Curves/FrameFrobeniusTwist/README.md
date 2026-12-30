@@ -16,17 +16,58 @@ One exit from this directory is [GenericInjectivity](GenericInjectivity.lean), i
 
 [FrameFrobeniusTwist/GenericInjectivity](GenericInjectivity.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericInjectivity.lean](GenericInjectivity.lean#L46) at line 46
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₁₄`
 
-~~~lean
-theorem twist_genericInjectivity_of_hypotheses (hTwP : TwP) (hMp0 : FunctionFieldMapProperties) : PadicSections.G.TwistFrameStatements.I1T := by
-~~~
+In this directory, [FrameFrobeniusTwist.GenericInjectivity](GenericInjectivity.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionCondition.lean](ActionCondition.lean#L12) at line 12
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem twist_actionCondition_of_hypotheses (hEx2 : CurveMapExistence) (hMp0 : FunctionFieldMapProperties) : AcU := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in A \land ( x = 0 \lor x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₁₄
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ x ∈ A ∧ (x = 0 ∨ x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FrameFrobeniusTwist.<br/>GenericInjectivity"]
+    m2["PlaceBelowPush"]
+    m3["Part07"]
+    m4["FrameFrobeniusPowers.<br/>GenericInjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrameFrobeniusTwist.Statements](Statements.lean) · [FrameFrobeniusTwist.GenericInjectivity](GenericInjectivity.lean) · [FrameFrobeniusTwist.PlaceBelowPush](PlaceBelowPush.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [FrameFrobeniusPowers.GenericInjectivity](../FrameFrobeniusPowers/GenericInjectivity.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 8 | [FrameFrobeniusTwist/ActionCondition](ActionCondition.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | FrameFrobeniusPowers | 4 | [FrameFrobeniusTwist/GenericInjectivity](GenericInjectivity.lean) → [FrameFrobeniusPowers/GenericInjectivity](../FrameFrobeniusPowers/GenericInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

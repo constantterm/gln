@@ -16,17 +16,49 @@ One exit from this directory is [CloudRouting](CloudRouting.lean), imported by [
 
 [Splitting/CloudRouting](CloudRouting.lean) → [Diagonalization/SplittingLevel](../Diagonalization/SplittingLevel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CloudRouting.lean](CloudRouting.lean#L92) at line 92
+## Statement of `mul_size_le_size_add`
 
-~~~lean
-theorem vertexBlockRouting_holds : Cloud := by
-~~~
+In this directory, [Splitting.IndexFunctions](IndexFunctions.lean#L101) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelZero.lean](LevelZero.lean#L153) at line 153
+- $( n )$
 
-~~~lean
-theorem core (hR : Rounds) (C : ℕ) : ∃ n k₀, ∀ k ≥ k₀, ∀ (G : Type) [Fintype G] (fl : G → Equiv.Perm (Bits k))
-~~~
+The conclusion is
+
+$$
+n \cdot \Gamma . \mathsf{sz} \thinspace c \le \Gamma . \mathsf{sz} \thinspace ( n + c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mul_size_le_size_add
+    (n) :
+    n * Γ.sz c ≤ Γ.sz (n + c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic"]
+    m1["IndexFunctions"]
+    m2["Rewriting"]
+    m3["Programs"]
+    m4["CountingObservablesBits"]
+    m5["ComputedFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nets.Arithmetic](../Nets/Arithmetic.lean) · [Splitting.IndexFunctions](IndexFunctions.lean) · [DiagonalArgument.Rewriting](../Rewriting.lean) · [Splitting.Programs](Programs.lean) · [Splitting.CountingObservablesBits](CountingObservablesBits.lean) · [Windows.ComputedFunctions](../Windows/ComputedFunctions.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Diagonalization | 2 | [Splitting/CloudRouting](CloudRouting.lean) → [Diagonalization/SplittingLevel](../Diagonalization/SplittingLevel.lean) |
 | Windows | 2 | [Splitting/LevelZero](LevelZero.lean) → [Windows/PieceSystems](../Windows/PieceSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

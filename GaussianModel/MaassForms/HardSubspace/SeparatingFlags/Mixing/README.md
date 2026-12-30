@@ -16,17 +16,47 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Rama
 
 [Mixing/LowerBound](LowerBound.lean) → [HardFields/Flags](../../../../Ramanujan/HardFields/Flags.lean) → … 4 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L40) at line 40
+## Statement of `mem_summands`
 
-~~~lean
-theorem mix_large {n r : ℕ} [NeZero n] [NeZero r] {σ : α → Equiv.Perm (Fin r × Bits (4 * n))} (blocks : ∀ a i, (σ a i).1 = i.1)
-~~~
+In this directory, [Mixing.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PermutationCode.lean](PermutationCode.lean#L46) at line 46
+- $\lbrace x : \alpha \to L . M \rbrace$
 
-~~~lean
-theorem expect_large_le [Nonempty ι] : 𝔼 ω : ι → Fin h, (if h * #{i | ω i = 0} ≤ 2 * Fintype.card ι then 0 else 1 : ℝ) ≤ h / Fintype.card ι := by
-~~~
+The conclusion is
+
+$$
+x \in ( \mathsf{summands} \thinspace S : L . \mathsf{Sub} \thinspace \alpha ) \leftrightarrow \forall a \notin S , x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_summands
+    {x : α → L.M} :
+    x ∈ (summands S : L.Sub α) ↔ ∀ a ∉ S, x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingFlags.Defs"]
+    m1["Mixing.Defs"]
+    m2["Basic"]
+    m3["Separating"]
+    m4["SignChanges"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SeparatingFlags.Defs](../Defs.lean) · [Mixing.Defs](Defs.lean) · [Mixing.Basic](Basic.lean) · [Flags.Separating](../Flags/Separating.lean) · [Mixing.SignChanges](SignChanges.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ramanujan | 3 | [Mixing/LowerBound](LowerBound.lean) → [HardFields/Flags](../../../../Ramanujan/HardFields/Flags.lean) |
 | AllRanks | 1 | [Mixing/SignChanges](SignChanges.lean) → [Code/FlagSplitting](../../../../AllRanks/Code/FlagSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

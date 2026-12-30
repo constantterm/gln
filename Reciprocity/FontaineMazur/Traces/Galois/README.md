@@ -16,17 +16,45 @@ One exit from this directory is [BaseField](BaseField.lean), imported by [AllFie
 
 [Galois/BaseField](BaseField.lean) → [Descent/PlacesAwayFromEll](../../../../Results/AllFields/Descent/PlacesAwayFromEll.lean) → [Descent/Main](../../../../Results/AllFields/Descent/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseField.lean](BaseField.lean#L68) at line 68
+## Statement of `moves_le_moves`
 
-~~~lean
-theorem finiteInertia_inducedKernel {p : ℕ} (finite : ∀ 𝔓 : Ideal (𝓞 Ω), 𝔓.IsMaximal →
-~~~
+In this directory, [Galois.UnipotentFiniteImage](UnipotentFiniteImage.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedConductor.lean](BoundedConductor.lean#L70) at line 70
+- $( \mathsf{hw} : w \in \mathsf{moves} \thinspace U \thinspace f )$
 
-~~~lean
-theorem boundedConductor (finite : FiniteInertia ℓ ρ.ker) :
-~~~
+The conclusion is
+
+$$
+\mathsf{moves} \thinspace U \thinspace w \le \mathsf{moves} \thinspace U \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moves_le_moves
+    (hw : w ∈ moves U f) :
+    moves U w ≤ moves U f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCoefficients"]
+    m1["UnipotentFiniteImage"]
+    m2["Basic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.MatrixCoefficients](MatrixCoefficients.lean) · [Galois.UnipotentFiniteImage](UnipotentFiniteImage.lean) · [Nilpotent.Basic](../../../../ForMathlib/LinearAlgebra/Nilpotent/Basic.lean) · [Galois.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [Galois/BaseField](BaseField.lean) → [Descent/PlacesAwayFromEll](../../../../Results/AllFields/Descent/PlacesAwayFromEll.lean) |
 | AllWeights | 1 | [Galois/Cyclotomic](Cyclotomic.lean) → [LocalGlobalCompatibility/TateTwist](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/TateTwist.lean) |
 | JetTransfer | 1 | [Galois/HenselBound](HenselBound.lean) → [ExactContact/Clusters](../../JetTransfer/ExactContact/Clusters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

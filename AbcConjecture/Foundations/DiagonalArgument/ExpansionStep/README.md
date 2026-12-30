@@ -16,17 +16,45 @@ One exit from this directory is [DroppedParts](DroppedParts.lean), imported by [
 
 [ExpansionStep/DroppedParts](DroppedParts.lean) → [DiagonalArgument/ExpansionStep](../ExpansionStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DroppedParts.lean](DroppedParts.lean#L130) at line 130
+## Statement of `one_eq_ind_add`
 
-~~~lean
-lemma one_eq_ind_add (n : Bool → ℕ) :
-~~~
+In this directory, [ExpansionStep.DroppedParts](DroppedParts.lean#L130) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBounds.lean](RankBounds.lean#L166) at line 166
+- $( n : \mathsf{Bool} \to \mathbb{N} )$
 
-~~~lean
-theorem card_le_rank_mul (A : Matrix X X ℚ) {h : ℕ} (hA : ∀ x y, |A x y| ≤ 2 ^ h)
-~~~
+The conclusion is
+
+$$
+( 1 : \mathbb{Q} ) = \mathsf{ind} \thinspace ( \forall b , n \thinspace b \le \sigma ) + \mathsf{ind} \thinspace ( \sigma \lt n \thinspace \mathsf{false} ) + \mathsf{ind} \thinspace ( n \thinspace \mathsf{false} \le \sigma \land \sigma \lt n \thinspace \mathsf{true} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_eq_ind_add
+    (n : Bool → ℕ) :
+    (1 : ℚ) = ind (∀ b, n b ≤ σ) + ind (σ < n false) + ind (n false ≤ σ ∧ σ < n true)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightAlgebraDigits"]
+    m1["DroppedParts"]
+    m2["ExpansionStep"]
+    m3["BlockWords"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DiagonalArgument.WeightAlgebraDigits](../WeightAlgebraDigits.lean) · [ExpansionStep.DroppedParts](DroppedParts.lean) · [DiagonalArgument.ExpansionStep](../ExpansionStep.lean) · [CrossingsGadget.BlockWords](../CrossingsGadget/BlockWords.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExpansionStep.lean | 2 | [ExpansionStep/DroppedParts](DroppedParts.lean) → [DiagonalArgument/ExpansionStep](../ExpansionStep.lean) |
 | CrossingsGadget | 1 | [ExpansionStep/DroppedParts](DroppedParts.lean) → [CrossingsGadget/BlockWords](../CrossingsGadget/BlockWords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

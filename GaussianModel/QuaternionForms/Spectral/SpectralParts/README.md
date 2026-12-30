@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [SpectralParts/Main](Main.lean) → [Spectral/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L93) at line 93
+## Statement of `quot_mul_eq_zero`
 
-~~~lean
-theorem isPot_lintegral {K : Set (Pt R)} {K' : Set (Pt R')} {u} (h : IsPot K u) (k : Pt.Anchored K) (l : IsClosed K')
-~~~
+In this directory, [SpectralParts.Basic](Basic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projections.lean](Projections.lean#L162) at line 162
+- $( l : \rho \thinspace 1 \cdot f = f )$
 
-~~~lean
-theorem ae_len_le (p : a ⫫ ρ) (q : b ⫫ ρ) (d : ρ b ∣ ρ a) : ∀ᵐ x ∂ρ.measure, x.len b ≤ x.len a := by
-~~~
+The conclusion is
+
+$$
+\rho^{\prime \prime} \thinspace 1 \cdot f = 0 \leftrightarrow \rho^{\prime} \thinspace 1 \cdot f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quot_mul_eq_zero
+    (l : ρ 1 * f = f) :
+    ρ'' 1 * f = 0 ↔ ρ' 1 * f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EscapingPart"]
+    m1["Basic"]
+    m2["Main"]
+    m3["ExpandingSubmodule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpectralParts.EscapingPart](EscapingPart.lean) · [SpectralParts.Basic](Basic.lean) · [Lattice.Main](../Lattice/Main.lean) · [SpectralParts.ExpandingSubmodule](ExpandingSubmodule.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SpectralParts/Main](Main.lean) → [Spectral/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

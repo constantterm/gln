@@ -16,17 +16,49 @@ One exit from this directory is [CodeOrbits](CodeOrbits.lean), imported by [Slid
 
 [FlagCodes/CodeOrbits](CodeOrbits.lean) → [Recurrence/Crossing](../../SlidingFunctions/Recurrence/Crossing.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CodeOrbits.lean](CodeOrbits.lean#L200) at line 200
+## Statement of `probably_mono`
 
-~~~lean
-theorem thinly_dist_arm_le (c : IsLocallyConstant γ) {Y Y' : ℝ → L.SubspaceFlag} (h : l.Holds ρ Y) (h' : l.Holds ρ Y') (u : Z) (e : 0 < ε) : ∀ᶠ x in smallThicknessLargePrimeFilter D, ∀ k k' : ℕ,
-~~~
+In this directory, [FlagCodes.HighProbability](HighProbability.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitGroup.lean](LimitGroup.lean#L89) at line 89
+- $( h : l \le l^{\prime} )$
 
-~~~lean
-theorem orbit [Stepanov L] (n : N X) (hε : 0 < ε) : ∃ h > 0, ∀ᶠ p in cofinite,
-~~~
+The conclusion is
+
+$$
+\mathsf{probably} \thinspace l \thinspace \mu \le \mathsf{probably} \thinspace l^{\prime} \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem probably_mono
+    (h : l ≤ l') :
+    probably l μ ≤ probably l' μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeIntervals"]
+    m1["HighProbability"]
+    m2["Defs"]
+    m3["LimitGroup"]
+    m4["CodeOrbits"]
+    m5["Corrections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Integers.PrimeIntervals](../../Integers/PrimeIntervals.lean) · [FlagCodes.HighProbability](HighProbability.lean) · [GaloisMarks.Defs](../GaloisMarks/Defs.lean) · [FlagCodes.LimitGroup](LimitGroup.lean) · [FlagCodes.CodeOrbits](CodeOrbits.lean) · [FlagCodes.Corrections](Corrections.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlidingFunctions | 3 | [FlagCodes/CodeOrbits](CodeOrbits.lean) → [Recurrence/Crossing](../../SlidingFunctions/Recurrence/Crossing.lean) |
 | Cohomology | 1 | [FlagCodes/Speeds](Speeds.lean) → [Cocycle/Minors](../../../Cohomology/CommutingProjectors/Cocycle/Minors.lean) |
 | FiniteCovers | 1 | [FlagCodes/LimitGroup](LimitGroup.lean) → [Chebotarev/PrimeWeights](../../../FiniteCovers/Algebraicity/Chebotarev/PrimeWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

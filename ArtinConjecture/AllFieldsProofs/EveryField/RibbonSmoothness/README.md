@@ -16,17 +16,45 @@ One exit from this directory is [UniversalSolutionMap](UniversalSolutionMap.lean
 
 [RibbonSmoothness/UniversalSolutionMap](UniversalSolutionMap.lean) → [ThinOperatorProducts/GenericCompression](../ThinOperatorProducts/GenericCompression.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalSolutionMap.lean](UniversalSolutionMap.lean#L80) at line 80
+## Statement of `sat_eq_comap`
 
-~~~lean
-theorem plainToLadder_blockTri {b : ℕ} {r} (h : BlockTri D b (uP O D Empty n).toLoc r) :
-~~~
+In this directory, [RibbonSmoothness.GermLength](GermLength.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RibbonTheorem.lean](RibbonTheorem.lean#L11) at line 11
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem ribbon_full (ok : X.Ok) (s : IsSeg D 0 n b) :
-~~~
+The conclusion is
+
+$$
+\mathsf{sat} \thinspace ( I \thinspace m ) \thinspace ( Y . \mathsf{comap} \thinspace f ) = ( G \thinspace m ) . \mathsf{comap} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sat_eq_comap
+    (m : ℕ) :
+    sat (I m) (Y.comap f) = (G m).comap f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ribbons"]
+    m1["GermLength"]
+    m2["Germs"]
+    m3["FlatRibbon"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.Ribbons](../../../AllFields/EveryField/RankInduction/Ribbons.lean) · [RibbonSmoothness.GermLength](GermLength.lean) · [RankInduction.Germs](../../../AllFields/EveryField/RankInduction/Germs.lean) · [RibbonSmoothness.FlatRibbon](FlatRibbon.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 2 | [RibbonSmoothness/RibbonTheorem](RibbonTheorem.lean) → [Compressions/FlatRibbon](../../../AllFields/EveryField/Compressions/FlatRibbon.lean) |
 | ThinOperatorProducts | 2 | [RibbonSmoothness/UniversalSolutionMap](UniversalSolutionMap.lean) → [ThinOperatorProducts/GenericCompression](../ThinOperatorProducts/GenericCompression.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

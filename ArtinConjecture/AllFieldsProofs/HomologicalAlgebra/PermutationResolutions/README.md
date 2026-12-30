@@ -16,17 +16,48 @@ One exit from this directory is [ActionBound](ActionBound.lean), imported by [Ho
 
 [PermutationResolutions/ActionBound](ActionBound.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionBound.lean](ActionBound.lean#L47) at line 47
+## Statement of `shapiroBackward_forward`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.coreJoin_holds : ArtinAllFieldsProofs.Dim.CoreJoin := by
-~~~
+In this directory, [PermutationResolutions.OrbitShapiro](OrbitShapiro.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionShift.lean](DimensionShift.lean#L106) at line 106
+- $( \mathsf{hc} : \forall x , \rho X \thinspace ( c \thinspace x ) \thinspace \mathsf{x0} = x )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.actShift_holds : ArtinAllFieldsProofs.Dim.ActShift := by
-~~~
+- $( v : \mathsf{IndV} \thinspace ( \mathsf{stabOf} \thinspace \rho X \thinspace \mathsf{x0} ) . \mathsf{subtype} \thinspace ( \mathsf{resStab} \thinspace \rho X \thinspace \rho \thinspace \mathsf{x0} ) )$
+
+The conclusion is
+
+$$
+\mathsf{bwd} \thinspace \rho X \thinspace \rho \thinspace \mathsf{x0} \thinspace c \thinspace ( \mathsf{fwd} \thinspace \rho X \thinspace \rho \thinspace \mathsf{x0} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shapiroBackward_forward
+    (hc : ∀ x, ρX (c x) x0 = x)
+    (v : IndV (stabOf ρX x0).subtype (resStab ρX ρ x0)) :
+    bwd ρX ρ x0 c (fwd ρX ρ x0 v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OrbitShapiro"]
+    m2["MackeyInduction"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PermutationResolutions.Defs](Defs.lean) · [PermutationResolutions.OrbitShapiro](OrbitShapiro.lean) · [AcyclicModules.MackeyInduction](../AcyclicModules/MackeyInduction.lean) · [HomologicalDimension.Main](../HomologicalDimension/Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologicalDimension | 9 | [PermutationResolutions/ActionBound](ActionBound.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

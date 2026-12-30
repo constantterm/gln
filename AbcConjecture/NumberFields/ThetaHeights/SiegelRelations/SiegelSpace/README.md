@@ -16,17 +16,47 @@ One exit from this directory is [HolomorphicPolynomial](HolomorphicPolynomial.le
 
 [SiegelSpace/HolomorphicPolynomial](HolomorphicPolynomial.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicPolynomial.lean](HolomorphicPolynomial.lean#L25) at line 25
+## Statement of `exists_pos_separated`
 
-~~~lean
-public theorem siegelHolomorphicPolynomial_holds : SiegelHolomorphicPolynomial := by
-~~~
+In this directory, [SiegelSpace.RiemannExtension](RiemannExtension.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L91) at line 91
+- $( s : \mathsf{Finset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem siegelIdentity_holds : SiegelIdentity := by
-~~~
+The conclusion is
+
+$$
+\exists \varepsilon \gt 0 , \forall x \in s , \forall y \in s , x \ne y \to 2 \cdot \varepsilon \le \mathsf{dist} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_separated
+    (s : Finset ℂ) :
+    ∃ ε > 0, ∀ x ∈ s, ∀ y ∈ s, x ≠ y → 2 * ε ≤ dist x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["RiemannExtension"]
+    m2["Main"]
+    m3["GoodLevel"]
+    m4["GeneratorsRegularity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ThetaSeries](../Statements/ThetaSeries.lean) · [SiegelSpace.RiemannExtension](RiemannExtension.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) · [ThetaSeries.GeneratorsRegularity](../ThetaSeries/GeneratorsRegularity.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 6 | [SiegelSpace/HolomorphicPolynomial](HolomorphicPolynomial.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

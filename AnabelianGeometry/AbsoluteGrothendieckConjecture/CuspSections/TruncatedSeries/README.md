@@ -16,17 +16,50 @@ One exit from this directory is [MagnusTruncation](MagnusTruncation.lean), impor
 
 [TruncatedSeries/MagnusTruncation](MagnusTruncation.lean) → [LeibnizRule/BilinearProductRule](../LeibnizRule/BilinearProductRule.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MagnusTruncation.lean](MagnusTruncation.lean#L126) at line 126
+## Statement of `exists_truncMul_right_inverse`
 
-~~~lean
-theorem magnusTruncation_one (hμ : IsMagnusSeries₂ p b μ) (n : ℕ) : mu0 p μ n 1 = truncOne := by
-~~~
+In this directory, [TruncatedSeries.MagnusTruncation](MagnusTruncation.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Multiplication.lean](Multiplication.lean#L159) at line 159
+- $( u : \mathsf{W0} \thinspace R \thinspace n \to K )$
 
-~~~lean
-theorem truncMul_apply_three_letters (x y : W0 R n → K) (i j k : Fin R) (h : [i, j, k].length ≤ n) :
-~~~
+- $( \mathsf{hu} : u \thinspace \mathsf{emptyWord} = 1 )$
+
+The conclusion is
+
+$$
+\exists u^{\prime} : \mathsf{W0} \thinspace R \thinspace n \to K , u^{\prime} \thinspace \mathsf{emptyWord} = 1 \land \mathsf{truncMul} \thinspace u \thinspace u^{\prime} = \mathsf{truncOne}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_truncMul_right_inverse
+    (u : W0 R n → K)
+    (hu : u emptyWord = 1) :
+    ∃ u' : W0 R n → K, u' emptyWord = 1 ∧ truncMul u u' = truncOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplication"]
+    m1["MagnusTruncation"]
+    m2["BilinearProductRule"]
+    m3["SpanUniqueness"]
+    m4["BinomialPowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TruncatedSeries.Multiplication](Multiplication.lean) · [TruncatedSeries.MagnusTruncation](MagnusTruncation.lean) · [LeibnizRule.BilinearProductRule](../LeibnizRule/BilinearProductRule.lean) · [Derivation.SpanUniqueness](../Derivation/SpanUniqueness.lean) · [Logarithm.BinomialPowers](../Logarithm/BinomialPowers.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 2 | [TruncatedSeries/MagnusTruncation](MagnusTruncation.lean) → [MagnusCoordinates/LogarithmPowers](../../UniformWeights/MagnusCoordinates/LogarithmPowers.lean) |
 | Assembly | 1 | [TruncatedSeries/MagnusTruncation](MagnusTruncation.lean) → [Assembly/Gauge](../Assembly/Gauge.lean) |
 | Derivation | 1 | [TruncatedSeries/MagnusTruncation](MagnusTruncation.lean) → [Derivation/SpanUniqueness](../Derivation/SpanUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

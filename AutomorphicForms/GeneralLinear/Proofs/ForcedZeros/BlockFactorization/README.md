@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [BlockFactorization/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `sb_val_up`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → ForcedZeros.St_zFc := by
-~~~
+In this directory, [BlockFactorization.UpperLeftBlocks](UpperLeftBlocks.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SuperdiagonalDifference.lean](SuperdiagonalDifference.lean#L15) at line 15
+- $( \mathsf{Mt} : \mathsf{MatApi} \thinspace R \thinspace n )$
 
-~~~lean
-theorem norm_superdiagonal_sub_le (hc : AdelicGLComponentProperties k n) (v : Pl k) (Mt : MatApi (v.adicCompletion k) n) (h : m ≤ n) (Mb : (Ad k)ˣ)
-~~~
+- $( h : m \le n )$
+
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{sb} \thinspace h \thinspace ( \mathsf{up} \thinspace h \thinspace x ) . \mathsf{val} = x . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sb_val_up
+    (Mt : MatApi R n)
+    (h : m ≤ n)
+    (x : GL (Fin m) R) :
+    sb h (up h x).val = x.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctionZeros"]
+    m1["UpperLeftBlocks"]
+    m2["MirabolicDecomposition"]
+    m3["BaseVector"]
+    m4["SuperdiagonalDifference"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ForcedZeros.PartialLFunctionZeros](../../../ForcedZeros/PartialLFunctionZeros.lean) · [BlockFactorization.UpperLeftBlocks](UpperLeftBlocks.lean) · [BlockFactorization.MirabolicDecomposition](MirabolicDecomposition.lean) · [ForcedZeros.BaseVector](../BaseVector.lean) · [BlockFactorization.SuperdiagonalDifference](SuperdiagonalDifference.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cutoff | 1 | [BlockFactorization/UnitEntry](UnitEntry.lean) → [Cutoff/LocalOperators](../Cutoff/LocalOperators.lean) |
 | EveryPlace | 1 | [BlockFactorization/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | WhittakerExponentBound | 1 | [BlockFactorization/SuperdiagonalDifference](SuperdiagonalDifference.lean) → [Denominators/LeadingTerms](../../WhittakerExponentBound/Denominators/LeadingTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

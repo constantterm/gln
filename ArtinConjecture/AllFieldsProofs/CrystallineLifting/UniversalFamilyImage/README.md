@@ -16,17 +16,71 @@ One exit from this directory is [Image](Image.lean), imported by [DeformationCom
 
 [UniversalFamilyImage/Image](Image.lean) → [CrystallineLift/Image](../../DeformationComponents/CrystallineLift/Image.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Image.lean](Image.lean#L54) at line 54
+## Statement of `lift_one`
 
-~~~lean
-theorem l8image : ST.l8image (p := p) := by
-~~~
+In this directory, [UniversalFamilyImage.Image](Image.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L128) at line 128
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sub {E : PField p} (A : Dom E) (G : Set A) (hfin : G.Finite) (hG : ∀ d ∈ G, d ∈ maximalIdeal A) :
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $\lbrace x : G \to \mathsf{Mat} \thinspace n \thinspace R \rbrace$
+
+- $( h : \mathsf{IsLift} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+x \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_one
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    {n : ℕ}
+    {R : Type}
+    [CommRing R]
+    [IsLocalRing R]
+    {x : G → Mat n R}
+    (h : IsLift x) :
+    x 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalFamily<br/>Image.Main"]
+    m1["UniversalFamily<br/>Image.Image"]
+    m2["CrystallineLift.Image"]
+    m3["CrystallineLift.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniversalFamilyImage.Main](Main.lean) · [UniversalFamilyImage.Image](Image.lean) · [CrystallineLift.Image](../../DeformationComponents/CrystallineLift/Image.lean) · [CrystallineLift.Main](../../DeformationComponents/CrystallineLift/Main.lean)
 
 ## Files here
 
@@ -55,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [UniversalFamilyImage/Image](Image.lean) → [CrystallineLift/Image](../../DeformationComponents/CrystallineLift/Image.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

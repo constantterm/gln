@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Hyod
 
 [TraceLemma/Main](Main.lean) → [HyodoTheorem/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `FF0_le_K`
 
-~~~lean
-theorem almostSurjectiveTraceAll_holds : AbsoluteGrothendieck.GaussFields.LogDerivativeLimits.almostSurjectiveTraceAll := fun p _ CC _ _ _ _ _ S ε r κ hK =>
-~~~
+In this directory, [TraceLemma.Valuation](Valuation.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromIsometry.lean](FromIsometry.lean#L22) at line 22
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem Use_of_Isom (hI : rootFieldAutIsometric) :
-~~~
+- $( r : \mathsf{Fin} \thinspace S . g \to \mathbb{N} \to \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`, $\mathbf{N2}$ denotes `baseAdjoinAllRoots`.
+
+The conclusion is
+
+$$
+S . \mathsf{FF0} \le \mathbf{N2} \thinspace S \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FF0_le_K
+    (S : gaussFieldSetting p CC)
+    (r : Fin S.g → ℕ → CC) :
+    S.FF0 ≤ baseAdjoinAllRoots S r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Valuation"]
+    m2["RootStabilizer"]
+    m3["Isometry"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TraceLemma.Statement](Statement.lean) · [TraceLemma.Valuation](Valuation.lean) · [TraceLemma.RootStabilizer](RootStabilizer.lean) · [TraceLemma.Isometry](Isometry.lean) · [TraceLemma.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstCohomology | 1 | [TraceLemma/Main](Main.lean) → [FirstCohomology/FromOpenSubgroup](../FirstCohomology/FromOpenSubgroup.lean) |
 | Main.lean | 1 | [TraceLemma/Main](Main.lean) → [HyodoTheorem/Main](../Main.lean) |
 | SenDataSplitting | 1 | [TraceLemma/AutomorphismExtension](AutomorphismExtension.lean) → [GaussFieldBase/GaloisIsometricAutomorphisms](../../../SenDataSplitting/GaussFieldBase/GaloisIsometricAutomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

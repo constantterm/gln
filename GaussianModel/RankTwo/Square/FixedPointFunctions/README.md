@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [SignComparison
 
 [FixedPointFunctions/Basic](Basic.lean) → [Places/ValuesAtLegs](../../SignComparison/Places/ValuesAtLegs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L93) at line 93
+## Statement of `near`
 
-~~~lean
-theorem integral_drift : ∃ c > 0, ∀ (g : Anchor) (m : Member) (ε h ℓ : ℝ) (t : Posn), 0 < ε → 0 < h → h ≤ c * ε ^ 2 * m.scale 1 → 0 < ℓ → ℓ ≤ 1 →
-~~~
+In this directory, [FixedPointFunctions.CoordinateCount](CoordinateCount.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( k : 0 \lt h )$
 
-~~~lean
-theorem hasMembers {τ : Scale} {L : Lin} [World L] [HasCopies L] [Sheaves L] [Places L] {W : AllFields τ L} {Θ : Integers.Theta L} (Q : Square Θ)
-~~~
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall s \thinspace t \thinspace t^{\prime} , \mathsf{dist} \thinspace t \thinspace t^{\prime} \lt \delta \to \mathsf{Near} \thinspace h \thinspace ( \mathsf{prob} \thinspace g \thinspace s \thinspace t ) \thinspace ( \mathsf{prob} \thinspace g \thinspace s \thinspace t^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near
+    (k : 0 < h) :
+    ∃ δ > 0, ∀ s t t', dist t t' < δ → Near h (prob g s t) (prob g s t')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedPointSize"]
+    m1["CoordinateCount"]
+    m2["Boxes"]
+    m3["LegScaling"]
+    m4["Basic"]
+    m5["OrdinaryValuesCode"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedPointFunctions.FixedPointSize](FixedPointSize.lean) · [FixedPointFunctions.CoordinateCount](CoordinateCount.lean) · [Square.Boxes](../Boxes.lean) · [Planes.LegScaling](../../Planes/LegScaling.lean) · [FixedPointFunctions.Basic](Basic.lean) · [FixedPointFunctions.OrdinaryValuesCode](OrdinaryValuesCode.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [FixedPointFunctions/Basic](Basic.lean) → [Reciprocity/ModeratePoints](../Reciprocity/ModeratePoints.lean) |
 | SecondReduction | 3 | [FixedPointFunctions/Basic](Basic.lean) → [LargePrime/BoundedPencils](../../SecondReduction/Frames/LargePrime/BoundedPencils.lean) |
 | SignComparison | 2 | [FixedPointFunctions/Basic](Basic.lean) → [Places/ValuesAtLegs](../../SignComparison/Places/ValuesAtLegs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

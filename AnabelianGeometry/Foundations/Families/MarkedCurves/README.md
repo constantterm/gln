@@ -16,17 +16,47 @@ One exit from this directory is [GaloisActionOnPlaces](GaloisActionOnPlaces.lean
 
 [MarkedCurves/GaloisActionOnPlaces](GaloisActionOnPlaces.lean) → [ConjugateTwist/Conjugation](../../GaloisRepresentations/ConjugateTwist/Conjugation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisActionOnPlaces.lean](GaloisActionOnPlaces.lean#L96) at line 96
+## Statement of `nonempty`
 
-~~~lean
-@[simp] theorem coe_continuousConjKernel (e : E) (x : π.ker) : ((continuousConjKernel π e x : π.ker) : E) = e * x * e⁻¹ := rfl
-~~~
+In this directory, [MarkedCurves.OrbitRepresentatives](OrbitRepresentatives.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedConstants.lean](TwistedConstants.lean#L116) at line 116
+- $( \mathsf{hy} : \mathbf{N1} \thinspace p \thinspace l \thinspace n \thinspace g \thinspace \pi \thinspace c \thinspace \mathsf{PL} \thinspace \mathsf{ka} \thinspace S_{0} )$
 
-~~~lean
-theorem isHyperbolicCurveData_tw {n : ℕ} (σ : k ≃+* k) (g : ℕ) (S : Fin n → HPlace k L) (h : HR.IsHyperbolicCurveData k L A g S) :
-~~~
+Here $\mathbf{N1}$ denotes `AllGeneraHypotheses`.
+
+The conclusion is
+
+$$
+\exists u , u \in \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonempty
+    (hy : AllGeneraHypotheses p l n g π c PL ka S₀) :
+    ∃ u, u ∈ PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnPlaces"]
+    m1["OrbitRepresentatives"]
+    m2["Statements"]
+    m3["Family"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedCurves.GaloisActionOnPlaces](GaloisActionOnPlaces.lean) · [MarkedCurves.OrbitRepresentatives](OrbitRepresentatives.lean) · [MarkedCurves.Statements](Statements.lean) · [MarkedCurves.Family](Family.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DecompositionAction | 1 | [MarkedCurves/Statements](Statements.lean) → [DecompositionAction/FrobeniusPowers](../DecompositionAction/FrobeniusPowers.lean) |
 | FundamentalGroups | 1 | [MarkedCurves/Statements](Statements.lean) → [Markings/Main](../../FundamentalGroups/Markings/Main.lean) |
 | ModuliSpaces | 1 | [MarkedCurves/TwistedConstants](TwistedConstants.lean) → [LimitsOfCurves/LimitGenus](../../ModuliSpaces/LimitsOfCurves/LimitGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

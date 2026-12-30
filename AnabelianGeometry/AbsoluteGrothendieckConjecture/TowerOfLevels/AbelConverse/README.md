@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AbelConverse/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `abelRelationAnyGenus_of_levelEtaRankOne₂`
 
-~~~lean
-theorem chowFormAnyGenus_of_levelEtaRankOne₂ (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hR : LevelEtaRankOne p) : L1.ChowFormAnyGenus p := by
-~~~
+In this directory, [AbelConverse.Main](Main.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelData.lean](LevelData.lean#L14) at line 14
+- $( \mathsf{hC} : \mathsf{InC} \thinspace p )$
 
-~~~lean
-theorem ab_asm (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hR1 : LevelEtaRankOne p) (hDU : DerivationAgreementNormBound p) (z : Pt M) (hF : M.IsFull)
-~~~
+- $( \mathsf{hG} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hR} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `GaussFieldCocycleHypotheses`, $\mathbf{N2}$ denotes `LevelEtaRankOne`, $\mathbf{N3}$ denotes `AbelRelationAnyGenus`.
+
+The conclusion is
+
+$$
+\mathsf{L1} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abelRelationAnyGenus_of_levelEtaRankOne₂
+    (hC : InC p)
+    (hG : GaussFieldCocycleHypotheses p)
+    (hR : LevelEtaRankOne p) :
+    L1.AbelRelationAnyGenus p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelData"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.AbelConverse.Main"]
+    m2["Reductions"]
+    m3["ComponentDifferentials"]
+    m4["ArbitraryGenus"]
+    m5["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.AbelConverse.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelConverse.LevelData](LevelData.lean) · [AbelConverse.Main](Main.lean) · [AbelRelationChowForm.Reductions](../../AbelRelationChowForm/Reductions.lean) · [AbelConverseConclusion.ComponentDifferentials](../../AbelRelationChowForm/AbelConverseConclusion/ComponentDifferentials.lean) · [TowerOfLevels.ArbitraryGenus](../ArbitraryGenus.lean) · [AbelConverse.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/AbelConverse/Main.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [AbelConverse/Main](Main.lean) → [AbelConverse/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/AbelConverse/Main.lean) |
 | ArbitraryGenus.lean | 1 | [AbelConverse/Main](Main.lean) → [TowerOfLevels/ArbitraryGenus](../ArbitraryGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

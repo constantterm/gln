@@ -16,17 +16,47 @@ One exit from this directory is [GradedFlatness](GradedFlatness.lean), imported 
 
 [Bundles/GradedFlatness](GradedFlatness.lean) → [Smooth/FlatOn](../FlatOn.lean) → … 4 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GradedFlatness.lean](GradedFlatness.lean#L21) at line 21
+## Statement of `freeRank_eq_zero`
 
-~~~lean
-theorem exists_form_trivialRel (h : FlatAt M x.ideal.primeCompl) {a : ι → X.A} {m : ι → M} (e : ∑ i, a i • m i = 0) :
-~~~
+In this directory, [Bundles.Rank](Rank.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rank.lean](Rank.lean#L112) at line 112
+- $( \mathsf{hx} : x \in S )$
 
-~~~lean
-theorem cokernel (hM : X.BundleOfRank M r') (hN : X.BundleOfRank N r) (hP : X.Bundle P) : X.BundleOfRank P (r - r') :=
-~~~
+The conclusion is
+
+$$
+x . \mathsf{freeRank} \thinspace M = 0 \leftrightarrow x \notin X . \mathsf{supp} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeRank_eq_zero
+    (hx : x ∈ S) :
+    x.freeRank M = 0 ↔ x ∉ X.supp M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subbundles"]
+    m1["Rank"]
+    m2["FiniteMapDegree"]
+    m3["FrobeniusDegree"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bundles.Subbundles](Subbundles.lean) · [Bundles.Rank](Rank.lean) · [Degree.FiniteMapDegree](../../../Cycles/Degree/FiniteMapDegree.lean) · [Weil.FrobeniusDegree](../../../../Cohomology/Weil/FrobeniusDegree.lean) · [Cocycle.Bundle](../../../GramIntersectionMatrix/Cocycle/Bundle.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PerfectSheaves.lean | 2 | [Bundles/CompleteIntersection](CompleteIntersection.lean) → [Smooth/PerfectSheaves](../PerfectSheaves.lean) |
 | Charts | 1 | [Bundles/CompleteIntersection](CompleteIntersection.lean) → [Charts/Codimension](../Charts/Codimension.lean) |
 | Cycles | 1 | [Bundles/Rank](Rank.lean) → [Degree/FiniteMapDegree](../../../Cycles/Degree/FiniteMapDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

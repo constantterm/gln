@@ -16,17 +16,53 @@ One exit from this directory is [SubquotientBrackets](SubquotientBrackets.lean),
 
 [Cells/SubquotientBrackets](SubquotientBrackets.lean) → [RankAgreement/TermRays](../RankAgreement/TermRays.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SubquotientBrackets.lean](SubquotientBrackets.lean#L157) at line 157
+## Statement of `exists_two`
 
-~~~lean
-theorem close (le : X ≤ Y) : |μ.τ 1 (ρ.mod (S.sub O Y) (S.sub O X)) + μ.τ (-1) (ρ.mod (S.sub O Y) (S.sub O X))| ≤
-~~~
+In this directory, [Cells.TupleTest](TupleTest.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TupleTest.lean](TupleTest.lean#L56) at line 56
+- $\lbrace \alpha : \mathsf{Bool} \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem eventually_loose (d K : ℕ) [NeZero d] (wide : Generic.reach d ≤ K + 2 * d + 2) (C0 : 0 ≤ C) : ∀ᶠ N : ℕ in atTop, ∀ᶠ W in atTop, ∀ᶠ E : ℝ in atTop, ∀ [NeZero N] {B : Ground} {P ν : Type} [Limit.D…
-~~~
+- $( x : \alpha \thinspace \mathsf{true} )$
+
+- $( y : \alpha \thinspace \mathsf{false} )$
+
+The conclusion is
+
+$$
+\exists f : \forall b , \alpha \thinspace b , f \thinspace \mathsf{true} = x \land f \thinspace \mathsf{false} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two
+    {α : Bool → Type}
+    (x : α true)
+    (y : α false) :
+    ∃ f : ∀ b, α b, f true = x ∧ f false = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameRankLimits"]
+    m1["TupleTest"]
+    m2["PieceTest"]
+    m3["KernelRows"]
+    m4["SumsAgree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cells.TameRankLimits](TameRankLimits.lean) · [Cells.TupleTest](TupleTest.lean) · [RankAgreement.PieceTest](../RankAgreement/PieceTest.lean) · [RankAgreement.KernelRows](../RankAgreement/KernelRows.lean) · [Decision.SumsAgree](../../../Robustness/QuotientComparison/Decision/SumsAgree.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairs | 2 | [Cells/EqualSubquotients](EqualSubquotients.lean) → [Pairs/Main](../Pairs/Main.lean) |
 | Lifts | 1 | [Cells/SubquotientBrackets](SubquotientBrackets.lean) → [Lifts/ExtensionBracket](../Lifts/ExtensionBracket.lean) |
 | Robustness | 1 | [Cells/TupleTest](TupleTest.lean) → [Decision/SumsAgree](../../../Robustness/QuotientComparison/Decision/SumsAgree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

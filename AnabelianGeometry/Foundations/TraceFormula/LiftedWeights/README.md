@@ -16,17 +16,58 @@ One exit from this directory is [Part03](Part03.lean), imported by [Assembly/Bas
 
 [LiftedWeights/Part03](Part03.lean) → [BaseChange/Main](../../Assembly/BaseChange/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L126) at line 126
+## Statement of `invariant_eq_bot_or_top_of_irreducible_charpoly`
 
-~~~lean
-theorem liftedWeights_three_of_traceFormula : E0 → BaseChangeBasicFacts → IC := by
-~~~
+In this directory, [LiftedWeights.Irreducibility](Irreducibility.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L77) at line 77
+- $\lbrace A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K \rbrace$
 
-~~~lean
-theorem liftedWeights_four_of_traceFormula : E0 → ClosureApproximationDescent → WeightLiftsMatch → BaseChangeBasicFacts → BaseChangeAuxiliaryStatement := by
-~~~
+- $( h : \mathsf{Irreducible} \thinspace A . \mathsf{charpoly} )$
+
+- $( Y : \mathsf{Submodule} \thinspace K \thinspace ( \mathsf{Fin} \thinspace k \to K ) )$
+
+- $( \mathsf{hY} : \forall v \in Y , \mathsf{toLin}^{\prime} \thinspace A \thinspace v \in Y )$
+
+The conclusion is
+
+$$
+Y = \bot \lor Y = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariant_eq_bot_or_top_of_irreducible_charpoly
+    {A : Matrix (Fin k) (Fin k) K}
+    (h : Irreducible A.charpoly)
+    (Y : Submodule K (Fin k → K))
+    (hY : ∀ v ∈ Y, toLin' A v ∈ Y) :
+    Y = ⊥ ∨ Y = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Irreducibility"]
+    m2["Value"]
+    m3["WeightedSumLemmas"]
+    m4["Main"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftedWeights.Part03](Part03.lean) · [LiftedWeights.Irreducibility](Irreducibility.lean) · [LiftedWeights.Value](Value.lean) · [HeckeRelations.WeightedSumLemmas](../HeckeRelations/WeightedSumLemmas.lean) · [BaseChange.Main](../../Assembly/BaseChange/Main.lean) · [BaseChange.Part04](../../Assembly/BaseChange/Part04.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [LiftedWeights/Value](Value.lean) → [HeckeKernels/BiInvariance](../../HeckeAlgebras/HeckeKernels/BiInvariance.lean) |
 | ModuleCounting | 1 | [LiftedWeights/Part03](Part03.lean) → [ModuleCounting/PoleBound](../ModuleCounting/PoleBound.lean) |
 | OrbitalIntegrals | 1 | [LiftedWeights/Part04](Part04.lean) → [OrbitalIntegrals/Part01](../OrbitalIntegrals/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

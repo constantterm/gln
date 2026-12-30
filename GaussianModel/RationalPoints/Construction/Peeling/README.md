@@ -16,17 +16,47 @@ One exit from this directory is [QuotientSections](QuotientSections.lean), impor
 
 [Peeling/QuotientSections](QuotientSections.lean) → [Sections/CofinalGenericPoints](../FlatSheaf/Sections/CofinalGenericPoints.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientSections.lean](QuotientSections.lean#L127) at line 127
+## Statement of `single_off`
 
-~~~lean
-theorem h0_pole_le (y : V.IsFiniteDegreeSubquotient v Y Y') (φ : c.spectrum.N) (k : Series s (fun s => V.h0 v Y Y' (-s)) (fun i => V.h0 x Y Y' (a - i)) B)
-~~~
+In this directory, [Peeling.SingleFibre](SingleFibre.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionDegrees.lean](SectionDegrees.lean#L103) at line 103
+- $( b )$
 
-~~~lean
-theorem mix_d (P : Mixture c σ) (Y : L.Sub ι) : (V.mix ι P).d Y = ∑ i, P.p i * V.deg (P.v i) Y := rfl
-~~~
+The conclusion is
+
+$$
+( \mathsf{single} \thinspace \iota \thinspace c ) . \mathsf{Off} \thinspace b \thinspace V \thinspace X \thinspace Y \leftrightarrow b . \mathsf{Off} \thinspace V \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_off
+    (b) :
+    (single ι c).Off b V X Y ↔ b.Off V X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixtureDirections"]
+    m1["SingleFibre"]
+    m2["RiemannRoch"]
+    m3["Subbundles"]
+    m4["Factors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Peeling.MixtureDirections](MixtureDirections.lean) · [Peeling.SingleFibre](SingleFibre.lean) · [Peeling.RiemannRoch](RiemannRoch.lean) · [Peeling.Subbundles](Subbundles.lean) · [Sections.Factors](../FlatSheaf/Sections/Factors.lean)
 
 ## Files here
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularSheaves | 5 | [Peeling/SectionDegrees](SectionDegrees.lean) → [RegularSheaves/Defs](../RegularSheaves/Defs.lean) |
 | Restriction | 5 | [Peeling/OneFibreInequality](OneFibreInequality.lean) → [Restriction/Main](../Restriction/Main.lean) |
 | Family | 4 | [Peeling/Defs](Defs.lean) → [Probe/Degree](../Family/Probe/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

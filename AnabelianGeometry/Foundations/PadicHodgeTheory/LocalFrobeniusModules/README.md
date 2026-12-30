@@ -16,17 +16,54 @@ One exit from this directory is [SlopeVector](SlopeVector.lean), imported by [St
 
 [LocalFrobeniusModules/SlopeVector](SlopeVector.lean) → [FermatCovers/Part01](../../Statements/FermatCovers/Part01.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SlopeVector.lean](SlopeVector.lean#L17) at line 17
+## Type of `TeichmullerGeneratedSubring`
 
-~~~lean
-def HasConstantDigits₂ (u : WittFractionField p P) : Prop := u ∈ WittDigitsVanishBelow p 0 ∧ ∀ r, (ι (dg p u r)).support ⊆ {0}
-~~~
+In a related module on the import path, [RamifiedWittVectors.Digits](../../Algebra/RamifiedWittVectors/Digits.lean#L19) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtension.lean](ConstantExtension.lean#L22) at line 22
+- $( F : \mathsf{Subfield} \thinspace \Omega )$
 
-~~~lean
-def IsConstantExtension₂ (e : κ →+* κ') (g : P →+* P') (W : WittFractionField p P →+* WittFractionField p P') : Prop :=
-~~~
+- $( y : \Omega )$
+
+Here $\mathbf{N1}$ denotes `RamifiedWittVector`.
+
+The result has type
+
+$$
+\mathsf{Subring} \thinspace ( \mathbf{N1} \thinspace p \thinspace E \thinspace \Omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def TeichmullerGeneratedSubring
+    (F : Subfield Ω)
+    (y : Ω) :
+    Subring (RamifiedWittVector p E Ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["WittVectorEmbedding"]
+    m2["ApproximateEigenvector"]
+    m3["PoleBounds"]
+    m4["ConstantExtension"]
+    m5["Coboundaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[RamifiedWittVectors.Digits](../../Algebra/RamifiedWittVectors/Digits.lean) · [FermatCovers.WittVectorEmbedding](../../Statements/FermatCovers/WittVectorEmbedding.lean) · [LocalFrobeniusModules.ApproximateEigenvector](ApproximateEigenvector.lean) · [LocalFrobeniusModules.PoleBounds](PoleBounds.lean) · [LocalFrobeniusModules.ConstantExtension](ConstantExtension.lean) · [LocalFrobeniusModules.Coboundaries](Coboundaries.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 10 | [LocalFrobeniusModules/ConstantExtension](ConstantExtension.lean) → [FermatCovers/Part01](../../Statements/FermatCovers/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [MeanGenerators](MeanGenerators.lean), imported 
 
 [WeakModule/MeanGenerators](MeanGenerators.lean) → [Product/DiffuseExistence](../../PiecesTheorem/Matrices/Product/DiffuseExistence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MeanGenerators.lean](MeanGenerators.lean#L168) at line 168
+## Statement of `ev_mem_wide`
 
-~~~lean
-theorem exists_mean : ∃ (L : Type) (_ : OpField L) (j : C →ₒ L) (T : F →+* L), (∀ (g : 𝔖) x, T (spare g • x) = spare g • T x) ∧ (∀ c, T (ev (emb C F c)) = ev (j c)) ∧
-~~~
+In this directory, [WeakModule.Submodules](Submodules.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HallGenerators.lean](HallGenerators.lean#L99) at line 99
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem Generates.spans {A : Action G j} (k : A.Generates h v ω) : A.Spans h v ω ((A.n h + 1) ^ 2 * A.R.dim h) := .of_forall fun _ ι _ s _ N Λ ρ m pos z lt => by
-~~~
+The conclusion is
+
+$$
+w \in Y . \mathsf{wideSec} \thinspace D \to \mathsf{ev} \thinspace w \in Y . \mathsf{wideSec} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mem_wide
+    {w} :
+    w ∈ Y.wideSec D → ev w ∈ Y.wideSec D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionExtension"]
+    m1["Submodules"]
+    m2["Action"]
+    m3["Regular"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeakModule.ActionExtension](ActionExtension.lean) · [WeakModule.Submodules](Submodules.lean) · [WeakModule.Action](Action.lean) · [WeakModule.Regular](Regular.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 17 | [WeakModule/MeanGenerators](MeanGenerators.lean) → [Product/DiffuseExistence](../../PiecesTheorem/Matrices/Product/DiffuseExistence.lean) |
 | Robustness | 9 | [WeakModule/Closure](Closure.lean) → [RankFunctions/AmbientModules](../../Robustness/RankFunctions/AmbientModules.lean) |
 | FarBound | 1 | [WeakModule/Modules](Modules.lean) → [Square/OddVectorSpan](../../FarBound/Wild/Square/OddVectorSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [TrivialPoint](TrivialPoint.lean), imported by [
 
 [DiagonalCentre/TrivialPoint](TrivialPoint.lean) → [ChowRigidity/Uniformizers](../ChowRigidity/Uniformizers.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialPoint.lean](TrivialPoint.lean#L42) at line 42
+## Statement of `neg_mem`
 
-~~~lean
-theorem specializationBetweenGenericPoints_holds : SpecializationBetweenGenericPoints := by
-~~~
+In this directory, [DiagonalCentre.CharacterSum](CharacterSum.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerFunctionNumerator.lean](KummerFunctionNumerator.lean#L46) at line 46
+- $( s : \mathsf{Finset} \thinspace G )$
 
-~~~lean
-theorem kummerFunction_numerator_denominator_mem_sections {p : ℕ} {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-~~~
+- $( \mathsf{hs} : \forall a \in s , \forall b \in s , a + b \in s )$
+
+- $( \mathsf{h0} : ( 0 : G ) \in s )$
+
+- $\lbrace x : G \rbrace$
+
+- $( \mathsf{hx} : x \in s )$
+
+The conclusion is
+
+$$
+- x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_mem
+    (s : Finset G)
+    (hs : ∀ a ∈ s, ∀ b ∈ s, a + b ∈ s)
+    (h0 : (0 : G) ∈ s)
+    {x : G}
+    (hx : x ∈ s) :
+    -x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterSum"]
+    m1["TorsionDuality"]
+    m2["TorsionCardinality"]
+    m3["KummerFunctionNumerator"]
+    m4["IndicatorFunction"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[DiagonalCentre.CharacterSum](CharacterSum.lean) · [DiagonalCentre.TorsionDuality](TorsionDuality.lean) · [DiagonalVanishingOrder.TorsionCardinality](../DiagonalVanishingOrder/TorsionCardinality.lean) · [DiagonalCentre.KummerFunctionNumerator](KummerFunctionNumerator.lean) · [DiagonalVanishingOrder.IndicatorFunction](../DiagonalVanishingOrder/IndicatorFunction.lean)
 
 ## Files here
 
@@ -78,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdeleCorrespondence | 1 | [DiagonalCentre/RationalPoints](RationalPoints.lean) → [AdeleCorrespondence/ThirdClause](../AdeleCorrespondence/ThirdClause.lean) |
 | ChowRigidity | 1 | [DiagonalCentre/TrivialPoint](TrivialPoint.lean) → [ChowRigidity/Uniformizers](../ChowRigidity/Uniformizers.lean) |
 | CorrespondenceAdditivity | 1 | [DiagonalCentre/TrivialPoint](TrivialPoint.lean) → [CorrespondenceAdditivity/RegularResidues](../CorrespondenceAdditivity/RegularResidues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

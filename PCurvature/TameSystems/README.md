@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [TameSystems/Main](Main.lean) → [Monodromy/Main](../Monodromy/Main.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `HasMonodromy.exists_isRep`
 
-~~~lean
-theorem HasMonodromy.germs_eq_sum (h : S.HasMonodromy M) (hS : S.Tame) (h₀ : 0 ∉ P) : ∃ C : ℕ, ∀ k : ℕ, ∀ y ∈ germs M (pole P · ^ k), ∀ c,
-~~~
+In this directory, [TameSystems.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducibility.lean](Irreducibility.lean#L97) at line 97
+- $( h : S . \mathsf{HasMonodromy} \thinspace M )$
 
-~~~lean
-theorem HasMonodromy.eq_top (h : S.HasMonodromy M) (hS : S.Tame) (hI : S.Irred) (h₀ : 0 ∉ P) (W : Chart P → Submodule ℂ (Matrix ι ι ℂ))
-~~~
+- $( \mathsf{hS} : S . \mathsf{Tame} )$
+
+The conclusion is
+
+$$
+\exists e \gt 0 , \mathsf{IsRep} \thinspace e \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasMonodromy.exists_isRep
+    (h : S.HasMonodromy M)
+    (hS : S.Tame) :
+    ∃ e > 0, IsRep e M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspGrowth"]
+    m1["TameSystems.Main"]
+    m2["Liouville"]
+    m3["Irreducibility"]
+    m4["Monodromy.Main"]
+    m5["FixedSystem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TameSystems.CuspGrowth](CuspGrowth.lean) · [TameSystems.Main](Main.lean) · [Germs.Liouville](../Germs/Liouville.lean) · [TameSystems.Irreducibility](Irreducibility.lean) · [Monodromy.Main](../Monodromy/Main.lean) · [UniversalBoxes.FixedSystem](../UniversalBoxes/FixedSystem.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannHilbert | 2 | [TameSystems/Irreducibility](Irreducibility.lean) → [RiemannHilbert/Main](../RiemannHilbert/Main.lean) |
 | CircleEstimates | 1 | [TameSystems/Irreducibility](Irreducibility.lean) → [CircleEstimates/Main](../CircleEstimates/Main.lean) |
 | UniversalBoxes | 1 | [TameSystems/Main](Main.lean) → [UniversalBoxes/FixedSystem](../UniversalBoxes/FixedSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

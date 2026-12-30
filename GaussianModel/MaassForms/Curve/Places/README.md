@@ -16,17 +16,47 @@ One exit from this directory is [Orders](Orders.lean), imported by [MaassForms/C
 
 [Places/Orders](Orders.lean) → [Curve/Places](../Places.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orders.lean](Orders.lean#L107) at line 107
+## Statement of `images_iff_presented`
 
-~~~lean
-theorem exists_near_div (d : v.Div E) (t : TendsTo I J) (z : 0 < ε) : ∃ A ≤ E, ∫ p, |min (J p) (order (W.div E) p) - order (W.div A) p| ≤ ε := by
-~~~
+In this directory, [Places.CloseSheaves](CloseSheaves.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Presentations.lean](Presentations.lean#L140) at line 140
+- $( w )$
 
-~~~lean
-theorem exists_presented (F : Ω.Sheaf ι) (p : 0 < w) (e : 0 < ε) : ∃ H, Close ε F H ∧ Presented w ε H := by
-~~~
+The conclusion is
+
+$$
+\mathsf{images} \thinspace \top \thinspace F \leftrightarrow \exists \eta , \mathsf{Presented} \thinspace w \thinspace \eta \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem images_iff_presented
+    (w) :
+    images ⊤ F ↔ ∃ η, Presented w η F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["CloseSheaves"]
+    m2["Defs"]
+    m3["ExactIsomorphism"]
+    m4["Presentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sheaves.MonoidAction](../../../Foundations/Sheaves/MonoidAction.lean) · [Places.CloseSheaves](CloseSheaves.lean) · [Slopes.Defs](../../../Foundations/Sheaves/Slopes/Defs.lean) · [RichFields.ExactIsomorphism](../../RichFields/ExactIsomorphism.lean) · [Places.Presentations](Presentations.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Places.lean | 1 | [Places/Orders](Orders.lean) → [Curve/Places](../Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

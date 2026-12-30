@@ -16,17 +16,52 @@ One exit from this directory is [FrameExtension](FrameExtension.lean), imported 
 
 [Slopes/FrameExtension](FrameExtension.lean) → [Curve/HullInvariance](../../../SteinbergRankThree/ConstantExtension/Curve/HullInvariance.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameExtension.lean](FrameExtension.lean#L78) at line 78
+## Statement of `class_prod_iff`
 
-~~~lean
-theorem mem_of_pack {P : Class Ω} {Φ : Ω.Sub (ι ⊕ Unit)} {X : Ω.Sub ι} (p : IsPacking Φ) (n : P Φ) (i : Indep X Φ) (b : P (pack Φ X)) : P X := by
-~~~
+In this directory, [Slopes.Cost](Cost.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullsDetermineHeights.lean](HullsDetermineHeights.lean#L23) at line 23
+- $\lbrace P : \mathsf{Class} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_attains (y : S.V.field Y) (p : 0 < x) (p' : 0 ≤ x') : letI e := (S.V.height i).emb
-~~~
+- $\lbrace Z : \Omega . \mathsf{Sub} \thinspace \kappa \rbrace$
+
+The conclusion is
+
+$$
+P \thinspace ( X . \mathsf{prod} \thinspace Z ) \leftrightarrow P \thinspace X \land P \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem class_prod_iff
+    {P : Class Ω}
+    {Z : Ω.Sub κ} :
+    P (X.prod Z) ↔ P X ∧ P Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Cost"]
+    m2["Degree"]
+    m3["Gauge"]
+    m4["GeneralSection"]
+    m5["ConstantFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slopes.Defs](Defs.lean) · [Slopes.Cost](Cost.lean) · [Slopes.Degree](../../../Foundations/Slopes/Degree.lean) · [Slopes.Gauge](Gauge.lean) · [GenericSolutions.GeneralSection](../../SignComparison/Twist/GenericSolutions/GeneralSection.lean) · [Degrees.ConstantFactor](../../../SteinbergRankThree/Descent/RuledSurface/Heights/Degrees/ConstantFactor.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraicity | 1 | [Slopes/HullsDetermineHeights](HullsDetermineHeights.lean) → [Gauss/HeightMonotonicity](../../Algebraicity/Gauss/HeightMonotonicity.lean) |
 | ClassCalculus | 1 | [Slopes/HullsDetermineHeights](HullsDetermineHeights.lean) → [ClassCalculus/HeightUniqueness](../ClassCalculus/HeightUniqueness.lean) |
 | Existence.lean | 1 | [Slopes/Main](Main.lean) → [BaseChange/Existence](../Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

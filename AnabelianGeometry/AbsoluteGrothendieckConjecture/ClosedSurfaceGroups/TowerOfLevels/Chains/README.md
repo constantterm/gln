@@ -16,17 +16,55 @@ One exit from this directory is [FormDetection](FormDetection.lean), imported by
 
 [Chains/FormDetection](FormDetection.lean) → [Towers/Main](../Towers/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormDetection.lean](FormDetection.lean#L223) at line 223
+## Statement of `exists_ab_eq_lattice_element`
 
-~~~lean
-theorem levelMatricesCocycle_of_inputs (hI : In p) : LevelMatricesCocycle p := by
-~~~
+In this directory, [Chains.FormRelations](FormRelations.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassesAtPoint.lean](ClassesAtPoint.lean#L198) at line 198
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem cl_B0 (hI : In p) (hD : WeightZeroOneDecomposition p) : AncestorLimitsBaseLevel p := by
-~~~
+- $( M : \mathsf{L0} . \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ab_eq_lattice_element
+    {X : Ctx p}
+    (M : L0.Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["FormRelations"]
+    m2["TowerStatements"]
+    m3["WeightBases"]
+    m4["FormDetection"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.Notation](../Definitions/Notation.lean) · [Chains.FormRelations](FormRelations.lean) · [Definitions.TowerStatements](../Definitions/TowerStatements.lean) · [ClosedSurfaceGroups.WeightBases](../../WeightBases.lean) · [Chains.FormDetection](FormDetection.lean) · [Towers.Main](../Towers/Main.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 3 | [Chains/ClassesAtPoint](ClassesAtPoint.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Stabilisers | 2 | [Chains/DiagonalLowerBound](DiagonalLowerBound.lean) → [Stabilisers/ProcyclicStabiliser](../Stabilisers/ProcyclicStabiliser.lean) |
 | Persistence | 1 | [Chains/FormDetection](FormDetection.lean) → [Persistence/EquivariantForms](../Persistence/EquivariantForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Descent](Descent.lean), imported by [Continuati
 
 [Collisions/Descent](Descent.lean) → [InitialPoints/CompletedLocalRing](../InitialPoints/CompletedLocalRing.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L85) at line 85
+## Statement of `exists_wild`
 
-~~~lean
-theorem comap_map_of_dense [IsNoetherianRing W] {c : W →+* R} {𝔪 : Ideal R} {𝔫 I : Ideal W} [pr : 𝔫.IsPrime]
-~~~
+In this directory, [Collisions.Existence](Existence.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $( h : V . \mathsf{card} \le 1 )$
 
-~~~lean
-theorem descend {r : Γ.C} {w : 𝒱.W} (h : g r = 𝒱.c w) : Γ.Reg z.ker r := by
-~~~
+The conclusion is
+
+$$
+\exists v , \mathsf{Wild} \thinspace v \land v \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wild
+    (h : V.card ≤ 1) :
+    ∃ v, Wild v ∧ v ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hull"]
+    m1["Existence"]
+    m2["InitialPoints.Main"]
+    m3["Family"]
+    m4["Collisions.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Collisions.Hull](Hull.lean) · [Collisions.Existence](Existence.lean) · [InitialPoints.Main](../InitialPoints/Main.lean) · [Theorems.Family](../Theorems/Family.lean) · [Collisions.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ladder | 2 | [Collisions/Level](Level.lean) → [Ladder/NuMass](../../Ladder/NuMass.lean) |
 | SectionFive | 2 | [Collisions/Main](Main.lean) → [SectionFive/SpecialPoint](../SectionFive/SpecialPoint.lean) |
 | Crossing | 1 | [Collisions/Torus](Torus.lean) → [Crossing/LocalCharacters](../Crossing/LocalCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

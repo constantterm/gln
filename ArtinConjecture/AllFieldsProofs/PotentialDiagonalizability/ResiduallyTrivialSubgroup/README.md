@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [ResiduallyTrivialSubgroup/Main](Main.lean) → [Perturbation/OpenSubgroup](../../RankInduction/PotentialDiagonalizability/Perturbation/OpenSubgroup.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `σB_coef`
 
-~~~lean
-theorem main (B : ArtinAllFieldsProofs.PotentialDiagonalisability.Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E)
-~~~
+In this directory, [ResiduallyTrivialSubgroup.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \Gamma \thinspace p )$
+
+- $( a : A )$
+
+The conclusion is
+
+$$
+( m \sigma \thinspace A \thinspace g ) . B \thinspace ( ( ( \mathsf{rB} \thinspace p \thinspace A ) . \mathsf{comp} \thinspace ( \mathsf{aR} \thinspace p \thinspace A ) ) \thinspace a ) = ( ( \mathsf{rB} \thinspace p \thinspace A ) . \mathsf{comp} \thinspace ( \mathsf{aR} \thinspace p \thinspace A ) ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σB_coef
+    (g : Γ p)
+    (a : A) :
+    (mσ A g).B (((rB p A).comp (aR p A)) a) = ((rB p A).comp (aR p A)) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["ResiduallyTrivial<br/>Subgroup.Main"]
+    m2["OpenSubgroup"]
+    m3["Twist"]
+    m4["Perturbation.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [ResiduallyTrivialSubgroup.Main](Main.lean) · [Perturbation.OpenSubgroup](../../RankInduction/PotentialDiagonalizability/Perturbation/OpenSubgroup.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) · [Perturbation.Main](../../RankInduction/PotentialDiagonalizability/Perturbation/Main.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [ResiduallyTrivialSubgroup/Main](Main.lean) → [Perturbation/OpenSubgroup](../../RankInduction/PotentialDiagonalizability/Perturbation/OpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

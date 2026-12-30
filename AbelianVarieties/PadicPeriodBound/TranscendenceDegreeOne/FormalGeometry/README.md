@@ -16,17 +16,45 @@ One exit from this directory is [NodeJets/Main](NodeJets/Main.lean), imported by
 
 [NodeJets/Main](NodeJets/Main.lean) → [LegendreFamily/LevelThree](../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NodeJets/Main.lean](NodeJets/Main.lean#L11) at line 11
+## Statement of `res`
 
-~~~lean
-theorem nodeJetsMainStatement_holds : NodeJetsMainStatement := ⟨series_vanishing_holds, hurwitz_series_holds, node_values_holds, node_moves_holds, invariant_sheet_idempotents_of_node node_values_holds, …
-~~~
+In this subtree, [NodeJets.IntegralJets](NodeJets/IntegralJets.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NodeJets/HurwitzSeries.lean](NodeJets/HurwitzSeries.lean#L118) at line 118
+- $( x : v . k )$
 
-~~~lean
-theorem hurwitz_series_holds : NodeJetsHurwitzStatement := fun n M N z => by
-~~~
+The conclusion is
+
+$$
+\exists a : \mathbb{Z} , x = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res
+    (x : v.k) :
+    ∃ a : ℤ, x = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusSurjective"]
+    m1["IntegralJets"]
+    m2["NodeJets"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NodeJets.FrobeniusSurjective](NodeJets/FrobeniusSurjective.lean) · [NodeJets.IntegralJets](NodeJets/IntegralJets.lean) · [PeriodBound.NodeJets](../Statements/PeriodBound/NodeJets.lean) · [NodeJets.Main](NodeJets/Main.lean)
 
 ## Subdirectories
 
@@ -55,5 +83,3 @@ theorem hurwitz_series_holds : NodeJetsHurwitzStatement := fun n M N z => by
 | --- | ---: | --- |
 | Families | 8 | [NodeJets/HurwitzSeries](NodeJets/HurwitzSeries.lean) → [BranchTransfer/BranchJets](../Families/BranchTransfer/BranchJets.lean) |
 | Assembly | 1 | [NodeJets/Main](NodeJets/Main.lean) → [LegendreFamily/LevelThree](../Assembly/LegendreFamily/LevelThree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

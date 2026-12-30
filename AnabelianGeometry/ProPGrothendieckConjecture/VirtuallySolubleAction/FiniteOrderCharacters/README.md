@@ -16,17 +16,43 @@ One exit from this directory is [KernelDomain](KernelDomain.lean), imported by [
 
 [FiniteOrderCharacters/KernelDomain](KernelDomain.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelDomain.lean](KernelDomain.lean#L194) at line 194
+## Statement of `hfD_uniq`
 
-~~~lean
-theorem mk_holds : FiniteOrderZerosOnWalls := by
-~~~
+In this directory, [FiniteOrderCharacters.HilbertFunctionDifferences](HilbertFunctionDifferences.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassUpToUnit.lean](ClassUpToUnit.lean#L162) at line 162
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem classUpToUnit_holds : DescentAlongLayers := by
-~~~
+The conclusion is
+
+$$
+\forall \lbrace f : \mathbb{N} \to \mathbb{Z} \rbrace \thinspace \lbrace a \thinspace b : \mathbb{Z} \rbrace , \mathsf{hfD} \thinspace r \thinspace f \thinspace a \to \mathsf{hfD} \thinspace r \thinspace f \thinspace b \to a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hfD_uniq
+    (r : ℕ) :
+    ∀ {f : ℕ → ℤ} {a b : ℤ}, hfD r f a → hfD r f b → a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertFunction<br/>Differences"]
+    m1["HilbertFunctionRank"]
+    m2["Part01"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FiniteOrderCharacters.HilbertFunctionDifferences](HilbertFunctionDifferences.lean) · [FiniteOrderCharacters.HilbertFunctionRank](HilbertFunctionRank.lean) · [FiniteOrderCharacters.Part01](Part01.lean)
 
 ## Files here
 
@@ -69,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 4 | [FiniteOrderCharacters/KernelDomain](KernelDomain.lean) → [LemmasPart11/Part06](../../LemmasTwo/SectionTwo/LemmasPart11/Part06.lean) |
 | TriangularCocycles | 4 | [FiniteOrderCharacters/KernelDomain](KernelDomain.lean) → [TriangularCocycles/Main](../TriangularCocycles/Main.lean) |
 | GroupAlgebraFiltration | 1 | [FiniteOrderCharacters/ClassUpToUnit](ClassUpToUnit.lean) → [GroupAlgebraFiltration/Main](../GroupAlgebraFiltration/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

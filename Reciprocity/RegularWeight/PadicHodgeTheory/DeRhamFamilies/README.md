@@ -16,17 +16,56 @@ One exit from this directory is [HodgeTateOperations](HodgeTateOperations.lean),
 
 [DeRhamFamilies/HodgeTateOperations](HodgeTateOperations.lean) → [TateSen/SuccessiveApproximation](../TateSen/SuccessiveApproximation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HodgeTateOperations.lean](HodgeTateOperations.lean#L1440) at line 1440
+## Statement of `ex_bound`
 
-~~~lean
-theorem charpoly_neg_eq_comp_neg_X {R : Type} [CommRing R] (A : Matrix (Fin n) (Fin n) R) :
-~~~
+In this directory, [DeRhamFamilies.NormalisedTraces](NormalisedTraces.lean#L750) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientDescent.lean](CoefficientDescent.lean#L1080) at line 1080
+- $\lbrace \Lambda : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem clA (p : ℕ) [Fact p.Prime] : NormalisedTracesExist p → TateSenCoordinatewise p → DecompletionOverAdicThickening p → SenDerivativeAtOne p → EvP p → EigenbasisCriterionAtPoint p → FamilyRingsAndPo…
-~~~
+- $[ \mathsf{NormedCommRing} \thinspace \Lambda ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \Theta : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \Lambda )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , 0 \lt T \land \mathsf{EntriesNormLe}_{3} \thinspace T \thinspace \Theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_bound
+    {Λ : Type}
+    [NormedCommRing Λ]
+    {n : ℕ}
+    (Θ : Matrix (Fin n) (Fin n) Λ) :
+    ∃ T : ℝ, 0 < T ∧ EntriesNormLe₃ T Θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResiduesAndInertia"]
+    m1["NormalisedTraces"]
+    m2["SuccessiveApproximation"]
+    m3["IwahoriEigenvectors"]
+    m4["SplittingModule"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TateSen.ResiduesAndInertia](../TateSen/ResiduesAndInertia.lean) · [DeRhamFamilies.NormalisedTraces](NormalisedTraces.lean) · [TateSen.SuccessiveApproximation](../TateSen/SuccessiveApproximation.lean) · [DefiniteUnitary.IwahoriEigenvectors](../../AutomorphicForms/DefiniteUnitary/IwahoriEigenvectors.lean) · [DeRhamClasses.SplittingModule](../DeRhamClasses/SplittingModule.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 4 | [DeRhamFamilies/HodgeTateOperations](HodgeTateOperations.lean) → [GaloisDeformations/RefinedLimitFlag](../../Families/GaloisDeformations/RefinedLimitFlag.lean) |
 | GaloisRepresentations | 4 | [DeRhamFamilies/HodgeTateOperations](HodgeTateOperations.lean) → [LocalData/CrystallineCharacters](../../GaloisRepresentations/LocalData/CrystallineCharacters.lean) |
 | RefinedPoints | 3 | [DeRhamFamilies/HodgeTateOperations](HodgeTateOperations.lean) → [RefinedPoints/ContinuousFamilies](../RefinedPoints/ContinuousFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

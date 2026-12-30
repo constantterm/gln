@@ -16,17 +16,45 @@ One exit from this directory is [ExactLimit](ExactLimit.lean), imported by [Poin
 
 [Charges/ExactLimit](ExactLimit.lean) → [HardSubspaces/FlagsAndThetaCode](../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactLimit.lean](ExactLimit.lean#L71) at line 71
+## Statement of `beyond_le`
 
-~~~lean
-theorem exists_cubes (Λ : ModelUltralimit 𝒰 L c L') (swaps : ∀ m, (Neutral : Class (L m)).HasSwaps) {C : ℝ}
-~~~
+In this directory, [Charges.GradingAlongMesh](GradingAlongMesh.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatingSubspaces/FirstConditioning.lean](SeparatingSubspaces/FirstConditioning.lean#L45) at line 45
+- $( a )$
 
-~~~lean
-theorem exists_transfer_bits (M : LargeMatrices F L) {C} (Q : ∀ T : Finset Site, Cube L T C) : ∃ (L' : Lin) (_ : World L'),
-~~~
+The conclusion is
+
+$$
+\mathsf{beyond} \thinspace ( V \thinspace y ) \thinspace ( V \thinspace z ) \thinspace a \le \mathsf{beyond} \thinspace y \thinspace z \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem beyond_le
+    (a) :
+    beyond (V y) (V z) a ≤ beyond y z a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tails"]
+    m1["GradingAlongMesh"]
+    m2["Centre"]
+    m3["CentredLimit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Charges.Tails](Tails.lean) · [Charges.GradingAlongMesh](GradingAlongMesh.lean) · [Charges.Centre](Centre.lean) · [Gaussian.CentredLimit](../../../Ramanujan/Gaussian/CentredLimit.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Charges/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
 | Ramanujan | 1 | [Charges/GradingAlongMesh](GradingAlongMesh.lean) → [Gaussian/CentredLimit](../../../Ramanujan/Gaussian/CentredLimit.lean) |
 | SeparatingFlags | 1 | [Charges/FaceEmbedding](FaceEmbedding.lean) → [Lists/GradedIdentification](../SeparatingFlags/Lists/GradedIdentification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

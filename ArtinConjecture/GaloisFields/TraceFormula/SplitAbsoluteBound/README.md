@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitAbsoluteBound/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `down`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xS1absU3_holds : ArtinGalois.EllipticWhittakerLocal.SplitWeightedAbsConvergentOfSupport := by
-~~~
+In this directory, [SplitAbsoluteBound.Cone](Cone.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L29) at line 29
+- $\lbrace r^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main (hWG : WGaugeUSt) (hHB : HaarBallSt) (hSupp : SplitOrbitalIntegrandSupport (F := F) (k := k)) :
-~~~
+- $( \mu : \mathsf{Fin} \thinspace ( r^{\prime} + 1 ) \to \mathbb{Z} )$
+
+- $( c : \mathbb{N} )$
+
+- $( h : \forall i \thinspace j : \mathsf{Fin} \thinspace ( r^{\prime} + 1 ) , j . \mathsf{val} = i . \mathsf{val} + 1 \to \mu \thinspace j - c \le \mu \thinspace i )$
+
+The conclusion is
+
+$$
+\forall d : \mathbb{N} , \forall i : \mathsf{Fin} \thinspace ( r^{\prime} + 1 ) , i . \mathsf{val} + d = r^{\prime} \to \mu \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace r^{\prime} ) - c \cdot d \le \mu \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down
+    {r' : ℕ}
+    (μ : Fin (r' + 1) → ℤ)
+    (c : ℕ)
+    (h : ∀ i j : Fin (r' + 1), j.val = i.val + 1 → μ j - c ≤ μ i) :
+    ∀ d : ℕ, ∀ i : Fin (r' + 1), i.val + d = r' → μ (Fin.last r') - c * d ≤ μ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["RealBounds"]
+    m2["PointwiseBound"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SplitAbsoluteBound.Cone](Cone.lean) · [SplitAbsoluteBound.RealBounds](RealBounds.lean) · [SplitAbsoluteBound.PointwiseBound](PointwiseBound.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitAbsoluteBound/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [LevelSets](LevelSets.lean), imported by [Crossi
 
 [Diagonal/LevelSets](LevelSets.lean) → [Vectors/LabelOverlap](../Vectors/LabelOverlap.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelSets.lean](LevelSets.lean#L67) at line 67
+## Statement of `Fine.small`
 
-~~~lean
-theorem IsForm.twin (f : IsForm a φ) (t : HasTrace P b φ) (z w) (h : Twin P z w) : Cover.Points.flip w ∈ labels P φ j s → Cover.Points.flip z ∈ labels P φ j s := by
-~~~
+In this directory, [Diagonal.EdgeLattice](EdgeLattice.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace j \rbrace$
 
-~~~lean
-def IsRatio (ε : ℝ) (p q : Y.Pt → Bop K) : Prop :=
-~~~
+- $( f : \mathsf{Fine} \thinspace n \thinspace H \thinspace j \thinspace t \thinspace \delta \thinspace \eta )$
+
+The conclusion is
+
+$$
+t \cdot t / ( 2 \cdot j ) \le t \cdot t \land t \cdot t \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fine.small
+    {j}
+    (f : Fine n H j t δ η) :
+    t * t / (2 * j) ≤ t * t ∧ t * t ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EdgeBases"]
+    m1["EdgeLattice"]
+    m2["ThinEdgeNumber"]
+    m3["TwoEdgeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Diagonal.EdgeBases](EdgeBases.lean) · [Diagonal.EdgeLattice](EdgeLattice.lean) · [Diagonal.ThinEdgeNumber](ThinEdgeNumber.lean) · [Diagonal.TwoEdgeParameters](TwoEdgeParameters.lean)
 
 ## Files here
 
@@ -90,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vectors | 8 | [Diagonal/Defs](Defs.lean) → [Vectors/GaussListTranslation](../Vectors/GaussListTranslation.lean) |
 | Canonical | 2 | [Diagonal/LevelSets](LevelSets.lean) → [LimitComparison/Defs](../../Canonical/LimitComparison/Defs.lean) |
 | FilledFibre | 1 | [Diagonal/LevelSets](LevelSets.lean) → [AnnulusComparison/AnnulusPartition](../../FilledFibre/AnnulusComparison/AnnulusPartition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

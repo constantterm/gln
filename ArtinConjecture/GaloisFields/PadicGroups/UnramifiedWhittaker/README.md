@@ -16,17 +16,56 @@ One exit from this directory is [SphericalNonvanishing](SphericalNonvanishing.le
 
 [UnramifiedWhittaker/SphericalNonvanishing](SphericalNonvanishing.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalNonvanishing.lean](SphericalNonvanishing.lean#L5) at line 5
+## Statement of `inv_apply_eq_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SphericalVectorExistence.sphAtEx_holds : ArtinGalois.AutomorphicHeckeAnalysis.SphericalVectorExistence.SphAtEx := by
-~~~
+In this directory, [UnramifiedWhittaker.SphericalTranslate](SphericalTranslate.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateParameters.lean](ConjugateParameters.lean#L52) at line 52
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem symMeas_conj {Ω : Type} [MeasurableSpace Ω] {N : ℕ} (e : Ω → Fin N → ℂ) (he : SymMeas e) :
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace K ]$
+
+- $( \psi : \mathsf{AddChar} \thinspace K \thinspace \mathsf{Circle} )$
+
+- $( y : K )$
+
+The conclusion is
+
+$$
+( \psi^{-1} ) \thinspace y = 1 \leftrightarrow \psi \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_apply_eq_one
+    {K : Type}
+    [AddCommGroup K]
+    (ψ : AddChar K Circle)
+    (y : K) :
+    (ψ⁻¹) y = 1 ↔ ψ y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFamily"]
+    m1["SphericalTranslate"]
+    m2["ConjugateParameters"]
+    m3["InertTestFunctions"]
+    m4["WhittakerValue"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnramifiedFamilies.LocalFamily](../../Statements/UnramifiedFamilies/LocalFamily.lean) · [UnramifiedWhittaker.SphericalTranslate](SphericalTranslate.lean) · [UnramifiedWhittaker.ConjugateParameters](ConjugateParameters.lean) · [AutomorphicFamilies.InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) · [InertTestFunctions.WhittakerValue](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/WhittakerValue.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 6 | [UnramifiedWhittaker/ConjugateParameters](ConjugateParameters.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) |
 | HeckeAlgebras | 1 | [UnramifiedWhittaker/WhittakerFunctional](WhittakerFunctional.lean) → [SphericalVectors/SatakeNonzero](../../HeckeAlgebras/SphericalVectors/SatakeNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

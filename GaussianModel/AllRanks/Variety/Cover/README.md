@@ -16,17 +16,52 @@ One exit from this directory is [Units](Units.lean), imported by [AllRanks/Varie
 
 [Cover/Units](Units.lean) → [Variety/Shtukas](../Shtukas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Units.lean](Units.lean#L198) at line 198
+## Statement of `excess_eq`
 
-~~~lean
-theorem exists_variety {Q} (p : IsPolytope Q) (big : 0 < Volume.vol (U.numbers 𝓢) Q) (s : Finset E) :
-~~~
+In this directory, [Cover.Units](Units.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L190) at line 190
+- $( x : X . \mathsf{Over} \thinspace k \thinspace \top )$
 
-~~~lean
-theorem Sizes.exists_variety [Module.Finite ℚ E] (poly : IsPolytope H) (absorbs : ∀ φ, ∃ c > 0, ∀ G : Val E, G φ ≤ c * H G) (big : 0 < Volume.vol Y H) :
-~~~
+- $( p : 0 \lt \Lambda )$
+
+The conclusion is
+
+$$
+\mathsf{Row} \thinspace k \thinspace X \thinspace S \to \mathsf{excess} \thinspace K \thinspace \Lambda \thinspace S \thinspace \varnothing = X . \mathsf{hull} \thinspace k \thinspace \Lambda / \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_eq
+    (x : X.Over k ⊤)
+    (p : 0 < Λ) :
+    Row k X S → excess K Λ S ∅ = X.hull k Λ / Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Units"]
+    m2["PolynomialGrowth"]
+    m3["VolumeGrowth"]
+    m4["Shtukas"]
+    m5["Negligible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Main](Main.lean) · [Cover.Units](Units.lean) · [CountingFunctions.PolynomialGrowth](../../CountingFunctions/PolynomialGrowth.lean) · [Volume.VolumeGrowth](../../Volume/VolumeGrowth.lean) · [Variety.Shtukas](../Shtukas.lean) · [Comparison.Negligible](../../../FormsAsCovers/FibrePowers/Comparison/Negligible.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 8 | [Cover/Sequence](Sequence.lean) → [Towers/SectionRatio](../../../FormsAsCovers/ShtukaSquare/Towers/SectionRatio.lean) |
 | Shtukas.lean | 1 | [Cover/Units](Units.lean) → [Variety/Shtukas](../Shtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

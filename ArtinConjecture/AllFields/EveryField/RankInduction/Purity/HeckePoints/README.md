@@ -16,17 +16,52 @@ One exit from this directory is [Relations](Relations.lean), imported by [RankIn
 
 [HeckePoints/Relations](Relations.lean) → [Purity/SummandLevel](../SummandLevel.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Relations.lean](Relations.lean#L91) at line 91
+## Statement of `mon_iff`
 
-~~~lean
-theorem rel₀_parts {C : Cut n} {g : C.𝕋₃ O F →+* R} {I J} (h : C.prod I J ≤ RingHom.ker g) (l : rel₀ O n S ≤ RingHom.ker (g.comp (C.in₀ _ _).toRingHom)) :
-~~~
+In this directory, [HeckePoints.HeckeData](HeckeData.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorisation.lean](Factorisation.lean#L58) at line 58
+- $[ \mathsf{Nontrivial} \thinspace \Lambda ]$
 
-~~~lean
-theorem exists_glue {C : Cut n} {g₀ : 𝕋 (OO W) F n →+* k} {oo : OO 𝔣.Λ →+* R} {f : R →+* k} (fin : oo.Finite) (ov : f.comp oo = g₀.comp 𝔣.ι) (ker : rel₀ _ n S ≤ RingHom.ker g₀)
-~~~
+- $\lbrace Q : \Lambda [ X ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsMonicOfDegree`.
+
+The conclusion is
+
+$$
+\mathsf{Mon} \thinspace n \thinspace Q \leftrightarrow Q . \mathbf{N1} \thinspace ( n + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_iff
+    [Nontrivial Λ]
+    {Q : Λ[X]} :
+    Mon n Q ↔ Q.IsMonicOfDegree (n + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSubalgebra"]
+    m1["HeckeData"]
+    m2["MultiplicityDefs"]
+    m3["FramePolydisc"]
+    m4["Factorisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaCoefficients.FiniteSubalgebra](../../ThetaCoefficients/FiniteSubalgebra.lean) · [HeckePoints.HeckeData](HeckeData.lean) · [PatchedComplexes.MultiplicityDefs](../../../PatchedComplexes/MultiplicityDefs.lean) · [Complexes.FramePolydisc](../../Complexes/FramePolydisc.lean) · [HeckePoints.Factorisation](Factorisation.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SimplePrimes | 2 | [HeckePoints/Factorisation](Factorisation.lean) → [SimplePrimes/IntegralPoint](../SimplePrimes/IntegralPoint.lean) |
 | FaceLemmas | 1 | [HeckePoints/Factorisation](Factorisation.lean) → [FaceLemmas/HeckeFactorisation](../FaceLemmas/HeckeFactorisation.lean) |
 | SummandLevel.lean | 1 | [HeckePoints/Relations](Relations.lean) → [Purity/SummandLevel](../SummandLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

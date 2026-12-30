@@ -16,17 +16,49 @@ One exit from this directory is [Continuation](Continuation.lean), imported by [
 
 [PatchedHomology/Continuation](Continuation.lean) → [TrivialZeros/OrdinaryZero](../../../Automorphy/TrivialZeros/OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Continuation.lean](Continuation.lean#L120) at line 120
+## Statement of `mk_eq`
 
-~~~lean
-theorem continues_map (hb : P.big ≤ b) (h : 𝒯.Continues F P.s b (P.hiIn A) ω Θ x f) {A' : Type} [CommRing A'] [IsCNL A'] [PComplete p A'] [Algebra (Z2 p) A']
-~~~
+In this directory, [PatchedHomology.EndomorphismAction](EndomorphismAction.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisWeilCharacters.lean](GaloisWeilCharacters.lean#L97) at line 97
+- $\lbrace f \thinspace g \rbrace$
 
-~~~lean
-theorem isUnr_of_hasWts {dual h} (wt : HasCrystallineWeights 𝔣 g v dual h) (i) :
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace Q \thinspace f = \mathsf{mk} \thinspace Q \thinspace g \leftrightarrow f . 1 - g . 1 \in Q . \mathsf{lo}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq
+    {f g} :
+    mk Q f = mk Q g ↔ f.1 - g.1 ∈ Q.lo
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["EndomorphismAction"]
+    m2["Extension"]
+    m3["DominantCoefficients"]
+    m4["FormsOfPoints"]
+    m5["PieceMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestComplex.Existence](../../TestComplex/Existence.lean) · [PatchedHomology.EndomorphismAction](EndomorphismAction.lean) · [LinearForm.Extension](../../LinearForm/Extension.lean) · [CriticalModule.DominantCoefficients](../../CriticalModule/DominantCoefficients.lean) · [PatchedHomology.FormsOfPoints](FormsOfPoints.lean) · [PatchedHomology.PieceMaps](PieceMaps.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedChains | 3 | [PatchedHomology/TrivialZeros](TrivialZeros.lean) → [BoundedChains/WildIdeles](../BoundedChains/WildIdeles.lean) |
 | Companions | 2 | [PatchedHomology/GaloisWeilCharacters](GaloisWeilCharacters.lean) → [ParallelLocusPoints/GaloisRepresentation](../../../Companions/ParallelLocusPoints/GaloisRepresentation.lean) |
 | Continuation | 1 | [PatchedHomology/PointCases](PointCases.lean) → [Continuation/Main](../../Continuation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,57 @@ One exit from this directory is [CoprimePart](CoprimePart.lean), imported by [LF
 
 [Powers/CoprimePart](CoprimePart.lean) → [BrauerInduction/LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoprimePart.lean](CoprimePart.lean#L162) at line 162
+## Statement of `mem_act`
 
-~~~lean
-theorem pow_fix (m : ℕ) {k : Type} [Monoid k] (c : k) (hc : c ^ m = 1) (n : ℕ) (hn : n ≡ 1 [MOD m]) :
-~~~
+In this directory, [Powers.CoprimePart](CoprimePart.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{HE} . \mathsf{act} \thinspace \sigma \thinspace w \leftrightarrow \sigma^{-1} \thinspace a \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act
+    (σ : HE.GK K)
+    (w : ValuationSubring (HE.Cl K))
+    (a : HE.Cl K) :
+    a ∈ HE.act σ w ↔ σ⁻¹ a ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroupCompact"]
+    m1["CoprimePart"]
+    m2["ConstantCount"]
+    m3["Defs"]
+    m4["LocalFrobenius"]
+    m5["ResiduePowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [Powers.CoprimePart](CoprimePart.lean) · [FrobeniusElements.ConstantCount](../../Valuations/FrobeniusElements/ConstantCount.lean) · [AffineCurves.Defs](../../Curves/AffineCurves/Defs.lean) · [BrauerInduction.LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) · [FrobeniusElements.ResiduePowers](../../FieldTheory/FrobeniusElements/ResiduePowers.lean)
 
 ## Files here
 
@@ -48,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 2 | [Powers/CoprimePart](CoprimePart.lean) → [BrauerInduction/LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) |
 | FieldTheory | 1 | [Powers/CoprimePart](CoprimePart.lean) → [FrobeniusElements/ResiduePowers](../../FieldTheory/FrobeniusElements/ResiduePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

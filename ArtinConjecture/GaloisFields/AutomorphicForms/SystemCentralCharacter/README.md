@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SystemCentralCharacter/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_phi_ne`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.centralCharacterOfLocalLaws_holds : ArtinGalois.ConditionalImplications.CentralCharacterOfLocalLaws := by
-~~~
+In this directory, [SystemCentralCharacter.FiniteInfiniteSplitting](FiniteInfiniteSplitting.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantOne.lean](DeterminantOne.lean#L70) at line 70
+- $( f : \mathbf{N1} . \mathsf{Form} \thinspace k )$
 
-~~~lean
-theorem grpDet : GrpDet := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists g , f . \varphi \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_phi_ne
+    (f : RamanujanSelberg.Form k) :
+    ∃ g, f.φ g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FiniteInfiniteSplitting"]
+    m2["Main"]
+    m3["Hilbert90"]
+    m4["AdelicConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SystemCentralCharacter.Statement](Statement.lean) · [SystemCentralCharacter.FiniteInfiniteSplitting](FiniteInfiniteSplitting.lean) · [Conjugation.Main](../../Adeles/Conjugation/Main.lean) · [SystemCentralCharacter.Hilbert90](Hilbert90.lean) · [SystemCentralCharacter.AdelicConjugation](AdelicConjugation.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalComponents | 1 | [SystemCentralCharacter/IntegralComponents](IntegralComponents.lean) → [LocalComponents/Distinction](../LocalComponents/Distinction.lean) |
 | SolubleLayers | 1 | [SystemCentralCharacter/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 1 | [SystemCentralCharacter/ArchimedeanFactor](ArchimedeanFactor.lean) → [TranslationKernel/Components](../../TraceFormula/TranslationKernel/Components.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

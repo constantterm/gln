@@ -16,17 +16,49 @@ One exit from this directory is [QuadraticCharacter](QuadraticCharacter.lean), i
 
 [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticCharacter.lean](QuadraticCharacter.lean#L164) at line 164
+## Statement of `unram_fix`
 
-~~~lean
-theorem exs (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X : TotallyRealFunctoriality.X2) : ExS := by
-~~~
+In this directory, [RealJInvariant.WeierstrassTwists](WeierstrassTwists.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticTwist.lean](QuadraticTwist.lean#L365) at line 365
+- $( y : \mathsf{Qb} )$
 
-~~~lean
-theorem tw2 : QuadraticTwistAlmostAllPlaces := fun K _ => ⟨QuadraticTwistPoints.goodM_variableChange_smul_iff K, QuadraticTwistPoints.goodM_quadratic_twist K⟩
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Finset} \thinspace \mathbb{N} , \forall P : \mathsf{Ideal} \thinspace \mathsf{Zb} , P . \mathsf{IsMaximal} \to \mathsf{Off} \thinspace B \thinspace P \to \forall g \in \mathsf{Ine} \thinspace P , g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unram_fix
+    (y : Qb) :
+    ∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → ∀ g ∈ Ine P, g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodModelTransport"]
+    m1["WeierstrassTwists"]
+    m2["StatementComparison"]
+    m3["TwistAndSplitting"]
+    m4["Modularity"]
+    m5["CompletelySplitPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealModularity.GoodModelTransport](../TotallyRealModularity/GoodModelTransport.lean) · [RealJInvariant.WeierstrassTwists](WeierstrassTwists.lean) · [TotallyRealModularity.StatementComparison](../TotallyRealModularity/StatementComparison.lean) · [TotallyRealModularity.TwistAndSplitting](../TotallyRealModularity/TwistAndSplitting.lean) · [RealJInvariant.Modularity](Modularity.lean) · [Oldforms.CompletelySplitPlaces](../../../../ArtinConjecture/GaloisFields/Families/Oldforms/CompletelySplitPlaces.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularityOverCMFields | 4 | [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) → [ModularityOverCMFields/SphericalCriterion](../ModularityOverCMFields/SphericalCriterion.lean) |
 | Reciprocity | 4 | [RealJInvariant/QuadraticCharacter](QuadraticCharacter.lean) → [BaseChange/SignCharacters](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/SignCharacters.lean) |
 | TotallyRealModularity | 4 | [RealJInvariant/AutomorphicInduction](AutomorphicInduction.lean) → [TotallyRealModularity/Assembly](../TotallyRealModularity/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

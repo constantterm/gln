@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/KatzT
 
 [Kronecker/Main](Main.lean) → [KatzTheorems/RationalEigenvalues](../RationalEigenvalues.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `Fixed.rat`
 
-~~~lean
-theorem kronecker {a : ℕ → K} (ha : ∀ n, IsAlgebraic ℤ (a n)) {P : K[X]} (hP : P ≠ 0)
-~~~
+In this directory, [Kronecker.Discriminant](Discriminant.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Discriminant.lean](Discriminant.lean#L142) at line 142
+- $[ \mathsf{CharZero} \thinspace K ]$
 
-~~~lean
-theorem Fixed.rat [CharZero K] (h : Fixed x) (hx : IsAlgebraic ℤ x) : ∃ q : ℚ, x = q := by
-~~~
+- $( h : \mathsf{Fixed} \thinspace x )$
+
+- $( \mathsf{hx} : \mathsf{IsAlgebraic} \thinspace \mathbb{Z} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , x = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fixed.rat
+    [CharZero K]
+    (h : Fixed x)
+    (hx : IsAlgebraic ℤ x) :
+    ∃ q : ℚ, x = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingSequences"]
+    m1["Discriminant"]
+    m2["Mertens"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kronecker.VanishingSequences](VanishingSequences.lean) · [Kronecker.Discriminant](Discriminant.lean) · [RiemannZeta.Mertens](../../../GaussianModel/Foundations/Zeros/RiemannZeta/Mertens.lean) · [Kronecker.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RationalEigenvalues.lean | 1 | [Kronecker/Main](Main.lean) → [KatzTheorems/RationalEigenvalues](../RationalEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Inequalities](Inequalities.lean), imported by [
 
 [ValuedLattices/Inequalities](Inequalities.lean) → [Filtrations/Finite](../Filtrations/Finite.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inequalities.lean](Inequalities.lean#L74) at line 74
+## Statement of `exists_short_lim`
 
-~~~lean
-theorem eq_top_of_le_val {a : L} (h : mass L ≤ val a) : a = ⊤ := ValLat.eq_of_le_of_val_le le_top h
-~~~
+In this directory, [ValuedLattices.MonotoneExtension](MonotoneExtension.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L53) at line 53
+- $( a : L )$
 
-~~~lean
-theorem exists_extend : ∃ f : L → L', (∀ a a', P a a' → f a = a') ∧ (∀ a, val (f a) = val a) ∧
-~~~
+The conclusion is
+
+$$
+\exists c : L^{\prime} , \forall x \thinspace x^{\prime} , P \thinspace x \thinspace x^{\prime} \to \mathsf{d1} \thinspace c \thinspace x^{\prime} \le \mathsf{d1} \thinspace a \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_short_lim
+    (a : L) :
+    ∃ c : L', ∀ x x', P x x' → d1 c x' ≤ d1 a x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedLattices.Extension"]
+    m1["MonotoneExtension"]
+    m2["CurveGraded<br/>Fiber.Extension"]
+    m3["Laws"]
+    m4["DenseCorrespondence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ValuedLattices.Extension](Extension.lean) · [ValuedLattices.MonotoneExtension](MonotoneExtension.lean) · [CurveGradedFiber.Extension](../../HarderNarasimhan/CurveGradedFiber/Extension.lean) · [CurveGradedFiber.Laws](../../HarderNarasimhan/CurveGradedFiber/Laws.lean) · [ScalarExtension.DenseCorrespondence](../../HadamardValuedLattices/ScalarExtension/DenseCorrespondence.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 3 | [ValuedLattices/Extension](Extension.lean) → [Bars/PureLattice](../../Places/Bars/PureLattice.lean) |
 | JetTheory | 2 | [ValuedLattices/Extension](Extension.lean) → [MinimalDegeneration/Existence](../../JetTheory/Bands/MinimalDegeneration/Existence.lean) |
 | Chains | 1 | [ValuedLattices/Inequalities](Inequalities.lean) → [Chains/Lattice](../Chains/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

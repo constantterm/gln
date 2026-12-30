@@ -16,17 +16,45 @@ One exit from this directory is [FakeEllipticCanonicalPolarization](FakeElliptic
 
 [CerednikDrinfeld/FakeEllipticCanonicalPolarization](FakeEllipticCanonicalPolarization.lean) → [LineBundles/JacobianVeryAmpleOfGeometricFibres](../../Theorems/AbelianVarieties/LineBundles/JacobianVeryAmpleOfGeometricFibres.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FakeEllipticCanonicalPolarization.lean](FakeEllipticCanonicalPolarization.lean#L15) at line 15
+## Statement of `tree_adj_iff`
 
-~~~lean
-def CerednikDrinfeld.QM.IsCanonicalPolData
-~~~
+In this directory, [CerednikDrinfeld.BruhatTitsTree](BruhatTitsTree.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FakeEllipticModuli.lean](FakeEllipticModuli.lean#L33) at line 33
+- $( x \thinspace y : \mathsf{Vertex} \thinspace R \thinspace K )$
 
-~~~lean
-@[simp] theorem mapPt_coe {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-~~~
+The conclusion is
+
+$$
+( \mathsf{tree} \thinspace R \thinspace K ) . \mathsf{Adj} \thinspace x \thinspace y \leftrightarrow x \ne y \land ( \mathsf{VertRel} \thinspace R \thinspace K \thinspace x \thinspace y \lor \mathsf{VertRel} \thinspace R \thinspace K \thinspace y \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tree_adj_iff
+    (x y : Vertex R K) :
+    (tree R K).Adj x y ↔ x ≠ y ∧ (VertRel R K x y ∨ VertRel R K y x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MumfordPeriod"]
+    m1["BruhatTitsTree"]
+    m2["LatticeTreeOrbital"]
+    m3["FormalUpper<br/>HalfPlaneCharts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CerednikDrinfeld.MumfordPeriod](MumfordPeriod.lean) · [CerednikDrinfeld.BruhatTitsTree](BruhatTitsTree.lean) · [LocalHecke.LatticeTreeOrbital](../LocalHecke/LatticeTreeOrbital.lean) · [CerednikDrinfeld.FormalUpperHalfPlaneCharts](FormalUpperHalfPlaneCharts.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 35 | [CerednikDrinfeld/FakeEllipticCanonicalPolarization](FakeEllipticCanonicalPolarization.lean) → [LineBundles/JacobianVeryAmpleOfGeometricFibres](../../Theorems/AbelianVarieties/LineBundles/JacobianVeryAmpleOfGeometricFibres.lean) |
 | AbelianSchemes | 1 | [CerednikDrinfeld/SchemeNilpotentPoints](SchemeNilpotentPoints.lean) → [AbelianSchemes/FormalGroupAlongSection](../AbelianSchemes/FormalGroupAlongSection.lean) |
 | Functoriality | 1 | [CerednikDrinfeld/FakeEllipticModuli](FakeEllipticModuli.lean) → [UnitaryShimura/ThetaFunctions](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ThetaFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

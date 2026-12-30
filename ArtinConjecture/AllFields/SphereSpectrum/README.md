@@ -16,17 +16,47 @@ One exit from this directory is [PatchedLimit/Main](PatchedLimit/Main.lean), imp
 
 [PatchedLimit/Main](PatchedLimit/Main.lean) → [Assembly/PatchedChains](../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PatchedLimit/Main.lean](PatchedLimit/Main.lean#L54) at line 54
+## Statement of `Cyc.exists_nat`
 
-~~~lean
-theorem _root_.ArtinAllFields.Pat.KroneckerClassFamily.Std.hasLadders {W : Type} [CommRing W] [Algebra ℤ_[p] W] [IsCoef p W] {κ : ArtinAllFields.Pat.KroneckerClassFamily E W} (std : κ.Std) :
-~~~
+In this directory, [SphereSpectrum.FiniteLevelPoints](FiniteLevelPoints.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Towers.lean](Towers.lean#L21) at line 21
+- $( \sigma : \mathsf{Cyc} \thinspace p \thinspace k )$
 
-~~~lean
-theorem _root_.ArtinAllFields.GaloisLifts.HasLadders.hasTowers {Pa : CyclicPatchedModules.Patched E O} (lad : GaloisLifts.HasLadders Pa) (H : Pa.Imports) : HasTowers Pa := by
-~~~
+The conclusion is
+
+$$
+\exists j : \mathbb{N} , ( \mathsf{ofAdd} \thinspace j : \mathsf{Cyc} \thinspace p \thinspace k ) = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cyc.exists_nat
+    (σ : Cyc p k) :
+    ∃ j : ℕ, (ofAdd j : Cyc p k) = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StageDefs"]
+    m1["FiniteLevelPoints"]
+    m2["Defs"]
+    m3["FiniteToriDefs"]
+    m4["ChainDiagram"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SphereSpectrum.StageDefs](StageDefs.lean) · [SphereSpectrum.FiniteLevelPoints](FiniteLevelPoints.lean) · [CyclicTower.Defs](../GammaSpaces/CyclicTower/Defs.lean) · [PatchedLimit.FiniteToriDefs](PatchedLimit/FiniteToriDefs.lean) · [SphereSpectrum.ChainDiagram](ChainDiagram.lean)
 
 ## Subdirectories
 
@@ -96,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 2 | [KroneckerKernel/AdelicCoordinates](BrauerQuotient/KroneckerKernel/AdelicCoordinates.lean) → [Conjugation/KernelClass](../Complexes/OrdinaryChains/Conjugation/KernelClass.lean) |
 | Lifts | 2 | [PatchedLimit/WeightTwistDefs](PatchedLimit/WeightTwistDefs.lean) → [Lifts/WordSequenceDefs](../Lifts/WordSequenceDefs.lean) |
 | PatchedComplexes | 1 | [SphereSpectrum/Join](Join.lean) → [PatchedChains/Assembly](../PatchedComplexes/PatchedChains/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

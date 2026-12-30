@@ -16,17 +16,55 @@ One exit from this directory is [ActionOnEigenvalues](ActionOnEigenvalues.lean),
 
 [Pairs/ActionOnEigenvalues](ActionOnEigenvalues.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionOnEigenvalues.lean](ActionOnEigenvalues.lean#L148) at line 148
+## Statement of `ps_N_mul_atEveryPrime`
 
-~~~lean
-theorem ps_D_ex_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hP : TransportsAndPairsExistAtEveryPrime p) (Q : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p] → Prop)
-~~~
+In this directory, [Pairs.ActionOnEigenvalues](ActionOnEigenvalues.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedInvariants.lean](TwistedInvariants.lean#L52) at line 52
+- $\lbrace v \thinspace v^{\prime} : X . F \rbrace$
 
-~~~lean
-theorem ps_uniq_atEveryPrime {N N' : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]} (l : Fin (M.d + 1))
-~~~
+- $( \mathsf{hv} : v \in W )$
+
+- $( \mathsf{hv}^{\prime} : v^{\prime} \in W )$
+
+The conclusion is
+
+$$
+D . N \thinspace ( v \cdot v^{\prime} ) = D . N \thinspace v \cdot D . N \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_N_mul_atEveryPrime
+    {v v' : X.F}
+    (hv : v ∈ W)
+    (hv' : v' ∈ W) :
+    D.N (v * v') = D.N v * D.N v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycle"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.Pairs.ActionOnEigenvalues"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.Pairs.ActionOnEigenvalues"]
+    m3["StabiliserIndex"]
+    m4["Main"]
+    m5["Notation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pairs.Cocycle](Cocycle.lean) · [Pairs.ActionOnEigenvalues](ActionOnEigenvalues.lean) · [Pairs.ActionOnEigenvalues](../../../../AbsoluteGrothendieckConjecture/VisiblePoints/Pairs/ActionOnEigenvalues.lean) · [EtaBound.StabiliserIndex](../../TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean) · [Pairs.Main](Main.lean) · [CrossedProducts.Notation](../../WeakMarkings/CrossedProducts/Notation.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Pairs/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) |
 | NonsplitLocalTheorem | 1 | [Pairs/ActionOnEigenvalues](ActionOnEigenvalues.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | Visibility | 1 | [Pairs/Cocycle](Cocycle.lean) → [Visibility/Commutation](../Visibility/Commutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

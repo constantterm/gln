@@ -16,11 +16,51 @@ One exit from this directory is [CyclotomicCharacter](CyclotomicCharacter.lean),
 
 [Galois/CyclotomicCharacter](CyclotomicCharacter.lean) → [Ordinary/Density](../../Shtukas/Abelian/ReferenceVariety/Ordinary/Density.lean) → … 6 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacter.lean](CyclotomicCharacter.lean#L38) at line 38
+## Statement of `res_eq_one`
 
-~~~lean
-theorem cyc_inertia {p : ℕ} (hp : p.Prime) (h2 : p ≠ ℓ) {σ : AbsoluteGaloisGroupOfRationals} (h : IsInertia p σ) : cyc ℓ σ = 1 := by
-~~~
+In a related module on the import path, [Galois.Frobenius](../../ArithmeticSquare/Galois/Frobenius.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \sigma : \mathbf{N1} \rbrace$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGaloisGroupOfRationals`.
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace K \thinspace \sigma = 1 \leftrightarrow \forall x : K , \sigma \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{Qbar} \thinspace x ) = \mathsf{algebraMap} \thinspace K \thinspace \mathsf{Qbar} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_one
+    {σ : AbsoluteGaloisGroupOfRationals} :
+    res K σ = 1 ↔ ∀ x : K, σ (algebraMap K Qbar x) = algebraMap K Qbar x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["CyclotomicCharacter"]
+    m2["ClassFunction"]
+    m3["Density"]
+    m4["Statement"]
+    m5["GaloisGroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Galois.Frobenius](../../ArithmeticSquare/Galois/Frobenius.lean) · [Galois.CyclotomicCharacter](CyclotomicCharacter.lean) · [Defs.ClassFunction](../Defs/ClassFunction.lean) · [Ordinary.Density](../../Shtukas/Abelian/ReferenceVariety/Ordinary/Density.lean) · [SquareRootCancellation.Statement](../../../SquareRootCancellation/Statement.lean) · [NumberField.GaloisGroup](../NumberField/GaloisGroup.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 1 | [Galois/CyclotomicCharacter](CyclotomicCharacter.lean) → [Ordinary/Density](../../Shtukas/Abelian/ReferenceVariety/Ordinary/Density.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

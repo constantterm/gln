@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cuts/Main
 
 [Heart/Main](Main.lean) → [Cuts/Main](../Cuts/Main.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L133) at line 133
+## Statement of `Fits.sizes`
 
-~~~lean
-theorem Pencils.exists_heart (d : ι → ℕ) {δ : ℝ} (p : 0 < δ) : ∃ D₀, ∀ b v D, D₀ ≤ D → Fits b v D → ∃ C, ∀ E₀ : Graded R.sec (3 • b),
-~~~
+In this directory, [Heart.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( f : \mathsf{Fits} \thinspace b \thinspace v \thinspace D )$
 
-~~~lean
-structure Pencils where
-~~~
+- $( k )$
+
+The conclusion is
+
+$$
+1000 \cdot D \thinspace k \le v \thinspace k \land 1000 \cdot v \thinspace k \le b \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits.sizes
+    (f : Fits b v D)
+    (k) :
+    1000 * D k ≤ v k ∧ 1000 * v k ≤ b k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complexes.Main"]
+    m1["Heart.Main"]
+    m2["Heights.Main"]
+    m3["NearlyRegularModules"]
+    m4["Cuts.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Complexes.Main](Complexes/Main.lean) · [Heart.Main](Main.lean) · [Heights.Main](Heights/Main.lean) · [Heart.NearlyRegularModules](NearlyRegularModules.lean) · [Cuts.Main](../Cuts/Main.lean)
 
 ## Subdirectories
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 2 | [Heart/Defs](Defs.lean) → [Cover/Defs](../Cover/Defs.lean) |
 | Cuts | 2 | [Heart/Main](Main.lean) → [Cuts/Main](../Cuts/Main.lean) |
 | SteinbergForms | 1 | [AbelianModel/Subquotients](Complexes/AbelianModel/Subquotients.lean) → [Amalgam/Subquotients](../../../../SteinbergForms/Lifting/Amalgam/Subquotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Statements/Defs](Statements/Defs.lean), importe
 
 [Statements/Defs](Statements/Defs.lean) → [AbelRelation/Statement](../RankOneSenTheory/AbelRelation/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/Defs.lean](Statements/Defs.lean#L104) at line 104
+## Statement of `padicAlgClAction_one`
 
-~~~lean
-structure completeAlgClosedFieldWithAction (p : ℕ) [Fact p.Prime] where
-~~~
+In this subtree, [Embedding.GaloisRestriction](GaussPointBase/Embedding/GaloisRestriction.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussPointBase/Base.lean](GaussPointBase/Base.lean#L794) at line 794
+- $( a : \mathsf{PadicAlgCl} \thinspace p )$
 
-~~~lean
-theorem gaussBaseOfModel_W4Norm (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-~~~
+Here $\mathbf{N1}$ denotes `padicAlgClAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{Cl} \thinspace \mathsf{iK} \thinspace 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicAlgClAction_one
+    (a : PadicAlgCl p) :
+    padicAlgClAction Cl iK 1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsometricEmbedding"]
+    m1["GaloisRestriction"]
+    m2["GaloisRestriction<br/>Surjective"]
+    m3["Embedding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Embedding.IsometricEmbedding](GaussPointBase/Embedding/IsometricEmbedding.lean) · [Embedding.GaloisRestriction](GaussPointBase/Embedding/GaloisRestriction.lean) · [Embedding.GaloisRestrictionSurjective](GaussPointBase/Embedding/GaloisRestrictionSurjective.lean) · [GaussPointBase.Embedding](GaussPointBase/Embedding.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ theorem gaussBaseOfModel_W4Norm (P : gaussFieldModel p d) (hT : finiteExtTotally
 | RankOneSenTheory | 7 | [Statements/Defs](Statements/Defs.lean) → [AbelRelation/Statement](../RankOneSenTheory/AbelRelation/Statement.lean) |
 | GaussFieldsAbelConverse | 6 | [GaussPointBase/Base](GaussPointBase/Base.lean) → [TwistedCohomology/TwistedEquation](../GaussFieldsAbelConverse/TwistedCohomology/TwistedEquation.lean) |
 | SenDataSplitting | 6 | [SenOperator/PinnedOperatorCommutation](SenOperator/PinnedOperatorCommutation.lean) → [EigensectionClasses/BasisMultiplicitiesAction](../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

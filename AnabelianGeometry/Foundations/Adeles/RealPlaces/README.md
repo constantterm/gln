@@ -16,17 +16,42 @@ One exit from this directory is [ExtensionExists](ExtensionExists.lean), importe
 
 [RealPlaces/ExtensionExists](ExtensionExists.lean) → [TestFunctions/WittCharacterOrthogonality](../../EtaleCohomology/TestFunctions/WittCharacterOrthogonality.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtensionExists.lean](ExtensionExists.lean#L42) at line 42
+## Statement of `ge1Ext_of`
 
-~~~lean
-theorem ge1Ext_of : ge1Ext := by
-~~~
+In this directory, [RealPlaces.ExtensionExists](ExtensionExists.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteAdeleExtension.lean](FiniteAdeleExtension.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-def realPlaceExtendsToFiniteAdeles : Prop := ∀ (l : ℕ) [Fact l.Prime] (j : Qc →+* ℂ_[l]) (F : Type) [Field F] [NumberField F],
-~~~
+$$
+\mathsf{ge1Ext}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge1Ext_of :
+    ge1Ext
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAdeleExtension"]
+    m1["ExtensionExists"]
+    m2["WittCharacter<br/>Orthogonality"]
+    m3["RankOneSystem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RealPlaces.FiniteAdeleExtension](FiniteAdeleExtension.lean) · [RealPlaces.ExtensionExists](ExtensionExists.lean) · [TestFunctions.WittCharacterOrthogonality](../../EtaleCohomology/TestFunctions/WittCharacterOrthogonality.lean) · [TestFunctions.RankOneSystem](../../EtaleCohomology/TestFunctions/RankOneSystem.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EtaleCohomology | 1 | [RealPlaces/ExtensionExists](ExtensionExists.lean) → [TestFunctions/WittCharacterOrthogonality](../../EtaleCohomology/TestFunctions/WittCharacterOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

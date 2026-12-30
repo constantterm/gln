@@ -16,17 +16,46 @@ One exit from this directory is [InfinitePlacesArtin](InfinitePlacesArtin.lean),
 
 [Theorems/InfinitePlacesArtin](InfinitePlacesArtin.lean) → [AsaiLifts/BaseChangeParameter](../../NumberFields/AutomorphicForms/AsaiLifts/BaseChangeParameter.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitePlacesArtin.lean](InfinitePlacesArtin.lean#L20) at line 20
+## Statement of `endLift`
 
-~~~lean
-theorem GeneralLinearForms.LanglandsGroupStatements.endInf : GeneralLinearForms.LanglandsGroupStatements.EndInf :=
-~~~
+In this directory, [Theorems.Lifts](Lifts.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [AllNumberFields.lean](AllNumberFields.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-theorem endAll : EndAll := by
-~~~
+$$
+\mathsf{EndLift}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem endLift :
+    EndLift
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianFieldTowers"]
+    m1["Theorems.Lifts"]
+    m2["Automorphy"]
+    m3["AllNumberFields"]
+    m4["Towers.Lifts"]
+    m5["StepStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theorems.GaussianFieldTowers](GaussianFieldTowers.lean) · [Theorems.Lifts](Lifts.lean) · [Lifts.Automorphy](../Lifts/Automorphy.lean) · [Theorems.AllNumberFields](AllNumberFields.lean) · [Towers.Lifts](../../NumberFields/AutomorphicForms/Towers/Lifts.lean) · [CompactGroupLifts.StepStatements](../../NumberFields/AutomorphicForms/CompactGroupLifts/StepStatements.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 14 | [Theorems/InfinitePlacesArtin](InfinitePlacesArtin.lean) → [AsaiLifts/BaseChangeParameter](../../NumberFields/AutomorphicForms/AsaiLifts/BaseChangeParameter.lean) |
 | Artin | 7 | [Theorems/AllNumberFields](AllNumberFields.lean) → [Artin/DeterminantTwist](../Artin/DeterminantTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

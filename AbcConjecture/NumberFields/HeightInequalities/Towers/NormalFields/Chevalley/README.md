@@ -16,17 +16,51 @@ One exit from this directory is [EffectiveNullstellensatz](EffectiveNullstellens
 
 [Chevalley/EffectiveNullstellensatz](EffectiveNullstellensatz.lean) → [AlgebraicPoints/Assembly](../../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EffectiveNullstellensatz.lean](EffectiveNullstellensatz.lean#L274) at line 274
+## Statement of `exists_det_ne_zero_of_le_rank`
 
-~~~lean
-theorem nullstellensatzOf : NullstellensatzOf := by
-~~~
+In this directory, [Chevalley.RankConditions](RankConditions.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericTransfer.lean](GenericTransfer.lean#L109) at line 109
+- $( A : \mathsf{Matrix} \thinspace m \thinspace n \thinspace K )$
 
-~~~lean
-theorem transferOf : TransferOf := by
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( \mathsf{hk} : k \le A . \mathsf{rank} )$
+
+The conclusion is
+
+$$
+\exists ( r : \mathsf{Fin} \thinspace k \to m ) \thinspace ( s : \mathsf{Fin} \thinspace k \to n ) , ( A . \mathsf{submatrix} \thinspace r \thinspace s ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_det_ne_zero_of_le_rank
+    (A : Matrix m n K)
+    {k : ℕ}
+    (hk : k ≤ A.rank) :
+    ∃ (r : Fin k → m) (s : Fin k → n), (A.submatrix r s).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialSize"]
+    m1["RankConditions"]
+    m2["Statement"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Polynomials.PolynomialSize](../../../../Vojta/Effective/Polynomials/PolynomialSize.lean) · [Chevalley.RankConditions](RankConditions.lean) · [Chevalley.Statement](../../../../Chevalley/Statement.lean) · [AlgebraicPoints.Assembly](../../../../AlgebraicPoints/Assembly.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 6 | [Chevalley/EffectiveNullstellensatz](EffectiveNullstellensatz.lean) → [AlgebraicPoints/Assembly](../../../../AlgebraicPoints/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

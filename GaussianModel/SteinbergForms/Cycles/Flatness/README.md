@@ -16,17 +16,44 @@ One exit from this directory is [CorankBounds](CorankBounds.lean), imported by [
 
 [Flatness/CorankBounds](CorankBounds.lean) → [Cycles/HilbertPolynomials](../HilbertPolynomials.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CorankBounds.lean](CorankBounds.lean#L83) at line 83
+## Statement of `ideal_le`
 
-~~~lean
-theorem corank_le {χ : ι → Cell G} (small : ∀ i, S.Small (χ i)) (wide : ∀ i, S.bound • (χ i).peak ≤ (T.frame i).width) :
-~~~
+In this directory, [Flatness.CubeRanks](CubeRanks.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [HilbertPolynomial.lean](HilbertPolynomial.lean#L46) at line 46
+The conclusion is
 
-~~~lean
-theorem SplitsAt.exists_poly [IsRich Ω] [S.Smooth] {Y : Sheaf Ω G P ι} (s : SplitsAt S Y w) (pos : 0 < w) {U} (u : U.Countable) (o : Y.LiesOn U) (π : ι → κ) (g) :
-~~~
+$$
+\mathsf{ideal} \thinspace \mu \thinspace X \le \mathsf{ideal} \thinspace \mu \thinspace Y \leftrightarrow \mathsf{Below} \thinspace \mu \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le :
+    ideal μ X ≤ ideal μ Y ↔ Below μ X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistributiveLattice"]
+    m1["CubeRanks"]
+    m2["DiagonalSums"]
+    m3["ApproximateDiagramChase"]
+    m4["LeafCube"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Flatness.DistributiveLattice](DistributiveLattice.lean) · [Flatness.CubeRanks](CubeRanks.lean) · [Flat.DiagonalSums](../../Minors/Modules/Flat/DiagonalSums.lean) · [Splitting.ApproximateDiagramChase](../Splitting/ApproximateDiagramChase.lean) · [Flatness.LeafCube](LeafCube.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HilbertPolynomials.lean | 2 | [Flatness/CorankBounds](CorankBounds.lean) → [Cycles/HilbertPolynomials](../HilbertPolynomials.lean) |
 | NearlyFlatTerms | 1 | [Flatness/Paths](Paths.lean) → [NearlyFlatTerms/DiagonalApproximation](../NearlyFlatTerms/DiagonalApproximation.lean) |
 | Splitting | 1 | [Flatness/LeafCube](LeafCube.lean) → [Splitting/SmallCokernel](../Splitting/SmallCokernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

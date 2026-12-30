@@ -16,17 +16,45 @@ One exit from this directory is [MatrixAction](MatrixAction.lean), imported by [
 
 [Field/MatrixAction](MatrixAction.lean) → [Moments/BandIntersections](../../../FormsAsCovers/MainTheorem/NearSheaf/Moments/BandIntersections.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixAction.lean](MatrixAction.lean#L101) at line 101
+## Statement of `mk_le_one`
 
-~~~lean
-theorem exists_infinitePlace (A : F →ₐ[ℚ] Matrix (Fin n) (Fin n) ℝ) {Q : Matrix (Fin n) (Fin n) ℝ} (p : Q.PosSemidef) (z : Q ≠ 0) {l : Fˣ → ℝ}
-~~~
+In this directory, [Field.Prime](Prime.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitePlace.lean](InfinitePlace.lean#L99) at line 99
+- $\lbrace a : F \rbrace$
 
-~~~lean
-theorem mass_mult (p : 0 < c.z) (a t φ) : c.mass M t ((multGL n a)⁻¹ • φ) = c.mass M (t + c.z * log (c.place a.1)) φ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{FinitePlace} . \mathsf{mk} \thinspace v \thinspace a \le 1 \leftrightarrow v . \mathsf{valuation} \thinspace F \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_le_one
+    {a : F} :
+    FinitePlace.mk v a ≤ 1 ↔ v.valuation F a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Period"]
+    m1["Prime"]
+    m2["Structure"]
+    m3["PlacesWithBands"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Field.Period](Period.lean) · [Field.Prime](Prime.lean) · [Chain.Structure](../Structure.lean) · [ShtukaGraph.PlacesWithBands](../../../FormsAsCovers/ShtukaGraph/PlacesWithBands.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Structure.lean | 3 | [Field/Frames](Frames.lean) → [Chain/Structure](../Structure.lean) |
 | FormsAsCovers | 1 | [Field/MatrixAction](MatrixAction.lean) → [Moments/BandIntersections](../../../FormsAsCovers/MainTheorem/NearSheaf/Moments/BandIntersections.lean) |
 | Values | 1 | [Field/InfinitePlace](InfinitePlace.lean) → [Rank/PlanarChains](../../Values/Rank/PlanarChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

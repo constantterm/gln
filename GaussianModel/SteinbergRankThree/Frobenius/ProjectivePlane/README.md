@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [ProjectivePlane/Main](Main.lean) → [Frobenius/LocalAction](../LocalAction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `conj_mem_symm`
 
-~~~lean
-structure Unif (p : ℕ) [Fact p.Prime] where
-~~~
+In this directory, [ProjectivePlane.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrictMinimum.lean](StrictMinimum.lean#L148) at line 148
+- $\lbrace K : \mathsf{Subgroup} \thinspace H \rbrace$
 
-~~~lean
-theorem exists_margin (n : w g ≠ ϖ.scale g * w 1) : ∃ (l : Multiset ϖ.group) (a b : ℝ), a < b ∧
-~~~
+- $\lbrace x \thinspace a \thinspace b : H \rbrace$
+
+The conclusion is
+
+$$
+x^{-1} \cdot ( a^{-1} \cdot b ) \cdot x \in K \leftrightarrow x^{-1} \cdot ( b^{-1} \cdot a ) \cdot x \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_symm
+    {K : Subgroup H}
+    {x a b : H} :
+    x⁻¹ * (a⁻¹ * b) * x ∈ K ↔ x⁻¹ * (b⁻¹ * a) * x ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["SteinbergFormLemmas"]
+    m3["HeckePolynomial"]
+    m4["ParahoricOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProjectivePlane.Defs](Defs.lean) · [ProjectivePlane.Basic](Basic.lean) · [ArithmeticGroup.SteinbergFormLemmas](../../ArithmeticGroup/SteinbergFormLemmas.lean) · [ProjectivePlane.HeckePolynomial](HeckePolynomial.lean) · [ProjectivePlane.ParahoricOrbits](ParahoricOrbits.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeCalculus.lean | 1 | [ProjectivePlane/Defs](Defs.lean) → [Frobenius/LatticeCalculus](../LatticeCalculus.lean) |
 | LocalAction.lean | 1 | [ProjectivePlane/Main](Main.lean) → [Frobenius/LocalAction](../LocalAction.lean) |
 | LocalInequality | 1 | [ProjectivePlane/Main](Main.lean) → [LocalInequality/Basic](../LocalInequality/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

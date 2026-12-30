@@ -16,17 +16,47 @@ One exit from this directory is [IntegralTraces](IntegralTraces.lean), imported 
 
 [GenericPrime/IntegralTraces](IntegralTraces.lean) → [Purity/AllPrimes](../Assembly/Purity/AllPrimes.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralTraces.lean](IntegralTraces.lean#L37) at line 37
+## Statement of `mem_below`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.Plane.isTamed_of_integral (real : R.IsReal) (integral : ∀ᶠ p in cofinite, IsIntegral ℤ (R.tr (P.cls p))) :
-~~~
+In this subtree, [Arithmetic.CommonPrimePowers](Arithmetic/CommonPrimePowers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace X \thinspace q \rbrace$
 
-~~~lean
-theorem Plane.isTamed (P : Plane L Z) [P.HasInfinity] (χ : P.Gauss) (noDiffusion : HasNoDiffusionPart P.energy P.ι) (algebraic : R.IsAlgebraic P.ι)
-~~~
+The conclusion is
+
+$$
+q \in \mathsf{below} \thinspace X \leftrightarrow \mathsf{log} \thinspace q \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_below
+    {X q} :
+    q ∈ below X ↔ log q ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mertens"]
+    m1["CommonPrimePowers"]
+    m2["Sweeps"]
+    m3["Heights"]
+    m4["LargePoles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannZeta.Mertens](../../Foundations/Zeros/RiemannZeta/Mertens.lean) · [Arithmetic.CommonPrimePowers](Arithmetic/CommonPrimePowers.lean) · [Integrality.Sweeps](../IsolatedValues/Poles/Integrality/Sweeps.lean) · [Jumps.Heights](../IsolatedValues/Poles/Jumps/Heights.lean) · [Arithmetic.LargePoles](Arithmetic/LargePoles.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [GenericPrime/IntegralTraces](IntegralTraces.lean) → [Purity/AllPrimes](../Assembly/Purity/AllPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

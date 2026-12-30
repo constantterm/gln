@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Chart/Main](Main.lean) → [Family/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `exists_isIntegral_lift`
 
-~~~lean
-theorem chartExists (projection : ProjectionExists) : ChartExists := by
-~~~
+In this directory, [Chart.Residue](Residue.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residue.lean](Residue.lean#L72) at line 72
+- $\lbrace x : \mathsf{ResidueField} \thinspace O \rbrace$
 
-~~~lean
-theorem isIntegral_residue (x : ResidueField (integers ι)) : IsIntegral ℤ x := by
-~~~
+- $( h : \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists y : O , \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( y : K ) \land \mathsf{residue} \thinspace O \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isIntegral_lift
+    {x : ResidueField O}
+    (h : IsIntegral ℤ x) :
+    ∃ y : O, IsIntegral ℤ (y : K) ∧ residue O y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Residue"]
+    m1["Main"]
+    m2["Interpolation"]
+    m3["CoordinateStatements"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Chart.Residue](Residue.lean) · [Chart.Main](Main.lean) · [SiegelChart.Interpolation](../../PrimeTwo/PeriodBound/SiegelChart/Interpolation.lean) · [ThetaFormalGroup.CoordinateStatements](../../PrimeTwo/ThetaFormalGroup/CoordinateStatements.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeTwo | 4 | [Chart/Residue](Residue.lean) → [SiegelChart/Interpolation](../../PrimeTwo/PeriodBound/SiegelChart/Interpolation.lean) |
 | Main.lean | 1 | [Chart/Main](Main.lean) → [Family/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

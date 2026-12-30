@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Varieties/Fibre/
 
 [FormalJets/Defs](Defs.lean) → [Fibre/PermutationGraphs](../PermutationGraphs.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L25) at line 25
+## Statement of `exists_general`
 
-~~~lean
-structure IsMeanOfLongWords (a : ℕ) (D : List ℕ →₀ ℝ) : Prop where
-~~~
+In this directory, [FormalJets.GraphIdealPowers](GraphIdealPowers.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SoundSheaves.lean](SoundSheaves.lean#L96) at line 96
+- $( S : \mathsf{Blocks} )$
 
-~~~lean
-theorem eventually_sound : ∀ᶠ a in atTop, ∀ s : S.ι → ℕ, (∀ i, 0 < s i) → (Ord.ofWord X []).Sound s a := have ⟨a, R⟩ := (eventually_roomy X).exists
-~~~
+The conclusion is
+
+$$
+\exists D : \mathbb{N} , 0 \lt D \land \forall ( A : \mathsf{Type} ) \thinspace [ \mathsf{CommRing} \thinspace A ] , \mathsf{IsUnit} \thinspace ( D : A ) \to \mathsf{General} \thinspace A \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_general
+    (S : Blocks) :
+    ∃ D : ℕ, 0 < D ∧ ∀ (A : Type) [CommRing A], IsUnit (D : A) → General A S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GraphIdealPowers"]
+    m2["MapsDefinedByForms"]
+    m3["ReductionModPrime"]
+    m4["ThickGraphs"]
+    m5["SubbundleReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalJets.Main](Main.lean) · [FormalJets.GraphIdealPowers](GraphIdealPowers.lean) · [WeilCohomology.MapsDefinedByForms](../../WeilCohomology/MapsDefinedByForms.lean) · [FrobeniusGraph.ReductionModPrime](../FrobeniusGraph/ReductionModPrime.lean) · [Generic.ThickGraphs](../Generic/ThickGraphs.lean) · [FrobeniusGraph.SubbundleReduction](../FrobeniusGraph/SubbundleReduction.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusGraph | 1 | [FormalJets/GraphIdealPowers](GraphIdealPowers.lean) → [FrobeniusGraph/SubbundleReduction](../FrobeniusGraph/SubbundleReduction.lean) |
 | LargePlace | 1 | [FormalJets/Main](Main.lean) → [LargePlace/AdditiveFunctions](../LargePlace/AdditiveFunctions.lean) |
 | PermutationGraphs.lean | 1 | [FormalJets/Defs](Defs.lean) → [Fibre/PermutationGraphs](../PermutationGraphs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

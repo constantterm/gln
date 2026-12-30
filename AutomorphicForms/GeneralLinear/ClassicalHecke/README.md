@@ -16,17 +16,51 @@ One exit from this directory is [HermiteNormalForms](HermiteNormalForms.lean), i
 
 [ClassicalHecke/HermiteNormalForms](HermiteNormalForms.lean) → [ClassicalHecke/HermiteForms](../Proofs/ClassicalHecke/HermiteForms.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HermiteNormalForms.lean](HermiteNormalForms.lean#L11) at line 11
+## Statement of `hZ0`
 
-~~~lean
-def IsUpperTriangularWithDiag {A : Type} [Zero A] {n : ℕ} (X : Matrix (Fin n) (Fin n) A) (c : Fin n → A) : Prop := (∀ a b, b < a → X a b = 0) ∧ ∀ a, X a a = c a
-~~~
+In a related module on the import path, [ClassicalHecke.PrimePowerEigenvalues](../Proofs/ClassicalHecke/PrimePowerEigenvalues.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaassToAdelicForms.lean](MaassToAdelicForms.lean#L10) at line 10
+- $( b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def HeckeEigenformsSpanFiniteDim : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (m : ℕ) (_ : 0 < m) M (E : Submodule ℂ (AdelicBoundedContinuous k m)), FiniteDimensional ℂ E…
-~~~
+Here $\mathbf{N1}$ denotes `SphericalZetaIntegral`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{hZ} \thinspace b \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hZ0
+    (b : Multiset ℂ) :
+    SphericalZetaIntegral.hZ b 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicLevelFunctions"]
+    m1["PrimePowerEigenvalues"]
+    m2["HermiteCosets"]
+    m3["Adelisation"]
+    m4["MaassToAdelicForms"]
+    m5["CornerCharacter"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ClassicalHecke.AdelicLevelFunctions](AdelicLevelFunctions.lean) · [ClassicalHecke.PrimePowerEigenvalues](../Proofs/ClassicalHecke/PrimePowerEigenvalues.lean) · [ClassicalHecke.HermiteCosets](HermiteCosets.lean) · [ClassicalMaassForms.Adelisation](../ClassicalMaassForms/Adelisation.lean) · [ClassicalHecke.MaassToAdelicForms](MaassToAdelicForms.lean) · [ClassicalHecke.CornerCharacter](../Proofs/ClassicalHecke/CornerCharacter.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 34 | [ClassicalHecke/AdelicLevelFunctions](AdelicLevelFunctions.lean) → [ClassicalHecke/CharacterCondition](../Proofs/ClassicalHecke/CharacterCondition.lean) |
 | ClassicalMaassForms | 1 | [ClassicalHecke/MaassToAdelicForms](MaassToAdelicForms.lean) → [ClassicalMaassForms/EigenformAdelic](../ClassicalMaassForms/EigenformAdelic.lean) |
 | NumberFields | 1 | [ClassicalHecke/MaassToAdelicForms](MaassToAdelicForms.lean) → [MaassNewformsLeastEigenvalue/Steps](../NumberFields/AutomorphicForms/MaassNewformsLeastEigenvalue/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

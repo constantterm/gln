@@ -16,17 +16,49 @@ One exit from this directory is [Part04](Part04.lean), imported by [SiegelEffect
 
 [Height/Part04](Part04.lean) → [ThetaEquations/CuttingOut](../../ThetaEquations/CuttingOut.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L8) at line 8
+## Statement of `E_E`
 
-~~~lean
-def EffectiveAlgebraicBoundFirst : Prop := ∀ m C : ℕ, ∀ R₀ : ℕ, SiegelEffective.Big R₀ → m ≤ R₀ → C ≤ R₀ → ∃ C' : ℕ, C' ≤ SiegelEffective.E 3 R₀ ∧
-~~~
+In a related module on the import path, [SiegelEffective.ScaleArithmetic](../../ScaleArithmetic.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relations.lean](Relations.lean#L11) at line 11
+- $( a \thinspace b \thinspace R : \mathbb{N} )$
 
-~~~lean
-def EffectiveRelationBound : Prop := ∀ m : ℕ, ∀ R₀ : ℕ, SiegelEffective.Big R₀ → m ≤ R₀ → ∃ c : ℕ, c ≤ SiegelEffective.E 1 R₀ ∧
-~~~
+The conclusion is
+
+$$
+E \thinspace a \thinspace ( E \thinspace b \thinspace R ) = E \thinspace ( a + b ) \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_E
+    (a b R : ℕ) :
+    E a (E b R) = E (a + b) R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleArithmetic"]
+    m1["Height.Defs"]
+    m2["HeightBound.Defs"]
+    m3["Part02"]
+    m4["IntermediateStatements"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[SiegelEffective.ScaleArithmetic](../../ScaleArithmetic.lean) · [Height.Defs](Defs.lean) · [HeightBound.Defs](../../../Siegel/HeightBound/Defs.lean) · [EffectiveHeightBound.Part02](../../EffectiveHeightBound/Part02.lean) · [SiegelEffective.IntermediateStatements](../../IntermediateStatements.lean) · [Height.Part03](Part03.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveHeightBound | 9 | [Height/Part03](Part03.lean) → [EffectiveHeightBound/Part01](../../EffectiveHeightBound/Part01.lean) |
 | EffectiveHeightGeometry | 7 | [Height/Endomorphisms](Endomorphisms.lean) → [EffectiveHeightGeometry/Endomorphisms](../../EffectiveHeightGeometry/Endomorphisms.lean) |
 | ThetaEquations | 2 | [Height/Part04](Part04.lean) → [ThetaEquations/CuttingOut](../../ThetaEquations/CuttingOut.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

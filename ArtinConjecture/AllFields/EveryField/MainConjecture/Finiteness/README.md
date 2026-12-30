@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/MainC
 
 [Finiteness/Main](Main.lean) → [MainConjecture/Conclusion](../Conclusion.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L115) at line 115
+## Statement of `tw_inc`
 
-~~~lean
-theorem finalFields [ov : B.Over K.G] {𝔤 : Ground B K} (gr : 𝔨.IsGround n 𝔤) (inp : Inputs) (hn : 0 < n) : 𝔤.FinalFields n := by
-~~~
+In this directory, [Finiteness.Selmer](Selmer.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [End.lean](End.lean#L156) at line 156
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem poor_top_and_poor_bot_eig {P : Rep p n A} (h : IsTuple (wildLev F) P) (dp : T.IsDeep) (ψ : A →+* R) [IsLocalHom ψ] (m : ∀ c, (P.dat F).co c ∈ maximalIdeal A)
-~~~
+- $( h : \mathsf{IsUnit} \thinspace u )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{IsUnit} \thinspace v \land \mathsf{tw} \thinspace \chi \thinspace ( \mathsf{inc} \thinspace R \thinspace G \thinspace u ) = \mathsf{inc} \thinspace R \thinspace G \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_inc
+    {u}
+    (h : IsUnit u) :
+    ∃ v, IsUnit v ∧ tw χ (inc R G u) = inc R G v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["Selmer"]
+    m2["MemberSystems"]
+    m3["Roots"]
+    m4["PushforwardTwist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainConjecture.Ring](../Ring.lean) · [Finiteness.Selmer](Selmer.lean) · [Core.MemberSystems](../Core/MemberSystems.lean) · [Finiteness.Roots](Roots.lean) · [Continuation.PushforwardTwist](../../../../AllFieldsProofs/EveryField/TwistedOrder/Continuation/PushforwardTwist.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 1 | [Finiteness/Split](Split.lean) → [SimpleZeros/DeterminantPair](../../BlockStep/SimpleZeros/DeterminantPair.lean) |
 | Conclusion.lean | 1 | [Finiteness/Main](Main.lean) → [MainConjecture/Conclusion](../Conclusion.lean) |
 | LocalAtP | 1 | [Cyclic/Basis](Cyclic/Basis.lean) → [Deformation/BasicCase](../../LocalAtP/BasePointConstruction/Deformation/BasicCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

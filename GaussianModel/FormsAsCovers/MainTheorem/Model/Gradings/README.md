@@ -16,17 +16,54 @@ One exit from this directory is [Roofs](Roofs.lean), imported by [MainTheorem/Ma
 
 [Gradings/Roofs](Roofs.lean) → [MainTheorem/FilteredMeans](../../MainTheorem/FilteredMeans.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Roofs.lean](Roofs.lean#L127) at line 127
+## Statement of `Transport.HasTorus.isRoofed`
 
-~~~lean
-theorem hasRoofs_of_sliceHasRoof (spare : Transport.IsHardWithSpares X) (n₀) : HasRoofs X n₀ := fun e η η0 => by
-~~~
+In this directory, [Gradings.Main](Main.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L108) at line 108
+- $( h : \mathsf{HasTorus} \thinspace X )$
 
-~~~lean
-theorem Transport.HasTorus.isRoofed (h : HasTorus X) (s : IsSpare X) : IsHardWithSpares X.finalBaseChange.model := (exists_final_power X).choose_spec.2 s h
-~~~
+- $( s : \mathsf{IsSpare} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `IsHardWithSpares`, $\mathbf{N2}$ denotes `finalBaseChange`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace X . \mathbf{N2} . \mathsf{model}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Transport.HasTorus.isRoofed
+    (h : HasTorus X)
+    (s : IsSpare X) :
+    IsHardWithSpares X.finalBaseChange.model
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Torus"]
+    m1["Main"]
+    m2["AmalgamationClosure"]
+    m3["Roofs"]
+    m4["Models"]
+    m5["BaseChains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gradings.Torus](Torus.lean) · [Gradings.Main](Main.lean) · [PiecesTheorem.AmalgamationClosure](../../PiecesTheorem/AmalgamationClosure.lean) · [Gradings.Roofs](Roofs.lean) · [MainTheorem.Models](../../MainTheorem/Models.lean) · [Subquotient.BaseChains](../../Fibres/Refinement/Subquotient/BaseChains.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 2 | [Gradings/Roofs](Roofs.lean) → [MainTheorem/FilteredMeans](../../MainTheorem/FilteredMeans.lean) |
 | Fibres | 1 | [Gradings/Main](Main.lean) → [Subquotient/BaseChains](../../Fibres/Refinement/Subquotient/BaseChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [WeightedAbc](WeightedAbc.lean), imported by [Su
 
 [EllipticHeight/WeightedAbc](WeightedAbc.lean) → [Statements/LocalDefects](../SuperellipticCurves/Statements/LocalDefects.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightedAbc.lean](WeightedAbc.lean#L12) at line 12
+## Type of `arg`
 
-~~~lean
-def PosLogFinitePlace : Prop :=
-~~~
+In a related module on the import path, [Statements.ProductFormulas](../SharpDiscriminant/Statements/ProductFormulas.lean#L126) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace S : \mathsf{Type} \rbrace$
 
-~~~lean
-def ordAt (v : HeightOneSpectrum (𝓞 F)) (x : F) : ℤ := -WithZero.log (v.valuation F x)
-~~~
+- $( v : \Phi \to S )$
+
+- $( \beta : B )$
+
+The result has type
+
+$$
+\mathsf{Option} \thinspace ( \mathsf{Fin} \thinspace s ) \to S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def arg
+    {S : Type}
+    (v : Φ → S)
+    (β : B) :
+    Option (Fin s) → S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SharpDiscriminant.<br/>Statement"]
+    m1["ProductFormulas"]
+    m2["EllipticHeight.Defs"]
+    m3["EllipticHeight.Statement"]
+    m4["SuperellipticCurves.Defs"]
+    m5["CalculusExists"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m2 --> m4
+    m5 --> m1
+```
+
+[SharpDiscriminant.Statement](../SharpDiscriminant/Statement.lean) · [Statements.ProductFormulas](../SharpDiscriminant/Statements/ProductFormulas.lean) · [EllipticHeight.Defs](Defs.lean) · [EllipticHeight.Statement](Statement.lean) · [SuperellipticCurves.Defs](../SuperellipticCurves/Defs.lean) · [Statements.CalculusExists](../SharpDiscriminant/Statements/CalculusExists.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SuperellipticCurves | 2 | [EllipticHeight/WeightedAbc](WeightedAbc.lean) → [Statements/LocalDefects](../SuperellipticCurves/Statements/LocalDefects.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

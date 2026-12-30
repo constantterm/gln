@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/HardFi
 
 [WireCrossingDiagonalArgument/Main](Main.lean) → [HardFields/Main](../Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `weight_int`
 
-~~~lean
-theorem not_crossingBuilt (p : ℕ) [Fact p.Prime] : ¬ CrossingBuilt p := fun H =>
-~~~
+In this directory, [WireCrossingDiagonalArgument.RoundCompression](RoundCompression.lean#L9) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace c : \mathsf{Counter} \rbrace$
 
-~~~lean
-def CrossingBuilt (p : ℕ) : Prop :=
-~~~
+- $( \mathsf{h0} : c \thinspace 0 = 0 )$
+
+The conclusion is
+
+$$
+\exists z : \mathbb{Z} , z = \mathsf{weight} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma weight_int
+    {c : Counter}
+    (h0 : c 0 = 0) :
+    ∃ z : ℤ, z = weight c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerWeights"]
+    m1["RoundCompression"]
+    m2["WireCrossingDiagonal<br/>Argument.Main"]
+    m3["Trees"]
+    m4["HardFields.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WireCrossingDiagonalArgument.IntegerWeights](IntegerWeights.lean) · [WireCrossingDiagonalArgument.RoundCompression](RoundCompression.lean) · [WireCrossingDiagonalArgument.Main](Main.lean) · [WireCrossingDiagonalArgument.Trees](Trees.lean) · [HardFields.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarMatrices | 1 | [WireCrossingDiagonalArgument/Defs](Defs.lean) → [FarMatrices/CrossingSquare](../FarMatrices/CrossingSquare.lean) |
 | Main.lean | 1 | [WireCrossingDiagonalArgument/Main](Main.lean) → [HardFields/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

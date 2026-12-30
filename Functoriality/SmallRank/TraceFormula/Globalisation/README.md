@@ -16,17 +16,46 @@ One exit from this directory is [ClassForm](ClassForm.lean), imported by [Assemb
 
 [Globalisation/ClassForm](ClassForm.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassForm.lean](ClassForm.lean#L35) at line 35
+## Statement of `ex_good`
 
-~~~lean
-theorem supercuspidalGlobalisation_of_globalises : SupercuspidalGlobalises → BaseChangeAndInduction.SupercuspidalGlobalisation := by
-~~~
+In this directory, [Globalisation.LatticeTestFunction](LatticeTestFunction.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `ExpPowersAvoidInfiniteValues`.
 
-~~~lean
-theorem glob : AdelicGroupProperties → SmoothedCuspFormsBounded₂ → CuspidalModelComparison → SupercuspidalCoefficients → SupercuspidalGlobalises := by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{R} , 0 \lt c \land \mathbf{N1} \thinspace K \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_good :
+    ∃ c : ℝ, 0 < c ∧ ExpPowersAvoidInfiniteValues K c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["LatticeTestFunction"]
+    m2["ClassScalarProduct"]
+    m3["WhittakerCompleteness"]
+    m4["BernsteinComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Globalisation.Main](Main.lean) · [Globalisation.LatticeTestFunction](LatticeTestFunction.lean) · [GammaFactors.ClassScalarProduct](../../LFunctions/GammaFactors/ClassScalarProduct.lean) · [LocalRankinSelberg.WhittakerCompleteness](../../LFunctions/LocalRankinSelberg/WhittakerCompleteness.lean) · [Globalisation.BernsteinComponent](BernsteinComponent.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Globalisation/ClassForm](ClassForm.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) |
 | GL2BaseChangeSpectral | 2 | [Globalisation/RationalPointsInSupport](RationalPointsInSupport.lean) → [GL2BaseChangeSpectral/SumIntegralInterchange](../GL2BaseChangeSpectral/SumIntegralInterchange.lean) |
 | LFunctions | 2 | [Globalisation/RationalPointsInSupport](RationalPointsInSupport.lean) → [DedekindConjecture/AdjointOperators](../../LFunctions/DedekindConjecture/AdjointOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

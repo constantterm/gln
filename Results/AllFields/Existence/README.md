@@ -16,11 +16,48 @@ One exit from this directory is [Objects](Objects.lean), imported by [Results/Ma
 
 [Existence/Objects](Objects.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Objects.lean](Objects.lean#L31) at line 31
+## Statement of `MainClauses.ArithmeticGeometry.lGroups`
 
-~~~lean
-theorem existence : Existence where
-~~~
+In a related module on the import path, [LGroup.Main](../../Clauses/GaloisRepresentations/LGroup/Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `LGroupGaloisRepresentationsTheorem`.
+
+The conclusion is
+
+$$
+\mathsf{Words} \land \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MainClauses.ArithmeticGeometry.lGroups :
+    Words ∧ LGroupGaloisRepresentationsTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LGroup.Main"]
+    m1["Objects"]
+    m2["ClozelConjugation"]
+    m3["GaloisMain"]
+    m4["LFunctionMain"]
+    m5["Results.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[LGroup.Main](../../Clauses/GaloisRepresentations/LGroup/Main.lean) · [Existence.Objects](Objects.lean) · [RankTwo.ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) · [CuspFormCorrespondence.GaloisMain](../../Clauses/AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean) · [SmoothProper.LFunctionMain](../../Clauses/EtaleCohomology/SmoothProper/LFunctionMain.lean) · [Results.Main](../../Main.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Existence/Objects](Objects.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

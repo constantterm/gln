@@ -16,17 +16,47 @@ One exit from this directory is [RelativeCycle](RelativeCycle.lean), imported by
 
 [RelativeHomology/RelativeCycle](RelativeCycle.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativeCycle.lean](RelativeCycle.lean#L100) at line 100
+## Statement of `hermitianCoords_hermitianMatrix_cancel`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainSplit.relCycle_holds : ArtinGalois.FundamentalChainSplit.RelCycle := ArtinGaloisProofs.RelativeCycle.relCycle
-~~~
+In this directory, [RelativeHomology.RelativeCycle](RelativeCycle.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangulationMonotone.lean](TriangulationMonotone.lean#L48) at line 48
+- $( x : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} )$
 
-~~~lean
-theorem triAll_of_polyhedralFan (hK : ArtinGalois.TFan.PFanRays) : TriAll := triAll_of_geo (geo_of_polyhedralFan hK)
-~~~
+The conclusion is
+
+$$
+\mathsf{un} \thinspace ( \mathsf{hm} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianCoords_hermitianMatrix_cancel
+    (x : Fin N → Fin N → ℝ) :
+    un (hm x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangulation<br/>AndUnfolding"]
+    m1["RelativeCycle"]
+    m2["Assembly"]
+    m3["PrismIdentity"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalChain.TriangulationAndUnfolding](../../Statements/FundamentalChain/TriangulationAndUnfolding.lean) · [RelativeHomology.RelativeCycle](RelativeCycle.lean) · [RelativeChains.Assembly](../RelativeChains/Assembly.lean) · [CapProduct.PrismIdentity](../CapProduct/PrismIdentity.lean) · [PoincareDuality.Main](../PoincareDuality/Main.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 2 | [RelativeHomology/RelativeCycle](RelativeCycle.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | CapProduct | 1 | [RelativeHomology/RelativeCycle](RelativeCycle.lean) → [CapProduct/PrismIdentity](../CapProduct/PrismIdentity.lean) |
 | FundamentalChain | 1 | [RelativeHomology/RelativeCycle](RelativeCycle.lean) → [FundamentalChain/OrbitCombinatorics](../FundamentalChain/OrbitCombinatorics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

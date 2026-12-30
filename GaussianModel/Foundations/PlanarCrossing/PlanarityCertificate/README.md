@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [PlanarityCertificate/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `edged_relabel`
 
-~~~lean
-theorem labelledPlaneGraphStatement_holds : LabelledPlaneGraphStatement := by
-~~~
+In this directory, [PlanarityCertificate.Soundness](Soundness.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Soundness.lean](Soundness.lean#L197) at line 197
+- $\lbrace f : E \to E^{\prime} \rbrace$
 
-~~~lean
-theorem sound (hb : 0 < b) (h : ∀ v ∈ G, Locally b B μ v) (hp : Paired (outerVertex (List.range b) ::ₘ G)) :
-~~~
+- $\lbrace d \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Edged} \thinspace ( \mathsf{relabel} \thinspace f \thinspace d ) \leftrightarrow \mathsf{Edged} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma edged_relabel
+    {f : E → E'}
+    {d} :
+    Edged (relabel f d) ↔ Edged d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleGraphs"]
+    m1["Soundness"]
+    m2["Planarity<br/>Certificate.Main"]
+    m3["PlanarCrossing.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlanarityCertificate.SimpleGraphs](SimpleGraphs.lean) · [PlanarityCertificate.Soundness](Soundness.lean) · [PlanarityCertificate.Main](Main.lean) · [PlanarCrossing.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [PlanarityCertificate/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [PlanarityCertificate/Main](Main.lean) → [WireCrossingDiagonalArgument/Main](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

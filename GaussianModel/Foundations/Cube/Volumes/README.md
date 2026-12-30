@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cube
 
 [Volumes/Main](Main.lean) → [Cube/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L145) at line 145
+## Statement of `shift_comm`
 
-~~~lean
-theorem hasVolumes {K : Type} [Field K] (𝒞 : ComplexityMeasureFamily K) : HasVolumes K := by
-~~~
+In this directory, [Volumes.Basic](Basic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannSums.lean](RiemannSums.lean#L59) at line 59
+- $( e : \mathbb{R} )$
 
-~~~lean
-theorem continuousOn_integral (hb : IntegrableOn b (Ioi 0)) :
-~~~
+- $( x : \mathsf{Lam} \thinspace A \thinspace s )$
+
+The conclusion is
+
+$$
+x \cdot \mathsf{shift} \thinspace A \thinspace s \thinspace e = \mathsf{shift} \thinspace A \thinspace s \thinspace e \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_comm
+    (e : ℝ)
+    (x : Lam A s) :
+    x * shift A s e = shift A s e * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Rank"]
+    m3["EntryOperators"]
+    m4["LocalModules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Volumes.Defs](Defs.lean) · [Volumes.Basic](Basic.lean) · [Volumes.Rank](Rank.lean) · [Cost.EntryOperators](../../../MaassForms/HardSubspace/Cost/EntryOperators.lean) · [Centre.LocalModules](../Centre/LocalModules.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Centre | 1 | [Volumes/Basic](Basic.lean) → [Centre/LocalModules](../Centre/LocalModules.lean) |
 | Defs.lean | 1 | [Volumes/Defs](Defs.lean) → [Cube/Defs](../Defs.lean) |
 | Height | 1 | [Volumes/ConvexDuality](ConvexDuality.lean) → [Height/InvariantMean](../Height/InvariantMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

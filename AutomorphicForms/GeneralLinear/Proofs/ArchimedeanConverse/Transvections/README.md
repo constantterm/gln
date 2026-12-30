@@ -16,17 +16,47 @@ One exit from this directory is [Generation](Generation.lean), imported by [Gene
 
 [Transvections/Generation](Generation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generation.lean](Generation.lean#L36) at line 36
+## Statement of `ex3`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → SymmetricFunctions.LocalIwasawaDecomposition₃ → ArchimedeanConverse.GluingContentIndependence := by
-~~~
+In this directory, [Transvections.Commutators](Commutators.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumFactor.lean](SumFactor.lean#L24) at line 24
+- $( i \thinspace j : \mathsf{Fin} \thinspace ( n + 3 ) )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.SimpleSupercuspidalTypeExists → ChineseRemainderAtPlaces → St_twT := by
-~~~
+The conclusion is
+
+$$
+\exists l , i \ne l \land l \ne j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex3
+    (i j : Fin (n + 3)) :
+    ∃ l, i ≠ l ∧ l ≠ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzBruhatInvariance"]
+    m1["Commutators"]
+    m2["LinearEquationInLattice"]
+    m3["ElementaryUnipotent"]
+    m4["Generation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGroups.SchwartzBruhatInvariance](../../RecurrencesAndSeparation/LocalGroups/SchwartzBruhatInvariance.lean) · [Transvections.Commutators](Commutators.lean) · [Approximation.LinearEquationInLattice](../Approximation/LinearEquationInLattice.lean) · [DifferenceOfSums.ElementaryUnipotent](../DifferenceOfSums/ElementaryUnipotent.lean) · [Transvections.Generation](Generation.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [Transvections/Generation](Generation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Weights | 1 | [Transvections/Weight](Weight.lean) → [Weights/LastRows](../Weights/LastRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Li
 
 [TransposeInverse/Integrality](Integrality.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L43) at line 43
+## Statement of `w0_mul`
 
-~~~lean
-theorem ArtinGalois.Fam.twistedIntegralityOfIntegrality_holds : ArtinGalois.Fam.TwistedIntegralityOfIntegrality := by
-~~~
+In this directory, [TransposeInverse.SatakeParameters](SatakeParameters.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarishChandraDual.lean](HarishChandraDual.lean#L66) at line 66
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem ArtinGalois.Fam.gKDual_holds : ArtinGalois.Fam.GelfandKazhdanDuality := by
-~~~
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+( ( \mathsf{w0} \thinspace n \thinspace R ) . \mathsf{val} \cdot M ) \thinspace a \thinspace b = M \thinspace a . \mathsf{rev} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem w0_mul
+    (M : Matrix (Fin n) (Fin n) R)
+    (a b : Fin n) :
+    ((w0 n R).val * M) a b = M a.rev b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SatakeParameters"]
+    m2["WeylModuleLattices"]
+    m3["InverseParameter"]
+    m4["ArchimedeanParameters"]
+    m5["Separation02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicForms.Defs](../../Statements/AutomorphicForms/Defs.lean) · [TransposeInverse.SatakeParameters](SatakeParameters.lean) · [CochainOperators.WeylModuleLattices](../../Statements/CochainOperators/WeylModuleLattices.lean) · [Satake.InverseParameter](../../../../Reciprocity/RegularWeight/HeckeAlgebras/Satake/InverseParameter.lean) · [TransposeInverse.ArchimedeanParameters](ArchimedeanParameters.lean) · [PeterssonProduct.Separation02](../PeterssonProduct/Separation02.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [TransposeInverse/GenericTwist](GenericTwist.lean) → [LocalComponents/Dual](../../Families/LocalComponents/Dual.lean) |
 | LFunctions | 1 | [TransposeInverse/HarishChandraDual](HarishChandraDual.lean) → [SplitLocalConstants/PolarisedParameters](../../LFunctions/SplitLocalConstants/PolarisedParameters.lean) |
 | PeterssonProduct | 1 | [TransposeInverse/SatakeParameters](SatakeParameters.lean) → [PeterssonProduct/Separation02](../PeterssonProduct/Separation02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

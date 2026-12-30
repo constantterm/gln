@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Fixed/Main
 
 [Deep/Main](Main.lean) → [Fixed/Main](../Fixed/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `mem_classes`
 
-~~~lean
-theorem deepStep (h : Setting ρ Φ) : DeepStep ρ Φ := by
-~~~
+In this directory, [Deep.Classes](Classes.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L174) at line 174
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem frequently_exists_fixed (h : Setting ρ Φ) (he : IsGeneral ρ (Φ.proj e)) (δ : ℕ) :
-~~~
+The conclusion is
+
+$$
+\eta \in \mathsf{classes} \thinspace \Phi \thinspace n \leftrightarrow \eta \in \mathsf{DualModule} . \mathsf{filtration} \thinspace \Phi \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_classes
+    {n : ℕ} :
+    η ∈ classes Φ n ↔ η ∈ DualModule.filtration Φ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Growth"]
+    m1["Classes"]
+    m2["Reduction"]
+    m3["Coordinates"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Deep.Growth](Growth.lean) · [Deep.Classes](Classes.lean) · [Deep.Reduction](Reduction.lean) · [Basic.Coordinates](../Basic/Coordinates.lean) · [Deep.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Fixed | 1 | [Deep/Main](Main.lean) → [Fixed/Main](../Fixed/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

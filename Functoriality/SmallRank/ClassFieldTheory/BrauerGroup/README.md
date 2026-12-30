@@ -16,17 +16,52 @@ One exit from this directory is [KrasnerGlobalisation](KrasnerGlobalisation.lean
 
 [BrauerGroup/KrasnerGlobalisation](KrasnerGlobalisation.lean) → [LocalLanglands/Models](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Models.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KrasnerGlobalisation.lean](KrasnerGlobalisation.lean#L142) at line 142
+## Statement of `toAb_surj`
 
-~~~lean
-theorem hasMatrixRepresentation_cyclotomicPoint {m : ℕ} [NeZero m] (z : D) (hz : z ^ m = 1) (hn0 : 0 < n) (hd : Module.finrank x.K D = n ^ 2)
-~~~
+In this directory, [BrauerGroup.PrescribedNormClasses](PrescribedNormClasses.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicAlgebra.lean](CyclicAlgebra.lean#L1062) at line 1062
+- $\lbrace H : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem core (hn : Module.finrank E L = n) (hσ : ∀ τ, τ ∈ Subgroup.zpowers σ)
-~~~
+- $( c : \mathsf{Ab} \thinspace H )$
+
+The conclusion is
+
+$$
+\exists g : H , \mathsf{toAb} \thinspace g = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toAb_surj
+    {H : Subgroup G}
+    (c : Ab H) :
+    ∃ g : H, toAb g = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KrasnerGlobalisation"]
+    m1["PrescribedNormClasses"]
+    m2["AlbertBrauerHasseNoether"]
+    m3["CyclicAlgebra"]
+    m4["JacquetLanglands<br/>Reductions"]
+    m5["QuadraticEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BrauerGroup.KrasnerGlobalisation](KrasnerGlobalisation.lean) · [BrauerGroup.PrescribedNormClasses](PrescribedNormClasses.lean) · [BrauerGroup.AlbertBrauerHasseNoether](AlbertBrauerHasseNoether.lean) · [BrauerGroup.CyclicAlgebra](CyclicAlgebra.lean) · [SimpleTraceFormula.JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) · [QuaternionComparison.QuadraticEmbeddings](../../TraceFormula/QuaternionComparison/QuadraticEmbeddings.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [BrauerGroup/CyclicAlgebra](CyclicAlgebra.lean) → [AlgebrasWithInvolution/Landherr](../../Adeles/AlgebrasWithInvolution/Landherr.lean) |
 | Reciprocity | 3 | [BrauerGroup/KrasnerGlobalisation](KrasnerGlobalisation.lean) → [LocalLanglands/Models](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Models.lean) |
 | Assembly | 2 | [BrauerGroup/AlbertBrauerHasseNoether](AlbertBrauerHasseNoether.lean) → [SimpleTraceFormula/LocalJacquetLanglands](../../Assembly/SimpleTraceFormula/LocalJacquetLanglands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

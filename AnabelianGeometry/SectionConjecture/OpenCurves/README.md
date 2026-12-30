@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [OpenCurves/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L50) at line 50
+## Statement of `Generic.exists_point`
 
-~~~lean
-structure OpenConclusion : Prop where
-~~~
+In this directory, [OpenCurves.RationalPlaces](RationalPlaces.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( h : \mathsf{IsCentre} \thinspace G . \eta \thinspace v \thinspace z )$
 
-~~~lean
-theorem SectionsAndComplements.birationalConjecture : SectionsAndComplements.BirationalConjecture :=
-~~~
+- $( \mathsf{hv} : \mathsf{IsRational} \thinspace K \thinspace v )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{RatPoint} \thinspace X , x . \mathsf{point} = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Generic.exists_point
+    (h : IsCentre G.η v z)
+    (hv : IsRational K v) :
+    ∃ x : RatPoint X, x.point = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RationalPlaces"]
+    m2["FunctionFieldDefs"]
+    m3["Main"]
+    m4["SchemeForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenCurves.Statement](Statement.lean) · [OpenCurves.RationalPlaces](RationalPlaces.lean) · [OpenCurves.FunctionFieldDefs](FunctionFieldDefs.lean) · [SchemesToFields.Main](../SchemesToFields/Main.lean) · [OpenCurves.SchemeForms](SchemeForms.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [OpenCurves/Main](Main.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [UnitaryAscent/SphericalLine](UnitaryAscent/Sphe
 
 [UnitaryAscent/SphericalLine](UnitaryAscent/SphericalLine.lean) → [Conjugates/NewVector](../../../Reciprocity/LocalLanglands/Conjugates/NewVector.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitaryAscent/SphericalLine.lean](UnitaryAscent/SphericalLine.lean#L26) at line 26
+## Statement of `mem_unitPreimageIdeal`
 
-~~~lean
-theorem sph_le_one (ρ : Rp (GLv (Fin N) w)) (g : ρ.Good) : Module.finrank ℂ (fx ρ (SymplecticTransfer.IntegralGLSubgroup w (Fin N))) ≤ 1 := by
-~~~
+In this subtree, [FundamentalLemma.StableLatticesIdeals](FundamentalLemma/StableLatticesIdeals.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitarySpectralSide/FromTwistedTraceFormula.lean](UnitarySpectralSide/FromTwistedTraceFormula.lean#L38) at line 38
+- $( s : E )$
 
-~~~lean
-theorem spec_of : TwistedTraceFormula.TwistedTraceIdentityCMField → TwistedSpectralExpansion := fun H E _ _ n hU hC l => by
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{aI} \thinspace \Phi \thinspace u \leftrightarrow \exists t , \Phi \thinspace s = u \cdot \Phi \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unitPreimageIdeal
+    (s : E) :
+    s ∈ aI Φ u ↔ ∃ t, Φ s = u * Φ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetRallis<br/>LatticeIdentity"]
+    m1["StableLatticesIdeals"]
+    m2["Statements"]
+    m3["HermitianSpaces"]
+    m4["WeightedCorrespondence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalLemma.JacquetRallisLatticeIdentity](FundamentalLemma/JacquetRallisLatticeIdentity.lean) · [FundamentalLemma.StableLatticesIdeals](FundamentalLemma/StableLatticesIdeals.lean) · [Compatibility.Statements](../../../ForMathlib/Compatibility/Statements.lean) · [FundamentalLemma.HermitianSpaces](FundamentalLemma/HermitianSpaces.lean) · [FundamentalLemma.WeightedCorrespondence](FundamentalLemma/WeightedCorrespondence.lean)
 
 ## Subdirectories
 
@@ -99,5 +129,3 @@ theorem spec_of : TwistedTraceFormula.TwistedTraceIdentityCMField → TwistedSpe
 | ArtinConjecture | 73 | [OrbitalIntegrals/TransferInvariance](OrbitalIntegrals/TransferInvariance.lean) → [TotallyComplexCohomology/ParameterInduction](../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) |
 | Assembly | 66 | [FundamentalLemma/HermitianSpaces](FundamentalLemma/HermitianSpaces.lean) → [UnitaryGroups/GaloisRepresentations](../Assembly/UnitaryGroups/GaloisRepresentations.lean) |
 | HarmonicAnalysis | 38 | [GeneralisedEigenfunctions/PointwiseOperators](GeneralisedEigenfunctions/PointwiseOperators.lean) → [HilbertSchmidt/WeightedCountingBound](../HarmonicAnalysis/HilbertSchmidt/WeightedCountingBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

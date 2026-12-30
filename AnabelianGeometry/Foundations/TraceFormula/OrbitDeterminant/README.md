@@ -16,17 +16,50 @@ One exit from this directory is [ValuesAtPlaces](ValuesAtPlaces.lean), imported 
 
 [OrbitDeterminant/ValuesAtPlaces](ValuesAtPlaces.lean) → [OrbitEulerProducts/FrobeniusPermutation](../../LFunctions/OrbitEulerProducts/FrobeniusPermutation.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlaces.lean](ValuesAtPlaces.lean#L82) at line 82
+## Statement of `place_valuation_algebraMap_le_one₂`
 
-~~~lean
-theorem valuation_symm_le_unif_pow (s : ConstantPreservingAut₃ k F) (V : HPlace k F)
-~~~
+In this directory, [OrbitDeterminant.ValuesAtPlaces](ValuesAtPlaces.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem detAddOrbit_holds : DeterminantAddOrbit :=
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_algebraMap_le_one₂
+    (V : HPlace k F)
+    (c : k) :
+    V.1.valuation (algebraMap k F c) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["ValuesAtPlaces"]
+    m2["Defs"]
+    m3["Kernel"]
+    m4["FrobeniusPermutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenericPoint.Evaluation](../../Curves/GenericPoint/Evaluation.lean) · [OrbitDeterminant.ValuesAtPlaces](ValuesAtPlaces.lean) · [DualTraceFormula.Defs](../DualTraceFormula/Defs.lean) · [OrbitDeterminant.Kernel](Kernel.lean) · [OrbitEulerProducts.FrobeniusPermutation](../../LFunctions/OrbitEulerProducts/FrobeniusPermutation.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DualTraceFormula | 1 | [OrbitDeterminant/Main](Main.lean) → [DualTraceFormula/Main](../DualTraceFormula/Main.lean) |
 | LFunctions | 1 | [OrbitDeterminant/ValuesAtPlaces](ValuesAtPlaces.lean) → [OrbitEulerProducts/FrobeniusPermutation](../../LFunctions/OrbitEulerProducts/FrobeniusPermutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

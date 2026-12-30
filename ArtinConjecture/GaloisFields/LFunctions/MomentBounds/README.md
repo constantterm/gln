@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [MomentBounds/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `sh_zero`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.cutoffMomentBoundReduction_holds : ArtinGalois.MeanValueTheory.CutoffMomentBoundReduction :=
-~~~
+In this directory, [MomentBounds.TameData](TameData.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeMember.lean](LargeMember.lean#L15) at line 15
+- $( u : \mathbb{C} )$
 
-~~~lean
-theorem member (E : Env W c i e₂ NB R) (h72 : IntegratedMeanBoundAt W c i e₂ NB R)
-~~~
+The conclusion is
+
+$$
+\mathsf{sh} \thinspace ( 0 : B . P \to \mathbb{C} ) \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_zero
+    (u : ℂ) :
+    sh (0 : B.P → ℂ) u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["TameData"]
+    m2["FiniteSeriesIntegrals"]
+    m3["TruncatedMonomials"]
+    m4["SeriesBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [MomentBounds.TameData](TameData.lean) · [MomentBounds.FiniteSeriesIntegrals](FiniteSeriesIntegrals.lean) · [WickPairings.TruncatedMonomials](../WickPairings/TruncatedMonomials.lean) · [KernelProducts.SeriesBound](../KernelProducts/SeriesBound.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KernelProducts | 2 | [MomentBounds/TameData](TameData.lean) → [KernelProducts/SeriesBound](../KernelProducts/SeriesBound.lean) |
 | WickPairings | 2 | [MomentBounds/SmoothCutoffTransforms](SmoothCutoffTransforms.lean) → [WickPairings/Main](../WickPairings/Main.lean) |
 | MeanValueAssembly | 1 | [MomentBounds/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

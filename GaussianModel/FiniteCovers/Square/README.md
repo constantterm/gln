@@ -16,17 +16,47 @@ One exit from this directory is [PlaneExistence](PlaneExistence.lean), imported 
 
 [Square/PlaneExistence](PlaneExistence.lean) → [InfinitePlace/Main](../InfinitePlace/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PlaneExistence.lean](PlaneExistence.lean#L67) at line 67
+## Statement of `good_curve`
 
-~~~lean
-theorem inside_curve : Inside S.E.act q (S.curve q lie) := have ⟨_, _, _, _, _, h⟩ := S.exists_plane' q lie; h.inside
-~~~
+In this directory, [Square.PlaneExistence](PlaneExistence.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianModel.lean](GaussianModel.lean#L7) at line 7
+- $( p )$
 
-~~~lean
-theorem exists_gauss {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (P : Plane L Z) {S : Set Site} (c : S.Countable) :
-~~~
+The conclusion is
+
+$$
+p \in ( S . \mathsf{curve} \thinspace q \thinspace \mathsf{lie} ) . \mathsf{good} \leftrightarrow \forall u \in S . T . \mathsf{inertia} \thinspace p , q \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_curve
+    (p) :
+    p ∈ (S.curve q lie).good ↔ ∀ u ∈ S.T.inertia p, q u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieCoverPlane"]
+    m1["PlaneExistence"]
+    m2["Quotient"]
+    m3["Main"]
+    m4["Companions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Construction.LieCoverPlane](Construction/LieCoverPlane.lean) · [Square.PlaneExistence](PlaneExistence.lean) · [Square.Quotient](Quotient.lean) · [InfinitePlace.Main](../InfinitePlace/Main.lean) · [Purity.Companions](../Assembly/Purity/Companions.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Converse | 3 | [Construction/LieCoverPlane](Construction/LieCoverPlane.lean) → [TowerConstruction/Tower](../Converse/TowerConstruction/Tower.lean) |
 | Assembly | 2 | [Square/QuotientHypothesis](QuotientHypothesis.lean) → [Purity/UnramifiedPlanes](../Assembly/Purity/UnramifiedPlanes.lean) |
 | InfinitePlace | 2 | [Square/PlaneExistence](PlaneExistence.lean) → [InfinitePlace/Main](../InfinitePlace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

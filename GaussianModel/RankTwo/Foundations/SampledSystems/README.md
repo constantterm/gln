@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [MainComponent/
 
 [SampledSystems/Basic](Basic.lean) → [Basic/Proportions](../../MainComponent/Basic/Proportions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L207) at line 207
+## Statement of `isSub_iff`
 
-~~~lean
-protected theorem comp : (X.comp e).IsSub (Y.comp e) := by
-~~~
+In this directory, [SampledSystems.Basic](Basic.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HallLemma.lean](HallLemma.lean#L74) at line 74
+- $[ \mathsf{HasLim} \thinspace A ]$
 
-~~~lean
-theorem Samp.exists_general [IsRich K] (X : Samp K P) (w : Weight P) [X.HasMeanExchangeableKernel w] (lo : 0 ≤ r) (hi : r ≤ X.size) (e : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+X . \mathsf{IsSub} \thinspace ( \mathsf{sampledSystem}_{2} \thinspace N \thinspace A ) \leftrightarrow \exists J \le N , \mathsf{sampledSystem}_{2} \thinspace J \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSub_iff
+    [HasLim A] :
+    X.IsSub (sampledSystem₂ N A) ↔ ∃ J ≤ N, sampledSystem₂ J A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hull"]
+    m1["Basic"]
+    m2["Hull.Product"]
+    m3["ChangeOfBasis"]
+    m4["Embedding"]
+    m5["SampledSystems.Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SampledSystems.Hull](Hull.lean) · [SampledSystems.Basic](Basic.lean) · [Hull.Product](../../../MaassForms/Variety/Hull/Product.lean) · [SampledSystems.ChangeOfBasis](ChangeOfBasis.lean) · [SampledSystems.Embedding](Embedding.lean) · [SampledSystems.Product](Product.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 13 | [SampledSystems/Rank](Rank.lean) → [Frames/BalancedLatticeSections](../../Heights/Frames/BalancedLatticeSections.lean) |
 | Congruence | 12 | [SampledSystems/ChangeOfBasis](ChangeOfBasis.lean) → [Types/NearBlocks](../../Congruence/FibreToQuadrics/Types/NearBlocks.lean) |
 | LangtonValuedLattices | 11 | [SampledSystems/ChangeOfBasis](ChangeOfBasis.lean) → [LangtonValuedLattices/SampledSystems](../LangtonValuedLattices/SampledSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

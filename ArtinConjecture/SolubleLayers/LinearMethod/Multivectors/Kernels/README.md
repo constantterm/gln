@@ -16,17 +16,47 @@ One exit from this directory is [ApproximateEquivariance](ApproximateEquivarianc
 
 [Kernels/ApproximateEquivariance](ApproximateEquivariance.lean) → [Scalars/OneField](../Scalars/OneField.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateEquivariance.lean](ApproximateEquivariance.lean#L171) at line 171
+## Statement of `tr_one`
 
-~~~lean
-theorem Reader.Reads.eventually (h : r.Reads Z S Λ π C) (sph : HasSph X 𝒱 π (Λ v) ω) {s c} (hω : Inv (!s) c ω) (n : ℕ) :
-~~~
+In this directory, [Kernels.Lemmas](Lemmas.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairing.lean](Pairing.lean#L63) at line 63
+- $( \delta )$
 
-~~~lean
-theorem isFun_recip [IsScalarTower B.F₀ K Qb] {g : P → GQ} (hX : X.Along g) (A : Op.Aux p K) {f} (hf : f ∈ CharacterLocallyConstantSpan p K.fixingSubgroup (above p A.S)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace \delta \thinspace 1 \thinspace 1 \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_one
+    (δ) :
+    tr δ 1 1 t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lemmas"]
+    m2["Basic"]
+    m3["StandardTests"]
+    m4["Multilinear"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Kernels.Defs](Defs.lean) · [Kernels.Lemmas](Lemmas.lean) · [Eigenvalues.Basic](../../ZetaOperator/Eigenvalues/Basic.lean) · [ZetaOperator.StandardTests](../../ZetaOperator/StandardTests.lean) · [Kernels.Multilinear](Multilinear.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scalars | 3 | [Kernels/ApproximateEquivariance](ApproximateEquivariance.lean) → [Scalars/OneField](../Scalars/OneField.lean) |
 | HeckeKernels | 1 | [Kernels/Defs](Defs.lean) → [HeckeKernels/DeeperLevel](../HeckeKernels/DeeperLevel.lean) |
 | LocalComponents | 1 | [Kernels/Defs](Defs.lean) → [LocalComponents/PadicClasses](../LocalComponents/PadicClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

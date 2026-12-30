@@ -16,17 +16,47 @@ One exit from this directory is [Comparison/Main](Comparison/Main.lean), importe
 
 [Comparison/Main](Comparison/Main.lean) → [BlockStep/LawsAtStage](../../../AllFields/EveryField/BlockStep/LawsAtStage.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison/Main.lean](Comparison/Main.lean#L18) at line 18
+## Statement of `lv_part_eq`
 
-~~~lean
-theorem hP_final (pos : n ≠ 0) (s : ℕ) : ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (κ : X.KroneckerData R) (S : Set (Pl K))
-~~~
+In this subtree, [Comparison.ReciprocityThroughFace](Comparison/ReciprocityThroughFace.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L99) at line 99
+- $( x : \mathsf{GA} \thinspace K \thinspace n )$
 
-~~~lean
-theorem koszulMapLaws_of_comparison (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) {R : Type} [CommRing R] [Algebra ℤ_[p] R] [IsSt p R] (κ : X.KroneckerData R) (S : Set (Pl K))
-~~~
+The conclusion is
+
+$$
+\mathsf{lv} \thinspace n^{\prime} \thinspace S \thinspace ( \mathsf{part} \thinspace S \thinspace x ) = \mathsf{lv} \thinspace n^{\prime} \thinspace S \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lv_part_eq
+    (x : GA K n) :
+    lv n' S (part S x) = lv n' S x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaceComparison"]
+    m1["ReciprocityThroughFace"]
+    m2["Main"]
+    m3["FiniteStageIdentity"]
+    m4["LawsAtStage"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Rigidity.FaceComparison](../../../AllFields/EveryField/Compressions/Rigidity/FaceComparison.lean) · [Comparison.ReciprocityThroughFace](Comparison/ReciprocityThroughFace.lean) · [Comparison.Main](Comparison/Main.lean) · [Rigidity.FiniteStageIdentity](../../../AllFields/EveryField/Compressions/Rigidity/FiniteStageIdentity.lean) · [BlockStep.LawsAtStage](../../../AllFields/EveryField/BlockStep/LawsAtStage.lean)
 
 ## Subdirectories
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [Comparison/Main](Comparison/Main.lean) → [BlockStep/LawsAtStage](../../../AllFields/EveryField/BlockStep/LawsAtStage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

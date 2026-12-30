@@ -16,17 +16,44 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Position
 
 [GreenMeasure/Theorems](Theorems.lean) → [QuotientsAndSubgroups/Places](../../Position/QuotientsAndSubgroups/Places.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeMeasure.lean](LatticeMeasure.lean#L125) at line 125
+## Statement of `sub_le_sub`
 
-~~~lean
-theorem exists_lattice [VComplete E] (P) (d : x.depth ≠ 0) (t : x.depth ≠ ∞) : ∃ m τ J, Jets (κ := Fin (m + 1)) (action e Δ.toSeriesSpace) (Δ.ker P x) τ J ∧
-~~~
+In this directory, [GreenMeasure.RightIdeals](RightIdeals.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Crossing.lean](Crossing.lean#L124) at line 124
+The conclusion is
 
-~~~lean
-theorem Disc.deep_le (f : B.Fits C P) (d : x.depth ≠ 0) (d' : y.depth ≠ 0) (h : Δ.G P x y ≤ .ofReal s) : deep s ≤ Δ.ker B.adj x ⊔ Δ.ker C y := by
-~~~
+$$
+\mathsf{sub} \thinspace I \le \mathsf{sub} \thinspace J \leftrightarrow I \le J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_sub :
+    sub I ≤ sub J ↔ I ≤ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["RightIdeals"]
+    m2["QuotientLattice"]
+    m3["LatticeMeasure"]
+    m4["SubstitutionCalculus02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PowerSeries.Theorems](../PowerSeries/Theorems.lean) · [GreenMeasure.RightIdeals](RightIdeals.lean) · [GreenMeasure.QuotientLattice](QuotientLattice.lean) · [GreenMeasure.LatticeMeasure](LatticeMeasure.lean) · [PowerSeries.SubstitutionCalculus02](../PowerSeries/SubstitutionCalculus02.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [GreenMeasure/Theorems](Theorems.lean) → [Kernels/CompletionIsDisc](../../Completion/Kernels/CompletionIsDisc.lean) |
 | Cone | 1 | [GreenMeasure/Theorems](Theorems.lean) → [Cone/PeriodicPlaces](../../Cone/PeriodicPlaces.lean) |
 | Curve | 1 | [GreenMeasure/Theorems](Theorems.lean) → [Curve/GreenCoordinates](../Curve/GreenCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

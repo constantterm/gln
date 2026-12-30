@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [AngleSeparation/Main](Main.lean) → [Orbits/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `exists_denominator`
 
-~~~lean
-theorem exists_moves {c} (u : F.HasUnit Q c) (R : S.Realises Y) (lim : Y.HasLimits) (h : Y.Faithful) : ∃ T : Set (Member × G), T.Countable ∧
-~~~
+In this directory, [AngleSeparation.RationalMatrixGroups](RationalMatrixGroups.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctJets.lean](DistinctJets.lean#L79) at line 79
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Differs.exists_jets (n : Angle.frac y = φ) (d : Differs Y.toRules (slide φ)) {C : ℝ} (z : 0 < C) : ∃ δ > 0, ∃ (r : Leg) (g : G),
-~~~
+- $[ \mathsf{Finite} \thinspace J ]$
+
+- $( x : J \to \mathsf{Frac} )$
+
+The conclusion is
+
+$$
+\exists d \ne 0 , \forall j , \exists a , \mathsf{toFrac} \thinspace a = \mathsf{toFrac} \thinspace d \cdot x \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator
+    {J : Type}
+    [Finite J]
+    (x : J → Frac) :
+    ∃ d ≠ 0, ∀ j, ∃ a, toFrac a = toFrac d * x j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOrderAngles"]
+    m1["RationalMatrixGroups"]
+    m2["SpaceOfLattices"]
+    m3["ValueStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AngleSeparation.FiniteOrderAngles](FiniteOrderAngles.lean) · [AngleSeparation.RationalMatrixGroups](RationalMatrixGroups.lean) · [Lattices.SpaceOfLattices](../../../../Lattices/SpaceOfLattices.lean) · [AngleSeparation.ValueStabiliser](ValueStabiliser.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [AngleSeparation/Main](Main.lean) → [Orbits/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

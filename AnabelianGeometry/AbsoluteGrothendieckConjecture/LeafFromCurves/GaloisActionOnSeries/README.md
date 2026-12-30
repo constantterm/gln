@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaloisActionOnSeries/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `subst_curveLog_C_mul`
 
-~~~lean
-theorem actionOnCurveDatum_holds₃ (p : ℕ) [Fact p.Prime] : ActionOnCurveDatum p := by
-~~~
+In this directory, [GaloisActionOnSeries.CoordinateIdentities](CoordinateIdentities.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L101) at line 101
+- $( c : \mathsf{Cp} )$
 
-~~~lean
-theorem at_actLaws (hua : D.Pua) : semilinearActionLaws S (integralSeriesAction D hua) where
-~~~
+- $( h : S . \mathsf{PS} )$
+
+The conclusion is
+
+$$
+\mathsf{subst} \thinspace D . l \thinspace ( C \thinspace c \cdot h ) = C \thinspace c \cdot \mathsf{subst} \thinspace D . l \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subst_curveLog_C_mul
+    (c : Cp)
+    (h : S.PS) :
+    subst D.l (C c * h) = C c * subst D.l h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearAction"]
+    m1["CoordinateIdentities"]
+    m2["Integrality"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisActionOnSeries.SemilinearAction](SemilinearAction.lean) · [GaloisActionOnSeries.CoordinateIdentities](CoordinateIdentities.lean) · [GaloisActionOnSeries.Integrality](Integrality.lean) · [GaloisActionOnSeries.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafFromCurvesAndDiscs.lean | 1 | [GaloisActionOnSeries/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

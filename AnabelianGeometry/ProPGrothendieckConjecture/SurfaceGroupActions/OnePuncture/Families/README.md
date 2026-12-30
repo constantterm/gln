@@ -16,17 +16,50 @@ One exit from this directory is [ScalarCommutant](ScalarCommutant.lean), importe
 
 [Families/ScalarCommutant](ScalarCommutant.lean) → [Steps/Part10](../../GenusZero/Steps/Part10.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ScalarCommutant.lean](ScalarCommutant.lean#L131) at line 131
+## Statement of `matrix_emptySeries_ext_constantCoeff`
 
-~~~lean
-theorem scalarCommutant_of_specialization (s : HasScalarCommutant₃ ρ') : HasScalarCommutant₃ ρ :=
-~~~
+In this directory, [Families.ThickFamily](ThickFamily.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingTermDual.lean](LeadingTermDual.lean#L63) at line 63
+- $\lbrace a \thinspace b : \mathsf{Matrix} \thinspace n \thinspace n \thinspace ( \mathsf{PS} \thinspace p \thinspace \mathsf{Empty} ) \rbrace$
 
-~~~lean
-theorem leadingTerm_dual_eq_lift {D E : X.Q → Matrix n n (PS p Unit)} (hD : IsFamilyDerivation α D) (e : D = powerSeriesVariable p • E) {w : WordCombination X} {m δ} (h : HasOrderWithLeadingTerm w m δ) …
-~~~
+- $( h : \forall k \thinspace l , a \thinspace k \thinspace l \thinspace 0 = b \thinspace k \thinspace l \thinspace 0 )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_emptySeries_ext_constantCoeff
+    {a b : Matrix n n (PS p Empty)}
+    (h : ∀ k l, a k l 0 = b k l 0) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTermStatements"]
+    m1["ThickFamily"]
+    m2["FreeProPEvaluation"]
+    m3["GoodDeformation"]
+    m4["Implications"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroupActions.LeadingTermStatements](../../LeadingTermStatements.lean) · [Families.ThickFamily](ThickFamily.lean) · [UnipotentFunctions.FreeProPEvaluation](../../UnipotentFunctions/FreeProPEvaluation.lean) · [GeneralPosition.GoodDeformation](../../GenusOneOnePuncture/GeneralPosition/GoodDeformation.lean) · [Assembly.Implications](../Assembly/Implications.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZero | 3 | [Families/LeadingTermDual](LeadingTermDual.lean) → [Steps/Part12](../../GenusZero/Steps/Part12.lean) |
 | Commutant | 1 | [Families/ScalarCommutant](ScalarCommutant.lean) → [Commutant/Main](../Commutant/Main.lean) |
 | MarkedGroups | 1 | [Families/Part01](Part01.lean) → [FramesAndDerivations/InnerDuality](../../../MarkedGroups/FramesAndDerivations/InnerDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

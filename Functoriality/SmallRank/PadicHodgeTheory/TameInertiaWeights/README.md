@@ -16,17 +16,55 @@ One exit from this directory is [EmbeddingsKrasner](EmbeddingsKrasner.lean), imp
 
 [TameInertiaWeights/EmbeddingsKrasner](EmbeddingsKrasner.lean) → [PeriodRingComparison/MonodromyScaling](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PeriodRingComparison/MonodromyScaling.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingsKrasner.lean](EmbeddingsKrasner.lean#L696) at line 696
+## Statement of `exists_gal`
 
-~~~lean
-theorem transport : Transport := by
-~~~
+In this directory, [TameInertiaWeights.EmbeddingsKrasner](EmbeddingsKrasner.lean#L163) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameGenerator.lean](TameGenerator.lean#L127) at line 127
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
 
-~~~lean
-theorem tameStruct : TameStruct := fun _ _ hP hp h =>
-~~~
+- $( h : \mathsf{Ind} \thinspace j \thinspace P )$
+
+- $( h^{\prime} : \mathsf{Ind} \thinspace j^{\prime} \thinspace P )$
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma \thinspace p , \forall x , \gamma \thinspace ( j \thinspace x ) = j^{\prime} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_gal
+    (hP : P.IsMaximal)
+    (h : Ind j P)
+    (h' : Ind j' P) :
+    ∃ γ : Γ p, ∀ x, γ (j x) = j' x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistableToCrystalline"]
+    m1["EmbeddingsKrasner"]
+    m2["Statements"]
+    m3["TameGenerator"]
+    m4["MonodromyScaling"]
+    m5["DecompositionGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TameInertiaWeights.SemistableToCrystalline](SemistableToCrystalline.lean) · [TameInertiaWeights.EmbeddingsKrasner](EmbeddingsKrasner.lean) · [TameInertiaWeights.Statements](Statements.lean) · [TameInertiaWeights.TameGenerator](TameGenerator.lean) · [PeriodRingComparison.MonodromyScaling](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PeriodRingComparison/MonodromyScaling.lean) · [AdmissibleRepresentations.DecompositionGroup](../AdmissibleRepresentations/DecompositionGroup.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [TameInertiaWeights/BreuilKisinRatios](BreuilKisinRatios.lean) → [Adequacy/TameCase](../../GaloisRepresentations/Adequacy/TameCase.lean) |
 | GroupTheory | 3 | [TameInertiaWeights/BreuilKisinRatios](BreuilKisinRatios.lean) → [LarsenPink/RootSubgroupPermutation](../../GroupTheory/LarsenPink/RootSubgroupPermutation.lean) |
 | AdmissibleRepresentations | 2 | [TameInertiaWeights/EmbeddingsKrasner](EmbeddingsKrasner.lean) → [AdmissibleRepresentations/DecompositionGroup](../AdmissibleRepresentations/DecompositionGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

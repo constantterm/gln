@@ -16,17 +16,44 @@ One exit from this directory is [Bound](Bound.lean), imported by [GL3/WeilGroupC
 
 [Continuation/Bound](Bound.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../../WeilGroupCharacters/RiemannZerosAndPoles.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L108) at line 108
+## Statement of `continuous`
 
-~~~lean
-theorem exists_bound (d d' : ℝ) (P : Finset Nat.Primes) : ∃ c : ℝ, ∀ (a : ℝ → ℂ) (n : ℝ → ℕ) (b : ℕ → ℕ → ℂ) (B A : ℂ),
-~~~
+In this directory, [Continuation.FourierTransform](FourierTransform.lean#L44) gives the following theorem. Section variables and instances remain in scope.
 
-From [FourierTransform.lean](FourierTransform.lean#L81) at line 81
+The conclusion is
 
-~~~lean
-theorem integral {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ] {K : ℝ → X → ℂ} {w : X → ℝ} {r : X → ℂ}
-~~~
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{hat} \thinspace \varphi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous :
+    Continuous (hat φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierTransform"]
+    m1["AnalyticContinuation"]
+    m2["LFunctionProperties"]
+    m3["Convergence"]
+    m4["ConverseHypotheses"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Continuation.FourierTransform](FourierTransform.lean) · [WeilGroupCharacters.AnalyticContinuation](../../../WeilGroupCharacters/AnalyticContinuation.lean) · [ErrorEulerProduct.LFunctionProperties](../../ErrorEulerProduct/LFunctionProperties.lean) · [ErrorEulerProduct.Convergence](../../ErrorEulerProduct/Convergence.lean) · [WeilGroupCharacters.ConverseHypotheses](../../../WeilGroupCharacters/ConverseHypotheses.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeilGroupCharacters | 3 | [Continuation/Bound](Bound.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../../WeilGroupCharacters/RiemannZerosAndPoles.lean) |
 | ErrorEulerProduct | 2 | [Continuation/Bound](Bound.lean) → [ErrorEulerProduct/WeakFunctionalEquation](../../ErrorEulerProduct/WeakFunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

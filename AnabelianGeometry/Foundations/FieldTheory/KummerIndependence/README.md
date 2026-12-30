@@ -16,17 +16,56 @@ One exit from this directory is [FixingSubgroupIndex](FixingSubgroupIndex.lean),
 
 [KummerIndependence/FixingSubgroupIndex](FixingSubgroupIndex.lean) → [NormalisedValues/FiniteIndexStabiliser](../../AbelianVarieties/NormalisedValues/FiniteIndexStabiliser.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixingSubgroupIndex.lean](FixingSubgroupIndex.lean#L44) at line 44
+## Statement of `branchRationalFunctions_ne`
 
-~~~lean
-theorem idx_holds : GeometricImageFiniteIndex := by
-~~~
+In this directory, [KummerIndependence.ThreeLinearFunctions](ThreeLinearFunctions.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionCount.lean](TorsionCount.lean#L12) at line 12
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ncard_torsion_pi_three_zmod_le (N M : ℕ) [NeZero N] (hM : 1 ≤ M) :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( c : F )$
+
+- $( w : \mathsf{Fin} \thinspace 3 )$
+
+Here $\mathbf{N1}$ denotes `BranchRationalFunctions`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace c \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem branchRationalFunctions_ne
+    {F : Type}
+    [Field F]
+    (c : F)
+    (w : Fin 3) :
+    BranchRationalFunctions c w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExceptionalSet"]
+    m1["ThreeLinearFunctions"]
+    m2["Independence"]
+    m3["KummerCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LPolynomialDivisibility.ExceptionalSet](../../LFunctions/LPolynomialDivisibility/ExceptionalSet.lean) · [KummerIndependence.ThreeLinearFunctions](ThreeLinearFunctions.lean) · [KummerIndependence.Independence](Independence.lean) · [KummerIndependence.KummerCocycle](KummerCocycle.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [KummerIndependence/FixingSubgroupIndex](FixingSubgroupIndex.lean) → [NormalisedValues/FiniteIndexStabiliser](../../AbelianVarieties/NormalisedValues/FiniteIndexStabiliser.lean) |
 | Curves | 1 | [KummerIndependence/TorsionCount](TorsionCount.lean) → [PicardGroup/Main](../../Curves/PicardGroup/Main.lean) |
 | LFunctions | 1 | [KummerIndependence/Main](Main.lean) → [ModEllCongruence/FromModEll](../../LFunctions/ModEllCongruence/FromModEll.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

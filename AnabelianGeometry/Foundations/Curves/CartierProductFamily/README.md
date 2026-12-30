@@ -16,17 +16,48 @@ One exit from this directory is [GaloisTransport](GaloisTransport.lean), importe
 
 [CartierProductFamily/GaloisTransport](GaloisTransport.lean) → [DivisorSpecialization/RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisTransport.lean](GaloisTransport.lean#L70) at line 70
+## Statement of `semi_onto`
 
-~~~lean
-theorem algEquiv_map_mem_qa (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {h : ℕ} {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h)
-~~~
+In this directory, [CartierProductFamily.SemilinearInjective](SemilinearInjective.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalDivisorFixed.lean](RationalDivisorFixed.lean#L38) at line 38
+- $( \mathsf{hinj} : \forall t \in W , \varphi \thinspace t = 0 \to t = 0 )$
 
-~~~lean
-theorem galoisConj_eq_self_of_mem_gl (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) {C : Cv K Ω} (hC : C.IsCurveModel) (σ : Ω ≃ₐ[K] Ω)
-~~~
+- $( \mathsf{hd} : \mathsf{Module} . \mathsf{finrank} \thinspace \Omega \thinspace W = \mathsf{Module} . \mathsf{finrank} \thinspace \Omega \thinspace W^{\prime} )$
+
+The conclusion is
+
+$$
+\forall t \in W^{\prime} , \exists t^{\prime} \in W , \varphi \thinspace t^{\prime} = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semi_onto
+    (hinj : ∀ t ∈ W, φ t = 0 → t = 0)
+    (hd : Module.finrank Ω W = Module.finrank Ω W') :
+    ∀ t ∈ W', ∃ t' ∈ W, φ t' = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["SemilinearInjective"]
+    m2["TensorMultiplication<br/>Injective"]
+    m3["GenericDimension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CartierProductFamily.Part01](Part01.lean) · [CartierProductFamily.SemilinearInjective](SemilinearInjective.lean) · [CartierProductFamily.TensorMultiplicationInjective](TensorMultiplicationInjective.lean) · [CartierProductFamily.GenericDimension](GenericDimension.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [CartierProductFamily/TensorMultiplicationInjective](TensorMultiplicationInjective.lean) → [ThetaTensorBasis/SemilinearRankBound](../../AbelianVarieties/ThetaTensorBasis/SemilinearRankBound.lean) |
 | DivisorSpecialization | 1 | [CartierProductFamily/GaloisTransport](GaloisTransport.lean) → [DivisorSpecialization/RationalDivisorDifference](../DivisorSpecialization/RationalDivisorDifference.lean) |
 | ResiduePairingSpecialization | 1 | [CartierProductFamily/RationalDivisorFixed](RationalDivisorFixed.lean) → [ResiduePairingSpecialization/AlgebraicValues](../ResiduePairingSpecialization/AlgebraicValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

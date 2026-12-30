@@ -16,17 +16,47 @@ One exit from this directory is [PeriodMatrixBasisChange](PeriodMatrixBasisChang
 
 [WeightMonodromy/PeriodMatrixBasisChange](PeriodMatrixBasisChange.lean) → [IsobaricReciprocity/FontaineDirectSum](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/FontaineDirectSum.lean) → [IsobaricReciprocity/Main](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodMatrixBasisChange.lean](PeriodMatrixBasisChange.lean#L113) at line 113
+## Statement of `mem_killed`
 
-~~~lean
-theorem periods_smul (h : IsPeriodsOf M V e A) {η : PeriodRing ℓ} (const : η ∈ constants ℓ) (val : value ℓ η = 1) :
-~~~
+In this directory, [WeightMonodromy.PeriodFlag](PeriodFlag.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PureExtension.lean](PureExtension.lean#L158) at line 158
+- $\lbrace z : B \rbrace$
 
-~~~lean
-theorem isPure_of_grade {k n : Type} [Field k] [IsAlgClosed k] [CharZero k] [Fintype n] [DecidableEq n] {μ : n → ℕ} {Φ N : Matrix n n k}
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{killed} \thinspace S \leftrightarrow \exists \eta \in S , \eta \cdot z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_killed
+    {z : B} :
+    z ∈ killed S ↔ ∃ η ∈ S, η * z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodMatrixBasisChange"]
+    m1["PeriodFlag"]
+    m2["BlockTriangularMatrices"]
+    m3["RepresentationPurity"]
+    m4["Fontaine<br/>Semisimplification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.PeriodMatrixBasisChange](PeriodMatrixBasisChange.lean) · [WeightMonodromy.PeriodFlag](PeriodFlag.lean) · [WeightMonodromy.BlockTriangularMatrices](BlockTriangularMatrices.lean) · [WeightMonodromy.RepresentationPurity](RepresentationPurity.lean) · [PureRepresentations.FontaineSemisimplification](../../../../Results/Clauses/GaloisRepresentations/PureRepresentations/FontaineSemisimplification.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 7 | [WeightMonodromy/PeriodMatrixBasisChange](PeriodMatrixBasisChange.lean) → [IsobaricReciprocity/FontaineDirectSum](../../../../Results/Clauses/AutomorphicForms/IsobaricReciprocity/FontaineDirectSum.lean) |
 | Assembly | 1 | [WeightMonodromy/Main](Main.lean) → [WeightMonodromy/SmoothProjectiveVarieties](../../Assembly/WeightMonodromy/SmoothProjectiveVarieties.lean) |
 | EtaleCohomology | 1 | [WeightMonodromy/BlockTriangularMatrices](BlockTriangularMatrices.lean) → [WeightMonodromy/JordanHolder](../../EtaleCohomology/WeightMonodromy/JordanHolder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

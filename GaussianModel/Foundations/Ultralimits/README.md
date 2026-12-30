@@ -16,17 +16,45 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [Foundati
 
 [Ultralimits/Diagonal](Diagonal.lean) → [Limit/OptimalRepresentatives](../Limit/OptimalRepresentatives.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L54) at line 54
+## Statement of `flat_mem_lift`
 
-~~~lean
-theorem exists_slow_pos {p : ℝ → I → Prop} (h : ∀ ε > 0, ∀ᶠ i in l, p ε i) :
-~~~
+In this directory, [Ultralimits.Subquotient](Subquotient.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completeness.lean](Completeness.lean#L118) at line 118
+- $\lbrace t \rbrace$
 
-~~~lean
-theorem Ultra.complete [Unbounded (𝒰 : Filter I)] (Λ : Ultra 𝒰 L K) : Complete K := UltraOn.complete Λ Families.closed_top
-~~~
+The conclusion is
+
+$$
+S . \mathsf{flat} \thinspace t \in S . \mathsf{lift} \thinspace Y \leftrightarrow S . \mathsf{cls} \thinspace t \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_mem_lift
+    {t} :
+    S.flat t ∈ S.lift Y ↔ S.cls t ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Subquotient"]
+    m2["SubquotientRank"]
+    m3["DirectSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ultralimits.Basic](Basic.lean) · [Ultralimits.Subquotient](Subquotient.lean) · [Ultralimits.SubquotientRank](SubquotientRank.lean) · [Pullback.DirectSums](../../SteinbergRankThree/Picard/Slices/Cover/Pullback/DirectSums.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 6 | [Ultralimits/SubquotientRank](SubquotientRank.lean) → [Limits/DirectSum](../../MaassForms/HardSubspace/OrthogonalCopies/Limits/DirectSum.lean) |
 | Motives | 6 | [Ultralimits/Product](Product.lean) → [Stalks/GrowingFamilies](../Motives/Reductions/Stalks/GrowingFamilies.lean) |
 | RationalPoints | 6 | [Ultralimits/Quotient](Quotient.lean) → [Scalars/InheritedScalars](../../RationalPoints/Scalars/InheritedScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

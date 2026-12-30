@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [CharacterLifting/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `gr_lc`
 
-~~~lean
-theorem gr_holds : ElementsSeenByOpenHoms := by
-~~~
+In this directory, [CharacterLifting.Main](Main.lean#L47) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{PadicInt} . \mathsf{toZMod} : \mathbb{Z} \mathbf{N2} [ p ] \to \mathsf{ZMod} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_lc :
+    IsLocallyConstant (PadicInt.toZMod : ℤ_[p] → ZMod p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["Main"]
+    m2["UnramifiedMap"]
+    m3["ExponentWeight"]
+    m4["Statement"]
+    m5["TrivialAutomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [CharacterLifting.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [InertiaPreservation.ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [FieldMaps.TrivialAutomorphisms](../FieldMaps/TrivialAutomorphisms.lean)
 
 ## Files here
 
@@ -50,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomTheorem | 1 | [CharacterLifting/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MarkedGroups | 1 | [CharacterLifting/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
 | ProperCurves | 1 | [CharacterLifting/Main](Main.lean) → [ProperCurves/FirstOrderTerm](../ProperCurves/FirstOrderTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

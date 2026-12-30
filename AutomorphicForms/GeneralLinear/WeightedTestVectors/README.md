@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [WeightedTestVectors/Statement](Statement.lean) → [WeightedTestVectors/SmoothWeight](../Proofs/WeightedTestVectors/SmoothWeight.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `mem_ov_self_iff`
 
-~~~lean
-def WeightedArchimedeanTestVectors : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (m n : ℕ) (X : Dat k k) (h : m < n) (V : Submodule ℂ (AdelicBoundedContinuous k n))
-~~~
+In a related module on the import path, [WeightedTestVectors.TrivialExtension](../Proofs/WeightedTestVectors/TrivialExtension.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace k ) )$
+
+- $( w : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+w \in \mathsf{placesOver}_{9} \thinspace k \thinspace S \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ov_self_iff
+    (S : Set (Pl k))
+    (w : Pl k) :
+    w ∈ placesOver₉ k S ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TrivialExtension"]
+    m2["ClosedFamilyPoleOrders"]
+    m3["PartialLFunctions"]
+    m4["TestVectorFamilies"]
+    m5["SmoothWeight"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[WeightedTestVectors.Statement](Statement.lean) · [WeightedTestVectors.TrivialExtension](../Proofs/WeightedTestVectors/TrivialExtension.lean) · [EulerProductPoles.ClosedFamilyPoleOrders](../EulerProductPoles/ClosedFamilyPoleOrders.lean) · [RankinSelbergIntegrals.PartialLFunctions](../RankinSelbergIntegrals/PartialLFunctions.lean) · [RankinSelbergIntegrals.TestVectorFamilies](../RankinSelbergIntegrals/TestVectorFamilies.lean) · [WeightedTestVectors.SmoothWeight](../Proofs/WeightedTestVectors/SmoothWeight.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 4 | [WeightedTestVectors/Statement](Statement.lean) → [WeightedTestVectors/SmoothWeight](../Proofs/WeightedTestVectors/SmoothWeight.lean) |
 | StandardLFunctions | 1 | [WeightedTestVectors/Statement](Statement.lean) → [StandardLFunctions/Continuation](../StandardLFunctions/Continuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

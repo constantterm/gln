@@ -16,17 +16,52 @@ One exit from this directory is [AdditiveCharacter](AdditiveCharacter.lean), imp
 
 [FiniteFields/AdditiveCharacter](AdditiveCharacter.lean) → [ArtinInduction/AdditiveCharacterUniformizers](../../LFunctions/ArtinInduction/AdditiveCharacterUniformizers.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L8) at line 8
+## Statement of `per_pos`
 
-~~~lean
-theorem psiEx_holds : PsiEx := by
-~~~
+In this directory, [FiniteFields.ClosureAutomorphism](ClosureAutomorphism.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusFixedSubfield.lean](FrobeniusFixedSubfield.lean#L70) at line 70
+- $( h : \mathsf{PadicSections} . V . \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem neg_pow' (n : ℕ) (x : k) : (-x) ^ p ^ n = -(x ^ p ^ n) := by
-~~~
+- $( x : k )$
+
+Here $\mathbf{N1}$ denotes `IsAlgebraicOverFiniteField`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{per} \thinspace p \thinspace h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem per_pos
+    (h : PadicSections.V.IsAlgebraicOverFiniteField k)
+    (x : k) :
+    1 ≤ per p h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Layer"]
+    m1["ClosureAutomorphism"]
+    m2["FrobeniusFixedSubfield"]
+    m3["FrobeniusFixedElements"]
+    m4["TorsionPoints"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrobeniusFixedPlaces.Layer](../../Curves/FrobeniusFixedPlaces/Layer.lean) · [FiniteFields.ClosureAutomorphism](ClosureAutomorphism.lean) · [FiniteFields.FrobeniusFixedSubfield](FrobeniusFixedSubfield.lean) · [ResidueFieldLifts.FrobeniusFixedElements](../../Valuations/ResidueFieldLifts/FrobeniusFixedElements.lean) · [DualSystems.TorsionPoints](../../EllipticCurves/DualSystems/TorsionPoints.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [FiniteFields/AdditiveCharacter](AdditiveCharacter.lean) → [CharacterExtension/Main](../../ClassFieldTheory/CharacterExtension/Main.lean) |
 | EllipticCurves | 1 | [FiniteFields/FrobeniusFixedSubfield](FrobeniusFixedSubfield.lean) → [DualSystems/TorsionPoints](../../EllipticCurves/DualSystems/TorsionPoints.lean) |
 | LFunctions | 1 | [FiniteFields/AdditiveCharacter](AdditiveCharacter.lean) → [ArtinInduction/AdditiveCharacterUniformizers](../../LFunctions/ArtinInduction/AdditiveCharacterUniformizers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Points/Closure](Points/Closure.lean), imported 
 
 [Points/Closure](Points/Closure.lean) → [Values/OnePlace](../Values/OnePlace.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/Closure.lean](Points/Closure.lean#L28) at line 28
+## Statement of `ran_le_idem`
 
-~~~lean
-theorem exists_closed (C : Maass.Curve k G P) [C.IsLine] (o : P) (j : SitedFieldEmbedding k (lin E)) :
-~~~
+In this directory, [Weight.Operators](Operators.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points/Kernels.lean](Points/Kernels.lean#L30) at line 30
+- $( i : e \cdot e = e )$
 
-~~~lean
-theorem exists_test {S : Set (Maass.Frame F.K G F.P)} (mem : S ⊆ F.var.frames)
-~~~
+The conclusion is
+
+$$
+\mathsf{ran} \thinspace a \le \mathsf{ran} \thinspace e \leftrightarrow e \cdot a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ran_le_idem
+    (i : e * e = e) :
+    ran a ≤ ran e ↔ e * a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Operators"]
+    m2["Homomorphisms"]
+    m3["Basic"]
+    m4["Defs"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Converse.Main](../../Foundations/Laurent/OperatorCorrespondence/Converse/Main.lean) · [Weight.Operators](Operators.lean) · [OperatorCorrespondence.Homomorphisms](../../Foundations/Laurent/OperatorCorrespondence/Homomorphisms.lean) · [RichFields.Basic](../../MaassForms/RichFields/Basic.lean) · [Weight.Defs](Defs.lean) · [Points.Reduction](Points/Reduction.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laplacian | 12 | [Points/Kernels](Points/Kernels.lean) → [WeilFunctions/KernelZeroLattice](../Laplacian/WeilFunctions/KernelZeroLattice.lean) |
 | Values | 6 | [Points/Closure](Points/Closure.lean) → [Values/OnePlace](../Values/OnePlace.lean) |
 | FormsAsCovers | 3 | [Weight/LatticeColength](LatticeColength.lean) → [Curves/Lengths](../../FormsAsCovers/ShtukaSquare/Curves/Lengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

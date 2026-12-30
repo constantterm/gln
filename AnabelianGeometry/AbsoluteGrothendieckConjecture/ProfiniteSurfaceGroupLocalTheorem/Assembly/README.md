@@ -16,17 +16,53 @@ One exit from this directory is [ConverseAndInstances](ConverseAndInstances.lean
 
 [Assembly/ConverseAndInstances](ConverseAndInstances.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConverseAndInstances.lean](ConverseAndInstances.lean#L50) at line 50
+## Statement of `profiniteLocalCriterion_of_theorem_of_converse`
 
-~~~lean
-theorem instances_of_converse (hT : CurveGroupType.TypeTheorem) (hX : CurveGroupType.Ex_Cut p) (hM : CurveGroupType.Mod_Cut p) (C : ExtensionCondition p) (h2 : Conv p C) :
-~~~
+In this directory, [Assembly.ConverseAndInstances](ConverseAndInstances.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L59) at line 59
+- $( C : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem levels_of_curveGroupExists (hU : ProfiniteSurfaceGroupLocal.Up_Cut) (hSur : Sur_Cut p) (hS : ProfiniteSurfaceGroupLocal.Step_Cut p) (hSub : ProfiniteSurfaceGroupLocal.Sub_Cut)
-~~~
+- $( \mathsf{h1} : \mathsf{P2} \thinspace p \thinspace C )$
+
+- $( \mathsf{h2} : \mathsf{Conv} \thinspace p \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `ExtensionCondition`, $\mathbf{N2}$ denotes `ProfiniteLocalCriterion`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profiniteLocalCriterion_of_theorem_of_converse
+    (C : ExtensionCondition p)
+    (h1 : P2 p C)
+    (h2 : Conv p C) :
+    ProfiniteLocalCriterion p C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Assembly.ConverseAndInstances"]
+    m2["Main"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.Profinite<br/>SurfaceGroupLocalTheorem.Assembly.ConverseAndInstances"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Assembly.Levels](Levels.lean) · [Assembly.ConverseAndInstances](ConverseAndInstances.lean) · [ProfiniteSurfaceGroupLocalTheorem.Main](../Main.lean) · [Assembly.ConverseAndInstances](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Assembly/ConverseAndInstances.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Assembly/ConverseAndInstances](ConverseAndInstances.lean) → [Assembly/ConverseAndInstances](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroupLocalTheorem/Assembly/ConverseAndInstances.lean) |
 | Main.lean | 1 | [Assembly/ConverseAndInstances](ConverseAndInstances.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

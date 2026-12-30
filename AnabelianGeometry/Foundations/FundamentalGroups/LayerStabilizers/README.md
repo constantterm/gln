@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [LayerStabilizers/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L188) at line 188
+## Statement of `vf_eq_or_eq`
 
-~~~lean
-theorem limitLayerPlaceCorrespondence_of'
-~~~
+In this directory, [LayerStabilizers.LabelledPlaces](LabelledPlaces.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L190) at line 190
+- $\lbrace s : \mathbb{N} \rbrace$
 
-~~~lean
-theorem layerStabilizers_of_place_correspondence
-~~~
+- $( P : \mathsf{Fin} \thinspace s \to \forall i , \mathsf{HPlace} \thinspace ( k \thinspace i ) \thinspace ( L \thinspace i ) )$
+
+- $( t : \mathsf{Fin} \thinspace ( n + s ) )$
+
+The conclusion is
+
+$$
+( \exists c , \mathsf{vf} \thinspace S \thinspace P \thinspace t = S \thinspace c ) \lor ( \exists a , \mathsf{vf} \thinspace S \thinspace P \thinspace t = P \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vf_eq_or_eq
+    {s : ℕ}
+    (P : Fin s → ∀ i, HPlace (k i) (L i))
+    (t : Fin (n + s)) :
+    (∃ c, vf S P t = S c) ∨ (∃ a, vf S P t = P a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugacyClasses"]
+    m1["LabelledPlaces"]
+    m2["ConjugateStabilizers"]
+    m3["FrattiniImage"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LayerStabilizers.ConjugacyClasses](ConjugacyClasses.lean) · [LayerStabilizers.LabelledPlaces](LabelledPlaces.lean) · [LayerStabilizers.ConjugateStabilizers](ConjugateStabilizers.lean) · [LayerStabilizers.FrattiniImage](FrattiniImage.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CanonicalGenerators | 5 | [LayerStabilizers/Main](Main.lean) → [CanonicalGenerators/Main](../CanonicalGenerators/Main.lean) |
 | Assembly | 1 | [LayerStabilizers/Main](Main.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) |
 | InertiaGenerators | 1 | [LayerStabilizers/ConjugateStabilizers](ConjugateStabilizers.lean) → [InertiaGenerators/Conjugates](../InertiaGenerators/Conjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

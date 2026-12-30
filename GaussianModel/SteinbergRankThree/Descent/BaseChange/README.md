@@ -16,17 +16,49 @@ One exit from this directory is [Model](Model.lean), imported by [SteinbergRankT
 
 [BaseChange/Model](Model.lean) → [Frames/Lamination](../../Frames/Lamination.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L15) at line 15
+## Statement of `cl_nonneg`
 
-~~~lean
-abbrev Model.base (𝓜 : Model W σ) : Base 𝔾 where
-~~~
+In this directory, [BaseChange.NefAdjoint](NefAdjoint.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelExtension.lean](ModelExtension.lean#L25) at line 25
+- $( p : 0 \le a )$
 
-~~~lean
-theorem exists_over (𝓜 : Model W σ) (j : SitedFieldEmbedding K K') (f : Z' →ₜ* Z) (onto pos) (σ' : Action Z' K')
-~~~
+The conclusion is
+
+$$
+0 \le \varphi . \mathsf{cl} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_nonneg
+    (p : 0 ≤ a) :
+    0 ≤ φ.cl a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embeddings"]
+    m1["NefAdjoint"]
+    m2["ExactRoofExistence"]
+    m3["Classes"]
+    m4["Main"]
+    m5["FiniteLevels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedSystems.Embeddings](../../HodgeIndex/FixedSystems/Embeddings.lean) · [BaseChange.NefAdjoint](NefAdjoint.lean) · [RiemannTheorem.ExactRoofExistence](../../HodgeIndex/RiemannTheorem/ExactRoofExistence.lean) · [BaseChange.Classes](Classes.lean) · [Nagata.Main](../RuledSurface/Packings/Nagata/Main.lean) · [Ultrapower.FiniteLevels](../AlgebraicClasses/Ultrapower/FiniteLevels.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flat | 6 | [BaseChange/Classes](Classes.lean) → [Copies/HullComparison](../Flat/Copies/HullComparison.lean) |
 | Picard | 3 | [BaseChange/Classes](Classes.lean) → [WildClass/LineBundleClass](../../Picard/WildClass/LineBundleClass.lean) |
 | Frames | 1 | [BaseChange/Model](Model.lean) → [Frames/Lamination](../../Frames/Lamination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ThetaSeries](ThetaSeries.lean), imported by [Te
 
 [Ordinary/ThetaSeries](ThetaSeries.lean) → [Siegel/Ordinary](../Ordinary.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaSeries.lean](ThetaSeries.lean#L194) at line 194
+## Statement of `IsNeighbour.denominator`
 
-~~~lean
-theorem exists_sum_heckeAverage_eq_one (hτ : τ ∈ upperHalfSpace n) {p : ℕ} (hp : 1 < p) :
-~~~
+In this directory, [Ordinary.AtkinOperatorLattices](AtkinOperatorLattices.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AtkinOperatorLattices.lean](AtkinOperatorLattices.lean#L96) at line 96
+- $( \mathsf{hM} : \mathsf{IsNeighbour} \thinspace p \thinspace L \thinspace M )$
 
-~~~lean
-theorem indicator_mem_levelSpan (hp : p ≠ 0) (k : ℕ) :
-~~~
+- $\lbrace N : \mathbb{Z} \rbrace$
+
+- $( \mathsf{hN} : \forall x \in L , \forall i , N \cdot x \thinspace i \in ( \bot : \mathsf{Subring} \thinspace \mathbb{R} ) )$
+
+The conclusion is
+
+$$
+\forall x \in M , \forall i , ( N \cdot p : \mathbb{Z} ) \cdot x \thinspace i \in ( \bot : \mathsf{Subring} \thinspace \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsNeighbour.denominator
+    (hM : IsNeighbour p L M)
+    {N : ℤ}
+    (hN : ∀ x ∈ L, ∀ i, N * x i ∈ (⊥ : Subring ℝ)) :
+    ∀ x ∈ M, ∀ i, (N * p : ℤ) * x i ∈ (⊥ : Subring ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermiteLatticeFiniteness"]
+    m1["AtkinOperatorLattices"]
+    m2["ThetaSeries"]
+    m3["Ordinary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Ordinary.HermiteLatticeFiniteness](HermiteLatticeFiniteness.lean) · [Ordinary.AtkinOperatorLattices](AtkinOperatorLattices.lean) · [Ordinary.ThetaSeries](ThetaSeries.lean) · [Siegel.Ordinary](../Ordinary.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ordinary.lean | 1 | [Ordinary/ThetaSeries](ThetaSeries.lean) → [Siegel/Ordinary](../Ordinary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

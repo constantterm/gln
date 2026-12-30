@@ -16,17 +16,47 @@ One exit from this directory is [Tube/EmbeddedTube](Tube/EmbeddedTube.lean), imp
 
 [Tube/EmbeddedTube](Tube/EmbeddedTube.lean) → [Model/GenericLimit](../Model/GenericLimit.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Tube/EmbeddedTube.lean](Tube/EmbeddedTube.lean#L51) at line 51
+## Statement of `mem_low`
 
-~~~lean
-theorem _root_.SteinbergForms.Factor.embeds_of_central {K : Type} [NontriviallyNormedField K] (s : Split D' Scal K) (c : IsCompact V₀)
-~~~
+In this subtree, [Rotation.HermiteInterpolation](Rotation/HermiteInterpolation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forms/Main.lean](Forms/Main.lean#L38) at line 38
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem _root_.SteinbergForms.Lam.hasForms [HasLabels K] {X : Variety K 𝔾 Point} (e : X.frames = frames K) : X.ground.HasForms Gd.finite False := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{low} \thinspace m \thinspace n \leftrightarrow d . \mathsf{degree} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_low
+    {d} :
+    d ∈ low m n ↔ d.degree < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafFunctionRing"]
+    m1["Rotation.Hermite<br/>Interpolation"]
+    m2["Defs"]
+    m3["Leaves.Hermite<br/>Interpolation"]
+    m4["PartialLinearOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rotation.LeafFunctionRing](Rotation/LeafFunctionRing.lean) · [Rotation.HermiteInterpolation](Rotation/HermiteInterpolation.lean) · [HalfSpace.Defs](../HalfSpace/Defs.lean) · [Leaves.HermiteInterpolation](../../SteinbergRankThree/Labels/Leaves/HermiteInterpolation.lean) · [Rotation.PartialLinearOperators](Rotation/PartialLinearOperators.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 8 | [Tube/EmbeddedTube](Tube/EmbeddedTube.lean) → [Model/GenericLimit](../Model/GenericLimit.lean) |
 | Deformation | 4 | [Length/Main](Length/Main.lean) → [Generic/GenericCorankCost](../Deformation/Generic/GenericCorankCost.lean) |
 | Leaf | 1 | [Length/LatticeLength](Length/LatticeLength.lean) → [LabelledFunctions/BipolarTheorem](../Leaf/LabelledFunctions/BipolarTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

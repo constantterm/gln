@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [ConstantClassGroup/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `map_mem_gaussSubfield_atEveryPrime`
 
-~~~lean
-theorem gr_of_atEveryPrime (p : ℕ) [Fact p.Prime] : TateBoundNoTwistedInvariants₃AtEveryPrime p → ConstantClassBasePropertiesAtEveryPrime p → Onp_Cut_atEveryPrime p → Ona_Cut_atEveryPrime p → Grp_Cut_at…
-~~~
+In this directory, [ConstantClassGroup.GaussFieldAction](GaussFieldAction.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Stabilizer.lean](Stabilizer.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-theorem commutator_mem_delta₂_atEveryPrime {σ δ : s.Γ} (hδ : δ ∈ s.S.De) : σ⁻¹ * (δ⁻¹ * σ * δ) ∈ s.S.De := by
-~~~
+$$
+\forall a \in z . G . \mathsf{FF} , s . \varphi \thinspace a \in s . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_gaussSubfield_atEveryPrime :
+    ∀ a ∈ z.G.FF, s.φ a ∈ s.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.ConstantClassGroup.GaussFieldAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.ConstantClassGroup.GaussFieldAction"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [ConstantClassGroup.GaussFieldAction](GaussFieldAction.lean) · [ConstantClassGroup.GaussFieldAction](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/ConstantClassGroup/GaussFieldAction.lean) · [ConstantClassGroup.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [ConstantClassGroup/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

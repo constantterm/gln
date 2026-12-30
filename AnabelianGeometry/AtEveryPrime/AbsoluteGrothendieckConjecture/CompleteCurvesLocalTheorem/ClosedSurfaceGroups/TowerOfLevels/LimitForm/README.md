@@ -16,17 +16,45 @@ One exit from this directory is [ApproximantHyperplanes](ApproximantHyperplanes.
 
 [LimitForm/ApproximantHyperplanes](ApproximantHyperplanes.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ApproximantHyperplanes.lean](ApproximantHyperplanes.lean#L14) at line 14
+## Statement of `eqv_transport_map_iff₂_atEveryPrime`
 
-~~~lean
-theorem visible_const_mul_atEveryPrime {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M) (c : z.G.CC) (hc : c ≠ 0) (y : Fin (M.d + 1) → z.G.CC)
-~~~
+In this directory, [LimitForm.ConjugatePoints](ConjugatePoints.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L75) at line 75
+- $( x \thinspace x^{\prime} : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem eq_zero_of_transport_mul_eq_zero_atEveryPrime (η : Matrix (Fin M.h) (Fin (M.d + 1)) z.G.CC) (h : transportLatticeMatrix₂AtEveryPrime t * η.map t.γ * (transportFormMatrixAtEveryPrime t)ᵀ = 0) : η…
-~~~
+The conclusion is
+
+$$
+\mathsf{Eqv} \thinspace \mathsf{z1} . \beta \thinspace ( t . \mathsf{map} \thinspace x ) \thinspace ( t . \mathsf{map} \thinspace x^{\prime} ) \leftrightarrow \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqv_transport_map_iff₂_atEveryPrime
+    (x x' : z.G.CC) :
+    Eqv z1.β (t.map x) (t.map x') ↔ Eqv z.β x x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.LimitForm.ConjugatePoints"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.LimitForm.ConjugatePoints"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Notation](../Statements/Notation.lean) · [LimitForm.ConjugatePoints](ConjugatePoints.lean) · [LimitForm.ConjugatePoints](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/LimitForm/ConjugatePoints.lean) · [Notation.Part02](../../../CrossedProducts/Notation/Part02.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossedProducts | 3 | [LimitForm/ApproximantHyperplanes](ApproximantHyperplanes.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

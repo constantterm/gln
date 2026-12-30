@@ -16,17 +16,53 @@ One exit from this directory is [MeasurableLevel](MeasurableLevel.lean), importe
 
 [StoneCells/MeasurableLevel](MeasurableLevel.lean) → [HadamardValuedLattices/Levels](../Levels.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeasurableLevel.lean](MeasurableLevel.lean#L129) at line 129
+## Statement of `exists_mem_basic`
 
-~~~lean
-theorem exists_cells {J : Type} {x x' : J → Fil L} (h : Fil.Comm x x') :
-~~~
+In this directory, [StoneCells.MeasureAlgebra](MeasureAlgebra.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Center.lean](Center.lean#L99) at line 99
+- $\lbrace b : \mathbb{N} \to B \rbrace$
 
-~~~lean
-theorem exists_cells_center.{u} {L : Type u} [RkLat L] {K : Sublattice L} (hb : ⊥ ∈ K) (ht : ⊤ ∈ K)
-~~~
+- $( \mathsf{anti} : \mathsf{Antitone} \thinspace b )$
+
+- $( \mathsf{ne} : \forall n , b \thinspace n \ne \bot )$
+
+The conclusion is
+
+$$
+\exists I , \forall n , I \in \mathsf{basic} \thinspace ( b \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_basic
+    {b : ℕ → B}
+    (anti : Antitone b)
+    (ne : ∀ n, b n ≠ ⊥) :
+    ∃ I, ∀ n, I ∈ basic (b n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cells"]
+    m1["MeasureAlgebra"]
+    m2["Center"]
+    m3["HadamardValuedLattices"]
+    m4["MeasurableLevel"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HadamardValuedLattices.Cells](../Cells.lean) · [StoneCells.MeasureAlgebra](MeasureAlgebra.lean) · [StoneCells.Center](Center.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [StoneCells.MeasurableLevel](MeasurableLevel.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Levels.lean | 1 | [StoneCells/MeasurableLevel](MeasurableLevel.lean) → [HadamardValuedLattices/Levels](../Levels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Ranks](Ranks.lean), imported by [Ramanujan/Aver
 
 [Theta/Ranks](Ranks.lean) → [Averaging/ClassOperations](../../Averaging/ClassOperations.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ranks.lean](Ranks.lean#L168) at line 168
+## Statement of `exists_incl`
 
-~~~lean
-theorem tendsto_colour {E : X.Sheaf D} (c : E.Colouring C 𝒞) (V : C.Compact) (B : 𝒞) (f : Map Y X) {D' : ℕ → LenCat K}
-~~~
+In this directory, [Theta.SymbolAction](SymbolAction.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $\lbrace g \thinspace b \rbrace$
 
-~~~lean
-theorem action_colour [C.Small] (sm : X.SmoothAlong C.I) {B : 𝒞} {s : X.A} {z}
-~~~
+- $\lbrace \varphi : \mathsf{roots} \thinspace f \thinspace Q \thinspace M \rbrace$
+
+- $( h : f . \mathsf{IsRoot} \thinspace Q \thinspace M . \mathsf{el} \thinspace g \thinspace b \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\exists w , \mathsf{incl} \thinspace F \thinspace S \thinspace g \thinspace b \thinspace w = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_incl
+    {g b}
+    {φ : roots f Q M}
+    (h : f.IsRoot Q M.el g b φ) :
+    ∃ w, incl F S g b w = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaf"]
+    m1["SymbolAction"]
+    m2["Extension"]
+    m3["Levels"]
+    m4["Action"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Theta.Sheaf](Sheaf.lean) · [Theta.SymbolAction](SymbolAction.lean) · [Theta.Extension](Extension.lean) · [Operators.Levels](../Operators/Levels.lean) · [Theta.Action](Action.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Averaging | 8 | [Theta/Ranks](Ranks.lean) → [Averaging/ClassOperations](../../Averaging/ClassOperations.lean) |
 | ArthurParameters | 4 | [Theta/Main](Main.lean) → [Nef/ChartAction](../../../ArthurParameters/SquareIntegrable/Lamination/Nef/ChartAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFibre/Frame
 
 [Lines/Main](Main.lean) → [FrameBounds/RowColumnBounds](../FrameBounds/RowColumnBounds.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `window_mono`
 
-~~~lean
-theorem typical_wears [IsRich L] (R : S.Realises Y) : ∀ᶠ F : Far W in typicalFar W, ∀ [F.Principal] [Countable F.I] f, ∀ γ > 0, ∃ C, ∀ a b D : ℝ, 1 ≤ b → C * b ≤ a → a ≤ D →
-~~~
+In this directory, [Lines.ChainOfCuts](ChainOfCuts.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainOfCuts.lean](ChainOfCuts.lean#L68) at line 68
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem wears_of_bezout (shares : Shares F) (fills : Fills F (sampledSystem₂ ⊤ B) v r m η) (ae : F.gauss.ae ≤ F.typicalPt)
-~~~
+- $( h : \forall z , A \thinspace z \le B \thinspace z )$
+
+The conclusion is
+
+$$
+x . \mathsf{window} \thinspace m \thinspace r \thinspace D \thinspace q \thinspace M \thinspace u \thinspace A \thinspace i \le x . \mathsf{window} \thinspace m \thinspace r \thinspace D \thinspace q \thinspace M \thinspace u \thinspace B \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem window_mono
+    {i}
+    (h : ∀ z, A z ≤ B z) :
+    x.window m r D q M u A i ≤ x.window m r D q M u B i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Axes"]
+    m1["ChainOfCuts"]
+    m2["RankDrop"]
+    m3["Exchangeable<br/>ValuedFamilies"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lines.Axes](Axes.lean) · [Lines.ChainOfCuts](ChainOfCuts.lean) · [Lines.RankDrop](RankDrop.lean) · [SampledSystems.ExchangeableValuedFamilies](../../../../Foundations/SampledSystems/ExchangeableValuedFamilies.lean) · [Lines.Main](Main.lean)
 
 ## Subdirectories
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrameBounds | 1 | [Lines/Main](Main.lean) → [FrameBounds/RowColumnBounds](../FrameBounds/RowColumnBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

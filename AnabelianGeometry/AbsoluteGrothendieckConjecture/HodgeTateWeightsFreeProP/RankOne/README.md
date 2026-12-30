@@ -16,17 +16,54 @@ One exit from this directory is [RankThreeLemmas](RankThreeLemmas.lean), importe
 
 [RankOne/RankThreeLemmas](RankThreeLemmas.lean) → [InducedIsomorphisms/InnerAutomorphisms](../../NodalCurves/InducedIsomorphisms/InnerAutomorphisms.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankThreeLemmas.lean](RankThreeLemmas.lean#L121) at line 121
+## Statement of `exists_cyclotomicChar_ne_one_of_isOpen`
 
-~~~lean
-theorem exists_cyclotomicChar_ne_one_of_isOpen (G : Subgroup (padicInertiaSubgroup p)) (hG : IsOpen (G : Set (padicInertiaSubgroup p))) :
-~~~
+In this directory, [RankOne.RankThreeLemmas](RankThreeLemmas.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmOfFactor.lean](LogarithmOfFactor.lean#L99) at line 99
+- $( G : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem log_factor_sub_weight_log_eq_coboundary {H G1 : Subgroup (padicInertiaSubgroup p)} {c : padicInertiaSubgroup p → ℂ_[p]} {w : ℤ}
-~~~
+- $( \mathsf{hG} : \mathsf{IsOpen} \thinspace ( G : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace p ) ) )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `inertiaCyclotomicCharVal`.
+
+The conclusion is
+
+$$
+\exists \sigma \in G , \mathbf{N2} \thinspace p \thinspace \sigma \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cyclotomicChar_ne_one_of_isOpen
+    (G : Subgroup (padicInertiaSubgroup p))
+    (hG : IsOpen (G : Set (padicInertiaSubgroup p))) :
+    ∃ σ ∈ G, inertiaCyclotomicCharVal p σ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RankThreeLemmas"]
+    m2["CoboundaryVanishing"]
+    m3["Cyclotomic<br/>CharacterSurjective"]
+    m4["LogCyclotomicCharacter"]
+    m5["FactorMultiplicative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Statement](Statement.lean) · [RankOne.RankThreeLemmas](RankThreeLemmas.lean) · [AbelRelation.CoboundaryVanishing](../../RankOneSenTheory/AbelRelation/CoboundaryVanishing.lean) · [CyclotomicTower.CyclotomicCharacterSurjective](../../PadicGaloisTowers/CyclotomicTower/CyclotomicCharacterSurjective.lean) · [RankOne.LogCyclotomicCharacter](LogCyclotomicCharacter.lean) · [RankOne.FactorMultiplicative](FactorMultiplicative.lean)
 
 ## Files here
 
@@ -76,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 2 | [RankOne/RankThreeLemmas](RankThreeLemmas.lean) → [HodgeTate/HomomorphismLinearity](../../OpenGroupSplitting/HodgeTate/HomomorphismLinearity.lean) |
 | ClosedSurfaceGroups | 1 | [RankOne/PadicIntegerLimits](PadicIntegerLimits.lean) → [ModuleJets/FoxDifferences](../../ClosedSurfaceGroups/ModuleJets/FoxDifferences.lean) |
 | DepthTwo | 1 | [RankOne/PadicIntegerLimits](PadicIntegerLimits.lean) → [MagnusExpansion/MagnusSeries](../../DepthTwo/MagnusExpansion/MagnusSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Boundary/NearlyF
 
 [FinitePlaceVanishing/Main](Main.lean) → [NearlyFlatSheaves/CuspFormTest](../NearlyFlatSheaves/CuspFormTest.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `div_monomial`
 
-~~~lean
-theorem far_vanishes (same : space Ω = allPlaces Ω) (K : Charts Ω c (fun p => graph (d p)) N) (pos : 0 < ρ) (small : max K.δ K.ε ≤ radius n pos) (V : IsChains d)
-~~~
+In this directory, [FinitePlaceVanishing.WeightedCycleDegree](WeightedCycleDegree.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOverCharts.lean](SumOverCharts.lean#L107) at line 107
+- $\lbrace x \thinspace p \thinspace q \rbrace$
 
-~~~lean
-theorem IsAtlas.vanishes (legs : ∀ N ≠ 0, IsConvex fun p => legs (S.chain p) N) (cont : ∀ l, Continuous fun x => R.bump l (span N x)) (covers : Covers R)
-~~~
+The conclusion is
+
+$$
+\forall v \in \mathsf{monomial} \thinspace \pi \thinspace x \thinspace p \thinspace q , S . \mathsf{IsDiv} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_monomial
+    {x p q} :
+    ∀ v ∈ monomial π x p q, S.IsDiv v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheafTests.Main"]
+    m1["WeightedCycleDegree"]
+    m2["FormalSheaves.Main"]
+    m3["ThetaDegree"]
+    m4["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheafTests.Main](../../SheafTests/Main.lean) · [FinitePlaceVanishing.WeightedCycleDegree](WeightedCycleDegree.lean) · [FormalSheaves.Main](../FormalSheaves/Main.lean) · [UnitHalves.ThetaDegree](../UnitHalves/ThetaDegree.lean) · [FinitePlaceVanishing.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NearlyFlatSheaves | 1 | [FinitePlaceVanishing/Main](Main.lean) → [NearlyFlatSheaves/CuspFormTest](../NearlyFlatSheaves/CuspFormTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

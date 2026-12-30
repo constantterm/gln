@@ -16,17 +16,47 @@ One exit from this directory is [SimpleExtensionIndependence](SimpleExtensionInd
 
 [ReductionBases/SimpleExtensionIndependence](SimpleExtensionIndependence.lean) → [SmoothModels/Extension](../../../PadicSection/Covers/SmoothModels/Extension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SimpleExtensionIndependence.lean](SimpleExtensionIndependence.lean#L64) at line 64
+## Statement of `on_zero`
 
-~~~lean
-theorem on_of_pow {ι : Type} [Fintype ι] (s : F) (u : ι → F)
-~~~
+In this directory, [ReductionBases.MaximalCoefficient](MaximalCoefficient.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( o : R . O )$
 
-~~~lean
-theorem on_on : On_Cut R := by
-~~~
+The conclusion is
+
+$$
+R . r \thinspace o = 0 \leftrightarrow o \in \mathsf{IsLocalRing} . \mathsf{maximalIdeal} \thinspace R . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_zero
+    (o : R.O) :
+    R.r o = 0 ↔ o ∈ IsLocalRing.maximalIdeal R.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceReductionStatement"]
+    m1["MaximalCoefficient"]
+    m2["Coordinates"]
+    m3["Statements"]
+    m4["Basis"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GoodReduction.PlaceReductionStatement](../PlaceReductionStatement.lean) · [ReductionBases.MaximalCoefficient](MaximalCoefficient.lean) · [ReductionBases.Coordinates](Coordinates.lean) · [SmoothModels.Statements](../../../PadicSection/Covers/SmoothModels/Statements.lean) · [ReductionBases.Basis](Basis.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 4 | [ReductionBases/Main](Main.lean) → [SmoothModels/Charts](../../../PadicSection/Covers/SmoothModels/Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

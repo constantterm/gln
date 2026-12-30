@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [IrrelevantOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L37) at line 37
+## Statement of `cbar_eq_map_cc`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Vn.xBad_holds : ArtinGalois.AutomorphicHeckeAnalysis.Vn.BadOrbitsOfVanishing := by
-~~~
+In this directory, [IrrelevantOrbits.OrbitEquivalence](OrbitEquivalence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L85) at line 85
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem orbVan_of (hH : NoncontributingOrbitVanishing₂) : OrbVan := by
-~~~
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{conjMatrix}_{2} \thinspace A = A . \mathsf{map} \thinspace ( \mathsf{cc} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cbar_eq_map_cc
+    {N : ℕ}
+    (A : Matrix (Fin N) (Fin N) k) :
+    conjMatrix₂ A = A.map (cc k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitMoves"]
+    m1["OrbitEquivalence"]
+    m2["NoncontributingOrbit"]
+    m3["SumByOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IrrelevantOrbits.OrbitMoves](OrbitMoves.lean) · [IrrelevantOrbits.OrbitEquivalence](OrbitEquivalence.lean) · [Orbits.NoncontributingOrbit](../../Statements/Orbits/NoncontributingOrbit.lean) · [IrrelevantOrbits.SumByOrbits](SumByOrbits.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [IrrelevantOrbits/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

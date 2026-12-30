@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [CharacterWeights/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `gl_fin_one_mul_val`
 
-~~~lean
-theorem ArtinGalois.Fam.CharacterHodgeTateWeights.n_join_holds : ArtinGalois.Fam.CharacterHodgeTateWeights.N_join := by
-~~~
+In this directory, [CharacterWeights.DualAndTensor](DualAndTensor.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualAndTensor.lean](DualAndTensor.lean#L75) at line 75
+- $( x \thinspace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Ql} \thinspace p ) )$
 
-~~~lean
-theorem deRham_hodgeTate_mul_character {H : Subgroup (Γ p)} {ρ ρ' τ : LocalGaloisMatrixFunction p 1}
-~~~
+The conclusion is
+
+$$
+( x \cdot y ) . \mathsf{val} \thinspace 0 \thinspace 0 = x . \mathsf{val} \thinspace 0 \thinspace 0 \cdot y . \mathsf{val} \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_fin_one_mul_val
+    (x y : GL (Fin 1) (Ql p)) :
+    (x * y).val 0 0 = x.val 0 0 * y.val 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateWeights"]
+    m1["DualAndTensor"]
+    m2["PrimeTrichotomy"]
+    m3["TotallyComplexComposite"]
+    m4["PlacesAboveP"]
+    m5["AboveP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterWeights.HodgeTateWeights](HodgeTateWeights.lean) · [CharacterWeights.DualAndTensor](DualAndTensor.lean) · [AutomorphyLifting.PrimeTrichotomy](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/PrimeTrichotomy.lean) · [UnitImage.TotallyComplexComposite](../../ClassFieldTheory/UnitImage/TotallyComplexComposite.lean) · [CharacterWeights.PlacesAboveP](PlacesAboveP.lean) · [LocalGlobalCompatibility.AboveP](../../GaloisRepresentations/LocalGlobalCompatibility/AboveP.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [CharacterWeights/Separation](Separation.lean) → [TwistFamilies/IdentityTheorem](../../../SolubleLayers/AutomorphicForms/TwistFamilies/IdentityTheorem.lean) |
 | CharacterAboveP | 1 | [CharacterWeights/WeightZero](WeightZero.lean) → [CharacterAboveP/Crystalline](../CharacterAboveP/Crystalline.lean) |
 | ClassFieldTheory | 1 | [CharacterWeights/PlacesAboveP](PlacesAboveP.lean) → [SmallPlaceValues/SmallEmbeddings](../../ClassFieldTheory/SmallPlaceValues/SmallEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

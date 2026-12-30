@@ -16,17 +16,50 @@ One exit from this directory is [LeafAction](LeafAction.lean), imported by [Abso
 
 [LeafAutomorphism/LeafAction](LeafAction.lean) → [SenOperatorWeights/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeafAction.lean](LeafAction.lean#L7) at line 7
+## Statement of `twisted_conj_acts_on_leaf`
 
-~~~lean
-theorem twisted_conj_acts_on_leaf (p : ℕ) [Fact p.Prime] : TwistedConjugationOfIdentities p :=
-~~~
+In this directory, [LeafAutomorphism.LeafAction](LeafAction.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedSubstitution.lean](TwistedSubstitution.lean#L21) at line 21
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem leafRestriction_pushforward [CharZero CC] (io : ℂ_[p] →+* CC) (β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `TwistedConjugationOfIdentities`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twisted_conj_acts_on_leaf
+    (p : ℕ)
+    [Fact p.Prime] :
+    TwistedConjugationOfIdentities p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafAutomorphism.Main"]
+    m1["LeafAction"]
+    m2["LeafRestriction"]
+    m3["SenOperatorWeights.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafAutomorphism.Main](Main.lean) · [LeafAutomorphism.LeafAction](LeafAction.lean) · [ThickLeafFunctions.LeafRestriction](../ThickLeafFunctions/LeafRestriction.lean) · [SenOperatorWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CosetComponents | 1 | [LeafAutomorphism/TwistedSubstitution](TwistedSubstitution.lean) → [CosetComponents/SubgroupRestriction](../CosetComponents/SubgroupRestriction.lean) |
 | Main.lean | 1 | [LeafAutomorphism/LeafAction](LeafAction.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

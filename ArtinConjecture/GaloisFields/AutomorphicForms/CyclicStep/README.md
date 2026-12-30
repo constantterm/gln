@@ -16,17 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [LFunct
 
 [CyclicStep/Existence](Existence.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L52) at line 52
+## Statement of `ip_eq_zero_of_disjoint`
 
-~~~lean
-theorem ArtinGalois.BoundedStepLemmas.stepEx_holds : ArtinGalois.BoundedStepLemmas.StepEx := by
-~~~
+In this directory, [CyclicStep.UnitarySupportCriterion](UnitarySupportCriterion.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boundedness.lean](Boundedness.lean#L9) at line 9
+- $\lbrace S \thinspace T : \mathsf{Multiset} \thinspace ( \mathsf{Cl} \thinspace x ) \rbrace$
 
-~~~lean
-theorem ArtinGalois.StepBoundSupport.stepBdJ_holds : ArtinGalois.StepBoundSupport.StepBdJ := by
-~~~
+- $( h : \forall a \in S , a \notin T )$
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace S \thinspace T = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ip_eq_zero_of_disjoint
+    {S T : Multiset (Cl x)}
+    (h : ∀ a ∈ S, a ∉ T) :
+    ip S T = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakProductRanks"]
+    m1["UnitarySupportCriterion"]
+    m2["PrimeDegreePlaces"]
+    m3["ArchimedeanFactor"]
+    m4["UnitarySupportCases"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TensorProduct.WeakProductRanks](../../../../Functoriality/SmallRank/AutomorphicForms/TensorProduct/WeakProductRanks.lean) · [CyclicStep.UnitarySupportCriterion](UnitarySupportCriterion.lean) · [CyclicExtensions.PrimeDegreePlaces](../../../../Functoriality/SmallRank/ClassFieldTheory/CyclicExtensions/PrimeDegreePlaces.lean) · [TensorProduct.ArchimedeanFactor](../../../../Functoriality/SmallRank/LFunctions/TensorProduct/ArchimedeanFactor.lean) · [CyclicStep.UnitarySupportCases](UnitarySupportCases.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 6 | [CyclicStep/Boundedness](Boundedness.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | Towers | 1 | [CyclicStep/Existence](Existence.lean) → [Towers/TopFieldAssembly](../Towers/TopFieldAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

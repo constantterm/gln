@@ -16,17 +16,54 @@ One exit from this directory is [RingHom](RingHom.lean), imported by [SenOperato
 
 [TaylorExpansion/RingHom](RingHom.lean) → [TorsionPointNormalForm/TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RingHom.lean](RingHom.lean#L80) at line 80
+## Statement of `groupRingTaylorHom_rel`
 
-~~~lean
-theorem taylorExpansionRingHom_holds (L : LeafData S) (Y : leafFunctionData S L) : taylorExpansionRingHom S L Y := by
-~~~
+In this directory, [TaylorExpansion.RingHom](RingHom.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointDivisibility.lean](TorsionPointDivisibility.lean#L97) at line 97
+- $( \chi : \mathsf{AddChar} \thinspace ( \mathbf{N1} \thinspace p \thinspace S . h ) \thinspace \mathsf{Cp} )$
 
-~~~lean
-theorem taylorDetectsDivisibility_holds (L : LeafData S) : taylorDetectsDivisibility S L := by
-~~~
+- $( h \chi : \forall t \in S . T , \chi \thinspace t = 1 )$
+
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `groupRingTaylorHom`.
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{span} \thinspace S . \mathsf{rel} \le \mathsf{RingHom} . \mathsf{ker} \thinspace ( \mathbf{N2} \thinspace S \thinspace \chi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem groupRingTaylorHom_rel
+    (χ : AddChar (padicRationalSpace p S.h) Cp)
+    (hχ : ∀ t ∈ S.T, χ t = 1) :
+    Ideal.span S.rel ≤ RingHom.ker (groupRingTaylorHom S χ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RingHom"]
+    m2["NormalFormUniqueness"]
+    m3["Derivation"]
+    m4["TorsionPointDivisibility"]
+    m5["TaylorCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TaylorExpansion.Statement](Statement.lean) · [TaylorExpansion.RingHom](RingHom.lean) · [ComponentDecomposition.NormalFormUniqueness](../../PadicPeriodAnalysis/ComponentDecomposition/NormalFormUniqueness.lean) · [RestrictionIdentities.Derivation](../../MultiplicativeFormalGroupLeaf/RestrictionIdentities/Derivation.lean) · [TaylorExpansion.TorsionPointDivisibility](TorsionPointDivisibility.lean) · [TorsionPointNormalForm.TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Division | 1 | [TaylorExpansion/TorsionPointDivisibility](TorsionPointDivisibility.lean) → [Division/SenIdentities](../Division/SenIdentities.lean) |
 | SenDataSplitting | 1 | [TaylorExpansion/RingHom](RingHom.lean) → [RestrictionSplitting/RestrictionToCurve](../../SenDataSplitting/RestrictionSplitting/RestrictionToCurve.lean) |
 | SenOperatorRankOne | 1 | [TaylorExpansion/RingHom](RingHom.lean) → [TorsionPointNormalForm/TaylorCoefficients](../../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

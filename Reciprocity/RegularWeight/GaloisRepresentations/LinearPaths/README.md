@@ -16,17 +16,52 @@ One exit from this directory is [DiagonalBlocks](DiagonalBlocks.lean), imported 
 
 [LinearPaths/DiagonalBlocks](DiagonalBlocks.lean) → [WeightChange/LiftingRingDerivations](../../Families/WeightChange/LiftingRingDerivations.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalBlocks.lean](DiagonalBlocks.lean#L1360) at line 1360
+## Statement of `gal_iff`
 
-~~~lean
-theorem gal_le_gal_realSubfield_of_embeddingProblem {p : ℕ} {L M : Fld} {Γ₁ Γ₀ : Type} [Group Γ₁] [Group Γ₀] {π : Γ₁ →* Γ₀} {σ : G → Γ₀}
-~~~
+In this directory, [LinearPaths.DiagonalBlocks](DiagonalBlocks.lean#L1299) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scalars.lean](Scalars.lean#L1164) at line 1164
+- $( K : \mathsf{Fld} )$
 
-~~~lean
-theorem scal_holds : FramedDeformation.T.Scal :=
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    (K : Fld)
+    (g : G) :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaLifting"]
+    m1["DiagonalBlocks"]
+    m2["HarrisTrick.Statement"]
+    m3["LocalLifting<br/>Rings.Statement"]
+    m4["Scalars"]
+    m5["LocalLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [LinearPaths.DiagonalBlocks](DiagonalBlocks.lean) · [HarrisTrick.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/HarrisTrick/Statement.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [LinearPaths.Scalars](Scalars.lean) · [LinearPaths.LocalLift](LocalLift.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriPatching | 4 | [LinearPaths/Interpolation](Interpolation.lean) → [IwahoriPatching/OperatorRelation](../IwahoriPatching/OperatorRelation.lean) |
 | PadicHodgeTheory | 2 | [LinearPaths/TransvectionPaths](TransvectionPaths.lean) → [CrystallineRings/HodgeTypeIntersection](../../PadicHodgeTheory/CrystallineRings/HodgeTypeIntersection.lean) |
 | PolarisedLifting | 2 | [LinearPaths/Main](Main.lean) → [PolarisedLifting/GaloisSide](../PolarisedLifting/GaloisSide.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

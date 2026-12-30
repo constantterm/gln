@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [EquivariantPartitionOfUnity/Main](Main.lean) → [CompactSupportClasses/AdaptedPartition](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/AdaptedPartition.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `O_covers`
 
-~~~lean
-theorem ArtinGalois.WhitneyFormsOnLists.equivariantPartitionOfUnityExists_holds : ArtinGalois.WhitneyFormsOnLists.EquivariantPartitionOfUnityExists := by
-~~~
+In this directory, [EquivariantPartitionOfUnity.LocallyFiniteCover](LocallyFiniteCover.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cutoff.lean](Cutoff.lean#L27) at line 27
+- $\lbrace y : X . H \rbrace$
 
-~~~lean
-theorem cutoff : ∃ P : X.H → ℝ, ContDiffOn ℝ ∞ P X.cone ∧
-~~~
+- $( \mathsf{hy} : y \in X . \mathsf{cone} )$
+
+The conclusion is
+
+$$
+\exists k , \exists g \in \mathsf{Gam} \thinspace X \thinspace a , X . \mathsf{act} \thinspace g^{-1} \thinspace y \in O \thinspace X \thinspace a \thinspace c \thinspace r \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem O_covers
+    {y : X.H}
+    (hy : y ∈ X.cone) :
+    ∃ k, ∃ g ∈ Gam X a, X.act g⁻¹ y ∈ O X a c r k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadialRetraction"]
+    m1["LocallyFiniteCover"]
+    m2["Cutoff"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EquivariantPartitionOfUnity.RadialRetraction](RadialRetraction.lean) · [EquivariantPartitionOfUnity.LocallyFiniteCover](LocallyFiniteCover.lean) · [EquivariantPartitionOfUnity.Cutoff](Cutoff.lean) · [EquivariantPartitionOfUnity.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeWhitneyForms | 1 | [EquivariantPartitionOfUnity/Main](Main.lean) → [RelativeWhitneyForms/FinePartition](../RelativeWhitneyForms/FinePartition.lean) |
 | SolubleLayers | 1 | [EquivariantPartitionOfUnity/Main](Main.lean) → [CompactSupportClasses/AdaptedPartition](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/AdaptedPartition.lean) |
 | Topology | 1 | [EquivariantPartitionOfUnity/Main](Main.lean) → [DeRhamTheorem/SurjectivityByWhitneyForms](../../Topology/DeRhamTheorem/SurjectivityByWhitneyForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

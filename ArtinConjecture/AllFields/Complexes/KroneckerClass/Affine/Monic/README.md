@@ -16,17 +16,52 @@ One exit from this directory is [TorusCycle](TorusCycle.lean), imported by [Kron
 
 [Monic/TorusCycle](TorusCycle.lean) → [KatzMeasure/UnitCube](../../KatzMeasure/UnitCube.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TorusCycle.lean](TorusCycle.lean#L79) at line 79
+## Statement of `exists_radius`
 
-~~~lean
-theorem tor_cup {c : List G → R} {c' : List G' → R} (z : c [0, 0] = 0) (inv : ∀ g s, c' (s.map (g + ·)) = c' s) (g : G) (t : Fin n → G') :
-~~~
+In this directory, [Monic.Balls](Balls.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L167) at line 167
+- $\lbrace U : \mathsf{Set} \thinspace ( \mathsf{Af} \thinspace E ) \rbrace$
 
-~~~lean
-theorem eps_succ (q : IsQuad X ε) (ha : a.1 = 1 + p) : residue _ (ε a) = 1 := by
-~~~
+- $( t : \mathsf{IsTest} \thinspace O \thinspace U )$
+
+The conclusion is
+
+$$
+\exists e , \mathsf{IsUnit} \thinspace e \land \forall y \in U , \mathsf{ball} \thinspace e \thinspace y \subseteq U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_radius
+    {U : Set (Af E)}
+    (t : IsTest O U) :
+    ∃ e, IsUnit e ∧ ∀ y ∈ U, ball e y ⊆ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["Balls"]
+    m2["Distributions"]
+    m3["Action"]
+    m4["Support"]
+    m5["Line"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerCocycle.Adele](../../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean) · [Monic.Balls](Balls.lean) · [Basic.Distributions](../../Basic/Distributions.lean) · [Basic.Action](../../Basic/Action.lean) · [Monic.Support](Support.lean) · [Monic.Line](Line.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereSpectrum | 2 | [Monic/Multiplicativity](Multiplicativity.lean) → [Adeles/KroneckerTrace](../../../../SphereSpectrum/EisensteinKronecker/Adeles/KroneckerTrace.lean) |
 | Boundary | 1 | [Monic/TorusCycle](TorusCycle.lean) → [Locality/AbstractLocality](../../../Boundary/Locality/AbstractLocality.lean) |
 | KatzMeasure | 1 | [Monic/TorusCycle](TorusCycle.lean) → [KatzMeasure/UnitCube](../../KatzMeasure/UnitCube.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ActionOnStableSubmodule](ActionOnStableSubmodul
 
 [Measures/ActionOnStableSubmodule](ActionOnStableSubmodule.lean) → [Assembly/FiniteOrderExponent](../Assembly/FiniteOrderExponent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnStableSubmodule.lean](ActionOnStableSubmodule.lean#L35) at line 35
+## Statement of `mem_kernel_of_mem_cusp_list`
 
-~~~lean
-theorem zx_holds₂ : SurfaceGroupCoefficientLemma := by
-~~~
+In this directory, [Measures.InductiveStep](InductiveStep.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L8) at line 8
+- $\lbrace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem measures_MZ_holds : ScaledMeasureLemma := by
-~~~
+- $( q : \mathsf{Fin} \thinspace j \to P )$
+
+Here $\mathbf{N1}$ denotes `SC_l`.
+
+The conclusion is
+
+$$
+\forall k \in \mathbf{N1} \thinspace A \thinspace q , k \in A . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kernel_of_mem_cusp_list
+    {j : ℕ}
+    (q : Fin j → P) :
+    ∀ k ∈ SC_l A q, k ∈ A.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocallyConstantCurrying"]
+    m1["InductiveStep"]
+    m2["UniquenessReduction"]
+    m3["AddedCuspUniqueness"]
+    m4["TopDifferenceOfProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Measures.LocallyConstantCurrying](LocallyConstantCurrying.lean) · [Measures.InductiveStep](InductiveStep.lean) · [Assembly.UniquenessReduction](../Assembly/UniquenessReduction.lean) · [Assembly.AddedCuspUniqueness](../Assembly/AddedCuspUniqueness.lean) · [Filtration.TopDifferenceOfProduct](../Filtration/TopDifferenceOfProduct.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspConjugacy | 7 | [Measures/ActionOnStableSubmodule](ActionOnStableSubmodule.lean) → [CuspConjugacy/Part03](../CuspConjugacy/Part03.lean) |
 | Filtration | 2 | [Measures/LocallyConstantCurrying](LocallyConstantCurrying.lean) → [Filtration/TopDifferenceOfProduct](../Filtration/TopDifferenceOfProduct.lean) |
 | Pairing | 1 | [Measures/ActionOnStableSubmodule](ActionOnStableSubmodule.lean) → [Pairing/SurfaceWithAddedCusp](../Pairing/SurfaceWithAddedCusp.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

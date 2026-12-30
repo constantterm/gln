@@ -16,17 +16,49 @@ One exit from this directory is [CoordinateBound](CoordinateBound.lean), importe
 
 [ReductionKernel/CoordinateBound](CoordinateBound.lean) → [HyperellipticReduction/Main](../../Curves/Curves/HyperellipticReduction/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateBound.lean](CoordinateBound.lean#L66) at line 66
+## Statement of `curve_x_ne_zero₂`
 
-~~~lean
-theorem classNormLeDiscDifferences_of_linear (hEx : S1Exist.{u}) (hLZ : S1LinZ.{u}) : ClassNormLeDiscDifferences.{u} :=
-~~~
+In this directory, [ReductionKernel.SecondChart](SecondChart.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFree.lean](TorsionFree.lean#L53) at line 53
+- $( C : \mathsf{PadicSections} . K . \mathsf{KCurve} \thinspace K \thinspace F \thinspace f )$
 
-~~~lean
-theorem reductionKernel_torsionFree_of_placeUnique (hEx : PadicSections.K.S1Exist.{u}) (hZ : S1LinZ.{u}) (hBU : PadicSections.K.CurvePointPlaceUnique.{u})
-~~~
+The conclusion is
+
+$$
+C . x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curve_x_ne_zero₂
+    (C : PadicSections.K.KCurve K F f) :
+    C.x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceCoordinates"]
+    m1["SecondChart"]
+    m2["Defs"]
+    m3["ValuationBasic"]
+    m4["DiscCoordinateInjective"]
+    m5["IntegralCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionKernel.PlaceCoordinates](PlaceCoordinates.lean) · [ReductionKernel.SecondChart](SecondChart.lean) · [Hyperelliptic.Defs](../../Curves/Curves/Hyperelliptic/Defs.lean) · [HyperellipticPlaces.ValuationBasic](../../Curves/Curves/HyperellipticPlaces/ValuationBasic.lean) · [ReductionKernel.DiscCoordinateInjective](DiscCoordinateInjective.lean) · [ReductionKernel.IntegralCoordinates](IntegralCoordinates.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 3 | [ReductionKernel/CoordinateBound](CoordinateBound.lean) → [HyperellipticReduction/Main](../../Curves/Curves/HyperellipticReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

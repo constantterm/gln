@@ -16,17 +16,52 @@ One exit from this directory is [IwahoriEigenvectors](IwahoriEigenvectors.lean),
 
 [DefiniteUnitary/IwahoriEigenvectors](IwahoriEigenvectors.lean) → [LocalGlobal/Statements](../../GaloisRepresentations/LocalGlobal/Statements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriEigenvectors.lean](IwahoriEigenvectors.lean#L1294) at line 1294
+## Statement of `key_tau`
 
-~~~lean
-theorem exists_iwahori_eigenvector (os : LocalOrbitalIntegralBasics) (hl : HeckePreservesSpherical) (lr : LocalTraceProperties) (im : IwahoriOperatorsMultiply) {M : Rp (UnitaryBaseChange.FiniteAdelicUni…
-~~~
+In this directory, [DefiniteUnitary.IwahoriEigenvectors](IwahoriEigenvectors.lean#L499) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialModels.lean](PolynomialModels.lean#L1406) at line 1406
+- $\lbrace t \thinspace x : G \rbrace$
 
-~~~lean
-theorem exists_max {j : Γ →* G} {U : Subgroup G} {R : Finset G} (hR : ∀ g, ∃ γ, ∃ x ∈ R, ∃ w ∈ U, g = j γ * x * w)
-~~~
+- $( \mathsf{hx} : \exists a \in K , \exists b \in K , x = a \cdot t \cdot b )$
+
+The conclusion is
+
+$$
+\exists a \in K , \exists b \in K , \tau \thinspace x = a \cdot t \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem key_tau
+    {t x : G}
+    (hx : ∃ a ∈ K, ∃ b ∈ K, x = a * t * b) :
+    ∃ a ∈ K, ∃ b ∈ K, τ x = a * t * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialModels"]
+    m1["IwahoriEigenvectors"]
+    m2["Statement"]
+    m3["PadicWeight"]
+    m4["LevelFixedVector"]
+    m5["UniformiserEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitary.PolynomialModels](PolynomialModels.lean) · [DefiniteUnitary.IwahoriEigenvectors](IwahoriEigenvectors.lean) · [Patching.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/Patching/Statement.lean) · [SupercuspidalCongruences.PadicWeight](../../../../Functoriality/SmallRank/PadicGroups/SupercuspidalCongruences/PadicWeight.lean) · [DefiniteUnitary.LevelFixedVector](LevelFixedVector.lean) · [DefiniteUnitary.UniformiserEmbeddings](UniformiserEmbeddings.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 7 | [DefiniteUnitary/IwahoriEigenvectors](IwahoriEigenvectors.lean) → [SphericalRelations/Descent](../../HeckeAlgebras/SphericalRelations/Descent.lean) |
 | IwahoriLevel | 4 | [DefiniteUnitary/IwahoriEigenvectors](IwahoriEigenvectors.lean) → [IwahoriLevel/GaloisStatements](../IwahoriLevel/GaloisStatements.lean) |
 | IwahoriOperators | 4 | [DefiniteUnitary/CyclotomicSplitting](CyclotomicSplitting.lean) → [IwahoriOperators/BaseExistence](../IwahoriOperators/BaseExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

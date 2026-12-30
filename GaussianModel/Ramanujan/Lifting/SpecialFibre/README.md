@@ -16,17 +16,49 @@ One exit from this directory is [Divisor](Divisor.lean), imported by [Trace/Limi
 
 [SpecialFibre/Divisor](Divisor.lean) → [Limit/SubvarietyMorphism](../../../ArthurParameters/Trace/Limit/SubvarietyMorphism.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisor.lean](Divisor.lean#L108) at line 108
+## Statement of `altSum_of_regular`
 
-~~~lean
-theorem limit_class [IsNoetherianRing X.A] {f : Map Y X} {c : Map W X} (e : f.comp g = c) (flat : f.FlatOn {y | t ∉ y.ideal}) {J J' : Ideal X.A}
-~~~
+In this directory, [SpecialFibre.Divisor](Divisor.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $( r : \mathsf{Injective} \thinspace ( \mathsf{LinearMap} . \mathsf{lsmul} \thinspace Y . A \thinspace V \thinspace t ) )$
 
-~~~lean
-theorem flatLimit_class {k} [Field k] {P : Variety k} [P.Projective] {B : P.Params} (hB : B.Regular) {a : B.τ → k⟦X⟧} (ha : IsArc a)
-~~~
+The conclusion is
+
+$$
+\mathsf{altSum} \thinspace l \thinspace ( g . \mathsf{tor} \thinspace V ) = l \thinspace ( g . \mathsf{pull} \thinspace V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem altSum_of_regular
+    (r : Injective (LinearMap.lsmul Y.A V t)) :
+    altSum l (g.tor V) = l (g.pull V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Devissage"]
+    m1["Divisor"]
+    m2["FlatMaps"]
+    m3["AcyclicResolutionKey"]
+    m4["Main"]
+    m5["SubvarietyMorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cycles.Devissage](../../Cycles/Devissage.lean) · [SpecialFibre.Divisor](Divisor.lean) · [Dimension.FlatMaps](../../Variety/Dimension/FlatMaps.lean) · [Tor.AcyclicResolutionKey](../../Cycles/Tor/AcyclicResolutionKey.lean) · [SpecialFibre.Main](Main.lean) · [Limit.SubvarietyMorphism](../../../ArthurParameters/Trace/Limit/SubvarietyMorphism.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArthurParameters | 1 | [SpecialFibre/Divisor](Divisor.lean) → [Limit/SubvarietyMorphism](../../../ArthurParameters/Trace/Limit/SubvarietyMorphism.lean) |
 | FlatLimitIntersection.lean | 1 | [SpecialFibre/Main](Main.lean) → [Lifting/FlatLimitIntersection](../FlatLimitIntersection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AlgebraicClosure](AlgebraicClosure.lean), impor
 
 [ConstantField/AlgebraicClosure](AlgebraicClosure.lean) → [ConstantExtensionPlaces/Constants](../../Valuations/ConstantExtensionPlaces/Constants.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicClosure.lean](AlgebraicClosure.lean#L62) at line 62
+## Statement of `mem_cSub`
 
-~~~lean
-theorem const_eq_algCl : (constSet ka Om) = (algebraicClosure ka Om : Set Om) := by
-~~~
+In this directory, [ConstantField.FrobeniusFixedSubfield](FrobeniusFixedSubfield.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantsComparison.lean](ConstantsComparison.lean#L37) at line 37
+- $( x : \mathsf{Om} )$
 
-~~~lean
-theorem constant_subfield_function_field (hT : TLeaves) (hA : ConstantSubfieldEqConstants) : LevelIsFunctionField := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cSub} \thinspace \mathsf{ka} \thinspace \mathsf{Om} \leftrightarrow x \in \mathsf{constSet} \thinspace \mathsf{ka} \thinspace \mathsf{Om}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cSub
+    (x : Om) :
+    x ∈ cSub ka Om ↔ x ∈ constSet ka Om
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharTwo"]
+    m1["FrobeniusFixedSubfield"]
+    m2["AlgebraicClosure"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProLReconstruction.CharTwo](../../Statements/ProLReconstruction/CharTwo.lean) · [ConstantField.FrobeniusFixedSubfield](FrobeniusFixedSubfield.lean) · [ConstantField.AlgebraicClosure](AlgebraicClosure.lean) · [ConstantField.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantExtension | 2 | [ConstantField/AlgebraicClosure](AlgebraicClosure.lean) → [ConstantExtension/MaximalProLExtension](../ConstantExtension/MaximalProLExtension.lean) |
 | Valuations | 2 | [ConstantField/AlgebraicClosure](AlgebraicClosure.lean) → [ConstantExtensionPlaces/Constants](../../Valuations/ConstantExtensionPlaces/Constants.lean) |
 | KummerCoverData | 1 | [ConstantField/PlaceEquivalence](PlaceEquivalence.lean) → [KummerCoverData/Main](../KummerCoverData/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

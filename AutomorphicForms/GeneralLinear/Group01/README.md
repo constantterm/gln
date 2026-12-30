@@ -16,11 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [Proofs/NormC
 
 [Group01/Part01](Part01.lean) → [NormCharacters/CharacterTheory](../Proofs/NormCharacters/CharacterTheory.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `map_tensor_of_map_mul`
 
-~~~lean
-def ordv (v : Pl k) (x : v.adicCompletion k) : ℤ := -WithZero.log (Valued.v x)
-~~~
+In a related module on the import path, [ShiftBounds.NegatedShifts](../Proofs/ShiftBounds/NegatedShifts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : \mathbb{C} \to \mathbb{C} )$
+
+- $( \mathsf{hf} : \forall x \thinspace y , f \thinspace ( x \cdot y ) = f \thinspace x \cdot f \thinspace y )$
+
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{ten} \thinspace a \thinspace b ) . \mathsf{map} \thinspace f = \mathsf{ten} \thinspace ( a . \mathsf{map} \thinspace f ) \thinspace ( b . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_tensor_of_map_mul
+    (f : ℂ → ℂ)
+    (hf : ∀ x y, f (x * y) = f x * f y)
+    (a b : Multiset ℂ) :
+    (ten a b).map f = ten (a.map f) (b.map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["NegatedShifts"]
+    m2["Statement"]
+    m3["ConjugatePlaces"]
+    m4["CharacterTheory"]
+    m5["Part06"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Group01.Part01](Part01.lean) · [ShiftBounds.NegatedShifts](../Proofs/ShiftBounds/NegatedShifts.lean) · [CharacterExtension.Statement](../CharacterExtension/Statement.lean) · [SeparatingHeckeCharacters.ConjugatePlaces](../SeparatingHeckeCharacters/ConjugatePlaces.lean) · [NormCharacters.CharacterTheory](../Proofs/NormCharacters/CharacterTheory.lean) · [Round.Part06](../Proofs/Round/Part06.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 2 | [Group01/Part01](Part01.lean) → [InducedSystems/RootsOfUnityInertia](../InducedSystems/RootsOfUnityInertia.lean) |
 | GodementJacquet | 1 | [Group01/Part01](Part01.lean) → [GodementJacquet/InducedSystems](../GodementJacquet/InducedSystems.lean) |
 | JacquetShalikaBound | 1 | [Group01/Part01](Part01.lean) → [JacquetShalikaBound/ParsevalUnfolding](../JacquetShalikaBound/ParsevalUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

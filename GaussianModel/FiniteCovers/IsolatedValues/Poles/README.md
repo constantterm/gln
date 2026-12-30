@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Iso
 
 [Poles/Main](Main.lean) → [IsolatedValues/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `pos`
 
-~~~lean
-theorem notIsolated (a : R.a = 0) (real : R.IsReal) : R.NotIsolated Λ := by
-~~~
+In this directory, [Poles.LinearCriterion](LinearCriterion.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem _root_.FiniteCoverTheory.NotIsolated.of_typical {t : Nat.Primes → ℕ → ℝ} (pos : 0 < C) (t0 : ∀ p r, 0 ≤ t p r)
-~~~
+$$
+0 \lt C \land 0 \lt R_{0} \land 0 \lt R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos :
+    0 < C ∧ 0 < R₀ ∧ 0 < R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularComb"]
+    m1["LinearCriterion"]
+    m2["Defs"]
+    m3["FunctionFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Poles.RegularComb](RegularComb.lean) · [Poles.LinearCriterion](LinearCriterion.lean) · [Words.Defs](Words/Defs.lean) · [Poles.FunctionFields](FunctionFields.lean)
 
 ## Subdirectories
 
@@ -76,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 13 | [Lemmas/ReadingWords](Integrality/Lemmas/ReadingWords.lean) → [Marks/Main](../../GenericPrime/Marks/Main.lean) |
 | IsolatedPrimes.lean | 1 | [Poles/RegularComb](RegularComb.lean) → [IsolatedValues/IsolatedPrimes](../IsolatedPrimes.lean) |
 | Main.lean | 1 | [Poles/Main](Main.lean) → [IsolatedValues/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [LiftingSolutions](LiftingSolutions.lean), impor
 
 [GaugeSystems/LiftingSolutions](LiftingSolutions.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LiftingSolutions.lean](LiftingSolutions.lean#L88) at line 88
+## Statement of `scaledShift_mem_boundedBelow`
 
-~~~lean
-theorem main_statement_holds : MM := by
-~~~
+In this directory, [GaugeSystems.SeriesBoundedBelow](SeriesBoundedBelow.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Minors.lean](Minors.lean#L9) at line 9
+- $\lbrace f : k \to \mathsf{Polynomial} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem gaugeMinors_of_hypothesis (wy : LocallyFiniteLineConnections) : GaugeMinorsStatement := by
-~~~
+- $( a : f \in \mathsf{mgB} \thinspace \Omega \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\mathsf{scaledShift} \thinspace \kappa \thinspace w \thinspace f \in \mathsf{mgB} \thinspace \Omega \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaledShift_mem_boundedBelow
+    {f : k → Polynomial Ω}
+    (a : f ∈ mgB Ω κ) :
+    scaledShift κ w f ∈ mgB Ω κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightParts"]
+    m1["SeriesBoundedBelow"]
+    m2["SupportOnMultiples"]
+    m3["Homogeneous<br/>Multiplication"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LogarithmWeights.WeightParts](../../../LogarithmWeights/WeightParts.lean) · [GaugeSystems.SeriesBoundedBelow](SeriesBoundedBelow.lean) · [GaugeSystems.SupportOnMultiples](SupportOnMultiples.lean) · [GaugeSystems.HomogeneousMultiplication](HomogeneousMultiplication.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lemmas.lean | 2 | [GaugeSystems/LiftingSolutions](LiftingSolutions.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
 | PowerSeries | 1 | [GaugeSystems/TranscendentalSubalgebra](TranscendentalSubalgebra.lean) → [PowerSeries/Main](../PowerSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

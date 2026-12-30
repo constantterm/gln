@@ -16,17 +16,58 @@ One exit from this directory is [TangentVectors](TangentVectors.lean), imported 
 
 [NonSpanningLocus/TangentVectors](TangentVectors.lean) → [GaloisPoints/NonSpanningLocus](../NonSpanningLocus.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentVectors.lean](TangentVectors.lean#L104) at line 104
+## Statement of `d_defect`
 
-~~~lean
-theorem eventually_tangent (base : F.IsBase (n + 1) b.A) {P : GPt F n k} (hP : IsPt b S A P) (p0 : (p : k) = 0) (t0 : P.t = 0)
-~~~
+In this directory, [NonSpanningLocus.TangentVectors](TangentVectors.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionCount.lean](DimensionCount.lean#L130) at line 130
+- $\lbrace x \thinspace y : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem cuts_count (le : S ≤ T) (hT : T.IsDeep) {Z : Type} [AddCommGroup Z] [Module k Z] (V : Submodule k Z) [FiniteDimensional k V]
-~~~
+- $( \mathsf{hx} : \mathsf{ev} \thinspace d \thinspace x = 0 )$
+
+- $( \mathsf{hy} : \mathsf{ev} \thinspace d \thinspace y = 0 )$
+
+- $( j )$
+
+The conclusion is
+
+$$
+d \thinspace ( \mathsf{defect} \thinspace t \thinspace j \thinspace x \thinspace y ) = 0 \land d \thinspace ( \mathsf{minor} \thinspace t \thinspace j \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_defect
+    {x y : Mat n R}
+    (hx : ev d x = 0)
+    (hy : ev d y = 0)
+    (j) :
+    d (defect t j x y) = 0 ∧ d (minor t j x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubalgebraDeformations"]
+    m1["TangentVectors"]
+    m2["SumOverHalves"]
+    m3["Properties"]
+    m4["NonSpanningLocus"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NonSpanningLocus.SubalgebraDeformations](SubalgebraDeformations.lean) · [NonSpanningLocus.TangentVectors](TangentVectors.lean) · [NonSpanningLocus.SumOverHalves](SumOverHalves.lean) · [GaloisPoints.Properties](../Properties.lean) · [GaloisPoints.NonSpanningLocus](../NonSpanningLocus.lean) · [GenericPoints.Level](../../../AllFieldsProofs/GaloisPoints/GenericPoints/Level.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [NonSpanningLocus/TangentVectors](TangentVectors.lean) → [GenericPoints/Level](../../../AllFieldsProofs/GaloisPoints/GenericPoints/Level.lean) |
 | EisensteinDivisor | 1 | [NonSpanningLocus/DimensionCount](DimensionCount.lean) → [Family/Tangent](../../EisensteinDivisor/Continuation/Family/Tangent.lean) |
 | NonSpanningLocus.lean | 1 | [NonSpanningLocus/TangentVectors](TangentVectors.lean) → [GaloisPoints/NonSpanningLocus](../NonSpanningLocus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RankOne/Lemmas](RankOne/Lemmas.lean), imported 
 
 [RankOne/Lemmas](RankOne/Lemmas.lean) → [Constituents/ZelevinskyOrder](../../../Results/AllFields/Constituents/ZelevinskyOrder.lean) → [NonSemisimple/Main](../../../Results/AllFields/NonSemisimple/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankOne/Lemmas.lean](RankOne/Lemmas.lean#L35) at line 35
+## Statement of `mem_ΓL`
 
-~~~lean
-theorem recs (S : SupercuspidalCorrespondenceExists) : IsRecs rec' := Classical.epsilon_spec (ht S)
-~~~
+In this subtree, [FlathNumberField.AdeleRing](FlathNumberField/AdeleRing.lean#L683) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormVectors/LocalHeckeOperators.lean](CuspFormVectors/LocalHeckeOperators.lean#L144) at line 144
+- $\lbrace g : \mathsf{GG} \thinspace F \thinspace n \rbrace$
 
-~~~lean
-theorem linkedFormLocalComparison_holds : LinkedFormLocalComparison := HeckeCosetSatake.locD0
-~~~
+The conclusion is
+
+$$
+g \in \Gamma 1 \thinspace F \thinspace ( \mathsf{Fin} \thinspace n ) \leftrightarrow \exists \gamma , \mathsf{rG} \thinspace \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ΓL
+    {g : GG F n} :
+    g ∈ Γ1 F (Fin n) ↔ ∃ γ, rG γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["AdeleRing"]
+    m2["Abstract"]
+    m3["HilbertSpace"]
+    m4["EigenvectorExistence"]
+    m5["UnipotentRadical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](CuspidalBasics/AdelicGroup.lean) · [FlathNumberField.AdeleRing](FlathNumberField/AdeleRing.lean) · [CuspFormDecay.Abstract](CuspFormDecay/Abstract.lean) · [FlathNumberField.HilbertSpace](FlathNumberField/HilbertSpace.lean) · [AdelicDefinitionsGL2.EigenvectorExistence](AdelicDefinitionsGL2/EigenvectorExistence.lean) · [CuspFormVectors.UnipotentRadical](CuspFormVectors/UnipotentRadical.lean)
 
 ## Subdirectories
 
@@ -162,5 +194,3 @@ theorem linkedFormLocalComparison_holds : LinkedFormLocalComparison := HeckeCose
 | GaloisRepresentations | 468 | [UnitaryDefinitions/Rationality](UnitaryDefinitions/Rationality.lean) → [Polarisable/Main](../GaloisRepresentations/Polarisable/Main.lean) |
 | LFunctions | 437 | [CuspidalBasics/CentralCharacter](CuspidalBasics/CentralCharacter.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) |
 | Statements | 407 | [CMFields/GlobalInduction](CMFields/GlobalInduction.lean) → [CompletedLFunctions/Contragredient](../../Statements/LFunctions/CompletedLFunctions/Contragredient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

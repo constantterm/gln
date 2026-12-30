@@ -16,17 +16,52 @@ One exit from this directory is [Walls](Walls.lean), imported by [InfiniteGeomet
 
 [JumpDivisors/Walls](Walls.lean) → [PairingFamilies/FormValues](../../InfiniteGeometricImage/PairingFamilies/FormValues.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Walls.lean](Walls.lean#L174) at line 174
+## Statement of `comp_mem_pointwise_annihilator`
 
-~~~lean
-theorem exists_eq_characterWall (a : IsPrimeDivisorOfDisc S) (o : 1 ∈ S) {y} (n : ¬ killedByPadicCharacters p y) (h : ∀ ψ ∈ S, ψ y = 1) : ∃ (t : V) (l : V →* Multiplicative ℤ_[p]), Continuous l ∧ l t = …
-~~~
+In this directory, [JumpDivisors.NormalisingGroupDivisors](NormalisingGroupDivisors.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdealReduction.lean](IdealReduction.lean#L109) at line 109
+- $( e : \forall y , \psi^{\prime} \thinspace y = \psi \thinspace ( k \thinspace y ) )$
 
-~~~lean
-theorem h6_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (il : SplittingsLinear…
-~~~
+- $( h : \forall v \in A^{\prime} , v \thinspace \circ j \in A )$
+
+The conclusion is
+
+$$
+\forall c \in \mathsf{pq} \thinspace \psi \thinspace A , c \thinspace \circ k \in \mathsf{pq} \thinspace \psi^{\prime} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_mem_pointwise_annihilator
+    (e : ∀ y, ψ' y = ψ (k y))
+    (h : ∀ v ∈ A', v ∘ j ∈ A) :
+    ∀ c ∈ pq ψ A, c ∘ k ∈ pq ψ' A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeckGroupFaithful"]
+    m1["NormalisingGroupDivisors"]
+    m2["JumpDivisors"]
+    m3["ValueSpan"]
+    m4["DivisorTraces"]
+    m5["DivisorReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniversalCharacter.DeckGroupFaithful](../UniversalCharacter/DeckGroupFaithful.lean) · [JumpDivisors.NormalisingGroupDivisors](NormalisingGroupDivisors.lean) · [Statements.JumpDivisors](../Statements/JumpDivisors.lean) · [UniversalCharacter.ValueSpan](../UniversalCharacter/ValueSpan.lean) · [JumpDivisors.DivisorTraces](DivisorTraces.lean) · [JumpDivisors.DivisorReduction](DivisorReduction.lean)
 
 ## Files here
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedFunctions | 7 | [JumpDivisors/IdealReduction](IdealReduction.lean) → [MovingPart/PointDuality](../BoundedFunctions/MovingPart/PointDuality.lean) |
 | LemmasTwo | 3 | [JumpDivisors/IdealReduction](IdealReduction.lean) → [Lemmas/Part12](../../LemmasTwo/Part23/Lemmas/Part12.lean) |
 | CocyclePaths | 2 | [JumpDivisors/Walls](Walls.lean) → [Steps/InverseCharacter](../CocyclePaths/Steps/InverseCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

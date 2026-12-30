@@ -16,17 +16,50 @@ One exit from this directory is [PoleOrders](PoleOrders.lean), imported by [Rigi
 
 [SectionEquations/PoleOrders](PoleOrders.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleOrders.lean](PoleOrders.lean#L117) at line 117
+## Statement of `doubleSeries_mem_A_iff_coeff_sub_eq_zero`
 
-~~~lean
-theorem generatorSpanPoleBound_holds : GeneratorSpanPoleBound := by
-~~~
+In this directory, [SectionEquations.Part02](Part02.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantSystem.lean](ConstantSystem.lean#L76) at line 76
+- $( W : \mathsf{DoubleSeries} \thinspace S \thinspace S^{\prime} )$
 
-~~~lean
-theorem generatorsFreeConstantSystem_holds : GeneratorsFreeConstantSystem := by
-~~~
+- $( x : W . K )$
+
+The conclusion is
+
+$$
+x \in W . C . A \leftrightarrow \forall j \thinspace m , W . C . \mathsf{co} \thinspace ( x - W . C . a \thinspace x ) \thinspace j \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem doubleSeries_mem_A_iff_coeff_sub_eq_zero
+    (W : DoubleSeries S S')
+    (x : W.K) :
+    x ∈ W.C.A ↔ ∀ j m, W.C.co (x - W.C.a x) j m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["SubringEvaluation"]
+    m3["CoefficientField"]
+    m4["MonomialCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionEquations.Part01](Part01.lean) · [SectionEquations.Part02](Part02.lean) · [LaurentSeries.SubringEvaluation](../LaurentSeries/SubringEvaluation.lean) · [LinearSystem.CoefficientField](../LinearSystem/CoefficientField.lean) · [SectionEquations.MonomialCoefficients](MonomialCoefficients.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearSystem | 6 | [SectionEquations/ConstantSystem](ConstantSystem.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) |
 | DiscGluing | 1 | [SectionEquations/PoleOrders](PoleOrders.lean) → [DiscGluing/Injectivity](../DiscGluing/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

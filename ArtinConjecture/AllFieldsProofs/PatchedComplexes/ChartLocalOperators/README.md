@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [PatchedComplex
 
 [ChartLocalOperators/Basic](Basic.lean) → [ChartSpecialFibre/LatticeIdentification](../ChartSpecialFibre/LatticeIdentification.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L44) at line 44
+## Statement of `locHom_localComponent`
 
-~~~lean
-theorem hecke_mul_and_comm_of_ne (h : IsChart p g η I) {j j' : ι} (ne : j ≠ j') {x y : GA K N} (hx : part {(g j).w} x = x)
-~~~
+In this directory, [ChartLocalOperators.ProductPermutationModule](ProductPermutationModule.lean#L209) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusOperatorFormula.lean](TorusOperatorFormula.lean#L12) at line 12
+- $( w : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem chartT_hom (h : IsChart p g η I) (j : ι) (i : Fin N) (x : perm R (iwQ p N g)) :
-~~~
+- $( a : \mathsf{GA} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{locHom} \thinspace w \thinspace ( \mathsf{atPlace}_{2} \thinspace w \thinspace a ) = \mathsf{part} \thinspace \lbrace w \rbrace \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem locHom_localComponent
+    (w : Pl K)
+    (a : GA K N) :
+    locHom w (atPlace₂ w a) = part {w} a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicMatrices"]
+    m1["ProductPermutationModule"]
+    m2["ChartDefs"]
+    m3["Completions"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrincipalSeries.AdelicMatrices](../../../AllFields/Assembly/PrincipalSeries/AdelicMatrices.lean) · [ChartLocalOperators.ProductPermutationModule](ProductPermutationModule.lean) · [PatchedComplexes.ChartDefs](../../../AllFields/EveryField/PatchedComplexes/ChartDefs.lean) · [IwahoriLevel.Completions](../../../AllFields/IwahoriLevel/Completions.lean) · [ChartLocalOperators.Basic](Basic.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChartSpecialFibre | 1 | [ChartLocalOperators/Basic](Basic.lean) → [ChartSpecialFibre/LatticeIdentification](../ChartSpecialFibre/LatticeIdentification.lean) |
 | ChartTorusCommutation | 1 | [ChartLocalOperators/TorusOperatorFormula](TorusOperatorFormula.lean) → [ChartTorusCommutation/SymmetricFunctionsCommute](../ChartTorusCommutation/SymmetricFunctionsCommute.lean) |
 | ChartTorusWellDefined | 1 | [ChartLocalOperators/Basic](Basic.lean) → [ChartTorusWellDefined/SymmetricFunctions](../ChartTorusWellDefined/SymmetricFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

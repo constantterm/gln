@@ -16,17 +16,47 @@ One exit from this directory is [HarderNarasimhanFibres](HarderNarasimhanFibres.
 
 [CenteredPoint/HarderNarasimhanFibres](HarderNarasimhanFibres.lean) → [Tree/FamilyFibre](../../Zeta/HeightUpperBound/Tree/FamilyFibre.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HarderNarasimhanFibres.lean](HarderNarasimhanFibres.lean#L82) at line 82
+## Statement of `mem_centeredPoints_iff`
 
-~~~lean
-theorem LeAlong.harderNarasimhanFibre_right {ψ : Δ → Γ} {u : CenteredFamily G.M.Filtration Γ} (i : ι)
-~~~
+In this directory, [CenteredPoint.SelfSimilar](SelfSimilar.lean#L275) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EntropyConeModuloPrime.lean](EntropyConeModuloPrime.lean#L122) at line 122
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem LeAlong.dilate {Γ : Type} [Fintype Γ] [AddCommGroup Γ] {f : Δ → Γ}
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{centeredPoints} \thinspace G . \mathsf{filtration} \leftrightarrow \exists x , \mathsf{IsCenteredPath} \thinspace x \land x \thinspace 1 = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_centeredPoints_iff
+    {u} :
+    u ∈ centeredPoints G.filtration ↔ ∃ x, IsCenteredPath x ∧ x 1 = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rotation"]
+    m1["SelfSimilar"]
+    m2["Superadditive"]
+    m3["FullContact"]
+    m4["EntropyConeModuloPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.Rotation](../../Model/Gaussian/Model/Rotation.lean) · [CenteredPoint.SelfSimilar](SelfSimilar.lean) · [RealVariable.Superadditive](../../../../ForMathlib/Analysis/RealVariable/Superadditive.lean) · [HarderNarasimhan.FullContact](../ParabolicBundle/HarderNarasimhan/FullContact.lean) · [CenteredPoint.EntropyConeModuloPrime](EntropyConeModuloPrime.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 1 | [CenteredPoint/HarderNarasimhanFibres](HarderNarasimhanFibres.lean) → [DigitPoint/ParabolicDegree](../../Lift/DigitPoint/ParabolicDegree.lean) |
 | Saturation | 1 | [CenteredPoint/HarderNarasimhanFibres](HarderNarasimhanFibres.lean) → [Saturation/Basic](../Saturation/Basic.lean) |
 | Zeta | 1 | [CenteredPoint/HarderNarasimhanFibres](HarderNarasimhanFibres.lean) → [Tree/FamilyFibre](../../Zeta/HeightUpperBound/Tree/FamilyFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

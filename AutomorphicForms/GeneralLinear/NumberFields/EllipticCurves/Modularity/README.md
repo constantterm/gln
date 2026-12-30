@@ -16,17 +16,48 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [Modularity/Theorem](Theorem.lean) → [Varieties/EllipticCurves](../../Statements/Varieties/EllipticCurves.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L20) at line 20
+## Statement of `pow_val`
 
-~~~lean
-theorem modular : AdelicTransferComparison.Transfers → ∀ (K : Type) [Field K] [NumberField K], Modular K := fun t K _ _ => modular_of leaves t galois (formSide t) (s_pole K)
-~~~
+In this directory, [Modularity.SymmetricPowers](SymmetricPowers.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateModule.lean](TateModule.lean#L50) at line 50
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem s_module {K : Type} [Field K] [NumberField K] (ℓ : ℕ) [Fact ℓ.Prime] (E : WeierstrassCurve K) : St_module ℓ E := by
-~~~
+- $( \sigma )$
+
+The conclusion is
+
+$$
+( \mathsf{pow} \thinspace r \thinspace n \thinspace \sigma ) . \mathsf{val} = \mathsf{sym} \thinspace n \thinspace ( r \thinspace \sigma ) . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_val
+    (n : ℕ)
+    (σ) :
+    (pow r n σ).val = sym n (r σ).val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["SymmetricPowers"]
+    m2["Theorem"]
+    m3["ReducibleTateModule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Modularity.Steps](Steps.lean) · [Modularity.SymmetricPowers](SymmetricPowers.lean) · [Modularity.Theorem](Theorem.lean) · [Modularity.ReducibleTateModule](ReducibleTateModule.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [Modularity/Theorem](Theorem.lean) → [Varieties/EllipticCurves](../../Statements/Varieties/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

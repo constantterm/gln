@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SeriesFamilies/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_uniform_nonneg_bound_of_fintype`
 
-~~~lean
-theorem analyticStep_of_hz_of_nq_of_minors (hT : TaylorSeriesAtTorsionPoint p) (hD : PowerSeriesDivisionStep p) (hG : LogarithmProperties p) (hL : LiftExists p) (hN : GaussNormAlgebraBounds p)
-~~~
+In this directory, [SeriesFamilies.Defs](Defs.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorrectedMatrix.lean](CorrectedMatrix.lean#L26) at line 26
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem correctedMatrix_jets_of_rank_sq_le (hD : PowerSeriesDivisionStep p) (hG : LogarithmProperties p) (hL : LiftExists p) (hN : GaussNormAlgebraBounds p) (hU : AugmentationIdealGenerators p) {h g : ℕ}
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( Q : \iota \to \mathbb{R} \to \mathsf{Prop} )$
+
+- $( \mathsf{hm} : \forall i \thinspace a \thinspace b , a \le b \to Q \thinspace i \thinspace a \to Q \thinspace i \thinspace b )$
+
+- $( H : \forall i , \exists C : \mathbb{R} , 0 \le C \land Q \thinspace i \thinspace C )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall i , Q \thinspace i \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniform_nonneg_bound_of_fintype
+    {ι : Type}
+    [Fintype ι]
+    (Q : ι → ℝ → Prop)
+    (hm : ∀ i a b, a ≤ b → Q i a → Q i b)
+    (H : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ Q i C) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i, Q i C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticStatements"]
+    m1["Defs"]
+    m2["EvaluationOfMinors"]
+    m3["MinorBound"]
+    m4["DivisionLiftsMinors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InnerNilpotentPart.AnalyticStatements](../AnalyticStatements.lean) · [SeriesFamilies.Defs](Defs.lean) · [CuspRelations.EvaluationOfMinors](../../DepthTwo/CuspRelations/EvaluationOfMinors.lean) · [CuspRelations.MinorBound](../../DepthTwo/CuspRelations/MinorBound.lean) · [SeriesFamilies.DivisionLiftsMinors](DivisionLiftsMinors.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [SeriesFamilies/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

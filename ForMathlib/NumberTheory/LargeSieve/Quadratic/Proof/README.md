@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [LargeSieve/Quadr
 
 [Proof/Defs](Defs.lean) → [Quadratic/Mellin](../Mellin.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `tent_nonneg`
 
-~~~lean
-noncomputable def chi (n m : ℕ) : ℂ := (jacobiSym m n : ℂ)
-~~~
+In a related module on the import path, [Tent.Defs](../../../Nagell/Tent/Defs.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{tent} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tent_nonneg
+    (t : ℝ) :
+    0 ≤ tent t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicLemmas"]
+    m1["Tent.Defs"]
+    m2["Proof.Defs"]
+    m3["Mellin"]
+    m4["Basic"]
+    m5["Cone"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[ForMathlib.BasicLemmas](../../../../BasicLemmas.lean) · [Tent.Defs](../../../Nagell/Tent/Defs.lean) · [Proof.Defs](Defs.lean) · [Quadratic.Mellin](../Mellin.lean) · [SmoothTent.Basic](../../../../Analysis/SmoothTent/Basic.lean) · [Nagell.Cone](../../../Nagell/Cone.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mellin.lean | 1 | [Proof/Defs](Defs.lean) → [Quadratic/Mellin](../Mellin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

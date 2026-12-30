@@ -16,17 +16,49 @@ One exit from this directory is [Ample](Ample.lean), imported by [AnabelianGeome
 
 [Moduli/Ample](Ample.lean) → [TeichmullerForms/Assembly](../Assembly.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ample.lean](Ample.lean#L105) at line 105
+## Statement of `forall_deck`
 
-~~~lean
-theorem canonicalIsAmple {p : ℕ} [Fact p.Prime] (h : Hecke.ThetaInputs p) : CanonicalIsAmple p := by
-~~~
+In this directory, [Moduli.MarkedCurves](MarkedCurves.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace Q : \mathsf{Deck} \thinspace N \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem eventually_evaluationsSpan {p g : ℕ} [Fact p.Prime] {P : ProfiniteGrp.{0}} [Rigidity.RiemannExistence]
-~~~
+The conclusion is
+
+$$
+( \forall \gamma , Q \thinspace \gamma ) \leftrightarrow \forall \gamma , Q \thinspace ( \mathsf{Deck} . \mathsf{mk} \thinspace N \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_deck
+    {Q : Deck N → Prop} :
+    (∀ γ, Q γ) ↔ ∀ γ, Q (Deck.mk N γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["MarkedCurves"]
+    m2["Derivations"]
+    m3["Automorphisms"]
+    m4["Fibres"]
+    m5["Fields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Moduli.BaseChange](BaseChange.lean) · [Moduli.MarkedCurves](MarkedCurves.lean) · [Moduli.Derivations](Derivations.lean) · [Rigidity.Automorphisms](../Rigidity/Automorphisms.lean) · [Points.Fibres](Points/Fibres.lean) · [Moduli.Fields](Fields.lean)
 
 ## Subdirectories
 
@@ -120,5 +152,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hecke | 7 | [Moduli/Boundary](Boundary.lean) → [Hecke/Main](../Hecke/Main.lean) |
 | Assembly.lean | 2 | [Moduli/Ample](Ample.lean) → [TeichmullerForms/Assembly](../Assembly.lean) |
 | Transfer | 1 | [Bounded/Density](Bounded/Density.lean) → [Transfer/Norms](../Transfer/Norms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

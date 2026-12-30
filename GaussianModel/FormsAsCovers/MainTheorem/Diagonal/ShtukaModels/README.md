@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TotalSp
 
 [ShtukaModels/Main](Main.lean) → [TotalSpace/AtlasTranslates](../../Robustness/Assembly/TotalSpace/AtlasTranslates.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L144) at line 144
+## Statement of `deep_mem`
 
-~~~lean
-theorem true_square (k : T.HasSquare) : ∃ Γ₀ : Set (Special n), Γ₀.Countable ∧ ∀ Γ ⊇ Γ₀, Γ.Countable → ∀ C, ∀ᶠ B in k.counted.models, ∀ ⦃A⦄ (above : k.Above A B),
-~~~
+In this directory, [ShtukaModels.HammingBalls](HammingBalls.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibredCompositum.lean](FibredCompositum.lean#L173) at line 173
+- $( S : \mathsf{Submonoid} \thinspace R )$
 
-~~~lean
-theorem exists_big {m} (mem : ∀ ψ : C.V, H.hom.exp ψ ∈ (A.piece m).V) {e : Fin 2 → C.V} (big : 0 < (C.chart.map (C.change H.hom)).variety.vol (Lower.cube e)) :
-~~~
+- $( m : a \in \mathsf{deep} \thinspace E \thinspace l \thinspace r )$
+
+The conclusion is
+
+$$
+( \forall i \in l , E \thinspace i \in S ) \to a \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep_mem
+    (S : Submonoid R)
+    (m : a ∈ deep E l r) :
+    (∀ i ∈ l, E i ∈ S) → a ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonDenominators"]
+    m1["HammingBalls"]
+    m2["NearlyVanishing"]
+    m3["CyclicThickPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Variety.CommonDenominators](../../../../AllRanks/Variety/CommonDenominators.lean) · [ShtukaModels.HammingBalls](HammingBalls.lean) · [Density.NearlyVanishing](../../../ShtukaSquare/Density/NearlyVanishing.lean) · [ShtukaModels.CyclicThickPoint](CyclicThickPoint.lean)
 
 ## Files here
 
@@ -95,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Layers | 6 | [ShtukaModels/FibredFactors](FibredFactors.lean) → [Layers/FactorFlag](../Layers/FactorFlag.lean) |
 | RelativeFreeModule | 4 | [ShtukaModels/Main](Main.lean) → [RelativeFreeModule/FibreSquare](../RelativeFreeModule/FibreSquare.lean) |
 | PiecesTheorem | 1 | [ShtukaModels/FibredCompositum](FibredCompositum.lean) → [Terms/TupleOverCover](../../PiecesTheorem/Terms/TupleOverCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

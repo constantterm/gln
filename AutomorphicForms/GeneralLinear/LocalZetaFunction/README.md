@@ -16,17 +16,52 @@ One exit from this directory is [ModuliAndShifts](ModuliAndShifts.lean), importe
 
 [LocalZetaFunction/ModuliAndShifts](ModuliAndShifts.lean) → [Levels/Modulus](../Proofs/LocalZetaFunction/Levels/Modulus.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModuliAndShifts.lean](ModuliAndShifts.lean#L11) at line 11
+## Statement of `le_succ_of_mem_vars_dual`
 
-~~~lean
-def St_mod : Prop := ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)) (M₁ M₂ : (Ad k)ˣ), ∃ (S' : Finset (Pl k)) (M : (Ad k)ˣ), S ⊆ S' ∧ IsModulus₂ S' M ∧ (∀ u, ‖pv u M.val‖ ≤ ‖pv u M₁.val‖ ∧ ‖…
-~~~
+In a related module on the import path, [SatakeParameters.GammaFactor](../Proofs/LocalZetaFunction/SatakeParameters/GammaFactor.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroups.lean](CongruenceSubgroups.lean#L10) at line 10
+- $( m : \mathbb{N} )$
 
-~~~lean
-def CongruenceSubgroupConjugate : Prop := ∀ (k : Type) [Field k] [NumberField k] (v : Pl k) (n : ℕ) (t : v.adicCompletion k) (y : GL (Fin n) (v.adicCompletion k)), t ≠ 0 → ∃ t' : v.adicCompletion k, t' …
-~~~
+- $( F : \mathsf{MvPolynomial} \thinspace \mathbb{N} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\forall j \in ( \mathsf{dl} \thinspace m \thinspace F ) . \mathsf{vars} , j \le m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_succ_of_mem_vars_dual
+    (m : ℕ)
+    (F : MvPolynomial ℕ ℂ) :
+    ∀ j ∈ (dl m F).vars, j ≤ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeEigenvalues"]
+    m1["GammaFactor"]
+    m2["SphericalHeckeOperators"]
+    m3["TwistsAndHeckeOperator"]
+    m4["CosetValues"]
+    m5["Elementary<br/>SymmetricInverse"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[LocalZetaFunction.HeckeEigenvalues](HeckeEigenvalues.lean) · [SatakeParameters.GammaFactor](../Proofs/LocalZetaFunction/SatakeParameters/GammaFactor.lean) · [LocalZetaFunction.SphericalHeckeOperators](SphericalHeckeOperators.lean) · [GammaMultiplicativity.TwistsAndHeckeOperator](../GammaMultiplicativity/TwistsAndHeckeOperator.lean) · [SatakeParameters.CosetValues](../Proofs/LocalZetaFunction/SatakeParameters/CosetValues.lean) · [SatakeParameters.ElementarySymmetricInverse](../Proofs/LocalZetaFunction/SatakeParameters/ElementarySymmetricInverse.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [LocalZetaFunction/RationalFunction](RationalFunction.lean) → [ArchimedeanConverse/OrthogonalVanishing](../ArchimedeanConverse/OrthogonalVanishing.lean) |
 | KernelsHeckeCharacters | 1 | [LocalZetaFunction/GodementJacquetEquation](GodementJacquetEquation.lean) → [KernelsHeckeCharacters/PrescribedLocalBehaviour](../KernelsHeckeCharacters/PrescribedLocalBehaviour.lean) |
 | LabelledPrincipalSeries | 1 | [LocalZetaFunction/WhittakerFunctionalDefs](WhittakerFunctionalDefs.lean) → [LabelledPrincipalSeries/Defs](../LabelledPrincipalSeries/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [SegmentHomotopy/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `hermitianMatrix_map_add₂`
 
-~~~lean
-theorem ArtinGalois.ConeSegmentHomotopy.segGP_holds : ArtinGalois.ConeSegmentHomotopy.SegmentHomotopyGrowth := by
-~~~
+In this directory, [SegmentHomotopy.Basic](Basic.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrowthBounds.lean](GrowthBounds.lean#L67) at line 67
+- $( x \thinspace y : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} )$
 
-~~~lean
-lemma norm_iteratedFDeriv_one_homotopy_integrand_le {A : X.H → X.H [⋀^Fin (m + 1)]→L[ℝ] F} (hA : ContDiffOn ℝ ∞ A X.cone) {M0 : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( x + y ) = \mathsf{hm} \thinspace x + \mathsf{hm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hermitianMatrix_map_add₂
+    (x y : Fin N → Fin N → ℝ) :
+    hm (x + y) = hm x + hm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeGeometry"]
+    m1["Basic"]
+    m2["SegmentHomotopy"]
+    m3["Equivariance"]
+    m4["DominatedDerivatives"]
+    m5["QuadraticFormLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConeQuotientIntegration.ConeGeometry](../../AutomorphicForms/ConeQuotientIntegration/ConeGeometry.lean) · [SegmentHomotopy.Basic](Basic.lean) · [ZetaCocycle.SegmentHomotopy](../../Statements/ZetaCocycle/SegmentHomotopy.lean) · [SegmentHomotopy.Equivariance](Equivariance.lean) · [SegmentHomotopy.DominatedDerivatives](DominatedDerivatives.lean) · [SegmentHomotopy.QuadraticFormLowerBound](QuadraticFormLowerBound.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SegmentHomotopy/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

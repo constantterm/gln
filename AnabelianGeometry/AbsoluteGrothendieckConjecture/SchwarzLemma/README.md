@@ -16,11 +16,53 @@ One exit from this directory is [PolynomialValueNorms](PolynomialValueNorms.lean
 
 [SchwarzLemma/PolynomialValueNorms](PolynomialValueNorms.lean) → [ActionsAlongEdges/Main](../DifferentialModules/ActionsAlongEdges/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PolynomialValueNorms.lean](PolynomialValueNorms.lean#L126) at line 126
+## Statement of `multiset_prod_le_pow_card_of_mem_Icc`
 
-~~~lean
-theorem exists_norm_eq_and_norm_coeff_mul_pow_le_norm_eval [IsAlgClosed K] (p : K[X]) (y0 : K) :
-~~~
+In this directory, [SchwarzLemma.PolynomialValueNorms](PolynomialValueNorms.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace s : \mathbb{R} \rbrace$
+
+- $( T : \mathsf{Multiset} \thinspace \mathbb{R} )$
+
+- $( \mathsf{hT} : \forall t \in T , 0 \le t \land t \le s )$
+
+The conclusion is
+
+$$
+T . \mathsf{prod} \le s^{\mathsf{Multiset} . \mathsf{card}} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_prod_le_pow_card_of_mem_Icc
+    {s : ℝ}
+    (T : Multiset ℝ)
+    (hT : ∀ t ∈ T, 0 ≤ t ∧ t ≤ s) :
+    T.prod ≤ s ^ Multiset.card T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialValueNorms"]
+    m1["ActionsAlongEdges.Main"]
+    m2["Intertwining"]
+    m3["PointFamily"]
+    m4["GrowthSpace<br/>Splitting.Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[SchwarzLemma.PolynomialValueNorms](PolynomialValueNorms.lean) · [ActionsAlongEdges.Main](../DifferentialModules/ActionsAlongEdges/Main.lean) · [GrowthSpaceSplitting.Intertwining](../DifferentialModules/GrowthSpaceSplitting/Intertwining.lean) · [DifferentialModules.PointFamily](../DifferentialModules/PointFamily.lean) · [GrowthSpaceSplitting.Main](../DifferentialModules/GrowthSpaceSplitting/Main.lean)
 
 ## Files here
 
@@ -37,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DifferentialModules | 2 | [SchwarzLemma/PolynomialValueNorms](PolynomialValueNorms.lean) → [ActionsAlongEdges/Main](../DifferentialModules/ActionsAlongEdges/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

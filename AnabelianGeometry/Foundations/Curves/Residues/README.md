@@ -16,17 +16,57 @@ One exit from this directory is [ArtinSchreierCharacter](ArtinSchreierCharacter.
 
 [Residues/ArtinSchreierCharacter](ArtinSchreierCharacter.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinSchreierCharacter.lean](ArtinSchreierCharacter.lean#L32) at line 32
+## Statement of `tr_ne`
 
-~~~lean
-theorem artinSchreier_local_form : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.A0 := by
-~~~
+In this directory, [Residues.ExactDifferentialDivisor](ExactDifferentialDivisor.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedPoleProjection.lean](BoundedPoleProjection.lean#L60) at line 60
+- $[ \mathsf{Finite} \thinspace \mathsf{ka} ]$
 
-~~~lean
-theorem proj [Finite ka] (hK : B.IsFunField ka K) (v : B.HPlace ka K) :
-~~~
+- $( \mathsf{hB} : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K )$
+
+- $( v : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldBasicProperties`, $\mathbf{N2}$ denotes `residueTraceAtPlace`.
+
+The conclusion is
+
+$$
+\exists f \in v . 1 , \mathbf{N2} \thinspace v \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_ne
+    [Finite ka]
+    (hB : FunctionFieldBasicProperties ka K)
+    (v : B.HPlace ka K) :
+    ∃ f ∈ v.1, residueTraceAtPlace v f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicDifferentials"]
+    m1["ExactDifferentialDivisor"]
+    m2["WeilDifferential<br/>Extension"]
+    m3["ArtinSchreierCharacter"]
+    m4["Part01"]
+    m5["IntegralDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Residues.LogarithmicDifferentials](LogarithmicDifferentials.lean) · [Residues.ExactDifferentialDivisor](ExactDifferentialDivisor.lean) · [Residues.WeilDifferentialExtension](WeilDifferentialExtension.lean) · [Residues.ArtinSchreierCharacter](ArtinSchreierCharacter.lean) · [FrobeniusSums.Part01](../../LFunctions/FrobeniusSums/Part01.lean) · [RamificationBound.IntegralDerivations](../../Valuations/RamificationBound/IntegralDerivations.lean)
 
 ## Files here
 
@@ -73,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [Residues/ArtinSchreierCharacter](ArtinSchreierCharacter.lean) → [FunctionFieldReciprocity/Conditional](../../ClassFieldTheory/FunctionFieldReciprocity/Conditional.lean) |
 | Valuations | 2 | [Residues/BoundedPoleProjection](BoundedPoleProjection.lean) → [RamificationBound/FinitelyManyRamifiedPlaces](../../Valuations/RamificationBound/FinitelyManyRamifiedPlaces.lean) |
 | DifferentialForms | 1 | [Residues/Main](Main.lean) → [DifferentialForms/Main](../DifferentialForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

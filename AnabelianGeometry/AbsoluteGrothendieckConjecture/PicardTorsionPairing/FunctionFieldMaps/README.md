@@ -16,17 +16,48 @@ One exit from this directory is [Top](Top.lean), imported by [PadicSection/Index
 
 [FunctionFieldMaps/Top](Top.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Top.lean](Top.lean#L8) at line 8
+## Statement of `exists_rep_vanishing_on_finset`
 
-~~~lean
-theorem functionFieldMaps_lemma1 : TorsionPairingNondegenerate := by
-~~~
+In this directory, [FunctionFieldMaps.ValuesAndMovingDivisors](ValuesAndMovingDivisors.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L29) at line 29
+- $( w : J \thinspace X )$
 
-~~~lean
-theorem nd_core (hN : Nrm_Cut) (hW : WeilReciprocity₃) (a : X.F →ₐ[k] Y.F) {l : ℕ} (hl : l ≠ 0) {x : J X} {D : Dv k X.F}
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace k \thinspace X . F ) )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Dv} \thinspace k \thinspace X . F , \mathsf{Rep} \thinspace w \thinspace W \land \forall P \in S , W \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rep_vanishing_on_finset
+    (w : J X)
+    (S : Finset (Place k X.F)) :
+    ∃ W : Dv k X.F, Rep w W ∧ ∀ P ∈ S, W P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["ValuesAndMovingDivisors"]
+    m2["FunctionValues"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Conorm.Classes](../../DivisorClasses/Conorm/Classes.lean) · [FunctionFieldMaps.ValuesAndMovingDivisors](ValuesAndMovingDivisors.lean) · [PicardTorsionPairing.FunctionValues](../FunctionValues.lean) · [FunctionFieldMaps.Part01](Part01.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [FunctionFieldMaps/Top](Top.lean) → [Index/TateBound](../../../PadicSection/Index/TateBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

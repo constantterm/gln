@@ -16,17 +16,49 @@ One exit from this directory is [JacobianAbelianSchemeFinitelyGeneratedModel](Ja
 
 [GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel](JacobianAbelianSchemeFinitelyGeneratedModel.lean) → [GroupSchemes/NeronModel](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/NeronModel.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianAbelianSchemeFinitelyGeneratedModel.lean](JacobianAbelianSchemeFinitelyGeneratedModel.lean#L262) at line 262
+## Statement of `ofLaw_comm`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [GroupLawDescent.JacobianGroupLawFinitelyGeneratedModel](JacobianGroupLawFinitelyGeneratedModel.lean#L541) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianGroupLawFinitelyGeneratedModel.lean](JacobianGroupLawFinitelyGeneratedModel.lean#L1042) at line 1042
+- $( \mathsf{hL} : L . \mathsf{IsCommutative} )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+( \mathsf{ofLaw} \thinspace L ) . \mathsf{commL} = ( \mathsf{ofLaw} \thinspace L ) . m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofLaw_comm
+    (hL : L.IsCommutative) :
+    (ofLaw L).commL = (ofLaw L).m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroup<br/>LawBaseChange"]
+    m1["JacobianGroupLaw<br/>FinitelyGeneratedModel"]
+    m2["OpenCommand"]
+    m3["DescendMorphism"]
+    m4["JacobianAbelianScheme<br/>FinitelyGeneratedModel"]
+    m5["JacobianGroup<br/>LawLocusOpen"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionJacobian.RelativeGroupLawBaseChange](../../../Definitions/GoodReductionJacobian/RelativeGroupLawBaseChange.lean) · [GroupLawDescent.JacobianGroupLawFinitelyGeneratedModel](JacobianGroupLawFinitelyGeneratedModel.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NoetherianApproximation.DescendMorphism](../NoetherianApproximation/DescendMorphism.lean) · [GroupLawDescent.JacobianAbelianSchemeFinitelyGeneratedModel](JacobianAbelianSchemeFinitelyGeneratedModel.lean) · [GroupLawExistence.JacobianGroupLawLocusOpen](../../AbelianVarieties/GroupLawExistence/JacobianGroupLawLocusOpen.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [GroupLawDescent/JacobianAbelianSchemeFaithfullyFlatDescent](JacobianAbelianSchemeFaithfullyFlatDescent.lean) → [NeronOggShafarevich/AbelianSchemeDescent](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AbelianSchemeDescent.lean) |
 | Functoriality | 1 | [GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel](JacobianAbelianSchemeFinitelyGeneratedModel.lean) → [AbelianSurfaces/GroupObjectPullback](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/GroupObjectPullback.lean) |
 | Proofs | 1 | [GroupLawDescent/JacobianInverseCompatibleOnCharts](JacobianInverseCompatibleOnCharts.lean) → [Schemes/JacobianRelativeGroupLawGluing](../../../Proofs/Schemes/JacobianRelativeGroupLawGluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

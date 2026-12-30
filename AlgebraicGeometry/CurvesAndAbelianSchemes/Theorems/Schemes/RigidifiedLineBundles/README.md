@@ -16,17 +16,49 @@ One exit from this directory is [PicardTrivialFromPoints](PicardTrivialFromPoint
 
 [RigidifiedLineBundles/PicardTrivialFromPoints](PicardTrivialFromPoints.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PicardTrivialFromPoints.lean](PicardTrivialFromPoints.lean#L1632) at line 1632
+## Statement of `eta_add`
 
-~~~lean
-theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_iso_unit_of_forall_pullbackAlong_point
-~~~
+In this directory, [RigidifiedLineBundles.PicardTrivialFromPoints](PicardTrivialFromPoints.lean#L992) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PicardIsomorphismFromOpenCover.lean](PicardIsomorphismFromOpenCover.lean#L820) at line 820
+- $( x \thinspace y : \Gamma ( L , \top ) )$
 
-~~~lean
-theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections
-~~~
+The conclusion is
+
+$$
+\mathsf{eta} \thinspace f \thinspace L \thinspace K \thinspace ( x + y ) = \mathsf{eta} \thinspace f \thinspace L \thinspace K \thinspace x + \mathsf{eta} \thinspace f \thinspace L \thinspace K \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_add
+    (x y : Γ(L, ⊤)) :
+    eta f L K (x + y) = eta f L K x + eta f L K y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardIsomorphism<br/>FromOpenCover"]
+    m1["PicardTrivialFromPoints"]
+    m2["Functor"]
+    m3["SectionsTensor"]
+    m4["CubePullbackFormula"]
+    m5["TheoremOfTheCube"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidifiedLineBundles.PicardIsomorphismFromOpenCover](PicardIsomorphismFromOpenCover.lean) · [RigidifiedLineBundles.PicardTrivialFromPoints](PicardTrivialFromPoints.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [InvertibleSheaf.CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) · [InvertibleSheaf.TheoremOfTheCube](../../AbelianVarieties/InvertibleSheaf/TheoremOfTheCube.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 12 | [RigidifiedLineBundles/PicardTrivialFromPoints](PicardTrivialFromPoints.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) |
 | Curves | 3 | [RigidifiedLineBundles/PicardCompatibleIsomorphismExists](PicardCompatibleIsomorphismExists.lean) → [RelativePicard/PicardZeroZariskiSheaf](../../Curves/RelativePicard/PicardZeroZariskiSheaf.lean) |
 | LocallyIsomorphicOnBase | 1 | [RigidifiedLineBundles/PicardTrivialLocusFinitePresentation](PicardTrivialLocusFinitePresentation.lean) → [LocallyIsomorphicOnBase/DescentAlongInjective](../LocallyIsomorphicOnBase/DescentAlongInjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

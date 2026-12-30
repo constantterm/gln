@@ -16,17 +16,56 @@ One exit from this directory is [Yomdin](Yomdin.lean), imported by [GaussPoints/
 
 [PointWeightCost/Yomdin](Yomdin.lean) → [Cells/JetSeparation](../../GaussPoints/Cells/JetSeparation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Yomdin.lean](Yomdin.lean#L184) at line 184
+## Statement of `exists_small_lt`
 
-~~~lean
-theorem saves_greedy (d : 0 < δ) : ∃ M ≥ (1 : ℝ), ∀ R > 0, ∀ r : ℕ, M * R ≤ r → ∀ ε > 0, ∃ Λ ≥ M, ∀ (X : Sys Ω) (s c x : ℝ), 0 < s → 0 < c →
-~~~
+In this directory, [PointWeightCost.WeightBound](WeightBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImposingPoint.lean](ImposingPoint.lean#L60) at line 60
+- $\lbrace f \thinspace g : \mathbb{R} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem saves_step {Z : P.Pt → Ω.Sub Unit} (p : 0 < s) (n : V.const N) (a : V.field A) (a' : V.field A') (z : IsNew V.const Z) (le : ∀ y, Z y ≤ N)
-~~~
+- $( a : \mathsf{ContinuousAt} \thinspace f \thinspace 0 )$
+
+- $( b : \mathsf{ContinuousAt} \thinspace g \thinspace 0 )$
+
+- $( h : f \thinspace 0 \lt g \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists \delta , 0 \lt \delta \land \delta \lt 1 \land f \thinspace \delta \lt g \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_lt
+    {f g : ℝ → ℝ}
+    (a : ContinuousAt f 0)
+    (b : ContinuousAt g 0)
+    (h : f 0 < g 0) :
+    ∃ δ, 0 < δ ∧ δ < 1 ∧ f δ < g δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Yomdin"]
+    m1["WeightBound"]
+    m2["SharpBound"]
+    m3["SharpVariety"]
+    m4["JetSeparation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PointWeightCost.Yomdin](Yomdin.lean) · [PointWeightCost.WeightBound](WeightBound.lean) · [PointWeightCost.SharpBound](SharpBound.lean) · [PointWeightCost.SharpVariety](SharpVariety.lean) · [Cells.JetSeparation](../../GaussPoints/Cells/JetSeparation.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Volume | 2 | [PointWeightCost/Defs](Defs.lean) → [Volume/Defs](../Volume/Defs.lean) |
 | BrunnMinkowski | 1 | [PointWeightCost/SharpVariety](SharpVariety.lean) → [BrunnMinkowski/ScaleInvariance](../BrunnMinkowski/ScaleInvariance.lean) |
 | FixedSystems | 1 | [PointWeightCost/Defs](Defs.lean) → [FixedSystems/FiniteDegree](../FixedSystems/FiniteDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

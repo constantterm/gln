@@ -16,17 +16,53 @@ One exit from this directory is [Holomorphic](Holomorphic.lean), imported by [Co
 
 [Levi/Holomorphic](Holomorphic.lean) → [Plurisubharmonic/Basic](../Plurisubharmonic/Basic.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Holomorphic.lean](Holomorphic.lean#L71) at line 71
+## Statement of `leviFormDiag_nonpos_of_isLocalMax`
 
-~~~lean
-theorem leviFormDiag_sum_norm_sq {ι : Type*} {s : Finset ι} {f : ι → E → ℂ}
-~~~
+In this directory, [Levi.Calculus](Calculus.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L14) at line 14
+- $( h \varphi : \mathsf{ContDiffAt} \thinspace \mathbb{R} \thinspace 2 \thinspace \varphi \thinspace z )$
 
-~~~lean
-theorem leviFormRe_apply {φ : E → ℝ} {z : E} (v w : E) : leviFormRe φ z v w =
-~~~
+- $( h : \mathsf{IsLocalMax} \thinspace \varphi \thinspace z )$
+
+- $( v : E )$
+
+The conclusion is
+
+$$
+\mathsf{leviFormDiag} \thinspace \varphi \thinspace z \thinspace v \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leviFormDiag_nonpos_of_isLocalMax
+    (hφ : ContDiffAt ℝ 2 φ z)
+    (h : IsLocalMax φ z)
+    (v : E) :
+    leviFormDiag φ z v ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levi.Basic"]
+    m1["Calculus"]
+    m2["Holomorphic"]
+    m3["Defs"]
+    m4["Plurisubharmonic.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Levi.Basic](Basic.lean) · [Levi.Calculus](Calculus.lean) · [Levi.Holomorphic](Holomorphic.lean) · [Plurisubharmonic.Defs](../Plurisubharmonic/Defs.lean) · [Plurisubharmonic.Basic](../Plurisubharmonic/Basic.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Plurisubharmonic | 2 | [Levi/Holomorphic](Holomorphic.lean) → [Plurisubharmonic/Basic](../Plurisubharmonic/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SpecialPoints](SpecialPoints.lean), imported by
 
 [GenericPoints/SpecialPoints](SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SpecialPoints.lean](SpecialPoints.lean#L67) at line 67
+## Statement of `exists_onConst`
 
-~~~lean
-theorem Weil.exists_real_moves (x : Special) (s) :
-~~~
+In this directory, [GenericPoints.FlowExtension](FlowExtension.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( s )$
 
-~~~lean
-theorem Flow.Pointed.exists_points {Φ : A.Flow} (h : Φ.Pointed) : ∃ (I : Type) (𝒰 : Ultrafilter I) (B : A.Over), Unbounded (𝒰 : Filter I) ∧
-~~~
+- $( Y : A . k . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists X , \Phi . \mathsf{onConst} \thinspace s \thinspace X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_onConst
+    (s)
+    (Y : A.k.Sub ι) :
+    ∃ X, Φ.onConst s X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FlowExtension"]
+    m2["GenericPoints.Main"]
+    m3["RealFlow"]
+    m4["Packings.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RuledSurface.Defs](../../Defs.lean) · [GenericPoints.FlowExtension](FlowExtension.lean) · [GenericPoints.Main](Main.lean) · [RuledSurface.RealFlow](../../RealFlow.lean) · [Packings.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [GenericPoints/SpecialPoints](SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) |
 | Main.lean | 1 | [GenericPoints/Main](Main.lean) → [Packings/Main](../Main.lean) |
 | RealFlow.lean | 1 | [GenericPoints/SpecialPoints](SpecialPoints.lean) → [RuledSurface/RealFlow](../../RealFlow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

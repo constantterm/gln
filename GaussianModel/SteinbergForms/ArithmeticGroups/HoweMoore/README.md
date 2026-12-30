@@ -16,17 +16,45 @@ One exit from this directory is [SecondMoment](SecondMoment.lean), imported by [
 
 [HoweMoore/SecondMoment](SecondMoment.lean) → [ArithmeticGroups/HeckeNeighbours](../HeckeNeighbours.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SecondMoment.lean](SecondMoment.lean#L74) at line 74
+## Statement of `shear_neg`
 
-~~~lean
-theorem exists_moments (d : Gamma B →* X) [IsArith d] {c : ℝ} (pos : 0 < c) : ∃ N : ℕ, ∀ (p : ℕ) [Fact p.Prime] (P : DirectFactor X SL(n, ℚ_[p])) Z Z',
-~~~
+In this directory, [HoweMoore.Mautner](Mautner.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallCoefficient.lean](SmallCoefficient.lean#L183) at line 183
+- $( r : \mathsf{Fin} \thinspace n \to R )$
 
-~~~lean
-theorem eventually_norm_sub_nat (N : ℕ) : ∀ᶠ v : GaussianFoundations.Ideles.Place F in cofinite, ∀ a < N, ∀ b < N, a ≠ b → ‖(a - b : v.adicCompletion F)‖ = 1 :=
-~~~
+The conclusion is
+
+$$
+\mathsf{shear} \thinspace i \thinspace ( - r ) = ( \mathsf{shear} \thinspace i \thinspace r )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shear_neg
+    (r : Fin n → R) :
+    shear i (-r) = (shear i r)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialLinear"]
+    m1["Mautner"]
+    m2["RootGroupsMautner"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticGroups.SpecialLinear](../SpecialLinear.lean) · [HoweMoore.Mautner](Mautner.lean) · [HoweMoore.RootGroupsMautner](../../../SteinbergRankThree/ArithmeticGroup/HoweMoore/RootGroupsMautner.lean) · [HoweMoore.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Legs | 1 | [HoweMoore/SecondMoment](SecondMoment.lean) → [Points/RationalDirections](../../Legs/Points/RationalDirections.lean) |
 | SpectralGap.lean | 1 | [HoweMoore/SmallCoefficient](SmallCoefficient.lean) → [ArithmeticGroups/SpectralGap](../SpectralGap.lean) |
 | Unitary | 1 | [HoweMoore/Main](Main.lean) → [Building/Forms](../../Unitary/Building/Forms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

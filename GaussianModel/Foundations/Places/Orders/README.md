@@ -16,17 +16,45 @@ One exit from this directory is [Formula](Formula.lean), imported by [Foundation
 
 [Orders/Formula](Formula.lean) → [Places/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Formula.lean](Formula.lean#L215) at line 215
+## Statement of `wordSum_le`
 
-~~~lean
-theorem atLeast_eq_sorted {I : ℕ → L.Sheaf Unit} (h : Separate I m) (k) : atLeast (.range m) I k = sorted I m k := by
-~~~
+In this directory, [Orders.WordsAndQuantiles](WordsAndQuantiles.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GridRule.lean](GridRule.lean#L129) at line 129
+- $( h : \forall k , A \thinspace k \le O )$
 
-~~~lean
-theorem exists_part (I : L.Sheaf Unit) (v) (b : ℝ≥0∞) {c : ℝ} (l : c ∈ Set.Ioo 0 1) : ∃ z : Lim (Lat L), ∀ S (Y X : ℕ → L.Sheaf Unit), Lies S I →
-~~~
+The conclusion is
+
+$$
+A \thinspace 0 \le \mathsf{wordSum} \thinspace I \thinspace m \thinspace A \land \mathsf{wordSum} \thinspace I \thinspace m \thinspace A \le O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordSum_le
+    (h : ∀ k, A k ≤ O) :
+    A 0 ≤ wordSum I m A ∧ wordSum I m A ≤ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Products"]
+    m1["WordsAndQuantiles"]
+    m2["Formula"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Orders.Products](Products.lean) · [Orders.WordsAndQuantiles](WordsAndQuantiles.lean) · [Orders.Formula](Formula.lean) · [Places.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Orders/Formula](Formula.lean) → [Places/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

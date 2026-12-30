@@ -16,17 +16,45 @@ One exit from this directory is [CharacterFormGL1](CharacterFormGL1.lean), impor
 
 [Twists/CharacterFormGL1](CharacterFormGL1.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterFormGL1.lean](CharacterFormGL1.lean#L20) at line 20
+## Statement of `q_gt`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → IwahoriForms.TwistIsCuspForm → IwahoriForms.HeckeCharacterAlmostUnramified → GammaMultiplicativity.St_triv → RankO…
-~~~
+In this directory, [Twists.OperatorScalars](OperatorScalars.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenformTwists.lean](EigenformTwists.lean#L12) at line 12
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : IwahoriForms.TwistIsCuspForm → IwahoriForms.HeckeCharacterAlmostUnramified → ExistsTwistOfEigenform := by
-~~~
+The conclusion is
+
+$$
+1 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    (v : Pl k) :
+    1 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedExponentRemoval"]
+    m1["OperatorScalars"]
+    m2["CharacterNearOne"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GammaMultiplicativity.RamifiedExponentRemoval](../../../GammaMultiplicativity/RamifiedExponentRemoval.lean) · [Twists.OperatorScalars](OperatorScalars.lean) · [AsaiIntegral.CharacterNearOne](../../RankinSelbergIntegrals/AsaiIntegral/CharacterNearOne.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 8 | [Twists/CharacterFormGL1](CharacterFormGL1.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanParameters | 1 | [Twists/ConstantFormGL1](ConstantFormGL1.lean) → [Unitarity/CentralCharacter](../../ArchimedeanParameters/Unitarity/CentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

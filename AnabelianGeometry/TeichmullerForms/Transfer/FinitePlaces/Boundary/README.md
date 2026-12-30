@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [Boundary/Main](Main.lean) → [Transfer/Main](../../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `mem_chart`
 
-~~~lean
-theorem Tower.boundaryApproximation {p d : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra Qbar F] (T : Tower p F)
-~~~
+In this directory, [Boundary.Projection](Projection.lean#L142) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalBoundedExtension.lean](LocalBoundedExtension.lean#L110) at line 110
+The conclusion is
 
-~~~lean
-theorem exists_local_extension (hL : A.LargeDerivatives) (C : Coordinates F d) (hv : IsAbove v p)
-~~~
+$$
+f \in \mathsf{chart} \thinspace K \thinspace t \thinspace s \leftrightarrow f \in K \land f \in \mathsf{regular} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_chart :
+    f ∈ chart K t s ↔ f ∈ K ∧ f ∈ regular x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norms"]
+    m1["Projection"]
+    m2["TopForms"]
+    m3["Gauss"]
+    m4["Derivatives"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transfer.Norms](../../Norms.lean) · [Boundary.Projection](Projection.lean) · [Transfer.TopForms](../../TopForms.lean) · [FinitePlaces.Gauss](../Gauss.lean) · [Boundary.Derivatives](Derivatives.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Boundary/Main](Main.lean) → [Transfer/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

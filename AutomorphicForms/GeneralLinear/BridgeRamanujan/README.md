@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [GeneralLinear/
 
 [BridgeRamanujan/Basic](Basic.lean) → [BridgeTransfers/ComplexNumbers](../BridgeTransfers/ComplexNumbers.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L52) at line 52
+## Statement of `mul_iff`
 
-~~~lean
-theorem IsTop.ring [TopologicalSpace R] (h : IsTop R) : IsTopologicalRing R :=
-~~~
+In this directory, [BridgeRamanujan.TransportOfPlaces](TransportOfPlaces.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace x \thinspace y \thinspace z : T \rbrace$
 
-~~~lean
-class Ops (T : Type) extends Add T, Mul T, Neg T, Zero T, One T
-~~~
+The conclusion is
+
+$$
+\Phi \thinspace x \cdot \Phi \thinspace y = \Phi \thinspace z \leftrightarrow x \cdot y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_iff
+    {x y z : T} :
+    Φ x * Φ y = Φ z ↔ x * y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["TransportOfPlaces"]
+    m2["Transport"]
+    m3["Implications"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BridgeRamanujan.Lemmas](Lemmas.lean) · [BridgeRamanujan.TransportOfPlaces](TransportOfPlaces.lean) · [BridgeRamanujan.Transport](Transport.lean) · [BridgeRamanujan.Implications](Implications.lean) · [BridgeRamanujan.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BridgeTransfers | 3 | [BridgeRamanujan/Basic](Basic.lean) → [BridgeTransfers/ComplexNumbers](../BridgeTransfers/ComplexNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

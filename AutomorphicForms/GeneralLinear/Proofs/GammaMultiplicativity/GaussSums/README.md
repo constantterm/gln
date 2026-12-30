@@ -16,17 +16,57 @@ One exit from this directory is [UniqueShell](UniqueShell.lean), imported by [Ge
 
 [GaussSums/UniqueShell](UniqueShell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniqueShell.lean](UniqueShell.lean#L11) at line 11
+## Statement of `sh_ball`
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.St_chr → LocalZetaFunction.RamifiedGaussSumTransform → AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → GaussSumSingleShell …
-~~~
+In a related module on the import path, [TateIntegrals.ShellSum](../../IwahoriForms/TateIntegrals/ShellSum.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShellExistence.lean](ShellExistence.lean#L81) at line 81
+- $( B : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem pure [ProperSpace K] [μ.IsAddHaarMeasure] (D : Dat μ ψ ρ ξ ϖ t) : ∃ (d : ℤ) (γ : ℂ), γ ≠ 0 ∧ ∀ e : ℤ, ∫ x, gI ψ ξ ϖ e x ∂μ = if e = d then γ else 0 := by
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( e : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+\mathsf{ValuationShell} \thinspace v \thinspace e \subseteq \mathsf{Metric} . \mathsf{closedBall} \thinspace 0 \thinspace ( q \thinspace v^{( - e )} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_ball
+    (B : AdeleComponentProperties k)
+    (v : Pl k)
+    (e : ℤ) :
+    ValuationShell v e ⊆ Metric.closedBall 0 (q v ^ (-e))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShellSum"]
+    m1["UniqueShell"]
+    m2["ShellExistence"]
+    m3["Assembly"]
+    m4["ZetaIntegralIwasawa"]
+    m5["SupportInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[TateIntegrals.ShellSum](../../IwahoriForms/TateIntegrals/ShellSum.lean) · [GaussSums.UniqueShell](UniqueShell.lean) · [GaussSums.ShellExistence](ShellExistence.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [IwahoriForms.ZetaIntegralIwasawa](../../../IwahoriForms/ZetaIntegralIwasawa.lean) · [BigCell.SupportInduction](../../LocalZetaFunction/BigCell/SupportInduction.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [GaussSums/UniqueShell](UniqueShell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

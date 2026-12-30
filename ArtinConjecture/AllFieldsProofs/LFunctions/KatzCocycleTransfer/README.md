@@ -16,17 +16,45 @@ One exit from this directory is [HermitianMetric](HermitianMetric.lean), importe
 
 [KatzCocycleTransfer/HermitianMetric](HermitianMetric.lean) → [KatzMeasure/Cocycle](../KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianMetric.lean](HermitianMetric.lean#L116) at line 116
+## Statement of `scalarRatio_mul_scalarRatio_inv`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headMetricE_holds : ArtinAllFieldsProofs.Z.X.HeadMetricE := by
-~~~
+In this directory, [KatzCocycleTransfer.UnitActionInCoordinates](UnitActionInCoordinates.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( g \thinspace g^{\prime} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace K )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headTransfer_holds : ArtinAllFieldsProofs.Z.X.HeadTransfer := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sca} \thinspace g \thinspace g^{\prime} \cdot \mathsf{sca} \thinspace g^{-1} \thinspace g^{\prime -1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scalarRatio_mul_scalarRatio_inv
+    (g g' : GL (Fin 1) K) :
+    sca g g' * sca g⁻¹ g'⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.KatzCocycleTransfer.<br/>UnitActionInCoordinates"]
+    m1["LFunctions.KatzCocycleTransfer.<br/>UnitActionInCoordinates"]
+    m2["Cocycle"]
+    m3["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KatzCocycleTransfer.UnitActionInCoordinates](../../Statements/KatzCocycleTransfer/UnitActionInCoordinates.lean) · [KatzCocycleTransfer.UnitActionInCoordinates](UnitActionInCoordinates.lean) · [KatzMeasure.Cocycle](../KatzMeasure/Cocycle.lean) · [KatzMeasure.Reduction](../KatzMeasure/Reduction.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 9 | [KatzCocycleTransfer/Defs](Defs.lean) → [KatzCocycleTransfer/BoxDecomposition](../../Statements/KatzCocycleTransfer/BoxDecomposition.lean) |
 | KatzMeasure | 5 | [KatzCocycleTransfer/HermitianMetric](HermitianMetric.lean) → [KatzMeasure/Cocycle](../KatzMeasure/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

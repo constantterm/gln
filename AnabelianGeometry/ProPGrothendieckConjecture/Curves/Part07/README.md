@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [ReciprocityL
 
 [Part07/Part02](Part02.lean) → [Prym/OrbitInertia](../../../ReciprocityLaw/Prym/OrbitInertia.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L212) at line 212
+## Statement of `cm_eq`
 
-~~~lean
-theorem hasConjugateTails_map {F F' : Type} [Field F] [Algebra (Qb p) F] [Field F'] [Algebra (Qb p) F'] (ε : F →ₐ[Qb p] F') {Γ : Set (RingAut F)} {Γ' : Set (RingAut F')} {C : IntermediateField (Qb p) F}…
-~~~
+In this directory, [Part07.Part07](Part07.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L135) at line 135
+- $( h : ( a , b ) \in \Gamma )$
 
-~~~lean
-theorem cm_abs {F : Type} [Field F] [Algebra (Qb p) F] {x : F} (t : Transcendental (Qb p) x) (al : Algebra.IsAlgebraic (Qb p)⟮x⟯ F) : ∃ v : AbsoluteValue F ℝ, IsNonarchimedean v ∧ (∀ c : Qb p, v (algebr…
-~~~
+- $( h^{\prime} : ( a^{\prime} , b^{\prime} ) \in \Gamma )$
+
+The conclusion is
+
+$$
+b = b^{\prime} \leftrightarrow v \thinspace ( a - a^{\prime} ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_eq
+    (h : (a, b) ∈ Γ)
+    (h' : (a', b') ∈ Γ) :
+    b = b' ↔ v (a - a') < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part07"]
+    m2["Part21"]
+    m3["Main"]
+    m4["Part07.Part08"]
+    m5["Section20.Part08"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part07.Part05](Part05.lean) · [Part07.Part07](Part07.lean) · [Part05.Part21](../Part05/Part21.lean) · [GaloisKernel.Main](../../SurfaceGroupActions/GaloisKernel/Main.lean) · [Part07.Part08](Part08.lean) · [Section20.Part08](../LemmasTwentyTwo/Section20/Part08.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part01 | 4 | [Part07/Part01](Part01.lean) → [Part05/Part02](../Part01/Part05/Part02.lean) |
 | LemmasTwentyThree | 3 | [Part07/Part06](Part06.lean) → [Part13/Part13](../LemmasTwentyThree/Part13/Part13.lean) |
 | Part06 | 3 | [Part07/Part01](Part01.lean) → [Part06/Preliminaries](../Part06/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

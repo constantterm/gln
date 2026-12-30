@@ -16,17 +16,46 @@ One exit from this directory is [CapPoincareDuality](CapPoincareDuality.lean), i
 
 [LocallySymmetricSpaces/CapPoincareDuality](CapPoincareDuality.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CapPoincareDuality.lean](CapPoincareDuality.lean#L8) at line 8
+## Statement of `ArtinGalois.Z.capPoincareDuality_holds`
 
-~~~lean
-theorem ArtinGalois.Z.capPoincareDuality_holds : ArtinGalois.Z.CapPoincareDuality :=
-~~~
+In this directory, [LocallySymmetricSpaces.CapPoincareDuality](CapPoincareDuality.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `CapPoincareDuality`.
 
-~~~lean
-theorem ArtinGalois.FundamentalChainEigenclass.comp_holds : ArtinGalois.FundamentalChainEigenclass.Comp :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . Z . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Z.capPoincareDuality_holds :
+    ArtinGalois.Z.CapPoincareDuality
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapCycle"]
+    m1["CapPoincareDuality"]
+    m2["CupCone"]
+    m3["StraightSimplexDeRhamMap"]
+    m4["Automorphic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocallySymmetricSpaces.CapCycle](CapCycle.lean) · [LocallySymmetricSpaces.CapPoincareDuality](CapPoincareDuality.lean) · [LocallySymmetricSpaces.CupCone](CupCone.lean) · [DeRhamDuality.StraightSimplexDeRhamMap](../../Statements/DeRhamDuality/StraightSimplexDeRhamMap.lean) · [Assembly.Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 5 | [LocallySymmetricSpaces/Refinement](Refinement.lean) → [Independence/RelativeVanishing](../../../SolubleLayers/LinearMethod/RelativeCycles/Independence/RelativeVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

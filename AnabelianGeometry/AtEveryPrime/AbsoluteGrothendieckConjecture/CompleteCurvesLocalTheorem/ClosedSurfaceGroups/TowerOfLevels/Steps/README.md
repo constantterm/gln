@@ -16,17 +16,49 @@ One exit from this directory is [FamilyExistence](FamilyExistence.lean), importe
 
 [Steps/FamilyExistence](FamilyExistence.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [FamilyExistence.lean](FamilyExistence.lean#L52) at line 52
+## Statement of `ab_one_eq_zero₄_atEveryPrime`
 
-~~~lean
-theorem exists_representative_cluster_atEveryPrime {M M' : L0.ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z') {μ C : ℝ} (h : s.Fine μ C)
-~~~
+In this directory, [Steps.DetectingSubgroup](DetectingSubgroup.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableChainsExist.lean](StableChainsExist.lean#L36) at line 36
+- $( M : \mathsf{L0} . \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem sc_twist {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (y : SymAtEveryPrime M M) (c : Fin M.h → ℂ_[p]) (hc : M.ClosedFormHasWeight 1 c) :
-~~~
+Here $\mathbf{N1}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+M . \mathsf{ab} \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab_one_eq_zero₄_atEveryPrime
+    (M : L0.ModAtEveryPrime X) :
+    M.ab 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Steps.DetectingSubgroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Steps.DetectingSubgroup"]
+    m2["FormRelations"]
+    m3["StableChainsExist"]
+    m4["TransportChains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Steps.DetectingSubgroup](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Steps/DetectingSubgroup.lean) · [Steps.DetectingSubgroup](DetectingSubgroup.lean) · [TowerClasses.FormRelations](../TowerClasses/FormRelations.lean) · [Steps.StableChainsExist](StableChainsExist.lean) · [TowerClasses.TransportChains](../TowerClasses/TransportChains.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CrossedProducts | 3 | [Steps/FamilyExistence](FamilyExistence.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
 | TowerClasses | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [TowerClasses/TransportChains](../TowerClasses/TransportChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

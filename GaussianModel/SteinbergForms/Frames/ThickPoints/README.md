@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/F
 
 [ThickPoints/Main](Main.lean) → [Frames/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `order_eq`
 
-~~~lean
-theorem agrees_self : ρ.Agrees ρ 1 := by
-~~~
+In this directory, [ThickPoints.ProportionalOrders](ProportionalOrders.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isotropy.lean](Isotropy.lean#L11) at line 11
+- $( p : s . \mathsf{Pos} )$
 
-~~~lean
-theorem Ultrafilter.exists_map_eq {α β : Type*} {f : α → β} {l : Filter α} {𝒲 : Ultrafilter β} (h : ↑𝒲 ≤ l.map f) :
-~~~
+The conclusion is
+
+$$
+\rho . \mathsf{order} \thinspace q \thinspace s = \rho . \mathsf{order} \thinspace q \thinspace 1 \cdot s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem order_eq
+    (p : s.Pos) :
+    ρ.order q s = ρ.order q 1 * s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellEquations"]
+    m1["ProportionalOrders"]
+    m2["PowerOrders"]
+    m3["RationalFormula.Main"]
+    m4["ThickPoints.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Equations.CellEquations](Equations/CellEquations.lean) · [ThickPoints.ProportionalOrders](ProportionalOrders.lean) · [Equations.PowerOrders](Equations/PowerOrders.lean) · [RationalFormula.Main](RationalFormula/Main.lean) · [ThickPoints.Main](Main.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 2 | [ThickPoints/Isotropy](Isotropy.lean) → [TowerProperties/Isotropy](../../Model/RationalFrames/TowerProperties/Isotropy.lean) |
 | Main.lean | 1 | [ThickPoints/Main](Main.lean) → [Frames/Main](../Main.lean) |
 | Shadows | 1 | [Equations/BoxProduct](Equations/BoxProduct.lean) → [Shadows/Margins](../Shadows/Margins.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

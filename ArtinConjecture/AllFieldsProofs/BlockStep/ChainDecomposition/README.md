@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [ChainDecomposition/Main](Main.lean) → [BlockStep/ChainFunctors](../../../AllFields/EveryField/BlockStep/ChainFunctors.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `isSum_chains`
 
-~~~lean
-theorem isSum_ker {A A' : Set (Pos K)} (le : A' ⊆ A) : IsSum S B (kernelComplexFunctor (chainsRestrict X S (torRel X S δ C ι) le)) := isSum_of fun k => by
-~~~
+In this directory, [ChainDecomposition.Main](Main.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicRepresentation.lean](ParabolicRepresentation.lean#L51) at line 51
+- $( A : \mathsf{Set} \thinspace ( \mathsf{Pos} \thinspace K ) )$
 
-~~~lean
-theorem exists_trans : ∃ (C : Set (GA K N)) (l : GA K N → (Par.blockParabolicSubgroup₃ B).comap (part S)),
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSum} \thinspace S \thinspace B \thinspace ( \mathsf{chains} \thinspace X \thinspace S \thinspace ( \mathsf{torRel} \thinspace X \thinspace S \thinspace \delta \thinspace C \thinspace \iota ) \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSum_chains
+    (A : Set (Pos K)) :
+    IsSum S B (chains X S (torRel X S δ C ι) A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coefficients"]
+    m1["Main"]
+    m2["Orbits"]
+    m3["ParabolicRepresentation"]
+    m4["ChainFunctors"]
+    m5["SplitKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChainDecomposition.Coefficients](Coefficients.lean) · [ChainDecomposition.Main](Main.lean) · [ChainDecomposition.Orbits](Orbits.lean) · [ChainDecomposition.ParabolicRepresentation](ParabolicRepresentation.lean) · [BlockStep.ChainFunctors](../../../AllFields/EveryField/BlockStep/ChainFunctors.lean) · [LimitLaws.SplitKernel](../LimitLaws/SplitKernel.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [ChainDecomposition/Main](Main.lean) → [BlockStep/ChainFunctors](../../../AllFields/EveryField/BlockStep/ChainFunctors.lean) |
 | BasicTestFiniteness | 1 | [ChainDecomposition/Main](Main.lean) → [BasicTestFiniteness/BasicTestFree](../BasicTestFiniteness/BasicTestFree.lean) |
 | LimitLaws | 1 | [ChainDecomposition/Main](Main.lean) → [LimitLaws/SplitKernel](../LimitLaws/SplitKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

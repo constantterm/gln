@@ -16,17 +16,48 @@ One exit from this directory is [ExactFrameReduction](ExactFrameReduction.lean),
 
 [Frames/ExactFrameReduction](ExactFrameReduction.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactFrameReduction.lean](ExactFrameReduction.lean#L76) at line 76
+## Statement of `zerosIn_mono`
 
-~~~lean
-theorem IsLine.bridge [Complete k] {𝒜 : Adic (τ.outer 𝒱) E k} {C} (h : IsLine Q 𝒜 (·.1) C)
-~~~
+In this directory, [Frames.GaussNorm](GaussNorm.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameBasis.lean](TameBasis.lean#L40) at line 40
+- $( l : j \le r )$
 
-~~~lean
-theorem IsLine.exists_frame_of_basis [IsRich k] {C} (h : IsLine Q 𝒜 m C) (full : C.IsFull) (p : 0 < w) {ι : σ → Type} [∀ i, Fintype (ι i)] (R : Chart ι)
-~~~
+- $( h : n \le m )$
+
+The conclusion is
+
+$$
+\mathsf{zerosIn} \thinspace v \thinspace b \thinspace j \thinspace n \le \mathsf{zerosIn} \thinspace v \thinspace b \thinspace r \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zerosIn_mono
+    (l : j ≤ r)
+    (h : n ≤ m) :
+    zerosIn v b j n ≤ zerosIn v b r m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaassForms.Line.<br/>Frames.GaussNorm"]
+    m1["SteinbergRankThree.<br/>Line.Frames.GaussNorm"]
+    m2["VanishingOrders"]
+    m3["JetBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frames.GaussNorm](../../../MaassForms/Line/Frames/GaussNorm.lean) · [Frames.GaussNorm](GaussNorm.lean) · [Sites.VanishingOrders](../Sites/VanishingOrders.lean) · [Frames.JetBounds](JetBounds.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonals | 1 | [Frames/Main](Main.lean) → [Diagonals/CurveStructure](../Diagonals/CurveStructure.lean) |
 | SmallSubfields | 1 | [Frames/ExactFrameReduction](ExactFrameReduction.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) |
 | TwoLines | 1 | [Frames/Main](Main.lean) → [TwoLines/NoCommonFunction](../TwoLines/NoCommonFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

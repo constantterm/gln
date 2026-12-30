@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [Monotonicity/Main](Main.lean) → [Degenerations/TwistedSheafDegeneration](../TwistedSheafDegeneration.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `tilt_le`
 
-~~~lean
-theorem Rises.curve_le [NeZero n] {i : C.Hom B} {i' : C'.Hom B'} {p : P.Hom B} {p' : P.Hom B'} {Γ} (h : δ.Rises i.emb i'.emb p.emb p'.emb)
-~~~
+In this directory, [Monotonicity.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TiltedHeight.lean](TiltedHeight.lean#L29) at line 29
+- $( i )$
 
-~~~lean
-theorem surf_tiltHt_le (r : On Rᶜ Y) (y : C.S.V.field Y) (y' : C'.S.V.field (δ.upow _ Y)) (p : 0 < x) (i) :
-~~~
+- $\lbrace \Lambda \rbrace$
+
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+( ( C^{\prime} . \mathsf{var} \thinspace n ) . \mathsf{height} \thinspace i ) . \mathsf{tilt} \thinspace X^{\prime} \thinspace \Lambda \le ( ( C . \mathsf{var} \thinspace n ) . \mathsf{height} \thinspace i ) . \mathsf{tilt} \thinspace X \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_le
+    (i)
+    {Λ}
+    (l : 0 ≤ Λ) :
+    ((C'.var n).height i).tilt X' Λ ≤ ((C.var n).height i).tilt X Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceRestriction"]
+    m1["Monotonicity.Main"]
+    m2["TiltedHeight"]
+    m3["Growth.Main"]
+    m4["TwistedSheafDegeneration"]
+    m5["IncrementTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monotonicity.SurfaceRestriction](SurfaceRestriction.lean) · [Monotonicity.Main](Main.lean) · [Monotonicity.TiltedHeight](TiltedHeight.lean) · [Growth.Main](../Growth/Main.lean) · [Degenerations.TwistedSheafDegeneration](../TwistedSheafDegeneration.lean) · [HeightDescent.IncrementTransfer](../../../../SteinbergRankThree/Descent/Walls/HeightDescent/IncrementTransfer.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 4 | [Monotonicity/TiltedHeight](TiltedHeight.lean) → [Slopes/ShadowStack](../../../../SteinbergRankThree/Descent/Walls/Slopes/ShadowStack.lean) |
 | TwistedSheafDegeneration.lean | 1 | [Monotonicity/Main](Main.lean) → [Degenerations/TwistedSheafDegeneration](../TwistedSheafDegeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

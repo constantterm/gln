@@ -16,17 +16,46 @@ One exit from this directory is [AllTheoremsAndComplements](AllTheoremsAndComple
 
 [MainTheorems/AllTheoremsAndComplements](AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodRingsAndGalois.lean](PeriodRingsAndGalois.lean#L8) at line 8
+## Statement of `ReciprocityAllWeights.MainTheorems₅.everyField`
 
-~~~lean
-theorem ReciprocityAllWeights.MainTheorems₅.galois : (GlobalDeRham.ArithmeticRepresentationsAreDeRham ∧ ReciprocityAllWeights.WeightMonodromy₂.WeightMonodromy ∧ ReciprocityAllWeights.CorrespondenceIsUni…
-~~~
+In this directory, [MainTheorems.Reciprocity](Reciprocity.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseHypothesesProof.lean](BaseHypothesesProof.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `ReciprocityAllWeights`, $\mathbf{N2}$ denotes `PureOverEveryField`.
 
-~~~lean
-theorem ReciprocityAllWeights.base : ReciprocityAllWeights.ReciprocityHypotheses := ⟨SolubleTowers.towers, UnitaryTraceFormula.galWeak, LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal, Loc…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{EveryField} \land \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ReciprocityAllWeights.MainTheorems₅.everyField :
+    ReciprocityAllWeights.EveryField ∧ ReciprocityAllWeights.PureOverEveryField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseHypothesesProof"]
+    m1["Reciprocity"]
+    m2["TransferTheorems"]
+    m3["ConditionalReciprocity"]
+    m4["Semisimplicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainTheorems.BaseHypothesesProof](BaseHypothesesProof.lean) · [MainTheorems.Reciprocity](Reciprocity.lean) · [MainTheorems.TransferTheorems](TransferTheorems.lean) · [MainTheorems.ConditionalReciprocity](ConditionalReciprocity.lean) · [MainTheorems.Semisimplicity](Semisimplicity.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [MainTheorems/AllTheoremsAndComplements](AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
 | Results | 2 | [MainTheorems/AllTransferTheorems](AllTransferTheorems.lean) → [Fronts/TransfersAndConsequences](../../../../Results/Fronts/TransfersAndConsequences.lean) |
 | AutomorphicForms | 1 | [MainTheorems/BaseHypothesesProof](BaseHypothesesProof.lean) → [AdmissibleFields/HypothesisClasses](../../AutomorphicForms/AdmissibleFields/HypothesisClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

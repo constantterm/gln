@@ -16,11 +16,46 @@ One exit from this directory is [Ultrametric](Ultrametric.lean), imported by [Po
 
 [TrinomialRootNorm/Ultrametric](Ultrametric.lean) → [KummerTowerLayer/RootNorm](../KummerTowerLayer/RootNorm.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultrametric.lean](Ultrametric.lean#L195) at line 195
+## Statement of `iP_mem_M0_of_mem_Acris0`
 
-~~~lean
-theorem norm_p_lt_one (p : ℕ) [Fact p.Prime] : ‖(p : PadicAlgCl p)‖ < 1 := by
-~~~
+In a related module on the import path, [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean#L232) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\forall y \in \mathsf{Acris0} \thinspace p , \mathsf{iP} \thinspace p \thinspace A \thinspace y \in \mathsf{M0} \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iP_mem_M0_of_mem_Acris0 :
+    ∀ y ∈ Acris0 p, iP p A y ∈ M0 p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BreuilKisin<br/>CrystallineLattices"]
+    m1["AuxiliaryField<br/>Construction.Defs"]
+    m2["RootNorm"]
+    m3["Ultrametric"]
+    m4["Admissible<br/>Representations.Defs"]
+    m5["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m0
+    m0 --> m5
+```
+
+[PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [KummerTowerLayer.RootNorm](../KummerTowerLayer/RootNorm.lean) · [TrinomialRootNorm.Ultrametric](Ultrametric.lean) · [AdmissibleRepresentations.Defs](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Defs.lean) · [TameInertiaWeights.Statements](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/Statements.lean)
 
 ## Files here
 
@@ -37,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerTowerLayer | 1 | [TrinomialRootNorm/Ultrametric](Ultrametric.lean) → [KummerTowerLayer/RootNorm](../KummerTowerLayer/RootNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

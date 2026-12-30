@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientAnnihilator](CoefficientAnnihilator.
 
 [WeightedShifting/CoefficientAnnihilator](CoefficientAnnihilator.lean) → [DegreeShifting/HeckeActionStatements](../DegreeShifting/HeckeActionStatements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientAnnihilator.lean](CoefficientAnnihilator.lean#L422) at line 422
+## Statement of `uCoch_zero`
 
-~~~lean
-theorem vec_squareProjection {T : Type} [CommRing T] (φ : S → T) (hφ0 : φ 0 = 0) (hφ1 : φ 1 = 1) (f : β → α) (v : α → T) (k : β) :
-~~~
+In this directory, [WeightedShifting.ProductCochains](ProductCochains.lean#L1220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingMaps.lean](AlternatingMaps.lean#L593) at line 593
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem dG_bilinearCup (hB : ∀ g w v, B (ρW g w) (ρP g v) = ρN g (B w v)) {b q : ℕ} (ω : (Fin b → Γ) → W)
-~~~
+The conclusion is
+
+$$
+\mathsf{uCoch} \thinspace M \thinspace s \thinspace ( 0 : ( \mathsf{Fin} \thinspace q \to Q ) \to M . V ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uCoch_zero
+    {q : ℕ} :
+    uCoch M s (0 : (Fin q → Q) → M.V) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlternatingMaps"]
+    m1["ProductCochains"]
+    m2["Defs"]
+    m3["HeckeActionStatements"]
+    m4["Statement"]
+    m5["TwistedCupProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightedShifting.AlternatingMaps](AlternatingMaps.lean) · [WeightedShifting.ProductCochains](ProductCochains.lean) · [DeRhamCohomology.Defs](../../AutomorphicForms/DeRhamCohomology/Defs.lean) · [DegreeShifting.HeckeActionStatements](../DegreeShifting/HeckeActionStatements.lean) · [WeightedShifting.Statement](Statement.lean) · [WeightedShifting.TwistedCupProduct](TwistedCupProduct.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 7 | [WeightedShifting/CoefficientAnnihilator](CoefficientAnnihilator.lean) → [SatakeMaps/LocalHeckeOperators](../../HeckeAlgebras/SatakeMaps/LocalHeckeOperators.lean) |
 | Assembly | 5 | [WeightedShifting/DimensionShiftingFiltration](DimensionShiftingFiltration.lean) → [LocalGlobalCompatibility/GaloisPointsFromVanishing](../../Assembly/LocalGlobalCompatibility/GaloisPointsFromVanishing.lean) |
 | NumberFields | 3 | [WeightedShifting/LatticeCoordinates](LatticeCoordinates.lean) → [CMFields/ChineseRemainderElement](../../NumberFields/CMFields/ChineseRemainderElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

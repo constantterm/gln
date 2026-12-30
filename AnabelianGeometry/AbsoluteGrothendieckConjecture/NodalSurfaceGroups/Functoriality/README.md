@@ -16,17 +16,52 @@ One exit from this directory is [Rigidity](Rigidity.lean), imported by [Absolute
 
 [Functoriality/Rigidity](Rigidity.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rigidity.lean](Rigidity.lean#L10) at line 10
+## Statement of `fn_flag`
 
-~~~lean
-theorem rig_main : Rig_Cut p := by
-~~~
+In this directory, [Functoriality.VertexGroups](VertexGroups.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{hS} : G . \mathsf{Str} \thinspace p \thinspace ( \mathsf{nl} \thinspace F ) )$
 
-~~~lean
-theorem closedSurfaceGroupFunctoriality_holds : ClosedSurfaceGroupFunctoriality p := by
-~~~
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 ) )$
+
+The conclusion is
+
+$$
+\exists b : \mathsf{GraphFlag} \thinspace k \thinspace 0 , G . \mathsf{vx} \thinspace b = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_flag
+    (hS : G.Str p (nl F))
+    (v : Fin (G.r + 1)) :
+    ∃ b : GraphFlag k 0, G.vx b = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rigidity"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.Functoriality.VertexGroups"]
+    m2["StabiliserImages"]
+    m3["CrossedMapNotCoboundary"]
+    m4["FlagExponent"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NodalSurfaceGroups.Functoriality.VertexGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functoriality.Rigidity](Rigidity.lean) · [Functoriality.VertexGroups](VertexGroups.lean) · [DoubleFunctoriality.StabiliserImages](../../NodalCurves/DoubleFunctoriality/StabiliserImages.lean) · [ProPTree.CrossedMapNotCoboundary](../../NodalCurves/ProPTree/CrossedMapNotCoboundary.lean) · [Functoriality.FlagExponent](FlagExponent.lean) · [Functoriality.VertexGroups](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/Functoriality/VertexGroups.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 2 | [Functoriality/Rigidity](Rigidity.lean) → [GraphContraction/BivalentVertices](../../ClosedSurfaceLevels/GraphContraction/BivalentVertices.lean) |
 | WeakMarkings | 2 | [Functoriality/VertexStabiliserOrbits](VertexStabiliserOrbits.lean) → [VertexStabilisers/NoSectionCondition](../../WeakMarkings/VertexStabilisers/NoSectionCondition.lean) |
 | ClosedProPNodal | 1 | [Functoriality/VertexGroups](VertexGroups.lean) → [Nodes/VertexGroupUniquenessKey](../../ClosedProPNodal/Nodes/VertexGroupUniquenessKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

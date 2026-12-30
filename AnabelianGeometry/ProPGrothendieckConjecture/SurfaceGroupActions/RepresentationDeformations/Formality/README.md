@@ -16,17 +16,49 @@ One exit from this directory is [AdjointAction](AdjointAction.lean), imported by
 
 [Formality/AdjointAction](AdjointAction.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdjointAction.lean](AdjointAction.lean#L115) at line 115
+## Statement of `pl_top_two_iff_pv_two`
 
-~~~lean
-theorem gc_main (an : LogarithmConvergenceBounds) (fm : GradedRingOneRelation) (arc : ForAllFrattiniTrivialActions fun p _ X => ∀ c, ∃ (n : Type) (_ : Fintype n) (_ : DecidableEq n) (α : X.Q →* Matrix n…
-~~~
+In this directory, [Formality.MatrixActionOnHomomorphisms](MatrixActionOnHomomorphisms.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AugmentationIdealPowers.lean](AugmentationIdealPowers.lean#L113) at line 113
+- $( f : X . F )$
 
-~~~lean
-theorem gradedRingOneRelation_of_of (_ : LogarithmConvergenceBounds) (rp : FamiliesDerivationsFromGenerators) : GradedRingOneRelation := gradedRingOneRelation_of rp
-~~~
+Here $\mathbf{N1}$ denotes `IsKilledByAugmentationPower`, $\mathbf{N2}$ denotes `IsPolynomialOfDegreeLt`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \top \thinspace 2 \thinspace f \leftrightarrow M . \mathbf{N2} \thinspace 2 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_top_two_iff_pv_two
+    (f : X.F) :
+    IsKilledByAugmentationPower ⊤ 2 f ↔ M.IsPolynomialOfDegreeLt 2 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionCoefficients"]
+    m1["MatrixActionOn<br/>Homomorphisms"]
+    m2["SimilitudeLifting"]
+    m3["OpenImagePart01"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) · [Formality.MatrixActionOnHomomorphisms](MatrixActionOnHomomorphisms.lean) · [CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 8 | [Formality/AdjointAction](AdjointAction.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) |
 | UnipotentFunctions | 1 | [Formality/AdjointAction](AdjointAction.lean) → [UnipotentFunctions/HomogeneousTensors](../../UnipotentFunctions/HomogeneousTensors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

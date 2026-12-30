@@ -16,11 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [MainConjecture
 
 [Descent/Basic](Basic.lean) → [Density/Stage](../Stage.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L11) at line 11
+## Statement of `mem_Γ`
 
-~~~lean
-theorem descend (st : MC.Stages S lev) {G : Type} [Group G] {f : 𝔾 p → G} (h : IsQuo D.k S.set f) : ∃ f' : ℕ → 𝔾 p → G,
-~~~
+In a related module on the import path, [EveryField.FieldsWeightsLevelsLemmas](../../../FieldsWeightsLevelsLemmas.lean#L51) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+g \in D . \Gamma \leftrightarrow g \in D . L_{0} \land \mathsf{eps} \thinspace p \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Γ :
+    g ∈ D.Γ ↔ g ∈ D.L₀ ∧ eps p g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldsWeights<br/>LevelsLemmas"]
+    m1["Basic"]
+    m2["GaloisSequence"]
+    m3["Defs"]
+    m4["Stage"]
+    m5["FieldsWeightsLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[EveryField.FieldsWeightsLevelsLemmas](../../../FieldsWeightsLevelsLemmas.lean) · [Descent.Basic](Basic.lean) · [Limit.GaloisSequence](../../Limit/GaloisSequence.lean) · [Density.Defs](../Defs.lean) · [Density.Stage](../Stage.lean) · [EveryField.FieldsWeightsLevels](../../../FieldsWeightsLevels.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stage.lean | 1 | [Descent/Basic](Basic.lean) → [Density/Stage](../Stage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

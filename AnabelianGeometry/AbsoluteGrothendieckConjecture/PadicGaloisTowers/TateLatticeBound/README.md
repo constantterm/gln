@@ -16,17 +16,50 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [TateLatticeBound/Approximation](Approximation.lean) → [CyclotomicKernelFixedField/FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L15) at line 15
+## Statement of `tateBoundRankOneLattice_of_prime`
 
-~~~lean
-theorem axApproximationFiniteExtension_holds : axApproximationFiniteExtension p := by
-~~~
+In this directory, [TateLatticeBound.Main](Main.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L155) at line 155
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem tateBoundRankOneLattice_of_prime (p : ℕ) [Fact p.Prime] : tateBoundRankOneLattice p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `tateBoundRankOneLattice`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateBoundRankOneLattice_of_prime
+    (p : ℕ)
+    [Fact p.Prime] :
+    tateBoundRankOneLattice p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Recombination"]
+    m1["Main"]
+    m2["Axioms"]
+    m3["OpenSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TateLatticeBound.Recombination](Recombination.lean) · [TateLatticeBound.Main](Main.lean) · [StableExtensions.Axioms](../StableExtensions/Axioms.lean) · [TwistedTateBound.OpenSubgroup](../../AlmostOrthogonalBases/TwistedTateBound/OpenSubgroup.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlmostOrthogonalBases | 1 | [TateLatticeBound/Main](Main.lean) → [TwistedTateBound/OpenSubgroup](../../AlmostOrthogonalBases/TwistedTateBound/OpenSubgroup.lean) |
 | SenDataFromTilt | 1 | [TateLatticeBound/Approximation](Approximation.lean) → [CyclotomicKernelFixedField/FixedElements](../../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

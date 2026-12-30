@@ -16,17 +16,45 @@ One exit from this directory is [LocalKappaProduct](LocalKappaProduct.lean), imp
 
 [KappaProduct/LocalKappaProduct](LocalKappaProduct.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalKappaProduct.lean](LocalKappaProduct.lean#L53) at line 53
+## Statement of `isTest_iff`
 
-~~~lean
-theorem swap_all : ∃ u : ℤˣ, ∀ U, IsClopen U →
-~~~
+In this directory, [KappaProduct.DistributionProduct](DistributionProduct.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistributionProduct.lean](DistributionProduct.lean#L275) at line 275
+- $\lbrace U : \mathsf{Set} \thinspace X \rbrace$
 
-~~~lean
-theorem exists_inv [CommGroup Z] [ContinuousMul Z] {κ : Set (P → Z) → A} (hκ : IsDist .univ κ) (hm : ∀ v, IsDist .univ (m v))
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTest} . \mathsf{univ} \thinspace U \leftrightarrow \mathsf{IsClopen} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTest_iff
+    {U : Set X} :
+    IsTest .univ U ↔ IsClopen U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DistributionProduct"]
+    m2["AdelicCoordinates"]
+    m3["LocalKappaProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KroneckerClass.Defs](../../../AllFields/Complexes/KroneckerClass/Defs.lean) · [KappaProduct.DistributionProduct](DistributionProduct.lean) · [OrdinaryChains.AdelicCoordinates](../../../AllFields/Complexes/OrdinaryChains/AdelicCoordinates.lean) · [KappaProduct.LocalKappaProduct](LocalKappaProduct.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [KappaProduct/LocalKappaProduct](LocalKappaProduct.lean) → [Operators/SemilocalMeasure](../../../AllFields/EveryField/Operators/SemilocalMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

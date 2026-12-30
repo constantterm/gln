@@ -16,17 +16,50 @@ One exit from this directory is [InfiniteIndexProjective](InfiniteIndexProjectiv
 
 [Projectivity/InfiniteIndexProjective](InfiniteIndexProjective.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteIndexProjective.lean](InfiniteIndexProjective.lean#L29) at line 29
+## Statement of `mul_pz_mul_pz`
 
-~~~lean
-theorem projective_of_infinite_index : Prj_Cut p := by
-~~~
+In this directory, [Projectivity.CupProductExtension](CupProductExtension.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CupProductExtension.lean](CupProductExtension.lean#L63) at line 63
+- $( x : P )$
 
-~~~lean
-theorem cupProductExtension_prod_commutator (g : ℕ) (h k : Fin g → CupProductExtension ζ) :
-~~~
+- $( r \thinspace s : R )$
+
+The conclusion is
+
+$$
+x \cdot \mathsf{pz} \thinspace \zeta \thinspace r \cdot \mathsf{pz} \thinspace \zeta \thinspace s = x \cdot \mathsf{pz} \thinspace \zeta \thinspace ( r + s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_pz_mul_pz
+    (x : P)
+    (r s : R) :
+    x * pz ζ r * pz ζ s = x * pz ζ (r + s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CupProductExtension"]
+    m2["InfiniteIndexProjective"]
+    m3["MarkedExtension.Main"]
+    m4["ClosedSurfaceLevels.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [Projectivity.CupProductExtension](CupProductExtension.lean) · [Projectivity.InfiniteIndexProjective](InfiniteIndexProjective.lean) · [MarkedExtension.Main](../../ClosedProfiniteNodal/MarkedExtension/Main.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Projectivity/InfiniteIndexProjective](InfiniteIndexProjective.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

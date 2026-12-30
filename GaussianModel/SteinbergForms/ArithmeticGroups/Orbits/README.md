@@ -16,17 +16,50 @@ One exit from this directory is [SparseSets](SparseSets.lean), imported by [Stei
 
 [Orbits/SparseSets](SparseSets.lean) → [ArithmeticGroups/PairOrbit](../PairOrbit.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SparseSets.lean](SparseSets.lean#L142) at line 142
+## Statement of `of_mem_tube`
 
-~~~lean
-theorem near_of_near {L : Type} [NontriviallyNormedField L] (t : SplitFactor L d) {δ x y} (h : s.Near δ x y)
-~~~
+In this directory, [Orbits.Mixing](Mixing.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantSets.lean](InvariantSets.lean#L111) at line 111
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem finite_image (ne : C ≠ univ) {B} (c : IsCompact B) : (ratio s '' (B ∩ C)).Finite := by
-~~~
+- $( h : x \in \mathsf{tube} \thinspace d \thinspace W )$
+
+The conclusion is
+
+$$
+\exists \gamma \in d . \mathsf{range} , \gamma \cdot x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_mem_tube
+    {x}
+    (h : x ∈ tube d W) :
+    ∃ γ ∈ d.range, γ * x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Horospherical"]
+    m1["Mixing"]
+    m2["LatticeMean"]
+    m3["KneserFactor"]
+    m4["InvariantSets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Orbits.Horospherical](Horospherical.lean) · [Orbits.Mixing](Mixing.lean) · [ArithmeticGroups.LatticeMean](../LatticeMean.lean) · [Approximation.KneserFactor](../Approximation/KneserFactor.lean) · [Orbits.InvariantSets](InvariantSets.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PairOrbit.lean | 1 | [Orbits/SparseSets](SparseSets.lean) → [ArithmeticGroups/PairOrbit](../PairOrbit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [NaturalOperators](NaturalOperators.lean), impor
 
 [Growth/NaturalOperators](NaturalOperators.lean) → [TowerModule/Main](../Towers/TowerModule/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NaturalOperators.lean](NaturalOperators.lean#L70) at line 70
+## Statement of `gr_cm`
 
-~~~lean
-theorem natural_operator_sum_words (A : List (MulAut Y.Q) →₀ ℂ_[p]) (m : ∀ w ∈ A.support, ∀ k ∈ w, k ∈ G) : grT fun l => A.sum fun w a => a • w.foldr lg l := by
-~~~
+In this directory, [Growth.LayerIndex](LayerIndex.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace u \thinspace v \rbrace$
 
-~~~lean
-theorem gr_of : FixingNormalSubgroupKillsImage := by
-~~~
+- $( a : u \in V )$
+
+- $( b : v \in V )$
+
+The conclusion is
+
+$$
+( u \cdot v )^{-1} \cdot ( v \cdot u ) \in \mathsf{depthLayer} \thinspace V \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_cm
+    {u v}
+    (a : u ∈ V)
+    (b : v ∈ V) :
+    (u * v)⁻¹ * (v * u) ∈ depthLayer V n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormBound"]
+    m1["LayerIndex"]
+    m2["VanishingEstimate"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Growth.NormBound](NormBound.lean) · [Growth.LayerIndex](LayerIndex.lean) · [Growth.VanishingEstimate](VanishingEstimate.lean) · [Growth.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPSurfaceExtensions | 1 | [Growth/NaturalOperators](NaturalOperators.lean) → [ProPSurfaceExtensions/Main](../../ProPSurfaceExtensions/Main.lean) |
 | Unipotent | 1 | [Growth/NaturalOperators](NaturalOperators.lean) → [SecondOperator/VectorDecomposition](../Unipotent/SecondOperator/VectorDecomposition.lean) |
 | UniversalNorms | 1 | [Growth/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../UniversalNorms/Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

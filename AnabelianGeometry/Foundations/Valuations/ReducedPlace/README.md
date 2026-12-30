@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [ReducedPlace/Main](Main.lean) → [GenusZeroFiniteness/Nonempty](../../FundamentalGroups/GenusZeroFiniteness/Nonempty.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `res_inv_eq_zero_of_not_mem`
 
-~~~lean
-theorem existsPlaceWithInertiaStableValue_holds : ExistsPlaceWithInertiaStableValue := existsPlaceWithInertiaStableValue_of normalisedChainInTower_holds chainLiftWithReducedValues_holds
-~~~
+In this directory, [ReducedPlace.MoebiusReduction](MoebiusReduction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceFromValue.lean](PlaceFromValue.lean#L76) at line 76
+- $( c : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
 
-~~~lean
-theorem stableValueImpliesStableTrace_of (hC : NormalisedChainInTower) : StableValueImpliesStableTrace := by
-~~~
+- $( \mathsf{hc} : c \notin u )$
+
+The conclusion is
+
+$$
+\exists h : c^{-1} \in u , \mathsf{res} \thinspace u \thinspace c^{-1} \thinspace h = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_inv_eq_zero_of_not_mem
+    (c : HE.Cl K)
+    (hc : c ∉ u) :
+    ∃ h : c⁻¹ ∈ u, res u c⁻¹ h = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistinctResidues"]
+    m1["MoebiusReduction"]
+    m2["ChainLiftLemmas"]
+    m3["ChainLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ChainLifting.DistinctResidues](../../FundamentalGroups/ChainLifting/DistinctResidues.lean) · [ReducedPlace.MoebiusReduction](MoebiusReduction.lean) · [ReducedPlace.ChainLiftLemmas](ChainLiftLemmas.lean) · [ReducedPlace.ChainLift](ChainLift.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [ReducedPlace/Main](Main.lean) → [GenusZeroFiniteness/Nonempty](../../FundamentalGroups/GenusZeroFiniteness/Nonempty.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

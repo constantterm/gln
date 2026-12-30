@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TowerTransport/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `transportCharacterRel_mem_atEveryPrime`
 
-~~~lean
-theorem tower_transport_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) : TowerTransportAtEveryPrime p := by
-~~~
+In this directory, [TowerTransport.WeightOneHomomorphisms](WeightOneHomomorphisms.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCorrespondence.lean](LocalCorrespondence.lean#L57) at line 57
+- $( \mathsf{hr} : \mathbf{N1} \thinspace \sigma \thinspace \varphi \thinspace V \thinspace V^{\prime} \thinspace w \thinspace w^{\prime} )$
 
-~~~lean
-theorem towerTransportData_of_openOuterEquivariant_atEveryPrime (hI : CurveSurfaceGroup.Inn_Cut) (hZ : Zen_Cut_atEveryPrime p) (c1 : Continuous φ) (h : IsOpenOuterEquivariant p σ A.ρ1 A'.ρ1 φ) :
-~~~
+- $( v : X^{\prime} . F )$
+
+Here $\mathbf{N1}$ denotes `transportCharacterRelAtEveryPrime`.
+
+The conclusion is
+
+$$
+v \in V^{\prime} \leftrightarrow \varphi . \mathsf{symm} \thinspace v \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportCharacterRel_mem_atEveryPrime
+    (hr : transportCharacterRelAtEveryPrime σ φ V V' w w')
+    (v : X'.F) :
+    v ∈ V' ↔ φ.symm v ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportedTower"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ProP<br/>Isomorphisms.TowerTransport.WeightOneHomomorphisms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Pro<br/>PIsomorphisms.TowerTransport.WeightOneHomomorphisms"]
+    m3["Places"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerTransport.TransportedTower](TransportedTower.lean) · [TowerTransport.WeightOneHomomorphisms](WeightOneHomomorphisms.lean) · [TowerTransport.WeightOneHomomorphisms](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/TowerTransport/WeightOneHomomorphisms.lean) · [ConjugateTower.Places](../../TowersAndLogarithmicForms/WeightOneForms/ConjugateTower/Places.lean) · [TowerTransport.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [TowerTransport/LocalCorrespondence](LocalCorrespondence.lean) → [Assembly/OneCuspTowerComparison](../Assembly/OneCuspTowerComparison.lean) |
 | Deductions.lean | 1 | [TowerTransport/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

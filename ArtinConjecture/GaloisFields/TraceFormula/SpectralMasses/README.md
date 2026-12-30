@@ -16,17 +16,52 @@ One exit from this directory is [Residue](Residue.lean), imported by [LinearMeth
 
 [SpectralMasses/Residue](Residue.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Residue.lean](Residue.lean#L6) at line 6
+## Statement of `deg_bar`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces.xRes_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralProjectionPieces.ResidueIdentityAndPositivity := by
-~~~
+In this directory, [SpectralMasses.PairSeriesAtZero](PairSeriesAtZero.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L6) at line 6
+- $\lbrace B : \mathsf{Places} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Or.massUniqueness_holds : ArtinGalois.AutomorphicHeckeAnalysis.Or.MassUniqueness := by
-~~~
+- $( p : B . P )$
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{deg} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bar
+    {B : Places}
+    (p : B.P) :
+    deg (bar p) = deg p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedMeasurableNorms"]
+    m1["PairSeriesAtZero"]
+    m2["Masses"]
+    m3["Main"]
+    m4["ResiduePositivity"]
+    m5["AsaiEulerProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExponentialSeries.BoundedMeasurableNorms](../../LFunctions/ExponentialSeries/BoundedMeasurableNorms.lean) · [SpectralMasses.PairSeriesAtZero](PairSeriesAtZero.lean) · [ConverseTheorem.Masses](../../Statements/ConverseTheorem/Masses.lean) · [PairSeries.Main](../../LFunctions/PairSeries/Main.lean) · [SpectralMasses.ResiduePositivity](ResiduePositivity.lean) · [Periods.AsaiEulerProduct](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Periods/AsaiEulerProduct.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [SpectralMasses/PairSeriesAtZero](PairSeriesAtZero.lean) → [Periods/AsaiEulerProduct](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Periods/AsaiEulerProduct.lean) |
 | AutomorphicForms | 1 | [SpectralMasses/NewtonSums](NewtonSums.lean) → [CentralCharacterLaws/InertPlace](../../AutomorphicForms/CentralCharacterLaws/InertPlace.lean) |
 | LFunctions | 1 | [SpectralMasses/NewtonSums](NewtonSums.lean) → [GammaFactors/UnramifiedParameter](../../LFunctions/GammaFactors/UnramifiedParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

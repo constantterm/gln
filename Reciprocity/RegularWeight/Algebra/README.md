@@ -16,17 +16,45 @@ One exit from this directory is [CommutativeRings/CoherentRings](CommutativeRing
 
 [CommutativeRings/CoherentRings](CommutativeRings/CoherentRings.lean) → [IntegralDuality/LevelChangeMap](../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CommutativeRings/CoherentRings.lean](CommutativeRings/CoherentRings.lean#L863) at line 863
+## Statement of `split_g`
 
-~~~lean
-theorem vanQ_of (hF : FinTop) (hP : FinPres) : CohomologySeparatedness := by
-~~~
+In this subtree, [CompleteLocalRings.LocalizationQuotient](CompleteLocalRings/LocalizationQuotient.lean#L684) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Patching/Ultrapatching.lean](Patching/Ultrapatching.lean#L1289) at line 1289
+- $( g : \forall n , H \thinspace n )$
 
-~~~lean
-theorem filt [IsDomain R] {e : ℕ → σ →₀ ℕ} {r k v b : ℕ} (he : IsMonomialEnumeration e r k) (hk : 0 < k) {ϖ u : R} (hϖ : ϖ ≠ 0)
-~~~
+The conclusion is
+
+$$
+\exists r : \forall n , H \thinspace n , g = \mathsf{yc} \thinspace y \thinspace \mathsf{ht} \thinspace \mathsf{hg} \thinspace 0 \thinspace g + y \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split_g
+    (g : ∀ n, H n) :
+    ∃ r : ∀ n, H n, g = yc y ht hg 0 g + y * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalizationQuotient"]
+    m1["UltraproductPowers"]
+    m2["FibreVanishing"]
+    m3["LatticeFiniteness"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[CompleteLocalRings.LocalizationQuotient](CompleteLocalRings/LocalizationQuotient.lean) · [ChangeOfWeight.UltraproductPowers](../Families/ChangeOfWeight/UltraproductPowers.lean) · [ClassicalModules.FibreVanishing](../Families/ClassicalModules/FibreVanishing.lean) · [ConeFunctor.LatticeFiniteness](../Families/ConeFunctor/LatticeFiniteness.lean)
 
 ## Subdirectories
 
@@ -63,5 +91,3 @@ theorem filt [IsDomain R] {e : ℕ → σ →₀ ℕ} {r k v b : ℕ} (he : IsMo
 | AutomorphicForms | 28 | [CommutativeRings/UniversalResultant](CommutativeRings/UniversalResultant.lean) → [NonPolarizable/LevelsAndLattices](../AutomorphicForms/NonPolarizable/LevelsAndLattices.lean) |
 | HeckeAlgebras | 26 | [Patching/TruncatedPowerSeries](Patching/TruncatedPowerSeries.lean) → [TaylorWilesLevel/TameSums](../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) |
 | HomologicalAlgebra | 22 | [CommutativeRings/CoherentRings](CommutativeRings/CoherentRings.lean) → [IntegralDuality/LevelChangeMap](../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AutomorphismFiltration/Main](Main.lean) → [GenusZeroGluing/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `rightDiff_zero`
 
-~~~lean
-theorem scalarAutFiltration_of_separation (l : ℕ) [Fact l.Prime] : Sep_Cut l → ScalarAutFiltration l := by
-~~~
+In this directory, [AutomorphismFiltration.PolynomialFunctions](PolynomialFunctions.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtration.lean](Filtration.lean#L38) at line 38
+- $( g : F )$
 
-~~~lean
-theorem J_normal (m : ℕ) : (polyFixingSubgroup l F m).Normal := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{rightDiff} \thinspace g \thinspace ( 0 : F \to \mathbb{Z} \mathbf{N1} [ l ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightDiff_zero
+    (g : F) :
+    rightDiff g (0 : F → ℤ_[l]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PolynomialFunctions"]
+    m2["PolynomialTranslations"]
+    m3["IteratedDifferences"]
+    m4["ProfiniteQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenusZeroGluing.IntermediateStatements](../IntermediateStatements.lean) · [AutomorphismFiltration.PolynomialFunctions](PolynomialFunctions.lean) · [AutomorphismFiltration.PolynomialTranslations](PolynomialTranslations.lean) · [AutomorphismFiltration.IteratedDifferences](IteratedDifferences.lean) · [LineGroup.ProfiniteQuotients](../LineGroup/ProfiniteQuotients.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeProLGroups | 1 | [AutomorphismFiltration/IteratedDifferences](IteratedDifferences.lean) → [FreeProLGroups/PolynomialCriterion](../FreeProLGroups/PolynomialCriterion.lean) |
 | Main.lean | 1 | [AutomorphismFiltration/Main](Main.lean) → [GenusZeroGluing/Main](../Main.lean) |
 | ThricePuncturedLine | 1 | [AutomorphismFiltration/Filtration](Filtration.lean) → [MarkedExtensionRigidity/PolynomialFiltration](../../ThricePuncturedLine/MarkedExtensionRigidity/PolynomialFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

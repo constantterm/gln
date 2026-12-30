@@ -16,11 +16,49 @@ One exit from this directory is [SignedFundamentalDomain/Main](SignedFundamental
 
 [SignedFundamentalDomain/Main](SignedFundamentalDomain/Main.lean) → [KatzMeasure/ExistenceFromCocycle](../LFunctions/KatzMeasure/ExistenceFromCocycle.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SignedFundamentalDomain/Main.lean](SignedFundamentalDomain/Main.lean#L151) at line 151
+## Statement of `inCone_iff`
 
-~~~lean
-theorem headSignedDomain_holds : ArtinAllFieldsProofs.Z.X.HeadSignedDomain := by
-~~~
+In this subtree, [SignedFundamentalDomain.LocalConstancy](SignedFundamentalDomain/LocalConstancy.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : \mathsf{Vx} \thinspace n \rbrace$
+
+- $\lbrace w : \mathsf{Mx} \thinspace n \rbrace$
+
+- $( \mathsf{hw} : w . \mathsf{det} \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{InCone} \thinspace x \thinspace w \leftrightarrow \forall i , 0 \lt \mathsf{coef} \thinspace x \thinspace w \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inCone_iff
+    {x : Vx n}
+    {w : Mx n}
+    (hw : w.det ≠ 0) :
+    InCone x w ↔ ∀ i, 0 < coef x w i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalConstancy"]
+    m1["ConeCocycle"]
+    m2["CountIndependence"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SignedFundamentalDomain.LocalConstancy](SignedFundamentalDomain/LocalConstancy.lean) · [SignedFundamentalDomain.ConeCocycle](SignedFundamentalDomain/ConeCocycle.lean) · [SignedFundamentalDomain.CountIndependence](SignedFundamentalDomain/CountIndependence.lean)
 
 ## Subdirectories
 
@@ -44,5 +82,3 @@ theorem headSignedDomain_holds : ArtinAllFieldsProofs.Z.X.HeadSignedDomain := by
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [SignedFundamentalDomain/Main](SignedFundamentalDomain/Main.lean) → [KatzMeasure/ExistenceFromCocycle](../LFunctions/KatzMeasure/ExistenceFromCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

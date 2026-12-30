@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormLeibnizRule/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `dualityThetaCompatibility_holds₂_atEveryPrime`
 
-~~~lean
-theorem dualityThetaCompatibility_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : ClosedSurfaceClasses.Up.L0.DualityThetaCompatibilityAtEveryPrime p :=
-~~~
+In this directory, [FormLeibnizRule.Main](Main.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HorizontalForm.lean](HorizontalForm.lean#L59) at line 59
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem form_leibniz_on_koszul_jets_atEveryPrime (hS0 : ClosedSurfaceClasses.UnconditionalSenOperator.SenMatrixOnSmallerGroupAtEveryPrime p) (hp : 2 ≤ p) {d e R : ℕ} {act : OpenInertiaAction p (d + 1 + e)}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `ClosedSurfaceClasses`, $\mathbf{N2}$ denotes `DualityThetaCompatibilityAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Up} . \mathsf{L0} . \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dualityThetaCompatibility_holds₂_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    ClosedSurfaceClasses.Up.L0.DualityThetaCompatibilityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.FormLeibnizRule.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.FormLeibnizRule.Main"]
+    m2["CycleFormTheta"]
+    m3["SenOperator"]
+    m4["CompleteCurves<br/>LocalTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormLeibnizRule.Main](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FormLeibnizRule/Main.lean) · [FormLeibnizRule.Main](Main.lean) · [DualityAndTransport.CycleFormTheta](../FreeCover/DualityAndTransport/CycleFormTheta.lean) · [CompleteCurvesLocalTheorem.SenOperator](../SenOperator.lean) · [CompleteCurvesLocalTheorem.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FreeCover | 1 | [FormLeibnizRule/HorizontalForm](HorizontalForm.lean) → [DualityAndTransport/CycleFormTheta](../FreeCover/DualityAndTransport/CycleFormTheta.lean) |
 | Main.lean | 1 | [FormLeibnizRule/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

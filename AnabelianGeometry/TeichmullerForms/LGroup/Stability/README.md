@@ -16,17 +16,45 @@ One exit from this directory is [Lift](Lift.lean), imported by [TeichmullerForms
 
 [Stability/Lift](Lift.lean) → [LGroup/Stability](../Stability.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L180) at line 180
+## Statement of `loop_ne_one`
 
-~~~lean
-theorem Normalises.exists_isStep (h : Normalises β) : ∃ γ, IsStep β γ := by
-~~~
+In this directory, [Stability.Annulus](Annulus.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointPushes.lean](PointPushes.lean#L232) at line 232
+- $( x : \mathsf{Letter} \thinspace g \thinspace n )$
 
-~~~lean
-theorem exists_pushed_word (P : ProSurface g (n + 1) →* Aut (ProSurface g (n + 1 + 1)))
-~~~
+The conclusion is
+
+$$
+\mathsf{loop} \thinspace x \ne 1 \land \mathsf{loop} \thinspace x \cdot \mathsf{cusp} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loop_ne_one
+    (x : Letter g n) :
+    loop x ≠ 1 ∧ loop x * cusp ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeFactor"]
+    m1["Annulus"]
+    m2["Words"]
+    m3["PointPushes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stability.FreeFactor](FreeFactor.lean) · [Stability.Annulus](Annulus.lean) · [Stability.Words](Words.lean) · [Stability.PointPushes](PointPushes.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stability.lean | 1 | [Stability/Lift](Lift.lean) → [LGroup/Stability](../Stability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

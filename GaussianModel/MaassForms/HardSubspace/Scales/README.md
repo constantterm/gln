@@ -16,17 +16,49 @@ One exit from this directory is [Cube](Cube.lean), imported by [Points/HardSubsp
 
 [Scales/Cube](Cube.lean) → [HardSubspaces/FlagsAndThetaCode](../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cube.lean](Cube.lean#L42) at line 42
+## Statement of `mem_block`
 
-~~~lean
-theorem exists_cube (p : 0 < c) (n : ℕ) {ε : ℝ} (e : 0 < ε) : ∀ᶠ J : ℕ in atTop, ∃ g, ∀ (L : Lin) [World L] (y : SubspaceFlag₂ L (Bits (2 ^ J))),
-~~~
+In this directory, [Scales.BlockSwaps](BlockSwaps.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockSwaps.lean](BlockSwaps.lean#L97) at line 97
+- $\lbrace p : \mathsf{Fin} \thinspace M \rbrace$
 
-~~~lean
-theorem thin (k : (a + 1) * 2 ^ i ≤ 2 ^ J) (e : Close (y.map (push (blockSwap (a * 2 ^ i) (2 ^ i)))) y l) (s : l ≤ 27 * √2 ^ i) :
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{block} \thinspace a \thinspace m \leftrightarrow a \le p \land p \lt a + m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_block
+    {p : Fin M} :
+    p ∈ block a m ↔ a ≤ p ∧ p < a + m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoublingTower"]
+    m1["BlockSwaps"]
+    m2["SimultaneousFarFlags"]
+    m3["Cube"]
+    m4["SubspaceOnBits"]
+    m5["Exchanges"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Scales.DoublingTower](DoublingTower.lean) · [Scales.BlockSwaps](BlockSwaps.lean) · [Scales.SimultaneousFarFlags](SimultaneousFarFlags.lean) · [Scales.Cube](Cube.lean) · [Scales.SubspaceOnBits](SubspaceOnBits.lean) · [Flags.Exchanges](../SeparatingFlags/Flags/Exchanges.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 3 | [Scales/Cube](Cube.lean) → [HardSubspaces/FlagsAndThetaCode](../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) |
 | Charges | 2 | [Scales/Defs](Defs.lean) → [Charges/FaceEmbedding](../Charges/FaceEmbedding.lean) |
 | Main.lean | 1 | [Scales/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

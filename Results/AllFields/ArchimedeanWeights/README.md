@@ -16,17 +16,47 @@ One exit from this directory is [ComplexConjugationSigns](ComplexConjugationSign
 
 [ArchimedeanWeights/ComplexConjugationSigns](ComplexConjugationSigns.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [ComplexConjugationSigns.lean](ComplexConjugationSigns.lean#L62) at line 62
+## Statement of `iwasawa`
 
-~~~lean
-theorem s_signs (b : St_basic) (_s : St_spectral) : St_signs := by
-~~~
+In this directory, [ArchimedeanWeights.ComplexConjugationSigns](ComplexConjugationSigns.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicityOne.lean](MultiplicityOne.lean#L109) at line 109
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem s_line (b : St_basic) (_s : St_spectral) : St_line := by
-~~~
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+\exists b \thinspace \theta , b . \mathsf{val} . \mathbf{N1} \thinspace \mathsf{id} \land g = b \cdot \mathsf{rot} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa
+    (g : GL (Fin 2) ℝ) :
+    ∃ b θ, b.val.BlockTriangular id ∧ g = b * rot θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaplaceEigenvaluesGL2"]
+    m1["ComplexConjugationSigns"]
+    m2["Steps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanWeights.LaplaceEigenvaluesGL2](LaplaceEigenvaluesGL2.lean) · [ArchimedeanWeights.ComplexConjugationSigns](ComplexConjugationSigns.lean) · [ClassicalForms.Steps](../ClassicalForms/Steps.lean) · [ClassicalForms.Main](../ClassicalForms/Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalForms | 3 | [ArchimedeanWeights/ComplexConjugationSigns](ComplexConjugationSigns.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) |
 | EigenvalueQuarter | 1 | [ArchimedeanWeights/MultiplicityOneStatement](MultiplicityOneStatement.lean) → [EigenvalueQuarter/LevelConductor](../EigenvalueQuarter/LevelConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

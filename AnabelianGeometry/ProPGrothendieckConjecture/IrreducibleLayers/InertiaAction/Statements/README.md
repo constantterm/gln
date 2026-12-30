@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [IrreducibleLayer
 
 [Statements/Defs](Defs.lean) → [IrreducibleLayer/Statements](../../IrreducibleLayer/Statements.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `lift_mem_and_map_lift`
 
-~~~lean
-def ElementActsOnSecondHomologyBy (e : E) (u : ℤ_[p]ˣ) : Prop := ∃ c : Q → Q, (∀ y, j (c y) = e * j y * e⁻¹) ∧ ∀ l l' : Q →* Multiplicative ℤ_[p], Continuous l → Continuous l' → om p (c ∘ a) (c ∘ b) l l…
-~~~
+In a related module on the import path, [Representations.KernelPowers](../Representations/KernelPowers.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdmissibleFunctions.lean](AdmissibleFunctions.lean#L15) at line 15
+- $\lbrace e \rbrace$
 
-~~~lean
-def FunctionalOperator : End ℂ_[p] (X.F → ℂ_[p]) := LinearMap.pi fun y => ζ ∘ₗ LinearMap.funLeft _ _ (KernelConj X.M · y)
-~~~
+- $( h : \exists x \in U , q \thinspace x = e )$
+
+The conclusion is
+
+$$
+\mathsf{lf} \thinspace q \thinspace U \thinspace e \in U \land q \thinspace ( \mathsf{lf} \thinspace q \thinspace U \thinspace e ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mem_and_map_lift
+    {e}
+    (h : ∃ x ∈ U, q x = e) :
+    lf q U e ∈ U ∧ q (lf q U e) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationByPoint"]
+    m1["KernelPowers"]
+    m2["Unipotent"]
+    m3["Part04"]
+    m4["FixedVectors"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m1 --> m4
+```
+
+[Statements.ConjugationByPoint](ConjugationByPoint.lean) · [Representations.KernelPowers](../Representations/KernelPowers.lean) · [Cocycles.Unipotent](../Cocycles/Unipotent.lean) · [Representations.Part04](../Representations/Part04.lean) · [Representations.FixedVectors](../Representations/FixedVectors.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Representations | 8 | [Statements/AdmissibleFunctions](AdmissibleFunctions.lean) → [Representations/Part01](../Representations/Part01.lean) |
 | AdmissibleFunctions | 6 | [Statements/AdmissibleFunctions](AdmissibleFunctions.lean) → [AdmissibleFunctions/Induction](../AdmissibleFunctions/Induction.lean) |
 | AdditiveFunctions | 5 | [Statements/Tripod](Tripod.lean) → [AdditiveFunctions/ActionOnConstants](../AdditiveFunctions/ActionOnConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

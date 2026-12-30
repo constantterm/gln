@@ -16,17 +16,49 @@ One exit from this directory is [Inclusion](Inclusion.lean), imported by [Assemb
 
 [WittLiftFunctoriality/Inclusion](Inclusion.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inclusion.lean](Inclusion.lean#L28) at line 28
+## Statement of `map_Ey`
 
-~~~lean
-theorem functionFieldModelInclusion_holds : FunctionFieldModelInclusion := by
-~~~
+In this directory, [WittLiftFunctoriality.InclusionExistence](InclusionExistence.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionStatements.lean](GaloisActionStatements.lean#L14) at line 14
+- $( y : K )$
 
-~~~lean
-def LiftedRingHomExt : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `LinearFactorProduct`.
+
+The conclusion is
+
+$$
+j \thinspace ( \mathbf{N1}_{3} \thinspace y \thinspace \mathsf{Fs} ) = \mathbf{N1}_{3} \thinspace ( j \thinspace y ) \thinspace \mathsf{Fs}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_Ey
+    (y : K) :
+    j (LinearFactorProduct₃ y Fs) = LinearFactorProduct₃ (j y) Fs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeUnit"]
+    m1["InclusionExistence"]
+    m2["IntegralElements"]
+    m3["Reduction"]
+    m4["InclusionFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WittLiftFunctoriality.DerivativeUnit](DerivativeUnit.lean) · [WittLiftFunctoriality.InclusionExistence](InclusionExistence.lean) · [WittLiftFunctoriality.IntegralElements](IntegralElements.lean) · [FrobeniusModels.Reduction](../../Algebra/FrobeniusModels/Reduction.lean) · [WittLiftFunctoriality.InclusionFrobenius](InclusionFrobenius.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftedGaloisAction | 4 | [WittLiftFunctoriality/GaloisActionStatements](GaloisActionStatements.lean) → [LiftedGaloisAction/Existence](../LiftedGaloisAction/Existence.lean) |
 | Assembly | 3 | [WittLiftFunctoriality/Inclusion](Inclusion.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
 | LocalFields | 1 | [WittLiftFunctoriality/GaloisActionStatements](GaloisActionStatements.lean) → [TeichmullerRing/Extension](../../LocalFields/TeichmullerRing/Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

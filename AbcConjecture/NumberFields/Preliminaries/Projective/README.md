@@ -16,17 +16,43 @@ One exit from this directory is [Localisation](Localisation.lean), imported by [
 
 [Projective/Localisation](Localisation.lean) → [GradedThetaFamily/Smooth](../../ThetaHeights/GradedThetaFamily/Smooth.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Localisation.lean](Localisation.lean#L193) at line 193
+## Statement of `mem_rationalHull_iff`
 
-~~~lean
-theorem Parallelism.faithful_of_isLocalization (S : Submonoid B) [IsLocalization S B'] {y : ι → K}
-~~~
+In this directory, [Projective.RationalHull](RationalHull.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L166) at line 166
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem Parallelism.smooth_chart [Algebra ℚ B] [CharZero K] [Algebra.FiniteType ℚ B] [FaithfulSMul B K]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{rationalHull} \thinspace B \thinspace K \leftrightarrow \exists ( n : \mathbb{N} ) \thinspace ( b : B ) , 0 \lt n \land n \cdot x = \mathsf{algebraMap} \thinspace B \thinspace K \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rationalHull_iff
+    {x : K} :
+    x ∈ rationalHull B K ↔ ∃ (n : ℕ) (b : B), 0 < n ∧ n * x = algebraMap B K b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalHull"]
+    m1["Base"]
+    m2["Smooth"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Projective.RationalHull](RationalHull.lean) · [GradedThetaFamily.Base](../../ThetaHeights/GradedThetaFamily/Base.lean) · [GradedThetaFamily.Smooth](../../ThetaHeights/GradedThetaFamily/Smooth.lean)
 
 ## Files here
 
@@ -62,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaHeights | 12 | [Projective/Localisation](Localisation.lean) → [GradedThetaFamily/Smooth](../../ThetaHeights/GradedThetaFamily/Smooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

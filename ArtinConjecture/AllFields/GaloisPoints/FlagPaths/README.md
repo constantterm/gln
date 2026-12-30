@@ -16,17 +16,49 @@ One exit from this directory is [FiniteSubring](FiniteSubring.lean), imported by
 
 [FlagPaths/FiniteSubring](FiniteSubring.lean) → [GaloisPoints/FlagClosure](../FlagClosure.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteSubring.lean](FiniteSubring.lean#L117) at line 117
+## Statement of `tri_diag`
 
-~~~lean
-theorem kills_tors [CharZero O] (hp : (p : O) ∈ maximalIdeal O) {D : Subgroup (𝔾 p)} (χ : D →* O) (h : ∀ g, (p : O) * p ∣ χ g - 1) (hc : IsCont O χ) {g}
-~~~
+In this directory, [FlagPaths.PointLift](PointLift.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointLift.lean](PointLift.lean#L73) at line 73
+- $( d )$
 
-~~~lean
-theorem exists_pt [IsLocalRing A] [IsLocalRing R] [Finite R] [Finite (A ⧸ Ideal.span {t * q})] (π : A →+* R) [IsLocalHom π] (hq : π q = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{diagonal} \thinspace d \in \mathsf{tri} \thinspace n \thinspace A \thinspace \mathsf{sd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_diag
+    (d) :
+    Matrix.diagonal d ∈ tri n A sd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["PointLift"]
+    m2["LargeLevels"]
+    m3["Restriction"]
+    m4["FiniteSubring"]
+    m5["Point"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.GroupIdentities](../GroupIdentities.lean) · [FlagPaths.PointLift](PointLift.lean) · [GaloisPoints.LargeLevels](../LargeLevels.lean) · [GaloisPoints.Restriction](../Restriction.lean) · [FlagPaths.FiniteSubring](FiniteSubring.lean) · [Cyclic.Point](../../EveryField/MainConjecture/Finiteness/Cyclic/Point.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 1 | [FlagPaths/PointLift](PointLift.lean) → [Cyclic/Point](../../EveryField/MainConjecture/Finiteness/Cyclic/Point.lean) |
 | FlagClosure.lean | 1 | [FlagPaths/FiniteSubring](FiniteSubring.lean) → [GaloisPoints/FlagClosure](../FlagClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

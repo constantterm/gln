@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HeckeAlgebras/Or
 
 [JacquetLifting/Main](Main.lean) → [OrdinaryPart/AllData](../../HeckeAlgebras/OrdinaryPart/AllData.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L168) at line 168
+## Statement of `lev_iff`
 
-~~~lean
-theorem invertiblePartIsoJacquetOfAdmissible_holds : InvertiblePartIsoJacquetOfAdmissible := by
-~~~
+In this directory, [JacquetLifting.IwahoriFactorisation](IwahoriFactorisation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L151) at line 151
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K \rbrace$
 
-~~~lean
-theorem TT_kill (hw : RamanujanSelberg.Unif x.v ϖ) {v : σ.V} (hv : FixesVector σ.π (NO (x := x) i) v) (h0 : pq σ i v = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLev} \thinspace i \thinspace g \leftrightarrow \mathsf{bB} \thinspace i \thinspace g . \mathsf{val} = 0 \land \mathsf{bC} \thinspace i \thinspace g . \mathsf{val} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_iff
+    {g : GL (Fin n) x.K} :
+    IsLev i g ↔ bB i g.val = 0 ∧ bC i g.val = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parahoric<br/>CongruenceSubgroup"]
+    m1["IwahoriFactorisation"]
+    m2["TwistedAverage"]
+    m3["JacquetModules"]
+    m4["Main"]
+    m5["Projection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetLifting.ParahoricCongruenceSubgroup](ParahoricCongruenceSubgroup.lean) · [JacquetLifting.IwahoriFactorisation](IwahoriFactorisation.lean) · [JacquetLifting.TwistedAverage](TwistedAverage.lean) · [LocalLemmas.JacquetModules](../../Statements/LocalLemmas/JacquetModules.lean) · [JacquetLifting.Main](Main.lean) · [JacquetLifting.Projection](Projection.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [JacquetLifting/Main](Main.lean) → [AuxiliaryPlaces/LocalIdentification](../../Families/AuxiliaryPlaces/LocalIdentification.lean) |
 | LFunctions | 1 | [JacquetLifting/Projection](Projection.lean) → [WhittakerZetaIntegral/WhittakerRightTranslate](../../LFunctions/WhittakerZetaIntegral/WhittakerRightTranslate.lean) |
 | SolubleLayers | 1 | [JacquetLifting/Main](Main.lean) → [Assembly/Ordinary](../../../SolubleLayers/LinearMethod/Assembly/Ordinary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

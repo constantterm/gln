@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Part02/Lemmas/Pa
 
 [SheetValues/Main](Main.lean) → [Lemmas/Part28](../../../LemmasTwo/Part20/Part02/Lemmas/Part28.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `exists_localExpansion_of_not_mem_cusps`
 
-~~~lean
-theorem faithfulClassesNearZero_of_valuesAtPointsOverPoint (_ : ValuesAtPointsOverPoint₂) : FaithfulClassesNearZero := faithfulClassesNearZero_holds
-~~~
+In this directory, [SheetValues.ExponentialExpansion](ExponentialExpansion.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L134) at line 134
+- $( \mathsf{al} : U . \mathbf{N1} \thinspace t \thinspace V \thinspace r \thinspace b )$
 
-~~~lean
-theorem exists_Rc_of_J_le_Fx (p2 : p ≠ 2) (U : CurveWithCusps X) (ht : Transcendental (Qb p) t) (ft : U.J ≤ X.PointwiseFixingSubgroup {t}) : ∃ (B : _) (n : ℕ) (G : Fin n → X.Ω), IsUnramifiedContinuousRe…
-~~~
+- $( c : V \notin U . C )$
+
+- $\lbrace e \rbrace$
+
+- $( h : U . \mathsf{IsPadicClass} \thinspace p \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `AllClassesExpandOnSheet`.
+
+The conclusion is
+
+$$
+\exists \varphi , U . \mathsf{Lo} \thinspace t \thinspace V \thinspace r \thinspace b \thinspace e \thinspace 0 \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_localExpansion_of_not_mem_cusps
+    (al : U.AllClassesExpandOnSheet t V r b)
+    (c : V ∉ U.C)
+    {e}
+    (h : U.IsPadicClass p e) :
+    ∃ φ, U.Lo t V r b e 0 φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOfSheet"]
+    m1["ExponentialExpansion"]
+    m2["Main"]
+    m3["Part28"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SheetValues.PlacesOfSheet](PlacesOfSheet.lean) · [SheetValues.ExponentialExpansion](ExponentialExpansion.lean) · [SheetValues.Main](Main.lean) · [Lemmas.Part28](../../../LemmasTwo/Part20/Part02/Lemmas/Part28.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsAndZeros | 1 | [SheetValues/Part02](Part02.lean) → [ClassesWithoutForms/WeightZeroSpan](../../GraphsAndZeros/ClassesWithoutForms/WeightZeroSpan.lean) |
 | LemmasTwo | 1 | [SheetValues/Main](Main.lean) → [Lemmas/Part28](../../../LemmasTwo/Part20/Part02/Lemmas/Part28.lean) |
 | MainTheorems | 1 | [SheetValues/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [TensorRigidity](TensorRigidity.lean), imported 
 
 [Statements/TensorRigidity](TensorRigidity.lean) → [AllFields/Statement](../../AllFields/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TensorRigidity.lean](TensorRigidity.lean#L4) at line 4
+## Statement of `blockPosition_inj`
 
-~~~lean
-def TensorRigid (F : Type) [Field F] [NumberField F] (rec : LocalCorrespondence.Rec) : Prop :=
-~~~
+In a related module on the import path, [ConstantTerm.BlockUnipotent](../../Statements/AutomorphicForms/ConstantTerm/BlockUnipotent.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Joint.lean](Joint.lean#L18) at line 18
+- $\lbrace i : \mathsf{Fin} \thinspace r \rbrace$
 
-~~~lean
-def Parent : Prop := Functoriality ∧ ((MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod) ∧ GT.Main ∧ GT.MainMod ∧
-~~~
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace ( m \thinspace i ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace i \thinspace a = \mathsf{sg} \thinspace i \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockPosition_inj
+    {i : Fin r}
+    {a b : Fin (m i)} :
+    sg i a = sg i b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockUnipotent"]
+    m1["IntermediateStatements"]
+    m2["TensorProducts"]
+    m3["ParameterExistence"]
+    m4["ContinuousCharacters"]
+    m5["AssemblyDefs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ConstantTerm.BlockUnipotent](../../Statements/AutomorphicForms/ConstantTerm/BlockUnipotent.lean) · [Statements.IntermediateStatements](IntermediateStatements.lean) · [Statements.TensorProducts](TensorProducts.lean) · [AutomorphicRepresentations.ParameterExistence](../../Statements/Statements/AutomorphicRepresentations/ParameterExistence.lean) · [ArchimedeanParameters.ContinuousCharacters](../../Statements/ArchimedeanParameters/ContinuousCharacters.lean) · [Statements.AssemblyDefs](AssemblyDefs.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnalyticContinuation | 2 | [Statements/AnalyticLocalTheorem](AnalyticLocalTheorem.lean) → [AnalyticContinuation/DualPoleOrder](../AnalyticContinuation/DualPoleOrder.lean) |
 | ArchimedeanData | 2 | [Statements/TowersPairFamilies](TowersPairFamilies.lean) → [ArchimedeanData/Complex](../ArchimedeanData/Complex.lean) |
 | LocalTheorem | 2 | [Statements/FunctionalEquationConstant](FunctionalEquationConstant.lean) → [LocalTheorem/PaddedIntegrals](../LocalTheorem/PaddedIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

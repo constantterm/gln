@@ -16,17 +16,50 @@ One exit from this directory is [GenericEtaleness](GenericEtaleness.lean), impor
 
 [NormalisationTower/GenericEtaleness](GenericEtaleness.lean) → [IwahoriModel/RealValuation](../../ModuliSpaces/IwahoriModel/RealValuation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericEtaleness.lean](GenericEtaleness.lean#L1028) at line 1028
+## Statement of `memD`
 
-~~~lean
-theorem integralTower_exists : IwahoriModel.IwahoriLevelModel₂.IntegralTowerExists := by
-~~~
+In this directory, [NormalisationTower.NormalSections](NormalSections.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L505) at line 505
+- $( y : \mathsf{PrimeSpectrum} \thinspace \Gamma ( Z , W ) )$
 
-~~~lean
-theorem nFlat : NormalisationFlatNormal := by
-~~~
+- $( a : \Gamma ( Z , W ) )$
+
+The conclusion is
+
+$$
+\mathsf{hW} . \mathsf{fromSpec} \thinspace y \in Z . \mathsf{basicOpen} \thinspace a \leftrightarrow a \notin y . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memD
+    (y : PrimeSpectrum Γ(Z, W))
+    (a : Γ(Z, W)) :
+    hW.fromSpec y ∈ Z.basicOpen a ↔ a ∉ y.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnSections"]
+    m1["NormalSections"]
+    m2["IntermediateStatements"]
+    m3["ReducedOfSmooth"]
+    m4["GenericEtaleness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormalisationTower.ActionOnSections](ActionOnSections.lean) · [NormalisationTower.NormalSections](NormalSections.lean) · [NormalisationTower.IntermediateStatements](IntermediateStatements.lean) · [IntegralReduced.ReducedOfSmooth](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/IntegralReduced/ReducedOfSmooth.lean) · [NormalisationTower.GenericEtaleness](GenericEtaleness.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 2 | [NormalisationTower/GenericEtaleness](GenericEtaleness.lean) → [IwahoriModel/RealValuation](../../ModuliSpaces/IwahoriModel/RealValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AbstractRings](AbstractRings.lean), imported by
 
 [Germ/AbstractRings](AbstractRings.lean) → [FormalArcPoints/FormalArc](../../../../AllFieldsProofs/EveryField/FormalArcPoints/FormalArc.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbstractRings.lean](AbstractRings.lean#L128) at line 128
+## Statement of `liesOver_iff_eq`
 
-~~~lean
-theorem exists_chart_over_wittVectors {V V₂ : Type} [CommRing V] [CommRing V₂] [Algebra S T] [Algebra S₂ T₂] [Algebra S V] [Algebra S₂ V₂] (_ : Module.Finite S₂ T₂)
-~~~
+In this directory, [Germ.TorsionFreeLevel](TorsionFreeLevel.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $[ \mathsf{NumberField} \thinspace k ]$
 
-~~~lean
-structure OnJet (V : Values B W) (𝔏 : Locals p) (Y : Forms B W L T) (f : T →+* Λ') [IsLocalHom f] (κ : Λ' →+* A)
-~~~
+- $\lbrace v \thinspace w : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{PlaceLiesAbove} \thinspace w \thinspace v \leftrightarrow w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem liesOver_iff_eq
+    [NumberField k]
+    {v w : RamanujanSelberg.Pl k} :
+    PlaceLiesAbove w v ↔ w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["TorsionFreeLevel"]
+    m2["LayerLemmas"]
+    m3["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LayerFamilies.Places](../../../Main/LayerFamilies/Places.lean) · [Germ.TorsionFreeLevel](TorsionFreeLevel.lean) · [LayerFamilies.LayerLemmas](../../../Main/LayerFamilies/LayerLemmas.lean) · [Germ.Chart](Chart.lean)
 
 ## Subdirectories
 
@@ -97,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [Germ/AbstractRings](AbstractRings.lean) → [FormalArcPoints/FormalArc](../../../../AllFieldsProofs/EveryField/FormalArcPoints/FormalArc.lean) |
 | Germ.lean | 2 | [Germ/ChartToSheet](ChartToSheet.lean) → [Multivectors/Germ](../Germ.lean) |
 | PatchedFamilies | 1 | [Germ/PatchedComplexDefs](PatchedComplexDefs.lean) → [PatchedFamilies/AuxiliaryFamilyPatching](../../PatchedFamilies/AuxiliaryFamilyPatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

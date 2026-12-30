@@ -16,17 +16,52 @@ One exit from this directory is [Global](Global.lean), imported by [SolubleLayer
 
 [CyclicExtensions/Global](Global.lean) → [ZetaCocycles/PartialLFunctionProducts](../../../ZetaCocycles/PartialLFunctionProducts.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Global.lean](Global.lean#L135) at line 135
+## Statement of `placeBelow_place`
 
-~~~lean
-theorem bracket_compNorm_eq_prod {η : Hecke F} {S T : Set (Pl F)} (odd : T = ∅ ∨ Odd (orderOf ξ)) (fin : T.Finite) (fin' : (dn F L ⁻¹' T).Finite) {A} {B : ℕ → ℂ → ℂ}
-~~~
+In this directory, [CyclicExtensions.Global](Global.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L197) at line 197
+- $( \mathsf{le} : F \le L )$
 
-~~~lean
-theorem gam_eq (odd : Odd (orderOf δ)) (s) : gam y χ' s = ∏ i ∈ range (orderOf δ), gam x (χ * δ ^ i) s := by
-~~~
+- $( V )$
+
+The conclusion is
+
+$$
+\mathsf{dn} \thinspace F \thinspace L \thinspace ( \mathsf{pl} \thinspace L \thinspace V ) = \mathsf{pl} \thinspace F \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeBelow_place
+    (le : F ≤ L)
+    (V) :
+    dn F L (pl L V) = pl F V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Global"]
+    m2["Form"]
+    m3["PartialLFunctionProducts"]
+    m4["ArtinFormalism"]
+    m5["ReadingOneComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicExtensions.Local](Local.lean) · [CyclicExtensions.Global](Global.lean) · [TateFactors.Form](../TateFactors/Form.lean) · [ZetaCocycles.PartialLFunctionProducts](../../../ZetaCocycles/PartialLFunctionProducts.lean) · [Zeta.ArtinFormalism](../ArtinFormalism.lean) · [Germ.ReadingOneComplex](../../../LinearMethod/Multivectors/Germ/ReadingOneComplex.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [CyclicExtensions/Local](Local.lean) → [Induction/RootNumbers](../../../AutomorphicForms/LocalFactors/Induction/RootNumbers.lean) |
 | LinearMethod | 1 | [CyclicExtensions/Global](Global.lean) → [Germ/ReadingOneComplex](../../../LinearMethod/Multivectors/Germ/ReadingOneComplex.lean) |
 | ZetaCocycles | 1 | [CyclicExtensions/Global](Global.lean) → [ZetaCocycles/PartialLFunctionProducts](../../../ZetaCocycles/PartialLFunctionProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

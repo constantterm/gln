@@ -16,17 +16,54 @@ One exit from this directory is [RankBound](RankBound.lean), imported by [Famili
 
 [EigenSystemBounds/RankBound](RankBound.lean) → [Specialization/RankBound](../Specialization/RankBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankBound.lean](RankBound.lean#L70) at line 70
+## Statement of `d_comm`
 
-~~~lean
-theorem rk_le (h52 : LevelZeroDirectSummand) (W0 : BasicWeightData D) (hN : D.Neat) (hS : D.LevelSupportedAwayFromP) (C : Cx D c (RamifiedHeckeFunction D c W0)) (hC : C.Spec2 W0)
-~~~
+In this directory, [EigenSystemBounds.FiniteSystems](FiniteSystems.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterValueField.lean](CharacterValueField.lean#L128) at line 128
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem degree_le (χ : Arith D) (hμ : IsOfFinOrder χ.μ) {n r : ℕ} {g : LevelWeightDiamondAlgebra D c n →+* Ql B.p} (hg : EvS χ n g)
-~~~
+- $( t : \mathbf{N1} \thinspace D \thinspace c \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AbstractLevelHeckeAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{dL} \thinspace C \thinspace n \thinspace g \thinspace i \cdot \mathsf{aL} \thinspace C \thinspace n \thinspace g \thinspace i \thinspace t = \mathsf{aL} \thinspace C \thinspace n \thinspace g \thinspace ( i + 1 ) \thinspace t \cdot \mathsf{dL} \thinspace C \thinspace n \thinspace g \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_comm
+    (i : ℕ)
+    (t : AbstractLevelHeckeAlgebra D c n) :
+    dL C n g i * aL C n g i t = aL C n g (i + 1) t * dL C n g i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterValueField"]
+    m1["FiniteSystems"]
+    m2["EigenSystemCount"]
+    m3["ParameterUniqueness"]
+    m4["CohomologyAtPoint"]
+    m5["Cohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigenSystemBounds.CharacterValueField](CharacterValueField.lean) · [EigenSystemBounds.FiniteSystems](FiniteSystems.lean) · [EigenSystemBounds.EigenSystemCount](EigenSystemCount.lean) · [OccurringSystems.ParameterUniqueness](../OccurringSystems/ParameterUniqueness.lean) · [InvariantForms.CohomologyAtPoint](../InvariantForms/CohomologyAtPoint.lean) · [LevelZeroPoints.Cohomology](../LevelZeroPoints/Cohomology.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantFamily | 2 | [EigenSystemBounds/CharacterValueField](CharacterValueField.lean) → [InvariantFamily/IntegralityCongruence](../InvariantFamily/IntegralityCongruence.lean) |
 | Approximation | 1 | [EigenSystemBounds/CharacterValueField](CharacterValueField.lean) → [Approximation/SimplicityTransport](../Approximation/SimplicityTransport.lean) |
 | ClassicalPointSelection | 1 | [EigenSystemBounds/CharacterValueField](CharacterValueField.lean) → [ClassicalPointSelection/LocalContinuity](../ClassicalPointSelection/LocalContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [HeckeAlgebras/He
 
 [Unimodularity/Main](Main.lean) → [HeckeWords/Assembly](../../HeckeAlgebras/HeckeWords/Assembly.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `adelicUnitriangular_eq`
 
-~~~lean
-theorem ArtinGalois.AdelicMeasuresSpectralDensities.zUni_holds : ArtinGalois.AdelicMeasuresSpectralDensities.UnimodularityClaim := by
-~~~
+In this directory, [Unimodularity.Unitriangular](Unitriangular.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [GeneralLinear.lean](GeneralLinear.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `AdelicUpperUnipotent`.
 
-~~~lean
-theorem g_inv (μ : Measure (RamanujanSelberg.G k r)) [μ.IsHaarMeasure] : μ.IsInvInvariant := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace k \thinspace r = \mathsf{Uset} \thinspace k \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adelicUnitriangular_eq :
+    AdelicUpperUnipotent k r = Uset k r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinear"]
+    m1["Unitriangular"]
+    m2["Main"]
+    m3["WhittakerCoefficients"]
+    m4["WhittakerCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Unimodularity.GeneralLinear](GeneralLinear.lean) · [Unimodularity.Unitriangular](Unitriangular.lean) · [Unimodularity.Main](Main.lean) · [PeterssonNorm.WhittakerCoefficients](../../../SolubleLayers/AutomorphicForms/RankinSelberg/PeterssonNorm/WhittakerCoefficients.lean) · [LargeSieve.WhittakerCoefficient](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LargeSieve/WhittakerCoefficient.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 5 | [Unimodularity/Main](Main.lean) → [HeckeWords/Assembly](../../HeckeAlgebras/HeckeWords/Assembly.lean) |
 | TraceFormula | 3 | [Unimodularity/Unitriangular](Unitriangular.lean) → [OrbitVanishing/Stabiliser](../../TraceFormula/OrbitVanishing/Stabiliser.lean) |
 | HarmonicAnalysis | 2 | [Unimodularity/GeneralLinear](GeneralLinear.lean) → [SpectralFibres/SmoothingAdjointKey](../../HarmonicAnalysis/SpectralFibres/SmoothingAdjointKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

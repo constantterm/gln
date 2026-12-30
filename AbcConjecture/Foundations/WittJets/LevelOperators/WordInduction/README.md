@@ -16,11 +16,50 @@ One exit from this directory is [InductionStep](InductionStep.lean), imported by
 
 [WordInduction/InductionStep](InductionStep.lean) → [LevelOperators/ProductFormula](../ProductFormula.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductionStep.lean](InductionStep.lean#L190) at line 190
+## Statement of `move_span`
 
-~~~lean
-theorem gam_smul_rhs_sim_rhs_cons (h0 : ∀ l' ∈ l :: 𝔞, l'.1 ≠ 0) (ha : ∀ l' ∈ 𝔞, l'.1 ≠ l.1) :
-~~~
+In this directory, [WordInduction.InductionStep](InductionStep.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathbf{N1} \thinspace p \thinspace m )$
+
+- $( v : \mathsf{AA} \thinspace p \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `FinitaryGLZModPow`.
+
+The conclusion is
+
+$$
+\mathsf{mv} \thinspace g \thinspace ( \mathsf{sp} \thinspace v ) = \mathsf{sp} \thinspace ( g . 1 \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_span
+    (g : FinitaryGLZModPow p m)
+    (v : AA p m) :
+    mv g (sp v) = sp (g.1 v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Line"]
+    m1["InductionStep"]
+    m2["ProductFormula"]
+    m3["Specialization"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelOperators.Line](../Line.lean) · [WordInduction.InductionStep](InductionStep.lean) · [LevelOperators.ProductFormula](../ProductFormula.lean) · [LevelOperators.Specialization](../Specialization.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductFormula.lean | 1 | [WordInduction/InductionStep](InductionStep.lean) → [LevelOperators/ProductFormula](../ProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

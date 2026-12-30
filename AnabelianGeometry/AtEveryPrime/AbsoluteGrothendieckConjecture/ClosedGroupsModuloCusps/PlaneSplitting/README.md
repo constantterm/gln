@@ -16,17 +16,61 @@ One exit from this directory is [SplittingTheorem](SplittingTheorem.lean), impor
 
 [PlaneSplitting/SplittingTheorem](SplittingTheorem.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SplittingTheorem.lean](SplittingTheorem.lean#L9) at line 9
+## Statement of `constantCoeff_cusp_vector_eq_zero₂_atEveryPrime`
 
-~~~lean
-theorem planeSplittingImplication_holds_atEveryPrime : PlaneSplittingImplicationAtEveryPrime p := planeSplittingImplication_of_atEveryPrime (SkewSaturation.skew_saturation_holds p) (NoPoleWeightFiltrati…
-~~~
+In this directory, [PlaneSplitting.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-def btAtEveryPrime : Fin 2 → (Fin M.h → ℤ_[p]) → s.G.CC := ![s.β, s.γ]
-~~~
+- $\lbrace \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to M . V \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace 1 \to M . V \rbrace$
+
+- $( \mathsf{hM} : \mathbf{N1} . \mathbf{N2} . \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace y )$
+
+- $( i : \mathsf{Fin} \thinspace M . R )$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CuspedSurfaceGroupWeights`.
+
+The conclusion is
+
+$$
+\mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace ( M . D \thinspace ( y \thinspace 0 ) \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_cusp_vector_eq_zero₂_atEveryPrime
+    {g : ℕ}
+    {α β : Fin g → M.V}
+    {y : Fin 1 → M.V}
+    (hM : AbsoluteGrothendieck.CuspedSurfaceGroupWeights.MarkSys p α β y)
+    (i : Fin M.R) :
+    MvPowerSeries.constantCoeff (M.D (y 0) i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllLevels"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.PlaneSplitting.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.PlaneSplitting.Main"]
+    m3["DegeneratePlane<br/>Splitting.Main"]
+    m4["SplittingTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PlaneSplitting.AllLevels](AllLevels.lean) · [PlaneSplitting.Main](Main.lean) · [PlaneSplitting.Main](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/PlaneSplitting/Main.lean) · [DegeneratePlaneSplitting.Main](../DegeneratePlaneSplitting/Main.lean) · [PlaneSplitting.SplittingTheorem](SplittingTheorem.lean)
 
 ## Files here
 
@@ -60,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DegeneratePlaneSplitting | 1 | [PlaneSplitting/Defs](Defs.lean) → [DegeneratePlaneSplitting/FamiliesToSplitting](../DegeneratePlaneSplitting/FamiliesToSplitting.lean) |
 | PlaneTheorems.lean | 1 | [PlaneSplitting/SplittingTheorem](SplittingTheorem.lean) → [ClosedGroupsModuloCusps/PlaneTheorems](../PlaneTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

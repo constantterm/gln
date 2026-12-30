@@ -16,17 +16,49 @@ One exit from this directory is [LocalSystemInvariantCycle](LocalSystemInvariant
 
 [MiddleSpace/LocalSystemInvariantCycle](LocalSystemInvariantCycle.lean) → [InvariantFans/TriangulationFromFan](../InvariantFans/TriangulationFromFan.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalSystemInvariantCycle.lean](LocalSystemInvariantCycle.lean#L23) at line 23
+## Type of `paths`
 
-~~~lean
-structure InertLocalDatum (R : Type) [CommRing R] (q : Inert B.X) where
-~~~
+In a related module on the import path, [CocycleOperator.TwoGroups](../../Statements/CocycleOperator/TwoGroups.lean#L13) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertLattices.lean](InertLattices.lean#L13) at line 13
+- $( i \thinspace j : \mathbb{N} )$
 
-~~~lean
-structure CMConjugation (K : Type) [Field K] where
-~~~
+The result has type
+
+$$
+\mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( i + j + 1 ) \to \mathsf{Fin} \thinspace ( i + 1 ) \times \mathsf{Fin} \thinspace ( j + 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def paths
+    (i j : ℕ) :
+    Finset (Fin (i + j + 1) → Fin (i + 1) × Fin (j + 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoGroups"]
+    m1["CohomologyShortVectors"]
+    m2["CellData"]
+    m3["KernelFactor"]
+    m4["Triangulation"]
+    m5["GaussThetaCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m2 --> m4
+    m5 --> m0
+```
+
+[CocycleOperator.TwoGroups](../../Statements/CocycleOperator/TwoGroups.lean) · [FundamentalClass.CohomologyShortVectors](../../Statements/FundamentalClass/CohomologyShortVectors.lean) · [MiddleSpace.CellData](CellData.lean) · [MiddleSpace.KernelFactor](KernelFactor.lean) · [MiddleSpace.Triangulation](Triangulation.lean) · [KroneckerCocycle.GaussThetaCocycle](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/GaussThetaCocycle.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantFans | 1 | [MiddleSpace/LocalSystemInvariantCycle](LocalSystemInvariantCycle.lean) → [InvariantFans/TriangulationFromFan](../InvariantFans/TriangulationFromFan.lean) |
 | Statements | 1 | [MiddleSpace/InertLattices](InertLattices.lean) → [FundamentalClass/CohomologyShortVectors](../../Statements/FundamentalClass/CohomologyShortVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

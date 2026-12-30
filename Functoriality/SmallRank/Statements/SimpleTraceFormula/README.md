@@ -16,17 +16,54 @@ One exit from this directory is [SmoothRepresentations](SmoothRepresentations.le
 
 [SimpleTraceFormula/SmoothRepresentations](SmoothRepresentations.lean) → [TameDivisionAlgebra/ReducedNormTwist](../../PadicGroups/TameDivisionAlgebra/ReducedNormTwist.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothRepresentations.lean](SmoothRepresentations.lean#L536) at line 536
+## Statement of `mem_glUniformizerDomain_iff`
 
-~~~lean
-theorem elementCentralizer_comm_of_separable (hn : 0 < n) {g : GL (Fin n) 𝕜} (h : g.val.charpoly.Separable) :
-~~~
+In this directory, [SimpleTraceFormula.SmoothRepresentations](SmoothRepresentations.lean#L284) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientIntegrals.lean](QuotientIntegrals.lean#L1040) at line 1040
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem vol (i : T →* H) (hi : Topology.IsClosedEmbedding i) (y₀ : H) (I : Subgroup H) (hIo : IsOpen (I : Set H))
-~~~
+- $\lbrace g : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v \rbrace$
+
+Here $\mathbf{N1}$ denotes `GLUniformizerDomain`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace v \thinspace n \leftrightarrow 0 \le \mathsf{vd} \thinspace g \land \mathsf{vd} \thinspace g \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_glUniformizerDomain_iff
+    (hn : 0 < n)
+    {g : GLv (Fin n) v} :
+    g ∈ GLUniformizerDomain v n ↔ 0 ≤ vd g ∧ vd g < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientIntegrals"]
+    m1["SmoothRepresentations"]
+    m2["LocalField"]
+    m3["HarrisTaylorStatement"]
+    m4["AdelicGeneralLinearGroup"]
+    m5["ReducedNormTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SimpleTraceFormula.QuotientIntegrals](QuotientIntegrals.lean) · [SimpleTraceFormula.SmoothRepresentations](SmoothRepresentations.lean) · [AdelicGroups.LocalField](../../Adeles/AdelicGroups/LocalField.lean) · [LocalLanglands.HarrisTaylorStatement](../../PadicGroups/LocalLanglands/HarrisTaylorStatement.lean) · [SimpleTraceFormula.AdelicGeneralLinearGroup](AdelicGeneralLinearGroup.lean) · [TameDivisionAlgebra.ReducedNormTwist](../../PadicGroups/TameDivisionAlgebra/ReducedNormTwist.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 11 | [SimpleTraceFormula/QuotientIntegrals](QuotientIntegrals.lean) → [Characters/GeneralLinearGroup](../../PadicGroups/Characters/GeneralLinearGroup.lean) |
 | LFunctions | 9 | [SimpleTraceFormula/SpectralIdentities](SpectralIdentities.lean) → [EulerProductComparison/SpectralIdentityClassForm](../../LFunctions/EulerProductComparison/SpectralIdentityClassForm.lean) |
 | Adeles | 7 | [SimpleTraceFormula/AdelicGeneralLinearGroup](AdelicGeneralLinearGroup.lean) → [GeneralLinearGroup/EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

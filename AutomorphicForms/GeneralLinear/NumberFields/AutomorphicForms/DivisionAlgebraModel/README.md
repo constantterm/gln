@@ -16,17 +16,49 @@ One exit from this directory is [CyclicAlgebraModel](CyclicAlgebraModel.lean), i
 
 [DivisionAlgebraModel/CyclicAlgebraModel](CyclicAlgebraModel.lean) → [SteinbergParameters/FromCyclicAlgebra](../SteinbergParameters/FromCyclicAlgebra.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclicAlgebraModel.lean](CyclicAlgebraModel.lean#L30) at line 30
+## Statement of `th_mul`
 
-~~~lean
-theorem s_model (k : Type) [Field k] [NumberField k] [ad : AdeleTopologyProperties k] (pr : St_primes k) (aw : St_away) (tp : St_top) (cj : EisensteinConjugacyClasses) (iw : IwahoriCosetRulesAllPlaces k…
-~~~
+In this directory, [DivisionAlgebraModel.RamifiedPlaces](RamifiedPlaces.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormOnDivisionAlgebra.lean](FormOnDivisionAlgebra.lean#L121) at line 121
+- $( x \thinspace y )$
 
-~~~lean
-theorem s_form (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : St_nu k → St_like k → St_form k := by
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace A \thinspace ( x \cdot y ) = \mathsf{th} \thinspace A \thinspace x \cdot \mathsf{th} \thinspace A \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma th_mul
+    (x y) :
+    th A (x * y) = th A x * th A y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelSteps"]
+    m1["RamifiedPlaces"]
+    m2["Lemmas"]
+    m3["NormaliserComponents"]
+    m4["CocompactRationalPoints"]
+    m5["EisensteinClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionAlgebraModel.ModelSteps](ModelSteps.lean) · [DivisionAlgebraModel.RamifiedPlaces](RamifiedPlaces.lean) · [SteinbergParameters.Lemmas](../SteinbergParameters/Lemmas.lean) · [IwahoriSubgroup.NormaliserComponents](../../PadicGroups/IwahoriSubgroup/NormaliserComponents.lean) · [DivisionAlgebraModel.CocompactRationalPoints](CocompactRationalPoints.lean) · [DivisionAlgebraModel.EisensteinClasses](EisensteinClasses.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergParameters | 7 | [DivisionAlgebraModel/CyclicAlgebraModel](CyclicAlgebraModel.lean) → [SteinbergParameters/FromCyclicAlgebra](../SteinbergParameters/FromCyclicAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

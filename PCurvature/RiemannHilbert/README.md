@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [RiemannHilbert/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `solvesAt`
 
-~~~lean
-theorem Tame.exists_conjugate (hS : S.Tame) (hI : S.Irred) (σ : ℂ ≃+* ℂ) : ∃ S' : Sys ℂ ι, S'.Tame ∧ S'.Irred ∧
-~~~
+In this directory, [RiemannHilbert.FuchsCriterion](FuchsCriterion.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SystemFromCocycle.lean](SystemFromCocycle.lean#L53) at line 53
+- $( h : S . \mathsf{Frames} \thinspace M \thinspace Y )$
 
-~~~lean
-theorem exists_system (h₀ : 0 ∉ P) (hM : IsRep e M) (he : 0 < e) : ∃ (S : Sys ℂ ι) (Q : Finset ℂ) (sub : P ⊆ Q) (Y : _) (k : ℕ), 0 ∉ Q ∧
-~~~
+- $( \mathsf{hz} : z \in i . \mathsf{set} )$
+
+The conclusion is
+
+$$
+S . q . \mathsf{eval} \thinspace z \ne 0 \land \mathsf{IsUnit} \thinspace ( Y \thinspace i \thinspace z ) \land S . \mathsf{SolvesAt} \thinspace ( Y \thinspace i ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solvesAt
+    (h : S.Frames M Y)
+    (hz : z ∈ i.set) :
+    S.q.eval z ≠ 0 ∧ IsUnit (Y i z) ∧ S.SolvesAt (Y i) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PuiseuxExpansion"]
+    m1["FuchsCriterion"]
+    m2["LogarithmicCover"]
+    m3["SystemFromCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannHilbert.PuiseuxExpansion](PuiseuxExpansion.lean) · [RiemannHilbert.FuchsCriterion](FuchsCriterion.lean) · [Cusps.LogarithmicCover](../Cusps/LogarithmicCover.lean) · [RiemannHilbert.SystemFromCocycle](SystemFromCocycle.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConjugateConnections | 1 | [RiemannHilbert/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

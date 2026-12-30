@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Varie
 
 [Global/Main](Main.lean) → [Varieties/Main](../../../Results/Clauses/LFunctions/Varieties/Main.lean) → [JointSatoTate/Main](../../../Results/Clauses/AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `gauge_left`
 
-~~~lean
-theorem arithmeticRepresentationsAreDeRham : ArithmeticRepresentationsAreDeRham :=
-~~~
+In this directory, [Global.MaximumPrincipleOneFrequency](MaximumPrincipleOneFrequency.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( g : \mathsf{Gauge} \thinspace K )$
 
-~~~lean
-def ArithmeticRepresentationsAreDeRham : Prop :=
-~~~
+- $( a \thinspace p \thinspace q : \mathsf{Pt} \thinspace K )$
+
+The conclusion is
+
+$$
+g . \mathsf{dist} \thinspace ( a \cdot p ) \thinspace ( a \cdot q ) = g . \mathsf{dist} \thinspace p \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauge_left
+    (g : Gauge K)
+    (a p q : Pt K) :
+    g.dist (a * p) (a * q) = g.dist p q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["MaximumPrinciple<br/>OneFrequency"]
+    m2["MaximumPrinciple"]
+    m3["ArtinMeasure"]
+    m4["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MaximumPrinciple.Main](../../../Reciprocity/FontaineMazur/Local/MaximumPrinciple/Main.lean) · [Global.MaximumPrincipleOneFrequency](MaximumPrincipleOneFrequency.lean) · [Global.MaximumPrinciple](MaximumPrinciple.lean) · [Global.ArtinMeasure](ArtinMeasure.lean) · [Transport.Comparison](../../../Reciprocity/FontaineMazur/Local/Transport/Comparison.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 3 | [Global/Main](Main.lean) → [WeightMonodromy/SmoothProjectiveVarieties](../../../Reciprocity/AllWeights/Assembly/WeightMonodromy/SmoothProjectiveVarieties.lean) |
 | Results | 3 | [Global/Main](Main.lean) → [WeightMonodromy/ArithmeticRepresentations](../../../Results/Clauses/GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [SerreNormality](SerreNormality.lean), imported 
 
 [Stalk/SerreNormality](SerreNormality.lean) → [RigidSpaces/Stalk](../Stalk.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SerreNormality.lean](SerreNormality.lean#L78) at line 78
+## Statement of `Cover.isCohenMacaulay_iff_of_cover`
 
-~~~lean
-theorem normal_of_flat [IsDomain A] [IsIntegrallyClosed A] [IsLocalRing B] : IsDomain B ∧ IsIntegrallyClosed B := by
-~~~
+In this directory, [Stalk.FlatLocalMaps](FlatLocalMaps.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L151) at line 151
+- $( h : \mathsf{Cover} \thinspace g )$
 
-~~~lean
-theorem isStalk [IsCNL S] {f : A →+* S} {r : S →+* K} (h : PEtale p f) (su : Function.Surjective r) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCM} \thinspace S \leftrightarrow \mathsf{IsCM} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cover.isCohenMacaulay_iff_of_cover
+    (h : Cover g) :
+    IsCM S ↔ IsCM B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tangent"]
+    m1["FlatLocalMaps"]
+    m2["Stalk"]
+    m3["Points"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RigidSpaces.Tangent](../Tangent.lean) · [Stalk.FlatLocalMaps](FlatLocalMaps.lean) · [RigidSpaces.Stalk](../Stalk.lean) · [FormalExpansion.Points](../../BaseChange/FormalExpansion/Points.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterSpaces | 3 | [Stalk/Basic](Basic.lean) → [CharacterSpaces/EtaleCoordinates](../../CharacterSpaces/EtaleCoordinates.lean) |
 | Stalk.lean | 3 | [Stalk/Existence](Existence.lean) → [RigidSpaces/Stalk](../Stalk.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

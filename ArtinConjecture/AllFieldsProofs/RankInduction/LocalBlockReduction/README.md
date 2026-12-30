@@ -16,17 +16,45 @@ One exit from this directory is [SquareZeroExtension](SquareZeroExtension.lean),
 
 [LocalBlockReduction/SquareZeroExtension](SquareZeroExtension.lean) → [BlockDiagonalSmooth/SquareZeroPassage](../BlockDiagonalSmooth/SquareZeroPassage.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareZeroExtension.lean](SquareZeroExtension.lean#L197) at line 197
+## Statement of `κ_eq_zero`
 
-~~~lean
-theorem extension_isCompleteNoetherianLocal [IsCNL A] [Nontrivial U] : IsCNL (SquareZeroExtensionRing u hl) := by
-~~~
+In this directory, [LocalBlockReduction.SquareZeroExtension](SquareZeroExtension.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L119) at line 119
+- $\lbrace z : \mathsf{PS} \thinspace n \thinspace A \rbrace$
 
-~~~lean
-theorem localBlock_of (h : b + 2 * D.b ≤ n) (hA : BlockDiagonalSmoothOverBlocks O D n b) (hB : BlockTriangularSmooth O D n b) : LocalBlock O D n b := fun Zt 𝔮 P => by
-~~~
+The conclusion is
+
+$$
+\kappa \thinspace u \thinspace \mathsf{hl} \thinspace z = 0 \leftrightarrow \varphi U \thinspace ( \pi \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem κ_eq_zero
+    {z : PS n A} :
+    κ u hl z = 0 ↔ φU (π z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TangentVectors"]
+    m1["SquareZeroExtension"]
+    m2["SmoothMaps"]
+    m3["SquareZeroPassage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlaggedLoci.TangentVectors](../../../AllFields/EveryField/RankInduction/FlaggedLoci/TangentVectors.lean) · [LocalBlockReduction.SquareZeroExtension](SquareZeroExtension.lean) · [RankInduction.SmoothMaps](../../../AllFields/EveryField/RankInduction/SmoothMaps.lean) · [BlockDiagonalSmooth.SquareZeroPassage](../BlockDiagonalSmooth/SquareZeroPassage.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BlockDiagonalSmooth | 2 | [LocalBlockReduction/SquareZeroExtension](SquareZeroExtension.lean) → [BlockDiagonalSmooth/SquareZeroPassage](../BlockDiagonalSmooth/SquareZeroPassage.lean) |
 | LocalBlockStatement | 1 | [LocalBlockReduction/Splitting](Splitting.lean) → [LocalBlockStatement/Statement](../LocalBlockStatement/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [TrivialValuationRing](TrivialValuationRing.lean
 
 [BackAndForth/TrivialValuationRing](TrivialValuationRing.lean) → [TowerReductionPlaces/ResidueFactorisation](../TowerReductionPlaces/ResidueFactorisation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialValuationRing.lean](TrivialValuationRing.lean#L6) at line 6
+## Statement of `mem_prin_iff_divEquiv_mem`
 
-~~~lean
-theorem top_of_comap {L E : Type} [Field L] [Field E] [Algebra L E] [Algebra.IsIntegral L E]
-~~~
+In this directory, [BackAndForth.PicardTorsion](PicardTorsion.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusTorsionTransport.lean](GenusTorsionTransport.lean#L50) at line 50
+- $( D : \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem card_pic0Tors_eq_of_algEquiv (e : X ≃ₐ[L] Y) (n : ℕ) :
-~~~
+The conclusion is
+
+$$
+D \in \mathsf{Prin} \thinspace K \thinspace F \leftrightarrow \mathsf{divEquiv} \thinspace \mathsf{eK} \thinspace \mathsf{eF} \thinspace h \thinspace D \in \mathsf{Prin} \thinspace K^{\prime} \thinspace F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prin_iff_divEquiv_mem
+    (D : HDiv K F) :
+    D ∈ Prin K F ↔ divEquiv eK eF h D ∈ Prin K' F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["PicardTorsion"]
+    m2["Places"]
+    m3["RiemannRochGenus"]
+    m4["GenusTorsionTransport"]
+    m5["InjectivityReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [BackAndForth.PicardTorsion](PicardTorsion.lean) · [FieldTransport.Places](../../FinitenessOfRationalPoints/FieldTransport/Places.lean) · [FieldTransport.RiemannRochGenus](../../FinitenessOfRationalPoints/FieldTransport/RiemannRochGenus.lean) · [BackAndForth.GenusTorsionTransport](GenusTorsionTransport.lean) · [PicardTorsionBound.InjectivityReduction](../../ClassFieldTheory/PicardTorsionBound/InjectivityReduction.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [BackAndForth/Main](Main.lean) → [ConstantExtension/BackAndForth](../../Curves/ConstantExtension/BackAndForth.lean) |
 | ClassFieldTheory | 1 | [BackAndForth/PicardTorsion](PicardTorsion.lean) → [PicardTorsionBound/InjectivityReduction](../../ClassFieldTheory/PicardTorsionBound/InjectivityReduction.lean) |
 | CofinalLayers | 1 | [BackAndForth/GenusTorsionTransport](GenusTorsionTransport.lean) → [CofinalLayers/Main](../CofinalLayers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

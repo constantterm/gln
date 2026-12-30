@@ -16,17 +16,49 @@ One exit from this directory is [KleimanUpper](KleimanUpper.lean), imported by [
 
 [DirectImage/KleimanUpper](KleimanUpper.lean) → [ModuleRanks/ThetaDivisibility](../ModuleRanks/ThetaDivisibility.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KleimanUpper.lean](KleimanUpper.lean#L123) at line 123
+## Statement of `move_single`
 
-~~~lean
-theorem upper [Fintype J] {Gen Rel : J → Gens R₂} {s : ℝ≥0} {ε} (gen : ∀ j, Gen j ⊆ all 𝒮) (rel : ∀ j, Rel j ⊆ all 𝒮) (deg : ∀ j, ∀ p ∈ Gen j, p.1.2 ≤ w)
-~~~
+In this directory, [DirectImage.SingleDegree](SingleDegree.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExteriorProduct.lean](ExteriorProduct.lean#L157) at line 157
+- $( J )$
 
-~~~lean
-theorem image_eq (g : 𝔾) (fa : 𝔞.Finite) (fb : 𝔟.Finite) (fc : 𝔠.Finite) (la : 𝔞 ⊆ 𝓢) (lb : 𝔟 ⊆ 𝓢) (lc : 𝔠 ⊆ 𝓢) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Close} \thinspace K \thinspace \delta \thinspace r \thinspace \lbrace \mathsf{move} \thinspace J \thinspace z \rbrace \thinspace \varnothing \leftrightarrow \mathsf{Close} \thinspace K \thinspace \delta \thinspace r \thinspace \lbrace z \rbrace \thinspace \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_single
+    (J) :
+    Close K δ r {move J z} ∅ ↔ Close K δ r {z} ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateInclusions"]
+    m1["SingleDegree"]
+    m2["LimitDimensions"]
+    m3["RankRings"]
+    m4["Mixed"]
+    m5["FinitePointDetermination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DirectImage.ApproximateInclusions](ApproximateInclusions.lean) · [DirectImage.SingleDegree](SingleDegree.lean) · [Variety.LimitDimensions](../../../AllRanks/Variety/LimitDimensions.lean) · [HallTheorem.RankRings](../../HallTheorem/RankRings.lean) · [DirectImage.Mixed](Mixed.lean) · [FixedSections.FinitePointDetermination](../ModuleRanks/FixedSections/FinitePointDetermination.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 4 | [DirectImage/Product](Product.lean) → [Towers/Square](../Towers/Square.lean) |
 | MainTheorem | 2 | [DirectImage/Product](Product.lean) → [Layers/RelativeRanks](../../MainTheorem/Diagonal/Layers/RelativeRanks.lean) |
 | StableIdeals | 2 | [DirectImage/Cokernel](Cokernel.lean) → [StableIdeals/Main](../StableIdeals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

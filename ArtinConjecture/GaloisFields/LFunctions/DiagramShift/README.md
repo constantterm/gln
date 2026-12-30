@@ -16,17 +16,45 @@ One exit from this directory is [ShiftedTermBound](ShiftedTermBound.lean), impor
 
 [DiagramShift/ShiftedTermBound](ShiftedTermBound.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShiftedTermBound.lean](ShiftedTermBound.lean#L98) at line 98
+## Statement of `exists_env_of_large_T`
 
-~~~lean
-theorem shiftedTermBound_holds : ArtinGalois.MeanValueTheory.InactivePieceThirdReduction := by
-~~~
+In this directory, [DiagramShift.CoupleDenominators](CoupleDenominators.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentShift.lean](ComponentShift.lean#L9) at line 9
+- $( h : W . \mathsf{Ax} \thinspace c )$
 
-~~~lean
-theorem componentShift_holds : ArtinGalois.MeanValueTheory.InactivePieceSecondReduction := fun hT hKc _ hL61a hL63 =>
-~~~
+The conclusion is
+
+$$
+\exists T_{0} , \forall i , T_{0} \le W . T \thinspace i \to \mathsf{Env} \thinspace W \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_env_of_large_T
+    (h : W.Ax c) :
+    ∃ T₀, ∀ i, T₀ ≤ W.T i → Env W c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SourceBound"]
+    m1["CoupleDenominators"]
+    m2["PairFactorBound"]
+    m3["ComponentEdges"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiagramShift.SourceBound](SourceBound.lean) · [DiagramShift.CoupleDenominators](CoupleDenominators.lean) · [DiagramShift.PairFactorBound](PairFactorBound.lean) · [DiagramShift.ComponentEdges](ComponentEdges.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HighRankBound | 2 | [DiagramShift/ComponentEdges](ComponentEdges.lean) → [HighRankBound/RemainingPowers](../HighRankBound/RemainingPowers.lean) |
 | LoneGroupShift | 2 | [DiagramShift/ShiftedTermBound](ShiftedTermBound.lean) → [LoneGroupShift/ShiftedTermBound](../LoneGroupShift/ShiftedTermBound.lean) |
 | WickPairings | 1 | [DiagramShift/ComponentEdges](ComponentEdges.lean) → [WickPairings/ContourData](../WickPairings/ContourData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

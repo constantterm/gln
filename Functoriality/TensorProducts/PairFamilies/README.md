@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/G
 
 [PairFamilies/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `sig_far`
 
-~~~lean
-theorem auxiliaryProperty₅ (hB : FamilyClosure) : PairFamilyClosureProperties := by
-~~~
+In this directory, [PairFamilies.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GodementStep.lean](GodementStep.lean#L62) at line 62
+- $( q \thinspace d : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
 
-~~~lean
-theorem differentiable_godementSection_param (hfh : ∀ g, Differentiable ℂ (f · g)) (hΦ : HasFullRankSupport Φ) (g : G 𝕜 (n + 1)) :
-~~~
+- $( q_{0} \thinspace d_{0} : \mathbb{R} )$
+
+- $( \mathsf{h0} : \forall a , d \thinspace a \lt d_{0} )$
+
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , \forall x : \mathbb{R} , T \lt x \to \forall a , q \thinspace a + x \cdot d \thinspace a - 1 \lt q_{0} + x \cdot d_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sig_far
+    (q d : Fin n → ℝ)
+    (q₀ d₀ : ℝ)
+    (h0 : ∀ a, d a < d₀) :
+    ∃ T : ℝ, ∀ x : ℝ, T < x → ∀ a, q a + x * d a - 1 < q₀ + x * d₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementStep"]
+    m1["PairFamilies.Main"]
+    m2["LocalReduction"]
+    m3["GlobalIntegral.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PairFamilies.GodementStep](GodementStep.lean) · [PairFamilies.Main](Main.lean) · [GlobalIntegral.LocalReduction](../GlobalIntegral/LocalReduction.lean) · [GlobalIntegral.Main](../GlobalIntegral/Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalIntegral | 1 | [PairFamilies/Main](Main.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

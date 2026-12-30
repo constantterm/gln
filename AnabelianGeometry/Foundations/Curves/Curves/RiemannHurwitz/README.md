@@ -16,17 +16,48 @@ One exit from this directory is [CyclicCoverGenus](CyclicCoverGenus.lean), impor
 
 [RiemannHurwitz/CyclicCoverGenus](CyclicCoverGenus.lean) → [Prym/SpecialiseKummer](../../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclicCoverGenus.lean](CyclicCoverGenus.lean#L12) at line 12
+## Statement of `neg_mul_le_mul_add_iff`
 
-~~~lean
-theorem hurwitz_cyclic_cover_of_riemannRoch : HurwitzCyclicCoverOfRiemannRoch := by
-~~~
+In this directory, [RiemannHurwitz.RiemannRochSpaces](RiemannRochSpaces.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L120) at line 120
+- $( e \thinspace A \thinspace B \thinspace C : \mathbb{Z} )$
 
-~~~lean
-theorem order_eq_mul_order_of_nonneg_iff {R : Type} [Field R] (o₁ o₂ : R → ℤ)
-~~~
+- $( \mathsf{he} : 0 \lt e )$
+
+The conclusion is
+
+$$
+- ( e \cdot A ) \le e \cdot ( C + B ) \leftrightarrow - ( A + B ) \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_mul_le_mul_add_iff
+    (e A B C : ℤ)
+    (he : 0 < e) :
+    -(e * A) ≤ e * (C + B) ↔ -(A + B) ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeDegree"]
+    m1["RiemannRochSpaces"]
+    m2["PlacesInExtensions"]
+    m3["CyclicCoverGenus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannHurwitz.LargeDegree](LargeDegree.lean) · [RiemannHurwitz.RiemannRochSpaces](RiemannRochSpaces.lean) · [RiemannHurwitz.PlacesInExtensions](PlacesInExtensions.lean) · [RiemannHurwitz.CyclicCoverGenus](CyclicCoverGenus.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 2 | [RiemannHurwitz/CyclicCoverGenus](CyclicCoverGenus.lean) → [Prym/SpecialiseKummer](../../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
 | DivisorNormalForm | 1 | [RiemannHurwitz/LargeDegree](LargeDegree.lean) → [DivisorNormalForm/Basic](../../DivisorNormalForm/Basic.lean) |
 | FundamentalGroups | 1 | [RiemannHurwitz/Orders](Orders.lean) → [TameAffineLine/OrderMultiplicative](../../../FundamentalGroups/TameAffineLine/OrderMultiplicative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

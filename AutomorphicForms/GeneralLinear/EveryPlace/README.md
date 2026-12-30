@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [EveryPlace/Statement](Statement.lean) → [HaarMeasure/Main](../../../Results/AllFields/HaarMeasure/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L20) at line 20
+## Statement of `blk_mul`
 
-~~~lean
-theorem blk_mul {i : ℕ} (x y : Blk n i → A) : blk x * blk y = 0 := by
-~~~
+In this directory, [EveryPlace.Statement](Statement.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L4275) at line 4275
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem s_GammaPoleCount_St_W2 : GeneralLinearForms.GammaPoleCount.St_W2 := GeneralLinearForms.Proofs₂.GammaPoleCount_ends.mainW weak_lift_induction_consequences_hold s_LiftsWithoutProducts_St_Thm s_Sel…
-~~~
+- $( x \thinspace y : \mathsf{Blk} \thinspace n \thinspace i \to A )$
+
+The conclusion is
+
+$$
+\mathsf{blk} \thinspace x \cdot \mathsf{blk} \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_mul
+    {i : ℕ}
+    (x y : Blk n i → A) :
+    blk x * blk y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EveryPlace.Statement"]
+    m1["Main"]
+    m2["CuspForms.Statement"]
+    m3["Statements.Statement"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[EveryPlace.Statement](Statement.lean) · [HaarMeasure.Main](../../../Results/AllFields/HaarMeasure/Main.lean) · [CuspForms.Statement](../../../Functoriality/SmallRank/Statements/CuspForms/Statement.lean) · [Statements.Statement](../../../Results/Clauses/AbelianVarieties/Statements/Statement.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 5 | [EveryPlace/Statement](Statement.lean) → [HaarMeasure/Main](../../../Results/AllFields/HaarMeasure/Main.lean) |
 | UnramifiedPlaces | 4 | [EveryPlace/Assembly](Assembly.lean) → [Mirabolic/Parseval](../../UnramifiedPlaces/Rigidity/Mirabolic/Parseval.lean) |
 | Reciprocity | 3 | [EveryPlace/SatakeParameterComparison](SatakeParameterComparison.lean) → [Compatibility/InterfaceLaws](../../../Reciprocity/LocalLanglands/Compatibility/InterfaceLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

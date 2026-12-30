@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LargeGenusSubgroups/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `hypothesesPassToLargeGenus_holds_atEveryPrime`
 
-~~~lean
-theorem hypothesesPassToLargeGenus_holds_atEveryPrime : HypothesesPassToLargeGenusAtEveryPrime p := by
-~~~
+In this directory, [LargeGenusSubgroups.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightBound.lean](WeightBound.lean#L84) at line 84
+Here $\mathbf{N1}$ denotes `HypothesesPassToLargeGenusAtEveryPrime`.
 
-~~~lean
-theorem uniformMultiplicitiesBoundWeights_holds_atEveryPrime : UniformMultiplicitiesBoundWeightsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hypothesesPassToLargeGenus_holds_atEveryPrime :
+    HypothesesPassToLargeGenusAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.LargeGenusSubgroups.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>WeightMultiplicities.LargeGenusSubgroups.Main"]
+    m2["FormMultiplier"]
+    m3["IntermediateStatements"]
+    m4["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LargeGenusSubgroups.Main](../../../../AbsoluteGrothendieckConjecture/WeightMultiplicities/LargeGenusSubgroups/Main.lean) · [LargeGenusSubgroups.Main](Main.lean) · [UniformWeights.FormMultiplier](../../ClosedSurfaceWeights/UniformWeights/FormMultiplier.lean) · [WeightMultiplicities.IntermediateStatements](../IntermediateStatements.lean) · [WeightMultiplicities.WeightZero](../WeightZero.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightZero.lean | 2 | [LargeGenusSubgroups/Main](Main.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

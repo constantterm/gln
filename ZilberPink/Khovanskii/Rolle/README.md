@@ -16,17 +16,46 @@ One exit from this directory is [Iteration](Iteration.lean), imported by [Zilber
 
 [Rolle/Iteration](Iteration.lean) → [Khovanskii/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Iteration.lean](Iteration.lean#L34) at line 34
+## Statement of `khovanskiiBound_of_bezout_of_rolleStep`
 
-~~~lean
-theorem khovanskiiBound_of_bezout_of_rolleStep : PfaffianCalculusFacts → BezoutBound → RolleStep → KhovanskiiPfaffianBound := by
-~~~
+In this directory, [Rolle.Iteration](Iteration.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Rolle.lean](Rolle.lean#L156) at line 156
+Here $\mathbf{N1}$ denotes `PfaffianCalculusFacts`, $\mathbf{N2}$ denotes `KhovanskiiPfaffianBound`.
 
-~~~lean
-theorem rolleStep_holds : PfaffianCalculusFacts → TransversalCurveExit → RolleStep := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathsf{BezoutBound} \to \mathsf{RolleStep} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem khovanskiiBound_of_bezout_of_rolleStep :
+    PfaffianCalculusFacts → BezoutBound → RolleStep → KhovanskiiPfaffianBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["Iteration"]
+    m2["Main"]
+    m3["ModularChains"]
+    m4["Chains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](../IndexedPointStatements.lean) · [Rolle.Iteration](Iteration.lean) · [Khovanskii.Main](../Main.lean) · [Khovanskii.ModularChains](../../ModularCurvesEffective/Khovanskii/ModularChains.lean) · [RegularZeros.Chains](../../SiegelEffective/RegularZeros/Chains.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Rolle/Iteration](Iteration.lean) → [Khovanskii/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

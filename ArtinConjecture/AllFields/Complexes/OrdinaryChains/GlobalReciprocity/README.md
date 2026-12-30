@@ -16,17 +16,47 @@ One exit from this directory is [Units](Units.lean), imported by [Complexes/Ordi
 
 [GlobalReciprocity/Units](Units.lean) → [OrdinaryChains/Stage](../Stage.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Units.lean](Units.lean#L110) at line 110
+## Statement of `exists_div_princ_mem_sUnits`
 
-~~~lean
-theorem units_st (h : S.HasSplitArtinAndInjectiveUnits) (j : ℕ) : ∀ᶠ m in NatHyperfilter, ∀ u : (F.StageField m)ˣ, princ u ∈ SU (S.st m) →
-~~~
+In this directory, [GlobalReciprocity.Units](Units.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFieldTheory.lean](ClassFieldTheory.lean#L267) at line 267
+- $( h : x \in \mathbf{N1} \thinspace T )$
 
-~~~lean
-theorem exists_rec {p : ℕ} [Fact p.Prime] {E : ImagQuad p} (F : Fld E) (m : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `PrincipalSupSUnits`.
+
+The conclusion is
+
+$$
+\exists a , x / \mathsf{princ} \thinspace a \in \mathsf{SU} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_div_princ_mem_sUnits
+    (h : x ∈ PrincipalSupSUnits T) :
+    ∃ a, x / princ a ∈ SU T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinSymbol"]
+    m1["Units"]
+    m2["Stage"]
+    m3["SelmerDeterminant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GlobalReciprocity.ArtinSymbol](ArtinSymbol.lean) · [GlobalReciprocity.Units](Units.lean) · [OrdinaryChains.Stage](../Stage.lean) · [KatzMeasure.SelmerDeterminant](../../ZetaOperator/KatzMeasure/SelmerDeterminant.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conjugation | 1 | [GlobalReciprocity/ArtinSymbol](ArtinSymbol.lean) → [Conjugation/LimitField](../Conjugation/LimitField.lean) |
 | PatchedComplexes | 1 | [GlobalReciprocity/ClassFieldTheory](ClassFieldTheory.lean) → [Units/PowerResidueSymbol](../../../PatchedComplexes/Units/PowerResidueSymbol.lean) |
 | Stage.lean | 1 | [GlobalReciprocity/Units](Units.lean) → [OrdinaryChains/Stage](../Stage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

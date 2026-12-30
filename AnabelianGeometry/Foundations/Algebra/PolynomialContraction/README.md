@@ -16,17 +16,48 @@ One exit from this directory is [CoefficientRing](CoefficientRing.lean), importe
 
 [PolynomialContraction/CoefficientRing](CoefficientRing.lean) → [PolynomialModel/LevelOne](../PolynomialModel/LevelOne.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientRing.lean](CoefficientRing.lean#L22) at line 22
+## Statement of `natDegree_le_two_and_coeff_zero_of_mem_spanXXSq`
 
-~~~lean
-theorem coefficientRingHypotheses_baseWittLevelRing (S : Src K) (hS : SrcAx p S) (om : TeichmullerMapData S.k p) :
-~~~
+In this directory, [PolynomialContraction.Defs](Defs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordNonzero.lean](WordNonzero.lean#L70) at line 70
+- $\lbrace x : R [ X ] \rbrace$
 
-~~~lean
-theorem exists_mem_spanXXSq_word_apply_ne_zero [Nontrivial R] (h : CoefficientRingHypotheses R q c)
-~~~
+- $( \mathsf{hx} : x \in \mathsf{SpanXXSq} \thinspace R )$
+
+The conclusion is
+
+$$
+x . \mathsf{natDegree} \le 2 \land x . \mathsf{coeff} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_le_two_and_coeff_zero_of_mem_spanXXSq
+    {x : R[X]}
+    (hx : x ∈ SpanXXSq R) :
+    x.natDegree ≤ 2 ∧ x.coeff 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowDegree"]
+    m1["Defs"]
+    m2["Identity"]
+    m3["TopLetterCube"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PolynomialContraction.LowDegree](LowDegree.lean) · [PolynomialContraction.Defs](Defs.lean) · [PolynomialContraction.Identity](Identity.lean) · [RankTwoStablePart.TopLetterCube](../RankTwoStablePart/TopLetterCube.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwoStablePart | 3 | [PolynomialContraction/Defs](Defs.lean) → [RankTwoStablePart/TopLetterCube](../RankTwoStablePart/TopLetterCube.lean) |
 | PolynomialModel | 1 | [PolynomialContraction/CoefficientRing](CoefficientRing.lean) → [PolynomialModel/LevelOne](../PolynomialModel/LevelOne.lean) |
 | WordCompression | 1 | [PolynomialContraction/CoefficientRing](CoefficientRing.lean) → [WordCompression/Annihilator](../WordCompression/Annihilator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,69 @@ One exit from this directory is [DensityAndComplements](DensityAndComplements.le
 
 [GenericIrreducibility/DensityAndComplements](DensityAndComplements.lean) → [Characters/ConvolutionOperators](../Characters/ConvolutionOperators.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DensityAndComplements.lean](DensityAndComplements.lean#L66) at line 66
+## Statement of `imag_dense`
 
-~~~lean
-theorem compl {K : Type} [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
-~~~
+In this directory, [GenericIrreducibility.Main](Main.lean#L246) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProductSchurLemma.lean](TensorProductSchurLemma.lean#L124) at line 124
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem HY_self_re_pos (y : 𝔣.Y) (hy : y ≠ 0) : 0 < (TensorInnerProduct₂ 𝔣 y y).re := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \sigma ]$
+
+- $\lbrace q : \mathbb{R} \rbrace$
+
+- $( \mathsf{hq} : 1 \lt q )$
+
+- $\lbrace G : ( \sigma \to \mathbb{C} ) \to \mathbb{C} \rbrace$
+
+- $( h : \mathbf{N1} . \mathsf{Laurent} \thinspace q \thinspace G )$
+
+- $( \mathsf{h0} : \forall z , ( \forall i , ( z \thinspace i ) . \mathsf{re} = 0 ) \to G \thinspace z = 0 )$
+
+Here $\mathbf{N1}$ denotes `LocalFactorsTheory`.
+
+The conclusion is
+
+$$
+G = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem imag_dense
+    {σ : Type}
+    [Fintype σ]
+    {q : ℝ}
+    (hq : 1 < q)
+    {G : (σ → ℂ) → ℂ}
+    (h : LocalFactorsTheory.Laurent q G)
+    (h0 : ∀ z, (∀ i, (z i).re = 0) → G z = 0) :
+    G = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleUnitary"]
+    m1["Main"]
+    m2["Spherical<br/>FunctionalEquation"]
+    m3["GeometricLemmaOnCover"]
+    m4["ReducedHypotheses"]
+    m5["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericIrreducibility.AdmissibleUnitary](AdmissibleUnitary.lean) · [GenericIrreducibility.Main](Main.lean) · [LocalZetaIntegrals.SphericalFunctionalEquation](../../LFunctions/LocalZetaIntegrals/SphericalFunctionalEquation.lean) · [IntertwiningOperators.GeometricLemmaOnCover](../IntertwiningOperators/GeometricLemmaOnCover.lean) · [SymplecticTransfer.ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) · [TemperedForms.LocalData](../../AutomorphicForms/TemperedForms/LocalData.lean)
 
 ## Files here
 
@@ -61,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GenericIrreducibility/Main](Main.lean) → [SymplecticTransfer/ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) |
 | Characters | 1 | [GenericIrreducibility/DensityAndComplements](DensityAndComplements.lean) → [Characters/ConvolutionOperators](../Characters/ConvolutionOperators.lean) |
 | Decompositions | 1 | [GenericIrreducibility/AdmissibleUnitary](AdmissibleUnitary.lean) → [Decompositions/GindikinKarpelevichPositivity](../Decompositions/GindikinKarpelevichPositivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

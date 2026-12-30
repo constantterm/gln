@@ -16,17 +16,50 @@ One exit from this directory is [SmallPoints](SmallPoints.lean), imported by [Po
 
 [LiouvilleInequality/SmallPoints](SmallPoints.lean) → [RandomPoints/Generic](../Generic.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallPoints.lean](SmallPoints.lean#L105) at line 105
+## Statement of `first`
 
-~~~lean
-theorem exists_small_le : ∃ C > 0, ∀ {ν : Weight (Far W)}, IsFarLaw ν → ∀ {α ι κ : Type} [Fintype α] [Finite ι] [Finite κ] {n} (i : α → Fin n) (m : α → Member)
-~~~
+In this directory, [LiouvilleInequality.Main](Main.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L71) at line 71
+- $\lbrace Y : \mathsf{Rules} \thinspace W \rbrace$
 
-~~~lean
-theorem second (s : SameMeans Y.toRules) (h : Symmetries R) (emb : ∀ᶠ F in typicalFar W, ∃ f, F.Embeds R f) :
-~~~
+- $( s : \mathsf{SameMeans} \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists C \gt 0 , \mathsf{Liouville} \thinspace Y \thinspace 0 \thinspace \mathsf{firstLeg} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem first
+    {Y : Rules W}
+    (s : SameMeans Y) :
+    ∃ C > 0, Liouville Y 0 firstLeg C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallPoints"]
+    m1["LiouvilleInequality.Main"]
+    m2["Defs"]
+    m3["Sequences"]
+    m4["Clusters.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiouvilleInequality.SmallPoints](SmallPoints.lean) · [LiouvilleInequality.Main](Main.lean) · [MirrorSymmetry.Defs](../MirrorSymmetry/Defs.lean) · [RandomPoints.Sequences](../Sequences.lean) · [Clusters.Main](../../../FatPointMass/Clusters/Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatPointMass | 1 | [LiouvilleInequality/Main](Main.lean) → [Clusters/Main](../../../FatPointMass/Clusters/Main.lean) |
 | Generic.lean | 1 | [LiouvilleInequality/SmallPoints](SmallPoints.lean) → [RandomPoints/Generic](../Generic.lean) |
 | Heights | 1 | [LiouvilleInequality/SmallPoints](SmallPoints.lean) → [Sizes/Points](../../../Heights/Sizes/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

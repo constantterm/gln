@@ -16,17 +16,49 @@ One exit from this directory is [Logarithm/WeightVectors](Logarithm/WeightVector
 
 [Logarithm/WeightVectors](Logarithm/WeightVectors.lean) → [NormBounds/IntegralEntries](../SenOperatorBound/NormBounds/IntegralEntries.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Logarithm/WeightVectors.lean](Logarithm/WeightVectors.lean#L48) at line 48
+## Statement of `mem_J1`
 
-~~~lean
-theorem log_fix_q (σ : padicInertiaSubgroup p) (a b : ℕ) : σ • ((a : ℂ_[p]) / (b : ℂ_[p])) = (a : ℂ_[p]) / (b : ℂ_[p]) := by
-~~~
+In this subtree, [DerivationWeights.Filtration](DerivationWeights/Filtration.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/LinearPartSubgroup.lean](Assembly/LinearPartSubgroup.lean#L162) at line 162
+- $\lbrace x : \mathsf{W0} \thinspace R \thinspace 3 \to K \rbrace$
 
-~~~lean
-theorem top_d0_of (hG0 : GenusZeroStatement p) (hDW : ConditionDOfWAtCusps p) : ConditionDGenusZero p :=
-~~~
+Here $\mathbf{N1}$ denotes `lengthFiltration`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace K \thinspace R \thinspace 1 \leftrightarrow x \thinspace \mathsf{emptyWord} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J1
+    {x : W0 R 3 → K} :
+    x ∈ lengthFiltration K R 1 ↔ x emptyWord = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusTruncation"]
+    m1["Filtration"]
+    m2["WeightVectors"]
+    m3["WeightPolynomial"]
+    m4["BilinearProductRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TruncatedSeries.MagnusTruncation](TruncatedSeries/MagnusTruncation.lean) · [DerivationWeights.Filtration](DerivationWeights/Filtration.lean) · [DerivationWeights.WeightVectors](DerivationWeights/WeightVectors.lean) · [DerivationWeights.WeightPolynomial](DerivationWeights/WeightPolynomial.lean) · [LeibnizRule.BilinearProductRule](LeibnizRule/BilinearProductRule.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 10 | [Sections/Centralizer](Sections/Centralizer.lean) → [TwistedJets/Main](../UniformWeights/TwistedJets/Main.lean) |
 | IwasawaAlgebraModules | 9 | [CuspSections/GaugeStatement](GaugeStatement.lean) → [IwasawaAlgebraModules/Statement](../IwasawaAlgebraModules/Statement.lean) |
 | SenOperatorOnFunctions | 8 | [Assembly/LinearPartSubgroup](Assembly/LinearPartSubgroup.lean) → [NormBounds/MagnusHomomorphismBound](../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

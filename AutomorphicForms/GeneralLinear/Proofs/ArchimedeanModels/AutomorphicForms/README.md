@@ -16,17 +16,49 @@ One exit from this directory is [CuspFormConvolution/CentralActionAtInfinity](Cu
 
 [CuspFormConvolution/CentralActionAtInfinity](CuspFormConvolution/CentralActionAtInfinity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspFormConvolution/CentralActionAtInfinity.lean](CuspFormConvolution/CentralActionAtInfinity.lean#L6) at line 6
+## Statement of `conj_innerProduct`
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_cusp → GeneralLinearForms.AdelicAnalysis.St_cmp → GeneralLinearForms.SmoothVectors₃.LevelEigenspaceClosed → GeneralLinearForms.ArchimedeanModels.Least…
-~~~
+In this subtree, [OrthogonalComplement.InnerProductFunctional](OrthogonalComplement/InnerProductFunctional.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormConvolution/CentralCharacter.lean](CuspFormConvolution/CentralCharacter.lean#L10) at line 10
+- $( a \thinspace b : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{ip} \thinspace ( a : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace b ) = \mathsf{ip} \thinspace ( b : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_innerProduct
+    (a b : AdelicBoundedContinuous k n) :
+    conj (ip (a : G k n → ℂ) b) = ip (b : G k n → ℂ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicKernels"]
+    m1["InnerProductFunctional"]
+    m2["TransferContinuousOrbit"]
+    m3["CoefficientContinuity"]
+    m4["ConjugateLinearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArchimedeanModels.AdelicKernels](../../../ArchimedeanModels/AdelicKernels.lean) · [OrthogonalComplement.InnerProductFunctional](OrthogonalComplement/InnerProductFunctional.lean) · [FunctionalEquationKernels.TransferContinuousOrbit](../LFunctions/FunctionalEquationKernels/TransferContinuousOrbit.lean) · [OnePlaceZetaIntegrals.CoefficientContinuity](../LFunctions/OnePlaceZetaIntegrals/CoefficientContinuity.lean) · [InducedPairing.ConjugateLinearity](../RealGroups/InducedPairing/ConjugateLinearity.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysi
 | LFunctions | 3 | [CuspFormConvolution/InnerProduct](CuspFormConvolution/InnerProduct.lean) → [FunctionalEquationKernels/TransferPart02](../LFunctions/FunctionalEquationKernels/TransferPart02.lean) |
 | RepresentationTheory | 2 | [CuspFormConvolution/InnerProduct](CuspFormConvolution/InnerProduct.lean) → [SchurLemma/ConvolutionOrthogonality](../RepresentationTheory/SchurLemma/ConvolutionOrthogonality.lean) |
 | RealGroups | 1 | [OrthogonalComplement/InnerProductFunctional](OrthogonalComplement/InnerProductFunctional.lean) → [InducedPairing/ConjugateLinearity](../RealGroups/InducedPairing/ConjugateLinearity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

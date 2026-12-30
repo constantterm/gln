@@ -16,17 +16,53 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Li
 
 [WhittakerCoefficients/Injectivity](Injectivity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L5) at line 5
+## Statement of `unitriangularGL_val₂`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.TensorDecompositionPieces.whittakerCoefficientInjective₂_holds : ArtinGalois.AutomorphicHeckeAnalysis.TensorDecompositionPieces.WhittakerCoefficientInjective…
-~~~
+In this directory, [WhittakerCoefficients.RationalInvariance](RationalInvariance.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightAverage.lean](RightAverage.lean#L14) at line 14
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.nRightAvg_holds : ArtinGalois.AutomorphicHeckeAnalysis.CompactMirabolicSubgroup.NRightAvg := by
-~~~
+- $( \mathsf{hM} : M . \mathbf{N1} \thinspace \mathsf{id} )$
+
+- $( \mathsf{hd} : \forall i , M \thinspace i \thinspace i = 1 )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+( \mathsf{unU} \thinspace M \thinspace \mathsf{hM} \thinspace \mathsf{hd} ) . \mathsf{val} = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangularGL_val₂
+    (M : Matrix (Fin n) (Fin n) K)
+    (hM : M.BlockTriangular id)
+    (hd : ∀ i, M i i = 1) :
+    (unU M hM hd).val = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearStep"]
+    m1["RationalInvariance"]
+    m2["RightInvariantIntegral"]
+    m3["InductionStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerCoefficients.ShearStep](ShearStep.lean) · [WhittakerCoefficients.RationalInvariance](RationalInvariance.lean) · [WhittakerCoefficients.RightInvariantIntegral](RightInvariantIntegral.lean) · [WhittakerCoefficients.InductionStep](InductionStep.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [WhittakerCoefficients/Injectivity](Injectivity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | Adeles | 1 | [WhittakerCoefficients/LeftEquivariance](LeftEquivariance.lean) → [MatrixComponents/LocalInclusion](../../Adeles/MatrixComponents/LocalInclusion.lean) |
 | LocalComponents | 1 | [WhittakerCoefficients/ColumnIntegralsVanish](ColumnIntegralsVanish.lean) → [LocalComponents/LocalReplacement](../LocalComponents/LocalReplacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

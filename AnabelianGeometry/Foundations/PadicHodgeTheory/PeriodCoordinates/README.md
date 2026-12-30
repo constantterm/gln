@@ -16,17 +16,48 @@ One exit from this directory is [LogarithmVanishing](LogarithmVanishing.lean), i
 
 [PeriodCoordinates/LogarithmVanishing](LogarithmVanishing.lean) → [SectionThree/Part01](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part01.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmVanishing.lean](LogarithmVanishing.lean#L18) at line 18
+## Statement of `polarCombination_zero`
 
-~~~lean
-theorem polarSecondDifference_log_one_add_eq_zero (hKz : PeriodRangeStatement) (hN1 : N1) (hN2 : N2) (hN3 : N3) (hL3 : L3) (hW1 : W1) (hDiv : PadicSections.V.Pic0DivisibleCharZeroOrAlgOverFinite)
-~~~
+In this directory, [PeriodCoordinates.PolarCombination](PolarCombination.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisCommutation.lean](GaloisCommutation.lean#L19) at line 19
+Here $\mathbf{N1}$ denotes `PolarCombination`.
 
-~~~lean
-theorem commutes_galois_action_on_system (hN1 : N1) (hN2 : N2) (S : Sv P r) (X : ModelInDiscsAtInfinity M τ S.C) (ζ : S.K ≃+* S.K) (s : Module.End ℚ_[l] S.Z)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace \zeta \thinspace p \thinspace c \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polarCombination_zero :
+    PolarCombination S ζ p c 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PolarCombination"]
+    m2["CoefficientSubring"]
+    m3["Expansions"]
+    m4["UnitLogarithm"]
+    m5["Monomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodCoordinates.Statement](Statement.lean) · [PeriodCoordinates.PolarCombination](PolarCombination.lean) · [LaurentSeries.CoefficientSubring](../../RigidGeometry/LaurentSeries/CoefficientSubring.lean) · [LegendreLift.Expansions](../../EllipticCurves/LegendreLift/Expansions.lean) · [PeriodCoordinates.UnitLogarithm](UnitLogarithm.lean) · [PeriodCoordinates.Monomials](Monomials.lean)
 
 ## Files here
 
@@ -80,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 7 | [PeriodCoordinates/LogarithmVanishing](LogarithmVanishing.lean) → [SectionThree/Part01](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part01.lean) |
 | Assembly | 1 | [PeriodCoordinates/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

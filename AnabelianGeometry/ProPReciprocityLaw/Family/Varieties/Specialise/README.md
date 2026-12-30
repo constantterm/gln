@@ -16,17 +16,49 @@ One exit from this directory is [Taylor](Taylor.lean), imported by [Family/Varie
 
 [Specialise/Taylor](Taylor.lean) → [Varieties/Specialise](../Specialise.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Taylor.lean](Taylor.lean#L138) at line 138
+## Statement of `AreFormulas.exists_hom`
 
-~~~lean
-theorem AreFormulas.map {o e} {a : Mat R g} {D : Mx g R} {H : Φ.ι → MvPolynomial Φ.ι R}
-~~~
+In this directory, [Specialise.Formulas](Formulas.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torsion.lean](Torsion.lean#L81) at line 81
+- $( h : \mathsf{AreFormulas} \thinspace \Phi \thinspace z \thinspace o \thinspace e \thinspace a \thinspace D \thinspace H \thinspace N )$
 
-~~~lean
-theorem AreFormulas.tate (hS : LevelRing.Std Φ Z c) (h₀ : ∀ b m, ∃ i, t (Φ.Y (l ^ b) m i) ≠ 0)
-~~~
+The conclusion is
+
+$$
+\exists \varphi : \mathsf{Mx} \thinspace g \thinspace \mathbb{Z} , \Phi . P \thinspace z \cdot \mathsf{cm} \thinspace \varphi = a \cdot \Phi . P \thinspace z \land \mathsf{LevelRing} . \mathsf{dRm} \thinspace \Phi \thinspace z \thinspace \varphi = D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AreFormulas.exists_hom
+    (h : AreFormulas Φ z o e a D H N) :
+    ∃ φ : Mx g ℤ, Φ.P z * cm φ = a * Φ.P z ∧ LevelRing.dRm Φ z φ = D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondOrderJets"]
+    m1["Formulas"]
+    m2["RingsAndSystems"]
+    m3["Theta"]
+    m4["Taylor"]
+    m5["Torsion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Isogenies.SecondOrderJets](../../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Isogenies/SecondOrderJets.lean) · [Specialise.Formulas](Formulas.lean) · [Assembly.RingsAndSystems](../../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Assembly/RingsAndSystems.lean) · [Endomorphisms.Theta](../../../Comparison/Endomorphisms/Theta.lean) · [Specialise.Taylor](Taylor.lean) · [Specialise.Torsion](Torsion.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Specialise.lean | 2 | [Specialise/Taylor](Taylor.lean) → [Varieties/Specialise](../Specialise.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

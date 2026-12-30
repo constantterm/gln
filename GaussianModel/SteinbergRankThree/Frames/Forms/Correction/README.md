@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/Forms/Mai
 
 [Correction/Main](Main.lean) → [Forms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `le_core`
 
-~~~lean
-theorem corrects : v.Corrects where
-~~~
+In this directory, [Correction.NarrowSections](NarrowSections.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvertibleForm.lean](InvertibleForm.lean#L103) at line 103
+- $( y : k \thinspace Y )$
 
-~~~lean
-theorem exists_letter : ∃ S' V E F, c.Fills S' 1 (5 / t) V N A F ∧ On S' E ∧ exc E A ≤ 2 * exc (f.image L') A ∧
-~~~
+- $( l : Y \le Z )$
+
+The conclusion is
+
+$$
+Y \le \mathsf{core} \thinspace k \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_core
+    (y : k Y)
+    (l : Y ≤ Z) :
+    Y ≤ core k Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["NarrowSections"]
+    m2["Defs"]
+    m3["FormPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Correction.Basic](Basic.lean) · [Correction.NarrowSections](NarrowSections.lean) · [Forms.Defs](../Defs.lean) · [Correction.FormPowers](FormPowers.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [Correction/InvertibleForm](InvertibleForm.lean) → [ScalarSections/Inclusions](../../../../SteinbergForms/Frames/ScalarSections/Inclusions.lean) |
 | Main.lean | 1 | [Correction/Main](Main.lean) → [Forms/Main](../Main.lean) |
 | ThickPoints | 1 | [Correction/Basic](Basic.lean) → [Isolation/CoarseEquations](../../ThickPoints/Isolation/CoarseEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

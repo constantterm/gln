@@ -16,17 +16,52 @@ One exit from this directory is [Data](Data.lean), imported by [Curves/Frobenius
 
 [JacobianConstruction/Data](Data.lean) → [FrobeniusTwist/TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Data.lean](Data.lean#L103) at line 103
+## Statement of `mem_Λ`
 
-~~~lean
-theorem divisorClassField_eq_underlyingDivisor (D : Dat C) (X : (mkT D).M) : (mkT D).fl X = C.fl (vv D X) := rfl
-~~~
+In this directory, [JacobianConstruction.Data](Data.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( D : \mathsf{Dat} \thinspace C )$
 
-~~~lean
-theorem jacOf_of : JacOf :=
-~~~
+- $( X : ( \mathsf{mkT} \thinspace D ) . M )$
+
+The conclusion is
+
+$$
+X \in ( \mathsf{mkT} \thinspace D ) . \Lambda \leftrightarrow \mathsf{vv} \thinspace D \thinspace X \in B . \mathsf{Prin} \thinspace \Omega \thinspace C . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Λ
+    (D : Dat C)
+    (X : (mkT D).M) :
+    X ∈ (mkT D).Λ ↔ vv D X ∈ B.Prin Ω C.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalDegreeZero"]
+    m1["Data"]
+    m2["PlacesDegreeOne"]
+    m3["PlaceDivisors"]
+    m4["ThetaParity"]
+    m5["TwistedModel02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRoch.PrincipalDegreeZero](../../Curves/Curves/RiemannRoch/PrincipalDegreeZero.lean) · [JacobianConstruction.Data](Data.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [CurveWithForm.PlaceDivisors](../../Curves/CurveWithForm/PlaceDivisors.lean) · [JacobianConstruction.ThetaParity](ThetaParity.lean) · [FrobeniusTwist.TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 6 | [JacobianConstruction/Data](Data.lean) → [FrobeniusTwist/TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean) |
 | Assembly | 2 | [JacobianConstruction/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

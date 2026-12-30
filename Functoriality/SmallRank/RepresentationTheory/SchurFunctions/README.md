@@ -16,17 +16,47 @@ One exit from this directory is [DualityAndBounds](DualityAndBounds.lean), impor
 
 [SchurFunctions/DualityAndBounds](DualityAndBounds.lean) → [SphericalRepresentations/ShintaniFormula](../../HeckeAlgebras/SphericalRepresentations/ShintaniFormula.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualityAndBounds.lean](DualityAndBounds.lean#L162) at line 162
+## Statement of `UU_monic_and_natDegree`
 
-~~~lean
-theorem inSchurBd (n : ℕ) : InSchurBd n := by
-~~~
+In this directory, [SchurFunctions.SymplecticDenominatorFormula](SymplecticDenominatorFormula.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HoweDuality.lean](HoweDuality.lean#L141) at line 141
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem inHowe (n : ℕ) : InHowe n := by
-~~~
+Here $\mathbf{N1}$ denotes `ChebyshevMonicU`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace j ) . \mathsf{Monic} \land ( \mathbf{N1} \thinspace j ) . \mathsf{natDegree} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem UU_monic_and_natDegree
+    (j : ℕ) :
+    (ChebyshevMonicU j).Monic ∧ (ChebyshevMonicU j).natDegree = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualityAndBounds"]
+    m1["Symplectic<br/>DenominatorFormula"]
+    m2["HoweDuality"]
+    m3["UnramifiedUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SchurFunctions.DualityAndBounds](DualityAndBounds.lean) · [SchurFunctions.SymplecticDenominatorFormula](SymplecticDenominatorFormula.lean) · [SchurFunctions.HoweDuality](HoweDuality.lean) · [UnitaryUnfolding.UnramifiedUniqueness](../../LFunctions/UnitaryUnfolding/UnramifiedUniqueness.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [SchurFunctions/DualityAndBounds](DualityAndBounds.lean) → [SymplecticTransfer/ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) |
 | ClassicalGroupCharacters | 2 | [SchurFunctions/HoweDuality](HoweDuality.lean) → [ClassicalGroupCharacters/SymplecticCauchyIdentity](../ClassicalGroupCharacters/SymplecticCauchyIdentity.lean) |
 | PadicGroups | 2 | [SchurFunctions/JacobiTrudi](JacobiTrudi.lean) → [CasselmanShalika/Main02](../../PadicGroups/CasselmanShalika/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

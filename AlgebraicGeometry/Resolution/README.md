@@ -16,17 +16,49 @@ One exit from this directory is [Charts/BlowupSmoothness](Charts/BlowupSmoothnes
 
 [Charts/BlowupSmoothness](Charts/BlowupSmoothness.lean) → [ProperCorrespondences/HironakaChowLemma](../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Charts/BlowupSmoothness.lean](Charts/BlowupSmoothness.lean#L93) at line 93
+## Statement of `enat_eq_top_or_exists_natCast`
 
-~~~lean
-theorem smooth_comp_of_isBlowup_nil [Smooth p]
-~~~
+In this subtree, [Derivations.SheafOrderDrop](Derivations/SheafOrderDrop.lean#L350) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Principalization/MarkedOrderReduction/PullbackCompare.lean](Principalization/MarkedOrderReduction/PullbackCompare.lean#L1262) at line 1262
+- $( a : \mathbb{N} \infty )$
 
-~~~lean
-theorem isPullbackSeq_concat_marked_two {k k' : Type u} [Field k] [Field k']
-~~~
+The conclusion is
+
+$$
+a = \top \lor \exists n : \mathbb{N} , a = ( n : \mathbb{N} \infty )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem enat_eq_top_or_exists_natCast
+    (a : ℕ∞) :
+    a = ⊤ ∨ ∃ n : ℕ, a = (n : ℕ∞)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeIdealSheaf"]
+    m1["SheafOrderDrop"]
+    m2["IdealOrder"]
+    m3["IdealSheafOrder"]
+    m4["OrderComap"]
+    m5["SmoothCenterChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Derivations.DerivativeIdealSheaf](Derivations/DerivativeIdealSheaf.lean) · [Derivations.SheafOrderDrop](Derivations/SheafOrderDrop.lean) · [Derivations.IdealOrder](Derivations/IdealOrder.lean) · [Derivations.IdealSheafOrder](Derivations/IdealSheafOrder.lean) · [Derivations.OrderComap](Derivations/OrderComap.lean) · [Coordinates.SmoothCenterChart](Coordinates/SmoothCenterChart.lean)
 
 ## Subdirectories
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 14 | [Charts/BlowupSmoothness](Charts/BlowupSmoothness.lean) → [ProperCorrespondences/HironakaChowLemma](../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

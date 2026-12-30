@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [BellInequality/C
 
 [Sections/Main](Main.lean) → [Comparison/Main](../../BellInequality/Comparison/Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `fin_up`
 
-~~~lean
-theorem Stages.IsFlat.nonempty_sections (flat : W.IsFlat 𝒰 B) (sw : c.C.HasSwaps) (g : Λ.Gives F) (x : U) (N : Submodule ℝ c.spectrum.N) [IsProbeSpace N] :
-~~~
+In this directory, [Sections.ForgettingPart](ForgettingPart.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L47) at line 47
+- $( t : G . \mathsf{Fin} \thinspace p \thinspace T )$
 
-~~~lean
-theorem tendsto_fst : Tendsto Prod.fst (τ.ultra 𝒰 : Filter (τ.Index I)) 𝒰 :=
-~~~
+The conclusion is
+
+$$
+G . \mathsf{Fin} \thinspace p \thinspace ( Q . \mathsf{up} \thinspace X ) \leftrightarrow G^{\prime} . \mathsf{Fin} \thinspace p \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_up
+    (t : G.Fin p T) :
+    G.Fin p (Q.up X) ↔ G'.Fin p X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ForgettingPart"]
+    m2["Matrix"]
+    m3["EqualDegreeParts"]
+    m4["QuotientOnPart"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FlatSheaf.Basic](../Basic.lean) · [Sections.ForgettingPart](ForgettingPart.lean) · [Scalars.Matrix](../../../Scalars/Matrix.lean) · [Sections.EqualDegreeParts](EqualDegreeParts.lean) · [Sections.QuotientOnPart](QuotientOnPart.lean)
 
 ## Subdirectories
 
@@ -103,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BellInequality | 9 | [Sections/Main](Main.lean) → [Comparison/Main](../../BellInequality/Comparison/Main.lean) |
 | Main.lean | 1 | [Sections/Main](Main.lean) → [FlatSheaf/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

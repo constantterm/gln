@@ -16,17 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [TopForms/Statement](Statement.lean) → [ProperCorrespondences/HironakaChowLemma](../../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L516) at line 516
+## Statement of `UJ_le_U_of_mem`
 
-~~~lean
-theorem denseRange_baseChange_of_smooth {R Ω : Type} [CommRing R] [IsDomain R] [Field Ω] {X Y : SmallScheme₃} (f : X ⟶ Sp R) [Smooth f]
-~~~
+In this directory, [TopForms.Statement](Statement.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmicDerivations.lean](LogarithmicDerivations.lean#L824) at line 824
+- $\lbrace J : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace ( r + 1 ) ) \rbrace$
 
-~~~lean
-theorem topAll : RingFormOfFiniteMap ∧ ChartRingFunctoriality ∧ ExistsChartedCover ∧ ProjectiveNoetherNormalization ∧ TopFormFunctionalIntegral ∧ SmoothProjectiveBaseChange ∧ NormalDomainExtension ∧ Nor…
-~~~
+- $\lbrace j \rbrace$
+
+- $( h : j \in J )$
+
+Here $\mathbf{N1}$ denotes `ChartIntersection`.
+
+The conclusion is
+
+$$
+P . \mathbf{N1} \thinspace J \le P . U \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem UJ_le_U_of_mem
+    {J : Finset (Fin (r + 1))}
+    {j}
+    (h : j ∈ J) :
+    P.ChartIntersection J ≤ P.U j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Statement"]
+    m2["ChartAlgHom"]
+    m3["ChartPointsAgree"]
+    m4["EtaleCharts"]
+    m5["HironakaChowLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveSpace.BaseChange](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpace/BaseChange.lean) · [TopForms.Statement](Statement.lean) · [ProjectiveSpace.ChartAlgHom](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpace/ChartAlgHom.lean) · [ProjectiveSpace.ChartPointsAgree](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpace/ChartPointsAgree.lean) · [TopForms.EtaleCharts](EtaleCharts.lean) · [ProperCorrespondences.HironakaChowLemma](../../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 1 | [TopForms/Statement](Statement.lean) → [Correspondences/ResidueFieldsFiniteFibres](../Correspondences/ResidueFieldsFiniteFibres.lean) |
 | EtaleCohomology | 1 | [TopForms/LogarithmicDerivations](LogarithmicDerivations.lean) → [SheavesToFunctors/FreeSheaves](../../EtaleCohomology/SheavesToFunctors/FreeSheaves.lean) |
 | ModuliSpaces | 1 | [TopForms/EtaleCharts](EtaleCharts.lean) → [ComplexUniformisation/CMPointFrame](../../ModuliSpaces/ComplexUniformisation/CMPointFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

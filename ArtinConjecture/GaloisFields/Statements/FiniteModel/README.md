@@ -16,17 +16,49 @@ One exit from this directory is [Shapiro](Shapiro.lean), imported by [Families/N
 
 [FiniteModel/Shapiro](Shapiro.lean) → [NaturalModel/CoefficientNaturality](../../Families/NaturalModel/CoefficientNaturality.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shapiro.lean](Shapiro.lean#L9) at line 9
+## Statement of `exists_rkS_eq_zero_of_lt`
 
-~~~lean
-def PiCochainComplex {R : Type} [CommRing R] {r : ℕ} (K : Fin r → CochainComplex (ModuleCat R) ℕ) :
-~~~
+In a related module on the import path, [NaturalModel.ProductHomotopies](../../Families/NaturalModel/ProductHomotopies.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeResolution.lean](FreeResolution.lean#L9) at line 9
+- $( h : \forall i , \exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rk} \thinspace i \thinspace k = 0 )$
 
-~~~lean
-def matRep {Γ A R : Type} [Group Γ] [CommRing A] [CommRing R] {d : ℕ} (ρA : Γ →* Matrix (Fin d) (Fin d) A)
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rkS} \thinspace \mathsf{rk} \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rkS_eq_zero_of_lt
+    (h : ∀ i, ∃ m0, ∀ k, m0 < k → rk i k = 0) :
+    ∃ m0, ∀ k, m0 < k → rkS rk k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["ProductHomotopies"]
+    m2["FreeResolution"]
+    m3["CoefficientChange"]
+    m4["CoefficientNaturality"]
+    m5["ProductChainMaps"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FiniteModel.Shapiro](Shapiro.lean) · [NaturalModel.ProductHomotopies](../../Families/NaturalModel/ProductHomotopies.lean) · [FiniteModel.FreeResolution](FreeResolution.lean) · [FiniteModel.CoefficientChange](CoefficientChange.lean) · [NaturalModel.CoefficientNaturality](../../Families/NaturalModel/CoefficientNaturality.lean) · [NaturalModel.ProductChainMaps](../../Families/NaturalModel/ProductChainMaps.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyComparison | 6 | [FiniteModel/FibreComparison](FibreComparison.lean) → [CohomologyComparison/HeckeOperators](../CohomologyComparison/HeckeOperators.lean) |
 | FamilyHypotheses | 3 | [FiniteModel/LimitIsomorphism](LimitIsomorphism.lean) → [FamilyHypotheses/LevelZeroComparison](../FamilyHypotheses/LevelZeroComparison.lean) |
 | LocalModels | 2 | [FiniteModel/LevelInclusion](LevelInclusion.lean) → [LocalModels/MatrixModels](../LocalModels/MatrixModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

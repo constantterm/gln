@@ -16,17 +16,53 @@ One exit from this directory is [ConjugateValuationRings](ConjugateValuationRing
 
 [KummerExtensions/ConjugateValuationRings](ConjugateValuationRings.lean) → [KummerTheory/InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateValuationRings.lean](ConjugateValuationRings.lean#L166) at line 166
+## Statement of `valuation_lt_one_iff_inv_not_mem₃`
 
-~~~lean
-theorem valuationSubring_conj_of_isGalois [IsGalois L M] (O O' : ValuationSubring M)
-~~~
+In this directory, [KummerExtensions.ConjugateValuationRings](ConjugateValuationRings.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateValue.lean](ConjugateValue.lean#L47) at line 47
+- $( V : \mathbf{N1} \thinspace M )$
 
-~~~lean
-theorem valuation_conj_eq_on_adjoin {O : ValuationSubring (RatFuncAlgClosure p)} {a : Option (Qb p)} (hO : IsPlaceOverPoint₃ p O a) {r : RatFuncAlgClosure p}
-~~~
+- $\lbrace x : M \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₃
+    (V : ValuationSubring M)
+    {x : M}
+    (hx : x ≠ 0) :
+    V.valuation x < 1 ↔ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateValuationRings"]
+    m1["UnramifiedOrder"]
+    m2["InertiaImages"]
+    m3["DecompositionImage"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[KummerExtensions.ConjugateValuationRings](ConjugateValuationRings.lean) · [KummerExtensions.UnramifiedOrder](UnramifiedOrder.lean) · [KummerTheory.InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) · [PlaceStabilisers.DecompositionImage](../../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedLineExtensions | 3 | [KummerExtensions/ConjugateValuationRings](ConjugateValuationRings.lean) → [LineQuotient/InertiaClosure](../../MarkedLineExtensions/LineQuotient/InertiaClosure.lean) |
 | ProPCurveGroup | 3 | [KummerExtensions/ConjugateValuationRings](ConjugateValuationRings.lean) → [KummerTheory/InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) |
 | ProfiniteSurfaceGroup | 3 | [KummerExtensions/ConjugateValuationRings](ConjugateValuationRings.lean) → [CompactGroupGalois/ValuationSubringExtension](../../ProfiniteSurfaceGroup/CompactGroupGalois/ValuationSubringExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

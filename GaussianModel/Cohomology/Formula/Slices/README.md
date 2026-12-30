@@ -16,17 +16,45 @@ One exit from this directory is [HomomorphismMatrices](HomomorphismMatrices.lean
 
 [Slices/HomomorphismMatrices](HomomorphismMatrices.lean) → [Formula/Main](../Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismMatrices.lean](HomomorphismMatrices.lean#L145) at line 145
+## Statement of `theta_anti`
 
-~~~lean
-theorem exists_extend_copies [Countable ι] {γ : ι → Laurent.Sym} (apart : Pairwise fun i j => Disjoint (γ i '' T) (γ j '' T)) (sub : T ⊆ D) (cD : D.Countable)
-~~~
+In this directory, [Slices.SlopeBounds](SlopeBounds.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameCone.lean](TameCone.lean#L50) at line 50
+- $( l : s \le t )$
 
-~~~lean
-theorem exists_tame [Finite κ] (h : IsReps F S z x y) {w : R → ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{theta} \thinspace x \thinspace y \thinspace t \thinspace A \thinspace C \le \mathsf{theta} \thinspace x \thinspace y \thinspace s \thinspace A \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theta_anti
+    (l : s ≤ t) :
+    theta x y t A C ≤ theta x y s A C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mean"]
+    m1["SlopeBounds"]
+    m2["Basic"]
+    m3["Maximisers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Slices.Mean](Mean.lean) · [Slices.SlopeBounds](SlopeBounds.lean) · [Formula.Basic](../Basic.lean) · [Slices.Maximisers](Maximisers.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Slices/HomomorphismMatrices](HomomorphismMatrices.lean) → [Formula/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

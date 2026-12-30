@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Curves/Frobe
 
 [MorphismMultiples/Lemmas](Lemmas.lean) → [FrobeniusTwist/TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L21) at line 21
+## Statement of `fstOfGenericIsGeneric_of`
 
-~~~lean
-theorem kcN_of_kt (hKta : Kta) (hKtb : Ktb) (hKtd : Ktd) (hKtf : Ktf) (hKtj : Ktj) : KcN := by
-~~~
+In this directory, [MorphismMultiples.GenericPoint](GenericPoint.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( \mathsf{hNoc} : \mathsf{Noc} )$
 
-~~~lean
-theorem yk_of_kt_noc_nod (hKta : Kta) (hKtb : Ktb) (hKtd : Ktd) (hKtf : Ktf) (hKtj : Ktj) (hNoc : Noc) (hNod : Nod) :
-~~~
+- $( \mathsf{hNod} : \mathsf{Nod} )$
+
+Here $\mathbf{N1}$ denotes `FstOfGenericIsGeneric`.
+
+The conclusion is
+
+$$
+\mathsf{Lemmas}_{3} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fstOfGenericIsGeneric_of
+    (hNoc : Noc)
+    (hNod : Nod) :
+    Lemmas₃.FstOfGenericIsGeneric
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["GenericPoint"]
+    m2["IntegerMultiples"]
+    m3["Transcendence<br/>DegreeCompositum"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MorphismMultiples.Lemmas](Lemmas.lean) · [MorphismMultiples.GenericPoint](GenericPoint.lean) · [MorphismMultiples.IntegerMultiples](IntegerMultiples.lean) · [UniversalDomain.TranscendenceDegreeCompositum](../../FieldTheory/UniversalDomain/TranscendenceDegreeCompositum.lean) · [MorphismMultiples.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 4 | [MorphismMultiples/Lemmas](Lemmas.lean) → [FrobeniusTwist/TwistedModel02](../../Curves/FrobeniusTwist/TwistedModel02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

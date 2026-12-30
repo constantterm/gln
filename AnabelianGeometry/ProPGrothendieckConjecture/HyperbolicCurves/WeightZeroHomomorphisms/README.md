@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [WeightZeroHomomorphisms/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `f2_holds`
 
-~~~lean
-theorem f2_holds : F2 := by
-~~~
+In this directory, [WeightZeroHomomorphisms.Main](Main.lean#L49) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{F2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f2_holds :
+    F2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["WeightZero<br/>Homomorphisms.Main"]
+    m2["UnramifiedMap"]
+    m3["CurveStructures.Main"]
+    m4["Statement"]
+    m5["WeightZeroPreserved"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WeightZeroHomomorphisms.Main](Main.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [CurveStructures.Main](../../SurfaceGroupActions/CurveStructures/Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [CurveMaps.WeightZeroPreserved](../MetabelianUnipotent/CurveMaps/WeightZeroPreserved.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomTheorem | 1 | [WeightZeroHomomorphisms/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MetabelianUnipotent | 1 | [WeightZeroHomomorphisms/Main](Main.lean) → [CurveMaps/WeightZeroPreserved](../MetabelianUnipotent/CurveMaps/WeightZeroPreserved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

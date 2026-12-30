@@ -16,17 +16,62 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Fundam
 
 [ConstantMapUniqueness/Reduction](Reduction.lean) → [MobiusKummerClass/Reduction](../MobiusKummerClass/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L140) at line 140
+## Statement of `levSurj`
 
-~~~lean
-theorem constantMapsAgree_of_frobeniusRelated (h1 : KummerPowerMatchRatio) (h2 : ConstantMapsFrobeniusRelated) : ConstantMapsAgree := by
-~~~
+In this directory, [ConstantMapUniqueness.FrobeniusPowerLevels](FrobeniusPowerLevels.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MissedPlaces.lean](MissedPlaces.lean#L79) at line 79
+- $( a : \mathbb{N} )$
 
-~~~lean
-theorem hitAtInfinityOrBothPoints_holds : HitAtInfinityOrBothPoints := by
-~~~
+- $[ \mathsf{NeZero} \thinspace a ]$
+
+- $\lbrace j : S \to R \rbrace$
+
+- $( \mathsf{hj} : \mathsf{Good} \thinspace p \thinspace a \thinspace j )$
+
+- $\lbrace y : R \rbrace$
+
+- $( \mathsf{hy} : y \in \mathsf{lev} \thinspace R \thinspace p \thinspace a )$
+
+The conclusion is
+
+$$
+\exists x \in \mathsf{lev} \thinspace S \thinspace p \thinspace a , j \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levSurj
+    (a : ℕ)
+    [NeZero a]
+    {j : S → R}
+    (hj : Good p a j)
+    {y : R}
+    (hy : y ∈ lev R p a) :
+    ∃ x ∈ lev S p a, j x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerRelationReduction"]
+    m1["FrobeniusPowerLevels"]
+    m2["FiniteLevels"]
+    m3["Rationality"]
+    m4["FrobeniusPower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantMapUniqueness.PowerRelationReduction](PowerRelationReduction.lean) · [ConstantMapUniqueness.FrobeniusPowerLevels](FrobeniusPowerLevels.lean) · [ConstantMapUniqueness.FiniteLevels](FiniteLevels.lean) · [TwistedCharacterData.Rationality](../../FieldTheory/TwistedCharacterData/Rationality.lean) · [ConstantMapUniqueness.FrobeniusPower](FrobeniusPower.lean)
 
 ## Files here
 
@@ -65,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [ConstantMapUniqueness/FiniteAndInfinitePlaces](FiniteAndInfinitePlaces.lean) → [FunctionFieldHomomorphisms/LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean) |
 | ExponentOne | 3 | [ConstantMapUniqueness/MissedPlaces](MissedPlaces.lean) → [ExponentOne/KummerExtensionDegree](../ExponentOne/KummerExtensionDegree.lean) |
 | MobiusKummerClass | 1 | [ConstantMapUniqueness/Reduction](Reduction.lean) → [MobiusKummerClass/Reduction](../MobiusKummerClass/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

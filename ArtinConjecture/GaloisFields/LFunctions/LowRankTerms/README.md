@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LowRankTerms/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `th_pos`
 
-~~~lean
-theorem j4_holds : J4 := by
-~~~
+In this directory, [LowRankTerms.PolydiscWeight](PolydiscWeight.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolydiscWeight.lean](PolydiscWeight.lean#L123) at line 123
+- $( R : \mathbb{N} )$
 
-~~~lean
-theorem meanBound_of_maxPrinciple (hM : TestPolynomialLengthBound) (hT2 : MeanTest2) (hMP : MultivariableMaximumPrinciple) (hRB : ResBd) : MBd := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{th} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_pos
+    (R : ℕ) :
+    0 < th R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanContinuation"]
+    m1["PolydiscWeight"]
+    m2["MemLp"]
+    m3["TestPolynomialMeanBound"]
+    m4["ResidueIntegral"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LowRankTerms.MeanContinuation](MeanContinuation.lean) · [LowRankTerms.PolydiscWeight](PolydiscWeight.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ConverseTheorem.TestPolynomialMeanBound](../../Statements/ConverseTheorem/TestPolynomialMeanBound.lean) · [LowRankTerms.ResidueIntegral](ResidueIntegral.lean) · [TruncatedMean.Main](../TruncatedMean/Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LowRankTerms/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TruncatedMean | 1 | [LowRankTerms/PolydiscWeight](PolydiscWeight.lean) → [TruncatedMean/Main](../TruncatedMean/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

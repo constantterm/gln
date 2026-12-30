@@ -16,17 +16,55 @@ One exit from this directory is [UltraproductPowers](UltraproductPowers.lean), i
 
 [ChangeOfWeight/UltraproductPowers](UltraproductPowers.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UltraproductPowers.lean](UltraproductPowers.lean#L1216) at line 1216
+## Statement of `exists_coboundary_lift`
 
-~~~lean
-theorem coefficientFunctorMul_holds : T.CoefficientFunctorMul := by
-~~~
+In this directory, [ChangeOfWeight.CoefficientFunctor](CoefficientFunctor.lean#L171) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseAndSteps.lean](BaseAndSteps.lean#L233) at line 233
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem setOfHolds : SetOf := by
-~~~
+- $( v : C_{3} . X \thinspace j )$
+
+- $( \mathsf{hv} : v \in C_{3} . B \thinspace j )$
+
+The conclusion is
+
+$$
+\exists u , u \in C_{2} . B \thinspace j \land g . f \thinspace j \thinspace u = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coboundary_lift
+    (j : ℕ)
+    (v : C₃.X j)
+    (hv : v ∈ C₃.B j) :
+    ∃ u, u ∈ C₂.B j ∧ g.f j u = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CoefficientFunctor"]
+    m2["UniversalProperty"]
+    m3["FreeComplexes"]
+    m4["LengthInvariance"]
+    m5["UltraproductPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ChangeOfWeight.CoefficientFunctor](CoefficientFunctor.lean) · [LocalLiftingRings.UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [DerivedPatching.FreeComplexes](../../../../Functoriality/SmallRank/HomologicalAlgebra/DerivedPatching/FreeComplexes.lean) · [ChangeOfWeight.LengthInvariance](LengthInvariance.lean) · [ChangeOfWeight.UltraproductPowers](UltraproductPowers.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InitialPoint | 15 | [ChangeOfWeight/CoefficientFunctor](CoefficientFunctor.lean) → [InitialPoint/LimitsOfSystems](../InitialPoint/LimitsOfSystems.lean) |
 | Patching | 13 | [ChangeOfWeight/CoefficientFunctor](CoefficientFunctor.lean) → [Patching/ActionThroughSubring](../Patching/ActionThroughSubring.lean) |
 | ConeFunctor | 5 | [ChangeOfWeight/CoefficientFunctor](CoefficientFunctor.lean) → [ConeFunctor/CutChain](../ConeFunctor/CutChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

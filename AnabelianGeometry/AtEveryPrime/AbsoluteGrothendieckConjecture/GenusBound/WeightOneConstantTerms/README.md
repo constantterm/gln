@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightOneConstantTerms/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `two_le_prime_of_context_atEveryPrime₃`
 
-~~~lean
-theorem w1_main_atEveryPrime (h : InAtEveryPrime p) : W1_Cut_atEveryPrime p := by
-~~~
+In this directory, [WeightOneConstantTerms.Recovery](Recovery.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspDerivativeWeight.lean](CuspDerivativeWeight.lean#L35) at line 35
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem constant_term_padic_power_eq_smul_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (E : Multiplicative ℤ_[p] →* X.F) (hE : Continuous E)
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_context_atEveryPrime₃
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.WeightOneConstantTerms.Recovery"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.WeightOneConstantTerms.Recovery"]
+    m3["ConstantTermEigenvectors"]
+    m4["SenMatrixFixed"]
+    m5["ConstantTermFixed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusBound.Statement](../Statement.lean) · [WeightOneConstantTerms.Recovery](Recovery.lean) · [WeightOneConstantTerms.Recovery](../../../../AbsoluteGrothendieckConjecture/GenusBound/WeightOneConstantTerms/Recovery.lean) · [ConstantTermLift.ConstantTermEigenvectors](../../ConstantClasses/ConstantTermLift/ConstantTermEigenvectors.lean) · [WeightOneConstantTerms.SenMatrixFixed](SenMatrixFixed.lean) · [WeightOneInjectivity.ConstantTermFixed](../WeightOneInjectivity/ConstantTermFixed.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WeightOneInjectivity | 2 | [WeightOneConstantTerms/CuspDerivativeWeight](CuspDerivativeWeight.lean) → [WeightOneInjectivity/ConstantTermFixed](../WeightOneInjectivity/ConstantTermFixed.lean) |
 | Main.lean | 1 | [WeightOneConstantTerms/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

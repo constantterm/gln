@@ -16,17 +16,45 @@ One exit from this directory is [BohrTransference](BohrTransference.lean), impor
 
 [ApproximateSpans/BohrTransference](BohrTransference.lean) → [SupportingFunctionalsPrice/MainTheorem](../SupportingFunctionalsPrice/MainTheorem.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BohrTransference.lean](BohrTransference.lean#L167) at line 167
+## Statement of `expTwoPiI_add₁₁`
 
-~~~lean
-theorem hull_of_mem_nearSpan {T : ι → K} (h : T ∈ nearSpan K ε F)
-~~~
+In this directory, [ApproximateSpans.BohrTransference](BohrTransference.lean#L21) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L17) at line 17
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem near_kronecker : ∃ C : ℕ, ∀ {α β α' β' K : Type} [Fintype α] [Fintype β] [Fintype α']
-~~~
+The conclusion is
+
+$$
+\mathsf{expTwoPiI}_{2} \thinspace ( x + y ) = \mathsf{expTwoPiI}_{2} \thinspace x \cdot \mathsf{expTwoPiI}_{2} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma expTwoPiI_add₁₁
+    (x y : ℝ) :
+    expTwoPiI₂ (x + y) = expTwoPiI₂ x * expTwoPiI₂ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateSpans"]
+    m1["BohrTransference"]
+    m2["TensorProduct"]
+    m3["MainTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PlanarCrossing.ApproximateSpans](../../PlanarCrossing/ApproximateSpans.lean) · [ApproximateSpans.BohrTransference](BohrTransference.lean) · [ApproximateSpans.TensorProduct](TensorProduct.lean) · [SupportingFunctionalsPrice.MainTheorem](../SupportingFunctionalsPrice/MainTheorem.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ComplexityCalculus | 1 | [ApproximateSpans/TensorProduct](TensorProduct.lean) → [ComplexityCalculus/Expansion](../ComplexityCalculus/Expansion.lean) |
 | SupportingFunctionalsPrice | 1 | [ApproximateSpans/BohrTransference](BohrTransference.lean) → [SupportingFunctionalsPrice/MainTheorem](../SupportingFunctionalsPrice/MainTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

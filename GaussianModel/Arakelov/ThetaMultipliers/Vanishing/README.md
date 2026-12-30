@@ -16,17 +16,47 @@ One exit from this directory is [Endomorphisms](Endomorphisms.lean), imported by
 
 [Vanishing/Endomorphisms](Endomorphisms.lean) → [ThetaMultipliers/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Endomorphisms.lean](Endomorphisms.lean#L181) at line 181
+## Statement of `gap_strict`
 
-~~~lean
-theorem IsHereditary.ends {k n : ℕ} (h : Θ.IsHereditary k (n + (r + 1) * (r + 1) + 1)) (gen : Θ.Generates) (reg : x.IsRegular) :
-~~~
+In this directory, [Vanishing.KoszulRegularity](KoszulRegularity.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountableConstants.lean](CountableConstants.lean#L111) at line 111
+- $\lbrace A \thinspace B : \mathsf{Submodule} \thinspace \Lambda \thinspace M \rbrace$
 
-~~~lean
-theorem Tate.IsHereditary.countable {Θ : Tate R r} {n} (h : Θ.IsHereditary k n) : ∃ (S : Subalgebra Qbar R) (Θ : Tate S r), Countable S ∧ Θ.IsHereditary k n := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gap} \thinspace A \thinspace B = 0 \leftrightarrow A \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap_strict
+    {A B : Submodule Λ M} :
+    gap A B = 0 ↔ A ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitComplex"]
+    m1["KoszulRegularity"]
+    m2["ModuleCohomology"]
+    m3["DualBundle"]
+    m4["Koszul"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Jets.SplitComplex](../../../Varieties/Jets/SplitComplex.lean) · [Vanishing.KoszulRegularity](KoszulRegularity.lean) · [Vanishing.ModuleCohomology](ModuleCohomology.lean) · [Vanishing.DualBundle](DualBundle.lean) · [Toric.Koszul](../../../Varieties/Heart/Toric/Koszul.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence | 3 | [Vanishing/CountableConstants](CountableConstants.lean) → [Existence/HallSplitting](../Existence/HallSplitting.lean) |
 | KanExtension | 3 | [Vanishing/GradedBimodule](GradedBimodule.lean) → [KanExtension/RelationModule](../KanExtension/RelationModule.lean) |
 | Main.lean | 1 | [Vanishing/Endomorphisms](Endomorphisms.lean) → [ThetaMultipliers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

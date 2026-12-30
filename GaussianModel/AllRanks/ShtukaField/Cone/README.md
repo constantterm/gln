@@ -16,17 +16,50 @@ One exit from this directory is [ShtukaLeg](ShtukaLeg.lean), imported by [AllRan
 
 [Cone/ShtukaLeg](ShtukaLeg.lean) → [ShtukaField/Legs](../Legs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShtukaLeg.lean](ShtukaLeg.lean#L62) at line 62
+## Statement of `exists_coords`
 
-~~~lean
-theorem IsLeg.exists_leg : ∃ σ : PartialFieldEmb (legField L n) (Sht (matrices L) n), ∀ {ι : Type} [Finite ι] {Z : L.Sub ι}, legField L n Z →
-~~~
+In this directory, [Cone.ProductSubspaces](ProductSubspaces.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverDegree.lean](CoverDegree.lean#L106) at line 106
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem _root_.Grand.degree_coverField {F : Type} [Field F] [NumberField F] (i : F →+* Qbar) : ∃ (N : SubField L) (G : Type) (_ : Group G) (_ : Finite G) (_ : TopologicalSpace G)
-~~~
+- $( y : \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n \to \mathsf{Qbar} )$
+
+The conclusion is
+
+$$
+\exists f \in \mathsf{rect} \thinspace 1 \thinspace 1 \thinspace n \thinspace n , \mathsf{coords} \thinspace n \thinspace f = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coords
+    {n : ℕ}
+    (y : Fin n × Fin n → Qbar) :
+    ∃ f ∈ rect 1 1 n n, coords n f = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomogeneousParts"]
+    m1["ProductSubspaces"]
+    m2["Main"]
+    m3["Diagonal"]
+    m4["Slab"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cone.HomogeneousParts](HomogeneousParts.lean) · [Cone.ProductSubspaces](ProductSubspaces.lean) · [Matrices.Main](../../../RankTwo/Planes/Matrices/Main.lean) · [Line.Diagonal](../../Line/Diagonal.lean) · [Cone.Slab](Slab.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 3 | [Cone/CoverDegree](CoverDegree.lean) → [Places/OrdinaryPrimes](../../../FormsAsCovers/Period/Places/OrdinaryPrimes.lean) |
 | Legs.lean | 1 | [Cone/ShtukaLeg](ShtukaLeg.lean) → [ShtukaField/Legs](../Legs.lean) |
 | ModeratePlaces | 1 | [Cone/CoverDegree](CoverDegree.lean) → [ModeratePlaces/NumberFieldShtukas](../../ModeratePlaces/NumberFieldShtukas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

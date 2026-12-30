@@ -16,17 +16,45 @@ One exit from this directory is [RestrictionTheorem](RestrictionTheorem.lean), i
 
 [Cover/RestrictionTheorem](RestrictionTheorem.lean) → [Model/ModelExistence](../../../Model/ModelExistence.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RestrictionTheorem.lean](RestrictionTheorem.lean#L31) at line 31
+## Statement of `tolerance_pos₂`
 
-~~~lean
-theorem covered (B : AbelianMotives.Base) {S : Sites B.zones.D} [Layers S] {𝒲 : HeightedPlaceSystem} (I : 𝒲.In S) (m : Motive) : Covered 𝒲 m :=
-~~~
+In this directory, [Cover.Limit](Limit.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColoursFromCover.lean](ColoursFromCover.lean#L100) at line 100
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem Embeds.lie {G : QGroup} {r : URep G} (h : Embeds r) : (Z.flow G).Lie := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{tolerance}_{2} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tolerance_pos₂
+    (n : ℕ) :
+    0 < tolerance₂ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RescaledMarks"]
+    m1["Limit"]
+    m2["RestrictionTheorem"]
+    m3["ModelExistence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cover.RescaledMarks](RescaledMarks.lean) · [Cover.Limit](Limit.lean) · [Cover.RestrictionTheorem](RestrictionTheorem.lean) · [Model.ModelExistence](../../../Model/ModelExistence.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 2 | [Cover/ColoursFromCover](ColoursFromCover.lean) → [Covers/CurveOfBase](../../../Covers/CurveOfBase.lean) |
 | Model | 1 | [Cover/RestrictionTheorem](RestrictionTheorem.lean) → [Model/ModelExistence](../../../Model/ModelExistence.lean) |
 | Period | 1 | [Cover/RegularMarks](RegularMarks.lean) → [Means/Limits](../Period/Means/Limits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

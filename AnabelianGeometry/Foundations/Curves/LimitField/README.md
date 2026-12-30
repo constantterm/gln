@@ -16,17 +16,47 @@ One exit from this directory is [PlaceRestriction](PlaceRestriction.lean), impor
 
 [LimitField/PlaceRestriction](PlaceRestriction.lean) → [PointPairField/Existence](../PointPairField/Existence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceRestriction.lean](PlaceRestriction.lean#L59) at line 59
+## Statement of `exists_trPl_eq`
 
-~~~lean
-theorem over_zero (W : ValuationSubring L) (t : L) (ht : t ≠ 0) (htW : W.valuation t < 1)
-~~~
+In this directory, [LimitField.IsomorphismTransport](IsomorphismTransport.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinatewisePlaces.lean](CoordinatewisePlaces.lean#L115) at line 115
+- $( W : \mathsf{HPlace} \thinspace k \thinspace N^{\prime} )$
 
-~~~lean
-theorem fdeg_le_sum_toNat_of_mem_LSp {K F : Type} [Field K] [Field F] [Algebra K F] (hK : IsAlgClosed K)
-~~~
+Here $\mathbf{N1}$ denotes `placeMapAlgEquiv`.
+
+The conclusion is
+
+$$
+\exists V , \mathbf{N1}_{2} \thinspace e \thinspace V = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trPl_eq
+    (W : HPlace k N') :
+    ∃ V, placeMapAlgEquiv₂ e V = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantSpan"]
+    m1["IsomorphismTransport"]
+    m2["Divisors"]
+    m3["CoordinatewisePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FixedFieldModel.InvariantSpan](../FixedFieldModel/InvariantSpan.lean) · [LimitField.IsomorphismTransport](IsomorphismTransport.lean) · [PlaceTransport.Divisors](../PlaceTransport/Divisors.lean) · [LimitField.CoordinatewisePlaces](CoordinatewisePlaces.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionsOfBoundedDegree | 1 | [LimitField/CoordinatewisePlaces](CoordinatewisePlaces.lean) → [FunctionsOfBoundedDegree/GenusZero](../FunctionsOfBoundedDegree/GenusZero.lean) |
 | FundamentalGroups | 1 | [LimitField/PlaceRestriction](PlaceRestriction.lean) → [MultiplicityOne/PeriodicPlaces](../../FundamentalGroups/MultiplicityOne/PeriodicPlaces.lean) |
 | PointPairField | 1 | [LimitField/PlaceRestriction](PlaceRestriction.lean) → [PointPairField/Existence](../PointPairField/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

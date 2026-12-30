@@ -16,17 +16,44 @@ One exit from this directory is [Degree](Degree.lean), imported by [ArthurParame
 
 [HyperplaneSection/Degree](Degree.lean) → [Degeneration/CriticalValueNotCoupling](../CriticalValueNotCoupling.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L141) at line 141
+## Statement of `exists_ring_var_notMem_ideal`
 
-~~~lean
-theorem exists_detected [IsGround k] (smooth : (X.cut N.x.ideal).SmoothAlong ⊥) (Ξ : Bool → (covering D.R).Test ρ) (ξ : Bool → C.Test ρ)
-~~~
+In this directory, [HyperplaneSection.DetectingSubvariety](DetectingSubvariety.lean#L153) gives the following theorem. Section variables and instances remain in scope.
 
-From [SmoothMember.lean](SmoothMember.lean#L169) at line 169
+The conclusion is
 
-~~~lean
-theorem exists_section (det : D.R.Detects N.x) : ∃ γ ∈ D.lattice, ∀ j : ℕ,
-~~~
+$$
+\exists l , N . i . \mathsf{ring} \thinspace ( D . v \thinspace \mathsf{true} \thinspace l ) \notin w . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ring_var_notMem_ideal :
+    ∃ l, N.i.ring (D.v true l) ∉ w.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["DetectingSubvariety"]
+    m2["Defs"]
+    m3["Degree"]
+    m4["SmoothMember"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Dimension.Constructions](../../../Ramanujan/Variety/Dimension/Constructions.lean) · [HyperplaneSection.DetectingSubvariety](DetectingSubvariety.lean) · [ProjectiveBundle.Defs](../ProjectiveBundle/Defs.lean) · [HyperplaneSection.Degree](Degree.lean) · [HyperplaneSection.SmoothMember](SmoothMember.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CriticalValueNotCoupling.lean | 2 | [HyperplaneSection/Degree](Degree.lean) → [Degeneration/CriticalValueNotCoupling](../CriticalValueNotCoupling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

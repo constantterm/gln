@@ -16,17 +16,45 @@ One exit from this directory is [Ground/TamePoints](Ground/TamePoints.lean), imp
 
 [Ground/TamePoints](Ground/TamePoints.lean) → [Noise/Projection](../DeRham/Noise/Projection.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ground/TamePoints.lean](Ground/TamePoints.lean#L79) at line 79
+## Statement of `toTorus_eq_zero`
 
-~~~lean
-theorem exists_dist_truncate_le_of_isTame : ∃ T : ℕ, ∀ {Λ : DepthSpace} {G : Ground Λ} [Registers G]
-~~~
+In this directory, [Boxes.CoefficientField](CoefficientField.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientField.lean](CoefficientField.lean#L212) at line 212
+- $\lbrace z : B . \mathsf{Space} \rbrace$
 
-~~~lean
-@[simp] theorem read_mk (n : ℕ) (l : M →ₗ[B.Adic] B.Adic) (f : M) :
-~~~
+The conclusion is
+
+$$
+B . \mathsf{toTorus} \thinspace z = 0 \leftrightarrow \exists a , B . \mathsf{emb} \thinspace a = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toTorus_eq_zero
+    {z : B.Space} :
+    B.toTorus z = 0 ↔ ∃ a, B.emb a = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientField"]
+    m1["Defs"]
+    m2["Basic"]
+    m3["DigitBase"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Boxes.CoefficientField](CoefficientField.lean) · [Reading.Defs](Reading/Defs.lean) · [Digits.Basic](Digits/Basic.lean) · [Lattice.DigitBase](../Character/Lattice/DigitBase.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 6 | [Ground/TamePoints](Ground/TamePoints.lean) → [SharpCells/MarkingValues](../Local/Fibres/SharpCells/MarkingValues.lean) |
 | DeRham | 3 | [Ground/TamePoints](Ground/TamePoints.lean) → [Noise/Projection](../DeRham/Noise/Projection.lean) |
 | WittVectors | 1 | [Ground/TamePoints](Ground/TamePoints.lean) → [WittVectors/RegularFamilies](../WittVectors/RegularFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [FlatnessAndConductor](FlatnessAndConductor.lean
 
 [PowerSeriesNormality/FlatnessAndConductor](FlatnessAndConductor.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatnessAndConductor.lean](FlatnessAndConductor.lean#L45) at line 45
+## Statement of `key`
 
-~~~lean
-theorem conductorOfFlat_holds : ArtinGalois.FA.ConductorOfFlat := fun _ => ArtinGaloisProofs.PowerSeriesExtensionFlat.cond_main
-~~~
+In this directory, [PowerSeriesNormality.FirstVariableCoefficient](FirstVariableCoefficient.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightOne.lean](HeightOne.lean#L9) at line 9
+- $( h : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace S )$
 
-~~~lean
-theorem valuativeOfFlatHeightOneReduced_holds : ValuativeOfFlatHeightOneReduced := by
-~~~
+- $( \mathsf{hh} : h \ne 0 )$
+
+The conclusion is
+
+$$
+\exists M \thinspace m , \mathsf{coeff} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace 0 \thinspace m ) \thinspace ( \mathsf{sig} \thinspace S \thinspace n \thinspace M \thinspace h ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem key
+    (h : MvPowerSeries (Fin (n+1)) S)
+    (hh : h ≠ 0) :
+    ∃ M m, coeff (Finsupp.single 0 m) (sig S n M h) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfVariables"]
+    m1["FirstVariableCoefficient"]
+    m2["NonzeroResidueSeries"]
+    m3["HypersurfaceReducedness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PowerSeriesNormality.ChangeOfVariables](ChangeOfVariables.lean) · [PowerSeriesNormality.FirstVariableCoefficient](FirstVariableCoefficient.lean) · [PowerSeriesNormality.NonzeroResidueSeries](NonzeroResidueSeries.lean) · [PowerSeriesNormality.HypersurfaceReducedness](HypersurfaceReducedness.lean)
 
 ## Files here
 
@@ -90,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [PowerSeriesNormality/FlatnessAndConductor](FlatnessAndConductor.lean) → [CoefficientExtension/Normality](../../Families/CoefficientExtension/Normality.lean) |
 | Statements | 3 | [PowerSeriesNormality/HeightOneKernelStatements](HeightOneKernelStatements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | Excellence | 1 | [PowerSeriesNormality/ReducedHeightOneFibres](ReducedHeightOneFibres.lean) → [Excellence/FibreCondition](../Excellence/FibreCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [ResiduePowers](ResiduePowers.lean), imported by
 
 [FrobeniusElements/ResiduePowers](ResiduePowers.lean) → [ProLTower/FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResiduePowers.lean](ResiduePowers.lean#L45) at line 45
+## Statement of `frobeniusDegreesAtPlace_holds`
 
-~~~lean
-theorem frobeniusDegreesAtPlace_holds : FrobeniusDegreesAtPlace := by
-~~~
+In this directory, [FrobeniusElements.ResiduePowers](ResiduePowers.lean#L45) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FrobeniusDegreesAtPlace`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusDegreesAtPlace_holds :
+    FrobeniusDegreesAtPlace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoprimePart"]
+    m1["ResiduePowers"]
+    m2["AlgebraicClosure"]
+    m3["Continuity"]
+    m4["FinitePlacesAbove"]
+    m5["FixedPlacesCompositum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Powers.CoprimePart](../../Algebra/Powers/CoprimePart.lean) · [FrobeniusElements.ResiduePowers](ResiduePowers.lean) · [FrobeniusExistence.AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) · [LevelTransport.Continuity](../../FundamentalGroups/LevelTransport/Continuity.lean) · [ProLTower.FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) · [ProLTower.FixedPlacesCompositum](../../FundamentalGroups/ProLTower/FixedPlacesCompositum.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [FrobeniusElements/ResiduePowers](ResiduePowers.lean) → [ProLTower/FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

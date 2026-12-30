@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [ProjectorDerivativeVanishing/Main](Main.lean) → [ProjectorDerivativeVanishing/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/ProjectorDerivativeVanishing/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `zeroCuspCoords_zero`
 
-~~~lean
-theorem proj_deriv_proj_eq_zero_of_projector_of_cusp_relations (hExistsTypeProjector : ProjectorIdempotentKernelBound p) (hCuspTorsionRelations : CuspRelationsAtTorsionPoints p) : ProjDerivProjVanishes …
-~~~
+In this directory, [ProjectorDerivativeVanishing.Basic](Basic.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelIndependence.lean](LevelIndependence.lean#L13) at line 13
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem projector_and_derivative_eq_of_level (hp2 : p ≠ 2) {h R : ℕ} {H : Subgroup (padicInertiaSubgroup p)}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{zeroCuspCoords} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace ( g \cdot 2 + m ) \to \mathbb{C} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeroCuspCoords_zero
+    {g m : ℕ} :
+    zeroCuspCoords p (0 : Fin (g * 2 + m) → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Basic"]
+    m2["Main"]
+    m3["FirstOrderMinors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedGroupsManyCusps.IntermediateStatements](../IntermediateStatements.lean) · [ProjectorDerivativeVanishing.Basic](Basic.lean) · [Minors.Main](../../DepthTwo/Minors/Main.lean) · [ProjectorDerivativeVanishing.FirstOrderMinors](FirstOrderMinors.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [ProjectorDerivativeVanishing/Main](Main.lean) → [ProjectorDerivativeVanishing/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/ProjectorDerivativeVanishing/Main.lean) |
 | Assembly | 1 | [ProjectorDerivativeVanishing/Main](Main.lean) → [Assembly/Conclusion](../Assembly/Conclusion.lean) |
 | InnerNilpotentPart | 1 | [ProjectorDerivativeVanishing/LevelIndependence](LevelIndependence.lean) → [RankBound/AnalyticHypotheses](../../InnerNilpotentPart/RankBound/AnalyticHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

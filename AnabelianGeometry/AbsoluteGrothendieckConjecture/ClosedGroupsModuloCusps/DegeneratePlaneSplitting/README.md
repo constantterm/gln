@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [DegeneratePlaneSplitting/Main](Main.lean) → [PlaneSplitting/Main](../PlaneSplitting/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `wedge_sub_right`
 
-~~~lean
-theorem planeSplitting_of_data_line_bound_mid (hD : Dat_Cut p) (hL : GaussLineGradedMatrixExists p) (hB : Bd_Cut p) (h1 : NondegeneratePlaneFamiliesExist p) : Up.ConstantClassPlane.PlaneSplittingModCusp…
-~~~
+In this directory, [DegeneratePlaneSplitting.WedgeConnection](WedgeConnection.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamiliesToSplitting.lean](FamiliesToSplitting.lean#L139) at line 139
+- $( c \thinspace v \thinspace w : \mathsf{Fin} \thinspace R \to S )$
 
-~~~lean
-theorem families_to_splitting_holds (p : ℕ) [Fact p.Prime] : Fin_Cut p := fun _ => plane_splitting_of_families_exist
-~~~
+The conclusion is
+
+$$
+\mathsf{wg} \thinspace c \thinspace ( v - w ) = \mathsf{wg} \thinspace c \thinspace v - \mathsf{wg} \thinspace c \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wedge_sub_right
+    (c v w : Fin R → S) :
+    wg c (v - w) = wg c v - wg c w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaneLattice"]
+    m1["WedgeConnection"]
+    m2["ConstantFamilies"]
+    m3["ClassBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupClasses.PlaneLattice](../SurfaceGroupClasses/PlaneLattice.lean) · [DegeneratePlaneSplitting.WedgeConnection](WedgeConnection.lean) · [DegeneratePlaneSplitting.ConstantFamilies](ConstantFamilies.lean) · [DegeneratePlaneSplitting.ClassBound](ClassBound.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [DegeneratePlaneSplitting/Main](Main.lean) → [DegeneratePlaneSplitting/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/DegeneratePlaneSplitting/Main.lean) |
 | PlaneSplitting | 1 | [DegeneratePlaneSplitting/Main](Main.lean) → [PlaneSplitting/Main](../PlaneSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

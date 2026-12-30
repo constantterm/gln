@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/WangSpe
 
 [FarClasses/Main](Main.lean) → [WangSpecialCase/FarClasses](../WangSpecialCase/FarClasses.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `exists_lift`
 
-~~~lean
-theorem Pool.Seen.exists_traces (fin : ∀ t, RankTwoForms.finitary (O.codes.Θ.A t)) : ∃ (C : TrueCover O) (Λ : LanglandsGroupTheory.Labels C.N F) (H : Classes N C) (V : Vectors H 𝓘),
-~~~
+In this directory, [FarClasses.Frobenius](Frobenius.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L65) at line 65
+- $( g : \mathsf{weil} \thinspace C )$
 
-~~~lean
-theorem proportional (int : Integrable e) (symm : ∀ g, e g⁻¹ = e g) (rep : B.Represents (toSym 𝔰 N) ρ) (closed : IsClosed (U : Set (inert 𝔰))) (still : Still B U)
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{pairs} \thinspace U \thinspace C , u . 1 . 1 = g . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lift
+    (g : weil C) :
+    ∃ u : pairs U C, u.1.1 = g.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformTwist"]
+    m1["Frobenius"]
+    m2["FrobeniusDensity"]
+    m3["FrobeniusWeilCoefficient"]
+    m4["Main"]
+    m5["Rank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FarClasses.UniformTwist](UniformTwist.lean) · [FarClasses.Frobenius](Frobenius.lean) · [Spin.FrobeniusDensity](../../TrueCovers/Spin/FrobeniusDensity.lean) · [Crossing.FrobeniusWeilCoefficient](../../Crossing/FrobeniusWeilCoefficient.lean) · [FarClasses.Main](Main.lean) · [FarClasses.Rank](Rank.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WangSpecialCase | 4 | [FarClasses/Main](Main.lean) → [WangSpecialCase/FarClasses](../WangSpecialCase/FarClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

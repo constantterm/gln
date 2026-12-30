@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [MinimalPolynomialKernel/Main](Main.lean) → [TateModuleLift/Main](../../GaloisRepresentations/TateModuleLift/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `toLin_map_algebraMap_comp`
 
-~~~lean
-theorem minpolyKernelDimensionBound_holds : MinpolyKernelDimensionBound := by
-~~~
+In this directory, [MinimalPolynomialKernel.EigenspaceBaseChange](EigenspaceBaseChange.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionBound.lean](DimensionBound.lean#L45) at line 45
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F )$
 
-~~~lean
-theorem finrank_ker_aeval_minpoly_le (A : Matrix (Fin n) (Fin n) F) (θ : L) (hθ : IsIntegral F θ) :
-~~~
+- $( w : \mathsf{Fin} \thinspace n \to F )$
+
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathsf{toLin}^{\prime} \thinspace ( A . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace L ) ) \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace L \thinspace \circ w ) = \mathsf{algebraMap} \thinspace F \thinspace L \thinspace \circ \mathsf{Matrix} . \mathsf{toLin}^{\prime} \thinspace A \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toLin_map_algebraMap_comp
+    (A : Matrix (Fin n) (Fin n) F)
+    (w : Fin n → F) :
+    Matrix.toLin' (A.map (algebraMap F L)) (algebraMap F L ∘ w) = algebraMap F L ∘ Matrix.toLin' A w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["EigenspaceBaseChange"]
+    m2["DimensionBound"]
+    m3["Eigenvectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateModuleLift.Statements](../../GaloisRepresentations/TateModuleLift/Statements.lean) · [MinimalPolynomialKernel.EigenspaceBaseChange](EigenspaceBaseChange.lean) · [MinimalPolynomialKernel.DimensionBound](DimensionBound.lean) · [EigenspaceIntertwiners.Eigenvectors](../EigenspaceIntertwiners/Eigenvectors.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EigenspaceIntertwiners | 2 | [MinimalPolynomialKernel/EigenspaceBaseChange](EigenspaceBaseChange.lean) → [EigenspaceIntertwiners/Eigenvectors](../EigenspaceIntertwiners/Eigenvectors.lean) |
 | GaloisRepresentations | 1 | [MinimalPolynomialKernel/Main](Main.lean) → [TateModuleLift/Main](../../GaloisRepresentations/TateModuleLift/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Rig
 
 [LevelInduction/Main](Main.lean) → [Rigidity/ShiftCoherence](../ShiftCoherence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `digit_mem_phases`
 
-~~~lean
-theorem Integral.le_coh_single (h : M.Integral T) : ∃ c₀ > 0, ∀ κ, IsSteady κ → ∫ ζ, κ ζ = 1 → ∀ A : ℕ, ∀ᶠ N : ℕ in atTop,
-~~~
+In this directory, [LevelInduction.LowLevelCoherence](LowLevelCoherence.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnshiftedMarks.lean](UnshiftedMarks.lean#L148) at line 148
+- $\lbrace r \thinspace l \thinspace e \thinspace s \rbrace$
 
-~~~lean
-theorem near_coh : ∀ᶠ C in atTop, ∀ d, IsGauge d → ∀ A B : ℕ, ∀ᶠ n in atTop, ∀ ⦃ι N⦄ ⦃W : Loads Z ι⦄ ⦃μ⦄, Fits ℓ d A C W μ N n →
-~~~
+The conclusion is
+
+$$
+\mathsf{digit} \thinspace r \thinspace l \thinspace e \in \mathsf{phases} \thinspace s \leftrightarrow r = 1 \land l \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem digit_mem_phases
+    {r l e s} :
+    digit r l e ∈ phases s ↔ r = 1 ∧ l ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coherence"]
+    m1["LowLevelCoherence"]
+    m2["Main"]
+    m3["BlindCoherenceContinuity"]
+    m4["ShiftCoherence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Rigidity.Coherence](../Coherence.lean) · [LevelInduction.LowLevelCoherence](LowLevelCoherence.lean) · [LevelInduction.Main](Main.lean) · [Rigidity.BlindCoherenceContinuity](../BlindCoherenceContinuity.lean) · [Rigidity.ShiftCoherence](../ShiftCoherence.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LastDigit.lean | 1 | [LevelInduction/Main](Main.lean) → [Rigidity/LastDigit](../LastDigit.lean) |
 | Persistence | 1 | [LevelInduction/Main](Main.lean) → [Persistence/OnePrime](../Persistence/OnePrime.lean) |
 | ShiftCoherence.lean | 1 | [LevelInduction/Main](Main.lean) → [Rigidity/ShiftCoherence](../ShiftCoherence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

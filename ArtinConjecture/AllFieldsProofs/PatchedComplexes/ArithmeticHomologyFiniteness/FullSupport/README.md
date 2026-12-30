@@ -16,17 +16,45 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Arit
 
 [FullSupport/Finiteness](Finiteness.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L14) at line 14
+## Statement of `tr_zero`
 
-~~~lean
-theorem finite_homology_neat_full_support {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} (lev : IsLev p S) {J : Subgroup (GA K N)}
-~~~
+In this directory, [FullSupport.CosetCoefficients](CosetCoefficients.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VoronoiDomination.lean](VoronoiDomination.lean#L208) at line 208
+- $( b \thinspace x : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem dom_Ψs [IsNoetherianRing R] [Module.Finite R V] (h : IsCompactOpenSubgroupAt S J) (neat : IsNeatAtPlaces X S J) : Dom R (Ψs X S V).Ch := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace L \thinspace b \thinspace x \thinspace ( 0 : \mathsf{GA} \thinspace K \thinspace N \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (b x : GA K N) :
+    tr L b x (0 : GA K N → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeatLevel"]
+    m1["CosetCoefficients"]
+    m2["VoronoiDomination"]
+    m3["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FullSupport.NeatLevel](NeatLevel.lean) · [FullSupport.CosetCoefficients](CosetCoefficients.lean) · [FullSupport.VoronoiDomination](VoronoiDomination.lean) · [FullSupport.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactInduction | 1 | [FullSupport/Finiteness](Finiteness.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) |
 | EmptySupport | 1 | [FullSupport/Finiteness](Finiteness.lean) → [EmptySupport/Finiteness](../EmptySupport/Finiteness.lean) |
 | GroupHomology | 1 | [FullSupport/VoronoiDomination](VoronoiDomination.lean) → [GroupHomology/TotallyComplexArithmeticGroups](../GroupHomology/TotallyComplexArithmeticGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

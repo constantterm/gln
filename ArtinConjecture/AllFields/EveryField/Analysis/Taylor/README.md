@@ -16,17 +16,49 @@ One exit from this directory is [OrderBound](OrderBound.lean), imported by [Triv
 
 [Taylor/OrderBound](OrderBound.lean) → [MeasureRatio/Main](../../Automorphy/TrivialZeros/MeasureRatio/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrderBound.lean](OrderBound.lean#L110) at line 110
+## Statement of `exists_div`
 
-~~~lean
-theorem ord_of_le [HasQuad u.K] {𝒯 : Companions₂.Torus u.K} {M : Model 𝔈 u.K} {w : Fin N → ℤ} {m : Emb p u.K → ℤ} (rigid : ∀ σ ∈ cmType u.K s, b ≤ m σ) {γ : Companions₂.Path 𝒯 s C m} {r : Companions₂.Re…
-~~~
+In this directory, [Taylor.MeasureSeries](MeasureSeries.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeasureSeries.lean](MeasureSeries.lean#L126) at line 126
+- $( a )$
 
-~~~lean
-theorem taylor (n : ℕ) (a) : ∃ c, a = ∑ k ∈ .range n, var p G β ^ k * inl p A G ((tay p G hβ a).coeff k) + var p G β ^ n * c := by
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace c , a = \mathsf{inl} \thinspace p \thinspace A \thinspace G \thinspace b + \mathsf{var} \thinspace p \thinspace G \thinspace \beta \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_div
+    (a) :
+    ∃ b c, a = inl p A G b + var p G β * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetParts"]
+    m1["MeasureSeries"]
+    m2["BoundaryTwist"]
+    m3["HolomorphicCoefficients"]
+    m4["TaylorIntegrals"]
+    m5["EulerFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoVariables.CosetParts](../MatrixCoefficients/TwoVariables/CosetParts.lean) · [Taylor.MeasureSeries](MeasureSeries.lean) · [TwoVariables.BoundaryTwist](../MatrixCoefficients/TwoVariables/BoundaryTwist.lean) · [Taylor.HolomorphicCoefficients](HolomorphicCoefficients.lean) · [MeasureRatio.TaylorIntegrals](../../Automorphy/TrivialZeros/MeasureRatio/TaylorIntegrals.lean) · [MeasureRatio.EulerFactor](../../Automorphy/TrivialZeros/MeasureRatio/EulerFactor.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Automorphy | 3 | [Taylor/OrderBound](OrderBound.lean) → [MeasureRatio/Main](../../Automorphy/TrivialZeros/MeasureRatio/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

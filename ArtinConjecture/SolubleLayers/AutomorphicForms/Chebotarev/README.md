@@ -16,11 +16,48 @@ One exit from this directory is [ClassicalStatements](ClassicalStatements.lean),
 
 [Chebotarev/ClassicalStatements](ClassicalStatements.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassicalStatements.lean](ClassicalStatements.lean#L24) at line 24
+## Statement of `Checks_holds`
 
-~~~lean
-theorem Lent2_holds : ArtinGalois.LocalGlobalInputs.Lent2 := have k := AutomorphicRepComparison.automorphicHypotheses_of_assumption ModusPonensForm.ga1
-~~~
+In this directory, [Chebotarev.ClassicalStatements](ClassicalStatements.lean#L21) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `WeilDeligneDictionary`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Checks}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Checks_holds :
+    WeilDeligneDictionary.Checks
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ClassicalStatements"]
+    m2["CuspidalTheorems"]
+    m3["Main"]
+    m4["AbsoluteGaloisGroup"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Lemmas](../../../../Functoriality/SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [Chebotarev.ClassicalStatements](ClassicalStatements.lean) · [AutomorphicRepresentations.CuspidalTheorems](../../../../Functoriality/Statements/Assembly/AutomorphicRepresentations/CuspidalTheorems.lean) · [LocalLanglands.Main](../../../../Functoriality/Statements/Assembly/LocalLanglands/Main.lean) · [TowerCompletions.AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) · [Assembly.Families](../../LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -51,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicFamilies | 2 | [Chebotarev/ClassicalStatements](ClassicalStatements.lean) → [AutomorphicFamilies/ClassicalStatements](../AutomorphicFamilies/ClassicalStatements.lean) |
 | GaloisFields | 1 | [Chebotarev/ClassicalStatements](ClassicalStatements.lean) → [LocalFactors/TemperedGeneric](../../../GaloisFields/LFunctions/LocalFactors/TemperedGeneric.lean) |
 | RankinSelberg | 1 | [Chebotarev/ClassicalStatements](ClassicalStatements.lean) → [RankinSelberg/NonemptyTowersLemmas](../RankinSelberg/NonemptyTowersLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

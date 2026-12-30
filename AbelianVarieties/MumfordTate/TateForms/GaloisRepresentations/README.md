@@ -16,17 +16,47 @@ One exit from this directory is [MumfordTateGroup/Defs](MumfordTateGroup/Defs.le
 
 [MumfordTateGroup/Defs](MumfordTateGroup/Defs.lean) → [TorsionCongruence/General](../../../PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean) → [ProPReciprocityLaw/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MumfordTateGroup/Defs.lean](MumfordTateGroup/Defs.lean#L11) at line 11
+## Statement of `rat_tensor_clear_denominators`
 
-~~~lean
-def Opn (F : IntermediateField ℚ ℂ) (γ : ℂ ≃ₐ[K] ℂ) : Prop := ∀ z ∈ F, γ z = z
-~~~
+In this subtree, [TateTensors.ComplexStructureInStabiliser](TateTensors/ComplexStructureInStabiliser.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionTower/ValueHomomorphism.lean](TorsionTower/ValueHomomorphism.lean#L89) at line 89
+- $( v : \mathsf{Ten} \thinspace \mathbb{Q} \thinspace J \thinspace n )$
 
-~~~lean
-theorem val_hom (h : Std Φ K l) (X : Tow Φ K N) (io : ℂ →+* ℂ_[p]) {z x} (hz : z ∈ Φ.T) (hg : Φ.Good io z) (hx : Φ.Near io z x) :
-~~~
+The conclusion is
+
+$$
+\exists ( D : \mathbb{N} ) \thinspace ( v^{\prime} : \mathsf{Ten} \thinspace \mathbb{Z} \thinspace J \thinspace n ) , D \ne 0 \land \forall i , ( v^{\prime} \thinspace i : \mathbb{Q} ) = D \cdot v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rat_tensor_clear_denominators
+    (v : Ten ℚ J n) :
+    ∃ (D : ℕ) (v' : Ten ℤ J n), D ≠ 0 ∧ ∀ i, (v' i : ℚ) = D * v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LongOrbits"]
+    m1["ComplexStructure<br/>InStabiliser"]
+    m2["FieldExtension"]
+    m3["LieAlgebraBasis"]
+    m4["TateIffHodge"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionRepresentations.LongOrbits](TorsionRepresentations/LongOrbits.lean) · [TateTensors.ComplexStructureInStabiliser](TateTensors/ComplexStructureInStabiliser.lean) · [TateHodgeTensors.FieldExtension](../Motives/TateHodgeTensors/FieldExtension.lean) · [StabilizerOrbits.LieAlgebraBasis](../RealGroups/StabilizerOrbits/LieAlgebraBasis.lean) · [TateHodgeTensors.TateIffHodge](../Motives/TateHodgeTensors/TateIffHodge.lean)
 
 ## Subdirectories
 
@@ -62,5 +92,3 @@ theorem val_hom (h : Std Φ K l) (X : Tow Φ K N) (io : ℂ →+* ℂ_[p]) {z x}
 | Heights | 7 | [TorsionTower/Tower](TorsionTower/Tower.lean) → [TruncatedSeries/Defs](../Heights/TruncatedSeries/Defs.lean) |
 | AnabelianGeometry | 6 | [ComplexMultiplication/PadicEigenvectors](ComplexMultiplication/PadicEigenvectors.lean) → [Centre/Path](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Centre/Path.lean) |
 | Motives | 3 | [TateTensors/ComplexStructureInStabiliser](TateTensors/ComplexStructureInStabiliser.lean) → [TateHodgeTensors/TateIffHodge](../Motives/TateHodgeTensors/TateIffHodge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

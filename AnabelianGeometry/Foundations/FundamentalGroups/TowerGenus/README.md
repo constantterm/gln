@@ -16,17 +16,48 @@ One exit from this directory is [BottomLayer](BottomLayer.lean), imported by [Fu
 
 [TowerGenus/BottomLayer](BottomLayer.lean) → [CofinalLayers/GenusOneCase](../CofinalLayers/GenusOneCase.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BottomLayer.lean](BottomLayer.lean#L77) at line 77
+## Statement of `ptTwBigG_two_ne`
 
-~~~lean
-theorem ptTwBigK_inj (S : Set (HPlace k L)) :
-~~~
+In this directory, [TowerGenus.TwoRamifiedPlaces](TwoRamifiedPlaces.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperbolicLayer.lean](HyperbolicLayer.lean#L42) at line 42
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem twBig_of (hK : TowerKummerTheory) : ExistsNormalLayerGenusTwoLe := by
-~~~
+- $( \mathsf{hl} : 2 \le l )$
+
+The conclusion is
+
+$$
+( 1 : \mathsf{ZMod} \thinspace l ) \ne 0 \land ( - 1 : \mathsf{ZMod} \thinspace l ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptTwBigG_two_ne
+    {l : ℕ}
+    (hl : 2 ≤ l) :
+    (1 : ZMod l) ≠ 0 ∧ (-1 : ZMod l) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedOrders"]
+    m1["TwoRamifiedPlaces"]
+    m2["ThreeFourRamifiedPlaces"]
+    m3["PositiveGenus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerGenus.PrescribedOrders](PrescribedOrders.lean) · [TowerGenus.TwoRamifiedPlaces](TwoRamifiedPlaces.lean) · [TowerGenus.ThreeFourRamifiedPlaces](ThreeFourRamifiedPlaces.lean) · [TowerGenus.PositiveGenus](PositiveGenus.lean)
 
 ## Files here
 
@@ -76,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LayerRanks | 4 | [TowerGenus/Eigenvector](Eigenvector.lean) → [LayerRanks/GenusMonotone](../LayerRanks/GenusMonotone.lean) |
 | KummerBounds | 2 | [TowerGenus/GaloisGenerator](GaloisGenerator.lean) → [KummerBounds/RootDegree](../KummerBounds/RootDegree.lean) |
 | GenericTower | 1 | [TowerGenus/HyperbolicLayer](HyperbolicLayer.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

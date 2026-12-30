@@ -16,17 +16,45 @@ One exit from this directory is [EveryPlace/Statement](EveryPlace/Statement.lean
 
 [EveryPlace/Statement](EveryPlace/Statement.lean) → [HaarMeasure/Main](../../Results/AllFields/HaarMeasure/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [EveryPlace/Statement.lean](EveryPlace/Statement.lean#L20) at line 20
+## Statement of `hRz`
 
-~~~lean
-theorem blk_mul {i : ℕ} (x y : Blk n i → A) : blk x * blk y = 0 := by
-~~~
+In this subtree, [GammaFactors.RealDivisor](Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFields/Statements/Complements/Theorem.lean](NumberFields/Statements/Complements/Theorem.lean#L35) at line 35
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
-~~~
+The conclusion is
+
+$$
+\mathsf{hR} \thinspace w = 0 \leftrightarrow \exists m : \mathbb{N} , w = - ( 2 \cdot m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hRz
+    (w : ℂ) :
+    hR w = 0 ↔ ∃ m : ℕ, w = -(2 * m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealGammaFactors"]
+    m1["RealDivisor"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanParameters.RealGammaFactors](ArchimedeanParameters/RealGammaFactors.lean) · [GammaFactors.RealDivisor](Proofs/ArchimedeanParameters/GammaFactors/RealDivisor.lean) · [EveryPlace.Assembly](EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -160,5 +188,3 @@ theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Resul
 | Reciprocity | 46 | [BridgeTransfers/WeakTransfers](BridgeTransfers/WeakTransfers.lean) → [AdmissibleFields/ExistenceStatementOfExistence](../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceStatementOfExistence.lean) |
 | GaussianModel | 2 | [LanglandsGroupLocalParameters/FromTransfers](NumberFields/GaloisRepresentations/LanglandsGroupLocalParameters/FromTransfers.lean) → [RankTwo/CombinedTheorems](../../GaussianModel/RankTwo/CombinedTheorems.lean) |
 | Functoriality | 1 | [EveryPlace/Statement](EveryPlace/Statement.lean) → [CuspForms/Statement](../../Functoriality/SmallRank/Statements/CuspForms/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

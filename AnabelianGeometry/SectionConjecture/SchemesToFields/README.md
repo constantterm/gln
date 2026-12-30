@@ -16,17 +16,52 @@ One exit from this directory is [Genus](Genus.lean), imported by [SectionConject
 
 [SchemesToFields/Genus](Genus.lean) → [Examples/GlobalForms](../Examples/GlobalForms.lean) → [Examples/HyperellipticCurve](../Examples/HyperellipticCurve.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Genus.lean](Genus.lean#L164) at line 164
+## Statement of `Lies.exists_ratPoint`
 
-~~~lean
-theorem Generic.genus_le [SmoothOfRelativeDimension 1 X.hom] [IsProper X.hom] (G : Generic X F) :
-~~~
+In this directory, [SchemesToFields.EtalePath](EtalePath.lean#L207) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtalePath.lean](EtalePath.lean#L207) at line 207
+- $( h : \mathsf{Lies} \thinspace G \thinspace \mathsf{hF} \thinspace \iota \thinspace w \thinspace \xi )$
 
-~~~lean
-theorem Lies.exists_ratPoint (h : Lies G hF ι w ξ) (H : ∀ σ, ∃ g : FundamentalGroupOutside K F S, pr F ι g = σ ∧ Carries g w w) :
-~~~
+$$
+( H : \forall \sigma , \exists g : \mathbf{N1} \thinspace K \thinspace F \thinspace S , \mathsf{pr} \thinspace F \thinspace \iota \thinspace g = \sigma \land \mathsf{Carries} \thinspace g \thinspace w \thinspace w )
+$$
+
+Here $\mathbf{N1}$ denotes `FundamentalGroupOutside`.
+
+The conclusion is
+
+$$
+\exists x : \mathsf{RatPoint} \thinspace X , x . \mathsf{geometricPoint}_{2} = \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lies.exists_ratPoint
+    (h : Lies G hF ι w ξ)
+    (H : ∀ σ, ∃ g : FundamentalGroupOutside K F S, pr F ι g = σ ∧ Carries g w w) :
+    ∃ x : RatPoint X, x.geometricPoint₂ = ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisFundamentalGroup"]
+    m1["EtalePath"]
+    m2["Main"]
+    m3["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SchemesToFields.GaloisFundamentalGroup](GaloisFundamentalGroup.lean) · [SchemesToFields.EtalePath](EtalePath.lean) · [SchemesToFields.Main](Main.lean) · [Schemes.Comparison](../../ReciprocityLaw/Schemes/Comparison.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Examples | 1 | [SchemesToFields/Genus](Genus.lean) → [Examples/GlobalForms](../Examples/GlobalForms.lean) |
 | OpenCurves | 1 | [SchemesToFields/Main](Main.lean) → [OpenCurves/RationalPlaces](../OpenCurves/RationalPlaces.lean) |
 | Statement | 1 | [SchemesToFields/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

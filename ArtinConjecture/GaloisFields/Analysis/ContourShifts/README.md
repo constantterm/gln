@@ -16,17 +16,52 @@ One exit from this directory is [CutoffContourIntegral](CutoffContourIntegral.le
 
 [ContourShifts/CutoffContourIntegral](CutoffContourIntegral.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CutoffContourIntegral.lean](CutoffContourIntegral.lean#L270) at line 270
+## Statement of `kernelBoundConstant_nonneg`
 
-~~~lean
-theorem cutInt_holds : CutInt := by
-~~~
+In this directory, [ContourShifts.KernelOnLine](KernelOnLine.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultivariableShift.lean](MultivariableShift.lean#L111) at line 111
+- $( h \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem dMove_holds : TwoBlockContourShift := by
-~~~
+- $( j : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `KernelBoundConstant`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace h \thinspace r \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kernelBoundConstant_nonneg
+    (h r : ℕ)
+    (j : ℝ) :
+    0 ≤ KernelBoundConstant h r j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["KernelOnLine"]
+    m2["DeterminantContourShift"]
+    m3["ContourRegion"]
+    m4["MultivariableShift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ContourShifts.KernelOnLine](KernelOnLine.lean) · [IntegralEstimates.DeterminantContourShift](../IntegralEstimates/DeterminantContourShift.lean) · [MeanValueStatements.ContourRegion](../../LFunctions/MeanValueStatements/ContourRegion.lean) · [ContourShifts.MultivariableShift](MultivariableShift.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 6 | [ContourShifts/CutoffContourIntegral](CutoffContourIntegral.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

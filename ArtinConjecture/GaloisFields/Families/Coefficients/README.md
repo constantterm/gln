@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [Coefficients/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `esymm_top`
 
-~~~lean
-theorem ArtinGalois.Fam.HeckePolysInterpolate.coefficientRingExistsReduction_holds : ArtinGalois.Fam.HeckePolysInterpolate.CoefficientRingExistsReduction := by
-~~~
+In this directory, [Coefficients.SymmetricFunctions](SymmetricFunctions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricFunctions.lean](SymmetricFunctions.lean#L84) at line 84
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem scalar_value_mem_integers (χ : Arith D) (hμ : χ.μ = 1) (hδ : χ.δ = 1) {n : ℕ} {g : LevelWeightDiamondAlgebra D c n →+* Ql B.p} (hg : EvS χ n g)
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( s : \mathsf{Multiset} \thinspace R )$
+
+The conclusion is
+
+$$
+s . \mathsf{esymm} \thinspace s . \mathsf{card} = s . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_top
+    {R : Type}
+    [CommRing R]
+    (s : Multiset R) :
+    s.esymm s.card = s.prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SymmetricFunctions"]
+    m2["CharacterValueField"]
+    m3["Main"]
+    m4["CongruentRoots"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DihedralFamily.Statement](../DihedralFamily/Statement.lean) · [Coefficients.SymmetricFunctions](SymmetricFunctions.lean) · [EigenSystemBounds.CharacterValueField](../EigenSystemBounds/CharacterValueField.lean) · [Coefficients.Main](Main.lean) · [AuxiliaryPlaces.CongruentRoots](../AuxiliaryPlaces/CongruentRoots.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Coefficients/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | AuxiliaryPlaces | 1 | [Coefficients/SymmetricFunctions](SymmetricFunctions.lean) → [AuxiliaryPlaces/CongruentRoots](../AuxiliaryPlaces/CongruentRoots.lean) |
 | SolubleLayers | 1 | [Coefficients/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

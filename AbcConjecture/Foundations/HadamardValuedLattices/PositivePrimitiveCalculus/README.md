@@ -16,17 +16,53 @@ One exit from this directory is [SubquotientLift](SubquotientLift.lean), importe
 
 [PositivePrimitiveCalculus/SubquotientLift](SubquotientLift.lean) → [HadamardValuedLattices/DefinableEndomorphisms](../DefinableEndomorphisms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubquotientLift.lean](SubquotientLift.lean#L84) at line 84
+## Statement of `elim_eq_zero`
 
-~~~lean
-theorem act_coord [Fintype ι] {I : Type} {V : I → Type u} [∀ i, AddCommGroup (V i)] [∀ i, Module R (V i)]
-~~~
+In this directory, [PositivePrimitiveCalculus.NormalForm](NormalForm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefinableRelations.lean](DefinableRelations.lean#L167) at line 167
+- $\lbrace \alpha \thinspace \beta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_projection {A B : M.Sub Unit} (h : IsCompl A B) : ∃ (Γ : M.Sub (Unit ⊕ Unit)) (e : M.W →ₗ[R] M.W),
-~~~
+- $\lbrace f : \alpha \to M . W \rbrace$
+
+- $\lbrace g : \beta \to M . W \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace f \thinspace g = 0 \leftrightarrow f = 0 \land g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elim_eq_zero
+    {α β : Type}
+    {f : α → M.W}
+    {g : β → M.W} :
+    Sum.elim f g = 0 ↔ f = 0 ∧ g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Definable<br/>SubmoduleCalculus"]
+    m1["NormalForm"]
+    m2["WordNormalForm"]
+    m3["Elements"]
+    m4["HadamardValuedLattices"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HadamardValuedLattices.DefinableSubmoduleCalculus](../DefinableSubmoduleCalculus.lean) · [PositivePrimitiveCalculus.NormalForm](NormalForm.lean) · [HadamardValuedLattices.WordNormalForm](../WordNormalForm.lean) · [DefinableSubmodules.Elements](../../Preliminaries/DefinableSubmodules/Elements.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DefinableEndomorphisms.lean | 2 | [PositivePrimitiveCalculus/DefinableRelations](DefinableRelations.lean) → [HadamardValuedLattices/DefinableEndomorphisms](../DefinableEndomorphisms.lean) |
 | SystemProductsSubquotients.lean | 1 | [PositivePrimitiveCalculus/SubquotientLift](SubquotientLift.lean) → [HadamardValuedLattices/SystemProductsSubquotients](../SystemProductsSubquotients.lean) |
 | WordNormalForm.lean | 1 | [PositivePrimitiveCalculus/NormalForm](NormalForm.lean) → [HadamardValuedLattices/WordNormalForm](../WordNormalForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

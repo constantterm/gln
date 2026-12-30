@@ -16,17 +16,61 @@ One exit from this directory is [Tameness](Tameness.lean), imported by [Crystall
 
 [TamePoints/Tameness](Tameness.lean) → [OrdinaryPath/Main](../../CrystallineLifting/OrdinaryPath/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tameness.lean](Tameness.lean#L15) at line 15
+## Statement of `isUnit_det_of_residually_one`
 
-~~~lean
-theorem tamePoint_tameness : ST.plainTowerTameRescaling (p := p) := by
-~~~
+In this directory, [TamePoints.PointLift](PointLift.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointLift.lean](PointLift.lean#L103) at line 103
+- $\lbrace E : \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem pt_liftQ : ST.pt_liftQ (p := p) := by
-~~~
+- $\lbrace X : \mathsf{Dom} \thinspace E \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( A : \mathsf{Mat} \thinspace n \thinspace X . R )$
+
+- $( h : \mathbf{N1} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace A . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_det_of_residually_one
+    {E : PField p}
+    {X : Dom E}
+    {n : ℕ}
+    (A : Mat n X.R)
+    (h : IsResiduallyTrivial A) :
+    IsUnit A.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameExtension"]
+    m1["PointLift"]
+    m2["ComponentContainment"]
+    m3["Part02"]
+    m4["Dimension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AuxiliaryFields.TameExtension](../AuxiliaryFields/TameExtension.lean) · [TamePoints.PointLift](PointLift.lean) · [OrdinaryPath.ComponentContainment](../../CrystallineLifting/OrdinaryPath/ComponentContainment.lean) · [Components.Part02](../Components/Part02.lean) · [Components.Dimension](../Components/Dimension.lean)
 
 ## Files here
 
@@ -61,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Components | 4 | [TamePoints/Oddness](Oddness.lean) → [Components/Part02](../Components/Part02.lean) |
 | CrystallineLifting | 4 | [TamePoints/Tameness](Tameness.lean) → [OrdinaryPath/Main](../../CrystallineLifting/OrdinaryPath/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [TorsionCharacters](TorsionCharacters.lean), imp
 
 [TorsionTranslateClasses/TorsionCharacters](TorsionCharacters.lean) → [InductiveStep/TranslateClasses](../../ClosedGroupsModuloCusps/InductiveStep/TranslateClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionCharacters.lean](TorsionCharacters.lean#L81) at line 81
+## Statement of `matrix_map_one_sub_of_hol`
 
-~~~lean
-theorem exists_addChar_of_pow_eq_one {CC : Type*} [CommMonoid CC] {h : ℕ} (z : Fin h → CC) (n : ℕ) (hz : ∀ i, z i ^ p ^ n = 1) :
-~~~
+In this directory, [TorsionTranslateClasses.TranslationRingHom](TranslationRingHom.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreCountPermutation.lean](FibreCountPermutation.lean#L7) at line 7
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{PowerSeries} \thinspace \mathsf{CC} ) )$
 
-~~~lean
-theorem exists_perm_of_fibre_card_eq {S : Type*} (E : Setoid S) {R : ℕ} (f g : Fin R → S)
-~~~
+- $( \mathsf{hM} : \forall i \thinspace j , \mathsf{Hol} \thinspace \beta \thinspace ( M \thinspace i \thinspace j ) )$
+
+The conclusion is
+
+$$
+( 1 - M ) . \mathsf{map} \thinspace \tau = 1 - M . \mathsf{map} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_map_one_sub_of_hol
+    (M : Matrix (Fin R) (Fin R) (PowerSeries CC))
+    (hM : ∀ i j, Hol β (M i j)) :
+    (1 - M).map τ = 1 - M.map τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphicSubring"]
+    m1["TranslationRingHom"]
+    m2["SplittingTransport"]
+    m3["SplittingTwist"]
+    m4["TranslateGradedMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TorsionTranslateClasses.HolomorphicSubring](HolomorphicSubring.lean) · [TorsionTranslateClasses.TranslationRingHom](TranslationRingHom.lean) · [TorsionTranslateClasses.SplittingTransport](SplittingTransport.lean) · [TorsionTranslateClasses.SplittingTwist](SplittingTwist.lean) · [InductiveStep.TranslateGradedMatrix](../../ClosedGroupsModuloCusps/InductiveStep/TranslateGradedMatrix.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [TorsionTranslateClasses/EigenvalueCounts](EigenvalueCounts.lean) → [TorsionTranslateClasses/EigenvalueCounts](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/TorsionTranslateClasses/EigenvalueCounts.lean) |
 | EigensectionIsomorphism | 1 | [TorsionTranslateClasses/ScalingStatement](ScalingStatement.lean) → [EigensectionIsomorphism/SenOperatorScaling](../EigensectionIsomorphism/SenOperatorScaling.lean) |
 | Main.lean | 1 | [TorsionTranslateClasses/Main](Main.lean) → [TorsionTranslateInvariance/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

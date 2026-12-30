@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Cusps/Statement](Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `proPLawWithCuspsAtEveryPrime`
 
-~~~lean
-def ProPLawWithCuspsAtEveryPrime : Prop :=
-~~~
+In this directory, [Cusps.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `ProPLawWithCuspsAtEveryPrime`.
 
-~~~lean
-theorem proPLawWithCuspsAtEveryPrime : ProPLawWithCuspsAtEveryPrime :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proPLawWithCuspsAtEveryPrime :
+    ProPLawWithCuspsAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalLaw"]
+    m1["PrimeTwo.Cusps.Main"]
+    m2["ProPReciprocity<br/>Law.Cusps.Main"]
+    m3["PrimeTwo.Main"]
+    m4["Results.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cusps.ConditionalLaw](ConditionalLaw.lean) · [Cusps.Main](Main.lean) · [Cusps.Main](../../Cusps/Main.lean) · [PrimeTwo.Main](../Main.lean) · [Results.Main](../../../../Results/Main.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [Cusps/Main](Main.lean) → [Results/Main](../../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

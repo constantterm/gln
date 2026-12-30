@@ -16,17 +16,45 @@ One exit from this directory is [Admissibility/TranslateSums](Admissibility/Tran
 
 [Admissibility/TranslateSums](Admissibility/TranslateSums.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility/TranslateSums.lean](Admissibility/TranslateSums.lean#L15) at line 15
+## Statement of `u0`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → GodementJacquet.St_ht → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.S…
-~~~
+In this subtree, [InducedSections.UnipotentSubgroup](InducedSections/UnipotentSubgroup.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BigCell/BigCellVector.lean](BigCell/BigCellVector.lean#L27) at line 27
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : IwahoriForms.St_g1 → AdelicAnalysis.St_bas → ReductionTheory.St_mat → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lc…
-~~~
+The conclusion is
+
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u0
+    {n j : ℕ} :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induced"]
+    m1["UnipotentSubgroup"]
+    m2["InvariantMeanUniqueness"]
+    m3["CellTypePreserved"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalSections.Induced](LocalSections/Induced.lean) · [InducedSections.UnipotentSubgroup](InducedSections/UnipotentSubgroup.lean) · [WhittakerFunctional.InvariantMeanUniqueness](WhittakerFunctional/InvariantMeanUniqueness.lean) · [InducedSections.CellTypePreserved](InducedSections/CellTypePreserved.lean)
 
 ## Subdirectories
 
@@ -90,5 +118,3 @@ theorem main : IwahoriForms.St_g1 → AdelicAnalysis.St_bas → ReductionTheory.
 | LocalLevelBound | 18 | [Levels/MeanIdempotent](Levels/MeanIdempotent.lean) → [LocalLevelBound/CommonLevel](../LocalLevelBound/CommonLevel.lean) |
 | ArchimedeanConverse | 17 | [SatakeParameters/Uniqueness](SatakeParameters/Uniqueness.lean) → [GlobalZetaIntegrals/LocalFactor](../ArchimedeanConverse/GlobalZetaIntegrals/LocalFactor.lean) |
 | LocalIntertwining | 11 | [InducedSections/BigCellSection](InducedSections/BigCellSection.lean) → [Adjoint/Main](../LocalIntertwining/Adjoint/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

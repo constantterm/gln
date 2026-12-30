@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [BoundedDegreeSys
 
 [Properties/Main](Main.lean) → [Products/Main](../Products/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `mem`
 
-~~~lean
-theorem atGauss : 𝒦.AtGauss :=
-~~~
+In this directory, [Properties.MatchedDegrees](MatchedDegrees.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantFactor.lean](ConstantFactor.lean#L105) at line 105
+- $( p : \theta \in \mathsf{Icc} \thinspace 0 \thinspace ( \mathsf{min} \thinspace ( N . \mathsf{deg} \thinspace \mathsf{true} ) \thinspace ( N . \mathsf{deg} \thinspace \mathsf{false} ) ) )$
 
-~~~lean
-theorem Frame.exists_pure (n : 𝒦.Frame N) : ∃ F Q : Amb K P, 𝒦.Pure F ∧ Q.IsConst ∧ Disjoint F.sites Q.sites ∧ F * Q = N := by
-~~~
+The conclusion is
+
+$$
+\theta \in \mathsf{Icc} \thinspace 0 \thinspace ( \mathsf{min} \thinspace ( a \thinspace \mathsf{true} ) \thinspace ( a \thinspace \mathsf{false} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (p : θ ∈ Icc 0 (min (N.deg true) (N.deg false))) :
+    θ ∈ Icc 0 (min (a true) (a false))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantFactor"]
+    m1["MatchedDegrees"]
+    m2["NewtonInequality"]
+    m3["GeneralSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Properties.ConstantFactor](ConstantFactor.lean) · [Properties.MatchedDegrees](MatchedDegrees.lean) · [Properties.NewtonInequality](NewtonInequality.lean) · [Properties.GeneralSection](GeneralSection.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Products | 2 | [Properties/Main](Main.lean) → [Products/Main](../Products/Main.lean) |
 | Defs.lean | 1 | [Properties/Defs](Defs.lean) → [BoundedDegreeSystems/Defs](../Defs.lean) |
 | Transfer | 1 | [Properties/ConstantFactor](ConstantFactor.lean) → [Transfer/Basic](../Transfer/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

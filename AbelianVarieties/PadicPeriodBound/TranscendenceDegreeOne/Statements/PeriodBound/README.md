@@ -16,17 +16,52 @@ One exit from this directory is [EqualityCaseToChain](EqualityCaseToChain.lean),
 
 [PeriodBound/EqualityCaseToChain](EqualityCaseToChain.lean) → [EqualityCaseToChain/Centres](../../Heights/EqualityCaseToChain/Centres.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EqualityCaseToChain.lean](EqualityCaseToChain.lean#L44) at line 44
+## Statement of `hi_inj`
 
-~~~lean
-structure Bse (c : Cx A Φ K l k δ Ax) (p : ℕ) [Fact p.Prime] where
-~~~
+In a related module on the import path, [LongMap.NilpotentPart](../../Heights/LongMap/NilpotentPart.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L43) at line 43
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathsf{Fin} \thinspace ( 2 \cdot \delta ) \to \mathsf{Fin} \thinspace ( g + g ) \rbrace$
 
-~~~lean
-theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e) (two : 2 ∣ Φ.b) : Φ.PeriodBoundDef1 l K z e :=
-~~~
+- $\lbrace o \thinspace o^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{hi} \thinspace \tau \thinspace o = \mathsf{hi} \thinspace \tau^{\prime} \thinspace o^{\prime} \leftrightarrow o = o^{\prime} \land \tau = \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_inj
+    {τ τ' : Fin (2 * δ) → Fin (g + g)}
+    {o o'} :
+    hi τ o = hi τ' o' ↔ o = o' ∧ τ = τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexMap"]
+    m1["NilpotentPart"]
+    m2["TiesFromSpanningClasses"]
+    m3["JetsAtReading"]
+    m4["LongMap"]
+    m5["BoundedSums"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[PeriodBound.IndexMap](IndexMap.lean) · [LongMap.NilpotentPart](../../Heights/LongMap/NilpotentPart.lean) · [PeriodBound.TiesFromSpanningClasses](TiesFromSpanningClasses.lean) · [Jets.JetsAtReading](../../Analysis/Jets/JetsAtReading.lean) · [PeriodBound.LongMap](LongMap.lean) · [IndexMap.BoundedSums](../../Heights/IndexMap/BoundedSums.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalGeometry | 11 | [PeriodBound/NodeJets](NodeJets.lean) → [NodeJets/HurwitzSeries](../../FormalGeometry/NodeJets/HurwitzSeries.lean) |
 | Parts | 8 | [PeriodBound/Chain](Chain.lean) → [Parts/Part04](../../Parts/Part04.lean) |
 | RigidGeometry | 8 | [PeriodBound/NodeToDisc](NodeToDisc.lean) → [NodeToDisc/PointsOver](../../RigidGeometry/NodeToDisc/PointsOver.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

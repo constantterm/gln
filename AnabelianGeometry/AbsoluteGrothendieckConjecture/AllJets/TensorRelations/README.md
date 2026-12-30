@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TensorRelations/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_eq_C_of_isHomogeneous_zero`
 
-~~~lean
-theorem lowDegreeFormRelations_holds₂ : TensorStep := fun _ _ _ _ _ _ π ε n μ ρ hc hn hρ hμ hA hB hC =>
-~~~
+In this directory, [TensorRelations.KoszulExactness](KoszulExactness.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticRelations.lean](QuadraticRelations.lean#L61) at line 61
+- $( f : \mathsf{MvPolynomial} \thinspace \iota \thinspace K )$
 
-~~~lean
-theorem exists_eq_C_mul_of_three_relations (π : Equiv.Perm ι) (ε : ι → K)
-~~~
+- $( h : f . \mathsf{IsHomogeneous} \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists a : K , f = C \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_C_of_isHomogeneous_zero
+    (f : MvPolynomial ι K)
+    (h : f.IsHomogeneous 0) :
+    ∃ a : K, f = C a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulExactness"]
+    m1["QuadraticRelations"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TensorRelations.KoszulExactness](KoszulExactness.lean) · [TensorRelations.QuadraticRelations](QuadraticRelations.lean) · [TensorRelations.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [TensorRelations/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

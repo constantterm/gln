@@ -16,17 +16,42 @@ One exit from this directory is [Motives](Motives.lean), imported by [CuspForms/
 
 [EllipticCurves/Motives](Motives.lean) → [Classical/ParityComplexConjugationDeterminant](../../../FiniteCovers/CuspForms/Classical/ParityComplexConjugationDeterminant.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Motives.lean](Motives.lean#L118) at line 118
+## Statement of `some_solutions`
 
-~~~lean
-theorem IsPure.mean (c : Consequences.Choices) (purity : Purity) (law : SatoTate.Orthogonality) :
-~~~
+In this directory, [EllipticCurves.Example](Example.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-theorem firstExample : EllipticCurves.FirstExample := firstExample_of (theorems c purity law ℚ _)
-~~~
+$$
+\mathsf{solutions} \thinspace 2 = 2 \land \mathsf{solutions} \thinspace 5 = 8 \land \mathsf{solutions} \thinspace 7 = 4 \land \mathsf{solutions} \thinspace 31 = 32
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem some_solutions :
+    solutions 2 = 2 ∧ solutions 5 = 8 ∧ solutions 7 = 4 ∧ solutions 31 = 32
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Haar"]
+    m1["Example"]
+    m2["Transfer"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EllipticCurves.Haar](Haar.lean) · [EllipticCurves.Example](Example.lean) · [EllipticCurves.Transfer](Transfer.lean) · [EllipticCurves.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 1 | [EllipticCurves/Motives](Motives.lean) → [Classical/ParityComplexConjugationDeterminant](../../../FiniteCovers/CuspForms/Classical/ParityComplexConjugationDeterminant.lean) |
 | RankTwo | 1 | [EllipticCurves/MatrixSymmetricPowers](MatrixSymmetricPowers.lean) → [Curve/SymmetricPowers](../../../RankTwo/Automorphic/Covers/Curve/SymmetricPowers.lean) |
 | SteinbergRankThree | 1 | [EllipticCurves/SymmetricPowerSystems](SymmetricPowerSystems.lean) → [Motives/PureSystems](../../../SteinbergRankThree/Automorphic/GL3/Motives/PureSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

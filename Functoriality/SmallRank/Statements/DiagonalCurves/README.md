@@ -16,17 +16,49 @@ One exit from this directory is [EntireLFunctions](EntireLFunctions.lean), impor
 
 [DiagonalCurves/EntireLFunctions](EntireLFunctions.lean) → [DiagonalCurves/CharacterCounting](../../Curves/DiagonalCurves/CharacterCounting.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EntireLFunctions.lean](EntireLFunctions.lean#L6) at line 6
+## Statement of `infinityType_mul_index`
 
-~~~lean
-def projectiveDiagonalCurvePointCount {k : Type} [Field k] (m n : ℕ) (a b : k) : ℕ :=
-~~~
+In a related module on the import path, [DiagonalCurves.CharacterCounting](../../Curves/DiagonalCurves/CharacterCounting.lean#L1097) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphy.lean](Automorphy.lean#L7) at line 7
+- $\lbrace e \thinspace i \thinspace j \thinspace t \thinspace u : \mathbb{N} \rbrace$
 
-~~~lean
-def genus (m n : ℕ) : ℕ := ((m - 1) * (n - 1) + 1 - Nat.gcd m n) / 2
-~~~
+The conclusion is
+
+$$
+\mathsf{ty} \thinspace e \thinspace ( t \cdot i ) \thinspace ( t \cdot j ) \thinspace u = \mathsf{ty} \thinspace e \thinspace i \thinspace j \thinspace ( t \cdot u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma infinityType_mul_index
+    {e i j t u : ℕ} :
+    ty e (t * i) (t * j) u = ty e i j (t * u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireLFunctions"]
+    m1["CharacterCounting"]
+    m2["Statement"]
+    m3["Main"]
+    m4["Stickelberger"]
+    m5["PlacesAndInertia"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[DiagonalCurves.EntireLFunctions](EntireLFunctions.lean) · [DiagonalCurves.CharacterCounting](../../Curves/DiagonalCurves/CharacterCounting.lean) · [CuspForms.Statement](../CuspForms/Statement.lean) · [DiagonalCurves.Main](../../Curves/DiagonalCurves/Main.lean) · [DiagonalCurves.Stickelberger](../../Curves/DiagonalCurves/Stickelberger.lean) · [DiagonalCurves.PlacesAndInertia](../../Curves/DiagonalCurves/PlacesAndInertia.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 3 | [DiagonalCurves/Automorphy](Automorphy.lean) → [DiagonalCurves/Main](../../Curves/DiagonalCurves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

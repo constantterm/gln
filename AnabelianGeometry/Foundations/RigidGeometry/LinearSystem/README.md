@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Tw
 
 [LinearSystem/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `exists_gap_order_bound`
 
-~~~lean
-theorem sy_of_pa_of_l1_of_l3 (hPA : PadicSections.G.LocalCurveModels.ModelPatchingStatement) (hL1 : PadicSections.G.LocalCurveModels.L1) (hL3 : PadicSections.G.LocalCurveModels.L3) : LinearSystemOverCur…
-~~~
+In this directory, [LinearSystem.LevelBound](LevelBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningRows.lean](SpanningRows.lean#L38) at line 38
+- $\lbrace r^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sy_of_spanningRows (hZ : SpanningRowsAtPoint) (hC : SpanningRowsGeneric) : LinearSystemOverCurveStatement := by
-~~~
+- $\lbrace O : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{NormedCommRing} \thinspace O ]$
+
+- $( D : \mathsf{PolarGapData} \thinspace r^{\prime} \thinspace O )$
+
+The conclusion is
+
+$$
+\exists \mathsf{G0} : \mathbb{N} , \forall p \in D . \Gamma , p . 2 \lt \mathsf{G0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gap_order_bound
+    {r' : ℕ}
+    {O : Type}
+    [NormedCommRing O]
+    (D : PolarGapData r' O) :
+    ∃ G0 : ℕ, ∀ p ∈ D.Γ, p.2 < G0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscRestriction"]
+    m1["LevelBound"]
+    m2["EvaluationConstants"]
+    m3["KernelLine"]
+    m4["PivotIndependence"]
+    m5["CoefficientRows"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearSystem.DiscRestriction](DiscRestriction.lean) · [LinearSystem.LevelBound](LevelBound.lean) · [LinearSystem.EvaluationConstants](EvaluationConstants.lean) · [LinearSystem.KernelLine](KernelLine.lean) · [LinearSystem.PivotIndependence](PivotIndependence.lean) · [LinearSystem.CoefficientRows](CoefficientRows.lean)
 
 ## Files here
 
@@ -79,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscIdempotents | 4 | [LinearSystem/LineTransfer](LineTransfer.lean) → [DiscIdempotents/CoefficientSubringLemmas](../DiscIdempotents/CoefficientSubringLemmas.lean) |
 | LinearAlgebra | 4 | [LinearSystem/CoefficientField](CoefficientField.lean) → [LinearSystems/DotProduct](../../LinearAlgebra/LinearSystems/DotProduct.lean) |
 | DiscSeriesRing | 1 | [LinearSystem/UnitSeries](UnitSeries.lean) → [DiscSeriesRing/UnitCriterion](../DiscSeriesRing/UnitCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

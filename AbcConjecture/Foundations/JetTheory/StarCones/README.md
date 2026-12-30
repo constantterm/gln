@@ -16,17 +16,48 @@ One exit from this directory is [Cone](Cone.lean), imported by [Foundations/JetT
 
 [StarCones/Cone](Cone.lean) → [JetTheory/BandUniqueness](../BandUniqueness.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L225) at line 225
+## Statement of `far_e`
 
-~~~lean
-theorem all (hF : ∀ d : Vec p, ¬ d.support ⊆ Finset.range i → (X.F d, X'.F d) ∈ 𝒦) (γ) :
-~~~
+In this directory, [StarCones.Cone](Cone.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LawUniqueness.lean](LawUniqueness.lean#L90) at line 90
+- $\lbrace i \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem measure_eq_of_profileDefectIntegral_le {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure m']
-~~~
+- $( h : i \le m )$
+
+The conclusion is
+
+$$
+\forall l \in ( e \thinspace p \thinspace m ) . \mathsf{support} , i \le l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far_e
+    {i m : ℕ}
+    (h : i ≤ m) :
+    ∀ l ∈ (e p m).support, i ≤ l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["Cone"]
+    m2["BandUniqueness"]
+    m3["BandCurves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Bands.Descent](../Bands/Descent.lean) · [StarCones.Cone](Cone.lean) · [JetTheory.BandUniqueness](../BandUniqueness.lean) · [JetTheory.BandCurves](../BandCurves.lean)
 
 ## Files here
 
@@ -52,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BandUniqueness.lean | 2 | [StarCones/Cone](Cone.lean) → [JetTheory/BandUniqueness](../BandUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HalfIntegralShift/Main](Main.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `mem_U`
 
-~~~lean
-theorem ArtinGalois.ZCoh.halfShiftOfHeckeTwist_holds : ArtinGalois.ZCoh.HalfShiftOfHeckeTwist := by
-~~~
+In this directory, [HalfIntegralShift.HeckeOperators](HeckeOperators.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneAuxiliaryLevel.lean](OneAuxiliaryLevel.lean#L72) at line 72
+- $( \mathsf{hP} : \mathsf{IsProd} \thinspace L \thinspace U \thinspace \mathsf{Uw} )$
 
-~~~lean
-theorem one_level (hc : HalfChar L) (hP : ∀ m : ℤ, TwistedCohomologyAtShift L m) (m : ℤ) {wt : (L.K →+* ℂ) → Fin L.N → ℤ}
-~~~
+$$
+( g : \mathsf{FiniteAdelicGL}_{12} \thinspace L )
+$$
+
+The conclusion is
+
+$$
+g \in U \leftrightarrow \forall w , \mathsf{at}^{\prime} \thinspace w \thinspace g \in \mathsf{Uw} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_U
+    (hP : IsProd L U Uw)
+    (g : FiniteAdelicGL₁₂ L) :
+    g ∈ U ↔ ∀ w, at' w g ∈ Uw w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["HeckeOperators"]
+    m2["Defs"]
+    m3["IntegralShift"]
+    m4["LevelInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [HalfIntegralShift.HeckeOperators](HeckeOperators.lean) · [UnitaryU22.Defs](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryU22/Defs.lean) · [GLnCohomology.IntegralShift](../../Statements/GLnCohomology/IntegralShift.lean) · [HalfIntegralShift.LevelInclusion](LevelInclusion.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CohomologyOccurrence | 1 | [HalfIntegralShift/Main](Main.lean) → [CohomologyOccurrence/Reduction](../CohomologyOccurrence/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DeRham/Main](DeRham/Main.lean), imported by [Re
 
 [DeRham/Main](DeRham/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [DeRham/Main.lean](DeRham/Main.lean#L23) at line 23
+## Statement of `outer_one`
 
-~~~lean
-theorem effectiveRepresentationsAreArithmetic : EffectiveRepresentationsAreArithmetic :=
-~~~
+In this subtree, [Zeros.CoverPairingOnProducts](Zeros/CoverPairingOnProducts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusions/Automorphy.lean](Conclusions/Automorphy.lean#L14) at line 14
+- $( D : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem FontaineMazurTheory.hasseWeil : FontaineMazurTheory.HasseWeilForPureRepresentations := FontaineMazurTheory.hasseWeilForPureRepresentations
-~~~
+The conclusion is
+
+$$
+\mathsf{outer} \thinspace D \thinspace ( 1 : K \to \mathbb{R} ) = \mathsf{base} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outer_one
+    (D : ℝ → ℝ) :
+    outer D (1 : K → ℝ) = base D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CoverPairingOnProducts"]
+    m2["ContinuousSpectrum"]
+    m3["GaloisPairingConductor"]
+    m4["PairingInvolution"]
+    m5["Projector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Defs](Cover/Defs.lean) · [Zeros.CoverPairingOnProducts](Zeros/CoverPairingOnProducts.lean) · [Conductor.ContinuousSpectrum](WeilPairing/Conductor/ContinuousSpectrum.lean) · [Zeros.GaloisPairingConductor](Zeros/GaloisPairingConductor.lean) · [Zeros.PairingInvolution](Zeros/PairingInvolution.lean) · [Spectrum.Projector](Zeros/Spectrum/Projector.lean)
 
 ## Subdirectories
 
@@ -101,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 86 | [CMFields/Geometric](Automorphy/CMFields/Geometric.lean) → [IwahoriSemistable/Main](../AllWeights/GaloisRepresentations/IwahoriSemistable/Main.lean) |
 | PadicHodgeTheory | 18 | [DeRham/Statement](DeRham/Statement.lean) → [Global/Statement](../../PadicHodgeTheory/DeRham/Global/Statement.lean) |
 | GaussianModel | 1 | [Conclusions/EveryField](Conclusions/EveryField.lean) → [RankTwo/CombinedTheorems](../../GaussianModel/RankTwo/CombinedTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SymplecticMatrices/MatrixNorm](SymplecticMatric
 
 [SymplecticMatrices/MatrixNorm](SymplecticMatrices/MatrixNorm.lean) → [TorsionRepresentations/LongOrbits](../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymplecticMatrices/MatrixNorm.lean](SymplecticMatrices/MatrixNorm.lean#L338) at line 338
+## Statement of `eq_zero_of_nm_eq_zero`
 
-~~~lean
-theorem tr_tr (a b : Fin (g + g) → ℝ) (F) : tr a (tr b F) = ee (RealAlternatingForm b a / 2) • tr (a + b) F := by
-~~~
+In this subtree, [SymplecticMatrices.MatrixNorm](SymplecticMatrices/MatrixNorm.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorPowers/Defs.lean](TensorPowers/Defs.lean#L14) at line 14
+- $\lbrace X : \mathsf{Matrix} \thinspace a \thinspace b \thinspace S \rbrace$
 
-~~~lean
-structure ShearCarrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1 extends Carrier n j where
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace X = 0 \leftrightarrow X = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_nm_eq_zero
+    {X : Matrix a b S} :
+    nm X = 0 ↔ X = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormStandardForm"]
+    m1["MatrixNorm"]
+    m2["ThetaPairingDefs"]
+    m3["DerivationBaseChange"]
+    m4["InducedDerivation"]
+    m5["Pluecker"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymplecticMatrices.NormStandardForm](SymplecticMatrices/NormStandardForm.lean) · [SymplecticMatrices.MatrixNorm](SymplecticMatrices/MatrixNorm.lean) · [ThetaSeries.ThetaPairingDefs](../AbelianVarieties/ThetaSeries/ThetaPairingDefs.lean) · [HodgeTensors.DerivationBaseChange](../Motives/HodgeTensors/DerivationBaseChange.lean) · [TensorForms.InducedDerivation](TensorForms/InducedDerivation.lean) · [TensorForms.Pluecker](TensorForms/Pluecker.lean)
 
 ## Subdirectories
 
@@ -65,5 +97,3 @@ structure ShearCarrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1
 | GaloisRepresentations | 5 | [SymplecticMatrices/MatrixNorm](SymplecticMatrices/MatrixNorm.lean) → [TorsionRepresentations/LongOrbits](../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) |
 | AbelianVarieties | 3 | [SymplecticMatrices/MatrixNorm](SymplecticMatrices/MatrixNorm.lean) → [ThetaSections/ConjugationQuotient](../AbelianVarieties/ThetaSections/ConjugationQuotient.lean) |
 | ThetaModels | 3 | [IntegerMatrices/CharpolyCongruence](IntegerMatrices/CharpolyCongruence.lean) → [ThetaModels/SpecialPointGaloisLaw](../../ThetaModels/SpecialPointGaloisLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

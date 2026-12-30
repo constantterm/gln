@@ -16,17 +16,59 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [TotalVariation/Independence](Independence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L8) at line 8
+## Statement of `exists_inv`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralTotalVariation.totalVariationIndepOfPlaces_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralTotalVariation.TotalVariationIndepOfPlaces := by
-~~~
+In this directory, [TotalVariation.MeasureTransport](MeasureTransport.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EnlargingPlaces.lean](EnlargingPlaces.lean#L45) at line 45
+- $\lbrace A : \mathsf{Set} \thinspace \alpha \rbrace$
 
-~~~lean
-theorem transport [IsCMField k] (Z : Fix k r) (hXM : IsobaricDataBorel) {Sg T : Finset (RamanujanSelberg.Pl k)} (hs : Sg ⊆ T)
-~~~
+- $( \mathsf{hA} : \mathsf{MeasurableSet} \thinspace A )$
+
+- $\lbrace p : \alpha \to \alpha \rbrace$
+
+- $( \mathsf{hp} : \mathsf{Measurable} \thinspace p )$
+
+- $( \mathsf{hinj} : \mathsf{Set} . \mathsf{InjOn} \thinspace p \thinspace A )$
+
+The conclusion is
+
+$$
+\exists q : \alpha \to \alpha , \mathsf{Measurable} \thinspace q \land \forall x \in A , q \thinspace ( p \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {A : Set α}
+    (hA : MeasurableSet A)
+    {p : α → α}
+    (hp : Measurable p)
+    (hinj : Set.InjOn p A) :
+    ∃ q : α → α, Measurable q ∧ ∀ x ∈ A, q (p x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalVariation"]
+    m1["MeasureTransport"]
+    m2["EnlargingPlaces"]
+    m3["Independence"]
+    m4["KernelAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalKernels.TotalVariation](../../Statements/LocalKernels/TotalVariation.lean) · [TotalVariation.MeasureTransport](MeasureTransport.lean) · [TotalVariation.EnlargingPlaces](EnlargingPlaces.lean) · [TotalVariation.Independence](Independence.lean) · [LocalCancellation.KernelAssembly](../../TraceFormula/LocalCancellation/KernelAssembly.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TotalVariation/Independence](Independence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

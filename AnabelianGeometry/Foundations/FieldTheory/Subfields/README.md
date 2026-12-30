@@ -16,11 +16,67 @@ One exit from this directory is [AlgebraicMonotone](AlgebraicMonotone.lean), imp
 
 [Subfields/AlgebraicMonotone](AlgebraicMonotone.lean) → [Annihilator/HeightDenominator](../../AbelianVarieties/Annihilator/HeightDenominator.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicMonotone.lean](AlgebraicMonotone.lean#L62) at line 62
+## Statement of `mem_of_alg`
 
-~~~lean
-theorem alg_mono {A B : Subfield Ω} (h : A ≤ B) {y : Ω} (hy : IsAlgebraic A y) : IsAlgebraic B y := by
-~~~
+In this directory, [Subfields.AlgebraicMonotone](AlgebraicMonotone.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( L : \mathbf{N1} \thinspace K \thinspace \Omega )$
+
+- $( \mathsf{hL} : \mathsf{IsAlgClosed} \thinspace L )$
+
+- $\lbrace a : \Omega \rbrace$
+
+- $( \mathsf{ha} : \mathsf{IsAlgebraic} \thinspace L \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+a \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_alg
+    {K : Type}
+    [Field K]
+    [Algebra K Ω]
+    (L : IntermediateField K Ω)
+    (hL : IsAlgClosed L)
+    {a : Ω}
+    (ha : IsAlgebraic L a) :
+    a ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["AlgebraicMonotone"]
+    m2["HeightDenominator"]
+    m3["Intersection<br/>FunctionField"]
+    m4["FiniteExtension<br/>FunctionField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [Subfields.AlgebraicMonotone](AlgebraicMonotone.lean) · [Annihilator.HeightDenominator](../../AbelianVarieties/Annihilator/HeightDenominator.lean) · [InvolutionDescent.IntersectionFunctionField](../../Curves/InvolutionDescent/IntersectionFunctionField.lean) · [ProLTower.FiniteExtensionFunctionField](../../Curves/ProLTower/FiniteExtensionFunctionField.lean)
 
 ## Files here
 
@@ -47,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [Subfields/AlgebraicMonotone](AlgebraicMonotone.lean) → [InvolutionDescent/IntersectionFunctionField](../../Curves/InvolutionDescent/IntersectionFunctionField.lean) |
 | AbelianVarieties | 1 | [Subfields/AlgebraicMonotone](AlgebraicMonotone.lean) → [Annihilator/HeightDenominator](../../AbelianVarieties/Annihilator/HeightDenominator.lean) |
 | Valuations | 1 | [Subfields/AlgebraicMonotone](AlgebraicMonotone.lean) → [Specialization/Centre](../../Valuations/Specialization/Centre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

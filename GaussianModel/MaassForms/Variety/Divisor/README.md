@@ -16,17 +16,51 @@ One exit from this directory is [GeneralSection](GeneralSection.lean), imported 
 
 [Divisor/GeneralSection](GeneralSection.lean) → [Variety/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralSection.lean](GeneralSection.lean#L177) at line 177
+## Statement of `share_le`
 
-~~~lean
-theorem exists_section (h : k.Rich) (s : S.Countable) (n : k N) (oN : On S N) (a : old k A) (oA : On S A) (e : 0 < ε) :
-~~~
+In this directory, [Divisor.GeneralSection](GeneralSection.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Petridis.lean](Petridis.lean#L144) at line 144
+- $( h : \mathsf{IsMinimiser} \thinspace k \thinspace \Lambda \thinspace N \thinspace A \thinspace J )$
 
-~~~lean
-theorem exists_petridis (h : k.Rich) (n : N.Over k F) (g : Generates k Y₀ Y₁ B) (y' : Between k Y₀ Y' Y₁) (t0 : 0 ≤ t) (l : 0 < Λ) :
-~~~
+Here $\mathbf{N1}$ denotes `unnormalizedTail`.
+
+The conclusion is
+
+$$
+\Lambda \cdot \mathsf{exc} \thinspace J \thinspace A \le \mathbf{N1} \thinspace k \thinspace \Lambda \thinspace N \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem share_le
+    (h : IsMinimiser k Λ N A J) :
+    Λ * exc J A ≤ unnormalizedTail k Λ N A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["GeneralSection"]
+    m2["SiteRelations"]
+    m3["Minimiser"]
+    m4["Petridis"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Complement](../../RichFields/Complement.lean) · [Divisor.GeneralSection](GeneralSection.lean) · [RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [Hull.Minimiser](../Hull/Minimiser.lean) · [Divisor.Petridis](Petridis.lean) · [Variety.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Divisor/Petridis](Petridis.lean) → [LongProducts/MarkedSection](../../../FormsAsCovers/ShtukaSquare/LongProducts/MarkedSection.lean) |
 | SteinbergRankThree | 2 | [Divisor/GeneralSection](GeneralSection.lean) → [Noether/GeneralSubsystemSample](../../../SteinbergRankThree/Descent/RationalApproximation/Noether/GeneralSubsystemSample.lean) |
 | IntersectionForm | 1 | [Divisor/PartialFractionsExistence](PartialFractionsExistence.lean) → [IntersectionForm/Count](../IntersectionForm/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

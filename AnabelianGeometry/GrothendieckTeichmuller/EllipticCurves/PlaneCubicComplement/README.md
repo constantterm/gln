@@ -16,17 +16,45 @@ One exit from this directory is [WeierstrassUniformisation](WeierstrassUniformis
 
 [PlaneCubicComplement/WeierstrassUniformisation](WeierstrassUniformisation.lean) → [Uniformization/Equation](../Uniformization/Equation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassUniformisation.lean](WeierstrassUniformisation.lean#L178) at line 178
+## Statement of `hol_iff_chart`
 
-~~~lean
-theorem wp_inj (L : PeriodPair) {u u' : ℂ} (hu : u ∉ L.lattice) (hu' : u' ∉ L.lattice)
-~~~
+In this directory, [PlaneCubicComplement.Statement](Statement.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $( f : X \thinspace P \to X \thinspace P )$
 
-~~~lean
-structure Theta (p : V → ℂ) where
-~~~
+Here $\mathbf{N1}$ denotes `IsHolomorphicSelfMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \leftrightarrow \mathsf{HolChart} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hol_iff_chart
+    (f : X P → X P) :
+    IsHolomorphicSelfMap f ↔ HolChart f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Defs"]
+    m2["Weierstrass<br/>Uniformisation"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PlaneCubicComplement.Statement](Statement.lean) · [PlaneCubicComplement.Defs](Defs.lean) · [PlaneCubicComplement.WeierstrassUniformisation](WeierstrassUniformisation.lean)
 
 ## Files here
 
@@ -45,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Uniformization | 4 | [PlaneCubicComplement/WeierstrassUniformisation](WeierstrassUniformisation.lean) → [Uniformization/Equation](../Uniformization/Equation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Tower
 
 [CocycleApproximation/Main](Main.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mem_Gal`
 
-~~~lean
-theorem ArtinGalois.BNodes9.h1SurjectiveOfKummer_holds : ArtinGalois.BNodes9.H1SurjectiveOfKummer := by
-~~~
+In this directory, [CocycleApproximation.KernelSubgroup](KernelSubgroup.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerReduction.lean](KummerReduction.lean#L11) at line 11
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem red (hC : Core) : ArtinGalois.BNodes7.H1SurjectsOntoLocalClasses := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DataSlopesBreaks"]
+    m1["KernelSubgroup"]
+    m2["PlaceAction"]
+    m3["LocalCohomologous"]
+    m4["MainTheoremsDescent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Families.DataSlopesBreaks](../../Statements/Families/DataSlopesBreaks.lean) · [CocycleApproximation.KernelSubgroup](KernelSubgroup.lean) · [CocycleApproximation.PlaceAction](PlaceAction.lean) · [CocycleApproximation.LocalCohomologous](LocalCohomologous.lean) · [Automorphy.MainTheoremsDescent](../../Statements/Automorphy/MainTheoremsDescent.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [CocycleApproximation/Main](Main.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) |
 | AutomorphicForms | 1 | [CocycleApproximation/Main](Main.lean) → [Towers/FieldLemmas](../../AutomorphicForms/Towers/FieldLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

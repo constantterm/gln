@@ -16,17 +16,49 @@ One exit from this directory is [CauchyFamily](CauchyFamily.lean), imported by [
 
 [ThetaUnits/CauchyFamily](CauchyFamily.lean) → [SideComparison/GoodTestBounds](../GoodTestBounds.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CauchyFamily.lean](CauchyFamily.lean#L53) at line 53
+## Statement of `exists_tilt`
 
-~~~lean
-theorem cauchy (lim : Tendsto (g · |>.1) 𝒱 (𝓝 g₁.1)) {V} (big : D.slow.IsBig V) (κ : ℚ) (t : ℝ) : ∀ᶠ m₀ in 𝒱, ∀ᶠ k in atTop, ∀ᶠ m in 𝒱, ∀ j ≥ k,
-~~~
+In this directory, [ThetaUnits.ApproximateSectionRelations](ApproximateSectionRelations.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( \kappa \thinspace k \thinspace g )$
 
-~~~lean
-def HasRatios (U W : ∀ i, (A i).Sub) : Prop := ∀ e ∈ Set.Ioc 0 e₀, ∀ a, (∃ x ∈ 𝓐, ‖a - x‖ ≤ e₀) → ∀ s ∈ (good Z Q f).sec e, ∀ s' ∈ (good Z Q f).sec e,
-~~~
+The conclusion is
+
+$$
+\exists \psi : D . \mathsf{outline} . E , D . \mathsf{order} \thinspace \psi = D . \mathsf{tilt} \thinspace \kappa \thinspace k \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tilt
+    (κ k g) :
+    ∃ ψ : D.outline.E, D.order ψ = D.tilt κ k g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaTranslations"]
+    m1["ThetaUnits.Approximate<br/>SectionRelations"]
+    m2["VaryingLabel"]
+    m3["ExactSections"]
+    m4["CauchyFamily"]
+    m5["SheetRelations.Approximate<br/>SectionRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaUnits.ThetaTranslations](ThetaTranslations.lean) · [ThetaUnits.ApproximateSectionRelations](ApproximateSectionRelations.lean) · [ThetaUnits.VaryingLabel](VaryingLabel.lean) · [TotalSpace.ExactSections](../../Assembly/TotalSpace/ExactSections.lean) · [ThetaUnits.CauchyFamily](CauchyFamily.lean) · [SheetRelations.ApproximateSectionRelations](../../../FarBound/Wild/Square/RankReadings/SheetRelations/ApproximateSectionRelations.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CountableFractions.lean | 1 | [ThetaUnits/Defs](Defs.lean) → [SideComparison/CountableFractions](../CountableFractions.lean) |
 | GoodTestBounds.lean | 1 | [ThetaUnits/CauchyFamily](CauchyFamily.lean) → [SideComparison/GoodTestBounds](../GoodTestBounds.lean) |
 | SheetsAlongUltrafilter.lean | 1 | [ThetaUnits/Main](Main.lean) → [SideComparison/SheetsAlongUltrafilter](../SheetsAlongUltrafilter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

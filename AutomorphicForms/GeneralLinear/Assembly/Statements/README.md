@@ -16,17 +16,55 @@ One exit from this directory is [GaussianFieldTowers](GaussianFieldTowers.lean),
 
 [Statements/GaussianFieldTowers](GaussianFieldTowers.lean) → [Covers/BorelJacquetStatement](../../../../Results/AllFields/Covers/BorelJacquetStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussianFieldTowers.lean](GaussianFieldTowers.lean#L29) at line 29
+## Statement of `Match.half`
 
-~~~lean
-structure Ring (R : Sys k → Prop) : Prop where
-~~~
+In a related module on the import path, [Artin.Lemmas](../Artin/Lemmas.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalField.lean](RationalField.lean#L46) at line 46
+- $\lbrace l \thinspace \mu \rbrace$
 
-~~~lean
-structure Step (A B N D R H : ℂ → ℂ) : Prop where
-~~~
+- $( \mathsf{key} : \mathsf{Match} \thinspace l \thinspace \mu )$
+
+- $( h \mu : \mathsf{Half} \thinspace \mu )$
+
+The conclusion is
+
+$$
+\forall z \in l , \exists j : \mathbb{Z} , 2 \cdot z . \mathsf{re} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Match.half
+    {l μ}
+    (key : Match l μ)
+    (hμ : Half μ) :
+    ∀ z ∈ l, ∃ j : ℤ, 2 * z.re = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["InfinitePlaces"]
+    m2["AllNumberFields"]
+    m3["NumberFields"]
+    m4["Frobenius"]
+    m5["Chebotarev"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Artin.Lemmas](../Artin/Lemmas.lean) · [Statements.InfinitePlaces](InfinitePlaces.lean) · [Statements.AllNumberFields](AllNumberFields.lean) · [Statement.NumberFields](../Statement/NumberFields.lean) · [Artin.Frobenius](../Artin/Frobenius.lean) · [Artin.Chebotarev](../Artin/Chebotarev.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Artin | 16 | [Statements/RationalField](RationalField.lean) → [Artin/Lemmas](../Artin/Lemmas.lean) |
 | Eigenforms | 6 | [Statements/RationalField](RationalField.lean) → [Eigenforms/ConstantTermIntegral](../Eigenforms/ConstantTermIntegral.lean) |
 | EulerProducts | 6 | [Statements/RationalField](RationalField.lean) → [EulerProducts/GammaNonvanishing](../EulerProducts/GammaNonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

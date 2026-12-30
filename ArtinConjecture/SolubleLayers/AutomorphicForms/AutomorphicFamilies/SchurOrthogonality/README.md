@@ -16,17 +16,55 @@ One exit from this directory is [MirabolicPeriod](MirabolicPeriod.lean), importe
 
 [SchurOrthogonality/MirabolicPeriod](MirabolicPeriod.lean) → [AutomorphicFamilies/SchurOrthogonalitySplit](../SchurOrthogonalitySplit.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MirabolicPeriod.lean](MirabolicPeriod.lean#L62) at line 62
+## Statement of `exists_fix`
 
-~~~lean
-theorem dist {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k} (Q : QS G) {m} {σ₁ σ₂ : LocalCorrespondence.Irr Q.x (m + 1)}
-~~~
+In this directory, [SchurOrthogonality.CentralShell](CentralShell.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralShell.lean](CentralShell.lean#L79) at line 79
+- $\lbrace \sigma : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-theorem kirillovProduct_delta (D : LocalCorrespondence.Ms x) {σ : LocalCorrespondence.Irr x (m + 1)} {ψ J W u} (hW : W ∈ σ.Wh ψ) (hu : u ∈ σ.Wh ψ) (d : Dl ψ J u) (fix : ∀ j ∈ J, W j = W 1) :
-~~~
+- $\lbrace \psi \thinspace W \rbrace$
+
+- $( h : W \in \sigma . \mathsf{Wh} \thinspace \psi )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists J : \mathsf{OpenSubgroup} \thinspace ( x . G \thinspace n ) , \forall j \in J , W \thinspace j = W \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fix
+    {σ : LocalCorrespondence.Irr x n}
+    {ψ W}
+    (h : W ∈ σ.Wh ψ) :
+    ∃ J : OpenSubgroup (x.G n), ∀ j ∈ J, W j = W 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairingSplits"]
+    m1["CentralShell"]
+    m2["SchurOrthogonalitySplit"]
+    m3["MirabolicPeriod"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SupercuspidalTestFunctions.PairingSplits](../../../../GaloisFields/PadicGroups/SupercuspidalTestFunctions/PairingSplits.lean) · [SchurOrthogonality.CentralShell](CentralShell.lean) · [AutomorphicFamilies.SchurOrthogonalitySplit](../SchurOrthogonalitySplit.lean) · [SchurOrthogonality.MirabolicPeriod](MirabolicPeriod.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SchurOrthogonalitySplit.lean | 2 | [SchurOrthogonality/CentralShell](CentralShell.lean) → [AutomorphicFamilies/SchurOrthogonalitySplit](../SchurOrthogonalitySplit.lean) |
 | KirillovProduct | 1 | [SchurOrthogonality/MirabolicPeriod](MirabolicPeriod.lean) → [KirillovProduct/Local](../KirillovProduct/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LogarithmOverBase/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L143) at line 143
+## Statement of `padicEmbedding_coe_padicInt`
 
-~~~lean
-theorem logarithmOverBase_holds (p : ℕ) [Fact p.Prime] : LogarithmOverBase p := by
-~~~
+In this directory, [LogarithmOverBase.Main](Main.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `padicEmbeddingExtension`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace S \thinspace ( x : \mathbb{Q} \mathbf{N1} [ p ] ) = S . \iota \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicEmbedding_coe_padicInt
+    (x : ℤ_[p]) :
+    padicEmbeddingExtension S (x : ℚ_[p]) = S.ι x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafStatements"]
+    m1["Main"]
+    m2["PolydiscExponential"]
+    m3["FormalExponential"]
+    m4["LeafFromCurvesAndDiscs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeafFromCurves.LeafStatements](../LeafStatements.lean) · [LogarithmOverBase.Main](Main.lean) · [KummerTheory.PolydiscExponential](../../PadicPeriodAnalysis/KummerTheory/PolydiscExponential.lean) · [CleanQuotient.FormalExponential](../../SenTheoryFullRank/CleanQuotient/FormalExponential.lean) · [LeafFromCurves.LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafFromCurvesAndDiscs.lean | 1 | [LogarithmOverBase/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

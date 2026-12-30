@@ -16,17 +16,53 @@ One exit from this directory is [Character](Character.lean), imported by [Famili
 
 [DatumGalois/Character](Character.lean) → [DatumExistence/Main](../DatumExistence/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L5) at line 5
+## Statement of `fix_conj`
 
-~~~lean
-theorem ArtinGalois.Fam.F0_join.pPsi_holds : ArtinGalois.Fam.F0_join.CharacterAndWeightProperties := by
-~~~
+In this directory, [DatumGalois.FrobeniusSign](FrobeniusSign.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $\lbrace s : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.F0_join.pOm_holds : ArtinGalois.Fam.F0_join.POm := by
-~~~
+- $( \mathsf{hs} : \forall g : \mathsf{AbsGaloisRat} , g \thinspace s = s \lor g \thinspace s = - s )$
+
+- $( \sigma \thinspace f : \mathsf{AbsGaloisRat} )$
+
+The conclusion is
+
+$$
+( \sigma^{-1} \cdot f \cdot \sigma ) \thinspace s = s \leftrightarrow f \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_conj
+    {s : Qb}
+    (hs : ∀ g : AbsGaloisRat, g s = s ∨ g s = -s)
+    (σ f : AbsGaloisRat) :
+    (σ⁻¹ * f * σ) s = s ↔ f s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallPlace"]
+    m1["FrobeniusSign"]
+    m2["PowerSums"]
+    m3["FromCharacters"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DatumGalois.SmallPlace](SmallPlace.lean) · [DatumGalois.FrobeniusSign](FrobeniusSign.lean) · [Semisimple.PowerSums](../../../../Reciprocity/RegularWeight/GaloisRepresentations/Semisimple/PowerSums.lean) · [ProsolubleField.FromCharacters](../../NumberFields/ProsolubleField/FromCharacters.lean) · [DatumGalois.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DatumExistence | 2 | [DatumGalois/Character](Character.lean) → [DatumExistence/Main](../DatumExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

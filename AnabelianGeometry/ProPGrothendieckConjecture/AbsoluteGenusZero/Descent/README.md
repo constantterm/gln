@@ -16,17 +16,50 @@ One exit from this directory is [SmoothAction](SmoothAction.lean), imported by [
 
 [Descent/SmoothAction](SmoothAction.lean) → [ConstantExtensionStabilizers/Main](../ConstantExtensionStabilizers/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothAction.lean](SmoothAction.lean#L58) at line 58
+## Statement of `geometricGroup_fixes_constants`
 
-~~~lean
-theorem curve_group_of_smooth_action {p : ℕ} [Fact p.Prime] {K k Q E F N : Type} [Field K] [Field k] [CharZero k] [IsAlgClosed k] [Algebra K k] [Algebra.IsAlgebraic K k]
-~~~
+In this directory, [Descent.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L106) at line 106
+- $( s : \mathsf{Ge} \thinspace M )$
 
-~~~lean
-theorem coordinateSystemDescent_of_embeddingInActions (ly : LayersGenusZero) (tl : LayerTowerIntersection) (ex : SubfieldMapExtension) (em : EmbeddingInActions) (xa : FieldMapsMoveCrossRatios) : Coordin…
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+s . 1 \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricGroup_fixes_constants
+    (s : Ge M)
+    (c : k) :
+    s.1 (algebraMap k F c) = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothAction"]
+    m1["Main"]
+    m2["NormalisedCoordinates"]
+    m3["DoubleCoverNumberField"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Descent.SmoothAction](SmoothAction.lean) · [Descent.Main](Main.lean) · [Descent.NormalisedCoordinates](NormalisedCoordinates.lean) · [CurveGroupHomomorphisms.DoubleCoverNumberField](../../CurveGroupHomomorphisms/DoubleCoverNumberField.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [Descent/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | ConstantExtensionStabilizers | 1 | [Descent/SmoothAction](SmoothAction.lean) → [ConstantExtensionStabilizers/Main](../ConstantExtensionStabilizers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [JacquetShalikaBound](JacquetShalikaBound.lean),
 
 [CuspidalSupport/JacquetShalikaBound](JacquetShalikaBound.lean) → [Transfer/FinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [JacquetShalikaBound.lean](JacquetShalikaBound.lean#L41) at line 41
+## Statement of `map_twist_one`
 
-~~~lean
-theorem LocalLanglandsTheory.s_small : LocalLanglandsTheory.St_small := fun K k _ A =>
-~~~
+In this directory, [CuspidalSupport.HenniartIsometry](HenniartIsometry.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HenniartIsometry.lean](HenniartIsometry.lean#L95) at line 95
+- $( S : \mathsf{Multiset} \thinspace ( \mathsf{Cl} \thinspace x ) )$
 
-~~~lean
-theorem henniartIsometry_holds : HenniartIsometry := by
-~~~
+The conclusion is
+
+$$
+S . \mathsf{map} \thinspace ( \mathsf{tw} \thinspace 1 ) = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_twist_one
+    (S : Multiset (Cl x)) :
+    S.map (tw 1) = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["HenniartIsometry"]
+    m2["WeilCharacter"]
+    m3["FromPrerequisites"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility.Propositions](../Compatibility/Propositions.lean) · [CuspidalSupport.HenniartIsometry](HenniartIsometry.lean) · [CuspidalSupport.WeilCharacter](WeilCharacter.lean) · [Compatibility.FromPrerequisites](../Compatibility/FromPrerequisites.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compatibility | 3 | [CuspidalSupport/HenniartIsometry](HenniartIsometry.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
 | Results | 2 | [CuspidalSupport/JacquetShalikaBound](JacquetShalikaBound.lean) → [Transfer/FinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) |
 | GodementJacquet | 1 | [CuspidalSupport/JacquetShalikaBound](JacquetShalikaBound.lean) → [GodementJacquet/RankinSelbergProduct](../GodementJacquet/RankinSelbergProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ArtinFormalism/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `iff_weak`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [ArtinFormalism.FrobeniusClasses](FrobeniusClasses.lean#L220) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteImage.lean](FiniteImage.lean#L9) at line 9
+- $( c : \mathsf{Continuous} \thinspace \rho )$
 
-~~~lean
-theorem s_finite : ForAll FiniteImage := fun F L _ _ _ _ _ n ρ c => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Corresponds} \thinspace \rho \thinspace A \leftrightarrow \mathsf{Weak} \thinspace \rho \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_weak
+    (c : Continuous ρ) :
+    Corresponds ρ A ↔ Weak ρ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FrobeniusClasses"]
+    m2["ZetaStatement"]
+    m3["Main"]
+    m4["RestrictionInduction"]
+    m5["CentralCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinFormalism.Statement](Statement.lean) · [ArtinFormalism.FrobeniusClasses](FrobeniusClasses.lean) · [ArtinFormalism.ZetaStatement](ZetaStatement.lean) · [IsobaricReciprocity.Main](../../AutomorphicForms/IsobaricReciprocity/Main.lean) · [ArtinFormalism.RestrictionInduction](RestrictionInduction.lean) · [ArtinFormalism.CentralCharacters](CentralCharacters.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 7 | [ArtinFormalism/Main](Main.lean) → [SenTheory/Main](../../../AllFields/SenTheory/Main.lean) |
 | Main.lean | 1 | [ArtinFormalism/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

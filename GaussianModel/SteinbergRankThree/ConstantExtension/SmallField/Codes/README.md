@@ -16,17 +16,50 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Consta
 
 [Codes/Frobenius](Frobenius.lean) → [SmallField/Codes](../Codes.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L54) at line 54
+## Statement of `mem`
 
-~~~lean
-theorem fields {M : Cover Θ (.prod GalQ)} (t : TrueFrobenius M) (le : M.field ≤ N.field) :
-~~~
+In this directory, [Codes.MeanDistance](MeanDistance.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Periods.lean](Periods.lean#L112) at line 112
+- $( h : \mathsf{Test} \thinspace f )$
 
-~~~lean
-theorem likely_periods [Integers.Large L] [Integers.Large L'] (faithful : Faithful 𝔽)
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+f \thinspace x \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (h : Test f)
+    (x) :
+    f x ∈ Set.Icc 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Packings"]
+    m1["MeanDistance"]
+    m2["LinearAlgebra"]
+    m3["PrimeCongruences"]
+    m4["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibres.Packings](../../../../Foundations/Fibres/Packings.lean) · [Codes.MeanDistance](MeanDistance.lean) · [Galois.LinearAlgebra](../../../../Foundations/Galois/LinearAlgebra.lean) · [Codes.PrimeCongruences](../../Codes/PrimeCongruences.lean) · [Codes.Periods](Periods.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Codes.lean | 1 | [Codes/Frobenius](Frobenius.lean) → [SmallField/Codes](../Codes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

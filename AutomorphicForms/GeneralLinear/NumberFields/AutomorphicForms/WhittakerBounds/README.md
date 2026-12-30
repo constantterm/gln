@@ -16,17 +16,47 @@ One exit from this directory is [RootExchangeBounds](RootExchangeBounds.lean), i
 
 [WhittakerBounds/RootExchangeBounds](RootExchangeBounds.lean) → [RankinSelbergPairs/Defs](../../LFunctions/RankinSelbergPairs/Defs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootExchangeBounds.lean](RootExchangeBounds.lean#L89) at line 89
+## Statement of `psi_neg`
 
-~~~lean
-theorem down (H : St_lie k) (H' : SobolevNormRules k) {D N : (Ad k)ˣ} (hD : IsDif D) (hN : IsModulus₂ Set.univ N) (hn : 0 < n) (h : n ≤ m) (hq : n ≤ q) (hm : q < m) (r : ℕ) :
-~~~
+In this directory, [WhittakerBounds.RootExchangeBounds](RootExchangeBounds.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierWhittakerLowerBound.lean](FourierWhittakerLowerBound.lean#L179) at line 179
+- $( x : \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem s_omega (li : St_lie k) (nb : SobolevNormRules k) (ct : St_count k) : St_omega k := by
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace ( - x ) = \mathsf{conj} \thinspace ( \mathsf{psi} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_neg
+    (x : Ad k) :
+    psi (-x) = conj (psi x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnTranslation"]
+    m1["RootExchangeBounds"]
+    m2["RootExchangePatterns"]
+    m3["Defs"]
+    m4["LocalIntegralCutoff"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerBounds.ColumnTranslation](ColumnTranslation.lean) · [WhittakerBounds.RootExchangeBounds](RootExchangeBounds.lean) · [WhittakerBounds.RootExchangePatterns](RootExchangePatterns.lean) · [RankinSelbergPairs.Defs](../../LFunctions/RankinSelbergPairs/Defs.lean) · [ConductorGrowth.LocalIntegralCutoff](../../LFunctions/ConductorGrowth/LocalIntegralCutoff.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 6 | [WhittakerBounds/FourierWhittakerLowerBound](FourierWhittakerLowerBound.lean) → [ConductorGrowth/FromLastSteps](../../LFunctions/ConductorGrowth/FromLastSteps.lean) |
 | UnramifiedPlaces | 1 | [WhittakerBounds/AdelicCubeMeans](AdelicCubeMeans.lean) → [MajorArcs/WhittakerUnfolding](../../../../UnramifiedPlaces/Rigidity/MajorArcs/WhittakerUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

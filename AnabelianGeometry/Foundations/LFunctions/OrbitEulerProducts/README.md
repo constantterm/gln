@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Famili
 
 [OrbitEulerProducts/Statement](Statement.lean) → [DefinableFunctions/ValuesAtPlaces](../../Families/DefinableFunctions/ValuesAtPlaces.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `dlog_inv_oneSubCMulXPowUnit`
 
-~~~lean
-def unitGroupRingBracket {k : Type} [Field k] (a : k) : MonoidAlgebra ℤ kˣ :=
-~~~
+In this directory, [OrbitEulerProducts.LogarithmicDerivativeUniqueness](LogarithmicDerivativeUniqueness.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( y : R )$
 
-~~~lean
-theorem weighted_orbit_euler_product : WeightedOrbitEulerProduct := by
-~~~
+- $\lbrace f : \mathbb{N} \rbrace$
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `oneSubCMulXPowUnit`, $\mathbf{N2}$ denotes `eulerFactorGeometricSeries`.
+
+The conclusion is
+
+$$
+\mathsf{dlog} \thinspace ( \mathbf{N1} \thinspace y \thinspace f )^{-1} = \mathbf{N2} \thinspace y \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dlog_inv_oneSubCMulXPowUnit
+    (y : R)
+    {f : ℕ}
+    (hf : f ≠ 0) :
+    dlog (oneSubCMulXPowUnit y f)⁻¹ = eulerFactorGeometricSeries y f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicDerivative"]
+    m1["Logarithmic<br/>DerivativeUniqueness"]
+    m2["EulerFactors"]
+    m3["EulerFactorComparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OrbitEulerProducts.LogarithmicDerivative](LogarithmicDerivative.lean) · [OrbitEulerProducts.LogarithmicDerivativeUniqueness](LogarithmicDerivativeUniqueness.lean) · [OrbitEulerProducts.EulerFactors](EulerFactors.lean) · [OrbitEulerProducts.EulerFactorComparison](EulerFactorComparison.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitRootZeta | 2 | [OrbitEulerProducts/Main](Main.lean) → [UnitRootZeta/RootMultisets](../UnitRootZeta/RootMultisets.lean) |
 | Families | 1 | [OrbitEulerProducts/Statement](Statement.lean) → [DefinableFunctions/ValuesAtPlaces](../../Families/DefinableFunctions/ValuesAtPlaces.lean) |
 | PermutationZeta | 1 | [OrbitEulerProducts/Statement](Statement.lean) → [PermutationZeta/Statements](../PermutationZeta/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

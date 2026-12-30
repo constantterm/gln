@@ -16,17 +16,50 @@ One exit from this directory is [CommutingDerivatives](CommutingDerivatives.lean
 
 [HeatEquation/CommutingDerivatives](CommutingDerivatives.lean) → [ThetaSeries/RegularConnection](../../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/RegularConnection.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommutingDerivatives.lean](CommutingDerivatives.lean#L159) at line 159
+## Statement of `partialDeriv_fin_eq_partialDeriv`
 
-~~~lean
-theorem partialDeriv_foldr_partialDeriv_slice_comm {G : (ι → ℂ) × (κ → ℂ) → ℂ} (hG : ∀ w, AnalyticAt ℂ G (0, w)) (ν : ι) (L : List κ) :
-~~~
+In this directory, [HeatEquation.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $( k : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem exists_thetaJet_heat_equation (h : Std Φ K l) : ∃ c₀ c₁ c₂ c₃, (∀ ν i, c₀ ν i ∈ RegK Φ K) ∧ (∀ ν i s, c₁ ν i s ∈ RegK Φ K) ∧
-~~~
+- $( f : ( \mathsf{Fin} \thinspace g \to \mathbb{C} ) \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{pd} \thinspace k \thinspace f = \mathsf{partialDerivAt} \thinspace k \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialDeriv_fin_eq_partialDeriv
+    (k : Fin g)
+    (f : (Fin g → ℂ) → ℂ) :
+    pd k f = partialDerivAt k f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KeyIdentity"]
+    m1["Main"]
+    m2["LevelInvertible"]
+    m3["All"]
+    m4["SizeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeatEquation.KeyIdentity](KeyIdentity.lean) · [HeatEquation.Main](Main.lean) · [TorsionTower.LevelInvertible](../TorsionTower/LevelInvertible.lean) · [TorsionTower.All](../TorsionTower/All.lean) · [TowerSizes.SizeBound](../TowerSizes/SizeBound.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 1 | [HeatEquation/CommutingDerivatives](CommutingDerivatives.lean) → [ThetaSeries/RegularConnection](../../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/RegularConnection.lean) |
 | TorsionTower | 1 | [HeatEquation/Main](Main.lean) → [TorsionTower/All](../TorsionTower/All.lean) |
 | TowerSizes | 1 | [HeatEquation/Main](Main.lean) → [TowerSizes/SizeBound](../TowerSizes/SizeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

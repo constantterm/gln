@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSimpson/Ass
 
 [Analyticity/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `series_rd_zero`
 
-~~~lean
-theorem analyticity_of_fieldNaturality : W0 → RestrictionSmallCharts → FirstAuxiliaryReduction → FieldNaturality → LevelZeroOnSheet → CornerAnalyticAlongLine := fun w => auxiliary_main_reduction w.2.2.2…
-~~~
+In this directory, [Analyticity.SeriesValue](SeriesValue.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L20) at line 20
+- $( K \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem auxiliary_main_reduction (mo : CompletedChartRingExists) (ck : CircleChartsWithDerivation) (re : RestrictionSmallCharts) (hu : FirstAuxiliaryReduction) (hf : FieldNaturality) (sg : LevelZeroOnSh…
-~~~
+Here $\mathbf{N1}$ denotes `truncatedSeriesCoordinate`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace z \thinspace i \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem series_rd_zero
+    (K i : ℕ) :
+    truncatedSeriesCoordinate K z i 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction<br/>StatementsPart01"]
+    m1["SeriesValue"]
+    m2["CharacterInversion"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroupActions.ReductionStatementsPart01](../../ReductionStatementsPart01.lean) · [Analyticity.SeriesValue](SeriesValue.lean) · [SeriesGrowth.CharacterInversion](../../SeriesGrowth/CharacterInversion.lean) · [Analyticity.Existence](Existence.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Analyticity/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HyperbolicCurves | 1 | [Analyticity/Existence](Existence.lean) → [KernelTrace/KoszulCocycles](../../../HyperbolicCurves/MetabelianUnipotent/KernelTrace/KoszulCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

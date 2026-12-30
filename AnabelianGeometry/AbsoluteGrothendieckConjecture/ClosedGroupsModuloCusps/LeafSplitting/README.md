@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafSplitting/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_leaf_boundary_mul_eq`
 
-~~~lean
-theorem s_main : S_Cut p :=
-~~~
+In this directory, [LeafSplitting.LevelZeroComparison](LevelZeroComparison.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectionMatrixBound.lean](ConnectionMatrixBound.lean#L149) at line 149
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem levelZeroModuleExists_holds : LevelZeroModuleExists p := fun _ _ _ _ hd =>
-~~~
+Here $\mathbf{N1}$ denotes `levelCharSubOne`.
+
+The conclusion is
+
+$$
+\exists S \in \mathsf{levelZeroRing} \thinspace Z \thinspace n \thinspace a , ( \mathsf{Lc} \thinspace Z \thinspace \mathsf{lam} \thinspace \zeta \thinspace a ) . d \thinspace Z . \mathsf{r0} \cdot S = \mathbf{N1} \thinspace Z \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_leaf_boundary_mul_eq
+    (n : ℕ) :
+    ∃ S ∈ levelZeroRing Z n a, (Lc Z lam ζ a).d Z.r0 * S = levelCharSubOne Z a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafComparison"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.LeafSplitting.LevelZeroComparison"]
+    m2["LevelDescent.Main"]
+    m3["LeafSplitting.Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.LeafSplitting.LevelZeroComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeafSplitting.LeafComparison](LeafComparison.lean) · [LeafSplitting.LevelZeroComparison](LevelZeroComparison.lean) · [LevelDescent.Main](../../LeafConnection/LevelDescent/Main.lean) · [LeafSplitting.Main](Main.lean) · [LeafSplitting.LevelZeroComparison](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LeafSplitting/LevelZeroComparison.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafLattices | 3 | [LeafSplitting/Statement](Statement.lean) → [LeafLattices/LineBasis](../LeafLattices/LineBasis.lean) |
 | ClassTheorems.lean | 1 | [LeafSplitting/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | SmallPolynomials | 1 | [LeafSplitting/Main](Main.lean) → [SmallPolynomials/LeafSplitting](../SmallPolynomials/LeafSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

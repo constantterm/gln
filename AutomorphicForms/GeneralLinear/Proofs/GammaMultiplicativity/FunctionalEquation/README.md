@@ -16,17 +16,49 @@ One exit from this directory is [Unfolding](Unfolding.lean), imported by [Genera
 
 [FunctionalEquation/Unfolding](Unfolding.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unfolding.lean](Unfolding.lean#L9) at line 9
+## Statement of `transposeInv_mul_distrib`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → EisensteinSums.MirabolicCoefficientProperties → Eisenstei…
-~~~
+In this directory, [FunctionalEquation.Global](Global.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L44) at line 44
+- $( g \thinspace h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef4 → ReductionTheory.Red…
-~~~
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace ( g \cdot h ) = \mathbf{N1}_{3} \thinspace g \cdot \mathbf{N1}_{3} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transposeInv_mul_distrib
+    (g h : GL (Fin n) R) :
+    transposeInverse₃ (g * h) = transposeInverse₃ g * transposeInverse₃ h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalIntegral"]
+    m1["Global"]
+    m2["RankinSelbergIntegral"]
+    m3["Monotonicity"]
+    m4["DiagonalSigns"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GammaMultiplicativity.GlobalIntegral](../../../GammaMultiplicativity/GlobalIntegral.lean) · [FunctionalEquation.Global](Global.lean) · [FunctionalEquation.RankinSelbergIntegral](../../ArchimedeanConverse/FunctionalEquation/RankinSelbergIntegral.lean) · [GaugeBounds.Monotonicity](../GaugeBounds/Monotonicity.lean) · [FunctionalEquation.DiagonalSigns](../../ArchimedeanConverse/FunctionalEquation/DiagonalSigns.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanConverse | 1 | [FunctionalEquation/Global](Global.lean) → [FunctionalEquation/RankinSelbergIntegral](../../ArchimedeanConverse/FunctionalEquation/RankinSelbergIntegral.lean) |
 | EveryPlace | 1 | [FunctionalEquation/Unfolding](Unfolding.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

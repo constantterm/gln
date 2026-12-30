@@ -16,17 +16,50 @@ One exit from this directory is [PermutationStatement](PermutationStatement.lean
 
 [ProSigmaLevels/PermutationStatement](PermutationStatement.lean) → [ProSigmaTower/UniquenessAndLifts](../ProSigmaTower/UniquenessAndLifts.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PermutationStatement.lean](PermutationStatement.lean#L110) at line 110
+## Statement of `mem_stab`
 
-~~~lean
-theorem existsUniqueTowerAutomorphism_of_cuspPermutation (hU : CuspPermutationUniqueness) (hN : CuspPermutationExistsNoModel) (hM : CuspPermutationExistsWithModel) : ExistsUniqueTowerAutomorphism := by
-~~~
+In this directory, [ProSigmaLevels.ConjugatePlaces](ConjugatePlaces.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateConstants.lean](IntermediateConstants.lean#L80) at line 80
+- $( W : \mathbf{N1} \thinspace k \thinspace L \thinspace A \thinspace \mathsf{Si} \thinspace \mathsf{S0} )$
 
-~~~lean
-theorem levelTowerHurwitzCount_of_tower_of_hurwitz (hT : LevelGaloisCoverTower) (hH : SigmaCoverTameHurwitz) : LevelTowerHurwitzCount := by
-~~~
+- $( \tau : \mathbf{N2} \thinspace k \thinspace L \thinspace A \thinspace \mathsf{Si} \thinspace \mathsf{S0} )$
+
+Here $\mathbf{N1}$ denotes `sigmaTowerPlace`, $\mathbf{N2}$ denotes `sigmaGaloisGroup`, $\mathbf{N3}$ denotes `sigmaPlaceStabilizer`.
+
+The conclusion is
+
+$$
+\tau \in \mathbf{N3} \thinspace W \leftrightarrow \forall a , \tau \thinspace a \in W . 1 \leftrightarrow a \in W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stab
+    (W : sigmaTowerPlace k L A Si S0)
+    (τ : sigmaGaloisGroup k L A Si S0) :
+    τ ∈ sigmaPlaceStabilizer W ↔ ∀ a, τ a ∈ W.1 ↔ a ∈ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFieldTower"]
+    m1["ConjugatePlaces"]
+    m2["TraceOnFixedField"]
+    m3["GroupForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProSigmaLevels.FixedFieldTower](FixedFieldTower.lean) · [ProSigmaLevels.ConjugatePlaces](ConjugatePlaces.lean) · [ValuationSubrings.TraceOnFixedField](../../Valuations/ValuationSubrings/TraceOnFixedField.lean) · [HondaTateConverse.GroupForm](../HondaTateConverse/GroupForm.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [ProSigmaLevels/QuotientCurve](QuotientCurve.lean) → [TowerTransport/Main](../../FieldTheory/TowerTransport/Main.lean) |
 | HondaTateConverse | 1 | [ProSigmaLevels/ConjugatePlaces](ConjugatePlaces.lean) → [HondaTateConverse/GroupForm](../HondaTateConverse/GroupForm.lean) |
 | ProSigmaTower | 1 | [ProSigmaLevels/PermutationStatement](PermutationStatement.lean) → [ProSigmaTower/UniquenessAndLifts](../ProSigmaTower/UniquenessAndLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

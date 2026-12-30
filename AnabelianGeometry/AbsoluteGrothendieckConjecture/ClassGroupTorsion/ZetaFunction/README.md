@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [ZetaFunction/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `zetaNorm_degree_single`
 
-~~~lean
-theorem pRankBoundOfDivisorCount_of_newtonEulerProduct (hN : NewtonEulerProductLogDeriv) (hC : ClassesStatement) : PRankBoundOfDivisorCount := by
-~~~
+In this directory, [ZetaFunction.Norm](Norm.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormSurjective.lean](NormSurjective.lean#L37) at line 37
+- $( x : X )$
 
-~~~lean
-theorem invariantClassNorm_surjective (hN : NewtonEulerProductLogDeriv) (hC : ClassesStatement) (p : ℕ) (hp : 1 ≤ p) (τ : Equiv.Perm X) (P0 : X)
-~~~
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace x \thinspace n ) = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zetaNorm_degree_single
+    (x : X)
+    (n : ℤ) :
+    dg (Finsupp.single x n) = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Norm"]
+    m2["NormSurjective"]
+    m3["NormKernel"]
+    m4["EffectiveDivisorCount"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassGroupTorsion.IntermediateStatements](../IntermediateStatements.lean) · [ZetaFunction.Norm](Norm.lean) · [ZetaFunction.NormSurjective](NormSurjective.lean) · [ZetaFunction.NormKernel](NormKernel.lean) · [ZetaFunction.EffectiveDivisorCount](../../../Foundations/Curves/ZetaFunction/EffectiveDivisorCount.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 4 | [ZetaFunction/Main](Main.lean) → [Affinoids/CountableDescent](../../../ProPGrothendieckConjecture/Affinoids/CountableDescent.lean) |
 | PicardTorsionPairing | 3 | [ZetaFunction/NormSurjective](NormSurjective.lean) → [ZetaFunction/ClassNumbersFromZeta](../../PicardTorsionPairing/ZetaFunction/ClassNumbersFromZeta.lean) |
 | ClassGroupPTorsion.lean | 1 | [ZetaFunction/Main](Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../../ClassGroupPTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

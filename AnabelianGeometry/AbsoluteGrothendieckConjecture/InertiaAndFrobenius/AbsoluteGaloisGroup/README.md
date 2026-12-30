@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Inerti
 
 [AbsoluteGaloisGroup/Statement](Statement.lean) → [Cyclotomic/FrobeniusPowers](../Cyclotomic/FrobeniusPowers.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `hermiteBoundedIndexSubgroup_holds`
 
-~~~lean
-def inertiaElementsOver (k : Type) [Field k] (T : Set ℕ) : Set (AbsGaloisGroup₂ k) :=
-~~~
+In this directory, [AbsoluteGaloisGroup.Hermite](Hermite.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Hermite.lean](Hermite.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `HermiteBoundedIndexSubgroup`.
 
-~~~lean
-theorem hermiteBoundedIndexSubgroup_holds : HermiteBoundedIndexSubgroup := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermiteBoundedIndexSubgroup_holds :
+    HermiteBoundedIndexSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HermiteFiniteness"]
+    m1["Hermite"]
+    m2["Ramification"]
+    m3["FromHermiteFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsoluteGaloisGroup.HermiteFiniteness](HermiteFiniteness.lean) · [AbsoluteGaloisGroup.Hermite](Hermite.lean) · [AbsoluteGaloisGroup.Ramification](Ramification.lean) · [LimitSections.FromHermiteFrobenius](../../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cyclotomic | 1 | [AbsoluteGaloisGroup/Statement](Statement.lean) → [Cyclotomic/FrobeniusPowers](../Cyclotomic/FrobeniusPowers.lean) |
 | Foundations | 1 | [AbsoluteGaloisGroup/Hermite](Hermite.lean) → [LimitSections/FromHermiteFrobenius](../../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

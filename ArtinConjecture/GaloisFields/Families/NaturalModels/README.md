@@ -16,17 +16,47 @@ One exit from this directory is [FiniteModel](FiniteModel.lean), imported by [Li
 
 [NaturalModels/FiniteModel](FiniteModel.lean) → [Lattices/Main](../../../SolubleLayers/LinearMethod/Lattices/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteModel.lean](FiniteModel.lean#L58) at line 58
+## Statement of `pPart_mul`
 
-~~~lean
-theorem ArtinGalois.Fam.finiteCochainModelOfParts_holds : ArtinGalois.Fam.FiniteCochainModelOfParts := by
-~~~
+In this directory, [NaturalModels.TwistMultiplicative](TwistMultiplicative.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+$$
+( u \thinspace v : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem ArtinGalois.Fam.naturalFiniteCochainModel_holds : ArtinGalois.Fam.NaturalFiniteCochainModel :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pPart} \thinspace D \thinspace ( u \cdot v ) = \mathsf{pPart} \thinspace D \thinspace u \cdot \mathsf{pPart} \thinspace D \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pPart_mul
+    (u v : FiniteAdelicGL₁₁ D) :
+    pPart D (u * v) = pPart D u * pPart D v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientAlgebra"]
+    m1["TwistMultiplicative"]
+    m2["Naturality"]
+    m3["TwistedBaseChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NaturalModels.CoefficientAlgebra](CoefficientAlgebra.lean) · [NaturalModels.TwistMultiplicative](TwistMultiplicative.lean) · [NaturalModels.Naturality](Naturality.lean) · [NaturalModels.TwistedBaseChange](TwistedBaseChange.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [NaturalModels/FiniteModel](FiniteModel.lean) → [Lattices/Main](../../../SolubleLayers/LinearMethod/Lattices/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

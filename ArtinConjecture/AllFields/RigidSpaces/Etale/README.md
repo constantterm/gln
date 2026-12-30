@@ -16,17 +16,50 @@ One exit from this directory is [FrobeniusGenerators](FrobeniusGenerators.lean),
 
 [Etale/FrobeniusGenerators](FrobeniusGenerators.lean) → [RigidSpaces/FFinite](../FFinite.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusGenerators.lean](FrobeniusGenerators.lean#L209) at line 209
+## Statement of `snd_graph`
 
-~~~lean
-theorem Perf.wittVector [CharP A p] [PerfectRing A p] : Perf p (WittVector p A) :=
-~~~
+In this directory, [Etale.UniqueLifting](UniqueLifting.lean#L167) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusCriterion.lean](FrobeniusCriterion.lean#L176) at line 176
+- $( D : \mathsf{Derivation} \thinspace \mathbb{Z} \thinspace B \thinspace M )$
 
-~~~lean
-theorem etale_ultraRing [IsLocalRing A] : PEtale p (algebraMap A (UltraRing A)) := by
-~~~
+- $( b )$
+
+The conclusion is
+
+$$
+( \mathsf{graph} \thinspace D \thinspace b ) . \mathsf{snd} = D \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_graph
+    (D : Derivation ℤ B M)
+    (b) :
+    (graph D b).snd = D b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicCompleteness"]
+    m1["UniqueLifting"]
+    m2["Defs"]
+    m3["FrobeniusCriterion"]
+    m4["GroupRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CommutativeAlgebra.AdicCompleteness](../../../SolubleLayers/Algebra/CommutativeAlgebra/AdicCompleteness.lean) · [Etale.UniqueLifting](UniqueLifting.lean) · [RigidSpaces.Defs](../Defs.lean) · [Etale.FrobeniusCriterion](FrobeniusCriterion.lean) · [Etale.GroupRing](GroupRing.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Etale.lean | 2 | [Etale/FrobeniusCriterion](FrobeniusCriterion.lean) → [RigidSpaces/Etale](../Etale.lean) |
 | FFinite.lean | 1 | [Etale/FrobeniusGenerators](FrobeniusGenerators.lean) → [RigidSpaces/FFinite](../FFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

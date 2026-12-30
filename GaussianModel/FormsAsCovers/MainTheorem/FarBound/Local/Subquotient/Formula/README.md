@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [TorsionSheavesSh
 
 [Formula/Main](Main.lean) → [LocalComparison/LargeField](../../../TorsionSheavesShort/LocalComparison/LargeField.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L156) at line 156
+## Statement of `exists_excess`
 
-~~~lean
-theorem hasScripts_of_eventuallyExchanges (E : Diagonal.Base X') (cv : IsConvex A ∧ IsConvex g.1 ∧ IsConvex U) (g0 : 0 ≤ g.1) (big : IsLarge A) (large : IsLarge U) (halves : C.EventuallyExchanges X'.fir…
-~~~
+In this directory, [Formula.Excess](Excess.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerBound.lean](CornerBound.lean#L188) at line 188
+- $( d^{\prime} : \mathbb{N} )$
 
-~~~lean
-theorem exists_corner_bound [RamanujanBound.IsHard (lin K)] {a b area} (a0 : 0 ≤ a) {C : ℕ → Boxes.Cross V y} {E : ∀ j, Design (Block α) D₀ link (C j)} (suits : ∀ j, st.Suits t a b area (E j))
-~~~
+- $[ \mathsf{NeZero} \thinspace d^{\prime} ]$
+
+The conclusion is
+
+$$
+\exists L \gt ( \mathsf{Lift} . \mathsf{numbers} \thinspace d^{\prime} ) . N + d^{\prime} , \exists C \ge 0 , \mathsf{HasExcess} \thinspace d^{\prime} \thinspace L \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_excess
+    (d' : ℕ)
+    [NeZero d'] :
+    ∃ L > (Lift.numbers d').N + d', ∃ C ≥ 0, HasExcess d' L C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Excess"]
+    m2["PolynomialsAndScalars"]
+    m3["SimpleFamilies"]
+    m4["BoxedBlocks"]
+    m5["DirectSumExcess"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifts.Main](../Lifts/Main.lean) · [Formula.Excess](Excess.lean) · [Lifts.PolynomialsAndScalars](../Lifts/PolynomialsAndScalars.lean) · [Line.SimpleFamilies](../../Line/SimpleFamilies.lean) · [Formula.BoxedBlocks](BoxedBlocks.lean) · [MultipleCovers.DirectSumExcess](../../../LongSheaves/MultipleCovers/DirectSumExcess.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 5 | [Formula/CornerBound](CornerBound.lean) → [Tilts/TiltedAveraging](../../../TorsionSheavesShort/Tilts/TiltedAveraging.lean) |
 | Boxes | 1 | [Formula/CornerLattices](CornerLattices.lean) → [Boxes/BundleDegrees](../Boxes/BundleDegrees.lean) |
 | Thickening | 1 | [Formula/Main](Main.lean) → [Thickening/FormulaHypotheses](../Thickening/FormulaHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [PowerSeriesAction](PowerSeriesAction.lean), imp
 
 [LeafBundleTheorem/PowerSeriesAction](PowerSeriesAction.lean) → [Jets/RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesAction.lean](PowerSeriesAction.lean#L360) at line 360
+## Statement of `pos_and_lt_one_of_mem_admissibleNormRadii`
 
-~~~lean
-theorem shrink_thm (S : W4Base p Cp G) (cs : Cp) : twistFactorNearOne S cs := by
-~~~
+In this directory, [LeafBundleTheorem.PowerSeriesAction](PowerSeriesAction.lean#L271) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connection.lean](Connection.lean#L192) at line 192
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem levelConnectionProps_thm : levelConnectionProps N := by
-~~~
+- $( \mathsf{hr} : r \in \mathbf{N1} \thinspace \mathsf{Cp} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `admissibleNormRadii`.
+
+The conclusion is
+
+$$
+0 \lt r \land r \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_and_lt_one_of_mem_admissibleNormRadii
+    {r : ℝ}
+    (hr : r ∈ admissibleNormRadii Cp p) :
+    0 < r ∧ r < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PowerSeriesAction"]
+    m2["Derivation"]
+    m3["RadiiAndCharacters"]
+    m4["RestrictedAction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafBundleTheorem.Statement](Statement.lean) · [LeafBundleTheorem.PowerSeriesAction](PowerSeriesAction.lean) · [TateAlgebra.Derivation](../TateAlgebra/Derivation.lean) · [Jets.RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) · [Truncations.RestrictedAction](../../HodgeTateWeights/Truncations/RestrictedAction.lean) · [SenDeterminant.Main](../../OpenGroupSplitting/SenDeterminant/Main.lean)
 
 ## Files here
 
@@ -74,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostOrthogonalBases | 5 | [LeafBundleTheorem/Connection](Connection.lean) → [AlmostOrthogonalFamily/Generation](../../AlmostOrthogonalBases/AlmostOrthogonalFamily/Generation.lean) |
 | MultiplicativeFormalGroupLeaf | 4 | [LeafBundleTheorem/PowerSeriesAction](PowerSeriesAction.lean) → [LeafTheorem/ClassDecompositionTower](../../MultiplicativeFormalGroupLeaf/LeafTheorem/ClassDecompositionTower.lean) |
 | OpenGroupSplitting | 3 | [LeafBundleTheorem/PowerSeriesAction](PowerSeriesAction.lean) → [SenDeterminant/Main](../../OpenGroupSplitting/SenDeterminant/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

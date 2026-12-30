@@ -16,17 +16,53 @@ One exit from this directory is [SectionIndependence](SectionIndependence.lean),
 
 [ClassSums/SectionIndependence](SectionIndependence.lean) → [LimitClasses/Regrouping](../LimitClasses/Regrouping.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionIndependence.lean](SectionIndependence.lean#L33) at line 33
+## Statement of `exists_lt_and_forall_lt_finset`
 
-~~~lean
-theorem uniq_sec (B : polydiscConnectionBundle p C' g act d) (hp : 0 < p) {r : ℝ}
-~~~
+In this directory, [ClassSums.Uniqueness](Uniqueness.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Linearity.lean](Linearity.lean#L17) at line 17
+- $( D : \mathsf{Finset} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem clsVec_linear (N : leafBundle S L Y) {j : ℕ} {H' : Subgroup G}
-~~~
+- $\lbrace \mu : \mathbb{R} \rbrace$
+
+- $( h : \forall d \in D , \mu \lt d )$
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , \mu \lt t \land \forall d \in D , t \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_and_forall_lt_finset
+    (D : Finset ℝ)
+    {μ : ℝ}
+    (h : ∀ d ∈ D, μ < d) :
+    ∃ t : ℝ, μ < t ∧ ∀ d ∈ D, t < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialDensity"]
+    m1["Uniqueness"]
+    m2["VectorIndependence"]
+    m3["SectionIndependence"]
+    m4["GaussNormBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RungeTheorem.PolynomialDensity](../../../PadicPeriodAnalysis/RungeTheorem/PolynomialDensity.lean) · [ClassSums.Uniqueness](Uniqueness.lean) · [ClassSums.VectorIndependence](VectorIndependence.lean) · [ClassSums.SectionIndependence](SectionIndependence.lean) · [ApproximateIndicators.GaussNormBounds](../../../DiscClasses/ApproximateIndicators/GaussNormBounds.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitClasses | 3 | [ClassSums/SectionIndependence](SectionIndependence.lean) → [LimitClasses/Regrouping](../LimitClasses/Regrouping.lean) |
 | DecompositionTower | 1 | [ClassSums/Linearity](Linearity.lean) → [DecompositionTower/ClassSumLinearity](../DecompositionTower/ClassSumLinearity.lean) |
 | DirectImageBound | 1 | [ClassSums/GrowthBasic](GrowthBasic.lean) → [DirectImageBound/PiecesConnection](../DirectImageBound/PiecesConnection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

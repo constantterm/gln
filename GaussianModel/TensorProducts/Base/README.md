@@ -16,17 +16,47 @@ One exit from this directory is [IntervalClusters](IntervalClusters.lean), impor
 
 [Base/IntervalClusters](IntervalClusters.lean) → [WeilInequality/Cycles](../WeilInequality/Cycles.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntervalClusters.lean](IntervalClusters.lean#L158) at line 158
+## Statement of `flow_mem_near`
 
-~~~lean
-theorem exists_stumps (r : 0 < ρ) (small : 12 * ρ * (Fintype.card A + 1) ≤ 1) (bL : Bounded R fun i => exp (L i)) (l0 : ∀ i, 0 ≤ L i)
-~~~
+In this directory, [Base.BandValues](BandValues.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( t )$
 
-~~~lean
-theorem Base.site_actual (α : ℝ) (r : 0 < ρ) (r' : ρ ≤ 1 / 8) (good : ∀ i, 𝒯.good i = placesOver (A i)) (bt : Bounded R fun i => exp |t i|)
-~~~
+The conclusion is
+
+$$
+\mathsf{flow} \thinspace t \thinspace p \in \mathsf{near} \thinspace \rho \thinspace \alpha \leftrightarrow p \in \mathsf{near} \thinspace \rho \thinspace ( \alpha + t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flow_mem_near
+    (t) :
+    flow t p ∈ near ρ α ↔ p ∈ near ρ (α + t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BandValues"]
+    m2["OnePrime"]
+    m3["BandConvexity"]
+    m4["GoodBands"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Base.Defs](Defs.lean) · [Base.BandValues](BandValues.lean) · [Base.OnePrime](OnePrime.lean) · [Base.BandConvexity](BandConvexity.lean) · [Base.GoodBands](GoodBands.lean)
 
 ## Subdirectories
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hodge | 4 | [Base/Label](Label.lean) → [Hodge/Comparison](../Hodge/Comparison.lean) |
 | IntersectionNumbers | 3 | [Base/Label](Label.lean) → [IntersectionNumbers/OnePosition](../IntersectionNumbers/OnePosition.lean) |
 | Volume | 3 | [Base/GoodBands](GoodBands.lean) → [Volume/Nonzero](../Volume/Nonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

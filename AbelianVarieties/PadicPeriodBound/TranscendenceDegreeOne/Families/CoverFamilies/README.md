@@ -16,17 +16,48 @@ One exit from this directory is [JoinsOfFiltrations](JoinsOfFiltrations.lean), i
 
 [CoverFamilies/JoinsOfFiltrations](JoinsOfFiltrations.lean) → [Window/Image](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Image.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JoinsOfFiltrations.lean](JoinsOfFiltrations.lean#L62) at line 62
+## Statement of `evalOnModule_mul`
 
-~~~lean
-theorem join_rat (h : ∀ a c : ℚ, val (u.step a ⊔ u'.step c) ≤ val (z.step a ⊔ z'.step c)) (a c : ℝ) :
-~~~
+In this directory, [CoverFamilies.UpperBound](UpperBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularValues.lean](TriangularValues.lean#L157) at line 157
+- $( \theta^{\prime} : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace S )$
 
-~~~lean
-theorem Val.tri (N : c.Nice) {Ψ₀ : c.CoverModuleFamily ν} {d : ∀ j, ν.ι j → ℕ} (h : ∀ j f, Tri (d j) (d j) (Ψ.ψ j f) (Ψ₀.ψ j f)) (f : Val Ψ₀ u z') :
-~~~
+- $( \theta : \mathsf{Matrix} \thinspace \kappa \thinspace \sigma \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{atS} \thinspace \psi \thinspace ( \theta^{\prime} \cdot \theta ) = \mathsf{atS} \thinspace \psi \thinspace \theta^{\prime} \cdot \mathsf{atS} \thinspace \psi \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalOnModule_mul
+    (θ' : Matrix ι κ S)
+    (θ : Matrix κ σ S) :
+    atS ψ (θ' * θ) = atS ψ θ' * atS ψ θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UpperBound"]
+    m2["TwoModules"]
+    m3["NearModules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CoverFamilies.Defs](Defs.lean) · [CoverFamilies.UpperBound](UpperBound.lean) · [CoverFamilies.TwoModules](TwoModules.lean) · [CoverFamilies.NearModules](NearModules.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalValues | 2 | [CoverFamilies/TriangularValues](TriangularValues.lean) → [LocalValues/NearModulesEnv](../LocalValues/NearModulesEnv.lean) |
 | Algebra | 1 | [CoverFamilies/UnitValues](UnitValues.lean) → [AdditionLaw/MonomialBoxSpan](../../Algebra/AdditionLaw/MonomialBoxSpan.lean) |
 | AnabelianGeometry | 1 | [CoverFamilies/JoinsOfFiltrations](JoinsOfFiltrations.lean) → [Window/Image](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Window/Image.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

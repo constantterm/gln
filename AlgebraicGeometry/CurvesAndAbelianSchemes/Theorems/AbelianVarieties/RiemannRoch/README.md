@@ -16,17 +16,46 @@ One exit from this directory is [JacobianEulerCharacteristicOfTensorPower](Jacob
 
 [RiemannRoch/JacobianEulerCharacteristicOfTensorPower](JacobianEulerCharacteristicOfTensorPower.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianEulerCharacteristicOfTensorPower.lean](JacobianEulerCharacteristicOfTensorPower.lean#L1041) at line 1041
+## Statement of `exists_two_le_natCast_ne_zero`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_forall_eulerChar_tensorPow_eq_mul_pow
-~~~
+In this directory, [RiemannRoch.JacobianEulerCharacteristicOfTensorPower](JacobianEulerCharacteristicOfTensorPower.lean#L895) gives the following theorem. Section variables and instances remain in scope.
 
-From [JacobianEulerCharacteristicSquareStabilizerRank.lean](JacobianEulerCharacteristicSquareStabilizerRank.lean#L594) at line 594
+The conclusion is
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.eulerChar_sq_eq_finrank_of_isInStabilizer_iff_universe_zero
-~~~
+$$
+\exists n : \mathbb{N} , 2 \le n \land ( n : K ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two_le_natCast_ne_zero :
+    ∃ n : ℕ, 2 ≤ n ∧ (n : K) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["JacobianEuler<br/>CharacteristicOfTensorPower"]
+    m2["RelativeGroupLaw"]
+    m3["RelativePicardZero"]
+    m4["JacobianEulerCharacteristic<br/>SquareStabilizerRank"]
+    m5["PolarisationType<br/>Specialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [RiemannRoch.JacobianEulerCharacteristicOfTensorPower](JacobianEulerCharacteristicOfTensorPower.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [RiemannRoch.JacobianEulerCharacteristicSquareStabilizerRank](JacobianEulerCharacteristicSquareStabilizerRank.lean) · [CanonicalLifts.PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MumfordBundle | 2 | [RiemannRoch/JacobianEulerCharacteristicOfTrivialKernel](JacobianEulerCharacteristicOfTrivialKernel.lean) → [MumfordBundle/JacobianTrivialKernelOverLocalRing](../MumfordBundle/JacobianTrivialKernelOverLocalRing.lean) |
 | LineBundleCohomology | 1 | [RiemannRoch/JacobianEulerCharacteristicOfTensorPower](JacobianEulerCharacteristicOfTensorPower.lean) → [LineBundleCohomology/PicardH0PositiveOfTensorPower](../LineBundleCohomology/PicardH0PositiveOfTensorPower.lean) |
 | Polarisation | 1 | [RiemannRoch/JacobianEulerCharacteristicOfTensorPower](JacobianEulerCharacteristicOfTensorPower.lean) → [Polarisation/TensorPowerVanishingAndRank](../Polarisation/TensorPowerVanishingAndRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

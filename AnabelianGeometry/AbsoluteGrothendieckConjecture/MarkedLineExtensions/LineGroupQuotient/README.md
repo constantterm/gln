@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LineGroupQuotient/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_nonunits_iff_zero_or_inv_notMem`
 
-~~~lean
-theorem lineGroupFromField_main : LineGroupFromField p := by
-~~~
+In this directory, [LineGroupQuotient.ValuationRingsConstants](ValuationRingsConstants.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspPlaces.lean](CuspPlaces.lean#L36) at line 36
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_place_onto_cusp_at_infinity (hN : N ≤ pr.ker) (hmem : ∀ c, x c ∈ pr.ker) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( z : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+z \in A . \mathsf{nonunits} \leftrightarrow z = 0 \lor z^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nonunits_iff_zero_or_inv_notMem
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (z : K) :
+    z ∈ A.nonunits ↔ z = 0 ∨ z⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldAction"]
+    m1["ValuationRingsConstants"]
+    m2["UnramifiedOutsideCusps"]
+    m3["RationalFunctions"]
+    m4["Eigenforms"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LineGroupQuotient.FieldAction](FieldAction.lean) · [LineGroupQuotient.ValuationRingsConstants](ValuationRingsConstants.lean) · [LineGroupQuotient.UnramifiedOutsideCusps](UnramifiedOutsideCusps.lean) · [LineGroupQuotient.RationalFunctions](RationalFunctions.lean) · [LineGroupQuotient.Eigenforms](Eigenforms.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalStep.lean | 1 | [LineGroupQuotient/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

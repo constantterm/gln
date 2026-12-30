@@ -16,17 +16,55 @@ One exit from this directory is [EquivariantMapVanishing](EquivariantMapVanishin
 
 [PicardGaloisEquivariance/EquivariantMapVanishing](EquivariantMapVanishing.lean) → [PeriodCoordinates/LogarithmVanishing](../../PadicHodgeTheory/PeriodCoordinates/LogarithmVanishing.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EquivariantMapVanishing.lean](EquivariantMapVanishing.lean#L52) at line 52
+## Statement of `exists_finiteExtension_le_le`
 
-~~~lean
-theorem equivariantMap_eq_zero_of_push_fixed (hC2 : C2) (hN1 : N1) (hN2 : N2) {a : κ} {ε : ℤˣ} {B : Type} [NormedField B] [Algebra κ B]
-~~~
+In this directory, [PicardGaloisEquivariance.Part02](Part02.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L20) at line 20
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem picClassIsSystemLevel_of_picDivisible (hDiv : PadicSections.V.Pic0DivisibleCharZeroOrAlgOverFinite) : PicClassIsSystemLevel := by
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( \mathsf{k1} \thinspace \mathsf{k2} : \mathbf{N1} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`.
+
+The conclusion is
+
+$$
+\exists \mathsf{k3} : \mathbf{N1} \thinspace l , \mathsf{k1} . 1 \le \mathsf{k3} . 1 \land \mathsf{k2} . 1 \le \mathsf{k3} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finiteExtension_le_le
+    {l : ℕ}
+    [Fact l.Prime]
+    (k1 k2 : FinitePadicSubfield l) :
+    ∃ k3 : FinitePadicSubfield l, k1.1 ≤ k3.1 ∧ k2.1 ≤ k3.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassTwist"]
+    m1["Part02"]
+    m2["DensityStatement"]
+    m3["FromDivisibility"]
+    m4["GaloisCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PicardGaloisEquivariance.ClassTwist](ClassTwist.lean) · [PicardGaloisEquivariance.Part02](Part02.lean) · [PicardGaloisEquivariance.DensityStatement](DensityStatement.lean) · [PicardGaloisEquivariance.FromDivisibility](FromDivisibility.lean) · [PeriodCoordinates.GaloisCommutation](../../PadicHodgeTheory/PeriodCoordinates/GaloisCommutation.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PicardGaloisEquivariance/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
 | ChordDivisor | 1 | [PicardGaloisEquivariance/ChartFixed](ChartFixed.lean) → [ChordDivisor/ValuationRingReduction](../ChordDivisor/ValuationRingReduction.lean) |
 | ProPGrothendieckConjecture | 1 | [PicardGaloisEquivariance/EquivariantMapVanishing](EquivariantMapVanishing.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

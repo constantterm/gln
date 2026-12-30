@@ -16,17 +16,49 @@ One exit from this directory is [IntegralClopen](IntegralClopen.lean), imported 
 
 [Adeles/IntegralClopen](IntegralClopen.lean) → [ClassicalForms/SmoothFunctions](../../../../../Results/AllFields/ClassicalForms/SmoothFunctions.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralClopen.lean](IntegralClopen.lean#L101) at line 101
+## Statement of `den'`
 
-~~~lean
-theorem opn' : IsClopen {x : Ad k | IsIntegralAdele₂ x} := by
-~~~
+In this directory, [Adeles.IntegralClopen](IntegralClopen.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactBoxes.lean](CompactBoxes.lean#L10) at line 10
+- $( x : \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem main : St_bas → St_box := fun hb k _ _ R => by
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land \mathbf{N1}_{2} \thinspace ( ( N : \mathsf{Ad} \thinspace k ) \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den'
+    (x : Ad k) :
+    ∃ N : ℕ, N ≠ 0 ∧ IsIntegralAdele₂ ((N : Ad k) * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallIntegers"]
+    m1["IntegralClopen"]
+    m2["Neighbourhoods"]
+    m3["SmoothFunctions"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Adeles.SmallIntegers](SmallIntegers.lean) · [Adeles.IntegralClopen](IntegralClopen.lean) · [Adeles.Neighbourhoods](Neighbourhoods.lean) · [ClassicalForms.SmoothFunctions](../../../../../Results/AllFields/ClassicalForms/SmoothFunctions.lean) · [OrthogonalComplement.Part02](../../ArchimedeanModels/AutomorphicForms/OrthogonalComplement/Part02.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BridgeRamanujan | 3 | [Adeles/Basic](Basic.lean) → [BridgeRamanujan/Main](../../../BridgeRamanujan/Main.lean) |
 | InducedSystems | 3 | [Adeles/Basic](Basic.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | IwahoriForms | 3 | [Adeles/CompactBoxes](CompactBoxes.lean) → [InnerProducts/RamifiedRepresentatives](../../IwahoriForms/InnerProducts/RamifiedRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

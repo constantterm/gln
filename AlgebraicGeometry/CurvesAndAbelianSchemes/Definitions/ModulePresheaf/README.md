@@ -16,17 +16,55 @@ One exit from this directory is [OfModules](OfModules.lean), imported by [Scheme
 
 [ModulePresheaf/OfModules](OfModules.lean) → [CohomologyBaseChange/VanishingDescendsFieldExtension](../../Theorems/Schemes/CohomologyBaseChange/VanishingDescendsFieldExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OfModules.lean](OfModules.lean#L53) at line 53
+## Statement of `pow_obj`
 
-~~~lean
-theorem ofModules_twoChartSections (𝒱 : V.TwoAffineOpenCover) :
-~~~
+In this directory, [ModulePresheaf.Constructions](Constructions.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerCharacteristic.lean](EulerCharacteristic.lean#L29) at line 29
+- $( F : \mathbf{N1} \thinspace \pi )$
 
-~~~lean
-theorem eulerChar_def :
-~~~
+- $( n : \mathbb{N} )$
+
+- $( U : V . \mathsf{Opens} )$
+
+Here $\mathbf{N1}$ denotes `OModulePresheaf`.
+
+The conclusion is
+
+$$
+( F . \mathsf{pow} \thinspace n ) . \mathsf{obj} \thinspace U = ( \mathsf{Fin} \thinspace n \to F . \mathsf{obj} \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_obj
+    (F : OModulePresheaf π)
+    (n : ℕ)
+    (U : V.Opens) :
+    (F.pow n).obj U = (Fin n → F.obj U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hom"]
+    m1["Constructions"]
+    m2["IdealFiltration"]
+    m3["JacobianMultiplication<br/>DegreeInvertible"]
+    m4["JacobianEuler<br/>CharacteristicOfTensorPower"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ModulePresheaf.Hom](Hom.lean) · [ModulePresheaf.Constructions](Constructions.lean) · [ModulePresheaf.IdealFiltration](IdealFiltration.lean) · [EndomorphismDegree.JacobianMultiplicationDegreeInvertible](../../Theorems/AbelianVarieties/EndomorphismDegree/JacobianMultiplicationDegreeInvertible.lean) · [RiemannRoch.JacobianEulerCharacteristicOfTensorPower](../../Theorems/AbelianVarieties/RiemannRoch/JacobianEulerCharacteristicOfTensorPower.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 283 | [ModulePresheaf/OfModules](OfModules.lean) → [CoherentCohomology/GlobalSectionsBaseChange](../../Theorems/Schemes/CoherentCohomology/GlobalSectionsBaseChange.lean) |
 | CechCohomology | 1 | [ModulePresheaf/Hom](Hom.lean) → [CechCohomology/CoverOfOpen](../CechCohomology/CoverOfOpen.lean) |
 | GoodReductionJacobian | 1 | [ModulePresheaf/Constructions](Constructions.lean) → [GoodReductionJacobian/MultiplicationEigensections](../GoodReductionJacobian/MultiplicationEigensections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

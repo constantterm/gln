@@ -16,17 +16,63 @@ One exit from this directory is [TransportedMaps](TransportedMaps.lean), importe
 
 [SemilinearSubstitution/TransportedMaps](TransportedMaps.lean) → [CurveModels/Part26](../../Assembly/CurveModels/Part26.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransportedMaps.lean](TransportedMaps.lean#L22) at line 22
+## Statement of `legendre_coords_unique`
 
-~~~lean
-theorem U5u_of (hY0 : Y0) (hU0 : U0) (hG1 : G1) (hG4 : G4) (hN1 : N1) (hN2 : N2) (hW1 : W1) (hL1 : L1) : U5u := by
-~~~
+In this directory, [SemilinearSubstitution.PointMap](PointMap.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnSystems.lean](ActionOnSystems.lean#L281) at line 281
+- $\lbrace a : K \rbrace$
 
-~~~lean
-theorem U5s_of (hN4 : N4) : U5s := by
-~~~
+- $\lbrace P : \mathsf{Pt} \thinspace a \rbrace$
+
+- $\lbrace x \thinspace y \thinspace x^{\prime} \thinspace y^{\prime} : K \rbrace$
+
+$$
+( h : \mathbf{N1}_{2} \thinspace P \thinspace x \thinspace y )
+$$
+
+$$
+( h^{\prime} : \mathbf{N1}_{2} \thinspace P \thinspace x^{\prime} \thinspace y^{\prime} )
+$$
+
+Here $\mathbf{N1}$ denotes `HasAffineCoordinates`.
+
+The conclusion is
+
+$$
+x = x^{\prime} \land y = y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem legendre_coords_unique
+    {a : K}
+    {P : Pt a}
+    {x y x' y' : K}
+    (h : HasAffineCoordinates₂ P x y)
+    (h' : HasAffineCoordinates₂ P x' y') :
+    x = x' ∧ y = y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LegendreCurvePoints"]
+    m1["PointMap"]
+    m2["Transported<br/>LiftsStatement"]
+    m3["ResidueFieldMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveModels.LegendreCurvePoints](../../Statements/CurveModels/LegendreCurvePoints.lean) · [SemilinearSubstitution.PointMap](PointMap.lean) · [SemilinearSubstitution.TransportedLiftsStatement](TransportedLiftsStatement.lean) · [SemilinearSubstitution.ResidueFieldMap](ResidueFieldMap.lean)
 
 ## Files here
 
@@ -77,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DiscAutomorphisms | 2 | [SemilinearSubstitution/ActionOnSystems](ActionOnSystems.lean) → [DiscAutomorphisms/Main](../DiscAutomorphisms/Main.lean) |
 | Assembly | 1 | [SemilinearSubstitution/TransportedMaps](TransportedMaps.lean) → [CurveModels/Part26](../../Assembly/CurveModels/Part26.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

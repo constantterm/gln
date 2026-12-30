@@ -16,11 +16,48 @@ One exit from this directory is [SubbundleMaps](SubbundleMaps.lean), imported by
 
 [CurveMaps/SubbundleMaps](SubbundleMaps.lean) → [HarderNarasimhan/LatticeMaps](../LatticeMaps.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubbundleMaps.lean](SubbundleMaps.lean#L197) at line 197
+## Statement of `mul_div_Q_succ`
 
-~~~lean
-theorem val_of_generic (hx : Tendsto (fun s => d1 (x.1 s) (g s)) cofinite (𝓝 0)) {r : ℝ} (h : ∀ s, val (g s) = r) :
-~~~
+In this directory, [CurveMaps.SubbundleMaps](SubbundleMaps.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D : \mathbb{R} )$
+
+- $( f : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\Lambda . q \cdot ( D / \Lambda . Q \thinspace ( f + 1 ) ) = D / \Lambda . Q \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_div_Q_succ
+    (D : ℝ)
+    (f : ℕ) :
+    Λ.q * (D / Λ.Q (f + 1)) = D / Λ.Q f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeDegree"]
+    m1["SubbundleMaps"]
+    m2["LatticeMaps"]
+    m3["CurveFiltrations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HarderNarasimhan.LatticeDegree](../LatticeDegree.lean) · [CurveMaps.SubbundleMaps](SubbundleMaps.lean) · [HarderNarasimhan.LatticeMaps](../LatticeMaps.lean) · [HarderNarasimhan.CurveFiltrations](../CurveFiltrations.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeMaps.lean | 1 | [CurveMaps/SubbundleMaps](SubbundleMaps.lean) → [HarderNarasimhan/LatticeMaps](../LatticeMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

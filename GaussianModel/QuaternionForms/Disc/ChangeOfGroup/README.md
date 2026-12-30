@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [ChangeOfGroup/Theorems](Theorems.lean) → [Cone/Covers](../../Cone/Covers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L23) at line 23
+## Statement of `mem_fixedField`
 
-~~~lean
-structure Above : Prop where
-~~~
+In this directory, [ChangeOfGroup.FixedField](FixedField.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenMeasure.lean](GreenMeasure.lean#L137) at line 137
+- $\lbrace a : F^{\prime} \rbrace$
 
-~~~lean
-theorem crossing_covers (Δ : Disc S) (Δ' : Disc S') (h : S'.NearQuot S φ π) : Δ.crossing = (Δ'.crossing.map π).restrict {1}ᶜ := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{fixedField} \thinspace S^{\prime} \thinspace \pi \leftrightarrow \forall \sigma , \pi \thinspace \sigma = 1 \to S^{\prime} \thinspace \sigma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField
+    {a : F'} :
+    a ∈ fixedField S' π ↔ ∀ σ, π σ = 1 → S' σ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subgroup"]
+    m1["FixedField"]
+    m2["Main"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChangeOfGroup.Subgroup](Subgroup.lean) · [ChangeOfGroup.FixedField](FixedField.lean) · [Subfield.Main](../../Specialisation/Subfield/Main.lean) · [ChangeOfGroup.Descent](Descent.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 1 | [ChangeOfGroup/Theorems](Theorems.lean) → [Cone/Covers](../../Cone/Covers.lean) |
 | Position | 1 | [ChangeOfGroup/Theorems](Theorems.lean) → [QuotientsAndSubgroups/Quotient](../../Position/QuotientsAndSubgroups/Quotient.lean) |
 | Theorems.lean | 1 | [ChangeOfGroup/Theorems](Theorems.lean) → [Disc/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

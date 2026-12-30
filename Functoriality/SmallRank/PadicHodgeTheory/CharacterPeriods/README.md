@@ -16,17 +16,55 @@ One exit from this directory is [GaloisFrobeniusEquation](GaloisFrobeniusEquatio
 
 [CharacterPeriods/GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisFrobeniusEquation.lean](GaloisFrobeniusEquation.lean#L973) at line 973
+## Statement of `sg_fr_comm`
 
-~~~lean
-theorem alg_mul {χ η : Hecke k} {a b} (h : Alg χ a) (h' : Alg η b) : Alg (χ.mul η) fun τ => a τ + b τ :=
-~~~
+In this directory, [CharacterPeriods.GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean#L456) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisCrystallinePeriods.lean](GaloisCrystallinePeriods.lean#L202) at line 202
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem IsPotCrystallineWeilAction.eps (o : IsOpen (H : Set (Γ p))) (e : ∀ g ∈ H, ∀ a b, Deg g a b → r g * p ^ a = p ^ b) :
-~~~
+- $( i )$
+
+- $( x : \mathsf{TT} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace g \thinspace ( \mathsf{fr} \thinspace i \thinspace x ) = \mathsf{fr} \thinspace i \thinspace ( \mathsf{sg} \thinspace g \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sg_fr_comm
+    (g : Γ p)
+    (i)
+    (x : TT p) :
+    sg g (fr i x) = fr i (sg g x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisCrystallinePeriods"]
+    m1["GaloisFrobeniusEquation"]
+    m2["Main"]
+    m3["CharacterPeriods"]
+    m4["ParameterOperations"]
+    m5["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterPeriods.GaloisCrystallinePeriods](GaloisCrystallinePeriods.lean) · [CharacterPeriods.GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean) · [Reciprocity.Main](../../ClassFieldTheory/Reciprocity/Main.lean) · [LocallyAlgebraic.CharacterPeriods](../../ClassFieldTheory/LocallyAlgebraic/CharacterPeriods.lean) · [RankOne.ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) · [InfinitePlaces.Comparison](../../../../Reciprocity/FontaineMazur/Automorphy/CMFields/InfinitePlaces/Comparison.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [CharacterPeriods/GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean) → [RankOne/ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) |
 | ClassFieldTheory | 2 | [CharacterPeriods/GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean) → [HeckeCharacters/CharacterLifting](../../ClassFieldTheory/HeckeCharacters/CharacterLifting.lean) |
 | EllipticCurves | 2 | [CharacterPeriods/GaloisFrobeniusEquation](GaloisFrobeniusEquation.lean) → [TotallyRealModularity/ChebotarevDegreeOne](../../EllipticCurves/TotallyRealModularity/ChebotarevDegreeOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

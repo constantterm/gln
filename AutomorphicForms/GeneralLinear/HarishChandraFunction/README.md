@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Genera
 
 [HarishChandraFunction/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `card_blk`
 
-~~~lean
-def ExistsArchimedeanHarishChandraXi : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (m : ℕ), ∃ Ξ : GL (Fin (m + 1)) 𝕜 → ℝ, HarishChandraFunctionProperties (ArchimedeanWhittaker.dd 𝕜) Ξ
-~~~
+In a related module on the import path, [FiniteTemperedness.TranslatePairingIteration](../Proofs/FiniteTemperedness/TranslatePairingIteration.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace i : \mathbb{N} \rbrace$
+
+- $( h : i \le n )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{Blk} \thinspace n \thinspace i ) = i \cdot ( n - i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    {i : ℕ}
+    (h : i ≤ n) :
+    Fintype.card (Blk n i) = i * (n - i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HarishChandra<br/>Function.Statement"]
+    m1["Translate<br/>PairingIteration"]
+    m2["Defs"]
+    m3["TemperedEverywhere.<br/>Statement"]
+    m4["Whittaker<br/>CoefficientBound"]
+    m5["PointwiseBound"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[HarishChandraFunction.Statement](Statement.lean) · [FiniteTemperedness.TranslatePairingIteration](../Proofs/FiniteTemperedness/TranslatePairingIteration.lean) · [TemperedEverywhere.Defs](../TemperedEverywhere/Defs.lean) · [TemperedEverywhere.Statement](../TemperedEverywhere/Statement.lean) · [GlobalArchimedeanVectors.WhittakerCoefficientBound](../Proofs/GlobalArchimedeanVectors/WhittakerCoefficientBound.lean) · [FiniteTemperedness.PointwiseBound](../Proofs/FiniteTemperedness/PointwiseBound.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 5 | [HarishChandraFunction/Statement](Statement.lean) → [FiniteTemperedness/TranslatePairingIteration](../Proofs/FiniteTemperedness/TranslatePairingIteration.lean) |
 | TemperedEverywhere | 1 | [HarishChandraFunction/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

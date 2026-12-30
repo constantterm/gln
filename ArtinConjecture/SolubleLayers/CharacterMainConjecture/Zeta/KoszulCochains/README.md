@@ -16,17 +16,47 @@ One exit from this directory is [Pole](Pole.lean), imported by [CharacterMainCon
 
 [KoszulCochains/Pole](Pole.lean) → [Zeta/Koszul](../Koszul.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Pole.lean](Pole.lean#L200) at line 200
+## Statement of `exists_reps`
 
-~~~lean
-theorem pole {F : Type} [NormedField F] [IsUltrametricDist F] {n r : ℕ} {C : ℕ → ℝ} {ρ : F}
-~~~
+In this directory, [KoszulCochains.Divisors](Divisors.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L246) at line 246
+- $( h : ( \mathsf{Cn} \cup D ) . \mathsf{Finite} )$
 
-~~~lean
-theorem prod_loc (hT : T.Finite) (hC : Cn ⊆ T) {g : Kˣ} (hg : g ∈ UnitsAt Tᶜ) :
-~~~
+The conclusion is
+
+$$
+\exists R , \mathsf{Reps} \thinspace \mathsf{Cn} \thinspace D \thinspace R \land R . \mathsf{card} = \mathsf{classNo} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_reps
+    (h : (Cn ∪ D).Finite) :
+    ∃ R, Reps Cn D R ∧ R.card = classNo D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctions"]
+    m1["Divisors"]
+    m2["Smooth"]
+    m3["Pole"]
+    m4["Field"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Zeta.TestFunctions](../TestFunctions.lean) · [KoszulCochains.Divisors](Divisors.lean) · [KoszulCochains.Smooth](Smooth.lean) · [KoszulCochains.Pole](Pole.lean) · [Zeta.Field](../Field.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Koszul.lean | 1 | [KoszulCochains/Pole](Pole.lean) → [Zeta/Koszul](../Koszul.lean) |
 | MixedLevelCochains | 1 | [KoszulCochains/Smooth](Smooth.lean) → [MixedLevelCochains/Congruences](../MixedLevelCochains/Congruences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

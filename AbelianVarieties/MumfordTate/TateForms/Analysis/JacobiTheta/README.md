@@ -16,17 +16,52 @@ One exit from this directory is [Analyticity](Analyticity.lean), imported by [El
 
 [JacobiTheta/Analyticity](Analyticity.lean) → [LegendreTheta/ParameterDerivative](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ParameterDerivative.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Analyticity.lean](Analyticity.lean#L94) at line 94
+## Statement of `exists_eq_const_mul_of_wronskian_eq_zero`
 
-~~~lean
-theorem analyticAt_thetaDeriv (h : 0 < τ.im) : AnalyticAt ℂ (fun p : ℂ × ℂ => ThetaCharDeriv k a p.1 p.2) (u, τ) := by
-~~~
+In this directory, [JacobiTheta.LocalInverse](LocalInverse.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inversion.lean](Inversion.lean#L214) at line 214
+- $( \mathsf{hf} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
 
-~~~lean
-theorem theta_inversion_at_I : ThetaCharDeriv 0 0 u I = exp (-π * u ^ 2) * ThetaCharDeriv 0 0 (-I * u) I := by
-~~~
+- $( \mathsf{hg} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace g )$
+
+- $( n : \exists z , f \thinspace z \ne 0 )$
+
+- $( e : \forall z , \mathsf{deriv} \thinspace g \thinspace z \cdot f \thinspace z = g \thinspace z \cdot \mathsf{deriv} \thinspace f \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c , \forall z , g \thinspace z = c \cdot f \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_const_mul_of_wronskian_eq_zero
+    (hf : Differentiable ℂ f)
+    (hg : Differentiable ℂ g)
+    (n : ∃ z, f z ≠ 0)
+    (e : ∀ z, deriv g z * f z = g z * deriv f z) :
+    ∃ c, ∀ z, g z = c * f z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalInverse"]
+    m1["ThetaFunctions"]
+    m2["SigmaFromTheta"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[JacobiTheta.LocalInverse](LocalInverse.lean) · [LegendreTheta.ThetaFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ThetaFunctions.lean) · [LegendreTheta.SigmaFromTheta](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/SigmaFromTheta.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 3 | [JacobiTheta/Analyticity](Analyticity.lean) → [LegendreTheta/ParameterDerivative](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ParameterDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

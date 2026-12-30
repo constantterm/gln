@@ -16,17 +16,47 @@ One exit from this directory is [ConjugationScaling](ConjugationScaling.lean), i
 
 [UnipotentMeasure/ConjugationScaling](ConjugationScaling.lean) → [Evaluation/TwistInvariance](../../GammaMultiplicativity/Evaluation/TwistInvariance.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugationScaling.lean](ConjugationScaling.lean#L106) at line 106
+## Statement of `col_zero`
 
-~~~lean
-theorem stepMeasure_map_conj {l : ℕ} (hc : Continuous (RankinSelbergDefinitions.col l : (Fin l → Ad k) → G k n)) (ν : Measure (G k n)) [SFinite ν] [SFinite (muP k (Fin l))]
-~~~
+In this directory, [UnipotentMeasure.ColumnCoordinates](ColumnCoordinates.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( M : \mathsf{MatApi} \thinspace R \thinspace n )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_sa → AdelicAnalysis.St_mu → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_scal → AdelicAnalysis.St_avg → S…
-~~~
+The conclusion is
+
+$$
+( \mathsf{col} \thinspace l \thinspace ( 0 : \mathsf{Fin} \thinspace l \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_zero
+    (M : MatApi R n) :
+    (col l (0 : Fin l → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfRing"]
+    m1["ColumnCoordinates"]
+    m2["HaarMeasure"]
+    m3["StepMeasurability"]
+    m4["CongruenceNeighbourhoods"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Matrices.ChangeOfRing](../Matrices/ChangeOfRing.lean) · [UnipotentMeasure.ColumnCoordinates](ColumnCoordinates.lean) · [ReductionTheory.HaarMeasure](../../../ReductionTheory/HaarMeasure.lean) · [UnipotentMeasure.StepMeasurability](StepMeasurability.lean) · [CompactAveraging.CongruenceNeighbourhoods](../../EigenvectorFromZeros/CompactAveraging/CongruenceNeighbourhoods.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [UnipotentMeasure/ConjugationScaling](ConjugationScaling.lean) → [Evaluation/TwistInvariance](../../GammaMultiplicativity/Evaluation/TwistInvariance.lean) |
 | GodementJacquet | 1 | [UnipotentMeasure/ConjugationScaling](ConjugationScaling.lean) → [PairingAndZeta/FirstBlockBound](../../GodementJacquet/PairingAndZeta/FirstBlockBound.lean) |
 | InducedSystems | 1 | [UnipotentMeasure/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

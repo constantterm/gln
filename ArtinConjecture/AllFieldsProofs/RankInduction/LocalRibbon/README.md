@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [LocalRibbon/Main](Main.lean) → [RankInduction/LocalError](../../../AllFields/EveryField/RankInduction/LocalError.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L182) at line 182
+## Statement of `isRat_exists`
 
-~~~lean
-theorem exists_local (H : LadderSegmentFamilies 𝔜 I) (hV : IsLocal V (ordinaryBlockComponent O D)) (m0 : 0 < m)
-~~~
+In this directory, [LocalRibbon.RationalFunctions](RationalFunctions.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockMap.lean](BlockMap.lean#L286) at line 286
+- $( h \Phi : \mathsf{IsRat} \thinspace Y \thinspace \Phi )$
 
-~~~lean
-theorem blockMap_f_mem {𝔶 : Ideal (𝒰 O D.K n)} {S : D.K.Lev} (U : IsUnobstructed₃ 𝔶 S) (hb : b + 2 * D.b ≤ n) (v : DistinguishedWildPrimes D) (g : Gal.Dec v.1.1) :
-~~~
+The conclusion is
+
+$$
+\exists a , \exists b \notin Y , \Phi \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isRat_exists
+    (hΦ : IsRat Y Φ) :
+    ∃ a, ∃ b ∉ Y, Φ a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticRingDefs"]
+    m1["RationalFunctions"]
+    m2["BlockMap"]
+    m3["Basic"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankInduction.AnalyticRingDefs](../../../AllFields/EveryField/RankInduction/AnalyticRingDefs.lean) · [LocalRibbon.RationalFunctions](RationalFunctions.lean) · [LocalRibbon.BlockMap](BlockMap.lean) · [JacobianCriterion.Basic](../JacobianCriterion/Basic.lean) · [LocalRibbon.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LocalRibbon/Main](Main.lean) → [RankInduction/LocalError](../../../AllFields/EveryField/RankInduction/LocalError.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

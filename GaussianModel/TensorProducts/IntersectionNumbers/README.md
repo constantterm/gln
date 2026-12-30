@@ -16,17 +16,45 @@ One exit from this directory is [Sums](Sums.lean), imported by [AutomorphicForms
 
 [IntersectionNumbers/Sums](Sums.lean) → [UnramifiedPlaces/PolarSum](../../../AutomorphicForms/UnramifiedPlaces/PolarSum.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Sums.lean](Sums.lean#L123) at line 123
+## Statement of `overlap_neg`
 
-~~~lean
-theorem sum_polar (one : 1 < q) (ne : ∀ a, l a ≠ 0) (a : Around r α A) (b : Around r 0 ψ) (ca : Continuous A) (cb : Continuous ψ) (c c' β : ℝ) :
-~~~
+In this directory, [IntersectionNumbers.Sums](Sums.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L139) at line 139
+- $( A \thinspace B \thinspace x )$
 
-~~~lean
-theorem Sides.stumps (pr : q.Prime) (ram : ∀ a, ‖eigen A q a‖ = 1) (mem : ∀ i, q ∈ S i) (bQ : Bounded R Q) (one : ∀ i, 1 ≤ Q i) (bc : Bounded R c)
-~~~
+The conclusion is
+
+$$
+\mathsf{overlap} \thinspace A \thinspace B \thinspace ( - x ) = \mathsf{overlap} \thinspace B \thinspace A \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem overlap_neg
+    (A B x) :
+    overlap A B (-x) = overlap B A x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeRecurrence"]
+    m1["Sums"]
+    m2["Profiles"]
+    m3["PolarSum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntersectionNumbers.HeckeRecurrence](HeckeRecurrence.lean) · [IntersectionNumbers.Sums](Sums.lean) · [IntersectionNumbers.Profiles](Profiles.lean) · [UnramifiedPlaces.PolarSum](../../../AutomorphicForms/UnramifiedPlaces/PolarSum.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [IntersectionNumbers/Sums](Sums.lean) → [UnramifiedPlaces/PolarSum](../../../AutomorphicForms/UnramifiedPlaces/PolarSum.lean) |
 | WeilInequality | 1 | [IntersectionNumbers/Main](Main.lean) → [WeilInequality/Defs](../WeilInequality/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

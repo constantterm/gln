@@ -16,17 +16,50 @@ One exit from this directory is [Block](Block.lean), imported by [RankInduction/
 
 [BlockDiagonalization/Block](Block.lean) → [SelmerToDerivation/BlockAlgebra](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/BlockAlgebra.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Block.lean](Block.lean#L18) at line 18
+## Statement of `dgHom_of`
 
-~~~lean
-theorem blk_mul {c k : ℕ} (hck : c + k ≤ n) (a b : MatrixVectorAlgebra n R) : blk c k (a * b) = blk c k a * blk c k b := by
-~~~
+In this directory, [BlockDiagonalization.Diagonalization](Diagonalization.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Diagonalization.lean](Diagonalization.lean#L81) at line 81
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem diag_poly {a b : MatrixVectorAlgebra n k} {e : Fin (n + 1) → k} {j : (MatrixVectorAlgebra n k)ˣ} (ha : ((↑j⁻¹ : MatrixVectorAlgebra n k) * a * ↑j).y = Matrix.diagonal e)
-~~~
+- $( y : \mathsf{Mat} \thinspace n \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{dgHom} \thinspace i \thinspace ( \mathsf{Ot} . \mathsf{of} \thinspace 0 \thinspace y ) = y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dgHom_of
+    (i : Fin (n + 1))
+    (y : Mat n k) :
+    dgHom i (Ot.of 0 y) = y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraRepresentations"]
+    m1["Diagonalization"]
+    m2["BlockAlgebra"]
+    m3["PointsAndTangents"]
+    m4["ArtinianReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DualCocycles.AlgebraRepresentations](../../../AllFields/GaloisPoints/DualCocycles/AlgebraRepresentations.lean) · [BlockDiagonalization.Diagonalization](Diagonalization.lean) · [SelmerToDerivation.BlockAlgebra](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/BlockAlgebra.lean) · [SelmerToDerivation.PointsAndTangents](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/PointsAndTangents.lean) · [ObstructionVanishing.ArtinianReduction](../ObstructionVanishing/ArtinianReduction.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [BlockDiagonalization/Block](Block.lean) → [SelmerToDerivation/BlockAlgebra](../../../AllFields/EveryField/RankInduction/SelmerToDerivation/BlockAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

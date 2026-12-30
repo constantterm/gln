@@ -16,17 +16,46 @@ One exit from this directory is [ClassicalGroups](ClassicalGroups.lean), importe
 
 [LoopEquations/ClassicalGroups](ClassicalGroups.lean) → [GaussianMoments/DiaconisShahshahani](../DiaconisShahshahani.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassicalGroups.lean](ClassicalGroups.lean#L170) at line 170
+## Statement of `IsBigOPowSucc.deriv`
 
-~~~lean
-theorem stein_symplectic (hs : ¬ sp) : Stein 1 n ((mean μ).1 ∘ₗ (aeval (tr 1 1)).toLinearMap) := stein_of μ le_rfl fun {k _ M} _ _ _ => by
-~~~
+In this directory, [LoopEquations.Stein](Stein.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stein.lean](Stein.lean#L172) at line 172
+- $( h : \mathsf{IsBigOPowSucc} \thinspace n \thinspace f )$
 
-~~~lean
-theorem Stein.gauss {L : 𝔸 →L[ℂ] ℂ} {q : ℤ → 𝔸} (H : Stein s n (L.1 ∘ₗ (aeval q).toLinearMap)) (L1 : L 1 = 1) {ι : Type} (F : Finset ι)
-~~~
+- $( a : \mathsf{AnalyticAt} \thinspace \mathbb{C} \thinspace f \thinspace 0 )$
+
+The conclusion is
+
+$$
+\forall j \lt n + 1 , \mathsf{iteratedDeriv} \thinspace j \thinspace f \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBigOPowSucc.deriv
+    (h : IsBigOPowSucc n f)
+    (a : AnalyticAt ℂ f 0) :
+    ∀ j < n + 1, iteratedDeriv j f 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stein"]
+    m1["ClassicalGroups"]
+    m2["DiaconisShahshahani"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LoopEquations.Stein](Stein.lean) · [LoopEquations.ClassicalGroups](ClassicalGroups.lean) · [GaussianMoments.DiaconisShahshahani](../DiaconisShahshahani.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicFamilies | 1 | [LoopEquations/ClassicalGroups](ClassicalGroups.lean) → [LocalMean/EntireFunction](../../AutomorphicFamilies/LocalMean/EntireFunction.lean) |
 | DiaconisShahshahani.lean | 1 | [LoopEquations/ClassicalGroups](ClassicalGroups.lean) → [GaussianMoments/DiaconisShahshahani](../DiaconisShahshahani.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

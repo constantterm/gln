@@ -16,17 +16,52 @@ One exit from this directory is [SpecialDimensionCount](SpecialDimensionCount.le
 
 [OptimalSubvarieties/SpecialDimensionCount](SpecialDimensionCount.lean) → [AndrePinkZannier/QuotientOverPoint](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/QuotientOverPoint.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SpecialDimensionCount.lean](SpecialDimensionCount.lean#L375) at line 375
+## Statement of `exists_loc`
 
-~~~lean
-theorem specialDimensionCountBound_siegel (f : SiegelBackgroundResults) {M b δ n : ℕ} {𝒯} {𝔉 : Pt g → Prop} {c : ℝ} {C : ℕ → ℕ → ℕ} (hl : Lvl g M 𝒯) (hAS : ASat g M)
-~~~
+In this directory, [OptimalSubvarieties.FormalTheorem](FormalTheorem.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldDegrees.lean](FieldDegrees.lean#L214) at line 214
+- $\lbrace W : \mathsf{Set} \thinspace A \rbrace$
 
-~~~lean
-theorem exists_hom {k : ℕ} (R : MvPolynomial (Fin k) A) (hR : R ≠ 0) : ∃ P : MvPolynomial (Fin (k + 1)) A, P ≠ 0 ∧
-~~~
+- $( \mathsf{hW} : \mathsf{Optimal} \thinspace X \thinspace ( \mathsf{fm} \thinspace \theta ) \thinspace \mathsf{Spc} \thinspace V \thinspace W )$
+
+The conclusion is
+
+$$
+\exists p \in X , \mathsf{loc} \thinspace X \thinspace \theta \thinspace ( \mathsf{Kb} \thinspace K ) \thinspace p = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_loc
+    {W : Set A}
+    (hW : Optimal X (fm θ) Spc V W) :
+    ∃ p ∈ X, loc X θ (Kb K) p = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldDegrees"]
+    m1["FormalTheorem"]
+    m2["AlgebraicElements"]
+    m3["Complexity"]
+    m4["NumberDegreeComplexity"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OptimalSubvarieties.FieldDegrees](FieldDegrees.lean) · [OptimalSubvarieties.FormalTheorem](FormalTheorem.lean) · [OptimalSubvarieties.AlgebraicElements](AlgebraicElements.lean) · [OptimalSubvarieties.Complexity](Complexity.lean) · [OptimalSubvarieties.NumberDegreeComplexity](NumberDegreeComplexity.lean) · [AndrePinkZannier.Part04](../../../AbelianVarieties/UniformBounds/AndrePinkZannier/Part04.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtypicalForm | 3 | [OptimalSubvarieties/NoetherianQuotients](NoetherianQuotients.lean) → [AtypicalForm/OptimalEquations](../AtypicalForm/OptimalEquations.lean) |
 | ClassicalForms | 2 | [OptimalSubvarieties/Main](Main.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) |
 | Assembly | 1 | [OptimalSubvarieties/Main](Main.lean) → [Assembly/Preliminaries](../Assembly/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

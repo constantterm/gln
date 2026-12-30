@@ -16,17 +16,44 @@ One exit from this directory is [Proper](Proper.lean), imported by [ShtukaModuli
 
 [Covering/Proper](Proper.lean) → [HasseInvariants/Main](../HasseInvariants/Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Proper.lean](Proper.lean#L96) at line 96
+## Statement of `walk_iff`
 
-~~~lean
-theorem exists_specialise : ∃ N, ∀ (𝔊 : Ground) (𝔖 : Setup G 𝔊 w), N ≤ 𝔖.radius → ∀ (R : Type) [CommRing R] [IsDomain R] [Algebra 𝔊.k R] (x : Path R 𝔖) (e f),
-~~~
+In this directory, [Covering.ChamberDistance](ChamberDistance.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L195) at line 195
+The conclusion is
 
-~~~lean
-theorem nonempty_moduli : Nonempty E.Moduli := by
-~~~
+$$
+G . \mathsf{Walk} \thinspace D \thinspace u \thinspace g \thinspace h \leftrightarrow \exists \mu , ( g \cdot G . \mathsf{chain} \thinspace D \thinspace u \thinspace \mu \thinspace u . \mathsf{length} )^{-1} \cdot h \in G . I \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem walk_iff :
+    G.Walk D u g h ↔ ∃ μ, (g * G.chain D u μ u.length)⁻¹ * h ∈ G.I D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShtukaFamilies"]
+    m1["ChamberDistance"]
+    m2["Ball"]
+    m3["Sheet"]
+    m4["Transfer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ShtukaModuli.ShtukaFamilies](../ShtukaFamilies.lean) · [Covering.ChamberDistance](ChamberDistance.lean) · [Covering.Ball](Ball.lean) · [Chart.Sheet](../Chart/Sheet.lean) · [ShtukaModuli.Transfer](../Transfer.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraicity.lean | 1 | [Covering/Main](Main.lean) → [ShtukaModuli/Algebraicity](../Algebraicity.lean) |
 | Chart | 1 | [Covering/Ball](Ball.lean) → [Chart/Sheet](../Chart/Sheet.lean) |
 | HasseInvariants | 1 | [Covering/Proper](Proper.lean) → [HasseInvariants/Main](../HasseInvariants/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

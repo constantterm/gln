@@ -16,17 +16,45 @@ One exit from this directory is [Nagata](Nagata.lean), imported by [Compressions
 
 [Normality/Nagata](Nagata.lean) → [MeasureDivisibility/GenericLift](../../../AllFields/EveryField/Compressions/MeasureDivisibility/GenericLift.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nagata.lean](Nagata.lean#L26) at line 26
+## Statement of `isUnit_bot_iff`
 
-~~~lean
-theorem exists_normal_splits (F : Polynomial R) (hF : F.Monic) :
-~~~
+In this directory, [Normality.LocalCompletion](LocalCompletion.lean#L277) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalDomains.lean](NormalDomains.lean#L158) at line 158
+- $( z : r . O \thinspace \bot )$
 
-~~~lean
-theorem dvd_of_height_one {a b : R} (ha : a ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace z \leftrightarrow r . \mathsf{red} \thinspace \bot \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_bot_iff
+    (z : r.O ⊥) :
+    IsUnit z ↔ r.red ⊥ z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCompletion"]
+    m1["LocalCompletionNormal"]
+    m2["CohenRing"]
+    m3["GradeTwo"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Normality.LocalCompletion](LocalCompletion.lean) · [Normality.LocalCompletionNormal](LocalCompletionNormal.lean) · [Stalk.CohenRing](../../../AllFields/RigidSpaces/Stalk/CohenRing.lean) · [Minors.GradeTwo](../../LinearMethod/GaloisRepresentations/Minors/GradeTwo.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 6 | [Normality/LocalCompletionNormal](LocalCompletionNormal.lean) → [Points/Defs](../../FittingIdeals/Points/Defs.lean) |
 | AllFieldsProofs | 4 | [Normality/NormalDomains](NormalDomains.lean) → [NormalFaces/FacesNormal](../../../AllFieldsProofs/GaloisPoints/NormalFaces/FacesNormal.lean) |
 | LinearMethod | 4 | [Normality/FlatAscent](FlatAscent.lean) → [BoundaryRing/Normality](../../LinearMethod/BoundaryRing/Normality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

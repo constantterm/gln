@@ -16,17 +16,54 @@ One exit from this directory is [ShriekVanishing](ShriekVanishing.lean), importe
 
 [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShriekVanishing.lean](ShriekVanishing.lean#L2025) at line 2025
+## Statement of `indep_ev_eq`
 
-~~~lean
-theorem exists_perfOn_norm_of_isChart [IsProper f] (hf : UniversalPushforwardBaseChange Λ f) (he : e.IsExt0) [CompactSpace U] (h : Fin d → Γ(U, ⊤))
-~~~
+In this directory, [AffineLine.ShriekVanishing](ShriekVanishing.lean#L1067) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveLine.lean](ProjectiveLine.lean#L725) at line 725
+- $( y : Y )$
 
-~~~lean
-theorem cpt_gam_exists [IsQuasiCompactSeparated S] (Q : P1 S) {ζ : Γ(S, ⊤)} (hζ : Prim (l ^ k) ζ) {M : D Λ S} (hM : Bdd M)
-~~~
+- $( t : \Gamma ( Y , \top ) )$
+
+Here $\mathbf{N1}$ denotes `indep_ev`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace t = 0 \leftrightarrow y \notin Y . \mathsf{basicOpen} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem indep_ev_eq
+    (y : Y)
+    (t : Γ(Y, ⊤)) :
+    indep_ev y t = 0 ↔ y ∉ Y.basicOpen t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveLine"]
+    m1["ShriekVanishing"]
+    m2["GysinMap"]
+    m3["RootOfUnityCover"]
+    m4["TraceExtension"]
+    m5["VanishingOffSmallClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineLine.ProjectiveLine](ProjectiveLine.lean) · [AffineLine.ShriekVanishing](ShriekVanishing.lean) · [AffineLine.GysinMap](GysinMap.lean) · [AffineLine.RootOfUnityCover](RootOfUnityCover.lean) · [Lefschetz.TraceExtension](../Lefschetz/TraceExtension.lean) · [Duality.VanishingOffSmallClosed](../Duality/VanishingOffSmallClosed.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeOperatorsOnStrata | 3 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [HeckeOperatorsOnStrata/Localisation](../HeckeOperatorsOnStrata/Localisation.lean) |
 | Lefschetz | 2 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [Lefschetz/TraceExtension](../Lefschetz/TraceExtension.lean) |
 | BlowupTowers | 1 | [AffineLine/ShriekVanishing](ShriekVanishing.lean) → [BlowupTowers/OuterChartVanishing](../BlowupTowers/OuterChartVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

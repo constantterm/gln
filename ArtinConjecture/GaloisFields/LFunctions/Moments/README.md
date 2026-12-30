@@ -16,17 +16,46 @@ One exit from this directory is [MeanSquare](MeanSquare.lean), imported by [Asse
 
 [Moments/MeanSquare](MeanSquare.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanSquare.lean](MeanSquare.lean#L55) at line 55
+## Statement of `K_nonneg`
 
-~~~lean
-theorem nMoments_holds : NMoments := by
-~~~
+In this directory, [Moments.PoissonHalfPlane](PoissonHalfPlane.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletPolynomialTerms.lean](DirichletPolynomialTerms.lean#L52) at line 52
+- $( z_{0} : \mathbb{C} )$
 
-~~~lean
-theorem coeff_mul_cpow_eq_polynomialWeight_mul_sub (Tw : Tower k) (Δ : Dat k) (t t' : Tw.Dat) (u : ℂ) (p : PS Tw) :
-~~~
+- $( y : \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \le K \thinspace z_{0} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_nonneg
+    (z₀ : ℂ)
+    (y : ℝ) :
+    0 ≤ K z₀ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoissonHalfPlane"]
+    m1["MeanSquare"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Moments.PoissonHalfPlane](PoissonHalfPlane.lean) · [Moments.MeanSquare](MeanSquare.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTermExpansion | 1 | [Moments/DirichletPolynomialTerms](DirichletPolynomialTerms.lean) → [MainTermExpansion/HolomorphyReduction](../MainTermExpansion/HolomorphyReduction.lean) |
 | RankZeroTerm | 1 | [Moments/DirichletPolynomialTerms](DirichletPolynomialTerms.lean) → [RankZeroTerm/EmptyConfiguration](../RankZeroTerm/EmptyConfiguration.lean) |
 | TestPolynomialMean | 1 | [Moments/DirichletPolynomialTerms](DirichletPolynomialTerms.lean) → [TestPolynomialMean/EpsilonFactor](../TestPolynomialMean/EpsilonFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

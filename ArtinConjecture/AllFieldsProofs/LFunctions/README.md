@@ -16,17 +16,47 @@ One exit from this directory is [RankOneKatzMeasure/UniversalCharacterTheorem](R
 
 [RankOneKatzMeasure/UniversalCharacterTheorem](RankOneKatzMeasure/UniversalCharacterTheorem.lean) → [KatzMeasure/Hypotheses](../../AllFields/Complexes/ZetaOperator/KatzMeasure/Hypotheses.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankOneKatzMeasure/UniversalCharacterTheorem.lean](RankOneKatzMeasure/UniversalCharacterTheorem.lean#L13) at line 13
+## Statement of `field_symm`
 
-~~~lean
-theorem universalCharacterTheorem_of_rankOneKatzMeasure {p : ℕ} [Fact p.Prime] (B : ArtinSoluble.Z.Base p) (h : B.IsStd) (z : RankOneKatzMeasure B) : ArtinSoluble.C.KatzTypeMainConjecture B :=
-~~~
+In this subtree, [KatzMeasureRankOne.FieldExtensionTransport](KatzMeasureRankOne/FieldExtensionTransport.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisKatzMeasure/AdelicComparison.lean](GaloisKatzMeasure/AdelicComparison.lean#L174) at line 174
+- $( h : \forall g , a \cdot g \cdot a^{-1} \in G_{2} \leftrightarrow g \in G )$
 
-~~~lean
-theorem bridge_join (n1 : BaseIsNumberField (p := p)) (n2 : StdOfBase (p := p)) (n3 : ExtensionOfBaseTotallyComplex (p := p)) (n4 : ModulusIsLevel (p := p))
-~~~
+The conclusion is
+
+$$
+\forall g , a^{-1} \cdot g \cdot a^{-1 -1} \in G \leftrightarrow g \in G_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_symm
+    (h : ∀ g, a * g * a⁻¹ ∈ G₂ ↔ g ∈ G) :
+    ∀ g, a⁻¹ * g * a⁻¹⁻¹ ∈ G ↔ g ∈ G₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctionProducts"]
+    m1["FieldExtensionTransport"]
+    m2["Properties"]
+    m3["ConjugateTransport"]
+    m4["FieldExtensionUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaCocycles.PartialLFunctionProducts](../../SolubleLayers/ZetaCocycles/PartialLFunctionProducts.lean) · [KatzMeasureRankOne.FieldExtensionTransport](KatzMeasureRankOne/FieldExtensionTransport.lean) · [KatzMeasureRankOne.Properties](../Statements/KatzMeasureRankOne/Properties.lean) · [LocalFactors.ConjugateTransport](../../SolubleLayers/AutomorphicForms/LocalFactors/ConjugateTransport.lean) · [KatzMeasureRankOne.FieldExtensionUniqueness](KatzMeasureRankOne/FieldExtensionUniqueness.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ theorem bridge_join (n1 : BaseIsNumberField (p := p)) (n2 : StdOfBase (p := p)) 
 | Statements | 18 | [GaloisKatzMeasure/Statement](GaloisKatzMeasure/Statement.lean) → [KatzMeasureRankOne/Properties](../Statements/KatzMeasureRankOne/Properties.lean) |
 | Adeles | 5 | [KatzMeasure/WellDefinedness](KatzMeasure/WellDefinedness.lean) → [IdeleCharacters/LocalNorm](../Adeles/IdeleCharacters/LocalNorm.lean) |
 | Lattices | 2 | [KatzMeasure/ImaginaryQuadraticField](KatzMeasure/ImaginaryQuadraticField.lean) → [SelfDualVolume/WittUnit](../Lattices/SelfDualVolume/WittUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

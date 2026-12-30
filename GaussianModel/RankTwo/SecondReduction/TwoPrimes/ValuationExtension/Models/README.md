@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Congruence/Fibre
 
 [Models/Main](Main.lean) → [FibreToQuadrics/AlongPath](../../../../Congruence/FibreToQuadrics/AlongPath.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `retract_fn`
 
-~~~lean
-theorem nonempty_at_retract [RetractionsFall] {v θ ψ} (W : DegreeOneModuleWithFarModel F v) (far : F.Hom R) {B : Shallow S} (x : R.Spec B.coeff) (x₁ : Point W.K.k k₁) (y : Point k₁ k)
-~~~
+In this directory, [Models.RetractedModel](RetractedModel.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [RetractedModel.lean](RetractedModel.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem IsModel.retract [RetractionsFall] {r X α b} (h : Y.IsModel K.f P r X) (op : Nef ((b, 0) - α)) (l : K.surf.proj (K.surf.V.family.cls X) ≼ σ.cl α) :
-~~~
+$$
+s . \mathsf{onFun} \thinspace ( \mathsf{fn} \thinspace S \thinspace K . f \thinspace A ) = \mathsf{fn} \thinspace S \thinspace F . f \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem retract_fn :
+    s.onFun (fn S K.f A) = fn S F.f A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassBound"]
+    m1["RetractedModel"]
+    m2["ModelSpecialisation"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.ClassBound](ClassBound.lean) · [Models.RetractedModel](RetractedModel.lean) · [DirectImage.ModelSpecialisation](../../../../Descent/DirectImage/ModelSpecialisation.lean) · [Models.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Congruence | 1 | [Models/Main](Main.lean) → [FibreToQuadrics/AlongPath](../../../../Congruence/FibreToQuadrics/AlongPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

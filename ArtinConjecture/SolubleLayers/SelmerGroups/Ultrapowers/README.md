@@ -16,17 +16,52 @@ One exit from this directory is [FaithfulFlatness](FaithfulFlatness.lean), impor
 
 [Ultrapowers/FaithfulFlatness](FaithfulFlatness.lean) → [Patching/LimitDefs](../../../AllFields/PatchedComplexes/Patching/LimitDefs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaithfulFlatness.lean](FaithfulFlatness.lean#L52) at line 52
+## Statement of `eq_zero`
 
-~~~lean
-theorem exists_toUltra {F : Type} [NormedField F] [IsUltrametricDist F] (f : ℕ → A →+* F) {r : ℝ} (hr : r < 1)
-~~~
+In this directory, [Ultrapowers.CompletedUltrapower](CompletedUltrapower.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletedUltrapower.lean](CompletedUltrapower.lean#L179) at line 179
+- $\lbrace x : \mathsf{UltraRing} \thinspace A \rbrace$
 
-~~~lean
-theorem proj_limMeasure (F : ∀ (U : OpenSubgroup G) m, B m →+* Iwasawa.Level A U) (hF) (θ : ∀ m, B m) (U) :
-~~~
+- $( h : \forall n : \mathbb{N} , x \in \mathsf{maximalIdeal} \thinspace ( \mathsf{UltraRing} \thinspace A )^{n} )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero
+    {x : UltraRing A}
+    (h : ∀ n : ℕ, x ∈ maximalIdeal (UltraRing A) ^ n) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CompletedUltrapower"]
+    m2["Global"]
+    m3["FaithfulFlatness"]
+    m4["Measures"]
+    m5["Transitions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebra.Basic](../../Algebra/IwasawaAlgebra/Basic.lean) · [Ultrapowers.CompletedUltrapower](CompletedUltrapower.lean) · [Chebotarev.Global](../Chebotarev/Global.lean) · [Ultrapowers.FaithfulFlatness](FaithfulFlatness.lean) · [LimitFields.Measures](../LimitFields/Measures.lean) · [Complexes.Transitions](../../../AllFields/Complexes/Transitions.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 1 | [Ultrapowers/FaithfulFlatness](FaithfulFlatness.lean) → [FlippedTypes/Coefficients](../../CharacterMainConjecture/Zeta/FlippedTypes/Coefficients.lean) |
 | LimitFields | 1 | [Ultrapowers/CompletedUltrapower](CompletedUltrapower.lean) → [LimitFields/Measures](../LimitFields/Measures.lean) |
 | ZetaCocycles | 1 | [Ultrapowers/FaithfulFlatness](FaithfulFlatness.lean) → [ZetaCocycles/Witt](../../ZetaCocycles/Witt.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

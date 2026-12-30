@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [BellInequality/G
 
 [Poincare/Main](Main.lean) → [GradedSheaves/MeanValue](../BellInequality/GradedSheaves/MeanValue.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `conj_coef`
 
-~~~lean
-theorem Bell.identities : ∫ ω in B, P.η 0 ω ∂P.Λ.law = 2 * D * P.Λ.law.real B ∧
-~~~
+In this directory, [Poincare.DeterminantalForms](DeterminantalForms.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( j \thinspace l \thinspace p \thinspace q )$
 
-~~~lean
-structure FlatSheaf.Independent (W : FlatSheaf k U K) (P Q : Class K) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{coef} \thinspace \delta \thinspace j \thinspace l \thinspace p \thinspace q ) = \mathsf{coef} \thinspace \delta \thinspace l \thinspace j \thinspace q \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_coef
+    (j l p q) :
+    conj (coef δ j l p q) = coef δ l j q p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightMatrices"]
+    m1["DeterminantalForms"]
+    m2["QuadraticConstantTerm"]
+    m3["Volume"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Poincare.WeightMatrices](WeightMatrices.lean) · [Poincare.DeterminantalForms](DeterminantalForms.lean) · [Poincare.QuadraticConstantTerm](QuadraticConstantTerm.lean) · [Poincare.Volume](Volume.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BellInequality | 6 | [Poincare/Main](Main.lean) → [GradedSheaves/MeanValue](../BellInequality/GradedSheaves/MeanValue.lean) |
 | Fourier | 1 | [Poincare/BellInequalityBundles](BellInequalityBundles.lean) → [Fourier/LineBundleSums](../Fourier/LineBundleSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

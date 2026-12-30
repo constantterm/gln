@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [HyperplaneProjection/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `exists_nat_bilinearForm_ne_zero`
 
-~~~lean
-theorem sourcePointsOnTargetCurve_of_affineModelOfSource (co : RestrictionCompositionFormRules) (zc : ExistsFormMatrix) (zo : OrderOfZeroOfForms) (rw : UnramifiedMapRows) (up : GenericPointsLieOnCurves)…
-~~~
+In this directory, [HyperplaneProjection.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace y : \mathsf{Ix} \thinspace h \to D \rbrace$
+
+- $( o : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Ix} \thinspace h \to \mathbb{N} , \mathsf{sy} \thinspace y \thinspace ( \mathsf{Nat} . \mathsf{cast} \thinspace \circ e ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_bilinearForm_ne_zero
+    {y : Ix h → D}
+    (o : y ≠ 0) :
+    ∃ e : Ix h → ℕ, sy y (Nat.cast ∘ e) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["Hyperplane<br/>Projection.Main"]
+    m2["LinearConstancy"]
+    m3["Assembly.Main"]
+    m4["ExponentWeight"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [HyperplaneProjection.Main](Main.lean) · [CoverCurves.LinearConstancy](../../SurfaceGroupActions/CoverCurves/LinearConstancy.lean) · [Assembly.Main](../../SurfaceGroupActions/PadicSimpson/Assembly/Main.lean) · [InertiaPreservation.ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomTheorem | 1 | [HyperplaneProjection/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | MarkedGroups | 1 | [HyperplaneProjection/Main](Main.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

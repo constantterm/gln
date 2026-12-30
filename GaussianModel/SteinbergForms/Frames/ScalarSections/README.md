@@ -16,17 +16,48 @@ One exit from this directory is [ErrorCorrection](ErrorCorrection.lean), importe
 
 [ScalarSections/ErrorCorrection](ErrorCorrection.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ErrorCorrection.lean](ErrorCorrection.lean#L35) at line 35
+## Statement of `leaves_subset`
 
-~~~lean
-theorem corrects : v.Corrects := by
-~~~
+In this directory, [ScalarSections.CellKernels](CellKernels.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupBalls.lean](GroupBalls.lean#L96) at line 96
+- $( h : \beta . \mathsf{supp} \subseteq \mathsf{onLeaf} \thinspace 1 \thinspace^{\prime \prime} \thinspace Y )$
 
-~~~lean
-theorem OpenHom.hasBalls {H : DimGroup} (f : OpenHom H 𝔾) : HasBalls H := by
-~~~
+- $( y \thinspace t )$
+
+The conclusion is
+
+$$
+\mathsf{Diag} . \mathsf{leaves} \thinspace ( 1 , y ) \thinspace \beta \thinspace ( 1 , t ) \subseteq Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leaves_subset
+    (h : β.supp ⊆ onLeaf 1 '' Y)
+    (y t) :
+    Diag.leaves (1, y) β (1, t) ⊆ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarOperators"]
+    m1["CellKernels"]
+    m2["Main"]
+    m3["TowerLimit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ScalarSections.ScalarOperators](ScalarOperators.lean) · [ScalarSections.CellKernels](CellKernels.lean) · [ScalarSections.Main](Main.lean) · [TowerProperties.TowerLimit](../../Model/RationalFrames/TowerProperties/TowerLimit.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Model | 5 | [ScalarSections/ErrorCorrection](ErrorCorrection.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) |
 | Wronskians | 1 | [ScalarSections/ScalarOperators](ScalarOperators.lean) → [Wronskians/BoundedRankMaps](../Wronskians/BoundedRankMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

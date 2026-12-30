@@ -16,17 +16,47 @@ One exit from this directory is [RootElements](RootElements.lean), imported by [
 
 [Surjectivity/RootElements](RootElements.lean) → [MultiplicativeLeafOperator/BoundFromCoordinates](../../MultiplicativeLeafOperator/BoundFromCoordinates.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RootElements.lean](RootElements.lean#L123) at line 123
+## Statement of `e_lat0`
 
-~~~lean
-theorem snorm_rootBasisMonomial_sub_one_lt (n c : ℕ) (i : Fin S.g)
-~~~
+In this directory, [Surjectivity.RootElements](RootElements.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $( i : \mathsf{Fin} \thinspace S . g )$
 
-~~~lean
-theorem restrictionBoundedLift_of_spectralBound (S : W4Base p Cp G) (hgh : S.g = S.h) :
-~~~
+Here $\mathbf{N1}$ denotes `multLeafBasisVec`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace \mathsf{hgh} \thinspace i \in S . \mathsf{lat} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_lat0
+    (i : Fin S.g) :
+    multLeafBasisVec S hgh i ∈ S.lat 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootSpectralNorm"]
+    m1["RootElements"]
+    m2["PartialSums"]
+    m3["BoundFromCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Surjectivity.RootSpectralNorm](RootSpectralNorm.lean) · [Surjectivity.RootElements](RootElements.lean) · [Surjectivity.PartialSums](PartialSums.lean) · [MultiplicativeLeafOperator.BoundFromCoordinates](../../MultiplicativeLeafOperator/BoundFromCoordinates.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MultiplicativeLeafOperator | 1 | [Surjectivity/RootElements](RootElements.lean) → [MultiplicativeLeafOperator/BoundFromCoordinates](../../MultiplicativeLeafOperator/BoundFromCoordinates.lean) |
 | TaylorMaps | 1 | [Surjectivity/Main](Main.lean) → [TaylorMaps/Defs](../TaylorMaps/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [LimitsOfSystems](LimitsOfSystems.lean), importe
 
 [InitialPoint/LimitsOfSystems](LimitsOfSystems.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitsOfSystems.lean](LimitsOfSystems.lean#L204) at line 204
+## Statement of `matrix_map_coe_one`
 
-~~~lean
-theorem occurrenceImplication_holds : ChangeOfWeight.T.InitialPointOccurrence := by
-~~~
+In this directory, [InitialPoint.Main](Main.lean#L611) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralHeckeOperators.lean](IntegralHeckeOperators.lean#L229) at line 229
+- $\lbrace n : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem initialPointHeckeIntegral_holds : ChangeOfWeight.InitialPointExistence.T.SdU := sdUHolds ChangeOfWeight.heckeU_ne_zero_concrete_holds
-~~~
+- $[ \mathsf{Fintype} \thinspace n ]$
+
+- $[ \mathsf{DecidableEq} \thinspace n ]$
+
+The conclusion is
+
+$$
+( 1 : \mathsf{Matrix} \thinspace n \thinspace n \thinspace ( \mathsf{OE} \thinspace E ) ) . \mathsf{map} \thinspace ( ( \uparrow ) : \mathsf{OE} \thinspace E \to \mathsf{Ql} \thinspace l ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrix_map_coe_one
+    {n : Type}
+    [Fintype n]
+    [DecidableEq n] :
+    (1 : Matrix n n (OE E)).map ((↑) : OE E → Ql l) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitsOfSystems"]
+    m1["Main"]
+    m2["IntegralHeckeOperators"]
+    m3["CompleteLocalRings"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InitialPoint.LimitsOfSystems](LimitsOfSystems.lean) · [InitialPoint.Main](Main.lean) · [InitialPoint.IntegralHeckeOperators](IntegralHeckeOperators.lean) · [InitialPoint.CompleteLocalRings](CompleteLocalRings.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [InitialPoint/LimitsOfSystems](LimitsOfSystems.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | HeckeAlgebras | 2 | [InitialPoint/IntegralHeckeOperators](IntegralHeckeOperators.lean) → [ParahoricLevel/StepEndpoints](../../HeckeAlgebras/ParahoricLevel/StepEndpoints.lean) |
 | GaloisRepresentations | 1 | [InitialPoint/LatticeIwahoriAction](LatticeIwahoriAction.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

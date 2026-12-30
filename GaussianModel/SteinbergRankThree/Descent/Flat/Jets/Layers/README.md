@@ -16,11 +16,52 @@ One exit from this directory is [Graded](Graded.lean), imported by [Flat/Jets/La
 
 [Layers/Graded](Graded.lean) → [Jets/Layers](../Layers.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Graded.lean](Graded.lean#L29) at line 29
+## Statement of `jets_move`
 
-~~~lean
-theorem thin_graded_jets (a : v.dom T A) (p : 0 < ε) : ∀ᶠ α : Profile G in thin G, ∀ (u : G) (D E), S.Fits T E → D ≤ E → E ≤ D + α.about u →
-~~~
+In a related module on the import path, [Surface.Jets](../../../../Surface/Jets.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : v . \mathsf{dom} \thinspace T \thinspace A )$
+
+- $( g )$
+
+The conclusion is
+
+$$
+v . \mathsf{jets} \thinspace ( T . \mathsf{move} \thinspace g ) \thinspace E \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) = \mathsf{perm} \thinspace g \thinspace ( v . \mathsf{jets} \thinspace T \thinspace E \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jets_move
+    (a : v.dom T A)
+    (g) :
+    v.jets (T.move g) E (perm g A) = perm g (v.jets T E A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["Graded"]
+    m2["Layers"]
+    m3["FatThinCells"]
+    m4["FatPointVanishing"]
+    m5["SubadditiveMeasures"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Surface.Jets](../../../../Surface/Jets.lean) · [Layers.Graded](Graded.lean) · [Jets.Layers](../Layers.lean) · [Jets.FatThinCells](../../../../Surface/Jets/FatThinCells.lean) · [Surface.FatPointVanishing](../../../../Surface/FatPointVanishing.lean) · [Algebraic.SubadditiveMeasures](../../../../Coordinates/Algebraic/SubadditiveMeasures.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Layers.lean | 1 | [Layers/Graded](Graded.lean) → [Jets/Layers](../Layers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

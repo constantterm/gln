@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part01/Part0
 
 [Part07/Part01](Part01.lean) → [Part01/Part14](../Part01/Part14.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L58) at line 58
+## Statement of `q1_of`
 
-~~~lean
-theorem fieldMapsAct_holds : FieldMapsAct := by
-~~~
+In this directory, [Part07.Part02](Part02.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L60) at line 60
+- $( \mathsf{ka} : \mathsf{FieldMapsAct} )$
 
-~~~lean
-theorem q1_of (ka : FieldMapsAct) : Q1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Q1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q1_of
+    (ka : FieldMapsAct) :
+    Q1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part15"]
+    m1["Part02"]
+    m2["Part07"]
+    m3["Conclusion"]
+    m4["Part01"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part03.Part15](../Part03/Part15.lean) · [Part07.Part02](Part02.lean) · [Statements.Part07](../Statements/Part07.lean) · [Part06.Conclusion](../../Part06/Conclusion.lean) · [Lemmas.Part01](../../LemmasTwentyThree/Section02/Lemmas/Part01.lean) · [Section21.Part08](../../LemmasTwenty/Section21/Part08.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwenty | 1 | [Part07/Part02](Part02.lean) → [Section21/Part08](../../LemmasTwenty/Section21/Part08.lean) |
 | LemmasTwentyThree | 1 | [Part07/Part02](Part02.lean) → [Lemmas/Part01](../../LemmasTwentyThree/Section02/Lemmas/Part01.lean) |
 | Part01 | 1 | [Part07/Part01](Part01.lean) → [Part01/Part14](../Part01/Part14.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

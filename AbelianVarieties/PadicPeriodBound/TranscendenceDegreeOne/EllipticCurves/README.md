@@ -16,17 +16,47 @@ One exit from this directory is [LegendreDisc/TensorTransport](LegendreDisc/Tens
 
 [LegendreDisc/TensorTransport](LegendreDisc/TensorTransport.lean) → [Discs/FrameCocycle](../../SiegelFamilies/Discs/FrameCocycle.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LegendreDisc/TensorTransport.lean](LegendreDisc/TensorTransport.lean#L116) at line 116
+## Statement of `periods_span_real`
 
-~~~lean
-theorem Fam.value_deRham_eq_tensorPower (f : Φ.Fam l) (hz : z ∈ Φ.T) {C : ℕ} (h : Φ.Slow io C z) (hx : Φ.Near io z x) {k : ℕ} (e : TensorCoordinates₂ g k ℤ) (s) :
-~~~
+In this subtree, [LegendreFamily.QuasiPeriods](LegendreFamily/QuasiPeriods.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LegendreFamily/PairsTranscendenceDegree.lean](LegendreFamily/PairsTranscendenceDegree.lean#L76) at line 76
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem pairs_transcendence_degree_holds : DeStmt := by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b : \mathbb{R} , z = a \cdot P \thinspace 0 + b \cdot P \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem periods_span_real
+    (z : ℂ) :
+    ∃ a b : ℝ, z = a * P 0 + b * P 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SigmaFunctions"]
+    m1["QuasiPeriods"]
+    m2["GaloisActionWeilPairing"]
+    m3["KleinForms"]
+    m4["SigmaFromTheta"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LegendreTheta.SigmaFunctions](LegendreTheta/SigmaFunctions.lean) · [LegendreFamily.QuasiPeriods](LegendreFamily/QuasiPeriods.lean) · [LegendreFamily.GaloisActionWeilPairing](LegendreFamily/GaloisActionWeilPairing.lean) · [LegendreFamily.KleinForms](LegendreFamily/KleinForms.lean) · [LegendreTheta.SigmaFromTheta](LegendreTheta/SigmaFromTheta.lean)
 
 ## Subdirectories
 
@@ -62,5 +92,3 @@ theorem pairs_transcendence_degree_holds : DeStmt := by
 | FormalGeometry | 3 | [LegendreDisc/TensorTransport](LegendreDisc/TensorTransport.lean) → [GhostComponents/WittRegularFunctions](../FormalGeometry/GhostComponents/WittRegularFunctions.lean) |
 | Statements | 3 | [LegendreDisc/Main](LegendreDisc/Main.lean) → [LegendreFamily/IsogeniesTransportFrobenius](../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean) |
 | Heights | 2 | [LegendreFamily/PairsTranscendenceDegree](LegendreFamily/PairsTranscendenceDegree.lean) → [EqualityCaseToChain/Part02](../Heights/EqualityCaseToChain/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

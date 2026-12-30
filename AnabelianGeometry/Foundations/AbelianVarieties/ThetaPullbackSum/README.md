@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/FrameExis
 
 [ThetaPullbackSum/Main](Main.lean) → [FrameExistence/ThetaDivisorScalarMultiples](../../Curves/FrameExistence/ThetaDivisorScalarMultiples.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `nm_swap`
 
-~~~lean
-theorem thetaPullback_morphism_add : Ktd :=
-~~~
+In this directory, [ThetaPullbackSum.RatioPeriodicity](RatioPeriodicity.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RatioRationality.lean](RatioRationality.lean#L41) at line 41
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem mem {p : ℕ} {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-~~~
+- $( a \thinspace b \thinspace \beta \thinspace y \thinspace y^{\prime} : T . M )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace T \thinspace a \thinspace b \thinspace \beta \thinspace y \thinspace y^{\prime} = \mathsf{nm} \thinspace T \thinspace a \thinspace b \thinspace \beta \thinspace y^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm_swap
+    (T : ThetaVarietyData K Ω)
+    (a b β y y' : T.M) :
+    nm T a b β y y' = nm T a b β y' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RatioRationality"]
+    m1["RatioPeriodicity"]
+    m2["NonvanishingPoints"]
+    m3["RatioFunction"]
+    m4["RatioReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ThetaPullbackSum.RatioRationality](RatioRationality.lean) · [ThetaPullbackSum.RatioPeriodicity](RatioPeriodicity.lean) · [ThetaPullbackSum.NonvanishingPoints](NonvanishingPoints.lean) · [ThetaPullbackSum.RatioFunction](RatioFunction.lean) · [ThetaPullback.RatioReduction](../ThetaPullback/RatioReduction.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquivariantJacobianMaps | 1 | [ThetaPullbackSum/SumOfMorphisms](SumOfMorphisms.lean) → [EquivariantJacobianMaps/MorphismUniqueness](../EquivariantJacobianMaps/MorphismUniqueness.lean) |
 | FamilyOfTwoForms | 1 | [ThetaPullbackSum/Main](Main.lean) → [FamilyOfTwoForms/GenericPointData](../FamilyOfTwoForms/GenericPointData.lean) |
 | ThetaPullback | 1 | [ThetaPullbackSum/RatioRationality](RatioRationality.lean) → [ThetaPullback/RatioReduction](../ThetaPullback/RatioReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

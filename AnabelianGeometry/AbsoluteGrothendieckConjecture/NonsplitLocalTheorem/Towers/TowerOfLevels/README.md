@@ -16,17 +16,52 @@ One exit from this directory is [AnyGenus](AnyGenus.lean), imported by [Nonsplit
 
 [TowerOfLevels/AnyGenus](AnyGenus.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnyGenus.lean](AnyGenus.lean#L11) at line 11
+## Statement of `x_ne_const₂`
 
-~~~lean
-theorem visibleClassFromTower_holds₁₃ (hI : In p) : W82.VisibleClassFromTower p := ClassFromTower₇.visibleClassFromTower_of_In hI
-~~~
+In this directory, [TowerOfLevels.RamifiedPlacesFinite](RamifiedPlacesFinite.lean#L234) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₉ (hI : In p) : TowerFieldIsUnionOfCurveFields p :=
-~~~
+- $( c : \mathsf{Qb} \thinspace p )$
+
+The conclusion is
+
+$$
+T . x \ne \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_ne_const₂
+    (T : Pre0 A)
+    (c : Qb p) :
+    T.x ≠ algebraMap (Qb p) T.KK c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["RamifiedPlacesFinite"]
+    m2["Notation"]
+    m3["Main"]
+    m4["DiagonalLowerBound"]
+    m5["FixedCentre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [TowerOfLevels.RamifiedPlacesFinite](RamifiedPlacesFinite.lean) · [NonsplitLocalTheorem.Notation](../../Notation.lean) · [TowerOfLevels.Main](Main.lean) · [ClassChains.DiagonalLowerBound](../ClassChains/DiagonalLowerBound.lean) · [ClassChains.FixedCentre](../ClassChains/FixedCentre.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 20 | [TowerOfLevels/AnyGenus](AnyGenus.lean) → [TowerOfLevels/AnyGenus](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowerOfLevels/AnyGenus.lean) |
 | ClassChains | 9 | [TowerOfLevels/Main](Main.lean) → [ClassChains/ClassFromTower](../ClassChains/ClassFromTower.lean) |
 | CrossedProductTower | 1 | [TowerOfLevels/AnyGenus](AnyGenus.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

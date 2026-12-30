@@ -16,17 +16,42 @@ One exit from this directory is [Finite](Finite.lean), imported by [Foundations/
 
 [ExtensionModOne/Finite](Finite.lean) → [Spectral/ExtensionModOne](../ExtensionModOne.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finite.lean](Finite.lean#L40) at line 40
+## Statement of `u_zero`
 
-~~~lean
-theorem ext_finite : ∃ G : PFun (P ⊕ Z), G.Mod D.O ∧ G.comap Sum.inl = D.F ∧ ∀ x, G.val x ≤ mean D.F D.w D.σ x := by
-~~~
+In this directory, [ExtensionModOne.Cover](Cover.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Catalyst.lean](Catalyst.lean#L135) at line 135
+The conclusion is
 
-~~~lean
-theorem ν_one : D.ν 1 = 1 := by
-~~~
+$$
+D . u \thinspace ( 0 : ( \forall v , Y \thinspace v ) \to \mathbb{Q} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u_zero :
+    D.u (0 : (∀ v, Y v) → ℚ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumBound"]
+    m1["Cover"]
+    m2["RandomPoints"]
+    m3["Catalyst"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExtensionModOne.SumBound](SumBound.lean) · [ExtensionModOne.Cover](Cover.lean) · [Extension.RandomPoints](../Extension/RandomPoints.lean) · [ExtensionModOne.Catalyst](Catalyst.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExtensionModOne.lean | 1 | [ExtensionModOne/Finite](Finite.lean) → [Spectral/ExtensionModOne](../ExtensionModOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

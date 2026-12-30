@@ -16,11 +16,44 @@ One exit from this directory is [FoxCalculus](FoxCalculus.lean), imported by [Mo
 
 [Cohomology/FoxCalculus](FoxCalculus.lean) → [LemmasPart06/Part03](../../../Monodromy/LemmasPart06/Part03.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FoxCalculus.lean](FoxCalculus.lean#L11) at line 11
+## Statement of `foxVectorStatement_holds_atEveryPrime`
 
-~~~lean
-theorem foxVectorStatement_holds_atEveryPrime : FXAtEveryPrime := by
-~~~
+In this directory, [Cohomology.FoxCalculus](FoxCalculus.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{FXAtEveryPrime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxVectorStatement_holds_atEveryPrime :
+    FXAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Irreducible<br/>Layers.SurfaceGroupCase.Cohomology.FoxCalculus"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Irreducible<br/>Layers.SurfaceGroupCase.Cohomology.FoxCalculus"]
+    m3["Part03"]
+    m4["Part13"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.CohomologyStatements](../../CohomologyStatements.lean) · [Cohomology.FoxCalculus](FoxCalculus.lean) · [Cohomology.FoxCalculus](../../../../../ProPGrothendieckConjecture/IrreducibleLayers/SurfaceGroupCase/Cohomology/FoxCalculus.lean) · [LemmasPart06.Part03](../../../Monodromy/LemmasPart06/Part03.lean) · [LemmasPart06.Part13](../../../Monodromy/LemmasPart06/Part13.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 2 | [Cohomology/FoxCalculus](FoxCalculus.lean) → [LemmasPart06/Part03](../../../Monodromy/LemmasPart06/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [DecompositionIndex](DecompositionIndex.lean), i
 
 [Tower/DecompositionIndex](DecompositionIndex.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [DecompositionIndex.lean](DecompositionIndex.lean#L34) at line 34
+## Statement of `top_beta_add_atEveryPrime`
 
-~~~lean
-theorem tw_congruenceKernelSubgroup_open_atEveryPrime (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) {h : ℕ} (P : X.F → Fin h → ℤ_[p])
-~~~
+In this directory, [Tower.ScalingLemmas](ScalingLemmas.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingLemmas.lean](ScalingLemmas.lean#L33) at line 33
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem top_beta_add_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( a \thinspace b : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_beta_add_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Tower.ScalingLemmas"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Tower.ScalingLemmas"]
+    m3["FamilyExistence"]
+    m4["EtaBound"]
+    m5["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Notation](../Statements/Notation.lean) · [Tower.ScalingLemmas](ScalingLemmas.lean) · [Tower.ScalingLemmas](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Tower/ScalingLemmas.lean) · [Steps.FamilyExistence](../Steps/FamilyExistence.lean) · [Persistence.EtaBound](../Persistence/EtaBound.lean) · [Stabilisers.FreeChainStabiliser](../Stabilisers/FreeChainStabiliser.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Persistence | 1 | [Tower/ScalingLemmas](ScalingLemmas.lean) → [Persistence/EtaBound](../Persistence/EtaBound.lean) |
 | Stabilisers | 1 | [Tower/ScalingLemmas](ScalingLemmas.lean) → [Stabilisers/FreeChainStabiliser](../Stabilisers/FreeChainStabiliser.lean) |
 | Steps | 1 | [Tower/ScalingLemmas](ScalingLemmas.lean) → [Steps/FamilyExistence](../Steps/FamilyExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FiniteRank/Main](FiniteRank/Main.lean), importe
 
 [FiniteRank/Main](FiniteRank/Main.lean) → [Eigenform/FiniteTestFunction](../Crossing/Eigenform/FiniteTestFunction.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiniteRank/Main.lean](FiniteRank/Main.lean#L140) at line 140
+## Statement of `exists_log_eq_rat`
 
-~~~lean
-theorem exists_isFinite_symm (cont : Continuous ψ) (compact : HasCompactSupport ψ) (symm : ∀ u, ψ u⁻¹ = ψ u) {N} (ne : N ≠ 0)
-~~~
+In this directory, [Minors.StandardChamber](StandardChamber.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modules/Main.lean](Modules/Main.lean#L29) at line 29
+- $( q : \mathbb{Q} )$
 
-~~~lean
-theorem Over.obeys (O : Over K S) (adic : SteinbergRankThree.Picard.Adic O.ext.emb) {α m} (f : O.f = 𝔾c.incl.twist α m) (i : Integrable e) (h : Relates e c)
-~~~
+The conclusion is
+
+$$
+\exists r : \mathsf{Cl} , r \ne 0 \land \mathsf{lg} \thinspace r = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_log_eq_rat
+    (q : ℚ) :
+    ∃ r : Cl, r ≠ 0 ∧ lg r = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PiecewiseLinear"]
+    m1["StandardChamber"]
+    m2["TropicalFunctions"]
+    m3["CanonicalWeight"]
+    m4["ComponentRing"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PiecewisePolynomials.PiecewiseLinear](PiecewisePolynomials/PiecewiseLinear.lean) · [Minors.StandardChamber](StandardChamber.lean) · [CellDecomposition.TropicalFunctions](../../SteinbergRankThree/LineBundles/CellDecomposition/TropicalFunctions.lean) · [HalfSpace.CanonicalWeight](../HalfSpace/CanonicalWeight.lean) · [Nets.ComponentRing](Nets/ComponentRing.lean) · [FiniteRank.Defs](FiniteRank/Defs.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Unitary | 7 | [Minors/VerticalCochain](VerticalCochain.lean) → [BalancedForms/Defs](../Unitary/BalancedForms/Defs.lean) |
 | Crossing | 3 | [FiniteRank/Main](FiniteRank/Main.lean) → [Eigenform/FiniteTestFunction](../Crossing/Eigenform/FiniteTestFunction.lean) |
 | Descent | 3 | [Flat/DiagonalSums](Modules/Flat/DiagonalSums.lean) → [Words/TameVarieties](../Descent/Words/TameVarieties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

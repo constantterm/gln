@@ -16,17 +16,50 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [Places/Order
 
 [Lattice/Axioms](Axioms.lean) → [Orders/SmithSheafOrder](../Orders/SmithSheafOrder.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Axioms.lean](Axioms.lean#L178) at line 178
+## Statement of `move_prod_eq`
 
-~~~lean
-theorem IsLat.col_sub_le (h : IsLat Y X) (k : IsLat Y' X') (l : Y ≤ Y') (l' : X' ≤ X) (z : Lat L) : (lat Y' X' - z).col ≤ (lat Y X - z).col := by
-~~~
+In this directory, [Lattice.Pairs](Pairs.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Packing.lean](Packing.lean#L83) at line 83
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem exists_lat (l : F ≤ G) (s : sat G ≤ sat F) :
-~~~
+- $( h : \mathsf{move} \thinspace g \thinspace ( F . \mathsf{prod} \thinspace G ) = F . \mathsf{prod} \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{move} \thinspace g \thinspace F = F \land \mathsf{move} \thinspace g \thinspace G = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_prod_eq
+    {g}
+    (h : move g (F.prod G) = F.prod G) :
+    move g F = F ∧ move g G = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonoidAction"]
+    m1["Pairs"]
+    m2["CutFunction"]
+    m3["Axioms"]
+    m4["WordSheaves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Sheaves.MonoidAction](../../Sheaves/MonoidAction.lean) · [Lattice.Pairs](Pairs.lean) · [Lattice.CutFunction](CutFunction.lean) · [Lattice.Axioms](Axioms.lean) · [Places.WordSheaves](../WordSheaves.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Orders | 2 | [Lattice/Axioms](Axioms.lean) → [Orders/SmithSheafOrder](../Orders/SmithSheafOrder.lean) |
 | RankTwo | 1 | [Lattice/CutFunction](CutFunction.lean) → [FarImages/ReducedExcess](../../../RankTwo/Square/FarImages/ReducedExcess.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

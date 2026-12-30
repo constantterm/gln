@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Boundary/Lattice
 
 [Solenoid/Main](Main.lean) → [LatticeCount/Class](../LatticeCount/Class.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `exists_mk`
 
-~~~lean
-theorem main {f : LeviFamily n n' K} (hf : IsLFund X f) : ∃ u : ℤ_[p]ˣ, ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R], IsNilpotent (p : R) →
-~~~
+In this directory, [Solenoid.ParabolicLattices](ParabolicLattices.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicLattices.lean](ParabolicLattices.lean#L139) at line 139
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem finite_lattices (x : GA K (n + n')) : ∃ T : Finset (Set (GA K (n + n'))), ∀ w m, ∃ γ : par (endSub n n' K b),
-~~~
+- $( \gamma : \mathsf{par} \thinspace ( \mathsf{endSub} \thinspace n \thinspace n^{\prime} \thinspace K \thinspace b ) )$
+
+The conclusion is
+
+$$
+\exists w \thinspace m , \mathsf{mk} \thinspace b \thinspace w \thinspace m = \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mk
+    {b}
+    (γ : par (endSub n n' K b)) :
+    ∃ w m, mk b w m = γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Epsilon"]
+    m1["ParabolicLattices"]
+    m2["Duality"]
+    m3["Defs"]
+    m4["Main"]
+    m5["PeriodAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryChains.Epsilon](../../../../Complexes/OrdinaryChains/Epsilon.lean) · [Solenoid.ParabolicLattices](ParabolicLattices.lean) · [Chains.Duality](../../../../Chains/Duality.lean) · [Boundary.Defs](../Defs.lean) · [Solenoid.Main](Main.lean) · [LatticeCount.PeriodAtPoint](../LatticeCount/PeriodAtPoint.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeCount | 2 | [Solenoid/Main](Main.lean) → [LatticeCount/Class](../LatticeCount/Class.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

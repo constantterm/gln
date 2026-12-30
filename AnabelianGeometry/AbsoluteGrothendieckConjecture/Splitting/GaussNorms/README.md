@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaussNorms/Main](Main.lean) → [Splitting/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `evA_zA`
 
-~~~lean
-theorem bd_Bd (p : ℕ) [hp : Fact p.Prime] : R.SenOperatorGaussNormBound p := by
-~~~
+In this directory, [GaussNorms.TorsionValues](TorsionValues.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionValues.lean](TorsionValues.lean#L43) at line 43
+- $( \zeta : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem bd_Rel (p : ℕ) [Fact p.Prime] : R.SenOperatorPreservesCycles p := by
-~~~
+- $( f : \mathbf{N2} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `padicIntMvPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{evA} \thinspace p \thinspace \zeta \thinspace ( \mathsf{zA} \thinspace p \thinspace f ) = \mathsf{ev} \thinspace p \thinspace \zeta \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evA_zA
+    (ζ : Fin h → ℂ_[p])
+    (f : padicIntMvPowerSeries p h) :
+    evA p ζ (zA p f) = ev p ζ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartStatements"]
+    m1["TorsionValues"]
+    m2["GaussPointLeaf"]
+    m3["OperatorOnRows"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RadicalRank.PartStatements](../RadicalRank/PartStatements.lean) · [GaussNorms.TorsionValues](TorsionValues.lean) · [EulerOperator.GaussPointLeaf](../../SenOperatorWeights/EulerOperator/GaussPointLeaf.lean) · [TorsionPointOrthogonality.OperatorOnRows](../TorsionPointOrthogonality/OperatorOnRows.lean) · [GaussNorms.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [GaussNorms/Main](Main.lean) → [Splitting/Main](../Main.lean) |
 | RadicalRank | 1 | [GaussNorms/Main](Main.lean) → [RadicalRank/GaussNorms](../RadicalRank/GaussNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

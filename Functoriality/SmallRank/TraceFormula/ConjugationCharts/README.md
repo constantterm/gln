@@ -16,17 +16,52 @@ One exit from this directory is [DeterminantBaseChange](DeterminantBaseChange.le
 
 [ConjugationCharts/DeterminantBaseChange](DeterminantBaseChange.lean) → [SimpleTraceFormula/SmoothRepresentations](../../Statements/SimpleTraceFormula/SmoothRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantBaseChange.lean](DeterminantBaseChange.lean#L267) at line 267
+## Statement of `ell_conj`
 
-~~~lean
-theorem fin_mat [TopologicalSpace A] [IsTopologicalRing A] (hd : ∀ C : Set A, IsCompact C → {q | φ q ∈ C}.Finite)
-~~~
+In this directory, [ConjugationCharts.EllipticCharts](EllipticCharts.lean#L1190) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormedAlgebra.lean](NormedAlgebra.lean#L319) at line 319
+- $\lbrace g \thinspace g^{\prime} : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v \rbrace$
 
-~~~lean
-theorem unitsMeasure_isHaarMeasure [IsUltrametricDist K] (m0 : Measure A) [m0.IsAddHaarMeasure] [ProperSpace A] [IsUltrametricDist A]
-~~~
+- $( h : \mathsf{IsConj} \thinspace g \thinspace g^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Ell} \thinspace g \leftrightarrow \mathsf{Ell} \thinspace g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_conj
+    {g g' : GLv (Fin n) v}
+    (h : IsConj g g') :
+    Ell g ↔ Ell g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormedAlgebra"]
+    m1["EllipticCharts"]
+    m2["Determinant<br/>CharacteristicPolynomial"]
+    m3["ShortNames"]
+    m4["NonEllipticVanishing"]
+    m5["TwistedClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConjugationCharts.NormedAlgebra](NormedAlgebra.lean) · [ConjugationCharts.EllipticCharts](EllipticCharts.lean) · [ConjugationCharts.DeterminantCharacteristicPolynomial](DeterminantCharacteristicPolynomial.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [ConjugationCharts.NonEllipticVanishing](NonEllipticVanishing.lean) · [GeometricComparison.TwistedClasses](../GeometricComparison/TwistedClasses.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [ConjugationCharts/DeterminantBaseChange](DeterminantBaseChange.lean) → [GeneralLinearGroup/EllipticCentraliserCocompact](../../Adeles/GeneralLinearGroup/EllipticCentraliserCocompact.lean) |
 | Assembly | 1 | [ConjugationCharts/NonEllipticVanishing](NonEllipticVanishing.lean) → [SimpleTraceFormula/JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) |
 | ClassFieldTheory | 1 | [ConjugationCharts/DeterminantBaseChange](DeterminantBaseChange.lean) → [BrauerGroup/CyclicAlgebra](../../ClassFieldTheory/BrauerGroup/CyclicAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

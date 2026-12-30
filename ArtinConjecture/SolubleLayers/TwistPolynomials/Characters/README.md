@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [GaloisRepresen
 
 [Characters/Basic](Basic.lean) → [Systems/ShearMaps](../../LinearMethod/GaloisRepresentations/Systems/ShearMaps.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L252) at line 252
+## Statement of `IsChar.map_mul`
 
-~~~lean
-theorem isClosed' (h : C.IsChar' L χ) : IsClosed {g : L.toSubgroup | χ g = 1} := by
-~~~
+In this directory, [Characters.Basic](Basic.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Moving.lean](Moving.lean#L151) at line 151
+- $( h : C . \mathsf{IsChar} \thinspace L \thinspace \chi )$
 
-~~~lean
-theorem exists_thick [Finite σ] (hL : L ≤ D.K) (rot : ∀ a, ∃ g ∈ L, g ∈ D.Kω ∧ D.rot g = a) {χ : σ → C.UnitValuedFunctions}
-~~~
+The conclusion is
+
+$$
+\forall g \in L , \forall x \in L , \chi \thinspace ( g \cdot x ) = \chi \thinspace g \cdot \chi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsChar.map_mul
+    (h : C.IsChar L χ) :
+    ∀ g ∈ L, ∀ x ∈ L, χ (g * x) = χ g * χ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneUnits"]
+    m1["Basic"]
+    m2["BasicData"]
+    m3["Setting"]
+    m4["LinePassage"]
+    m5["Moving"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.OneUnits](OneUnits.lean) · [Characters.Basic](Basic.lean) · [FittingIdeals.BasicData](../../FittingIdeals/BasicData.lean) · [TwistPolynomials.Setting](../Setting.lean) · [Characters.LinePassage](LinePassage.lean) · [Characters.Moving](Moving.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Characters.lean | 2 | [Characters/LinePassage](LinePassage.lean) → [TwistPolynomials/Characters](../Characters.lean) |
 | TwistPolynomials | 2 | [Characters/LinePassage](LinePassage.lean) → [TwistPolynomials/EulerFactors](../TwistPolynomials/EulerFactors.lean) |
 | ZetaCocycles | 1 | [Characters/Basic](Basic.lean) → [BoundaryPointsComparison/Tori](../../ZetaCocycles/BoundaryPointsComparison/Tori.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

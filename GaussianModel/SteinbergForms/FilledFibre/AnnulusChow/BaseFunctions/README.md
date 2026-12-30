@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Crossing/Fibres/
 
 [BaseFunctions/Main](Main.lean) → [Fibres/FibresAtPrime](../../../Crossing/Fibres/FibresAtPrime.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `exists_close`
 
-~~~lean
-theorem _root_.SteinbergForms.Filling.Stokes.Passage.exists_sliced_of {J : ∀ n, SteinbergForms.Filling.Indexed (F n)} {V : ∀ n, SteinbergForms.Filling.Limit.Levels S.toCommon (uiter X.𝒦 (J n).power.inne…
-~~~
+In this directory, [BaseFunctions.ManyConditions](ManyConditions.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnsNearGraph.lean](ColumnsNearGraph.lean#L30) at line 30
+- $( \theta )$
 
-~~~lean
-theorem exists_pin (H : Copies 2 U 1) (pU : IsProj U) (rU : U.rank = 2⁻¹) {S T Z : Set Site} (a : Sheets.holo K k) (cS : S.Countable) (cT : T.Countable) (cZ : Z.Countable)
-~~~
+The conclusion is
+
+$$
+\exists r \in \mathsf{Ioc} \thinspace 0 \thinspace 1 , l . \mathsf{Close} \thinspace \theta \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_close
+    (θ) :
+    ∃ r ∈ Ioc 0 1, l.Close θ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseFunctions"]
+    m1["ManyConditions"]
+    m2["HolomorphicGraph"]
+    m3["ColumnsNearGraph"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Chow.BaseFunctions](../../Chow/BaseFunctions.lean) · [BaseFunctions.ManyConditions](ManyConditions.lean) · [BaseFunctions.HolomorphicGraph](HolomorphicGraph.lean) · [BaseFunctions.ColumnsNearGraph](ColumnsNearGraph.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnnulusComparison | 1 | [BaseFunctions/ColumnsNearGraph](ColumnsNearGraph.lean) → [AnnulusComparison/Circles](../../AnnulusComparison/Circles.lean) |
 | Crossing | 1 | [BaseFunctions/Main](Main.lean) → [Fibres/FibresAtPrime](../../../Crossing/Fibres/FibresAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

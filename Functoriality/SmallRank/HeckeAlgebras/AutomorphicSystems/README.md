@@ -16,17 +16,46 @@ One exit from this directory is [SemilinearJointEigenvector](SemilinearJointEige
 
 [AutomorphicSystems/SemilinearJointEigenvector](SemilinearJointEigenvector.lean) → [DefiniteUnitaryGroups/MainTheorem](../../AutomorphicForms/DefiniteUnitaryGroups/MainTheorem.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilinearJointEigenvector.lean](SemilinearJointEigenvector.lean#L674) at line 674
+## Statement of `not_mem_prime_over_level`
 
-~~~lean
-theorem autOf (hGAL : PolarisedDeformation.GaloisRepresentationAtSplitPlace) (hF : TameTaylorWilesSystems.T.FinIdx) (hS : TameTaylorWilesSystems.T.SphericalHeckeEigenvalueSupport) (hU : TameTaylorWilesS…
-~~~
+In this directory, [AutomorphicSystems.UnlinkedSupports](UnlinkedSupports.lean#L726) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnlinkedSupports.lean](UnlinkedSupports.lean#L960) at line 960
+The conclusion is
 
-~~~lean
-theorem iharaAvoidanceSystems_of_heckeEigensystems (hUD : T.DefiniteUnitaryDatumExists) (hAO : T.AutOf) (hST : T.TaylorWilesSystemsExist) (hF : T.FinIdx) (hU : T.IwahoriUOperatorsCommute) (hJ : T.Jac)
-~~~
+$$
+\forall w \in Q , \forall P^{\prime} , \mathsf{Ov} \thinspace w \thinspace P^{\prime} \to ( l : \mathsf{Zb} ) \notin P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_prime_over_level :
+    ∀ w ∈ Q, ∀ P', Ov w P' → (l : Zb) ∉ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearJoint<br/>Eigenvector"]
+    m1["UnlinkedSupports"]
+    m2["TameCharacters"]
+    m3["BlockStructures"]
+    m4["MainTheorem"]
+    m5["PairOfSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicSystems.SemilinearJointEigenvector](SemilinearJointEigenvector.lean) · [AutomorphicSystems.UnlinkedSupports](UnlinkedSupports.lean) · [AutomorphicSystems.TameCharacters](TameCharacters.lean) · [AutomorphicSystems.BlockStructures](BlockStructures.lean) · [DefiniteUnitaryGroups.MainTheorem](../../AutomorphicForms/DefiniteUnitaryGroups/MainTheorem.lean) · [Patching.PairOfSystems](../../GaloisRepresentations/Patching/PairOfSystems.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 7 | [AutomorphicSystems/GoodPlaces](GoodPlaces.lean) → [AutomorphyLifting/SymmetricPairingHomomorphism](../../../../Reciprocity/RegularWeight/GaloisRepresentations/AutomorphyLifting/SymmetricPairingHomomorphism.lean) |
 | NumberFields | 2 | [AutomorphicSystems/SemilinearJointEigenvector](SemilinearJointEigenvector.lean) → [CMFields/CMChainDegree](../../NumberFields/CMFields/CMChainDegree.lean) |
 | ArtinConjecture | 1 | [AutomorphicSystems/SemilinearJointEigenvector](SemilinearJointEigenvector.lean) → [TorusSupport/SupportOfParameter](../../../../ArtinConjecture/GaloisFields/PadicGroups/TorusSupport/SupportOfParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

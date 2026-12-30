@@ -16,17 +16,51 @@ One exit from this directory is [Valuations](Valuations.lean), imported by [Stat
 
 [JacobiSums/Valuations](Valuations.lean) → [PointsAtInertPlaces/CayleyMap](../../Statements/PointsAtInertPlaces/CayleyMap.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Valuations.lean](Valuations.lean#L11) at line 11
+## Type of `adjRoots`
 
-~~~lean
-def ForAlgClosedCharOneModFour (X : ∀ (p : ℕ) (k : Type) [Field k], Prop) : Prop := ∀ (p : ℕ) (k : Type) [Field k] [IsAlgClosed k] [CharP k p], p.Prime → p % 4 = 1 → X p k
-~~~
+In a related module on the import path, [ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean#L46) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L11) at line 11
+- $( l \thinspace b : \mathbb{N} )$
 
-~~~lean
-def Lev1 {k : Type} [Field k] (p n : ℕ) (θ : k) : Prop := ∃ (g : k → k) (r : k → ℕ), (∀ ζ, ζ ^ 2 ^ n = -1 → g ζ ^ 2 ^ (n + 1) * (1 - ζ) = 1 - ζ * θ ∧ g ζ ^ p = (ζ ^ p) ^ r ζ * g (ζ ^ p)) ∧
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The result has type
+
+$$
+\mathbf{N1} \thinspace K \thinspace ( \mathsf{Cl} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def adjRoots
+    (l b : ℕ) :
+    IntermediateField K (Cl K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["ArithmeticAtTwo"]
+    m2["Valuations"]
+    m3["Part01"]
+    m4["Separation"]
+    m5["CayleyMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [TowerPoints.ArithmeticAtTwo](../../Curves/TowerPoints/ArithmeticAtTwo.lean) · [JacobiSums.Valuations](Valuations.lean) · [JacobiSums.Part01](Part01.lean) · [JacobiSums.Separation](Separation.lean) · [PointsAtInertPlaces.CayleyMap](../../Statements/PointsAtInertPlaces/CayleyMap.lean)
 
 ## Files here
 
@@ -48,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [JacobiSums/Valuations](Valuations.lean) → [TowerPoints/ArithmeticAtTwo](../../Curves/TowerPoints/ArithmeticAtTwo.lean) |
 | FundamentalGroups | 1 | [JacobiSums/Separation](Separation.lean) → [UnramifiedTowers/FieldWithAction](../../FundamentalGroups/UnramifiedTowers/FieldWithAction.lean) |
 | Statements | 1 | [JacobiSums/Valuations](Valuations.lean) → [PointsAtInertPlaces/CayleyMap](../../Statements/PointsAtInertPlaces/CayleyMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PerfectoidPolydi
 
 [ContourIntegrals/Main](Main.lean) → [IteratedIntegrals/ContourIntegral](../IteratedIntegrals/ContourIntegral.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `endValue_eq_zero_iff`
 
-~~~lean
-theorem exists_integral {ε : J → Kˣ →ₜ* ℂ_[p]ˣ} (hε : ∀ j, IsLocallyConstant (ε j)) {v} (h : BerkovichSpaces.IsBounded (V := V) Λ ε v) : ∃ I, IteratedIntegrals.IsIntegral (Λ := Λ) ε v I := by
-~~~
+In this directory, [ContourIntegrals.Ends](Ends.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residue.lean](Residue.lean#L172) at line 172
+- $\lbrace \sigma \thinspace \tau \rbrace$
 
-~~~lean
-theorem Gauge.tendsto_residue {g : (J → Emb p K) → ℕ → _} (hg : ∀ σ, Runge ϑ σ (g σ)) {s'} (h : IsInt s' Φ) (hs : s ∈ Set.Ioo 0 1) {w v}
-~~~
+The conclusion is
+
+$$
+\mathsf{elementT} \thinspace \Lambda \thinspace \sigma \thinspace ( \mathsf{lE} \thinspace \Lambda \thinspace \tau ) = 0 \leftrightarrow \tau = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem endValue_eq_zero_iff
+    {σ τ} :
+    elementT Λ σ (lE Λ τ) = 0 ↔ τ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittCoordinates"]
+    m1["Ends"]
+    m2["Defs"]
+    m3["Continuity"]
+    m4["Flags"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TateSen.WittCoordinates](../../Blocks/TateSen/WittCoordinates.lean) · [ContourIntegrals.Ends](Ends.lean) · [IteratedIntegrals.Defs](../IteratedIntegrals/Defs.lean) · [Covers.Continuity](../Covers/Continuity.lean) · [ContourIntegrals.Flags](Flags.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IteratedIntegrals | 1 | [ContourIntegrals/Main](Main.lean) → [IteratedIntegrals/ContourIntegral](../IteratedIntegrals/ContourIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

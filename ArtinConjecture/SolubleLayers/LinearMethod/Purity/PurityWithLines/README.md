@@ -16,17 +16,47 @@ One exit from this directory is [UniqueLift](UniqueLift.lean), imported by [Line
 
 [PurityWithLines/UniqueLift](UniqueLift.lean) → [Purity/PurityWithLines](../PurityWithLines.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniqueLift.lean](UniqueLift.lean#L53) at line 53
+## Statement of `mem_fib`
 
-~~~lean
-theorem exists_symmetric (q : s₀ ∈ Λ.Q) (sub : ∀ s ∈ Λ.Q, B.Coupled M (F M 1) s₀ s)
-~~~
+In this directory, [PurityWithLines.Coordinates](Coordinates.lean#L157) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L169) at line 169
+- $\lbrace q \thinspace q^{\prime} \rbrace$
 
-~~~lean
-theorem splits (le : N ≤ A) (re : ∀ L, N ≤ L → L ≤ A → Reach ⊤ L) (free : FreeAt γ (I.fib A q)) (mv : I.ρ g q ≠ q) : γ.Splits q := by
-~~~
+The conclusion is
+
+$$
+q^{\prime} \in I . \mathsf{fib} \thinspace L \thinspace q \leftrightarrow \exists l \in L , I . \rho \thinspace l \thinspace q = q^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fib
+    {q q'} :
+    q' ∈ I.fib L q ↔ ∃ l ∈ L, I.ρ l q = q'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["Coordinates"]
+    m2["TopStep"]
+    m3["LinesDefs"]
+    m4["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PurityWithLines.Roots](Roots.lean) · [PurityWithLines.Coordinates](Coordinates.lean) · [PurityWithLines.TopStep](TopStep.lean) · [Purity.LinesDefs](../LinesDefs.lean) · [PurityWithLines.Frame](Frame.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PurityWithLines.lean | 1 | [PurityWithLines/UniqueLift](UniqueLift.lean) → [Purity/PurityWithLines](../PurityWithLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

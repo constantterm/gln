@@ -16,17 +16,45 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Foun
 
 [Construction/Embeddings](Embeddings.lean) → [Sheaves/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L38) at line 38
+## Statement of `of_ne_bot`
 
-~~~lean
-theorem Build.nonempty_moves : Nonempty (Moves L) := by
-~~~
+In this directory, [Construction.Tensor](Tensor.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L28) at line 28
+- $( n : \mathsf{mul} \thinspace F \thinspace G \ne \bot )$
 
-~~~lean
-theorem nonempty_core (L : Lin) [World L] : Nonempty (Core L) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Apart} \thinspace F \thinspace G \land F \ne \bot \land G \ne \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_ne_bot
+    (n : mul F G ≠ ⊥) :
+    Apart F G ∧ F ≠ ⊥ ∧ G ≠ ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Supports"]
+    m1["Tensor"]
+    m2["Main"]
+    m3["CurveTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sheaves.Supports](../Supports.lean) · [Construction.Tensor](Tensor.lean) · [Sheaves.Main](../Main.lean) · [Assembly.CurveTheorems](../../Assembly/CurveTheorems.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [Construction/Embeddings](Embeddings.lean) → [Sheaves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

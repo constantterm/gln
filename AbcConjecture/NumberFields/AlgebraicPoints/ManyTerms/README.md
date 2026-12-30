@@ -16,17 +16,50 @@ One exit from this directory is [Bound](Bound.lean), imported by [NumberFields/A
 
 [ManyTerms/Bound](Bound.lean) → [AlgebraicPoints/ManyTermInequality](../ManyTermInequality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L105) at line 105
+## Statement of `four_mul_tower_three_le`
 
-~~~lean
-theorem two_log_add_two_threshold_le (hS : ScaleLossLaws) {g n : ℕ} (hn : n ≤ g) (F : Type) [Field F]
-~~~
+In this directory, [ManyTerms.Bound](Bound.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L176) at line 176
+- $\lbrace x : \mathbb{N} \rbrace$
 
-~~~lean
-theorem logHeight₁_le_cons {F : Type} [Field F] [NumberField F] {n : ℕ} (x : Fin n → F) (i : Fin n) :
-~~~
+- $( \mathsf{hx} : 1 \le x )$
+
+The conclusion is
+
+$$
+4 \cdot ( \mathsf{tower} \thinspace 3 \thinspace x + 1 ) \le \mathsf{tower} \thinspace 3 \thinspace ( x + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem four_mul_tower_three_le
+    {x : ℕ}
+    (hx : 1 ≤ x) :
+    4 * (tower 3 x + 1) ≤ tower 3 (x + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairStatements"]
+    m1["Bound"]
+    m2["ManyTermInequality"]
+    m3["Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlgebraicPoints.PairStatements](../PairStatements.lean) · [ManyTerms.Bound](Bound.lean) · [AlgebraicPoints.ManyTermInequality](../ManyTermInequality.lean) · [AlgebraicPoints.Main](../Main.lean) · [AlgebraicPoints.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ManyTermInequality.lean | 3 | [ManyTerms/Bound](Bound.lean) → [AlgebraicPoints/ManyTermInequality](../ManyTermInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

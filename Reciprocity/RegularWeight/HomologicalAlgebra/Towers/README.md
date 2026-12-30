@@ -16,17 +16,57 @@ One exit from this directory is [Defs](Defs.lean), imported by [ClassFieldTheory
 
 [Towers/Defs](Defs.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L313) at line 313
+## Statement of `mem_coboundaries_iff_map_mem`
 
-~~~lean
-theorem indA_X (a : σ) : indA P F M (MvPolynomial.X a) = indU P F M a := evalCommuting_X _ _ a
-~~~
+In this directory, [Towers.AdditiveEquivalences](AdditiveEquivalences.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KonigLemma.lean](KonigLemma.lean#L1711) at line 1711
+- $( E : \mathbf{N1} \thinspace C \thinspace C^{\prime} )$
 
-~~~lean
-theorem intP_holds : Classicality.T.InteriorPrimeAndFibrePoints := by
-~~~
+- $( j : \mathbb{N} )$
+
+- $( v : C . X \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `ComplexAddEquiv`.
+
+The conclusion is
+
+$$
+v \in C . B \thinspace j \leftrightarrow E . e \thinspace j \thinspace v \in C^{\prime} . B \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coboundaries_iff_map_mem
+    (E : ComplexAddEquiv C C')
+    (j : ℕ)
+    (v : C.X j) :
+    v ∈ C.B j ↔ E.e j v ∈ C'.B j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers.Defs"]
+    m1["AdditiveEquivalences"]
+    m2["PatchedFunctor.Defs"]
+    m3["WeightStatements"]
+    m4["MatrixDivisibility"]
+    m5["VariableIdeals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.Defs](Defs.lean) · [Towers.AdditiveEquivalences](AdditiveEquivalences.lean) · [PatchedFunctor.Defs](../../Families/PatchedFunctor/Defs.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [CoefficientRings.MatrixDivisibility](../../Families/CoefficientRings/MatrixDivisibility.lean) · [PatchedFunctor.VariableIdeals](../../Families/PatchedFunctor/VariableIdeals.lean)
 
 ## Files here
 
@@ -75,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 9 | [Towers/AdditiveMaps](AdditiveMaps.lean) → [InducedModules/LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) |
 | GaloisRepresentations | 6 | [Towers/Defs](Defs.lean) → [TorsionLimits/ResiduesSeparateBlocks](../../GaloisRepresentations/TorsionLimits/ResiduesSeparateBlocks.lean) |
 | CochainTowers | 5 | [Towers/Defs](Defs.lean) → [CochainTowers/Statements](../CochainTowers/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [GenusStatements](GenusStatements.lean), importe
 
 [AbelianLayerFibre/GenusStatements](GenusStatements.lean) → [AbelianHurwitz/Statements](../../Curves/AbelianHurwitz/Statements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusStatements.lean](GenusStatements.lean#L12) at line 12
+## Statement of `grdOne2Abv_count`
 
-~~~lean
-def UnramifiedAbelianHurwitz : Prop :=
-~~~
+In this directory, [AbelianLayerFibre.Assembly](Assembly.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusAssembly.lean](GenusAssembly.lean#L18) at line 18
+- $\lbrace l \thinspace a \thinspace b \thinspace x : \mathbb{N} \rbrace$
 
-~~~lean
-theorem grdOne2AbvGen_of (hR : GoodRingResidueExtension) (hH : UnramifiedAbelianHurwitz) : RingAboveGoodOfGenus := by
-~~~
+- $( \mathsf{hl} : 1 \lt l )$
+
+- $( h : l^{( 2 \cdot a )} \cdot x = l^{( 2 \cdot b )} )$
+
+The conclusion is
+
+$$
+2 \cdot a \le 2 \cdot b \land x = l^{( 2 \cdot b - 2 \cdot a )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grdOne2Abv_count
+    {l a b x : ℕ}
+    (hl : 1 < l)
+    (h : l ^ (2 * a) * x = l ^ (2 * b)) :
+    2 * a ≤ 2 * b ∧ x = l ^ (2 * b - 2 * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Assembly"]
+    m2["LayerSubgroups"]
+    m3["BaseLayer"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianLayerFibre.Statements](Statements.lean) · [AbelianLayerFibre.Assembly](Assembly.lean) · [GoodReductionRankOne.LayerSubgroups](../../Curves/GoodReductionRankOne/LayerSubgroups.lean) · [KummerBounds.BaseLayer](../../FundamentalGroups/KummerBounds/BaseLayer.lean) · [GoodReductionRankOne.Part04](../../Assembly/GoodReductionRankOne/Part04.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [AbelianLayerFibre/Assembly](Assembly.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | ResidueExtension | 3 | [AbelianLayerFibre/GenusAssembly](GenusAssembly.lean) → [ResidueExtension/Layer02](../ResidueExtension/Layer02.lean) |
 | Curves | 2 | [AbelianLayerFibre/GenusStatements](GenusStatements.lean) → [AbelianHurwitz/Statements](../../Curves/AbelianHurwitz/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

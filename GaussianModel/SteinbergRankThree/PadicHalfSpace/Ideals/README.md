@@ -16,17 +16,45 @@ One exit from this directory is [Schwarz](Schwarz.lean), imported by [Lamination
 
 [Ideals/Schwarz](Schwarz.lean) → [Cells/Ideal](../../Lamination/Cells/Ideal.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Schwarz.lean](Schwarz.lean#L93) at line 93
+## Statement of `exists_crest`
 
-~~~lean
-theorem schwarz_graph : ∃ C ≥ (1 : ℝ≥0), ∀ (P : Type) [Leaf P] (𝕜) (φ : P → Hs) (R n t : ℕ) (B : P → ℝ≥0),
-~~~
+In this directory, [Ideals.PeakLoci](PeakLoci.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalWeight.lean](DiagonalWeight.lean#L131) at line 131
+- $( z )$
 
-~~~lean
-theorem nef_gap (𝕜) : Nef 𝕜 fun z : Hs × Hs => canon z.1 * canon z.2 * gap z.1 z.2 := by
-~~~
+The conclusion is
+
+$$
+\exists \gamma , z \in \mathsf{crest} \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_crest
+    (z) :
+    ∃ γ, z ∈ crest γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalWeight"]
+    m1["PeakLoci"]
+    m2["DiagonalWeight"]
+    m3["SectionExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PadicHalfSpace.CanonicalWeight](../CanonicalWeight.lean) · [Ideals.PeakLoci](PeakLoci.lean) · [Ideals.DiagonalWeight](DiagonalWeight.lean) · [Ideals.SectionExtension](SectionExtension.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphIdeals.lean | 2 | [Ideals/DistantGraphs](DistantGraphs.lean) → [PadicHalfSpace/GraphIdeals](../GraphIdeals.lean) |
 | SteinbergForms | 2 | [Ideals/NefProduct](NefProduct.lean) → [Ideals/DiagonalWeight](../../../SteinbergForms/HalfSpace/Ideals/DiagonalWeight.lean) |
 | Lamination | 1 | [Ideals/Schwarz](Schwarz.lean) → [Cells/Ideal](../../Lamination/Cells/Ideal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

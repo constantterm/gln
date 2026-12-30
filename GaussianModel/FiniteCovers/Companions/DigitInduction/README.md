@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Companions/Boxes
 
 [DigitInduction/Main](Main.lean) → [Boxes/MinimalWeightPrice](../Boxes/MinimalWeightPrice.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `first_eq`
 
-~~~lean
-theorem coh_adic (price : ℝ) (N k : ℕ) [NeZero N] : Tendsto (fun n => B.coh price N k n - B.coh price N 0 n) atTop (𝓝 0) := by
-~~~
+In this directory, [DigitInduction.AdicDigits](AdicDigits.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealDigit.lean](RealDigit.lean#L35) at line 35
+- $\lbrace j \thinspace a \thinspace b \rbrace$
 
-~~~lean
-theorem blind_integral_mid_top_digit_le (A : ℕ) : ∀ᶠ m : ℕ in atTop, ∀ n, m = n + 1 → ∀ (N : ℕ) [NeZero N], N ^ 2 ≤ m → ∀ price ≤ (m : ℝ) ^ A,
-~~~
+The conclusion is
+
+$$
+\mathsf{first} \thinspace B \thinspace k \thinspace j \thinspace a = \mathsf{first} \thinspace B \thinspace k \thinspace j \thinspace b \leftrightarrow \forall i : \mathsf{Fin} \thinspace B . s , i . 1 \lt j \to a \thinspace i = b \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem first_eq
+    {j a b} :
+    first B k j a = first B k j b ↔ ∀ i : Fin B.s, i.1 < j → a i = b i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlindCoordinateRemoval"]
+    m1["AdicDigits"]
+    m2["MidpointTopDigit"]
+    m3["Translations"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DigitInduction.BlindCoordinateRemoval](BlindCoordinateRemoval.lean) · [DigitInduction.AdicDigits](AdicDigits.lean) · [DigitInduction.MidpointTopDigit](MidpointTopDigit.lean) · [Boxes.Translations](../Boxes/Translations.lean) · [DigitInduction.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Boxes | 1 | [DigitInduction/Main](Main.lean) → [Boxes/MinimalWeightPrice](../Boxes/MinimalWeightPrice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

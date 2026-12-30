@@ -16,17 +16,56 @@ One exit from this directory is [OrdinaryPoint](OrdinaryPoint.lean), imported by
 
 [BasePointForm/OrdinaryPoint](OrdinaryPoint.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryPoint.lean](OrdinaryPoint.lean#L103) at line 103
+## Statement of `reverse_lin`
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedFormsAreAnchors.coefficientsContainHeckeEigenvalues_holds : ArtinGalois.Fam.TwistedFormsAreAnchors.CoefficientsContainHeckeEigenvalues := ArtinGaloisProofs.OffPSatakeInteg…
-~~~
+In this directory, [BasePointForm.UnramifiedParameters](UnramifiedParameters.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L8) at line 8
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedFormsAreAnchors.blocksAtLimitPrimes_holds : ArtinGalois.Fam.TwistedFormsAreAnchors.BlocksAtLimitPrimes := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsDomain} \thinspace R ]$
+
+- $( r : R )$
+
+The conclusion is
+
+$$
+( X - C \thinspace r ) . \mathsf{reverse} = 1 - C \thinspace r \cdot X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reverse_lin
+    {R : Type}
+    [CommRing R]
+    [IsDomain R]
+    (r : R) :
+    (X - C r).reverse = 1 - C r * X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCharacterSums"]
+    m1["UnramifiedParameters"]
+    m2["HeckeRoots"]
+    m3["ReflectionPolynomial"]
+    m4["UnramifiedSatake"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SolubleDescent.UnramifiedCharacterSums](../SolubleDescent/UnramifiedCharacterSums.lean) · [BasePointForm.UnramifiedParameters](UnramifiedParameters.lean) · [BasePointForm.HeckeRoots](HeckeRoots.lean) · [BasePointForm.ReflectionPolynomial](ReflectionPolynomial.lean) · [GLnCohomology.UnramifiedSatake](../../AutomorphicForms/GLnCohomology/UnramifiedSatake.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [BasePointForm/HeckeRoots](HeckeRoots.lean) → [InducedDeterminant/SatakeParameter](../../GaloisRepresentations/InducedDeterminant/SatakeParameter.lean) |
 | ArithmeticPoints | 1 | [BasePointForm/EvaluationLemmas](EvaluationLemmas.lean) → [ArithmeticPoints/QuadraticRelation](../ArithmeticPoints/QuadraticRelation.lean) |
 | AutomorphicForms | 1 | [BasePointForm/UnramifiedParameters](UnramifiedParameters.lean) → [GLnCohomology/UnramifiedSatake](../../AutomorphicForms/GLnCohomology/UnramifiedSatake.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [HarishChandra/TemperedTest](HarishChandra/Tempe
 
 [HarishChandra/TemperedTest](HarishChandra/TemperedTest.lean) → [NewtonSeries/AllEigenforms](../../../MainTheorem/Tempered/NewtonSeries/AllEigenforms.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HarishChandra/TemperedTest.lean](HarishChandra/TemperedTest.lean#L13) at line 13
+## Statement of `exists_natural`
 
-~~~lean
-theorem IsSmoothCusp.isAllowed {μ φ} (h : IsSmoothCusp ι N μ φ) (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) (e : ∀ g a b, (ι g a b).2 w = g a b)
-~~~
+In this directory, [Resonant.TailPotential](TailPotential.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialSums.lean](PartialSums.lean#L239) at line 239
+- $\lbrace K : \mathsf{Set} \thinspace ( \mathsf{Point} \thinspace n ) \rbrace$
 
-~~~lean
-theorem exists_serves {k q t u ht} {f : Weights (k + 2)} (o : 0 ≤ t) (h : t < u) (half : u < 2⁻¹) (c : Tail.Tempered t q ht f) (r := 1) : ∃ π, Serves π u ht f r :=
-~~~
+- $( c : \mathsf{IsCompact} \thinspace K )$
+
+- $( \mathsf{sub} : K \subseteq \mathsf{dom} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists H \ge 1 , \forall x \in K , \mathsf{Natural} \thinspace H \thinspace 1 \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_natural
+    {K : Set (Point n)}
+    (c : IsCompact K)
+    (sub : K ⊆ dom n) :
+    ∃ H ≥ 1, ∀ x ∈ K, Natural H 1 x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialSums"]
+    m1["TailPotential"]
+    m2["TailLengths"]
+    m3["PoissonFamily"]
+    m4["ResonantPoisson<br/>Correction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Resonant.PartialSums](PartialSums.lean) · [Resonant.TailPotential](TailPotential.lean) · [Resonant.TailLengths](TailLengths.lean) · [Graphs.PoissonFamily](../Graphs/PoissonFamily.lean) · [Graphs.ResonantPoissonCorrection](../Graphs/ResonantPoissonCorrection.lean)
 
 ## Subdirectories
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Graphs | 2 | [Resonant/TailPotential](TailPotential.lean) → [Graphs/ResonantPoissonCorrection](../Graphs/ResonantPoissonCorrection.lean) |
 | AutomorphicForms | 1 | [HarishChandra/ConvolutionBound](HarishChandra/ConvolutionBound.lean) → [SteinbergConverseBounds/PointwiseBound](../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/PointwiseBound.lean) |
 | Main.lean | 1 | [Resonant/TemperedCuspForms](TemperedCuspForms.lean) → [CuspFormClass/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

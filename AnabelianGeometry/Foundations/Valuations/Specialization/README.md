@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [FundamentalG
 
 [Specialization/Part01](Part01.lean) → [FiniteGeneration/Main](../../FundamentalGroups/FiniteGeneration/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L83) at line 83
+## Statement of `stable`
 
-~~~lean
-theorem glue {l : ℕ} [Fact l.Prime] {B : Type} [CommRing B] [IsDomain B] (R : LadicGaloisSystem l B) (N Z W : Subgroup (FractionFieldGaloisGroup B)) (J J' : Set (FractionFieldGaloisGroup B))
-~~~
+In this directory, [Specialization.TraceDecomposition](TraceDecomposition.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L128) at line 128
+- $( g : \mathbf{N1} \thinspace B )$
 
-~~~lean
-theorem specialization_of_goodReductionAtUnitConstants (hS : GoodReductionAtUnitConstants) : SpZ := by
-~~~
+- $( c : \mathbf{N2} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `FractionFieldGaloisGroup`, $\mathbf{N2}$ denotes `FractionFieldClosure`.
+
+The conclusion is
+
+$$
+\exists c^{\prime} , g \thinspace ( e \thinspace c ) = e \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable
+    (g : FractionFieldGaloisGroup B)
+    (c : FractionFieldClosure A) :
+    ∃ c', g (e c) = e c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialCongruence"]
+    m1["TraceDecomposition"]
+    m2["PurelyInseparable<br/>Invariants"]
+    m3["AutomorphismGroupCompact"]
+    m4["Centre"]
+    m5["ChartPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Specialization.PolynomialCongruence](PolynomialCongruence.lean) · [Specialization.TraceDecomposition](TraceDecomposition.lean) · [Specialization.PurelyInseparableInvariants](PurelyInseparableInvariants.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [Specialization.Centre](Centre.lean) · [Specialization.ChartPoints](ChartPoints.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [Specialization/Part01](Part01.lean) → [FiniteGeneration/Main](../../FundamentalGroups/FiniteGeneration/Main.lean) |
 | Assembly | 1 | [Specialization/Main](Main.lean) → [UnramifiedCorrespondence/Pushforward](../../Assembly/UnramifiedCorrespondence/Pushforward.lean) |
 | GaloisRepresentations | 1 | [Specialization/TraceDecomposition](TraceDecomposition.lean) → [PlacesAndPoints/CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

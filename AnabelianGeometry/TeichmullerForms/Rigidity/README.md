@@ -16,17 +16,48 @@ One exit from this directory is [RiemannExistence](RiemannExistence.lean), impor
 
 [Rigidity/RiemannExistence](RiemannExistence.lean) → [TeichmullerForms/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RiemannExistence.lean](RiemannExistence.lean#L22) at line 22
+## Statement of `exists_forall_ord_eq`
 
-~~~lean
-theorem riemannExistence : RiemannExistence := by
-~~~
+In this directory, [Rigidity.Places](Places.lean#L289) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unramified.lean](Unramified.lean#L121) at line 121
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace k \thinspace F ) )$
 
-~~~lean
-theorem IsUnramifiedCover.ramificationIndex_eq_one [IsAlgClosed k] (h : IsUnramifiedCover k F Ω)
-~~~
+- $( n : \mathsf{Place} \thinspace k \thinspace F \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists f : F , \forall v \in s , v . \mathsf{ord} \thinspace f = n \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_ord_eq
+    (s : Finset (Place k F))
+    (n : Place k F → ℤ) :
+    ∃ f : F, ∀ v ∈ s, v.ord f = n v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Divisors"]
+    m2["ModelCover"]
+    m3["UniversalProP<br/>CoverDefinitions"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Rigidity.Places](Places.lean) · [Rigidity.Divisors](Divisors.lean) · [Descent.ModelCover](../../ProPReciprocityLaw/Descent/ModelCover.lean) · [GraphOfPuncturedCurves.UniversalProPCoverDefinitions](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/GraphOfPuncturedCurves/UniversalProPCoverDefinitions.lean)
 
 ## Subdirectories
 
@@ -93,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Prym | 8 | [Rigidity/Places](Places.lean) → [Prym/ConstantExtension](../Prym/ConstantExtension.lean) |
 | ReciprocityLaw | 7 | [Rigidity/RiemannExistence](RiemannExistence.lean) → [ReciprocityLaw/StrongMain](../../ReciprocityLaw/StrongMain.lean) |
 | Transfer | 2 | [Rigidity/Frames](Frames.lean) → [Transfer/TeichmuellerCuspForms](../Transfer/TeichmuellerCuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

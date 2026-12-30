@@ -16,17 +16,45 @@ One exit from this directory is [BoundedChains](BoundedChains.lean), imported by
 
 [Family/BoundedChains](BoundedChains.lean) → [Stages/Existence](../../Transport/Stages/Existence.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedChains.lean](BoundedChains.lean#L50) at line 50
+## Statement of `untwist_fin`
 
-~~~lean
-theorem good_split {σ : Type} [Fintype σ] (P : Peel.Mixture c σ) (p : ∀ i, P.v i ∈ Set.range S.probe) (j) : (S.vars.fibreDeg k P).Good (S.split j).1 := by
-~~~
+In this directory, [Family.Centring](Centring.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EnsembleMembers.lean](EnsembleMembers.lean#L212) at line 212
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem disc_split (x v) : |S.V.disc S.split S.χ x v| ≤ ∑ b, (dirs e S.I).ev x (S.size b) * (dirs e S.I).ev v (S.size b) := by
-~~~
+The conclusion is
+
+$$
+( V . \mathsf{untwist} \thinspace \gamma ) . \mathsf{Fin} \thinspace a \leftrightarrow V . \mathsf{Fin} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem untwist_fin
+    {a} :
+    (V.untwist γ).Fin a ↔ V.Fin a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BogomolovInequality"]
+    m1["Centring"]
+    m2["Sublinearity"]
+    m3["EnsembleMembers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Instability.BogomolovInequality](../../Instability/BogomolovInequality.lean) · [Family.Centring](Centring.lean) · [Instability.Sublinearity](../../Instability/Sublinearity.lean) · [Family.EnsembleMembers](EnsembleMembers.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transport | 4 | [Family/BoundedChains](BoundedChains.lean) → [Stages/Existence](../../Transport/Stages/Existence.lean) |
 | Peeling | 1 | [Family/Degrees](Degrees.lean) → [Peeling/TwoSidedInequality](../../Peeling/TwoSidedInequality.lean) |
 | Restriction | 1 | [Family/EnsembleMembers](EnsembleMembers.lean) → [Restriction/Families](../../Restriction/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Filtration/LatticePairing](Filtration/LatticePa
 
 [Filtration/LatticePairing](Filtration/LatticePairing.lean) → [Pairing/AbstractPairings](../../../Reciprocity/FontaineMazur/Ground/Pairing/AbstractPairings.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Filtration/LatticePairing.lean](Filtration/LatticePairing.lean#L96) at line 96
+## Statement of `mem_bot`
 
-~~~lean
-theorem tendsto_degreeChange_ofTower {S} {A : ∀ n, L' n} {C : ℝ}
-~~~
+In this subtree, [RankModule.Operations](RankModule/Operations.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtration/BusemannPairing.lean](Filtration/BusemannPairing.lean#L207) at line 207
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem tendsto_atScales {x y : I → X} {ξ η} (hy : Represents y η) (hx : Represents x ξ) :
-~~~
+The conclusion is
+
+$$
+x \in ( \bot : M . \mathsf{Sub} \thinspace \iota ) \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bot
+    {x} :
+    x ∈ (⊥ : M.Sub ι) ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Operations"]
+    m2["Products"]
+    m3["Hom"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankModule.Defs](RankModule/Defs.lean) · [RankModule.Operations](RankModule/Operations.lean) · [RankModule.Products](RankModule/Products.lean) · [RankModule.Hom](RankModule/Hom.lean)
 
 ## Subdirectories
 
@@ -56,5 +84,3 @@ theorem tendsto_atScales {x y : I → X} {ξ η} (hy : Represents y η) (hx : Re
 | Reciprocity | 10 | [Filtration/BusemannPairing](Filtration/BusemannPairing.lean) → [Traces/Model](../../../Reciprocity/FontaineMazur/Traces/Model.lean) |
 | WittVanishing | 2 | [Filtration/Events](Filtration/Events.lean) → [JetDuality/Constants](../WittVanishing/JetDuality/Constants.lean) |
 | AutomorphicForms | 1 | [RankModule/Continuity](RankModule/Continuity.lean) → [Rotation/UpperBound](../../../AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Rotation/UpperBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

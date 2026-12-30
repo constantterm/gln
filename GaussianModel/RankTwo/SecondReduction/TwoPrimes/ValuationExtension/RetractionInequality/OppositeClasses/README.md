@@ -16,17 +16,55 @@ One exit from this directory is [ExactSequences](ExactSequences.lean), imported 
 
 [OppositeClasses/ExactSequences](ExactSequences.lean) → [RetractionInequality/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ExactSequences.lean](ExactSequences.lean#L52) at line 52
+## Statement of `exists_separate`
 
-~~~lean
-theorem sequence_le {N B : ℕ → (Fun C.k).Sub Unit} {J : ℕ → (Fun A.k).Sub Unit} {σ : ℝ} (oN : ∀ n, On Rᶜ (N n)) (oB : ∀ n, On Rᶜ (B n))
-~~~
+In this directory, [OppositeClasses.NefClassTest](NefClassTest.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NefClassTest.lean](NefClassTest.lean#L146) at line 146
+$$
+\lbrace s : \mathsf{Set} \thinspace S . \mathsf{SystemClass}_{2} \rbrace
+$$
 
-~~~lean
-theorem le_of_true {a} (n : Nef γ) (o : Nef ((a, 0) - β)) (h : ∀ η b, Nef η → Nef ((b, 0) - η) → dot η γ ≤ dot η β) : γ ≼ β := by
-~~~
+- $( c : \mathsf{Convex} \thinspace \mathbb{R} \thinspace s )$
+
+- $( h : \zeta \notin \mathsf{closure} \thinspace s )$
+
+The conclusion is
+
+$$
+\exists \eta \thinspace u , \mathsf{dot} \thinspace \eta \thinspace \zeta \lt u \land \forall \xi \in s , u \lt \mathsf{dot} \thinspace \eta \thinspace \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_separate
+    {s : Set S.SystemClass₂}
+    (c : Convex ℝ s)
+    (h : ζ ∉ closure s) :
+    ∃ η u, dot η ζ < u ∧ ∀ ξ ∈ s, u < dot η ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["NefClassTest"]
+    m2["Retraction<br/>Inequality.Main"]
+    m3["Projections.Main"]
+    m4["Congruence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Classes.Order](../../../../../Descent/Classes/Order.lean) · [OppositeClasses.NefClassTest](NefClassTest.lean) · [RetractionInequality.Main](../Main.lean) · [Projections.Main](../../../../../HybridCorrelationCriterion/Degenerations/Projections/Main.lean) · [Congruence.Main](../../../../../Congruence/Main.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [OppositeClasses/ExactSequences](ExactSequences.lean) → [RetractionInequality/Main](../Main.lean) |
 | Defs.lean | 1 | [OppositeClasses/Defs](Defs.lean) → [RetractionInequality/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

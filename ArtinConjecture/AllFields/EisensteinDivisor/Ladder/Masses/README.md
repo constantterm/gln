@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinDiviso
 
 [Masses/Main](Main.lean) → [Ladder/Masses](../Masses.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L160) at line 160
+## Statement of `sym_iff`
 
-~~~lean
-theorem succ (X : Ctx Th n m) : NuOrd n Th (m + 1) := by
-~~~
+In this directory, [Masses.ChangeOfLevel](ChangeOfLevel.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfLevel.lean](ChangeOfLevel.lean#L101) at line 101
+- $\lbrace r \thinspace s \rbrace$
 
-~~~lean
-theorem dies_of_actsFreely (hj : ¬ p ∣ j) (deep : S.IsDeep) (al : S.set ⊆ nonvanishingPlaces γ F) {K : ZMod p → Fld E} {P' : ∀ a, GPt (K a) (n + 1) R}
-~~~
+The conclusion is
+
+$$
+\sigma . \mathsf{IsSym} \thinspace 0 \thinspace 0 \thinspace r \thinspace s \leftrightarrow r = \sigma . \Gamma . c \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sym_iff
+    {r s} :
+    σ.IsSym 0 0 r s ↔ r = σ.Γ.c s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["ChangeOfLevel"]
+    m2["Levels"]
+    m3["Site"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Masses.Family](Family.lean) · [Masses.ChangeOfLevel](ChangeOfLevel.lean) · [Masses.Levels](Levels.lean) · [Ladder.Site](../Site.lean) · [Masses.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Masses.lean | 1 | [Masses/Main](Main.lean) → [Ladder/Masses](../Masses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

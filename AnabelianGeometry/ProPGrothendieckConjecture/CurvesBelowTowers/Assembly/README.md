@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [CurveGroupHo
 
 [Assembly/Part01](Part01.lean) → [Assembly/Part02](../../CurveGroupHomomorphisms/Assembly/Part02.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L25) at line 25
+## Statement of `br1_holds`
 
-~~~lean
-theorem curvesBelowTowers_first_conjunction : CurvesBelowTowersStatements.AllPrimesProPKernelProperty ∧ CurvesBelowTowersStatements.AllStabilityUnderConstantExtension ∧ CurvesBelowTowersStatements.AllCo…
-~~~
+In this directory, [Assembly.Part01](Part01.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L19) at line 19
+Here $\mathbf{N1}$ denotes `SurfaceQuotientTowerComparison`.
 
-~~~lean
-theorem curvesBelowTowers_full_conjunction : CurvesBelowTowersStatements.AllPrimesProPKernelProperty ∧ CurvesBelowTowersStatements.AllStabilityUnderConstantExtension ∧ CurvesBelowTowersStatements.AllDes…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem br1_holds :
+    SurfaceQuotientTowerComparison
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricGroupComparison"]
+    m1["Part01"]
+    m2["Lifting"]
+    m3["CurveToSolutionSubfield"]
+    m4["CurvesBelowTowers.<br/>Assembly.Part02"]
+    m5["CurveGroupHomomorphisms.<br/>Assembly.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurvesBelowTowers.GeometricGroupComparison](../GeometricGroupComparison.lean) · [Assembly.Part01](Part01.lean) · [CurveGroupHomomorphisms.Lifting](../../CurveGroupHomomorphisms/Lifting.lean) · [CurvesBelowTowers.CurveToSolutionSubfield](../CurveToSolutionSubfield.lean) · [Assembly.Part02](Part02.lean) · [Assembly.Part02](../../CurveGroupHomomorphisms/Assembly/Part02.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Assembly/Part01](Part01.lean) → [Part03/Part12](../../Curves/Part03/Part12.lean) |
 | IrreducibleLayers | 1 | [Assembly/Part01](Part01.lean) → [MarkedGroups/ReferenceCurve](../../IrreducibleLayers/MarkedGroups/ReferenceCurve.lean) |
 | Main.lean | 1 | [Assembly/Part02](Part02.lean) → [CurvesBelowTowers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

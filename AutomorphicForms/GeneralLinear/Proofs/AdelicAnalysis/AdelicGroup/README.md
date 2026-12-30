@@ -16,17 +16,50 @@ One exit from this directory is [MatrixEntries](MatrixEntries.lean), imported by
 
 [AdelicGroup/MatrixEntries](MatrixEntries.lean) → [ClassicalForms/SmoothFunctions](../../../../../Results/AllFields/ClassicalForms/SmoothFunctions.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MatrixEntries.lean](MatrixEntries.lean#L52) at line 52
+## Statement of `gam_rat`
 
-~~~lean
-theorem one_le (a b : Fin n) {R : Type} [NormedRing R] [NormOneClass R] : ‖(1 : Matrix (Fin n) (Fin n) R) a b‖ ≤ 1 := by
-~~~
+In this directory, [AdelicGroup.UnipotentFundamentalDomain](UnipotentFundamentalDomain.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L17) at line 17
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : St_sa → St_mu → St_avg → St_cusp := by
-~~~
+- $( \gamma : \mathsf{Gam} \thinspace k \thinspace \iota )$
+
+The conclusion is
+
+$$
+\exists \xi : \iota \to k , \mathsf{ra} \thinspace \xi = ( \gamma : \iota \to \mathsf{Ad} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gam_rat
+    {ι : Type}
+    (γ : Gam k ι) :
+    ∃ ξ : ι → k, ra ξ = (γ : ι → Ad k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Unipotent<br/>FundamentalDomain"]
+    m2["CuspForms"]
+    m3["SatakeParameter<br/>Comparison"]
+    m4["Adelic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdelicAnalysis.Statement](../../../AdelicAnalysis/Statement.lean) · [AdelicGroup.UnipotentFundamentalDomain](UnipotentFundamentalDomain.lean) · [AdelicGroup.CuspForms](CuspForms.lean) · [EveryPlace.SatakeParameterComparison](../../../EveryPlace/SatakeParameterComparison.lean) · [BridgeTransfers.Adelic](../../../BridgeTransfers/Adelic.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 3 | [AdelicGroup/CuspForms](CuspForms.lean) → [LocalModels/Main](../../GammaMultiplicativity/LocalModels/Main.lean) |
 | Reciprocity | 3 | [AdelicGroup/CuspForms](CuspForms.lean) → [Compatibility/InterfaceLaws](../../../../../Reciprocity/LocalLanglands/Compatibility/InterfaceLaws.lean) |
 | BridgeTransfers | 2 | [AdelicGroup/CuspForms](CuspForms.lean) → [BridgeTransfers/WeakTransfers](../../../BridgeTransfers/WeakTransfers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

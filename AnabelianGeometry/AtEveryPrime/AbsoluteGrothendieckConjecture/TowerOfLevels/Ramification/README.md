@@ -16,17 +16,50 @@ One exit from this directory is [CentreExistence](CentreExistence.lean), importe
 
 [Ramification/CentreExistence](CentreExistence.lean) → [FiniteCentres/FixedCentre](../FiniteCentres/FixedCentre.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentreExistence.lean](CentreExistence.lean#L43) at line 43
+## Statement of `tower_x_ne_algebraMap_atEveryPrime`
 
-~~~lean
-theorem rm_existsCentre_atEveryPrime (hI : InAtEveryPrime p) : everyPlaceHasCentreAtEveryPrime p := by
-~~~
+In this directory, [Ramification.BranchPlaces02](BranchPlaces02.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteRamification.lean](FiniteRamification.lean#L13) at line 13
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem branchPointsFinite_of_finiteRamifiedCentres_atEveryPrime (hI : InAtEveryPrime p) (hF : finiteRamifiedCentresAtEveryPrime p) : RamificationLocusFiniteAtEveryPrime p :=
-~~~
+- $( c : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . x \ne \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_x_ne_algebraMap_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (c : Qb p) :
+    T.x ≠ algebraMap (Qb p) T.KK c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Ramification.BranchPlaces02"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Ramification.BranchPlaces02"]
+    m3["FromFiniteCentres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ramification.Main02](Main02.lean) · [Ramification.BranchPlaces02](BranchPlaces02.lean) · [Ramification.BranchPlaces02](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/Ramification/BranchPlaces02.lean) · [Ramification.FromFiniteCentres](FromFiniteCentres.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalCoordinateBound | 1 | [Ramification/FormBoundStatement](FormBoundStatement.lean) → [DiagonalCoordinateBound/Main](../DiagonalCoordinateBound/Main.lean) |
 | Main02.lean | 1 | [Ramification/FromFiniteCentres](FromFiniteCentres.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 1 | [Ramification/FiniteRamification](FiniteRamification.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

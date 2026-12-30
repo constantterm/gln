@@ -16,17 +16,50 @@ One exit from this directory is [TrivialAction](TrivialAction.lean), imported by
 
 [GaloisInvariance/TrivialAction](TrivialAction.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialAction.lean](TrivialAction.lean#L9) at line 9
+## Statement of `gal_le`
 
-~~~lean
-theorem ArtinGalois.Fam.SubfieldDescentStep.gamTriv_holds : ArtinGalois.Fam.SubfieldDescentStep.GamTriv := by
-~~~
+In this directory, [GaloisInvariance.Places](Places.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckePolynomialStatement.lean](HeckePolynomialStatement.lean#L6) at line 6
+- $\lbrace K \thinspace K^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-def HeckePolynomialGaloisInvariant : Prop := ∀ [CanP], CanHyp → ∀ (B : Base) (D : Datum B) (c : Coef B) (𝔊 : Loci D c)
-~~~
+- $( h : K \le K^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace K^{\prime} \le \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {K K' : Fld}
+    (h : K ≤ K') :
+    Gal K' ≤ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicBaseChange.<br/>PlacesBelow"]
+    m1["Places"]
+    m2["GoodPoint"]
+    m3["FormBaseChange.<br/>PlacesBelow"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicBaseChange.PlacesBelow](../../AutomorphicForms/CyclicBaseChange/PlacesBelow.lean) · [GaloisInvariance.Places](Places.lean) · [FamilyThroughPoint.GoodPoint](../FamilyThroughPoint/GoodPoint.lean) · [FormBaseChange.PlacesBelow](../FormBaseChange/PlacesBelow.lean) · [Parts.Part04](../../Parts/Part04.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelHeckeData | 1 | [GaloisInvariance/HeckePolynomialStatement](HeckePolynomialStatement.lean) → [ModelHeckeData/GaloisInvariance](../ModelHeckeData/GaloisInvariance.lean) |
 | Parts | 1 | [GaloisInvariance/Places](Places.lean) → [Parts/Part04](../../Parts/Part04.lean) |
 | SolubleLayers | 1 | [GaloisInvariance/TrivialAction](TrivialAction.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

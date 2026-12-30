@@ -16,17 +16,51 @@ One exit from this directory is [BlichfeldtMonomialArgument](BlichfeldtMonomialA
 
 [StableLines/BlichfeldtMonomialArgument](BlichfeldtMonomialArgument.lean) → [Nodes/StableLines](../StableLines.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlichfeldtMonomialArgument.lean](BlichfeldtMonomialArgument.lean#L139) at line 139
+## Statement of `exists_comp_eq`
 
-~~~lean
-theorem exists_exponent {p : ℕ} [Fact p.Prime] {D J : Type} [Group D] [TopologicalSpace D] [IsTopologicalGroup D]
-~~~
+In this directory, [StableLines.LevelCompletion](LevelCompletion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeTorelliMembersAtTwo.lean](LargeTorelliMembersAtTwo.lean#L12) at line 12
+- $\lbrace f : P \to \mathsf{PadicAlgCl} \thinspace p \rbrace$
 
-~~~lean
-theorem eventually_isLargeAt [RiemannExistence] {g : ℕ} {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
-~~~
+- $( \mathsf{hf} : f \in \mathsf{cohomology} \thinspace ( \theta . \mathsf{comp} \thinspace q ) )$
+
+- $( \mathsf{ker} : \forall x \in q . \mathsf{ker} , f \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists f^{\prime} \in \mathsf{cohomology} \thinspace \theta , f^{\prime} \thinspace \circ q = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comp_eq
+    {f : P → PadicAlgCl p}
+    (hf : f ∈ cohomology (θ.comp q))
+    (ker : ∀ x ∈ q.ker, f x = 0) :
+    ∃ f' ∈ cohomology θ, f' ∘ q = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorelliPowerCommutators"]
+    m1["LevelCompletion"]
+    m2["GaloisActionOn<br/>PuncturedCurveGroup"]
+    m3["TorelliLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StableLines.TorelliPowerCommutators](TorelliPowerCommutators.lean) · [StableLines.LevelCompletion](LevelCompletion.lean) · [Nodes.GaloisActionOnPuncturedCurveGroup](../GaloisActionOnPuncturedCurveGroup.lean) · [StableLines.TorelliLifts](TorelliLifts.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StableLines.lean | 3 | [StableLines/BlichfeldtMonomialArgument](BlichfeldtMonomialArgument.lean) → [Nodes/StableLines](../StableLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

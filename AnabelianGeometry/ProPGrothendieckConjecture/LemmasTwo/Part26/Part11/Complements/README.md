@@ -16,17 +16,56 @@ One exit from this directory is [Combination](Combination.lean), imported by [Pa
 
 [Complements/Combination](Combination.lean) → [MainResults/Part02](../MainResults/Part02.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Combination.lean](Combination.lean#L33) at line 33
+## Statement of `inv_apply_mem_of_finiteIndex`
 
-~~~lean
-theorem cm_of (c1 : C1) (la : LA) (ul : SecondUnramifiedConsequence) (ui : InertiaActionStatement) (g0 : G0) (nc : NecessityAuxiliaryStatement) : SurfaceGroupNumberFieldStatement := by
-~~~
+In this directory, [Complements.Part01](Part01.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L8) at line 8
+- $( O : \mathsf{Subgroup} \thinspace P )$
 
-~~~lean
-theorem multiplierWeight_of_finitelyGeneratedGroupWeights (wh : FinitelyGeneratedGroupWeights) : MultiplierWeightStatement := by
-~~~
+- $[ O . \mathsf{FiniteIndex} ]$
+
+- $( k : \mathsf{MulAut} \thinspace P )$
+
+- $( h : \forall y \in O , k \thinspace y \in O )$
+
+The conclusion is
+
+$$
+\forall y \in O , k^{-1} \thinspace y \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_apply_mem_of_finiteIndex
+    (O : Subgroup P)
+    [O.FiniteIndex]
+    (k : MulAut P)
+    (h : ∀ y ∈ O, k y ∈ O) :
+    ∀ y ∈ O, k⁻¹ y ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11.Basic"]
+    m1["Part01"]
+    m2["Complements.Basic"]
+    m3["Part24"]
+    m4["Part12"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Part11.Basic](../Basic.lean) · [Complements.Part01](Part01.lean) · [Complements.Basic](Basic.lean) · [Lemmas.Part24](../Lemmas/Part24.lean) · [LemmasPart03.Part12](../../../../Monodromy/LemmasPart03/Part12.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainResults | 7 | [Complements/Combination](Combination.lean) → [MainResults/Part02](../MainResults/Part02.lean) |
 | Monodromy | 7 | [Complements/Basic](Basic.lean) → [LemmasPart03/Lemmas](../../../../Monodromy/LemmasPart03/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

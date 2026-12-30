@@ -16,17 +16,58 @@ One exit from this directory is [ExcessLaws](ExcessLaws.lean), imported by [Near
 
 [FarImages/ExcessLaws](ExcessLaws.lean) → [Series/GluedTranslates](../../Lift/NearModule/Series/GluedTranslates.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExcessLaws.lean](ExcessLaws.lean#L173) at line 173
+## Statement of `exists_bdl_on_dist_lt`
 
-~~~lean
-theorem tendsto_loss (a : P X) (b : P Y) (p : 0 < θ) : Tendsto (Q.loss · θ X Y) (Q.hugeFor P) (𝓝 0) := by
-~~~
+In this directory, [FarImages.ReducedExcess](ReducedExcess.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorTests.lean](TaylorTests.lean#L225) at line 225
+- $\lbrace X : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem drift_eq (t) : Q.drift h A t = 2 * (Q.taylor (h * exp t.1) t A fun _ => A t) + rk (A t) - grk A := by
-~~~
+- $( o : \mathsf{On} \thinspace S \thinspace X )$
+
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists B , \mathsf{Bdl} \thinspace B \land \mathsf{On} \thinspace S \thinspace B \land \mathsf{dist} \thinspace X \thinspace B \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bdl_on_dist_lt
+    {X : L.Sub ι}
+    (o : On S X)
+    {ε : ℝ}
+    (e : 0 < ε) :
+    ∃ B, Bdl B ∧ On S B ∧ dist X B < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ReducedExcess"]
+    m2["Excess"]
+    m3["CutFunction"]
+    m4["ExcessLaws"]
+    m5["SharpLiouville"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Smoothing.Basic](../../../Foundations/CurveSquare/Smoothing/Basic.lean) · [FarImages.ReducedExcess](ReducedExcess.lean) · [Crossings.Excess](../../../Foundations/Motives/Crossings/Excess.lean) · [Lattice.CutFunction](../../../Foundations/Places/Lattice/CutFunction.lean) · [FarImages.ExcessLaws](ExcessLaws.lean) · [Kernels.SharpLiouville](../Kernels/SharpLiouville.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 4 | [FarImages/TaylorTests](TaylorTests.lean) → [Skew/GroundField](../../Points/Skew/GroundField.lean) |
 | Reciprocity | 4 | [FarImages/TaylorTests](TaylorTests.lean) → [Reciprocity/FrobeniusCongruence](../Reciprocity/FrobeniusCongruence.lean) |
 | Arithmetic | 3 | [FarImages/TaylorTests](TaylorTests.lean) → [Values/Main](../../Arithmetic/Sampling/Values/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

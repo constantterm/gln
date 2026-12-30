@@ -16,17 +16,45 @@ One exit from this directory is [EqualRanks](EqualRanks.lean), imported by [Hear
 
 [StabilityCondition/EqualRanks](EqualRanks.lean) → [Sheaf/FreeModels](../Sheaf/FreeModels.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualRanks.lean](EqualRanks.lean#L115) at line 115
+## Statement of `rise_le`
 
-~~~lean
-theorem Gives.matrix (h : Gives P y F e B) {e' : E' ⟶ P.obj N} {B'} (k : Gives P y F e' B') {u : _ ⟶ Y} (x : F.IsExact e' u) (m : ι → κ → (M ⟶ N)) :
-~~~
+In this directory, [StabilityCondition.BaseChange](BaseChange.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedRightModule.lean](GradedRightModule.lean#L48) at line 48
+- $\lbrace B \rbrace$
 
-~~~lean
-theorem mat_comm {g : V →ₗ[R] V'} (h : ∀ i j v, g (x.act (op (m i j)) v) = y.act (op (m i j)) (g v)) (v) : g.compLeft μ (x.mat m v) = y.mat m (g.compLeft ι v) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{rise} \thinspace j \thinspace A \le B \leftrightarrow \forall v \in A , j \thinspace v \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rise_le
+    {B} :
+    rise j A ≤ B ↔ ∀ v ∈ A, j v ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedRightModule"]
+    m1["BaseChange"]
+    m2["Tensor"]
+    m3["Value"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StabilityCondition.GradedRightModule](GradedRightModule.lean) · [StabilityCondition.BaseChange](BaseChange.lean) · [Rank.Tensor](../../../Cohomology/Rank/Tensor.lean) · [Toric.Value](../Toric/Value.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Toric | 3 | [StabilityCondition/BaseChange](BaseChange.lean) → [Toric/Value](../Toric/Value.lean) |
 | Cut | 2 | [StabilityCondition/CutImprovement](CutImprovement.lean) → [Cut/TranslatedCut](../Cut/TranslatedCut.lean) |
 | Translation | 1 | [StabilityCondition/LeadingTerms](LeadingTerms.lean) → [Translation/TranslatedBundle](../Translation/TranslatedBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

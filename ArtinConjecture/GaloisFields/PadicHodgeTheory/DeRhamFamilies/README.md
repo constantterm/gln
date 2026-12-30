@@ -16,17 +16,51 @@ One exit from this directory is [AllPrimes](AllPrimes.lean), imported by [PadicH
 
 [DeRhamFamilies/AllPrimes](AllPrimes.lean) → [CrystallineExtensions/Main](../CrystallineExtensions/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllPrimes.lean](AllPrimes.lean#L8) at line 8
+## Statement of `part2`
 
-~~~lean
-def ExpRank1C : Prop := ∀ (q : ℕ) [Fact q.Prime], @ArtinGalois.DeRhamStatementsOfTateInputs.ExpRank1 q _
-~~~
+In a related module on the import path, [TateSen.Part01](../TateSen/Part01.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImplicationsFamilyFibres.lean](ImplicationsFamilyFibres.lean#L10) at line 10
+- $( x : \mathsf{BdR} \thinspace p )$
 
-~~~lean
-def ExpRank1 : Prop := @TateEulerCharacteristicDuality p _ → @TateSenSemilinearTwist p _ → @TateWeightUnique p _ → @FundamentalExactSequenceAlgebraic p _ → @ExpRank p _
-~~~
+Here $\mathbf{N1}$ denotes `BcrisFrobeniusInvariants`.
+
+The conclusion is
+
+$$
+\exists b \in \mathbf{N1} \thinspace p , b - x \in \mathsf{Bplus} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part2
+    (x : BdR p) :
+    ∃ b ∈ BcrisFrobeniusInvariants p, b - x ∈ Bplus p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["Part01"]
+    m2["Defs"]
+    m3["FibreDescent"]
+    m4["TateCohomology"]
+    m5["Implications"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[DeRhamFamilies.Hypotheses](Hypotheses.lean) · [TateSen.Part01](../TateSen/Part01.lean) · [DeRhamFamilies.Defs](Defs.lean) · [DeRhamFamilies.FibreDescent](FibreDescent.lean) · [DeRhamFamilies.TateCohomology](TateCohomology.lean) · [DeRhamFamilies.Implications](Implications.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineExtensions | 3 | [DeRhamFamilies/AllPrimes](AllPrimes.lean) → [CrystallineExtensions/Main](../CrystallineExtensions/Main.lean) |
 | FrobeniusAnnulus | 3 | [DeRhamFamilies/TrivialSubspace](TrivialSubspace.lean) → [FrobeniusAnnulus/MapToDeRham](../FrobeniusAnnulus/MapToDeRham.lean) |
 | TateSen | 3 | [DeRhamFamilies/AllPrimes](AllPrimes.lean) → [TateSen/OneCharacter](../TateSen/OneCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

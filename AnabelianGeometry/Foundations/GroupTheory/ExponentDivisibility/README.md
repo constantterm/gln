@@ -16,17 +16,42 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Valuations/P
 
 [ExponentDivisibility/Lemmas](Lemmas.lean) → [ProjectiveLinePoints/FiniteFieldCount](../../Valuations/ProjectiveLinePoints/FiniteFieldCount.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L8) at line 8
+## Statement of `freeT5_holds`
 
-~~~lean
-theorem freeL2_holds : FreeL2 := by
-~~~
+In this directory, [ExponentDivisibility.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem freeT5_holds : FreeT5 := by
-~~~
+$$
+\mathsf{FreeT5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeT5_holds :
+    FreeT5
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimePower<br/>DivisibilityKey"]
+    m1["Main"]
+    m2["Statement"]
+    m3["ExponentBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExponentDivisibility.PrimePowerDivisibilityKey](PrimePowerDivisibilityKey.lean) · [ExponentDivisibility.Main](Main.lean) · [ExponentDivisibility.Statement](Statement.lean) · [NormalizerHom.ExponentBound](../../ProfiniteGroups/NormalizerHom/ExponentBound.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProfiniteGroups | 1 | [ExponentDivisibility/Main](Main.lean) → [NormalizerHom/ExponentBound](../../ProfiniteGroups/NormalizerHom/ExponentBound.lean) |
 | Valuations | 1 | [ExponentDivisibility/Lemmas](Lemmas.lean) → [ProjectiveLinePoints/FiniteFieldCount](../../Valuations/ProjectiveLinePoints/FiniteFieldCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [SchreierFormula](SchreierFormula.lean), importe
 
 [RankFormulas/SchreierFormula](SchreierFormula.lean) → [OpenSubgroupType/Main](../../GenusZeroAndOpenSubgroups/OpenSubgroupType/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SchreierFormula.lean](SchreierFormula.lean#L202) at line 202
+## Statement of `schreier_exists_freeSys_rank`
 
-~~~lean
-theorem riemann_hurwitz_free : RiemannHurwitzFree p := by
-~~~
+In this directory, [RankFormulas.SchreierFormula](SchreierFormula.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenGroupMultiplicities.lean](OpenGroupMultiplicities.lean#L51) at line 51
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
 
-~~~lean
-theorem uniformWeightsOpenGroups_of_riemannHurwitzFree (hRHF : RiemannHurwitzFree p) (hyp : GalHyp p H0 F ρ) {n : ℕ} (x : Fin n → F)
-~~~
+- $\lbrace h : \mathbb{N} \rbrace$
+
+- $( a : \mathsf{Fin} \thinspace h \to ( \top : \mathsf{Subgroup} \thinspace F ) )$
+
+- $( \mathsf{ha} : \mathsf{FreeSys} \thinspace p \thinspace \top \thinspace h \thinspace a )$
+
+- $( V : \mathsf{Subgroup} \thinspace F )$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace F ) )$
+
+The conclusion is
+
+$$
+\exists ( h^{\prime} : \mathbb{N} ) \thinspace ( a^{\prime} : \mathsf{Fin} \thinspace h^{\prime} \to V ) , \mathsf{FreeSys} \thinspace p \thinspace V \thinspace h^{\prime} \thinspace a^{\prime} \land h^{\prime} + V . \mathsf{index} = 1 + V . \mathsf{index} \cdot h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem schreier_exists_freeSys_rank
+    (hP : ProP p F)
+    {h : ℕ}
+    (a : Fin h → (⊤ : Subgroup F))
+    (ha : FreeSys p ⊤ h a)
+    (V : Subgroup F)
+    (hV : IsOpen (V : Set F)) :
+    ∃ (h' : ℕ) (a' : Fin h' → V), FreeSys p V h' a' ∧ h' + V.index = 1 + V.index * h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupRank"]
+    m1["SchreierFormula"]
+    m2["IndexPInduction.Main"]
+    m3["PresentationsHeisenberg"]
+    m4["OpenSubgroupType.Main"]
+    m5["Nondegenerate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [RankFormulas.SchreierFormula](SchreierFormula.lean) · [IndexPInduction.Main](../../OpenSubgroups/IndexPInduction/Main.lean) · [SupportOnEigenvectors.PresentationsHeisenberg](../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [OpenSubgroupType.Main](../../GenusZeroAndOpenSubgroups/OpenSubgroupType/Main.lean) · [CuspFormNondegeneracy.Nondegenerate](../../GenusZeroAndOpenSubgroups/CuspFormNondegeneracy/Nondegenerate.lean)
 
 ## Files here
 
@@ -61,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeights | 2 | [RankFormulas/SchreierFormula](SchreierFormula.lean) → [EigensectionCount/LineCase](../../HodgeTateWeights/EigensectionCount/LineCase.lean) |
 | AtEveryPrime | 1 | [RankFormulas/OpenGroupMultiplicities](OpenGroupMultiplicities.lean) → [RankFormulas/OpenGroupMultiplicities](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/RankFormulas/OpenGroupMultiplicities.lean) |
 | MetabelianJets | 1 | [RankFormulas/SchreierFormula](SchreierFormula.lean) → [Relations/FreeBasis](../../MetabelianJets/SenOperatorWeights/Relations/FreeBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

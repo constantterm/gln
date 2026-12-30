@@ -16,17 +16,52 @@ One exit from this directory is [FormsCartierOperator](FormsCartierOperator.lean
 
 [OrdinaryCover/FormsCartierOperator](FormsCartierOperator.lean) → [RiemannRoch/CanonicalClass](../../Curves/Curves/RiemannRoch/CanonicalClass.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormsCartierOperator.lean](FormsCartierOperator.lean#L24) at line 24
+## Statement of `OrdOne_finalC`
 
-~~~lean
-structure IsCartier (q : ℕ) (C : KaehlerDifferential k F →+ KaehlerDifferential k F) : Prop where
-~~~
+In this directory, [OrdinaryCover.Main](Main.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L52) at line 52
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem OrdOne_finalC (q : ℕ) (h : OrdinaryCoverHypotheses q) : OrdinaryCoverSingleForm.{0} q := by
-~~~
+- $( h : \mathbf{N1} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `OrdinaryCoverHypotheses`, $\mathbf{N2}$ denotes `OrdinaryCoverSingleForm`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \lbrace 0 \rbrace \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem OrdOne_finalC
+    (q : ℕ)
+    (h : OrdinaryCoverHypotheses q) :
+    OrdinaryCoverSingleForm.{0} q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyForm"]
+    m1["Main"]
+    m2["SingleFromFamily"]
+    m3["AlgebraicallyClosed"]
+    m4["QuotientStatement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryCover.FamilyForm](FamilyForm.lean) · [OrdinaryCover.Main](Main.lean) · [OrdinaryCover.SingleFromFamily](SingleFromFamily.lean) · [RiemannRoch.AlgebraicallyClosed](../../Curves/Curves/RiemannRoch/AlgebraicallyClosed.lean) · [PicardTorsion.QuotientStatement](../../Curves/Curves/PicardTorsion/QuotientStatement.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Existence | 5 | [OrdinaryCover/FamilyForm](FamilyForm.lean) → [Existence/AssemblyFiniteField](../Existence/AssemblyFiniteField.lean) |
 | CurvesGoodReduction | 2 | [OrdinaryCover/FormsCartierOperator](FormsCartierOperator.lean) → [CurveStatements/ClassicalTheorems](../../CurvesGoodReduction/CurveStatements/ClassicalTheorems.lean) |
 | Frobenius | 2 | [OrdinaryCover/TraceStatements](TraceStatements.lean) → [Frobenius/FunctionsFixedByPower](../Frobenius/FunctionsFixedByPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

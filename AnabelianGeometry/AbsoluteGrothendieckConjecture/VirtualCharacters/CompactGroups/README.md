@@ -16,17 +16,62 @@ One exit from this directory is [VirtualCharacters](VirtualCharacters.lean), imp
 
 [CompactGroups/VirtualCharacters](VirtualCharacters.lean) → [ClassFunctions/NormOne](../ClassFunctions/NormOne.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VirtualCharacters.lean](VirtualCharacters.lean#L81) at line 81
+## Statement of `le_index`
 
-~~~lean
-theorem profiniteExponentialSumCharacter_of_finite (l : ℕ) [Fact l.Prime] (hF : FiniteExponentialSumCharacter l) : ProfiniteExponentialSumCharacter l := by
-~~~
+In this directory, [CompactGroups.SchurLemmaCoverings](SchurLemmaCoverings.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchurLemmaCoverings.lean](SchurLemmaCoverings.lean#L69) at line 69
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cov_main : PGroupNotCoveredByFew l := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathsf{Fintype} \thinspace G ]$
+
+- $( \mathsf{hG} : \mathsf{IsPGroup} \thinspace l \thinspace G )$
+
+- $( K : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{hK} : K \ne \top )$
+
+The conclusion is
+
+$$
+l \cdot \mathsf{Nat} . \mathsf{card} \thinspace K \le \mathsf{Fintype} . \mathsf{card} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_index
+    {G : Type}
+    [Group G]
+    [Fintype G]
+    (hG : IsPGroup l G)
+    (K : Subgroup G)
+    (hK : K ≠ ⊤) :
+    l * Nat.card K ≤ Fintype.card G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGroupStatements"]
+    m1["SchurLemmaCoverings"]
+    m2["BesselInequality"]
+    m3["Completeness"]
+    m4["RootsOfUnity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[VirtualCharacters.FiniteGroupStatements](../FiniteGroupStatements.lean) · [CompactGroups.SchurLemmaCoverings](SchurLemmaCoverings.lean) · [ClassFunctions.BesselInequality](../ClassFunctions/BesselInequality.lean) · [ClassFunctions.Completeness](../ClassFunctions/Completeness.lean) · [LinearCharacters.RootsOfUnity](../LinearCharacters/RootsOfUnity.lean)
 
 ## Files here
 
@@ -53,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassFunctions | 2 | [CompactGroups/VirtualCharacters](VirtualCharacters.lean) → [ClassFunctions/NormOne](../ClassFunctions/NormOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

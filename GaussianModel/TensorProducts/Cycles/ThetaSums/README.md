@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/C
 
 [ThetaSums/Main](Main.lean) → [Cycles/PoincareSeries](../PoincareSeries.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_coset`
 
-~~~lean
-theorem exists_waves (n : ℕ) : ∃ e : ℕ, ∀ {ι : Type} {R H α η : ι → ℝ} {N : ι → ℕ} {S} {W : ι → GL (Fin n) 𝔸 → ℂ}, Series R N S H α W → Bounded R H →
-~~~
+In this directory, [ThetaSums.Cosets](Cosets.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $( x : \mathsf{Coset} \thinspace n )$
 
-~~~lean
-structure Confined (R : ι → ℝ) (M : ι → ℕ) (ρ : ι → ℝ) (φ : ι → Test (Fin n) ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace A , \mathsf{Pos} \thinspace a \land \mathsf{coset} \thinspace a \thinspace A = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coset
+    (x : Coset n) :
+    ∃ a A, Pos a ∧ coset a A = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealWhittaker"]
+    m1["Cosets"]
+    m2["Terms"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSums.RealWhittaker](RealWhittaker.lean) · [ThetaSums.Cosets](Cosets.lean) · [ThetaSums.Terms](Terms.lean) · [ThetaSums.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Peaks.lean | 1 | [ThetaSums/Defs](Defs.lean) → [Cycles/Peaks](../Peaks.lean) |
 | PoincareSeries.lean | 1 | [ThetaSums/Main](Main.lean) → [Cycles/PoincareSeries](../PoincareSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

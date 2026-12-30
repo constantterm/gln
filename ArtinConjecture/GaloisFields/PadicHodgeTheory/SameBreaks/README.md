@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [SameBreaks/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `conj_one_rep`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.slopeBreakOfCharacterSumsConnected_holds : ArtinGalois.AutomorphyLiftingGlobalData.SlopeBreakOfCharacterSumsConnected := ArtinGaloisProofs.PotentiallyCrys…
-~~~
+In this directory, [SameBreaks.PotentiallyCrystalline](PotentiallyCrystalline.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L32) at line 32
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main (WW : ArtinGalois.AutomorphyLiftingGlobalData.ExteriorTwistWeilDeligne) : ArtinGalois.AutomorphyLiftingGlobalData.SlopeBreakOfCharacterSumsConnected := by
-~~~
+- $( \sigma : \mathsf{Rep} \thinspace n \thinspace ( \mathsf{Ol} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{cj} \thinspace 1 \thinspace \sigma = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_one_rep
+    {n : ℕ}
+    (σ : Rep n (Ol p)) :
+    LocalLiftingRing.cj 1 σ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SameBreaks"]
+    m1["PotentiallyCrystalline"]
+    m2["SlopeBreakFrom<br/>UnitCriterion"]
+    m3["FieldExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterSumConnection.SameBreaks](../CharacterSumConnection/SameBreaks.lean) · [SameBreaks.PotentiallyCrystalline](PotentiallyCrystalline.lean) · [SlopesAndWeights.SlopeBreakFromUnitCriterion](../../Statements/SlopesAndWeights/SlopeBreakFromUnitCriterion.lean) · [SameBreaks.FieldExtension](FieldExtension.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SameBreaks/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

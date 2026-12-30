@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [TwoLegs/Theta/In
 
 [Function/Defs](Defs.lean) → [Theta/Instability](../../TwoLegs/Theta/Instability.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `law_value`
 
-~~~lean
-structure Marks where
-~~~
+In a related module on the import path, [RichFields.DirectIntegral](../../RichFields/DirectIntegral.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \xi : \mathsf{PPoint} \thinspace C \thinspace P \thinspace L^{\prime} )$
+
+- $( h : u . \mathsf{In} \thinspace C )$
+
+The conclusion is
+
+$$
+( u . \mathsf{value} \thinspace \xi \thinspace h ) . \mathsf{law} = u . \mathsf{law}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem law_value
+    (ξ : PPoint C P L')
+    (h : u.In C) :
+    (u.value ξ h).law = u.law
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectIntegral"]
+    m1["Function.Defs"]
+    m2["Line.Defs"]
+    m3["Surface.Defs"]
+    m4["Instability"]
+    m5["Mixture"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[RichFields.DirectIntegral](../../RichFields/DirectIntegral.lean) · [Function.Defs](Defs.lean) · [Line.Defs](../../Line/Defs.lean) · [Surface.Defs](../Surface/Defs.lean) · [Theta.Instability](../../TwoLegs/Theta/Instability.lean) · [RichFields.Mixture](../../RichFields/Mixture.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoLegs | 1 | [Function/Defs](Defs.lean) → [Theta/Instability](../../TwoLegs/Theta/Instability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

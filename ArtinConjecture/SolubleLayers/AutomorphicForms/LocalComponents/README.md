@@ -16,17 +16,51 @@ One exit from this directory is [Flath](Flath.lean), imported by [LinearMethod/A
 
 [LocalComponents/Flath](Flath.lean) → [Assembly/Part02](../../LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flath.lean](Flath.lean#L92) at line 92
+## Statement of `mem_KL`
 
-~~~lean
-theorem isotypicOfSameSpace_holds : ArtinGalois.Fam.F8B_lev.IsotypicOfSameSpace := fun cen K _ n φ ψ w σ hn hφ hσ mem ψ0 => by
-~~~
+In this directory, [LocalComponents.PrincipalSeriesLevel](PrincipalSeriesLevel.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeriesLevel.lean](PrincipalSeriesLevel.lean#L144) at line 144
+- $\lbrace k \rbrace$
 
-~~~lean
-theorem LevDn_holds : ArtinGalois.Fam.F8B_lev.LevDn := fun _ a ε r hL x n σ V U I hI iso sum ⟨y, ne, fix⟩ u j l d => by
-~~~
+Here $\mathbf{N1}$ denotes `PrincipalCongruenceSet`.
+
+The conclusion is
+
+$$
+k \in ( \mathsf{rad} \thinspace h ) . \mathsf{grp} \thinspace x . K \thinspace n \leftrightarrow k \in \mathbf{N1}_{3} \thinspace n \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_KL
+    {k} :
+    k ∈ (rad h).grp x.K n ↔ k ∈ PrincipalCongruenceSet₃ n I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Principal<br/>CongruenceSubgroups"]
+    m1["PrincipalSeriesLevel"]
+    m2["WeilDeligneTwists"]
+    m3["LevelSets"]
+    m4["Part02"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalComponents.PrincipalCongruenceSubgroups](PrincipalCongruenceSubgroups.lean) · [LocalComponents.PrincipalSeriesLevel](PrincipalSeriesLevel.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [Statements.LevelSets](../../../GaloisFields/Families/Statements/LevelSets.lean) · [Assembly.Part02](../../LinearMethod/Assembly/Part02.lean) · [Assembly.Families](../../LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 3 | [LocalComponents/CentralCharacterUnits](CentralCharacterUnits.lean) → [HidaFamilies/FirstConclusionClosed](../../../GaloisFields/Assembly/HidaFamilies/FirstConclusionClosed.lean) |
 | AllFieldsProofs | 2 | [LocalComponents/CentralCharacterUnits](CentralCharacterUnits.lean) → [TwistedRepresentation/Unramified](../../../AllFieldsProofs/AdelicLevels/TwistedRepresentation/Unramified.lean) |
 | PrincipalBlocks | 1 | [LocalComponents/PrincipalSeriesLevel](PrincipalSeriesLevel.lean) → [PrincipalBlocks/ToralCuspForm](../PrincipalBlocks/ToralCuspForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

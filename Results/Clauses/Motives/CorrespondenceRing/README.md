@@ -16,17 +16,44 @@ One exit from this directory is [ChowMain](ChowMain.lean), imported by [Motives/
 
 [CorrespondenceRing/ChowMain](ChowMain.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [ChowMain.lean](ChowMain.lean#L25) at line 25
+## Statement of `comb_zero`
 
-~~~lean
-theorem ringResult : RingResult :=
-~~~
+In this directory, [CorrespondenceRing.OperatorFamilies](OperatorFamilies.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [CompositionSteps.lean](CompositionSteps.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-def St_flag' : Prop := ∀ (κ : Type) [Field κ] (d d' n : ℕ) (X : Scheme.{0}) (e : X ⟶ Space κ n) [IsClosedImmersion e], SmoothOfRelativeDimension d (e ≫ Space.π κ n) →
-~~~
+$$
+\mathsf{comb} \thinspace j \thinspace v \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comb_zero :
+    comb j v 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantImage"]
+    m1["OperatorFamilies"]
+    m2["ChowLiftingProjectors"]
+    m3["ChowMain"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Projectors.EquivariantImage](../Projectors/EquivariantImage.lean) · [CorrespondenceRing.OperatorFamilies](OperatorFamilies.lean) · [CorrespondenceRing.ChowLiftingProjectors](ChowLiftingProjectors.lean) · [CorrespondenceRing.ChowMain](ChowMain.lean) · [Projectors.Main](../Projectors/Main.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalMotives | 3 | [CorrespondenceRing/ChowMain](ChowMain.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) |
 | AllFields | 2 | [CorrespondenceRing/ChowMain](ChowMain.lean) → [Kunneth/PureSchemeProducts](../../../AllFields/Kunneth/PureSchemeProducts.lean) |
 | TraceMap | 2 | [CorrespondenceRing/CompositionSteps](CompositionSteps.lean) → [TraceMap/Product](../TraceMap/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

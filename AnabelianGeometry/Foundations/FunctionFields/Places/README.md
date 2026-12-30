@@ -16,17 +16,54 @@ One exit from this directory is [Discrete](Discrete.lean), imported by [Curves/M
 
 [Places/Discrete](Discrete.lean) → [ModelDescent/RationalPoint](../../Curves/ModelDescent/RationalPoint.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Discrete.lean](Discrete.lean#L44) at line 44
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₂`
 
-~~~lean
-theorem placesDiscreteFiniteDegree_holds : PlacesDiscreteFiniteDegree := by
-~~~
+In this directory, [Places.ValuationSubringExtension](ValuationSubringExtension.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDegree.lean](FiniteDegree.lean#L16) at line 16
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem one_le_place_deg₄ (V : HPlace E FE)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₂
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (x : K) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Valuation<br/>SubringExtension"]
+    m1["UnramifiedRoot"]
+    m2["KummerStep"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Places.ValuationSubringExtension](ValuationSubringExtension.lean) · [ReductionDescent.UnramifiedRoot](../../Curves/ReductionDescent/UnramifiedRoot.lean) · [ReductionDescent.KummerStep](../../Curves/ReductionDescent/KummerStep.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [Places/Discrete](Discrete.lean) → [TameInertia/Main](../../GaloisRepresentations/TameInertia/Main.lean) |
 | Genus | 1 | [Places/ValuesAndDivisors](ValuesAndDivisors.lean) → [Genus/DivisorExistence](../Genus/DivisorExistence.lean) |
 | Valuations | 1 | [Places/AlgebraicValuationBounds](AlgebraicValuationBounds.lean) → [RingOverPlace/RankOne](../../Valuations/RingOverPlace/RankOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

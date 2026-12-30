@@ -16,17 +16,48 @@ One exit from this directory is [FamilyEpsilon](FamilyEpsilon.lean), imported by
 
 [FamilyFunctionalEquation/FamilyEpsilon](FamilyEpsilon.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyEpsilon.lean](FamilyEpsilon.lean#L48) at line 48
+## Statement of `nrm_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Tf.xEpsFam_holds : ArtinGalois.AutomorphicHeckeAnalysis.Tf.XEpsFam := by
-~~~
+In this directory, [FamilyFunctionalEquation.EpsilonIndependence](EpsilonIndependence.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaHolomorphic.lean](GammaHolomorphic.lean#L16) at line 16
+- $( s : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Tf.xGamHol_holds : ArtinGalois.AutomorphicHeckeAnalysis.Tf.XGamHol := ArtinGaloisProofs.GammaFactorHolomorphy.main
-~~~
+- $( a \thinspace b : x . W )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace s \thinspace ( a \cdot b ) = \mathsf{nrm} \thinspace s \thinspace a \cdot \mathsf{nrm} \thinspace s \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_mul
+    (s : ℂ)
+    (a b : x.W) :
+    nrm s (a * b) = nrm s a * nrm s b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EpsilonIndependence"]
+    m2["AdditiveCharacterUnique"]
+    m3["LocalConductor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FamilyFunctionalEquation.Statement](Statement.lean) · [FamilyFunctionalEquation.EpsilonIndependence](EpsilonIndependence.lean) · [FamilyFunctionalEquation.AdditiveCharacterUnique](AdditiveCharacterUnique.lean) · [FamilyFunctionalEquation.LocalConductor](LocalConductor.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyEulerProduct | 1 | [FamilyFunctionalEquation/Assembly](Assembly.lean) → [FamilyEulerProduct/ConjugateForm](../FamilyEulerProduct/ConjugateForm.lean) |
 | GaloisRepresentations | 1 | [FamilyFunctionalEquation/LocalComponentVectors](LocalComponentVectors.lean) → [ConductorBounds/CongruenceElements](../../GaloisRepresentations/ConductorBounds/CongruenceElements.lean) |
 | SupercuspidalPlaces | 1 | [FamilyFunctionalEquation/LocalComponentVectors](LocalComponentVectors.lean) → [SupercuspidalPlaces/FamilyMember](../SupercuspidalPlaces/FamilyMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

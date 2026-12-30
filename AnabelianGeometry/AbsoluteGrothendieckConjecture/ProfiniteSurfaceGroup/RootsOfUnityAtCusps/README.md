@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [RootsOfUnityAtCusps/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `nu_main`
 
-~~~lean
-theorem nu_main : Nu_Cut := by
-~~~
+In this directory, [RootsOfUnityAtCusps.Main](Main.lean#L78) gives the following theorem. Section variables and instances remain in scope.
 
-From [InertiaGenerators.lean](InertiaGenerators.lean#L83) at line 83
+Here $\mathbf{N1}$ denotes `Nu_Cut`.
 
-~~~lean
-theorem nu_prim {V : Place k M} {O : ValuationSubring Ω} {γ : Ω ≃ₐ[M] Ω} (hγ : Ine V O γ) {m : ℕ} (hm : 0 < m)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_main :
+    Nu_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaGenerators"]
+    m1["Main"]
+    m2["IntermediateTheorems"]
+    m3["CuspRootsOfUnity"]
+    m4["FunctionsWith<br/>DivisibleOrders"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootsOfUnityAtCusps.InertiaGenerators](InertiaGenerators.lean) · [RootsOfUnityAtCusps.Main](Main.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../IntermediateTheorems.lean) · [Curves.CuspRootsOfUnity](../../PuncturedLine/Curves/CuspRootsOfUnity.lean) · [PicardTorsionCharZero.FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntermediateTheorems.lean | 1 | [RootsOfUnityAtCusps/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | NodalTheorem | 1 | [RootsOfUnityAtCusps/InertiaGenerators](InertiaGenerators.lean) → [VertexCurve/CanonicalGenerators](../../NodalTheorem/VertexCurve/CanonicalGenerators.lean) |
 | PuncturedLine | 1 | [RootsOfUnityAtCusps/Main](Main.lean) → [Curves/CuspRootsOfUnity](../../PuncturedLine/Curves/CuspRootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

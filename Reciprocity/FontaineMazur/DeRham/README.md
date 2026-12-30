@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [DeRham/Main](Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `up_top`
 
-~~~lean
-theorem effectiveRepresentationsAreArithmetic : EffectiveRepresentationsAreArithmetic :=
-~~~
+In this subtree, [Jets.DenseSubring](Kummer/Jets/DenseSubring.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kummer/ReductionToIntegrality.lean](Kummer/ReductionToIntegrality.lean#L87) at line 87
+- $[ \mathsf{Finite} \thinspace \alpha ]$
 
-~~~lean
-theorem LatticesAreIntegral.effective (h : LatticesAreIntegral) (U : Traces.UPlus) :
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace L \thinspace ( \top : \mathsf{Submodule} \thinspace O \thinspace ( \alpha \to O [ X ] ) ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_top
+    [Finite α] :
+    up L (⊤ : Submodule O (α → O[X])) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DenseSubring"]
+    m2["Disc"]
+    m3["TwoClusters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.Basic](Kummer/Jets/Basic.lean) · [Jets.DenseSubring](Kummer/Jets/DenseSubring.lean) · [Jets.Disc](Kummer/Jets/Disc.lean) · [Loss.TwoClusters](Loss/TwoClusters.lean)
 
 ## Subdirectories
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 6 | [Purity/FrobeniusPolynomials](Purity/FrobeniusPolynomials.lean) → [LocalGlobalCompatibility/EmbeddingIndependence](../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/EmbeddingIndependence.lean) |
 | Automorphy | 4 | [DeRham/Main](Main.lean) → [CMFields/Geometric](../Automorphy/CMFields/Geometric.lean) |
 | Comparison | 3 | [DeRham/Statement](Statement.lean) → [DeRham/PeriodRing](../Comparison/DeRham/PeriodRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

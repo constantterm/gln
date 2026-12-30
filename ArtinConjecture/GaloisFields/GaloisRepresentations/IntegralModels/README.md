@@ -16,17 +16,42 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Line
 
 [IntegralModels/Continuity](Continuity.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L61) at line 61
+## Statement of `ArtinGalois.Sel.impToC_holds`
 
-~~~lean
-theorem ArtinGalois.Sel.rigidityOfContinuousRigidity_holds : ArtinGalois.Sel.RigidityOfContinuousRigidity := by
-~~~
+In this directory, [IntegralModels.Continuity](Continuity.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteQuotient.lean](FiniteQuotient.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem fin_ker (fd : FiniteDimensional ℚ_[p] E) {A : Type} [CommRing A] [Algebra E A] [FiniteDimensional E A]
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{Sel} . \mathsf{ImpToC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Sel.impToC_holds :
+    ArtinGalois.Sel.ImpToC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteQuotient"]
+    m1["Continuity"]
+    m2["IntegralModelContinuity"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralModels.FiniteQuotient](FiniteQuotient.lean) · [IntegralModels.Continuity](Continuity.lean) · [Deformations.IntegralModelContinuity](../../Statements/Deformations/IntegralModelContinuity.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [IntegralModels/Continuity](Continuity.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

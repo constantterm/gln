@@ -16,17 +16,45 @@ One exit from this directory is [FiniteFactors](FiniteFactors.lean), imported by
 
 [Sign/FiniteFactors](FiniteFactors.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../../../SteinbergRankThree/Automorphic/GL3/WeilGroupCharacters/RiemannZerosAndPoles.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteFactors.lean](FiniteFactors.lean#L68) at line 68
+## Statement of `pole_ne`
 
-~~~lean
-theorem same_zeros_of_ratio (h : Completed a r Λ) (k : Completed b r' Λ') (h₀ : Completes b₀ r₀ Λ₀) (h₁ : Completes b₁ r₁ Λ₁)
-~~~
+In this directory, [Sign.FiniteFactors](FiniteFactors.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZerosDetermineFactors.lean](ZerosDetermineFactors.lean#L95) at line 95
+- $( l : s . \mathsf{re} \ne 1 )$
 
-~~~lean
-theorem Completed.principle (h : Completed a r Λ) (k : Completed b r' Λ') (same : ∀ s : ℂ, 0 < s.re → s.re < 1 → analyticOrderAt Λ s = analyticOrderAt Λ' s)
-~~~
+The conclusion is
+
+$$
+( s - 1 )^{r} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_ne
+    (l : s.re ≠ 1) :
+    (s - 1) ^ r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZerosDetermineFactors"]
+    m1["FiniteFactors"]
+    m2["RiemannZerosAndPoles"]
+    m3["LowerRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sign.ZerosDetermineFactors](ZerosDetermineFactors.lean) · [Sign.FiniteFactors](FiniteFactors.lean) · [WeilGroupCharacters.RiemannZerosAndPoles](../../../../SteinbergRankThree/Automorphic/GL3/WeilGroupCharacters/RiemannZerosAndPoles.lean) · [CaseAnalysis.LowerRank](../../../../SteinbergRankThree/Automorphic/GL3/CaseAnalysis/LowerRank.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergRankThree | 1 | [Sign/FiniteFactors](FiniteFactors.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../../../SteinbergRankThree/Automorphic/GL3/WeilGroupCharacters/RiemannZerosAndPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

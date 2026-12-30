@@ -16,17 +16,50 @@ One exit from this directory is [RankinSelbergFactors](RankinSelbergFactors.lean
 
 [EulerFactors/RankinSelbergFactors](RankinSelbergFactors.lean) → [GrandRiemannHypothesis/EulerProductBound](../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/EulerProductBound.lean) → [GrandRiemannHypothesis/Main](../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankinSelbergFactors.lean](RankinSelbergFactors.lean#L172) at line 172
+## Statement of `segc_zero_eq_zero`
 
-~~~lean
-theorem LocalLanglandsTheory.s_local : LocalLanglandsTheory.St_local := fun C B K k _ => by
-~~~
+In this directory, [EulerFactors.Segments](Segments.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaInvariants.lean](InertiaInvariants.lean#L86) at line 86
+- $( q : \mathbb{R} )$
 
-~~~lean
-theorem q_gt : (1 : ℝ) < x.q := Nat.one_lt_cast.2 (weil.phi x).2.2.1
-~~~
+- $( s : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `segmentPointCount`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace q \thinspace 0 \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem segc_zero_eq_zero
+    (q : ℝ)
+    (s : ℂ) :
+    segmentPointCount q 0 s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicDivisor<br/>Separation"]
+    m1["Segments"]
+    m2["ArtinFactor"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EulerFactors.PeriodicDivisorSeparation](PeriodicDivisorSeparation.lean) · [EulerFactors.Segments](Segments.lean) · [LanglandsLifts.ArtinFactor](../../../Results/Clauses/LFunctions/LanglandsLifts/ArtinFactor.lean) · [Compatibility.Main](../Compatibility/Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 6 | [EulerFactors/RankinSelbergFactors](RankinSelbergFactors.lean) → [GrandRiemannHypothesis/EulerProductBound](../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/EulerProductBound.lean) |
 | Compatibility | 4 | [EulerFactors/PeriodicDivisorSeparation](PeriodicDivisorSeparation.lean) → [Compatibility/Main](../Compatibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

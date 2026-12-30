@@ -16,17 +16,45 @@ One exit from this directory is [NormDivisibility](NormDivisibility.lean), impor
 
 [Transfer/NormDivisibility](NormDivisibility.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormDivisibility.lean](NormDivisibility.lean#L167) at line 167
+## Statement of `sum_map_equivariant`
 
-~~~lean
-theorem prime_pow_dvd_transfer : V.ForallOpenNormalSubgroups fun p _ B _ _ _ => ∀ (V : Subgroup B) [V.FiniteIndex] m, IsOpen (V : Set B) → V.Normal → (∀ (N : Subgroup B) [N.FiniteIndex] (c : N →* Multip…
-~~~
+In this directory, [Transfer.FiniteSetDetection](FiniteSetDetection.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSetDetection.lean](FiniteSetDetection.lean#L85) at line 85
+- $( g \thinspace m )$
 
-~~~lean
-theorem exists_Db_top_of_stabilizers (x₀ : X) (hX : ∀ x : X, F ≤ stabilizer B x) (h1 : ∀ A : Subgroup B, Finite A → ∃ s : S, A ≤ stabilizer B s ∧ ∀ y ≠ s, ∃ x : X, A ⊓ stabilizer B y ≤ stabilizer B x) (…
-~~~
+The conclusion is
+
+$$
+\mathsf{sm} \thinspace X \thinspace M \thinspace ( \mathsf{fn} \thinspace X \thinspace \rho \thinspace g \thinspace m ) = \rho \thinspace g \thinspace ( \mathsf{sm} \thinspace X \thinspace M \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_map_equivariant
+    (g m) :
+    sm X M (fn X ρ g m) = ρ g (sm X M m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FiniteSetDetection"]
+    m2["Lemmas"]
+    m3["Lifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FreeProPQuotients.Main](../../FreeProPQuotients/Main.lean) · [Transfer.FiniteSetDetection](FiniteSetDetection.lean) · [Transfer.Lemmas](Lemmas.lean) · [ProPSurfaceExtensions.Lifting](../../ProPSurfaceExtensions/Lifting.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPSurfaceExtensions | 1 | [Transfer/FiniteSetDetection](FiniteSetDetection.lean) → [ProPSurfaceExtensions/Lifting](../../ProPSurfaceExtensions/Lifting.lean) |
 | UniversalNorms | 1 | [Transfer/NormDivisibility](NormDivisibility.lean) → [UniversalNorms/Main](../UniversalNorms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

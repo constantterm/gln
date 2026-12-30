@@ -16,17 +16,50 @@ One exit from this directory is [UnitLogarithm](UnitLogarithm.lean), imported by
 
 [MatrixPower/UnitLogarithm](UnitLogarithm.lean) → [WeightZero/Cocycles](../../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnitLogarithm.lean](UnitLogarithm.lean#L40) at line 40
+## Statement of `matrixPadicPow_eq_binomialSeriesEval`
 
-~~~lean
-theorem padicIntPowLogProps_holds : padicIntPowLogProps p := by
-~~~
+In this directory, [MatrixPower.Matrices](Matrices.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( Y : \mathsf{nullColMatrix} \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace J )$
 
-~~~lean
-def matrixPadicPow {J : Type} [Nonempty J] (Y : nullColMatrix ℂ_[p] J) (a : ℤ_[p]) : nullColMatrix ℂ_[p] J :=
-~~~
+- $( a : \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `binomialSeriesEval`, $\mathbf{N3}$ denotes `padicScalarMatrixHom`.
+
+The conclusion is
+
+$$
+\mathsf{matrixPadicPow} \thinspace p \thinspace Y \thinspace a = \mathbf{N2} \thinspace \mathbf{N3} \thinspace ( Y - 1 ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixPadicPow_eq_binomialSeriesEval
+    (Y : nullColMatrix ℂ_[p] J)
+    (a : ℤ_[p]) :
+    matrixPadicPow p Y a = binomialSeriesEval padicScalarMatrixHom (Y - 1) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialSeries"]
+    m1["Matrices"]
+    m2["ColumnMatrices"]
+    m3["Derivative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MatrixPower.BinomialSeries](BinomialSeries.lean) · [MatrixPower.Matrices](Matrices.lean) · [DifferentiableBasis.ColumnMatrices](../ColumnMatrices.lean) · [MatrixPower.Derivative](Derivative.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frame | 2 | [MatrixPower/Statement](Statement.lean) → [Frame/FamilySums](../Frame/FamilySums.lean) |
 | GaloisDescent.lean | 1 | [MatrixPower/Statement](Statement.lean) → [DifferentiableBasis/GaloisDescent](../GaloisDescent.lean) |
 | RankOneSenTheory | 1 | [MatrixPower/UnitLogarithm](UnitLogarithm.lean) → [WeightZero/Cocycles](../../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

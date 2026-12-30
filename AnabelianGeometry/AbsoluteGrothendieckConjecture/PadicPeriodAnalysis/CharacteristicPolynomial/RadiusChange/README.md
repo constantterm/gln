@@ -16,17 +16,55 @@ One exit from this directory is [Limit](Limit.lean), imported by [HodgeTateWeigh
 
 [RadiusChange/Limit](Limit.lean) → [SenOperator/ConstantTermDifferentiability](../../../HodgeTateWeights/SenOperator/ConstantTermDifferentiability.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L56) at line 56
+## Statement of `mvPowerSeries_derivation_eq_zero_of_X`
 
-~~~lean
-theorem charpolyCoeffLimit_thm : charpolyCoeffLimit := by
-~~~
+In this directory, [RadiusChange.BoundedDerivation](BoundedDerivation.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L58) at line 58
+$$
+( E : \mathsf{Derivation} \thinspace C^{\prime} \thinspace ( \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} ) \thinspace ( \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} ) )
+$$
 
-~~~lean
-theorem stableBasisPairRadiusChange_of (hmid : intermediatePolyradiusData) (hmix : radiusChangeSameOperator) (hend : charpolyCongrSmallerRadius) : stableBasisPairRadiusChange := by
-~~~
+- $( \mathsf{hE} : \forall k , E \thinspace ( X \thinspace k ) = 0 )$
+
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} )$
+
+The conclusion is
+
+$$
+E \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mvPowerSeries_derivation_eq_zero_of_X
+    (E : Derivation C' (MvPowerSeries (Fin g) C') (MvPowerSeries (Fin g) C'))
+    (hE : ∀ k, E (X k) = 0)
+    (f : MvPowerSeries (Fin g) C') :
+    E f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["BoundedDerivation"]
+    m2["BoundedDerivation<br/>Statement"]
+    m3["MemLp"]
+    m4["LeibnizExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RadiusChange.Limit](Limit.lean) · [RadiusChange.BoundedDerivation](BoundedDerivation.lean) · [RadiusChange.BoundedDerivationStatement](BoundedDerivationStatement.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [IntermediatePolyradius.LeibnizExtension](../../../LeafBundles/RadiusChange/IntermediatePolyradius/LeibnizExtension.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coefficients | 3 | [RadiusChange/Comparison](Comparison.lean) → [Coefficients/FromIntermediateRadius](../Coefficients/FromIntermediateRadius.lean) |
 | Assembly | 1 | [RadiusChange/Limit](Limit.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | HodgeTateWeights | 1 | [RadiusChange/Limit](Limit.lean) → [SenOperator/ConstantTermDifferentiability](../../../HodgeTateWeights/SenOperator/ConstantTermDifferentiability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

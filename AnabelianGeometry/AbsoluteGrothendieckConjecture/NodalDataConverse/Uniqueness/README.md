@@ -16,17 +16,54 @@ One exit from this directory is [DatumExistence](DatumExistence.lean), imported 
 
 [Uniqueness/DatumExistence](DatumExistence.lean) → [NodalDataConverse/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DatumExistence.lean](DatumExistence.lean#L45) at line 45
+## Statement of `flagEquiv_inl_eq_inl_of_fix_inr`
 
-~~~lean
-theorem markedExtensionHasNodalDatum_of_graphRigidity (hS : Stab_Cut p) (hV : GraphVertexProperties p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₃ p) : MarkedExtensionHasNodalDatum p := by
-~~~
+In this directory, [Uniqueness.ExtensionAndDatumCurves](ExtensionAndDatumCurves.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L84) at line 84
+- $\lbrace k \thinspace k^{\prime} \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem extensions_iso_iff_data_iso (hS : Stab_Cut p) (hK : KummerCocycleProperties p) (hT : EdgeThicknessClass₃ p) (h6 : NodalIsomTheoremFixedGraph p) : LevelExtensionStatement p := by
-~~~
+- $\lbrace \tau : \mathsf{GraphFlag} \thinspace k \thinspace n \simeq \mathsf{GraphFlag} \thinspace k^{\prime} \thinspace n \rbrace$
+
+- $( h : \forall j : \mathsf{Fin} \thinspace n , \tau \thinspace ( \mathsf{Sum} . \mathsf{inr} \thinspace j ) = \mathsf{Sum} . \mathsf{inr} \thinspace j )$
+
+- $( a : \mathsf{Fin} \thinspace k \times \mathsf{Bool} )$
+
+The conclusion is
+
+$$
+\exists a^{\prime} : \mathsf{Fin} \thinspace k^{\prime} \times \mathsf{Bool} , \tau \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace a ) = \mathsf{Sum} . \mathsf{inl} \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flagEquiv_inl_eq_inl_of_fix_inr
+    {k k' n : ℕ}
+    {τ : GraphFlag k n ≃ GraphFlag k' n}
+    (h : ∀ j : Fin n, τ (Sum.inr j) = Sum.inr j)
+    (a : Fin k × Bool) :
+    ∃ a' : Fin k' × Bool, τ (Sum.inl a) = Sum.inl a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterChange"]
+    m1["ExtensionAndDatumCurves"]
+    m2["DataIsomorphism"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Uniqueness.ParameterChange](ParameterChange.lean) · [Uniqueness.ExtensionAndDatumCurves](ExtensionAndDatumCurves.lean) · [Uniqueness.DataIsomorphism](DataIsomorphism.lean) · [Uniqueness.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Uniqueness/DatumExistence](DatumExistence.lean) → [NodalDataConverse/Main](../Main.lean) |
 | NodalDataProfiniteIntegers | 1 | [Uniqueness/DataIsomorphism](DataIsomorphism.lean) → [Classification/DescentOfCocycles](../../NodalDataProfiniteIntegers/Classification/DescentOfCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

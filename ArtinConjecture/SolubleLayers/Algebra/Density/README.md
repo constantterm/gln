@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [SolubleLayers/Ch
 
 [Density/Defs](Defs.lean) → [CharacterMainConjecture/SelmerDeterminant](../../CharacterMainConjecture/SelmerDeterminant.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L22) at line 22
+## Statement of `Moves.exists_forall_ne_zero`
 
-~~~lean
-theorem FrobeniusFree.of_charZero [CharZero κ] (ρ : ∀ i, Representation κ G (V i)) :
-~~~
+In this directory, [Density.SahLemma](SahLemma.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveIndependence.lean](AdditiveIndependence.lean#L147) at line 147
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_eval_ne_zero [Group G] (a : σ → G → κ) (ha : ∀ s x y, a s (x * y) = a s x + a s y)
-~~~
+- $[ \mathsf{Finite} \thinspace J ]$
+
+- $\lbrace F : J \to G \to A \rbrace$
+
+- $( \mathsf{hF} : \forall j , \mathsf{Moves} \thinspace H \thinspace ( F \thinspace j ) )$
+
+The conclusion is
+
+$$
+\exists \gamma \in H , \forall j , F \thinspace j \thinspace \gamma \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moves.exists_forall_ne_zero
+    {J : Type}
+    [Finite J]
+    {F : J → G → A}
+    (hF : ∀ j, Moves H (F j)) :
+    ∃ γ ∈ H, ∀ j, F j γ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SahLemma"]
+    m2["CocycleValues"]
+    m3["AnnihilatingLines"]
+    m4["Character"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Density.Defs](Defs.lean) · [Density.SahLemma](SahLemma.lean) · [Density.CocycleValues](CocycleValues.lean) · [Bundles.AnnihilatingLines](../../SelmerGroups/Bundles/AnnihilatingLines.lean) · [Bundles.Character](../../SelmerGroups/Bundles/Character.lean)
 
 ## Files here
 
@@ -50,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 2 | [Density/CocycleValues](CocycleValues.lean) → [GaloisNumbers/SahLemma](../../LinearMethod/GaloisRepresentations/GaloisNumbers/SahLemma.lean) |
 | BoundaryPoints | 1 | [Density/SahLemma](SahLemma.lean) → [CocycleAlgebra/Values](../../BoundaryPoints/CocycleAlgebra/Values.lean) |
 | FittingIdeals | 1 | [Density/SahLemma](SahLemma.lean) → [Points/NeumannLemma](../../FittingIdeals/Points/NeumannLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

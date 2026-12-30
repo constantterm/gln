@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Irreducibl
 
 [Translation/Main](Main.lean) → [Irreducible/Thin](../Irreducible/Thin.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `exists_dual`
 
-~~~lean
-theorem translationStep (h : Setting ρ Φ) : TranslationStep Φ := by
-~~~
+In this directory, [Translation.Isotropic](Isotropic.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebra.lean](Algebra.lean#L137) at line 137
+- $( P : \mathsf{IsPlane} \thinspace B \thinspace x \thinspace y )$
 
-~~~lean
-theorem exists_pow_transpose_mem :
-~~~
+- $( t : F )$
+
+The conclusion is
+
+$$
+\exists v , B \thinspace v \thinspace v = 0 \land B \thinspace x \thinspace v = 1 \land B \thinspace y \thinspace v = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual
+    (P : IsPlane B x y)
+    (t : F) :
+    ∃ v, B v v = 0 ∧ B x v = 1 ∧ B y v = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isotropic"]
+    m1["Transvection"]
+    m2["Fibre"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Translation.Isotropic](Isotropic.lean) · [Translation.Transvection](Transvection.lean) · [Translation.Fibre](Fibre.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Irreducible | 1 | [Translation/Main](Main.lean) → [Irreducible/Thin](../Irreducible/Thin.lean) |
 | Operators | 1 | [Translation/Main](Main.lean) → [Operators/Main](../Operators/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

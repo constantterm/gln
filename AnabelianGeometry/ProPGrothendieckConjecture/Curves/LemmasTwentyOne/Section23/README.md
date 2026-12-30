@@ -16,17 +16,47 @@ One exit from this directory is [Part03](Part03.lean), imported by [Curves/Part0
 
 [Section23/Part03](Part03.lean) → [Part06/Part07](../../Part06/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L117) at line 117
+## Statement of `mem_translate_iff_inv_action_mem`
 
-~~~lean
-theorem l1_of : W.W2 → W.SizesBecomeSmall → W.OneStepIsFrobenius → W.L1 := by
-~~~
+In this directory, [Section23.Part20](Part20.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part16.lean](Part16.lean#L82) at line 82
+- $\lbrace d \thinspace V \thinspace a \rbrace$
 
-~~~lean
-theorem w2_holds : W2 := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{mv} \thinspace T \thinspace d \thinspace V \leftrightarrow T . \mathsf{af} \thinspace d^{-1} \thinspace a \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_translate_iff_inv_action_mem
+    {d V a} :
+    a ∈ mv T d V ↔ T.af d⁻¹ a ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part22"]
+    m1["Part20"]
+    m2["TowerGaloisTheory"]
+    m3["Part06"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Section23.Part22](Part22.lean) · [Section23.Part20](Part20.lean) · [FunctionFieldTowers.TowerGaloisTheory](../../../FunctionFieldTowers/TowerGaloisTheory.lean) · [LemmasTwentyOne.Part06](../Part06.lean) · [Part06.Part07](../../Part06/Part07.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Section13 | 8 | [Section23/Part03](Part03.lean) → [Section13/Part06](../Section13/Part06.lean) |
 | LemmasTwentyThree | 1 | [Section23/Part03](Part03.lean) → [Part13/Part35](../../LemmasTwentyThree/Part13/Part35.lean) |
 | LemmasTwo | 1 | [Section23/Part05](Part05.lean) → [Lemmas/Part07](../../../LemmasTwo/Part26/Part04/Lemmas/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

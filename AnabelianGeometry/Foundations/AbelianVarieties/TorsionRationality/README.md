@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TorsionRationality/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `valuationBoundedQuotients_of_nc`
 
-~~~lean
-theorem jacobianGaloisAuxiliaryB_of_compatibleSystem (hS3 : S3) (hPs : ThetaFunctionFourthStatement) (hS0d : S0d) (hS0b : S0b) (hDv : Dv) (hC0 : C0) (hQz : QuadraticProductRelation)
-~~~
+In this directory, [TorsionRationality.SecondClause](SecondClause.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromParts.lean](FromParts.lean#L14) at line 14
+$$
+( \mathsf{hNc} : \mathbf{N1}_{2} )
+$$
 
-~~~lean
-theorem tf_of_parts (hdg : AlgebraicElementsBoundedDegree) (hvb : ValuationBoundedQuotients) (hS3 : S3) (hPs : ThetaFunctionFourthStatement) (hS0d : S0d)
-~~~
+Here $\mathbf{N1}$ denotes `BoundedElementsStatement`, $\mathbf{N2}$ denotes `ValuationBoundedQuotients`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationBoundedQuotients_of_nc
+    (hNc : BoundedElementsStatement₂) :
+    ValuationBoundedQuotients
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SecondClause"]
+    m2["BoundedElementsFinite"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionRationality.Statement](Statement.lean) · [TorsionRationality.SecondClause](SecondClause.lean) · [NormalisedValues.BoundedElementsFinite](../NormalisedValues/BoundedElementsFinite.lean) · [TorsionRationality.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TorsionRationality/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [PurePairs](PurePairs.lean), imported by [AllFie
 
 [WeightMonodromy/PurePairs](PurePairs.lean) → [Descent/PlacesAwayFromEll](../../../../Results/AllFields/Descent/PlacesAwayFromEll.lean) → [Descent/Main](../../../../Results/AllFields/Descent/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PurePairs.lean](PurePairs.lean#L114) at line 114
+## Statement of `exp_mul`
 
-~~~lean
-theorem not_isPure_of_zero : ¬IsPure (diagonal ![(Q : k), 1]) 0 Q 1 := fun h => by
-~~~
+In this directory, [WeightMonodromy.PurePairs](PurePairs.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PurityDefs.lean](PurityDefs.lean#L9) at line 9
+- $\lbrace A \thinspace N \thinspace N^{\prime} : \mathsf{Matrix} \thinspace n \thinspace n \thinspace k \rbrace$
 
-~~~lean
-noncomputable def weightPart (Φ : Matrix n n k) (Q : ℕ) (m : ℤ) : Submodule k (n → k) :=
-~~~
+- $( \mathsf{nil} : \mathsf{IsNilpotent} \thinspace N )$
+
+- $( \mathsf{nil}^{\prime} : \mathsf{IsNilpotent} \thinspace N^{\prime} )$
+
+- $( h : N \cdot A = A \cdot N^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{IsNilpotent} . \mathsf{exp} \thinspace N \cdot A = A \cdot \mathsf{IsNilpotent} . \mathsf{exp} \thinspace N^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_mul
+    {A N N' : Matrix n n k}
+    (nil : IsNilpotent N)
+    (nil' : IsNilpotent N')
+    (h : N * A = A * N') :
+    IsNilpotent.exp N * A = A * IsNilpotent.exp N'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PurityDefs"]
+    m1["PurePairs"]
+    m2["ArithmeticTateTwist"]
+    m3["InductionSummand"]
+    m4["PlacesAwayFromEll"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.PurityDefs](PurityDefs.lean) · [WeightMonodromy.PurePairs](PurePairs.lean) · [WeightMonodromy.ArithmeticTateTwist](ArithmeticTateTwist.lean) · [WeightMonodromy.InductionSummand](InductionSummand.lean) · [Descent.PlacesAwayFromEll](../../../../Results/AllFields/Descent/PlacesAwayFromEll.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusSemisimplicity | 4 | [WeightMonodromy/PurePairs](PurePairs.lean) → [FrobeniusSemisimplicity/SemisimpleMatrices](../FrobeniusSemisimplicity/SemisimpleMatrices.lean) |
 | EtaleCohomology | 3 | [WeightMonodromy/Statement](Statement.lean) → [WeightMonodromy/PlacesDefs](../../EtaleCohomology/WeightMonodromy/PlacesDefs.lean) |
 | LocalLanglands | 2 | [WeightMonodromy/PurePairs](PurePairs.lean) → [Conjugates/LocalPurity](../../../LocalLanglands/Conjugates/LocalPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AlexanderSpanier/Statements](AlexanderSpanier/S
 
 [AlexanderSpanier/Statements](AlexanderSpanier/Statements.lean) → [EquivariantCochains/Defs](../../../Reciprocity/RegularWeight/HomologicalAlgebra/EquivariantCochains/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlexanderSpanier/Statements.lean](AlexanderSpanier/Statements.lean#L1012) at line 1012
+## Statement of `tupleDifferential_zero`
 
-~~~lean
-lemma mvTwo (X : Geom ι K n) (Λ : Type) [CommRing Λ] {ε : ℝ} (hε1 : ε ≤ 1) (q : ℕ)
-~~~
+In this subtree, [AlexanderSpanier.Defs](AlexanderSpanier/Defs.lean#L417) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlexanderSpanier/StarShapedExhaustion.lean](AlexanderSpanier/StarShapedExhaustion.lean#L1305) at line 1305
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem box : Box := SmallZeroCochains.box_of alg acyc
-~~~
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace n \thinspace ( 0 : ( \mathsf{Fin} \thinspace n \to D ) \to \Lambda ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tupleDifferential_zero
+    (n : ℕ) :
+    dd n (0 : (Fin n → D) → Λ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticGroup<br/>Cohomology.Defs"]
+    m1["AlexanderSpanier.Defs"]
+    m2["Statements"]
+    m3["StarShapedExhaustion"]
+    m4["EquivariantSection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroupCohomology.Defs](../HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [AlexanderSpanier.Defs](AlexanderSpanier/Defs.lean) · [AlexanderSpanier.Statements](AlexanderSpanier/Statements.lean) · [AlexanderSpanier.StarShapedExhaustion](AlexanderSpanier/StarShapedExhaustion.lean) · [AlexanderSpanier.EquivariantSection](AlexanderSpanier/EquivariantSection.lean)
 
 ## Subdirectories
 
@@ -59,5 +89,3 @@ theorem box : Box := SmallZeroCochains.box_of alg acyc
 | ArtinConjecture | 2 | [EuclideanSpace/InvarianceOfDomain](EuclideanSpace/InvarianceOfDomain.lean) → [ClassFunctionDegree/CompactnessAndTorus](../../../ArtinConjecture/GaloisFields/RepresentationTheory/ClassFunctionDegree/CompactnessAndTorus.lean) |
 | EtaleCohomology | 2 | [EuclideanSpace/ConvexCell](EuclideanSpace/ConvexCell.lean) → [UniformisedVarieties/Reduction](../EtaleCohomology/UniformisedVarieties/Reduction.lean) |
 | GaloisRepresentations | 2 | [AlexanderSpanier/Main](AlexanderSpanier/Main.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../GaloisRepresentations/LiftingOverCMFields/LevelCommutativeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

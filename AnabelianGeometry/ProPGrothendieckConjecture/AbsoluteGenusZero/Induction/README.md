@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LemmasTwo/Part23
 
 [Induction/Main](Main.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `exists_geometric_conj_ringAut`
 
-~~~lean
-theorem in_holds : InductionOverConjugateCurves := by
-~~~
+In this directory, [Induction.InducedRepresentation](InducedRepresentation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedRepresentation.lean](InducedRepresentation.lean#L79) at line 79
+- $( a : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-theorem in_ind {Γ H : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] [AddCommGroup H] [Module ℂ_[p] H] (π : Γ →* RingAut Ω) (η : Γ →* End ℂ_[p] H) (op : ∀ c, ∀ᶠ e in nhds 1…
-~~~
+- $( h : \forall z , a \thinspace z \in C^{\prime} \to z \in C )$
+
+- $( u : \mathsf{Ge} \thinspace C )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{Ge} \thinspace C^{\prime} , \forall z , w . 1 \thinspace ( a \thinspace z ) = a \thinspace ( u . 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_geometric_conj_ringAut
+    (a : RingAut F)
+    (h : ∀ z, a z ∈ C' → z ∈ C)
+    (u : Ge C) :
+    ∃ w : Ge C', ∀ z, w.1 (a z) = a (u.1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupData"]
+    m1["InducedRepresentation"]
+    m2["ConjugationExtension"]
+    m3["CosetSums"]
+    m4["Main"]
+    m5["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Induction.GroupData](GroupData.lean) · [Induction.InducedRepresentation](InducedRepresentation.lean) · [CoveringCorrespondences.ConjugationExtension](../CoveringCorrespondences/ConjugationExtension.lean) · [ConstantExtension.CosetSums](../ConstantExtension/CosetSums.lean) · [Induction.Main](Main.lean) · [LemmasPart09.Part09](../../Monodromy/LemmasPart09/Part09.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 2 | [Induction/Main](Main.lean) → [Part23/Part19](../../LemmasTwo/Part23/Part19.lean) |
 | Monodromy | 1 | [Induction/InducedRepresentation](InducedRepresentation.lean) → [LemmasPart09/Part09](../../Monodromy/LemmasPart09/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

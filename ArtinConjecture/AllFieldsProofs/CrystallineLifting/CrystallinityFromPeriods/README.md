@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [CrystallinityFromPeriods/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L95) at line 95
+## Statement of `idem01`
 
-~~~lean
-theorem adm_of_inv (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] {N : ℕ} (H : Subgroup (Γ p)) (m : ℕ)
-~~~
+In this directory, [CrystallinityFromPeriods.HodgeTateWeights](HodgeTateWeights.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvertiblePeriodMatrix.lean](InvertiblePeriodMatrix.lean#L9) at line 9
+- $( x : \mathsf{BdRPlus} \thinspace p )$
 
-~~~lean
-theorem exists_periodMatrix_mul_eq_t_pow_smul_one (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] {N : ℕ} (H : Subgroup (Γ p)) (hH : IsOpen (H : Set (Γ p)))
-~~~
+- $( h : x \cdot x = x )$
+
+The conclusion is
+
+$$
+x = 0 \lor x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem01
+    (x : BdRPlus p)
+    (h : x * x = x) :
+    x = 0 ∨ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissibility"]
+    m1["HodgeTateWeights"]
+    m2["MatrixAlgebra"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrystallinityFromPeriods.Admissibility](Admissibility.lean) · [CrystallinityFromPeriods.HodgeTateWeights](HodgeTateWeights.lean) · [CrystallinityFromPeriods.MatrixAlgebra](MatrixAlgebra.lean) · [CrystallinityFromPeriods.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodMatrixInvertibility | 2 | [CrystallinityFromPeriods/Admissibility](Admissibility.lean) → [PeriodMatrixInvertibility/NormOfDeterminant](../PeriodMatrixInvertibility/NormOfDeterminant.lean) |
 | DeformationComponents | 1 | [CrystallinityFromPeriods/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

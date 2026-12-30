@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Residu
 
 [Examples/Statement](Statement.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `existsIsotropyData_ne`
 
-~~~lean
-def existsGainData : Prop :=
-~~~
+In this directory, [Examples.IsotropicPairing](IsotropicPairing.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L17) at line 17
+- $( i : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem existsProperSubringData_thm :
-~~~
+The conclusion is
+
+$$
+( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 : \mathsf{Fin} \thinspace 2 \to \mathbb{Q} ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsIsotropyData_ne
+    (i : Fin 2) :
+    (Pi.single i 1 : Fin 2 → ℚ) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IsotropicPairing"]
+    m2["Statements"]
+    m3["RootCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Examples.Statement](Statement.lean) · [Examples.IsotropicPairing](IsotropicPairing.lean) · [Foundations.Statements](../Statements.lean) · [FixedFieldTower.RootCongruence](../../../HodgeTateWeights/FixedFieldTower/RootCongruence.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 7 | [Examples/ChangeOfBasis](ChangeOfBasis.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

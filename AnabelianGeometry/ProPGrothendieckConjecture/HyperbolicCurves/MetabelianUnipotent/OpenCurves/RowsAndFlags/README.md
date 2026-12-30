@@ -16,17 +16,47 @@ One exit from this directory is [LevelPoints](LevelPoints.lean), imported by [Me
 
 [RowsAndFlags/LevelPoints](LevelPoints.lean) → [OpenCurves/ConvergenceRate](../ConvergenceRate.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LevelPoints.lean](LevelPoints.lean#L163) at line 163
+## Statement of `levelCharacterFunctionRing_mem`
 
-~~~lean
-theorem identityComponentFunctions_lim (H : ∀ n, ∀ ε > (0 : ℝ), ∃ F' ∈ identityComponentFunctions l, ∀ q : identityComponentPoints l, isLevelPointIdentityComponent n l q.1.1 q.1.2 → ‖F' q - F q‖ ≤ ε) : …
-~~~
+In this directory, [RowsAndFlags.LevelPoints](LevelPoints.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L146) at line 146
+- $\lbrace F \rbrace$
 
-~~~lean
-theorem field_statement_holds : ProPGrothendieck.HyperbolicCurves.RowsAtZerosSecondCase := by
-~~~
+Here $\mathbf{N1}$ denotes `levelCharacterFunctionRing`, $\mathbf{N2}$ denotes `isAnalyticCharacterSum`.
+
+The conclusion is
+
+$$
+F \in \mathbf{N1} \thinspace n \thinspace l \leftrightarrow \mathbf{N2} \thinspace l \thinspace n \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelCharacterFunctionRing_mem
+    {F} :
+    F ∈ levelCharacterFunctionRing n l ↔ isAnalyticCharacterSum l n F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPBasis"]
+    m1["LevelPoints"]
+    m2["Flag"]
+    m3["ConvergenceRate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RowsAndFlags.FreeProPBasis](FreeProPBasis.lean) · [RowsAndFlags.LevelPoints](LevelPoints.lean) · [RowsAndFlags.Flag](Flag.lean) · [OpenCurves.ConvergenceRate](../ConvergenceRate.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [RowsAndFlags/Main](Main.lean) → [Open/Part02](../../../Assembly/Open/Part02.lean) |
 | ConvergenceRate.lean | 1 | [RowsAndFlags/LevelPoints](LevelPoints.lean) → [OpenCurves/ConvergenceRate](../ConvergenceRate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

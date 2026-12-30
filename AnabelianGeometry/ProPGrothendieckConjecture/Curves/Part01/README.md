@@ -16,17 +16,47 @@ One exit from this directory is [Statements/Part05](Statements/Part05.lean), imp
 
 [Statements/Part05](Statements/Part05.lean) → [Part26/Statement](../../LemmasTwo/Part26/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements/Part05.lean](Statements/Part05.lean#L33) at line 33
+## Statement of `mem_fixedField_top_iff_forall`
 
-~~~lean
-theorem ordinaryGenusOneTheorem_of_orbitLemma (e2 : E2) (ob : OrdinaryOrbitLemma) (ci : OrdinaryTailsGiveRigidCharacters) (cn : CharacterAuxStatement) : OrdinaryGenusOneTheorem := fun p _ Ω Q _ _ _ _ _ …
-~~~
+In this subtree, [Part03.Part03](Part03/Part03.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01/Part13.lean](Part01/Part13.lean#L124) at line 124
+- $( z : F )$
 
-~~~lean
-theorem genus_eq_one_and_cusps_ne_zero {g n : ℕ} {S : CuspidalExtension.ProPSurfaceGroup p g n Q} {V} (G : HyperbolicCurves.IsProPCurveGroup p C h) {x y : Q} (ne : x * y ≠ y * x) (m : brM h S V) (g1 : G…
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace \mathsf{af} \thinspace \top \leftrightarrow \forall d , \mathsf{af} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedField_top_iff_forall
+    (z : F) :
+    z ∈ fx k af ⊤ ↔ ∀ d, af d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part03"]
+    m1["Part03.Part03"]
+    m2["FixedField"]
+    m3["ConstantsTransport"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Part03](Statements/Part03.lean) · [Part03.Part03](Part03/Part03.lean) · [CurveTowers.FixedField](../../SurfaceGroupActions/CurveTowers/FixedField.lean) · [CurveTowers.ConstantsTransport](../../SurfaceGroupActions/CurveTowers/ConstantsTransport.lean) · [Part03.Part02](Part03/Part02.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 27 | [Part01/Part31](Part01/Part31.lean) → [Part06/Part07](../Part06/Part07.lean) |
 | LemmasTwo | 18 | [Part01/Part13](Part01/Part13.lean) → [LemmasTwo/Part01](../../LemmasTwo/Part01.lean) |
 | LemmasTwentyTwo | 5 | [Part01/Part16](Part01/Part16.lean) → [LemmasTwentyTwo/Part05](../LemmasTwentyTwo/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

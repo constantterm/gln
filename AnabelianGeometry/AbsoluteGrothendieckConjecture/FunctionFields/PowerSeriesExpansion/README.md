@@ -16,17 +16,51 @@ One exit from this directory is [CoefficientBound](CoefficientBound.lean), impor
 
 [PowerSeriesExpansion/CoefficientBound](CoefficientBound.lean) → [FunctionFields/PowerSeriesExpansion](../PowerSeriesExpansion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientBound.lean](CoefficientBound.lean#L33) at line 33
+## Statement of `exists_annihilating_polynomial_derivative_ne_zero`
 
-~~~lean
-theorem algebraic_powerSeries_coeff_mem_and_norm_le_pow (φ : PowerSeries k) (A : k[X]) (m : ℕ) (χ : PowerSeries k) (R : k[X][X])
-~~~
+In this directory, [PowerSeriesExpansion.AlgebraicPowerSeriesEquation](AlgebraicPowerSeriesEquation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpansionAtPlace.lean](ExpansionAtPlace.lean#L12) at line 12
+- $[ \mathsf{CharZero} \thinspace k ]$
 
-~~~lean
-theorem expansion_at_place_holds : FirstAuxiliaryStatement k F := by
-~~~
+- $( \varphi : \mathsf{PowerSeries} \thinspace k )$
+
+- $( h : \exists P : k [ X ] [ X ] , P \ne 0 \land \mathbf{N1} \thinspace \varphi \thinspace P = 0 )$
+
+Here $\mathbf{N1}$ denotes `evalAtPowerSeries`.
+
+The conclusion is
+
+$$
+\exists P : k [ X ] [ X ] , \mathbf{N1} \thinspace \varphi \thinspace P = 0 \land \mathbf{N1} \thinspace \varphi \thinspace ( \mathsf{derivative} \thinspace P ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_annihilating_polynomial_derivative_ne_zero
+    [CharZero k]
+    (φ : PowerSeries k)
+    (h : ∃ P : k[X][X], P ≠ 0 ∧ evalAtPowerSeries φ P = 0) :
+    ∃ P : k[X][X], evalAtPowerSeries φ P = 0 ∧ evalAtPowerSeries φ (derivative P) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicPower<br/>SeriesEquation"]
+    m1["CoefficientBound"]
+    m2["PowerSeriesExpansion"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PowerSeriesExpansion.AlgebraicPowerSeriesEquation](AlgebraicPowerSeriesEquation.lean) · [PowerSeriesExpansion.CoefficientBound](CoefficientBound.lean) · [FunctionFields.PowerSeriesExpansion](../PowerSeriesExpansion.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PowerSeriesExpansion.lean | 2 | [PowerSeriesExpansion/CoefficientBound](CoefficientBound.lean) → [FunctionFields/PowerSeriesExpansion](../PowerSeriesExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

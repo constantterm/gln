@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Index/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `exists_eq_conjugate`
 
-~~~lean
-theorem monodromyExists : MonodromyExists ι :=
-~~~
+In this subtree, [Variation.Monodromy](Variation/Monodromy.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialise/Varieties.lean](Specialise/Varieties.lean#L152) at line 152
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace K \thinspace p )$
 
-~~~lean
-theorem varietiesSpecialise : VarietiesSpecialise := by
-~~~
+Here $\mathbf{N1}$ denotes `algebraicFunctions`.
+
+The conclusion is
+
+$$
+\exists y , p \thinspace y = p \thinspace x \land f \thinspace y = \sigma \thinspace ( f \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_conjugate
+    (hf : f ∈ algebraicFunctions K p) :
+    ∃ y, p y = p x ∧ f y = σ (f x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic"]
+    m1["Monodromy"]
+    m2["Liouville"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Variation.Algebraic](Variation/Algebraic.lean) · [Variation.Monodromy](Variation/Monodromy.lean) · [Analytic.Liouville](../../TeichmullerForms/Transfer/Analytic/Liouville.lean) · [Variation.Main](Variation/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Count | 4 | [Data/Groups](Data/Groups.lean) → [Periods/Power](../Count/Periods/Power.lean) |
 | Assembly.lean | 1 | [Index/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) |
 | Eigenforms | 1 | [Index/Main](Main.lean) → [AbelianSummands/BigMembersNotNodal](../Eigenforms/AbelianSummands/BigMembersNotNodal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

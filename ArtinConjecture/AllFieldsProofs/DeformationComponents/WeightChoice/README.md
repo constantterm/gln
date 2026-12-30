@@ -16,17 +16,56 @@ One exit from this directory is [PathConclusion](PathConclusion.lean), imported 
 
 [WeightChoice/PathConclusion](PathConclusion.lean) → [Automorphy/LocalPath](../../../AllFields/EveryField/Automorphy/LocalPath.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PathConclusion.lean](PathConclusion.lean#L9) at line 9
+## Statement of `deg_iff`
 
-~~~lean
-theorem join : ST.join (p := p) := ArtinAllFieldsProofs.ResiduallyTrivialTowers.join_main
-~~~
+In a related module on the import path, [WeightAndLatticeChoice.WeilGroupDegrees](../../CrystallineLifting/WeightAndLatticeChoice/WeilGroupDegrees.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L11) at line 11
+$$
+( s : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-def ST.subsequenceSelection : Prop := ∀ (C : Const p) (ws : ℕ → ℕ) (Vs : ℕ → PadicHodge.LRep p C.N) (Vinf : PadicHodge.LRep p C.N),
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathsf{Deg} \thinspace s \thinspace 0 \thinspace n \leftrightarrow \mathsf{HasDeg} \thinspace s \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_iff
+    (s : PadicAbsoluteGaloisGroup₂ p)
+    (n : ℕ) :
+    PadicHodge.Deg s 0 n ↔ HasDeg s n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightChoice.Statements"]
+    m1["WeilGroupDegrees"]
+    m2["Families.Statements"]
+    m3["Corollary"]
+    m4["PathConclusion"]
+    m5["IntegerChoice"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[WeightChoice.Statements](Statements.lean) · [WeightAndLatticeChoice.WeilGroupDegrees](../../CrystallineLifting/WeightAndLatticeChoice/WeilGroupDegrees.lean) · [Families.Statements](../Families/Statements.lean) · [Statements.Corollary](../Statements/Corollary.lean) · [WeightChoice.PathConclusion](PathConclusion.lean) · [WeightChoice.IntegerChoice](IntegerChoice.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CrystallineLifting | 16 | [WeightChoice/IntegerChoice](IntegerChoice.lean) → [OrdinaryPath/Main](../../CrystallineLifting/OrdinaryPath/Main.lean) |
 | AllFields | 1 | [WeightChoice/PathConclusion](PathConclusion.lean) → [Automorphy/LocalPath](../../../AllFields/EveryField/Automorphy/LocalPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

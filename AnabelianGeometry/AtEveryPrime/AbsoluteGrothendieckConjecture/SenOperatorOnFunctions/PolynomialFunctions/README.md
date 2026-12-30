@@ -16,17 +16,51 @@ One exit from this directory is [BidegreeFiltration](BidegreeFiltration.lean), i
 
 [PolynomialFunctions/BidegreeFiltration](BidegreeFiltration.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BidegreeFiltration.lean](BidegreeFiltration.lean#L12) at line 12
+## Statement of `senOperatorBoundFirst_of_traceBound_atEveryPrime`
 
-~~~lean
-theorem bidegreeSpaceBasicProperties_of_frameExists_atEveryPrime (hFr : FrameExistsAtEveryPrime p) : BidegreeSpaceBasicPropertiesAtEveryPrime p := by
-~~~
+In a related module on the import path, [Assembly.Part03](../Assembly/Part03.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( \mathsf{hB} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem poly_of_atEveryPrime (hM : MagnusExpansion p) (hFr : FrameExistsAtEveryPrime p) (hQ : BidegreeSpaceBasicPropertiesAtEveryPrime p) : PolynomialFunctionStatementAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `BoundStatementAtEveryPrime`, $\mathbf{N2}$ denotes `SenOperatorBoundFirstAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem senOperatorBoundFirst_of_traceBound_atEveryPrime
+    (hB : BoundStatementAtEveryPrime p) :
+    SenOperatorBoundFirstAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.PolynomialFunctions.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.Assembly.Part03"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.PolynomialFunctions.Main"]
+    m3["NewtonExpansion"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorOnFunctions.Assembly.Part03"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[PolynomialFunctions.Main](Main.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [PolynomialFunctions.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/PolynomialFunctions/Main.lean) · [Assembly.NewtonExpansion](../Assembly/NewtonExpansion.lean) · [Assembly.Part03](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/Assembly/Part03.lean) · [Assembly.Part02](../Assembly/Part02.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [PolynomialFunctions/BidegreeFiltration](BidegreeFiltration.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

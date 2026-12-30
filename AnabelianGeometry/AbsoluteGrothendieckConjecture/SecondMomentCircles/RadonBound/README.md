@@ -16,17 +16,50 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [RadonBound/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `radonProductBound_of_reduction_of_merge`
 
-~~~lean
-theorem radonProductBound_of_reduction_of_merge (hR : DistributionReductionModP p) (hM : MergeTwoCoordinatesModP p) : RadonProductBound p := by
-~~~
+In this directory, [RadonBound.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdditiveFunctionals.lean](AdditiveFunctionals.lean#L110) at line 110
+- $( \mathsf{hR} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem rad_B (hM : MergeTwoCoordinatesModP p) {ι ι' : Type} [Fintype ι] [Fintype ι']
-~~~
+- $( \mathsf{hM} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `DistributionReductionModP`, $\mathbf{N2}$ denotes `MergeTwoCoordinatesModP`, $\mathbf{N3}$ denotes `RadonProductBound`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radonProductBound_of_reduction_of_merge
+    (hR : DistributionReductionModP p)
+    (hM : MergeTwoCoordinatesModP p) :
+    RadonProductBound p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveFunctionals"]
+    m1["Main"]
+    m2["RadonLatticeBounds"]
+    m3["Axioms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RadonBound.AdditiveFunctionals](AdditiveFunctionals.lean) · [RadonBound.Main](Main.lean) · [Statements.RadonLatticeBounds](../Statements/RadonLatticeBounds.lean) · [RadonBound.Axioms](Axioms.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelSeparationConsequences.lean | 1 | [RadonBound/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

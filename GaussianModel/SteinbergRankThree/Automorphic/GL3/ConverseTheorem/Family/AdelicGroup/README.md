@@ -16,17 +16,45 @@ One exit from this directory is [Support](Support.lean), imported by [ConverseTh
 
 [AdelicGroup/Support](Support.lean) → [Family/AdelicGroup](../AdelicGroup.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Support.lean](Support.lean#L200) at line 200
+## Statement of `Uni_mul_mem_supp`
 
-~~~lean
-theorem continuous_orbitSum [IsImaginaryQuadratic k] (H) {F : G k n → ℂ} (h : CompactMod (Uni k n) F) (c : Continuous F) :
-~~~
+In this directory, [AdelicGroup.Support](Support.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Iwasawa.lean](Iwasawa.lean#L252) at line 252
+- $( h : u \in \mathsf{Uni} \thinspace k \thinspace n )$
 
-~~~lean
-theorem iwasawa_block_real [IsImaginaryQuadratic k] (e : r + s = n) (hg : g ∈ real k n) : ∃ h ∈ real k r, ∃ x, ∃ g' ∈ real k s,
-~~~
+The conclusion is
+
+$$
+u \cdot g \in \mathsf{supp} \thinspace k \thinspace n \thinspace y \leftrightarrow g \in \mathsf{supp} \thinspace k \thinspace n \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Uni_mul_mem_supp
+    (h : u ∈ Uni k n) :
+    u * g ∈ supp k n y ↔ g ∈ supp k n y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Iwasawa"]
+    m1["Support"]
+    m2["AdelicGroup"]
+    m3["Flow"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AdelicGroup.Iwasawa](Iwasawa.lean) · [AdelicGroup.Support](Support.lean) · [Family.AdelicGroup](../AdelicGroup.lean) · [Smooth.Flow](../Smooth/Flow.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdelicGroup.lean | 1 | [AdelicGroup/Support](Support.lean) → [Family/AdelicGroup](../AdelicGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

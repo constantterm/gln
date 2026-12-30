@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Corollaries/Sato
 
 [Primes/Main](Main.lean) → [SatoTate/Main](../SatoTate/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `factor_eq`
 
-~~~lean
-theorem _root_.ModelCorollaries.Statement.Corresponds.hasSharpMean {ρ : Rep Λ.group n} (h : Corresponds Λ ρ α) (flow : ∀ (u : Λ.group) (t : ℝ), u = Z.real t → ρ u = 1) :
-~~~
+In this directory, [Primes.EulerProducts](EulerProducts.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HigherDegreePrimes.lean](HigherDegreePrimes.lean#L34) at line 34
+- $( \alpha : \mathsf{Place} \thinspace E \to \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem hasSharpMean_of_formula {a d r z} (o : GaussianFoundations.Zeros.Zeta.Obeys a d r z) (le : ∀ p, ∑ v ∈ primesAbove E p, ‖b v‖ ≤ B)
-~~~
+- $( v )$
+
+The conclusion is
+
+$$
+\mathsf{factor} \thinspace v \thinspace ( \alpha \thinspace v ) = \mathsf{eulerFactor} \thinspace \alpha \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor_eq
+    (α : Place E → Multiset ℂ)
+    (v) :
+    factor v (α v) = eulerFactor α v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Primes.EulerProducts"]
+    m2["Consequences.<br/>EulerProducts"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Corollaries.Basic](../Basic.lean) · [Primes.EulerProducts](EulerProducts.lean) · [Consequences.EulerProducts](../../Foundations/SlidingFunctions/Consequences/EulerProducts.lean) · [Primes.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SatoTate | 1 | [Primes/Main](Main.lean) → [SatoTate/Main](../SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

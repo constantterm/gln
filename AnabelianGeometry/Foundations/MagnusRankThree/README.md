@@ -16,17 +16,47 @@ One exit from this directory is [AdaptedNormalWords/Main](AdaptedNormalWords/Mai
 
 [AdaptedNormalWords/Main](AdaptedNormalWords/Main.lean) → [MagnusExpansion/RankThreeSurface](../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdaptedNormalWords/Main.lean](AdaptedNormalWords/Main.lean#L8) at line 8
+## Statement of `list_eq_nil_or_exists_concat`
 
-~~~lean
-theorem adaptedNormalWords_holds : AdaptedNormalWords := by
-~~~
+In this subtree, [LinearData.LetterBracket](LinearData/LetterBracket.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalForm/Main.lean](NormalForm/Main.lean#L20) at line 20
+- $( w : \mathsf{List} \thinspace E )$
 
-~~~lean
-theorem rankThreeNormalForms_holds : RankThreeNormalForms := by
-~~~
+The conclusion is
+
+$$
+w = [ ] \lor \exists m \thinspace b , w = m + + [ b ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem list_eq_nil_or_exists_concat
+    (w : List E) :
+    w = [] ∨ ∃ m b, w = m ++ [b]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordRotation"]
+    m1["LetterBracket"]
+    m2["ThreeLetterReplacement"]
+    m3["BracketVanishing"]
+    m4["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LinearData.WordRotation](LinearData/WordRotation.lean) · [LinearData.LetterBracket](LinearData/LetterBracket.lean) · [LinearData.ThreeLetterReplacement](LinearData/ThreeLetterReplacement.lean) · [LinearData.BracketVanishing](LinearData/BracketVanishing.lean) · [LinearData.Reduction](LinearData/Reduction.lean)
 
 ## Subdirectories
 
@@ -57,5 +87,3 @@ theorem rankThreeNormalForms_holds : RankThreeNormalForms := by
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MagnusExpansion | 11 | [AdaptedLetters/Main](AdaptedLetters/Main.lean) → [MagnusExpansion/RankThreeSurface](../MagnusExpansion/RankThreeSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

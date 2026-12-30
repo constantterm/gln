@@ -16,17 +16,42 @@ One exit from this directory is [InfiniteGeometricImage/OuterAutomorphisms/Main]
 
 [OuterAutomorphisms/Main](InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → [Weights/WeightsAndLocalLaw](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InfiniteGeometricImage/OuterAutomorphisms/Main.lean](InfiniteGeometricImage/OuterAutomorphisms/Main.lean#L13) at line 13
+## Statement of `zmod_two_add_eq_zero_of_ne_zero`
 
-~~~lean
-theorem exists_actsOnSecondHomologyBy_atEveryPrime {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroupAtEveryPrime p} {k : MulAut Y.Q} (c : Continuous k) : ∃ u : ℤ_[p]ˣ, AbsoluteGrothendieck.NodalSurface…
-~~~
+In this subtree, [SenOperator.SenFinitenessTheorem](InfiniteGeometricImage/SenTheory/SenOperator/SenFinitenessTheorem.lean#L194) gives the following theorem. Section variables and instances remain in scope.
 
-From [MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean](MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean#L88) at line 88
+The conclusion is
 
-~~~lean
-theorem h1_holds_atEveryPrime : H1AtEveryPrime := by
-~~~
+$$
+\forall x \thinspace y : \mathsf{ZMod} \thinspace 2 , \neg x = 0 \to \neg y = 0 \to x + y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zmod_two_add_eq_zero_of_ne_zero :
+    ∀ x y : ZMod 2, ¬ x = 0 → ¬ y = 0 → x + y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Finiteness"]
+    m1["SenFinitenessTheorem"]
+    m2["Part05"]
+    m3["WeightsAndLocalLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SenOperator.Finiteness](InfiniteGeometricImage/SenTheory/SenOperator/Finiteness.lean) · [SenOperator.SenFinitenessTheorem](InfiniteGeometricImage/SenTheory/SenOperator/SenFinitenessTheorem.lean) · [LemmasPart01.Part05](Monodromy/LemmasPart01/Part05.lean) · [Weights.WeightsAndLocalLaw](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Subdirectories
 
@@ -78,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityLaw | 35 | [OuterAutomorphisms/Main](InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → [Weights/WeightsAndLocalLaw](../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

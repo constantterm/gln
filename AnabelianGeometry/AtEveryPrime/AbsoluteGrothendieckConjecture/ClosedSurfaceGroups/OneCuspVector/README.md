@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [ClosedSurfaceGro
 
 [OneCuspVector/Defs](Defs.lean) → [ConstantClasses/OneCuspData](../ConstantClasses/OneCuspData.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `eventually_le_r_atEveryPrime`
 
-~~~lean
-structure PDcAtEveryPrime (p : ℕ) [Fact p.Prime] (h R : ℕ) extends PBAtEveryPrime p h where
-~~~
+In this directory, [OneCuspVector.TorsionPointValues](TorsionPointValues.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderVanishing.lean](FirstOrderVanishing.lean#L87) at line 87
+- $( D : \mathsf{PBAtEveryPrime} \thinspace p \thinspace h )$
 
-~~~lean
-theorem eigensection_first_order_cusp_multiple_atEveryPrime (D : PDcAtEveryPrime p h R) {ψ : AddChar (Fin h → ℤ_[p]) D.K} (hT : Tors D.β ψ) {v : Fin R → PowerSeries D.K}
-~~~
+- $( \mathsf{r0} : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists \mathsf{n0} : \mathbb{N} , \forall n , \mathsf{n0} \le n \to \mathsf{r0} \le D . r \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eventually_le_r_atEveryPrime
+    (D : PBAtEveryPrime p h)
+    (r0 : ℝ) :
+    ∃ n0 : ℕ, ∀ n, n0 ≤ n → r0 ≤ D.r n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualCycles"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.TorsionPointValues"]
+    m2["TorsionTranslation"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.OneCuspVector.TorsionPointValues"]
+    m4["FirstOrderVanishing"]
+    m5["TorsionPointBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneCuspVector.DualCycles](DualCycles.lean) · [OneCuspVector.TorsionPointValues](TorsionPointValues.lean) · [OneCuspVector.TorsionTranslation](TorsionTranslation.lean) · [OneCuspVector.TorsionPointValues](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/TorsionPointValues.lean) · [OneCuspVector.FirstOrderVanishing](FirstOrderVanishing.lean) · [Line.TorsionPointBound](Line/TorsionPointBound.lean)
 
 ## Subdirectories
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [OneCuspVector/FirstOrderVanishing](FirstOrderVanishing.lean) → [LagrangianKernel/GramFormAndDualVectors](../../CompleteCurvesLocalTheorem/LagrangianKernel/GramFormAndDualVectors.lean) |
 | HomologyCharacter | 1 | [OneCuspVector/Defs](Defs.lean) → [NonsplitClasses/Defs](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Defs.lean) |
 | NonsplitCompleteCurves | 1 | [OneCuspVector/IntermediateStatements](IntermediateStatements.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

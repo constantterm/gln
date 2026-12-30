@@ -16,17 +16,51 @@ One exit from this directory is [Main02](Main02.lean), imported by [AbsoluteGrot
 
 [ChowForm/Main02](Main02.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L29) at line 29
+## Statement of `zc_cyclotomicCharacter_ne_zero`
 
-~~~lean
-theorem chowFormGenusZero_of_levelsExist_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDB : GenusZeroDataExistenceAtEveryPrime p) (hFM : AbelRelationFormalPart…
-~~~
+In a related module on the import path, [ChowForm.Duality](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/ChowForm/Duality.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L83) at line 83
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem abel_relation_at_point_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDB : GenusZeroDataExistenceAtEveryPrime p) (hFM : AbelRelationFormalPartAtEveryPri…
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `GaussFieldAbelConverse`, $\mathbf{N3}$ denotes `inertiaCyclotomicCharVal`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{zc} \thinspace p \thinspace ( \mathbf{N3} \thinspace p \thinspace \sigma ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zc_cyclotomicCharacter_ne_zero
+    (σ : padicInertiaSubgroup p) :
+    GaussFieldAbelConverse.zc p (inertiaCyclotomicCharVal p σ) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AbelRelationChowForm.ChowForm.Duality"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.ChowForm.Duality"]
+    m2["AtEveryPrime.AbsoluteGrothendieckConjecture.Gauss<br/>FieldsAbelConverse.TwistedCohomology.TwistedInvariants"]
+    m3["Coordinates"]
+    m4["TraceDecomposition"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.Gauss<br/>FieldsAbelConverse.TwistedCohomology.TwistedInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[ChowForm.Duality](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/ChowForm/Duality.lean) · [ChowForm.Duality](Duality.lean) · [TwistedCohomology.TwistedInvariants](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) · [ChowForm.Coordinates](Coordinates.lean) · [FormalCoordinates.TraceDecomposition](../FormalCoordinates/TraceDecomposition.lean) · [TwistedCohomology.TwistedInvariants](../../../../AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalCoordinates | 1 | [ChowForm/Duality](Duality.lean) → [FormalCoordinates/TraceDecomposition](../FormalCoordinates/TraceDecomposition.lean) |
 | Reductions.lean | 1 | [ChowForm/Main02](Main02.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
 | TowerOfLevels | 1 | [ChowForm/Coordinates](Coordinates.lean) → [AbelConverse/AbelRelation](../../TowerOfLevels/AbelConverse/AbelRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

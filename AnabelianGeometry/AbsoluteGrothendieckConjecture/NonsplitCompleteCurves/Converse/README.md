@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Converse/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `closedSurfaceExtension_converse`
 
-~~~lean
-theorem closedSurfaceExtension_converse (p : ℕ) [Fact p.Prime] : Conv_Of p := by
-~~~
+In this directory, [Converse.Main](Main.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicCharacterOnForm.lean](CyclotomicCharacterOnForm.lean#L9) at line 9
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem semilinear_acts_on_form_by_cyclotomic_character (hp : p ≠ 2) {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Conv_Of`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedSurfaceExtension_converse
+    (p : ℕ)
+    [Fact p.Prime] :
+    Conv_Of p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cyclotomic<br/>CharacterOnForm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitCompleteCurves.Converse.Main"]
+    m2["SmoothCurveNoNode.Main"]
+    m3["WeightsFromJets"]
+    m4["LocalTheorem"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitCompleteCurves.Converse.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Converse.CyclotomicCharacterOnForm](CyclotomicCharacterOnForm.lean) · [Converse.Main](Main.lean) · [SmoothCurveNoNode.Main](../../SmoothCurveNoNode/Main.lean) · [CompleteCurveRecognition.WeightsFromJets](../../CompleteCurvesLocal/CompleteCurveRecognition/WeightsFromJets.lean) · [NonsplitCompleteCurves.LocalTheorem](../LocalTheorem.lean) · [Converse.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/Converse/Main.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [Converse/Main](Main.lean) → [Converse/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/Converse/Main.lean) |
 | LocalTheorem.lean | 1 | [Converse/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

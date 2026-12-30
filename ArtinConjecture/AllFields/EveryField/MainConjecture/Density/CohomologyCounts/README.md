@@ -16,11 +16,53 @@ One exit from this directory is [Counts](Counts.lean), imported by [Density/Gene
 
 [CohomologyCounts/Counts](Counts.lean) → [Generators/DualBases](../Generators/DualBases.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Counts.lean](Counts.lean#L36) at line 36
+## Statement of `minus_le`
 
-~~~lean
-theorem minus_le (lev : D.IsLevel A.set S) (h : S.L1) (M : Mark D S) :
-~~~
+In this directory, [CohomologyCounts.Counts](Counts.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{lev} : D . \mathsf{IsLevel} \thinspace A . \mathsf{set} \thinspace S )$
+
+- $( h : S . \mathsf{L1} )$
+
+- $( M : \mathsf{Mark} \thinspace D \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace M . U + \mathsf{Fintype} . \mathsf{card} \thinspace M . V + \mathsf{Fintype} . \mathsf{card} \thinspace M . Q \le \mathsf{finrank} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace ( \mathsf{Minus} \thinspace D \thinspace S . \mathsf{set} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minus_le
+    (lev : D.IsLevel A.set S)
+    (h : S.L1)
+    (M : Mark D S) :
+    Fintype.card M.U + Fintype.card M.V + Fintype.card M.Q ≤ finrank (ZMod p) (Minus D S.set)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldsWeights<br/>LevelsLemmas"]
+    m1["Counts"]
+    m2["Defs"]
+    m3["Count"]
+    m4["DualBases"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EveryField.FieldsWeightsLevelsLemmas](../../../FieldsWeightsLevelsLemmas.lean) · [CohomologyCounts.Counts](Counts.lean) · [Density.Defs](../Defs.lean) · [GreenbergWiles.Count](../GreenbergWiles/Count.lean) · [Generators.DualBases](../Generators/DualBases.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generators | 1 | [CohomologyCounts/Counts](Counts.lean) → [Generators/DualBases](../Generators/DualBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [TowerBound](TowerBound.lean), imported by [AllD
 
 [TripleExponential/TowerBound](TowerBound.lean) → [TwoParameters/TowerBound](../AllDegrees/TwoParameters/TowerBound.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TowerBound.lean](TowerBound.lean#L112) at line 112
+## Statement of `scaleOrder_le`
 
-~~~lean
-theorem towerBound : Three.TowerBound := by
-~~~
+In this directory, [TripleExponential.TowerBound](TowerBound.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $\lbrace j \thinspace a : \mathbb{N} \rbrace$
 
-~~~lean
-theorem natAt_three (hS : SpanWith gridBound) (hC : CertificateWith Cert.s0 Cert.mOf certificateDegree) (hL : PolyLifts)
-~~~
+- $( \mathsf{ha} : a \le 2^{j} )$
+
+The conclusion is
+
+$$
+200 \cdot \mathsf{LiftsP} . \mathsf{scaleOrder} \thinspace a \le 2^{( j \cdot 3 + 32 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaleOrder_le
+    {j a : ℕ}
+    (ha : a ≤ 2 ^ j) :
+    200 * LiftsP.scaleOrder a ≤ 2 ^ (j * 3 + 32)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["TripleExponential.<br/>TowerBound"]
+    m2["SizeBound"]
+    m3["TwoParameters.TowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TripleExponential.Main](Main.lean) · [TripleExponential.TowerBound](TowerBound.lean) · [TowerBound.SizeBound](../TowerBound/SizeBound.lean) · [TwoParameters.TowerBound](../AllDegrees/TwoParameters/TowerBound.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 1 | [TripleExponential/TowerBound](TowerBound.lean) → [TwoParameters/TowerBound](../AllDegrees/TwoParameters/TowerBound.lean) |
 | GridTemplates | 1 | [TripleExponential/Main](Main.lean) → [GridTemplates/SizeBounds](../GridTemplates/SizeBounds.lean) |
 | SharpBound | 1 | [TripleExponential/Main](Main.lean) → [SharpBound/Main](../SharpBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

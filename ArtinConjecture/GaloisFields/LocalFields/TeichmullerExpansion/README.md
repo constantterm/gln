@@ -16,17 +16,50 @@ One exit from this directory is [UniformizerPowers](UniformizerPowers.lean), imp
 
 [TeichmullerExpansion/UniformizerPowers](UniformizerPowers.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformizerPowers.lean](UniformizerPowers.lean#L9) at line 9
+## Statement of `exists_e`
 
-~~~lean
-theorem ArtinGalois.IntegralGeneratorsFiniteness.coefficientExtensionFiniteSpan_holds : ArtinGalois.IntegralGeneratorsFiniteness.CoefficientExtensionFiniteSpan := by
-~~~
+In this directory, [TeichmullerExpansion.Expansion](Expansion.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L18) at line 18
+- $( h : \mathsf{Good} \thinspace R \thinspace \pi )$
 
-~~~lean
-theorem expand (h : Good R π) (hT : ∀ t, IsTeichmuellerElement B.p t → t ∈ R) (e : ℕ) {u : ℂ_[B.p]} (hu : u ∈ R)
-~~~
+- $( \mathsf{hpR} : ( B . p : \mathbb{C} \mathbf{N1} [ B . p ] ) \in R )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists e : \mathbb{N} , \exists u \in R , \pi^{e} = B . p \cdot u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_e
+    (h : Good R π)
+    (hpR : (B.p : ℂ_[B.p]) ∈ R) :
+    ∃ e : ℕ, ∃ u ∈ R, π ^ e = B.p * u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["Expansion"]
+    m2["MaximalUnramified<br/>Completion"]
+    m3["Convergence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaCocycles.Family](../../../SolubleLayers/ZetaCocycles/Family.lean) · [TeichmullerExpansion.Expansion](Expansion.lean) · [CoefficientRings.MaximalUnramifiedCompletion](../CoefficientRings/MaximalUnramifiedCompletion.lean) · [TeichmullerExpansion.Convergence](Convergence.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TeichmullerExpansion/UniformizerPowers](UniformizerPowers.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

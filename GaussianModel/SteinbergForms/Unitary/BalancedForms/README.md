@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Unitary/Building
 
 [BalancedForms/Defs](Defs.lean) → [Building/Hecke](../Building/Hecke.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `exists_turns`
 
-~~~lean
-structure IsHecke (q : ℕ) (e : Fin (m + 1) → Module.End ℝ E) : Prop where
-~~~
+In this directory, [BalancedForms.Staircases](Staircases.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+- $( h : ( i : \mathsf{ZMod} \thinspace n ) = j )$
 
-~~~lean
-theorem IsHecke.acyclic (h : IsHecke q e) (cl : IsClifford c d) (ec : ∀ k l, Commute (e k) (c l)) (ed : ∀ k l, Commute (e k) (d l)) (pos : 0 < p) (le : p ≤ m) :
-~~~
+The conclusion is
+
+$$
+\exists a : \mathbb{Z} , i = j + a \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_turns
+    (h : (i : ZMod n) = j) :
+    ∃ a : ℤ, i = j + a * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Staircases"]
+    m1["PeriodicChains"]
+    m2["FlatSections"]
+    m3["PeriodicFunctions"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[BalancedForms.Staircases](Staircases.lean) · [BalancedForms.PeriodicChains](PeriodicChains.lean) · [BalancedForms.FlatSections](FlatSections.lean) · [BalancedForms.PeriodicFunctions](PeriodicFunctions.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cech.lean | 1 | [BalancedForms/Defs](Defs.lean) → [Unitary/Cech](../Cech.lean) |
 | CliffordGarlandKoszulDlog.lean | 1 | [BalancedForms/Main](Main.lean) → [Unitary/CliffordGarlandKoszulDlog](../CliffordGarlandKoszulDlog.lean) |
 | Defs.lean | 1 | [BalancedForms/Defs](Defs.lean) → [Unitary/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

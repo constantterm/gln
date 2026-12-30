@@ -16,17 +16,50 @@ One exit from this directory is [ExistenceUniqueness](ExistenceUniqueness.lean),
 
 [SmallTransports/ExistenceUniqueness](ExistenceUniqueness.lean) → [PeriodBound/SmallDiscsOfSiegelSpace](../SmallDiscsOfSiegelSpace.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExistenceUniqueness.lean](ExistenceUniqueness.lean#L52) at line 52
+## Statement of `exists_apply_eq`
 
-~~~lean
-theorem transcendentalPointsExist_of : TranscendentalPointsExist ι := by
-~~~
+In this directory, [SmallTransports.Summation](Summation.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Summation.lean](Summation.lean#L196) at line 196
+- $( \mathsf{hS} : \mathsf{LevelRing} . \mathsf{Std} \thinspace \Phi \thinspace Z \thinspace 0 )$
 
-~~~lean
-theorem exists_isSummation {V} (hV : V ∈ nearby ι Φ w) : ∃ ε₀ > (0 : ℝ), ∀ ε ≤ ε₀,
-~~~
+- $( h : \Omega . \mathsf{IsSymm} )$
+
+The conclusion is
+
+$$
+\exists s , Z \thinspace s = \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_eq
+    (hS : LevelRing.Std Φ Z 0)
+    (h : Ω.IsSymm) :
+    ∃ s, Z s = Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeatEquation"]
+    m1["Summation"]
+    m2["PeriodMap"]
+    m3["TorsionLabels"]
+    m4["ExistenceUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallTransports.HeatEquation](HeatEquation.lean) · [SmallTransports.Summation](Summation.lean) · [SmallTransports.PeriodMap](PeriodMap.lean) · [SmallTransports.TorsionLabels](TorsionLabels.lean) · [SmallTransports.ExistenceUniqueness](ExistenceUniqueness.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscsOfSiegelSpace.lean | 1 | [SmallTransports/ExistenceUniqueness](ExistenceUniqueness.lean) → [PeriodBound/SmallDiscsOfSiegelSpace](../SmallDiscsOfSiegelSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

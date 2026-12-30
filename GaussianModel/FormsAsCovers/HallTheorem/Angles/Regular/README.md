@@ -16,17 +16,55 @@ One exit from this directory is [ConeCentralCharge](ConeCentralCharge.lean), imp
 
 [Regular/ConeCentralCharge](ConeCentralCharge.lean) → [OrdinaryConstructions/ImaginarySteps](../OrdinaryConstructions/ImaginarySteps.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConeCentralCharge.lean](ConeCentralCharge.lean#L75) at line 75
+## Statement of `exists_narrow`
 
-~~~lean
-theorem exists_step (c : IsCompact Z) (adm : ∀ z ∈ Z, Admissible z) (n : Narrow r K η) (K0 : 0 < K) (g0 : 0 < g) (G0 : 0 < G) :
-~~~
+In this directory, [Regular.FractionalTwist](FractionalTwist.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialRootPath.lean](PolynomialRootPath.lean#L62) at line 62
+- $( r \thinspace K )$
 
-~~~lean
-theorem exists_roots (r : ℕ) : ∃ (R : Roots) (J : ℕ), r ≤ J ∧ (∀ t v, (charge r (R.poly J t) v).re = (charge r (R.poly J 0) v).re) ∧
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{Narrow} \thinspace r \thinspace K \thinspace a \land a \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_narrow
+    (r K)
+    {ε : ℝ}
+    (pos : 0 < ε) :
+    ∃ a, Narrow r K a ∧ a < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertPolynomialJets"]
+    m1["FractionalTwist"]
+    m2["HalfPlaneCentralCharge"]
+    m3["ConeCentralCharge"]
+    m4["KoszulComplex"]
+    m5["RankExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Regular.HilbertPolynomialJets](HilbertPolynomialJets.lean) · [Regular.FractionalTwist](FractionalTwist.lean) · [Regular.HalfPlaneCentralCharge](HalfPlaneCentralCharge.lean) · [Regular.ConeCentralCharge](ConeCentralCharge.lean) · [Regular.KoszulComplex](KoszulComplex.lean) · [OrdinaryConstructions.RankExtension](../OrdinaryConstructions/RankExtension.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Regular/WongNarrowSections](WongNarrowSections.lean) → [Spans/WongExtensions](../../../MainTheorem/Products/Spans/WongExtensions.lean) |
 | GenericFibre | 1 | [Regular/HilbertComplexes](HilbertComplexes.lean) → [RationalHeart/PolynomialConditionTwists](../../../GenericFibre/RationalHeart/PolynomialConditionTwists.lean) |
 | Varieties | 1 | [Regular/StandardCondition](StandardCondition.lean) → [Rounding/ToricRootRing](../../../../Varieties/Rounding/ToricRootRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

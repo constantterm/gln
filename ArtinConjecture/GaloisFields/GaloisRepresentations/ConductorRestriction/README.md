@@ -16,17 +16,47 @@ One exit from this directory is [CharacterLowerBound](CharacterLowerBound.lean),
 
 [ConductorRestriction/CharacterLowerBound](CharacterLowerBound.lean) → [CharacterExtension/Conductor](../../LocalFields/CharacterExtension/Conductor.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterLowerBound.lean](CharacterLowerBound.lean#L34) at line 34
+## Statement of `ent_ne`
 
-~~~lean
-theorem succ_le_aW_of_character_ne_one {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsDa…
-~~~
+In this directory, [ConductorRestriction.LowerBound](LowerBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L33) at line 33
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.InertialTypeConductor.condResLow_holds : ArtinGalois.InertialTypeConductor.CondResLow := by
-~~~
+The conclusion is
+
+$$
+X . \mathsf{val} \thinspace 0 \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ent_ne
+    (X : GL (Fin 1) ℂ) :
+    X.val 0 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterLowerBound"]
+    m1["LowerBound"]
+    m2["FiniteExtension"]
+    m3["WeilDeligneTwists"]
+    m4["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConductorRestriction.CharacterLowerBound](CharacterLowerBound.lean) · [ConductorRestriction.LowerBound](LowerBound.lean) · [ConductorRestriction.FiniteExtension](FiniteExtension.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 2 | [ConductorRestriction/LowerBound](LowerBound.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | LocalFields | 1 | [ConductorRestriction/CharacterLowerBound](CharacterLowerBound.lean) → [CharacterExtension/Conductor](../../LocalFields/CharacterExtension/Conductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

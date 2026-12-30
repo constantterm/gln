@@ -16,17 +16,56 @@ One exit from this directory is [Classes](Classes.lean), imported by [SteinbergR
 
 [BaseChange/Classes](Classes.lean) → [Picard/BaseChange](../BaseChange.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Classes.lean](Classes.lean#L78) at line 78
+## Statement of `Frame.IsLim.isCopy`
 
-~~~lean
-theorem exists_base {B : Base G} (C : B.Over) (f : B.v.toGround.Hom S.full.ground) (b : S.bound = B.S.bound) (j : SitedFieldEmbedding Ω E) (l : SitedFieldEmbedding C.k E)
-~~~
+In this directory, [BaseChange.Limits](Limits.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limits.lean](Limits.lean#L31) at line 31
+- $( h : \mathsf{IsLim} \thinspace t \thinspace T \thinspace U )$
 
-~~~lean
-theorem Surface.Ground.exists_limit_hom {S : Surface Ω G P} {F : S.Ground} {R : Surface K G Q} (L : Surface (FieldUltrapower 𝒰 K) G (I → Q)) {τ : I → Scaling G}
-~~~
+- $( h^{\prime} : \mathsf{IsLim} \thinspace t \thinspace T^{\prime} \thinspace U^{\prime} )$
+
+- $( c : \forall i , ( T \thinspace i ) . \mathsf{IsCopy} \thinspace ( T^{\prime} \thinspace i ) )$
+
+- $( w : U^{\prime} . \mathsf{width} = U . \mathsf{width} )$
+
+The conclusion is
+
+$$
+U . \mathsf{IsCopy} \thinspace U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Frame.IsLim.isCopy
+    (h : IsLim t T U)
+    (h' : IsLim t T' U')
+    (c : ∀ i, (T i).IsCopy (T' i))
+    (w : U'.width = U.width) :
+    U.IsCopy U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundFieldEmbeddings"]
+    m1["Limits"]
+    m2["Ultraproduct"]
+    m3["Rescaling"]
+    m4["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Extension.GroundFieldEmbeddings](../../Surface/Extension/GroundFieldEmbeddings.lean) · [BaseChange.Limits](Limits.lean) · [Surface.Ultraproduct](../../Surface/Ultraproduct.lean) · [Surface.Rescaling](../../Surface/Rescaling.lean) · [Picard.BaseChange](../BaseChange.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BaseChange.lean | 2 | [BaseChange/Classes](Classes.lean) → [Picard/BaseChange](../BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

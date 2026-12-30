@@ -16,17 +16,56 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [GeneralL
 
 [Stages/Assembly](Assembly.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L28) at line 28
+## Statement of `lo0`
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.EigenformClassNonempty → LocalZetaFunction.St_gs1 → LocalZetaFunction.EigenvaluesScalarOnClass → LocalZetaFunction.SeriesQu…
-~~~
+In this directory, [Stages.CommutingElements](CommutingElements.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InitialStage.lean](InitialStage.lean#L17) at line 17
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.St_ball → LocalZetaFunction.St_chr → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheor…
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( h : 0 + n = n )$
+
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{lo} \thinspace h \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo0
+    {R : Type}
+    [CommRing R]
+    (h : 0 + n = n)
+    (x : GL (Fin n) R) :
+    lo h x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FactorLevel"]
+    m1["CommutingElements"]
+    m2["RestrictionType"]
+    m3["InitialStage"]
+    m4["RightTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerFactorization.FactorLevel](../EulerFactorization/FactorLevel.lean) · [Stages.CommutingElements](CommutingElements.lean) · [InductiveStep.RestrictionType](../InductiveStep/RestrictionType.lean) · [Stages.InitialStage](InitialStage.lean) · [LocalSeries.RightTranslation](../LocalSeries/RightTranslation.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InductiveStep | 1 | [Stages/VanishingCaseRamified](VanishingCaseRamified.lean) → [InductiveStep/RamifiedRowIdentity](../InductiveStep/RamifiedRowIdentity.lean) |
 | LimitFunction | 1 | [Stages/VanishingCaseRamified](VanishingCaseRamified.lean) → [LimitFunction/RamifiedLevel](../LimitFunction/RamifiedLevel.lean) |
 | LocalSeries | 1 | [Stages/CommutingElements](CommutingElements.lean) → [LocalSeries/RightTranslation](../LocalSeries/RightTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

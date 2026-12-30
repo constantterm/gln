@@ -16,17 +16,51 @@ One exit from this directory is [UniformTails](UniformTails.lean), imported by [
 
 [FiltrationUltralimit/UniformTails](UniformTails.lean) → [Cones/TightFamilies](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Cones/TightFamilies.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformTails.lean](UniformTails.lean#L110) at line 110
+## Statement of `limStep_le_clsStep`
 
-~~~lean
-theorem box (hx : HasUniformSquareTails 𝒰 x) (hy : HasUniformSquareTails 𝒰 y) : HasUniformSquareTails 𝒰 fun i => x i ⊞₂ y i := by
-~~~
+In this directory, [FiltrationUltralimit.LawConvergence](LawConvergence.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operations.lean](Operations.lean#L164) at line 164
+- $( x : \forall i , \mathsf{Fil} \thinspace ( L \thinspace i ) )$
 
-~~~lean
-theorem of_map {L₀ : Type*} [RkLat L₀] (f : ∀ i, L₀ →o L i) (hv : ∀ i a, val (f i a) = val a)
-~~~
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
+
+- $( h : b \lt a )$
+
+The conclusion is
+
+$$
+\mathsf{limStep} \thinspace U \thinspace x \thinspace a \le \mathsf{clsStep} \thinspace U \thinspace x \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limStep_le_clsStep
+    (x : ∀ i, Fil (L i))
+    {a b : ℝ}
+    (h : b < a) :
+    limStep U x a ≤ clsStep U x b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformTails"]
+    m1["LawConvergence"]
+    m2["FiltrationOfLaw"]
+    m3["Operations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FiltrationUltralimit.UniformTails](UniformTails.lean) · [FiltrationUltralimit.LawConvergence](LawConvergence.lean) · [FiltrationUltralimit.FiltrationOfLaw](FiltrationOfLaw.lean) · [FiltrationUltralimit.Operations](Operations.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTheory | 2 | [FiltrationUltralimit/UniformTails](UniformTails.lean) → [Bands/UltrapowerLimits](../../JetTheory/Bands/UltrapowerLimits.lean) |
 | AbelianVarieties | 1 | [FiltrationUltralimit/UniformTails](UniformTails.lean) → [Cones/TightFamilies](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Cones/TightFamilies.lean) |
 | FiltrationUltralimit.lean | 1 | [FiltrationUltralimit/Operations](Operations.lean) → [HadamardValuedLattices/FiltrationUltralimit](../FiltrationUltralimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [LatticeOnFrame](LatticeOnFrame.lean), imported 
 
 [SpectralParts/LatticeOnFrame](LatticeOnFrame.lean) → [CycleModels/LatticeTensorProducts](../../../../Arakelov/Currents/CycleModels/LatticeTensorProducts.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeOnFrame.lean](LatticeOnFrame.lean#L69) at line 69
+## Statement of `mem_ball`
 
-~~~lean
-theorem Converges.apart {e : ℕ → E} (h : Converges e X) (o : 0 ≤ v X) (p : ∀ j, 0 ≤ v (e j)) (d : Pairwise (Disjoint on C))
-~~~
+In this directory, [SpectralParts.LatticeSummands](LatticeSummands.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L238) at line 238
+The conclusion is
 
-~~~lean
-theorem IsCopies.tendsto_lam [VComplete E] (H : IsCopies c) (Q : IsCopies (quot e c)) (X : filled c = img e) (Y : filled (c ∘ .succ) = img e) :
-~~~
+$$
+x \in \mathsf{ball} \thinspace E \thinspace s \leftrightarrow ( - s : \mathbb{R} ) \le v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball :
+    x ∈ ball E s ↔ (-s : ℝ) ≤ v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["LatticeSummands"]
+    m2["Rings.Main"]
+    m3["ValuedField.Main"]
+    m4["Graphs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Length.Theorems](../../../Length/Theorems.lean) · [SpectralParts.LatticeSummands](LatticeSummands.lean) · [Rings.Main](../../../Rings/Main.lean) · [ValuedField.Main](../../../ValuedField/Main.lean) · [SpectralParts.Graphs](Graphs.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Arakelov | 1 | [SpectralParts/LatticeOnFrame](LatticeOnFrame.lean) → [CycleModels/LatticeTensorProducts](../../../../Arakelov/Currents/CycleModels/LatticeTensorProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

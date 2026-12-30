@@ -16,17 +16,50 @@ One exit from this directory is [ChainDuality](ChainDuality.lean), imported by [
 
 [Duality/ChainDuality](ChainDuality.lean) → [BlockStep/DualEnd](../DualEnd.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChainDuality.lean](ChainDuality.lean#L135) at line 135
+## Statement of `has`
 
-~~~lean
-theorem exists_tot (π) : ∃ F : ∀ {A A'}, Pair N X S A A' →
-~~~
+In this directory, [Duality.ChainDuality](ChainDuality.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualCharts.lean](DualCharts.lean#L28) at line 28
+- $( v )$
 
-~~~lean
-theorem exists_datum {R : ℕ → Type} [∀ j, CommRing (R j)] {y : Datum (n + 1) (StageRingProduct R) S} (ok : y.Ok) (nb : y.Numbered) :
-~~~
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+B^{\prime} . \mathsf{Has} \thinspace v \thinspace i \leftrightarrow B . \mathsf{Has} \thinspace v \thinspace i . \mathsf{rev}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem has
+    (v)
+    (i : Fin N) :
+    B'.Has v i ↔ B.Has v i.rev
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModuleDual"]
+    m1["ChainDuality"]
+    m2["TotalComplex"]
+    m3["FaceMap"]
+    m4["DualEnd"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.InducedModuleDual](InducedModuleDual.lean) · [Duality.ChainDuality](ChainDuality.lean) · [PatchedComplexes.TotalComplex](../../PatchedComplexes/TotalComplex.lean) · [Duality.FaceMap](../../Operators/Duality/FaceMap.lean) · [BlockStep.DualEnd](../DualEnd.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DualEnd.lean | 3 | [Duality/ChainDuality](ChainDuality.lean) → [BlockStep/DualEnd](../DualEnd.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

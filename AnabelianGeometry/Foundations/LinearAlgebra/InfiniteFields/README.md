@@ -16,11 +16,44 @@ One exit from this directory is [AvoidingProperSubspaces](AvoidingProperSubspace
 
 [InfiniteFields/AvoidingProperSubspaces](AvoidingProperSubspaces.lean) → [LinearSystems/GeneralReducedMember](../../Curves/LinearSystems/GeneralReducedMember.lean) → … 26 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AvoidingProperSubspaces.lean](AvoidingProperSubspaces.lean#L66) at line 66
+## Statement of `subspace_not_finite_union_holds`
 
-~~~lean
-theorem finite_zeros_on_line_holds : FiniteZerosOnLine := by
-~~~
+In this directory, [InfiniteFields.AvoidingProperSubspaces](AvoidingProperSubspaces.lean#L40) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `SubspaceNotFiniteUnion`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subspace_not_finite_union_holds :
+    SubspaceNotFiniteUnion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralReduced<br/>MemberStatements"]
+    m1["AvoidingProperSubspaces"]
+    m2["GeneralReducedMember"]
+    m3["CoprimeSection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LinearSystems.GeneralReducedMemberStatements](../../Curves/LinearSystems/GeneralReducedMemberStatements.lean) · [InfiniteFields.AvoidingProperSubspaces](AvoidingProperSubspaces.lean) · [LinearSystems.GeneralReducedMember](../../Curves/LinearSystems/GeneralReducedMember.lean) · [LinearSystems.CoprimeSection](../../Curves/LinearSystems/CoprimeSection.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [InfiniteFields/AvoidingProperSubspaces](AvoidingProperSubspaces.lean) → [LinearSystems/GeneralReducedMember](../../Curves/LinearSystems/GeneralReducedMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

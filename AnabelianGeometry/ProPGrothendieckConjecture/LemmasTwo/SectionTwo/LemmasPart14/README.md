@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part21/Main/
 
 [LemmasPart14/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L187) at line 187
+## Statement of `mem_degreePBranchedCover_iff`
 
-~~~lean
-theorem metabelianQuotients_holds₃ : MotivesForAllParts := metabelianQuotients_of₂
-~~~
+In this directory, [LemmasPart14.Part03](Part03.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L15) at line 15
+- $\lbrace y : V \rbrace$
 
-~~~lean
-theorem localGroupNonscalarOnTripod_of (k0 : K0) : LocalGroupNonscalarOnTripod := by
-~~~
+Here $\mathbf{N1}$ denotes `degreePBranchedCover`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} \thinspace T \leftrightarrow \mathsf{toZModPow} \thinspace 1 \thinspace ( \mathsf{nmL} \thinspace T \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_degreePBranchedCover_iff
+    {y : V} :
+    y ∈ degreePBranchedCover T ↔ toZModPow 1 (nmL T y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["Part03"]
+    m2["LemmasPart13.Part05"]
+    m3["LemmasPart14.Part05"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbsoluteGenusZero.Assembly](../../../AbsoluteGenusZero/Assembly.lean) · [LemmasPart14.Part03](Part03.lean) · [LemmasPart13.Part05](../LemmasPart13/Part05.lean) · [LemmasPart14.Part05](Part05.lean) · [LemmasPart14.Part04](Part04.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Part21 | 3 | [LemmasPart14/Part01](Part01.lean) → [Main/Part03](../../Part21/Main/Part03.lean) |
 | Part20 | 1 | [LemmasPart14/Part01](Part01.lean) → [Lemmas/Part04](../../Part20/Part03/Lemmas/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

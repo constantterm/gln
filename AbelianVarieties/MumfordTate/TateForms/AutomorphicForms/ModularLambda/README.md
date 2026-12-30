@@ -16,17 +16,45 @@ One exit from this directory is [ThetaExpansion](ThetaExpansion.lean), imported 
 
 [ModularLambda/ThetaExpansion](ThetaExpansion.lean) → [LegendreTheta/ThetaFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ThetaFunctions.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaExpansion.lean](ThetaExpansion.lean#L303) at line 303
+## Statement of `thetaTwo_add_one`
 
-~~~lean
-theorem lam_q : (∃ a : ℤ⟦X⟧, constantCoeff a = 1 ∧ HasQExpansion₂ 1 (fun τ => lam τ / (16 * exp (π * I * τ))) (zs a)) ∧
-~~~
+In this directory, [ModularLambda.ThetaExpansion](ThetaExpansion.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L226) at line 226
+- $( \tau : \mathbb{C} )$
 
-~~~lean
-theorem van (k : ℕ) (F : ℂ → ℂ) (hF : DifferentiableOn ℂ F LambdaComplexDomain) (hT : ∀ τ ∈ LambdaComplexDomain, F (τ + 1) = F τ)
-~~~
+The conclusion is
+
+$$
+\mathsf{th2} \thinspace ( \tau + 1 ) = \mathsf{cexp} \thinspace ( \pi \cdot I / 4 ) \cdot \mathsf{th2} \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma thetaTwo_add_one
+    (τ : ℂ) :
+    th2 (τ + 1) = cexp (π * I / 4) * th2 τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ThetaExpansion"]
+    m2["ThetaFunctions"]
+    m3["SigmaFromTheta"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ModularLambda.Basic](Basic.lean) · [ModularLambda.ThetaExpansion](ThetaExpansion.lean) · [LegendreTheta.ThetaFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ThetaFunctions.lean) · [LegendreTheta.SigmaFromTheta](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/SigmaFromTheta.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [ModularLambda/ThetaExpansion](ThetaExpansion.lean) → [LegendreTheta/ThetaFunctions](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreTheta/ThetaFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

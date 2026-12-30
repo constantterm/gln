@@ -16,17 +16,52 @@ One exit from this directory is [Part03](Part03.lean), imported by [AffineAction
 
 [Steps/Part03](Part03.lean) → [JordanBlocks/InnerCriterion](../../AffineAction/JordanBlocks/InnerCriterion.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L43) at line 43
+## Statement of `gL_surjective`
 
-~~~lean
-theorem cg_holds : CompactAutomorphismGroups := by
-~~~
+In this directory, [Steps.Part05](Part05.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part09.lean](Part09.lean#L67) at line 67
+- $( c : k )$
 
-~~~lean
-theorem nu_of (_ : VirtuallySolubleAction.LogarithmsOnPolynomialFunctions) (cg : CompactAutomorphismGroups) : UnipotentLogsNilpotent := by
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{gL} \thinspace \alpha \thinspace \beta \thinspace A \thinspace c \thinspace y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gL_surjective
+    (c : k)
+    (z) :
+    ∃ y, gL α β A c y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part05"]
+    m2["WeightParts"]
+    m3["InfiniteGeometric<br/>Image.Main"]
+    m4["Part01"]
+    m5["Planes.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Steps.Part05](Part05.lean) · [LogarithmWeights.WeightParts](../WeightParts.lean) · [InfiniteGeometricImage.Main](../../Main.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [Planes.Main](../../WeightsOfLogarithms/Planes/Main.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightsOfLogarithms | 4 | [Steps/Part03](Part03.lean) → [GenericPoint/Main](../../WeightsOfLogarithms/GenericPoint/Main.lean) |
 | Main.lean | 2 | [Steps/Part05](Part05.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | Derivations.lean | 1 | [Steps/Part08](Part08.lean) → [LogarithmWeights/Derivations](../Derivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

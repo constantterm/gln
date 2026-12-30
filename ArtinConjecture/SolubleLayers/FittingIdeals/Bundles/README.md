@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaloisRepresenta
 
 [Bundles/Defs](Defs.lean) → [Selmer/StalkDefs](../../LinearMethod/GaloisRepresentations/Selmer/StalkDefs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L61) at line 61
+## Statement of `mem_fn`
 
-~~~lean
-theorem Mem.push {W : Bundle u P G} {N Q} {M M' : Type} [AddCommGroup M] [Module R M] [AddCommGroup M']
-~~~
+In this directory, [Bundles.Basic](Basic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L29) at line 29
+- $[ \mathsf{Module} \thinspace S \thinspace M ]$
 
-~~~lean
-theorem enlargeOn (o) (hL : L.HasBottom X.n B) (hs : L.Splits Q') (hQ : Q ⊆ Q')
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{fn} \thinspace S \thinspace N \thinspace Q \thinspace M \leftrightarrow \mathsf{IsFn} \thinspace N \thinspace Q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fn
+    [Module S M] :
+    v ∈ fn S N Q M ↔ IsFn N Q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Splitting"]
+    m3["StalkDefs"]
+    m4["Enlargement"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bundles.Defs](Defs.lean) · [Bundles.Basic](Basic.lean) · [Bundles.Splitting](Splitting.lean) · [Selmer.StalkDefs](../../LinearMethod/GaloisRepresentations/Selmer/StalkDefs.lean) · [Bundles.Enlargement](Enlargement.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cube | 1 | [Bundles/Defs](Defs.lean) → [Cube/Main](../Cube/Main.lean) |
 | Layers | 1 | [Bundles/Enlargement](Enlargement.lean) → [Layers/Chart](../Layers/Chart.lean) |
 | LinearMethod | 1 | [Bundles/Defs](Defs.lean) → [Selmer/StalkDefs](../../LinearMethod/GaloisRepresentations/Selmer/StalkDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [InducedMapFunctional](InducedMapFunctional.lean
 
 [Intertwining/InducedMapFunctional](InducedMapFunctional.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedMapFunctional.lean](InducedMapFunctional.lean#L25) at line 25
+## Statement of `gF`
 
-~~~lean
-theorem main : InducedSpaceStability → St_k2 → SmoothNormPolynomialGrowth → ArchimedeanWhittaker.St_lam → ArchimedeanWhittaker.WhittakerFunctionalUniqueness₄ → BorelFunctionalIntertwiningMap → JacquetFu…
-~~~
+In this directory, [Intertwining.FunctionalNonzero](FunctionalNonzero.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedMapSmooth.lean](InducedMapSmooth.lean#L68) at line 68
+- $( f : \mathsf{Fin} \thinspace n \to \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : LieDerivativeRules → InducedSpaceStability → SmoothNormPolynomialGrowth → FirstOrderTaylorSmoothNorm → SmoothOfTaylorClosedFamily → BorelFunctionalIntertwiningMap := by
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+( \mathsf{List} . \mathsf{ofFn} \thinspace f ) . \mathsf{getD} \thinspace i . \mathsf{val} \thinspace 0 = f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gF
+    (f : Fin n → CharacterEntry)
+    (i : Fin n) :
+    (List.ofFn f).getD i.val 0 = f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["FunctionalNonzero"]
+    m2["ColumnDecomposition"]
+    m3["SwapFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntertwiningConstant.Cancellation](../IntertwiningConstant/Cancellation.lean) · [Intertwining.FunctionalNonzero](FunctionalNonzero.lean) · [UnipotentCoordinates.ColumnDecomposition](../UnipotentCoordinates/ColumnDecomposition.lean) · [Intertwining.SwapFormula](SwapFormula.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 8 | [Intertwining/InducedMapFunctional](InducedMapFunctional.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Intertwiners | 3 | [Intertwining/AnnulusIntegral](AnnulusIntegral.lean) → [Intertwiners/Existence](../Intertwiners/Existence.lean) |
 | TateIntegrals | 1 | [Intertwining/FibreIntegralBound](FibreIntegralBound.lean) → [TateIntegrals/FourierTransformHolomorphic](../TateIntegrals/FourierTransformHolomorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

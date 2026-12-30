@@ -16,17 +16,50 @@ One exit from this directory is [Surface](Surface.lean), imported by [Continuati
 
 [Flag/Surface](Surface.lean) → [InitialPoints/CompletedLocalRing](../InitialPoints/CompletedLocalRing.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Surface.lean](Surface.lean#L291) at line 291
+## Statement of `ideal_le`
 
-~~~lean
-theorem Wild.modW [IsLocalRing B] [IsLocalRing Λ] {s : B →+* B} {y : Fin h → B} {I : Ideal B}
-~~~
+In this directory, [Flag.Parameters](Parameters.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parameters.lean](Parameters.lean#L161) at line 161
+- $\lbrace \tau : \iota \to A \rbrace$
 
-~~~lean
-theorem three {p r ω : A} (h : IsCoord ![p, r, ω]) : Three p r ω := by
-~~~
+- $\lbrace K : \mathsf{Ideal} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ideal} \thinspace \tau \le K \leftrightarrow \forall i , \tau \thinspace i \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le
+    {τ : ι → A}
+    {K : Ideal A} :
+    ideal τ ≤ K ↔ ∀ i, τ i ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regularity"]
+    m1["Parameters"]
+    m2["NormalForm"]
+    m3["SmallResolution"]
+    m4["Hull"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Continuation.Regularity](../Regularity.lean) · [Flag.Parameters](Parameters.lean) · [Flag.NormalForm](NormalForm.lean) · [Flag.SmallResolution](SmallResolution.lean) · [Collisions.Hull](../Collisions/Hull.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Collisions | 1 | [Flag/Parameters](Parameters.lean) → [Collisions/Hull](../Collisions/Hull.lean) |
 | InitialPoints | 1 | [Flag/Surface](Surface.lean) → [InitialPoints/CompletedLocalRing](../InitialPoints/CompletedLocalRing.lean) |
 | Sheet | 1 | [Flag/Parameters](Parameters.lean) → [Sheet/Algebra](../Sheet/Algebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

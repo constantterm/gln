@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProjectorExtension/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `ex_ne`
 
-~~~lean
-theorem ex_ext : Ext_Cut p := by
-~~~
+In this directory, [ProjectorExtension.Factorization](Factorization.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormOnKernel.lean](FormOnKernel.lean#L104) at line 104
+- $( A : \mathsf{Act} \thinspace L \thinspace V )$
 
-~~~lean
-theorem relation_mem_chainSpan_of_ab_eq_zero (A : Act L V) (hNab : ∀ y ∈ N, L.ab y = 0) : L.rel ∈ L.ChainSpan N := by
-~~~
+- $( \mathsf{hh} : 1 \le L . h )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{TT} \thinspace L , A . \mathsf{dT} \thinspace t \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_ne
+    (A : Act L V)
+    (hh : 1 ≤ L.h) :
+    ∃ t : TT L, A.dT t ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulRelations"]
+    m1["Factorization"]
+    m2["GroupElements"]
+    m3["FloorActionStatements"]
+    m4["Main"]
+    m5["ChainsModPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectorExtension.KoszulRelations](KoszulRelations.lean) · [ProjectorExtension.Factorization](Factorization.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [SurfaceQuotient.FloorActionStatements](../FloorActionStatements.lean) · [ProjectorExtension.Main](Main.lean) · [ProjectorExtension.ChainsModPrime](ChainsModPrime.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LevelRaising | 1 | [ProjectorExtension/FormOnKernel](FormOnKernel.lean) → [LevelRaising/FormComparison](../LevelRaising/FormComparison.lean) |
 | Main.lean | 1 | [ProjectorExtension/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

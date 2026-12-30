@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [MonodromyGroup/F
 
 [Frobenius/Main](Main.lean) → [FrobeniusSubgroup/Main](../FrobeniusSubgroup/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `IsIdeal₂.exists_ball`
 
-~~~lean
-theorem exists_frobenius [G.SplitPlaces] [FaithfulSMul K X] (base : G.HasBaseCurve P) {rel : X → X → Y}
-~~~
+In this directory, [Frobenius.MeasurableChoices](MeasurableChoices.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L168) at line 168
+$$
+( h : \mathsf{IsIdeal}_{2} \thinspace N )
+$$
 
-~~~lean
-theorem Setup.exists_moves [G.SplitPlaces] [FaithfulSMul K X] (H : Setup P K 𝔪 rel 𝓜) :
-~~~
+- $( \mathsf{closed} : \mathsf{IsClosed} \thinspace B )$
+
+- $\lbrace a : X \rbrace$
+
+- $( \mathsf{near} : \forall b \in B , \exists r \gt 0 , N \thinspace ( \mathsf{closedBall} \thinspace a \thinspace r ) \thinspace ( \mathsf{closedBall} \thinspace b \thinspace r ) )$
+
+The conclusion is
+
+$$
+\exists r \gt 0 , N \thinspace ( \mathsf{closedBall} \thinspace a \thinspace r ) \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsIdeal₂.exists_ball
+    (h : IsIdeal₂ N)
+    (closed : IsClosed B)
+    {a : X}
+    (near : ∀ b ∈ B, ∃ r > 0, N (closedBall a r) (closedBall b r)) :
+    ∃ r > 0, N (closedBall a r) B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["MeasurableChoices"]
+    m2["AsymptoticGradings"]
+    m3["Separated"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Frobenius.MeasurableChoices](MeasurableChoices.lean) · [Marks.AsymptoticGradings](../Marks/AsymptoticGradings.lean) · [Frobenius.Separated](Separated.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FrobeniusSubgroup | 1 | [Frobenius/Main](Main.lean) → [FrobeniusSubgroup/Main](../FrobeniusSubgroup/Main.lean) |
 | Separation | 1 | [Frobenius/Main](Main.lean) → [Separation/Main](../Separation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

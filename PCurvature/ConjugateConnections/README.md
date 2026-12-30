@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [ConjugateConnections/Main](Main.lean) → [Frobenius/Main](../Frobenius/Main.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_has`
 
-~~~lean
-theorem exists_conjugates (K : Hull.TheoremK) {S : Sys ℂ ι} (hG : S.IsG) (hI : S.Irred) (hT : S.Tame) (hA : S.AlgebraicMonodromy) :
-~~~
+In this directory, [ConjugateConnections.ParallelTransport](ParallelTransport.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L26) at line 26
+- $\lbrace E : \mathsf{Subfield} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-structure Conjugates (S : (F ≃ₐ[ℚ] F) → Sys F ι) : Prop where
-~~~
+- $\lbrace B \rbrace$
+
+- $( h : S . \mathsf{IsBetti} \thinspace E \thinspace B )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{Has} \thinspace S \thinspace S . q \thinspace c \land \forall a \thinspace z \thinspace i \thinspace j , c \thinspace a \thinspace z \thinspace i \thinspace j \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_has
+    {E : Subfield ℂ}
+    {B}
+    (h : S.IsBetti E B) :
+    ∃ c, Has S S.q c ∧ ∀ a z i j, c a z i j ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ParallelTransport"]
+    m2["Main"]
+    m3["ConjugateMonodromy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateConnections.Basic](Basic.lean) · [ConjugateConnections.ParallelTransport](ParallelTransport.lean) · [DifferentialEquations.Main](../DifferentialEquations/Main.lean) · [ConjugateConnections.ConjugateMonodromy](ConjugateMonodromy.lean)
 
 ## Subdirectories
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frobenius | 3 | [ConjugateConnections/Main](Main.lean) → [Frobenius/Main](../Frobenius/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

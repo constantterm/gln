@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [SelbergClass/Statement](Statement.lean) → [SelbergMembership/Multiplication](../Proofs/SelbergMembership/Multiplication.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `G_conj`
 
-~~~lean
-def ig (μ : Multiset ℂ) (s : ℂ) : ℂ := (μ.map fun x => (Gammaℝ (s + x))⁻¹).prod
-~~~
+In a related module on the import path, [GammaFactors.Cancellation](../Proofs/SelbergMembership/GammaFactors/Cancellation.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TracePolynomials.lean](TracePolynomials.lean#L11) at line 11
+- $( u : \mathbb{C} )$
 
-~~~lean
-def St_pol : Prop := TracePolynomialDichotomy
-~~~
+The conclusion is
+
+$$
+\mathsf{Gamma} \mathbb{R} \thinspace ( \mathsf{conj} \thinspace u ) = \mathsf{conj} \thinspace ( \mathsf{Gamma} \mathbb{R} \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma G_conj
+    (u : ℂ) :
+    Gammaℝ (conj u) = conj (Gammaℝ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelbergClass.Statement"]
+    m1["Cancellation"]
+    m2["LiftsWithout<br/>Products.Statement"]
+    m3["StandardFunctional<br/>Equation.Statement"]
+    m4["SelbergClass"]
+    m5["Multiplication"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SelbergClass.Statement](Statement.lean) · [GammaFactors.Cancellation](../Proofs/SelbergMembership/GammaFactors/Cancellation.lean) · [LiftsWithoutProducts.Statement](../LiftsWithoutProducts/Statement.lean) · [StandardFunctionalEquation.Statement](../StandardFunctionalEquation/Statement.lean) · [Background.SelbergClass](../Background/SelbergClass.lean) · [SelbergMembership.Multiplication](../Proofs/SelbergMembership/Multiplication.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 11 | [SelbergClass/Statement](Statement.lean) → [SelbergMembership/FiniteOrder](../Proofs/SelbergMembership/FiniteOrder.lean) |
 | EveryPlace | 1 | [SelbergClass/TracePolynomials](TracePolynomials.lean) → [EveryPlace/UnramifiedToEveryPlaceReduction](../EveryPlace/UnramifiedToEveryPlaceReduction.lean) |
 | GammaPoleCount | 1 | [SelbergClass/Statement](Statement.lean) → [GammaPoleCount/Statement](../GammaPoleCount/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

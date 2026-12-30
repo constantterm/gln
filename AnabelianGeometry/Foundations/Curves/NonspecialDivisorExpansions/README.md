@@ -16,17 +16,61 @@ One exit from this directory is [LocalData](LocalData.lean), imported by [Curves
 
 [NonspecialDivisorExpansions/LocalData](LocalData.lean) → [ThetaSetProper/ThetaNonzeroToPoints](../ThetaSetProper/ThetaNonzeroToPoints.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalData.lean](LocalData.lean#L54) at line 54
+## Statement of `eq_const_of_isReducedNonspecial`
 
-~~~lean
-theorem hPts_of_leaves (hd : ExistsExpansionData) (ht : ThetaDetNeZero) (hv : PointsOfThetaNeZero) : ExistsJetPoints := by
-~~~
+In this directory, [NonspecialDivisorExpansions.ConstantSections](ConstantSections.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Differentials.lean](Differentials.lean#L11) at line 11
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem hOm_holds : RegularFormBasisCard := by
-~~~
+- $\lbrace B : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
+
+- $( \mathsf{hB} : \mathbf{N1} \thinspace g \thinspace B )$
+
+- $\lbrace u : F \rbrace$
+
+- $( \mathsf{hu} : u \in \mathsf{LSp} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `IsReducedNonspecial`.
+
+The conclusion is
+
+$$
+\exists c : k , u = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_const_of_isReducedNonspecial
+    {g : ℕ}
+    {B : HDiv k F}
+    (hB : IsReducedNonspecial g B)
+    {u : F}
+    (hu : u ∈ LSp B) :
+    ∃ c : k, u = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisibility"]
+    m1["ConstantSections"]
+    m2["ModuloConstants"]
+    m3["RigidDivisor"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactForms.PoleDivisibility](../ExactForms/PoleDivisibility.lean) · [NonspecialDivisorExpansions.ConstantSections](ConstantSections.lean) · [NonspecialDivisorExpansions.ModuloConstants](ModuloConstants.lean) · [DivisorClassLevel.RigidDivisor](../DivisorClassLevel/RigidDivisor.lean) · [ThetaSetProper.Main](../ThetaSetProper/Main.lean)
 
 ## Files here
 
@@ -64,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaSetProper | 5 | [NonspecialDivisorExpansions/LocalData](LocalData.lean) → [ThetaSetProper/ThetaNonzeroToPoints](../ThetaSetProper/ThetaNonzeroToPoints.lean) |
 | LogarithmicForms | 1 | [NonspecialDivisorExpansions/LocalData](LocalData.lean) → [LogarithmicForms/LocalExpansions](../LogarithmicForms/LocalExpansions.lean) |
 | SeriesEvaluation | 1 | [NonspecialDivisorExpansions/LocalData](LocalData.lean) → [SeriesEvaluation/OneVariableSeries](../SeriesEvaluation/OneVariableSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

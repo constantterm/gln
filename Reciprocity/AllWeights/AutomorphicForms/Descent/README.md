@@ -16,17 +16,50 @@ One exit from this directory is [PrescribedSplitting](PrescribedSplitting.lean),
 
 [Descent/PrescribedSplitting](PrescribedSplitting.lean) → [CuspFormCorrespondence/BaseChange](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/BaseChange.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrescribedSplitting.lean](PrescribedSplitting.lean#L180) at line 180
+## Statement of `exists_degreeOne_rat`
 
-~~~lean
-theorem exists_field (F : Type) [Field F] [NumberField F] (N : ℕ) (hN : 2 ≤ N) (T : Finset (HeightOneSpectrum (𝓞 F)))
-~~~
+In this directory, [Descent.ProjectionFormula](ProjectionFormula.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem _root_.ReciprocityAllWeights.fromTransfers_of [Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] : ReciprocityAllWeights.FromTransfers := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Place} \thinspace \mathbb{Q} , S . \mathsf{char} \thinspace u = p \land S . \mathsf{degreeOne} \thinspace \mathbb{Q} \thinspace p = \lbrace u \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_degreeOne_rat
+    {p : ℕ}
+    (hp : p.Prime) :
+    ∃ u : Place ℚ, S.char u = p ∧ S.degreeOne ℚ p = {u}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicSystems"]
+    m1["ProjectionFormula"]
+    m2["IntegralInnerProduct"]
+    m3["QuadraticCharacters"]
+    m4["InducedParameterModulus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Descent.AutomorphicSystems](AutomorphicSystems.lean) · [Descent.ProjectionFormula](ProjectionFormula.lean) · [Descent.IntegralInnerProduct](IntegralInnerProduct.lean) · [Descent.QuadraticCharacters](QuadraticCharacters.lean) · [Transfers.InducedParameterModulus](../Transfers/InducedParameterModulus.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [Descent/Main](Main.lean) → [AutomorphicToGalois/Uniqueness](../../GaloisRepresentations/AutomorphicToGalois/Uniqueness.lean) |
 | Transfers | 2 | [Descent/Statement](Statement.lean) → [Transfers/DescentHypotheses](../Transfers/DescentHypotheses.lean) |
 | Results | 1 | [Descent/PrescribedSplitting](PrescribedSplitting.lean) → [CuspFormCorrespondence/BaseChange](../../../../Results/Clauses/AutomorphicForms/CuspFormCorrespondence/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [HypothesesHold](HypothesesHold.lean), imported 
 
 [TensorDecomposition/HypothesesHold](HypothesesHold.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesesHold.lean](HypothesesHold.lean#L22) at line 22
+## Statement of `loc_emb`
 
-~~~lean
-theorem ArtinGalois.CuspidalCohomologyInputs.cuspidalCohomologyInputsAll_holds : ArtinGalois.CuspidalCohomologyInputs.CuspidalCohomologyInputsAll := by
-~~~
+In this directory, [TensorDecomposition.FixedVectors](FixedVectors.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.cuspidalDescriptionOfOccurrence_holds : ArtinGalois.CuspidalOccurrence.CuspidalDescriptionOfOccurrence := by
-~~~
+- $( D : \mathsf{Datum} \thinspace B )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace ( w . \mathsf{adicCompletion} \thinspace D . K ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists t : \mathsf{FiniteAdelicGL}_{11} \thinspace D , \mathsf{comp} \thinspace D \thinspace t \thinspace w = g . \mathsf{val} \land \forall w^{\prime} , w^{\prime} \ne w \to \mathsf{comp} \thinspace D \thinspace t \thinspace w^{\prime} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_emb
+    {B : Base}
+    (D : Datum B)
+    (w : RamanujanSelberg.Pl D.K)
+    (g : GL (Fin D.N) (w.adicCompletion D.K)) :
+    ∃ t : FiniteAdelicGL₁₁ D, comp D t w = g.val ∧ ∀ w', w' ≠ w → comp D t w' = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteTensorProducts"]
+    m1["TensorDecomposition.<br/>FixedVectors"]
+    m2["Eigensystems.<br/>FixedVectors"]
+    m3["LocalExistence"]
+    m4["StabiliserAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TensorDecomposition.FiniteTensorProducts](FiniteTensorProducts.lean) · [TensorDecomposition.FixedVectors](FixedVectors.lean) · [Eigensystems.FixedVectors](../../../../Reciprocity/RegularWeight/AutomorphicForms/Eigensystems/FixedVectors.lean) · [Occurrence.LocalExistence](../../Statements/Occurrence/LocalExistence.lean) · [TensorDecomposition.StabiliserAlgebra](StabiliserAlgebra.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TensorDecomposition/HypothesesHold](HypothesesHold.lean) → [HidaFamilies/AutomorphicHypotheses02](../../Assembly/HidaFamilies/AutomorphicHypotheses02.lean) |
 | DegreeDecomposition | 1 | [TensorDecomposition/TwoHalves](TwoHalves.lean) → [DegreeDecomposition/LinearAlgebra](../DegreeDecomposition/LinearAlgebra.lean) |
 | GLnCohomology | 1 | [TensorDecomposition/StabiliserAlgebra](StabiliserAlgebra.lean) → [GLnCohomology/IsotypicSpace](../GLnCohomology/IsotypicSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

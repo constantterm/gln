@@ -16,17 +16,46 @@ One exit from this directory is [SegreEmbedding](SegreEmbedding.lean), imported 
 
 [Projective/SegreEmbedding](SegreEmbedding.lean) → [Schemes/ProjectiveImmersionFiniteFree](../../../Proofs/Schemes/ProjectiveImmersionFiniteFree.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SegreEmbedding.lean](SegreEmbedding.lean#L845) at line 845
+## Statement of `bigN_succ`
 
-~~~lean
-theorem AlgebraicGeometry.exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
-~~~
+In this directory, [Projective.SegreEmbedding](SegreEmbedding.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [AffineOpenContainingFiniteSet.lean](AffineOpenContainingFiniteSet.lean#L83) at line 83
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isAffineHom_proj
-~~~
+$$
+( n + 1 ) \cdot ( p + 1 ) = \mathsf{bigN} \thinspace n \thinspace p + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bigN_succ :
+    (n + 1) * (p + 1) = bigN n p + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["SegreEmbedding"]
+    m2["Basic"]
+    m3["ProductClosed<br/>ImmersionPoints"]
+    m4["Projective<br/>ImmersionFiniteFree"]
+    m5["JacobianAlgebraization<br/>OfGroupLaw"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Projective.SegreEmbedding](SegreEmbedding.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [Projective.ProductClosedImmersionPoints](ProductClosedImmersionPoints.lean) · [Schemes.ProjectiveImmersionFiniteFree](../../../Proofs/Schemes/ProjectiveImmersionFiniteFree.lean) · [GroupLawExistence.JacobianAlgebraizationOfGroupLaw](../../AbelianVarieties/GroupLawExistence/JacobianAlgebraizationOfGroupLaw.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Projective/AffineOpenContainingFiniteSet](AffineOpenContainingFiniteSet.lean) → [SmoothProperCurve/FiniteSetInAffineOpen](../../Curves/SmoothProperCurve/FiniteSetInAffineOpen.lean) |
 | FormalGeometry | 1 | [Projective/SegreEmbedding](SegreEmbedding.lean) → [AdicThickening/MorphismAlgebraization](../../FormalGeometry/AdicThickening/MorphismAlgebraization.lean) |
 | ModuliSpaces | 1 | [Projective/AffineOpenContainingFiniteSet](AffineOpenContainingFiniteSet.lean) → [HilbertFunctor/Representability](../../ModuliSpaces/HilbertFunctor/Representability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

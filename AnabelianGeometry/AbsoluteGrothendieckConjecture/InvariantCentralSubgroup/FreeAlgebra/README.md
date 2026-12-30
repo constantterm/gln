@@ -16,17 +16,47 @@ One exit from this directory is [IndependentLeadingForms](IndependentLeadingForm
 
 [FreeAlgebra/IndependentLeadingForms](IndependentLeadingForms.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentLeadingForms.lean](IndependentLeadingForms.lean#L105) at line 105
+## Statement of `exists_mem_lengthLTSubmodule`
 
-~~~lean
-theorem nonProcyclicManyLeadingForms_holds (l : ℕ) [Fact l.Prime] : NonProcyclicManyLeadingForms l := by
-~~~
+In this directory, [FreeAlgebra.FreenessCriterion](FreenessCriterion.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutingPrimitives.lean](CommutingPrimitives.lean#L90) at line 90
+- $( f : T \thinspace l \thinspace ( \mathsf{Fin} \thinspace 2 ) )$
 
-~~~lean
-theorem commutingPrimitiveHomogeneous_holds (l : ℕ) [Fact l.Prime] : CommutingPrimitiveHomogeneous l := by
-~~~
+Here $\mathbf{N1}$ denotes `lengthLTSubmodule`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , f \in \mathbf{N1} \thinspace l \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_lengthLTSubmodule
+    (f : T l (Fin 2)) :
+    ∃ n : ℕ, f ∈ lengthLTSubmodule l n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Prefixes"]
+    m1["FreenessCriterion"]
+    m2["HomogeneousPairs"]
+    m3["CommutingPrimitives"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FreeAlgebra.Prefixes](Prefixes.lean) · [FreeAlgebra.FreenessCriterion](FreenessCriterion.lean) · [FreeAlgebra.HomogeneousPairs](HomogeneousPairs.lean) · [FreeAlgebra.CommutingPrimitives](CommutingPrimitives.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 1 | [FreeAlgebra/IndependentLeadingForms](IndependentLeadingForms.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

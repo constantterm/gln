@@ -16,17 +16,55 @@ One exit from this directory is [Closedness](Closedness.lean), imported by [Thet
 
 [JacobianCone/Closedness](Closedness.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Closedness.lean](Closedness.lean#L308) at line 308
+## Statement of `finite_finrank_of_rank_le`
 
-~~~lean
-theorem jacobianConeClosedOffOf_holds : JacobianConeClosedOffOf := by
-~~~
+In this directory, [JacobianCone.TranscendenceDegree](TranscendenceDegree.lean#L140) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdealPrime.lean](IdealPrime.lean#L172) at line 172
+- $\lbrace V : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathbb{C} \times \mathsf{SiegelPoint} \thinspace g \to \mathbb{C} ) \rbrace$
 
-~~~lean
-public theorem jacobianConeIdealPrimeOf_holds : JacobianConeIdealPrimeOf := by
-~~~
+- $\lbrace b : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{Module} . \mathsf{rank} \thinspace \mathbb{C} \thinspace V \le b )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathbb{C} \thinspace V \land \mathsf{finrank} \thinspace \mathbb{C} \thinspace V \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma finite_finrank_of_rank_le
+    {V : Submodule ℂ (ℂ × SiegelPoint g → ℂ)}
+    {b : ℕ}
+    (h : Module.rank ℂ V ≤ b) :
+    FiniteDimensional ℂ V ∧ finrank ℂ V ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TranscendenceDegree"]
+    m2["Main"]
+    m3["Smoothness"]
+    m4["JacobiReduction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[JacobianCone.Statement](Statement.lean) · [JacobianCone.TranscendenceDegree](TranscendenceDegree.lean) · [Statements.Main](../Statements/Main.lean) · [FrameJacobians.Smoothness](../FrameJacobians/Smoothness.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 6 | [JacobianCone/Closedness](Closedness.lean) → [Statements/Main](../Statements/Main.lean) |
 | EffectiveFaltingsHeight | 1 | [JacobianCone/Statement](Statement.lean) → [Levels/Image](../../EffectiveFaltingsHeight/Levels/Image.lean) |
 | FrameJacobians | 1 | [JacobianCone/Statement](Statement.lean) → [FrameJacobians/Smoothness](../FrameJacobians/Smoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [RankOneSystem](RankOneSystem.lean), imported by
 
 [TestFunctions/RankOneSystem](RankOneSystem.lean) → [LocalFactorComparison/Part06](../../LFunctions/LocalFactorComparison/Part06.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneSystem.lean](RankOneSystem.lean#L67) at line 67
+## Statement of `sub_mem`
 
-~~~lean
-theorem loc {s : ValuationSubring (Cl K)} (r : s →+* Cl K) (hr : ∀ (x : s) c, c ∈ kSet (K := K) C.p → (r x = c ↔ s.valuation (x - c) < 1))
-~~~
+In this directory, [TestFunctions.WittCharacterOrthogonality](WittCharacterOrthogonality.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chart.lean](Chart.lean#L121) at line 121
+- $\lbrace x \thinspace y : \mathsf{WittVector} \thinspace p \thinspace R \rbrace$
 
-~~~lean
-theorem chart {D : ℕ} (m : Fin D → K) : ∃ (S' : ValuationSubringSet K) (v u : MvPolynomial (Fin C.m) ka) (f : K), S ⊆ S' ∧ S'.Finite ∧ (∃ V ∈ S', V ∉ S ∧ V ≠ ⊤) ∧
-~~~
+The conclusion is
+
+$$
+x - y \in J \thinspace p \thinspace R \leftrightarrow \forall i \lt 2 , x . \mathsf{coeff} \thinspace i = y . \mathsf{coeff} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem
+    {x y : WittVector p R} :
+    x - y ∈ J p R ↔ ∀ i < 2, x.coeff i = y.coeff i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionExists"]
+    m1["WittCharacter<br/>Orthogonality"]
+    m2["RankOneSystem"]
+    m3["MonomialIndependence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RealPlaces.ExtensionExists](../../Adeles/RealPlaces/ExtensionExists.lean) · [TestFunctions.WittCharacterOrthogonality](WittCharacterOrthogonality.lean) · [TestFunctions.RankOneSystem](RankOneSystem.lean) · [TestFunctions.MonomialIndependence](MonomialIndependence.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [TestFunctions/Chart](Chart.lean) → [Derivations/UniformizerPBasis](../../FieldTheory/Derivations/UniformizerPBasis.lean) |
 | FundamentalGroups | 1 | [TestFunctions/InertiaClusterPoint](InertiaClusterPoint.lean) → [CurvesAndFunctionFields/OpenSubcurve](../../FundamentalGroups/CurvesAndFunctionFields/OpenSubcurve.lean) |
 | GaloisRepresentations | 1 | [TestFunctions/Main](Main.lean) → [BigMonodromy/ArtinSchreier](../../GaloisRepresentations/BigMonodromy/ArtinSchreier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

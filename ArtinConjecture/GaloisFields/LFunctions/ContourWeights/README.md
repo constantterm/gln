@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ContourWeights/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `size`
 
-~~~lean
-theorem contourWeights_holds : ContourWeightEstimateReduction := by
-~~~
+In this directory, [ContourWeights.SizeConditions](SizeConditions.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeConditions.lean](SizeConditions.lean#L129) at line 129
+- $( W : \mathbf{N1} \thinspace B )$
 
-~~~lean
-theorem exists_sizeConditions_and_bound_rpow (hs : Symm) (hnu : ArtinGalois.MeanValueSeriesProperties.ComplexMeasureProperties) (ax : W.Ax c) (δ : ℝ) (hδ : 0 < δ) :
-~~~
+- $( c : \mathsf{Consts} )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`, $\mathbf{N2}$ denotes `ContourSizeConditions`.
+
+The conclusion is
+
+$$
+\exists T_{0} , \forall i , T_{0} \le W . T \thinspace i \to \mathbf{N2} \thinspace W \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma size
+    (W : TowerWithFamilies B)
+    (c : Consts) :
+    ∃ T₀, ∀ i, T₀ ≤ W.T i → ContourSizeConditions W c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightBound"]
+    m1["SizeConditions"]
+    m2["SeriesProperties"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ContourWeights.WeightBound](WeightBound.lean) · [ContourWeights.SizeConditions](SizeConditions.lean) · [MeanValueTheory.SeriesProperties](../../Statements/MeanValueTheory/SeriesProperties.lean) · [ContourWeights.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HorizontalSegments | 1 | [ContourWeights/Main](Main.lean) → [HorizontalSegments/PairFactorMajorant](../HorizontalSegments/PairFactorMajorant.lean) |
 | Matchings | 1 | [ContourWeights/Main](Main.lean) → [Matchings/PairFactorBounded](../Matchings/PairFactorBounded.lean) |
 | MeanValueAssembly | 1 | [ContourWeights/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

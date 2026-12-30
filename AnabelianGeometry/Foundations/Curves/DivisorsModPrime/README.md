@@ -16,17 +16,64 @@ One exit from this directory is [PrincipalDivisors](PrincipalDivisors.lean), imp
 
 [DivisorsModPrime/PrincipalDivisors](PrincipalDivisors.lean) → [KummerCoverData/MobiusGenerator](../KummerCoverData/MobiusGenerator.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisors.lean](PrincipalDivisors.lean#L23) at line 23
+## Statement of `mem_divisible_iff_divisorRed_eq_zero`
 
-~~~lean
-theorem mem_divisible_iff_divisorRed_eq_zero (h : IsFunField k F) (l : ℕ) {f : F} {D : HDiv k F} (hf : f ≠ 0)
-~~~
+In this directory, [DivisorsModPrime.PrincipalDivisors](PrincipalDivisors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumZeroLift.lean](SumZeroLift.lean#L10) at line 10
+- $( h : \mathsf{IsFunField} \thinspace k \thinspace F )$
 
-~~~lean
-theorem exists_deg_zero_divisorReductionMod_eq (l : ℕ) [NeZero l] (hd : ∀ V : HPlace k F, V.deg = 1)
-~~~
+- $( l : \mathbb{N} )$
+
+- $\lbrace f : F \rbrace$
+
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
+
+- $( \mathsf{hf} : f \ne 0 )$
+
+- $( \mathsf{hD} : \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `DivisorReductionMod`.
+
+The conclusion is
+
+$$
+f \in \mathsf{AUl} \thinspace k \thinspace F \thinspace l \leftrightarrow \mathbf{N1} \thinspace k \thinspace F \thinspace l \thinspace D = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_divisible_iff_divisorRed_eq_zero
+    (h : IsFunField k F)
+    (l : ℕ)
+    {f : F}
+    {D : HDiv k F}
+    (hf : f ≠ 0)
+    (hD : IsDivOf k F f D) :
+    f ∈ AUl k F l ↔ DivisorReductionMod k F l D = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumZeroLift"]
+    m1["PrincipalDivisors"]
+    m2["AlgebraicallyClosed"]
+    m3["PrincipalDegreeZero"]
+    m4["MobiusGenerator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisorsModPrime.SumZeroLift](SumZeroLift.lean) · [DivisorsModPrime.PrincipalDivisors](PrincipalDivisors.lean) · [RiemannRoch.AlgebraicallyClosed](../Curves/RiemannRoch/AlgebraicallyClosed.lean) · [Curves.PrincipalDegreeZero](../../CurvesGoodReduction/Curves/PrincipalDegreeZero.lean) · [KummerCoverData.MobiusGenerator](../KummerCoverData/MobiusGenerator.lean)
 
 ## Files here
 
@@ -56,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KummerCoverData | 1 | [DivisorsModPrime/PrincipalDivisors](PrincipalDivisors.lean) → [KummerCoverData/MobiusGenerator](../KummerCoverData/MobiusGenerator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

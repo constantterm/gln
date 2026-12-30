@@ -16,17 +16,49 @@ One exit from this directory is [CMCoordinateLimits](CMCoordinateLimits.lean), i
 
 [Values/CMCoordinateLimits](CMCoordinateLimits.lean) → [FarPoints/ShimuraReciprocity](../FarPoints/ShimuraReciprocity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CMCoordinateLimits.lean](CMCoordinateLimits.lean#L115) at line 115
+## Statement of `AllReduce.exists_dist_le_and_height_le`
 
-~~~lean
-theorem IsBox.exists_tends [C.Large] (cR : R.Countable) (flow : ∀ c s, C.N.act (C.Z.real s) (V c 0) = V c s) (rank : Tendsto (fun c => rk (V c 0)) (fine K) (𝓝 r))
-~~~
+In this directory, [Values.CoordinateHeights](CoordinateHeights.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CodeLimit.lean](CodeLimit.lean#L94) at line 94
+- $( e : 0 \lt \varepsilon )$
 
-~~~lean
-theorem exists_seq_kernels [Sheaves L] [Places L] (N : Cover Θ Z) : ∃ K : ℕ → L.Sub Unit, (∀ n, N.field (K n)) ∧ ∀ X : L.Sub Unit, N.field X →
-~~~
+The conclusion is
+
+$$
+\exists C , \forall b , \exists X , \mathsf{Bdl} \thinspace X \land \mathsf{dist} \thinspace X \thinspace ( p . \mathsf{value} \thinspace ( x \thinspace b ) ) \le \varepsilon \land \mathsf{ht} \thinspace X \le C \cdot \mathsf{size} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AllReduce.exists_dist_le_and_height_le
+    (e : 0 < ε) :
+    ∃ C, ∀ b, ∃ X, Bdl X ∧ dist X (p.value (x b)) ≤ ε ∧ ht X ≤ C * size b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixtureHeight"]
+    m1["CoordinateHeights"]
+    m2["KernelFormula"]
+    m3["WeilGroupConjugates"]
+    m4["CMCoordinateLimits"]
+    m5["FixedRatio"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.MixtureHeight](../../../MaassForms/RichFields/MixtureHeight.lean) · [Values.CoordinateHeights](CoordinateHeights.lean) · [Theta.KernelFormula](../../Theta/KernelFormula.lean) · [ReciprocityLaw.WeilGroupConjugates](../ReciprocityLaw/WeilGroupConjugates.lean) · [Values.CMCoordinateLimits](CMCoordinateLimits.lean) · [Values.FixedRatio](FixedRatio.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FarPoints | 3 | [Values/CMCoordinateLimits](CMCoordinateLimits.lean) → [FarPoints/ShimuraReciprocity](../FarPoints/ShimuraReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

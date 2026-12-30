@@ -16,17 +16,52 @@ One exit from this directory is [UnramifiedLines](UnramifiedLines.lean), importe
 
 [AdmissibleFields/UnramifiedLines](UnramifiedLines.lean) → [Segments/SubquotientDuals](../../PadicGroups/Segments/SubquotientDuals.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedLines.lean](UnramifiedLines.lean#L18) at line 18
+## Statement of `th_u`
 
-~~~lean
-def IsUnramifiedCharacterClass (a : Cl x) : Prop := ∃ z, a = ch (nu x z)
-~~~
+In a related module on the import path, [Ramanujan.Statement](../../../SmallRank/AutomorphicForms/Ramanujan/Statement.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HypothesisExamples.lean](HypothesisExamples.lean#L5) at line 5
+- $( I : \mathsf{In} )$
 
-~~~lean
-def CheckFields : Prop := (∀ (K : Type) [Field K] [NumberField K], IsTotallyReal K ∨ IsCMField K → Admissible K) ∧
-~~~
+- $( \rho : \mathsf{CF} \thinspace k )$
+
+The conclusion is
+
+$$
+U \thinspace ( \mathsf{th} \thinspace \rho ) = U \thinspace \rho \land \mathsf{yy} \thinspace ( \mathsf{th} \thinspace \rho ) = - \mathsf{yy} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_u
+    (I : In)
+    (ρ : CF k) :
+    U (th ρ) = U ρ ∧ yy (th ρ) = -yy ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Statements.Admissible<br/>Fields.Prerequisites"]
+    m2["ComplexPlaces"]
+    m3["StatementComparison"]
+    m4["ExactLifts"]
+    m5["Assembly.Admissible<br/>Fields.Prerequisites"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ramanujan.Statement](../../../SmallRank/AutomorphicForms/Ramanujan/Statement.lean) · [AdmissibleFields.Prerequisites](Prerequisites.lean) · [AdmissibleFields.ComplexPlaces](ComplexPlaces.lean) · [SolubleTransfers.StatementComparison](../../../SmallRank/Assembly/SolubleTransfers/StatementComparison.lean) · [AdmissibleFields.ExactLifts](ExactLifts.lean) · [AdmissibleFields.Prerequisites](../../Assembly/AdmissibleFields/Prerequisites.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanExactness | 2 | [AdmissibleFields/ComplexPlaces](ComplexPlaces.lean) → [ArchimedeanExactness/Statement](../../ArchimedeanExactness/Statement.lean) |
 | Assembly | 2 | [AdmissibleFields/TemperedInfinitePlace](TemperedInfinitePlace.lean) → [AdmissibleFields/OnePlacePrerequisites](../../Assembly/AdmissibleFields/OnePlacePrerequisites.lean) |
 | AutomorphicRepresentations | 2 | [AdmissibleFields/HypothesisExamples](HypothesisExamples.lean) → [AutomorphicRepresentations/Main](../AutomorphicRepresentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

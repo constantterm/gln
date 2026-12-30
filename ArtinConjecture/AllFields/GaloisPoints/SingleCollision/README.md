@@ -16,17 +16,51 @@ One exit from this directory is [TripleProductPoles](TripleProductPoles.lean), i
 
 [SingleCollision/TripleProductPoles](TripleProductPoles.lean) → [RegularPoints/WeakLinkExistence](../../EveryField/PatchedComplexes/RegularPoints/WeakLinkExistence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TripleProductPoles.lean](TripleProductPoles.lean#L138) at line 138
+## Statement of `mem_specialFibrePrime_iff_val`
 
-~~~lean
-theorem triple_mem (y0 : I0 n b S ≤ y.ker) (j : Fin n) (a : S.H) {R} (hR : reg z y ≤ R) {G} (hG : G ∈ R)
-~~~
+In this directory, [SingleCollision.TripleProductPoles](TripleProductPoles.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderExpansion.lean](FirstOrderExpansion.lean#L203) at line 203
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem core (dp : Deep v) (mem : v ∈ S.primes) (cl : ∀ a b : ℕ, ∃ η ∈ S.homs (ZMod p), η (frob v) = a ∧ η (tau v) = b)
-~~~
+Here $\mathbf{N1}$ denotes `specialFibrePrime`.
+
+The conclusion is
+
+$$
+f \in z . \mathbf{N1} \leftrightarrow \mathsf{val} \thinspace \mathsf{h0} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_specialFibrePrime_iff_val
+    {f} :
+    f ∈ z.specialFibrePrime ↔ val h0 f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["TripleProductPoles"]
+    m2["GenericStalks"]
+    m3["SpecialLemmas"]
+    m4["WeakLinkExistence"]
+    m5["CharacterJet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SingleCollision.TripleProductPoles](TripleProductPoles.lean) · [Assembly.GenericStalks](../../Assembly/GenericStalks.lean) · [GaloisPoints.SpecialLemmas](../SpecialLemmas.lean) · [RegularPoints.WeakLinkExistence](../../EveryField/PatchedComplexes/RegularPoints/WeakLinkExistence.lean) · [WildCollision.CharacterJet](../../EisensteinDivisor/Continuation/WildCollision/CharacterJet.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 3 | [SingleCollision/TripleProductPoles](TripleProductPoles.lean) → [RegularPoints/WeakLinkExistence](../../EveryField/PatchedComplexes/RegularPoints/WeakLinkExistence.lean) |
 | EisensteinDivisor | 2 | [SingleCollision/TripleProductPoles](TripleProductPoles.lean) → [WildCollision/CharacterJet](../../EisensteinDivisor/Continuation/WildCollision/CharacterJet.lean) |
 | TurnSimple.lean | 2 | [SingleCollision/FirstOrderExpansion](FirstOrderExpansion.lean) → [GaloisPoints/TurnSimple](../TurnSimple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

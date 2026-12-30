@@ -16,17 +16,60 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [ProPCompletion/ConnectedGraph](../ClosedProfiniteNodal/ProPCompletion/ConnectedGraph.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L42) at line 42
+## Statement of `gr_onto`
 
-~~~lean
-theorem as_ex (hG : GroupProperty p) (hL : Lim_Cut p) (hA : AmalgamationOfVertexExtensions p) (hH : HT_Cut p) (hW : GluedExtensionWeightCondition p) (hN : Nod_Cut p)
-~~~
+In this directory, [NodalDataConverse.Defs](Defs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nodalInstance_holds : NodalInstance p := In.in_node p (proPNodalDatumRealised_holds p) (MarkedGraphOfGroups.graphRigidityAndAction_holds₂ p) (MarkedGraphOfGroups.induced_isomorphism_inputs_hold …
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
+
+- $( G : \mathbf{N1} \thinspace F \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `CuspidalGraphOfGroups`, $\mathbf{N2}$ denotes `NodalGraphShape`.
+
+The conclusion is
+
+$$
+\exists ( S : \mathbf{N2} \thinspace k \thinspace n ) \thinspace ( A : \mathsf{Grd} \thinspace F \thinspace S ) , A . \mathsf{gr} = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gr_onto
+    {F : Type}
+    [Group F]
+    {k n : ℕ}
+    (G : CuspidalGraphOfGroups F k n) :
+    ∃ (S : NodalGraphShape k n) (A : Grd F S), A.gr = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionStatement"]
+    m1["Defs"]
+    m2["SmoothCurveNo<br/>Node.Statement"]
+    m3["NodalData<br/>Converse.Statement"]
+    m4["SystemsOnGraph"]
+    m5["SubgroupLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalCurves.GaloisActionStatement](../NodalCurves/GaloisActionStatement.lean) · [NodalDataConverse.Defs](Defs.lean) · [SmoothCurveNoNode.Statement](../SmoothCurveNoNode/Statement.lean) · [NodalDataConverse.Statement](Statement.lean) · [SurfaceSystems.SystemsOnGraph](../NodalDataProfiniteIntegers/SurfaceSystems/SystemsOnGraph.lean) · [WeightCondition.SubgroupLevel](../NodalDataProfiniteIntegers/WeightCondition/SubgroupLevel.lean)
 
 ## Subdirectories
 
@@ -81,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 1 | [Assembly/Main](Assembly/Main.lean) → [ProPCompletion/ConnectedGraph](../ClosedProfiniteNodal/ProPCompletion/ConnectedGraph.lean) |
 | ClosedSurfaceLevels | 1 | [VertexGroupInjectivity/ClosedSubgroupsProjective](VertexGroupInjectivity/ClosedSubgroupsProjective.lean) → [Projectivity/InfiniteIndexProjective](../ClosedSurfaceLevels/Projectivity/InfiniteIndexProjective.lean) |
 | NodalDataGaloisAction | 1 | [NodalDataConverse/ExistenceStatement](ExistenceStatement.lean) → [NodalDataGaloisAction/Defs](../NodalDataGaloisAction/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

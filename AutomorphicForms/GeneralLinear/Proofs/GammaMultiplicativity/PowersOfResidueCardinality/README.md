@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [GeneralLinea
 
 [PowersOfResidueCardinality/Part02](Part02.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L66) at line 66
+## Statement of `tensor_add_left₃`
 
-~~~lean
-theorem main : RamifiedIsobaricSumPadded := by
-~~~
+In this directory, [PowersOfResidueCardinality.Part02](Part02.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L38) at line 38
+- $( a \thinspace a^{\prime} \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : IsobaricSumCharactersTensorPadded := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace ( a + a^{\prime} ) \thinspace b = \mathsf{ten} \thinspace a \thinspace b + \mathsf{ten} \thinspace a^{\prime} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_add_left₃
+    (a a' b : Multiset ℂ) :
+    ten (a + a') b = ten a b + ten a' b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedMultiplicativity"]
+    m1["Part02"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["CharacterFormGL1"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GammaMultiplicativity.RamifiedMultiplicativity](../../../GammaMultiplicativity/RamifiedMultiplicativity.lean) · [PowersOfResidueCardinality.Part02](Part02.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Twists.CharacterFormGL1](../Twists/CharacterFormGL1.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [PowersOfResidueCardinality/Part02](Part02.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LiftsWithoutProducts | 1 | [PowersOfResidueCardinality/Part01](Part01.lean) → [LiftsWithoutProducts/BoundedParameters](../../LiftsWithoutProducts/BoundedParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

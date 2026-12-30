@@ -16,17 +16,47 @@ One exit from this directory is [Points/SharpHeight](Points/SharpHeight.lean), i
 
 [Points/SharpHeight](Points/SharpHeight.lean) → [Sections/Main](../../Deformation/Sections/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points/SharpHeight.lean](Points/SharpHeight.lean#L94) at line 94
+## Statement of `mem_ofNorm`
 
-~~~lean
-theorem reduces_sharp {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) [HasAdic W] (a : α → D × ℝ) (x : CM.Special) (g) (p : 0 < w) :
-~~~
+In this directory, [Heights.Mertens](Mertens.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points/Main.lean](Points/Main.lean#L7) at line 7
+- $\lbrace v \rbrace$
 
-~~~lean
-instance claims [Datum] {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) [HasAdic W] : Claims W where
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{ofNorm} \thinspace M \thinspace p \leftrightarrow \mathsf{pnorm} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ofNorm
+    {v} :
+    v ∈ ofNorm M p ↔ pnorm v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionsAtInfinity"]
+    m1["Mertens"]
+    m2["Defs"]
+    m3["PrimeSums"]
+    m4["SharpHeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Heights.ReductionsAtInfinity](ReductionsAtInfinity.lean) · [Heights.Mertens](Mertens.lean) · [Hecke.Defs](../../../Foundations/Hecke/Defs.lean) · [Lattices.PrimeSums](../../../RankTwo/Lattices/PrimeSums.lean) · [Points.SharpHeight](Points/SharpHeight.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ordinary | 2 | [Heights/Main](Main.lean) → [Ordinary/MonomialBases](../Ordinary/MonomialBases.lean) |
 | Congruences | 1 | [Heights/IntegralFormalGroup](IntegralFormalGroup.lean) → [Congruences/Product](../Congruences/Product.lean) |
 | Crossing | 1 | [Points/SharpHeight](Points/SharpHeight.lean) → [Fibres/CentralTranslates](../../Crossing/Fibres/CentralTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

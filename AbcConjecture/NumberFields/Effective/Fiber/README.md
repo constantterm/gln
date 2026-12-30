@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [RootDiscriminant
 
 [Fiber/Main](Main.lean) → [Representatives/TranslateCurve](../../RootDiscriminantBound/Representatives/TranslateCurve.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `variableShear_one_zero`
 
-~~~lean
-theorem fibNum : FibNum :=
-~~~
+In this directory, [Fiber.DatumExistence](DatumExistence.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L96) at line 96
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem stepFib_of : StepFib_of := fun _ _ _ hOff hFin hNrm => stepFib hOff hFin hNrm
-~~~
+- $[ \mathsf{DecidableEq} \thinspace \sigma ]$
+
+- $( Z : \sigma \to \mathsf{IVar} )$
+
+- $( \alpha \thinspace \gamma : \sigma )$
+
+The conclusion is
+
+$$
+\mathsf{variableShear} \thinspace Z \thinspace \alpha \thinspace \gamma \thinspace 1 \thinspace 0 = Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem variableShear_one_zero
+    {σ : Type}
+    [DecidableEq σ]
+    (Z : σ → IVar)
+    (α γ : σ) :
+    variableShear Z α γ 1 0 = Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementImplications"]
+    m1["DatumExistence"]
+    m2["Main"]
+    m3["TranslateCurve"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Fiber.StatementImplications](StatementImplications.lean) · [Fiber.DatumExistence](DatumExistence.lean) · [Fiber.Main](Main.lean) · [Representatives.TranslateCurve](../../RootDiscriminantBound/Representatives/TranslateCurve.lean) · [Fiber.Steps](Steps.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scale | 2 | [Fiber/Main](Main.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | AllDegrees | 1 | [Fiber/Steps](Steps.lean) → [FibreInequalities/CurveStep](../../AllDegrees/Laws/FibreInequalities/CurveStep.lean) |
 | RootDiscriminantBound | 1 | [Fiber/Main](Main.lean) → [Representatives/TranslateCurve](../../RootDiscriminantBound/Representatives/TranslateCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

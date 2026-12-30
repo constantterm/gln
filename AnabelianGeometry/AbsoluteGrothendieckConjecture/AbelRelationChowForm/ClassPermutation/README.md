@@ -16,17 +16,56 @@ One exit from this directory is [GaloisPermutation](GaloisPermutation.lean), imp
 
 [ClassPermutation/GaloisPermutation](GaloisPermutation.lean) → [AbelConverseData/Reductions](../AbelConverseData/Reductions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisPermutation.lean](GaloisPermutation.lean#L122) at line 122
+## Statement of `eq_of_pt_beta_eq`
 
-~~~lean
-theorem exists_perm_multiplicity_eq_apply_E (hC : InC p) (z : Pt M) (U : Subgroup (padicInertiaSubgroup p)) (hU : z.Grp U)
-~~~
+In this directory, [ClassPermutation.GaloisPermutation](GaloisPermutation.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingField.lean](SplittingField.lean#L7) at line 7
+- $( \mathsf{hC} : \mathsf{InC} \thinspace p )$
 
-~~~lean
-theorem exists_splitting_field_of_permuted_finset {CC : Type} [Field CC] [CharZero CC] (F0 : Type) [Field F0] (ι : F0 →+* CC) (T : Finset CC)
-~~~
+- $( z : \mathsf{Pt} \thinspace M )$
+
+- $\lbrace a \thinspace b : M . B \rbrace$
+
+- $( \mathsf{hab} : z . \beta \thinspace a = z . \beta \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_pt_beta_eq
+    (hC : InC p)
+    (z : Pt M)
+    {a b : M.B}
+    (hab : z.β a = z.β b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.ClassPermutation.GaloisPermutation"]
+    m2["RingMap"]
+    m3["Reductions"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.ClassPermutation.GaloisPermutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeterminantReduction.Main](../DeterminantReduction/Main.lean) · [ClassPermutation.GaloisPermutation](GaloisPermutation.lean) · [BaseChange.RingMap](../../OpenGroupSplitting/BaseChange/RingMap.lean) · [AbelConverseData.Reductions](../AbelConverseData/Reductions.lean) · [ClassPermutation.GaloisPermutation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/ClassPermutation/GaloisPermutation.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelConverseData | 2 | [ClassPermutation/GaloisPermutation](GaloisPermutation.lean) → [AbelConverseData/Reductions](../AbelConverseData/Reductions.lean) |
 | AtEveryPrime | 1 | [ClassPermutation/GaloisPermutation](GaloisPermutation.lean) → [ClassPermutation/GaloisPermutation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/ClassPermutation/GaloisPermutation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

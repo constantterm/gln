@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [ModularCurves/Main](Main.lean) → [LocalFactors/MotiveExtensions](../LocalFactors/MotiveExtensions.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `cis_eq_one`
 
-~~~lean
-theorem hasSteinberg {p : ℕ} (hp : p.Prime) : QuaternionForms.Cone.HasSteinberg p := by
-~~~
+In this subtree, [QSeries.Basic](QSeries/Basic.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-def shift (N : ℕ) : Gamma0 N := ⟨ModularGroup.T, Gamma0_mem.2 (by simp [ModularGroup.T])⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{cis} \thinspace z = 1 \leftrightarrow \exists n : \mathbb{Z} , z = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cis_eq_one
+    {z : ℂ} :
+    cis z = 1 ↔ ∃ n : ℤ, z = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerms"]
+    m1["Basic"]
+    m2["Expansion"]
+    m3["GaussNorm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[QSeries.LeadingTerms](QSeries/LeadingTerms.lean) · [QSeries.Basic](QSeries/Basic.lean) · [QSeries.Expansion](QSeries/Expansion.lean) · [QSeries.GaussNorm](QSeries/GaussNorm.lean)
 
 ## Subdirectories
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalFactors | 1 | [ModularCurves/Main](Main.lean) → [LocalFactors/MotiveExtensions](../LocalFactors/MotiveExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

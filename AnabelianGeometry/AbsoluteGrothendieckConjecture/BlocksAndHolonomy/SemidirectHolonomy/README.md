@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SemidirectHolonomy/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_eq_supportClassOf`
 
-~~~lean
-theorem classOrbitHolonomy_holds₂ : ClassOrbitHolonomy := by
-~~~
+In this directory, [SemidirectHolonomy.Translations](Translations.lean#L61) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translations.lean](Translations.lean#L125) at line 125
+- $( c : \mathbf{N1} \thinspace N \thinspace \mathsf{mul} )$
 
-~~~lean
-lemma bijective_supportClassOf_representatives {XX : Finset B} (h1 : ∀ x ∈ XX, 0 < mul x) (h2 : ∀ x ∈ XX, ∀ x' ∈ XX, x' - x ∈ N → x = x')
-~~~
+Here $\mathbf{N1}$ denotes `supportClassQuotient`.
+
+The conclusion is
+
+$$
+\exists ( x : B ) \thinspace ( h : 0 \lt \mathsf{mul} \thinspace x ) , c = \mathsf{supportClassOf} \thinspace N \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_eq_supportClassOf
+    (c : supportClassQuotient N mul) :
+    ∃ (x : B) (h : 0 < mul x), c = supportClassOf N h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitCount"]
+    m1["Translations"]
+    m2["Triples"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SemidirectHolonomy.OrbitCount](OrbitCount.lean) · [SemidirectHolonomy.Translations](Translations.lean) · [SemidirectHolonomy.Triples](Triples.lean) · [SemidirectHolonomy.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SemidirectHolonomy/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

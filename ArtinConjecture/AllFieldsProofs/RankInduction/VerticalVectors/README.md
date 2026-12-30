@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [VerticalVectors/Main](Main.lean) → [RankInduction/LocalError](../../../AllFields/EveryField/RankInduction/LocalError.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L98) at line 98
+## Statement of `tan_algebraMap`
 
-~~~lean
-theorem vertical (H : LadderSegmentFamilies 𝔜 I) (hV : IsLocal V (ordinaryBlockComponent O D)) (m0 : 0 < m)
-~~~
+In this directory, [VerticalVectors.Twist](Twist.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vertical.lean](Vertical.lean#L70) at line 70
+- $( \mathsf{hd} : d \in \mathsf{Tan} \thinspace f \thinspace s )$
 
-~~~lean
-theorem exists_err_twist (F : IsFamily I 𝔶 b S) (hV : IsLocal V 𝔩) (U : IsUnobstructed₃ 𝔶 S) (hb : b + 2 * D.b ≤ n)
-~~~
+- $( c : O )$
+
+The conclusion is
+
+$$
+d \thinspace ( \mathsf{algebraMap} \thinspace O \thinspace L \thinspace c ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tan_algebraMap
+    (hd : d ∈ Tan f s)
+    (c : O) :
+    d (algebraMap O L c) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGroup"]
+    m1["Twist"]
+    m2["FamilyPseudocharacter"]
+    m3["Vertical"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [VerticalVectors.Twist](Twist.lean) · [RankInduction.FamilyPseudocharacter](../../../AllFields/EveryField/RankInduction/FamilyPseudocharacter.lean) · [VerticalVectors.Vertical](Vertical.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [VerticalVectors/Main](Main.lean) → [RankInduction/LocalError](../../../AllFields/EveryField/RankInduction/LocalError.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

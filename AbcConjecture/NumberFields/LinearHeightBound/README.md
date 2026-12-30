@@ -16,11 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [LinearHeightBound/Statement](Statement.lean) → [PlaneModel/Statements](../PlaneModel/Statements.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `mul`
 
-~~~lean
-def CurveAffineAt (a N d : ℕ) (A B : ℝ) : Prop :=
-~~~
+In a related module on the import path, [Lemmas.ResultantHomogeneous](../CurveHeightBound/Lemmas/ResultantHomogeneous.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n \thinspace m : \mathbb{Z} \rbrace$
+
+- $\lbrace u \thinspace v : ( \mathsf{BinaryFormRing} \thinspace K ) [ X ] \rbrace$
+
+- $( \mathsf{hu} : \mathsf{HasWeight} \thinspace a \thinspace n \thinspace u )$
+
+- $( \mathsf{hv} : \mathsf{HasWeight} \thinspace a \thinspace m \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{HasWeight} \thinspace a \thinspace ( n + m ) \thinspace ( u \cdot v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul
+    {n m : ℤ}
+    {u v : (BinaryFormRing K)[X]}
+    (hu : HasWeight a n u)
+    (hv : HasWeight a m v) :
+    HasWeight a (n + m) (u * v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveHeight<br/>Bound.Statement"]
+    m1["ResultantHomogeneous"]
+    m2["LinearHeight<br/>Bound.Statement"]
+    m3["Statements"]
+    m4["NormMap"]
+    m5["FromIntegralPoint"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[CurveHeightBound.Statement](../CurveHeightBound/Statement.lean) · [Lemmas.ResultantHomogeneous](../CurveHeightBound/Lemmas/ResultantHomogeneous.lean) · [LinearHeightBound.Statement](Statement.lean) · [PlaneModel.Statements](../PlaneModel/Statements.lean) · [Lemmas.NormMap](../CurveHeightBound/Lemmas/NormMap.lean) · [CurveHeightBound.FromIntegralPoint](../CurveHeightBound/FromIntegralPoint.lean)
 
 ## Files here
 
@@ -45,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneModel | 1 | [LinearHeightBound/Statement](Statement.lean) → [PlaneModel/Statements](../PlaneModel/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

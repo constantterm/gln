@@ -16,17 +16,51 @@ One exit from this directory is [AdelicLatticeFiniteness](AdelicLatticeFinitenes
 
 [ClassNumberFiniteness/AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean) → [DefiniteUnitaryGroups/WeightsExist](../../AutomorphicForms/DefiniteUnitaryGroups/WeightsExist.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicLatticeFiniteness.lean](AdelicLatticeFiniteness.lean#L312) at line 312
+## Statement of `algebraMap_mem_finiteIntegralAdeles_iff`
 
-~~~lean
-theorem tFin : ClassSetAndStabilisersFinite := fun n E _ _ _ B _ _ _ _ _ C S F hn D N H => by
-~~~
+In this directory, [ClassNumberFiniteness.AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortVectorsInLattices.lean](ShortVectorsInLattices.lean#L32) at line 32
+- $( a : E )$
 
-~~~lean
-theorem short {V ι : Type} [AddCommGroup V] [Module ℚ V] [Fintype ι] [Nonempty ι] (b : Basis ι ℚ V)
-~~~
+Here $\mathbf{N1}$ denotes `finiteIntegralAdeles`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace E \thinspace ( \mathsf{Ad} \thinspace E ) \thinspace a \in \mathbf{N1} \thinspace E \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_mem_finiteIntegralAdeles_iff
+    (a : E) :
+    algebraMap E (Ad E) a ∈ finiteIntegralAdeles E ↔ IsIntegral ℤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortVectorsInLattices"]
+    m1["AdelicLatticeFiniteness"]
+    m2["AdelicGroup"]
+    m3["UnitaryGroupDefs"]
+    m4["WeightsExist"]
+    m5["SystemOfLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassNumberFiniteness.ShortVectorsInLattices](ShortVectorsInLattices.lean) · [ClassNumberFiniteness.AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean) · [CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [DefiniteUnitaryGroups.UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean) · [DefiniteUnitaryGroups.WeightsExist](../../AutomorphicForms/DefiniteUnitaryGroups/WeightsExist.lean) · [DefiniteUnitaryGroups.SystemOfLevels](../../AutomorphicForms/DefiniteUnitaryGroups/SystemOfLevels.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [ClassNumberFiniteness/AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean) → [UnitarySimilitudeGroup/SimilitudeFactor](../../Adeles/UnitarySimilitudeGroup/SimilitudeFactor.lean) |
 | Reciprocity | 2 | [ClassNumberFiniteness/AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean) → [Twists/BoundedDenominators](../../../../Reciprocity/FontaineMazur/Automorphy/Galois/Twists/BoundedDenominators.lean) |
 | TraceFormula | 2 | [ClassNumberFiniteness/AdelicLatticeFiniteness](AdelicLatticeFiniteness.lean) → [OrbitalEulerProduct/LocalUnitaryGroups](../../TraceFormula/OrbitalEulerProduct/LocalUnitaryGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

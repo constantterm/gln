@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Values/Models/Ma
 
 [BackgroundMarking/Main](Main.lean) → [Models/Main](../Models/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `cell_pos`
 
-~~~lean
-theorem eventually_sizes {b ε : ℝ} {w : ℕ} (l : 4 ≤ N) (r : 0 ≤ ρ) (k : N ^ 3 * (8 * ρ + 4) ≤ b) (h : 4 * b ≤ w) (e : ε ∈ Ioc 0 (1 / 10000)) :
-~~~
+In this directory, [BackgroundMarking.Cells](Cells.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Marks.lean](Marks.lean#L86) at line 86
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem Cover.exists_background_marking {q : Z.Hom Z₁} {W} (cov : Cover T q W (((ε / w) ^ 20) ^ 4) X) (s : Sizes N ρ b w ε j X) (tame : Tame j H) (h : IsMarking N ρ m)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{cell} \thinspace \sigma \thinspace \chi \thinspace a \thinspace \iota \thinspace \gamma \thinspace z \leftrightarrow ( \sigma \thinspace z = \gamma \land Y . \mathsf{pos} \thinspace z \in \mathsf{Ioo} \thinspace a \thinspace ( a + \iota ) ) \land 0 \lt \chi \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_pos
+    {z} :
+    0 < cell σ χ a ι γ z ↔ (σ z = γ ∧ Y.pos z ∈ Ioo a (a + ι)) ∧ 0 < χ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Colours"]
+    m1["BackgroundMarking.Cells"]
+    m2["Energy"]
+    m3["Jets"]
+    m4["FarCells"]
+    m5["Values.Cells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BackgroundMarking.Colours](Colours.lean) · [BackgroundMarking.Cells](Cells.lean) · [Trace.Energy](../../../Motives/Trace/Energy.lean) · [PolynomialValues.Jets](../../../Motives/PolynomialValues/Jets.lean) · [BackgroundMarking.FarCells](FarCells.lean) · [Values.Cells](../../../../FiniteCovers/Averages/Values/Cells.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 4 | [BackgroundMarking/Main](Main.lean) → [Cells/Energy](../../../../FiniteCovers/Converse/GlobalFlags/Cells/Energy.lean) |
 | Models | 1 | [BackgroundMarking/Main](Main.lean) → [Models/Main](../Models/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

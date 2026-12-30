@@ -16,17 +16,50 @@ One exit from this directory is [AdicCompleteness](AdicCompleteness.lean), impor
 
 [AnalyticSubquotient/AdicCompleteness](AdicCompleteness.lean) → [LinearForm/Extension](../../../AllFields/EveryField/Analysis/LinearForm/Extension.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdicCompleteness.lean](AdicCompleteness.lean#L81) at line 81
+## Statement of `hk_support`
 
-~~~lean
-theorem end_complete {M : Type*} [AddCommGroup M] [Module R M] (r : R) [IsAdicComplete (Ideal.span {r}) M]
-~~~
+In this directory, [AnalyticSubquotient.HeckeAction](HeckeAction.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousForms.lean](ContinuousForms.lean#L97) at line 97
+- $( \rho : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \to B )$
 
-~~~lean
-theorem Z2_dvd {e : ℕ} {z : Z2 p} (hz : z ∈ maximalIdeal (Z2 p) ^ e) : (p : Z2 p) ^ e ∣ z := by
-~~~
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+The conclusion is
+
+$$
+\exists C : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K ) , \mathsf{IsCompact} \thinspace C \land \forall x \notin C , P . \mathsf{hk} \thinspace \rho \thinspace y \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hk_support
+    (ρ : GL (Fin N) K → B)
+    (y : GL (Fin N) K) :
+    ∃ C : Set (GL (Fin N) K), IsCompact C ∧ ∀ x ∉ C, P.hk ρ y x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["HeckeAction"]
+    m2["Extension"]
+    m3["RowCoefficients"]
+    m4["FormContinuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LinearForm.Main](../../../AllFields/EveryField/Analysis/LinearForm/Main.lean) · [AnalyticSubquotient.HeckeAction](HeckeAction.lean) · [LinearForm.Extension](../../../AllFields/EveryField/Analysis/LinearForm/Extension.lean) · [Rationality.RowCoefficients](../../../AllFields/EveryField/Companions/Rationality/RowCoefficients.lean) · [Rationality.FormContinuation](../../../AllFields/EveryField/Companions/Rationality/FormContinuation.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 9 | [AnalyticSubquotient/AdicCompleteness](AdicCompleteness.lean) → [LinearForm/Extension](../../../AllFields/EveryField/Analysis/LinearForm/Extension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

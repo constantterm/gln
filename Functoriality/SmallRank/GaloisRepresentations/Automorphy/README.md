@@ -16,17 +16,52 @@ One exit from this directory is [QuadraticDescent](QuadraticDescent.lean), impor
 
 [Automorphy/QuadraticDescent](QuadraticDescent.lean) → [Patching/RamifiedCharacter](../Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticDescent.lean](QuadraticDescent.lean#L1099) at line 1099
+## Statement of `other_prime`
 
-~~~lean
-theorem auxiliaryCompatibilityDatum (X : Ctx) {K} (τ : W0.Cusp K) (_ : Odd (W0.rank τ)) (ra : SymmetricPowerDeduction.AutomorphicData.IsRegularAlgebraicOddRank τ) (sd : SymmetricPowerDeduction.Automorph…
-~~~
+In this directory, [Automorphy.LocalGlobalCompatibility](LocalGlobalCompatibility.lean#L389) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolubleDescent.lean](SolubleDescent.lean#L242) at line 242
+- $\lbrace R : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem weaklyCompatible_tensor (Q : PadicHodgeFacts) (C : ChevalleyTensorSemisimple₂) {K} (R R' : ∀ ι, MatrixGaloisRep ι K) (h : W0.WCS R) (h' : W0.WCS R') :
-~~~
+- $( \mathsf{hR} : R . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists l : \mathbb{N} , l . \mathsf{Prime} \land ( l : \mathsf{Zb} ) \notin R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem other_prime
+    {R : Ideal Zb}
+    (hR : R.IsMaximal) :
+    ∃ l : ℕ, l.Prime ∧ (l : Zb) ∉ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeLifting"]
+    m1["LocalGlobalCompatibility"]
+    m2["HypothesisBundles"]
+    m3["LocalLifting<br/>Rings.Statement"]
+    m4["QuadraticDescent"]
+    m5["Patching.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphy.BaseChangeLifting](BaseChangeLifting.lean) · [Automorphy.LocalGlobalCompatibility](LocalGlobalCompatibility.lean) · [Definitions.HypothesisBundles](../../AutomorphicForms/Definitions/HypothesisBundles.lean) · [LocalLiftingRings.Statement](../LocalLiftingRings/Statement.lean) · [Automorphy.QuadraticDescent](QuadraticDescent.lean) · [Patching.Statement](../Patching/Statement.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PotentialAutomorphy | 11 | [Automorphy/AutomorphicInduction](AutomorphicInduction.lean) → [PotentialAutomorphy/CyclicTowers](../PotentialAutomorphy/CyclicTowers.lean) |
 | ArtinConjecture | 8 | [Automorphy/SolubleDescent](SolubleDescent.lean) → [SphericalVectors/InverseRootsEigenvalue](../../../../ArtinConjecture/GaloisFields/HeckeAlgebras/SphericalVectors/InverseRootsEigenvalue.lean) |
 | Statements | 8 | [Automorphy/QuadraticDescent](QuadraticDescent.lean) → [ModelComparison/FormalSumsMain](../../../Statements/AutomorphicForms/ModelComparison/FormalSumsMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

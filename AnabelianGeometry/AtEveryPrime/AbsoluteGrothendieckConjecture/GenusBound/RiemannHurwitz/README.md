@@ -16,17 +16,52 @@ One exit from this directory is [PlaceCount](PlaceCount.lean), imported by [Abso
 
 [RiemannHurwitz/PlaceCount](PlaceCount.lean) → [GenusBound/RiemannHurwitz](../RiemannHurwitz.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceCount.lean](PlaceCount.lean#L48) at line 48
+## Statement of `mem_D_of_full_atEveryPrime`
 
-~~~lean
-theorem card_cusp_atEveryPrime (T : PreAtEveryPrime A) (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) (hD : ∀ d, d ∈ T.D)
-~~~
+In this directory, [RiemannHurwitz.PlacesUnderCusps](PlacesUnderCusps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesUnderCusps.lean](PlacesUnderCusps.lean#L51) at line 51
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem stabilizer_trivial_or_over_cusp_atEveryPrime (T : PreAtEveryPrime A) (hF : T.Full) (Oc : Fin X.n → Place (Qb p) T.KK)
-~~~
+- $( \mathsf{hF} : T . \mathsf{Full} )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+\forall d , d \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_D_of_full_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (hF : T.Full) :
+    ∀ d, d ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceImages"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.RiemannHurwitz.PlacesUnderCusps"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.RiemannHurwitz.PlacesUnderCusps"]
+    m3["Malnormality"]
+    m4["RiemannHurwitz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannHurwitz.PlaceImages](PlaceImages.lean) · [RiemannHurwitz.PlacesUnderCusps](PlacesUnderCusps.lean) · [RiemannHurwitz.PlacesUnderCusps](../../../../AbsoluteGrothendieckConjecture/GenusBound/RiemannHurwitz/PlacesUnderCusps.lean) · [CuspGroups.Malnormality](../../PuncturedSurfaceWeights/CuspGroups/Malnormality.lean) · [GenusBound.RiemannHurwitz](../RiemannHurwitz.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RiemannHurwitz.lean | 2 | [RiemannHurwitz/PlaceCount](PlaceCount.lean) → [GenusBound/RiemannHurwitz](../RiemannHurwitz.lean) |
 | ProPIsomorphisms | 1 | [RiemannHurwitz/PlaceCount](PlaceCount.lean) → [QuotientTower/Stabilisers](../../ProPIsomorphisms/QuotientTower/Stabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

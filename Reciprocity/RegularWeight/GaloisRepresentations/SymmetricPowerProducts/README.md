@@ -16,17 +16,43 @@ One exit from this directory is [FreePermutationCycles](FreePermutationCycles.le
 
 [SymmetricPowerProducts/FreePermutationCycles](FreePermutationCycles.lean) → [RankTwoBlocks/Existence](../RankTwoBlocks/Existence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreePermutationCycles.lean](FreePermutationCycles.lean#L1368) at line 1368
+## Statement of `ex_wf`
 
-~~~lean
-theorem symMat_smul (k : ℕ) (z : Ql p) (x : Matrix (Fin 2) (Fin 2) (Ql p)) :
-~~~
+In this directory, [SymmetricPowerProducts.AntiInvariantFunction](AntiInvariantFunction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockWeights.lean](BlockWeights.lean#L932) at line 932
+- $( x : X )$
 
-~~~lean
-theorem weightChoiceWithClusters_at : WeightChoiceWithClusters := DeRhamReciprocity.F.EmbeddingClusters.weightChoiceWithClusters_holds
-~~~
+The conclusion is
+
+$$
+\exists w \in W , x = \mathsf{act} \thinspace ( \mathsf{rp} \thinspace \mathsf{act} \thinspace W \thinspace x ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_wf
+    (x : X) :
+    ∃ w ∈ W, x = act (rp act W x) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AntiInvariantFunction"]
+    m1["BlockWeights"]
+    m2["PatchedAnnihilator"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SymmetricPowerProducts.AntiInvariantFunction](AntiInvariantFunction.lean) · [SymmetricPowerProducts.BlockWeights](BlockWeights.lean) · [ChangeOfWeight.PatchedAnnihilator](../../Families/ChangeOfWeight/PatchedAnnihilator.lean)
 
 ## Files here
 
@@ -68,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamPotentialAutomorphy | 5 | [SymmetricPowerProducts/FreePermutationCycles](FreePermutationCycles.lean) → [DeRhamPotentialAutomorphy/Main](../DeRhamPotentialAutomorphy/Main.lean) |
 | CrystallinePotentialAutomorphy | 4 | [SymmetricPowerProducts/FreePermutationCycles](FreePermutationCycles.lean) → [CrystallinePotentialAutomorphy/IntegralCharacterWeights](../CrystallinePotentialAutomorphy/IntegralCharacterWeights.lean) |
 | LinearAlgebra | 4 | [SymmetricPowerProducts/AdjointCubicRelation](AdjointCubicRelation.lean) → [JordanTypes/BlockKroneckerRanks](../../LinearAlgebra/JordanTypes/BlockKroneckerRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

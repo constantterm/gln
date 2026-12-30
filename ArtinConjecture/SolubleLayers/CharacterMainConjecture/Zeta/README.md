@@ -16,17 +16,49 @@ One exit from this directory is [FunctionalEquation/Avatar](FunctionalEquation/A
 
 [FunctionalEquation/Avatar](FunctionalEquation/Avatar.lean) → [Block/Existence](../../../AllFields/EveryField/Analysis/Block/Existence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionalEquation/Avatar.lean](FunctionalEquation/Avatar.lean#L162) at line 162
+## Statement of `Zeta.emb_eq_iff`
 
-~~~lean
-theorem sign_mem : ∀ v, (fun η => (lo η v (-1) : ℂ)) ∈ mono B S k F := (place_surjective_of_field F).forall.2 fun v => by
-~~~
+In this directory, [Zeta.TypesAndPlaces](TypesAndPlaces.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cochains.lean](Cochains.lean#L59) at line 59
+- $\lbrace g \thinspace h : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem Typ.isStd_flip {F : Flip B} (h : F.IsStd) (τ : GQ) : (flip F τ).IsStd := h τ
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace F \thinspace g = \mathsf{emb} \thinspace F \thinspace h \leftrightarrow g^{-1} \cdot h \in \mathsf{grp} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Zeta.emb_eq_iff
+    {g h : GQ} :
+    emb F g = emb F h ↔ g⁻¹ * h ∈ grp F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["TypesAndPlaces"]
+    m2["MemLp"]
+    m3["PlacesAboveP"]
+    m4["CMTypes"]
+    m5["Tate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Zeta.Field](Field.lean) · [Zeta.TypesAndPlaces](TypesAndPlaces.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ZetaCocycles.PlacesAboveP](../../ZetaCocycles/PlacesAboveP.lean) · [MixedLevelCochains.CMTypes](MixedLevelCochains/CMTypes.lean) · [Zeta.Tate](Tate.lean)
 
 ## Subdirectories
 
@@ -102,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 19 | [Zeta/ArtinReciprocityProof](ArtinReciprocityProof.lean) → [TwistingCharacter/Existence](../../../AllFieldsProofs/AdelicLevels/TwistingCharacter/Existence.lean) |
 | ZetaCocycles | 16 | [Zeta/ArtinReciprocityProof](ArtinReciprocityProof.lean) → [ZetaCocycles/PadicHeckeCharacter](../../ZetaCocycles/PadicHeckeCharacter.lean) |
 | CriticalTwists | 9 | [FlippedTypes/Main](FlippedTypes/Main.lean) → [CriticalTwists/Coefficients](../CriticalTwists/Coefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

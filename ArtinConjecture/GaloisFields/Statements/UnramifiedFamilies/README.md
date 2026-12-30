@@ -16,17 +16,49 @@ One exit from this directory is [SymmetricMeasurability](SymmetricMeasurability.
 
 [UnramifiedFamilies/SymmetricMeasurability](SymmetricMeasurability.lean) → [UnramifiedWhittaker/ConjugateParameters](../../PadicGroups/UnramifiedWhittaker/ConjugateParameters.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricMeasurability.lean](SymmetricMeasurability.lean#L9) at line 9
+## Statement of `triv_iff`
 
-~~~lean
-def SymMeas {Ω : Type} [MeasurableSpace Ω] {N : ℕ} (e : Ω → Fin N → ℂ) : Prop :=
-~~~
+In a related module on the import path, [InertTestFunctions.WhittakerValue](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/WhittakerValue.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedRepresentations.lean](UnramifiedRepresentations.lean#L13) at line 13
+- $( n : \mathbb{Z} )$
 
-~~~lean
-def IsUnramifiedCharWithValue (w : RamanujanSelberg.Pl k) (c : (LocalCorrespondence.lf w).Kˣ →* ℂˣ) (u : ℂ) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Triv} \thinspace Q . \mathsf{Dy} \thinspace ( n - d ) \leftrightarrow \mathsf{Triv} \thinspace Q . \mathsf{Dx} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triv_iff
+    (n : ℤ) :
+    Triv Q.Dy (n - d) ↔ Triv Q.Dx n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFamily"]
+    m1["WhittakerValue"]
+    m2["WhittakerFamily"]
+    m3["SymmetricMeasurability"]
+    m4["SphericalTranslate"]
+    m5["InertWhittakerFunction"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[UnramifiedFamilies.LocalFamily](LocalFamily.lean) · [InertTestFunctions.WhittakerValue](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/WhittakerValue.lean) · [UnramifiedFamilies.WhittakerFamily](WhittakerFamily.lean) · [UnramifiedFamilies.SymmetricMeasurability](SymmetricMeasurability.lean) · [UnramifiedWhittaker.SphericalTranslate](../../PadicGroups/UnramifiedWhittaker/SphericalTranslate.lean) · [UnramifiedTestFunctions.InertWhittakerFunction](../../PadicGroups/UnramifiedTestFunctions/InertWhittakerFunction.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [UnramifiedFamilies/LocalFamily](LocalFamily.lean) → [InertTestFunctions/WhittakerValue](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions/WhittakerValue.lean) |
 | CompactMeans | 2 | [UnramifiedFamilies/WhittakerFamily](WhittakerFamily.lean) → [CompactMeans/Basic](../CompactMeans/Basic.lean) |
 | ConditionalForms | 2 | [UnramifiedFamilies/SatakeExpansions](SatakeExpansions.lean) → [ConditionalForms/Part27](../ConditionalForms/Part27.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

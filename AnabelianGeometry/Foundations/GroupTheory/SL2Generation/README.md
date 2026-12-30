@@ -16,17 +16,65 @@ One exit from this directory is [DeterminantOne](DeterminantOne.lean), imported 
 
 [SL2Generation/DeterminantOne](DeterminantOne.lean) → [WordCompression/InverseGenerates](../../Algebra/WordCompression/InverseGenerates.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantOne.lean](DeterminantOne.lean#L13) at line 13
+## Statement of `slTwo_mem_of_entry_zero_zero_eq_one`
 
-~~~lean
-theorem mem_of_det_eq_one_of_unipotent_mem (B : Module.Basis (Fin 2) R M) (S : Submonoid (Module.End R M))
-~~~
+In this directory, [SL2Generation.ElementaryMatrices](ElementaryMatrices.lean#L28) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentsFromCommutator.lean](UnipotentsFromCommutator.lean#L51) at line 51
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem upper_unipotent_mem_of_isUnit_commutator (B : Module.Basis (Fin 2) R M) (S : Submonoid (Module.End R M))
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( H : \mathsf{Subgroup} \thinspace ( \mathsf{Matrix} . \mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R ) )$
+
+- $( \mathsf{hU} : \forall b : R , \mathsf{slTwoUpperElem} \thinspace b \in H )$
+
+- $( \mathsf{hL} : \forall b : R , \mathsf{slTwoLowerElem} \thinspace b \in H )$
+
+- $( g : \mathsf{Matrix} . \mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R )$
+
+- $( \mathsf{h1} : ( g : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R ) \thinspace 0 \thinspace 0 = 1 )$
+
+Here $\mathbf{N1}$ denotes `SpecialLinearGroup`.
+
+The conclusion is
+
+$$
+g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma slTwo_mem_of_entry_zero_zero_eq_one
+    {R : Type}
+    [CommRing R]
+    (H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) R))
+    (hU : ∀ b : R, slTwoUpperElem b ∈ H)
+    (hL : ∀ b : R, slTwoLowerElem b ∈ H)
+    (g : Matrix.SpecialLinearGroup (Fin 2) R)
+    (h1 : (g : Matrix (Fin 2) (Fin 2) R) 0 0 = 1) :
+    g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenerationData"]
+    m1["ElementaryMatrices"]
+    m2["DeterminantOne"]
+    m3["InverseGenerates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DigitWordLemma.GenerationData](../../Statements/DigitWordLemma/GenerationData.lean) · [SL2Generation.ElementaryMatrices](ElementaryMatrices.lean) · [SL2Generation.DeterminantOne](DeterminantOne.lean) · [WordCompression.InverseGenerates](../../Algebra/WordCompression/InverseGenerates.lean)
 
 ## Files here
 
@@ -56,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebra | 2 | [SL2Generation/DeterminantOne](DeterminantOne.lean) → [WordCompression/InverseGenerates](../../Algebra/WordCompression/InverseGenerates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

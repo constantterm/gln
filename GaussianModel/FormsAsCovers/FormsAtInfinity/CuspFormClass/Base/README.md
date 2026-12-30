@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAtInfinity/
 
 [Base/Main](Main.lean) → [CuspFormClass/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L105) at line 105
+## Statement of `legs_pos`
 
-~~~lean
-theorem eventually_isSlender : ∀ᶠ y₀ in 𝓝[>] 0, ∀ {ψ N d M₁ W}, IsStrict c ψ N d M₁ W → (∀ σ, ψ σ ≠ 0 → |σ| ≤ 1 / 5) → ψ ≤ 1 → Real.exp (-M₁) ≤ y₀ / 2 →
-~~~
+In this directory, [Base.GoodPairs](GoodPairs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrictTransforms.lean](StrictTransforms.lean#L80) at line 80
+- $\lbrace \kappa \rbrace$
 
-~~~lean
-theorem exists_wide : ∃ τ, IsDivisor τ ∧ τ.FactorsThrough c ∧ ∀ q, IsQuaternion (c q) → |spot (c q)| ≤ 1 / 5 → depth (c q) ≤ τ q := by
-~~~
+- $( h : \mathsf{HasLabel} \thinspace K \thinspace ( \mathsf{view} \thinspace p . \mathsf{chain} \thinspace 1 ) \thinspace \kappa \thinspace x )$
+
+The conclusion is
+
+$$
+0 \lt p . \mathsf{chain} . z \land 0 \lt p . \mathsf{chain} . \mathsf{mirror} . z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem legs_pos
+    {κ}
+    (h : HasLabel K (view p.chain 1) κ x) :
+    0 < p.chain.z ∧ 0 < p.chain.mirror.z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPlaces"]
+    m1["GoodPairs"]
+    m2["GaussianPlanarChains"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Poles.GoodPlaces](../../Poles/GoodPlaces.lean) · [Base.GoodPairs](GoodPairs.lean) · [Polarisation.GaussianPlanarChains](../../Polarisation/GaussianPlanarChains.lean) · [Base.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Base/StrictTransforms](StrictTransforms.lean) → [Boundary/UnitBands](../../../MainTheorem/Boundary/UnitBands.lean) |
 | Graphs | 1 | [Base/Main](Main.lean) → [Graphs/IsolatingDivisor](../Graphs/IsolatingDivisor.lean) |
 | Main.lean | 1 | [Base/Main](Main.lean) → [CuspFormClass/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

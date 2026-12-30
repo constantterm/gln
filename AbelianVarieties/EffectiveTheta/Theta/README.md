@@ -16,17 +16,45 @@ One exit from this directory is [PointsExist](PointsExist.lean), imported by [Ef
 
 [Theta/PointsExist](PointsExist.lean) → [Variety/Existence](../Variety/Existence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PointsExist.lean](PointsExist.lean#L143) at line 143
+## Statement of `jacobi_I_ne_zero`
 
-~~~lean
-theorem nullPointsExist : NullPointsExist := by
-~~~
+In this directory, [Theta.PointsExist](PointsExist.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivatives.lean](Derivatives.lean#L105) at line 105
+- $( s : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem hasDerivAt_tr (h : InSiegelHalfSpace₂ Ω) (c a : V ν) : HasDerivAt (fun t : ℝ => tr 1 c (ThetaSeriesValue Ω) (t • a))
-~~~
+The conclusion is
+
+$$
+\mathsf{jacobi} \thinspace s \thinspace 0 \thinspace I \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jacobi_I_ne_zero
+    (s : Fin 2) :
+    jacobi s 0 I ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic"]
+    m1["PointsExist"]
+    m2["Derivatives"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Theta.Algebraic](Algebraic.lean) · [Theta.PointsExist](PointsExist.lean) · [Theta.Derivatives](Derivatives.lean) · [Variety.Existence](../Variety/Existence.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Variety | 2 | [Theta/PointsExist](PointsExist.lean) → [Variety/Existence](../Variety/Existence.lean) |
 | Fourier | 1 | [Theta/Derivatives](Derivatives.lean) → [Fourier/Theta](../Fourier/Theta.lean) |
 | Motives | 1 | [Theta/Main](Main.lean) → [CanonicalLifts/ThetaConstantHeight](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/ThetaConstantHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

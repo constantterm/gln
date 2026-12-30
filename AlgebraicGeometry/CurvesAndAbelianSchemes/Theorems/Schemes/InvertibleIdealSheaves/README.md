@@ -16,17 +16,52 @@ One exit from this directory is [InverseModuleInvertible](InverseModuleInvertibl
 
 [InvertibleIdealSheaves/InverseModuleInvertible](InverseModuleInvertible.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InverseModuleInvertible.lean](InverseModuleInvertible.lean#L36) at line 36
+## Statement of `_root_.AlgebraicGeometry.Scheme.IdealSheafData.mem_sectionsIdeal_iff`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.isInvertible_invModule
-~~~
+In this directory, [InvertibleIdealSheaves.ModuleInvertible](ModuleInvertible.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalSectionZeroScheme.lean](CanonicalSectionZeroScheme.lean#L233) at line 233
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible.zeroSchemeIdeal_invModuleSection
-~~~
+- $( s : \Gamma ( X , U ) )$
+
+The conclusion is
+
+$$
+s \in I . \mathsf{sectionsIdeal} \thinspace U \leftrightarrow I . \mathsf{subscheme} \iota . \mathsf{app} \thinspace U \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma _root_.AlgebraicGeometry.Scheme.IdealSheafData.mem_sectionsIdeal_iff
+    {U : X.Opens}
+    (s : Γ(X, U)) :
+    s ∈ I.sectionsIdeal U ↔ I.subschemeι.app U s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeCartierDivisor"]
+    m1["ModuleInvertible"]
+    m2["Functor"]
+    m3["Monoidal"]
+    m4["CanonicalSection<br/>ZeroScheme"]
+    m5["InverseModuleInvertible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.RelativeCartierDivisor](../../../Definitions/AlgebraicCurve/RelativeCartierDivisor.lean) · [InvertibleIdealSheaves.ModuleInvertible](ModuleInvertible.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [SheafOfModules.Monoidal](../../../Definitions/SheafOfModules/Monoidal.lean) · [InvertibleIdealSheaves.CanonicalSectionZeroScheme](CanonicalSectionZeroScheme.lean) · [InvertibleIdealSheaves.InverseModuleInvertible](InverseModuleInvertible.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [InvertibleIdealSheaves/CanonicalSectionZeroScheme](CanonicalSectionZeroScheme.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) |
 | Definitions | 2 | [InvertibleIdealSheaves/InverseModuleInvertible](InverseModuleInvertible.lean) → [RelativePicard/AbelJacobiFamily](../../../Definitions/RelativePicard/AbelJacobiFamily.lean) |
 | ZeroScheme | 1 | [InvertibleIdealSheaves/ModuleInvertible](ModuleInvertible.lean) → [ZeroScheme/InverseIdealModule](../ZeroScheme/InverseIdealModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

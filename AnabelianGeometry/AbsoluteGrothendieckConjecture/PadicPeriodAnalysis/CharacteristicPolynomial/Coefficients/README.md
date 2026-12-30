@@ -16,17 +16,54 @@ One exit from this directory is [NagataSubstitution](NagataSubstitution.lean), i
 
 [Coefficients/NagataSubstitution](NagataSubstitution.lean) → [SenOperatorTrace/Interpolation](../../../ClosedSurfaceWeights/SenOperatorTrace/Interpolation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NagataSubstitution.lean](NagataSubstitution.lean#L319) at line 319
+## Statement of `nagataSeriesVars_zero`
 
-~~~lean
-theorem tateNagataSubstitution_thm : tateNagataSubstitution := by
-~~~
+In this directory, [Coefficients.NagataSubstitution](NagataSubstitution.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( N : \mathsf{Fin} \thinspace g \to \mathbb{N} )$
 
-~~~lean
-def charpolyApproxAtRadius : Prop :=
-~~~
+- $( s : \mathsf{Fin} \thinspace g \to R )$
+
+Here $\mathbf{N1}$ denotes `nagataSeriesVars`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace N \thinspace s \thinspace 0 = X \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nagataSeriesVars_zero
+    (N : Fin g → ℕ)
+    (s : Fin g → R) :
+    nagataSeriesVars N s 0 = X 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["NagataSubstitution"]
+    m2["GaussNorm"]
+    m3["Statement"]
+    m4["Main"]
+    m5["Interpolation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Coefficients.NagataSubstitution](NagataSubstitution.lean) · [TateAlgebra.GaussNorm](../../TateAlgebra/GaussNorm.lean) · [Reduction.Statement](../Reduction/Statement.lean) · [Coefficients.Main](Main.lean) · [SenOperatorTrace.Interpolation](../../../ClosedSurfaceWeights/SenOperatorTrace/Interpolation.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reduction | 2 | [Coefficients/Statement](Statement.lean) → [Reduction/Statement](../Reduction/Statement.lean) |
 | ClosedSurfaceWeights | 1 | [Coefficients/NagataSubstitution](NagataSubstitution.lean) → [SenOperatorTrace/Interpolation](../../../ClosedSurfaceWeights/SenOperatorTrace/Interpolation.lean) |
 | GaussField | 1 | [Coefficients/Statement](Statement.lean) → [GaussField/Slices](../GaussField/Slices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

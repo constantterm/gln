@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [InfiniteGeomet
 
 [Measures/Basic](Basic.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L74) at line 74
+## Statement of `g1_ci`
 
-~~~lean
-theorem fixedMeasuresVanish_holds : FixedMeasuresVanish := fun p _ O _ _ _ V _ c μ y m yn h => by
-~~~
+In this directory, [Measures.CocycleBound](CocycleBound.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L95) at line 95
+- $( y : O )$
 
-~~~lean
-theorem g1_of (hFM : FixedMeasuresVanish) : G1 := by
-~~~
+The conclusion is
+
+$$
+\Gamma . c \thinspace y^{-1} = - \Gamma . \rho \thinspace y^{-1} \thinspace ( \Gamma . c \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g1_ci
+    (y : O) :
+    Γ.c y⁻¹ = - Γ.ρ y⁻¹ (Γ.c y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantConstants"]
+    m1["CocycleBound"]
+    m2["HermitianFunction"]
+    m3["TopCocycleBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Measures.InvariantConstants](InvariantConstants.lean) · [Measures.CocycleBound](CocycleBound.lean) · [Measures.HermitianFunction](HermitianFunction.lean) · [Cocycles.TopCocycleBound](../Cocycles/TopCocycleBound.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Preliminaries.lean | 5 | [Measures/Basic](Basic.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
 | Cocycles | 1 | [Measures/CocycleBound](CocycleBound.lean) → [Cocycles/TopCocycleBound](../Cocycles/TopCocycleBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

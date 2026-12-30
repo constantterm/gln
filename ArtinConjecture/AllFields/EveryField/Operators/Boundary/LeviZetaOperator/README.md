@@ -16,17 +16,54 @@ One exit from this directory is [ZetaPairing](ZetaPairing.lean), imported by [Op
 
 [LeviZetaOperator/ZetaPairing](ZetaPairing.lean) → [Boundary/LatticeCount](../LatticeCount.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ZetaPairing.lean](ZetaPairing.lean#L214) at line 214
+## Statement of `inner_iff`
 
-~~~lean
-theorem zeta_eq {f cL} (hf : IsLFund X f) (hc : IsLKer X S' χ cL) : leviZeta X S' (lcoef p S σ) A f cL la =
-~~~
+In this directory, [LeviZetaOperator.TotalSystem](TotalSystem.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralMeasure.lean](CentralMeasure.lean#L131) at line 131
+- $\lbrace s : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace K \thinspace N ) \rbrace$
 
-~~~lean
-theorem zeta_cen {κ ω} (hκ : IsCentral X (lcoef p S σ) κ ω) : Htpy R 0 (leviZeta X S' (lcoef p S σ) A f (cenKer X κ cL) la)
-~~~
+- $\lbrace a \rbrace$
+
+Here $\mathbf{N1}$ denotes `SubspaceFlagVertex`.
+
+The conclusion is
+
+$$
+a \in X . \mathsf{alive} \thinspace \varnothing \thinspace s \leftrightarrow \mathsf{Inner} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_iff
+    {s : List (SubspaceFlagVertex K N)}
+    {a} :
+    a ∈ X.alive ∅ s ↔ Inner s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistributionFamilies"]
+    m1["TotalSystem"]
+    m2["Defs"]
+    m3["CorrespondenceProduct"]
+    m4["ZetaPairing"]
+    m5["LeviKernels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KernelFaces.DistributionFamilies](../../KernelFaces/DistributionFamilies.lean) · [LeviZetaOperator.TotalSystem](TotalSystem.lean) · [Boundary.Defs](../Defs.lean) · [Chains.CorrespondenceProduct](../../../../Chains/CorrespondenceProduct.lean) · [LeviZetaOperator.ZetaPairing](ZetaPairing.lean) · [LeviZetaOperator.LeviKernels](LeviKernels.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Levi.lean | 2 | [LeviZetaOperator/CentralMeasure](CentralMeasure.lean) → [Boundary/Levi](../Levi.lean) |
 | LatticeCount.lean | 1 | [LeviZetaOperator/ZetaPairing](ZetaPairing.lean) → [Boundary/LatticeCount](../LatticeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

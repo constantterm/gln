@@ -16,17 +16,49 @@ One exit from this directory is [TateExtension](TateExtension.lean), imported by
 
 [Derivation/TateExtension](TateExtension.lean) → [GaussField/TateCompleteness](../GaussField/TateCompleteness.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TateExtension.lean](TateExtension.lean#L175) at line 175
+## Statement of `truncFirstVarDegree_zero`
 
-~~~lean
-theorem leibnizMapExtendsToTate_thm : leibnizMapExtendsToTate := by
-~~~
+In this directory, [Derivation.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L109) at line 109
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace ( g + 1 ) ) \thinspace C^{\prime} )$
 
-~~~lean
-theorem sliceTateDerivationExists_thm : sliceTateDerivationExists := by
-~~~
+Here $\mathbf{N1}$ denotes `truncFirstVarDegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace 0 \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem truncFirstVarDegree_zero
+    (f : MvPowerSeries (Fin (g + 1)) C') :
+    truncFirstVarDegree 0 f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussFieldDerivation"]
+    m1["Derivation.Main"]
+    m2["Slices"]
+    m3["ConstantsAndVariable"]
+    m4["LatticeDescent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Derivation.GaussFieldDerivation](GaussFieldDerivation.lean) · [Derivation.Main](Main.lean) · [GaussField.Slices](../GaussField/Slices.lean) · [FirstVariable.ConstantsAndVariable](../../../LeafBundles/RadiusChange/FirstVariable/ConstantsAndVariable.lean) · [LatticeDescent.Main](../LatticeDescent/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeDescent | 2 | [Derivation/Main](Main.lean) → [LatticeDescent/Main](../LatticeDescent/Main.lean) |
 | GaussField | 1 | [Derivation/TateExtension](TateExtension.lean) → [GaussField/TateCompleteness](../GaussField/TateCompleteness.lean) |
 | LeafBundles | 1 | [Derivation/Main](Main.lean) → [FirstVariable/ConstantsAndVariable](../../../LeafBundles/RadiusChange/FirstVariable/ConstantsAndVariable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

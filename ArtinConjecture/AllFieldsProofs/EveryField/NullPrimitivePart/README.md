@@ -16,17 +16,49 @@ One exit from this directory is [RegularParameter](RegularParameter.lean), impor
 
 [NullPrimitivePart/RegularParameter](RegularParameter.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularParameter.lean](RegularParameter.lean#L8) at line 8
+## Statement of `assoc`
 
-~~~lean
-theorem regular_of_sup {B : Type} [CommRing B] [IsLocalRing B] [IsNoetherianRing B] {I : Ideal B} {w : B}
-~~~
+In a related module on the import path, [RankInduction.Germs](../../../AllFields/EveryField/RankInduction/Germs.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L76) at line 76
+- $( x : A )$
 
-~~~lean
-theorem prim_null {X : OrdinaryComplexParts B Ω} {𝔐 : Set Ω} {θ : Ω → B} {e : Ω →₀ B} (h : X.Prim 𝔐 θ e) {f : B →+* K}
-~~~
+The conclusion is
+
+$$
+\exists r \thinspace u , \mathsf{IsUnit} \thinspace u \land x = u \cdot \varphi \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem assoc
+    (x : A) :
+    ∃ r u, IsUnit u ∧ x = u * φ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["RegularParameter"]
+    m2["RegularLocalRings"]
+    m3["PrimitiveIdempotents"]
+    m4["AnalyticRingDefs"]
+    m5["Ribbons"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[RankInduction.Germs](../../../AllFields/EveryField/RankInduction/Germs.lean) · [NullPrimitivePart.RegularParameter](RegularParameter.lean) · [RigidSpaces.RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) · [Join.PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) · [RankInduction.AnalyticRingDefs](../../../AllFields/EveryField/RankInduction/AnalyticRingDefs.lean) · [RankInduction.Ribbons](../../../AllFields/EveryField/RankInduction/Ribbons.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [NullPrimitivePart/RegularParameter](RegularParameter.lean) → [Join/PrimitiveIdempotents](../../../AllFields/EveryField/RankInduction/Exchange/Join/PrimitiveIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [TwoGeneratorIdeal/Main](Main.lean) → [FontaineTheta/SimpleZero](../../PadicHodgeTheory/FontaineTheta/SimpleZero.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `T_mem`
 
-~~~lean
-theorem twoGeneratorIdeal_holds : RegularSequenceIdealPowers := by
-~~~
+In this directory, [TwoGeneratorIdeal.PowersSeparated](PowersSeparated.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowersSeparated.lean](PowersSeparated.lean#L83) at line 83
+- $( p \thinspace T : A )$
 
-~~~lean
-theorem sep (pr : A →+* O) (p T : A) (hker : ∀ a, pr a = 0 ↔ p ∣ a) (hnzd : ∀ a, p * a = 0 → a = 0)
-~~~
+- $( n : \mathbb{N} )$
+
+- $( c : A )$
+
+The conclusion is
+
+$$
+c \cdot T^{( n + 1 )} \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace p , T \rbrace^{n}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_mem
+    (p T : A)
+    (n : ℕ)
+    (c : A) :
+    c * T ^ (n + 1) ∈ Ideal.span {p, T} ^ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersSeparated"]
+    m1["Main"]
+    m2["SimpleZero"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TwoGeneratorIdeal.PowersSeparated](PowersSeparated.lean) · [TwoGeneratorIdeal.Main](Main.lean) · [FontaineTheta.SimpleZero](../../PadicHodgeTheory/FontaineTheta/SimpleZero.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 2 | [TwoGeneratorIdeal/Main](Main.lean) → [FontaineTheta/SimpleZero](../../PadicHodgeTheory/FontaineTheta/SimpleZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Distributions](Distributions.lean), imported by
 
 [Basic/Distributions](Distributions.lean) → [Local/Integration](../../OrdinaryChains/Local/Integration.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Distributions.lean](Distributions.lean#L262) at line 262
+## Statement of `act_mem_punct`
 
-~~~lean
-theorem IsDist.exists_pi {m : ι → Set X → R} (h : ∀ i, IsDist (O i) (m i)) :
-~~~
+In this directory, [Basic.Action](Action.lean#L135) gives the following theorem. Section variables and instances remain in scope.
 
-From [KuhnCube.lean](KuhnCube.lean#L93) at line 93
+The conclusion is
 
-~~~lean
-theorem kuhn_cup {a b : ℕ} (m : List V → List V → M) (w : Finset (Fin a) → Finset (Fin b) → V)
-~~~
+$$
+\mathsf{act} \thinspace P \thinspace \gamma \thinspace y \in \mathsf{punct} \thinspace P \leftrightarrow y \in \mathsf{punct} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mem_punct :
+    act P γ y ∈ punct P ↔ y ∈ punct P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Action"]
+    m2["StrongApproximation"]
+    m3["AdelicDomains"]
+    m4["Basic"]
+    m5["LocalisationFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerClass.Defs](../Defs.lean) · [Basic.Action](Action.lean) · [Adele.StrongApproximation](../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele/StrongApproximation.lean) · [MayerVietoris.AdelicDomains](../../../EveryField/Operators/MayerVietoris/AdelicDomains.lean) · [KroneckerClass.Basic](../Basic.lean) · [Euler.LocalisationFormula](../Euler/LocalisationFormula.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 5 | [Basic/KuhnCube](KuhnCube.lean) → [KernelFaces/DistributionFamilies](../../../EveryField/Operators/KernelFaces/DistributionFamilies.lean) |
 | Affine | 4 | [Basic/Action](Action.lean) → [Monic/Balls](../Affine/Monic/Balls.lean) |
 | OrdinaryChains | 4 | [Basic/Distributions](Distributions.lean) → [Local/Integration](../../OrdinaryChains/Local/Integration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

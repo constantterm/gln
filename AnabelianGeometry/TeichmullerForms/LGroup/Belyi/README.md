@@ -16,11 +16,49 @@ One exit from this directory is [Polynomials](Polynomials.lean), imported by [Te
 
 [Belyi/Polynomials](Polynomials.lean) → [LGroup/Belyi](../Belyi.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Polynomials.lean](Polynomials.lean#L95) at line 95
+## Statement of `exists_eval_eq`
 
-~~~lean
-theorem exists_isBelyi_comp {f : (algebraicClosure ℚ k)[X]} (hf : f.natDegree ≠ 0) :
-~~~
+In this directory, [Belyi.Polynomials](Polynomials.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b \thinspace c : \mathbb{Q} \rbrace$
+
+- $( \mathsf{hab} : a \lt b )$
+
+- $( \mathsf{hbc} : b \lt c )$
+
+The conclusion is
+
+$$
+\exists f : \mathbb{Q} [ X ] , f . \mathsf{natDegree} \ne 0 \land f . \mathsf{eval} \thinspace a = f . \mathsf{eval} \thinspace c \land \forall z : k , \mathsf{aeval} \thinspace z \thinspace f . \mathsf{derivative} = 0 \to z = a \lor z = b \lor z = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_eq
+    {a b c : ℚ}
+    (hab : a < b)
+    (hbc : b < c) :
+    ∃ f : ℚ[X], f.natDegree ≠ 0 ∧ f.eval a = f.eval c ∧ ∀ z : k, aeval z f.derivative = 0 → z = a ∨ z = b ∨ z = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomials"]
+    m1["Belyi"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Belyi.Polynomials](Polynomials.lean) · [LGroup.Belyi](../Belyi.lean) · [LGroup.Main](../Main.lean)
 
 ## Files here
 
@@ -37,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Belyi.lean | 1 | [Belyi/Polynomials](Polynomials.lean) → [LGroup/Belyi](../Belyi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Square/FiltrationSums](Square/FiltrationSums.le
 
 [Square/FiltrationSums](Square/FiltrationSums.lean) → [Equation/Theta](../Equation/Theta.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Square/FiltrationSums.lean](Square/FiltrationSums.lean#L38) at line 38
+## Statement of `rks_shift`
 
-~~~lean
-theorem Decides.sum (h : Decides S 𝓖) (f : IsFiltration S 𝔞) (g : IsFiltration S 𝔟) (p : 0 < D.1) (q : 0 < D.2) (unit : ∃ σ ∈ 𝔞 1 D, IsUnit σ) (mem : b ∈ S.sec D)
-~~~
+In this directory, [Skoda.Eigenvalues](Eigenvalues.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Square/AmbientStages.lean](Square/AmbientStages.lean#L18) at line 18
+- $( s )$
 
-~~~lean
-theorem hasStages {K F : Type} [OpField K] [OpField F] [Consts K F] [Serves K F] {κ} {Z : Submodule (Values K)ᵐᵒᵖ (Variety.Ambient K F iteratedPairUltrafilter κ)} (fg : Z.FG)
-~~~
+The conclusion is
+
+$$
+\mathsf{rks} \thinspace s \thinspace b = \mathsf{rks} \thinspace ( s + \omega ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rks_shift
+    (s) :
+    rks s b = rks (s + ω) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeEigenvalues"]
+    m1["Eigenvalues"]
+    m2["ReesLatticeAction"]
+    m3["SpecialisationMeasure"]
+    m4["StructureModule"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ModeratePlaces.LatticeEigenvalues](../../../AllRanks/ModeratePlaces/LatticeEigenvalues.lean) · [Skoda.Eigenvalues](Eigenvalues.lean) · [Skoda.ReesLatticeAction](ReesLatticeAction.lean) · [ModeratePlaces.SpecialisationMeasure](../../../AllRanks/ModeratePlaces/SpecialisationMeasure.lean) · [Square.StructureModule](Square/StructureModule.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickDiagonal | 2 | [Square/Main](Square/Main.lean) → [ThickDiagonal/Orders](../ThickDiagonal/Orders.lean) |
 | Flows | 1 | [Skoda/FractionField](FractionField.lean) → [Flows/Units](../Flows/Units.lean) |
 | LongProducts | 1 | [Skoda/ReesLattice](ReesLattice.lean) → [LongProducts/OperatorHulls](../LongProducts/OperatorHulls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

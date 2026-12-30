@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [HyperspecialSubgroups/Main](Main.lean) → [ConjugateSelfDual/NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `exists_moved`
 
-~~~lean
-theorem tHyp : HyperspecialSubgroupProperties := by
-~~~
+In this directory, [HyperspecialSubgroups.Main](Main.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [HermitianMatricesLocalRing.lean](HermitianMatricesLocalRing.lean#L364) at line 364
+The conclusion is
 
-~~~lean
-theorem std_of_stab (hv : ∀ x, v (star x) = v x) {β : k} (hβ : β + star β = 1) (hβ' : v β ≤ 1)
-~~~
+$$
+\exists a : \mathsf{Ew} \thinspace E \thinspace w , \mathsf{Valued} . v \thinspace a \le 1 \land \mathsf{cw} \thinspace C \thinspace \mathsf{hw} \thinspace a \ne a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_moved :
+    ∃ a : Ew E w, Valued.v a ≤ 1 ∧ cw C hw a ≠ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsAreNorms"]
+    m1["Main"]
+    m2["UnitaryGroupDefs"]
+    m3["ConjugateSelfDual.<br/>NonSplitPlaces"]
+    m4["HermitianIdeles"]
+    m5["AlgebrasWithInvolution.<br/>NonSplitPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyperspecialSubgroups.UnitsAreNorms](UnitsAreNorms.lean) · [HyperspecialSubgroups.Main](Main.lean) · [DefiniteUnitaryGroups.UnitaryGroupDefs](../../AutomorphicForms/DefiniteUnitaryGroups/UnitaryGroupDefs.lean) · [ConjugateSelfDual.NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) · [CMExtension.HermitianIdeles](../../ClassFieldTheory/CMExtension/HermitianIdeles.lean) · [AlgebrasWithInvolution.NonSplitPlaces](../../Adeles/AlgebrasWithInvolution/NonSplitPlaces.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalMatching | 2 | [HyperspecialSubgroups/Main](Main.lean) → [LocalMatching/HermitianNorms](../LocalMatching/HermitianNorms.lean) |
 | ModuliSpaces | 2 | [HyperspecialSubgroups/HermitianMatricesLocalRing](HermitianMatricesLocalRing.lean) → [PELDatum/AdelicIdempotents](../../ModuliSpaces/PELDatum/AdelicIdempotents.lean) |
 | NumberFields | 2 | [HyperspecialSubgroups/UnitsAreNorms](UnitsAreNorms.lean) → [Landherr/FiniteRingHilbert90](../../NumberFields/Landherr/FiniteRingHilbert90.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Lemmas/Part03](Lemmas/Part03.lean), imported by
 
 [Lemmas/Part03](Lemmas/Part03.lean) → [Prym/Separation](../../../../ReciprocityLaw/Prym/Separation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L87) at line 87
+## Statement of `gm_conj`
 
-~~~lean
-theorem layer_field_carries_proP_group {Ω Q : Type} [Field Ω] [Algebra (PadicAlgCl p) Ω] [IsAlgClosed Ω] [Group Q] [TopologicalSpace Q] {M L : IntermediateField (PadicAlgCl p) Ω} {h : Ge M →* P} {I} (mc…
-~~~
+In this subtree, [Lemmas.Part51](Lemmas/Part51.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part56.lean](Lemmas/Part56.lean#L76) at line 76
+- $( \mathsf{hx} : \pi . \mathsf{ker} = j . \mathsf{range} )$
 
-~~~lean
-theorem lm_holds : ProLGroupLimitStatement := by
-~~~
+- $( e : E )$
+
+- $( y : P )$
+
+The conclusion is
+
+$$
+\exists z , j \thinspace z = e \cdot j \thinspace y \cdot e^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_conj
+    (hx : π.ker = j.range)
+    (e : E)
+    (y : P) :
+    ∃ z, j z = e * j y * e⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part51"]
+    m2["Preliminaries"]
+    m3["Part04"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Reduction.Part01](Reduction/Part01.lean) · [Lemmas.Part51](Lemmas/Part51.lean) · [Part03.Preliminaries](Preliminaries.lean) · [Main.Part04](../Main/Part04.lean) · [Lemmas.Part03](Lemmas/Part03.lean)
 
 ## Subdirectories
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part11 | 4 | [Lemmas/Part01](Lemmas/Part01.lean) → [Lemmas/Part09](../Part11/Lemmas/Part09.lean) |
 | ReciprocityLaw | 3 | [Lemmas/Part03](Lemmas/Part03.lean) → [Prym/Separation](../../../../ReciprocityLaw/Prym/Separation.lean) |
 | Main | 1 | [Part03/Preliminaries](Preliminaries.lean) → [Main/Part04](../Main/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

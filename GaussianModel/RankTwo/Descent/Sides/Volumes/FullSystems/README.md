@@ -16,17 +16,68 @@ One exit from this directory is [Main](Main.lean), imported by [Sides/Volumes/Ta
 
 [FullSystems/Main](Main.lean) → [Volumes/TailEmbeddings](../TailEmbeddings.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_move`
 
-~~~lean
-theorem Rational.even_of_full (x : 𝓕.Rational X) (a0 : ∀ i, 0 < a i) (deg : ∀ i, 𝓕.deg X i ≤ a i) (full : ∏ i, a i ≤ 𝓕.hull X (∏ i, a i)) : 𝓕.Even X a := by
-~~~
+In this directory, [FullSystems.KernelSlopes](KernelSlopes.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TargetSlope.lean](TargetSlope.lean#L41) at line 41
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem upper_nonpos (x : 𝓕.UpperLe X b) (a0 : 0 < a) (deg : 𝓕.deg X i ≤ a) (full : a ≤ 𝓕.hullOver {i} X a) : 𝓕.upper X i a ≤ 0 := by
-~~~
+- $[ \mathsf{World} \thinspace L ]$
+
+- $\lbrace N \thinspace A : L . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
+
+- $\lbrace u \thinspace v \thinspace c : \mathbb{R} \rbrace$
+
+- $( p : 0 \le u )$
+
+- $( n : \mathsf{Neutral} \thinspace N )$
+
+- $( l : A \le N )$
+
+- $( h : \mathsf{skewHt} \thinspace u \thinspace v \thinspace A \lt c )$
+
+Here $\mathbf{N1}$ denotes `IsSubbundlePair`.
+
+The conclusion is
+
+$$
+\exists B , \mathbf{N1} \thinspace B \thinspace N \land \mathsf{ht} \thinspace B + u \cdot \mathsf{exc} \thinspace B \thinspace A + v \cdot \mathsf{exc} \thinspace A \thinspace B \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_move
+    {L : Lin}
+    [World L]
+    {N A : L.Sub Unit}
+    {u v c : ℝ}
+    (p : 0 ≤ u)
+    (n : Neutral N)
+    (l : A ≤ N)
+    (h : skewHt u v A < c) :
+    ∃ B, IsSubbundlePair B N ∧ ht B + u * exc B A + v * exc A B ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["KernelSlopes"]
+    m2["Main"]
+    m3["TailEmbeddings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FullSystems.Fibre](Fibre.lean) · [FullSystems.KernelSlopes](KernelSlopes.lean) · [FullSystems.Main](Main.lean) · [Volumes.TailEmbeddings](../TailEmbeddings.lean)
 
 ## Files here
 
@@ -55,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 1 | [FullSystems/Main](Main.lean) → [FullSystems/Basic](../../../../../SteinbergRankThree/Descent/RationalApproximation/FullSystems/Basic.lean) |
 | TailEmbeddings.lean | 1 | [FullSystems/Main](Main.lean) → [Volumes/TailEmbeddings](../TailEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

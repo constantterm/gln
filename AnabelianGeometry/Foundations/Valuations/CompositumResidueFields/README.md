@@ -16,17 +16,71 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [CompositumResidueFields/Main](Main.lean) → [ConstantBaseChange/Main](../../Assembly/ConstantBaseChange/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `aeval_mem_valuationSubring_of_constants_mem₂`
 
-~~~lean
-theorem compositumRationalPlaces_proof : CompositumRationalPlaces :=
-~~~
+In this directory, [CompositumResidueFields.PolynomialLipschitz](PolynomialLipschitz.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cardinality.lean](Cardinality.lean#L11) at line 11
+- $\lbrace M \thinspace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem residueFieldCardOfPowFixed_proof : ResidueFieldCardOfPowFixed := by
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace M ]$
+
+- $( v : \mathbf{N1} \thinspace M )$
+
+- $( \mathsf{hk} : \forall c : k , \mathsf{algebraMap} \thinspace k \thinspace M \thinspace c \in v )$
+
+- $( t : M )$
+
+- $( \mathsf{ht} : t \in v )$
+
+- $( h : \mathsf{Polynomial} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace t \thinspace h \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_mem_valuationSubring_of_constants_mem₂
+    {M k : Type}
+    [Field M]
+    [Field k]
+    [Algebra k M]
+    (v : ValuationSubring M)
+    (hk : ∀ c : k, algebraMap k M c ∈ v)
+    (t : M)
+    (ht : t ∈ v)
+    (h : Polynomial k) :
+    aeval t h ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PolynomialLipschitz"]
+    m2["IrreducibleFactor"]
+    m3["CoprimeUnit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CompositumResidueFields.Statement](Statement.lean) · [CompositumResidueFields.PolynomialLipschitz](PolynomialLipschitz.lean) · [CompositumResidueFields.IrreducibleFactor](IrreducibleFactor.lean) · [CompositumResidueFields.CoprimeUnit](CoprimeUnit.lean)
 
 ## Files here
 
@@ -79,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CompositumResidueFields/Main](Main.lean) → [ConstantBaseChange/Main](../../Assembly/ConstantBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

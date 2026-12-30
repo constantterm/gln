@@ -16,17 +16,63 @@ One exit from this directory is [RootOrder](RootOrder.lean), imported by [Hyperb
 
 [FieldMaps/RootOrder](RootOrder.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootOrder.lean](RootOrder.lean#L18) at line 18
+## Statement of `mem_of_valuation_mul_one_sub_eq_one`
 
-~~~lean
-theorem rootOrder_holds : ConstantOfAllPPowerRoots := by
-~~~
+In this directory, [FieldMaps.ThricePuncturedLineImage](ThricePuncturedLineImage.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisModel/Main.lean](GaloisModel/Main.lean#L82) at line 82
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem infiniteImageExamples_holds : InfiniteImageExamples := by
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( V : \mathbf{N1} \thinspace \Omega )$
+
+- $\lbrace t : \Omega \rbrace$
+
+- $( h : V . \mathsf{valuation} \thinspace ( t \cdot ( 1 - t ) ) = 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+t \in V \land t^{-1} \in V \land ( t - 1 )^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_valuation_mul_one_sub_eq_one
+    {Ω : Type}
+    [Field Ω]
+    (V : ValuationSubring Ω)
+    {t : Ω}
+    (h : V.valuation (t * (1 - t)) = 1) :
+    t ∈ V ∧ t⁻¹ ∈ V ∧ (t - 1)⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Example"]
+    m1["ThricePuncturedLineImage"]
+    m2["NumberFieldCase"]
+    m3["CommonKernel"]
+    m4["Part01"]
+    m5["TripodOverKernelField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HomConjecture.Example](../../HomConjecture/Example.lean) · [FieldMaps.ThricePuncturedLineImage](ThricePuncturedLineImage.lean) · [ProSigmaFreeGroups.NumberFieldCase](../../ProSigmaFreeGroups/NumberFieldCase.lean) · [Reductions.CommonKernel](../Reductions/CommonKernel.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [LinearRepresentations.TripodOverKernelField](../LinearRepresentations/TripodOverKernelField.lean)
 
 ## Subdirectories
 
@@ -77,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 6 | [Lemmas/Part03](Lemmas/Part03.lean) → [Transcendence/ClosedSubfieldMap](../../Birational/Transcendence/ClosedSubfieldMap.lean) |
 | AbsoluteProP | 1 | [TowerMaps/PPowerRoots](TowerMaps/PPowerRoots.lean) → [Cubics/RationalResidues](../../AbsoluteProP/Cubics/RationalResidues.lean) |
 | BigImage | 1 | [LevelMaps/ThricePuncturedLine](LevelMaps/ThricePuncturedLine.lean) → [GaloisTowers/CoveringsAndCusps](../BigImage/GaloisTowers/CoveringsAndCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

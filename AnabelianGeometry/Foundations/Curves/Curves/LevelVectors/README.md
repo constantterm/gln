@@ -16,17 +16,53 @@ One exit from this directory is [PowerDecomposition](PowerDecomposition.lean), i
 
 [LevelVectors/PowerDecomposition](PowerDecomposition.lean) → [CartierOperator/ComponentRegularity](../../CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerDecomposition.lean](PowerDecomposition.lean#L18) at line 18
+## Statement of `goodRed_mem_and_inv_mem_of_valuation_eq_one`
 
-~~~lean
-theorem infiniteOrderEqZero_holds (q : ℕ) : InfiniteOrderEqZero.{0} q := infiniteOrderEqZeroImplication_holds.{0} q (valueZPowUniformizer_holds q)
-~~~
+In this directory, [LevelVectors.LogarithmicDerivatives](LogarithmicDerivatives.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeDegreeDimension.lean](LargeDegreeDimension.lean#L62) at line 62
+- $( G : V . \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem finrank_LSp_of_large_degree (hB : CurveBasicProperties.{u}) (hR : RiemannRochAlgClosed.{u}) {k F : Type u} [Field k] [IsAlgClosed k]
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : G . A . \mathsf{valuation} \thinspace f = 1 )$
+
+The conclusion is
+
+$$
+f \in G . A \land f^{-1} \in G . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_mem_and_inv_mem_of_valuation_eq_one
+    (G : V.GoodRed E O F Fb)
+    {f : F}
+    (hf : G.A.valuation f = 1) :
+    f ∈ G.A ∧ f⁻¹ ∈ G.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelVectors.Defs"]
+    m1["LogarithmicDerivatives"]
+    m2["Descent"]
+    m3["HolomorphicForms.Defs"]
+    m4["Additivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LevelVectors.Defs](Defs.lean) · [LevelVectors.LogarithmicDerivatives](LogarithmicDerivatives.lean) · [LevelVectors.Descent](Descent.lean) · [HolomorphicForms.Defs](../HolomorphicForms/Defs.lean) · [LevelVectors.Additivity](Additivity.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NetOfFunctions | 2 | [LevelVectors/LargeDegreeDimension](LargeDegreeDimension.lean) → [NetOfFunctions/DoubleZero](../../NetOfFunctions/DoubleZero.lean) |
 | ReductionOfPlaces | 2 | [LevelVectors/LargeDegreeDimension](LargeDegreeDimension.lean) → [ReductionOfPlaces/DimensionUpperBound](../../ReductionOfPlaces/DimensionUpperBound.lean) |
 | WildCovers | 2 | [LevelVectors/PowerDecomposition](PowerDecomposition.lean) → [FunctionFields/PlacesAndForms](../../../WildCovers/FunctionFields/PlacesAndForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

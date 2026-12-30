@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Zero
 
 [ThetaDivisor/Main](Main.lean) → [Zeros/Primes](../Primes.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `le`
 
-~~~lean
-theorem thetaNonneg {Z : Flow} {L : Lin} [World L] (C : Rules.Square L Z) [C.Wide] [C.Subadditive] [C.Flat] {τ : (Z → ℝ) → ℝ}
-~~~
+In this directory, [ThetaDivisor.MarginAlgebra](MarginAlgebra.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factors.lean](Factors.lean#L40) at line 40
+- $( h : T . \mathsf{Fits} \thinspace f \thinspace a \thinspace b )$
 
-~~~lean
-theorem exists_pointEnsembleRules [C.Subadditive] [C.Flat] (T : Tr Z) (H : ∀ A : Test Z, 0 ≤ A → C.Fin A ∧ C.E A = T.E A) : Nonempty (PointEnsembleRules L T) := by
-~~~
+The conclusion is
+
+$$
+\mu \thinspace f \le a \land \nu \thinspace f \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le
+    (h : T.Fits f a b) :
+    μ f ≤ a ∧ ν f ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestRing"]
+    m1["MarginAlgebra"]
+    m2["RankOneFactors"]
+    m3["DivisorApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaDivisor.TestRing](TestRing.lean) · [ThetaDivisor.MarginAlgebra](MarginAlgebra.lean) · [ThetaDivisor.RankOneFactors](RankOneFactors.lean) · [Configurations.DivisorApproximation](../../../RationalPoints/Construction/Configurations/DivisorApproximation.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 2 | [ThetaDivisor/Factors](Factors.lean) → [Margins/LowerEnvelope](../../../RankTwo/Square/Margins/LowerEnvelope.lean) |
 | Margin | 1 | [ThetaDivisor/Defs](Defs.lean) → [Margin/PositiveTrace](../Margin/PositiveTrace.lean) |
 | Primes.lean | 1 | [ThetaDivisor/Main](Main.lean) → [Zeros/Primes](../Primes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

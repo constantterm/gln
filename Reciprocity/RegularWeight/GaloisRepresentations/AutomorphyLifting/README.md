@@ -16,17 +16,46 @@ One exit from this directory is [CrystallineLifting](CrystallineLifting.lean), i
 
 [AutomorphyLifting/CrystallineLifting](CrystallineLifting.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrystallineLifting.lean](CrystallineLifting.lean#L216) at line 216
+## Statement of `coordPowerValues_eq_powerValues`
 
-~~~lean
-theorem crystalline_lifting_of (h0 : T.PolarisedLiftingPotCrystalline) (hF : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (hA : AutomorphyLifting.E.At) (hU : PolarisedDeformation.K.Up) (hFl : Po…
-~~~
+In this directory, [AutomorphyLifting.AdjugateRankOne](AdjugateRankOne.lean#L763) gives the following theorem. Section variables and instances remain in scope.
 
-From [SymmetricPairingHomomorphism.lean](SymmetricPairingHomomorphism.lean#L1290) at line 1290
+The conclusion is
 
-~~~lean
-theorem FramedDeformation.DefiniteSystemInputs.autLvl_holds : FramedDeformation.DefiniteSystemInputs.AutLvl := FramedDeformation.AutomorphicLevel.autLvl FramedDeformation.AtBSt.levelAtConjugatePlace_holds
-~~~
+$$
+\forall n \lt 2 \cdot m , \mathsf{hvY} \thinspace y \thinspace n = \mathsf{hvT} \thinspace \tau \thinspace h \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordPowerValues_eq_powerValues :
+    ∀ n < 2 * m, hvY y n = hvT τ h n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplierConjugation"]
+    m1["AdjugateRankOne"]
+    m2["Statement"]
+    m3["BlockPath"]
+    m4["RepresentationFromTraces"]
+    m5["FreeModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.MultiplierConjugation](MultiplierConjugation.lean) · [AutomorphyLifting.AdjugateRankOne](AdjugateRankOne.lean) · [LocalLiftingRings.Statement](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/Statement.lean) · [TaylorWilesLevel.BlockPath](../../HeckeAlgebras/TaylorWilesLevel/BlockPath.lean) · [AutomorphyLifting.RepresentationFromTraces](RepresentationFromTraces.lean) · [TaylorWilesLevel.FreeModule](../../HeckeAlgebras/TaylorWilesLevel/FreeModule.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 4 | [AutomorphyLifting/CrystallineLifting](CrystallineLifting.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) |
 | PolarisedLifting | 4 | [AutomorphyLifting/CrystallineLifting](CrystallineLifting.lean) → [PolarisedLifting/CrystallineLocalFamily](../PolarisedLifting/CrystallineLocalFamily.lean) |
 | GaloisPoints | 3 | [AutomorphyLifting/SymmetricPairingHomomorphism](SymmetricPairingHomomorphism.lean) → [GaloisPoints/PointIdeals](../GaloisPoints/PointIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

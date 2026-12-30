@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [SatoTateIndependence/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `same_frobenius`
 
-~~~lean
-theorem twoGroups (F : Type) [Field F] [NumberField F] : TwoGroups F :=
-~~~
+In this directory, [SatoTateIndependence.FrobeniusDensity](FrobeniusDensity.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImagesOverGalois.lean](ImagesOverGalois.lean#L50) at line 50
+- $( t : \mathsf{Along} \thinspace \sigma \thinspace \theta \thinspace \gamma )$
 
-~~~lean
-theorem s_same (alike : St_alike) : St_same := fun ι Γ X Y H H' φ φ' gen P M => by
-~~~
+- $( t^{\prime} : \mathsf{Along} \thinspace \sigma^{\prime} \thinspace \theta^{\prime} \thinspace \gamma^{\prime} )$
+
+- $\lbrace v \thinspace z^{\prime} \rbrace$
+
+- $( f : \mathsf{Gb} . \mathsf{IsFrobenius} \thinspace \sigma^{\prime} \thinspace v \thinspace z^{\prime} )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{Gb} . \mathsf{IsFrobenius} \thinspace \sigma \thinspace v \thinspace z \land \gamma \thinspace z = \gamma^{\prime} \thinspace z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_frobenius
+    (t : Along σ θ γ)
+    (t' : Along σ' θ' γ')
+    {v z'}
+    (f : Gb.IsFrobenius σ' v z') :
+    ∃ z, Gb.IsFrobenius σ v z ∧ γ z = γ' z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["FrobeniusDensity"]
+    m2["Main"]
+    m3["LocalMaps"]
+    m4["PairOfSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatoTateIndependence.Steps](Steps.lean) · [SatoTateIndependence.FrobeniusDensity](FrobeniusDensity.lean) · [HasseWeilTransport.Main](../../Clauses/NumberFields/HasseWeilTransport/Main.lean) · [WeilGroups.LocalMaps](../../../Reciprocity/LocalLanglands/WeilGroups/LocalMaps.lean) · [SatoTateIndependence.PairOfSystems](PairOfSystems.lean)
 
 ## Files here
 
@@ -72,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroupUniqueness | 9 | [SatoTateIndependence/EqualCharacters](EqualCharacters.lean) → [LanglandsGroupUniqueness/Quotient](../LanglandsGroupUniqueness/Quotient.lean) |
 | Main.lean | 1 | [SatoTateIndependence/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

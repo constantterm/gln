@@ -16,17 +16,52 @@ One exit from this directory is [Contraction](Contraction.lean), imported by [He
 
 [LocalMatching/Contraction](Contraction.lean) → [Projectors/ActionOnIrreducibles](../../HeckeAlgebras/Projectors/ActionOnIrreducibles.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Contraction.lean](Contraction.lean#L847) at line 847
+## Statement of `mem_doubleCosetSet_one_iff`
 
-~~~lean
-theorem entries_of_mem_congruenceGL {j : ℕ} {X : GL ι (Fv F v)} (h : X ∈ PrincipalCongruenceSubgroupGL v ι j) : (∀ a b, ‖X.val a b‖ ≤ 1) ∧
-~~~
+In this directory, [LocalMatching.HermitianNorms](HermitianNorms.lean#L479) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( K : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem LocalDoubleCosetMatching.lm_all : InertPointwiseMatching := LocalMatchingReduction₂.lm_of lnD
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+g \in \mathsf{DoubleCosetSet}_{3} \thinspace K \thinspace 1 \leftrightarrow g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_doubleCosetSet_one_iff
+    (K : Subgroup G)
+    (g : G) :
+    g ∈ DoubleCosetSet₃ K 1 ↔ g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParabolicSubgroups"]
+    m1["HermitianNorms"]
+    m2["Topology"]
+    m3["FiniteRingHilbert90"]
+    m4["Contraction"]
+    m5["IwahoriSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetModules.ParabolicSubgroups](../JacquetModules/ParabolicSubgroups.lean) · [LocalMatching.HermitianNorms](HermitianNorms.lean) · [AdelicGroups.Topology](../../Adeles/AdelicGroups/Topology.lean) · [Landherr.FiniteRingHilbert90](../../NumberFields/Landherr/FiniteRingHilbert90.lean) · [LocalMatching.Contraction](Contraction.lean) · [LocalMatching.IwahoriSubgroup](IwahoriSubgroup.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LocalMatching/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | HeckeAlgebras | 1 | [LocalMatching/Contraction](Contraction.lean) → [Projectors/ActionOnIrreducibles](../../HeckeAlgebras/Projectors/ActionOnIrreducibles.lean) |
 | HeckeJacquet | 1 | [LocalMatching/HermitianNorms](HermitianNorms.lean) → [HeckeJacquet/IwahoriFactorisation](../HeckeJacquet/IwahoriFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

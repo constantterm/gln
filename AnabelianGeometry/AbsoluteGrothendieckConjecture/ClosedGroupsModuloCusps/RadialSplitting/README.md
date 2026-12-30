@@ -16,17 +16,49 @@ One exit from this directory is [GaussPointLine](GaussPointLine.lean), imported 
 
 [RadialSplitting/GaussPointLine](GaussPointLine.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussPointLine.lean](GaussPointLine.lean#L11) at line 11
+## Statement of `oneVariableSeriesEquiv_exp`
 
-~~~lean
-theorem gaussLineGradedMatrixImplication_holds (p : ℕ) [Fact p.Prime] : GaussLineGradedMatrixImplication p := by
-~~~
+In this directory, [RadialSplitting.OneVariableSeries](OneVariableSeries.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L47) at line 47
+- $( y : \mathsf{Fin} \thinspace ( 0 + 1 ) \to \mathsf{CC} )$
 
-~~~lean
-theorem e1_main (p : ℕ) [Fact p.Prime] : E1_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `oneVariableSeriesEquiv`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{CC} \thinspace ( \mathsf{es} \thinspace ( y \thinspace 0 ) ) = \mathsf{ex} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneVariableSeriesEquiv_exp
+    (y : Fin (0 + 1) → CC) :
+    oneVariableSeriesEquiv CC (es (y 0)) = ex y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafRestrictionValues"]
+    m1["OneVariableSeries"]
+    m2["Basic"]
+    m3["HolomorphicRing"]
+    m4["IterateBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EulerOperator.LeafRestrictionValues](../../SenOperatorWeights/EulerOperator/LeafRestrictionValues.lean) · [RadialSplitting.OneVariableSeries](OneVariableSeries.lean) · [EigensectionClasses.Basic](../../SenDataSplitting/EigensectionClasses/Basic.lean) · [ThickLeafFunctions.HolomorphicRing](../../SenOperatorWeights/ThickLeafFunctions/HolomorphicRing.lean) · [RadialSplitting.IterateBounds](IterateBounds.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [RadialSplitting/GaussPointLine](GaussPointLine.lean) → [RadialSplitting/GaussPointLine](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) |
 | ClassTheorems.lean | 2 | [RadialSplitting/GaussPointLine](GaussPointLine.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | PlaneSplitting | 1 | [RadialSplitting/GenericRadiusEigenvalues](GenericRadiusEigenvalues.lean) → [PlaneSplitting/WedgeEigenvalues](../PlaneSplitting/WedgeEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

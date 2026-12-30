@@ -16,17 +16,47 @@ One exit from this directory is [Map](Map.lean), imported by [Ground/Pairing/Hei
 
 [RealFiltration/Map](Map.lean) → [Pairing/Height](../../../Reciprocity/FontaineMazur/Ground/Pairing/Height.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Map.lean](Map.lean#L94) at line 94
+## Statement of `le_def`
 
-~~~lean
-theorem map_coneAdd : (x ∔ y).map f = x.map f ∔ y.map f :=
-~~~
+In this directory, [RealFiltration.Basic](Basic.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inner.lean](Inner.lean#L83) at line 83
+- $\lbrace x \thinspace y : \mathsf{RealFiltration} \thinspace L \rbrace$
 
-~~~lean
-theorem inner_coneAdd_iff_forall_step {z : RealFiltration L} : ⟪x, y ∔ z⟫ = ⟪x, y⟫ + ⟪x, z⟫ ↔ ∀ a,
-~~~
+The conclusion is
+
+$$
+x \le y \leftrightarrow \forall a , x . \mathsf{step} \thinspace a \le y . \mathsf{step} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {x y : RealFiltration L} :
+    x ≤ y ↔ ∀ a, x.step a ≤ y.step a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuedLattice.Basic"]
+    m1["RealFiltration.Basic"]
+    m2["LimitLattice"]
+    m3["Metric"]
+    m4["HarderNarasimhanSteps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ValuedLattice.Basic](../Basic.lean) · [RealFiltration.Basic](Basic.lean) · [RealFiltration.LimitLattice](LimitLattice.lean) · [RealFiltration.Metric](Metric.lean) · [Slope.HarderNarasimhanSteps](../../../Reciprocity/FontaineMazur/Ground/Slope/HarderNarasimhanSteps.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussianModel | 19 | [RealFiltration/Action](Action.lean) → [Filtration/LatticePairing](../../../GaussianModel/AbcAndZeta/Foundations/Filtration/LatticePairing.lean) |
 | Reciprocity | 11 | [RealFiltration/Action](Action.lean) → [Registers/Defs](../../../Reciprocity/FontaineMazur/Registers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

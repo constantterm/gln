@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [Line/S
 
 [Theta/Existence](Existence.lean) → [SmallSubfields/Main](../SmallSubfields/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L21) at line 21
+## Statement of `exists_dial`
 
-~~~lean
-theorem exists_dial (t : Site) : ∃ u : Dial L, u.sites = {t} := by
-~~~
+In this directory, [Theta.Existence](Existence.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L41) at line 41
+- $( t : \mathsf{Site} )$
 
-~~~lean
-theorem Setting.law [Boxes] (S : Setting 𝓦 hat const C) (line : IsLine Q 𝒜 r C) (full : C.IsFull) {𝔽 : SmallField N} {emb : PartialFieldEmb 𝔽.field k}
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{Dial} \thinspace L , u . \mathsf{sites} = \lbrace t \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dial
+    (t : Site) :
+    ∃ u : Dial L, u.sites = {t}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactValues"]
+    m1["Existence"]
+    m2["SubfieldConstants"]
+    m3["MergingSites"]
+    m4["Main"]
+    m5["NonconstantLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.ExactValues](ExactValues.lean) · [Theta.Existence](Existence.lean) · [RichFields.SubfieldConstants](../../../MaassForms/RichFields/SubfieldConstants.lean) · [Galois.MergingSites](../../../RankTwo/SecondReduction/Orbits/Galois/MergingSites.lean) · [SmallSubfields.Main](../SmallSubfields/Main.lean) · [Lines.NonconstantLine](../../../SteinbergForms/Sheets/Lines/NonconstantLine.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmallSubfields | 4 | [Theta/ClassField](ClassField.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) |
 | SteinbergForms | 1 | [Theta/Existence](Existence.lean) → [Lines/NonconstantLine](../../../SteinbergForms/Sheets/Lines/NonconstantLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Plac
 
 [LocalData/Defs](Defs.lean) → [Places/RunBound](../RunBound.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L50) at line 50
+## Statement of `range_leveledPartitionPartyStepAtom`
 
-~~~lean
-theorem act_bar (g : GG Name) {ι : Type} [Fintype ι] (S : Z.M.Sub ι) :
-~~~
+In this directory, [LocalData.Defs](Defs.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Pairs.lean](Pairs.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `leveledPartitionPartyStepAtom`, $\mathbf{N2}$ denotes `LeveledPartitionParty`.
 
-~~~lean
-theorem rk_span_ray {ℓ : ℕ} (hℓ : ℓ.Prime) (R : VolumeRealization LeveledPartitionParty.Plus (Z.Δ ℓ)) {ρ κ : Type} [Fintype ρ] [Fintype κ]
-~~~
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( \mathbf{N1} \thinspace \mathbf{N2} . \mathsf{Plus} \thinspace Z . F ) = \mathsf{stepsOf} \thinspace \mathbf{N2} . \mathsf{Plus} \thinspace Z . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_leveledPartitionPartyStepAtom :
+    Set.range (leveledPartitionPartyStepAtom LeveledPartitionParty.Plus Z.F) = stepsOf LeveledPartitionParty.Plus Z.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairs"]
+    m1["Defs"]
+    m2["PlaceZero"]
+    m3["Bars"]
+    m4["RunBound"]
+    m5["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalData.Pairs](Pairs.lean) · [LocalData.Defs](Defs.lean) · [LocalData.PlaceZero](PlaceZero.lean) · [Places.Bars](../Bars.lean) · [Places.RunBound](../RunBound.lean) · [Places.LocalData](../LocalData.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalData.lean | 1 | [LocalData/Defs](Defs.lean) → [Places/LocalData](../LocalData.lean) |
 | RunBound | 1 | [LocalData/Defs](Defs.lean) → [RunBound/Indices](../RunBound/Indices.lean) |
 | RunBound.lean | 1 | [LocalData/Defs](Defs.lean) → [Places/RunBound](../RunBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

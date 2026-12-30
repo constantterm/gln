@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EtaComparison/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `form_pi_single_one₃`
 
-~~~lean
-theorem levelTowerEtaComparison_of_limitPointProperties (hI : In p) (hdec : WeightZeroOneDecomposition p) (hnl : LevelMatricesCocycle p) (hpr : PairsPermuteClasses p) (hb0 : AncestorLimitsBaseLevel p)
-~~~
+In this directory, [EtaComparison.FormsAtHigherLevel](FormsAtHigherLevel.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L10) at line 10
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem levelTowerEtaComparison_of_etaFormsFromLevelLimit (hI : In p) (hdec : WeightZeroOneDecomposition p) (hb0 : AncestorLimitsBaseLevel p) (hqw : TowerStabiliserGroup p) (hx1 : WeightZeroFormsKillEta…
-~~~
+- $( c : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( r : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace c \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace r \thinspace 1 ) = c \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_pi_single_one₃
+    {h : ℕ}
+    (c : Fin h → ℂ_[p])
+    (r : Fin h) :
+    form c (Pi.single r 1) = c r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaComparison.FormsAtHigherLevel"]
+    m2["CompositeSteps"]
+    m3["ArithmeticFormsBasic"]
+    m4["VanishingClasses"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaComparison.FormsAtHigherLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EtaComparison.Lemmas](Lemmas.lean) · [EtaComparison.FormsAtHigherLevel](FormsAtHigherLevel.lean) · [EtaComparison.CompositeSteps](CompositeSteps.lean) · [GaloisRestriction.ArithmeticFormsBasic](../../GaussFieldsAbelConverse/GaloisRestriction/ArithmeticFormsBasic.lean) · [EtaComparison.VanishingClasses](VanishingClasses.lean) · [EtaComparison.FormsAtHigherLevel](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/EtaComparison/FormsAtHigherLevel.lean)
 
 ## Files here
 
@@ -71,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 15 | [EtaComparison/Main](Main.lean) → [EtaComparison/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/EtaComparison/Main.lean) |
 | EtaEquivariance | 1 | [EtaComparison/Statement](Statement.lean) → [EtaEquivariance/Equivariance](../EtaEquivariance/Equivariance.lean) |
 | Main02.lean | 1 | [EtaComparison/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

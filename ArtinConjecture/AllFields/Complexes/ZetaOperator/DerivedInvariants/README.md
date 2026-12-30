@@ -16,17 +16,42 @@ One exit from this directory is [Bockstein](Bockstein.lean), imported by [Comple
 
 [DerivedInvariants/Bockstein](Bockstein.lean) → [ZetaOperator/DerivedInvariantsMain](../DerivedInvariantsMain.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bockstein.lean](Bockstein.lean#L120) at line 120
+## Statement of `sgn_sgn`
 
-~~~lean
-theorem htpy_norm_comp_iteratedBockstein (b : IsIteratedBockstein A q red k κ) (hk : k = 1 ∨ k = 2) : Htpy A (-k) (norm A q red ∘ κ) fun x => -Fix.act k (norm A q red x) := by
-~~~
+In this directory, [DerivedInvariants.Basic](Basic.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormQuasiIsomorphism.lean](NormQuasiIsomorphism.lean#L154) at line 154
+The conclusion is
 
-~~~lean
-theorem norm_cancel {f g : P →ₗ[A] T} (hf : IsHom e f) (hg : IsHom e g) : Htpy A e (norm A q red ∘ f) (norm A q red ∘ g) → Htpy A e f g := by
-~~~
+$$
+\forall x , \mathsf{sgn} \thinspace A \thinspace P \thinspace ( \mathsf{sgn} \thinspace A \thinspace P \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sgn_sgn :
+    ∀ x, sgn A P (sgn A P x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicCohomologyAction"]
+    m1["Basic"]
+    m2["LerayHirsch"]
+    m3["NormQuasiIsomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ZetaOperator.CyclicCohomologyAction](../CyclicCohomologyAction.lean) · [DerivedInvariants.Basic](Basic.lean) · [DerivedInvariants.LerayHirsch](LerayHirsch.lean) · [DerivedInvariants.NormQuasiIsomorphism](NormQuasiIsomorphism.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DerivedInvariantsMain.lean | 1 | [DerivedInvariants/Bockstein](Bockstein.lean) → [ZetaOperator/DerivedInvariantsMain](../DerivedInvariantsMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

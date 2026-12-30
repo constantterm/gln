@@ -16,11 +16,53 @@ One exit from this directory is [Spans](Spans.lean), imported by [Foundations/Ti
 
 [BasisEnds/Spans](Spans.lean) → [Tiling/Hull](../Hull.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Spans.lean](Spans.lean#L42) at line 42
+## Statement of `tot_join`
 
-~~~lean
-theorem Spans.loc {e e' : End A} {m n c} (h : e.Spans (P := P) m c) (h' : e'.Spans n c)
-~~~
+In this directory, [BasisEnds.Spans](Spans.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( e : \mathsf{End} \thinspace A )$
+
+- $( f : \mathsf{End} \thinspace B )$
+
+- $( x \thinspace y )$
+
+The conclusion is
+
+$$
+( e . \mathsf{mul} \thinspace f ) . \mathsf{tot} \thinspace ( \mathsf{join} \thinspace e \thinspace f \thinspace x \thinspace y ) = e . \mathsf{tot} \thinspace x + f . \mathsf{tot} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tot_join
+    (e : End A)
+    (f : End B)
+    (x y) :
+    (e.mul f).tot (join e f x y) = e.tot x + f.tot y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Link"]
+    m1["Spans"]
+    m2["Hull"]
+    m3["LevelZeroRankParty"]
+    m4["ColumnLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PencilLaws.Link](../PencilLaws/Link.lean) · [BasisEnds.Spans](Spans.lean) · [Tiling.Hull](../Hull.lean) · [Tiling.LevelZeroRankParty](../LevelZeroRankParty.lean) · [PencilLaws.ColumnLaw](../PencilLaws/ColumnLaw.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Hull.lean | 1 | [BasisEnds/Spans](Spans.lean) → [Tiling/Hull](../Hull.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,58 @@ One exit from this directory is [KrullDimension/ProperClosedSubset](KrullDimensi
 
 [KrullDimension/ProperClosedSubset](KrullDimension/ProperClosedSubset.lean) → [GroupSchemes/FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KrullDimension/ProperClosedSubset.lean](KrullDimension/ProperClosedSubset.lean#L80) at line 80
+## Statement of `main`
 
-~~~lean
-theorem IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne
-~~~
+In this subtree, [KrullDimension.ProperClosedSubset](KrullDimension/ProperClosedSubset.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hZ} : \mathsf{IsIrreducible} \thinspace Z )$
+
+- $( \mathsf{hY} : \mathsf{IsClosed} \thinspace Y )$
+
+- $( \mathsf{hYZ} : Y \subseteq Z )$
+
+- $( \mathsf{hne} : Y \ne Z )$
+
+Here $\mathbf{N1}$ denotes `topologicalKrullDim`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace Y + 1 \le \mathbf{N1} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main
+    (hZ : IsIrreducible Z)
+    (hY : IsClosed Y)
+    (hYZ : Y ⊆ Z)
+    (hne : Y ≠ Z) :
+    topologicalKrullDim Y + 1 ≤ topologicalKrullDim Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ProperClosedSubset"]
+    m2["FrobeniusEndomorphism"]
+    m3["JacobianStabilizerFinite<br/>OfEulerCharacteristic"]
+    m4["JacobianEqOn<br/>PrimePowerTorsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [KrullDimension.ProperClosedSubset](KrullDimension/ProperClosedSubset.lean) · [GroupSchemes.FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) · [LineBundles.JacobianStabilizerFiniteOfEulerCharacteristic](../AbelianVarieties/LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic.lean) · [Rigidity.JacobianEqOnPrimePowerTorsion](../AbelianVarieties/Rigidity/JacobianEqOnPrimePowerTorsion.lean)
 
 ## Subdirectories
 
@@ -45,5 +92,3 @@ theorem IsIrreducible.topologicalKrullDim_add_one_le_of_isClosed_of_ne
 | AbelianVarieties | 5 | [KrullDimension/ProperClosedSubset](KrullDimension/ProperClosedSubset.lean) → [LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic](../AbelianVarieties/LineBundles/JacobianStabilizerFiniteOfEulerCharacteristic.lean) |
 | Schemes | 4 | [KrullDimension/ProperClosedSubset](KrullDimension/ProperClosedSubset.lean) → [EulerCharacteristic/LeadingCoefficientGenericRank](../Schemes/EulerCharacteristic/LeadingCoefficientGenericRank.lean) |
 | Results | 1 | [KrullDimension/ProperClosedSubset](KrullDimension/ProperClosedSubset.lean) → [GroupSchemes/FrobeniusEndomorphism](../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FrobeniusEndomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

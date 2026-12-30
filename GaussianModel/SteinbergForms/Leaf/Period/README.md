@@ -16,17 +16,45 @@ One exit from this directory is [Tube](Tube.lean), imported by [Crossing/Vectors
 
 [Period/Tube](Tube.lean) → [Vectors/Incidence](../../Crossing/Vectors/Incidence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tube.lean](Tube.lean#L91) at line 91
+## Statement of `Roots.fn_eq_zero`
 
-~~~lean
-theorem mem_lattice (big : (10 * n) ^ 6 ≤ ℓ) (m : z ∈ tube K n j) {s}
-~~~
+In this directory, [Period.Base](Base.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiteLattices.lean](SiteLattices.lean#L128) at line 128
+- $\lbrace x : \mathsf{Roots} \thinspace K \rbrace$
 
-~~~lean
-theorem volume (N : 50 * n ^ 2 * η ≤ μ) {a : Matrix (Fin n) (Fin n) ℚ_[ℓ]} (A : ∀ s, ‖z.site (s ᵥ* a)‖₊ ≤ pw (2 * η) ↔ ‖s‖ ≤ 1) : ‖a.det‖ = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fn} \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Roots.fn_eq_zero
+    {x : Roots K} :
+    fn x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Base"]
+    m2["FarguesFontaineCurve"]
+    m3["TwoPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Leaf.Defs](../Defs.lean) · [Period.Base](Base.lean) · [Leaf.FarguesFontaineCurve](../FarguesFontaineCurve.lean) · [Period.TwoPeriods](TwoPeriods.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 1 | [Period/Tube](Tube.lean) → [Tubes/Idempotent](../../Canonical/Atoms/Tubes/Idempotent.lean) |
 | Contact.lean | 1 | [Period/BoundedPoints](BoundedPoints.lean) → [Leaf/Contact](../Contact.lean) |
 | Crossing | 1 | [Period/Tube](Tube.lean) → [Vectors/Incidence](../../Crossing/Vectors/Incidence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

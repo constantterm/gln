@@ -16,17 +16,48 @@ One exit from this directory is [Noetherian](Noetherian.lean), imported by [Crys
 
 [GenericFibre/Noetherian](Noetherian.lean) → [FinitelyManyComponents/GenericFibreComponents](../../../AllFieldsProofs/CrystallineLifting/FinitelyManyComponents/GenericFibreComponents.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Noetherian.lean](Noetherian.lean#L151) at line 151
+## Statement of `Aux.exists_zero`
 
-~~~lean
-theorem isNoetherianRing_fn : IsNoetherianRing (Fn E A) := Aux.noetherian_of_generic fun q _ =>
-~~~
+In this directory, [GenericFibre.Nullstellensatz](Nullstellensatz.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoetherNormalization.lean](NoetherNormalization.lean#L168) at line 168
+- $\lbrace I : \mathsf{Ideal} \thinspace ( \mathsf{Fn} \thinspace E \thinspace A ) \rbrace$
 
-~~~lean
-theorem exists_noether [IsDomain A] (hp : (p : A) ≠ 0) : ∃ (n : ℕ) (φ : MvPowerSeries (Fin n) (OE E) →ₐ[OE E] A),
-~~~
+- $( \mathsf{ne} : I \ne \top )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{Pts} \thinspace E \thinspace A , \forall c \in I , \mathsf{ev} \thinspace x \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Aux.exists_zero
+    {I : Ideal (Fn E A)}
+    (ne : I ≠ ⊤) :
+    ∃ x : Pts E A, ∀ c ∈ I, ev x c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["Nullstellensatz"]
+    m2["NoetherNormalization"]
+    m3["Noetherian"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GenericFibre.Points](Points.lean) · [GenericFibre.Nullstellensatz](Nullstellensatz.lean) · [GenericFibre.NoetherNormalization](NoetherNormalization.lean) · [GenericFibre.Noetherian](Noetherian.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [GenericFibre/Noetherian](Noetherian.lean) → [FinitelyManyComponents/GenericFibreComponents](../../../AllFieldsProofs/CrystallineLifting/FinitelyManyComponents/GenericFibreComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

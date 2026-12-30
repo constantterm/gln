@@ -16,17 +16,52 @@ One exit from this directory is [DegreeMaps](DegreeMaps.lean), imported by [Fiel
 
 [ConstantFieldDegree/DegreeMaps](DegreeMaps.lean) → [ConstantExtensions/FrobeniusLift](../ConstantExtensions/FrobeniusLift.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeMaps.lean](DegreeMaps.lean#L105) at line 105
+## Statement of `absDegFr_orderOf`
 
-~~~lean
-theorem absDegD_eq {n : ℕ} (hn : 0 < n) (g : Gal ka K l) (j : Multiplicative (ZMod n))
-~~~
+In this directory, [ConstantFieldDegree.FrobeniusGaloisGroup](FrobeniusGaloisGroup.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfiniteInteger.lean](ProfiniteInteger.lean#L37) at line 37
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem constantDegreeExists_holds : ConstantDegreeExists := by
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+The conclusion is
+
+$$
+\mathsf{orderOf} \thinspace ( \mathsf{absDegFr} \thinspace \mathsf{ka} \thinspace \mathsf{Om} \thinspace \mathsf{hn} ) = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absDegFr_orderOf
+    {n : ℕ}
+    (hn : 0 < n) :
+    orderOf (absDegFr ka Om hn) = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFieldExtension"]
+    m1["FrobeniusGaloisGroup"]
+    m2["MemLp"]
+    m3["DegreeMaps"]
+    m4["AutomorphismDegree"]
+    m5["DegreeOnConstants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantFieldDegree.FiniteFieldExtension](FiniteFieldExtension.lean) · [ConstantFieldDegree.FrobeniusGaloisGroup](FrobeniusGaloisGroup.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ConstantFieldDegree.DegreeMaps](DegreeMaps.lean) · [TowerInstance.AutomorphismDegree](../../FundamentalGroups/TowerInstance/AutomorphismDegree.lean) · [TameDescent.DegreeOnConstants](../../ClassFieldTheory/TameDescent/DegreeOnConstants.lean)
 
 ## Files here
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [ConstantFieldDegree/LevelZeroEqualDegree](LevelZeroEqualDegree.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
 | Curves | 2 | [ConstantFieldDegree/ConstantsFinite](ConstantsFinite.lean) → [ConstantExtension/Main02](../../Curves/ConstantExtension/Main02.lean) |
 | ClassFieldTheory | 1 | [ConstantFieldDegree/FrobeniusGaloisGroup](FrobeniusGaloisGroup.lean) → [TameDescent/DegreeOnConstants](../../ClassFieldTheory/TameDescent/DegreeOnConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

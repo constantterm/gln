@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [LanglandsLifts/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `stable`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.grand_riemann_langlands_lFunctions_holds : MainClauses.ArithmeticGeometry.Lift.GrandRiemann :=
-~~~
+In this directory, [LanglandsLifts.ArtinFactor](ArtinFactor.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromLanglandsGroup.lean](FromLanglandsGroup.lean#L19) at line 19
+- $( g : \mathsf{WW} \thinspace x . k \thinspace x . P \times \mathsf{SU2} )$
 
-~~~lean
-theorem grandRiemann_of (G : LanglandsGroup) (po : GrandRiemannWithPoles) : GrandRiemann := G.elim fun D h =>
-~~~
+The conclusion is
+
+$$
+\forall v \in \mathsf{invariants} \thinspace x \thinspace \rho , ( \rho \thinspace g ) . \mathsf{val} . \mathsf{mulVecLin} \thinspace v \in \mathsf{invariants} \thinspace x \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable
+    (g : WW x.k x.P × SU2) :
+    ∀ v ∈ invariants x ρ, (ρ g).val.mulVecLin v ∈ invariants x ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ArtinFactor"]
+    m2["GlobalCorrespondence"]
+    m3["CircleInSU2"]
+    m4["FromLanglandsGroup"]
+    m5["GlobalParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsLifts.Steps](Steps.lean) · [LanglandsLifts.ArtinFactor](ArtinFactor.lean) · [Consequences.GlobalCorrespondence](../../../../Reciprocity/LocalLanglands/Consequences/GlobalCorrespondence.lean) · [Weights.CircleInSU2](../../../../Reciprocity/LocalLanglands/Weights/CircleInSU2.lean) · [LanglandsLifts.FromLanglandsGroup](FromLanglandsGroup.lean) · [Transfer.GlobalParameter](../../AutomorphicForms/Transfer/GlobalParameter.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [LanglandsLifts/Main](Main.lean) → [WeilForm/Main](../../../AllFields/WeilForm/Main.lean) |
 | GrandRiemannHypothesis | 2 | [LanglandsLifts/Main](Main.lean) → [GrandRiemannHypothesis/Main](../GrandRiemannHypothesis/Main.lean) |
 | Main.lean | 1 | [LanglandsLifts/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

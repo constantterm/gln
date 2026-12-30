@@ -16,17 +16,57 @@ One exit from this directory is [Functoriality](Functoriality.lean), imported by
 
 [AutomorphicRepresentations/Functoriality](Functoriality.lean) → [ReciprocityModels/Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Functoriality.lean](Functoriality.lean#L32) at line 32
+## Statement of `admKernel_eq`
 
-~~~lean
-theorem allChecksOf (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AllChecks :=
-~~~
+In this directory, [AutomorphicRepresentations.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalTheorems.lean](CuspidalTheorems.lean#L16) at line 16
+- $( K : \mathsf{Type} )$
 
-~~~lean
-theorem checks2G (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ParameterConsistency :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentation`, $\mathbf{N2}$ denotes `AdmissibleField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{AdmKernel} \thinspace K = \mathbf{N2} . \mathsf{AdmKernel} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem admKernel_eq
+    (K : Type)
+    [Field K]
+    [NumberField K] :
+    AutomorphicRepresentation.AdmKernel K = AdmissibleField.AdmKernel K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functoriality"]
+    m1["Automorphic<br/>Representations.Main"]
+    m2["CompletedLFunctions.Main"]
+    m3["TemperedInfinitePlace"]
+    m4["Complements"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicRepresentations.Functoriality](Functoriality.lean) · [AutomorphicRepresentations.Main](Main.lean) · [CompletedLFunctions.Main](../CompletedLFunctions/Main.lean) · [Parameters.TemperedInfinitePlace](../../AutomorphicForms/Parameters/TemperedInfinitePlace.lean) · [AutomorphicRepresentations.Complements](Complements.lean) · [CuspidalityCriteria.Basic](../../../AdmissibleClasses/CuspidalityCriteria/Basic.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 5 | [AutomorphicRepresentations/CuspidalTheorems](CuspidalTheorems.lean) → [ClassicalForms/CuspidalVectors](../../../../Results/AllFields/ClassicalForms/CuspidalVectors.lean) |
 | AdmissibleClasses | 3 | [AutomorphicRepresentations/Functoriality](Functoriality.lean) → [MainClauses/Clauses](../../../AdmissibleClasses/MainClauses/Clauses.lean) |
 | AutomorphicForms | 3 | [AutomorphicRepresentations/CuspidalityCriteria](CuspidalityCriteria.lean) → [AdjointLift/Equidistribution](../../AutomorphicForms/AdjointLift/Equidistribution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

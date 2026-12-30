@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Threefol
 
 [Series/Theorems](Theorems.lean) → [OrdinaryLines/Reduction](../../Threefold/OrdinaryLines/Reduction.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPointLaw.lean](GenericPointLaw.lean#L136) at line 136
+## Statement of `lift_of`
 
-~~~lean
-theorem SeriesFamily.map_gauss (F : SeriesFamily (𝒪 E) ι κ) {s : ι → ℝ≥0} {Λ : ι → Set (Scalar E)} (p : ∀ i, 0 < s i) (h : ∀ i, IsCircle (s i) (Λ i))
-~~~
+In this directory, [Series.Line](Line.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fibre.lean](Fibre.lean#L160) at line 160
+- $( p )$
 
-~~~lean
-theorem SeriesFamily.exists_fibre (p : ∀ i, 0 < s i) (h : ∀ i, IsCircle (s i) (Λ i)) {U : Set (Pt F.Alg → ℝ)} (c : U.Countable)
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace t \thinspace h \thinspace ( \mathsf{of} \thinspace p ) = p . \mathsf{aeval} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_of
+    (p) :
+    lift t h (of p) = p.aeval t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Line"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Series.Defs](Defs.lean) · [Series.Line](Line.lean) · [ValuedField.Main](../../ValuedField/Main.lean) · [Rank.Theorems](../../Length/Rank/Theorems.lean) · [Series.Model](Model.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Threefold | 2 | [Series/Theorems](Theorems.lean) → [OrdinaryLines/Reduction](../../Threefold/OrdinaryLines/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

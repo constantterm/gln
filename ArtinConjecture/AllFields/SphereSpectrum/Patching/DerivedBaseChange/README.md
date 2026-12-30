@@ -16,17 +16,47 @@ One exit from this directory is [Monomials](Monomials.lean), imported by [Sphere
 
 [DerivedBaseChange/Monomials](Monomials.lean) → [Patching/DerivedTensor](../DerivedTensor.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Monomials.lean](Monomials.lean#L209) at line 209
+## Statement of `van_succ`
 
-~~~lean
-theorem indep_const {G : Type} [CommGroup G] [Algebra (ZMod p) k] [PerfectRing k p] [Algebra (ZMod p) P] [Nontrivial P] {γ : G →* P}
-~~~
+In this directory, [DerivedBaseChange.TorIndependence](TorIndependence.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ultraproduct.lean](Ultraproduct.lean#L196) at line 196
+- $( h : \mathsf{Indep} \thinspace \varphi \thinspace L )$
 
-~~~lean
-theorem patchable_of (sp : Spans γ) (h : ∀ M : ∀ i, DGModule (A i), (∀ i, Module.Projective (A i) (M i)) →
-~~~
+The conclusion is
+
+$$
+\mathsf{Van} \thinspace \varphi \thinspace X \thinspace ( n + 1 ) \leftrightarrow \mathsf{Van} \thinspace \varphi \thinspace K \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_succ
+    (h : Indep φ L) :
+    Van φ X (n + 1) ↔ Van φ K n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorIndependence"]
+    m1["Diagram"]
+    m2["Frobenius<br/>RelativelyPerfect"]
+    m3["Ultraproduct"]
+    m4["HigmanCriterion"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[DerivedBaseChange.TorIndependence](TorIndependence.lean) · [DerivedBaseChange.Diagram](Diagram.lean) · [DerivedBaseChange.FrobeniusRelativelyPerfect](FrobeniusRelativelyPerfect.lean) · [DerivedBaseChange.Ultraproduct](Ultraproduct.lean) · [DerivedBaseChange.HigmanCriterion](HigmanCriterion.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DerivedTensor.lean | 1 | [DerivedBaseChange/Monomials](Monomials.lean) → [Patching/DerivedTensor](../DerivedTensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

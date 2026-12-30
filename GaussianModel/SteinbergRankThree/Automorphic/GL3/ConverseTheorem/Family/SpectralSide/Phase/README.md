@@ -16,17 +16,50 @@ One exit from this directory is [Weight](Weight.lean), imported by [Family/Spect
 
 [Phase/Weight](Weight.lean) → [SpectralSide/Phase](../Phase.lean) → … 13 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Weight.lean](Weight.lean#L27) at line 27
+## Statement of `exists_realAt`
 
-~~~lean
-theorem Setting.exists_weight (S : Setting p₀ q ψ F V σ T 𝒲) (hF : F.ImaginaryQuadraticCuspFormHypotheses) (hσ : F.IsRegular σ)
-~~~
+In this directory, [Phase.SplitPrime](SplitPrime.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsaiResidue.lean](AsaiResidue.lean#L61) at line 61
+- $( \mathsf{hv} : \mathsf{bar} \thinspace v \ne v )$
 
-~~~lean
-theorem residue_nonneg (hF : F.ImaginaryQuadraticCuspFormHypotheses) (hσ : F.IsRegular σ) {ι : Type} (P : ι → Place k) {R : ℂ}
-~~~
+- $( g : G \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+\exists a \in \mathsf{realAt} \thinspace n \thinspace v , \mathsf{Agree} \thinspace a \thinspace g \thinspace ( \mathsf{some} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_realAt
+    (hv : bar v ≠ v)
+    (g : G k n) :
+    ∃ a ∈ realAt n v, Agree a g (some v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tensor"]
+    m1["SplitPrime"]
+    m2["Haar"]
+    m3["Defs"]
+    m4["EquivariantVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Phase.Tensor](Tensor.lean) · [Phase.SplitPrime](SplitPrime.lean) · [Family.Haar](../../Haar.lean) · [SpectralSide.Defs](../Defs.lean) · [Phase.EquivariantVectors](EquivariantVectors.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Phase.lean | 1 | [Phase/Weight](Weight.lean) → [SpectralSide/Phase](../Phase.lean) |
 | Spherical.lean | 1 | [Phase/AsaiResidue](AsaiResidue.lean) → [Family/Spherical](../../Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

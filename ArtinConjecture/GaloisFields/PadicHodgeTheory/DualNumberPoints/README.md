@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicH
 
 [DualNumberPoints/Statement](Statement.lean) → [DeRhamFamilies/AllPrimes](../DeRhamFamilies/AllPrimes.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `crys_fin`
 
-~~~lean
-def IsDirectionalDerivativeAtCharacter (t : Test B D ρ) (τ : ZMod f) (c : Chars p t.σ → Γ p → Fin N → A) (lam : t.σ → Qp p) (χ : Chars p t.σ)
-~~~
+In a related module on the import path, [Crystalline.TensorDualQuotient](../Crystalline/TensorDualQuotient.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeRhamRestriction.lean](DeRhamRestriction.lean#L11) at line 11
+- $( h : \mathsf{IsCrys} \thinspace H \thinspace \rho )$
 
-~~~lean
-def TestKillsDualCoboundaries : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{Finite} \thinspace ( \mathsf{Qp} \thinspace p ) \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crys_fin
+    (h : IsCrys H ρ) :
+    Module.Finite (Qp p) U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamRestriction"]
+    m1["TensorDualQuotient"]
+    m2["ConstantWeights"]
+    m3["Derivatives"]
+    m4["BaseChangeInjective"]
+    m5["Crystalline"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[DualNumberPoints.DeRhamRestriction](DeRhamRestriction.lean) · [Crystalline.TensorDualQuotient](../Crystalline/TensorDualQuotient.lean) · [DualNumberPoints.ConstantWeights](ConstantWeights.lean) · [DualNumberPoints.Derivatives](Derivatives.lean) · [DualNumberPoints.BaseChangeInjective](BaseChangeInjective.lean) · [BoundaryPoints.Crystalline](../../../SolubleLayers/Main/BoundaryPoints/Crystalline.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamFamilies | 2 | [DualNumberPoints/Statement](Statement.lean) → [DeRhamFamilies/AllPrimes](../DeRhamFamilies/AllPrimes.lean) |
 | Crystalline | 1 | [DualNumberPoints/DeRhamRestriction](DeRhamRestriction.lean) → [Crystalline/TensorDualQuotient](../Crystalline/TensorDualQuotient.lean) |
 | WeightSpace | 1 | [DualNumberPoints/Tangent](Tangent.lean) → [WeightSpace/PadicLogarithm](../WeightSpace/PadicLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

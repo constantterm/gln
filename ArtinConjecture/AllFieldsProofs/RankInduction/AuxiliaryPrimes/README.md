@@ -16,11 +16,44 @@ One exit from this directory is [UniformChoice](UniformChoice.lean), imported by
 
 [AuxiliaryPrimes/UniformChoice](UniformChoice.lean) → [ObstructionVanishing/UniformDetection](../ObstructionVanishing/UniformDetection.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformChoice.lean](UniformChoice.lean#L275) at line 275
+## Statement of `y_one`
 
-~~~lean
-theorem detect [IsCNL R₀] [Module.Finite R₀ 𝔤]
-~~~
+In this directory, [AuxiliaryPrimes.UniformChoice](UniformChoice.lean#L104) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+c . y \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem y_one :
+    c.y 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["UniformChoice"]
+    m2["InvariantTraces"]
+    m3["DetectingPrimes"]
+    m4["UniformDetection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.Levels](../../../AllFields/EveryField/RankInduction/Levels.lean) · [AuxiliaryPrimes.UniformChoice](UniformChoice.lean) · [InnerPoints.InvariantTraces](../../../AllFields/EveryField/RankInduction/InnerPoints/InvariantTraces.lean) · [RegularPoints.DetectingPrimes](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/DetectingPrimes.lean) · [ObstructionVanishing.UniformDetection](../ObstructionVanishing/UniformDetection.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 1 | [AuxiliaryPrimes/UniformChoice](UniformChoice.lean) → [ObstructionVanishing/UniformDetection](../ObstructionVanishing/UniformDetection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

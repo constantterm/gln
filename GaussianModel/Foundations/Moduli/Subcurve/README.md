@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/ProperCov
 
 [Subcurve/Main](Main.lean) → [ProperCover/ForgetFiniteGroup](../ProperCover/ForgetFiniteGroup.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `_root_.GaussianFoundations.Moduli.Subcurve.exists_drift_pos`
 
-~~~lean
-theorem Subcurve.injective_tr {B : L.Sub Unit} {ξ} (a : c.Alg B) (b : Bdl B) (moves : c.flow ξ B ≠ B) : Function.Injective fun z => c.tr z B := by
-~~~
+In this directory, [Subcurve.Curve](Curve.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Swaps.lean](Swaps.lean#L146) at line 146
+- $( c : \mathsf{Curve} \thinspace L \thinspace Z )$
 
-~~~lean
-theorem swaps_values {I : Type} (x : I → c.Valued Ω) (x₀ : c.Valued Ω) (agree : ∀ i ⦃ι : Type⦄ [Finite ι] (C : L.Sub ι), c.C C → x i C = x₀ C)
-~~~
+The conclusion is
+
+$$
+\exists a , 0 \lt c . \mathsf{drift} \thinspace c . B \thinspace c . B \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianFoundations.Moduli.Subcurve.exists_drift_pos
+    (c : Curve L Z) :
+    ∃ a, 0 < c.drift c.B c.B a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Curve"]
+    m2["Defs"]
+    m3["Smooth"]
+    m4["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveSquare.Main](../../CurveSquare/Main.lean) · [Subcurve.Curve](Curve.lean) · [Moduli.Defs](../Defs.lean) · [Subcurve.Smooth](Smooth.lean) · [Subcurve.Periods](Periods.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightUniqueness | 1 | [Subcurve/Main](Main.lean) → [HeightUniqueness/Main](../HeightUniqueness/Main.lean) |
 | Integers | 1 | [Subcurve/Swaps](Swaps.lean) → [Integers/Enlargement](../Integers/Enlargement.lean) |
 | Main.lean | 1 | [Subcurve/Main](Main.lean) → [Moduli/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [LocalDegree](LocalDegree.lean), imported by [St
 
 [PiecewisePolynomials/LocalDegree](LocalDegree.lean) → [Minors/VerticalCochain](../VerticalCochain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalDegree.lean](LocalDegree.lean#L100) at line 100
+## Statement of `exists_ne_zero`
 
-~~~lean
-theorem exists_generic {Φ : Set (Pos J T → ℝ)} (n : Φ.Finite) (l : Φ ⊆ M.linear) (o : Pos J T) : ∃ p, M.Near p o ∧ ∀ φ ∈ Φ, M.Generic p φ := by
-~~~
+In this directory, [PiecewisePolynomials.PiecewiseLinear](PiecewiseLinear.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PiecewiseLinear.lean](PiecewiseLinear.lean#L97) at line 97
+- $( b : \mathsf{Simplex} \thinspace T )$
 
-~~~lean
-theorem Pos.face_mix {α : Type} [Fintype α] (c : Simplex α) (p : α → Pos J T) : (mix c p).face ⊆ ⋃ a, (p a).face := fun s h => by
-~~~
+The conclusion is
+
+$$
+\exists k , b \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero
+    (b : Simplex T) :
+    ∃ k, b k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StellarSubdivision"]
+    m1["PiecewiseLinear"]
+    m2["Triangulation"]
+    m3["StandardChamber"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Triangulation.StellarSubdivision](../../../SteinbergRankThree/Picard/Minors/Triangulation/StellarSubdivision.lean) · [PiecewisePolynomials.PiecewiseLinear](PiecewiseLinear.lean) · [PiecewisePolynomials.Triangulation](Triangulation.lean) · [Minors.StandardChamber](../StandardChamber.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StandardChamber.lean | 1 | [PiecewisePolynomials/PiecewiseLinear](PiecewiseLinear.lean) → [Minors/StandardChamber](../StandardChamber.lean) |
 | VerticalCochain.lean | 1 | [PiecewisePolynomials/LocalDegree](LocalDegree.lean) → [Minors/VerticalCochain](../VerticalCochain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

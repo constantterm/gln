@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Subcurve/
 
 [Finiteness/Main](Main.lean) → [Subcurve/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `Flowing.finiteDegreeCondition_of_flowing`
 
-~~~lean
-instance finiteness : Finiteness where
-~~~
+In this directory, [Finiteness.Conditions](Conditions.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conditions.lean](Conditions.lean#L30) at line 30
+- $( h : c . \mathsf{Flowing} \thinspace F )$
 
-~~~lean
-theorem Flowing.condB (h : c.Flowing F) : SeparabilityCondition F c.field := fun ε' p => by
-~~~
+Here $\mathbf{N1}$ denotes `FiniteDegreeCondition`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace F \thinspace c . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Flowing.finiteDegreeCondition_of_flowing
+    (h : c.Flowing F) :
+    FiniteDegreeCondition F c.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Minimality.Main"]
+    m1["Conditions"]
+    m2["Defs"]
+    m3["Finiteness.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Minimality.Main](../../../Integers/Minimality/Main.lean) · [Finiteness.Conditions](Conditions.lean) · [Moduli.Defs](../../Defs.lean) · [Finiteness.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Finiteness/Main](Main.lean) → [Subcurve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

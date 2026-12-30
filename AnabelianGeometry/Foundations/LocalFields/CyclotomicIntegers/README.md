@@ -16,17 +16,52 @@ One exit from this directory is [DiscreteValuationRing](DiscreteValuationRing.le
 
 [CyclotomicIntegers/DiscreteValuationRing](DiscreteValuationRing.lean) → [CocycleTrace/Part02](../../TraceFormula/CocycleTrace/Part02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscreteValuationRing.lean](DiscreteValuationRing.lean#L12) at line 12
+## Statement of `mem_cyclotomicSubalgebra_iff`
 
-~~~lean
-theorem cyclotomicIntegersDVR_holds : PadicSections.G.CyclotomicIntegersDVR.Stmt := by
-~~~
+In this directory, [CyclotomicIntegers.NormOneUnits](NormOneUnits.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniformizer.lean](Uniformizer.lean#L38) at line 38
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_unif {N : ℕ} (hN : 1 ≤ N) : ∃ p ∈ PadicCyclotomicIntegers l N, p ≠ 0 ∧ ‖p‖ < 1 ∧
-~~~
+- $\lbrace x : \mathsf{PadicAlgCl} \thinspace l \rbrace$
+
+Here $\mathbf{N1}$ denotes `PadicCyclotomicIntegers`.
+
+The conclusion is
+
+$$
+x \in \mathsf{ONa} \thinspace l \thinspace N \leftrightarrow x \in \mathbf{N1} \thinspace l \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyclotomicSubalgebra_iff
+    {N : ℕ}
+    {x : PadicAlgCl l} :
+    x ∈ ONa l N ↔ x ∈ PadicCyclotomicIntegers l N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["NormOneUnits"]
+    m2["LocalRing"]
+    m3["PrimitiveRootGenerator"]
+    m4["RootOfUnitySubOne"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CyclotomicIntegers.Integrality](Integrality.lean) · [CyclotomicIntegers.NormOneUnits](NormOneUnits.lean) · [CyclotomicIntegers.LocalRing](LocalRing.lean) · [CyclotomicIntegers.PrimitiveRootGenerator](PrimitiveRootGenerator.lean) · [CyclotomicIntegers.RootOfUnitySubOne](RootOfUnitySubOne.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [CyclotomicIntegers/DiscreteValuationRing](DiscreteValuationRing.lean) → [CocycleTrace/Part02](../../TraceFormula/CocycleTrace/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

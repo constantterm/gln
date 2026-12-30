@@ -16,17 +16,52 @@ One exit from this directory is [ConstantLemmas](ConstantLemmas.lean), imported 
 
 [FrobeniusDegree/ConstantLemmas](ConstantLemmas.lean) → [RootReduction/Congruences](../RootReduction/Congruences.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantLemmas.lean](ConstantLemmas.lean#L62) at line 62
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem const_eq {E : Type} [Field E] (p : ℕ) [Fact p.Prime] [CharP E p] (W : ValuationSubring E)
-~~~
+In this directory, [FrobeniusDegree.ConstantRoot](ConstantRoot.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicFieldOrder.lean](CyclotomicFieldOrder.lean#L23) at line 23
+- $( W : \mathbf{N1} \thinspace E )$
 
-~~~lean
-theorem Qb_eq_pow_orderOf (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) [CharP D.Om p] (hO : OmAx l D)
-~~~
+- $( a : E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (W : ValuationSubring E)
+    (a : E) :
+    W.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantLemmas"]
+    m1["ConstantRoot"]
+    m2["ApproximateRoot"]
+    m3["CocycleValue"]
+    m4["Congruences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusDegree.ConstantLemmas](ConstantLemmas.lean) · [FrobeniusDegree.ConstantRoot](ConstantRoot.lean) · [FrobeniusDegree.ApproximateRoot](ApproximateRoot.lean) · [FrobeniusDegree.CocycleValue](CocycleValue.lean) · [RootReduction.Congruences](../RootReduction/Congruences.lean)
 
 ## Files here
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 2 | [FrobeniusDegree/CoefficientLevel](CoefficientLevel.lean) → [KummerReadings/RootsFieldCardinality](../../GaloisCohomology/KummerReadings/RootsFieldCardinality.lean) |
 | Curves | 1 | [FrobeniusDegree/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
 | FieldTheory | 1 | [FrobeniusDegree/ConstantLemmas](ConstantLemmas.lean) → [RootCharacterSum/MapsOnConstants](../../FieldTheory/RootCharacterSum/MapsOnConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

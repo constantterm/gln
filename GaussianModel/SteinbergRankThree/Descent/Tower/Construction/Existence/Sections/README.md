@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [Constr
 
 [Sections/Existence](Existence.lean) → [Existence/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L22) at line 22
+## Statement of `Sizes.P_le`
 
-~~~lean
-theorem exists_sections₃ {K F : Ground} (O : Origin₃ K) (e : K.Hom F) {D : F.S.Prim} {ε : ℝ} (x : Surf.Nef (1 / 2, D)) (x' : Surf.Nef (1 / 2, -D)) (p : 0 < ε) :
-~~~
+In this directory, [Sections.Jets](Jets.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-structure Sections₃ (O : Origins₃ A₀) (base : A₀.Hom A) (u : ℕ → ℕ) (B : Ball) (s : Fin q → Finset (Fin n)) (t : Y → Fin q → ℕ)
-~~~
+$$
+P \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sizes.P_le :
+    P ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateGeneration"]
+    m1["Jets"]
+    m2["PassageToJets"]
+    m3["StaircaseVanishing"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sections.ApproximateGeneration](ApproximateGeneration.lean) · [Sections.Jets](Jets.lean) · [Sections.PassageToJets](PassageToJets.lean) · [Sections.StaircaseVanishing](StaircaseVanishing.lean) · [Sections.Existence](Existence.lean)
 
 ## Subdirectories
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionNumbers.lean | 1 | [Sections/Defs](Defs.lean) → [Existence/IntersectionNumbers](../IntersectionNumbers.lean) |
 | Main.lean | 1 | [Sections/Existence](Existence.lean) → [Existence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

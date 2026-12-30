@@ -16,17 +16,46 @@ One exit from this directory is [TwoHeights](TwoHeights.lean), imported by [Tame
 
 [Heights/TwoHeights](TwoHeights.lean) → [Perturbation/ClassSemicontinuity](../Perturbation/ClassSemicontinuity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoHeights.lean](TwoHeights.lean#L15) at line 15
+## Statement of `exists_allowed`
 
-~~~lean
-theorem Subsheaf.squaresLe_tail (y : 𝓕.Subsheaf Y) (h : SquaresLe (𝓕.slack 𝓕.rulings Y) q) :
-~~~
+In this directory, [Heights.Lattice](Lattice.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormComparison.lean](NormComparison.lean#L93) at line 93
+- $( Y )$
 
-~~~lean
-theorem squaresLe_ruling : SquaresLe (𝓕.slack (𝓕.ruling (i + 1)) Y) (2 * q) := by
-~~~
+- $( t : 0 \le \tau )$
+
+The conclusion is
+
+$$
+\exists X , \mathsf{Allowed} \thinspace r \thinspace f \thinspace \tau \thinspace X \land f \thinspace X + \tau \cdot \mathsf{dis} \thinspace r \thinspace X \thinspace Y \le f \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_allowed
+    (Y)
+    (t : 0 ≤ τ) :
+    ∃ X, Allowed r f τ X ∧ f X + τ * dis r X Y ≤ f Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["NormComparison"]
+    m2["TwoHeights"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Heights.Lattice](Lattice.lean) · [Heights.NormComparison](NormComparison.lean) · [Heights.TwoHeights](TwoHeights.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Perturbation | 1 | [Heights/TwoHeights](TwoHeights.lean) → [Perturbation/ClassSemicontinuity](../Perturbation/ClassSemicontinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

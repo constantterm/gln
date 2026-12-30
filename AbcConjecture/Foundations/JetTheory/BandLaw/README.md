@@ -16,17 +16,47 @@ One exit from this directory is [FrameClasses](FrameClasses.lean), imported by [
 
 [BandLaw/FrameClasses](FrameClasses.lean) → [LiftCone/Frame](../LiftCone/Frame.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameClasses.lean](FrameClasses.lean#L164) at line 164
+## Statement of `mem_nameSet_iff`
 
-~~~lean
-theorem exists_fr_line (v : OnePoint (ZMod p)) : ∃ g : FinitaryGLZModPow p j, fr g 0 = lineA j v ∧ fr g 1 = colineVector j v ∧
-~~~
+In this directory, [BandLaw.Frame](Frame.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Distribution.lean](Distribution.lean#L160) at line 160
+- $\lbrace q \thinspace n \thinspace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem law : O.Z.m = logMeasure₂ p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace q \thinspace ( \iota E \thinspace i ) \in \mathsf{nms} \thinspace q \thinspace \iota E \thinspace n \leftrightarrow i \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nameSet_iff
+    {q n i : ℕ} :
+    nm q (ιE i) ∈ nms q ιE n ↔ i < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameClasses"]
+    m1["Frame"]
+    m2["Products"]
+    m3["Distribution"]
+    m4["Cone"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BandLaw.FrameClasses](FrameClasses.lean) · [BandLaw.Frame](Frame.lean) · [BandLaw.Products](Products.lean) · [BandLaw.Distribution](Distribution.lean) · [BandLaw.Cone](Cone.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantMember.lean | 2 | [BandLaw/Distribution](Distribution.lean) → [JetTheory/InvariantMember](../InvariantMember.lean) |
 | LiftCone | 1 | [BandLaw/FrameClasses](FrameClasses.lean) → [LiftCone/Frame](../LiftCone/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

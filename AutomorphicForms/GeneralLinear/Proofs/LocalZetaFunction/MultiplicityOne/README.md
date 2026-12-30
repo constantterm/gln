@@ -16,17 +16,57 @@ One exit from this directory is [KernelContinuity](KernelContinuity.lean), impor
 
 [MultiplicityOne/KernelContinuity](KernelContinuity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelContinuity.lean](KernelContinuity.lean#L56) at line 56
+## Statement of `co_zero`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacq…
-~~~
+In this directory, [MultiplicityOne.ClosedSubspaces](ClosedSubspaces.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelFactorization.lean](KernelFactorization.lean#L10) at line 10
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → MirabolicExpansion.St_co1 → EisensteinSums.MirabolicCoefficientProperties → WhittakerRays.St_cut → WhittakerRays.St_expand → ClassClosedUnderSpan → St_cau → St_pi …
-~~~
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{h1} : \mathbf{N2} \thinspace k \thinspace n \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`, $\mathbf{N2}$ denotes `CoefficientOperatorProperties`.
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace c \thinspace 0 \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_zero
+    [AdeleTopologyProperties k]
+    {c : k}
+    (h1 : CoefficientOperatorProperties k n c) :
+    co c 0 (0 : G k n → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndicatorLocalFactor"]
+    m1["ClosedSubspaces"]
+    m2["FormsOfClass"]
+    m3["IntegralFunctional"]
+    m4["LocalModulus"]
+    m5["LevelBoundAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultiplicityOne.IndicatorLocalFactor](IndicatorLocalFactor.lean) · [MultiplicityOne.ClosedSubspaces](ClosedSubspaces.lean) · [WhittakerFunctions.FormsOfClass](../../RecurrencesAndSeparation/WhittakerFunctions/FormsOfClass.lean) · [ClassAdmissibility.IntegralFunctional](../../ClassAdmissibility/IntegralFunctional.lean) · [MultiplicityOne.LocalModulus](LocalModulus.lean) · [LevelFunctionalEquation.LevelBoundAtPlace](../../LevelFunctionalEquation/LevelBoundAtPlace.lean)
 
 ## Files here
 
@@ -76,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [MultiplicityOne/RankOneKernel](RankOneKernel.lean) → [IwahoriVectors/Ramified](../../GammaMultiplicativity/IwahoriVectors/Ramified.lean) |
 | InvariantPairing | 1 | [MultiplicityOne/Irreducibility](Irreducibility.lean) → [InvariantPairing/LocalSchurLemma](../InvariantPairing/LocalSchurLemma.lean) |
 | LevelFunctionalEquation | 1 | [MultiplicityOne/ClosedSubspaces](ClosedSubspaces.lean) → [LevelFunctionalEquation/LevelBoundAtPlace](../../LevelFunctionalEquation/LevelBoundAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

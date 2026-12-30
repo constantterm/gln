@@ -16,17 +16,45 @@ One exit from this directory is [CompactInduction/Finiteness](CompactInduction/F
 
 [CompactInduction/Finiteness](CompactInduction/Finiteness.lean) → [PatchedComplexes/ResidualFiniteness](../../../AllFields/EveryField/PatchedComplexes/ResidualFiniteness.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactInduction/Finiteness.lean](CompactInduction/Finiteness.lean#L16) at line 16
+## Statement of `tr_zero`
 
-~~~lean
-theorem finite_homology_chains_compactInduction {A : Set (Pos K)} (hA : A = ∅ ∨ A = .univ) {R : Type} [CommRing R] [IsNoetherianRing R] {S} (lev : IsLev p S)
-~~~
+In this subtree, [FullSupport.CosetCoefficients](FullSupport/CosetCoefficients.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactInduction/HidaParabolicFiniteness.lean](CompactInduction/HidaParabolicFiniteness.lean#L18) at line 18
+- $( b \thinspace x : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem finite_par_of'
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace L \thinspace b \thinspace x \thinspace ( 0 : \mathsf{GA} \thinspace K \thinspace N \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (b x : GA K N) :
+    tr L b x (0 : GA K N → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeatLevel"]
+    m1["CosetCoefficients"]
+    m2["VoronoiDomination"]
+    m3["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FullSupport.NeatLevel](FullSupport/NeatLevel.lean) · [FullSupport.CosetCoefficients](FullSupport/CosetCoefficients.lean) · [FullSupport.VoronoiDomination](FullSupport/VoronoiDomination.lean) · [FullSupport.Finiteness](FullSupport/Finiteness.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ theorem finite_par_of'
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [CompactInduction/Finiteness](CompactInduction/Finiteness.lean) → [PatchedComplexes/ResidualFiniteness](../../../AllFields/EveryField/PatchedComplexes/ResidualFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

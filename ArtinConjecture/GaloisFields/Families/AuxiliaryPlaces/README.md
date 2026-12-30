@@ -16,17 +16,45 @@ One exit from this directory is [SelectedPart](SelectedPart.lean), imported by [
 
 [AuxiliaryPlaces/SelectedPart](SelectedPart.lean) → [SelectedVectors/ScalarsOnClasses](../../HeckeAlgebras/SelectedVectors/ScalarsOnClasses.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SelectedPart.lean](SelectedPart.lean#L36) at line 36
+## Statement of `mem_fix`
 
-~~~lean
-theorem ArtinGalois.Fam.twoBlockLocalLineOrZero_holds : ArtinGalois.Fam.TwoBlockLocalLineOrZero := by
-~~~
+In this directory, [AuxiliaryPlaces.HeckeCompatibility](HeckeCompatibility.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockCondition.lean](BlockCondition.lean#L31) at line 31
+- $( v : \sigma . V )$
 
-~~~lean
-theorem c3_iff (hC : LocalCorrespondence.LLC) (hS : StrongMultiplicityOneHypothesis) (hK : GelfandKazhdanDuality) (hE : EvF n χ φ f) (hcu : IsAlmostSphericalCuspForm φ)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{Fix} \thinspace \sigma \thinspace \mathsf{Uw} \leftrightarrow \forall g \in \mathsf{Uw} , \sigma . \pi \thinspace g \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    (v : σ.V) :
+    v ∈ Fix σ Uw ↔ ∀ g ∈ Uw, σ.π g v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NebentypusEigenspace"]
+    m1["HeckeCompatibility"]
+    m2["LocalIdentification"]
+    m3["SelectedLine"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AuxiliaryPlaces.NebentypusEigenspace](NebentypusEigenspace.lean) · [AuxiliaryPlaces.HeckeCompatibility](HeckeCompatibility.lean) · [AuxiliaryPlaces.LocalIdentification](LocalIdentification.lean) · [SelectedVectors.SelectedLine](../../HeckeAlgebras/SelectedVectors/SelectedLine.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeAlgebras | 5 | [AuxiliaryPlaces/SelectedPart](SelectedPart.lean) → [SelectedVectors/FrobeniusRoots](../../HeckeAlgebras/SelectedVectors/FrobeniusRoots.lean) |
 | SolubleLayers | 1 | [AuxiliaryPlaces/SelectedPart](SelectedPart.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

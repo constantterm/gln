@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ProperMotives/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `keeps_iff`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [ProperMotives.FiniteOrderDevissage](FiniteOrderDevissage.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantChowLemma.lean](EquivariantChowLemma.lean#L110) at line 110
+- $\lbrace A : \mathsf{Pair} \thinspace k \rbrace$
 
-~~~lean
-theorem chow : St_Chow := by
-~~~
+- $\lbrace U : A . X . \mathsf{Opens} \rbrace$
+
+The conclusion is
+
+$$
+A . \mathsf{Keeps} \thinspace U \leftrightarrow \forall x , \mathsf{hom} \thinspace A . e \thinspace x \in U \to x \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_iff
+    {A : Pair k}
+    {U : A.X.Opens} :
+    A.Keeps U ↔ ∀ x, hom A.e x ∈ U → x ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["FiniteOrderDevissage"]
+    m2["Devissage"]
+    m3["Main"]
+    m4["LefschetzNumbers<br/>SubfieldTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProperMotives.Steps](Steps.lean) · [ProperMotives.FiniteOrderDevissage](FiniteOrderDevissage.lean) · [Mixed.Devissage](../../Clauses/EtaleCohomology/Mixed/Devissage.lean) · [ProperMotives.Main](Main.lean) · [FiniteOrderAutomorphisms.LefschetzNumbersSubfieldTrace](../FiniteOrderAutomorphisms/LefschetzNumbersSubfieldTrace.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Constituents | 3 | [ProperMotives/TwistsAndSubquotients](TwistsAndSubquotients.lean) → [Constituents/CuspForms](../Constituents/CuspForms.lean) |
 | Main.lean | 1 | [ProperMotives/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | OpenVarieties | 1 | [ProperMotives/Statement](Statement.lean) → [OpenVarieties/Statement](../OpenVarieties/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

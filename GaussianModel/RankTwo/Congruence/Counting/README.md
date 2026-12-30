@@ -16,17 +16,47 @@ One exit from this directory is [SequenceOfPrimes](SequenceOfPrimes.lean), impor
 
 [Counting/SequenceOfPrimes](SequenceOfPrimes.lean) → [Types/NearBlocks](../FibreToQuadrics/Types/NearBlocks.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SequenceOfPrimes.lean](SequenceOfPrimes.lean#L13) at line 13
+## Statement of `exists_fine`
 
-~~~lean
-structure Primes (n₁ n₂ : ℝ) where
-~~~
+In this directory, [Counting.QuadricSections](QuadricSections.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( p : 0 \lt \varepsilon )$
 
-~~~lean
-structure Block.Off : Prop where
-~~~
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , 0 \lt k \land 11 / k \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fine
+    (p : 0 < ε) :
+    ∃ k : ℕ, 0 < k ∧ 11 / k ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Yomdin"]
+    m1["QuadricSections"]
+    m2["SinglePrime"]
+    m3["Main"]
+    m4["Entropy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Counting.Yomdin](Yomdin.lean) · [Counting.QuadricSections](QuadricSections.lean) · [Counting.SinglePrime](SinglePrime.lean) · [Counting.Main](Main.lean) · [MultiplicitySpread.Entropy](../FibreToQuadrics/MultiplicitySpread/Entropy.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FibreToQuadrics | 8 | [Counting/SequenceOfPrimes](SequenceOfPrimes.lean) → [Types/NearBlocks](../FibreToQuadrics/Types/NearBlocks.lean) |
 | Fibre | 3 | [Counting/LatticeBlockProduct](LatticeBlockProduct.lean) → [Roots/FreeCharts](../Fibre/GaussFibre/Roots/FreeCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

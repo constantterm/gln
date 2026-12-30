@@ -16,17 +16,55 @@ One exit from this directory is [WeilConjectures](WeilConjectures.lean), importe
 
 [Automorphy/WeilConjectures](WeilConjectures.lean) → [WeightMonodromy/ArithmeticRepresentations](../../GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean) → [WeightMonodromy/Main](../../GaloisRepresentations/WeightMonodromy/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [WeilConjectures.lean](WeilConjectures.lean#L227) at line 227
+## Statement of `HasPolynomial.natDegree`
 
-~~~lean
-theorem weilConjectures : WeilConjectures := by
-~~~
+In this directory, [Automorphy.WeilConjectures](WeilConjectures.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonIsobaricSum.lean](CommonIsobaricSum.lean#L136) at line 136
+- $[ \mathsf{IsGalois} \thinspace F \thinspace \Omega ]$
 
-~~~lean
-theorem card_eq_one_iff (rec : ReciprocityAllWeights.GaloisAwayFromEll.Reciprocity) (c : CharactersWithLocalConditions.Qb ≃ₐ[F] AlgebraicClosure F) (g : IsGeometric ρ) (alg : IsLAlgebraic A)
-~~~
+- $( h : \mathsf{HasPolynomial} \thinspace \rho \thinspace v \thinspace P )$
+
+- $( \mathsf{monic} : P . \mathsf{Monic} )$
+
+The conclusion is
+
+$$
+P . \mathsf{natDegree} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasPolynomial.natDegree
+    [IsGalois F Ω]
+    (h : HasPolynomial ρ v P)
+    (monic : P.Monic) :
+    P.natDegree = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["WeilConjectures"]
+    m2["Main"]
+    m3["BrauerNesbitt"]
+    m4["HasseWeil"]
+    m5["Arithmetic<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphy.Statement](Statement.lean) · [Automorphy.WeilConjectures](WeilConjectures.lean) · [DelignePurity.Main](../../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/Main.lean) · [WeightMonodromy.BrauerNesbitt](../../../../Reciprocity/AllWeights/EtaleCohomology/WeightMonodromy/BrauerNesbitt.lean) · [Automorphy.HasseWeil](HasseWeil.lean) · [WeightMonodromy.ArithmeticRepresentations](../../GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 5 | [Automorphy/CommonIsobaricSum](CommonIsobaricSum.lean) → [Modularity/FromWeilPolynomials](../../AbelianVarieties/Modularity/FromWeilPolynomials.lean) |
 | GaloisRepresentations | 4 | [Automorphy/CommonIsobaricSum](CommonIsobaricSum.lean) → [ArtinFormalism/RestrictionInduction](../../GaloisRepresentations/ArtinFormalism/RestrictionInduction.lean) |
 | Motives | 4 | [Automorphy/WeilConjectures](WeilConjectures.lean) → [Projectors/SpreadingCorrespondence](../../Motives/Projectors/SpreadingCorrespondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

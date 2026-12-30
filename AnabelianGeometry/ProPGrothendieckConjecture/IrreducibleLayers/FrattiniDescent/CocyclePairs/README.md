@@ -16,17 +16,51 @@ One exit from this directory is [IndependentForms](IndependentForms.lean), impor
 
 [CocyclePairs/IndependentForms](IndependentForms.lean) → [JumpDivisors/WallsPart02](../../../VirtuallySolubleAction/JumpDivisors/WallsPart02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IndependentForms.lean](IndependentForms.lean#L105) at line 105
+## Statement of `firstOrderFlowHom_fst`
 
-~~~lean
-theorem y1_end {A F : Type} [CommRing A] [IsDomain A] [Field F] (ι : A →+* F) (x : Fin h ⊕ Fin h → F) (g : ∀ a, ι ∘ a ⬝ᵥ x = 0 → a = 0) (h2 : 2 ≤ h) (α β : Fin h ⊕ Fin h → A) {i j} (n : α i * β j ≠ β i …
-~~~
+In this directory, [CocyclePairs.IndependentForms](IndependentForms.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L44) at line 44
+- $( f )$
 
-~~~lean
-theorem y1_core (n : ξ (.inl o) ≠ 0) (n' : x (.inl o) ≠ 0) (y0 : y1c 0 Y = ξ) (y1 : y1c 1 Y = E x) (j0 : ∀ k, (J₃ k).map (coeff 0) = J k) (j1 : ∀ k, (J₃ k).map (coeff 1) = D k x) (j3 : ∀ k, J₃ k *ᵥ Y = Y)
-~~~
+Here $\mathbf{N1}$ denotes `firstOrderFlowHom`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace \iota \thinspace g \thinspace f ) . \mathsf{fst} = \iota \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem firstOrderFlowHom_fst
+    (f) :
+    (firstOrderFlowHom ι g f).fst = ι f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutantScalar"]
+    m1["IndependentForms"]
+    m2["PowerSeriesRoots"]
+    m3["ProportionalSeries"]
+    m4["SecondFoxVector"]
+    m5["WallsPart02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CocyclePairs.CommutantScalar](CommutantScalar.lean) · [CocyclePairs.IndependentForms](IndependentForms.lean) · [SemilinearAction.PowerSeriesRoots](../../SurfaceGroupCase/SemilinearAction/PowerSeriesRoots.lean) · [CocyclePairs.ProportionalSeries](ProportionalSeries.lean) · [CocyclePairs.SecondFoxVector](SecondFoxVector.lean) · [JumpDivisors.WallsPart02](../../../VirtuallySolubleAction/JumpDivisors/WallsPart02.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 2 | [CocyclePairs/Coefficients](Coefficients.lean) → [Steps/Part07](../../../InfiniteGeometricImage/LevelQuotients/Steps/Part07.lean) |
 | IrreducibleLayer | 1 | [CocyclePairs/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [CocyclePairs/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

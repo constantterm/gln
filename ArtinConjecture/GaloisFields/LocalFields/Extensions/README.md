@@ -16,11 +16,46 @@ One exit from this directory is [MiddleField](MiddleField.lean), imported by [Au
 
 [Extensions/MiddleField](MiddleField.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MiddleField.lean](MiddleField.lean#L8) at line 8
+## Statement of `ArtinGalois.CharacterRestrictionTraces.extMid_holds`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.extMid_holds : ArtinGalois.CharacterRestrictionTraces.ExtMid := by
-~~~
+In this directory, [Extensions.MiddleField](MiddleField.lean#L8) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CharacterRestrictionTraces`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{ExtMid}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.CharacterRestrictionTraces.extMid_holds :
+    ArtinGalois.CharacterRestrictionTraces.ExtMid
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDegree"]
+    m1["MiddleField"]
+    m2["FinitePlaces"]
+    m3["Core"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Completions.LocalDegree](../Completions/LocalDegree.lean) · [Extensions.MiddleField](MiddleField.lean) · [ProjectionFormula.FinitePlaces](../../GaloisRepresentations/ProjectionFormula/FinitePlaces.lean) · [BrauerInduction.Core](../../LFunctions/BrauerInduction/Core.lean) · [LayerMultiplicity.Main](../../AutomorphicForms/LayerMultiplicity/Main.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [Extensions/MiddleField](MiddleField.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

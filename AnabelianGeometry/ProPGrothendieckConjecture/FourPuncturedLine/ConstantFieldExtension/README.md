@@ -16,17 +16,50 @@ One exit from this directory is [AutomorphismTransport](AutomorphismTransport.le
 
 [ConstantFieldExtension/AutomorphismTransport](AutomorphismTransport.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismTransport.lean](AutomorphismTransport.lean#L136) at line 136
+## Statement of `nf_ap`
 
-~~~lean
-theorem nf_of (p : ℕ) [Fact p.Prime] : IndependenceOfFieldAndEmbedding p := by
-~~~
+In this directory, [ConstantFieldExtension.AutomorphismTransport](AutomorphismTransport.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicPointsStatements.lean](AlgebraicPointsStatements.lean#L10) at line 10
+- $( e : \varphi \thinspace u = u^{\prime} )$
 
-~~~lean
-def IsContinuousCyclotomicCocycle : Prop := Continuous a ∧ ∀ g h, a (g * h) = a g + cy p ℚ K g * a h
-~~~
+- $( \gamma \thinspace z )$
+
+The conclusion is
+
+$$
+\varphi \thinspace ( \mathsf{nfC} \thinspace \varphi \thinspace e \thinspace \gamma \thinspace z ) = \gamma \thinspace ( \varphi \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nf_ap
+    (e : φ u = u')
+    (γ z) :
+    φ (nfC φ e γ z) = γ (φ z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicPoints<br/>Statements"]
+    m1["AutomorphismTransport"]
+    m2["ConjugationByMap"]
+    m3["QuotientsThroughProP"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantFieldExtension.AlgebraicPointsStatements](AlgebraicPointsStatements.lean) · [ConstantFieldExtension.AutomorphismTransport](AutomorphismTransport.lean) · [AbsoluteGenusZero.ConjugationByMap](../../AbsoluteGenusZero/ConjugationByMap.lean) · [CurvesBelowTowers.QuotientsThroughProP](../../CurvesBelowTowers/QuotientsThroughProP.lean) · [Part24.Part03](../../LemmasTwo/Part24/Part03.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reductions | 7 | [ConstantFieldExtension/AlgebraicPointsStatements](AlgebraicPointsStatements.lean) → [Part06/Statements](../../Reductions/Part06/Statements.lean) |
 | LemmasTwo | 3 | [ConstantFieldExtension/AutomorphismTransport](AutomorphismTransport.lean) → [Part24/Part03](../../LemmasTwo/Part24/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

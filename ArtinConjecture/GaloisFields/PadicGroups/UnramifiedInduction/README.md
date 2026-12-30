@@ -16,17 +16,53 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Automorp
 
 [UnramifiedInduction/Assembly](Assembly.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L14) at line 14
+## Statement of `irr_ne`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.URep2.uRepOf_holds : ArtinGalois.AutomorphicHeckeAnalysis.URep2.URepOf := by
-~~~
+In this directory, [UnramifiedInduction.SphericalScaling](SphericalScaling.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generic.lean](Generic.lean#L5) at line 5
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.URep2.uGen_holds : ArtinGalois.AutomorphicHeckeAnalysis.URep2.GenericOfSmallParameter₂ := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \sigma : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists a : \sigma . V , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irr_ne
+    {x : LocalCorrespondence.LF}
+    {n : ℕ}
+    (σ : LocalCorrespondence.Irr x n) :
+    ∃ a : σ.V, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalHeckeSum"]
+    m1["SphericalScaling"]
+    m2["SphericalVector"]
+    m3["InertTestFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedInduction.SphericalHeckeSum](SphericalHeckeSum.lean) · [UnramifiedInduction.SphericalScaling](SphericalScaling.lean) · [UnramifiedInduction.SphericalVector](SphericalVector.lean) · [AutomorphicFamilies.InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 10 | [UnramifiedInduction/Assembly](Assembly.lean) → [AutomorphicFamilies/InertTestFunctions](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/InertTestFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

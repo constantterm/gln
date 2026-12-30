@@ -16,17 +16,49 @@ One exit from this directory is [FiniteSlope](FiniteSlope.lean), imported by [An
 
 [TestComplex/FiniteSlope](FiniteSlope.lean) → [Block/SupportsClosed](../Block/SupportsClosed.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteSlope.lean](FiniteSlope.lean#L72) at line 72
+## Statement of `π_eq`
 
-~~~lean
-theorem isSlope_toCrit (hp : 2 < p) (hN : 2 ≤ N) {c : ℕ} (hx : ∀ i u a, x i u a ∣ p ^ c) :
-~~~
+In this directory, [TestComplex.Places](Places.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ordinary.lean](Ordinary.lean#L12) at line 12
+- $( u \thinspace x \thinspace y )$
 
-~~~lean
-theorem ordinary_perm (gap : ∀ i i', 𝒱.wt i + 1 ≠ 𝒱.wt i') : ∃ c : ℕ, ∀ (R : Type) [CommRing R] [Algebra ℤ_[p] R], IsNilpotent (p : R) →
-~~~
+The conclusion is
+
+$$
+V . \pi \thinspace u \thinspace x = V . \pi \thinspace u \thinspace y \leftrightarrow \mathsf{ev} \thinspace ( V . \mathsf{pl} \thinspace u ) \thinspace x = \mathsf{ev} \thinspace ( V . \mathsf{pl} \thinspace u ) \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem π_eq
+    (u x y) :
+    V.π u x = V.π u y ↔ ev (V.pl u) x = ev (V.pl u) y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Places"]
+    m2["Components"]
+    m3["Action"]
+    m4["Existence"]
+    m5["CompactInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestComplex.Defs](Defs.lean) · [TestComplex.Places](Places.lean) · [Local.Components](../../../Complexes/OrdinaryChains/Local/Components.lean) · [IwahoriHecke.Action](../IwahoriHecke/Action.lean) · [TestComplex.Existence](Existence.lean) · [AlgebraicModule.CompactInduction](../../../../AllFieldsProofs/EveryField/Automorphy/AlgebraicModule/CompactInduction.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Block | 5 | [TestComplex/FiniteSlope](FiniteSlope.lean) → [Block/SupportsClosed](../Block/SupportsClosed.lean) |
 | MatrixCoefficients | 5 | [TestComplex/Existence](Existence.lean) → [PatchedHomology/EndomorphismAction](../MatrixCoefficients/PatchedHomology/EndomorphismAction.lean) |
 | PatchedComplexes | 4 | [TestComplex/KoszulBaseChange](KoszulBaseChange.lean) → [BaseChange/Chains](../../PatchedComplexes/BaseChange/Chains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

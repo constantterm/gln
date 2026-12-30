@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [IsobaricReciprocity/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `forall_fam`
 
-~~~lean
-theorem isobaricIndependence : IsobaricIndependence := IsobaricReciprocityDirectSums.independence isobaricReciprocity
-~~~
+In this directory, [IsobaricReciprocity.AlmostEverywhereMatching](AlmostEverywhereMatching.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemisimpleDecomposition.lean](SemisimpleDecomposition.lean#L229) at line 229
+- $\lbrace \pi : \mathsf{Fin} \thinspace k \to \mathbf{N1} . \mathsf{CF} \thinspace F \rbrace$
 
-~~~lean
-theorem st_semisimple : St_semisimple := by
-~~~
+- $\lbrace Q : \mathbf{N1} . \mathsf{CF} \thinspace F \to \mathsf{Prop} \rbrace$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+( \forall a \in \mathsf{fam} \thinspace \pi , Q \thinspace a ) \leftrightarrow \forall i , Q \thinspace ( \pi \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_fam
+    {π : Fin k → AutomorphicTensorProduct.CF F}
+    {Q : AutomorphicTensorProduct.CF F → Prop} :
+    (∀ a ∈ fam π, Q a) ↔ ∀ i, Q (π i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["AlmostEverywhereMatching"]
+    m2["Uniqueness"]
+    m3["Assembly"]
+    m4["RealExponents"]
+    m5["Moments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsobaricReciprocity.Steps](Steps.lean) · [IsobaricReciprocity.AlmostEverywhereMatching](AlmostEverywhereMatching.lean) · [AutomorphicToGalois.Uniqueness](../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/Uniqueness.lean) · [IsobaricReciprocity.Assembly](Assembly.lean) · [CuspFormCorrespondence.RealExponents](../CuspFormCorrespondence/RealExponents.lean) · [JointSatoTate.Moments](../JointSatoTate/Moments.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 8 | [IsobaricReciprocity/BrauerNesbitt](BrauerNesbitt.lean) → [Functoriality/CharactersToWeilDeligne](../Functoriality/CharactersToWeilDeligne.lean) |
 | LFunctions | 8 | [IsobaricReciprocity/AlmostEverywhereMatching](AlmostEverywhereMatching.lean) → [SerreFactors/Poles](../../LFunctions/SerreFactors/Poles.lean) |
 | NumberFields | 3 | [IsobaricReciprocity/Main](Main.lean) → [ReciprocityModels/Hypotheses](../../NumberFields/ReciprocityModels/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

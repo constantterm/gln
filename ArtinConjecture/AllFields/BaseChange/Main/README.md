@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Patche
 
 [Main/Statement](Statement.lean) → [Points/SpecialPointDefs](../../PatchedComplexes/Points/SpecialPointDefs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `rank_eq`
 
-~~~lean
-structure _root_.ArtinAllFields.Fld.Lev.HasStep {F F' : Fld E} (S : F.Lev) (S' : F'.Lev) (ψ : F.G → ZMod p) : Prop where
-~~~
+In this directory, [Main.Map](Map.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L8) at line 8
+- $( \mathsf{hS} : S . \mathsf{Full} )$
 
-~~~lean
-theorem Theory.ComplexesTheorems.partII (P : Th.ComplexesTheorems) (C : Th.Congruence) : Th.BaseChangeTheorems :=
-~~~
+- $( \psi )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace ( S . \mathsf{homs} \thinspace \mathbb{Z} \mathbf{N1} [ p ] ) = \mathsf{splitRank} \thinspace S \thinspace \psi + \mathsf{inertRank} \thinspace S \thinspace \psi + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_eq
+    (hS : S.Full)
+    (ψ) :
+    Module.finrank ℤ_[p] (S.homs ℤ_[p]) = splitRank S ψ + inertRank S ψ + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stalk"]
+    m1["Map"]
+    m2["InitialPoints"]
+    m3["ZetaChangeOfLevel"]
+    m4["Compatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Main.Stalk](Stalk.lean) · [Main.Map](Map.lean) · [Main.InitialPoints](InitialPoints.lean) · [Towers.ZetaChangeOfLevel](../Towers/ZetaChangeOfLevel.lean) · [BaseChange.Compatibility](../../../AllFieldsProofs/BaseChange/Compatibility.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 6 | [Main/Assembly](Assembly.lean) → [PatchedChains/Assembly](../../PatchedComplexes/PatchedChains/Assembly.lean) |
 | SphereSpectrum | 6 | [Main/Stalk](Stalk.lean) → [SphereSpectrum/Join](../../SphereSpectrum/Join.lean) |
 | Towers | 6 | [Main/Statement](Statement.lean) → [Towers/Level](../Towers/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

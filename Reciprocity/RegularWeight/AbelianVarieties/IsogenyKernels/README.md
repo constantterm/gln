@@ -16,17 +16,52 @@ One exit from this directory is [KernelSpecialisation](KernelSpecialisation.lean
 
 [IsogenyKernels/KernelSpecialisation](KernelSpecialisation.lean) → [IwahoriLevel/IntegralPoints](../../ModuliSpaces/IwahoriLevel/IntegralPoints.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelSpecialisation.lean](KernelSpecialisation.lean#L581) at line 581
+## Statement of `mem_nuI`
 
-~~~lean
-theorem valP_holds : ValuationEqSupIdealLevels := by
-~~~
+In this directory, [IsogenyKernels.KernelPointCounts](KernelPointCounts.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointComputation.lean](AdjointComputation.lean#L823) at line 823
+- $\lbrace w : W \rbrace$
 
-~~~lean
-theorem stepTypeBaseChange_holds (_K : IwahoriModel.LocalIsogenyCalculus) : StepTypeBaseChange := UnitaryCusps.AdjointBaseChange.type_baseChange_holds
-~~~
+- $\lbrace b : O \rbrace$
+
+The conclusion is
+
+$$
+b \in \mathsf{nuI} \thinspace L \thinspace w \leftrightarrow \exists b^{\prime} , b \cdot L . e \thinspace w = ( L . l : O ) \cdot b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nuI
+    {w : W}
+    {b : O} :
+    b ∈ nuI L w ↔ ∃ b', b * L.e w = (L.l : O) * b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianSchemes"]
+    m1["KernelPointCounts"]
+    m2["PlacesAndUnits"]
+    m3["Degrees"]
+    m4["KernelComparison"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryShimuraVariety.AbelianSchemes](../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/AbelianSchemes.lean) · [IsogenyKernels.KernelPointCounts](KernelPointCounts.lean) · [LocalTheory.PlacesAndUnits](../LocalTheory/PlacesAndUnits.lean) · [OrdinaryCount.Degrees](../../HeckeAlgebras/OrdinaryCount/Degrees.lean) · [IsogenyKernels.KernelComparison](KernelComparison.lean) · [IwahoriModels.Main](../../ModuliSpaces/IwahoriModels/Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsogenyChains | 3 | [IsogenyKernels/AdjointComputation](AdjointComputation.lean) → [IsogenyChains/Transversality](../IsogenyChains/Transversality.lean) |
 | MonogenicSubgroups | 3 | [IsogenyKernels/AdjointComputation](AdjointComputation.lean) → [MonogenicSubgroups/VerschiebungKernel](../MonogenicSubgroups/VerschiebungKernel.lean) |
 | LevelStructures | 1 | [IsogenyKernels/PointFromIsogenyKernel](PointFromIsogenyKernel.lean) → [LevelStructures/MovingMarkings](../LevelStructures/MovingMarkings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

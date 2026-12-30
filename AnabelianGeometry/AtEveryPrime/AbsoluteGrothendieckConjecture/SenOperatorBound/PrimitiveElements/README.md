@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrimitiveElements/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `existsPrimitiveLevel_holds₂_atEveryPrime`
 
-~~~lean
-theorem existsPrimitiveLevel_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : PrimitivityStatementAtEveryPrime p := by
-~~~
+In this directory, [PrimitiveElements.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `PrimitivityStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsPrimitiveLevel_holds₂_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    PrimitivityStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.PrimitiveElements.Main"]
+    m2["Defs"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.PrimitiveElements.Main"]
+    m4["DepthFour"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Derivation.Existence](../../CuspSections/Derivation/Existence.lean) · [PrimitiveElements.Main](Main.lean) · [SenOperatorBound.Defs](../Defs.lean) · [PrimitiveElements.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorBound/PrimitiveElements/Main.lean) · [SenOperatorBound.DepthFour](../DepthFour.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthFour.lean | 1 | [PrimitiveElements/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

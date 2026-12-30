@@ -16,17 +16,50 @@ One exit from this directory is [Part07](Part07.lean), imported by [Part26/Part1
 
 [Lemmas/Part07](Part07.lean) → [Part12/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L72) at line 72
+## Statement of `tailAuxiliaryStatement_of_powerSeriesLayers`
 
-~~~lean
-theorem normalisingMapsMoveZeros_of_lemmas (_ : T.L.AllLocalLayersSmooth) (_ : T.L.LocalKummerFormExists) (pt : T.L.LocalDiscPointsLemma) (_ : T.L.LocalSheetsOfOneRadius) (_ : T.L.LocalPoleRemovalLemma)…
-~~~
+In this directory, [Lemmas.Part09](Part09.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L35) at line 35
+- $( \mathsf{pt} : \mathbf{N1} )$
 
-~~~lean
-theorem circleCoreStatement_of_sheetsToSingleOrbit : C3 → X.L.CurveTowerFirstAuxProperty → X.L.C2 → LocalDiscAuxiliaryStatement → TailAuxiliaryStatement → D5 → D6 → C7 → D8 → CharacterReadAtRoot₂ → Shee…
-~~~
+- $( \mathsf{c3} : \mathsf{C3} )$
+
+Here $\mathbf{N1}$ denotes `LocalDiscPointsLemma`, $\mathbf{N2}$ denotes `TailAuxiliaryStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tailAuxiliaryStatement_of_powerSeriesLayers
+    (pt : LocalDiscPointsLemma)
+    (c3 : C3) :
+    TailAuxiliaryStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["Part09"]
+    m2["Part02"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reduction.Part11](../../Reduction/Part11.lean) · [Lemmas.Part09](Part09.lean) · [Part03.Part02](../../../../Curves/Part24/Part03/Part02.lean) · [Part12.Main](../Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 9 | [Lemmas/Part01](Part01.lean) → [Part12/Main](../Main.lean) |
 | Part02 | 1 | [Lemmas/Part07](Part07.lean) → [Lemmas/Part06](../../Part02/Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SupercuspidalFiniteness/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `ArtinGalois.AutomorphicHeckeAnalysis.MemK2.finiteSupercuspidalList_holds`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.MemK2.finiteSupercuspidalList_holds : ArtinGalois.AutomorphicHeckeAnalysis.MemK2.FiniteSupercuspidalList := by
-~~~
+In this directory, [SupercuspidalFiniteness.Main](Main.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [BoundedConductor.lean](BoundedConductor.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `AutomorphicHeckeAnalysis`, $\mathbf{N2}$ denotes `FiniteSupercuspidalList`.
 
-~~~lean
-theorem bound (hfin : ArtinGalois.BaseChangeLemmaOfInputs.SupercuspidalFinitenessUniform) (x : LocalCorrespondence.LF) (n e : ℕ) (hn : 0 < n) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{MemK2} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.AutomorphicHeckeAnalysis.MemK2.finiteSupercuspidalList_holds :
+    ArtinGalois.AutomorphicHeckeAnalysis.MemK2.FiniteSupercuspidalList
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedConductor"]
+    m1["Main"]
+    m2["FixedVector"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SupercuspidalFiniteness.BoundedConductor](BoundedConductor.lean) · [SupercuspidalFiniteness.Main](Main.lean) · [WeightBound.FixedVector](../../LFunctions/WeightBound/FixedVector.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SupercuspidalFiniteness/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

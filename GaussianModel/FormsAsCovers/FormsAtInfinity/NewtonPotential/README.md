@@ -16,17 +16,48 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [Fo
 
 [NewtonPotential/Convolution](Convolution.lean) → [ThomForm/Limits](../ThomForm/Limits.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L187) at line 187
+## Statement of `idx_inj`
 
-~~~lean
-lemma commute_conv {B : FormOperator n} (b : B ∈ diffOps n) (c : ∀ v, Commute B (move v)) : Commute B (conv k R) :=
-~~~
+In this directory, [NewtonPotential.SmoothForms](SmoothForms.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L57) at line 57
+- $\lbrace e \thinspace e^{\prime} : \mathsf{Bool} \rbrace$
 
-~~~lean
-theorem closed_forms (two : 2 ≤ n) (N r κ : ℕ) : ∃ k, ∀ {ht : Mat n → ℝ} {μ f}, IsModerate N ht → HasCharacter μ f →
-~~~
+- $\lbrace a \thinspace b : \mathsf{Period} \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{idx} \thinspace e \thinspace a = \mathsf{idx} \thinspace e^{\prime} \thinspace b \leftrightarrow e = e^{\prime} \land a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma idx_inj
+    {e e' : Bool}
+    {a b : Period n} :
+    idx e a = idx e' b ↔ e = e' ∧ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsAtInfinity.Defs"]
+    m1["SmoothForms"]
+    m2["NewtonPotential.Defs"]
+    m3["WirtingerDerivatives"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FormsAtInfinity.Defs](../Defs.lean) · [NewtonPotential.SmoothForms](SmoothForms.lean) · [NewtonPotential.Defs](Defs.lean) · [NewtonPotential.WirtingerDerivatives](WirtingerDerivatives.lean)
 
 ## Files here
 
@@ -82,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Capelli | 4 | [NewtonPotential/FlatTranslations](FlatTranslations.lean) → [Capelli/Defs](../Capelli/Defs.lean) |
 | CuspFormClass | 1 | [NewtonPotential/CuspFormBound](CuspFormBound.lean) → [HarishChandra/ConvolutionKernels](../CuspFormClass/Resonant/HarishChandra/ConvolutionKernels.lean) |
 | Norm | 1 | [NewtonPotential/WirtingerDerivatives](WirtingerDerivatives.lean) → [Norm/HessianProducts](../Norm/HessianProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [PrimeTwo/Local
 
 [HodgeTateEvaluation/Basic](Basic.lean) → [LocalBigMonodromy/IwasawaAlgebraImage](../IwasawaAlgebraImage.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L151) at line 151
+## Statement of `HasImagesIn.exists_hasImageOn`
 
-~~~lean
-theorem conj (h : HasHodgeTateEvaluation L i c ρ) (hψ : IsOpen (ψ.ker : Set P)) : ∀ᶠ g in 𝓝 1, L.IsRationalCocycle ψ (L.conj g c) →
-~~~
+In this directory, [HodgeTateEvaluation.RiemannSums](RiemannSums.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannSums.lean](RiemannSums.lean#L160) at line 160
+- $( \mathsf{hS} : \mathsf{HasImagesIn} \thinspace L \thinspace i \thinspace c \thinspace S )$
 
-~~~lean
-theorem eventually_near_moment [CompactSpace P] (n : ℕ) (hε : 0 < ε) :
-~~~
+- $( \mathsf{hU} : \mathsf{IsDomain} \thinspace L \thinspace i \thinspace \psi \thinspace a \thinspace U )$
+
+- $( h \varphi : \mathsf{IsEquivariant} \thinspace L \thinspace i \thinspace U \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\exists w \in S , L . \mathsf{HasImageOn} \thinspace U \thinspace ( \mathsf{integralAlong} \thinspace L \thinspace i \thinspace c \thinspace \varphi ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasImagesIn.exists_hasImageOn
+    (hS : HasImagesIn L i c S)
+    (hU : IsDomain L i ψ a U)
+    (hφ : IsEquivariant L i U φ) :
+    ∃ w ∈ S, L.HasImageOn U (integralAlong L i c φ) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RiemannSums"]
+    m2["LaplaceTransform"]
+    m3["HodgeTateEvaluation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HodgeTateEvaluation.Basic](Basic.lean) · [HodgeTateEvaluation.RiemannSums](RiemannSums.lean) · [LocalBigMonodromy.LaplaceTransform](../LaplaceTransform.lean) · [LocalBigMonodromy.HodgeTateEvaluation](../HodgeTateEvaluation.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTateEvaluation.lean | 1 | [HodgeTateEvaluation/RiemannSums](RiemannSums.lean) → [LocalBigMonodromy/HodgeTateEvaluation](../HodgeTateEvaluation.lean) |
 | IwasawaAlgebraImage.lean | 1 | [HodgeTateEvaluation/Basic](Basic.lean) → [LocalBigMonodromy/IwasawaAlgebraImage](../IwasawaAlgebraImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

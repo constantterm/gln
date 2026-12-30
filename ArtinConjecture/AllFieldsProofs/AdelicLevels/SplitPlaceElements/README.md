@@ -16,11 +16,50 @@ One exit from this directory is [Frame](Frame.lean), imported by [AutomorphicCou
 
 [SplitPlaceElements/Frame](Frame.lean) → [Count/LocalDecomposition](../../RankInduction/AutomorphicCount/Count/LocalDecomposition.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L66) at line 66
+## Statement of `gl_inj`
 
-~~~lean
-theorem eq_one_of_localComponent_rationalPoint_eq_one (w : Pl E) {γ : UnitarySubgroupOfUnits 𝔅} (h : prW w (rationalUnitaryInclusion γ).1 = 1) : γ = 1 := by
-~~~
+In this directory, [SplitPlaceElements.Frame](Frame.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace w : \mathsf{Pl} \thinspace E \rbrace$
+
+- $( \mathsf{hw} : w \notin Z . \mathsf{SB} )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( Z . \mathsf{gl} \thinspace \mathsf{hw} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_inj
+    {w : Pl E}
+    (hw : w ∉ Z.SB) :
+    Function.Injective (Z.gl hw)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryGroup"]
+    m1["Frame"]
+    m2["LocalDecomposition"]
+    m3["DimensionCount"]
+    m4["UnitaryStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.UnitaryGroup](../../RankInduction/AutomorphicCount/Count/UnitaryGroup.lean) · [SplitPlaceElements.Frame](Frame.lean) · [Count.LocalDecomposition](../../RankInduction/AutomorphicCount/Count/LocalDecomposition.lean) · [Count.DimensionCount](../../RankInduction/AutomorphicCount/Count/DimensionCount.lean) · [Count.UnitaryStatements](../../RankInduction/AutomorphicCount/Count/UnitaryStatements.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [SplitPlaceElements/Frame](Frame.lean) → [Count/LocalDecomposition](../../RankInduction/AutomorphicCount/Count/LocalDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Modifications/OpenInSmoothProjective](Modificat
 
 [Modifications/OpenInSmoothProjective](Modifications/OpenInSmoothProjective.lean) → [SmoothProper/Main](../EtaleCohomology/SmoothProper/Main.lean) → [SmoothProper/LFunctionMain](../EtaleCohomology/SmoothProper/LFunctionMain.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Modifications/OpenInSmoothProjective.lean](Modifications/OpenInSmoothProjective.lean#L56) at line 56
+## Statement of `exists_mem`
 
-~~~lean
-theorem modification' : FlatteningTheory.HeadChowNoeth.{0} → St_Resolution → SchemeBaseChangeLaws → St_Modification := fun chow res bc =>
-~~~
+In this subtree, [ProjectiveSpace.ComponentsAndSheets](ProjectiveSpace/ComponentsAndSheets.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Modifications/ProjectiveSpaceComparison.lean](Modifications/ProjectiveSpaceComparison.lean#L21) at line 21
+- $( x : T )$
 
-~~~lean
-theorem isHProjective_iff {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (.of R)) : FlatteningTheory.IsHProjective f ↔ IsProjective f := by
-~~~
+Here $\mathbf{N1}$ denotes `irreducibleComponents`.
+
+The conclusion is
+
+$$
+\exists C : \mathbf{N1} \thinspace T , x \in C . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem
+    (x : T) :
+    ∃ C : irreducibleComponents T, x ∈ C.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComponentsAndSheets"]
+    m2["GeometricSteps"]
+    m3["Modifications"]
+    m4["ChowUnconditionalSteps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TopForms.Statement](../../../Functoriality/SmallRank/Schemes/TopForms/Statement.lean) · [ProjectiveSpace.ComponentsAndSheets](ProjectiveSpace/ComponentsAndSheets.lean) · [Correspondences.GeometricSteps](../Motives/Correspondences/GeometricSteps.lean) · [ProperCorrespondences.Modifications](../../AllFields/ProperCorrespondences/Modifications.lean) · [Correspondences.ChowUnconditionalSteps](../Motives/Correspondences/ChowUnconditionalSteps.lean)
 
 ## Subdirectories
 
@@ -56,5 +88,3 @@ theorem isHProjective_iff {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Sp
 | AllFields | 16 | [Modifications/ChowResolutionCover](Modifications/ChowResolutionCover.lean) → [ProperCorrespondences/HironakaChowLemma](../../AllFields/ProperCorrespondences/HironakaChowLemma.lean) |
 | Motives | 9 | [ProjectiveSpace/ComponentsAndSheets](ProjectiveSpace/ComponentsAndSheets.lean) → [Correspondences/ChowUnconditionalSteps](../Motives/Correspondences/ChowUnconditionalSteps.lean) |
 | EtaleCohomology | 6 | [Modifications/OpenInSmoothProjective](Modifications/OpenInSmoothProjective.lean) → [SmoothProper/Main](../EtaleCohomology/SmoothProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

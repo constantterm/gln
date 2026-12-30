@@ -16,11 +16,52 @@ One exit from this directory is [BaseDivisorDegree](BaseDivisorDegree.lean), imp
 
 [LinearSystems/BaseDivisorDegree](BaseDivisorDegree.lean) → [FunctionFields/RiemannRochSpaces](../RiemannRochSpaces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseDivisorDegree.lean](BaseDivisorDegree.lean#L145) at line 145
+## Statement of `deg_linearSystemDivisor`
 
-~~~lean
-theorem subfield_functionField_of_nonconstant_mem (E : IntermediateField k F) {u : F} (hu : u ∈ E) (ht : Transcendental k u) :
-~~~
+In this directory, [LinearSystems.BaseDivisorDegree](BaseDivisorDegree.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $( f : \mathsf{Fin} \thinspace ( r + 1 ) \to F )$
+
+Here $\mathbf{N1}$ denotes `linearSystemDivisor`.
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathbf{N1} \thinspace k \thinspace f ) = \mathsf{sysDeg} \thinspace k \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_linearSystemDivisor
+    {r : ℕ}
+    (f : Fin (r + 1) → F) :
+    deg (linearSystemDivisor k f) = sysDeg k f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalEquality"]
+    m1["BaseDivisorDegree"]
+    m2["RiemannRochSpaces"]
+    m3["TowerLevels.Clifford"]
+    m4["FunctionFields.Clifford"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFields.FundamentalEquality](../FundamentalEquality.lean) · [LinearSystems.BaseDivisorDegree](BaseDivisorDegree.lean) · [FunctionFields.RiemannRochSpaces](../RiemannRochSpaces.lean) · [TowerLevels.Clifford](../../CompleteCurvesLocal/TowerLevels/Clifford.lean) · [FunctionFields.Clifford](../../GenusBound/FunctionFields/Clifford.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 1 | [LinearSystems/BaseDivisorDegree](BaseDivisorDegree.lean) → [FunctionFields/Clifford](../../GenusBound/FunctionFields/Clifford.lean) |
 | LinearSystems.lean | 1 | [LinearSystems/BaseDivisorDegree](BaseDivisorDegree.lean) → [FunctionFields/LinearSystems](../LinearSystems.lean) |
 | RiemannRochSpaces.lean | 1 | [LinearSystems/BaseDivisorDegree](BaseDivisorDegree.lean) → [FunctionFields/RiemannRochSpaces](../RiemannRochSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FiniteDifferences](FiniteDifferences.lean), imp
 
 [ConstantTerms/FiniteDifferences](FiniteDifferences.lean) → [CuspidalBasics/AdelicGroup](../CuspidalBasics/AdelicGroup.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteDifferences.lean](FiniteDifferences.lean#L943) at line 943
+## Statement of `inQA_one_iff_mem`
 
-~~~lean
-theorem tDecay : TDecay := by
-~~~
+In this directory, [ConstantTerms.BlockAlgebra](BlockAlgebra.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockAlgebra.lean](BlockAlgebra.lean#L265) at line 265
+- $\lbrace p : \mathsf{AdelicGL} \thinspace F \thinspace \mathsf{S0} \thinspace ( \mathsf{Fin} \thinspace n ) \rbrace$
 
-~~~lean
-theorem IsQ.swap [T2Space H] (q : IsQ Γ U ν E) {X : Type} [TopologicalSpace X] [MeasurableSpace X]
-~~~
+The conclusion is
+
+$$
+\mathsf{InQA} \thinspace \beta \thinspace 1 \thinspace p \leftrightarrow p \in \beta . V \thinspace F \thinspace \mathsf{S0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inQA_one_iff_mem
+    {p : AdelicGL F S0 (Fin n)} :
+    InQA β 1 p ↔ p ∈ β.V F S0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HaarMeasures"]
+    m1["BlockAlgebra"]
+    m2["ProductFormula"]
+    m3["StrongApproximation"]
+    m4["Smoothing"]
+    m5["AdelicHeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.HaarMeasures](../../Adeles/AdelicGroups/HaarMeasures.lean) · [ConstantTerms.BlockAlgebra](BlockAlgebra.lean) · [AdelicGroups.ProductFormula](../../Adeles/AdelicGroups/ProductFormula.lean) · [AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [ConstantTerms.Smoothing](Smoothing.lean) · [ConstantTerms.AdelicHeight](AdelicHeight.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [ConstantTerms/HeckeExponents](HeckeExponents.lean) → [BaseChangeAndInduction/ConverseTheorem](../../Assembly/BaseChangeAndInduction/ConverseTheorem.lean) |
 | ArtinConjecture | 8 | [ConstantTerms/FiniteDifferences](FiniteDifferences.lean) → [SobolevWhittaker/CongruenceSubgroupIndex](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SobolevWhittaker/CongruenceSubgroupIndex.lean) |
 | Reciprocity | 7 | [ConstantTerms/FiniteDifferences](FiniteDifferences.lean) → [Matrices/TriangularModMaximalIdeal](../../../../Reciprocity/RegularWeight/LinearAlgebra/Matrices/TriangularModMaximalIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

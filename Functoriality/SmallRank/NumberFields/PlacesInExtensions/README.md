@@ -16,17 +16,51 @@ One exit from this directory is [HeckeCharacterComponents](HeckeCharacterCompone
 
 [PlacesInExtensions/HeckeCharacterComponents](HeckeCharacterComponents.lean) → [SolubleTransfers/TowerTransfers](../../AutomorphicForms/SolubleTransfers/TowerTransfers.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacterComponents.lean](HeckeCharacterComponents.lean#L393) at line 393
+## Statement of `splitIn_iff`
 
-~~~lean
-theorem orbUniq (LG : GammaComparisonOverExtensions) (hgl : Glob) (hP : P1) (WO : WeakLiftFormalProperties) {d s σ η} (C : CycExt k k' d s σ η) (dp : d.Prime)
-~~~
+In this directory, [PlacesInExtensions.CyclicPrimeDegree](CyclicPrimeDegree.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDegrees.lean](ResidueDegrees.lean#L121) at line 121
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem characterCompNorm_refl {v : AutomorphicTensorProduct.Pl k} (χ : Chr (ptV k v)) : cN (le_refl k) v χ = χ := by
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\mathsf{SplitIn} \thinspace C . \mathsf{le} \thinspace v \leftrightarrow \mathsf{lch} \thinspace \eta \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitIn_iff
+    (v : AutomorphicTensorProduct.Pl k) :
+    SplitIn C.le v ↔ lch η v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacterComponents"]
+    m1["CyclicPrimeDegree"]
+    m2["Defs"]
+    m3["CyclicExtensionCharacter"]
+    m4["ResidueDegreeSum"]
+    m5["WeakProductRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesInExtensions.HeckeCharacterComponents](HeckeCharacterComponents.lean) · [PlacesInExtensions.CyclicPrimeDegree](CyclicPrimeDegree.lean) · [CyclicExtensions.Defs](../../ClassFieldTheory/CyclicExtensions/Defs.lean) · [PlacesInExtensions.CyclicExtensionCharacter](CyclicExtensionCharacter.lean) · [WeakLifts.ResidueDegreeSum](../../AutomorphicForms/WeakLifts/ResidueDegreeSum.lean) · [TensorProduct.WeakProductRanks](../../AutomorphicForms/TensorProduct/WeakProductRanks.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [PlacesInExtensions/Basic](Basic.lean) → [SolubleArtin/BaseFieldChange](../../GaloisRepresentations/SolubleArtin/BaseFieldChange.lean) |
 | Statements | 6 | [PlacesInExtensions/Basic](Basic.lean) → [ArchimedeanExactness/SymmetricPowerRecursion](../../../Statements/ArchimedeanExactness/SymmetricPowerRecursion.lean) |
 | EllipticCurves | 4 | [PlacesInExtensions/Basic](Basic.lean) → [TotallyRealModularity/ExactBaseChange](../../EllipticCurves/TotallyRealModularity/ExactBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

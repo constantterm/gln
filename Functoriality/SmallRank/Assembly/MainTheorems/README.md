@@ -16,17 +16,49 @@ One exit from this directory is [ConditionalDeclarations](ConditionalDeclaration
 
 [MainTheorems/ConditionalDeclarations](ConditionalDeclarations.lean) → [AutomorphicRepresentations/Hypotheses](../../../Statements/Assembly/AutomorphicRepresentations/Hypotheses.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConditionalDeclarations.lean](ConditionalDeclarations.lean#L254) at line 254
+## Statement of `_root_.ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction`
 
-~~~lean
-theorem _root_.ModusPonensForm.ConditionalMainTheorem.main (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-~~~
+In this directory, [MainTheorems.ConditionalDeclarations](ConditionalDeclarations.lean#L233) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogicalStructure.lean](LogicalStructure.lean#L35) at line 35
+- $( \mathsf{hG} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem Core.selberg_and_ramanujan {D : LocalLiftingRing.PH} {X : TensorProductLifting.Model} (c : Core D X) :
-~~~
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`, $\mathbf{N2}$ denotes `GaloisRepWeightZeroUnitary`.
+
+The conclusion is
+
+$$
+\mathsf{R2} \thinspace F \land \mathsf{R3}^{\prime} \thinspace F \land \mathsf{R4} \thinspace F \land \mathsf{R3u} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction
+    (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
+    R2 F ∧ R3' F ∧ R4 F ∧ R3u F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaassModusPonens"]
+    m1["ConditionalDeclarations"]
+    m2["ModusPonens"]
+    m3["Hypotheses"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorems.MaassModusPonens](MaassModusPonens.lean) · [MainTheorems.ConditionalDeclarations](ConditionalDeclarations.lean) · [MainTheorems.ModusPonens](ModusPonens.lean) · [AutomorphicRepresentations.Hypotheses](../../../Statements/Assembly/AutomorphicRepresentations/Hypotheses.lean) · [LocalLanglands.Main](../../../Statements/Assembly/LocalLanglands/Main.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [MainTheorems/MaassModusPonens](MaassModusPonens.lean) → [Chebotarev/ClassicalStatements](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/Chebotarev/ClassicalStatements.lean) |
 | AutomorphicForms | 1 | [MainTheorems/LogicalStructure](LogicalStructure.lean) → [GeneralLinearGroups/QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) |
 | EndTheorems | 1 | [MainTheorems/ModusPonens](ModusPonens.lean) → [EndTheorems/Part01](../EndTheorems/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

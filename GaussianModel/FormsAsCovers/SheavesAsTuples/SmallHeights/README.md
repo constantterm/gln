@@ -16,17 +16,61 @@ One exit from this directory is [Defs](Defs.lean), imported by [PiecesTheorem/Al
 
 [SmallHeights/Defs](Defs.lean) → [AlgebraicClosure/Defs](../../MainTheorem/PiecesTheorem/AlgebraicClosure/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `AlgClosedIn.exists_near`
 
-~~~lean
-def AlgOver (k : SubField Ω) (X : Ω.Sub ι) : Prop :=
-~~~
+In this directory, [SmallHeights.AlgebraicElements](AlgebraicElements.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L125) at line 125
+- $( h : \mathsf{AlgClosedIn} \thinspace k \thinspace F )$
 
-~~~lean
-theorem algClosedIn_bounded (pos : ∀ a i, 0 < w a i) : AlgClosedIn (H.bounded 𝒰 w) ⊤ := fun _ _ _ _ x =>
-~~~
+- $( r : k . \mathsf{Rich} )$
+
+- $( l : k \le F )$
+
+- $( a : \mathsf{AlgOver} \thinspace k \thinspace X )$
+
+- $( y : F \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists Z , k \thinspace Z \land \mathsf{dist} \thinspace X \thinspace Z \le 4 \cdot \mathsf{dist} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AlgClosedIn.exists_near
+    (h : AlgClosedIn k F)
+    (r : k.Rich)
+    (l : k ≤ F)
+    (a : AlgOver k X)
+    (y : F Y) :
+    ∃ Z, k Z ∧ dist X Z ≤ 4 * dist X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AlgebraicElements"]
+    m2["Galois.Main"]
+    m3["SubgroupChains"]
+    m4["SmallHeights.Main"]
+    m5["ConjugateMean"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmallHeights.Defs](Defs.lean) · [SmallHeights.AlgebraicElements](AlgebraicElements.lean) · [Galois.Main](../../../Foundations/Galois/Main.lean) · [CompactLieGroups.SubgroupChains](../../../Foundations/CompactLieGroups/SubgroupChains.lean) · [SmallHeights.Main](Main.lean) · [BoundedSubmodules.ConjugateMean](../../MainTheorem/PiecesTheorem/AlgebraicClosure/BoundedSubmodules/ConjugateMean.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [SmallHeights/Defs](Defs.lean) → [AlgebraicClosure/Defs](../../MainTheorem/PiecesTheorem/AlgebraicClosure/Defs.lean) |
 | JointHeights | 1 | [SmallHeights/Main](Main.lean) → [JointHeights/Main](../JointHeights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

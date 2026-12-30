@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [AlgebraicBaseChange/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `mem_k0`
 
-~~~lean
-theorem bcK_of (hC0 : C0) : BcK := by
-~~~
+In this directory, [AlgebraicBaseChange.Automorphisms](Automorphisms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightMain.lean](HeightMain.lean#L12) at line 12
+- $( x : \Omega )$
 
-~~~lean
-theorem algebraicBaseChangeProperty_of : AlgebraicBaseChangeProperty := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega \leftrightarrow \exists y : k , \mathsf{algebraMap} \thinspace k \thinspace \Omega \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_k0
+    (x : Ω) :
+    x ∈ k0 K k Ω ↔ ∃ y : k, algebraMap k Ω y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicBaseChange"]
+    m1["Automorphisms"]
+    m2["Sections"]
+    m3["RationalPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurvesAndJacobians.AlgebraicBaseChange](../../Statements/CurvesAndJacobians/AlgebraicBaseChange.lean) · [AlgebraicBaseChange.Automorphisms](Automorphisms.lean) · [AlgebraicBaseChange.Sections](Sections.lean) · [ConstantExtension.RationalPoints](../../Curves/ConstantExtension/RationalPoints.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 3 | [AlgebraicBaseChange/Composita](Composita.lean) → [ConstantExtension/JacobianData](../../Curves/ConstantExtension/JacobianData.lean) |
 | Assembly | 2 | [AlgebraicBaseChange/HeightMain](HeightMain.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

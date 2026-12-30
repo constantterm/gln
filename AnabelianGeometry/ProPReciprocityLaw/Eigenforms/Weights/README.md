@@ -16,17 +16,51 @@ One exit from this directory is [WeilLayersPureHodgeTate](WeilLayersPureHodgeTat
 
 [Weights/WeilLayersPureHodgeTate](WeilLayersPureHodgeTate.lean) → [Eigenforms/ProPReciprocityTheorem](../ProPReciprocityTheorem.lean) → [PuncturedCurves/ProPReciprocityWithCuspsTheorem](../../PuncturedCurves/ProPReciprocityWithCuspsTheorem.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilLayersPureHodgeTate.lean](WeilLayersPureHodgeTate.lean#L76) at line 76
+## Statement of `exists_eigenvalues`
 
-~~~lean
-theorem weilIsFramed (weil : Galois.AbelianIffWeil) (curves : Step.AbelianFromCurves) (duality : LayersAreDual p) :
-~~~
+In this directory, [Weights.Multiplier](Multiplier.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L78) at line 78
+$$
+( h : \mathsf{HasMultiplier}_{2} \thinspace s \thinspace u )
+$$
 
-~~~lean
-theorem layersAreDual (p : ℕ) [Fact p.Prime] : LayersAreDual p := fun _ _ _ _ Y _ hΔ hX hO =>
-~~~
+The conclusion is
+
+$$
+\exists \gamma \thinspace \delta , \gamma \cdot \delta = \mathsf{zC} \thinspace p \thinspace u \land \mathsf{IsEigenvalue} \thinspace \top \thinspace s \thinspace \gamma \land \mathsf{IsEigenvalue} \thinspace \top \thinspace s \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eigenvalues
+    (h : HasMultiplier₂ s u) :
+    ∃ γ δ, γ * δ = zC p u ∧ IsEigenvalue ⊤ s γ ∧ IsEigenvalue ⊤ s δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part24"]
+    m1["Multiplier"]
+    m2["Main"]
+    m3["Statement"]
+    m4["Cyclotomic"]
+    m5["CupProductMultiplier"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionOne.Part24](../../../ProPGrothendieckConjecture/LemmasTwo/SectionOne/Part24.lean) · [Weights.Multiplier](Multiplier.lean) · [OuterAutomorphisms.Main](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean) · [AbsoluteGenusZero.Statement](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/Statement.lean) · [Weights.Cyclotomic](Cyclotomic.lean) · [Weights.CupProductMultiplier](../../ReciprocityAtEveryPrime/Weights/CupProductMultiplier.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 1 | [Weights/Frame](Frame.lean) → [BigImage/WeilLayersHaveBigImage](../BigImage/WeilLayersHaveBigImage.lean) |
 | Nodes | 1 | [Weights/Frame](Frame.lean) → [Nodes/Library](../Nodes/Library.lean) |
 | SmoothCase | 1 | [Weights/Frame](Frame.lean) → [SmoothCase/LocalLaw](../SmoothCase/LocalLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

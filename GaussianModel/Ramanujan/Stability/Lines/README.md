@@ -16,17 +16,44 @@ One exit from this directory is [Gluing](Gluing.lean), imported by [Lift/Polaris
 
 [Lines/Gluing](Gluing.lean) → [PolarisationIndependence/InvertedSection](../../../FormsAsCovers/MainTheorem/FarBound/Lift/PolarisationIndependence/InvertedSection.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gluing.lean](Gluing.lean#L124) at line 124
+## Statement of `cos_half_pos`
 
-~~~lean
-theorem turns₁ : (L.glue τ).Turns τ U.obj 0 := ⟨fun _ _ h => h.2.mono, fun _ _ h => h.2.mono⟩
-~~~
+In this directory, [Lines.Twist](Twist.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L147) at line 147
+The conclusion is
 
-~~~lean
-theorem eq_comap [U.CommShift ℤ] [U.IsTriangulated] [s.CommShift ℤ] [s.IsTriangulated] [s.IsEquivalence] (L : IsLine i U s)
-~~~
+$$
+0 \lt \mathsf{cos} \thinspace ( ( \mathsf{top} \thinspace z - \mathsf{low} \thinspace z ) / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cos_half_pos :
+    0 < cos ((top z - low z) / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["Twist"]
+    m2["Rigidity"]
+    m3["Main"]
+    m4["TotalSize"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lines.Gluing](Gluing.lean) · [Lines.Twist](Twist.lean) · [Stability.Rigidity](../Rigidity.lean) · [Straightening.Main](../Straightening/Main.lean) · [ProductOfLines.TotalSize](../../Module/ProductOfLines/TotalSize.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [Lines/Gluing](Gluing.lean) → [PolarisationIndependence/InvertedSection](../../../FormsAsCovers/MainTheorem/FarBound/Lift/PolarisationIndependence/InvertedSection.lean) |
 | Module | 1 | [Lines/Twist](Twist.lean) → [ProductOfLines/TotalSize](../../Module/ProductOfLines/TotalSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

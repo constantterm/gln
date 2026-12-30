@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [WeakBaseChange/Main](Main.lean) → [AutomorphicCount/WeakBaseChange](../../RankInduction/AutomorphicCount/WeakBaseChange.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L200) at line 200
+## Statement of `llc`
 
-~~~lean
-theorem scal_inj {n : Type} [Fintype n] [DecidableEq n] (i : n) {R : Type} [CommRing R] (g : GL n R) (c d : R)
-~~~
+In this directory, [WeakBaseChange.Main](Main.lean#L18) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{LLC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem llc :
+    LocalCorrespondence.LLC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists.Main"]
+    m1["WeakBaseChange.Main"]
+    m2["SatakeData"]
+    m3["EllipticSupercuspidal"]
+    m4["WeakBaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Twists.Main](../../../GaloisFields/AutomorphicForms/Twists/Main.lean) · [WeakBaseChange.Main](Main.lean) · [WeakBaseChange.SatakeData](../../../GaloisFields/AutomorphicForms/WeakBaseChange/SatakeData.lean) · [BoundedParameters.EllipticSupercuspidal](../../../GaloisFields/GaloisRepresentations/BoundedParameters/EllipticSupercuspidal.lean) · [AutomorphicCount.WeakBaseChange](../../RankInduction/AutomorphicCount/WeakBaseChange.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [WeakBaseChange/Main](Main.lean) → [AutomorphicCount/WeakBaseChange](../../RankInduction/AutomorphicCount/WeakBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

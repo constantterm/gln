@@ -16,17 +16,47 @@ One exit from this directory is [PrincipalUnits](PrincipalUnits.lean), imported 
 
 [Boundary/PrincipalUnits](PrincipalUnits.lean) → [Pole/Edge](../../../../AllFields/EveryField/MainConjecture/Pole/Edge.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PrincipalUnits.lean](PrincipalUnits.lean#L108) at line 108
+## Statement of `exists_free`
 
-~~~lean
-theorem Good.small (hg : Cyc g) (n : ℕ) : ∀ᶠ u in 𝓝 1, ∀ A, Good g 1 A → ‖A.t u‖ ≤ ‖A.t g‖ ^ n := by
-~~~
+In this directory, [Boundary.UniversalUnitCharacter](UniversalUnitCharacter.lean#L175) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolarPartComparison.lean](PolarPartComparison.lean#L65) at line 65
+- $( t )$
 
-~~~lean
-theorem same_exp (hp : p ≠ 2) (F : Frame K) {Φ : weil K} (hΦ : IsFrob Φ) {χ δ : Kˣ →ₜ* Rˣ} (e : ∀ u : Kˣ, ‖(u : K)‖ = 1 → χ u = δ u)
-~~~
+The conclusion is
+
+$$
+\exists ( j : S . R ) \thinspace ( x : \mathsf{cmType} \thinspace K \thinspace t \to S . \mathsf{part} \thinspace t ) , \mathsf{IsChart} \thinspace j \thinspace x \land 1 - j \in S . I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_free
+    (t) :
+    ∃ (j : S.R) (x : cmType K t → S.part t), IsChart j x ∧ 1 - j ∈ S.I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaComparison"]
+    m1["UniversalUnitCharacter"]
+    m2["PositiveTwists"]
+    m3["ProjectiveModuleBases"]
+    m4["BoundaryBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Boundary.InertiaComparison](InertiaComparison.lean) · [Boundary.UniversalUnitCharacter](UniversalUnitCharacter.lean) · [Boundary.PositiveTwists](PositiveTwists.lean) · [Boundary.ProjectiveModuleBases](ProjectiveModuleBases.lean) · [Blocks.BoundaryBasis](../BoundaryBasis.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VolumeForm | 2 | [Boundary/SpectralNorms](SpectralNorms.lean) → [VolumeForm/NormalisedBasis](../VolumeForm/NormalisedBasis.lean) |
 | Crystalline | 1 | [Boundary/SpectralNorms](SpectralNorms.lean) → [AdaptedLiftMap/BoundaryTwists](../../Crystalline/AdaptedLiftMap/BoundaryTwists.lean) |
 | UniversalBanachRings.lean | 1 | [Boundary/PrincipalUnits](PrincipalUnits.lean) → [Blocks/UniversalBanachRings](../UniversalBanachRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

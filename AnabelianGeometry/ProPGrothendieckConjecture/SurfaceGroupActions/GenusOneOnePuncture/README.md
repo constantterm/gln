@@ -16,17 +16,49 @@ One exit from this directory is [LineFamily/Levels](LineFamily/Levels.lean), imp
 
 [LineFamily/Levels](LineFamily/Levels.lean) → [AffineCurveTowers/UnramifiedSubfield](../../MarkedGroups/AffineCurveTowers/UnramifiedSubfield.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineFamily/Levels.lean](LineFamily/Levels.lean#L58) at line 58
+## Statement of `exists_form_at_one_ne_zero`
 
-~~~lean
-theorem gaussPointInertiaCentralises_holds : GaussPointInertiaCentralises := by
-~~~
+In this subtree, [LeadingTerms.FormNonzero](LeadingTerms/FormNonzero.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineFamily/LocallyFiniteOrder.lean](LineFamily/LocallyFiniteOrder.lean#L73) at line 73
+- $( \mathsf{n1} : \mathsf{N1} )$
 
-~~~lean
-theorem loopCyclotomicPower_holds : LoopCyclotomicPower := by
-~~~
+The conclusion is
+
+$$
+\exists w \in L . W , L . \alpha \thinspace 1 \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_at_one_ne_zero
+    (n1 : N1) :
+    ∃ w ∈ L.W, L.α 1 w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisibility"]
+    m1["FormNonzero"]
+    m2["LeadingCoefficient"]
+    m3["EulerOperatorSolutions"]
+    m4["FirstReduction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeries.Divisibility](PowerSeries/Divisibility.lean) · [LeadingTerms.FormNonzero](LeadingTerms/FormNonzero.lean) · [LeadingTerms.LeadingCoefficient](LeadingTerms/LeadingCoefficient.lean) · [PowerSeries.EulerOperatorSolutions](PowerSeries/EulerOperatorSolutions.lean) · [Assembly.FirstReduction](Assembly/FirstReduction.lean) · [Assembly.Main](Assembly/Main.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem loopCyclotomicPower_holds : LoopCyclotomicPower := by
 | MarkedGroups | 11 | [LineFamily/Levels](LineFamily/Levels.lean) → [AffineCurveTowers/HyperellipticQuotient](../../MarkedGroups/AffineCurveTowers/HyperellipticQuotient.lean) |
 | Curves | 2 | [LineFamily/InvolutionLevel](LineFamily/InvolutionLevel.lean) → [Part01/Part10](../../Curves/Part01/Part01/Part10.lean) |
 | FourPuncturedLine | 1 | [LineFamily/LocallyFiniteOrder](LineFamily/LocallyFiniteOrder.lean) → [Tower/OneCoordinate](../../FourPuncturedLine/Tower/OneCoordinate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

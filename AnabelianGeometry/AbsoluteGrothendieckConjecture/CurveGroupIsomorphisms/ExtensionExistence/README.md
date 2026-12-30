@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [CurveGroupIsomor
 
 [ExtensionExistence/Main](Main.lean) → [Assembly/ModelExtensions](../Assembly/ModelExtensions.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ex_A`
 
-~~~lean
-theorem ex_P : ExK p (maxProPUnramifiedOutsideKernel p) := ex_of (CurveGroupType.curveModels_holds p) kernelRuleIsFunctorial_profinite_and_proP.2 fun _ _ _ S =>
-~~~
+In this directory, [ExtensionExistence.Main](Main.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClosedNormalKernel.lean](ClosedNormalKernel.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem ex_of (hM : CurveGroupType.Mod_Cut p) {K : Ker p} (hK : kernelRuleIsFunctorial K)
-~~~
+$$
+\mathsf{ExK} \thinspace p \thinspace ( \mathsf{kA} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_A :
+    ExK p (kA p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedNormalKernel"]
+    m1["Main"]
+    m2["Theorems"]
+    m3["ModelExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExtensionExistence.ClosedNormalKernel](ClosedNormalKernel.lean) · [ExtensionExistence.Main](Main.lean) · [CurveGroupPresentation.Theorems](../../CurveGroupPresentation/Theorems.lean) · [Assembly.ModelExtensions](../Assembly/ModelExtensions.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ExtensionExistence/Main](Main.lean) → [Assembly/ModelExtensions](../Assembly/ModelExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [DualFunctionalEquation/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `isPure`
 
-~~~lean
-theorem pureWeilDeligne : PureWeilDeligne := DualFunctionalEquation.pureWeilDeligne_of pureMotives ReciprocityAllWeights.WeightMonodromy₂.weightMonodromy
-~~~
+In this directory, [DualFunctionalEquation.Pure](Pure.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricDual.lean](GeometricDual.lean#L57) at line 57
+- $( h : \mathsf{IsPure} \thinspace \sigma \thinspace R \thinspace w )$
 
-~~~lean
-theorem st_geometric : St_geometric := fun F _ ℓ _ r ρ geo => by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsPure} \thinspace \sigma \thinspace ( \mathsf{dual} \thinspace R ) \thinspace ( - w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPure
+    (h : IsPure σ R w) :
+    IsPure σ (dual R) (-w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Pure"]
+    m2["RiemannHypothesis"]
+    m3["SatakeParametersWeights"]
+    m4["Assembly"]
+    m5["CuspForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualFunctionalEquation.Steps](Steps.lean) · [DualFunctionalEquation.Pure](Pure.lean) · [RankinSelberg.RiemannHypothesis](../RankinSelberg/RiemannHypothesis.lean) · [PureRepresentations.SatakeParametersWeights](../../GaloisRepresentations/PureRepresentations/SatakeParametersWeights.lean) · [DualFunctionalEquation.Assembly](Assembly.lean) · [Modularity.CuspForms](../../AbelianVarieties/Modularity/CuspForms.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [DualFunctionalEquation/Main](Main.lean) → [Modularity/WeilPolynomialFamily](../../AbelianVarieties/Modularity/WeilPolynomialFamily.lean) |
 | AllFields | 3 | [DualFunctionalEquation/GeometricDual](GeometricDual.lean) → [DeRham/CohomologyOfPairs](../../../AllFields/DeRham/CohomologyOfPairs.lean) |
 | Motives | 3 | [DualFunctionalEquation/Main](Main.lean) → [Projectors/Main](../../Motives/Projectors/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [OrbitBound](OrbitBound.lean), imported by [Mark
 
 [PolynomialFunctions/OrbitBound](OrbitBound.lean) → [GeometricInertiaDescent/Main](../../../MarkedGroups/GeometricInertiaDescent/Main.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OrbitBound.lean](OrbitBound.lean#L11) at line 11
+## Statement of `wh_holds₂_atEveryPrime`
 
-~~~lean
-theorem wh_holds₂_atEveryPrime : RelativeSenInputAtEveryPrime := by
-~~~
+In this directory, [PolynomialFunctions.OrbitBound](OrbitBound.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `RelativeSenInputAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wh_holds₂_atEveryPrime :
+    RelativeSenInputAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.PolynomialFunctions.OrbitBound"]
+    m2["Assembly.Main"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.PolynomialFunctions.OrbitBound"]
+    m4["GeometricInertia<br/>Descent.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [PolynomialFunctions.OrbitBound](OrbitBound.lean) · [Assembly.Main](../../SenTheory/Assembly/Main.lean) · [PolynomialFunctions.OrbitBound](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/PolynomialFunctions/OrbitBound.lean) · [GeometricInertiaDescent.Main](../../../MarkedGroups/GeometricInertiaDescent/Main.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups | 1 | [PolynomialFunctions/OrbitBound](OrbitBound.lean) → [GeometricInertiaDescent/Main](../../../MarkedGroups/GeometricInertiaDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

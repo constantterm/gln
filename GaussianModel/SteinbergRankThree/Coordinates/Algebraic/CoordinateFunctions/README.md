@@ -16,17 +16,47 @@ One exit from this directory is [Generation](Generation.lean), imported by [Fram
 
 [CoordinateFunctions/Generation](Generation.lean) → [ReaderField/Basic](../../../Frames/ReaderField/Basic.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generation.lean](Generation.lean#L105) at line 105
+## Statement of `pull_testProfile_apply`
 
-~~~lean
-theorem ReadBy.exists_mix [Complete K] [IsRich K] [AdicAction σ K] {p : Pattern K} {Q} (r : p.ReadBy Q) (e : 0 < ε) :
-~~~
+In this directory, [CoordinateFunctions.Defs](Defs.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Value.lean](Value.lean#L79) at line 79
+- $( x )$
 
-~~~lean
-theorem coord_units (δ : Dˣ) (g) (z : Hs) : q.coord (unitAddr δ * g) (unitMat δ • z) = q.coord g z := by
-~~~
+The conclusion is
+
+$$
+( q . \mathsf{pull} \thinspace g \thinspace u ) . \mathsf{probe} \thinspace x = q . \mathsf{probe} \thinspace ( x \cdot g + u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pull_testProfile_apply
+    (x) :
+    (q.pull g u).probe x = q.probe (x * g + u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shadow.Defs"]
+    m1["CoordinateFunctions.Defs"]
+    m2["Approximation"]
+    m3["Flag"]
+    m4["Separation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Shadow.Defs](../../../../Foundations/Nullstellensatz/Shadow/Defs.lean) · [CoordinateFunctions.Defs](Defs.lean) · [Values.Approximation](../../Values/Approximation.lean) · [CoordinateFunctions.Flag](Flag.lean) · [CoordinateFunctions.Separation](Separation.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [CoordinateFunctions/Flag](Flag.lean) → [Algebraic/Main](../Main.lean) |
 | Separation | 2 | [CoordinateFunctions/Generation](Generation.lean) → [SeparatingCoordinate/GenericDistances](../../../Separation/SpecialFibre/Polynomials/SeparatingCoordinate/GenericDistances.lean) |
 | Shimura | 1 | [CoordinateFunctions/Main](Main.lean) → [Shimura/ShimuraReciprocity](../../../Shimura/ShimuraReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

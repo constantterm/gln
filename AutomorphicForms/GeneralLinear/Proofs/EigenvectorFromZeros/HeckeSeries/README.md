@@ -16,17 +16,48 @@ One exit from this directory is [FiniteTranslates](FiniteTranslates.lean), impor
 
 [HeckeSeries/FiniteTranslates](FiniteTranslates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteTranslates.lean](FiniteTranslates.lean#L29) at line 29
+## Statement of `hpL`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → HeckeSumsFiniteRepresentatives → St_hpR := by
-~~~
+In this directory, [HeckeSeries.RightTranslation](RightTranslation.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstSeriesConvergence.lean](FirstSeriesConvergence.lean#L47) at line 47
+- $( o : \mathsf{Ops} \thinspace \iota \thinspace K \thinspace e \thinspace m \thinspace \nu )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → AdelicAnalysis.St_cmp → St_hpR → St_Acv := by
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists b \in \mathsf{C1} \thinspace \iota \thinspace K \thinspace m \thinspace \nu , \forall F \in K , \mathsf{hp} \thinspace e \thinspace m \thinspace j \thinspace F = T \thinspace \iota \thinspace b \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hpL
+    (o : Ops ι K e m ν)
+    (j : ℕ) :
+    ∃ b ∈ C1 ι K m ν, ∀ F ∈ K, hp e m j F = T ι b F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicBasics"]
+    m1["RightTranslation"]
+    m2["HeckeOnWhittaker"]
+    m3["PolynomialOperators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EigenvectorFromZeros.AdelicBasics](../../../EigenvectorFromZeros/AdelicBasics.lean) · [HeckeSeries.RightTranslation](RightTranslation.lean) · [EigenvectorFromZeros.HeckeOnWhittaker](../../../EigenvectorFromZeros/HeckeOnWhittaker.lean) · [HeckeSeries.PolynomialOperators](PolynomialOperators.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalEigenvector | 2 | [HeckeSeries/TermInvariance](TermInvariance.lean) → [LocalEigenvector/Centre](../LocalEigenvector/Centre.lean) |
 | HermiteNormalForm | 1 | [HeckeSeries/BlockInverse](BlockInverse.lean) → [HermiteNormalForm/TriangularForm](../HermiteNormalForm/TriangularForm.lean) |
 | Preliminaries | 1 | [HeckeSeries/PolynomialOperators](PolynomialOperators.lean) → [Preliminaries/ClosureUnderTranslates](../Preliminaries/ClosureUnderTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

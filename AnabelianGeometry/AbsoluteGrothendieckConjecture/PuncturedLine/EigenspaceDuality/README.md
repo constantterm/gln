@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigenspaceDuality/Main](Main.lean) → [PuncturedLine/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `cu_mul_left_eq_conj`
 
-~~~lean
-theorem character_or_inverse_in_weight_one (p : ℕ) [Fact p.Prime] : Dual_Cut p := by
-~~~
+In this directory, [EigenspaceDuality.CuspPermutation](CuspPermutation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality.lean](Duality.lean#L22) at line 22
+- $( f \thinspace t \thinspace z : F )$
 
-~~~lean
-theorem eigenspace_duality_of_cuspidal_eigenvector [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [IsTopologicalGroup E] {α β : Fin g → F}
-~~~
+The conclusion is
+
+$$
+\mathsf{cu} \thinspace U \thinspace ( f \cdot t ) \thinspace z = f \cdot \mathsf{cu} \thinspace U \thinspace t \thinspace z \cdot f^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cu_mul_left_eq_conj
+    (f t z : F) :
+    cu U (f * t) z = f * cu U t z * f⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CuspPermutation"]
+    m2["EigenspaceDuality.Main"]
+    m3["ConverseDefs"]
+    m4["PuncturedLine.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProfiniteSurfaceGroup.Defs](../../ProfiniteSurfaceGroup/Defs.lean) · [EigenspaceDuality.CuspPermutation](CuspPermutation.lean) · [EigenspaceDuality.Main](Main.lean) · [MarkedGroups.ConverseDefs](../../../ProPGrothendieckConjecture/MarkedGroups/ConverseDefs.lean) · [PuncturedLine.Main](../Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [EigenspaceDuality/Main](Main.lean) → [PuncturedLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CharacterMultiplication](CharacterMultiplicatio
 
 [SchwartzFunctions/CharacterMultiplication](CharacterMultiplication.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterMultiplication.lean](CharacterMultiplication.lean#L27) at line 27
+## Statement of `s2s`
 
-~~~lean
-theorem main : SchwartzMulCharacter := by
-~~~
+In this directory, [SchwartzFunctions.PartialFourierInversion](PartialFourierInversion.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFourierFubini.lean](PartialFourierFubini.lean#L25) at line 25
+- $( j : J \thinspace i \thinspace l )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_rc → PartialFourierRapidDecay := by
-~~~
+The conclusion is
+
+$$
+\mathsf{s2} \thinspace ( \mathsf{s2} \thinspace j ) = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s2s
+    (j : J i l) :
+    s2 (s2 j) = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInversion"]
+    m1["PartialFourierInversion"]
+    m2["MatrixTransform"]
+    m3["TransposeMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SchwartzFunctions.FourierInversion](FourierInversion.lean) · [SchwartzFunctions.PartialFourierInversion](PartialFourierInversion.lean) · [FourierAnalysis.MatrixTransform](../../ArchimedeanWhittakerIntegrals/FourierAnalysis/MatrixTransform.lean) · [FourierTransform.TransposeMeasure](../FourierTransform/TransposeMeasure.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 7 | [SchwartzFunctions/CharacterMultiplication](CharacterMultiplication.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FourierTransform | 1 | [SchwartzFunctions/PartialFourierInversion](PartialFourierInversion.lean) → [FourierTransform/TransposeMeasure](../FourierTransform/TransposeMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

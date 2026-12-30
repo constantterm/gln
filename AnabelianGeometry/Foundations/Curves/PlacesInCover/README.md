@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [EllipticCurves/T
 
 [PlacesInCover/Main](Main.lean) → [TraceAlongCover/Main](../../EllipticCurves/TraceAlongCover/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `TC0_holds`
 
-~~~lean
-theorem TCg_holds : TCg := by
-~~~
+In this directory, [PlacesInCover.NormalClosure](NormalClosure.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormalClosure.lean](NormalClosure.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-theorem TC0_holds : TC0 := by
-~~~
+$$
+\mathsf{TC0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TC0_holds :
+    TC0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldMapFinite"]
+    m1["NormalClosure"]
+    m2["FundamentalEquality"]
+    m3["Statement"]
+    m4["Main"]
+    m5["OrbitDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EmbeddingCount.FunctionFieldMapFinite](../EmbeddingCount/FunctionFieldMapFinite.lean) · [PlacesInCover.NormalClosure](NormalClosure.lean) · [PolarDivisors.FundamentalEquality](../PolarDivisors/FundamentalEquality.lean) · [TraceAlongCover.Statement](../../EllipticCurves/TraceAlongCover/Statement.lean) · [TraceAlongCover.Main](../../EllipticCurves/TraceAlongCover/Main.lean) · [Correspondences.OrbitDivisor](../Correspondences/OrbitDivisor.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 2 | [PlacesInCover/Main](Main.lean) → [TraceAlongCover/Main](../../EllipticCurves/TraceAlongCover/Main.lean) |
 | PadicHodgeTheory | 1 | [PlacesInCover/FinitePoles](FinitePoles.lean) → [FrobeniusLifts/CoefficientsFromBase](../../PadicHodgeTheory/FrobeniusLifts/CoefficientsFromBase.lean) |
 | Valuations | 1 | [PlacesInCover/FinitePoles](FinitePoles.lean) → [GaussPointRestriction/FiniteFibresOfPlaces](../../Valuations/GaussPointRestriction/FiniteFibresOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

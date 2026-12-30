@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PrimeTwo/ThetaFo
 
 [Homomorphisms/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `mem_of_generates`
 
-~~~lean
-theorem homsAreIntegral (coordinates : CoordinatesExist ι) (series : ModelsHaveSeries ι)
-~~~
+In this directory, [Homomorphisms.FiniteExtensions](FiniteExtensions.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianIntegrals.lean](AbelianIntegrals.lean#L110) at line 110
+- $( \mathsf{hw} : \mathsf{Generates} \thinspace \iota \thinspace \Omega \thinspace w )$
 
-~~~lean
-theorem exists_quotient_eq_sub {φ} (hφ : IsHom Ω Ω' φ) (i) :
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+w \thinspace i \in \mathsf{ofDegree} \thinspace \Omega \thinspace 1 \land \mathsf{SupLE} \thinspace \iota \thinspace 1 \thinspace ( w \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_generates
+    (hw : Generates ι Ω w)
+    (i) :
+    w i ∈ ofDegree Ω 1 ∧ SupLE ι 1 (w i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quotients"]
+    m1["FiniteExtensions"]
+    m2["Finite"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Homomorphisms.Quotients](Quotients.lean) · [Homomorphisms.FiniteExtensions](FiniteExtensions.lean) · [Endomorphisms.Finite](../../../Comparison/Endomorphisms/Finite.lean) · [Homomorphisms.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Homomorphisms/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

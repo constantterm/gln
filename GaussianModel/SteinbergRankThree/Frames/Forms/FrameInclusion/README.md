@@ -16,17 +16,47 @@ One exit from this directory is [LocalOperators](LocalOperators.lean), imported 
 
 [FrameInclusion/LocalOperators](LocalOperators.lean) → [FullFrames/Rescaling](../../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalOperators.lean](LocalOperators.lean#L122) at line 122
+## Statement of `along_along`
 
-~~~lean
-theorem Label.eventually_bdd_series (L : Label K P Γ H) {τ : σ → H → P → ℝ≥0} (d : j.Decays τ) (g : H) (R c) : ∀ᶠ Y in (𝓝 g).smallSets,
-~~~
+In this directory, [FrameInclusion.VariableExchange](VariableExchange.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoint.lean](GenericPoint.lean#L46) at line 46
+- $( s )$
 
-~~~lean
-theorem Under.hasCopies [IsRich K] {e : S₀.full.Ext S} (u : e.Under v) (all : v.frames ⊆ e.frame '' S₀.full.frames)
-~~~
+The conclusion is
+
+$$
+T [ a , y , t ] \thinspace ( T [ a , y , t ] \thinspace s ) = T [ a , y , t ] \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem along_along
+    (s) :
+    T[a, y, t] (T[a, y, t] s) = T[a, y, t] s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boxes"]
+    m1["VariableExchange"]
+    m2["TermDecay"]
+    m3["TransferSeries"]
+    m4["Frame"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Diagonals.Boxes](../../../Lamination/Diagonals/Boxes.lean) · [FrameInclusion.VariableExchange](VariableExchange.lean) · [FrameInclusion.TermDecay](TermDecay.lean) · [FrameInclusion.TransferSeries](TransferSeries.lean) · [Diagonals.Frame](../../../Lamination/Diagonals/Frame.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameInclusion.lean | 2 | [FrameInclusion/GenericPoint](GenericPoint.lean) → [Forms/FrameInclusion](../FrameInclusion.lean) |
 | Picard | 2 | [FrameInclusion/LocalOperators](LocalOperators.lean) → [FullFrames/Rescaling](../../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) |
 | SteinbergForms | 1 | [FrameInclusion/LocalOperators](LocalOperators.lean) → [Graphs/DimensionProportionality](../../../../SteinbergForms/Cycles/Graphs/DimensionProportionality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

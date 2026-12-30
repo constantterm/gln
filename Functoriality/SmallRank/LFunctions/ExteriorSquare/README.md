@@ -16,17 +16,49 @@ One exit from this directory is [GlobalIntegral](GlobalIntegral.lean), imported 
 
 [ExteriorSquare/GlobalIntegral](GlobalIntegral.lean) → [Asai/DualsAndTwists](../Asai/DualsAndTwists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalIntegral.lean](GlobalIntegral.lean#L652) at line 652
+## Statement of `ext_cc`
 
-~~~lean
-theorem hasProd_exteriorSquare_and_square_euler (α : ι → Fin n → ℂ) (c : ι → ℂ) (q : ι → ℝ) (hq : ∀ v, 2 ≤ q v) (hc : ∀ v, ‖c v‖ = 1)
-~~~
+In this directory, [ExteriorSquare.LittlewoodIdentity](LittlewoodIdentity.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LittlewoodCombinatorics.lean](LittlewoodCombinatorics.lean#L967) at line 967
+- $( \nu : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
 
-~~~lean
-theorem dist (h : HkE) : Dist := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace ( \mathsf{ext} \thinspace ( n + 1 ) \thinspace \nu ) = \mathsf{cc} \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_cc
+    (ν : Fin n → ℤ) :
+    cc (ext (n + 1) ν) = cc ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LittlewoodCombinatorics"]
+    m1["LittlewoodIdentity"]
+    m2["MemLp"]
+    m3["LocalCharacters"]
+    m4["PoleTheorem"]
+    m5["FieldModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExteriorSquare.LittlewoodCombinatorics](LittlewoodCombinatorics.lean) · [ExteriorSquare.LittlewoodIdentity](LittlewoodIdentity.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BaseChangeGL1.LocalCharacters](../../AutomorphicForms/BaseChangeGL1/LocalCharacters.lean) · [Asai.PoleTheorem](../Asai/PoleTheorem.lean) · [Asai.FieldModels](../Asai/FieldModels.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Asai | 7 | [ExteriorSquare/GlobalIntegral](GlobalIntegral.lean) → [Asai/DualsAndTwists](../Asai/DualsAndTwists.lean) |
 | ArtinConjecture | 3 | [ExteriorSquare/LittlewoodCombinatorics](LittlewoodCombinatorics.lean) → [AsaiPositivity/Pole](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiPositivity/Pole.lean) |
 | AutomorphicForms | 2 | [ExteriorSquare/Statement](Statement.lean) → [RamanujanExtensions/SignOfPole](../../AutomorphicForms/RamanujanExtensions/SignOfPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

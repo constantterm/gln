@@ -16,17 +16,47 @@ One exit from this directory is [EigenvalueOne](EigenvalueOne.lean), imported by
 
 [Reflections/EigenvalueOne](EigenvalueOne.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueOne.lean](EigenvalueOne.lean#L5) at line 5
+## Statement of `omega_eq_one_or_neg_one₃`
 
-~~~lean
-theorem ArtinGalois.BNodes28.oddComplexConjEigenvalueOfDistinct_holds : ArtinGalois.BNodes28.OddComplexConjEigenvalueOfDistinct := by
-~~~
+In this directory, [Reflections.FixedIndex](FixedIndex.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem ArtinGalois.BNodes28.largeImageOddComplexConjugation_holds : ArtinGalois.BNodes28.LargeImageOddComplexConjugation := by
-~~~
+The conclusion is
+
+$$
+\mathsf{d2} . \omega \thinspace g = 1 \lor \mathsf{d2} . \omega \thinspace g = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omega_eq_one_or_neg_one₃
+    (g : AbsGaloisRat) :
+    d2.ω g = 1 ∨ d2.ω g = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacterPowers"]
+    m1["FixedIndex"]
+    m2["AbsolutelyIrreducible"]
+    m3["ConjugateValues"]
+    m4["VanishingOnSquares"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reflections.AdditiveCharacterPowers](AdditiveCharacterPowers.lean) · [Reflections.FixedIndex](FixedIndex.lean) · [InducedIrreducibility.AbsolutelyIrreducible](../InducedIrreducibility/AbsolutelyIrreducible.lean) · [DistinctConjugates.ConjugateValues](../DistinctConjugates/ConjugateValues.lean) · [Reflections.VanishingOnSquares](VanishingOnSquares.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Reflections/EigenvalueOne](EigenvalueOne.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | SolubleLayers | 2 | [Reflections/EigenvalueOne](EigenvalueOne.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

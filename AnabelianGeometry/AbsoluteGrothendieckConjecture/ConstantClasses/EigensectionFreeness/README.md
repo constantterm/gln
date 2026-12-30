@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [EigensectionFreeness/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `fr_TT_iff`
 
-~~~lean
-theorem fr_main (p : ℕ) [Fact p.Prime] : Free_Cut p := by
-~~~
+In this directory, [EigensectionFreeness.OneVariableEquation](OneVariableEquation.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GramEntries.lean](GramEntries.lean#L34) at line 34
+- $( \mathsf{hr} : 0 \lt r )$
 
-~~~lean
-theorem fr_gram (D : PlaneClassData p h R) {n : ℕ} {v w : Fin R → IteratedPowerSeries D.K} (hv : v ∈ frE D n D.x True) (hw : w ∈ frE D n D.x True) :
-~~~
+- $( f : \mathsf{PowerSeries} \thinspace K )$
+
+The conclusion is
+
+$$
+f \in \mathsf{TT} \thinspace K \thinspace r \leftrightarrow \mathsf{Conv} \thinspace r \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_TT_iff
+    (hr : 0 < r)
+    (f : PowerSeries K) :
+    f ∈ TT K r ↔ Conv r f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialRadius"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.EigensectionFreeness.OneVariableEquation"]
+    m2["All"]
+    m3["GlobalEigensections"]
+    m4["EigensectionRestriction"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Constant<br/>Classes.EigensectionFreeness.OneVariableEquation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionFreeness.ExponentialRadius](ExponentialRadius.lean) · [EigensectionFreeness.OneVariableEquation](OneVariableEquation.lean) · [ConstantClasses.All](../All.lean) · [EigensectionFreeness.GlobalEigensections](GlobalEigensections.lean) · [EigensectionFreeness.EigensectionRestriction](EigensectionRestriction.lean) · [EigensectionFreeness.OneVariableEquation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/EigensectionFreeness/OneVariableEquation.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 12 | [EigensectionFreeness/Main](Main.lean) → [Freeness/Main](../../ClosedSurfaceGroups/OneCuspVector/Freeness/Main.lean) |
 | CompleteCurvesLocalTheorem | 6 | [EigensectionFreeness/GramEntries](GramEntries.lean) → [Freeness/WedgeMap](../../CompleteCurvesLocalTheorem/LagrangianKernel/Freeness/WedgeMap.lean) |
 | Nonpersistence | 1 | [EigensectionFreeness/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

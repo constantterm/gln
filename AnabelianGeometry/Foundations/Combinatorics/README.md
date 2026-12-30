@@ -16,17 +16,49 @@ One exit from this directory is [BipartiteGraphFlows/Main](BipartiteGraphFlows/M
 
 [BipartiteGraphFlows/Main](BipartiteGraphFlows/Main.lean) → [CurveModels/Part19](../Assembly/CurveModels/Part19.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BipartiteGraphFlows/Main.lean](BipartiteGraphFlows/Main.lean#L11) at line 11
+## Statement of `mem_P`
 
-~~~lean
-theorem bipartiteGraphFlows_holds : GraphFlowStatement := by
-~~~
+In this subtree, [Necklaces.PeriodicWords](Necklaces/PeriodicWords.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BackAndForth/GradedEquivalence.lean](BackAndForth/GradedEquivalence.lean#L121) at line 121
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem bound_of_big (U : Ultrafilter ℕ) (Iso : (ℕ → O) → (ℕ → O) → Prop) (sz : O → ℕ)
-~~~
+- $[ \mathsf{NeZero} \thinspace n ]$
+
+- $\lbrace w : \mathbb{N} \to \iota \rbrace$
+
+The conclusion is
+
+$$
+w \in P \thinspace \iota \thinspace n \leftrightarrow \mathsf{Periodic} \thinspace w \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_P
+    {n : ℕ}
+    [NeZero n]
+    {w : ℕ → ι} :
+    w ∈ P ι n ↔ Periodic w n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicWords"]
+    m1["Necklaces.Main"]
+    m2["GroupRingUnits.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Necklaces.PeriodicWords](Necklaces/PeriodicWords.lean) · [Necklaces.Main](Necklaces/Main.lean) · [GroupRingUnits.Main](../Algebra/GroupRingUnits/Main.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ theorem bound_of_big (U : Ultrafilter ℕ) (Iso : (ℕ → O) → (ℕ → O) �
 | Statements | 4 | [Cocycles/TrianglesAndStars](Cocycles/TrianglesAndStars.lean) → [KummerTheory/OrderAtPlace](../Statements/KummerTheory/OrderAtPlace.lean) |
 | Families | 3 | [BackAndForth/Main](BackAndForth/Main.lean) → [BackAndForthArgument/Main](../Families/BackAndForthArgument/Main.lean) |
 | FundamentalGroups | 3 | [BackAndForth/GradedEquivalence](BackAndForth/GradedEquivalence.lean) → [MultiplicityOneTower/LevelsAndTraceFunctions](../FundamentalGroups/MultiplicityOneTower/LevelsAndTraceFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

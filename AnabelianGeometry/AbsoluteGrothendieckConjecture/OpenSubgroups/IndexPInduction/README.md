@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceWei
 
 [IndexPInduction/Main](Main.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `openSubgroupIndexPInduction_holds`
 
-~~~lean
-theorem openSubgroupIndexPInduction_holds : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.OpenSubgroupIndexPInduction p := by
-~~~
+In this directory, [IndexPInduction.Main](Main.lean#L97) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `OpenSubgroupsFreeSurfaceProP`, $\mathbf{N3}$ denotes `OpenSubgroupIndexPInduction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem openSubgroupIndexPInduction_holds :
+    AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.OpenSubgroupIndexPInduction p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["IndexPInduction.Main"]
+    m2["OpenSubgroupRank"]
+    m3["ProjectionFormula.Main"]
+    m4["OpenSubgroups.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [IndexPInduction.Main](Main.lean) · [UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [ProjectionFormula.Main](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProjectionFormula/Main.lean) · [OpenSubgroups.Main](../Main.lean)
 
 ## Files here
 
@@ -49,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [IndexPInduction/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
 | PuncturedSurfaceWeights | 1 | [IndexPInduction/Main](Main.lean) → [RankFormulas/SchreierFormula](../../PuncturedSurfaceWeights/RankFormulas/SchreierFormula.lean) |
 | SurfaceQuotient | 1 | [IndexPInduction/Main](Main.lean) → [OneRelator/Generation](../../SurfaceQuotient/OneRelator/Generation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

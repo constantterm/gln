@@ -16,17 +16,47 @@ One exit from this directory is [ComplexModules](ComplexModules.lean), imported 
 
 [ComplexPlace/ComplexModules](ComplexModules.lean) → [Jets/TwistedProducts](../../Analysis/Jets/TwistedProducts.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexModules.lean](ComplexModules.lean#L96) at line 96
+## Statement of `rename_one₂`
 
-~~~lean
-theorem Eye.cor (E : Eye m σ et r) (i : Complex.I ∈ σ.range) {V : ℕ → Type} [∀ j, Fintype (V j)] [∀ j, DecidableEq (V j)] (e : ∀ j, V j → ℕ)
-~~~
+In this directory, [ComplexPlace.ComplexModules](ComplexModules.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $( x : W . L . X \thinspace \iota )$
 
-~~~lean
-theorem one_complex_place : SinglePlaceStatement := by
-~~~
+The conclusion is
+
+$$
+E . \mathsf{ren} \thinspace 1 \thinspace ( E . \mathsf{red} \thinspace x ) = E . \mathsf{red} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rename_one₂
+    (x : W.L.X ι) :
+    E.ren 1 (E.red x) = E.red x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ComplexModules"]
+    m2["TwistedProducts"]
+    m3["CentralMaps"]
+    m4["AllStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexPlace.Main](Main.lean) · [ComplexPlace.ComplexModules](ComplexModules.lean) · [Jets.TwistedProducts](../../Analysis/Jets/TwistedProducts.lean) · [Carriers.CentralMaps](../../Analysis/Carriers/CentralMaps.lean) · [PeriodBound.AllStatements](../../Assembly/PeriodBound/AllStatements.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ComplexPlace/ComplexModules](ComplexModules.lean) → [PeriodBound/AllStatements](../../Assembly/PeriodBound/AllStatements.lean) |
 | IndexMap | 1 | [ComplexPlace/Main](Main.lean) → [IndexMap/TameBounds](../IndexMap/TameBounds.lean) |
 | Parts | 1 | [ComplexPlace/IntegralMatrices](IntegralMatrices.lean) → [Parts/Part08](../../Parts/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

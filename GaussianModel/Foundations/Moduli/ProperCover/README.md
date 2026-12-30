@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fo
 
 [ProperCover/Main](Main.lean) → [Foundations/Moduli](../../Moduli.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `exp_up`
 
-~~~lean
-theorem _root_.GaussianFoundations.Moduli.properCover : Moduli.ProperCover := by
-~~~
+In this directory, [ProperCover.ForgetFiniteGroup](ForgetFiniteGroup.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ForgetFiniteGroup.lean](ForgetFiniteGroup.lean#L214) at line 214
+- $( t )$
 
-~~~lean
-theorem smooth (h : ∀ {x y : ℝ}, 0 ≤ x → 0 ≤ y → GraphBoxes.ℓ c (x + y) x y = 0) {x y : ℝ} (hy : 0 ≤ y) (hx : 0 ≤ x) :
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{exp} \thinspace ( \mathsf{up} \thinspace Z \thinspace t ) = \mathsf{Flow} . \mathsf{line} . \mathsf{exp} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_up
+    (t) :
+    Z.exp (up Z t) = Flow.line.exp t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Foundations.Main"]
+    m1["ForgetFiniteGroup"]
+    m2["Subcurve.Main"]
+    m3["ProperCover.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Foundations.Main](../../Main.lean) · [ProperCover.ForgetFiniteGroup](ForgetFiniteGroup.lean) · [Subcurve.Main](../Subcurve/Main.lean) · [ProperCover.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MaassForms | 1 | [ProperCover/Main](Main.lean) → [Fibres/Hypotheses](../../../MaassForms/TwoLegs/Reciprocity/Fibres/Hypotheses.lean) |
 | Moduli.lean | 1 | [ProperCover/Main](Main.lean) → [Foundations/Moduli](../../Moduli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

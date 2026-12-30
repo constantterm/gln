@@ -16,17 +16,52 @@ One exit from this directory is [ActionOnRootsOfUnity](ActionOnRootsOfUnity.lean
 
 [DeterminantClasses/ActionOnRootsOfUnity](ActionOnRootsOfUnity.lean) → [FontaineMazurAllRanks/Main](../FontaineMazurAllRanks/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOnRootsOfUnity.lean](ActionOnRootsOfUnity.lean#L198) at line 198
+## Statement of `exists_ne`
 
-~~~lean
-theorem bigWe (_hAdq : PolarisedDeformation.H.TensorAdequacy) (_inaq : DworkFamily.Q.NormMemPowersSquarefree) : DworkFamily.Q.BigImageInducedPrimeDivisor := bigWe_of
-~~~
+In this directory, [DeterminantClasses.ProjectivelyRationalMatrices](ProjectivelyRationalMatrices.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectivelyRationalMatrices.lean](ProjectivelyRationalMatrices.lean#L1115) at line 1115
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem residualRealisationCongruent_of_chebotarev (hi1 : DworkFamily.F.HilbertIrreducibilityGaloisForm₂) (cheb : TotallyRealModularity.ChebotarevDegreeOne₂) : ResidualRealisationCongruent := by
-~~~
+- $( M : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+The conclusion is
+
+$$
+\exists i \thinspace j , M . \mathsf{val} \thinspace i \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_ne
+    (hn : 0 < n)
+    (M : GL (Fin n) K) :
+    ∃ i j, M.val i j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveStepStatement"]
+    m1["Projectively<br/>RationalMatrices"]
+    m2["CyclicMatrices"]
+    m3["RationalPolarisation"]
+    m4["ReferencePointClass"]
+    m5["SymmetricForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeterminantClasses.CurveStepStatement](CurveStepStatement.lean) · [DeterminantClasses.ProjectivelyRationalMatrices](ProjectivelyRationalMatrices.lean) · [FontaineMazurPrimeRank.CyclicMatrices](../FontaineMazurPrimeRank/CyclicMatrices.lean) · [FontaineMazurPrimeRank.RationalPolarisation](../FontaineMazurPrimeRank/RationalPolarisation.lean) · [ResidualMatchingAllRanks.ReferencePointClass](../ResidualMatchingAllRanks/ReferencePointClass.lean) · [ResidualMatchingAllRanks.SymmetricForms](../ResidualMatchingAllRanks/SymmetricForms.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FontaineMazurAllRanks | 3 | [DeterminantClasses/ActionOnRootsOfUnity](ActionOnRootsOfUnity.lean) → [FontaineMazurAllRanks/Main](../FontaineMazurAllRanks/Main.lean) |
 | ResidualMatchingAllRanks | 3 | [DeterminantClasses/ProjectivelyRationalMatrices](ProjectivelyRationalMatrices.lean) → [ResidualMatchingAllRanks/ReferencePointClass](../ResidualMatchingAllRanks/ReferencePointClass.lean) |
 | FontaineMazurPrimeRank | 2 | [DeterminantClasses/NoncongruentCaseStatement](NoncongruentCaseStatement.lean) → [FontaineMazurPrimeRank/CyclotomicTower](../FontaineMazurPrimeRank/CyclotomicTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

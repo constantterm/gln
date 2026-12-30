@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusLaw](FrobeniusLaw.lean), imported by [
 
 [FieldExtension/FrobeniusLaw](FrobeniusLaw.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusLaw.lean](FrobeniusLaw.lean#L34) at line 34
+## Statement of `flatMember_le_iff`
 
-~~~lean
-theorem existsFrobeniusArith : ExistsFrobeniusArith := fun ⟨A⟩ => ⟨A.withFrobenius, frobeniusLaw_withFrobenius A⟩
-~~~
+In this directory, [FieldExtension.StablePart](StablePart.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $\lbrace A \thinspace B : ( \mathbf{N1} \thinspace b \thinspace M ) . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem existsOver_of_pairPrime (prime : PairPrime) : ExistsOver :=
-~~~
+Here $\mathbf{N1}$ denotes `stablePartSystem`.
+
+The conclusion is
+
+$$
+\mathsf{flatMember} \thinspace b \thinspace M \thinspace A \le \mathsf{flatMember} \thinspace b \thinspace M \thinspace B \leftrightarrow A \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flatMember_le_iff
+    {A B : (stablePartSystem b M).Sub ι} :
+    flatMember b M A ≤ flatMember b M B ↔ A ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeLengthBasic"]
+    m1["StablePart"]
+    m2["ScalarExtension"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.RelativeLengthBasic](../../../Foundations/Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [FieldExtension.StablePart](StablePart.lean) · [AllDegrees.ScalarExtension](../ScalarExtension.lean) · [FieldExtension.Main](Main.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RootDiscriminantBound | 3 | [FieldExtension/Main](Main.lean) → [Degree/Main](../../RootDiscriminantBound/Degree/Main.lean) |
 | RelativeDiscriminant | 1 | [FieldExtension/FrobeniusLaw](FrobeniusLaw.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

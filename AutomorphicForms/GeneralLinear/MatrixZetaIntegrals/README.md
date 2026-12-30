@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [MatrixZetaIntegrals/Statement](Statement.lean) → [MatrixZetaIntegrals/EulerProduct](../Proofs/MatrixZetaIntegrals/EulerProduct.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `integralAdele_congr`
 
-~~~lean
-structure TwistingDatum (S : Finset (Pl k)) (N a : (Ad k)ˣ) (χ : (Ad k)ˣ →* ℂ) : Prop where
-~~~
+In a related module on the import path, [FourierTransform.Modulation](../Proofs/MatrixZetaIntegrals/FourierTransform/Modulation.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace y : \mathsf{Ad} \thinspace k \rbrace$
+
+- $( h : \forall v , \mathsf{pv} \thinspace v \thinspace x = \mathsf{pv} \thinspace v \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace x \leftrightarrow \mathbf{N1}_{2} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralAdele_congr
+    {x y : Ad k}
+    (h : ∀ v, pv v x = pv v y) :
+    IsIntegralAdele₂ x ↔ IsIntegralAdele₂ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixZeta<br/>Integrals.Statement"]
+    m1["Modulation"]
+    m2["HighlyRamified<br/>Characters.Statement"]
+    m3["EulerProduct"]
+    m4["DoubleIntegral"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[MatrixZetaIntegrals.Statement](Statement.lean) · [FourierTransform.Modulation](../Proofs/MatrixZetaIntegrals/FourierTransform/Modulation.lean) · [HighlyRamifiedCharacters.Statement](../HighlyRamifiedCharacters/Statement.lean) · [MatrixZetaIntegrals.EulerProduct](../Proofs/MatrixZetaIntegrals/EulerProduct.lean) · [MatrixZetaIntegrals.DoubleIntegral](../Proofs/MatrixZetaIntegrals/DoubleIntegral.lean) · [Poisson.Main](../Proofs/MatrixZetaIntegrals/Poisson/Main.lean)
 
 ## Files here
 
@@ -48,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 1 | [MatrixZetaIntegrals/Statement](Statement.lean) → [LocalZetaFunction/TestFunctionDefs](../LocalZetaFunction/TestFunctionDefs.lean) |
 | SphericalZetaIntegral | 1 | [MatrixZetaIntegrals/Statement](Statement.lean) → [SphericalZetaIntegral/TamagawaSum](../SphericalZetaIntegral/TamagawaSum.lean) |
 | UniformDecay | 1 | [MatrixZetaIntegrals/Statement](Statement.lean) → [UniformDecay/Statement](../UniformDecay/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

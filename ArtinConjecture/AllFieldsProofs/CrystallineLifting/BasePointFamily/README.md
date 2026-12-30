@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [BasePointFamily/Main](Main.lean) → [Families/FamilyExists](../../DeformationComponents/Families/FamilyExists.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `closed_range`
 
-~~~lean
-theorem basePointFamily_of (L7 : ST.lemma7a (p := p)) : ST.crystallineFamilyExistence (p := p) := by
-~~~
+In this directory, [BasePointFamily.SimultaneousPreimages](SimultaneousPreimages.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimultaneousPreimages.lean](SimultaneousPreimages.lean#L106) at line 106
+- $( c : \forall n , Z \thinspace n )$
 
-~~~lean
-theorem exists_common [∀ n, IsDomain (Z n)] (hpZ : ∀ n, (p : Z n) ∈ maximalIdeal (Z n)) (π : P) (hπ : ∀ n, φ n π ≠ 0)
-~~~
+$$
+( h : \forall ( F : \mathsf{Finset} \thinspace \nu ) \thinspace ( k : \mathbb{N} ) , \exists r , \forall n \in F , c \thinspace n - \varphi \thinspace n \thinspace r \in \mathsf{maximalIdeal} \thinspace ( Z \thinspace n )^{k} )
+$$
+
+The conclusion is
+
+$$
+\exists r , \forall n , \varphi \thinspace n \thinspace r = c \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closed_range
+    (c : ∀ n, Z n)
+    (h : ∀ (F : Finset ν) (k : ℕ), ∃ r, ∀ n ∈ F, c n - φ n r ∈ maximalIdeal (Z n) ^ k) :
+    ∃ r, ∀ n, φ n r = c n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDetectingSet"]
+    m1["SimultaneousPreimages"]
+    m2["MemLp"]
+    m3["Completeness"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BasePointFamily.FiniteDetectingSet](FiniteDetectingSet.lean) · [BasePointFamily.SimultaneousPreimages](SimultaneousPreimages.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [BasePointFamily.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [BasePointFamily/Main](Main.lean) → [Families/FamilyExists](../../DeformationComponents/Families/FamilyExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FormalCoordinates/Main](Main.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `formalPart_of_gaussFieldCocycleHypotheses_atEveryPrime`
 
-~~~lean
-theorem formalPart_of_gaussFieldCocycleHypotheses_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) : AbelRelationFormalPartAtEveryPrime p := by
-~~~
+In this directory, [FormalCoordinates.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceDecomposition.lean](TraceDecomposition.lean#L15) at line 15
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_frobeniusDifferenceDecomposition_trace_atEveryPrime (hp3 : 2 ≤ p) (h1c : AbsoluteGrothendieck.GaussFieldAbelConverse.TateTwistH1VanishingCpAtEveryPrime) {R N : ℕ}
-~~~
+- $( \mathsf{hG} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`, $\mathbf{N2}$ denotes `GaussFieldCocycleHypothesesAtEveryPrime`, $\mathbf{N3}$ denotes `AbelRelationFormalPartAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formalPart_of_gaussFieldCocycleHypotheses_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    (hG : GaussFieldCocycleHypothesesAtEveryPrime p) :
+    AbelRelationFormalPartAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDecomposition"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.FormalCoordinates.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.FormalCoordinates.Main"]
+    m4["Reductions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormalCoordinates.TraceDecomposition](TraceDecomposition.lean) · [FormalCoordinates.Main](Main.lean) · [AbelRelationChowForm.Statement](../Statement.lean) · [FormalCoordinates.Main](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/FormalCoordinates/Main.lean) · [AbelRelationChowForm.Reductions](../Reductions.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 1 | [FormalCoordinates/Main](Main.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

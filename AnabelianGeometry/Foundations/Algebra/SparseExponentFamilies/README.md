@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [SparseExponentFamilies/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `QP_zero_eq_one₂`
 
-~~~lean
-theorem existsAdaptedBasis_proof : ExistsAdaptedBasis := by
-~~~
+In this directory, [SparseExponentFamilies.PowersModulo](PowersModulo.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalIndependent.lean](MaximalIndependent.lean#L20) at line 20
+- $( q \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem max_rel (q : ℕ) {r : ℕ} (e : Fin r → Fin 3 → (n : ℕ) → ZMod (q ^ n - 1)) :
-~~~
+Here $\mathbf{N1}$ denotes `PowModPowSubOne`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace q \thinspace n \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem QP_zero_eq_one₂
+    (q n : ℕ) :
+    PowModPowSubOne q n 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersModulo"]
+    m1["Defs"]
+    m2["GroupingExponents"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SparseExponentFamilies.PowersModulo](PowersModulo.lean) · [SparseExponentFamilies.Defs](Defs.lean) · [SparseExponentFamilies.GroupingExponents](GroupingExponents.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SparseExponentFamilies/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LimitAtInfinity](LimitAtInfinity.lean), importe
 
 [Points/LimitAtInfinity](LimitAtInfinity.lean) → [SmallField/Points](../Points.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LimitAtInfinity.lean](LimitAtInfinity.lean#L24) at line 24
+## Statement of `exists_nearest`
 
-~~~lean
-theorem eventually_hasLimitTypesAtInfinity [HasCopies L] (N : Cover Θ Z) : ∀ᶠ 𝔽 : SmallField N in atTop, HasLimitTypesAtInfinity 𝔽 := by
-~~~
+In this directory, [Points.StableSubfield](StableSubfield.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableSubfield.lean](StableSubfield.lean#L52) at line 52
+- $( g : \mathsf{Neutral} \thinspace \Gamma )$
 
-~~~lean
-theorem le_of_constants (stable : IsStable N E) (p : E.HasPackings) (kernels : P ≤ E) (const : F ⊓ constants L ≤ E) : F ≤ E := by
-~~~
+The conclusion is
+
+$$
+\exists C , F \thinspace C \land \mathsf{Neutral} \thinspace C \land \forall X , F \thinspace X \to \mathsf{dist} \thinspace C \thinspace \Gamma \le \mathsf{dist} \thinspace X \thinspace \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nearest
+    (g : Neutral Γ) :
+    ∃ C, F C ∧ Neutral C ∧ ∀ X, F X → dist C Γ ≤ dist X Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableKernels"]
+    m1["StableSubfield"]
+    m2["SupermodularMaximisers"]
+    m3["LimitAtInfinity"]
+    m4["ThetaCodeGaloisExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Points.CountableKernels](CountableKernels.lean) · [Points.StableSubfield](StableSubfield.lean) · [RichFields.SupermodularMaximisers](../../../../MaassForms/RichFields/SupermodularMaximisers.lean) · [Points.LimitAtInfinity](LimitAtInfinity.lean) · [Covers.ThetaCodeGaloisExtension](../Covers/ThetaCodeGaloisExtension.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points.lean | 2 | [Points/GenericPoint](GenericPoint.lean) → [SmallField/Points](../Points.lean) |
 | SteinbergForms | 2 | [Points/CountableKernels](CountableKernels.lean) → [Fibres/FieldTower](../../../../SteinbergForms/Crossing/Fibres/FieldTower.lean) |
 | Covers | 1 | [Points/StableSubfield](StableSubfield.lean) → [Covers/ThetaCodeGaloisExtension](../Covers/ThetaCodeGaloisExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

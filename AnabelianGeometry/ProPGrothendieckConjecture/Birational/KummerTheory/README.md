@@ -16,17 +16,56 @@ One exit from this directory is [Part04](Part04.lean), imported by [Birational/A
 
 [KummerTheory/Part04](Part04.lean) → [Assembly/KummerAndValuations](../Assembly/KummerAndValuations.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L117) at line 117
+## Statement of `wp_one`
 
-~~~lean
-theorem auxiliary_property_of (_ : RootFixingSubgroupProperties) (kf : KummerCharacterExists₂) (_ : CharactersAreKummer) (cp : CommutingPairRelation) (ss : ClosedProLSubgroupStatement) (rg : Multiplicat…
-~~~
+In this directory, [KummerTheory.Squares](Squares.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootOfFixedElement.lean](RootOfFixedElement.lean#L61) at line 61
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem rootFixingSubgroupProperties_holds : RootFixingSubgroupProperties := by
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( W : \mathbf{N1} \thinspace \Omega )$
+
+- $( a : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace a = 1 \leftrightarrow a \ne 0 \land a \in W \land a^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wp_one
+    {Ω : Type}
+    [Field Ω]
+    (W : ValuationSubring Ω)
+    (a : Ω) :
+    W.valuation a = 1 ↔ a ≠ 0 ∧ a ∈ W ∧ a⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootFixingStatements"]
+    m1["Squares"]
+    m2["KummerAndValuations"]
+    m3["ValuationPowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Birational.RootFixingStatements](../RootFixingStatements.lean) · [KummerTheory.Squares](Squares.lean) · [Assembly.KummerAndValuations](../Assembly/KummerAndValuations.lean) · [GeometricIsomorphism.ValuationPowers](../GeometricIsomorphism/ValuationPowers.lean)
 
 ## Files here
 
@@ -72,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricIsomorphism | 5 | [KummerTheory/Part04](Part04.lean) → [GeometricIsomorphism/LargerConstants](../GeometricIsomorphism/LargerConstants.lean) |
 | PadicCurves | 3 | [KummerTheory/Iteration](Iteration.lean) → [PadicCurves/RankOneValuations](../PadicCurves/RankOneValuations.lean) |
 | ValuationsAndInertia | 2 | [KummerTheory/RootOfFixedElement](RootOfFixedElement.lean) → [ValuationsAndInertia/ConjugatesField](../ValuationsAndInertia/ConjugatesField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

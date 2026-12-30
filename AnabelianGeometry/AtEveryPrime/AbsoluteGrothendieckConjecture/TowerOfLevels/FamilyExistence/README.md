@@ -16,17 +16,60 @@ One exit from this directory is [Existence](Existence.lean), imported by [TowerO
 
 [FamilyExistence/Existence](Existence.lean) → [FiniteCentres/FormKillsCentre](../FiniteCentres/FormKillsCentre.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L32) at line 32
+## Statement of `top_beta_add_atEveryPrime`
 
-~~~lean
-theorem approximantFamilyExists_of_in₂_atEveryPrime (hI : InAtEveryPrime p) : ApproximantFamilyExistsAtEveryPrime p := by
-~~~
+In a related module on the import path, [TowerOfLevels.Main](../Main.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem approximantFamilyExists_holds₁₀_atEveryPrime (hI : InAtEveryPrime p) : ApproximantFamilyExistsAtEveryPrime p := by
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( a \thinspace b : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_beta_add_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FamilyExistence.Existence"]
+    m2["FineStep"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FamilyExistence.Existence"]
+    m4["FormKillsCentre"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[TowerOfLevels.Main](../Main.lean) · [FamilyExistence.Existence](Existence.lean) · [FamilyExistence.FineStep](FineStep.lean) · [FamilyExistence.Existence](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/FamilyExistence/Existence.lean) · [FiniteCentres.FormKillsCentre](../FiniteCentres/FormKillsCentre.lean) · [TowerOfLevels.Statement](../Statement.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteCentres | 2 | [FamilyExistence/Existence](Existence.lean) → [FiniteCentres/FormKillsCentre](../FiniteCentres/FormKillsCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

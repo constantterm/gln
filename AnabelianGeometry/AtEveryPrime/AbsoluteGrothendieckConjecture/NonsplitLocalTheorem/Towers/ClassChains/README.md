@@ -16,17 +16,44 @@ One exit from this directory is [ClassFromTower](ClassFromTower.lean), imported 
 
 [ClassChains/ClassFromTower](ClassFromTower.lean) → [TowerOfLevels/AnyGenus](../TowerOfLevels/AnyGenus.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ClassFromTower.lean](ClassFromTower.lean#L95) at line 95
+## Statement of `V_add_le₂_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_of_In_atEveryPrime (hI : InAtEveryPrime p) : W82.VisibleClassFromTowerAtEveryPrime p := by
-~~~
+In this directory, [ClassChains.ChainCount](ChainCount.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [FinitelyManyCentres.lean](FinitelyManyCentres.lean#L202) at line 202
+The conclusion is
 
-~~~lean
-theorem ramifiedCentresFinite_of_bound_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hB : LevelCurveFormBound₂AtEveryPrime p) : RamifiedCentresFinite₂AtEveryPrime p := by
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V_add_le₂_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.ClassChains.ChainCount"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.ClassChains.ChainCount"]
+    m3["ClusterShift"]
+    m4["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](../GaussFields/GaussPointClasses.lean) · [ClassChains.ChainCount](ChainCount.lean) · [ClassChains.ChainCount](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/ClassChains/ChainCount.lean) · [ClassChains.ClusterShift](ClusterShift.lean) · [ClassChains.IndexLowerBound](IndexLowerBound.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerOfLevels | 11 | [ClassChains/ClassFromTower](ClassFromTower.lean) → [TowerOfLevels/AnyGenus](../TowerOfLevels/AnyGenus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

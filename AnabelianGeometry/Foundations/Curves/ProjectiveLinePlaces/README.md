@@ -16,17 +16,53 @@ One exit from this directory is [GenusZeroGenerator](GenusZeroGenerator.lean), i
 
 [ProjectiveLinePlaces/GenusZeroGenerator](GenusZeroGenerator.lean) → [FunctionsOfBoundedDegree/DegreeZeroDivisors](../FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusZeroGenerator.lean](GenusZeroGenerator.lean#L49) at line 49
+## Statement of `exists_mem_riemannRochSpace_of_genus_zero`
 
-~~~lean
-theorem exists_generator_zero_pole_of_genus_zero [IsAlgClosed k] (hF : IsFunField k L) (hg : IsGenus k L ((0 : ℕ) : ℤ))
-~~~
+In this directory, [ProjectiveLinePlaces.GenusZeroGenerator](GenusZeroGenerator.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientTransport.lean](CoefficientTransport.lean#L69) at line 69
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace k \thinspace L \thinspace ( ( 0 : \mathbb{N} ) : \mathbb{Z} ) )$
 
-~~~lean
-theorem tPl_over (θ : k ≃+* k) {V : HPlace k (RatFunc k)} {x : Option k} (h : OverPt x V) :
-~~~
+- $( D : \mathsf{HDiv} \thinspace k \thinspace L )$
+
+- $( \mathsf{hD} : 0 \le D . \mathsf{deg} )$
+
+The conclusion is
+
+$$
+\exists f : L , f \ne 0 \land \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_riemannRochSpace_of_genus_zero
+    (hg : IsGenus k L ((0 : ℕ) : ℤ))
+    (D : HDiv k L)
+    (hD : 0 ≤ D.deg) :
+    ∃ f : L, f ≠ 0 ∧ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["GenusZeroGenerator"]
+    m2["PoleDegree"]
+    m3["ConstantResidues"]
+    m4["DegreeZeroDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ProjectiveLinePlaces.GenusZeroGenerator](GenusZeroGenerator.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [KummerPlaces.ConstantResidues](../KummerPlaces/ConstantResidues.lean) · [FunctionsOfBoundedDegree.DegreeZeroDivisors](../FunctionsOfBoundedDegree/DegreeZeroDivisors.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [ProjectiveLinePlaces/PlaceOfPointInjective](PlaceOfPointInjective.lean) → [UltraproductLimits/RationalFamilyPoints](../../Families/UltraproductLimits/RationalFamilyPoints.lean) |
 | FunctionsOfBoundedDegree | 1 | [ProjectiveLinePlaces/GenusZeroGenerator](GenusZeroGenerator.lean) → [FunctionsOfBoundedDegree/DegreeZeroDivisors](../FunctionsOfBoundedDegree/DegreeZeroDivisors.lean) |
 | Valuations | 1 | [ProjectiveLinePlaces/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [Places/ResidueSection](../../Valuations/Places/ResidueSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ValuesAndResidues](ValuesAndResidues.lean), imp
 
 [DensityOnePoint/ValuesAndResidues](ValuesAndResidues.lean) → [Gluing/Main](../../DensityOnePlaces/Gluing/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAndResidues.lean](ValuesAndResidues.lean#L66) at line 66
+## Statement of `uu_eq_sub`
 
-~~~lean
-theorem le_exp_neg_one_of_lt_one₂ {x : WithZero (Multiplicative ℤ)} (h : x < 1) : x ≤ exp (-1) := by
-~~~
+In this directory, [DensityOnePoint.UnitResidues](UnitResidues.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitTripleSum.lean](UnitTripleSum.lean#L36) at line 36
+- $( y : \mathsf{Fin} \thinspace ( m + 2 ) \to K )$
 
-~~~lean
-theorem unit_eq_one_of_lt_triple_val_sum (M : ℕ+) (h : ZMod M) (hu : IsUnit h)
-~~~
+- $( i \thinspace j : \mathsf{Fin} \thinspace ( m + 2 ) )$
+
+The conclusion is
+
+$$
+\mathsf{uu} \thinspace y \thinspace i \thinspace j = \mathsf{uu} \thinspace y \thinspace 0 \thinspace j - \mathsf{uu} \thinspace y \thinspace 0 \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uu_eq_sub
+    (y : Fin (m + 2) → K)
+    (i j : Fin (m + 2)) :
+    uu y i j = uu y 0 j - uu y 0 i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinatesUnits"]
+    m1["UnitResidues"]
+    m2["GoodPlaceResidues"]
+    m3["PointComparison"]
+    m4["TwoLevels"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DensityOnePoint.CoordinatesUnits](CoordinatesUnits.lean) · [DensityOnePoint.UnitResidues](UnitResidues.lean) · [DensityOnePoint.GoodPlaceResidues](GoodPlaceResidues.lean) · [DensityOnePoint.PointComparison](PointComparison.lean) · [DensityOnePoint.TwoLevels](TwoLevels.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DensityOnePlaces | 1 | [DensityOnePoint/ValuesAndResidues](ValuesAndResidues.lean) → [Gluing/Main](../../DensityOnePlaces/Gluing/Main.lean) |
 | GenusZeroGluing | 1 | [DensityOnePoint/ImmediateCompletion](ImmediateCompletion.lean) → [MarkedExtensions/Gluing](../../GenusZeroGluing/MarkedExtensions/Gluing.lean) |
 | Main.lean | 1 | [DensityOnePoint/Main](Main.lean) → [MarkedLineExtensions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

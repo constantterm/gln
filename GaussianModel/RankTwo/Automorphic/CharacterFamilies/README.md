@@ -16,17 +16,46 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [FourthMoment
 
 [CharacterFamilies/Kernel](Kernel.lean) → [LargeSieve/Main](../FourthMoment/LargeSieve/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L194) at line 194
+## Statement of `mem_ball`
 
-~~~lean
-theorem exists_isKernel : ∃ φ : (InfinitePlace F → ℂ) → ℂ, IsKernel φ := by
-~~~
+In this directory, [CharacterFamilies.BoundedGenerators](BoundedGenerators.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [PoissonOnUnits.lean](PoissonOnUnits.lean#L134) at line 134
+The conclusion is
 
-~~~lean
-theorem poisson_units (k : HasCompactSupport g) (p : ∀ t, 0 ≤ 𝓕 g t) (A : ℕ) : ∃ (C : ℝ) (w : _ → ℝ), 0 ≤ w ∧ ∀ M ≥ (1 : ℝ), ∀ ρ : (𝓞 F)ˣ →* Circle,
-~~~
+$$
+\mu \in \mathsf{ball} \thinspace F \thinspace R \leftrightarrow \forall w : \mathsf{InfinitePlace} \thinspace F , w \thinspace \mu \le R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ball :
+    μ ∈ ball F R ↔ ∀ w : InfinitePlace F, w μ ≤ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterFamilies.Defs"]
+    m1["BoundedGenerators"]
+    m2["Unfolding"]
+    m3["Basic"]
+    m4["Parseval"]
+    m5["FourthMoment.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterFamilies.Defs](Defs.lean) · [CharacterFamilies.BoundedGenerators](BoundedGenerators.lean) · [LFunctions.Unfolding](../../../Foundations/Hecke/LFunctions/Unfolding.lean) · [Ideals.Basic](../Ideals/Basic.lean) · [CharacterFamilies.Parseval](Parseval.lean) · [FourthMoment.Defs](../FourthMoment/Defs.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacters | 2 | [CharacterFamilies/BoundedGenerators](BoundedGenerators.lean) → [HeckeCharacters/RayCharacters](../HeckeCharacters/RayCharacters.lean) |
 | SteinbergRankThree | 2 | [CharacterFamilies/PoissonOnUnits](PoissonOnUnits.lean) → [LargeSieve/Fibres](../../../SteinbergRankThree/Automorphic/LargeSieve/Fibres.lean) |
 | Primes | 1 | [CharacterFamilies/Main](Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

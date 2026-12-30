@@ -16,17 +16,56 @@ One exit from this directory is [Splitting](Splitting.lean), imported by [Isogen
 
 [DoubleCounting/Splitting](Splitting.lean) → [Sheaves/Parallelogram](../Parallelogram.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L50) at line 50
+## Statement of `zero_periodic`
 
-~~~lean
-theorem degree_smul_le (h : Algebraic V U) (f s) (z : k ≠ 0) : degree V U f ((k : ℤ) • s) ≤ k ^ 2 * degree V U f s := by
-~~~
+In this directory, [DoubleCounting.LineCodimension](LineCodimension.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceSections.lean](SurfaceSections.lean#L112) at line 112
+- $( h : \varphi \in \mathsf{allSections} \thinspace K \thinspace \tau \thinspace d \thinspace c )$
 
-~~~lean
-theorem upper {k : ℕ} {Y : α → ℂ} {D D' : ℝ} (hk : ∀ i, (V i).deg f (s + (1 : ℤ) • t) < k)
-~~~
+- $\lbrace a \thinspace y \rbrace$
+
+- $( z : \varphi \thinspace a = 0 )$
+
+- $( m : y - a \in \mathsf{periods} \thinspace \tau )$
+
+The conclusion is
+
+$$
+\varphi \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_periodic
+    (h : φ ∈ allSections K τ d c)
+    {a y}
+    (z : φ a = 0)
+    (m : y - a ∈ periods τ) :
+    φ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineSections"]
+    m1["LineCodimension"]
+    m2["GenericLineSections"]
+    m3["SurfaceSections"]
+    m4["Splitting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaves.LineSections](../LineSections.lean) · [DoubleCounting.LineCodimension](LineCodimension.lean) · [Sheaves.GenericLineSections](../GenericLineSections.lean) · [DoubleCounting.SurfaceSections](SurfaceSections.lean) · [DoubleCounting.Splitting](Splitting.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Parallelogram.lean | 2 | [DoubleCounting/Splitting](Splitting.lean) → [Sheaves/Parallelogram](../Parallelogram.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

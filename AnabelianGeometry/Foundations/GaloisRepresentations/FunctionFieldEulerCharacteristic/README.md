@@ -16,17 +16,60 @@ One exit from this directory is [Tame](Tame.lean), imported by [GaloisRepresenta
 
 [FunctionFieldEulerCharacteristic/Tame](Tame.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tame.lean](Tame.lean#L5) at line 5
+## Statement of `induced_character_one_eq_relIndex`
 
-~~~lean
-theorem tame_representation_euler_number : TameEulerCharacteristicDegree := PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.ec_of_di_of_rec PadicSections.G.fieldOfCoverExists_holds Padi…
-~~~
+In this directory, [FunctionFieldEulerCharacteristic.Reduction](Reduction.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace H^{\prime} : \mathsf{Subgroup} \thinspace ( \mathsf{GK} \thinspace K ) \rbrace$
 
-~~~lean
-def eH {K : Type} [Field K] (p : ℕ) (H : Subgroup (GK K)) (Z : ValuationSubringSet K) (φ : Cl K) : ℤ :=
-~~~
+- $[ H^{\prime} . \mathsf{FiniteIndex} ]$
+
+$$
+\lbrace \chi : \mathsf{GK} \thinspace K \to \mathbf{N1}_{3} \thinspace l \rbrace
+$$
+
+- $( h : \chi \thinspace 1 = 1 )$
+
+Here $\mathbf{N1}$ denotes `PadicAlgClosure`.
+
+The conclusion is
+
+$$
+\mathsf{iy} \thinspace H \thinspace \chi \thinspace H^{\prime} \thinspace 1 = H^{\prime} . \mathsf{relIndex} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem induced_character_one_eq_relIndex
+    {H' : Subgroup (GK K)}
+    [H'.FiniteIndex]
+    {χ : GK K → PadicAlgClosure₃ l}
+    (h : χ 1 = 1) :
+    iy H χ H' 1 = H'.relIndex H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Reduction"]
+    m2["CosetSums"]
+    m3["FiniteImageExtension"]
+    m4["FromReciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldEulerCharacteristic.Defs](Defs.lean) · [FunctionFieldEulerCharacteristic.Reduction](Reduction.lean) · [Duality.CosetSums](../../LFunctions/Duality/CosetSums.lean) · [Duality.FiniteImageExtension](../../LFunctions/Duality/FiniteImageExtension.lean) · [FunctionFieldEulerCharacteristic.FromReciprocity](FromReciprocity.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 3 | [FunctionFieldEulerCharacteristic/Defs](Defs.lean) → [FrobeniusSums/Part03](../../LFunctions/FrobeniusSums/Part03.lean) |
 | Purity | 1 | [FunctionFieldEulerCharacteristic/Tame](Tame.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FiniteExtensionAutomorphisms](FiniteExtensionAu
 
 [GaloisAutomorphisms/FiniteExtensionAutomorphisms](FiniteExtensionAutomorphisms.lean) → [MetabelianRigidity/CyclotomicCharacter](../../JacobiSumWeights/MetabelianRigidity/CyclotomicCharacter.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtensionAutomorphisms.lean](FiniteExtensionAutomorphisms.lean#L36) at line 36
+## Statement of `mem_algebraicOverUnramifiedClosure_iff`
 
-~~~lean
-theorem conjugateInducedByInertia_holds (p : ℕ) [Fact p.Prime] : conjugateInducedByInertia p := by
-~~~
+In this directory, [GaloisAutomorphisms.AlgebraicElements](AlgebraicElements.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L102) at line 102
+- $\lbrace x : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem exists_inertia_smul_eq_algHom (ψ : algebraicOverUnramifiedClosure p →ₐ[completedMaxUnramified p] ℂ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `algebraicOverUnramifiedClosure`, $\mathbf{N3}$ denotes `completedMaxUnramified`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace p \leftrightarrow \mathsf{IsIntegral} \thinspace ( \mathbf{N3} \thinspace p ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_algebraicOverUnramifiedClosure_iff
+    {x : ℂ_[p]} :
+    x ∈ algebraicOverUnramifiedClosure p ↔ IsIntegral (completedMaxUnramified p) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AlgebraicElements"]
+    m2["Isometry"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisAutomorphisms.Statement](Statement.lean) · [GaloisAutomorphisms.AlgebraicElements](AlgebraicElements.lean) · [Embeddings.Isometry](../../LeafBundles/TraceDecomposition/Embeddings/Isometry.lean) · [GaloisAutomorphisms.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneLatticeBound | 2 | [GaloisAutomorphisms/Statement](Statement.lean) → [RankOneLatticeBound/Statement](../RankOneLatticeBound/Statement.lean) |
 | RankOneLeafTheorem | 2 | [GaloisAutomorphisms/FiniteExtensionAutomorphisms](FiniteExtensionAutomorphisms.lean) → [RankOneLeafTheorem/GaloisPreliminaries](../RankOneLeafTheorem/GaloisPreliminaries.lean) |
 | GaussPointSenTheory | 1 | [GaloisAutomorphisms/FiniteExtensionAutomorphisms](FiniteExtensionAutomorphisms.lean) → [ResidueField/Conjugates](../../GaussPointSenTheory/GaussPointBase/ResidueField/Conjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Energy](Energy.lean), imported by [SlidingFunct
 
 [Trace/Energy](Energy.lean) → [Curves/Defs](../../SlidingFunctions/Curves/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Energy.lean](Energy.lean#L47) at line 47
+## Statement of `isOpenProfile_indicator`
 
-~~~lean
-theorem sum_energy_part (c : IsLocallyConstant s) (a : IsOpenProfile ψ) (b : IsOpenProfile β) (l : ψ ≤ β) (A : Finset Γ) :
-~~~
+In this directory, [Trace.Energy](Energy.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{IsOpenProfile} \thinspace \psi )$
+
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
+
+- $( u : \mathsf{IsOpen} \thinspace U )$
+
+The conclusion is
+
+$$
+\mathsf{IsOpenProfile} \thinspace ( U . \mathsf{indicator} \thinspace \psi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOpenProfile_indicator
+    (h : IsOpenProfile ψ)
+    {U : Set Z}
+    (u : IsOpen U) :
+    IsOpenProfile (U.indicator ψ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Towers"]
+    m1["Energy"]
+    m2["Profile"]
+    m3["Defs"]
+    m4["PrimeWeights"]
+    m5["ProfileDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.Towers](../../Statement/Towers.lean) · [Trace.Energy](Energy.lean) · [CurveSquare.Profile](../../CurveSquare/Profile.lean) · [Curves.Defs](../../SlidingFunctions/Curves/Defs.lean) · [Chebotarev.PrimeWeights](../../../FiniteCovers/Algebraicity/Chebotarev/PrimeWeights.lean) · [Cells.ProfileDecomposition](../../../FiniteCovers/Converse/GlobalFlags/Cells/ProfileDecomposition.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 2 | [Trace/Energy](Energy.lean) → [Chebotarev/PrimeWeights](../../../FiniteCovers/Algebraicity/Chebotarev/PrimeWeights.lean) |
 | SlidingFunctions | 2 | [Trace/Energy](Energy.lean) → [Curves/Defs](../../SlidingFunctions/Curves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

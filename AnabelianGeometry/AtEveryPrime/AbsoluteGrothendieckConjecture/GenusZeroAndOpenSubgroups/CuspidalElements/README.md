@@ -16,11 +16,46 @@ One exit from this directory is [MirrorDouble](MirrorDouble.lean), imported by [
 
 [CuspidalElements/MirrorDouble](MirrorDouble.lean) → [GenusZeroStructure/GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MirrorDouble.lean](MirrorDouble.lean#L14) at line 14
+## Statement of `mirrorSide_holds_atEveryPrime`
 
-~~~lean
-theorem mirrorSide_holds_atEveryPrime : MirrorSideAtEveryPrime p := by
-~~~
+In this directory, [CuspidalElements.MirrorDouble](MirrorDouble.lean#L14) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `MirrorSideAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mirrorSide_holds_atEveryPrime :
+    MirrorSideAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.CuspidalElements.MirrorDouble"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.CuspidalElements.MirrorDouble"]
+    m2["Main"]
+    m3["CuspConjugators"]
+    m4["GenusZeroStructure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalElements.MirrorDouble](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean) · [CuspidalElements.MirrorDouble](MirrorDouble.lean) · [ActionOnDouble.Main](../../PuncturedSurfaceWeights/ActionOnDouble/Main.lean) · [CuspGroups.CuspConjugators](../../PuncturedSurfaceWeights/CuspGroups/CuspConjugators.lean) · [GenusZeroStructure.GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenusZeroStructure | 1 | [CuspidalElements/MirrorDouble](MirrorDouble.lean) → [GenusZeroStructure/GenusZeroStructure](../GenusZeroStructure/GenusZeroStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

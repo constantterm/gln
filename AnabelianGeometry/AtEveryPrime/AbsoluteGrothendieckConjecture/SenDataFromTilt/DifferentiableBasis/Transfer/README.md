@@ -16,17 +16,54 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Diff
 
 [Transfer/Continuity](Continuity.lean) → [Frame/DerivativeExtension](../Frame/DerivativeExtension.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L10) at line 10
+## Statement of `untiltTransfer_of_two_le_atEveryPrime`
 
-~~~lean
-theorem dense_closed_atEveryPrime (hp3 : 2 ≤ p) {S : Set (baseGaloisGroup p)} (hS : IsClosed S)
-~~~
+In this directory, [Transfer.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem untiltTransfer_of_two_le_atEveryPrime (hp3 : 2 ≤ p) (TD : CyclotomicTiltData p Cb) : untiltTransferAtEveryPrime p TD := by
-~~~
+- $( \mathsf{TD} : \mathbf{N1} \thinspace p \thinspace \mathsf{Cb} )$
+
+Here $\mathbf{N1}$ denotes `CyclotomicTiltData`, $\mathbf{N2}$ denotes `untiltTransferAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace \mathsf{TD}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem untiltTransfer_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p)
+    (TD : CyclotomicTiltData p Cb) :
+    untiltTransferAtEveryPrime p TD
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.DifferentiableBasis.Transfer.Main"]
+    m2["StepStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.DifferentiableBasis.Transfer.Main"]
+    m4["DifferentiableBasis.Main"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Continuity](Continuity.lean) · [Transfer.Main](Main.lean) · [SenDataFromTilt.StepStatements](../../StepStatements.lean) · [Transfer.Main](../../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/Transfer/Main.lean) · [DifferentiableBasis.Main](../Main.lean) · [TateBound.Frames](../../../SingleWeightOne/TateBound/Frames.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleWeightOne | 2 | [Transfer/Main](Main.lean) → [TateBound/Frames](../../../SingleWeightOne/TateBound/Frames.lean) |
 | Frame | 1 | [Transfer/Continuity](Continuity.lean) → [Frame/DerivativeExtension](../Frame/DerivativeExtension.lean) |
 | Main.lean | 1 | [Transfer/Main](Main.lean) → [DifferentiableBasis/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

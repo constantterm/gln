@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuantitativeTran
 
 [Matching/Defs](Defs.lean) → [Growth/Main](../Growth/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `familySpan_le`
 
-~~~lean
-structure Sections where
-~~~
+In this directory, [Matching.UltrapowerDescent](UltrapowerDescent.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L212) at line 212
+- $\lbrace v : \kappa \to \iota \to K \rbrace$
 
-~~~lean
-theorem hasMatchings (H : ℝ) : HasMatchings H := by
-~~~
+- $\lbrace X \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{sp} \thinspace v \le X \leftrightarrow \forall a , v \thinspace a \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem familySpan_le
+    {v : κ → ι → K}
+    {X} :
+    sp v ≤ X ↔ ∀ a, v a ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UltrapowerDescent"]
+    m2["JoinExistence"]
+    m3["Descent"]
+    m4["KernelBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Matching.Defs](Defs.lean) · [Matching.UltrapowerDescent](UltrapowerDescent.lean) · [Matching.JoinExistence](JoinExistence.lean) · [Pigeonhole.Descent](../../Sheaf/Pigeonhole/Descent.lean) · [Matching.KernelBound](KernelBound.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 5 | [Matching/Main](Main.lean) → [ThinSheafRoofs/CompanionConstants](../../MainTheorem/Transport/ThinSheafRoofs/CompanionConstants.lean) |
 | Growth | 1 | [Matching/Defs](Defs.lean) → [Growth/Main](../Growth/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

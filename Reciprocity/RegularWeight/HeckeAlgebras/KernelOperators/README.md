@@ -16,17 +16,49 @@ One exit from this directory is [IwahoriHyperspecialLevels](IwahoriHyperspecialL
 
 [KernelOperators/IwahoriHyperspecialLevels](IwahoriHyperspecialLevels.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriHyperspecialLevels.lean](IwahoriHyperspecialLevels.lean#L399) at line 399
+## Statement of `exists_over`
 
-~~~lean
-theorem isE_bt_and_dn_eq {E₀ : Fld} (hL : b.TaylorWilesLevelConditions E₀) {iw : Prop} {R' : AutomorphyLiftingStatement.Rep Rank.r (Ol l)} {rad : ℝ → ℝ} {K0 : Fld}
-~~~
+In this directory, [KernelOperators.ApproximatePoints](ApproximatePoints.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericityElement.lean](GenericityElement.lean#L144) at line 144
+- $( v : \mathsf{Lc} . V )$
 
-~~~lean
-theorem endAtBOf_holds : ChangeOfWeight.T.EndAtBOf := by
-~~~
+The conclusion is
+
+$$
+\exists e , \mathsf{Lc} . \mathsf{pl} \thinspace e = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (v : Lc.V) :
+    ∃ e, Lc.pl e = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ApproximatePoints"]
+    m2["Statements"]
+    m3["RamificationBound"]
+    m4["PowersOfSequenceIdeals"]
+    m5["InteriorToCuspForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [KernelOperators.ApproximatePoints](ApproximatePoints.lean) · [SupercuspidalTypes.Statements](../../PadicGroups/SupercuspidalTypes/Statements.lean) · [Satake.RamificationBound](../Satake/RamificationBound.lean) · [UnitTorsion.PowersOfSequenceIdeals](../../Families/UnitTorsion/PowersOfSequenceIdeals.lean) · [UnitaryCuspForms.InteriorToCuspForms](../../AutomorphicForms/UnitaryCuspForms/InteriorToCuspForms.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [KernelOperators/ApproximatePoints](ApproximatePoints.lean) → [UnitaryCuspForms/InteriorToCuspForms](../../AutomorphicForms/UnitaryCuspForms/InteriorToCuspForms.lean) |
 | Families | 4 | [KernelOperators/ApproximatePoints](ApproximatePoints.lean) → [UnitTorsion/PowersOfSequenceIdeals](../../Families/UnitTorsion/PowersOfSequenceIdeals.lean) |
 | GaloisRepresentations | 2 | [KernelOperators/ApproximatePoints](ApproximatePoints.lean) → [WeightChains/GaloisDatum](../../GaloisRepresentations/WeightChains/GaloisDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

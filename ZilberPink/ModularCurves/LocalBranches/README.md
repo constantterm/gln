@@ -16,17 +16,49 @@ One exit from this directory is [Germs](Germs.lean), imported by [Modular/Reduct
 
 [LocalBranches/Germs](Germs.lean) → [Reduction/Arcs](../../Modular/Reduction/Arcs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Germs.lean](Germs.lean#L86) at line 86
+## Statement of `fn_germ`
 
-~~~lean
-theorem P0_holds : P0 :=
-~~~
+In this directory, [LocalBranches.Statements](Statements.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dichotomy.lean](Dichotomy.lean#L215) at line 215
+- $( f : O )$
 
-~~~lean
-theorem over_of {n : ℕ} (V : Curve n) (P : Piece n) (i : Fin n)
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{fn} \thinspace f : \mathbb{C} \to \mathbb{C} ) : \mathsf{G0} ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_germ
+    (f : O) :
+    ((fn f : ℂ → ℂ) : G0) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularCurves.Defs"]
+    m1["Statements"]
+    m2["AbelianVarieties.<br/>IsogenyEstimate.Defs"]
+    m3["IsogenyEstimate.<br/>IsogenyEstimate.Defs"]
+    m4["Germs"]
+    m5["ImplicitFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularCurves.Defs](../Defs.lean) · [LocalBranches.Statements](Statements.lean) · [IsogenyEstimate.Defs](../../../AbelianVarieties/IsogenyEstimate/Defs.lean) · [IsogenyEstimate.Defs](../../../AbelianVarieties/IsogenyEstimate/IsogenyEstimate/Defs.lean) · [LocalBranches.Germs](Germs.lean) · [LocalBranches.ImplicitFunction](ImplicitFunction.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Counting | 4 | [LocalBranches/Statements](Statements.lean) → [Counting/Statements](../Counting/Statements.lean) |
 | JInvariant | 3 | [LocalBranches/Statements](Statements.lean) → [JInvariant/Surjectivity](../JInvariant/Surjectivity.lean) |
 | GaloisOrbits | 1 | [LocalBranches/Statements](Statements.lean) → [GaloisOrbits/Statements](../GaloisOrbits/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Shim
 
 [LieTheory/Statements](Statements.lean) → [HermitianDomains/Chart](../HermitianDomains/Chart.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L20) at line 20
+## Statement of `realSpan_le_iff`
 
-~~~lean
-structure IsSpectralFrame (J b : Fin n → ℝ) {s : ℕ} (t : Fin s → ℝ) (c : Fin s → Fin n → ℝ) : Prop where
-~~~
+In a related module on the import path, [HermitianDomains.RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace W : \mathsf{Submodule} \thinspace \mathbb{R} \thinspace ( \mathsf{CoordVector} \thinspace n \thinspace \mathbb{R} ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{rs} \thinspace U \le W \leftrightarrow \forall x \in U , \mathsf{cq} \thinspace x \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realSpan_le_iff
+    {W : Submodule ℝ (CoordVector n ℝ)} :
+    rs U ≤ W ↔ ∀ x ∈ U, cq x ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieTheory.Statements"]
+    m1["RationalSubspaceSpans"]
+    m2["ZilberPink"]
+    m3["Reduction"]
+    m4["Chart"]
+    m5["Analysis.Statements"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[LieTheory.Statements](Statements.lean) · [HermitianDomains.RationalSubspaceSpans](../HermitianDomains/RationalSubspaceSpans.lean) · [Statements.ZilberPink](../../AbelianType/Statements/ZilberPink.lean) · [Shimura.Reduction](../Reduction.lean) · [HermitianDomains.Chart](../HermitianDomains/Chart.lean) · [Analysis.Statements](../Analysis/Statements.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LieTheory/Statements](Statements.lean) → [Assembly/Descent](../Assembly/Descent.lean) |
 | Structure | 1 | [LieTheory/Statements](Statements.lean) → [Structure/Statements](../Structure/Statements.lean) |
 | Transport | 1 | [LieTheory/Statements](Statements.lean) → [Transport/Iface](../Transport/Iface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

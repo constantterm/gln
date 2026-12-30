@@ -16,17 +16,49 @@ One exit from this directory is [TaylorTwoConstants](TaylorTwoConstants.lean), i
 
 [RiemannSurfaces/TaylorTwoConstants](TaylorTwoConstants.lean) → [PuncturedPlane/TaylorBounds](../PuncturedPlane/TaylorBounds.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TaylorTwoConstants.lean](TaylorTwoConstants.lean#L104) at line 104
+## Statement of `lmW6_ball`
 
-~~~lean
-theorem two_const {ρ R : ℝ} (hρ : 0 < ρ) (hR : ρ ≤ R) : ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
-~~~
+In a related module on the import path, [PuncturedPlane.TaylorBounds](../PuncturedPlane/TaylorBounds.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspedSurface.lean](CuspedSurface.lean#L10) at line 10
+- $( p : \mathsf{Pl} \thinspace S )$
 
-~~~lean
-structure Surf (G Y : Type) [Group G] [TopologicalSpace Y] [MulAction G Y] (n : ℕ) where
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \forall s \in S , s \notin \mathsf{ball} \thinspace p . 1 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lmW6_ball
+    (p : Pl S) :
+    ∃ r > 0, ∀ s ∈ S, s ∉ ball p.1 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorTwoConstants"]
+    m1["TaylorBounds"]
+    m2["CocompactSurface"]
+    m3["Cusps"]
+    m4["Defs"]
+    m5["TaylorFiniteOrderAtCusp"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannSurfaces.TaylorTwoConstants](TaylorTwoConstants.lean) · [PuncturedPlane.TaylorBounds](../PuncturedPlane/TaylorBounds.lean) · [RiemannSurfaces.CocompactSurface](CocompactSurface.lean) · [PuncturedPlane.Cusps](../PuncturedPlane/Cusps.lean) · [ModularLambda.Defs](../../AutomorphicForms/ModularLambda/Defs.lean) · [PuncturedPlane.TaylorFiniteOrderAtCusp](../PuncturedPlane/TaylorFiniteOrderAtCusp.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PuncturedPlane | 2 | [RiemannSurfaces/TaylorTwoConstants](TaylorTwoConstants.lean) → [PuncturedPlane/TaylorBounds](../PuncturedPlane/TaylorBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

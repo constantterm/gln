@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FormalDegreeBounds/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `chosen_xor`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.xBv_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.XBv := ArtinGaloisProofs.SplitPlacesMass.xBv_of ArtinGaloisProofs.SplitPlacesMass.supercuspidalSchurCo…
-~~~
+In this directory, [FormalDegreeBounds.SplitPlaces](SplitPlaces.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualUniqueness.lean](DualUniqueness.lean#L33) at line 33
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem dual_iso {x : LocalCorrespondence.LF} {n : ℕ} {σ τ τ' : LocalCorrespondence.Irr x n} (h : σ.IsDual τ) (h' : σ.IsDual τ') : τ.Iso τ' :=
-~~~
+- $( h : \mathsf{conjOf} \thinspace w \ne w )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( \mathsf{Chosen} \thinspace w \leftrightarrow \neg \mathsf{Chosen} \thinspace ( \mathsf{conjOf} \thinspace w ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chosen_xor
+    (w : RamanujanSelberg.Pl k)
+    (h : conjOf w ≠ w) :
+    (Chosen w ↔ ¬ Chosen (conjOf w))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SplitPlaces"]
+    m2["MassChain"]
+    m3["InverseFormalDegree"]
+    m4["Isomorphism<br/>ConjugatePlace"]
+    m5["LocalRatio"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatakePowerSums.Main](../../LFunctions/SatakePowerSums/Main.lean) · [FormalDegreeBounds.SplitPlaces](SplitPlaces.lean) · [MassFormula.MassChain](../../Statements/MassFormula/MassChain.lean) · [FormalDegreeBounds.InverseFormalDegree](InverseFormalDegree.lean) · [LocalComponents.IsomorphismConjugatePlace](../../AutomorphicForms/LocalComponents/IsomorphismConjugatePlace.lean) · [StripIdentity.LocalRatio](../../LFunctions/StripIdentity/LocalRatio.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [FormalDegreeBounds/SplitPlaces](SplitPlaces.lean) → [LocalComponents/IsomorphismConjugatePlace](../../AutomorphicForms/LocalComponents/IsomorphismConjugatePlace.lean) |
 | LFunctions | 1 | [FormalDegreeBounds/SplitPlaces](SplitPlaces.lean) → [StripIdentity/LocalRatio](../../LFunctions/StripIdentity/LocalRatio.lean) |
 | SupercuspidalFiniteness | 1 | [FormalDegreeBounds/UnramifiedTwists](UnramifiedTwists.lean) → [SupercuspidalFiniteness/CentralCharacterLevel](../SupercuspidalFiniteness/CentralCharacterLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

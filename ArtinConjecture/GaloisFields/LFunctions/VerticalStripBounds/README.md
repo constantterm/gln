@@ -16,17 +16,45 @@ One exit from this directory is [RamifiedPlacesConclusion](RamifiedPlacesConclus
 
 [VerticalStripBounds/RamifiedPlacesConclusion](RamifiedPlacesConclusion.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RamifiedPlacesConclusion.lean](RamifiedPlacesConclusion.lean#L64) at line 64
+## Statement of `inv_gamma_rec`
 
-~~~lean
-theorem ArtinGalois.RamifiedAssemblyDischarged.ramifiedPlacesReducedAssembly_holds : ArtinGalois.RamifiedAssemblyDischarged.RamifiedPlacesReducedAssembly := by
-~~~
+In this directory, [VerticalStripBounds.GammaProducts](GammaProducts.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SideConditions.lean](SideConditions.lean#L66) at line 66
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem a1Side_holds : ArtinGalois.OftenGoodEnlargement.A1Side := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{Complex} . \mathsf{Gamma} \thinspace z )^{-1} = z \cdot ( \mathsf{Complex} . \mathsf{Gamma} \thinspace ( z + 1 ) )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma inv_gamma_rec
+    (z : ℂ) :
+    (Complex.Gamma z)⁻¹ = z * (Complex.Gamma (z + 1))⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticPart"]
+    m1["GammaProducts"]
+    m2["LocalFactors"]
+    m3["LeftLineBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VerticalStripBounds.ArithmeticPart](ArithmeticPart.lean) · [VerticalStripBounds.GammaProducts](GammaProducts.lean) · [VerticalStripBounds.LocalFactors](LocalFactors.lean) · [VerticalStripBounds.LeftLineBound](LeftLineBound.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [VerticalStripBounds/RamifiedPlacesConclusion](RamifiedPlacesConclusion.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

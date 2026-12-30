@@ -16,17 +16,53 @@ One exit from this directory is [Product](Product.lean), imported by [GeneralLin
 
 [OrderOfZero/Product](Product.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L21) at line 21
+## Statement of `fourier_coeff_zero_fun`
 
-~~~lean
-theorem main : ProductPoleOrderOfVanishing := by
-~~~
+In this directory, [OrderOfZero.Main](Main.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reindexing.lean](Reindexing.lean#L27) at line 27
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : TotallyComplexArchimedeanIdentification → FieldWithSingleComplexPlace := by
-~~~
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourier_coeff_zero_fun
+    [AdeleTopologyProperties k]
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaZeroCount"]
+    m1["Main"]
+    m2["IwasawaDecomposition"]
+    m3["FirstRowScaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanParameters.GammaZeroCount](../../../ArchimedeanParameters/GammaZeroCount.lean) · [OrderOfZero.Main](Main.lean) · [ArchimedeanRankinSelberg.IwasawaDecomposition](../../../ArchimedeanRankinSelberg/IwasawaDecomposition.lean) · [Asymptotics.FirstRowScaling](../Asymptotics/FirstRowScaling.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [OrderOfZero/Local](Local.lean) → [Convolution/CoefficientTranslates](../../ArchimedeanConverse/Convolution/CoefficientTranslates.lean) |
 | Asymptotics | 1 | [OrderOfZero/Main](Main.lean) → [Asymptotics/FirstRowScaling](../Asymptotics/FirstRowScaling.lean) |
 | Unitarity | 1 | [OrderOfZero/Vanishing](Vanishing.lean) → [Unitarity/LaplaceTransform](../Unitarity/LaplaceTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Rel
 
 [Laws/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `height_extendFiltration`
 
-~~~lean
-theorem numberFieldModelLaws_holds : NumberFieldModelLaws :=
-~~~
+In this directory, [Laws.FiltrationExtension](FiltrationExtension.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveFibres/Main.lean](CurveFibres/Main.lean#L48) at line 48
+- $\lbrace y : A . A_{0} . M . F \rbrace$
 
-~~~lean
-theorem curveReductionLaw : CurveReduction :=
-~~~
+- $( \mathsf{hy} : A . A_{0} . \mathsf{Fin}^{\prime} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `extendFiltration`.
+
+The conclusion is
+
+$$
+A . D \thinspace ( A . B . \mathbf{N1} \thinspace y ) = A . d_{0} . D \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_extendFiltration
+    {y : A.A₀.M.F}
+    (hy : A.A₀.Fin' y) :
+    A.D (A.B.extendFiltration y) = A.d₀.D y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumMeetStatement"]
+    m1["FiltrationExtension"]
+    m2["Main"]
+    m3["Calculus"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Laws.SumMeetStatement](SumMeetStatement.lean) · [Laws.FiltrationExtension](FiltrationExtension.lean) · [Laws.Main](Main.lean) · [RelativeDiscriminant.Calculus](../../RelativeDiscriminant/Calculus.lean) · [Laws.Assembly](Assembly.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Additive | 9 | [CurveFibres/Main](CurveFibres/Main.lean) → [Fibre/FibreReduction](../Additive/Fibre/FibreReduction.lean) |
 | RelativeDiscriminant | 1 | [Laws/Main](Main.lean) → [RelativeDiscriminant/Calculus](../../RelativeDiscriminant/Calculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

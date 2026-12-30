@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Au
 
 [Count/Main](Main.lean) → [AutomorphicCount/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `definiteUnitaryFormCount_of_dimBound_of_indexBound`
 
-~~~lean
-theorem formCount_of_isGround {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ} (hk : IsGround C k)
-~~~
+In this directory, [Count.DimensionSum](DimensionSum.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDecomposition.lean](LocalDecomposition.lean#L8) at line 8
+- $( \mathsf{hD} : \mathbf{N1} )$
 
-~~~lean
-theorem splitPlaceDecomposition_holds : SplitPlaceDecomposition := by
-~~~
+- $( \mathsf{hC} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `ConstituentDimBound`, $\mathbf{N2}$ denotes `IndexLeLevelDimension`, $\mathbf{N3}$ denotes `DefiniteUnitaryFormCount`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem definiteUnitaryFormCount_of_dimBound_of_indexBound
+    (hD : ConstituentDimBound)
+    (hC : IndexLeLevelDimension) :
+    DefiniteUnitaryFormCount
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryStatements"]
+    m1["DimensionSum"]
+    m2["DimensionCount"]
+    m3["Main"]
+    m4["CoefficientLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.UnitaryStatements](UnitaryStatements.lean) · [Count.DimensionSum](DimensionSum.lean) · [Count.DimensionCount](DimensionCount.lean) · [Count.Main](Main.lean) · [Count.CoefficientLattice](CoefficientLattice.lean)
 
 ## Files here
 
@@ -114,5 +149,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AdelicLevels | 27 | [Count/Defs](Defs.lean) → [CountingFamily/Main](../../../AdelicLevels/CountingFamily/Main.lean) |
 | Main.lean | 1 | [Count/Main](Main.lean) → [AutomorphicCount/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

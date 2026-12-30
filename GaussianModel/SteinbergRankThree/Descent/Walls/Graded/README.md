@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Walls/Sh
 
 [Graded/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `stair_mono`
 
-~~~lean
-theorem exists_wall_of_mean {K F : RankTwoForms.Ground} (e : K.Hom F) {D : F.S.Prim} (plus : Nef (1 / 2, D)) (minus : Nef (1 / 2, -D)) {ε : ℝ} (p : 0 < ε) :
-~~~
+In this directory, [Graded.Staircase](Staircase.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L38) at line 38
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem Core.exists_wall (h : Core e N Z A B μ C η) (pos : 0 < (wild e N Z).rank) (m0 : 0 ≤ μ) (c0 : 0 ≤ C) (a0 : 0 < a) (e0 : 0 < η) (e1 : η ≤ 1 / 4)
-~~~
+- $( l : \forall j , U \thinspace j \le V \thinspace j )$
+
+The conclusion is
+
+$$
+\mathsf{stair} \thinspace m \thinspace X \thinspace U \le \mathsf{stair} \thinspace m \thinspace X \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stair_mono
+    {V}
+    (l : ∀ j, U j ≤ V j) :
+    stair m X U ≤ stair m X V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["Staircase"]
+    m2["DominantSubquotient"]
+    m3["TypicalPiece"]
+    m4["SubquotientHull"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Pieces.Chain](../../RationalApproximation/Pieces/Chain.lean) · [Graded.Staircase](Staircase.lean) · [Graded.DominantSubquotient](DominantSubquotient.lean) · [Pieces.TypicalPiece](../../RationalApproximation/Pieces/TypicalPiece.lean) · [Graded.SubquotientHull](SubquotientHull.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpWalls.lean | 1 | [Graded/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

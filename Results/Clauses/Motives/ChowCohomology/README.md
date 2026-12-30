@@ -16,17 +16,49 @@ One exit from this directory is [CupProduct](CupProduct.lean), imported by [AllF
 
 [ChowCohomology/CupProduct](CupProduct.lean) → [ProperCorrespondences/InverseAndDirectImages](../../../AllFields/ProperCorrespondences/InverseAndDirectImages.lean) → [ProperCorrespondences/Main](../../../AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [CupProduct.lean](CupProduct.lean#L79) at line 79
+## Statement of `range_component`
 
-~~~lean
-theorem st_cup : Cup := fun ℓ _ =>
-~~~
+In this directory, [ChowCohomology.PoincareDuality](PoincareDuality.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoincareDuality.lean](PoincareDuality.lean#L180) at line 180
+- $( C : \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem st_duality (cup : Cup) (sheets : SheetsOfFiniteMap) (hyper : St_hyper) (prime : St_prime) : St_duality := fun ℓ _ _ _ _ hf =>
-~~~
+Here $\mathbf{N1}$ denotes `irreducibleComponents`.
+
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{component} \thinspace C ) = C . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_component
+    (C : irreducibleComponents X) :
+    Set.range (component C) = C.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CupProductPairing"]
+    m1["PoincareDuality"]
+    m2["FiniteEtaleGysin"]
+    m3["InverseAndDirectImages"]
+    m4["ChowUnconditionalSteps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChowCohomology.CupProductPairing](CupProductPairing.lean) · [ChowCohomology.PoincareDuality](PoincareDuality.lean) · [ChowCohomology.FiniteEtaleGysin](FiniteEtaleGysin.lean) · [ProperCorrespondences.InverseAndDirectImages](../../../AllFields/ProperCorrespondences/InverseAndDirectImages.lean) · [Correspondences.ChowUnconditionalSteps](../Correspondences/ChowUnconditionalSteps.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 4 | [ChowCohomology/CupProduct](CupProduct.lean) → [ProperCorrespondences/InverseAndDirectImages](../../../AllFields/ProperCorrespondences/InverseAndDirectImages.lean) |
 | Chow | 2 | [ChowCohomology/GysinIdentity](GysinIdentity.lean) → [Chow/Assembly](../Chow/Assembly.lean) |
 | CorrespondenceRing | 1 | [ChowCohomology/FiniteEtaleGysin](FiniteEtaleGysin.lean) → [CorrespondenceRing/ChowMain](../CorrespondenceRing/ChowMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

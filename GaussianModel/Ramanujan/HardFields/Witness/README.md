@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/HardFi
 
 [Witness/Main](Main.lean) → [HardFields/Main](../Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `mem_image`
 
-~~~lean
-theorem IsFar.hasWitness {K ι : Type} [Field K] [Infinite K] (p : ℕ) [CharP K p] [Fintype ι] [DecidableEq ι] [Nonempty ι]
-~~~
+In this directory, [Witness.MeasuredModule](MeasuredModule.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $[ \mathsf{Fintype} \thinspace \iota ]$
 
-~~~lean
-def HasWitness (p : ℕ) (ε : ℝ) (𝓛 : Finset (Matrix ι ι ℤ)) : Prop :=
-~~~
+- $[ \mathsf{Fintype} \thinspace \kappa ]$
+
+- $\lbrace m : \mathsf{Matrix} \thinspace \iota \thinspace \kappa \thinspace A \rbrace$
+
+- $\lbrace y \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{image} \thinspace m \leftrightarrow \exists x , \mathsf{act} \thinspace m \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_image
+    [Fintype ι]
+    [Fintype κ]
+    {m : Matrix ι κ A}
+    {y} :
+    y ∈ image m ↔ ∃ x, act m x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Duality"]
+    m1["MeasuredModule"]
+    m2["Quotient"]
+    m3["DefinableLattices"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Witness.Duality](Duality.lean) · [Witness.MeasuredModule](MeasuredModule.lean) · [Ultralimits.Quotient](../../../Foundations/Ultralimits/Quotient.lean) · [RankSpaces.DefinableLattices](../../../Foundations/Cube/RankSpaces/DefinableLattices.lean) · [Witness.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Witness/Main](Main.lean) → [HardFields/Main](../Main.lean) |
 | WitnessWordsFlag.lean | 1 | [Witness/Defs](Defs.lean) → [HardFields/WitnessWordsFlag](../WitnessWordsFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

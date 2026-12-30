@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Points/RandomPoi
 
 [SmallNumbers/Main](Main.lean) → [RandomPoints/FixedRatioExcess](../FixedRatioExcess.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_thin`
 
-~~~lean
-theorem scattered {τ : Scale} {L : Lin} [World L] {W : AllFields τ L} (Y : Coordinate W) : Scattered Y.toRules := .of_generic Y.hasGeneric
-~~~
+In this directory, [SmallNumbers.Replacement](Replacement.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+- $( p : 0 \lt c )$
 
-~~~lean
-structure SmallNumbers where
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{Weight} \thinspace P , u . \mathsf{IsMean} \land u . \mathsf{IsFinite} \land \forall z , u . \mathsf{prob} \thinspace \lbrace z \rbrace \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_thin
+    (p : 0 < c) :
+    ∃ u : Weight P, u.IsMean ∧ u.IsFinite ∧ ∀ z, u.prob {z} ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RieszExtension"]
+    m1["Replacement"]
+    m2["Means"]
+    m3["ScatteredDirections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Weights.RieszExtension](../../../Foundations/Weights/RieszExtension.lean) · [SmallNumbers.Replacement](Replacement.lean) · [RandomPoints.Means](../Means.lean) · [SmallNumbers.ScatteredDirections](ScatteredDirections.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [SmallNumbers/Defs](Defs.lean) → [RandomPoints/Defs](../Defs.lean) |
 | FixedRatioExcess.lean | 1 | [SmallNumbers/Main](Main.lean) → [RandomPoints/FixedRatioExcess](../FixedRatioExcess.lean) |
 | GenericRanks.lean | 1 | [SmallNumbers/Main](Main.lean) → [RandomPoints/GenericRanks](../GenericRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

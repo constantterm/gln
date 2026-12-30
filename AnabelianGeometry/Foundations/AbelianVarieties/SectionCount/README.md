@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [SectionCount/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `card_one`
 
-~~~lean
-theorem thetaFunctionFifthStatement_of_second_fourth (hDv : Dv) (hS0a : S0a) (hS0b : S0b) : ThetaFunctionFourthStatement → S3 → ThetaFunctionFifthStatement := fun hPs hS3 =>
-~~~
+In this directory, [SectionCount.TorsionCardinalityPowers](TorsionCardinalityPowers.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductsOfSections.lean](ProductsOfSections.lean#L40) at line 40
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem sec_prod (hS0a : S0a) (hp : p.Prime) (hUm : IsUniversalDomain p K k Ω) {h : ℕ} {T : ThetaVarietyData K Ω}
-~~~
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `TorsionQuotient`.
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace ( T . \mathbf{N2} \thinspace 1 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_one
+    (T : ThetaVarietyData K Ω) :
+    Nat.card (T.TorsionQuotient 1) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TorsionCardinalityPowers"]
+    m2["Cardinality"]
+    m3["Independent<br/>SectionsStatement"]
+    m4["Squeeze"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SectionCount.Statements](Statements.lean) · [SectionCount.TorsionCardinalityPowers](TorsionCardinalityPowers.lean) · [SectionCount.Cardinality](Cardinality.lean) · [SectionCount.IndependentSectionsStatement](IndependentSectionsStatement.lean) · [SectionCount.Squeeze](Squeeze.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [SectionCount/ProductsOfSections](ProductsOfSections.lean) → [CoverOrdinarity/Injectivity](../../Curves/CoverOrdinarity/Injectivity.lean) |
 | Assembly | 1 | [SectionCount/Main](Main.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) |
 | LevelImages | 1 | [SectionCount/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

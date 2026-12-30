@@ -16,17 +16,46 @@ One exit from this directory is [DefinableSets](DefinableSets.lean), imported by
 
 [CompactSupport/DefinableSets](DefinableSets.lean) → [ExponentialSums/Fourier](../ExponentialSums/Fourier.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DefinableSets.lean](DefinableSets.lean#L129) at line 129
+## Statement of `mem_disc`
 
-~~~lean
-theorem Hc_lagrange : 𝓗.Hc (lagrange f h) (times S a.space) =
-~~~
+In a related module on the import path, [Cohomology.Axioms](../Cohomology/Axioms.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [Systems.lean](Systems.lean#L152) at line 152
+The conclusion is
 
-~~~lean
-theorem systemCohomology_congr (eq : S = S') : 𝓗.SystemCohomology T f = 𝓗.SystemCohomology T' f := by
-~~~
+$$
+x \in \mathsf{disc} \leftrightarrow \forall v , x . \mathsf{val} \thinspace v \in x . O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_disc :
+    x ∈ disc ↔ ∀ v, x.val v ∈ x.O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Axioms"]
+    m1["Systems"]
+    m2["DefinableSets"]
+    m3["Triangle"]
+    m4["Jouanolou"]
+    m5["Complex"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Cohomology.Axioms](../Cohomology/Axioms.lean) · [CompactSupport.Systems](Systems.lean) · [CompactSupport.DefinableSets](DefinableSets.lean) · [Cohomology.Triangle](../Cohomology/Triangle.lean) · [Geometry.Jouanolou](../Geometry/Jouanolou.lean) · [Dwork.Complex](../Dwork/Complex.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExponentialSums | 1 | [CompactSupport/DefinableSets](DefinableSets.lean) → [ExponentialSums/Fourier](../ExponentialSums/Fourier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

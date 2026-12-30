@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Assemb
 
 [PatchedLimit/Main](Main.lean) → [Assembly/PatchedChains](../../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `d_mp`
 
-~~~lean
-theorem _root_.ArtinAllFields.Pat.KroneckerClassFamily.Std.hasLadders {W : Type} [CommRing W] [Algebra ℤ_[p] W] [IsCoef p W] {κ : ArtinAllFields.Pat.KroneckerClassFamily E W} (std : κ.Std) :
-~~~
+In this directory, [PatchedLimit.FittingDecomposition](FittingDecomposition.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightTwist.lean](WeightTwist.lean#L108) at line 108
+- $( \varphi )$
 
-~~~lean
-theorem onFlags_bijective : Function.Bijective (S.onFlags W N) := by
-~~~
+The conclusion is
+
+$$
+\forall x , d \thinspace ( \mathsf{mp} \thinspace t \thinspace t^{\prime} \thinspace \varphi \thinspace x ) = \mathsf{mp} \thinspace t \thinspace t^{\prime} \thinspace \varphi \thinspace ( d \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_mp
+    (φ) :
+    ∀ x, d (mp t t' φ x) = mp t t' φ (d x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FittingDecomposition"]
+    m2["RigidSpaces.Summand"]
+    m3["DiagramsOfComplexes"]
+    m4["PatchedLimit.Summand"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedLimit.Defs](Defs.lean) · [PatchedLimit.FittingDecomposition](FittingDecomposition.lean) · [RigidSpaces.Summand](../../RigidSpaces/Summand.lean) · [SphericalMaps.DiagramsOfComplexes](../SphericalMaps/DiagramsOfComplexes.lean) · [PatchedLimit.Summand](Summand.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaSpaces | 1 | [PatchedLimit/Defs](Defs.lean) → [IntegralLifts/WittCoefficients](../../GammaSpaces/IntegralLifts/WittCoefficients.lean) |
 | Lifts | 1 | [PatchedLimit/WeightTwistDefs](WeightTwistDefs.lean) → [Lifts/WordSequenceDefs](../../Lifts/WordSequenceDefs.lean) |
 | TraceCongruenceUntwist.lean | 1 | [PatchedLimit/WeightTwist](WeightTwist.lean) → [SphereSpectrum/TraceCongruenceUntwist](../TraceCongruenceUntwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

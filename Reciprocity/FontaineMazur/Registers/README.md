@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Reciprocity/Font
 
 [Registers/Main](Main.lean) → [FontaineMazur/WeightZeroFiniteImage](../WeightZeroFiniteImage.lean) → [DeRham/Main](../DeRham/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L191) at line 191
+## Statement of `Registers.mem_frobenii`
 
-~~~lean
-theorem uPlus_of_hasFibres (C : ℕ) (h : ∀ (F : Type) [Field F] [NumberField F] [IsGalois ℚ F] (γ : ℝ), 2 ≤ γ →
-~~~
+In this directory, [Registers.Places](Places.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L102) at line 102
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
 
-~~~lean
-theorem Ground.IsIteratedLimit.nonempty_registers [Registers G] (later : G.IsIteratedLimit G' φ) : Nonempty (Registers G') :=
-~~~
+- $( \mathsf{good} : p \notin \mathsf{bad} )$
+
+- $\lbrace g : K \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{frobenii} \thinspace \mathsf{bad} \thinspace \mathsf{law} \thinspace p \leftrightarrow 0 \lt \mathsf{law} \thinspace p \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Registers.mem_frobenii
+    (hp : p.Prime)
+    (good : p ∉ bad)
+    {g : K} :
+    g ∈ frobenii bad law p ↔ 0 < law p g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Registers.Model"]
+    m1["Places"]
+    m2["Frobenius"]
+    m3["Pairing"]
+    m4["Main"]
+    m5["Ground.Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Registers.Model](Model.lean) · [Registers.Places](Places.lean) · [Primes.Frobenius](../Primes/Frobenius.lean) · [Traces.Pairing](../Traces/Pairing.lean) · [Registers.Main](Main.lean) · [Ground.Model](../Boxes/Ground/Model.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Windows | 4 | [Registers/PointLimit](PointLimit.lean) → [Windows/LimitsAndExtensions](../Windows/LimitsAndExtensions.lean) |
 | Boxes | 3 | [Registers/Main](Main.lean) → [Ground/TamePoints](../Boxes/Ground/TamePoints.lean) |
 | Extension | 3 | [Registers/Limit](Limit.lean) → [BaseChange/Registers](../Extension/BaseChange/Registers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

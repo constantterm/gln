@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Tili
 
 [ActiveEntry/Main](Main.lean) → [Tiling/ActiveEntry](../ActiveEntry.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L202) at line 202
+## Statement of `prodObj_ne_zero`
 
-~~~lean
-theorem family_pow_ne_zero {T : Fam B Z W V X} (h0 : T ≠ 0) (n : ℕ) : T.pw n ≠ 0 := by
-~~~
+In this directory, [ActiveEntry.Object](Object.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalForm.lean](NormalForm.lean#L83) at line 83
+- $\lbrace T : \mathsf{Fam} \thinspace B \thinspace Z \thinspace W \thinspace V \thinspace X \rbrace$
 
-~~~lean
-theorem evalNew_obj {P₀ : Type} (T : Fam B Z W V X) (pl : V ⊕ D.A ⊕ D.J ⊕ D.J → P₀)
-~~~
+- $( \mathsf{h0} : T \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{prodObj} \thinspace D \thinspace \mathsf{Lb} \thinspace \mathsf{Dm} \thinspace \mathsf{Dc} \thinspace T \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prodObj_ne_zero
+    {T : Fam B Z W V X}
+    (h0 : T ≠ 0) :
+    prodObj D Lb Dm Dc T ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorNetworkSteps"]
+    m1["Object"]
+    m2["Compactness"]
+    m3["NormalForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tiling.TensorNetworkSteps](../TensorNetworkSteps.lean) · [ActiveEntry.Object](Object.lean) · [ActiveEntry.Compactness](Compactness.lean) · [ActiveEntry.NormalForm](NormalForm.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ActiveEntry.lean | 1 | [ActiveEntry/Main](Main.lean) → [Tiling/ActiveEntry](../ActiveEntry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

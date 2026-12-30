@@ -16,17 +16,52 @@ One exit from this directory is [PeriodicDensity](PeriodicDensity.lean), importe
 
 [SeparatingCoordinate/PeriodicDensity](PeriodicDensity.lean) → [ReaderField/Basic](../../../../Frames/ReaderField/Basic.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [PeriodicDensity.lean](PeriodicDensity.lean#L51) at line 51
+## Statement of `exists_smear`
 
-~~~lean
-theorem Basic.exists_periodic {p : Pattern M} {j : SitedFieldEmbedding M K} (b : (p.map j).Basic) :
-~~~
+In this directory, [SeparatingCoordinate.PeriodicDensity](PeriodicDensity.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericDistances.lean](GenericDistances.lean#L23) at line 23
+- $( p : \mathsf{Pattern} \thinspace M )$
 
-~~~lean
-theorem settles (f : Lam.frames K ⊆ S.frames) (L : Lam.Label K Hs Γ G) (u : e.Under v) (p : Pattern K) : p.DistancesTendToGeneric S.generic :=
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists N \ne 0 , ( p . \mathsf{smear} \thinspace N ) . \mathsf{Near} \thinspace \varepsilon \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_smear
+    (p : Pattern M)
+    (e : 0 < ε) :
+    ∃ N ≠ 0, (p.smear N).Near ε p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Separating<br/>Coordinate.Defs"]
+    m1["PeriodicDensity"]
+    m2["Separation.Defs"]
+    m3["RealFiniteParts"]
+    m4["Main"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SeparatingCoordinate.Defs](Defs.lean) · [SeparatingCoordinate.PeriodicDensity](PeriodicDensity.lean) · [Separation.Defs](../../../../Coordinates/Separation/Defs.lean) · [Basic.RealFiniteParts](../../Basic/RealFiniteParts.lean) · [SeparatingCoordinate.Main](Main.lean) · [ReaderField.Basic](../../../../Frames/ReaderField/Basic.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateFunctions.lean | 1 | [SeparatingCoordinate/Main](Main.lean) → [Polynomials/CoordinateFunctions](../CoordinateFunctions.lean) |
 | Frames | 1 | [SeparatingCoordinate/PeriodicDensity](PeriodicDensity.lean) → [ReaderField/Basic](../../../../Frames/ReaderField/Basic.lean) |
 | Model | 1 | [SeparatingCoordinate/GenericDistances](GenericDistances.lean) → [Model/RationalReadings](../Model/RationalReadings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

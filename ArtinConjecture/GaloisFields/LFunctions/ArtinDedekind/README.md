@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [ArtinDedekind/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `zero_re`
 
-~~~lean
-theorem ArtinGalois.LocalConstantReductions.artinDedekindReduction_holds : ArtinGalois.LocalConstantReductions.ArtinDedekindReduction := by
-~~~
+In this directory, [ArtinDedekind.Entireness](Entireness.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialCharacter.lean](TrivialCharacter.lean#L74) at line 74
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_one (hHk : ArtinGalois.LocalGlobalCompatibilityInputs.HeckeCharacterRankOneForm) :
-~~~
+- $\lbrace \sigma : \mathsf{AbsGaloisRat} \to \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace A : \mathsf{Fam} \thinspace k \rbrace$
+
+- $( \mathsf{hA} : \mathsf{OfArtin} \thinspace k \thinspace \sigma \thinspace A )$
+
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
+
+- $( \mathsf{hw} : w . \mathsf{IsReal} )$
+
+The conclusion is
+
+$$
+\forall c \in A . \mathsf{re} \thinspace w \thinspace \mathsf{hw} , c . 2 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_re
+    {n : ℕ}
+    {σ : AbsGaloisRat → GL (Fin n) ℂ}
+    {A : Fam k}
+    (hA : OfArtin k σ A)
+    (w : InfinitePlace k)
+    (hw : w.IsReal) :
+    ∀ c ∈ A.re w hw, c.2 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormPowerRigidity"]
+    m1["Entireness"]
+    m2["GammaQuotient"]
+    m3["RanksAndTraces"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinDedekind.NormPowerRigidity](NormPowerRigidity.lean) · [ArtinDedekind.Entireness](Entireness.lean) · [FunctionalFamilies.GammaQuotient](../FunctionalFamilies/GammaQuotient.lean) · [BaseChange.RanksAndTraces](../../Statements/BaseChange/RanksAndTraces.lean) · [ArtinDedekind.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ArtinDedekind/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 1 | [ArtinDedekind/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

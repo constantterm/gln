@@ -16,17 +16,48 @@ One exit from this directory is [VanishingDepth](VanishingDepth.lean), imported 
 
 [PolynomialValues/VanishingDepth](VanishingDepth.lean) → [BaseExistence/Transfer](../../../../Motives/AbelianVarieties/BaseExistence/Transfer.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VanishingDepth.lean](VanishingDepth.lean#L172) at line 172
+## Statement of `exists_within`
 
-~~~lean
-theorem of_primes (hX : Bdl X) (hK : Bdl K) (P : Finset Nat.Primes) (Δ : Nat.Primes → ℝ)
-~~~
+In this directory, [PolynomialValues.ThinProfiles](ThinProfiles.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L37) at line 37
+- $( o : \mathsf{IsOpenProfile} \thinspace \psi )$
 
-~~~lean
-theorem rk_sub_trim_le (b : Bdl X) (H : ℝ) : H * (rk X - rk (trim H X)) ≤ ht X := mul_quot_step_le_ht (isSubbundlePair_bot b) H
-~~~
+- $( p : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists \varphi , \mathsf{Within} \thinspace \varphi \thinspace \psi \land C . \mathsf{energy} \thinspace \varphi \ne \infty \land \mathsf{mass} \thinspace \psi - \eta \lt \mathsf{mass} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_within
+    (o : IsOpenProfile ψ)
+    (p : 0 < η) :
+    ∃ φ, Within φ ψ ∧ C.energy φ ≠ ∞ ∧ mass ψ - η < mass φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["ThinProfiles"]
+    m2["ExactBound"]
+    m3["LowMembers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PolynomialValues.Jets](Jets.lean) · [PolynomialValues.ThinProfiles](ThinProfiles.lean) · [PolynomialValues.ExactBound](ExactBound.lean) · [PolynomialValues.LowMembers](LowMembers.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlagCodes | 2 | [PolynomialValues/Defs](Defs.lean) → [FlagCodes/CodeOrbits](../FlagCodes/CodeOrbits.lean) |
 | FormsAsCovers | 1 | [PolynomialValues/ExactBound](ExactBound.lean) → [UnitsOnBand/RelativeRank](../../../FormsAsCovers/MainTheorem/PiecesTheorem/Base/UnitsOnBand/RelativeRank.lean) |
 | GaloisMarks | 1 | [PolynomialValues/Defs](Defs.lean) → [GaloisMarks/StripProfiles](../GaloisMarks/StripProfiles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

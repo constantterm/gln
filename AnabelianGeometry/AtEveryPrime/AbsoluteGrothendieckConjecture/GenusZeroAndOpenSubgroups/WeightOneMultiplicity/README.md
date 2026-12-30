@@ -16,17 +16,46 @@ One exit from this directory is [TwistedClasses](TwistedClasses.lean), imported 
 
 [WeightOneMultiplicity/TwistedClasses](TwistedClasses.lean) → [GenusZeroAndOpenSubgroups/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistedClasses.lean](TwistedClasses.lean#L152) at line 152
+## Statement of `link_main_atEveryPrime`
 
-~~~lean
-theorem link_main_atEveryPrime : LinkStatementAtEveryPrime p := by
-~~~
+In this directory, [WeightOneMultiplicity.TwistedClasses](TwistedClasses.lean#L152) gives the following theorem. Section variables and instances remain in scope.
 
-From [LowerBound.lean](LowerBound.lean#L83) at line 83
+Here $\mathbf{N1}$ denotes `LinkStatementAtEveryPrime`.
 
-~~~lean
-theorem weightOneMultiplicity_holds_atEveryPrime : WeightOneMultiplicityAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem link_main_atEveryPrime :
+    LinkStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerBound"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZero<br/>AndOpenSubgroups.WeightOneMultiplicity.TwistedClasses"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Genus<br/>ZeroAndOpenSubgroups.WeightOneMultiplicity.TwistedClasses"]
+    m3["CharacterTwist"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightOneMultiplicity.LowerBound](LowerBound.lean) · [WeightOneMultiplicity.TwistedClasses](TwistedClasses.lean) · [WeightOneMultiplicity.TwistedClasses](../../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/WeightOneMultiplicity/TwistedClasses.lean) · [NonzeroUniformWeights.CharacterTwist](../../ClosedSurfaceWeights/NonzeroUniformWeights/CharacterTwist.lean) · [GenusZeroAndOpenSubgroups.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [WeightOneMultiplicity/LowerBound](LowerBound.lean) → [SurfaceGroups/CappedPairingOrthogonality](../../DeterminantFactorization/SurfaceGroups/CappedPairingOrthogonality.lean) |
 | Main.lean | 1 | [WeightOneMultiplicity/TwistedClasses](TwistedClasses.lean) → [GenusZeroAndOpenSubgroups/Main](../Main.lean) |
 | ProPCurveGroup | 1 | [WeightOneMultiplicity/LowerBound](LowerBound.lean) → [Weights/EigenPairing](../../ProPCurveGroup/Weights/EigenPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

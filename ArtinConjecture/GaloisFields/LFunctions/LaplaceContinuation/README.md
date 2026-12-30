@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LaplaceContinuation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `line_zero`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.familyCountThirdClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.FamilyCountThirdClaim :=
-~~~
+In this directory, [LaplaceContinuation.TwoSidedBounds](TwoSidedBounds.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialGrowth.lean](PolynomialGrowth.lean#L57) at line 57
+- $( \sigma : \mathbb{R} )$
 
-~~~lean
-theorem asaiContinuationGrowth_holds : ArtinGalois.AutomorphicHeckeAnalysis.AsaiContinuationGrowth := by
-~~~
+- $( t : \mathsf{Fin} \thinspace 1 \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{line} \thinspace \sigma \thinspace t \thinspace 0 = ( \sigma : \mathbb{C} ) + ( t \thinspace 0 : \mathbb{C} ) \cdot I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line_zero
+    (σ : ℝ)
+    (t : Fin 1 → ℝ) :
+    line σ t 0 = (σ : ℂ) + (t 0 : ℂ) * I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaplaceHolomorphic"]
+    m1["TwoSidedBounds"]
+    m2["InductionStep"]
+    m3["StripContinuation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LaplaceContinuation.LaplaceHolomorphic](LaplaceHolomorphic.lean) · [LaplaceContinuation.TwoSidedBounds](TwoSidedBounds.lean) · [RelativeTraceFormula.InductionStep](../../TraceFormula/RelativeTraceFormula/InductionStep.lean) · [LaplaceContinuation.StripContinuation](StripContinuation.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LaplaceContinuation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

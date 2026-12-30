@@ -16,17 +16,50 @@ One exit from this directory is [Bijective](Bijective.lean), imported by [Faltin
 
 [Twist/Bijective](Bijective.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bijective.lean](Bijective.lean#L21) at line 21
+## Statement of `twistScalar_one`
 
-~~~lean
-theorem twistBijective_holds : TwistBijective := by
-~~~
+In this directory, [Twist.Scalars](Scalars.lean#L29) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationsHomogeneous.lean](RelationsHomogeneous.lean#L79) at line 79
+- $\lbrace g \thinspace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem twistedRelationsHomogeneous_holds : TwistedRelationsHomogeneous := by
-~~~
+- $( c : \mathsf{Characteristic} \thinspace g \thinspace M )$
+
+The conclusion is
+
+$$
+\mathsf{twistScalar} \thinspace M \thinspace 1 \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma twistScalar_one
+    {g M : ℕ}
+    (c : Characteristic g M) :
+    twistScalar M 1 c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Scalars"]
+    m2["Main"]
+    m3["ThetaPresentations"]
+    m4["ThetaImageField<br/>OfDefinition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Presentations.Statements](../../FaltingsThetaComparison/Presentations/Statements.lean) · [Twist.Scalars](Scalars.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean) · [SmoothThetaFamily.ThetaImageFieldOfDefinition](../../SmoothThetaFamily/ThetaImageFieldOfDefinition.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 5 | [Twist/Bijective](Bijective.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

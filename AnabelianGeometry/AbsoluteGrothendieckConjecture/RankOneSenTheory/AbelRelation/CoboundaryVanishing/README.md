@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [RankOneSenTheory
 
 [CoboundaryVanishing/Main](Main.lean) → [AbelRelation/CoboundaryVanishing](../CoboundaryVanishing.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `additiveHom_conj_eq`
 
-~~~lean
-theorem padicInt_hom_eq_zero_of_coboundary (H : Subgroup (padicInertiaSubgroup p)) (g : padicInertiaSubgroup p → ℤ_[p]) (v : ℂ_[p])
-~~~
+In this directory, [CoboundaryVanishing.LevelSubgroups](LevelSubgroups.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelSubgroups.lean](LevelSubgroups.lean#L125) at line 125
+- $\lbrace \sigma \thinspace \tau : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_level_subgroup_decomposition {γ : padicInertiaSubgroup p} (hγ : γ ∈ H) (hg : g γ = 1) {m : ℕ} {τ : padicInertiaSubgroup p}
-~~~
+- $( h \sigma : \sigma \in H )$
+
+- $( h \tau : \tau \in H )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+g \thinspace ( \sigma^{-1} \cdot \tau \cdot \sigma ) = g \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveHom_conj_eq
+    {σ τ : padicInertiaSubgroup p}
+    (hσ : σ ∈ H)
+    (hτ : τ ∈ H) :
+    g (σ⁻¹ * τ * σ) = g τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtension<br/>Automorphisms"]
+    m1["LevelSubgroups"]
+    m2["OpenSubgroups"]
+    m3["CoboundaryOnKernel"]
+    m4["Orbits"]
+    m5["Cocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisAutomorphisms.FiniteExtensionAutomorphisms](../../../PadicGaloisTowers/GaloisAutomorphisms/FiniteExtensionAutomorphisms.lean) · [CoboundaryVanishing.LevelSubgroups](LevelSubgroups.lean) · [StableExtensions.OpenSubgroups](../../../PadicGaloisTowers/StableExtensions/OpenSubgroups.lean) · [KummerCocycle.CoboundaryOnKernel](../../../SenDataFromTilt/KummerCocycle/CoboundaryOnKernel.lean) · [CoboundaryVanishing.Orbits](Orbits.lean) · [WeightZero.Cocycles](../TorsionValues/WeightZero/Cocycles.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoboundaryVanishing.lean | 1 | [CoboundaryVanishing/Main](Main.lean) → [AbelRelation/CoboundaryVanishing](../CoboundaryVanishing.lean) |
 | SenFiniteness.lean | 1 | [CoboundaryVanishing/SenFiniteness](SenFiniteness.lean) → [AbelRelation/SenFiniteness](../SenFiniteness.lean) |
 | TorsionValues | 1 | [CoboundaryVanishing/LevelSubgroups](LevelSubgroups.lean) → [WeightZero/Cocycles](../TorsionValues/WeightZero/Cocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

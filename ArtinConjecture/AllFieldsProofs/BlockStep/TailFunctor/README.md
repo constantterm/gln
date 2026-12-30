@@ -16,17 +16,48 @@ One exit from this directory is [Inclusion](Inclusion.lean), imported by [EveryF
 
 [TailFunctor/Inclusion](Inclusion.lean) → [BlockStep/CoefficientFunctor](../../../AllFields/EveryField/BlockStep/CoefficientFunctor.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inclusion.lean](Inclusion.lean#L84) at line 84
+## Statement of `Tt_Γt`
 
-~~~lean
-theorem G_ι_surj [IsDomain 𝔒] (N : ModuleCat.{0} (DiscRing₂ 𝔒)) [Module.Flat (DiscRing₂ 𝔒) N] (y : (TailFunctor 𝔒).obj N)
-~~~
+In this directory, [TailFunctor.Shift](Shift.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exactness.lean](Exactness.lean#L101) at line 101
+- $( a : \mathbb{N} )$
 
-~~~lean
-theorem G_quot [IsDomain 𝔒] (N N' : ModuleCat.{0} (DiscRing₂ 𝔒)) [Module.Flat (DiscRing₂ 𝔒) N] (f : N ⟶ N')
-~~~
+- $( n : \uparrow ( \mathsf{ConstantModule} \thinspace N_{0} ) )$
+
+The conclusion is
+
+$$
+\mathsf{ShiftTensorMap} \thinspace a \thinspace N_{0} \thinspace ( \Gamma t \thinspace N_{0} \thinspace n ) = \Gamma t \thinspace N_{0} \thinspace ( \mathsf{ShiftTensorMap} \thinspace a \thinspace N_{0} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tt_Γt
+    (a : ℕ)
+    (n : ↑(ConstantModule N₀)) :
+    ShiftTensorMap a N₀ (Γt N₀ n) = Γt N₀ (ShiftTensorMap a N₀ n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inclusion"]
+    m1["Shift"]
+    m2["CoefficientFunctor"]
+    m3["DiscreteValuationCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TailFunctor.Inclusion](Inclusion.lean) · [TailFunctor.Shift](Shift.lean) · [BlockStep.CoefficientFunctor](../../../AllFields/EveryField/BlockStep/CoefficientFunctor.lean) · [FormalDisc.DiscreteValuationCase](../../../AllFields/EveryField/BlockStep/FormalDisc/DiscreteValuationCase.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [TailFunctor/Exactness](Exactness.lean) → [BlockStep/CoefficientFunctor](../../../AllFields/EveryField/BlockStep/CoefficientFunctor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

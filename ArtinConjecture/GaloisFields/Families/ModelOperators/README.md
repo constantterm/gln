@@ -16,17 +16,46 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Line
 
 [ModelOperators/BaseChange](BaseChange.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L11) at line 11
+## Statement of `coefficientChangeMap_zero₂`
 
-~~~lean
-theorem ArtinGalois.Fam.fMOpsBC_holds : ArtinGalois.Fam.FiniteModelOperatorsBaseChange := by
-~~~
+In this directory, [ModelOperators.TwistedRepresentation](TwistedRepresentation.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [ImageRing.lean](ImageRing.lean#L66) at line 66
+Here $\mathbf{N1}$ denotes `coefficientChangeMap`.
 
-~~~lean
-theorem ArtinGalois.Fam.finiteModelOperatorsOfRing_holds : ArtinGalois.Fam.FiniteModelOperatorsOfRing := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \mathsf{W0} \thinspace f \thinspace \varphi R \thinspace h \varphi \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficientChangeMap_zero₂ :
+    coefficientChangeMap₂ W0 f φR hφ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientChange"]
+    m1["TwistedRepresentation"]
+    m2["TwistedAction"]
+    m3["Commutation"]
+    m4["Shapiro"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiniteModel.CoefficientChange](../../Statements/FiniteModel/CoefficientChange.lean) · [ModelOperators.TwistedRepresentation](TwistedRepresentation.lean) · [ModelOperators.TwistedAction](TwistedAction.lean) · [ModelOperators.Commutation](Commutation.lean) · [FiniteModel.Shapiro](../../Statements/FiniteModel/Shapiro.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 12 | [ModelOperators/BaseChange](BaseChange.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | NaturalModels | 1 | [ModelOperators/Homotopies](Homotopies.lean) → [NaturalModels/Assembly](../NaturalModels/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

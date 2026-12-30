@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ArithmeticForms/Main](Main.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `ho_lift`
 
-~~~lean
-theorem arithmetic_form_exists : ArithmeticFormExists := by
-~~~
+In this directory, [ArithmeticForms.GeneratorChange](GeneratorChange.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorChange.lean](GeneratorChange.lean#L105) at line 105
+- $( K : \mathsf{Subfield} \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem settingWithGenerator_x (S : gaussFieldSetting p CC) (hS : S.x ∈ S.FF0) (x' : CC) (hx : isAlgebraicOverSubfield S.FF0 x')
-~~~
+- $( q : \mathsf{Polynomial} \thinspace \mathsf{CC} )$
+
+- $( \mathsf{hq} : \forall n , q . \mathsf{coeff} \thinspace n \in K )$
+
+The conclusion is
+
+$$
+\exists q^{\prime} : \mathsf{Polynomial} \thinspace K , q^{\prime} . \mathsf{map} \thinspace K . \mathsf{subtype} = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ho_lift
+    (K : Subfield CC)
+    (q : Polynomial CC)
+    (hq : ∀ n, q.coeff n ∈ K) :
+    ∃ q' : Polynomial K, q'.map K.subtype = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GeneratorChange"]
+    m2["Isometry"]
+    m3["EmbeddingData"]
+    m4["GaussFieldExtensions"]
+    m5["Closure<br/>AlgebraicallyClosed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HyodoTheorem.Statement](../../GaussFields/HyodoTheorem/Statement.lean) · [ArithmeticForms.GeneratorChange](GeneratorChange.lean) · [Embeddings.Isometry](../../LeafBundles/TraceDecomposition/Embeddings/Isometry.lean) · [ArithmeticForms.EmbeddingData](EmbeddingData.lean) · [GaloisTheoryOfTower.GaussFieldExtensions](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaussFieldExtensions.lean) · [GaussFamilies.ClosureAlgebraicallyClosed](../../SenDataSplitting/GaussFamilies/ClosureAlgebraicallyClosed.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataSplitting | 2 | [ArithmeticForms/GeneratorChange](GeneratorChange.lean) → [GaussFamilies/ClosureAlgebraicallyClosed](../../SenDataSplitting/GaussFamilies/ClosureAlgebraicallyClosed.lean) |
 | TowersAndLogarithmicForms | 2 | [ArithmeticForms/GeneratorChange](GeneratorChange.lean) → [GaloisTheoryOfTower/GaussFieldExtensions](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaussFieldExtensions.lean) |
 | Main.lean | 1 | [ArithmeticForms/Main](Main.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [StageKoszulMaps/
 
 [Koszul/Main](Main.lean) → [Comparison/Main](../Comparison/Main.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `alive_rank_one_eq_univ`
 
-~~~lean
-theorem phi_all [NeZero n] [IsSt p R] {S : Set (Pl K)} {δ : Fin (n + 1) → (Af K)ˣ →* Rˣ} {χ : (Af K)ˣ →* Rˣ}
-~~~
+In this directory, [Koszul.Maps](Maps.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionFormula.lean](ReductionFormula.lean#L54) at line 54
+- $( A : \mathsf{Set} \thinspace ( \mathsf{Pos} \thinspace K ) )$
 
-~~~lean
-theorem kos_of [NeZero n] {S : Set (Pl K)} {δ : Fin (n + 1) → (Af K)ˣ →* Rˣ} {χ : (Af K)ˣ →* Rˣ}
-~~~
+- $( s : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace K \thinspace 1 ) )$
+
+Here $\mathbf{N1}$ denotes `SubspaceFlagVertex`.
+
+The conclusion is
+
+$$
+X . \mathsf{alive} \thinspace A \thinspace s = \mathsf{Set} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alive_rank_one_eq_univ
+    (A : Set (Pos K))
+    (s : List (SubspaceFlagVertex K 1)) :
+    X.alive A s = Set.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusRepresentation"]
+    m1["Maps"]
+    m2["PrincipalSeriesProduct"]
+    m3["Twist"]
+    m4["Naturality"]
+    m5["Relation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Koszul.TorusRepresentation](TorusRepresentation.lean) · [Koszul.Maps](Maps.lean) · [OpenFace.PrincipalSeriesProduct](../../../../AllFields/EveryField/PatchedComplexes/OpenFace/PrincipalSeriesProduct.lean) · [OpenFace.Twist](../../../../AllFields/EveryField/PatchedComplexes/OpenFace/Twist.lean) · [Koszul.Naturality](Naturality.lean) · [Koszul.Relation](Relation.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Comparison | 2 | [Koszul/Main](Main.lean) → [Comparison/Main](../Comparison/Main.lean) |
 | Reduction | 1 | [Koszul/Relation](Relation.lean) → [Reduction/EndOperators](../Reduction/EndOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

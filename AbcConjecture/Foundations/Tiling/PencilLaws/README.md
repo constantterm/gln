@@ -16,17 +16,47 @@ One exit from this directory is [StageLaws](StageLaws.lean), imported by [Tiling
 
 [PencilLaws/StageLaws](StageLaws.lean) → [TilePencil/IndicatorSums](../TilePencil/IndicatorSums.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StageLaws.lean](StageLaws.lean#L207) at line 207
+## Statement of `chi_and`
 
-~~~lean
-theorem ex_pair_up (t u : End A) (c c' : ℝ) :
-~~~
+In this directory, [PencilLaws.LocalKernels](LocalKernels.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnLaw.lean](ColumnLaw.lean#L140) at line 140
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-theorem ex_link_col (s : ℝ) (t : End B) (a : ι → End A) (a' : ι' → End A) (q : ι → ι' → ℚ)
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( p \land q ) = \mathsf{chi} \thinspace p \cdot \mathsf{chi} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_and
+    (p q : Prop) :
+    chi (p ∧ q) = chi p * chi q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedTensorLaws"]
+    m1["LocalKernels"]
+    m2["LocalImages"]
+    m3["ListTensors"]
+    m4["Pencil"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Tiling.WeightedTensorLaws](../WeightedTensorLaws.lean) · [PencilLaws.LocalKernels](LocalKernels.lean) · [PencilLaws.LocalImages](LocalImages.lean) · [PencilLaws.ListTensors](ListTensors.lean) · [Tiling.Pencil](../Pencil.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hull.lean | 1 | [PencilLaws/ColumnLaw](ColumnLaw.lean) → [Tiling/Hull](../Hull.lean) |
 | Pencil.lean | 1 | [PencilLaws/LimitRankFunction](LimitRankFunction.lean) → [Tiling/Pencil](../Pencil.lean) |
 | PencilProducts | 1 | [PencilLaws/LimitRankFunction](LimitRankFunction.lean) → [PencilProducts/LinkProducts](../PencilProducts/LinkProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

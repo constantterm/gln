@@ -16,17 +16,47 @@ One exit from this directory is [Clifford](Clifford.lean), imported by [FiniteCo
 
 [Packets/Clifford](Clifford.lean) → [Assembly/CentralScalars](../../../FiniteCovers/Assembly/CentralScalars.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Clifford.lean](Clifford.lean#L106) at line 106
+## Statement of `mem_conj`
 
-~~~lean
-theorem mem_of_cosets [N.FiniteIndex] {H} {V : Submodule ℂ (G → ℂ)} (le : N ≤ H) (c : IsChar N f) (m : x ∈ translates H f) (cls : x ∈ classes ℂ H)
-~~~
+In this directory, [Packets.Clifford](Clifford.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( g \thinspace \sigma : G )$
 
-~~~lean
-class HasPackets : Prop where
-~~~
+The conclusion is
+
+$$
+\sigma \in N \leftrightarrow g^{-1} \cdot \sigma \cdot g \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conj
+    (g σ : G) :
+    σ ∈ N ↔ g⁻¹ * σ * g ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Clifford"]
+    m2["Irreducible"]
+    m3["CentralScalars"]
+    m4["ClassFunctionRank"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Systems.Characters](../Systems/Characters.lean) · [Packets.Clifford](Clifford.lean) · [Packets.Irreducible](Irreducible.lean) · [Assembly.CentralScalars](../../../FiniteCovers/Assembly/CentralScalars.lean) · [Spin.ClassFunctionRank](../../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [Packets/Frobenius](Frobenius.lean) → [LocalParameters/MapsToGaloisGroup](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/MapsToGaloisGroup.lean) |
 | Motives | 2 | [Packets/Defs](Defs.lean) → [Model/BaseHypothesis](../../../../Motives/AbelianVarieties/Model/BaseHypothesis.lean) |
 | SteinbergForms | 2 | [Packets/Torus](Torus.lean) → [Patching/OpenSubgroups](../../../SteinbergForms/TrueCovers/Patching/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

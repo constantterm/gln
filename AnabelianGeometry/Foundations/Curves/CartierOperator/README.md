@@ -16,17 +16,47 @@ One exit from this directory is [ComponentRegularity](ComponentRegularity.lean),
 
 [CartierOperator/ComponentRegularity](ComponentRegularity.lean) → [KummerHurwitz/PositiveCharacteristic](../KummerHurwitz/PositiveCharacteristic.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentRegularity.lean](ComponentRegularity.lean#L17) at line 17
+## Statement of `twistedIteratePoly_coeff_of_lt`
 
-~~~lean
-theorem component_regular_iff_order_bound : ComponentRegularIffOrderBound := by
-~~~
+In this directory, [CartierOperator.JacobsonFormula](JacobsonFormula.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelAndOrders.lean](KernelAndOrders.lean#L74) at line 74
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exactFormHasDivisor_holds : ExactFormHasDivisor := by
-~~~
+Here $\mathbf{N1}$ denotes `TwistedIteratePoly`.
+
+The conclusion is
+
+$$
+\forall k , n \lt k \to ( \mathbf{N1} \thinspace D \thinspace u \thinspace n ) . \mathsf{coeff} \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistedIteratePoly_coeff_of_lt
+    (n : ℕ) :
+    ∀ k, n < k → (TwistedIteratePoly D u n).coeff k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientDerivation"]
+    m1["JacobsonFormula"]
+    m2["IteratedDerivation"]
+    m3["JacobsonLogarithmic<br/>Derivative"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CartierOperator.CoefficientDerivation](CoefficientDerivation.lean) · [CartierOperator.JacobsonFormula](JacobsonFormula.lean) · [CartierOperator.IteratedDerivation](IteratedDerivation.lean) · [CartierCompatibility.JacobsonLogarithmicDerivative](../CartierCompatibility/JacobsonLogarithmicDerivative.lean)
 
 ## Files here
 
@@ -102,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CartierCompatibility | 3 | [CartierOperator/TopCoefficient](TopCoefficient.lean) → [CartierCompatibility/RationalForms](../CartierCompatibility/RationalForms.lean) |
 | CartierOnProduct | 3 | [CartierOperator/Main](Main.lean) → [CartierOnProduct/PowerExpansion](../CartierOnProduct/PowerExpansion.lean) |
 | DiagonalDescent | 3 | [CartierOperator/AlgebraicProperties](AlgebraicProperties.lean) → [DiagonalDescent/CoordinateUniformizer](../DiagonalDescent/CoordinateUniformizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [NeronGroupLawOnOpen](NeronGroupLawOnOpen.lean),
 
 [BirationalGroupLaws/NeronGroupLawOnOpen](NeronGroupLawOnOpen.lean) → [NeronModels/GroupModelHenselian](../NeronModels/GroupModelHenselian.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NeronGroupLawOnOpen.lean](NeronGroupLawOnOpen.lean#L1205) at line 1205
+## Statement of `denseIn_iff_dense_preimage_val`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [BirationalGroupLaws.NeronGroupLawOnOpen](NeronGroupLawOnOpen.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeronGroupLawOfDenseFibres.lean](NeronGroupLawOfDenseFibres.lean#L1765) at line 1765
+- $( S \thinspace F : \mathsf{Set} \thinspace P )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+\mathsf{DenseIn} \thinspace S \thinspace F \leftrightarrow \mathsf{Dense} \thinspace ( ( \mathsf{Subtype} . \mathsf{val} : F \to P ) \thinspace^{-1\prime} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem denseIn_iff_dense_preimage_val
+    (S F : Set P) :
+    DenseIn S F ↔ Dense ((Subtype.val : F → P) ⁻¹' S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeronFibrewiseDenseOpen"]
+    m1["NeronGroupLawOnOpen"]
+    m2["NeronGeneralization<br/>InProduct"]
+    m3["NeronGroupLaw<br/>OfDenseFibres"]
+    m4["GroupModelHenselian"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BirationalGroupLaws.NeronFibrewiseDenseOpen](NeronFibrewiseDenseOpen.lean) · [BirationalGroupLaws.NeronGroupLawOnOpen](NeronGroupLawOnOpen.lean) · [BirationalGroupLaws.NeronGeneralizationInProduct](NeronGeneralizationInProduct.lean) · [BirationalGroupLaws.NeronGroupLawOfDenseFibres](NeronGroupLawOfDenseFibres.lean) · [NeronModels.GroupModelHenselian](../NeronModels/GroupModelHenselian.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NeronModels | 1 | [BirationalGroupLaws/NeronGroupLawOnOpen](NeronGroupLawOnOpen.lean) → [NeronModels/GroupModelHenselian](../NeronModels/GroupModelHenselian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

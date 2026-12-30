@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Hei
 
 [SpectralCurve/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `light_mono`
 
-~~~lean
-theorem Equation.exists_integral {q : κ[X]} {A G : Matrix ι ι K[X]} {n : ℕ} (h : Equation q A G n) (hG : G.det ≠ 0)
-~~~
+In this directory, [SpectralCurve.DerivativeCount](DerivativeCount.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueRelation.lean](EigenvalueRelation.lean#L76) at line 76
+- $\lbrace k \thinspace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_relation (h : ¬LinearIndependent (MvPolynomial (Fin n) κ) fun γ : Fin n → ℕ => tensor fun i => G * ψ ^ γ i) :
-~~~
+- $( h : k \le N )$
+
+The conclusion is
+
+$$
+\mathsf{light} \thinspace P \thinspace m \thinspace T \thinspace k \le \mathsf{light} \thinspace P \thinspace m \thinspace T \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem light_mono
+    {k N : ℕ}
+    (h : k ≤ N) :
+    light P m T k ≤ light P m T N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeCount"]
+    m1["EigenvalueRelation"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SpectralCurve.DerivativeCount](DerivativeCount.lean) · [SpectralCurve.EigenvalueRelation](EigenvalueRelation.lean) · [SpectralCurve.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Heights | 1 | [SpectralCurve/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [WittVectors](WittVectors.lean), imported by [Le
 
 [Algebra/WittVectors](WittVectors.lean) → [Lefschetz/RootOfOperator](../Lefschetz/RootOfOperator.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WittVectors.lean](WittVectors.lean#L5) at line 5
+## Statement of `exists_polyHom`
 
-~~~lean
-instance witt_complete : IsAdicComplete (IsLocalRing.maximalIdeal (WittVector p κ)) (WittVector p κ) := by
-~~~
+In this directory, [Algebra.WreathIdentities](WreathIdentities.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WreathIdentities.lean](WreathIdentities.lean#L64) at line 64
+- $( \mathsf{ht} : \forall i : \mathbb{N} , \mathsf{Commute} \thinspace t \thinspace ( g^{i} \cdot t \cdot ( g^{i} )^{-1} ) )$
 
-~~~lean
-theorem exists_cycHom {m : ℕ} (hg : g ^ m = 1) : ∃ s : Multiplicative (ZMod m) →* H, s (.ofAdd 1) = g := by
-~~~
+The conclusion is
+
+$$
+\exists e : \mathsf{AddChar} \thinspace \mathbb{Z} [ X ] \thinspace H , e \thinspace 1 = t \land \forall f , g \cdot e \thinspace f = e \thinspace ( X \cdot f ) \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polyHom
+    (ht : ∀ i : ℕ, Commute t (g ^ i * t * (g ^ i)⁻¹)) :
+    ∃ e : AddChar ℤ[X] H, e 1 = t ∧ ∀ f, g * e f = e (X * f) * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WreathIdentities"]
+    m1["RootOfOperator"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Algebra.WreathIdentities](WreathIdentities.lean) · [Lefschetz.RootOfOperator](../Lefschetz/RootOfOperator.lean) · [Lefschetz.Main](../Lefschetz/Main.lean)
 
 ## Files here
 
@@ -44,5 +70,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lefschetz | 3 | [Algebra/WittVectors](WittVectors.lean) → [Lefschetz/RootOfOperator](../Lefschetz/RootOfOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

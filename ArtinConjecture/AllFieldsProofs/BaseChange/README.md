@@ -16,17 +16,45 @@ One exit from this directory is [NormalCore/KernelProduct](NormalCore/KernelProd
 
 [NormalCore/KernelProduct](NormalCore/KernelProduct.lean) → [Ladder/ProPGroup](../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NormalCore/KernelProduct.lean](NormalCore/KernelProduct.lean#L107) at line 107
+## Statement of `proj_one_iff`
 
-~~~lean
-theorem exists_mul_of_mem (S T T' : F.Lev) (h : ∀ w ∈ T, w ∈ T' → w ∈ S) {g : 𝔾 p} (hg : g ∈ pKer S) :
-~~~
+In this subtree, [FirstOrderTraces.Character](FirstOrderTraces/Character.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPGroups/Main.lean](ProPGroups/Main.lean#L231) at line 231
+- $( a : \mathsf{Cone} \thinspace n \thinspace ( 0 : \Omega ) )$
 
-~~~lean
-theorem eq_one (hp : (p : A) ∈ maximalIdeal A) (x : F.G →* B) (hc : IsCont A x)
-~~~
+The conclusion is
+
+$$
+\mathsf{Proj} \thinspace a \leftrightarrow \mathsf{rho} \thinspace a = 0 \land \mathsf{nn} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_one_iff
+    (a : Cone n (0 : Ω)) :
+    Proj a ↔ rho a = 0 ∧ nn a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relations"]
+    m1["Character"]
+    m2["TraceLaw"]
+    m3["Lift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FirstOrderTraces.Relations](FirstOrderTraces/Relations.lean) · [FirstOrderTraces.Character](FirstOrderTraces/Character.lean) · [FirstOrderTraces.TraceLaw](FirstOrderTraces/TraceLaw.lean) · [Ladder.Lift](../../AllFields/EisensteinDivisor/Ladder/Lift.lean)
 
 ## Subdirectories
 
@@ -104,5 +132,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 80 | [NormalCore/KernelProduct](NormalCore/KernelProduct.lean) → [Ladder/ProPGroup](../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

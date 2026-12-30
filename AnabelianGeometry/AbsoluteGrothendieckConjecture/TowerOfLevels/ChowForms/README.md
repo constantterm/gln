@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ChowForms/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gaussField_theta_mem₂`
 
-~~~lean
-theorem limitPointProperties_of_ancestorLimitsBaseLevel₆ (hI : In p) (hDec : WeightZeroOneDecomposition p) (hNL : LevelMatricesCocycle p) (hB0 : AncestorLimitsBaseLevel p) : LimitPointProperties p := by
-~~~
+In this directory, [ChowForms.LinearFactors](LinearFactors.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitForm.lean](LimitForm.lean#L39) at line 39
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem theta_linearIndependent_io {g : ℕ} (G : GaussField₂ p g) (c : Fin g → ℂ_[p]) (h : ∑ j, G.θ j * G.io (c j) = 0) : c = 0 := by
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( b : \mathsf{Fin} \thinspace g )$
+
+The conclusion is
+
+$$
+G . \theta \thinspace b \in G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussField_theta_mem₂
+    {g : ℕ}
+    (G : GaussField₂ p g)
+    (b : Fin g) :
+    G.θ b ∈ G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximantExponents"]
+    m1["LinearFactors"]
+    m2["ClosedSubfields"]
+    m3["SupportPointsAlgebraic"]
+    m4["ClassStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChowForms.ApproximantExponents](ApproximantExponents.lean) · [ChowForms.LinearFactors](LinearFactors.lean) · [LogDerivative.ClosedSubfields](../../GaussFields/HyodoTheorem/LogDerivative/ClosedSubfields.lean) · [ChowForms.SupportPointsAlgebraic](SupportPointsAlgebraic.lean) · [EtaComparison.ClassStabiliser](../EtaComparison/ClassStabiliser.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaComparison | 1 | [ChowForms/LinearFactors](LinearFactors.lean) → [EtaComparison/ClassStabiliser](../EtaComparison/ClassStabiliser.lean) |
 | Main02.lean | 1 | [ChowForms/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | TowerPoints | 1 | [ChowForms/GaussFieldIndependence](GaussFieldIndependence.lean) → [TowerPoints/Specialisations](../TowerPoints/Specialisations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

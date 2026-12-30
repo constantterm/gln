@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Modu
 
 [Multiplicity/Statements](Statements.lean) → [AxSchanuel/Statement](../../../ZilberPink/Modular/AxSchanuel/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `red_eq_zero_iff`
 
-~~~lean
-def BracketMatrix {R : Type*} [CommRing R] (a c : R) : Matrix (Fin 3) (Fin 3) R :=
-~~~
+In this directory, [Multiplicity.Local](Local.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicityEstimate.lean](MultiplicityEstimate.lean#L12) at line 12
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem multiplicity_estimate : IsogenyEstimate.M.M5 :=
-~~~
+- $( \mathsf{hx} : 0 \le v \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace v \thinspace x = 0 \leftrightarrow 1 \le v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero_iff
+    {x : K}
+    (hx : 0 ≤ v x) :
+    red v x = 0 ↔ 1 ≤ v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Local"]
+    m2["Global"]
+    m3["Algebra"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Multiplicity.Statements](Statements.lean) · [Multiplicity.Local](Local.lean) · [Multiplicity.Global](Global.lean) · [AxSchanuel.Algebra](../../../ZilberPink/Modular/AxSchanuel/Algebra.lean) · [AxSchanuel.Statement](../../../ZilberPink/Modular/AxSchanuel/Statement.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZilberPink | 3 | [Multiplicity/Statements](Statements.lean) → [AxSchanuel/Statement](../../../ZilberPink/Modular/AxSchanuel/Statement.lean) |
 | Lifting | 1 | [Multiplicity/Global](Global.lean) → [Lifting/FunctionFieldValuation](../Lifting/FunctionFieldValuation.lean) |
 | MainTheorems | 1 | [Multiplicity/MultiplicityEstimate](MultiplicityEstimate.lean) → [MainTheorems/CyclicSubgroupBoundOfDiscriminant](../MainTheorems/CyclicSubgroupBoundOfDiscriminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

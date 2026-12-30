@@ -16,17 +16,48 @@ One exit from this directory is [SeparatingForms](SeparatingForms.lean), importe
 
 [Toric/SeparatingForms](SeparatingForms.lean) → [LimitComparison/Charts](../../LimitComparison/Charts.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SeparatingForms.lean](SeparatingForms.lean#L57) at line 57
+## Statement of `exists_cells`
 
-~~~lean
-theorem _root_.SteinbergForms.Canonical.Sequence.Limit.exists_corner {𝒯 : ∀ i, (𝒴.Y i).Toric G} (pc : 0 < c) (cS : S.Countable) (le : L.sites ⊆ S)
-~~~
+In this directory, [Toric.ExponentCells](ExponentCells.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerInjectivity.lean](CornerInjectivity.lean#L113) at line 113
+- $( p : 0 \lt \mu )$
 
-~~~lean
-theorem Inverts.into (H : Inverts Y w σ) (p : 0 ≤ w) (int : Y.gauss.Integral (std n w) σ) (o : Off Y.sites σ) (z : D + std n w = E) :
-~~~
+- $( d : 0 \le \mathsf{Divisor} . \mathsf{deg} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists s , ( \forall f \in s , \mathsf{Cell} \thinspace D \thinspace \mu \thinspace f ) \land Y . \mathsf{frame} \thinspace D \le \mathsf{parts} \thinspace Y \thinspace D \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cells
+    (p : 0 < μ)
+    (d : 0 ≤ Divisor.deg D) :
+    ∃ s, (∀ f ∈ s, Cell D μ f) ∧ Y.frame D ≤ parts Y D s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussVertex"]
+    m1["ExponentCells"]
+    m2["GradedGenerators"]
+    m3["CornerInvertibility"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Forms.GaussVertex](../../../FilledFibre/Forms/GaussVertex.lean) · [Toric.ExponentCells](ExponentCells.lean) · [Forms.GradedGenerators](../../../FilledFibre/Forms/GradedGenerators.lean) · [Toric.CornerInvertibility](CornerInvertibility.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Forms | 1 | [Toric/CornerInjectivity](CornerInjectivity.lean) → [Forms/ChartHypotheses](../../Forms/ChartHypotheses.lean) |
 | Graph | 1 | [Toric/SeparatingForms](SeparatingForms.lean) → [Graph/GaussPositions](../Graph/GaussPositions.lean) |
 | Purity | 1 | [Toric/SeparatingForms](SeparatingForms.lean) → [Translates/LimitTranslations](../../Purity/Translates/LimitTranslations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

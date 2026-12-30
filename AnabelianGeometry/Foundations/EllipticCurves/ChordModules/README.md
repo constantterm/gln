@@ -16,17 +16,54 @@ One exit from this directory is [TopologicalNakayama](TopologicalNakayama.lean),
 
 [ChordModules/TopologicalNakayama](TopologicalNakayama.lean) → [LegendreLift/LiftExistence](../LegendreLift/LiftExistence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopologicalNakayama.lean](TopologicalNakayama.lean#L99) at line 99
+## Statement of `mem_rationalSeriesSubring_iff`
 
-~~~lean
-theorem span_one_add_matrix_eq_span {n : ℕ} (e : Fin n → K) (M : Matrix (Fin n) (Fin n) K)
-~~~
+In this directory, [ChordModules.RationalInverse](RationalInverse.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( S : \mathsf{Sv} \thinspace P \thinspace r )$
 
-~~~lean
-theorem O1_of (hL0 : L0) (hL1 : L1) (hL2 : L2) (hL3 : L3) : O1 :=
-~~~
+- $\lbrace s : S . K \rbrace$
+
+Here $\mathbf{N1}$ denotes `RationalSeriesSubring`.
+
+The conclusion is
+
+$$
+s \in \mathbf{N1} \thinspace S \leftrightarrow \forall j \thinspace n , S . C . \mathsf{co} \thinspace s \thinspace j \thinspace n \in k . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_rationalSeriesSubring_iff
+    (S : Sv P r)
+    {s : S.K} :
+    s ∈ RationalSeriesSubring S ↔ ∀ j n, S.C.co s j n ∈ k.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormBounds"]
+    m1["RationalInverse"]
+    m2["SubringSeries"]
+    m3["ConstantCoefficients"]
+    m4["InverseCoefficients"]
+    m5["ConstantTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChordModules.NormBounds](NormBounds.lean) · [ChordModules.RationalInverse](RationalInverse.lean) · [ChordModules.SubringSeries](SubringSeries.lean) · [ChordModules.ConstantCoefficients](ConstantCoefficients.lean) · [GenericTranslation.InverseCoefficients](../GenericTranslation/InverseCoefficients.lean) · [GenericTranslation.ConstantTerms](../GenericTranslation/ConstantTerms.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TranslationPoints | 3 | [ChordModules/LaurentUnitCriterion](LaurentUnitCriterion.lean) → [TranslationPoints/Part01](../TranslationPoints/Part01.lean) |
 | Assembly | 1 | [ChordModules/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | Curves | 1 | [ChordModules/TopologicalNakayama](TopologicalNakayama.lean) → [DiscDivisorClasses/Comparison](../../Curves/DiscDivisorClasses/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

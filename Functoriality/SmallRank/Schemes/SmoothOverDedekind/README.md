@@ -16,17 +16,55 @@ One exit from this directory is [SmoothnessSpreading](SmoothnessSpreading.lean),
 
 [SmoothOverDedekind/SmoothnessSpreading](SmoothnessSpreading.lean) → [HeckeMaps/IsogenyOnPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothnessSpreading.lean](SmoothnessSpreading.lean#L1041) at line 1041
+## Statement of `idx_pos`
 
-~~~lean
-theorem MiddleDegreeVanishing.SG.level_finiteness_holds : MiddleDegreeVanishing.SG.LevFin := fun _ _ _ _ i i' _ => DerivedPatching.TorsionFiniteIndex.finiteIndex i i'
-~~~
+In this directory, [SmoothOverDedekind.SmoothnessSpreading](SmoothnessSpreading.lean#L844) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularStalks.lean](RegularStalks.lean#L1457) at line 1457
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem homSpread_holds₂ : HomSpread := by
-~~~
+- $( \mathsf{hM} : 0 \lt M )$
+
+- $( j : \mathsf{Lev} \thinspace D )$
+
+The conclusion is
+
+$$
+0 \lt M \cdot M \cdot ( j . n \cdot j . m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx_pos
+    {M : ℕ}
+    (hM : 0 < M)
+    (j : Lev D) :
+    0 < M * M * (j.n * j.m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HasseInvariant"]
+    m1["SmoothnessSpreading"]
+    m2["UniformisedVarieties"]
+    m3["Defs02"]
+    m4["FiniteBirational<br/>Isomorphism"]
+    m5["RegularStalks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryShimuraVariety.HasseInvariant](../../Statements/UnitaryShimuraVariety/HasseInvariant.lean) · [SmoothOverDedekind.SmoothnessSpreading](SmoothnessSpreading.lean) · [BailyBorel.UniformisedVarieties](../../ModuliSpaces/BailyBorel/UniformisedVarieties.lean) · [PELModuli.Defs02](../../ModuliSpaces/PELModuli/Defs02.lean) · [SmoothOverDedekind.FiniteBirationalIsomorphism](FiniteBirationalIsomorphism.lean) · [SmoothOverDedekind.RegularStalks](RegularStalks.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 16 | [SmoothOverDedekind/FiniteBirationalIsomorphism](FiniteBirationalIsomorphism.lean) → [IntegralModels/TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) |
 | Adeles | 2 | [SmoothOverDedekind/FiniteBirationalIsomorphism](FiniteBirationalIsomorphism.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
 | Reciprocity | 2 | [SmoothOverDedekind/SmoothnessSpreading](SmoothnessSpreading.lean) → [HeckeMaps/IsogenyOnPoints](../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/IsogenyOnPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

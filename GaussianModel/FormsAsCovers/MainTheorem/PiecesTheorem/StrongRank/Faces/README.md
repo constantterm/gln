@@ -16,17 +16,45 @@ One exit from this directory is [LiftValues](LiftValues.lean), imported by [Main
 
 [Faces/LiftValues](LiftValues.lean) → [MainTheorem/LiftEstimates](../../../MainTheorem/LiftEstimates.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LiftValues.lean](LiftValues.lean#L21) at line 21
+## Statement of `whole_of`
 
-~~~lean
-theorem eventually_hasDensityValues (A : C.FilterPositions) (N₀ : ℕ) : ∀ᶠ N : ℕ in atTop, ∃ (M : ℕ) (E : ℝ), 0 < E ∧ ∀ a, ∀ w₀ ∈ Set.Ioc (0 : ℚ≥0) 1, ∀ K ≥ (0 : ℝ),
-~~~
+In this directory, [Faces.Bracket](Bracket.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TermView.lean](TermView.lean#L14) at line 14
+- $( i )$
 
-~~~lean
-theorem eventually_hasAim : ∀ᶠ H : (Summit.convex C.Top).Convex in Fibres.polars C.Top, (∃ δ > (0 : ℝ), δ • Grand.Limit.majorant ≤ H.1) →
-~~~
+The conclusion is
+
+$$
+\exists u \thinspace v : \mathbb{N} , \omega . u \thinspace i + \omega . p \thinspace i = u \land \omega . u \thinspace i = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whole_of
+    (i) :
+    ∃ u v : ℕ, ω.u i + ω.p i = u ∧ ω.u i = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxLabels"]
+    m1["Bracket"]
+    m2["StrongTestOfKernel"]
+    m3["RoundFaceValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Faces.BoxLabels](BoxLabels.lean) · [Faces.Bracket](Bracket.lean) · [SingleCell.StrongTestOfKernel](../../Comparison/SingleCell/StrongTestOfKernel.lean) · [FaceValues.RoundFaceValue](../../Comparison/FaceValues/RoundFaceValue.lean)
 
 ## Files here
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Faces/LiftValues](LiftValues.lean) → [MainTheorem/LiftEstimates](../../../MainTheorem/LiftEstimates.lean) |
 | Comparison | 1 | [Faces/Bracket](Bracket.lean) → [FaceValues/RoundFaceValue](../../Comparison/FaceValues/RoundFaceValue.lean) |
 | Lift | 1 | [Faces/ThreeRows](ThreeRows.lean) → [LiftData/StepsAndTwists](../../Lift/LiftData/StepsAndTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

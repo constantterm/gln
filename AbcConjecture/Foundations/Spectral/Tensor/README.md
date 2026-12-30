@@ -16,17 +16,45 @@ One exit from this directory is [DirectSum](DirectSum.lean), imported by [Founda
 
 [Tensor/DirectSum](DirectSum.lean) → [Spectral/Tensor](../Tensor.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSum.lean](DirectSum.lean#L57) at line 57
+## Statement of `integral_iff_mem_bot`
 
-~~~lean
-theorem tableImage_directSum [∀ i v, Fintype (W i v)] (A : ∀ v, X v → (Σ i, W i v) → ℚ) (T : ∀ i, (∀ v, W i v) → ℚ) :
-~~~
+In this directory, [Tensor.SubringRestriction](SubringRestriction.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubringRestriction.lean](SubringRestriction.lean#L135) at line 135
+- $\lbrace T : ( \forall v , X \thinspace v ) \to \mathbb{Q} \rbrace$
 
-~~~lean
-theorem subringRestriction_localSum {A : Type} [Fintype A] (u : V) (a : X u → A → ℚ) (ha : ∀ x t, a x t ∈ R) (G : A → (∀ v, X v) → ℚ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Integral} \thinspace T \leftrightarrow \forall x , T \thinspace x \in ( \bot : \mathsf{Subring} \thinspace \mathbb{Q} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integral_iff_mem_bot
+    {T : (∀ v, X v) → ℚ} :
+    Integral T ↔ ∀ x, T x ∈ (⊥ : Subring ℚ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["SubringRestriction"]
+    m2["Tensor"]
+    m3["WireCoding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tensor.DirectSum](DirectSum.lean) · [Tensor.SubringRestriction](SubringRestriction.lean) · [Spectral.Tensor](../Tensor.lean) · [Gauge.WireCoding](../Gauge/WireCoding.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tensor.lean | 3 | [Tensor/DirectSum](DirectSum.lean) → [Spectral/Tensor](../Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

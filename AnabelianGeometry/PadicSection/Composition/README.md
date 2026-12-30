@@ -16,17 +16,42 @@ One exit from this directory is [FixedPlaces](FixedPlaces.lean), imported by [An
 
 [Composition/FixedPlaces](FixedPlaces.lean) → [PadicSection/Composition](../Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FixedPlaces.lean](FixedPlaces.lean#L68) at line 68
+## Statement of `exists_fixedField`
 
-~~~lean
-theorem existsUnique_fixed_place
-~~~
+In this directory, [Composition.FixedPlaces](FixedPlaces.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Index.lean](Index.lean#L78) at line 78
+The conclusion is
 
-~~~lean
-theorem neighbourhoodsPrimeTo_of_covers (hS : X.IsSection S)
-~~~
+$$
+\exists S : X . \mathsf{Cover} , \forall \sigma : X . \mathsf{Galois} , \sigma \in S . \mathsf{fixingSubgroup} \leftrightarrow \exists \gamma , \forall f : X . \mathsf{universalCover} , \sigma \thinspace f = s \thinspace \gamma \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixedField :
+    ∃ S : X.Cover, ∀ σ : X.Galois, σ ∈ S.fixingSubgroup ↔ ∃ γ, ∀ f : X.universalCover, σ f = s γ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["FixedPlaces"]
+    m2["Composition"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Basic.Places](../Basic/Places.lean) · [Composition.FixedPlaces](FixedPlaces.lean) · [PadicSection.Composition](../Composition.lean) · [PadicSection.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Composition.lean | 2 | [Composition/FixedPlaces](FixedPlaces.lean) → [PadicSection/Composition](../Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

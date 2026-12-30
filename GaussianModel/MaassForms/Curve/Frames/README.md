@@ -16,17 +16,48 @@ One exit from this directory is [FreeAction](FreeAction.lean), imported by [Maas
 
 [Frames/FreeAction](FreeAction.lean) → [Curve/Frames](../Frames.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeAction.lean](FreeAction.lean#L95) at line 95
+## Statement of `exists_separate`
 
-~~~lean
-theorem eventually_free (C : Curve k G P) (f : ∀ w (R : Set Site), R.Countable → ∃ T ∈ C.frames, T.width = w ∧ Disjoint T.sites R)
-~~~
+In this directory, [Frames.FreeAction](FreeAction.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovingZeros.lean](MovingZeros.lean#L113) at line 113
+- $\lbrace x \thinspace y : P \rbrace$
 
-~~~lean
-theorem excess_inf_sup_diagonal_le (C : Curve k G P) {s : Set (Divisor G P)} (u : ∀ t : ℝ, ∀ ρ > 0, ∀ᶠ α in thin G, ∀ E ∈ s, Lowers α ρ (t • E))
-~~~
+- $( h : x \ne y )$
+
+The conclusion is
+
+$$
+\exists E : \mathsf{Divisor} \thinspace G \thinspace P , 0 \lt E \thinspace x \land \neg 0 \lt E \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_separate
+    {x y : P}
+    (h : x ≠ y) :
+    ∃ E : Divisor G P, 0 < E x ∧ ¬0 < E y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingZeros"]
+    m1["FreeAction"]
+    m2["Frames"]
+    m3["GenericPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Frames.MovingZeros](MovingZeros.lean) · [Frames.FreeAction](FreeAction.lean) · [Curve.Frames](../Frames.lean) · [GroundField.GenericPoints](../GroundField/GenericPoints.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Congruence | 1 | [Frames/MovingZeros](MovingZeros.lean) → [Functions/RatioPoles](../../Congruence/Functions/RatioPoles.lean) |
 | Frames.lean | 1 | [Frames/FreeAction](FreeAction.lean) → [Curve/Frames](../Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

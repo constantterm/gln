@@ -16,17 +16,49 @@ One exit from this directory is [MostPrimesBound](MostPrimesBound.lean), importe
 
 [Comparison/MostPrimesBound](MostPrimesBound.lean) → [Weights/Main](../Weights/Main.lean) → … 5 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [MostPrimesBound.lean](MostPrimesBound.lean#L145) at line 145
+## Statement of `fixingSubgroup_image`
 
-~~~lean
-theorem firstWeightTheoremNumberField_of_prime (ℓ p₀ : ℕ) [Fact ℓ.Prime] : Weights.Statement.MostPrimesBoundEveryPrimeNumberField ℓ p₀ := by
-~~~
+In this directory, [Comparison.MostPrimesBound](MostPrimesBound.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chebotarev.lean](Chebotarev.lean#L6) at line 6
+- $( \mathsf{he} : \forall x , ( e \thinspace x : \mathsf{Qbar} ) = \mathsf{embed} \thinspace K \thinspace x )$
 
-~~~lean
-theorem chebotarev : ShtukaTheory.Chebotarev := ShtukaTheory.Galois.chebotarev_of windowBounds
-~~~
+The conclusion is
+
+$$
+k . \mathsf{fixingSubgroup} = ( \mathsf{toQ} \thinspace K ) . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixingSubgroup_image
+    (he : ∀ x, (e x : Qbar) = embed K x) :
+    k.fixingSubgroup = (toQ K).range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MotivesFromCodes"]
+    m1["MostPrimesBound"]
+    m2["Calculus"]
+    m3["Statement"]
+    m4["Main"]
+    m5["PureMotive"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.MotivesFromCodes](../../../GaussianModel/Foundations/MotivesFromCodes.lean) · [Comparison.MostPrimesBound](MostPrimesBound.lean) · [Systems.Calculus](../../../GaussianModel/Foundations/SlidingFunctions/Systems/Calculus.lean) · [Weights.Statement](../../Weights/Statement.lean) · [Weights.Main](../Weights/Main.lean) · [RealForm.PureMotive](../Shtukas/Positivity/Cover/RealForm/PureMotive.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Weights | 3 | [Comparison/MostPrimesBound](MostPrimesBound.lean) → [Weights/Main](../Weights/Main.lean) |
 | Shtukas | 2 | [Comparison/Chebotarev](Chebotarev.lean) → [Galois/Main](../Shtukas/Galois/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

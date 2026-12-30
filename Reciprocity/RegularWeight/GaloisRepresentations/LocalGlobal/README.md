@@ -16,17 +16,51 @@ One exit from this directory is [WeilDeligneTwists](WeilDeligneTwists.lean), imp
 
 [LocalGlobal/WeilDeligneTwists](WeilDeligneTwists.lean) → [LocalGlobal/SymmetricPowerTwists](../../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilDeligneTwists.lean](WeilDeligneTwists.lean#L1307) at line 1307
+## Statement of `sc`
 
-~~~lean
-theorem localGlobalImplications_holds : LocalGlobalImplications := RegularReciprocity.WeilDeligneComparison₂.local_global_comparison RegularReciprocity.WeilDeligneComparison₂.wdAt_holds
-~~~
+In this directory, [LocalGlobal.WeilDeligneTwists](WeilDeligneTwists.lean#L1048) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L1173) at line 1173
+- $( \sigma : \mathsf{Irr} \thinspace x \thinspace n )$
 
-~~~lean
-theorem levOf : LevOf := RegularReciprocity.SphericalLocalCompatibility.levOf_of RegularReciprocity.SphericalLocalCompatibility.sphUnr RegularReciprocity.SphericalLocalCompatibility.unrFr RegularRecipro…
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\sigma . \mathsf{SC} \leftrightarrow \mathbf{N1} . \mathsf{SCusp} \thinspace \sigma . \mathsf{rp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc
+    (σ : Irr x n) :
+    σ.SC ↔ AutomorphicRepresentationsGL.SCusp σ.rp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["WeilDeligneTwists"]
+    m2["FunctionsAnd<br/>Representations"]
+    m3["FiniteVectors"]
+    m4["SymmetricPowerTwists"]
+    m5["LocalEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobal.Levels](Levels.lean) · [LocalGlobal.WeilDeligneTwists](WeilDeligneTwists.lean) · [CuspForms.FunctionsAndRepresentations](../../../../Functoriality/SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [CuspFormVectors.FiniteVectors](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [LocalGlobal.SymmetricPowerTwists](../../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) · [CuspidalRepresentations.LocalEigenvalues](../../../../Functoriality/Statements/AutomorphicForms/CuspidalRepresentations/LocalEigenvalues.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 12 | [LocalGlobal/NegativeDegreeTraces](NegativeDegreeTraces.lean) → [Reciprocity/LocalGlobalAtP02](../../Assembly/Reciprocity/LocalGlobalAtP02.lean) |
 | LocalGlobalAtP | 8 | [LocalGlobal/NegativeDegreeTraces](NegativeDegreeTraces.lean) → [LocalGlobalAtP/WeilRecurrence](../LocalGlobalAtP/WeilRecurrence.lean) |
 | AutomorphicForms | 5 | [LocalGlobal/CuspidalSupport](CuspidalSupport.lean) → [BaseChange/IsobaricMembers](../../AutomorphicForms/BaseChange/IsobaricMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

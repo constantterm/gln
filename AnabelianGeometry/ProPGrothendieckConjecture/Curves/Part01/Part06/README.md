@@ -16,17 +16,47 @@ One exit from this directory is [Part26](Part26.lean), imported by [LemmasTwenty
 
 [Part06/Part26](Part26.lean) → [Section02/Part20](../../LemmasTwenty/Section02/Part20.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part26.lean](Part26.lean#L96) at line 96
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₂₁`
 
-~~~lean
-theorem k0_unif (O : Place k T.KK) (ur : ∀ d, (∀ a, T.af d a ∈ O.1 ↔ a ∈ O.1) → d = 1) (V : Place k (fx k T.af ⊤)) (t : fx k T.af ⊤)
-~~~
+In this directory, [Part06.Part17](Part17.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part29.lean](Part29.lean#L45) at line 45
+- $( o : a \ne 0 )$
 
-~~~lean
-theorem layersAreSmooth_holds : ProPGrothendieck.CurveTowers.A.P.LayersAreSmooth := by
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a = 1 \leftrightarrow a \in V \land a^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₂₁
+    (o : a ≠ 0) :
+    V.valuation a = 1 ↔ a ∈ V ∧ a⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part31"]
+    m1["Part17"]
+    m2["Part02"]
+    m3["Part02.Part16"]
+    m4["Part06.Part16"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Part06.Part31](Part31.lean) · [Part06.Part17](Part17.lean) · [Statements.Part02](../Statements/Part02.lean) · [Part02.Part16](../../Part02/Part16.lean) · [Part06.Part16](Part16.lean)
 
 ## Files here
 
@@ -100,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part01 | 11 | [Part06/Part26](Part26.lean) → [Part01/Part16](../Part01/Part16.lean) |
 | LemmasTwentyThree | 4 | [Part06/Conclusion](Conclusion.lean) → [LemmasTwentyThree/Part08](../../LemmasTwentyThree/Part08.lean) |
 | LemmasTwentyTwo | 2 | [Part06/Part20](Part20.lean) → [Section01/Part06](../../LemmasTwentyTwo/Section01/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

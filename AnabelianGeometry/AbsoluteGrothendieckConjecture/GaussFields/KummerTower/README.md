@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Hyod
 
 [KummerTower/Main](Main.lean) → [HyodoTheorem/Main](../HyodoTheorem/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `galoisMultiPower_fix_m0`
 
-~~~lean
-theorem componentMapExists_thm : componentMapExists.{u} := by
-~~~
+In this directory, [KummerTower.AverageOnBasis](AverageOnBasis.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexBound.lean](IndexBound.lean#L175) at line 175
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem kummerImageIndexBound_thm : kummerImageIndexBound.{u} := by
-~~~
+- $( b : \mathsf{Fin} \thinspace S . g \to \mathsf{Fin} \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `galoisMultiPower`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{rootTowerLevel} \thinspace S \thinspace r \thinspace \mathsf{m0} , ( \mathbf{N1} \thinspace s \thinspace b ) . 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisMultiPower_fix_m0
+    {N : ℕ}
+    (b : Fin S.g → Fin N) :
+    ∀ a ∈ rootTowerLevel S r m0, (galoisMultiPower s b).1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAverage"]
+    m1["AverageOnBasis"]
+    m2["AverageBound"]
+    m3["ComponentMap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KummerTower.GaloisAverage](GaloisAverage.lean) · [KummerTower.AverageOnBasis](AverageOnBasis.lean) · [KummerTower.AverageBound](AverageBound.lean) · [KummerTower.ComponentMap](ComponentMap.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussFieldsAbelConverse | 1 | [KummerTower/IndexBound](IndexBound.lean) → [HiggsField/Bound](../../GaussFieldsAbelConverse/HiggsField/Bound.lean) |
 | LogDerivativeLimits | 1 | [KummerTower/Main](Main.lean) → [LogDerivativeLimits/WeakerHypotheses](../LogDerivativeLimits/WeakerHypotheses.lean) |
 | TransportRankOne | 1 | [KummerTower/IndexBound](IndexBound.lean) → [CoefficientDerivations/FiniteExtension](../../TransportRankOne/CoefficientDerivations/FiniteExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

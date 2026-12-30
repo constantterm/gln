@@ -16,17 +16,54 @@ One exit from this directory is [CotangentIndependence](CotangentIndependence.le
 
 [CotangentAndFlatness/CotangentIndependence](CotangentIndependence.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CotangentIndependence.lean](CotangentIndependence.lean#L197) at line 197
+## Statement of `exists_dim`
 
-~~~lean
-theorem indep_of_derivation {ι : Type} [Fintype ι] {x : ι → A} {K J : Type} [Field K] [Algebra A K]
-~~~
+In this directory, [CotangentAndFlatness.FibreDimension](FibreDimension.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreDimension.lean](FibreDimension.lean#L27) at line 27
+- $( R : \mathsf{Type} )$
 
-~~~lean
-theorem dim_add_fibre [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \mathsf{ringKrullDim} \thinspace R = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dim
+    (R : Type)
+    [CommRing R]
+    [IsLocalRing R]
+    [IsNoetherianRing R] :
+    ∃ n : ℕ, ringKrullDim R = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreDimension"]
+    m1["RegularLocalRings"]
+    m2["LValues"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CotangentAndFlatness.FibreDimension](FibreDimension.lean) · [RigidSpaces.RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) · [MainConjecture.LValues](../../../AllFields/EveryField/MainConjecture/LValues.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [CotangentAndFlatness/CotangentIndependence](CotangentIndependence.lean) → [RigidSpaces/RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

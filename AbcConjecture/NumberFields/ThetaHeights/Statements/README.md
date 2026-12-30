@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [ThetaHeights/S
 
 [Statements/Basic](Basic.lean) → [SiegelReduction/Symplectic](../SiegelReduction/Symplectic.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L14) at line 14
+## Statement of `topFaltings_of_theta`
 
-~~~lean
-def Siegel (τ : Matrix (Fin g) (Fin g) ℂ) : Prop := τ.IsSymm ∧ (τ.map Complex.im).PosDef
-~~~
+In this directory, [Statements.FaltingsHeight](FaltingsHeight.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaltingsHeight.lean](FaltingsHeight.lean#L132) at line 132
+- $( h \theta : \mathsf{TopTheta} )$
 
-~~~lean
-theorem topFaltings_of_theta (hθ : TopTheta) (hc : FaltingsByTheta) : TopFaltings := by
-~~~
+- $( \mathsf{hc} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `FaltingsByTheta`.
+
+The conclusion is
+
+$$
+\mathsf{TopFaltings}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topFaltings_of_theta
+    (hθ : TopTheta)
+    (hc : FaltingsByTheta) :
+    TopFaltings
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaConstantHeight"]
+    m1["FaltingsHeight"]
+    m2["Effective"]
+    m3["Statements"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.ThetaConstantHeight](ThetaConstantHeight.lean) · [Statements.FaltingsHeight](FaltingsHeight.lean) · [Statements.Effective](Effective.lean) · [FaltingsNormBounds.Statements](../FaltingsNormBounds/Statements.lean) · [FaltingsHeight.Defs](../FaltingsHeight/Defs.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaConstantRing | 2 | [Statements/Basic](Basic.lean) → [ThetaConstantRing/ThetaRealisation](../ThetaConstantRing/ThetaRealisation.lean) |
 | EffectiveFaltingsHeight | 1 | [Statements/Effective](Effective.lean) → [EffectiveFaltingsHeight/Statements](../EffectiveFaltingsHeight/Statements.lean) |
 | FaltingsHeight | 1 | [Statements/FaltingsHeight](FaltingsHeight.lean) → [FaltingsHeight/Defs](../FaltingsHeight/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

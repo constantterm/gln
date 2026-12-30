@@ -16,17 +16,58 @@ One exit from this directory is [Part04](Part04.lean), imported by [Assembly/Gro
 
 [Endomorphisms/Part04](Part04.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L33) at line 33
+## Statement of `exists_bezout_C_of_isCoprime_map_ratFunc`
 
-~~~lean
-theorem f2_holds : F2 := by
-~~~
+In this directory, [Endomorphisms.Part02](Part02.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L203) at line 203
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem firstEndomorphismFact_holds : B1 := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( a \thinspace b : K [ X ] [ X ] )$
+
+$$
+( h : \mathsf{IsCoprime} \thinspace ( a . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace K [ X ] \thinspace ( \mathsf{RatFunc} \thinspace K ) ) ) \thinspace ( b . \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace K [ X ] \thinspace ( \mathsf{RatFunc} \thinspace K ) ) ) )
+$$
+
+The conclusion is
+
+$$
+\exists d : K [ X ] , d \ne 0 \land \exists U \thinspace V , U \cdot a + V \cdot b = C \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bezout_C_of_isCoprime_map_ratFunc
+    {K : Type}
+    [Field K]
+    (a b : K[X][X])
+    (h : IsCoprime (a.map (algebraMap K[X] (RatFunc K))) (b.map (algebraMap K[X] (RatFunc K)))) :
+    ∃ d : K[X], d ≠ 0 ∧ ∃ U V, U * a + V * b = C d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part02"]
+    m2["Main"]
+    m3["IharaIsomorphism"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Endomorphisms.Part05](Part05.lean) · [Endomorphisms.Part02](Part02.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean) · [Ihara.IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) · [Endomorphisms.Part01](Part01.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [Endomorphisms/Part01](Part01.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | Injectivity | 5 | [Endomorphisms/Part05](Part05.lean) → [Injectivity/Part01](../Injectivity/Part01.lean) |
 | ProfiniteCompletion | 1 | [Endomorphisms/Part04](Part04.lean) → [ProfiniteCompletion/AssemblyPart01](../ProfiniteCompletion/AssemblyPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

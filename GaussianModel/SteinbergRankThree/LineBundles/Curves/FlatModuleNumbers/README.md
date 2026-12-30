@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [LineBundles/Prod
 
 [FlatModuleNumbers/Defs](Defs.lean) → [Product/GradedModules](../../Product/GradedModules.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L35) at line 35
+## Statement of `Exact.exists_add`
 
-~~~lean
-theorem Weights.Hom.sec_sub (f : M'.Hom M) {a b : M'.nef} {s} (h : s ∈ M'.sec (b - a)) : f.ring s ∈ M.sec (f.up b - f.up a) := by
-~~~
+In this directory, [FlatModuleNumbers.DirectSum](DirectSum.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Linearity.lean](Linearity.lean#L116) at line 116
+- $( x )$
 
-~~~lean
-theorem Factor.sum_next (F : Factor M C) {C' : ι → Coefficients} {F' : ∀ i, Factor M (C' i)} {z : ι → C.X → C.T → ℝ} (l : ∀ i, F.Like (F' i) (z i))
-~~~
+The conclusion is
+
+$$
+\exists y \in \mathsf{ann} \thinspace P \thinspace \delta \thinspace a , \exists z \in \mathsf{ann} \thinspace P \thinspace \varepsilon \thinspace a , y + z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Exact.exists_add
+    (x) :
+    ∃ y ∈ ann P δ a, ∃ z ∈ ann P ε a, y + z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regrading"]
+    m1["DirectSum"]
+    m2["Basic"]
+    m3["QuotientCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlatModuleNumbers.Regrading](Regrading.lean) · [FlatModuleNumbers.DirectSum](DirectSum.lean) · [RegularModules.Basic](../RegularModules/Basic.lean) · [FlatModuleNumbers.QuotientCocycle](QuotientCocycle.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 2 | [FlatModuleNumbers/Defs](Defs.lean) → [Product/GradedModules](../../Product/GradedModules.lean) |
 | CellDecomposition | 1 | [FlatModuleNumbers/Defs](Defs.lean) → [CellDecomposition/WeightPullback](../../CellDecomposition/WeightPullback.lean) |
 | IntersectionNumber | 1 | [FlatModuleNumbers/Linearity](Linearity.lean) → [IntersectionNumber/Main](../../IntersectionNumber/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

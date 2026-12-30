@@ -16,17 +16,47 @@ One exit from this directory is [Induction](Induction.lean), imported by [HeckeA
 
 [ColumnIntegrals/Induction](Induction.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L120) at line 120
+## Statement of `sd_add`
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.eqOf_holds : ArtinGalois.GlobalWhittakerIntegral.EqOf := by
-~~~
+In this directory, [ColumnIntegrals.Equivariance](Equivariance.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L165) at line 165
+- $( M \thinspace N : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem conj_col {m : ℕ} {j : Fin n} (hj : j.val + m + 1 = n) {u : GL (Fin n) R} (hu : IsUpperUnitriangular₂ u)
-~~~
+The conclusion is
+
+$$
+\mathsf{sd} \thinspace ( M + N ) = \mathsf{sd} \thinspace M + \mathsf{sd} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sd_add
+    (M N : Matrix (Fin n) (Fin n) R) :
+    sd (M + N) = sd M + sd N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalIntegrals"]
+    m1["Equivariance"]
+    m2["Induction"]
+    m3["GenericComponents"]
+    m4["ShearInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Whittaker.GlobalIntegrals](../../Statements/Whittaker/GlobalIntegrals.lean) · [ColumnIntegrals.Equivariance](Equivariance.lean) · [ColumnIntegrals.Induction](Induction.lean) · [SelectedVectors.GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) · [ProductMeasures.ShearInvariance](../../MeasureTheory/ProductMeasures/ShearInvariance.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [ColumnIntegrals/Induction](Induction.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | HeckeAlgebras | 1 | [ColumnIntegrals/Induction](Induction.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
 | WhittakerCoefficients | 1 | [ColumnIntegrals/Induction](Induction.lean) → [WhittakerCoefficients/ColumnConjugation](../WhittakerCoefficients/ColumnConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

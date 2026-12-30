@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Abelian/Twist/
 
 [Examples/Basic](Basic.lean) → [Twist/Main](../../Shtukas/Abelian/Twist/Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L225) at line 225
+## Statement of `isInertiaAt_iff`
 
-~~~lean
-theorem hasWeight : ∃ S, HasWeight (polys Q) S w := by
-~~~
+In this directory, [Examples.Basic](Basic.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Semisimplification.lean](Semisimplification.lean#L96) at line 96
+- $\lbrace v : \mathsf{Place} \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem exists_semisimple {ℓ d : ℕ} [Fact ℓ.Prime] {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M]
-~~~
+- $\lbrace \sigma : \mathbf{N1} \thinspace \mathbb{Q} \rbrace$
+
+Here $\mathbf{N1}$ denotes `NumberFieldGaloisGroup`, $\mathbf{N2}$ denotes `ResidueFieldSize`.
+
+The conclusion is
+
+$$
+\mathsf{IsInertiaAt} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsInertia} \thinspace ( \mathbf{N2} \thinspace v ) \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInertiaAt_iff
+    {v : Place ℚ}
+    {σ : NumberFieldGaloisGroup ℚ} :
+    IsInertiaAt v σ ↔ IsInertia (ResidueFieldSize v) σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["Cyclotomic"]
+    m3["Main"]
+    m4["SumOverPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Weights.Statement](../../../Weights/Statement.lean) · [Examples.Basic](Basic.lean) · [Examples.Cyclotomic](Cyclotomic.lean) · [Twist.Main](../../Shtukas/Abelian/Twist/Main.lean) · [Comparison.SumOverPlaces](../../Comparison/SumOverPlaces.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Variety | 2 | [Examples/Basic](Basic.lean) → [Variety/Main](../Variety/Main.lean) |
 | ChevalleyTensorProducts.lean | 1 | [Examples/Semisimplification](Semisimplification.lean) → [AbelianVarieties/ChevalleyTensorProducts](../../ChevalleyTensorProducts.lean) |
 | Comparison | 1 | [Examples/Basic](Basic.lean) → [Comparison/SumOverPlaces](../../Comparison/SumOverPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

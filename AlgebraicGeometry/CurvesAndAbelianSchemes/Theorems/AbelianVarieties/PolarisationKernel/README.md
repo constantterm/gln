@@ -16,17 +16,53 @@ One exit from this directory is [MemIffTranslateIso](MemIffTranslateIso.lean), i
 
 [PolarisationKernel/MemIffTranslateIso](MemIffTranslateIso.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MemIffTranslateIso.lean](MemIffTranslateIso.lean#L90) at line 90
+## Statement of `eq_of_closure_singleton_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.mem_kernelPts_iff_nonempty_pullback_translate_iso
-~~~
+In this directory, [PolarisationKernel.FiniteDivisorStabilizer](FiniteDivisorStabilizer.lean#L959) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOfFiniteBySections.lean](FiniteOfFiniteBySections.lean#L331) at line 331
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.kernelPts_finite_and_geomFibreH0Finrank_pos_of_finiteBySections
-~~~
+- $\lbrace x \thinspace y : X \rbrace$
+
+- $( h : \mathsf{closure} \thinspace ( \lbrace x \rbrace : \mathsf{Set} \thinspace X ) = \mathsf{closure} \thinspace \lbrace y \rbrace )$
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_closure_singleton_eq
+    {X : Scheme.{u}}
+    {x y : X}
+    (h : closure ({x} : Set X) = closure {y}) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemIffTranslateIso"]
+    m1["FiniteDivisorStabilizer"]
+    m2["GroupObject"]
+    m3["Functor"]
+    m4["CubeFiniteBySections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolarisationKernel.MemIffTranslateIso](MemIffTranslateIso.lean) · [PolarisationKernel.FiniteDivisorStabilizer](FiniteDivisorStabilizer.lean) · [AbelianSchemes.GroupObject](../../../Definitions/AbelianSchemes/GroupObject.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [ProjectiveEmbedding.CubeFiniteBySections](../ProjectiveEmbedding/CubeFiniteBySections.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 5 | [PolarisationKernel/FiniteOfFiniteBySections](FiniteOfFiniteBySections.lean) → [Polarisation/VeryAmpleVanishing](../Polarisation/VeryAmpleVanishing.lean) |
 | RiemannRoch | 4 | [PolarisationKernel/TrivialDescendsFieldExtension](TrivialDescendsFieldExtension.lean) → [RiemannRoch/JacobianTrivialKernelOfEulerCharacteristic](../RiemannRoch/JacobianTrivialKernelOfEulerCharacteristic.lean) |
 | ThetaGroup | 4 | [PolarisationKernel/MemBaseChange](MemBaseChange.lean) → [ThetaGroup/LocalThetaStructureOfSymmetric](../ThetaGroup/LocalThetaStructureOfSymmetric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

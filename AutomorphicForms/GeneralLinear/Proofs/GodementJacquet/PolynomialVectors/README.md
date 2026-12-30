@@ -16,17 +16,47 @@ One exit from this directory is [Extension](Extension.lean), imported by [Genera
 
 [PolynomialVectors/Extension](Extension.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L45) at line 45
+## Statement of `unit_iff`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreliminaries.St_r1 → RealIwasawaDecompositionSmooth → St_ext := by
-~~~
+In this directory, [PolynomialVectors.ConvolutionIntegrands](ConvolutionIntegrands.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvolutionIntegrands.lean](ConvolutionIntegrands.lean#L74) at line 74
+- $( x : \mathsf{Mx} \thinspace n \thinspace \mathbb{R} )$
 
-~~~lean
-theorem convolution_sub (β : Mx n ℝ → ℂ) (hβ : Cpt β) (f p f' p' : GL (Fin n) ℝ → ℂ) (hf : Continuous f)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{of} \thinspace x ) \leftrightarrow ( \mathsf{of} \thinspace x ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (x : Mx n ℝ) :
+    IsUnit (of x) ↔ (of x).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignType"]
+    m1["ConvolutionIntegrands"]
+    m2["NonzeroMean"]
+    m3["InvariantConvolution"]
+    m4["SmoothConvolution"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PolynomialVectors.SignType](SignType.lean) · [PolynomialVectors.ConvolutionIntegrands](ConvolutionIntegrands.lean) · [PolynomialVectors.NonzeroMean](NonzeroMean.lean) · [BumpFunctions.InvariantConvolution](../BumpFunctions/InvariantConvolution.lean) · [Smoothing.SmoothConvolution](../Smoothing/SmoothConvolution.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Smoothing | 2 | [PolynomialVectors/ConvolutionIntegrands](ConvolutionIntegrands.lean) → [Smoothing/SmoothConvolution](../Smoothing/SmoothConvolution.lean) |
 | BumpFunctions | 1 | [PolynomialVectors/ConvolutionIntegrands](ConvolutionIntegrands.lean) → [BumpFunctions/InvariantConvolution](../BumpFunctions/InvariantConvolution.lean) |
 | EveryPlace | 1 | [PolynomialVectors/Extension](Extension.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

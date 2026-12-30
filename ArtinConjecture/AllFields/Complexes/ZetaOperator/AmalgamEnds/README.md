@@ -16,17 +16,49 @@ One exit from this directory is [SectionCycles](SectionCycles.lean), imported by
 
 [AmalgamEnds/SectionCycles](SectionCycles.lean) → [ZetaOperator/DualThetaLiftBoundary](../DualThetaLiftBoundary.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionCycles.lean](SectionCycles.lean#L160) at line 160
+## Statement of `valAt_congr`
 
-~~~lean
-theorem cap_sweep (h : H.Ok 1) : Htpy R 0
-~~~
+In this directory, [AmalgamEnds.CosetClasses](CosetClasses.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetClasses.lean](CosetClasses.lean#L268) at line 268
+- $( h : y^{\prime} - y \in \mathsf{homLat} \thinspace S \thinspace a )$
 
-~~~lean
-theorem val_end (le : SubLat S a₁ a.1) (b) {z : (translationCovering (R := R) X S 1 a b).Ch} (cl : d z = 0) : Sys.desc _ (val S (a₁, a.2) κ) z =
-~~~
+The conclusion is
+
+$$
+\mathsf{valAt} \thinspace S \thinspace a \thinspace \kappa \thinspace y = \mathsf{valAt} \thinspace S \thinspace a \thinspace \kappa \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valAt_congr
+    (h : y' - y ∈ homLat S a) :
+    valAt S a κ y = valAt S a κ y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicLatticeIndex"]
+    m1["CosetClasses"]
+    m2["Local"]
+    m3["CapProduct"]
+    m4["SectionCycles"]
+    m5["LatticeCosets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AmalgamEnds.AdelicLatticeIndex](AdelicLatticeIndex.lean) · [AmalgamEnds.CosetClasses](CosetClasses.lean) · [OrdinaryChains.Local](../../OrdinaryChains/Local.lean) · [Chains.CapProduct](../../../Chains/CapProduct.lean) · [AmalgamEnds.SectionCycles](SectionCycles.lean) · [ResidueFormula.LatticeCosets](../ResidueFormula/LatticeCosets.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualThetaLiftBoundary.lean | 1 | [AmalgamEnds/SectionCycles](SectionCycles.lean) → [ZetaOperator/DualThetaLiftBoundary](../DualThetaLiftBoundary.lean) |
 | ParabolicAmalgam | 1 | [AmalgamEnds/AdelicLatticeIndex](AdelicLatticeIndex.lean) → [ParabolicAmalgam/CellTrace](../ParabolicAmalgam/CellTrace.lean) |
 | ResidueFormula | 1 | [AmalgamEnds/CosetClasses](CosetClasses.lean) → [ResidueFormula/LatticeCosets](../ResidueFormula/LatticeCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

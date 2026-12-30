@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [MatrixCoefficient/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `matrixCoefficient_self_one_ne_zero`
 
-~~~lean
-theorem main : GeneralLinearForms.TwistsAndConjugates.UniformiserAndDetCompatibility → GeneralLinearForms.AdelicAnalysis.St_bas → GeneralLinearForms.AdelicAnalysis.St_cmp → GeneralLinearForms.AdelicAnal…
-~~~
+In this directory, [MatrixCoefficient.BasicProperties](BasicProperties.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZonalFunction.lean](ZonalFunction.lean#L50) at line 50
+- $( \mathsf{hsl} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem matrixCoefficient_factor_zonal (hsl : ReductionTheory.St_sl) (hc : AdelicAnalysis.St_cmp) (hcos : SymmetricFunctions.St_cos) (hsU : LocalSphericalIntegrals.SphericalFunctionUniqueness) (hn : 0 < n)
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $\lbrace \varphi : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( h : \mathbf{N3} \thinspace \varphi )$
+
+- $( \mathsf{hne} : \varphi \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ReductionTheory`, $\mathbf{N2}$ denotes `St_sl`, $\mathbf{N3}$ denotes `IsBoundedAutomorphicUnitary`, $\mathbf{N4}$ denotes `TranslatedInnerProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace \varphi \thinspace \varphi \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixCoefficient_self_one_ne_zero
+    (hsl : ReductionTheory.St_sl)
+    (hn : 0 < n)
+    {φ : G k n → ℂ}
+    (h : IsBoundedAutomorphicUnitary φ)
+    (hne : φ ≠ 0) :
+    TranslatedInnerProduct φ φ 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BasicProperties"]
+    m2["PeriodFamilies"]
+    m3["ZonalFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MatrixZetaIntegrals.Statement](../../../MatrixZetaIntegrals/Statement.lean) · [MatrixCoefficient.BasicProperties](BasicProperties.lean) · [PeriodLemmas.PeriodFamilies](../../PeriodLemmas/PeriodFamilies.lean) · [MatrixCoefficient.ZonalFunction](ZonalFunction.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [MatrixCoefficient/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

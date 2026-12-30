@@ -16,17 +16,51 @@ One exit from this directory is [OccursOnFace](OccursOnFace.lean), imported by [
 
 [RigidFaces/OccursOnFace](OccursOnFace.lean) → [LinkedModules/RigidModuleFace](../RigidModuleFace.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OccursOnFace.lean](OccursOnFace.lean#L43) at line 43
+## Statement of `tors_iff`
 
-~~~lean
-theorem on_face (e : C.k' = 0) (y : ∀ c k, c + k ≤ n → MC.SimpleBase A (summand 𝔶 c k)) (y' : MC.SimpleBase A 𝔶) (fits : b + 2 * D.b ≤ C.k) :
-~~~
+In this directory, [RigidFaces.MassesMeasures](MassesMeasures.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MassesMeasures.lean](MassesMeasures.lean#L91) at line 91
+- $\lbrace U : \mathsf{OpenSubgroup} \thinspace S . \mathbf{N1} \rbrace$
 
-~~~lean
-theorem _root_.ArtinAllFields.EF.Rat.LinkedModules.IsRigid.imp {N N' : Type} [AddCommGroup N] [Module O N] [AddCommGroup N'] [Module O' N'] {z : _ → N} {y : _ → O} {z' : _ → N'} {y' : _ → O'}
-~~~
+Here $\mathbf{N1}$ denotes `LevelClassGroup`.
+
+The conclusion is
+
+$$
+( \forall g , \mathsf{IsOfFinOrder} \thinspace g \to g \in U ) \leftrightarrow \exists V , \mathsf{pre} \thinspace V = U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tors_iff
+    {U : OpenSubgroup S.LevelClassGroup} :
+    (∀ g, IsOfFinOrder g → g ∈ U) ↔ ∃ V, pre V = U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RigidMeasureDefs"]
+    m1["MassesMeasures"]
+    m2["Defs"]
+    m3["RigidAlgebra"]
+    m4["MeasureConvolution"]
+    m5["Sheet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidFaces.RigidMeasureDefs](RigidMeasureDefs.lean) · [RigidFaces.MassesMeasures](MassesMeasures.lean) · [LinkedModules.Defs](../Defs.lean) · [RigidFaces.RigidAlgebra](RigidAlgebra.lean) · [Theta.MeasureConvolution](Theta/MeasureConvolution.lean) · [KatzMeasure.Sheet](../../../RankInduction/Purity/KatzMeasure/Sheet.lean)
 
 ## Subdirectories
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 1 | [RigidFaces/MassesMeasures](MassesMeasures.lean) → [Constituents/SimpleModuleAnnihilation](../../../BlockStep/Constituents/SimpleModuleAnnihilation.lean) |
 | RankInduction | 1 | [RigidFaces/MassesMeasures](MassesMeasures.lean) → [KatzMeasure/Sheet](../../../RankInduction/Purity/KatzMeasure/Sheet.lean) |
 | RigidModuleFace.lean | 1 | [RigidFaces/OccursOnFace](OccursOnFace.lean) → [LinkedModules/RigidModuleFace](../RigidModuleFace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

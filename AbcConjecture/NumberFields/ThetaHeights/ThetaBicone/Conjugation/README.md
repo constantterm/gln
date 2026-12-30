@@ -16,17 +16,50 @@ One exit from this directory is [ConjugatePresentations](ConjugatePresentations.
 
 [Conjugation/ConjugatePresentations](ConjugatePresentations.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugatePresentations.lean](ConjugatePresentations.lean#L28) at line 28
+## Statement of `twistScalar_genus_zero`
 
-~~~lean
-theorem conjugatePresentationsAtOf_holds : ConjugatePresentationsAtOf := by
-~~~
+In this directory, [Conjugation.ThetaGenusZero](ThetaGenusZero.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicBiconeTwist.lean](CyclotomicBiconeTwist.lean#L37) at line 37
+- $( M \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem cyclotomicBiconeTwistOf_holds : CyclotomicBiconeTwistOf := by
-~~~
+- $( c : \mathsf{Characteristic} \thinspace 0 \thinspace M )$
+
+The conclusion is
+
+$$
+\mathsf{twistScalar} \thinspace M \thinspace k \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma twistScalar_genus_zero
+    (M k : ℕ)
+    (c : Characteristic 0 M) :
+    twistScalar M k c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugate"]
+    m1["ThetaGenusZero"]
+    m2["Main"]
+    m3["InjectiveEven"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Presentations.Conjugate](../../FaltingsThetaComparison/Presentations/Conjugate.lean) · [Conjugation.ThetaGenusZero](ThetaGenusZero.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [Presentations.InjectiveEven](../../FaltingsThetaComparison/Presentations/InjectiveEven.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 9 | [Conjugation/ConjugatePresentations](ConjugatePresentations.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Families/TowerSi
 
 [TowerFrames/Main](Main.lean) → [TowerSizes/Main](../TowerSizes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L171) at line 171
+## Statement of `mem_frameStabilizer_iff`
 
-~~~lean
-theorem torsionTowerFrame_holds : TorsionTowerFrameStatement := torsionTowerFrame_of_size torsionTowerSize_holds
-~~~
+In this directory, [TowerFrames.AbstractFrame](AbstractFrame.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonSeparatingCount.lean](NonSeparatingCount.lean#L41) at line 41
+- $\lbrace v : \mathbb{N} \to I \to S \rbrace$
 
-~~~lean
-theorem badCount [Φ.InvertsTwo] (hT : Φ.T.Nonempty) (hR : RelAll Φ K) (hl : l ≠ 0) {F : Type} [NormedField F] (hF : NatLow F) (φ₀ : RegK Φ K →+* F) (E : ℕ) :
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $\lbrace \sigma : G \rbrace$
+
+Here $\mathbf{N1}$ denotes `FrameStabilizer`.
+
+The conclusion is
+
+$$
+\sigma \in \mathbf{N1} \thinspace G \thinspace v \thinspace k \leftrightarrow \forall j \lt k , \forall x , \sigma . 1 \thinspace ( v \thinspace j \thinspace x ) = v \thinspace j \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_frameStabilizer_iff
+    {v : ℕ → I → S}
+    {k : ℕ}
+    {σ : G} :
+    σ ∈ FrameStabilizer G v k ↔ ∀ j < k, ∀ x, σ.1 (v j x) = v j x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AbstractFrame"]
+    m2["FrameConstruction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerFrames.Defs](Defs.lean) · [TowerFrames.AbstractFrame](AbstractFrame.lean) · [TowerFrames.FrameConstruction](FrameConstruction.lean) · [TowerFrames.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TowerSizes | 1 | [TowerFrames/Main](Main.lean) → [TowerSizes/Main](../TowerSizes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

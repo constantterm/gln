@@ -16,17 +16,44 @@ One exit from this directory is [LowerCentralSeries](LowerCentralSeries.lean), i
 
 [FrobeniusCocycles/LowerCentralSeries](LowerCentralSeries.lean) → [Shafarevich/Statement](../../Curves/Shafarevich/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowerCentralSeries.lean](LowerCentralSeries.lean#L10) at line 10
+## Statement of `pure_group_theorem`
 
-~~~lean
-def ga (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] (k : ℕ) : Subgroup F :=
-~~~
+In this directory, [FrobeniusCocycles.GroupTheorem](GroupTheorem.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedSection.lean](UnramifiedSection.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-def IsUnramifiedSection (S : Set (ValuationSubring K)) (π : E →* HE.GK K) (s : HE.GK K →* E) : Prop :=
-~~~
+$$
+\mathsf{ThmCPure}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_group_theorem :
+    ThmCPure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromArithmeticStage"]
+    m1["GroupTheorem"]
+    m2["Limit"]
+    m3["RankThreeSurface"]
+    m4["GenusAndCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainTheorem.FromArithmeticStage](../../FinitenessOfRationalPoints/MainTheorem/FromArithmeticStage.lean) · [FrobeniusCocycles.GroupTheorem](GroupTheorem.lean) · [GroupTheory.Limit](../../GroupTheory/Limit.lean) · [MagnusExpansion.RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) · [FilledCusps.GenusAndCusps](../FilledCusps/GenusAndCusps.lean)
 
 ## Files here
 
@@ -77,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OuterActions | 4 | [FrobeniusCocycles/Defs](Defs.lean) → [OuterActions/Finiteness](../OuterActions/Finiteness.lean) |
 | FilledCusps | 2 | [FrobeniusCocycles/CuspSubgroup](CuspSubgroup.lean) → [FilledCusps/GenusAndCusps](../FilledCusps/GenusAndCusps.lean) |
 | Analysis | 1 | [FrobeniusCocycles/AugmentationIdeal](AugmentationIdeal.lean) → [TorsionCharacterFunctions/FunctionalEquation](../../Analysis/TorsionCharacterFunctions/FunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

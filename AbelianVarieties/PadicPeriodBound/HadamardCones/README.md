@@ -16,17 +16,45 @@ One exit from this directory is [ReadingsOfFlatSets](ReadingsOfFlatSets.lean), i
 
 [HadamardCones/ReadingsOfFlatSets](ReadingsOfFlatSets.lean) → [Parts/Part11](../TranscendenceDegreeOne/Parts/Part11.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ReadingsOfFlatSets.lean](ReadingsOfFlatSets.lean#L53) at line 53
+## Statement of `co_nonneg₁`
 
-~~~lean
-theorem Rdg.flat' (h : Rdg l K q) (a : A.Countable) (m : A ⊆ K) (p : Flat A) : ∀ᶠ v in l, Flat (q v '' A) :=
-~~~
+In this directory, [HadamardCones.Products](Products.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReadingsOfBoxSums.lean](ReadingsOfBoxSums.lean#L38) at line 38
+- $( h : \forall x \in A , \forall y \in B , 0 \le \mathsf{ip} \thinspace x \thinspace y )$
 
-~~~lean
-theorem Rdg.boxF {X : Type} [MetricSpace X] [Hadamard X] [HCone X] {K : Set X} {V : Type*} {l : Filter V} {Z : V → Type}
-~~~
+The conclusion is
+
+$$
+\forall y \in \mathsf{co} \thinspace B , \forall x \in A , 0 \le \mathsf{ip} \thinspace y \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_nonneg₁
+    (h : ∀ x ∈ A, ∀ y ∈ B, 0 ≤ ip x y) :
+    ∀ y ∈ co B, ∀ x ∈ A, 0 ≤ ip y x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedConvexSets"]
+    m1["Products"]
+    m2["Means"]
+    m3["FreeMeans"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HadamardCones.ClosedConvexSets](ClosedConvexSets.lean) · [HadamardCones.Products](Products.lean) · [HadamardCones.Means](Means.lean) · [HadamardCones.FreeMeans](FreeMeans.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TranscendenceDegreeOne | 5 | [HadamardCones/ReadingsOfFlatSets](ReadingsOfFlatSets.lean) → [Parts/Part11](../TranscendenceDegreeOne/Parts/Part11.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

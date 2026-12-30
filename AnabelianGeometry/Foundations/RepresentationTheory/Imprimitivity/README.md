@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RepresentationTh
 
 [Imprimitivity/Main](Main.lean) → [GreenLifting/Main](../GreenLifting/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `repSubspaceImage_one_eq_self`
 
-~~~lean
-theorem imprimitiveEigenvalueSumInducedCoprime_holds : ImprimitiveEigenvalueSumInducedCoprime := by
-~~~
+In this directory, [Imprimitivity.System](System.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabilizerRepresentation.lean](StabilizerRepresentation.lean#L34) at line 34
+- $( W : \mathsf{Submodule} \thinspace k \thinspace ( \mathsf{Fin} \thinspace m \to k ) )$
 
-~~~lean
-theorem tf_stabilizerMatrixRep_eq_weightedEigenvalueCount [IsAlgClosed k] (N : ℕ) (hN : (N : k) ≠ 0) (hGN : ∀ g : G, g ^ N = 1)
-~~~
+Here $\mathbf{N1}$ denotes `RepSubspaceImage`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace U \thinspace W \thinspace 1 = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repSubspaceImage_one_eq_self
+    (W : Submodule k (Fin m → k)) :
+    RepSubspaceImage U W 1 = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueSumInvariance"]
+    m1["System"]
+    m2["ImprimitivityStatement"]
+    m3["StabilizerRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Imprimitivity.EigenvalueSumInvariance](EigenvalueSumInvariance.lean) · [Imprimitivity.System](System.lean) · [CliffordTheory.ImprimitivityStatement](../CliffordTheory/ImprimitivityStatement.lean) · [Imprimitivity.StabilizerRepresentation](StabilizerRepresentation.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GreenLifting | 1 | [Imprimitivity/Main](Main.lean) → [GreenLifting/Main](../GreenLifting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

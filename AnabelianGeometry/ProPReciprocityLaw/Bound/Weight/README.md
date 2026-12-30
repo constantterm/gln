@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Weight/Main](Main.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `boxBasis_mem`
 
-~~~lean
-theorem existsPresentation : ExistsPresentation := by
-~~~
+In this directory, [Weight.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steinitz.lean](Steinitz.lean#L47) at line 47
+- $\lbrace V : \mathsf{Subring} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem natDegree_minpoly_le_encard [CharZero F] {α : Ω} (hα : IsIntegral F α) {S : Set Ω}
-~~~
+- $( \mathsf{ht} : \forall i , t \thinspace i \in V )$
+
+- $( h \psi : \forall x , \psi \thinspace x \in V )$
+
+- $( a : \mathsf{Fin} \thinspace B . \mathsf{rank} \times ( \sigma \to \mathsf{Fin} \thinspace M ) )$
+
+The conclusion is
+
+$$
+B . \mathsf{boxBasis} \thinspace a \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boxBasis_mem
+    {V : Subring Ω}
+    (ht : ∀ i, t i ∈ V)
+    (hψ : ∀ x, ψ x ∈ V)
+    (a : Fin B.rank × (σ → Fin M)) :
+    B.boxBasis a ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Box"]
+    m1["Weight.Main"]
+    m2["Discriminant"]
+    m3["Liouville"]
+    m4["Bound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Weight.Box](Box.lean) · [Weight.Main](Main.lean) · [Weight.Discriminant](Discriminant.lean) · [Weight.Liouville](Liouville.lean) · [Bound.Main](../Main.lean)
 
 ## Files here
 
@@ -65,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenforms | 1 | [Weight/Steinitz](Steinitz.lean) → [BigImage/Germs](../../Eigenforms/BigImage/Germs.lean) |
 | Main.lean | 1 | [Weight/Main](Main.lean) → [Bound/Main](../Main.lean) |
 | Nearby | 1 | [Weight/Basic](Basic.lean) → [Nearby/Point](../Nearby/Point.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

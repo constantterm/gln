@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fan
 
 [Values/Main](Main.lean) → [Fan/Main](../../../FiniteCovers/Algebraicity/Fan/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_set`
 
-~~~lean
-instance hasValues : Values T where
-~~~
+In this directory, [Values.NearlyAllPoints](NearlyAllPoints.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Crossing/Main.lean](Crossing/Main.lean#L136) at line 136
+- $( h : \mathsf{Nearly} \thinspace \mu \thinspace \varepsilon \thinspace P )$
 
-~~~lean
-theorem thin_steady (B : ℝ) : ∀ ε > 0, ∃ δ > 0, ∀ U ∈ 𝓝 (1 : Z), ∀ᶠ j : ℕ in atTop, ∀ H m, Tame j H → IsMarking B (1 / 2) m → T.Steady U H δ m →
-~~~
+The conclusion is
+
+$$
+\exists S , \mathsf{MeasurableSet} \thinspace S \land \mu . \mathsf{real} \thinspace S \le \varepsilon \land \forall x \notin S , P \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_set
+    (h : Nearly μ ε P) :
+    ∃ S, MeasurableSet S ∧ μ.real S ≤ ε ∧ ∀ x ∉ S, P x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averages.Basic"]
+    m1["NearlyAllPoints"]
+    m2["Tower"]
+    m3["Colours"]
+    m4["CellTranslates"]
+    m5["Boxes.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Averages.Basic](../Averages/Basic.lean) · [Values.NearlyAllPoints](NearlyAllPoints.lean) · [Reductions.Tower](../../Motives/Reductions/Tower.lean) · [BackgroundMarking.Colours](BackgroundMarking/Colours.lean) · [Values.CellTranslates](CellTranslates.lean) · [Boxes.Basic](../../../FiniteCovers/Companions/Boxes/Basic.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Values/Main](Main.lean) → [Assembly/CommonExtension](../Assembly/CommonExtension.lean) |
 | Box | 1 | [Values/Defs](Defs.lean) → [Box/FlagOfValues](../Box/FlagOfValues.lean) |
 | ConditionalMeans | 1 | [Values/Defs](Defs.lean) → [ConditionalMeans/Responses](../ConditionalMeans/Responses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

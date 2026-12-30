@@ -16,17 +16,47 @@ One exit from this directory is [ClassLimit](ClassLimit.lean), imported by [Sect
 
 [ProductBalls/ClassLimit](ClassLimit.lean) → [Mass/SectionCount](../Sections/Mass/SectionCount.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ClassLimit.lean](ClassLimit.lean#L122) at line 122
+## Statement of `degree_ball`
 
-~~~lean
-theorem line_sup_le : ∀ ε > (0 : ℝ), ∃ σ > 0, ∀ᶠ m : ℕ in atTop, ∀ {P C J N D}, (A.gen n).Fixed P → subsystemClassMk C N D = .full P * O.ham s B m →
-~~~
+In this directory, [ProductBalls.BallMass](BallMass.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthogonal.lean](Orthogonal.lean#L46) at line 46
+- $( i )$
 
-~~~lean
-theorem ball_mul (z : (A.gen n).Hom L) (x : ξ.Nef) (o : ∀ j ∉ s, ∀ i, NS.degree (j, i) ξ = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{NS} . \mathsf{degree} \thinspace i \thinspace ( O . \mathsf{ball} \thinspace u \thinspace s \thinspace B ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_ball
+    (i) :
+    NS.degree i (O.ball u s B) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassLimit"]
+    m1["BallMass"]
+    m2["SchwarzLemma"]
+    m3["SmallBalls.Main"]
+    m4["Grid.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProductBalls.ClassLimit](ClassLimit.lean) · [ProductBalls.BallMass](BallMass.lean) · [Ideals.SchwarzLemma](../Ideals/SchwarzLemma.lean) · [SmallBalls.Main](../../Balls/SmallBalls/Main.lean) · [Grid.Main](Grid/Main.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sections | 4 | [ProductBalls/ClassLimit](ClassLimit.lean) → [Sections/BallIdeals](../Sections/BallIdeals.lean) |
 | IntersectionNumbers.lean | 1 | [ProductBalls/Nagata](Nagata.lean) → [Existence/IntersectionNumbers](../IntersectionNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

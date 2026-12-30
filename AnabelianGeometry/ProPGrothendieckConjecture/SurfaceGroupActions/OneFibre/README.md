@@ -16,17 +16,50 @@ One exit from this directory is [Steps/Part02](Steps/Part02.lean), imported by [
 
 [Steps/Part02](Steps/Part02.lean) → [Part03/Part05](../../Curves/Part03/Part05.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps/Part02.lean](Steps/Part02.lean#L9) at line 9
+## Statement of `actionStabilizer_mem`
 
-~~~lean
-theorem D2_of_LX_GP : InvariantValuationAtPoint → GeneralPointExists → D2 := by
-~~~
+In this directory, [OneFibre.Averaging](Averaging.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldOfDefinition.lean](FieldOfDefinition.lean#L36) at line 36
+- $( z : N )$
 
-~~~lean
-theorem fieldOfDefinition_holds : FieldOfDefinitionStatement := by
-~~~
+- $( e : E )$
+
+Here $\mathbf{N1}$ denotes `actionStabilizer`.
+
+The conclusion is
+
+$$
+e \in \mathbf{N1} \thinspace \Phi \thinspace z \leftrightarrow \Phi \thinspace e \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem actionStabilizer_mem
+    (z : N)
+    (e : E) :
+    e ∈ actionStabilizer Φ z ↔ Φ e z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoveringInertia<br/>Statements"]
+    m1["Averaging"]
+    m2["Main"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupActions.CoveringInertiaStatements](../CoveringInertiaStatements.lean) · [OneFibre.Averaging](Averaging.lean) · [OneFibre.Main](Main.lean) · [MarkedCurveFamilies.Part04](../../MarkedGroups/MarkedCurveFamilies/Part04.lean)
 
 ## Subdirectories
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldOfDefinition | 8 | [OneFibre/Main](Main.lean) → [FieldOfDefinition/Main](../FieldOfDefinition/Main.lean) |
 | OpenImage | 5 | [OneFibre/Main](Main.lean) → [OpenImage/Main](../OpenImage/Main.lean) |
 | IrreducibleLayers | 4 | [Steps/Part07](Steps/Part07.lean) → [MarkedGroups/ReferenceCurve](../../IrreducibleLayers/MarkedGroups/ReferenceCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

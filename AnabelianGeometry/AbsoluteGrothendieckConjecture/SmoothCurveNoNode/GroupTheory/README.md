@@ -16,17 +16,55 @@ One exit from this directory is [EquivalentForms](EquivalentForms.lean), importe
 
 [GroupTheory/EquivalentForms](EquivalentForms.lean) → [SmoothCurveNoNode/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EquivalentForms.lean](EquivalentForms.lean#L176) at line 176
+## Statement of `kerConj_mem_procyclic_of_eq`
 
-~~~lean
-theorem noStableClassFormsEquivalent_holds : NoStableClassFormsEquivalent p := by
-~~~
+In this directory, [GroupTheory.EquivalentForms](EquivalentForms.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenNormalSubgroupReduction.lean](OpenNormalSubgroupReduction.lean#L8) at line 8
+- $( n : E )$
 
-~~~lean
-theorem noStableClass_of_open_normal_subgroup (hCen : TowerFormsPoints.CentraliserProperties p) : Red_Cut p := by
-~~~
+- $( y : \pi . \mathsf{ker} )$
+
+- $( h : \mathsf{Cyc} \thinspace ( \mathsf{kerConj} \thinspace \pi \thinspace n \thinspace y ) = \mathsf{Cyc} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{kerConj} \thinspace \pi \thinspace n \thinspace y \in \mathsf{Cyc} \thinspace y \land \mathsf{kerConj} \thinspace \pi \thinspace n^{-1} \thinspace y \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kerConj_mem_procyclic_of_eq
+    (n : E)
+    (y : π.ker)
+    (h : Cyc (kerConj π n y) = Cyc y) :
+    kerConj π n y ∈ Cyc y ∧ kerConj π n⁻¹ y ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicSubgroups"]
+    m1["EquivalentForms"]
+    m2["IntermediateStatements"]
+    m3["OpenStabiliser"]
+    m4["Main"]
+    m5["SemidirectProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroupTheory.ProcyclicSubgroups](ProcyclicSubgroups.lean) · [GroupTheory.EquivalentForms](EquivalentForms.lean) · [SmoothCurveNoNode.IntermediateStatements](../IntermediateStatements.lean) · [GroupTheory.OpenStabiliser](OpenStabiliser.lean) · [SmoothCurveNoNode.Main](../Main.lean) · [NodeTowers.SemidirectProduct](../../NodalSurfaceGroups/NodeTowers/SemidirectProduct.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [GroupTheory/OpenNormalSubgroupReduction](OpenNormalSubgroupReduction.lean) → [GroupTheory/OpenNormalSubgroupReduction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SmoothCurveNoNode/GroupTheory/OpenNormalSubgroupReduction.lean) |
 | CompleteCurvesLocal | 1 | [GroupTheory/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [CurveTower/GroupConditionEquivalence](../../CompleteCurvesLocal/CurveTower/GroupConditionEquivalence.lean) |
 | NodalSurfaceGroups | 1 | [GroupTheory/EquivalentForms](EquivalentForms.lean) → [NodeTowers/SemidirectProduct](../../NodalSurfaceGroups/NodeTowers/SemidirectProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

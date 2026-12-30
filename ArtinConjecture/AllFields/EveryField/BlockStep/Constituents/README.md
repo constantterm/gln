@@ -16,17 +16,56 @@ One exit from this directory is [NumberedFrameModel](NumberedFrameModel.lean), i
 
 [Constituents/NumberedFrameModel](NumberedFrameModel.lean) → [BlockStep/ConstituentsToStep](../ConstituentsToStep.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NumberedFrameModel.lean](NumberedFrameModel.lean#L126) at line 126
+## Statement of `move`
 
-~~~lean
-theorem model_first (e : C.edge = 0) (h : b + D.N ≤ n + 1) (pos : 0 < b) : ∃ P : BlockStep₂.Step _ _ n D.N, IsModel b C 𝔷 ν dp hS false false P ∧ (∀ i, P.y.δ i = (ν.y.st.δ i.rev)⁻¹) ∧
-~~~
+In this directory, [Constituents.SimpleModuleAnnihilation](SimpleModuleAnnihilation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleModuleAnnihilation.lean](SimpleModuleAnnihilation.lean#L98) at line 98
+- $( s : M . \mathsf{Simple} )$
 
-~~~lean
-theorem bridge [IsLocalRing R] {φ : R →+* 𝔯.Λ} (fin : φ.Finite) (flat : φ.Flat) (M : GeometricPointModule R L) (s : M.Simple) (ρ : L' → Module.End M.k M.V) (T : L ⊕ L' → C.D.Ops (n + 1) C.S 𝔯.R)
-~~~
+- $\lbrace v : M . V \rbrace$
+
+- $( n : v \ne 0 )$
+
+- $( w )$
+
+The conclusion is
+
+$$
+\exists F , \mathsf{evA} \thinspace M . k \thinspace M . \rho \thinspace F \thinspace v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move
+    (s : M.Simple)
+    {v : M.V}
+    (n : v ≠ 0)
+    (w) :
+    ∃ F, evA M.k M.ρ F v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCohomology"]
+    m1["SimpleModuleAnnihilation"]
+    m2["FiniteCoverPoint"]
+    m3["FaceDefs"]
+    m4["ConstituentsToStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Constituents.FiniteCohomology](FiniteCohomology.lean) · [Constituents.SimpleModuleAnnihilation](SimpleModuleAnnihilation.lean) · [Constituents.FiniteCoverPoint](FiniteCoverPoint.lean) · [Purity.FaceDefs](../../RankInduction/Purity/FaceDefs.lean) · [BlockStep.ConstituentsToStep](../ConstituentsToStep.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConstituentsToStep.lean | 2 | [Constituents/NumberedFrameModel](NumberedFrameModel.lean) → [BlockStep/ConstituentsToStep](../ConstituentsToStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

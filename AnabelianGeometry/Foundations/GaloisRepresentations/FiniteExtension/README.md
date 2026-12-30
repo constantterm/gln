@@ -16,17 +16,52 @@ One exit from this directory is [PolynomialLemmas](PolynomialLemmas.lean), impor
 
 [FiniteExtension/PolynomialLemmas](PolynomialLemmas.lean) → [FunctionFieldBaseChange/Induction](../FunctionFieldBaseChange/Induction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialLemmas.lean](PolynomialLemmas.lean#L56) at line 56
+## Statement of `inert_iff`
 
-~~~lean
-theorem smul_smul_X {n : ℕ} (A : Matrix (Fin n) (Fin n) R[X]) (z : R) :
-~~~
+In this directory, [FiniteExtension.InertiaFrobenius](InertiaFrobenius.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaFrobenius.lean](InertiaFrobenius.lean#L72) at line 72
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace C )$
 
-~~~lean
-theorem res_dvd (p n d : ℕ) (hp : p.Prime) {κ : Type} [Field κ] [Fintype κ]
-~~~
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace C ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{InertAt} \thinspace g \thinspace w \leftrightarrow \mathsf{Acts} \thinspace g \thinspace w \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inert_iff
+    (g : HE.GK C)
+    (w : ValuationSubring (HE.Cl C)) :
+    HE.InertAt g w ↔ Acts g w 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResiduePowerMap"]
+    m1["InertiaFrobenius"]
+    m2["AlgebraicClosure"]
+    m3["DecompositionGroup"]
+    m4["DegreeCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FiniteExtension.ResiduePowerMap](ResiduePowerMap.lean) · [FiniteExtension.InertiaFrobenius](InertiaFrobenius.lean) · [FrobeniusExistence.AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) · [FiniteExtension.DecompositionGroup](DecompositionGroup.lean) · [SlopeDecomposition.DegreeCharacter](../SlopeDecomposition/DegreeCharacter.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldBaseChange | 1 | [FiniteExtension/PolynomialLemmas](PolynomialLemmas.lean) → [FunctionFieldBaseChange/Induction](../FunctionFieldBaseChange/Induction.lean) |
 | LinearAlgebra | 1 | [FiniteExtension/PolynomialLemmas](PolynomialLemmas.lean) → [CharacteristicPolynomial/Powers](../../LinearAlgebra/CharacteristicPolynomial/Powers.lean) |
 | SlopeDecomposition | 1 | [FiniteExtension/InertiaFrobenius](InertiaFrobenius.lean) → [SlopeDecomposition/DegreeCharacter](../SlopeDecomposition/DegreeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

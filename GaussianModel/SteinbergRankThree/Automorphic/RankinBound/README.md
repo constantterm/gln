@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [RankinBound/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `exists_growth`
 
-~~~lean
-theorem generic {B : Series S'} (c : B.IsCover) (n : A.Near B) (v i) : ‖A.α v i‖ ^ 2 < pnorm v := by
-~~~
+In this directory, [RankinBound.EulerFactors](EulerFactors.lean#L180) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-structure Normal (ψ : Hecke F) : Prop where
-~~~
+$$
+\exists \theta \ge 0 , \mathsf{Growth} \thinspace A . \mathsf{coeff} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_growth :
+    ∃ θ ≥ 0, Growth A.coeff θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mass"]
+    m1["RankinBound.EulerFactors"]
+    m2["FourthMoment.<br/>EulerFactors"]
+    m3["ReflectedSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankinBound.Mass](Mass.lean) · [RankinBound.EulerFactors](EulerFactors.lean) · [FourthMoment.EulerFactors](../../../RankTwo/Automorphic/FourthMoment/EulerFactors.lean) · [RankinBound.ReflectedSize](ReflectedSize.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [RankinBound/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
 | SecondMoment | 1 | [RankinBound/Defs](Defs.lean) → [SecondMoment/DyadicMoments](../SecondMoment/DyadicMoments.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

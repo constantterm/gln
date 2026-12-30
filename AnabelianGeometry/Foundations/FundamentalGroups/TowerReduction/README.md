@@ -16,17 +16,56 @@ One exit from this directory is [AdjustmentLemmas](AdjustmentLemmas.lean), impor
 
 [TowerReduction/AdjustmentLemmas](AdjustmentLemmas.lean) → [Powers/CoprimePart](../../Algebra/Powers/CoprimePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjustmentLemmas.lean](AdjustmentLemmas.lean#L33) at line 33
+## Statement of `valuation_lt_one_iff_mem_and_mul_ne_one`
 
-~~~lean
-theorem valuationSubring_comap_ne_top_of_isAlgebraic {F M : Type} [Field F] [Field M] [Algebra F M] (halg : Algebra.IsAlgebraic F M)
-~~~
+In this directory, [TowerReduction.ValuationSubringLemmas](ValuationSubringLemmas.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L140) at line 140
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem constantReductionRankOne_of_gaussReduction (h : ConstantCurveGaussReduction) : ConstantReductionRankOne := by
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( W : \mathbf{N1} \thinspace E )$
+
+- $( x : E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in W \land \forall y \in W , x \cdot y \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_mul_ne_one
+    {E : Type}
+    [Field E]
+    (W : ValuationSubring E)
+    (x : E) :
+    W.valuation x < 1 ↔ x ∈ W ∧ ∀ y ∈ W, x * y ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationSubringLemmas"]
+    m1["AdjustmentLemmas"]
+    m2["ResidueAction"]
+    m3["UnramifiedTransport"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[TowerReduction.ValuationSubringLemmas](ValuationSubringLemmas.lean) · [TowerReduction.AdjustmentLemmas](AdjustmentLemmas.lean) · [TowerReductionGalois.ResidueAction](../TowerReductionGalois/ResidueAction.lean) · [TowerReductionResidue.UnramifiedTransport](../TowerReductionResidue/UnramifiedTransport.lean)
 
 ## Files here
 
@@ -89,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerSpecialization | 6 | [TowerReduction/InertiaAndParameters](InertiaAndParameters.lean) → [TowerSpecialization/Main](../TowerSpecialization/Main.lean) |
 | TowerReductionResidue | 5 | [TowerReduction/ValuationSubringLemmas](ValuationSubringLemmas.lean) → [TowerReductionResidue/UnramifiedTransport](../TowerReductionResidue/UnramifiedTransport.lean) |
 | FieldTheory | 4 | [TowerReduction/Defs](Defs.lean) → [AutomorphismExtension/FunctionField](../../FieldTheory/AutomorphismExtension/FunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

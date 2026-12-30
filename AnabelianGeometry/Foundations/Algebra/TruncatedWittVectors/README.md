@@ -16,17 +16,48 @@ One exit from this directory is [LocalRing](LocalRing.lean), imported by [Assemb
 
 [TruncatedWittVectors/LocalRing](LocalRing.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalRing.lean](LocalRing.lean#L69) at line 69
+## Statement of `exists_inv_prime_mem_of_isUnit`
 
-~~~lean
-theorem truncatedWittLocal_holds : PadicSections.G.GeoOfTrU.TruncatedWittIsLocalRing := by
-~~~
+In this directory, [TruncatedWittVectors.LocalRing](LocalRing.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L123) at line 123
+- $( S : \mathsf{Subring} \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem wf_prime_pow_isUnit_or_prime_dvd (k : Type) [Field k] [CharP k p] (om : TeichmullerMapData k p) (N : ℕ) (hN : 1 ≤ N) :
-~~~
+- $( \mathsf{hp} : \mathsf{IsUnit} \thinspace ( p : S ) )$
+
+The conclusion is
+
+$$
+\exists v \in S , ( p : \mathsf{PadicAlgCl} \thinspace p ) \cdot v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv_prime_mem_of_isUnit
+    (S : Subring (PadicAlgCl p))
+    (hp : IsUnit (p : S)) :
+    ∃ v ∈ S, (p : PadicAlgCl p) * v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Units"]
+    m1["LocalRing"]
+    m2["FromFibrePoints"]
+    m3["FromDigitWordLemma"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TruncatedWittVectors.Units](Units.lean) · [TruncatedWittVectors.LocalRing](LocalRing.lean) · [FrobeniusModels.FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) · [FrobeniusModels.FromDigitWordLemma](../../Assembly/FrobeniusModels/FromDigitWordLemma.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TruncatedWittVectors/LocalRing](LocalRing.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

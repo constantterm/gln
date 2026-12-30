@@ -16,17 +16,47 @@ One exit from this directory is [SmallRemainder](SmallRemainder.lean), imported 
 
 [ChainIndependence/SmallRemainder](SmallRemainder.lean) → [RelativeCycles/Independence](../../../SolubleLayers/LinearMethod/RelativeCycles/Independence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallRemainder.lean](SmallRemainder.lean#L45) at line 45
+## Statement of `vectorChainBoundary_map_add`
 
-~~~lean
-theorem ArtinGalois.FactorFourHomologousChains.independenceOfFactorFour_holds : ArtinGalois.FactorFourHomologousChains.IndependenceOfFactorFour := by
-~~~
+In this directory, [ChainIndependence.LabellingChange](LabellingChange.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabellingChangeSmallRemainder.lean](LabellingChangeSmallRemainder.lean#L115) at line 115
+- $( z \thinspace z^{\prime} : \mathsf{VCh} \thinspace X )$
 
-~~~lean
-theorem ArtinGalois.FactorFourHomologousChains.labelChangeOfFactorFour_holds : ArtinGalois.FactorFourHomologousChains.LabelChangeOfFactorFour := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bdV} \thinspace X \thinspace ( z + z^{\prime} ) = \mathsf{bdV} \thinspace X \thinspace z + \mathsf{bdV} \thinspace X \thinspace z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorChainBoundary_map_add
+    (z z' : VCh X) :
+    bdV X (z + z') = bdV X z + bdV X z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeTerms"]
+    m1["LabellingChange"]
+    m2["LatticeVectorAnnihilator"]
+    m3["InvariantDensity"]
+    m4["LabellingChange<br/>SmallRemainder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologicalEigenvalue.HeckeTerms](../../HeckeAlgebras/CohomologicalEigenvalue/HeckeTerms.lean) · [ChainIndependence.LabellingChange](LabellingChange.lean) · [ShortVectors.LatticeVectorAnnihilator](../../Lattices/ShortVectors/LatticeVectorAnnihilator.lean) · [ConeQuotientIntegration.InvariantDensity](../../AutomorphicForms/ConeQuotientIntegration/InvariantDensity.lean) · [ChainIndependence.LabellingChangeSmallRemainder](LabellingChangeSmallRemainder.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeChains | 3 | [ChainIndependence/HomologousChains](HomologousChains.lean) → [RelativeChains/Independence](../RelativeChains/Independence.lean) |
 | SolubleLayers | 3 | [ChainIndependence/LabellingChangeSmallRemainder](LabellingChangeSmallRemainder.lean) → [RelativeCycles/Independence](../../../SolubleLayers/LinearMethod/RelativeCycles/Independence.lean) |
 | TwistedChains | 1 | [ChainIndependence/SmallRemainder](SmallRemainder.lean) → [TwistedChains/Defs](../TwistedChains/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Dual](Dual.lean), imported by [GeneralLinear/Ev
 
 [WhittakerFunctions/Dual](Dual.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L9) at line 9
+## Statement of `mul_ev`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+In this directory, [WhittakerFunctions.UnramifiedCharacter](UnramifiedCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rays.lean](Rays.lean#L19) at line 19
+- $( \mathsf{Bs} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( D : \mathsf{Ad} \thinspace k )$
+
+- $( z : v . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+D \cdot \mathsf{ev} \thinspace v \thinspace z = \mathsf{ev} \thinspace v \thinspace ( \mathsf{pv} \thinspace v \thinspace D \cdot z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_ev
+    (Bs : AdeleComponentProperties k)
+    (v : Pl k)
+    (D : Ad k)
+    (z : v.adicCompletion k) :
+    D * ev v z = ev v (pv v D * z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerRecurrences"]
+    m1["UnramifiedCharacter"]
+    m2["IdeleOfInteger"]
+    m3["IntegralRootGroup"]
+    m4["ChoiceOfPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RecurrencesAndSeparation.WhittakerRecurrences](../../../RecurrencesAndSeparation/WhittakerRecurrences.lean) · [WhittakerFunctions.UnramifiedCharacter](UnramifiedCharacter.lean) · [LevelFunctionalEquation.IdeleOfInteger](../../LevelFunctionalEquation/IdeleOfInteger.lean) · [Newforms.IntegralRootGroup](../Newforms/IntegralRootGroup.lean) · [SteinbergConverse.ChoiceOfPlaces](../../../NumberFields/AutomorphicForms/SteinbergConverse/ChoiceOfPlaces.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassAdmissibility | 3 | [WhittakerFunctions/FormsOfClass](FormsOfClass.lean) → [ClassAdmissibility/LevelIdempotent](../../ClassAdmissibility/LevelIdempotent.lean) |
 | EveryPlace | 3 | [WhittakerFunctions/Dual](Dual.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalGroups | 2 | [WhittakerFunctions/FormsOfClass](FormsOfClass.lean) → [LocalGroups/FiniteIndexMean](../LocalGroups/FiniteIndexMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

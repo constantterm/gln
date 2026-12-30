@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CoefficientLattice/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `lt_one_le`
 
-~~~lean
-theorem ArtinGalois.DC.coefficientsOfWeylLattice_holds : ArtinGalois.DC.CoefficientsOfWeylLattice := by
-~~~
+In this directory, [CoefficientLattice.EmbeddingCount](EmbeddingCount.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactors.lean](LocalFactors.lean#L74) at line 74
+- $\lbrace a : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem factor_other {p : ℕ} [hp : Fact p.Prime] (F : DefiniteUnitaryGroup.Frame N B C S) (w₀ : Pl k) (h₀ : w₀ ∉ S)
-~~~
+- $( \mathsf{ha} : a \lt 1 )$
+
+The conclusion is
+
+$$
+a \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_le
+    {a : WithZero (Multiplicative ℤ)}
+    (ha : a < 1) :
+    a ≤ WithZero.exp (-1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingsAndPlaces"]
+    m1["EmbeddingCount"]
+    m2["WeightSum"]
+    m3["WeylLatticeBound"]
+    m4["PadicWeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DefiniteUnitaryGroups.EmbeddingsAndPlaces](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/EmbeddingsAndPlaces.lean) · [CoefficientLattice.EmbeddingCount](EmbeddingCount.lean) · [CoefficientLattice.WeightSum](WeightSum.lean) · [CoefficientLattice.WeylLatticeBound](WeylLatticeBound.lean) · [SupercuspidalCongruences.PadicWeight](../../../../Functoriality/SmallRank/PadicGroups/SupercuspidalCongruences/PadicWeight.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [CoefficientLattice/Main](Main.lean) → [CoefficientSystem/Defs](../../../AllFieldsProofs/AdelicLevels/ResidualEigenform/Model/CoefficientSystem/Defs.lean) |
 | SolubleLayers | 1 | [CoefficientLattice/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

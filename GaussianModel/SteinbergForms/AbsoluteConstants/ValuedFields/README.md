@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteConstant
 
 [ValuedFields/Main](Main.lean) → [GroundFields/Limit](../GroundFields/Limit.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_toMap`
 
-~~~lean
-theorem AbsoluteOver.exists_valued (v : Prevaluation F) {e : PartialFieldEmb v.const k} (h : AbsoluteOver e) :
-~~~
+In this directory, [ValuedFields.IntegralOperators](IntegralOperators.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adic.lean](Adic.lean#L52) at line 52
+- $( a : F . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem adic_of_valued (h : IsScalingEmbedding σ c) : Picard.Adic σ :=
-~~~
+The conclusion is
+
+$$
+\exists b , \mathsf{toMap} \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_toMap
+    (a : F.Map Unit Unit) :
+    ∃ b, toMap b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorField"]
+    m1["IntegralOperators"]
+    m2["ResidueField"]
+    m3["PoleRanks"]
+    m4["Depth"]
+    m5["FactorExchange"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.OperatorField](../../../Foundations/Laurent/OperatorCorrespondence/OperatorField.lean) · [ValuedFields.IntegralOperators](IntegralOperators.lean) · [Valuation.ResidueField](../../../MaassForms/Reduction/Valuation/ResidueField.lean) · [ValuationRanks.PoleRanks](../../../MaassForms/Reduction/ValuationRanks/PoleRanks.lean) · [ValuedFields.Depth](Depth.lean) · [ValuedFields.FactorExchange](FactorExchange.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroundFields | 1 | [ValuedFields/Main](Main.lean) → [GroundFields/Limit](../GroundFields/Limit.lean) |
 | Lifting | 1 | [ValuedFields/Adic](Adic.lean) → [AbsoluteField/CountableEmbeddings](../../Lifting/AbsoluteField/CountableEmbeddings.lean) |
 | Local | 1 | [ValuedFields/IntegralOperators](IntegralOperators.lean) → [SpecialPoints/IntegralProjections](../../Local/SpecialPoints/IntegralProjections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

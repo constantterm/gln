@@ -16,17 +16,58 @@ One exit from this directory is [AdaptedModulusLemmas](AdaptedModulusLemmas.lean
 
 [Preparation/AdaptedModulusLemmas](AdaptedModulusLemmas.lean) → [LevelFunctionalEquation/IdeleOfInteger](../../LevelFunctionalEquation/IdeleOfInteger.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdaptedModulusLemmas.lean](AdaptedModulusLemmas.lean#L25) at line 25
+## Statement of `itg`
 
-~~~lean
-theorem neg_log_nonneg_of_le_one (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 1) : 0 ≤ -Real.log x :=
-~~~
+In this directory, [Preparation.EmbeddingContinuity](EmbeddingContinuity.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddingContinuity.lean](EmbeddingContinuity.lean#L44) at line 44
+- $( \mathsf{hb} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem cont_map {R R' : Type} [CommRing R] [TopologicalSpace R] [CommRing R'] [TopologicalSpace R'] {m : ℕ} (f : R →+* R')
-~~~
+- $( \mathsf{hb}^{\prime} : \mathbf{N1} \thinspace k^{\prime} )$
+
+- $( X : \mathsf{Ext} \thinspace k \thinspace k^{\prime} )$
+
+- $( x : \mathsf{Ad} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`, $\mathbf{N2}$ denotes `IsIntegralAdele`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace ( X . \iota \thinspace x ) \leftrightarrow \mathbf{N2}_{2} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem itg
+    (hb : AdeleComponentProperties k)
+    (hb' : AdeleComponentProperties k')
+    (X : Ext k k')
+    (x : Ad k) :
+    IsIntegralAdele₂ (X.ι x) ↔ IsIntegralAdele₂ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingNorms"]
+    m1["EmbeddingContinuity"]
+    m2["ExtensionEmbedding"]
+    m3["HeightLowerBound"]
+    m4["DeterminantBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Preparation.EmbeddingNorms](EmbeddingNorms.lean) · [Preparation.EmbeddingContinuity](EmbeddingContinuity.lean) · [Preparation.ExtensionEmbedding](ExtensionEmbedding.lean) · [TwistsAndSmoothing.HeightLowerBound](../../TwistsAndSmoothing/HeightLowerBound.lean) · [Counting.DeterminantBound](../../ConverseTheoremPreliminaries/Counting/DeterminantBound.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 1 | [Preparation/EmbeddingContinuity](EmbeddingContinuity.lean) → [Counting/DeterminantBound](../../ConverseTheoremPreliminaries/Counting/DeterminantBound.lean) |
 | FunctionalEquationLevel | 1 | [Preparation/AdaptedModulusLemmas](AdaptedModulusLemmas.lean) → [Growth/Part01](../../FunctionalEquationLevel/Growth/Part01.lean) |
 | LevelFunctionalEquation | 1 | [Preparation/AdaptedModulusLemmas](AdaptedModulusLemmas.lean) → [LevelFunctionalEquation/IdeleOfInteger](../../LevelFunctionalEquation/IdeleOfInteger.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

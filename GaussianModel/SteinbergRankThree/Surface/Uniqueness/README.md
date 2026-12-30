@@ -16,17 +16,48 @@ One exit from this directory is [WidthAdditivity](WidthAdditivity.lean), importe
 
 [Uniqueness/WidthAdditivity](WidthAdditivity.lean) → [WildClass/VolumeLimit](../../Picard/WildClass/VolumeLimit.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WidthAdditivity.lean](WidthAdditivity.lean#L9) at line 9
+## Statement of `excess_preimage_eq_excess_image₄`
 
-~~~lean
-theorem isAdditive (u : S.nhd ∈ 𝓝ˢ (U : Set G)) : (v.polarised U u).IsAdditive := by
-~~~
+In this directory, [Uniqueness.Gluing](Gluing.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L120) at line 120
+- $( f : \Omega . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem exists_fills (q : v.const Q) (e : sys N A = v.pad L β * v.pad T α * sys Q ⊥) :
-~~~
+- $( N \thinspace A : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace N \thinspace ( f . \mathsf{preimage} \thinspace A ) = \mathsf{exc} \thinspace ( f . \mathsf{image} \thinspace N ) \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_preimage_eq_excess_image₄
+    (f : Ω.Map Unit Unit)
+    (N A : Ω.Sub Unit) :
+    exc N (f.preimage A) = exc (f.image N) A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassSpace"]
+    m1["Gluing"]
+    m2["Uniqueness"]
+    m3["Ultrapower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HodgeIndex.ClassSpace](../../HodgeIndex/ClassSpace.lean) · [Uniqueness.Gluing](Gluing.lean) · [Surface.Uniqueness](../Uniqueness.lean) · [RationalFrames.Ultrapower](../RationalFrames/Ultrapower.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 8 | [Uniqueness/Product](Product.lean) → [Boxes/Main](../../Descent/Tower/Boxes/Main.lean) |
 | Uniqueness.lean | 3 | [Uniqueness/Gluing](Gluing.lean) → [Surface/Uniqueness](../Uniqueness.lean) |
 | Picard | 2 | [Uniqueness/WidthAdditivity](WidthAdditivity.lean) → [WildClass/VolumeLimit](../../Picard/WildClass/VolumeLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

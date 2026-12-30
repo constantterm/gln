@@ -16,17 +16,58 @@ One exit from this directory is [CharacterWeights](CharacterWeights.lean), impor
 
 [LatticeHodgeTateWeights/CharacterWeights](CharacterWeights.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterWeights.lean](CharacterWeights.lean#L84) at line 84
+## Statement of `exists_matrixLeadingTerm_mul_eq_one`
 
-~~~lean
-theorem index_two {K : IntermediateField ℚ_[p] (Qp p)}
-~~~
+In this directory, [LatticeHodgeTateWeights.TriangularReduction](TriangularReduction.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularReduction.lean](TriangularReduction.lean#L84) at line 84
+- $\lbrace M \thinspace M^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{BdR} \thinspace p ) \rbrace$
 
-~~~lean
-theorem hasHodgeTateWeights_of_triangular {ρ : LRep p 2} (ho : IsOpen (H : Set (Γ p))) (hrep : IsRepL H ρ) (s : Γ p)
-~~~
+- $( h : \forall i \thinspace j , M \thinspace i \thinspace j \in \mathsf{Fil} \thinspace p \thinspace 0 )$
+
+- $( h^{\prime} : \forall i \thinspace j , M^{\prime} \thinspace i \thinspace j \in \mathsf{Fil} \thinspace p \thinspace 0 )$
+
+- $( e : M \cdot M^{\prime} = 1 )$
+
+Here $\mathbf{N1}$ denotes `MatrixLeadingTerm`.
+
+The conclusion is
+
+$$
+\exists N \thinspace N^{\prime} , \mathbf{N1} \thinspace M \thinspace N \land N \cdot N^{\prime} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_matrixLeadingTerm_mul_eq_one
+    {M M' : Matrix (Fin 2) (Fin 2) (BdR p)}
+    (h : ∀ i j, M i j ∈ Fil p 0)
+    (h' : ∀ i j, M' i j ∈ Fil p 0)
+    (e : M * M' = 1) :
+    ∃ N N', MatrixLeadingTerm M N ∧ N * N' = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["TriangularReduction"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["CharacterWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [LatticeHodgeTateWeights.TriangularReduction](TriangularReduction.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [LatticeHodgeTateWeights.CharacterWeights](CharacterWeights.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [LatticeHodgeTateWeights/CharacterWeights](CharacterWeights.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

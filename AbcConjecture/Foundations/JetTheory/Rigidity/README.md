@@ -16,17 +16,52 @@ One exit from this directory is [DifferenceLaw](DifferenceLaw.lean), imported by
 
 [Rigidity/DifferenceLaw](DifferenceLaw.lean) → [JetTheory/Rigidity](../Rigidity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DifferenceLaw.lean](DifferenceLaw.lean#L46) at line 46
+## Statement of `exists_isGradingIdempotent`
 
-~~~lean
-theorem map_sub_jointLaw_box (h : Opp n n') (hx : Keeps n n' x) (hy : Keeps n n' y) :
-~~~
+In this directory, [Rigidity.TwoGradings](TwoGradings.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductCones.lean](ProductCones.lean#L100) at line 100
+- $( h : \mathsf{Fil} . \mathsf{Opp} \thinspace a \thinspace b )$
 
-~~~lean
-theorem prod_box {x x' y y' : X} (hx : x ∈ 𝒦) (hx' : x' ∈ 𝒦) (hy : y ∈ 𝒦') (hy' : y' ∈ 𝒦') :
-~~~
+- $( t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `IsGradingIdempotent`.
+
+The conclusion is
+
+$$
+\exists e , \mathbf{N1} \thinspace a \thinspace b \thinspace e \land \mathsf{mapEnd} \thinspace e \thinspace \top = a . \mathsf{step} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isGradingIdempotent
+    (h : Fil.Opp a b)
+    (t : ℝ) :
+    ∃ e, IsGradingIdempotent a b e ∧ mapEnd e ⊤ = a.step t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["TwoGradings"]
+    m2["FiniteLength<br/>Endomorphisms"]
+    m3["GradedAlongFiltration"]
+    m4["Rigidity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HadamardValuedLattices.Levels](../../HadamardValuedLattices/Levels.lean) · [Rigidity.TwoGradings](TwoGradings.lean) · [HadamardValuedLattices.FiniteLengthEndomorphisms](../../HadamardValuedLattices/FiniteLengthEndomorphisms.lean) · [HadamardValuedLattices.GradedAlongFiltration](../../HadamardValuedLattices/GradedAlongFiltration.lean) · [JetTheory.Rigidity](../Rigidity.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Rigidity.lean | 3 | [Rigidity/DifferenceLaw](DifferenceLaw.lean) → [JetTheory/Rigidity](../Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [ClassFromTower](ClassFromTower.lean), imported 
 
 [Towers/ClassFromTower](ClassFromTower.lean) → [ClosedSurfaceGroups/TowerExistence](../../TowerExistence.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClassFromTower.lean](ClassFromTower.lean#L90) at line 90
+## Statement of `to_anti`
 
-~~~lean
-theorem visibleClassFromTower_holds₄ (hI : In p) : TowerData₂.VisibleClassFromTower p := by
-~~~
+In this directory, [Towers.FiniteInvariants](FiniteInvariants.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointLemmas.lean](PointLemmas.lean#L30) at line 30
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem top_beta_add {X : Ctx p} {M : Mod X} (z : Pt M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["FiniteInvariants"]
+    m2["FormDetection"]
+    m3["TowerExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Definitions.Notation](../Definitions/Notation.lean) · [Towers.FiniteInvariants](FiniteInvariants.lean) · [Chains.FormDetection](../Chains/FormDetection.lean) · [Towers.TowerExistence](TowerExistence.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Persistence | 2 | [Towers/SubgroupIndex](SubgroupIndex.lean) → [Persistence/EquivariantForms](../Persistence/EquivariantForms.lean) |
 | Stabilisers | 1 | [Towers/PointLemmas](PointLemmas.lean) → [Stabilisers/FreeChainStabiliser](../Stabilisers/FreeChainStabiliser.lean) |
 | TowerExistence.lean | 1 | [Towers/ClassFromTower](ClassFromTower.lean) → [ClosedSurfaceGroups/TowerExistence](../../TowerExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

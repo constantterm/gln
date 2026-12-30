@@ -16,17 +16,49 @@ One exit from this directory is [ExistenceAndTwists](ExistenceAndTwists.lean), i
 
 [Steinberg/ExistenceAndTwists](ExistenceAndTwists.lean) → [DefiniteUnitaryGroups/LocalDivisionAlgebraNorms](../../AutomorphicForms/DefiniteUnitaryGroups/LocalDivisionAlgebraNorms.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceAndTwists.lean](ExistenceAndTwists.lean#L86) at line 86
+## Statement of `s0`
 
-~~~lean
-theorem ess (n0 : 0 < n) (g : ρ.Good) {t} (h : HasExponentFormula ρ 1 t) : DefiniteUnitaryGroup.EssSq ρ := by
-~~~
+In this directory, [Steinberg.JacquetFiltration](JacquetFiltration.lean#L861) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacquetFiltration.lean](JacquetFiltration.lean#L961) at line 961
+- $\lbrace i : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem hc_st {ρ : Rp (GG v n)} {T : InducedTrivialRep v n →ₗ[ℂ] ρ.Y} (g : ρ.Good) (hT : Function.Surjective T) (e : EqOn (XX v n) ρ.π ⊤ T) :
-~~~
+The conclusion is
+
+$$
+s \thinspace i = 1 \leftrightarrow ( i : \mathbb{N} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s0
+    {i : Fin N} :
+    s i = 1 ↔ (i : ℕ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviSubgroups"]
+    m1["JacquetFiltration"]
+    m2["ShortNames"]
+    m3["JacquetModules"]
+    m4["EllipticCharacter"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BernsteinBlocks.LeviSubgroups](../BernsteinBlocks/LeviSubgroups.lean) · [Steinberg.JacquetFiltration](JacquetFiltration.lean) · [Compatibility.ShortNames](../../../../ForMathlib/Compatibility/ShortNames.lean) · [SquareIntegrable.JacquetModules](../SquareIntegrable/JacquetModules.lean) · [Steinberg.EllipticCharacter](EllipticCharacter.lean) · [ClozelConjugation.Main](../../AutomorphicForms/ClozelConjugation/Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [Steinberg/ExistenceAndTwists](ExistenceAndTwists.lean) → [DefiniteUnitaryGroups/LocalDivisionAlgebraNorms](../../AutomorphicForms/DefiniteUnitaryGroups/LocalDivisionAlgebraNorms.lean) |
 | Reciprocity | 1 | [Steinberg/JacquetFiltration](JacquetFiltration.lean) → [Parahorics/ProPIwahori](../../../../Reciprocity/RegularWeight/PadicGroups/Parahorics/ProPIwahori.lean) |
 | Statements | 1 | [Steinberg/ExistenceAndTwists](ExistenceAndTwists.lean) → [LocalLanglands/EssentiallySquareIntegrable](../../../Statements/PadicGroups/LocalLanglands/EssentiallySquareIntegrable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

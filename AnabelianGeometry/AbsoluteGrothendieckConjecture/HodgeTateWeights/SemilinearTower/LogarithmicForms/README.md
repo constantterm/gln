@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [LogarithmicForms/Main](Main.lean) → [SemilinearTower/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `valuationSubring_valuation_lt_one_iff_inv_notMem₂`
 
-~~~lean
-theorem logarithmic_forms_of_homomorphisms (hHy : EtaExistsUnique p) (hFld : EtaBoundByIndex p) (hGal : GaloisTheoryStatement p)
-~~~
+In this directory, [LogarithmicForms.PlaceExtension](PlaceExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomomorphismForm.lean](HomomorphismForm.lean#L15) at line 15
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_logFormPullbackAt_of_isHom₈ (hHy : EtaExistsUnique p) (hEta : AbsoluteGrothendieck.GaussFieldAbelConverse.EtaFormProperties) (hFld : EtaBoundByIndex p) (apply_eq_root_pow_mul : kummerFunc…
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( O : \mathbf{N1} \thinspace L )$
+
+- $( z : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubring_valuation_lt_one_iff_inv_notMem₂
+    {L : Type}
+    [Field L]
+    (O : ValuationSubring L)
+    (z : L) :
+    O.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m2["Logarithmic<br/>DerivativeAtPoint"]
+    m3["BranchPlaces"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LogarithmicForms.RootsOfUnity](RootsOfUnity.lean) · [LogarithmicForms.PlaceExtension](PlaceExtension.lean) · [LogarithmicForms.LogarithmicDerivativeAtPoint](LogarithmicDerivativeAtPoint.lean) · [LogarithmicForms.BranchPlaces](BranchPlaces.lean) · [LogarithmicForms.PlaceExtension](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/LogarithmicForms/PlaceExtension.lean)
 
 ## Files here
 
@@ -74,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCharacters | 1 | [LogarithmicForms/RootsOfUnity](RootsOfUnity.lean) → [KummerCharacters/KummerExponents](../../KummerCharacters/KummerExponents.lean) |
 | KummerOrders | 1 | [LogarithmicForms/KummerStatement](KummerStatement.lean) → [KummerOrders/Main](../KummerOrders/Main.lean) |
 | Main.lean | 1 | [LogarithmicForms/Main](Main.lean) → [SemilinearTower/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

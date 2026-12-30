@@ -16,17 +16,63 @@ One exit from this directory is [StrongMultiplicityOne](StrongMultiplicityOne.le
 
 [PairingFiniteness/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [InvariantPairing/Finiteness](../../AutomorphicForms/InvariantPairing/Finiteness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L10) at line 10
+## Statement of `mc`
 
-~~~lean
-def ProjectionTwistConductorBound : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (N : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)) (F : RamanujanSelberg.G k N → ℂ),
-~~~
+In a related module on the import path, [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeOperators.lean](HeckeOperators.lean#L8) at line 8
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsHeckeAlgebraOperator₂ {k : Fld} [NumberField k] {N : ℕ} (Sg : Finset (RamanujanSelberg.Pl k)) (A : (RamanujanSelberg.G k N → ℂ) → RamanujanSelberg.G k N → ℂ)
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $\lbrace U : \mathsf{Subgroup} \thinspace H \rbrace$
+
+- $\lbrace g : H \rbrace$
+
+- $( x : U )$
+
+Here $\mathbf{N1}$ denotes `TameTaylorWilesSystems`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} . \mathsf{cap} \thinspace U \thinspace U \thinspace g \leftrightarrow g^{-1} \cdot x . 1 \cdot g \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mc
+    {H : Type}
+    [Group H]
+    {U : Subgroup H}
+    {g : H}
+    (x : U) :
+    x ∈ TameTaylorWilesSystems.cap U U g ↔ g⁻¹ * x.1 * g ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["PairingForms"]
+    m2["CuspidalSpan"]
+    m3["FinitenessOverCMFields"]
+    m4["StrongMultiplicityOne"]
+    m5["HeckeOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [PairingFiniteness.PairingForms](PairingForms.lean) · [LocalReciprocity.CuspidalSpan](../../AutomorphicForms/LocalReciprocity/CuspidalSpan.lean) · [SpectralMembers.FinitenessOverCMFields](../SpectralMembers/FinitenessOverCMFields.lean) · [PairingFiniteness.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [PairingFiniteness.HeckeOperators](HeckeOperators.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 8 | [PairingFiniteness/HeckeOperators](HeckeOperators.lean) → [InvariantPairing/HeckeAdjoint](../../AutomorphicForms/InvariantPairing/HeckeAdjoint.lean) |
 | ConditionalForms | 2 | [PairingFiniteness/HeckeOperators](HeckeOperators.lean) → [ConditionalForms/Part20](../ConditionalForms/Part20.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

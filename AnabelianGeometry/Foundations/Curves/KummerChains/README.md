@@ -16,17 +16,52 @@ One exit from this directory is [Invariant](Invariant.lean), imported by [Fundam
 
 [KummerChains/Invariant](Invariant.lean) → [GenusZeroFiniteness/CoordinateChange](../../FundamentalGroups/GenusZeroFiniteness/CoordinateChange.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Invariant.lean](Invariant.lean#L14) at line 14
+## Statement of `overPtE`
 
-~~~lean
-def GeneratesRationalCoordinate (z : AlgebraicClosure (RatFunc k)) : Prop :=
-~~~
+In this directory, [KummerChains.Places](Places.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( x : \mathsf{Option} \thinspace k )$
 
-~~~lean
-def TowerPlaceHasValue {k : Type} [Field k] {l n : ℕ} {a : Fin n → Option k}
-~~~
+- $( V : \mathsf{HPlace} \thinspace k \thinspace ( \mathsf{RatFunc} \thinspace k ) )$
+
+The conclusion is
+
+$$
+\mathsf{OverPt} \thinspace x \thinspace V \leftrightarrow \mathsf{vF} \thinspace V . 1 \thinspace \mathsf{RatFunc} . X \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem overPtE
+    (x : Option k)
+    (V : HPlace k (RatFunc k)) :
+    OverPt x V ↔ vF V.1 RatFunc.X x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Invariant"]
+    m1["Places"]
+    m2["ValueUnderMoebius"]
+    m3["ValueUnderRoot"]
+    m4["Main"]
+    m5["ChainLiftLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerChains.Invariant](Invariant.lean) · [KummerChains.Places](Places.lean) · [KummerChains.ValueUnderMoebius](ValueUnderMoebius.lean) · [KummerChains.ValueUnderRoot](ValueUnderRoot.lean) · [KummerChains.Main](Main.lean) · [ReducedPlace.ChainLiftLemmas](../../Valuations/ReducedPlace/ChainLiftLemmas.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 7 | [KummerChains/Invariant](Invariant.lean) → [GenusZeroFiniteness/CoordinateChange](../../FundamentalGroups/GenusZeroFiniteness/CoordinateChange.lean) |
 | FieldTheory | 5 | [KummerChains/Statement](Statement.lean) → [KummerOnChains/PowerFactorisation](../../FieldTheory/KummerOnChains/PowerFactorisation.lean) |
 | Valuations | 3 | [KummerChains/Main](Main.lean) → [ReducedPlace/ChainLift](../../Valuations/ReducedPlace/ChainLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

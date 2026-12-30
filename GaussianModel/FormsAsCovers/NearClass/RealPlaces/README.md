@@ -16,17 +16,47 @@ One exit from this directory is [LatticeTubes](LatticeTubes.lean), imported by [
 
 [RealPlaces/LatticeTubes](LatticeTubes.lean) → [Line/Tower](../../FormsAtInfinity/CuspFormClass/Line/Tower.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeTubes.lean](LatticeTubes.lean#L295) at line 295
+## Statement of `push_ne`
 
-~~~lean
-theorem Many.isQuarter {N d M} (h : IsQuarter pr N d M u) : IsQuarter (Many.pair pr) N d M fun q : Many n P j => u q.2 := fun q => by
-~~~
+In this directory, [RealPlaces.LatticePartitionOfUnity](LatticePartitionOfUnity.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RapidDecomposition.lean](RapidDecomposition.lean#L118) at line 118
+- $( \mathsf{ne} : \mathsf{push} \thinspace h \thinspace w \thinspace z \ne 0 )$
 
-~~~lean
-theorem exists_parts {δ : ℝ} (pδ : 0 < δ) : ∃ η > 0, ∀ f : Lattices n N → ℝ, IsRapid f → (∀ z, f z ≠ 0 → |spot z| < η) →
-~~~
+The conclusion is
+
+$$
+\exists g , \mathsf{about} \thinspace h \thinspace g = z \land w \thinspace ( \mathsf{columns} \thinspace g ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_ne
+    (ne : push h w z ≠ 0) :
+    ∃ g, about h g = z ∧ w (columns g) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weights"]
+    m1["LatticePartitionOfUnity"]
+    m2["LatticeAtlas"]
+    m3["RapidDecomposition"]
+    m4["PatchRadii"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RealPlaces.Weights](Weights.lean) · [RealPlaces.LatticePartitionOfUnity](LatticePartitionOfUnity.lean) · [GlobalAtlas.LatticeAtlas](../../SheafTests/GlobalAtlas/LatticeAtlas.lean) · [RealPlaces.RapidDecomposition](RapidDecomposition.lean) · [Tubes.PatchRadii](../../FormsAtInfinity/CuspFormClass/Tubes/PatchRadii.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAtInfinity | 15 | [RealPlaces/LatticeTubes](LatticeTubes.lean) → [Line/Tower](../../FormsAtInfinity/CuspFormClass/Line/Tower.lean) |
 | MainTheorem | 5 | [RealPlaces/RapidDecomposition](RapidDecomposition.lean) → [ExactTests/Scaling](../../MainTheorem/ExactTests/Scaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FreeIndexP/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L261) at line 261
+## Statement of `zmod_val_add_one_of_ne_neg_one`
 
-~~~lean
-theorem freeIndexPStep_holds : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.FreeStep_Cut p := by
-~~~
+In this directory, [FreeIndexP.Main](Main.lean#L164) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WreathProduct.lean](WreathProduct.lean#L48) at line 48
+- $( j : \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-lemma isPGroup_Z : IsPGroup p (Multiplicative (ZMod p)) :=
-~~~
+- $( \mathsf{hj} : j \ne - 1 )$
+
+The conclusion is
+
+$$
+( j + 1 ) . \mathsf{val} = j . \mathsf{val} + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma zmod_val_add_one_of_ne_neg_one
+    (j : ZMod p)
+    (hj : j ≠ -1) :
+    (j + 1).val = j.val + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WreathProduct"]
+    m1["FreeIndexP.Main"]
+    m2["OpenSubgroups.Main"]
+    m3["SchreierFormula"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FreeIndexP.WreathProduct](WreathProduct.lean) · [FreeIndexP.Main](Main.lean) · [OpenSubgroups.Main](../Main.lean) · [RankFormulas.SchreierFormula](../../PuncturedSurfaceWeights/RankFormulas/SchreierFormula.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FreeIndexP/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
 | PuncturedSurfaceWeights | 1 | [FreeIndexP/Main](Main.lean) → [RankFormulas/SchreierFormula](../../PuncturedSurfaceWeights/RankFormulas/SchreierFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,54 @@ One exit from this directory is [BoundedLevel](BoundedLevel.lean), imported by [
 
 [ToralForms/BoundedLevel](BoundedLevel.lean) → [ZetaOperator/ToralForms](../ToralForms.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedLevel.lean](BoundedLevel.lean#L135) at line 135
+## Statement of `deg_zero`
 
-~~~lean
-theorem exists_level (J : ∀ w : RamanujanSelberg.Pl K, Subgroup (GL (Fin N) (w.adicCompletion K))) (le : ∀ w, J w ≤ RamanujanSelberg.KO w N) (o : ∀ w, IsOpen (J w).carrier)
-~~~
+In this directory, [ToralForms.BoundedLevel](BoundedLevel.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
+
+- $\lbrace n : \mathbb{Z} \rbrace$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+( x . q : \mathbb{R} )^{n} = 1 \leftrightarrow n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_zero
+    {x : LocalCorrespondence.LF}
+    {n : ℤ} :
+    (x.q : ℝ) ^ n = 1 ↔ n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitForms"]
+    m1["BoundedLevel"]
+    m2["NeatLevels"]
+    m3["FullPrincipalSeries"]
+    m4["ToralForms"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitFields.LimitForms](../../Families/LimitFields/LimitForms.lean) · [ToralForms.BoundedLevel](BoundedLevel.lean) · [CohomologyClasses.NeatLevels](../CohomologyClasses/NeatLevels.lean) · [ZetaOperator.FullPrincipalSeries](../FullPrincipalSeries.lean) · [ZetaOperator.ToralForms](../ToralForms.lean) · [MirabolicTest.Main](../MirabolicTest/Main.lean)
 
 ## Files here
 
@@ -49,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MirabolicTest | 1 | [ToralForms/BoundedLevel](BoundedLevel.lean) → [MirabolicTest/Main](../MirabolicTest/Main.lean) |
 | ToralForms.lean | 1 | [ToralForms/BoundedLevel](BoundedLevel.lean) → [ZetaOperator/ToralForms](../ToralForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

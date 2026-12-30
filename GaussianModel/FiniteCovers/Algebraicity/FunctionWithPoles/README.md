@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Alg
 
 [FunctionWithPoles/Main](Main.lean) → [Algebraicity/Main](../Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `Model.Noise.mem_conj`
 
-~~~lean
-theorem Laws.hasRoots {G : Type} [Group G] [Finite G] {W : Ground G} (L : Laws W) : HasRoots (Nat.card G) W.Split := by
-~~~
+In this directory, [FunctionWithPoles.ConjugateIntegers](ConjugateIntegers.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrescribedPoles.lean](PrescribedPoles.lean#L52) at line 52
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem graphTheorem : GraphTheorem := by
-~~~
+The conclusion is
+
+$$
+x \in Y . \mathsf{conj} \thinspace X \leftrightarrow \forall \sigma , \mathsf{Conj} . \mathsf{get} \thinspace \sigma \thinspace x \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.Noise.mem_conj
+    {x} :
+    x ∈ Y.conj X ↔ ∀ σ, Conj.get σ x ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoiseCalculus.Main"]
+    m1["ConjugateIntegers"]
+    m2["TameNumbers.Main"]
+    m3["Defs"]
+    m4["LargeCommonDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[NoiseCalculus.Main](../NoiseCalculus/Main.lean) · [FunctionWithPoles.ConjugateIntegers](ConjugateIntegers.lean) · [TameNumbers.Main](../TameNumbers/Main.lean) · [FunctionWithPoles.Defs](Defs.lean) · [FunctionWithPoles.LargeCommonDivisors](LargeCommonDivisors.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FunctionWithPoles/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

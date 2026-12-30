@@ -16,17 +16,49 @@ One exit from this directory is [IntegralFrobeniusEigenvalues](IntegralFrobenius
 
 [SemistablePeriods/IntegralFrobeniusEigenvalues](IntegralFrobeniusEigenvalues.lean) → [WeilDeligne/Twist](../../GaloisRepresentations/WeilDeligne/Twist.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralFrobeniusEigenvalues.lean](IntegralFrobeniusEigenvalues.lean#L1412) at line 1412
+## Statement of `crys_sum`
 
-~~~lean
-theorem o_inv {v : Fl p} {l : B0 p →+ B0 p} (hl : IsBoundedPowerSeriesFunctional K v l) (h1 : l 1 = 1) {o t : B0 p}
-~~~
+In this directory, [SemistablePeriods.WeilDeligneStructure](WeilDeligneStructure.lean#L541) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilGroupDegrees.lean](WeilGroupDegrees.lean#L1419) at line 1419
+- $( e : \mathsf{IsSum} \thinspace H \thinspace \rho \thinspace \rho^{\prime} \thinspace \tau )$
 
-~~~lean
-theorem tensor_frobenius_iterate_galois_of_invariant {x : TT p} (h : ∀ u ∈ U, algClosureTensorMap (σT _ u) x = x) {g : Γ p} {k : ℕ} (hg : Deg g 0 k) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Crys} \thinspace H \thinspace \tau \leftrightarrow \mathsf{Crys} \thinspace H \thinspace \rho \land \mathsf{Crys} \thinspace H \thinspace \rho^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crys_sum
+    (e : IsSum H ρ ρ' τ) :
+    Crys H τ ↔ Crys H ρ ∧ Crys H ρ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralFrobenius<br/>Eigenvalues"]
+    m1["WeilDeligneStructure"]
+    m2["WeilGroupDegrees"]
+    m3["Defs"]
+    m4["PowersInOpenSubgroup"]
+    m5["WeilDeligne<br/>Irreducibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistablePeriods.IntegralFrobeniusEigenvalues](IntegralFrobeniusEigenvalues.lean) · [SemistablePeriods.WeilDeligneStructure](WeilDeligneStructure.lean) · [SemistablePeriods.WeilGroupDegrees](WeilGroupDegrees.lean) · [SemistablePeriods.Defs](Defs.lean) · [Slopes.PowersInOpenSubgroup](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) · [ResidualBasisIrreducibility.WeilDeligneIrreducibility](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/ResidualBasisIrreducibility/WeilDeligneIrreducibility.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SemistableFamilies | 12 | [SemistablePeriods/PeriodMatrixInvariants](PeriodMatrixInvariants.lean) → [SemistableFamilies/PeriodMatrixLaws](../SemistableFamilies/PeriodMatrixLaws.lean) |
 | TriangularPaths | 9 | [SemistablePeriods/Defs](Defs.lean) → [TriangularPaths/MonodromyCocycle](../TriangularPaths/MonodromyCocycle.lean) |
 | SemistableDeformations | 7 | [SemistablePeriods/Defs](Defs.lean) → [SemistableDeformations/IdempotentInvariants](../SemistableDeformations/IdempotentInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

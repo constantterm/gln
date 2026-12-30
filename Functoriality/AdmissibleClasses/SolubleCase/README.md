@@ -16,17 +16,47 @@ One exit from this directory is [Part06](Part06.lean), imported by [AdmissibleCl
 
 [SolubleCase/Part06](Part06.lean) → [IteratedClass/ClosureProperties](../IteratedClass/ClosureProperties.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L260) at line 260
+## Statement of `kerη`
 
-~~~lean
-theorem infinitesimalCharacter_zero_holds : Inf0 := infinitesimalCharacter_zero_of_admissibleCyclic I bct twF mA mB O.bcW (TotallyRealFunctoriality.real_place_restriction hx ArchimedeanWhittakerTheory.H…
-~~~
+In this directory, [SolubleCase.Part03](Part03.lean#L250) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part08.lean](Part08.lean#L473) at line 473
+- $( g : \mathsf{Gal} \thinspace c . F )$
 
-~~~lean
-theorem endRam (H : Prerequisites₂) (kd : AdmissibleClasses.P.MainClauseHypotheses AdmissibleFieldClass.A) (md : AdmissibleClasses.P.Mod AdmissibleFieldClass.IsAdmissible₃ AdmissibleFieldClass.A) (K : T…
-~~~
+The conclusion is
+
+$$
+c . \mathsf{sys} . \eta \thinspace g = 1 \leftrightarrow ( g : G ) \in \mathsf{Gal} \thinspace c . F_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kerη
+    (g : Gal c.F) :
+    c.sys.η g = 1 ↔ (g : G) ∈ Gal c.F₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["AlmostEverywhereMatching"]
+    m4["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SolubleCase.Basic](Basic.lean) · [SolubleCase.Part03](Part03.lean) · [SolubleCase.Part02](Part02.lean) · [SolubleArtin.AlmostEverywhereMatching](../../SmallRank/GaloisRepresentations/SolubleArtin/AlmostEverywhereMatching.lean) · [SolubleCase.Part04](Part04.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalityCriteria | 2 | [SolubleCase/Part08](Part08.lean) → [CuspidalityCriteria/Main](../CuspidalityCriteria/Main.lean) |
 | ExactLayer | 1 | [SolubleCase/Basic](Basic.lean) → [ExactLayer/Defs](../ExactLayer/Defs.lean) |
 | IteratedClass | 1 | [SolubleCase/Part06](Part06.lean) → [IteratedClass/ClosureProperties](../IteratedClass/ClosureProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

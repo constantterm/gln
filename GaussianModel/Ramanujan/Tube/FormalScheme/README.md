@@ -16,17 +16,47 @@ One exit from this directory is [Foliations/PBases](Foliations/PBases.lean), imp
 
 [Foliations/PBases](Foliations/PBases.lean) → [Chart/SmoothHull](../../../ArthurParameters/ShtukaModuli/Chart/SmoothHull.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Foliations/PBases.lean](Foliations/PBases.lean#L63) at line 63
+## Statement of `proj_left`
 
-~~~lean
-theorem exists_jacobian {x : Fin e ⊕ Fin d → A} (h : IsPBasis p x) (f : Fin d → A) : ∃ Δ : A,
-~~~
+In this directory, [FormalScheme.Foliation](Foliation.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Foliations/Completion.lean](Foliations/Completion.lean#L123) at line 123
+- $( f )$
 
-~~~lean
-theorem exists_pow (p : ℕ) [Fact p.Prime] [CharDvd S p] [Algebra.FiniteType k P] (φ : AdicCompletion I P →ₐ[k] S) (fin : φ.Finite) (n : ℕ)
-~~~
+The conclusion is
+
+$$
+C . \mathsf{proj} \thinspace ( \mathsf{rename} . \mathsf{inl} \thinspace f ) = C . \pi \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_left
+    (f) :
+    C.proj (rename .inl f) = C.π f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Foliation"]
+    m2["Sheet"]
+    m3["Gradient"]
+    m4["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Foliations.Main](Foliations/Main.lean) · [FormalScheme.Foliation](Foliation.lean) · [FormalScheme.Sheet](Sheet.lean) · [FormalScheme.Gradient](Gradient.lean) · [FormalScheme.Chart](Chart.lean)
 
 ## Subdirectories
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Components | 1 | [FormalScheme/LatticePair](LatticePair.lean) → [Components/Display](../Components/Display.lean) |
 | FormalSchemes | 1 | [Foliations/Completion](Foliations/Completion.lean) → [Completion/AdicCompletion](../../FormalSchemes/Completion/AdicCompletion.lean) |
 | Main.lean | 1 | [FormalScheme/Main](Main.lean) → [Tube/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [FixedVectorOperator](FixedVectorOperator.lean),
 
 [UnramifiedOperators/FixedVectorOperator](FixedVectorOperator.lean) → [BernsteinTypes/CharacteristicFunctionAction](../BernsteinTypes/CharacteristicFunctionAction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectorOperator.lean](FixedVectorOperator.lean#L88) at line 88
+## Statement of `go_iff`
 
-~~~lean
-theorem lr_ex {w : RamanujanSelberg.Pl D.K} (hw : D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w) (hh : RamifiedHeckeFunction D c W0) (hA : IsSupportedAtPlace₂ hh w) :
-~~~
+In this directory, [UnramifiedOperators.SphericalCriterion](SphericalCriterion.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalCriterion.lean](SphericalCriterion.lean#L51) at line 51
+- $\lbrace B : \mathsf{Base} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.unrLoc_holds : ArtinGalois.Fam.UnrLoc := by
-~~~
+- $( D : \mathsf{Datum} \thinspace B )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace D . K )$
+
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace ( w . \mathsf{adicCompletion} \thinspace D . K ) \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `IntegralGeneralLinear`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N2}_{3} \thinspace D \thinspace w \leftrightarrow g \in \mathbf{N1} . \mathsf{KO} \thinspace w \thinspace D . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem go_iff
+    {B : Base}
+    (D : Datum B)
+    (w : RamanujanSelberg.Pl D.K)
+    {g : GL (Fin D.N) (w.adicCompletion D.K)} :
+    g ∈ IntegralGeneralLinear₃ D w ↔ g ∈ RamanujanSelberg.KO w D.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelFiniteIndex"]
+    m1["SphericalCriterion"]
+    m2["CuspFormSpan.<br/>SphericalVector"]
+    m3["UnramifiedParameter.<br/>SphericalVector"]
+    m4["FixedPrimesPreliminaries"]
+    m5["Characteristic<br/>FunctionAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnramifiedOperators.LevelFiniteIndex](LevelFiniteIndex.lean) · [UnramifiedOperators.SphericalCriterion](SphericalCriterion.lean) · [CuspFormSpan.SphericalVector](../../AutomorphicForms/CuspFormSpan/SphericalVector.lean) · [UnramifiedParameter.SphericalVector](../../GaloisRepresentations/UnramifiedParameter/SphericalVector.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [BernsteinTypes.CharacteristicFunctionAction](../BernsteinTypes/CharacteristicFunctionAction.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BernsteinTypes | 2 | [UnramifiedOperators/FixedVectorOperator](FixedVectorOperator.lean) → [BernsteinTypes/CharacteristicFunctionAction](../BernsteinTypes/CharacteristicFunctionAction.lean) |
 | SolubleLayers | 2 | [UnramifiedOperators/HeckeOperator](HeckeOperator.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

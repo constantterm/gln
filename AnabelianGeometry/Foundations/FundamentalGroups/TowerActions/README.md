@@ -16,17 +16,49 @@ One exit from this directory is [Core](Core.lean), imported by [FieldTheory/Deri
 
 [TowerActions/Core](Core.lean) → [Derivations/OneDimensional](../../FieldTheory/Derivations/OneDimensional.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Core.lean](Core.lean#L163) at line 163
+## Statement of `pBasisDerivAddHom_self`
 
-~~~lean
-theorem exists_derivation_of_pBasis (h : RamifiedWittVectors.IsPBasis₂ p F (y : Ω)) :
-~~~
+In this directory, [TowerActions.Core](Core.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousActionStatements.lean](ContinuousActionStatements.lean#L13) at line 13
+$$
+( h : \mathbf{N1} . \mathsf{IsPBasis}_{2} \thinspace p \thinspace F \thinspace ( y : \Omega ) )
+$$
 
-~~~lean
-def Sa {K : Type} [Field K] (l : ℕ) {n : ℕ} (a : Fin n → Option (HE.Cl K)) (s : HE.GK K →* RingAut (MarkedLineTower l a)) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `RamifiedWittVectors`, $\mathbf{N2}$ denotes `PBasisDerivAddHom`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace h \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pBasisDerivAddHom_self
+    (h : RamifiedWittVectors.IsPBasis₂ p F (y : Ω)) :
+    PBasisDerivAddHom h y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["Core"]
+    m2["OneDimensional"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RamifiedWittVectors.Digits](../../Algebra/RamifiedWittVectors/Digits.lean) · [TowerActions.Core](Core.lean) · [Derivations.OneDimensional](../../FieldTheory/Derivations/OneDimensional.lean) · [LocalGammaFactor.Main](../../LFunctions/LocalGammaFactor/Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [TowerActions/Core](Core.lean) → [Derivations/OneDimensional](../../FieldTheory/Derivations/OneDimensional.lean) |
 | GaloisRepresentations | 1 | [TowerActions/FourPuncturedLineMovingCusp](FourPuncturedLineMovingCusp.lean) → [TripodFamily/Defs](../../GaloisRepresentations/TripodFamily/Defs.lean) |
 | Statements | 1 | [TowerActions/ContinuousActionStatements](ContinuousActionStatements.lean) → [OrbifoldLevels/SectionByLifts](../../Statements/OrbifoldLevels/SectionByLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

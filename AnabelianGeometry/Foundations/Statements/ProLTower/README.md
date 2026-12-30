@@ -16,17 +16,54 @@ One exit from this directory is [TowerLevel](TowerLevel.lean), imported by [Valu
 
 [ProLTower/TowerLevel](TowerLevel.lean) → [Inertia/InertiaClosed](../../Valuations/Inertia/InertiaClosed.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerLevel.lean](TowerLevel.lean#L18) at line 18
+## Statement of `act_ne_top`
 
-~~~lean
-def IsTowerLevel₂ (Y : AffineCurveCorrespondences.Cv (K0 p)) (E : IntermediateField (K0 p) (Ω0 p)) : Prop :=
-~~~
+In a related module on the import path, [Inertia.InertiaClosed](../../Valuations/Inertia/InertiaClosed.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSubgroup.lean](GeometricSubgroup.lean#L17) at line 17
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-def Γs (p : ℕ) [Fact p.Prime] (E : IntermediateField (FermatCoverSystems.K0 p) (FermatCoverSystems.Ω0 p)) : Subgroup (FermatCoverSystems.G0 p) where
-~~~
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{act} \thinspace g \thinspace w \ne \top \leftrightarrow w \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_ne_top
+    (g : HE.GK K)
+    (w : ValuationSubring (HE.Cl K)) :
+    HE.act g w ≠ ⊤ ↔ w ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerLevel"]
+    m1["InertiaClosed"]
+    m2["GeometricSubgroup"]
+    m3["Statement"]
+    m4["Clauses"]
+    m5["LargestPole"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m1 --> m5
+```
+
+[ProLTower.TowerLevel](TowerLevel.lean) · [Inertia.InertiaClosed](../../Valuations/Inertia/InertiaClosed.lean) · [ProLTower.GeometricSubgroup](GeometricSubgroup.lean) · [HurwitzFormula.Statement](../../Curves/HurwitzFormula/Statement.lean) · [ProLTower.Clauses](../../FundamentalGroups/ProLTower/Clauses.lean) · [TestFunctions.LargestPole](../../EtaleCohomology/TestFunctions/LargestPole.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [ProLTower/TowerLevel](TowerLevel.lean) → [Inertia/InertiaClosed](../../Valuations/Inertia/InertiaClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

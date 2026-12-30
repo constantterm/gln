@@ -16,17 +16,47 @@ One exit from this directory is [DifferentialConstant](DifferentialConstant.lean
 
 [BolIdentity/DifferentialConstant](DifferentialConstant.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DifferentialConstant.lean](DifferentialConstant.lean#L11) at line 11
+## Statement of `mp_add`
 
-~~~lean
-theorem main : St_k1 → ChainRuleAlongCurve → ElementaryMatricesGenerateUnipotent → St_D → BolLemma → BorelFunctionalIntertwiningMap → St_big1 → ExistsBumpNonzeroIntegral → ArchimedeanWhittakerIntegrals.…
-~~~
+In this directory, [BolIdentity.TorusCharacters](TorusCharacters.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantFields.lean](InvariantFields.lean#L184) at line 184
+- $( t \thinspace s \thinspace s^{\prime} : \mathbb{C} )$
 
-~~~lean
-theorem main : St_k1 → LieDerivativeRules → ChainRuleAlongCurve → St_ext → St_D := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mp} \thinspace t \thinspace ( s + s^{\prime} ) = \mathsf{mp} \thinspace t \thinspace s \cdot \mathsf{mp} \thinspace t \thinspace s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_add
+    (t s s' : ℂ) :
+    mp t (s + s') = mp t s * mp t s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneFactorisation"]
+    m1["TorusCharacters"]
+    m2["Main"]
+    m3["BruhatDecay"]
+    m4["ExponentArithmetic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BolIdentity.RankOneFactorisation](RankOneFactorisation.lean) · [BolIdentity.TorusCharacters](TorusCharacters.lean) · [BolIdentity.Main](Main.lean) · [Sorting.BruhatDecay](../Sorting/BruhatDecay.lean) · [Sorting.ExponentArithmetic](../Sorting/ExponentArithmetic.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [BolIdentity/DifferentialConstant](DifferentialConstant.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Sorting | 3 | [BolIdentity/TorusCharacters](TorusCharacters.lean) → [Sorting/BruhatDecay](../Sorting/BruhatDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

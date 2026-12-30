@@ -16,17 +16,51 @@ One exit from this directory is [GaussPointClasses](GaussPointClasses.lean), imp
 
 [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [NonsplitLocalTheorem/BranchPointSection](../../BranchPointSection.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussPointClasses.lean](GaussPointClasses.lean#L117) at line 117
+## Statement of `inertiaPartOfInf₂_le`
 
-~~~lean
-theorem ex_of (hL : LinkStatement p) (h1 : CleanPairModule₂ p) (h2 : Full_Cut p) (h3 : Rk_Cut p) (h4 : Dim_Cut p)
-~~~
+In this directory, [GaussFields.InertiaRestriction](InertiaRestriction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem w71_Ex : GaussPointExistence₃ p := Ex.ex_main p (Gf.isCompatibleRootsOfUnity_eps p) (Gf.nonempty_gaussField p)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInf`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf₂_le
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInf₂ A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["InertiaRestriction"]
+    m2["Notation"]
+    m3["Main"]
+    m4["InitialStep"]
+    m5["FullModulePullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](GaussPointClasses.lean) · [GaussFields.InertiaRestriction](InertiaRestriction.lean) · [NonsplitLocalTheorem.Notation](../../Notation.lean) · [GaussFields.Main](Main.lean) · [Levels.InitialStep](../Levels/InitialStep.lean) · [BranchPoint.FullModulePullback](../BranchPoint/FullModulePullback.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassChains | 10 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [ClassChains/ClassFromTower](../ClassChains/ClassFromTower.lean) |
 | TowerForms | 9 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [TowerForms/Main](../TowerForms/Main.lean) |
 | Levels | 8 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [Levels/InitialStep](../Levels/InitialStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [GeneratorCongruence](GeneratorCongruence.lean),
 
 [TameInertia/GeneratorCongruence](GeneratorCongruence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorCongruence.lean](GeneratorCongruence.lean#L96) at line 96
+## Statement of `k5`
 
-~~~lean
-theorem ArtinGaloisProofs.RigidityLimitStep.tauC_holds : ArtinGaloisProofs.RigidityLimitStep.AgreeOnTameGenerators := by
-~~~
+In this directory, [TameInertia.Idempotents](Idempotents.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorExistence.lean](GeneratorExistence.lean#L5) at line 5
+- $( f \thinspace D \thinspace X : R )$
 
-~~~lean
-theorem ArtinGalois.BNodes34.tameEx_holds : ArtinGalois.BNodes34.TameEx := by
-~~~
+- $( \mathsf{hF} : f \cdot f = f )$
+
+The conclusion is
+
+$$
+X \cdot f \cdot ( 1 - ( f + f ) + D ) = - ( X \cdot f ) + X \cdot f \cdot D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k5
+    (f D X : R)
+    (hF : f * f = f) :
+    X * f * (1 - (f + f) + D) = -(X * f) + X * f * D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallElements"]
+    m1["Idempotents"]
+    m2["FrobeniusProjector"]
+    m3["GeneratorCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TameInertia.SmallElements](SmallElements.lean) · [TameInertia.Idempotents](Idempotents.lean) · [TameInertia.FrobeniusProjector](FrobeniusProjector.lean) · [TameInertia.GeneratorCongruence](GeneratorCongruence.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [TameInertia/GeneratorCongruence](GeneratorCongruence.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

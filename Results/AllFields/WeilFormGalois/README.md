@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [WeilFormGalois/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `complexCharacter_exponent_injective`
 
-~~~lean
-theorem resultAdic : ResultAdic := adic_of result s_alg s_dense (s_realise places s_alg s_adic s_kernel)
-~~~
+In this directory, [WeilFormGalois.HeckeCharacterTypes](HeckeCharacterTypes.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicRealisation.lean](AdicRealisation.lean#L14) at line 14
+- $\lbrace p \thinspace q : \mathbb{Z} \times \mathbb{Z} \rbrace$
 
-~~~lean
-theorem s_realise (pl : A_places) (_ : St_alg) (ad : St_adic) (ker : St_kernel) : St_realise := fun a ε rec L 𝒲 W F _ _ J s E _ _ _ n m ℓ _ ι r rep A => by
-~~~
+- $( h : \forall u , \mathsf{ch} \thinspace p \thinspace u = \mathsf{ch} \thinspace q \thinspace u )$
+
+The conclusion is
+
+$$
+p = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexCharacter_exponent_injective
+    {p q : ℤ × ℤ}
+    (h : ∀ u, ch p u = ch q u) :
+    p = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeFieldWeilGroup"]
+    m1["HeckeCharacterTypes"]
+    m2["Charts"]
+    m3["FinitePlaces"]
+    m4["WeilFactorTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilFormGalois.LargeFieldWeilGroup](LargeFieldWeilGroup.lean) · [WeilFormGalois.HeckeCharacterTypes](HeckeCharacterTypes.lean) · [Lifts.Charts](../Lifts/Charts.lean) · [Lifts.FinitePlaces](../Lifts/FinitePlaces.lean) · [WeilFormGalois.WeilFactorTwist](WeilFactorTwist.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [WeilFormGalois/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

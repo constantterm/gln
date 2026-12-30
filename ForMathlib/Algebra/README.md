@@ -16,17 +16,48 @@ One exit from this directory is [Matrix/Compound/Basic](Matrix/Compound/Basic.le
 
 [Compound/Basic](Matrix/Compound/Basic.lean) → [Purity/Lattice](../../Reciprocity/FontaineMazur/Traces/Purity/Lattice.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Matrix/Compound/Basic.lean](Matrix/Compound/Basic.lean#L63) at line 63
+## Statement of `exists_radius`
 
-~~~lean
-theorem compound_map {n : ℕ} {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (p : ℕ)
-~~~
+In this subtree, [CampbellHausdorff.Log](CampbellHausdorff/Log.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CampbellHausdorff/DExp.lean](CampbellHausdorff/DExp.lean#L257) at line 257
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-theorem hasDerivAt_exp_comp {Z : 𝕜 → A} {Z' : A} {t : 𝕜}
-~~~
+- $( h : a \lt b )$
+
+The conclusion is
+
+$$
+\exists r , 1 \lt r \land r \cdot a \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_radius
+    {a b : ℝ}
+    (h : a < b) :
+    ∃ r, 1 < r ∧ r * a < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["Log"]
+    m2["NormPowMul"]
+    m3["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CampbellHausdorff.Series](CampbellHausdorff/Series.lean) · [CampbellHausdorff.Log](CampbellHausdorff/Log.lean) · [Analysis.NormPowMul](../Analysis/NormPowMul.lean) · [CampbellHausdorff.Core](CampbellHausdorff/Core.lean)
 
 ## Subdirectories
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 2 | [Algebra/DerivationExistence](DerivationExistence.lean) → [Proof/FiniteValues](../RepresentationTheory/Reductivity/Proof/FiniteValues.lean) |
 | Analysis | 1 | [StarAlgebras/Matrices](StarAlgebras/Matrices.lean) → [WeylIntegration/Spectral](../Analysis/WeylIntegration/Spectral.lean) |
 | Motives | 1 | [Compound/Basic](Matrix/Compound/Basic.lean) → [Ordinary/Exterior](../../Motives/AbelianVarieties/Shtukas/Abelian/ReferenceVariety/Ordinary/Exterior.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

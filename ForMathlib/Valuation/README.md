@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [Curve/Extensio
 
 [Valuation/Basic](Basic.lean) → [Extension/Integral](../Curve/Extension/Integral.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L66) at line 66
+## Statement of `Dominates.isUnitIn_iff_valuation_eq_one`
 
-~~~lean
-theorem logJacobian_eq_jacobian_div_prod {σ : Type*} [Fintype σ] [DecidableEq σ]
-~~~
+In this directory, [Valuation.LocalAt](LocalAt.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension/Basic.lean](Extension/Basic.lean#L86) at line 86
+- $( h : \mathsf{Dominates} \thinspace O \thinspace R )$
 
-~~~lean
-theorem Valuation.exists_isEquiv_comap {K Γ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ]
-~~~
+- $\lbrace a : K \rbrace$
+
+- $( \mathsf{ha} : a \in R )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnitIn} \thinspace R \thinspace a \leftrightarrow O . \mathsf{valuation} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dominates.isUnitIn_iff_valuation_eq_one
+    (h : Dominates O R)
+    {a : K}
+    (ha : a ∈ R) :
+    IsUnitIn R a ↔ O.valuation a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LocalAt"]
+    m2["Normalization"]
+    m3["Chevalley"]
+    m4["Finite"]
+    m5["HeightOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Extension.Basic](Extension/Basic.lean) · [Valuation.LocalAt](LocalAt.lean) · [IntegralClosure.Normalization](IntegralClosure/Normalization.lean) · [Place.Chevalley](Place/Chevalley.lean) · [Extension.Finite](Extension/Finite.lean) · [IntegralClosure.HeightOne](IntegralClosure/HeightOne.lean)
 
 ## Subdirectories
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Elimination | 9 | [Place/Chevalley](Place/Chevalley.lean) → [Specialization/TranscendenceBasis](../Elimination/Specialization/TranscendenceBasis.lean) |
 | Modular | 9 | [Valuation/Congruence](Congruence.lean) → [Galois/Matrix](../Modular/Galois/Matrix.lean) |
 | Height | 4 | [AbsoluteValue/Basic](AbsoluteValue/Basic.lean) → [Height/Roots](../Height/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

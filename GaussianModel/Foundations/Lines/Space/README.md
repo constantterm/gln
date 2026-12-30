@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Tripod/Tr
 
 [Space/Main](Main.lean) → [Tripod/Truncation](../../Moduli/Tripod/Truncation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extensions.lean](Extensions.lean#L78) at line 78
+## Statement of `mem_of`
 
-~~~lean
-theorem isStraightGraph_map : IsStraightGraph (A.map j) (A'.map j) (fun c => map₂ j (L c)) ↔ IsStraightGraph A A' L :=
-~~~
+In this directory, [Space.Limits](Limits.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subspaces.lean](Subspaces.lean#L276) at line 276
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem IsSpectator.tens (h : E.IsSpectator) (h' : F.IsSpectator) : (E.tens F).IsSpectator :=
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{of} \thinspace f \thinspace A \leftrightarrow \exists x \in A , \mathsf{place} \thinspace f \thinspace x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of
+    {z} :
+    z ∈ of f A ↔ ∃ x ∈ A, place f x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Excess"]
+    m1["Limits"]
+    m2["InfiniteDirectSums"]
+    m3["Elements"]
+    m4["Images"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Space.Excess](Excess.lean) · [Space.Limits](Limits.lean) · [Lines.InfiniteDirectSums](../InfiniteDirectSums.lean) · [Space.Elements](Elements.lean) · [Space.Images](Images.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Closure | 1 | [Space/Main](Main.lean) → [Closure/Specialisation](../Closure/Specialisation.lean) |
 | Moduli | 1 | [Space/Main](Main.lean) → [Tripod/Truncation](../../Moduli/Tripod/Truncation.lean) |
 | PolynomialModel | 1 | [Space/Main](Main.lean) → [PolynomialModel/Ultralimit](../PolynomialModel/Ultralimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

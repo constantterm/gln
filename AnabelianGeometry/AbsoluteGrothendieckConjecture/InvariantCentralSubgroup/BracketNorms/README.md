@@ -16,17 +16,56 @@ One exit from this directory is [SubspaceCoverings](SubspaceCoverings.lean), imp
 
 [BracketNorms/SubspaceCoverings](SubspaceCoverings.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubspaceCoverings.lean](SubspaceCoverings.lean#L109) at line 109
+## Statement of `lead_exists_filtration_le_of_isOpen`
 
-~~~lean
-theorem exists_dual_family_vanishing_on_submodule {E : Type} [AddCommGroup E] [Module (ZMod l) E] (W U : Submodule (ZMod l) E)
-~~~
+In this directory, [BracketNorms.CentralSubgroupFromForms](CentralSubgroupFromForms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSubgroupFromForms.lean](CentralSubgroupFromForms.lean#L109) at line 109
+- $[ \mathsf{CompactSpace} \thinspace G ]$
 
-~~~lean
-theorem invariantCentralSubgroupOfLeadingForms_of_bracketNorms (hB1 : NonProcyclicManyLeadingForms l) (hB2 : IteratedBracketNorms l) (hD : ClassDuality l) (hC : CharacteristicSubgroupsCofinal) :
-~~~
+- $( \mathsf{hL} : \mathsf{Lead} \thinspace l \thinspace \mathsf{wt} \thinspace K \thinspace \mathsf{ld} )$
+
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
+
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace G ) )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , K \thinspace ( n + 1 ) \le U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lead_exists_filtration_le_of_isOpen
+    [CompactSpace G]
+    (hL : Lead l wt K ld)
+    {U : Subgroup G}
+    (hU : IsOpen (U : Set G)) :
+    ∃ n : ℕ, K (n + 1) ≤ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnLeadingForms"]
+    m1["CentralSubgroupFromForms"]
+    m2["MemLp"]
+    m3["WeightedFreeAlgebra"]
+    m4["Reductions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BracketNorms.ActionOnLeadingForms](ActionOnLeadingForms.lean) · [BracketNorms.CentralSubgroupFromForms](CentralSubgroupFromForms.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [InvariantCentralSubgroup.WeightedFreeAlgebra](../WeightedFreeAlgebra.lean) · [InvariantCentralSubgroup.Reductions](../Reductions.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 3 | [BracketNorms/CentralSubgroupFromForms](CentralSubgroupFromForms.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

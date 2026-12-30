@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Galois/Main](Main.lean) → [Points/Defs](../Points/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscreteValues.lean](DiscreteValues.lean#L91) at line 91
+## Statement of `exists_ev_ne`
 
-~~~lean
-theorem _root_.SteinbergForms.Abelian.Torus.exists_discrete (a : A.Ample Λ H) (m : F ∈ A.Θ Λ H) (P : QPlace) {q : ℕ} (p : q.Prime) (n : q ≠ P.p) (L : Submodule ℤ V) [L.IsLattice ℚ] :
-~~~
+In this directory, [Galois.GreenConjugateGrowth](GreenConjugateGrowth.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldOfDefinition.lean](FieldOfDefinition.lean#L150) at line 150
+- $( \sigma \thinspace P )$
 
-~~~lean
-theorem exists_addr_comm (A : Torus V ι) [A.Algebraic] (Λ : Submodule ℤ V) [Λ.IsLattice ℚ] :
-~~~
+The conclusion is
+
+$$
+\exists f \in A . \mathsf{theta} \thinspace \Lambda \thinspace H , \mathsf{ev} \thinspace H \thinspace \sigma \thinspace A \thinspace f \thinspace P \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ev_ne
+    (σ P) :
+    ∃ f ∈ A.theta Λ H, ev H σ A f P ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireConjugates"]
+    m1["GreenConjugateGrowth"]
+    m2["Endomorphisms"]
+    m3["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.EntireConjugates](EntireConjugates.lean) · [Galois.GreenConjugateGrowth](GreenConjugateGrowth.lean) · [Galois.Endomorphisms](Endomorphisms.lean) · [Galois.Periods](Periods.lean)
 
 ## Files here
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 1 | [Galois/Main](Main.lean) → [Points/Defs](../Points/Defs.lean) |
 | Reduction | 1 | [Galois/Main](Main.lean) → [Reduction/GoodReduction](../Reduction/GoodReduction.lean) |
 | SpecialFibre | 1 | [Galois/Main](Main.lean) → [SpecialFibre/FrobeniusIsogeny](../SpecialFibre/FrobeniusIsogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

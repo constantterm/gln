@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [BumpInduction/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `lastEntry_zero`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → ReductionTheory.St_mat → ArchimedeanKirillovLemma := by
-~~~
+In this directory, [BumpInduction.StepProperties](StepProperties.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [MatrixNormalForms.lean](MatrixNormalForms.lean#L104) at line 104
+The conclusion is
 
-~~~lean
-theorem lrow_and_Fq_col_mul_up_mul_Sx (y : Fin l → R) (h : GL (Fin l) R) {x : Fin (l + 1) → R} (hu : IsUnit (sg x)) :
-~~~
+$$
+\mathsf{lastEntry} \thinspace ( 0 : \mathsf{Fin} \thinspace l \to \mathsf{EE} \thinspace k ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lastEntry_zero :
+    lastEntry (0 : Fin l → EE k) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepFunction"]
+    m1["StepProperties"]
+    m2["RepresentationStep"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BumpInduction.StepFunction](StepFunction.lean) · [BumpInduction.StepProperties](StepProperties.lean) · [BumpInduction.RepresentationStep](RepresentationStep.lean) · [BumpInduction.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [BumpInduction/MatrixNormalForms](MatrixNormalForms.lean) → [Gluing/IwasawaLastRow](../../ArchimedeanConverse/Gluing/IwasawaLastRow.lean) |
 | EveryPlace | 1 | [BumpInduction/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalZetaFunction | 1 | [BumpInduction/MatrixNormalForms](MatrixNormalForms.lean) → [MultiplicityOne/LastRowMatrices](../../LocalZetaFunction/MultiplicityOne/LastRowMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

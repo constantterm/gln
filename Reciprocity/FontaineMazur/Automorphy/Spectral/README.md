@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Au
 
 [Spectral/Main](Main.lean) → [Automorphy/ConverseTheorem](../ConverseTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L224) at line 224
+## Statement of `finitePart`
 
-~~~lean
-theorem _root_.FontaineMazurTheory.Automorphy.smallOperators_of_smallSums (hn : 0 < n) (sums : ∀ k, 0 < k → k ≤ n → SmallSums b k) :
-~~~
+In this directory, [Spectral.GeneralLinearLemmas](GeneralLinearLemmas.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeOperators.lean](HeckeOperators.lean#L102) at line 102
+- $( h : \mathsf{HasLevel} \thinspace N \thinspace u )$
 
-~~~lean
-theorem exists_descent : ∃ c > 0, ∀ m > 0, ∀ᶠ N in divisible, ∀ (b : Place K → Fin d → ℂ) (ω : ℝ → ℂ) (F : G K (k + l) → ℂ) (M : ℝ),
-~~~
+The conclusion is
+
+$$
+\mathsf{HasLevel} \thinspace N \thinspace ( ( \mathsf{archPart} \thinspace u )^{-1} \cdot u ) \land \mathsf{displacement} \thinspace ( ( \mathsf{archPart} \thinspace u )^{-1} \cdot u ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finitePart
+    (h : HasLevel N u) :
+    HasLevel N ((archPart u)⁻¹ * u) ∧ displacement ((archPart u)⁻¹ * u) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GeneralLinearLemmas"]
+    m2["Smoothing"]
+    m3["Degree"]
+    m4["HeckeOperators"]
+    m5["Forms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Spectral.Defs](Defs.lean) · [Spectral.GeneralLinearLemmas](GeneralLinearLemmas.lean) · [Basic.Smoothing](../Basic/Smoothing.lean) · [Basic.Degree](../Basic/Degree.lean) · [Spectral.HeckeOperators](HeckeOperators.lean) · [Spectral.Forms](Forms.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConverseTheorem.lean | 1 | [Spectral/Main](Main.lean) → [Automorphy/ConverseTheorem](../ConverseTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

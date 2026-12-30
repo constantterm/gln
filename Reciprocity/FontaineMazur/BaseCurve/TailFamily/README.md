@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [BaseCurve/Span/S
 
 [TailFamily/Main](Main.lean) → [Span/Size](../Span/Size.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `width_le`
 
-~~~lean
-theorem Holds.eventually_relVal_le (h : S.Holds L F M D) (hL : Tendsto L atTop atTop)
-~~~
+In this directory, [TailFamily.Profile](Profile.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L25) at line 25
+- $( \mathsf{hL} : 2 \le L )$
 
-~~~lean
-structure IsLong (L : ℕ) (F : Finset ℕ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{width} \thinspace L \le 1 / 1000
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem width_le
+    (hL : 2 ≤ L) :
+    width L ≤ 1 / 1000
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Profile"]
+    m2["Basic"]
+    m3["Continuity<br/>CongruencesHeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TailFamily.Defs](Defs.lean) · [TailFamily.Profile](Profile.lean) · [Tail.Basic](../Tail/Basic.lean) · [TailFamily.ContinuityCongruencesHeights](ContinuityCongruencesHeights.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Span | 2 | [TailFamily/Main](Main.lean) → [Span/Size](../Span/Size.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

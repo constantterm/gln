@@ -16,17 +16,49 @@ One exit from this directory is [InfiniteProducts](InfiniteProducts.lean), impor
 
 [OperatorCorrespondence/InfiniteProducts](InfiniteProducts.lean) → [GaloisCovers/InfiniteProducts](../../../QuaternionForms/GlobalCurve/GaloisCovers/InfiniteProducts.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteProducts.lean](InfiniteProducts.lean#L135) at line 135
+## Statement of `mem_range_idem`
 
-~~~lean
-theorem hasProducts_generated {I : Type*} [Nonempty I] {x : I → Op L} (p : k.HasPackings) (l : k ≤ generated x) (c : ∀ (g : Sym) i, g • x i ∈ Set.range x)
-~~~
+In this directory, [OperatorCorrespondence.Basic](Basic.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse/Main.lean](Converse/Main.lean#L87) at line 87
+- $( i : e \cdot e = e )$
 
-~~~lean
-theorem ofOp_surjective : Surjective (ofOp R) := fun x => ⟨_, ofOp_toOp x⟩
-~~~
+The conclusion is
+
+$$
+v \in e . \mathsf{range} \leftrightarrow e \thinspace ( v \thinspace ( ) ) = v \thinspace ( )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_idem
+    (i : e * e = e) :
+    v ∈ e.range ↔ e (v ()) = v ()
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["Basic"]
+    m2["FactorExchange"]
+    m3["Independence"]
+    m4["OperatorField"]
+    m5["Ultrapower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Operators](Operators.lean) · [OperatorCorrespondence.Basic](Basic.lean) · [NormalBasis.FactorExchange](../../Galois/NormalBasis/FactorExchange.lean) · [OperatorsAndLabels.Independence](../OperatorsAndLabels/Independence.lean) · [OperatorCorrespondence.OperatorField](OperatorField.lean) · [OperatorCorrespondence.Ultrapower](Ultrapower.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 14 | [OperatorCorrespondence/GeneratedSubfields](GeneratedSubfields.lean) → [FinerCover/CompositumMaps](../../../FormsAsCovers/MainTheorem/Model/FinerCover/CompositumMaps.lean) |
 | Ramanujan | 14 | [OperatorCorrespondence/OperatorField](OperatorField.lean) → [Spaces/Rank](../../../Ramanujan/Field/Spaces/Rank.lean) |
 | QuaternionForms | 9 | [OperatorCorrespondence/InfiniteProducts](InfiniteProducts.lean) → [GaloisCovers/InfiniteProducts](../../../QuaternionForms/GlobalCurve/GaloisCovers/InfiniteProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

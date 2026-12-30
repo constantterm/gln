@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberFields/Pri
 
 [PlacesFrobenius/Defs](Defs.lean) → [PrimeSets/Defs](../PrimeSets/Defs.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L20) at line 20
+## Statement of `cnt_union`
 
-~~~lean
-structure Dag (v : AbsoluteValue ℂ ℝ) (q c e m : ℕ) where
-~~~
+In a related module on the import path, [PrimeSets.ThinSets](../PrimeSets/ThinSets.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A \thinspace B : \mathsf{Set} \thinspace \mathbb{N} )$
+
+- $( X : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{cnt} \thinspace ( A \cup B ) \thinspace X \le \mathsf{cnt} \thinspace A \thinspace X + \mathsf{cnt} \thinspace B \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cnt_union
+    (A B : Set ℕ)
+    (X : ℕ) :
+    cnt (A ∪ B) X ≤ cnt A X + cnt B X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeSets.Defs"]
+    m1["ThinSets"]
+    m2["PlacesFrobenius.Defs"]
+    m3["Statement"]
+    m4["DeRhamLine"]
+    m5["ChoiceOfPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m1 --> m5
+```
+
+[PrimeSets.Defs](../PrimeSets/Defs.lean) · [PrimeSets.ThinSets](../PrimeSets/ThinSets.lean) · [PlacesFrobenius.Defs](Defs.lean) · [PuncturedPlane.Statement](../../Statements/PuncturedPlane/Statement.lean) · [JetGap.DeRhamLine](../../../../PadicPeriodBound/JetGap/DeRhamLine.lean) · [ConeSystems.ChoiceOfPlaces](../../../../PadicPeriodBound/ConeSystems/ChoiceOfPlaces.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [PlacesFrobenius/Defs](Defs.lean) → [JetGap/DeRhamLine](../../../../PadicPeriodBound/JetGap/DeRhamLine.lean) |
 | PrimeSets | 1 | [PlacesFrobenius/Defs](Defs.lean) → [PrimeSets/Defs](../PrimeSets/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Patch
 
 [KoszulRetracts/Main](Main.lean) → [PatchedComplexes/Summand](../Summand.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `kosLine_eq`
 
-~~~lean
-theorem ret_sheet (re : CyclicPatchedModules.IsReal Pa Th) (hS : S.Large) (comm : ∀ (𝒮 : Set (S.Fam (n + 1))), ∀ w ∉ S, ∀ k (a : CyclicPatchedModules.Name S S _),
-~~~
+In this directory, [KoszulRetracts.KoszulComplex](KoszulComplex.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KoszulComplex.lean](KoszulComplex.lean#L163) at line 163
+- $[ \mathsf{Fintype} \thinspace \iota ]$
 
-~~~lean
-theorem rank_le_genEig {P Y : ArtinAllFields.OperatorCalculus.Cx L} {T : ι → (Y ⟶ Y)} {t : ι → L} {f : P ⟶ Y} {g} (e : Htpy (f ≫ g) (𝟙 _)) (h : ∀ a, Htpy ((t a • 𝟙 P) ≫ f) (f ≫ T a)) (i) :
-~~~
+- $( r : \iota \to A )$
+
+The conclusion is
+
+$$
+\mathsf{kosLine} \thinspace r \thinspace j = \mathsf{kosList} \thinspace j \thinspace ( \mathsf{Finset} . \mathsf{univ} . \mathsf{toList} . \mathsf{map} \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kosLine_eq
+    [Fintype ι]
+    (r : ι → A) :
+    kosLine r j = kosList j (Finset.univ.toList.map r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityDefs"]
+    m1["KoszulComplex"]
+    m2["Summand"]
+    m3["Main"]
+    m4["LevelChange"]
+    m5["ResolvingSummand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.MultiplicityDefs](../MultiplicityDefs.lean) · [KoszulRetracts.KoszulComplex](KoszulComplex.lean) · [RigidSpaces.Summand](../../../RigidSpaces/Summand.lean) · [KoszulRetracts.Main](Main.lean) · [ModulusChange.LevelChange](../../RankInduction/Purity/ModulusChange/LevelChange.lean) · [AutomorphicLocus.ResolvingSummand](../AutomorphicLocus/ResolvingSummand.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Projectors | 1 | [KoszulRetracts/Retracts](Retracts.lean) → [Projectors/PolynomialAction](../Projectors/PolynomialAction.lean) |
 | RankInduction | 1 | [KoszulRetracts/KoszulComplex](KoszulComplex.lean) → [ModulusChange/LevelChange](../../RankInduction/Purity/ModulusChange/LevelChange.lean) |
 | Summand.lean | 1 | [KoszulRetracts/Main](Main.lean) → [PatchedComplexes/Summand](../Summand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

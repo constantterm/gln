@@ -16,17 +16,45 @@ One exit from this directory is [ConvergenceToArc](ConvergenceToArc.lean), impor
 
 [Limits/ConvergenceToArc](ConvergenceToArc.lean) → [Eigenvalues/MatrixInequalities](../MatrixInequalities.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConvergenceToArc.lean](ConvergenceToArc.lean#L27) at line 27
+## Statement of `exists_room`
 
-~~~lean
-theorem exists_arc {B : Fibre k} {A : F.Sub Unit} {I K : B.κ.Sub Unit} {θ d : ℝ} (c : R.Countable) (p : 0 < θ) (a : On Rᶜ A)
-~~~
+In this directory, [Limits.LatticeGeneration](LatticeGeneration.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeGeneration.lean](LatticeGeneration.lean#L55) at line 55
+- $( c : S . \mathsf{Countable} )$
 
-~~~lean
-theorem stable_power (a : On Rᶜ A) (l : M ≤ ball 0) (h : ∀ η > 0, ∀ᶠ i in 𝒰, (x i).Nearly η N A M) :
-~~~
+The conclusion is
+
+$$
+\exists U : \mathsf{Set} \thinspace \mathsf{Site} , U . \mathsf{Countable} \land \forall C : E . \mathsf{Sub} \thinspace \mathsf{Unit} , \exists g : \mathsf{Perm} \thinspace \mathsf{Site} , ( \forall s \in S , g \thinspace s = s ) \land \mathsf{On} \thinspace U \thinspace ( \mathsf{perm} \thinspace g \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_room
+    (c : S.Countable) :
+    ∃ U : Set Site, U.Countable ∧ ∀ C : E.Sub Unit, ∃ g : Perm Site, (∀ s ∈ S, g s = s) ∧ On U (perm g C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixPointLimits"]
+    m1["LatticeGeneration"]
+    m2["Submodules"]
+    m3["MatrixInequalities"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Limits.MatrixPointLimits](MatrixPointLimits.lean) · [Limits.LatticeGeneration](LatticeGeneration.lean) · [ValuedLimits.Submodules](../../../../../RankTwo/Foundations/ValuedLimits/Submodules.lean) · [Eigenvalues.MatrixInequalities](../MatrixInequalities.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MatrixInequalities.lean | 2 | [Limits/ConvergenceToArc](ConvergenceToArc.lean) → [Eigenvalues/MatrixInequalities](../MatrixInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

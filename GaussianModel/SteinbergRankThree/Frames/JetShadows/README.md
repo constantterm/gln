@@ -16,17 +16,52 @@ One exit from this directory is [Actions](Actions.lean), imported by [Frames/Rea
 
 [JetShadows/Actions](Actions.lean) → [ReaderField/Equicontinuity](../ReaderField/Equicontinuity.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Actions.lean](Actions.lean#L159) at line 159
+## Statement of `image_each`
 
-~~~lean
-theorem acts_prod {B : Ω.Sub κ} (b : v.field B) (Y Z) : v.acts E (Y.prod Z) (A.prod B) = v.acts E Y A + v.acts E Z B := by
-~~~
+In this directory, [JetShadows.DirectIntegrals](DirectIntegrals.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Plateau.lean](Plateau.lean#L51) at line 51
+- $( b : \mathsf{Injective} \thinspace \theta )$
 
-~~~lean
-theorem plateau_neBot (p : 0 < t) : (plateau G t).NeBot := by
-~~~
+- $( i : \mathsf{Indep} \thinspace Y \thinspace \theta . \mathsf{graph} )$
+
+The conclusion is
+
+$$
+\mathsf{Injective} \thinspace ( \mathsf{each} \thinspace \iota \thinspace \theta ) \land ( \mathsf{each} \thinspace \iota \thinspace \theta ) . \mathsf{image} \thinspace Y = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_each
+    (b : Injective θ)
+    (i : Indep Y θ.graph) :
+    Injective (each ι θ) ∧ (each ι θ).image Y = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactIsomorphism"]
+    m1["DirectIntegrals"]
+    m2["RichFields.Stack"]
+    m3["SiteRelations"]
+    m4["JetShadows.Stack"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.ExactIsomorphism](../../../MaassForms/RichFields/ExactIsomorphism.lean) · [JetShadows.DirectIntegrals](DirectIntegrals.lean) · [RichFields.Stack](../../../MaassForms/RichFields/Stack.lean) · [RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [JetShadows.Stack](Stack.lean) · [Smoothing.Main](../PolynomialGrowth/Smoothing/Main.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TightSystems | 4 | [JetShadows/Basic](Basic.lean) → [LeastDegree/ThickKernels](../TightSystems/LeastDegree/ThickKernels.lean) |
 | Degrees | 3 | [JetShadows/Basic](Basic.lean) → [Degrees/Main](../Degrees/Main.lean) |
 | SteinbergForms | 3 | [JetShadows/Plateau](Plateau.lean) → [Shadows/Defs](../../../SteinbergForms/Frames/Shadows/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

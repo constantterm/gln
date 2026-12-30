@@ -16,17 +16,47 @@ One exit from this directory is [CharactersAndSystems](CharactersAndSystems.lean
 
 [Cuspidality/CharactersAndSystems](CharactersAndSystems.lean) → [WeilForms/Lifts](../../ClassFieldTheory/WeilForms/Lifts.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharactersAndSystems.lean](CharactersAndSystems.lean#L37) at line 37
+## Statement of `Eff.rep`
 
-~~~lean
-theorem characterSystemCorrespondenceAllFields_holds : CharacterSystemCorrespondenceAllFields := fun c m M P x K _ _ => by
-~~~
+In this directory, [Cuspidality.UnitaryCharacters](UnitaryCharacters.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L114) at line 114
+- $( h : \mathsf{Eff} \thinspace \varphi )$
 
-~~~lean
-theorem glue (res : AdelicTransferComparison.Transfers → MainTheorems₃.PartialAllNumberFieldsTheorem) (wa : Model → ∀ (K : Type) [Field K] [NumberField K] (Y : RealIsobaricSum K) γ, Has Y γ → IsWeaklyAu…
-~~~
+The conclusion is
+
+$$
+\exists d , \exists \rho : \mathsf{Param} \thinspace \Gamma \thinspace d , \mathsf{trc} \thinspace \rho = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Eff.rep
+    (h : Eff φ) :
+    ∃ d, ∃ ρ : Param Γ d, trc ρ = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["UnitaryCharacters"]
+    m2["CharacterLemmas"]
+    m3["Main"]
+    m4["SymmetricPowerParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cuspidality.Steps](Steps.lean) · [Cuspidality.UnitaryCharacters](UnitaryCharacters.lean) · [Cuspidality.CharacterLemmas](CharacterLemmas.lean) · [WeilForms.Main](../../ClassFieldTheory/WeilForms/Main.lean) · [ClassicalNewformParameters.SymmetricPowerParameters](../ClassicalNewformParameters/SymmetricPowerParameters.lean)
 
 ## Files here
 
@@ -94,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 4 | [Cuspidality/CharacterLemmas](CharacterLemmas.lean) → [LocalLanglandsComparison/IrreducibleCharacter](../../PadicGroups/LocalLanglandsComparison/IrreducibleCharacter.lean) |
 | ClassicalNewformParameters | 1 | [Cuspidality/UnitaryCharacters](UnitaryCharacters.lean) → [ClassicalNewformParameters/SymmetricPowerParameters](../ClassicalNewformParameters/SymmetricPowerParameters.lean) |
 | SolubleFields | 1 | [Cuspidality/BaseChangeInductionRules](BaseChangeInductionRules.lean) → [SolubleFields/InductionLemmas](../SolubleFields/InductionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

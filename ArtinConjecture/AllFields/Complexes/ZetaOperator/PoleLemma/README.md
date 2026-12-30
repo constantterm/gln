@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/ZetaOp
 
 [PoleLemma/Main](Main.lean) → [ZetaOperator/Pole](../Pole.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `part_diagonalUnit`
 
-~~~lean
-theorem pole (ok : H.Ok 1) (ch : (p : R) = 0) (hτ : IsRetr p S τ) (hc : X.IsKernel c) (cl : IsClassFn S la) (kill : KillsJ S la) :
-~~~
+In this directory, [PoleLemma.HyperplaneLatticeSpace](HyperplaneLatticeSpace.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeatStabilisers.lean](NeatStabilisers.lean#L121) at line 121
+- $( h )$
 
-~~~lean
-theorem IsFrame.bounds [Fintype S] {E s} (F : IsFrame (p := p) (n := n) (S := S) (θ := θ) E s) (hθ : IsTheta S θ)
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace S \thinspace ( \mathsf{dU} \thinspace n \thinspace S \thinspace h ) = \mathsf{dU} \thinspace n \thinspace S \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_diagonalUnit
+    (h) :
+    part S (dU n S h) = dU n S h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelIwasawa"]
+    m1["HyperplaneLatticeSpace"]
+    m2["ZetaLattices"]
+    m3["LatticeCoefficients"]
+    m4["ContinuousComplement"]
+    m5["SchwartzKernels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.BorelIwasawa](../../OrdinaryChains/Basic/BorelIwasawa.lean) · [PoleLemma.HyperplaneLatticeSpace](HyperplaneLatticeSpace.lean) · [OrdinaryChains.ZetaLattices](../../OrdinaryChains/ZetaLattices.lean) · [ZetaOperator.LatticeCoefficients](../LatticeCoefficients.lean) · [PoleLemma.ContinuousComplement](ContinuousComplement.lean) · [PoleLemma.SchwartzKernels](SchwartzKernels.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 2 | [PoleLemma/NeatStabilisers](NeatStabilisers.lean) → [Rigidity/Eisenstein](../../../EveryField/Compressions/Rigidity/Eisenstein.lean) |
 | Pole.lean | 1 | [PoleLemma/Main](Main.lean) → [ZetaOperator/Pole](../Pole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

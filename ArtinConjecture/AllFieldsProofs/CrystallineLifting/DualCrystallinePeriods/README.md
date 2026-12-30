@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [DualCrystallinePeriods/Main](Main.lean) → [Families/CrystallineWeight](../../DeformationComponents/Families/CrystallineWeight.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `hasDeg_iff`
 
-~~~lean
-theorem main : ST.atCrystallinePoint (p := p) := by
-~~~
+In this directory, [DualCrystallinePeriods.DualRepresentation](DualRepresentation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualRepresentation.lean](DualRepresentation.lean#L109) at line 109
+$$
+( s : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem crys_chi (C : Const p) (i : Fin C.N) {c : Qp p} {δ : 𝒦.fixingSubgroup →* OE E}
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{HasDeg} \thinspace s \thinspace n \leftrightarrow \mathsf{PadicHodge} . \mathsf{Deg} \thinspace s \thinspace 0 \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDeg_iff
+    (s : PadicAbsoluteGaloisGroup₂ p)
+    (n : ℕ) :
+    HasDeg s n ↔ PadicHodge.Deg s 0 n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["DualRepresentation"]
+    m2["Families"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DualCrystallinePeriods.Lemmas](Lemmas.lean) · [DualCrystallinePeriods.DualRepresentation](DualRepresentation.lean) · [Statements.Families](../../DeformationComponents/Statements/Families.lean) · [DualCrystallinePeriods.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DualCrystallinePeriods/Main](Main.lean) → [Families/CrystallineWeight](../../DeformationComponents/Families/CrystallineWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

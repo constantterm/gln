@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [NumberFieldPlaces/Statement](Statement.lean) → [AlgebraicNumberTheory/RealPlaces](../Proofs/AlgebraicNumberTheory/RealPlaces.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `one_lt_norm`
 
-~~~lean
-def St_q1 : Prop := ∀ (k : Type) [Field k] [NumberField k], (∀ v : Pl k, 2 ≤ q v) ∧ Infinite (Pl k) ∧
-~~~
+In a related module on the import path, [PlaceNorms.PrimePower](../Proofs/AlgebraicNumberTheory/PlaceNorms/PrimePower.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+1 \lt \mathsf{Ideal} . \mathsf{absNorm} \thinspace v . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_norm
+    (v : Pl k) :
+    1 < Ideal.absNorm v.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PrimePower"]
+    m2["Defs"]
+    m3["RealPlaces"]
+    m4["Conjugation"]
+    m5["SmallIntegers"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[NumberFieldPlaces.Statement](Statement.lean) · [PlaceNorms.PrimePower](../Proofs/AlgebraicNumberTheory/PlaceNorms/PrimePower.lean) · [Background.Defs](../Background/Defs.lean) · [AlgebraicNumberTheory.RealPlaces](../Proofs/AlgebraicNumberTheory/RealPlaces.lean) · [AlgebraicNumberTheory.Conjugation](../Proofs/AlgebraicNumberTheory/Conjugation.lean) · [Adeles.SmallIntegers](../Proofs/AdelicAnalysis/Adeles/SmallIntegers.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerProductPoles | 1 | [NumberFieldPlaces/Statement](Statement.lean) → [EulerProductPoles/DirichletSeriesPoles](../EulerProductPoles/DirichletSeriesPoles.lean) |
 | SaturatedPlaceSets | 1 | [NumberFieldPlaces/Statement](Statement.lean) → [SaturatedPlaceSets/Statement](../SaturatedPlaceSets/Statement.lean) |
 | TwistsAndConjugates | 1 | [NumberFieldPlaces/Statement](Statement.lean) → [TwistsAndConjugates/Statement](../TwistsAndConjugates/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

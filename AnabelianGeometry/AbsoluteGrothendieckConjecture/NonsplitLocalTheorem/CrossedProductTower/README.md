@@ -16,11 +16,48 @@ One exit from this directory is [BranchPoint](BranchPoint.lean), imported by [Ab
 
 [CrossedProductTower/BranchPoint](BranchPoint.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BranchPoint.lean](BranchPoint.lean#L42) at line 42
+## Statement of `transportsAndPairsExist_holds₅`
 
-~~~lean
-theorem crossedProduct_towerHasBranchPoint : L1.TowerHasBranchPoint p := W82.picardReductionImplication_holds₆ p (towerBranchPoint_in p) (visibleClassFromTower_holds₁₄ p)
-~~~
+In this directory, [CrossedProductTower.BranchPoint](BranchPoint.lean#L16) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `TransportsAndPairsExist`.
+
+The conclusion is
+
+$$
+\mathsf{L0} . \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportsAndPairsExist_holds₅ :
+    L0.TransportsAndPairsExist p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainStatements"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProductTower.BranchPoint"]
+    m2["BranchPoint.Main"]
+    m3["ArithmeticSymmetries"]
+    m4["NonsplitLocal<br/>Theorem.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProductTower.BranchPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BranchPoint.ChainStatements](../Towers/BranchPoint/ChainStatements.lean) · [CrossedProductTower.BranchPoint](BranchPoint.lean) · [BranchPoint.Main](../Towers/BranchPoint/Main.lean) · [GaussFields.ArithmeticSymmetries](../Towers/GaussFields/ArithmeticSymmetries.lean) · [NonsplitLocalTheorem.Main](../Main.lean) · [CrossedProductTower.BranchPoint](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProductTower/BranchPoint.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [CrossedProductTower/BranchPoint](BranchPoint.lean) → [CrossedProductTower/BranchPoint](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProductTower/BranchPoint.lean) |
 | Main.lean | 1 | [CrossedProductTower/BranchPoint](BranchPoint.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

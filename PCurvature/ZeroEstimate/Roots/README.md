@@ -16,11 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Hei
 
 [Roots/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `leadingCoeff_mul_mem`
 
-~~~lean
-theorem isAlgebraic_of_roots (ν : Type) [Fintype ν] (C : ℕ) : ∃ M > 0, ∀ (κ K : Type) [Field κ] [Field K] [Algebra κ K] (a : ν → K),
-~~~
+In this directory, [Roots.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( O : \mathbf{N1} \thinspace K )$
+
+- $\lbrace P : K [ X ] \rbrace$
+
+- $\lbrace b \thinspace c : K \rbrace$
+
+- $( \mathsf{hb} : P . \mathsf{IsRoot} \thinspace b )$
+
+- $( h : \forall k , c \cdot P . \mathsf{coeff} \thinspace k \in O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+c \cdot P . \mathsf{leadingCoeff} \cdot b \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leadingCoeff_mul_mem
+    (O : ValuationSubring K)
+    {P : K[X]}
+    {b c : K}
+    (hb : P.IsRoot b)
+    (h : ∀ k, c * P.coeff k ∈ O) :
+    c * P.leadingCoeff * b ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Main"]
+    m2["IndependenceBoundKey"]
+    m3["MonomialCounts"]
+    m4["WronskianDegrees"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ZeroEstimate.Basic](../Basic.lean) · [Roots.Main](Main.lean) · [Heights.IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) · [Liouville.MonomialCounts](../Liouville/MonomialCounts.lean) · [Heights.WronskianDegrees](../Heights/WronskianDegrees.lean)
 
 ## Files here
 
@@ -45,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Heights | 1 | [Roots/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

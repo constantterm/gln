@@ -16,17 +16,58 @@ One exit from this directory is [UnitaryReduction/CellsAndHeights](UnitaryReduct
 
 [UnitaryReduction/CellsAndHeights](UnitaryReduction/CellsAndHeights.lean) → [TotallyComplexFields/GeneralLinearGeometry](../../../ArtinConjecture/GaloisFields/Statements/TotallyComplexFields/GeneralLinearGeometry.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitaryReduction/CellsAndHeights.lean](UnitaryReduction/CellsAndHeights.lean#L1297) at line 1297
+## Statement of `idem_cases`
 
-~~~lean
-theorem starHull_of {D : Type} [TopologicalSpace D] {U C : Set D} {r : ℕ} {φ : D → Fin r → ℝ}
-~~~
+In this subtree, [UnitaryReduction.MajorantBlocks](UnitaryReduction/MajorantBlocks.lean#L571) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryReduction/MajorantBlocks.lean](UnitaryReduction/MajorantBlocks.lean#L1036) at line 1036
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unitarySPartExists_holds₂ : IntegralDuality.UnitarySPartExists := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $\lbrace z : F \rbrace$
+
+- $( h : z \cdot z = z )$
+
+The conclusion is
+
+$$
+z = 0 \lor z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem_cases
+    {F : Type}
+    [Field F]
+    {z : F}
+    (h : z * z = z) :
+    z = 0 ∨ z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellsAndHeights"]
+    m1["MajorantBlocks"]
+    m2["AdelicGroup"]
+    m3["FiniteAdeles"]
+    m4["PointIdeals"]
+    m5["LevelAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryReduction.CellsAndHeights](UnitaryReduction/CellsAndHeights.lean) · [UnitaryReduction.MajorantBlocks](UnitaryReduction/MajorantBlocks.lean) · [CuspidalBasics.AdelicGroup](../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [CuspidalBasics.FiniteAdeles](../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [GaloisPoints.PointIdeals](../GaloisRepresentations/GaloisPoints/PointIdeals.lean) · [Annihilators.LevelAnnihilation](../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean)
 
 ## Subdirectories
 
@@ -57,5 +98,3 @@ theorem unitarySPartExists_holds₂ : IntegralDuality.UnitarySPartExists := by
 | ArtinConjecture | 3 | [UnitaryReduction/CellsAndHeights](UnitaryReduction/CellsAndHeights.lean) → [TotallyComplexFields/GeneralLinearGeometry](../../../ArtinConjecture/GaloisFields/Statements/TotallyComplexFields/GeneralLinearGeometry.lean) |
 | GaloisRepresentations | 2 | [UnitaryReduction/MajorantBlocks](UnitaryReduction/MajorantBlocks.lean) → [GaloisPoints/PointIdeals](../GaloisRepresentations/GaloisPoints/PointIdeals.lean) |
 | HeckeAlgebras | 1 | [UnitaryReduction/MajorantBlocks](UnitaryReduction/MajorantBlocks.lean) → [SiegelParabolic/IwahoriCompletion](../HeckeAlgebras/SiegelParabolic/IwahoriCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [OrderOneBoundStatements](OrderOneBoundStatement
 
 [GrowthDescent/OrderOneBoundStatements](OrderOneBoundStatements.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderOneBoundStatements.lean](OrderOneBoundStatements.lean#L138) at line 138
+## Statement of `cell_subset_cell_of_le`
 
-~~~lean
-theorem p1_of (hlatticeOrderOne : LatticeOrderOneBound p) (hgroupOrbitBound : GroupOrbitBound p) : P1_Cut p := by
-~~~
+In this directory, [GrowthDescent.PushforwardGrowth](PushforwardGrowth.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderOneVanishingShort.lean](OrderOneVanishingShort.lean#L160) at line 160
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem familyVanishing_of_short (hO : OrderOneCellMassBound p) (hP1 : P1_Cut p) (hS : S_Cut p) (hCL : NonEigenvectorSetOpen p) :
-~~~
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
+
+- $( h : k \le n )$
+
+- $( a : \mathsf{Lat} \thinspace p \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{cell} \thinspace p \thinspace n \thinspace a \subseteq \mathsf{cell} \thinspace p \thinspace k \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_subset_cell_of_le
+    {ι : Type}
+    {k n : ℕ}
+    (h : k ≤ n)
+    (a : Lat p ι) :
+    cell p n a ⊆ cell p k a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticePushforward"]
+    m1["PushforwardGrowth"]
+    m2["CosetVanishing"]
+    m3["OrbitSum"]
+    m4["OrderOneBoundStatements"]
+    m5["LatticePushforward<br/>Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GrowthDescent.LatticePushforward](LatticePushforward.lean) · [GrowthDescent.PushforwardGrowth](PushforwardGrowth.lean) · [SupportOnEigenvectors.CosetVanishing](../../SecondMomentCircles/SupportOnEigenvectors/CosetVanishing.lean) · [OrbitSums.OrbitSum](../../SecondMomentCircles/OrbitSums/OrbitSum.lean) · [GrowthDescent.OrderOneBoundStatements](OrderOneBoundStatements.lean) · [GrowthDescent.LatticePushforwardStatements](LatticePushforwardStatements.lean)
 
 ## Files here
 
@@ -75,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [GrowthDescent/FamilyWithoutRank](FamilyWithoutRank.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | OrbitBound | 2 | [GrowthDescent/OrderOneBoundStatements](OrderOneBoundStatements.lean) → [OrbitBound/Freeness](../OrbitBound/Freeness.lean) |
 | WeightedBounds | 1 | [GrowthDescent/LatticePushforwardStatements](LatticePushforwardStatements.lean) → [WeightedBounds/PushforwardInvariance](../WeightedBounds/PushforwardInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

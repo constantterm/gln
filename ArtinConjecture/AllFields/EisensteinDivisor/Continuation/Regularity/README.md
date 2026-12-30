@@ -16,17 +16,47 @@ One exit from this directory is [Strictness](Strictness.lean), imported by [Eise
 
 [Regularity/Strictness](Strictness.lean) → [Continuation/Regularity](../Regularity.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Strictness.lean](Strictness.lean#L148) at line 148
+## Statement of `mon_add`
 
-~~~lean
-theorem hartogs_quotient [IsNoetherianRing B] [I.IsPrime] [IsIntegrallyClosed (B ⧸ I)] {a b : B}
-~~~
+In this directory, [Regularity.QuasiRegularFrame](QuasiRegularFrame.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuasiRegularFrame.lean](QuasiRegularFrame.lean#L173) at line 173
+- $( d \thinspace e : \iota \to \mathbb{N} )$
 
-~~~lean
-theorem isFrame_of_regular (prime : (ideal τ).IsPrime)
-~~~
+The conclusion is
+
+$$
+\mathsf{mon} \thinspace \tau \thinspace ( d + e ) = \mathsf{mon} \thinspace \tau \thinspace d \cdot \mathsf{mon} \thinspace \tau \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_add
+    (d e : ι → ℕ) :
+    mon τ (d + e) = mon τ d * mon τ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularityDefs"]
+    m1["QuasiRegularFrame"]
+    m2["Strictness"]
+    m3["LocalCoordinates"]
+    m4["Regularity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Germ.RegularityDefs](../Germ/RegularityDefs.lean) · [Regularity.QuasiRegularFrame](QuasiRegularFrame.lean) · [Regularity.Strictness](Strictness.lean) · [Cone.LocalCoordinates](../Cone/LocalCoordinates.lean) · [Continuation.Regularity](../Regularity.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Regularity.lean | 1 | [Regularity/Strictness](Strictness.lean) → [Continuation/Regularity](../Regularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Frame/Main](Main.lean) → [SenDataFromTilt/Theorems](../../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `toCzeroMatrixRing_val`
 
-~~~lean
-theorem existsDifferentiableBasis_of_frame (hF0 : existsIntegralFixedBasis p) (hLin : decompletionProductFamily p) (hFr : frameColumnsInvertible p)
-~~~
+In this directory, [Frame.Bounds](Bounds.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeExtension.lean](DerivativeExtension.lean#L289) at line 289
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem frameUniformDerivative_of_pow_of_log (hp3 : 3 ≤ p) (_hPow : matrixPadicPowProps p) (_hLog : padicIntPowLogProps p) :
-~~~
+- $( Y : J \to J \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( \mathsf{hY} : \mathbf{N2} \thinspace Y )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `isNullColMatrix`, $\mathbf{N3}$ denotes `toCzeroMatrixRing`.
+
+The conclusion is
+
+$$
+( \mathbf{N3} \thinspace Y \thinspace \mathsf{hY} ) . 1 = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toCzeroMatrixRing_val
+    {J : Type}
+    (Y : J → J → ℂ_[p])
+    (hY : isNullColMatrix Y) :
+    (toCzeroMatrixRing Y hY).1 = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilySums"]
+    m1["Bounds"]
+    m2["TateBound"]
+    m3["PowerSeriesInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frame.FamilySums](FamilySums.lean) · [Frame.Bounds](Bounds.lean) · [KummerCocycle.TateBound](../../KummerCocycle/TateBound.lean) · [Frame.PowerSeriesInvariance](PowerSeriesInvariance.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorem.lean | 3 | [Frame/DerivativeExtension](DerivativeExtension.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) |
 | DepthTwo | 1 | [Frame/LevelSubgroup](LevelSubgroup.lean) → [MagnusExpansion/KernelLemma](../../../DepthTwo/MagnusExpansion/KernelLemma.lean) |
 | Main.lean | 1 | [Frame/Main](Main.lean) → [DifferentiableBasis/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

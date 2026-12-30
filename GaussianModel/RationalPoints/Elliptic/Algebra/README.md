@@ -16,17 +16,47 @@ One exit from this directory is [Forms](Forms.lean), imported by [Elliptic/Group
 
 [Algebra/Forms](Forms.lean) → [GroupLaw/AdditionLaws](../GroupLaw/AdditionLaws.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L209) at line 209
+## Statement of `exists_chart`
 
-~~~lean
-theorem IsForm.exists_coordWord [Fintype (Idx X)] [DecidableEq (Idx X)] {n} {f : X → k} (h : IsForm (uniform X (2 * n)) f) :
-~~~
+In this directory, [Algebra.Forms](Forms.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducibility.lean](Irreducibility.lean#L82) at line 82
+- $( p : X )$
 
-~~~lean
-theorem IsForm.eq_zero_of_open (h : IsForm d f) (h' : IsForm e g) {q} (n : g q ≠ 0) (z : ∀ p, g p ≠ 0 → f p = 0) (p) : f p = 0 :=
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{chart} \thinspace c \thinspace p = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_chart
+    (p : X) :
+    ∃ c, chart c p = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianMultiplication"]
+    m1["Forms"]
+    m2["Irreducibility"]
+    m3["LocalSplitting"]
+    m4["Nullstellensatz"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GroupLaw.GaussianMultiplication](../GroupLaw/GaussianMultiplication.lean) · [Algebra.Forms](Forms.lean) · [Algebra.Irreducibility](Irreducibility.lean) · [Algebra.LocalSplitting](LocalSplitting.lean) · [Algebra.Nullstellensatz](Nullstellensatz.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupLaw | 2 | [Algebra/Forms](Forms.lean) → [GroupLaw/AdditionLaws](../GroupLaw/AdditionLaws.lean) |
 | LineBundles | 2 | [Algebra/Forms](Forms.lean) → [LineBundles/Units](../LineBundles/Units.lean) |
 | Pencils | 2 | [Algebra/FibreRanks](FibreRanks.lean) → [Pencils/DualForms](../Pencils/DualForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

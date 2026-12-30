@@ -16,17 +16,56 @@ One exit from this directory is [Section](Section.lean), imported by [GeneralLin
 
 [BorelVector/Section](Section.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Section.lean](Section.lean#L51) at line 51
+## Statement of `wt_add`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SymmetricFunctions.LocalIwasawaDecomposition₃ → SpinorGroup…
-~~~
+In this directory, [BorelVector.Weights](Weights.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spherical.lean](Spherical.lean#L98) at line 98
+- $\lbrace z : \mathsf{Fin} \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SymmetricFunctions.St_cos → SymmetricFunctions.LocalIwasawaDecomposition₃ → LocalSphericalIntegrals.LocalHaarMea…
-~~~
+- $( \mathsf{hz} : \forall i , z \thinspace i \ne 0 )$
+
+- $( \mathsf{hq} : 0 \lt q \thinspace v )$
+
+- $( l \thinspace m : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{wt} \thinspace v \thinspace z \thinspace ( l + m ) = \mathsf{wt} \thinspace v \thinspace z \thinspace l \cdot \mathsf{wt} \thinspace v \thinspace z \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_add
+    {z : Fin n → ℂ}
+    (hz : ∀ i, z i ≠ 0)
+    (hq : 0 < q v)
+    (l m : Fin n → ℤ) :
+    wt v z (l + m) = wt v z l * wt v z m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Weights"]
+    m2["IwasawaDecomposition"]
+    m3["ShintaniRecursion"]
+    m4["Spherical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalSphericalIntegrals.Statement](../../../LocalSphericalIntegrals/Statement.lean) · [BorelVector.Weights](Weights.lean) · [SymmetricFunctions.IwasawaDecomposition](../../SymmetricFunctions/IwasawaDecomposition.lean) · [SymmetricFunctions.ShintaniRecursion](../../SymmetricFunctions/ShintaniRecursion.lean) · [BorelVector.Spherical](Spherical.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [BorelVector/Section](Section.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

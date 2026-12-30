@@ -16,17 +16,56 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [LinearMethod
 
 [OrdinaryDescent/Blocks](Blocks.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L155) at line 155
+## Statement of `mu_range`
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentOldform.blocksDescend_holds : ArtinGalois.Fam.CyclicDescentOldform.BlocksDescend := by
-~~~
+In this directory, [OrdinaryDescent.Nebentypus](Nebentypus.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( L : \mathsf{DatumLiesOver} \thinspace D \thinspace D^{\prime} )$
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentOldform.ordinarityDescends_holds : ArtinGalois.Fam.CyclicDescentOldform.OrdinarityDescends := by
-~~~
+- $( \mathsf{hd} : \forall v , ( \mathsf{eF} \thinspace L \thinspace v ) . \mathsf{deg} = 1 )$
+
+- $( \chi^{\prime} : \mathsf{Arith} \thinspace D^{\prime} )$
+
+- $( x : \mathsf{WeightGroup} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists x^{\prime} : \mathsf{WeightGroup} \thinspace D^{\prime} , \mathsf{mu} \thinspace L \thinspace \mathsf{hd} \thinspace \chi^{\prime} \thinspace x = \chi^{\prime} . \mu \thinspace x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mu_range
+    (L : DatumLiesOver D D')
+    (hd : ∀ v, (eF L v).deg = 1)
+    (χ' : Arith D')
+    (x : WeightGroup D) :
+    ∃ x' : WeightGroup D', mu L hd χ' x = χ'.μ x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesOverP"]
+    m1["Nebentypus"]
+    m2["DegreeOnePlaces"]
+    m3["WhittakerTransport"]
+    m4["OrdinaryAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryDescent.PlacesOverP](PlacesOverP.lean) · [OrdinaryDescent.Nebentypus](Nebentypus.lean) · [BlockPolynomials.DegreeOnePlaces](../BlockPolynomials/DegreeOnePlaces.lean) · [FlickerIntegrals.WhittakerTransport](../../LFunctions/FlickerIntegrals/WhittakerTransport.lean) · [OrdinaryDescent.OrdinaryAtPlace](OrdinaryAtPlace.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [OrdinaryDescent/Blocks](Blocks.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | Parts | 2 | [OrdinaryDescent/Integrality](Integrality.lean) → [Parts/Part02](../../Parts/Part02.lean) |
 | Statements | 1 | [OrdinaryDescent/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

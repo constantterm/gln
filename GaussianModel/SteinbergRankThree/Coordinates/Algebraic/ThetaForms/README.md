@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Coordinates/Alge
 
 [ThetaForms/Main](Main.lean) → [Algebraic/GroundField](../GroundField.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L155) at line 155
+## Statement of `range_le_iff`
 
-~~~lean
-theorem presents (S : Surface K 𝔾 Lam.Point) (h : Lam.frames K ⊆ S.frames) (L : Lam.Label K Hs Γ G) (m : 1 ∈ L.window)
-~~~
+In this directory, [ThetaForms.NestedKernels](NestedKernels.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaSection.lean](ThetaSection.lean#L96) at line 96
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem abs_excess_sub_conditions_le {J : Type} [Fintype J] {A A' : J → Addr → ℝ} {𝒯 g} {Y : J → K.Sub Unit}
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $\lbrace f : K . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \iota \rbrace$
+
+- $\lbrace X \rbrace$
+
+The conclusion is
+
+$$
+f . \mathsf{range} \le X \leftrightarrow \forall x , f \thinspace x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_le_iff
+    {ι : Type}
+    [Finite ι]
+    {f : K.Map Unit ι}
+    {X} :
+    f.range ≤ X ↔ ∀ x, f x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["NestedKernels"]
+    m2["Douglas"]
+    m3["ThetaSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Module.Main](../../../Lamination/Dimension/Module/Main.lean) · [ThetaForms.NestedKernels](NestedKernels.lean) · [Adic.Douglas](../../../Adic/Douglas.lean) · [ThetaForms.ThetaSection](ThetaSection.lean)
 
 ## Subdirectories
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroundField.lean | 1 | [ThetaForms/Main](Main.lean) → [Algebraic/GroundField](../GroundField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

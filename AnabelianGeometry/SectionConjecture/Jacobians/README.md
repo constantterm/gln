@@ -16,17 +16,48 @@ One exit from this directory is [Faltings](Faltings.lean), imported by [Reciproc
 
 [Jacobians/Faltings](Faltings.lean) → [Jacobians/Unconditional](../../ReciprocityLaw/Jacobians/Unconditional.lean) → [ReciprocityLaw/ComplementsMain](../../ReciprocityLaw/ComplementsMain.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Faltings.lean](Faltings.lean#L77) at line 77
+## Statement of `pic_eq_zero`
 
-~~~lean
-theorem ontoSimple : MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians.OntoSimple := by
-~~~
+In this directory, [Jacobians.Divisors](Divisors.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $( h : \mathsf{Fn} \thinspace \kappa \thinspace F )$
 
-~~~lean
-theorem classGroupWeil_holds : MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.ClassGroupWeil := classGroupWeil stDivisor jacobian_holds weil
-~~~
+- $( D : \mathsf{Div} \thinspace \kappa \thinspace F )$
+
+The conclusion is
+
+$$
+( D : \mathsf{Pic} \thinspace \kappa \thinspace F ) = 0 \leftrightarrow \exists f , \mathsf{IsDiv} \thinspace f \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pic_eq_zero
+    (h : Fn κ F)
+    (D : Div κ F) :
+    (D : Pic κ F) = 0 ↔ ∃ f, IsDiv f D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Divisors"]
+    m2["CanonicalDivisorGenus"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Jacobians.Places](Places.lean) · [Jacobians.Divisors](Divisors.lean) · [RiemannRoch.CanonicalDivisorGenus](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Curves/RiemannRoch/CanonicalDivisorGenus.lean) · [Jacobians.Main](Main.lean)
 
 ## Files here
 
@@ -89,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReciprocityLaw | 3 | [Jacobians/Faltings](Faltings.lean) → [Jacobians/Unconditional](../../ReciprocityLaw/Jacobians/Unconditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

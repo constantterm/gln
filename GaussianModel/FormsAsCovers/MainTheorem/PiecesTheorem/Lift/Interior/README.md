@@ -16,17 +16,49 @@ One exit from this directory is [Growth](Growth.lean), imported by [StrongRank/L
 
 [Interior/Growth](Growth.lean) → [Labels/EventualTermValues](../../StrongRank/Labels/EventualTermValues.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Growth.lean](Growth.lean#L70) at line 70
+## Statement of `reach_eq`
 
-~~~lean
-theorem Sited.growth (Z : Sited I π D₁ D₂ z₁ z₂ β x) (k : Fin (d + 1)) (room : k + I.o ≤ I.M) (slope : 0 ≤ 𝒬.M.l)
-~~~
+In this directory, [Interior.Main](Main.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxExistence.lean](BoxExistence.lean#L46) at line 46
+- $( a \thinspace b )$
 
-~~~lean
-theorem exists_sited (d : ℕ) [NeZero d] : ∃ N : ℕ, ∀ k > 0, ∀ count > 0, ∀ o, ∀ M > d + o, ∀ A ≥ M, ∀ᶠ q₀ : ℕ in atTop, ∀ T > (0 : ℕ), ∀ μ₁ > (0 : ℝ), ∀ᶠ θ₁ in 𝓝[>] (0 : ℝ), ∃ u₁ > 0, ∀ r₁, ∀ᶠ i in atTop,
-~~~
+The conclusion is
+
+$$
+\mathsf{reach} \thinspace q . Q \thinspace a \thinspace b \thinspace 1 = \mathsf{bar} \thinspace U \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reach_eq
+    (a b) :
+    reach q.Q a b 1 = bar U a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FittingLemma"]
+    m1["Main"]
+    m2["LocalMatrices"]
+    m3["AmpleScalarBound"]
+    m4["InnerMatrices"]
+    m5["FaceMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Interior.FittingLemma](FittingLemma.lean) · [Interior.Main](Main.lean) · [LimitSubmodules.LocalMatrices](../../LimitSubmodules/LocalMatrices.lean) · [LimitSubmodules.AmpleScalarBound](../../LimitSubmodules/AmpleScalarBound.lean) · [Interior.InnerMatrices](InnerMatrices.lean) · [Interior.FaceMaps](FaceMaps.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 3 | [Interior/Growth](Growth.lean) → [Labels/EventualTermValues](../../StrongRank/Labels/EventualTermValues.lean) |
 | Fibres | 2 | [Interior/Main](Main.lean) → [Interior/Faces](../../../Fibres/Refinement/Interior/Faces.lean) |
 | MainTheorem | 2 | [Interior/BoxExistence](BoxExistence.lean) → [MainTheorem/LiftPlaces](../../../MainTheorem/LiftPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

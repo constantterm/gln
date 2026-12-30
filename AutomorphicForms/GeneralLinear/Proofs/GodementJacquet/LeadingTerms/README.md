@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LeadingTerms/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `evM_mul`
 
-~~~lean
-theorem main : St_lead := by
-~~~
+In this directory, [LeadingTerms.SingleMonomial](SingleMonomial.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealPlace.lean](RealPlace.lean#L24) at line 24
+- $( A \thinspace B : \mathsf{Pol} \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_lcR → St_ext → St_gm → PolynomialGramSchmidt → OrthogonalPolynomialLastRowFree → St_lead → RealPrincipalSeriesLeadingTerm :…
-~~~
+- $( x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{evM} \thinspace ( A \cdot B ) \thinspace x = \mathsf{evM} \thinspace A \thinspace x \cdot \mathsf{evM} \thinspace B \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evM_mul
+    (A B : Pol n)
+    (x : Matrix (Fin n) (Fin n) ℝ) :
+    evM (A * B) x = evM A x * evM B x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelZetaMoment"]
+    m1["SingleMonomial"]
+    m2["RealPlace"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LeadingTerms.BorelZetaMoment](BorelZetaMoment.lean) · [LeadingTerms.SingleMonomial](SingleMonomial.lean) · [LeadingTerms.RealPlace](RealPlace.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [LeadingTerms/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

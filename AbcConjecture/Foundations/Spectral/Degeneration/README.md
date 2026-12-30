@@ -16,17 +16,50 @@ One exit from this directory is [TensorPower](TensorPower.lean), imported by [Fo
 
 [Degeneration/TensorPower](TensorPower.lean) → [Spectral/Degeneration](../Degeneration.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorPower.lean](TensorPower.lean#L45) at line 45
+## Statement of `natDegree_dual_le`
 
-~~~lean
-theorem tensorPow_eq_sum_interpolation {A : ∀ v, X v → Y v → ℚ[X]} {e : ℕ} {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ}
-~~~
+In this directory, [Degeneration.Algebra](Algebra.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tables.lean](Tables.lean#L73) at line 73
+- $( D : \mathbb{N} )$
 
-~~~lean
-theorem coeff_sum_table {M : ℕ} {S : Finset V} {q s₀ : V} (hq : q ∉ S) (hs : s₀ ∈ S) (c : ∀ v, X v → Fin M)
-~~~
+- $( a : \mathbb{Q} )$
+
+The conclusion is
+
+$$
+( \mathsf{dual} \thinspace D \thinspace a ) . \mathsf{natDegree} \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_dual_le
+    (D : ℕ)
+    (a : ℚ) :
+    (dual D a).natDegree ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Interpolation"]
+    m1["Algebra"]
+    m2["Tables"]
+    m3["TensorPower"]
+    m4["Degeneration"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Degeneration.Interpolation](Interpolation.lean) · [Degeneration.Algebra](Algebra.lean) · [Degeneration.Tables](Tables.lean) · [Degeneration.TensorPower](TensorPower.lean) · [Spectral.Degeneration](../Degeneration.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Degeneration.lean | 2 | [Degeneration/Tables](Tables.lean) → [Spectral/Degeneration](../Degeneration.lean) |
 | Tiling | 2 | [Degeneration/TensorPower](TensorPower.lean) → [TensorDecompositionCost/Degeneration](../../Tiling/TensorDecompositionCost/Degeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

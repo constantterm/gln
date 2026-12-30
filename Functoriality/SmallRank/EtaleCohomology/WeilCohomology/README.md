@@ -16,17 +16,55 @@ One exit from this directory is [ModuleBaseChange](ModuleBaseChange.lean), impor
 
 [WeilCohomology/ModuleBaseChange](ModuleBaseChange.lean) → [Projectors/EquivariantImage](../../../../Results/Clauses/Motives/Projectors/EquivariantImage.lean) → [Projectors/Main](../../../../Results/Clauses/Motives/Projectors/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModuleBaseChange.lean](ModuleBaseChange.lean#L532) at line 532
+## Statement of `spec_field_eq_closedPoint`
 
-~~~lean
-theorem limitPoincareFunctional_gal {d : ℕ} (f : X ⟶ Sp Qb) (hf : UnitarySimilitudeShimura.SP d f) (g : G) (γ : X ⟶ X)
-~~~
+In this directory, [WeilCohomology.DegreeZero](DegreeZero.lean#L23) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtalePropertiesLemmas.lean](EtalePropertiesLemmas.lean#L148) at line 148
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_pairing_gal_equivariant (V : UnitarySimilitudeShimura.Coh l) (k : Fld) (w : HeightOneSpectrum (𝓞 k)) {X : UnitarySimilitudeShimura.SmallScheme₃}
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( q : \mathsf{Sp} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+q = \mathsf{IsLocalRing} . \mathsf{closedPoint} \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma spec_field_eq_closedPoint
+    {Ω : Type}
+    [Field Ω]
+    (q : Sp Ω) :
+    q = IsLocalRing.closedPoint Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtComparison"]
+    m1["DegreeZero"]
+    m2["ExtFunctoriality"]
+    m3["SkyscraperProducts"]
+    m4["ModuleBaseChange"]
+    m5["Continuity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilCohomology.ExtComparison](ExtComparison.lean) · [WeilCohomology.DegreeZero](DegreeZero.lean) · [WeilCohomology.ExtFunctoriality](ExtFunctoriality.lean) · [WeilCohomology.SkyscraperProducts](SkyscraperProducts.lean) · [WeilCohomology.ModuleBaseChange](ModuleBaseChange.lean) · [WeilCohomology.Continuity](Continuity.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DworkFamily | 8 | [WeilCohomology/Theorems](Theorems.lean) → [DworkFamily/DiagonalHypersurfaceVanishing](../DworkFamily/DiagonalHypersurfaceVanishing.lean) |
 | DworkFamilyAllRanks | 7 | [WeilCohomology/EtalePropertiesLemmas](EtalePropertiesLemmas.lean) → [DworkFamilyAllRanks/FrobeniusTraces](../DworkFamilyAllRanks/FrobeniusTraces.lean) |
 | Kummer | 2 | [WeilCohomology/SkyscraperProducts](SkyscraperProducts.lean) → [Kummer/MultiplicativeGroup](../Kummer/MultiplicativeGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

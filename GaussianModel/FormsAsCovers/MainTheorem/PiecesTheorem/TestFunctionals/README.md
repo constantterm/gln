@@ -16,17 +16,49 @@ One exit from this directory is [TotalSpaceUnits](TotalSpaceUnits.lean), importe
 
 [TestFunctionals/TotalSpaceUnits](TotalSpaceUnits.lean) → [CoverTower/SurfaceBands](../../Model/CoverTower/SurfaceBands.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotalSpaceUnits.lean](TotalSpaceUnits.lean#L77) at line 77
+## Statement of `Sees.finite`
 
-~~~lean
-theorem AreOrders.hasBelts {E : (ℕ →₀ ℝ) →ₗ[ℝ] Triple L' Z} {τ w 𝒯} {y : P → (ℕ →₀ ℝ) → ℝ} (lin : ∀ p, IsLinearMap ℝ (y p)) (h : AreOrders R Γ E.range c τ w)
-~~~
+In this directory, [TestFunctionals.Limit](Limit.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheafMatrices.lean](SheafMatrices.lean#L217) at line 217
+- $\lbrace X : \mathsf{Fam} \thinspace R \rbrace$
 
-~~~lean
-theorem IsSuited.suits (c₀ : B.Cell tripleUltrafilter) {y} (rest : ((inner Ω).allPoles N.splits).Mem (Φ - z) y) : Suits z W Φ y ((inner Ω).allPoles N.splits) β := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Sees} \thinspace L \thinspace X \to \mathsf{elen} \thinspace ( L . \Phi . \mathsf{obj} \thinspace X ) \ne \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sees.finite
+    {X : Fam R} :
+    Sees L X → elen (L.Φ.obj X) ≠ ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Limit"]
+    m2["ModuleExtension"]
+    m3["NearlyRegularQuotient"]
+    m4["NaturalTestLimits"]
+    m5["PartialMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.Main](../../../SheafTests/Complexes/Limit/Main.lean) · [TestFunctionals.Limit](Limit.lean) · [Line.ModuleExtension](../../FarBound/Local/Line/ModuleExtension.lean) · [Ranks.NearlyRegularQuotient](../../Robustness/Ranks/NearlyRegularQuotient.lean) · [TestFunctionals.NaturalTestLimits](NaturalTestLimits.lean) · [TestFunctionals.PartialMaps](PartialMaps.lean)
 
 ## Subdirectories
 
@@ -92,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 12 | [Cells/WeakAndSocle](Cells/WeakAndSocle.lean) → [Base/Poles](../../Robustness/QuotientComparison/TestFunctional/Base/Poles.lean) |
 | Fibres | 7 | [Cells/Charts](Cells/Charts.lean) → [Interior/SubmoduleLimit](../../Fibres/Refinement/Interior/SubmoduleLimit.lean) |
 | Comparison | 4 | [TestFunctionals/FiniteTestNatural](FiniteTestNatural.lean) → [Densities/RoundTestDensities](../Comparison/Densities/RoundTestDensities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

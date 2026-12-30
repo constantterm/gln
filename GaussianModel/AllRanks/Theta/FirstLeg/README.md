@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Units/F
 
 [FirstLeg/Main](Main.lean) → [Units/FirstLegDensity](../../Units/FirstLegDensity.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `transform_check`
 
-~~~lean
-theorem hasThetas_dual : (dual h).HasThetas fun φ => H.rho 0 (Test.realPartFourierTransform φ) where
-~~~
+In this directory, [FirstLeg.Norm](Norm.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profiles.lean](Profiles.lean#L62) at line 62
+- $( \sigma : \mathsf{Test} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem Splits.exists_quads (h : Splits (tw ⁻¹' K) (fieldInvFourier σ)) (c : HasCompactSupport σ) (mass : ∫ x, σ x = 0) (ne : σ ≠ 0) : ∃ N ≠ 0, (fieldInvFourier σ).level ∣ N ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{transform} \thinspace ( \mathsf{check} \thinspace \sigma ) = \mathsf{toComplex} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transform_check
+    (σ : Test (Fin n) ℝ) :
+    transform (check σ) = toComplex σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChebyshevMean"]
+    m1["Norm"]
+    m2["TranslationNorm"]
+    m3["FarFrequencyMean"]
+    m4["Correlation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallDirections.ChebyshevMean](../../SmallDirections/ChebyshevMean.lean) · [FirstLeg.Norm](Norm.lean) · [SmallDirections.TranslationNorm](../../SmallDirections/TranslationNorm.lean) · [SmallDirections.FarFrequencyMean](../../SmallDirections/FarFrequencyMean.lean) · [FirstLeg.Correlation](Correlation.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Units | 1 | [FirstLeg/Main](Main.lean) → [Units/FirstLegDensity](../../Units/FirstLegDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

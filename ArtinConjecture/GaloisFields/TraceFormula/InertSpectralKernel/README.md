@@ -16,17 +16,45 @@ One exit from this directory is [LocalStatement](LocalStatement.lean), imported 
 
 [InertSpectralKernel/LocalStatement](LocalStatement.lean) → [SpectralMeasure/InertKernel](../SpectralMeasure/InertKernel.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalStatement.lean](LocalStatement.lean#L15) at line 15
+## Statement of `conjCore_norm`
 
-~~~lean
-theorem loc_main (hAvg : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMeasureDensities.InvariantSumOfCosetIndicators) (hAdj : LocAdjP) (hLSP : MirabolicAverageSpecial) (hSpectralMeasureExists : ArtinGal…
-~~~
+In this directory, [InertSpectralKernel.NormalizedCore](NormalizedCore.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AverageAlmostEverywhere.lean](AverageAlmostEverywhere.lean#L38) at line 38
+- $( \mathsf{P0} \thinspace U : \mathsf{Subgroup} \thinspace G )$
 
-~~~lean
-theorem ae_adj (uniformSliceProperty : SMa') (hRA : RightAvg) (hPsiC : ArtinGalois.AutomorphicHeckeAnalysis.LocalAveragingPieces.AddCharLocalComponents)
-~~~
+The conclusion is
+
+$$
+\forall p \in \mathsf{P0} , \forall u \in \mathsf{conjCore} \thinspace \mathsf{P0} \thinspace U , p^{-1} \cdot u \cdot p \in \mathsf{conjCore} \thinspace \mathsf{P0} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjCore_norm
+    (P0 U : Subgroup G) :
+    ∀ p ∈ P0, ∀ u ∈ conjCore P0 U, p⁻¹ * u * p ∈ conjCore P0 U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeftEquivariance"]
+    m1["NormalizedCore"]
+    m2["InertGroup"]
+    m3["EquivariantUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerAverage.LeftEquivariance](../../PadicGroups/WhittakerAverage/LeftEquivariance.lean) · [InertSpectralKernel.NormalizedCore](NormalizedCore.lean) · [LocalComparison.InertGroup](../LocalComparison/InertGroup.lean) · [InertSpectralKernel.EquivariantUniqueness](EquivariantUniqueness.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpectralMeasure | 2 | [InertSpectralKernel/LocalStatement](LocalStatement.lean) → [SpectralMeasure/InertKernel](../SpectralMeasure/InertKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

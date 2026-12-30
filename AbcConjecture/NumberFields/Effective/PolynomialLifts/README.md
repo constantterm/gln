@@ -16,17 +16,47 @@ One exit from this directory is [StatementRational](StatementRational.lean), imp
 
 [PolynomialLifts/StatementRational](StatementRational.lean) → [LinearLifts/Statement](../LinearLifts/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StatementRational.lean](StatementRational.lean#L26) at line 26
+## Statement of `wins_subset`
 
-~~~lean
-structure Admissible (s : Sc) : Prop where
-~~~
+In this directory, [PolynomialLifts.Sites](Sites.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $( \mathsf{hI} : \forall l \in \Lambda , \mathsf{win} \thinspace \eta \thinspace l \subseteq \mathsf{WindowInterval} \thinspace p )$
 
-~~~lean
-def liftOrder (n : ℕ) : ℕ := (108 * n + 72) * (n + 1) + mW 2000 n + 10
-~~~
+The conclusion is
+
+$$
+\mathsf{wins} \thinspace \eta \thinspace \Lambda \subseteq \mathsf{WindowInterval} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wins_subset
+    (hI : ∀ l ∈ Λ, win η l ⊆ WindowInterval p) :
+    wins η Λ ⊆ WindowInterval p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WindowProperties"]
+    m1["Sites"]
+    m2["Lifts"]
+    m3["Main"]
+    m4["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WindowTowers.WindowProperties](../../../Foundations/JetTheory/Lifts/WindowTowers/WindowProperties.lean) · [PolynomialLifts.Sites](Sites.lean) · [ExactJets.Lifts](../../../Foundations/WittJets/ExactJets/Lifts.lean) · [PolynomialLifts.Main](Main.lean) · [LinearLifts.Statement](../LinearLifts/Statement.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightInequalities | 40 | [PolynomialLifts/Main](Main.lean) → [Lifts/PolynomialLifts](../../HeightInequalities/Lifts/PolynomialLifts.lean) |
 | LinearLifts | 4 | [PolynomialLifts/AllSizes](AllSizes.lean) → [LinearLifts/Statement](../LinearLifts/Statement.lean) |
 | TripleExponential | 1 | [PolynomialLifts/Statement](Statement.lean) → [TripleExponential/Main](../../TripleExponential/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

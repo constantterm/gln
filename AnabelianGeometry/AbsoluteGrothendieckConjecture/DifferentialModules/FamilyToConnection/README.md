@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FamilyToConnection/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `kill_dead_zero`
 
-~~~lean
-theorem connection_of_pointFamilyModulesExist (p : ℕ) [Fact p.Prime] (hS : FamilySplitting₂)
-~~~
+In this directory, [FamilyToConnection.FaceSeries](FaceSeries.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstDisc.lean](FirstDisc.lean#L72) at line 72
+- $( f : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem acts_zero_of_Ab_na_iterate (hAct : ActionOnCurveDatum CC μ0 r) (hC : S.Conn) (hF : W.Frame z b c) {la K : ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{kill} \thinspace ( \mathsf{dead} \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty ) ) \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill_dead_zero
+    (f : PS m CC) :
+    kill (dead (0 : Fin m → ℕ∞)) f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvergentSeries"]
+    m1["FaceSeries"]
+    m2["ConnectionInFrame"]
+    m3["SeriesQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussPoints.ConvergentSeries](../GaussPoints/ConvergentSeries.lean) · [FamilyToConnection.FaceSeries](FaceSeries.lean) · [FamilyToConnection.ConnectionInFrame](ConnectionInFrame.lean) · [FamilyToConnection.SeriesQuotients](SeriesQuotients.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductConnection.lean | 1 | [FamilyToConnection/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Psi](Psi.lean), imported by [NumberTheory/RayCl
 
 [PrimeIdealTheorem/Psi](Psi.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Psi.lean](Psi.lean#L113) at line 113
+## Statement of `exists_zeroFree_heckeE`
 
-~~~lean
-theorem sum_mangoldtCoeff (hq : q ≠ ⊥) (h : IsRayClassCharacter q χ) : ∃ c C : ℝ, 0 < c ∧ ∀ x : ℝ, 2 ≤ x →
-~~~
+In this directory, [PrimeIdealTheorem.Psi](Psi.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonvanishing.lean](Nonvanishing.lean#L85) at line 85
+- $( \mathsf{hq} : q \ne \bot )$
 
-~~~lean
-theorem heckeL_one_ne_zero_of_mul_self (hq : q ≠ ⊥) (h : IsRayClassCharacter q χ) (hχ : χ ≠ principal q)
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{R} , 0 \lt c \land \mathsf{ZeroFree} \thinspace c \thinspace 1 \thinspace ( \mathsf{heckeE} \thinspace ( \mathsf{principal} \thinspace q ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zeroFree_heckeE
+    (hq : q ≠ ⊥) :
+    ∃ c : ℝ, 0 < c ∧ ZeroFree c 1 (heckeE (principal q))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nonvanishing"]
+    m1["Psi"]
+    m2["Abstract"]
+    m3["ZeroFree"]
+    m4["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrimeIdealTheorem.Nonvanishing](Nonvanishing.lean) · [PrimeIdealTheorem.Psi](Psi.lean) · [Perron.Abstract](../Perron/Abstract.lean) · [ZeroFreeRegion.ZeroFree](../ZeroFreeRegion/ZeroFree.lean) · [RayClassFields.Theorems](../RayClassFields/Theorems.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RayClassFields | 1 | [PrimeIdealTheorem/Psi](Psi.lean) → [RayClassFields/Theorems](../RayClassFields/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

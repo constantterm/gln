@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Conductors/Main](Main.lean) → [Model/BaseHypothesis](../../../../Motives/AbelianVarieties/Model/BaseHypothesis.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `exists_pull`
 
-~~~lean
-theorem Matches.setting (h : Matches γ c) (k : c.square.energy.Crosses κ) : ∃ S, Setting c.square.energy κ S γ := by
-~~~
+In this directory, [Conductors.FrobeniusEnergy](FrobeniusEnergy.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( h : \chi^{\prime} \in \mathsf{Irr} \thinspace Z^{\prime} )$
 
-~~~lean
-theorem TrueMod.inertia {U p H u} (h : TrueMod γ U p H) (l : Z.HasLength H (Real.log p)) (m : u ∈ H) (z : Z.pos u = 0) : γ u ∈ U := by
-~~~
+The conclusion is
+
+$$
+\exists \chi \in \mathsf{Irr} \thinspace Z , \exists \tau : \mathbb{R} , \forall z , \chi^{\prime} \thinspace ( q \thinspace z ) = \chi \thinspace z \cdot \mathsf{exp} \thinspace ( \tau \cdot Z . \mathsf{pos} \thinspace z \cdot I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pull
+    (h : χ' ∈ Irr Z') :
+    ∃ χ ∈ Irr Z, ∃ τ : ℝ, ∀ z, χ' (q z) = χ z * exp (τ * Z.pos z * I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossingMeasures"]
+    m1["FrobeniusEnergy"]
+    m2["Characters"]
+    m3["Tower"]
+    m4["Energy"]
+    m5["MeasureAndSpectrum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductors.CrossingMeasures](CrossingMeasures.lean) · [Conductors.FrobeniusEnergy](FrobeniusEnergy.lean) · [Hecke.Characters](../../Hecke/Characters.lean) · [Reductions.Tower](../Reductions/Tower.lean) · [GaloisCurves.Energy](../GaloisCurves/Energy.lean) · [Conductor.MeasureAndSpectrum](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/MeasureAndSpectrum.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 4 | [Conductors/HeckeDedekindZeros](HeckeDedekindZeros.lean) → [Covers/Defs](../../../RankTwo/Automorphic/Covers/Defs.lean) |
 | GaloisCurves | 3 | [Conductors/Defs](Defs.lean) → [GaloisCurves/ArithmeticCurve](../GaloisCurves/ArithmeticCurve.lean) |
 | AutomorphicForms | 2 | [Conductors/FrobeniusEnergy](FrobeniusEnergy.lean) → [Conductor/MeasureAndSpectrum](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/MeasureAndSpectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

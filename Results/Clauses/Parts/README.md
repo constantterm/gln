@@ -16,11 +16,49 @@ One exit from this directory is [ChowKey](ChowKey.lean), imported by [Motives/Ch
 
 [Parts/ChowKey](ChowKey.lean) → [ChowCorrespondences/KeyFormula](../Motives/ChowCorrespondences/KeyFormula.lean) → … 3 modules … → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [ChowKey.lean](ChowKey.lean#L121) at line 121
+## Statement of `top`
 
-~~~lean
-theorem limit (a h) (u v : IntegralAdicCohomology ℓ X i) (u' v' : IntegralAdicCohomology ℓ Y i)
-~~~
+In a related module on the import path, [ChowCorrespondences.KeyFormula](../Motives/ChowCorrespondences/KeyFormula.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( ( 2 \cdot d : \mathbb{N} ) : \mathbb{Z} ) = 2 \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top
+    (d : ℕ) :
+    ((2 * d : ℕ) : ℤ) = 2 * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChowKey"]
+    m1["KeyFormula"]
+    m2["AdicCoefficientSteps"]
+    m3["Integral<br/>CohomologyFunctor"]
+    m4["ChowUnconditionalSteps"]
+    m5["CupProductPairing"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Parts.ChowKey](ChowKey.lean) · [ChowCorrespondences.KeyFormula](../Motives/ChowCorrespondences/KeyFormula.lean) · [Correspondences.AdicCoefficientSteps](../Motives/Correspondences/AdicCoefficientSteps.lean) · [KisinLocalConstancy.IntegralCohomologyFunctor](../../../Reciprocity/AllWeights/EtaleCohomology/KisinLocalConstancy/IntegralCohomologyFunctor.lean) · [Correspondences.ChowUnconditionalSteps](../Motives/Correspondences/ChowUnconditionalSteps.lean) · [ProperCorrespondences.CupProductPairing](../../AllFields/ProperCorrespondences/CupProductPairing.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Motives | 1 | [Parts/ChowKey](ChowKey.lean) → [ChowCorrespondences/KeyFormula](../Motives/ChowCorrespondences/KeyFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

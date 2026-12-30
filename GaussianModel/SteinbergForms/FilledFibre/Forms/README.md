@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Local/SlowVari
 
 [Forms/Basic](Basic.lean) → [SlowVariation/Defs](../../Local/SlowVariation/Defs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L179) at line 179
+## Statement of `integral_of_deg`
 
-~~~lean
-theorem frame_eq_bot [n.AtLeastTwo] (h : ¬Ample D) : Y.frame D = ⊥ := by simpa [Divisor.volume_eq_zero h] using Y.rk_frame D
-~~~
+In this directory, [Forms.Operators](Operators.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L91) at line 91
+- $( z : \mathsf{Divisor} . \mathsf{deg} \thinspace D = 0 )$
 
-~~~lean
-theorem exists_monomial (Y : Fibre n K) (p : 0 ≤ E) (z : Divisor.deg D = Divisor.deg E) (c : S.Countable) :
-~~~
+The conclusion is
+
+$$
+v . \mathsf{Integral} \thinspace D \thinspace a \leftrightarrow Y . \mathsf{Integral} \thinspace D \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integral_of_deg
+    (z : Divisor.deg D = 0) :
+    v.Integral D a ↔ Y.Integral D a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Operators"]
+    m2["ValuesAndJets"]
+    m3["MatrixAsOperator"]
+    m4["CopiesLength"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Forms.Basic](Basic.lean) · [Forms.Operators](Operators.lean) · [Forms.ValuesAndJets](ValuesAndJets.lean) · [Forms.MatrixAsOperator](MatrixAsOperator.lean) · [Ultralimit.CopiesLength](../Ultralimit/CopiesLength.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ultralimit | 5 | [Forms/Operators](Operators.lean) → [Ultralimit/CopiesLength](../Ultralimit/CopiesLength.lean) |
 | Crossing | 4 | [Forms/Main](Main.lean) → [Sections/Jets](../../Crossing/Sections/Jets.lean) |
 | Local | 3 | [Forms/Basic](Basic.lean) → [SlowVariation/Defs](../../Local/SlowVariation/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

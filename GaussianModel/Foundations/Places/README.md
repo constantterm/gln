@@ -16,17 +16,49 @@ One exit from this directory is [Values](Values.lean), imported by [Foundations/
 
 [Places/Values](Values.lean) → [Statement/Codes](../Statement/Codes.lean) → [Statement/FieldOfIntegers](../Statement/FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L235) at line 235
+## Statement of `Separate.last`
 
-~~~lean
-theorem tendsto_distAt (h : 0 ≤ V) (X X' : L.Sub ι) :
-~~~
+In this directory, [Places.WordSheaves](WordSheaves.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L91) at line 91
+- $( h : \mathsf{Separate} \thinspace I \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem exists_fibre (v : Spot (Lim (Lat L))) : ∃ Φ : Fibre L, ∀ {ι : Type} [Finite ι] (F : L.Sheaf ι),
-~~~
+The conclusion is
+
+$$
+\forall i \lt m , \mathsf{Sheaf} . \mathsf{Apart} \thinspace ( I \thinspace i ) \thinspace ( I \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Separate.last
+    (h : Separate I (m + 1)) :
+    ∀ i < m, Sheaf.Apart (I i) (I m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WordSheaves"]
+    m2["MonoidAction"]
+    m3["Basic"]
+    m4["Sorting"]
+    m5["Words"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.Defs](Defs.lean) · [Places.WordSheaves](WordSheaves.lean) · [Sheaves.MonoidAction](../Sheaves/MonoidAction.lean) · [Places.Basic](Basic.lean) · [Boxes.Sorting](../Graphs/Boxes/Sorting.lean) · [Heights.Words](../Graphs/Heights/Words.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 8 | [Places/Main](Main.lean) → [AbsoluteGalois/Main](../Integers/AbsoluteGalois/Main.lean) |
 | AllRanks | 5 | [Places/Main](Main.lean) → [AmbientModel/Defs](../../AllRanks/AmbientModel/Defs.lean) |
 | CurveSquare | 4 | [Places/Main](Main.lean) → [WidthIndependence/Main](../CurveSquare/WidthIndependence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [InertiaFixesTrace](InertiaFixesTrace.lean), imp
 
 [DicksonQuotientCurve/InertiaFixesTrace](InertiaFixesTrace.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaFixesTrace.lean](InertiaFixesTrace.lean#L30) at line 30
+## Statement of `involution_fixes_dicksonQuotientField`
 
-~~~lean
-theorem kloostermanInertiaFixesTrace_holds : KloostermanInertiaFixesTrace :=
-~~~
+In this directory, [DicksonQuotientCurve.QuotientField](QuotientField.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticCoverStatement.lean](QuadraticCoverStatement.lean#L11) at line 11
+- $( \mathsf{hG} : \mathbf{N1} \thinspace c \thinspace d \thinspace z \thinspace y \thinspace \sigma \thinspace \kappa \thinspace \mathsf{io} )$
 
-~~~lean
-def QuadraticCoverPushPull : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `IsKloostermanGenericCurve`, $\mathbf{N2}$ denotes `DicksonQuotientField`.
+
+The conclusion is
+
+$$
+\forall x \in \mathbf{N2} \thinspace \mathsf{io} \thinspace z \thinspace y , \mathsf{io} \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem involution_fixes_dicksonQuotientField
+    (hG : IsKloostermanGenericCurve c d z y σ κ io) :
+    ∀ x ∈ DicksonQuotientField io z y, io x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictAutomorphism"]
+    m1["QuotientField"]
+    m2["GaloisAction"]
+    m3["Transcendence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DicksonQuotientCurve.RestrictAutomorphism](RestrictAutomorphism.lean) · [DicksonQuotientCurve.QuotientField](QuotientField.lean) · [DicksonQuotientCurve.GaloisAction](GaloisAction.lean) · [DicksonQuotientCurve.Transcendence](Transcendence.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinSchreierCharTwo | 1 | [DicksonQuotientCurve/InertiaFixesTrace](InertiaFixesTrace.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) |
 | DoubleCovers | 1 | [DicksonQuotientCurve/QuadraticCoverStatement](QuadraticCoverStatement.lean) → [DoubleCovers/Main](../DoubleCovers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

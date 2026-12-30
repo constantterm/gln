@@ -16,17 +16,49 @@ One exit from this directory is [LogDerivative/ClosedSubfields](LogDerivative/Cl
 
 [LogDerivative/ClosedSubfields](LogDerivative/ClosedSubfields.lean) → [Existence/KummerData](../LogDerivativeLimits/Existence/KummerData.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogDerivative/ClosedSubfields.lean](LogDerivative/ClosedSubfields.lean#L116) at line 116
+## Statement of `constants_mem_FF`
 
-~~~lean
-theorem isClosed_FF [CompleteSpace CC] (S : gaussFieldSetting p CC) : IsClosed (S.FF : Set CC) := by
-~~~
+In this directory, [HyodoTheorem.KummerMaps](KummerMaps.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AxLemma/ClosedSubfield.lean](AxLemma/ClosedSubfield.lean#L81) at line 81
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem axLemmaBaseField_holds (S : gaussFieldSetting p CC) : axLemmaBaseField S := by
-~~~
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`.
+
+The conclusion is
+
+$$
+\forall a \in S . C^{\prime} , a \in S . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constants_mem_FF
+    (S : gaussFieldSetting p CC) :
+    ∀ a ∈ S.C', a ∈ S.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["KummerMaps"]
+    m2["CommutatorCochain"]
+    m3["Part01"]
+    m4["Uniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HyodoTheorem.Basic](Basic.lean) · [HyodoTheorem.KummerMaps](KummerMaps.lean) · [HyodoTheorem.CommutatorCochain](CommutatorCochain.lean) · [CochainBounds.Part01](CochainBounds/Part01.lean) · [FirstCohomology.Uniqueness](FirstCohomology/Uniqueness.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelRelationChowForm | 9 | [LogDerivative/RootSystems](LogDerivative/RootSystems.lean) → [DeterminantReduction/Main](../../AbelRelationChowForm/DeterminantReduction/Main.lean) |
 | SenDataSplitting | 7 | [HyodoTheorem/KummerMaps](KummerMaps.lean) → [GaussFamilies/EtaNaturality](../../SenDataSplitting/GaussFamilies/EtaNaturality.lean) |
 | VisiblePoints | 5 | [LogDerivative/AlgebraicDensity](LogDerivative/AlgebraicDensity.lean) → [DerivationConstants/TwistedDerivations](../../VisiblePoints/DerivationConstants/TwistedDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Degenerations](Degenerations.lean), imported by
 
 [ChainGraded/Degenerations](Degenerations.lean) → [HadamardValuedLattices/SubquotientLemmas](../SubquotientLemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degenerations.lean](Degenerations.lean#L143) at line 143
+## Statement of `lift_le`
 
-~~~lean
-theorem opp_grFil {n n' : M.F} (h : Fil.Opp n n') (hc : ∀ j, Fil.KeepsSub n n' (C.c j)) :
-~~~
+In this directory, [ChainGraded.Degenerations](Degenerations.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Endomorphisms.lean](Endomorphisms.lean#L26) at line 26
+- $\lbrace X \thinspace Y : C . \mathsf{gr} . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem exists_rep (y : ι → (PP.sq A B hBA).W) : ∃ x : ι → A.1, y = fun i => Submodule.Quotient.mk (x i) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace C \thinspace X \le \mathsf{lift} \thinspace C \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_le
+    {X Y : C.gr.Sub ι} :
+    lift C X ≤ lift C Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSums"]
+    m1["Degenerations"]
+    m2["Endomorphisms"]
+    m3["GradedPieces"]
+    m4["SubquotientLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChainGraded.BlockSums](BlockSums.lean) · [ChainGraded.Degenerations](Degenerations.lean) · [ChainGraded.Endomorphisms](Endomorphisms.lean) · [ChainGraded.GradedPieces](GradedPieces.lean) · [HadamardValuedLattices.SubquotientLemmas](../SubquotientLemmas.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SubquotientLemmas.lean | 3 | [ChainGraded/Degenerations](Degenerations.lean) → [HadamardValuedLattices/SubquotientLemmas](../SubquotientLemmas.lean) |
 | WittJets | 1 | [ChainGraded/Endomorphisms](Endomorphisms.lean) → [SubquotientOperators/InducedOperators](../../WittJets/LengthDimension/SubquotientOperators/InducedOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

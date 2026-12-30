@@ -16,17 +16,45 @@ One exit from this directory is [Lattice](Lattice.lean), imported by [Character/
 
 [Trace/Lattice](Lattice.lean) → [Constituents/TraceField](../../Character/Constituents/TraceField.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lattice.lean](Lattice.lean#L212) at line 212
+## Statement of `exists_basis`
 
-~~~lean
-theorem span_dualEval : Submodule.span B.Adic (Set.range T.dualEval) = ⊤ := by
-~~~
+In this directory, [Trace.FunctionLattices](FunctionLattices.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionLattices.lean](FunctionLattices.lean#L211) at line 211
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem markWeight_translate {ι : Type} (H : Subgroup Γ) (g : ι → Γ) (γ x : Γ) :
-~~~
+The conclusion is
+
+$$
+\exists b : \mathsf{Basis} \thinspace \iota \thinspace B . \mathsf{Adic} \thinspace F . \mathsf{hull} . \mathsf{space} , \forall f \thinspace i , b . \mathsf{repr} \thinspace f \thinspace i = f . 1 \thinspace ( g \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basis
+    [Finite ι] :
+    ∃ b : Basis ι B.Adic F.hull.space, ∀ f i, b.repr f i = f.1 (g i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["FunctionLattices"]
+    m2["Lattice"]
+    m3["TraceField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Trace.CongruenceSubgroups](CongruenceSubgroups.lean) · [Trace.FunctionLattices](FunctionLattices.lean) · [Trace.Lattice](Lattice.lean) · [Constituents.TraceField](../../Character/Constituents/TraceField.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Character | 2 | [Trace/Lattice](Lattice.lean) → [Constituents/TraceField](../../Character/Constituents/TraceField.lean) |
 | Mean | 1 | [Trace/Lattice](Lattice.lean) → [Mean/TateLattice](../Mean/TateLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

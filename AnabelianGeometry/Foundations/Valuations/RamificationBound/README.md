@@ -16,17 +16,52 @@ One exit from this directory is [FinitelyManyRamifiedPlaces](FinitelyManyRamifie
 
 [RamificationBound/FinitelyManyRamifiedPlaces](FinitelyManyRamifiedPlaces.lean) → [FunctionFieldPoleBound/Main](../../LFunctions/FunctionFieldPoleBound/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitelyManyRamifiedPlaces.lean](FinitelyManyRamifiedPlaces.lean#L93) at line 93
+## Statement of `exists_place_eq_below`
 
-~~~lean
-theorem ram (P : FinitePolesOfConjugates K) (N : Subgroup (GK K)) (hN : IsOpenGaloisSubgroup₂ N) (hG : ∀ g : GK K, (∀ y, ProductFormulaTraceTheory.IsSeparableFixedBy N y → g y = y) → g ∈ N) :
-~~~
+In this directory, [RamificationBound.FinitelyManyRamifiedPlaces](FinitelyManyRamifiedPlaces.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Different.lean](Different.lean#L53) at line 53
+- $[ \mathsf{Finite} \thinspace \mathsf{ka} ]$
 
-~~~lean
-theorem bd1 (E : LocalFrobeniusFacts p K) (N : OpenNormalSubgroup (GK K)) (V : ValuationSubring K) : ∃ b : ℕ, ∀ (H : Subgroup (GK K)) (s : ClosureValuationSubring K) t (k : ℤ),
-~~~
+- $( \mathsf{hs} : s \ne \top )$
+
+The conclusion is
+
+$$
+\exists v : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K , v . 1 = \mathsf{below} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_eq_below
+    [Finite ka]
+    (hs : s ≠ ⊤) :
+    ∃ v : B.HPlace ka K, v.1 = below s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldOfCover"]
+    m1["FinitelyMany<br/>RamifiedPlaces"]
+    m2["BoundedPoleProjection"]
+    m3["RamificationBound.Main"]
+    m4["FunctionField<br/>PoleBound.Main"]
+    m5["DifferentAnd<br/>SwanConductor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RamificationBound.FieldOfCover](FieldOfCover.lean) · [RamificationBound.FinitelyManyRamifiedPlaces](FinitelyManyRamifiedPlaces.lean) · [Residues.BoundedPoleProjection](../../Curves/Residues/BoundedPoleProjection.lean) · [RamificationBound.Main](Main.lean) · [FunctionFieldPoleBound.Main](../../LFunctions/FunctionFieldPoleBound/Main.lean) · [RankOneTwists.DifferentAndSwanConductor](../../LFunctions/RankOneTwists/DifferentAndSwanConductor.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 6 | [RamificationBound/FinitelyManyRamifiedPlaces](FinitelyManyRamifiedPlaces.lean) → [FunctionFieldPoleBound/Main](../../LFunctions/FunctionFieldPoleBound/Main.lean) |
 | ClassFieldTheory | 5 | [RamificationBound/Characters](Characters.lean) → [FunctionFieldReciprocity/WildInertiaStep](../../ClassFieldTheory/FunctionFieldReciprocity/WildInertiaStep.lean) |
 | FieldTheory | 2 | [RamificationBound/Different](Different.lean) → [Derivations/DifferentReduction](../../FieldTheory/Derivations/DifferentReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

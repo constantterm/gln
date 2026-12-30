@@ -16,17 +16,62 @@ One exit from this directory is [FiniteOnSet](FiniteOnSet.lean), imported by [Ab
 
 [FieldSpecialization/FiniteOnSet](FiniteOnSet.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOnSet.lean](FiniteOnSet.lean#L13) at line 13
+## Statement of `exists_eval_ne_zero_of_infinite_set`
 
-~~~lean
-theorem placeDivisorThirteenthStatement_holds : PlaceDivisorThirteenthStatement := by
-~~~
+In this directory, [FieldSpecialization.IntegralRoot](IntegralRoot.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranscendenceBasisExtension.lean](TranscendenceBasisExtension.lean#L10) at line 10
+- $\lbrace \sigma \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_finite_algebraicIndepOn_extension {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω] {r : ℕ} (t : Fin r → Ω)
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( T : \mathsf{Set} \thinspace L )$
+
+- $( \mathsf{hT} : T . \mathsf{Infinite} )$
+
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace L )$
+
+- $( \mathsf{hP} : P \ne 0 )$
+
+The conclusion is
+
+$$
+\exists c : \sigma \to L , ( \forall i , c \thinspace i \in T ) \land \mathsf{MvPolynomial} . \mathsf{eval} \thinspace c \thinspace P \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_ne_zero_of_infinite_set
+    {σ L : Type}
+    [Field L]
+    (T : Set L)
+    (hT : T.Infinite)
+    (P : MvPolynomial σ L)
+    (hP : P ≠ 0) :
+    ∃ c : σ → L, (∀ i, c i ∈ T) ∧ MvPolynomial.eval c P ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticAnd<br/>SpecializationDefs"]
+    m1["IntegralRoot"]
+    m2["FiniteOnSet"]
+    m3["Conjunction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFunctions.QuadraticAndSpecializationDefs](../../AbelianVarieties/ThetaFunctions/QuadraticAndSpecializationDefs.lean) · [FieldSpecialization.IntegralRoot](IntegralRoot.lean) · [FieldSpecialization.FiniteOnSet](FiniteOnSet.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [LevelImages.Main](../../AbelianVarieties/LevelImages/Main.lean)
 
 ## Files here
 
@@ -57,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [FieldSpecialization/FiniteOnSet](FiniteOnSet.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) |
 | Assembly | 1 | [FieldSpecialization/FiniteOnSet](FiniteOnSet.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) |
 | Curves | 1 | [FieldSpecialization/FiniteOnSet](FiniteOnSet.lean) → [MovingMultiples/Reduction](../../Curves/MovingMultiples/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

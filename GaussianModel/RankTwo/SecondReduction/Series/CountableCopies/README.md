@@ -16,17 +16,47 @@ One exit from this directory is [Composition](Composition.lean), imported by [Se
 
 [CountableCopies/Composition](Composition.lean) → [Series/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L92) at line 92
+## Statement of `Shape.exists_part`
 
-~~~lean
-theorem claim [Q.Saturated] [Q.Interpolation] [HasSmoothedDerivatives Φ] : Claim Φ := by
-~~~
+In this directory, [CountableCopies.Derivatives](Derivatives.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothedDilation/Main.lean](SmoothedDilation/Main.lean#L73) at line 73
+- $( D : \mathsf{Shape} \thinspace W )$
 
-~~~lean
-theorem smooths [Q.Saturated] [Q.Interpolation] [HasCopies L] [Φ.Bounds] (h : ∀ D, Nonempty (Plain Φ D)) : HasSmoothedDerivatives Φ where
-~~~
+The conclusion is
+
+$$
+\exists O , \mathsf{IsPart} \thinspace O \land \forall O^{\prime} \ge O , D . \mathsf{In} \thinspace O^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Shape.exists_part
+    (D : Shape W) :
+    ∃ O, IsPart O ∧ ∀ O' ≥ O, D.In O'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Derivatives"]
+    m2["Specialisation"]
+    m3["ExplicitKernels"]
+    m4["Composition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothedDilation.Defs](SmoothedDilation/Defs.lean) · [CountableCopies.Derivatives](Derivatives.lean) · [CountableCopies.Specialisation](Specialisation.lean) · [Gauss.ExplicitKernels](../Gauss/ExplicitKernels.lean) · [CountableCopies.Composition](Composition.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement.lean | 2 | [CountableCopies/BoundOperators](BoundOperators.lean) → [Series/Statement](../Statement.lean) |
 | TwoPrimes | 2 | [CountableCopies/Constants](Constants.lean) → [TwoPrimes/FiniteSupport](../../TwoPrimes/FiniteSupport.lean) |
 | Units | 1 | [CountableCopies/UnsmoothedDerivatives](UnsmoothedDerivatives.lean) → [Units/FrobeniusLift](../Units/FrobeniusLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

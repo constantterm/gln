@@ -16,17 +16,48 @@ One exit from this directory is [Connectedness](Connectedness.lean), imported by
 
 [CoversAndMonodromy/Connectedness](Connectedness.lean) → [Transport/Iface](../../Shimura/Transport/Iface.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Connectedness.lean](Connectedness.lean#L18) at line 18
+## Statement of `FP_eq`
 
-~~~lean
-structure MU (U : Unif (g + r) m) : Prop where
-~~~
+In a related module on the import path, [Siegel.AlgebraicityStatements](../../Siegel/AlgebraicityStatements.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [Covers.lean](Covers.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `FixedPartForBranch`.
 
-~~~lean
-structure Lift {G : ℕ} {d e : Type} [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (Tot G d e))
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} = \forall g , \mathsf{Lev} \thinspace ( \mathsf{FixedPartAt} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FP_eq :
+    FixedPartForBranch = ∀ g, Lev (FixedPartAt g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicityStatements"]
+    m1["Topology"]
+    m2["Monodromy"]
+    m3["Connectedness"]
+    m4["SiegelMethodStatements"]
+    m5["Commutative<br/>AlgebraStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Siegel.AlgebraicityStatements](../../Siegel/AlgebraicityStatements.lean) · [CoversAndMonodromy.Topology](Topology.lean) · [CoversAndMonodromy.Monodromy](Monodromy.lean) · [CoversAndMonodromy.Connectedness](Connectedness.lean) · [Siegel.SiegelMethodStatements](../../Siegel/SiegelMethodStatements.lean) · [Siegel.CommutativeAlgebraStatements](../../Siegel/CommutativeAlgebraStatements.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shimura | 2 | [CoversAndMonodromy/Connectedness](Connectedness.lean) → [Transport/Iface](../../Shimura/Transport/Iface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

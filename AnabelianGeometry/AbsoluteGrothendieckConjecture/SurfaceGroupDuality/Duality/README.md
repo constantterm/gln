@@ -16,17 +16,50 @@ One exit from this directory is [Naturality](Naturality.lean), imported by [Abso
 
 [Duality/Naturality](Naturality.lean) → [SurfaceGroupDuality/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Naturality.lean](Naturality.lean#L99) at line 99
+## Statement of `as_prod_a`
 
-~~~lean
-theorem as_nat (hA : Alg_Cut) (hM : Map_Cut) (hD : Det_Cut) (hL : LinkStatement p) (hG : DegreeLowerBound p) :
-~~~
+In this directory, [Duality.Determinant](Determinant.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L104) at line 104
+- $( l : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace R ) )$
 
-~~~lean
-theorem as_det (hA : Alg_Cut) : Det_Cut := by
-~~~
+- $( h : \forall B \in l , B . a = 0 )$
+
+Here $\mathbf{N1}$ denotes `TwistedHeisenbergMatrix`.
+
+The conclusion is
+
+$$
+l . \mathsf{prod} . a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_prod_a
+    (l : List (TwistedHeisenbergMatrix R))
+    (h : ∀ B ∈ l, B.a = 0) :
+    l.prod.a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormAndCone"]
+    m1["Determinant"]
+    m2["Main"]
+    m3["Duality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Duality.FormAndCone](FormAndCone.lean) · [Duality.Determinant](Determinant.lean) · [SurfaceGroupDuality.Main](../Main.lean) · [SenDataSplitting.Duality](../../SenDataSplitting/Duality.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeGroupIdentities | 2 | [Duality/FormAndCone](FormAndCone.lean) → [FreeGroupIdentities/RingMapFunctoriality](../FreeGroupIdentities/RingMapFunctoriality.lean) |
 | Naturality | 2 | [Duality/Naturality](Naturality.lean) → [Naturality/Cusp](../Naturality/Cusp.lean) |
 | TorsionPointZeros | 1 | [Duality/MaximalNorm](MaximalNorm.lean) → [TorsionPointZeros/Main](../TorsionPointZeros/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

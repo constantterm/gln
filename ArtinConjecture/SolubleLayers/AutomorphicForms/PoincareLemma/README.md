@@ -16,11 +16,45 @@ One exit from this directory is [ScalarForms](ScalarForms.lean), imported by [Li
 
 [PoincareLemma/ScalarForms](ScalarForms.lean) → [Assembly/FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ScalarForms.lean](ScalarForms.lean#L86) at line 86
+## Statement of `cmType_conjEmbedding_iff`
 
-~~~lean
-theorem ArtinSoluble.X.f3.ExBotOf_holds : ArtinGalois.HarmonicFormComparison.ExBotOf := fun _ => @ExBot_holds
-~~~
+In this subtree, [StarAlgebraForms.ArchimedeanCoordinates](StarAlgebraForms/ArchimedeanCoordinates.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \iota )$
+
+The conclusion is
+
+$$
+\mathsf{Phi} \thinspace D \thinspace j \thinspace ( \mathsf{cj} \thinspace D \thinspace \iota ) \leftrightarrow \neg \mathsf{Phi} \thinspace D \thinspace j \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_conjEmbedding_iff
+    (ι) :
+    Phi D j (cj D ι) ↔ ¬ Phi D j ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["ArchimedeanCoordinates"]
+    m2["DeRhamResolution"]
+    m3["ScalarForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StarAlgebraForms.Cone](StarAlgebraForms/Cone.lean) · [StarAlgebraForms.ArchimedeanCoordinates](StarAlgebraForms/ArchimedeanCoordinates.lean) · [CochainModel.DeRhamResolution](../../../GaloisFields/Statements/CochainModel/DeRhamResolution.lean) · [PoincareLemma.ScalarForms](ScalarForms.lean)
 
 ## Subdirectories
 
@@ -51,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [PoincareLemma/ScalarForms](ScalarForms.lean) → [Assembly/FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/A
 
 [JacquetIntegral/Main](Main.lean) → [Assembly/JointReduction](../Assembly/JointReduction.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L2) at line 2
+## Statement of `st_iff`
 
-~~~lean
-theorem FontaineMazurTheory.jStd : FontaineMazurTheory.JacquetMapOnStandardModule := FontaineMazurTheory.J.jStd_of FontaineMazurTheory.J.splittingOfFiniteDimExpansion_holds
-~~~
+In this directory, [JacquetIntegral.StandardModuleBlocks](StandardModuleBlocks.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L11) at line 11
+- $\lbrace i \thinspace a : \mathsf{Fin} \thinspace m \rbrace$
 
-~~~lean
-theorem jStd_of (h : SplittingOfFiniteDimExpansion) : FontaineMazurTheory.JacquetMapOnStandardModule := jacquetStandardMapOfLeadingTerm_holds archimedeanTheoremForLeadingTerms_holds jCore stdLoc (h repEx)
-~~~
+- $( \mathsf{hi} : \neg \mathsf{sc} \thinspace k \thinspace i )$
+
+The conclusion is
+
+$$
+\mathsf{st} \thinspace k \thinspace a = i \leftrightarrow a = i \lor ( 0 \lt k \thinspace i \land a . \mathsf{val} = i . \mathsf{val} + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_iff
+    {i a : Fin m}
+    (hi : ¬ sc k i) :
+    st k a = i ↔ a = i ∨ (0 < k i ∧ a.val = i.val + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitsAlongLine"]
+    m1["StandardModuleBlocks"]
+    m2["ClassDetermines<br/>Representation"]
+    m3["Archimedean"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JacquetIntegral.LimitsAlongLine](LimitsAlongLine.lean) · [JacquetIntegral.StandardModuleBlocks](StandardModuleBlocks.lean) · [ArchimedeanWeilGroups.ClassDeterminesRepresentation](../../Statements/ArchimedeanWeilGroups/ClassDeterminesRepresentation.lean) · [ModelComparison.Archimedean](../../Statements/AutomorphicForms/ModelComparison/Archimedean.lean) · [JacquetIntegral.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [JacquetIntegral/Main](Main.lean) → [Assembly/JointReduction](../Assembly/JointReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [SatakeFromPointCounts](SatakeFromPointCounts.le
 
 [HodgeNumbers/SatakeFromPointCounts](SatakeFromPointCounts.lean) → [CuspFormCorrespondence/RealExponents](../../AutomorphicForms/CuspFormCorrespondence/RealExponents.lean) → [CuspFormCorrespondence/GaloisMain](../../AutomorphicForms/CuspFormCorrespondence/GaloisMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [SatakeFromPointCounts.lean](SatakeFromPointCounts.lean#L116) at line 116
+## Statement of `exists_form`
 
-~~~lean
-theorem eq_of_exponents {h : Multiset ℤ} (e : (h.map fun b : ℤ => -(b : ℂ)) =
-~~~
+In this directory, [HodgeNumbers.JacobianCriterion](JacobianCriterion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L42) at line 42
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-structure HasHodgeNumbers {ℓ r : ℕ} [Fact ℓ.Prime] (R : Gal(CharactersWithLocalConditions.Qb/k) →* GL (Fin r) (PadicAlgCl ℓ)) : Prop where
-~~~
+- $( G : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace k )$
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( \mathsf{hN} : G . \mathsf{totalDegree} \le N )$
+
+The conclusion is
+
+$$
+\exists H \thinspace q : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace k , H . \mathsf{IsHomogeneous} \thinspace N \land H = G + ( X \thinspace i - 1 ) \cdot q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form
+    (i : Fin (n + 1))
+    (G : MvPolynomial (Fin (n + 1)) k)
+    {N : ℕ}
+    (hN : G.totalDegree ≤ N) :
+    ∃ H q : MvPolynomial (Fin (n + 1)) k, H.IsHomogeneous N ∧ H = G + (X i - 1) * q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["JacobianCriterion"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["HodgeTateWeights"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HodgeNumbers.Steps](Steps.lean) · [HodgeNumbers.JacobianCriterion](JacobianCriterion.lean) · [HodgeNumbers.Assembly](Assembly.lean) · [HodgeNumbers.Main](Main.lean) · [HodgeNumbers.HodgeTateWeights](HodgeTateWeights.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [HodgeNumbers/Statement](Statement.lean) → [HasseWeilTransport/Defs](../../NumberFields/HasseWeilTransport/Defs.lean) |
 | AllFields | 1 | [HodgeNumbers/Main](Main.lean) → [Constituents/HodgeTateRange](../../../AllFields/Constituents/HodgeTateRange.lean) |
 | EllipticCurves | 1 | [HodgeNumbers/SatakeFromPointCounts](SatakeFromPointCounts.lean) → [Modularity/HodgeTateWeights](../../EllipticCurves/Modularity/HodgeTateWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

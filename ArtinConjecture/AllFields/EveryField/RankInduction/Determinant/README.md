@@ -16,17 +16,50 @@ One exit from this directory is [CentreAction](CentreAction.lean), imported by [
 
 [Determinant/CentreAction](CentreAction.lean) → [RankInduction/Determinant](../Determinant.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentreAction.lean](CentreAction.lean#L169) at line 169
+## Statement of `norm_zero`
 
-~~~lean
-theorem centre_crit (dp : S.IsDeep) (hb : b + 2 * D.b ≤ n) {g : 𝕋 (OO W) D.K n →+* R} (k : rel₀ _ n S ⊔ relWt _ n (blk D b) ≤ RingHom.ker g) :
-~~~
+In this directory, [Determinant.CentreAction](CentreAction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleCompletion.lean](IdeleCompletion.lean#L142) at line 142
+- $\lbrace s : \mathsf{Fin} \thinspace n \to R \rbrace$
 
-~~~lean
-theorem exists_modify (hp : (p : B) ∈ maximalIdeal B) (dp : S.IsDeep) {Ω} (sm : Ω ∈ small B S.H) {a b : Tame S → B} (ha : ∀ v, a v - 1 ∈ maximalIdeal B)
-~~~
+- $\lbrace c \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsNorm} \thinspace 0 \thinspace s \thinspace c \to c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem norm_zero
+    {s : Fin n → R}
+    {c} :
+    IsNorm 0 s c → c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CriticalCentralCharacter"]
+    m1["CentreAction"]
+    m2["IdeleCompletion"]
+    m3["SolutionDeterminant"]
+    m4["Determinant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Determinant.CriticalCentralCharacter](CriticalCentralCharacter.lean) · [Determinant.CentreAction](CentreAction.lean) · [Determinant.IdeleCompletion](IdeleCompletion.lean) · [Determinant.SolutionDeterminant](SolutionDeterminant.lean) · [RankInduction.Determinant](../Determinant.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Determinant/IdeleCompletion](IdeleCompletion.lean) → [Support/CriticalComplex](../../Automorphy/CriticalPoints/Support/CriticalComplex.lean) |
 | Compressions | 1 | [Determinant/CriticalCentralCharacter](CriticalCentralCharacter.lean) → [Rigidity/CentralUnitAction](../../Compressions/Rigidity/CentralUnitAction.lean) |
 | Determinant.lean | 1 | [Determinant/CentreAction](CentreAction.lean) → [RankInduction/Determinant](../Determinant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

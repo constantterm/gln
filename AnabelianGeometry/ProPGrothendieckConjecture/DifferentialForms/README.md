@@ -16,17 +16,55 @@ One exit from this directory is [NaturalityAndCount](NaturalityAndCount.lean), i
 
 [DifferentialForms/NaturalityAndCount](NaturalityAndCount.lean) → [ProPGrothendieckConjecture/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NaturalityAndCount.lean](NaturalityAndCount.lean#L180) at line 180
+## Statement of `towerAction_algebraMap`
 
-~~~lean
-theorem cnt_of (hO : DifferentialOfCharacter p) (hI : FormMapInjective p) : FormDimensionCount p := by
-~~~
+In this directory, [DifferentialForms.TowerAction](TowerAction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningForms.lean](SpanningForms.lean#L166) at line 166
+- $( h : \mathbf{N1} \thinspace M \thinspace \mathsf{ac} \thinspace r )$
 
-~~~lean
-theorem formsSpan_of_differentialOfCharacter (hO : DifferentialOfCharacter p) (hI : FormMapInjective p) : FormsSpanStatement p := by
-~~~
+- $( d : X . F )$
+
+- $( c : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `pt_H`.
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace d \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K \thinspace c ) = \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace K \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerAction_algebraMap
+    (h : pt_H M ac r)
+    (d : X.F)
+    (c : Qb p) :
+    ac d (algebraMap (Qb p) K c) = algebraMap (Qb p) K c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialForms"]
+    m1["TowerAction"]
+    m2["FunctionFieldTowers.Main"]
+    m3["DifferentialForms.Main"]
+    m4["ProPGrothendieck<br/>Conjecture.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProPGrothendieckConjecture.DifferentialForms](../DifferentialForms.lean) · [DifferentialForms.TowerAction](TowerAction.lean) · [FunctionFieldTowers.Main](../FunctionFieldTowers/Main.lean) · [DifferentialForms.Main](Main.lean) · [ProPGrothendieckConjecture.Main](../Main.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomConjecture | 1 | [DifferentialForms/Main](Main.lean) → [HomConjecture/Main](../HomConjecture/Main.lean) |
 | MetabelianQuotients | 1 | [DifferentialForms/PuncturedCurveGroup](PuncturedCurveGroup.lean) → [MetabelianQuotients/WeightOneForms](../MetabelianQuotients/WeightOneForms.lean) |
 | SurfaceGroupTowers | 1 | [DifferentialForms/Main](Main.lean) → [SurfaceGroupTowers/Main](../SurfaceGroupTowers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

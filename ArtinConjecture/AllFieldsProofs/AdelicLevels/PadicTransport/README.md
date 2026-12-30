@@ -16,11 +16,43 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicCou
 
 [PadicTransport/Basic](Basic.lean) → [Count/PadicDataExistence](../../RankInduction/AutomorphicCount/Count/PadicDataExistence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L109) at line 109
+## Statement of `vs_map_add`
 
-~~~lean
-theorem cF_mul_right_invariant (f : G → V → K) (u : G) (hf : ∀ x, τ u *ᵥ f (x * u) = f x) (x : G) :
-~~~
+In this directory, [PadicTransport.Basic](Basic.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v \thinspace v^{\prime} : V \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{vs} \thinspace \iota \thinspace ( v + v^{\prime} ) = \mathsf{vs} \thinspace \iota \thinspace v + \mathsf{vs} \thinspace \iota \thinspace v^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vs_map_add
+    (v v' : V → ℂ) :
+    vs ι (v + v') = vs ι v + vs ι v'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PadicDataExistence"]
+    m2["IndexBoundAssembly"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PadicTransport.Basic](Basic.lean) · [Count.PadicDataExistence](../../RankInduction/AutomorphicCount/Count/PadicDataExistence.lean) · [Count.IndexBoundAssembly](../../RankInduction/AutomorphicCount/Count/IndexBoundAssembly.lean)
 
 ## Files here
 
@@ -37,5 +69,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [PadicTransport/Basic](Basic.lean) → [Count/PadicDataExistence](../../RankInduction/AutomorphicCount/Count/PadicDataExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

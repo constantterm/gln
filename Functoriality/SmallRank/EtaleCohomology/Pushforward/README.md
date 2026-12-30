@@ -16,17 +16,51 @@ One exit from this directory is [FiniteMorphisms](FiniteMorphisms.lean), importe
 
 [Pushforward/FiniteMorphisms](FiniteMorphisms.lean) → [WeilCohomology/TraceMap](../WeilCohomology/TraceMap.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteMorphisms.lean](FiniteMorphisms.lean#L1022) at line 1022
+## Statement of `isPush_iff_univ4j`
 
-~~~lean
-theorem HH_finite_scheme_bijective_points {Ω : Type} [Field Ω] [IsAlgClosed Ω] (f : X ⟶ Sp Ω) [IsFinite f] (K : D Λ X) (n : ℤ) :
-~~~
+In this directory, [Pushforward.FiniteMorphisms](FiniteMorphisms.lean#L677) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleBaseChange.lean](EtaleBaseChange.lean#L56) at line 56
+- $( \varphi : \mathbf{N1} \thinspace f \thinspace n \thinspace K \thinspace L )$
 
-~~~lean
-theorem baseChangeAlong_etale {S S' : SmallScheme₂} (p : X ⟶ S) (g : S' ⟶ S) [Etale g] : BCAlong Λ p g := by
-~~~
+Here $\mathbf{N1}$ denotes `DerivedArrowOver`, $\mathbf{N2}$ denotes `derivedEtalePullback`.
+
+The conclusion is
+
+$$
+\varphi . \mathsf{IsPush} \leftrightarrow \mathsf{Univ} \thinspace ( \mathbf{N2} \thinspace \Lambda \thinspace f ) \thinspace \varphi . \mathsf{hom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPush_iff_univ4j
+    (φ : DerivedArrowOver f n K L) :
+    φ.IsPush ↔ Univ (derivedEtalePullback Λ f) φ.hom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralSchemeVanishing"]
+    m1["FiniteMorphisms"]
+    m2["EtaleLocal"]
+    m3["StrictLocalization"]
+    m4["TraceMap"]
+    m5["CupProductSupports"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pushforward.IntegralSchemeVanishing](IntegralSchemeVanishing.lean) · [Pushforward.FiniteMorphisms](FiniteMorphisms.lean) · [Pushforward.EtaleLocal](EtaleLocal.lean) · [Pushforward.StrictLocalization](StrictLocalization.lean) · [WeilCohomology.TraceMap](../WeilCohomology/TraceMap.lean) · [ChowCohomology.CupProductSupports](../../../../Results/Clauses/Motives/ChowCohomology/CupProductSupports.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limits | 10 | [Pushforward/Existence](Existence.lean) → [Limits/ClopenCover](../Limits/ClopenCover.lean) |
 | BettiComparison | 6 | [Pushforward/ExtensionByZero](ExtensionByZero.lean) → [BettiComparison/TraceMap](../BettiComparison/TraceMap.lean) |
 | Foundations | 6 | [Pushforward/EtaleBaseChange](EtaleBaseChange.lean) → [Foundations/ArrowCalculus](../Foundations/ArrowCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

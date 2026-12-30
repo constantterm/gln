@@ -16,17 +16,60 @@ One exit from this directory is [Existence](Existence.lean), imported by [Fundam
 
 [SmallPoints/Existence](Existence.lean) → [GroupOfPairs/CuspsAndInertia](../../FundamentalGroups/GroupOfPairs/CuspsAndInertia.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L23) at line 23
+## Statement of `pl_valuation_lt_one_iff`
 
-~~~lean
-theorem exists_place_over_point : ExistsPlaceOverPoint := by
-~~~
+In this directory, [SmallPoints.Existence](Existence.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L38) at line 38
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem place_over_point_unique : PlaceOverPointUnique := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( o : \mathsf{Option} \thinspace ( \mathbf{N1} \thinspace k [ X ] ) )$
+
+- $( x : \mathsf{RatFunc} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`.
+
+The conclusion is
+
+$$
+( \mathsf{pl} \thinspace o ) . 1 . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow \mathsf{wv} \thinspace o \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_valuation_lt_one_iff
+    {k : Type}
+    [Field k]
+    (o : Option (HeightOneSpectrum k[X]))
+    (x : RatFunc k) :
+    (pl o).1.valuation x < 1 ↔ wv o x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearPrimes"]
+    m1["Existence"]
+    m2["GenusZeroCalculus"]
+    m3["Uniqueness"]
+    m4["CuspsAndInertia"]
+    m5["UnramifiedOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveLine.LinearPrimes](../ProjectiveLine/LinearPrimes.lean) · [SmallPoints.Existence](Existence.lean) · [MarkedCurves.GenusZeroCalculus](../../Statements/MarkedCurves/GenusZeroCalculus.lean) · [SmallPoints.Uniqueness](Uniqueness.lean) · [GroupOfPairs.CuspsAndInertia](../../FundamentalGroups/GroupOfPairs/CuspsAndInertia.lean) · [KummerOnChains.UnramifiedOrder](../../FieldTheory/KummerOnChains/UnramifiedOrder.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [SmallPoints/Existence](Existence.lean) → [UltraproductLimits/RationalFamilyPoints](../../Families/UltraproductLimits/RationalFamilyPoints.lean) |
 | FieldTheory | 1 | [SmallPoints/Existence](Existence.lean) → [KummerOnChains/UnramifiedOrder](../../FieldTheory/KummerOnChains/UnramifiedOrder.lean) |
 | ProjectiveLinePlaces | 1 | [SmallPoints/Uniqueness](Uniqueness.lean) → [ProjectiveLinePlaces/PlacesOffCusps](../ProjectiveLinePlaces/PlacesOffCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

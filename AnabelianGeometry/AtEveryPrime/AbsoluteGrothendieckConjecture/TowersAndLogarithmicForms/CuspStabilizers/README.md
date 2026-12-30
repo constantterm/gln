@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspStabilizers/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L96) at line 96
+## Statement of `e1_conj_atEveryPrime`
 
-~~~lean
-theorem cofinalFunctionField_of_galoisTheory_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hO : DifferentialOfCharacterAtEveryPrime p) (hC : Cus_Cut_atEveryPrime p) : CofinalFunctionFieldAtEv…
-~~~
+In this directory, [CuspStabilizers.NormalSubgroup](NormalSubgroup.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalSubgroup.lean](NormalSubgroup.lean#L56) at line 56
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem e1_grp_atEveryPrime (hC : Cus_Cut_atEveryPrime p) (A : ArithAtEveryPrime X) {W : Subgroup X.F} (hW : IsOpen (W : Set X.F)) [W.Normal]
-~~~
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{AddCommGroup} \thinspace R ]$
+
+- $\lbrace w : X . F \to R \rbrace$
+
+- $( \mathsf{hw} : \forall v \in V , \forall v^{\prime} \in V , w \thinspace ( v \cdot v^{\prime} ) = w \thinspace v + w \thinspace v^{\prime} )$
+
+The conclusion is
+
+$$
+w \thinspace 1 = 0 \land \forall v \in V , \forall y \in V , w \thinspace ( v \cdot y \cdot v^{-1} ) = w \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e1_conj_atEveryPrime
+    {V : Subgroup X.F}
+    {R : Type}
+    [AddCommGroup R]
+    {w : X.F → R}
+    (hw : ∀ v ∈ V, ∀ v' ∈ V, w (v * v') = w v + w v') :
+    w 1 = 0 ∧ ∀ v ∈ V, ∀ y ∈ V, w (v * y * v⁻¹) = w y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BranchPointSum"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CuspStabilizers.NormalSubgroup"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.CuspStabilizers.NormalSubgroup"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RamificationAtCusps.BranchPointSum](../RamificationAtCusps/BranchPointSum.lean) · [CuspStabilizers.NormalSubgroup](NormalSubgroup.lean) · [CuspStabilizers.NormalSubgroup](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspStabilizers/NormalSubgroup.lean) · [CuspStabilizers.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CuspStabilizers/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

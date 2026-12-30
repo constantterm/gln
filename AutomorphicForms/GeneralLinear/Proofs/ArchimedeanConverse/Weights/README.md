@@ -16,17 +16,57 @@ One exit from this directory is [Basic](Basic.lean), imported by [GeneralLinear/
 
 [Weights/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L10) at line 10
+## Statement of `pv_sup_zero_eq_sup_gv`
 
-~~~lean
-theorem main : CofinalWeakProductsExist := by
-~~~
+In this directory, [Weights.UnipotentParts](UnipotentParts.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( \mathsf{hm} : \mathbf{N1} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → TranslatedWeightAdmissible := by
-~~~
+- $( w : \mathsf{Pl} \thinspace k )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `St_mat`.
+
+The conclusion is
+
+$$
+\mathsf{pv} \thinspace w \thinspace ( \mathsf{sup} \thinspace 0 \thinspace g ) = \mathsf{sup} \thinspace 0 \thinspace ( \mathsf{gv} \thinspace w \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pv_sup_zero_eq_sup_gv
+    (hm : St_mat)
+    (w : Pl k)
+    (g : G k n) :
+    pv w (sup 0 g) = sup 0 (gv w g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactBoxes"]
+    m1["UnipotentParts"]
+    m2["Strong"]
+    m3["PartsOnAndOff"]
+    m4["LastRows"]
+    m5["ZetaIwasawaPart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Adeles.CompactBoxes](../../AdelicAnalysis/Adeles/CompactBoxes.lean) · [Weights.UnipotentParts](UnipotentParts.lean) · [Approximation.Strong](../../AdelicAnalysis/Approximation/Strong.lean) · [ConverseData.PartsOnAndOff](../ConverseData/PartsOnAndOff.lean) · [Weights.LastRows](LastRows.lean) · [LevelCuts.ZetaIwasawaPart](../../LevelCuts/ZetaIwasawaPart.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [Weights/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LevelCuts | 1 | [Weights/UnipotentParts](UnipotentParts.lean) → [LevelCuts/ZetaIwasawaPart](../../LevelCuts/ZetaIwasawaPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

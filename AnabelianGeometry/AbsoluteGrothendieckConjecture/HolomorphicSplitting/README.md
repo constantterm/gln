@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Absolute
 
 [HolomorphicSplitting/Theorems](Theorems.lean) → [RiemannExistence/Main](../RiemannExistence/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L24) at line 24
+## Statement of `banachExp_neg_mul_and_mul_neg`
 
-~~~lean
-theorem birkhoffFactorisationAnnulus_holds : BirkhoffFactorisationAnnulus := AnnulusFactorization.bi_ann factorisationProperty_holds additiveSplittingAnnulus_holds banachHolomorphicSplitting_Tail
-~~~
+In this subtree, [CartanLemma.ExponentialBounds](CartanLemma/ExponentialBounds.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialGroup/BoundedHolomorphic.lean](ExponentialGroup/BoundedHolomorphic.lean#L82) at line 82
+- $( x : E )$
 
-~~~lean
-theorem isUnit_exp_banachAlgebra (x : E) : IsUnit (exp x) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( - x ) \cdot \mathsf{exp} \thinspace x = 1 \land \mathsf{exp} \thinspace x \cdot \mathsf{exp} \thinspace ( - x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem banachExp_neg_mul_and_mul_neg
+    (x : E) :
+    exp (-x) * exp x = 1 ∧ exp x * exp (-x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ExponentialBounds"]
+    m2["Strips"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HolomorphicSplitting.IntermediateStatements](IntermediateStatements.lean) · [CartanLemma.ExponentialBounds](CartanLemma/ExponentialBounds.lean) · [CartanLemma.Strips](CartanLemma/Strips.lean) · [AnnulusFactorization.Main](AnnulusFactorization/Main.lean)
 
 ## Subdirectories
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RiemannExistence | 4 | [HolomorphicSplitting/Theorems](Theorems.lean) → [RiemannExistence/Main](../RiemannExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

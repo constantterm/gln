@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/W
 
 [Period/Main](Main.lean) → [Windows/WindowNumbers](../WindowNumbers.lean) → … 28 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `entire`
 
-~~~lean
-theorem le_window (o : Over c top) {i : Fin n} (h : i < j) (short : ¬Longer c v j i l)
-~~~
+In this directory, [Period.ChangeOfLevel](ChangeOfLevel.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardFlag.lean](StandardFlag.lean#L96) at line 96
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem le_deep (z : c.z = 0) (o : Obeys c τ) (pos : 0 < c.anomaly p) (same : c.mirror.anomaly p = c.anomaly p) (le : c.anomaly p ≤ l) (deep : 3 * l < L)
-~~~
+- $( l : a \le d )$
+
+- $( m : j \le k )$
+
+The conclusion is
+
+$$
+\mathsf{Entire} \thinspace c^{\prime} \thinspace j \thinspace i \thinspace a \leftrightarrow \mathsf{Entire} \thinspace c \thinspace j \thinspace i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entire
+    {i}
+    (l : a ≤ d)
+    (m : j ≤ k) :
+    Entire c' j i a ↔ Entire c j i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullRank"]
+    m1["ChangeOfLevel"]
+    m2["SmallerLattices"]
+    m3["StandardFlag"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Period.FullRank](FullRank.lean) · [Period.ChangeOfLevel](ChangeOfLevel.lean) · [Tubes.SmallerLattices](../../../FormsAsCovers/SheafTests/Tubes/SmallerLattices.lean) · [Period.StandardFlag](StandardFlag.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WindowNumbers.lean | 1 | [Period/Main](Main.lean) → [Windows/WindowNumbers](../WindowNumbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

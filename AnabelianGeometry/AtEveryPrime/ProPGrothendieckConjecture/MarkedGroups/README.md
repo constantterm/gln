@@ -16,17 +16,51 @@ One exit from this directory is [InertiaAndFiniteOrbits/ExactCase](InertiaAndFin
 
 [InertiaAndFiniteOrbits/ExactCase](InertiaAndFiniteOrbits/ExactCase.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaAndFiniteOrbits/ExactCase.lean](InertiaAndFiniteOrbits/ExactCase.lean#L88) at line 88
+## Statement of `noFiniteOrbit_of_maxCyc_atEveryPrime`
 
-~~~lean
-theorem h1_holds_atEveryPrime : H1AtEveryPrime := by
-~~~
+In this subtree, [InertiaAndFiniteOrbits.MaximalCyclicOrbits](InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean](InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean#L88) at line 88
+- $( h : \forall y , \mathsf{MaxCyc} \thinspace y \to \neg \mathbf{N1} \thinspace Z . \kappa \thinspace A \thinspace y )$
 
-~~~lean
-theorem l0_of_atEveryPrime (h1 : H1AtEveryPrime) : L0AtEveryPrime := by
-~~~
+Here $\mathbf{N1}$ denotes `HasFiniteOrbitUnder`, $\mathbf{N2}$ denotes `HasNoStableCyclicClass`.
+
+The conclusion is
+
+$$
+Z . \mathbf{N2} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noFiniteOrbit_of_maxCyc_atEveryPrime
+    (h : ∀ y, MaxCyc y → ¬ HasFiniteOrbitUnder Z.κ A y) :
+    Z.HasNoStableCyclicClass A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOneDefs"]
+    m1["MaximalCyclicOrbits"]
+    m2["WeightsInAnyDimension"]
+    m3["VertexFieldOfDefinition"]
+    m4["WeightsAndLocalLaw"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedGroups.WeightOneDefs](WeightOneDefs.lean) · [InertiaAndFiniteOrbits.MaximalCyclicOrbits](InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) · [HigherDimensionalBase.WeightsInAnyDimension](../SurfaceGroupActions/HigherDimensionalBase/WeightsInAnyDimension.lean) · [NodalFibres.VertexFieldOfDefinition](../SurfaceGroupActions/NodalFibres/VertexFieldOfDefinition.lean) · [Weights.WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) · [Part24.Part05](../LemmasTwo/Part24/Part05.lean)
 
 ## Subdirectories
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 4 | [InertiaAndFiniteOrbits/ExactCase](InertiaAndFiniteOrbits/ExactCase.lean) → [Part24/Part05](../LemmasTwo/Part24/Part05.lean) |
 | ProPReciprocityLaw | 2 | [InertiaAndFiniteOrbits/ExactCase](InertiaAndFiniteOrbits/ExactCase.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | Monodromy | 1 | [GeometricInertiaDescent/Main](GeometricInertiaDescent/Main.lean) → [LemmasPart07/Part02](../Monodromy/LemmasPart07/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

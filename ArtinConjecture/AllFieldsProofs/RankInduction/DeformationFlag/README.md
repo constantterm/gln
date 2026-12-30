@@ -16,11 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/RankI
 
 [DeformationFlag/Main](Main.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `R_surj`
 
-~~~lean
-theorem exists_flag {G : Type} [Group G] {up : Bool} (ρ : G →* Mat n k) (s : Submodule.span k (Set.range ρ) = tri n k up)
-~~~
+In this directory, [DeformationFlag.Main](Main.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \mathsf{up} : \mathsf{Bool} \rbrace$
+
+- $( s : \mathsf{Submodule} . \mathsf{span} \thinspace k \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace \rho ) = \mathsf{tri} \thinspace n \thinspace k \thinspace \mathsf{up} )$
+
+- $\lbrace M : \mathsf{Mat} \thinspace n \thinspace k \rbrace$
+
+- $( \mathsf{hM} : M \in \mathsf{tri} \thinspace n \thinspace k \thinspace \mathsf{up} )$
+
+The conclusion is
+
+$$
+\exists a , R \thinspace \rho \thinspace a = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_surj
+    {up : Bool}
+    (s : Submodule.span k (Set.range ρ) = tri n k up)
+    {M : Mat n k}
+    (hM : M ∈ tri n k up) :
+    ∃ a, R ρ a = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularAlgebra"]
+    m1["Main"]
+    m2["Pseudocharacters"]
+    m3["GaloisDerivations"]
+    m4["GroupIdentities"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.TriangularAlgebra](../../../AllFields/GaloisPoints/TriangularAlgebra.lean) · [DeformationFlag.Main](Main.lean) · [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) · [GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean)
 
 ## Files here
 
@@ -45,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DeformationFlag/Main](Main.lean) → [RankInduction/Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

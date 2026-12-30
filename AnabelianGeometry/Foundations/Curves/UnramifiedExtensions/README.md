@@ -16,17 +16,59 @@ One exit from this directory is [ResidueFields](ResidueFields.lean), imported by
 
 [UnramifiedExtensions/ResidueFields](ResidueFields.lean) → [Purity/Part02](../../GaloisRepresentations/Purity/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueFields.lean](ResidueFields.lean#L52) at line 52
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₁`
 
-~~~lean
-theorem trdeg_le_one_of_isAlgebraic {k L M : Type} [Field k] [Field L] [Field M] [Algebra k L] [Algebra k M]
-~~~
+In this directory, [UnramifiedExtensions.TransitivityOnPlaces](TransitivityOnPlaces.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateFieldCriterion.lean](IntermediateFieldCriterion.lean#L29) at line 29
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unramifiedOff_iff_parameterOff_of_isGalois [IsAlgClosed k] (hF : IsFunField k L) (S : Set (HPlace k L))
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( W : \mathbf{N1} \thinspace M )$
+
+- $\lbrace x : M \rbrace$
+
+- $( \mathsf{hx} : x \in W )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₁
+    {M : Type}
+    [Field M]
+    (W : ValuationSubring M)
+    {x : M}
+    (hx : x ∈ W) :
+    W.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaOrder"]
+    m1["TransitivityOnPlaces"]
+    m2["TrivialInertiaCriterion"]
+    m3["InertiaRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnramifiedExtensions.InertiaOrder](InertiaOrder.lean) · [UnramifiedExtensions.TransitivityOnPlaces](TransitivityOnPlaces.lean) · [UnramifiedExtensions.TrivialInertiaCriterion](TrivialInertiaCriterion.lean) · [UnramifiedExtensions.InertiaRestriction](InertiaRestriction.lean)
 
 ## Files here
 
@@ -69,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [UnramifiedExtensions/FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) → [KummerLayers/LayerFunctionField](../../FieldTheory/KummerLayers/LayerFunctionField.lean) |
 | Correspondences | 1 | [UnramifiedExtensions/FiniteExtensionFunctionField](FiniteExtensionFunctionField.lean) → [Correspondences/CompositumField](../Correspondences/CompositumField.lean) |
 | FrobeniusFixedPlaces | 1 | [UnramifiedExtensions/Main](Main.lean) → [FrobeniusFixedPlaces/PlacesAsCosets](../FrobeniusFixedPlaces/PlacesAsCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

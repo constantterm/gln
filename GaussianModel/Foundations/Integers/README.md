@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [Results/Definiti
 
 [Integers/Defs](Defs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `into_apply`
 
-~~~lean
-class PrimeNumbers : Prop where
-~~~
+In this directory, [Integers.Basic](Basic.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L186) at line 186
+- $\lbrace \sigma : \mathbf{N1} \thinspace F \thinspace \Omega^{\prime} \rbrace$
 
-~~~lean
-@[simp] theorem Cover.galExt_apply (N : Cover Θ Z) (g) : N.galExt g = N.act g := rfl
-~~~
+- $\lbrace N : \mathsf{SubField} \thinspace \Omega^{\prime} \rbrace$
+
+Here $\mathbf{N1}$ denotes `PartialFieldEmb`.
+
+The conclusion is
+
+$$
+\mathsf{into} \thinspace \sigma \thinspace N \thinspace X \leftrightarrow F \thinspace X \land N \thinspace ( \sigma \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem into_apply
+    {σ : PartialFieldEmb F Ω'}
+    {N : SubField Ω'} :
+    into σ N X ↔ F X ∧ N (σ X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Codes"]
+    m1["Basic"]
+    m2["Extension"]
+    m3["TransferFromExtension"]
+    m4["Defs"]
+    m5["CoverAsCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.Codes](../Statement/Codes.lean) · [Integers.Basic](Basic.lean) · [Classes.Extension](../Classes/Extension.lean) · [LargeExtensions.TransferFromExtension](../LargeExtensions/TransferFromExtension.lean) · [Integers.Defs](Defs.lean) · [Integers.CoverAsCurve](CoverAsCurve.lean)
 
 ## Subdirectories
 
@@ -94,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 13 | [Integers/PrimeIntervals](PrimeIntervals.lean) → [LanglandsGroup/Statement](../../LanglandsGroup/Statement.lean) |
 | RankTwo | 10 | [BoxFunction/Main](BoxFunction/Main.lean) → [NormalClosure/Curve](../../RankTwo/Square/NormalClosure/Curve.lean) |
 | Moduli | 9 | [Integers/Main](Main.lean) → [Integers/Smooth](../Moduli/Integers/Smooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

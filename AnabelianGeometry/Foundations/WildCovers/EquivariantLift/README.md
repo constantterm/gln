@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [WildCo
 
 [EquivariantLift/Statement](Statement.lean) → [Frame/CurveStatement](../Frame/CurveStatement.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `vectorScalarExt_zero`
 
-~~~lean
-def WildCharactersCommutantModP : Prop :=
-~~~
+In this directory, [EquivariantLift.MatrixBasisExpansion](MatrixBasisExpansion.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `L9_ext`, $\mathbf{N2}$ denotes `_`.
 
-~~~lean
-theorem wildCharactersCommutantModP_holds : WildCharactersCommutantModP := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 0 : \mathsf{Fin} \thinspace g \times \mathsf{Bool} \to \mathbb{Z} \mathbf{N2} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorScalarExt_zero :
+    L9_ext (0 : Fin g × Bool → ℤ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueProjection"]
+    m1["MatrixBasisExpansion"]
+    m2["WildPlaceGaloisData"]
+    m3["DeckTransformation"]
+    m4["ExtendedMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EquivariantLift.EigenvalueProjection](EigenvalueProjection.lean) · [EquivariantLift.MatrixBasisExpansion](MatrixBasisExpansion.lean) · [ArithmeticStage.WildPlaceGaloisData](../../FinitenessOfRationalPoints/ArithmeticStage/WildPlaceGaloisData.lean) · [GaloisModule.DeckTransformation](../../FinitenessOfRationalPoints/GaloisModule/DeckTransformation.lean) · [EquivariantLift.ExtendedMap](ExtendedMap.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frame | 2 | [EquivariantLift/Main](Main.lean) → [Frame/CurveStatement](../Frame/CurveStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

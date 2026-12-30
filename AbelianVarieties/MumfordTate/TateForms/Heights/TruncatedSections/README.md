@@ -16,17 +16,49 @@ One exit from this directory is [CompletionOfField](CompletionOfField.lean), imp
 
 [TruncatedSections/CompletionOfField](CompletionOfField.lean) → [EqualityCaseToChain/Centres](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Centres.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompletionOfField.lean](CompletionOfField.lean#L71) at line 71
+## Statement of `succ_le_succ_mul_log`
 
-~~~lean
-theorem flatSection_mem_analytic (h : Φ.Fam l) {k : ℕ} (v : TensorCoordinates₂ g k ℂ) (s : Fin (2 * k) → Fin (g + g)) :
-~~~
+In this directory, [TruncatedSections.LowExponents](LowExponents.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Quotients.lean](Quotients.lean#L53) at line 53
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem mem_padicClosureField_and_exists_mul_mem_range (h : Std Φ K l) {io : ℂ →+* ℂ_[p]} {k : ℕ} (Δ : Dat Φ K io k) :
-~~~
+The conclusion is
+
+$$
+M + 1 \le ( M + 1 ) \cdot \mathsf{Nat} . \mathsf{log} \thinspace 2 \thinspace ( M + 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem succ_le_succ_mul_log
+    (M : ℕ) :
+    M + 1 ≤ (M + 1) * Nat.log 2 (M + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LowExponents"]
+    m2["Basic"]
+    m3["PolynomialLength"]
+    m4["CompletionOfField"]
+    m5["Terms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TruncatedSeries.Defs](../TruncatedSeries/Defs.lean) · [TruncatedSections.LowExponents](LowExponents.lean) · [SeriesSummation.Basic](../../FormalGeometry/SeriesSummation/Basic.lean) · [HasseJets.PolynomialLength](../HasseJets/PolynomialLength.lean) · [TruncatedSections.CompletionOfField](CompletionOfField.lean) · [TruncatedSections.Terms](Terms.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 4 | [TruncatedSections/Quotients](Quotients.lean) → [Cut/FlatSection](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Cut/FlatSection.lean) |
 | PadicPeriodBound | 1 | [TruncatedSections/CompletionOfField](CompletionOfField.lean) → [EqualityCaseToChain/Centres](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseToChain/Centres.lean) |
 | TruncatedSeries | 1 | [TruncatedSections/Main](Main.lean) → [TruncatedSeries/Main](../TruncatedSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

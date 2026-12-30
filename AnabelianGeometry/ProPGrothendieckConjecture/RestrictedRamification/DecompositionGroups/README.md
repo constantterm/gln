@@ -16,17 +16,44 @@ One exit from this directory is [LocalSymbols](LocalSymbols.lean), imported by [
 
 [DecompositionGroups/LocalSymbols](LocalSymbols.lean) → [ProcyclicSubgroups/ProcyclicCriterion](../ProcyclicSubgroups/ProcyclicCriterion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalSymbols.lean](LocalSymbols.lean#L37) at line 37
+## Statement of `characters_eq_on_subgroup`
 
-~~~lean
-theorem exists_local_symbols_of_padicInt_character [IsAlgClosure F N] (rm : ReciprocityAllExponents) (lj : LocalCompatibilityAllPowers) (lr : LR) (le : ExtensionAndNorm) (p2 : p ≠ 2) (pm : p ∣ m) (m0 : …
-~~~
+In this directory, [DecompositionGroups.Part01](Part01.lean#L113) gives the following theorem. Section variables and instances remain in scope.
 
-From [DivisibleClassesStatements.lean](DivisibleClassesStatements.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-abbrev PadicQuotientModule : Type := ℚ_[p] ⧸ (1 : Submodule ℤ_[p] ℚ_[p])
-~~~
+$$
+\forall u \in U , \chi \thinspace u = \psi \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characters_eq_on_subgroup :
+    ∀ u ∈ U, χ u = ψ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisibleClasses<br/>Statements"]
+    m1["Part01"]
+    m2["LocalSymbols"]
+    m3["TorsionModuleLattice"]
+    m4["ProcyclicCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DecompositionGroups.DivisibleClassesStatements](DivisibleClassesStatements.lean) · [DecompositionGroups.Part01](Part01.lean) · [DecompositionGroups.LocalSymbols](LocalSymbols.lean) · [ProcyclicSubgroups.TorsionModuleLattice](../ProcyclicSubgroups/TorsionModuleLattice.lean) · [ProcyclicSubgroups.ProcyclicCriterion](../ProcyclicSubgroups/ProcyclicCriterion.lean)
 
 ## Files here
 
@@ -74,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FourPuncturedLine | 1 | [DecompositionGroups/InertiaFixesRoot](InertiaFixesRoot.lean) → [ConstantFieldExtension/UnramifiedKummer](../../FourPuncturedLine/ConstantFieldExtension/UnramifiedKummer.lean) |
 | Statement.lean | 1 | [DecompositionGroups/LocalDegreeStatements](LocalDegreeStatements.lean) → [RestrictedRamification/Statement](../Statement.lean) |
 | TransferCharacters | 1 | [DecompositionGroups/DivisibleClassesStatements](DivisibleClassesStatements.lean) → [TransferCharacters/Statement](../TransferCharacters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

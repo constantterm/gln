@@ -16,17 +16,47 @@ One exit from this directory is [RetractionTwists](RetractionTwists.lean), impor
 
 [TriangularRepresentations/RetractionTwists](RetractionTwists.lean) → [Companions/TriangularPoint](../TriangularPoint.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RetractionTwists.lean](RetractionTwists.lean#L186) at line 186
+## Statement of `cpt_apply`
 
-~~~lean
-theorem reduce (h : Good X S x) (hc : IsHalf x f c) (tri : ∀ g a b, b < a → f (algebraMap R _ (x g a b)) = 0) (dg : GenericDiagonalCharacters (atU f) (locTw 𝒯.π (cpt x u)))
-~~~
+In this directory, [TriangularRepresentations.RetractionTwists](RetractionTwists.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCocycles.lean](LocalCocycles.lean#L143) at line 143
+- $( g )$
 
-~~~lean
-theorem nice_cpt {E : ImagQuad p} {B : Base p} {F : Fld E} {S : F.Lev} {ρ : MatRep F.G ι Λ} {v : B.PrimesAboveP F.K} (h : ρ.IsRep Λ S.set)
-~~~
+The conclusion is
+
+$$
+\mathsf{cpt} \thinspace y \thinspace v \thinspace g = y \thinspace ( B . \mathsf{loc} \thinspace F . K \thinspace v . \mathsf{emb} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cpt_apply
+    (g) :
+    cpt y v g = y (B.loc F.K v.emb g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalZeros"]
+    m1["RetractionTwists"]
+    m2["Retractions"]
+    m3["MeasureSystem"]
+    m4["TriangularPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TriangularRepresentations.GlobalZeros](GlobalZeros.lean) · [TriangularRepresentations.RetractionTwists](RetractionTwists.lean) · [Companions.Retractions](../Retractions.lean) · [MainConjecture.MeasureSystem](../../MainConjecture/MeasureSystem.lean) · [Companions.TriangularPoint](../TriangularPoint.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Automorphy | 1 | [TriangularRepresentations/LocalCocycles](LocalCocycles.lean) → [GreenLemma/CentreLocalConditions](../../Automorphy/TrivialZeros/GreenLemma/CentreLocalConditions.lean) |
 | TriangularPoint.lean | 1 | [TriangularRepresentations/RetractionTwists](RetractionTwists.lean) → [Companions/TriangularPoint](../TriangularPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [SeparableThetaValues/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `le_sepCl`
 
-~~~lean
-theorem thetaRatiosSeparable_of (hQq : Qq) : Sv := by
-~~~
+In this directory, [SeparableThetaValues.SeparableClosure](SeparableClosure.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparableClosure.lean](SeparableClosure.lean#L39) at line 39
+- $\lbrace F : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem le_sepCl {F : IntermediateField K Ω} (h : ∀ a ∈ F, IsSeparable K a) :
-~~~
+- $( h : \forall a \in F , \mathsf{IsSeparable} \thinspace K \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `separableClosure`.
+
+The conclusion is
+
+$$
+F \le \mathbf{N2} \thinspace K \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_sepCl
+    {F : IntermediateField K Ω}
+    (h : ∀ a ∈ F, IsSeparable K a) :
+    F ≤ separableClosure K Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparableClosure"]
+    m1["Main"]
+    m2["DegreeBoundValues"]
+    m3["DegreeBound"]
+    m4["Part07"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[SeparableThetaValues.SeparableClosure](SeparableClosure.lean) · [SeparableThetaValues.Main](Main.lean) · [NormalisedValues.DegreeBoundValues](../NormalisedValues/DegreeBoundValues.lean) · [NormalisedValues.DegreeBound](../NormalisedValues/DegreeBound.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SeparableThetaValues/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | LevelImages | 1 | [SeparableThetaValues/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | NormalisedValues | 1 | [SeparableThetaValues/SeparableClosure](SeparableClosure.lean) → [NormalisedValues/DegreeBoundValues](../NormalisedValues/DegreeBoundValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

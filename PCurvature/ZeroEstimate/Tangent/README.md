@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Fro
 
 [Tangent/Main](Main.lean) → [FrobeniusAntecedent/Family](../FrobeniusAntecedent/Family.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `solved_infinity`
 
-~~~lean
-theorem moves_red (flat : S.Flat) (irred : S.Irred) (tame : S.Tame) (eff : Effective S B) (D : ℕ) :
-~~~
+In this directory, [Tangent.FormalChart](FormalChart.lean#L199) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DividedDerivatives.lean](DividedDerivatives.lean#L51) at line 51
+- $( h : S . \mathsf{Tame} )$
 
-~~~lean
-theorem exists_red (ord : IsOrder S B O p) (hp : p.Prime) (u : O →+* Λ) (v : Λ →+* MvPolynomial τ F) (hv : Function.Injective v)
-~~~
+The conclusion is
+
+$$
+\exists e \lt 0 , \mathsf{Solved} \thinspace S \thinspace 0 \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solved_infinity
+    (h : S.Tame) :
+    ∃ e < 0, Solved S 0 e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laurent"]
+    m1["FormalChart"]
+    m2["LinearDescent"]
+    m3["Poles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tangent.Laurent](Laurent.lean) · [Tangent.FormalChart](FormalChart.lean) · [Basic.LinearDescent](../../Basic/LinearDescent.lean) · [Tangent.Poles](Poles.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusAntecedent | 1 | [Tangent/Main](Main.lean) → [FrobeniusAntecedent/Family](../FrobeniusAntecedent/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

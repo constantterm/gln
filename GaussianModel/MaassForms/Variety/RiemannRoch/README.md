@@ -16,17 +16,49 @@ One exit from this directory is [LineBundles](LineBundles.lean), imported by [De
 
 [RiemannRoch/LineBundles](LineBundles.lean) → [Classes/LongCutBound](../../../RankTwo/Descent/Classes/LongCutBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineBundles.lean](LineBundles.lean#L217) at line 217
+## Statement of `triv_sys`
 
-~~~lean
-theorem CoversLines.hull_eq (h : CoversLines 𝓕 X) (l : 0 ≤ Λ) : 𝓕.hull X Λ = min (𝓕.vol (𝓕.cls X)) Λ := by
-~~~
+In this directory, [RiemannRoch.Sections](Sections.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceIntersections.lean](SurfaceIntersections.lean#L79) at line 79
+- $( W \thinspace B : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem dot_le_of_near (d : Fintype.card ι = 2) (nef : Nef ξ) (c0 : 0 < c) (ample : c • 𝓕.rulings ≤ ξ) (z : 𝓕.Over Z)
-~~~
+The conclusion is
+
+$$
+\mathsf{triv} \thinspace ( \mathsf{sys} \thinspace W \thinspace B ) = \mathsf{sys} \thinspace W \thinspace \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triv_sys
+    (W B : Ω.Sub Unit) :
+    triv (sys W B) = sys W ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["Sections"]
+    m2["Product"]
+    m3["Subspaces"]
+    m4["Quotient"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [RiemannRoch.Sections](Sections.lean) · [Hull.Product](../Hull/Product.lean) · [Cut.Subspaces](../Cut/Subspaces.lean) · [RiemannRoch.Quotient](Quotient.lean) · [Variety.Main](../Main.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Axiomatic | 3 | [RiemannRoch/Sections](Sections.lean) → [Sheaves/DivisionInOneField](../Axiomatic/Sheaves/DivisionInOneField.lean) |
 | Classes | 1 | [RiemannRoch/GrowthBound](GrowthBound.lean) → [Hull/StableHulls](../../Classes/Hull/StableHulls.lean) |
 | SteinbergRankThree | 1 | [RiemannRoch/LineBundles](LineBundles.lean) → [Comparison/ProportionalVolumes](../../../SteinbergRankThree/Descent/RuledSurface/Comparison/ProportionalVolumes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

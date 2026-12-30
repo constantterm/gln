@@ -16,17 +16,55 @@ One exit from this directory is [RootedMaximalTree](RootedMaximalTree.lean), imp
 
 [HomomorphismCount/RootedMaximalTree](RootedMaximalTree.lean) → [EdgeMatching/Main](../../ClosedProfiniteNodal/EdgeMatching/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootedMaximalTree.lean](RootedMaximalTree.lean#L13) at line 13
+## Statement of `flag_eq_or_eq_flip_of_edge_eq`
 
-~~~lean
-theorem rootedMaximalTree_statement (p : ℕ) [Fact p.Prime] : Tree_Cut p := by
-~~~
+In this directory, [HomomorphismCount.FreeFlags](FreeFlags.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L21) at line 21
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ct_count (p : ℕ) [Fact p.Prime] : Count_Cut p := by
-~~~
+- $\lbrace b \thinspace b^{\prime} : \mathsf{GraphFlag} \thinspace k \thinspace n \rbrace$
+
+- $( h : \mathsf{flagEdgeOrLeg} \thinspace b = \mathsf{flagEdgeOrLeg} \thinspace b^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `MarkedGraphOfGroups`.
+
+The conclusion is
+
+$$
+b^{\prime} = b \lor b^{\prime} = \mathbf{N1} . \mathsf{flip} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_eq_or_eq_flip_of_edge_eq
+    {k n : ℕ}
+    {b b' : GraphFlag k n}
+    (h : flagEdgeOrLeg b = flagEdgeOrLeg b') :
+    b' = b ∨ b' = MarkedGraphOfGroups.flip b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["FreeFlags"]
+    m2["DeterminedByFreeFlags"]
+    m3["RelationsAlongTree"]
+    m4["FiniteQuotientsDensity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NodalTheorem.IntermediateStatements](../IntermediateStatements.lean) · [HomomorphismCount.FreeFlags](FreeFlags.lean) · [HomomorphismCount.DeterminedByFreeFlags](DeterminedByFreeFlags.lean) · [SurfaceSystems.RelationsAlongTree](../../NodalDataProfiniteIntegers/SurfaceSystems/RelationsAlongTree.lean) · [VertexGroupPresentation.FiniteQuotientsDensity](../VertexGroupPresentation/FiniteQuotientsDensity.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 3 | [HomomorphismCount/RootedMaximalTree](RootedMaximalTree.lean) → [EdgeMatching/Main](../../ClosedProfiniteNodal/EdgeMatching/Main.lean) |
 | NodalDataProfiniteIntegers | 2 | [HomomorphismCount/DeterminedByFreeFlags](DeterminedByFreeFlags.lean) → [SurfaceSystems/RelationsAlongTree](../../NodalDataProfiniteIntegers/SurfaceSystems/RelationsAlongTree.lean) |
 | Theorems.lean | 2 | [HomomorphismCount/Count](Count.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

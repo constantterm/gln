@@ -16,11 +16,45 @@ One exit from this directory is [OddEvenMerge](OddEvenMerge.lean), imported by [
 
 [Order/OddEvenMerge](OddEvenMerge.lean) → [Places/MergeDefects](../../Places/MergeDefects.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OddEvenMerge.lean](OddEvenMerge.lean#L238) at line 238
+## Statement of `out_le_right`
 
-~~~lean
-theorem sum_le_sum_conv [IsModularLattice L] {q : ℕ} (hq : 2 * r ≤ 2 ^ q) (h0 : Y (-r) = Z (-r))
-~~~
+In this directory, [Order.OddEvenMerge](OddEvenMerge.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hS}^{\prime} : \mathsf{Antitone} \thinspace S^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{out} \thinspace S \thinspace S^{\prime} \thinspace i \le S^{\prime} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_le_right
+    (hS' : Antitone S') :
+    out S S' i ≤ S' 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddEvenMerge"]
+    m1["MergeDefects"]
+    m2["Steps"]
+    m3["MergeNetworkWire"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Order.OddEvenMerge](OddEvenMerge.lean) · [Places.MergeDefects](../../Places/MergeDefects.lean) · [MergeDefects.Steps](../../Places/MergeDefects/Steps.lean) · [MergeDefects.MergeNetworkWire](../../Places/MergeDefects/MergeNetworkWire.lean)
 
 ## Files here
 
@@ -37,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Places | 3 | [Order/OddEvenMerge](OddEvenMerge.lean) → [Places/MergeDefects](../../Places/MergeDefects.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

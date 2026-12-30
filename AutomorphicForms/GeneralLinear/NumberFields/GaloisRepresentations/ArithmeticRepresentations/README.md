@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Param
 
 [ArithmeticRepresentations/Main](Main.lean) → [Parameters/Reciprocity](../../Statements/Parameters/Reciprocity.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `counts_unique`
 
-~~~lean
-theorem formSide : AdelicTransferComparison.Transfers → FormSide := fun t => formSide_of t s_pole galoisSide
-~~~
+In this directory, [ArithmeticRepresentations.VarietyCohomology](VarietyCohomology.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L44) at line 44
+- $\lbrace v \thinspace \alpha \thinspace \alpha^{\prime} \rbrace$
 
-~~~lean
-theorem Chart.nonempty : Nonempty (Chart K) := by
-~~~
+- $( h : \mathsf{CountsAt} \thinspace K \thinspace d \thinspace S \thinspace v \thinspace \alpha )$
+
+- $( h^{\prime} : \mathsf{CountsAt} \thinspace K \thinspace d \thinspace S \thinspace v \thinspace \alpha^{\prime} )$
+
+The conclusion is
+
+$$
+\forall i \lt 2 \cdot d + 1 , \alpha \thinspace i = \alpha^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem counts_unique
+    {v α α'}
+    (h : CountsAt K d S v α)
+    (h' : CountsAt K d S v α') :
+    ∀ i < 2 * d + 1, α i = α' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["VarietyCohomology"]
+    m2["Algebraicity"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticRepresentations.Steps](Steps.lean) · [ArithmeticRepresentations.VarietyCohomology](VarietyCohomology.lean) · [VarietiesAutomorphy.Algebraicity](../../Motives/VarietiesAutomorphy/Algebraicity.lean) · [ArithmeticRepresentations.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EllipticCurves | 6 | [ArithmeticRepresentations/Main](Main.lean) → [Modularity/Theorem](../../EllipticCurves/Modularity/Theorem.lean) |
 | Statements | 2 | [ArithmeticRepresentations/Main](Main.lean) → [Parameters/Reciprocity](../../Statements/Parameters/Reciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Ti
 
 [JoinDegree/Basic](Basic.lean) → [Tiling/TowerLimit](../../Tiling/TowerLimit.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L176) at line 176
+## Statement of `colSpan_eq_span`
 
-~~~lean
-theorem joinDeg_unit [DecidableEq κ] (s : Sys N ρ κ) (i : κ) (q : ℤ) (hq : q ≠ 0) :
-~~~
+In this directory, [JoinDegree.Defs](Defs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $( v : \mathsf{Matrix} \thinspace \rho \thinspace \kappa \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem colSpan_eq_span (v : Matrix ρ κ ℤ) (U : κ → M.Sub Unit) : colSpan v U = PP.Sub.span (intCastMatrix₂ K v) U :=
-~~~
+- $( U : \kappa \to M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{colSpan} \thinspace v \thinspace U = \mathsf{PP} . \mathsf{Sub} . \mathsf{span} \thinspace ( \mathsf{intCastMatrix}_{2} \thinspace K \thinspace v ) \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem colSpan_eq_span
+    (v : Matrix ρ κ ℤ)
+    (U : κ → M.Sub Unit) :
+    colSpan v U = PP.Sub.span (intCastMatrix₂ K v) U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["Defs"]
+    m2["FormalWords"]
+    m3["Basic"]
+    m4["NormalLaws"]
+    m5["Span"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Models.FiltrationModel](../../Models/FiltrationModel.lean) · [JoinDegree.Defs](Defs.lean) · [Places.FormalWords](../FormalWords.lean) · [JoinDegree.Basic](Basic.lean) · [BitsToNames.NormalLaws](../BitsToNames/NormalLaws.lean) · [JoinSpan.Span](../JoinSpan/Span.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BitsToNames | 1 | [JoinDegree/Defs](Defs.lean) → [BitsToNames/NormalLaws](../BitsToNames/NormalLaws.lean) |
 | Degeneration | 1 | [JoinDegree/Basic](Basic.lean) → [Degeneration/RayDefect](../Degeneration/RayDefect.lean) |
 | JoinDegree.lean | 1 | [JoinDegree/Graded](Graded.lean) → [Places/JoinDegree](../JoinDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

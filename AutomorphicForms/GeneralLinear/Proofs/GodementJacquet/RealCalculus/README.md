@@ -16,17 +16,45 @@ One exit from this directory is [IntegrationByParts](IntegrationByParts.lean), i
 
 [RealCalculus/IntegrationByParts](IntegrationByParts.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegrationByParts.lean](IntegrationByParts.lean#L84) at line 84
+## Statement of `dd_nonneg_and_le_one`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_r1 → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.ConvolutionPairingAdjoint → RealPlaceIntegrationByParts := by
-~~~
+In this directory, [RealCalculus.OneParameterDerivative](OneParameterDerivative.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DifferentiationUnderIntegral.lean](DifferentiationUnderIntegral.lean#L88) at line 88
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_r1 → DifferentiationUnderIntegralGL := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{dd} \thinspace a \thinspace b \land \mathsf{dd} \thinspace a \thinspace b \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dd_nonneg_and_le_one
+    (a b : Fin n) :
+    0 ≤ dd a b ∧ dd a b ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalSquareEstimates"]
+    m1["OneParameterDerivative"]
+    m2["BaseCaseLemmas"]
+    m3["IntegrationByParts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GodementJacquet.SphericalSquareEstimates](../../../GodementJacquet/SphericalSquareEstimates.lean) · [RealCalculus.OneParameterDerivative](OneParameterDerivative.lean) · [WhittakerFunctional.BaseCaseLemmas](../WhittakerFunctional/BaseCaseLemmas.lean) · [RealCalculus.IntegrationByParts](IntegrationByParts.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [RealCalculus/IntegrationByParts](IntegrationByParts.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Iwasawa | 1 | [RealCalculus/DifferentiationUnderIntegral](DifferentiationUnderIntegral.lean) → [Iwasawa/ExistenceUniqueness](../Iwasawa/ExistenceUniqueness.lean) |
 | Smoothing | 1 | [RealCalculus/DifferentiationUnderIntegral](DifferentiationUnderIntegral.lean) → [Smoothing/SmoothKernels](../Smoothing/SmoothKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

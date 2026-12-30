@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Galo
 
 [CompactGaloisGroups/Main](Main.lean) → [Galois/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `Within.mem`
 
-~~~lean
-theorem every_group_occurs [CompactSpace G] [T2Space G] :
-~~~
+In this directory, [CompactGaloisGroups.TensorPowers](TensorPowers.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorPowers.lean](TensorPowers.lean#L206) at line 206
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem dist_event : dist (event s V) (event s V') = share (symmDiff V V') := by
-~~~
+The conclusion is
+
+$$
+v \in w . \mathsf{graph} \leftrightarrow \forall i \thinspace \eta , v \thinspace ( . \mathsf{inl} \thinspace i ) \thinspace \eta = v \thinspace ( . \mathsf{inr} \thinspace ( ) ) \thinspace ( t \thinspace i \thinspace \eta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Within.mem
+    {v} :
+    v ∈ w.graph ↔ ∀ i η, v (.inl i) η = v (.inr ()) (t i η)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSubspaces"]
+    m1["TensorPowers"]
+    m2["Permutation<br/>ApproximationSample"]
+    m3["ConstantFieldAxioms"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompactGaloisGroups.LocalSubspaces](LocalSubspaces.lean) · [CompactGaloisGroups.TensorPowers](TensorPowers.lean) · [CompactGaloisGroups.PermutationApproximationSample](PermutationApproximationSample.lean) · [Galois.ConstantFieldAxioms](../ConstantFieldAxioms.lean) · [CompactGaloisGroups.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nullstellensatz | 2 | [CompactGaloisGroups/Main](Main.lean) → [Hensel/Example](../../Nullstellensatz/Hensel/Example.lean) |
 | Main.lean | 1 | [CompactGaloisGroups/Main](Main.lean) → [Galois/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

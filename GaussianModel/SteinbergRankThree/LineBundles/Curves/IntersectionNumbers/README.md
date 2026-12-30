@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/TopInters
 
 [IntersectionNumbers/Main](Main.lean) → [TopIntersection/Main](../TopIntersection/Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `exists_unshift`
 
-~~~lean
-theorem NefGradedModule.Good.difference_nonneg (p : P.Good) {n : ℕ} (a : M.nef) (μ : Fin n → M.nef) :
-~~~
+In this directory, [IntersectionNumbers.HilbertDerivatives](HilbertDerivatives.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( h : p \in \mathsf{poly} \thinspace n )$
 
-~~~lean
-def NefGradedModule.Sub.IsFormula {P : NefGradedModule M R} (A : P.Sub) : Prop :=
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\exists q \in \mathsf{poly} \thinspace n , \forall a , q \thinspace ( a + x ) = p \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unshift
+    (h : p ∈ poly n)
+    (x) :
+    ∃ q ∈ poly n, ∀ a, q (a + x) = p a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericColength"]
+    m1["HilbertDerivatives"]
+    m2["Cokernel"]
+    m3["LocalUnits"]
+    m4["RegularSequence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IntersectionNumbers.GenericColength](GenericColength.lean) · [IntersectionNumbers.HilbertDerivatives](HilbertDerivatives.lean) · [IntersectionNumbers.Cokernel](Cokernel.lean) · [IntersectionNumbers.LocalUnits](LocalUnits.lean) · [IntersectionNumbers.RegularSequence](RegularSequence.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Gluing | 1 | [IntersectionNumbers/Main](Main.lean) → [Gluing/EulerCharacteristics](../Gluing/EulerCharacteristics.lean) |
 | RegularModules | 1 | [IntersectionNumbers/Defs](Defs.lean) → [RegularModules/Defs](../RegularModules/Defs.lean) |
 | TopIntersection | 1 | [IntersectionNumbers/Main](Main.lean) → [TopIntersection/Main](../TopIntersection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

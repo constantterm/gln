@@ -16,11 +16,49 @@ One exit from this directory is [LocalBasis](LocalBasis.lean), imported by [Abso
 
 [Assembly/LocalBasis](LocalBasis.lean) → [SenOperatorWeights/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalBasis.lean](LocalBasis.lean#L32) at line 32
+## Statement of `as_lat`
 
-~~~lean
-theorem as_locof : LocOf_Cut p := by
-~~~
+In this directory, [Assembly.LocalBasis](LocalBasis.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( M : \mathsf{Dat} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{Lat} \thinspace p \thinspace M . \mathsf{act} \thinspace M . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_lat
+    (M : Dat p) :
+    Lat p M.act M.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaProjectivity.Main"]
+    m1["LocalBasis"]
+    m2["Statements"]
+    m3["SenOperatorWeights.Main"]
+    m4["ConjugationAction.Main"]
+    m5["WeightEigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaProjectivity.Main](../../InertiaProjectivity/Main.lean) · [Assembly.LocalBasis](LocalBasis.lean) · [SenOperatorWeights.Statements](../Statements.lean) · [SenOperatorWeights.Main](../Main.lean) · [ConjugationAction.Main](../ConjugationAction/Main.lean) · [SemisimpleJets.WeightEigenvectors](../SemisimpleJets/WeightEigenvectors.lean)
 
 ## Files here
 
@@ -49,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CosetComponents | 1 | [Assembly/LocalBasis](LocalBasis.lean) → [CosetComponents/InclusionMatrix](../CosetComponents/InclusionMatrix.lean) |
 | Main.lean | 1 | [Assembly/LocalBasis](LocalBasis.lean) → [SenOperatorWeights/Main](../Main.lean) |
 | SemisimpleJets | 1 | [Assembly/LocalBasis](LocalBasis.lean) → [SemisimpleJets/WeightEigenvectors](../SemisimpleJets/WeightEigenvectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

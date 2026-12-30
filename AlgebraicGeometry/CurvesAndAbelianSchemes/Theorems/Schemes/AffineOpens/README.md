@@ -16,17 +16,56 @@ One exit from this directory is [HolomorphicSections](HolomorphicSections.lean),
 
 [AffineOpens/HolomorphicSections](HolomorphicSections.lean) → [ComplexUniformization/JacobianLatticeQuotient](../../AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicSections.lean](HolomorphicSections.lean#L143) at line 143
+## Statement of `topIso_hom_homOfLE_appTop`
 
-~~~lean
-theorem AlgebraicGeometry.IsAffineOpen.isOpen_and_exists_differentiableOn_appLE_of_forall_section
-~~~
+In this directory, [AffineOpens.IntersectionInSeparated](IntersectionInSeparated.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntersectionInSeparated.lean](IntersectionInSeparated.lean#L163) at line 163
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.IsSeparated.isAffineOpen_inf_and_exists_eq_sum_mul_of_isAffineOpen
-~~~
+- $\lbrace U \thinspace W : X . \mathsf{Opens} \rbrace$
+
+- $( e : W \le U )$
+
+- $( a : \Gamma ( X , U ) )$
+
+The conclusion is
+
+$$
+W . \mathsf{topIso} . \mathsf{hom} \thinspace ( ( X . \mathsf{homOfLE} \thinspace e ) . \mathsf{appTop} \thinspace ( U . \mathsf{topIso} . \mathsf{inv} \thinspace a ) ) = X . \mathsf{presheaf} . \mathsf{map} \thinspace ( \mathsf{homOfLE} \thinspace e ) . \mathsf{op} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem topIso_hom_homOfLE_appTop
+    {X : Scheme.{u}}
+    {U W : X.Opens}
+    (e : W ≤ U)
+    (a : Γ(X, U)) :
+    W.topIso.hom ((X.homOfLE e).appTop (U.topIso.inv a)) = X.presheaf.map (homOfLE e).op a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["IntersectionInSeparated"]
+    m2["PointNeighbourhoodBall"]
+    m3["FlatBaseChange"]
+    m4["PicardDeformation<br/>CocycleCohomologous"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AffineOpens.IntersectionInSeparated](IntersectionInSeparated.lean) · [ComplexUniformization.PointNeighbourhoodBall](../../AbelianVarieties/ComplexUniformization/PointNeighbourhoodBall.lean) · [InvertibleSheafSections.FlatBaseChange](../InvertibleSheafSections/FlatBaseChange.lean) · [SmallExtension.PicardDeformationCocycleCohomologous](../SmallExtension/PicardDeformationCocycleCohomologous.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 1 | [AffineOpens/HolomorphicSections](HolomorphicSections.lean) → [ComplexUniformisation/TangentPoints](../../../../../Functoriality/SmallRank/ModuliSpaces/ComplexUniformisation/TangentPoints.lean) |
 | InvertibleSheafSections | 1 | [AffineOpens/IntersectionInSeparated](IntersectionInSeparated.lean) → [InvertibleSheafSections/FlatBaseChange](../InvertibleSheafSections/FlatBaseChange.lean) |
 | ModuliSpaces | 1 | [AffineOpens/FiniteFlatPreimage](FiniteFlatPreimage.lean) → [PolarisedAbelianSchemes/QuotientPointSurjective](../../ModuliSpaces/PolarisedAbelianSchemes/QuotientPointSurjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

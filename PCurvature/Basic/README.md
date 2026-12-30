@@ -16,17 +16,47 @@ One exit from this directory is [FundamentalMatrix](FundamentalMatrix.lean), imp
 
 [Basic/FundamentalMatrix](FundamentalMatrix.lean) → [ReductionToIrreducible/SolutionsModuloPrime](../ReductionToIrreducible/SolutionsModuloPrime.lean) → [EquivalentForms/Variants](../EquivalentForms/Variants.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [FundamentalMatrix.lean](FundamentalMatrix.lean#L204) at line 204
+## Statement of `_root_.PCurvatureTheory.Fund.isIntegral_map`
 
-~~~lean
-theorem irred_iff : S.Irred ↔ LinearIndependent R[X] fun ij : ι × ι => S.fund ij.1 ij.2 := by
-~~~
+In this directory, [Basic.BaseChange](BaseChange.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L104) at line 104
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem Arithmetic.exists_denominator (h : S.Arithmetic) : ∃ M : ℕ, 0 < M ∧ IsIntegral ℤ (M * (S.q.coeff 0)⁻¹) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( f \thinspace x ) \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.PCurvatureTheory.Fund.isIntegral_map
+    {x : K} :
+    IsIntegral ℤ (f x) ↔ IsIntegral ℤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearDescent"]
+    m1["BaseChange"]
+    m2["Tame"]
+    m3["IntegralityByValuations"]
+    m4["GaugeTransformation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.LinearDescent](LinearDescent.lean) · [Basic.BaseChange](BaseChange.lean) · [Basic.Tame](Tame.lean) · [Denominators.IntegralityByValuations](Denominators/IntegralityByValuations.lean) · [Basic.GaugeTransformation](GaugeTransformation.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateConnections | 11 | [Basic/BaseChange](BaseChange.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateConnections/ConjugateMonodromy.lean) |
 | TraceFormula | 5 | [Basic/BaseChange](BaseChange.lean) → [TraceFormula/PadicCrystal](../TraceFormula/PadicCrystal.lean) |
 | Monodromy | 4 | [Basic/Main](Main.lean) → [Monodromy/Main](../Monodromy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

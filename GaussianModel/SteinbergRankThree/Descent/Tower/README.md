@@ -16,17 +16,47 @@ One exit from this directory is [Holder/LipschitzBumps](Holder/LipschitzBumps.le
 
 [Holder/LipschitzBumps](Holder/LipschitzBumps.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Holder/LipschitzBumps.lean](Holder/LipschitzBumps.lean#L8) at line 8
+## Statement of `exists_inside`
 
-~~~lean
-theorem HasBumps.of_rep {G : HaarGroup} {R : Type} [NormedRing R] [NormedSpace ℝ R] [FiniteDimensional ℝ R] (ρ : G →* R) (c : Continuous ρ)
-~~~
+In this subtree, [NearlyConstantJets.ControllingMember](Boxes/NearlyConstantJets/ControllingMember.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( p : 0 \lt \zeta \thinspace 1 )$
 
-~~~lean
-theorem Base.Ruling.hasTowers {G : Maass.HaarGroup} [HasBumps G] {B : Base G} (R : B.Ruling) {L : RankTwoForms.Ground} (f : R.ground.Hom L) : HasTowers L := by
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{Profile} \thinspace G , \gamma . \mathsf{Inside} \thinspace \zeta \land 0 \lt \gamma \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inside
+    (p : 0 < ζ 1) :
+    ∃ γ : Profile G, γ.Inside ζ ∧ 0 < γ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ControllingMember"]
+    m2["HammingFlagAtPoint"]
+    m3["CellIdeals"]
+    m4["KernelInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Holder.Defs](Holder/Defs.lean) · [NearlyConstantJets.ControllingMember](Boxes/NearlyConstantJets/ControllingMember.lean) · [BallMass.HammingFlagAtPoint](BallMass/HammingFlagAtPoint.lean) · [NearlyConstantJets.CellIdeals](Boxes/NearlyConstantJets/CellIdeals.lean) · [NearlyConstantJets.KernelInclusion](Boxes/NearlyConstantJets/KernelInclusion.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlgebraicClasses | 2 | [Holder/LipschitzBumps](Holder/LipschitzBumps.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) |
 | Walls | 1 | [Tower/Defs](Defs.lean) → [HeightDescent/Main](../Walls/HeightDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Norm](Norm.lean), imported by [ForMathlib/Heigh
 
 [Gauss/Norm](Norm.lean) → [Height/Roots](../../Height/Roots.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L181) at line 181
+## Statement of `exists_valuation_eq_valuation_algebraMap`
 
-~~~lean
-theorem ValuationSubring.maximum_principle {K τ : Type*} [Field K] (O : ValuationSubring K)
-~~~
+In this directory, [Gauss.Family](Family.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family.lean](Family.lean#L260) at line 260
+- $\lbrace x : L \rbrace$
 
-~~~lean
-theorem IsGaussFamily.exists_comap.{u} {E L : Type u} [Field E] [Field L] [Algebra K E]
-~~~
+- $( \mathsf{hx} : x \in \mathsf{adjoin} \thinspace K \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace T ) )$
+
+The conclusion is
+
+$$
+\exists c : K , v \thinspace x = v \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_eq_valuation_algebraMap
+    {x : L}
+    (hx : x ∈ adjoin K (Set.range T)) :
+    ∃ c : K, v x = v (algebraMap K L c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Family"]
+    m2["AlgebraicIndependent"]
+    m3["Basic"]
+    m4["Growth"]
+    m5["Real"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gauss.Norm](Norm.lean) · [Gauss.Family](Family.lean) · [Transcendence.AlgebraicIndependent](../../Field/Transcendence/AlgebraicIndependent.lean) · [Derivation.Basic](../../Derivation/Basic.lean) · [Birational.Growth](../../Birational/Growth.lean) · [AbsoluteValue.Real](../AbsoluteValue/Real.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AsymptoticSpectrum | 1 | [Gauss/Norm](Norm.lean) → [Tensor/RealPowers](../../AsymptoticSpectrum/Tensor/RealPowers.lean) |
 | Birational | 1 | [Gauss/Family](Family.lean) → [Birational/Growth](../../Birational/Growth.lean) |
 | Height | 1 | [Gauss/Norm](Norm.lean) → [Height/Roots](../../Height/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

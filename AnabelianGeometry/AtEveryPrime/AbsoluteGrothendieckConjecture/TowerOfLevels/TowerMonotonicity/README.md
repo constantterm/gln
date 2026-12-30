@@ -16,11 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TowerMonotonicity/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `t2_mono_atEveryPrime`
 
-~~~lean
-theorem t2_T2_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hqw : TowerStabiliserGroupAtEveryPrime p) : TowerFieldIsUnionOfCurveFieldsAtEveryPrime p := by
-~~~
+In this directory, [TowerMonotonicity.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
+
+- $( T : \mathbf{N1} \thinspace A )$
+
+- $\lbrace V \thinspace V^{\prime} : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) )$
+
+- $( \mathsf{hV}^{\prime} : \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) )$
+
+- $( h : V^{\prime} \le V )$
+
+Here $\mathbf{N1}$ denotes `PreAtEveryPrime`, $\mathbf{N2}$ denotes `CoverFunctionField`.
+
+The conclusion is
+
+$$
+T . \mathbf{N2} \thinspace V \le T . \mathbf{N2} \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t2_mono_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (T : PreAtEveryPrime A)
+    {V V' : Subgroup X.F}
+    (hV : IsOpen (V : Set X.F))
+    (hV' : IsOpen (V' : Set X.F))
+    (h : V' ≤ V) :
+    T.CoverFunctionField V ≤ T.CoverFunctionField V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerMonotonicity.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.TowerMonotonicity.Main"]
+    m3["Results"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NormBoundLevels.BlockMatrices](../NormBoundLevels/BlockMatrices.lean) · [TowerMonotonicity.Main](Main.lean) · [TowerMonotonicity.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/TowerMonotonicity/Main.lean) · [TowerOfLevels.Results](../Results.lean)
 
 ## Files here
 
@@ -46,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [TowerMonotonicity/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

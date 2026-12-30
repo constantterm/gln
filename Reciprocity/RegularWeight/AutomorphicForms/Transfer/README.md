@@ -16,17 +16,52 @@ One exit from this directory is [SymmetricPowerStatements](SymmetricPowerStateme
 
 [Transfer/SymmetricPowerStatements](SymmetricPowerStatements.lean) → [WeilDeligne/SymmetricPowerMatrix](../../GaloisRepresentations/WeilDeligne/SymmetricPowerMatrix.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymmetricPowerStatements.lean](SymmetricPowerStatements.lean#L1355) at line 1355
+## Statement of `mem_gal`
 
-~~~lean
-theorem extSym : ExtSym := by
-~~~
+In this directory, [Transfer.SymmetricPowerStatements](SymmetricPowerStatements.lean#L816) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AttachedWeights.lean](AttachedWeights.lean#L1194) at line 1194
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem removeFillerGivenInduction_holds (𝓛 : LocalTheoryOverP) (b : Prop) : InducedTensorStatements.RemoveFillerGivenInduction 𝓛 b := by
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {K : Fld}
+    {g : G} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaLifting"]
+    m1["SymmetricPowerStatements"]
+    m2["GlobalInducedFamily"]
+    m3["Descent"]
+    m4["AttachedWeights"]
+    m5["AttachedForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [Transfer.SymmetricPowerStatements](SymmetricPowerStatements.lean) · [LocalLanglands.GlobalInducedFamily](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/GlobalInducedFamily.lean) · [AutomorphyLifting.Descent](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/Descent.lean) · [Transfer.AttachedWeights](AttachedWeights.lean) · [Transfer.AttachedForms](AttachedForms.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 5 | [Transfer/SymmetricPowerStatements](SymmetricPowerStatements.lean) → [SemistableDeformations/PurityStatements](../../PadicHodgeTheory/SemistableDeformations/PurityStatements.lean) |
 | Assembly | 2 | [Transfer/GenericityOfLifts](GenericityOfLifts.lean) → [Reciprocity/SemistableDegreeShifting](../../Assembly/Reciprocity/SemistableDegreeShifting.lean) |
 | ClassFieldTheory | 2 | [Transfer/AttachedWeights](AttachedWeights.lean) → [AlgebraicCharacters/Statements](../../ClassFieldTheory/AlgebraicCharacters/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

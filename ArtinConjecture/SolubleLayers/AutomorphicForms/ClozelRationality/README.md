@@ -16,17 +16,48 @@ One exit from this directory is [Franke](Franke.lean), imported by [LinearMethod
 
 [ClozelRationality/Franke](Franke.lean) → [Assembly/Part02](../../LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Franke.lean](Franke.lean#L24) at line 24
+## Statement of `coeff_ofRoots`
 
-~~~lean
-theorem parDAll : ParDAll := ParDOf_holds hWD_holds step_holds topOf
-~~~
+In this directory, [ClozelRationality.ClozelForForms](ClozelForForms.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Clozel.lean](Clozel.lean#L107) at line 107
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem twistedConjugateTotallyComplex_holds : ArtinGalois.ZCoh.TwistedConjugateTotallyComplex := fun L _ _ _ _ => twistedRegAlgConjugateExists_holds L
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( Z . \mathsf{ofRoots} \thinspace a ) . \mathsf{coeff} \thinspace j = ( - 1 )^{j} \cdot a . \mathsf{esymm} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_ofRoots
+    (a : Multiset ℂ)
+    (j : ℕ) :
+    (Z.ofRoots a).coeff j = (-1) ^ j * a.esymm j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clozel"]
+    m1["ClozelForForms"]
+    m2["GoodVector"]
+    m3["ReadingScalarProjection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClozelRationality.Clozel](Clozel.lean) · [ClozelRationality.ClozelForForms](ClozelForForms.lean) · [ClozelRationality.GoodVector](GoodVector.lean) · [Germ.ReadingScalarProjection](../../LinearMethod/Multivectors/Germ/ReadingScalarProjection.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 8 | [ClozelRationality/Franke](Franke.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | AllFieldsProofs | 1 | [ClozelRationality/Clozel](Clozel.lean) → [ClozelConjugation/InfinitesimalCharacterUniqueness](../../../AllFieldsProofs/AutomorphicForms/ClozelConjugation/InfinitesimalCharacterUniqueness.lean) |
 | LocalComponents | 1 | [ClozelRationality/Clozel](Clozel.lean) → [LocalComponents/Rationality](../LocalComponents/Rationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

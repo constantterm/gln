@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ApproximateIdentity/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `S2`
 
-~~~lean
-theorem main : NormalisedApproximateUnits → KernelUniformApproximation := by
-~~~
+In this directory, [ApproximateIdentity.Iteration](Iteration.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pointwise.lean](Pointwise.lean#L79) at line 79
+- $( \mathsf{hP} : \mathbf{N1} \thinspace \mu \thinspace F )$
 
-~~~lean
-theorem main : InvariantBumpExists → BumpProductPointwiseApproximation := by
-~~~
+- $( u \thinspace v : \mathbf{N2} \thinspace k \thinspace n )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IsNormalisedKernel`, $\mathbf{N2}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{cJ} \thinspace \mu \thinspace A \thinspace i \thinspace F \thinspace ( ( u - v : \mathbf{N2} \thinspace k \thinspace n ) : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace g = \mathsf{cJ} \thinspace \mu \thinspace A \thinspace i \thinspace F \thinspace u \thinspace g - \mathsf{cJ} \thinspace \mu \thinspace A \thinspace i \thinspace F \thinspace v \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem S2
+    (hP : IsNormalisedKernel μ F)
+    (u v : AdelicBoundedContinuous k n)
+    (g : G k n) :
+    cJ μ A i F ((u - v : AdelicBoundedContinuous k n) : G k n → ℂ) g = cJ μ A i F u g - cJ μ A i F v g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisedKernel"]
+    m1["Iteration"]
+    m2["ProductKernels"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ApproximateIdentity.NormalisedKernel](NormalisedKernel.lean) · [ApproximateIdentity.Iteration](Iteration.lean) · [ApproximateIdentity.ProductKernels](ProductKernels.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [ApproximateIdentity/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

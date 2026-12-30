@@ -16,17 +16,54 @@ One exit from this directory is [CentralDiagonal](CentralDiagonal.lean), importe
 
 [Twists/CentralDiagonal](CentralDiagonal.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralDiagonal.lean](CentralDiagonal.lean#L21) at line 21
+## Statement of `det_uni`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [Twists.TwistedForm](TwistedForm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabelledTwist.lean](LabelledTwist.lean#L12) at line 12
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : WhittakerRays.St_o0 → LocalCharactersFromHeckeCharacters → TwistIsCuspForm → HeckeCharacterAlmostUnramified → ExistsTwistedOrder := by
-~~~
+- $( x : \mathsf{Blk} \thinspace n \thinspace i \to A )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathbf{N1} . \mathsf{det} \thinspace ( \mathsf{uni} \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_uni
+    {i : ℕ}
+    (x : Blk n i → A) :
+    Matrix.GeneralLinearGroup.det (uni x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesConvergence"]
+    m1["TwistedForm"]
+    m2["LocalCharactersTwists"]
+    m3["TranslateSpanFunctional"]
+    m4["Cuspidality"]
+    m5["TwistCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigenvectorFromZeros.SeriesConvergence](../../../EigenvectorFromZeros/SeriesConvergence.lean) · [Twists.TwistedForm](TwistedForm.lean) · [IwahoriForms.LocalCharactersTwists](../../../IwahoriForms/LocalCharactersTwists.lean) · [IwahoriForms.TranslateSpanFunctional](../../../IwahoriForms/TranslateSpanFunctional.lean) · [CuspidalSubspaces.Cuspidality](../../ArchimedeanConverse/CuspidalSubspaces/Cuspidality.lean) · [LevelFunctionalEquation.TwistCoefficients](../../LevelFunctionalEquation/TwistCoefficients.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [Twists/TwistedForm](TwistedForm.lean) → [CuspidalSubspaces/Cuspidality](../../ArchimedeanConverse/CuspidalSubspaces/Cuspidality.lean) |
 | LevelFunctionalEquation | 1 | [Twists/TwistedForm](TwistedForm.lean) → [LevelFunctionalEquation/TwistCoefficients](../../LevelFunctionalEquation/TwistCoefficients.lean) |
 | LocalLevelBound | 1 | [Twists/CentralIdele](CentralIdele.lean) → [LocalLevelBound/Injectivity](../../LocalLevelBound/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

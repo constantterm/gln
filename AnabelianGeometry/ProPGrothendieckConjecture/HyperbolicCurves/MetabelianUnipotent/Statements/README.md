@@ -16,17 +16,54 @@ One exit from this directory is [InvariantSurjection](InvariantSurjection.lean),
 
 [Statements/InvariantSurjection](InvariantSurjection.lean) → [Propositions/IsolatedRows](../Propositions/IsolatedRows.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantSurjection.lean](InvariantSurjection.lean#L6) at line 6
+## Statement of `comap_not_mem_polesOfSet_iff`
 
-~~~lean
-def SurjectionGeometricOnHomology : Prop := ForAllMapsToUnipotentCompletion fun _ i _ _ g _ => i → g
-~~~
+In a related module on the import path, [OpenCurves.PoleExample](../OpenCurves/PoleExample.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialFunctions.lean](PolynomialFunctions.lean#L8) at line 8
+- $( m : S \subseteq M )$
 
-~~~lean
-def MetabelianPolynomialFunctions : Subalgebra k (Q → k) := Algebra.adjoin k {f | Continuous f ∧ (∃ c, ∀ l : List Q, l.length = c → l.foldr (fun x g y => g (x * y) - g y) f = 0) ∧ ∀ u ∈ ⁅commutator Q, c…
-~~~
+- $( v : \mathbf{N1} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`.
+
+The conclusion is
+
+$$
+V . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace M \thinspace X . \Omega ) \notin \mathsf{polesOfSet} \thinspace M \thinspace S \leftrightarrow \forall z \in S , z \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comap_not_mem_polesOfSet_iff
+    (m : S ⊆ M)
+    (v : IsPlaceTrivialOnConstants (Qb p) V) :
+    V.comap (algebraMap M X.Ω) ∉ polesOfSet M S ↔ ∀ z ∈ S, z ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCurves"]
+    m1["PoleExample"]
+    m2["PolynomialFunctions"]
+    m3["CohomologyCoordinates"]
+    m4["UnipotentGroupLaw"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[Statements.OpenCurves](OpenCurves.lean) · [OpenCurves.PoleExample](../OpenCurves/PoleExample.lean) · [Statements.PolynomialFunctions](PolynomialFunctions.lean) · [Propositions.CohomologyCoordinates](../Propositions/CohomologyCoordinates.lean) · [CurveMaps.UnipotentGroupLaw](../CurveMaps/UnipotentGroupLaw.lean) · [TripodMaps.Main](../../TripodMaps/Main.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesBijective | 2 | [Statements/CompleteCurvesBijective](CompleteCurvesBijective.lean) → [CompleteCurvesBijective/Main](../CompleteCurvesBijective/Main.lean) |
 | CompleteCurvesSurjective | 1 | [Statements/CompleteCurvesSurjective](CompleteCurvesSurjective.lean) → [CompleteCurvesSurjective/InvariantCovering](../CompleteCurvesSurjective/InvariantCovering.lean) |
 | CurveMaps | 1 | [Statements/PolynomialFunctions](PolynomialFunctions.lean) → [CurveMaps/WeightZeroPreserved](../CurveMaps/WeightZeroPreserved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

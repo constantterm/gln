@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/SimpleT
 
 [DivisionAlgebraPoisson/Main](Main.lean) → [SimpleTraceFormula/JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `b01`
 
-~~~lean
-theorem adelicModulusPoissonSummation_holds : AdelicModulusPoissonSummation :=
-~~~
+In this directory, [DivisionAlgebraPoisson.TestFunctions](TestFunctions.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorIdentity.lean](OperatorIdentity.lean#L18) at line 18
+$$
+( W : \mathsf{Set} \thinspace ( \iota \to \mathsf{FiniteAdeles}_{4} \thinspace E ) )
+$$
 
-~~~lean
-theorem fourierOperatorIdentity_of_poissonSummation (poi : AdelicModulusPoissonSummation) (so : AdelicGroupProperties) (sf : DivisionIdeleGroupProperties) (dv : DivisionAlgebraUnitsProperties) : Fourier…
-~~~
+$$
+( y : \iota \to \mathsf{FiniteAdeles}_{4} \thinspace E )
+$$
+
+The conclusion is
+
+$$
+( \mathsf{bW} \thinspace S \thinspace W \thinspace y = 1 \land \mathsf{zF} \thinspace S \thinspace y \in W ) \lor ( \mathsf{bW} \thinspace S \thinspace W \thinspace y = 0 \land \mathsf{zF} \thinspace S \thinspace y \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b01
+    (W : Set (ι → FiniteAdeles₄ E))
+    (y : ι → FiniteAdeles₄ E) :
+    (bW S W y = 1 ∧ zF S y ∈ W) ∨ (bW S W y = 0 ∧ zF S y ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSums"]
+    m1["TestFunctions"]
+    m2["IndicatorFunctions"]
+    m3["Basic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DivisionAlgebraPoisson.LatticeSums](LatticeSums.lean) · [DivisionAlgebraPoisson.TestFunctions](TestFunctions.lean) · [DivisionAlgebraPoisson.IndicatorFunctions](IndicatorFunctions.lean) · [GeneralLinearGroup.Basic](../../Adeles/GeneralLinearGroup/Basic.lean) · [DivisionAlgebraPoisson.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [DivisionAlgebraPoisson/Main](Main.lean) → [SimpleTraceFormula/JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

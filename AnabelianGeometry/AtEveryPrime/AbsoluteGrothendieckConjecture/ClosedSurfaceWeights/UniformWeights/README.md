@@ -16,17 +16,46 @@ One exit from this directory is [OpenStabiliser](OpenStabiliser.lean), imported 
 
 [UniformWeights/OpenStabiliser](OpenStabiliser.lean) → [StableClasses/Finiteness](../../ClosedSurfaceGroups/StableClasses/Finiteness.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenStabiliser.lean](OpenStabiliser.lean#L10) at line 10
+## Statement of `u0_wt_main_atEveryPrime`
 
-~~~lean
-theorem boundedOrbitOpenStabiliser_holds_atEveryPrime : boundedOrbitOpenStabiliserAtEveryPrime p := by
-~~~
+In this directory, [UniformWeights.Part01](Part01.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [FormMultiplier.lean](FormMultiplier.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `existsUniqueWeightOnOpenAtEveryPrime`.
 
-~~~lean
-theorem u0_h2_h2g_atEveryPrime : openSubgroupFormScaledByCyclotomicAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u0_wt_main_atEveryPrime :
+    existsUniqueWeightOnOpenAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.UniformWeights.Part01"]
+    m2["WeightsWellDefined"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.UniformWeights.Part01"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniformWeights.Statements](Statements.lean) · [UniformWeights.Part01](Part01.lean) · [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [UniformWeights.Part01](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/UniformWeights/Part01.lean) · [ClosedSurfaceWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [UniformWeights/FormMultiplier](FormMultiplier.lean) → [PeriodMapRank/IsotropicForms](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/IsotropicForms.lean) |
 | DeterminantFactorization | 2 | [UniformWeights/FormMultiplier](FormMultiplier.lean) → [SurfaceGroups/WeightOneClosed](../../DeterminantFactorization/SurfaceGroups/WeightOneClosed.lean) |
 | HomologyCharacter | 1 | [UniformWeights/FormMultiplier](FormMultiplier.lean) → [AbelRelation/Isotropy](../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Isotropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

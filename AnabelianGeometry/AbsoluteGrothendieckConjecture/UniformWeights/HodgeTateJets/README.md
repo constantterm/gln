@@ -16,17 +16,61 @@ One exit from this directory is [MetabelianJets](MetabelianJets.lean), imported 
 
 [HodgeTateJets/MetabelianJets](MetabelianJets.lean) → [Converse/SectionAtPoint](../../CompleteCurvesLocal/Converse/SectionAtPoint.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MetabelianJets.lean](MetabelianJets.lean#L190) at line 190
+## Statement of `exists_eq_map_subtype_of_forall_mem`
 
-~~~lean
-theorem ImpP_cJ_cM : ConditionImplies p (cJ p) (cM p) := by
-~~~
+In this directory, [HodgeTateJets.ClosedSubgroups](ClosedSubgroups.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L61) at line 61
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem augmentationJetsHodgeTate_restrict {H0 H1 : Subgroup (padicInertiaSubgroup p)} {F D : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $( U : \mathsf{Subgroup} \thinspace F )$
+
+- $( l : \mathsf{List} \thinspace F )$
+
+- $( \mathsf{hl} : \forall v \in l , v \in U )$
+
+The conclusion is
+
+$$
+\exists l^{\prime} : \mathsf{List} \thinspace U , l = l^{\prime} . \mathsf{map} \thinspace U . \mathsf{subtype}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_map_subtype_of_forall_mem
+    {F : Type}
+    [Group F]
+    (U : Subgroup F)
+    (l : List F)
+    (hl : ∀ v ∈ l, v ∈ U) :
+    ∃ l' : List U, l = l'.map U.subtype
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ClosedSubgroups"]
+    m2["OpenRetract"]
+    m3["RetractSubgroups"]
+    m4["TensorInductionCapping"]
+    m5["EigenfunctionTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTateJets.Main](Main.lean) · [HodgeTateJets.ClosedSubgroups](ClosedSubgroups.lean) · [OpenSubgroupClasses.OpenRetract](../../ProPTrees/OpenSubgroupClasses/OpenRetract.lean) · [VertexGroupAction.RetractSubgroups](../../ProPTrees/VertexGroupAction/RetractSubgroups.lean) · [UniformWeights.TensorInductionCapping](../TensorInductionCapping.lean) · [TwistedJets.EigenfunctionTransport](../TwistedJets/EigenfunctionTransport.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorInductionCapping.lean | 2 | [HodgeTateJets/ClosedSubgroups](ClosedSubgroups.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
 | TwistedJets | 2 | [HodgeTateJets/ClosedSubgroups](ClosedSubgroups.lean) → [TwistedJets/EigenfunctionTransport](../TwistedJets/EigenfunctionTransport.lean) |
 | ClosedSurfaceGroups | 1 | [HodgeTateJets/MetabelianJets](MetabelianJets.lean) → [CycleJets/OpenSubgroups](../../ClosedSurfaceGroups/CycleJets/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [InductionStep](InductionStep.lean), imported by
 
 [FrameDescent/InductionStep](InductionStep.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionStep.lean](InductionStep.lean#L94) at line 94
+## Statement of `frameDescent_of_descentModP`
 
-~~~lean
-theorem frameDescent_of_descentModP (p : ℕ) [Fact p.Prime] (hK : WittFrameKeyStatement p) (hD : DescentModP) (h2 : AutomorphismMovesOffFiniteSet) : FrameDescent p := by
-~~~
+In this directory, [FrameDescent.InductionStep](InductionStep.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseCase.lean](BaseCase.lean#L57) at line 57
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_isWittFrame_lowCoeffs_one (hK : WittFrameKeyStatement p) (hD : DescentModP) {E : Type} [Field E] [IsAlgClosed E] {K : Type}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hK} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hD} : \mathsf{DescentModP} )$
+
+- $( \mathsf{h2} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `WittFrameKeyStatement`, $\mathbf{N2}$ denotes `AutomorphismMovesOffFiniteSet`.
+
+The conclusion is
+
+$$
+\mathsf{FrameDescent} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frameDescent_of_descentModP
+    (p : ℕ)
+    [Fact p.Prime]
+    (hK : WittFrameKeyStatement p)
+    (hD : DescentModP)
+    (h2 : AutomorphismMovesOffFiniteSet) :
+    FrameDescent p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseCase"]
+    m1["InductionStep"]
+    m2["WittFrames.Main"]
+    m3["LeafFromCurves.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrameDescent.BaseCase](BaseCase.lean) · [FrameDescent.InductionStep](InductionStep.lean) · [WittFrames.Main](../Main.lean) · [LeafFromCurves.Main](../../LeafFromCurves/Main.lean)
 
 ## Files here
 
@@ -52,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FrameDescent/InductionStep](InductionStep.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

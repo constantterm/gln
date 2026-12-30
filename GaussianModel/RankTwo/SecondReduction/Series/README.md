@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/SecondRe
 
 [Series/Main](Main.lean) → [SecondReduction/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `Shape.exists_part`
 
-~~~lean
-theorem HugePrime.series {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] [GaussianFoundations.Integers.Large L] {Θ : Integers.Theta L} {Q : Square Θ} [Q.Swaps]
-~~~
+In this subtree, [CountableCopies.Derivatives](CountableCopies/Derivatives.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauss/Main.lean](Gauss/Main.lean#L152) at line 152
+- $( D : \mathsf{Shape} \thinspace W )$
 
-~~~lean
-theorem commuting (s : S.Countable) (d : Disjoint P.frame.sites S) {β ϖ}
-~~~
+The conclusion is
+
+$$
+\exists O , \mathsf{IsPart} \thinspace O \land \forall O^{\prime} \ge O , D . \mathsf{In} \thinspace O^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Shape.exists_part
+    (D : Shape W) :
+    ∃ O, IsPart O ∧ ∀ O' ≥ O, D.In O'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Derivatives"]
+    m2["Specialisation"]
+    m3["ExplicitKernels"]
+    m4["Composition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothedDilation.Defs](CountableCopies/SmoothedDilation/Defs.lean) · [CountableCopies.Derivatives](CountableCopies/Derivatives.lean) · [CountableCopies.Specialisation](CountableCopies/Specialisation.lean) · [Gauss.ExplicitKernels](Gauss/ExplicitKernels.lean) · [CountableCopies.Composition](CountableCopies/Composition.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 5 | [Gauss/Main](Gauss/Main.lean) → [Fibres/FieldTower](../../../SteinbergForms/Crossing/Fibres/FieldTower.lean) |
 | Jensen | 4 | [CountableCopies/DilatedJets](CountableCopies/DilatedJets.lean) → [LargePrime/JetDilates](../Jensen/LargePrime/JetDilates.lean) |
 | Eigenvalues | 2 | [Layers/Reading](Layers/Reading.lean) → [Eigenvalues/HeightsLiouville](../Eigenvalues/HeightsLiouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

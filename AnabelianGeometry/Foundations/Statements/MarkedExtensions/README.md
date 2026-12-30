@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [Statements/Mar
 
 [MarkedExtensions/Basic](Basic.lean) → [MarkedLines/PlaceReduction](../MarkedLines/PlaceReduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L14) at line 14
+## Statement of `solutionsDifferByFrobenius_of_noModel`
 
-~~~lean
-structure MarkedExtension (K : Type) [Field K] (n : ℕ) where
-~~~
+In a related module on the import path, [FrobeniusUniqueness.TowerIsomorphism](../../FundamentalGroups/FrobeniusUniqueness/TowerIsomorphism.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantCurve.lean](ConstantCurve.lean#L12) at line 12
+- $( h : \mathbf{N1} )$
 
-~~~lean
-def HCi : Prop := ForallPlaceSetting fun p l _ _ K _ _ u F Q => ∀ (n : ℕ) (X : MarkedExtension K n) (a : Fin n → Option (HE.Cl K)) (al : MarkedLineGaloisGroup l a ≃ₜ* X.π.ker), H1 p l X F Q → IsLineMode…
-~~~
+Here $\mathbf{N1}$ denotes `UniquenessOfSolutionsNoModel`, $\mathbf{N2}$ denotes `SolutionsDifferByFrobenius`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem solutionsDifferByFrobenius_of_noModel
+    (h : UniquenessOfSolutionsNoModel) :
+    SolutionsDifferByFrobenius
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerIsomorphism"]
+    m1["Basic"]
+    m2["UnramifiedSection"]
+    m3["Statement"]
+    m4["SecondGradedPiece"]
+    m5["PlaceReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusUniqueness.TowerIsomorphism](../../FundamentalGroups/FrobeniusUniqueness/TowerIsomorphism.lean) · [MarkedExtensions.Basic](Basic.lean) · [FrobeniusCocycles.UnramifiedSection](../../FundamentalGroups/FrobeniusCocycles/UnramifiedSection.lean) · [GenusZero.Statement](../../FundamentalGroups/GenusZero/Statement.lean) · [MarkedExtensions.SecondGradedPiece](SecondGradedPiece.lean) · [MarkedLines.PlaceReduction](../MarkedLines/PlaceReduction.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [MarkedExtensions/ConstantCurve](ConstantCurve.lean) → [TowerActions/ArbitraryRamificationStatements](../../FundamentalGroups/TowerActions/ArbitraryRamificationStatements.lean) |
 | MarkedLines | 1 | [MarkedExtensions/Basic](Basic.lean) → [MarkedLines/PlaceReduction](../MarkedLines/PlaceReduction.lean) |
 | ProLTower | 1 | [MarkedExtensions/Basic](Basic.lean) → [ProLTower/GenusAtLeastTwo](../ProLTower/GenusAtLeastTwo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

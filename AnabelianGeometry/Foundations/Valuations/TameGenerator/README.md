@@ -16,17 +16,55 @@ One exit from this directory is [FromConjugacy](FromConjugacy.lean), imported by
 
 [TameGenerator/FromConjugacy](FromConjugacy.lean) → [TameInertia/Main](../TameInertia/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromConjugacy.lean](FromConjugacy.lean#L16) at line 16
+## Statement of `exists_valuation_algebraMap_lt_one_of_ne_top`
 
-~~~lean
-theorem kummer_inertiaMovesUniformizerRoots_of_conjugate_of_parameter {p : ℕ} {ka E A : Type} [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [TameGenerator.NontrivialOnBase](NontrivialOnBase.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaStatements.lean](InertiaStatements.lean#L8) at line 8
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace E \thinspace A ]$
 
-~~~lean
-abbrev ConstantsAdjoinFinset (s : Finset A) : IntermediateField E A :=
-~~~
+- $( W : \mathbf{N1} \thinspace A )$
+
+- $( \mathsf{hW} : W \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists e : E , W . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace E \thinspace A \thinspace e ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_algebraMap_lt_one_of_ne_top
+    [Algebra.IsAlgebraic E A]
+    (W : ValuationSubring A)
+    (hW : W ≠ ⊤) :
+    ∃ e : E, W.valuation (algebraMap E A e) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaStatements"]
+    m1["NontrivialOnBase"]
+    m2["NormalisedUniformizer"]
+    m3["Statements"]
+    m4["KummerElement<br/>AndParameter"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TameGenerator.InertiaStatements](InertiaStatements.lean) · [TameGenerator.NontrivialOnBase](NontrivialOnBase.lean) · [TameGenerator.NormalisedUniformizer](NormalisedUniformizer.lean) · [ConjugacyOfPlaces.Statements](../ConjugacyOfPlaces/Statements.lean) · [TameGenerator.KummerElementAndParameter](KummerElementAndParameter.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [TameGenerator/Main](Main.lean) → [FunctionFieldGaloisGroup/FromCharacters](../../FieldTheory/FunctionFieldGaloisGroup/FromCharacters.lean) |
 | InertiaElements | 1 | [TameGenerator/ConstantResidues](ConstantResidues.lean) → [InertiaElements/CentraliserStatements](../InertiaElements/CentraliserStatements.lean) |
 | KummerAutomorphism | 1 | [TameGenerator/InertiaStatements](InertiaStatements.lean) → [KummerAutomorphism/Main](../KummerAutomorphism/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

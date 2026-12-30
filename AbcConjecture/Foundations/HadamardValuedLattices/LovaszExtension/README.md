@@ -16,17 +16,53 @@ One exit from this directory is [Product](Product.lean), imported by [Foundation
 
 [LovaszExtension/Product](Product.lean) → [HadamardValuedLattices/FiltrationSum](../FiltrationSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L89) at line 89
+## Statement of `exists_above`
 
-~~~lean
-theorem lawProduct_add_le_sum (z : Fil L) {x y : Fil L} (hx : (range x.step).Finite) (hy : (range y.step).Finite) :
-~~~
+In this directory, [LovaszExtension.TwoChainLaw](TwoChainLaw.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonotoneJointLaws.lean](MonotoneJointLaws.lean#L86) at line 86
+- $\lbrace c : \mathbb{R} \rbrace$
 
-~~~lean
-theorem ind_iSup (x : Fil L) {U : Set ℝ} (hU : IsUpperSet U) :
-~~~
+- $\lbrace p : \mathbb{R} \times \mathbb{R} \rbrace$
+
+- $( h : c \lt p . 1 + p . 2 )$
+
+The conclusion is
+
+$$
+\exists q : \mathsf{Above} \thinspace c , q . \mathsf{pt} \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    {c : ℝ}
+    {p : ℝ × ℝ}
+    (h : c < p.1 + p.2) :
+    ∃ q : Above c, q.pt ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointLaws"]
+    m1["TwoChainLaw"]
+    m2["MonotoneJointLaws"]
+    m3["Product"]
+    m4["LayerCake"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Filtrations.JointLaws](../../Preliminaries/Filtrations/JointLaws.lean) · [LovaszExtension.TwoChainLaw](TwoChainLaw.lean) · [LovaszExtension.MonotoneJointLaws](MonotoneJointLaws.lean) · [LovaszExtension.Product](Product.lean) · [Filtrations.LayerCake](../../Preliminaries/Filtrations/LayerCake.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiltrationSum.lean | 1 | [LovaszExtension/Product](Product.lean) → [HadamardValuedLattices/FiltrationSum](../FiltrationSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

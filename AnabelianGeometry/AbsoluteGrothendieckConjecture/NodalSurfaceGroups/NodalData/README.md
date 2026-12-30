@@ -16,17 +16,63 @@ One exit from this directory is [Stabilisers](Stabilisers.lean), imported by [Ab
 
 [NodalData/Stabilisers](Stabilisers.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stabilisers.lean](Stabilisers.lean#L8) at line 8
+## Statement of `as_cyc_D`
 
-~~~lean
-theorem as_stab (hRig : Rig_Cut p) (hF : TreeFunctorialityCommonUnit p) (hLk : Link_Cut p) : Stab_Cut p := by
-~~~
+In this directory, [NodalData.VertexCurve](VertexCurve.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CircleWithSection.lean](CircleWithSection.lean#L7) at line 7
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta )$
 
-~~~lean
-theorem nodalTheoremCircleSection_of_closed (hS : CircleSectionCyclotomicAction p) (hN : NodalTheoremClosed p) : NodalTheoremCircleSection p := by
-~~~
+- $( \mathsf{hG} : G . \mathsf{Good} \thinspace p \thinspace ( \mathsf{nl} \thinspace \pi . \mathsf{ker} ) \thinspace g )$
+
+- $\lbrace v : \mathsf{Fin} \thinspace ( G . r + 1 ) \rbrace$
+
+- $( b : \mathsf{FlagAtVertex} \thinspace G \thinspace v )$
+
+- $( d : G . D \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `IsCyclotomicSurfaceExtension`.
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( \mathsf{yAt} \thinspace G \thinspace v \thinspace b ) \leftrightarrow ( d : \pi . \mathsf{ker} ) \in \mathsf{Cyc} \thinspace ( G . y \thinspace b . 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_cyc_D
+    (hH : IsCyclotomicSurfaceExtension p π α β)
+    (hG : G.Good p (nl π.ker) g)
+    {v : Fin (G.r + 1)}
+    (b : FlagAtVertex G v)
+    (d : G.D v) :
+    d ∈ Cyc (yAt G v b) ↔ (d : π.ker) ∈ Cyc (G.y b.1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProcyclic<br/>Subgroups"]
+    m1["NodalData.VertexCurve"]
+    m2["InducedIsomorphisms.<br/>VertexCurve"]
+    m3["UnitScaling"]
+    m4["VertexIsomorphisms"]
+    m5["VertexCurves"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalSurfaceGroups.MaximalProcyclicSubgroups](../MaximalProcyclicSubgroups.lean) · [NodalData.VertexCurve](VertexCurve.lean) · [InducedIsomorphisms.VertexCurve](../../NodalCurves/InducedIsomorphisms/VertexCurve.lean) · [NodalData.UnitScaling](UnitScaling.lean) · [NodalData.VertexIsomorphisms](VertexIsomorphisms.lean) · [Functoriality.VertexCurves](../Functoriality/VertexCurves.lean)
 
 ## Files here
 
@@ -74,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GluingAndThickness.lean | 5 | [NodalData/Fullness](Fullness.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) |
 | AtEveryPrime | 3 | [NodalData/Stabilisers](Stabilisers.lean) → [NodalData/Stabilisers](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/NodalData/Stabilisers.lean) |
 | GaloisAction | 2 | [NodalData/LocalIsomorphisms](LocalIsomorphisms.lean) → [GaloisAction/FlagGroups](../GaloisAction/FlagGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

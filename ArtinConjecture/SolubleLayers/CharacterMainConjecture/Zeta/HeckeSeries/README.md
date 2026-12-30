@@ -16,17 +16,50 @@ One exit from this directory is [StrongApproximation](StrongApproximation.lean),
 
 [HeckeSeries/StrongApproximation](StrongApproximation.lean) → [Zeta/ArtinReciprocityProof](../ArtinReciprocityProof.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StrongApproximation.lean](StrongApproximation.lean#L141) at line 141
+## Statement of `ord_eq_zero`
 
-~~~lean
-theorem exists_pow : ∃ (h : ℕ) (x : Kˣ), h ≠ 0 ∧ dv x = Finsupp.single v (h : ℤ) ∧
-~~~
+In this directory, [HeckeSeries.StrongApproximation](StrongApproximation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L102) at line 102
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem sum_eq [Finite A] {Cn : Set (Pl K)} (hT : T.Finite) (hC : Cn ⊆ T) {k : ℕ} (hk : 3 ≤ k) {P : K → ℂ}
-~~~
+- $( h : x \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{ord} \thinspace v \thinspace x = 0 \leftrightarrow v . \mathsf{valuation} \thinspace K \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_eq_zero
+    {x : K}
+    (h : x ≠ 0) :
+    ord v x = 0 ↔ v.valuation K x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctions"]
+    m1["StrongApproximation"]
+    m2["Gauss"]
+    m3["ArtinReciprocityProof"]
+    m4["Dense"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Zeta.TestFunctions](../TestFunctions.lean) · [HeckeSeries.StrongApproximation](StrongApproximation.lean) · [HeckeSeries.Gauss](Gauss.lean) · [Zeta.ArtinReciprocityProof](../ArtinReciprocityProof.lean) · [ClassNumber.Dense](../ClassNumber/Dense.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassNumber | 3 | [HeckeSeries/Gauss](Gauss.lean) → [ClassNumber/Different](../ClassNumber/Different.lean) |
 | MixedLevelCochains | 2 | [HeckeSeries/Gauss](Gauss.lean) → [MixedLevelCochains/Congruences](../MixedLevelCochains/Congruences.lean) |
 | ArtinReciprocityProof.lean | 1 | [HeckeSeries/StrongApproximation](StrongApproximation.lean) → [Zeta/ArtinReciprocityProof](../ArtinReciprocityProof.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

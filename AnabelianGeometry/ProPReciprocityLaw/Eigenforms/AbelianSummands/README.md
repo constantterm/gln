@@ -16,17 +16,45 @@ One exit from this directory is [Inflation](Inflation.lean), imported by [Recipr
 
 [AbelianSummands/Inflation](Inflation.lean) → [Summands/BigMembersAreNotNodal](../../ReciprocityAtEveryPrime/Summands/BigMembersAreNotNodal.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Inflation.lean](Inflation.lean#L89) at line 89
+## Statement of `ad_apply`
 
-~~~lean
-theorem hasHodgeTateWeight_inflation (h : HasWeight ρ w) : HasHodgeTateWeight ι R w := by
-~~~
+In this directory, [AbelianSummands.LieAutomorphisms](LieAutomorphisms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BigMembersNotNodal.lean](BigMembersNotNodal.lean#L14) at line 14
+- $( A \thinspace X : \mathsf{Mat} \thinspace r \thinspace k )$
 
-~~~lean
-theorem bigMembersAreNotNodal_of_periodBound {p : ℕ} [Fact p.Prime] (tate : ∀ (p : ℕ) [Fact p.Prime], AnabelianReciprocityLaw.DeRham.AxSenTate p)
-~~~
+The conclusion is
+
+$$
+\mathsf{ad} \thinspace A \thinspace X = A \cdot X - X \cdot A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ad_apply
+    (A X : Mat r k) :
+    ad A X = A * X - X * A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LieAutomorphisms"]
+    m2["Linear"]
+    m3["LinkedPartsAre<br/>TwistsUpToDuality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Count.Defs](../../Count/Defs.lean) · [AbelianSummands.LieAutomorphisms](LieAutomorphisms.lean) · [Relations.Linear](../../Count/Relations/Linear.lean) · [AbelianSummands.LinkedPartsAreTwistsUpToDuality](LinkedPartsAreTwistsUpToDuality.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityAtEveryPrime | 6 | [AbelianSummands/Inflation](Inflation.lean) → [Summands/BigMembersAreNotNodal](../../ReciprocityAtEveryPrime/Summands/BigMembersAreNotNodal.lean) |
 | ProPReciprocityTheorem.lean | 1 | [AbelianSummands/BigMembersNotNodal](BigMembersNotNodal.lean) → [Eigenforms/ProPReciprocityTheorem](../ProPReciprocityTheorem.lean) |
 | Weights | 1 | [AbelianSummands/Layers](Layers.lean) → [Weights/Duality](../Weights/Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

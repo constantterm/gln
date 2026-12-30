@@ -16,17 +16,49 @@ One exit from this directory is [WeilDelignePurity](WeilDelignePurity.lean), imp
 
 [Basics/WeilDelignePurity](WeilDelignePurity.lean) → [LocalGlobalCompatibility/FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilDelignePurity.lean](WeilDelignePurity.lean#L785) at line 785
+## Statement of `trW`
 
-~~~lean
-theorem weilDeligneFacts_of_weilGroupTheorems : WeilGroupTheorems → T.WeilDeligneFacts := fun _ => weilDeligneFacts_holds
-~~~
+In this directory, [Basics.WeilDelignePurity](WeilDelignePurity.lean#L330) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusEigenvalues.lean](FrobeniusEigenvalues.lean#L123) at line 123
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem frOps : T.FrOps := fun n l _ k ι R t fd hR hf => by
-~~~
+The conclusion is
+
+$$
+g \in y . W \leftrightarrow s^{-1} \cdot g \cdot s \in x . W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma trW
+    {g} :
+    g ∈ y.W ↔ s⁻¹ * g * s ∈ x.W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusEigenvalues"]
+    m1["WeilDelignePurity"]
+    m2["HypothesisBundles"]
+    m3["LFactorSpecial"]
+    m4["SatakeClasses"]
+    m5["FormParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basics.FrobeniusEigenvalues](FrobeniusEigenvalues.lean) · [Basics.WeilDelignePurity](WeilDelignePurity.lean) · [Definitions.HypothesisBundles](../../AutomorphicForms/Definitions/HypothesisBundles.lean) · [WeilDeligne.LFactorSpecial](../WeilDeligne/LFactorSpecial.lean) · [Basics.SatakeClasses](SatakeClasses.lean) · [LocalGlobalCompatibility.FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 8 | [Basics/ArchimedeanWeights](ArchimedeanWeights.lean) → [ArchimedeanParameters/ContinuousCharacters](../../../Statements/ArchimedeanParameters/ContinuousCharacters.lean) |
 | PadicGroups | 5 | [Basics/WeilDelignePurity](WeilDelignePurity.lean) → [LocalLanglands/ExactParameters](../../PadicGroups/LocalLanglands/ExactParameters.lean) |
 | ArtinConjecture | 4 | [Basics/BrauerNesbitt](BrauerNesbitt.lean) → [UnbrokenRestriction/Slope](../../../../ArtinConjecture/AllFieldsProofs/PotentialDiagonalizability/UnbrokenRestriction/Slope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

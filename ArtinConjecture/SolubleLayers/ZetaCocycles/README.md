@@ -16,17 +16,49 @@ One exit from this directory is [KroneckerCocycle/PolarisedTorus/Chow/Part04](Kr
 
 [Chow/Part04](KroneckerCocycle/PolarisedTorus/Chow/Part04.lean) → [Algebraisation/Chow](../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [KroneckerCocycle/PolarisedTorus/Chow/Part04.lean](KroneckerCocycle/PolarisedTorus/Chow/Part04.lean#L207) at line 207
+## Statement of `exists_frob`
 
-~~~lean
-theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 < w → ∀ v, ∃ θ ∈ Th Λ E w, θ v ≠ 0)
-~~~
+In this directory, [ZetaCocycles.FormCusp](FormCusp.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAboveP.lean](PlacesAboveP.lean#L194) at line 194
+- $( x : \mathsf{LF} )$
 
-~~~lean
-@[simp] theorem coe_locEquiv (s) : (B.locEquiv g L s : 𝔾 p) = B.dec g s := rfl
-~~~
+The conclusion is
+
+$$
+\exists \Phi : x . W , \mathsf{deg} \thinspace \Phi = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frob
+    (x : LF) :
+    ∃ Φ : x.W, deg Φ = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Form"]
+    m1["FormCusp"]
+    m2["LiftingTheorems"]
+    m3["GaloisFrobeniusEquation"]
+    m4["FormHecke"]
+    m5["Weil"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaCocycles.Form](Form.lean) · [ZetaCocycles.FormCusp](FormCusp.lean) · [RankOne.LiftingTheorems](../../../Functoriality/SmallRank/GaloisRepresentations/RankOne/LiftingTheorems.lean) · [CharacterPeriods.GaloisFrobeniusEquation](../../../Functoriality/SmallRank/PadicHodgeTheory/CharacterPeriods/GaloisFrobeniusEquation.lean) · [ZetaCocycles.FormHecke](FormHecke.lean) · [ZetaCocycles.Weil](Weil.lean)
 
 ## Subdirectories
 
@@ -101,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 88 | [ZetaCocycles/Family](Family.lean) → [CharacterMainConjecture/StatementOrdinary](../CharacterMainConjecture/StatementOrdinary.lean) |
 | GaloisFields | 51 | [ZetaCocycles/FormCusp](FormCusp.lean) → [EulerPolynomials/SatakeParameters](../../GaloisFields/LFunctions/EulerPolynomials/SatakeParameters.lean) |
 | AllFields | 50 | [KroneckerCocycle/FlipExists](KroneckerCocycle/FlipExists.lean) → [KatzMeasure/BaseField](../../AllFields/Complexes/ZetaOperator/KatzMeasure/BaseField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

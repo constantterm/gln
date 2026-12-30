@@ -16,17 +16,50 @@ One exit from this directory is [AdelicMatching](AdelicMatching.lean), imported 
 
 [TwistedMatching/AdelicMatching](AdelicMatching.lean) → [TwistedTraceFormula/Main](../TwistedTraceFormula/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicMatching.lean](AdelicMatching.lean#L66) at line 66
+## Statement of `CyclicTwistData.localMap_mem_integralGL_iff`
 
-~~~lean
-theorem s_glue : St_glue X := fun m CE a C hE hC h => by
-~~~
+In this directory, [TwistedMatching.SplitPlace](SplitPlace.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BumpFunction.lean](BumpFunction.lean#L10) at line 10
+- $( w : \mathsf{Ov} \thinspace K \thinspace v )$
 
-~~~lean
-theorem s_bump (k : Type) [Field k] [NumberField k] : St_bump k := fun m i b ν h =>
-~~~
+- $( x : \mathbf{N1} \thinspace v \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
+
+The conclusion is
+
+$$
+X . \mathsf{lo} \thinspace w \thinspace x \in \mathsf{KO} \thinspace w . 1 \thinspace m \leftrightarrow x \in \mathsf{KO} \thinspace v \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CyclicTwistData.localMap_mem_integralGL_iff
+    (w : Ov K v)
+    (x : AdicGeneralLinear v m) :
+    X.lo w x ∈ KO w.1 m ↔ x ∈ KO v m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleComponents"]
+    m1["SplitPlace"]
+    m2["LocalData"]
+    m3["SplitPlaceTypes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwistedNorms.AdeleComponents](../TwistedNorms/AdeleComponents.lean) · [TwistedMatching.SplitPlace](SplitPlace.lean) · [TwistedMatching.LocalData](LocalData.lean) · [TwistedTraceFormula.SplitPlaceTypes](../TwistedTraceFormula/SplitPlaceTypes.lean)
 
 ## Files here
 
@@ -74,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TwistedTraceFormula | 8 | [TwistedMatching/AdelicMatching](AdelicMatching.lean) → [TwistedTraceFormula/Main](../TwistedTraceFormula/Main.lean) |
 | TwistedNorms | 1 | [TwistedMatching/FundamentalLemmaAlgebra](FundamentalLemmaAlgebra.lean) → [TwistedNorms/HilbertNinetyAdeles](../TwistedNorms/HilbertNinetyAdeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

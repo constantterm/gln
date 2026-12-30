@@ -16,17 +16,52 @@ One exit from this directory is [JetSlopes](JetSlopes.lean), imported by [Fontai
 
 [Quadratic/JetSlopes](JetSlopes.lean) → [Cover/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetSlopes.lean](JetSlopes.lean#L135) at line 135
+## Statement of `Controls.exists_gt`
 
-~~~lean
-theorem HasHeights.hasSlopes (h : HasHeights G V Q) (bounded : HasBoundedSlopes G V) : HasSlopes G V Q := fun R => by
-~~~
+In this directory, [Quadratic.Lipschitz](Lipschitz.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights.lean](Heights.lean#L112) at line 112
+- $( h : \mathsf{Controls} \thinspace G \thinspace V \thinspace R \thinspace C )$
 
-~~~lean
-theorem exists_form : ∃ Q : Form K, HasHeights G V Q := by
-~~~
+- $( \mathsf{lt} : C \cdot \tau \lt d )$
+
+The conclusion is
+
+$$
+\exists \tau^{\prime} \gt \tau , C \cdot \tau^{\prime} \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Controls.exists_gt
+    (h : Controls G V R C)
+    (lt : C * τ < d) :
+    ∃ τ' > τ, C * τ' < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lipschitz"]
+    m2["BaseDivisors"]
+    m3["ExplicitFormula"]
+    m4["Multiplication"]
+    m5["TwoStepInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Quadratic.Defs](Defs.lean) · [Quadratic.Lipschitz](Lipschitz.lean) · [WeakCurve.BaseDivisors](../WeakCurve/BaseDivisors.lean) · [WeilPairing.ExplicitFormula](../../WeilPairing/ExplicitFormula.lean) · [Quadratic.Multiplication](Multiplication.lean) · [Quadratic.TwoStepInequality](TwoStepInequality.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Quadratic/Heights](Heights.lean) → [Cover/Main](../Main.lean) |
 | DeRham | 1 | [Quadratic/JetSlopes](JetSlopes.lean) → [Sections/StepDivisorHeight](../../DeRham/Sections/StepDivisorHeight.lean) |
 | Local | 1 | [Quadratic/JetSlopes](JetSlopes.lean) → [Conductor/PlacesDeterminePairing](../../Local/Conductor/PlacesDeterminePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

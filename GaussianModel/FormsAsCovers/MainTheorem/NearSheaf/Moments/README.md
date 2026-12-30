@@ -16,17 +16,50 @@ One exit from this directory is [BandIntersections](BandIntersections.lean), imp
 
 [Moments/BandIntersections](BandIntersections.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BandIntersections.lean](BandIntersections.lean#L139) at line 139
+## Statement of `exists_central`
 
-~~~lean
-theorem exists_window (long : r < L) : ∃ (s : Finset (Place (Fld n))) (j : Place (Fld n) → ℕ),
-~~~
+In this directory, [Moments.FarClasses](FarClasses.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarClasses.lean](FarClasses.lean#L77) at line 77
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem eventually_far {k} (fam : IsFamily pr) (rank : 2 ≤ frank n) (all : IsFamily (Exact.moved k pr)) (tame : IsTame N φ) :
-~~~
+- $( \mathsf{ne} : \varphi \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x , \varphi \thinspace x \ne 0 \land \mathsf{detPos} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_central
+    {g}
+    (ne : φ g ≠ 0) :
+    ∃ x, φ x ≠ 0 ∧ detPos x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondMoment"]
+    m1["FarClasses"]
+    m2["InvariantMeasure"]
+    m3["NarrowWideBands"]
+    m4["Support"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Moments.SecondMoment](SecondMoment.lean) · [Moments.FarClasses](FarClasses.lean) · [CuspForms.InvariantMeasure](../../../../AllRanks/CuspForms/InvariantMeasure.lean) · [FarTests.NarrowWideBands](../../Fibres/FarTests/NarrowWideBands.lean) · [FirstMoment.Support](../FirstMoment/Support.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactTests | 1 | [Moments/BandIntersections](BandIntersections.lean) → [ExactTests/TotalSpace](../../ExactTests/TotalSpace.lean) |
 | FarBound | 1 | [Moments/BandIntersections](BandIntersections.lean) → [Boxes/GlobalUnit](../../FarBound/Local/Subquotient/Boxes/GlobalUnit.lean) |
 | PiecesTheorem | 1 | [Moments/BandIntersections](BandIntersections.lean) → [Rays/BandOfSlope](../../PiecesTheorem/Comparison/Rays/BandOfSlope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

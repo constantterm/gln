@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [HomologicalAlgeb
 
 [ArithmeticGroupCohomology/Defs](Defs.lean) → [DegreeShifting/HeckeActionStatements](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1183) at line 1183
+## Statement of `conj_triv`
 
-~~~lean
-theorem shapiroLemma_holds : ShapiroLemma₃ := by
-~~~
+In this directory, [ArithmeticGroupCohomology.PairMorphismsTransfer](PairMorphismsTransfer.lean#L305) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocyclesAsFunctions.lean](CocyclesAsFunctions.lean#L995) at line 995
+- $( g : N )$
 
-~~~lean
-theorem map_ext {φ : A ⟶ B} (hs : ∀ b, φ.hom (E b) = b) (n : ℕ) (c : groupCohomology B n) :
-~~~
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall ( M : \mathsf{Rep} \thinspace T \thinspace \Gamma ) \thinspace x , \mathsf{conjRho} \thinspace N \thinspace M \thinspace b \thinspace g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_triv
+    (g : N)
+    (b : ℕ) :
+    ∀ (M : Rep T Γ) x, conjRho N M b g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocyclesAsFunctions"]
+    m1["PairMorphismsTransfer"]
+    m2["Defs"]
+    m3["RestrictionLemmas"]
+    m4["DimensionShifting"]
+    m5["MultiAdditiveCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticGroupCohomology.CocyclesAsFunctions](CocyclesAsFunctions.lean) · [ArithmeticGroupCohomology.PairMorphismsTransfer](PairMorphismsTransfer.lean) · [ArithmeticGroupCohomology.Defs](Defs.lean) · [ArithmeticGroupCohomology.RestrictionLemmas](RestrictionLemmas.lean) · [ArithmeticGroupCohomology.DimensionShifting](DimensionShifting.lean) · [ArithmeticGroupCohomology.MultiAdditiveCocycles](MultiAdditiveCocycles.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 6 | [ArithmeticGroupCohomology/CoboundaryAntisymmetrisation](CoboundaryAntisymmetrisation.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | Algebra | 4 | [ArithmeticGroupCohomology/Defs](Defs.lean) → [FiniteAlgebras/AnnihilatorsIdempotents](../../Algebra/FiniteAlgebras/AnnihilatorsIdempotents.lean) |
 | Assembly | 4 | [ArithmeticGroupCohomology/Defs](Defs.lean) → [VanishingBelowMiddleDegree/DoubleCosetFunctions](../../Assembly/VanishingBelowMiddleDegree/DoubleCosetFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

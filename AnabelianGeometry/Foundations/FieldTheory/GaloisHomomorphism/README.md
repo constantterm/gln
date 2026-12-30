@@ -16,17 +16,53 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AbelianVarie
 
 [GaloisHomomorphism/Lemmas](Lemmas.lean) → [QuotientPigeonhole/AlgebraicIndependence](../../AbelianVarieties/QuotientPigeonhole/AlgebraicIndependence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L28) at line 28
+## Statement of `fg_of_finite`
 
-~~~lean
-theorem trdeg_R {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [CharP F p] (R : Subring F) :
-~~~
+In this directory, [GaloisHomomorphism.OfDatum](OfDatum.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistPrimitiveElement.lean](TwistPrimitiveElement.lean#L25) at line 25
+- $( k : \mathsf{Type} )$
 
-~~~lean
-theorem sepPrim : SeparablePrimitiveElement.SepPrim := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Finite} \thinspace k ]$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace k , \mathsf{Subfield} . \mathsf{closure} \thinspace ( s : \mathsf{Set} \thinspace k ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fg_of_finite
+    (k : Type)
+    [Field k]
+    [Finite k] :
+    ∃ s : Finset k, Subfield.closure (s : Set k) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OfDatum"]
+    m2["Chebotarev.Main"]
+    m3["WeakChebotarev<br/>Discharged.Main"]
+    m4["Datum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisHomomorphism.Statement](Statement.lean) · [GaloisHomomorphism.OfDatum](OfDatum.lean) · [Chebotarev.Main](../../Curves/Chebotarev/Main.lean) · [WeakChebotarevDischarged.Main](../../Assembly/WeakChebotarevDischarged/Main.lean) · [GaloisHomomorphism.Datum](Datum.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 1 | [GaloisHomomorphism/ConstantsAndFixedFields](ConstantsAndFixedFields.lean) → [PointsFromCrossedMaps/FiniteConstantFields](../../FundamentalGroups/PointsFromCrossedMaps/FiniteConstantFields.lean) |
 | GaloisRepresentations | 1 | [GaloisHomomorphism/Statement](Statement.lean) → [ArtinSystems/FrobeniusPowers](../../GaloisRepresentations/ArtinSystems/FrobeniusPowers.lean) |
 | Valuations | 1 | [GaloisHomomorphism/Datum](Datum.lean) → [FrobeniusPlaces/FiniteFieldEndomorphisms](../../Valuations/FrobeniusPlaces/FiniteFieldEndomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

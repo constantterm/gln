@@ -16,11 +16,62 @@ One exit from this directory is [RegularElementsGenericFibre](RegularElementsGen
 
 [CommutativeAlgebra/RegularElementsGenericFibre](RegularElementsGenericFibre.lean) → [GeometricFibreCompactification/QuasiAffineCharts](../../Schemes/GeometricFibreCompactification/QuasiAffineCharts.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularElementsGenericFibre.lean](RegularElementsGenericFibre.lean#L802) at line 802
+## Statement of `mem_clo_of_mem_ideal_map`
 
-~~~lean
-theorem ModularityOverCMFields.generic_fibre_chevalley : UniformisedCompactification.ChevalleyPointsOverGenericPoints := ModularityOverCMFields.GenericFibreIntegrality.chevalleyPointsOverGenericPoints_h…
-~~~
+In this directory, [CommutativeAlgebra.RegularElementsGenericFibre](RegularElementsGenericFibre.lean#L651) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( h : \mathbf{N1} . \mathbf{N2} \thinspace ( \mathsf{algebraMap} \thinspace S \thinspace \mathbb{C} ) \thinspace ( \mathsf{algebraMap} \thinspace S \thinspace B ) \thinspace \mathsf{kC} \thinspace \mathsf{mC} )
+$$
+
+- $( J : \mathsf{Ideal} \thinspace B )$
+
+- $\lbrace x : \mathsf{BC} \rbrace$
+
+- $( \mathsf{hx} : x \in J . \mathsf{map} \thinspace \mathsf{mC} )$
+
+Here $\mathbf{N1}$ denotes `UniformisedCompactification`, $\mathbf{N2}$ denotes `IsRingBaseChange`.
+
+The conclusion is
+
+$$
+x \in \mathsf{clo} \thinspace \mathsf{kC} \thinspace \mathsf{mC} \thinspace J . \mathsf{toAddSubmonoid}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_clo_of_mem_ideal_map
+    (h : UniformisedCompactification.IsRingBaseChange (algebraMap S ℂ) (algebraMap S B) kC mC)
+    (J : Ideal B)
+    {x : BC}
+    (hx : x ∈ J.map mC) :
+    x ∈ clo kC mC J.toAddSubmonoid
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypothesis"]
+    m1["RegularElements<br/>GenericFibre"]
+    m2["Ampleness"]
+    m3["GenericFlatness"]
+    m4["QuasiAffineCharts"]
+    m5["BoundaryCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlowupTowers.Hypothesis](../../EtaleCohomology/BlowupTowers/Hypothesis.lean) · [CommutativeAlgebra.RegularElementsGenericFibre](RegularElementsGenericFibre.lean) · [ComplexUniformisation.Ampleness](../../ModuliSpaces/ComplexUniformisation/Ampleness.lean) · [Flatness.GenericFlatness](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Algebra/Flatness/GenericFlatness.lean) · [GeometricFibreCompactification.QuasiAffineCharts](../../Schemes/GeometricFibreCompactification/QuasiAffineCharts.lean) · [BailyBorel.BoundaryCharacters](../../ModuliSpaces/BailyBorel/BoundaryCharacters.lean)
 
 ## Files here
 
@@ -49,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 1 | [CommutativeAlgebra/RegularElementsGenericFibre](RegularElementsGenericFibre.lean) → [BailyBorel/BoundaryCharacters](../../ModuliSpaces/BailyBorel/BoundaryCharacters.lean) |
 | Reciprocity | 1 | [CommutativeAlgebra/RegularElementsGenericFibre](RegularElementsGenericFibre.lean) → [UnitaryCusps/CuspInstances](../../../../Reciprocity/RegularWeight/AutomorphicForms/UnitaryCusps/CuspInstances.lean) |
 | Schemes | 1 | [CommutativeAlgebra/RegularElementsGenericFibre](RegularElementsGenericFibre.lean) → [GeometricFibreCompactification/QuasiAffineCharts](../../Schemes/GeometricFibreCompactification/QuasiAffineCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

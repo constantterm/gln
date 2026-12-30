@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Solubl
 
 [SolubleDescent/Statement](Statement.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `deg_mul`
 
-~~~lean
-abbrev Datum.sub (D : Datum B) (K1 : Fld) [NumberField K1] (h : D.kF ≤ K1) (h' : K1 ≤ D.K) : Datum B :=
-~~~
+In this directory, [SolubleDescent.UnramifiedCharacterSums](UnramifiedCharacterSums.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCharacterSums.lean](UnramifiedCharacterSums.lean#L216) at line 216
+- $( g \thinspace h : x . W )$
 
-~~~lean
-theorem ex_dual {V : LocalCorrespondence.WD x n} (hN : V.N = 0) : ∃ V' : LocalCorrespondence.WD x n, LocalCorrespondence.WD.IsDual V V' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( g \cdot h ) = \mathsf{deg} \thinspace g + \mathsf{deg} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mul
+    (g h : x.W) :
+    deg (g * h) = deg g + deg h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["UnramifiedCharacterSums"]
+    m2["BlocksAtLimitPrime"]
+    m3["CentralCharacterUnits"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [SolubleDescent.UnramifiedCharacterSums](UnramifiedCharacterSums.lean) · [SolubleDescent.BlocksAtLimitPrime](BlocksAtLimitPrime.lean) · [LocalComponents.CentralCharacterUnits](../../../SolubleLayers/AutomorphicForms/LocalComponents/CentralCharacterUnits.lean) · [Coefficients.Main](../Coefficients/Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [SolubleDescent/BaseCase](BaseCase.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | DescendedForm | 4 | [SolubleDescent/BlocksAtLimitPrime](BlocksAtLimitPrime.lean) → [DescendedForm/Blocks](../DescendedForm/Blocks.lean) |
 | SolubleLayers | 4 | [SolubleDescent/Statement](Statement.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

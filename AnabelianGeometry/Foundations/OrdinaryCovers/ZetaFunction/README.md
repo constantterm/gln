@@ -16,17 +16,46 @@ One exit from this directory is [RootsFromCounts](RootsFromCounts.lean), importe
 
 [ZetaFunction/RootsFromCounts](RootsFromCounts.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsFromCounts.lean](RootsFromCounts.lean#L109) at line 109
+## Statement of `zetaRootsFromDivisorCounts_holds`
 
-~~~lean
-theorem zetaRootsFromDivisorCounts_holds : PadicSections.K.ZetaRootsFromDivisorCounts := by
-~~~
+In this directory, [ZetaFunction.RootsFromCounts](RootsFromCounts.lean#L109) gives the following theorem. Section variables and instances remain in scope.
 
-From [CoefficientLemmas.lean](CoefficientLemmas.lean#L29) at line 29
+Here $\mathbf{N1}$ denotes `ZetaRootsFromDivisorCounts`.
 
-~~~lean
-theorem coeff_two_mul_genus_zeta_numerator {K : Type} [Field K] (Q : K) (hQ : Q ≠ 1) (g : ℕ) (hh : K) (a : ℕ → K)
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . K . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zetaRootsFromDivisorCounts_holds :
+    PadicSections.K.ZetaRootsFromDivisorCounts
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientLemmas"]
+    m1["RootsFromCounts"]
+    m2["ClassGroupPTorsion"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaFunction.CoefficientLemmas](CoefficientLemmas.lean) · [ZetaFunction.RootsFromCounts](RootsFromCounts.lean) · [AbsoluteGrothendieckConjecture.ClassGroupPTorsion](../../../AbsoluteGrothendieckConjecture/ClassGroupPTorsion.lean) · [PicardTorsionFiniteField.Statement](../../Curves/Curves/PicardTorsionFiniteField/Statement.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [ZetaFunction/RootsFromCounts](RootsFromCounts.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

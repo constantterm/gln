@@ -16,11 +16,49 @@ One exit from this directory is [FiniteIndexPreimage](FiniteIndexPreimage.lean),
 
 [CentralSubgroups/FiniteIndexPreimage](FiniteIndexPreimage.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteIndexPreimage.lean](FiniteIndexPreimage.lean#L143) at line 143
+## Statement of `proj_inv_mul`
 
-~~~lean
-theorem map_pow_kill {R S M : Type*} [CommRing R] [CommRing S] [AddCommGroup M] [Module S M]
-~~~
+In a related module on the import path, [Annihilators.LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{GLa} \thinspace L \thinspace m )$
+
+The conclusion is
+
+$$
+p \thinspace ( ( e \thinspace g )^{-1} \cdot g ) = p \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_inv_mul
+    (g : GLa L m) :
+    p ((e g)⁻¹ * g) = p g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndexPreimage"]
+    m1["LevelAnnihilation"]
+    m2["ProductRetract"]
+    m3["LevelChangeMap"]
+    m4["ChainComplexComparison"]
+    m5["ParahoricLifting"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[CentralSubgroups.FiniteIndexPreimage](FiniteIndexPreimage.lean) · [Annihilators.LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) · [CohomologyBounds.ProductRetract](../../HomologicalAlgebra/CohomologyBounds/ProductRetract.lean) · [IntegralDuality.LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) · [FiniteType.ChainComplexComparison](../../HomologicalAlgebra/FiniteType/ChainComplexComparison.lean) · [Reciprocity.ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean)
 
 ## Files here
 
@@ -37,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologicalAlgebra | 2 | [CentralSubgroups/FiniteIndexPreimage](FiniteIndexPreimage.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

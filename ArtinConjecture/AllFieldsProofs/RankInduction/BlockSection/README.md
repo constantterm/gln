@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [BlockSection/Basic](Basic.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L304) at line 304
+## Statement of `out_sh`
 
-~~~lean
-theorem core (U : IsUnobstructed₃ 𝔶 S) (h : b + 2 * D.b ≤ n) (s : 𝔠.Std n b) (h0 : ¬ 𝔠.modp)
-~~~
+In this directory, [BlockSection.Basic](Basic.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixCopies.lean](MatrixCopies.lean#L108) at line 108
+- $( h : b + 2 \cdot D . b \le n )$
 
-~~~lean
-theorem emb_off (I : Ideal R) (hC : DisjointIntervals n m C) (Y : Mat m R) (hY : ∀ a a', a ≠ a' → Y a a' ∈ I) {i k : Fin (n + 1)} (e : i ≠ k) :
-~~~
+- $( u : \mathsf{Bool} )$
+
+- $( i \thinspace k : \mathsf{Fin} \thinspace D . N )$
+
+The conclusion is
+
+$$
+\mathsf{Out} \thinspace u \thinspace ( \mathsf{sh} \thinspace b \thinspace i : \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( \mathsf{sh} \thinspace b \thinspace k ) \leftrightarrow \mathsf{Out} \thinspace u \thinspace i \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_sh
+    (h : b + 2 * D.b ≤ n)
+    (u : Bool)
+    (i k : Fin D.N) :
+    Out u (sh b i : Fin (n + 1)) (sh b k) ↔ Out u i k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCopies"]
+    m1["Basic"]
+    m2["BlockSpace"]
+    m3["GaloisRibbon"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BlockSection.MatrixCopies](MatrixCopies.lean) · [BlockSection.Basic](Basic.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) · [RankInduction.GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BlockSection/Basic](Basic.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

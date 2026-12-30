@@ -16,17 +16,47 @@ One exit from this directory is [Action](Action.lean), imported by [ConverseTheo
 
 [Hecke/Action](Action.lean) → [Family/Hecke](../Hecke.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L187) at line 187
+## Statement of `fixed_iff`
 
-~~~lean
-theorem act_eigen {α : Place k → Multiset ℂ} (h : ∀ x ∈ B.vars, ∀ j, heckeT x.1 j F = hsym (α x.1) j • F) :
-~~~
+In this directory, [Hecke.Commutativity](Commutativity.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutativity.lean](Commutativity.lean#L140) at line 140
+- $\lbrace H : \mathsf{Set} \thinspace ( G \thinspace k \thinspace n ) \rbrace$
 
-~~~lean
-theorem heckeT_comp_dual {ι : G k n → G k n} {w : G k n} (hw : HasOrder w v 0) (hι : ∀ g, (ι g).1 = w.1 * (g⁻¹).1ᵀ * (w⁻¹).1)
-~~~
+The conclusion is
+
+$$
+\mathsf{Fixed} \thinspace H \thinspace F \leftrightarrow \forall a \in H , \mathsf{right} \thinspace a \thinspace F = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_iff
+    {H : Set (G k n)} :
+    Fixed H F ↔ ∀ a ∈ H, right a F = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cartan"]
+    m1["Commutativity"]
+    m2["Sublattices"]
+    m3["Action"]
+    m4["Vanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Hecke.Cartan](Cartan.lean) · [Hecke.Commutativity](Commutativity.lean) · [Hecke.Sublattices](Sublattices.lean) · [Hecke.Action](Action.lean) · [FreeMean.Vanishing](../FreeMean/Vanishing.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spherical | 2 | [Hecke/Action](Action.lean) → [Spherical/Pieri](../Spherical/Pieri.lean) |
 | Hecke.lean | 1 | [Hecke/Action](Action.lean) → [Family/Hecke](../Hecke.lean) |
 | SmallForms | 1 | [Hecke/Action](Action.lean) → [SmallForms/Spectrum](../SmallForms/Spectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

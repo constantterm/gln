@@ -16,11 +16,51 @@ One exit from this directory is [Chart](Chart.lean), imported by [CharacterMainC
 
 [Charts/Chart](Chart.lean) → [CriticalTwists/Series](../../CharacterMainConjecture/CriticalTwists/Series.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chart.lean](Chart.lean#L105) at line 105
+## Statement of `MemLp.and`
 
-~~~lean
-theorem exists_chart [Algebra (PadicAlgCl p) B] {θ : Sys K B} (h : θ.NormRel T) (inj : Injective Q) (n : New K T (.image Q .univ))
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
+
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Chart"]
+    m2["GaloisForms"]
+    m3["Statement"]
+    m4["Series"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Charts.Chart](Chart.lean) · [CharacterMainConjecture.GaloisForms](../../CharacterMainConjecture/GaloisForms.lean) · [CharacterMainConjecture.Statement](../../CharacterMainConjecture/Statement.lean) · [CriticalTwists.Series](../../CharacterMainConjecture/CriticalTwists/Series.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharacterMainConjecture | 1 | [Charts/Chart](Chart.lean) → [CriticalTwists/Series](../../CharacterMainConjecture/CriticalTwists/Series.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

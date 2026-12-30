@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SolubleLayers/Li
 
 [Assembly/Main](Main.lean) → [LinearMethod/Conclusion](../../Conclusion.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `Slices.heckeLaws`
 
-~~~lean
-theorem Slices.heckeLaws (s : M.Slices) (h2 : Main.PartB2 Δ) : Rep.HeckeLaws s.X :=
-~~~
+In this directory, [Assembly.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bundles.lean](Bundles.lean#L20) at line 20
+- $( s : M . \mathsf{Slices} )$
 
-~~~lean
-theorem centre_spec_comp {p : ℕ} [Fact p.Prime] {D : Setting p} {X X' : R.Slice D.toR} (E : X.Ext X') {A : Type} [CommRing A] [IsLocalRing A]
-~~~
+- $( \mathsf{h2} : \mathsf{Main} . \mathsf{PartB2} \thinspace \Delta )$
+
+The conclusion is
+
+$$
+\mathsf{Rep} . \mathsf{HeckeLaws} \thinspace s . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Slices.heckeLaws
+    (s : M.Slices)
+    (h2 : Main.PartB2 Δ) :
+    Rep.HeckeLaws s.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bundles"]
+    m1["Assembly.Main"]
+    m2["RepresentationExistence"]
+    m3["SelmerDeterminants"]
+    m4["Conclusion"]
+    m5["Galois<br/>Representations.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Bundles](Bundles.lean) · [Assembly.Main](Main.lean) · [LinearMethod.RepresentationExistence](../../RepresentationExistence.lean) · [Galois.SelmerDeterminants](../../Families/Galois/SelmerDeterminants.lean) · [LinearMethod.Conclusion](../../Conclusion.lean) · [GaloisRepresentations.Main](../../../Complements/LinearMethod/GaloisRepresentations/Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 1 | [Assembly/HypothesisDefs](HypothesisDefs.lean) → [Residual/GaussPoint](../../Bundles/Residual/GaussPoint.lean) |
 | Conclusion.lean | 1 | [Assembly/Main](Main.lean) → [LinearMethod/Conclusion](../../Conclusion.lean) |
 | Crystalline | 1 | [Assembly/Main](Main.lean) → [Jets/FamilyZeta](../../Crystalline/Jets/FamilyZeta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

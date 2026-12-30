@@ -16,17 +16,48 @@ One exit from this directory is [Overconvergence](Overconvergence.lean), importe
 
 [CriticalModule/Overconvergence](Overconvergence.lean) → [TwoVariables/Subquotient](../MatrixCoefficients/TwoVariables/Subquotient.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Overconvergence.lean](Overconvergence.lean#L327) at line 327
+## Statement of `lin_eq`
 
-~~~lean
-theorem Par.coef_dom (j : R →+* A) (bdd : ∃ M : ℝ, ∀ a, ‖j a‖ ≤ M) (ok : ∀ a : NormalClosureIntegers K, j (algebraMap _ R (Polynomial.C a)) = algebraMap ℂ_[p] A (a : PadicAlgCl p))
-~~~
+In this directory, [CriticalModule.MonoidAction](MonoidAction.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeSmoothCompact.lean](FreeSmoothCompact.lean#L66) at line 66
+- $( \mathsf{hx} : x \in \mathsf{mon} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ofRow_onto : ∃ e : ℕ, ∀ f ∈ fil (K := K) s 𝒱 ∅, ∃ r g, p ^ e • f = ofRow s 𝒱 r + (.X : (NormalClosureIntegers K)[X]) • g := by
-~~~
+- $( \omega : \mathsf{AffinoidPoint} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+\exists a \in \mathsf{small} \thinspace K , \exists b \in \mathsf{small} \thinspace K , \forall \sigma , \mathsf{lin} \thinspace x \thinspace \sigma \thinspace 0 \thinspace \omega = ( 1 + a \thinspace \sigma ) / ( 1 + b \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_eq
+    (hx : x ∈ mon K N)
+    (ω : AffinoidPoint K N) :
+    ∃ a ∈ small K, ∃ b ∈ small K, ∀ σ, lin x σ 0 ω = (1 + a σ) / (1 + b σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformLimits"]
+    m1["MonoidAction"]
+    m2["Basic"]
+    m3["VanishingLimit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CriticalModule.UniformLimits](UniformLimits.lean) · [CriticalModule.MonoidAction](MonoidAction.lean) · [CriticalModule.Basic](Basic.lean) · [UniversalSymmetry.VanishingLimit](../../../../AllFieldsProofs/Analysis/CoefficientValues/UniversalSymmetry/VanishingLimit.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundaryVector | 3 | [CriticalModule/IntegralBase](IntegralBase.lean) → [BoundaryVector/Main](../BoundaryVector/Main.lean) |
 | MatrixCoefficients | 3 | [CriticalModule/Overconvergence](Overconvergence.lean) → [TwoVariables/Subquotient](../MatrixCoefficients/TwoVariables/Subquotient.lean) |
 | Analyticity | 2 | [CriticalModule/Basic](Basic.lean) → [Analyticity/AffinoidStability](../Analyticity/AffinoidStability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FixedField](FixedField.lean), imported by [Unra
 
 [Layers/FixedField](FixedField.lean) → [Steps/Part04](../../../UnramifiedExtensions/Steps/Part04.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FixedField.lean](FixedField.lean#L22) at line 22
+## Statement of `z`
 
-~~~lean
-theorem l1_of (fn : VirtuallySolubleAction.FiniteOrbitOfAllLayers) (th : VirtuallySolubleAction.IrreducibleLayersOfNotSoluble) (ns : VirtuallySolubleAction.SolubleNormalSubgroupFinite) (gs : GeometricGr…
-~~~
+In this directory, [Layers.FormsOfLayer](FormsOfLayer.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem unipotentLayer_a {Y : ClosedProPSurfaceGroup p} {Z : SurfaceActionWeightCriterion.Ac Y} {D} (sw : IsLayerNormalSubgroup D) {U} (o : MarkedSurfaceGroups.IsOpenCharacteristicSubgroup U) (P : OpenN…
-~~~
+The conclusion is
+
+$$
+\Phi \thinspace v = 0 \leftrightarrow v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z
+    {v} :
+    Φ v = 0 ↔ v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BracketOfLogarithms"]
+    m1["FormsOfLayer"]
+    m2["Part02"]
+    m3["RationalChain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Logarithms.BracketOfLogarithms](../Logarithms/BracketOfLogarithms.lean) · [Layers.FormsOfLayer](FormsOfLayer.lean) · [Assembly.Part02](../Assembly/Part02.lean) · [Logarithms.RationalChain](../Logarithms/RationalChain.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Logarithms | 1 | [Layers/FormsOfLayer](FormsOfLayer.lean) → [Logarithms/RationalChain](../Logarithms/RationalChain.lean) |
 | PowerSeries | 1 | [Layers/SplitStep](SplitStep.lean) → [PowerSeries/Main](../PowerSeries/Main.lean) |
 | UnramifiedExtensions | 1 | [Layers/FixedField](FixedField.lean) → [Steps/Part04](../../../UnramifiedExtensions/Steps/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

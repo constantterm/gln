@@ -16,17 +16,52 @@ One exit from this directory is [SmoothComplexModule](SmoothComplexModule.lean),
 
 [RegularPairs/SmoothComplexModule](SmoothComplexModule.lean) → [ProductWithLine/NumericallySmallParts](../../FarBound/TorsionSheavesShort/ProductWithLine/NumericallySmallParts.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmoothComplexModule.lean](SmoothComplexModule.lean#L67) at line 67
+## Statement of `mem_ker`
 
-~~~lean
-theorem eventually_ready {w} (h : Compare.IsSmooth l L w E) (far : K + 1 ≤ w) (up : ∀ i, 0 ≤ (L i).p.1) (size : ∀ᶠ i in l, cost d K * Transport.size (L i).p (E i) ≤ s) (pos : 0 < η) :
-~~~
+In this directory, [RegularPairs.FreeCover](FreeCover.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickComplexApproximation.lean](ThickComplexApproximation.lean#L194) at line 194
+- $( l : a . 1 \le b . 1 )$
 
-~~~lean
-theorem exists_larger (d K : ℕ) [NeZero d] : ∃ (N : ℕ) (C : NNReal), ∀ {P A A' R : Type} [Ring A] [Ring A'] {S : Tests.Space P} {F : Tests.Filtration S d A} {F' : Tests.Filtration S d A'}
-~~~
+- $( x : \mathsf{rows} \thinspace Y \thinspace \mathsf{pos} \thinspace ( a . 1 + u ) )$
+
+The conclusion is
+
+$$
+x . 1 \in \varphi . \mathsf{ker} \thinspace b \leftrightarrow \mathsf{mul} \thinspace W \thinspace a \thinspace b \thinspace 1 \thinspace ( \varphi . \mathsf{val} \thinspace a \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker
+    (l : a.1 ≤ b.1)
+    (x : rows Y pos (a.1 + u)) :
+    x.1 ∈ φ.ker b ↔ mul W a b 1 (φ.val a x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverKernel"]
+    m1["FreeCover"]
+    m2["FlatForm"]
+    m3["FamilyLimit"]
+    m4["CoverProduct"]
+    m5["RegularLatticeQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RegularPairs.CoverKernel](CoverKernel.lean) · [RegularPairs.FreeCover](FreeCover.lean) · [RegularPairs.FlatForm](FlatForm.lean) · [Sheaves.FamilyLimit](../../Diagonal/Sheaves/FamilyLimit.lean) · [RegularPairs.CoverProduct](CoverProduct.lean) · [RegularPairs.RegularLatticeQuotient](RegularLatticeQuotient.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactRegularisation | 3 | [RegularPairs/LowerContinuousPart](LowerContinuousPart.lean) → [ExactRegularisation/RowGeneratedSubmodules](../ExactRegularisation/RowGeneratedSubmodules.lean) |
 | Diagonal | 2 | [RegularPairs/Main](Main.lean) → [Diagonal/ExactForm](../../Diagonal/ExactForm.lean) |
 | RankComparison | 1 | [RegularPairs/Defs](Defs.lean) → [RankComparison/ComparableQuotients](../RankComparison/ComparableQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

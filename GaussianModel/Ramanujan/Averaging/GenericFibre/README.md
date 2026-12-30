@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [Degeneration/Orb
 
 [GenericFibre/Defs](Defs.lean) → [Orbifold/Averaging](../../../ArthurParameters/Degeneration/Orbifold/Averaging.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L20) at line 20
+## Statement of `image_zeros`
 
-~~~lean
-class Good (I : Ideal P.A) [P.Homog I] : Prop where
-~~~
+In this directory, [GenericFibre.Basic](Basic.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L129) at line 129
+The conclusion is
 
-~~~lean
-theorem exists_density_le (d : P.Point → P.Mod → ℝ) (W : π.Compact) (b : P.G) :
-~~~
+$$
+B . \mathsf{genericMap} . \mathsf{pt} \thinspace^{\prime \prime} \thinspace B . \mathsf{generic} . \mathsf{zeros} \thinspace ( I . \mathsf{map} \thinspace B . \mathsf{genericMap} . \mathsf{ring} ) = \mathsf{horizontal} \thinspace B \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_zeros :
+    B.genericMap.pt '' B.generic.zeros (I.map B.genericMap.ring) = horizontal B I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["RestrictScalars"]
+    m3["RegularAlong"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericFibre.Defs](Defs.lean) · [GenericFibre.Basic](Basic.lean) · [GenericFibre.RestrictScalars](RestrictScalars.lean) · [Smooth.RegularAlong](../../Variety/Smooth/RegularAlong.lean) · [GenericFibre.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Corner | 1 | [GenericFibre/Main](Main.lean) → [Corner/Atlas](../Corner/Atlas.lean) |
 | CornerPoleBound.lean | 1 | [GenericFibre/Main](Main.lean) → [Averaging/CornerPoleBound](../CornerPoleBound.lean) |
 | GridLifts.lean | 1 | [GenericFibre/Main](Main.lean) → [Averaging/GridLifts](../GridLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

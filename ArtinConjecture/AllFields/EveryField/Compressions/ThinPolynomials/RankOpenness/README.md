@@ -16,17 +16,50 @@ One exit from this directory is [FrameComplexes](FrameComplexes.lean), imported 
 
 [RankOpenness/FrameComplexes](FrameComplexes.lean) → [ThinPolynomials/OpenRankOneLocus](../OpenRankOneLocus.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FrameComplexes.lean](FrameComplexes.lean#L67) at line 67
+## Statement of `gen_ne`
 
-~~~lean
-theorem near_line {K : Type} [Field K] {x : 𝕋 (OO W) D.K n →+* K} (ch : x p ≠ 0) (fr : ∀ y, ∃ a c, x c ≠ 0 ∧ x c * y = x a) {e θ} (h : 𝔣.CutsOutRankOneEigenmodule τ x e θ) (su : ∀ T ∈ e.support, T ∈ 𝔣.p…
-~~~
+In this directory, [RankOpenness.FrameComplexes](FrameComplexes.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PerfectComplexFibres.lean](PerfectComplexFibres.lean#L97) at line 97
+- $\lbrace J : \mathsf{Ideal} \thinspace U \rbrace$
 
-~~~lean
-theorem line (fr : ∀ y, ∃ a c, φ c ≠ 0 ∧ φ c * y = φ a) {e : Ω →₀ K} (τ : Ω → A) (one : ∑ U ∈ e.support, e U * φ (τ U) = 1) {c : Vec Z j}
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gen} \thinspace J \thinspace a \ne 0 \leftrightarrow a \notin J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_ne
+    {J : Ideal U}
+    {a} :
+    gen J a ≠ 0 ↔ a ∉ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PerfectComplexFibres"]
+    m1["FrameComplexes"]
+    m2["ThetaRules"]
+    m3["MatrixCoefficientDefs"]
+    m4["OpenRankOneLocus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankOpenness.PerfectComplexFibres](PerfectComplexFibres.lean) · [RankOpenness.FrameComplexes](FrameComplexes.lean) · [RankInduction.ThetaRules](../../../RankInduction/ThetaRules.lean) · [ThinPolynomials.MatrixCoefficientDefs](../MatrixCoefficientDefs.lean) · [ThinPolynomials.OpenRankOneLocus](../OpenRankOneLocus.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OpenRankOneLocus.lean | 1 | [RankOpenness/FrameComplexes](FrameComplexes.lean) → [ThinPolynomials/OpenRankOneLocus](../OpenRankOneLocus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

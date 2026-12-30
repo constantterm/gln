@@ -16,17 +16,56 @@ One exit from this directory is [BumpTestFunction](BumpTestFunction.lean), impor
 
 [Classes/BumpTestFunction](BumpTestFunction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BumpTestFunction.lean](BumpTestFunction.lean#L11) at line 11
+## Statement of `p_cen`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → MatrixZetaIntegrals.St_mc → MatrixZetaIntegrals.St_arch → MatrixZetaIntegrals.St_A → ReductionTheory.St_vol → ReductionTheory.ReductionTheo…
-~~~
+In this directory, [Classes.ConvolutionNonvanishing](ConvolutionNonvanishing.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralCharacter.lean](CentralCharacter.lean#L49) at line 49
+- $( z : G \thinspace k \thinspace m )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cusp → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.…
-~~~
+- $( c : \mathbb{C} )$
+
+- $( h : \forall g , F \thinspace ( z \cdot g ) = c \cdot F \thinspace g )$
+
+- $( g : G \thinspace k \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{cv} \thinspace \alpha \thinspace F \thinspace ( z \cdot g ) = c \cdot \mathsf{cv} \thinspace \alpha \thinspace F \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_cen
+    (z : G k m)
+    (c : ℂ)
+    (h : ∀ g, F (z * g) = c * F g)
+    (g : G k m) :
+    cv α F (z * g) = c * cv α F g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothingKernel"]
+    m1["ConvolutionNonvanishing"]
+    m2["OperatorRules"]
+    m3["NonemptyOnSet"]
+    m4["SimpleModuleCentre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classes.SmoothingKernel](SmoothingKernel.lean) · [Classes.ConvolutionNonvanishing](ConvolutionNonvanishing.lean) · [Convolution.OperatorRules](../../ConverseTheoremPreliminaries/Convolution/OperatorRules.lean) · [Classes.NonemptyOnSet](NonemptyOnSet.lean) · [Twists.SimpleModuleCentre](../../GammaMultiplicativity/Twists/SimpleModuleCentre.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Levels | 2 | [Classes/SpanClosure](SpanClosure.lean) → [Levels/MeanIdempotent](../Levels/MeanIdempotent.lean) |
 | GammaMultiplicativity | 1 | [Classes/ConvolutionNonvanishing](ConvolutionNonvanishing.lean) → [Twists/SimpleModuleCentre](../../GammaMultiplicativity/Twists/SimpleModuleCentre.lean) |
 | LocalIntertwining | 1 | [Classes/SpanClosure](SpanClosure.lean) → [LocalIntertwining/LocalEmbeddingSupport](../../LocalIntertwining/LocalEmbeddingSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

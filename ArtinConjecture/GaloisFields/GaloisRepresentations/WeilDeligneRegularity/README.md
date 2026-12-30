@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Local
 
 [WeilDeligneRegularity/Main](Main.lean) → [LocalFactors/TemperedGeneric](../../LFunctions/LocalFactors/TemperedGeneric.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `nrm_add`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SmallParameterRegular.regSmall_holds : ArtinGalois.AutomorphicHeckeAnalysis.SmallParameterRegular.RegSmall := by
-~~~
+In this directory, [WeilDeligneRegularity.SchurLemma](SchurLemma.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularOfFrame.lean](RegularOfFrame.lean#L43) at line 43
+- $( s \thinspace t : \mathbb{C} )$
 
-~~~lean
-theorem regular_of_frame {n K : ℕ} (U : WD x n) (m kk : Fin K → ℕ) (ρ' : ∀ i, x.W → Mat (m i))
-~~~
+- $( w : x . W )$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace ( s + t ) \thinspace w = \mathsf{nrm} \thinspace s \thinspace w \cdot \mathsf{nrm} \thinspace t \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_add
+    (s t : ℂ)
+    (w : x.W) :
+    nrm (s + t) w = nrm s w * nrm t w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallParameterRegular"]
+    m1["SchurLemma"]
+    m2["SpecialRepresentation"]
+    m3["RegularOfFrame"]
+    m4["GenericIsobaricSum"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalKernels.SmallParameterRegular](../../Statements/LocalKernels/SmallParameterRegular.lean) · [WeilDeligneRegularity.SchurLemma](SchurLemma.lean) · [WeilDeligneRegularity.SpecialRepresentation](SpecialRepresentation.lean) · [WeilDeligneRegularity.RegularOfFrame](RegularOfFrame.lean) · [EpsilonFactors.GenericIsobaricSum](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/GenericIsobaricSum.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [WeilDeligneRegularity/Main](Main.lean) → [LocalFactors/TemperedGeneric](../../LFunctions/LocalFactors/TemperedGeneric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

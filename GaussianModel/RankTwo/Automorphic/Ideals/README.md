@@ -16,17 +16,46 @@ One exit from this directory is [MeanSquare](MeanSquare.lean), imported by [Auto
 
 [Ideals/MeanSquare](MeanSquare.lean) → [TensorProducts/Irreducible](../TensorProducts/Irreducible.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanSquare.lean](MeanSquare.lean#L109) at line 109
+## Statement of `mem_above`
 
-~~~lean
-theorem meanSquare_eigenvalue : MeanSquare (f.α + f.β) 1 := fun ℓ l =>
-~~~
+In this directory, [Ideals.DegreeOnePrimes](DegreeOnePrimes.lean#L205) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L269) at line 269
+The conclusion is
 
-~~~lean
-theorem eventually_outside {ι : Type} {p : ι → Prop} (h : ∀ᶠ v in .cofinite, p v) : ∀ᶠ S : Finset ι in .atTop, ∀ v ∉ S, p v :=
-~~~
+$$
+w \in \mathsf{above} \thinspace E \thinspace v \leftrightarrow \mathsf{below} \thinspace F \thinspace w = v \land \mathsf{pnorm} \thinspace w = \mathsf{pnorm} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_above :
+    w ∈ above E v ↔ below F w = v ∧ pnorm w = pnorm v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DegreeOnePrimes"]
+    m2["Equidistribution"]
+    m3["Main"]
+    m4["WienerIkehara"]
+    m5["Landau"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ideals.Basic](Basic.lean) · [Ideals.DegreeOnePrimes](DegreeOnePrimes.lean) · [Hecke.Equidistribution](../../../Foundations/Hecke/Equidistribution.lean) · [Ideles.Main](../../../Foundations/Ideles/Main.lean) · [Ideals.WienerIkehara](WienerIkehara.lean) · [Nonvanishing.Landau](../HeckeCharacters/Nonvanishing/Landau.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacters | 4 | [Ideals/DegreeOnePrimes](DegreeOnePrimes.lean) → [Nonvanishing/Landau](../HeckeCharacters/Nonvanishing/Landau.lean) |
 | CharacterFamilies | 3 | [Ideals/Counting](Counting.lean) → [CharacterFamilies/Kernel](../CharacterFamilies/Kernel.lean) |
 | Primes | 3 | [Ideals/Main](Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

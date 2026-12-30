@@ -16,17 +16,55 @@ One exit from this directory is [ApproximateIsomorphisms](ApproximateIsomorphism
 
 [LeastDegree/ApproximateIsomorphisms](ApproximateIsomorphisms.lean) → [TightSystems/LeastDegree](../LeastDegree.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateIsomorphisms.lean](ApproximateIsomorphisms.lean#L33) at line 33
+## Statement of `exists_fixes_between`
 
-~~~lean
-theorem exists_small_cells [Fintype I] (ψ : I → Profile G) {V : Set G} (n : V ∈ 𝓝 1) : ∃ (J : Type) (_ : Fintype J) (χ : J → Profile G) (g : J → G)
-~~~
+In a related module on the import path, [Surface.FunctionField](../../../Surface/FunctionField.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+- $( U : \mathsf{Level} \thinspace G )$
 
-~~~lean
-def HasConnectedFamily {Ω : Lin} [Tensor Ω] {G : HaarGroup} {P : Type} [MulAction G P] (s : Set (Frame Ω G P)) : Prop :=
-~~~
+- $\lbrace \varphi \thinspace \psi : \mathsf{Profile} \thinspace G \rbrace$
+
+- $( h : \forall u \in U , \varphi . \mathsf{about} \thinspace u \le \psi )$
+
+The conclusion is
+
+$$
+\exists \chi , U . \mathsf{Fixes} \thinspace \chi \land \varphi \le \chi \land \chi \le \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixes_between
+    (U : Level G)
+    {φ ψ : Profile G}
+    (h : ∀ u ∈ U, φ.about u ≤ ψ) :
+    ∃ χ, U.Fixes χ ∧ φ ≤ χ ∧ χ ≤ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionField"]
+    m1["LeastDegree.<br/>ApproximateIsomorphisms"]
+    m2["IsomorphicFrames"]
+    m3["Frames"]
+    m4["LeastDegree"]
+    m5["JetSystems.Approximate<br/>Isomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Surface.FunctionField](../../../Surface/FunctionField.lean) · [LeastDegree.ApproximateIsomorphisms](ApproximateIsomorphisms.lean) · [Curve.IsomorphicFrames](../../../../MaassForms/Curve/IsomorphicFrames.lean) · [Surface.Frames](../../../Surface/Frames.lean) · [TightSystems.LeastDegree](../LeastDegree.lean) · [JetSystems.ApproximateIsomorphisms](../../../../SteinbergForms/Frames/JetSystems/ApproximateIsomorphisms.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeastDegree.lean | 4 | [LeastDegree/ApproximateIsomorphisms](ApproximateIsomorphisms.lean) → [TightSystems/LeastDegree](../LeastDegree.lean) |
 | SteinbergForms | 3 | [LeastDegree/Multiplicities](Multiplicities.lean) → [JetSystems/NearlyFrame](../../../../SteinbergForms/Frames/JetSystems/NearlyFrame.lean) |
 | ReaderField | 1 | [LeastDegree/Defs](Defs.lean) → [ReaderField/Connected](../../ReaderField/Connected.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

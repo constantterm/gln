@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [QuadraticDescent/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `hN`
 
-~~~lean
-theorem ArtinGalois.Fam.DescentsExistUnique.quadraticDescentReduction_holds : ArtinGalois.Fam.DescentsExistUnique.QuadraticDescentReduction := by
-~~~
+In this directory, [QuadraticDescent.CentralCharacter](CentralCharacter.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [InertiaAndFrobenius.lean](InertiaAndFrobenius.lean#L64) at line 64
+The conclusion is
 
-~~~lean
-theorem pol_conj (hη : A.Ari η) {s g : AbsGaloisRat} (hs : s ∈ Gal D.kF) (hg : g ∈ Gal D.kF) :
-~~~
+$$
+0 \lt D . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hN :
+    0 < D.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaAndFrobenius"]
+    m1["CentralCharacter"]
+    m2["DeterminantStatement"]
+    m3["Main"]
+    m4["SplitQuadraticDescent"]
+    m5["WeightAndFixedVector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticDescent.InertiaAndFrobenius](InertiaAndFrobenius.lean) · [QuadraticDescent.CentralCharacter](CentralCharacter.lean) · [DihedralDescent.DeterminantStatement](../DihedralDescent/DeterminantStatement.lean) · [QuadraticDescent.Main](Main.lean) · [ParametersAboveP.SplitQuadraticDescent](../ParametersAboveP/SplitQuadraticDescent.lean) · [DescendedForm.WeightAndFixedVector](../../Families/DescendedForm/WeightAndFixedVector.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParametersAboveP | 3 | [QuadraticDescent/CentralCharacter](CentralCharacter.lean) → [ParametersAboveP/SplitQuadraticDescent](../ParametersAboveP/SplitQuadraticDescent.lean) |
 | Assembly | 1 | [QuadraticDescent/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | ExactBaseChange | 1 | [QuadraticDescent/UnramifiedParameters](UnramifiedParameters.lean) → [ExactBaseChange/FrobeniusEigenvalues](../ExactBaseChange/FrobeniusEigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Purity/
 
 [IsolatedValues/Main](Main.lean) → [Purity/FiniteImage](../Assembly/Purity/FiniteImage.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `mass_tooth_pos`
 
-~~~lean
-theorem hasRules : R.HasRules P.toLocal := fun φ ne => by
-~~~
+In this directory, [IsolatedValues.MarkedCombs](MarkedCombs.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poles/Growth.lean](Poles/Growth.lean#L76) at line 76
+- $( i )$
 
-~~~lean
-theorem _root_.FiniteCoverTheory.NotIsolated.of_typical {t : Nat.Primes → ℕ → ℝ} (pos : 0 < C) (t0 : ∀ p r, 0 ≤ t p r)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{mass} \thinspace ( c . \mathsf{tooth} \thinspace i : Z \to \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_tooth_pos
+    (i) :
+    0 < mass (c.tooth i : Z → ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowCostMarks"]
+    m1["MarkedCombs"]
+    m2["Lemmas"]
+    m3["Basic"]
+    m4["Tests"]
+    m5["LongCells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsolatedValues.LowCostMarks](LowCostMarks.lean) · [IsolatedValues.MarkedCombs](MarkedCombs.lean) · [IsolatedValues.Lemmas](Lemmas.lean) · [Probes.Basic](../Probes/Basic.lean) · [IsolatedValues.Tests](Tests.lean) · [Cells.LongCells](Cells/LongCells.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CostFunction | 2 | [IsolatedValues/LowCostMarks](LowCostMarks.lean) → [CostFunction/UnitStrip](../CostFunction/UnitStrip.lean) |
 | Assembly | 1 | [IsolatedValues/Main](Main.lean) → [Purity/FiniteImage](../Assembly/Purity/FiniteImage.lean) |
 | Square | 1 | [IsolatedValues/LowCostMarks](LowCostMarks.lean) → [Square/QuotientHypothesis](../Square/QuotientHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

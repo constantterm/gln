@@ -16,11 +16,50 @@ One exit from this directory is [SmallBallMeasure](SmallBallMeasure.lean), impor
 
 [MetricGroup/SmallBallMeasure](SmallBallMeasure.lean) → [Curve/WildInertia](../Curve/WildInertia.lean) → … 6 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallBallMeasure.lean](SmallBallMeasure.lean#L14) at line 14
+## Statement of `Group.haar_closedBall`
 
-~~~lean
-theorem polynomialBallMeasure_of_antilipschitz {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-~~~
+In this directory, [MetricGroup.SmallBallMeasure](SmallBallMeasure.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : G )$
+
+- $( \delta : \mathbb{R} )$
+
+The conclusion is
+
+$$
+G . \mathsf{haar} \thinspace ( \mathsf{closedBall} \thinspace g \thinspace \delta ) = G . \mathsf{haar} \thinspace ( \mathsf{closedBall} \thinspace 1 \thinspace \delta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Group.haar_closedBall
+    (g : G)
+    (δ : ℝ) :
+    G.haar (closedBall g δ) = G.haar (closedBall 1 δ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactMetricGroups"]
+    m1["SmallBallMeasure"]
+    m2["WildInertia"]
+    m3["Defs"]
+    m4["Composita"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AbelianVarieties.CompactMetricGroups](../../CompactMetricGroups.lean) · [MetricGroup.SmallBallMeasure](SmallBallMeasure.lean) · [Curve.WildInertia](../Curve/WildInertia.lean) · [Positivity.Defs](../../Shtukas/Positivity/Defs.lean) · [Stage.Composita](../../Shtukas/Positivity/Cover/Stage/Composita.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curve | 1 | [MetricGroup/SmallBallMeasure](SmallBallMeasure.lean) → [Curve/WildInertia](../Curve/WildInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

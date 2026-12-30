@@ -16,17 +16,54 @@ One exit from this directory is [PowerSeries](PowerSeries.lean), imported by [Mu
 
 [GaloisActionOnSeries/PowerSeries](PowerSeries.lean) → [ClosedDiscs/ActionIsometry](../ClosedDiscs/ActionIsometry.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeries.lean](PowerSeries.lean#L78) at line 78
+## Statement of `baseBinomialSeriesSubOne_one`
 
-~~~lean
-theorem formalActionOnIntegral_X (P : discreteValuedGaloisData p Cp G) (σ : G) :
-~~~
+In this directory, [GaloisActionOnSeries.IntegralSeries](IntegralSeries.lean#L152) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralSeries.lean](IntegralSeries.lean#L264) at line 264
+- $( P : \mathbf{N1} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem formalActionOfLaws_X (P : discreteValuedGaloisData p Cp G) (hcomp : binomialCompositionLaw P) (hone : binomialOneLaw P)
-~~~
+- $( \mathsf{hone} : \mathsf{binomialOneLaw} \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `discreteValuedGaloisData`, $\mathbf{N2}$ denotes `baseBinomialSeriesSubOne`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace P \thinspace 1 = X \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baseBinomialSeriesSubOne_one
+    (P : discreteValuedGaloisData p Cp G)
+    (hone : binomialOneLaw P) :
+    baseBinomialSeriesSubOne P 1 = X 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnGroupAlgebra"]
+    m1["IntegralSeries"]
+    m2["RankOneBase"]
+    m3["Defs"]
+    m4["PowerSeries"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Example.ActionOnGroupAlgebra](../../LeafBundles/Example/ActionOnGroupAlgebra.lean) · [GaloisActionOnSeries.IntegralSeries](IntegralSeries.lean) · [Example.RankOneBase](../../LeafBundles/Example/RankOneBase.lean) · [BinomialSeries.Defs](../BinomialSeries/Defs.lean) · [GaloisActionOnSeries.PowerSeries](PowerSeries.lean) · [CurveIntegrality.Basic](../../LeafFromCurves/CurveIntegrality/Basic.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedDiscs | 1 | [GaloisActionOnSeries/PowerSeries](PowerSeries.lean) → [ClosedDiscs/ActionIsometry](../ClosedDiscs/ActionIsometry.lean) |
 | LeafFromCurves | 1 | [GaloisActionOnSeries/IntegralSeries](IntegralSeries.lean) → [CurveIntegrality/Basic](../../LeafFromCurves/CurveIntegrality/Basic.lean) |
 | RestrictionIdentities | 1 | [GaloisActionOnSeries/PowerSeries](PowerSeries.lean) → [RestrictionIdentities/LogExpSubstitution](../RestrictionIdentities/LogExpSubstitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

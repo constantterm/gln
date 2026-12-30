@@ -16,17 +16,50 @@ One exit from this directory is [BigPolytope](BigPolytope.lean), imported by [Wi
 
 [HalvesExistence/BigPolytope](BigPolytope.lean) → [Square/ThetaHalves](../ThetaHalves.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [BigPolytope.lean](BigPolytope.lean#L48) at line 48
+## Statement of `exists_mono_others`
 
-~~~lean
-theorem exists_isBig (good : IsGood (W := T.counted) T.P full.fibres C A) (R : Split (W := T.counted) full.fibres C A) {m Q} (q : IsPolytope Q) (z : 0 ≤ Q)
-~~~
+In this directory, [HalvesExistence.ThinTermFractions](ThinTermFractions.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shtukas.lean](Shtukas.lean#L105) at line 105
+- $\lbrace \psi : W . E \rbrace$
 
-~~~lean
-theorem exists_half (gen : Powers.HasGenerators S.F.consts) (A₀) {p : T.counted.Atlas → Prop} {q : h.counted.Atlas → Prop}
-~~~
+- $( z : \psi \thinspace o = 0 )$
+
+The conclusion is
+
+$$
+\exists a , W . \mathsf{monos} . \mathsf{Mono} \thinspace \psi \thinspace a \land \forall i , a \thinspace i \in \mathsf{others} \thinspace W \thinspace o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mono_others
+    {ψ : W.E}
+    (z : ψ o = 0) :
+    ∃ a, W.monos.Mono ψ a ∧ ∀ i, a i ∈ others W o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialCombinations"]
+    m1["ThinTermFractions"]
+    m2["Atlas"]
+    m3["Main"]
+    m4["ModelOutlines"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HalvesExistence.MonomialCombinations](MonomialCombinations.lean) · [HalvesExistence.ThinTermFractions](ThinTermFractions.lean) · [ShtukaModels.Atlas](../../../../Diagonal/ShtukaModels/Atlas.lean) · [HalvesExistence.Main](Main.lean) · [TestProducts.ModelOutlines](../TestProducts/ModelOutlines.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TestProducts | 3 | [HalvesExistence/LineProduct](LineProduct.lean) → [TestProducts/ModelOutlines](../TestProducts/ModelOutlines.lean) |
 | ThetaHalves.lean | 2 | [HalvesExistence/BigPolytope](BigPolytope.lean) → [Square/ThetaHalves](../ThetaHalves.lean) |
 | PiecesTheorem | 1 | [HalvesExistence/BigPolytope](BigPolytope.lean) → [Terms/PolesAndLegs](../../../../PiecesTheorem/Terms/PolesAndLegs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

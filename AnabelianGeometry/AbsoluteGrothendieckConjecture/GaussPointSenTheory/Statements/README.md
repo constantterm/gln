@@ -16,11 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [RankOneSenTheory
 
 [Statements/Defs](Defs.lean) → [AbelRelation/Statement](../../RankOneSenTheory/AbelRelation/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L104) at line 104
+## Statement of `monoZeroRingHom₂_apply`
 
-~~~lean
-structure completeAlgClosedFieldWithAction (p : ℕ) [Fact p.Prime] where
-~~~
+In a related module on the import path, [LeafPullback.Exponential](../LeafPullback/Exponential.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
+
+- $( f : S . \mathsf{PS} )$
+
+Here $\mathbf{N1}$ denotes `monoZeroRingHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace S \thinspace f = S . \mathsf{mono} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoZeroRingHom₂_apply
+    (S : W4Base p Cp G)
+    (f : S.PS) :
+    monoZeroRingHom₂ S f = S.mono 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Defs"]
+    m1["Exponential"]
+    m2["Statement.Defs"]
+    m3["AbelRelation.Statement"]
+    m4["GaussPoints.Statement"]
+    m5["GaussPointBase.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Defs](Defs.lean) · [LeafPullback.Exponential](../LeafPullback/Exponential.lean) · [Statement.Defs](../../SingleWeightOne/Statement/Defs.lean) · [AbelRelation.Statement](../../RankOneSenTheory/AbelRelation/Statement.lean) · [GaussPoints.Statement](../../SenTheoryFullRank/GaussPoints/Statement.lean) · [GaussPointBase.Defs](../GaussPointBase/Defs.lean)
 
 ## Files here
 
@@ -49,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperator | 2 | [Statements/Defs](Defs.lean) → [SenOperator/LogarithmMatrix](../SenOperator/LogarithmMatrix.lean) |
 | AlmostOrthogonalBases | 1 | [Statements/Defs](Defs.lean) → [AlmostOrthogonalBases/Statement](../../AlmostOrthogonalBases/Statement.lean) |
 | Assembly | 1 | [Statements/Defs](Defs.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

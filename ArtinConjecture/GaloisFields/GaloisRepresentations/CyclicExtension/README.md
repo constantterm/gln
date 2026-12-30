@@ -16,17 +16,53 @@ One exit from this directory is [DiagonalPrime](DiagonalPrime.lean), imported by
 
 [CyclicExtension/DiagonalPrime](DiagonalPrime.lean) → [BaseChangeMap/Kernel](../../Families/BaseChangeMap/Kernel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalPrime.lean](DiagonalPrime.lean#L18) at line 18
+## Statement of `rep_conj_eq_one_of_eq_one`
 
-~~~lean
-theorem spq {O : Type} [CommRing O] [IsLocalRing O] (m f : ℕ) [NeZero f] (𝔮 : Ideal (MvPowerSeries (Fin m) O))
-~~~
+In this directory, [CyclicExtension.ExtensionExistence](ExtensionExistence.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L53) at line 53
+- $( D : \mathsf{Setting} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.h_R0_2_holds : ArtinGalois.ReciprocityTheoremAssembly.H_R0_2 := by
-~~~
+- $\lbrace g : D . \mathsf{GK} \rbrace$
+
+- $( h : D . V_{0} \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+D . V_{0} \thinspace ( D . \mathsf{cK} \thinspace g ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_conj_eq_one_of_eq_one
+    (D : Setting p)
+    {g : D.GK}
+    (h : D.V₀ g = 1) :
+    D.V₀ (D.cK g) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Identities"]
+    m1["ExtensionExistence"]
+    m2["Representation"]
+    m3["CyclicExtension"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Determinants.Identities](../../../SolubleLayers/Algebra/Determinants/Identities.lean) · [CyclicExtension.ExtensionExistence](ExtensionExistence.lean) · [BasicData.Representation](../../../SolubleLayers/FittingIdeals/BasicData/Representation.lean) · [GaloisFamilies.CyclicExtension](../../Statements/GaloisFamilies/CyclicExtension.lean) · [CyclicExtension.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [CyclicExtension/DiagonalPrime](DiagonalPrime.lean) → [BaseChangeMap/Kernel](../../Families/BaseChangeMap/Kernel.lean) |
 | FamilyReciprocity | 1 | [CyclicExtension/Assembly](Assembly.lean) → [FamilyReciprocity/FamilyHypothesis](../FamilyReciprocity/FamilyHypothesis.lean) |
 | RootRatios | 1 | [CyclicExtension/CoefficientEnlargement](CoefficientEnlargement.lean) → [RootRatios/CoefficientExtension](../RootRatios/CoefficientExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Poles
 
 [WhittakerFunctions/Main](Main.lean) → [Poles/Main](../Poles/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `Decays.support`
 
-~~~lean
-theorem SmallPairing.smallSums (h : SmallPairing a k θ) (ha : IsUnitary a) (large : 2 ≤ θ * k) :
-~~~
+In this directory, [WhittakerFunctions.Frequencies](Frequencies.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L216) at line 216
+- $( h : \mathsf{Decays} \thinspace L \thinspace ( m + 1 ) \thinspace c )$
 
-~~~lean
-theorem exists_hasComplexity_twist : ∃ c > 0, ∀ m, ∀ᶠ N : ℕ in atTop, ∀ β : Place K → Fin n → ℂ,
-~~~
+- $\lbrace \xi \rbrace$
+
+- $( \mathsf{ne} : c \thinspace \xi \ne 0 )$
+
+The conclusion is
+
+$$
+\xi \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{frequency} \thinspace K \thinspace L )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Decays.support
+    (h : Decays L (m + 1) c)
+    {ξ}
+    (ne : c ξ ≠ 0) :
+    ξ ∈ Set.range (frequency K L)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["Frequencies"]
+    m2["ColumnExpansion"]
+    m3["WhittakerCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerFunctions.Heights](Heights.lean) · [WhittakerFunctions.Frequencies](Frequencies.lean) · [WhittakerFunctions.ColumnExpansion](ColumnExpansion.lean) · [WhittakerFunctions.WhittakerCoefficient](WhittakerCoefficient.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eisenstein | 2 | [WhittakerFunctions/PolynomialSizeVector](PolynomialSizeVector.lean) → [Eisenstein/Main](../Eisenstein/Main.lean) |
 | Poles | 2 | [WhittakerFunctions/Main](Main.lean) → [Poles/Main](../Poles/Main.lean) |
 | CuspForms | 1 | [WhittakerFunctions/Basic](Basic.lean) → [CuspForms/RankinSelbergBounds](../CuspForms/RankinSelbergBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

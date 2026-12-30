@@ -16,17 +16,52 @@ One exit from this directory is [DiagonalExistence](DiagonalExistence.lean), imp
 
 [SpectralMeasure/DiagonalExistence](DiagonalExistence.lean) → [AutomorphicFamilies/SpectralMeasureFinitePlace](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SpectralMeasureFinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalExistence.lean](DiagonalExistence.lean#L26) at line 26
+## Statement of `perm_of_map`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.spectralMeasureExistsReduction_holds : ArtinGalois.BaseChangeLemmaOfInputs.SpectralMeasureExistsReduction := by
-~~~
+In this directory, [SpectralMeasure.Support](Support.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transpose.lean](Transpose.lean#L115) at line 115
+- $\lbrace t \thinspace s : \mathsf{Fin} \thinspace r \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem card_inv {g : GL (Fin r) (v.adicCompletion k)} {J J' : Finset (GL (Fin r) (v.adicCompletion k))}
-~~~
+- $( h : \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace t = \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace s )$
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace r ) , s = t \thinspace \circ \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perm_of_map
+    {t s : Fin r → ℂ}
+    (h : Finset.univ.val.map t = Finset.univ.val.map s) :
+    ∃ σ : Equiv.Perm (Fin r), s = t ∘ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightInvariance"]
+    m1["Support"]
+    m2["Topology"]
+    m3["Symmetry"]
+    m4["MomentDeterminacy"]
+    m5["Elementary<br/>SymmetricInverse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpectralMeasure.RightInvariance](RightInvariance.lean) · [SpectralMeasure.Support](Support.lean) · [AdelicGroups.Topology](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/Topology.lean) · [SatakeIsomorphism.Symmetry](../SatakeIsomorphism/Symmetry.lean) · [SpectralMeasure.MomentDeterminacy](MomentDeterminacy.lean) · [SpectralMeasure.ElementarySymmetricInverse](ElementarySymmetricInverse.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [SpectralMeasure/ElementarySymmetricInverse](ElementarySymmetricInverse.lean) → [EigenformLifting/LocalLemmas](../../../AllFieldsProofs/AdelicLevels/EigenformLifting/LocalLemmas.lean) |
 | FunctionalCalculus | 1 | [SpectralMeasure/TotalMassBound](TotalMassBound.lean) → [FunctionalCalculus/SpectralCalculusKey](../FunctionalCalculus/SpectralCalculusKey.lean) |
 | SatakeParameters | 1 | [SpectralMeasure/SatakeAnnulusBound](SatakeAnnulusBound.lean) → [SatakeParameters/AnnulusBound](../SatakeParameters/AnnulusBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SphericallyCompleteFrames/Main](Main.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `cc_apply`
 
-~~~lean
-theorem frameOverBigField_of_frameModP (p : ℕ) [Fact p.Prime] (h0 : FrameModP) : FrameOverBigField p := by
-~~~
+In this directory, [SphericallyCompleteFrames.WittCoefficientStep](WittCoefficientStep.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftingStep.lean](LiftingStep.lean#L44) at line 44
+- $( x : \mathsf{WittVector} \thinspace p \thinspace K )$
 
-~~~lean
-theorem step (hS : IsSphericallyCompleteSeq K) (gi g : ℕ → Matrix (Fin h) (Fin h) (WittVector p K)) (μ : ℕ → WittVector p K)
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace x = x . \mathsf{coeff} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_apply
+    (x : WittVector p K) :
+    constantCoeff x = x.coeff 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NestedBalls"]
+    m1["WittCoefficientStep"]
+    m2["LiftingStep"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SphericallyCompleteFrames.NestedBalls](NestedBalls.lean) · [SphericallyCompleteFrames.WittCoefficientStep](WittCoefficientStep.lean) · [SphericallyCompleteFrames.LiftingStep](LiftingStep.lean) · [SphericallyCompleteFrames.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SphericallyCompleteFrames/Main](Main.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

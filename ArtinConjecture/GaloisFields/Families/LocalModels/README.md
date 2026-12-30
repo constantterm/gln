@@ -16,17 +16,47 @@ One exit from this directory is [DegreeBound](DegreeBound.lean), imported by [Li
 
 [LocalModels/DegreeBound](DegreeBound.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeBound.lean](DegreeBound.lean#L8) at line 8
+## Statement of `matrixOfHom_differential`
 
-~~~lean
-theorem ArtinGalois.Fam.minimalModelDegreeBound_holds : ArtinGalois.Fam.MinimalModelDegreeBound := by
-~~~
+In this directory, [LocalModels.ChainMapMatrix](ChainMapMatrix.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L3) at line 3
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.localMinimalModelOfReduction_holds : ArtinGalois.Fam.LocalMinimalModelOfReduction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tmX} \thinspace ( ( \mathsf{toCC} \thinspace \mathsf{rk} \thinspace d \thinspace \mathsf{dd} ) . d \thinspace i \thinspace ( i + 1 ) ) = d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixOfHom_differential
+    (i : ℕ) :
+    tmX ((toCC rk d dd).d i (i + 1)) = d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalModels"]
+    m1["ChainMapMatrix"]
+    m2["HomotopyTransfer"]
+    m3["Existence"]
+    m4["LevelChange"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalModels.MinimalModels](../../Statements/LocalModels/MinimalModels.lean) · [LocalModels.ChainMapMatrix](ChainMapMatrix.lean) · [LocalModels.HomotopyTransfer](HomotopyTransfer.lean) · [LocalModels.Existence](Existence.lean) · [OrdinaryComparison.LevelChange](../OrdinaryComparison/LevelChange.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 24 | [LocalModels/DegreeBound](DegreeBound.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | RestrictionCorestriction | 1 | [LocalModels/Specification](Specification.lean) → [RestrictionCorestriction/DoubleCosetOperators](../RestrictionCorestriction/DoubleCosetOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

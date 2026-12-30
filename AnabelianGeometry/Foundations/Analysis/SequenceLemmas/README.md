@@ -16,17 +16,45 @@ One exit from this directory is [GeometricBound](GeometricBound.lean), imported 
 
 [SequenceLemmas/GeometricBound](GeometricBound.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricBound.lean](GeometricBound.lean#L104) at line 104
+## Statement of `sr_add`
 
-~~~lean
-theorem PadicSections.G.FunctionFieldLanglands.B2.sequence_geometricBound_holds : PadicSections.G.FunctionFieldLanglands.DoubleCosetMass.PoleOrdersPositiveDefinite := by
-~~~
+In this directory, [SequenceLemmas.Part01](Part01.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L83) at line 83
+- $( A \thinspace B : \mathsf{Multiset} \thinspace K )$
 
-~~~lean
-theorem sequence_lemma_one_holds : DoubleCosetMass.EventuallyPeriodicSeriesProperty := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sr} \thinspace ( A + B ) = \mathsf{sr} \thinspace A + \mathsf{sr} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sr_add
+    (A B : Multiset K) :
+    sr (A + B) = sr A + sr B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part01"]
+    m2["HoweMean"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SequenceLemmas.Part01](Part01.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [CuspFormsGLn.Part07](../../Assembly/CuspFormsGLn/Part07.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [SequenceLemmas/GeometricBound](GeometricBound.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

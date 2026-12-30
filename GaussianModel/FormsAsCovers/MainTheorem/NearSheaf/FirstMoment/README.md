@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [NearSheaf/Frame/
 
 [FirstMoment/Main](Main.lean) → [Frame/NearBand](../Frame/NearBand.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeClasses.lean](DegreeClasses.lean#L67) at line 67
+## Statement of `volume_eq`
 
-~~~lean
-theorem vol (pos : 0 ≤ v) (cv : ∀ n, IsConvex (u n)) {x} (lt : C * v 1 ^ e * v 0 ^ e * v 2 * v 3 < x) : ∀ᶠ n in l, X.vol (u n) ≤ x * S.unit n := by
-~~~
+In this directory, [FirstMoment.Sheaf](Sheaf.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftedNorm.lean](LiftedNorm.lean#L28) at line 28
+- $[ \mathsf{NeZero} \thinspace d ]$
 
-~~~lean
-theorem eventually_hasNorm {ζ : Class P} {V U Z κ B} {σ : Q → P × ℝ} (k : ζ.IsExact V U Z κ m B) (le : modelConstantsCost d ≤ κ) (s : Pulls σ) (cU : IsConvex U) (cZ : IsConvex Z) :
-~~~
+- $( Y : X . \mathsf{Over} )$
+
+- $( \mathsf{big} : X . \mathsf{IsBig} \thinspace H )$
+
+The conclusion is
+
+$$
+\forall g : \mathsf{Deg} \thinspace H , \mathsf{IsConvex} \thinspace g . 1 \to \mathsf{volume} \thinspace X \thinspace H \thinspace g = X . \mathsf{vol} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volume_eq
+    [NeZero d]
+    (Y : X.Over)
+    (big : X.IsBig H) :
+    ∀ g : Deg H, IsConvex g.1 → volume X H g = X.vol g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThickAlongDivisor"]
+    m1["Sheaf"]
+    m2["Quotient"]
+    m3["Defs"]
+    m4["Cone"]
+    m5["SquareTest"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.ThickAlongDivisor](../../Model/ThickAlongDivisor.lean) · [FirstMoment.Sheaf](Sheaf.lean) · [Model.Quotient](../../Model/Quotient.lean) · [SecondLift.Defs](../SecondLift/Defs.lean) · [FirstMoment.Cone](Cone.lean) · [FirstMoment.SquareTest](SquareTest.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Frame | 3 | [FirstMoment/Main](Main.lean) → [Frame/NearBand](../Frame/NearBand.lean) |
 | Robustness | 1 | [FirstMoment/LiftedNorm](LiftedNorm.lean) → [HilbertFunctional/FullNorm](../../Robustness/HilbertFunctional/FullNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

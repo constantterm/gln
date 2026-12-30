@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LongSheaves/Shea
 
 [LocalComparison/Main](Main.lean) → [SheafSequences/SecondAveraging](../../LongSheaves/SheafSequences/SecondAveraging.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `exists_exponent`
 
-~~~lean
-theorem decides {dim κ} (D₀) (two : 2 ≤ dim) (fine : r.Fine lineTestList κ H') (sec : σ.HasOrders (S := surface Y ⊤) val) (broad : ∀ n, Far.Scales.IsBroad lineTestList X'.self.all (1 + κ * 4 ^ n) (L.pol…
-~~~
+In this directory, [LocalComparison.PencilFibres](PencilFibres.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeField.lean](LargeField.lean#L111) at line 111
+- $( f )$
 
-~~~lean
-theorem Thin.pulled [DecidableEq ι] [Nonempty P] [NeZero d'] {V} (T : R.Thin V) {y} (small : y ∈ Set.range (emb R.B₀.Ω X.F)) (fixed : ∀ γ : 𝔖, γ • y = y) {H'}
-~~~
+The conclusion is
+
+$$
+\exists \varphi : \mathsf{Exponent} \thinspace n , \forall c : \mathsf{Chain} \thinspace n , c . G \thinspace f = c . \mathsf{val} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exponent
+    (f) :
+    ∃ φ : Exponent n, ∀ c : Chain n, c.G f = c.val φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pencils"]
+    m1["PencilFibres"]
+    m2["LegPencils"]
+    m3["PointGeometry"]
+    m4["BandOnBase"]
+    m5["HalfBallUnits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Pencils](../../Local/Subquotient/Boxes/Pencils.lean) · [LocalComparison.PencilFibres](PencilFibres.lean) · [Base.LegPencils](../../Wild/Base/LegPencils.lean) · [LocalComparison.PointGeometry](PointGeometry.lean) · [LocalComparison.BandOnBase](BandOnBase.lean) · [LocalComparison.HalfBallUnits](HalfBallUnits.lean)
 
 ## Files here
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 6 | [LocalComparison/LargeField](LargeField.lean) → [SheafSequences/KernelAdmissibility](../../LongSheaves/SheafSequences/KernelAdmissibility.lean) |
 | Local | 5 | [LocalComparison/HalfBallGeometry](HalfBallGeometry.lean) → [Prime/FinitePointPath](../../Local/Subquotient/Boxes/Prime/FinitePointPath.lean) |
 | Lift | 3 | [LocalComparison/UniformSimplicity](UniformSimplicity.lean) → [GlobalPairing/Main](../../Lift/GlobalComparison/GlobalPairing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

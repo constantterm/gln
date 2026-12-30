@@ -16,17 +16,50 @@ One exit from this directory is [Cocycles/BoundedFunctionRing](Cocycles/BoundedF
 
 [Cocycles/BoundedFunctionRing](Cocycles/BoundedFunctionRing.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cocycles/BoundedFunctionRing.lean](Cocycles/BoundedFunctionRing.lean#L11) at line 11
+## Statement of `p1_tw`
 
-~~~lean
-theorem boundedFunctionRingProperties_of_noetherianFactorial (kr : BoundedRingNoetherianFactorial) (mk : FiniteOrderZerosOnWalls) : BoundedFunctionRingProperties := by
-~~~
+In this subtree, [Pairs.JetComponent](Pairs/JetComponent.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycles/Part02.lean](Cocycles/Part02.lean#L183) at line 183
+- $\lbrace \zeta : \mathsf{Pt} \thinspace p \thinspace V \rbrace$
 
-~~~lean
-theorem commonConstituentsAreRare_of_boundedFunctionRing (bf : BoundedFunctionRingProperties) (_un : SpansStabiliseUniformly) : CommonConstituentsAreRare := by
-~~~
+- $( h : \zeta . \mathsf{comp} \thinspace j = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \chi \cdot \zeta ) \land ( \chi \cdot \zeta ) . \mathsf{comp} \thinspace j = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p1_tw
+    {ζ : Pt p V}
+    (h : ζ.comp j = 1) :
+    Continuous (χ * ζ) ∧ (χ * ζ).comp j = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacteristicSubgroup"]
+    m1["JetComponent"]
+    m2["DeeperSubgroup"]
+    m3["MemLp"]
+    m4["GoodPair"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StableFamilies.CharacteristicSubgroup](StableFamilies/CharacteristicSubgroup.lean) · [Pairs.JetComponent](Pairs/JetComponent.lean) · [Pairs.DeeperSubgroup](Pairs/DeeperSubgroup.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Pairs.GoodPair](Pairs/GoodPair.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ theorem commonConstituentsAreRare_of_boundedFunctionRing (bf : BoundedFunctionRi
 | Main.lean | 22 | [ClassRanks/Main](ClassRanks/Main.lean) → [VirtuallySolubleAction/Main](../Main.lean) |
 | JumpDivisors | 17 | [Cocycles/Action](Cocycles/Action.lean) → [JumpDivisors/DivisorTraces](../JumpDivisors/DivisorTraces.lean) |
 | CocyclePaths | 15 | [Cocycles/Action](Cocycles/Action.lean) → [Transitivity/Main](../CocyclePaths/Transitivity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AdicMotives](AdicMotives.lean), imported by [Fi
 
 [Representations/AdicMotives](AdicMotives.lean) → [Companions/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdicMotives.lean](AdicMotives.lean#L25) at line 25
+## Statement of `exists_real_field`
 
-~~~lean
-theorem exists_continuous (c : IsChar H u) (h : u ∈ adic (j.toRingHom.comp (algebraMap ℚ_[ℓ] _))) (e : dim u = d) :
-~~~
+In this directory, [Representations.WeilNumbers](WeilNumbers.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $[ \mathsf{NumberField} \thinspace E ]$
 
-~~~lean
-theorem exists_sum {q : Motives.Onto Z Z'} {Λ : Local Z'} {R : Rep Z'} (h : S.HasClasses q Λ) (ex : S.Existence)
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Subfield} \thinspace \mathbb{R} , \mathsf{NumberField} \thinspace F \land \forall x \in E , x . \mathsf{re} \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_real_field
+    [NumberField E] :
+    ∃ F : Subfield ℝ, NumberField F ∧ ∀ x ∈ E, x.re ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSums"]
+    m1["WeilNumbers"]
+    m2["Defs"]
+    m3["InducedTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegerTraces.PowerSums](../../../Foundations/SlidingFunctions/IntegerTraces/PowerSums.lean) · [Representations.WeilNumbers](WeilNumbers.lean) · [Companions.Defs](../Defs.lean) · [Representations.InducedTrace](InducedTrace.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Converse | 3 | [Representations/InducedTrace](InducedTrace.lean) → [Systems/RationalSystems](../../Converse/Systems/RationalSystems.lean) |
 | Main.lean | 2 | [Representations/AdicMotives](AdicMotives.lean) → [Companions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ExactPairs](ExactPairs.lean), imported by [Patc
 
 [OneModule/ExactPairs](ExactPairs.lean) → [RingTheory/CohenMacaulayFlatness](../RingTheory/CohenMacaulayFlatness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactPairs.lean](ExactPairs.lean#L124) at line 124
+## Statement of `ann_ex`
 
-~~~lean
-theorem cm_pair (hx : x ∈ maximalIdeal A) (h : Ann b x y) (h' : Ann b y x) (cm : IsCM (A ⧸ b ⊔ span {x})) : IsCM (A ⧸ b) := by
-~~~
+In this directory, [OneModule.ColonIdeals](ColonIdeals.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColonIdeals.lean](ColonIdeals.lean#L145) at line 145
+- $( h : \mathsf{Ann} \thinspace b \thinspace x \thinspace y )$
 
-~~~lean
-theorem ann_quot : Ann b x y ↔ ∀ z : A ⧸ b, Ideal.Quotient.mk b x * z = 0 ↔ Ideal.Quotient.mk b y ∣ z := by
-~~~
+- $( \mathsf{hz} : x \cdot z \in b )$
+
+The conclusion is
+
+$$
+\exists w , z - y \cdot w \in b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ann_ex
+    (h : Ann b x y)
+    (hz : x * z ∈ b) :
+    ∃ w, z - y * w ∈ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealDefs"]
+    m1["ColonIdeals"]
+    m2["ExactPairs"]
+    m3["TopDegree"]
+    m4["BoundedAbove"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cyclicity.IdealDefs](../Cyclicity/IdealDefs.lean) · [OneModule.ColonIdeals](ColonIdeals.lean) · [OneModule.ExactPairs](ExactPairs.lean) · [OneModule.TopDegree](TopDegree.lean) · [Compression.BoundedAbove](../Compression/BoundedAbove.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compression | 1 | [OneModule/ColonIdeals](ColonIdeals.lean) → [Compression/BoundedAbove](../Compression/BoundedAbove.lean) |
 | Cyclicity | 1 | [OneModule/Main](Main.lean) → [Cyclicity/OneModule](../Cyclicity/OneModule.lean) |
 | RingTheory | 1 | [OneModule/ExactPairs](ExactPairs.lean) → [RingTheory/CohenMacaulayFlatness](../RingTheory/CohenMacaulayFlatness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

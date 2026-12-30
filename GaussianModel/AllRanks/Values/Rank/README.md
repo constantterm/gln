@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Model/TotalSpace
 
 [Rank/Main](Main.lean) → [TotalSpace/Existence](../../../FormsAsCovers/MainTheorem/Model/TotalSpace/Existence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `exists_loose_fwd`
 
-~~~lean
-theorem seesPlanar (two : 2 ≤ frank n) (𝓖 : Setting L n) : ∃ k, ∀ φ : ℕ → Exponent n, Summable (fun i => (φ i).gauge k) →
-~~~
+In this directory, [Rank.GapExponent](GapExponent.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlanarChains.lean](PlanarChains.lean#L86) at line 86
+- $( z : n \ne 0 )$
 
-~~~lean
-theorem IsPlanar.exists_forms (h : c.IsPlanar) (fixed : c.IsFixed) (k : c.IsSmoothedChain b) (tube : c.InTube) :
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{Loose} \thinspace n , c . \mathsf{fwd} = \mathsf{fwd} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_loose_fwd
+    (z : n ≠ 0) :
+    ∃ c : Loose n, c.fwd = fwd R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks.Main"]
+    m1["GapExponent"]
+    m2["PlanarChains"]
+    m3["Analysis.Main"]
+    m4["AlmostEveryPlace"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Blocks.Main](../../Chain/Blocks/Main.lean) · [Rank.GapExponent](GapExponent.lean) · [Rank.PlanarChains](PlanarChains.lean) · [Analysis.Main](../Analysis/Main.lean) · [Rank.AlmostEveryPlace](AlmostEveryPlace.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 5 | [Rank/Main](Main.lean) → [TotalSpace/Existence](../../../FormsAsCovers/MainTheorem/Model/TotalSpace/Existence.lean) |
 | ModeratePlaces | 1 | [Rank/Main](Main.lean) → [ModeratePlaces/NumberFieldShtukas](../../ModeratePlaces/NumberFieldShtukas.lean) |
 | VarietyProperties | 1 | [Rank/Main](Main.lean) → [VarietyProperties/ModeratePlaces](../../VarietyProperties/ModeratePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Block
 
 [StageFrame/Main](Main.lean) → [BlockStep/LawsAtStage](../../../AllFields/EveryField/BlockStep/LawsAtStage.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `weight_eq_one_of_isTri_one`
 
-~~~lean
-theorem stage_core_of_quo [IsSt p R] (pos : n ≠ 0) (κ : X.KroneckerData R) {S T : Set (Pl K)} (lev : IsLev p T) (le : S ⊆ T) {δ : Fin n → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ)
-~~~
+In this directory, [StageFrame.FrobeniusReciprocitySurjective](FrobeniusReciprocitySurjective.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwistedQuotient.lean](TwistedQuotient.lean#L99) at line 99
+The conclusion is
 
-~~~lean
-theorem quo_core [IsSt p R] (X : Side p K) {B : Blk n M K} (𝔫 : NeatLevel p B) (pos : n ≠ 0) {S T : Set (Pl K)} (lev : IsLev p T)
-~~~
+$$
+\forall z , B . \mathsf{IsTri} \thinspace X \thinspace ( \mathsf{part} \thinspace S \thinspace z ) \thinspace 1 \thinspace 1 \to w \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_eq_one_of_isTri_one :
+    ∀ z, B.IsTri X (part S z) 1 1 → w z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousSection"]
+    m1["FrobeniusReciprocity<br/>Surjective"]
+    m2["FrobeniusReciprocity"]
+    m3["Frobenius<br/>ReciprocitySupport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[StageFrame.ContinuousSection](ContinuousSection.lean) · [StageFrame.FrobeniusReciprocitySurjective](FrobeniusReciprocitySurjective.lean) · [StageFrame.FrobeniusReciprocity](FrobeniusReciprocity.lean) · [StageFrame.FrobeniusReciprocitySupport](FrobeniusReciprocitySupport.lean)
 
 ## Files here
 
@@ -68,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StageKoszulMaps | 7 | [StageFrame/FrobeniusReciprocity](FrobeniusReciprocity.lean) → [Comparison/HighQuotient](../StageKoszulMaps/Comparison/HighQuotient.lean) |
 | AllFields | 3 | [StageFrame/Main](Main.lean) → [BlockStep/LawsAtStage](../../../AllFields/EveryField/BlockStep/LawsAtStage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

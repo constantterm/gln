@@ -16,17 +16,49 @@ One exit from this directory is [PartsOfClass](PartsOfClass.lean), imported by [
 
 [AnnulusCohomology/PartsOfClass](PartsOfClass.lean) → [TwistFamilies/Splitting](../Splitting.lean) → … 21 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PartsOfClass.lean](PartsOfClass.lean#L72) at line 72
+## Statement of `sH_apply`
 
-~~~lean
-theorem at_up_integers (h7 : 7 ≤ p) (n0 : 0 < n) (fin : IsRingOfIntegers ι) (lt : ‖ι (PolynomialVariableImage p O)‖ < 1) (mat : IsMat (.span {PolynomialVariableImage p O}) H τ) {t : O} {m : ℕ} (dvd : t …
-~~~
+In this directory, [AnnulusCohomology.Classes](Classes.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L155) at line 155
+- $( a )$
 
-~~~lean
-theorem exists_iso (h4 : ArtinGalois.AinfAnnulus.AnnulusCohomologyBound p) (h7 : 7 ≤ p) (h1 : @ArtinGalois.FrobeniusAnnulusCircle.Circ178 p _) (h2 : @ArtinGalois.FrobeniusAnnulusCircle.Open178 p _) (h3 …
-~~~
+The conclusion is
+
+$$
+\mathsf{sH} \thinspace p \thinspace R \thinspace a = \mathsf{sA} \thinspace p \thinspace R \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sH_apply
+    (a) :
+    sH p R a = sA p R a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["Classes"]
+    m2["Defs"]
+    m3["MapToDeRham"]
+    m4["PartsOfClass"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [AnnulusCohomology.Classes](Classes.lean) · [TwistFamilies.Defs](../Defs.lean) · [FrobeniusAnnulus.MapToDeRham](../../../../GaloisFields/PadicHodgeTheory/FrobeniusAnnulus/MapToDeRham.lean) · [AnnulusCohomology.PartsOfClass](PartsOfClass.lean) · [AnnulusRing.Main](../AnnulusRing/Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnnulusRing | 3 | [AnnulusCohomology/Classes](Classes.lean) → [AnnulusRing/Main](../AnnulusRing/Main.lean) |
 | Splitting.lean | 1 | [AnnulusCohomology/PartsOfClass](PartsOfClass.lean) → [TwistFamilies/Splitting](../Splitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

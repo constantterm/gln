@@ -16,17 +16,50 @@ One exit from this directory is [Orders](Orders.lean), imported by [Curves/Exact
 
 [HurwitzInequality/Orders](Orders.lean) → [ExactForms/Shift](../ExactForms/Shift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orders.lean](Orders.lean#L144) at line 144
+## Statement of `mem_riemannRochSpace_iff₂`
 
-~~~lean
-theorem isGenus_unique₇ {g g' : ℤ} (h : IsGenus k F g) (h' : IsGenus k F g') : g = g' := by
-~~~
+In this directory, [HurwitzInequality.Orders](Orders.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem hurwitzGenusInequality_holds : HurwitzGenusInequality := by
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff₂
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["Orders"]
+    m2["PlacesAbove"]
+    m3["Shift"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [HurwitzInequality.Orders](Orders.lean) · [HurwitzInequality.PlacesAbove](PlacesAbove.lean) · [ExactForms.Shift](../ExactForms/Shift.lean) · [ExactForms.Part02](../ExactForms/Part02.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ExactForms | 4 | [HurwitzInequality/Orders](Orders.lean) → [ExactForms/Part02](../ExactForms/Part02.lean) |
 | HurwitzFormula | 1 | [HurwitzInequality/Main](Main.lean) → [HurwitzFormula/Main](../HurwitzFormula/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

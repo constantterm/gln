@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part21/Main/
 
 [Lemmas/Part01](Part01.lean) → [Main/Part03](../Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L30) at line 30
+## Statement of `motivic_marked_statement_of_third_statement`
 
-~~~lean
-theorem motivic_marked_statement_of_third_statement (t3 : MotivicMarkedExtensions.S.T3) : MotivicMarkedExtensions.S.LG' := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L26) at line 26
+- $( \mathsf{t3} : \mathbf{N1} . S . \mathsf{T3} )$
 
-~~~lean
-theorem n_lq (t3 : MotivicMarkedExtensions.S.T3) : LQ' := by
-~~~
+Here $\mathbf{N1}$ denotes `MotivicMarkedExtensions`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . S . \mathsf{LG}^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem motivic_marked_statement_of_third_statement
+    (t3 : MotivicMarkedExtensions.S.T3) :
+    MotivicMarkedExtensions.S.LG'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part01"]
+    m2["Part03"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lemmas.Part02](Part02.lean) · [Lemmas.Part01](Part01.lean) · [Main.Part03](../Main/Part03.lean) · [Part23.Main](../../Part23/Main.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main | 1 | [Lemmas/Part01](Part01.lean) → [Main/Part03](../Main/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BernoulliDigits](BernoulliDigits.lean), importe
 
 [Cyclotomic/BernoulliDigits](BernoulliDigits.lean) → [SL2/Action](../../GroupTheory/SL2/Action.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BernoulliDigits.lean](BernoulliDigits.lean#L8) at line 8
+## Type of `ExponentPolynomial`
 
-~~~lean
-noncomputable def bernoulliOneOfFraction (m : ℤ) (D : ℕ) : R :=
-~~~
+In a related module on the import path, [Places.SmallerCurve](../../Statements/Places/SmallerCurve.lean#L20) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Digits.lean](Digits.lean#L6) at line 6
+- $( N \thinspace f \thinspace x_{1} \thinspace x_{2} : \mathbb{N} )$
 
-~~~lean
-def dig (l m n : ℕ) (η y : ZMod (l ^ n)) : ℕ := (η * y).val / l ^ (n - m)
-~~~
+The result has type
+
+$$
+\mathsf{Polynomial} \thinspace ( \mathsf{ZMod} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def ExponentPolynomial
+    (N f x₁ x₂ : ℕ) :
+    Polynomial (ZMod p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Action"]
+    m1["SmallerCurve"]
+    m2["BernoulliDigits"]
+    m3["CompatibleSystems"]
+    m4["ModularPowers"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m5 --> m1
+```
+
+[SL2.Action](../../GroupTheory/SL2/Action.lean) · [Places.SmallerCurve](../../Statements/Places/SmallerCurve.lean) · [Cyclotomic.BernoulliDigits](BernoulliDigits.lean) · [PadicExponents.CompatibleSystems](../../Algebra/PadicExponents/CompatibleSystems.lean) · [PadicExponents.ModularPowers](../../Algebra/PadicExponents/ModularPowers.lean) · [TripodFamily.Statement](../../GaloisRepresentations/TripodFamily/Statement.lean)
 
 ## Files here
 
@@ -46,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroupTheory | 4 | [Cyclotomic/BernoulliDigits](BernoulliDigits.lean) → [SL2/Action](../../GroupTheory/SL2/Action.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

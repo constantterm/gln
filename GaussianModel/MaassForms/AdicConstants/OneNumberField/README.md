@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [HardSubspace/Con
 
 [OneNumberField/Main](Main.lean) → [Conditioning/Main](../../HardSubspace/Conditioning/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `index_comp`
 
-~~~lean
-theorem WideFirst.θ_act (σ : finitary) (h : Good I k) : SemiconjBy (W.θ σ).1 (W.act k) (W.act fun n => (k n).move σ) :=
-~~~
+In this directory, [OneNumberField.OperatorEntries](OperatorEntries.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondConditioning.lean](SecondConditioning.lean#L117) at line 117
+- $( g )$
 
-~~~lean
-theorem exists_gaussian [h : Readings.HasRough] [Readings.HasEntropy] (swaps : (Neutral : Class L).HasSwaps) (B : GaussianFoundations.Statement.BitPermutationGraphs L) :
-~~~
+The conclusion is
+
+$$
+\mathsf{comp} \thinspace ( \mathsf{index} \thinspace g ) \thinspace k \thinspace x \thinspace y = k \thinspace ( x \thinspace \circ g ) \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_comp
+    (g) :
+    comp (index g) k x y = k (x ∘ g) y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chart"]
+    m1["OperatorEntries"]
+    m2["AdmissibleOperators"]
+    m3["OneNumberField.Defs"]
+    m4["NeutralFlag.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AdicConstants.Chart](../Chart.lean) · [OneNumberField.OperatorEntries](OperatorEntries.lean) · [OneNumberField.AdmissibleOperators](AdmissibleOperators.lean) · [OneNumberField.Defs](Defs.lean) · [NeutralFlag.Defs](../../HardSubspace/NeutralFlag/Defs.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HardSubspace | 5 | [OneNumberField/Main](Main.lean) → [Conditioning/Main](../../HardSubspace/Conditioning/Main.lean) |
 | LargeMatrices | 2 | [OneNumberField/Defs](Defs.lean) → [LargeMatrices/Basic](../LargeMatrices/Basic.lean) |
 | Arakelov | 1 | [OneNumberField/SecondConditioning](SecondConditioning.lean) → [HardSubspaces/FlagsAndThetaCode](../../../Arakelov/Spectrum/Points/HardSubspaces/FlagsAndThetaCode.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

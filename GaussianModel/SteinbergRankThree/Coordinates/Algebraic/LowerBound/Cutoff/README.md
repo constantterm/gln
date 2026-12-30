@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/LowerB
 
 [Cutoff/Main](Main.lean) → [LowerBound/JetDepth](../JetDepth.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `depth_le`
 
-~~~lean
-theorem exists_cutoff {v w : ℝ} (p : 0 < v) (l : v < w) (M : ℝ) (ρ : ℕ) : ∀ᶠ m in atTop, ∃ (χ : σ → AffineLeaf → Cl) (Ψ : _), IsCutoff v w M ρ m χ Ψ := by
-~~~
+In this directory, [Cutoff.Potential](Potential.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneVariableFactor.lean](OneVariableFactor.lean#L90) at line 90
+- $( p : 0 \le r )$
 
-~~~lean
-theorem norm_factor_mul_le (c : x ∈ levelSubgroup₈ (m + s)) (l : ‖ζ - dot z x‖ ≤ r) (g : 1 ≤ n * r) {d : ℝ} (p : 0 ≤ d) (u : k ≤ (n - d) * ℓ ^ (3 * m)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{depth} \thinspace z \thinspace m \thinspace r \le \mathsf{potential} \thinspace z \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_le
+    (p : 0 ≤ r) :
+    depth z m r ≤ potential z r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodeProducts"]
+    m1["Potential"]
+    m2["OneVariableFactor"]
+    m3["Main"]
+    m4["Binomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Interpolation.NodeProducts](../../../Interpolation/NodeProducts.lean) · [Cutoff.Potential](Potential.lean) · [Cutoff.OneVariableFactor](OneVariableFactor.lean) · [Cutoff.Main](Main.lean) · [Interpolation.Binomials](../../../Interpolation/Binomials.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetDepth.lean | 1 | [Cutoff/Main](Main.lean) → [LowerBound/JetDepth](../JetDepth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FourierVariablePoint](FourierVariablePoint.lean
 
 [SubfieldCoordinates/FourierVariablePoint](FourierVariablePoint.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FourierVariablePoint.lean](FourierVariablePoint.lean#L25) at line 25
+## Statement of `exists_den`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headPt_holds : ArtinAllFieldsProofs.Z.X.HeadPt := by
-~~~
+In this directory, [SubfieldCoordinates.CoordinateInverse](CoordinateInverse.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChangeMap.lean](BaseChangeMap.lean#L78) at line 78
+- $( x : k )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headUp_holds : ArtinAllFieldsProofs.Z.X.HeadUp := by
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , m \ne 0 \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( m : k ) \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_den
+    (x : k) :
+    ∃ m : ℕ, m ≠ 0 ∧ IsIntegral ℤ ((m : k) * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionByDensity"]
+    m1["CoordinateInverse"]
+    m2["FourierVariablePoint"]
+    m3["SmallLatticeIndex"]
+    m4["LocalCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SubfieldCoordinates.ExtensionByDensity](ExtensionByDensity.lean) · [SubfieldCoordinates.CoordinateInverse](CoordinateInverse.lean) · [SubfieldCoordinates.FourierVariablePoint](FourierVariablePoint.lean) · [SelfDualVolume.SmallLatticeIndex](../../Lattices/SelfDualVolume/SmallLatticeIndex.lean) · [LatticePairConfiguration.LocalCoordinates](../../Lattices/LatticePairConfiguration/LocalCoordinates.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 7 | [SubfieldCoordinates/BaseChangeMap](BaseChangeMap.lean) → [KatzArtinFormalism/IdeleRoots](../../LFunctions/KatzArtinFormalism/IdeleRoots.lean) |
 | HarmonicAnalysis | 6 | [SubfieldCoordinates/FourierVariablePoint](FourierVariablePoint.lean) → [SchwartzBoxes/Decomposition](../../HarmonicAnalysis/SchwartzBoxes/Decomposition.lean) |
 | Lattices | 5 | [SubfieldCoordinates/InducedPlaces](InducedPlaces.lean) → [LatticePairConfiguration/SupportCondition](../../Lattices/LatticePairConfiguration/SupportCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

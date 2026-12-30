@@ -16,17 +16,59 @@ One exit from this directory is [SumParameterComparison](SumParameterComparison.
 
 [LocalParameters/SumParameterComparison](SumParameterComparison.lean) → [EpsilonFactors/GenericIsobaricSum](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/GenericIsobaricSum.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumParameterComparison.lean](SumParameterComparison.lean#L6) at line 6
+## Statement of `cond_uniq`
 
-~~~lean
-theorem ArtinGalois.BrauerParameterFamilies.sumParameterComponentOfInputs_holds : ArtinGalois.BrauerParameterFamilies.SumParameterComponentOfInputs := by
-~~~
+In this directory, [LocalParameters.ArtinConductor](ArtinConductor.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockMap.lean](BlockMap.lean#L83) at line 83
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pick {a b : ℕ} (h : a = b) (Q : LocalCorrespondence.WD x a → Prop) (Y : LocalCorrespondence.WD x b)
-~~~
+- $\lbrace V : \mathsf{WD} \thinspace x \thinspace n \rbrace$
+
+- $\lbrace f \thinspace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hf} : \mathbf{N1} . \mathsf{IsCond} \thinspace V \thinspace f )$
+
+- $( \mathsf{hg} : \mathbf{N1} . \mathsf{IsCond} \thinspace V \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneDictionary`.
+
+The conclusion is
+
+$$
+f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cond_uniq
+    {n : ℕ}
+    {V : WD x n}
+    {f g : ℕ}
+    (hf : WeilDeligneDictionary.IsCond V f)
+    (hg : WeilDeligneDictionary.IsCond V g) :
+    f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conductors"]
+    m1["ArtinConductor"]
+    m2["SummandsUpperBound"]
+    m3["ConductorAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalLanglands.Conductors](../../../../Functoriality/Statements/Statements/LocalLanglands/Conductors.lean) · [LocalParameters.ArtinConductor](ArtinConductor.lean) · [ConductorBounds.SummandsUpperBound](../../GaloisRepresentations/ConductorBounds/SummandsUpperBound.lean) · [LocalParameters.ConductorAdditivity](ConductorAdditivity.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [LocalParameters/ConductorAdditivity](ConductorAdditivity.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | Assembly | 1 | [LocalParameters/SumParameterComparison](SumParameterComparison.lean) → [BaseChange/TowerStep](../../Assembly/BaseChange/TowerStep.lean) |
 | SolubleLayers | 1 | [LocalParameters/SumParameterComparison](SumParameterComparison.lean) → [EpsilonFactors/GenericIsobaricSum](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/GenericIsobaricSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

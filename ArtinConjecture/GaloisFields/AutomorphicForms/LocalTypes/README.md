@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalTypes/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L117) at line 117
+## Statement of `ArtinGalois.DC.typeP_holds`
 
-~~~lean
-theorem ArtinGalois.DC.typeP_holds : ArtinGalois.DC.LocalTypeProperties := by
-~~~
+In this directory, [LocalTypes.Main](Main.lean#L117) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `LocalTypeProperties`.
 
-~~~lean
-theorem last (hU : UnitaryLift.Unr E) (hO : Odd N) (h1 : 1 < N) (hD : DefiniteUnitaryGroup.Datum B N C S) (FF : DefiniteUnitaryGroup.FrameFacts F)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{DC} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.DC.typeP_holds :
+    ArtinGalois.DC.LocalTypeProperties
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["Main"]
+    m2["Part02"]
+    m3["LinearImplication"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalTypes.TensorProduct](TensorProduct.lean) · [LocalTypes.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) · [Assembly.LinearImplication](../../../SolubleLayers/Complements/LinearMethod/Assembly/LinearImplication.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalTypes/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

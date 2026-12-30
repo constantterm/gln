@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [SurfaceGroup
 
 [Assembly/Part01](Part01.lean) → [CurveTowers/DeepLevelGenus](../../SurfaceGroupActions/CurveTowers/DeepLevelGenus.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `doubleCoverCyclotomicAction_of_padicConstants`
 
-~~~lean
-theorem allOpenSubgroupTowerLevels_holds : allOpenSubgroupTowerLevels := allOpenSubgroupTowerLevels_of inF
-~~~
+In this directory, [Assembly.Part02](Part02.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L19) at line 19
+- $( Z : \mathbf{N1} )$
 
-~~~lean
-theorem doubleCoverCyclotomicAction_of_padicConstants (Z : PadicConstantsStatements) : SubPadicHypothesesMetProperly := doubleCoverCyclotomicAction_of_curveWithDoubleCover inF Z inH pk geometricGroup_co…
-~~~
+Here $\mathbf{N1}$ denotes `PadicConstantsStatements`, $\mathbf{N2}$ denotes `SubPadicHypothesesMetProperly`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem doubleCoverCyclotomicAction_of_padicConstants
+    (Z : PadicConstantsStatements) :
+    SubPadicHypothesesMetProperly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part02"]
+    m2["FiniteConstants"]
+    m3["DoubleCover"]
+    m4["Main"]
+    m5["MainReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Part03](Part03.lean) · [Assembly.Part02](Part02.lean) · [CurveGroupHomomorphisms.FiniteConstants](../FiniteConstants.lean) · [CurveGroupHomomorphisms.DoubleCover](../DoubleCover.lean) · [CurveGroupHomomorphisms.Main](../Main.lean) · [HomConjecture.MainReduction](../../HomConjecture/MainReduction.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SurfaceGroupActions | 3 | [Assembly/Part01](Part01.lean) → [CurveTowers/DeepLevelGenus](../../SurfaceGroupActions/CurveTowers/DeepLevelGenus.lean) |
 | HomConjecture | 2 | [Assembly/Part02](Part02.lean) → [HomConjecture/MainReduction](../../HomConjecture/MainReduction.lean) |
 | ProSigmaSurfaceGroups | 2 | [Assembly/Part01](Part01.lean) → [ProSigmaSurfaceGroups/CurveIffSolution](../../ProSigmaSurfaceGroups/CurveIffSolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

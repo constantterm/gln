@@ -16,17 +16,52 @@ One exit from this directory is [SimultaneousExchange](SimultaneousExchange.lean
 
 [Constants/SimultaneousExchange](SimultaneousExchange.lean) → [PiecesTheorem/CommonConstants](../../CommonConstants.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [SimultaneousExchange.lean](SimultaneousExchange.lean#L67) at line 67
+## Statement of `exists_ev`
 
-~~~lean
-theorem exists_roomy [NeZero d] (big : X.IsBig H) {κ : Cardinal.{0}} (large : ℵ₀ ≤ κ) (n₀) (E : Y.Sheaf H) : ∃ D : Second.Double n₀ E, Swaps κ (.id D.Y'.C) := by
-~~~
+In this directory, [Constants.UncountableExchange](UncountableExchange.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SparseCountableUltralimit.lean](SparseCountableUltralimit.lean#L91) at line 91
+- $\lbrace u : K \rbrace$
 
-~~~lean
-theorem Measure.exists_sparse [Algebra ℚ K] (μ : Measure σ) : ∃ C : Summit.Near.Copy K, ∀ {M : Set K} {J : Type} [Countable J] {α : J → Type} [∀ j, Fintype (α j)]
-~~~
+- $( l : \mathsf{Lies} \thinspace ( \mathsf{range} \thinspace \mathsf{even} ) \thinspace u )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{ev} \thinspace c = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ev
+    {u : K}
+    (l : Lies (range even) u) :
+    ∃ c, ev c = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddSubmodule"]
+    m1["UncountableExchange"]
+    m2["LargerField"]
+    m3["WeakModule"]
+    m4["SimultaneousExchange"]
+    m5["SparseCountable<br/>Ultralimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functor.OddSubmodule](../Functor/OddSubmodule.lean) · [Constants.UncountableExchange](UncountableExchange.lean) · [FieldExtension.LargerField](../../../NearSheaf/FieldExtension/LargerField.lean) · [Product.WeakModule](../../Matrices/Product/WeakModule.lean) · [Constants.SimultaneousExchange](SimultaneousExchange.lean) · [Constants.SparseCountableUltralimit](SparseCountableUltralimit.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommonConstants.lean | 1 | [Constants/SimultaneousExchange](SimultaneousExchange.lean) → [PiecesTheorem/CommonConstants](../../CommonConstants.lean) |
 | Diagonal | 1 | [Constants/WildTensor](WildTensor.lean) → [CoveredQuotients/HilbertPolynomials](../../../Diagonal/CoveredQuotients/HilbertPolynomials.lean) |
 | Robustness | 1 | [Constants/CommutingSections](CommutingSections.lean) → [Relations/DefectsAndLengths](../../../Robustness/QuotientComparison/Relations/DefectsAndLengths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

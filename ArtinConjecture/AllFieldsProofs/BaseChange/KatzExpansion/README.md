@@ -16,11 +16,50 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [BaseCh
 
 [KatzExpansion/Expansion](Expansion.lean) → [Towers/Katz](../../../AllFields/BaseChange/Towers/Katz.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L170) at line 170
+## Statement of `isUnit_taylor`
 
-~~~lean
-theorem residue_chr_ne {n : ℕ} {x : Pt O (S.Tor n) A} {w : Place p} (hw : w ∉ S) {φ : F.G} (hφ : w.IsFrob F.G φ)
-~~~
+In this directory, [KatzExpansion.Expansion](Expansion.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{Pt} \thinspace O \thinspace \Gamma \thinspace A )$
+
+- $\lbrace \mu : \mathsf{Iwasawa} \thinspace O \thinspace \Gamma \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x . \mathsf{taylor} \thinspace \mu ) \leftrightarrow \mathsf{IsUnit} \thinspace ( x \thinspace \mu )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_taylor
+    (x : Pt O Γ A)
+    {μ : Iwasawa O Γ} :
+    IsUnit (x.taylor μ) ↔ IsUnit (x μ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Expansion"]
+    m2["ZetaChangeOfLevel"]
+    m3["InitialPoints"]
+    m4["Katz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacterSpaces.Basic](../../../AllFields/CharacterSpaces/Basic.lean) · [KatzExpansion.Expansion](Expansion.lean) · [Towers.ZetaChangeOfLevel](../../../AllFields/BaseChange/Towers/ZetaChangeOfLevel.lean) · [Main.InitialPoints](../../../AllFields/BaseChange/Main/InitialPoints.lean) · [Towers.Katz](../../../AllFields/BaseChange/Towers/Katz.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [KatzExpansion/Expansion](Expansion.lean) → [Towers/Katz](../../../AllFields/BaseChange/Towers/Katz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

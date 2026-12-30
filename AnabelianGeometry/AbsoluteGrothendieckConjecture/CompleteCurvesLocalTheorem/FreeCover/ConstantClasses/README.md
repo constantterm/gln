@@ -16,17 +16,52 @@ One exit from this directory is [ActionCommutesWithDifferential](ActionCommutesW
 
 [ConstantClasses/ActionCommutesWithDifferential](ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../../SenMatrixAtOrigin/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionCommutesWithDifferential.lean](ActionCommutesWithDifferential.lean#L40) at line 40
+## Statement of `mem_base_constants_iff`
 
-~~~lean
-theorem action_commutes_deriv (p : ℕ) [Fact p.Prime] (hD : ClosedSurfaceClasses.UnconditionalSenOperator.EquivariantMapCommutesSenOperator p) : Dth_Cut p := by
-~~~
+In this directory, [ConstantClasses.TateBoundApproximation](TateBoundApproximation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( s : \mathsf{Src} \thinspace z )$
 
-~~~lean
-def BaseOverPointExists : Prop := MarkedGroupDataExist₂ p → EmbeddingStatement p → BaseStatement p → ∀ (X : Ctx p) (M : Mod X) (z : Pt M), Nonempty (Src z)
-~~~
+- $( x : s . G . \mathsf{CC} )$
+
+The conclusion is
+
+$$
+x \in s . S . C \leftrightarrow x \in s . G . C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_base_constants_iff
+    (s : Src z)
+    (x : s.G.CC) :
+    x ∈ s.S.C ↔ x ∈ s.G.C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.TateBoundApproximation"]
+    m2["Statement"]
+    m3["TateBoundOverBase"]
+    m4["TateBoundGaussField"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.TateBoundApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantClasses.Notation](Notation.lean) · [ConstantClasses.TateBoundApproximation](TateBoundApproximation.lean) · [ConstantClasses.Statement](Statement.lean) · [ConstantClasses.TateBoundOverBase](TateBoundOverBase.lean) · [ConstantClasses.TateBoundGaussField](TateBoundGaussField.lean) · [ConstantClasses.TateBoundApproximation](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/TateBoundApproximation.lean)
 
 ## Files here
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 26 | [ConstantClasses/ActionCommutesWithDifferential](ActionCommutesWithDifferential.lean) → [ConstantClasses/ActionCommutesWithDifferential](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/ActionCommutesWithDifferential.lean) |
 | ConstantClasses | 3 | [ConstantClasses/Main](Main.lean) → [ConstantClasses/PlaneCycles](../../ConstantClasses/PlaneCycles.lean) |
 | SenMatrixAtOrigin | 3 | [ConstantClasses/ActionCommutesWithDifferential](ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../../SenMatrixAtOrigin/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

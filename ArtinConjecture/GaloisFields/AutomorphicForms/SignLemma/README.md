@@ -16,17 +16,75 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SignLemma/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `hkRel_unique`
 
-~~~lean
-theorem ArtinGalois.ConsequencesOfLocalLanglands.galoisSignOfLocalLanglands_holds : ArtinGalois.ConsequencesOfLocalLanglands.GaloisSignOfLocalLanglands :=
-~~~
+In this directory, [SignLemma.HeckeOperatorCochains](HeckeOperatorCochains.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromCochainModel.lean](FromCochainModel.lean#L10) at line 10
+- $\lbrace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.galoisSignOfDeRham_holds : ArtinGalois.HarmonicFormComparison.GaloisSignOfDeRham := by
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace \mathbb{C} \thinspace V ]$
+
+$$
+( U : \mathsf{Subgroup} \thinspace ( \mathsf{FiniteAdelicGL}_{11} \thinspace D ) )
+$$
+
+$$
+( t : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
+
+- $\lbrace i : \mathbb{N} \rbrace$
+
+- $\lbrace \omega \thinspace a \thinspace b : \mathsf{Alt} \thinspace D \thinspace V \thinspace i \rbrace$
+
+- $( \mathsf{ha} : \mathbf{N1} \thinspace D \thinspace U \thinspace t \thinspace \omega \thinspace a )$
+
+- $( \mathsf{hb} : \mathbf{N1} \thinspace D \thinspace U \thinspace t \thinspace \omega \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `IsHeckeImageCochain`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hkRel_unique
+    {V : Type}
+    [AddCommGroup V]
+    [Module ℂ V]
+    (U : Subgroup (FiniteAdelicGL₁₁ D))
+    (t : FiniteAdelicGL₁₁ D)
+    {i : ℕ}
+    {ω a b : Alt D V i}
+    (ha : IsHeckeImageCochain D U t ω a)
+    (hb : IsHeckeImageCochain D U t ω b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisHeckeAction"]
+    m1["HeckeOperatorCochains"]
+    m2["FromCochainModel"]
+    m3["DifferentialSum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CochainModel.GaloisHeckeAction](../../Statements/CochainModel/GaloisHeckeAction.lean) · [SignLemma.HeckeOperatorCochains](HeckeOperatorCochains.lean) · [SignLemma.FromCochainModel](FromCochainModel.lean) · [HeckeChainMap.DifferentialSum](../HeckeChainMap/DifferentialSum.lean)
 
 ## Files here
 
@@ -60,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SignLemma/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | HeckeChainMap | 1 | [SignLemma/HeckeOperatorCochains](HeckeOperatorCochains.lean) → [HeckeChainMap/DifferentialSum](../HeckeChainMap/DifferentialSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Control](Control.lean), imported by [DiagonalAr
 
 [PieceSystems/Control](Control.lean) → [Windows/PieceSystems](../PieceSystems.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Control.lean](Control.lean#L85) at line 85
+## Statement of `nth_ex`
 
-~~~lean
-lemma fn_window_control (hst : ∀ v i, IsDecodedObservable m (2 ^ m) (st v i)) (hop : ∀ v c, IsDecodedObservable m (2 ^ m) (op v c)) (hJ : J = m + 1)
-~~~
+In this directory, [PieceSystems.Packing](Packing.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slots.lean](Slots.lean#L140) at line 140
+- $\lbrace S : \mathsf{It} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-lemma weight_le_any {Z : ℕ} (hγ : 1 ≤ γ) (hZ : 1 ≤ Z) (h : card (C ⊕ Λ) ≤ 2 * Z) :
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{cn} \thinspace S \le n )$
+
+- $( j : \mathsf{It} )$
+
+The conclusion is
+
+$$
+S \thinspace j \leftrightarrow \exists s : \mathsf{Fin} \thinspace n , \mathsf{nth} \thinspace S \thinspace s = \mathsf{some} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nth_ex
+    {S : It → Prop}
+    {n : ℕ}
+    (h : cn S ≤ n)
+    (j : It) :
+    S j ↔ ∃ s : Fin n, nth S s = some j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComputedFunctions"]
+    m1["Packing"]
+    m2["Slots"]
+    m3["Evaluator"]
+    m4["Control"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Windows.ComputedFunctions](../ComputedFunctions.lean) · [PieceSystems.Packing](Packing.lean) · [PieceSystems.Slots](Slots.lean) · [Windows.Evaluator](../Evaluator.lean) · [PieceSystems.Control](Control.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PieceSystems.lean | 1 | [PieceSystems/Control](Control.lean) → [Windows/PieceSystems](../PieceSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Units/M
 
 [Twisted/Main](Main.lean) → [Units/Main](../Units/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `bounded`
 
-~~~lean
-theorem hasThetas_first : (dual O.isGround).HasThetas fun φ => H.rho 0 (Test.realPartFourierTransform φ) := hasThetas_dual _ O.base (H.hasCross m O emb pt)
-~~~
+In this directory, [Twisted.OscillatingProfiles](OscillatingProfiles.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterEquidistribution.lean](CharacterEquidistribution.lean#L58) at line 58
+- $( \chi : \mathsf{PhaseProfile} \thinspace G )$
 
-~~~lean
-@[simp] theorem wave_shift_shift_eq_psi (ξ u : Fin n → 𝔸) : wave (shift ξ) (shift u) = psi (tw ξ ⬝ᵥ u) := rfl
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Profile} \thinspace G , \forall u \thinspace z , \chi \thinspace u \thinspace z \le B \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded
+    (χ : PhaseProfile G) :
+    ∃ B : Profile G, ∀ u z, χ u z ≤ B u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor"]
+    m1["OscillatingProfiles"]
+    m2["Character<br/>Equidistribution"]
+    m3["CrossRatios"]
+    m4["Oscillating<br/>ProfileCalculus"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.Divisor](../../MaassForms/Curve/Divisor.lean) · [Twisted.OscillatingProfiles](OscillatingProfiles.lean) · [Twisted.CharacterEquidistribution](CharacterEquidistribution.lean) · [Twisted.CrossRatios](CrossRatios.lean) · [Twisted.OscillatingProfileCalculus](OscillatingProfileCalculus.lean)
 
 ## Subdirectories
 
@@ -96,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 1 | [Twisted/Main](Main.lean) → [Base/BoundedHeights](../Base/BoundedHeights.lean) |
 | FormsAsCovers | 1 | [Twisted/Basic](Basic.lean) → [Bands/Units](../../FormsAsCovers/FibrePowers/Bands/Units.lean) |
 | Units | 1 | [Twisted/Main](Main.lean) → [Units/Main](../Units/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [JInvariantExpansion](JInvariantExpansion.lean),
 
 [Expansions/JInvariantExpansion](JInvariantExpansion.lean) → [Hecke/Isogeny](../Hecke/Isogeny.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [JInvariantExpansion.lean](JInvariantExpansion.lean#L167) at line 167
+## Statement of `exists_eq_jInvariant_and_le_im`
 
-~~~lean
-theorem le_norm_intCast_mul_add {c d : ℤ} (ne : c * (τ : ℂ) + d ≠ 0) {y : ℝ} (le_one : y ≤ 1)
-~~~
+In this directory, [Expansions.JInvariantExpansion](JInvariantExpansion.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentSeries.lean](LaurentSeries.lean#L200) at line 200
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem cyclotomicIntegers_le (O : ValuationSubring ℂ) : cyclotomicIntegers N ≤ O.toSubring := by
-~~~
+The conclusion is
+
+$$
+\exists \tau , z = \mathsf{jInvariant} \thinspace \tau \land 3 / 4 \le \tau . \mathsf{im}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_jInvariant_and_le_im
+    (z : ℂ) :
+    ∃ τ, z = jInvariant τ ∧ 3 / 4 ≤ τ.im
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelOne"]
+    m1["JInvariantExpansion"]
+    m2["LemmasPart03"]
+    m3["Isogeny"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Expansions.LevelOne](LevelOne.lean) · [Expansions.JInvariantExpansion](JInvariantExpansion.lean) · [Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Hecke.Isogeny](../Hecke/Isogeny.lean) · [Functions.Basic](../Functions/Basic.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Functions | 2 | [Expansions/JInvariantExpansion](JInvariantExpansion.lean) → [Functions/Basic](../Functions/Basic.lean) |
 | Hecke | 1 | [Expansions/JInvariantExpansion](JInvariantExpansion.lean) → [Hecke/Isogeny](../Hecke/Isogeny.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Fi
 
 [StableMultiplicities/Main](Main.lean) → [FibrePowers/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `along_along_inv`
 
-~~~lean
-theorem Smallness.IsRuler.nonempty_stable (w : 𝓣.IsRuler 𝒰 W) : Nonempty (𝓣.Stable 𝒰 W) := by
-~~~
+In this directory, [StableMultiplicities.Basic](Basic.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L69) at line 69
+- $( p : 0 \lt t )$
 
-~~~lean
-theorem HasFewFunctionsInMean.petridis (h : HasFewFunctionsInMean k 𝒰 (T * V) κ v) (r : k.Rich) (p : ∀ n, 0 < κ n) (p' : ∀ n, 0 < κ' n) (K0 : 0 < K) (u0 : 0 < u) (c0 : 0 < c)
-~~~
+- $( N : I \to \mathsf{Sys} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\varphi . \mathsf{along} \thinspace t \thinspace ( \varphi . \mathsf{along} \thinspace t^{-1} \thinspace N ) = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem along_along_inv
+    (p : 0 < t)
+    (N : I → Sys Ω) :
+    φ.along t (φ.along t⁻¹ N) = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Counting"]
+    m1["Basic"]
+    m2["Mean"]
+    m3["Rays"]
+    m4["Hulls"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FibrePowers.Counting](../Counting.lean) · [StableMultiplicities.Basic](Basic.lean) · [StableMultiplicities.Mean](Mean.lean) · [Fraction.Rays](../Fraction/Rays.lean) · [Fraction.Hulls](../Fraction/Hulls.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dimension | 1 | [StableMultiplicities/Mean](Mean.lean) → [Dimension/UpperBound](../Dimension/UpperBound.lean) |
 | Main.lean | 1 | [StableMultiplicities/Main](Main.lean) → [FibrePowers/Main](../Main.lean) |
 | Volume | 1 | [StableMultiplicities/Basic](Basic.lean) → [Volume/Count](../Volume/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

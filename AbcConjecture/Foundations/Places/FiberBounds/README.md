@@ -16,17 +16,46 @@ One exit from this directory is [AbcPointBound/Nodes](AbcPointBound/Nodes.lean),
 
 [AbcPointBound/Nodes](AbcPointBound/Nodes.lean) → [CurveFibres/TaylorImage](../../../NumberFields/AllDegrees/Laws/CurveFibres/TaylorImage.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbcPointBound/Nodes.lean](AbcPointBound/Nodes.lean#L154) at line 154
+## Statement of `RR_eq_zero_or_one_le`
 
-~~~lean
-theorem length_lattice_eq_mean_add (hz : IsIntegerLabel z R) : FiniteLengthSystem.lg (filtrationLattice z R) = z.mean + R * M.mass := by
-~~~
+In this directory, [FiberBounds.PointEvaluation](PointEvaluation.lean#L67) gives the following theorem. Section variables and instances remain in scope.
 
-From [PointEvaluation/Forms.lean](PointEvaluation/Forms.lean#L144) at line 144
+The conclusion is
 
-~~~lean
-theorem norm_centering_le_of_isIntegerLabel {y : A.M.F} {R : ℕ} (hy : IsIntegerLabel y R) : nrm y.ctr ≤ R := by
-~~~
+$$
+E . \mathsf{RR} = 0 \lor ( 1 : \mathbb{R} ) \le E . \mathsf{RR} \land ( 1 : \mathbb{R} ) \le E . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RR_eq_zero_or_one_le :
+    E.RR = 0 ∨ (1 : ℝ) ≤ E.RR ∧ (1 : ℝ) ≤ E.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Primes"]
+    m1["PointEvaluation"]
+    m2["SectionHeight"]
+    m3["Sum"]
+    m4["AbcPointBound"]
+    m5["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointEvaluation.Primes](PointEvaluation/Primes.lean) · [FiberBounds.PointEvaluation](PointEvaluation.lean) · [FiberBounds.SectionHeight](SectionHeight.lean) · [PointEvaluation.Sum](PointEvaluation/Sum.lean) · [FiberBounds.AbcPointBound](AbcPointBound.lean) · [AbcPointBound.UpperBound](AbcPointBound/UpperBound.lean)
 
 ## Subdirectories
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 27 | [AbcPointBound/Nodes](AbcPointBound/Nodes.lean) → [CurveFibres/TaylorImage](../../../NumberFields/AllDegrees/Laws/CurveFibres/TaylorImage.lean) |
 | HeightLaws.lean | 5 | [FiberBounds/AbcPointBound](AbcPointBound.lean) → [Places/HeightLaws](../HeightLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

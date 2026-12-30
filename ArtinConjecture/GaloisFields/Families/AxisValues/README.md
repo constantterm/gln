@@ -16,17 +16,47 @@ One exit from this directory is [CoreMain](CoreMain.lean), imported by [Assembly
 
 [AxisValues/CoreMain](CoreMain.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoreMain.lean](CoreMain.lean#L10) at line 10
+## Statement of `gl_fin_one_mul_entry`
 
-~~~lean
-theorem n_join_holds : N_join := by
-~~~
+In this directory, [AxisValues.CofinitePlaces](CofinitePlaces.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctBlocks.lean](DistinctBlocks.lean#L102) at line 102
+- $( x \thinspace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace ( \mathsf{Ql} \thinspace B . p ) )$
 
-~~~lean
-theorem ArtinGalois.Fam.InertHeckePolyShape.n_join2_holds : ArtinGalois.Fam.InertHeckePolyShape.FamilyValueOfAxisValues := by
-~~~
+The conclusion is
+
+$$
+( x \cdot y ) . \mathsf{val} \thinspace 0 \thinspace 0 = x . \mathsf{val} \thinspace 0 \thinspace 0 \cdot y . \mathsf{val} \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gl_fin_one_mul_entry
+    (x y : GL (Fin 1) (Ql B.p)) :
+    (x * y).val 0 0 = x.val 0 0 * y.val 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShapeStatements"]
+    m1["CofinitePlaces"]
+    m2["CoreMain"]
+    m3["FirstConclusion"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AxisValues.ShapeStatements](ShapeStatements.lean) · [AxisValues.CofinitePlaces](CofinitePlaces.lean) · [AxisValues.CoreMain](CoreMain.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [ArithmeticCharacters.Statement](../ArithmeticCharacters/Statement.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxisFrobenius | 3 | [AxisValues/PairValuation](PairValuation.lean) → [AxisFrobenius/ValuationAssembly](../AxisFrobenius/ValuationAssembly.lean) |
 | Statements | 2 | [AxisValues/CoreStatements](CoreStatements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | ArithmeticCharacters | 1 | [AxisValues/ShapeStatements](ShapeStatements.lean) → [ArithmeticCharacters/Statement](../ArithmeticCharacters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

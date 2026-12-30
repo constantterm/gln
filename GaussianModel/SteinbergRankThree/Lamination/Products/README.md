@@ -16,17 +16,49 @@ One exit from this directory is [SectionsOfCopies](SectionsOfCopies.lean), impor
 
 [Products/SectionsOfCopies](SectionsOfCopies.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionsOfCopies.lean](SectionsOfCopies.lean#L115) at line 115
+## Statement of `joins_pi`
 
-~~~lean
-theorem sub_T_copy (ρ) : (T.copy g).sub ((L.copy g).T j ρ) = perm g (T.sub (L.T j ρ)) :=
-~~~
+In this directory, [Products.ProductCharts](ProductCharts.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Labels.lean](Labels.lean#L148) at line 148
+- $\lbrace u \thinspace v : \forall a , V \thinspace a \thinspace i \rbrace$
 
-~~~lean
-theorem in_copy (g : Equiv.Perm Site) {Λ} {s : P → Bop K} : (L.copy g).In Λ (fun z => g • s z) ↔ L.In Λ s :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{pi} \thinspace R \thinspace d ) . \mathsf{Joins} \thinspace u \thinspace v \thinspace x \thinspace y \leftrightarrow \forall a , ( R \thinspace a ) . \mathsf{Joins} \thinspace ( u \thinspace a ) \thinspace ( v \thinspace a ) \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joins_pi
+    {u v : ∀ a, V a i} :
+    (pi R d).Joins u v x y ↔ ∀ a, (R a).Joins (u a) (v a) x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorProduct"]
+    m1["ProductCharts"]
+    m2["OrdinaryOperatorLaws"]
+    m3["Bipolar"]
+    m4["Mixtures"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Products.OperatorProduct](OperatorProduct.lean) · [Products.ProductCharts](ProductCharts.lean) · [Adic.OrdinaryOperatorLaws](../../Adic/OrdinaryOperatorLaws.lean) · [TameFamilies.Bipolar](../../Labels/TameFamilies/Bipolar.lean) · [Products.Mixtures](Mixtures.lean) · [Kunneth.Defs](../../LineBundles/Product/Kunneth/Defs.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameRank | 3 | [Products/Lemmas](Lemmas.lean) → [FrameRank/LowerBounds](../FrameRank/LowerBounds.lean) |
 | Picard | 2 | [Products/SectionsOfCopies](SectionsOfCopies.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) |
 | Cells | 1 | [Products/Lemmas](Lemmas.lean) → [Cells/Frame](../Cells/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

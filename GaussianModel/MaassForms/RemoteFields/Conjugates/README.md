@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [Arithmetic/Clo
 
 [Conjugates/Basic](Basic.lean) → [Closure/ClosedFields](../../../RankTwo/Arithmetic/Closure/ClosedFields.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L45) at line 45
+## Statement of `exists_over`
 
-~~~lean
-theorem exists_amalgam (h : FlatExt f) (s : HasNoNewConstants f) (e : SitedFieldEmbedding K E) :
-~~~
+In this directory, [Conjugates.Basic](Basic.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( j : \mathbf{N1} \thinspace E \thinspace \Omega )$
 
-~~~lean
-structure Over (K : Lin) [Tensor K] where
-~~~
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+\exists ( M : \mathsf{Over} \thinspace E ) \thinspace ( \sigma : \mathbf{N1} \thinspace M . \Omega \thinspace \Omega ) , \sigma . \mathsf{comp} \thinspace M . j = j \land \sigma . \mathsf{range} = \mathsf{old} \thinspace j . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (j : SitedFieldEmbedding E Ω) :
+    ∃ (M : Over E) (σ : SitedFieldEmbedding M.Ω Ω), σ.comp M.j = j ∧ σ.range = old j.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Hensel"]
+    m3["RichSubfields"]
+    m4["ClosedFields"]
+    m5["FlatExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conjugates.Defs](Defs.lean) · [Conjugates.Basic](Basic.lean) · [Nullstellensatz.Hensel](../../../Foundations/Statement/Nullstellensatz/Hensel.lean) · [RichFields.RichSubfields](../../RichFields/RichSubfields.lean) · [Closure.ClosedFields](../../../RankTwo/Arithmetic/Closure/ClosedFields.lean) · [AlgebraicClasses.FlatExtensions](../../../SteinbergRankThree/Descent/AlgebraicClasses/FlatExtensions.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [Conjugates/Basic](Basic.lean) → [PairingRank/ClassCountBound](../../../SteinbergForms/Minors/PairingRank/ClassCountBound.lean) |
 | RankTwo | 1 | [Conjugates/Basic](Basic.lean) → [Closure/ClosedFields](../../../RankTwo/Arithmetic/Closure/ClosedFields.lean) |
 | SteinbergRankThree | 1 | [Conjugates/Basic](Basic.lean) → [AlgebraicClasses/FlatExtensions](../../../SteinbergRankThree/Descent/AlgebraicClasses/FlatExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

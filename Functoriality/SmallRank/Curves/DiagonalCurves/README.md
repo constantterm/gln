@@ -16,17 +16,48 @@ One exit from this directory is [PlacesAndInertia](PlacesAndInertia.lean), impor
 
 [DiagonalCurves/PlacesAndInertia](PlacesAndInertia.lean) → [LocalGlobalCompatibility/MultiplicativeLocalFactor](../../EllipticCurves/LocalGlobalCompatibility/MultiplicativeLocalFactor.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAndInertia.lean](PlacesAndInertia.lean#L895) at line 895
+## Statement of `mem_monicPolysOfDegree`
 
-~~~lean
-theorem projectionDatum : DiagonalCurves.T.PowerResidueIsRayClassChar := by
-~~~
+In this directory, [DiagonalCurves.Stickelberger](Stickelberger.lean#L516) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterCounting.lean](CharacterCounting.lean#L1825) at line 1825
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem stk : T.StickelbergerTeichmuller := by
-~~~
+- $\lbrace f : k [ X ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `MonicPolysOfDegree`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace k \thinspace d \leftrightarrow f . \mathsf{Monic} \land f . \mathsf{natDegree} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_monicPolysOfDegree
+    {d : ℕ}
+    {f : k[X]} :
+    f ∈ MonicPolysOfDegree k d ↔ f.Monic ∧ f.natDegree = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stickelberger"]
+    m1["CharacterCounting"]
+    m2["PlacesAndInertia"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DiagonalCurves.Stickelberger](Stickelberger.lean) · [DiagonalCurves.CharacterCounting](CharacterCounting.lean) · [DiagonalCurves.PlacesAndInertia](PlacesAndInertia.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 5 | [DiagonalCurves/PlacesAndInertia](PlacesAndInertia.lean) → [NonPolarizable/LevelsAndLattices](../../../../Reciprocity/RegularWeight/AutomorphicForms/NonPolarizable/LevelsAndLattices.lean) |
 | ClassFieldTheory | 2 | [DiagonalCurves/PlacesAndInertia](PlacesAndInertia.lean) → [HeckeCharacters/CharacterLifting](../../ClassFieldTheory/HeckeCharacters/CharacterLifting.lean) |
 | AbelianVarieties | 1 | [DiagonalCurves/PlacesAndInertia](PlacesAndInertia.lean) → [PotentialRealMultiplication/RealCoefficients](../../AbelianVarieties/PotentialRealMultiplication/RealCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

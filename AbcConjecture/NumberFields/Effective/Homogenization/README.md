@@ -16,17 +16,50 @@ One exit from this directory is [HomogenizationLaws](HomogenizationLaws.lean), i
 
 [Homogenization/HomogenizationLaws](HomogenizationLaws.lean) → [Homogeneous/Main](../../AllDegrees/Homogenisation/Homogeneous/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomogenizationLaws.lean](HomogenizationLaws.lean#L214) at line 214
+## Statement of `homogenisationEta_bounds`
 
-~~~lean
-theorem homLaws : HomLaws := by
-~~~
+In this directory, [Homogenization.DatumHypotheses](DatumHypotheses.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimePowerRepresentatives.lean](PrimePowerRepresentatives.lean#L50) at line 50
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem reps_of_congr : RepsOfCongr := by
-~~~
+- $( \mathsf{hk} : 1 \le k )$
+
+Here $\mathbf{N1}$ denotes `homogenisationEta`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace k \land \mathbf{N1} \thinspace k \le 1 / 40
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homogenisationEta_bounds
+    (k : ℕ)
+    (hk : 1 ≤ k) :
+    0 < homogenisationEta k ∧ homogenisationEta k ≤ 1 / 40
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementDatum"]
+    m1["DatumHypotheses"]
+    m2["Main"]
+    m3["RelationTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Homogenization.StatementDatum](StatementDatum.lean) · [Homogenization.DatumHypotheses](DatumHypotheses.lean) · [Homogenization.Main](Main.lean) · [Homogenization.RelationTransfer](RelationTransfer.lean)
 
 ## Files here
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scale | 3 | [Homogenization/AdmissibleValues](AdmissibleValues.lean) → [Scale/Shape](../Scale/Shape.lean) |
 | GridTemplates | 2 | [Homogenization/PrimePowerRepresentatives](PrimePowerRepresentatives.lean) → [GridTemplates/CalculusOfTemplates](../../GridTemplates/CalculusOfTemplates.lean) |
 | SizeFunction | 1 | [Homogenization/StatementFractionCalculus](StatementFractionCalculus.lean) → [SizeFunction/Statements](../../SizeFunction/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

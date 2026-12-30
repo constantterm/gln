@@ -16,17 +16,51 @@ One exit from this directory is [SectionSpace](SectionSpace.lean), imported by [
 
 [Splitting/SectionSpace](SectionSpace.lean) → [GaussNorms/Main](../../Splitting/GaussNorms/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionSpace.lean](SectionSpace.lean#L454) at line 454
+## Statement of `vnorm_zero`
 
-~~~lean
-theorem sectionsOfGrowthLe_mono (B : polydiscConnectionBundle p C' g act d) (x : C') {t t' : ℝ} (h : t ≤ t') (r : ℝ) :
-~~~
+In this directory, [Splitting.SectionSpace](SectionSpace.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingTheorem.lean](SplittingTheorem.lean#L55) at line 55
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem classSplittingTheorem_final (hdp : AbsoluteGrothendieck.PadicPeriodAnalysis.CharacteristicPolynomial.stableBasisPairRadiusChange) : classSplittingTheorem :=
-~~~
+Here $\mathbf{N1}$ denotes `vectorGaussNorm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace r \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vnorm_zero
+    (r : ℝ) :
+    vectorGaussNorm r (0 : Fin n → MvPowerSeries (Fin g) C') = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["SectionSpace"]
+    m2["Splitting"]
+    m3["BoundedOperators"]
+    m4["Main"]
+    m5["Subbundle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateAlgebra.GaussNorm](../TateAlgebra/GaussNorm.lean) · [Splitting.SectionSpace](SectionSpace.lean) · [Statements.Splitting](../Statements/Splitting.lean) · [Splitting.BoundedOperators](BoundedOperators.lean) · [Splitting.Main](Main.lean) · [Splitting.Subbundle](Subbundle.lean)
 
 ## Files here
 
@@ -96,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeights | 1 | [Splitting/SectionSpace](SectionSpace.lean) → [SenOperator/ConstantTermDifferentiability](../../HodgeTateWeights/SenOperator/ConstantTermDifferentiability.lean) |
 | SenModuleBundle | 1 | [Splitting/SectionSpace](SectionSpace.lean) → [LeafBundle/BlockMatrices](../../SenModuleBundle/LeafBundle/BlockMatrices.lean) |
 | Splitting | 1 | [Splitting/SectionSpace](SectionSpace.lean) → [GaussNorms/Main](../../Splitting/GaussNorms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

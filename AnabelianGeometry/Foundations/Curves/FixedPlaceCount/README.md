@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [FixedPlaceCount/Main](Main.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `piK_yP_eq_comap`
 
-~~~lean
-theorem fixedPlacePairCount_holds : FixedPlacePairCount := by
-~~~
+In this directory, [FixedPlaceCount.PlaceBelow](PlaceBelow.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiberFiniteness.lean](FiberFiniteness.lean#L18) at line 18
+- $( x : \mathsf{HPlace} \thinspace ( \mathsf{kk} \thinspace p \thinspace K ) \thinspace L^{\prime} )$
 
-~~~lean
-theorem fib_fin (hp : p.Prime) (ka : Type) [Field ka] [Finite ka] [CharP ka p] [Algebra ka K]
-~~~
+The conclusion is
+
+$$
+\mathsf{piK} \thinspace p \thinspace K \thinspace ( \mathsf{yP} \thinspace L^{\prime} \thinspace \mathsf{h1} \thinspace x ) = x . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piK_yP_eq_comap
+    (x : HPlace (kk p K) L') :
+    piK p K (yP L' h1 x) = x.1.comap (algebraMap K L')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusOnPlaces"]
+    m1["PlaceBelow"]
+    m2["Restriction"]
+    m3["Transitivity"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedPlaceCount.FrobeniusOnPlaces](FrobeniusOnPlaces.lean) · [FixedPlaceCount.PlaceBelow](PlaceBelow.lean) · [FixedPlaceCount.Restriction](Restriction.lean) · [FixedPlaceCount.Transitivity](Transitivity.lean) · [FixedPlaceCount.Part07](Part07.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FixedPlaceCount/Main](Main.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

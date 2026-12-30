@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [BaseChangeMap/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `two_mul_normalizingExponent`
 
-~~~lean
-theorem ArtinGalois.Fam.heckeBaseChangeTheorems_holds : ArtinGalois.Fam.HeckeBaseChangeImplication := by
-~~~
+In this directory, [BaseChangeMap.ImageOfHeckeOperators](ImageOfHeckeOperators.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesBelow.lean](PlacesBelow.lean#L100) at line 100
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem nu_snd [CanP] (L : DatumLiesOver D D') (g : WeightGroup D') : (L.ν (g, 1)).2 = 1 := by
-~~~
+- $( \mathsf{hi} : i \le 2 \cdot B . b + 1 )$
+
+The conclusion is
+
+$$
+2 \cdot \mathsf{dd} \thinspace B \thinspace i = i \cdot ( 2 \cdot B . b + 1 - i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_normalizingExponent
+    {i : ℕ}
+    (hi : i ≤ 2 * B.b + 1) :
+    2 * dd B i = i * (2 * B.b + 1 - i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaMapLimit"]
+    m1["ImageOfHeckeOperators"]
+    m2["Symmetric<br/>FunctionsOfPowers"]
+    m3["NonAbelianNotEisenstein"]
+    m4["PowersOfRoots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChangeMap.IwasawaMapLimit](IwasawaMapLimit.lean) · [BaseChangeMap.ImageOfHeckeOperators](ImageOfHeckeOperators.lean) · [BaseChangeMap.SymmetricFunctionsOfPowers](SymmetricFunctionsOfPowers.lean) · [EisensteinPoints.NonAbelianNotEisenstein](../../Families/EisensteinPoints/NonAbelianNotEisenstein.lean) · [BaseChangeMap.PowersOfRoots](PowersOfRoots.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 11 | [BaseChangeMap/IwasawaMapLimit](IwasawaMapLimit.lean) → [SliceRings/CompletedGroupRings](../../Families/SliceRings/CompletedGroupRings.lean) |
 | Assembly | 1 | [BaseChangeMap/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | Parts | 1 | [BaseChangeMap/PlacesBelow](PlacesBelow.lean) → [Parts/Part02](../../Parts/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

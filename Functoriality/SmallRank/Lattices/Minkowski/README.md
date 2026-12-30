@@ -16,17 +16,47 @@ One exit from this directory is [LatticeWithoutShortVectors](LatticeWithoutShort
 
 [Minkowski/LatticeWithoutShortVectors](LatticeWithoutShortVectors.lean) → [UnitaryDefinitions/ConjugatePlace](../../AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeWithoutShortVectors.lean](LatticeWithoutShortVectors.lean#L570) at line 570
+## Statement of `finrank_eq`
 
-~~~lean
-theorem exists_isCompact_cocompact_unitary : ∃ Q : Set (A.ArchimedeanUnitaryProduct × FiniteAdelicUnitaryGroup₃ E 𝔅), IsCompact Q ∧ ∀ x : A.ArchimedeanUnitaryProduct × FiniteAdelicUnitaryGroup₃ E 𝔅, ∃ (…
-~~~
+In this directory, [Minkowski.CovolumeNoShortVectors](CovolumeNoShortVectors.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CovolumeNoShortVectors.lean](CovolumeNoShortVectors.lean#L685) at line 685
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem nonvanishing_of_boundaryLimitData : BoundaryLimitData F → TNz F := by
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace \mathbb{R} \thinspace ( \mathsf{Fin} \thinspace g \to \mathbb{C} ) = 2 \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_eq
+    (g : ℕ) :
+    finrank ℝ (Fin g → ℂ) = 2 * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CovolumeNoShortVectors"]
+    m2["MajorantPositivity"]
+    m3["Main"]
+    m4["ComponentGroupsLattices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HermitianDomainU22.Defs](../../AutomorphicForms/HermitianDomainU22/Defs.lean) · [Minkowski.CovolumeNoShortVectors](CovolumeNoShortVectors.lean) · [Uniformisation.MajorantPositivity](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/MajorantPositivity.lean) · [BailyBorel.Main](../../ModuliSpaces/BailyBorel/Main.lean) · [ComplexUniformisation.ComponentGroupsLattices](../../ModuliSpaces/ComplexUniformisation/ComponentGroupsLattices.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [Minkowski/CovolumeNoShortVectors](CovolumeNoShortVectors.lean) → [Uniformisation/MajorantPositivity](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/MajorantPositivity.lean) |
 | ModuliSpaces | 4 | [Minkowski/CovolumeNoShortVectors](CovolumeNoShortVectors.lean) → [BailyBorel/Main](../../ModuliSpaces/BailyBorel/Main.lean) |
 | AutomorphicForms | 3 | [Minkowski/LatticeWithoutShortVectors](LatticeWithoutShortVectors.lean) → [UnitaryDefinitions/ConjugatePlace](../../AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

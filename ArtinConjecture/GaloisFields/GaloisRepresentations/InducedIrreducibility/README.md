@@ -16,17 +16,49 @@ One exit from this directory is [AbsolutelyIrreducible](AbsolutelyIrreducible.le
 
 [InducedIrreducibility/AbsolutelyIrreducible](AbsolutelyIrreducible.lean) → [InducedRepresentation/Main02](../InducedRepresentation/Main02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbsolutelyIrreducible.lean](AbsolutelyIrreducible.lean#L110) at line 110
+## Statement of `psi_ne`
 
-~~~lean
-theorem irr_V (hW : ArtinGalois.BNodes18.ConjDistinctW) (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) (c : AbsGaloisRat) (hc : d9.IsAdaptedConjugation c)
-~~~
+In this directory, [InducedIrreducibility.AbsolutelyIrreducible](AbsolutelyIrreducible.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetTransitivity.lean](CosetTransitivity.lean#L63) at line 63
+- $( a : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem trans_lemma (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) {kf : Fld} (hkp : d2.kp ≤ kf) (hkK : kf ≤ d9.K) {N : ℕ}
-~~~
+The conclusion is
+
+$$
+( \mathsf{d8} . \psi \thinspace a ) . \mathsf{val} \thinspace 0 \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_ne
+    (a : AbsGaloisRat) :
+    (d8.ψ a).val 0 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BurnsideMonomial"]
+    m1["AbsolutelyIrreducible"]
+    m2["CosetTransitivity"]
+    m3["Universal<br/>CharacterInjective"]
+    m4["Main02"]
+    m5["FixedIndex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedIrreducibility.BurnsideMonomial](BurnsideMonomial.lean) · [InducedIrreducibility.AbsolutelyIrreducible](AbsolutelyIrreducible.lean) · [InducedIrreducibility.CosetTransitivity](CosetTransitivity.lean) · [InducedIrreducibility.UniversalCharacterInjective](UniversalCharacterInjective.lean) · [InducedRepresentation.Main02](../InducedRepresentation/Main02.lean) · [Reflections.FixedIndex](../Reflections/FixedIndex.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InducedRepresentation | 1 | [InducedIrreducibility/AbsolutelyIrreducible](AbsolutelyIrreducible.lean) → [InducedRepresentation/Main02](../InducedRepresentation/Main02.lean) |
 | Reflections | 1 | [InducedIrreducibility/AbsolutelyIrreducible](AbsolutelyIrreducible.lean) → [Reflections/FixedIndex](../Reflections/FixedIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [WeightedFiltration/LargeGapFlag](WeightedFiltra
 
 [WeightedFiltration/LargeGapFlag](WeightedFiltration/LargeGapFlag.lean) → [Sheaves/Bogomolov](../Bogomolov.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WeightedFiltration/LargeGapFlag.lean](WeightedFiltration/LargeGapFlag.lean#L149) at line 149
+## Statement of `mem_mapC_iff`
 
-~~~lean
-theorem bogomolov (z : Z.Pos) (z' : Z'.Nonneg) (e : ∀ j < n, Integrable (excess V (F (j + 1)) (F j) (Z + Z')))
-~~~
+In this directory, [Bogomolov.FiniteConditions](FiniteConditions.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedInequality.lean](WeightedInequality.lean#L10) at line 10
+- $\lbrace x \thinspace y \thinspace u \rbrace$
 
-~~~lean
-theorem bogomolov (h : IsWeightedMaximiser V Z T F P) {r : ℕ} {u : Fin (r + 1) → ℝ} (m : Monotone u) (top : P (u 0) = ⊤) (bot : P (u (.last r)) = ⊥)
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{mapC} \thinspace ( \Phi . E \thinspace x \thinspace y ) \thinspace ( S . \mathsf{at} \thinspace x ) \leftrightarrow \exists \varphi \in \Phi . \mathsf{space} \thinspace S \thinspace x , \varphi \thinspace y = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mapC_iff
+    {x y u} :
+    u ∈ mapC (Φ.E x y) (S.at x) ↔ ∃ φ ∈ Φ.space S x, φ y = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineBundleSplitting"]
+    m1["FiniteConditions"]
+    m2["LineSections"]
+    m3["VanishingSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Bogomolov.LineBundleSplitting](LineBundleSplitting.lean) · [Bogomolov.FiniteConditions](FiniteConditions.lean) · [Sheaves.LineSections](../LineSections.lean) · [Bogomolov.VanishingSections](VanishingSections.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bogomolov.lean | 1 | [WeightedFiltration/LargeGapFlag](WeightedFiltration/LargeGapFlag.lean) → [Sheaves/Bogomolov](../Bogomolov.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

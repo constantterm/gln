@@ -16,17 +16,52 @@ One exit from this directory is [FlatDescent](FlatDescent.lean), imported by [Ev
 
 [Crossing/FlatDescent](FlatDescent.lean) → [PatchedComplexes/Scaling](../Scaling.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatDescent.lean](FlatDescent.lean#L243) at line 243
+## Statement of `mul_map`
 
-~~~lean
-theorem meet_step [𝔮.IsPrime] {L' : Bool → R} (h : ∀ b, Up g 𝔲 (I b) Y (T b) X (L' b) (W b) (J b) (t b)) (u : 𝔲 ≤ 𝔮) (k : Meet (𝔮.comap g) Y I) (le : 𝔦 ≤ 𝔮)
-~~~
+In this directory, [Crossing.FlatDescent](FlatDescent.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L209) at line 209
+- $\lbrace s : R \rbrace$
 
-~~~lean
-theorem branch (hx : S.Near x) (tf : tors O _ ≤ RingHom.ker x) (fl : (Ideal.Quotient.lift _ x tf).Flat) (e : ℕ → Bool) (le : m ≤ N)
-~~~
+- $( h : \forall a \in Y , s \cdot g \thinspace a \in T )$
+
+The conclusion is
+
+$$
+\forall a \in Y . \mathsf{map} \thinspace g , s \cdot a \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_map
+    {s : R}
+    (h : ∀ a ∈ Y, s * g a ∈ T) :
+    ∀ a ∈ Y.map g, s * a ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicCompletion"]
+    m1["FlatDescent"]
+    m2["InductionStep"]
+    m3["Main"]
+    m4["Scaling"]
+    m5["RegularSequences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterSpaces.AdicCompletion](../../../CharacterSpaces/AdicCompletion.lean) · [Crossing.FlatDescent](FlatDescent.lean) · [CharacterSpaces.InductionStep](../../../CharacterSpaces/InductionStep.lean) · [Crossing.Main](Main.lean) · [PatchedComplexes.Scaling](../Scaling.lean) · [SiteLemmas.RegularSequences](../../RankInduction/Purity/ArcLemmas/SiteLemmas/RegularSequences.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing.lean | 1 | [Crossing/Main](Main.lean) → [PatchedComplexes/Crossing](../Crossing.lean) |
 | RankInduction | 1 | [Crossing/FlatDescent](FlatDescent.lean) → [SiteLemmas/RegularSequences](../../RankInduction/Purity/ArcLemmas/SiteLemmas/RegularSequences.lean) |
 | Scaling.lean | 1 | [Crossing/FlatDescent](FlatDescent.lean) → [PatchedComplexes/Scaling](../Scaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

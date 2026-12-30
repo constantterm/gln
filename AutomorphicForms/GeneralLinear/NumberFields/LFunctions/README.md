@@ -16,17 +16,45 @@ One exit from this directory is [GodementJacquetRankinSelberg/Main](GodementJacq
 
 [GodementJacquetRankinSelberg/Main](GodementJacquetRankinSelberg/Main.lean) → [GodementJacquet/RankinSelbergFactors](../../../../Reciprocity/LocalLanglands/GodementJacquet/RankinSelbergFactors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GodementJacquetRankinSelberg/Main.lean](GodementJacquetRankinSelberg/Main.lean#L21) at line 21
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem result : Result := s_result s_basic testFunctions_holds box_all functions_all means_all
-~~~
+In this subtree, [GodementJacquetRankinSelberg.ExtensionByZero](GodementJacquetRankinSelberg/ExtensionByZero.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelbergPairs/ChevalleyCongruenceTheorem.lean](RankinSelbergPairs/ChevalleyCongruenceTheorem.lean#L49) at line 49
+- $\lbrace x : \mathsf{Mx} \thinspace n \thinspace F \rbrace$
 
-~~~lean
-theorem s_chevalley (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] : St_chevalley K := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{of} \thinspace x ) \leftrightarrow ( \mathsf{of} \thinspace x ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {x : Mx n F} :
+    IsUnit (of x) ↔ (of x).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ExtensionByZero"]
+    m2["CongruenceMeans"]
+    m3["EqualityOfIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GodementJacquetRankinSelberg.Lemmas](GodementJacquetRankinSelberg/Lemmas.lean) · [GodementJacquetRankinSelberg.ExtensionByZero](GodementJacquetRankinSelberg/ExtensionByZero.lean) · [GodementJacquetRankinSelberg.CongruenceMeans](GodementJacquetRankinSelberg/CongruenceMeans.lean) · [GodementJacquetRankinSelberg.EqualityOfIntegrals](GodementJacquetRankinSelberg/EqualityOfIntegrals.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ theorem s_chevalley (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitio
 | PadicGroups | 34 | [GodementJacquetLocalEquation/InductionStep](GodementJacquetLocalEquation/InductionStep.lean) → [LocalLanglandsCorollaries/Main](../PadicGroups/LocalLanglandsCorollaries/Main.lean) |
 | Statements | 23 | [GodementJacquetRankinSelberg/LocalComponentFactors](GodementJacquetRankinSelberg/LocalComponentFactors.lean) → [LocalFactors/RankinSelberg](../Statements/LocalFactors/RankinSelberg.lean) |
 | ClassFieldTheory | 6 | [DeligneLanglandsConstants/GoodFieldRules](DeligneLanglandsConstants/GoodFieldRules.lean) → [LocalArtinMap/ReciprocityLaws](../ClassFieldTheory/LocalArtinMap/ReciprocityLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

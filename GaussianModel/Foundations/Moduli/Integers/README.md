@@ -16,17 +16,47 @@ One exit from this directory is [Smooth](Smooth.lean), imported by [Square/Kerne
 
 [Integers/Smooth](Smooth.lean) → [Kernels/Existence](../../../RankTwo/Square/Kernels/Existence.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smooth.lean](Smooth.lean#L92) at line 92
+## Statement of `Pair.exists_mul`
 
-~~~lean
-theorem theta_le {M : SubField L₀} (lt : constants L₀ < M) (le : M ≤ Θ.field) (flow : ∀ ξ, M ≤ into (Θ.cover.act (Flow.line.real ξ)) M) : Θ.field ≤ M :=
-~~~
+In this directory, [Integers.TypeLaw](TypeLaw.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TripodFamilies.lean](TripodFamilies.lean#L122) at line 122
+- $( a \thinspace b : \mathsf{Pair} \thinspace P )$
 
-~~~lean
-theorem close_lim [ByRanks] (p : 0 < ε) : ∃ δ > 0, ∀ ⦃I : Type⦄ ⦃𝒰 : Ultrafilter I⦄ ⦃K : I → Lin⦄ [∀ i, Tensor (K i)] [∀ i, Complete (K i)] ⦃Ω : Lin⦄
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{Pair} \thinspace P , \forall \theta \thinspace v , ( \mathsf{typeAt} \thinspace \theta \thinspace v \thinspace a \cdot \mathsf{typeAt} \thinspace \theta \thinspace v \thinspace b : \mathbb{R} ) = \mathsf{typeAt} \thinspace \theta \thinspace v \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pair.exists_mul
+    (a b : Pair P) :
+    ∃ c : Pair P, ∀ θ v, (typeAt θ v a * typeAt θ v b : ℝ) = typeAt θ v c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferFromExtension"]
+    m1["TypeLaw"]
+    m2["Quotient"]
+    m3["ExtensionPlaces"]
+    m4["Copies"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LargeExtensions.TransferFromExtension](../../LargeExtensions/TransferFromExtension.lean) · [Integers.TypeLaw](TypeLaw.lean) · [Galois.Quotient](../../Galois/Quotient.lean) · [Integers.ExtensionPlaces](../../Integers/ExtensionPlaces.lean) · [Integers.Copies](Copies.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Integers/Enlargement](Enlargement.lean) → [Moduli/Main](../Main.lean) |
 | Invariant | 1 | [Integers/CurvesMeet](CurvesMeet.lean) → [Invariant/Points](../Invariant/Points.lean) |
 | Motives | 1 | [Integers/Copies](Copies.lean) → [Curve/Twist](../../../../Motives/AbelianVarieties/Covers/Curve/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

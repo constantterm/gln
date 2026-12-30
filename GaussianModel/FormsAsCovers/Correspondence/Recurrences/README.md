@@ -16,17 +16,45 @@ One exit from this directory is [IdentityNeighbourhood](IdentityNeighbourhood.le
 
 [Recurrences/IdentityNeighbourhood](IdentityNeighbourhood.lean) → [Hermite/NoSmallElements](../Hermite/NoSmallElements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdentityNeighbourhood.lean](IdentityNeighbourhood.lean#L104) at line 104
+## Statement of `mem_solutions`
 
-~~~lean
-theorem finiteDimensional (lie : Z.Lie) : FiniteDimensional ℂ (space R Fr) := by
-~~~
+In this directory, [Recurrences.Basic](Basic.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LipschitzFunctionals.lean](LipschitzFunctionals.lean#L76) at line 76
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem eq_zero (m : ψ ∈ lipschitzCompactSupport Z) (o : ∀ χ ∈ lipschitzCompactSupport Z, ∫ σ, ψ σ * t (fun z => χ (σ⁻¹ * z)) = 0) : t ψ = 0 := by
-~~~
+The conclusion is
+
+$$
+f \in R . \mathsf{solutions} \thinspace \mathsf{Fr} \leftrightarrow R . \mathsf{Holds} \thinspace \mathsf{Fr} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_solutions
+    {f} :
+    f ∈ R.solutions Fr ↔ R.Holds Fr f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeMeans"]
+    m1["Basic"]
+    m2["FlowRecurrence"]
+    m3["LipschitzFunctionals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Correspondence.PrimeMeans](../PrimeMeans.lean) · [Recurrences.Basic](Basic.lean) · [Recurrences.FlowRecurrence](FlowRecurrence.lean) · [Recurrences.LipschitzFunctionals](LipschitzFunctionals.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Period | 2 | [Recurrences/LipschitzFunctionals](LipschitzFunctionals.lean) → [Period/Basic](../../Period/Basic.lean) |
 | Hermite | 1 | [Recurrences/IdentityNeighbourhood](IdentityNeighbourhood.lean) → [Hermite/NoSmallElements](../Hermite/NoSmallElements.lean) |
 | MainTheorem | 1 | [Recurrences/Main](Main.lean) → [Fibres/ValueFromBandProfiles](../../MainTheorem/Fibres/ValueFromBandProfiles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

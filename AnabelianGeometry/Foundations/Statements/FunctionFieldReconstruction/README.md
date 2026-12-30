@@ -16,17 +16,52 @@ One exit from this directory is [OddCharacteristicHypothesis](OddCharacteristicH
 
 [FunctionFieldReconstruction/OddCharacteristicHypothesis](OddCharacteristicHypothesis.lean) → [KummerRelation/Statements](../../Curves/KummerRelation/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OddCharacteristicHypothesis.lean](OddCharacteristicHypothesis.lean#L13) at line 13
+## Statement of `genusGeTwo_iff`
 
-~~~lean
-def divisorEquivOfPlaceEquiv (be : HPlace k F ≃ HPlace k' F') : HDiv k F ≃+ HDiv k' F' :=
-~~~
+In a related module on the import path, [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalProLExtensionDefs.lean](MaximalProLExtensionDefs.lean#L12) at line 12
+- $\lbrace g : \mathbb{Z} \rbrace$
 
-~~~lean
-def closureConstantSubfield (ka K : Type) [Finite ka] [Field K] : Subfield (AlgebraicClosure K) :=
-~~~
+- $( \mathsf{hg} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{GenusGeTwo} \thinspace K \thinspace F \leftrightarrow 2 \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusGeTwo_iff
+    {g : ℤ}
+    (hg : IsGenus K F g) :
+    GenusGeTwo K F ↔ 2 ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["MaximalProLExtensionDefs"]
+    m2["DegreeZeroClasses"]
+    m3["CharTwo"]
+    m4["MaximalProLExtension"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [FunctionFieldReconstruction.MaximalProLExtensionDefs](MaximalProLExtensionDefs.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ProLReconstruction.CharTwo](../ProLReconstruction/CharTwo.lean) · [FunctionFieldReconstruction.MaximalProLExtension](MaximalProLExtension.lean) · [ConstantExtension.Defs](../../Curves/ConstantExtension/Defs.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [FunctionFieldReconstruction/MaximalProLExtensionDefs](MaximalProLExtensionDefs.lean) → [PicardTorsionBound/InjectivityReduction](../../ClassFieldTheory/PicardTorsionBound/InjectivityReduction.lean) |
 | FieldTheory | 1 | [FunctionFieldReconstruction/MaximalProLExtension](MaximalProLExtension.lean) → [GaloisDescent/Defs](../../FieldTheory/GaloisDescent/Defs.lean) |
 | Valuations | 1 | [FunctionFieldReconstruction/FixedFieldStatements](FixedFieldStatements.lean) → [ReesIzumi/Statement](../../Valuations/ReesIzumi/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

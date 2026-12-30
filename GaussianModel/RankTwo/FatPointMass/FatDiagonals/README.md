@@ -16,17 +16,45 @@ One exit from this directory is [FrobeniusScaling/PaddingImage](FrobeniusScaling
 
 [FrobeniusScaling/PaddingImage](FrobeniusScaling/PaddingImage.lean) → [PaddingEmbedding/BoxEmbedding](../../Lift/NearModule/Ruzsa/PaddingEmbedding/BoxEmbedding.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusScaling/PaddingImage.lean](FrobeniusScaling/PaddingImage.lean#L56) at line 56
+## Statement of `exists_top`
 
-~~~lean
-theorem hull_act {X : Sys Ω} (x : X.Over S.const ⊤) (a0 : ∀ i, 0 < a i) (l : 0 ≤ Λ) :
-~~~
+In this directory, [FatDiagonals.Colength](Colength.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L138) at line 138
+- $( s )$
 
-~~~lean
-theorem _root_.RankTwoForms.GenericSurface.hasDiagonals (m : S.HasMass) (colength : Mass.HasColength S) : Descent.HasDiagonals S := by
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{sys} \thinspace \top \thinspace Y = O . \mathsf{prod} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_top
+    (s) :
+    ∃ Y, sys ⊤ Y = O.prod s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Estimate"]
+    m1["Colength"]
+    m2["Main"]
+    m3["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Colength.Estimate](Colength/Estimate.lean) · [FatDiagonals.Colength](Colength.lean) · [Volumes.Main](../Volumes/Main.lean) · [FatDiagonals.Induction](Induction.lean)
 
 ## Subdirectories
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 1 | [FrobeniusScaling/PaddingImage](FrobeniusScaling/PaddingImage.lean) → [PaddingEmbedding/BoxEmbedding](../../Lift/NearModule/Ruzsa/PaddingEmbedding/BoxEmbedding.lean) |
 | Main.lean | 1 | [FatDiagonals/Main](Main.lean) → [FatPointMass/Main](../Main.lean) |
 | MainComponent | 1 | [FrobeniusScaling/PaddingImage](FrobeniusScaling/PaddingImage.lean) → [Ruzsa/GenericSurface](../../MainComponent/Ruzsa/GenericSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

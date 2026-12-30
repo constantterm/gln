@@ -16,17 +16,47 @@ One exit from this directory is [AdelicGroupSplitting](AdelicGroupSplitting.lean
 
 [NoncuspidalSpectrum/AdelicGroupSplitting](AdelicGroupSplitting.lean) → [UnipotentDecomposition/ConjugationMeasure](../../Adeles/UnipotentDecomposition/ConjugationMeasure.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicGroupSplitting.lean](AdelicGroupSplitting.lean#L205) at line 205
+## Statement of `infinitePart_mul_finitePart_comm`
 
-~~~lean
-theorem adelicGroup_ext_localComponents {g h : UnitaryDatumGroup D} (h1 : li D g = li D h) (h2 : ∀ v, lv D v g = lv D v h) : g = h :=
-~~~
+In this directory, [NoncuspidalSpectrum.AdelicGroupSplitting](AdelicGroupSplitting.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionIsomorphism.lean](CompletionIsomorphism.lean#L163) at line 163
+- $( g \thinspace h : \mathbf{N1} \thinspace D )$
 
-~~~lean
-theorem val_surj_of (v : RamanujanSelberg.Pl F) (ι : K →+* v.adicCompletion F) (j : F →+* K)
-~~~
+Here $\mathbf{N1}$ denotes `UnitaryDatumGroup`.
+
+The conclusion is
+
+$$
+\mathsf{pI} \thinspace D \thinspace g \cdot \mathsf{pF} \thinspace D \thinspace h = \mathsf{pF} \thinspace D \thinspace h \cdot \mathsf{pI} \thinspace D \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infinitePart_mul_finitePart_comm
+    (g h : UnitaryDatumGroup D) :
+    pI D g * pF D h = pF D h * pI D g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertSphericalForms"]
+    m1["AdelicGroupSplitting"]
+    m2["FiniteAdeles"]
+    m3["ConjugationMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NoncuspidalSpectrum.InertSphericalForms](InertSphericalForms.lean) · [NoncuspidalSpectrum.AdelicGroupSplitting](AdelicGroupSplitting.lean) · [CuspidalBasics.FiniteAdeles](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [UnipotentDecomposition.ConjugationMeasure](../../Adeles/UnipotentDecomposition/ConjugationMeasure.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles | 1 | [NoncuspidalSpectrum/AdelicGroupSplitting](AdelicGroupSplitting.lean) → [UnipotentDecomposition/ConjugationMeasure](../../Adeles/UnipotentDecomposition/ConjugationMeasure.lean) |
 | Families | 1 | [NoncuspidalSpectrum/CompletionIsomorphism](CompletionIsomorphism.lean) → [ConjugateForm/CompletionIsomorphism](../../Families/ConjugateForm/CompletionIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

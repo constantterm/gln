@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Heights/Canonica
 
 [ComplexMultiplication/Defs](Defs.lean) → [CanonicalLifts/Defs](../../Heights/CanonicalLifts/Defs.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L212) at line 212
+## Statement of `cls_surjective`
 
-~~~lean
-theorem hFrobLift_of (h₁ : OrdinaryFrobeniusFactorisation ℓ) (h₂ : ComplexMultiplicationConjugate ℓ) (h₃ : HTrace ℓ) (h₄ : VersalFamily.HPairing ℓ) (h₅ : HFrobRed ℓ) (h₆ : HEtale ℓ) : HFrobLift ℓ :=
-~~~
+In this directory, [ComplexMultiplication.CanonicalLiftFrobenius](CanonicalLiftFrobenius.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusTorsion.lean](TorusTorsion.lean#L115) at line 115
+- $( t : \mathsf{Tor} \thinspace g )$
 
-~~~lean
-theorem exists_equiv {A A' : Type} [Group A] [Group A'] (q : Multiplicative (HomologyBasisIndex g → ℚ) →* A) (q' : Multiplicative (HomologyBasisIndex g → ℚ) →* A')
-~~~
+The conclusion is
+
+$$
+\exists a , \mathsf{cls} \thinspace a = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_surjective
+    (t : Tor g) :
+    ∃ a, cls a = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CanonicalLiftFrobenius"]
+    m2["Basic"]
+    m3["Main"]
+    m4["InertiaAction"]
+    m5["InertiaFixesThetaPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexMultiplication.Defs](Defs.lean) · [ComplexMultiplication.CanonicalLiftFrobenius](CanonicalLiftFrobenius.lean) · [Properties.Basic](../../Families/Properties/Basic.lean) · [ComplexMultiplication.Main](Main.lean) · [CanonicalLifts.InertiaAction](../../Heights/CanonicalLifts/InertiaAction.lean) · [CanonicalLifts.InertiaFixesThetaPoint](../../Heights/CanonicalLifts/InertiaFixesThetaPoint.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 10 | [ComplexMultiplication/CanonicalLiftFrobenius](CanonicalLiftFrobenius.lean) → [CanonicalLifts/InertiaAction](../../Heights/CanonicalLifts/InertiaAction.lean) |
 | CanonicalLifts | 6 | [ComplexMultiplication/Defs](Defs.lean) → [CanonicalLifts/Defs](../CanonicalLifts/Defs.lean) |
 | Motives | 1 | [ComplexMultiplication/LieTangentSpace](LieTangentSpace.lean) → [HalfTwist/LieAnalyticRepresentation](../../Motives/HalfTwist/LieAnalyticRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

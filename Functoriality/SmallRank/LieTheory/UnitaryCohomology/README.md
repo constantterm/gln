@@ -16,17 +16,52 @@ One exit from this directory is [HighestWeights](HighestWeights.lean), imported 
 
 [UnitaryCohomology/HighestWeights](HighestWeights.lean) → [UnitarySpectralSide/UnitaryTraceIdentity](../../TraceFormula/UnitarySpectralSide/UnitaryTraceIdentity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighestWeights.lean](HighestWeights.lean#L1496) at line 1496
+## Statement of `mem_piS_iff_forall_mem`
 
-~~~lean
-theorem stV : StV := CoefficientHighestWeights.stV
-~~~
+In this directory, [UnitaryCohomology.Statement](Statement.lean#L388) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1693) at line 1693
+- $\lbrace S : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace V \rbrace$
 
-~~~lean
-theorem exp_w0 (D : Dat sg V) {ω : ℝ} {v : V} {ν : ι → ℝ} (hν : Wt D.E ν v) (hω : Om sg D.E v = (ω : ℂ) • v)
-~~~
+- $\lbrace f : \iota \to V \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{piS} \thinspace S \leftrightarrow \forall a , f \thinspace a \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_piS_iff_forall_mem
+    {S : Submodule ℂ V}
+    {f : ι → V} :
+    f ∈ piS S ↔ ∀ a, f a ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerPoincare<br/>Kernels.Defs"]
+    m1["Statement"]
+    m2["UnitaryDiscrete<br/>Series.Defs"]
+    m3["HighestWeights"]
+    m4["CochainCoefficients"]
+    m5["LowestComponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerPoincareKernels.Defs](../../RealGroups/EulerPoincareKernels/Defs.lean) · [UnitaryCohomology.Statement](Statement.lean) · [UnitaryDiscreteSeries.Defs](../../RealGroups/UnitaryDiscreteSeries/Defs.lean) · [UnitaryCohomology.HighestWeights](HighestWeights.lean) · [UnitaryCohomology.CochainCoefficients](CochainCoefficients.lean) · [UnitaryCohomology.LowestComponents](LowestComponents.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 3 | [UnitaryCohomology/HighestWeights](HighestWeights.lean) → [UnitarySpectralSide/UnitaryTraceIdentity](../../TraceFormula/UnitarySpectralSide/UnitaryTraceIdentity.lean) |
 | Assembly | 2 | [UnitaryCohomology/HighestWeights](HighestWeights.lean) → [UnitaryBaseChange/GlobalUnitaryTrace](../../Assembly/UnitaryBaseChange/GlobalUnitaryTrace.lean) |
 | WignerLemma | 1 | [UnitaryCohomology/Statement](Statement.lean) → [WignerLemma/CharacteristicIdentity](../WignerLemma/CharacteristicIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [TateHodgeTensors/FieldExtension](FieldExtension.lean) → [ThetaModels/TateTensorRationality](../../../ThetaModels/TateTensorRationality.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L259) at line 259
+## Statement of `Pt.exists_allFix`
 
-~~~lean
-theorem Pt.exists_allFix {J : Type} [Fintype J] [DecidableEq J] (P : Pt g) {j : ℕ}
-~~~
+In this directory, [TateHodgeTensors.FieldExtension](FieldExtension.lean#L259) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateIffHodge.lean](TateIffHodge.lean#L73) at line 73
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tate_iff_isHodgeTensor (hF : Facts g) (hg : 0 < g) {j : ℕ}
-~~~
+- $[ \mathsf{Fintype} \thinspace J ]$
+
+- $[ \mathsf{DecidableEq} \thinspace J ]$
+
+- $( P : \mathsf{Pt} \thinspace g )$
+
+- $\lbrace j : \mathbb{N} \rbrace$
+
+- $\lbrace W : \mathsf{Submodule} \thinspace \mathbb{Q} \thinspace ( \mathsf{Ten} \thinspace \mathbb{Q} \thinspace J \thinspace ( g + g ) ) \rbrace$
+
+- $( h : \mathsf{TateAll} \thinspace P . X \thinspace j \thinspace W )$
+
+The conclusion is
+
+$$
+\exists P^{\prime} : \mathsf{Pt} \thinspace g , P^{\prime} . k = P . k \land \mathsf{AllFix} \thinspace P^{\prime} . X \thinspace j \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Pt.exists_allFix
+    {J : Type}
+    [Fintype J]
+    [DecidableEq J]
+    (P : Pt g)
+    {j : ℕ}
+    {W : Submodule ℚ (Ten ℚ J (g + g))}
+    (h : TateAll P.X j W) :
+    ∃ P' : Pt g, P'.k = P.k ∧ AllFix P'.X j W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaPairingDefs"]
+    m1["FieldExtension"]
+    m2["Restriction"]
+    m3["FiniteFamilies"]
+    m4["TateTensorRationality"]
+    m5["ConjugationQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.ThetaPairingDefs](../../AbelianVarieties/ThetaSeries/ThetaPairingDefs.lean) · [TateHodgeTensors.FieldExtension](FieldExtension.lean) · [TorsionRepresentations.Restriction](../../GaloisRepresentations/TorsionRepresentations/Restriction.lean) · [SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [ThetaModels.TateTensorRationality](../../../ThetaModels/TateTensorRationality.lean) · [ThetaSections.ConjugationQuotient](../../AbelianVarieties/ThetaSections/ConjugationQuotient.lean)
 
 ## Files here
 
@@ -60,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaModels | 5 | [TateHodgeTensors/FieldExtension](FieldExtension.lean) → [ThetaModels/TateTensorRationality](../../../ThetaModels/TateTensorRationality.lean) |
 | GaloisRepresentations | 4 | [TateHodgeTensors/TateIffHodge](TateIffHodge.lean) → [MumfordTateGroup/ZariskiClosure](../../GaloisRepresentations/MumfordTateGroup/ZariskiClosure.lean) |
 | AbelianVarieties | 3 | [TateHodgeTensors/FieldExtension](FieldExtension.lean) → [ThetaSections/ConjugationQuotient](../../AbelianVarieties/ThetaSections/ConjugationQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [CuspLifting](CuspLifting.lean), imported by [As
 
 [PointPushingCusps/CuspLifting](CuspLifting.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspLifting.lean](CuspLifting.lean#L30) at line 30
+## Statement of `inertiaOverSetMovesLowerTower_ne`
 
-~~~lean
-theorem cusp_inertia_lifting_of_fixes_of_moves (hU : GenericInertiaFixesLowerTower) (hN : InertiaOverSetMovesLowerTower) :
-~~~
+In this directory, [PointPushingCusps.CuspLiftingHypothesis](CuspLiftingHypothesis.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspLiftingHypothesis.lean](CuspLiftingHypothesis.lean#L55) at line 55
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inertiaOverSetMovesLowerTower_main (hSep : InertiaGroupsSeparated) : InertiaOverSetMovesLowerTower := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( H : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{hH} : H \ne \bot )$
+
+The conclusion is
+
+$$
+\exists g \in H , g \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaOverSetMovesLowerTower_ne
+    {G : Type}
+    [Group G]
+    (H : Subgroup G)
+    (hH : H ≠ ⊥) :
+    ∃ g ∈ H, g ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspLifting"]
+    m1["CuspLiftingHypothesis"]
+    m2["KummerLayer"]
+    m3["StabilizerSurjective"]
+    m4["PointPushing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PointPushingCusps.CuspLifting](CuspLifting.lean) · [PointPushingCusps.CuspLiftingHypothesis](CuspLiftingHypothesis.lean) · [GenericTower.KummerLayer](../GenericTower/KummerLayer.lean) · [TowerGaloisGroup.StabilizerSurjective](../TowerGaloisGroup/StabilizerSurjective.lean) · [GoodReduction.PointPushing](../../Assembly/GoodReduction/PointPushing.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [PointPushingCusps/CuspLifting](CuspLifting.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
 | PointPushing | 1 | [PointPushingCusps/TowerHypothesisStatements](TowerHypothesisStatements.lean) → [PointPushing/GenericPointLemmas](../PointPushing/GenericPointLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

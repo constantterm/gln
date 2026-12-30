@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [RankTwo/Multipli
 
 [FatPointMass/Defs](Defs.lean) → [Multipliers/CentresAndBalls](../Multipliers/CentresAndBalls.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `mem_relations`
 
-~~~lean
-def moving (z : SitedFieldEmbedding Ω k) : SitedFieldEmbedding Ω (Fun k) := (Fun.map (z.comp S.const.incl)).comp S.toFun
-~~~
+In this directory, [FatPointMass.HullRank](HullRank.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hamming.lean](Hamming.lean#L58) at line 58
+- $\lbrace A : \mathsf{Fin} \thinspace n \to K . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-@[simp] theorem hamming_perm (p) (N Z A : Ω.Sub Unit) (n r) : hamming (perm p N) (perm p Z) (perm p A) n r = hamming N Z A n r := by
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{relations} \thinspace a \thinspace A \leftrightarrow \forall j , ( \mathsf{ev} \thinspace a \thinspace j . 1 ) . \mathsf{app} \thinspace x \in A \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_relations
+    {A : Fin n → K.Sub Unit}
+    {x} :
+    x ∈ relations a A ↔ ∀ j, (ev a j.1).app x ∈ A j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["HullRank"]
+    m2["Hull"]
+    m3["RandomCentre"]
+    m4["HullUnderReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Weights.Constructions](../Foundations/Weights/Constructions.lean) · [FatPointMass.HullRank](HullRank.lean) · [SampledSystems.Hull](../Foundations/SampledSystems/Hull.lean) · [Clusters.RandomCentre](Clusters/RandomCentre.lean) · [FatPointMass.HullUnderReduction](HullUnderReduction.lean)
 
 ## Subdirectories
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multipliers | 2 | [FatPointMass/Defs](Defs.lean) → [Multipliers/CentresAndBalls](../Multipliers/CentresAndBalls.lean) |
 | SteinbergRankThree | 2 | [FatPointMass/Hamming](Hamming.lean) → [Wronskians/InclusionCriterion](../../SteinbergRankThree/Frames/Forms/Wronskians/InclusionCriterion.lean) |
 | Descent | 1 | [Base/BoundedDegree](FatDiagonals/Base/BoundedDegree.lean) → [Rectangles/Boxes](../Descent/Sides/Rectangles/Boxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

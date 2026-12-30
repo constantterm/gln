@@ -16,17 +16,50 @@ One exit from this directory is [AbelianCase](AbelianCase.lean), imported by [Ga
 
 [AlgebraicHeckeCharacters/AbelianCase](AbelianCase.lean) → [CompatibleSystemsCM/HeckeCharacters](../../GaloisRepresentations/CompatibleSystemsCM/HeckeCharacters.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelianCase.lean](AbelianCase.lean#L40) at line 40
+## Statement of `not_spl`
 
-~~~lean
-theorem muAb (hI : EllipticTateModule.UnitaryHeckeCharacterCM.T.InducedSumInfinitesimalChar) : ModularityOverCMFields.M.MuAb := by
-~~~
+In this directory, [AlgebraicHeckeCharacters.InertiaAtSplitPlace](InertiaAtSplitPlace.lean#L333) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderTwist.lean](FiniteOrderTwist.lean#L141) at line 141
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem muTwOf : MuTwOf := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{Qb} , \forall N : \mathsf{Fld} , x \in N \to \neg \mathsf{SplC} \thinspace p \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_spl
+    (p : ℕ)
+    (hp : p.Prime) :
+    ∃ x : Qb, ∀ N : Fld, x ∈ N → ¬ SplC p N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity.Main"]
+    m1["InertiaAtSplitPlace"]
+    m2["Defs"]
+    m3["TateModule.Main"]
+    m4["Legendre<br/>CanonicalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reciprocity.Main](../Reciprocity/Main.lean) · [AlgebraicHeckeCharacters.InertiaAtSplitPlace](InertiaAtSplitPlace.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean) · [TateModule.Main](../../EllipticCurves/TateModule/Main.lean) · [OverCMFields.LegendreCanonicalSubgroup](../../EllipticCurves/OverCMFields/LegendreCanonicalSubgroup.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [AlgebraicHeckeCharacters/AbelianCase](AbelianCase.lean) → [ModularityOverCMFields/FieldExtensionData](../../EllipticCurves/ModularityOverCMFields/FieldExtensionData.lean) |
 | GaloisRepresentations | 3 | [AlgebraicHeckeCharacters/AbelianCase](AbelianCase.lean) → [CompatibleSystemsCM/HeckeCharacters](../../GaloisRepresentations/CompatibleSystemsCM/HeckeCharacters.lean) |
 | AbelianVarieties | 1 | [AlgebraicHeckeCharacters/FromIdeleCharacter](FromIdeleCharacter.lean) → [PotentialRealMultiplication/Statements](../../AbelianVarieties/PotentialRealMultiplication/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

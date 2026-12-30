@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Edges/Main](Main.lean) → [Count/Assembly](../Assembly.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `powers_le_group`
 
-~~~lean
-theorem edgesAreIndependent : EdgesAreIndependent := by
-~~~
+In this directory, [Edges.Rank](Rank.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Remez.lean](Remez.lean#L108) at line 108
+- $( m \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem card_le_of_hasRank {V : Type} [Finite V] {R : V → Summand Ω r} {i : V → Fin (n + 1)}
-~~~
+The conclusion is
+
+$$
+M . \mathsf{powers} \thinspace m \thinspace j \le M . \mathsf{group} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma powers_le_group
+    (m j : ℕ) :
+    M.powers m j ≤ M.group j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count.Steps"]
+    m1["Rank"]
+    m2["Tensors"]
+    m3["Remez"]
+    m4["Comparison.Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.Steps](../Steps.lean) · [Edges.Rank](Rank.lean) · [Edges.Tensors](Tensors.lean) · [Edges.Remez](Remez.lean) · [Comparison.Steps](../../Comparison/Steps.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PrimeTwo | 4 | [Edges/Remez](Remez.lean) → [ColumnIndependence/Isotropy](../../PrimeTwo/TranscendenceDegreeCount/ColumnIndependence/Isotropy.lean) |
 | Assembly.lean | 1 | [Edges/Main](Main.lean) → [Count/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

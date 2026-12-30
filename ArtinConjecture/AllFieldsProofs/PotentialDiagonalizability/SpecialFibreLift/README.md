@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [SpecialFibreLift/Main](Main.lean) → [PointData/Lifting](../../RankInduction/PotentialDiagonalizability/PointData/Lifting.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `red_natCast_prime_mul`
 
-~~~lean
-theorem liftPt_of (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (hs : Splits B.𝒦 E) (X : DistinguishedElementData B.𝒦 E)
-~~~
+In this directory, [SpecialFibreLift.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L83) at line 83
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem breuilKisinCoeffSubmodule_alg (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] :
-~~~
+- $( \psi : \mathbf{N2} \thinspace E )$
+
+- $( k : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `SpecialFibreComponents`, $\mathbf{N3}$ denotes `IntegersTensorAinf`.
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathsf{red} \thinspace \psi \thinspace ( ( p \cdot k : \mathbb{N} ) : \mathbf{N3} \thinspace E ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_natCast_prime_mul
+    {E : PadicCoeffField p}
+    (ψ : SpecialFibreComponents E)
+    (k : ℕ) :
+    PadicHodge.red ψ ((p * k : ℕ) : IntegersTensorAinf E) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Main"]
+    m2["Lifting"]
+    m3["UnbrokenSameClassProof"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpecialFibreLift.Basic](Basic.lean) · [SpecialFibreLift.Main](Main.lean) · [PointData.Lifting](../../RankInduction/PotentialDiagonalizability/PointData/Lifting.lean) · [Connection.UnbrokenSameClassProof](../../RankInduction/PotentialDiagonalizability/Connection/UnbrokenSameClassProof.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [SpecialFibreLift/Main](Main.lean) → [PointData/Lifting](../../RankInduction/PotentialDiagonalizability/PointData/Lifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

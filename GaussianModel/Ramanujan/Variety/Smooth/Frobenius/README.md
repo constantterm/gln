@@ -16,17 +16,44 @@ One exit from this directory is [FrobeniusPowers](FrobeniusPowers.lean), importe
 
 [Frobenius/FrobeniusPowers](FrobeniusPowers.lean) → [FormalChart/CompletionIsomorphism](../../../../ArthurParameters/Degeneration/FormalChart/CompletionIsomorphism.lean) → … 6 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L53) at line 53
+## Statement of `iff_finite`
 
-~~~lean
-theorem length_frob (p : ℕ) [hp : Fact p.Prime] [CharDvd R p] (n : ℕ) {d : ℕ} (h : ringKrullDim R = d) :
-~~~
+In this directory, [Frobenius.FFinite](FFinite.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [FFinite.lean](FFinite.lean#L64) at line 64
+The conclusion is
 
-~~~lean
-theorem of_essFiniteType [FFinite R p] [Algebra R S] [Algebra.EssFiniteType R S] : FFinite S p :=
-~~~
+$$
+\mathsf{FFinite} \thinspace R \thinspace p \leftrightarrow ( \mathsf{frob} \thinspace R \thinspace p \thinspace 1 ) . \mathsf{Finite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_finite :
+    FFinite R p ↔ (frob R p 1).Finite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FFinite"]
+    m2["Localisation"]
+    m3["RegularPBasis"]
+    m4["AbsoluteFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frobenius.Defs](Defs.lean) · [Frobenius.FFinite](FFinite.lean) · [Frobenius.Localisation](Localisation.lean) · [Frobenius.RegularPBasis](RegularPBasis.lean) · [Smooth.AbsoluteFrobenius](../AbsoluteFrobenius.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusPowerBases.lean | 2 | [Frobenius/Cone](Cone.lean) → [Smooth/FrobeniusPowerBases](../FrobeniusPowerBases.lean) |
 | Tube | 2 | [Frobenius/PowerBases](PowerBases.lean) → [Foliations/AdjoinRoots](../../../Tube/FormalScheme/Foliations/AdjoinRoots.lean) |
 | AbsoluteFrobenius.lean | 1 | [Frobenius/FFinite](FFinite.lean) → [Smooth/AbsoluteFrobenius](../AbsoluteFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

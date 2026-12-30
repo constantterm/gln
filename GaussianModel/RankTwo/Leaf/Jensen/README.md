@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [SecondReductio
 
 [Jensen/Basic](Basic.lean) → [Jensen/CommonSections](../../SecondReduction/Jensen/CommonSections.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L171) at line 171
+## Statement of `radius_le_radius`
 
-~~~lean
-theorem tight_length {w t} (o : V.Over P w t) (Y : F.Sub ι) (e : 0 < η) :
-~~~
+In this directory, [Jensen.GenericPointsOfDiscs](GenericPointsOfDiscs.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPointsOfDiscs.lean](GenericPointsOfDiscs.lean#L158) at line 158
+- $\lbrace s \thinspace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem affine {k : FldInt} (n : k ≠ 0) (x : Pt) : V.Over (P.map (dilate k · + x)) (intEmb k * w + x.2) (V.ord k + t) :=
-~~~
+The conclusion is
+
+$$
+V . \mathsf{radius} \thinspace s \le V . \mathsf{radius} \thinspace t \leftrightarrow t \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radius_le_radius
+    {s t : ℝ} :
+    V.radius s ≤ V.radius t ↔ t ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GenericPointsOfDiscs"]
+    m2["Basic"]
+    m3["ThinJets"]
+    m4["DiscIntegralPolynomials"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Leaf.Statements](../Statements.lean) · [Jensen.GenericPointsOfDiscs](GenericPointsOfDiscs.lean) · [Jensen.Basic](Basic.lean) · [Jensen.ThinJets](ThinJets.lean) · [Tube.DiscIntegralPolynomials](../Tube/DiscIntegralPolynomials.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tube | 2 | [Jensen/GenericPointsOfDiscs](GenericPointsOfDiscs.lean) → [Tube/DiscIntegralPolynomials](../Tube/DiscIntegralPolynomials.lean) |
 | Main.lean | 1 | [Jensen/Main](Main.lean) → [Leaf/Main](../Main.lean) |
 | SecondReduction | 1 | [Jensen/Basic](Basic.lean) → [Jensen/CommonSections](../../SecondReduction/Jensen/CommonSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

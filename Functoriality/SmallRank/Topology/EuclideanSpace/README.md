@@ -16,17 +16,62 @@ One exit from this directory is [InvarianceOfDomain](InvarianceOfDomain.lean), i
 
 [EuclideanSpace/InvarianceOfDomain](InvarianceOfDomain.lean) → [ClassFunctionDegree/CompactnessAndTorus](../../../../ArtinConjecture/GaloisFields/RepresentationTheory/ClassFunctionDegree/CompactnessAndTorus.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvarianceOfDomain.lean](InvarianceOfDomain.lean#L782) at line 782
+## Statement of `exists_add_eq`
 
-~~~lean
-theorem loc_homeo {E D Y : Type} [TopologicalSpace E] [TopologicalSpace D] [TopologicalSpace Y]
-~~~
+In this directory, [EuclideanSpace.InvarianceOfDomain](InvarianceOfDomain.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexCell.lean](ConvexCell.lean#L75) at line 75
+- $[ \mathsf{CompleteSpace} \thinspace E ]$
 
-~~~lean
-theorem convexCell : ConvexCell := fun V _ _ _ U ho hc hne => ConvexOpenCell.convexCellAux V U ho hc hne
-~~~
+- $( G : E \to E )$
+
+- $( K : \mathsf{NNReal} )$
+
+- $( \mathsf{hK} : K \lt 1 )$
+
+- $( \mathsf{hG} : \mathsf{LipschitzWith} \thinspace K \thinspace G )$
+
+- $( y : E )$
+
+The conclusion is
+
+$$
+\exists x , x + G \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_eq
+    [CompleteSpace E]
+    (G : E → E)
+    (K : NNReal)
+    (hK : K < 1)
+    (hG : LipschitzWith K G)
+    (y : E) :
+    ∃ x, x + G x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["InvarianceOfDomain"]
+    m2["CompactnessAndTorus"]
+    m3["Reduction"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UniformisedVarieties.Statement](../../EtaleCohomology/UniformisedVarieties/Statement.lean) · [EuclideanSpace.InvarianceOfDomain](InvarianceOfDomain.lean) · [ClassFunctionDegree.CompactnessAndTorus](../../../../ArtinConjecture/GaloisFields/RepresentationTheory/ClassFunctionDegree/CompactnessAndTorus.lean) · [UniformisedVarieties.Reduction](../../EtaleCohomology/UniformisedVarieties/Reduction.lean) · [Uniformisation.Main](../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/Main.lean)
 
 ## Files here
 
@@ -56,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [EuclideanSpace/ConvexCell](ConvexCell.lean) → [UnitaryVanishing/RestrictionTheorem](../../../../Reciprocity/RegularWeight/EtaleCohomology/UnitaryVanishing/RestrictionTheorem.lean) |
 | Adeles | 1 | [EuclideanSpace/InvarianceOfDomain](InvarianceOfDomain.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
 | ArtinConjecture | 1 | [EuclideanSpace/InvarianceOfDomain](InvarianceOfDomain.lean) → [ClassFunctionDegree/CompactnessAndTorus](../../../../ArtinConjecture/GaloisFields/RepresentationTheory/ClassFunctionDegree/CompactnessAndTorus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

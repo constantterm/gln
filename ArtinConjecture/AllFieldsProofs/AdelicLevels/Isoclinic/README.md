@@ -16,11 +16,47 @@ One exit from this directory is [WeilDeligneFrobenius](WeilDeligneFrobenius.lean
 
 [Isoclinic/WeilDeligneFrobenius](WeilDeligneFrobenius.lean) → [AutomorphicCount/NoBreak](../../RankInduction/AutomorphicCount/NoBreak.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilDeligneFrobenius.lean](WeilDeligneFrobenius.lean#L176) at line 176
+## Statement of `flip`
 
-~~~lean
-theorem flip (B : ArtinSoluble.L.Base p) : ∃ σ : Γ p, σ (B.j B.root) = -B.j B.root := by
-~~~
+In this directory, [Isoclinic.WeilDeligneFrobenius](WeilDeligneFrobenius.lean#L176) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( B : \mathsf{ArtinSoluble} . L . \mathsf{Base} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists \sigma : \Gamma \thinspace p , \sigma \thinspace ( B . j \thinspace B . \mathsf{root} ) = - B . j \thinspace B . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flip
+    (B : ArtinSoluble.L.Base p) :
+    ∃ σ : Γ p, σ (B.j B.root) = -B.j B.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["WeilDeligneFrobenius"]
+    m2["Slope"]
+    m3["RankOneSlope"]
+    m4["NoBreak"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AutomorphicCount.Statement](../../RankInduction/AutomorphicCount/Statement.lean) · [Isoclinic.WeilDeligneFrobenius](WeilDeligneFrobenius.lean) · [PadicPeriods.Slope](../../../SolubleLayers/PadicPeriods/Slope.lean) · [CrystallineFrobenius.RankOneSlope](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/RankOneSlope.lean) · [AutomorphicCount.NoBreak](../../RankInduction/AutomorphicCount/NoBreak.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [Isoclinic/WeilDeligneFrobenius](WeilDeligneFrobenius.lean) → [AutomorphicCount/NoBreak](../../RankInduction/AutomorphicCount/NoBreak.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

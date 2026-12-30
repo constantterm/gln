@@ -16,17 +16,53 @@ One exit from this directory is [Monomials](Monomials.lean), imported by [LFunct
 
 [ExponentialSeries/Monomials](Monomials.lean) → [TruncatedMean/Main](../TruncatedMean/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Monomials.lean](Monomials.lean#L269) at line 269
+## Statement of `one_mem_len`
 
-~~~lean
-theorem mono_holds : ArtinGalois.MeanValueTheory.Mono := by
-~~~
+In this directory, [ExponentialSeries.CoefficientLength](CoefficientLength.lean#L98) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedMeasurableNorms.lean](BoundedMeasurableNorms.lean#L214) at line 214
+- $( i : W . \mathsf{Fam} )$
 
-~~~lean
-lemma compactNorm_two_mul_le [IsProbabilityMeasure W.μK] {f f' : W.K → ℂ} (hf : IsMeasurableBounded f) (hf' : IsMeasurableBounded f') :
-~~~
+- $\lbrace l : \mathbb{R} \rbrace$
+
+- $( \mathsf{hl} : 1 \le l )$
+
+The conclusion is
+
+$$
+( 1 : W . \mathsf{Pt} \thinspace i \to \mathbb{C} ) \in W . \mathsf{Len} \thinspace i \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma one_mem_len
+    (i : W.Fam)
+    {l : ℝ}
+    (hl : 1 ≤ l) :
+    (1 : W.Pt i → ℂ) ∈ W.Len i l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedMeasurableNorms"]
+    m1["CoefficientLength"]
+    m2["Polynomials"]
+    m3["MeanUnderIntegral"]
+    m4["MeanDerivative"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ExponentialSeries.BoundedMeasurableNorms](BoundedMeasurableNorms.lean) · [ExponentialSeries.CoefficientLength](CoefficientLength.lean) · [ExponentialSeries.Polynomials](Polynomials.lean) · [MeanValues.MeanUnderIntegral](../MeanValues/MeanUnderIntegral.lean) · [WickExpansion.MeanDerivative](../WickExpansion/MeanDerivative.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 4 | [ExponentialSeries/Monomials](Monomials.lean) → [Hypercontractivity/GradedBoundReduction](../../HarmonicAnalysis/Hypercontractivity/GradedBoundReduction.lean) |
 | TraceFormula | 4 | [ExponentialSeries/BoundedMeasurableNorms](BoundedMeasurableNorms.lean) → [OrbitalFactorisation/Assembly](../../TraceFormula/OrbitalFactorisation/Assembly.lean) |
 | MeasureTheory | 3 | [ExponentialSeries/Monomials](Monomials.lean) → [EulerProductMean/Reduction](../../MeasureTheory/EulerProductMean/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

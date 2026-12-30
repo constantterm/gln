@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LanglandsGroup/S
 
 [Merit/Main](Main.lean) → [SplitPrimes/Main](../SplitPrimes/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L146) at line 146
+## Statement of `rel_ratio`
 
-~~~lean
-theorem exists_high [HasCopies L] : ∃ P : Letters Z, ∀ C, ∀ ε > 0, ∃ η > 0, ∀ᶠ n : ℕ in atTop,
-~~~
+In this directory, [Merit.RatioOfSections](RatioOfSections.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquationTable.lean](EquationTable.lean#L84) at line 84
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem exists_table [HasCopies L] {B A : Type} [Finite B] [Finite A] {m : ℕ} {T K N₀ : L.Sub Unit} {N : B → α → A → L.Sub Unit} {J₀ : L.Div}
-~~~
+The conclusion is
+
+$$
+( \mathsf{ratio} \thinspace q \thinspace K \thinspace N_{0} \thinspace N ) . \mathsf{Rel} \thinspace a \thinspace b \leftrightarrow \exists x \in N , \exists y \in N_{0} , x - y \in K \land q \thinspace x = a \land q \thinspace y = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_ratio
+    {a b} :
+    (ratio q K N₀ N).Rel a b ↔ ∃ x ∈ N, ∃ y ∈ N₀, x - y ∈ K ∧ q x = a ∧ q y = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equation"]
+    m1["RatioOfSections"]
+    m2["Morphism"]
+    m3["Defs"]
+    m4["SubspaceFromEquations"]
+    m5["EquationTable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Merit.Equation](Equation.lean) · [Merit.RatioOfSections](RatioOfSections.lean) · [Slopes.Morphism](../../Foundations/Slopes/Morphism.lean) · [Lattice.Defs](../Lattice/Defs.lean) · [Merit.SubspaceFromEquations](SubspaceFromEquations.lean) · [Merit.EquationTable](EquationTable.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SplitPrimes | 1 | [Merit/Main](Main.lean) → [SplitPrimes/Main](../SplitPrimes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [MarkovInequality](MarkovInequality.lean), impor
 
 [PrimeCounting/MarkovInequality](MarkovInequality.lean) → [Lifts/RationalCurve](../RationalCurve.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkovInequality.lean](MarkovInequality.lean#L46) at line 46
+## Statement of `card_primeFactors_le`
 
-~~~lean
-theorem card_primeFactors_le {m : ℕ} (hm : m ≠ 0) : (m.primeFactors.card : ℝ) ≤ 2 * Real.log m := by
-~~~
+In this directory, [PrimeCounting.MarkovInequality](MarkovInequality.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimesInInterval.lean](PrimesInInterval.lean#L95) at line 95
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pow_nine_le_card {n : ℕ} {y : ℝ} (hy : 361 ^ 2 ≤ y) (hn : y ^ 10 ≤ 2 * n) :
-~~~
+- $( \mathsf{hm} : m \ne 0 )$
+
+The conclusion is
+
+$$
+( m . \mathsf{primeFactors} . \mathsf{card} : \mathbb{R} ) \le 2 \cdot \mathsf{Real} . \mathsf{log} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_primeFactors_le
+    {m : ℕ}
+    (hm : m ≠ 0) :
+    (m.primeFactors.card : ℝ) ≤ 2 * Real.log m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkovInequality"]
+    m1["RationalCurve"]
+    m2["PrimeCounting"]
+    m3["Step"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[PrimeCounting.MarkovInequality](MarkovInequality.lean) · [Lifts.RationalCurve](../RationalCurve.lean) · [Lifts.PrimeCounting](../PrimeCounting.lean) · [LiftsAtScale.Step](../../../../NumberFields/Effective/LiftsAtScale/Step.lean)
 
 ## Files here
 
@@ -48,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [PrimeCounting/PrimesInInterval](PrimesInInterval.lean) → [PeriodBound/Scales](../../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/PeriodBound/Scales.lean) |
 | Heights | 1 | [PrimeCounting/PrimesInInterval](PrimesInInterval.lean) → [Variables/MostPrimes](../../../Heights/Variables/MostPrimes.lean) |
 | RationalCurve.lean | 1 | [PrimeCounting/MarkovInequality](MarkovInequality.lean) → [Lifts/RationalCurve](../RationalCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

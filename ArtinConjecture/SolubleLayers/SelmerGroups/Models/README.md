@@ -16,17 +16,52 @@ One exit from this directory is [TransferToAllCoefficients](TransferToAllCoeffic
 
 [Models/TransferToAllCoefficients](TransferToAllCoefficients.lean) → [MainConjecture/Limit](../../../AllFields/EveryField/MainConjecture/Limit.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TransferToAllCoefficients.lean](TransferToAllCoefficients.lean#L107) at line 107
+## Statement of `mem_Z1S_iff_isContCocycle_of_compact`
 
-~~~lean
-theorem Eqns.IsModel.presents [Fintype m] [Fintype n] {e : Eqns G I} {D : Stage H → Matrix m n (MonoidAlgebra ℤ G)}
-~~~
+In this directory, [Models.CocycleCount](CocycleCount.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleCount.lean](CocycleCount.lean#L269) at line 269
+- $[ \mathsf{CompactSpace} \thinspace K ]$
 
-~~~lean
-theorem counts_local : Counts H (epsOn _) (Eqns.cocycle ∅) (invEqns _) 0 (1 + Dual.pDeg K w) := by
-~~~
+- $\lbrace h : K \to X \rbrace$
+
+The conclusion is
+
+$$
+h \in \mathsf{Dual} . \mathsf{Z1S} \thinspace \pi \thinspace S \leftrightarrow \mathsf{IsContCocycle} \thinspace \mathbb{Z} \thinspace \pi \thinspace ( \mathsf{inertiaOff} \thinspace K \thinspace S ) \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Z1S_iff_isContCocycle_of_compact
+    [CompactSpace K]
+    {h : K → X} :
+    h ∈ Dual.Z1S π S ↔ IsContCocycle ℤ π (inertiaOff K S) h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransposedModels"]
+    m1["CocycleCount"]
+    m2["OpenSubgroups"]
+    m3["LimitFields"]
+    m4["LocalDuality"]
+    m5["Models"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Models.TransposedModels](TransposedModels.lean) · [Models.CocycleCount](CocycleCount.lean) · [Chebotarev.OpenSubgroups](../Chebotarev/OpenSubgroups.lean) · [Duality.LimitFields](../Duality/LimitFields.lean) · [Models.LocalDuality](LocalDuality.lean) · [Representations.Models](../Representations/Models.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Representations | 2 | [Models/CocycleCount](CocycleCount.lean) → [Representations/Models](../Representations/Models.lean) |
 | AllFieldsProofs | 1 | [Models/CocycleCount](CocycleCount.lean) → [LocalSecondCohomology/FiniteLevel](../../../AllFieldsProofs/EveryField/LocalSecondCohomology/FiniteLevel.lean) |
 | FittingIdeals | 1 | [Models/Limits](Limits.lean) → [HeckeFamily/SelmerDeterminant](../../FittingIdeals/HeckeFamily/SelmerDeterminant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

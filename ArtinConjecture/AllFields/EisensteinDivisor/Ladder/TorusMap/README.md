@@ -16,17 +16,49 @@ One exit from this directory is [Levels](Levels.lean), imported by [EisensteinDi
 
 [TorusMap/Levels](Levels.lean) → [Ladder/Level](../Level.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L121) at line 121
+## Statement of `inf_mono`
 
-~~~lean
-theorem ready_and_ready_above (hF : F.IsBase (n + 2) A) (hS : S.IsDeep) {Φ : F.Lev → Prop} (H : ∀ V, S ≤ V → V.IsDeep → HoldsAtLargerLevel V fun T _ => Φ T) :
-~~~
+In this directory, [TorusMap.Levels](Levels.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L101) at line 101
+- $( l : S \le T )$
 
-~~~lean
-theorem lower_step (inf : S.InfOrder S T) {φ : ι → Fam F O n} (ok : ∀ i, Fam.Ok Th (φ i) S T) (ord : ∀ i, τ.Ord m (φ i)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{inf} \thinspace S \subseteq \mathsf{inf} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inf_mono
+    (l : S ≤ T) :
+    inf S ⊆ inf T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Levels"]
+    m2["Site"]
+    m3["InitialPoints"]
+    m4["Sharp"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Main.BaseChange](../../../BaseChange/Main/BaseChange.lean) · [TorusMap.Levels](Levels.lean) · [Ladder.Site](../Site.lean) · [GaloisPoints.InitialPoints](../../../GaloisPoints/InitialPoints.lean) · [TorusMap.Sharp](Sharp.lean) · [Ladder.Level](../Level.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Level.lean | 2 | [TorusMap/Levels](Levels.lean) → [Ladder/Level](../Level.lean) |
 | Step.lean | 1 | [TorusMap/Sharp](Sharp.lean) → [Ladder/Step](../Step.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

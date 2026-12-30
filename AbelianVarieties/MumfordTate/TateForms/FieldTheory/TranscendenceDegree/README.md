@@ -16,11 +16,57 @@ One exit from this directory is [Tower](Tower.lean), imported by [EllipticCurves
 
 [TranscendenceDegree/Tower](Tower.lean) → [LegendreFamily/PairsTranscendenceDegree](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreFamily/PairsTranscendenceDegree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L36) at line 36
+## Statement of `trdeg_adjoin_singleton_of_transcendental`
 
-~~~lean
-theorem trdeg_adjoin_singleton_of_transcendental {E : Type} [Field E] [CharZero E] (x : E) (h : Transcendental ℚ x) : Algebra.trdeg ℚ (adjoin ℚ {x}) = 1 := by
-~~~
+In this directory, [TranscendenceDegree.Tower](Tower.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{CharZero} \thinspace E ]$
+
+- $( x : E )$
+
+- $( h : \mathsf{Transcendental} \thinspace \mathbb{Q} \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace \mathbb{Q} \thinspace ( \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace \lbrace x \rbrace ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_adjoin_singleton_of_transcendental
+    {E : Type}
+    [Field E]
+    [CharZero E]
+    (x : E)
+    (h : Transcendental ℚ x) :
+    Algebra.trdeg ℚ (adjoin ℚ {x}) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["PairsTranscendenceDegree"]
+    m2["LargeCase"]
+    m3["Main"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[TranscendenceDegree.Tower](Tower.lean) · [LegendreFamily.PairsTranscendenceDegree](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreFamily/PairsTranscendenceDegree.lean) · [Conclusion.LargeCase](../../../../PadicPeriodBound/SiegelFamilies/Conclusion/LargeCase.lean) · [KedlayaFrobenius.Main](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/KedlayaFrobenius/Main.lean)
 
 ## Files here
 
@@ -37,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 4 | [TranscendenceDegree/Tower](Tower.lean) → [LegendreFamily/PairsTranscendenceDegree](../../../../PadicPeriodBound/TranscendenceDegreeOne/EllipticCurves/LegendreFamily/PairsTranscendenceDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

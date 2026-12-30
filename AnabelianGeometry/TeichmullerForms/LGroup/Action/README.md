@@ -16,17 +16,47 @@ One exit from this directory is [NestedLoops](NestedLoops.lean), imported by [Te
 
 [Action/NestedLoops](NestedLoops.lean) → [LGroup/BraidAction](../BraidAction.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NestedLoops.lean](NestedLoops.lean#L111) at line 111
+## Statement of `inv_power`
 
-~~~lean
-theorem IsHalfTwist.act {i} {s S : Q} (hs : IsHalfTwist h i s)
-~~~
+In this directory, [Action.DrinfeldEquations](DrinfeldEquations.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sphere.lean](Sphere.lean#L123) at line 123
+- $( u : Q )$
 
-~~~lean
-theorem braidGroup_le (hn : 2 ≤ n) : BraidGroup 0 ((n + 1).le_add_right 1) ≤ K := by
-~~~
+The conclusion is
+
+$$
+\forall m , \mathsf{power} \thinspace u^{-1} \thinspace m = ( \mathsf{power} \thinspace u \thinspace m )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_power
+    (u : Q) :
+    ∀ m, power u⁻¹ m = (power u m)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Profinite"]
+    m1["DrinfeldEquations"]
+    m2["NestedLoops"]
+    m3["BraidAction"]
+    m4["Examples"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LGroup.Profinite](../Profinite.lean) · [Action.DrinfeldEquations](DrinfeldEquations.lean) · [Action.NestedLoops](NestedLoops.lean) · [LGroup.BraidAction](../BraidAction.lean) · [Descent.Examples](../../../ProPReciprocityLaw/Descent/Examples.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BraidAction.lean | 2 | [Action/NestedLoops](NestedLoops.lean) → [LGroup/BraidAction](../BraidAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

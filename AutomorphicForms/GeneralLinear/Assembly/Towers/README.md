@@ -16,17 +16,51 @@ One exit from this directory is [IdeleClassCharacters](IdeleClassCharacters.lean
 
 [Towers/IdeleClassCharacters](IdeleClassCharacters.lean) → [WeilForms/HeckeCharacters](../../NumberFields/ClassFieldTheory/WeilForms/HeckeCharacters.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdeleClassCharacters.lean](IdeleClassCharacters.lean#L29) at line 29
+## Statement of `chr_iff`
 
-~~~lean
-theorem s_chr : St_chr := by
-~~~
+In this directory, [Towers.IdeleClassCharacters](IdeleClassCharacters.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenforms.lean](Eigenforms.lean#L26) at line 26
+- $\lbrace e : \mathsf{Pl} \thinspace k \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem s_eig : St_eig := by
-~~~
+Here $\mathbf{N1}$ denotes `IsUnramifiedWithValueAt`.
+
+The conclusion is
+
+$$
+\mathsf{Chr} \thinspace e \leftrightarrow \exists \eta , \mathsf{IsChar} \thinspace \eta \land \forall v , \mathbf{N1} \thinspace \eta \thinspace v \thinspace ( e \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_iff
+    {e : Pl k → ℂ} :
+    Chr e ↔ ∃ η, IsChar η ∧ ∀ v, IsUnramifiedWithValueAt η v (e v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["IdeleClassCharacters"]
+    m2["Statements.<br/>GaussianFieldTowers"]
+    m3["HeckeCharacters"]
+    m4["InfinitePlaces"]
+    m5["Theorems.Gaussian<br/>FieldTowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [Towers.IdeleClassCharacters](IdeleClassCharacters.lean) · [Statements.GaussianFieldTowers](../Statements/GaussianFieldTowers.lean) · [WeilForms.HeckeCharacters](../../NumberFields/ClassFieldTheory/WeilForms/HeckeCharacters.lean) · [BettiHodgeNumbers.InfinitePlaces](../../NumberFields/Motives/BettiHodgeNumbers/InfinitePlaces.lean) · [Theorems.GaussianFieldTowers](../Theorems/GaussianFieldTowers.lean)
 
 ## Files here
 
@@ -87,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedPlaces | 15 | [Towers/AbelMeans](AbelMeans.lean) → [Chebotarev/Parameters](../../../UnramifiedPlaces/PotentialAutomorphy/Chebotarev/Parameters.lean) |
 | Lifts | 7 | [Towers/Decomposition](Decomposition.lean) → [Lifts/UnitaryDiagonalisation](../Lifts/UnitaryDiagonalisation.lean) |
 | Artin | 1 | [Towers/CuspidalSumLemmas](CuspidalSumLemmas.lean) → [Artin/Rigidity](../Artin/Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

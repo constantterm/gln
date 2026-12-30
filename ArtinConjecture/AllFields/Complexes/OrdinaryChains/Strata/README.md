@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/Ordina
 
 [Strata/Main](Main.lean) → [OrdinaryChains/Strata](../Strata.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L204) at line 204
+## Statement of `ra`
 
-~~~lean
-theorem centre : ideal S δ (fun _ => .range N) ≤ ann (X.ord S δ A W) := Ideal.span_le.2 <| by
-~~~
+In this directory, [Strata.IdempotentParabolic](IdempotentParabolic.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Annihilators.lean](Annihilators.lean#L166) at line 166
+- $\lbrace a \thinspace b \thinspace c : M \rbrace$
 
-~~~lean
-theorem cover (Δ : Subgroup Γ) [Δ.Normal] (null : ∀ s, Φ.null s = ⊥) (pr : ∀ s, Module.Projective R (Φ.sub s)) {g : ℕ}
-~~~
+- $( h : a \cdot b = c )$
+
+The conclusion is
+
+$$
+a \cdot b = c \land \forall z , a \cdot ( b \cdot z ) = c \cdot z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ra
+    {a b c : M}
+    (h : a * b = c) :
+    a * b = c ∧ ∀ z, a * (b * z) = c * z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentParabolic"]
+    m1["AdaptedBasis"]
+    m2["StandardParabolic"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Strata.IdempotentParabolic](IdempotentParabolic.lean) · [Strata.AdaptedBasis](AdaptedBasis.lean) · [Strata.StandardParabolic](StandardParabolic.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 5 | [Strata/Annihilators](Annihilators.lean) → [BlockStrata/TwoOutOfThree](../../../../AllFieldsProofs/EveryField/BlockStrata/TwoOutOfThree.lean) |
 | Strata.lean | 1 | [Strata/Main](Main.lean) → [OrdinaryChains/Strata](../Strata.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

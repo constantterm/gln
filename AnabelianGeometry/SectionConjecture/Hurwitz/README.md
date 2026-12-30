@@ -16,17 +16,52 @@ One exit from this directory is [CanonicalDivisors](CanonicalDivisors.lean), imp
 
 [Hurwitz/CanonicalDivisors](CanonicalDivisors.lean) → [RiemannRoch/FromHypotheses](../RiemannRoch/FromHypotheses.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CanonicalDivisors.lean](CanonicalDivisors.lean#L8) at line 8
+## Statement of `mem_iff`
 
-~~~lean
-def Canon : Prop := ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (g : ℕ), IsCurve k F → genus k F = g →
-~~~
+In this directory, [Hurwitz.Local](Local.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $( h : \mathbf{N1} \thinspace w )$
 
-~~~lean
-theorem hurwitz_of_canon (hR : RiemannRochStatement) (hB : Basics) (hC : Canon) : Hurwitz := by
-~~~
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `IsDiscreteValuationRing`.
+
+The conclusion is
+
+$$
+x \in w \leftrightarrow 0 \le \mathsf{ord} \thinspace w \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (h : IsDiscreteValuationRing w)
+    (x : L) :
+    x ∈ w ↔ 0 ≤ ord w x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["Local"]
+    m2["Main"]
+    m3["Composition"]
+    m4["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.ConstantReduction](../Statement/ConstantReduction.lean) · [Hurwitz.Local](Local.lean) · [Hurwitz.Main](Main.lean) · [Statement.Composition](../Statement/Composition.lean) · [RiemannRoch.FromHypotheses](../RiemannRoch/FromHypotheses.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 2 | [Hurwitz/CanonicalDivisors](CanonicalDivisors.lean) → [MiddleConvolution/RiemannRoch](../../PadicSection/MiddleConvolution/RiemannRoch.lean) |
 | RiemannRoch | 1 | [Hurwitz/CanonicalDivisors](CanonicalDivisors.lean) → [RiemannRoch/FromHypotheses](../RiemannRoch/FromHypotheses.lean) |
 | Statement | 1 | [Hurwitz/Main](Main.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

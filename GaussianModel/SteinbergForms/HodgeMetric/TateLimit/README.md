@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeMetric/Frac
 
 [TateLimit/Main](Main.lean) → [FractionRing/Main](../FractionRing/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `exists_finset_right`
 
-~~~lean
-theorem HasLimits.exists_pullback (lim : H.HasLimits) : ∃ φ : Width →L[ℝ] Width, Monotone φ ∧
-~~~
+In this directory, [TateLimit.ZeroOneMultipliers](ZeroOneMultipliers.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L108) at line 108
+- $\lbrace A \thinspace B : \mathsf{Submodule} \thinspace \mathbb{Z} \thinspace R \rbrace$
 
-~~~lean
-@[simp] theorem Move.after_line (u : H.Move) (g L) : (u.after g).line L = g • u.line L := rfl
-~~~
+- $\lbrace x : R \rbrace$
+
+- $( m : x \in A \cdot B )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace R , \uparrow s \subseteq ( B : \mathsf{Set} \thinspace R ) \land x \in A \cdot \mathsf{span} \thinspace \mathbb{Z} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_right
+    {A B : Submodule ℤ R}
+    {x : R}
+    (m : x ∈ A * B) :
+    ∃ s : Finset R, ↑s ⊆ (B : Set R) ∧ x ∈ A * span ℤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ZeroOneMultipliers"]
+    m2["KoszulLeftEnd"]
+    m3["Limit"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateLimit.Defs](Defs.lean) · [TateLimit.ZeroOneMultipliers](ZeroOneMultipliers.lean) · [TateLimit.KoszulLeftEnd](KoszulLeftEnd.lean) · [TateLimit.Limit](Limit.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monomials | 2 | [TateLimit/Limit](Limit.lean) → [Monomials/Defs](../Monomials/Defs.lean) |
 | Crossing | 1 | [TateLimit/Main](Main.lean) → [Sections/Pullback](../../Crossing/Sections/Pullback.lean) |
 | Lengths | 1 | [TateLimit/Main](Main.lean) → [Lengths/PullbackGeneration](../Lengths/PullbackGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

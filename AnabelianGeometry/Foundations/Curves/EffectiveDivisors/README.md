@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [EffectiveDivisors/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `DegreeTwoEffectiveDivisor.pair_eq`
 
-~~~lean
-theorem y1_of (hFi : InfiniteFibreProperty) (hPp : MultiplicationByIntegerProperty) (hDe : DerivationStatement) : Y1 := by
-~~~
+In this directory, [EffectiveDivisors.DegreeTwo](DegreeTwo.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L25) at line 25
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem GaloisActionAdditivity.y1O (hCo : SpecialDivisorStatements.GenericPointUniqueDifference) (hTk : SpecialDivisorStatements.DivisorFieldOfNonzeroMultiple) (hWd : SpecialDivisorStatements.NoUniversa…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
+
+$$
+\lbrace x \thinspace y \thinspace z \thinspace w : C . \mathsf{CurvePlace}_{2} \rbrace
+$$
+
+- $( h : C . \mathsf{pnt} \thinspace x + C . \mathsf{pnt} \thinspace y = C . \mathsf{pnt} \thinspace z + C . \mathsf{pnt} \thinspace w )$
+
+The conclusion is
+
+$$
+( x = z \land y = w ) \lor ( x = w \land y = z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem DegreeTwoEffectiveDivisor.pair_eq
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    {C : Cv K Ω}
+    {x y z w : C.CurvePlace₂}
+    (h : C.pnt x + C.pnt y = C.pnt z + C.pnt w) :
+    (x = z ∧ y = w) ∨ (x = w ∧ y = z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EffectiveRepresentative"]
+    m1["DegreeTwo"]
+    m2["RationalPoint"]
+    m3["Part01"]
+    m4["GenericDegreeThree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EffectiveDivisors.EffectiveRepresentative](EffectiveRepresentative.lean) · [EffectiveDivisors.DegreeTwo](DegreeTwo.lean) · [EffectiveDivisors.RationalPoint](RationalPoint.lean) · [NonHyperelliptic.Part01](../NonHyperelliptic/Part01.lean) · [EffectiveDivisors.GenericDegreeThree](GenericDegreeThree.lean)
 
 ## Files here
 
@@ -68,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EffectiveDivisors/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [WordCoefficients](WordCoefficients.lean), impor
 
 [FreeGroups/WordCoefficients](WordCoefficients.lean) → [MarkedLines/FiveMarkedPoints](../MarkedLines/FiveMarkedPoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WordCoefficients.lean](WordCoefficients.lean#L16) at line 16
+## Statement of `exists_finset_card_le_finrank_separating`
 
-~~~lean
-def MagnusCoefficientsOn (U : Subgroup H) (x : ι → H) (mg : H → List ι → ℤ_[l]) : Prop := U = (Subgroup.closure (Set.range x)).topologicalClosure ∧
-~~~
+In a related module on the import path, [CentralLifting.SeparatingCharacters](../../ProfiniteGroups/CentralLifting/SeparatingCharacters.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianQuotient.lean](AbelianQuotient.lean#L11) at line 11
+- $\lbrace K \thinspace X : \mathsf{Type} \rbrace$
 
-~~~lean
-def DualCharactersAbelianization : Prop := ∀ (l : ℕ) [Fact l.Prime] (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [T2Space H] [TotallyDisconnectedSpace H]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathsf{Submodule} \thinspace K \thinspace ( X \to K ) )$
+
+- $[ \mathsf{Finite} \thinspace A ]$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{Finset} \thinspace X , T . \mathsf{card} \le \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace A \land \forall f \in A , ( \forall t \in T , f \thinspace t = 0 ) \to f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_card_le_finrank_separating
+    {K X : Type}
+    [Field K]
+    (A : Submodule K (X → K))
+    [Finite A] :
+    ∃ T : Finset X, T.card ≤ Module.finrank K A ∧ ∀ f ∈ A, (∀ t ∈ T, f t = 0) → f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeparatingCharacters"]
+    m2["DualCharacterBasis"]
+    m3["LiftGroupProfinite"]
+    m4["RootsInTower"]
+    m5["WordCoefficients"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[ProLGroups.Defs](../../ProfiniteGroups/ProLGroups/Defs.lean) · [CentralLifting.SeparatingCharacters](../../ProfiniteGroups/CentralLifting/SeparatingCharacters.lean) · [FreeGroups.DualCharacterBasis](DualCharacterBasis.lean) · [SectionsOfLine.LiftGroupProfinite](../SectionsOfLine/LiftGroupProfinite.lean) · [SectionsOfLine.RootsInTower](../SectionsOfLine/RootsInTower.lean) · [FreeGroups.WordCoefficients](WordCoefficients.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrbifoldLevels | 2 | [FreeGroups/WordCoefficients](WordCoefficients.lean) → [OrbifoldLevels/Defs](../OrbifoldLevels/Defs.lean) |
 | FermatCovers | 1 | [FreeGroups/InjectiveDerivation](InjectiveDerivation.lean) → [FermatCovers/MarkedLineGroup](../FermatCovers/MarkedLineGroup.lean) |
 | MarkedExtensions | 1 | [FreeGroups/AbelianQuotient](AbelianQuotient.lean) → [MarkedExtensions/FillingCusp](../MarkedExtensions/FillingCusp.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

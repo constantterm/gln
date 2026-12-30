@@ -16,17 +16,45 @@ One exit from this directory is [BlockInduction](BlockInduction.lean), imported 
 
 [WhittakerBounds/BlockInduction](BlockInduction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockInduction.lean](BlockInduction.lean#L87) at line 87
+## Statement of `shift_pair_zero`
 
-~~~lean
-theorem main : ArchimedeanWhittaker.WhittakerFunctionalUniqueness₄ → ArchimedeanWhittaker.St_lam → JacquetFunctionals.InducedSpaceStability → JacquetFunctionals.SmoothNormPolynomialGrowth → JacquetFunct…
-~~~
+In this directory, [WhittakerBounds.RankTwoCentralCharacter](RankTwoCentralCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L10) at line 10
+- $( x : \mathbb{Z} \times \mathbb{C} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.WhittakerTypeRightTranslate → WhittakerTypeModerateGrowth := by
-~~~
+The conclusion is
+
+$$
+\mathsf{auxiliaryItem}_{4} \thinspace ( \mathsf{pr} \thinspace x ) \thinspace ( 0 : \mathsf{Fin} \thinspace 2 \to \mathbb{C} ) = \mathsf{pr} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_pair_zero
+    (x : ℤ × ℂ) :
+    auxiliaryItem₄ (pr x) (0 : Fin 2 → ℂ) = pr x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankTwoNearZero"]
+    m1["RankTwoCentralCharacter"]
+    m2["RankTwo"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerBounds.RankTwoNearZero](RankTwoNearZero.lean) · [WhittakerBounds.RankTwoCentralCharacter](RankTwoCentralCharacter.lean) · [WhittakerBounds.RankTwo](RankTwo.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [WhittakerBounds/BlockInduction](BlockInduction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | UniformBounds | 2 | [WhittakerBounds/General](General.lean) → [UniformBounds/NearUnitaryAxis](../UniformBounds/NearUnitaryAxis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

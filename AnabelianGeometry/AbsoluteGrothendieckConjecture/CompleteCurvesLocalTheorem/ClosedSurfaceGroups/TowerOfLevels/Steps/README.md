@@ -16,17 +16,51 @@ One exit from this directory is [DetectingSubgroup](DetectingSubgroup.lean), imp
 
 [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Tower/Main](../Tower/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DetectingSubgroup.lean](DetectingSubgroup.lean#L223) at line 223
+## Statement of `inl_mem_iff_mem_levelSubgroup_zero`
 
-~~~lean
-theorem levelMatricesCocycle_holds₄ (hI : In p) : LevelMatricesCocycle p := by
-~~~
+In this directory, [Steps.DetectingSubgroup](DetectingSubgroup.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyExistence.lean](FamilyExistence.lean#L103) at line 103
+- $( v : X . F )$
 
-~~~lean
-theorem approximantFamilyExists_holds₅ (hI : In p) : ApproximantFamilyExists p := by
-~~~
+Here $\mathbf{N1}$ denotes `SemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{inl} \thinspace v \in S . \mathsf{E0} \leftrightarrow v \in S . V \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem_iff_mem_levelSubgroup_zero
+    (v : X.F) :
+    SemidirectProduct.inl v ∈ S.E0 ↔ v ∈ S.V 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["DetectingSubgroup"]
+    m2["Notation"]
+    m3["FormRelations"]
+    m4["StableChainsExist"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [Steps.DetectingSubgroup](DetectingSubgroup.lean) · [Statements.Notation](../Statements/Notation.lean) · [TowerClasses.FormRelations](../TowerClasses/FormRelations.lean) · [Steps.StableChainsExist](StableChainsExist.lean) · [Tower.Main](../Tower/Main.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Persistence | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
 | Stabilisers | 1 | [Steps/DetectingSubgroup](DetectingSubgroup.lean) → [Stabilisers/IndexLowerBound](../Stabilisers/IndexLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

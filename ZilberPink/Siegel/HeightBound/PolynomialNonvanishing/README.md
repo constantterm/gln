@@ -16,17 +16,53 @@ One exit from this directory is [GridNonvanishing](GridNonvanishing.lean), impor
 
 [PolynomialNonvanishing/GridNonvanishing](GridNonvanishing.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GridNonvanishing.lean](GridNonvanishing.lean#L209) at line 209
+## Statement of `ball_infinite`
 
-~~~lean
-theorem nonvanishingNearHyperplane_holds : NonvanishingNearHyperplane := fun d _ h X hX hS h0 => LowestOrderNonvanishing.bp1 h X hX hS h0
-~~~
+In this directory, [PolynomialNonvanishing.IndependentPoints](IndependentPoints.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentPoints.lean](IndependentPoints.lean#L76) at line 76
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem independentPoints_holds : ExistsAlgIndependentPointNear := AlgIndependentPointsDense.ind
-~~~
+- $\lbrace \delta : \mathbb{R} \rbrace$
+
+- $( h \delta : 0 \lt \delta )$
+
+The conclusion is
+
+$$
+( \mathsf{ball} \thinspace c \thinspace \delta ) . \mathsf{Infinite}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ball_infinite
+    (c : ℂ)
+    {δ : ℝ}
+    (hδ : 0 < δ) :
+    (ball c δ).Infinite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PunctureStatements"]
+    m1["IndependentPoints"]
+    m2["Geometry"]
+    m3["Main"]
+    m4["ModelCovering"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HeightBound.PunctureStatements](../PunctureStatements.lean) · [PolynomialNonvanishing.IndependentPoints](IndependentPoints.lean) · [GenericPoint.Geometry](../GenericPoint/Geometry.lean) · [Assembly.Main](../../Assembly/Main.lean) · [Orbits.ModelCovering](../Orbits/ModelCovering.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericPoint | 2 | [PolynomialNonvanishing/GridNonvanishing](GridNonvanishing.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

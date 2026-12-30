@@ -16,17 +16,48 @@ One exit from this directory is [ColumnReduction](ColumnReduction.lean), importe
 
 [ColumnMove/ColumnReduction](ColumnReduction.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ColumnReduction.lean](ColumnReduction.lean#L60) at line 60
+## Statement of `nv_mul_nv_eq_one_of_add_eq_zero`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xRedC3_holds : ArtinGalois.EllipticWhittakerLocal.XRedC3 := ArtinGaloisProofs.ColumnReductionJoin.join3
-~~~
+In this directory, [ColumnMove.RowConjugation](RowConjugation.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L66) at line 66
+- $( v \thinspace w : \mathsf{Fin} \thinspace r \to Q . x . K )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xColMove_holds : ArtinGalois.EllipticWhittakerLocal.XColMove := by
-~~~
+- $( \mathsf{hvw} : \forall i , v \thinspace i + w \thinspace i = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{nv} \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace v \cdot \mathsf{nv} \thinspace Q \thinspace n \thinspace r \thinspace j \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nv_mul_nv_eq_one_of_add_eq_zero
+    (v w : Fin r → Q.x.K)
+    (hvw : ∀ i, v i + w i = 0) :
+    nv Q n r j v * nv Q n r j w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnUnipotent"]
+    m1["RowConjugation"]
+    m2["Stabiliser"]
+    m3["PointwiseIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ColumnMove.ColumnUnipotent](ColumnUnipotent.lean) · [ColumnMove.RowConjugation](RowConjugation.lean) · [ColumnMove.Stabiliser](Stabiliser.lean) · [ColumnMove.PointwiseIdentity](PointwiseIdentity.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [ColumnMove/ColumnReduction](ColumnReduction.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | MixedIntegrability | 1 | [ColumnMove/UnipotentGluing](UnipotentGluing.lean) → [MixedIntegrability/Main](../MixedIntegrability/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

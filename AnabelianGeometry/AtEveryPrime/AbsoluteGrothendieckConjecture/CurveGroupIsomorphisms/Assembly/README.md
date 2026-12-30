@@ -16,11 +16,49 @@ One exit from this directory is [GermsToIsomorphisms](GermsToIsomorphisms.lean),
 
 [Assembly/GermsToIsomorphisms](GermsToIsomorphisms.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GermsToIsomorphisms.lean](GermsToIsomorphisms.lean#L19) at line 19
+## Statement of `germIsomorphism_false_of_preservesCuspClasses_atEveryPrime`
 
-~~~lean
-theorem germIsomorphism_true_of_preservesCuspClasses_atEveryPrime (hK : IsoPreservesCuspClassesAtEveryPrime p) (h0 : IsomTheoremCompleteCurvesAtEveryPrime p) : IsomOverOpenSubgroupFromFieldsAtEveryPrime…
-~~~
+In this directory, [Assembly.GermsToIsomorphisms](GermsToIsomorphisms.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hK} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsoPreservesCuspClassesAtEveryPrime`, $\mathbf{N2}$ denotes `IsomOverOpenSubgroupFromFieldsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace \mathsf{False}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germIsomorphism_false_of_preservesCuspClasses_atEveryPrime
+    (hK : IsoPreservesCuspClassesAtEveryPrime p) :
+    IsomOverOpenSubgroupFromFieldsAtEveryPrime p False
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CurveGroupIsomorphisms.Assembly.GermsToIsomorphisms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Curve<br/>GroupIsomorphisms.Assembly.GermsToIsomorphisms"]
+    m2["ProPIsomorphisms.Main"]
+    m3["Statement"]
+    m4["CurveGroup<br/>Isomorphisms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.GermsToIsomorphisms](../../../../AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/Assembly/GermsToIsomorphisms.lean) · [Assembly.GermsToIsomorphisms](GermsToIsomorphisms.lean) · [ProPIsomorphisms.Main](../../ProPIsomorphisms/Main.lean) · [CurveGroupIsomorphisms.Statement](../Statement.lean) · [CurveGroupIsomorphisms.Main](../Main.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Assembly/GermsToIsomorphisms](GermsToIsomorphisms.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

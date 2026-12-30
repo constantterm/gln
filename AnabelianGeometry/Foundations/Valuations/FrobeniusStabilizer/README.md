@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Logarithm
 
 [FrobeniusStabilizer/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `levelZeroGroupEqFixing_holds`
 
-~~~lean
-theorem frobeniusPartnerConjStabilizer_holds : PadicSections.G.FrobeniusPartnerConjStabilizer :=
-~~~
+In this directory, [FrobeniusStabilizer.LevelZero](LevelZero.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L90) at line 90
+Here $\mathbf{N1}$ denotes `LevelZeroGroupEqFixing`.
 
-~~~lean
-theorem fixedPrimitiveRootCongruence_holds : FixedPrimitiveRootCongruence := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelZeroGroupEqFixing_holds :
+    LevelZeroGroupEqFixing
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LevelZero"]
+    m2["Main"]
+    m3["StabilizerAtLevel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FrobeniusStabilizer.Statement](Statement.lean) · [FrobeniusStabilizer.LevelZero](LevelZero.lean) · [FrobeniusStabilizer.Main](Main.lean) · [FrobeniusDegree.StabilizerAtLevel](../FrobeniusDegree/StabilizerAtLevel.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 4 | [FrobeniusStabilizer/Statement](Statement.lean) → [ProfinitePowers/ConjugationOnClosure](../../ProfiniteGroups/ProfinitePowers/ConjugationOnClosure.lean) |
 | FrobeniusDegree | 2 | [FrobeniusStabilizer/Constants](Constants.lean) → [FrobeniusDegree/StabilizerAtLevel](../FrobeniusDegree/StabilizerAtLevel.lean) |
 | Curves | 1 | [FrobeniusStabilizer/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

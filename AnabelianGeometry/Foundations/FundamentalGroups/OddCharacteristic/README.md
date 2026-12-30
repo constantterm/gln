@@ -16,17 +16,55 @@ One exit from this directory is [CoverInvariants](CoverInvariants.lean), importe
 
 [OddCharacteristic/CoverInvariants](CoverInvariants.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverInvariants.lean](CoverInvariants.lean#L9) at line 9
+## Statement of `mem_range_algebraMap_subfield_iff`
 
-~~~lean
-theorem layer_cover_facts_of_pic_and_genus_change (hPic : PicHypConstantsChange) (hG : GenusConstantsChange) :
-~~~
+In this directory, [OddCharacteristic.CoverInvariantsReduction](CoverInvariantsReduction.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem layerPrincipalMatchOddChar_of_leaves (hPic : PicHypConstantsChange) (hG : GenusConstantsChange) (hSd : GoodTripleIffTorsionCount) :
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( C : \mathsf{Subfield} \thinspace F )$
+
+The conclusion is
+
+$$
+\forall x : F , x \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace C \thinspace F ) \leftrightarrow x \in C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_subfield_iff
+    {F : Type}
+    [Field F]
+    (C : Subfield F) :
+    ∀ x : F, x ∈ Set.range (algebraMap C F) ↔ x ∈ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerCoversStatement"]
+    m1["CoverInvariantsReduction"]
+    m2["AlgebraicallyClosed"]
+    m3["BasicProperties"]
+    m4["TorsionCriterionLemmas"]
+    m5["Characteristic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OddCharacteristic.KummerCoversStatement](KummerCoversStatement.lean) · [OddCharacteristic.CoverInvariantsReduction](CoverInvariantsReduction.lean) · [RiemannRoch.AlgebraicallyClosed](../../Curves/Curves/RiemannRoch/AlgebraicallyClosed.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [OddCharacteristic.TorsionCriterionLemmas](TorsionCriterionLemmas.lean) · [ChangeOfConstants.Characteristic](../../Curves/ChangeOfConstants/Characteristic.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [OddCharacteristic/CoverInvariantsReduction](CoverInvariantsReduction.lean) → [ChangeOfConstants/Characteristic](../../Curves/ChangeOfConstants/Characteristic.lean) |
 | GeometricReconstruction | 3 | [OddCharacteristic/CoverInvariants](CoverInvariants.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) |
 | LayerFieldMaps | 1 | [OddCharacteristic/KummerStep](KummerStep.lean) → [LayerFieldMaps/KummerStep](../LayerFieldMaps/KummerStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

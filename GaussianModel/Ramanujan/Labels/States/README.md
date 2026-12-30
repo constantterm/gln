@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Labels
 
 [States/Main](Main.lean) → [Labels/Main](../Main.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L141) at line 141
+## Statement of `exists_factor`
 
-~~~lean
-theorem stage (ε0 : 0 ≤ ε) (ε1 : ε ≤ 1 / 6) (δ1 : δ ≤ ε) {D : Finset (Set Ω)} (colours : ∀ C ∈ D, ∃ s, C = P ⁻¹' s) (room : m ≤ Nat.card ((Fin n × J) × ι)) :
-~~~
+In this directory, [States.RescaledCopies](RescaledCopies.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RescaledCopies.lean](RescaledCopies.lean#L158) at line 158
+- $( f \thinspace g : L . \mathsf{Map} \thinspace \iota \thinspace \iota )$
 
-~~~lean
-theorem spectators_op : HasCommutingMatrixRings (opRank L) .univ := fun s ε pos => by
-~~~
+The conclusion is
+
+$$
+\exists c , \mathsf{rk} \thinspace ( f - g \cdot c ) . \mathsf{range} \le \mathsf{exc} \thinspace f . \mathsf{range} \thinspace g . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_factor
+    (f g : L.Map ι ι) :
+    ∃ c, rk (f - g * c).range ≤ exc f.range g.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteShift"]
+    m1["RescaledCopies"]
+    m2["ExactIsomorphism"]
+    m3["Statement"]
+    m4["Defs"]
+    m5["Levels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FinitenessCriterion.SiteShift](../../../Foundations/Integers/FinitenessCriterion/SiteShift.lean) · [States.RescaledCopies](RescaledCopies.lean) · [RichFields.ExactIsomorphism](../../../MaassForms/RichFields/ExactIsomorphism.lean) · [Labels.Statement](../Statement.lean) · [States.Defs](Defs.lean) · [States.Levels](Levels.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [States/Main](Main.lean) → [Labels/Main](../Main.lean) |
 | Mixtures | 1 | [States/Levels](Levels.lean) → [Mixtures/Main](../Mixtures/Main.lean) |
 | Symbols | 1 | [States/RescaledCopies](RescaledCopies.lean) → [Symbols/Existence](../Symbols/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

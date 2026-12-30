@@ -16,17 +16,53 @@ One exit from this directory is [AnnulusBound](AnnulusBound.lean), imported by [
 
 [SatakeParameters/AnnulusBound](AnnulusBound.lean) → [HeckeWords/Annihilator](../HeckeWords/Annihilator.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnnulusBound.lean](AnnulusBound.lean#L76) at line 76
+## Statement of `enum`
 
-~~~lean
-theorem sat_ann {v : RamanujanSelberg.Pl F} {ψ : RamanujanSelberg.G F n → ℂ} (hb : ∃ C, ∀ g, ‖ψ g‖ ≤ C) (h0 : ψ ≠ 0) (hn : 1 ≤ n)
-~~~
+In this directory, [SatakeParameters.Conjugation](Conjugation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unitary.lean](Unitary.lean#L34) at line 34
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SatakeUnitarityUniqueness.satUnit_holds : ArtinGalois.AutomorphicHeckeAnalysis.SatakeUnitarityUniqueness.SatUnit := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{Multiset} . \mathsf{card} \thinspace a = n )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Fin} \thinspace n \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace t = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem enum
+    (a : Multiset ℂ)
+    {n : ℕ}
+    (h : Multiset.card a = n) :
+    ∃ t : Fin n → ℂ, Finset.univ.val.map t = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnulusBound"]
+    m1["SatakeParameters.<br/>Conjugation"]
+    m2["TransposeInverse"]
+    m3["SatakeUnitarity"]
+    m4["HeckeWords.Conjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatakeParameters.AnnulusBound](AnnulusBound.lean) · [SatakeParameters.Conjugation](Conjugation.lean) · [SphericalVectors.TransposeInverse](../SphericalVectors/TransposeInverse.lean) · [SpectralDecomposition.SatakeUnitarity](../../Statements/SpectralDecomposition/SatakeUnitarity.lean) · [HeckeWords.Conjugation](../HeckeWords/Conjugation.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeWords | 3 | [SatakeParameters/AnnulusBound](AnnulusBound.lean) → [HeckeWords/Annihilator](../HeckeWords/Annihilator.lean) |
 | AutomorphicForms | 1 | [SatakeParameters/Unitary](Unitary.lean) → [LocalComponents/ConjugateDualSatake](../../AutomorphicForms/LocalComponents/ConjugateDualSatake.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

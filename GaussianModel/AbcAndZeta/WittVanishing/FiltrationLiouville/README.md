@@ -16,17 +16,47 @@ One exit from this directory is [LiouvilleModPrimes](LiouvilleModPrimes.lean), i
 
 [FiltrationLiouville/LiouvilleModPrimes](LiouvilleModPrimes.lean) → [OneDenominator/Negligible](../OneDenominator/Negligible.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiouvilleModPrimes.lean](LiouvilleModPrimes.lean#L322) at line 322
+## Statement of `depth_le`
 
-~~~lean
-theorem mul_relVal_distributionsAt_le {I τ c₀} (x : X.HasPolesAndNumerator o I τ c₀) {g : ℝ}
-~~~
+In this directory, [FiltrationLiouville.Points](Points.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fractions.lean](Fractions.lean#L285) at line 285
+- $( \beta : \mathsf{WittIndex} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem reducesAddingUniformNoise_weightPoint (hb : ∀ β, b β ≤ X.Q) :
-~~~
+The conclusion is
+
+$$
+\mathsf{blockDepth} \thinspace \mathsf{dep} \thinspace \beta \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_le
+    (β : WittIndex dep) :
+    blockDepth dep β ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformModel"]
+    m1["Points"]
+    m2["LemmasPart03"]
+    m3["Interpolant.Fractions"]
+    m4["Filtration<br/>Liouville.Fractions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiltrationLiouville.UniformModel](UniformModel.lean) · [FiltrationLiouville.Points](Points.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Interpolant.Fractions](../Interpolant/Fractions.lean) · [FiltrationLiouville.Fractions](Fractions.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OneDenominator | 1 | [FiltrationLiouville/LiouvilleModPrimes](LiouvilleModPrimes.lean) → [OneDenominator/Negligible](../OneDenominator/Negligible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

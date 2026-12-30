@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Rigidity/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `le_iff`
 
-~~~lean
-theorem IsImage.scales_one (H : IsImage c.C.toClass φ) (P : SmoothingHypothesisPrice K) (h : ∃ C, ∀ z, Bdl (φ (c.A z)) ∧ ht (φ (c.A z)) ≤ C * Z.exp z) {z : Z}
-~~~
+In this directory, [Rigidity.Sheaves](Sheaves.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankEstimatesPrice.lean](RankEstimatesPrice.lean#L22) at line 22
+- $( h : \mathsf{Match} \thinspace \varphi \thinspace F \thinspace G )$
 
-~~~lean
-theorem Rich.prices {Z : Flow} {b : Bounds Z} {P : Class L} {A : Z → L.Sub Unit} (h : Rich b P A) : SmoothingHypothesisPrice L :=
-~~~
+- $( h^{\prime} : \mathsf{Match} \thinspace \varphi \thinspace F^{\prime} \thinspace G^{\prime} )$
+
+The conclusion is
+
+$$
+G \le G^{\prime} \leftrightarrow F \le F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (h : Match φ F G)
+    (h' : Match φ F' G') :
+    G ≤ G' ↔ F ≤ F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnyConstant"]
+    m1["Sheaves"]
+    m2["Basic"]
+    m3["SlopeAdditivityPrice"]
+    m4["Main"]
+    m5["CommonExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rigidity.AnyConstant](AnyConstant.lean) · [Rigidity.Sheaves](Sheaves.lean) · [RiemannRoch.Basic](../../RiemannRoch/Basic.lean) · [Smoothing.SlopeAdditivityPrice](../../CurveSquare/Smoothing/SlopeAdditivityPrice.lean) · [Rigidity.Main](Main.lean) · [Integers.CommonExtension](../../Integers/CommonExtension.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 2 | [Rigidity/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) |
 | FormsAsCovers | 1 | [Rigidity/AnyConstant](AnyConstant.lean) → [Hartogs/SquareOfCover](../../../FormsAsCovers/Cover/Hartogs/SquareOfCover.lean) |
 | Moduli | 1 | [Rigidity/Main](Main.lean) → [HeightUniqueness/Main](../../Moduli/HeightUniqueness/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

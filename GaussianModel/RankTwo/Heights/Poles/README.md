@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Heights/
 
 [Poles/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L163) at line 163
+## Statement of `skew_bar`
 
-~~~lean
-theorem _root_.RankTwoForms.Heights.Legs.hasPoles (flat : PlainFlat S j) (hb : 𝓛.HasBases) (frames : 𝓛.HasFrames) : 𝓛.HasPoles := by
-~~~
+In this directory, [Poles.PolynomialSkewBlocks](PolynomialSkewBlocks.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubsystemTarget.lean](SubsystemTarget.lean#L43) at line 43
+- $( p : 0 \lt a )$
 
-~~~lean
-theorem exists_target : ∃ C > 0, ∀ {i H θ η T} {N B N' : E.Sub Unit} {A A'}, 𝓛.HasSize i H (sys (Fun.const E N) A) → 𝓛.neutral B → B ≤ N →
-~~~
+- $( q : 1 \le r )$
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{bar} \thinspace i \thinspace r \thinspace a \thinspace m , x . \mathsf{skew} = \mathsf{log} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem skew_bar
+    (p : 0 < a)
+    (q : 1 ≤ r) :
+    ∀ x ∈ bar i r a m, x.skew = log r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PolynomialSkewBlocks"]
+    m2["Defs"]
+    m3["Degrees"]
+    m4["NewtonInequality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Heights.Basic](../Basic.lean) · [Poles.PolynomialSkewBlocks](PolynomialSkewBlocks.lean) · [Cuts.Defs](../Frames/Cuts/Defs.lean) · [Frames.Degrees](../Frames/Degrees.lean) · [Poles.NewtonInequality](NewtonInequality.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitLinearSeries | 1 | [Poles/Defs](Defs.lean) → [LimitLinearSeries/SectionLattice](../LimitLinearSeries/SectionLattice.lean) |
 | SignComparison | 1 | [Poles/SubsystemTarget](SubsystemTarget.lean) → [FarClasses/CutValues](../../SignComparison/FarClasses/CutValues.lean) |
 | TypicalPlace.lean | 1 | [Poles/Main](Main.lean) → [Heights/TypicalPlace](../TypicalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

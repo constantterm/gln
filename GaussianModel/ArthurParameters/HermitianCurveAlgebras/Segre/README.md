@@ -16,17 +16,50 @@ One exit from this directory is [Cohomology](Cohomology.lean), imported by [Herm
 
 [Segre/Cohomology](Cohomology.lean) → [IwahoriOrder/SurfaceProductBall](../IwahoriOrder/SurfaceProductBall.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cohomology.lean](Cohomology.lean#L122) at line 122
+## Statement of `large`
 
-~~~lean
-theorem Rees.good_curve [SetLike.GradedMonoid F] (R : Rees 𝔖 (segre q F) (segreCoord k q w 0)) (one : 1 ∈ F 1) (hw : w ∈ F 1) (l : q ≤ j)
-~~~
+In this directory, [Segre.HermitianCurve](HermitianCurve.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReesAlgebra.lean](ReesAlgebra.lean#L116) at line 116
+- $( l : q \le j )$
 
-~~~lean
-theorem Rees.finite_segre [NeZero q] {w b : S} {𝔅 : (base k 5).Alg} (R : Rees 𝔅 (segre q F) (segreCoord k q w b)) (fg : ∀ j, (F j).FG)
-~~~
+- $( h : f \in F \thinspace k \thinspace q \thinspace ( j + 1 ) )$
+
+The conclusion is
+
+$$
+\exists g \in F \thinspace k \thinspace q \thinspace j , f - y \thinspace k \thinspace q \cdot g \in F \thinspace k \thinspace q \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem large
+    (l : q ≤ j)
+    (h : f ∈ F k q (j + 1)) :
+    ∃ g ∈ F k q j, f - y k q * g ∈ F k q j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HermitianCurve"]
+    m2["ReesAlgebra"]
+    m3["MapsToHermitianCurve"]
+    m4["Cohomology"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RoundBall.Defs](../RoundBall/Defs.lean) · [Segre.HermitianCurve](HermitianCurve.lean) · [Segre.ReesAlgebra](ReesAlgebra.lean) · [Surface.MapsToHermitianCurve](../Surface/MapsToHermitianCurve.lean) · [Segre.Cohomology](Cohomology.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IwahoriOrder | 2 | [Segre/Cohomology](Cohomology.lean) → [IwahoriOrder/SurfaceProductBall](../IwahoriOrder/SurfaceProductBall.lean) |
 | RoundBall | 2 | [Segre/Cohomology](Cohomology.lean) → [ProductModel/Main](../RoundBall/ProductModel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

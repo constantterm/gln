@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [TraceFormula/Twi
 
 [AdelicLatticeDegree/Defs](Defs.lean) → [TwistedAssembly/Main](../../TraceFormula/TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L660) at line 660
+## Statement of `exists_rank`
 
-~~~lean
-theorem deg1 : DegreeInvariance := by
-~~~
+In this directory, [AdelicLatticeDegree.PluckerVector](PluckerVector.lean#L540) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polygons.lean](Polygons.lean#L781) at line 781
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem der : DegreeHermitianDerivative := by
-~~~
+- $( \mathsf{hk} : k \le \mathsf{finrank} \thinspace K \thinspace V )$
+
+The conclusion is
+
+$$
+\exists W : \mathsf{Submodule} \thinspace K \thinspace V , \mathsf{finrank} \thinspace K \thinspace W = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rank
+    {k : ℕ}
+    (hk : k ≤ finrank K V) :
+    ∃ W : Submodule K V, finrank K W = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PluckerVector"]
+    m1["Polygons"]
+    m2["Defs"]
+    m3["Compactness"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[AdelicLatticeDegree.PluckerVector](PluckerVector.lean) · [AdelicLatticeDegree.Polygons](Polygons.lean) · [AdelicLatticeDegree.Defs](Defs.lean) · [AdelicLatticeDegree.Compactness](Compactness.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [AdelicLatticeDegree/Polygons](Polygons.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) |
 | ArtinConjecture | 4 | [AdelicLatticeDegree/DegreeFunction](DegreeFunction.lean) → [HarmonicCochains/ClassMap](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/HarmonicCochains/ClassMap.lean) |
 | HarmonicAnalysis | 4 | [AdelicLatticeDegree/Compactness](Compactness.lean) → [HilbertSchmidt/TruncatedBound](../../HarmonicAnalysis/HilbertSchmidt/TruncatedBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

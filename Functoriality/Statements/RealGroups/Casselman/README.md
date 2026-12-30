@@ -16,17 +16,52 @@ One exit from this directory is [Pairing](Pairing.lean), imported by [AllFields/
 
 [Casselman/Pairing](Pairing.lean) → [RestrictedTensorProducts/InfinitePlace](../../../../Results/AllFields/RestrictedTensorProducts/InfinitePlace.lean) → [RestrictedTensorProducts/Main](../../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pairing.lean](Pairing.lean#L422) at line 422
+## Statement of `perp_anti`
 
-~~~lean
-theorem casselmanSubquotientIsQuotient_holds : CasselmanSubquotientIsQuotient := fun cn => ⟨fun n e₀ u₀ N Q le ir => by
-~~~
+In this directory, [Casselman.Pairing](Pairing.lean#L291) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L93) at line 93
+- $\lbrace B \rbrace$
 
-~~~lean
-theorem casselmanJacquetNonvanishing_holds : CasselmanJacquetNonvanishing := fun 𝕜 _ n χ χ' q N Q le I => by
-~~~
+- $( h : A \le B )$
+
+The conclusion is
+
+$$
+\mathsf{perp} \thinspace \chi^{\prime} \thinspace B \le \mathsf{perp} \thinspace \chi^{\prime} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perp_anti
+    {B}
+    (h : A ≤ B) :
+    perp χ' B ≤ perp χ' A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Pairing"]
+    m2["MeasureLemmas"]
+    m3["SmoothIwasawa"]
+    m4["InfinitePlace"]
+    m5["Hypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Statement](../../../SmallRank/RealGroups/LanglandsClassification/Statement.lean) · [Casselman.Pairing](Pairing.lean) · [LanglandsClassification.MeasureLemmas](../../../SmallRank/RealGroups/LanglandsClassification/MeasureLemmas.lean) · [LanglandsClassification.SmoothIwasawa](../../../SmallRank/RealGroups/LanglandsClassification/SmoothIwasawa.lean) · [RestrictedTensorProducts.InfinitePlace](../../../../Results/AllFields/RestrictedTensorProducts/InfinitePlace.lean) · [RestrictedTensorProducts.Hypotheses](../../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 3 | [Casselman/Main](Main.lean) → [RestrictedTensorProducts/Hypotheses](../../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean) |
 | Assembly | 2 | [Casselman/Main](Main.lean) → [AutomorphicRepresentations/Complements](../../Assembly/AutomorphicRepresentations/Complements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

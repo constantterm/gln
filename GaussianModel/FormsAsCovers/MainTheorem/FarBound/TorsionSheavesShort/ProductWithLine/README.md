@@ -16,17 +16,47 @@ One exit from this directory is [NumericallySmallParts](NumericallySmallParts.le
 
 [ProductWithLine/NumericallySmallParts](NumericallySmallParts.lean) → [LongSheaves/Main](../../LongSheaves/Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NumericallySmallParts.lean](NumericallySmallParts.lean#L89) at line 89
+## Statement of `breadth_convex`
 
-~~~lean
-theorem exists_enlarge : ∃ δ > (0 : ℝ), ∃ J ≥ (1 : ℝ), ∃ A > (0 : ℝ), ∀ {I : Type} {l : Filter I} [l.IsCountablyGenerated] {H : I → _} {t : ∀ i, Test (H i)} {D} {p e : ∀ i, Deg (H i)} {a b},
-~~~
+In this directory, [ProductWithLine.KoszulProductDefects](KoszulProductDefects.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleLine.lean](SingleLine.lean#L74) at line 74
+- $( c : \mathsf{IsConvex} \thinspace a . 1 )$
 
-~~~lean
-theorem Pick.test_eq {P : Type} [Divisors P] {d} [NeZero d] {X : Summit.Model P d} {w : FactorWithLines C.pr C.total X} (c : Pick w) {x} (one : c.k = [x]) (none : w.spare = []) (s : ℝ) :
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{breadth} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem breadth_convex
+    (c : IsConvex a.1) :
+    0 ≤ breadth a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyRegular"]
+    m1["KoszulProductDefects"]
+    m2["ProductRegularity"]
+    m3["Descent"]
+    m4["RankMultiple"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LineProduct.NearlyRegular](../../../Robustness/QuotientComparison/LineProduct/NearlyRegular.lean) · [ProductWithLine.KoszulProductDefects](KoszulProductDefects.lean) · [ProductWithLine.ProductRegularity](ProductRegularity.lean) · [ProductWithLine.Descent](Descent.lean) · [TestFunctional.RankMultiple](../../../Robustness/QuotientComparison/TestFunctional/RankMultiple.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 1 | [ProductWithLine/DirectImages](DirectImages.lean) → [Refinement/SubalgebraRounding](../../../Fibres/Refinement/SubalgebraRounding.lean) |
 | LongSheaves | 1 | [ProductWithLine/NumericallySmallParts](NumericallySmallParts.lean) → [LongSheaves/Main](../../LongSheaves/Main.lean) |
 | PiecesTheorem | 1 | [ProductWithLine/SingleLine](SingleLine.lean) → [GeometricRank/LinearBound](../../../PiecesTheorem/StrongRank/GeometricRank/LinearBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

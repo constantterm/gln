@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [HeckeAlgebras/Mo
 
 [ModuloQMinusOne/Main](Main.lean) → [MonomialRestriction/MonomialMatrices](../MonomialRestriction/MonomialMatrices.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `lt_le`
 
-~~~lean
-theorem heckeRestrictionBijectiveOfBruhat_holds : ArtinGalois.ParahoricJacquetModule.HeckeRestrictionBijectiveOfBruhat := by
-~~~
+In this directory, [ModuloQMinusOne.MonomialMatrices](MonomialMatrices.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitsConvolution.lean](OrbitsConvolution.lean#L73) at line 73
+- $\lbrace a \thinspace b : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem sum_inv_zero {i : ℕ} {ϖ : x.Kˣ} (hϖ : RamanujanSelberg.Unif x.v ϖ) (hq : (x.q : B) = 1)
-~~~
+- $( \mathsf{ha} : a \lt 1 )$
+
+- $( \mathsf{hb} : b \le 1 )$
+
+The conclusion is
+
+$$
+a \cdot b \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_le
+    {a b : WithZero (Multiplicative ℤ)}
+    (ha : a < 1)
+    (hb : b ≤ 1) :
+    a * b < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["MonomialMatrices"]
+    m2["DoubleCosetCount"]
+    m3["Topology"]
+    m4["MonomialCosets"]
+    m5["PermutationMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [ModuloQMinusOne.MonomialMatrices](MonomialMatrices.lean) · [AutomorphyLifting.DoubleCosetCount](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [AdelicGroups.Topology](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/Topology.lean) · [ModuloQMinusOne.MonomialCosets](MonomialCosets.lean) · [TraceCommutation.PermutationMatrices](../TraceCommutation/PermutationMatrices.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceCommutation | 3 | [ModuloQMinusOne/MonomialCosets](MonomialCosets.lean) → [TraceCommutation/PermutationMatrices](../TraceCommutation/PermutationMatrices.lean) |
 | LocalFields | 1 | [ModuloQMinusOne/OrbitsConvolution](OrbitsConvolution.lean) → [CharacterFiniteness/FixedVectorsGL1](../../LocalFields/CharacterFiniteness/FixedVectorsGL1.lean) |
 | MonomialRestriction | 1 | [ModuloQMinusOne/Main](Main.lean) → [MonomialRestriction/MonomialMatrices](../MonomialRestriction/MonomialMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

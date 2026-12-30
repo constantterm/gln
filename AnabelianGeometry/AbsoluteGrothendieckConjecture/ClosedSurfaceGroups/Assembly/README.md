@@ -16,17 +16,57 @@ One exit from this directory is [OpenSubgroups](OpenSubgroups.lean), imported by
 
 [Assembly/OpenSubgroups](OpenSubgroups.lean) → [ClosedSurfaceGroups/InertiaReduction](../InertiaReduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L104) at line 104
+## Statement of `isHom_top_map_mul₂`
 
-~~~lean
-theorem hypothesesPassToOpen_holds : HypothesesPassToOpen p := by
-~~~
+In this directory, [Assembly.FixedHomomorphisms](FixedHomomorphisms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MayerVietoris.lean](MayerVietoris.lean#L13) at line 13
+- $\lbrace l : F \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem mayer_vietoris_closed_group : MayerVietorisClosed p := by
-~~~
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace \top \thinspace l )$
+
+- $( x \thinspace y : F )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+l \thinspace ( x \cdot y ) = l \thinspace x + l \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isHom_top_map_mul₂
+    {l : F → ℤ_[p]}
+    (hl : IsHom p ⊤ l)
+    (x y : F) :
+    l (x * y) = l x + l y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicSubgroups"]
+    m1["FixedHomomorphisms"]
+    m2["IntermediateStatements"]
+    m3["MaximalExistence"]
+    m4["CyclotomicPower"]
+    m5["Restriction<br/>AndNormalizers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspGroups.ProcyclicSubgroups](../../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [Assembly.FixedHomomorphisms](FixedHomomorphisms.lean) · [ClosedSurfaceGroups.IntermediateStatements](../IntermediateStatements.lean) · [ProcyclicSubgroups.MaximalExistence](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProcyclicSubgroups/MaximalExistence.lean) · [Assembly.CyclotomicPower](CyclotomicPower.lean) · [FixedProcyclicSubgroup.RestrictionAndNormalizers](../FixedProcyclicSubgroup/RestrictionAndNormalizers.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphOfGroupsReduction.lean | 2 | [Assembly/CyclotomicPower](CyclotomicPower.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
 | InertiaReduction.lean | 2 | [Assembly/MayerVietoris](MayerVietoris.lean) → [ClosedSurfaceGroups/InertiaReduction](../InertiaReduction.lean) |
 | FixedProcyclicSubgroup | 1 | [Assembly/FixedHomomorphisms](FixedHomomorphisms.lean) → [FixedProcyclicSubgroup/RestrictionAndNormalizers](../FixedProcyclicSubgroup/RestrictionAndNormalizers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

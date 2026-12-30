@@ -16,11 +16,46 @@ One exit from this directory is [Cone](Cone.lean), imported by [Preliminaries/Co
 
 [Farkas/Cone](Cone.lean) → [Convex/Farkas](../Farkas.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L83) at line 83
+## Statement of `NoGain.exists_maximal`
 
-~~~lean
-theorem NoGain.exists_additive {S : AddSubmonoid (V × ℝ)} (hS : NoGain S) (hall : ∀ v, ∃ t, (v, t) ∈ S) :
-~~~
+In this directory, [Farkas.Cone](Cone.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace S : \mathsf{AddSubmonoid} \thinspace ( V \times \mathbb{R} ) \rbrace$
+
+- $( \mathsf{hS} : \mathsf{NoGain} \thinspace S )$
+
+The conclusion is
+
+$$
+\exists M , S \le M \land \mathsf{Maximal} \thinspace \mathsf{NoGain} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NoGain.exists_maximal
+    {S : AddSubmonoid (V × ℝ)}
+    (hS : NoGain S) :
+    ∃ M, S ≤ M ∧ Maximal NoGain M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["Farkas"]
+    m2["InequalitySystem"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Farkas.Cone](Cone.lean) · [Convex.Farkas](../Farkas.lean) · [InvariantDegree.InequalitySystem](../../../Places/DegreeExistence/InvariantDegree/InequalitySystem.lean)
 
 ## Files here
 
@@ -37,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Farkas.lean | 1 | [Farkas/Cone](Cone.lean) → [Convex/Farkas](../Farkas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

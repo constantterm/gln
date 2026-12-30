@@ -16,17 +16,49 @@ One exit from this directory is [GaloisPointsFromVanishing](GaloisPointsFromVani
 
 [LocalGlobalCompatibility/GaloisPointsFromVanishing](GaloisPointsFromVanishing.lean) → [Reciprocity/GaloisRepresentationExistence](../Reciprocity/GaloisRepresentationExistence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisPointsFromVanishing.lean](GaloisPointsFromVanishing.lean#L68) at line 68
+## Statement of `deepX_of_int`
 
-~~~lean
-theorem exists_galoisRep_cuspForm_of_vanishing (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : GaloisOfCuspForm :=
-~~~
+In this directory, [LocalGlobalCompatibility.AnnihilationFromShifting](AnnihilationFromShifting.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSatakeData.lean](SiegelSatakeData.lean#L14) at line 14
+- $( \mathsf{hI} : \forall n , 0 \lt n \to \mathbf{N1} \thinspace n )$
 
-~~~lean
-theorem siegDat : SiegDat :=
-~~~
+Here $\mathbf{N1}$ denotes `DeepLevelInteriorClasses`, $\mathbf{N2}$ denotes `DeepLevelAllClasses`.
+
+The conclusion is
+
+$$
+\forall n , 0 \lt n \to \mathbf{N2} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deepX_of_int
+    (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) :
+    ∀ n, 0 < n → DeepLevelAllClasses n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisPoints<br/>FromVanishing"]
+    m1["AnnihilationFromShifting"]
+    m2["LevelChangeMap"]
+    m3["PerfectPairing<br/>CharacterModule"]
+    m4["SemistableAllWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalGlobalCompatibility.GaloisPointsFromVanishing](GaloisPointsFromVanishing.lean) · [LocalGlobalCompatibility.AnnihilationFromShifting](AnnihilationFromShifting.lean) · [IntegralDuality.LevelChangeMap](../../HomologicalAlgebra/IntegralDuality/LevelChangeMap.lean) · [IntegralDuality.PerfectPairingCharacterModule](../../HomologicalAlgebra/IntegralDuality/PerfectPairingCharacterModule.lean) · [LocalGlobalCompatibility.SemistableAllWeights](SemistableAllWeights.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [LocalGlobalCompatibility/GaloisPointsFromVanishing](GaloisPointsFromVanishing.lean) → [TraceLimits/LeviLimit](../../GaloisRepresentations/TraceLimits/LeviLimit.lean) |
 | HeckeAlgebras | 1 | [LocalGlobalCompatibility/SiegelSatakeData](SiegelSatakeData.lean) → [IwahoriFaces/UnipotentConjugates](../../HeckeAlgebras/IwahoriFaces/UnipotentConjugates.lean) |
 | HomologicalAlgebra | 1 | [LocalGlobalCompatibility/GaloisPointsFromVanishing](GaloisPointsFromVanishing.lean) → [WeightedShifting/IntegralEntries](../../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

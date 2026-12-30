@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Magn
 
 [SymbolFiltration/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `normal_of_mem_rankThreeSymbolSubgroup`
 
-~~~lean
-theorem s3filt : RankThreeSymbolFiltration := s3filtC adaptedNormalWords_holds
-~~~
+In this directory, [SymbolFiltration.DigitSymbolsAdditive](DigitSymbolsAdditive.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitSymbolsAdditive.lean](DigitSymbolsAdditive.lean#L72) at line 72
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem digitSymbol_sub_succ_mem (hR : AdaptedNormalWords) (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (g : ℕ) (hg : 3 ≤ g)
-~~~
+- $( \mathsf{hg} : 1 \le g )$
+
+- $\lbrace s : \mathsf{IntWordComb} \thinspace ( \mathsf{SL} \thinspace g ) \rbrace$
+
+- $( \mathsf{hs} : s \in \mathbf{N1} \thinspace g \thinspace \mathsf{hg} )$
+
+Here $\mathbf{N1}$ denotes `rankThreeSymbolSubgroup`.
+
+The conclusion is
+
+$$
+\forall l \in s . \mathsf{support} , \mathsf{SNormal} \thinspace \mathsf{hg} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normal_of_mem_rankThreeSymbolSubgroup
+    {g : ℕ}
+    (hg : 1 ≤ g)
+    {s : IntWordComb (SL g)}
+    (hs : s ∈ rankThreeSymbolSubgroup g hg) :
+    ∀ l ∈ s.support, SNormal hg l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["DigitSymbolsAdditive"]
+    m2["FiltrationProperties"]
+    m3["SymbolSubgroup"]
+    m4["LetterSpan"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymbolFiltration.Part02](Part02.lean) · [SymbolFiltration.DigitSymbolsAdditive](DigitSymbolsAdditive.lean) · [MagnusExpansion.FiltrationProperties](../../MagnusExpansion/FiltrationProperties.lean) · [LinearData.SymbolSubgroup](../LinearData/SymbolSubgroup.lean) · [SymbolFiltration.LetterSpan](LetterSpan.lean) · [AutomorphismPowers.Main](../AutomorphismPowers/Main.lean)
 
 ## Files here
 
@@ -66,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphismPowers | 1 | [SymbolFiltration/DigitSymbolsAdditive](DigitSymbolsAdditive.lean) → [AutomorphismPowers/Main](../AutomorphismPowers/Main.lean) |
 | MagnusExpansion | 1 | [SymbolFiltration/Main](Main.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
 | SymbolAction | 1 | [SymbolFiltration/Main](Main.lean) → [SymbolAction/WeightRaising](../SymbolAction/WeightRaising.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

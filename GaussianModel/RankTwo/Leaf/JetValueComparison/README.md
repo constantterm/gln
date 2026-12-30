@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Leaf/Mai
 
 [JetValueComparison/Main](Main.lean) → [Leaf/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LengthInequalities.lean](LengthInequalities.lean#L223) at line 223
+## Statement of `exists_spot_add_spot_eq`
 
-~~~lean
-theorem tendsto_saturate (l : L ≤ ball 0) : Tendsto (fun s => len (lat (span L)) (L ⊔ ball s) / s) atTop (𝓝 0) := by
-~~~
+In this directory, [JetValueComparison.RotationDensity](RotationDensity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L166) at line 166
+- $\lbrace i \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Aligned.units [LabelClaim] [Complete F] [IsRich F] {α : Type} [Finite α] (ψ : α → C(Angle, ℝ)) (v₀ : 0 < v) (q : 0 < η) (p : ∀ i θ, 0 ≤ ψ i θ)
-~~~
+- $( l : i \lt j )$
+
+- $( l^{\prime} : j \lt d )$
+
+The conclusion is
+
+$$
+\exists k \in \mathsf{Ico} \thinspace 1 \thinspace d , \mathsf{spot} \thinspace d \thinspace j + \mathsf{spot} \thinspace d \thinspace k = \mathsf{spot} \thinspace d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spot_add_spot_eq
+    {i j : ℕ}
+    (l : i < j)
+    (l' : j < d) :
+    ∃ k ∈ Ico 1 d, spot d j + spot d k = spot d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantFunctions"]
+    m1["RotationDensity"]
+    m2["OrderIdeal"]
+    m3["RotationAtom"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JetValueComparison.InvariantFunctions](InvariantFunctions.lean) · [JetValueComparison.RotationDensity](RotationDensity.lean) · [Units.OrderIdeal](Units/OrderIdeal.lean) · [JetValueComparison.RotationAtom](RotationAtom.lean)
 
 ## Subdirectories
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 2 | [JetValueComparison/LengthInequalities](LengthInequalities.lean) → [TightSplitting/NarrowFactorCorrection](../../../SteinbergForms/Canonical/Purity/TightSplitting/NarrowFactorCorrection.lean) |
 | Main.lean | 1 | [JetValueComparison/Main](Main.lean) → [Leaf/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

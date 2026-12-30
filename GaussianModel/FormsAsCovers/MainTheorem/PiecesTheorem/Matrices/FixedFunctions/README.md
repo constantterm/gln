@@ -16,17 +16,48 @@ One exit from this directory is [Density](Density.lean), imported by [Comparison
 
 [FixedFunctions/Density](Density.lean) → [FinerBases/FixingAllFunctions](../../Comparison/FinerBases/FixingAllFunctions.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Density.lean](Density.lean#L67) at line 67
+## Statement of `const_mem_fixedElements`
 
-~~~lean
-theorem eventually_fixes (𝓣 : F.Two) (s : Op F.Sq) : ∀ᶠ B in large 𝓣, Fixes B.2 s := eventually_fixes_of (dense_finite_height F) s
-~~~
+In this directory, [FixedFunctions.ClosedField](ClosedField.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareFunctions.lean](SquareFunctions.lean#L76) at line 76
+- $( \mathsf{sub} : S . A \cup S . B \subseteq Z )$
 
-~~~lean
-theorem eventually_fixes_of (dense : Dense {y : Op F.lin | Bdl (F.incl y.graph)}) (s : Op F.Sq) : ∀ᶠ B in large 𝓣, Fixes B.2 s := by
-~~~
+- $( c : K )$
+
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace K \thinspace F \thinspace c \in S . \mathsf{fixedElements} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_mem_fixedElements
+    (sub : S.A ∪ S.B ⊆ Z)
+    (c : K) :
+    emb K F c ∈ S.fixedElements Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MirroredFunctions"]
+    m1["ClosedField"]
+    m2["CommutingCriterion"]
+    m3["BoundedDegrees"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FixedFunctions.MirroredFunctions](MirroredFunctions.lean) · [FixedFunctions.ClosedField](ClosedField.lean) · [FixedFunctions.CommutingCriterion](CommutingCriterion.lean) · [FixedFunctions.BoundedDegrees](BoundedDegrees.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Global | 3 | [FixedFunctions/ScalarJets](ScalarJets.lean) → [Global/Main](../Global/Main.lean) |
 | Robustness | 3 | [FixedFunctions/ScalarJets](ScalarJets.lean) → [Base/MonomialRank](../../../Robustness/QuotientComparison/TestFunctional/Base/MonomialRank.lean) |
 | ConcreteModel | 1 | [FixedFunctions/BaseHypotheses](BaseHypotheses.lean) → [ConcreteModel/Pencils](../ConcreteModel/Pencils.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

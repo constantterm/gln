@@ -16,17 +16,58 @@ One exit from this directory is [ConnectedGraph](ConnectedGraph.lean), imported 
 
 [ProPCompletion/ConnectedGraph](ConnectedGraph.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConnectedGraph.lean](ConnectedGraph.lean#L24) at line 24
+## Statement of `one_le_nv_of_ok0`
 
-~~~lean
-theorem presentation_graph_connected₂ : Con_Cut := by
-~~~
+In this directory, [ProPCompletion.ConnectedGraph](ConnectedGraph.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPQuotient.lean](ProPQuotient.lean#L14) at line 14
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem graphOfGroups_proP_quotient : Cpl_Cut p := by
-~~~
+- $\lbrace S : \mathbf{N1} \thinspace k \thinspace n \rbrace$
+
+- $( h : \mathbf{N2} \thinspace S )$
+
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `NodalGraphShape`, $\mathbf{N2}$ denotes `IsStableConnectedShape`.
+
+The conclusion is
+
+$$
+1 \le S . \mathsf{nv} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_nv_of_ok0
+    {k n : ℕ}
+    {S : NodalGraphShape k n}
+    (h : IsStableConnectedShape S)
+    (v : Fin (S.r + 1)) :
+    1 ≤ S.nv v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["ConnectedGraph"]
+    m2["Main"]
+    m3["GraphConnected"]
+    m4["NodalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [ProPCompletion.ConnectedGraph](ConnectedGraph.lean) · [Assembly.Main](../../NodalDataConverse/Assembly/Main.lean) · [MaximalProPQuotient.GraphConnected](../../NodalDataProfiniteIntegers/MaximalProPQuotient/GraphConnected.lean) · [ClosedProfiniteNodal.NodalData](../NodalData.lean)
 
 ## Files here
 
@@ -56,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalData.lean | 2 | [ProPCompletion/ConnectedGraph](ConnectedGraph.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [RiemannRochSpaces](RiemannRochSpaces.lean), imp
 
 [DefinableFunctions/RiemannRochSpaces](RiemannRochSpaces.lean) → [ConstantFieldDescent/Residues](../../Curves/ConstantFieldDescent/Residues.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L258) at line 258
+## Statement of `const_of_noPole`
 
-~~~lean
-theorem mem_riemannRochSpace_of_poleOrderBounded {n : ℕ} (S : Fin n → HPlace K F) (c₀ : Fin n) (e₀ e₁ : ℕ) {f : F}
-~~~
+In this directory, [DefinableFunctions.RiemannRochSpaces](RiemannRochSpaces.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasisOrders.lean](BasisOrders.lean#L129) at line 129
+- $( \mathsf{hK} : \mathsf{IsAlgClosed} \thinspace K )$
 
-~~~lean
-theorem val_sum_min {V : HPlace K F} {t : F} (ht : IsUnif V t) {M : ℕ} (w : Fin M → F) (d : Fin M → ℤ)
-~~~
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace K \thinspace F )$
+
+- $\lbrace f : F \rbrace$
+
+- $( h : \forall W : \mathsf{HPlace} \thinspace K \thinspace F , W . 1 . \mathsf{valuation} \thinspace f \le 1 )$
+
+The conclusion is
+
+$$
+\exists c : K , f = \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_noPole
+    (hK : IsAlgClosed K)
+    (hF : IsFunField K F)
+    {f : F}
+    (h : ∀ W : HPlace K F, W.1.valuation f ≤ 1) :
+    ∃ c : K, f = algebraMap K F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasisOrders"]
+    m1["RiemannRochSpaces"]
+    m2["RiemannRochHypotheses"]
+    m3["Residues"]
+    m4["RiemannRochFiltration"]
+    m5["ExactPoleOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefinableFunctions.BasisOrders](BasisOrders.lean) · [DefinableFunctions.RiemannRochSpaces](RiemannRochSpaces.lean) · [UltraproductGenus.RiemannRochHypotheses](../../Curves/UltraproductGenus/RiemannRochHypotheses.lean) · [ConstantFieldDescent.Residues](../../Curves/ConstantFieldDescent/Residues.lean) · [ConstantFieldDescent.RiemannRochFiltration](../../Curves/ConstantFieldDescent/RiemannRochFiltration.lean) · [ConstantFieldDescent.ExactPoleOrder](../../Curves/ConstantFieldDescent/ExactPoleOrder.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveModels | 3 | [DefinableFunctions/RiemannRochBases](RiemannRochBases.lean) → [CurveModels/PoleFunctions](../CurveModels/PoleFunctions.lean) |
 | ExponentCalculus | 3 | [DefinableFunctions/BasisOrders](BasisOrders.lean) → [ExponentCalculus/SupportedElements](../ExponentCalculus/SupportedElements.lean) |
 | ModuliSpaces | 3 | [DefinableFunctions/ClosureProperties](ClosureProperties.lean) → [LabelledCurves/Base](../../ModuliSpaces/LabelledCurves/Base.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

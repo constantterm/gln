@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Twist
 
 [Persistence/Main](Main.lean) → [TwistedOrder/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `tameKer_ne_top`
 
-~~~lean
-theorem persist_of_open (h : Good X (X ⊔ S) x) (deep : S.IsDeep) (anti : StrictAnti w) {Θ : Sys F R} (pt : IsPt p ι) {ω : Rˣ} {b k} (low : ∀ i, 1 ≤ w i + b)
-~~~
+In this directory, [Persistence.InductionSteps](InductionSteps.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionSteps.lean](InductionSteps.lean#L58) at line 58
+- $\lbrace W : \mathsf{Set} \thinspace ( \mathsf{Place} \thinspace p ) \rbrace$
 
-~~~lean
-theorem order_mul (pt : IsPt p ι) {b : ℤ} (hb : ∀ σ ∈ cmType u.K t, b ≤ m σ) {ω : Rˣ} {k : ℕ} {γ : Path 𝒯 t C m} {Θ₁ Θ₀ : MC.𝔸 R 𝒯.G} {f : Chars 𝒯.G C → C} (a : MC.𝕀 R 𝒯.G)
-~~~
+- $( l : T \le T^{\prime} )$
+
+- $( h : \mathsf{MC} . \mathsf{tameKer} \thinspace W \thinspace W \thinspace T \ne \top )$
+
+The conclusion is
+
+$$
+\mathsf{MC} . \mathsf{tameKer} \thinspace W \thinspace W \thinspace T^{\prime} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tameKer_ne_top
+    {W : Set (Place p)}
+    (l : T ≤ T')
+    (h : MC.tameKer W W T ≠ ⊤) :
+    MC.tameKer W W T' ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerFactorPullback"]
+    m1["InductionSteps"]
+    m2["Lemmas"]
+    m3["Retractions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Persistence.EulerFactorPullback](EulerFactorPullback.lean) · [Persistence.InductionSteps](InductionSteps.lean) · [Companions.Lemmas](../../../../AllFields/EveryField/Companions/Lemmas.lean) · [Companions.Retractions](../../../../AllFields/EveryField/Companions/Retractions.lean) · [Persistence.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericOrder | 1 | [Persistence/Main](Main.lean) → [GenericOrder/Open](../GenericOrder/Open.lean) |
 | Main.lean | 1 | [Persistence/Main](Main.lean) → [TwistedOrder/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

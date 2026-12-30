@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InertPlaceSpherical/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `c_comp`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sy.comparisonOutsideInertOfUnimodular_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sy.ComparisonOutsideInertOfUnimodular := by
-~~~
+In this directory, [InertPlaceSpherical.LocalEmbedding](LocalEmbedding.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedAction.lean](TwistedAction.lean#L77) at line 77
+- $( a : \mathbf{N1} . \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem inS_act {N : ℕ} (s x : RamanujanSelberg.G k N) (hs : g.InAdelicSymmetricSpace s) : g.InAdelicSymmetricSpace (g.act s x) := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( c \thinspace a ) . 2 \thinspace w = ( c \thinspace ( \mathsf{io} \thinspace w \thinspace ( a . 2 \thinspace w ) ) ) . 2 \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_comp
+    (a : RamanujanSelberg.Ad k) :
+    (c a).2 w = (c (io w (a.2 w))).2 w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SystemPieces"]
+    m1["LocalEmbedding"]
+    m2["LocalComponent"]
+    m3["ComplexConjugation"]
+    m4["UnitShell"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TestFunctions.SystemPieces](../../Statements/TestFunctions/SystemPieces.lean) · [InertPlaceSpherical.LocalEmbedding](LocalEmbedding.lean) · [InertPlaceSpherical.LocalComponent](LocalComponent.lean) · [AdditiveCharacter.ComplexConjugation](../../Adeles/AdditiveCharacter/ComplexConjugation.lean) · [SplitTestFunctions.UnitShell](../SplitTestFunctions/UnitShell.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [InertPlaceSpherical/TwistedAction](TwistedAction.lean) → [LocalIntegrals/InertCutoff](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/InertCutoff.lean) |
 | SplitTestFunctions | 1 | [InertPlaceSpherical/LocalComponent](LocalComponent.lean) → [SplitTestFunctions/UnitShell](../SplitTestFunctions/UnitShell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [NonzeroMinor](NonzeroMinor.lean), imported by [
 
 [ChainCounting/NonzeroMinor](NonzeroMinor.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NonzeroMinor.lean](NonzeroMinor.lean#L76) at line 76
+## Statement of `levelSubgroup_add_le₄_atEveryPrime`
 
-~~~lean
-theorem exists_forall_hasNonzeroMinorMod_atEveryPrime (hI : InAtEveryPrime p) (hM : M.IsFull) (hz : z.Level) (c : ℕ) (hc : c ≠ 0) :
-~~~
+In this directory, [ChainCounting.Cosets](Cosets.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Cosets.lean](Cosets.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem inv_mul_mem_succ_of_ab_congr₄_atEveryPrime (j : ℕ) (r r' : X.F) (hr : r ∈ Φ.V j) (hr' : r' ∈ Φ.V j)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₄_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ChainCounting.Cosets"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChainCounting.Cosets"]
+    m3["FiberBound"]
+    m4["WeightOneDivisibility"]
+    m5["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerOfLevels.Statement](../Statement.lean) · [ChainCounting.Cosets](Cosets.lean) · [ChainCounting.Cosets](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/Cosets.lean) · [ChainCounting.FiberBound](FiberBound.lean) · [StabilizerIndex.WeightOneDivisibility](../StabilizerIndex/WeightOneDivisibility.lean) · [StabilizerIndex.UpperBound](../StabilizerIndex/UpperBound.lean)
 
 ## Files here
 
@@ -88,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main02.lean | 2 | [ChainCounting/Count02](Count02.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 2 | [ChainCounting/Count](Count.lean) → [TowerOfLevels/Results](../Results.lean) |
 | NonsplitLocalTheorem | 1 | [ChainCounting/NonzeroMinor](NonzeroMinor.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

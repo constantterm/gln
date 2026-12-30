@@ -16,17 +16,52 @@ One exit from this directory is [UnramifiedComputation](UnramifiedComputation.le
 
 [LocalZetaIntegrals/UnramifiedComputation](UnramifiedComputation.lean) → [GammaStability/KirillovInjectivity](../GammaStability/KirillovInjectivity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedComputation.lean](UnramifiedComputation.lean#L469) at line 469
+## Statement of `IsLaurentMatrix.ex`
 
-~~~lean
-theorem localZetaRationality_holds {M : Mp n v ψ} (hn : 1 ≤ n) (hS : SecAll M) (hM : MatAll n ψ) (𝔣 : Fam n v) (𝒲) :
-~~~
+In this directory, [LocalZetaIntegrals.LaurentMatrices](LaurentMatrices.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactIntegration.lean](CompactIntegration.lean#L114) at line 114
+- $\lbrace M : ( \sigma \to \mathbb{C} ) \to \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem lastZ_eq_apply_last (m : ℕ) (μ : Fin (m + 1) → ℤ) : lastZ μ = μ (Fin.last m) := by
-~~~
+- $( h : \mathbf{N1} \thinspace q \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `IsLaurentMatrix`.
+
+The conclusion is
+
+$$
+\exists M^{\prime} : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace ( \mathsf{LR} \thinspace \sigma \thinspace q ) , \forall z , ( \mathsf{ev} \thinspace q \thinspace z ) . \mathsf{mapMatrix} \thinspace M^{\prime} = M \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLaurentMatrix.ex
+    {M : (σ → ℂ) → Matrix ι ι ℂ}
+    (h : IsLaurentMatrix q M) :
+    ∃ M' : Matrix ι ι (LR σ q), ∀ z, (ev q z).mapMatrix M' = M z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalSeries"]
+    m1["LaurentMatrices"]
+    m2["UnramifiedComputation"]
+    m3["LaurentPolynomials"]
+    m4["AdelicComponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalFactors.RationalSeries](../LocalFactors/RationalSeries.lean) · [LocalZetaIntegrals.LaurentMatrices](LaurentMatrices.lean) · [LocalZetaIntegrals.UnramifiedComputation](UnramifiedComputation.lean) · [LocalZetaIntegrals.LaurentPolynomials](LaurentPolynomials.lean) · [UnitaryLift.AdelicComponents](../../AutomorphicForms/UnitaryLift/AdelicComponents.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [LocalZetaIntegrals/SymmetricSquareGammaFactor](SymmetricSquareGammaFactor.lean) → [SymplecticTransfer/GeneratingFamily](../../Assembly/SymplecticTransfer/GeneratingFamily.lean) |
 | UnitaryZetaIntegrals | 3 | [LocalZetaIntegrals/LaurentPolynomials](LaurentPolynomials.lean) → [UnitaryZetaIntegrals/Statements02](../UnitaryZetaIntegrals/Statements02.lean) |
 | GammaStability | 2 | [LocalZetaIntegrals/UnramifiedComputation](UnramifiedComputation.lean) → [GammaStability/KirillovInjectivity](../GammaStability/KirillovInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

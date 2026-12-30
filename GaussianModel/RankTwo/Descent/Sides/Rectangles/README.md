@@ -16,17 +16,48 @@ One exit from this directory is [Boxes](Boxes.lean), imported by [Ruzsa/Countabl
 
 [Rectangles/Boxes](Boxes.lean) → [Countable/ProductCover](../../../Lift/NearModule/Ruzsa/Countable/ProductCover.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Boxes.lean](Boxes.lean#L81) at line 81
+## Statement of `dim_mono`
 
-~~~lean
-theorem pads_isBox [Tensor K] [ValuedField K] (f : SitedFieldEmbedding S.const.lin K) (c0 : ∀ i, 0 < c i) (e : 0 < ε) : ∀ᶠ τ in 𝓝[>] 0, ∀ᶠ p in late, ∀ᶠ q in S.variety.pads τ,
-~~~
+In this directory, [Rectangles.FibreAxioms](FibreAxioms.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantSides.lean](ConstantSides.lean#L9) at line 9
+- $( k : 0 \lt \kappa )$
 
-~~~lean
-theorem exists_framed (c0 : ∀ i, 0 < c i) (e : 0 < ε) : ∀ᶠ a in atTop, ∀ᶠ p in late, ∃ F, Q.Framed F c a p ε :=
-~~~
+- $( l : \Lambda \le \Lambda^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{dim} \thinspace w \thinspace v \thinspace \kappa \thinspace F \thinspace \Lambda \le \mathsf{dim} \thinspace w \thinspace v \thinspace \kappa \thinspace F \thinspace \Lambda^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dim_mono
+    (k : 0 < κ)
+    (l : Λ ≤ Λ') :
+    dim w v κ F Λ ≤ dim w v κ F Λ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Separation"]
+    m1["FibreAxioms"]
+    m2["Dimension"]
+    m3["NarrowCuts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SampledSystems.Separation](../../../Foundations/SampledSystems/Separation.lean) · [Rectangles.FibreAxioms](FibreAxioms.lean) · [Cuts.Dimension](../../../Foundations/Cuts/Dimension.lean) · [Rectangles.NarrowCuts](NarrowCuts.lean)
 
 ## Subdirectories
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 1 | [Rectangles/Boxes](Boxes.lean) → [Countable/ProductCover](../../../Lift/NearModule/Ruzsa/Countable/ProductCover.lean) |
 | NearModuleModels.lean | 1 | [Rectangles/MultiplicityCuts](MultiplicityCuts.lean) → [Sides/NearModuleModels](../NearModuleModels.lean) |
 | Pairing | 1 | [Rectangles/ConstantSides](ConstantSides.lean) → [Pairing/Main](../../Pairing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AffineChart](AffineChart.lean), imported by [Si
 
 [ProjectiveModels/AffineChart](AffineChart.lean) → [UniformBounds/Descent](../../SiegelEffective/UniformBounds/Descent.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AffineChart.lean](AffineChart.lean#L342) at line 342
+## Statement of `X_notMem_aff_iff`
 
-~~~lean
-theorem SiegelZilberPink.F.K2_holds : SiegelZilberPink.F.K2 := by
-~~~
+In this directory, [ProjectiveModels.DimensionRank](DimensionRank.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexAutomorphisms.lean](ComplexAutomorphisms.lean#L43) at line 43
+- $\lbrace c_{0} \thinspace c_{1} : \kappa \rbrace$
 
-~~~lean
-theorem SiegelZilberPink.F.complexAutExtension_holds : SiegelZilberPink.F.ComplexAutomorphismExtension₂ := by
-~~~
+- $\lbrace W : \mathsf{Set} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{MvPolynomial} . X \thinspace c_{1} \notin \mathsf{aff} \thinspace \theta \thinspace c_{0} \thinspace W \leftrightarrow \exists \tau \in W , \theta \thinspace \tau \thinspace c_{0} \ne 0 \land \theta \thinspace \tau \thinspace c_{1} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_notMem_aff_iff
+    {c₀ c₁ : κ}
+    {W : Set A} :
+    MvPolynomial.X c₁ ∉ aff θ c₀ W ↔ ∃ τ ∈ W, θ τ c₀ ≠ 0 ∧ θ τ c₁ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Commutative<br/>AlgebraStatements"]
+    m1["DimensionRank"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["AlgebraicityStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Siegel.CommutativeAlgebraStatements](../CommutativeAlgebraStatements.lean) · [ProjectiveModels.DimensionRank](DimensionRank.lean) · [Assembly.Main](../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../SiegelEffective/OptimalSubvarieties/Main.lean) · [Siegel.AlgebraicityStatements](../AlgebraicityStatements.lean)
 
 ## Subdirectories
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 20 | [ProjectiveModels/AffineChart](AffineChart.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | AnabelianGeometry | 2 | [ProjectiveModels/ComplexAutomorphisms](ComplexAutomorphisms.lean) → [Galois/Automorphisms](../../../AnabelianGeometry/TeichmullerForms/Siegel/Galois/Automorphisms.lean) |
 | SiegelEffective | 1 | [ProjectiveModels/AffineChart](AffineChart.lean) → [UniformBounds/Descent](../../SiegelEffective/UniformBounds/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

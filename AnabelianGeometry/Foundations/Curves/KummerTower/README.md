@@ -16,17 +16,44 @@ One exit from this directory is [Ramification](Ramification.lean), imported by [
 
 [KummerTower/Ramification](Ramification.lean) → [CartierOperator/ComponentRegularity](../CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ramification.lean](Ramification.lean#L18) at line 18
+## Statement of `towerPullback_injective_holds`
 
-~~~lean
-theorem kummerTower_ramification [FiniteDimensional F E₁] [FiniteDimensional E₁ E]
-~~~
+In this directory, [KummerTower.PullbackOfForms](PullbackOfForms.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Automorphism.lean](Automorphism.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `TowerFormPullbackInjective`.
 
-~~~lean
-theorem kummerTower_automorphism_holds : KummerAutomorphismExists := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerPullback_injective_holds :
+    TowerFormPullbackInjective
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PullbackOfForms"]
+    m2["SeparablePullback"]
+    m3["InjectivityCriterion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CartierOperator.Statements](../CartierOperator/Statements.lean) · [KummerTower.PullbackOfForms](PullbackOfForms.lean) · [FunctionFields.SeparablePullback](../../Ordinarity/FunctionFields/SeparablePullback.lean) · [CartierOperator.InjectivityCriterion](../CartierOperator/InjectivityCriterion.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CartierOperator | 4 | [KummerTower/Ramification](Ramification.lean) → [CartierOperator/ComponentRegularity](../CartierOperator/ComponentRegularity.lean) |
 | FundamentalGroups | 1 | [KummerTower/NonPower](NonPower.lean) → [OddCharacteristic/TorsionCriterionLemmas](../../FundamentalGroups/OddCharacteristic/TorsionCriterionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

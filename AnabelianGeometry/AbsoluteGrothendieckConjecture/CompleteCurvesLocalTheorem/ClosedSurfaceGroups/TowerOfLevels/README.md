@@ -16,17 +16,42 @@ One exit from this directory is [Statements/TowerDefs](Statements/TowerDefs.lean
 
 [Statements/TowerDefs](Statements/TowerDefs.lean) → [ClassesAtPoint/ClassCocycle](../../ClassesAtPoint/ClassCocycle.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements/TowerDefs.lean](Statements/TowerDefs.lean#L13) at line 13
+## Statement of `tower_subgroup_add_le`
 
-~~~lean
-structure Sc {X : Ctx p} (A : Arith X.toBase) where
-~~~
+In this subtree, [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statements/Tower.lean](Statements/Tower.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-structure In : Prop where
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_subgroup_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["CongruentCosets"]
+    m2["Notation"]
+    m3["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Tower](Statements/Tower.lean) · [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean) · [Statements.Notation](Statements/Notation.lean) · [Stabilisers.FreeChainStabiliser](Stabilisers/FreeChainStabiliser.lean)
 
 ## Subdirectories
 
@@ -67,5 +92,3 @@ structure In : Prop where
 | TowerAssembly.lean | 7 | [AbelConverse/ChowForm](AbelConverse/ChowForm.lean) → [ClosedSurfaceGroups/TowerAssembly](../TowerAssembly.lean) |
 | CrossedProducts | 4 | [Lattice/LatticeSpan](Lattice/LatticeSpan.lean) → [Notation/Part02](../../CrossedProducts/Notation/Part02.lean) |
 | UniversalNorms | 3 | [Classes/CofinalLevels](Classes/CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../UniversalNorms/CofinalityAndRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

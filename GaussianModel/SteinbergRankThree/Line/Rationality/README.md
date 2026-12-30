@@ -16,17 +16,47 @@ One exit from this directory is [Descent](Descent.lean), imported by [Line/Theta
 
 [Rationality/Descent](Descent.lean) → [Theta/Coordinates](../Theta/Coordinates.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L51) at line 51
+## Statement of `good`
 
-~~~lean
-theorem exists_frame [IsUltrametricDist E] [CharZero E] {σ : Scale} {𝒜 : Adic σ E k} {r} (line : IsLine F 𝒜 r C) (f : C.IsFull)
-~~~
+In this directory, [Rationality.Descent](Descent.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointSeparation.lean](PointSeparation.lean#L68) at line 68
+- $( s : \mathsf{IsSpecial} \thinspace C^{\prime} \thinspace 0 )$
 
-~~~lean
-theorem Coordinates.separates {y : Away 𝔩} (z : y ≠ 0) :
-~~~
+The conclusion is
+
+$$
+( c . \mathsf{families} \thinspace \mathsf{sub} ) . \mathsf{Good} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good
+    (s : IsSpecial C' 0) :
+    (c.families sub).Good 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointSeparation"]
+    m1["Descent"]
+    m2["Descent.Main"]
+    m3["Diagonals.Main"]
+    m4["Coordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rationality.PointSeparation](PointSeparation.lean) · [Rationality.Descent](Descent.lean) · [Descent.Main](../../../MaassForms/Descent/Main.lean) · [Diagonals.Main](../Diagonals/Main.lean) · [Theta.Coordinates](../Theta/Coordinates.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theta | 1 | [Rationality/Descent](Descent.lean) → [Theta/Coordinates](../Theta/Coordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

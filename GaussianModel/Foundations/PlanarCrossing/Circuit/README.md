@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Circuit/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `tagCounter_nonneg`
 
-~~~lean
-theorem machineClaim (hD : DrawClaim) : MachineClaim := fun K => by
-~~~
+In this directory, [Circuit.Main](Main.lean#L74) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L148) at line 148
+- $( e \thinspace s : \mathbb{N} )$
 
-~~~lean
-lemma IsPar.drop' {f : With Ω → I} (e : ∀ ω j, f ⟨ω, 0⟩ = f ⟨ω, j⟩) (H : IsPar h n fun ω => f ⟨ω, 0⟩) : IsPar h n f :=
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{tagCounter} \thinspace e \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tagCounter_nonneg
+    (e s : ℕ) :
+    0 ≤ tagCounter e s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Circuit.Main"]
+    m2["Grid"]
+    m3["Part01"]
+    m4["PlanarCrossing.Main"]
+    m5["MachinesExponentZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Circuit.Frame](Frame.lean) · [Circuit.Main](Main.lean) · [Circuit.Grid](Grid.lean) · [Circuit.Part01](Part01.lean) · [PlanarCrossing.Main](../Main.lean) · [WireCrossingDiagonalArgument.MachinesExponentZero](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/MachinesExponentZero.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramanujan | 1 | [Circuit/Main](Main.lean) → [WireCrossingDiagonalArgument/MachinesExponentZero](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/MachinesExponentZero.lean) |
 | RibbonCutting | 1 | [Circuit/Part01](Part01.lean) → [RibbonCutting/PolynomialCircuit](../RibbonCutting/PolynomialCircuit.lean) |
 | SortingNetworks | 1 | [Circuit/Part01](Part01.lean) → [SortingNetworks/Main](../SortingNetworks/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

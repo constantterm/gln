@@ -16,17 +16,54 @@ One exit from this directory is [Operators](Operators.lean), imported by [HodgeT
 
 [DifferenceQuotients/Operators](Operators.lean) → [FontaineTheta/GaloisAction](../../HodgeTateRankTwoLattice/FontaineTheta/GaloisAction.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L143) at line 143
+## Statement of `vectorGaussNorm_nonneg`
 
-~~~lean
-theorem cocycleOperator_mul {m0 : ℕ} {U : ℤ_[p] → Matrix (Fin R) (Fin R) (padicIntSeries p)}
-~~~
+In this directory, [DifferenceQuotients.VectorNorms](VectorNorms.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VectorNorms.lean](VectorNorms.lean#L103) at line 103
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem hasOperatorNormLe_sum {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 ≤ ε) {ι : Type*} (s : Finset ι)
-~~~
+- $( v : \mathsf{cpSeriesVector} \thinspace p \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `vectorGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace r \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorGaussNorm_nonneg
+    (r : ℝ)
+    (v : cpSeriesVector p R) :
+    0 ≤ vectorGaussNorm r v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["VectorNorms"]
+    m2["ActionContinuity"]
+    m3["BinomialBasis"]
+    m4["Operators"]
+    m5["Linearity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DifferenceQuotients.Statement](Statement.lean) · [DifferenceQuotients.VectorNorms](VectorNorms.lean) · [ClosedDiscs.ActionContinuity](../../MultiplicativeFormalGroupLeaf/ClosedDiscs/ActionContinuity.lean) · [LogSubstitutionIsometryKey.BinomialBasis](../../MultiplicativeFormalGroupLeaf/LogSubstitutionIsometryKey/BinomialBasis.lean) · [DifferenceQuotients.Operators](Operators.lean) · [Operator.Linearity](../../SenDataFromTilt/FormalGroupOperator/Operator/Linearity.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussPointSenTheory | 3 | [DifferenceQuotients/Operators](Operators.lean) → [LeafPullback/CocyclePullback](../../GaussPointSenTheory/LeafPullback/CocyclePullback.lean) |
 | SenTheoryFullRank | 3 | [DifferenceQuotients/Operators](Operators.lean) → [LeafPullback/Cocycle](../../SenTheoryFullRank/GaussPoints/LeafPullback/Cocycle.lean) |
 | DepthTwo | 2 | [DifferenceQuotients/Operators](Operators.lean) → [MagnusExpansion/Frames](../../DepthTwo/MagnusExpansion/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

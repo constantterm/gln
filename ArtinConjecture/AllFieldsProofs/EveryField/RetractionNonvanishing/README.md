@@ -16,17 +16,52 @@ One exit from this directory is [ExistsNonzero](ExistsNonzero.lean), imported by
 
 [RetractionNonvanishing/ExistsNonzero](ExistsNonzero.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistsNonzero.lean](ExistsNonzero.lean#L94) at line 94
+## Statement of `nonunits_field`
 
-~~~lean
-theorem exists_nonzero_of (h : Good X S x) (k : IsHalf x f c) (fld : IsField A)
-~~~
+In this directory, [RetractionNonvanishing.RepresentationHypotheses](RepresentationHypotheses.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistsNonzeroDeepReduction.lean](ExistsNonzeroDeepReduction.lean#L18) at line 18
+- $( \mathsf{fld} : \mathsf{IsField} \thinspace A )$
 
-~~~lean
-theorem exists_nonzero_d_retr (h : Good X S x) (k : IsHalf x f c) (fld : IsField A)
-~~~
+- $\lbrace a : A \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{nonunits} \thinspace A \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonunits_field
+    (fld : IsField A)
+    {a : A} :
+    a ∈ nonunits A ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["RepresentationHypotheses"]
+    m2["Annihilation"]
+    m3["Edge"]
+    m4["ExistsNonzero"]
+    m5["ExistsNonzero<br/>DeepReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [RetractionNonvanishing.RepresentationHypotheses](RepresentationHypotheses.lean) · [MainConjecture.Annihilation](../../../AllFields/EveryField/MainConjecture/Annihilation.lean) · [Determinant.Edge](../../../AllFields/EveryField/MainConjecture/Determinant/Edge.lean) · [RetractionNonvanishing.ExistsNonzero](ExistsNonzero.lean) · [RetractionNonvanishing.ExistsNonzeroDeepReduction](ExistsNonzeroDeepReduction.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 10 | [RetractionNonvanishing/ExistsNonzero](ExistsNonzero.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

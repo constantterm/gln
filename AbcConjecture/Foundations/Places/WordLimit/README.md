@@ -16,17 +16,50 @@ One exit from this directory is [Words](Words.lean), imported by [Places/Folner/
 
 [WordLimit/Words](Words.lean) → [Folner/Limit](../Folner/Limit.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Words.lean](Words.lean#L41) at line 41
+## Statement of `exists_ap_le`
 
-~~~lean
-theorem exists_formalWord_of_word {M : FiniteLengthSystem.{u} K} {F : LeveledPartitionParty N → M.F} {A : Finset N} {ι : Type} [Fintype ι] {S : M.Sub ι}
-~~~
+In this directory, [WordLimit.Laws](Laws.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointLaw.lean](JointLaw.lean#L91) at line 91
+- $\lbrace s : \mathsf{Sys} \thinspace \mathsf{Name} \thinspace \rho \thinspace \kappa \rbrace$
 
-~~~lean
-theorem CopyWord.ap_eq_sum_univ (W : CopyWord) (x : LeveledPartitionParty Name) :
-~~~
+- $( \mathsf{hs} : s . \mathsf{Valid} \thinspace \mathbf{N1} . \mathsf{Plus} )$
+
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`, $\mathbf{N2}$ denotes `mapLeveledPartitionParty`.
+
+The conclusion is
+
+$$
+\exists C , \forall W : \mathsf{CopyWord} , P . J \thinspace ( s . \mathbf{N2} \thinspace W . \mathsf{ap} ) \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ap_le
+    {s : Sys Name ρ κ}
+    (hs : s.Valid LeveledPartitionParty.Plus) :
+    ∃ C, ∀ W : CopyWord, P.J (s.mapLeveledPartitionParty W.ap) ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Laws"]
+    m2["Limit"]
+    m3["Folner"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Folner.Defs](../Folner/Defs.lean) · [WordLimit.Laws](Laws.lean) · [Folner.Limit](../Folner/Limit.lean) · [Places.Folner](../Folner.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Folner | 3 | [WordLimit/JointLaw](JointLaw.lean) → [Folner/Limit](../Folner/Limit.lean) |
 | BitsToNames | 1 | [WordLimit/Words](Words.lean) → [BitsToNames/Limit](../BitsToNames/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

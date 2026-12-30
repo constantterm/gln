@@ -16,17 +16,55 @@ One exit from this directory is [ChainSlice](ChainSlice.lean), imported by [Patc
 
 [PermutationModuleFree/ChainSlice](ChainSlice.lean) → [ChartFiniteness/PermutationChainsFree](../../PatchedComplexes/ChartFiniteness/PermutationChainsFree.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainSlice.lean](ChainSlice.lean#L129) at line 129
+## Statement of `alive_eq_empty_or_univ`
 
-~~~lean
-theorem exists_functor_basis (fin : T.Finite) (sm : ∀ i, IsLocallyConstant (δ i ∘ part T)) (B : Blk N M K) (le : B.V ⊆ T)
-~~~
+In this directory, [PermutationModuleFree.ChainSlice](ChainSlice.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Slice.lean](Slice.lean#L115) at line 115
+- $( A : \mathsf{Set} \thinspace ( \mathsf{Pos} \thinspace K ) )$
 
-~~~lean
-theorem exists_orbitHom (v : Φ.Valid) (sub : ∀ s, Φ.sub s = S) (nul : ∀ s, s ≠ [] → S ≤ Φ.null s ∨ Φ.null s = ⊥) :
-~~~
+- $( h : A = \varnothing \lor A = \mathsf{Set} . \mathsf{univ} )$
+
+- $( s : \mathsf{List} \thinspace ( \mathbf{N1} \thinspace K \thinspace N ) )$
+
+Here $\mathbf{N1}$ denotes `SubspaceFlagVertex`.
+
+The conclusion is
+
+$$
+X . \mathsf{alive} \thinspace A \thinspace s = \varnothing \lor X . \mathsf{alive} \thinspace A \thinspace s = \mathsf{Set} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alive_eq_empty_or_univ
+    (A : Set (Pos K))
+    (h : A = ∅ ∨ A = Set.univ)
+    (s : List (SubspaceFlagVertex K N)) :
+    X.alive A s = ∅ ∨ X.alive A s = Set.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Slice"]
+    m1["ChainSlice"]
+    m2["FixedField"]
+    m3["Chart"]
+    m4["PermutationChainsFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PermutationModuleFree.Slice](Slice.lean) · [PermutationModuleFree.ChainSlice](ChainSlice.lean) · [PatchedComplexes.FixedField](../../../AllFields/EveryField/PatchedComplexes/FixedField.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [ChartFiniteness.PermutationChainsFree](../../PatchedComplexes/ChartFiniteness/PermutationChainsFree.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [PermutationModuleFree/ChainSlice](ChainSlice.lean) → [ChartFiniteness/PermutationChainsFree](../../PatchedComplexes/ChartFiniteness/PermutationChainsFree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

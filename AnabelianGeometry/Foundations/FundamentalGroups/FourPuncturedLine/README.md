@@ -16,17 +16,48 @@ One exit from this directory is [FixedField](FixedField.lean), imported by [LFun
 
 [FourPuncturedLine/FixedField](FixedField.lean) → [GeometricTower/KernelStatements](../../LFunctions/GeometricTower/KernelStatements.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedField.lean](FixedField.lean#L57) at line 57
+## Statement of `exists_fF_eq_algebraMap_ne_zero`
 
-~~~lean
-theorem mem_of_fixes_EN (p : ℕ) [ExpChar k p] [ExpChar L p] (Nk : Subgroup (L ≃ₐ[k] L)) (S : Set L)
-~~~
+In this directory, [FourPuncturedLine.InertiaFixes](InertiaFixes.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootMain.lean](RootMain.lean#L14) at line 14
+- $( c : F )$
 
-~~~lean
-theorem rootsMemTameExtension_holds : RootsMemTameExtension := by
-~~~
+- $( w : \mathsf{Fin} \thinspace 3 )$
+
+The conclusion is
+
+$$
+\exists r : \mathsf{RatFunc} \thinspace F , r \ne 0 \land \mathsf{fF} \thinspace c \thinspace w = \mathsf{algebraMap} \thinspace ( \mathsf{RatFunc} \thinspace F ) \thinspace ( \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace F ) ) \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fF_eq_algebraMap_ne_zero
+    (c : F)
+    (w : Fin 3) :
+    ∃ r : RatFunc F, r ≠ 0 ∧ fF c w = algebraMap (RatFunc F) (Cl (RatFunc F)) r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantsAreUnits"]
+    m1["InertiaFixes"]
+    m2["RootMain"]
+    m3["FromClassGroupExponent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FourPuncturedLine.ConstantsAreUnits](ConstantsAreUnits.lean) · [FourPuncturedLine.InertiaFixes](InertiaFixes.lean) · [FourPuncturedLine.RootMain](RootMain.lean) · [KummerClasses.FromClassGroupExponent](../../Assembly/KummerClasses/FromClassGroupExponent.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [FourPuncturedLine/RootMain](RootMain.lean) → [KummerClasses/FromClassGroupExponent](../../Assembly/KummerClasses/FromClassGroupExponent.lean) |
 | GaloisRepresentations | 2 | [FourPuncturedLine/FixedField](FixedField.lean) → [InertiaKernel/Statement](../../GaloisRepresentations/InertiaKernel/Statement.lean) |
 | LFunctions | 2 | [FourPuncturedLine/FixedField](FixedField.lean) → [GeometricTower/KernelStatements](../../LFunctions/GeometricTower/KernelStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [IdeleOfInteger](IdeleOfInteger.lean), imported 
 
 [LevelFunctionalEquation/IdeleOfInteger](IdeleOfInteger.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdeleOfInteger.lean](IdeleOfInteger.lean#L62) at line 62
+## Statement of `mulRight_boundedContinuous_apply`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → ConverseTheoremPreliminaries.St_base → RankinSelbergIntegrals.ExtensionEmbeddingPropertiesHold → LevelFunctionalEquation.St_set := by
-~~~
+In this directory, [LevelFunctionalEquation.TwistSmoothness](TwistSmoothness.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelBoundOnSet.lean](LevelBoundOnSet.lean#L47) at line 47
+- $( Y \thinspace v : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.ExistsLocalLevelsAndUniformisers → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFun…
-~~~
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{mR} \thinspace Y \thinspace v = v \cdot Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mulRight_boundedContinuous_apply
+    (Y v : AdelicBoundedContinuous k n) :
+    mR Y v = v * Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistCoefficients"]
+    m1["TwistSmoothness"]
+    m2["TwistLevel"]
+    m3["Twist"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelFunctionalEquation.TwistCoefficients](TwistCoefficients.lean) · [LevelFunctionalEquation.TwistSmoothness](TwistSmoothness.lean) · [LevelFunctionalEquation.TwistLevel](TwistLevel.lean) · [LevelFunctionalEquation.Twist](Twist.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 6 | [LevelFunctionalEquation/IdeleOfInteger](IdeleOfInteger.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | AdditiveExponents | 1 | [LevelFunctionalEquation/PairBounds](PairBounds.lean) → [AdditiveExponents/PairFunctionalEquation](../AdditiveExponents/PairFunctionalEquation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

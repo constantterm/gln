@@ -16,17 +16,47 @@ One exit from this directory is [WeightGroup](WeightGroup.lean), imported by [Fa
 
 [Bases/WeightGroup](WeightGroup.lean) → [HidaVanishing/OccurrenceInDegree](../HidaVanishing/OccurrenceInDegree.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightGroup.lean](WeightGroup.lean#L159) at line 159
+## Statement of `sub_mem_nullHomotopicMatrices_iff`
 
-~~~lean
-theorem familyBase_isDomain_isIntegrallyClosed {c : Coef B} (b : Bse D c) : IsDomain b.A ∧ IsIntegrallyClosed b.A := by
-~~~
+In this directory, [Bases.OccurringPointsFinite](OccurringPointsFinite.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRingNorms.lean](CoefficientRingNorms.lean#L104) at line 104
+- $\lbrace U \thinspace V : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace T \rbrace$
 
-~~~lean
-theorem O_dvd {n : ℕ} {x : c.O} : x ∈ Ideal.span {(B.p : c.O)} ^ n ↔ ‖(x : Ql B.p)‖ ≤ ‖(B.p : Ql B.p)‖ ^ n := by
-~~~
+Here $\mathbf{N1}$ denotes `NullHomotopicMatrices`.
+
+The conclusion is
+
+$$
+U - V \in \mathbf{N1} \thinspace d \thinspace e \leftrightarrow \mathsf{Hom2} \thinspace d \thinspace e \thinspace U \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_nullHomotopicMatrices_iff
+    {U V : Matrix (Fin n) (Fin n) T} :
+    U - V ∈ NullHomotopicMatrices d e ↔ Hom2 d e U V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["OccurringPointsFinite"]
+    m2["UnobstructedEtaleLocus"]
+    m3["Separation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OccurrenceLocus.Main](../OccurrenceLocus/Main.lean) · [Bases.OccurringPointsFinite](OccurringPointsFinite.lean) · [Bases.UnobstructedEtaleLocus](UnobstructedEtaleLocus.lean) · [HidaNeighbourhood.Separation](../HidaNeighbourhood/Separation.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InverseLimits | 3 | [Bases/WeightGroup](WeightGroup.lean) → [InverseLimits/KrullIntersection](../InverseLimits/KrullIntersection.lean) |
 | ChangeOfDatum | 2 | [Bases/WeightGroup](WeightGroup.lean) → [ChangeOfDatum/NeatAuxiliaryPlace](../ChangeOfDatum/NeatAuxiliaryPlace.lean) |
 | FamilyThroughPoint | 2 | [Bases/WeightGroup](WeightGroup.lean) → [FamilyThroughPoint/IntegralPointLocalization](../FamilyThroughPoint/IntegralPointLocalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

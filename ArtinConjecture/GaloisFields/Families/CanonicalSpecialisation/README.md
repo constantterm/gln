@@ -16,17 +16,68 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [CanonicalSpecialisation/Existence](Existence.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L16) at line 16
+## Statement of `exists_rank_bound_of_rkBd`
 
-~~~lean
-theorem ArtinGalois.Fam.canonExN_holds : ArtinGalois.Fam.CanonExN := by
-~~~
+In this directory, [CanonicalSpecialisation.RankBound](RankBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L6) at line 6
+- $( \mathsf{hR} : \mathsf{RkBd} )$
 
-~~~lean
-theorem canHypN2_holds : CanHypN2 := by
-~~~
+- $\lbrace B : \mathsf{Base} \rbrace$
+
+- $\lbrace D : \mathsf{Datum} \thinspace B \rbrace$
+
+- $\lbrace c : \mathsf{Coef} \thinspace B \rbrace$
+
+- $\lbrace \mathsf{W0} : \mathbf{N1} \thinspace D \rbrace$
+
+- $( C : \mathsf{Cx} \thinspace D \thinspace c \thinspace ( \mathbf{N2} \thinspace D \thinspace c \thinspace \mathsf{W0} ) )$
+
+- $( \mathsf{hOK} : D . \mathbf{N3} )$
+
+- $( \mathsf{hS} : C . \mathsf{Spec2} \thinspace \mathsf{W0} )$
+
+Here $\mathbf{N1}$ denotes `BasicWeightData`, $\mathbf{N2}$ denotes `RamifiedHeckeFunction`, $\mathbf{N3}$ denotes `SatisfiesStandingConditions`.
+
+The conclusion is
+
+$$
+\exists R : \mathbb{N} \to \mathbb{N} , \forall n \thinspace i , C . \mathsf{rk} \thinspace n \thinspace i \le R \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rank_bound_of_rkBd
+    (hR : RkBd)
+    {B : Base}
+    {D : Datum B}
+    {c : Coef B}
+    {W0 : BasicWeightData D}
+    (C : Cx D c (RamifiedHeckeFunction D c W0))
+    (hOK : D.SatisfiesStandingConditions)
+    (hS : C.Spec2 W0) :
+    ∃ R : ℕ → ℕ, ∀ n i, C.rk n i ≤ R i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleLoci"]
+    m1["RankBound"]
+    m2["Hypotheses"]
+    m3["TraceHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HidaFamilies.AdmissibleLoci](../../Statements/HidaFamilies/AdmissibleLoci.lean) · [CanonicalSpecialisation.RankBound](RankBound.lean) · [CanonicalSpecialisation.Hypotheses](Hypotheses.lean) · [CanonicalSpecialisation.TraceHypotheses](TraceHypotheses.lean)
 
 ## Files here
 
@@ -54,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 8 | [CanonicalSpecialisation/Existence](Existence.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

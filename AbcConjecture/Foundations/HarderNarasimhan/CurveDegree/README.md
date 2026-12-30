@@ -16,17 +16,50 @@ One exit from this directory is [Contact](Contact.lean), imported by [Foundation
 
 [CurveDegree/Contact](Contact.lean) → [HarderNarasimhan/LatticeDegree](../LatticeDegree.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Contact.lean](Contact.lean#L147) at line 147
+## Statement of `cst`
 
-~~~lean
-theorem width {c : Cv (Lev.one K) M → ℝ} (h : IsCon s z c) {a : ℝ} (h₀ : z.step a = ⊤)
-~~~
+In this directory, [CurveDegree.Contact](Contact.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L144) at line 144
+- $( h : \mathsf{IsCon} \thinspace s \thinspace z \thinspace c )$
 
-~~~lean
-theorem drop (x y : Cv (Lev.one K) M) (T : Finset (OnePoint K)) :
-~~~
+- $( S : M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+c \thinspace ( \mathsf{cst} \thinspace \Lambda \thinspace S ) = \mathsf{ip} \thinspace ( \mathsf{Fil} . \mathsf{ind} \thinspace S ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cst
+    (h : IsCon s z c)
+    (S : M.Sub Unit) :
+    c (cst Λ S) = ip (Fil.ind S) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["Contact"]
+    m2["StepAdditivity"]
+    m3["Inequalities"]
+    m4["LatticeDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveDegree.Degree](Degree.lean) · [CurveDegree.Contact](Contact.lean) · [Filtrations.StepAdditivity](../../Preliminaries/Filtrations/StepAdditivity.lean) · [ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [HarderNarasimhan.LatticeDegree](../LatticeDegree.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeDegree.lean | 1 | [CurveDegree/Contact](Contact.lean) → [HarderNarasimhan/LatticeDegree](../LatticeDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,62 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [LinearMethod
 
 [Smoothing/Kernel](Kernel.lean) → [Families/Operator](../Operator.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L22) at line 22
+## Statement of `lat_tame`
 
-~~~lean
-theorem exists_ker {B : Base p} (𝔰 : Source B) {W : Basic} (hW : 0 < W.κ) {L : LimitField p} [B.Over L.toSubgroup] {S : Set (Place p)}
-~~~
+In a related module on the import path, [Summands.KernelEigenvalue](../../../../LinearMethod/Families/Summands/KernelEigenvalue.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \iota \thinspace k \thinspace O \rbrace$
+
+$$
+\lbrace V : \mathbf{N1}_{2} \thinspace K \thinspace N \to \mathsf{Matrix} \thinspace \delta \thinspace \delta \thinspace \mathbb{C} \mathbf{N2} [ p ] \rbrace
+$$
+
+- $( h : \mathsf{ArtinGalois} . Z . \mathsf{IsLat} \thinspace \iota \thinspace k \thinspace O \thinspace V )$
+
+- $( a )$
+
+Here $\mathbf{N1}$ denotes `FiniteAdelicGeneralLinear`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+V \thinspace ( \mathsf{part} \thinspace ( \mathsf{tame} \thinspace p \thinspace K ) \thinspace a ) = V \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_tame
+    {ι k O}
+    {V : FiniteAdelicGeneralLinear₂ K N → Matrix δ δ ℂ_[p]}
+    (h : ArtinGalois.Z.IsLat ι k O V)
+    (a) :
+    V (part (tame p K) a) = V 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelEigenvalue"]
+    m1["Kernel"]
+    m2["StageValue"]
+    m3["Existence"]
+    m4["GaloisCriticalValue"]
+    m5["Operator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Summands.KernelEigenvalue](../../../../LinearMethod/Families/Summands/KernelEigenvalue.lean) · [Smoothing.Kernel](Kernel.lean) · [Families.StageValue](../StageValue.lean) · [ZetaOperator.Existence](../../ZetaOperator/Existence.lean) · [ZetaOperator.GaloisCriticalValue](../../ZetaOperator/GaloisCriticalValue.lean) · [Families.Operator](../Operator.lean)
 
 ## Files here
 
@@ -47,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Operator.lean | 1 | [Smoothing/Kernel](Kernel.lean) → [Families/Operator](../Operator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

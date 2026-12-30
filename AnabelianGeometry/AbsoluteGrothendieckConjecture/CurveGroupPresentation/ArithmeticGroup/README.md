@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ArithmeticGroup/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `arithmeticGroupExists_statement`
 
-~~~lean
-theorem arithmeticGroupExists_statement (p : ℕ) [Fact p.Prime] : Ex_Cut p := by
-~~~
+In this directory, [ArithmeticGroup.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisGroupQuotient.lean](GaloisGroupQuotient.lean#L7) at line 7
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_profinite_extension_galoisQuotient {M0 M Ω : Type} [Field M0] [Field M] [Field Ω] [Algebra M0 M] [Algebra M Ω] [Algebra M0 Ω]
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Ex_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem arithmeticGroupExists_statement
+    (p : ℕ)
+    [Fact p.Prime] :
+    Ex_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisGroupQuotient"]
+    m1["Main"]
+    m2["Theorems"]
+    m3["ClosedNormalKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArithmeticGroup.GaloisGroupQuotient](GaloisGroupQuotient.lean) · [ArithmeticGroup.Main](Main.lean) · [CurveGroupPresentation.Theorems](../Theorems.lean) · [ExtensionExistence.ClosedNormalKernel](../../CurveGroupIsomorphisms/ExtensionExistence/ClosedNormalKernel.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CurveGroupIsomorphisms | 1 | [ArithmeticGroup/Main](Main.lean) → [ExtensionExistence/ClosedNormalKernel](../../CurveGroupIsomorphisms/ExtensionExistence/ClosedNormalKernel.lean) |
 | Theorems.lean | 1 | [ArithmeticGroup/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

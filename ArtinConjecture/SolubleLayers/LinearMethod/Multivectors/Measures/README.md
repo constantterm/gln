@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusSequences](FrobeniusSequences.lean), i
 
 [Measures/FrobeniusSequences](FrobeniusSequences.lean) → [Limit/Places](../../../../AllFields/EveryField/MainConjecture/Limit/Places.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusSequences.lean](FrobeniusSequences.lean#L122) at line 122
+## Statement of `ofQ_mem_pPlaces`
 
-~~~lean
-theorem exists_tends {f : L.toSubgroup → ℂ_[p]} (hf : IsLimFn S f) (hG : IsFieldSeq L.toSubgroup G) (hS : IsSetSeq S S') :
-~~~
+In this directory, [Measures.DeepPrimesOneField](DeepPrimesOneField.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $\lbrace v : \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem decompositionEmbedding_apply (e : GQ) (s : PadicAbsoluteGaloisGroup₂ p) : decompositionEmbedding₃ B e s = e⁻¹ * toAbsoluteGalois p (B.dec₀ s) * e := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace v \in \mathsf{pPlaces} \thinspace p \leftrightarrow v . \mathsf{char} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_mem_pPlaces
+    {v : QPlace} :
+    Place.ofQ p v ∈ pPlaces p ↔ v.char = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPrimes"]
+    m1["DeepPrimesOneField"]
+    m2["Measures"]
+    m3["PlacesAboveP"]
+    m4["FrobeniusSequences"]
+    m5["ProductFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SelmerGroups.AuxiliaryPrimes](../../../SelmerGroups/AuxiliaryPrimes.lean) · [Measures.DeepPrimesOneField](DeepPrimesOneField.lean) · [LimitFields.Measures](../../../SelmerGroups/LimitFields/Measures.lean) · [ZetaCocycles.PlacesAboveP](../../../ZetaCocycles/PlacesAboveP.lean) · [Measures.FrobeniusSequences](FrobeniusSequences.lean) · [Construction.ProductFormula](../Construction/ProductFormula.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 1 | [Measures/FrobeniusSequences](FrobeniusSequences.lean) → [Limit/Places](../../../../AllFields/EveryField/MainConjecture/Limit/Places.lean) |
 | BalancedPairs | 1 | [Measures/CongruenceSubgroupMeans](CongruenceSubgroupMeans.lean) → [BalancedPairs/InvariantForms](../BalancedPairs/InvariantForms.lean) |
 | ClassicalTheorems | 1 | [Measures/CongruenceSubgroupMeans](CongruenceSubgroupMeans.lean) → [ClassicalTheorems/PrincipalSeries](../../../ClassicalTheorems/PrincipalSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

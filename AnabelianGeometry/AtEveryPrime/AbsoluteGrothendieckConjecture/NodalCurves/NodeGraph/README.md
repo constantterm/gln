@@ -16,17 +16,48 @@ One exit from this directory is [NodeGraph](NodeGraph.lean), imported by [Absolu
 
 [NodeGraph/NodeGraph](NodeGraph.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NodeGraph.lean](NodeGraph.lean#L10) at line 10
+## Statement of `pre_asm`
 
-~~~lean
-theorem pre_main_atEveryPrime : GraphOfNodeFamilyExistsAtEveryPrime p := pre_of_atEveryPrime p (pre_delta p) (pre_asm p)
-~~~
+In a related module on the import path, [NodeGraph.NodeGraph](../../../../AbsoluteGrothendieckConjecture/NodalCurves/NodeGraph/NodeGraph.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `graphOfGroupsFromDouble`.
 
-~~~lean
-theorem pre_of_atEveryPrime (hDl : pre_DeltaS p) (hA : graphOfGroupsFromDouble p) : GraphOfNodeFamilyExistsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pre_asm :
+    graphOfGroupsFromDouble p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.NodeGraph.NodeGraph"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.NodeGraph.NodeGraph"]
+    m2["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.NodeGraph.Main"]
+    m3["TreeAndVertexCurves"]
+    m4["BothSidesCuspGroup"]
+    m5["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.NodeGraph.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[NodeGraph.NodeGraph](../../../../AbsoluteGrothendieckConjecture/NodalCurves/NodeGraph/NodeGraph.lean) · [NodeGraph.NodeGraph](NodeGraph.lean) · [NodeGraph.Main](Main.lean) · [NodalCurves.TreeAndVertexCurves](../TreeAndVertexCurves.lean) · [NodeGraph.BothSidesCuspGroup](../../../../AbsoluteGrothendieckConjecture/NodalCurves/NodeGraph/BothSidesCuspGroup.lean) · [NodeGraph.Main](../../../../AbsoluteGrothendieckConjecture/NodalCurves/NodeGraph/Main.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TreeAndVertexCurves.lean | 1 | [NodeGraph/NodeGraph](NodeGraph.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

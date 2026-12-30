@@ -16,11 +16,58 @@ One exit from this directory is [TraceForm](TraceForm.lean), imported by [Unifor
 
 [CMDensity/TraceForm](TraceForm.lean) → [AndrePinkZannier/TraceMinima](../../../../AbelianVarieties/UniformBounds/AndrePinkZannier/TraceMinima.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceForm.lean](TraceForm.lean#L111) at line 111
+## Statement of `trace_eq_zero_of_anticommute_left`
 
-~~~lean
-lemma two_mul_lt_neg_trace {g : ℕ} (τ₀ τ : Pt g) (h₀ : τ₀ ∈ siegel g) (h : τ ∈ siegel g)
-~~~
+In this directory, [CMDensity.TraceForm](TraceForm.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( J \thinspace W : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} )$
+
+- $( \mathsf{hJ} : J \cdot J = - 1 )$
+
+- $( \mathsf{hW} : J \cdot W = - ( W \cdot J ) )$
+
+The conclusion is
+
+$$
+W . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma trace_eq_zero_of_anticommute_left
+    {g : ℕ}
+    (J W : Mat g ℝ)
+    (hJ : J * J = -1)
+    (hW : J * W = -(W * J)) :
+    W.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexStructure"]
+    m1["TraceForm"]
+    m2["LieAlgebraStatements"]
+    m3["TangentSlice"]
+    m4["TraceMinima"]
+    m5["CMDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeaklySpecial.ComplexStructure](../ComplexStructure.lean) · [CMDensity.TraceForm](TraceForm.lean) · [Siegel.LieAlgebraStatements](../../LieAlgebraStatements.lean) · [WeaklySpecial.TangentSlice](../TangentSlice.lean) · [AndrePinkZannier.TraceMinima](../../../../AbelianVarieties/UniformBounds/AndrePinkZannier/TraceMinima.lean) · [WeaklySpecial.CMDensity](../CMDensity.lean)
 
 ## Files here
 
@@ -49,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [CMDensity/TraceForm](TraceForm.lean) → [AndrePinkZannier/TraceMinima](../../../../AbelianVarieties/UniformBounds/AndrePinkZannier/TraceMinima.lean) |
 | CMDensity.lean | 1 | [CMDensity/TraceForm](TraceForm.lean) → [WeaklySpecial/CMDensity](../CMDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

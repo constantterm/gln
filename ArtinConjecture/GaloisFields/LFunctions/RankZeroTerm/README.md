@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [RankZeroTerm/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `T_one`
 
-~~~lean
-theorem rankZero_of_meanTest_continuation (hMT : MeanTest) (hCP : ContPsi2) : TestPolynomialRankZeroTerm := by
-~~~
+In this directory, [RankZeroTerm.EmptyConfiguration](EmptyConfiguration.lean#L105) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedTerm.lean](ShiftedTerm.lean#L39) at line 39
+- $( i : \mathsf{Fam} \thinspace \mathsf{Tw} )$
 
-~~~lean
-lemma norm_two_pi_inv (m : ℕ) : ‖((2 * Real.pi : ℂ) ^ m)⁻¹‖ ≤ 1 := by
-~~~
+The conclusion is
+
+$$
+1 \le ( \mathsf{W0} \thinspace T \thinspace \mathsf{Tw} \thinspace n \thinspace \mathsf{gc} ) . T \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma T_one
+    (i : Fam Tw) :
+    1 ≤ (W0 T Tw n gc).T i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["EmptyConfiguration"]
+    m2["DirichletPolynomialTerms"]
+    m3["TestPolynomial"]
+    m4["ShiftedTerm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankZeroTerm.EmptyConfiguration](EmptyConfiguration.lean) · [Moments.DirichletPolynomialTerms](../Moments/DirichletPolynomialTerms.lean) · [ConverseTheorem.TestPolynomial](../../Statements/ConverseTheorem/TestPolynomial.lean) · [RankZeroTerm.ShiftedTerm](ShiftedTerm.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [RankZeroTerm/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

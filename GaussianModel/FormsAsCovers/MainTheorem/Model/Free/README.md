@@ -16,17 +16,49 @@ One exit from this directory is [SectionTerms](SectionTerms.lean), imported by [
 
 [Free/SectionTerms](SectionTerms.lean) → [MainTheorem/ModelMaps](../../MainTheorem/ModelMaps.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionTerms.lean](SectionTerms.lean#L217) at line 217
+## Statement of `exists_scalar`
 
-~~~lean
-theorem nearby_flat (c : IsConvex D) {s} (m : s ∈ Y.flat.all.sec D) {a : ℕ × ℕ × ℕ → Y.Fn} (e : mk₃ a = Y.flat.fn s) : Tendsto a tripleUltrafilter (Y.nearby D) :=
-~~~
+In this directory, [Free.Defect](Defect.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateSections.lean](ApproximateSections.lean#L156) at line 156
+- $( c : \mathsf{IsConvex} \thinspace D )$
 
-~~~lean
-theorem exists_completion (u : IsConvex U) {τ} (_ : τ ∈ Y.all.sec U) :
-~~~
+The conclusion is
+
+$$
+\exists z \in Y . \mathsf{all} . \mathsf{sec} \thinspace D , \mathsf{IsUnit} \thinspace z \land \forall s , \mathsf{Commute} \thinspace z \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_scalar
+    (c : IsConvex D) :
+    ∃ z ∈ Y.all.sec D, IsUnit z ∧ ∀ s, Commute z s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultrapower"]
+    m1["Defect"]
+    m2["RanksVolumes"]
+    m3["StructureModule"]
+    m4["ApproximateSections"]
+    m5["ExcessVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Free.Ultrapower](Ultrapower.lean) · [Free.Defect](Defect.lean) · [SequenceRing.RanksVolumes](../../../Sheaf/SequenceRing/RanksVolumes.lean) · [DivisorAlgebra.StructureModule](../../../SheafTests/DivisorAlgebra/StructureModule.lean) · [Free.ApproximateSections](ApproximateSections.lean) · [Polytopes.ExcessVolume](../../Robustness/Polytopes/ExcessVolume.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 10 | [Free/EvenSites](EvenSites.lean) → [ConstantExtension/ThickModuleMatrices](../../NearSheaf/Lift/ConstantExtension/ThickModuleMatrices.lean) |
 | Diagonal | 9 | [Free/Defect](Defect.lean) → [ShtukaModels/FibredCompositum](../../Diagonal/ShtukaModels/FibredCompositum.lean) |
 | FarBound | 7 | [Free/SectionTerms](SectionTerms.lean) → [Square/InverseImageDenominator](../../FarBound/Wild/Square/InverseImageDenominator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

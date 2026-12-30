@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusOnCocycles/Roots](FrobeniusOnCocycles/
 
 [FrobeniusOnCocycles/Roots](FrobeniusOnCocycles/Roots.lean) → [Purity/MainTheorems](../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusOnCocycles/Roots.lean](FrobeniusOnCocycles/Roots.lean#L88) at line 88
+## Statement of `nz`
 
-~~~lean
-theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.f0_holds₂ : F0 := by
-~~~
+In this subtree, [FrobeniusOnCocycles.Roots](FrobeniusOnCocycles/Roots.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusOnCocycles/Part06.lean](FrobeniusOnCocycles/Part06.lean#L11) at line 11
+- $( h : 0 \notin A )$
 
-~~~lean
-theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.f6_holds : F6 := by
-~~~
+The conclusion is
+
+$$
+\forall x \in A , x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nz
+    (h : 0 ∉ A) :
+    ∀ x ∈ A, x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSums"]
+    m1["FrobeniusOn<br/>Cocycles.Roots"]
+    m2["ProductFormula.Roots"]
+    m3["MainTheorems"]
+    m4["FromReciprocity"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Duality.PowerSums](../LFunctions/Duality/PowerSums.lean) · [FrobeniusOnCocycles.Roots](FrobeniusOnCocycles/Roots.lean) · [ProductFormula.Roots](../Statements/ProductFormula/Roots.lean) · [Purity.MainTheorems](../GaloisRepresentations/Purity/MainTheorems.lean) · [FunctionFieldEulerCharacteristic.FromReciprocity](../GaloisRepresentations/FunctionFieldEulerCharacteristic/FromReciprocity.lean) · [ProductFormula.Assembly](../LFunctions/ProductFormula/Assembly.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ theorem _root_.PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.
 | Valuations | 11 | [KummerTransfer/ApproximationStatement](KummerTransfer/ApproximationStatement.lean) → [Approximation/ValuationSubrings](../Valuations/Approximation/ValuationSubrings.lean) |
 | TraceFormula | 10 | [FrobeniusOnCocycles/Part06](FrobeniusOnCocycles/Part06.lean) → [CocycleTrace/Conditional](../TraceFormula/CocycleTrace/Conditional.lean) |
 | LFunctions | 8 | [FrobeniusOnCocycles/Roots](FrobeniusOnCocycles/Roots.lean) → [ProductFormula/Assembly](../LFunctions/ProductFormula/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

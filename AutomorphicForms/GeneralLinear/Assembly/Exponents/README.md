@@ -16,17 +16,52 @@ One exit from this directory is [ConjugateEulerFactor](ConjugateEulerFactor.lean
 
 [Exponents/ConjugateEulerFactor](ConjugateEulerFactor.lean) → [Artin/GammaShifts](../Artin/GammaShifts.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateEulerFactor.lean](ConjugateEulerFactor.lean#L26) at line 26
+## Statement of `ConjugateEulerFactor.conj_norm_cpow_neg_conj`
 
-~~~lean
-theorem transferAtInfinityRational_holds : InfinitePlaceStep := by
-~~~
+In this directory, [Exponents.ConjugateEulerFactor](ConjugateEulerFactor.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaProductRoots.lean](GammaProductRoots.lean#L30) at line 30
+- $( v : \mathsf{Pl} \thinspace \mathbb{Q} )$
 
-~~~lean
-theorem s_exps : St_exps := by
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{qs} \thinspace v \thinspace ( \mathsf{conj} \thinspace s ) ) = \mathsf{qs} \thinspace v \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ConjugateEulerFactor.conj_norm_cpow_neg_conj
+    (v : Pl ℚ)
+    (s : ℂ) :
+    conj (qs v (conj s)) = qs v s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["ConjugateEulerFactor"]
+    m2["Statements.RationalField"]
+    m3["GammaShifts"]
+    m4["Theorems.RationalField"]
+    m5["InfinitesimalCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [Exponents.ConjugateEulerFactor](ConjugateEulerFactor.lean) · [Statements.RationalField](../Statements/RationalField.lean) · [Artin.GammaShifts](../Artin/GammaShifts.lean) · [Theorems.RationalField](../Theorems/RationalField.lean) · [ArtinType.InfinitesimalCharacter](../../NumberFields/GaloisRepresentations/ArtinType/InfinitesimalCharacter.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Artin | 3 | [Exponents/ConjugateEulerFactor](ConjugateEulerFactor.lean) → [Artin/GammaShifts](../Artin/GammaShifts.lean) |
 | Lifts | 1 | [Exponents/Unitarity](Unitarity.lean) → [Lifts/Exactness](../Lifts/Exactness.lean) |
 | UnramifiedPlaces | 1 | [Exponents/Unitarity](Unitarity.lean) → [Parameters/LFunctionLemmas](../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/LFunctionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

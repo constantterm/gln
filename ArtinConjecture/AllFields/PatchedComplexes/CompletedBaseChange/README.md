@@ -16,17 +16,49 @@ One exit from this directory is [Completeness](Completeness.lean), imported by [
 
 [CompletedBaseChange/Completeness](Completeness.lean) → [PatchedChains/BaseChange](../PatchedChains/BaseChange.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completeness.lean](Completeness.lean#L179) at line 179
+## Statement of `IsTens.complete`
 
-~~~lean
-theorem exists_lift_patched_completedBaseChange [IsAdicComplete (maximalIdeal Λ') Λ'] {Y : ∀ i, OperatorCalculus.Cx (A i)} {Y' : ∀ i, OperatorCalculus.Cx (B i)} (L : ∀ i, OperatorCalculus.Lift (ψ i) (Y …
-~~~
+In this directory, [CompletedBaseChange.Completeness](Completeness.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryChains.lean](OrdinaryChains.lean#L51) at line 51
+- $( t : \mathsf{IsTens} \thinspace \pi )$
 
-~~~lean
-theorem exists_ordLift [NeZero N] (hA : X.IsSupp S A) : ∃ L : OperatorCalculus.Lift φ (ordinaryComplex X S δ A) (ordinaryComplex X S δ' A), L.C = OperatorCalculus.tens φ ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAdicComplete} \thinspace ( \mathsf{maximalIdeal} \thinspace \Lambda ) \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTens.complete
+    (t : IsTens π) :
+    IsAdicComplete (maximalIdeal Λ) P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedBase<br/>Change.Semilinear"]
+    m1["Completeness"]
+    m2["LimitMap"]
+    m3["BaseChange"]
+    m4["BruhatCochains.<br/>Semilinear"]
+    m5["FlatLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompletedBaseChange.Semilinear](Semilinear.lean) · [CompletedBaseChange.Completeness](Completeness.lean) · [Patching.LimitMap](../Patching/LimitMap.lean) · [PatchedChains.BaseChange](../PatchedChains/BaseChange.lean) · [BruhatCochains.Semilinear](../BruhatCochains/Semilinear.lean) · [PatchedLimit.FlatLemmas](../../SphereSpectrum/PatchedLimit/FlatLemmas.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedChains | 2 | [CompletedBaseChange/Completeness](Completeness.lean) → [PatchedChains/BaseChange](../PatchedChains/BaseChange.lean) |
 | EveryField | 1 | [CompletedBaseChange/Semilinear](Semilinear.lean) → [WeightCharacter/FlatCompletion](../../EveryField/Analysis/WeightCharacter/FlatCompletion.lean) |
 | SphereSpectrum | 1 | [CompletedBaseChange/Completeness](Completeness.lean) → [PatchedLimit/FlatLemmas](../../SphereSpectrum/PatchedLimit/FlatLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

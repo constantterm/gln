@@ -16,17 +16,52 @@ One exit from this directory is [DeRhamFrames](DeRhamFrames.lean), imported by [
 
 [ThetaGerms/DeRhamFrames](DeRhamFrames.lean) → [OneDisc/BoundNearOneVariety](../OneDisc/BoundNearOneVariety.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeRhamFrames.lean](DeRhamFrames.lean#L150) at line 150
+## Statement of `torsionPoint_zero`
 
-~~~lean
-theorem Germs.endomorphism_mem (h : IsDeRhamFrame Ω F) (hV : IsVarietyOver S Ω) {φ} (hφ : IsHom Ω Ω φ)
-~~~
+In this directory, [ThetaGerms.Basic](Basic.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicHomomorphisms.lean](AlgebraicHomomorphisms.lean#L11) at line 11
+- $( \Omega : \mathsf{Mat} \thinspace g \thinspace \mathbb{C} )$
 
-~~~lean
-theorem homsAreAlgebraic : HomsAreAlgebraic := by
-~~~
+- $( N )$
+
+The conclusion is
+
+$$
+\mathsf{torsionPoint} \thinspace \Omega \thinspace N \thinspace 0 = \mathsf{null} \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPoint_zero
+    (Ω : Mat g ℂ)
+    (N) :
+    torsionPoint Ω N 0 = null Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartStatements"]
+    m1["Basic"]
+    m2["LevelInvertible"]
+    m3["FrameShape"]
+    m4["Growth"]
+    m5["Rigidity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodBound.ChartStatements](../ChartStatements.lean) · [ThetaGerms.Basic](Basic.lean) · [TorsionTower.LevelInvertible](../../../../../AbelianVarieties/MumfordTate/TateForms/Families/TorsionTower/LevelInvertible.lean) · [Conclusion.FrameShape](../../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Conclusion/FrameShape.lean) · [ThetaGerms.Growth](Growth.lean) · [ThetaGerms.Rigidity](Rigidity.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OneDisc | 1 | [ThetaGerms/DeRhamFrames](DeRhamFrames.lean) → [OneDisc/BoundNearOneVariety](../OneDisc/BoundNearOneVariety.lean) |
 | SmallDiscsOfSiegelSpace.lean | 1 | [ThetaGerms/AlgebraicHomomorphisms](AlgebraicHomomorphisms.lean) → [PeriodBound/SmallDiscsOfSiegelSpace](../SmallDiscsOfSiegelSpace.lean) |
 | SmallTransports | 1 | [ThetaGerms/Rigidity](Rigidity.lean) → [SmallTransports/TorsionLabels](../SmallTransports/TorsionLabels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

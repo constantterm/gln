@@ -16,11 +16,51 @@ One exit from this directory is [UnipotentIntegralBound](UnipotentIntegralBound.
 
 [HarishChandraXi/UnipotentIntegralBound](UnipotentIntegralBound.lean) → [AdelicGroups/CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnipotentIntegralBound.lean](UnipotentIntegralBound.lean#L625) at line 625
+## Statement of `K_bdd`
 
-~~~lean
-theorem testWhittakerDecay_holds : TestWhittakerDecayObligation := by
-~~~
+In this directory, [HarishChandraXi.UnipotentIntegralBound](UnipotentIntegralBound.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `matrixEntrySupNorm`.
+
+The conclusion is
+
+$$
+\exists c , 0 \le c \land \forall k \in \mathsf{Kre} \thinspace n , \mathbf{N1} \thinspace k . \mathsf{val} \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_bdd
+    (n : ℕ) :
+    ∃ c, 0 ≤ c ∧ ∀ k ∈ Kre n, matrixEntrySupNorm k.val ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductMeasures"]
+    m1["UnipotentIntegralBound"]
+    m2["StrongApproximation"]
+    m3["RealIwasawa"]
+    m4["CompactQuotient"]
+    m5["IntegrableIdempotents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [HarishChandraXi.UnipotentIntegralBound](UnipotentIntegralBound.lean) · [AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [PoincareSeries.RealIwasawa](../../AutomorphicForms/PoincareSeries/RealIwasawa.lean) · [AdelicGroups.CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) · [Admissibility.IntegrableIdempotents](../../RepresentationTheory/Admissibility/IntegrableIdempotents.lean)
 
 ## Files here
 
@@ -49,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [HarishChandraXi/UnipotentIntegralBound](UnipotentIntegralBound.lean) → [ThetaSeries/AdelicCover](../../AutomorphicForms/ThetaSeries/AdelicCover.lean) |
 | Adeles | 1 | [HarishChandraXi/UnipotentIntegralBound](UnipotentIntegralBound.lean) → [AdelicGroups/CompactQuotient](../../Adeles/AdelicGroups/CompactQuotient.lean) |
 | RepresentationTheory | 1 | [HarishChandraXi/UnipotentIntegralBound](UnipotentIntegralBound.lean) → [Admissibility/IntegrableIdempotents](../../RepresentationTheory/Admissibility/IntegrableIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

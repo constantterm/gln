@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/PicardTor
 
 [PadicUnits/Main](Main.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L71) at line 71
+## Statement of `padicUnitsCommonPowerNearOne_holds`
 
-~~~lean
-theorem padicUnitsCommonPowerNearOne_holds : PadicSections.K.PadicUnitsCommonPowerNearOne := by
-~~~
+In this directory, [PadicUnits.Main](Main.lean#L71) gives the following theorem. Section variables and instances remain in scope.
 
-From [PowerCongruentToOne.lean](PowerCongruentToOne.lean#L33) at line 33
+Here $\mathbf{N1}$ denotes `PadicUnitsCommonPowerNearOne`.
 
-~~~lean
-theorem exists_norm_pow_sub_one_le_of_isIntegral₂ {K : Type} [NormedField K] [IsUltrametricDist K] (b : K)
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . K . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicUnitsCommonPowerNearOne_holds :
+    PadicSections.K.PadicUnitsCommonPowerNearOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerCongruentToOne"]
+    m1["PadicUnits.Main"]
+    m2["ClassGroupPTorsion"]
+    m3["Statement"]
+    m4["PicardTorsion<br/>FiniteField.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PadicUnits.PowerCongruentToOne](PowerCongruentToOne.lean) · [PadicUnits.Main](Main.lean) · [AbsoluteGrothendieckConjecture.ClassGroupPTorsion](../../../AbsoluteGrothendieckConjecture/ClassGroupPTorsion.lean) · [PicardTorsionFiniteField.Statement](../../Curves/Curves/PicardTorsionFiniteField/Statement.lean) · [PicardTorsionFiniteField.Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [PadicUnits/Main](Main.lean) → [PicardTorsionFiniteField/Main](../../Curves/Curves/PicardTorsionFiniteField/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

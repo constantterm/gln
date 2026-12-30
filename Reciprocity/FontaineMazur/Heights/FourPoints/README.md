@@ -16,17 +16,50 @@ One exit from this directory is [FlagPoints](FlagPoints.lean), imported by [Font
 
 [FourPoints/FlagPoints](FlagPoints.lean) → [Heights/FourPoints](../FourPoints.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlagPoints.lean](FlagPoints.lean#L91) at line 91
+## Statement of `exists_jets_mul_jets`
 
-~~~lean
-theorem hasData_forward (hΛ : 0 ≤ Λ) {s : Finset κ} {n' : s → ℕ} {J : Matrix κ κ ℤ} {b : Matrix κ s ℤ}
-~~~
+In this directory, [FourPoints.JetLatticeShortVectors](JetLatticeShortVectors.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetSizeSum.lean](JetSizeSum.lean#L54) at line 54
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem mean_last_jets (hK : 0 < K) (m : ℕ) (C A W : ℝ) :
-~~~
+- $( v : \mathsf{Fin} \thinspace 4 )$
+
+The conclusion is
+
+$$
+\exists v^{\prime} , \mathsf{jets} \thinspace K \thinspace v \cdot \mathsf{jets} \thinspace K \thinspace v^{\prime} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_jets_mul_jets
+    (K : ℕ)
+    (v : Fin 4) :
+    ∃ v', jets K v * jets K v' = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BombieriNormRotation"]
+    m1["JetLatticeShortVectors"]
+    m2["ShortVectors"]
+    m3["Basic"]
+    m4["JetSizeSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FourPoints.BombieriNormRotation](BombieriNormRotation.lean) · [FourPoints.JetLatticeShortVectors](JetLatticeShortVectors.lean) · [FourPoints.ShortVectors](ShortVectors.lean) · [Heights.Basic](../Basic.lean) · [FourPoints.JetSizeSum](JetSizeSum.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FourPoints.lean | 2 | [FourPoints/FlagPoints](FlagPoints.lean) → [Heights/FourPoints](../FourPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

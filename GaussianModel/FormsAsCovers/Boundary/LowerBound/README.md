@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Bo
 
 [LowerBound/Main](Main.lean) → [Boundary/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `char_eq_one`
 
-~~~lean
-theorem IsProfile.lower (leaf : OnLeaf τ) (g) : ∃ ε > 0, ∃ N ≠ 0, ∃ R Z, Small (fun p : P => (pair p).chain) Z ∧
-~~~
+In this directory, [LowerBound.PartitionsOfUnity](PartitionsOfUnity.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GapForms.lean](GapForms.lean#L143) at line 143
+- $( h : x . 2 \in \mathsf{Zhat} )$
 
-~~~lean
-theorem HasForms.isBlurred {c : Chain n} {g : Gap c.fwd.1} {b : BlurredBall n j} {z} (F : HasForms g.1 b z) (h : g.Thin) (cov : Covered c.fwd.1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{char} \thinspace x = 1 \leftrightarrow \exists m : \mathbb{Z} , x - m \in \mathsf{null}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem char_eq_one
+    (h : x.2 ∈ Zhat) :
+    char x = 1 ↔ ∃ m : ℤ, x - m ∈ null
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measures"]
+    m1["PartitionsOfUnity"]
+    m2["BumpFunctions"]
+    m3["AdelicBumps"]
+    m4["EndpointUnits"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chain.Measures](../../../AllRanks/Chain/Measures.lean) · [LowerBound.PartitionsOfUnity](PartitionsOfUnity.lean) · [LowerBound.BumpFunctions](BumpFunctions.lean) · [EntryTimes.AdelicBumps](../../../AllRanks/EntryTimes/AdelicBumps.lean) · [LowerBound.EndpointUnits](EndpointUnits.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 1 | [LowerBound/GapForms](GapForms.lean) → [Leaf/OpenFrames](../Leaf/OpenFrames.lean) |
 | Main.lean | 1 | [LowerBound/Main](Main.lean) → [Boundary/Main](../Main.lean) |
 | MainTheorem | 1 | [LowerBound/FlatMajorant](FlatMajorant.lean) → [Majorant/FinitePlace](../../MainTheorem/FarBound/Local/Subquotient/Boxes/Majorant/FinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [ChainEndomorphisms](ChainEndomorphisms.lean), i
 
 [HeckeActionOnComplexes/ChainEndomorphisms](ChainEndomorphisms.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainEndomorphisms.lean](ChainEndomorphisms.lean#L173) at line 173
+## Statement of `cl_eq`
 
-~~~lean
-theorem ArtinGalois.Fam.heckeX_holds : ArtinGalois.Fam.HeckeX := by
-~~~
+In this directory, [HeckeActionOnComplexes.ChainEndomorphisms](ChainEndomorphisms.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitActsAsIdentity.lean](UnitActsAsIdentity.lean#L54) at line 54
+$$
+\lbrace u \thinspace v : \forall i , \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{rk} \thinspace i ) ) \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{rk} \thinspace i ) ) \thinspace R \rbrace
+$$
 
-~~~lean
-theorem ArtinGalois.Fam.heckeOneOfLift_holds : ArtinGalois.Fam.HeckeOneOfLift := by
-~~~
+- $\lbrace \mathsf{hu} : \mathsf{IsChain} \thinspace d \thinspace u \rbrace$
+
+- $\lbrace \mathsf{hv} : \mathsf{IsChain} \thinspace d \thinspace v \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace u \thinspace \mathsf{hu} = \mathsf{cl} \thinspace v \thinspace \mathsf{hv} \leftrightarrow \mathsf{ChainHomotopic} \thinspace d \thinspace u \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_eq
+    {u v : ∀ i, Matrix (Fin (rk i)) (Fin (rk i)) R}
+    {hu : IsChain d u}
+    {hv : IsChain d v} :
+    cl u hu = cl v hv ↔ ChainHomotopic d u v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ChainEndomorphisms"]
+    m2["LimitAndHecke"]
+    m3["Families"]
+    m4["FixedPrimesPreliminaries"]
+    m5["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [HeckeActionOnComplexes.ChainEndomorphisms](ChainEndomorphisms.lean) · [LocalModels.LimitAndHecke](../../Statements/LocalModels/LimitAndHecke.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyComparison | 1 | [HeckeActionOnComplexes/UnitOperator](UnitOperator.lean) → [CohomologyComparison/LocalHeckeTrace](../CohomologyComparison/LocalHeckeTrace.lean) |
 | HomotopyActions | 1 | [HeckeActionOnComplexes/UnitHomotopyModIdeal](UnitHomotopyModIdeal.lean) → [HomotopyActions/GaloisCompositionOpenIdeal](../HomotopyActions/GaloisCompositionOpenIdeal.lean) |
 | LevelZeroModel | 1 | [HeckeActionOnComplexes/HeckeHomomorphism](HeckeHomomorphism.lean) → [LevelZeroModel/OperatorBaseChange](../LevelZeroModel/OperatorBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

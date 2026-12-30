@@ -16,17 +16,49 @@ One exit from this directory is [ReductionToPolynomials](ReductionToPolynomials.
 
 [Existence/ReductionToPolynomials](ReductionToPolynomials.lean) → [Algebraicity/Main](../Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionToPolynomials.lean](ReductionToPolynomials.lean#L10) at line 10
+## Statement of `mem_window`
 
-~~~lean
-theorem Stage.existence_of_roots
-~~~
+In a related module on the import path, [Fan.TowerParameters](../Fan/TowerParameters.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsStatement.lean](RootsStatement.lean#L7) at line 7
+- $( p : \mathsf{Nat} . \mathsf{Primes} )$
 
-~~~lean
-noncomputable def window (L : ℝ) : Finset ℕ := {p ∈ Finset.Icc ⌈exp L⌉₊ ⌊exp (1 / 2) * exp L⌋₊ | p.Prime}
-~~~
+The conclusion is
+
+$$
+p . 1 \in \mathsf{window} \thinspace x \leftrightarrow x \le \mathsf{log} \thinspace p \land \mathsf{log} \thinspace p \le x + 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_window
+    (p : Nat.Primes) :
+    p.1 ∈ window x ↔ x ≤ log p ∧ log p ≤ x + 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsStatement"]
+    m1["TowerParameters"]
+    m2["Defs"]
+    m3["SquareRules"]
+    m4["WindowComparison"]
+    m5["Transfer"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Existence.RootsStatement](RootsStatement.lean) · [Fan.TowerParameters](../Fan/TowerParameters.lean) · [Fan.Defs](../Fan/Defs.lean) · [Surface.SquareRules](../Surface/SquareRules.lean) · [Fan.WindowComparison](../Fan/WindowComparison.lean) · [Fan.Transfer](../Fan/Transfer.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Existence/ReductionToPolynomials](ReductionToPolynomials.lean) → [Algebraicity/Main](../Main.lean) |
 | Surface | 1 | [Existence/RootsStatement](RootsStatement.lean) → [Surface/SquareRules](../Surface/SquareRules.lean) |
 | TameNumbers | 1 | [Existence/RootsStatement](RootsStatement.lean) → [TameNumbers/Defs](../TameNumbers/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

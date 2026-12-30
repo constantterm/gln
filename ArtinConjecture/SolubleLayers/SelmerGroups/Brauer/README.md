@@ -16,17 +16,49 @@ One exit from this directory is [Cochain](Cochain.lean), imported by [ClassicalT
 
 [Brauer/Cochain](Cochain.lean) → [LocalEulerCharacteristic/Main](../../ClassicalTheorems/LocalEulerCharacteristic/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cochain.lean](Cochain.lean#L162) at line 162
+## Statement of `finite`
 
-~~~lean
-theorem isOpen_sup (H : Subgroup GQ) (W : OpenNormalSubgroup GQ) : IsOpen ((H ⊔ W.toSubgroup : Subgroup GQ) : Set GQ) :=
-~~~
+In this directory, [Brauer.NormResidueSymbol](NormResidueSymbol.lean#L226) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+- $( o : \mathsf{Ok} \thinspace U \thinspace \chi \thinspace a )$
 
-~~~lean
-theorem isBrauer : IsBrauer p (inv S Y) where
-~~~
+The conclusion is
+
+$$
+\exists n , \forall v : \mathsf{QPlace} , n \lt v . \mathsf{char} \to s \thinspace U \thinspace v \thinspace \chi \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite
+    (o : Ok U χ a) :
+    ∃ n, ∀ v : QPlace, n < v.char → s U v χ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicClasses"]
+    m1["NormResidueSymbol"]
+    m2["Chebotarev"]
+    m3["BrauerClassFieldTheory"]
+    m4["RayClassCharacters.<br/>PrimeUnderPlace"]
+    m5["GrunwaldWang.<br/>PrimeUnderPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Brauer.CyclicClasses](CyclicClasses.lean) · [Brauer.NormResidueSymbol](NormResidueSymbol.lean) · [Reciprocity.Chebotarev](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Chebotarev.lean) · [ClassicalTheorems.BrauerClassFieldTheory](../../ClassicalTheorems/BrauerClassFieldTheory.lean) · [RayClassCharacters.PrimeUnderPlace](../../../GaloisFields/ClassFieldTheory/RayClassCharacters/PrimeUnderPlace.lean) · [GrunwaldWang.PrimeUnderPlace](../../../GaloisFields/ClassFieldTheory/GrunwaldWang/PrimeUnderPlace.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalTheorems | 4 | [Brauer/Cochain](Cochain.lean) → [LocalEulerCharacteristic/Main](../../ClassicalTheorems/LocalEulerCharacteristic/Main.lean) |
 | GaloisFields | 2 | [Brauer/NormResidueSymbol](NormResidueSymbol.lean) → [RayClassCharacters/PrimeUnderPlace](../../../GaloisFields/ClassFieldTheory/RayClassCharacters/PrimeUnderPlace.lean) |
 | PoitouTate | 1 | [Brauer/Main](Main.lean) → [GreenbergWiles/BrauerInvariants](../PoitouTate/GreenbergWiles/BrauerInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

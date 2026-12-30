@@ -16,17 +16,52 @@ One exit from this directory is [TorsionPoints/CharZeroCountTheorem](TorsionPoin
 
 [TorsionPoints/CharZeroCountTheorem](TorsionPoints/CharZeroCountTheorem.lean) → [Index/Sylow](../../PadicSection/Index/Sylow.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorsionPoints/CharZeroCountTheorem.lean](TorsionPoints/CharZeroCountTheorem.lean#L8) at line 8
+## Statement of `val_const`
 
-~~~lean
-theorem picZeroTorsionCountCharZero_holds : PicZeroTheorems.PicZeroTorsionCountCharZero₂ := DimZ_of ReductionOfPlaces.divisibleOrderFunctionsLeContinuum_holds picTorsionPairing_Dic torsion_count_of_prim…
-~~~
+In this directory, [PicardTorsionPairing.FunctionValues](FunctionValues.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorClasses/Top.lean](DivisorClasses/Top.lean#L48) at line 48
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem divisorClasses_lemma1 : Wd_Cut := by
-~~~
+- $( c : k )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace V \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_const
+    (V : Place k F)
+    (c : k) :
+    val V (algebraMap k F c) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisibility<br/>TorsionPairing"]
+    m1["FunctionValues"]
+    m2["NormConorm"]
+    m3["ValuesAndMovingDivisors"]
+    m4["MovingDivisors"]
+    m5["RationalFunction<br/>FieldPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicardTorsionPairing.DivisibilityTorsionPairing](DivisibilityTorsionPairing.lean) · [PicardTorsionPairing.FunctionValues](FunctionValues.lean) · [Norm.NormConorm](../DivisorClasses/Norm/NormConorm.lean) · [FunctionFieldMaps.ValuesAndMovingDivisors](FunctionFieldMaps/ValuesAndMovingDivisors.lean) · [DivisorClasses.MovingDivisors](DivisorClasses/MovingDivisors.lean) · [Reciprocity.RationalFunctionFieldPlaces](Reciprocity/RationalFunctionFieldPlaces.lean)
 
 ## Subdirectories
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 14 | [DivisorClasses/Top](DivisorClasses/Top.lean) → [Index/TateBound](../../PadicSection/Index/TateBound.lean) |
 | Foundations | 1 | [ZetaFunction/CanonicalDegreeDivisors](ZetaFunction/CanonicalDegreeDivisors.lean) → [FiniteFieldCounts/CanonicalDegreeCount](../../Foundations/Curves/Curves/FiniteFieldCounts/CanonicalDegreeCount.lean) |
 | MattuckTheorem | 1 | [TorsionPoints/CharZeroCountTheorem](TorsionPoints/CharZeroCountTheorem.lean) → [MattuckTheorem/Main](../MattuckTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

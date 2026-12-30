@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Shadows/SmallSub
 
 [Products/Main](Main.lean) → [SmallSubspaces/HiddenFlag](../SmallSubspaces/HiddenFlag.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `loss_top_eq`
 
-~~~lean
-theorem products {U : Set Z} {S : Set Site} {N M : ℕ → L.Sheaf Unit} {Y : L.Sub Unit} {t R s c e : ℝ} (a b : ℕ) (u : MeasurableSet U)
-~~~
+In this directory, [Products.SheafChainRamp](SheafChainRamp.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheafChainRamp.lean](SheafChainRamp.lean#L98) at line 98
+- $( j : 0 \le J )$
 
-~~~lean
-theorem sum_layer_le_len_ramp_sup (anti : Antitone M) (z : M 0 = ideal J) {n : ℝ} (le : b ≤ n) (G : L.Sheaf Unit) :
-~~~
+- $( l : F \le \mathsf{ideal} \thinspace J )$
+
+The conclusion is
+
+$$
+\mathsf{loss} \thinspace J \thinspace F \thinspace \top = \mathsf{len} \thinspace ( \mathsf{ideal} \thinspace J ) \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loss_top_eq
+    (j : 0 ≤ J)
+    (l : F ≤ ideal J) :
+    loss J F ⊤ = len (ideal J) F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeAdditivity"]
+    m1["SheafChainRamp"]
+    m2["Sheaf"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Products.SlopeAdditivity](SlopeAdditivity.lean) · [Products.SheafChainRamp](SheafChainRamp.lean) · [Ramps.Sheaf](../../../Foundations/Motives/Ramps/Sheaf.lean) · [Products.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallSubspaces | 1 | [Products/Main](Main.lean) → [SmallSubspaces/HiddenFlag](../SmallSubspaces/HiddenFlag.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

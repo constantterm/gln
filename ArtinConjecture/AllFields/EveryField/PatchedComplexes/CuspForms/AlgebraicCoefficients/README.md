@@ -16,17 +16,47 @@ One exit from this directory is [EmbeddingExtension](EmbeddingExtension.lean), i
 
 [AlgebraicCoefficients/EmbeddingExtension](EmbeddingExtension.lean) → [CuspForms/AlgebraicCoefficients](../AlgebraicCoefficients.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EmbeddingExtension.lean](EmbeddingExtension.lean#L100) at line 100
+## Statement of `hom_apply`
 
-~~~lean
-theorem exists_cont (D : Pl K → ℕ) (P : Pl K → MvPolynomial (Fin N × Fin N) ℚ) : ∃ F : GA K N → ℚ_[p], Continuous F ∧
-~~~
+In this directory, [AlgebraicCoefficients.EmbeddingExtension](EmbeddingExtension.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HighestWeight.lean](HighestWeight.lean#L121) at line 121
+- $( x )$
 
-~~~lean
-theorem High.exists_prod {f : Fin n → GL (Fin N) ℂ → ℂ} (r : ∀ i, RatPol (f i))
-~~~
+The conclusion is
+
+$$
+E . \mathsf{hom} \thinspace \tau \thinspace x = E . \mathsf{loc} \thinspace \tau \thinspace ( \mathsf{ev} \thinspace ( E . \mathsf{pl} \thinspace \tau ) \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_apply
+    (x) :
+    E.hom τ x = E.loc τ (ev (E.pl τ) x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["EmbeddingExtension"]
+    m2["ModelComparison"]
+    m3["Norm"]
+    m4["AlgebraicCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [AlgebraicCoefficients.EmbeddingExtension](EmbeddingExtension.lean) · [PrincipalSeries.ModelComparison](../../../../Assembly/PrincipalSeries/ModelComparison.lean) · [Epsilon.Norm](../../../../Complexes/OrdinaryChains/Epsilon/Norm.lean) · [CuspForms.AlgebraicCoefficients](../AlgebraicCoefficients.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicCoefficients.lean | 2 | [AlgebraicCoefficients/EmbeddingExtension](EmbeddingExtension.lean) → [CuspForms/AlgebraicCoefficients](../AlgebraicCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Code
 
 [Growth/Main](Main.lean) → [CodesAndCurves/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `le_height`
 
-~~~lean
-theorem Congruences.exists_neutral (h : Congruences S A) (oA : ∀ z, On S (A z)) (bA : ∀ z, Bdl (A z))
-~~~
+In this directory, [Growth.CongruenceBundle](CongruenceBundle.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Image.lean](Image.lean#L80) at line 80
+- $( p : 0 \le V )$
 
-~~~lean
-theorem exc_tensors_sup_le_pow {A : κ → L.Sub Unit} {J : α → L.Div} {θ ε : ℝ} (s : Finset κ) (oA : ∀ k, On (S k) (A k)) (bA : ∀ k, Bdl (A k))
-~~~
+- $( h : F \le \mathsf{ideal} \thinspace V )$
+
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( \mathsf{sat} \thinspace F ) \cdot \mathsf{ddeg} \thinspace V \le \mathsf{height} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_height
+    (p : 0 ≤ V)
+    (h : F ≤ ideal V) :
+    rk (sat F) * ddeg V ≤ height F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["CongruenceBundle"]
+    m2["Length"]
+    m3["MonoidAction"]
+    m4["Image"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Growth.Count](Count.lean) · [Growth.CongruenceBundle](CongruenceBundle.lean) · [Reduction.Length](../../Sheaves/Reduction/Length.lean) · [Sheaves.MonoidAction](../../Sheaves/MonoidAction.lean) · [Growth.Image](Image.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent.lean | 1 | [Growth/Image](Image.lean) → [CodesAndCurves/Descent](../Descent.lean) |
 | Main.lean | 1 | [Growth/Main](Main.lean) → [CodesAndCurves/Main](../Main.lean) |
 | Moduli | 1 | [Growth/Count](Count.lean) → [Germ/LeadingTerms](../../Moduli/Germ/LeadingTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

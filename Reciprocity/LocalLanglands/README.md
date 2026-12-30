@@ -16,17 +16,49 @@ One exit from this directory is [Compatibility/Interface](Compatibility/Interfac
 
 [Compatibility/Interface](Compatibility/Interface.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Compatibility/Interface.lean](Compatibility/Interface.lean#L17) at line 17
+## Statement of `conj_diag`
 
-~~~lean
-structure Datum : Type 1 where
-~~~
+In this subtree, [Weights.CircleInSU2](Weights/CircleInSU2.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugates/FixedLine.lean](Conjugates/FixedLine.lean#L96) at line 96
+- $( c : \mathsf{SU2} )$
 
-~~~lean
-theorem line : St_line := fun _ _ _ _ _ hρ h => ⟨fun _ => h.unique, fun _ _ hρ' => ⟨h.aut, h.isAutC hρ hρ'⟩, h.definedOver hρ⟩
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace d \thinspace t , \mathsf{Diag} \thinspace d \thinspace t \land c = b \cdot d \cdot b^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_diag
+    (c : SU2) :
+    ∃ b d t, Diag d t ∧ c = b * d * b⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupPropositions"]
+    m1["CircleInSU2"]
+    m2["CircleWeights"]
+    m3["Main"]
+    m4["Conductor"]
+    m5["ArtinFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.GroupPropositions](Compatibility/GroupPropositions.lean) · [Weights.CircleInSU2](Weights/CircleInSU2.lean) · [Weights.CircleWeights](Weights/CircleWeights.lean) · [Compatibility.Main](Compatibility/Main.lean) · [Artin.Conductor](../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) · [LanglandsLifts.ArtinFactor](../../Results/Clauses/LFunctions/LanglandsLifts/ArtinFactor.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ theorem line : St_line := fun _ _ _ _ _ hρ h => ⟨fun _ => h.unique, fun _ _ h
 | GaussianModel | 21 | [Compatibility/AttachedParameter](Compatibility/AttachedParameter.lean) → [RankTwo/SupplementaryTheorems](../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
 | AllWeights | 4 | [GodementJacquet/RankinSelbergFactors](GodementJacquet/RankinSelbergFactors.lean) → [MainTheorems/AllTheoremsAndComplements](../AllWeights/Assembly/MainTheorems/AllTheoremsAndComplements.lean) |
 | AutomorphicForms | 3 | [Compatibility/Interface](Compatibility/Interface.lean) → [LanglandsGroupLocalParameters/Statement](../../AutomorphicForms/GeneralLinear/NumberFields/GaloisRepresentations/LanglandsGroupLocalParameters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

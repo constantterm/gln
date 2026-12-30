@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [IrreducibleLayer
 
 [BlockSums/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `exists_linear_relation_of_mul_eq_mul`
 
-~~~lean
-theorem g4_of (b1 : ProPGrothendieck.IR.B1) (sh : ProPGrothendieck.IR.AbelianQuotientLayerCocycles) (rk : ProPGrothendieck.IR.SurfaceRankInPowerSeriesRing) (r1 : ProPGrothendieck.IR.R1) (ni : ProPGrothe…
-~~~
+In this directory, [BlockSums.Main](Main.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceDeterminant.lean](TraceDeterminant.lean#L76) at line 76
+- $\lbrace R \thinspace N : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem snd_eq_zero_on_block_of_sum [CharZero K] [Monoid N] (b1 : B1) (ρ : I → N →* Matrix (Fin r) (Fin r) K) (sp : Submodule.span K (Set.range fun u i => ρ i u) = ⊤) (φ : K →+* DualNumber K) (f : ∀ a, …
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{Nontrivial} \thinspace R ]$
+
+- $( f \thinspace g : N \to R )$
+
+- $( H : \forall u \thinspace v , f \thinspace u \cdot g \thinspace v = f \thinspace v \cdot g \thinspace u )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b : R , ( a \ne 0 \lor b \ne 0 ) \land \forall u , a \cdot f \thinspace u + b \cdot g \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_linear_relation_of_mul_eq_mul
+    {R N : Type}
+    [CommRing R]
+    [Nontrivial R]
+    (f g : N → R)
+    (H : ∀ u v, f u * g v = f v * g u) :
+    ∃ a b : R, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ u, a * f u + b * g u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleSum"]
+    m1["BlockSums.Main"]
+    m2["TraceDeterminant"]
+    m3["StableSubspaces"]
+    m4["FrattiniDescent.Main"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockSums.CocycleSum](CocycleSum.lean) · [BlockSums.Main](Main.lean) · [BlockSums.TraceDeterminant](TraceDeterminant.lean) · [Cohomology.StableSubspaces](../../SurfaceGroupCase/Cohomology/StableSubspaces.lean) · [FrattiniDescent.Main](../Main.lean) · [Normalizer.Part02](../../IrreducibleLayer/Normalizer/Part02.lean)
 
 ## Files here
 
@@ -56,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IrreducibleLayer | 1 | [BlockSums/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [BlockSums/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

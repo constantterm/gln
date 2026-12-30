@@ -16,17 +16,44 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [LinearMe
 
 [HidaTower/Assembly](Assembly.lean) → [Assembly/HidaTower](../../../LinearMethod/Assembly/HidaTower.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L14) at line 14
+## Statement of `tower_hida_family_holds`
 
-~~~lean
-theorem tower_hida_family_holds : ArtinGalois.HidaTowerDatumForms.TowHidaN := by
-~~~
+In this directory, [HidaTower.Assembly](Assembly.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L92) at line 92
+Here $\mathbf{N1}$ denotes `HidaTowerDatumForms`.
 
-~~~lean
-theorem TowHidaN_holds : ArtinGalois.HidaTowerSatakeParameters.TowHidaN := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{TowHidaN}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_hida_family_holds :
+    ArtinGalois.HidaTowerDatumForms.TowHidaN
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Assembly"]
+    m2["DatumForms"]
+    m3["HidaTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HidaTower.Main](Main.lean) · [HidaTower.Assembly](Assembly.lean) · [HidaSlices.DatumForms](../../../../GaloisFields/Statements/HidaSlices/DatumForms.lean) · [Assembly.HidaTower](../../../LinearMethod/Assembly/HidaTower.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [HidaTower/Assembly](Assembly.lean) → [Assembly/HidaTower](../../../LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

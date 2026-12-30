@@ -16,17 +16,50 @@ One exit from this directory is [PeriodEquality](PeriodEquality.lean), imported 
 
 [PeriodComparison/PeriodEquality](PeriodEquality.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodEquality.lean](PeriodEquality.lean#L33) at line 33
+## Statement of `em_eq_iff`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.G.omegaEqAll_holds : ArtinAllFieldsProofs.Z.G.OmegaEqAll := by
-~~~
+In this directory, [PeriodComparison.PeriodFactor](PeriodFactor.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodFactor.lean](PeriodFactor.lean#L79) at line 79
+- $( K : \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathsf{Qb} )$
 
-~~~lean
-theorem perEqAll_holds : ArtinAllFieldsProofs.Z.G.PerEqAll := by
-~~~
+- $( a \thinspace b : \mathsf{GQ} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{em} \thinspace K \thinspace a = \mathsf{em} \thinspace K \thinspace b \leftrightarrow a^{-1} \cdot b \in K . \mathsf{fixingSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_eq_iff
+    (K : IntermediateField ℚ Qb)
+    (a b : GQ) :
+    em K a = em K b ↔ a⁻¹ * b ∈ K.fixingSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebraic<br/>CharacterExistence"]
+    m1["PeriodFactor"]
+    m2["AllPrimesStatements"]
+    m3["AdelicComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaCocycles.AlgebraicCharacterExistence](../../../SolubleLayers/ZetaCocycles/AlgebraicCharacterExistence.lean) · [PeriodComparison.PeriodFactor](PeriodFactor.lean) · [AlgebraicHeckeCharacters.AllPrimesStatements](../../ClassFieldTheory/AlgebraicHeckeCharacters/AllPrimesStatements.lean) · [RankOne.AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [PeriodComparison/PeriodEquality](PeriodEquality.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) |
 | ClassFieldTheory | 1 | [PeriodComparison/PeriodFactorStatement](PeriodFactorStatement.lean) → [AlgebraicHeckeCharacters/AllPrimesStatements](../../ClassFieldTheory/AlgebraicHeckeCharacters/AllPrimesStatements.lean) |
 | GaloisKatzMeasure | 1 | [PeriodComparison/PeriodFactorStatement](PeriodFactorStatement.lean) → [GaloisKatzMeasure/ValueStatements](../GaloisKatzMeasure/ValueStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

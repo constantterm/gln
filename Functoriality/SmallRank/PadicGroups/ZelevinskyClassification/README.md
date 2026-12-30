@@ -16,17 +16,49 @@ One exit from this directory is [GeometricLemma](GeometricLemma.lean), imported 
 
 [ZelevinskyClassification/GeometricLemma](GeometricLemma.lean) → [JacquetExponents/Segments](../JacquetExponents/Segments.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricLemma.lean](GeometricLemma.lean#L1061) at line 1061
+## Statement of `tw_add`
 
-~~~lean
-theorem langlands_classification_of_zelevinsky (Z : AutomorphicRepresentationsGL.UnlinkedSegmentsIrreducible) (C : ClassTwistDual.Comm) (Q : AutomorphicRepresentationsGL.QuasiSquareIntegrableIffSegment)…
-~~~
+In this directory, [ZelevinskyClassification.SegmentSubmodule](SegmentSubmodule.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace u : \mathbb{R} \rbrace$
 
-~~~lean
-theorem zelevinsky_classification : AutomorphicRepresentationsGL.PadicLanglandsClassification ∧ AutomorphicRepresentationsGL.ZelevinskySegmentUniqueQuotient ∧ AutomorphicRepresentationsGL.QuasiSquareInt…
-~~~
+The conclusion is
+
+$$
+\mathsf{Tw} \thinspace ( \sigma . \mathsf{tw} \thinspace s ) \thinspace \tau \thinspace u \leftrightarrow \mathsf{Tw} \thinspace \sigma \thinspace \tau \thinspace ( s + u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_add
+    {u : ℝ} :
+    Tw (σ.tw s) τ u ↔ Tw σ τ (s + u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupercuspidalParameters"]
+    m1["SegmentSubmodule"]
+    m2["MaximalParabolic"]
+    m3["TwoBlockParabolic"]
+    m4["GeometricLemma"]
+    m5["JacquetModulePairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZelevinskyClassification.SupercuspidalParameters](SupercuspidalParameters.lean) · [ZelevinskyClassification.SegmentSubmodule](SegmentSubmodule.lean) · [LocalRankinSelberg.MaximalParabolic](../../LFunctions/LocalRankinSelberg/MaximalParabolic.lean) · [LocalRankinSelberg.TwoBlockParabolic](../../LFunctions/LocalRankinSelberg/TwoBlockParabolic.lean) · [ZelevinskyClassification.GeometricLemma](GeometricLemma.lean) · [ZelevinskyClassification.JacquetModulePairing](JacquetModulePairing.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 8 | [ZelevinskyClassification/Statement02](Statement02.lean) → [LocalLanglands/WeilDeligneComparison](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/WeilDeligneComparison.lean) |
 | AutomorphicForms | 5 | [ZelevinskyClassification/Correspondence](Correspondence.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) |
 | LFunctions | 5 | [ZelevinskyClassification/Main](Main.lean) → [ClassConverseTheorem/CommonSubquotient](../../LFunctions/ClassConverseTheorem/CommonSubquotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

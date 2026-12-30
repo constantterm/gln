@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LocalAtP/Anticyc
 
 [BasePoints/Main](Main.lean) → [AnticyclotomicBase/Roots](../AnticyclotomicBase/Roots.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `exists_bases`
 
-~~~lean
-theorem exists_bases (r : Roots O A) : ∃ B : Bases O A, B.toRoots = r := by
-~~~
+In this directory, [BasePoints.Main](Main.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParallelCore.lean](ParallelCore.lean#L123) at line 123
+- $( r : \mathsf{Roots} \thinspace O \thinspace A )$
 
-~~~lean
-theorem regAt_core {I} (sm : SmoothAt (plainLocalToUniversal O D Unit n) (plainLocalIdeal O D (disc n) D.F) (plainSolutionIdeal O (disc n) D.F S) I) (l : parallelDiagonalIdeal O (disc n) X S ≤ I) :
-~~~
+The conclusion is
+
+$$
+\exists B : \mathsf{Bases} \thinspace O \thinspace A , B . \mathsf{toRoots} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bases
+    (r : Roots O A) :
+    ∃ B : Bases O A, B.toRoots = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelCore"]
+    m1["Main"]
+    m2["Roots"]
+    m3["Critical"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BasePoints.ParallelCore](ParallelCore.lean) · [BasePoints.Main](Main.lean) · [AnticyclotomicBase.Roots](../AnticyclotomicBase/Roots.lean) · [ParallelLoci.Critical](../../ParallelLoci/Critical.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnticyclotomicBase | 1 | [BasePoints/Main](Main.lean) → [AnticyclotomicBase/Roots](../AnticyclotomicBase/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [Characters](Characters.lean), imported by [Anal
 
 [Reductions/Characters](Characters.lean) → [Lemmas/Part06](../AnalyticCharacters/Lemmas/Part06.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L10) at line 10
+## Statement of `tt_holds_atEveryPrime`
 
-~~~lean
-def TTAtEveryPrime : Prop := ∀ (p : ℕ) [Fact p.Prime] (U : OpenSubgroup (padicAbsGaloisGroup p)) (b : ℂ_[p]), 2 ≤ p → (∀ i : ℤ, (∀ σ ∈ U, σ • b = zC p (padicCyclotomicChar σ : ℤ_[p]ˣ) ^ i * b) → i ≠ 0 →…
-~~~
+In a related module on the import path, [Lemmas.Part06](../AnalyticCharacters/Lemmas/Part06.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{TTAtEveryPrime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_holds_atEveryPrime :
+    TTAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.ProPGrothendieckConjecture.<br/>HyperbolicCurves.Reductions.Characters"]
+    m1["Part06"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>HyperbolicCurves.Reductions.Characters"]
+    m3["Main"]
+    m4["Uniqueness"]
+    m5["WeightOneOccurs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Reductions.Characters](Characters.lean) · [Lemmas.Part06](../AnalyticCharacters/Lemmas/Part06.lean) · [Reductions.Characters](../../../../ProPGrothendieckConjecture/HyperbolicCurves/Reductions/Characters.lean) · [HomologyCharacter.Main](../../../AbsoluteGrothendieckConjecture/HomologyCharacter/Main.lean) · [SenOperator.Uniqueness](../../SurfaceGroupActions/SenTheory/SenOperator/Uniqueness.lean) · [InertiaAndFiniteOrbits.WeightOneOccurs](../../MarkedGroups/InertiaAndFiniteOrbits/WeightOneOccurs.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnalyticCharacters | 1 | [Reductions/Characters](Characters.lean) → [Lemmas/Part06](../AnalyticCharacters/Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

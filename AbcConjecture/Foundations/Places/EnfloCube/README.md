@@ -16,17 +16,47 @@ One exit from this directory is [RankDegree](RankDegree.lean), imported by [Plac
 
 [EnfloCube/RankDegree](RankDegree.lean) → [LocalData/Pairs](../LocalData/Pairs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankDegree.lean](RankDegree.lean#L124) at line 124
+## Statement of `ell_nonneg`
 
-~~~lean
-theorem rkAt_zero : rkAt Z R v x b 0 = shiftedSpanLength Z v x b 0 := by
-~~~
+In this directory, [EnfloCube.Cube](Cube.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Span.lean](Span.lean#L89) at line 89
+- $( r : \mathbb{R} )$
 
-~~~lean
-theorem rk_span_sub_le (v : Matrix ρ κ ℤ) {U V : κ → T.Sub Unit} (hU : ∀ i, T.Pure (U i)) (hV : ∀ i, T.Pure (V i))
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{Chain} . \mathsf{ell} \thinspace F \thinspace G \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_nonneg
+    (r : ℝ) :
+    0 ≤ Chain.ell F G r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealAnalysis"]
+    m1["Cube"]
+    m2["Defs"]
+    m3["Quadrant"]
+    m4["RankDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EnfloCube.RealAnalysis](RealAnalysis.lean) · [EnfloCube.Cube](Cube.lean) · [Folner.Defs](../Folner/Defs.lean) · [Probability.Quadrant](../../Preliminaries/Probability/Quadrant.lean) · [EnfloCube.RankDegree](RankDegree.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlabBounds | 2 | [EnfloCube/Span](Span.lean) → [SlabBounds/Slab](../SlabBounds/Slab.lean) |
 | LocalData | 1 | [EnfloCube/RankDegree](RankDegree.lean) → [LocalData/Pairs](../LocalData/Pairs.lean) |
 | ModelNorms | 1 | [EnfloCube/RealAnalysis](RealAnalysis.lean) → [ModelNorms/Slabs](../ModelNorms/Slabs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

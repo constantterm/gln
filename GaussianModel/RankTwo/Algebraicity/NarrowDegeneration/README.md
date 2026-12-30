@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Algebrai
 
 [NarrowDegeneration/Main](Main.lean) → [Algebraicity/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `mix_le`
 
-~~~lean
-theorem inv_le (𝓗 : HardSubspace K.k A) (large : 2 ≤ A) (L : Labels Q P C η (Fin 𝓗.b × Fin 𝓗.b)) (pos : 0 < η) (small : η ≤ c / 2)
-~~~
+In this directory, [NarrowDegeneration.TwistedSystems](TwistedSystems.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WidthBound.lean](WidthBound.lean#L89) at line 89
+- $( a : \forall j , t . \mathsf{Ideal} \thinspace ( A \thinspace j ) )$
 
-~~~lean
-theorem width_le {L : Labels Q P C η β} (t : Moved L T) (b : Blinding Q P c R) (pos : 0 < η) (small : η ≤ c / 2) (d : Disjoint T R) {W : Maass.Partition (Fun K.k) J}
-~~~
+The conclusion is
+
+$$
+W . \mathsf{mix} \thinspace A \le t . \mathsf{whole}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mix_le
+    (a : ∀ j, t.Ideal (A j)) :
+    W.mix A ≤ t.whole
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OnePosition"]
+    m1["TwistedSystems"]
+    m2["SubsheafClassRules"]
+    m3["Limits"]
+    m4["TranslatedIdeals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NarrowDegeneration.OnePosition](OnePosition.lean) · [NarrowDegeneration.TwistedSystems](TwistedSystems.lean) · [ClassCalculus.SubsheafClassRules](../../BaseChange/ClassCalculus/SubsheafClassRules.lean) · [ClassCalculus.Limits](../../BaseChange/ClassCalculus/Limits.lean) · [NarrowDegeneration.TranslatedIdeals](TranslatedIdeals.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HybridCorrelationCriterion | 4 | [NarrowDegeneration/IndependentPoints](IndependentPoints.lean) → [HardSubspaceWidth/WidthOnVariety](../../HybridCorrelationCriterion/Degenerations/HardSubspaceWidth/WidthOnVariety.lean) |
 | Main.lean | 1 | [NarrowDegeneration/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

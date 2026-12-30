@@ -16,17 +16,47 @@ One exit from this directory is [Cover/RestrictionTheorem](Cover/RestrictionTheo
 
 [Cover/RestrictionTheorem](Cover/RestrictionTheorem.lean) → [Model/ModelExistence](../../Model/ModelExistence.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cover/RestrictionTheorem.lean](Cover/RestrictionTheorem.lean#L31) at line 31
+## Statement of `mem_real`
 
-~~~lean
-theorem covered (B : AbelianMotives.Base) {S : Sites B.zones.D} [Layers S] {𝒲 : HeightedPlaceSystem} (I : 𝒲.In S) (m : Motive) : Covered 𝒲 m :=
-~~~
+In this directory, [Positivity.GraphAtEveryDepth](GraphAtEveryDepth.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem exists_positive (h : AbelianMotives.ModelExists) : ∃ W : HeightedPlaceSystem, W.HasScaling ∧ Theta.Theorem W ∧ ∀ m : Motive, m.IsPositive W := by
-~~~
+The conclusion is
+
+$$
+y \in D . \mathsf{real} \thinspace \varphi \thinspace \tau \leftrightarrow \forall l , \varphi . \mathsf{hom} \thinspace ( D . \mathsf{yr} \thinspace l ) \thinspace y \in \varphi . N \thinspace ( D . \beta \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_real
+    {y} :
+    y ∈ D.real φ τ ↔ ∀ l, φ.hom (D.yr l) y ∈ φ.N (D.β τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealDigitState"]
+    m1["GraphAtEveryDepth"]
+    m2["Defs"]
+    m3["AlmostAll"]
+    m4["ActionOnLeadingDigits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Positivity.RealDigitState](RealDigitState.lean) · [Positivity.GraphAtEveryDepth](GraphAtEveryDepth.lean) · [Average.Defs](../Average/Defs.lean) · [Basic.AlmostAll](../Basic/AlmostAll.lean) · [Positivity.ActionOnLeadingDigits](ActionOnLeadingDigits.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Abelian | 1 | [Positivity/Statement](Statement.lean) → [FixedLattice/Main](../Abelian/FixedLattice/Main.lean) |
 | Main.lean | 1 | [Positivity/Main](Main.lean) → [AbelianVarieties/Main](../../Main.lean) |
 | Model | 1 | [Cover/RestrictionTheorem](Cover/RestrictionTheorem.lean) → [Model/ModelExistence](../../Model/ModelExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

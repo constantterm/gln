@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProfiniteGro
 
 [LemmasPhi/Part01](Part01.lean) → [ProfiniteCompletion/AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L42) at line 42
+## Statement of `f1_th`
 
-~~~lean
-theorem cyc_holds₃ : ConvexTimesAnnulusCyclic := by
-~~~
+In this directory, [LemmasPhi.Part03](Part03.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part12.lean](Part12.lean#L8) at line 8
+- $\lbrace m \thinspace g : D . \mathsf{GG} \rbrace$
 
-~~~lean
-theorem pushImplication_holds : pushImplication := by
-~~~
+Here $\mathbf{N1}$ denotes `SubgroupOfMeridian`.
+
+The conclusion is
+
+$$
+g \in a . \mathbf{N1} \thinspace m \leftrightarrow g \in a . H \land \mathsf{Commute} \thinspace g . 2 . 1 \thinspace m . 2 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f1_th
+    {m g : D.GG} :
+    g ∈ a.SubgroupOfMeridian m ↔ g ∈ a.H ∧ Commute g.2.1 m.2.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cut"]
+    m1["Part03"]
+    m2["Part06"]
+    m3["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LoopLemmas.Cut](../../FundamentalGroups/LoopLemmas/Cut.lean) · [LemmasPhi.Part03](Part03.lean) · [LemmasAlpha.Part06](../LemmasAlpha/Part06.lean) · [LemmasPhi.Part05](Part05.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProfiniteGroups | 10 | [LemmasPhi/Part01](Part01.lean) → [ProfiniteCompletion/AssemblyPart02](../../ProfiniteGroups/ProfiniteCompletion/AssemblyPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

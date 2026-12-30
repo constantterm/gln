@@ -16,17 +16,44 @@ One exit from this directory is [CuspConjugators](CuspConjugators.lean), importe
 
 [CuspGroups/CuspConjugators](CuspConjugators.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspConjugators.lean](CuspConjugators.lean#L28) at line 28
+## Statement of `fin_main_atEveryPrime`
 
-~~~lean
-theorem loc_main_of_atEveryPrime (hDBL : ExistsSurfaceDouble p) : LocalPropertyAtEveryPrime p := by
-~~~
+In this directory, [CuspGroups.OpenStabiliser](OpenStabiliser.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [OpenStabiliser.lean](OpenStabiliser.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `AuxiliaryFinalStatementAtEveryPrime`.
 
-~~~lean
-theorem fin_main_atEveryPrime : AuxiliaryFinalStatementAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_main_atEveryPrime :
+    AuxiliaryFinalStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.CuspGroups.OpenStabiliser"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.CuspGroups.OpenStabiliser"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspGroups.OpenStabiliser](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspGroups/OpenStabiliser.lean) · [CuspGroups.OpenStabiliser](OpenStabiliser.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAndOpenSubgroups | 2 | [CuspGroups/CuspConjugators](CuspConjugators.lean) → [WeightOneMultiplicity/LowerBound](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/LowerBound.lean) |
 | Main.lean | 2 | [CuspGroups/CuspConjugators](CuspConjugators.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [CuspGroups/CuspConjugators](CuspConjugators.lean) → [CuspClasses/CuspAction](../../ClosedGroupsModuloCusps/CuspClasses/CuspAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

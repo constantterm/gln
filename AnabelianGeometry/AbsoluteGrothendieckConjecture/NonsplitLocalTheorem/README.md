@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSection/Rat
 
 [NonsplitLocalTheorem/Main](Main.lean) → [RationalPoint/ExistenceUniqueness](../../PadicSection/RationalPoint/ExistenceUniqueness.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `inl_inj`
 
-~~~lean
-theorem localTheoremTwoCusps_holds : NonsplitLocalTheoremAtLeastTwoCusps p := fun hp Γ E _ _ _ _ _ _ π g n α β x a1 a2 a3 a4 a5 a6 a7 a8 _ =>
-~~~
+In this directory, [NonsplitLocalTheorem.CrossedProducts](CrossedProducts.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $\lbrace v \thinspace w : X . F \rbrace$
 
-~~~lean
-def IsMarkedExtension (π : E →* Γ) {n : ℕ} (x : Fin n → π.ker) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `GroupCrossedProduct`.
+
+The conclusion is
+
+$$
+( \mathsf{inl} \thinspace v : \mathbf{N1} \thinspace A ) = \mathsf{inl} \thinspace w \leftrightarrow v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_inj
+    {v w : X.F} :
+    (inl v : GroupCrossedProduct A) = inl w ↔ v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitLocalTheorem.CrossedProducts"]
+    m2["Statement"]
+    m3["Notation"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProducts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.GaussPointClasses](../GenusZero/GaussPointClasses.lean) · [NonsplitLocalTheorem.CrossedProducts](CrossedProducts.lean) · [NonsplitLocalTheorem.Statement](Statement.lean) · [NonsplitLocalTheorem.Notation](Notation.lean) · [NonsplitLocalTheorem.CrossedProducts](../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProducts.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 10 | [NonsplitLocalTheorem/Statement](Statement.lean) → [Statements/FunctionFields](../../ProPGrothendieckConjecture/CuspidalExtensions/Statements/FunctionFields.lean) |
 | WeakMarkings | 7 | [CrossedProduct/SetSection](CrossedProduct/SetSection.lean) → [CrossedProductReduction/Main](../WeakMarkings/CrossedProductReduction/Main.lean) |
 | NodalCurves | 6 | [InertiaSection/ActionAndMarking](InertiaSection/ActionAndMarking.lean) → [Presentation/Presentation](../NodalCurves/Presentation/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

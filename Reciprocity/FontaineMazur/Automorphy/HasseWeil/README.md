@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [HasseWeil/Main](Main.lean) → [Conclusions/Automorphy](../../Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L181) at line 181
+## Statement of `invGamma_eq_zero`
 
-~~~lean
-theorem hasseWeilForPureRepresentations [Automorphy.Borrowed] : HasseWeilForPureRepresentations :=
-~~~
+In this directory, [HasseWeil.CompletedLFunction](CompletedLFunction.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [BadPrimes.lean](BadPrimes.lean#L92) at line 92
+The conclusion is
 
-~~~lean
-theorem ind_one [IsGalois ℚ Ω] {k : Type} [Field k] (τ : Gal(Ω/ℚ) → k) : ind (inclusion Ω F).range τ 1 = Module.finrank ℚ F * τ 1 := by
-~~~
+$$
+\mathsf{invGamma} \thinspace \mu \thinspace s = 0 \leftrightarrow \exists a \in \mu , \exists k : \mathbb{N} , s + a = - ( 2 \cdot k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invGamma_eq_zero :
+    invGamma μ s = 0 ↔ ∃ a ∈ μ, ∃ k : ℕ, s + a = -(2 * k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedLFunction"]
+    m1["Main"]
+    m2["Gamma"]
+    m3["Infinity"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[HasseWeil.CompletedLFunction](CompletedLFunction.lean) · [EulerFactors.Main](EulerFactors/Main.lean) · [HasseWeil.Gamma](Gamma.lean) · [SerreGammaFactor.Infinity](SerreGammaFactor/Infinity.lean)
 
 ## Subdirectories
 
@@ -72,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 2 | [HodgeTate/Local](SerreGammaFactor/HodgeTate/Local.lean) → [LocalGlobalCompatibility/HodgeTateWeights](../../../AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/HodgeTateWeights.lean) |
 | MainTheorems.lean | 2 | [EulerFactors/Main](EulerFactors/Main.lean) → [Automorphy/MainTheorems](../MainTheorems.lean) |
 | Comparison | 1 | [HodgeTate/Defs](SerreGammaFactor/HodgeTate/Defs.lean) → [HasseWeil/Weights](../../Comparison/HasseWeil/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HeckeCharacter](HeckeCharacter.lean), imported 
 
 [CyclicInduction/HeckeCharacter](HeckeCharacter.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacter.lean](HeckeCharacter.lean#L11) at line 11
+## Statement of `pi_mul`
 
-~~~lean
-theorem ArtinGalois.Fam.CuspidalInduction.pHk_holds : ArtinGalois.Fam.CuspidalInduction.PHk := by
-~~~
+In this directory, [CyclicInduction.WeilRestriction](WeilRestriction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalConclusion.lean](LocalConclusion.lean#L114) at line 114
+- $( a \thinspace b : y . W )$
 
-~~~lean
-theorem ArtinGalois.Fam.InductionLocalCompatibility.n_join_holds : ArtinGalois.Fam.InductionLocalCompatibility.N_join := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pi} \thinspace e \thinspace h \pi \thinspace ( a \cdot b ) = \mathsf{pi} \thinspace e \thinspace h \pi \thinspace a \cdot \mathsf{pi} \thinspace e \thinspace h \pi \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_mul
+    (a b : y.W) :
+    pi e hπ (a * b) = pi e hπ a * pi e hπ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneIsomorphism"]
+    m1["WeilRestriction"]
+    m2["WeilDegreeZero"]
+    m3["CompatibilityTransfer"]
+    m4["DiagonalCharacterSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CyclicInduction.RankOneIsomorphism](RankOneIsomorphism.lean) · [CyclicInduction.WeilRestriction](WeilRestriction.lean) · [CyclicInduction.WeilDegreeZero](WeilDegreeZero.lean) · [CyclicInduction.CompatibilityTransfer](CompatibilityTransfer.lean) · [AxisInduction.DiagonalCharacterSum](../../Families/AxisInduction/DiagonalCharacterSum.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [CyclicInduction/CyclicExtension](CyclicExtension.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | ParametersAboveP | 4 | [CyclicInduction/Statement](Statement.lean) → [ParametersAboveP/Statement](../ParametersAboveP/Statement.lean) |
 | DescendedForm | 2 | [CyclicInduction/ArchimedeanUniqueness](ArchimedeanUniqueness.lean) → [DescendedForm/ConjugateWeights](../DescendedForm/ConjugateWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

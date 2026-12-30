@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [ClassFunctions/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `one_mem_compactLengthSpace`
 
-~~~lean
-theorem balanceEstimateReduction_holds : BalanceEstimateReduction := by
-~~~
+In this directory, [ClassFunctions.Restriction](Restriction.lean#L192) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L309) at line 309
+- $( i : W . \mathsf{Fam} )$
 
-~~~lean
-theorem integral_comp_restrict_eq_integral_pi (h3 : ∀ v, IsProbabilityMeasure (W.hμ v)) (Vs : Finset B.V) {E' : Type} [NormedAddCommGroup E']
-~~~
+The conclusion is
+
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_compactLengthSpace
+    (i : W.Fam) :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationAverage"]
+    m1["Restriction"]
+    m2["Main"]
+    m3["GradedBoundReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ClassFunctions.ConjugationAverage](ConjugationAverage.lean) · [ClassFunctions.Restriction](Restriction.lean) · [ClassFunctions.Main](Main.lean) · [Hypercontractivity.GradedBoundReduction](../Hypercontractivity/GradedBoundReduction.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hypercontractivity | 2 | [ClassFunctions/ConjugationAverage](ConjugationAverage.lean) → [Hypercontractivity/GradedBoundReduction](../Hypercontractivity/GradedBoundReduction.lean) |
 | LFunctions | 1 | [ClassFunctions/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

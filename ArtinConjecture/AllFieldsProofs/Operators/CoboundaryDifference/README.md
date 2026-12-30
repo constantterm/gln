@@ -16,11 +16,68 @@ One exit from this directory is [Subtraction](Subtraction.lean), imported by [Ev
 
 [CoboundaryDifference/Subtraction](Subtraction.lean) → [Operators/BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Subtraction.lean](Subtraction.lean#L9) at line 9
+## Statement of `exact_sub₃`
 
-~~~lean
-theorem exact_sub₃ {V X A : Type} [TopologicalSpace X] [CommRing A] {S : Kron.Site V X A} {c c' c₀ c₀' : List V → Set X → A}
-~~~
+In this directory, [CoboundaryDifference.Subtraction](Subtraction.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace V \thinspace X \thinspace A : \mathsf{Type} \rbrace$
+
+- $[ \mathbf{N1} \thinspace X ]$
+
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $\lbrace S : \mathsf{Kron} . \mathsf{Site} \thinspace V \thinspace X \thinspace A \rbrace$
+
+- $\lbrace c \thinspace c^{\prime} \thinspace c_{0} \thinspace c_{0}^{\prime} : \mathsf{List} \thinspace V \to \mathsf{Set} \thinspace X \to A \rbrace$
+
+- $( h : S . \mathsf{IsExact} \thinspace ( c - c_{0} ) )$
+
+- $( h^{\prime} : S . \mathsf{IsExact} \thinspace ( c^{\prime} - c_{0}^{\prime} ) )$
+
+- $( h_{0} : S . \mathsf{IsExact} \thinspace ( c_{0} - c_{0}^{\prime} ) )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+S . \mathsf{IsExact} \thinspace ( c - c^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exact_sub₃
+    {V X A : Type}
+    [TopologicalSpace X]
+    [CommRing A]
+    {S : Kron.Site V X A}
+    {c c' c₀ c₀' : List V → Set X → A}
+    (h : S.IsExact (c - c₀))
+    (h' : S.IsExact (c' - c₀'))
+    (h₀ : S.IsExact (c₀ - c₀')) :
+    S.IsExact (c - c')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistributionFamilies"]
+    m1["Subtraction"]
+    m2["BoundaryTwistKernel"]
+    m3["Theta"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KernelFaces.DistributionFamilies](../../../AllFields/EveryField/Operators/KernelFaces/DistributionFamilies.lean) · [CoboundaryDifference.Subtraction](Subtraction.lean) · [Operators.BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) · [Operators.Theta](../../../AllFields/EveryField/Operators/Theta.lean)
 
 ## Files here
 
@@ -45,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CoboundaryDifference/Subtraction](Subtraction.lean) → [Operators/BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

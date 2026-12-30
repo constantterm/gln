@@ -16,17 +16,49 @@ One exit from this directory is [HoweMean](HoweMean.lean), imported by [Statemen
 
 [CuspFormsGLn/HoweMean](HoweMean.lean) → [PurityGLn/GaloisSide](../PurityGLn/GaloisSide.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HoweMean.lean](HoweMean.lean#L6) at line 6
+## Statement of `mem_constantFamilies_iff`
 
-~~~lean
-def HoweMeanOnPartOfBadSet := AllF fun ka K Om _ _ _ _ _ K0 om ψ k => ∀ (sq : Om) (pi : P ka K → Kˣ) (S S' : Finset (P ka K)) (A : Sat ka K Om) (φ : Fam ka K (k + 1) → Om),
-~~~
+In a related module on the import path, [CuspFormsGLn.Part07](../../AutomorphicForms/CuspFormsGLn/Part07.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelberg.lean](RankinSelberg.lean#L7) at line 7
+- $( x : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k )$
 
-~~~lean
-def Off (S : Finset (P ka K)) (E : B.HDiv ka K) : Prop := 0 ≤ E ∧ ∀ z ∈ S, E z = 0
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{cG} \thinspace \mathsf{ka} \thinspace \top \leftrightarrow \exists \gamma , \mathsf{cst} \thinspace \gamma = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_constantFamilies_iff
+    (x : Fam ka K k) :
+    x ∈ cG ka ⊤ ↔ ∃ γ, cst γ = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HoweMean"]
+    m1["Part07"]
+    m2["RankinSelberg"]
+    m3["PointsAndPlaces"]
+    m4["GaloisSide"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[CuspFormsGLn.HoweMean](HoweMean.lean) · [CuspFormsGLn.Part07](../../AutomorphicForms/CuspFormsGLn/Part07.lean) · [CuspFormsGLn.RankinSelberg](RankinSelberg.lean) · [UnramifiedCorrespondence.PointsAndPlaces](../UnramifiedCorrespondence/PointsAndPlaces.lean) · [PurityGLn.GaloisSide](../PurityGLn/GaloisSide.lean) · [ReductionTheory.Part02](../../Adeles/ReductionTheory/Part02.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupTheory | 7 | [CuspFormsGLn/HoweMean](HoweMean.lean) → [DoubleCosetMass/Part03](../../GroupTheory/DoubleCosetMass/Part03.lean) |
 | Adeles | 6 | [CuspFormsGLn/HoweMean](HoweMean.lean) → [ReductionTheory/Part02](../../Adeles/ReductionTheory/Part02.lean) |
 | HarmonicAnalysis | 6 | [CuspFormsGLn/HoweMean](HoweMean.lean) → [AdelicFourier/Part02](../../HarmonicAnalysis/AdelicFourier/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

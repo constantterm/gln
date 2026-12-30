@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Congruen
 
 [Types/Main](Main.lean) → [Congruence/Main](../../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `blocksOf_add`
 
-~~~lean
-theorem HasPairs.hasTypes {f : Lattices.Form} (h : HasPairs S Y 𝓕 f)
-~~~
+In this directory, [Types.NearBlocks](NearBlocks.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Leaves.lean](Leaves.lean#L12) at line 12
+- $( p \thinspace a \thinspace b )$
 
-~~~lean
-structure Leaves (F : Far W) (Y : Rules W) (Φ : Frame W (.N τ)) (𝓛 : Leaf 𝒜) where
-~~~
+The conclusion is
+
+$$
+\mathsf{blocksOf} \thinspace p \thinspace 0 \thinspace b + \mathsf{blocksOf} \thinspace p \thinspace a \thinspace 0 = \mathsf{blocksOf} \thinspace p \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blocksOf_add
+    (p a b) :
+    blocksOf p 0 b + blocksOf p a 0 = blocksOf p a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SequenceOfPrimes"]
+    m1["NearBlocks"]
+    m2["Module"]
+    m3["Ultralimits"]
+    m4["MirrorBlocks"]
+    m5["FarLatticeSides"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Counting.SequenceOfPrimes](../../Counting/SequenceOfPrimes.lean) · [Types.NearBlocks](NearBlocks.lean) · [Descent.Module](../../../Descent/Module.lean) · [Modules.Ultralimits](../../../Descent/Modules/Ultralimits.lean) · [Types.MirrorBlocks](MirrorBlocks.lean) · [Types.FarLatticeSides](FarLatticeSides.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 1 | [Types/Leaves](Leaves.lean) → [Limits/Main](../../../Leaf/ColumnBlocks/Limits/Main.lean) |
 | Main.lean | 1 | [Types/Main](Main.lean) → [Congruence/Main](../../Main.lean) |
 | Rows | 1 | [Types/Leaves](Leaves.lean) → [Block/EventualRowBlocks](../../Rows/Block/EventualRowBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

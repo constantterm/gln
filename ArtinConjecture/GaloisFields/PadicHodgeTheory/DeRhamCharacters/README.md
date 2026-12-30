@@ -16,17 +16,50 @@ One exit from this directory is [Weight](Weight.lean), imported by [PadicHodgeTh
 
 [DeRhamCharacters/Weight](Weight.lean) → [TateSen/CyclotomicLogarithm](../TateSen/CyclotomicLogarithm.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Weight.lean](Weight.lean#L87) at line 87
+## Statement of `HasPadicLogarithm.zero`
 
-~~~lean
-theorem hasWeight_padicLog_of_deRham {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {η : Γ p → (Qp p)ˣ}
-~~~
+In this directory, [DeRhamCharacters.PadicLogarithm](PadicLogarithm.lean#L183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPowers.lean](PadicPowers.lean#L136) at line 136
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem exists_continuous_padicInt_pow {y : Qp p} (hy : ‖y - 1‖ < 1) : ∃ F : ℤ_[p] → Qp p, Continuous F ∧ F 0 = 1 ∧ F 1 = y ∧
-~~~
+- $( h : \mathbf{N1} \thinspace x \thinspace 0 )$
+
+Here $\mathbf{N1}$ denotes `HasPadicLogarithm`.
+
+The conclusion is
+
+$$
+\exists n , 0 \lt n \land x^{n} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasPadicLogarithm.zero
+    {x : K}
+    (h : HasPadicLogarithm x 0) :
+    ∃ n, 0 < n ∧ x ^ n = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hodge"]
+    m1["PadicLogarithm"]
+    m2["Statements"]
+    m3["PadicPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicPeriods.Hodge](../../../SolubleLayers/PadicPeriods/Hodge.lean) · [DeRhamCharacters.PadicLogarithm](PadicLogarithm.lean) · [TangentBound.Statements](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/Statements.lean) · [DeRhamCharacters.PadicPowers](PadicPowers.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TateSen | 1 | [DeRhamCharacters/Weight](Weight.lean) → [TateSen/CyclotomicLogarithm](../TateSen/CyclotomicLogarithm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

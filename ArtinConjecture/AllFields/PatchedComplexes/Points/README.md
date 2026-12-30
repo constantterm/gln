@@ -16,17 +16,52 @@ One exit from this directory is [SpecialPointDefs](SpecialPointDefs.lean), impor
 
 [Points/SpecialPointDefs](SpecialPointDefs.lean) → [EveryField/OrdinaryHypotheses](../../EveryField/OrdinaryHypotheses.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpecialPointDefs.lean](SpecialPointDefs.lean#L10) at line 10
+## Statement of `Patched.IsGoodPt.ranks`
 
-~~~lean
-structure IsReal : Prop where
-~~~
+In this directory, [Points.MovedPoint](MovedPoint.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovedPointDefs.lean](MovedPointDefs.lean#L22) at line 22
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
 
-~~~lean
-structure IsFibreTaylorCondition [PComplete p R] (μ : Iwasawa R S.LevelClassGroup) : Prop where
-~~~
+- $( h : \mathsf{Pa} . \mathsf{IsGoodPt} \thinspace z \thinspace e \thinspace \delta \thinspace y )$
+
+The conclusion is
+
+$$
+\exists k^{\prime} \thinspace n , k = k^{\prime} + 1 \land N = n + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Patched.IsGoodPt.ranks
+    [IsLocalRing R]
+    (h : Pa.IsGoodPt z e δ y) :
+    ∃ k' n, k = k' + 1 ∧ N = n + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovedPointDefs"]
+    m1["MovedPoint"]
+    m2["Main"]
+    m3["SpecialPoint"]
+    m4["SpecialPointLowRank"]
+    m5["InitialPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.MovedPointDefs](MovedPointDefs.lean) · [Points.MovedPoint](MovedPoint.lean) · [MovedPoints.Main](../MovedPoints/Main.lean) · [Points.SpecialPoint](SpecialPoint.lean) · [Points.SpecialPointLowRank](SpecialPointLowRank.lean) · [Continuation.InitialPoint](../Continuation/InitialPoint.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reflection | 5 | [Points/MovedPointDefs](MovedPointDefs.lean) → [Reflection/StalkReflection](../Reflection/StalkReflection.lean) |
 | Continuation | 4 | [Points/SpecialPoint](SpecialPoint.lean) → [Continuation/GenericPoint](../Continuation/GenericPoint.lean) |
 | EveryField | 4 | [Points/SpecialPointDefs](SpecialPointDefs.lean) → [EveryField/OrdinaryHypotheses](../../EveryField/OrdinaryHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

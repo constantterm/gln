@@ -16,17 +16,55 @@ One exit from this directory is [SmoothSchemes/EtaleChart](SmoothSchemes/EtaleCh
 
 [SmoothSchemes/EtaleChart](SmoothSchemes/EtaleChart.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmoothSchemes/EtaleChart.lean](SmoothSchemes/EtaleChart.lean#L459) at line 459
+## Statement of `one_le_scalingPath_and_le`
 
-~~~lean
-theorem loSq (hP : PieceCalculus Λ) {X' X : SmallScheme₂} {p' : TruncationPiece X'} {g : X' ⟶ X} {p : TruncationPiece X} {K' : D Λ X'} {K : D Λ X} (φ : DerivedArrowOver g 0 K' K)
-~~~
+In this subtree, [OrdinaryLocusCover.Main](OrdinaryLocusCover/Main.lean#L1008) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisationTower/GenericEtaleness.lean](NormalisationTower/GenericEtaleness.lean#L1028) at line 1028
+- $\lbrace T : \mathbb{N} \rbrace$
 
-~~~lean
-theorem integralTower_exists : IwahoriModel.IwahoriLevelModel₂.IntegralTowerExists := by
-~~~
+- $( \mathsf{hT} : 0 \lt T )$
+
+- $( \tau : \mathbb{R} )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{ttPath} \thinspace T \thinspace \tau \land \mathsf{ttPath} \thinspace T \thinspace \tau \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_scalingPath_and_le
+    {T : ℕ}
+    (hT : 0 < T)
+    (τ : ℝ) :
+    1 ≤ ttPath T τ ∧ ttPath T τ ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Main"]
+    m2["DescentToInvariants"]
+    m3["RelativeNormalisation"]
+    m4["FamilyFibres"]
+    m5["MarkingRealMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrdinaryLocusCover.Defs](OrdinaryLocusCover/Defs.lean) · [OrdinaryLocusCover.Main](OrdinaryLocusCover/Main.lean) · [OrdinaryLocusCover.DescentToInvariants](OrdinaryLocusCover/DescentToInvariants.lean) · [OrdinaryLocusCover.RelativeNormalisation](OrdinaryLocusCover/RelativeNormalisation.lean) · [Uniformisation.FamilyFibres](../ModuliSpaces/Uniformisation/FamilyFibres.lean) · [Uniformisation.MarkingRealMap](../ModuliSpaces/Uniformisation/MarkingRealMap.lean)
 
 ## Subdirectories
 
@@ -57,5 +95,3 @@ theorem integralTower_exists : IwahoriModel.IwahoriLevelModel₂.IntegralTowerEx
 | ModuliSpaces | 7 | [NormalisationTower/GenericEtaleness](NormalisationTower/GenericEtaleness.lean) → [IwahoriModel/RealValuation](../ModuliSpaces/IwahoriModel/RealValuation.lean) |
 | EtaleCohomology | 5 | [SmoothSchemes/EtaleChart](SmoothSchemes/EtaleChart.lean) → [MiddleDegreeVanishing/FunctionalSymmetry](../EtaleCohomology/MiddleDegreeVanishing/FunctionalSymmetry.lean) |
 | AutomorphicForms | 1 | [OrdinaryLocusCover/Defs](OrdinaryLocusCover/Defs.lean) → [UnitaryCusps/CuspInstances](../AutomorphicForms/UnitaryCusps/CuspInstances.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

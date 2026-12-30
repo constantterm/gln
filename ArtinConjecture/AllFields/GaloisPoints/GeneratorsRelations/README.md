@@ -16,17 +16,49 @@ One exit from this directory is [LocalAbelianLifts](LocalAbelianLifts.lean), imp
 
 [GeneratorsRelations/LocalAbelianLifts](LocalAbelianLifts.lean) → [FlaggedLoci/GenericComponentSpan](../../EveryField/RankInduction/FlaggedLoci/GenericComponentSpan.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalAbelianLifts.lean](LocalAbelianLifts.lean#L157) at line 157
+## Statement of `mem_tames`
 
-~~~lean
-theorem hom_tors (l : Dec v →ₜ* Multiplicative ℤ_[p]) {g : Dec v} (h : ↑g ∈ Tors v) : l g = 1 := by
-~~~
+In this directory, [GeneratorsRelations.NilpotentPoints](NilpotentPoints.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderGroup.lean](FirstOrderGroup.lean#L217) at line 217
+- $( h : S . \mathsf{IsDeep} )$
 
-~~~lean
-theorem IsHom.proj (H : IsHom t 𝔪 x) (A : Adm s a c) (tr : ∀ g, (x g).y ∈ tri n R s) : IsHom t 𝔪 fun g => proj a c (x g) :=
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{tames} \thinspace S \leftrightarrow \mathsf{Deep} \thinspace v \land v . \mathsf{place} \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tames
+    (h : S.IsDeep) :
+    v ∈ tames S ↔ Deep v ∧ v.place ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalAbelianLifts"]
+    m1["NilpotentPoints"]
+    m2["Continuity"]
+    m3["Properties"]
+    m4["LiftingObstruction"]
+    m5["Equations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneratorsRelations.LocalAbelianLifts](LocalAbelianLifts.lean) · [GeneratorsRelations.NilpotentPoints](NilpotentPoints.lean) · [Cochains.Continuity](../../../SolubleLayers/SelmerGroups/Cochains/Continuity.lean) · [GaloisPoints.Properties](../Properties.lean) · [GeneratorsRelations.LiftingObstruction](LiftingObstruction.lean) · [GeneratorsRelations.Equations](Equations.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinDivisor | 3 | [GeneratorsRelations/LiftingObstruction](LiftingObstruction.lean) → [WildCollision/DualBases](../../EisensteinDivisor/Continuation/WildCollision/DualBases.lean) |
 | Lifts | 3 | [GeneratorsRelations/Cohomology](Cohomology.lean) → [Duality/FiniteQuotientLimit](../../Lifts/LiftingRing/Duality/FiniteQuotientLimit.lean) |
 | Presentation.lean | 1 | [GeneratorsRelations/Main](Main.lean) → [GaloisPoints/Presentation](../Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [FormsNonvanishing](FormsNonvanishing.lean), imp
 
 [CommonTower/FormsNonvanishing](FormsNonvanishing.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormsNonvanishing.lean](FormsNonvanishing.lean#L78) at line 78
+## Statement of `cm_m_atEveryPrime`
 
-~~~lean
-theorem gt_g2_atEveryPrime (h : InAtEveryPrime p) (h23 : ClassHasFormOfTowerZeroAtEveryPrime p) (hef : PointFormValueAtZeroAtEveryPrime p) (hd : UltrafilterTowerDatumConstantAtEveryPrime p) (hr : ThirdP…
-~~~
+In a related module on the import path, [ClassesOfZeros.BlockLimit](../ClassesOfZeros/BlockLimit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerForAllPoints.lean](TowerForAllPoints.lean#L58) at line 58
+- $( \mathsf{hcl} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem classHasFormOfTowerZero_of_statements_atEveryPrime (h : InAtEveryPrime p) (hc : VisibleClassFromTowerAtEveryPrime p) (hef : PointFormValueAtZeroAtEveryPrime p) (hd : UltrafilterTowerDatumConstan…
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $\lbrace x \thinspace y : z . G . \mathsf{CC} \rbrace$
+
+- $( h : \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `ClassesOfPointAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . m \thinspace y = z . m \thinspace x \land z . \mathsf{eta} \thinspace y = z . \mathsf{eta} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_m_atEveryPrime
+    (hcl : ClassesOfPointAtEveryPrime p)
+    (z : PtAtEveryPrime M)
+    {x y : z.G.CC}
+    (h : Eqv z.β x y) :
+    z.m y = z.m x ∧ z.eta y = z.eta x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockLimit"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CommonTower.TowerForAllPoints"]
+    m2["ScaledPointExponents"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.CommonTower.TowerForAllPoints"]
+    m4["FormsNonvanishing"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[ClassesOfZeros.BlockLimit](../ClassesOfZeros/BlockLimit.lean) · [CommonTower.TowerForAllPoints](TowerForAllPoints.lean) · [ClassesOfZeros.ScaledPointExponents](../ClassesOfZeros/ScaledPointExponents.lean) · [CommonTower.TowerForAllPoints](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/CommonTower/TowerForAllPoints.lean) · [CommonTower.FormsNonvanishing](FormsNonvanishing.lean) · [TowerBranchPoint.Defs](../Defs.lean)
 
 ## Files here
 
@@ -53,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BranchPointFromStatements.lean | 1 | [CommonTower/FormsNonvanishing](FormsNonvanishing.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

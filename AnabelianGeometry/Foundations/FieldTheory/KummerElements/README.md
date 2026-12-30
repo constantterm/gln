@@ -16,17 +16,44 @@ One exit from this directory is [TorsionFree](TorsionFree.lean), imported by [St
 
 [KummerElements/TorsionFree](TorsionFree.lean) → [FermatCovers/EmbeddingRing](../../Statements/FermatCovers/EmbeddingRing.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionFree.lean](TorsionFree.lean#L16) at line 16
+## Statement of `geometricPartFixesSquare_red`
 
-~~~lean
-def TorsionFreeOnPPowerSubgroup : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (E : Polynomial ℤ) (a : ℕ) (H : Subgroup (HE.GK K)) (θ : H →* (RamifiedWittVector p E (kF (K := K) p))ˣ), Eis p…
-~~~
+In this directory, [KummerElements.SquareFixed](SquareFixed.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [SquareFixed.lean](SquareFixed.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `CoversAndCorrespondences`, $\mathbf{N2}$ denotes `GeometricPartFixesSquare`.
 
-~~~lean
-theorem geometricPartFixesSquare_red : CoversAndCorrespondences → GeometricPartFixesSquare → LC := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathsf{LC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricPartFixesSquare_red :
+    CoversAndCorrespondences → GeometricPartFixesSquare → LC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedQuotient"]
+    m1["SquareFixed"]
+    m2["Basic"]
+    m3["TorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerElements.FixedQuotient](FixedQuotient.lean) · [KummerElements.SquareFixed](SquareFixed.lean) · [Places.Basic](../../Statements/Places/Basic.lean) · [KummerElements.TorsionFree](TorsionFree.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [KummerElements/TorsionFree](TorsionFree.lean) → [FermatCovers/EmbeddingRing](../../Statements/FermatCovers/EmbeddingRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

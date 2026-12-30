@@ -16,17 +16,53 @@ One exit from this directory is [TorsionCuspInfiniteOrder](TorsionCuspInfiniteOr
 
 [CuspDistributions/TorsionCuspInfiniteOrder](TorsionCuspInfiniteOrder.lean) → [CyclotomicCharacter/CurveGroup](../../WeakMarkings/CyclotomicCharacter/CurveGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionCuspInfiniteOrder.lean](TorsionCuspInfiniteOrder.lean#L157) at line 157
+## Statement of `kap_pow_ne`
 
-~~~lean
-theorem kap_inj (hM : MarkSys p α β x) (c : Fin n) (e : Multiplicative ℤ_[p] →* F)
-~~~
+In this directory, [CuspDistributions.TorsionCuspInfiniteOrder](TorsionCuspInfiniteOrder.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( \mathsf{hM} : \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem kap_main : KappaProperty p := by
-~~~
+- $( c : \mathsf{Fin} \thinspace n )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+x \thinspace c^{( p^{k} )} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kap_pow_ne
+    (hM : MarkSys p α β x)
+    (c : Fin n)
+    (k : ℕ) :
+    x c ^ (p ^ k) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MalnormalSupport"]
+    m1["TorsionCuspInfiniteOrder"]
+    m2["Main"]
+    m3["CurveGroup"]
+    m4["CuspExponents"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspDistributions.MalnormalSupport](MalnormalSupport.lean) · [CuspDistributions.TorsionCuspInfiniteOrder](TorsionCuspInfiniteOrder.lean) · [CuspDistributions.Main](Main.lean) · [CyclotomicCharacter.CurveGroup](../../WeakMarkings/CyclotomicCharacter/CurveGroup.lean) · [Presentation.CuspExponents](../../NodalCurves/Presentation/CuspExponents.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [CuspDistributions/Main](Main.lean) → [CuspDistributions/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/CuspDistributions/Main.lean) |
 | ConstantClasses | 1 | [CuspDistributions/TorsionCuspInfiniteOrder](TorsionCuspInfiniteOrder.lean) → [PlaneDuality/MarkedSystem](../../ConstantClasses/PlaneDuality/MarkedSystem.lean) |
 | Main.lean | 1 | [CuspDistributions/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

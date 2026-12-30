@@ -16,17 +16,47 @@ One exit from this directory is [Eigenvectors](Eigenvectors.lean), imported by [
 
 [ProperCurves/Eigenvectors](Eigenvectors.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvectors.lean](Eigenvectors.lean#L14) at line 14
+## Statement of `p2_L`
 
-~~~lean
-theorem p3_of (hB : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂) (rj : KoszulC…
-~~~
+In this directory, [ProperCurves.RationalRelations](RationalRelations.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Digits.lean](Digits.lean#L71) at line 71
+- $( e : E )$
 
-~~~lean
-theorem exists_digit_expansion_characters (sy : Y.IsSurfaceSystemOf O x) (ch : SubgroupLayerCondition O) (m : ℕ) : ∃ A : (Ix h → Fin (p ^ m)) → O, (∀ b (ψ : CharacterSpace₂ p O), ψ.1 (A b) = ∏ i, ψ.1 (x…
-~~~
+The conclusion is
+
+$$
+\forall c \in Z , \forall u \in O , L \thinspace e \thinspace c \thinspace u \in \mathsf{p2B} \thinspace p \thinspace ( - c_{0} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p2_L
+    (e : E) :
+    ∀ c ∈ Z, ∀ u ∈ O, L e c u ∈ p2B p (-c₀)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["RationalRelations"]
+    m2["Determinant"]
+    m3["KoszulCocycle"]
+    m4["DualBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [ProperCurves.RationalRelations](RationalRelations.lean) · [Weights.Determinant](../AffineCurves/Weights/Determinant.lean) · [Reductions.KoszulCocycle](../Reductions/KoszulCocycle.lean) · [ProperCurves.DualBasis](DualBasis.lean)
 
 ## Subdirectories
 
@@ -115,5 +145,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MetabelianUnipotent | 10 | [ProperCurves/PowersExistence](PowersExistence.lean) → [KernelTrace/Analyticity](../MetabelianUnipotent/KernelTrace/Analyticity.lean) |
 | BigImage | 3 | [ProperCurves/CocycleFamily](CocycleFamily.lean) → [BigImage/TrivialOnHomomorphisms](../BigImage/TrivialOnHomomorphisms.lean) |
 | CurvesOverTowers | 3 | [ProperCurves/DualBasis](DualBasis.lean) → [Lifting/Consequences](../../CurvesOverTowers/KummerClasses/Lifting/Consequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

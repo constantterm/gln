@@ -16,17 +16,53 @@ One exit from this directory is [ParallelogramLaw](ParallelogramLaw.lean), impor
 
 [HomRank/ParallelogramLaw](ParallelogramLaw.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParallelogramLaw.lean](ParallelogramLaw.lean#L6) at line 6
+## Statement of `cl1`
 
-~~~lean
-theorem quadratic_of_parallelogram_law_holds : ParallelogramBiadditivity := by
-~~~
+In this directory, [HomRank.FiniteGeneration](FiniteGeneration.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $\lbrace H : \mathsf{Set} \thinspace A \rbrace$
 
-~~~lean
-theorem rk_of (hH0 : H0) (hHt : HeightStatement) (hHn : AdjointClosedUnderOperations) (hPl : ParallelogramBiadditivity) (hMx1 : TorsionMapsHaveIntegralMatrices) (hRk2 : PosDefQuadraticPadicRankStatement…
-~~~
+- $( \mathsf{hH} : 0 \in H \land \forall u \in H , \forall w \in H , u + w \in H \land - u \in H )$
+
+- $( \mathsf{hfin} : \mathsf{Module} . \mathsf{Finite} \thinspace \mathbb{Z} \thinspace ( \mathsf{sub0} \thinspace H \thinspace \mathsf{hH} ) )$
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace A , \uparrow S \subseteq H \land H \subseteq ( \mathsf{AddSubgroup} . \mathsf{closure} \thinspace ( \uparrow S : \mathsf{Set} \thinspace A ) : \mathsf{Set} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl1
+    {H : Set A}
+    (hH : 0 ∈ H ∧ ∀ u ∈ H, ∀ w ∈ H, u + w ∈ H ∧ -u ∈ H)
+    (hfin : Module.Finite ℤ (sub0 H hH)) :
+    ∃ S : Finset A, ↑S ⊆ H ∧ H ⊆ (AddSubgroup.closure (↑S : Set A) : Set A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["FiniteGeneration"]
+    m2["PadicIndependence"]
+    m3["Main"]
+    m4["LinearIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HomRank.Saturation](Saturation.lean) · [HomRank.FiniteGeneration](FiniteGeneration.lean) · [HomRank.PadicIndependence](PadicIndependence.lean) · [HomRank.Main](Main.lean) · [HomRank.LinearIndependence](LinearIndependence.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [HomRank/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | EndomorphismSemisimplicity | 4 | [HomRank/DivisibleMatrices](DivisibleMatrices.lean) → [EndomorphismSemisimplicity/MatrixRepresentation](../EndomorphismSemisimplicity/MatrixRepresentation.lean) |
 | Heights | 1 | [HomRank/ParallelogramLaw](ParallelogramLaw.lean) → [HeightPairing/HeightSymmetry](../../Heights/HeightPairing/HeightSymmetry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

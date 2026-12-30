@@ -16,17 +16,51 @@ One exit from this directory is [SenTraceWeight](SenTraceWeight.lean), imported 
 
 [GenusZeroDeterminant/SenTraceWeight](SenTraceWeight.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SenTraceWeight.lean](SenTraceWeight.lean#L13) at line 13
+## Statement of `foxMatrixPushesToModule_of_eq_pushedFox_atEveryPrime`
 
-~~~lean
-theorem senTraceEqDetWeight_holds_atEveryPrime : SenTraceEqDetWeightAtEveryPrime p := by
-~~~
+In this directory, [GenusZeroDeterminant.BasisClassPushforward](BasisClassPushforward.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantData.lean](DeterminantData.lean#L11) at line 11
+- $( \mathsf{hU} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem determinantData_of_senTraceEqDetWeight_atEveryPrime : InCAtEveryPrime p → GaussFieldCocycleHypothesesAtEveryPrime p → GenusZeroWeightNormAtEveryPrime p → SenTraceEqDetWeightAtEveryPrime p → Genu…
-~~~
+Here $\mathbf{N1}$ denotes `ModuleMatrixEqPushedFoxAtEveryPrime`, $\mathbf{N2}$ denotes `FoxMatrixPushesToModuleAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxMatrixPushesToModule_of_eq_pushedFox_atEveryPrime
+    (hU : ModuleMatrixEqPushedFoxAtEveryPrime p) :
+    FoxMatrixPushesToModuleAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrixStatement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.GenusZeroDeterminant.BasisClassPushforward"]
+    m2["MarkingStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.GenusZeroDeterminant.BasisClassPushforward"]
+    m4["DeterminantData"]
+    m5["ThreeCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZeroDeterminant.FoxMatrixStatement](FoxMatrixStatement.lean) · [GenusZeroDeterminant.BasisClassPushforward](BasisClassPushforward.lean) · [GenusZeroDeterminant.MarkingStatements](MarkingStatements.lean) · [GenusZeroDeterminant.BasisClassPushforward](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/GenusZeroDeterminant/BasisClassPushforward.lean) · [GenusZeroDeterminant.DeterminantData](DeterminantData.lean) · [AbelConverse.ThreeCusps](../../TowerOfLevels/AbelConverse/ThreeCusps.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reductions.lean | 2 | [GenusZeroDeterminant/DeterminantData](DeterminantData.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
 | TowerOfLevels | 2 | [GenusZeroDeterminant/BasisClassPushforward](BasisClassPushforward.lean) → [AbelConverse/ThreeCusps](../../TowerOfLevels/AbelConverse/ThreeCusps.lean) |
 | GenusZeroLemmas | 1 | [GenusZeroDeterminant/GroupStatements](GroupStatements.lean) → [GenusZeroLemmas/Independence](../GenusZeroLemmas/Independence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

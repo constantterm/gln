@@ -16,17 +16,49 @@ One exit from this directory is [RiemannRochGenusConstant](RiemannRochGenusConst
 
 [SmoothProperCurve/RiemannRochGenusConstant](RiemannRochGenusConstant.lean) → [RelativePicard/RepresentabilityAlgebraicallyClosed](../RelativePicard/RepresentabilityAlgebraicallyClosed.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RiemannRochGenusConstant.lean](RiemannRochGenusConstant.lean#L587) at line 587
+## Statement of `dK_apply`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [SmoothProperCurve.RiemannRochGenusConstant](RiemannRochGenusConstant.lean#L232) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveModelRiemannRoch.lean](CurveModelRiemannRoch.lean#L130) at line 130
+- $( z : \mathsf{K0} \thinspace d )$
 
-~~~lean
-theorem AlgebraicGeometry.SmoothProperCurve.exists_curveModel_riemannRoch_of_isAlgClosed
-~~~
+The conclusion is
+
+$$
+\mathsf{dK} \thinspace d \thinspace z = ( z : \mathsf{C0} \times ( \mathsf{Fin} \thinspace ( \mathsf{rank} \thinspace d ) \to R ) ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dK_apply
+    (z : K0 d) :
+    dK d z = (z : C0 × (Fin (rank d) → R)).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["RiemannRochGenusConstant"]
+    m2["Repartitions"]
+    m3["OpenCommand"]
+    m4["FiniteMapUnitDegree"]
+    m5["Representability<br/>AlgebraicallyClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [SmoothProperCurve.RiemannRochGenusConstant](RiemannRochGenusConstant.lean) · [AlgebraicCurve.Repartitions](../../../Definitions/AlgebraicCurve/Repartitions.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SmoothProperCurve.FiniteMapUnitDegree](FiniteMapUnitDegree.lean) · [RelativePicard.RepresentabilityAlgebraicallyClosed](../RelativePicard/RepresentabilityAlgebraicallyClosed.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativePicard | 14 | [SmoothProperCurve/CurveModelRiemannRoch](CurveModelRiemannRoch.lean) → [RelativePicard/RepresentabilityAlgebraicallyClosed](../RelativePicard/RepresentabilityAlgebraicallyClosed.lean) |
 | AbelianVarieties | 2 | [SmoothProperCurve/CurveModelFunctionField](CurveModelFunctionField.lean) → [ComplexUniformization/JacobianSequentialCompactness](../../AbelianVarieties/ComplexUniformization/JacobianSequentialCompactness.lean) |
 | Schemes | 1 | [SmoothProperCurve/CurveModelRiemannRoch](CurveModelRiemannRoch.lean) → [TwoAffineOpenCover/StructureSheafCohomologyRank](../../Schemes/TwoAffineOpenCover/StructureSheafCohomologyRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

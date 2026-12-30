@@ -16,17 +16,50 @@ One exit from this directory is [Fields](Fields.lean), imported by [EtaleCohomol
 
 [CohomologicalDimension/Fields](Fields.lean) → [Kummer/AffineKummerCovers](../Kummer/AffineKummerCovers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fields.lean](Fields.lean#L1214) at line 1214
+## Statement of `exists_eq_mul_of_coefToZMod_eq_zero`
 
-~~~lean
-theorem subsingleton_cohomology_field_of_trdeg_le_one {κ : Type} [Field κ] [IsAlgClosed κ] (hl : (l : κ) ≠ 0) (K : Type) [Field K] [Algebra κ K]
-~~~
+In this directory, [CohomologicalDimension.Fields](Fields.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectedUnion.lean](DirectedUnion.lean#L348) at line 348
+- $\lbrace a : \Lambda \rbrace$
 
-~~~lean
-theorem subsingleton_HH_two_cst_zmod (K : Type) [Field K]
-~~~
+- $( h : \mathsf{coefToZMod} \thinspace \Lambda \thinspace a = 0 )$
+
+The conclusion is
+
+$$
+\exists t , a = ( l : \Lambda ) \cdot t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_of_coefToZMod_eq_zero
+    {a : Λ}
+    (h : coefToZMod Λ a = 0) :
+    ∃ t, a = (l : Λ) * t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectedUnion"]
+    m1["Fields"]
+    m2["HilbertNinety"]
+    m3["SheafGluing"]
+    m4["AffineKummerCovers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologicalDimension.DirectedUnion](DirectedUnion.lean) · [CohomologicalDimension.Fields](Fields.lean) · [CohomologicalDimension.HilbertNinety](HilbertNinety.lean) · [CohomologicalDimension.SheafGluing](SheafGluing.lean) · [Kummer.AffineKummerCovers](../Kummer/AffineKummerCovers.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BettiComparison | 1 | [CohomologicalDimension/DirectedUnion](DirectedUnion.lean) → [BettiComparison/FinitePushforwardStalks](../BettiComparison/FinitePushforwardStalks.lean) |
 | BlowupTowers | 1 | [CohomologicalDimension/DirectedUnion](DirectedUnion.lean) → [BlowupTowers/HenselianAcyclicity](../BlowupTowers/HenselianAcyclicity.lean) |
 | HeckeOperatorsOnStrata | 1 | [CohomologicalDimension/DirectedUnion](DirectedUnion.lean) → [HeckeOperatorsOnStrata/Localisation](../HeckeOperatorsOnStrata/Localisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

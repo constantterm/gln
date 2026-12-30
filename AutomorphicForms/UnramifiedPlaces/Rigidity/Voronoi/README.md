@@ -16,17 +16,48 @@ One exit from this directory is [Continuation](Continuation.lean), imported by [
 
 [Voronoi/Continuation](Continuation.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuation.lean](Continuation.lean#L17) at line 17
+## Statement of `slice_self`
 
-~~~lean
-theorem s_continued (hloc : St_local) (hhil : HilbertPeterssonConvolutionStatement) (hsob : SobolevTypeConvolutionSupBound) (hcl : St_class) (hkv : GodementJacquetKernelStatement) (hker : St_ker) (heu :…
-~~~
+In this directory, [Voronoi.MellinBound](MellinBound.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussSums.lean](GaussSums.lean#L363) at line 363
+- $( f : \mathsf{Fn} \thinspace n )$
 
-~~~lean
-theorem s_low (Lo : St_local) (Cl : St_class) : St_low := by
-~~~
+- $( g : G \thinspace \mathbb{Q} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{slice} \thinspace ( \mathsf{lnd} \thinspace g ) \thinspace f \thinspace g = f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma slice_self
+    (f : Fn n)
+    (g : G ℚ n) :
+    slice (lnd g) f g = f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinInversion"]
+    m1["MellinBound"]
+    m2["CuspFormClasses"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Voronoi.MellinInversion](MellinInversion.lean) · [Voronoi.MellinBound](MellinBound.lean) · [Spectrum.CuspFormClasses](../Spectrum/CuspFormClasses.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Voronoi/Continuation](Continuation.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

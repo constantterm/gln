@@ -16,17 +16,43 @@ One exit from this directory is [DualLatticeShortVectorBound](DualLatticeShortVe
 
 [MajorArcs/DualLatticeShortVectorBound](DualLatticeShortVectorBound.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualLatticeShortVectorBound.lean](DualLatticeShortVectorBound.lean#L18) at line 18
+## Statement of `ramp_nonneg_and_le_one`
 
-~~~lean
-theorem s_major (Hl : St_local) (H : HilbertPeterssonConvolutionStatement) (Hp : PoincareSeriesProperty) : St_major := by
-~~~
+In this directory, [MajorArcs.GeometricSideLemmas](GeometricSideLemmas.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSide.lean](GeometricSide.lean#L106) at line 106
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem s_geometric (H : HilbertPeterssonConvolutionStatement) (Kr : St_ker) : St_geometric := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{ramp} \thinspace x \land \mathsf{ramp} \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ramp_nonneg_and_le_one
+    (x : ℝ) :
+    0 ≤ ramp x ∧ ramp x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSideLemmas"]
+    m1["SingularSeries"]
+    m2["WhittakerUnfolding"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MajorArcs.GeometricSideLemmas](GeometricSideLemmas.lean) · [MajorArcs.SingularSeries](SingularSeries.lean) · [MajorArcs.WhittakerUnfolding](WhittakerUnfolding.lean)
 
 ## Files here
 
@@ -60,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [MajorArcs/DualLatticeShortVectorBound](DualLatticeShortVectorBound.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

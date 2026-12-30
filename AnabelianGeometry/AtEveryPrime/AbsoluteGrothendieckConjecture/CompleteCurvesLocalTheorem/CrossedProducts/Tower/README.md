@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProducts/
 
 [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `to_anti_atEveryPrime`
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₅_atEveryPrime (hI : InAtEveryPrime p) : TowerFieldIsUnionOfCurveFieldsAtEveryPrime p :=
-~~~
+In this directory, [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean#L183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionIndex.lean](DecompositionIndex.lean#L391) at line 391
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tw_index_atEveryPrime (hYY : LimitPointPropertiesAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hCnt : OrbitCountBoundAtEveryPrime p) (hG : G0AtEveryPrime X) {Φ : FamAtEveryPrime A}
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti_atEveryPrime
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DetectingSubgroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.Tower.FiniteSpanOfInvariants"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.Tower.FiniteSpanOfInvariants"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean) · [Tower.FiniteSpanOfInvariants](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/Tower/FiniteSpanOfInvariants.lean) · [Tower.Existence](Existence.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 1 | [Tower/NormalisedPoint](NormalisedPoint.lean) → [LimitForm/ApproximantHyperplanes](../LimitForm/ApproximantHyperplanes.lean) |
 | Persistence | 1 | [Tower/DecompositionIndex](DecompositionIndex.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
 | TowerClasses | 1 | [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

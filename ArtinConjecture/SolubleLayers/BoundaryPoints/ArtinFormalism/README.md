@@ -16,17 +16,45 @@ One exit from this directory is [Layer](Layer.lean), imported by [BoundaryPoints
 
 [ArtinFormalism/Layer](Layer.lean) → [LocalPairing/MomentBoundaryValues](../LocalPairing/MomentBoundaryValues.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Layer.lean](Layer.lean#L235) at line 235
+## Statement of `exists_vals`
 
-~~~lean
-theorem jet_aux (I : Imports Z) (A : Y.Jet) (τ) (𝒯 : Torus Y L) (ξ) {η} (r : L.IsReal η) :
-~~~
+In this directory, [ArtinFormalism.NormRelations](NormRelations.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormRelations.lean](NormRelations.lean#L203) at line 203
+- $( a \thinspace s )$
 
-~~~lean
-theorem core {ι : Type} [DecidableEq ι] {E : Finset ι} {o : ι} (ho : o ∈ E) {θ : ι → Sys K A} {R : ι → Set (Place p)}
-~~~
+The conclusion is
+
+$$
+\exists l \in \mathsf{Tame} \thinspace K \thinspace ( \mathsf{lev} \thinspace K \thinspace T \thinspace ( F \cup B ) ) , \mathsf{Vals} \thinspace l \thinspace F \thinspace B \thinspace a \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_vals
+    (a s) :
+    ∃ l ∈ Tame K (lev K T (F ∪ B)), Vals l F B a s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitLineStep"]
+    m1["NormRelations"]
+    m2["Layer"]
+    m3["MomentBoundaryValues"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BoundaryPoints.SplitLineStep](../SplitLineStep.lean) · [ArtinFormalism.NormRelations](NormRelations.lean) · [ArtinFormalism.Layer](Layer.lean) · [LocalPairing.MomentBoundaryValues](../LocalPairing/MomentBoundaryValues.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalPairing | 1 | [ArtinFormalism/Layer](Layer.lean) → [LocalPairing/MomentBoundaryValues](../LocalPairing/MomentBoundaryValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

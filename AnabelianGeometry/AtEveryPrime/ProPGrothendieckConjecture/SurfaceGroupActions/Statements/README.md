@@ -16,17 +16,49 @@ One exit from this directory is [SurfaceGroup](SurfaceGroup.lean), imported by [
 
 [Statements/SurfaceGroup](SurfaceGroup.lean) → [OuterAutomorphisms/Main](../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SurfaceGroup.lean](SurfaceGroup.lean#L13) at line 13
+## Statement of `exists_openSubgroup_kappa_mem_atEveryPrime`
 
-~~~lean
-structure ClosedProPSurfaceGroupAtEveryPrime (p : ℕ) [Fact p.Prime] where
-~~~
+In a related module on the import path, [WeightCriterion.SurfaceGroupComparison](../WeightCriterion/SurfaceGroupComparison.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrattiniTrivialAction.lean](FrattiniTrivialAction.lean#L12) at line 12
+- $( O : \mathsf{OpenSubgroup} \thinspace Y . Q )$
 
-~~~lean
-structure FrAtEveryPrime (p : ℕ) [Fact p.Prime] where
-~~~
+The conclusion is
+
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace Z . E , \forall e \in U , \forall u \in O , Z . \kappa \thinspace e \thinspace u \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openSubgroup_kappa_mem_atEveryPrime
+    (O : OpenSubgroup Y.Q) :
+    ∃ U : OpenSubgroup Z.E, ∀ e ∈ U, ∀ u ∈ O, Z.κ e u ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.Statements.SurfaceGroup"]
+    m1["SurfaceGroupComparison"]
+    m2["TraceOneStatements"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.Statements.SurfaceGroup"]
+    m4["Levels"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.SurfaceGroup](SurfaceGroup.lean) · [WeightCriterion.SurfaceGroupComparison](../WeightCriterion/SurfaceGroupComparison.lean) · [SurfaceGroupActions.TraceOneStatements](../TraceOneStatements.lean) · [Statements.SurfaceGroup](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/Statements/SurfaceGroup.lean) · [Statements.Levels](Levels.lean) · [OuterAutomorphisms.Main](../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveTowers | 3 | [Statements/Levels](Levels.lean) → [CurveTowers/EqualGenusRamification](../CurveTowers/EqualGenusRamification.lean) |
 | InfiniteGeometricImage | 3 | [Statements/SurfaceGroup](SurfaceGroup.lean) → [OuterAutomorphisms/Main](../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) |
 | IrreducibleLayers | 3 | [Statements/FrattiniTrivialAction](FrattiniTrivialAction.lean) → [Layers/Frame](../../IrreducibleLayers/SurfaceGroupCase/Layers/Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspOrthogonality/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L727) at line 727
+## Statement of `cuspCosetPoint_surj`
 
-~~~lean
-theorem cusp_lifts_orthogonal : CuspLiftsOrthogonal p := by
-~~~
+In this directory, [CuspOrthogonality.Main](Main.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeisenbergAndSemidirect.lean](HeisenbergAndSemidirect.lean#L100) at line 100
+- $( N : \mathsf{Subgroup} \thinspace D )$
 
-~~~lean
-theorem functionSemidirect_pgroup (k : ℕ) (Q Om : Type) [Group Q] [MulAction Q Om] [Finite Q] [Finite Om]
-~~~
+- $[ N . \mathsf{Normal} ]$
+
+- $( z : D )$
+
+- $( o : \mathsf{CuspCosetSpace} \thinspace N \thinspace z )$
+
+The conclusion is
+
+$$
+\exists g , o = \mathsf{cuspCosetPoint} \thinspace N \thinspace z \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspCosetPoint_surj
+    (N : Subgroup D)
+    [N.Normal]
+    (z : D)
+    (o : CuspCosetSpace N z) :
+    ∃ g, o = cuspCosetPoint N z g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeisenbergAndSemidirect"]
+    m1["CuspOrthogonality.Main"]
+    m2["PerfectForm"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["CuspidalElements.Main"]
+    m5["MirrorDouble"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspOrthogonality.HeisenbergAndSemidirect](HeisenbergAndSemidirect.lean) · [CuspOrthogonality.Main](Main.lean) · [ProjectionFormula.PerfectForm](../../ClosedSurfaceWeights/OrthogonalProcyclicFiniteness/ProjectionFormula/PerfectForm.lean) · [PuncturedSurfaceWeights.Main](../Main.lean) · [CuspidalElements.Main](../../GenusZeroAndOpenSubgroups/CuspidalElements/Main.lean) · [CuspidalElements.MirrorDouble](../../GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [CuspOrthogonality/Main](Main.lean) → [CuspidalDouble/ConjugateUniversalProperty](../../DeterminantFactorization/CuspidalDouble/ConjugateUniversalProperty.lean) |
 | Main.lean | 1 | [CuspOrthogonality/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
 | ProPTrees | 1 | [CuspOrthogonality/Main](Main.lean) → [CuspOrthogonality/CuspLifts](../../ProPTrees/CuspOrthogonality/CuspLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

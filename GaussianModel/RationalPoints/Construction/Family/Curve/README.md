@@ -16,17 +16,47 @@ One exit from this directory is [IntegerVectorSections](IntegerVectorSections.le
 
 [Curve/IntegerVectorSections](IntegerVectorSections.lean) → [Chain/Defs](../../Transport/Chain/Defs.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegerVectorSections.lean](IntegerVectorSections.lean#L176) at line 176
+## Statement of `height_const`
 
-~~~lean
-theorem tendsto_height : Tendsto (fun a : ℕ => .ofReal (a * rk Y - count t Y a)) atTop (𝓝 (height t Y)) := by
-~~~
+In this directory, [Curve.DegreeRules](DegreeRules.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L187) at line 187
+- $( N : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem exists_uniform (lt : h < defect F D) : ∃ (G₀ : Finset (M k)) (ℓ : ℕ), ↑G₀ ⊆ G ∧ ∀ {β : Type} [Finite β] {w : β → M k → k} {a S}, IsBasis w a →
-~~~
+The conclusion is
+
+$$
+\mathsf{height} \thinspace t \thinspace ( \mathsf{const} \thinspace ( J \to M \thinspace k ) \thinspace N ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_const
+    (N : L.Sub ι) :
+    height t (const (J → M k) N) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerVectorSections"]
+    m1["DegreeRules"]
+    m2["Defs"]
+    m3["Quadratic"]
+    m4["RankScaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.IntegerVectorSections](IntegerVectorSections.lean) · [Curve.DegreeRules](DegreeRules.lean) · [Peeling.Defs](../../Peeling/Defs.lean) · [Curve.Quadratic](Quadratic.lean) · [Curve.RankScaling](RankScaling.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Quotient | 1 | [Curve/Sections](Sections.lean) → [Quotient/Multiplication](../Quotient/Multiplication.lean) |
 | RegularSheaves | 1 | [Curve/Bundles](Bundles.lean) → [Family/MixedSections](../../RegularSheaves/Family/MixedSections.lean) |
 | Transport | 1 | [Curve/IntegerVectorSections](IntegerVectorSections.lean) → [Chain/Defs](../../Transport/Chain/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

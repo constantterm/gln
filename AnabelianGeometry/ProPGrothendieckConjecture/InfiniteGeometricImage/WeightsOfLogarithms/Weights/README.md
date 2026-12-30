@@ -16,17 +16,51 @@ One exit from this directory is [LogarithmConvergence](LogarithmConvergence.lean
 
 [Weights/LogarithmConvergence](LogarithmConvergence.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogarithmConvergence.lean](LogarithmConvergence.lean#L121) at line 121
+## Statement of `isNilpotent_baseChangeMatrixRep_sub_one_iff`
 
-~~~lean
-theorem wp_of (sg : InertiaGeneralElement) (gm : LogsModBracketsAndInner) (vu : InertiaLongWordsVanish) : InertiaNormalizedSubgroup := by
-~~~
+In this directory, [Weights.LogarithmConvergence](LogarithmConvergence.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorMatrixPairs.lean](OperatorMatrixPairs.lean#L76) at line 76
+- $\lbrace e \rbrace$
 
-~~~lean
-theorem inertiaLogWeight_of_unipotentSubgroupWeights (sg : InertiaGeneralElement) (gm : LogsModBracketsAndInner) (vu : InertiaLongWordsVanish) (sn : OuterModuleInertiaStatement) (fl : InertiaFlagsKept) …
-~~~
+Here $\mathbf{N1}$ denotes `baseChangeMatrixRep`.
+
+The conclusion is
+
+$$
+\mathsf{IsNilpotent} \thinspace ( \mathbf{N1} \thinspace \rho \thinspace e - 1 ) \leftrightarrow \mathsf{IsNilpotent} \thinspace ( \rho \thinspace e - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isNilpotent_baseChangeMatrixRep_sub_one_iff
+    {e} :
+    IsNilpotent (baseChangeMatrixRep ρ e - 1) ↔ IsNilpotent (ρ e - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentOnPolynomials"]
+    m1["LogarithmConvergence"]
+    m2["TraceFormKernel"]
+    m3["Main"]
+    m4["Defs"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.UnipotentOnPolynomials](UnipotentOnPolynomials.lean) · [Weights.LogarithmConvergence](LogarithmConvergence.lean) · [LinearAlgebra.TraceFormKernel](../../../VirtuallySolubleAction/LinearAlgebra/TraceFormKernel.lean) · [InfiniteGeometricImage.Main](../../Main.lean) · [Layers.Defs](../../AffineAction/Unipotent/Layers/Defs.lean) · [Unipotence.Lemmas](../../AffineAction/Unipotent/Unipotence/Lemmas.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 5 | [Weights/FunctionMatrices](FunctionMatrices.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
 | CommonKernel | 2 | [Weights/Part01](Part01.lean) → [CommonKernel/Main](../CommonKernel/Main.lean) |
 | GenericPoint | 2 | [Weights/FormsOnLogarithms](FormsOnLogarithms.lean) → [GenericPoint/RootOfUnityMultipliers](../GenericPoint/RootOfUnityMultipliers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

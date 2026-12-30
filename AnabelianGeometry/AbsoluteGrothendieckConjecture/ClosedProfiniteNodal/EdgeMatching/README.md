@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EdgeMatching/Main](Main.lean) → [ClosedProfiniteNodal/NodalTheorem](../NodalTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `rel_nl_eq_one_of_commGroup`
 
-~~~lean
-theorem matching_systems_holds (p : ℕ) [Fact p.Prime] : Mat_Cut p := matching_systems_of_match p VertexGroupPresentation₂.procyclicGeneratorExponent_holds (treeMatching_of_lifting_of_rootedTree p Vertex…
-~~~
+In this directory, [EdgeMatching.Characters](Characters.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingSystems.lean](MatchingSystems.lean#L13) at line 13
+- $\lbrace P : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem matching_systems_of_match (hE : Exp_Cut) (hM : Match_Cut p) : Mat_Cut p := by
-~~~
+- $[ \mathsf{CommGroup} \thinspace P ]$
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace g \to P )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace a \thinspace b \thinspace ( \mathsf{nl} \thinspace P ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_nl_eq_one_of_commGroup
+    {P : Type}
+    [CommGroup P]
+    {g : ℕ}
+    (a b : Fin g → P) :
+    rel a b (nl P) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalIntermediate<br/>Statements"]
+    m1["Characters"]
+    m2["Count"]
+    m3["TreeMatching.<br/>TreeRelations"]
+    m4["EdgeMatching.<br/>TreeRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.NodalIntermediateStatements](../NodalIntermediateStatements.lean) · [EdgeMatching.Characters](Characters.lean) · [HomomorphismCount.Count](../../NodalTheorem/HomomorphismCount/Count.lean) · [TreeMatching.TreeRelations](../../NodalTheorem/TreeMatching/TreeRelations.lean) · [EdgeMatching.TreeRelations](TreeRelations.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalTheorem.lean | 1 | [EdgeMatching/Main](Main.lean) → [ClosedProfiniteNodal/NodalTheorem](../NodalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

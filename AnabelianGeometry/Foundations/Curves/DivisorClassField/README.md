@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [DivisorClassField/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `trdeg_le_of_alg`
 
-~~~lean
-theorem divisorClassField_of (hRa : PlaceDivisorFifthStatement) (hRb : Rb) (hAc : PlaceDivisorThirdStatement) (hGn : PlaceDivisorTowerClause) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStat…
-~~~
+In this directory, [DivisorClassField.TranscendenceBound](TranscendenceBound.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeventhCondition.lean](SeventhCondition.lean#L37) at line 37
+- $( \mathsf{F1} \thinspace M : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem divisorClassFieldSeventhClause_of (hRa : PlaceDivisorFifthStatement) (hRb : Rb) : DivisorClassFieldSeventhClause := by
-~~~
+- $( \mathsf{hM} : \forall a \in M , \mathsf{IsAlgebraic} \thinspace \mathsf{F1} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace M \le \mathsf{Algebra} . \mathsf{trdeg} \thinspace K \thinspace \mathsf{F1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_le_of_alg
+    (F1 M : IntermediateField K Ω)
+    (hM : ∀ a ∈ M, IsAlgebraic F1 a) :
+    Algebra.trdeg K M ≤ Algebra.trdeg K F1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranscendenceBound"]
+    m1["FifthCondition"]
+    m2["TranscendenceDegree"]
+    m3["Finite<br/>TranscendenceDegree"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[DivisorClassField.TranscendenceBound](TranscendenceBound.lean) · [DivisorClassField.FifthCondition](FifthCondition.lean) · [Annihilator.TranscendenceDegree](../../AbelianVarieties/Annihilator/TranscendenceDegree.lean) · [Embeddings.FiniteTranscendenceDegree](../../FieldTheory/Embeddings/FiniteTranscendenceDegree.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormChainPoints | 2 | [DivisorClassField/PrincipalInvariance](PrincipalInvariance.lean) → [FormChainPoints/UniqueEffectiveDivisor](../FormChainPoints/UniqueEffectiveDivisor.lean) |
 | RationalDivisors | 2 | [DivisorClassField/PrincipalInvariance](PrincipalInvariance.lean) → [RationalDivisors/SubgroupMain](../RationalDivisors/SubgroupMain.lean) |
 | FieldTheory | 1 | [DivisorClassField/TranscendenceBound](TranscendenceBound.lean) → [Embeddings/FiniteTranscendenceDegree](../../FieldTheory/Embeddings/FiniteTranscendenceDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

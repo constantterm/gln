@@ -16,17 +16,52 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [EveryF
 
 [Embedding/Reduction](Reduction.lean) → [MainConjecture/Removal](../Removal.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L147) at line 147
+## Statement of `homs_unr`
 
-~~~lean
-theorem dies_maximalIdeal_pow_pow_prime_pow (pm : (p : R) ∈ maximalIdeal R) {g} (hg : g ∈ F.G) (e : ℕ) : P.IsOneMod (maximalIdeal R ^ e) (g ^ p ^ e) := by
-~~~
+In this directory, [Embedding.GrunwaldWang](GrunwaldWang.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lift.lean](Lift.lean#L103) at line 103
+- $( h : \chi \in S . \mathsf{homs} \thinspace ( \mathsf{ZMod} \thinspace N ) )$
 
-~~~lean
-theorem exists_omega {ψ β} (hψ : ψ ∈ S.homs (ZMod p)) (hβ : β ∈ S.homs (ZMod p)) {F' : Fld E} (le : F' ≤ F) (ker : ∀ g : F.G, ↑g ∈ F'.G ↔ ψ g = 0) :
-~~~
+- $\lbrace g \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{inertiaOff} \thinspace F . G \thinspace S . \mathsf{set} \to \chi \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homs_unr
+    (h : χ ∈ S.homs (ZMod N))
+    {g} :
+    g ∈ inertiaOff F.G S.set → χ g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureSystemDefs"]
+    m1["GrunwaldWang"]
+    m2["AuxiliaryPrimes"]
+    m3["LocalPairing"]
+    m4["Reduction"]
+    m5["Lift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainConjecture.MeasureSystemDefs](../MeasureSystemDefs.lean) · [Embedding.GrunwaldWang](GrunwaldWang.lean) · [SelmerGroups.AuxiliaryPrimes](../../../../SolubleLayers/SelmerGroups/AuxiliaryPrimes.lean) · [Units.LocalPairing](../../../BaseChange/Units/LocalPairing.lean) · [Embedding.Reduction](Reduction.lean) · [Embedding.Lift](Lift.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Embedding.lean | 1 | [Embedding/Lift](Lift.lean) → [MainConjecture/Embedding](../Embedding.lean) |
 | Removal.lean | 1 | [Embedding/Reduction](Reduction.lean) → [MainConjecture/Removal](../Removal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

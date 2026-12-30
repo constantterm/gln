@@ -16,17 +16,47 @@ One exit from this directory is [FiniteDimension](FiniteDimension.lean), importe
 
 [ClassField/FiniteDimension](FiniteDimension.lean) → [CoverTower/ClassField](../../MainTheorem/Model/CoverTower/ClassField.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteDimension.lean](FiniteDimension.lean#L78) at line 78
+## Statement of `mem_normOne`
 
-~~~lean
-theorem finiteDim_sup (M : Integers.Cover (Grand.thetaCode L) Z) (N : Integers.Cover (Grand.thetaCode L) Y) (lie : Y.Lie)
-~~~
+In this directory, [ClassField.IdeleClassAction](IdeleClassAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassField.lean](ClassField.lean#L130) at line 130
+$$
+\lbrace c : \mathsf{IdeleClass}_{2} \thinspace n \rbrace
+$$
 
-~~~lean
-theorem commute_overLeg {a b} (x : a ∈ G.overLeg (base n)) (y : b ∈ G.overLeg (base n)) : Commute a b := by
-~~~
+The conclusion is
+
+$$
+c \in \mathsf{normOne} \thinspace n \leftrightarrow \mathsf{Ideles} . \mathsf{pos} \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_normOne
+    {c : IdeleClass₂ n} :
+    c ∈ normOne n ↔ Ideles.pos c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["IdeleClassAction"]
+    m2["GenericCount"]
+    m3["LucasCongruence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Points.Main](../../FibrePowers/Points/Main.lean) · [ClassField.IdeleClassAction](IdeleClassAction.lean) · [JointVariety.GenericCount](../../FibrePowers/JointVariety/GenericCount.lean) · [ClassField.LucasCongruence](LucasCongruence.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 5 | [ClassField/FiniteDimension](FiniteDimension.lean) → [CoverTower/ClassField](../../MainTheorem/Model/CoverTower/ClassField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

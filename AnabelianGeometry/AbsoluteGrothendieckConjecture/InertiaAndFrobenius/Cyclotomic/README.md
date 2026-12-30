@@ -16,17 +16,48 @@ One exit from this directory is [FrobeniusPowers](FrobeniusPowers.lean), importe
 
 [Cyclotomic/FrobeniusPowers](FrobeniusPowers.lean) → [Lemmas/Part02](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part02.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L48) at line 48
+## Statement of `conjugateToFrobeniusPower_holds`
 
-~~~lean
-theorem conjugateToFrobeniusPower_holds : ConjugateToFrobeniusPower := by
-~~~
+In this directory, [Cyclotomic.FrobeniusPowers](FrobeniusPowers.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [InertiaAtPrime.lean](InertiaAtPrime.lean#L60) at line 60
+Here $\mathbf{N1}$ denotes `ConjugateToFrobeniusPower`.
 
-~~~lean
-theorem exists_inertia_elem_rootsOfUnity_eq_pow (A : Type) [Field A] [CharZero A] [IsAlgClosure ℚ A] (M a p e : ℕ) [Fact p.Prime] (hM : M ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugateToFrobeniusPower_holds :
+    ConjugateToFrobeniusPower
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaAtPrime"]
+    m1["Cyclotomic.<br/>FrobeniusPowers"]
+    m2["MemLp"]
+    m3["MarkedExtensions.<br/>FrobeniusPowers"]
+    m4["Part02"]
+    m5["FromHermiteFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cyclotomic.InertiaAtPrime](InertiaAtPrime.lean) · [Cyclotomic.FrobeniusPowers](FrobeniusPowers.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [MarkedExtensions.FrobeniusPowers](../../GenusZeroGluing/MarkedExtensions/FrobeniusPowers.lean) · [Lemmas.Part02](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part02.lean) · [LimitSections.FromHermiteFrobenius](../../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Foundations | 1 | [Cyclotomic/FrobeniusPowers](FrobeniusPowers.lean) → [LimitSections/FromHermiteFrobenius](../../../Foundations/FinitenessOfRationalPoints/LimitSections/FromHermiteFrobenius.lean) |
 | ProPGrothendieckConjecture | 1 | [Cyclotomic/FrobeniusPowers](FrobeniusPowers.lean) → [Lemmas/Part02](../../../ProPGrothendieckConjecture/Reductions/Part05/Lemmas/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

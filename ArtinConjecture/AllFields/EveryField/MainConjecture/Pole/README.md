@@ -16,17 +16,45 @@ One exit from this directory is [GeneratorsLemmas](GeneratorsLemmas.lean), impor
 
 [Pole/GeneratorsLemmas](GeneratorsLemmas.lean) → [XiRegularPoints/DualRowsTransfer](../../../../AllFieldsProofs/EveryField/XiRegularPoints/DualRowsTransfer.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneratorsLemmas.lean](GeneratorsLemmas.lean#L131) at line 131
+## Statement of `non_iff`
 
-~~~lean
-theorem eq_of_quot {R : Type} [NormedCommRing R] [IsUltrametricDist R] [Algebra Λ R] (h : IsPoint (algebraMap Λ R)) {z}
-~~~
+In this directory, [Pole.Character](Character.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rows.lean](Rows.lean#L220) at line 220
+- $\lbrace a : A \rbrace$
 
-~~~lean
-theorem compl (k' : IsPos (!t) (φ.comp j) f (r.map φ) c') : IsCond f (r.map φ) (Sum.elim c c') := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{nonunits} \thinspace A \leftrightarrow \mathsf{residue} \thinspace A \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem non_iff
+    {a : A} :
+    a ∈ nonunits A ↔ residue A a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositionDefs"]
+    m1["Character"]
+    m2["BoundaryNeighbourhoods"]
+    m3["Parameter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MainConjecture.PositionDefs](../PositionDefs.lean) · [Pole.Character](Character.lean) · [Blocks.BoundaryNeighbourhoods](../../../../SolubleLayers/LinearMethod/Blocks/BoundaryNeighbourhoods.lean) · [Pole.Parameter](Parameter.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 2 | [Pole/Pivot](Pivot.lean) → [GreenLemma/Cramer](../../Automorphy/TrivialZeros/GreenLemma/Cramer.lean) |
 | PositionFarTwists.lean | 2 | [Pole/Edge](Edge.lean) → [MainConjecture/PositionFarTwists](../PositionFarTwists.lean) |
 | Companions | 1 | [Pole/RankLemmas](RankLemmas.lean) → [Companions/RigidExponentials](../../Companions/RigidExponentials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

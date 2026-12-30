@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [WeightZeroKernel/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `fz_one`
 
-~~~lean
-theorem fz_of (co : ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules) (f1 : ProPGrothendieck.HyperbolicCurves.F1) (f3 : ProPGrothendieck.HyperbolicCurves.F3) : ProPGrothendieck.Hyperbol…
-~~~
+In this directory, [WeightZeroKernel.Transfer](Transfer.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldAction.lean](FieldAction.lean#L61) at line 61
+- $( h : \forall a \thinspace b , T \thinspace ( a \cdot b ) = T \thinspace a + T \thinspace b )$
 
-~~~lean
-theorem fz_rc {Q : Type} [Group Q] [TopologicalSpace Q] {O : Subgroup Q} {l : Q → ℂ_[p]} (z : NodalCurveWithGroup.IsCharacterCocyclePair O 1 l) {R : (Q → Matrix (Fin 2) (Fin 2) ℂ_[p]) → Prop}
-~~~
+The conclusion is
+
+$$
+T \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fz_one
+    (h : ∀ a b, T (a * b) = T a + T b) :
+    T 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientsThroughProP"]
+    m1["Transfer"]
+    m2["UnramifiedMap"]
+    m3["GermFilter"]
+    m4["FieldAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurvesBelowTowers.QuotientsThroughProP](../../CurvesBelowTowers/QuotientsThroughProP.lean) · [WeightZeroKernel.Transfer](Transfer.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [CocycleTraces.GermFilter](../../SurfaceGroupActions/PadicSimpson/CocycleTraces/GermFilter.lean) · [WeightZeroKernel.FieldAction](FieldAction.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurves | 3 | [WeightZeroKernel/FieldAction](FieldAction.lean) → [Forms/PolesAtCuspsLemmas](../AffineCurves/Forms/PolesAtCuspsLemmas.lean) |
 | HomTheorem | 1 | [WeightZeroKernel/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | ProperCurves | 1 | [WeightZeroKernel/FieldAction](FieldAction.lean) → [ProperCurves/CyclotomicTopHomology](../ProperCurves/CyclotomicTopHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

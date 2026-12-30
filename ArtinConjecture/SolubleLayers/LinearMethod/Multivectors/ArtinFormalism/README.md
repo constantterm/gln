@@ -16,17 +16,49 @@ One exit from this directory is [RatioShapiro](RatioShapiro.lean), imported by [
 
 [ArtinFormalism/RatioShapiro](RatioShapiro.lean) → [LineChoice/GenericUnit](../../../../AllFields/EveryField/Automorphy/TrivialZeros/LineChoice/GenericUnit.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RatioShapiro.lean](RatioShapiro.lean#L90) at line 90
+## Statement of `placeProj_eq_of_link`
 
-~~~lean
-theorem sum [Fintype I] [Nonempty I] [NeZero N] (full : Blk.Full loc) {T : V → Type} [∀ v, Fintype (T v)] (q : ∀ v, I → T v) (onto : ∀ v, (q v).Surjective)
-~~~
+In this directory, [ArtinFormalism.PlacesOfLimitFields](PlacesOfLimitFields.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RatioDefs.lean](RatioDefs.lean#L19) at line 19
+- $( h : \mathsf{Link} \thinspace a \thinspace v \thinspace w \thinspace s )$
 
-~~~lean
-structure HolMulti {δ : Chars G C → Blocks N A K} (Z : Set (Chars G C)) (z : ∀ χ, Multi (δ χ)) : Prop where
-~~~
+The conclusion is
+
+$$
+B . \mathsf{pr} \thinspace L \thinspace ( w . \mathsf{emb} \cdot a^{-1} ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeProj_eq_of_link
+    (h : Link a v w s) :
+    B.pr L (w.emb * a⁻¹) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlacesOfLimitFields"]
+    m2["Shapiro"]
+    m3["Multivector<br/>RatioHypotheses"]
+    m4["Transport"]
+    m5["CocycleCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinFormalism.Defs](Defs.lean) · [ArtinFormalism.PlacesOfLimitFields](PlacesOfLimitFields.lean) · [Blocks.Shapiro](../../Blocks/Shapiro.lean) · [ArtinFormalism.MultivectorRatioHypotheses](MultivectorRatioHypotheses.lean) · [Model.Transport](../../Purity/Model/Transport.lean) · [InducedComparison.CocycleCoordinates](../InitialGaloisForm/InducedComparison/CocycleCoordinates.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 2 | [ArtinFormalism/PlacesOfLimitFields](PlacesOfLimitFields.lean) → [ArtinFormalism/Jet](../../Crystalline/ArtinFormalism/Jet.lean) |
 | AllFields | 1 | [ArtinFormalism/RatioShapiro](RatioShapiro.lean) → [LineChoice/GenericUnit](../../../../AllFields/EveryField/Automorphy/TrivialZeros/LineChoice/GenericUnit.lean) |
 | Bundles | 1 | [ArtinFormalism/Defs](Defs.lean) → [Bundles/Places](../../Bundles/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

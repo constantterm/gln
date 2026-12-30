@@ -16,11 +16,48 @@ One exit from this directory is [EigenvalueInSubfield](EigenvalueInSubfield.lean
 
 [Eigenvalues/EigenvalueInSubfield](EigenvalueInSubfield.lean) → [SymmetricEigenSections/TranslationComposition](../../AbelianVarieties/SymmetricEigenSections/TranslationComposition.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueInSubfield.lean](EigenvalueInSubfield.lean#L34) at line 34
+## Statement of `tr_zero`
 
-~~~lean
-theorem eig_mem [IsAlgClosed L] (V : Submodule L (T.M → Ω)) [FiniteDimensional L V]
-~~~
+In a related module on the import path, [SymmetricEigenSections.TranslationComposition](../../AbelianVarieties/SymmetricEigenSections/TranslationComposition.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( n : \mathbb{N} )$
+
+- $( A : T . M )$
+
+The conclusion is
+
+$$
+T . \mathsf{Tr} \thinspace n \thinspace A \thinspace ( 0 : T . M \to \Omega ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (n : ℕ)
+    (A : T.M) :
+    T.Tr n A (0 : T.M → Ω) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvalueInSubfield"]
+    m1["TranslationComposition"]
+    m2["TranslationLinearMap"]
+    m3["TorsionLifts"]
+    m0 --> m1
+    m2 --> m0
+    m1 --> m3
+```
+
+[Eigenvalues.EigenvalueInSubfield](EigenvalueInSubfield.lean) · [SymmetricEigenSections.TranslationComposition](../../AbelianVarieties/SymmetricEigenSections/TranslationComposition.lean) · [SymmetricEigenSections.TranslationLinearMap](../../AbelianVarieties/SymmetricEigenSections/TranslationLinearMap.lean) · [SymmetricEigenSections.TorsionLifts](../../AbelianVarieties/SymmetricEigenSections/TorsionLifts.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [Eigenvalues/EigenvalueInSubfield](EigenvalueInSubfield.lean) → [SymmetricEigenSections/TranslationComposition](../../AbelianVarieties/SymmetricEigenSections/TranslationComposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

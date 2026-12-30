@@ -16,17 +16,42 @@ One exit from this directory is [Coverings](Coverings.lean), imported by [ProPGr
 
 [Graphs/Coverings](Coverings.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Coverings.lean](Coverings.lean#L176) at line 176
+## Statement of `exists_halfEdge_orientation`
 
-~~~lean
-theorem cov_of_flowExistence : FlowExistence → CoveringStatement₂ := by
-~~~
+In this directory, [Graphs.Flows](Flows.lean#L54) gives the following theorem. Section variables and instances remain in scope.
 
-From [CutEdge.lean](CutEdge.lean#L198) at line 198
+The conclusion is
 
-~~~lean
-theorem cpl_of_flowExistence_cov : FlowExistence → CoveringStatement₂ → AuxiliaryGraphStatement := by
-~~~
+$$
+\exists P : Y . H \to \mathsf{Prop} , \forall \eta , P \thinspace ( Y . \iota \thinspace \eta ) \leftrightarrow \neg P \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_halfEdge_orientation :
+    ∃ P : Y.H → Prop, ∀ η, P (Y.ι η) ↔ ¬ P η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction<br/>StatementsPart02"]
+    m1["Flows"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupActions.ReductionStatementsPart02](../../ReductionStatementsPart02.lean) · [Graphs.Flows](Flows.lean) · [SurfaceGroupActions.Main](../../Main.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -63,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 7 | [Graphs/Coverings](Coverings.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | GoodReduction | 1 | [Graphs/Coverings](Coverings.lean) → [GoodReduction/OneVertex](../../GoodReduction/OneVertex.lean) |
 | SmoothFibreTowers | 1 | [Graphs/Shape](Shape.lean) → [SmoothFibreTowers/Main](../../SmoothFibreTowers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

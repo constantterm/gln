@@ -16,17 +16,46 @@ One exit from this directory is [GammaSpaceHomotopyCategory/LeftFractions](Gamma
 
 [GammaSpaceHomotopyCategory/LeftFractions](GammaSpaceHomotopyCategory/LeftFractions.lean) → [HomotopyCategory/Fractions](../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GammaSpaceHomotopyCategory/LeftFractions.lean](GammaSpaceHomotopyCategory/LeftFractions.lean#L64) at line 64
+## Statement of `exists_good`
 
-~~~lean
-theorem exists_monic_roof
-~~~
+In this subtree, [BrownLocalization.EqualityInLocalization](BrownLocalization/EqualityInLocalization.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BrownLocalization/GammaSpacePushout.lean](BrownLocalization/GammaSpacePushout.lean#L10) at line 10
+- $( H : \mathsf{Hyp} \thinspace W )$
 
-~~~lean
-lemma weakEquiv_of_isPushout (p : ℕ) (I : Type) [SmallCategory I] {A B X E : I ⥤ ArtinAllFields.GammaSpaceModel.GSp}
-~~~
+- $( X : C )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{CylinderObject} \thinspace W \thinspace X , \mathsf{Mono} \thinspace ( \mathsf{coprod} . \mathsf{desc} \thinspace c . i \thinspace c . j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_good
+    (H : Hyp W)
+    (X : C) :
+    ∃ c : CylinderObject W X, Mono (coprod.desc c.i c.j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualityInLocalization"]
+    m1["GammaSpacePushout"]
+    m2["Fractions"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BrownLocalization.EqualityInLocalization](BrownLocalization/EqualityInLocalization.lean) · [BrownLocalization.GammaSpacePushout](BrownLocalization/GammaSpacePushout.lean) · [HomotopyCategory.Fractions](../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean)
 
 ## Subdirectories
 
@@ -52,5 +81,3 @@ lemma weakEquiv_of_isPushout (p : ℕ) (I : Type) [SmallCategory I] {A B X E : I
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 7 | [BrownLocalization/GammaSpacePushout](BrownLocalization/GammaSpacePushout.lean) → [HomotopyCategory/Fractions](../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

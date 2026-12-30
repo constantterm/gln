@@ -16,17 +16,48 @@ One exit from this directory is [FromTorsionData](FromTorsionData.lean), importe
 
 [LevelData/FromTorsionData](FromTorsionData.lean) → [TorsionCongruence/ShortFixedVectors](../TorsionCongruence/ShortFixedVectors.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromTorsionData.lean](FromTorsionData.lean#L23) at line 23
+## Statement of `formPower_intCast`
 
-~~~lean
-theorem levelDataOfTorsionData_holds : LevelDataOfTorsionData := by
-~~~
+In this directory, [LevelData.TensorPowers](TensorPowers.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteModelExists.lean](FiniteModelExists.lean#L30) at line 30
+- $( \psi : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem oneLevelDataStatement_of_partitionSystem (hP : PartitionSystemStatement) (_hS : BoundedCellShift) (hU : ShiftedSumNormUpperBound) (hE : FinalConeStatement) : OneLevelDataStatement := by
-~~~
+- $( w )$
+
+The conclusion is
+
+$$
+( ( \mathsf{pw} \thinspace k \thinspace \psi \thinspace w : \mathbb{Z} ) : S ) = \mathsf{pw} \thinspace k \thinspace ( \psi . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to S ) ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formPower_intCast
+    (ψ : Matrix (Fin n) (Fin n) ℤ)
+    (w) :
+    ((pw k ψ w : ℤ) : S) = pw k (ψ.map (Int.cast : ℤ → S)) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierTruncation"]
+    m1["TensorPowers"]
+    m2["GaloisAction"]
+    m3["FromTorsionData"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelData.FourierTruncation](FourierTruncation.lean) · [LevelData.TensorPowers](TensorPowers.lean) · [LevelData.GaloisAction](GaloisAction.lean) · [LevelData.FromTorsionData](FromTorsionData.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineAction | 1 | [LevelData/GroupAlgebraFourier](GroupAlgebraFourier.lean) → [AffineAction/SizeBounds](../AffineAction/SizeBounds.lean) |
 | Parts | 1 | [LevelData/CellAction](CellAction.lean) → [Parts/Stage](../Parts/Stage.lean) |
 | PeriodBound | 1 | [LevelData/GaloisAction](GaloisAction.lean) → [PeriodBound/OrbitsAndPlaces](../PeriodBound/OrbitsAndPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

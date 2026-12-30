@@ -16,17 +16,49 @@ One exit from this directory is [BruhatDecomposition](BruhatDecomposition.lean),
 
 [BorelEisenstein/BruhatDecomposition](BruhatDecomposition.lean) → [ArchimedeanWhittaker/WhittakerFamilies](../../RealGroups/ArchimedeanWhittaker/WhittakerFamilies.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BruhatDecomposition.lean](BruhatDecomposition.lean#L1845) at line 1845
+## Statement of `cl_eq`
 
-~~~lean
-theorem UnitaryWhittaker.borelEisenstein_holds : ArchimedeanWhittakerTheory.BorelEisensteinAbsoluteConvergence := UnitaryWhittaker.B.e3 UnitaryWhittaker.B.e1 UnitaryWhittaker.B.e2
-~~~
+In this directory, [BorelEisenstein.BruhatDecomposition](BruhatDecomposition.lean#L958) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalSections.lean](LocalSections.lean#L264) at line 264
+- $\lbrace \gamma \thinspace \gamma^{\prime} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace K \rbrace$
 
-~~~lean
-theorem e2 : E2 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace \gamma = \mathsf{cl} \thinspace \gamma^{\prime} \leftrightarrow \gamma^{\prime} \cdot \gamma^{-1} \in \mathsf{BK} \thinspace K \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_eq
+    {γ γ' : GL (Fin m) K} :
+    cl γ = cl γ' ↔ γ' * γ⁻¹ ∈ BK K m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicHaarMeasure"]
+    m1["BruhatDecomposition"]
+    m2["LocalSections"]
+    m3["Statements"]
+    m4["WhittakerFamilies"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BorelEisenstein.AdelicHaarMeasure](AdelicHaarMeasure.lean) · [BorelEisenstein.BruhatDecomposition](BruhatDecomposition.lean) · [BorelEisenstein.LocalSections](LocalSections.lean) · [BorelEisenstein.Statements](Statements.lean) · [ArchimedeanWhittaker.WhittakerFamilies](../../RealGroups/ArchimedeanWhittaker/WhittakerFamilies.lean) · [EisensteinSeries.Defs](../../../Statements/AutomorphicForms/EisensteinSeries/Defs.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [BorelEisenstein/BruhatDecomposition](BruhatDecomposition.lean) → [ShuffleCount/OrbitCover](../../../../ArtinConjecture/GaloisFields/PadicGroups/ShuffleCount/OrbitCover.lean) |
 | RealGroups | 1 | [BorelEisenstein/BruhatDecomposition](BruhatDecomposition.lean) → [ArchimedeanWhittaker/WhittakerFamilies](../../RealGroups/ArchimedeanWhittaker/WhittakerFamilies.lean) |
 | Statements | 1 | [BorelEisenstein/BruhatDecomposition](BruhatDecomposition.lean) → [EisensteinSeries/Defs](../../../Statements/AutomorphicForms/EisensteinSeries/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

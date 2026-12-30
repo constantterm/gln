@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [DiscClasses/Statement](Statement.lean) → [ClosedGroupsModuloCusps/SplittingStatements](../ClosedGroupsModuloCusps/SplittingStatements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `exists_nat_neg_le_weight_succ`
 
-~~~lean
-structure Rg (β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC) (r : Fin (m + 1) → ℝ) : Prop where
-~~~
+In this subtree, [BoundedPoles.WeightFiltration](BoundedPoles/WeightFiltration.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIndicators/UnionsOfDiscs.lean](ApproximateIndicators/UnionsOfDiscs.lean#L66) at line 66
+- $( w : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem discIndicatorApproximation_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.Run_Cut p := by
-~~~
+The conclusion is
+
+$$
+\exists b : \mathbb{N} , \forall j : \mathsf{Fin} \thinspace m , - ( b : \mathbb{Z} ) \le w \thinspace j . \mathsf{succ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_neg_le_weight_succ
+    (w : Fin (m + 1) → ℤ) :
+    ∃ b : ℕ, ∀ j : Fin m, -(b : ℤ) ≤ w j.succ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiIndexWeights"]
+    m1["WeightFiltration"]
+    m2["OrderProperties"]
+    m3["LaurentCorrespondences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BoundedPoles.MultiIndexWeights](BoundedPoles/MultiIndexWeights.lean) · [BoundedPoles.WeightFiltration](BoundedPoles/WeightFiltration.lean) · [BoundedPoles.OrderProperties](BoundedPoles/OrderProperties.lean) · [BoundedPoles.LaurentCorrespondences](BoundedPoles/LaurentCorrespondences.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 11 | [ApproximateIndicators/UnionsOfDiscs](ApproximateIndicators/UnionsOfDiscs.lean) → [EigenvectorExpansion/DiscProjectors](../ClosedGroupsModuloCusps/EigenvectorExpansion/DiscProjectors.lean) |
 | ThickLeaves | 1 | [DiscClasses/Deformation](Deformation.lean) → [ThickLeaves/Main](../ThickLeaves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

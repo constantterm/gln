@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [PiecesTheorem/Te
 
 [GenericPoint/Defs](Defs.lean) → [Terms/PowerTransitivity](../../PiecesTheorem/Terms/PowerTransitivity.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L55) at line 55
+## Statement of `side_self`
 
-~~~lean
-theorem Rounds.comp {κ κ' : Type} {o : κ → _} {T x n Q} (h : S.Rounds o T x n Q) (f : κ' → κ) : S.Rounds (o <| f ·) (T <| f ·) x n Q := h.imp_right (.imp fun _ h _ => h _)
-~~~
+In this directory, [GenericPoint.GenericSemistability](GenericSemistability.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L38) at line 38
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem exists_product_le {q₁ k Λ ε B} (large : IsHuge U q₁ k Λ) (ε0 : 0 < ε) (ε₁ : Λ ^ 30 * ε ≤ 1) (pieces : HasDepth F 𝓢 τ₁ t₂ τ₂ β q₁ (Λ ^ 30) ε q) (βp : 0 < β)
-~~~
+- $( h : \mathsf{side} \thinspace d \thinspace \sigma \thinspace 0 + \sigma \lt q )$
+
+The conclusion is
+
+$$
+\mathsf{side} \thinspace d \thinspace \sigma \thinspace \sigma + \sigma \lt q \land \mathsf{start} \thinspace d \thinspace \sigma \thinspace \sigma + \sigma \lt q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_self
+    {σ}
+    (h : side d σ 0 + σ < q) :
+    side d σ σ + σ < q ∧ start d σ σ + σ < q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratedModule"]
+    m1["GenericSemistability"]
+    m2["GenericRegularity"]
+    m3["BigFibreRegularity"]
+    m4["RelationsBetweenSteps"]
+    m5["GenericStabilityQuery"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericPoint.GeneratedModule](GeneratedModule.lean) · [GenericPoint.GenericSemistability](GenericSemistability.lean) · [GenericPoint.GenericRegularity](GenericRegularity.lean) · [FibreFiltration.BigFibreRegularity](../FibreFiltration/BigFibreRegularity.lean) · [GenericPoint.RelationsBetweenSteps](RelationsBetweenSteps.lean) · [GenericPoint.GenericStabilityQuery](GenericStabilityQuery.lean)
 
 ## Files here
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 11 | [GenericPoint/Defs](Defs.lean) → [Terms/PowerTransitivity](../../PiecesTheorem/Terms/PowerTransitivity.lean) |
 | Slices | 1 | [GenericPoint/Main](Main.lean) → [SingleSlice/Main](../Slices/SingleSlice/Main.lean) |
 | Statement.lean | 1 | [GenericPoint/Defs](Defs.lean) → [Products/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

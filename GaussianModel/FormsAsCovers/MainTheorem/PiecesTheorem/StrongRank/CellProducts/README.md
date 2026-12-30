@@ -16,17 +16,49 @@ One exit from this directory is [ModelRestriction](ModelRestriction.lean), impor
 
 [CellProducts/ModelRestriction](ModelRestriction.lean) → [UniformModulus/FractionPole](../../../Robustness/QuotientComparison/UniformModulus/FractionPole.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ModelRestriction.lean](ModelRestriction.lean#L82) at line 82
+## Statement of `larger_mono`
 
-~~~lean
-theorem Folding.ops_under (F : R.Folding deg) (p : R.Poles h) : (F.under u).ops (p.under u) ⊆ F.ops p := by
-~~~
+In this directory, [CellProducts.ChangeOfValues](ChangeOfValues.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniformity.lean](Uniformity.lean#L191) at line 191
+- $( l : X \le Y )$
 
-~~~lean
-theorem isUniform (S : R.IsSound f) {𝒰 : Ultrafilter ℕ} {p : ℕ → Deg H} {N : ℕ} {V : ℝ} (am : ∀ m, ample H (p m) ∧ ∃ δ > (0 : ℝ), δ • H.1 ≤ p m)
-~~~
+The conclusion is
+
+$$
+\mathsf{larger} \thinspace C^{\prime} \thinspace \varphi \thinspace X \le \mathsf{larger} \thinspace C^{\prime} \thinspace \varphi \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem larger_mono
+    (l : X ≤ Y) :
+    larger C' φ X ≤ larger C' φ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeTwist"]
+    m1["ChangeOfValues"]
+    m2["SubmoduleClosure"]
+    m3["Main"]
+    m4["GenericModule"]
+    m5["TwistedSubquotientRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cells.ConeTwist](../../TestFunctionals/Cells/ConeTwist.lean) · [CellProducts.ChangeOfValues](ChangeOfValues.lean) · [RankFunctions.SubmoduleClosure](../../../Robustness/RankFunctions/SubmoduleClosure.lean) · [CellProducts.Main](Main.lean) · [RankAgreement.GenericModule](../RankAgreement/GenericModule.lean) · [Lifts.TwistedSubquotientRanks](../Lifts/TwistedSubquotientRanks.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifts | 1 | [CellProducts/ChangeOfValues](ChangeOfValues.lean) → [Lifts/TwistedSubquotientRanks](../Lifts/TwistedSubquotientRanks.lean) |
 | Pairs | 1 | [CellProducts/DirectSum](DirectSum.lean) → [Pairs/TwoQuotients](../Pairs/TwoQuotients.lean) |
 | Rays | 1 | [CellProducts/CoveredModules](CoveredModules.lean) → [Rays/FiniteModule](../Rays/FiniteModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

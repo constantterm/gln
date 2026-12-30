@@ -16,17 +16,48 @@ One exit from this directory is [GaussIrrationalRadiusField](GaussIrrationalRadi
 
 [RobbaRings/GaussIrrationalRadiusField](GaussIrrationalRadiusField.lean) → [PeriodRings/UnramifiedAlgebraicElements](../../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean) → [PeriodRings/Main](../../../Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaussIrrationalRadiusField.lean](GaussIrrationalRadiusField.lean#L32) at line 32
+## Statement of `gaussNorm_le_iff_term_le`
 
-~~~lean
-theorem nonempty_robbaField : Nonempty (RobbaField p) := by
-~~~
+In this directory, [RobbaRings.GaussNorm](GaussNorm.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L171) at line 171
+- $\lbrace a : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-theorem thetaI_eq_zero_iff {b : ExtendedRobbaInterval p} : thetaI p b = 0 ↔ ainfToRobbaInterval p (omega p) ∣ b := by
-~~~
+- $\lbrace c : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gn} \thinspace r \thinspace a \le c \leftrightarrow \forall n , \mathsf{term} \thinspace r \thinspace a \thinspace n \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussNorm_le_iff_term_le
+    {a : Ainf p}
+    {c : ℝ} :
+    gn r a ≤ c ↔ ∀ n, term r a n ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GaussNorm"]
+    m2["GaussIrrational<br/>RadiusField"]
+    m3["Unramified<br/>AlgebraicElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tilt.Basic](../Tilt/Basic.lean) · [RobbaRings.GaussNorm](GaussNorm.lean) · [RobbaRings.GaussIrrationalRadiusField](GaussIrrationalRadiusField.lean) · [PeriodRings.UnramifiedAlgebraicElements](../../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Invariants | 2 | [RobbaRings/Action](Action.lean) → [Invariants/Hilbert90](../Invariants/Hilbert90.lean) |
 | PeriodRings | 2 | [RobbaRings/Action](Action.lean) → [PeriodRings/CyclotomicPeriod](../PeriodRings/CyclotomicPeriod.lean) |
 | Results | 1 | [RobbaRings/GaussIrrationalRadiusField](GaussIrrationalRadiusField.lean) → [PeriodRings/UnramifiedAlgebraicElements](../../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

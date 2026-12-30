@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [HidaLimit/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `inW_of`
 
-~~~lean
-theorem ArtinGalois.Fam.F11_one.n_join_holds : ArtinGalois.Fam.F11_one.N_join := by
-~~~
+In this directory, [HidaLimit.ClassicalDensity](ClassicalDensity.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalDensity.lean](ClassicalDensity.lean#L74) at line 74
+- $( w : \mathsf{WeightGroup} \thinspace D )$
 
-~~~lean
-theorem ArtinGalois.Fam.F11_one.pDense_holds : ArtinGalois.Fam.F11_one.PDense := by
-~~~
+The conclusion is
+
+$$
+\mathsf{inW} \thinspace D \thinspace c \thinspace ( \mathsf{ArtinSoluble} . \mathsf{Iwasawa} . \mathsf{of} \thinspace c . O \thinspace w ) = \mathsf{ArtinSoluble} . \mathsf{Iwasawa} . \mathsf{of} \thinspace c . O \thinspace ( w , ( 1 : \mathsf{Dg} \thinspace D ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inW_of
+    (w : WeightGroup D) :
+    inW D c (ArtinSoluble.Iwasawa.of c.O w) = ArtinSoluble.Iwasawa.of c.O (w, (1 : Dg D))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["HidaLimit.<br/>ClassicalDensity"]
+    m2["MemLp"]
+    m3["PowerSeries"]
+    m4["OccurrenceInDegree"]
+    m5["CoefficientExtension.<br/>ClassicalDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HidaLimit.Statements](Statements.lean) · [HidaLimit.ClassicalDensity](ClassicalDensity.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [IwasawaAlgebra.PowerSeries](../../../SolubleLayers/Algebra/IwasawaAlgebra/PowerSeries.lean) · [HidaVanishing.OccurrenceInDegree](../HidaVanishing/OccurrenceInDegree.lean) · [CoefficientExtension.ClassicalDensity](../CoefficientExtension/ClassicalDensity.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [HidaLimit/ClassicalDensity](ClassicalDensity.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | HidaVanishing | 2 | [HidaLimit/ClassicalDensity](ClassicalDensity.lean) → [HidaVanishing/OccurrenceInDegree](../HidaVanishing/OccurrenceInDegree.lean) |
 | BaseChangeMap | 1 | [HidaLimit/ClassicalDensity](ClassicalDensity.lean) → [BaseChangeMap/DegreeArgument](../BaseChangeMap/DegreeArgument.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

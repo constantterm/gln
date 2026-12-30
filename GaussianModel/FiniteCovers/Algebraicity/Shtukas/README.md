@@ -16,17 +16,51 @@ One exit from this directory is [Average/FlagsTransports](Average/FlagsTransport
 
 [Average/FlagsTransports](Average/FlagsTransports.lean) → [CoverLaws/SurfaceToSystem](../CoverLaws/SurfaceToSystem.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Average/FlagsTransports.lean](Average/FlagsTransports.lean#L163) at line 163
+## Statement of `joint_apply`
 
-~~~lean
-theorem hoeffding {y z : GaussianFoundations.Flag L} {b b' : ℝ} (h : y ∈ Set.Icc (GaussianFoundations.Flag.const 0) (GaussianFoundations.Flag.const b)) (k : z ∈ Set.Icc (GaussianFoundations.Flag.const 0…
-~~~
+In this subtree, [Chart.ReadingsPartitions](Chart/ReadingsPartitions.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Readings/ReadingSpaces.lean](Readings/ReadingSpaces.lean#L132) at line 132
+- $\lbrace q : \iota \to \mathsf{Setoid} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem flag_eq_map (y : S.Flag Ω) : f.flag y = GaussianFoundations.Flag.map y f.subFlagMap := FiniteCoverTheory.Flags.flagImage_eq_map y f.subFlagMap
-~~~
+- $\lbrace s : \mathsf{Set} \thinspace \iota \rbrace$
+
+- $\lbrace x \thinspace y : \Omega \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{joint} \thinspace q \thinspace s \thinspace x \thinspace y \leftrightarrow \forall k \in s , q \thinspace k \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joint_apply
+    {q : ι → Setoid Ω}
+    {s : Set ι}
+    {x y : Ω} :
+    joint q s x y ↔ ∀ k ∈ s, q k x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReadingSpaces"]
+    m1["ReadingsPartitions"]
+    m2["FlagsOfReadings"]
+    m3["System"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Readings.ReadingSpaces](Readings/ReadingSpaces.lean) · [Chart.ReadingsPartitions](Chart/ReadingsPartitions.lean) · [Chart.FlagsOfReadings](Chart/FlagsOfReadings.lean) · [Systems.System](../Systems/System.lean)
 
 ## Subdirectories
 
@@ -57,5 +91,3 @@ theorem flag_eq_map (y : S.Flag Ω) : f.flag y = GaussianFoundations.Flag.map y 
 | Noise | 3 | [Counting/DitheredReadings](Counting/DitheredReadings.lean) → [Noise/Shear](../Noise/Shear.lean) |
 | Packing | 3 | [Counting/Fixed](Counting/Fixed.lean) → [Packing/FixedIndex](../Packing/FixedIndex.lean) |
 | Fan | 2 | [Chart/Entropy](Chart/Entropy.lean) → [Fan/BoxesModTwoPower](../Fan/BoxesModTwoPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GaloisTower](GaloisTower.lean), imported by [Au
 
 [CyclicBaseChange/GaloisTower](GaloisTower.lean) → [WeakBaseChange/CyclicBaseChange](../WeakBaseChange/CyclicBaseChange.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisTower.lean](GaloisTower.lean#L74) at line 74
+## Statement of `unr_iff`
 
-~~~lean
-theorem c6 [IsTotallyComplex K] {l : ℕ} (hl : l.Prime) (hc : ArtinGalois.Data.CycExt l K K') :
-~~~
+In this directory, [CyclicBaseChange.UnramifiedRoots](UnramifiedRoots.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesBelow.lean](PlacesBelow.lean#L62) at line 62
+- $( V : \mathsf{WD} \thinspace x \thinspace n )$
 
-~~~lean
-theorem ev_under {P : RamanujanSelberg.Pl K → Prop} (hP : ∀ᶠ v in cofinite, P v) :
-~~~
+The conclusion is
+
+$$
+V . \mathsf{Unr} \leftrightarrow V . N = 0 \land \forall w , \mathsf{deg} \thinspace w = 0 \to V . \rho \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_iff
+    (V : WD x n) :
+    V.Unr ↔ V.N = 0 ∧ ∀ w, deg w = 0 → V.ρ w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDegree"]
+    m1["UnramifiedRoots"]
+    m2["Induction"]
+    m3["BrauerOrthogonality"]
+    m4["IsobaricSums"]
+    m5["SumOfTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Completions.LocalDegree](../../LocalFields/Completions/LocalDegree.lean) · [CyclicBaseChange.UnramifiedRoots](UnramifiedRoots.lean) · [WeilDeligne.Induction](../../GaloisRepresentations/WeilDeligne/Induction.lean) · [LocalConstants.BrauerOrthogonality](../../Statements/LocalConstants/BrauerOrthogonality.lean) · [CyclicBaseChange.IsobaricSums](IsobaricSums.lean) · [EpsilonFactors.SumOfTwists](../../LFunctions/EpsilonFactors/SumOfTwists.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [CyclicBaseChange/PlacesBelow](PlacesBelow.lean) → [FormBaseChange/EmbeddingCount](../../Families/FormBaseChange/EmbeddingCount.lean) |
 | LFunctions | 4 | [CyclicBaseChange/Multiplicities](Multiplicities.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | Statements | 4 | [CyclicBaseChange/AbelianTraces](AbelianTraces.lean) → [BrauerInduction/CyclicRestriction](../../Statements/BrauerInduction/CyclicRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

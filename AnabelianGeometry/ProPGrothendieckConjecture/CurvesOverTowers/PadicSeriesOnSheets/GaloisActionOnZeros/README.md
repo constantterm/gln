@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Part02/Lemmas/Pa
 
 [GaloisActionOnZeros/Main](Main.lean) → [Lemmas/Part18](../../../LemmasTwo/Part20/Part02/Lemmas/Part18.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `coeffBound_theta_of_pos`
 
-~~~lean
-theorem zeroValuesInfiniteOrbits_of_smallGroupProperties₂ (sm : SmallGroupProperties) (bv : SmallTowerSecondLemma) : ZeroValuesInfiniteOrbits := by
-~~~
+In this directory, [GaloisActionOnZeros.NormalSubgroupFixingZero](NormalSubgroupFixingZero.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalSubgroupFixingZero.lean](NormalSubgroupFixingZero.lean#L161) at line 161
+- $( r : 0 \lt R )$
 
-~~~lean
-theorem exists_normal_closedSubgroupSmCondition_fixing_zero (sm : SmallGroupProperties) (bv : SmallTowerSecondLemma) {d : SheetWithZero 2 X} (z : IsSimpleZeroOffCusps A e d) : ∃ N : Subgroup (padicAbsGa…
-~~~
+- $( h : \mathbf{N1} . \mathsf{Bd} \thinspace \varphi \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `CurvesOverTowers`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Bd} \thinspace ( \mathbf{N1} . \mathsf{th} \thinspace \varphi ) \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffBound_theta_of_pos
+    (r : 0 < R)
+    (h : CurvesOverTowers.Bd φ R) :
+    CurvesOverTowers.Bd (CurvesOverTowers.th φ) R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompatiblePairs"]
+    m1["NormalSubgroupFixingZero"]
+    m2["SheetCentre.Main"]
+    m3["Construction"]
+    m4["GaloisActionOnZeros.Main"]
+    m5["Part32"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PadicSeriesOnSheets.CompatiblePairs](../CompatiblePairs.lean) · [GaloisActionOnZeros.NormalSubgroupFixingZero](NormalSubgroupFixingZero.lean) · [SheetCentre.Main](../../CuspMatching/SheetCentre/Main.lean) · [Vertex.Construction](../../KummerClasses/Vertex/Construction.lean) · [GaloisActionOnZeros.Main](Main.lean) · [Lemmas.Part32](../../../LemmasTwo/Part20/Part02/Lemmas/Part32.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LargeGroupOfPairs | 1 | [GaloisActionOnZeros/NormalSubgroupFixingZero](NormalSubgroupFixingZero.lean) → [LargeGroupOfPairs/PowersFillOpenSubgroup](../../LargeGroupOfPairs/PowersFillOpenSubgroup.lean) |
 | MainTheorems | 1 | [GaloisActionOnZeros/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
 | MatchingValues | 1 | [GaloisActionOnZeros/NormalSubgroupFixingZero](NormalSubgroupFixingZero.lean) → [MatchingValues/Main](../MatchingValues/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

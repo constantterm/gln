@@ -16,17 +16,57 @@ One exit from this directory is [CompletionModels](CompletionModels.lean), impor
 
 [LocalGlobal/CompletionModels](CompletionModels.lean) → [WeilDeligne/Readings](../../../../Results/AllFields/WeilDeligne/Readings.lean) → [WeilDeligne/Main](../../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletionModels.lean](CompletionModels.lean#L137) at line 137
+## Statement of `good_cψ`
 
-~~~lean
-theorem gLoc : Flat → LocalModelExistence → GOne → GEx → LocalCorrespondence.PSum → LocalCorrespondence.ParameterTensorCompat → LocalCorrespondence.WeilDeligneParameterSymPower → ParameterTemperedCompat…
-~~~
+In this directory, [LocalGlobal.Genericity](Genericity.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisRepresentations.lean](GaloisRepresentations.lean#L124) at line 124
+- $( M : \mathbf{N1} \thinspace x )$
 
-~~~lean
-theorem gGal : Flat → LocalCorrespondence.WeilDeligneParameterBijection → LocalModelExistence → Indep → GaloisRepLocalCompat := by
-~~~
+- $\lbrace \psi : \mathsf{AddChar} \thinspace M . \mathsf{pt} . K \thinspace \mathsf{Circle} \rbrace$
+
+- $( g : \mathbf{N2} . \mathsf{GoodPsi} \thinspace M . \mathsf{pt} \thinspace \psi )$
+
+Here $\mathbf{N1}$ denotes `LocalFieldModel`, $\mathbf{N2}$ denotes `WeilDeligneTheory`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( c \psi \thinspace M \thinspace \psi ) \land c \psi \thinspace M \thinspace \psi \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_cψ
+    (M : LocalFieldModel x)
+    {ψ : AddChar M.pt.K Circle}
+    (g : WeilDeligneTheory.GoodPsi M.pt ψ) :
+    Continuous (cψ M ψ) ∧ cψ M ψ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Genericity"]
+    m2["Main"]
+    m3["Twists"]
+    m4["Satake"]
+    m5["LevelEqConductor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Lemmas](../../../SmallRank/AutomorphicForms/RankOne/Lemmas.lean) · [LocalGlobal.Genericity](Genericity.lean) · [BernsteinZelevinsky.Main](../../../SmallRank/PadicGroups/BernsteinZelevinsky/Main.lean) · [LocalLanglands.Twists](../../../SmallRank/PadicGroups/LocalLanglands/Twists.lean) · [LocalGlobal.Satake](Satake.lean) · [Level.LevelEqConductor](../Level/LevelEqConductor.lean)
 
 ## Files here
 
@@ -73,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 6 | [LocalGlobal/Induction](Induction.lean) → [CompletedLFunctions/Contragredient](../../LFunctions/CompletedLFunctions/Contragredient.lean) |
 | Results | 4 | [LocalGlobal/CompletionModels](CompletionModels.lean) → [WeilDeligne/Readings](../../../../Results/AllFields/WeilDeligne/Readings.lean) |
 | PadicGroups | 2 | [LocalGlobal/LocalComponentTwists](LocalComponentTwists.lean) → [ParabolicInduction/LanglandsExternalTensorProducts](../../PadicGroups/ParabolicInduction/LanglandsExternalTensorProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

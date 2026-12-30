@@ -16,17 +16,44 @@ One exit from this directory is [EventuallyVersal](EventuallyVersal.lean), impor
 
 [VersalDeformation/EventuallyVersal](EventuallyVersal.lean) → [Automorphy/Versal](../../../AllFields/EveryField/Automorphy/Versal.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EventuallyVersal.lean](EventuallyVersal.lean#L21) at line 21
+## Statement of `isCNL_Kb`
 
-~~~lean
-theorem eventually_versal' {p n j : ℕ} [Fact p.Prime] {D : Setting p} {y : Arc p n} {A : D.Cls} (hN : ¬ p ∣ n + 1)
-~~~
+In this directory, [VersalDeformation.SolutionMaps](SolutionMaps.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+The conclusion is
 
-~~~lean
-inductive SolutionCoordinate : Type
-~~~
+$$
+\mathsf{ArtinSoluble} . \mathsf{CA} . \mathsf{IsCNL} \thinspace ( \mathsf{Kb} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCNL_Kb :
+    ArtinSoluble.CA.IsCNL (Kb p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SolutionMaps"]
+    m2["SmoothVersal"]
+    m3["ObstructionVanishing"]
+    m4["Pushout"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VersalDeformation.Defs](Defs.lean) · [VersalDeformation.SolutionMaps](SolutionMaps.lean) · [Versal.SmoothVersal](../../../AllFields/EveryField/Automorphy/Versal/SmoothVersal.lean) · [JacobianCriterion.ObstructionVanishing](../../Selmer/JacobianCriterion/ObstructionVanishing.lean) · [LiftingObstruction.Pushout](../../Selmer/LiftingObstruction/Pushout.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Selmer | 44 | [VersalDeformation/Defs](Defs.lean) → [JacobianCriterion/ObstructionVanishing](../../Selmer/JacobianCriterion/ObstructionVanishing.lean) |
 | AllFields | 6 | [VersalDeformation/EventuallyVersal](EventuallyVersal.lean) → [Automorphy/Versal](../../../AllFields/EveryField/Automorphy/Versal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

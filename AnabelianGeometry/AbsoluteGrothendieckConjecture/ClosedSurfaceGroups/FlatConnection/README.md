@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [FlatConnection/Main](Main.lean) → [WeightZeroCycles/ClassHomomorphism](../WeightZeroCycles/ClassHomomorphism.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `fib_sub₂`
 
-~~~lean
-theorem fc_integralSystemSolution (hp : 3 ≤ p) (d e R : ℕ) (act c up U T) (hB : Bare p d e R act c up U T)
-~~~
+In this directory, [FlatConnection.TorsionPointFibre](TorsionPointFibre.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flatness.lean](Flatness.lean#L16) at line 16
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_flat_connection_mod_weightOne (hS : TorsionTranslationRingHom p) (hD : TransportRankOne.PowerSeriesDivisionStep p) (hJ : SenMatrixOnTorsionFibre p) (hp : 3 ≤ p) {U}
-~~~
+- $( x \thinspace y : \mathsf{Fin} \thinspace R \to \mathbb{C} \mathbf{N2} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{fib} \thinspace p \thinspace U \thinspace \zeta \thinspace \sigma \thinspace ( x - y ) = \mathsf{fib} \thinspace p \thinspace U \thinspace \zeta \thinspace \sigma \thinspace x - \mathsf{fib} \thinspace p \thinspace U \thinspace \zeta \thinspace \sigma \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib_sub₂
+    (σ : padicInertiaSubgroup p)
+    (x y : Fin R → ℂ_[p]) :
+    fib p U ζ σ (x - y) = fib p U ζ σ x - fib p U ζ σ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalIndependentFamily"]
+    m1["TorsionPointFibre"]
+    m2["ThetaOnMatrices"]
+    m3["GaugeRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FlatConnection.MaximalIndependentFamily](MaximalIndependentFamily.lean) · [FlatConnection.TorsionPointFibre](TorsionPointFibre.lean) · [FlatConnection.ThetaOnMatrices](ThetaOnMatrices.lean) · [FlatConnection.GaugeRule](GaugeRule.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightZeroCycles | 1 | [FlatConnection/Main](Main.lean) → [WeightZeroCycles/ClassHomomorphism](../WeightZeroCycles/ClassHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

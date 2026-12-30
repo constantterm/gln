@@ -16,17 +16,54 @@ One exit from this directory is [Measurability](Measurability.lean), imported by
 
 [Integrability/Measurability](Measurability.lean) → [MatrixZetaIntegrals/DoubleIntegral](../../MatrixZetaIntegrals/DoubleIntegral.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Measurability.lean](Measurability.lean#L105) at line 105
+## Statement of `box_mul`
 
-~~~lean
-theorem measurable_ln_apply [AdeleTopologyProperties k] (hl : IdeleLogNormProperties k) (i : Fin n) : Measurable fun t : Fin n → (Ad k)ˣ => ln (t i) :=
-~~~
+In this directory, [Integrability.BoundedTorusElements](BoundedTorusElements.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MajorantMeasurability.lean](MajorantMeasurability.lean#L61) at line 61
+- $\lbrace a \thinspace b : \mathsf{Ad} \thinspace k \rbrace$
 
-~~~lean
-theorem meas2 {F : (Fin n → (Ad k)ˣ) → ℝ≥0∞} (hF : Measurable F) {E : Set (G k n)} (hE : MeasurableSet E) :
-~~~
+- $\lbrace C \thinspace C^{\prime} : \mathbb{R} \rbrace$
+
+- $( \mathsf{ha} : a \in \mathsf{box} \thinspace C )$
+
+- $( \mathsf{hb} : b \in \mathsf{box} \thinspace C^{\prime} )$
+
+The conclusion is
+
+$$
+a \cdot b \in \mathsf{box} \thinspace ( C \cdot C^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_mul
+    {a b : Ad k}
+    {C C' : ℝ}
+    (ha : a ∈ box C)
+    (hb : b ∈ box C') :
+    a * b ∈ box (C * C')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["BoundedTorusElements"]
+    m2["EnlargedConstant"]
+    m3["TriangularMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [Integrability.BoundedTorusElements](BoundedTorusElements.lean) · [Integrability.EnlargedConstant](EnlargedConstant.lean) · [Convergence.TriangularMatrix](../../MatrixZetaIntegrals/Convergence/TriangularMatrix.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 2 | [Integrability/Measurability](Measurability.lean) → [HeightBounds/CompactTorusSet](../../EisensteinSums/HeightBounds/CompactTorusSet.lean) |
 | InducedSystems | 2 | [Integrability/Majorant](Majorant.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | ArchimedeanConverse | 1 | [Integrability/Measurability](Measurability.lean) → [WhittakerGauge/Product](../../ArchimedeanConverse/WhittakerGauge/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

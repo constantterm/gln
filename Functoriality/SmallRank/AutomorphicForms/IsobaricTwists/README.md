@@ -16,17 +16,60 @@ One exit from this directory is [Ramanujan](Ramanujan.lean), imported by [Galois
 
 [IsobaricTwists/Ramanujan](Ramanujan.lean) → [Polarisable/Twists](../../GaloisRepresentations/Polarisable/Twists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ramanujan.lean](Ramanujan.lean#L452) at line 452
+## Statement of `mem_Pt`
 
-~~~lean
-theorem mem_of (I : AutomorphicTensorProduct.In) (pinf : CyclicBaseChange.TemperedOfCongruentAtInfinity) (dx : CyclicBaseChange.ExponentDictionary) (smos : StrongMultiplicityOneSplit) : Mem := by
-~~~
+In this directory, [IsobaricTwists.Ramanujan](Ramanujan.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacters.lean](InfinitesimalCharacters.lean#L144) at line 144
+- $\lbrace B : \mathsf{Isob} \thinspace E \rbrace$
 
-~~~lean
-theorem uniq_wt {r : ℕ} {a a' : Fin r → ℤ} (h : Antitone a) (h' : Antitone a')
-~~~
+- $\lbrace y : \mathbb{R} \rbrace$
+
+- $\lbrace \sigma : \mathsf{CF} \thinspace E \rbrace$
+
+- $( m : \sigma \in \mathbf{N1} \thinspace B \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `UnitaryPartsOfExponent`.
+
+The conclusion is
+
+$$
+\exists \rho \in B , \mathsf{yy} \thinspace \rho = y \land U \thinspace \rho = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Pt
+    {B : Isob E}
+    {y : ℝ}
+    {σ : CF E}
+    (m : σ ∈ UnitaryPartsOfExponent B y) :
+    ∃ ρ ∈ B, yy ρ = y ∧ U ρ = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitesimalCharacters"]
+    m1["Ramanujan"]
+    m2["TwistedSums"]
+    m3["Statement"]
+    m4["Main"]
+    m5["Twists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsobaricTwists.InfinitesimalCharacters](InfinitesimalCharacters.lean) · [IsobaricTwists.Ramanujan](Ramanujan.lean) · [IsobaricTwists.TwistedSums](TwistedSums.lean) · [Ramanujan.Statement](../Ramanujan/Statement.lean) · [IsobaricTwists.Main](Main.lean) · [Polarisable.Twists](../../GaloisRepresentations/Polarisable/Twists.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [IsobaricTwists/Main](Main.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
 | TraceFormula | 1 | [IsobaricTwists/InfinitesimalCharacters](InfinitesimalCharacters.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) |
 | UnitaryEndoscopy | 1 | [IsobaricTwists/Ramanujan](Ramanujan.lean) → [UnitaryEndoscopy/RankOneForms](../UnitaryEndoscopy/RankOneForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

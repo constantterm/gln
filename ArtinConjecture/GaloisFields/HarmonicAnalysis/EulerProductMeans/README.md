@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [HarmonicAnalysis
 
 [EulerProductMeans/Main](Main.lean) → [CompactGroupPolynomials/MeanConclusion](../CompactGroupPolynomials/MeanConclusion.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `deg_bar`
 
-~~~lean
-theorem ArtinGalois.GaussianLocalMoments.factorizationOverPlaces_holds : ArtinGalois.GaussianLocalMoments.MomentLemmaOfLargeRankBound := by
-~~~
+In this directory, [EulerProductMeans.LocalMeanHolomorphic](LocalMeanHolomorphic.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L35) at line 35
+- $( p : B . P )$
 
-~~~lean
-theorem secondCompactGroupLemmaClause_of_parts (hP : LocalHaarProbabilities) (hM : LowDegreeMomentsGaussian) (hC : LargeRankCauchySchwarzBound) : SecondCompactGroupLemmaClause := by
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{deg} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bar
+    (p : B.P) :
+    deg (bar p) = deg p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwarzLemmaHigherOrder"]
+    m1["LocalMeanHolomorphic"]
+    m2["MeanHolomorphy"]
+    m3["PlaceSummability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EulerProductMeans.SchwarzLemmaHigherOrder](SchwarzLemmaHigherOrder.lean) · [EulerProductMeans.LocalMeanHolomorphic](LocalMeanHolomorphic.lean) · [MeanValues.MeanHolomorphy](../../LFunctions/MeanValues/MeanHolomorphy.lean) · [EulerProductMeans.PlaceSummability](PlaceSummability.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CompactGroupPolynomials | 1 | [EulerProductMeans/Main](Main.lean) → [CompactGroupPolynomials/MeanConclusion](../CompactGroupPolynomials/MeanConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

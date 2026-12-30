@@ -16,17 +16,45 @@ One exit from this directory is [NilpotencyTransfer](NilpotencyTransfer.lean), i
 
 [UnbrokenFamilies/NilpotencyTransfer](NilpotencyTransfer.lean) → [Unbroken/Family](../../RankInduction/PotentialDiagonalizability/Unbroken/Family.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotencyTransfer.lean](NilpotencyTransfer.lean#L352) at line 352
+## Statement of `tiltNorm_mul`
 
-~~~lean
-theorem isUnbrokenTuple_iff_of_family (X : DistinguishedElementData 𝒦 E) (st : Fin N → SgK 𝒦 E × ℕ) {n : ℕ} (z z' : (X.sf n st).Tp X.S)
-~~~
+In this directory, [UnbrokenFamilies.Digits](Digits.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSpecialFibre.lean](GenericSpecialFibre.lean#L183) at line 183
+- $( x \thinspace y : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem charpoly_const (φ : S →+* S) (hφ : ∀ y : S, ((φ y : S) : Fl p) = frobenius (Fl p) p (y : Fl p)) (f : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{nF} \thinspace ( x \cdot y ) = \mathsf{nF} \thinspace x \cdot \mathsf{nF} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiltNorm_mul
+    (x y : Fl p) :
+    nF (x * y) = nF x * nF y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeries"]
+    m1["Digits"]
+    m2["Defs"]
+    m3["GenericSpecialFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnbrokenFamilies.PowerSeries](PowerSeries.lean) · [UnbrokenFamilies.Digits](Digits.lean) · [Unbroken.Defs](../../RankInduction/PotentialDiagonalizability/Unbroken/Defs.lean) · [UnbrokenFamilies.GenericSpecialFibre](GenericSpecialFibre.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UnbrokenFamilies/NilpotencyTransfer](NilpotencyTransfer.lean) → [Unbroken/Family](../../RankInduction/PotentialDiagonalizability/Unbroken/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

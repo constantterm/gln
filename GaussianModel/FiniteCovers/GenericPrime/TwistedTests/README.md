@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Gen
 
 [TwistedTests/Main](Main.lean) → [GenericPrime/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `cast_ediv`
 
-~~~lean
-theorem testFunctionsTwist_of_isPolynomial (poly : F.IsPolynomial P.ι) (a1 : 1 ≤ F.a) : TestFunctionsTwist T G F := by
-~~~
+In this directory, [TwistedTests.LevelRemoval](LevelRemoval.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellwiseApproximation.lean](CellwiseApproximation.lean#L66) at line 66
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem exists_boundedHeightApproximants [Linear Z] (T : Target P) (c : ℝ) (p : 0 < ε) : ∃ R, ∀ {ξ : ℝ} {Y : T.B.BandFlag} {𝓕 : Z → ℕ → L.SubspaceFlag}, T.FunctionalBoundedBy c Y → ‖Y‖ ≤ c →
-~~~
+The conclusion is
+
+$$
+( ( z / q : \mathbb{Z} ) : \mathbb{R} ) \le z / q \land ( z / q : \mathbb{R} ) \lt ( z / q : \mathbb{Z} ) + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cast_ediv
+    (z : ℤ) :
+    ((z / q : ℤ) : ℝ) ≤ z / q ∧ (z / q : ℝ) < (z / q : ℤ) + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonPart"]
+    m1["LevelRemoval"]
+    m2["Shears"]
+    m3["TestFunctions.Transfer"]
+    m4["TwistedTests.Transfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedTests.CommonPart](CommonPart.lean) · [TwistedTests.LevelRemoval](LevelRemoval.lean) · [TwistedTests.Shears](Shears.lean) · [TestFunctions.Transfer](../../CostFunction/TestFunctions/Transfer.lean) · [TwistedTests.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Marks | 2 | [TwistedTests/CellwiseApproximation](CellwiseApproximation.lean) → [Marks/MeanOfCopies](../Marks/MeanOfCopies.lean) |
 | Main.lean | 1 | [TwistedTests/Main](Main.lean) → [GenericPrime/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [HodgeMetric/MapT
 
 [FractionRing/Defs](Defs.lean) → [MapToModel/Main](../MapToModel/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L164) at line 164
+## Statement of `exists_near_inverse`
 
-~~~lean
-theorem move_hom (g) (m : a ∈ φ.Hom L L') : move T g a ∈ φ.Hom (φ.line h g L) (φ.line h g L') := by
-~~~
+In this directory, [FractionRing.RandomOperators](RandomOperators.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L145) at line 145
+- $( a : \mathsf{Bop} \thinspace K )$
 
-~~~lean
-theorem Mapped.hasLimits {G : DimGroup} {P : Type} [MulAction G P] {V : Variety K G P} [V.Generating] {v : V.Var} (φ : Mapped T v) {𝒜} (h : v.IsForms 𝒰 𝒜)
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists b , ( 1 - a \cdot b ) . \mathsf{rank} \le 1 - a . \mathsf{rank} + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near_inverse
+    (a : Bop K)
+    {ε : ℝ}
+    (e : 0 < ε) :
+    ∃ b, (1 - a * b).rank ≤ 1 - a.rank + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["RandomOperators"]
+    m2["RieszExtension"]
+    m3["SmallInMeasure"]
+    m4["Fractions"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.Constructions](../../../RankTwo/Foundations/Weights/Constructions.lean) · [FractionRing.RandomOperators](RandomOperators.lean) · [Weights.RieszExtension](../../../RankTwo/Foundations/Weights/RieszExtension.lean) · [FractionOperators.SmallInMeasure](../../FilledFibre/FractionOperators/SmallInMeasure.lean) · [FractionRing.Fractions](Fractions.lean) · [RationalFunctions.Defs](../../Canonical/RationalModel/RationalFunctions/Defs.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 3 | [FractionRing/DivisorForms](DivisorForms.lean) → [CoveringMap/FunctionSequenceRing](../../Canonical/CoveringMap/FunctionSequenceRing.lean) |
 | Crossing | 3 | [FractionRing/RingStructure](RingStructure.lean) → [Sections/FibreSplitting](../../Crossing/Sections/FibreSplitting.lean) |
 | RationalSections | 2 | [FractionRing/AlgebraicFunctions](AlgebraicFunctions.lean) → [RationalSections/BalancedLattice](../RationalSections/BalancedLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

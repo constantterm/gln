@@ -16,17 +16,55 @@ One exit from this directory is [FlatIdealProduct](FlatIdealProduct.lean), impor
 
 [Value/FlatIdealProduct](FlatIdealProduct.lean) → [FrobeniusGraph/ConjugatePoints](../FrobeniusGraph/ConjugatePoints.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatIdealProduct.lean](FlatIdealProduct.lean#L223) at line 223
+## Statement of `exists_notMem`
 
-~~~lean
-theorem exists_stage (K : Type) [OpField K] [Algebra k K] [Y.IsSmooth] : ∃ c, ∀ {u a b} {E : Ord X} {M} (J : Ideal X.A) [X.Homog J] {h}, Ripens Y u a 0 E M →
-~~~
+In this directory, [Value.FlatIdealProduct](FlatIdealProduct.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntersectionNumbers.lean](IntersectionNumbers.lean#L145) at line 145
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tendsto_jets {N : G.I → ℕ} {s : S.ι → ℕ} (hu : L.u = (N · • s)) {𝒩 : Ultrafilter ℕ} (lim : Tendsto N G.filter 𝒩) (pos : ∀ i, 0 < N i) (ps : ∀ k, 0 < s k) (R : Roomy X a)
-~~~
+- $( s : X . \mathsf{System} \thinspace \sigma )$
+
+- $( x : X . \mathsf{Point} )$
+
+The conclusion is
+
+$$
+\exists j , s . \mathsf{val} \thinspace j \notin x . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_notMem
+    {σ : Type}
+    (s : X.System σ)
+    (x : X.Point) :
+    ∃ j, s.val j ∉ x.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameIntersection"]
+    m1["FlatIdealProduct"]
+    m2["Kernel"]
+    m3["TorsionTests"]
+    m4["IntersectionNumbers"]
+    m5["ConjugatePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Value.FrameIntersection](FrameIntersection.lean) · [Value.FlatIdealProduct](FlatIdealProduct.lean) · [Contraction.Kernel](../../Contraction/Kernel.lean) · [Contraction.TorsionTests](../../Contraction/TorsionTests.lean) · [Value.IntersectionNumbers](IntersectionNumbers.lean) · [FrobeniusGraph.ConjugatePoints](../FrobeniusGraph/ConjugatePoints.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusGraph | 2 | [Value/FlatIdealProduct](FlatIdealProduct.lean) → [FrobeniusGraph/ConjugatePoints](../FrobeniusGraph/ConjugatePoints.lean) |
 | LargePlace | 2 | [Value/IntersectionNumbers](IntersectionNumbers.lean) → [LargePlace/FrobeniusPullback](../LargePlace/FrobeniusPullback.lean) |
 | Contraction | 1 | [Value/FrameIntersection](FrameIntersection.lean) → [IntersectionNumbers/PairingLeftAdjoint](../../Contraction/IntersectionNumbers/PairingLeftAdjoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

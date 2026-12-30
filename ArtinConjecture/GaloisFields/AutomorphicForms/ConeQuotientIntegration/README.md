@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Poincar
 
 [ConeQuotientIntegration/Main](Main.lean) → [PoincareDuality/PairingIntegrability](../../Topology/PoincareDuality/PairingIntegrability.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `act_cone_iff`
 
-~~~lean
-theorem ArtinGalois.Z.quo_holds : ArtinGalois.Z.Quo := by
-~~~
+In this directory, [ConeQuotientIntegration.ConeGeometry](ConeGeometry.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomainSlab.lean](FundamentalDomainSlab.lean#L154) at line 154
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem integrableOn_slab (hD : X.IsStrictFundamentalDomain D) {A : X.ValuedDifferentialForm X.q'} {B : X.ValuedDifferentialForm X.q} (hA : X.Eqv true A) (hB : X.Eqv false B)
-~~~
+- $\lbrace x : X . H \rbrace$
+
+The conclusion is
+
+$$
+X . \mathsf{act} \thinspace g \thinspace x \in X . \mathsf{cone} \leftrightarrow x \in X . \mathsf{cone}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_cone_iff
+    (g : GL (Fin N) K)
+    {x : X.H} :
+    X.act g x ∈ X.cone ↔ x ∈ X.cone
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["ConeGeometry"]
+    m2["AnalyticData"]
+    m3["ConeAction"]
+    m4["CycleGeometry"]
+    m5["ProperActionOnRays"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [ConeQuotientIntegration.ConeGeometry](ConeGeometry.lean) · [ZetaCocycle.AnalyticData](../../Statements/ZetaCocycle/AnalyticData.lean) · [ConeQuotientIntegration.ConeAction](ConeAction.lean) · [CapProduct.CycleGeometry](../../Topology/CapProduct/CycleGeometry.lean) · [ConeFan.ProperActionOnRays](../../Topology/ConeFan/ProperActionOnRays.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 7 | [ConeQuotientIntegration/ConeGeometry](ConeGeometry.lean) → [StokesOnSimplices/AffineSimplexTopFace](../../Analysis/StokesOnSimplices/AffineSimplexTopFace.lean) |
 | Lattices | 4 | [ConeQuotientIntegration/ActionAndMeasure](ActionAndMeasure.lean) → [MahlerCriterion/LatticeLengthInvariance](../../Lattices/MahlerCriterion/LatticeLengthInvariance.lean) |
 | Assembly | 3 | [ConeQuotientIntegration/ConeAction](ConeAction.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

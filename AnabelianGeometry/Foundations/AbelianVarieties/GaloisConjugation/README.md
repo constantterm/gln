@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [GaloisConjugation/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `mem_baseField_of_isAlgebraic`
 
-~~~lean
-theorem jacobianGaloisAuxiliaryA_of (hRS : JacobianGaloisActionStatementA) (hHm : ZarhinThetaJacobians.HomClosedUnderOperations) (hH0 : ZarhinThetaJacobians.H0) : JacobianGaloisAuxiliaryA := by
-~~~
+In this directory, [GaloisConjugation.ActionHomomorphism](ActionHomomorphism.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionHomomorphism.lean](ActionHomomorphism.lean#L66) at line 66
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem algEquiv_apply_mem_baseField {p : ℕ} (hU : IsUniversalDomain p K k Ω) (σ : Ω ≃ₐ[K] Ω) {a : Ω} (ha : a ∈ k0 K k Ω) :
-~~~
+- $( \mathsf{hU} : \mathbf{N1} \thinspace p \thinspace K \thinspace k \thinspace \Omega )$
+
+- $\lbrace a : \Omega \rbrace$
+
+- $( \mathsf{ha} : \mathsf{IsAlgebraic} \thinspace K \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `IsUniversalDomain`.
+
+The conclusion is
+
+$$
+a \in \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_baseField_of_isAlgebraic
+    {p : ℕ}
+    (hU : IsUniversalDomain p K k Ω)
+    {a : Ω}
+    (ha : IsAlgebraic K a) :
+    a ∈ k0 K k Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnJacobian"]
+    m1["ActionHomomorphism"]
+    m2["Main"]
+    m3["Reduction"]
+    m4["RationalRatio"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurvesAndJacobians.GaloisActionOnJacobian](../../Statements/CurvesAndJacobians/GaloisActionOnJacobian.lean) · [GaloisConjugation.ActionHomomorphism](ActionHomomorphism.lean) · [GaloisConjugation.Main](Main.lean) · [ThetaPullback.Reduction](../ThetaPullback/Reduction.lean) · [ThetaPullback.RationalRatio](../ThetaPullback/RationalRatio.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaPullback | 2 | [GaloisConjugation/ActionHomomorphism](ActionHomomorphism.lean) → [ThetaPullback/Reduction](../ThetaPullback/Reduction.lean) |
 | Assembly | 1 | [GaloisConjugation/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

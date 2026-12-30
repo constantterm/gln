@@ -16,17 +16,49 @@ One exit from this directory is [Normalisation](Normalisation.lean), imported by
 
 [Tripod/Normalisation](Normalisation.lean) → [Companions/ParallelLocus](../../Companions/ParallelLocus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Normalisation.lean](Normalisation.lean#L113) at line 113
+## Statement of `compl₂`
 
-~~~lean
-theorem exists_isNorm [IsScal p O] {Y : Ideal (Ser O σ)} (_ : Y.IsPrime) (_ : IsCNL (_ ⧸ Y)) :
-~~~
+In this directory, [Tripod.ExponentAlgebra](ExponentAlgebra.lean#L199) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinkedSummands.lean](LinkedSummands.lean#L143) at line 143
+- $\lbrace q \rbrace$
 
-~~~lean
-theorem tripod (h : B.Under 𝔜) (C : Type) [Field C] [CharZero C] [IsAlgClosed C] [Algebra O C]
-~~~
+The conclusion is
+
+$$
+q \notin Q_{2} \thinspace D \leftrightarrow q = . \mathsf{inr} \thinspace 0 \lor q = . \mathsf{inr} \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem compl₂
+    {q} :
+    q ∉ Q₂ D ↔ q = .inr 0 ∨ q = .inr 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ExponentAlgebra"]
+    m2["AlgebraUnits"]
+    m3["DiagonalBlocks"]
+    m4["SubstitutionSolutions"]
+    m5["DiscAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tripod.Defs](Defs.lean) · [Tripod.ExponentAlgebra](ExponentAlgebra.lean) · [ParallelSolutions.AlgebraUnits](../ParallelSolutions/AlgebraUnits.lean) · [Summands.DiagonalBlocks](../../RankInduction/Summands/DiagonalBlocks.lean) · [Tripod.SubstitutionSolutions](SubstitutionSolutions.lean) · [Origins.DiscAlgebra](Origins/DiscAlgebra.lean)
 
 ## Subdirectories
 
@@ -89,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 4 | [EqualComponents/GeneralClosedPoints](EqualComponents/GeneralClosedPoints.lean) → [GeneralPoints/AlgebraicPoints](../../Automorphy/CriticalPoints/GeneralPoints/AlgebraicPoints.lean) |
 | BasePoints | 1 | [Origins/DiagonalLocalData](Origins/DiagonalLocalData.lean) → [BasePoints/ParallelCore](../BasePoints/ParallelCore.lean) |
 | Companions | 1 | [Tripod/Normalisation](Normalisation.lean) → [Companions/ParallelLocus](../../Companions/ParallelLocus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

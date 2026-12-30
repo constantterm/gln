@@ -16,17 +16,42 @@ One exit from this directory is [Depth](Depth.lean), imported by [ScalarSections
 
 [Module/Depth](Depth.lean) → [Lamination/IndexGrading](../Lamination/IndexGrading.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Depth.lean](Depth.lean#L197) at line 197
+## Statement of `mem_into`
 
-~~~lean
-theorem eventually_deep {h : ℕ} (c : (Option I → ℤ) → ℝ) {W W' : Set (Option I → ℤ)} (up : ∀ w ∈ W, 0 ≤ w ∧ ∀ l : ℕ, w + l • dir none ∈ W)
-~~~
+In this directory, [Module.HomModule](HomModule.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [NegativeTwist.lean](NegativeTwist.lean#L156) at line 156
+The conclusion is
 
-~~~lean
-theorem coh_le_of_lifts [C.Ample] (h : C.IsMod N) (g : C.Good { N with B }) (b' : C.Acts B') (le : N.B ≤ B) (le' : B' ≤ B) (f : C.Free P u)
-~~~
+$$
+f \in \mathsf{into} \thinspace X \leftrightarrow f . \mathsf{range} \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_into :
+    f ∈ into X ↔ f.range ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericInjectivity"]
+    m1["HomModule"]
+    m2["CubeCohomology"]
+    m3["OperatorRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Module.GenericInjectivity](GenericInjectivity.lean) · [Module.HomModule](HomModule.lean) · [ScalarSections.CubeCohomology](../CubeCohomology.lean) · [Module.OperatorRestriction](OperatorRestriction.lean)
 
 ## Files here
 
@@ -67,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lamination | 7 | [Module/Depth](Depth.lean) → [Lamination/IndexGrading](../Lamination/IndexGrading.lean) |
 | Graphs | 1 | [Module/NegativeTwist](NegativeTwist.lean) → [Graphs/RegularSequences](../../Graphs/RegularSequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

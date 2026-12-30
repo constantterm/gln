@@ -16,17 +16,47 @@ One exit from this directory is [OpenSubgroupCells](OpenSubgroupCells.lean), imp
 
 [Restriction/OpenSubgroupCells](OpenSubgroupCells.lean) → [Model/Group](../Group.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupCells.lean](OpenSubgroupCells.lean#L145) at line 145
+## Statement of `apply_mem_push`
 
-~~~lean
-@[simp] theorem frame_D [Complete Ω] (ψ) : (f.frame T).D (f.frame T') ψ = T.D T' (f.push ψ) := by
-~~~
+In this directory, [Restriction.OpenSubgroupCells](OpenSubgroupCells.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupCells02.lean](OpenSubgroupCells02.lean#L96) at line 96
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem var_acts (c : (f.variety S n).IsCell ψ) (a : v.field A) (Y) : (f.var n v).acts ψ Y A = v.acts (f.push ψ) Y A := by
-~~~
+The conclusion is
+
+$$
+( f \thinspace u , a ) \in f . \mathsf{push} \thinspace \psi \leftrightarrow ( u , a ) \in \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_push
+    {u} :
+    (f u, a) ∈ f.push ψ ↔ (u, a) ∈ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernels"]
+    m1["OpenSubgroupCells"]
+    m2["Variety"]
+    m3["Group"]
+    m4["GroupBalls"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frames.Kernels](../../Variety/Frames/Kernels.lean) · [Restriction.OpenSubgroupCells](OpenSubgroupCells.lean) · [Restriction.Variety](Variety.lean) · [Model.Group](../Group.lean) · [ScalarSections.GroupBalls](../../Frames/ScalarSections/GroupBalls.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalFrames | 2 | [Restriction/OpenSubgroupCells02](OpenSubgroupCells02.lean) → [TowerProperties/Isotropy](../RationalFrames/TowerProperties/Isotropy.lean) |
 | Definite | 1 | [Restriction/Descent](Descent.lean) → [Embeddings/FrameExtension](../../Definite/WangSpecialCase/Embeddings/FrameExtension.lean) |
 | FrameLimits.lean | 1 | [Restriction/Descent](Descent.lean) → [Model/FrameLimits](../FrameLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

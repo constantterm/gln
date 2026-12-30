@@ -16,11 +16,42 @@ One exit from this directory is [MonomialBasis](MonomialBasis.lean), imported by
 
 [Volume/MonomialBasis](MonomialBasis.lean) → [CycleModels/SheafRanks](../../Currents/CycleModels/SheafRanks.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialBasis.lean](MonomialBasis.lean#L68) at line 68
+## Statement of `exists_rough`
 
-~~~lean
-theorem exists_monomials : ∃ F : Digit.Frame (𝒳.var Qbar) X.d, F.IsBasis ∧ ∀ (g : 𝒳.ι → ℤ) p, ∃ m, monomial m 1 ∈ 𝒳.forms ℤ g ∧ F.vec g p = 𝒳.reduce Qbar (monomial m 1) := by
-~~~
+In this directory, [Volume.MonomialBasis](MonomialBasis.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\exists F : \mathsf{Rough} \thinspace X , \forall g \thinspace p , \exists m : \mathsf{Monomial} \thinspace g , F . \mathsf{vec} \thinspace g \thinspace p = m . \mathsf{form}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rough :
+    ∃ F : Rough X, ∀ g p, ∃ m : Monomial g, F.vec g p = m.form
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleFrames"]
+    m1["MonomialBasis"]
+    m2["SmoothGenericFibre"]
+    m3["SheafRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Digits.AdmissibleFrames](../../Digits/AdmissibleFrames.lean) · [Volume.MonomialBasis](MonomialBasis.lean) · [IntegralModels.SmoothGenericFibre](../../IntegralModels/SmoothGenericFibre.lean) · [CycleModels.SheafRanks](../../Currents/CycleModels/SheafRanks.lean)
 
 ## Files here
 
@@ -46,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Currents | 1 | [Volume/MonomialBasis](MonomialBasis.lean) → [CycleModels/SheafRanks](../../Currents/CycleModels/SheafRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

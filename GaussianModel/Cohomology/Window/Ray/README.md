@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [State/Restrictio
 
 [Ray/Defs](Defs.lean) → [Restriction/GradedRestriction](../../State/Restriction/GradedRestriction.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L77) at line 77
+## Statement of `lift_mk`
 
-~~~lean
-@[elab_as_elim] theorem induction {P : Alg S n → Prop} (b) (e : ∀ i, P ((univ S n).e i)) (x : ∀ p, P ((univ S n).x p)) (add : ∀ a b, P a → P b → P (a + b))
-~~~
+In this directory, [Ray.Defs](Defs.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exact.lean](Exact.lean#L119) at line 119
+- $( a )$
 
-~~~lean
-theorem strand_right {g} (h : ∀ T : Finset σ, X.O.Good (g + T.card • S.deg)) (a) :
-~~~
+The conclusion is
+
+$$
+r . \mathsf{lift} \thinspace ( \mathsf{mk}^{\prime} \thinspace S \thinspace n \thinspace a ) = r . \mathsf{eval} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mk
+    (a) :
+    r.lift (mk' S n a) = r.eval a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Window.Defs"]
+    m1["Ray.Defs"]
+    m2["Exactness"]
+    m3["Algebra"]
+    m4["IntegralTransform"]
+    m5["GradedRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Window.Defs](../Defs.lean) · [Ray.Defs](Defs.lean) · [Window.Exactness](../Exactness.lean) · [Ray.Algebra](Algebra.lean) · [Ray.IntegralTransform](IntegralTransform.lean) · [Restriction.GradedRestriction](../../State/Restriction/GradedRestriction.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complete | 2 | [Ray/Exact](Exact.lean) → [Complete/Signs](../Complete/Signs.lean) |
 | State | 1 | [Ray/Defs](Defs.lean) → [Restriction/GradedRestriction](../../State/Restriction/GradedRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

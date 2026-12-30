@@ -16,17 +16,49 @@ One exit from this directory is [FiniteQuotientContinuity](FiniteQuotientContinu
 
 [UnitaryLevels/FiniteQuotientContinuity](FiniteQuotientContinuity.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteQuotientContinuity.lean](FiniteQuotientContinuity.lean#L632) at line 632
+## Statement of `rng_inv`
 
-~~~lean
-theorem hasGeo_prodQuotientHom (hP : GeometricDatumPullback₂) [Finite (Γ ⧸ Γ₀)] {Y : Type} [MulAction Γ' Y] (𝒮 : InvariantDownwardFamily Γ' Y) {n : ℕ}
-~~~
+In this directory, [UnitaryLevels.AnnihilatedModules](AnnihilatedModules.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationKernelBounds.lean](ValuationKernelBounds.lean#L147) at line 147
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem unipotentQuasiIsoKilled_of (hK : KilledModuleQuasiIsoStatements.BijectiveOnAnnihilatedModules) : Classicality.UnipotentQuasiIsoStatements.UnipotentQuasiIsoKilled := UnipotentQuasiIso.unipotentQu…
-~~~
+The conclusion is
+
+$$
+\forall v \in \mathsf{rng} \thinspace f , N^{\prime} . \rho \thinspace \gamma \thinspace v \in \mathsf{rng} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rng_inv
+    (γ : Γ) :
+    ∀ v ∈ rng f, N'.ρ γ v ∈ rng f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientOfProduct"]
+    m1["AnnihilatedModules"]
+    m2["SplitPolynomialNorms"]
+    m3["RestrictionAndNorms"]
+    m4["ValuationKernelBounds"]
+    m5["ProjectionAndSection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Annihilators.QuotientOfProduct](../../HomologicalAlgebra/Annihilators/QuotientOfProduct.lean) · [UnitaryLevels.AnnihilatedModules](AnnihilatedModules.lean) · [SiegelParabolic.SplitPolynomialNorms](../SiegelParabolic/SplitPolynomialNorms.lean) · [UnitaryCuspForms.RestrictionAndNorms](../UnitaryCuspForms/RestrictionAndNorms.lean) · [UnitaryLevels.ValuationKernelBounds](ValuationKernelBounds.lean) · [UnitaryLevels.ProjectionAndSection](ProjectionAndSection.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 9 | [UnitaryLevels/ExactQuotient](ExactQuotient.lean) → [InducedModules/LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) |
 | CohomologyVanishing | 6 | [UnitaryLevels/ExactQuotient](ExactQuotient.lean) → [CohomologyVanishing/AboveDimension](../CohomologyVanishing/AboveDimension.lean) |
 | HomologicalAlgebra | 4 | [UnitaryLevels/FiniteQuotientContinuity](FiniteQuotientContinuity.lean) → [Annihilators/LevelAnnihilation](../../HomologicalAlgebra/Annihilators/LevelAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [BoundedFunctions](BoundedFunctions.lean), impor
 
 [Uniformity/BoundedFunctions](BoundedFunctions.lean) → [LeftFractions/Main](../../Frames/LeftFractions/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFunctions.lean](BoundedFunctions.lean#L27) at line 27
+## Statement of `bounded_iff_gauge`
 
-~~~lean
-theorem boundedClass_act (b : R.Bounded B) (φ) : R.boundedClass (R.act φ B) := bounded_iff_gauge.2 ⟨R.act.mem _ b.1, fun ψ => by
-~~~
+In this directory, [Uniformity.BoundedFunctions](BoundedFunctions.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L109) at line 109
+Here $\mathbf{N1}$ denotes `IsBoundedOnFrames`.
 
-~~~lean
-theorem generates_of_tame : R.Generates := by
-~~~
+The conclusion is
+
+$$
+R . \mathsf{Bounded} \thinspace B \leftrightarrow R . \mathsf{field} \thinspace B \land \forall \varphi , \exists C , \forall s , ( v . \mathsf{degreeGauge} \thinspace 0 ) . \mathbf{N1} \thinspace ( R . \mathsf{act} \thinspace ( \varphi \cdot R . \mathsf{Fr} \thinspace s ) \thinspace B ) \thinspace ( C \cdot \mathsf{exp} \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_iff_gauge :
+    R.Bounded B ↔ R.field B ∧ ∀ φ, ∃ C, ∀ s, (v.degreeGauge 0).IsBoundedOnFrames (R.act (φ * R.Fr s) B) (C * exp s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["BoundedFunctions"]
+    m2["SubadditiveMeasures"]
+    m3["Uniformity.Main"]
+    m4["LeftFractions.Main"]
+    m5["Average"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.RationalField](../../Frames/RationalField.lean) · [Uniformity.BoundedFunctions](BoundedFunctions.lean) · [Algebraic.SubadditiveMeasures](../../Coordinates/Algebraic/SubadditiveMeasures.lean) · [Uniformity.Main](Main.lean) · [LeftFractions.Main](../../Frames/LeftFractions/Main.lean) · [Smoothing.Average](../../Frames/PolynomialGrowth/Smoothing/Average.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Frames | 2 | [Uniformity/BoundedFunctions](BoundedFunctions.lean) → [LeftFractions/Main](../../Frames/LeftFractions/Main.lean) |
 | Main.lean | 1 | [Uniformity/Main](Main.lean) → [Generation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

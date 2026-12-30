@@ -16,17 +16,47 @@ One exit from this directory is [SiegelSymplecticAction](SiegelSymplecticAction.
 
 [Transformation/SiegelSymplecticAction](SiegelSymplecticAction.lean) → [BiconeDimension/SiegelBound](../../BiconeDimension/SiegelBound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SiegelSymplecticAction.lean](SiegelSymplecticAction.lean#L246) at line 246
+## Statement of `posDef_ofReal_iff`
 
-~~~lean
-theorem symplecticActionSiegel_holds : SymplecticActionSiegel := by
-~~~
+In this directory, [Transformation.SiegelSymplecticAction](SiegelSymplecticAction.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransformationFormula.lean](TransformationFormula.lean#L180) at line 180
+- $\lbrace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem thetaFunctionTransformationOf_holds : ThetaFunctionTransformationOf := by
-~~~
+The conclusion is
+
+$$
+( Y . \mathsf{map} \thinspace \mathsf{Complex} . \mathsf{ofReal} ) . \mathsf{PosDef} \leftrightarrow Y . \mathsf{PosDef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posDef_ofReal_iff
+    {Y : Matrix (Fin g) (Fin g) ℝ} :
+    (Y.map Complex.ofReal).PosDef ↔ Y.PosDef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SiegelSymplecticAction"]
+    m2["ThetaFunction<br/>Transformation"]
+    m3["SiegelBound"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Statement](../Statements/Statement.lean) · [Transformation.SiegelSymplecticAction](SiegelSymplecticAction.lean) · [Transformation.ThetaFunctionTransformation](ThetaFunctionTransformation.lean) · [BiconeDimension.SiegelBound](../../BiconeDimension/SiegelBound.lean) · [Statements.Main](../Statements/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaltingsThetaComparison | 2 | [Transformation/SiegelSymplecticAction](SiegelSymplecticAction.lean) → [Presentations/CommonFactorAtOrigin](../../FaltingsThetaComparison/Presentations/CommonFactorAtOrigin.lean) |
 | Statements | 2 | [Transformation/SiegelSymplecticAction](SiegelSymplecticAction.lean) → [Statements/Main](../Statements/Main.lean) |
 | Torus | 2 | [Transformation/SiegelSymplecticAction](SiegelSymplecticAction.lean) → [Torus/ThetaPresentations](../../Torus/ThetaPresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

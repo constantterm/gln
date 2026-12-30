@@ -16,17 +16,45 @@ One exit from this directory is [FieldOfIntegers](FieldOfIntegers.lean), importe
 
 [Statement/FieldOfIntegers](FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [FieldOfIntegers.lean](FieldOfIntegers.lean#L8) at line 8
+## Statement of `translate_mem`
 
-~~~lean
-structure LargeExtensions : Prop where
-~~~
+In this directory, [Statement.MatrixCoefficients](MatrixCoefficients.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullGaloisGroup.lean](FullGaloisGroup.lean#L12) at line 12
+- $( g : \mathsf{GalQ} )$
 
-~~~lean
-structure IsQuotient (ι : ℚ_[ℓ] →+* ℂ) (N : Cover Θ Z') (𝒢 : Lift Z'.ker) (E : Extension Θ F Z) (q : Onto Z Z') : Prop where
-~~~
+The conclusion is
+
+$$
+S . M \thinspace N \le ( S . M \thinspace N ) . \mathsf{comap} \thinspace ( \mathsf{translate} \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_mem
+    (g : GalQ) :
+    S.M N ≤ (S.M N).comap (translate g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicFractionalParts"]
+    m1["MatrixCoefficients"]
+    m2["Coherence"]
+    m3["Basis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Arithmetic.PadicFractionalParts](../Motives/Arithmetic/PadicFractionalParts.lean) · [Statement.MatrixCoefficients](MatrixCoefficients.lean) · [Statement.Coherence](Coherence.lean) · [Arithmetic.Basis](../Motives/Arithmetic/Basis.lean)
 
 ## Subdirectories
 
@@ -99,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlidingFunctions | 19 | [Statement/RiemannHypothesisMotives](RiemannHypothesisMotives.lean) → [EllipticCurves/Motives](../SlidingFunctions/EllipticCurves/Motives.lean) |
 | Integers | 6 | [Statement/Codes](Codes.lean) → [Integers/Basic](../Integers/Basic.lean) |
 | Lines | 6 | [Statement/Tripods](Tripods.lean) → [Lines/Defs](../Lines/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

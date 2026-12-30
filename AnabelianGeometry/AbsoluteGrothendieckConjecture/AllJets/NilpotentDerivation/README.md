@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NilpotentDerivation/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `sub_semisimplePart_apply_mem`
 
-~~~lean
-theorem nilpotentPartIsDerivation_of_ts (p : ℕ) [Fact p.Prime] (hTS : SemisimplePartExists) : DerivationStep p := by
-~~~
+In this directory, [NilpotentDerivation.SemisimpleProducts](SemisimpleProducts.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NaturalWeights.lean](NaturalWeights.lean#L115) at line 115
+- $[ \mathbf{N1} \thinspace K \thinspace S ]$
 
-~~~lean
-theorem eq_zero_of_eigenvalue_ne_natCast {μ : ℂ_[p]} (hμ : ∀ k : ℕ, μ ≠ k) (j : ℕ) : ∀ f ∈ InnerNilpotentPart.AdjointOperator.quotientPolynomialFunctions p V j, T f - μ • f = 0 → f = 0 := by
-~~~
+$$
+( \mathsf{hs} : \mathbf{N2}_{2} \thinspace T \thinspace s )
+$$
+
+- $( \mathsf{hS} : \forall f \in S , T \thinspace f \in S )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `IsSemisimplePart`.
+
+The conclusion is
+
+$$
+\forall f \in S , ( T - s ) \thinspace f \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_semisimplePart_apply_mem
+    [FiniteDimensional K S]
+    (hs : IsSemisimplePart₂ T s)
+    (hS : ∀ f ∈ S, T f ∈ S) :
+    ∀ f ∈ S, (T - s) f ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SemisimpleProducts"]
+    m2["PolynomialWeights"]
+    m3["LinearAlgebra"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AllJets.Defs](../Defs.lean) · [NilpotentDerivation.SemisimpleProducts](SemisimpleProducts.lean) · [NilpotentDerivation.PolynomialWeights](PolynomialWeights.lean) · [TorsionPointJets.LinearAlgebra](../TorsionPointJets/LinearAlgebra.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [NilpotentDerivation/Main](Main.lean) → [NilpotentDerivation/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/NilpotentDerivation/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [NilpotentDerivation/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | TorsionPointJets | 1 | [NilpotentDerivation/SemisimpleProducts](SemisimpleProducts.lean) → [TorsionPointJets/LinearAlgebra](../TorsionPointJets/LinearAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

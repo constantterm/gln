@@ -16,17 +16,45 @@ One exit from this directory is [LaurentCorrespondences](LaurentCorrespondences.
 
 [BoundedPoles/LaurentCorrespondences](LaurentCorrespondences.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LaurentCorrespondences.lean](LaurentCorrespondences.lean#L30) at line 30
+## Statement of `exists_nat_neg_le_weight_succ`
 
-~~~lean
-theorem laurent_correspondences_keep_orders : Alg_Cut := by
-~~~
+In this directory, [BoundedPoles.WeightFiltration](WeightFiltration.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( w : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem connection_polynomial_limits_bounded_poles (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.PoleBoundOfParts p := by
-~~~
+The conclusion is
+
+$$
+\exists b : \mathbb{N} , \forall j : \mathsf{Fin} \thinspace m , - ( b : \mathbb{Z} ) \le w \thinspace j . \mathsf{succ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_neg_le_weight_succ
+    (w : Fin (m + 1) → ℤ) :
+    ∃ b : ℕ, ∀ j : Fin m, -(b : ℤ) ≤ w j.succ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiIndexWeights"]
+    m1["WeightFiltration"]
+    m2["OrderProperties"]
+    m3["LaurentCorrespondences"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BoundedPoles.MultiIndexWeights](MultiIndexWeights.lean) · [BoundedPoles.WeightFiltration](WeightFiltration.lean) · [BoundedPoles.OrderProperties](OrderProperties.lean) · [BoundedPoles.LaurentCorrespondences](LaurentCorrespondences.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [BoundedPoles/LaurentCorrespondences](LaurentCorrespondences.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

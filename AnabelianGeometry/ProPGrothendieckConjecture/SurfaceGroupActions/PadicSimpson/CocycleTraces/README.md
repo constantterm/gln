@@ -16,17 +16,55 @@ One exit from this directory is [GermFilter](GermFilter.lean), imported by [Surf
 
 [CocycleTraces/GermFilter](GermFilter.lean) → [KodairaSpencer/TateVanishing](../../KodairaSpencer/TateVanishing.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GermFilter.lean](GermFilter.lean#L165) at line 165
+## Statement of `character_mul_and_cocycle_mul`
 
-~~~lean
-theorem th_upper_unipotent_three (h : IsUnramifiedContinuousRep X t B J fun s => !![1, l s, c' s; 0, 1, c s; 0, 0, 1]) : th X t (fun s => !![1, l s, c' s; 0, 1, c s; 0, 0, 1]) V =
-~~~
+In this directory, [CocycleTraces.RankOneInvariance](RankOneInvariance.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOne.lean](RankOne.lean#L178) at line 178
+- $\lbrace s \thinspace s^{\prime} : X . \mathsf{Au} \rbrace$
 
-~~~lean
-theorem rank_one_trace_of_base : W0 → RestrictionSmallCharts → FieldOnChart₂ → FirstAuxiliaryReduction → FieldNaturality → LevelZeroOnSheet → CircleLineUnitGenerator → GG := fun w => rank_one_trace_of_c…
-~~~
+- $( a : s \in J )$
+
+- $( b : s^{\prime} \in J )$
+
+The conclusion is
+
+$$
+\psi \thinspace ( s \cdot s^{\prime} ) = \psi \thinspace s \cdot \psi \thinspace s^{\prime} \land f \thinspace ( s \cdot s^{\prime} ) = \psi \thinspace s \cdot f \thinspace s^{\prime} + f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_mul_and_cocycle_mul
+    {s s' : X.Au}
+    (a : s ∈ J)
+    (b : s' ∈ J) :
+    ψ (s * s') = ψ s * ψ s' ∧ f (s * s') = ψ s * f s' + f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisGroups"]
+    m1["RankOneInvariance"]
+    m2["ChartConditions"]
+    m3["ValueHomomorphism"]
+    m4["RankOne"]
+    m5["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.GaloisGroups](../../SenTheory/Basic/GaloisGroups.lean) · [CocycleTraces.RankOneInvariance](RankOneInvariance.lean) · [TateSen.ChartConditions](../../SenTheory/TateSen/ChartConditions.lean) · [Basic.ValueHomomorphism](../../SenTheory/Basic/ValueHomomorphism.lean) · [CocycleTraces.RankOne](RankOne.lean) · [UnitCriterion.LowerBound](../UnitCriterion/LowerBound.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KodairaSpencer | 2 | [CocycleTraces/GermFilter](GermFilter.lean) → [KodairaSpencer/TateVanishing](../../KodairaSpencer/TateVanishing.lean) |
 | Rows | 2 | [CocycleTraces/CornerEntry](CornerEntry.lean) → [Rows/Main](../Rows/Main.lean) |
 | UnitCriterion | 1 | [CocycleTraces/RankOneInvariance](RankOneInvariance.lean) → [UnitCriterion/LowerBound](../UnitCriterion/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [RepresentationTh
 
 [InducedCharacters/Main](Main.lean) → [CharacterInduction/Main](../CharacterInduction/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `sub_add_eq_neg_add_add_of_eq`
 
-~~~lean
-theorem inductionPreservesVirtualCharacters_holds : InductionPreservesVirtualCharacters := by
-~~~
+In this directory, [InducedCharacters.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalizedMatrix.lean](NormalizedMatrix.lean#L62) at line 62
+- $( A \thinspace B \thinspace C \thinspace D : \mathbb{C} )$
 
-~~~lean
-theorem completedInducedMatrixRep_trace (g : G) :
-~~~
+- $( h : A = B )$
+
+The conclusion is
+
+$$
+A - C + D = - C + D + B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_add_eq_neg_add_add_of_eq
+    (A B C D : ℂ)
+    (h : A = B) :
+    A - C + D = -C + D + B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockSum"]
+    m1["InducedCharacters.Main"]
+    m2["NormalizedMatrix"]
+    m3["Statements"]
+    m4["CharacterInduction.Main"]
+    m5["FromBrauerClifford"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedCharacters.BlockSum](BlockSum.lean) · [InducedCharacters.Main](Main.lean) · [InducedCharacters.NormalizedMatrix](NormalizedMatrix.lean) · [GreenLifting.Statements](../GreenLifting/Statements.lean) · [CharacterInduction.Main](../CharacterInduction/Main.lean) · [GreenLifting.FromBrauerClifford](../GreenLifting/FromBrauerClifford.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterInduction | 1 | [InducedCharacters/Main](Main.lean) → [CharacterInduction/Main](../CharacterInduction/Main.lean) |
 | GreenLifting | 1 | [InducedCharacters/Main](Main.lean) → [GreenLifting/FromBrauerClifford](../GreenLifting/FromBrauerClifford.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [IntegralPushforward](IntegralPushforward.lean),
 
 [TwistDerivativesAtP/IntegralPushforward](IntegralPushforward.lean) → [LocalAtP/Kurihara](../../../AllFields/EveryField/LocalAtP/Kurihara.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralPushforward.lean](IntegralPushforward.lean#L788) at line 788
+## Statement of `residueMap_eq_zero_iff₂`
 
-~~~lean
-theorem IntegralPushforward.integ_push' {p : ℕ} [IsFiniteZpModule p G] [IsFiniteZpModule p H] (y : Tay E B R) [IsLocalHom y.pt] {F : G → R}
-~~~
+In this directory, [TwistDerivativesAtP.ArtinianHensel](ArtinianHensel.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicTwist.lean](PadicTwist.lean#L9) at line 9
+- $\lbrace x : R . S \rbrace$
 
-~~~lean
-theorem twist_props {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {E : Scal O} {G : Type} [CommGroup G]
-~~~
+The conclusion is
+
+$$
+R . r \thinspace x = 0 \leftrightarrow x \in \mathsf{maximalIdeal} \thinspace R . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueMap_eq_zero_iff₂
+    {x : R.S} :
+    R.r x = 0 ↔ x ∈ maximalIdeal R.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselUniqueness"]
+    m1["ArtinianHensel"]
+    m2["ScalarContinuity"]
+    m3["CharacterUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TwistDerivativesAtP.HenselUniqueness](HenselUniqueness.lean) · [TwistDerivativesAtP.ArtinianHensel](ArtinianHensel.lean) · [TwistDerivativesAtP.ScalarContinuity](ScalarContinuity.lean) · [TwistDerivativesAtP.CharacterUniqueness](CharacterUniqueness.lean)
 
 ## Files here
 
@@ -98,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 17 | [TwistDerivativesAtP/DerivativeUpToUnit](DerivativeUpToUnit.lean) → [LocalAtP/Kurihara](../../../AllFields/EveryField/LocalAtP/Kurihara.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

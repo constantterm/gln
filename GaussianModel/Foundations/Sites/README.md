@@ -16,17 +16,47 @@ One exit from this directory is [PermutationStableClasses](PermutationStableClas
 
 [Sites/PermutationStableClasses](PermutationStableClasses.lean) → [Integers/Basic](../Integers/Basic.lean) → [Integers/Defs](../Integers/Defs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [PermutationStableClasses.lean](PermutationStableClasses.lean#L149) at line 149
+## Statement of `exists_countable`
 
-~~~lean
-theorem exists_rk (hA : A.Countable) (h0 : 0 ≤ t) (h1 : t ≤ 1) : ∃ Q : L.Sub Unit, P Q ∧ On Aᶜ Q ∧ rk Q = t :=
-~~~
+In this directory, [Sites.Supports](Supports.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Words.lean](Words.lean#L155) at line 155
+- $( \mathsf{hX} : \mathsf{On} \thinspace S \thinspace X )$
 
-~~~lean
-theorem sorted_sup_pow (h : ∀ i < j, Indep N (B i)) (hk : k ≤ j) : sorted (fun i => N ⊔ (B i).pow ι) j k = N ⊔ (sorted B j k).pow ι := by
-~~~
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land \mathsf{On} \thinspace T \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (hX : On S X) :
+    ∃ T ⊆ S, T.Countable ∧ On T X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSubobjectAxioms"]
+    m1["Supports"]
+    m2["Independence"]
+    m3["Main"]
+    m4["Extensions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Defs.TensorSubobjectAxioms](../Defs/TensorSubobjectAxioms.lean) · [Sites.Supports](Supports.lean) · [Sites.Independence](Independence.lean) · [Reduction.Main](../Sheaves/Reduction/Main.lean) · [Limit.Extensions](../Limit/Extensions.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalPoints | 9 | [Sites/Independence](Independence.lean) → [Statement/Points](../../RationalPoints/Statement/Points.lean) |
 | SteinbergRankThree | 9 | [Sites/Independence](Independence.lean) → [Ideals/Monomials](../../SteinbergRankThree/GaussPoints/Multiplicity/Ideals/Monomials.lean) |
 | Galois | 8 | [Sites/Packing](Packing.lean) → [Galois/ConstantFieldAxioms](../Galois/ConstantFieldAxioms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

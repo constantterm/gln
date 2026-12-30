@@ -16,17 +16,51 @@ One exit from this directory is [TaylorSeries](TaylorSeries.lean), imported by [
 
 [TorsionCoset/TaylorSeries](TaylorSeries.lean) → [Translation/TaylorSeries](../../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TaylorSeries.lean](TaylorSeries.lean#L107) at line 107
+## Statement of `torsionPullbackCp_one`
 
-~~~lean
-theorem taylorShift_X {r : ℝ} (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i, ‖z i‖ ≤ r) (i : Fin g) :
-~~~
+In this directory, [TorsionCoset.Pullback](Pullback.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionCommutes.lean](ActionCommutes.lean#L119) at line 119
+- $( \mathsf{hq} : \mathbf{N1} \thinspace q )$
 
-~~~lean
-theorem act_torsionPullbackCp {actA : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h)}
-~~~
+Here $\mathbf{N1}$ denotes `preservesLattice`, $\mathbf{N2}$ denotes `torsionPullbackCp`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace O \thinspace Y \thinspace q \thinspace \mathsf{ze} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPullbackCp_one
+    (hq : preservesLattice q) :
+    torsionPullbackCp O Y q ze 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorSeries"]
+    m1["Pullback"]
+    m2["Statement"]
+    m3["Character"]
+    m4["SpectralNormBound"]
+    m5["TaylorPullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionCoset.TaylorSeries](TaylorSeries.lean) · [TorsionCoset.Pullback](Pullback.lean) · [CleanQuotient.Statement](../Statement.lean) · [TorsionCoset.Character](Character.lean) · [TorsionCoset.SpectralNormBound](SpectralNormBound.lean) · [JetEigenvectors.TaylorPullback](JetEigenvectors/TaylorPullback.lean)
 
 ## Subdirectories
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TateAlgebras | 1 | [TorsionCoset/TaylorSeries](TaylorSeries.lean) → [TateAlgebras/Evaluation](../TateAlgebras/Evaluation.lean) |
 | TorsionTranslateInvariance | 1 | [TorsionCoset/TaylorSeries](TaylorSeries.lean) → [TorsionTranslation/PolydiscTranslation](../../../TorsionTranslateInvariance/TorsionTranslation/PolydiscTranslation.lean) |
 | TransportRankOne | 1 | [TorsionCoset/TaylorSeries](TaylorSeries.lean) → [Translation/TaylorSeries](../../../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

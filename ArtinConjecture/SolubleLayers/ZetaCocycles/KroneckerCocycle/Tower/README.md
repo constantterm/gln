@@ -16,17 +16,49 @@ One exit from this directory is [UniformLimits](UniformLimits.lean), imported by
 
 [Tower/UniformLimits](UniformLimits.lean) → [KroneckerCocycle/Tower](../Tower.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniformLimits.lean](UniformLimits.lean#L222) at line 222
+## Statement of `exists_etale`
 
-~~~lean
-theorem IsTube.exists_extension (h : X.IsTube U) (hF : X.IsLimit (U ∩ zeroAt X.conn) F) :
-~~~
+In this directory, [Tower.UniformLimits](UniformLimits.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeCosetPolynomials.lean](LatticeCosetPolynomials.lean#L99) at line 99
+- $( x : n \to \mathsf{Af} \thinspace k )$
 
-~~~lean
-theorem wronskian (h : θ ∈ theta L H) (h' : θ' ∈ theta L H') (e : v ᵥ* H = v' ᵥ* H') :
-~~~
+The conclusion is
+
+$$
+\exists y \in \mathsf{zeroAt} \thinspace X . \mathsf{conn} , \forall U , X . \mathsf{IsTube} \thinspace U \to ( x \in U \leftrightarrow y \in U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_etale
+    (x : n → Af k) :
+    ∃ y ∈ zeroAt X.conn, ∀ U, X.IsTube U → (x ∈ U ↔ y ∈ U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tubes"]
+    m1["UniformLimits"]
+    m2["IntegralModel"]
+    m3["GoodReduction"]
+    m4["Tower"]
+    m5["PerfectRingDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.Tubes](Tubes.lean) · [Tower.UniformLimits](UniformLimits.lean) · [KroneckerCocycle.IntegralModel](../IntegralModel.lean) · [KroneckerCocycle.GoodReduction](../GoodReduction.lean) · [KroneckerCocycle.Tower](../Tower.lean) · [WittRigidity.PerfectRingDescent](../WittRigidity/PerfectRingDescent.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tower.lean | 2 | [Tower/LatticeCosetPolynomials](LatticeCosetPolynomials.lean) → [KroneckerCocycle/Tower](../Tower.lean) |
 | WittRigidity | 1 | [Tower/UniformLimits](UniformLimits.lean) → [WittRigidity/PerfectRingDescent](../WittRigidity/PerfectRingDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

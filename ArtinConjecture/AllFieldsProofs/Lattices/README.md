@@ -16,17 +16,45 @@ One exit from this directory is [LatticeChainComplex/Acyclicity](LatticeChainCom
 
 [LatticeChainComplex/Acyclicity](LatticeChainComplex/Acyclicity.lean) → [HomologicalDimension/Main](../HomologicalAlgebra/HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LatticeChainComplex/Acyclicity.lean](LatticeChainComplex/Acyclicity.lean#L224) at line 224
+## Statement of `exists_small_le`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.latAcycJoin_holds : ArtinAllFieldsProofs.Dim.LatAcycJoin := by
-~~~
+In this subtree, [SelfDualVolume.DualLatticeVolume](SelfDualVolume/DualLatticeVolume.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeChainComplex/Assembly.lean](LatticeChainComplex/Assembly.lean#L96) at line 96
+- $( \mathsf{cG} : \mathsf{Continuous} \thinspace G )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.latJoin_holds : ArtinAllFieldsProofs.Dim.LatJoin := by
-~~~
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , m \ne 0 \land \mathsf{small} \thinspace V \thinspace m \le \mathsf{lattice} \thinspace P \thinspace V \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_le
+    (cG : Continuous G) :
+    ∃ m : ℕ, m ≠ 0 ∧ small V m ≤ lattice P V G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallLatticeIndex"]
+    m1["DualLatticeVolume"]
+    m2["WittUnit"]
+    m3["Cocycle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SelfDualVolume.SmallLatticeIndex](SelfDualVolume/SmallLatticeIndex.lean) · [SelfDualVolume.DualLatticeVolume](SelfDualVolume/DualLatticeVolume.lean) · [SelfDualVolume.WittUnit](SelfDualVolume/WittUnit.lean) · [KatzMeasure.Cocycle](../LFunctions/KatzMeasure/Cocycle.lean)
 
 ## Subdirectories
 
@@ -56,5 +84,3 @@ theorem ArtinAllFieldsProofs.Dim.latJoin_holds : ArtinAllFieldsProofs.Dim.LatJoi
 | --- | ---: | --- |
 | HomologicalAlgebra | 9 | [LatticeChainComplex/Acyclicity](LatticeChainComplex/Acyclicity.lean) → [HomologicalDimension/Main](../HomologicalAlgebra/HomologicalDimension/Main.lean) |
 | LFunctions | 3 | [LatticePairConfiguration/Main](LatticePairConfiguration/Main.lean) → [KatzMeasure/Cocycle](../LFunctions/KatzMeasure/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

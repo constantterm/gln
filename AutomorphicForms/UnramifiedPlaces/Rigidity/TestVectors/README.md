@@ -16,17 +16,49 @@ One exit from this directory is [AnalyticNewvectors](AnalyticNewvectors.lean), i
 
 [TestVectors/AnalyticNewvectors](AnalyticNewvectors.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticNewvectors.lean](AnalyticNewvectors.lean#L88) at line 88
+## Statement of `eq`
 
-~~~lean
-theorem s_vec (U : Main.Unramified ℚ) (hl : St_local) (hc : St_class) : St_vec := by
-~~~
+In this directory, [TestVectors.NormalVectorLemmas](NormalVectorLemmas.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalVectors.lean](NormalVectors.lean#L186) at line 186
+- $( h : \mathbf{N1} \thinspace v \thinspace T )$
 
-~~~lean
-theorem s_normal (L : St_local) (H : HilbertPeterssonConvolutionStatement) (C : St_class) (Ap : St_apart) : St_normal := fun r hr π v ν hv hν => by
-~~~
+Here $\mathbf{N1}$ denotes `IsTranslationCombination`.
+
+The conclusion is
+
+$$
+\exists \mu , T = \mathsf{actAt} \thinspace v \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq
+    (h : IsTranslationCombination v T) :
+    ∃ μ, T = actAt v μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["NormalVectorLemmas"]
+    m2["SphericalClasses"]
+    m3["NormTwists"]
+    m4["NormalVectors"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Assembly.Statements](../Assembly/Statements.lean) · [TestVectors.NormalVectorLemmas](NormalVectorLemmas.lean) · [TestVectors.SphericalClasses](SphericalClasses.lean) · [Levels.NormTwists](../Levels/NormTwists.lean) · [TestVectors.NormalVectors](NormalVectors.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [TestVectors/AnalyticNewvectors](AnalyticNewvectors.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

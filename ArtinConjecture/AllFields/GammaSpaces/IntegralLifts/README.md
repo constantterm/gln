@@ -16,17 +16,51 @@ One exit from this directory is [ChainData](ChainData.lean), imported by [Sphere
 
 [IntegralLifts/ChainData](ChainData.lean) → [PatchedLimit/Stages](../../SphereSpectrum/PatchedLimit/Stages.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChainData.lean](ChainData.lean#L10) at line 10
+## Statement of `exact`
 
-~~~lean
-instance chainData : SphereSpectrum.Pat.ChainData p where
-~~~
+In this directory, [IntegralLifts.CanonicalLift](CanonicalLift.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittCoefficients.lean](WittCoefficients.lean#L130) at line 130
+- $\lbrace n \thinspace z \rbrace$
 
-~~~lean
-theorem integral_stage [NeZero j] [Algebra (ZMod p) k] [Algebra (ZMod (p ^ j)) (TruncatedWittQuotient p j k)] [Stable p] (pr)
-~~~
+- $( m : z \in \mathsf{gr} \thinspace j \thinspace F \thinspace x \thinspace n )$
+
+- $( c : \mathsf{bd} \thinspace j \thinspace F \thinspace x \thinspace z = 0 )$
+
+The conclusion is
+
+$$
+\exists w \in \mathsf{gr} \thinspace j \thinspace F \thinspace x \thinspace ( n + 1 ) , \mathsf{bd} \thinspace j \thinspace F \thinspace x \thinspace w = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exact
+    {n z}
+    (m : z ∈ gr j F x n)
+    (c : bd j F x z = 0) :
+    ∃ w ∈ gr j F x (n + 1), bd j F x w = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittChains"]
+    m1["CanonicalLift"]
+    m2["KanFamilyHomotopyColimit"]
+    m3["Canonical"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IntegralLifts.WittChains](WittChains.lean) · [IntegralLifts.CanonicalLift](CanonicalLift.lean) · [SphericalMaps.KanFamilyHomotopyColimit](../../SphereSpectrum/SphericalMaps/KanFamilyHomotopyColimit.lean) · [IntegralLifts.Canonical](Canonical.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SphereSpectrum | 5 | [IntegralLifts/ChainData](ChainData.lean) → [PatchedLimit/Stages](../../SphereSpectrum/PatchedLimit/Stages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

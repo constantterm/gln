@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [DivisionTower/Main](Main.lean) → [PeriodTheorem/MasserWustholzFamily](../../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `hasCurves_iff`
 
-~~~lean
-theorem moduli (h : ∃ M : Moduli' ℓ, ∀ g, 0 < g → HasCurves' (M.family g)) :
-~~~
+In this directory, [DivisionTower.Main](Main.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EisensteinTheorem.lean](EisensteinTheorem.lean#L80) at line 80
+- $( B : X . \mathsf{Basic} )$
 
-~~~lean
-theorem lEisenstein : LEisenstein := by
-~~~
+The conclusion is
+
+$$
+\mathsf{HasCurves}^{\prime} \thinspace X \leftrightarrow X . \mathsf{HasCurves}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasCurves_iff
+    (B : X.Basic) :
+    HasCurves' X ↔ X.HasCurves
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinRankBound"]
+    m1["Main"]
+    m2["BirkhoffGrothendieck"]
+    m3["BoundedCoefficients"]
+    m4["MasserWustholzFamily"]
+    m5["OfFirstHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisionTower.ArtinRankBound](ArtinRankBound.lean) · [DivisionTower.Main](Main.lean) · [DivisionTower.BirkhoffGrothendieck](BirkhoffGrothendieck.lean) · [DivisionTower.BoundedCoefficients](BoundedCoefficients.lean) · [PeriodTheorem.MasserWustholzFamily](../../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) · [MainTheorems.OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [DivisionTower/Main](Main.lean) → [PeriodTheorem/MasserWustholzFamily](../../AbelianVarieties/PeriodTheorem/MasserWustholzFamily.lean) |
 | Assembly | 2 | [DivisionTower/Main](Main.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) |
 | InAbelianSchemes | 1 | [DivisionTower/Defs](Defs.lean) → [InAbelianSchemes/Defs](../InAbelianSchemes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

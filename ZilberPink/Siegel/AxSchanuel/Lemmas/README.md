@@ -16,17 +16,47 @@ One exit from this directory is [SiegelSpace/ComplexStructure](SiegelSpace/Compl
 
 [SiegelSpace/ComplexStructure](SiegelSpace/ComplexStructure.lean) → [PointCount/Main](../../../SiegelEffective/PointCount/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelSpace/ComplexStructure.lean](SiegelSpace/ComplexStructure.lean#L117) at line 117
+## Statement of `mem_anticommuting_iff`
 
-~~~lean
-theorem J1_holds : J1 := by
-~~~
+In this subtree, [LieAlgebra.AnticommutingIdeal](LieAlgebra/AnticommutingIdeal.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSpace/Equivariance.lean](SiegelSpace/Equivariance.lean#L108) at line 108
+- $\lbrace J \thinspace a : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem J3_of_holds : J3_of := by
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{pp} \thinspace J \leftrightarrow a \cdot J + J \cdot a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_anticommuting_iff
+    {J a : Mat g ℝ} :
+    a ∈ pp J ↔ a * J + J * a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["AnticommutingIdeal"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["GeometricDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part02](../Statements/Part02.lean) · [LieAlgebra.AnticommutingIdeal](LieAlgebra/AnticommutingIdeal.lean) · [Assembly.Main](../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [HeightBound.GeometricDefs](../../HeightBound/GeometricDefs.lean)
 
 ## Subdirectories
 
@@ -56,5 +86,3 @@ theorem J3_of_holds : J3_of := by
 | --- | ---: | --- |
 | Assembly | 52 | [Covering/BoundedSolutions](Covering/BoundedSolutions.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | SiegelEffective | 3 | [SiegelSpace/ComplexStructure](SiegelSpace/ComplexStructure.lean) → [PointCount/Main](../../../SiegelEffective/PointCount/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

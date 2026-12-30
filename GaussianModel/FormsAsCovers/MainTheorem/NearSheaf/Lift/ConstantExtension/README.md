@@ -16,17 +16,49 @@ One exit from this directory is [RegularSubspaces](RegularSubspaces.lean), impor
 
 [ConstantExtension/RegularSubspaces](RegularSubspaces.lean) → [SecondLift/SumsOfTwists](../../SecondLift/SumsOfTwists.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RegularSubspaces.lean](RegularSubspaces.lean#L152) at line 152
+## Statement of `isOdd_iff`
 
-~~~lean
-theorem IsPiece.exists_hilbert [FineAxes (F.axes H)] [Algebra ℚ K] (h : IsPiece R Z) : ∃ χ : PolyFun (Deg H), ∀ g : Deg H, IsConvex g.1 → χ g = (Rk (Z g) ⊥).toReal := by
-~~~
+In this directory, [ConstantExtension.ThickModuleMatrices](ThickModuleMatrices.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickModuleMatrices.lean](ThickModuleMatrices.lean#L101) at line 101
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem frequently_steady (a) : ∃ᶠ θ in 𝓝[>] 0, IsSteady M (lower a θ) := (nhdsGT_basis 0).frequently_iff.2 fun δ p => by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsOdd} \thinspace M \thinspace v \leftrightarrow \forall i \thinspace c , \mathsf{Commute} \thinspace ( \mathsf{ev} \thinspace c ) \thinspace ( A . \iota \thinspace a \thinspace v \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isOdd_iff
+    {v} :
+    IsOdd M v ↔ ∀ i c, Commute (ev c) (A.ι a v i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Action"]
+    m1["ThickModuleMatrices"]
+    m2["EvenSites"]
+    m3["Saturation"]
+    m4["Defs"]
+    m5["Graph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flat.Action](../../../Model/Flat/Action.lean) · [ConstantExtension.ThickModuleMatrices](ThickModuleMatrices.lean) · [Free.EvenSites](../../../Model/Free/EvenSites.lean) · [Free.Saturation](../../../Model/Free/Saturation.lean) · [ConstantExtension.Defs](Defs.lean) · [ConstantExtension.Graph](Graph.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 3 | [ConstantExtension/RegularSubmodule](RegularSubmodule.lean) → [Tame/ApproximateCommutation](../../../FarBound/Wild/Tame/ApproximateCommutation.lean) |
 | Model | 1 | [ConstantExtension/Main](Main.lean) → [WeakModule/GeneratorProducts](../../../Model/WeakModule/GeneratorProducts.lean) |
 | PiecesTheorem | 1 | [ConstantExtension/Main](Main.lean) → [Matrices/SheafHypotheses](../../../PiecesTheorem/Matrices/SheafHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

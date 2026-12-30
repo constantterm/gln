@@ -16,17 +16,53 @@ One exit from this directory is [Adjoint](Adjoint.lean), imported by [GeneralLin
 
 [CapelliOperator/Adjoint](Adjoint.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Adjoint.lean](Adjoint.lean#L10) at line 10
+## Statement of `columnDet_mul_eq_mul_columnDet`
 
-~~~lean
-theorem main : PartialDerivativeRulesOnGroup → DetCharacterShiftsDiagonalOperators → TwistedCapelliIdentityOnGroup → ArchimedeanModels.DetDerivIntegrationByParts → CapelliOperatorTranspose := by
-~~~
+In this directory, [CapelliOperator.ColumnDeterminantProduct](ColumnDeterminantProduct.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegrationByParts.lean](IntegrationByParts.lean#L63) at line 63
+- $( d \thinspace d^{\prime} : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to R )$
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanModels.PartialDerivativeRulesOnGroup → GeneralLinearForms.ArchimedeanModels.DetDerivIntegrationByParts := by
-~~~
+- $( T : R )$
+
+- $( h : \forall k \thinspace b , d \thinspace k \thinspace b \cdot T = T \cdot d^{\prime} \thinspace k \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `columnDeterminant`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace d \cdot T = T \cdot \mathbf{N1} \thinspace d^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem columnDet_mul_eq_mul_columnDet
+    (d d' : Fin n → Fin n → R)
+    (T : R)
+    (h : ∀ k b, d k b * T = T * d' k b) :
+    columnDeterminant d * T = T * columnDeterminant d'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliIdentity"]
+    m1["ColumnDeterminantProduct"]
+    m2["TranslationInvariance"]
+    m3["CapelliEigenfunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArchimedeanModels.CapelliIdentity](../../../../ArchimedeanModels/CapelliIdentity.lean) · [CapelliOperator.ColumnDeterminantProduct](ColumnDeterminantProduct.lean) · [CapelliOperator.TranslationInvariance](TranslationInvariance.lean) · [ArchimedeanBounds.CapelliEigenfunctions](../../../ArchimedeanBounds/CapelliEigenfunctions.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexPlaces | 1 | [CapelliOperator/ZetaIntegral](ZetaIntegral.lean) → [ComplexPlaces/NonzeroSmoothVector](../../../ComplexPlaces/NonzeroSmoothVector.lean) |
 | ExactTransfers | 1 | [CapelliOperator/CharacterDerivative](CharacterDerivative.lean) → [ExactTransfers/TwistAtInfinity](../../../ExactTransfers/TwistAtInfinity.lean) |
 | HarmonicAnalysis | 1 | [CapelliOperator/DeterminantFormula](DeterminantFormula.lean) → [MatrixFourierTransform/PartialDerivative](../../HarmonicAnalysis/MatrixFourierTransform/PartialDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [ClassFieldTheo
 
 [PotentialAutomorphy/Basic](Basic.lean) → [LocalArtinMap/HeckeCharacterFactors](../../ClassFieldTheory/LocalArtinMap/HeckeCharacterFactors.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L22) at line 22
+## Statement of `tr_add`
 
-~~~lean
-theorem wbc {K : Type} [Field K] [NumberField K] (h : BaseChangeExists ℚ K) : WeakBaseChange ℚ K := fun f _ =>
-~~~
+In this directory, [PotentialAutomorphy.WeakTraceLimits](WeakTraceLimits.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Preliminaries.lean](Preliminaries.lean#L11) at line 11
+- $( \gamma \thinspace \delta : \mathsf{Sys} \thinspace k )$
 
-~~~lean
-theorem s_pre : St_pre := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace ( \gamma + \delta ) = \mathsf{tr} \thinspace \gamma + \mathsf{tr} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_add
+    (γ δ : Sys k) :
+    tr (γ + δ) = tr γ + tr δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitPairing"]
+    m1["WeakTraceLimits"]
+    m2["FromGeometry"]
+    m3["InducedTestForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PotentialAutomorphy.LimitPairing](LimitPairing.lean) · [PotentialAutomorphy.WeakTraceLimits](WeakTraceLimits.lean) · [PotentialAutomorphy.FromGeometry](FromGeometry.lean) · [RationalField.InducedTestForms](../RationalField/InducedTestForms.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalField | 6 | [PotentialAutomorphy/Basic](Basic.lean) → [RationalField/KestenCriterion](../RationalField/KestenCriterion.lean) |
 | UnderRamanujan | 5 | [PotentialAutomorphy/Basic](Basic.lean) → [UnderRamanujan/Coefficients](../UnderRamanujan/Coefficients.lean) |
 | SteinbergConverse | 4 | [PotentialAutomorphy/Basic](Basic.lean) → [SteinbergConverse/ChoiceOfPlaces](../SteinbergConverse/ChoiceOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

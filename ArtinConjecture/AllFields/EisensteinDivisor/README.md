@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [EisensteinDivisor/Statement](Statement.lean) → [EveryField/OrdinaryHypotheses](../EveryField/OrdinaryHypotheses.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `FrobIs.iff`
 
-~~~lean
-structure Gal.GPt.Above (P : GPt F n R) {S : F.Lev} (x : Pt O (S.Tor (n + 1)) R) : Prop where
-~~~
+In this subtree, [Ladder.ProPGroup](Ladder/ProPGroup.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ladder/ProPGroup.lean](Ladder/ProPGroup.lean#L115) at line 115
+- $( H : \mathsf{FrobIs} \thinspace S \thinspace w \thinspace g )$
 
-~~~lean
-theorem eq_one_of_pKer {A B C ι : Type} [CommRing A] [CA.IsCNL A] (hp : (p : A) ∈ maximalIdeal A) [Ring B] [Algebra A B]
-~~~
+The conclusion is
+
+$$
+\mathsf{FrobIs} \thinspace S \thinspace w \thinspace h \leftrightarrow g^{-1} \cdot h \in \mathsf{pKer} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FrobIs.iff
+    (H : FrobIs S w g) :
+    FrobIs S w h ↔ g⁻¹ * h ∈ pKer S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["ProPGroup"]
+    m2["KernelProduct"]
+    m3["Main"]
+    m4["DescentLevel"]
+    m5["TameFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ladder.TowerDefs](Ladder/TowerDefs.lean) · [Ladder.ProPGroup](Ladder/ProPGroup.lean) · [NormalCore.KernelProduct](../../AllFieldsProofs/BaseChange/NormalCore/KernelProduct.lean) · [ProPGroups.Main](../../AllFieldsProofs/BaseChange/ProPGroups/Main.lean) · [Ladder.DescentLevel](Ladder/DescentLevel.lean) · [GramDeterminants.TameFields](Ladder/GramDeterminants/TameFields.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 24 | [EisensteinDivisor/Statement](Statement.lean) → [EveryField/OrdinaryHypotheses](../EveryField/OrdinaryHypotheses.lean) |
 | Assembly | 2 | [EisensteinDivisor/Statement](Statement.lean) → [Assembly/Generic](../Assembly/Generic.lean) |
 | Complexes | 2 | [Germ/Defs](Continuation/Germ/Defs.lean) → [Complexes/Transitions](../Complexes/Transitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

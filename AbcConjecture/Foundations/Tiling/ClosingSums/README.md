@@ -16,17 +16,42 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [ClosingSums/Approximation](Approximation.lean) → [Tiling/ThickLiouville](../ThickLiouville.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L83) at line 83
+## Statement of `one_le_tileNats`
 
-~~~lean
-theorem approximable_closings [Nonempty V] {F : Flat} (hF : F.Homog) (hT : Integral T) (h0 : T ≠ 0) (y : V → E2)
-~~~
+In this directory, [ClosingSums.Approximation](Approximation.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Closings.lean](Closings.lean#L81) at line 81
+The conclusion is
 
-~~~lean
-theorem near_wordProd (F : Flat) (y : V → E2) (hT : Integral T) (h0 : T ≠ 0) {Y : (∀ v, Zi v × Wo v) → ℚ}
-~~~
+$$
+1 \le \mathsf{tileNats} \thinspace \mathsf{Zi} \thinspace \mathsf{Wo}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_tileNats :
+    1 ≤ tileNats Zi Wo
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Closings"]
+    m1["Approximation"]
+    m2["ThickLiouville"]
+    m3["DefectBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ClosingSums.Closings](Closings.lean) · [ClosingSums.Approximation](Approximation.lean) · [Tiling.ThickLiouville](../ThickLiouville.lean) · [Tiling.DefectBound](../DefectBound.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThickLiouville.lean | 1 | [ClosingSums/Approximation](Approximation.lean) → [Tiling/ThickLiouville](../ThickLiouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

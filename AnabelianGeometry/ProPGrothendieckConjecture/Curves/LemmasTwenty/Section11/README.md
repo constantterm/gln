@@ -16,17 +16,49 @@ One exit from this directory is [Part08](Part08.lean), imported by [Part02/Lemma
 
 [Section11/Part08](Part08.lean) → [Lemmas/Part27](../../../LemmasTwo/Part26/Part02/Lemmas/Part27.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part08.lean](Part08.lean#L19) at line 19
+## Statement of `cocycle_one_apply`
 
-~~~lean
-theorem xt_holds₂ : TowerTracesLemma := towerTracesLemma_of lu_holds₂
-~~~
+In this directory, [Section11.Part02](Part02.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SL.lean](SL.lean#L55) at line 55
+- $( z : Z )$
 
-~~~lean
-theorem sl_of : SL := by
-~~~
+The conclusion is
+
+$$
+E \thinspace 1 \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocycle_one_apply
+    (z : Z) :
+    E 1 z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part31"]
+    m1["Section11.Part02"]
+    m2["Part05.Part02"]
+    m3["Part04"]
+    m4["Part08"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part01.Part31](../../Part01/Part01/Part31.lean) · [Section11.Part02](Part02.lean) · [Part05.Part02](../../Part01/Part05/Part02.lean) · [LemmasTwenty.Part04](../Part04.lean) · [Section11.Part08](Part08.lean) · [FirstLemmas.Part03](../../../LemmasTwo/Part26/Part24/FirstLemmas/Part03.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 5 | [Section11/Part09](Part09.lean) → [Part06/Part07](../../Part06/Part07.lean) |
 | InfiniteGeometricImage | 3 | [Section11/SL](SL.lean) → [Lemmas/Part02](../../../InfiniteGeometricImage/SenTheory/Lemmas/Part02.lean) |
 | LemmasTwentyTwo | 3 | [Section11/Part08](Part08.lean) → [Section01/Part14](../../LemmasTwentyTwo/Section01/Part14.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

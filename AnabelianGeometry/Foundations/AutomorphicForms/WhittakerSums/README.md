@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [WhittakerSums/Statement](Statement.lean) → [Sieve/Basic](../../Curves/Sieve/Basic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L124) at line 124
+## Statement of `mem_LSp_iff_inL₂`
 
-~~~lean
-theorem aOut_of (hF : FunctionFieldDivisorFiniteness) (hB : Base) (h0 : A0L) (h1a : WeylRelationForWhittakerData) (h1b : AllWeylInvariantOnSquarefreeBalls) (hS : SvL)
-~~~
+In this directory, [WhittakerSums.ClassInvariance](ClassInvariance.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationStatements.lean](RelationStatements.lean#L10) at line 10
+- $\lbrace D : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-def RelComp : Prop :=
-~~~
+- $\lbrace f : K \rbrace$
+
+The conclusion is
+
+$$
+f \in B . \mathsf{LSp} \thinspace D \leftrightarrow B . \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp_iff_inL₂
+    {D : B.HDiv ka K}
+    {f : K} :
+    f ∈ B.LSp D ↔ B.InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityRelation"]
+    m1["ClassInvariance"]
+    m2["AffineInvariance"]
+    m3["OnePoleFunctions"]
+    m4["RiemannRochLargeDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerSums.IdentityRelation](IdentityRelation.lean) · [WhittakerSums.ClassInvariance](ClassInvariance.lean) · [WhittakerSums.AffineInvariance](AffineInvariance.lean) · [NormReciprocity.OnePoleFunctions](../../ClassFieldTheory/NormReciprocity/OnePoleFunctions.lean) · [AdditiveCharacterCongruences.RiemannRochLargeDegree](../AdditiveCharacterCongruences/RiemannRochLargeDegree.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdditiveCharacterCongruences | 4 | [WhittakerSums/ClassInvariance](ClassInvariance.lean) → [AdditiveCharacterCongruences/RiemannRochLargeDegree](../AdditiveCharacterCongruences/RiemannRochLargeDegree.lean) |
 | Valuations | 4 | [WhittakerSums/RelationStatements](RelationStatements.lean) → [FunctionFieldPlaces/InfinitelyManyPlaces](../../Valuations/FunctionFieldPlaces/InfinitelyManyPlaces.lean) |
 | LocalFields | 3 | [WhittakerSums/RelationStatements](RelationStatements.lean) → [BallRelation/Composition](../../LocalFields/BallRelation/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

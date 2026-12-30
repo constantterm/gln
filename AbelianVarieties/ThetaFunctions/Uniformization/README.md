@@ -16,17 +16,55 @@ One exit from this directory is [ComplexTorus](ComplexTorus.lean), imported by [
 
 [Uniformization/ComplexTorus](ComplexTorus.lean) → [PrincipalTorus/ModelOnTorus](../PrincipalTorus/ModelOnTorus.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ComplexTorus.lean](ComplexTorus.lean#L189) at line 189
+## Statement of `ne_zero_iff_of_proportional₂`
 
-~~~lean
-theorem exists_tr (A : AbVar K) (e : Qb →+* ℂ) (h : ThetaGeometricPoints.dim A = g) :
-~~~
+In this directory, [Uniformization.OpenStabilizerLemmas](OpenStabilizerLemmas.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeLift.lean](LatticeLift.lean#L14) at line 14
+- $\lbrace x \thinspace y : \iota \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ZarhinCoordinates.lift (h : QuotientThetaModel A X π) (z : ZarhinCoordinates π.ker T l) {γ : Gal K} (f : FixesLevelEight A ε γ) :
-~~~
+- $( h : \mathsf{Pro} \thinspace x \thinspace y )$
+
+- $( j : \iota )$
+
+The conclusion is
+
+$$
+x \thinspace j \ne 0 \leftrightarrow y \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_iff_of_proportional₂
+    {x y : ι → ℂ}
+    (h : Pro x y)
+    (j : ι) :
+    x j ≠ 0 ↔ y j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenStabilizer"]
+    m1["OpenStabilizerLemmas"]
+    m2["OpenStabilizerHom"]
+    m3["Lemmas"]
+    m4["ExistencePart05"]
+    m5["Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Uniformization.OpenStabilizer](OpenStabilizer.lean) · [Uniformization.OpenStabilizerLemmas](OpenStabilizerLemmas.lean) · [Uniformization.OpenStabilizerHom](OpenStabilizerHom.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean) · [Uniformization.ExistencePart05](ExistencePart05.lean) · [Assembly.Homomorphisms](../Assembly/Homomorphisms.lean)
 
 ## Files here
 
@@ -82,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Meromorphic | 6 | [Uniformization/OpenStabilizerHom](OpenStabilizerHom.lean) → [Meromorphic/CompactDomain](../Meromorphic/CompactDomain.lean) |
 | TorusEmbedding | 2 | [Uniformization/OpenStabilizerHom](OpenStabilizerHom.lean) → [TorusEmbedding/ClosedSubgroupLines](../TorusEmbedding/ClosedSubgroupLines.lean) |
 | Exponential | 1 | [Uniformization/OpenStabilizerHom](OpenStabilizerHom.lean) → [Exponential/Morphisms](../Exponential/Morphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

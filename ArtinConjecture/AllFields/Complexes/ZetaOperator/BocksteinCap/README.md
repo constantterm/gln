@@ -16,17 +16,47 @@ One exit from this directory is [BocksteinFamilies](BocksteinFamilies.lean), imp
 
 [BocksteinCap/BocksteinFamilies](BocksteinFamilies.lean) → [ZetaOperator/AmalgamBockstein](../AmalgamBockstein.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BocksteinFamilies.lean](BocksteinFamilies.lean#L58) at line 58
+## Statement of `aug_bc_eq_letter`
 
-~~~lean
-theorem cap_sweep (κ : X.KroneckerData R) {η} (hη : CyclicPatchedModules.deg η = r) {Γ : Subgroup (grp X S a)} {ζ} (hζ : IsCycles (R := R) X S 1 a Γ (deg K * n + r : ℕ) ζ) :
-~~~
+In this directory, [BocksteinCap.Bockstein](Bockstein.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopClass.lean](TopClass.lean#L119) at line 119
+- $( s )$
 
-~~~lean
-theorem exists_top : ∃ (ω : Fix R q (unitSys X S (univ R (τ σ))).Ch) (T : Finset (GA K 1)), ω ∈ DifferentialGrading.X r ∧ d ω = 0 ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} . \mathsf{aug} \thinspace R \thinspace q \thinspace ( \mathsf{bc} \thinspace R \thinspace s ) = \mathsf{letter} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_bc_eq_letter
+    (s) :
+    Cyc.aug R q (bc R s) = letter s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarCapProduct"]
+    m1["Bockstein"]
+    m2["DerivedInvariantsMain"]
+    m3["WordCocycle"]
+    m4["RankOneBockstein"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BocksteinCap.ScalarCapProduct](ScalarCapProduct.lean) · [BocksteinCap.Bockstein](Bockstein.lean) · [ZetaOperator.DerivedInvariantsMain](../DerivedInvariantsMain.lean) · [BocksteinCap.WordCocycle](WordCocycle.lean) · [CapProducts.RankOneBockstein](../../../EveryField/BlockStep/CapProducts/RankOneBockstein.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AmalgamBockstein.lean | 2 | [BocksteinCap/BocksteinFamilies](BocksteinFamilies.lean) → [ZetaOperator/AmalgamBockstein](../AmalgamBockstein.lean) |
 | EveryField | 1 | [BocksteinCap/Bockstein](Bockstein.lean) → [CapProducts/RankOneBockstein](../../../EveryField/BlockStep/CapProducts/RankOneBockstein.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

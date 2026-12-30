@@ -16,17 +16,53 @@ One exit from this directory is [PlaceData](PlaceData.lean), imported by [Height
 
 [PlaceContraction/PlaceData](PlaceData.lean) → [LimitSpace/FormInvariance](../LimitSpace/FormInvariance.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceData.lean](PlaceData.lean#L41) at line 41
+## Statement of `nrm_K_eq`
 
-~~~lean
-theorem contract_inf (hn : 0 < R.n) (h : (LimitPlaceIndex.inf u).IsAdmissiblePlace R) (hZ : R.Config Z z) (hne : α ≠ γ)
-~~~
+In this directory, [PlaceContraction.Contraction](Contraction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Contraction.lean](Contraction.lean#L56) at line 56
+- $( \mathsf{hZ} : \mathsf{Fam} \thinspace R \thinspace Z )$
 
-~~~lean
-theorem contract_of_datum (hn : 0 < R.n) {𝔭 : LimitPlaceIndex} (h : 𝔭.IsAdmissiblePlace R) (hd : 0 < 𝔭.depth R) (hZ : R.Config Z z)
-~~~
+- $( \mathsf{hF} : \mathsf{Fam} \thinspace R \thinspace F )$
+
+$$
+( w : \sigma \times \mathsf{Fin} \thinspace R . n \to \mathbb{R}_{\ge 0} )
+$$
+
+The conclusion is
+
+$$
+\mathsf{nrm} \thinspace ( W . K \thinspace F \thinspace w ) = \mathsf{nrm} \thinspace ( W . K \thinspace Z \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_K_eq
+    (hZ : Fam R Z)
+    (hF : Fam R F)
+    (w : σ × Fin R.n → ℝ≥0) :
+    nrm (W.K F w) = nrm (W.K Z w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Contraction"]
+    m2["LowerBound"]
+    m3["PlaceData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlaceContraction.Variables](Variables.lean) · [PlaceContraction.Contraction](Contraction.lean) · [LimitSpace.LowerBound](../LimitSpace/LowerBound.lean) · [PlaceContraction.PlaceData](PlaceData.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitSpace | 1 | [PlaceContraction/PlaceData](PlaceData.lean) → [LimitSpace/FormInvariance](../LimitSpace/FormInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

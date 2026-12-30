@@ -16,17 +16,58 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ModularEffec
 
 [Tori/Lemmas](Lemmas.lean) → [Relations/Defs](../ModularEffective/Relations/Defs.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L221) at line 221
+## Statement of `mon_zero`
 
-~~~lean
-theorem B4_holds : ZilberPinkTori.B4 := by
-~~~
+In this directory, [Tori.Statement](Statement.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L10) at line 10
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem derivationExtension_holds : DerivationExtension := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( x : \mathsf{Fin} \thinspace n \to F )$
+
+The conclusion is
+
+$$
+\mathsf{mon} \thinspace 0 \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_zero
+    {F : Type}
+    [Field F]
+    {n : ℕ}
+    (x : Fin n → F) :
+    mon 0 x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Modular.Statement"]
+    m1["Tori.Statement"]
+    m2["IsogenyEstimate.<br/>Statement"]
+    m3["ModularCurves.Statement"]
+    m4["Lemmas"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modular.Statement](../Modular/Statement.lean) · [Tori.Statement](Statement.lean) · [IsogenyEstimate.Statement](../../AbelianVarieties/IsogenyEstimate/Statement.lean) · [ModularCurves.Statement](../ModularCurves/Statement.lean) · [Tori.Lemmas](Lemmas.lean) · [Tori.Defs](Defs.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularEffective | 6 | [Tori/Extension](Extension.lean) → [Relations/Defs](../ModularEffective/Relations/Defs.lean) |
 | ModularTori | 2 | [Tori/Defs](Defs.lean) → [ModularTori/Defs](../ModularTori/Defs.lean) |
 | EllipticPowers | 1 | [Tori/Lemmas](Lemmas.lean) → [EllipticPowers/TranscendenceDegreeRank](../EllipticPowers/TranscendenceDegreeRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

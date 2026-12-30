@@ -16,17 +16,60 @@ One exit from this directory is [CompatibleSystems](CompatibleSystems.lean), imp
 
 [PadicExponents/CompatibleSystems](CompatibleSystems.lean) → [Places/Basic](../../Statements/Places/Basic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompatibleSystems.lean](CompatibleSystems.lean#L7) at line 7
+## Statement of `valuation_mul_lt_one_of_mem`
 
-~~~lean
-def LuH (l q₁ D : ℕ) (n n' : ℤ) (la la' : ∀ m : ℕ, ZMod m) : Prop :=
-~~~
+In a related module on the import path, [Places.ResidueSection](../../Valuations/Places/ResidueSection.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModularPowers.lean](ModularPowers.lean#L3) at line 3
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-noncomputable def PadicPowModPrimePower (l : ℕ) [Fact l.Prime] (q0 r a : ℕ) (la : ℤ_[l]) : ZMod (r ^ a) :=
-~~~
+- $\lbrace a \thinspace b : \mathsf{HE} . \mathsf{Cl} \thinspace K \rbrace$
+
+- $( \mathsf{ha} : a \in w )$
+
+- $( \mathsf{hb} : w . \mathsf{valuation} \thinspace b \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace ( a \cdot b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_mul_lt_one_of_mem
+    (w : ValuationSubring (HE.Cl K))
+    {a b : HE.Cl K}
+    (ha : a ∈ w)
+    (hb : w.valuation b < 1) :
+    w.valuation (a * b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ResidueSection"]
+    m2["CompatibleSystems"]
+    m3["RootsModuloLevel"]
+    m4["SmallerCurve"]
+    m5["SingleLevel"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[Places.Basic](../../Statements/Places/Basic.lean) · [Places.ResidueSection](../../Valuations/Places/ResidueSection.lean) · [PadicExponents.CompatibleSystems](CompatibleSystems.lean) · [CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean) · [Places.SmallerCurve](../../Statements/Places/SmallerCurve.lean) · [CharacterSums.SingleLevel](../../LFunctions/CharacterSums/SingleLevel.lean)
 
 ## Files here
 
@@ -54,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 6 | [PadicExponents/CompatibleSystems](CompatibleSystems.lean) → [Places/Basic](../../Statements/Places/Basic.lean) |
 | LFunctions | 2 | [PadicExponents/CompatibleSystems](CompatibleSystems.lean) → [CharacterSums/SingleLevel](../../LFunctions/CharacterSums/SingleLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

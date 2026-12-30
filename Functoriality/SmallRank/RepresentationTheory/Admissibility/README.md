@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [Admissibility/Main](Main.lean) → [FlathSymplectic/Lemmas](../../AutomorphicForms/FlathSymplectic/Lemmas.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `inv_upper`
 
-~~~lean
-theorem fixGL1 : Fix (NormOneDetSubgroup W ι) (((Subgroup.pi univ fun _ => RealOrthogonalSubgroup ι).comap (glPi ι W)).comap (NormOneDetSubgroup W ι).subtype)
-~~~
+In this directory, [Admissibility.PolynomialIdentity](PolynomialIdentity.lean#L872) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialIdentity.lean](PolynomialIdentity.lean#L988) at line 988
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem glPi_emb : IsEmbedding (glPi ι W) :=
-~~~
+- $\lbrace A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \rbrace$
+
+- $( \mathsf{hd} : A . \mathsf{det} \ne 0 )$
+
+- $( h : \forall i \thinspace j , j \lt i \to A \thinspace i \thinspace j = 0 )$
+
+The conclusion is
+
+$$
+\forall i \thinspace j , j \lt i \to A^{-1} \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_upper
+    {n : ℕ}
+    {A : Matrix (Fin n) (Fin n) ℝ}
+    (hd : A.det ≠ 0)
+    (h : ∀ i j, j < i → A i j = 0) :
+    ∀ i j, j < i → A⁻¹ i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongApproximation"]
+    m1["PolynomialIdentity"]
+    m2["RealIwasawa"]
+    m3["PeterWeyl"]
+    m4["Main"]
+    m5["CuspidalAdmissibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [Admissibility.PolynomialIdentity](PolynomialIdentity.lean) · [PoincareSeries.RealIwasawa](../../AutomorphicForms/PoincareSeries/RealIwasawa.lean) · [UnitaryRepresentations.PeterWeyl](../../HarmonicAnalysis/UnitaryRepresentations/PeterWeyl.lean) · [Admissibility.Main](Main.lean) · [SiegelEisenstein.CuspidalAdmissibility](../../AutomorphicForms/SiegelEisenstein/CuspidalAdmissibility.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [Admissibility/Main](Main.lean) → [SmoothVectors/SymplecticEnvelopingAlgebra](../../RealGroups/SmoothVectors/SymplecticEnvelopingAlgebra.lean) |
 | Adeles | 1 | [Admissibility/PolynomialIdentity](PolynomialIdentity.lean) → [UnitaryGroups/IntegrationFormulasAbstract](../../Adeles/UnitaryGroups/IntegrationFormulasAbstract.lean) |
 | HarmonicAnalysis | 1 | [Admissibility/IntegrableIdempotents](IntegrableIdempotents.lean) → [HarishChandraXi/HaarMeasures](../../HarmonicAnalysis/HarishChandraXi/HaarMeasures.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

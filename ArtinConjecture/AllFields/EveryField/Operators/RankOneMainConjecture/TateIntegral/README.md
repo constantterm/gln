@@ -16,17 +16,47 @@ One exit from this directory is [LocalUnit](LocalUnit.lean), imported by [RankOn
 
 [TateIntegral/LocalUnit](LocalUnit.lean) → [ExplicitUnit/FormulaExistence](../ExplicitUnit/FormulaExistence.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalUnit.lean](LocalUnit.lean#L137) at line 137
+## Statement of `perp_mul_uniformizerPow_iff`
 
-~~~lean
-theorem has_unit [Ints p W] [Fits p W] (md : Mod 𝔬.X S) (x : OneSidedWeightCharacter k 𝔨 S W) : x.Has (x.ev (glob _ S (unit 𝔬 W).1)) fun _ χ y =>
-~~~
+In this directory, [TateIntegral.GeometricTail](GeometricTail.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeSeriesTerm.lean](HeckeSeriesTerm.lean#L102) at line 102
+- $\lbrace n \rbrace$
 
-~~~lean
-theorem Dat.euler {C I : Type} [Field C] [Fintype I] {ι : ℂ →+* C} {χ : (Af K)ˣ →* C} (alg : ∀ x, ∃ c, ι c = χ x) (sj : wild j K ⊆ S)
-~~~
+The conclusion is
+
+$$
+\mathsf{Perp} \thinspace e \thinspace ( j \cdot D . \mathsf{pw} \thinspace n ) \leftrightarrow D . \mathsf{lo} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perp_mul_uniformizerPow_iff
+    {n} :
+    Perp e (j * D.pw n) ↔ D.lo ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GeometricTail"]
+    m2["RiemannSums"]
+    m3["EulerProduct"]
+    m4["FourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TateIntegral.Defs](Defs.lean) · [TateIntegral.GeometricTail](GeometricTail.lean) · [TateIntegral.RiemannSums](RiemannSums.lean) · [TateIntegral.EulerProduct](EulerProduct.lean) · [TateIntegral.FourierTransform](FourierTransform.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeSeries | 2 | [TateIntegral/FourierTransform](FourierTransform.lean) → [HeckeSeries/Unfolding](../HeckeSeries/Unfolding.lean) |
 | ExplicitUnit | 1 | [TateIntegral/LocalUnit](LocalUnit.lean) → [ExplicitUnit/FormulaExistence](../ExplicitUnit/FormulaExistence.lean) |
 | MainConjecture.lean | 1 | [TateIntegral/Main](Main.lean) → [RankOneMainConjecture/MainConjecture](../MainConjecture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

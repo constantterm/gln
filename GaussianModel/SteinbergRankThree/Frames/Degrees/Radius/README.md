@@ -16,11 +16,51 @@ One exit from this directory is [MeanComparison](MeanComparison.lean), imported 
 
 [Radius/MeanComparison](MeanComparison.lean) → [Degrees/Radius](../Radius.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MeanComparison.lean](MeanComparison.lean#L63) at line 63
+## Statement of `sub_le_div`
 
-~~~lean
-theorem _root_.Maass.Sys.mean {Ω : Lin} [Tensor Ω] (X : Sys Ω) (k : SubField Ω) {κ : ℝ} (p : 0 < κ) :
-~~~
+In this directory, [Radius.MeanComparison](MeanComparison.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : 0 \lt a )$
+
+- $( l : a \le r )$
+
+- $( h : \forall x \in \mathsf{Icc} \thinspace a \thinspace r , H \thinspace x \le c )$
+
+The conclusion is
+
+$$
+R \thinspace r - R \thinspace a \le ( c - H \thinspace a ) / ( 2 \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_div
+    (p : 0 < a)
+    (l : a ≤ r)
+    (h : ∀ x ∈ Icc a r, H x ≤ c) :
+    R r - R a ≤ (c - H a) / (2 * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanRadiusDefs"]
+    m1["MeanComparison"]
+    m2["Radius"]
+    m3["MeanRadius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Degrees.MeanRadiusDefs](../MeanRadiusDefs.lean) · [Radius.MeanComparison](MeanComparison.lean) · [Degrees.Radius](../Radius.lean) · [SingleScale.MeanRadius](../../../HodgeIndex/SingleScale/MeanRadius.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeIndex | 1 | [Radius/MeanComparison](MeanComparison.lean) → [SingleScale/MeanRadius](../../../HodgeIndex/SingleScale/MeanRadius.lean) |
 | Radius.lean | 1 | [Radius/MeanComparison](MeanComparison.lean) → [Degrees/Radius](../Radius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

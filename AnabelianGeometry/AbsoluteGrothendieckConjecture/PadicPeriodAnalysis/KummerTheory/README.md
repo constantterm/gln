@@ -16,17 +16,55 @@ One exit from this directory is [PolydiscExponential](PolydiscExponential.lean),
 
 [KummerTheory/PolydiscExponential](PolydiscExponential.lean) → [LogarithmOverBase/Main](../../LeafFromCurves/LogarithmOverBase/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolydiscExponential.lean](PolydiscExponential.lean#L187) at line 187
+## Statement of `w_achieve`
 
-~~~lean
-theorem w_pderiv_exp (lam : Fin S.g → Cp) (i : Fin S.g) :
-~~~
+In this directory, [KummerTheory.PolydiscGaussNorm](PolydiscGaussNorm.lean#L36) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialEstimates.lean](ExponentialEstimates.lean#L172) at line 172
+- $\lbrace f : S . \mathsf{PS} \rbrace$
 
-~~~lean
-theorem onePlusPowSmallBound_of (L : Type*) [NormedField L] [IsUltrametricDist L] :
-~~~
+- $( \mathsf{hf} : f \in S . \mathbf{N1} \thinspace \top )$
+
+- $( \mathsf{hpos} : 0 \lt S . \mathsf{gauss} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `PolydiscTateAlgebra`, $\mathbf{N2}$ denotes `gaussWeightTerm`.
+
+The conclusion is
+
+$$
+\exists t , \mathbf{N2} \thinspace S \thinspace f \thinspace t = S . \mathsf{gauss} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma w_achieve
+    {f : S.PS}
+    (hf : f ∈ S.PolydiscTateAlgebra ⊤)
+    (hpos : 0 < S.gauss f) :
+    ∃ t, gaussWeightTerm S f t = S.gauss f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormLemmas"]
+    m1["PolydiscGaussNorm"]
+    m2["PolydiscExponential"]
+    m3["PolynomialApproximation"]
+    m4["Quotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Invariants.NormLemmas](../Invariants/NormLemmas.lean) · [KummerTheory.PolydiscGaussNorm](PolydiscGaussNorm.lean) · [KummerTheory.PolydiscExponential](PolydiscExponential.lean) · [BaseChange.PolynomialApproximation](../ComponentDecomposition/BaseChange/PolynomialApproximation.lean) · [BaseChange.Quotients](../ComponentDecomposition/BaseChange/Quotients.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleWeightOne | 4 | [KummerTheory/PolydiscExponential](PolydiscExponential.lean) → [Restriction/InvariantDerivations](../../SingleWeightOne/MultiplicativeFormalGroup/Restriction/InvariantDerivations.lean) |
 | TriangularTateAlgebras | 2 | [KummerTheory/PolydiscExponential](PolydiscExponential.lean) → [LatticeChain/ExponentialCharacters](../../TriangularTateAlgebras/LatticeChain/ExponentialCharacters.lean) |
 | AlmostOrthogonalBases | 1 | [KummerTheory/KummerLemma](KummerLemma.lean) → [InvariantBasis/Norms](../../AlmostOrthogonalBases/InvariantBasis/Norms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Site](Site.lean), imported by [RankInduction/Pu
 
 [EdgeLemmas/Site](Site.lean) → [Purity/Edge](../Edge.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Site.lean](Site.lean#L190) at line 190
+## Statement of `res_charpoly`
 
-~~~lean
-theorem nonempty_site [Module.Finite W₀ W] (y : IsBase A 𝔶) : ∀ᶠ S in high A, ∀ (ν : NumberedSplittingAlgebra (𝔱.fr n S)) b 𝔰, Seed b 𝔶 S 𝔰 → Nonempty (Site 𝒪 𝔰 ν) := by
-~~~
+In this directory, [EdgeLemmas.DeterminantCharacter](DeterminantCharacter.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L142) at line 142
+- $( P : B [ X ] )$
 
-~~~lean
-theorem Site.atEdge [Module.Finite W₀ W] (σ : Site 𝒪 𝔰 ν) (s : Seed (C.c + b) 𝔶 S 𝔰) {𝔞 : LevelAlphabet 𝔱 S} (G : 𝔞.Generic A 𝔶 (C.c + b)) (kz : 𝔞.HasKatz 𝒪 S) (fo : Forced S 𝔱 𝔦 C)
-~~~
+The conclusion is
+
+$$
+\forall M : \mathsf{Mat} \thinspace n \thinspace B , M . \mathsf{charpoly} . \mathsf{resultant} \thinspace P = ( \mathsf{aeval} \thinspace M \thinspace P ) . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_charpoly
+    (P : B[X]) :
+    ∀ M : Mat n B, M.charpoly.resultant P = (aeval M P).det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DeterminantCharacter"]
+    m2["IdeleCompletion"]
+    m3["SolutionDeterminant"]
+    m4["DiscontinuousPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [EdgeLemmas.DeterminantCharacter](DeterminantCharacter.lean) · [Determinant.IdeleCompletion](../../Determinant/IdeleCompletion.lean) · [Determinant.SolutionDeterminant](../../Determinant/SolutionDeterminant.lean) · [EdgeLemmas.DiscontinuousPoints](DiscontinuousPoints.lean)
 
 ## Subdirectories
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArcLemmas | 2 | [EdgeLemmas/Geometry](Geometry.lean) → [SiteLemmas/Separation](../ArcLemmas/SiteLemmas/Separation.lean) |
 | Edge.lean | 2 | [EdgeLemmas/Site](Site.lean) → [Purity/Edge](../Edge.lean) |
 | PatchedComplexes | 1 | [EdgeLemmas/HeckePolynomials](HeckePolynomials.lean) → [AutomorphicLocus/PureSpecialisation](../../../PatchedComplexes/AutomorphicLocus/PureSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

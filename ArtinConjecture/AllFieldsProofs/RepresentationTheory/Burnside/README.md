@@ -16,17 +16,62 @@ One exit from this directory is [MatrixAlgebras](MatrixAlgebras.lean), imported 
 
 [Burnside/MatrixAlgebras](MatrixAlgebras.lean) → [IrreducibleWeilDeligne/Main](../../AdelicLevels/IrreducibleWeilDeligne/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixAlgebras.lean](MatrixAlgebras.lean#L56) at line 56
+## Statement of `burnside_mat`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Top.BurnsideMat.head_holds : ArtinAllFieldsProofs.Top.BurnsideMat.Head := by
-~~~
+In this directory, [Burnside.MatrixAlgebras](MatrixAlgebras.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def Head : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) )$
+
+$$
+( h : \forall V : \mathsf{Submodule} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n \to K ) , ( \forall A \in S , \forall x \in V , A . \mathsf{mulVec} \thinspace x \in V ) \to V = \bot \lor V = \top )
+$$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{adjoin} \thinspace K \thinspace S = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem burnside_mat
+    {K : Type}
+    [Field K]
+    [IsAlgClosed K]
+    {n : ℕ}
+    (S : Set (Matrix (Fin n) (Fin n) K))
+    (h : ∀ V : Submodule K (Fin n → K), (∀ A ∈ S, ∀ x ∈ V, A.mulVec x ∈ V) → V = ⊥ ∨ V = ⊤) :
+    Algebra.adjoin K S = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MatrixAlgebras"]
+    m2["Main"]
+    m3["WeilDeligneSupercuspidal"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Burnside.Statement](Statement.lean) · [Burnside.MatrixAlgebras](MatrixAlgebras.lean) · [IrreducibleWeilDeligne.Main](../../AdelicLevels/IrreducibleWeilDeligne/Main.lean) · [Count.WeilDeligneSupercuspidal](../../RankInduction/AutomorphicCount/Count/WeilDeligneSupercuspidal.lean)
 
 ## Files here
 
@@ -52,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdelicLevels | 1 | [Burnside/MatrixAlgebras](MatrixAlgebras.lean) → [IrreducibleWeilDeligne/Main](../../AdelicLevels/IrreducibleWeilDeligne/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

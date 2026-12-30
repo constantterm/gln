@@ -16,17 +16,55 @@ One exit from this directory is [CyclotomicTower](CyclotomicTower.lean), importe
 
 [FontaineMazurAllRanks/CyclotomicTower](CyclotomicTower.lean) → [FontaineMazurSmallPrimes/Main](../FontaineMazurSmallPrimes/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicTower.lean](CyclotomicTower.lean#L1416) at line 1416
+## Statement of `out_L`
 
-~~~lean
-theorem cyclotomicPrimeCyclicTower_holds : CyclotomicPrimeCyclicTower := by
-~~~
+In this directory, [FontaineMazurAllRanks.CyclotomicTower](CyclotomicTower.lean#L248) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L1514) at line 1514
+- $\lbrace s : G \rbrace$
 
-~~~lean
-theorem fontaineMazur_all_of_picardLefschetz_disc (pl : DworkPicardLefschetzHypothesis) (disc : DiscHyp) : FontaineMazurRankAtLeastThree :=
-~~~
+- $( \mathsf{hs} : s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace k ) )$
+
+- $( \mathsf{sn} : s \notin \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+s \in \mathsf{Gal} \thinspace ( \mathsf{kp} \thinspace L ) \land s \notin \mathsf{Gal} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma out_L
+    {s : G}
+    (hs : s ∈ Gal (kp k))
+    (sn : s ∉ Gal k) :
+    s ∈ Gal (kp L) ∧ s ∉ Gal L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricSums"]
+    m1["CyclotomicTower"]
+    m2["Statement"]
+    m3["CMFields"]
+    m4["ChoiceOfFields"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicInduction.IsobaricSums](../../AutomorphicForms/AutomorphicInduction/IsobaricSums.lean) · [FontaineMazurAllRanks.CyclotomicTower](CyclotomicTower.lean) · [BrauerDescent.Statement](../../AutomorphicForms/BrauerDescent/Statement.lean) · [Towers.CMFields](../../NumberFields/Towers/CMFields.lean) · [FontaineMazurAllRanks.ChoiceOfFields](ChoiceOfFields.lean) · [FontaineMazurAllRanks.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidualMatchingAllRanks | 2 | [FontaineMazurAllRanks/OddRank](OddRank.lean) → [ResidualMatchingAllRanks/Main](../ResidualMatchingAllRanks/Main.lean) |
 | DworkMonodromyAllRanks | 1 | [FontaineMazurAllRanks/Hypotheses](Hypotheses.lean) → [DworkMonodromyAllRanks/GeometricElements](../DworkMonodromyAllRanks/GeometricElements.lean) |
 | EllipticCurves | 1 | [FontaineMazurAllRanks/HalfIntegralExponentCharacter](HalfIntegralExponentCharacter.lean) → [ModularityOverCMFields/NonintegralJInvariant](../../EllipticCurves/ModularityOverCMFields/NonintegralJInvariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ModelExistence](ModelExistence.lean), imported 
 
 [Fibres/ModelExistence](ModelExistence.lean) → [FarClasses/Parameters](../../Definite/FarClasses/Parameters.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModelExistence.lean](ModelExistence.lean#L21) at line 21
+## Statement of `on_of`
 
-~~~lean
-theorem Setup.exists_base {φ} (s : Setup C φ) : ∃ (Fn : Lin) (_ : Tensor Fn) (_ : Complete Fn) (_ : IsRich Fn) (𝓕 : Functions 𝔾c s.𝔰.Sym s.cut.field.lin Fn) (𝓜 : 𝓕.Framed)
-~~~
+In this directory, [Fibres.BlockPermutations](BlockPermutations.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WidthPullback.lean](WidthPullback.lean#L99) at line 99
+- $\lbrace X : k . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem Joins.pulls_eq (stokes : 𝒜.DeepStokes) (rich : 𝒜.Rich) {f : Fin 2 → _} (p : ∀ i, (A i).cover.Pulls (f i)) : f 0 = f 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( \mathsf{of} \thinspace X ) \leftrightarrow \mathsf{On} \thinspace ( \mathsf{owner} \thinspace^{-1\prime} \thinspace S ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_of
+    {X : k.Sub ι} :
+    On S (of X) ↔ On (owner ⁻¹' S) X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableParts"]
+    m1["BlockPermutations"]
+    m2["Covariances"]
+    m3["BidiagonalBlock"]
+    m4["FieldTower"]
+    m5["ConjugateCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.CountableParts](../../../RankTwo/SecondReduction/Orbits/Galois/CountableParts.lean) · [Fibres.BlockPermutations](BlockPermutations.lean) · [ChargedBits.Covariances](../../../Foundations/ChargedBits/Covariances.lean) · [Hall.BidiagonalBlock](../../../MaassForms/RichFields/Hall/BidiagonalBlock.lean) · [Fibres.FieldTower](FieldTower.lean) · [Fibres.ConjugateCombination](ConjugateCombination.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 3 | [Fibres/ModelExistence](ModelExistence.lean) → [FarClasses/Parameters](../../Definite/FarClasses/Parameters.lean) |
 | Averaging | 1 | [Fibres/BasisTerms](BasisTerms.lean) → [Averaging/ConjugateBasis](../Averaging/ConjugateBasis.lean) |
 | Choices.lean | 1 | [Fibres/BasisTerms](BasisTerms.lean) → [Crossing/Choices](../Choices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

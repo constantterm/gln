@@ -16,17 +16,47 @@ One exit from this directory is [ExceptionalPlaces](ExceptionalPlaces.lean), imp
 
 [SpectralIdentity/ExceptionalPlaces](ExceptionalPlaces.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExceptionalPlaces.lean](ExceptionalPlaces.lean#L162) at line 162
+## Statement of `cc_cc`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.massFormulaOfPieces_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassFormulaOfPieces := ArtinGaloisProofs.MeanTestExceptionalPlaces.j11
-~~~
+In this directory, [SpectralIdentity.ConjugateCompletions](ConjugateCompletions.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateCompletions.lean](ConjugateCompletions.lean#L66) at line 66
+- $( x : k )$
 
-~~~lean
-theorem conjCompletionIsoExists_holds : ConjCompletionIsoExists := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace ( \mathsf{cc} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_cc
+    (x : k) :
+    cc (cc x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["ConjugateCompletions"]
+    m2["CompletionMaps"]
+    m3["ProductOfWitnesses"]
+    m4["SplitConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralIdentity.ConjugatePlaces](ConjugatePlaces.lean) · [SpectralIdentity.ConjugateCompletions](ConjugateCompletions.lean) · [CyclicAction.CompletionMaps](../../Families/CyclicAction/CompletionMaps.lean) · [SpectralIdentity.ProductOfWitnesses](ProductOfWitnesses.lean) · [QuadraticExtensions.SplitConjugation](../../LocalFields/QuadraticExtensions/SplitConjugation.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PeterssonProduct | 2 | [SpectralIdentity/PeterssonSesquilinear](PeterssonSesquilinear.lean) → [PeterssonProduct/HeckeOrthogonality](../PeterssonProduct/HeckeOrthogonality.lean) |
 | LocalFields | 1 | [SpectralIdentity/ConjugateCompletions](ConjugateCompletions.lean) → [QuadraticExtensions/SplitConjugation](../../LocalFields/QuadraticExtensions/SplitConjugation.lean) |
 | SolubleLayers | 1 | [SpectralIdentity/ExceptionalPlaces](ExceptionalPlaces.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

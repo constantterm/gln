@@ -16,17 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ClosedSurfac
 
 [Reduction/Lemmas](Lemmas.lean) → [CompleteCurves/InjectivityLemmas](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/InjectivityLemmas.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L13) at line 13
+## Statement of `red_main_atEveryPrime`
 
-~~~lean
-theorem noStableNoncuspidalClass_of_ext_atEveryPrime {ρ1 : G1 →* MulAut F} {ρ : H0 →* MulAut F} {g n : ℕ} {α β : Fin g → F} {x : Fin n → F}
-~~~
+In this directory, [Reduction.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( \mathsf{hEx} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem red_main_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) : ReductionStatementAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `GenusZeroDataExistAtEveryPrime`, $\mathbf{N2}$ denotes `ReductionStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_main_atEveryPrime
+    (hEx : GenusZeroDataExistAtEveryPrime p) :
+    ReductionStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Reduction.Main"]
+    m2["Statements"]
+    m3["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m4["TowersAndLogarithmic<br/>Forms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.Lemmas](Lemmas.lean) · [Reduction.Main](Main.lean) · [GenusZero.Statements](../../GenusZero/Statements.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [TowersAndLogarithmicForms.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 1 | [Reduction/Lemmas](Lemmas.lean) → [CompleteCurves/InjectivityLemmas](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/InjectivityLemmas.lean) |
 | Main.lean | 1 | [Reduction/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
 | ProPIsomorphisms | 1 | [Reduction/Lemmas](Lemmas.lean) → [Assembly/OneCuspLocal](../../ProPIsomorphisms/Assembly/OneCuspLocal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [TaylorMap](TaylorMap.lean), imported by [LocalF
 
 [Coordinates/TaylorMap](TaylorMap.lean) → [PadicPoints/Defs](../../LocalFields/PadicPoints/Defs.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TaylorMap.lean](TaylorMap.lean#L128) at line 128
+## Statement of `exists_ne_zero_isIntegral_nat_mul`
 
-~~~lean
-theorem sk_tay (h : Std Φ K l) (X : Tow Φ K N) : Tay ((yK Φ K).codRestrict (TowerCoordinateSubring X) (coordinateEval_mem_baseChange_towerRing X)) := by
-~~~
+In this directory, [Coordinates.TaylorMap](TaylorMap.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : \mathsf{Std} \thinspace \Phi \thinspace K \thinspace l )$
 
-~~~lean
-def TowerCoordinateSubring (X : Tow Φ K N) : Subring (BaseFunction Φ) := .closure (X.S ∪ Set.range fun (r : K) _ => r)
-~~~
+- $( r : K )$
+
+The conclusion is
+
+$$
+\exists c : \mathbb{N} , c \ne 0 \land \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( c : \mathbb{C} ) \cdot r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_isIntegral_nat_mul
+    (h : Std Φ K l)
+    (r : K) :
+    ∃ c : ℕ, c ≠ 0 ∧ IsIntegral ℤ ((c : ℂ) * r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates.Defs"]
+    m1["TaylorMap"]
+    m2["FreeFrame"]
+    m3["PadicPoints.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Coordinates.Defs](Defs.lean) · [Coordinates.TaylorMap](TaylorMap.lean) · [Coordinates.FreeFrame](FreeFrame.lean) · [PadicPoints.Defs](../../LocalFields/PadicPoints/Defs.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicPeriodBound | 4 | [Coordinates/FiniteFibres](FiniteFibres.lean) → [Parts/Part08](../../../../PadicPeriodBound/TranscendenceDegreeOne/Parts/Part08.lean) |
 | LocalFields | 2 | [Coordinates/TaylorMap](TaylorMap.lean) → [PadicPoints/Defs](../../LocalFields/PadicPoints/Defs.lean) |
 | NumberFields | 1 | [Coordinates/Defs](Defs.lean) → [DegreeOnePrimes/ChebyshevBound](../../NumberFields/DegreeOnePrimes/ChebyshevBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

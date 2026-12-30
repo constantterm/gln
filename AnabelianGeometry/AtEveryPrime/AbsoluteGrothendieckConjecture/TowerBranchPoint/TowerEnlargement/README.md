@@ -16,17 +16,57 @@ One exit from this directory is [ConjugateCuspidalPlace](ConjugateCuspidalPlace.
 
 [TowerEnlargement/ConjugateCuspidalPlace](ConjugateCuspidalPlace.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateCuspidalPlace.lean](ConjugateCuspidalPlace.lean#L51) at line 51
+## Statement of `mem_conjugateSubgroup_iff_atEveryPrime`
 
-~~~lean
-theorem isCuspidalPlaceAtAllLevels_conjugateTower_atEveryPrime {T T' : PreAtEveryPrime A} {f : X.F} {φ : T.KK ≃+* T'.KK} (hc : IsConjugateTower₂AtEveryPrime T T' f φ)
-~~~
+In this directory, [TowerEnlargement.ConjugateCuspidalPlace](ConjugateCuspidalPlace.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L52) at line 52
+- $( f : X . F )$
 
-~~~lean
-theorem cuspidalPlaceFixedByCuspGroup_of_limitOfZeros₂_atEveryPrime (h : InAtEveryPrime p) (hnc : CuspidalPlaceLimitOfZerosAtEveryPrime p) : CuspidalPlaceFixedByCuspGroupAtEveryPrime p := by
-~~~
+- $( W : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `conjComapSubgroupAtEveryPrime`.
+
+The conclusion is
+
+$$
+v \in \mathbf{N1} \thinspace f \thinspace W \leftrightarrow f \cdot v \cdot f^{-1} \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugateSubgroup_iff_atEveryPrime
+    (f : X.F)
+    (W : Subgroup X.F)
+    (v : X.F) :
+    v ∈ conjComapSubgroupAtEveryPrime f W ↔ f * v * f⁻¹ ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.TowerEnlargement.ConjugateCuspidalPlace"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.TowerEnlargement.ConjugateCuspidalPlace"]
+    m2["Defs"]
+    m3["Level"]
+    m4["CrossedProducts.Notation"]
+    m5["NonsplitLocal<br/>Theorem.Notation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerEnlargement.ConjugateCuspidalPlace](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/TowerEnlargement/ConjugateCuspidalPlace.lean) · [TowerEnlargement.ConjugateCuspidalPlace](ConjugateCuspidalPlace.lean) · [TowerBranchPoint.Defs](../Defs.lean) · [TowerEnlargement.Level](Level.lean) · [CrossedProducts.Notation](../../WeakMarkings/CrossedProducts/Notation.lean) · [NonsplitLocalTheorem.Notation](../../NonsplitLocalTheorem/Notation.lean)
 
 ## Files here
 
@@ -69,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitClassesOfZeros | 2 | [TowerEnlargement/Action](Action.lean) → [LimitClassesOfZeros/PointsAgreeOnCurve](../LimitClassesOfZeros/PointsAgreeOnCurve.lean) |
 | NonsplitLocalTheorem | 1 | [TowerEnlargement/ConjugateCuspidalPlace](ConjugateCuspidalPlace.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 1 | [TowerEnlargement/ConjugateCuspidalPlace](ConjugateCuspidalPlace.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DigitHeight/ProjectionsAndTails](DigitHeight/Pr
 
 [DigitHeight/ProjectionsAndTails](DigitHeight/ProjectionsAndTails.lean) → [Windows/TamePaths](../../../Reciprocity/FontaineMazur/Windows/TamePaths.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DigitHeight/ProjectionsAndTails.lean](DigitHeight/ProjectionsAndTails.lean#L202) at line 202
+## Statement of `exists_exponent_eq`
 
-~~~lean
-theorem HasFullNorm.dist_truncate_le (h : A.HasFullNorm a V) {n : ℕ} {l : ℝ} (pos : 0 < l)
-~~~
+In this subtree, [OneDenominator.Induction](OneDenominator/Induction.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetElimination/Main.lean](JetElimination/Main.lean#L382) at line 382
+- $( \mathsf{hi} : i \le D . s )$
 
-~~~lean
-theorem jet_elimination :
-~~~
+Here $\mathbf{N1}$ denotes `generatorDegree`.
+
+The conclusion is
+
+$$
+\exists f , M = m \thinspace i \cdot D . \mathbf{N1} + f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exponent_eq
+    (hi : i ≤ D.s) :
+    ∃ f, M = m i * D.generatorDegree + f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Line"]
+    m1["Induction"]
+    m2["ClearingDenominators"]
+    m3["IntegralDependence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JetElimination.Line](JetElimination/Line.lean) · [OneDenominator.Induction](OneDenominator/Induction.lean) · [OneDenominator.ClearingDenominators](OneDenominator/ClearingDenominators.lean) · [OneDenominator.IntegralDependence](OneDenominator/IntegralDependence.lean) · [OneDenominator.Main](OneDenominator/Main.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 4 | [DigitHeight/ProjectionsAndTails](DigitHeight/ProjectionsAndTails.lean) → [Windows/TamePaths](../../../Reciprocity/FontaineMazur/Windows/TamePaths.lean) |
 | Vojta | 4 | [WittVanishing/ForcedRelation](ForcedRelation.lean) → [Abc/WittVanishingOnLine](../Vojta/Abc/WittVanishingOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

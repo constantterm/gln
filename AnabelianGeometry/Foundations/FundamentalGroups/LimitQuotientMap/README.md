@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Assemb
 
 [LimitQuotientMap/Existence](Existence.lean) → [Ultraproduct/LimitStatements](../../Assembly/Ultraproduct/LimitStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L98) at line 98
+## Statement of `fixedFieldGermAction_one`
 
-~~~lean
-theorem limitQuotientMapExists_of_layerEqBoundedGerms (hL0 : LimitLayerEqBoundedGerms (U := U) (A := A) (g := g) (p := p) (m := m) (b := b) S nu ze Sf iota pl As) :
-~~~
+In this directory, [LimitQuotientMap.GermAction](GermAction.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Compatibility.lean](Compatibility.lean#L21) at line 21
+- $( y : \mathsf{fixedField} \thinspace \mathsf{Hst} )$
 
-~~~lean
-theorem inducedQuotientMapConjugateGeneral_holds (hD : GermsDetectFrattiniGeneral (U := U) (g := g) (p := p) (m := m) (b := b) S nu ze Sf iota pl As)
-~~~
+Here $\mathbf{N1}$ denotes `FixedFieldGermAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{hI} \thinspace \mathsf{rho} \thinspace 1 \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedFieldGermAction_one
+    (y : fixedField Hst) :
+    FixedFieldGermAction hI rho 1 y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeDegree"]
+    m1["GermAction"]
+    m2["FixedField"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LimitQuotientMap.RelativeDegree](RelativeDegree.lean) · [LimitQuotientMap.GermAction](GermAction.lean) · [LimitQuotientMap.FixedField](FixedField.lean) · [LimitQuotientMap.Existence](Existence.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitLayers | 2 | [LimitQuotientMap/Existence](Existence.lean) → [LimitLayers/GroupIsomorphism](../LimitLayers/GroupIsomorphism.lean) |
 | KummerBounds | 1 | [LimitQuotientMap/DegreeInvariance](DegreeInvariance.lean) → [KummerBounds/RootDegree](../KummerBounds/RootDegree.lean) |
 | LayerGerms | 1 | [LimitQuotientMap/DegreeInvariance](DegreeInvariance.lean) → [LayerGerms/LayerExtension](../LayerGerms/LayerExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

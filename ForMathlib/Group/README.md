@@ -16,17 +16,45 @@ One exit from this directory is [Dickson](Dickson.lean), imported by [Modular/Ga
 
 [Group/Dickson](Dickson.lean) → [Galois/TorsionRepresentation](../Modular/Galois/TorsionRepresentation.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Dickson.lean](Dickson.lean#L242) at line 242
+## Statement of `range_evalSection`
 
-~~~lean
-theorem exists_normal {Γ : Type*} [Group Γ] (ρ : Γ →* GL (Fin 2) (ZMod p))
-~~~
+In this directory, [Group.CuspedFuchsianFamily](CuspedFuchsianFamily.lean#L289) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianIndex.lean](AbelianIndex.lean#L103) at line 103
+- $( y : Y )$
 
-~~~lean
-theorem Set.encard_le_pow_of_torsion_exponent_le {G : Type} [AddCommGroup G] {S : Set G} {Y r : ℕ}
-~~~
+The conclusion is
+
+$$
+( \mathsf{evalSection} \thinspace \Gamma \thinspace y ) . \mathsf{range} = \Gamma \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_evalSection
+    (y : Y) :
+    (evalSection Γ y).range = Γ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Malcev"]
+    m1["CuspedFuchsianFamily"]
+    m2["ProperCovering"]
+    m3["HalfPlane"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Group.Malcev](Malcev.lean) · [Group.CuspedFuchsianFamily](CuspedFuchsianFamily.lean) · [Topology.ProperCovering](../Topology/ProperCovering.lean) · [Uniformization.HalfPlane](../Complex/Uniformization/HalfPlane.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complex | 1 | [Group/CuspedFuchsianFamily](CuspedFuchsianFamily.lean) → [Uniformization/HalfPlane](../Complex/Uniformization/HalfPlane.lean) |
 | GaussianModel | 1 | [Group/Dickson](Dickson.lean) → [SerreUniformity/Intersection](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/Intersection.lean) |
 | GeometryOfNumbers | 1 | [Group/AbelianIndex](AbelianIndex.lean) → [GeometryOfNumbers/Minkowski](../GeometryOfNumbers/Minkowski.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

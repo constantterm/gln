@@ -16,17 +16,51 @@ One exit from this directory is [BlockIwasawa](BlockIwasawa.lean), imported by [
 
 [Haar/BlockIwasawa](BlockIwasawa.lean) → [Family/Haar](../Haar.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [BlockIwasawa.lean](BlockIwasawa.lean#L14) at line 14
+## Statement of `IsClosedSub.mul_mem_iff_left`
 
-~~~lean
-theorem exists_lintegral_block (e : r + s = n) : ∃ c : ℝ≥0, 0 < c ∧
-~~~
+In this directory, [Haar.Basic](Basic.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Volume.lean](Volume.lean#L95) at line 95
+- $( \mathsf{hH} : \mathsf{IsClosedSub} \thinspace H )$
 
-~~~lean
-theorem IsQuot.exists_measure_le (h : IsQuot (global k n ∩ H) H μ) (hH : H = .univ ∨ H = real k n) :
-~~~
+- $( \mathsf{ha} : a \in H )$
+
+- $( g )$
+
+The conclusion is
+
+$$
+a \cdot g \in H \leftrightarrow g \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsClosedSub.mul_mem_iff_left
+    (hH : IsClosedSub H)
+    (ha : a ∈ H)
+    (g) :
+    a * g ∈ H ↔ g ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["AdelicGroup"]
+    m3["QuotientMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Haar.Defs](Defs.lean) · [Haar.Basic](Basic.lean) · [Family.AdelicGroup](../AdelicGroup.lean) · [Haar.QuotientMeasure](QuotientMeasure.lean)
 
 ## Subdirectories
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Haar.lean | 2 | [Haar/BlockIwasawa](BlockIwasawa.lean) → [Family/Haar](../Haar.lean) |
 | GeometricSide | 1 | [Haar/Defs](Defs.lean) → [CoreDecomposition/Stabiliser](../GeometricSide/CoreDecomposition/Stabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

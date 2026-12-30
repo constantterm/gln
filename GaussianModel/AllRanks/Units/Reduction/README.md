@@ -16,17 +16,50 @@ One exit from this directory is [ChangeOfBasis](ChangeOfBasis.lean), imported by
 
 [Reduction/ChangeOfBasis](ChangeOfBasis.lean) → [Values/ChangeOfBasis](../../Values/ChangeOfBasis.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L9) at line 9
+## Statement of `rk_le`
 
-~~~lean
-theorem down_reduce_le (c : Cancel S ⊥ (T.K 0)) (m : T ∈ v.frames) (u : U ∈ v.frames) (width : U.width = T.width) (K : ∀ E, U.K E = c.down (T.K E))
-~~~
+In this directory, [Reduction.SubsheafSections](SubsheafSections.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L104) at line 104
+- $( h : \mathsf{Near} \thinspace W \thinspace T \thinspace E \thinspace Y \thinspace S \thinspace \eta )$
 
-~~~lean
-theorem isRed_reduce {T : Frame Ω G P} {E : Divisor G P} {A : Ω.Sub ι} (m : T ∈ v.frames) (w : E.mass ≤ T.width) (a : v.dom T A) :
-~~~
+- $( c : \mathsf{Fits} \thinspace v \thinspace T \thinspace E )$
+
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace S \le \mathsf{cap} \thinspace \iota \thinspace T \thinspace E \thinspace ( \mathsf{rk} \thinspace Y ) + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le
+    (h : Near W T E Y S η)
+    (c : Fits v T E) :
+    rk S ≤ cap ι T E (rk Y) + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaves.Main"]
+    m1["SubsheafSections"]
+    m2["Reduction.Main"]
+    m3["Basic"]
+    m4["EnoughSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sheaves.Main](../../../Foundations/Sheaves/Main.lean) · [Reduction.SubsheafSections](SubsheafSections.lean) · [Reduction.Main](../../../Foundations/Sheaves/Reduction/Main.lean) · [Reduction.Basic](../../../Foundations/Sheaves/Reduction/Basic.lean) · [Reduction.EnoughSections](EnoughSections.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reduction.lean | 1 | [Reduction/Defs](Defs.lean) → [Units/Reduction](../Reduction.lean) |
 | Values | 1 | [Reduction/ChangeOfBasis](ChangeOfBasis.lean) → [Values/ChangeOfBasis](../../Values/ChangeOfBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

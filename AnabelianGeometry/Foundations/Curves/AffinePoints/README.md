@@ -16,17 +16,53 @@ One exit from this directory is [Homomorphisms](Homomorphisms.lean), imported by
 
 [AffinePoints/Homomorphisms](Homomorphisms.lean) → [FibreFrobeniusTrace/Main](../../Algebra/FibreFrobeniusTrace/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Homomorphisms.lean](Homomorphisms.lean#L18) at line 18
+## Statement of `sub_algebraMap_ne_zero_of_transcendental₄`
 
-~~~lean
-theorem fiber_points_hom_holds : PadicSections.G.FibPtsDefs.PtsHom := by
-~~~
+In this directory, [AffinePoints.KernelMaximal](KernelMaximal.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( y : K )$
 
-~~~lean
-theorem pointsAsAlgebraHoms_holds (hIC : WittFunctionFieldModel.IC) : ModelConstruction.PointsAsAlgebraHoms := by
-~~~
+- $( \mathsf{hT} : \mathsf{Transcendental} \thinspace k \thinspace y )$
+
+- $( a : k )$
+
+The conclusion is
+
+$$
+y - \mathsf{algebraMap} \thinspace k \thinspace K \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_algebraMap_ne_zero_of_transcendental₄
+    (y : K)
+    (hT : Transcendental k y)
+    (a : k) :
+    y - algebraMap k K a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["KernelMaximal"]
+    m2["AffinePoints.Main"]
+    m3["FinitePoints"]
+    m4["PointSplitting.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FrobeniusModels.Points](../../Algebra/FrobeniusModels/Points.lean) · [AffinePoints.KernelMaximal](KernelMaximal.lean) · [AffinePoints.Main](Main.lean) · [PointSplitting.FinitePoints](../PointSplitting/FinitePoints.lean) · [PointSplitting.Main](../PointSplitting/Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Algebra | 1 | [AffinePoints/Homomorphisms](Homomorphisms.lean) → [FibreFrobeniusTrace/Main](../../Algebra/FibreFrobeniusTrace/Main.lean) |
 | PointSplitting | 1 | [AffinePoints/Main](Main.lean) → [PointSplitting/Main](../PointSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

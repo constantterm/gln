@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GL3/ConverseTheo
 
 [AutomorphyOnAverage/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `left_div`
 
-~~~lean
-theorem averageTheorem (dual : HasDualSums F) (fam : HasFamilies F) : F.AverageTheorem := by
-~~~
+In this directory, [AutomorphyOnAverage.IntervalGrid](IntervalGrid.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoGrowth.lean](NoGrowth.lean#L152) at line 152
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem Decays.conclude (P : F.ImaginaryQuadraticCuspFormHypotheses) : ∃ l : Multiset F.Form, ∃ δ' > (0 : ℝ),
-~~~
+The conclusion is
+
+$$
+\mathsf{left} \thinspace K \thinspace ( i / ( 4 \cdot K ) ) = i / ( 4 \cdot K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left_div
+    (i : ℤ) :
+    left K (i / (4 * K)) = i / (4 * K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["IntervalGrid"]
+    m2["PrimeSums"]
+    m3["Coefficients"]
+    m4["NoGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheorem.Basic](../Basic.lean) · [AutomorphyOnAverage.IntervalGrid](IntervalGrid.lean) · [NarrowPolynomials.PrimeSums](../NarrowPolynomials/PrimeSums.lean) · [AutomorphyOnAverage.Coefficients](Coefficients.lean) · [AutomorphyOnAverage.NoGrowth](NoGrowth.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromFamily.lean | 1 | [AutomorphyOnAverage/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

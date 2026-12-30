@@ -16,17 +16,52 @@ One exit from this directory is [TowerPrescribedCompletion](TowerPrescribedCompl
 
 [LiftingTheorems/TowerPrescribedCompletion](TowerPrescribedCompletion.lean) → [AutomorphyLifting/LiftingTheorems](../AutomorphyLifting/LiftingTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerPrescribedCompletion.lean](TowerPrescribedCompletion.lean#L331) at line 331
+## Statement of `ex_prime`
 
-~~~lean
-theorem tow (hFl : PolarisedDeformation.K.Fl) (hIm : PolarisedDeformation.H.ImUp) : AutomorphyLifting.T.Tow := by
-~~~
+In this directory, [LiftingTheorems.FrobeniusRatioPlaces](FrobeniusRatioPlaces.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrystallineWeights.lean](CrystallineWeights.lean#L467) at line 467
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem hsB0 (hFl : PolarisedDeformation.K.Fl) (hSim : PolarisedDeformation.K.Sim) (hF : AutomorphyLifting.T.HarrisInducedUnramifiedExists) (hA : AutomorphyLifting.T.AdequateTensorInduced) (hIm : Polari…
-~~~
+- $( h : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ex_prime
+    {P : Ideal Zb}
+    (h : P.IsMaximal) :
+    ∃ p : ℕ, p.Prime ∧ (p : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractDatum"]
+    m1["FrobeniusRatioPlaces"]
+    m2["SupportTransport"]
+    m3["SphericalHeckeOperators"]
+    m4["LiftingTheorems"]
+    m5["CoefficientField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefiniteUnitaryGroups.AbstractDatum](../../AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [LiftingTheorems.FrobeniusRatioPlaces](FrobeniusRatioPlaces.lean) · [LocalComponents.SupportTransport](../../AutomorphicForms/LocalComponents/SupportTransport.lean) · [ParahoricTypes.SphericalHeckeOperators](../../PadicGroups/ParahoricTypes/SphericalHeckeOperators.lean) · [AutomorphyLifting.LiftingTheorems](../AutomorphyLifting/LiftingTheorems.lean) · [LiftingEveryRank.CoefficientField](../LiftingEveryRank/CoefficientField.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftingAnyWeight | 3 | [LiftingTheorems/TowerPrescribedCompletion](TowerPrescribedCompletion.lean) → [LiftingAnyWeight/MonodromyLifting](../LiftingAnyWeight/MonodromyLifting.lean) |
 | LiftingEveryRank | 3 | [LiftingTheorems/FrobeniusRatioPlaces](FrobeniusRatioPlaces.lean) → [LiftingEveryRank/CoefficientField](../LiftingEveryRank/CoefficientField.lean) |
 | LocalGlobalCompatibility | 1 | [LiftingTheorems/LiftingTheoremA](LiftingTheoremA.lean) → [LocalGlobalCompatibility/IwahoriBaseChange](../LocalGlobalCompatibility/IwahoriBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

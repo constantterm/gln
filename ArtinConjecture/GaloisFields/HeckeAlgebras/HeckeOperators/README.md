@@ -16,11 +16,55 @@ One exit from this directory is [CosetConjugation](CosetConjugation.lean), impor
 
 [HeckeOperators/CosetConjugation](CosetConjugation.lean) → [HeckeWords/Assembly](../HeckeWords/Assembly.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CosetConjugation.lean](CosetConjugation.lean#L87) at line 87
+## Statement of `mul_jFin_eq_jFin_conj_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralComparisonPremises.hkR_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralComparisonPremises.HkR := by
-~~~
+In this directory, [HeckeOperators.CosetConjugation](CosetConjugation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+- $( h : \mathbf{N1} . G \thinspace k \thinspace r )$
+
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `finitePlaceEmbedding`.
+
+The conclusion is
+
+$$
+h \cdot \mathbf{N1} . \mathbf{N2} \thinspace v \thinspace a = \mathbf{N1} . \mathbf{N2} \thinspace v \thinspace ( \mathsf{cpt} \thinspace v \thinspace h \cdot a \cdot ( \mathsf{cpt} \thinspace v \thinspace h )^{-1} ) \cdot h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_jFin_eq_jFin_conj_mul
+    (v : RamanujanSelberg.Pl k)
+    (h : RamanujanSelberg.G k r)
+    (a : GL (Fin r) (v.adicCompletion k)) :
+    h * RamanujanSelberg.finitePlaceEmbedding v a = RamanujanSelberg.finitePlaceEmbedding v (cpt v h * a * (cpt v h)⁻¹) * h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConvolutionEigenfunction"]
+    m1["CosetConjugation"]
+    m2["Part01Key07"]
+    m3["HeckeConvolutionCommute"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigenfunctionModule.ConvolutionEigenfunction](../../AutomorphicForms/EigenfunctionModule/ConvolutionEigenfunction.lean) · [HeckeOperators.CosetConjugation](CosetConjugation.lean) · [Parts.Part01Key07](../../Parts/Part01Key07.lean) · [SpectralDecomposition.HeckeConvolutionCommute](../../Statements/SpectralDecomposition/HeckeConvolutionCommute.lean) · [HeckeWords.Assembly](../HeckeWords/Assembly.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeckeWords | 1 | [HeckeOperators/CosetConjugation](CosetConjugation.lean) → [HeckeWords/Assembly](../HeckeWords/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

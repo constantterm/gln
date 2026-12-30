@@ -16,17 +16,59 @@ One exit from this directory is [DegreeFamily](DegreeFamily.lean), imported by [
 
 [FrobeniusCorrespondenceOneClass/DegreeFamily](DegreeFamily.lean) → [FrobeniusDegree/FrobeniusQuotient](../../Valuations/FrobeniusDegree/FrobeniusQuotient.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeFamily.lean](DegreeFamily.lean#L60) at line 60
+## Statement of `rootsField_mono₂`
 
-~~~lean
-theorem levelPartnersInLevelGroup_holds : LevelPartnersInLevelGroup := by
-~~~
+In this directory, [FrobeniusCorrespondenceOneClass.LevelLemmas](LevelLemmas.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( F : \mathsf{Type} )$
 
-~~~lean
-theorem partnerOneClass_holds : PadicSections.G.FrobeniusCorrespondenceLevelClause :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( l : \mathbb{N} )$
+
+- $\lbrace b \thinspace b^{\prime} : \mathbb{N} \rbrace$
+
+- $( h : b \le b^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{rootsField} \thinspace F \thinspace l \thinspace b \le \mathsf{rootsField} \thinspace F \thinspace l \thinspace b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootsField_mono₂
+    (F : Type)
+    [Field F]
+    (l : ℕ)
+    {b b' : ℕ}
+    (h : b ≤ b') :
+    rootsField F l b ≤ rootsField F l b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LevelLemmas"]
+    m2["FromFixedRootCount"]
+    m3["FromGaloisRealisation"]
+    m4["DegreeHomomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusCorrespondenceOneClass.Statement](Statement.lean) · [FrobeniusCorrespondenceOneClass.LevelLemmas](LevelLemmas.lean) · [FrobeniusCorrespondenceOneClass.FromFixedRootCount](FromFixedRootCount.lean) · [FrobeniusCorrespondenceOneClass.FromGaloisRealisation](FromGaloisRealisation.lean) · [FrobeniusCorrespondenceOneClass.DegreeHomomorphism](DegreeHomomorphism.lean)
 
 ## Files here
 
@@ -69,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [FrobeniusCorrespondenceOneClass/Statement](Statement.lean) → [FixedRootCount/Main](../../FieldTheory/FixedRootCount/Main.lean) |
 | Assembly | 1 | [FrobeniusCorrespondenceOneClass/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
 | FrobeniusCorrespondenceLevels | 1 | [FrobeniusCorrespondenceOneClass/DegreeFamily](DegreeFamily.lean) → [FrobeniusCorrespondenceLevels/LimitsOfConjugates](../FrobeniusCorrespondenceLevels/LimitsOfConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

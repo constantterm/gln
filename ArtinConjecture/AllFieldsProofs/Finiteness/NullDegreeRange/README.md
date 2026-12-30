@@ -16,11 +16,58 @@ One exit from this directory is [Basic](Basic.lean), imported by [PatchedComplex
 
 [NullDegreeRange/Basic](Basic.lean) → [ChartFiniteness/DegreeBound](../../PatchedComplexes/ChartFiniteness/DegreeBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L52) at line 52
+## Statement of `within_charted`
 
-~~~lean
-theorem stage_bound {𝒜 : ℕ → Set (Pos D.K)} {V : Tower N D.K R} (tw : IsTower (wild p D.K) V) (ok : y.Ok) (h𝒜 : 𝒜 = ⊥ ∨ 𝒜 = ⊤) :
-~~~
+In this directory, [NullDegreeRange.Basic](Basic.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace V : \mathsf{Tower} \thinspace N \thinspace D . K \thinspace R \rbrace$
+
+- $\lbrace b : \mathbb{N} \rbrace$
+
+- $( z : \forall i , \mathsf{Within} \thinspace b \thinspace ( V \thinspace i ) )$
+
+$$
+( i : \mathsf{StageIndex}_{2} )
+$$
+
+The conclusion is
+
+$$
+\mathsf{Within} \thinspace b \thinspace ( ( D . \mathsf{charted} \thinspace y ) . \mathsf{obj} \thinspace V \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem within_charted
+    {V : Tower N D.K R}
+    {b : ℕ}
+    (z : ∀ i, Within b (V i))
+    (i : StageIndex₂) :
+    Within b ((D.charted y).obj V i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedField"]
+    m1["Basic"]
+    m2["Chart"]
+    m3["FixedFieldDefs"]
+    m4["DegreeBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.FixedField](../../../AllFields/EveryField/PatchedComplexes/FixedField.lean) · [NullDegreeRange.Basic](Basic.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [PatchedComplexes.FixedFieldDefs](../../../AllFields/EveryField/PatchedComplexes/FixedFieldDefs.lean) · [ChartFiniteness.DegreeBound](../../PatchedComplexes/ChartFiniteness/DegreeBound.lean)
 
 ## Files here
 
@@ -45,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [NullDegreeRange/Basic](Basic.lean) → [ChartFiniteness/DegreeBound](../../PatchedComplexes/ChartFiniteness/DegreeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Shannon](Shannon.lean), imported by [Ramanujan/
 
 [Entropy/Shannon](Shannon.lean) → [Gaussian/Variables](../Variables.lean) → … 9 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shannon.lean](Shannon.lean#L114) at line 114
+## Statement of `rest_fst_eq_iff`
 
-~~~lean
-theorem given_eq_of_gates [Nonempty Ω] [Finite α] (h : ∀ a b, ∃ γ : Equiv.Perm Ω, ∀ x, k' (γ x) = k' x ∧ (k x = a → k (γ x) = b)) :
-~~~
+In this directory, [Entropy.Defs](Defs.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gibbs.lean](Gibbs.lean#L187) at line 187
+- $\lbrace x \thinspace y : A \times B \rbrace$
 
-~~~lean
-theorem ent_pi [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, Fintype (Ω i)] [∀ i, Nonempty (Ω i)] (k : ∀ i, Ω i → A i) :
-~~~
+The conclusion is
+
+$$
+\mathsf{fst} . \mathsf{rest} \thinspace x = \mathsf{fst} . \mathsf{rest} \thinspace y \leftrightarrow x . 2 = y . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_fst_eq_iff
+    {x y : A × B} :
+    fst.rest x = fst.rest y ↔ x.2 = y.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Probability"]
+    m2["Gibbs"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Entropy.Defs](Defs.lean) · [Entropy.Probability](Probability.lean) · [Entropy.Gibbs](Gibbs.lean)
 
 ## Files here
 
@@ -46,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Variables.lean | 1 | [Entropy/Shannon](Shannon.lean) → [Gaussian/Variables](../Variables.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [TaylorWilesParahoric](TaylorWilesParahoric.lean
 
 [Parahorics/TaylorWilesParahoric](TaylorWilesParahoric.lean) → [InducedModules/LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorWilesParahoric.lean](TaylorWilesParahoric.lean#L968) at line 968
+## Statement of `valued_le_one_of_mem_heckeDoubleCoset`
 
-~~~lean
-theorem locSatQ_holds : LocSatQ := ParahoricLocalSatake.locSatQ_of ParahoricCosetRepresentatives.qRep_holds ParahoricCosetCount.qCount_holds
-~~~
+In this directory, [Parahorics.TaylorWilesParahoric](TaylorWilesParahoric.lean#L623) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockIwasawa.lean](BlockIwasawa.lean#L145) at line 145
+- $\lbrace N \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem levMem_holds : LevMem := fun _ _ _ _ K x => LeftCosetSum.mem_iff K x
-~~~
+- $\lbrace c : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fv} \thinspace F \thinspace w ) \rbrace$
+
+- $( h : c \in \mathbf{N1} \thinspace w \thinspace N \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `DoubleCosetEntryConditions`.
+
+The conclusion is
+
+$$
+\forall i \thinspace j , \mathsf{Valued} . v \thinspace ( c . \mathsf{val} \thinspace i \thinspace j ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valued_le_one_of_mem_heckeDoubleCoset
+    {N k : ℕ}
+    {c : GL (Fin N) (Fv F w)}
+    (h : c ∈ DoubleCosetEntryConditions w N k) :
+    ∀ i j, Valued.v (c.val i j) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixGroups"]
+    m1["TaylorWilesParahoric"]
+    m2["Topology"]
+    m3["AbstractDatum"]
+    m4["OpenParahoric"]
+    m5["LevelChanged<br/>AtSplitPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.MatrixGroups](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/MatrixGroups.lean) · [Parahorics.TaylorWilesParahoric](TaylorWilesParahoric.lean) · [AdelicGroups.Topology](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/Topology.lean) · [DefiniteUnitaryGroups.AbstractDatum](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [Parahorics.OpenParahoric](OpenParahoric.lean) · [InducedModules.LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [Parahorics/BlockIwasawa](BlockIwasawa.lean) → [LocalGlobalCompatibility/SiegelSatakeData](../../Assembly/LocalGlobalCompatibility/SiegelSatakeData.lean) |
 | JacquetModules | 3 | [Parahorics/ProPIwahori](ProPIwahori.lean) → [JacquetModules/CommutingActions](../JacquetModules/CommutingActions.lean) |
 | ClassFieldTheory | 1 | [Parahorics/TaylorWilesParahoric](TaylorWilesParahoric.lean) → [RayClassCharacters/UnramifiedPlaces](../../ClassFieldTheory/RayClassCharacters/UnramifiedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

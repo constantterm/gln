@@ -16,17 +16,56 @@ One exit from this directory is [IntegralFormula](IntegralFormula.lean), importe
 
 [FiltrationDistance/IntegralFormula](IntegralFormula.lean) → [HadamardValuedLattices/FiltrationSum](../FiltrationSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralFormula.lean](IntegralFormula.lean#L111) at line 111
+## Statement of `exists_lt_val_step`
 
-~~~lean
-theorem filtrationDist_sq (x y : Fil L) : filtrationDist x y ^ 2 = ∫ p, (p.1 - p.2) ^ 2 ∂law2 x y := by
-~~~
+In this directory, [FiltrationDistance.JointLaw](JointLaw.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completeness.lean](Completeness.lean#L187) at line 187
+- $( x : \mathsf{Fil} \thinspace L )$
 
-~~~lean
-theorem exists_lim_fil (u : ℕ → Fil L) (h : ∀ N n m, N ≤ n → N ≤ m → filtrationDist (u n) (u m) < (1 / 2) ^ N) :
-~~~
+- $( a : \mathbb{R} )$
+
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists b \lt a , \mathsf{val} \thinspace ( x . \mathsf{step} \thinspace b ) \lt \mathsf{val} \thinspace ( x . \mathsf{step} \thinspace a ) + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_val_step
+    (x : Fil L)
+    (a : ℝ)
+    {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ b < a, val (x.step b) < val (x.step a) + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaneMeasures"]
+    m1["JointLaw"]
+    m2["Filtration"]
+    m3["Inequalities"]
+    m4["FiltrationJointLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiltrationDistance.PlaneMeasures](PlaneMeasures.lean) · [FiltrationDistance.JointLaw](JointLaw.lean) · [HadamardValuedLattices.Filtration](../Filtration.lean) · [ValuedLattices.Inequalities](../../Preliminaries/ValuedLattices/Inequalities.lean) · [HadamardValuedLattices.FiltrationJointLaw](../FiltrationJointLaw.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [FiltrationDistance/IntegralFormula](IntegralFormula.lean) → [UniformVariables/DistancesToSteps](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/UniformVariables/DistancesToSteps.lean) |
 | FiltrationJointLaw.lean | 1 | [FiltrationDistance/JointLaw](JointLaw.lean) → [HadamardValuedLattices/FiltrationJointLaw](../FiltrationJointLaw.lean) |
 | FiltrationSum.lean | 1 | [FiltrationDistance/IntegralFormula](IntegralFormula.lean) → [HadamardValuedLattices/FiltrationSum](../FiltrationSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

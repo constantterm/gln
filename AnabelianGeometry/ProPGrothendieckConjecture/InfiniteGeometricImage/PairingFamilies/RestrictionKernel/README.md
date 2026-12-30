@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [RestrictionKernel/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `invCharacter_apply_ne_one`
 
-~~~lean
-theorem k0_of (H : VirtuallySolubleAction.SectionsFoxVectorsFibres ∧ VirtuallySolubleAction.PrimitivesFromValuesAndPairing ∧ VirtuallySolubleAction.SaturatedFamilies₂ ∧ VirtuallySolubleAction.BoundedFun…
-~~~
+In this directory, [RestrictionKernel.Orthogonal](Orthogonal.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthogonal.lean](Orthogonal.lean#L77) at line 77
+- $\lbrace \psi : \mathsf{Pt} \thinspace p \thinspace V \rbrace$
 
-~~~lean
-theorem k0_fill {D : Set V} (Ψ : ContinuousCharacterPoint p V) {z} (hz : z ∈ D) (n : Ψ.1 z ≠ 1) : pq Ψ.1 (cocyclesBoundaryOn D (invCharacter Ψ.1)) ≤ pp (sat (cocyclesBoundaryOn D)) Ψ.1 := by
-~~~
+- $\lbrace y \rbrace$
+
+- $( n : \psi \thinspace y \ne 1 )$
+
+The conclusion is
+
+$$
+\mathsf{invCharacter} \thinspace \psi \thinspace y \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invCharacter_apply_ne_one
+    {ψ : Pt p V}
+    {y}
+    (n : ψ y ≠ 1) :
+    invCharacter ψ y ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rationality"]
+    m1["Orthogonal"]
+    m2["Main"]
+    m3["FixedPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RestrictionKernel.Rationality](Rationality.lean) · [RestrictionKernel.Orthogonal](Orthogonal.lean) · [RestrictionKernel.Main](Main.lean) · [InfiniteGeometricImage.FixedPoints](../../FixedPoints.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FixedPoints.lean | 1 | [RestrictionKernel/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

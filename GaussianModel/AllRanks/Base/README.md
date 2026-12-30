@@ -16,17 +16,47 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [AllRanks/U
 
 [Base/Kernels](Kernels.lean) → [Units/Main](../Units/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L93) at line 93
+## Statement of `const_iff`
 
-~~~lean
-theorem Descent.IsOver.generated {e : (Sht.line W n).Ext C} (h : IsOver e v) (base : v.base = e.pt 0) (le : (Sht.consts W n).image e.emb ≤ φ.neutral) : φ.Generated := by
-~~~
+In this directory, [Base.FunctionField](FunctionField.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanningFrames.lean](SpanningFrames.lean#L78) at line 78
+- $\lbrace X : L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem Whole.exists_orbit_points_exc_le (h : Whole v w T) (b : v.dom T B) (p : 0 < δ) : ∃ (n : ℕ) (ψ : ℕ → Profile G) (y : ℕ → P), (∀ j, v.Rational (y j)) ∧
-~~~
+The conclusion is
+
+$$
+v . \mathsf{const} \thinspace ( j \thinspace X ) \leftrightarrow \mathsf{Neutral} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_iff
+    {X : L.Sub ι} :
+    v.const (j X) ↔ Neutral X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hulls"]
+    m1["FunctionField"]
+    m2["Systems"]
+    m3["CoordinateAlgebra"]
+    m4["Relations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Base.Hulls](Hulls.lean) · [Base.FunctionField](FunctionField.lean) · [Base.Systems](Systems.lean) · [TameElements.CoordinateAlgebra](../../MaassForms/Descent/TameElements/CoordinateAlgebra.lean) · [Base.Relations](Relations.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Base/Kernels](Kernels.lean) → [Curves/TargetRank](../../FormsAsCovers/ShtukaSquare/Curves/TargetRank.lean) |
 | Growth | 1 | [Base/BoundedHeights](BoundedHeights.lean) → [Growth/Tame](../Growth/Tame.lean) |
 | Values | 1 | [Base/Sizes](Sizes.lean) → [Values/ChangeOfBasis](../Values/ChangeOfBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

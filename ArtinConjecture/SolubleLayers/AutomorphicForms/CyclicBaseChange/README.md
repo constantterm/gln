@@ -16,17 +16,47 @@ One exit from this directory is [ExactAlongTower](ExactAlongTower.lean), importe
 
 [CyclicBaseChange/ExactAlongTower](ExactAlongTower.lean) → [Descent/CyclicBaseChange](../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactAlongTower.lean](ExactAlongTower.lean#L52) at line 52
+## Statement of `onto`
 
-~~~lean
-theorem CycExTC_holds : ArtinGalois.DeepPlaceCyclicExtension.CycExTC := fun F K _ _ _ _ _ _ _ c =>
-~~~
+In this directory, [CyclicBaseChange.CyclicStep](CyclicStep.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolvableTower.lean](SolvableTower.lean#L67) at line 67
+- $( h : \mathsf{IrC} \thinspace x \thinspace n \thinspace \theta )$
 
-~~~lean
-theorem par_inf [IsTotallyComplex k] [IsTotallyComplex K] (e : ∀ φ, isobaricInfinitesimalCharacter A' φ = isobaricInfinitesimalCharacter A (φ.comp (AutomorphicRepresentationsGL.incl h))) (φ) :
-~~~
+The conclusion is
+
+$$
+\exists a , ( \mathsf{Cu} \thinspace a \land \theta = \mathsf{wc} \thinspace x \thinspace a ) \land \mathsf{dm} \thinspace a = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onto
+    (h : IrC x n θ) :
+    ∃ a, (Cu a ∧ θ = wc x a) ∧ dm a = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clifford"]
+    m1["CyclicStep"]
+    m2["GlobalModel"]
+    m3["Independence"]
+    m4["SolvableTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicBaseChange.Clifford](Clifford.lean) · [CyclicBaseChange.CyclicStep](CyclicStep.lean) · [CyclicBaseChange.GlobalModel](GlobalModel.lean) · [CyclicBaseChange.Independence](Independence.lean) · [CyclicBaseChange.SolvableTower](SolvableTower.lean)
 
 ## Subdirectories
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [CyclicBaseChange/ExactAlongTower](ExactAlongTower.lean) → [Descent/CyclicBaseChange](../../../AllFieldsProofs/AutomorphicForms/Descent/CyclicBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

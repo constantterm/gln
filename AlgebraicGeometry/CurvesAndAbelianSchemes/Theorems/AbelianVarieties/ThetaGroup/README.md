@@ -16,17 +16,47 @@ One exit from this directory is [RiemannScalarElements](RiemannScalarElements.le
 
 [ThetaGroup/RiemannScalarElements](RiemannScalarElements.lean) → [RiemannForm/LevelPairingBilinear](../RiemannForm/LevelPairingBilinear.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RiemannScalarElements.lean](RiemannScalarElements.lean#L162) at line 162
+## Statement of `mem_weightZero`
 
-~~~lean
-theorem AlgebraicGeometry.RiemannForm.thetaGroup.existsUnique_isScalarElement_and_isScalarElement_mul
-~~~
+In this directory, [ThetaGroup.SchrodingerFrameOfLevelLifts](SchrodingerFrameOfLevelLifts.lean#L376) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannCentralKernel.lean](RiemannCentralKernel.lean#L157) at line 157
+- $\lbrace m : M \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.RiemannForm.thetaGroup.ker_pt_le_center_and_commutatorElement_mem_ker
-~~~
+The conclusion is
+
+$$
+m \in \mathsf{weightZero} \thinspace e \thinspace V \leftrightarrow \mathsf{IsWeight} \thinspace e \thinspace V \thinspace 0 \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_weightZero
+    {m : M} :
+    m ∈ weightZero e V ↔ IsWeight e V 0 m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeHom"]
+    m1["SchrodingerFrame<br/>OfLevelLifts"]
+    m2["MulAction"]
+    m3["OneAction"]
+    m4["SchrodingerFrame<br/>OfRootedSymmetric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaGroup.BaseChangeHom](BaseChangeHom.lean) · [ThetaGroup.SchrodingerFrameOfLevelLifts](SchrodingerFrameOfLevelLifts.lean) · [ThetaGroup.MulAction](MulAction.lean) · [ThetaGroup.OneAction](OneAction.lean) · [ThetaGroup.SchrodingerFrameOfRootedSymmetric](SchrodingerFrameOfRootedSymmetric.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannForm | 6 | [ThetaGroup/RiemannCentralKernel](RiemannCentralKernel.lean) → [RiemannForm/LevelPairingBilinear](../RiemannForm/LevelPairingBilinear.lean) |
 | Functoriality | 3 | [ThetaGroup/LocalThetaStructureBaseChange](LocalThetaStructureBaseChange.lean) → [AbelianSchemes/DescentFromPoints](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/DescentFromPoints.lean) |
 | MumfordBundle | 3 | [ThetaGroup/RiemannCentralKernel](RiemannCentralKernel.lean) → [MumfordBundle/SquareRootIsMumfordBundle](../MumfordBundle/SquareRootIsMumfordBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

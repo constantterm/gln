@@ -16,17 +16,47 @@ One exit from this directory is [PeriodTheorem/LinearFormsAsTraces](PeriodTheore
 
 [PeriodTheorem/LinearFormsAsTraces](PeriodTheorem/LinearFormsAsTraces.lean) → [MumfordTate/Algebra](../../AbelianVarieties/UniformBounds/MumfordTate/Algebra.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [PeriodTheorem/LinearFormsAsTraces.lean](PeriodTheorem/LinearFormsAsTraces.lean#L108) at line 108
+## Statement of `ex_half`
 
-~~~lean
-theorem k0 : K0 := by
-~~~
+In this subtree, [Theta.Series](PeriodTheorem/Theta/Series.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodTheorem/Assembly.lean](PeriodTheorem/Assembly.lean#L105) at line 105
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem period_theorem : MumfordTateComplexity.PeriodTheoremStatement := leaves.hThmP leaves.hA1 (leaves.hC2 leaves.hA1 (leaves.hA3 leaves.hA2)
-~~~
+The conclusion is
+
+$$
+\mathsf{ex} \thinspace ( n / 2 ) = 1 \lor \mathsf{ex} \thinspace ( n / 2 ) = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_half
+    (n : ℤ) :
+    ex (n / 2) = 1 ∨ ex (n / 2) = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentStatements"]
+    m1["Series"]
+    m2["ThetaSeries"]
+    m3["Assembly"]
+    m4["QuarticRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MumfordTateComplexity.DescentStatements](DescentStatements.lean) · [Theta.Series](PeriodTheorem/Theta/Series.lean) · [GaloisAction.ThetaSeries](../Siegel/GaloisAction/ThetaSeries.lean) · [PeriodTheorem.Assembly](PeriodTheorem/Assembly.lean) · [ThetaDerivatives.QuarticRelation](../SiegelEffective/ThetaDerivatives/QuarticRelation.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [PeriodTheorem/LinearFormsAsTraces](PeriodTheorem/LinearFormsAsTraces.lean) → [LatticeBounds/Projection](../../AbelianVarieties/UniformBounds/LatticeBounds/Projection.lean) |
 | Motives | 3 | [PeriodTheorem/Assembly](PeriodTheorem/Assembly.lean) → [PeriodTheorem/Main](../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/Main.lean) |
 | Shimura | 3 | [PeriodTheorem/Nondegeneracy](PeriodTheorem/Nondegeneracy.lean) → [SiegelSpace/StableLatticeDenominators](../Shimura/SiegelSpace/StableLatticeDenominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

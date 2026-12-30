@@ -16,11 +16,51 @@ One exit from this directory is [Matrices](Matrices.lean), imported by [Analysis
 
 [StarAlgebras/Matrices](Matrices.lean) → [WeylIntegration/Spectral](../../Analysis/WeylIntegration/Spectral.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Matrices.lean](Matrices.lean#L85) at line 85
+## Statement of `exists_perm_hermEigenvalues_hermDiag`
 
-~~~lean
-theorem exists_fullRank [Fintype n] {P : Matrix n n ℂ} (hP : P.PosSemidef) :
-~~~
+In a related module on the import path, [WeylIntegration.Spectral](../../Analysis/WeylIntegration/Spectral.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `hermEigenvalues`.
+
+The conclusion is
+
+$$
+\exists \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) , \mathbf{N1} \thinspace ( \mathsf{hermDiag} \thinspace x ) = x \thinspace \circ \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_perm_hermEigenvalues_hermDiag
+    (x : Fin n → ℝ) :
+    ∃ σ : Equiv.Perm (Fin n), hermEigenvalues (hermDiag x) = x ∘ σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrices"]
+    m1["Spectral"]
+    m2["Relabelling"]
+    m3["Gram"]
+    m4["Cayley"]
+    m5["UnitaryGroups"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[StarAlgebras.Matrices](Matrices.lean) · [WeylIntegration.Spectral](../../Analysis/WeylIntegration/Spectral.lean) · [Combinatorics.Relabelling](../../Combinatorics/Relabelling.lean) · [UnitaryFactors.Gram](../../LinearAlgebra/UnitaryFactors/Gram.lean) · [WeylIntegration.Cayley](../../Analysis/WeylIntegration/Cayley.lean) · [QuantumControl.UnitaryGroups](../../Operators/QuantumControl/UnitaryGroups.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analysis | 1 | [StarAlgebras/Matrices](Matrices.lean) → [WeylIntegration/Spectral](../../Analysis/WeylIntegration/Spectral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

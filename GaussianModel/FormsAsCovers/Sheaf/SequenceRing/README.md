@@ -16,17 +16,44 @@ One exit from this directory is [LimitModule](LimitModule.lean), imported by [Sh
 
 [SequenceRing/LimitModule](LimitModule.lean) → [Growth/UniformBound](../Growth/UniformBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitModule.lean](LimitModule.lean#L128) at line 128
+## Statement of `Absorbs.vol_pos`
 
-~~~lean
-theorem Grows.compare {K E : Type} [OpField K] [AddCommGroup E] [Module ℚ E] {Y : Grand.Variety.Pads K E} {H Q : Val E → ℝ} {e} (h : Grows Y Q e) (ax : Y.Axioms)
-~~~
+In this directory, [SequenceRing.Flatness](Flatness.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L162) at line 162
+The conclusion is
 
-~~~lean
-theorem Grows.hasGraphs (h : T.Grows) {c} (hard : RamanujanBound.HardWith (lin T.K) c) : HasGraphs T.ρ T.Pos atTop T.h T.pencil := fun S sub fin 𝓓 f E η pos => by
-~~~
+$$
+\mathsf{Absorbs} \thinspace X \thinspace W \to 0 \lt X . \mathsf{vol} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Absorbs.vol_pos :
+    Absorbs X W → 0 < X.vol W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RanksVolumes"]
+    m1["Flatness"]
+    m2["BoundedGeneration"]
+    m3["Tower"]
+    m4["Defect"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SequenceRing.RanksVolumes](RanksVolumes.lean) · [SequenceRing.Flatness](Flatness.lean) · [SequenceRing.BoundedGeneration](BoundedGeneration.lean) · [SequenceRing.Tower](Tower.lean) · [Free.Defect](../../MainTheorem/Model/Free/Defect.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 3 | [SequenceRing/LimitModule](LimitModule.lean) → [Growth/UniformBound](../Growth/UniformBound.lean) |
 | MainTheorem | 2 | [SequenceRing/RanksVolumes](RanksVolumes.lean) → [Free/Defect](../../MainTheorem/Model/Free/Defect.lean) |
 | GenericFibre | 1 | [SequenceRing/RanksVolumes](RanksVolumes.lean) → [GenericFibre/Defs](../GenericFibre/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

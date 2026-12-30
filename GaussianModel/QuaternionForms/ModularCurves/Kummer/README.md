@@ -16,17 +16,47 @@ One exit from this directory is [EichlerShimuraCongruence](EichlerShimuraCongrue
 
 [Kummer/EichlerShimuraCongruence](EichlerShimuraCongruence.lean) → [Galois/CohomologyLattice](../Galois/CohomologyLattice.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EichlerShimuraCongruence.lean](EichlerShimuraCongruence.lean#L119) at line 119
+## Statement of `Res.eq_zero`
 
-~~~lean
-theorem Conj.frobenius (c : Conj σ χ χ₁) (c₁ : Conj σ χ₁ χ₂) (hp : p.Prime) (vp : v p < 1)
-~~~
+In this directory, [Kummer.EichlerShimuraCongruence](EichlerShimuraCongruence.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eisenstein.lean](Eisenstein.lean#L64) at line 64
+- $( h : \mathsf{Res} \thinspace v \thinspace z \thinspace x )$
 
-~~~lean
-theorem exists_has {N m : ℕ} [NeZero N] (χ : Gamma0 N →* ℂ) (hm : m ≠ 0) (e : ∀ γ, χ γ ^ m = 1) (up : ∀ γ : Gamma0 N, γ.1 1 0 = 0 → χ γ = 1) :
-~~~
+The conclusion is
+
+$$
+x = 0 \leftrightarrow v \thinspace z \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Res.eq_zero
+    (h : Res v z x) :
+    x = 0 ↔ v z < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rationality"]
+    m1["EichlerShimuraCongruence"]
+    m2["Automorphisms"]
+    m3["Defs"]
+    m4["CohomologyLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Kummer.Rationality](Rationality.lean) · [Kummer.EichlerShimuraCongruence](EichlerShimuraCongruence.lean) · [RationalRelations.Automorphisms](../../../Foundations/SlidingFunctions/RationalRelations/Automorphisms.lean) · [ModularCurves.Defs](../Defs.lean) · [Galois.CohomologyLattice](../Galois/CohomologyLattice.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Galois | 2 | [Kummer/EichlerShimuraCongruence](EichlerShimuraCongruence.lean) → [Galois/CohomologyLattice](../Galois/CohomologyLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

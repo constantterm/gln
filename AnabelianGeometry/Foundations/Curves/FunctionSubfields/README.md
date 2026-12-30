@@ -16,17 +16,51 @@ One exit from this directory is [FiniteIndexSubfield](FiniteIndexSubfield.lean),
 
 [FunctionSubfields/FiniteIndexSubfield](FiniteIndexSubfield.lean) → [DivisorPullbackPushforward/FiniteDegree](../DivisorPullbackPushforward/FiniteDegree.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteIndexSubfield.lean](FiniteIndexSubfield.lean#L9) at line 9
+## Statement of `valuation_algebraMap_eq_one_at_place`
 
-~~~lean
-theorem isFunField_and_finiteDimensional_of_transcendental {F K : Type} [Field F] [Field K] [Algebra F K] (hK : B.IsFunField F K)
-~~~
+In this directory, [FunctionSubfields.TameSymbols](TameSymbols.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameSymbols.lean](TameSymbols.lean#L50) at line 50
+- $( V : \mathsf{HPlace} \thinspace k \thinspace L )$
 
-~~~lean
-theorem isDivOf_algebraMap_zero₄ {c : k} (hc : c ≠ 0) : IsDivOf k L (algebraMap k L c) 0 :=
-~~~
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace L \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_eq_one_at_place
+    (V : HPlace k L)
+    {c : k}
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap k L c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["TameSymbols"]
+    m2["ConstantFunctions"]
+    m3["FixedElementExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [FunctionSubfields.TameSymbols](TameSymbols.lean) · [CharacterSumVanishing.ConstantFunctions](../../LFunctions/CharacterSumVanishing/ConstantFunctions.lean) · [IsotypicPicard.FixedElementExistence](../IsotypicPicard/FixedElementExistence.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantFieldExtension | 2 | [FunctionSubfields/GaloisFundamentalIdentity](GaloisFundamentalIdentity.lean) → [ConstantFieldExtension/SplittingOfPlaces](../ConstantFieldExtension/SplittingOfPlaces.lean) |
 | DivisorPullbackPushforward | 1 | [FunctionSubfields/FiniteIndexSubfield](FiniteIndexSubfield.lean) → [DivisorPullbackPushforward/FiniteDegree](../DivisorPullbackPushforward/FiniteDegree.lean) |
 | IsotypicPicard | 1 | [FunctionSubfields/TameSymbols](TameSymbols.lean) → [IsotypicPicard/FixedElementExistence](../IsotypicPicard/FixedElementExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

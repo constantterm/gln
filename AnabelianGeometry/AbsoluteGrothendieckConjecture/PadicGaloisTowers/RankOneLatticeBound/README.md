@@ -16,17 +16,49 @@ One exit from this directory is [ConjugateVectors](ConjugateVectors.lean), impor
 
 [RankOneLatticeBound/ConjugateVectors](ConjugateVectors.lean) → [WeightZero/Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateVectors.lean](ConjugateVectors.lean#L38) at line 38
+## Statement of `basisImageVectorSet_stab`
 
-~~~lean
-theorem exists_fixes_basis_norm_char_sub_one_eq (hon : AbsoluteGrothendieck.PadicGaloisTowers.CyclotomicTower₂.cyclotomicCharacterSurjectiveMod p) {n1 : ℕ}
-~~~
+In this directory, [RankOneLatticeBound.ConjugateVectors](ConjugateVectors.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L15) at line 15
+- $[ \mathbf{N1} \thinspace ( \mathbf{N2} \thinspace p ) \thinspace M ]$
 
-~~~lean
-def openSubgroupContainsFixer : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `completedMaxUnramified`, $\mathbf{N3}$ denotes `basisImageVectorSet`.
+
+The conclusion is
+
+$$
+\exists \mathsf{n1} , \forall m , \mathsf{n1} \le m \to \mathbf{N3} \thinspace b \thinspace m = \mathbf{N3} \thinspace b \thinspace \mathsf{n1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basisImageVectorSet_stab
+    [FiniteDimensional (completedMaxUnramified p) M] :
+    ∃ n1, ∀ m, n1 ≤ m → basisImageVectorSet b m = basisImageVectorSet b n1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeBoundUnfolded"]
+    m1["ConjugateVectors"]
+    m2["RankOneLattice<br/>Bound.Lifts"]
+    m3["Cocycles"]
+    m4["TateLatticeBound.Lifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankOneLatticeBound.LatticeBoundUnfolded](LatticeBoundUnfolded.lean) · [RankOneLatticeBound.ConjugateVectors](ConjugateVectors.lean) · [RankOneLatticeBound.Lifts](Lifts.lean) · [WeightZero.Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) · [TateLatticeBound.Lifts](../TateLatticeBound/Lifts.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableExtensions | 2 | [RankOneLatticeBound/Statement](Statement.lean) → [StableExtensions/OpenSubgroups](../StableExtensions/OpenSubgroups.lean) |
 | TateLatticeBound | 2 | [RankOneLatticeBound/Statement](Statement.lean) → [TateLatticeBound/Statement](../TateLatticeBound/Statement.lean) |
 | AlmostOrthogonalBases | 1 | [RankOneLatticeBound/Main](Main.lean) → [TwistedTateBound/OpenSubgroup](../../AlmostOrthogonalBases/TwistedTateBound/OpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [LFunctions/Art
 
 [SatakeFamilies/Basic](Basic.lean) → [ArtinLFunctions/AbsoluteValueCharacter](../../LFunctions/ArtinLFunctions/AbsoluteValueCharacter.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L67) at line 67
+## Statement of `Γ_iff`
 
-~~~lean
-theorem all_elementary_family_identities : All SatakeFamilyIdentities₂ := by
-~~~
+In this directory, [SatakeFamilies.TemperedRing](TemperedRing.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultisetComparison.lean](MultisetComparison.lean#L503) at line 503
+- $( f \thinspace g : \mathsf{Fam} \thinspace F )$
 
-~~~lean
-theorem satakeCuspidality_of_pole_criterion : CuspidalityInputs → AdmissibleTransfers → JacquetShalikaClassification → Main → ((∀ (F : Type) [Field F] [NumberField F], SatakeCuspidality.T1 F) ∧
-~~~
+The conclusion is
+
+$$
+\Gamma \thinspace f = \Gamma \thinspace g \leftrightarrow \mathsf{Iso} \thinspace f \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Γ_iff
+    (f g : Fam F) :
+    Γ f = Γ g ↔ Iso f g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIdentities"]
+    m1["TemperedRing"]
+    m2["GaloisConjugate"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cuspidality.LocalIdentities](../Cuspidality/LocalIdentities.lean) · [SatakeFamilies.TemperedRing](TemperedRing.lean) · [BaseChangeCuspidality.GaloisConjugate](../BaseChangeCuspidality/GaloisConjugate.lean) · [Cuspidality.Main](../Cuspidality/Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChangeCuspidality | 9 | [SatakeFamilies/BasedRingComparison](BasedRingComparison.lean) → [BaseChangeCuspidality/GaloisConjugate](../BaseChangeCuspidality/GaloisConjugate.lean) |
 | GaloisRepresentations | 3 | [SatakeFamilies/MultisetComparison](MultisetComparison.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | LFunctions | 1 | [SatakeFamilies/Basic](Basic.lean) → [ArtinLFunctions/AbsoluteValueCharacter](../../LFunctions/ArtinLFunctions/AbsoluteValueCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

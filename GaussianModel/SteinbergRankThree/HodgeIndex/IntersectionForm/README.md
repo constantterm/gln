@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [IntersectionForm/Main](Main.lean) → [HodgeIndex/Classes](../Classes.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `le_meet_iff`
 
-~~~lean
-theorem Variety.nonempty_classes {Ω : Lin} [Tensor Ω] [Complete Ω] (V : Variety Ω) : Nonempty (Classes V.toPolarised) := by
-~~~
+In this directory, [IntersectionForm.GenericSequences](GenericSequences.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [SerreHodge.lean](SerreHodge.lean#L58) at line 58
+The conclusion is
 
-~~~lean
-theorem PositivePartCovers.inter_nonneg {α : Type} {s : Finset α} {c} {X : α → ℕ → Sys Ω} (h : 𝓕.PositivePartCovers s c X) (r : ∀ a ∈ s, 𝓕.Rational (X a))
-~~~
+$$
+C \le \mathsf{meet} \thinspace N \thinspace Y \thinspace E \leftrightarrow C \le N \land \forall y \in E , C \le Y \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_meet_iff :
+    C ≤ meet N Y E ↔ C ≤ N ∧ ∀ y ∈ E, C ≤ Y y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limits"]
+    m1["GenericSequences"]
+    m2["VanishingSubsystems"]
+    m3["NearlyGenericRanks"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Volume.Limits](../Volume/Limits.lean) · [IntersectionForm.GenericSequences](GenericSequences.lean) · [IntersectionForm.VanishingSubsystems](VanishingSubsystems.lean) · [CellLists.NearlyGenericRanks](../../GaussPoints/CellLists/NearlyGenericRanks.lean)
 
 ## Files here
 
@@ -71,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Packing | 1 | [IntersectionForm/VanishingSubsystems](VanishingSubsystems.lean) → [Packing/Words](../Packing/Words.lean) |
 | Padding | 1 | [IntersectionForm/SerreHodge](SerreHodge.lean) → [Padding/SubsystemDimensions](../Padding/SubsystemDimensions.lean) |
 | RiemannTheorem | 1 | [IntersectionForm/SerreHodge](SerreHodge.lean) → [RiemannTheorem/SerreBound](../RiemannTheorem/SerreBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

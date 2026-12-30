@@ -16,17 +16,55 @@ One exit from this directory is [GaussNormMinors](GaussNormMinors.lean), importe
 
 [NormsAndFiniteness/GaussNormMinors](GaussNormMinors.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussNormMinors.lean](GaussNormMinors.lean#L94) at line 94
+## Statement of `nonneg_of_gaussNormBound`
 
-~~~lean
-theorem gaussNormAlgebraBounds_holds₂ (p : ℕ) [Fact p.Prime] : GaussNormAlgebraBounds p := by
-~~~
+In this directory, [NormsAndFiniteness.GaussNormMinors](GaussNormMinors.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmLifts.lean](LogarithmLifts.lean#L39) at line 39
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem groupRingLifting_of_prime (p : ℕ) [Fact p.Prime] : LiftExists p := by
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+- $( H : \mathbf{N2} \thinspace p \thinspace k \thinspace f \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `HasTateGaussNormLe`.
+
+The conclusion is
+
+$$
+0 \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_of_gaussNormBound
+    {f : MvPowerSeries (Fin h) ℂ_[p]}
+    {B : ℝ}
+    (H : HasTateGaussNormLe p k f B) :
+    0 ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorsTateAlgebra"]
+    m1["GaussNormMinors"]
+    m2["AnalyticStatements"]
+    m3["LogarithmLifts"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspRelations.MinorsTateAlgebra](../../DepthTwo/CuspRelations/MinorsTateAlgebra.lean) · [NormsAndFiniteness.GaussNormMinors](GaussNormMinors.lean) · [InnerNilpotentPart.AnalyticStatements](../AnalyticStatements.lean) · [NormsAndFiniteness.LogarithmLifts](LogarithmLifts.lean) · [InnerNilpotentPart.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 3 | [NormsAndFiniteness/GaussNormMinors](GaussNormMinors.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

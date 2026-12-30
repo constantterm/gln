@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusClasses](FrobeniusClasses.lean), impor
 
 [Cover/FrobeniusClasses](FrobeniusClasses.lean) → [BaseExistence/SelectedPrimes](../../../../../Motives/AbelianVarieties/BaseExistence/SelectedPrimes.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusClasses.lean](FrobeniusClasses.lean#L143) at line 143
+## Statement of `mem_stretch`
 
-~~~lean
-theorem Selects.isCode (s : S.Selects θ) (a : IsFieldCode (S.part n) A) : θ.IsCode (inflate A) :=
-~~~
+In this directory, [Cover.Kronecker](Kronecker.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_cover (Θ : Integers.Theta L) (S : Splitting L) (e : ∀ p, S.div p = Θ.primes.div p)
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{stretch} \thinspace a \leftrightarrow p . \mathsf{Prime} \land \mathsf{Real} . \mathsf{log} \thinspace p \in \mathsf{Set} . \mathsf{Ioc} \thinspace a \thinspace ( a + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stretch
+    {a} :
+    p ∈ stretch a ↔ p.Prime ∧ Real.log p ∈ Set.Ioc a (a + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equidistribution"]
+    m1["Kronecker"]
+    m2["Ideles.Main"]
+    m3["FrobeniusInertia"]
+    m4["Cover.Main"]
+    m5["DegreeOnePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hecke.Equidistribution](../../../Hecke/Equidistribution.lean) · [Cover.Kronecker](Kronecker.lean) · [Ideles.Main](../../../Ideles/Main.lean) · [Arithmetic.FrobeniusInertia](../../Arithmetic/FrobeniusInertia.lean) · [Cover.Main](Main.lean) · [RayClass.DegreeOnePrimes](../../../../RankTwo/BaseField/RayClass/DegreeOnePrimes.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [Cover/FrobeniusClasses](FrobeniusClasses.lean) → [Pascal/OrdinaryPrimes](../../../../Varieties/Pascal/OrdinaryPrimes.lean) |
 | AllRanks | 1 | [Cover/Kronecker](Kronecker.lean) → [Cone/LucasCongruence](../../../../AllRanks/ShtukaField/Cone/LucasCongruence.lean) |
 | LanglandsGroup | 1 | [Cover/Main](Main.lean) → [Motives/FrobeniusOfPlace](../../../../LanglandsGroup/AutomorphicForms/Motives/FrobeniusOfPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

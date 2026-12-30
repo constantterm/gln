@@ -16,11 +16,52 @@ One exit from this directory is [Twist](Twist.lean), imported by [Operators/Meas
 
 [DistributionTwist/Twist](Twist.lean) → [MeasureTwist/CharacterTwist](../MeasureTwist/CharacterTwist.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L83) at line 83
+## Statement of `smooth_indicator`
 
-~~~lean
-theorem unit_tw {κ : Set Z → B} (h : IsUnitDist κ) (ψ : Z →* Bˣ) (hψ : IsCont I fun z => (ψ z : B)) :
-~~~
+In this directory, [DistributionTwist.Twist](Twist.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
+
+- $( c : \mathsf{IsClopen} \thinspace U )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( U . \mathsf{indicator} \thinspace ( 1 : Z \to B ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smooth_indicator
+    {U : Set Z}
+    (c : IsClopen U) :
+    IsLocallyConstant (U.indicator (1 : Z → B))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittRing"]
+    m1["Twist"]
+    m2["CharacterTwist"]
+    m3["LocalKappa"]
+    m4["Gluing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Operators.WittRing](../../../AllFields/EveryField/Operators/WittRing.lean) · [DistributionTwist.Twist](Twist.lean) · [MeasureTwist.CharacterTwist](../MeasureTwist/CharacterTwist.lean) · [ThetaKappaNaturality.LocalKappa](../ThetaKappaNaturality/LocalKappa.lean) · [UniversalTwist.Gluing](../UniversalTwist/Gluing.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [DistributionTwist/Twist](Twist.lean) → [MeasureTwist/CharacterTwist](../MeasureTwist/CharacterTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

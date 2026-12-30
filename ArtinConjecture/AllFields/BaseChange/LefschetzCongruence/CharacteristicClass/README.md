@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LefschetzCongrue
 
 [CharacteristicClass/Main](Main.lean) → [Lefschetz/Main](../Lefschetz/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `sec_ne`
 
-~~~lean
-theorem exists_charClass (p : ℕ) [Fact p.Prime] : ∃ h : HomologyTheory p,
-~~~
+In this directory, [CharacteristicClass.FlatLineBundle](FlatLineBundle.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealisationPoints.lean](RealisationPoints.lean#L275) at line 275
+- $( q )$
 
-~~~lean
-theorem exists_lift [CompactSpace T] (g : C(T, SSet.toTop.obj X)) :
-~~~
+The conclusion is
+
+$$
+\exists k , \mathsf{sec} \thinspace \chi \thinspace k \thinspace q \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sec_ne
+    (q) :
+    ∃ k, sec χ k q ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassifyingMap"]
+    m1["FlatLineBundle"]
+    m2["GeneratingSections"]
+    m3["StepFunctionMoments"]
+    m4["EulerClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacteristicClass.ClassifyingMap](ClassifyingMap.lean) · [CharacteristicClass.FlatLineBundle](FlatLineBundle.lean) · [CharacteristicClass.GeneratingSections](GeneratingSections.lean) · [CharacteristicClass.StepFunctionMoments](StepFunctionMoments.lean) · [CharacteristicClass.EulerClass](EulerClass.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KTheory | 1 | [CharacteristicClass/RealisationPoints](RealisationPoints.lean) → [KTheory/FiniteRealisation](../KTheory/FiniteRealisation.lean) |
 | Lefschetz | 1 | [CharacteristicClass/Main](Main.lean) → [Lefschetz/Main](../Lefschetz/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

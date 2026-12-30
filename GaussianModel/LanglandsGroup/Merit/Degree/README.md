@@ -16,17 +16,48 @@ One exit from this directory is [DiagonalLattice](DiagonalLattice.lean), importe
 
 [Degree/DiagonalLattice](DiagonalLattice.lean) → [Merit/Degree](../Degree.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiagonalLattice.lean](DiagonalLattice.lean#L75) at line 75
+## Statement of `mem_graph`
 
-~~~lean
-theorem sum_lenAt_le {V : β → L.Div} (sep : Probe.Separate V) (p : β → α → Prop) [∀ k a, Decidable (p k a)] :
-~~~
+In this directory, [Degree.LatticeModification](LatticeModification.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeModification.lean](LatticeModification.lean#L148) at line 148
+- $\lbrace e : \mathsf{Laurent} . \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-theorem all_slots {c : ι → I → H} {e : I → H → Laurent.Op L} {J : I → H → L.Div} {S : H → Set Site} (inj : ∀ a, (c a).Injective)
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in e . \mathsf{graph} \leftrightarrow e \thinspace ( x \thinspace ( . \mathsf{inl} \thinspace ( ) ) ) = x \thinspace ( . \mathsf{inr} \thinspace ( ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_graph
+    {e : Laurent.Op L}
+    {x} :
+    x ∈ e.graph ↔ e (x (.inl ())) = x (.inr ())
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["LatticeModification"]
+    m2["Main"]
+    m3["DiagonalLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Degree.LatticeModification](LatticeModification.lean) · [Slopes.Main](../../../Foundations/Slopes/Main.lean) · [Degree.DiagonalLattice](DiagonalLattice.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Degree.lean | 1 | [Degree/DiagonalLattice](DiagonalLattice.lean) → [Merit/Degree](../Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

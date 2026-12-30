@@ -16,17 +16,47 @@ One exit from this directory is [MainKey](MainKey.lean), imported by [LinearMeth
 
 [SpectralDisintegration/MainKey](MainKey.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKey.lean](MainKey.lean#L5) at line 5
+## Statement of `q_pos`
 
-~~~lean
-theorem ArtinGalois.ConditionalImplications.weakEigenfunctionOfSphericalClosure_holds : ArtinGalois.ConditionalImplications.WeakEigenfunctionOfSphericalClosure := by
-~~~
+In this directory, [SpectralDisintegration.SpectralSupportKey](SpectralSupportKey.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MomentProblemKey.lean](MomentProblemKey.lean#L13) at line 13
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem kjMom : MomentsDetermineMeasure := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} . q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : RamanujanSelberg.Pl k) :
+    0 < RamanujanSelberg.q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AssemblyKey"]
+    m1["SpectralSupportKey"]
+    m2["JointCalculusKey"]
+    m3["Spectral<br/>RepresentationKey"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpectralDisintegration.AssemblyKey](AssemblyKey.lean) · [SpectralDisintegration.SpectralSupportKey](SpectralSupportKey.lean) · [SpectralDisintegration.JointCalculusKey](JointCalculusKey.lean) · [SpectralDisintegration.SpectralRepresentationKey](SpectralRepresentationKey.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SpectralDisintegration/MainKey](MainKey.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

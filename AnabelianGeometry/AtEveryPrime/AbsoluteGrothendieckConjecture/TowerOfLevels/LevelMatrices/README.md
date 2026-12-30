@@ -16,17 +16,51 @@ One exit from this directory is [BlockCompatibility](BlockCompatibility.lean), i
 
 [LevelMatrices/BlockCompatibility](BlockCompatibility.lean) → [ThetaGenerators/Main](../ThetaGenerators/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockCompatibility.lean](BlockCompatibility.lean#L96) at line 96
+## Statement of `inl_mem_E0_iff_mem_levelSubgroup_zero₂_atEveryPrime`
 
-~~~lean
-theorem levelMatrix_succ_iota_iota₃_atEveryPrime (l : ℕ) {e : ArithSemidirectProduct₂AtEveryPrime A} (he : e ∈ S.E0) (i j : S.J l) :
-~~~
+In this directory, [LevelMatrices.BlockCompatibility](BlockCompatibility.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L99) at line 99
+- $( v : X . F )$
 
-~~~lean
-theorem levelMatricesCocycle_holds₉_atEveryPrime (hI : InAtEveryPrime p) : LevelMatricesCocycleAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `SemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{inl} \thinspace v \in S . \mathsf{E0} \leftrightarrow v \in S . V \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem_E0_iff_mem_levelSubgroup_zero₂_atEveryPrime
+    (v : X.F) :
+    SemidirectProduct.inl v ∈ S.E0 ↔ v ∈ S.V 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.LevelMatrices.BlockCompatibility"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.LevelMatrices.BlockCompatibility"]
+    m2["WeightDecomposition.Main"]
+    m3["LevelMatrices.Main"]
+    m4["ThetaGenerators.Main"]
+    m5["ClusterTransport02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelMatrices.BlockCompatibility](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/LevelMatrices/BlockCompatibility.lean) · [LevelMatrices.BlockCompatibility](BlockCompatibility.lean) · [WeightDecomposition.Main](../WeightDecomposition/Main.lean) · [LevelMatrices.Main](Main.lean) · [ThetaGenerators.Main](../ThetaGenerators/Main.lean) · [Classes.ClusterTransport02](../Classes/ClusterTransport02.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Classes | 1 | [LevelMatrices/BlockCompatibility](BlockCompatibility.lean) → [Classes/ClusterTransport02](../Classes/ClusterTransport02.lean) |
 | FunctionFieldTower | 1 | [LevelMatrices/Main](Main.lean) → [FunctionFieldTower/Action](../FunctionFieldTower/Action.lean) |
 | ProcyclicStabiliser | 1 | [LevelMatrices/Main](Main.lean) → [ProcyclicStabiliser/IndexLowerBound](../ProcyclicStabiliser/IndexLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

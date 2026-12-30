@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Theta/Ma
 
 [LowerBound/Main](Main.lean) → [Theta/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `step_iff`
 
-~~~lean
-theorem LowerProof.size_le {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} {y : ∀ i, W.Flag (Ω i)} (h : I.Tame y) :
-~~~
+In this directory, [LowerBound.ConditionCount](ConditionCount.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneIndex.lean](OneIndex.lean#L88) at line 88
+- $\lbrace q \thinspace \theta \thinspace g : \mathbb{R} \rbrace$
 
-~~~lean
-theorem peaks {C c r : ℝ} {d} (hq : 0 < q) (hs : 0 < s) (hC : 1 ≤ C) (hc : 1 ≤ c) (hω : W.char ω = 0) {U : ℝ} (hU : 0 < U)
-~~~
+- $( \mathsf{hq} : 0 \lt q )$
+
+- $( j : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\theta + j / q \le g \leftrightarrow j \le q \cdot ( g - \theta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_iff
+    {q θ g : ℝ}
+    (hq : 0 < q)
+    (j : ℝ) :
+    θ + j / q ≤ g ↔ j ≤ q * (g - θ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["ConditionCount"]
+    m2["ProofSteps"]
+    m3["OneIndex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chart.Product](../../Chart/Product.lean) · [LowerBound.ConditionCount](ConditionCount.lean) · [Theta.ProofSteps](../ProofSteps.lean) · [LowerBound.OneIndex](OneIndex.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LowerBound/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

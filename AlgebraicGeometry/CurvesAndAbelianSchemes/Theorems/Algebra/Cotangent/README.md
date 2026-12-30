@@ -16,17 +16,49 @@ One exit from this directory is [LinearMapOfSquareZeroLift](LinearMapOfSquareZer
 
 [Cotangent/LinearMapOfSquareZeroLift](LinearMapOfSquareZeroLift.lean) → [CerednikDrinfeld/QuaternionicMultiplicationTangentVectors](../../AbelianVarieties/CerednikDrinfeld/QuaternionicMultiplicationTangentVectors.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LinearMapOfSquareZeroLift.lean](LinearMapOfSquareZeroLift.lean#L35) at line 35
+## Statement of `mul_one`
 
-~~~lean
-theorem AlgHom.exists_cotangent_linearMap_of_fst_eq
-~~~
+In a related module on the import path, [TangentSpaces.DrinfeldTangentSpaceDimensionOfSmooth](../../Schemes/TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareZeroLiftUnique.lean](SquareZeroLiftUnique.lean#L106) at line 106
+- $( t : \mathsf{TJ} \thinspace L \thinspace k \thinspace \mathsf{sk} \thinspace M )$
 
-~~~lean
-theorem AlgHom.existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
-~~~
+The conclusion is
+
+$$
+\mathsf{mul} \thinspace t \thinspace \mathsf{one} = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_one
+    (t : TJ L k sk M) :
+    mul t one = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearMapOf<br/>SquareZeroLift"]
+    m1["DrinfeldTangentSpace<br/>DimensionOfSmooth"]
+    m2["OpenCommand"]
+    m3["QuaternionicMultiplication<br/>TangentVectors"]
+    m4["SquareZeroLiftUnique"]
+    m5["JacobianDual<br/>NumberTorsionPoint"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Cotangent.LinearMapOfSquareZeroLift](LinearMapOfSquareZeroLift.lean) · [TangentSpaces.DrinfeldTangentSpaceDimensionOfSmooth](../../Schemes/TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CerednikDrinfeld.QuaternionicMultiplicationTangentVectors](../../AbelianVarieties/CerednikDrinfeld/QuaternionicMultiplicationTangentVectors.lean) · [Cotangent.SquareZeroLiftUnique](SquareZeroLiftUnique.lean) · [Torsion.JacobianDualNumberTorsionPoint](../../AbelianVarieties/Torsion/JacobianDualNumberTorsionPoint.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [Cotangent/LinearMapOfSquareZeroLift](LinearMapOfSquareZeroLift.lean) → [CerednikDrinfeld/QuaternionicMultiplicationTangentVectors](../../AbelianVarieties/CerednikDrinfeld/QuaternionicMultiplicationTangentVectors.lean) |
 | Schemes | 2 | [Cotangent/LinearMapOfSquareZeroLift](LinearMapOfSquareZeroLift.lean) → [TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth](../../Schemes/TangentSpaces/DrinfeldTangentSpaceDimensionOfSmooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

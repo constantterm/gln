@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/JetCoord
 
 [Lattice/Main](Main.lean) → [JetCoordinates/Main](../../AllJets/JetCoordinates/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `omega_mem_omegaIdeal`
 
-~~~lean
-theorem lat_main : LatticeCoordinatesExist p :=
-~~~
+In this directory, [Lattice.OmegaPowers](OmegaPowers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OmegaPowers.lean](OmegaPowers.lean#L17) at line 17
+- $( h \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem omega_pow_eq_X_pow_add_p_mul (h n j : ℕ) (i : Fin h) :
-~~~
+- $( i : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{om} \thinspace p \thinspace h \thinspace n \thinspace i \in \mathsf{OmegaIdeal} \thinspace p \thinspace h \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omega_mem_omegaIdeal
+    (h n : ℕ)
+    (i : Fin h) :
+    om p h n i ∈ OmegaIdeal p h n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["OmegaPowers"]
+    m2["Continuity"]
+    m3["Saturation"]
+    m4["Span"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [Lattice.OmegaPowers](OmegaPowers.lean) · [Lattice.Continuity](Continuity.lean) · [Lattice.Saturation](Saturation.lean) · [WeightLinearAlgebra.Span](../../OpenGroupSplitting/WeightLinearAlgebra/Span.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OpenGroupSplitting | 2 | [Lattice/Main](Main.lean) → [Assembly/LinkingStatement](../../OpenGroupSplitting/Assembly/LinkingStatement.lean) |
 | AllJets | 1 | [Lattice/Main](Main.lean) → [JetCoordinates/Main](../../AllJets/JetCoordinates/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

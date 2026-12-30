@@ -16,17 +16,49 @@ One exit from this directory is [PolynomialAction](PolynomialAction.lean), impor
 
 [Projectors/PolynomialAction](PolynomialAction.lean) → [Support/Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialAction.lean](PolynomialAction.lean#L120) at line 120
+## Statement of `act_ι`
 
-~~~lean
-theorem sub_tens {i} (h : Subsingleton (Y.X i)) : Subsingleton (((tens g).cx.obj Y).X i) :=
-~~~
+In this directory, [Projectors.PolynomialAction](PolynomialAction.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RieszProjector.lean](RieszProjector.lean#L138) at line 138
+- $( k )$
 
-~~~lean
-theorem exists_cut [ArtinSoluble.CA.IsCNL B] {f : A →+* B} {Y : ArtinAllFields.OperatorCalculus.Cx A} (T : κ → (Y ⟶ Y)) (z : κ) {t} (df : Defines f (maximalIdeal B) (T z) j I t) {u r} (be : Betti u Y r) :
-~~~
+The conclusion is
+
+$$
+\mathsf{act} \thinspace g \thinspace a \thinspace ( . \iota \thinspace B \thinspace k ) = a \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_ι
+    (k) :
+    act g a (.ι B k) = a k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Retracts"]
+    m1["PolynomialAction"]
+    m2["HomotopyOperators"]
+    m3["DiagramChase"]
+    m4["RieszProjector"]
+    m5["Annihilator"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KoszulRetracts.Retracts](../KoszulRetracts/Retracts.lean) · [Projectors.PolynomialAction](PolynomialAction.lean) · [Multiplicities.HomotopyOperators](../Multiplicities/HomotopyOperators.lean) · [Projectors.DiagramChase](DiagramChase.lean) · [Projectors.RieszProjector](RieszProjector.lean) · [Support.Annihilator](../../Automorphy/CriticalPoints/Support/Annihilator.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProductFormula.lean | 3 | [Projectors/DiagramChase](DiagramChase.lean) → [PatchedComplexes/ProductFormula](../ProductFormula.lean) |
 | AllFieldsProofs | 1 | [Projectors/PolynomialAction](PolynomialAction.lean) → [FiniteSlope/CayleyHamiltonMinimal](../../../../AllFieldsProofs/BlockStep/FiniteSlope/CayleyHamiltonMinimal.lean) |
 | AutomorphicLocus | 1 | [Projectors/PolynomialAction](PolynomialAction.lean) → [AutomorphicLocus/ResolvingSummand](../AutomorphicLocus/ResolvingSummand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [MinimalComplexes](MinimalComplexes.lean), impor
 
 [RieszProjector/MinimalComplexes](MinimalComplexes.lean) → [PatchedComplexes/FiniteFreeModel](../../EveryField/PatchedComplexes/FiniteFreeModel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MinimalComplexes.lean](MinimalComplexes.lean#L103) at line 103
+## Statement of `IsHomotopyNilpotent.exists_inv`
 
-~~~lean
-theorem exists_min [IsNoetherianRing R] (P : Cx R) [∀ i, Module.Free R (P.X i)] [∀ i, Module.Finite R (P.X i)] :
-~~~
+In this directory, [RieszProjector.Idempotent](Idempotent.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Naturality.lean](Naturality.lean#L39) at line 39
+- $\lbrace c : \mathsf{HomotopyEnd} \thinspace Z \rbrace$
 
-~~~lean
-theorem fib_proj [IsLocalRing R] (m : Model J z) (m' : Model J w) (hJ : J ≠ ⊤) (h : Null (residue R) (z - w)) (i : ℤ) :
-~~~
+- $( h : \mathbf{N1} \thinspace J \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `IsHomotopyNilpotent`.
+
+The conclusion is
+
+$$
+\exists y , y \cdot ( 1 - c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsHomotopyNilpotent.exists_inv
+    {c : HomotopyEnd Z}
+    (h : IsHomotopyNilpotent J c) :
+    ∃ y, y * (1 - c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalComplexes"]
+    m1["Idempotent"]
+    m2["FunctionalCalculus"]
+    m3["Naturality"]
+    m4["CompletedComplexes"]
+    m5["RankOneProjector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RieszProjector.MinimalComplexes](MinimalComplexes.lean) · [RieszProjector.Idempotent](Idempotent.lean) · [RieszProjector.FunctionalCalculus](FunctionalCalculus.lean) · [RieszProjector.Naturality](Naturality.lean) · [ArcLemmas.CompletedComplexes](../../EveryField/RankInduction/Purity/ArcLemmas/CompletedComplexes.lean) · [Flatness.RankOneProjector](../../EveryField/RankInduction/Purity/Flatness/RankOneProjector.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 6 | [RieszProjector/MinimalComplexes](MinimalComplexes.lean) → [PatchedComplexes/FiniteFreeModel](../../EveryField/PatchedComplexes/FiniteFreeModel.lean) |
 | AllFieldsProofs | 1 | [RieszProjector/FunctionalCalculus](FunctionalCalculus.lean) → [PrimitiveIdempotent/FittingDecomposition](../../../AllFieldsProofs/EveryField/PrimitiveIdempotent/FittingDecomposition.lean) |
 | RieszProjector.lean | 1 | [RieszProjector/Naturality](Naturality.lean) → [RigidSpaces/RieszProjector](../RieszProjector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

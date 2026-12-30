@@ -16,17 +16,54 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Curv
 
 [Tripod/Hypotheses](Hypotheses.lean) → [AffineCurves/Defs](../../Curves/AffineCurves/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L16) at line 16
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-def CrystalMatrixHypotheses {H : Subgroup (HE.GK K)} (F₁ : IntermediateField K (HE.Cl K)) (S₁ : Set (ValuationSubring F₁)) (d : A.Γ →+ A.Γ)
-~~~
+In a related module on the import path, [MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( p : \mathbb{N} )$
 
-~~~lean
-def Tri (k : Type) [Field k] : Set (HPlace k (RatFunc k)) :=
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZero"]
+    m1["Main"]
+    m2["GenericTower.Basic"]
+    m3["Statements"]
+    m4["Hypotheses"]
+    m5["GraphsOfMaps.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedCurves.GenusZero](../MarkedCurves/GenusZero.lean) · [Tripod.Main](Main.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [OrdinaryPlaces.Statements](../../GaloisRepresentations/OrdinaryPlaces/Statements.lean) · [Tripod.Hypotheses](Hypotheses.lean) · [GraphsOfMaps.Basic](../GraphsOfMaps/Basic.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [Tripod/Hypotheses](Hypotheses.lean) → [OrdinaryPlaces/Defs](../../GaloisRepresentations/OrdinaryPlaces/Defs.lean) |
 | Places | 3 | [Tripod/Part02](Part02.lean) → [Places/Basic](../Places/Basic.lean) |
 | RigidGeometry | 2 | [Tripod/Hypotheses](Hypotheses.lean) → [RobbaRing/FrobeniusConnectionModules](../../RigidGeometry/RobbaRing/FrobeniusConnectionModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

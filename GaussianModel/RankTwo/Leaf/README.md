@@ -16,17 +16,47 @@ One exit from this directory is [ColumnBlocks/Frames/Main](ColumnBlocks/Frames/M
 
 [Frames/Main](ColumnBlocks/Frames/Main.lean) → [Types/Main](../Congruence/FibreToQuadrics/Types/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ColumnBlocks/Frames/Main.lean](ColumnBlocks/Frames/Main.lean#L122) at line 122
+## Statement of `mem_tile`
 
-~~~lean
-theorem _root_.RankTwoForms.Points.Far.IsGood.hasColumnBlocks_of_fits {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} {F : Far W}
-~~~
+In this directory, [Leaf.CyclicNets](CyclicNets.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnBlocks/Main.lean](ColumnBlocks/Main.lean#L81) at line 81
+- $\lbrace \theta \rbrace$
 
-~~~lean
-theorem exists_cell (n₁ : ℝ) (n : 0 < n₂) (u : Splits U) (d : 0 < D) (e : 0 < η) : ∃ C s, (𝒯.primes n₁ n₂).IsColumn C U η ∧ C.degree = D / n₂ ∧
-~~~
+The conclusion is
+
+$$
+\theta \in \mathsf{tile} \thinspace d \thinspace i \leftrightarrow \mathsf{index} \thinspace d \thinspace \theta = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tile
+    {θ} :
+    θ ∈ tile d i ↔ index d θ = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AngleTorus"]
+    m1["CyclicNets"]
+    m2["Defs"]
+    m3["TorusFunctions"]
+    m4["Tiles"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattices.AngleTorus](../Lattices/AngleTorus.lean) · [Leaf.CyclicNets](CyclicNets.lean) · [Leaf.Defs](Defs.lean) · [GreenFunction.TorusFunctions](GreenFunction/TorusFunctions.lean) · [SecondReduction.Tiles](../SecondReduction/Tiles.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 12 | [Frames/Main](ColumnBlocks/Frames/Main.lean) → [Types/Main](../Congruence/FibreToQuadrics/Types/Main.lean) |
 | SteinbergForms | 4 | [JetValueComparison/LengthInequalities](JetValueComparison/LengthInequalities.lean) → [TightSplitting/NarrowFactorCorrection](../../SteinbergForms/Canonical/Purity/TightSplitting/NarrowFactorCorrection.lean) |
 | SignComparison | 1 | [Frames/BezoutBound](ColumnBlocks/Frames/BezoutBound.lean) → [Scaling/StableHullBlocks](../SignComparison/Twist/Scaling/StableHullBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/HeckeEigen
 
 [Sheets/Defs](Defs.lean) → [HeckeEigensystems/GaloisDefs](../HeckeEigensystems/GaloisDefs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `torsion_U`
 
-~~~lean
-structure Typed (δ : S.Tor (n + 1) → R) : Prop where
-~~~
+In a related module on the import path, [Monodromy.AmpleLevels](../../Monodromy/AmpleLevels.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{ha} : a \in S . U )$
+
+- $( o : \mathsf{IsOfFinOrder} \thinspace a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{zpowers} \thinspace ( \mathsf{root} \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsion_U
+    (ha : a ∈ S.U)
+    (o : IsOfFinOrder a) :
+    a ∈ zpowers (root S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmpleLevels"]
+    m1["Defs"]
+    m2["Statement"]
+    m3["SetDefs"]
+    m4["GaloisDefs"]
+    m5["FullLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Monodromy.AmpleLevels](../../Monodromy/AmpleLevels.lean) · [Sheets.Defs](Defs.lean) · [EisensteinDivisor.Statement](../../EisensteinDivisor/Statement.lean) · [LiftingRing.SetDefs](../LiftingRing/SetDefs.lean) · [HeckeEigensystems.GaloisDefs](../HeckeEigensystems/GaloisDefs.lean) · [Units.FullLevel](../../BaseChange/Units/FullLevel.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeckeEigensystems | 1 | [Sheets/Defs](Defs.lean) → [HeckeEigensystems/GaloisDefs](../HeckeEigensystems/GaloisDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

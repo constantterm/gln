@@ -16,17 +16,49 @@ One exit from this directory is [Cofinality](Cofinality.lean), imported by [Clos
 
 [Classes/Cofinality](Cofinality.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cofinality.lean](Cofinality.lean#L71) at line 71
+## Statement of `et_add`
 
-~~~lean
-theorem cofinality_of_cuspStatement (hC : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CuspStatement p) : Cof_Of p := by
-~~~
+In this directory, [Classes.ClassStabiliser](ClassStabiliser.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodMapRank.lean](PeriodMapRank.lean#L145) at line 145
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem exists_eta_eq_mul_frm_of_rank_one (hEx : ClosedGroupDataExist p) (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (x : z.G.CC)
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem et_add
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["ClassStabiliser"]
+    m2["TowerStatements"]
+    m3["StepClusters"]
+    m4["EtaClosed"]
+    m5["PairOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.Notation](../Definitions/Notation.lean) · [Classes.ClassStabiliser](ClassStabiliser.lean) · [Definitions.TowerStatements](../Definitions/TowerStatements.lean) · [Classes.StepClusters](StepClusters.lean) · [Visibility.EtaClosed](../Visibility/EtaClosed.lean) · [Visibility.PairOrbits](../Visibility/PairOrbits.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniversalNorms | 2 | [Classes/Cofinality](Cofinality.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) |
 | AtEveryPrime | 1 | [Classes/ClassesOfPoint](ClassesOfPoint.lean) → [Classes/ClassesOfPoint](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Classes/ClassesOfPoint.lean) |
 | PointBlocks | 1 | [Classes/ClassesOfPoint](ClassesOfPoint.lean) → [PointBlocks/AbelianisedHomomorphism](../../PointBlocks/AbelianisedHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

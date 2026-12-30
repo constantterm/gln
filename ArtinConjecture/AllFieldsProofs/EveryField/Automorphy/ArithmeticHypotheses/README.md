@@ -16,17 +16,53 @@ One exit from this directory is [TotallyComplex](TotallyComplex.lean), imported 
 
 [ArithmeticHypotheses/TotallyComplex](TotallyComplex.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TotallyComplex.lean](TotallyComplex.lean#L9) at line 9
+## Statement of `FixedCoverP.mem_iff`
 
-~~~lean
-theorem settingFieldTotallyComplex_holds : SettingFieldTotallyComplex := fun p _ D K _ h =>
-~~~
+In this directory, [ArithmeticHypotheses.FixedTamePlaces](FixedTamePlaces.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedAwayFromP.lean](UnramifiedAwayFromP.lean#L26) at line 26
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem unrOff_holds : UnrOff := by
-~~~
+- $[ \mathsf{hp} : \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( P : \mathsf{QPlace} )$
+
+Here $\mathbf{N1}$ denotes `AlgebraicIntegers`.
+
+The conclusion is
+
+$$
+( p : \mathbf{N1}_{3} ) \in P . \mathsf{ideal} \leftrightarrow P . \mathsf{char} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FixedCoverP.mem_iff
+    (p : ℕ)
+    [hp : Fact p.Prime]
+    (P : QPlace) :
+    (p : AlgebraicIntegers₃) ∈ P.ideal ↔ P.char = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FixedTamePlaces"]
+    m2["Lemmas"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArithmeticHypotheses.Statements](Statements.lean) · [ArithmeticHypotheses.FixedTamePlaces](FixedTamePlaces.lean) · [Monodromy.Lemmas](../../../../AllFields/Monodromy/Lemmas.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [ArithmeticHypotheses/TotallyComplex](TotallyComplex.lean) → [Automorphy/AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
 | CohomologyComparison | 1 | [ArithmeticHypotheses/Statements](Statements.lean) → [CohomologyComparison/SphericalActionPrincipalLevel](../CohomologyComparison/SphericalActionPrincipalLevel.lean) |
 | Devissage | 1 | [ArithmeticHypotheses/Statements](Statements.lean) → [Devissage/CohomologyStatement](../Devissage/CohomologyStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

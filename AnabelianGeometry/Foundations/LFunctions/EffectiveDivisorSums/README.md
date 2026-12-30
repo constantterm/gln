@@ -16,17 +16,50 @@ One exit from this directory is [FiniteFixedPlaces](FiniteFixedPlaces.lean), imp
 
 [EffectiveDivisorSums/FiniteFixedPlaces](FiniteFixedPlaces.lean) → [CharacterSumVanishing/FrobeniusInterpolation](../CharacterSumVanishing/FrobeniusInterpolation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFixedPlaces.lean](FiniteFixedPlaces.lean#L298) at line 298
+## Statement of `deg_single`
 
-~~~lean
-theorem comap_push_iterate_eq_of_fixes (ι : K →+* F) (s : B.ConstantPreservingAut₃ (AlgebraicClosure k) F)
-~~~
+In this directory, [EffectiveDivisorSums.FiniteDegree](FiniteDegree.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NewtonStatement.lean](NewtonStatement.lean#L9) at line 9
+- $( x : X )$
 
-~~~lean
-def effSum {R : Type} [CommRing R] {X : Type} (d : X → ℕ) (c : X → R) (n : ℕ) : R :=
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace d \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace x \thinspace j ) = j \cdot d \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma deg_single
+    (x : X)
+    (j : ℕ) :
+    deg d (Finsupp.single x j) = j * d x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonStatement"]
+    m1["FiniteDegree"]
+    m2["Shift"]
+    m3["PlaceOrbits"]
+    m4["NewtonIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EffectiveDivisorSums.NewtonStatement](NewtonStatement.lean) · [EffectiveDivisorSums.FiniteDegree](FiniteDegree.lean) · [EffectiveDivisorSums.Shift](Shift.lean) · [LPolynomialDegree.PlaceOrbits](../LPolynomialDegree/PlaceOrbits.lean) · [EffectiveDivisorSums.NewtonIdentity](NewtonIdentity.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModEllCongruence | 2 | [EffectiveDivisorSums/NewtonIdentity](NewtonIdentity.lean) → [ModEllCongruence/FromModEll](../ModEllCongruence/FromModEll.lean) |
 | CharacterSumVanishing | 1 | [EffectiveDivisorSums/FiniteFixedPlaces](FiniteFixedPlaces.lean) → [CharacterSumVanishing/FrobeniusInterpolation](../CharacterSumVanishing/FrobeniusInterpolation.lean) |
 | Curves | 1 | [EffectiveDivisorSums/NewtonIdentity](NewtonIdentity.lean) → [CharTwoPointCount/Reduction](../../Curves/CharTwoPointCount/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

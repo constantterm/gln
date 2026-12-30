@@ -16,17 +16,47 @@ One exit from this directory is [LGroup/Statement](LGroup/Statement.lean), impor
 
 [LGroup/Statement](LGroup/Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [LGroup/Statement.lean](LGroup/Statement.lean#L9) at line 9
+## Statement of `outer_eq_outer`
 
-~~~lean
-structure GroupTheory (g n : ℕ) : Prop where
-~~~
+In this subtree, [LGroup.Basic](LGroup/Basic.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LGroup/SplitExtension.lean](LGroup/SplitExtension.lean#L8) at line 8
+- $\lbrace \alpha \thinspace \beta : \mathsf{Aut} \thinspace P \rbrace$
 
-~~~lean
-theorem lGroupTheorem_holds : LGroupTheorem := lGroupTheorem_of_riemannLine
-~~~
+The conclusion is
+
+$$
+\mathsf{outer} \thinspace \alpha = \mathsf{outer} \thinspace \beta \leftrightarrow \exists \gamma , \alpha = \mathsf{inn} \thinspace \gamma \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outer_eq_outer
+    {α β : Aut P} :
+    outer α = outer β ↔ ∃ γ, α = inn γ * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LGroup.Defs"]
+    m1["Basic"]
+    m2["Profinite"]
+    m3["DrinfeldPairs"]
+    m4["Covers.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LGroup.Defs](LGroup/Defs.lean) · [LGroup.Basic](LGroup/Basic.lean) · [LGroup.Profinite](LGroup/Profinite.lean) · [Ihara.DrinfeldPairs](Ihara/DrinfeldPairs.lean) · [Covers.Defs](LGroup/Covers/Defs.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 10 | [Complements/MultiplicityMain](Complements/MultiplicityMain.lean) → [Results/Main](../../Results/Main.lean) |
 | ReciprocityLaw | 7 | [Rigidity/RiemannExistence](Rigidity/RiemannExistence.lean) → [ReciprocityLaw/StrongMain](../ReciprocityLaw/StrongMain.lean) |
 | CoveringTowers | 5 | [Markings/RiemannExistence](LGroup/Markings/RiemannExistence.lean) → [Example/Conclusion](../CoveringTowers/Example/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

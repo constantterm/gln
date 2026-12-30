@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/RankOn
 
 [KatzMeasure/Main](Main.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `signed_interpolating_measure_of_cocycle`
 
-~~~lean
-theorem target_of_inputs (hr : B.InputRec) (ht : B.InputTate) (hl : B.InputLocIndex) : Target :=
-~~~
+In this directory, [KatzMeasure.ExistenceStatement](ExistenceStatement.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( \mathsf{hc} : \mathsf{HeadCocycle1} )$
 
-~~~lean
-structure Std : Prop where
-~~~
+- $( \mathsf{ho} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `InterpolatingMeasureOfCocycle`, $\mathbf{N2}$ denotes `SignedInterpolatingMeasure`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signed_interpolating_measure_of_cocycle
+    (hc : HeadCocycle1)
+    (ho : InterpolatingMeasureOfCocycle) :
+    SignedInterpolatingMeasure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KroneckerClass"]
+    m1["ExistenceStatement"]
+    m2["Statement"]
+    m3["PartialFourierDefs"]
+    m4["Reduction"]
+    m5["ImaginaryQuadraticField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KroneckerCocycle.KroneckerClass](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/KroneckerClass.lean) · [KatzMeasure.ExistenceStatement](ExistenceStatement.lean) · [KatzUniqueness.Statement](../KatzUniqueness/Statement.lean) · [KatzMeasure.PartialFourierDefs](../../../SolubleLayers/AutomorphicForms/KatzMeasure/PartialFourierDefs.lean) · [KatzMeasure.Reduction](Reduction.lean) · [KatzMeasure.ImaginaryQuadraticField](ImaginaryQuadraticField.lean)
 
 ## Files here
 
@@ -69,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzUniqueness | 2 | [KatzMeasure/Defs](Defs.lean) → [KatzUniqueness/RiemannSums](../KatzUniqueness/RiemannSums.lean) |
 | TateLocalTheory | 2 | [KatzMeasure/Defs](Defs.lean) → [TateLocalTheory/Statement](../TateLocalTheory/Statement.lean) |
 | AllFields | 1 | [KatzMeasure/Main](Main.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

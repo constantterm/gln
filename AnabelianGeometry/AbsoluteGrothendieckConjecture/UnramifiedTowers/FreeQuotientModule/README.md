@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FreeQuotientModule/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `free_quotient_map_horizontal`
 
-~~~lean
-theorem free_quotient_map_horizontal (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Quo_Cut p := by
-~~~
+In this directory, [FreeQuotientModule.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantHorizontal.lean](EquivariantHorizontal.lean#L26) at line 26
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem equivariant_map_horizontal (hO : RestrictionToSigmaRingHom p) (hp : 3 ≤ p) {d e R r : ℕ} {act act' : OpenInertiaAction p (d + 1 + e)}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Quo_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem free_quotient_map_horizontal
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Quo_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasisExpansions"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FreeQuotientModule.Main"]
+    m2["EquivariantHorizontal"]
+    m3["GaussFieldsAndJets"]
+    m4["Openness"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.FreeQuotientModule.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeQuotientModule.BasisExpansions](BasisExpansions.lean) · [FreeQuotientModule.Main](Main.lean) · [FreeQuotientModule.EquivariantHorizontal](EquivariantHorizontal.lean) · [SenDataSplitting.GaussFieldsAndJets](../../SenDataSplitting/GaussFieldsAndJets.lean) · [UnramifiedTowers.Openness](../Openness.lean) · [FreeQuotientModule.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FreeQuotientModule/Main.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [FreeQuotientModule/Main](Main.lean) → [FreeQuotientModule/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/FreeQuotientModule/Main.lean) |
 | Openness.lean | 1 | [FreeQuotientModule/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

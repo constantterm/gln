@@ -16,17 +16,50 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [AllField
 
 [WeightFiltration/Assembly](Assembly.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Assembly.lean](Assembly.lean#L78) at line 78
+## Statement of `stable`
 
-~~~lean
-theorem strict : St_Strict := Mixed.strict filt cls (gr filt)
-~~~
+In this directory, [WeightFiltration.Strictness](Strictness.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFields.lean](NumberFields.lean#L15) at line 15
+- $\lbrace F \thinspace F^{\prime} : \mathsf{Submodule} \thinspace K \thinspace A . V \rbrace$
 
-~~~lean
-theorem weightFiltration (move : St_Move) (all : Mixed.St_All) (cont : Mixed.St_Cont) (gr : Mixed.St_Gr) (strict : Mixed.St_Strict) (cl : Mixed.St_Class)
-~~~
+- $( h : A . \mathsf{IsQuotient} \thinspace T \thinspace F \thinspace F^{\prime} )$
+
+The conclusion is
+
+$$
+F^{\prime} \le F \land ( \forall g , \forall x \in F , A . \mathsf{act} \thinspace g \thinspace x \in F ) \land \forall g , \forall x \in F^{\prime} , A . \mathsf{act} \thinspace g \thinspace x \in F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable
+    {F F' : Submodule K A.V}
+    (h : A.IsQuotient T F F') :
+    F' ≤ F ∧ (∀ g, ∀ x ∈ F, A.act g x ∈ F) ∧ ∀ g, ∀ x ∈ F', A.act g x ∈ F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepresentationStatements"]
+    m1["Strictness"]
+    m2["CommonIsobaricSum"]
+    m3["Filtrations"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightFiltration.RepresentationStatements](RepresentationStatements.lean) · [WeightFiltration.Strictness](Strictness.lean) · [Automorphy.CommonIsobaricSum](../../Clauses/EtaleCohomology/Automorphy/CommonIsobaricSum.lean) · [Mixed.Filtrations](../../Clauses/EtaleCohomology/Mixed/Filtrations.lean) · [WeightFiltration.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 4 | [WeightFiltration/Assembly](Assembly.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) |
 | AffineReduction | 3 | [WeightFiltration/GeometricStatements](GeometricStatements.lean) → [AffineReduction/Embedding](../AffineReduction/Embedding.lean) |
 | Duality | 3 | [WeightFiltration/Defs](Defs.lean) → [Duality/LimitPairings](../Duality/LimitPairings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [MainTheorems](MainTheorems.lean), imported by [
 
 [Purity/MainTheorems](MainTheorems.lean) → [Assembly/Main](../../../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTheorems.lean](MainTheorems.lean#L239) at line 239
+## Statement of `not_mem_ramified_iff_unramified`
 
-~~~lean
-theorem purityMain_FN : PadicSections.G.PurityGeneralLinear.FiniteClassesTameOverCover :=
-~~~
+In this directory, [Purity.Part01](Part01.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L137) at line 137
+- $\lbrace \sigma : \mathsf{Gal} \thinspace K \thinspace l \thinspace r \rbrace$
 
-~~~lean
-theorem langlands_correspondence_function_field_of_hypotheses : FunctionFieldLFunctionRoots.WeilDifferentialExists → OmC → CuspFormHypothesesConjunction → B2.CuspidalEigensystemTwoPlaces → U0 → U1 → U2 …
-~~~
+- $\lbrace V : P \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+V . 1 \notin \sigma . \mathsf{Ram} \thinspace \mathsf{ka} \leftrightarrow \sigma . \mathsf{Unr} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_ramified_iff_unramified
+    {σ : Gal K l r}
+    {V : P ka K} :
+    V.1 ∉ σ.Ram ka ↔ σ.Unr V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSide"]
+    m1["Part01"]
+    m2["Part09"]
+    m3["TwistVanishing"]
+    m4["MainTheorems"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PurityGLn.GaloisSide](../../Statements/PurityGLn/GaloisSide.lean) · [Purity.Part01](Part01.lean) · [CuspFormsGLn.Part09](../../AutomorphicForms/CuspFormsGLn/Part09.lean) · [SpectralSide.TwistVanishing](../../TraceFormula/SpectralSide/TwistVanishing.lean) · [Purity.MainTheorems](MainTheorems.lean) · [Purity.Part08](Part08.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionField | 1 | [Purity/Part01](Part01.lean) → [FunctionField/Part02](../FunctionField/Part02.lean) |
 | ProPGrothendieckConjecture | 1 | [Purity/MainTheorems](MainTheorems.lean) → [Assembly/Main](../../../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Main.lean) |
 | Weights | 1 | [Purity/Part08](Part08.lean) → [Weights/Part05](../Weights/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

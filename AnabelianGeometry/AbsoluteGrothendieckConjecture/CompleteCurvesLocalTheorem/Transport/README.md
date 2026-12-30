@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Transport/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `tr_del_ne`
 
-~~~lean
-theorem transportMatrixModCusps_holds₃ : TransportMatrixModCusps p := fun X X1 M M1 z z1 t => by
-~~~
+In this directory, [Transport.CuspSections](CuspSections.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionTransport.lean](EigensectionTransport.lean#L120) at line 120
+- $( \mathsf{hCL} : \mathsf{ClassesOfPoint} \thinspace p )$
 
-~~~lean
-theorem tr_val (hCL : ClassesOfPoint p) (hCu : CuspStatement p) {Φ : Matrix (Fin M1.FreeModuleRank₂) (Fin M.FreeModuleRank₂) (padicIntMvPowerSeries p M1.h)} {Φ'}
-~~~
+- $( z : \mathsf{Pt} \thinspace M )$
+
+The conclusion is
+
+$$
+\exists r , \mathsf{es} \thinspace ( z . \beta \thinspace ( M . \delta \thinspace r ) ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_del_ne
+    (hCL : ClassesOfPoint p)
+    (z : Pt M) :
+    ∃ r, es (z.β (M.δ r)) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetsToSeries"]
+    m1["CuspSections"]
+    m2["SymmetryMatricesExist"]
+    m3["TwistsAndAdditivity"]
+    m4["EtaTransport"]
+    m5["SenOperatorOnCycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transport.JetsToSeries](JetsToSeries.lean) · [Transport.CuspSections](CuspSections.lean) · [Transport.SymmetryMatricesExist](SymmetryMatricesExist.lean) · [SenDataSplitting.TwistsAndAdditivity](../../SenDataSplitting/TwistsAndAdditivity.lean) · [Transport.EtaTransport](EtaTransport.lean) · [Transport.SenOperatorOnCycles](SenOperatorOnCycles.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 11 | [Transport/Main](Main.lean) → [Transport/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/Transport/Main.lean) |
 | HomologyCharacter | 3 | [Transport/Main](Main.lean) → [Transports/Invariants](../../HomologyCharacter/ClosedSurfaceGroups/Transports/Invariants.lean) |
 | Main.lean | 1 | [Transport/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

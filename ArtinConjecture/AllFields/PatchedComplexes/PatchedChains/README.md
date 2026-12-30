@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllFields/EveryF
 
 [PatchedChains/Defs](Defs.lean) → [EveryField/OrdinaryHypotheses](../../EveryField/OrdinaryHypotheses.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L99) at line 99
+## Statement of `isFamily_famOf`
 
-~~~lean
-theorem KroneckerClassFamily.zetaKernel_eq_ker (i : StageIndex₂) : Zeta.kernel (κ.kr F Γ i) N N = κ.ker F _ N i.2 :=
-~~~
+In this directory, [PatchedChains.Basic](Basic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L21) at line 21
+- $\lbrace m \rbrace$
 
-~~~lean
-theorem exists_isXi {F : Fld E} {S : F.Lev} (hF : F.F1) (hd : S.IsDeep) (hS : S.Large) {n : ℕ} {𝔰 : Ideal (S.𝔸 O (n + 1))} (s : S.IsSeedPt 𝔰) :
-~~~
+- $\lbrace I : \mathsf{ArtinAllFields} . \mathsf{Cx} . \mathsf{Pos} \thinspace ( F . \mathsf{StageField} \thinspace m ) \rbrace$
+
+- $( h : \mathsf{ArtinAllFields} . \mathsf{Cx} . \mathsf{IsFamily} \thinspace N \thinspace I )$
+
+The conclusion is
+
+$$
+( \forall v , I \thinspace v \subseteq . \mathsf{range} \thinspace N ) \land S . \mathsf{IsFamily} \thinspace ( \mathsf{famOf} \thinspace S \thinspace N \thinspace I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFamily_famOf
+    {m}
+    {I : ArtinAllFields.Cx.Pos (F.StageField m)}
+    (h : ArtinAllFields.Cx.IsFamily N I) :
+    (∀ v, I v ⊆ .range N) ∧ S.IsFamily (famOf S N I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["PatchedChains.Basic"]
+    m2["Stages.Basic"]
+    m3["Operators"]
+    m4["Main"]
+    m5["Stalk"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedChains.BaseChange](BaseChange.lean) · [PatchedChains.Basic](Basic.lean) · [Stages.Basic](../Stages/Basic.lean) · [Stages.Operators](../Stages/Operators.lean) · [PatchedChains.Main](Main.lean) · [KoszulRetracts.Stalk](../../EveryField/PatchedComplexes/KoszulRetracts/Stalk.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereSpectrum | 2 | [PatchedChains/Defs](Defs.lean) → [PatchedLimit/FiniteToriDefs](../../SphereSpectrum/PatchedLimit/FiniteToriDefs.lean) |
 | AllFieldsProofs | 1 | [PatchedChains/StandardKernels](StandardKernels.lean) → [LetterZeta/Main](../../../AllFieldsProofs/BlockStep/LetterZeta/Main.lean) |
 | CompletedBaseChange | 1 | [PatchedChains/Defs](Defs.lean) → [CompletedBaseChange/OrdinaryChains](../CompletedBaseChange/OrdinaryChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

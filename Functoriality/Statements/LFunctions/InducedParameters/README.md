@@ -16,17 +16,54 @@ One exit from this directory is [LocalFactors](LocalFactors.lean), imported by [
 
 [InducedParameters/LocalFactors](LocalFactors.lean) → [CompletedLFunctions/Contragredient](../CompletedLFunctions/Contragredient.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactors.lean](LocalFactors.lean#L267) at line 267
+## Statement of `LR_add`
 
-~~~lean
-theorem fI2 : InducedParameterCompatibility := by
-~~~
+In this directory, [InducedParameters.LocalFactors](LocalFactors.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conductors.lean](Conductors.lean#L109) at line 109
+$$
+( X \thinspace Y : \mathsf{RealParameter}_{3} )
+$$
 
-~~~lean
-theorem dirichletComparison_holds : DirichletComparison := fun kit du pe rn zt dr a ε rec hL => by
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{LR} \thinspace ( X + Y ) \thinspace s = \mathsf{LR} \thinspace X \thinspace s \cdot \mathsf{LR} \thinspace Y \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LR_add
+    (X Y : RealParameter₃)
+    (s : ℂ) :
+    LR (X + Y) s = LR X s * LR Y s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["LocalFactors"]
+    m2["ClassDetermines<br/>Representation"]
+    m3["ArchimedeanWeights"]
+    m4["Contragredient"]
+    m5["ArtinLFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.Restriction](../../ArchimedeanParameters/Restriction.lean) · [InducedParameters.LocalFactors](LocalFactors.lean) · [ArchimedeanWeilGroups.ClassDeterminesRepresentation](../../ArchimedeanWeilGroups/ClassDeterminesRepresentation.lean) · [Basics.ArchimedeanWeights](../../../SmallRank/GaloisRepresentations/Basics/ArchimedeanWeights.lean) · [CompletedLFunctions.Contragredient](../CompletedLFunctions/Contragredient.lean) · [CompletedLFunctions.ArtinLFunctions](../CompletedLFunctions/ArtinLFunctions.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinLFunctions | 1 | [InducedParameters/Conductors](Conductors.lean) → [ArtinLFunctions/DirichletCharacter](../ArtinLFunctions/DirichletCharacter.lean) |
 | AutomorphicForms | 1 | [InducedParameters/LocalFactors](LocalFactors.lean) → [AdjointLift/SymmetricSquareGL3](../../AutomorphicForms/AdjointLift/SymmetricSquareGL3.lean) |
 | EpsilonFactors | 1 | [InducedParameters/LocalFactors](LocalFactors.lean) → [EpsilonFactors/LambdaInfinitePlaces](../EpsilonFactors/LambdaInfinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

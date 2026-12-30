@@ -16,17 +16,47 @@ One exit from this directory is [HyperellipticTower](HyperellipticTower.lean), i
 
 [ZariskiDensity/HyperellipticTower](HyperellipticTower.lean) → [InertiaAndFiniteOrbits/InertiaCharacter](../../MarkedGroups/InertiaAndFiniteOrbits/InertiaCharacter.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HyperellipticTower.lean](HyperellipticTower.lean#L147) at line 147
+## Statement of `symplecticForm_add_left`
 
-~~~lean
-theorem hyperellipticTower_branchedGaloisCover (η : Nonempty (k →+* Qb p)) (T : BranchedGaloisCover k Y.Q) (auxiliaryFullCondition : T.IsFreeOnPlacesWithGenus Y.g) (B : Finset k) (hB : B.card = 2 * Y.g …
-~~~
+In this directory, [ZariskiDensity.ZariskiClosure](ZariskiClosure.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $( u \thinspace v \thinspace w : \mathsf{Ix} \thinspace g \to R )$
 
-~~~lean
-theorem surfaceZariskiDensity_and_denseImageMembers : SurfaceActionLimitTower.ZariskiDenseImageCriterion ∧ SurfaceActionLimitTower.ZariskiDenseImageMembers := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sy} \thinspace ( u + v ) \thinspace w = \mathsf{sy} \thinspace u \thinspace w + \mathsf{sy} \thinspace v \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symplecticForm_add_left
+    (u v w : Ix g → R) :
+    sy (u + v) w = sy u w + sy v w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["ZariskiClosure"]
+    m2["Part01"]
+    m3["TangentVectors"]
+    m4["DenseImage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenImageFamilies.AdditiveCharacter](../OpenImageFamilies/AdditiveCharacter.lean) · [ZariskiDensity.ZariskiClosure](ZariskiClosure.lean) · [Assembly.Part01](../RepresentationDeformations/Assembly/Part01.lean) · [ZariskiDensity.TangentVectors](TangentVectors.lean) · [Pencil.DenseImage](../../MarkedExtensions/AffineModels/Pencil/DenseImage.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ZariskiDensity/HyperellipticTower](HyperellipticTower.lean) → [Part07/Part02](../../Curves/Part07/Part02.lean) |
 | LemmasTwo | 2 | [ZariskiDensity/HyperellipticTower](HyperellipticTower.lean) → [FirstLemmas/Part09](../../LemmasTwo/Part26/Part24/FirstLemmas/Part09.lean) |
 | HyperbolicCurves | 1 | [ZariskiDensity/HyperellipticTower](HyperellipticTower.lean) → [ProperCurves/CyclotomicTopHomology](../../HyperbolicCurves/ProperCurves/CyclotomicTopHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

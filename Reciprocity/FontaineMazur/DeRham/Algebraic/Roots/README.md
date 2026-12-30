@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/Poles/
 
 [Roots/Main](Main.lean) → [Poles/CommonPoles](../Poles/CommonPoles.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `derivative_mem_polyBox`
 
-~~~lean
-theorem exists_common_poles : ∃ C : ℕ, ∀ {Big s D β Y w K} {F : ℕ → Ideal ℤ[X]} {y : ℕ → ℤ[X]},
-~~~
+In this directory, [Roots.ResultantBounds](ResultantBounds.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResultantBounds.lean](ResultantBounds.lean#L67) at line 67
+- $( h : f \in \mathsf{polyBox} \thinspace D \thinspace \beta )$
 
-~~~lean
-theorem cast_resultant_eq_zero {A : Type*} [CommRing A] {z : A} (pos : 0 < f.natDegree) (hf : aeval z f = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{derivative} \thinspace f \in \mathsf{polyBox} \thinspace D \thinspace ( \beta + D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivative_mem_polyBox
+    (h : f ∈ polyBox D β) :
+    derivative f ∈ polyBox D (β + D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ResultantBounds"]
+    m2["RootOfFactor"]
+    m3["SimpleRootsModPrime"]
+    m4["GelfondLemmaFactor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ranks.Defs](../Ranks/Defs.lean) · [Roots.ResultantBounds](ResultantBounds.lean) · [Roots.RootOfFactor](RootOfFactor.lean) · [Roots.SimpleRootsModPrime](SimpleRootsModPrime.lean) · [Poles.GelfondLemmaFactor](../Poles/GelfondLemmaFactor.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Poles | 2 | [Roots/Main](Main.lean) → [Poles/CommonPoles](../Poles/CommonPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

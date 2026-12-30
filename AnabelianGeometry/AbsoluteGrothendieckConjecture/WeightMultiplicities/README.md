@@ -16,17 +16,47 @@ One exit from this directory is [WeightZero](WeightZero.lean), imported by [Abso
 
 [WeightMultiplicities/WeightZero](WeightZero.lean) → [ClosedSurfaceGroups/InertiaReduction](../ClosedSurfaceGroups/InertiaReduction.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightZero.lean](WeightZero.lean#L16) at line 16
+## Statement of `mv_cyc_conj`
 
-~~~lean
-theorem oneRelatorIsSurfaceGroup_holds : NondegenerateOneRelatorIsSurfaceGroup p := Top.oneRelator_is_surfaceGroup p
-~~~
+In this subtree, [MayerVietoris.ConjugateOpenSubgroup](MayerVietoris/ConjugateOpenSubgroup.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( a \thinspace x \thinspace z : F )$
 
-~~~lean
-def Unif {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Cyc} \thinspace ( a^{-1} \cdot z \cdot a ) \leftrightarrow a \cdot x \cdot a^{-1} \in \mathsf{Cyc} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mv_cyc_conj
+    (a x z : F) :
+    x ∈ Cyc (a⁻¹ * z * a) ↔ a * x * a⁻¹ ∈ Cyc z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ConjugateOpenSubgroup"]
+    m2["CuspConjugators"]
+    m3["EdgeGroup"]
+    m4["GraphOfGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMultiplicities.IntermediateStatements](IntermediateStatements.lean) · [MayerVietoris.ConjugateOpenSubgroup](MayerVietoris/ConjugateOpenSubgroup.lean) · [CuspGroups.CuspConjugators](../PuncturedSurfaceWeights/CuspGroups/CuspConjugators.lean) · [MayerVietoris.EdgeGroup](MayerVietoris/EdgeGroup.lean) · [Assembly.GraphOfGroups](../ClosedSurfaceGroups/Assembly/GraphOfGroups.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Splitting | 6 | [Assembly/WeightZero](Assembly/WeightZero.lean) → [OpenSubgroups/UniformWeights](../Splitting/OpenSubgroups/UniformWeights.lean) |
 | UniformWeights | 6 | [WeightMultiplicities/Assembly](Assembly.lean) → [CappedUniformWeights/Main](../UniformWeights/CappedUniformWeights/Main.lean) |
 | CompleteCurvesLocalTheorem | 3 | [WeightMultiplicities/WeightZero](WeightZero.lean) → [CompleteCurvesLocalTheorem/TowersAndPoints](../CompleteCurvesLocalTheorem/TowersAndPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Statements/AutomorphicRepresentations/Parameter
 
 [AutomorphicRepresentations/ParameterExistence](Statements/AutomorphicRepresentations/ParameterExistence.lean) → [RestrictedTensorProducts/FlathTheorem](../../Results/AllFields/RestrictedTensorProducts/FlathTheorem.lean) → [RestrictedTensorProducts/Main](../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statements/AutomorphicRepresentations/ParameterExistence.lean](Statements/AutomorphicRepresentations/ParameterExistence.lean#L4) at line 4
+## Statement of `str_self`
 
-~~~lean
-def AllRecFin : Prop := ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (π : Rep F n),
-~~~
+In this subtree, [Segments.SwappingSegments](PadicGroups/Segments/SwappingSegments.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphicForms/ModelComparison/Archimedean.lean](AutomorphicForms/ModelComparison/Archimedean.lean#L659) at line 659
+- $( p : \mathsf{Cl} \thinspace x \times \mathbb{N} )$
 
-~~~lean
-theorem langlands (h : A2I) : AutomorphicRepresentation.Langlands := langlandsFromModuleComparison_holds e0 e1 e2 e3 dnR ofR h
-~~~
+The conclusion is
+
+$$
+\exists z : \mathbb{C} , \mathsf{tw} \thinspace ( \mathsf{nu} \thinspace x \thinspace z ) \thinspace p . 1 \in \mathsf{str} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem str_self
+    (p : Cl x × ℕ) :
+    ∃ z : ℂ, tw (nu x z) p.1 ∈ str p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedLines"]
+    m1["SwappingSegments"]
+    m2["IrreducibleProducts"]
+    m3["ConjugateFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleFields.UnramifiedLines](Statements/AdmissibleFields/UnramifiedLines.lean) · [Segments.SwappingSegments](PadicGroups/Segments/SwappingSegments.lean) · [IwahoriSegments.IrreducibleProducts](../SmallRank/PadicGroups/IwahoriSegments/IrreducibleProducts.lean) · [AdmissibleFields.ConjugateFields](AutomorphicForms/AdmissibleFields/ConjugateFields.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ theorem langlands (h : A2I) : AutomorphicRepresentation.Langlands := langlandsFr
 | AdmissibleClasses | 112 | [ArchimedeanParameters/ContinuousCharacters](ArchimedeanParameters/ContinuousCharacters.lean) → [MainClauses/Statement](../AdmissibleClasses/MainClauses/Statement.lean) |
 | Results | 85 | [ArchimedeanExactness/UnitarySumLift](ArchimedeanExactness/UnitarySumLift.lean) → [RestrictedTensorProducts/IsomorphicFamilies](../../Results/AllFields/RestrictedTensorProducts/IsomorphicFamilies.lean) |
 | Bridges | 5 | [AdmissibleFields/Main](Assembly/AdmissibleFields/Main.lean) → [Bridges/Part01](../Bridges/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

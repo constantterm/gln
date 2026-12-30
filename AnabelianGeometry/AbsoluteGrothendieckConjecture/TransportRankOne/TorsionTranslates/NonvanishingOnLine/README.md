@@ -16,17 +16,55 @@ One exit from this directory is [TranslationComposition](TranslationComposition.
 
 [NonvanishingOnLine/TranslationComposition](TranslationComposition.lean) → [InductiveStep/TranslateClasses](../../../ClosedGroupsModuloCusps/InductiveStep/TranslateClasses.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TranslationComposition.lean](TranslationComposition.lean#L42) at line 42
+## Statement of `eps_ne_of_lt`
 
-~~~lean
-theorem evZ_update_one_eq_tsum {h : ℕ} (i : Fin h) (w : ℂ_[p]) (F : padicComplexPowerSeries p h) :
-~~~
+In this directory, [NonvanishingOnLine.ValuesOnLine](ValuesOnLine.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuesOnLine.lean](ValuesOnLine.lean#L54) at line 54
+- $( \mathsf{hE} : \mathbf{N1} . \mathsf{GaussFields} . \mathsf{HyodoTheorem} . \mathbf{N2} \thinspace p \thinspace ( \mathsf{eps} \thinspace p ) )$
 
-~~~lean
-theorem hasSum_coeff_shift_on_line {ζ : Fin h → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) (g : padicIntMvPowerSeries p h) (i : Fin h) {w : ℂ_[p]}
-~~~
+- $\lbrace n \thinspace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hnm} : n \lt m )$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `isCompatibleRootsOfUnity`.
+
+The conclusion is
+
+$$
+\mathsf{eps} \thinspace p \thinspace n \ne \mathsf{eps} \thinspace p \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps_ne_of_lt
+    (hE : AbsoluteGrothendieck.GaussFields.HyodoTheorem.isCompatibleRootsOfUnity p (eps p))
+    {n m : ℕ}
+    (hnm : n < m) :
+    eps p n ≠ eps p m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslateCoefficients"]
+    m1["ValuesOnLine"]
+    m2["IdentityTheorem"]
+    m3["Main"]
+    m4["NonvanishingOnLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonvanishingOnLine.TranslateCoefficients](TranslateCoefficients.lean) · [NonvanishingOnLine.ValuesOnLine](ValuesOnLine.lean) · [Shapiro.IdentityTheorem](../../../RankOneSenTheory/AbelRelation/Shapiro/IdentityTheorem.lean) · [TorsionPointZeros.Main](../../../SurfaceGroupDuality/TorsionPointZeros/Main.lean) · [TorsionTranslates.NonvanishingOnLine](../NonvanishingOnLine.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 3 | [NonvanishingOnLine/TranslationComposition](TranslationComposition.lean) → [InductiveStep/TranslateClasses](../../../ClosedGroupsModuloCusps/InductiveStep/TranslateClasses.lean) |
 | NonvanishingOnLine.lean | 1 | [NonvanishingOnLine/ValuesOnLine](ValuesOnLine.lean) → [TorsionTranslates/NonvanishingOnLine](../NonvanishingOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

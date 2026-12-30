@@ -16,17 +16,49 @@ One exit from this directory is [ResidueDegrees](ResidueDegrees.lean), imported 
 
 [DiagonalPoints/ResidueDegrees](ResidueDegrees.lean) → [SlopeZeroMultiplicity/CountBound](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/SlopeZeroMultiplicity/CountBound.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueDegrees.lean](ResidueDegrees.lean#L662) at line 662
+## Statement of `eq_on`
 
-~~~lean
-theorem slope_w (hS : EichlerShimuraIwahori.Slope1 p) {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {f : ℕ} (hf : EichlerShimuraIwahori.ResidueFieldDegreeDivides H f)
-~~~
+In this directory, [DiagonalPoints.GlobalExtension](GlobalExtension.lean#L252) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepSubgroups.lean](DeepSubgroups.lean#L558) at line 558
+- $( \mathsf{hx} : \forall \gamma \in H , \mathbf{N1} \thinspace ( x \thinspace \gamma ) )$
 
-~~~lean
-theorem characterProductRestriction_holds (p : ℕ) [Fact p.Prime] : CharacterProductRestriction p :=
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegralInvertible`, $\mathbf{N2}$ denotes `localPullbackRep`.
+
+The conclusion is
+
+$$
+\forall g \in H , \mathbf{N2} \thinspace j \thinspace ( \mathsf{glb} \thinspace j \thinspace H \thinspace x ) \thinspace g = x \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_on
+    (hx : ∀ γ ∈ H, IsIntegralInvertible (x γ)) :
+    ∀ g ∈ H, localPullbackRep j (glb j H x) g = x g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepSubgroups"]
+    m1["GlobalExtension"]
+    m2["DeRhamRestriction"]
+    m3["Main02"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DiagonalPoints.DeepSubgroups](DeepSubgroups.lean) · [DiagonalPoints.GlobalExtension](GlobalExtension.lean) · [DiagonalPoints.DeRhamRestriction](DeRhamRestriction.lean) · [PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [DiagonalPoints.Existence](Existence.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineCharacters | 6 | [DiagonalPoints/DeRhamRestriction](DeRhamRestriction.lean) → [CrystallineCharacters/UnramifiedPowers](../CrystallineCharacters/UnramifiedPowers.lean) |
 | RefinedPoints | 5 | [DiagonalPoints/CoboundaryLattice](CoboundaryLattice.lean) → [RefinedPoints/TorsionLimits](../RefinedPoints/TorsionLimits.lean) |
 | SemistableBase | 4 | [DiagonalPoints/CoboundaryLattice](CoboundaryLattice.lean) → [SemistableBase/Main](../SemistableBase/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

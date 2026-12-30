@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [PeriodRingExistence/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `E_neg_iff`
 
-~~~lean
-theorem bmaxPeriodRingExistence_of (hTx : PadicSections.G.SectionDatumSenTheory.ExistsTilt₂) (hM1 : M1) : BmaxPeriodRingExistence :=
-~~~
+In this directory, [PeriodRingExistence.AdicExponents](AdicExponents.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicComplexField.lean](PadicComplexField.lean#L6) at line 6
+- $\lbrace y : R \rbrace$
 
-~~~lean
-theorem big (l : ℕ) [Fact l.Prime] : PadicSections.G.SectionDatumSenTheory.Big l ℂ_[l] := by
-~~~
+- $\lbrace z : \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+z \in E \thinspace A \thinspace I \thinspace \pi A \thinspace ( - y ) \leftrightarrow z \in E \thinspace A \thinspace I \thinspace \pi A \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_neg_iff
+    {y : R}
+    {z : ℤ} :
+    z ∈ E A I πA (-y) ↔ z ∈ E A I πA y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicExponents"]
+    m1["AdicNorm"]
+    m2["ThetaBounded"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PeriodRingExistence.AdicExponents](AdicExponents.lean) · [PeriodRingExistence.AdicNorm](AdicNorm.lean) · [PeriodRingExistence.ThetaBounded](ThetaBounded.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusFixedField | 1 | [PeriodRingExistence/Main](Main.lean) → [FrobeniusFixedField/Reduction](../FrobeniusFixedField/Reduction.lean) |
 | TeichmullerDigits | 1 | [PeriodRingExistence/ThetaBounded](ThetaBounded.lean) → [TeichmullerDigits/Shift](../TeichmullerDigits/Shift.lean) |
 | Tilt | 1 | [PeriodRingExistence/PadicComplexField](PadicComplexField.lean) → [Tilt/TeichmullerRoot](../Tilt/TeichmullerRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

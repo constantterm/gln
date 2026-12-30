@@ -16,17 +16,51 @@ One exit from this directory is [TwistingCharacter](TwistingCharacter.lean), imp
 
 [RankTwoTwist/TwistingCharacter](TwistingCharacter.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistingCharacter.lean](TwistingCharacter.lean#L82) at line 82
+## Statement of `ends_middle`
 
-~~~lean
-theorem twist_block {M : ℕ} {H : Subgroup (Γ p)} {θ : Γ p → (Qp p)ˣ} {ρ : LRep p 2}
-~~~
+In this directory, [RankTwoTwist.TwistingCharacter](TwistingCharacter.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L310) at line 310
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem univ_ends (f : Fin (M + 2) → ℤ) :
-~~~
+- $\lbrace i : \mathsf{Fin} \thinspace ( M + 2 ) \rbrace$
+
+- $( h : \neg ( i = 0 \lor i = \mathsf{Fin} . \mathsf{last} \thinspace ( M + 1 ) ) )$
+
+The conclusion is
+
+$$
+\exists m : \mathsf{Fin} \thinspace M , \mathsf{ends} \thinspace M \thinspace i = . \mathsf{inr} \thinspace m \land m . \mathsf{succ} . \mathsf{castSucc} = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ends_middle
+    {M : ℕ}
+    {i : Fin (M + 2)}
+    (h : ¬(i = 0 ∨ i = Fin.last (M + 1))) :
+    ∃ m : Fin M, ends M i = .inr m ∧ m.succ.castSucc = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TwistingCharacter"]
+    m2["LeavingOrdinaryComponent"]
+    m3["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankTwoTwist.Basic](Basic.lean) · [RankTwoTwist.TwistingCharacter](TwistingCharacter.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) · [Families.Statements](../../DeformationComponents/Families/Statements.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RankTwoTwist/TwistingCharacter](TwistingCharacter.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Norm](Norm.lean), imported by [InertiaProjectiv
 
 [MaximalUnramifiedNorm/Norm](Norm.lean) → [FixedFieldValuation/ValueGroup](../../InertiaProjectivity/FixedFieldValuation/ValueGroup.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L151) at line 151
+## Statement of `mul_mem_primeToPRootsOfUnity`
 
-~~~lean
-theorem unramifiedGaloisData_of_integralSpanReduction (hB : integralSpanReduction p)
-~~~
+In this directory, [MaximalUnramifiedNorm.Norm](Norm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{PadicAlgCl} \thinspace p \rbrace$
+
+- $( \mathsf{ha} : a \in \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hb} : b \in \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `padicPrimeToPRootsOfUnity`.
+
+The conclusion is
+
+$$
+a \cdot b \in \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_primeToPRootsOfUnity
+    {a b : PadicAlgCl p}
+    (ha : a ∈ padicPrimeToPRootsOfUnity p)
+    (hb : b ∈ padicPrimeToPRootsOfUnity p) :
+    a * b ∈ padicPrimeToPRootsOfUnity p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscreteNorm"]
+    m1["Norm"]
+    m2["ValueGroup"]
+    m3["RootsOfUnityDifferences"]
+    m4["GaloisHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisActionOnCp.DiscreteNorm](../GaloisActionOnCp/DiscreteNorm.lean) · [MaximalUnramifiedNorm.Norm](Norm.lean) · [FixedFieldValuation.ValueGroup](../../InertiaProjectivity/FixedFieldValuation/ValueGroup.lean) · [RootsOfUnityReduction.RootsOfUnityDifferences](../RootsOfUnityReduction/RootsOfUnityDifferences.lean) · [LeafTheoremInstance.GaloisHypotheses](../LeafTheoremInstance/GaloisHypotheses.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootsOfUnityReduction | 2 | [MaximalUnramifiedNorm/Norm](Norm.lean) → [RootsOfUnityReduction/RootsOfUnityDifferences](../RootsOfUnityReduction/RootsOfUnityDifferences.lean) |
 | InertiaProjectivity | 1 | [MaximalUnramifiedNorm/Norm](Norm.lean) → [FixedFieldValuation/ValueGroup](../../InertiaProjectivity/FixedFieldValuation/ValueGroup.lean) |
 | LeafTheoremInstance | 1 | [MaximalUnramifiedNorm/Norm](Norm.lean) → [LeafTheoremInstance/GaloisHypotheses](../LeafTheoremInstance/GaloisHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

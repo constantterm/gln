@@ -16,17 +16,49 @@ One exit from this directory is [GenericPoints](GenericPoints.lean), imported by
 
 [AuxiliaryOrder/GenericPoints](GenericPoints.lean) → [Certificate/AuxiliaryPolynomial](../../../../NumberFields/Effective/Certificate/AuxiliaryPolynomial.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericPoints.lean](GenericPoints.lean#L113) at line 113
+## Statement of `eval_sep`
 
-~~~lean
-theorem deg_towerIndicator_eq_weight_div {d : ℕ} (i : Fin d) (a : Mon (constDepth d (m + 1))) :
-~~~
+In this directory, [AuxiliaryOrder.GenericPoints](GenericPoints.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOrder.lean](LocalOrder.lean#L78) at line 78
+- $( Q : O \thinspace K \thinspace ( \mathsf{constDepth} \thinspace 3 \thinspace ( m + 1 ) ) )$
 
-~~~lean
-theorem X_pow_dvd_D [Infinite k] {Q : O K (fun _ : Fin 2 => m + 1)}
-~~~
+The conclusion is
+
+$$
+( \mathsf{sep} \thinspace K \thinspace m \thinspace Q ) . \mathsf{eval} \thinspace ( X \thinspace ( \mathsf{u0} \thinspace m ) ) = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_sep
+    (Q : O K (constDepth 3 (m + 1))) :
+    (sep K m Q).eval (X (u0 m)) = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalOrder"]
+    m1["GenericPoints"]
+    m2["PolynomialClass"]
+    m3["Certificate.<br/>AuxiliaryPolynomial"]
+    m4["WittPolynomials.<br/>AuxiliaryPolynomial"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AuxiliaryOrder.LocalOrder](LocalOrder.lean) · [AuxiliaryOrder.GenericPoints](GenericPoints.lean) · [WittPolynomials.PolynomialClass](../PolynomialClass.lean) · [Certificate.AuxiliaryPolynomial](../../../../NumberFields/Effective/Certificate/AuxiliaryPolynomial.lean) · [WittPolynomials.AuxiliaryPolynomial](../AuxiliaryPolynomial.lean) · [AuxiliaryPolynomial.Statement](../../../../NumberFields/AuxiliaryPolynomial/Statement.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 5 | [AuxiliaryOrder/GenericPoints](GenericPoints.lean) → [Certificate/AuxiliaryPolynomial](../../../../NumberFields/Effective/Certificate/AuxiliaryPolynomial.lean) |
 | AuxiliaryPolynomial.lean | 1 | [AuxiliaryOrder/GenericPoints](GenericPoints.lean) → [WittPolynomials/AuxiliaryPolynomial](../AuxiliaryPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Coordinates](Coordinates.lean), imported by [Ab
 
 [TateModules/Coordinates](Coordinates.lean) → [Modularity/FromWeilPolynomials](../Modularity/FromWeilPolynomials.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Coordinates.lean](Coordinates.lean#L78) at line 78
+## Statement of `mem_Z`
 
-~~~lean
-theorem product : St_product := fun _ _ A B => ⟨TateModuleCoordinates.prod A B, TateModuleCoordinates.product_maps A.X B.X⟩
-~~~
+In this directory, [TateModules.Centre](Centre.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedMatrix.lean](InducedMatrix.lean#L133) at line 133
+- $( x )$
 
-~~~lean
-theorem induced : St_induced := by
-~~~
+The conclusion is
+
+$$
+x \in Z \thinspace \Lambda \leftrightarrow x \in \Lambda . D \land \forall y \in \Lambda . D , x \cdot y = y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Z
+    (x) :
+    x ∈ Z Λ ↔ x ∈ Λ.D ∧ ∀ y ∈ Λ.D, x * y = y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSteps"]
+    m1["Centre"]
+    m2["GaloisHalf"]
+    m3["HypothesesFromGeometry"]
+    m4["CentralIdempotent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.GaloisSteps](../Statements/GaloisSteps.lean) · [TateModules.Centre](Centre.lean) · [Assembly.GaloisHalf](../Assembly/GaloisHalf.lean) · [Assembly.HypothesesFromGeometry](../Assembly/HypothesesFromGeometry.lean) · [Endomorphisms.CentralIdempotent](../Endomorphisms/CentralIdempotent.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Endomorphisms | 10 | [TateModules/Centre](Centre.lean) → [Endomorphisms/CentralIdempotent](../Endomorphisms/CentralIdempotent.lean) |
 | AnabelianGeometry | 7 | [TateModules/Coordinates](Coordinates.lean) → [Jacobians/Faltings](../../../../AnabelianGeometry/SectionConjecture/Jacobians/Faltings.lean) |
 | Modularity | 4 | [TateModules/Coordinates](Coordinates.lean) → [Modularity/FromWeilPolynomials](../Modularity/FromWeilPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

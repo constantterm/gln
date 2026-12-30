@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TraceCommutation/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `mem_low`
 
-~~~lean
-theorem ArtinGalois.Fam.resCorNormalizedOfHeckeHom_holds : ArtinGalois.Fam.ResCorNormalizedOfHeckeHom := by
-~~~
+In this directory, [TraceCommutation.SymmetricOperators](SymmetricOperators.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricOperators.lean](SymmetricOperators.lean#L274) at line 274
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem z_inv : conv (J1g i) (ind (J1g i) B (te ϖ (-vec (low n i)))) (ind (J1g i) B (ArtinGalois.CyclicBaseChangeInputs.lp i ϖ)) =
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{low} \thinspace n \thinspace m \leftrightarrow a . \mathsf{val} \lt m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_low
+    {m : ℕ}
+    {a : Fin n} :
+    a ∈ low n m ↔ a.val < m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusDoubleCosets"]
+    m1["SymmetricOperators"]
+    m2["LocalEmbedding"]
+    m3["LocalGroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceCommutation.TorusDoubleCosets](TorusDoubleCosets.lean) · [TraceCommutation.SymmetricOperators](SymmetricOperators.lean) · [TraceCommutation.LocalEmbedding](LocalEmbedding.lean) · [MonomialRestriction.LocalGroup](../MonomialRestriction/LocalGroup.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [TraceCommutation/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | MonomialRestriction | 1 | [TraceCommutation/SymmetricOperators](SymmetricOperators.lean) → [MonomialRestriction/LocalGroup](../MonomialRestriction/LocalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

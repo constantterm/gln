@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Cover/Lan
 
 [GradedRing/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `mem_image`
 
-~~~lean
-theorem Cover.exists_pencils (X : N.Cover) : ∃ (S' : Type) (_ : CommRing S') (R : Pencils X.ι S'), Nonempty (N.Hom R X.π) ∧
-~~~
+In this directory, [GradedRing.QuotientSummands](QuotientSummands.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L9) at line 9
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem exists_descent [SetLike.GradedMonoid sec] (φ : Onto sec sec') (E : Graded sec D) (h : ∀ d, ∀ s ∈ sec d, φ.map d s = 0 → E.Kills d s) :
-~~~
+The conclusion is
+
+$$
+y \in Q . \mathsf{image} \thinspace a \thinspace X \leftrightarrow \exists x \in X , Q . \mathsf{down} \thinspace a \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_image
+    {y} :
+    y ∈ Q.image a X ↔ ∃ x ∈ X, Q.down a x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientRank"]
+    m1["QuotientSummands"]
+    m2["LongExactSequence"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ultralimits.SubquotientRank](../../../../../Foundations/Ultralimits/SubquotientRank.lean) · [GradedRing.QuotientSummands](QuotientSummands.lean) · [Koszul.LongExactSequence](../../Koszul/LongExactSequence.lean) · [GradedRing.Descent](Descent.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LangtonFixedScale.lean | 1 | [GradedRing/Main](Main.lean) → [Cover/LangtonFixedScale](../LangtonFixedScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Scales
 
 [PointClosure/Main](Main.lean) → [Scales/Main](../Scales/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `point_zero`
 
-~~~lean
-theorem exists_dimension (z : ξ → K) (hz : ∃ i, Transcendental F (z i)) : ∃ d > 0,
-~~~
+In this directory, [PointClosure.Jets](Jets.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem le_finrank_jets [Finite ξ] {d : ℕ} (z : ξ → K) (p : Fin d → MvPolynomial ξ F)
-~~~
+$$
+\mathsf{point} \thinspace ( 0 : \sigma \to K ) = \mathsf{idealOfVars} \thinspace \sigma \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_zero :
+    point (0 : σ → K) = idealOfVars σ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Monodromy.Defs"]
+    m1["Jets"]
+    m2["PointClosure.Main"]
+    m3["Scales.Defs"]
+    m4["Scales.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Monodromy.Defs](../Defs.lean) · [PointClosure.Jets](Jets.lean) · [PointClosure.Main](Main.lean) · [Scales.Defs](../Scales/Defs.lean) · [Scales.Main](../Scales/Main.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Scales | 1 | [PointClosure/Main](Main.lean) → [Scales/Main](../Scales/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

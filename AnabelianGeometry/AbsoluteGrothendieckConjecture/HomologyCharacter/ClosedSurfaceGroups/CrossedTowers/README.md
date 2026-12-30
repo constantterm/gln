@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [ClosedSurfaceGro
 
 [CrossedTowers/Defs](Defs.lean) → [CrossedProducts/Main](../CrossedProducts/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L303) at line 303
+## Statement of `mem_conjSubgroup_iff_crossed`
 
-~~~lean
-structure Pre0 {X : Base p} (A : Arith X) where
-~~~
+In this directory, [CrossedTowers.Conjugation](Conjugation.lean#L606) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L215) at line 215
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-def Spn (V : Subgroup X.F) {m : ℕ} (w : Fin m → X.F → ℂ_[p]) : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `GaloisCrossedProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff_crossed
+    (x : GaloisCrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabiliser"]
+    m1["Conjugation"]
+    m2["CompleteCurves.Main"]
+    m3["Openness"]
+    m4["Generators"]
+    m5["CrossedProducts.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedTowers.PlaceStabiliser](PlaceStabiliser.lean) · [CrossedTowers.Conjugation](Conjugation.lean) · [CompleteCurves.Main](../CompleteCurves/Main.lean) · [SplitTowers.Openness](../SplitTowers/Openness.lean) · [CrossedTowers.Generators](Generators.lean) · [CrossedProducts.Main](../CrossedProducts/Main.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainStabilisers | 7 | [CrossedTowers/Defs](Defs.lean) → [ChainStabilisers/Freeness](../ChainStabilisers/Freeness.lean) |
 | CrossedProducts | 7 | [CrossedTowers/Conjugation](Conjugation.lean) → [CrossedProducts/Main](../CrossedProducts/Main.lean) |
 | AtEveryPrime | 6 | [CrossedTowers/Conjugation](Conjugation.lean) → [CrossedTowers/Conjugation](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/CrossedTowers/Conjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

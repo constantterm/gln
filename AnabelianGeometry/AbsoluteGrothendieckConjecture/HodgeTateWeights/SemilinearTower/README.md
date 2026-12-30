@@ -16,17 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [SemilinearTower/Statement](Statement.lean) → [HodgeTateWeights/Statement](../Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `valuationSubring_valuation_lt_one_iff_inv_notMem₂`
 
-~~~lean
-structure Ctx where
-~~~
+In this subtree, [LogarithmicForms.PlaceExtension](LogarithmicForms/PlaceExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem homDifferentialFormExists_holds : HomDifferentialFormExists p := LogarithmicForms.logarithmic_forms_of_homomorphisms (p := p) (W71.etaExistsUnique_holds₂ p) (W71.etaBoundByIndex_holds p) (r_Gal …
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( O : \mathbf{N1} \thinspace L )$
+
+- $( z : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubring_valuation_lt_one_iff_inv_notMem₂
+    {L : Type}
+    [Field L]
+    (O : ValuationSubring L)
+    (z : L) :
+    O.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m2["Logarithmic<br/>DerivativeAtPoint"]
+    m3["BranchPlaces"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LogarithmicForms.RootsOfUnity](LogarithmicForms/RootsOfUnity.lean) · [LogarithmicForms.PlaceExtension](LogarithmicForms/PlaceExtension.lean) · [LogarithmicForms.LogarithmicDerivativeAtPoint](LogarithmicForms/LogarithmicDerivativeAtPoint.lean) · [LogarithmicForms.BranchPlaces](LogarithmicForms/BranchPlaces.lean) · [LogarithmicForms.PlaceExtension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/LogarithmicForms/PlaceExtension.lean)
 
 ## Subdirectories
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointSeparation | 3 | [SemilinearTower/Main](Main.lean) → [PointSeparation/Main](../PointSeparation/Main.lean) |
 | GaussPoints | 2 | [SemilinearTower/Main](Main.lean) → [GaussPoints/AlgebraicPointSection](../GaussPoints/AlgebraicPointSection.lean) |
 | KummerCharacters | 2 | [SemilinearTower/Main](Main.lean) → [KummerCharacters/FieldAction](../KummerCharacters/FieldAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

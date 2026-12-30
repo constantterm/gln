@@ -16,17 +16,55 @@ One exit from this directory is [UnitarySumLift](UnitarySumLift.lean), imported 
 
 [ArchimedeanExactness/UnitarySumLift](UnitarySumLift.lean) → [RestrictedTensorProducts/IsomorphicFamilies](../../../Results/AllFields/RestrictedTensorProducts/IsomorphicFamilies.lean) → [RestrictedTensorProducts/Main](../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnitarySumLift.lean](UnitarySumLift.lean#L66) at line 66
+## Statement of `satNe`
 
-~~~lean
-theorem lift (hv : CuspFormParameterEqRepParameter) (S : RealIsobaricSum F) (hs : S.Unitary) (hu : ∀ᶠ v in cofinite, ∃ c, S.HasIsobaricSatakeParameters v c) :
-~~~
+In this directory, [ArchimedeanExactness.ArtinEulerFactors](ArtinEulerFactors.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportStatement.lean](TransportStatement.lean#L48) at line 48
+- $\lbrace Z : \mathsf{Isob} \thinspace k \rbrace$
 
-~~~lean
-structure Br : Prop where
-~~~
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( \mathsf{hs} : \mathsf{SphI} \thinspace Z \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{satI} \thinspace Z \thinspace v , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem satNe
+    {Z : Isob k}
+    {v : AutomorphicTensorProduct.Pl k}
+    (hs : SphI Z v) :
+    ∀ a ∈ satI Z v, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ArtinEulerFactors"]
+    m2["NonvanishingRightOfHalf"]
+    m3["SatakeBounds"]
+    m4["WeakLifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanExactness.Statement](Statement.lean) · [ArchimedeanExactness.ArtinEulerFactors](ArtinEulerFactors.lean) · [RankinSelbergData.NonvanishingRightOfHalf](../../SmallRank/LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [Temperedness.SatakeBounds](../../SmallRank/AutomorphicForms/Temperedness/SatakeBounds.lean) · [ArchimedeanExactness.WeakLifts](WeakLifts.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ArchimedeanExactness/WeakLifts](WeakLifts.lean) → [AdmissibleFields/ConjugateFields](../AutomorphicForms/AdmissibleFields/ConjugateFields.lean) |
 | Results | 2 | [ArchimedeanExactness/UnitarySumLift](UnitarySumLift.lean) → [RestrictedTensorProducts/IsomorphicFamilies](../../../Results/AllFields/RestrictedTensorProducts/IsomorphicFamilies.lean) |
 | AdmissibleClasses | 1 | [ArchimedeanExactness/WeakLifts](WeakLifts.lean) → [TensorProducts/TemperedInduction](../../AdmissibleClasses/TensorProducts/TemperedInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

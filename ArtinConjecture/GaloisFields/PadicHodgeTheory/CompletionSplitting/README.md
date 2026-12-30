@@ -16,17 +16,45 @@ One exit from this directory is [DirectSum](DirectSum.lean), imported by [Automo
 
 [CompletionSplitting/DirectSum](DirectSum.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectSum.lean](DirectSum.lean#L4) at line 4
+## Statement of `normalForm_base_eq_zero`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.sumC_holds : ArtinGalois.PadicHodgeTateDualityStatements.CircleModuleSumAllPrimes := by
-~~~
+In this directory, [CompletionSplitting.NormalForm](NormalForm.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( r : R )$
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.splitC_holds : ArtinGalois.PadicHodgeTateDualityStatements.SplitC := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lam} \thinspace \mathsf{hn} \thinspace \mathsf{hnt} \thinspace \mathsf{hX} \thinspace h \thinspace ( \mathsf{iR} \thinspace p \thinspace R \thinspace r ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalForm_base_eq_zero
+    (r : R) :
+    Lam hn hnt hX h (iR p R r) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedMap"]
+    m1["NormalForm"]
+    m2["EvaluationKernel"]
+    m3["ActionCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CompletionSplitting.BalancedMap](BalancedMap.lean) · [CompletionSplitting.NormalForm](NormalForm.lean) · [CompletionSplitting.EvaluationKernel](EvaluationKernel.lean) · [CompletionSplitting.ActionCongruence](ActionCongruence.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [CompletionSplitting/DirectSum](DirectSum.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

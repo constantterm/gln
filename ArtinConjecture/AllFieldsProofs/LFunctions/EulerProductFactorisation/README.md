@@ -16,17 +16,56 @@ One exit from this directory is [FrobeniusValue](FrobeniusValue.lean), imported 
 
 [EulerProductFactorisation/FrobeniusValue](FrobeniusValue.lean) → [RankOne/ArtinFormalism](../../../AllFields/RankOne/ArtinFormalism.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusValue.lean](FrobeniusValue.lean#L50) at line 50
+## Statement of `two_le_nrm`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.B.headFrobSpec_holds : ArtinAllFieldsProofs.Z.B.HeadFrobSpec := by
-~~~
+In this directory, [EulerProductFactorisation.Assembly](Assembly.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L95) at line 95
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.B.headEulerProdJoin_holds : ArtinAllFieldsProofs.Z.B.HeadEulerProdJoin := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $( w : \mathbf{N1} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `FinitePlaceType`.
+
+The conclusion is
+
+$$
+2 \le \mathsf{nrm} \thinspace K \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_nrm
+    {K : Type}
+    [Field K]
+    [NumberField K]
+    (w : FinitePlaceType K) :
+    2 ≤ nrm K w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AssemblyStatement"]
+    m1["Assembly"]
+    m2["Main"]
+    m3["AdelicComparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EulerProductFactorisation.AssemblyStatement](AssemblyStatement.lean) · [EulerProductFactorisation.Assembly](Assembly.lean) · [KatzMeasure.Main](../KatzMeasure/Main.lean) · [RankOne.AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzMeasure | 9 | [EulerProductFactorisation/Assembly](Assembly.lean) → [KatzMeasure/Main](../KatzMeasure/Main.lean) |
 | AllFields | 1 | [EulerProductFactorisation/FrobeniusValue](FrobeniusValue.lean) → [RankOne/ArtinFormalism](../../../AllFields/RankOne/ArtinFormalism.lean) |
 | ClassFieldTheory | 1 | [EulerProductFactorisation/FrobeniusValue](FrobeniusValue.lean) → [AlgebraicHeckeCharacters/UniformiserDensity](../../ClassFieldTheory/AlgebraicHeckeCharacters/UniformiserDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

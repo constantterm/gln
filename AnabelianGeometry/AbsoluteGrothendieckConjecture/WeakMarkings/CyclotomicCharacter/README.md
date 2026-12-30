@@ -16,17 +16,49 @@ One exit from this directory is [CurveGroup](CurveGroup.lean), imported by [Abso
 
 [CyclotomicCharacter/CurveGroup](CurveGroup.lean) → [WeakMarkings/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveGroup.lean](CurveGroup.lean#L35) at line 35
+## Statement of `wt_all`
 
-~~~lean
-theorem wt_all (hT : WeakMarkingLocalTheorem p) : WeakMarkingCharacterEqChi p := by
-~~~
+In this directory, [CyclotomicCharacter.CurveGroup](CurveGroup.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionExistence.lean](ExtensionExistence.lean#L20) at line 20
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem wt_inst : WeakMarkingExtensionExists p := by
-~~~
+Here $\mathbf{N1}$ denotes `WeakMarkingLocalTheorem`, $\mathbf{N2}$ denotes `WeakMarkingCharacterEqChi`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_all
+    (hT : WeakMarkingLocalTheorem p) :
+    WeakMarkingCharacterEqChi p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothCurveNoNode.Main"]
+    m1["CurveGroup"]
+    m2["InertiaSection"]
+    m3["TorsionCuspInfiniteOrder"]
+    m4["WeakMarkings.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothCurveNoNode.Main](../../SmoothCurveNoNode/Main.lean) · [CyclotomicCharacter.CurveGroup](CurveGroup.lean) · [InertiaExtension.InertiaSection](../../ClosedSurfaceGroups/InertiaExtension/InertiaSection.lean) · [CuspDistributions.TorsionCuspInfiniteOrder](../../PuncturedSurfaceWeights/CuspDistributions/TorsionCuspInfiniteOrder.lean) · [WeakMarkings.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [CyclotomicCharacter/CurveGroup](CurveGroup.lean) → [WeakMarkings/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

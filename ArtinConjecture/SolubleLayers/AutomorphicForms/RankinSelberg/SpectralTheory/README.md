@@ -16,17 +16,49 @@ One exit from this directory is [ApproximateIdentities](ApproximateIdentities.le
 
 [SpectralTheory/ApproximateIdentities](ApproximateIdentities.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ApproximateIdentities.lean](ApproximateIdentities.lean#L316) at line 316
+## Statement of `continuous_eLpNorm_le_of_sobolev`
 
-~~~lean
-theorem approximate_identities : ArtinGalois.BaseChangeLemmaOfInputs.ApproximationOfKernel := fun _ _ => Appr_holds
-~~~
+In this directory, [SpectralTheory.ApproximateIdentities](ApproximateIdentities.lean#L161) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericComponents.lean](GenericComponents.lean#L9) at line 9
+- $( h : Z . \mathsf{Sob} \thinspace j \thinspace B \thinspace w )$
 
-~~~lean
-theorem NTrMeas_holds : ArtinGalois.AdelicMeasuresSpectralDensities.NTrMeas := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace w \land \mathsf{eLpNorm} \thinspace w \thinspace 2 \thinspace ( Z . \mu . \mathsf{restrict} \thinspace Z . D ) \le . \mathsf{ofReal} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_eLpNorm_le_of_sobolev
+    (h : Z.Sob j B w) :
+    Continuous w ∧ eLpNorm w 2 (Z.μ.restrict Z.D) ≤ .ofReal B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpFunctions"]
+    m1["ApproximateIdentities"]
+    m2["PoincareSeries"]
+    m3["RightTranslation"]
+    m4["Part01"]
+    m5["Shintani"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpectralTheory.BumpFunctions](BumpFunctions.lean) · [SpectralTheory.ApproximateIdentities](ApproximateIdentities.lean) · [SpectralTheory.PoincareSeries](PoincareSeries.lean) · [SpectralTheory.RightTranslation](RightTranslation.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean) · [LargeSieve.Shintani](../../AutomorphicFamilies/LargeSieve/Shintani.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicFamilies | 9 | [BorelFrames/TwistFamilies](BorelFrames/TwistFamilies.lean) → [AutomorphicFamilies/NoShiftsTheorem](../../AutomorphicFamilies/NoShiftsTheorem.lean) |
 | LinearMethod | 5 | [SpectralTheory/ApproximateIdentities](ApproximateIdentities.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
 | EpsilonFactors | 1 | [SpectralTheory/BumpFunctions](BumpFunctions.lean) → [EpsilonFactors/ChangeOfTestFunction](../../EpsilonFactors/ChangeOfTestFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

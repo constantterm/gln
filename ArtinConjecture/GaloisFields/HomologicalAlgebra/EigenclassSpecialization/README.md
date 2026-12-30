@@ -16,17 +16,48 @@ One exit from this directory is [GenericFibre](GenericFibre.lean), imported by [
 
 [EigenclassSpecialization/GenericFibre](GenericFibre.lean) → [ZetaTower/TowerLemma](../../Assembly/ZetaTower/TowerLemma.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericFibre.lean](GenericFibre.lean#L9) at line 9
+## Statement of `coordinate_zero`
 
-~~~lean
-theorem ArtinGalois.EigenclassGenericFibre.generic_fibre_holds : ArtinGalois.EigenclassGenericFibre.GenericGeneralizedEigenclasses := by
-~~~
+In this directory, [EigenclassSpecialization.Coordinates](Coordinates.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L10) at line 10
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EigenclassGenericFibre.spec_holds : ArtinGalois.EigenclassGenericFibre.Spec := by
-~~~
+- $( j : J )$
+
+Here $\mathbf{N1}$ denotes `basisCoordinateVector`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace b \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace m \to L ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinate_zero
+    {m : ℕ}
+    (j : J) :
+    basisCoordinateVector b j (0 : Fin m → L) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Specialization"]
+    m2["TowerLemma"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EigenclassSpecialization.Coordinates](Coordinates.lean) · [EigenclassSpecialization.Specialization](Specialization.lean) · [ZetaTower.TowerLemma](../../Assembly/ZetaTower/TowerLemma.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [EigenclassSpecialization/GenericFibre](GenericFibre.lean) → [ZetaTower/TowerLemma](../../Assembly/ZetaTower/TowerLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

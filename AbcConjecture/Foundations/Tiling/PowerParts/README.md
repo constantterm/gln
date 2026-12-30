@@ -16,17 +16,56 @@ One exit from this directory is [Entries](Entries.lean), imported by [Tiling/Til
 
 [PowerParts/Entries](Entries.lean) → [TileLaws/ColumnMaps](../TileLaws/ColumnMaps.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Entries.lean](Entries.lean#L106) at line 106
+## Statement of `joint_eq_zero_iff`
 
-~~~lean
-theorem Occurs.row (h : Occurs s τ r i) : cnt (fun a => a) r = rowCount τ := by
-~~~
+In this directory, [PowerParts.TypeClasses](TypeClasses.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace r : \mathsf{Fin} \thinspace n \to A \rbrace$
 
-~~~lean
-abbrev tilePart (s : Sys Bit ρ κ) (I : Finset Bit) (E : Finset ℝ) (j n : ℕ) (τ : TileParty E → κ ⊕ ρ → ℕ) :
-~~~
+- $\lbrace i : \mathsf{Fin} \thinspace n \to B \rbrace$
+
+- $\lbrace a : A \rbrace$
+
+- $\lbrace b : B \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{joint} \thinspace r \thinspace i \thinspace a \thinspace b = 0 \leftrightarrow \forall k , r \thinspace k = a \to i \thinspace k \ne b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joint_eq_zero_iff
+    {r : Fin n → A}
+    {i : Fin n → B}
+    {a : A}
+    {b : B} :
+    joint r i a b = 0 ↔ ∀ k, r k = a → i k ≠ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parts"]
+    m1["TypeClasses"]
+    m2["Entries"]
+    m3["ColumnMaps"]
+    m4["DegenerationBoundKey"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeightedValues.Parts](../WeightedValues/Parts.lean) · [PowerParts.TypeClasses](TypeClasses.lean) · [PowerParts.Entries](Entries.lean) · [TileLaws.ColumnMaps](../TileLaws/ColumnMaps.lean) · [WeightedValues.DegenerationBoundKey](../WeightedValues/DegenerationBoundKey.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TileParts.lean | 3 | [PowerParts/AffineBound](AffineBound.lean) → [Tiling/TileParts](../TileParts.lean) |
 | TileLaws | 2 | [PowerParts/Entries](Entries.lean) → [TileLaws/ColumnMaps](../TileLaws/ColumnMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

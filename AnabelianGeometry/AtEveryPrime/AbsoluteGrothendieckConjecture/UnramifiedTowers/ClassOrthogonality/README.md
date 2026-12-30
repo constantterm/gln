@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ClassOrthogonality/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `classOrthogonality_holds_atEveryPrime`
 
-~~~lean
-theorem classOrthogonality_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Orth_Cut_atEveryPrime p := by
-~~~
+In this directory, [ClassOrthogonality.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Orth_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classOrthogonality_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Orth_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeQuotientStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ClassOrthogonality.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ClassOrthogonality.Main"]
+    m3["Duality"]
+    m4["Openness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [ClassOrthogonality.Main](Main.lean) · [ClassOrthogonality.Main](../../../../AbsoluteGrothendieckConjecture/UnramifiedTowers/ClassOrthogonality/Main.lean) · [SenDataSplitting.Duality](../../SenDataSplitting/Duality.lean) · [UnramifiedTowers.Openness](../Openness.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 1 | [ClassOrthogonality/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

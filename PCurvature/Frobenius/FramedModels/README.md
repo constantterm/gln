@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [FramedModels/Main](Main.lean) → [Frobenius/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `order_loc_none`
 
-~~~lean
-theorem nonempty_model [Finite Γ] {V : Γ → Sys F ι} (tame : ∀ σ, (V σ).Tame) (hq : ∀ σ τ, (V σ).q = (V τ).q) : Nonempty (Model V) := by
-~~~
+In this directory, [FramedModels.FuchsRelation](FuchsRelation.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shearing.lean](Shearing.lean#L88) at line 88
+- $\lbrace P : R [ X ] \rbrace$
 
-~~~lean
-theorem exists_frame (h : S.Tame) (a : Option F) : ∀ᶠ n in atTop, ∃ (H B : Matrix ι ι F⸨X⸩) (e : ι → ℕ), H.det ≠ 0 ∧ (∀ i, e i < n !) ∧
-~~~
+- $( h : P \ne 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{loc} \thinspace \mathsf{none} \thinspace P ) . \mathsf{order} = - P . \mathsf{natDegree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem order_loc_none
+    {P : R[X]}
+    (h : P ≠ 0) :
+    (loc none P).order = -P.natDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentSeries"]
+    m1["FuchsRelation"]
+    m2["SIntegralDescent"]
+    m3["Shearing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Frobenius.LaurentSeries](../LaurentSeries.lean) · [FramedModels.FuchsRelation](FuchsRelation.lean) · [FramedModels.SIntegralDescent](SIntegralDescent.lean) · [FramedModels.Shearing](Shearing.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FramedModels/Main](Main.lean) → [Frobenius/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

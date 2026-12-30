@@ -16,17 +16,50 @@ One exit from this directory is [ApproximantCongruence](ApproximantCongruence.le
 
 [FamilyThroughPoint/ApproximantCongruence](ApproximantCongruence.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximantCongruence.lean](ApproximantCongruence.lean#L50) at line 50
+## Statement of `transportVector_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.familyToralOfRankConstancy_holds : ArtinGalois.Fam.FamilyToralOfRankConstancy := by
-~~~
+In this directory, [FamilyThroughPoint.SimplicityFieldIsomorphism](SimplicityFieldIsomorphism.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L22) at line 22
+- $\lbrace a \thinspace a^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.anchorFamilyTheoremOfParts_holds : ArtinGalois.Fam.AnchorFamilyTheoremOfParts := by
-~~~
+- $( h : a^{\prime} = a )$
+
+The conclusion is
+
+$$
+\mathsf{cv} \thinspace e \thinspace h \thinspace ( 0 : \mathsf{Fin} \thinspace a \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transportVector_zero
+    {a a' : ℕ}
+    (h : a' = a) :
+    cv e h (0 : Fin a → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SimplicityField<br/>Isomorphism"]
+    m2["RankAlongLimit"]
+    m3["Families"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankConstancy.Statement](../RankConstancy/Statement.lean) · [FamilyThroughPoint.SimplicityFieldIsomorphism](SimplicityFieldIsomorphism.lean) · [FamilyThroughPoint.RankAlongLimit](RankAlongLimit.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [EtaleAtSimplePoints.Main](../EtaleAtSimplePoints/Main.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parts | 2 | [FamilyThroughPoint/GoodPoint](GoodPoint.lean) → [Parts/Part06](../../Parts/Part06.lean) |
 | SeparatingHeckeElement | 2 | [FamilyThroughPoint/GoodPoint](GoodPoint.lean) → [SeparatingHeckeElement/MinimalPolynomial](../SeparatingHeckeElement/MinimalPolynomial.lean) |
 | BaseChangeMap | 1 | [FamilyThroughPoint/LimitPoint](LimitPoint.lean) → [BaseChangeMap/SatakeComparison](../BaseChangeMap/SatakeComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

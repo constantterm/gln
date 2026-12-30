@@ -16,17 +16,53 @@ One exit from this directory is [Counts](Counts.lean), imported by [Curves/WeilB
 
 [ZetaFunction/Counts](Counts.lean) → [WeilBound/FromTraceFormula](../WeilBound/FromTraceFormula.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Counts.lean](Counts.lean#L34) at line 34
+## Statement of `exists_monic_int_poly_with_roots`
 
-~~~lean
-theorem w1_count_of (hC : W1ClsLeaf) (hZ : W1ZetaLeaf) : W1CountLeaf := by
-~~~
+In this directory, [ZetaFunction.IntegralPolynomial](IntegralPolynomial.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassCounts.lean](ClassCounts.lean#L62) at line 62
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem zetaClassCounts_holds : W1ClsLeaf := by
-~~~
+- $( f : \mathsf{Polynomial} \thinspace \mathbb{Z} )$
+
+- $( \mathsf{hf} : f . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{castRingHom} \thinspace \mathbb{C} ) = \mathbf{N1} \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `linearFactorProduct`, $\mathbf{N2}$ denotes `WeilBoundSetting`.
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Polynomial} \thinspace \mathbb{Z} , P . \mathsf{Monic} \land P . \mathsf{natDegree} = s . \mathsf{card} \land \mathbf{N2} . \mathsf{complexRoots} \thinspace P = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_monic_int_poly_with_roots
+    (s : Multiset ℂ)
+    (f : Polynomial ℤ)
+    (hf : f.map (Int.castRingHom ℂ) = linearFactorProduct s) :
+    ∃ P : Polynomial ℤ, P.Monic ∧ P.natDegree = s.card ∧ WeilBoundSetting.complexRoots P = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassGroupPTorsion"]
+    m1["IntegralPolynomial"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsoluteGrothendieckConjecture.ClassGroupPTorsion](../../../AbsoluteGrothendieckConjecture/ClassGroupPTorsion.lean) · [ZetaFunction.IntegralPolynomial](IntegralPolynomial.lean) · [WeilBound.Defs](../WeilBound/Defs.lean) · [ZetaFunction.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeilBound | 3 | [ZetaFunction/ClassCounts](ClassCounts.lean) → [WeilBound/FromTraceFormula](../WeilBound/FromTraceFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

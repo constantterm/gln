@@ -16,17 +16,51 @@ One exit from this directory is [Operators](Operators.lean), imported by [EveryF
 
 [TraitReduction/Operators](Operators.lean) → [BlockStep/TraitChoice](../../../AllFields/EveryField/BlockStep/TraitChoice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L40) at line 40
+## Statement of `MemLp.and`
 
-~~~lean
-theorem disc_at (P : Step C 𝔯 n M) (f : 𝔯.Λ →+* A) : (P.at_ f).disc = f (𝔯.x P.y.disc) := by
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedRepresentation.lean](ReducedRepresentation.lean#L20) at line 20
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_rep (𝔭 : Ideal Λ) [𝔭.IsPrime] [CharZero (FractionRing (Λ ⧸ 𝔭))] (f : Λ →+* k) (ch : (p : k) = 0)
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Words"]
+    m2["LetterPolynomialDefs"]
+    m3["Point"]
+    m4["Lemmas"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TraitReduction.Words](Words.lean) · [BlockStep.LetterPolynomialDefs](../../../AllFields/EveryField/BlockStep/LetterPolynomialDefs.lean) · [TraitReduction.Point](Point.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [TraitReduction/Operators](Operators.lean) → [BlockStep/TraitChoice](../../../AllFields/EveryField/BlockStep/TraitChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

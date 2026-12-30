@@ -16,17 +16,47 @@ One exit from this directory is [BoxedFrames](BoxedFrames.lean), imported by [St
 
 [Diagonals/BoxedFrames](BoxedFrames.lean) → [Lamination/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoxedFrames.lean](BoxedFrames.lean#L35) at line 35
+## Statement of `mem_iff`
 
-~~~lean
-theorem boxed (S : Frames K 𝔾 Point) (e : S.frames = frames K) (one_le_bound : 1 ≤ S.bound) (nhd_mem : S.nhd ∈ 𝓝 1)
-~~~
+In this directory, [Diagonals.TaylorTwoVariables](TaylorTwoVariables.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickGraphKernels.lean](ThickGraphKernels.lean#L58) at line 58
+- $( e : L . \mathsf{only} . \mathsf{univ} \thinspace s = s )$
 
-~~~lean
-theorem tendsto_sub_ker_lower {e : Edge V} (h : e.start ≠ .inl e.tip) (ψ : Cell 𝔾) :
-~~~
+The conclusion is
+
+$$
+s \in L . \mathsf{boxIdeal} \thinspace \theta \thinspace t \leftrightarrow L . \mathsf{app} \thinspace ( \mathsf{both} \thinspace S \thinspace \varphi \thinspace t \thinspace 0 ) \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (e : L.only .univ s = s) :
+    s ∈ L.boxIdeal θ t ↔ L.app (both S φ t 0) s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorOneVariable"]
+    m1["TaylorTwoVariables"]
+    m2["ThickEdgeKernels"]
+    m3["ProductsOfCells"]
+    m4["CellKernels"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalIdeals.TaylorOneVariable](../LocalIdeals/TaylorOneVariable.lean) · [Diagonals.TaylorTwoVariables](TaylorTwoVariables.lean) · [Diagonals.ThickEdgeKernels](ThickEdgeKernels.lean) · [Diagonals.ProductsOfCells](ProductsOfCells.lean) · [Cells.CellKernels](../Cells/CellKernels.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FactorTheorem | 2 | [Diagonals/ProductsOfCells](ProductsOfCells.lean) → [Forms/Frames](../../FactorTheorem/Forms/Frames.lean) |
 | Minors | 2 | [Diagonals/EdgeKernels](EdgeKernels.lean) → [Nets/RootOperators](../../Minors/Nets/RootOperators.lean) |
 | Forests | 1 | [Diagonals/EdgeKernels](EdgeKernels.lean) → [Forests/DiagonalsAndKernels](../Forests/DiagonalsAndKernels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

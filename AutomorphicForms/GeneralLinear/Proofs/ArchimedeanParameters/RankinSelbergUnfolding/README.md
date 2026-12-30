@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [RankinSelbergUnfolding/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `NK_unipotent_mul_iff`
 
-~~~lean
-theorem main : FinitePartSetMeasureFormula → RankinSelbergIntegrals.GaugeBoundedProductIntegral → RankinSelbergIntegrals.EulerProductFromLocalFactors → RankinSelbergIntegrals.UnipotentCompactSetClopen →…
-~~~
+In this directory, [RankinSelbergUnfolding.LogDeterminantNearIdentity](LogDeterminantNearIdentity.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDeterminantNearIdentity.lean](LogDeterminantNearIdentity.lean#L81) at line 81
+- $( \mathsf{hm} : \mathbf{N1} )$
 
-~~~lean
-theorem log_norm_det_eq_zero_of_near (hb : AdeleComponentProperties k) (hl : IdeleLogNormProperties k) (M : (Ad k)ˣ) (σ : G k m) (h : Near Set.univ 0 M σ) : lnd σ = 0 :=
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( y \thinspace g : G \thinspace k \thinspace m )$
+
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `St_mat`.
+
+The conclusion is
+
+$$
+\mathsf{NK} \thinspace v \thinspace ( y \cdot g ) \leftrightarrow \mathsf{NK} \thinspace v \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NK_unipotent_mul_iff
+    (hm : St_mat)
+    (v : Pl k)
+    (y g : G k m)
+    (hy : Uni y) :
+    NK v (y * g) ↔ NK v g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCellSections"]
+    m1["LogDeterminant<br/>NearIdentity"]
+    m2["LogDeterminant"]
+    m3["UnipotentInvariance"]
+    m4["Determinant<br/>PowerMeasurable"]
+    m5["Equivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.OpenCellSections](../../../ArchimedeanParameters/OpenCellSections.lean) · [RankinSelbergUnfolding.LogDeterminantNearIdentity](LogDeterminantNearIdentity.lean) · [BandIdentity.LogDeterminant](../../EigenvectorFromZeros/BandIdentity/LogDeterminant.lean) · [EulerFactorisation.UnipotentInvariance](../../RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) · [RankinSelbergUnfolding.DeterminantPowerMeasurable](DeterminantPowerMeasurable.lean) · [WhittakerTestVector.Equivariance](../WhittakerTestVector/Equivariance.lean)
 
 ## Files here
 
@@ -60,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantMeasure | 1 | [RankinSelbergUnfolding/LogDeterminantNearIdentity](LogDeterminantNearIdentity.lean) → [InvariantMeasure/FinitePartDecomposition](../InvariantMeasure/FinitePartDecomposition.lean) |
 | LevelFunctionalEquation | 1 | [RankinSelbergUnfolding/LogDeterminantNearIdentity](LogDeterminantNearIdentity.lean) → [LevelFunctionalEquation/ConstantZetaIntegral](../../LevelFunctionalEquation/ConstantZetaIntegral.lean) |
 | RankinSelberg | 1 | [RankinSelbergUnfolding/DeterminantPowerMeasurable](DeterminantPowerMeasurable.lean) → [RankinSelberg/EqualRankEulerFactors](../RankinSelberg/EqualRankEulerFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

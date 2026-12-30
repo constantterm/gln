@@ -16,17 +16,45 @@ One exit from this directory is [PolynomialLine/Main](PolynomialLine/Main.lean),
 
 [PolynomialLine/Main](PolynomialLine/Main.lean) → [Line/Main](../JetTransfer/Line/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PolynomialLine/Main.lean](PolynomialLine/Main.lean#L16) at line 16
+## Statement of `forall_dual_comp`
 
-~~~lean
-@[simp] theorem line_sub (pos : 0 < n) : (Φ.line pos).sub = Φ.lineSub n := (Φ.exists_line pos).choose_spec
-~~~
+In this directory, [GrowingRank.OrdinarySubspaces](OrdinarySubspaces.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroundExistence.lean](GroundExistence.lean#L9) at line 9
+- $\lbrace x : \iota \to M . \mathsf{Carrier} \rbrace$
 
-~~~lean
-theorem Tower.exists_formats (T : Tower) : ∃ (G : Ground T.Λ) (_ : G.Perms) (J : Realises T G (.id _)),
-~~~
+The conclusion is
+
+$$
+( \forall \varphi : \mathsf{Dual} \thinspace K \thinspace M . \mathsf{Carrier} , \varphi \thinspace \circ x = 0 ) \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_dual_comp
+    {x : ι → M.Carrier} :
+    (∀ φ : Dual K M.Carrier, φ ∘ x = 0) ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSumsOfCopies"]
+    m1["OrdinarySubspaces"]
+    m2["Defs"]
+    m3["LimitsOfFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GrowingRank.DirectSumsOfCopies](DirectSumsOfCopies.lean) · [GrowingRank.OrdinarySubspaces](OrdinarySubspaces.lean) · [GrowingRank.Defs](Defs.lean) · [Line.LimitsOfFamilies](../JetTransfer/Line/LimitsOfFamilies.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetTransfer | 6 | [GrowingRank/GroundExistence](GroundExistence.lean) → [Line/Main](../JetTransfer/Line/Main.lean) |
 | DeRham | 4 | [GrowingRank/LengthIndependence](LengthIndependence.lean) → [Loss/Colength](../DeRham/Loss/Colength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

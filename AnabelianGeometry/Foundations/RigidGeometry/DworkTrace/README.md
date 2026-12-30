@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [DworkTrace/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `wordOfDigits_nil`
 
-~~~lean
-theorem dworkTrace_main_holds : PadicSections.G.GeoOfTrT.WordBlockMatrixExpansion :=
-~~~
+In this directory, [DworkTrace.PsiAdditive](PsiAdditive.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditionalMain.lean](ConditionalMain.lean#L23) at line 23
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem dworkTrace_main_of_teichmuller_properties (h1 : TeichmullerLiftProperties.WRes) (h5 : TeichmullerLiftProperties.DerUnit) : WordBlockMatrixExpansion := by
-~~~
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( i : I )$
+
+Here $\mathbf{N1}$ denotes `ModelConstruction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{xw} \thinspace ( [ ] : \mathsf{List} \thinspace ( I \to \mathsf{Fin} \thinspace q ) ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordOfDigits_nil
+    {I : Type}
+    {q : ℕ}
+    (i : I) :
+    ModelConstruction.xw ([] : List (I → Fin q)) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricModel"]
+    m1["PsiAdditive"]
+    m2["ExistenceStatement"]
+    m3["Semi"]
+    m4["BlockTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusModels.GeometricModel](../../Algebra/FrobeniusModels/GeometricModel.lean) · [DworkTrace.PsiAdditive](PsiAdditive.lean) · [FrobeniusModels.ExistenceStatement](../../Algebra/FrobeniusModels/ExistenceStatement.lean) · [Sections.Semi](../../FundamentalGroups/Sections/Semi.lean) · [DworkTrace.BlockTrace](BlockTrace.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DworkTrace/Main](Main.lean) → [FrobeniusModels/FromFibrePoints](../../Assembly/FrobeniusModels/FromFibrePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

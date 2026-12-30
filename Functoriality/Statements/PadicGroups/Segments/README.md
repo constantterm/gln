@@ -16,17 +16,45 @@ One exit from this directory is [SubquotientDuals](SubquotientDuals.lean), impor
 
 [Segments/SubquotientDuals](SubquotientDuals.lean) → [Constituents/Products](../../../../Results/AllFields/Constituents/Products.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubquotientDuals.lean](SubquotientDuals.lean#L195) at line 195
+## Statement of `str_self`
 
-~~~lean
-theorem upU : AdmissibleField.UnramifiedLineDominance.UpU := DualSubquotientProduct.up_u
-~~~
+In this directory, [Segments.SwappingSegments](SwappingSegments.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricLemma.lean](GeometricLemma.lean#L39) at line 39
+- $( p : \mathsf{Cl} \thinspace x \times \mathbb{N} )$
 
-~~~lean
-theorem geometric_lemma_units : AdmissibleField.UnramifiedLineDominance.GeometricLemmaWithUnits := by
-~~~
+The conclusion is
+
+$$
+\exists z : \mathbb{C} , \mathsf{tw} \thinspace ( \mathsf{nu} \thinspace x \thinspace z ) \thinspace p . 1 \in \mathsf{str} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem str_self
+    (p : Cl x × ℕ) :
+    ∃ z : ℂ, tw (nu x z) p.1 ∈ str p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibleProducts"]
+    m1["SwappingSegments"]
+    m2["UnramifiedLines"]
+    m3["ConjugateFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IwahoriSegments.IrreducibleProducts](../../../SmallRank/PadicGroups/IwahoriSegments/IrreducibleProducts.lean) · [Segments.SwappingSegments](SwappingSegments.lean) · [AdmissibleFields.UnramifiedLines](../../Statements/AdmissibleFields/UnramifiedLines.lean) · [AdmissibleFields.ConjugateFields](../../AutomorphicForms/AdmissibleFields/ConjugateFields.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 7 | [Segments/GeometricLemma](GeometricLemma.lean) → [AdmissibleFields/ConjugateFields](../../AutomorphicForms/AdmissibleFields/ConjugateFields.lean) |
 | Results | 1 | [Segments/SubquotientDuals](SubquotientDuals.lean) → [Constituents/Products](../../../../Results/AllFields/Constituents/Products.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

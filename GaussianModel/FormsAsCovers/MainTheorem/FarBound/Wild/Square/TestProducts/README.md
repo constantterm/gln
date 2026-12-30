@@ -16,17 +16,58 @@ One exit from this directory is [SquareConditions](SquareConditions.lean), impor
 
 [TestProducts/SquareConditions](SquareConditions.lean) → [FactorSteps/GoodTest](../FactorSteps/GoodTest.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [SquareConditions.lean](SquareConditions.lean#L47) at line 47
+## Statement of `exists_sites`
 
-~~~lean
-theorem test_eq_product {G : Given} {C : Choices G} {P : Type} [Grand.Limit.Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {w : FactorWithLines C.pr C.total X} (s) {k}
-~~~
+In this directory, [TestProducts.FlandersDefects](FlandersDefects.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AtlasRefinement.lean](AtlasRefinement.lean#L43) at line 43
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_eventualHom {φ} {mono : StrictMono φ} (Y : A.Places P') (Y' : (A.reindexAtlas mono).Places P') {f : W.Hom W.toSource} {ρ : P' → P'}
-~~~
+- $[ \mathsf{OpField} \thinspace F ]$
+
+- $\lbrace S : \mathsf{Set} \thinspace F \rbrace$
+
+- $( c : S . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{Set} \thinspace \mathsf{Site} , T . \mathsf{Countable} \land \forall s \in S , \mathsf{Lies} \thinspace T \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sites
+    {F : Type}
+    [OpField F]
+    {S : Set F}
+    (c : S.Countable) :
+    ∃ T : Set Site, T.Countable ∧ ∀ s ∈ S, Lies T s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ToeplitzFolnerShifts"]
+    m1["FlandersDefects"]
+    m2["FibredModel"]
+    m3["ProductLimitModel"]
+    m4["SkodaFractions"]
+    m5["FiniteScalars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeAction.ToeplitzFolnerShifts](../../../../Transport/FreeAction/ToeplitzFolnerShifts.lean) · [TestProducts.FlandersDefects](FlandersDefects.lean) · [UltralimitComparison.FibredModel](../../../../Robustness/UltralimitComparison/FibredModel.lean) · [UltralimitComparison.ProductLimitModel](../../../../Robustness/UltralimitComparison/ProductLimitModel.lean) · [TestProducts.SkodaFractions](SkodaFractions.lean) · [TestProducts.FiniteScalars](FiniteScalars.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricData | 2 | [TestProducts/SquareConditions](SquareConditions.lean) → [GeometricData/SquareData](../GeometricData/SquareData.lean) |
 | RankReadings | 2 | [TestProducts/ComplementarySections](ComplementarySections.lean) → [SheetRelations/ComplementarySections](../RankReadings/SheetRelations/ComplementarySections.lean) |
 | FactorSteps | 1 | [TestProducts/SquareConditions](SquareConditions.lean) → [FactorSteps/GoodTest](../FactorSteps/GoodTest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

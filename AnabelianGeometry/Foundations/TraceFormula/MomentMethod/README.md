@@ -16,17 +16,54 @@ One exit from this directory is [ConjugateBounds](ConjugateBounds.lean), importe
 
 [MomentMethod/ConjugateBounds](ConjugateBounds.lean) → [SymmetricFunctions/Algebraicity](../../Algebra/SymmetricFunctions/Algebraicity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugateBounds.lean](ConjugateBounds.lean#L77) at line 77
+## Statement of `frobeniusTwist_frobeniusTwist`
 
-~~~lean
-theorem exists_bound_embeddings_of_isAlgebraic {Om : Type} [Field Om] [CharZero Om] (x : Om) (hx : IsAlgebraic ℚ x) : ∃ C : ℝ, ∀ io : Om →+* ℂ, ‖io x‖ ≤ C := by
-~~~
+In this directory, [MomentMethod.GoodPoints](GoodPoints.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( a \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem j4m_holds : J4m := by
-~~~
+- $( z : \mathbf{N1} \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `ClosureCoordinateTuple`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace C \thinspace a \thinspace ( \mathsf{th} \thinspace C \thinspace b \thinspace z ) = \mathsf{th} \thinspace C \thinspace ( b + a ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusTwist_frobeniusTwist
+    (a b : ℕ)
+    (z : ClosureCoordinateTuple C) :
+    th C a (th C b z) = th C (b + a) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductCoefficients"]
+    m1["GoodPoints"]
+    m2["PointsAndPlaces"]
+    m3["AsymptoticOrthogonality"]
+    m4["Determinant<br/>HeckeCharacter"]
+    m5["FrobeniusEigenvalues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MomentMethod.ProductCoefficients](ProductCoefficients.lean) · [MomentMethod.GoodPoints](GoodPoints.lean) · [UnramifiedCorrespondence.PointsAndPlaces](../../Statements/UnramifiedCorrespondence/PointsAndPlaces.lean) · [MomentMethod.AsymptoticOrthogonality](AsymptoticOrthogonality.lean) · [LocalFactorComparison.DeterminantHeckeCharacter](../../LFunctions/LocalFactorComparison/DeterminantHeckeCharacter.lean) · [SatakeMatching.FrobeniusEigenvalues](../SatakeMatching/FrobeniusEigenvalues.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [MomentMethod/ConjugateBounds](ConjugateBounds.lean) → [LocalFactorComparison/Main](../../LFunctions/LocalFactorComparison/Main.lean) |
 | SatakeMatching | 2 | [MomentMethod/ConjugateBounds](ConjugateBounds.lean) → [SatakeMatching/Main](../SatakeMatching/Main.lean) |
 | Algebra | 1 | [MomentMethod/ConjugateBounds](ConjugateBounds.lean) → [SymmetricFunctions/Algebraicity](../../Algebra/SymmetricFunctions/Algebraicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

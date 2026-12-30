@@ -16,17 +16,47 @@ One exit from this directory is [Uniqueness](Uniqueness.lean), imported by [Galo
 
 [Automorphy/Uniqueness](Uniqueness.lean) → [LocalGlobal/WeilDeligneTwists](../LocalGlobal/WeilDeligneTwists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniqueness.lean](Uniqueness.lean#L171) at line 171
+## Statement of `otherPrime`
 
-~~~lean
-theorem galUp (B : Basic) : GalUp := fun hC => by
-~~~
+In this directory, [Automorphy.StronglyIrreducible](StronglyIrreducible.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchingRepresentations.lean](PatchingRepresentations.lean#L477) at line 477
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem galoisRepExistsConjUnramified_of_cm_totallyReal (B : Basic) (hD : W0.LDown) (hT : TwAbsF) (hR : TwistRegularAlgebraic) (hU : UnderCc) (hW : GaloisMatchingCMSpherical) (hWT : GalWTr) : St.GaloisR…
-~~~
+The conclusion is
+
+$$
+\exists q : \mathbb{N} , q . \mathsf{Prime} \land p \ne q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem otherPrime
+    (p : ℕ) :
+    ∃ q : ℕ, q.Prime ∧ p ≠ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["StronglyIrreducible"]
+    m2["InducedPrime"]
+    m3["SymmetricPowerStatements"]
+    m4["LocalGlobalAtP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Automorphy.StronglyIrreducible](StronglyIrreducible.lean) · [Congruences.InducedPrime](../../../../Functoriality/SmallRank/HeckeAlgebras/Congruences/InducedPrime.lean) · [Transfer.SymmetricPowerStatements](../../AutomorphicForms/Transfer/SymmetricPowerStatements.lean) · [Reciprocity.LocalGlobalAtP](../../Assembly/Reciprocity/LocalGlobalAtP.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [Automorphy/PatchingRepresentations](PatchingRepresentations.lean) → [BaseChange/IsobaricMembers](../../AutomorphicForms/BaseChange/IsobaricMembers.lean) |
 | ArtinConjecture | 3 | [Automorphy/AttachedRepresentations](AttachedRepresentations.lean) → [PairSeries/NormalisedTwists](../../../../ArtinConjecture/GaloisFields/LFunctions/PairSeries/NormalisedTwists.lean) |
 | Oddness | 2 | [Automorphy/Uniqueness](Uniqueness.lean) → [Oddness/Main](../Oddness/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

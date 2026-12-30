@@ -16,17 +16,56 @@ One exit from this directory is [Adjunction](Adjunction.lean), imported by [Gamm
 
 [StableChains/Adjunction](Adjunction.lean) → [Duality/EquivariantForms](../Duality/EquivariantForms.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adjunction.lean](Adjunction.lean#L169) at line 169
+## Statement of `ind_fn_eq_some`
 
-~~~lean
-lemma stableChainTensor_nat {A B : SSet.{0}} (u : A ⟶ B) {X Y : GSp} (f : X ⟶ Y) : (stableSimplicialChains R).map (cst.map u ⊗ₘ f) ≫ (stableChainTensor R B Y).hom =
-~~~
+In this directory, [StableChains.Basis](Basis.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L201) at line 201
+- $\lbrace K : \mathsf{FinPt} \rbrace$
 
-~~~lean
-lemma injective_stableChain_map_of_mono (f : X ⟶ Y) [hf : Mono f] (n) : Function.Injective (((stableSimplicialChains R).map f).app n) := by
-~~~
+- $( s : \mathsf{Set} \thinspace K )$
+
+- $( k : K )$
+
+- $( u : \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace s ) . \mathsf{fn} \thinspace k = \mathsf{some} \thinspace u \leftrightarrow k \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_fn_eq_some
+    {K : FinPt}
+    (s : Set K)
+    (k : K)
+    (u : Unit) :
+    (ind s).fn k = some u ↔ k ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["Basis"]
+    m2["Adjunction"]
+    m3["Coefficients"]
+    m4["StableChains"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.Operations](../Foundations/Operations.lean) · [StableChains.Basis](Basis.lean) · [StableChains.Adjunction](Adjunction.lean) · [MooreTheory.Coefficients](../MooreTheory/Coefficients.lean) · [TwistedChains.StableChains](../TwistedChains/StableChains.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaTor | 1 | [StableChains/Flat](Flat.lean) → [GammaTor/CrossTerms](../GammaTor/CrossTerms.lean) |
 | LadderLimits | 1 | [StableChains/ReducedProduct](ReducedProduct.lean) → [LadderLimits/TateEquivalences](../LadderLimits/TateEquivalences.lean) |
 | MooreTheory | 1 | [StableChains/Basis](Basis.lean) → [MooreTheory/Coefficients](../MooreTheory/Coefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

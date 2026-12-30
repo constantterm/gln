@@ -16,17 +16,45 @@ One exit from this directory is [Extensions](Extensions.lean), imported by [Sect
 
 [GaussValuation/Extensions](Extensions.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Extensions.lean](Extensions.lean#L230) at line 230
+## Statement of `const_mem`
 
-~~~lean
-theorem i0 : I0 := by
-~~~
+In this directory, [GaussValuation.Extensions](Extensions.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentResidues.lean](IndependentResidues.lean#L186) at line 186
+- $\lbrace a : \Omega \rbrace$
 
-~~~lean
-lemma finite_of_isCurve {k F : Type} [Field k] [Field F] [Algebra k F] (h : IsCurve k F) {t : F} (ht : Transcendental k t) :
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \Omega \thinspace L \thinspace a \in R . W \leftrightarrow a \in \rho . W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma const_mem
+    {a : Ω} :
+    algebraMap Ω L a ∈ R.W ↔ a ∈ ρ.W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentResidues"]
+    m1["Extensions"]
+    m2["Composition"]
+    m3["ClassicalTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussValuation.IndependentResidues](IndependentResidues.lean) · [GaussValuation.Extensions](Extensions.lean) · [Statement.Composition](../Statement/Composition.lean) · [MiddleConvolution.ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 1 | [GaussValuation/Extensions](Extensions.lean) → [MiddleConvolution/ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean) |
 | Statement | 1 | [GaussValuation/Extensions](Extensions.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

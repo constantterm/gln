@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Te
 
 [WeilInequality/Main](Main.lean) → [TensorProducts/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `shaped_eq`
 
-~~~lean
-theorem sharp (vec : ∀ k, IsVector M (A k) (F k)) (pr : q.Prime) (out : ¬q ∣ 6 * M) : Zeros.Sharp (fun p => ∏ k, ∑ i, A k (place p) i) q := by
-~~~
+In this directory, [WeilInequality.Profiles](Profiles.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cycles.lean](Cycles.lean#L52) at line 52
+- $( \alpha \thinspace a )$
 
-~~~lean
-theorem exists_cycles (vec : ∀ k, IsVector M (A k) (F k)) (r : 0 < ρ) (r' : ρ ≤ 1 / 10) (small : 12 * ρ * (Fintype.card (Bool × Slot n) + 1) ≤ 1) (prime : q.Prime)
-~~~
+- $( X : \mathsf{Loc} \thinspace P )$
+
+The conclusion is
+
+$$
+\mathsf{shaped} \thinspace \rho \thinspace \alpha \thinspace a \thinspace X = \mathsf{Hodge} . \mathsf{cycleAt} \thinspace \rho \thinspace \alpha \thinspace ( \mathsf{lifted} \thinspace n \thinspace a ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shaped_eq
+    (α a)
+    (X : Loc P) :
+    shaped ρ α a X = Hodge.cycleAt ρ α (lifted n a) X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Profiles"]
+    m2["Comparison"]
+    m3["Cycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilInequality.Defs](Defs.lean) · [WeilInequality.Profiles](Profiles.lean) · [Hodge.Comparison](../Hodge/Comparison.lean) · [WeilInequality.Cycles](Cycles.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [WeilInequality/Cycles](Cycles.lean) → [UnramifiedPlaces/HodgeRiemannData](../../../AutomorphicForms/UnramifiedPlaces/HodgeRiemannData.lean) |
 | Main.lean | 1 | [WeilInequality/Main](Main.lean) → [TensorProducts/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

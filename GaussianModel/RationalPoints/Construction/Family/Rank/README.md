@@ -16,17 +16,52 @@ One exit from this directory is [Limits](Limits.lean), imported by [Construction
 
 [Rank/Limits](Limits.lean) → [Family/Basic](../Basic.lean) → … 6 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Limits.lean](Limits.lean#L96) at line 96
+## Statement of `rk_pi_le`
 
-~~~lean
-theorem exists_forms_ker [Uncountable k] (pos : 0 < ε) {d} (a : ∀ a i, IsForm d (A · a i)) (N : L.Sub κ) :
-~~~
+In this directory, [Rank.Sections](Sections.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L125) at line 125
+- $\lbrace Y : G . I \to L . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem ZDense.regular (z : ZDense D) (h : ∀ a i, RegularAt (A · a i) p) : ZDense {q ∈ D | ∀ a i, RegularAt (A · a i) q} :=
-~~~
+- $( h : \forall b , \mathsf{rk} \thinspace ( Y \thinspace b ) \le r )$
+
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( \mathsf{pi} \thinspace Y ) \le \mathsf{formDim} \thinspace d \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_pi_le
+    {Y : G.I → L.Sub ι}
+    (h : ∀ b, rk (Y b) ≤ r) :
+    rk (pi Y) ≤ formDim d * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["Sections"]
+    m2["Matrix"]
+    m3["Basic"]
+    m4["Limits"]
+    m5["Dense"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rank.Forms](Forms.lean) · [Rank.Sections](Sections.lean) · [Scalars.Matrix](../../../Scalars/Matrix.lean) · [Scalars.Basic](../../../Scalars/Basic.lean) · [Rank.Limits](Limits.lean) · [Probe.Dense](../Probe/Dense.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Basic.lean | 1 | [Rank/Limits](Limits.lean) → [Family/Basic](../Basic.lean) |
 | Probe | 1 | [Rank/Sections](Sections.lean) → [Probe/Dense](../Probe/Dense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

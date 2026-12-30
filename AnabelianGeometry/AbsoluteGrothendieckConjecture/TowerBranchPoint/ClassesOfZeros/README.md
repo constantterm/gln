@@ -16,17 +16,58 @@ One exit from this directory is [CoordinatesAtZero](CoordinatesAtZero.lean), imp
 
 [ClassesOfZeros/CoordinatesAtZero](CoordinatesAtZero.lean) → [CommonTower/FormsNonvanishing](../CommonTower/FormsNonvanishing.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinatesAtZero.lean](CoordinatesAtZero.lean#L97) at line 97
+## Statement of `cm_m`
 
-~~~lean
-theorem ept_eq_ept_at_zero (h : In p) (hef : PointFormValueAtZero p) (T : Pre A) (z : Pt M) (hz : z.Alg A) {g : Fin (M.d + 1) → T.KK}
-~~~
+In this directory, [ClassesOfZeros.BlockLimit](BlockLimit.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockLimit.lean](BlockLimit.lean#L110) at line 110
+- $( \mathsf{hcl} : \mathsf{ClassesOfPoint} \thinspace p )$
 
-~~~lean
-theorem cm_E_lim {z : Pt M} {z' : Pt M'} (s : Step z z') {μ0 C : ℝ} (h0 : 0 < μ0) (F : Filter ℕ) (ν : ℕ → ℕ)
-~~~
+- $( z : \mathsf{Pt} \thinspace M )$
+
+- $\lbrace x \thinspace y : z . G . \mathsf{CC} \rbrace$
+
+- $( h : \mathsf{Eqv} \thinspace z . \beta \thinspace x \thinspace y )$
+
+The conclusion is
+
+$$
+z . m \thinspace y = z . m \thinspace x \land z . \mathsf{eta} \thinspace y = z . \mathsf{eta} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_m
+    (hcl : ClassesOfPoint p)
+    (z : Pt M)
+    {x y : z.G.CC}
+    (h : Eqv z.β x y) :
+    z.m y = z.m x ∧ z.eta y = z.eta x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BlockLimit"]
+    m2["Pigeonhole"]
+    m3["TwistedDifferences"]
+    m4["CoordinatesAtZero"]
+    m5["DistinctClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Statement](../Statement.lean) · [ClassesOfZeros.BlockLimit](BlockLimit.lean) · [CuspClasses.Pigeonhole](../../TowersToLine/CuspClasses/Pigeonhole.lean) · [CuspClasses.TwistedDifferences](../../TowersToLine/CuspClasses/TwistedDifferences.lean) · [ClassesOfZeros.CoordinatesAtZero](CoordinatesAtZero.lean) · [LimitClassesOfZeros.DistinctClasses](../LimitClassesOfZeros/DistinctClasses.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZerosNearCusps | 2 | [ClassesOfZeros/CoordinatesAtZero](CoordinatesAtZero.lean) → [ZerosNearCusps/IteratedUltrafilter](../ZerosNearCusps/IteratedUltrafilter.lean) |
 | ConjugateSectionClasses.lean | 1 | [ClassesOfZeros/CoordinatesAtZero](CoordinatesAtZero.lean) → [TowerBranchPoint/ConjugateSectionClasses](../ConjugateSectionClasses.lean) |
 | LimitClassesOfZeros | 1 | [ClassesOfZeros/BlockLimit](BlockLimit.lean) → [LimitClassesOfZeros/DistinctClasses](../LimitClassesOfZeros/DistinctClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

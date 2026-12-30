@@ -16,17 +16,47 @@ One exit from this directory is [Scrambling/Main](Scrambling/Main.lean), importe
 
 [Scrambling/Main](Scrambling/Main.lean) → [Recurrence/Main](../Recurrence/Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Scrambling/Main.lean](Scrambling/Main.lean#L58) at line 58
+## Statement of `inl_mem_block`
 
-~~~lean
-theorem hides_mark {e} (h : IsPairing C Λ) (i : Ignores R S Λ) (inf : S.Infinite) (v : IsVariable N (coefficient 0 n b)) (f : Finitary δ)
-~~~
+In this directory, [Digits.Gates](Gates.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace i \thinspace a \rbrace$
 
-~~~lean
-theorem exists_lead (L : Lin) [World L] [Motives.HasReadings L] (ℓ : ℕ) [Fact (1 < ℓ)] : ∃ R : Digits L ℓ, Nonempty (Lead R) :=
-~~~
+The conclusion is
+
+$$
+. \mathsf{inl} \thinspace ( r^{\prime} , i , a ) \in \mathsf{block} \thinspace r \thinspace s \thinspace j \thinspace n \leftrightarrow r^{\prime} = r \land i \lt s \land j \le a \land a \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inl_mem_block
+    {i a} :
+    .inl (r', i, a) ∈ block r s j n ↔ r' = r ∧ i < s ∧ j ≤ a ∧ a < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Registers"]
+    m1["Gates"]
+    m2["Main"]
+    m3["Marks"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Digits.Registers](Registers.lean) · [Digits.Gates](Gates.lean) · [Scrambling.Main](Scrambling/Main.lean) · [Digits.Marks](Marks.lean) · [Boxes.Defs](../../../FiniteCovers/Companions/Boxes/Defs.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaximumPrinciple | 3 | [Scrambling/Main](Scrambling/Main.lean) → [MaximumPrinciple/Main](../MaximumPrinciple/Main.lean) |
 | Box | 2 | [Digits/Styles](Styles.lean) → [Box/Basic](../Box/Basic.lean) |
 | IntegerTraces | 2 | [Scrambling/Main](Scrambling/Main.lean) → [IntegerTraces/Main](../IntegerTraces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

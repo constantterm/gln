@@ -16,17 +16,47 @@ One exit from this directory is [BandIntegrals/SelfAdjointConvolution](BandInteg
 
 [BandIntegrals/SelfAdjointConvolution](BandIntegrals/SelfAdjointConvolution.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BandIntegrals/SelfAdjointConvolution.lean](BandIntegrals/SelfAdjointConvolution.lean#L10) at line 10
+## Statement of `wd_zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → St_ht2 → BandVolumeFinite → St_adj := by
-~~~
+In this subtree, [CapelliOperator.Intertwining](CapelliOperator/Intertwining.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockPairing/HeckeTranslates.lean](BlockPairing/HeckeTranslates.lean#L28) at line 28
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → ConverseTheoremPreliminaries.St_sim → AllBlockMatrixIdentities → Rapid…
-~~~
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_zero
+    (w : List (Fin n × Fin n)) :
+    wd w (0 : GL (Fin n) ℝ → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliOperator"]
+    m1["Intertwining"]
+    m2["Casimir"]
+    m3["WordDerivatives"]
+    m4["TraceAtInfinity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.CapelliOperator](../../GodementJacquet/CapelliOperator.lean) · [CapelliOperator.Intertwining](CapelliOperator/Intertwining.lean) · [CapelliOperator.Casimir](CapelliOperator/Casimir.lean) · [CapelliOperator.WordDerivatives](CapelliOperator/WordDerivatives.lean) · [ExactTransfers.TraceAtInfinity](../ExactTransfers/TraceAtInfinity.lean)
 
 ## Subdirectories
 
@@ -106,5 +136,3 @@ theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPrelimina
 | NumberFields | 13 | [MatrixMeasures/DeterminantScaling](MatrixMeasures/DeterminantScaling.lean) → [CircleMethodZetaIntegrals/HaarDensity](../../NumberFields/LFunctions/CircleMethodZetaIntegrals/HaarDensity.lean) |
 | HarishChandraFunction | 11 | [IdeleNorms/ScalarsAndRationalElements](IdeleNorms/ScalarsAndRationalElements.lean) → [HarishChandraFunction/SquareIntegrableCoefficients](../HarishChandraFunction/SquareIntegrableCoefficients.lean) |
 | ArchimedeanConverse | 10 | [GrowthBounds/LocalMajorants](GrowthBounds/LocalMajorants.lean) → [GaugeEstimates/TranslationClosedClass](../ArchimedeanConverse/GaugeEstimates/TranslationClosedClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

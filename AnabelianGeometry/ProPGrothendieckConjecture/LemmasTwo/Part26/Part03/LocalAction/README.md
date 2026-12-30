@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Part26/Part03/Pr
 
 [LocalAction/Main](Main.lean) → [Part03/Preliminaries](../Preliminaries.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `local_action_lemma_holds`
 
-~~~lean
-theorem modelProfiniteGroup_of_tameGenerator (_ : ProPGrothendieck.HyperbolicCurves.NonabelianMapGeometricIff) (sq : CenterlessWithSurfaceGroupLayers) : ModelProfiniteGroup := by
-~~~
+In this directory, [LocalAction.Part01](Part01.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem mod_iso {E' : Type} [Group E'] [TopologicalSpace E'] [T2Space E'] [T2Space Q] (p2 : p ≠ 2) (Y : ClosedProPSurfaceGroup p) (mcX : SurfaceActionLimitTower.IsHyperbolicCurveProGroup p .univ {{1}} X…
-~~~
+$$
+\mathsf{MoA}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem local_action_lemma_holds :
+    MoA
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part01"]
+    m2["Part04"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalAction.Statement](Statement.lean) · [LocalAction.Part01](Part01.lean) · [LocalAction.Part04](Part04.lean) · [LocalAction.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Preliminaries.lean | 1 | [LocalAction/Main](Main.lean) → [Part03/Preliminaries](../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

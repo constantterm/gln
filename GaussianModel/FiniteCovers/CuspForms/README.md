@@ -16,17 +16,49 @@ One exit from this directory is [Classical/Main](Classical/Main.lean), imported 
 
 [Classical/Main](Classical/Main.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Classical/Main.lean](Classical/Main.lean#L29) at line 29
+## Statement of `exists_part`
 
-~~~lean
-theorem holomorphicForms (artin : ArtinAtEveryPrime) (galois : GaloisRepresentations) : HolomorphicForms := fun N n k l χ f a h => by
-~~~
+In this directory, [CuspForms.DerivativesAtInfinity](DerivativesAtInfinity.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllPrimes/Main.lean](AllPrimes/Main.lean#L78) at line 78
+- $( M )$
 
-~~~lean
-theorem sixSizes (h : ArtinRepresentations) : SixSizes := fun F _ _ f a => (h F f a).elim fun _ h => sizes h.1 h.2
-~~~
+The conclusion is
+
+$$
+\exists T : ( \mathsf{Mat} \thinspace F \to L [ \mathbb{R} ] \thinspace \mathbb{C} ) \to L [ \mathbb{R} ] \thinspace \mathbb{C} , \forall L , T \thinspace L = \mathsf{part} \thinspace \sigma \thinspace L \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (M) :
+    ∃ T : (Mat F →L[ℝ] ℂ) →L[ℝ] ℂ, ∀ L, T L = part σ L M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicCuspForms"]
+    m1["DerivativesAtInfinity"]
+    m2["LieAlgebraAction"]
+    m3["InfinitesimalCharacter"]
+    m4["SeparatingEmbeddings"]
+    m5["SmoothVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.AlgebraicCuspForms](../Statement/AlgebraicCuspForms.lean) · [CuspForms.DerivativesAtInfinity](DerivativesAtInfinity.lean) · [Vectors.LieAlgebraAction](../../RankTwo/Automorphic/Vectors/LieAlgebraAction.lean) · [CuspForms.InfinitesimalCharacter](InfinitesimalCharacter.lean) · [CuspForms.SeparatingEmbeddings](SeparatingEmbeddings.lean) · [CuspForms.SmoothVectors](SmoothVectors.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheoremPart01.lean | 3 | [Classical/ClassicalAdelicCorrespondence](Classical/ClassicalAdelicCorrespondence.lean) → [FiniteCovers/MainTheoremPart01](../MainTheoremPart01.lean) |
 | Assembly | 2 | [CuspForms/Main](Main.lean) → [Assembly/CuspForms](../Assembly/CuspForms.lean) |
 | MainTheoremPart03.lean | 2 | [AllPrimes/Main](AllPrimes/Main.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

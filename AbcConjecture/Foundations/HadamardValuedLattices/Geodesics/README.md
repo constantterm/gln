@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Founda
 
 [Geodesics/Existence](Existence.lean) → [HadamardValuedLattices/Geodesic](../Geodesic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L82) at line 82
+## Statement of `IsPt.right_le`
 
-~~~lean
-theorem exists_isPt [Hadamard X] (x y : X) (t : ℝ) : ∃ p : X, t ∈ Icc (0:ℝ) 1 → ∀ z,
-~~~
+In this directory, [Geodesics.Existence](Existence.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convex.lean](Convex.lean#L71) at line 71
+- $( h : \mathsf{IsPt} \thinspace x \thinspace y \thinspace t \thinspace p )$
 
-~~~lean
-theorem of_innerProductSpace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] :
-~~~
+- $( \mathsf{ht} : t \in \mathsf{Icc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace p \thinspace y \le ( 1 - t ) \cdot \mathsf{dist} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsPt.right_le
+    (h : IsPt x y t p)
+    (ht : t ∈ Icc (0:ℝ) 1) :
+    dist p y ≤ (1 - t) * dist x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hadamard"]
+    m1["Existence"]
+    m2["Basic"]
+    m3["Geodesic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HadamardValuedLattices.Hadamard](../Hadamard.lean) · [Geodesics.Existence](Existence.lean) · [Geodesics.Basic](Basic.lean) · [HadamardValuedLattices.Geodesic](../Geodesic.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GeodesicLemmas.lean | 2 | [Geodesics/Convex](Convex.lean) → [HadamardValuedLattices/GeodesicLemmas](../GeodesicLemmas.lean) |
 | Geodesic.lean | 1 | [Geodesics/Existence](Existence.lean) → [HadamardValuedLattices/Geodesic](../Geodesic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

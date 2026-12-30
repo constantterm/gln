@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [IsolatedValues/P
 
 [Words/Main](Main.lean) → [Poles/Algebraicity](../Algebraicity.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `Spans.extend`
 
-~~~lean
-theorem HasScales.realisable {K : Type} [Field K] [Algebra ℝ K] {k : Subfield K} {l} (h : HasScales k l) : ∃ C, Realisable k C := by
-~~~
+In this directory, [Words.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( s : \mathsf{Spans} \thinspace b \thinspace U )$
 
-~~~lean
-structure Scale (K : Type) where
-~~~
+- $( \mathsf{le} : U \le V )$
+
+- $( f : \mathbf{N1} \thinspace k \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists c , b \subseteq c \land \mathsf{Spans} \thinspace c \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Spans.extend
+    (s : Spans b U)
+    (le : U ≤ V)
+    (f : FiniteDimensional k V) :
+    ∃ c, b ⊆ c ∧ Spans c V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lists"]
+    m1["Words.Main"]
+    m2["Algebraicity"]
+    m3["Poles.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Words.Lists](Lists.lean) · [Words.Main](Main.lean) · [Poles.Algebraicity](../Algebraicity.lean) · [Poles.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFieldCoordinates.lean | 1 | [Words/Defs](Defs.lean) → [Poles/FunctionFieldCoordinates](../FunctionFieldCoordinates.lean) |
 | Kronecker.lean | 1 | [Words/FejerKernels](FejerKernels.lean) → [Poles/Kronecker](../Kronecker.lean) |
 | LinearCriterion.lean | 1 | [Words/Defs](Defs.lean) → [Poles/LinearCriterion](../LinearCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

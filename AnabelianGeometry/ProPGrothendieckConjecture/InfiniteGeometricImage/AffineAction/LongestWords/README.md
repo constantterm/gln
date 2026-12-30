@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [LongestWords/Main](Main.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `log_apply_zero_function`
 
-~~~lean
-theorem logNilpotencyIndexExists_of_frame (lf : LF) (fr : AffineActionFrame) (jb : JordanBlockBottomWeights) : LogNilpotencyIndexExists := by
-~~~
+In this directory, [LongestWords.LengthBound](LengthBound.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthBound.lean](LengthBound.lean#L46) at line 46
+- $( k : \mathsf{MulAut} \thinspace Y . Q )$
 
-~~~lean
-theorem length_le_weight_add_two_of_pow_ne_zero {L c : ℂ_[p]} {O : Subgroup Y.Q} (cO : IsOpenCharacteristicSubgroup O) {ω : LinearMap.BilinForm ℂ_[p] V} [FiniteDimensional ℂ_[p] V] (hV : ∀ l, l ∈ V ↔ Is…
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{lg} \thinspace k \thinspace ( 0 : Y . Q \to \mathbb{C} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_apply_zero_function
+    (k : MulAut Y.Q) :
+    lg k (0 : Y.Q → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerLogarithms"]
+    m1["LengthBound"]
+    m2["UnipotentIdentity"]
+    m3["SaturatedLogarithm<br/>Statements"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LongestWords.LayerLogarithms](LayerLogarithms.lean) · [LongestWords.LengthBound](LengthBound.lean) · [LongestWords.UnipotentIdentity](UnipotentIdentity.lean) · [AffineAction.SaturatedLogarithmStatements](../SaturatedLogarithmStatements.lean) · [LongestWords.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Preliminaries.lean | 1 | [LongestWords/Main](Main.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

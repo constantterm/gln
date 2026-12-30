@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [PatchedCompl
 
 [WeakLinks/Part01](Part01.lean) → [AutomorphicLocus/Diagonal](../AutomorphicLocus/Diagonal.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L204) at line 204
+## Statement of `Gens.exists_unit_of_weakAdapted`
 
-~~~lean
-theorem exists_weakSeedWord (l2 : S.ZetaDivisorCondition) (par : IsPar δ) [𝔰.IsPrime] (seed : S.IsWeakSeedPoint (𝔰.comap (push O δ))) : ∃ z, Pa.IsWeakSeedWord δ 𝔰 z := by
-~~~
+In this directory, [WeakLinks.Part03](Part03.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sheet.lean](Sheet.lean#L138) at line 138
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
 
-~~~lean
-theorem weak_gens (st : S.IsWeakStalkPoint y) (np : (p : B) ∉ X) [IsCM B] [IsRegularLocalRing (B ⧸ (tors O _).map y)] : ∃ r : Fin (F.d * (n + 1) - 1 + (n + 1) * S.primes.card) → B ⧸ (tors O _).map y,
-~~~
+- $\lbrace M \rbrace$
+
+- $( g : \mathsf{Gens} \thinspace \mathsf{Pa} \thinspace \delta \thinspace e \thinspace M )$
+
+- $( h : \mathsf{IsWeakAdapted} \thinspace \mathsf{Pa} \thinspace \delta \thinspace z \thinspace x )$
+
+The conclusion is
+
+$$
+\exists a , ( \mathsf{Pa} . \mathsf{on} \thinspace \delta \thinspace e \thinspace z , a ) \in M \land \mathsf{IsUnit} \thinspace ( x \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gens.exists_unit_of_weakAdapted
+    [IsLocalRing R]
+    {M}
+    (g : Gens Pa δ e M)
+    (h : IsWeakAdapted Pa δ z x) :
+    ∃ a, (Pa.on δ e z, a) ∈ M ∧ IsUnit (x a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part03"]
+    m2["Part04"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeakLinks.Part02](Part02.lean) · [WeakLinks.Part03](Part03.lean) · [WeakLinks.Part04](Part04.lean) · [WeakLinks.Part05](Part05.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicLocus | 1 | [WeakLinks/Part01](Part01.lean) → [AutomorphicLocus/Diagonal](../AutomorphicLocus/Diagonal.lean) |
 | PerfectComplexes | 1 | [WeakLinks/Sheet](Sheet.lean) → [PerfectComplexes/Values](../PerfectComplexes/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

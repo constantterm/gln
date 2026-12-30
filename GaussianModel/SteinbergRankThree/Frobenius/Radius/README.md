@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Radius/Main](Main.lean) → [GaussPoints/Main](../../GaussPoints/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `short_eq`
 
-~~~lean
-theorem hasReductions (contacts : 𝓜.v.HasContacts) (h : HasLinks 𝓜) : HasReductions 𝓜.classes ((sound W σ).map Gauss.Place.toPrime) := by
-~~~
+In this directory, [Radius.VanishingDefectShort](VanishingDefectShort.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( h : 0 \le t )$
 
-~~~lean
-structure Frobenius.Radius.Link (η : Valuation 𝒞 x) (old : SitedFieldEmbedding 𝓕.Fn F) (ζ : B.Pt) where
-~~~
+The conclusion is
+
+$$
+\mathsf{short} \thinspace Y \thinspace A \thinspace t = t \cdot \mathsf{excMod} \thinspace t \thinspace Y \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem short_eq
+    (h : 0 ≤ t) :
+    short Y A t = t * excMod t Y A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Systems"]
+    m1["VanishingDefectShort"]
+    m2["ReducedTests"]
+    m3["LawOfLargeNumbers"]
+    m4["GeneratingSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Variety.Systems](../../../MaassForms/Variety/Systems.lean) · [Radius.VanishingDefectShort](VanishingDefectShort.lean) · [LatticeBases.ReducedTests](../../../RankTwo/Foundations/LatticeBases/ReducedTests.lean) · [TensorProducts.LawOfLargeNumbers](../../../RankTwo/Foundations/TensorProducts/LawOfLargeNumbers.lean) · [Radius.GeneratingSubspaces](GeneratingSubspaces.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussPoints | 2 | [Radius/Main](Main.lean) → [GaussPoints/Main](../../GaussPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

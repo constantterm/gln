@@ -16,17 +16,47 @@ One exit from this directory is [WeakTransfers](WeakTransfers.lean), imported by
 
 [BridgeTransfers/WeakTransfers](WeakTransfers.lean) → [AdmissibleFields/ExistenceStatementOfExistence](../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceStatementOfExistence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeakTransfers.lean](WeakTransfers.lean#L26) at line 26
+## Statement of `pos_iff`
 
-~~~lean
-theorem toBoth (h : Transfers) : LiftsAndProducts ∧ AllWeakTransfers :=
-~~~
+In this directory, [BridgeTransfers.ComplexNumbers](ComplexNumbers.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalence.lean](Equivalence.lean#L156) at line 156
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem equiv (c : Cusps) : Transfers ↔ AllThreeTransfers := ⟨ofTransfers c, toTransfers c⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{Pos} \thinspace z \leftrightarrow \exists r : \mathbb{R} , 0 \lt r \land z = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_iff
+    (z : ℂ) :
+    Pos z ↔ ∃ r : ℝ, 0 < r ∧ z = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ComplexNumbers"]
+    m2["BridgeRamanujan.Basic"]
+    m3["IsobaricSums"]
+    m4["Elementary<br/>Definition.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BridgeTransfers.Statement](Statement.lean) · [BridgeTransfers.ComplexNumbers](ComplexNumbers.lean) · [BridgeRamanujan.Basic](../BridgeRamanujan/Basic.lean) · [BridgeTransfers.IsobaricSums](IsobaricSums.lean) · [ElementaryDefinition.Basic](../../../Reciprocity/AllWeights/GaloisRepresentations/ElementaryDefinition/Basic.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BridgeGalois | 4 | [BridgeTransfers/WeakTransfers](WeakTransfers.lean) → [BridgeGalois/Implications](../BridgeGalois/Implications.lean) |
 | BridgeLanglandsGroup | 1 | [BridgeTransfers/WeakTransfers](WeakTransfers.lean) → [BridgeLanglandsGroup/Implications](../BridgeLanglandsGroup/Implications.lean) |
 | UnramifiedPlaces | 1 | [BridgeTransfers/WeakTransfers](WeakTransfers.lean) → [UnramifiedPlaces/FromAlmostAllPrimes](../../UnramifiedPlaces/FromAlmostAllPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

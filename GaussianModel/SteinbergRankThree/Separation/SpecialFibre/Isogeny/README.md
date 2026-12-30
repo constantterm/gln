@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Isogeny/Main](Main.lean) → [Separation/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `re_mul_congr`
 
-~~~lean
-theorem Coords.NoTinyMaps.distinct (𝒯 : 𝒞.NoTinyMaps good) (al : 𝒞.IsAlgebraic) (law : 𝒞.HasLaw W σ) (ch : 𝒞.Charts Unit) (𝒲 : 𝒞.Windows good)
-~~~
+In this directory, [Isogeny.MatchingIsogeny](MatchingIsogeny.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslateDistance.lean](TranslateDistance.lean#L105) at line 105
+- $( e : \mathsf{realMat} \thinspace \mu = \mathsf{realMat} \thinspace \nu )$
 
-~~~lean
-theorem mul_mem_collapsed (u) (h : v ∈ 𝒞.collapsed P y) : u * v ∈ 𝒞.collapsed P y := by
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+\mathsf{re} \thinspace u \cdot \mu = \mathsf{re} \thinspace u \cdot \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_mul_congr
+    (e : realMat μ = realMat ν)
+    (u) :
+    re u * μ = re u * ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CollapsingPrime"]
+    m1["MatchingIsogeny"]
+    m2["IsogenyExistence"]
+    m3["WeilNumbers"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Isogeny.CollapsingPrime](CollapsingPrime.lean) · [Isogeny.MatchingIsogeny](MatchingIsogeny.lean) · [Isogeny.IsogenyExistence](IsogenyExistence.lean) · [Isogeny.WeilNumbers](WeilNumbers.lean) · [Isogeny.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Windows | 2 | [Isogeny/TranslateDistance](TranslateDistance.lean) → [Windows/SmallMapsTiled](../Windows/SmallMapsTiled.lean) |
 | Main.lean | 1 | [Isogeny/Main](Main.lean) → [Separation/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

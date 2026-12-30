@@ -16,17 +16,47 @@ One exit from this directory is [DeepSubgroups](DeepSubgroups.lean), imported by
 
 [LevelQuotients/DeepSubgroups](DeepSubgroups.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepSubgroups.lean](DeepSubgroups.lean#L64) at line 64
+## Statement of `mem_cyc_conj_iff₅`
 
-~~~lean
-theorem b0_of (lv : ExistsDeepLevels₂) (tb : TreeOfFamily) (ew : EdgeGroupNotDeep) (pj : LevelProjectionFormula) (kc : OrthogonalLinesFiniteClasses) : B0 := by
-~~~
+In this directory, [LevelQuotients.ClassStabilizer](ClassStabilizer.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Levels.lean](Levels.lean#L22) at line 22
+- $\lbrace x \thinspace z \thinspace q : Q \rbrace$
 
-~~~lean
-theorem existsDeepLevels : ExistsDeepLevels₂ := existsDeepLevels_holds
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Cyc} \thinspace ( q \cdot x \cdot q^{-1} ) \leftrightarrow q^{-1} \cdot z \cdot q \in \mathsf{Cyc} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff₅
+    {x z q : Q} :
+    z ∈ Cyc (q * x * q⁻¹) ↔ q⁻¹ * z * q ∈ Cyc x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeOrbitStatements"]
+    m1["ClassStabilizer"]
+    m2["Part01"]
+    m3["Part03"]
+    m4["MarkStabilizer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[InfiniteGeometricImage.TreeOrbitStatements](../TreeOrbitStatements.lean) · [LevelQuotients.ClassStabilizer](ClassStabilizer.lean) · [Steps.Part01](Steps/Part01.lean) · [Steps.Part03](Steps/Part03.lean) · [LevelQuotients.MarkStabilizer](MarkStabilizer.lean)
 
 ## Subdirectories
 
@@ -92,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteOrbits | 8 | [LevelQuotients/ClassStabilizer](ClassStabilizer.lean) → [FiniteOrbits/Lemmas](../FiniteOrbits/Lemmas.lean) |
 | LemmasTwo | 8 | [LevelQuotients/DeepSubgroups](DeepSubgroups.lean) → [Part23/Main](../../LemmasTwo/Part23/Main.lean) |
 | ProPSurfaceExtensions | 1 | [LevelQuotients/GraphOfGroups](GraphOfGroups.lean) → [ProPSurfaceExtensions/OpenCentralizer](../ProPSurfaceExtensions/OpenCentralizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

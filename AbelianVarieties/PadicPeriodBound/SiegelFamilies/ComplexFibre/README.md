@@ -16,17 +16,45 @@ One exit from this directory is [Cohomology](Cohomology.lean), imported by [Sieg
 
 [ComplexFibre/Cohomology](Cohomology.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cohomology.lean](Cohomology.lean#L71) at line 71
+## Statement of `cst_l`
 
-~~~lean
-theorem hc2Row_of (hS : Stk) (hP : PreRow) (hH : HeatRow) : SiegelFamiliesDef2 := fun K n g Φ Z c l _ s h z t _ _ M =>
-~~~
+In this directory, [ComplexFibre.Charts](Charts.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalFrame.lean](NormalFrame.lean#L109) at line 109
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem generic {J : Type} [Finite J] (c : J → κ → ℂ) (U : J → κ → Fin g → ℂ) (hc : ∀ t, ∃ i, c t i ≠ 0)
-~~~
+The conclusion is
+
+$$
+\exists x : X . L , \forall w , x . 1 . 1 \thinspace w = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cst_l
+    (c : ℂ) :
+    ∃ x : X.L, ∀ w, x.1.1 w = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["Charts"]
+    m2["NormalFrame"]
+    m3["Cohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ComplexFibre.Cocycles](Cocycles.lean) · [ComplexFibre.Charts](Charts.lean) · [ComplexFibre.NormalFrame](NormalFrame.lean) · [ComplexFibre.Cohomology](Cohomology.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ComplexFibre/Cohomology](Cohomology.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
 | Parts | 1 | [ComplexFibre/NormalFrame](NormalFrame.lean) → [Parts/Frame](../Parts/Frame.lean) |
 | ThetaSeries | 1 | [ComplexFibre/Jets](Jets.lean) → [ThetaSeries/HeatEquationInFrame](../ThetaSeries/HeatEquationInFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

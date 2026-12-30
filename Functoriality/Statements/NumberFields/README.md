@@ -16,17 +16,49 @@ One exit from this directory is [AdmissibleFields/Models](AdmissibleFields/Model
 
 [AdmissibleFields/Models](AdmissibleFields/Models.lean) → [Parameters/TemperedInfinitePlace](../AutomorphicForms/Parameters/TemperedInfinitePlace.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdmissibleFields/Models.lean](AdmissibleFields/Models.lean#L186) at line 186
+## Statement of `c_one`
 
-~~~lean
-theorem models : Models :=
-~~~
+In this subtree, [Places.GaloisAction](Places/GaloisAction.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdmissibleFields/Composites.lean](AdmissibleFields/Composites.lean#L82) at line 82
+- $( b \thinspace b^{\prime} : \mathsf{Fam} \thinspace K )$
 
-~~~lean
-theorem mackeyAdm : CuspidalityInputs → AdjunctionInExtensions → AdmissibleTransfers → CompositeAdmissible₂ → Mackey → MackeyAdm := by
-~~~
+Here $\mathbf{N1}$ denotes `IsGaloisConjugate`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( 1 : \mathsf{Gal} ( K / F ) ) \thinspace b \thinspace b^{\prime} \leftrightarrow \mathsf{Iso} \thinspace b \thinspace b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_one
+    (b b' : Fam K) :
+    IsGaloisConjugate (1 : Gal(K/F)) b b' ↔ Iso b b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIdentities"]
+    m1["GaloisAction"]
+    m2["FrobeniusElements"]
+    m3["RestrictionMatching"]
+    m4["MackeyFormula"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cuspidality.LocalIdentities](../AutomorphicForms/Cuspidality/LocalIdentities.lean) · [Places.GaloisAction](Places/GaloisAction.lean) · [Places.FrobeniusElements](Places/FrobeniusElements.lean) · [ArtinFamilies.RestrictionMatching](../GaloisRepresentations/ArtinFamilies/RestrictionMatching.lean) · [SatakeFamilies.MackeyFormula](../AutomorphicForms/SatakeFamilies/MackeyFormula.lean)
 
 ## Subdirectories
 
@@ -56,5 +88,3 @@ theorem mackeyAdm : CuspidalityInputs → AdjunctionInExtensions → AdmissibleT
 | ArtinConjecture | 2 | [AdmissibleFields/Models](AdmissibleFields/Models.lean) → [CyclicBaseChange/Prerequisites](../../../ArtinConjecture/GaloisFields/Assembly/CyclicBaseChange/Prerequisites.lean) |
 | LFunctions | 2 | [AdmissibleFields/Models](AdmissibleFields/Models.lean) → [ArtinLFunctions/AbsoluteValueCharacter](../LFunctions/ArtinLFunctions/AbsoluteValueCharacter.lean) |
 | AdmissibleClasses | 1 | [AdmissibleFields/Composites](AdmissibleFields/Composites.lean) → [CuspidalityCriteria/Mackey](../../AdmissibleClasses/CuspidalityCriteria/Mackey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

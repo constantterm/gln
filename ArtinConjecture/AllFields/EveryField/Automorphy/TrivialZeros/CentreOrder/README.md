@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Trivi
 
 [CentreOrder/Main](Main.lean) → [TrivialZeros/CentreOrder](../CentreOrder.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `res_one`
 
-~~~lean
-theorem low₂ (H : Real C X 𝔬 k) (σ : Site k u) : ∀ᶠ S in high A, ∃ Y : Set _, Y.Countable ∧ ∀ (N : Num (OO W) C) (P : Pt S N X.B) (y),
-~~~
+In this directory, [CentreOrder.ThetaValue](ThetaValue.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralTwists.lean](GeneralTwists.lean#L97) at line 97
+- $\lbrace a : R \rbrace$
 
-~~~lean
-theorem leg (inp : Inputs) (un : X.B.Under X.𝔜) (fx : ∀ w ∈ 𝔬.X, w.IsFixed) (dirs) : ∀ᶠ S in high A, ∃ Y : Set _, Y.Countable ∧
-~~~
+The conclusion is
+
+$$
+a - 1 \in \mathsf{maximalIdeal} \thinspace R \leftrightarrow \mathsf{residue} \thinspace R \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_one
+    {a : R} :
+    a - 1 ∈ maximalIdeal R ↔ residue R a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["ThetaValue"]
+    m2["RegularPoint"]
+    m3["MemLp"]
+    m4["GeneralTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CentreOrder.Order](Order.lean) · [CentreOrder.ThetaValue](ThetaValue.lean) · [CentreOrder.RegularPoint](RegularPoint.lean) · [Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [CentreOrder.GeneralTwists](GeneralTwists.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CentreOrder.lean | 1 | [CentreOrder/Main](Main.lean) → [TrivialZeros/CentreOrder](../CentreOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

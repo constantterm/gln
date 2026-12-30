@@ -16,17 +16,47 @@ One exit from this directory is [Powers](Powers.lean), imported by [LineBundles/
 
 [CellDecomposition/Powers](Powers.lean) → [Product/IsogenyTwist](../Product/IsogenyTwist.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Powers.lean](Powers.lean#L153) at line 153
+## Statement of `Line.Tame.exists_nef`
 
-~~~lean
-theorem scalar_const (n) (h : 0 < w) : (const P Γ H n).scalar L w = L.only univ * L.mul fun i _ => (ℓ ^ (-n)) ^ expo w i := by
-~~~
+In this directory, [CellDecomposition.TameLines](TameLines.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L100) at line 100
+- $( t : \mu . \mathsf{Tame} \thinspace p )$
 
-~~~lean
-theorem RealForm.factor_eq (f : RealForm) (s : ℤˣ) (i : I) : f.factor s i = f.factorAt s (by simp [abs_unit_intCast]) i := rfl
-~~~
+The conclusion is
+
+$$
+\exists \nu \in \mathsf{powers} \thinspace H \thinspace p , ( \nu + \mu ) . \mathsf{Nef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Line.Tame.exists_nef
+    (t : μ.Tame p) :
+    ∃ ν ∈ powers H p, (ν + μ).Nef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoincareSeries"]
+    m1["TameLines"]
+    m2["ProductMaps"]
+    m3["CochainClass"]
+    m4["SectionRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CellDecomposition.PoincareSeries](PoincareSeries.lean) · [CellDecomposition.TameLines](TameLines.lean) · [CellDecomposition.ProductMaps](ProductMaps.lean) · [CellDecomposition.CochainClass](CochainClass.lean) · [CellDecomposition.SectionRing](SectionRing.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 7 | [CellDecomposition/Powers](Powers.lean) → [Product/IsogenyTwist](../Product/IsogenyTwist.lean) |
 | IntersectionNumber | 4 | [CellDecomposition/Weights](Weights.lean) → [IntersectionNumber/Locality](../IntersectionNumber/Locality.lean) |
 | SteinbergForms | 1 | [CellDecomposition/TropicalFunctions](TropicalFunctions.lean) → [Minors/StandardChamber](../../../SteinbergForms/Minors/StandardChamber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

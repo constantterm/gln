@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [GeneratingCurves/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `nonconst`
 
-~~~lean
-theorem generating_curves_of (hXt : PlaceDivisorEleventhStatement) (hRb : Rb) : JacobianPointsPassToProducts :=
-~~~
+In this directory, [GeneratingCurves.GenericPointFunctionField](GenericPointFunctionField.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteGeneration.lean](FiniteGeneration.lean#L24) at line 24
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem genericPointFieldFG_of : PadicSections.G.GenericPointNonconstant.GenericPointFieldFG := by
-~~~
+- $( \mathsf{h0} : C . \mathsf{IsCurveModel} )$
+
+The conclusion is
+
+$$
+\exists t \in C . F_{0} , t \notin \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonconst
+    {C : Cv K Ω}
+    (h0 : C.IsCurveModel) :
+    ∃ t ∈ C.F₀, t ∉ Set.range (algebraMap Ω C.F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GenericPoint<br/>FunctionField"]
+    m2["GenericValues.Main"]
+    m3["RationalModel.Main"]
+    m4["FiniteGeneration"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneratingCurves.Defs](Defs.lean) · [GeneratingCurves.GenericPointFunctionField](GenericPointFunctionField.lean) · [GenericValues.Main](../../Curves/GenericValues/Main.lean) · [RationalModel.Main](../../Curves/RationalModel/Main.lean) · [GeneratingCurves.FiniteGeneration](FiniteGeneration.lean) · [PointPairField.Existence](../../Curves/PointPairField/Existence.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GeneratingCurves/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | CubicThetaCoordinates | 1 | [GeneratingCurves/FiniteGeneration](FiniteGeneration.lean) → [CubicThetaCoordinates/PointFieldFinitelyGenerated](../CubicThetaCoordinates/PointFieldFinitelyGenerated.lean) |
 | SumOfTwoCurves | 1 | [GeneratingCurves/DependenceOfValues](DependenceOfValues.lean) → [SumOfTwoCurves/FunctionFieldOverSubfield](../SumOfTwoCurves/FunctionFieldOverSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Curve](Curve.lean), imported by [GeneralLinear/
 
 [Polynomials/Curve](Curve.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L61) at line 61
+## Statement of `tl_eq_add_tl_succ`
 
-~~~lean
-theorem main : St_curve := by
-~~~
+In this directory, [Polynomials.Curve](Curve.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentPart01.lean](LaurentPart01.lean#L9) at line 9
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : LaurentPolynomialZariskiExt := by
-~~~
+- $( l : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
+
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{tl} \thinspace l \thinspace i . \mathsf{val} = l \thinspace i + \mathsf{tl} \thinspace l \thinspace ( i . \mathsf{val} + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tl_eq_add_tl_succ
+    {n : ℕ}
+    (l : Fin n → ℤ)
+    (i : Fin n) :
+    tl l i.val = l i + tl l (i.val + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerValue"]
+    m1["Curve"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SphericalVectors.WhittakerValue](../../../SphericalVectors/WhittakerValue.lean) · [Polynomials.Curve](Curve.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [Polynomials/Curve](Curve.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

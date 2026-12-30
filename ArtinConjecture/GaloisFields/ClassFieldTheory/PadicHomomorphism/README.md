@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Automo
 
 [PadicHomomorphism/Existence](Existence.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L62) at line 62
+## Statement of `acts_one_iff`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.l_abs_holds : ArtinGalois.AutomorphyLiftingGlobalData.L_abs := by
-~~~
+In this directory, [PadicHomomorphism.ReciprocityEquivariance](ReciprocityEquivariance.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace a : G \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.l_lam_holds : ArtinGalois.AutomorphyLiftingGlobalData.L_lam := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Acts} \thinspace a \thinspace ( \mathsf{RingEquiv} . \mathsf{refl} \thinspace K ) \leftrightarrow a \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma acts_one_iff
+    {a : G} :
+    Acts a (RingEquiv.refl K) ↔ a ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicLogarithm"]
+    m1["ReciprocityEquivariance"]
+    m2["GaloisGroups"]
+    m3["ZpExtensions"]
+    m4["PlacesAboveP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PadicHomomorphism.PadicLogarithm](PadicLogarithm.lean) · [PadicHomomorphism.ReciprocityEquivariance](ReciprocityEquivariance.lean) · [QuadraticCMExtensions.GaloisGroups](../../../../Functoriality/SmallRank/NumberFields/QuadraticCMExtensions/GaloisGroups.lean) · [ClassFieldTheory.ZpExtensions](../../../SolubleLayers/ClassicalTheorems/ClassFieldTheory/ZpExtensions.lean) · [PadicHomomorphism.PlacesAboveP](PlacesAboveP.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [PadicHomomorphism/Existence](Existence.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
 | Families | 1 | [PadicHomomorphism/InvolutionRestriction](InvolutionRestriction.lean) → [DatumPrimes/FieldDisjointness](../../Families/DatumPrimes/FieldDisjointness.lean) |
 | GaloisRepresentations | 1 | [PadicHomomorphism/InvolutionRestriction](InvolutionRestriction.lean) → [AuxiliaryPrimes/ConjugationSign](../../GaloisRepresentations/AuxiliaryPrimes/ConjugationSign.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

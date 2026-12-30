@@ -16,17 +16,51 @@ One exit from this directory is [Lattice](Lattice.lean), imported by [ConstantCl
 
 [LatticeDescent/Lattice](Lattice.lean) → [AlmostOrthonormalBasis/Main](../../../ConstantClasses/AlmostOrthonormalBasis/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lattice.lean](Lattice.lean#L9) at line 9
+## Statement of `seriesAddFirstVar_eq_seriesMulFirstVarPow_zero`
 
-~~~lean
-theorem latticeFactorizationGaussField_thm : latticeFactorizationGaussField := by
-~~~
+In this directory, [LatticeDescent.ApproximationLemmas](ApproximationLemmas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussFieldLattice.lean](GaussFieldLattice.lean#L120) at line 120
+- $( u : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} )$
 
-~~~lean
-theorem latticeOverSliceTate_of (hL2 : latticeOverSliceGaussField) : latticeOverSliceTate := by
-~~~
+Here $\mathbf{N1}$ denotes `seriesAddFirstVar`, $\mathbf{N2}$ denotes `seriesMulFirstVarPow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace u = \mathbf{N2} \thinspace 0 \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seriesAddFirstVar_eq_seriesMulFirstVarPow_zero
+    (u : MvPowerSeries (Fin g) C') :
+    seriesAddFirstVar u = seriesMulFirstVarPow 0 u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["ApproximationLemmas"]
+    m2["Slices"]
+    m3["PrincipalIdealDomain"]
+    m4["Approximation"]
+    m5["ConstantsAndVariable"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeDescent.Assembly](Assembly.lean) · [LatticeDescent.ApproximationLemmas](ApproximationLemmas.lean) · [GaussField.Slices](../GaussField/Slices.lean) · [LatticeDescent.PrincipalIdealDomain](PrincipalIdealDomain.lean) · [LatticeDescent.Approximation](Approximation.lean) · [FirstVariable.ConstantsAndVariable](../../../LeafBundles/RadiusChange/FirstVariable/ConstantsAndVariable.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LatticeDescent/Main](Main.lean) → [Assembly/FromRadiusChange](../Assembly/FromRadiusChange.lean) |
 | Coefficients | 1 | [LatticeDescent/Main](Main.lean) → [Coefficients/Main](../Coefficients/Main.lean) |
 | ConstantClasses | 1 | [LatticeDescent/Lattice](Lattice.lean) → [AlmostOrthonormalBasis/Main](../../../ConstantClasses/AlmostOrthonormalBasis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

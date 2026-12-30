@@ -16,11 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part03/Lemma
 
 [Reduction/Part01](Part01.lean) → [Lemmas/Part03](../Lemmas/Part03.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L15) at line 15
+## Statement of `gm_conj`
 
-~~~lean
-def CarriesOuterActionModulo (α : P → P) (N : Subgroup P) : Prop := ∀ e e', π e = π' e' → ∃ q, ∀ y z z', j z = e * j y * e⁻¹ → j' z' = e' * j' (α y) * e'⁻¹ → (q * α z * q⁻¹)⁻¹ * z' ∈ N
-~~~
+In a related module on the import path, [Lemmas.Part51](../Lemmas/Part51.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hx} : \pi . \mathsf{ker} = j . \mathsf{range} )$
+
+- $( e : E )$
+
+- $( y : P )$
+
+The conclusion is
+
+$$
+\exists z , j \thinspace z = e \cdot j \thinspace y \cdot e^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_conj
+    (hx : π.ker = j.range)
+    (e : E)
+    (y : P) :
+    ∃ z, j z = e * j y * e⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part51"]
+    m2["ProfiniteGroups"]
+    m3["Part05"]
+    m4["DoubleDefs"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Reduction.Part01](Part01.lean) · [Lemmas.Part51](../Lemmas/Part51.lean) · [Statements.ProfiniteGroups](../../../../MeasureValuedCocycles/Statements/ProfiniteGroups.lean) · [Reduction.Part05](../../Reduction/Part05.lean) · [MarkedGroups.DoubleDefs](../../../../MarkedGroups/DoubleDefs.lean) · [Lemmas.Part03](../Lemmas/Part03.lean)
 
 ## Files here
 
@@ -50,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lemmas | 7 | [Reduction/Part01](Part01.lean) → [Lemmas/Part03](../Lemmas/Part03.lean) |
 | LocalAction | 2 | [Reduction/Part01](Part01.lean) → [LocalAction/Part02](../LocalAction/Part02.lean) |
 | Combination.lean | 1 | [Reduction/Part01](Part01.lean) → [Part03/Combination](../Combination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

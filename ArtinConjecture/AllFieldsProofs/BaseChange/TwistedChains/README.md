@@ -16,11 +16,48 @@ One exit from this directory is [Twist](Twist.lean), imported by [LefschetzCongr
 
 [TwistedChains/Twist](Twist.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L338) at line 338
+## Statement of `cochainMap_bijective`
 
-~~~lean
-theorem lefschetz_twist {X : Space A} (f : X ⟶ X) :
-~~~
+In this directory, [TwistedChains.Twist](Twist.lean#L254) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( X : \mathsf{Space} \thinspace A )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Bijective} \thinspace ( \mathsf{cochainMap} \thinspace e \thinspace \chi \thinspace X \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cochainMap_bijective
+    (X : Space A)
+    (n : ℕ) :
+    Function.Bijective (cochainMap e χ X n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeComplexes"]
+    m1["Twist"]
+    m2["SmithTheorem"]
+    m3["FullerFixedLoci"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) · [TwistedChains.Twist](Twist.lean) · [Lefschetz.SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) · [Lefschetz.FullerFixedLoci](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FullerFixedLoci.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TwistedChains/Twist](Twist.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

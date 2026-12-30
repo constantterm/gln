@@ -16,17 +16,44 @@ One exit from this directory is [UnitFlatBound](UnitFlatBound.lean), imported by
 
 [Bands/UnitFlatBound](UnitFlatBound.lean) → [Polytopes/GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitFlatBound.lean](UnitFlatBound.lean#L175) at line 175
+## Statement of `exists_Ico`
 
-~~~lean
-theorem isAffine_near [PairPlaces n P] (h : GL (Fin n) 𝔸) : ∀ᶠ ε in 𝓝[>] 0, ∀ Z g, Flat.Near (fun p : P => view (pair p).chain h) ε Z g → IsAffine Z := by
-~~~
+In this directory, [Bands.DensityTimes](DensityTimes.lean#L92) gives the following theorem. Section variables and instances remain in scope.
 
-From [ThetaProfileEquations.lean](ThetaProfileEquations.lean#L146) at line 146
+The conclusion is
 
-~~~lean
-theorem exists_theta : ∃ (Φ : ℝ → ℝ) (φ : ℝ → Exponent n) (C : ℝ), Continuous Φ ∧ (∀ σ, 0 < Φ σ ∧ Φ σ ≤ C * exp (-3 * |σ|)) ∧
-~~~
+$$
+\exists a \thinspace b , \mathsf{timesAt} \thinspace c \thinspace \sigma = \mathsf{Ico} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_Ico :
+    ∃ a b, timesAt c σ = Ico a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DensityTimes"]
+    m2["Periods"]
+    m3["RankOneGreenFunction"]
+    m4["FibreProductData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bands.Defs](Defs.lean) · [Bands.DensityTimes](DensityTimes.lean) · [Tubes.Periods](../../SheafTests/Tubes/Periods.lean) · [Bands.RankOneGreenFunction](RankOneGreenFunction.lean) · [TensorProducts.FibreProductData](../../../TensorProducts/FibreProductData.lean)
 
 ## Files here
 
@@ -72,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 4 | [Bands/Main](Main.lean) → [FibreProduct/Rational](../../../TensorProducts/FibreProduct/Rational.lean) |
 | Boundary | 3 | [Bands/ThetaProfileEquations](ThetaProfileEquations.lean) → [Leaf/GraphNeighbourhood](../../Boundary/Leaf/GraphNeighbourhood.lean) |
 | Cover | 2 | [Bands/FlatAtFinitePlaces](FlatAtFinitePlaces.lean) → [RankOneComparison/InfiniteSecondLeg](../../Cover/RankOneComparison/InfiniteSecondLeg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [AutomorphismsPreserveDegree](AutomorphismsPrese
 
 [DivisorClasses/AutomorphismsPreserveDegree](AutomorphismsPreserveDegree.lean) → [CoversOfLine/ResidueFrobenius](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismsPreserveDegree.lean](AutomorphismsPreserveDegree.lean#L103) at line 103
+## Statement of `CutNOPushK_place`
 
-~~~lean
-theorem placeDegreeAutInvariant_holds : PlaceDegreeAutInvariant := by
-~~~
+In this directory, [DivisorClasses.ConstantOfTrivialDivisor](ConstantOfTrivialDivisor.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorOfProduct.lean](DivisorOfProduct.lean#L24) at line 24
+- $\lbrace q : F \rbrace$
 
-~~~lean
-theorem CutNOPushA_push (s : ConstantPreservingAut₃ K F) {f : F} {D : HDiv K F} (hf : IsDivOf K F f D) :
-~~~
+- $( \mathsf{hq} : \mathsf{Transcendental} \thinspace K \thinspace q )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{HPlace} \thinspace K \thinspace F , V . 1 . \mathsf{valuation} \thinspace q \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CutNOPushK_place
+    {q : F}
+    (hq : Transcendental K q) :
+    ∃ V : HPlace K F, V.1.valuation q < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["ConstantOfTrivialDivisor"]
+    m2["UniformizerExistence"]
+    m3["ResidueFrobenius"]
+    m4["DivisorDescent"]
+    m5["EqualConstantTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](DegreeZeroClasses.lean) · [DivisorClasses.ConstantOfTrivialDivisor](ConstantOfTrivialDivisor.lean) · [FunctionFields.UniformizerExistence](../../CurvesGoodReduction/FunctionFields/UniformizerExistence.lean) · [CoversOfLine.ResidueFrobenius](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) · [CorrespondenceAdditivity.DivisorDescent](../../Curves/CorrespondenceAdditivity/DivisorDescent.lean) · [ThetaPullback.EqualConstantTerms](../../AbelianVarieties/ThetaPullback/EqualConstantTerms.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCovers | 11 | [DivisorClasses/DegreeZeroClasses](DegreeZeroClasses.lean) → [LaurentExpansion/Main](../../WildCovers/LaurentExpansion/Main.lean) |
 | Ordinarity | 10 | [DivisorClasses/DegreeZeroClasses](DegreeZeroClasses.lean) → [OrdinaryCover/FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) |
 | CurvesGoodReduction | 9 | [DivisorClasses/GaloisAction](GaloisAction.lean) → [Curves/Defs](../../CurvesGoodReduction/Curves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

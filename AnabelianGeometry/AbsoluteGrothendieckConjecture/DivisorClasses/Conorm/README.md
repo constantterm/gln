@@ -16,17 +16,51 @@ One exit from this directory is [PrincipalDivisors](PrincipalDivisors.lean), imp
 
 [Conorm/PrincipalDivisors](PrincipalDivisors.lean) → [TorsionPoints/PrimeOrderPoints](../../PicardTorsionPairing/TorsionPoints/PrimeOrderPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisors.lean](PrincipalDivisors.lean#L91) at line 91
+## Statement of `mem_Dz_iff_deg_eq_zero`
 
-~~~lean
-theorem divisorClass_eq_of_rep_of_rep {x y : J X} {D : Dv k X.F} (hx : Rep x D) (hy : Rep y D) : x = y :=
-~~~
+In this directory, [Conorm.PrincipalDivisors](PrincipalDivisors.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L6) at line 6
+- $( D : \mathsf{Dv} \thinspace k \thinspace X . F )$
 
-~~~lean
-theorem divisorClassRepresentation_holds : ClassStatement := fun k _ _ X =>
-~~~
+Here $\mathbf{N1}$ denotes `DegreeZeroDivisors`.
+
+The conclusion is
+
+$$
+D \in \mathbf{N1}_{2} \thinspace X \leftrightarrow \mathsf{deg} \thinspace D = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Dz_iff_deg_eq_zero
+    (D : Dv k X.F) :
+    D ∈ DegreeZeroDivisors₂ X ↔ deg D = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["PrincipalDivisors"]
+    m2["Defs"]
+    m3["Classes"]
+    m4["Divisors"]
+    m5["PrimeOrderPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannInequality.Main](../../ClassGroupTorsion/RiemannInequality/Main.lean) · [Conorm.PrincipalDivisors](PrincipalDivisors.lean) · [DivisorClasses.Defs](../Defs.lean) · [Conorm.Classes](Classes.lean) · [Conorm.Divisors](Divisors.lean) · [TorsionPoints.PrimeOrderPoints](../../PicardTorsionPairing/TorsionPoints/PrimeOrderPoints.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MattuckTheorem | 3 | [Conorm/Pullback](Pullback.lean) → [MattuckTheorem/ValuesAndClasses](../../MattuckTheorem/ValuesAndClasses.lean) |
 | Norm | 2 | [Conorm/Degree](Degree.lean) → [Norm/NormConorm](../Norm/NormConorm.lean) |
 | PadicSection | 2 | [Conorm/PrincipalDivisors](PrincipalDivisors.lean) → [Excision/KummerClasses](../../../PadicSection/Excision/KummerClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

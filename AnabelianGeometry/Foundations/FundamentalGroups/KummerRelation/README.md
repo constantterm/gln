@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [KummerRelation/Main](Main.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `natCast_prime_ne_zero_of_ne_char₂`
 
-~~~lean
-theorem towerKummerRelationExists_holds : TowerKummerRelationExists :=
-~~~
+In this directory, [KummerRelation.Reduction](Reduction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerDivisible.lean](TowerDivisible.lean#L70) at line 70
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem towerPrimeDivisible_holds : TowerPrimeDivisible := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $\lbrace p \thinspace l : \mathbb{N} \rbrace$
+
+- $[ \mathsf{CharP} \thinspace k \thinspace p ]$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( \mathsf{hl} : l . \mathsf{Prime} )$
+
+- $( \mathsf{hlp} : l \ne p )$
+
+The conclusion is
+
+$$
+( l : k ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCast_prime_ne_zero_of_ne_char₂
+    {k : Type}
+    [Field k]
+    {p l : ℕ}
+    [CharP k p]
+    (hp : p.Prime)
+    (hl : l.Prime)
+    (hlp : l ≠ p) :
+    (l : k) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Geometric<br/>Reconstruction.Reduction"]
+    m1["KummerRelation.Reduction"]
+    m2["KummerRelation"]
+    m3["KummerRelation<br/>Multiplicative"]
+    m4["RootsOfUnity"]
+    m5["TowerDivisible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeometricReconstruction.Reduction](../GeometricReconstruction/Reduction.lean) · [KummerRelation.Reduction](Reduction.lean) · [GeometricTower.KummerRelation](../GeometricTower/KummerRelation.lean) · [GeometricTower.KummerRelationMultiplicative](../GeometricTower/KummerRelationMultiplicative.lean) · [KummerRelation.RootsOfUnity](RootsOfUnity.lean) · [KummerRelation.TowerDivisible](TowerDivisible.lean)
 
 ## Files here
 
@@ -60,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacteristicTwo | 1 | [KummerRelation/TowerDivisible](TowerDivisible.lean) → [CharacteristicTwo/KummerRoot](../CharacteristicTwo/KummerRoot.lean) |
 | GeometricReconstruction | 1 | [KummerRelation/Main](Main.lean) → [GeometricReconstruction/Main](../GeometricReconstruction/Main.lean) |
 | LayerFieldMaps | 1 | [KummerRelation/TowerDivisible](TowerDivisible.lean) → [LayerFieldMaps/KummerRoots](../LayerFieldMaps/KummerRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

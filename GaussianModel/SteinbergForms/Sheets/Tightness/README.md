@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Purity/Lech/Rate
 
 [Tightness/Main](Main.lean) → [Lech/Rate](../../Canonical/Purity/Lech/Rate.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L186) at line 186
+## Statement of `act_le`
 
-~~~lean
-theorem exists_tight : ∃ (M : Type) (_ : Countable M) (t : M → ℕ → RankTest S.L), (∀ m, ∃ H, ∀ j, Bdl (t m j).2.2.2 ∧ ht (t m j).2.2.2 ≤ H * (ℓ : ℝ)⁻¹ ^ j) ∧
-~~~
+In this directory, [Tightness.Limit](Limit.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lines.lean](Lines.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem exists_fitsAt [SteinbergRankThree.Datum] (S : O.Stretch) {X : Marked ℚ O.L} {a : ℕ} (top : X a = ⊤) {pt : X.support → ℕ} (hpt : ∀ b, pt b = b.1) :
-~~~
+$$
+( \mathsf{toMap} \thinspace ( A . \mathsf{map} \thinspace ( \mathsf{lim} \thinspace F \thinspace W ) ) ) . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace 0 ) \le \mathsf{ball} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_le :
+    (toMap (A.map (lim F W))).act (ball 0) ≤ ball 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SheetOfGenerators"]
+    m1["Limit"]
+    m2["Hensel"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lines.SheetOfGenerators](../Lines/SheetOfGenerators.lean) · [Tightness.Limit](Limit.lean) · [Splitting.Hensel](../Splitting/Hensel.lean) · [Tightness.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Canonical | 2 | [Tightness/Main](Main.lean) → [Lech/Rate](../../Canonical/Purity/Lech/Rate.lean) |
 | Main.lean | 1 | [Tightness/Main](Main.lean) → [Sheets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

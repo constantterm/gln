@@ -16,17 +16,57 @@ One exit from this directory is [ResidueFieldTower](ResidueFieldTower.lean), imp
 
 [TraceAtPlace/ResidueFieldTower](ResidueFieldTower.lean) → [WittVectors/ResidueEmbedding](../../ClassFieldTheory/WittVectors/ResidueEmbedding.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueFieldTower.lean](ResidueFieldTower.lean#L70) at line 70
+## Statement of `finrank_eq_one_of_algebraMap_surjective`
 
-~~~lean
-theorem tvKey (A : ValuationSubring F') (hA : ∀ c, algebraMap ka F' c ∈ A)
-~~~
+In this directory, [TraceAtPlace.ResidueFieldTrace](ResidueFieldTrace.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicationMatrices.lean](MultiplicationMatrices.lean#L11) at line 11
+- $\lbrace k \thinspace \mathsf{k1} : \mathsf{Type} \rbrace$
 
-~~~lean
-def ValuationBlockMatrixForm : Prop := ∀ (F L : Type) [Field F] [Field L] [Algebra F L], FiniteDimensional F L →
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \mathsf{k1} ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \mathsf{k1} ]$
+
+- $( \mathsf{hs} : \mathsf{Function} . \mathsf{Surjective} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace \mathsf{k1} ) )$
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace \mathsf{k1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_eq_one_of_algebraMap_surjective
+    {k k1 : Type}
+    [Field k]
+    [Field k1]
+    [Algebra k k1]
+    (hs : Function.Surjective (algebraMap k k1)) :
+    Module.finrank k k1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicationMatrices"]
+    m1["ResidueFieldTrace"]
+    m2["Residues"]
+    m3["ResidueFieldTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceAtPlace.MultiplicationMatrices](MultiplicationMatrices.lean) · [TraceAtPlace.ResidueFieldTrace](ResidueFieldTrace.lean) · [LevelNorm.Residues](../../Adeles/LevelNorm/Residues.lean) · [TraceAtPlace.ResidueFieldTower](ResidueFieldTower.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdaptedBasis | 3 | [TraceAtPlace/DiscreteValuationRings](DiscreteValuationRings.lean) → [AdaptedBasis/Discreteness](../AdaptedBasis/Discreteness.lean) |
 | ClassFieldTheory | 3 | [TraceAtPlace/ResidueFieldTower](ResidueFieldTower.lean) → [WittVectors/ResidueEmbedding](../../ClassFieldTheory/WittVectors/ResidueEmbedding.lean) |
 | Curves | 3 | [TraceAtPlace/MultiplicationMatrices](MultiplicationMatrices.lean) → [ZeroDivisorDegree/PlaceBelow](../../Curves/ZeroDivisorDegree/PlaceBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

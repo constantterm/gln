@@ -16,17 +16,47 @@ One exit from this directory is [BreakPoints](BreakPoints.lean), imported by [Fo
 
 [TileCover/BreakPoints](BreakPoints.lean) → [Tiling/TilePencil](../TilePencil.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BreakPoints.lean](BreakPoints.lean#L203) at line 203
+## Statement of `exists_eventually_repl_eq`
 
-~~~lean
-theorem partyEnd_pray (hx : x.Plus) {y : ℝ} (hy : 0 ≤ y) : (partyEnd I j (partitionRay x y)).Eqv ((partyEnd I j x).scale y) := by
-~~~
+In this directory, [TileCover.IndexIndependence](IndexIndependence.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexIndependence.lean](IndexIndependence.lean#L180) at line 180
+- $( x : \mathbf{N1} \thinspace \mathsf{Bit} )$
 
-~~~lean
-theorem partyRank_flip {F F' : Flat} (hm : IsMirror F F') {r} (h : IsPartyRankLimit F r) : IsPartyRankLimit F' r.flip := by
-~~~
+Here $\mathbf{N1}$ denotes `LeveledPartitionParty`, $\mathbf{N2}$ denotes `ChainPartitionOn`.
+
+The conclusion is
+
+$$
+\exists I \thinspace x^{\prime} , \mathbf{N2} \thinspace I \thinspace x^{\prime} \land \forall J , I \subseteq J \to \mathsf{repl} \thinspace J \thinspace x = x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eventually_repl_eq
+    (x : LeveledPartitionParty Bit) :
+    ∃ I x', ChainPartitionOn I x' ∧ ∀ J, I ⊆ J → repl J x = x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedPairs"]
+    m1["IndexIndependence"]
+    m2["Cover"]
+    m3["LevelZeroRankParty"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TileCover.BoundedPairs](BoundedPairs.lean) · [TileCover.IndexIndependence](IndexIndependence.lean) · [TileCover.Cover](Cover.lean) · [Tiling.LevelZeroRankParty](../LevelZeroRankParty.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TilePencil | 2 | [TileCover/BreakPoints](BreakPoints.lean) → [TilePencil/Comparison](../TilePencil/Comparison.lean) |
 | LevelZeroRankParty.lean | 1 | [TileCover/IndexIndependence](IndexIndependence.lean) → [Tiling/LevelZeroRankParty](../LevelZeroRankParty.lean) |
 | TilePencil.lean | 1 | [TileCover/BreakPoints](BreakPoints.lean) → [Tiling/TilePencil](../TilePencil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

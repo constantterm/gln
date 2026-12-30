@@ -16,17 +16,53 @@ One exit from this directory is [Part08](Part08.lean), imported by [Part26/Main/
 
 [FirstLemmas/Part08](Part08.lean) → [Main/Part02](../../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part08.lean](Part08.lean#L81) at line 81
+## Statement of `valuation_lt_one_iff_inv_not_mem₄`
 
-~~~lean
-theorem f1_holds : F1 := by
-~~~
+In this directory, [FirstLemmas.Part06](Part06.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part09.lean](Part09.lean#L8) at line 8
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem t1h_f2p_of (f1 : F1) : F2p := by
-~~~
+- $\lbrace y : F \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₄
+    (A : ValuationSubring F)
+    {y : F}
+    (hy : y ≠ 0) :
+    A.valuation y < 1 ↔ y⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part07"]
+    m1["Part06"]
+    m2["Part02"]
+    m3["Preliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FirstLemmas.Part07](Part07.lean) · [FirstLemmas.Part06](Part06.lean) · [SecondLemmas.Part02](../SecondLemmas/Part02.lean) · [FirstLemmas.Preliminaries](Preliminaries.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main | 3 | [FirstLemmas/Part08](Part08.lean) → [Main/Part02](../../Main/Part02.lean) |
 | ThirdLemmas | 3 | [FirstLemmas/Basic](Basic.lean) → [ThirdLemmas/Part18](../ThirdLemmas/Part18.lean) |
 | Part02 | 2 | [FirstLemmas/Basic](Basic.lean) → [Lemmas/Part26](../../Part02/Lemmas/Part26.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

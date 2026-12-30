@@ -16,11 +16,42 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [EveryField
 
 [RibbonSuccessor/Algebra](Algebra.lean) → [RankInduction/LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L113) at line 113
+## Statement of `data_w`
 
-~~~lean
-theorem into_succ_at {𝔶 : Ideal (𝒰 O D.K n)} {I : ℕ → Ideal (𝕋 O D.K n)} {V : ℕ → Ideal (𝔹 O D)} {𝔩 : Ideal (𝔹 O D)}
-~~~
+In this directory, [RibbonSuccessor.Algebra](Algebra.lean#L38) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{data} \thinspace O \thinspace D . K \thinspace n \thinspace ( \mathsf{uT} \thinspace O \thinspace D . K \thinspace n ) . w = ( \mathsf{uS} \thinspace O \thinspace D . K \thinspace n ) . w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem data_w :
+    data O D.K n (uT O D.K n).w = (uS O D.K n).w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalError"]
+    m1["Algebra"]
+    m2["LocalCondition"]
+    m3["Determinant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankInduction.LocalError](../../../AllFields/EveryField/RankInduction/LocalError.lean) · [RibbonSuccessor.Algebra](Algebra.lean) · [RankInduction.LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) · [CriticalPoints.Determinant](../../../AllFields/EveryField/Automorphy/CriticalPoints/Determinant.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RibbonSuccessor/Algebra](Algebra.lean) → [RankInduction/LocalCondition](../../../AllFields/EveryField/RankInduction/LocalCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

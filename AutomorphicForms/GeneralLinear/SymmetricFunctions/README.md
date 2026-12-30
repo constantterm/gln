@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [SymmetricFunctions/Statement](Statement.lean) → [PrimePowerMeans/HeckeOrbits](../Proofs/PrimePowerMeans/HeckeOrbits.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `mem_revCompl`
 
-~~~lean
-structure Pieri {n : ℕ} (a : Multiset ℂ) (s : (Fin n → ℤ) → ℂ) : Prop where
-~~~
+In a related module on the import path, [SymmetricFunctions.CosetCountSymmetry](../Proofs/SymmetricFunctions/CosetCountSymmetry.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( I : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+x \in \mathsf{fl} \thinspace I \leftrightarrow \mathsf{Fin} . \mathsf{rev} \thinspace x \notin I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_revCompl
+    {n : ℕ}
+    (I : Finset (Fin n))
+    (x) :
+    x ∈ fl I ↔ Fin.rev x ∉ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CosetCountSymmetry"]
+    m2["Defs"]
+    m3["HeckeOrbits"]
+    m4["GeneratingFunctions"]
+    m5["IwasawaDecomposition"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[SymmetricFunctions.Statement](Statement.lean) · [SymmetricFunctions.CosetCountSymmetry](../Proofs/SymmetricFunctions/CosetCountSymmetry.lean) · [Background.Defs](../Background/Defs.lean) · [PrimePowerMeans.HeckeOrbits](../Proofs/PrimePowerMeans/HeckeOrbits.lean) · [SymmetricFunctions.GeneratingFunctions](../Proofs/SymmetricFunctions/GeneratingFunctions.lean) · [SymmetricFunctions.IwasawaDecomposition](../Proofs/SymmetricFunctions/IwasawaDecomposition.lean)
 
 ## Files here
 
@@ -48,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BridgeRamanujan | 1 | [SymmetricFunctions/Statement](Statement.lean) → [BridgeRamanujan/SatakeParameters](../BridgeRamanujan/SatakeParameters.lean) |
 | RankinSelbergDefinitions | 1 | [SymmetricFunctions/Statement](Statement.lean) → [RankinSelbergDefinitions/Defs](../RankinSelbergDefinitions/Defs.lean) |
 | UnramifiedPlaces | 1 | [SymmetricFunctions/Statement](Statement.lean) → [HeckeOperators/TamagawaOperator](../../UnramifiedPlaces/Rigidity/HeckeOperators/TamagawaOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

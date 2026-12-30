@@ -16,17 +16,49 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Lift/F
 
 [HarderNarasimhan/Frobenius](Frobenius.lean) → [FiltrationCone/CenteredPoints](../../../Lift/FiltrationCone/CenteredPoints.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L198) at line 198
+## Statement of `harderNarasimhanFibre_mono`
 
-~~~lean
-theorem jet_mem_step_harderNarasimhanFibre (off : s ∉ Set.range ν) {I : Finset ι}
-~~~
+In this directory, [HarderNarasimhan.Frobenius](Frobenius.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullContact.lean](FullContact.lean#L135) at line 135
+- $( \mathsf{le} : \forall v , z \thinspace v \le z^{\prime} \thinspace v )$
 
-~~~lean
-theorem harderNarasimhanFiltration₂_eq_of_eventually {κ : Type} [Fintype κ] {μ : κ ↪ OnePoint K}
-~~~
+The conclusion is
+
+$$
+h \thinspace z \le h \thinspace z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem harderNarasimhanFibre_mono
+    (le : ∀ v, z v ≤ z' v) :
+    h z ≤ h z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Frobenius"]
+    m2["PrimeFieldClosure"]
+    m3["FullContact"]
+    m4["Perturbation"]
+    m5["MaximalNorm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarderNarasimhan.Defs](Defs.lean) · [HarderNarasimhan.Frobenius](Frobenius.lean) · [Field.PrimeFieldClosure](../../../../../ForMathlib/Field/PrimeFieldClosure.lean) · [HarderNarasimhan.FullContact](FullContact.lean) · [HarderNarasimhan.Perturbation](Perturbation.lean) · [HarderNarasimhan.MaximalNorm](MaximalNorm.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CenteredPoint | 1 | [HarderNarasimhan/FullContact](FullContact.lean) → [CenteredPoint/SelfSimilar](../../CenteredPoint/SelfSimilar.lean) |
 | Plane | 1 | [HarderNarasimhan/Frobenius](Frobenius.lean) → [Plane/Inequality](../../Plane/Inequality.lean) |
 | Saturation | 1 | [HarderNarasimhan/MaximalNorm](MaximalNorm.lean) → [Saturation/Basic](../../Saturation/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CoverConstruction/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ce_at_add`
 
-~~~lean
-theorem C1_holds : C1 := by
-~~~
+In this directory, [CoverConstruction.Logarithm](Logarithm.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisAction.lean](GaloisAction.lean#L93) at line 93
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem galois_acts_on_cover (ψ : C.toCe.Z l →+ C'.toCe.Z l) (hψ : C.LiftsCoefficientMap C' P.s ρ ψ) (σ : Au l) (hσ : IsIsometryFixingField k σ)
-~~~
+- $( C : \mathsf{Ce} \thinspace K )$
+
+- $( x \thinspace y : C . Z \thinspace l )$
+
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+C . \mathsf{at} \thinspace ( x + y ) \thinspace n = C . \mathsf{at} \thinspace x \thinspace n + C . \mathsf{at} \thinspace y \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ce_at_add
+    {l : ℕ}
+    (C : Ce K)
+    (x y : C.Z l)
+    (n : ℕ) :
+    C.at (x + y) n = C.at x n + C.at y n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContractingMap"]
+    m1["Logarithm"]
+    m2["FrobeniusIterates"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CoverConstruction.ContractingMap](ContractingMap.lean) · [CoverConstruction.Logarithm](Logarithm.lean) · [CoverConstruction.FrobeniusIterates](FrobeniusIterates.lean) · [SectionThree.Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 2 | [CoverConstruction/GaloisAction](GaloisAction.lean) → [SubstitutionOnTerms/Main](../../RigidGeometry/SubstitutionOnTerms/Main.lean) |
 | Assembly | 1 | [CoverConstruction/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) |
 | ProPGrothendieckConjecture | 1 | [CoverConstruction/Logarithm](Logarithm.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

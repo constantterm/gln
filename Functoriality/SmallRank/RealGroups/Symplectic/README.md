@@ -16,17 +16,52 @@ One exit from this directory is [HarishChandraXi](HarishChandraXi.lean), importe
 
 [Symplectic/HarishChandraXi](HarishChandraXi.lean) → [SymplecticTransfer/ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HarishChandraXi.lean](HarishChandraXi.lean#L66) at line 66
+## Statement of `dhalf_cmp`
 
-~~~lean
-theorem inXi_of (h : InXi' n) : InXi n := by
-~~~
+In this directory, [Symplectic.HarishChandraXi](HarishChandraXi.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerFunctions.lean](WhittakerFunctions.lean#L112) at line 112
+- $\lbrace \Omega : \mathsf{Set} \thinspace ( \mathsf{Sp} \thinspace n \thinspace \mathbb{R} ) \rbrace$
 
-~~~lean
-theorem commonWhittakerFunction_holds (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) : CommonWhittakerFunction ψ m σ0 := by
-~~~
+- $( h \Omega : \mathsf{IsCompact} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall g , \forall y \in \Omega , \mathsf{dhalf} \thinspace ( g \cdot y ) \le C \cdot \mathsf{dhalf} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dhalf_cmp
+    {Ω : Set (Sp n ℝ)}
+    (hΩ : IsCompact Ω) :
+    ∃ C : ℝ, ∀ g, ∀ y ∈ Ω, dhalf (g * y) ≤ C * dhalf g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KostantConvexity"]
+    m1["HarishChandraXi"]
+    m2["ProductMeasures"]
+    m3["DirichletApproximation"]
+    m4["ReducedHypotheses02"]
+    m5["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Symplectic.KostantConvexity](KostantConvexity.lean) · [Symplectic.HarishChandraXi](HarishChandraXi.lean) · [AdelicGroups.ProductMeasures](../../Adeles/AdelicGroups/ProductMeasures.lean) · [CellEstimates.DirichletApproximation](../../AutomorphicForms/CellEstimates/DirichletApproximation.lean) · [SymplecticTransfer.ReducedHypotheses02](../../Assembly/SymplecticTransfer/ReducedHypotheses02.lean) · [HarishChandraXi.LowerBound](../../HarmonicAnalysis/HarishChandraXi/LowerBound.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 2 | [Symplectic/HarishChandraXi](HarishChandraXi.lean) → [HarishChandraXi/LowerBound](../../HarmonicAnalysis/HarishChandraXi/LowerBound.lean) |
 | AutomorphicForms | 1 | [Symplectic/WhittakerFunctions](WhittakerFunctions.lean) → [FlathSymplectic/WhittakerFunctional](../../AutomorphicForms/FlathSymplectic/WhittakerFunctional.lean) |
 | RepresentationTheory | 1 | [Symplectic/HarishChandraXi](HarishChandraXi.lean) → [Admissibility/IntegrableIdempotents](../../RepresentationTheory/Admissibility/IntegrableIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

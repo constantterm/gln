@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [EveryF
 
 [PowerSeriesLift/Existence](Existence.lean) → [Automorphy/FullLevel](../../../AllFields/EveryField/Automorphy/FullLevel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L9) at line 9
+## Statement of `cc_root`
 
-~~~lean
-theorem exists_irreducibleBaseSolution_coeff_eq (hN : ¬ p ∣ n + 1) {S : Set (Place p)} (hS : pPlaces p ⊆ S) (full : Full n D S) (hj : 2 ≤ j)
-~~~
+In this directory, [PowerSeriesLift.MatrixOrder](MatrixOrder.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixOrder.lean](MatrixOrder.lean#L214) at line 214
+- $( d : \mathsf{PowerSeries} \thinspace k )$
 
-~~~lean
-theorem mem_smul_iff {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] {a : R} {P : Submodule R M} {e : M} :
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{root} \thinspace N \thinspace d ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_root
+    (d : PowerSeries k) :
+    constantCoeff (root N d) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolutionDefs"]
+    m1["MatrixOrder"]
+    m2["Completeness"]
+    m3["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphy.SolutionDefs](../../../AllFields/EveryField/Automorphy/SolutionDefs.lean) · [PowerSeriesLift.MatrixOrder](MatrixOrder.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [PowerSeriesLift.Existence](Existence.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PowerSeriesLift/Existence](Existence.lean) → [Automorphy/FullLevel](../../../AllFields/EveryField/Automorphy/FullLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

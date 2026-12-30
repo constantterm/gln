@@ -16,17 +16,54 @@ One exit from this directory is [TateZetaIntegrals](TateZetaIntegrals.lean), imp
 
 [LocalLanglandsRankOne/TateZetaIntegrals](TateZetaIntegrals.lean) → [Conjugates/Epsilon](../../../../Reciprocity/LocalLanglands/Conjugates/Epsilon.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateZetaIntegrals.lean](TateZetaIntegrals.lean#L184) at line 184
+## Statement of `mem_whittaker_iff_eq_wf`
 
-~~~lean
-theorem tate11 (hD : DeligneEpsilonExistsUnique₂) : Tate11 := fun x χ χ' ρ ρ' ψ h h' i i' g => by
-~~~
+In this directory, [LocalLanglandsRankOne.TateZetaIntegrals](TateZetaIntegrals.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSide.lean](GaloisSide.lean#L85) at line 85
+- $( i : \mathbf{N1} \thinspace \rho \thinspace ( \mathsf{chr} \thinspace x \thinspace \chi ) )$
 
-~~~lean
-theorem small (α : ℂ) : ∀ᶠ s in LocalHarmonicAnalysis.MirabolicRankinSelberg.lR, ‖α * LocalHarmonicAnalysis.MirabolicRankinSelberg.Xs x.v s‖ < 1 := by
-~~~
+- $\lbrace W \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsIsomorphicRep`.
+
+The conclusion is
+
+$$
+W \in \mathsf{Wh} \thinspace \rho \thinspace \psi \leftrightarrow \exists c , W = \mathsf{wf} \thinspace \chi \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_whittaker_iff_eq_wf
+    (i : IsIsomorphicRep ρ (chr x χ))
+    {W} :
+    W ∈ Wh ρ ψ ↔ ∃ c, W = wf χ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSide"]
+    m1["TateZetaIntegrals"]
+    m2["GammaComparison"]
+    m3["ScholzeTheorem"]
+    m4["OneDimensionalAlgebra"]
+    m5["Epsilon"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglandsRankOne.GaloisSide](GaloisSide.lean) · [LocalLanglandsRankOne.TateZetaIntegrals](TateZetaIntegrals.lean) · [LocalRankinSelberg.GammaComparison](../../LFunctions/LocalRankinSelberg/GammaComparison.lean) · [LocalLanglandsRankOne.ScholzeTheorem](ScholzeTheorem.lean) · [LocalLanglandsRankOne.OneDimensionalAlgebra](OneDimensionalAlgebra.lean) · [Conjugates.Epsilon](../../../../Reciprocity/LocalLanglands/Conjugates/Epsilon.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 7 | [LocalLanglandsRankOne/OneDimensionalAlgebra](OneDimensionalAlgebra.lean) → [BaseChangeAndInduction/Local](../../Statements/BaseChangeAndInduction/Local.lean) |
 | LocalLanglands | 6 | [LocalLanglandsRankOne/ScholzeTheorem](ScholzeTheorem.lean) → [LocalLanglands/GlobalInducedFamily](../LocalLanglands/GlobalInducedFamily.lean) |
 | EllipticCurves | 5 | [LocalLanglandsRankOne/GaloisSide](GaloisSide.lean) → [Conductor/SatakeTransport](../../EllipticCurves/Conductor/SatakeTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

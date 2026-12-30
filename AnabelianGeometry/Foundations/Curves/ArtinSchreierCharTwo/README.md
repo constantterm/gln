@@ -16,17 +16,51 @@ One exit from this directory is [FromHurwitz](FromHurwitz.lean), imported by [Fa
 
 [ArtinSchreierCharTwo/FromHurwitz](FromHurwitz.lean) → [ArtinSchreier/AllPrimes](../../Families/ArtinSchreier/AllPrimes.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromHurwitz.lean](FromHurwitz.lean#L26) at line 26
+## Statement of `intDegree_kloostermanRatFunc`
 
-~~~lean
-theorem artinSchreierFamilyCharTwo_of_hurwitz (hurwitzStatement : HurwitzAffineLineTameCoversTrivial) : ArtinSchreierFamilyCharTwo :=
-~~~
+In this directory, [ArtinSchreierCharTwo.Irreducible](Irreducible.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L52) at line 52
+- $( a : K )$
 
-~~~lean
-theorem hh2_of_leaves (hF : ArtinSchreierIsotypicFamily) (hS : KloostermanSumValues) (hI : UnramifiedRepCharTwo) : ArtinSchreierFamilyCharTwo := by
-~~~
+Here $\mathbf{N1}$ denotes `kloostermanRatFunc`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace a ) . \mathsf{intDegree} = 21 \land \mathbf{N1} \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intDegree_kloostermanRatFunc
+    (a : K) :
+    (kloostermanRatFunc a).intDegree = 21 ∧ kloostermanRatFunc a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InversionSubstitution"]
+    m1["ArtinSchreierChar<br/>Two.Irreducible"]
+    m2["Polynomial"]
+    m3["ArtinSchreier<br/>Curve.Irreducible"]
+    m4["FibreExistence"]
+    m5["GaloisAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinSchreierCharTwo.InversionSubstitution](InversionSubstitution.lean) · [ArtinSchreierCharTwo.Irreducible](Irreducible.lean) · [ArtinSchreierCharTwo.Polynomial](Polynomial.lean) · [ArtinSchreierCurve.Irreducible](../ArtinSchreierCurve/Irreducible.lean) · [CharTwoGoodReduction.FibreExistence](../CharTwoGoodReduction/FibreExistence.lean) · [ArtinSchreierCharTwo.GaloisAction](../../Families/ArtinSchreierCharTwo/GaloisAction.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharTwoGoodReduction | 3 | [ArtinSchreierCharTwo/Irreducible](Irreducible.lean) → [CharTwoGoodReduction/FibreExistence](../CharTwoGoodReduction/FibreExistence.lean) |
 | CharTwoPointCount | 2 | [ArtinSchreierCharTwo/Statements](Statements.lean) → [CharTwoPointCount/CubeRootSum](../CharTwoPointCount/CubeRootSum.lean) |
 | FieldTheory | 1 | [ArtinSchreierCharTwo/Statements](Statements.lean) → [KloostermanSumsCharTwo/Main](../../FieldTheory/KloostermanSumsCharTwo/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

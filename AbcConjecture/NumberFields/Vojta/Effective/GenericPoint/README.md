@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [GenericPoint/Statement](Statement.lean) → [FrameInequality/Statement](../FrameInequality/Statement.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `add_le_of_good`
 
-~~~lean
-structure Sized (g : ℕ) (X : Fibration) {τ γ ι : Type} [Fintype τ] [Fintype γ] [Fintype ι] (y : τ → X.K) (c : γ → X.K)
-~~~
+In a related module on the import path, [VojtaInequality.GaussMapBound](../../../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathsf{Good} \thinspace G )$
+
+- $( b : \mathbb{N} )$
+
+The conclusion is
+
+$$
+b + b \le G \thinspace b \land b \cdot b \le G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_of_good
+    {G : ℕ → ℕ}
+    (hG : Good G)
+    (b : ℕ) :
+    b + b ≤ G b ∧ b * b ≤ G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameInequality.<br/>Statement"]
+    m1["GaussMapBound"]
+    m2["GenericPoint.Statement"]
+    m3["Bertini.Statement"]
+    m4["Defs"]
+    m5["Polynomial<br/>Model.Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[FrameInequality.Statement](../FrameInequality/Statement.lean) · [VojtaInequality.GaussMapBound](../../../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean) · [GenericPoint.Statement](Statement.lean) · [Bertini.Statement](../../Bertini/Statement.lean) · [Effective.Defs](../Defs.lean) · [PolynomialModel.Statement](../../PolynomialModel/Statement.lean)
 
 ## Files here
 
@@ -49,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EffectiveSharp | 1 | [GenericPoint/Statement](Statement.lean) → [EffectiveSharp/Charts](../../EffectiveSharp/Charts.lean) |
 | FrameInequality | 1 | [GenericPoint/Statement](Statement.lean) → [FrameInequality/Statement](../FrameInequality/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

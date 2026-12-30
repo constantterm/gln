@@ -16,17 +16,49 @@ One exit from this directory is [Action/KroneckerProduct](Action/KroneckerProduc
 
 [Action/KroneckerProduct](Action/KroneckerProduct.lean) → [Intrinsic/FrameFlip](../../SecondReduction/PascalLine/Intrinsic/FrameFlip.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Action/KroneckerProduct.lean](Action/KroneckerProduct.lean#L13) at line 13
+## Statement of `exists_inv`
 
-~~~lean
-theorem Frame.exists_kronecker (F : Frame W Q) (F' : Frame W Q') (d : Disjoint F.sites F'.sites) : ∃ G : Frame W (Q.mul Q'), G.sites = F.sites ∪ F'.sites ∧
-~~~
+In this directory, [Grid.RowLength](RowLength.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L26) at line 26
+- $( r \thinspace c )$
 
-~~~lean
-theorem grids_multiplies : ∀ᶠ η in 𝓝[>] 0, ∀ᶠ C in F.grids.filter, ∀ ω c, (C.cone ω).Multiplies c η := by
-~~~
+The conclusion is
+
+$$
+\exists w , w \cdot ( N . x \thinspace r \thinspace c - a . \mathsf{pt} \thinspace r ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r c) :
+    ∃ w, w * (N.x r c - a.pt r) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthComparison"]
+    m1["RowLength"]
+    m2["TwoVariablePolynomials"]
+    m3["RowIntegralExtension"]
+    m4["RowColumnToRectangle"]
+    m5["ColumnInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Grid.LengthComparison](LengthComparison.lean) · [Grid.RowLength](RowLength.lean) · [Grid.TwoVariablePolynomials](TwoVariablePolynomials.lean) · [Grid.RowIntegralExtension](RowIntegralExtension.lean) · [Filling.RowColumnToRectangle](Filling/RowColumnToRectangle.lean) · [Grid.ColumnInclusion](ColumnInclusion.lean)
 
 ## Subdirectories
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 3 | [Grid/RowRuleTransfer](RowRuleTransfer.lean) → [Lines/Main](../../Congruence/Fibre/GaussFibre/Lines/Main.lean) |
 | Cuts | 3 | [Grid/Existence](Existence.lean) → [Cuts/Main](../Cuts/Main.lean) |
 | Heights | 3 | [Grid/Existence](Existence.lean) → [Heights/TypicalPlace](../../Heights/TypicalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [SahLemma/Descent](Descent.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L6) at line 6
+## Statement of `cyclotomicPowerDescent_holds`
 
-~~~lean
-theorem sa_desc : DescentStep₂ := by
-~~~
+In this directory, [SahLemma.PowerExponents](PowerExponents.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [PowerExponents.lean](PowerExponents.lean#L28) at line 28
+Here $\mathbf{N1}$ denotes `SahCyclotomicPowerDescent`.
 
-~~~lean
-theorem cyclotomicPowerDescent_holds : SahCyclotomicPowerDescent := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicPowerDescent_holds :
+    SahCyclotomicPowerDescent
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicExponent"]
+    m1["PowerExponents"]
+    m2["Main"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SahLemma.CyclotomicExponent](CyclotomicExponent.lean) · [SahLemma.PowerExponents](PowerExponents.lean) · [KummerClasses.Main](../Main.lean) · [MarkedLineExtensions.Defs](../../MarkedLineExtensions/Defs.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [SahLemma/Descent](Descent.lean) → [KummerClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

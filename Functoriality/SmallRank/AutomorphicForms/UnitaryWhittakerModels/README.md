@@ -16,11 +16,45 @@ One exit from this directory is [ArchimedeanWhittakerComponent](ArchimedeanWhitt
 
 [UnitaryWhittakerModels/ArchimedeanWhittakerComponent](ArchimedeanWhittakerComponent.lean) → [UnitaryLatticeDatum/HaarSplitting](../../TraceFormula/UnitaryLatticeDatum/HaarSplitting.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanWhittakerComponent.lean](ArchimedeanWhittakerComponent.lean#L626) at line 626
+## Statement of `mem_image_smoothVectors_iff`
 
-~~~lean
-theorem tFlath : AllFlathTheorem := fun B E _ _ _ n ψ m hu hn pl sm lw =>
-~~~
+In this directory, [UnitaryWhittakerModels.ArchimedeanWhittakerComponent](ArchimedeanWhittakerComponent.lean#L433) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{SVp} \thinspace H \thinspace h \sigma \leftrightarrow \exists t : \sigma , \mathsf{SmV} \thinspace m \thinspace \sigma \thinspace t . 1 \land \mathsf{iS} \thinspace H \thinspace h \sigma \thinspace t = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_image_smoothVectors_iff
+    {x} :
+    x ∈ SVp H hσ ↔ ∃ t : σ, SmV m σ t.1 ∧ iS H hσ t = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlathHypotheses"]
+    m1["Archimedean<br/>WhittakerComponent"]
+    m2["HaarSplitting"]
+    m3["ConditionalZeta<br/>IntegralTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnitaryWhittaker.FlathHypotheses](../UnitaryWhittaker/FlathHypotheses.lean) · [UnitaryWhittakerModels.ArchimedeanWhittakerComponent](ArchimedeanWhittakerComponent.lean) · [UnitaryLatticeDatum.HaarSplitting](../../TraceFormula/UnitaryLatticeDatum/HaarSplitting.lean) · [UnitaryBaseChange.ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [UnitaryWhittakerModels/ArchimedeanWhittakerComponent](ArchimedeanWhittakerComponent.lean) → [UnitaryBaseChange/ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) |
 | TraceFormula | 1 | [UnitaryWhittakerModels/ArchimedeanWhittakerComponent](ArchimedeanWhittakerComponent.lean) → [UnitaryLatticeDatum/HaarSplitting](../../TraceFormula/UnitaryLatticeDatum/HaarSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

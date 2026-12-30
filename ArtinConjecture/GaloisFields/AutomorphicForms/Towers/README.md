@@ -16,17 +16,50 @@ One exit from this directory is [PrimeRankDefs](PrimeRankDefs.lean), imported by
 
 [Towers/PrimeRankDefs](PrimeRankDefs.lean) → [Assembly/Statement](../../../AllFields/EveryField/Assembly/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeRankDefs.lean](PrimeRankDefs.lean#L14) at line 14
+## Statement of `steps1_le`
 
-~~~lean
-structure Tower2 (k : Fld) [NumberField k] [IsCMField k] extends Tower k where
-~~~
+In this directory, [Towers.SupportTransport](SupportTransport.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L46) at line 46
+- $\lbrace E \thinspace E^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-structure Tower where
-~~~
+- $( h : \mathsf{Relation} . \mathsf{TransGen} \thinspace \mathsf{StepTC} \thinspace E \thinspace E^{\prime} )$
+
+The conclusion is
+
+$$
+E \le E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem steps1_le
+    {E E' : Fld}
+    (h : Relation.TransGen StepTC E E') :
+    E ≤ E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionFactorisation"]
+    m1["SupportTransport"]
+    m2["WeilDeligneComparison"]
+    m3["TopFieldSteps"]
+    m4["TopFieldAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Towers.RestrictionFactorisation](RestrictionFactorisation.lean) · [Towers.SupportTransport](SupportTransport.lean) · [LocalLanglands.WeilDeligneComparison](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/WeilDeligneComparison.lean) · [RamifiedPlaces.TopFieldSteps](../../Statements/RamifiedPlaces/TopFieldSteps.lean) · [Towers.TopFieldAssembly](TopFieldAssembly.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Towers/FieldLemmas](FieldLemmas.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | AllFields | 2 | [Towers/PrimeRankDefs](PrimeRankDefs.lean) → [Assembly/Statement](../../../AllFields/EveryField/Assembly/Statement.lean) |
 | EigensystemFiniteness | 2 | [Towers/PrimeRankDefs](PrimeRankDefs.lean) → [EigensystemFiniteness/Main](../EigensystemFiniteness/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

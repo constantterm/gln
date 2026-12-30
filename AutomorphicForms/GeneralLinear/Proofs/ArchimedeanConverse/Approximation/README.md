@@ -16,17 +16,47 @@ One exit from this directory is [LocalCharacter](LocalCharacter.lean), imported 
 
 [Approximation/LocalCharacter](LocalCharacter.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalCharacter.lean](LocalCharacter.lean#L117) at line 117
+## Statement of `multisetTensor_add_right`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ExistsCharacterWithNontrivialPowers := by
-~~~
+In this directory, [Approximation.PrimeCount](PrimeCount.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PureTensors.lean](PureTensors.lean#L31) at line 31
+- $( a \thinspace b \thinspace c : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : ArchimedeanConverse.BumpMeansNonzero := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace ( b + c ) = \mathsf{ten} \thinspace a \thinspace b + \mathsf{ten} \thinspace a \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetTensor_add_right
+    (a b c : Multiset ℂ) :
+    ten a (b + c) = ten a b + ten a c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionFormula"]
+    m1["PrimeCount"]
+    m2["TwistedPoleOrders"]
+    m3["EulerProducts"]
+    m4["InductionPoleOrders"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.ProjectionFormula](../../../ArchimedeanConverse/ProjectionFormula.lean) · [Approximation.PrimeCount](PrimeCount.lean) · [WeakTransferTowers.TwistedPoleOrders](../../WeakTransferTowers/TwistedPoleOrders.lean) · [WeakTransferTowers.EulerProducts](../../WeakTransferTowers/EulerProducts.lean) · [WeakTransferTowers.InductionPoleOrders](../../WeakTransferTowers/InductionPoleOrders.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSeries | 1 | [Approximation/LogarithmicHeight](LogarithmicHeight.lean) → [EisensteinSeries/Sections](../EisensteinSeries/Sections.lean) |
 | Transvections | 1 | [Approximation/LinearEquationInLattice](LinearEquationInLattice.lean) → [Transvections/Commutators](../Transvections/Commutators.lean) |
 | WeakTransferTowers | 1 | [Approximation/PrimeCount](PrimeCount.lean) → [WeakTransferTowers/TwistedPoleOrders](../../WeakTransferTowers/TwistedPoleOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

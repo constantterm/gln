@@ -16,17 +16,55 @@ One exit from this directory is [FrobeniusConjugation](FrobeniusConjugation.lean
 
 [FrobeniusCorrespondenceLevels/FrobeniusConjugation](FrobeniusConjugation.lean) → [PlacesAbove/ResidueDegree](../../LFunctions/PlacesAbove/ResidueDegree.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusConjugation.lean](FrobeniusConjugation.lean#L71) at line 71
+## Statement of `exists_index`
 
-~~~lean
-theorem fr_conj (x c : GK E) (W : ValuationSubring (Cl E)) (n : ℕ) (hF : Fr p x W n) :
-~~~
+In this directory, [FrobeniusCorrespondenceLevels.ConstantFieldFinite](ConstantFieldFinite.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitsOfConjugates.lean](LimitsOfConjugates.lean#L25) at line 25
+- $( \mathsf{hE} : \mathsf{EvAx} \thinspace p \thinspace D )$
 
-~~~lean
-theorem fwd (hCF : LevelZeroConjugationFacts.AlgebraicConstantsFinite) (hFE : LevelZeroConjugationFacts.FiniteFieldEmbeddingsFrobenius)
-~~~
+- $\lbrace T : \mathsf{Set} \thinspace D . \mathsf{Om} \rbrace$
+
+- $( \mathsf{hT} : T . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists i , \forall x \in T , x \in D . R \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_index
+    (hE : EvAx p D)
+    {T : Set D.Om}
+    (hT : T.Finite) :
+    ∃ i, ∀ x ∈ T, x ∈ D.R i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance"]
+    m1["ConstantFieldFinite"]
+    m2["FrobeniusConjugacy"]
+    m3["ConjugatePairs"]
+    m4["Index"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusCorrespondenceLevels.ConjugationInvariance](ConjugationInvariance.lean) · [FrobeniusCorrespondenceLevels.ConstantFieldFinite](ConstantFieldFinite.lean) · [Foundations.FrobeniusConjugacy](../../FrobeniusConjugacy.lean) · [FrobeniusCorrespondenceLevels.ConjugatePairs](ConjugatePairs.lean) · [FrobeniusCorrespondence.Index](../../Curves/FrobeniusCorrespondence/Index.lean) · [FixedRootCount.Main](../../FieldTheory/FixedRootCount/Main.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [FrobeniusCorrespondenceLevels/FrobeniusConjugation](FrobeniusConjugation.lean) → [LinearFactorRoots/Main](../../FieldTheory/LinearFactorRoots/Main.lean) |
 | GaloisCohomology | 2 | [FrobeniusCorrespondenceLevels/LimitsOfConjugates](LimitsOfConjugates.lean) → [KummerReadings/Main](../../GaloisCohomology/KummerReadings/Main.lean) |
 | LFunctions | 2 | [FrobeniusCorrespondenceLevels/FrobeniusConjugation](FrobeniusConjugation.lean) → [PlacesAbove/ResidueDegree](../../LFunctions/PlacesAbove/ResidueDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

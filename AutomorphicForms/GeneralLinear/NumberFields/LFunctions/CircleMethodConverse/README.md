@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [CircleMethodConverse/Main](Main.lean) → [RankTwo/LowRank](../../AutomorphicForms/RankTwo/LowRank.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `power_pos`
 
-~~~lean
-theorem converse (E : Type) [Field E] [NumberField E] : St_converse E := s_converse t_local t_end
-~~~
+In this directory, [CircleMethodConverse.ChainBaseCase](ChainBaseCase.lean#L114) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnconditionalLemmas.lean](UnconditionalLemmas.lean#L40) at line 40
+- $( x : \mathsf{GA} \thinspace r \thinspace E )$
 
-~~~lean
-theorem t_local : St_local E := have := GeneralLinearForms.Main.Top.s_Ra_adelesLocallyCompact E; s_local s_haar s_class
-~~~
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , 0 \lt t \land \mathsf{power} \thinspace ( n + 2 ) \thinspace x = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma power_pos
+    (x : GA r E) :
+    ∃ t : ℝ, 0 < t ∧ power (n + 2) x = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Recursion"]
+    m1["ChainBaseCase"]
+    m2["UnconditionalLemmas"]
+    m3["KernelConvolution"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CircleMethodConverse.Recursion](Recursion.lean) · [CircleMethodConverse.ChainBaseCase](ChainBaseCase.lean) · [CircleMethodConverse.UnconditionalLemmas](UnconditionalLemmas.lean) · [SteinbergPoincareSeries.KernelConvolution](../../AutomorphicForms/SteinbergPoincareSeries/KernelConvolution.lean)
 
 ## Files here
 
@@ -92,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [CircleMethodConverse/Main](Main.lean) → [RankTwo/LowRank](../../AutomorphicForms/RankTwo/LowRank.lean) |
 | ConductorGrowth | 3 | [CircleMethodConverse/Statement](Statement.lean) → [ConductorGrowth/Statement](../ConductorGrowth/Statement.lean) |
 | PadicGroups | 2 | [CircleMethodConverse/Statement](Statement.lean) → [IwahoriSubgroup/Defs](../../PadicGroups/IwahoriSubgroup/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,42 @@ One exit from this directory is [Basis](Basis.lean), imported by [DeformationCom
 
 [FrobeniusBasis/Basis](Basis.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L126) at line 126
+## Statement of `frobenius_mu_one_eq_mu`
 
-~~~lean
-theorem isUnit_companion {R : Type} [CommRing R] {n : ℕ} (a : Fin (n + 1) → R) (ha : IsUnit (a (Fin.last n))) :
-~~~
+In this directory, [FrobeniusBasis.Basis](Basis.lean#L29) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( m \varphi \thinspace p \thinspace A ) . R \thinspace ( \mathsf{iR} \thinspace p \thinspace A \thinspace ( \mathsf{mu1} \thinspace p ) ) = \mathsf{iR} \thinspace p \thinspace A \thinspace ( \mathsf{mu} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_mu_one_eq_mu :
+    (mφ p A).R (iR p A (mu1 p)) = iR p A (mu p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["Basis"]
+    m2["Statement"]
+    m3["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [FrobeniusBasis.Basis](Basis.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -46,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FrobeniusBasis/Basis](Basis.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

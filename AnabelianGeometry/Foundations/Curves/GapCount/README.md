@@ -16,17 +16,46 @@ One exit from this directory is [PolarFunctionsStatement](PolarFunctionsStatemen
 
 [GapCount/PolarFunctionsStatement](PolarFunctionsStatement.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolarFunctionsStatement.lean](PolarFunctionsStatement.lean#L17) at line 17
+## Statement of `t_ne_zero`
 
-~~~lean
-theorem pivotLiftGivenPoints_isAwayFromConstantTerms (hMP : PivotMaximumPrinciple) (hF : FinitelyManyGaps) (hC : GenusLeNumberOfGaps) (hE : PolarFunctionsGivenPoints) : PivotLiftGivenPoints := by
-~~~
+In this directory, [GapCount.GaloisInvariance](GaloisInvariance.lean#L44) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+The conclusion is
 
-~~~lean
-theorem genusLeNumberOfGaps_isAwayFromConstantTerms (h0 : L0) (hCe : DiscOrdersSumDegree) (hCd : PoleSpaceDimensionBound) (hCl : PivotIsLeadingPivot) : GenusLeNumberOfGaps := by
-~~~
+$$
+M . t \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t_ne_zero :
+    M.t ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarFunctionsStatement"]
+    m1["GaloisInvariance"]
+    m2["FinitelyManyGaps"]
+    m3["MaximumPrinciple"]
+    m4["CentreDivisor"]
+    m5["PoleClearing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GapCount.PolarFunctionsStatement](PolarFunctionsStatement.lean) · [GapCount.GaloisInvariance](GaloisInvariance.lean) · [PolarGaps.FinitelyManyGaps](../PolarGaps/FinitelyManyGaps.lean) · [RegularOffDiscs.MaximumPrinciple](../../RigidGeometry/RegularOffDiscs/MaximumPrinciple.lean) · [GapCount.CentreDivisor](CentreDivisor.lean) · [PivotFunctions.PoleClearing](../PivotFunctions/PoleClearing.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 5 | [GapCount/Main](Main.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) |
 | PivotFunctions | 2 | [GapCount/GaloisInvariance](GaloisInvariance.lean) → [PivotFunctions/PoleClearing](../PivotFunctions/PoleClearing.lean) |
 | PolarGaps | 1 | [GapCount/PolarFunctionsStatement](PolarFunctionsStatement.lean) → [PolarGaps/EchelonFormOfPoints](../PolarGaps/EchelonFormOfPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SequenceAndBoundaryBounds](SequenceAndBoundaryB
 
 [TorsionSheavesShort/SequenceAndBoundaryBounds](SequenceAndBoundaryBounds.lean) → [MainTheorem/TorsionBound](../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SequenceAndBoundaryBounds.lean](SequenceAndBoundaryBounds.lean#L43) at line 43
+## Statement of `mem_iff`
 
-~~~lean
-theorem five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasFive w := (hasTorsion G).mp eventuallyOnAllWings_hasFive
-~~~
+In this directory, [TorsionSheavesShort.ChangeOfRing](ChangeOfRing.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundaryBound.lean](BoundaryBound.lean#L74) at line 74
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem eventuallyOnAllWings_hasFive : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasTorsion w → HasFive w := by
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{Deg} \thinspace H \leftrightarrow u \in \mathsf{Deg} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    {u} :
+    u ∈ Deg H ↔ u ∈ Deg h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImage"]
+    m1["ChangeOfRing"]
+    m2["ComplexTransfer"]
+    m3["Main"]
+    m4["CornerBound"]
+    m5["GlobalParts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeBound.DirectImage](../../Robustness/HodgeBound/DirectImage.lean) · [TorsionSheavesShort.ChangeOfRing](ChangeOfRing.lean) · [LimitModels.ComplexTransfer](../Lift/LimitModels/ComplexTransfer.lean) · [Lifts.Main](../Local/Subquotient/Lifts/Main.lean) · [TorsionSheavesShort.CornerBound](CornerBound.lean) · [GlobalPolarisation.GlobalParts](../LongSheaves/GlobalPolarisation/GlobalParts.lean)
 
 ## Subdirectories
 
@@ -93,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 11 | [Kernels/ModelExistence](Kernels/ModelExistence.lean) → [TotalSpace/BaseMajorant](../../Robustness/Assembly/TotalSpace/BaseMajorant.lean) |
 | Wild | 8 | [Kernels/Main](Kernels/Main.lean) → [InductiveStep/BothFactors](../Wild/Square/InductiveStep/BothFactors.lean) |
 | Local | 7 | [TorsionSheavesShort/BundleVolumes](BundleVolumes.lean) → [Boxes/SizeFormula](../Local/Subquotient/Boxes/SizeFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [StrongApproximation](StrongApproximation.lean),
 
 [Adele/StrongApproximation](StrongApproximation.lean) → [OrdinaryChains/AdelicCoordinates](../../../../AllFields/Complexes/OrdinaryChains/AdelicCoordinates.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StrongApproximation.lean](StrongApproximation.lean#L200) at line 200
+## Statement of `eQ_eq_one`
 
-~~~lean
-theorem denseRange_algebraMap : DenseRange (algebraMap k (Af k)) :=
-~~~
+In this directory, [Adele.AdditiveCharacter](AdditiveCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L146) at line 146
+- $\lbrace r : \mathbb{Q} \rbrace$
 
-~~~lean
-theorem lat_mem_nhds (hL : tors L = X.M n) : {x | emb X.Φ x ∈ L} ∈ (𝓝 0).comap (X.co (n := n)) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{eQ} \thinspace r = 1 \leftrightarrow \exists a : \mathbb{Z} , a = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eQ_eq_one
+    {r : ℚ} :
+    eQ r = 1 ↔ ∃ a : ℤ, a = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrongApproximation"]
+    m1["AdditiveCharacter"]
+    m2["PartialFourierTransform"]
+    m3["AdelicLattices"]
+    m4["Index"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Adele.StrongApproximation](StrongApproximation.lean) · [Adele.AdditiveCharacter](AdditiveCharacter.lean) · [Adele.PartialFourierTransform](PartialFourierTransform.lean) · [FiniteDomination.AdelicLattices](../../../LinearMethod/ZetaOperator/FiniteDomination/AdelicLattices.lean) · [Euler.Index](../../../../AllFields/Complexes/KroneckerClass/Euler/Index.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 6 | [Adele/AdditiveCharacter](AdditiveCharacter.lean) → [FiniteDomination/AdelicLattices](../../../LinearMethod/ZetaOperator/FiniteDomination/AdelicLattices.lean) |
 | AutomorphicForms | 3 | [Adele/StrongApproximation](StrongApproximation.lean) → [ModerateGrowth/Main](../../../AutomorphicForms/AutomorphicFamilies/ModerateGrowth/Main.lean) |
 | Adele.lean | 2 | [Adele/Lattice](Lattice.lean) → [KroneckerCocycle/Adele](../Adele.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

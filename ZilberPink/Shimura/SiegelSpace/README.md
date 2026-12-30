@@ -16,17 +16,48 @@ One exit from this directory is [UnimodularLatticeEmbedding](UnimodularLatticeEm
 
 [SiegelSpace/UnimodularLatticeEmbedding](UnimodularLatticeEmbedding.lean) → [Isogenies/SubgroupLattice](../../../AbelianVarieties/UniformBounds/Isogenies/SubgroupLattice.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnimodularLatticeEmbedding.lean](UnimodularLatticeEmbedding.lean#L142) at line 142
+## Statement of `pow_pt`
 
-~~~lean
-theorem lat (O : Submodule ℤ (ι → ℤ)) (N : ℕ) (h : ∀ x, N • x ∈ O) : ∃ (n : ℕ) (B : Matrix ι (Fin n) ℤ)
-~~~
+In this directory, [SiegelSpace.DiagonalPowers](DiagonalPowers.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalPowers.lean](DiagonalPowers.lean#L138) at line 138
+- $\lbrace \tau : \mathsf{Pt} \thinspace g \rbrace$
 
-~~~lean
-theorem tight_pow (l4 : L4) (k : SymplecticIndex g → κ) {τ : Pt g} {𝔩 : Lie g} (h : Tight 𝔩 τ) :
-~~~
+- $( h : \tau \in \mathsf{siegel} \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{dl} \thinspace \varepsilon \thinspace \mathbb{C} \thinspace \tau \in \mathsf{siegel} \thinspace G \land \mathsf{cx} \thinspace ( \mathsf{dl} \thinspace \varepsilon \thinspace \mathbb{C} \thinspace \tau ) = \mathsf{dl} \thinspace ( \mathsf{ee} \thinspace \varepsilon ) \thinspace \mathbb{R} \thinspace ( \mathsf{cx} \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_pt
+    {τ : Pt g}
+    (h : τ ∈ siegel g) :
+    dl ε ℂ τ ∈ siegel G ∧ cx (dl ε ℂ τ) = dl (ee ε) ℝ (cx τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransformationLaw"]
+    m1["DiagonalPowers"]
+    m2["IsogeniesAndPowers"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisAction.TransformationLaw](../../Siegel/GaloisAction/TransformationLaw.lean) · [SiegelSpace.DiagonalPowers](DiagonalPowers.lean) · [Markings.IsogeniesAndPowers](../../../AbelianVarieties/UniformBounds/Markings/IsogeniesAndPowers.lean) · [UniformBounds.Main](../../../AbelianVarieties/UniformBounds/Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 5 | [SiegelSpace/DiagonalPowers](DiagonalPowers.lean) → [Markings/IsogeniesAndPowers](../../../AbelianVarieties/UniformBounds/Markings/IsogeniesAndPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

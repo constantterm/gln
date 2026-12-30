@@ -16,17 +16,52 @@ One exit from this directory is [SlopeInequalityForBoxes](SlopeInequalityForBoxe
 
 [Adelic/SlopeInequalityForBoxes](SlopeInequalityForBoxes.lean) → [Model/Places](../../../../Reciprocity/FontaineMazur/Model/Places.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SlopeInequalityForBoxes.lean](SlopeInequalityForBoxes.lean#L64) at line 64
+## Statement of `AdelicModel.deg_nonpos`
 
-~~~lean
-theorem approx_supermodular_deg_add_sum_degreeChange (x : _ → M.Filtration) :
-~~~
+In this directory, [Adelic.Defs](Defs.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil/Evaluation.lean](Pencil/Evaluation.lean#L10) at line 10
+- $( A : \mathsf{AdelicModel} \thinspace K )$
 
-~~~lean
-structure ParabolicBundle.ParabolicStructure.HasIntegralMarkedPointsAvoiding
-~~~
+- $( S )$
+
+The conclusion is
+
+$$
+A . \mathsf{degree} . \mathsf{deg} \thinspace S \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AdelicModel.deg_nonpos
+    (A : AdelicModel K)
+    (S) :
+    A.degree.deg S ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceHeight"]
+    m1["Defs"]
+    m2["Rotation"]
+    m3["SlopeInequalityForBoxes"]
+    m4["Reduction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Degree.SubspaceHeight](Degree/SubspaceHeight.lean) · [Adelic.Defs](Defs.lean) · [Model.Rotation](../Gaussian/Model/Rotation.lean) · [Adelic.SlopeInequalityForBoxes](SlopeInequalityForBoxes.lean) · [Adelic.Reduction](Reduction.lean) · [Adelic.Main](Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 7 | [Pencil/Evaluation](Pencil/Evaluation.lean) → [Height/Limit](../../Lift/Height/Limit.lean) |
 | Reciprocity | 2 | [Adelic/SlopeInequalityForBoxes](SlopeInequalityForBoxes.lean) → [Model/Places](../../../../Reciprocity/FontaineMazur/Model/Places.lean) |
 | WittVanishing | 2 | [Pencil/LocalTerms](Pencil/LocalTerms.lean) → [DigitHeight/LargeDenominatorHeight](../../WittVanishing/DigitHeight/LargeDenominatorHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

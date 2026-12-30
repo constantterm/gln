@@ -16,17 +16,46 @@ One exit from this directory is [SchreierFormula](SchreierFormula.lean), importe
 
 [OpenImageReduction/SchreierFormula](SchreierFormula.lean) → [CurveTowers/HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SchreierFormula.lean](SchreierFormula.lean#L11) at line 11
+## Statement of `sfAtEveryPrime`
 
-~~~lean
-theorem sfAtEveryPrime : ProSigmaFreeSchreierAtEveryPrime := by
-~~~
+In this directory, [OpenImageReduction.SchreierFormula](SchreierFormula.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [SurfaceAndFreeGroups.lean](SurfaceAndFreeGroups.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `ProSigmaFreeSchreierAtEveryPrime`.
 
-~~~lean
-theorem surfaceOrFreeGroupProperties_of_schreier_atEveryPrime (sc : SchreierForClosedSurfacesAtEveryPrime) (sf : ProSigmaFreeSchreierAtEveryPrime) : SurfaceOrFreeGroupPropertiesAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sfAtEveryPrime :
+    ProSigmaFreeSchreierAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.OpenImageReduction.SchreierFormula"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>OpenImageReduction.SchreierFormula"]
+    m2["Theorems"]
+    m3["OpenImageReduction"]
+    m4["HyperbolicTowerConverse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenImageReduction.SchreierFormula](../../../ProPGrothendieckConjecture/OpenImageReduction/SchreierFormula.lean) · [OpenImageReduction.SchreierFormula](SchreierFormula.lean) · [CurveGroupPresentation.Theorems](../../AbsoluteGrothendieckConjecture/CurveGroupPresentation/Theorems.lean) · [ProPGrothendieckConjecture.OpenImageReduction](../OpenImageReduction.lean) · [CurveTowers.HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SurfaceGroupActions | 3 | [OpenImageReduction/SchreierFormula](SchreierFormula.lean) → [CurveTowers/HyperbolicTowerConverse](../SurfaceGroupActions/CurveTowers/HyperbolicTowerConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

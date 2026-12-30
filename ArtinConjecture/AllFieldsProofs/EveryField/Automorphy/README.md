@@ -16,17 +16,48 @@ One exit from this directory is [ArithmeticHypotheses/TotallyComplex](Arithmetic
 
 [ArithmeticHypotheses/TotallyComplex](ArithmeticHypotheses/TotallyComplex.lean) → [Automorphy/AutomorphicPoints](../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArithmeticHypotheses/TotallyComplex.lean](ArithmeticHypotheses/TotallyComplex.lean#L9) at line 9
+## Statement of `tau_idem`
 
-~~~lean
-theorem settingFieldTotallyComplex_holds : SettingFieldTotallyComplex := fun p _ D K _ h =>
-~~~
+In this subtree, [DualTwist.AlgebraicCoefficients](DualTwist/AlgebraicCoefficients.lean#L217) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArithmeticHypotheses/UnramifiedAwayFromP.lean](ArithmeticHypotheses/UnramifiedAwayFromP.lean#L26) at line 26
+- $( i : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem unrOff_holds : UnrOff := by
-~~~
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace E ) )$
+
+The conclusion is
+
+$$
+\tau \thinspace i \thinspace ( \mathsf{idem} \thinspace S ) = 0 \lor \tau \thinspace i \thinspace ( \mathsf{idem} \thinspace S ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tau_idem
+    (i : Fin m)
+    (S : Set (Pl E)) :
+    τ i (idem S) = 0 ∨ τ i (idem S) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RepresentationExtension"]
+    m1["AlgebraicCoefficients"]
+    m2["EquivariantFunctions"]
+    m3["HeckeOperators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DualTwist.RepresentationExtension](DualTwist/RepresentationExtension.lean) · [DualTwist.AlgebraicCoefficients](DualTwist/AlgebraicCoefficients.lean) · [DualTwist.EquivariantFunctions](DualTwist/EquivariantFunctions.lean) · [DualTwist.HeckeOperators](DualTwist/HeckeOperators.lean)
 
 ## Subdirectories
 
@@ -66,5 +97,3 @@ theorem unrOff_holds : UnrOff := by
 | Assembly | 54 | [AlgebraicModule/CompactInduction](AlgebraicModule/CompactInduction.lean) → [Automorphy/Main](../../Assembly/Automorphy/Main.lean) |
 | AllFields | 16 | [ArithmeticHypotheses/TotallyComplex](ArithmeticHypotheses/TotallyComplex.lean) → [Automorphy/AutomorphicPoints](../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean) |
 | HomologicalAlgebra | 2 | [LatticeReduction/Defs](LatticeReduction/Defs.lean) → [CharacteristicZeroChains/Statement](../../HomologicalAlgebra/CharacteristicZeroChains/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

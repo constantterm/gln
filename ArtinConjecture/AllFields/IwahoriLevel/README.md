@@ -16,17 +16,52 @@ One exit from this directory is [Completions](Completions.lean), imported by [Or
 
 [IwahoriLevel/Completions](Completions.lean) → [Hecke/AdelicOperators](../Complexes/OrdinaryChains/Hecke/AdelicOperators.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Completions.lean](Completions.lean#L220) at line 220
+## Statement of `exists_lt_perm`
 
-~~~lean
-theorem IsTame.finite_diamond {v : HeightOneSpectrum (𝓞 K)} {U : Subgroup (v.adicCompletion K)ˣ} (hU : IsTame U) :
-~~~
+In this directory, [IwahoriLevel.Membership](Membership.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace \iota \rbrace$
 
-~~~lean
-structure IsTame (U : Subgroup Fˣ) : Prop where
-~~~
+- $( h : \sigma \ne 1 )$
+
+The conclusion is
+
+$$
+\exists i , i \lt \sigma \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_perm
+    {σ : Equiv.Perm ι}
+    (h : σ ≠ 1) :
+    ∃ i, i < σ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Membership"]
+    m2["Lemmas"]
+    m3["IwahoriFactorization"]
+    m4["BorelIwasawa"]
+    m5["LocalUnits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriLevel.Defs](Defs.lean) · [IwahoriLevel.Membership](Membership.lean) · [Compatibility.Lemmas](../../../ForMathlib/Compatibility/Lemmas.lean) · [IwahoriLevel.IwahoriFactorization](IwahoriFactorization.lean) · [Basic.BorelIwasawa](../Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) · [StageAnnihilator.LocalUnits](../Assembly/StageAnnihilator/LocalUnits.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [IwahoriLevel/Completions](Completions.lean) → [PrincipalSeries/AdelicMatrices](../Assembly/PrincipalSeries/AdelicMatrices.lean) |
 | Complexes | 4 | [IwahoriLevel/BruhatIwasawa](BruhatIwasawa.lean) → [Basic/BorelIwasawa](../Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) |
 | PatchedComplexes | 4 | [IwahoriLevel/Completions](Completions.lean) → [Intertwining/Main](../PatchedComplexes/Intertwining/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

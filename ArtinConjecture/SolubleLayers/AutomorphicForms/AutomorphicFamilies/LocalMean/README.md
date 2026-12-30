@@ -16,17 +16,47 @@ One exit from this directory is [EntireFunction](EntireFunction.lean), imported 
 
 [LocalMean/EntireFunction](EntireFunction.lean) → [AutomorphicFamilies/LocalMeanCore](../LocalMeanCore.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EntireFunction.lean](EntireFunction.lean#L197) at line 197
+## Statement of `bar_bar`
 
-~~~lean
-theorem near (sp) (K D : ℕ) {r ε : ℝ} (r0 : 0 ≤ r) (r1 : r < 1) (ε0 : 0 < ε) : ∀ᶠ n in atTop, ∀ ζ (μ : Measure (grp n sp)) [IsProbabilityMeasure μ]
-~~~
+In this directory, [LocalMean.EntireFunction](EntireFunction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialOnRays.lean](PolynomialOnRays.lean#L186) at line 186
+- $( s : \mathsf{PlaceSide} \thinspace \mathsf{sp} )$
 
-~~~lean
-theorem polynomialOnRay_symplectic (h : VanishesFrom K y) : PolyOn (K * K) (fun t => ∀ i, ‖t * y i‖ < 1) fun t =>
-~~~
+The conclusion is
+
+$$
+\mathsf{ConjugateSide} \thinspace ( \mathsf{ConjugateSide} \thinspace s ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_bar
+    (s : PlaceSide sp) :
+    ConjugateSide (ConjugateSide s) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassicalGroups"]
+    m1["EntireFunction"]
+    m2["BoundedMeasurableNorms"]
+    m3["LocalMeanOne"]
+    m4["LocalMeanCore"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LoopEquations.ClassicalGroups](../../GaussianMoments/LoopEquations/ClassicalGroups.lean) · [LocalMean.EntireFunction](EntireFunction.lean) · [ExponentialSeries.BoundedMeasurableNorms](../../../../GaloisFields/LFunctions/ExponentialSeries/BoundedMeasurableNorms.lean) · [WeylIntegralMean.LocalMeanOne](../../../../GaloisFields/RepresentationTheory/WeylIntegralMean/LocalMeanOne.lean) · [AutomorphicFamilies.LocalMeanCore](../LocalMeanCore.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalMeanCore.lean | 2 | [LocalMean/EntireFunction](EntireFunction.lean) → [AutomorphicFamilies/LocalMeanCore](../LocalMeanCore.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

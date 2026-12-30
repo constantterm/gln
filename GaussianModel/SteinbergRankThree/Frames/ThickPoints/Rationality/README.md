@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/ThickPoin
 
 [Rationality/Main](Main.lean) → [ThickPoints/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `le_shortfall`
 
-~~~lean
-theorem Setting.thickPoints_of_imitations (R : v.Setting Φ) (h : R.HasApproximations) : R.ThickPointsRational := Symmetries.HasApproximations.thickPoints h
-~~~
+In this directory, [Rationality.ApproximateMaximisers](ApproximateMaximisers.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateMaximisers.lean](ApproximateMaximisers.lean#L57) at line 57
+- $( \sigma \thinspace \tau \thinspace Z )$
 
-~~~lean
-theorem shade_pack {Θ : Ω.Sub (ι ⊕ Unit)} (p : IsPacking Θ) (c : v.const Θ) (i : Indep A Θ) (t : τ ∈ Set.Ico 0 1) :
-~~~
+The conclusion is
+
+$$
+( \tau - \sigma ) \cdot \mathsf{exc} \thinspace ( v . \mathsf{shade} \thinspace E \thinspace \sigma \thinspace A ) \thinspace Z \le v . \mathsf{shortfall} \thinspace E \thinspace \tau \thinspace A \thinspace Z \land ( \sigma - \tau ) \cdot \mathsf{exc} \thinspace Z \thinspace ( v . \mathsf{shade} \thinspace E \thinspace \sigma \thinspace A ) \le v . \mathsf{shortfall} \thinspace E \thinspace \tau \thinspace A \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_shortfall
+    (σ τ Z) :
+    (τ - σ) * exc (v.shade E σ A) Z ≤ v.shortfall E τ A Z ∧ (σ - τ) * exc Z (v.shade E σ A) ≤ v.shortfall E τ A Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantMaps"]
+    m1["Rationality.<br/>ApproximateMaximisers"]
+    m2["Main"]
+    m3["ThickPoints.<br/>ApproximateMaximisers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[JetShadows.ConstantMaps](../../JetShadows/ConstantMaps.lean) · [Rationality.ApproximateMaximisers](ApproximateMaximisers.lean) · [Rationality.Main](Main.lean) · [ThickPoints.ApproximateMaximisers](../../../../SteinbergForms/Frames/ThickPoints/ApproximateMaximisers.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Rationality/Main](Main.lean) → [ThickPoints/Main](../Main.lean) |
 | SteinbergForms | 1 | [Rationality/ApproximateMaximisers](ApproximateMaximisers.lean) → [ThickPoints/ApproximateMaximisers](../../../../SteinbergForms/Frames/ThickPoints/ApproximateMaximisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

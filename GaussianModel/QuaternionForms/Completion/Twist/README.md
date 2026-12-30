@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Twist/Theorems](Theorems.lean) → [Completion/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L173) at line 173
+## Statement of `linear`
 
-~~~lean
-theorem Global.Chart.exists_seriesSpace {L : Type} [CField L] {Z : GaussianFoundations.Flow} {α : Translations L Z} {o : α.Place} {Γ : Ideals α} {κ Ω}
-~~~
+In this directory, [Twist.ChangeOfVariable](ChangeOfVariable.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesSpaceExistence.lean](SeriesSpaceExistence.lean#L50) at line 50
+- $( q : k )$
 
-~~~lean
-theorem nonempty_seriesSpace (T : Chart Γ κ Ω) (h : o.orbit ⊆ Ω) (n : A.Normal Γ) : Nonempty (SeriesSpace A.F) := by
-~~~
+The conclusion is
+
+$$
+\forall m , E . \Phi \thinspace ( m \cdot C \thinspace q ) = E . \Phi \thinspace m \cdot C \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem linear
+    (q : k) :
+    ∀ m, E.Φ (m * C q) = E.Φ m * C q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coranks"]
+    m1["ChangeOfVariable"]
+    m2["SeriesSpace"]
+    m3["TwistedAction"]
+    m4["SeriesSpaceExistence"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Twist.Coranks](Coranks.lean) · [Twist.ChangeOfVariable](ChangeOfVariable.lean) · [Twist.SeriesSpace](SeriesSpace.lean) · [Twist.TwistedAction](TwistedAction.lean) · [Twist.SeriesSpaceExistence](SeriesSpaceExistence.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Twist/Theorems](Theorems.lean) → [Completion/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

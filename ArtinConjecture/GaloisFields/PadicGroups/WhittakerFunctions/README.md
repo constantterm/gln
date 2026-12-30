@@ -16,17 +16,55 @@ One exit from this directory is [Asymptotics](Asymptotics.lean), imported by [Pa
 
 [WhittakerFunctions/Asymptotics](Asymptotics.lean) → [WhittakerGauge/Main02](../WhittakerGauge/Main02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Asymptotics.lean](Asymptotics.lean#L9) at line 9
+## Statement of `radius`
 
-~~~lean
-def RecDir {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {n : ℕ} (W : x.G n → ℂ) (i : Fin n) (c : ℕ) (Q : Polynomial ℂ) : Prop :=
-~~~
+In a related module on the import path, [DeepLevelTestFunctions.ColumnSupport](../DeepLevelTestFunctions/ColumnSupport.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeAveraging.lean](LatticeAveraging.lean#L9) at line 9
+- $\lbrace U : \mathsf{Set} \thinspace ( x . G \thinspace n ) \rbrace$
 
-~~~lean
-instance gMeas (x : LocalCorrespondence.LF) (n : ℕ) : MeasurableSpace (x.G n) := borel _
-~~~
+- $( \mathsf{hU} : \mathsf{IsOpen} \thinspace U )$
+
+- $( \mathsf{h1} : ( 1 : x . G \thinspace n ) \in U )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall k : x . G \thinspace n , \mathsf{Near} \thinspace k \thinspace \varepsilon \to k \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radius
+    {U : Set (x.G n)}
+    (hU : IsOpen U)
+    (h1 : (1 : x.G n) ∈ U) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ k : x.G n, Near k ε → k ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeAveraging"]
+    m1["ColumnSupport"]
+    m2["Hypotheses"]
+    m3["InertSteps"]
+    m4["UnipotentTranslation"]
+    m5["LowerBlockSupport"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[WhittakerFunctions.LatticeAveraging](LatticeAveraging.lean) · [DeepLevelTestFunctions.ColumnSupport](../DeepLevelTestFunctions/ColumnSupport.lean) · [LocalIdentity.Hypotheses](../LocalIdentity/Hypotheses.lean) · [LocalIdentity.InertSteps](../LocalIdentity/InertSteps.lean) · [LocalKernels.UnipotentTranslation](../../Statements/LocalKernels/UnipotentTranslation.lean) · [WhittakerInversion.LowerBlockSupport](../WhittakerInversion/LowerBlockSupport.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeepLevelTestFunctions | 1 | [WhittakerFunctions/LatticeAveraging](LatticeAveraging.lean) → [DeepLevelTestFunctions/ColumnSupport](../DeepLevelTestFunctions/ColumnSupport.lean) |
 | LocalIdentity | 1 | [WhittakerFunctions/LatticeAveraging](LatticeAveraging.lean) → [LocalIdentity/InertSteps](../LocalIdentity/InertSteps.lean) |
 | Statements | 1 | [WhittakerFunctions/LatticeAveraging](LatticeAveraging.lean) → [LocalKernels/UnipotentTranslation](../../Statements/LocalKernels/UnipotentTranslation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

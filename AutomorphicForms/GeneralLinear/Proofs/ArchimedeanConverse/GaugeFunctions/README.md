@@ -16,17 +16,47 @@ One exit from this directory is [Convolution](Convolution.lean), imported by [Ge
 
 [GaugeFunctions/Convolution](Convolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Convolution.lean](Convolution.lean#L10) at line 10
+## Statement of `bn_wl_mul`
 
-~~~lean
-theorem main : RealPlaceWhittakerKernels → FactorisableVectorConvolution → FactorisableVectorRealTranslate := by
-~~~
+In this directory, [GaugeFunctions.DualApproximation](DualApproximation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CutoffApproximation.lean](CutoffApproximation.lean#L16) at line 16
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem main : ArchimedeanConverse.BumpMeansNonzero → RealPlaceWhittakerKernels → FactorisableVectorConvolution → FactorisableVectorCutoff := by
-~~~
+The conclusion is
+
+$$
+\mathsf{bn} \thinspace ( \mathsf{wl} \thinspace n \cdot x ) = \mathsf{bn} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bn_wl_mul
+    (x : GL (Fin n) ℝ) :
+    bn (wl n * x) = bn x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransposeInverse"]
+    m1["DualApproximation"]
+    m2["TranslatesAndCutoffs"]
+    m3["GodementBound"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaugeFunctions.TransposeInverse](TransposeInverse.lean) · [GaugeFunctions.DualApproximation](DualApproximation.lean) · [ArchimedeanConverse.TranslatesAndCutoffs](../../../ArchimedeanConverse/TranslatesAndCutoffs.lean) · [ArchimedeanModels.GodementBound](../../../ArchimedeanModels/GodementBound.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [GaugeFunctions/Convolution](Convolution.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GlobalZetaIntegrals | 1 | [GaugeFunctions/TransposeInverse](TransposeInverse.lean) → [GlobalZetaIntegrals/DualLevel](../GlobalZetaIntegrals/DualLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

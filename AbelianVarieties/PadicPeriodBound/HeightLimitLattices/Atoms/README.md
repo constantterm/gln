@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Height
 
 [Atoms/Statement](Statement.lean) → [Parts/Rows](../Parts/Rows.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L22) at line 22
+## Statement of `pr_in`
 
-~~~lean
-theorem ResiduesAndBoxes.mv_one (ω : ResiduesAndBoxes R Kd N J M) : ResiduesAndBoxes.mv 1 ω = ω := Prod.ext (by simp [ResiduesAndBoxes.mv, Aff.app]) rfl
-~~~
+In this directory, [Atoms.PointedResidues](PointedResidues.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L146) at line 146
+- $( i : S . \mathsf{reg} . \mathbf{N1} )$
 
-~~~lean
-theorem atom_system_of_laws_at_primes (hT : MonomialMatrixTauStatement) (hG : GroundStatement) (hB : ValueAlongCurveStatement) : LatticeSettingStatement := by
-~~~
+Here $\mathbf{N1}$ denotes `PrimePointIndex`.
+
+The conclusion is
+
+$$
+S . P_{0} \thinspace i . 1 \lt \mathsf{pr} \thinspace i \land \mathsf{pr} \thinspace i \le 2 \cdot S . P_{0} \thinspace i . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_in
+    (i : S.reg.PrimePointIndex) :
+    S.P₀ i.1 < pr i ∧ pr i ≤ 2 * S.P₀ i.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PointedResidues"]
+    m2["NearUniformCarries"]
+    m3["Basic"]
+    m4["Atom"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Atoms.Statement](Statement.lean) · [Atoms.PointedResidues](PointedResidues.lean) · [Atoms.NearUniformCarries](NearUniformCarries.lean) · [Cones.Basic](../Cones/Basic.lean) · [Atoms.Atom](Atom.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LawsAtPrimes | 2 | [Atoms/Statement](Statement.lean) → [LawsAtPrimes/NearUniformTestFunctions](../LawsAtPrimes/NearUniformTestFunctions.lean) |
 | GradedLattices | 1 | [Atoms/Main](Main.lean) → [GradedLattices/LongChainFlat](../../GradedLattices/LongChainFlat.lean) |
 | Parts | 1 | [Atoms/Statement](Statement.lean) → [Parts/Rows](../Parts/Rows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

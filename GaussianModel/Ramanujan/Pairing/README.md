@@ -16,17 +16,47 @@ One exit from this directory is [Class](Class.lean), imported by [ArthurParamete
 
 [Pairing/Class](Class.lean) → [SquareIntegrable/VectorClasses](../../ArthurParameters/SquareIntegrable/VectorClasses.lean) → … 4 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Class.lean](Class.lean#L115) at line 115
+## Statement of `IsSES.nilp_iff`
 
-~~~lean
-theorem IsClass.ext [X.Projective] (h : C.IsClass l) (h' : C.IsClass l') {a : X.G} (ample : X.Ample a)
-~~~
+In this directory, [Pairing.Devissage](Devissage.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatModules/ClassOfFlatModule.lean](FlatModules/ClassOfFlatModule.lean#L112) at line 112
+- $( e : \mathsf{IsSES} \thinspace A \thinspace X \thinspace B )$
 
-~~~lean
-theorem ColouredBase₂.cls_of (t : 𝔸.ColouredBase₂ C 𝒞) (flat : 𝔸.acyclic R C.Z X.dim M) {l} (hl : C.IsClass l) {a : X.G} (ample : X.Ample a)
-~~~
+The conclusion is
+
+$$
+\mathsf{Nilp} \thinspace \tau \thinspace X \leftrightarrow \mathsf{Nilp} \thinspace \tau \thinspace A \land \mathsf{Nilp} \thinspace \tau \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSES.nilp_iff
+    (e : IsSES A X B) :
+    Nilp τ X ↔ Nilp τ A ∧ Nilp τ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Devissage"]
+    m2["TorsionModules"]
+    m3["Product"]
+    m4["EulerTorsionSections"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LengthCategory.Basic](../LengthCategory/Basic.lean) · [Pairing.Devissage](Devissage.lean) · [Pairing.TorsionModules](TorsionModules.lean) · [LengthCategory.Product](../LengthCategory/Product.lean) · [Pairing.EulerTorsionSections](EulerTorsionSections.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averaging | 3 | [Pairing/Class](Class.lean) → [Averaging/ClassOperations](../Averaging/ClassOperations.lean) |
 | Lifting | 3 | [TorsionFunctor/FibreCoordinates](TorsionFunctor/FibreCoordinates.lean) → [Lifting/Main](../Lifting/Main.lean) |
 | FormsAsCovers | 2 | [TorsionFunctor/Chart](TorsionFunctor/Chart.lean) → [Thick/Functor](../../FormsAsCovers/NearClass/Thick/Functor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

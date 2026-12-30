@@ -16,17 +16,48 @@ One exit from this directory is [EigenvalueSupport/AlgebraicTowerSlope](Eigenval
 
 [EigenvalueSupport/AlgebraicTowerSlope](EigenvalueSupport/AlgebraicTowerSlope.lean) → [Block/SupportsClosed](../../AllFields/EveryField/Analysis/Block/SupportsClosed.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EigenvalueSupport/AlgebraicTowerSlope.lean](EigenvalueSupport/AlgebraicTowerSlope.lean#L9) at line 9
+## Statement of `near_mul`
 
-~~~lean
-theorem isSlope_ind_alg' (𝒱' : Weight D.N) {R : ℕ → Type} [∀ n, CommRing (R n)] (hp : ∀ n, IsNilpotent (p : R n))
-~~~
+In this subtree, [CoefficientValues.AdicContinuity](CoefficientValues/AdicContinuity.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueSupport/AlgebraicTowerTest.lean](EigenvalueSupport/AlgebraicTowerTest.lean#L9) at line 9
+- $\lbrace x \thinspace u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \rbrace$
 
-~~~lean
-theorem isTest_ind_alg' (𝒱' : Weight D.N) {R : ℕ → Type} [∀ n, CommRing (R n)] (hp : ∀ n, IsNilpotent (p : R n))
-~~~
+- $( \mathsf{hu} : u \in \mathsf{lev} \thinspace K \thinspace N \thinspace h )$
+
+The conclusion is
+
+$$
+x \cdot u \in \mathsf{nearCen} \thinspace N \thinspace F \thinspace h \leftrightarrow x \in \mathsf{nearCen} \thinspace N \thinspace F \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_mul
+    {x u : GL (Fin N) K}
+    (hu : u ∈ lev K N h) :
+    x * u ∈ nearCen N F h ↔ x ∈ nearCen N F h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Overconvergence"]
+    m1["AdicContinuity"]
+    m2["Rules"]
+    m3["UnitMeasures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CriticalModule.Overconvergence](../../AllFields/EveryField/Analysis/CriticalModule/Overconvergence.lean) · [CoefficientValues.AdicContinuity](CoefficientValues/AdicContinuity.lean) · [Measure.Rules](../../AllFields/EveryField/Analysis/Measure/Rules.lean) · [CoefficientValues.UnitMeasures](CoefficientValues/UnitMeasures.lean)
 
 ## Subdirectories
 
@@ -63,5 +94,3 @@ theorem isTest_ind_alg' (𝒱' : Weight D.N) {R : ℕ → Type} [∀ n, CommRing
 | --- | ---: | --- |
 | AllFields | 43 | [EigenvalueSupport/AlgebraicTowerSlope](EigenvalueSupport/AlgebraicTowerSlope.lean) → [Block/SupportsClosed](../../AllFields/EveryField/Analysis/Block/SupportsClosed.lean) |
 | EveryField | 1 | [ContinuationTwist/Twist](ContinuationTwist/Twist.lean) → [Continuation/Twist](../EveryField/TwistedOrder/Continuation/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,68 @@ One exit from this directory is [EvaluationHomomorphism](EvaluationHomomorphism.
 
 [SectionResidues/EvaluationHomomorphism](EvaluationHomomorphism.lean) → [ConstantExtension/OpenStabilizer](../../Curves/ConstantExtension/OpenStabilizer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EvaluationHomomorphism.lean](EvaluationHomomorphism.lean#L29) at line 29
+## Statement of `CRdSixC2SecResVal_comap_ne_top`
 
-~~~lean
-theorem CRdSixC2SecResValOmXi_main (A K E : Type) [Field A] [Field K] [Algebra A K] [Field E]
-~~~
+In this directory, [SectionResidues.ProperTrace](ProperTrace.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerNormalisation.lean](KummerNormalisation.lean#L11) at line 11
+- $\lbrace F \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem CRdSixC2SecResValV3_main (hRU : Api_RedUnit5G.{0}) : CRdSixC2SecResValV3Stmt := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace F \thinspace M ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace M ]$
+
+- $( K : \mathbf{N1} \thinspace F \thinspace M )$
+
+- $( W : \mathbf{N2} \thinspace M )$
+
+- $( \mathsf{hW} : W \ne \top )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{comap} \thinspace K . \mathsf{val} . \mathsf{toRingHom} \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem CRdSixC2SecResVal_comap_ne_top
+    {F M : Type}
+    [Field F]
+    [Field M]
+    [Algebra F M]
+    [Algebra.IsAlgebraic F M]
+    (K : IntermediateField F M)
+    (W : ValuationSubring M)
+    (hW : W ≠ ⊤) :
+    W.comap K.val.toRingHom ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProperTrace"]
+    m1["FixedPlaceBelow"]
+    m2["KummerRootMoved"]
+    m3["OnePlace"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[SectionResidues.ProperTrace](ProperTrace.lean) · [CuspPlaces.FixedPlaceBelow](../../Curves/CuspPlaces/FixedPlaceBelow.lean) · [InertiaMatching.KummerRootMoved](../InertiaMatching/KummerRootMoved.lean) · [UniformiserRoot.OnePlace](../UniformiserRoot/OnePlace.lean)
 
 ## Files here
 
@@ -65,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 1 | [SectionResidues/PeriodicElementValuation](PeriodicElementValuation.lean) → [RestrictionToInertia/ValuationInvariance](../../GaloisCohomology/RestrictionToInertia/ValuationInvariance.lean) |
 | InertiaMatching | 1 | [SectionResidues/ProperTrace](ProperTrace.lean) → [InertiaMatching/KummerRootMoved](../InertiaMatching/KummerRootMoved.lean) |
 | UniformiserRoot | 1 | [SectionResidues/ProperTrace](ProperTrace.lean) → [UniformiserRoot/OnePlace](../UniformiserRoot/OnePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

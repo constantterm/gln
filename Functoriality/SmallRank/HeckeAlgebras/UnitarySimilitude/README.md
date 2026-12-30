@@ -16,17 +16,50 @@ One exit from this directory is [SubspaceProjections](SubspaceProjections.lean),
 
 [UnitarySimilitude/SubspaceProjections](SubspaceProjections.lean) → [OrdinaryFixedPoints/TwistedInvolution](../../TraceFormula/OrdinaryFixedPoints/TwistedInvolution.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubspaceProjections.lean](SubspaceProjections.lean#L1833) at line 1833
+## Statement of `Sp.split`
 
-~~~lean
-theorem stC : StC := fun E _ _ w N => ⟨_, CC.isD E w N⟩
-~~~
+In this directory, [UnitarySimilitude.HeckeOperators](HeckeOperators.lean#L393) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeOperators.lean](HeckeOperators.lean#L1005) at line 1005
+- $( S : \mathsf{Sp} \thinspace p \thinspace a \thinspace K \thinspace K_{0} )$
 
-~~~lean
-theorem isOpen_splitProductSubgroup [TopologicalSpace Γ] [TopologicalSpace H] [IsTopologicalGroup Γ] (hp : Continuous p)
-~~~
+- $( \delta : \Gamma )$
+
+The conclusion is
+
+$$
+\exists l , p \thinspace l = 1 \land \delta = a \thinspace ( p \thinspace \delta ) \cdot l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sp.split
+    (S : Sp p a K K₀)
+    (δ : Γ) :
+    ∃ l, p l = 1 ∧ δ = a (p δ) * l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShimuraVariety"]
+    m1["HeckeOperators"]
+    m2["SubspaceProjections"]
+    m3["CentralOperators"]
+    m4["FixedVectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitaryShimura.ShimuraVariety](../../Statements/UnitaryShimura/ShimuraVariety.lean) · [UnitarySimilitude.HeckeOperators](HeckeOperators.lean) · [UnitarySimilitude.SubspaceProjections](SubspaceProjections.lean) · [UnitarySimilitude.CentralOperators](CentralOperators.lean) · [UnitarySimilitude.FixedVectors](FixedVectors.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 9 | [UnitarySimilitude/HeckeIsomorphisms](HeckeIsomorphisms.lean) → [ParahoricTrace/ParahoricCells](../../PadicGroups/ParahoricTrace/ParahoricCells.lean) |
 | ArtinConjecture | 8 | [UnitarySimilitude/HeckeOperators](HeckeOperators.lean) → [HeckeWords/CommutingOperators](../../../../ArtinConjecture/GaloisFields/HeckeAlgebras/HeckeWords/CommutingOperators.lean) |
 | ModuliSpaces | 6 | [UnitarySimilitude/CentralOperators](CentralOperators.lean) → [TwistedShimuraVariety/ConstantTerm](../../ModuliSpaces/TwistedShimuraVariety/ConstantTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

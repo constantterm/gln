@@ -16,17 +16,44 @@ One exit from this directory is [BinomialEstimate](BinomialEstimate.lean), impor
 
 [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [CrossedHomomorphisms/SurfaceSubgroupLift](../CrossedHomomorphisms/SurfaceSubgroupLift.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BinomialEstimate.lean](BinomialEstimate.lean#L90) at line 90
+## Statement of `prime_zpow_neg_two_lt_inv_lt_one`
 
-~~~lean
-theorem E1_thm : E1_Cut p := by
-~~~
+In this directory, [PadicAlgebra.BinomialEstimate](BinomialEstimate.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [CyclotomicIrreducibility.lean](CyclotomicIrreducibility.lean#L232) at line 232
+The conclusion is
 
-~~~lean
-theorem T3a_thm : TracePowCoprimeEqTrace p := fun M _ _ _ T n b hT hb => T3a_aux p n M T b hT hb
-~~~
+$$
+( p : \mathbb{R} )^{( - 2 : \mathbb{Z} )} \lt ( p : \mathbb{R} )^{-1} \land ( p : \mathbb{R} )^{-1} \lt 1 \land 0 \lt ( p : \mathbb{R} )^{( - 2 : \mathbb{Z} )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_zpow_neg_two_lt_inv_lt_one :
+    (p : ℝ) ^ (-2 : ℤ) < (p : ℝ)⁻¹ ∧ (p : ℝ)⁻¹ < 1 ∧ 0 < (p : ℝ) ^ (-2 : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["BinomialEstimate"]
+    m2["SurfaceSubgroupLift"]
+    m3["Assembly"]
+    m4["SecondOrderEstimate"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.IntermediateStatements](../Statements/IntermediateStatements.lean) · [PadicAlgebra.BinomialEstimate](BinomialEstimate.lean) · [CrossedHomomorphisms.SurfaceSubgroupLift](../CrossedHomomorphisms/SurfaceSubgroupLift.lean) · [TraceDistribution.Assembly](../Assembly.lean) · [CrossedHomomorphisms.SecondOrderEstimate](../CrossedHomomorphisms/SecondOrderEstimate.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProcyclicMoments | 3 | [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [OrbitSums/Assembly](../../ProcyclicMoments/OrbitSums/Assembly.lean) |
 | Assembly.lean | 2 | [PadicAlgebra/BinomialEstimate](BinomialEstimate.lean) → [TraceDistribution/Assembly](../Assembly.lean) |
 | ClosedSurfaceWeights | 1 | [PadicAlgebra/CyclotomicIrreducibility](CyclotomicIrreducibility.lean) → [UniformWeights/TracePowers](../../ClosedSurfaceWeights/UniformWeights/TracePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

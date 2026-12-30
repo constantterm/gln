@@ -16,17 +16,58 @@ One exit from this directory is [FunctionFieldMapFinite](FunctionFieldMapFinite.
 
 [EmbeddingCount/FunctionFieldMapFinite](FunctionFieldMapFinite.lean) → [RiemannHurwitz/InseparableCase](../RiemannHurwitz/InseparableCase.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionFieldMapFinite.lean](FunctionFieldMapFinite.lean#L12) at line 12
+## Statement of `vle_iff`
 
-~~~lean
-theorem fin_of {k F E : Type} [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E] [Algebra F E]
-~~~
+In this directory, [EmbeddingCount.RamificationInvariance](RamificationInvariance.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pullbackOrbitCount_holds : PullbackOrbitCount :=
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( V : \mathbf{N1} \thinspace L )$
+
+- $( x \thinspace y : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \le V . \mathsf{valuation} \thinspace y \leftrightarrow ( y = 0 \to x = 0 ) \land ( y \ne 0 \to x / y \in V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vle_iff
+    {L : Type}
+    [Field L]
+    (V : ValuationSubring L)
+    (x y : L) :
+    V.valuation x ≤ V.valuation y ↔ (y = 0 → x = 0) ∧ (y ≠ 0 → x / y ∈ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalEquality"]
+    m1["RamificationInvariance"]
+    m2["Lemmas"]
+    m3["NormalClosure"]
+    m4["FunctionFieldMapFinite"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PolarDivisors.FundamentalEquality](../PolarDivisors/FundamentalEquality.lean) · [EmbeddingCount.RamificationInvariance](RamificationInvariance.lean) · [EmbeddingCount.Lemmas](Lemmas.lean) · [EmbeddingCount.NormalClosure](NormalClosure.lean) · [EmbeddingCount.FunctionFieldMapFinite](FunctionFieldMapFinite.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 2 | [EmbeddingCount/Main](Main.lean) → [Correspondences/Main02](../Correspondences/Main02.lean) |
 | FibreOfPlace | 2 | [EmbeddingCount/FunctionFieldMapFinite](FunctionFieldMapFinite.lean) → [FibreOfPlace/Main](../FibreOfPlace/Main.lean) |
 | RiemannHurwitz | 1 | [EmbeddingCount/FunctionFieldMapFinite](FunctionFieldMapFinite.lean) → [RiemannHurwitz/InseparableCase](../RiemannHurwitz/InseparableCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [JExpansionFrobeniusIdentity](JExpansionFrobeniu
 
 [ModularCurve/JExpansionFrobeniusIdentity](JExpansionFrobeniusIdentity.lean) → [ModularCurve/FrobeniusGeometricSpecialFibre](../../../Definitions/ModularCurve/FrobeniusGeometricSpecialFibre.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JExpansionFrobeniusIdentity.lean](JExpansionFrobeniusIdentity.lean#L298) at line 298
+## Statement of `order_jExpansionOverField`
 
-~~~lean
-theorem ModularCurve.frobenius_identity_geom_unconditional (K : Type*) [CommRing K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ] :
-~~~
+In this directory, [ModularCurve.JExpansionFrobeniusIdentity](JExpansionFrobeniusIdentity.lean#L259) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JExpansionLeadingCoefficient.lean](JExpansionLeadingCoefficient.lean#L99) at line 99
+- $[ \mathsf{Nontrivial} \thinspace K ]$
 
-~~~lean
-theorem ModularCurve.coeff_jExpansionOverField_neg_one (K : Type*) [CommRing K] :
-~~~
+Here $\mathbf{N1}$ denotes `jExpansionOverField`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace K ) . \mathsf{order} = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem order_jExpansionOverField
+    [Nontrivial K] :
+    (jExpansionOverField K).order = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["JExpansion<br/>FrobeniusIdentity"]
+    m2["ModularFunctionField"]
+    m3["ModularCurveX0"]
+    m4["FrobeniusGeometric<br/>SpecialFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ModularCurve.JExpansionFrobeniusIdentity](JExpansionFrobeniusIdentity.lean) · [ModularCurve.ModularFunctionField](../../../Definitions/ModularCurve/ModularFunctionField.lean) · [ModularCurve.ModularCurveX0](../../../Definitions/ModularCurve/ModularCurveX0.lean) · [ModularCurve.FrobeniusGeometricSpecialFibre](../../../Definitions/ModularCurve/FrobeniusGeometricSpecialFibre.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definitions | 4 | [ModularCurve/JExpansionFrobeniusIdentity](JExpansionFrobeniusIdentity.lean) → [ModularCurve/FrobeniusGeometricSpecialFibre](../../../Definitions/ModularCurve/FrobeniusGeometricSpecialFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

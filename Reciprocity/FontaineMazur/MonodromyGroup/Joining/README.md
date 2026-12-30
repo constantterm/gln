@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MonodromyGroup/F
 
 [Joining/Main](Main.lean) → [Frame/Limit](../Frame/Limit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `val_res`
 
-~~~lean
-theorem exists_near_given (base : G.HasBaseCurve P) (hA : Algebraic P atTop 𝓠 A)
-~~~
+In this directory, [Joining.Transfer](Transfer.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L200) at line 200
+- $( S : G . \mathsf{Sub} )$
 
-~~~lean
-theorem Stands.word (base : G.HasBaseCurve P) (hy : IsSample P σ t y) (hσ : 0 < σ) (le : σ ≤ τ) {α : Type*} (Φ : Word α)
-~~~
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( \mathsf{res} \thinspace P \thinspace d \thinspace i \thinspace S ) = \mathsf{val} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_res
+    (S : G.Sub) :
+    val (res P d i S) = val S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanOverPrimes"]
+    m1["Transfer"]
+    m2["Reduction"]
+    m3["Barycentre.Main"]
+    m4["Joining.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Joining.MeanOverPrimes](MeanOverPrimes.lean) · [Joining.Transfer](Transfer.lean) · [Product.Reduction](../../Ground/Product/Reduction.lean) · [Barycentre.Main](../Barycentre/Main.lean) · [Joining.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Frame | 1 | [Joining/Main](Main.lean) → [Frame/Limit](../Frame/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

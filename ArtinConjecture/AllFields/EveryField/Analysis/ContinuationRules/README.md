@@ -16,17 +16,47 @@ One exit from this directory is [ReferenceFunction](ReferenceFunction.lean), imp
 
 [ContinuationRules/ReferenceFunction](ReferenceFunction.lean) → [ParallelLocusPoints/EdgeIndependence](../../Companions/ParallelLocusPoints/EdgeIndependence.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReferenceFunction.lean](ReferenceFunction.lean#L48) at line 48
+## Statement of `distrib`
 
-~~~lean
-theorem continues_mul [Algebra (Witt p) R] [EF.Op.Agree p R] {k : Type} [Field k] [NumberField k] (Q : ArtinSoluble.L.Op.Quad p k 𝔈) (root : ∃ ζ : K, IsPrimitiveRoot ζ p)
-~~~
+In this directory, [ContinuationRules.Laurent](Laurent.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+- $( z )$
 
-~~~lean
-theorem continues_push (hφ : EF.Op.IsCont (maximalIdeal R) φ) (π : 𝒯.G →ₜ* 𝒯'.G) (e : ∀ z, π (𝒯.S.π z) = 𝒯'.S.π z) (d : ∀ g, 𝒯'.d (π g) = 𝒯.d g) :
-~~~
+The conclusion is
+
+$$
+x \cdot ( y + z ) = x \cdot y + x \cdot z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem distrib
+    (z) :
+    x * (y + z) = x * y + x * z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Laurent"]
+    m2["Rules"]
+    m3["ContinuationOrder"]
+    m4["OperatorDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Continuation.Statement](../Continuation/Statement.lean) · [ContinuationRules.Laurent](Laurent.lean) · [Continuation.Rules](../Continuation/Rules.lean) · [Companions.ContinuationOrder](../../Companions/ContinuationOrder.lean) · [Continuation.OperatorDefs](../Continuation/OperatorDefs.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 5 | [ContinuationRules/Main](Main.lean) → [ParallelLocusPoints/EdgeIndependence](../../Companions/ParallelLocusPoints/EdgeIndependence.lean) |
 | Operators | 3 | [ContinuationRules/ReferenceFunction](ReferenceFunction.lean) → [ExplicitUnit/BoundaryVariable](../../Operators/RankOneMainConjecture/ExplicitUnit/BoundaryVariable.lean) |
 | Continuation | 2 | [ContinuationRules/Laurent](Laurent.lean) → [Continuation/Rules](../Continuation/Rules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [LinearMethod
 
 [Parts/Part01](Part01.lean) → [Assembly/Families](../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L4) at line 4
+## Statement of `even_exp`
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentOldform.n_join_holds : ArtinGalois.Fam.CyclicDescentOldform.N_join := by
-~~~
+In this directory, [Parts.Part03](Part03.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01Key.lean](Part01Key.lean#L3) at line 3
+- $\lbrace b \thinspace i \thinspace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Kd.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.Kd.J := by
-~~~
+- $( \mathsf{hN} : N = 2 \cdot b + 1 )$
+
+- $( \mathsf{hi} : i \le N )$
+
+The conclusion is
+
+$$
+\exists k , i \cdot ( N - i ) = 2 \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem even_exp
+    {b i N : ℕ}
+    (hN : N = 2 * b + 1)
+    (hi : i ≤ N) :
+    ∃ k, i * (N - i) = 2 * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeAndInfinity"]
+    m1["Part03"]
+    m2["SatakeParameters"]
+    m3["FixedTraces"]
+    m4["Part06"]
+    m5["FamilyAtLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rationality.SatakeAndInfinity](../AutomorphicForms/Rationality/SatakeAndInfinity.lean) · [Parts.Part03](Part03.lean) · [CyclicDescent.SatakeParameters](../AutomorphicForms/CyclicDescent/SatakeParameters.lean) · [Rationality.FixedTraces](../AutomorphicForms/Rationality/FixedTraces.lean) · [Parts.Part06](Part06.lean) · [SeparatingHeckeElement.FamilyAtLevel](../Families/SeparatingHeckeElement/FamilyAtLevel.lean)
 
 ## Files here
 
@@ -86,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [Parts/Part01Key08](Part01Key08.lean) → [EigenfunctionModule/ConvolutionStability](../AutomorphicForms/EigenfunctionModule/ConvolutionStability.lean) |
 | SolubleLayers | 6 | [Parts/AuxiliaryFamily](AuxiliaryFamily.lean) → [AutomorphicFamilies/CuspidalAlongTower](../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CuspidalAlongTower.lean) |
 | HarmonicAnalysis | 3 | [Parts/Part01Key05](Part01Key05.lean) → [SpectralFibres/SmoothingAdjointKey](../HarmonicAnalysis/SpectralFibres/SmoothingAdjointKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

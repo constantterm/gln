@@ -16,17 +16,42 @@ One exit from this directory is [Statement](Statement.lean), imported by [Siegel
 
 [ThetaCone/Statement](Statement.lean) → [ThetaHeightComparison/SymmetricThetaConstants](../../../../../ZilberPink/Siegel/ThetaHeightComparison/SymmetricThetaConstants.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `halfShift_zero`
 
-~~~lean
-def ThetaFunctionTransformation : Prop :=
-~~~
+In this directory, [ThetaCone.HalfPeriodsNoCommonZero](HalfPeriodsNoCommonZero.lean#L86) gives the following lemma. Section variables and instances remain in scope.
 
-From [Closedness.lean](Closedness.lean#L225) at line 225
+The conclusion is
 
-~~~lean
-public theorem thetaConeClosedOffOf_holds : ThetaConeClosedOffOf := by
-~~~
+$$
+\mathsf{halfShift} \thinspace ( 0 : \mathsf{Fin} \thinspace g \to \mathsf{Fin} \thinspace 2 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma halfShift_zero :
+    halfShift (0 : Fin g → Fin 2) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HalfPeriodsNoCommonZero"]
+    m2["Analytic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaCone.Statement](Statement.lean) · [ThetaCone.HalfPeriodsNoCommonZero](HalfPeriodsNoCommonZero.lean) · [ArchimedeanNorm.Analytic](../../FaltingsThetaComparison/ArchimedeanNorm/Analytic.lean) · [Statements.Main](../Statements/Main.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveFaltingsHeight | 3 | [ThetaCone/Statement](Statement.lean) → [Levels/Conjugate](../../EffectiveFaltingsHeight/Levels/Conjugate.lean) |
 | AbelianVarieties | 2 | [ThetaCone/Statement](Statement.lean) → [ThetaSpan/ConeClosed](../../../../../AbelianVarieties/ThetaSpan/ConeClosed.lean) |
 | Bicone | 1 | [ThetaCone/Statement](Statement.lean) → [Bicone/Statement](../Bicone/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

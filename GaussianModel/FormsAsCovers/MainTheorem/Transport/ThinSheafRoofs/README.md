@@ -16,17 +16,49 @@ One exit from this directory is [GenericAtlas](GenericAtlas.lean), imported by [
 
 [ThinSheafRoofs/GenericAtlas](GenericAtlas.lean) → [Transport/Square](../Square.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericAtlas.lean](GenericAtlas.lean#L27) at line 27
+## Statement of `even_or_odd`
 
-~~~lean
-theorem eventually_isSpare [Graph.Meets d P] (W : Counted P) : ∀ᶠ A in W.models, IsSpare A.model :=
-~~~
+In this directory, [ThinSheafRoofs.OddSites](OddSites.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowPolytopes.lean](NarrowPolytopes.lean#L113) at line 113
+- $( s : \mathsf{Site} )$
 
-~~~lean
-theorem narrow (a b u : ℝ) (e : a • h + b • p.h₀ + u • f = g) (l : 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ u ∧ a + 2 * b ≤ w' ∧ b + u ≤ w' * q) :
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{Set} . \mathsf{range} \thinspace \mathsf{even} \lor s \in \mathsf{Set} . \mathsf{range} \thinspace \mathsf{odd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem even_or_odd
+    (s : Site) :
+    s ∈ Set.range even ∨ s ∈ Set.range odd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatchedPairSubmodules"]
+    m1["OddSites"]
+    m2["SumToRows"]
+    m3["Multiples"]
+    m4["CompanionConstants"]
+    m5["ThickModuleMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThinSheafRoofs.MatchedPairSubmodules](MatchedPairSubmodules.lean) · [ThinSheafRoofs.OddSites](OddSites.lean) · [ThinSheafRoofs.SumToRows](SumToRows.lean) · [Model.Multiples](../../Model/Multiples.lean) · [ThinSheafRoofs.CompanionConstants](CompanionConstants.lean) · [ConstantExtension.ThickModuleMatrices](../../NearSheaf/Lift/ConstantExtension/ThickModuleMatrices.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 2 | [ThinSheafRoofs/OddSites](OddSites.lean) → [ConstantExtension/ThickModuleMatrices](../../NearSheaf/Lift/ConstantExtension/ThickModuleMatrices.lean) |
 | Boundary | 1 | [ThinSheafRoofs/Main](Main.lean) → [Layers/Thickening](../../Boundary/Layers/Thickening.lean) |
 | FarBound | 1 | [ThinSheafRoofs/MatchedPairSubmodules](MatchedPairSubmodules.lean) → [SheafSequences/SheafMultiples](../../FarBound/LongSheaves/SheafSequences/SheafMultiples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

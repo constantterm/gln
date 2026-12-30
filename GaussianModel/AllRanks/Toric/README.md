@@ -16,17 +16,45 @@ One exit from this directory is [ConvexPolytopes](ConvexPolytopes.lean), importe
 
 [Toric/ConvexPolytopes](ConvexPolytopes.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConvexPolytopes.lean](ConvexPolytopes.lean#L177) at line 177
+## Statement of `_root_.Grand.IsToric.exists_le`
 
-~~~lean
-theorem exists_cover [Finite ι] {D : ι → Val E → ℝ} (a : ∀ i, IsToric (D i)) (h : ∀ G, ∃ i, D i G ≤ 0) :
-~~~
+In this directory, [Toric.IntersectionNumbers](IntersectionNumbers.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialModules.lean](MonomialModules.lean#L153) at line 153
+- $( a : \mathsf{IsToric} \thinspace D )$
 
-~~~lean
-theorem exists_bound (p : IsPolytope P) : ∃ C, ∀ t : ℚ, 0 < t → rk (M.Γ ((t : ℝ) • P)) ≤ C * t ^ d := by
-~~~
+The conclusion is
+
+$$
+\exists H , \mathsf{IsPolytope} \thinspace H \land 0 \le H \land D \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.Grand.IsToric.exists_le
+    (a : IsToric D) :
+    ∃ H, IsPolytope H ∧ 0 ≤ H ∧ D ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveMixedNumbers"]
+    m1["IntersectionNumbers"]
+    m2["Exactness"]
+    m3["MonomialModules"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Toric.PositiveMixedNumbers](PositiveMixedNumbers.lean) · [Toric.IntersectionNumbers](IntersectionNumbers.lean) · [Toric.Exactness](Exactness.lean) · [Toric.MonomialModules](MonomialModules.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModeratePlaces | 4 | [Toric/Chow](Chow.lean) → [ModeratePlaces/Majorant](../ModeratePlaces/Majorant.lean) |
 | Variety | 3 | [Toric/Exactness](Exactness.lean) → [Variety/Product](../Variety/Product.lean) |
 | Complexes | 2 | [Toric/Chow](Chow.lean) → [Complexes/ProjectiveModels](../Complexes/ProjectiveModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [UniqueLiftOfHomomorphism](UniqueLiftOfHomomorph
 
 [FormalFunctions/UniqueLiftOfHomomorphism](UniqueLiftOfHomomorphism.lean) → [AdicThickening/MorphismAlgebraization](../../FormalGeometry/AdicThickening/MorphismAlgebraization.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UniqueLiftOfHomomorphism.lean](UniqueLiftOfHomomorphism.lean#L2185) at line 2185
+## Statement of `mem_Z0`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.existsUnique_affHom_comp_eq_of_isAdicComplete_of_isProper
-~~~
+In this directory, [FormalFunctions.ArtinReesGlobalSections](ArtinReesGlobalSections.lean#L616) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrothendieckExistenceProjective.lean](GrothendieckExistenceProjective.lean#L2391) at line 2391
+- $( z : ( F^{\prime} \thinspace I \thinspace q ) . \mathsf{cochain} \thinspace ( K^{\prime} \thinspace I \thinspace q \thinspace K ) \thinspace 0 )$
 
-~~~lean
-theorem solution
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Z0} \thinspace I \thinspace q \thinspace K \leftrightarrow ( F^{\prime} \thinspace I \thinspace q ) . d \thinspace ( K^{\prime} \thinspace I \thinspace q \thinspace K ) \thinspace 0 \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Z0
+    (z : (F' I q).cochain (K' I q K) 0) :
+    z ∈ Z0 I q K ↔ (F' I q).d (K' I q K) 0 z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ArtinReesGlobalSections"]
+    m2["CoverComap"]
+    m3["OrderedAffineCover"]
+    m4["UniqueLiftOfHomomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FormalFunctions.ArtinReesGlobalSections](ArtinReesGlobalSections.lean) · [CechCohomology.CoverComap](../../../Definitions/CechCohomology/CoverComap.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [FormalFunctions.UniqueLiftOfHomomorphism](UniqueLiftOfHomomorphism.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormalGeometry | 2 | [FormalFunctions/GrothendieckExistenceProjective](GrothendieckExistenceProjective.lean) → [AdicThickening/MorphismAlgebraization](../../FormalGeometry/AdicThickening/MorphismAlgebraization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

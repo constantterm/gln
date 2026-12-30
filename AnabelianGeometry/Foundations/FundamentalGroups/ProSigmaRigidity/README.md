@@ -16,17 +16,71 @@ One exit from this directory is [UnramifiedStabilisers](UnramifiedStabilisers.le
 
 [ProSigmaRigidity/UnramifiedStabilisers](UnramifiedStabilisers.lean) → [Specialization/InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedStabilisers.lean](UnramifiedStabilisers.lean#L80) at line 80
+## Statement of `fixedLayer_le_sgT`
 
-~~~lean
-theorem placeStabilizerFixesSigmaTower_holds : PlaceStabilizerFixesSigmaTower := by
-~~~
+In this directory, [ProSigmaRigidity.FixedFieldLemmas](FixedFieldLemmas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GoingDown.lean](GoingDown.lean#L88) at line 88
+- $\lbrace k \thinspace L \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem valuationSubringPullback_stab {K A : Type} [Field K] [Field A] [Algebra K A] (τ si : A ≃ₐ[K] A)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace A ]$
+
+- $\lbrace \mathsf{Si} : \mathsf{Set} \thinspace \mathbb{N} \rbrace$
+
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
+
+- $( N : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace k \thinspace L \thinspace A \thinspace \mathsf{Si} \thinspace S ) )$
+
+Here $\mathbf{N1}$ denotes `sigmaGaloisGroup`, $\mathbf{N2}$ denotes `sigmaFixedLayer`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace k \thinspace L \thinspace A \thinspace \mathsf{Si} \thinspace S \thinspace N \le \mathsf{sgT} \thinspace k \thinspace L \thinspace A \thinspace \mathsf{Si} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedLayer_le_sgT
+    {k L A : Type}
+    [Field k]
+    [Field L]
+    [Algebra k L]
+    [Field A]
+    [Algebra L A]
+    {Si : Set ℕ}
+    {S : Set (HPlace k L)}
+    (N : Subgroup (sigmaGaloisGroup k L A Si S)) :
+    sigmaFixedLayer k L A Si S N ≤ sgT k L A Si S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisLemmas"]
+    m1["FixedFieldLemmas"]
+    m2["GoingDown"]
+    m3["InertiaFixesTower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ProSigmaRigidity.GaloisLemmas](GaloisLemmas.lean) · [ProSigmaRigidity.FixedFieldLemmas](FixedFieldLemmas.lean) · [ProSigmaRigidity.GoingDown](GoingDown.lean) · [Specialization.InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean)
 
 ## Files here
 
@@ -60,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 2 | [ProSigmaRigidity/GoingDown](GoingDown.lean) → [Specialization/InertiaFixesTower](../../Valuations/Specialization/InertiaFixesTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

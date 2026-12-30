@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WeylIntegralMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `zD_symplecticCharacter_eq`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.eMeanOne_holds : ArtinGalois.BaseChangeLemmaOfInputs.EMeanOne :=
-~~~
+In this directory, [WeylIntegralMean.SymplecticTorusIntegral](SymplecticTorusIntegral.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalMeanOne.lean](LocalMeanOne.lean#L98) at line 98
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem locOne_holds : LocOne := by
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{zD} \thinspace n ) . 1 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zD_symplecticCharacter_eq
+    {n : ℕ} :
+    ((zD n).1 : Fin n → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryTorusIntegral"]
+    m1["SymplecticTorusIntegral"]
+    m2["TracePolynomialLimits"]
+    m3["TorusContinuity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylIntegralMean.UnitaryTorusIntegral](UnitaryTorusIntegral.lean) · [WeylIntegralMean.SymplecticTorusIntegral](SymplecticTorusIntegral.lean) · [WeylIntegralMean.TracePolynomialLimits](TracePolynomialLimits.lean) · [WeylIntegralMean.TorusContinuity](TorusContinuity.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 5 | [WeylIntegralMean/LocalMeanOne](LocalMeanOne.lean) → [LocalMean/EntireFunction](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalMean/EntireFunction.lean) |
 | LocalPolynomials | 2 | [WeylIntegralMean/LocalMeanOne](LocalMeanOne.lean) → [LocalPolynomials/TracePolynomialApproximation](../LocalPolynomials/TracePolynomialApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

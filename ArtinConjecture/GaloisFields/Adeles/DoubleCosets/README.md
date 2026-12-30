@@ -16,11 +16,46 @@ One exit from this directory is [FiniteFibres](FiniteFibres.lean), imported by [
 
 [DoubleCosets/FiniteFibres](FiniteFibres.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFibres.lean](FiniteFibres.lean#L28) at line 28
+## Statement of `ArtinGalois.HeckeEigenStandardLevel.doubleCosetFinite_holds`
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.doubleCosetFinite_holds : ArtinGalois.HeckeEigenStandardLevel.DoubleCosetFinite := by
-~~~
+In this directory, [DoubleCosets.FiniteFibres](FiniteFibres.lean#L28) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `HeckeEigenStandardLevel`, $\mathbf{N2}$ denotes `DoubleCosetFinite`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.HeckeEigenStandardLevel.doubleCosetFinite_holds :
+    ArtinGalois.HeckeEigenStandardLevel.DoubleCosetFinite
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["FiniteFibres"]
+    m2["CocycleOperator.<br/>Eigenvalue"]
+    m3["LocallySymmetric<br/>Spaces.Eigenvalue"]
+    m4["LocalOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DoubleCosets.FiniteFibres](FiniteFibres.lean) · [CocycleOperator.Eigenvalue](../../Statements/CocycleOperator/Eigenvalue.lean) · [LocallySymmetricSpaces.Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) · [EulerProductDoubleCosets.LocalOrbits](../../LFunctions/EulerProductDoubleCosets/LocalOrbits.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [DoubleCosets/FiniteFibres](FiniteFibres.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) |
 | LFunctions | 1 | [DoubleCosets/FiniteFibres](FiniteFibres.lean) → [EulerProductDoubleCosets/LocalOrbits](../../LFunctions/EulerProductDoubleCosets/LocalOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

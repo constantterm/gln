@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Patch
 
 [Charts/Main](Main.lean) → [PatchedComplexes/Charts](../Charts.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L196) at line 196
+## Statement of `res_one`
 
-~~~lean
-theorem seed_Y {b : Frame F} (sd : Seeded n b S) : IsSeedAt S (upt n b S) (I0 n b S) := by
-~~~
+In this directory, [Charts.LocalCharacters](LocalCharacters.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularPoint.lean](RegularPoint.lean#L254) at line 254
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
 
-~~~lean
-theorem exists_at [FFinite p Λ] (f1 : F.F1) : ∃ (Z R : Type) (_ : CommRing Z) (_ : IsCNL Z) (_ : CommRing R) (_ : IsCNL R) (_ : Algebra Z R) (j : Λ →+* Z) (g : Z →+* R)
-~~~
+- $\lbrace x : R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace R \thinspace x = 1 \leftrightarrow x - 1 \in \mathsf{maximalIdeal} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_one
+    [IsLocalRing R]
+    {x : R} :
+    residue R x = 1 ↔ x - 1 ∈ maximalIdeal R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flag"]
+    m1["LocalCharacters"]
+    m2["MultiplicityDefs"]
+    m3["RegularPoint"]
+    m4["WildInertia"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Charts.Flag](Flag.lean) · [Charts.LocalCharacters](LocalCharacters.lean) · [PatchedComplexes.MultiplicityDefs](../MultiplicityDefs.lean) · [Charts.RegularPoint](RegularPoint.lean) · [CuspidalWeights.WildInertia](../../../../AllFieldsProofs/EveryField/CuspidalWeights/WildInertia.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Charts/LocalCharacters](LocalCharacters.lean) → [CuspidalWeights/WildInertia](../../../../AllFieldsProofs/EveryField/CuspidalWeights/WildInertia.lean) |
 | AutomorphicLocus | 1 | [Charts/RegularPoint](RegularPoint.lean) → [AutomorphicLocus/Above](../AutomorphicLocus/Above.lean) |
 | Charts.lean | 1 | [Charts/Main](Main.lean) → [PatchedComplexes/Charts](../Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

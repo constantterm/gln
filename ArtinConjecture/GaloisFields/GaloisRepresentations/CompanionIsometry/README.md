@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [CompanionIsometry/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `hom_congr`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.monomialFactorReduction_holds : ArtinGalois.ConditionalReductions.MonomialFactorReduction := by
-~~~
+In this directory, [CompanionIsometry.HomDimension](HomDimension.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalComparison.lean](GlobalComparison.lean#L14) at line 14
+- $( \mathsf{hA} : \mathsf{WDa} )$
 
-~~~lean
-theorem main (hB : WDb) (hLLC : LocalCorrespondence.LLC) (hG : Glob) (hO : Ops) (hM : MonoFun) (h22 : ParameterEqOfGammaFactorEq) : MonomialFactorComparison := by
-~~~
+- $\lbrace a \thinspace b \thinspace k : \mathbb{N} \rbrace$
+
+- $( V : \mathsf{WD} \thinspace x \thinspace a )$
+
+- $( U : \mathsf{WD} \thinspace x \thinspace b )$
+
+- $( U^{\prime} : \mathsf{WD} \thinspace x \thinspace k )$
+
+- $( e : U . \mathsf{tr} = U^{\prime} . \mathsf{tr} )$
+
+The conclusion is
+
+$$
+\mathsf{hom} \thinspace V \thinspace U = \mathsf{hom} \thinspace V \thinspace U^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_congr
+    (hA : WDa)
+    {a b k : ℕ}
+    (V : WD x a)
+    (U : WD x b)
+    (U' : WD x k)
+    (e : U.tr = U'.tr) :
+    hom V U = hom V U'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomSpaces"]
+    m1["HomDimension"]
+    m2["Traces"]
+    m3["WeilRepresentations"]
+    m4["GlobalComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeilDeligne.HomSpaces](../WeilDeligne/HomSpaces.lean) · [CompanionIsometry.HomDimension](HomDimension.lean) · [RanksAndTraces.Traces](../RanksAndTraces/Traces.lean) · [BaseChange.WeilRepresentations](../../Statements/BaseChange/WeilRepresentations.lean) · [CompanionIsometry.GlobalComparison](GlobalComparison.lean)
 
 ## Files here
 
@@ -59,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CompanionIsometry/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | LFunctions | 1 | [CompanionIsometry/GlobalComparison](GlobalComparison.lean) → [BrauerInduction/TraceMultiplicity](../../LFunctions/BrauerInduction/TraceMultiplicity.lean) |
 | SolubleLayers | 1 | [CompanionIsometry/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

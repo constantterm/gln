@@ -16,17 +16,46 @@ One exit from this directory is [CompleteCurve](CompleteCurve.lean), imported by
 
 [NoNode/CompleteCurve](CompleteCurve.lean) → [ClosedSurfaceLevels/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteCurve.lean](CompleteCurve.lean#L13) at line 13
+## Statement of `completeCurve_tower_no_node`
 
-~~~lean
-theorem completeCurve_tower_no_node : TowerGroupHasNoNode p := by
-~~~
+In this directory, [NoNode.CompleteCurve](CompleteCurve.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [StabiliserImage.lean](StabiliserImage.lean#L110) at line 110
+Here $\mathbf{N1}$ denotes `TowerGroupHasNoNode`.
 
-~~~lean
-theorem vertexImageHasNoNode_of_levelKernelGroups (hQ : Quo_Cut p) (hL : LevelTrees p) (h1 : OneCaseStatement p) (hK : LevelKernelGroupsStatement p) (hT : TwistedConjugationAction p)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeCurve_tower_no_node :
+    TowerGroupHasNoNode p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfiniteSurfaceGroup<br/>LocalTheorem.Main"]
+    m1["CompleteCurve"]
+    m2["IntermediateStatements"]
+    m3["TowerGroup"]
+    m4["ClosedSurfaceLevels.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProfiniteSurfaceGroupLocalTheorem.Main](../../ProfiniteSurfaceGroupLocalTheorem/Main.lean) · [NoNode.CompleteCurve](CompleteCurve.lean) · [ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [NoNode.TowerGroup](../../LevelComparison/NoNode/TowerGroup.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [NoNode/CompleteCurve](CompleteCurve.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

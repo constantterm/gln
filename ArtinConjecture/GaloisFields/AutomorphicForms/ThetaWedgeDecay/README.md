@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ThetaWedgeDecay/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `contDiff_psi_j`
 
-~~~lean
-theorem ArtinGalois.ThetaKernelLeibniz.omegaRationalInvariance_holds : ArtinGalois.ThetaKernelLeibniz.OmegaRationalInvariance := by
-~~~
+In this directory, [ThetaWedgeDecay.ChainRule](ChainRule.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedFormGrowth.lean](ClosedFormGrowth.lean#L19) at line 19
+- $( x : X . H )$
 
-~~~lean
-theorem etaDec {η : X.ValuedDifferentialForm X.q} (hη : X.Closed false η) (a' : FiniteAdelicGeneralLinear₂ K N) {C : Set X.H} (hC : IsCompact C)
-~~~
+The conclusion is
+
+$$
+\mathsf{ContDiff} \thinspace \mathbb{R} \thinspace \infty \thinspace ( \Psi j \thinspace X \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma contDiff_psi_j
+    (x : X.H) :
+    ContDiff ℝ ∞ (Ψj X x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCoefficient"]
+    m1["ChainRule"]
+    m2["ThetaDecay"]
+    m3["ClosedFormGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaWedgeDecay.ThetaCoefficient](ThetaCoefficient.lean) · [ThetaWedgeDecay.ChainRule](ChainRule.lean) · [ThetaWedgeDecay.ThetaDecay](ThetaDecay.lean) · [ThetaWedgeDecay.ClosedFormGrowth](ClosedFormGrowth.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaWedgeDecay/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) |
 | Parts | 1 | [ThetaWedgeDecay/ClosedFormGrowth](ClosedFormGrowth.lean) → [Parts/Omleibe](../../Parts/Omleibe.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ZeroDetectingPairing](ZeroDetectingPairing.lean
 
 [ZeroRepulsion/ZeroDetectingPairing](ZeroDetectingPairing.lean) → [GaussianField/FejerKernel](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ZeroDetectingPairing.lean](ZeroDetectingPairing.lean#L115) at line 115
+## Statement of `conj_pair`
 
-~~~lean
-theorem exists_hasPairs [IsImaginaryQuadratic k] (K : ℕ) :
-~~~
+In this directory, [ZeroRepulsion.ZeroDetectingPairing](ZeroDetectingPairing.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LandauLemma.lean](LandauLemma.lean#L115) at line 115
+- $( a \thinspace b : \mathsf{Power} \thinspace k \to \mathbb{C} )$
 
-~~~lean
-theorem exists_naive (K : ℕ) : ∃ r ∈ Set.Ioc (1 : ℝ) (5 / 4), ∃ C > 0, ∀ᶠ Y in atTop, ∀ σ ∈ F.small K Y, ∀ τ ∈ F.small K Y,
-~~~
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{pair} \thinspace a \thinspace b \thinspace l ) = \mathsf{pair} \thinspace b \thinspace a \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_pair
+    (a b : Power k → ℂ)
+    (l : ℕ) :
+    conj (pair a b l) = pair b a l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroRepulsion.<br/>FejerKernel"]
+    m1["ZeroDetectingPairing"]
+    m2["LandauLemma"]
+    m3["GaussianField.<br/>FejerKernel"]
+    m4["TaylorCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ZeroRepulsion.FejerKernel](FejerKernel.lean) · [ZeroRepulsion.ZeroDetectingPairing](ZeroDetectingPairing.lean) · [ZeroRepulsion.LandauLemma](LandauLemma.lean) · [GaussianField.FejerKernel](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) · [ZeroDensity.TaylorCoefficients](../ZeroDensity/TaylorCoefficients.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [ZeroRepulsion/ZeroDetectingPairing](ZeroDetectingPairing.lean) → [GaussianField/FejerKernel](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) |
 | CuspFormIndependence | 1 | [ZeroRepulsion/MeanSquare](MeanSquare.lean) → [CuspFormIndependence/Main](../CuspFormIndependence/Main.lean) |
 | FromFamily.lean | 1 | [ZeroRepulsion/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

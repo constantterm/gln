@@ -16,17 +16,50 @@ One exit from this directory is [Ultralimit](Ultralimit.lean), imported by [JetT
 
 [FrameSums/Ultralimit](Ultralimit.lean) → [Bands/HalfToMember](../HalfToMember.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ultralimit.lean](Ultralimit.lean#L156) at line 156
+## Statement of `mem_coord`
 
-~~~lean
-theorem exists_member (O : Obj K (FinitaryGL p)) (Q : Half O.a) (hQ : Q.Far) :
-~~~
+In this directory, [FrameSums.FiniteSubspaces](FiniteSubspaces.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L78) at line 78
+- $\lbrace s : \mathsf{Finset} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem orth_H (hu : u ∈ E) (hv : v ∈ E) (hφ : φ u ≠ 0) (h₀ : ψ u = 0) (h₁ : ψ v ≠ 0) :
-~~~
+- $\lbrace v : \mathsf{Vec} \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{coord} \thinspace p \thinspace s \leftrightarrow \forall i \notin s , v \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coord
+    {s : Finset ℕ}
+    {v : Vec p} :
+    v ∈ coord p s ↔ ∀ i ∉ s, v i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitaryGroup"]
+    m1["FiniteSubspaces"]
+    m2["BasisIndependence"]
+    m3["DiagonalAction"]
+    m4["TotalSum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bands.FinitaryGroup](../FinitaryGroup.lean) · [FrameSums.FiniteSubspaces](FiniteSubspaces.lean) · [FrameSums.BasisIndependence](BasisIndependence.lean) · [PowerMap.DiagonalAction](../../PowerMap/DiagonalAction.lean) · [FrameSums.TotalSum](TotalSum.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HalfToMember.lean | 1 | [FrameSums/Ultralimit](Ultralimit.lean) → [Bands/HalfToMember](../HalfToMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

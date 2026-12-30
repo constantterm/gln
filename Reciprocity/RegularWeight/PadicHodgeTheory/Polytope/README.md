@@ -16,17 +16,48 @@ One exit from this directory is [UnitMoves](UnitMoves.lean), imported by [PadicH
 
 [Polytope/UnitMoves](UnitMoves.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitMoves.lean](UnitMoves.lean#L710) at line 710
+## Statement of `mem_tail`
 
-~~~lean
-theorem rel_ht {ρ ρ' : LRep p n} (r : Rel ρ ρ') {H : Subgroup (Γ p)} (h : Crys H ρ) :
-~~~
+In this directory, [Polytope.Vertices](Vertices.lean#L533) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1227) at line 1227
+- $( l : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem inFace [Finite J] {p : ℕ} {prev : J → J} {Λ : J → Fin n → ℤ} (hp : 2 ≤ p)
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+l \in \mathsf{tail} \thinspace n \thinspace k \leftrightarrow n \le l . \mathsf{val} + k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tail
+    (l : Fin n)
+    (k : ℕ) :
+    l ∈ tail n k ↔ n ≤ l.val + k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Vertices"]
+    m2["UnitMoves"]
+    m3["SplittingModule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Polytope.Statement](Statement.lean) · [Polytope.Vertices](Vertices.lean) · [Polytope.UnitMoves](UnitMoves.lean) · [DeRhamClasses.SplittingModule](../DeRhamClasses/SplittingModule.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalPoints | 2 | [Polytope/UnitMoves](UnitMoves.lean) → [DiagonalPoints/DeepSubgroups](../DiagonalPoints/DeepSubgroups.lean) |
 | DeRhamClasses | 1 | [Polytope/UnitMoves](UnitMoves.lean) → [DeRhamClasses/SplittingModule](../DeRhamClasses/SplittingModule.lean) |
 | EllipticCurves | 1 | [Polytope/UnitMoves](UnitMoves.lean) → [MonodromyOverP/LocalPairs](../../EllipticCurves/MonodromyOverP/LocalPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

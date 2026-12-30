@@ -16,17 +16,50 @@ One exit from this directory is [CyclicTowerDefs](CyclicTowerDefs.lean), importe
 
 [Spaces/CyclicTowerDefs](CyclicTowerDefs.lean) → [CyclicTower/Defs](../../../GammaSpaces/CyclicTower/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclicTowerDefs.lean](CyclicTowerDefs.lean#L46) at line 46
+## Statement of `conj_pow`
 
-~~~lean
-theorem commute (k : ℕ) (t : Λ) : Commute (T.g ^ p ^ k) (T.ρ (layerNorm p n σ k t)) := by
-~~~
+In this directory, [Spaces.CyclicTowerDefs](CyclicTowerDefs.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDimension.lean](FiniteDimension.lean#L79) at line 79
+- $( j : \mathbb{N} )$
 
-~~~lean
-theorem Seen.finDim (h : Seen Z r) (hr : ∀ n x y, r n x y → x = y) : ∃ d, Z.HasDimensionLT d := by
-~~~
+- $( t : \Lambda )$
+
+The conclusion is
+
+$$
+T . g^{j} \cdot T . \rho \thinspace t = T . \rho \thinspace ( ( \sigma^{j} ) \thinspace t ) \cdot T . g^{j}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_pow
+    (j : ℕ)
+    (t : Λ) :
+    T.g ^ j * T.ρ t = T.ρ ((σ ^ j) t) * T.g ^ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lefschetz.Defs"]
+    m1["CyclicTowerDefs"]
+    m2["CyclicTower.Defs"]
+    m3["LayerDefs"]
+    m4["ToriDefs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lefschetz.Defs](../Lefschetz/Defs.lean) · [Spaces.CyclicTowerDefs](CyclicTowerDefs.lean) · [CyclicTower.Defs](../../../GammaSpaces/CyclicTower/Defs.lean) · [Lefschetz.LayerDefs](../Lefschetz/LayerDefs.lean) · [SphereSpectrum.ToriDefs](../../../SphereSpectrum/ToriDefs.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Koszul | 4 | [Spaces/CyclicTowerDefs](CyclicTowerDefs.lean) → [Koszul/BalancedProduct](../Koszul/BalancedProduct.lean) |
 | GammaSpaces | 3 | [Spaces/CyclicTowerDefs](CyclicTowerDefs.lean) → [CyclicTower/Defs](../../../GammaSpaces/CyclicTower/Defs.lean) |
 | SphereSpectrum | 1 | [Spaces/CyclicTowerDefs](CyclicTowerDefs.lean) → [SphereSpectrum/ToriDefs](../../../SphereSpectrum/ToriDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

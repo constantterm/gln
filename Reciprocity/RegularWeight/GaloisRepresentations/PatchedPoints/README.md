@@ -16,17 +16,59 @@ One exit from this directory is [FirstBlockUnramified](FirstBlockUnramified.lean
 
 [PatchedPoints/FirstBlockUnramified](FirstBlockUnramified.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstBlockUnramified.lean](FirstBlockUnramified.lean#L177) at line 177
+## Statement of `blk_mul`
 
-~~~lean
-theorem galInOf (hG : ReciprocityAssembly.A.PatchedGaloisPointExistence) (hL : ChangeOfWeight.T.GalLoc) : ChangeOfWeight.T.GalInOf :=
-~~~
+In this directory, [PatchedPoints.FirstBlockUnramified](FirstBlockUnramified.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstBlock.lean](FirstBlock.lean#L321) at line 321
+$$
+\lbrace A \thinspace B : \mathsf{BlockMatrix}_{3} \thinspace m \thinspace R \rbrace
+$$
 
-~~~lean
-theorem detCl_of : DetCl := by
-~~~
+$$
+( \mathsf{hA} : A . \mathsf{toBlocks}_{12} = 0 )
+$$
+
+$$
+( \mathsf{hB} : B . \mathsf{toBlocks}_{11} = 1 )
+$$
+
+The conclusion is
+
+$$
+( A \cdot B ) . \mathsf{toBlocks}_{11} = A . \mathsf{toBlocks}_{11}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_mul
+    {A B : BlockMatrix₃ m R}
+    (hA : A.toBlocks₁₂ = 0)
+    (hB : B.toBlocks₁₁ = 1) :
+    (A * B).toBlocks₁₁ = A.toBlocks₁₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstBlock"]
+    m1["FirstBlockUnramified"]
+    m2["DeRhamLaws"]
+    m3["Statements"]
+    m4["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedPoints.FirstBlock](FirstBlock.lean) · [PatchedPoints.FirstBlockUnramified](FirstBlockUnramified.lean) · [AdmissibleRepresentations.DeRhamLaws](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DeRhamLaws.lean) · [AlgebraicCharacters.Statements](../../ClassFieldTheory/AlgebraicCharacters/Statements.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [PatchedPoints/FirstBlockUnramified](FirstBlockUnramified.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

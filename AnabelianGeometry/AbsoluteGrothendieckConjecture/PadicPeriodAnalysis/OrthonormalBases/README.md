@@ -16,17 +16,45 @@ One exit from this directory is [CompletionCoordinates](CompletionCoordinates.le
 
 [OrthonormalBases/CompletionCoordinates](CompletionCoordinates.lean) → [TwistedCohomology/PowerBasisSpan](../../GaussFieldsAbelConverse/TwistedCohomology/PowerBasisSpan.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletionCoordinates.lean](CompletionCoordinates.lean#L32) at line 32
+## Statement of `sumDataValue_neg`
 
-~~~lean
-theorem completionCoordinates_thm (L : Type*) [NormedField L] [IsUltrametricDist L] [CompleteSpace L] :
-~~~
+In this directory, [OrthonormalBases.ContinuousExtension](ContinuousExtension.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceNormsKey.lean](TraceNormsKey.lean#L61) at line 61
+- $( r : \mathsf{finiteSumData} \thinspace L )$
 
-~~~lean
-theorem norm_algebraMap_trace_le [CompleteSpace L] [IsAlgClosed L] (Ph0 : Subfield L)
-~~~
+The conclusion is
+
+$$
+\mathsf{sumDataValue} \thinspace ( \mathsf{sumDataNeg} \thinspace r ) = - \mathsf{sumDataValue} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sumDataValue_neg
+    (r : finiteSumData L) :
+    sumDataValue (sumDataNeg r) = -sumDataValue r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFunctionals"]
+    m1["ContinuousExtension"]
+    m2["CompositumBound"]
+    m3["EquivarianceLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrthonormalBases.BoundedFunctionals](BoundedFunctionals.lean) · [OrthonormalBases.ContinuousExtension](ContinuousExtension.lean) · [OrthonormalBases.CompositumBound](CompositumBound.lean) · [OrthonormalBases.EquivarianceLemmas](EquivarianceLemmas.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafConnection | 1 | [OrthonormalBases/Main](Main.lean) → [GaussFieldGalois/GroupExistence](../../LeafConnection/GaussFieldGalois/GroupExistence.lean) |
 | SenDataSplitting | 1 | [OrthonormalBases/TraceNormsKey](TraceNormsKey.lean) → [GaussFamilies/GaussElement](../../SenDataSplitting/GaussFamilies/GaussElement.lean) |
 | WeierstrassInvariant | 1 | [OrthonormalBases/Main](Main.lean) → [WeierstrassInvariant/FixedFieldCase](../WeierstrassInvariant/FixedFieldCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [NewtonRecursion](NewtonRecursion.lean), importe
 
 [ReciprocalRoots/NewtonRecursion](NewtonRecursion.lean) → [OrdinaryCharacters/NewtonRecursion](../OrdinaryCharacters/NewtonRecursion.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NewtonRecursion.lean](NewtonRecursion.lean#L53) at line 53
+## Statement of `esymm_zero'`
 
-~~~lean
-theorem newton_rec {r : ℕ} (α : Fin r → K) (N : ℕ) (hN : 1 ≤ N) :
-~~~
+In this directory, [ReciprocalRoots.NewtonRecursion](NewtonRecursion.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittVectorIntegrality.lean](WittVectorIntegrality.lean#L31) at line 31
+- $( s : \mathsf{Multiset} \thinspace K )$
 
-~~~lean
-theorem wittVectorsIntegral_holds : WittVectorsIntegral := by
-~~~
+The conclusion is
+
+$$
+s . \mathsf{esymm} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_zero'
+    (s : Multiset K) :
+    s.esymm 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReciprocalRoots.<br/>NewtonRecursion"]
+    m1["Main"]
+    m2["OrdinaryCharacters.<br/>NewtonRecursion"]
+    m3["WittCoefficients"]
+    m4["FromSourceMatrices"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[ReciprocalRoots.NewtonRecursion](NewtonRecursion.lean) · [ReciprocalRoots.Main](Main.lean) · [OrdinaryCharacters.NewtonRecursion](../OrdinaryCharacters/NewtonRecursion.lean) · [OrdinaryCharacters.WittCoefficients](../OrdinaryCharacters/WittCoefficients.lean) · [DigitSums.FromSourceMatrices](../../Combinatorics/DigitSums/FromSourceMatrices.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [ReciprocalRoots/WittVectorIntegrality](WittVectorIntegrality.lean) → [TruncatedWittLifts/TeichmullerInjective](../../Algebra/TruncatedWittLifts/TeichmullerInjective.lean) |
 | Lattices | 1 | [ReciprocalRoots/Statement](Statement.lean) → [WordOperators/TraceBoundStatement](../../Lattices/WordOperators/TraceBoundStatement.lean) |
 | LinearAlgebra | 1 | [ReciprocalRoots/WittVectorIntegrality](WittVectorIntegrality.lean) → [WordOperators/SourceAssembly](../../LinearAlgebra/WordOperators/SourceAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ArithmeticSymmetries](ArithmeticSymmetries.lean
 
 [GaussFields/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [CrossedProductTower/BranchPoint](../../CrossedProductTower/BranchPoint.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ArithmeticSymmetries.lean](ArithmeticSymmetries.lean#L300) at line 300
+## Statement of `inertiaPartOfInf₂_le_atEveryPrime`
 
-~~~lean
-theorem exists_symmetry_eq_arith_conj_atEveryPrime (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (A : ArithAtEveryPrime X) (v : X.F) (σ : A.G1) (hF : M.IsFull)
-~~~
+In this directory, [GaussFields.InertiaRestriction](InertiaRestriction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepExistence.lean](StepExistence.lean#L11) at line 11
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem stepsExist_of_embeddings_of_transports₂_atEveryPrime (hE : GaussPointExistence₃AtEveryPrime p) (hM : EmbeddingStatement p) (hP : TransportsAndPairsExistAtEveryPrime p) : StepsExistAtEveryPrime p :=
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInf`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \mathsf{AtEveryPrime} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf₂_le_atEveryPrime
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInf₂AtEveryPrime A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.GaussFields.InertiaRestriction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.GaussFields.InertiaRestriction"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussFields.GaussPointClasses](GaussPointClasses.lean) · [GaussFields.InertiaRestriction](InertiaRestriction.lean) · [GaussFields.InertiaRestriction](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/GaussFields/InertiaRestriction.lean) · [GaussFields.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Levels | 4 | [GaussFields/Main](Main.lean) → [Levels/InitialStep](../Levels/InitialStep.lean) |
 | TowerForms | 4 | [GaussFields/Main](Main.lean) → [TowerForms/Main](../TowerForms/Main.lean) |
 | BranchPoint | 3 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [BranchPoint/ConjugateSectionsDistinct](../BranchPoint/ConjugateSectionsDistinct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Example/Statement](Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `coxeter_mem`
 
-~~~lean
-def NormalisationExampleTheorem : Prop :=
-~~~
+In this directory, [Example.Prym](Prym.lean#L139) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L101) at line 101
+Here $\mathbf{N1}$ denotes `symplecticGroup`.
 
-~~~lean
-theorem normalisationExampleTheorem : NormalisationExampleTheorem := fun p g _ hg hp => by
-~~~
+The conclusion is
+
+$$
+\mathsf{coxeter} \thinspace R \in \mathbf{N1} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coxeter_mem :
+    coxeter R ∈ symplecticGroup (Fin 2) R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms"]
+    m1["Prym"]
+    m2["Demushkin"]
+    m3["Asymmetry"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Surface.Automorphisms](../../Surface/Automorphisms.lean) · [Example.Prym](Prym.lean) · [Surface.Demushkin](../../Surface/Demushkin.lean) · [Example.Asymmetry](Asymmetry.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 2 | [Example/Main](Main.lean) → [Results/Main](../../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

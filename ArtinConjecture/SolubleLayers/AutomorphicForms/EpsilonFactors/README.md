@@ -16,17 +16,49 @@ One exit from this directory is [Continuation](Continuation.lean), imported by [
 
 [EpsilonFactors/Continuation](Continuation.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuation.lean](Continuation.lean#L7) at line 7
+## Statement of `IsSchwartzSlice.sobolev_bound_poincareSeries`
 
-~~~lean
-theorem Cont9_holds (t : ArtinGalois.AutomorphicAnalyticInputs.Tree) (bd : FamilyMeanLocalValue.RootBd) (ev : LocalContinuationWithRank.EvCont9c) (pf : Lf.LocalMeanWithTestPolynomial) (su : ArtinGalois.…
-~~~
+In this directory, [EpsilonFactors.PoincareSeries](PoincareSeries.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericIsobaricSum.lean](GenericIsobaricSum.lean#L7) at line 7
+- $( \mathsf{hF} : \mathbf{N1} \thinspace K \thinspace j \thinspace \mathsf{Sg} \thinspace F )$
 
-~~~lean
-theorem isobaricComponentGeneric_holds (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hC : WeilDeligneDictionary.Checks) (hR : ArtinGalois.AutomorphicHeckeAnalysis.SmallParameterRegular.RegSmall) : …
-~~~
+Here $\mathbf{N1}$ denotes `IsSchwartzSlice`.
+
+The conclusion is
+
+$$
+\exists B , 0 \le B \land Z . \mathsf{Sob} \thinspace j \thinspace B \thinspace ( Z . P \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSchwartzSlice.sobolev_bound_poincareSeries
+    (hF : IsSchwartzSlice K j Sg F) :
+    ∃ B, 0 ≤ B ∧ Z.Sob j B (Z.P F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzDefs"]
+    m1["PoincareSeries"]
+    m2["FromMajorant"]
+    m3["NeighbourhoodMajorant"]
+    m4["SliceRegularity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EpsilonFactors.SchwartzDefs](SchwartzDefs.lean) · [EpsilonFactors.PoincareSeries](PoincareSeries.lean) · [SliceApproximation.FromMajorant](../../../GaloisFields/AutomorphicForms/SliceApproximation/FromMajorant.lean) · [SliceDerivatives.NeighbourhoodMajorant](../../../GaloisFields/AutomorphicForms/SliceDerivatives/NeighbourhoodMajorant.lean) · [EpsilonFactors.SliceRegularity](SliceRegularity.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 7 | [EpsilonFactors/Continuation](Continuation.lean) → [Assembly/Part01](../../LinearMethod/Assembly/Part01.lean) |
 | AutomorphicFamilies | 1 | [EpsilonFactors/ChangeOfAdditiveCharacter](ChangeOfAdditiveCharacter.lean) → [AutomorphicFamilies/EpsilonChangeOfCharacter](../AutomorphicFamilies/EpsilonChangeOfCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

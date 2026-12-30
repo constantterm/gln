@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [MovingDivisors/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L8) at line 8
+## Statement of `add_le_iff`
 
-~~~lean
-structure Sheaf.TendsTo (I : ℕ → L.Sheaf Unit) (J : L.Place → ℝ) : Prop where
-~~~
+In this directory, [MovingDivisors.Basic](Basic.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L295) at line 295
+The conclusion is
 
-~~~lean
-theorem N_tr (u) : (c.N r z z').tr u = c.N r z (z' * u) :=
-~~~
+$$
+D + E \le D^{\prime} + E \leftrightarrow D \le D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add_le_iff :
+    D + E ≤ D' + E ↔ D ≤ D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaf"]
+    m1["Basic"]
+    m2["Vanishing"]
+    m3["Length"]
+    m4["GenericPoint"]
+    m5["Parts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MovingDivisors.Sheaf](Sheaf.lean) · [MovingDivisors.Basic](Basic.lean) · [MovingDivisors.Vanishing](Vanishing.lean) · [Places.Length](../Places/Length.lean) · [MovingDivisors.GenericPoint](GenericPoint.lean) · [MovingDivisors.Parts](Parts.lean)
 
 ## Subdirectories
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 6 | [MovingDivisors/Defs](Defs.lean) → [Descent/Basic](../../MaassForms/Descent/Basic.lean) |
 | CurveSquare | 4 | [MovingDivisors/Defs](Defs.lean) → [Smoothing/ImposingZeros](../CurveSquare/Smoothing/ImposingZeros.lean) |
 | Motives | 4 | [MovingDivisors/Main](Main.lean) → [Crossings/Defs](../Motives/Crossings/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

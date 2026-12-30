@@ -16,17 +16,50 @@ One exit from this directory is [Sharpness](Sharpness.lean), imported by [Famili
 
 [Scalars/Sharpness](Sharpness.lean) → [RankOne/LocalConditions](../RankOne/LocalConditions.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sharpness.lean](Sharpness.lean#L131) at line 131
+## Statement of `weight_le`
 
-~~~lean
-theorem sum_sign : ∑ v : B.PrimesAboveP L, (B.sign v.emb * Module.finrank ℚ_[p] v.K : ℤ) = 0 := by
-~~~
+In this directory, [Scalars.OnePlace](OnePlace.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalTwists.lean](GlobalTwists.lean#L30) at line 30
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem IsNormalisedByLocalModel.scal_ne_zero (h : V.IsNormalisedByLocalModel) (t : Bool) {ϰ : Ch L} (hϰ : IsFix ϰ) (hν : IsFix ν) :
-~~~
+- $( h : w \in W . \mathsf{weights} )$
+
+The conclusion is
+
+$$
+- W . \mathsf{top} \le w \land w \le W . \mathsf{top}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_le
+    {w}
+    (h : w ∈ W.weights) :
+    -W.top ≤ w ∧ w ≤ W.top
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalSite"]
+    m1["OnePlace"]
+    m2["ModelCoordinates"]
+    m3["ValueLaws"]
+    m4["Sharpness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundaryVectors.UniversalSite](../../BoundaryVectors/UniversalSite.lean) · [Scalars.OnePlace](OnePlace.lean) · [LocalModel.ModelCoordinates](../../LocalModel/ModelCoordinates.lean) · [Hypotheses.ValueLaws](../Hypotheses/ValueLaws.lean) · [Scalars.Sharpness](Sharpness.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOne | 3 | [Scalars/Sharpness](Sharpness.lean) → [RankOne/LocalConditions](../RankOne/LocalConditions.lean) |
 | Complements | 2 | [Scalars/GlobalTwists](GlobalTwists.lean) → [Families/Scalars](../../../Complements/LinearMethod/Families/Scalars.lean) |
 | AllFields | 1 | [Scalars/GlobalTwists](GlobalTwists.lean) → [EulerCycles/WildCharacter](../../../../AllFields/EveryField/Operators/EulerCycles/WildCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

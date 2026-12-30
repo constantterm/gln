@@ -16,17 +16,52 @@ One exit from this directory is [ShiftLaws](ShiftLaws.lean), imported by [BaseCa
 
 [Endomorphisms/ShiftLaws](ShiftLaws.lean) → [Theta/Main](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShiftLaws.lean](ShiftLaws.lean#L103) at line 103
+## Statement of `exists_int_of_exp_two_pi_I_eq_one`
 
-~~~lean
-theorem shB_of (hS : Stk) : ShB := by
-~~~
+In this directory, [Endomorphisms.FourTermRelation](FourTermRelation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaConsequence.lean](ThetaConsequence.lean#L13) at line 13
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem inRow_of (hS : Stk) : InRow := by
-~~~
+- $( h : \mathsf{ee} \thinspace x = 1 )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{Z} , x = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int_of_exp_two_pi_I_eq_one
+    {x : ℝ}
+    (h : ee x = 1) :
+    ∃ k : ℤ, x = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictCauchySchwarz"]
+    m1["FourTermRelation"]
+    m2["Separating<br/>Characteristics"]
+    m3["ClassicalProperties"]
+    m4["FixedPoints"]
+    m5["Immersion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSections.StrictCauchySchwarz](../../../MumfordTate/TateForms/AbelianVarieties/ThetaSections/StrictCauchySchwarz.lean) · [Endomorphisms.FourTermRelation](FourTermRelation.lean) · [SiegelHodgeLocus.SeparatingCharacteristics](../../../MumfordTate/TateForms/ModuliSpaces/SiegelHodgeLocus/SeparatingCharacteristics.lean) · [ThetaSeries.ClassicalProperties](../ThetaSeries/ClassicalProperties.lean) · [Endomorphisms.FixedPoints](FixedPoints.lean) · [Endomorphisms.Immersion](Immersion.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Derivations | 2 | [Endomorphisms/FourTermRelation](FourTermRelation.lean) → [Derivations/HeatEquation](../Derivations/HeatEquation.lean) |
 | Discs | 2 | [Endomorphisms/FourTermRelation](FourTermRelation.lean) → [Discs/Separation](../Discs/Separation.lean) |
 | ThetaSeries | 2 | [Endomorphisms/FourTermRelation](FourTermRelation.lean) → [ThetaSeries/RiemannProductFormula](../ThetaSeries/RiemannProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

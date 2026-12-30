@@ -16,11 +16,50 @@ One exit from this directory is [Families](Families.lean), imported by [NumberFi
 
 [PrimeClasses/Families](Families.lean) → [Foundations/NumberFieldDefs](../../../NumberFields/Foundations/NumberFieldDefs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L107) at line 107
+## Statement of `ex_mem`
 
-~~~lean
-theorem log_radical_mul {m n : ℕ} (h : Nat.Coprime m n) :
-~~~
+In this directory, [PrimeClasses.Families](Families.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hr} : 1 \le r )$
+
+- $( j : \mathsf{Fin} \thinspace ( r^{2} + 1 ) )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{ex} \thinspace r \thinspace j \land \mathsf{ex} \thinspace r \thinspace j \le r^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_mem
+    (hr : 1 ≤ r)
+    (j : Fin (r ^ 2 + 1)) :
+    1 ≤ ex r j ∧ ex r j ≤ r ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingIdentity"]
+    m1["Families"]
+    m2["NumberFieldDefs"]
+    m3["WireImages"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Statement.RingIdentity](../../Statement/RingIdentity.lean) · [PrimeClasses.Families](Families.lean) · [Foundations.NumberFieldDefs](../../../NumberFields/Foundations/NumberFieldDefs.lean) · [Spectral.WireImages](../../Spectral/WireImages.lean) · [RationalFunctions.Statement](../../../NumberFields/Vojta/RationalFunctions/Statement.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberFields | 1 | [PrimeClasses/Families](Families.lean) → [Foundations/NumberFieldDefs](../../../NumberFields/Foundations/NumberFieldDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

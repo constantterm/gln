@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Trivi
 
 [ProductFormula/Main](Main.lean) → [TrivialZeros/ProductFormula](../ProductFormula.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `q_mem`
 
-~~~lean
-theorem isProd [MC.OverWitt p W] (inp : MC.Inputs) (un : X.B.Under X.𝔜) (f) : ∀ᶠ S in high A, (X.zeta (Companions₂.zetaOfOperator 𝔬 k.dual) k f).IsProd S := by
-~~~
+In this directory, [ProductFormula.EulerNormRelation](EulerNormRelation.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Theta.lean](Theta.lean#L194) at line 194
+The conclusion is
 
-~~~lean
-theorem product {𝔱 : ComplexChoices W D} (𝔬 : MC.FieldChoices 𝔨 𝔱.𝔫) (d) {a b : ℕ} (e : a + b + 1 = n) : ∀ᶠ S in high A, ∃ u : (L.Op.Witt p)ˣ,
-~~~
+$$
+\tau . q . 1 \in \tau . T^{\prime} . \mathsf{primes} \land \tau . q . 1 \notin \tau . T . \mathsf{primes}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_mem :
+    τ.q.1 ∈ τ.T'.primes ∧ τ.q.1 ∉ τ.T.primes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["EulerNormRelation"]
+    m2["Lemmas"]
+    m3["Kurihara"]
+    m4["Theta"]
+    m5["TaylorIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainConjecture.Ring](../../../MainConjecture/Ring.lean) · [ProductFormula.EulerNormRelation](EulerNormRelation.lean) · [Monodromy.Lemmas](../../../../Monodromy/Lemmas.lean) · [LocalAtP.Kurihara](../../../LocalAtP/Kurihara.lean) · [ProductFormula.Theta](Theta.lean) · [MeasureRatio.TaylorIntegrals](../MeasureRatio/TaylorIntegrals.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureRatio | 2 | [ProductFormula/EulerNormRelation](EulerNormRelation.lean) → [MeasureRatio/EulerFactor](../MeasureRatio/EulerFactor.lean) |
 | Companions | 1 | [ProductFormula/Theta](Theta.lean) → [ParallelLocusPoints/CharacterSum](../../../Companions/ParallelLocusPoints/CharacterSum.lean) |
 | Compressions | 1 | [ProductFormula/EulerNormRelation](EulerNormRelation.lean) → [Faces/UniversalRoot](../../../Compressions/Faces/UniversalRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

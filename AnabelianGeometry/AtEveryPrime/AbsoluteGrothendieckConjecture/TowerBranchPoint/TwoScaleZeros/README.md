@@ -16,11 +16,60 @@ One exit from this directory is [TwoScales](TwoScales.lean), imported by [TowerB
 
 [TwoScaleZeros/TwoScales](TwoScales.lean) → [ZerosNearCusps/Main](../ZerosNearCusps/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwoScales.lean](TwoScales.lean#L46) at line 46
+## Statement of `n2_one_atEveryPrime`
 
-~~~lean
-theorem n2_main_atEveryPrime (h : InAtEveryPrime p) {n : ℕ} (J J1 : Set (Fin n)) (hJ : J ⊆ J1) (e : ℕ → ℕ → Fin n → ℕ)
-~~~
+In this directory, [TwoScaleZeros.TwoScales](TwoScales.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( J \thinspace J^{\prime} : \mathsf{Set} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( \mathsf{hJ} : J^{\prime} = J )$
+
+Here $\mathbf{N1}$ denotes `ZerosTendToPlaceWithExponents`, $\mathbf{N2}$ denotes `cm_ex`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p \thinspace J^{\prime} \thinspace ( \mathsf{Cm} . \mathbf{N2} \thinspace J ) \thinspace ( \mathsf{hyperfilter} \thinspace \mathbb{N} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n2_one_atEveryPrime
+    (h : InAtEveryPrime p)
+    {n : ℕ}
+    (J J' : Set (Fin n))
+    (hJ : J' = J) :
+    ZerosTendToPlaceWithExponents₂AtEveryPrime p J' (Cm.cm_ex J) (hyperfilter ℕ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.TwoScaleZeros.TwoScales"]
+    m2["LimitPlace"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.TwoScaleZeros.TwoScales"]
+    m4["Main"]
+    m5["NearCuspidalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Defs](../Defs.lean) · [TwoScaleZeros.TwoScales](TwoScales.lean) · [CuspClasses.LimitPlace](../../TowersToLine/CuspClasses/LimitPlace.lean) · [TwoScaleZeros.TwoScales](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/TwoScaleZeros/TwoScales.lean) · [ZerosNearCusps.Main](../ZerosNearCusps/Main.lean) · [TowerBranchPoint.NearCuspidalPlace](../NearCuspidalPlace.lean)
 
 ## Files here
 
@@ -49,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NearCuspidalPlace.lean | 1 | [TwoScaleZeros/TwoScales](TwoScales.lean) → [TowerBranchPoint/NearCuspidalPlace](../NearCuspidalPlace.lean) |
 | ZerosNearCusps | 1 | [TwoScaleZeros/TwoScales](TwoScales.lean) → [ZerosNearCusps/Main](../ZerosNearCusps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

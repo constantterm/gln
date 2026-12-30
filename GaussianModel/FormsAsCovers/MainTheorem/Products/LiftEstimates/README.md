@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/Rounding/
 
 [LiftEstimates/Main](Main.lean) → [Rounding/Main](../Slices/Rounding/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `sheaves`
 
-~~~lean
-theorem eventually_firsts (m C : ℕ) (c' : Bounds d) {θ Λ : ℚ≥0} (one : 1 ≤ θ) (pos : 0 < Λ) (t₀ : ℚ≥0) : ∀ᶠ b : ℚ≥0 in atTop,
-~~~
+In this directory, [LiftEstimates.ResolutionFromCovers](ResolutionFromCovers.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L25) at line 25
+- $( k : f . \mathsf{Deep} \thinspace N \thinspace C \thinspace n )$
 
-~~~lean
-structure Raise where
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSheaf} \thinspace M \land \mathsf{IsSheaf} \thinspace M^{\prime} \land 0 \lt w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sheaves
+    (k : f.Deep N C n) :
+    IsSheaf M ∧ IsSheaf M' ∧ 0 < w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersAndTwists"]
+    m1["ResolutionFromCovers"]
+    m2["ResolvedImage"]
+    m3["FunctionalPreservation"]
+    m4["SubmoduleExhaustion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LiftEstimates.PowersAndTwists](PowersAndTwists.lean) · [LiftEstimates.ResolutionFromCovers](ResolutionFromCovers.lean) · [LiftEstimates.ResolvedImage](ResolvedImage.lean) · [LiftEstimates.FunctionalPreservation](FunctionalPreservation.lean) · [LiftEstimates.SubmoduleExhaustion](SubmoduleExhaustion.lean)
 
 ## Files here
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 2 | [LiftEstimates/RayToBall](RayToBall.lean) → [Labels/EventualTermsOfStage](../../PiecesTheorem/StrongRank/Labels/EventualTermsOfStage.lean) |
 | Robustness | 1 | [LiftEstimates/AlmostRegularBounds](AlmostRegularBounds.lean) → [UniformModulus/EventualTerms](../../Robustness/QuotientComparison/UniformModulus/EventualTerms.lean) |
 | Slices | 1 | [LiftEstimates/Main](Main.lean) → [Rounding/Main](../Slices/Rounding/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

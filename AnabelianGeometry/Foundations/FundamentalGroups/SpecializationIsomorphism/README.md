@@ -16,17 +16,50 @@ One exit from this directory is [Injective](Injective.lean), imported by [Fundam
 
 [SpecializationIsomorphism/Injective](Injective.lean) → [ProLTower/FunctionField](../ProLTower/FunctionField.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injective.lean](Injective.lean#L20) at line 20
+## Statement of `map_ne_zero_of_reduction_ne_zero`
 
-~~~lean
-theorem reductionSectionInjective_of_reduces (hE : EveryDeckElementReduces) : ReductionSectionInjective := by
-~~~
+In this directory, [SpecializationIsomorphism.ReductionOfRationalFunctions](ReductionOfRationalFunctions.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfExistenceInjectivity.lean](OfExistenceInjectivity.lean#L33) at line 33
+- $( g : \mathsf{Polynomial} \thinspace O )$
 
-~~~lean
-theorem deckReductionProperties_of_reduces_of_injective (hE : EveryDeckElementReduces) (hG : ReductionSectionInjective) : DeckReductionPropertiesHold := by
-~~~
+- $( \mathsf{hg} : \mathbf{N1} \thinspace O \thinspace g \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `polyResidueReduction`.
+
+The conclusion is
+
+$$
+g . \mathsf{map} \thinspace \mathsf{pt} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_ne_zero_of_reduction_ne_zero
+    (g : Polynomial O)
+    (hg : polyResidueReduction O g ≠ 0) :
+    g.map pt ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionOfPolynomials"]
+    m1["ReductionOf<br/>RationalFunctions"]
+    m2["Lifting"]
+    m3["Homomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpecializationIsomorphism.ReductionOfPolynomials](ReductionOfPolynomials.lean) · [SpecializationIsomorphism.ReductionOfRationalFunctions](ReductionOfRationalFunctions.lean) · [SpecializationIsomorphism.Lifting](Lifting.lean) · [SpecializationIsomorphism.Homomorphism](Homomorphism.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProLTower | 1 | [SpecializationIsomorphism/Injective](Injective.lean) → [ProLTower/FunctionField](../ProLTower/FunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

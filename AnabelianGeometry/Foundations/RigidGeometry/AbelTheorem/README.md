@@ -16,17 +16,53 @@ One exit from this directory is [SeriesLemma](SeriesLemma.lean), imported by [Pa
 
 [AbelTheorem/SeriesLemma](SeriesLemma.lean) → [FrobeniusLifts/Main](../../PadicHodgeTheory/FrobeniusLifts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeriesLemma.lean](SeriesLemma.lean#L9) at line 9
+## Statement of `toNat_eq_of_eq_natCast`
 
-~~~lean
-theorem discSeriesAlgebra_of_local (hLoc : LocalSeriesLemmaMu) : DiscSeriesAlgebra := by
-~~~
+In this directory, [AbelTheorem.ShiftedSeriesProduct](ShiftedSeriesProduct.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EffectiveProduct.lean](EffectiveProduct.lean#L10) at line 10
+- $\lbrace z : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem finite_part_positive_divisor_of_model (hM2 : M2) (hM3 : M3) (hX1 : X1) (hSa : DiscSeriesAlgebra) : FinitePartPositiveDivisor :=
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( h : z = ( m : \mathbb{Z} ) )$
+
+The conclusion is
+
+$$
+z . \mathsf{toNat} = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toNat_eq_of_eq_natCast
+    {z : ℤ}
+    {m : ℕ}
+    (h : z = (m : ℤ)) :
+    z.toNat = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalDecomposition"]
+    m1["ShiftedSeriesProduct"]
+    m2["SeriesOfParameter"]
+    m3["SeriesOfSums"]
+    m4["ShiftedCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean) · [AbelTheorem.ShiftedSeriesProduct](ShiftedSeriesProduct.lean) · [AbelTheorem.SeriesOfParameter](SeriesOfParameter.lean) · [AbelTheorem.SeriesOfSums](SeriesOfSums.lean) · [LocalFactorisation.ShiftedCoefficients](../LocalFactorisation/ShiftedCoefficients.lean)
 
 ## Files here
 
@@ -78,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalFactorisation | 4 | [AbelTheorem/SeriesOfParameter](SeriesOfParameter.lean) → [LocalFactorisation/OrdersToDivisibility](../LocalFactorisation/OrdersToDivisibility.lean) |
 | PadicHodgeTheory | 4 | [AbelTheorem/EffectiveProduct](EffectiveProduct.lean) → [FrobeniusLifts/Main](../../PadicHodgeTheory/FrobeniusLifts/Main.lean) |
 | PolarFunctions | 1 | [AbelTheorem/PointDivisor](PointDivisor.lean) → [PolarFunctions/PointDivisor](../PolarFunctions/PointDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

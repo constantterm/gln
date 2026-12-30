@@ -16,17 +16,47 @@ One exit from this directory is [KoszulTotalModule](KoszulTotalModule.lean), imp
 
 [LevelRaising/KoszulTotalModule](KoszulTotalModule.lean) → [TameLevel/DifferentialModule](../TameLevel/DifferentialModule.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulTotalModule.lean](KoszulTotalModule.lean#L87) at line 87
+## Statement of `Rep.zero_iff`
 
-~~~lean
-theorem koszul_tot {K K' : OperatorComplex A ι} {l : List (ι × A)} (h : OperatorComplex.IsKoszul l K K') (L : List ι) (j : ℤ) (U W : Submodule R (Tot C K.X))
-~~~
+In this directory, [LevelRaising.GoodWords](GoodWords.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuasiIsomorphism.lean](QuasiIsomorphism.lean#L67) at line 67
+- $( r : \mathsf{Rep} \thinspace u \thinspace h )$
 
-~~~lean
-theorem exists_bijective_intertwining_hmap (hd : ∀ a ∈ 𝔡, x a = 0) (hb : ∀ a ∈ 𝔟, π ∣ x a) (nil : IsNilpotent π) {α : Mat Y Y'} {β : Mat Y' Y} {Δ : A}
-~~~
+The conclusion is
+
+$$
+h = 0 \leftrightarrow \exists w , u \thinspace q = D \thinspace C \thinspace Y \thinspace w \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rep.zero_iff
+    (r : Rep u h) :
+    h = 0 ↔ ∃ w, u q = D C Y w q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulTotalModule"]
+    m1["GoodWords"]
+    m2["AdditionalPrime"]
+    m3["Level"]
+    m4["DifferentialModule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LevelRaising.KoszulTotalModule](KoszulTotalModule.lean) · [LevelRaising.GoodWords](GoodWords.lean) · [LevelRaising.AdditionalPrime](AdditionalPrime.lean) · [Points.Level](../Points/Level.lean) · [TameLevel.DifferentialModule](../TameLevel/DifferentialModule.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Points | 2 | [LevelRaising/AdditionalPrime](AdditionalPrime.lean) → [Points/Level](../Points/Level.lean) |
 | TameLevel | 2 | [LevelRaising/KoszulTotalModule](KoszulTotalModule.lean) → [TameLevel/DifferentialModule](../TameLevel/DifferentialModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

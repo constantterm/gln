@@ -16,17 +16,45 @@ One exit from this directory is [ShearIntegrability](ShearIntegrability.lean), i
 
 [WhittakerInjectivity/ShearIntegrability](ShearIntegrability.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShearIntegrability.lean](ShearIntegrability.lean#L220) at line 220
+## Statement of `T_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.l2I_holds : ArtinGalois.EllipticWhittakerLocal.L2I := by
-~~~
+In this directory, [WhittakerInjectivity.NormBound](NormBound.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierInjectivity.lean](FourierInjectivity.lean#L123) at line 123
+- $( x \thinspace k : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.fourierInjectivity_holds : ArtinGalois.EllipticWhittakerLocal.L2F := by
-~~~
+The conclusion is
+
+$$
+T \thinspace ( x \cdot k ) = k^{-1} \cdot T \thinspace x \cdot k . \mathsf{map} \thinspace \mathsf{conj}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_mul
+    (x k : Matrix (Fin N) (Fin N) ℂ) :
+    T (x * k) = k⁻¹ * T x * k.map conj
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnCoordinates"]
+    m1["NormBound"]
+    m2["FinitenessStep"]
+    m3["Recursion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WhittakerInjectivity.ColumnCoordinates](ColumnCoordinates.lean) · [WhittakerInjectivity.NormBound](NormBound.lean) · [WhittakerInjectivity.FinitenessStep](FinitenessStep.lean) · [WhittakerInjectivity.Recursion](Recursion.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [WhittakerInjectivity/FourierInjectivity](FourierInjectivity.lean) → [LocalTheory/InfinitePlace](../../Assembly/LocalTheory/InfinitePlace.lean) |
 | UnitaryAverages | 1 | [WhittakerInjectivity/ShearIntegrability](ShearIntegrability.lean) → [UnitaryAverages/OrthogonalIntegralContinuity](../UnitaryAverages/OrthogonalIntegralContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

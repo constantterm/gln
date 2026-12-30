@@ -16,17 +16,54 @@ One exit from this directory is [KernelFieldStable](KernelFieldStable.lean), imp
 
 [Tower/KernelFieldStable](KernelFieldStable.lean) → [KummerCovering/KummerCharacters](../KummerCovering/KummerCharacters.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelFieldStable.lean](KernelFieldStable.lean#L92) at line 92
+## Statement of `g0_res`
 
-~~~lean
-theorem kernel_field_stable_of_permutes_points (hπ : Grp p S π) (Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M) (a : M ≃+* M) (ha : ∀ m, Ψ (algebraMap M _ m) = algebraMap M (AlgebraicClosure M) (a m))
-~~~
+In this directory, [Tower.PointInLayer](PointInLayer.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointInLayer.lean](PointInLayer.lean#L101) at line 101
+- $( O : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem g0_of (km : CoordinateRootsInTower₂) : G0 := by
-~~~
+- $( a : O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace O \thinspace a = 0 \leftrightarrow O . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g0_res
+    (O : ValuationSubring K)
+    (a : O) :
+    residue O a = 0 ↔ O.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["PointInLayer"]
+    m2["TameInertia"]
+    m3["TowerStatements"]
+    m4["PlaceOverPrime"]
+    m5["ConditionalAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineModels.Part05](../../MarkedExtensions/AffineModels/Part05.lean) · [Tower.PointInLayer](PointInLayer.lean) · [AffineModels.TameInertia](../../MarkedExtensions/AffineModels/TameInertia.lean) · [FourPuncturedLine.TowerStatements](../TowerStatements.lean) · [ConstantFieldExtension.PlaceOverPrime](../ConstantFieldExtension/PlaceOverPrime.lean) · [FourPuncturedLine.ConditionalAssembly](../ConditionalAssembly.lean)
 
 ## Files here
 
@@ -78,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [Tower/MarkingByRoots](MarkingByRoots.lean) → [Section23/Part24](../../Curves/LemmasTwentyOne/Section23/Part24.lean) |
 | KummerCovering | 1 | [Tower/KernelFieldStable](KernelFieldStable.lean) → [KummerCovering/KummerCharacters](../KummerCovering/KummerCharacters.lean) |
 | Main.lean | 1 | [Tower/LiftingStep](LiftingStep.lean) → [FourPuncturedLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

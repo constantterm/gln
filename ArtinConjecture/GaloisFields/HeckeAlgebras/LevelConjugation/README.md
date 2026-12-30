@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Locally
 
 [LevelConjugation/Main](Main.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `mem_conjLevel_iff`
 
-~~~lean
-theorem ArtinGalois.HeckeEigenStandardLevel.rightTrans_holds : ArtinGalois.HeckeEigenStandardLevel.RightTrans := by
-~~~
+In this directory, [LevelConjugation.ConjugatedLevel](ConjugatedLevel.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorInvariance.lean](OperatorInvariance.lean#L147) at line 147
+- $\lbrace v : G \rbrace$
 
-~~~lean
-theorem cap_shift {𝔣 : Subgroup (FiniteAdelicGeneralLinear₂ K N) → Chain K N} (hf : IsFund 𝔣) (a : FiniteAdelicGeneralLinear₂ K N) (hU : IsNeat U)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{cj} \thinspace a \thinspace U \leftrightarrow a \cdot v \cdot a^{-1} \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjLevel_iff
+    {v : G} :
+    v ∈ cj a U ↔ a * v * a⁻¹ ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConjugatedLevel"]
+    m2["Eigenvalue"]
+    m3["TransportOfClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LevelConjugation.ConjugatedLevel](ConjugatedLevel.lean) · [CocycleOperator.Eigenvalue](../../Statements/CocycleOperator/Eigenvalue.lean) · [LevelConjugation.TransportOfClasses](TransportOfClasses.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LevelConjugation/Main](Main.lean) → [LocallySymmetricSpaces/Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

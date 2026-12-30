@@ -16,17 +16,45 @@ One exit from this directory is [Chart](Chart.lean), imported by [Foundations/Ti
 
 [RayCharts/Chart](Chart.lean) → [Tiling/RaysInFrame](../RaysInFrame.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chart.lean](Chart.lean#L158) at line 158
+## Statement of `gaussianTail_nonneg`
 
-~~~lean
-theorem near_cut (j : J) (c : ℝ) {b b' : ℝ} (hb : b < b') :
-~~~
+In this directory, [RayCharts.Lemmas](Lemmas.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L67) at line 67
+- $( \sigma \thinspace b : \mathbb{R} )$
 
-~~~lean
-theorem tendsto_gaussianTail {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : Tendsto (gaussianTail σ) (𝓝[>] b) (𝓝 (gaussianTail σ b)) := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{gaussianTail} \thinspace \sigma \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussianTail_nonneg
+    (σ b : ℝ) :
+    0 ≤ gaussianTail σ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateInclusion"]
+    m1["Lemmas"]
+    m2["GaussianLevels"]
+    m3["RaysInFrame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.ApproximateInclusion](../../Preliminaries/DefinableSubmodules/ApproximateInclusion.lean) · [RayCharts.Lemmas](Lemmas.lean) · [Tiling.GaussianLevels](../GaussianLevels.lean) · [Tiling.RaysInFrame](../RaysInFrame.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RaysInFrame.lean | 2 | [RayCharts/Chart](Chart.lean) → [Tiling/RaysInFrame](../RaysInFrame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

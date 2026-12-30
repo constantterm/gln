@@ -16,17 +16,55 @@ One exit from this directory is [CongruenceIndicator](CongruenceIndicator.lean),
 
 [Levels/CongruenceIndicator](CongruenceIndicator.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceIndicator.lean](CongruenceIndicator.lean#L90) at line 90
+## Statement of `translateSpan_le_of_mem`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → GodementJacquet.…
-~~~
+In this directory, [Levels.MeanOnSpan](MeanOnSpan.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L13) at line 13
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LocallyConstantOfHasLevel := by
-~~~
+- $( \varphi \thinspace \psi : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+- $( h : \psi \in \mathsf{spn} \thinspace S \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\mathsf{spn} \thinspace S \thinspace \psi \le \mathsf{spn} \thinspace S \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translateSpan_le_of_mem
+    (S : Finset (Pl k))
+    (φ ψ : G k n → ℂ)
+    (h : ψ ∈ spn S φ) :
+    spn S ψ ≤ spn S φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["MeanOnSpan"]
+    m2["Sesquilinearity"]
+    m3["Irreducibility"]
+    m4["LevelOfNormalisedVector"]
+    m5["PairingOfSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalFunctionalEquation.Main](../LocalFunctionalEquation/Main.lean) · [Levels.MeanOnSpan](MeanOnSpan.lean) · [PoleOrders.Sesquilinearity](../PoleOrders/Sesquilinearity.lean) · [LocalLevelBound.Irreducibility](../../LocalLevelBound/Irreducibility.lean) · [LocalLevelBound.LevelOfNormalisedVector](../../LocalLevelBound/LevelOfNormalisedVector.lean) · [TopDegree.PairingOfSums](../../LocalLevelBound/TopDegree/PairingOfSums.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLevelBound | 4 | [Levels/MeanIdempotent](MeanIdempotent.lean) → [LocalLevelBound/CommonLevel](../../LocalLevelBound/CommonLevel.lean) |
 | InvariantPairing | 2 | [Levels/MeanIdempotent](MeanIdempotent.lean) → [InvariantPairing/Unitarity](../InvariantPairing/Unitarity.lean) |
 | ArchimedeanConverse | 1 | [Levels/CosetIntegral](CosetIntegral.lean) → [CuspidalSubspaces/CongruenceCorrection](../../ArchimedeanConverse/CuspidalSubspaces/CongruenceCorrection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

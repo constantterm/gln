@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Pol
 
 [Sections/Main](Main.lean) → [Polynomials/CoordinateFunctions](../CoordinateFunctions.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `eval_subst`
 
-~~~lean
-theorem exists_fibres : ∃ (C : ℝ) (l : Gt → Hs → Filter (Jets K)), (∀ g z, IsFibre C (l g z)) ∧ ∀ (p : Coordinates.Pattern K) (d : Dˣ), ∀ η > 0,
-~~~
+In this directory, [Sections.TranslationMatrix](TranslationMatrix.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatternSections.lean](PatternSections.lean#L96) at line 96
+- $( \zeta : \mathsf{Fin} \thinspace 3 \to F )$
 
-~~~lean
-theorem isFunction_value (o : q.In (On (↑T.chart.sites)ᶜ)) (n : ℕ) [NeZero n]
-~~~
+The conclusion is
+
+$$
+\mathsf{eval} \thinspace \zeta \thinspace ( \mathsf{subst} \thinspace d \thinspace f ) = \mathsf{eval} \thinspace ( \mathsf{site} \thinspace \zeta \thinspace d ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_subst
+    (ζ : Fin 3 → F) :
+    eval ζ (subst d f) = eval (site ζ d) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TranslationMatrix"]
+    m2["TranslatedSolutions"]
+    m3["JetRanks"]
+    m4["PatternSections"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Distributions.Defs](../Distributions/Defs.lean) · [Sections.TranslationMatrix](TranslationMatrix.lean) · [Sections.TranslatedSolutions](TranslatedSolutions.lean) · [Distributions.JetRanks](../Distributions/JetRanks.lean) · [Sections.PatternSections](PatternSections.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoordinateFunctions.lean | 1 | [Sections/Main](Main.lean) → [Polynomials/CoordinateFunctions](../CoordinateFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

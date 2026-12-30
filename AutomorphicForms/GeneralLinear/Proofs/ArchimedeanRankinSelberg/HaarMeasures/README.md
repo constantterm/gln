@@ -16,17 +16,44 @@ One exit from this directory is [GeneralLinearMeasure](GeneralLinearMeasure.lean
 
 [HaarMeasures/GeneralLinearMeasure](GeneralLinearMeasure.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralLinearMeasure.lean](GeneralLinearMeasure.lean#L21) at line 21
+## Statement of `ne_zero`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.St_lin → ArchimedeanRankinSelberg.St_hg := by
-~~~
+In this directory, [HaarMeasures.BorelMeasure](BorelMeasure.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [LowerTriangularMeasure.lean](LowerTriangularMeasure.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_sc → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → ArchimedeanRankinSelberg.St_hg → I…
-~~~
+$$
+\mathsf{mB} \thinspace \mu \thinspace n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero :
+    mB μ n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelTranslates"]
+    m1["BorelMeasure"]
+    m2["IwasawaLemmas"]
+    m3["ModulusBound"]
+    m4["LowerTriangularJacobian"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HaarMeasures.BorelTranslates](BorelTranslates.lean) · [HaarMeasures.BorelMeasure](BorelMeasure.lean) · [Kernels.IwasawaLemmas](../../ArchimedeanModels/RealGroups/Kernels/IwasawaLemmas.lean) · [Kernels.ModulusBound](../../ArchimedeanModels/RealGroups/Kernels/ModulusBound.lean) · [HaarMeasures.LowerTriangularJacobian](LowerTriangularJacobian.lean)
 
 ## Files here
 
@@ -73,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularIntegrals | 2 | [HaarMeasures/LongElementConjugation](LongElementConjugation.lean) → [TriangularIntegrals/RightMeasurability](../TriangularIntegrals/RightMeasurability.lean) |
 | FunctionalEquation | 1 | [HaarMeasures/BorelIntegralFormula](BorelIntegralFormula.lean) → [FunctionalEquation/TwoBlockDomination](../FunctionalEquation/TwoBlockDomination.lean) |
 | GroupIntegrals | 1 | [HaarMeasures/IwasawaMeasure](IwasawaMeasure.lean) → [GroupIntegrals/QuotientIntegralHolomorphy](../GroupIntegrals/QuotientIntegralHolomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

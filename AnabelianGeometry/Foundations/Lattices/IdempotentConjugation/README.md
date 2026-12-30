@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [IdempotentConjugation/Main](Main.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L162) at line 162
+## Statement of `map_mem_range_idempotent`
 
-~~~lean
-theorem hBConj_of (hR : Hzk.R1c) : ConjugateIdempotentWords := by
-~~~
+In this directory, [IdempotentConjugation.CompatibleMatrices](CompatibleMatrices.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveVector.lean](PrimitiveVector.lean#L87) at line 87
+- $( \kappa : \mathbb{N} )$
 
-~~~lean
-theorem prim_unit (κ : ℕ) (bb : Module.Basis (Fin 2) (PowerQuotientRing W p κ) (LinearMap.range (e κ)))
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( e \thinspace \kappa ) , k \thinspace \kappa \thinspace x \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( e \thinspace \kappa )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_range_idempotent
+    (κ : ℕ) :
+    ∀ x ∈ LinearMap.range (e κ), k κ x ∈ LinearMap.range (e κ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SL2Transitivity"]
+    m1["CompatibleMatrices"]
+    m2["WordRepresentation"]
+    m3["PrimitiveVector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IdempotentConjugation.SL2Transitivity](SL2Transitivity.lean) · [IdempotentConjugation.CompatibleMatrices](CompatibleMatrices.lean) · [IdempotentConjugation.WordRepresentation](WordRepresentation.lean) · [IdempotentConjugation.PrimitiveVector](PrimitiveVector.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [IdempotentConjugation/Main](Main.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

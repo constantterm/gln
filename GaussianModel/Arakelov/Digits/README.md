@@ -16,17 +16,47 @@ One exit from this directory is [AdmissibleNumbers](AdmissibleNumbers.lean), imp
 
 [Digits/AdmissibleNumbers](AdmissibleNumbers.lean) → [InfinitePlaces/ComplexMatrices](../InfinitePlaces/ComplexMatrices.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdmissibleNumbers.lean](AdmissibleNumbers.lean#L30) at line 30
+## Statement of `mem_row`
 
-~~~lean
-theorem admissible_iff_adm : Admissible x ↔ Adm x := by
-~~~
+In this directory, [Digits.ThickDiagonal](ThickDiagonal.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdmissibleForms.lean](AdmissibleForms.lean#L112) at line 112
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem Frame.fits (a) : Fits (τ := τ) (fun i => F.V (D.val a i)) (card (Fin d)) :=
-~~~
+The conclusion is
+
+$$
+v \in S . \mathsf{row} \thinspace t \thinspace a \thinspace \alpha \leftrightarrow S . \mathsf{expand} \thinspace \alpha \thinspace a \thinspace v \in \mathsf{high} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_row
+    {v} :
+    v ∈ S.row t a α ↔ S.expand α a v ∈ high t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareOfVariety"]
+    m1["ThickDiagonal"]
+    m2["JetSymmetry"]
+    m3["Subbundles"]
+    m4["GlobalGeneration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Digits.SquareOfVariety](SquareOfVariety.lean) · [Digits.ThickDiagonal](ThickDiagonal.lean) · [Digits.JetSymmetry](JetSymmetry.lean) · [Digits.Subbundles](Subbundles.lean) · [Digits.GlobalGeneration](GlobalGeneration.lean)
 
 ## Files here
 
@@ -97,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 2 | [Digits/SquareOfVariety](SquareOfVariety.lean) → [CycleModels/KoszulDefects](../Currents/CycleModels/KoszulDefects.lean) |
 | InfinitePlaces | 2 | [Digits/AdmissibleNumbers](AdmissibleNumbers.lean) → [InfinitePlaces/ComplexMatrices](../InfinitePlaces/ComplexMatrices.lean) |
 | IntegralModels | 2 | [Digits/Basic](Basic.lean) → [IntegralModels/SegreEmbedding](../IntegralModels/SegreEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

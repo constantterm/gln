@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ComponentComparison/Main](Main.lean) → [DiscClasses/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `commonRepresentativeSystem.hr`
 
-~~~lean
-theorem componentComparison_holds (p : ℕ) [Fact p.Prime] : ComponentComparisonOfParts p := by
-~~~
+In this directory, [ComponentComparison.SameComponents](SameComponents.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormTransfer.lean](NormTransfer.lean#L49) at line 49
+- $( S : \mathbf{N1} \thinspace \beta \thinspace \beta 1 \thinspace r \thinspace \Xi )$
 
-~~~lean
-theorem localizedNormLe_of_isBoundedWithImageNear {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] [IsUltrametricDist CC]
-~~~
+Here $\mathbf{N1}$ denotes `commonRepresentativeSystem`.
+
+The conclusion is
+
+$$
+\forall i , 0 \le r \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commonRepresentativeSystem.hr
+    (S : commonRepresentativeSystem β β1 r Ξ) :
+    ∀ i, 0 ≤ r i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SameComponents"]
+    m2["CoordinateDivision"]
+    m3["Stability"]
+    m4["Approximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DiscClasses.Statement](../Statement.lean) · [ComponentComparison.SameComponents](SameComponents.lean) · [ThickLeafFunctions.CoordinateDivision](../../SenOperatorWeights/ThickLeafFunctions/CoordinateDivision.lean) · [ThickLeafFunctions.Stability](../../SenOperatorWeights/ThickLeafFunctions/Stability.lean) · [ComponentComparison.Approximation](Approximation.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ComponentComparison/Main](Main.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

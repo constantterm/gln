@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SplitIntegrandSplitting/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `blockEmbed_mul`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.hIntSplitS_holds : ArtinGalois.AutomorphicHeckeAnalysis.GlobalOrbitalAtOnePlace.HIntSplitS := by
-~~~
+In this directory, [SplitIntegrandSplitting.AgreementOffPlace](AgreementOffPlace.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L62) at line 62
+- $\lbrace N \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ident (S : Sys T Tw n gc g κ O) (D D2 : FiniteLocalData g n) (hD2 : D2.IsAdmissibleLocalData₂) (v : (places k).V)
-~~~
+- $( h : r \le N )$
+
+- $( a \thinspace b : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace ( \mathsf{Fin} \thinspace r ) \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{bM} \thinspace N \thinspace r \thinspace ( a \cdot b ) = \mathsf{bM} \thinspace N \thinspace r \thinspace a \cdot \mathsf{bM} \thinspace N \thinspace r \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockEmbed_mul
+    {N r : ℕ}
+    (h : r ≤ N)
+    (a b : Matrix (Fin r) (Fin r) R) :
+    bM N r (a * b) = bM N r a * bM N r b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateCompletions"]
+    m1["AgreementOffPlace"]
+    m2["UnipotentAgreement"]
+    m3["LocalComponent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SplitIntegrandSplitting.ConjugateCompletions](ConjugateCompletions.lean) · [SplitIntegrandSplitting.AgreementOffPlace](AgreementOffPlace.lean) · [SplitIntegrandSplitting.UnipotentAgreement](UnipotentAgreement.lean) · [SplitIntegrandSplitting.LocalComponent](LocalComponent.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitIntegrandSplitting/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

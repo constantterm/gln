@@ -16,17 +16,47 @@ One exit from this directory is [ValuationSubringExtension](ValuationSubringExte
 
 [Specialization/ValuationSubringExtension](ValuationSubringExtension.lean) → [GaussRing/ExtensionClosedConstants](../../../CurvesGoodReduction/GaussRing/ExtensionClosedConstants.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ValuationSubringExtension.lean](ValuationSubringExtension.lean#L8) at line 8
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem pointExtensionExists_holds : ExtensionExists := by
-~~~
+In this directory, [Specialization.FromGaussRing](FromGaussRing.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromGaussRing.lean](FromGaussRing.lean#L68) at line 68
+- $( z : K )$
 
-~~~lean
-theorem inv_mem_in {O : ValuationSubring Om} {γ : Om ≃ₐ[L] Om} (hγ : γ ∈ ConstantsInertiaGroup (L := L) O) :
-~~~
+The conclusion is
+
+$$
+U . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z \in U \land ( z = 0 \lor z^{-1} \notin U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (z : K) :
+    U.valuation z < 1 ↔ z ∈ U ∧ (z = 0 ∨ z⁻¹ ∉ U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SameResidue"]
+    m1["FromGaussRing"]
+    m2["SplitDiscs"]
+    m3["Main"]
+    m4["Unramified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Specialization.SameResidue](SameResidue.lean) · [Specialization.FromGaussRing](FromGaussRing.lean) · [Specialization.SplitDiscs](SplitDiscs.lean) · [ConjugationAction.Main](../ConjugationAction/Main.lean) · [ResidueAction.Unramified](../../../CurvesGoodReduction/ResidueAction/Unramified.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Specialization/ValuationSubringExtension](ValuationSubringExtension.lean) → [WeilPairingPerfect/Fibres](../../Curves/WeilPairingPerfect/Fibres.lean) |
 | FrobeniusFixedPlaces | 1 | [Specialization/ValuationSubringExtension](ValuationSubringExtension.lean) → [FrobeniusFixedPlaces/StablePlacesOverS](../../FrobeniusFixedPlaces/StablePlacesOverS.lean) |
 | KummerReduction | 1 | [Specialization/ValuationSubringExtension](ValuationSubringExtension.lean) → [KummerReduction/GaussRing](../../KummerReduction/GaussRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

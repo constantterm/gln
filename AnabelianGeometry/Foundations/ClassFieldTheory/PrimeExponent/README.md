@@ -16,17 +16,55 @@ One exit from this directory is [RealCyclicChains](RealCyclicChains.lean), impor
 
 [PrimeExponent/RealCyclicChains](RealCyclicChains.lean) → [ArtinSchreierPicard/Part02](../../Statements/ArtinSchreierPicard/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealCyclicChains.lean](RealCyclicChains.lean#L18) at line 18
+## Statement of `alg_eq`
 
-~~~lean
-inductive RealCyclicPrimeChain : Subgroup (HE.GK ℚ) → Subgroup (HE.GK ℚ) → Prop
-~~~
+In a related module on the import path, [ClosureTransport.Main](../../NumberFields/ClosureTransport/Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderTwoCharacter.lean](OrderTwoCharacter.lean#L20) at line 20
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-abbrev WittVectorsAlgClosure : Type := WittVector l (AlgebraicClosure (ZMod l))
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( a \thinspace b : \mathsf{Algebra} \thinspace \mathbb{Q} \thinspace K )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alg_eq
+    {K : Type}
+    [Field K]
+    (a b : Algebra ℚ K) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenStabilizerQuotients"]
+    m1["Main"]
+    m2["OrderTwoCharacter"]
+    m3["EvenCharacters"]
+    m4["SumOfInvariants"]
+    m5["VariablePrime"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[CanonicalModel.OpenStabilizerQuotients](../../Statements/CanonicalModel/OpenStabilizerQuotients.lean) · [ClosureTransport.Main](../../NumberFields/ClosureTransport/Main.lean) · [PrimeExponent.OrderTwoCharacter](OrderTwoCharacter.lean) · [PrimeExponent.EvenCharacters](EvenCharacters.lean) · [PrimeExponent.SumOfInvariants](SumOfInvariants.lean) · [PrimeExponent.VariablePrime](VariablePrime.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [PrimeExponent/RealCyclicChains](RealCyclicChains.lean) → [ArtinSchreierPicard/Part02](../../Statements/ArtinSchreierPicard/Part02.lean) |
 | GaloisRepresentations | 2 | [PrimeExponent/VariablePrime](VariablePrime.lean) → [CompatibleSystems/TraceIntegrality](../../GaloisRepresentations/CompatibleSystems/TraceIntegrality.lean) |
 | PadicHodgeTheory | 2 | [PrimeExponent/RealCyclicChains](RealCyclicChains.lean) → [HodgeTate/MainStatement](../../PadicHodgeTheory/HodgeTate/MainStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

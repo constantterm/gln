@@ -16,17 +16,52 @@ One exit from this directory is [ProjectionEigenvalues](ProjectionEigenvalues.le
 
 [ChartPrincipalSeries/ProjectionEigenvalues](ProjectionEigenvalues.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectionEigenvalues.lean](ProjectionEigenvalues.lean#L12) at line 12
+## Statement of `J_mono`
 
-~~~lean
-theorem pi_kill (N n : ℕ) : ∀ (X : Side p K) (R ι : Type) [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] [Fintype ι] (g : ι → Gen K) (η : ι → R[X]) I,
-~~~
+In this directory, [ChartPrincipalSeries.KoszulExactness](KoszulExactness.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AugmentedKoszul.lean](AugmentedKoszul.lean#L83) at line 83
+- $\lbrace s \thinspace t : \mathsf{Finset} \thinspace \kappa \rbrace$
 
-~~~lean
-theorem koszul_of_module_exists_quasiIsogeny_of_annihilates [Fintype κ] {V W : Rep.{0} R G} (U : κ → (V ⟶ V)) (comm : ∀ a b, U a ≫ U b = U b ≫ U a) (π : V ⟶ W)
-~~~
+- $( h : s \subseteq t )$
+
+The conclusion is
+
+$$
+J \thinspace Z \thinspace s \le J \thinspace Z \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem J_mono
+    {s t : Finset κ}
+    (h : s ⊆ t) :
+    J Z s ≤ J Z t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Koszul"]
+    m1["KoszulExactness"]
+    m2["SmoothModuleDefs"]
+    m3["ProjectionEigenvalues"]
+    m4["AugmentedKoszul"]
+    m5["DiscriminantAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.Koszul](../../../AllFields/EveryField/PatchedComplexes/BaseChange/Koszul.lean) · [ChartPrincipalSeries.KoszulExactness](KoszulExactness.lean) · [PatchedComplexes.SmoothModuleDefs](../../../AllFields/EveryField/PatchedComplexes/SmoothModuleDefs.lean) · [ChartPrincipalSeries.ProjectionEigenvalues](ProjectionEigenvalues.lean) · [ChartPrincipalSeries.AugmentedKoszul](AugmentedKoszul.lean) · [ChartPrincipalSeries.DiscriminantAnnihilation](DiscriminantAnnihilation.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 11 | [ChartPrincipalSeries/Defs](Defs.lean) → [KoszulRegularity/Main](../../EveryField/KoszulRegularity/Main.lean) |
 | AllFields | 5 | [ChartPrincipalSeries/AugmentedKoszul](AugmentedKoszul.lean) → [PatchedComplexes/Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

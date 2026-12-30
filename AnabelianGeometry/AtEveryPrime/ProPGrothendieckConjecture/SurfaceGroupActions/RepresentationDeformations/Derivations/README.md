@@ -16,11 +16,57 @@ One exit from this directory is [OperatorExistence](OperatorExistence.lean), imp
 
 [Derivations/OperatorExistence](OperatorExistence.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OperatorExistence.lean](OperatorExistence.lean#L86) at line 86
+## Statement of `EvOpAtEveryPrime.mem`
 
-~~~lean
-theorem op_of_an_of_rp_atEveryPrime : LogarithmConvergenceBoundsAtEveryPrime → FamiliesDerivationsFromGeneratorsAtEveryPrime → InducedOperatorExistsAtEveryPrime := fun an rp p _ X w ν h => by
-~~~
+In a related module on the import path, [PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace T : X . F \to X . F \rbrace$
+
+- $( h : \mathbf{N1} \thinspace T )$
+
+- $\lbrace f \rbrace$
+
+Here $\mathbf{N1}$ denotes `EvOpAtEveryPrime`, $\mathbf{N2}$ denotes `evSAtEveryPrime`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace X \to T \thinspace f \in \mathbf{N2} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem EvOpAtEveryPrime.mem
+    {T : X.F → X.F}
+    (h : EvOpAtEveryPrime T)
+    {f} :
+    f ∈ evSAtEveryPrime X → T f ∈ evSAtEveryPrime X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionCoefficients"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.Derivations.OperatorExistence"]
+    m2["TensorProduct"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Derivations.OperatorExistence"]
+    m4["OpenImagePart01"]
+    m5["FrattiniTrivialAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) · [Derivations.OperatorExistence](OperatorExistence.lean) · [PowerSeries.TensorProduct](../PowerSeries/TensorProduct.lean) · [Derivations.OperatorExistence](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Derivations/OperatorExistence.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean) · [Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [Derivations/OperatorExistence](OperatorExistence.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

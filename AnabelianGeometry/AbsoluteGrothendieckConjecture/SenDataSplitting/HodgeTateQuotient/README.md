@@ -16,17 +16,52 @@ One exit from this directory is [QuotientHodgeTateData](QuotientHodgeTateData.le
 
 [HodgeTateQuotient/QuotientHodgeTateData](QuotientHodgeTateData.lean) → [TorsionTranslateSplitting/Conclusion](../TorsionTranslateSplitting/Conclusion.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientHodgeTateData.lean](QuotientHodgeTateData.lean#L19) at line 19
+## Statement of `padicIntVecCast_eq_zero`
 
-~~~lean
-theorem hodgeTateQuotientExists_of_three_le (hp3 : 3 ≤ p) : AbsoluteGrothendieck.W71.TorsionTranslateSplitting.hodgeTateQuotientExists p := by
-~~~
+In this directory, [HodgeTateQuotient.QuotientLattice](QuotientLattice.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatorBasis.lean](AnnihilatorBasis.lean#L43) at line 43
+- $\lbrace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_weight_basis_annihilator (hp : p ≠ 2) (hHT : openActionHodgeTateData p d e act c up) {d0 : ℕ} (ι : Fin (d0 + 1) ↪ Fin (d + 1))
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace R \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `padicIntVecCast`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace a = 0 \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicIntVecCast_eq_zero
+    {R : ℕ}
+    {a : Fin R → ℤ_[p]} :
+    padicIntVecCast a = 0 ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsOnStandardBasis"]
+    m1["QuotientLattice"]
+    m2["ActionMatrixDefs"]
+    m3["ActionMatrixContinuity"]
+    m4["QuotientMapLattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeTateQuotient.FormsOnStandardBasis](FormsOnStandardBasis.lean) · [HodgeTateQuotient.QuotientLattice](QuotientLattice.lean) · [FoxCalculus.ActionMatrixDefs](../../OpenGroupSplitting/FoxCalculus/ActionMatrixDefs.lean) · [SenOperator.ActionMatrixContinuity](../../OpenGroupSplitting/SenOperator/ActionMatrixContinuity.lean) · [HodgeTateQuotient.QuotientMapLattices](QuotientMapLattices.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [HodgeTateQuotient/QuotientHodgeTateData](QuotientHodgeTateData.lean) → [HodgeTateQuotient/QuotientHodgeTateData](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataSplitting/HodgeTateQuotient/QuotientHodgeTateData.lean) |
 | TorsionTranslateSplitting | 1 | [HodgeTateQuotient/QuotientHodgeTateData](QuotientHodgeTateData.lean) → [TorsionTranslateSplitting/Conclusion](../TorsionTranslateSplitting/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

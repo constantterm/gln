@@ -16,17 +16,49 @@ One exit from this directory is [ClosedSurfaceGroups/Main](ClosedSurfaceGroups/M
 
 [ClosedSurfaceGroups/Main](ClosedSurfaceGroups/Main.lean) → [NonsplitClasses/Main](../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedSurfaceGroups/Main.lean](ClosedSurfaceGroups/Main.lean#L36) at line 36
+## Statement of `not_exists_top_le_cyc₂_atEveryPrime`
 
-~~~lean
-theorem completeCurveLocalTheorem₂_Pt_atEveryPrime : SectionGivesBlock₂AtEveryPrime p := SectionBlock.exists_block_of_section_atEveryPrime p h
-~~~
+In this subtree, [UniversalNorms.CofinalityAndRank](ClosedSurfaceGroups/UniversalNorms/CofinalityAndRank.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedProducts/LocalTheorem/CrossedProductTower.lean](CrossedProducts/LocalTheorem/CrossedProductTower.lean#L66) at line 66
+- $( X : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem localTheoremForExtension_of_towers_atEveryPrime : LocalTheoremForExtensionAtEveryPrime p := localTheoremNonsplitExtension_of_towers_atEveryPrime (x_Tow_atEveryPrime I O) (x_Pts_atEveryPrime I O)
-~~~
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+\neg \exists c : X . F , ( \top : \mathsf{Subgroup} \thinspace X . F ) \le \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_exists_top_le_cyc₂_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    ¬ ∃ c : X.F, (⊤ : Subgroup X.F) ≤ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelRelationStatements"]
+    m1["CofinalityAndRank"]
+    m2["CofinalLevels"]
+    m3["Tower"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedSurfaceGroups.AbelRelationStatements](ClosedSurfaceGroups/AbelRelationStatements.lean) · [UniversalNorms.CofinalityAndRank](ClosedSurfaceGroups/UniversalNorms/CofinalityAndRank.lean) · [Classes.CofinalLevels](ClosedSurfaceGroups/TowerOfLevels/Classes/CofinalLevels.lean) · [Statements.Tower](ClosedSurfaceGroups/TowerOfLevels/Statements/Tower.lean) · [ClosedSurfaceGroups.Main](ClosedSurfaceGroups/Main.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomologyCharacter | 71 | [ClosedSurfaceGroups/Main](ClosedSurfaceGroups/Main.lean) → [NonsplitClasses/Main](../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Main.lean) |
 | LocalTheoremFromWeights.lean | 1 | [CompleteCurvesLocalTheorem/NonsplitExtension](NonsplitExtension.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremFromWeights](../LocalTheoremFromWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

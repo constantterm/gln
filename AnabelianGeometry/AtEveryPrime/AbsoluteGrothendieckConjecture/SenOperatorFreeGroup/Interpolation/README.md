@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Interpolation/Main](Main.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `b_main_atEveryPrime`
 
-~~~lean
-theorem b_main_atEveryPrime (hINT : Interp_Cut_atEveryPrime p) : B_Cut_atEveryPrime p := of_interp_atEveryPrime p hINT
-~~~
+In this directory, [Interpolation.Main](Main.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( \mathsf{hINT} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def Interp_Cut_atEveryPrime : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `Interp_Cut_atEveryPrime`, $\mathbf{N2}$ denotes `B_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b_main_atEveryPrime
+    (hINT : Interp_Cut_atEveryPrime p) :
+    B_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.Interpolation.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.Interpolation.Main"]
+    m3["IntermediateStatements"]
+    m4["ConditionalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Interpolation.Statement](Statement.lean) · [Interpolation.Main](Main.lean) · [Interpolation.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/Interpolation/Main.lean) · [SenOperatorFreeGroup.IntermediateStatements](../IntermediateStatements.lean) · [SenOperatorFreeGroup.ConditionalTheorem](../ConditionalTheorem.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [Interpolation/Main](Main.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
 | SenMatrix | 1 | [Interpolation/Statement](Statement.lean) → [SenMatrix/Main](../SenMatrix/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

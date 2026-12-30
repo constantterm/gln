@@ -16,17 +16,49 @@ One exit from this directory is [GaloisFamilyUnique](GaloisFamilyUnique.lean), i
 
 [ArtinLFunctions/GaloisFamilyUnique](GaloisFamilyUnique.lean) → [ReciprocityModels/GaloisComparison](../../../../Results/Clauses/NumberFields/ReciprocityModels/GaloisComparison.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisFamilyUnique.lean](GaloisFamilyUnique.lean#L121) at line 121
+## Statement of `submodule_fin_one_eq_bot_or_top`
 
-~~~lean
-theorem artinAdmissibleReduction_holds : ArtinAdmissibleReduction := by
-~~~
+In this directory, [ArtinLFunctions.DirichletCharacter](DirichletCharacter.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletCharacter.lean](DirichletCharacter.lean#L623) at line 623
+- $( W : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace 1 \to \mathbb{C} ) )$
 
-~~~lean
-theorem complementsG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Complements :=
-~~~
+The conclusion is
+
+$$
+W = \bot \lor W = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem submodule_fin_one_eq_bot_or_top
+    (W : Submodule ℂ (Fin 1 → ℂ)) :
+    W = ⊥ ∨ W = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisFamilyUnique"]
+    m1["DirichletCharacter"]
+    m2["Permutation<br/>Representation"]
+    m3["Structure"]
+    m4["Hypotheses"]
+    m5["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinLFunctions.GaloisFamilyUnique](GaloisFamilyUnique.lean) · [ArtinLFunctions.DirichletCharacter](DirichletCharacter.lean) · [ArtinLFunctions.PermutationRepresentation](PermutationRepresentation.lean) · [ArchimedeanWeilGroups.Structure](../../ArchimedeanWeilGroups/Structure.lean) · [ReciprocityModels.Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../../ArtinConjecture/SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [ArtinLFunctions/DirichletCharacter](DirichletCharacter.lean) → [ReciprocityModels/Hypotheses](../../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) |
 | ArtinConjecture | 1 | [ArtinLFunctions/DirichletCharacter](DirichletCharacter.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../../ArtinConjecture/SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | InducedParameters | 1 | [ArtinLFunctions/GaloisFamilyUnique](GaloisFamilyUnique.lean) → [InducedParameters/Conductors](../InducedParameters/Conductors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

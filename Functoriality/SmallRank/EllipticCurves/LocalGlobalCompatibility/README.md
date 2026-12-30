@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusRoots](FrobeniusRoots.lean), imported 
 
 [LocalGlobalCompatibility/FrobeniusRoots](FrobeniusRoots.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusRoots.lean](FrobeniusRoots.lean#L740) at line 740
+## Statement of `exists_add_mul_roots_eq`
 
-~~~lean
-theorem totallyRealFieldWithFrobenius_of_solvable (h : WeilDeligneTheory.SolvableExtPrescribedCompletions) : TotallyRealFieldWithFrobenius := totallyRealFieldWithFrobenius_of (WeilDeligneTheory.a21 h)
-~~~
+In this directory, [LocalGlobalCompatibility.ConstantTraceCosets](ConstantTraceCosets.lean#L140) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTraceCosets.lean](ConstantTraceCosets.lean#L944) at line 944
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem weilDeligne_param_eq_at_place {x : Pt} (ρ : Rep 2 ℤ_[l]) (ι : Ql l ≃+* ℂ) (hom : IsHom (Gal x.k) ρ)
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , \alpha + \beta = c \land \alpha \cdot \beta = 1 \land \mathsf{rt} \thinspace c = \lbrace \alpha , \beta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_mul_roots_eq
+    (c : ℂ) :
+    ∃ α β, α + β = c ∧ α * β = 1 ∧ rt c = {α, β}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusRoots"]
+    m1["ConstantTraceCosets"]
+    m2["Statement"]
+    m3["ParameterOperations"]
+    m4["TateModule"]
+    m5["StatementComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalCompatibility.FrobeniusRoots](FrobeniusRoots.lean) · [LocalGlobalCompatibility.ConstantTraceCosets](ConstantTraceCosets.lean) · [LocalGlobalCompatibility.Statement](Statement.lean) · [RankOne.ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) · [LocalGlobalCompatibility.TateModule](TateModule.lean) · [Conductor.StatementComparison](../Conductor/StatementComparison.lean)
 
 ## Files here
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OverCMFields | 8 | [LocalGlobalCompatibility/EigenvalueStatements](EigenvalueStatements.lean) → [OverCMFields/ConductorStatements](../OverCMFields/ConductorStatements.lean) |
 | HasseWeil | 6 | [LocalGlobalCompatibility/FrobeniusRoots](FrobeniusRoots.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) |
 | Reciprocity | 6 | [LocalGlobalCompatibility/FrobeniusRoots](FrobeniusRoots.lean) → [CMFields/ComplexConjugation](../../../../Reciprocity/RegularWeight/NumberFields/CMFields/ComplexConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LargeLevels](LargeLevels.lean), imported by [Ev
 
 [GaloisPoints/LargeLevels](LargeLevels.lean) → [RankInduction/Levels](../EveryField/RankInduction/Levels.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LargeLevels.lean](LargeLevels.lean#L83) at line 83
+## Statement of `defect_one`
 
-~~~lean
-theorem eventually_detects {k V : Type} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-~~~
+In this directory, [GaloisPoints.GroupIdentities](GroupIdentities.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupIdentities.lean](GroupIdentities.lean#L71) at line 71
+- $( j \thinspace y )$
 
-~~~lean
-theorem defect_last (t : Fin (n + 1) → R) (x y) : defect t (.last n) x y =
-~~~
+The conclusion is
+
+$$
+\mathsf{defect} \thinspace t \thinspace j \thinspace 1 \thinspace y = 0 \land \mathsf{defect} \thinspace t \thinspace j \thinspace y \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem defect_one
+    (j y) :
+    defect t j 1 y = 0 ∧ defect t j y 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TriangularAlgebra"]
+    m1["GroupIdentities"]
+    m2["BigCell"]
+    m3["Basic"]
+    m4["Restriction"]
+    m5["PointLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.TriangularAlgebra](TriangularAlgebra.lean) · [GaloisPoints.GroupIdentities](GroupIdentities.lean) · [BigCell.BigCell](../../AllFieldsProofs/GaloisPoints/BigCell/BigCell.lean) · [TwistedMatrixGroup.Basic](../../AllFieldsProofs/GaloisPoints/TwistedMatrixGroup/Basic.lean) · [GaloisPoints.Restriction](Restriction.lean) · [FlagPaths.PointLift](FlagPaths/PointLift.lean)
 
 ## Subdirectories
 
@@ -134,5 +166,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 103 | [GaloisPoints/GroupIdentities](GroupIdentities.lean) → [ParallelLoci/Flag](../EveryField/LocalAtP/ParallelLoci/Flag.lean) |
 | Lifts | 22 | [GaloisPoints/DeepPrimeGenerators](DeepPrimeGenerators.lean) → [Restriction/Retractions](../Lifts/LiftingRing/Restriction/Retractions.lean) |
 | Assembly | 6 | [GaloisPoints/FlagClosure](FlagClosure.lean) → [Assembly/OrdinarySupport](../Assembly/OrdinarySupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Zero
 
 [Binomial/Main](Main.lean) → [Zeros/Primes](../Primes.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L180) at line 180
+## Statement of `box_thick`
 
-~~~lean
-theorem binomial [C.Wide] [C.Subadditive] [C.Cancels] [C.Composes] [C.Flat] [C.Spreads] [C.Sharp] [Riemann] (g : S.Gives C.energy)
-~~~
+In this directory, [Binomial.LayerSlope](LayerSlope.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowProfiles.lean](NarrowProfiles.lean#L177) at line 177
+- $( a \thinspace b : \mathbb{R} )$
 
-~~~lean
-theorem eventually_height_narrowProfile_le (p : 0 < t) (l : t ^ 2 * χ.rOut < c) {w : ℝ} (n : 0 ≤ w) :
-~~~
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , 0 \lt p \land C . \mathsf{box} \thinspace p \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem box_thick
+    (a b : ℝ) :
+    ∃ p : ℕ, 0 < p ∧ C.box p a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NarrowProfiles"]
+    m1["LayerSlope"]
+    m2["Tower"]
+    m3["Energy"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Binomial.NarrowProfiles](NarrowProfiles.lean) · [Binomial.LayerSlope](LayerSlope.lean) · [Binomial.Tower](Tower.lean) · [CurveSquare.Energy](../../CurveSquare/Energy.lean) · [Binomial.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 2 | [Binomial/NarrowProfiles](NarrowProfiles.lean) → [Slopes/Main](../../../FiniteCovers/CostFunction/Slopes/Main.lean) |
 | Primes.lean | 1 | [Binomial/Main](Main.lean) → [Zeros/Primes](../Primes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [GoodPrimes/BoundedLatticeDuration](GoodPrimes/B
 
 [GoodPrimes/BoundedLatticeDuration](GoodPrimes/BoundedLatticeDuration.lean) → [Boundary/BoundaryDecomposition](../MainTheorem/Boundary/BoundaryDecomposition.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GoodPrimes/BoundedLatticeDuration.lean](GoodPrimes/BoundedLatticeDuration.lean#L170) at line 170
+## Statement of `isDiv_iff`
 
-~~~lean
-theorem isBase {P : Type} {c : P → Chain n} {τ : P → ℝ → ℝ} {𝒱 : PointedCone ℝ (P → ℝ)} (f : ∀ p, (c p).IsFixed) (trop : ∀ p, Tropical (c p) (τ p))
-~~~
+In this directory, [Boundary.Basic](Basic.lean#L132) gives the following theorem. Section variables and instances remain in scope.
 
-From [GoodPrimes/Main.lean](GoodPrimes/Main.lean#L162) at line 162
+The conclusion is
 
-~~~lean
-theorem eventually_thick (d : ∃ H, Dominates H h) {b : ℝ} (hb : 1 < b) : ∀ᶠ T in Y.rich, ∀ {F : Type u} [AddCommGroup F] [Module ℝ F] (ν : Norms P F) e t,
-~~~
+$$
+S . \mathsf{IsDiv} \thinspace u \leftrightarrow \exists v , \mathsf{IsDivisor} \thinspace v \land \mathsf{Small} \thinspace S . \mathsf{chain} \thinspace ( u - v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDiv_iff :
+    S.IsDiv u ↔ ∃ v, IsDivisor v ∧ Small S.chain (u - v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionStages"]
+    m1["Boundary.Basic"]
+    m2["ShtukaGraph.Basic"]
+    m3["Cutoff"]
+    m4["InductionStep"]
+    m5["Halves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boundary.InductionStages](InductionStages.lean) · [Boundary.Basic](Basic.lean) · [ShtukaGraph.Basic](../ShtukaGraph/Basic.lean) · [TestFunctions.Cutoff](../../AllRanks/TestFunctions/Cutoff.lean) · [TriangularPlaces.InductionStep](TriangularPlaces/InductionStep.lean) · [UnitHalves.Halves](UnitHalves/Halves.lean)
 
 ## Subdirectories
 
@@ -80,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAtInfinity | 8 | [Leaf/DiagonalContinuation](Leaf/DiagonalContinuation.lean) → [Poles/GoodPlaces](../FormsAtInfinity/Poles/GoodPlaces.lean) |
 | SheafTests | 5 | [GoodPrimes/BoundedLatticeDuration](GoodPrimes/BoundedLatticeDuration.lean) → [TotalSpace/BoundaryVanishing](../SheafTests/TotalSpace/BoundaryVanishing.lean) |
 | ShtukaGraph | 1 | [TriangularPlaces/ModeratePlaces](TriangularPlaces/ModeratePlaces.lean) → [ShtukaGraph/BoundaryPlaces](../ShtukaGraph/BoundaryPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

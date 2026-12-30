@@ -16,17 +16,45 @@ One exit from this directory is [ZeroSetStatement](ZeroSetStatement.lean), impor
 
 [GoodTriples/ZeroSetStatement](ZeroSetStatement.lean) → [FibreDifference/ClosedSetData](../FibreDifference/ClosedSetData.lean) → … 26 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZeroSetStatement.lean](ZeroSetStatement.lean#L12) at line 12
+## Statement of `divisorSubInf_sub_divisorSubInf`
 
-~~~lean
-def BihomogeneousCriterion : Prop :=
-~~~
+In this directory, [GoodTriples.PullbackPointwise](PullbackPointwise.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( A \thinspace B : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem bihomogeneous_criterion_holds : BihomogeneousCriterion := bihomogeneous_criterion_of_moving good_pair_moving_holds
-~~~
+The conclusion is
+
+$$
+\mathsf{DivisorSubInf} \thinspace A \thinspace B - \mathsf{DivisorSubInf} \thinspace B \thinspace A = A - B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorSubInf_sub_divisorSubInf
+    (A B : HDiv k F) :
+    DivisorSubInf A B - DivisorSubInf B A = A - B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SufficiencyFromPullback"]
+    m1["PullbackPointwise"]
+    m2["Pullback"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GoodTriples.SufficiencyFromPullback](SufficiencyFromPullback.lean) · [GoodTriples.PullbackPointwise](PullbackPointwise.lean) · [GoodTriples.Pullback](Pullback.lean) · [GoodTriples.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearSystems | 2 | [GoodTriples/MovingAssembly](MovingAssembly.lean) → [LinearSystems/LongReducedDivisors](../LinearSystems/LongReducedDivisors.lean) |
 | NetClassMap | 2 | [GoodTriples/Main](Main.lean) → [NetClassMap/FromTwoHypotheses](../NetClassMap/FromTwoHypotheses.lean) |
 | Assembly | 1 | [GoodTriples/Main](Main.lean) → [FibreDifference/Part02](../../Assembly/FibreDifference/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

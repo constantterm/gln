@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [DeRham/FiniteGen
 
 [Cancellation/Main](Main.lean) → [FiniteGeneration/Main](../Main.lean) → [DeRham/Main](../../Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `deg_block`
 
-~~~lean
-theorem exists_cancels {ε : ℝ} (pos : 0 < ε) : ∃ ε' > 0, ∀ {Λ : DepthSpace} {P : PrimeDepths Λ} {F : Type} [Field F]
-~~~
+In this directory, [Cancellation.Sections](Sections.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L103) at line 103
+- $( u \thinspace c : \mathbb{R} )$
 
-~~~lean
-theorem exists_val_sections_le [IsSpace W] (apart : IsLoss t S d (P q) 0 0) {g : K} (place : 0 < V.above q {g})
-~~~
+The conclusion is
+
+$$
+\mathsf{Weil} . \mathsf{deg} \thinspace ( \mathsf{block} \thinspace u \thinspace c ) = c / 4
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_block
+    (u c : ℝ) :
+    Weil.deg (block u c) = c / 4
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CollidingPoints"]
+    m1["Sections"]
+    m2["BaseDivisors"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cancellation.CollidingPoints](CollidingPoints.lean) · [Cancellation.Sections](Sections.lean) · [WeakCurve.BaseDivisors](../../../Cover/WeakCurve/BaseDivisors.lean) · [Cancellation.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Cancellation/Main](Main.lean) → [FiniteGeneration/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

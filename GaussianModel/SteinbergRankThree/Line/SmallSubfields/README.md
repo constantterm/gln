@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [Consta
 
 [SmallSubfields/Existence](Existence.lean) → [SmallField/NeutralAutomorphism](../../ConstantExtension/SmallField/NeutralAutomorphism.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L123) at line 123
+## Statement of `B_stretch`
 
-~~~lean
-theorem eventually_forall_mem {α : Type} {A : α → L.Sub ι} (s : TopologicalSpace.IsSeparable (.range A)) (x : ∀ a, N.field (A a))
-~~~
+In this directory, [SmallSubfields.FaithfulFields](FaithfulFields.lean#L29) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem rich : F.field.Rich :=
-~~~
+$$
+( S . \mathsf{stretch} \thinspace \Lambda ) . B = S . B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem B_stretch :
+    (S.stretch Λ).B = S.B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compactness"]
+    m1["FaithfulFields"]
+    m2["OrdinaryMapLaws"]
+    m3["ClassField"]
+    m4["ThetaValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallSubfields.Compactness](Compactness.lean) · [SmallSubfields.FaithfulFields](FaithfulFields.lean) · [Adic.OrdinaryMapLaws](../../Adic/OrdinaryMapLaws.lean) · [Theta.ClassField](../Theta/ClassField.lean) · [SmallSubfields.ThetaValues](ThetaValues.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shimura | 2 | [SmallSubfields/Existence](Existence.lean) → [Shimura/SpecialPointLines](../../Shimura/SpecialPointLines.lean) |
 | Theta | 2 | [SmallSubfields/Statement](Statement.lean) → [Theta/Coordinates](../Theta/Coordinates.lean) |
 | Congruence | 1 | [SmallSubfields/Existence](Existence.lean) → [Congruence/Readings](../../Congruence/Readings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

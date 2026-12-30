@@ -16,17 +16,55 @@ One exit from this directory is [UniformConstants](UniformConstants.lean), impor
 
 [KummerKrasner/UniformConstants](UniformConstants.lean) → [Charts/EndKummerBound](../../../ProPGrothendieckConjecture/SurfaceGroupActions/PadicSimpson/Charts/EndKummerBound.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformConstants.lean](UniformConstants.lean#L139) at line 139
+## Statement of `mem_lifts_of_coeff_mem_subfield`
 
-~~~lean
-theorem higgsConstantsDependOnDegree_of_differentBound (hD : IntegralGeneratorDifferentBound) : HyConstantsDependOnDegree := by
-~~~
+In this directory, [KummerKrasner.Generators](Generators.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generators.lean](Generators.lean#L66) at line 66
+- $\lbrace K : \mathsf{Subfield} \thinspace \mathsf{CC} \rbrace$
 
-~~~lean
-theorem isAlgebraicOverSubfield_FF0_of_FF (S : gaussFieldSetting p CC) {s : CC} (hs : isAlgebraicOverSubfield S.FF s) :
-~~~
+- $\lbrace F : \mathsf{Polynomial} \thinspace \mathsf{CC} \rbrace$
+
+- $( h : \forall n , F . \mathsf{coeff} \thinspace n \in K )$
+
+The conclusion is
+
+$$
+F \in \mathsf{Polynomial} . \mathsf{lifts} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace \mathsf{CC} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lifts_of_coeff_mem_subfield
+    {K : Subfield CC}
+    {F : Polynomial CC}
+    (h : ∀ n, F.coeff n ∈ K) :
+    F ∈ Polynomial.lifts (algebraMap K CC)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubfields"]
+    m1["Generators"]
+    m2["Statement"]
+    m3["UniformConstants"]
+    m4["FiniteGaloisExtension"]
+    m5["SimpleExtensionClosed"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogDerivative.ClosedSubfields](../../GaussFields/HyodoTheorem/LogDerivative/ClosedSubfields.lean) · [KummerKrasner.Generators](Generators.lean) · [GaussFieldsAbelConverse.Statement](../Statement.lean) · [KummerKrasner.UniformConstants](UniformConstants.lean) · [KummerKrasner.FiniteGaloisExtension](FiniteGaloisExtension.lean) · [KummerKrasner.SimpleExtensionClosed](SimpleExtensionClosed.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [KummerKrasner/KummerLimit](KummerLimit.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 3 | [KummerKrasner/KummerLimit](KummerLimit.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
 | HodgeTateWeights | 1 | [KummerKrasner/Generators](Generators.lean) → [GaloisTheory/GaussChainRule](../../HodgeTateWeights/SemilinearTower/GaloisTheory/GaussChainRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

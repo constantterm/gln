@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [NormalizedTraces/Main](Main.lean) → [Weights/WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `cyclotomicTateSenProjection_of_two_le_atEveryPrime`
 
-~~~lean
-theorem cyclotomicTateSenProjection_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : cyclotomicTateSenProjectionAtEveryPrime p := by
-~~~
+In this directory, [NormalizedTraces.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L94) at line 94
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem exists_eq_sub_smul_norm_le_of_components_atEveryPrime (hp3 : 2 ≤ p) {l n : ℕ} (hl : 2 ≤ l) (h : l ≤ n) (γ : baseGaloisGroup p)
-~~~
+Here $\mathbf{N1}$ denotes `cyclotomicTateSenProjectionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicTateSenProjection_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    cyclotomicTateSenProjectionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.NormalizedTraces.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenDataFromTilt.NormalizedTraces.Main"]
+    m3["StepStatements"]
+    m4["WeightsWellDefined"]
+    m5["FiniteExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalizedTraces.Components](Components.lean) · [NormalizedTraces.Main](Main.lean) · [NormalizedTraces.Main](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [SenDataFromTilt.StepStatements](../StepStatements.lean) · [Weights.WeightsWellDefined](../../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [TateSen.FiniteExtension](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorWeights | 2 | [NormalizedTraces/Main](Main.lean) → [SenOperator/SenMatrixExistence](../../SenOperatorWeights/SenOperator/SenMatrixExistence.lean) |
 | AbelRelationChowForm | 1 | [NormalizedTraces/Main](Main.lean) → [GenusZeroDeterminant/JetEigenvectors](../../AbelRelationChowForm/GenusZeroDeterminant/JetEigenvectors.lean) |
 | ClosedGroupsModuloCusps | 1 | [NormalizedTraces/Main](Main.lean) → [SenOperator/PowerSeriesOperator](../../ClosedGroupsModuloCusps/SenOperator/PowerSeriesOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

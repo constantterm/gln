@@ -16,17 +16,53 @@ One exit from this directory is [Conclusion](Conclusion.lean), imported by [Leaf
 
 [SeveralVariables/Conclusion](Conclusion.lean) → [MainTheorems/Splitting](../../MainTheorems/Splitting.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conclusion.lean](Conclusion.lean#L8) at line 8
+## Statement of `inv_rad`
 
-~~~lean
-theorem charpoly_radius_change_of_first_variable (hmid : intermediatePolyradiusData) (h0 : radiusChangeFirstVariable) : radiusChangeSameOperator :=
-~~~
+In this directory, [SeveralVariables.PermutedTateAlgebra](PermutedTateAlgebra.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArbitraryCoordinate.lean](ArbitraryCoordinate.lean#L37) at line 37
+- $( \sigma : \mathsf{Fin} \thinspace g \simeq \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem radiusChangeCoordinate_of (h0 : radiusChangeFirstVariable) : radiusChangeCoordinate := by
-~~~
+- $\lbrace \rho \thinspace \tau : \mathsf{Fin} \thinspace g \to \mathbb{R} \rbrace$
+
+- $( h : \forall i , \tau \thinspace ( \sigma \thinspace i ) = \rho \thinspace i )$
+
+The conclusion is
+
+$$
+\forall j , \rho \thinspace ( \sigma . \mathsf{symm} \thinspace j ) = \tau \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_rad
+    (σ : Fin g ≃ Fin g)
+    {ρ τ : Fin g → ℝ}
+    (h : ∀ i, τ (σ i) = ρ i) :
+    ∀ j, ρ (σ.symm j) = τ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneVariableStatement"]
+    m1["PermutedTateAlgebra"]
+    m2["PermutedData"]
+    m3["EqualPolyradius"]
+    m4["PermutedStableBases"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SeveralVariables.OneVariableStatement](OneVariableStatement.lean) · [SeveralVariables.PermutedTateAlgebra](PermutedTateAlgebra.lean) · [SeveralVariables.PermutedData](PermutedData.lean) · [SeveralVariables.EqualPolyradius](EqualPolyradius.lean) · [SeveralVariables.PermutedStableBases](PermutedStableBases.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [SeveralVariables/Conclusion](Conclusion.lean) → [MainTheorems/Splitting](../../MainTheorems/Splitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

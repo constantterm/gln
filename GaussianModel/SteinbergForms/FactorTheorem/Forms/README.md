@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Model/RationalFr
 
 [Forms/Main](Main.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `exists_reduces`
 
-~~~lean
-theorem _root_.SteinbergForms.Lam.hasForms [HasLabels K] {X : Variety K 𝔾 Point} (e : X.frames = frames K) : X.ground.HasForms Gd.finite False := by
-~~~
+In this directory, [Forms.HalfSpaceReduction](HalfSpaceReduction.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZariskiDenseOrbits.lean](ZariskiDenseOrbits.lean#L235) at line 235
+- $( o : 1 \le R )$
 
-~~~lean
-theorem exists_trials [Nonempty ι] (R : ℕ) : ∃ r > (1 : ℝ≥0), ∀ M : ℕ, ∃ U : Set (ι → SL(m + 1, ℚ_[ℓ])), IsOpen U ∧ 1 ∈ U ∧
-~~~
+The conclusion is
+
+$$
+\exists p : \mathsf{Params} , p . R = R \land p . \mathsf{Reduces} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_reduces
+    (o : 1 ≤ R) :
+    ∃ p : Params, p.R = R ∧ p.Reduces m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearbyBuildingPoint"]
+    m1["HalfSpaceReduction"]
+    m2["ApproximateCombinations"]
+    m3["ZariskiDenseOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Forms.NearbyBuildingPoint](NearbyBuildingPoint.lean) · [Forms.HalfSpaceReduction](HalfSpaceReduction.lean) · [Forms.ApproximateCombinations](ApproximateCombinations.lean) · [Forms.ZariskiDenseOrbits](ZariskiDenseOrbits.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Model | 1 | [Forms/Main](Main.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) |
 | Rotation | 1 | [Forms/ZariskiDenseOrbits](ZariskiDenseOrbits.lean) → [Rotation/SectionValues](../Rotation/SectionValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

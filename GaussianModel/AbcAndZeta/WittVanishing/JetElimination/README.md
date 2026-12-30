@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Vojta/Abc/WittVa
 
 [JetElimination/Main](Main.lean) → [Abc/WittVanishingOnLine](../../Vojta/Abc/WittVanishingOnLine.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L382) at line 382
+## Statement of `exists_renameFirst_mem_smallWherever`
 
-~~~lean
-theorem jet_elimination :
-~~~
+In this directory, [JetElimination.Main](Main.lean#L361) gives the following theorem. Section variables and instances remain in scope.
 
-From [Line.lean](Line.lean#L49) at line 49
+The conclusion is
 
-~~~lean
-theorem eval_eq_zero_of_vanishingOrderGE_on_line {ι κ : Type} [DecidableEq ι]
-~~~
+$$
+\exists h \ne 0 , \mathsf{renameFirst} \thinspace m \thinspace h \in \mathsf{smallWherever} \thinspace p \thinspace Q \thinspace ( N \cdot \theta : \mathbb{N} ) \thinspace \theta \thinspace ( \kappa , 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_renameFirst_mem_smallWherever :
+    ∃ h ≠ 0, renameFirst m h ∈ smallWherever p Q (N * θ : ℕ) θ (κ, 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eliminant"]
+    m1["Main"]
+    m2["LemmasPart03"]
+    m3["Resultant"]
+    m4["Line"]
+    m5["WittVanishingOnLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetElimination.Eliminant](Eliminant.lean) · [JetElimination.Main](Main.lean) · [Compatibility02.LemmasPart03](../../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [Divisibility.Resultant](../../../../ForMathlib/Polynomial/Divisibility/Resultant.lean) · [JetElimination.Line](Line.lean) · [Abc.WittVanishingOnLine](../../Vojta/Abc/WittVanishingOnLine.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | OneDenominator | 1 | [JetElimination/Line](Line.lean) → [OneDenominator/Induction](../OneDenominator/Induction.lean) |
 | Vojta | 1 | [JetElimination/Main](Main.lean) → [Abc/WittVanishingOnLine](../../Vojta/Abc/WittVanishingOnLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

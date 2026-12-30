@@ -16,17 +16,52 @@ One exit from this directory is [Points](Points.lean), imported by [CharacterMai
 
 [MixedTypes/Points](Points.lean) → [SpreadingOut/Chart](../SpreadingOut/Chart.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L68) at line 68
+## Statement of `mem_sub`
 
-~~~lean
-theorem exists_lambda (hT : IsLevel K T) : ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G) (_ : IsFiniteZpModule p G)
-~~~
+In this directory, [MixedTypes.SpreadingIdentities](SpreadingIdentities.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L21) at line 21
+- $( w : \mathsf{fr} . \mathsf{Hyp} \thinspace I \thinspace \chi )$
 
-~~~lean
-class Coef (W : Type) [CommRing W] [IsDomain W] [Algebra ℤ_[p] W] [Algebra W (𝕌 p)] : Prop where
-~~~
+- $\lbrace i \thinspace h \rbrace$
+
+The conclusion is
+
+$$
+h \in \mathsf{fr} . \mathsf{sub} \thinspace I \thinspace \chi \thinspace i \leftrightarrow h \in ( S \thinspace i ) . U \thinspace ( \mathsf{kind} \thinspace I \thinspace i ) \thinspace \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sub
+    (w : fr.Hyp I χ)
+    {i h} :
+    h ∈ fr.sub I χ i ↔ h ∈ (S i).U (kind I i) ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["SpreadingIdentities"]
+    m2["Places"]
+    m3["Chart"]
+    m4["FlippedTypes"]
+    m5["Dominant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MixedTypes.Local](Local.lean) · [MixedTypes.SpreadingIdentities](SpreadingIdentities.lean) · [MixedTypes.Places](Places.lean) · [SpreadingOut.Chart](../SpreadingOut/Chart.lean) · [CriticalTwists.FlippedTypes](../CriticalTwists/FlippedTypes.lean) · [Epsilon.Dominant](../HolomorphicIdentity/Epsilon/Dominant.lean)
 
 ## Subdirectories
 
@@ -100,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HolomorphicIdentity | 11 | [MixedTypes/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [HolomorphicIdentity/IwasawaFunctions](../HolomorphicIdentity/IwasawaFunctions.lean) |
 | CriticalTwists | 4 | [MixedTypes/SpreadingIdentities](SpreadingIdentities.lean) → [CriticalTwists/FlippedTypes](../CriticalTwists/FlippedTypes.lean) |
 | SpreadingOut | 1 | [MixedTypes/Points](Points.lean) → [SpreadingOut/Chart](../SpreadingOut/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

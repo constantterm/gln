@@ -16,17 +16,48 @@ One exit from this directory is [RepresentationDefs](RepresentationDefs.lean), i
 
 [Patching/RepresentationDefs](RepresentationDefs.lean) → [GaloisRepresentations/Polarisation](../Polarisation.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RepresentationDefs.lean](RepresentationDefs.lean#L12) at line 12
+## Statement of `exists_test`
 
-~~~lean
-structure PreRep extends ArtinSoluble.R.Main.LocalExt X.Λ where
-~~~
+In this directory, [Patching.UniquenessCocycles](UniquenessCocycles.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L13) at line 13
+- $\lbrace V : \mathsf{Submodule} \thinspace k \thinspace ( G \to k ) \rbrace$
 
-~~~lean
-theorem Adapted.trace_eq [CharZero k] {A' : Type} [CommRing A'] [CA.IsCNL A'] {_ : Algebra A' k} {W' : MatRep K.toSubgroup ν k}
-~~~
+- $( \mathsf{hV} : V . \mathsf{FG} )$
+
+The conclusion is
+
+$$
+\exists X : \mathsf{Finset} \thinspace G , \forall f \in V , ( \forall x \in X , f \thinspace x = 0 ) \to f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_test
+    {V : Submodule k (G → k)}
+    (hV : V.FG) :
+    ∃ X : Finset G, ∀ f ∈ V, (∀ x ∈ X, f x = 0) → f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixRepresentation"]
+    m1["UniquenessCocycles"]
+    m2["CocycleValues"]
+    m3["UniquenessTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Representations.MatrixRepresentation](../../../SelmerGroups/Representations/MatrixRepresentation.lean) · [Patching.UniquenessCocycles](UniquenessCocycles.lean) · [Density.CocycleValues](../../../Algebra/Density/CocycleValues.lean) · [Patching.UniquenessTraces](UniquenessTraces.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 1 | [Patching/RepresentationDefs](RepresentationDefs.lean) → [Deformation/Representation](../Deformation/Representation.lean) |
 | Divisibility | 1 | [Patching/RepresentationDefs](RepresentationDefs.lean) → [Divisibility/DeepPrimes](../Divisibility/DeepPrimes.lean) |
 | GaloisForms | 1 | [Patching/RepresentationDefs](RepresentationDefs.lean) → [GaloisForms/Irreducibility](../GaloisForms/Irreducibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

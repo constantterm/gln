@@ -16,17 +16,45 @@ One exit from this directory is [EmbeddedTube](EmbeddedTube.lean), imported by [
 
 [Tube/EmbeddedTube](EmbeddedTube.lean) → [Model/GenericLimit](../../Model/GenericLimit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddedTube.lean](EmbeddedTube.lean#L51) at line 51
+## Statement of `locals_congr`
 
-~~~lean
-theorem _root_.SteinbergForms.Factor.embeds_of_central {K : Type} [NontriviallyNormedField K] (s : Split D' Scal K) (c : IsCompact V₀)
-~~~
+In this directory, [Tube.SumOfSolutions](SumOfSolutions.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( h : j . \mathsf{Same} \thinspace j^{\prime} )$
 
-~~~lean
-def canonical₂ (w : Fin 2 → Width) : Cocycle σ (Fin 2 → Hs₂) (Fin 2 → Γ) := .pi fun k => canonical (w k)
-~~~
+The conclusion is
+
+$$
+\mathsf{locals} \thinspace L \thinspace B \thinspace R \thinspace j = \mathsf{locals} \thinspace L \thinspace B \thinspace R \thinspace j^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem locals_congr
+    (h : j.Same j') :
+    locals L B R j = locals L B R j'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSection"]
+    m1["SumOfSolutions"]
+    m2["NarrowSections"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tube.LocalSection](LocalSection.lean) · [Tube.SumOfSolutions](SumOfSolutions.lean) · [Tube.NarrowSections](NarrowSections.lean) · [Tube.Main](Main.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Forms | 5 | [Tube/Main](Main.lean) → [Forms/SurjectivePower](../Forms/SurjectivePower.lean) |
 | Model | 1 | [Tube/EmbeddedTube](EmbeddedTube.lean) → [Model/GenericLimit](../../Model/GenericLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

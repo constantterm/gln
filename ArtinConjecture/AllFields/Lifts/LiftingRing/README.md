@@ -16,17 +16,49 @@ One exit from this directory is [Restriction/Retractions](Restriction/Retraction
 
 [Restriction/Retractions](Restriction/Retractions.lean) → [HeckeEigensystems/RamifiedClasses](../HeckeEigensystems/RamifiedClasses.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Restriction/Retractions.lean](Restriction/Retractions.lean#L180) at line 180
+## Statement of `place_mem`
 
-~~~lean
-theorem exists_twist (H : Above b S b' S') (m : w ∈ b.null) : ∃ c : Twist b b' H.le w, ∀ g ∈ inertiaOff F'.G S'.set, c.m g = 0 := by
-~~~
+In this directory, [LiftingRing.CarryCocycle](CarryCocycle.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Duality/OverField.lean](Duality/OverField.lean#L197) at line 197
+- $\lbrace w : \mathsf{Place} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_image {r : MatRep F.G ι k} (hr : r.IsRep A S.set) (int : ∀ g i l, r g i l ∈ (algebraMap A k).range) :
-~~~
+The conclusion is
+
+$$
+( F . \mathsf{prime} \thinspace w ) . \mathsf{place} \in S \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_mem
+    {w : Place p} :
+    (F.prime w).place ∈ S ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CarryCocycle"]
+    m2["Lemmas"]
+    m3["DeepPrimeGenerators"]
+    m4["Retractions"]
+    m5["CompleteNoetherian"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingRing.Defs](Defs.lean) · [LiftingRing.CarryCocycle](CarryCocycle.lean) · [Monodromy.Lemmas](../../Monodromy/Lemmas.lean) · [GaloisPoints.DeepPrimeGenerators](../../GaloisPoints/DeepPrimeGenerators.lean) · [Restriction.Retractions](Restriction/Retractions.lean) · [LiftingRing.CompleteNoetherian](CompleteNoetherian.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Patterns | 1 | [LiftingRing/SetDefs](SetDefs.lean) → [Patterns/LiftDefs](../Patterns/LiftDefs.lean) |
 | Sheets | 1 | [LiftingRing/SetDefs](SetDefs.lean) → [Sheets/Defs](../Sheets/Defs.lean) |
 | TameLevel | 1 | [Duality/OverField](Duality/OverField.lean) → [TorusAction/TorusOperators](../TameLevel/TorusAction/TorusOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

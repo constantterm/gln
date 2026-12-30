@@ -16,17 +16,56 @@ One exit from this directory is [FixedGraph](FixedGraph.lean), imported by [Abso
 
 [Existence/FixedGraph](FixedGraph.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedGraph.lean](FixedGraph.lean#L16) at line 16
+## Statement of `one_le_nv_of_isStableConnectedShape`
 
-~~~lean
-theorem ex_fix (hCu : Cusp_Cut p) (hCo : Con_Cut) (hCv : Cov_Cut) (hCp : Cpl_Cut p) : Fix_Cut p := by
-~~~
+In this directory, [Existence.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GluedDatum.lean](GluedDatum.lean#L18) at line 18
+- $\lbrace k \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ex_re (hIs : ExtensionIsoFromTowers p) (hV : Crv_Cut p) : Re_Cut p := by
-~~~
+- $\lbrace S : \mathbf{N1} \thinspace k \thinspace n \rbrace$
+
+- $( \mathsf{hS} : \mathbf{N2} \thinspace S )$
+
+- $( v : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
+
+Here $\mathbf{N1}$ denotes `NodalGraphShape`, $\mathbf{N2}$ denotes `IsStableConnectedShape`.
+
+The conclusion is
+
+$$
+1 \le S . \mathsf{nv} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_nv_of_isStableConnectedShape
+    {k n : ℕ}
+    {S : NodalGraphShape k n}
+    (hS : IsStableConnectedShape S)
+    (v : Fin (S.r + 1)) :
+    1 ≤ S.nv v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConverseIntermediate<br/>Statements"]
+    m1["Main"]
+    m2["Existence"]
+    m3["ConverseAnd<br/>Classification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClosedProfiniteNodal.ConverseIntermediateStatements](../ConverseIntermediateStatements.lean) · [Existence.Main](Main.lean) · [Converse.Existence](../../NodalDataProfiniteIntegers/Converse/Existence.lean) · [ClosedProfiniteNodal.ConverseAndClassification](../ConverseAndClassification.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConverseAndClassification.lean | 4 | [Existence/FixedGraph](FixedGraph.lean) → [ClosedProfiniteNodal/ConverseAndClassification](../ConverseAndClassification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

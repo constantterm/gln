@@ -16,17 +16,49 @@ One exit from this directory is [GaloisDescent](GaloisDescent.lean), imported by
 
 [Endomorphisms/GaloisDescent](GaloisDescent.lean) → [FaltingsTheorems/SumOfConjugates](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/FaltingsTheorems/SumOfConjugates.lean) → … 3 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [GaloisDescent.lean](GaloisDescent.lean#L164) at line 164
+## Statement of `comp_single`
 
-~~~lean
-theorem descend_hom : St_descend_hom := by
-~~~
+In this directory, [Endomorphisms.LieAlgebra](LieAlgebra.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexTorusLattice.lean](ComplexTorusLattice.lean#L97) at line 97
+- $( j : \mathsf{Fin} \thinspace g )$
 
-~~~lean
-theorem torsion_points (h₁ : St_count) (h₂ : St_dimension) : St_torsion_points := by
-~~~
+The conclusion is
+
+$$
+f \thinspace \circ ( \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1 : \mathsf{Fin} \thinspace g \to R ) = \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_single
+    (j : Fin g) :
+    f ∘ (Pi.single j 1 : Fin g → R) = Pi.single j 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["LieAlgebra"]
+    m2["HomomorphismSteps"]
+    m3["HypothesesFromGeometry"]
+    m4["BettiHomology"]
+    m5["LieTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroupSchemes.BaseChange](../GroupSchemes/BaseChange.lean) · [Endomorphisms.LieAlgebra](LieAlgebra.lean) · [Statements.HomomorphismSteps](../Statements/HomomorphismSteps.lean) · [Assembly.HypothesesFromGeometry](../Assembly/HypothesesFromGeometry.lean) · [HalfTwist.BettiHomology](../../../../Motives/AbelianVarieties/ClassicalResults/Motives/HalfTwist/BettiHomology.lean) · [HalfTwist.LieTrace](../../../../Motives/AbelianVarieties/ClassicalResults/Motives/HalfTwist/LieTrace.lean)
 
 ## Files here
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 54 | [Endomorphisms/ComplexTorusLattice](ComplexTorusLattice.lean) → [FaltingsTheorems/IsogenyNumberField](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/FaltingsTheorems/IsogenyNumberField.lean) |
 | Assembly | 30 | [Endomorphisms/PowerSums](PowerSums.lean) → [Assembly/HypothesesFromFaltings](../Assembly/HypothesesFromFaltings.lean) |
 | AnabelianGeometry | 4 | [Endomorphisms/GaloisDescent](GaloisDescent.lean) → [Jacobians/DescentOfHomomorphisms](../../../../AnabelianGeometry/SectionConjecture/Jacobians/DescentOfHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

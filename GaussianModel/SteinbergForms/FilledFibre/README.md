@@ -16,17 +16,49 @@ One exit from this directory is [Ultralimit/UnitsLargeSets](Ultralimit/UnitsLarg
 
 [Ultralimit/UnitsLargeSets](Ultralimit/UnitsLargeSets.lean) → [Vectors/GaussListTranslation](../Crossing/Vectors/GaussListTranslation.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ultralimit/UnitsLargeSets.lean](Ultralimit/UnitsLargeSets.lean#L189) at line 189
+## Statement of `exists_margin`
 
-~~~lean
-theorem exists_unit {A : Type} [Finite A] {D : A → Divisor n} {a : A → I → X → Bop K} (h : ∀ j, a j ∈ Z.regular (D j))
-~~~
+In this subtree, [Stokes.DivisorWeights](Stokes/DivisorWeights.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreMap/RealTranslation.lean](FibreMap/RealTranslation.lean#L27) at line 27
+- $( p : 0 \lt \mu )$
 
-~~~lean
-theorem Functions.Framed.moves [Datum] [SteinbergRankThree.Datum] {𝓕 : Functions 𝔾c Φ E Fn} (𝓜 : 𝓕.Framed) (c : Local.Choice) :
-~~~
+The conclusion is
+
+$$
+\exists \nu : \mathbb{Q} \ge 0 , ( 0 : \mathbb{R} ) \lt \nu \land \nu + \nu \le \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_margin
+    (p : 0 < μ) :
+    ∃ ν : ℚ≥0, (0 : ℝ) < ν ∧ ν + ν ≤ μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffinoidData"]
+    m1["DivisorWeights"]
+    m2["ZoneEdges"]
+    m3["BerkovichTopology"]
+    m4["SectionBounds"]
+    m5["AffinoidAtlas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stokes.AffinoidData](Stokes/AffinoidData.lean) · [Stokes.DivisorWeights](Stokes/DivisorWeights.lean) · [Hartogs.ZoneEdges](../Leaf/Hartogs/ZoneEdges.lean) · [PotentialTheory.BerkovichTopology](../Leaf/PotentialTheory/BerkovichTopology.lean) · [Stokes.SectionBounds](Stokes/SectionBounds.lean) · [Chow.AffinoidAtlas](Chow/AffinoidAtlas.lean)
 
 ## Subdirectories
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 17 | [FibreMap/RealTranslation](FibreMap/RealTranslation.lean) → [Fibres/WidthPullback](../Crossing/Fibres/WidthPullback.lean) |
 | Local | 14 | [Chow/Defs](Chow/Defs.lean) → [SpecialPoints/ChowHypotheses](../Local/SpecialPoints/ChowHypotheses.lean) |
 | Leaf | 12 | [Mass/Defs](Cells/Mass/Defs.lean) → [Lists/Defs](../Leaf/Lists/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

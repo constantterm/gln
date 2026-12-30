@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Volume/Mai
 
 [ZhangInequality/Main](Main.lean) → [Volume/Main](../Volume/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_eq_of_pairing`
 
-~~~lean
-theorem IsPureComponent.eventually_translate_mem {δ : ℚ_[p]} {F G : MomentField p U} (hF : IsPureComponent δ F)
-~~~
+In this directory, [ZhangInequality.Lagrangian](Lagrangian.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L112) at line 112
+- $( h \iota : \mathsf{IsLagrangian} \thinspace \delta \thinspace \iota )$
 
-~~~lean
-theorem trdeg_le {E : IntermediateField Qbar (MomentField p U)} [FinTrdeg Qbar E] (hE : E ≤ flatField Λ) :
-~~~
+- $\lbrace w \rbrace$
+
+- $( \mathsf{hw} : \forall y , \mathsf{pairing} \thinspace w \thinspace ( \iota \thinspace y ) = 0 )$
+
+The conclusion is
+
+$$
+\exists a , \iota \thinspace a = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_of_pairing
+    (hι : IsLagrangian δ ι)
+    {w}
+    (hw : ∀ y, pairing w (ι y) = 0) :
+    ∃ a, ι a = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lagrangian"]
+    m2["Main"]
+    m3["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TheoremOfTheCube.Defs](../TheoremOfTheCube/Defs.lean) · [ZhangInequality.Lagrangian](Lagrangian.lean) · [Nilsequences.Main](../Nilsequences/Main.lean) · [ZhangInequality.Degree](Degree.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Volume | 1 | [ZhangInequality/Main](Main.lean) → [Volume/Main](../Volume/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [DeterminantDerivative](DeterminantDerivative.le
 
 [Deformations/DeterminantDerivative](DeterminantDerivative.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DeterminantDerivative.lean](DeterminantDerivative.lean#L181) at line 181
+## Statement of `idH.ex`
 
-~~~lean
-theorem ld : LogarithmConvergenceBounds → FamiliesDerivationsFromGenerators → LinearisedRelationProperties → CupProductAlgebra → GoodnessMinorCriterion → FamilyLeadingTerms := by
-~~~
+In this directory, [Deformations.IdealDescentReduction](IdealDescentReduction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorderedRegularity.lean](BorderedRegularity.lean#L198) at line 198
+- $\lbrace f \thinspace f^{\prime} \rbrace$
 
-~~~lean
-theorem go : LogarithmConvergenceBounds → WordsAreLogarithmCombinations → FamiliesDerivationsFromGenerators → RankAtLeastThreeRepresentation → IntegralFamilyIdentityPrinciple → FamilyThickening → Triang…
-~~~
+- $( s : \mathsf{idS} \thinspace t \thinspace f \thinspace f^{\prime} )$
+
+The conclusion is
+
+$$
+\exists a : A , a = f \land \varphi \thinspace a = f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idH.ex
+    {f f'}
+    (s : idS t f f') :
+    ∃ a : A, a = f ∧ φ a = f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationBound"]
+    m1["IdealDescentReduction"]
+    m2["IdealDescent"]
+    m3["ScalarCommutant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Deformations.DerivationBound](DerivationBound.lean) · [Deformations.IdealDescentReduction](IdealDescentReduction.lean) · [Deformations.IdealDescent](IdealDescent.lean) · [Families.ScalarCommutant](../../OnePuncture/Families/ScalarCommutant.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnipotentFunctions | 3 | [Deformations/PartialCoefficientProduct](PartialCoefficientProduct.lean) → [Steps/Part10](../../UnipotentFunctions/Steps/Part10.lean) |
 | MarkedGroups | 2 | [Deformations/DerivationBound](DerivationBound.lean) → [FramesAndDerivations/FirstLoopCondition](../../../MarkedGroups/FramesAndDerivations/FirstLoopCondition.lean) |
 | OnePuncture | 2 | [Deformations/DeterminantDerivative](DeterminantDerivative.lean) → [Families/LeadingTermDual](../../OnePuncture/Families/LeadingTermDual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

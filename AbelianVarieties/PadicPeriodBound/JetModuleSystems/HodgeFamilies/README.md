@@ -16,17 +16,49 @@ One exit from this directory is [SmallFractions](SmallFractions.lean), imported 
 
 [HodgeFamilies/SmallFractions](SmallFractions.lean) → [Levels/ReadingTruncation](../Levels/ReadingTruncation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallFractions.lean](SmallFractions.lean#L14) at line 14
+## Statement of `level_scale_le_top`
 
-~~~lean
-def Frac : Prop := MumfordTateTateForms.AH.All fun {m n k l Δ} T => ∀ (x : UniversalCover₂ Δ.x) (u : Fin n → ℤ), Δ.Hdg (u ·) x → ∀ c r : ℕ, ∃ C : ℕ, ∃ O ∈ 𝓝 x, ∀ C' : ℕ,
-~~~
+In a related module on the import path, [Levels.Scales](../Levels/Scales.lean#L194) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartJetStatements.lean](ChartJetStatements.lean#L16) at line 16
+- $( j \thinspace y )$
 
-~~~lean
-structure Ser (m : ℕ) (ρ : Type) where
-~~~
+The conclusion is
+
+$$
+( c . \mathsf{lv} \thinspace z \thinspace v \thinspace u ) . s \thinspace j \thinspace y \le c . \mathsf{top} . s \thinspace j \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_scale_le_top
+    (j y) :
+    (c.lv z v u).s j y ≤ c.top.s j y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReadingTruncation"]
+    m1["Scales"]
+    m2["SmallFractions"]
+    m3["Statement"]
+    m4["SlowlyGrowingDepths"]
+    m5["Heights"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m1 --> m4
+    m1 --> m5
+```
+
+[Levels.ReadingTruncation](../Levels/ReadingTruncation.lean) · [Levels.Scales](../Levels/Scales.lean) · [HodgeFamilies.SmallFractions](SmallFractions.lean) · [HodgeFamilies.Statement](Statement.lean) · [Levels.SlowlyGrowingDepths](../Levels/SlowlyGrowingDepths.lean) · [SubstitutionMatrices.Heights](../SubstitutionMatrices/Heights.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Parts | 2 | [HodgeFamilies/ChartJetStatements](ChartJetStatements.lean) → [Parts/Part01](../Parts/Part01.lean) |
 | Levels | 1 | [HodgeFamilies/SmallFractions](SmallFractions.lean) → [Levels/ReadingTruncation](../Levels/ReadingTruncation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

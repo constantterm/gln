@@ -16,17 +16,48 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Hy
 
 [Weights/Determinant](Determinant.lean) → [Assembly/Part02](../../Assembly/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L58) at line 58
+## Statement of `generator_mem_of_isFreeProPOn`
 
-~~~lean
-theorem e1_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothendieck.Hyperbol…
-~~~
+In this directory, [Weights.ScalarDeterminant](ScalarDeterminant.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Strictness.lean](Strictness.lean#L10) at line 10
+- $( f : \mathsf{Fr} \thinspace p \thinspace O \thinspace x )$
 
-~~~lean
-theorem n5_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothendieck.Hyperbol…
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+x \thinspace i \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generator_mem_of_isFreeProPOn
+    (f : Fr p O x)
+    (i : Fin n) :
+    x i ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicCharacter"]
+    m1["ScalarDeterminant"]
+    m2["EvaluationIndependence"]
+    m3["LogDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Weights.CyclotomicCharacter](CyclotomicCharacter.lean) · [Weights.ScalarDeterminant](ScalarDeterminant.lean) · [Weights.EvaluationIndependence](EvaluationIndependence.lean) · [Weights.LogDeterminant](LogDeterminant.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Weights/Characters](Characters.lean) → [Assembly/Part02](../../Assembly/Part02.lean) |
 | FieldMaps | 2 | [Weights/Determinant](Determinant.lean) → [WeightOneKernel/Elements](../../FieldMaps/WeightOneKernel/Elements.lean) |
 | CurvesOverTowers | 1 | [Weights/LogDeterminant](LogDeterminant.lean) → [MatchedSubgroups/Main](../../../CurvesOverTowers/KummerClasses/MatchedSubgroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

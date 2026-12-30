@@ -16,17 +16,62 @@ One exit from this directory is [Towers](Towers.lean), imported by [Assembly/Rec
 
 [SiegelStratum/Towers](Towers.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Towers.lean](Towers.lean#L547) at line 547
+## Statement of `bdd_iff`
 
-~~~lean
-theorem siegel_data_of_zigzag : Classicality.T.SiegelDataOfZigzag := SiegelStratumAssembly.siegel_stratum_data
-~~~
+In this directory, [SiegelStratum.Towers](Towers.lean#L377) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryStratum.lean](UnitaryStratum.lean#L84) at line 84
+- $( \mathsf{hL} : T . \mathsf{TwLaw} )$
 
-~~~lean
-theorem siegel_stratum_unitary : Classicality.T.SiegelStratumInflation := by
-~~~
+$$
+\lbrace T \thinspace T^{\prime} : \mathsf{ComplexTower}_{2} \thinspace R \rbrace
+$$
+
+- $( f : T . \mathsf{Hom} \thinspace T^{\prime} )$
+
+- $( \mathsf{hf} : f . \mathbf{N1} \thinspace U )$
+
+Here $\mathbf{N1}$ denotes `IsEventualQuasiIso`.
+
+The conclusion is
+
+$$
+T . \mathsf{Bdd} \thinspace U \leftrightarrow T^{\prime} . \mathsf{Bdd} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdd_iff
+    (hL : T.TwLaw)
+    {T T' : ComplexTower₂ R}
+    (f : T.Hom T')
+    (hf : f.IsEventualQuasiIso U) :
+    T.Bdd U ↔ T'.Bdd U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelQuasiIsomorphism"]
+    m1["Towers"]
+    m2["LevelChangeMap"]
+    m3["Defs"]
+    m4["WeightStatements"]
+    m5["UnipotentKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SiegelStratum.KernelQuasiIsomorphism](KernelQuasiIsomorphism.lean) · [SiegelStratum.Towers](Towers.lean) · [IntegralDuality.LevelChangeMap](../IntegralDuality/LevelChangeMap.lean) · [Towers.Defs](../Towers/Defs.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [SiegelParabolic.UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean)
 
 ## Files here
 
@@ -61,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [SiegelStratum/Towers](Towers.lean) → [SiegelParabolic/UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) |
 | Families | 2 | [SiegelStratum/Towers](Towers.lean) → [SiegelStratum/Main](../../Families/SiegelStratum/Main.lean) |
 | CohomologyBounds | 1 | [SiegelStratum/CocyclesAndCoboundaries](CocyclesAndCoboundaries.lean) → [CohomologyBounds/FiveLemma](../CohomologyBounds/FiveLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

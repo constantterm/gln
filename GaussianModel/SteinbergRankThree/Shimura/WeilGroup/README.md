@@ -16,17 +16,45 @@ One exit from this directory is [ThetaCodeGraph](ThetaCodeGraph.lean), imported 
 
 [WeilGroup/ThetaCodeGraph](ThetaCodeGraph.lean) → [PrimeLabels/Main](../../../LanglandsGroup/PrimeLabels/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaCodeGraph.lean](ThetaCodeGraph.lean#L117) at line 117
+## Statement of `like_conjugate_iff`
 
-~~~lean
-theorem sharp : (H.artin f fields).Sharp N := by
-~~~
+In this directory, [WeilGroup.SharpMapUniqueness](SharpMapUniqueness.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinMap.lean](ArtinMap.lean#L13) at line 13
+- $( s : A . \mathsf{Sharp} \thinspace N )$
 
-~~~lean
-structure Artin.IsTrue (A : Artin Z F) (N : Cover Θ Z) (div : Place F → L.Div) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{Like} \thinspace ( \mathsf{conjugate} \thinspace g \thinspace A ) \thinspace A \leftrightarrow g \in A . \mathsf{group}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem like_conjugate_iff
+    (s : A.Sharp N) :
+    Like (conjugate g A) A ↔ g ∈ A.group
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCodeGraph"]
+    m1["SharpMapUniqueness"]
+    m2["PrimeNorms"]
+    m3["GaloisAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeilGroup.ThetaCodeGraph](ThetaCodeGraph.lean) · [WeilGroup.SharpMapUniqueness](SharpMapUniqueness.lean) · [WeilGroup.PrimeNorms](PrimeNorms.lean) · [WeilGroup.GaloisAction](GaloisAction.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DecompositionGroups | 2 | [WeilGroup/ArtinMap](ArtinMap.lean) → [DecompositionGroups/InducedEulerFactors](../DecompositionGroups/InducedEulerFactors.lean) |
 | SpecialPointLines.lean | 2 | [WeilGroup/Main](Main.lean) → [Shimura/SpecialPointLines](../SpecialPointLines.lean) |
 | ConstantExtension | 1 | [WeilGroup/ThetaCodeGraph](ThetaCodeGraph.lean) → [ConstantExtension/ArtinMap](../../ConstantExtension/ArtinMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

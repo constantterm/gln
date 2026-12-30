@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ConjugateMultiplicity/Main](Main.lean) → [LayerMultiplicity/Main](../LayerMultiplicity/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `main`
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.conjMultN_holds : ArtinGalois.CharacterRestrictionTraces.ConjMultN := by
-~~~
+In this directory, [ConjugateMultiplicity.ConjugateSum](ConjugateSum.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateSum.lean](ConjugateSum.lean#L25) at line 25
+- $( \mathsf{hM} : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Main} )$
 
-~~~lean
-theorem main (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hO : ArtinGalois.E.Ops) : ArtinGalois.CharacterRestrictionTraces.ConjMult := by
-~~~
+- $( \mathsf{hO} : \mathsf{ArtinGalois} . E . \mathsf{Ops} )$
+
+Here $\mathbf{N1}$ denotes `LocalGlobalCompatibilityInputs`, $\mathbf{N2}$ denotes `CharacterRestrictionTraces`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N2} . \mathsf{ConjMult}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main
+    (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main)
+    (hO : ArtinGalois.E.Ops) :
+    ArtinGalois.CharacterRestrictionTraces.ConjMult
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalSteps"]
+    m1["ConjugateSum"]
+    m2["WeakTransfers"]
+    m3["IdentityRestriction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConjugateMultiplicity.LocalSteps](LocalSteps.lean) · [ConjugateMultiplicity.ConjugateSum](ConjugateSum.lean) · [SatakeData.WeakTransfers](../../HeckeAlgebras/SatakeData/WeakTransfers.lean) · [Transfer.IdentityRestriction](../Transfer/IdentityRestriction.lean) · [ConjugateMultiplicity.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LayerMultiplicity | 1 | [ConjugateMultiplicity/Main](Main.lean) → [LayerMultiplicity/Main](../LayerMultiplicity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

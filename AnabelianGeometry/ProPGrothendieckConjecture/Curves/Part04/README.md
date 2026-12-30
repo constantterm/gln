@@ -16,17 +16,47 @@ One exit from this directory is [Part12](Part12.lean), imported by [CurvesPositi
 
 [Part04/Part12](Part12.lean) → [FirstLemmas/Part02](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part02.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part12.lean](Part12.lean#L163) at line 163
+## Statement of `s0_sub`
 
-~~~lean
-theorem s0_holds : S0 := by
-~~~
+In this directory, [Part04.Part13](Part13.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part14.lean](Part14.lean#L7) at line 7
+- $( a \thinspace b : F )$
 
-~~~lean
-theorem st_of (s0 : S0) : ST := by
-~~~
+The conclusion is
+
+$$
+v \thinspace ( a - b ) \le \mathsf{max} \thinspace ( v \thinspace a ) \thinspace ( v \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem s0_sub
+    (a b : F) :
+    v (a - b) ≤ max (v a) (v b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part13"]
+    m2["Part04"]
+    m3["Part12"]
+    m4["Part15"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Part04.Part13](Part13.lean) · [Statements.Part04](../Statements/Part04.lean) · [Part04.Part12](Part12.lean) · [Part05.Part15](../Part05/Part15.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part05 | 19 | [Part04/Main](Main.lean) → [Part05/Main](../Part05/Main.lean) |
 | LemmasTwentyOne | 17 | [Part04/CharacterRootsTransfer](CharacterRootsTransfer.lean) → [Section23/Part04](../LemmasTwentyOne/Section23/Part04.lean) |
 | LemmasTwo | 16 | [Part04/Part12](Part12.lean) → [FirstLemmas/Part02](../../LemmasTwo/Part26/CurvesPositiveCharacteristic/FirstLemmas/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

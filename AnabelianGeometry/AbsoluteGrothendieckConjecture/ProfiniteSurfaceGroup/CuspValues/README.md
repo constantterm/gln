@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspValues/Main](Main.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `perm_mul_mul_inv_apply`
 
-~~~lean
-theorem character_values_on_cusp_elements : Val_Cut := by
-~~~
+In this directory, [CuspValues.RelatorSpan](RelatorSpan.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetOrbits.lean](CosetOrbits.lean#L95) at line 95
+- $( a \thinspace b \thinspace c : \mathsf{Equiv} . \mathsf{Perm} \thinspace X )$
 
-~~~lean
-theorem cusp_pow_inv_coset_eq_iff {n1 : ℕ} {cb : Fin n1 → Fin n} {tb : Fin n1 → F} (hL : ListsCuspDoubleCosets x U cb tb) {b b' : Fin n1}
-~~~
+- $( u : X )$
+
+The conclusion is
+
+$$
+( a \cdot b \cdot c )^{-1} \thinspace u = c^{-1} \thinspace ( b^{-1} \thinspace ( a^{-1} \thinspace u ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perm_mul_mul_inv_apply
+    (a b c : Equiv.Perm X)
+    (u : X) :
+    (a * b * c)⁻¹ u = c⁻¹ (b⁻¹ (a⁻¹ u))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelatorGenerators"]
+    m1["RelatorSpan"]
+    m2["CosetOrbits"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CuspValues.RelatorGenerators](RelatorGenerators.lean) · [CuspValues.RelatorSpan](RelatorSpan.lean) · [CuspValues.CosetOrbits](CosetOrbits.lean) · [WordLifting.Main](../../CurveGroupPresentation/WordLifting/Main.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 1 | [CuspValues/CosetOrbits](CosetOrbits.lean) → [WordLifting/Main](../../CurveGroupPresentation/WordLifting/Main.lean) |
 | Foundations | 1 | [CuspValues/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | Main.lean | 1 | [CuspValues/Main](Main.lean) → [ProfiniteSurfaceGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

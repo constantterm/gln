@@ -16,11 +16,50 @@ One exit from this directory is [Sheets/Main](Sheets/Main.lean), imported by [Fa
 
 [Sheets/Main](Sheets/Main.lean) → [DegreeOnePoint/RowsOfJets](../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sheets/Main.lean](Sheets/Main.lean#L18) at line 18
+## Statement of `boxExponent_inj`
 
-~~~lean
-theorem oEnt' : EntriesAtConjugatePoints := oEnt oPres' oSer (oGal oFix oDeck)
-~~~
+In this subtree, [Sheets.Inverse](Sheets/Inverse.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace o : \mathsf{Fin} \thinspace n \to \mathbb{N} \rbrace$
+
+- $\lbrace m \thinspace m^{\prime} : \forall i , \mathsf{Fin} \thinspace ( o \thinspace i ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{oInvMMon} \thinspace m = \mathsf{oInvMMon} \thinspace m^{\prime} \leftrightarrow m = m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boxExponent_inj
+    {o : Fin n → ℕ}
+    {m m' : ∀ i, Fin (o i)} :
+    oInvMMon m = oInvMMon m' ↔ m = m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Inverse"]
+    m2["Main"]
+    m3["FixedElements"]
+    m4["RowsOfJets"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Sheets.Defs](Sheets/Defs.lean) · [Sheets.Inverse](Sheets/Inverse.lean) · [Sheets.Main](Sheets/Main.lean) · [Sheets.FixedElements](Sheets/FixedElements.lean) · [DegreeOnePoint.RowsOfJets](../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean)
 
 ## Subdirectories
 
@@ -47,5 +86,3 @@ theorem oEnt' : EntriesAtConjugatePoints := oEnt oPres' oSer (oGal oFix oDeck)
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 1 | [Sheets/Main](Sheets/Main.lean) → [DegreeOnePoint/RowsOfJets](../../../PadicPeriodBound/TranscendenceDegreeOne/Families/DegreeOnePoint/RowsOfJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [RestrictedTensorProducts/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `mk_zero`
 
-~~~lean
-theorem result : Result := ⟨universal, fun F _ _ => ⟨Join.factorisation F steps, fun _ _ _ l => Join.uniqueness F steps l⟩⟩
-~~~
+In this directory, [RestrictedTensorProducts.LocalOperators](LocalOperators.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGroups.lean](LocalGroups.lean#L227) at line 227
+- $( f : V )$
 
-~~~lean
-theorem generate : Generate := by
-~~~
+The conclusion is
+
+$$
+( W . \mathsf{submoduleOf} \thinspace V ) . \mathsf{mkQ} \thinspace f = 0 \leftrightarrow f . 1 \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_zero
+    (f : V) :
+    (W.submoduleOf V).mkQ f = 0 ↔ f.1 ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["LocalOperators"]
+    m2["Archimedean"]
+    m3["SumOfImages"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RestrictedTensorProducts.Steps](Steps.lean) · [RestrictedTensorProducts.LocalOperators](LocalOperators.lean) · [ModelComparison.Archimedean](../../../Functoriality/Statements/AutomorphicForms/ModelComparison/Archimedean.lean) · [LanglandsQuotients.SumOfImages](../../../Functoriality/Statements/RealGroups/LanglandsQuotients/SumOfImages.lean) · [RestrictedTensorProducts.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 2 | [RestrictedTensorProducts/LocalGroups](LocalGroups.lean) → [MaassForms/BorelDerivatives](../MaassForms/BorelDerivatives.lean) |
 | Main.lean | 1 | [RestrictedTensorProducts/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | NonSemisimple | 1 | [RestrictedTensorProducts/Main](Main.lean) → [NonSemisimple/IwahoriFixedVectors](../NonSemisimple/IwahoriFixedVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [GlobalGodementJacquet](GlobalGodementJacquet.le
 
 [ArchimedeanModels/GlobalGodementJacquet](GlobalGodementJacquet.lean) → [MatrixFourierTransform/SchwartzContinuity](../Proofs/ArchimedeanModels/HarmonicAnalysis/MatrixFourierTransform/SchwartzContinuity.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GlobalGodementJacquet.lean](GlobalGodementJacquet.lean#L13) at line 13
+## Statement of `root_bd`
 
-~~~lean
-def tE {m : ℕ} (b : (Fin m → RankinSelbergDefinitions.EE k) → ℂ) (u : Fin m → RankinSelbergDefinitions.EE k) : ℂ := ∫ x, conj (ee (x ⬝ᵥ u)) * b x
-~~~
+In a related module on the import path, [ArchimedeanGodementJacquet.CuspidalClass](../Proofs/ArchimedeanModels/LFunctions/ArchimedeanGodementJacquet/CuspidalClass.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapelliIdentity.lean](CapelliIdentity.lean#L8) at line 8
+- $( q : \mathbb{C} [ X ] )$
 
-~~~lean
-def columnDeterminant (A : Fin n → Fin n → R) : R := ∑ σ : Perm (Fin n), (σ.sign : ℤ) • ((List.finRange n).map fun b => A (σ b) b).prod
-~~~
+- $( \mathsf{hq} : q \ne 0 )$
+
+The conclusion is
+
+$$
+\exists R : \mathbb{R} , \forall s : \mathbb{C} , R \lt s . \mathsf{re} \to q . \mathsf{eval} \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_bd
+    (q : ℂ[X])
+    (hq : q ≠ 0) :
+    ∃ R : ℝ, ∀ s : ℂ, R < s.re → q.eval s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaDerivatives"]
+    m1["CuspidalClass"]
+    m2["KernelAdjoints"]
+    m3["BoundedKernelOperators"]
+    m4["Convergence"]
+    m5["AnnihilatingKernel"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[ArchimedeanModels.ZetaDerivatives](ZetaDerivatives.lean) · [ArchimedeanGodementJacquet.CuspidalClass](../Proofs/ArchimedeanModels/LFunctions/ArchimedeanGodementJacquet/CuspidalClass.lean) · [ArchimedeanModels.KernelAdjoints](KernelAdjoints.lean) · [ArchimedeanModels.BoundedKernelOperators](BoundedKernelOperators.lean) · [ArchimedeanGodementJacquet.Convergence](../Proofs/ArchimedeanModels/LFunctions/ArchimedeanGodementJacquet/Convergence.lean) · [ArchimedeanGodementJacquet.AnnihilatingKernel](../Proofs/ArchimedeanModels/LFunctions/ArchimedeanGodementJacquet/AnnihilatingKernel.lean)
 
 ## Files here
 
@@ -112,5 +147,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 4 | [ArchimedeanModels/CapelliZetaIntegrals](CapelliZetaIntegrals.lean) → [ArchimedeanConverse/ReducedGammaFactors](../ArchimedeanConverse/ReducedGammaFactors.lean) |
 | ClassicalMaassForms | 2 | [ArchimedeanModels/AdelicKernels](AdelicKernels.lean) → [ClassicalMaassForms/EigenformAdelic](../ClassicalMaassForms/EigenformAdelic.lean) |
 | EisensteinSums | 2 | [ArchimedeanModels/ArchimedeanFactors](ArchimedeanFactors.lean) → [EisensteinSums/GodementJacquetLevelOne](../EisensteinSums/GodementJacquetLevelOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Disc
 
 [DiagonalSchwarz/Main](Main.lean) → [DiscFractions/DiagonalSchwarz](../../DiscFractions/DiagonalSchwarz.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `zone`
 
-~~~lean
-theorem diagonal (two : 2 ≤ m) (L : Setting K (m + 1) Γ G) (v : Leaf.Vertex m) (A₀ : Leaf.Annulus) {V₀ : Finset Rim} (ne : V₀.Nonempty) {W}
-~~~
+In this directory, [DiagonalSchwarz.Regions](Regions.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductReadings.lean](ProductReadings.lean#L83) at line 83
+- $( h : \mathsf{Clear} \thinspace W \thinspace B )$
 
-~~~lean
-theorem lowAt {x x' : G × Pt (m + 1)} {γ} {U : Set G} (c : γ ∈ F) (x₁ : x'.1 = L.toG γ * x.1) (x₂ : apart (L.toSL γ • x.2) x'.2 ≤ S.wide) (i : x.2 ∈ B₁)
-~~~
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall A : \mathsf{Leaf} . \mathsf{Annulus} , \mathsf{above} \thinspace A \thinspace B \subseteq A . \mathsf{zone} \thinspace 0 \thinspace W \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zone
+    (h : Clear W B) :
+    ∃ c > 0, ∀ A : Leaf.Annulus, above A B ⊆ A.zone 0 W c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Regions"]
+    m2["Runge"]
+    m3["BallAffinoid"]
+    m4["SchwarzStep"]
+    m5["WeightBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiagonalSchwarz.Defs](Defs.lean) · [DiagonalSchwarz.Regions](Regions.lean) · [Hartogs.Runge](../../../Leaf/Hartogs/Runge.lean) · [Cells.BallAffinoid](../BallAffinoid.lean) · [DiagonalSchwarz.SchwarzStep](SchwarzStep.lean) · [DiagonalSchwarz.WeightBounds](WeightBounds.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SharpSchwarz | 5 | [DiagonalSchwarz/Main](Main.lean) → [SharpSchwarz/Main](../SharpSchwarz/Main.lean) |
 | AffinoidFractions | 2 | [DiagonalSchwarz/Main](Main.lean) → [AffinoidFractions/LowerBound](../../AffinoidFractions/LowerBound.lean) |
 | DiscFractions | 1 | [DiagonalSchwarz/Main](Main.lean) → [DiscFractions/DiagonalSchwarz](../../DiscFractions/DiagonalSchwarz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

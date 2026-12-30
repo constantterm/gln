@@ -16,17 +16,44 @@ One exit from this directory is [Archimedean](Archimedean.lean), imported by [Li
 
 [PartnerRepresentation/Archimedean](Archimedean.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Archimedean.lean](Archimedean.lean#L8) at line 8
+## Statement of `ArtinGalois.J6.partnerArch_holds`
 
-~~~lean
-theorem ArtinGalois.J6.partnerArch_holds : ArtinGalois.J6.PartnerArch := by
-~~~
+In this directory, [PartnerRepresentation.Archimedean](Archimedean.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.J5.partnerB2_exists_holds : ArtinGalois.J5.PartnerB2_exists := by
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{J6} . \mathsf{PartnerArch}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.J6.partnerArch_holds :
+    ArtinGalois.J6.PartnerArch
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalCuspidal"]
+    m1["Archimedean"]
+    m2["SatakeParameters"]
+    m3["Main"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspFormSpan.SphericalCuspidal](../../AutomorphicForms/CuspFormSpan/SphericalCuspidal.lean) · [PartnerRepresentation.Archimedean](Archimedean.lean) · [StrongMultiplicityOne.SatakeParameters](../../AutomorphicForms/StrongMultiplicityOne/SatakeParameters.lean) · [InfinitesimalCharacter.Main](../../AutomorphicForms/InfinitesimalCharacter/Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [PartnerRepresentation/Archimedean](Archimedean.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

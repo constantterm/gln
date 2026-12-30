@@ -16,17 +16,57 @@ One exit from this directory is [NoPole](NoPole.lean), imported by [Assembly/Unr
 
 [LocalZeta/NoPole](NoPole.lean) → [UnramifiedCorrespondence/Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoPole.lean](NoPole.lean#L43) at line 43
+## Statement of `rf`
 
-~~~lean
-theorem noPole_holds : NoPole := by
-~~~
+In this directory, [LocalZeta.Rationality](Rationality.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rationality.lean](Rationality.lean#L29) at line 29
+- $( p : \mathbb{C} [ X ] )$
 
-~~~lean
-theorem local_zeta_rationality_holds : RationalMatrixFunctionalEquation := by
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( h : p . \mathsf{natDegree} \le m )$
+
+- $\lbrace t : \mathbb{C} \rbrace$
+
+- $( \mathsf{h0} : t \ne 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{reflect} \thinspace m \thinspace p ) . \mathsf{eval} \thinspace t = t^{m} \cdot p . \mathsf{eval} \thinspace t^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rf
+    (p : ℂ[X])
+    {m : ℕ}
+    (h : p.natDegree ≤ m)
+    {t : ℂ}
+    (h0 : t ≠ 0) :
+    (reflect m p).eval t = t ^ m * p.eval t⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalNorms"]
+    m1["Rationality"]
+    m2["Part04"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FunctionFieldLanglands.LocalNorms](../../Statements/FunctionFieldLanglands/LocalNorms.lean) · [LocalZeta.Rationality](Rationality.lean) · [UnramifiedCorrespondence.Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) · [LocalGammaFactor.Main](../LocalGammaFactor/Main.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [LocalZeta/NoPole](NoPole.lean) → [UnramifiedCorrespondence/Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

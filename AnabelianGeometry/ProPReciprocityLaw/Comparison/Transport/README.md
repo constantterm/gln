@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Transport/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `exists_half`
 
-~~~lean
-theorem taylorClasses : TaylorClasses p := by
-~~~
+In this directory, [Transport.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Symplectic.lean](Symplectic.lean#L57) at line 57
+The conclusion is
 
-~~~lean
-theorem isHamiltonian_of_symplectic (hJ : Jᵀ * riemannForm Q g * J = riemannForm Q g)
-~~~
+$$
+\exists w \in \mathsf{regular} \thinspace h \Phi , w \cdot 2 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_half :
+    ∃ w ∈ regular hΦ, w * 2 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heat"]
+    m1["Transport.Main"]
+    m2["Integration"]
+    m3["FrameCocycle"]
+    m4["Comparison.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Transport.Heat](Heat.lean) · [Transport.Main](Main.lean) · [Transport.Integration](Integration.lean) · [Discs.FrameCocycle](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Discs/FrameCocycle.lean) · [Comparison.Main](../Main.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fontaine | 2 | [Transport/Symplectic](Symplectic.lean) → [Fontaine/Extension](../Fontaine/Extension.lean) |
 | Main.lean | 1 | [Transport/Main](Main.lean) → [Comparison/Main](../Main.lean) |
 | PrimeTwo | 1 | [Transport/Derivations](Derivations.lean) → [CrystallineComparison/WeylOperators](../../PrimeTwo/CrystallineComparison/WeylOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

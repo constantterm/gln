@@ -16,17 +16,64 @@ One exit from this directory is [FiniteDetermination](FiniteDetermination.lean),
 
 [ConjugationContinuity/FiniteDetermination](FiniteDetermination.lean) → [LiftSections/Continuity](../../FundamentalGroups/LiftSections/Continuity.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteDetermination.lean](FiniteDetermination.lean#L79) at line 79
+## Statement of `mem_minpolyRootFinset_iff`
 
-~~~lean
-theorem isFinitelyDetermined_finset (X : Finset M)
-~~~
+In this directory, [ConjugationContinuity.GaloisCorrectionKey](GaloisCorrectionKey.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace F \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem liftContinuity_of_extension (hExt : TowerAutomorphismExtension) : LiftActionContinuous := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace F \thinspace M ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace M ]$
+
+- $( y \thinspace w : M )$
+
+Here $\mathbf{N1}$ denotes `MinpolyRootFinset`.
+
+The conclusion is
+
+$$
+w \in \mathbf{N1} \thinspace F \thinspace M \thinspace y \leftrightarrow \mathsf{aeval} \thinspace w \thinspace ( \mathsf{minpoly} \thinspace F \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_minpolyRootFinset_iff
+    {F M : Type}
+    [Field F]
+    [Field M]
+    [Algebra F M]
+    [Algebra.IsAlgebraic F M]
+    (y w : M) :
+    w ∈ MinpolyRootFinset F M y ↔ aeval w (minpoly F y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientsKey"]
+    m1["GaloisCorrectionKey"]
+    m2["Roots"]
+    m3["Main"]
+    m4["Compactness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConjugationContinuity.CoefficientsKey](CoefficientsKey.lean) · [ConjugationContinuity.GaloisCorrectionKey](GaloisCorrectionKey.lean) · [ConjugationContinuity.Roots](Roots.lean) · [ConjugationContinuity.Main](Main.lean) · [LiftSections.Compactness](../../FundamentalGroups/LiftSections/Compactness.lean)
 
 ## Files here
 
@@ -59,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [ConjugationContinuity/TowerGalois](TowerGalois.lean) → [KummerGenus/FixerOfRoots](../../Curves/KummerGenus/FixerOfRoots.lean) |
 | Assembly | 2 | [ConjugationContinuity/Main](Main.lean) → [GoodReduction/PointPushing](../../Assembly/GoodReduction/PointPushing.lean) |
 | Valuations | 1 | [ConjugationContinuity/TowerGalois](TowerGalois.lean) → [ResidueExtension/Layer02](../../Valuations/ResidueExtension/Layer02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

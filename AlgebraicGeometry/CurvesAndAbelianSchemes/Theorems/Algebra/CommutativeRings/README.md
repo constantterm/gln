@@ -16,17 +16,58 @@ One exit from this directory is [PolynomialRingStandardSmooth](PolynomialRingSta
 
 [CommutativeRings/PolynomialRingStandardSmooth](PolynomialRingStandardSmooth.lean) → [EndomorphismDegree/JacobianMultiplicativeOfNeZero](../../AbelianVarieties/EndomorphismDegree/JacobianMultiplicativeOfNeZero.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialRingStandardSmooth.lean](PolynomialRingStandardSmooth.lean#L79) at line 79
+## Statement of `eq_zero_or_eq_one_of_isIdempotentElem`
 
-~~~lean
-theorem MvPolynomial.isStandardSmoothOfRelativeDimension_natCard
-~~~
+In this directory, [CommutativeRings.FiniteEquivalenceRelationQuotient](FiniteEquivalenceRelationQuotient.lean#L273) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteEquivalenceRelationQuotient.lean](FiniteEquivalenceRelationQuotient.lean#L2475) at line 2475
+- $[ \mathsf{IsLocalRing} \thinspace C ]$
 
-~~~lean
-theorem RingHom.isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
-~~~
+- $\lbrace e : A \rbrace$
+
+- $( \mathsf{he} : \mathbf{N1} \thinspace e )$
+
+- $( \mathsf{hst} : \mathsf{algebraMap} \thinspace A \thinspace B \thinspace e = t \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `IsIdempotentElem`.
+
+The conclusion is
+
+$$
+e = 0 \lor e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_or_eq_one_of_isIdempotentElem
+    [IsLocalRing C]
+    {e : A}
+    (he : IsIdempotentElem e)
+    (hst : algebraMap A B e = t e) :
+    e = 0 ∨ e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteEquivalence<br/>RelationQuotient"]
+    m2["AffineFiniteFlat<br/>EquivalenceRelation"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["FiniteFlat<br/>EquivalenceRelation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CommutativeRings.FiniteEquivalenceRelationQuotient](FiniteEquivalenceRelationQuotient.lean) · [Quotients.AffineFiniteFlatEquivalenceRelation](../../Schemes/Quotients/AffineFiniteFlatEquivalenceRelation.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [Quotients.FiniteFlatEquivalenceRelation](../../Schemes/Quotients/FiniteFlatEquivalenceRelation.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdicCompletion | 1 | [CommutativeRings/PowerSeriesNoetherian](PowerSeriesNoetherian.lean) → [AdicCompletion/Noetherian](../AdicCompletion/Noetherian.lean) |
 | ArtinConjecture | 1 | [CommutativeRings/PowerSeriesNoetherian](PowerSeriesNoetherian.lean) → [RegularPowerSeries/CoordinatePrimes](../../../../../ArtinConjecture/GaloisFields/Algebra/RegularPowerSeries/CoordinatePrimes.lean) |
 | Schemes | 1 | [CommutativeRings/FiniteEquivalenceRelationQuotient](FiniteEquivalenceRelationQuotient.lean) → [Quotients/AffineFiniteFlatEquivalenceRelation](../../Schemes/Quotients/AffineFiniteFlatEquivalenceRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Descent](Descent.lean), imported by [Assembly/G
 
 [GermDescent/Descent](Descent.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L74) at line 74
+## Statement of `ex_fn`
 
-~~~lean
-theorem ArtinGalois.IntegralGermMap.impAt_desc_holds : ArtinGalois.IntegralGermMap.ImpAt_desc := by
-~~~
+In this directory, [GermDescent.FrobeniusPowerEigenvalues](FrobeniusPowerEigenvalues.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCompatibility.lean](HeckeCompatibility.lean#L10) at line 10
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.IntegralGermMap.germ_hecke_compatibility_holds : ArtinGalois.IntegralGermMap.ImpAt_F2c := by
-~~~
+- $( a : \mathsf{Multiset} \thinspace \alpha )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{Multiset} . \mathsf{card} \thinspace a = n )$
+
+The conclusion is
+
+$$
+\exists z : \mathsf{Fin} \thinspace n \to \alpha , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace z = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_fn
+    {α : Type}
+    (a : Multiset α)
+    {n : ℕ}
+    (h : Multiset.card a = n) :
+    ∃ z : Fin n → α, Finset.univ.val.map z = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerPolynomials"]
+    m1["FrobeniusPower<br/>Eigenvalues"]
+    m2["CoordinateImage"]
+    m3["LargeScalars"]
+    m4["QuadraticCharacterOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DihedralDescent.PowerPolynomials](../../AutomorphicForms/DihedralDescent/PowerPolynomials.lean) · [GermDescent.FrobeniusPowerEigenvalues](FrobeniusPowerEigenvalues.lean) · [OpenImage.CoordinateImage](../../GaloisRepresentations/OpenImage/CoordinateImage.lean) · [Germs.LargeScalars](../../Statements/Germs/LargeScalars.lean) · [GermDescent.QuadraticCharacterOrder](QuadraticCharacterOrder.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [GermDescent/Descent](Descent.lean) → [Germs/ContinuousJetModels](../../Assembly/Germs/ContinuousJetModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

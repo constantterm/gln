@@ -16,17 +16,50 @@ One exit from this directory is [Part07](Part07.lean), imported by [Assembly/Gro
 
 [RationalLemmas/Part07](Part07.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part07.lean](Part07.lean#L8) at line 8
+## Statement of `rm_rm_eq_rm_mul`
 
-~~~lean
-theorem K0_of_Lib (_L : BaseFacts) : K0 := fun e K _ =>
-~~~
+In this directory, [RationalLemmas.Part08](Part08.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L27) at line 27
+- $( v : V )$
 
-~~~lean
-theorem J0_of_Lib (_L : BaseFacts) : J0 := by
-~~~
+- $( g \thinspace h : \mathsf{SL} ( 2 , \mathbb{Z} ) )$
+
+The conclusion is
+
+$$
+\mathsf{rm} \thinspace ( \mathsf{rm} \thinspace v \thinspace g ) \thinspace h = \mathsf{rm} \thinspace v \thinspace ( g \cdot h )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rm_rm_eq_rm_mul
+    (v : V)
+    (g h : SL(2, ℤ)) :
+    rm (rm v g) h = rm v (g * h)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lift"]
+    m1["Part08"]
+    m2["Part07"]
+    m3["Part02"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RationalDeckGroup.Lift](../RationalDeckGroup/Lift.lean) · [RationalLemmas.Part08](Part08.lean) · [RationalLemmas.Part07](Part07.lean) · [RationalLemmas.Part02](Part02.lean) · [RationalLemmas.Part03](Part03.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalDeckGroup | 6 | [RationalLemmas/Part14](Part14.lean) → [RationalDeckGroup/Part08](../RationalDeckGroup/Part08.lean) |
 | GaugeMatrix | 4 | [RationalLemmas/Part07](Part07.lean) → [GaugeMatrix/Conclusion](../GaugeMatrix/Conclusion.lean) |
 | GaugeMatrixLemmas | 3 | [RationalLemmas/Part08](Part08.lean) → [GaugeMatrixLemmas/Part10](../GaugeMatrixLemmas/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

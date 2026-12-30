@@ -16,17 +16,46 @@ One exit from this directory is [FromCohomology](FromCohomology.lean), imported 
 
 [RamanujanSelbergGL2/FromCohomology](FromCohomology.lean) → [JacquetExponents/Bound](../../PadicGroups/JacquetExponents/Bound.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromCohomology.lean](FromCohomology.lean#L7) at line 7
+## Statement of `main`
 
-~~~lean
-theorem mainCoh (h : UnitarySimilitudeShimura.HasCoh) : Main := bridge (smfCoh h) (schCoh h) (H.c3twoCoh h)
-~~~
+In this directory, [RamanujanSelbergGL2.Main](Main.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+The conclusion is
 
-~~~lean
-theorem main : Main := mainCoh (AutomorphicTensorProduct.hasCoh AutomorphicTensorProduct.etCoh)
-~~~
+$$
+\mathsf{Main}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    Main
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromCohomology"]
+    m1["RamanujanSelbergGL2.Main"]
+    m2["TensorProduct.Main"]
+    m3["StatementComparison"]
+    m4["JacquetLanglands.Main"]
+    m5["LatticeCuspMeans"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RamanujanSelbergGL2.FromCohomology](FromCohomology.lean) · [RamanujanSelbergGL2.Main](Main.lean) · [TensorProduct.Main](../TensorProduct/Main.lean) · [Conductor.StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) · [JacquetLanglands.Main](../../AutomorphicForms/JacquetLanglands/Main.lean) · [ModerateGrowthGL2.LatticeCuspMeans](../../AutomorphicForms/ModerateGrowthGL2/LatticeCuspMeans.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 3 | [RamanujanSelbergGL2/FromCohomology](FromCohomology.lean) → [JacquetExponents/Bound](../../PadicGroups/JacquetExponents/Bound.lean) |
 | EllipticCurves | 1 | [RamanujanSelbergGL2/Main](Main.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
 | LFunctions | 1 | [RamanujanSelbergGL2/FromCohomology](FromCohomology.lean) → [DedekindConjecture/AdjointLFunction](../../LFunctions/DedekindConjecture/AdjointLFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

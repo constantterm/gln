@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Congruence/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `tangentOfKeepsLine_holds`
 
-~~~lean
-theorem tangentOfKeepsLine_holds : TangentOfKeepsLine := by
-~~~
+In this directory, [Congruence.Main](Main.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [InvariantLine.lean](InvariantLine.lean#L96) at line 96
+Here $\mathbf{N1}$ denotes `TangentOfKeepsLine`.
 
-~~~lean
-theorem homs_proportional_on_pow_prime_apply [CompactSpace Q] [T2Space Q] {U : Subgroup Q} {g K : MulAut Q} (cg : Continuous g) (ug : ∀ y, g y ∈ U ↔ y ∈ U) (cK : Continuous K) (uK : ∀ y, K y ∈ U ↔ y ∈ U…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tangentOfKeepsLine_holds :
+    TangentOfKeepsLine
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantLine"]
+    m1["Congruence.Main"]
+    m2["VirtuallySoluble<br/>Action.Main"]
+    m3["InfiniteGeometric<br/>Image.Main"]
+    m4["Centralizer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Congruence.InvariantLine](InvariantLine.lean) · [Congruence.Main](Main.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [InfiniteGeometricImage.Main](../../../InfiniteGeometricImage/Main.lean) · [InfiniteGeometricImage.Centralizer](../../../InfiniteGeometricImage/Centralizer.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 5 | [Congruence/Main](Main.lean) → [InfiniteGeometricImage/Main](../../../InfiniteGeometricImage/Main.lean) |
 | Main.lean | 1 | [Congruence/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

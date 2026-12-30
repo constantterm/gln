@@ -16,17 +16,56 @@ One exit from this directory is [DecayAtZero](DecayAtZero.lean), imported by [As
 
 [ThetaPoisson/DecayAtZero](DecayAtZero.lean) → [LocallySymmetricSpaces/ComparisonHomotopy](../../Assembly/LocallySymmetricSpaces/ComparisonHomotopy.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecayAtZero.lean](DecayAtZero.lean#L5) at line 5
+## Statement of `herm_re_pos`
 
-~~~lean
-theorem ArtinGalois.Z.thetaDecayAtZero_holds : ArtinGalois.Z.ThetaDecayAtZero := ArtinGaloisProofs.ThetaPoissonAsymptotics.t1b_of_monomialPoisson ArtinGaloisProofs.ThetaPoissonAsymptotics.monoPois
-~~~
+In this directory, [ThetaPoisson.HermitianLowerBound](HermitianLowerBound.lean#L17) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoissonEstimate.lean](PoissonEstimate.lean#L152) at line 152
+- $( H : J \to J \to \mathbb{C} )$
 
-~~~lean
-theorem monoPois : MonomialPoisson := by
-~~~
+- $( \mathsf{hH} : H \in \mathsf{ArtinGalois} . Z . \mathsf{Dom} \thinspace J )$
+
+- $( l : J \to \mathbb{C} )$
+
+- $( \mathsf{hl} : l \ne 0 )$
+
+The conclusion is
+
+$$
+0 \lt ( \mathsf{ArtinSoluble} . Z . K . \mathsf{herm} \thinspace ( \mathsf{Matrix} . \mathsf{of} \thinspace H ) \thinspace l \thinspace l ) . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma herm_re_pos
+    (H : J → J → ℂ)
+    (hH : H ∈ ArtinGalois.Z.Dom J)
+    (l : J → ℂ)
+    (hl : l ≠ 0) :
+    0 < (ArtinSoluble.Z.K.herm (Matrix.of H) l l).re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSeries"]
+    m1["HermitianLowerBound"]
+    m2["MonomialSummable"]
+    m3["ReductionToPoisson"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ZetaCocycle.ThetaSeries](../../Statements/ZetaCocycle/ThetaSeries.lean) · [ThetaPoisson.HermitianLowerBound](HermitianLowerBound.lean) · [ThetaPoisson.MonomialSummable](MonomialSummable.lean) · [ThetaPoisson.ReductionToPoisson](ReductionToPoisson.lean) · [ConeQuotientIntegration.Main](../../AutomorphicForms/ConeQuotientIntegration/Main.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [ThetaPoisson/DecayAtZero](DecayAtZero.lean) → [LocallySymmetricSpaces/ComparisonHomotopy](../../Assembly/LocallySymmetricSpaces/ComparisonHomotopy.lean) |
 | Analysis | 1 | [ThetaPoisson/DecayAtZero](DecayAtZero.lean) → [GaussianCocycle/CombinationOfForms](../../Analysis/GaussianCocycle/CombinationOfForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

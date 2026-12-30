@@ -16,17 +16,54 @@ One exit from this directory is [Genus](Genus.lean), imported by [ProPGrothendie
 
 [FunctionFieldTowers/Genus](Genus.lean) → [CurveGroupHomomorphisms/FiniteConstants](../CurveGroupHomomorphisms/FiniteConstants.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Genus.lean](Genus.lean#L91) at line 91
+## Statement of `tower_mem_fixedField_top_iff`
 
-~~~lean
-theorem exists_function_field_of_genus (n : ℕ) : ∃ (M : Type) (_ : Field M) (_ : Algebra k M), IsFunctionFieldOfGenus k M n ∧ (AlgHom.id k M).fieldRange ≠ ⊥ := by
-~~~
+In this directory, [FunctionFieldTowers.TowerGaloisTheory](TowerGaloisTheory.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtension/Part05.lean](ConstantExtension/Part05.lean#L40) at line 40
+- $( T : \mathbf{N1} \thinspace k \thinspace Q )$
 
-~~~lean
-theorem constantExtension_map : ConstantExtensionMap k k' := by
-~~~
+- $( z : T . \mathsf{KK} )$
+
+Here $\mathbf{N1}$ denotes `BranchedGaloisCover`.
+
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace T . \mathsf{af} \thinspace \top \leftrightarrow \forall d : Q , T . \mathsf{af} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_mem_fixedField_top_iff
+    (T : BranchedGaloisCover k Q)
+    (z : T.KK) :
+    z ∈ fx k T.af ⊤ ↔ ∀ d : Q, T.af d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaithfulCompactAction"]
+    m1["TowerGaloisTheory"]
+    m2["FunctionFieldTowers"]
+    m3["Main"]
+    m4["TowerDescent"]
+    m5["UnbranchedTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldTowers.FaithfulCompactAction](FaithfulCompactAction.lean) · [FunctionFieldTowers.TowerGaloisTheory](TowerGaloisTheory.lean) · [ProPGrothendieckConjecture.FunctionFieldTowers](../FunctionFieldTowers.lean) · [FunctionFieldTowers.Main](Main.lean) · [FunctionFieldTowers.TowerDescent](TowerDescent.lean) · [FunctionFieldTowers.UnbranchedTower](UnbranchedTower.lean)
 
 ## Subdirectories
 
@@ -83,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 11 | [FunctionFieldTowers/TowerGaloisTheory](TowerGaloisTheory.lean) → [Lemmas/Part59](../LemmasTwo/Part26/Part03/Lemmas/Part59.lean) |
 | CurvesBelowTowers | 9 | [ConstantExtension/Part07](ConstantExtension/Part07.lean) → [CurvesBelowTowers/GeometricGroupComparison](../CurvesBelowTowers/GeometricGroupComparison.lean) |
 | AbsoluteGenusZero | 6 | [ConstantExtension/Part05](ConstantExtension/Part05.lean) → [ConstantExtension/FieldExtension](../AbsoluteGenusZero/ConstantExtension/FieldExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

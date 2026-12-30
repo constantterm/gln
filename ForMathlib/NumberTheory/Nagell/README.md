@@ -16,17 +16,45 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [NumberTh
 
 [Nagell/Theorems](Theorems.lean) → [PrimeIdealTheorem/Nonvanishing](../PrimeIdealTheorem/Nonvanishing.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L207) at line 207
+## Statement of `tent_nonneg`
 
-~~~lean
-theorem sum_card_roots_mul_log_div (f : ℤ[X]) (hf : Irreducible f) (hd : 1 ≤ f.natDegree) :
-~~~
+In this subtree, [Tent.Defs](Tent/Defs.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeIdeals.lean](PrimeIdeals.lean#L52) at line 52
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem sum_prime_log_mul_le (x : ℝ) (g : ℕ → ℝ) (hg : ∀ m, 0 ≤ g m) :
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{tent} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tent_nonneg
+    (t : ℝ) :
+    0 ≤ tent t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicLemmas"]
+    m1["Defs"]
+    m2["Basic"]
+    m3["Cone"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ForMathlib.BasicLemmas](../../BasicLemmas.lean) · [Tent.Defs](Tent/Defs.lean) · [SmoothTent.Basic](../../Analysis/SmoothTent/Basic.lean) · [Nagell.Cone](Cone.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeL | 2 | [Nagell/Principal](Principal.lean) → [HeckeL/ClassSum](../HeckeL/ClassSum.lean) |
 | PrimeIdealTheorem | 2 | [Nagell/Theorems](Theorems.lean) → [PrimeIdealTheorem/Nonvanishing](../PrimeIdealTheorem/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

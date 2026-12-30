@@ -16,17 +16,45 @@ One exit from this directory is [Cover](Cover.lean), imported by [Zeta/FlippedTy
 
 [LubinTateCovers/Cover](Cover.lean) → [FlippedTypes/TestVectors](../TestVectors.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L77) at line 77
+## Statement of `pl_mem_conn_iff`
 
-~~~lean
-theorem Unr.exists_witt (U : Unr p f K₀) {B : P.Boundary p ℂ_[p]} (L : P.Cover B f κ) :
-~~~
+In this directory, [LubinTateCovers.FieldPlace](FieldPlace.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedCover.lean](InducedCover.lean#L239) at line 239
+- $( u )$
 
-~~~lean
-theorem exists_induced {C : Rec.Cover p K₀ Unit} {r} (h : C.IsInd f r fun _ => 1) {τ₀ ξ} (hξ : C.IsBase (fun _ => τ₀) ξ)
-~~~
+The conclusion is
+
+$$
+\mathsf{pl} \thinspace T \thinspace u \in X . \mathsf{conn} \leftrightarrow u = \mathsf{true}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_mem_conn_iff
+    (u) :
+    pl T u ∈ X.conn ↔ u = true
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedClosure"]
+    m1["FieldPlace"]
+    m2["Field"]
+    m3["MixedPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LubinTateCovers.UnramifiedClosure](UnramifiedClosure.lean) · [LubinTateCovers.FieldPlace](FieldPlace.lean) · [LubinTateCovers.Field](Field.lean) · [StandardCover.MixedPlaces](../../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/StandardCover/MixedPlaces.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ZetaCocycles | 7 | [LubinTateCovers/Cover](Cover.lean) → [ResidueDiscCovers/ClassicalVectors](../../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/ClassicalVectors.lean) |
 | TestVectors.lean | 5 | [LubinTateCovers/ClassicalVector](ClassicalVector.lean) → [FlippedTypes/TestVectors](../TestVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

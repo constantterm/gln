@@ -16,17 +16,47 @@ One exit from this directory is [LocalFactorsIndependent](LocalFactorsIndependen
 
 [CriticalFunctionalEquation/LocalFactorsIndependent](LocalFactorsIndependent.lean) → [RankinSelberg/FinitePart](../../../SolubleLayers/AutomorphicForms/RankinSelberg/FinitePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactorsIndependent.lean](LocalFactorsIndependent.lean#L119) at line 119
+## Statement of `emb_eq`
 
-~~~lean
-theorem dual_unique (hG : WeilDeligneDictionary.Operations) {V U U' : WD x n} (h : V.IsDual U) (h' : V.IsDual U') : U.Iso U' := by
-~~~
+In this directory, [CriticalFunctionalEquation.FactorsAtInfinity](FactorsAtInfinity.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L84) at line 84
+- $\lbrace g \thinspace h : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ZZ.functionalEquationOfExtra_holds : ArtinGalois.ZZ.FunctionalEquationOfExtra := by
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace \pi \thinspace g = \mathsf{emb} \thinspace \pi \thinspace h \leftrightarrow g^{-1} \cdot h \in \pi . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_eq
+    {g h : GQ} :
+    emb π g = emb π h ↔ g⁻¹ * h ∈ π.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexWeilWeights"]
+    m1["FactorsAtInfinity"]
+    m2["GammaAtInfinity"]
+    m3["AbsoluteValueWeight"]
+    m4["FactorsOfParameters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CriticalFunctionalEquation.ComplexWeilWeights](ComplexWeilWeights.lean) · [CriticalFunctionalEquation.FactorsAtInfinity](FactorsAtInfinity.lean) · [CriticalFunctionalEquation.GammaAtInfinity](GammaAtInfinity.lean) · [CriticalFunctionalEquation.AbsoluteValueWeight](AbsoluteValueWeight.lean) · [CriticalFunctionalEquation.FactorsOfParameters](FactorsOfParameters.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateDual | 1 | [CriticalFunctionalEquation/LocalFactorsIndependent](LocalFactorsIndependent.lean) → [ConjugateDual/WeilDeligneDeterminant](../ConjugateDual/WeilDeligneDeterminant.lean) |
 | GodementJacquetLocal | 1 | [CriticalFunctionalEquation/LocalFactorsIndependent](LocalFactorsIndependent.lean) → [GodementJacquetLocal/LocalTerm](../GodementJacquetLocal/LocalTerm.lean) |
 | KatzComparison | 1 | [CriticalFunctionalEquation/LocalFactorsIndependent](LocalFactorsIndependent.lean) → [KatzComparison/WeilDeligneShifts](../KatzComparison/WeilDeligneShifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

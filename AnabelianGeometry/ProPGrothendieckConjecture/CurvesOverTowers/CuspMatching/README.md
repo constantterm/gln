@@ -16,17 +16,47 @@ One exit from this directory is [Image](Image.lean), imported by [Part02/Lemmas/
 
 [CuspMatching/Image](Image.lean) → [Lemmas/Part08](../../LemmasTwo/Part20/Part02/Lemmas/Part08.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Image.lean](Image.lean#L81) at line 81
+## Statement of `isAlgebraic_iff_mem_Cs`
 
-~~~lean
-theorem im_of (lv : LevelsRanksParameters) : InfiniteImageCovering := by
-~~~
+In this directory, [CuspMatching.CurveStabilizer](CurveStabilizer.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L36) at line 36
+- $\lbrace x : X . \Omega \rbrace$
 
-~~~lean
-theorem op_holds : OpenPartsConjugateCharacters := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace K \thinspace x \leftrightarrow x \in X . \mathsf{ConstantField}_{3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_mem_Cs
+    {x : X.Ω} :
+    IsAlgebraic K x ↔ x ∈ X.ConstantField₃
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["CurveStabilizer"]
+    m2["Image"]
+    m3["Levels"]
+    m4["Part09"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenKernel.Characters](OpenKernel/Characters.lean) · [CuspMatching.CurveStabilizer](CurveStabilizer.lean) · [CuspMatching.Image](Image.lean) · [SheetsAndReduction.Levels](../SheetsAndReduction/Levels.lean) · [Lemmas.Part09](../../LemmasTwo/Part20/Part01/Lemmas/Part09.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 5 | [CuspMatching/Image](Image.lean) → [Lemmas/Part08](../../LemmasTwo/Part20/Part02/Lemmas/Part08.lean) |
 | PadicSeriesOnSheets | 3 | [SheetCentre/Main](SheetCentre/Main.lean) → [GaloisActionOnZeros/NormalSubgroupFixingZero](../PadicSeriesOnSheets/GaloisActionOnZeros/NormalSubgroupFixingZero.lean) |
 | OpenMaps | 1 | [CuspRemoval/Levels](CuspRemoval/Levels.lean) → [OpenMaps/NonabelianCovering](../OpenMaps/NonabelianCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

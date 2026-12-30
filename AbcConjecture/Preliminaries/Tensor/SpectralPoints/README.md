@@ -16,17 +16,47 @@ One exit from this directory is [Identities](Identities.lean), imported by [Spec
 
 [SpectralPoints/Identities](Identities.lean) → [Routing/TreeMetricCuts](../../../Foundations/Spectral/Routing/TreeMetricCuts.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Identities.lean](Identities.lean#L139) at line 139
+## Statement of `ind_mul`
 
-~~~lean
-lemma Res.name {τ : Type} [Fintype τ] {Z : τ → Type} [∀ t, Fintype (Z t)] {S : τ → (V → X) → K}
-~~~
+In this directory, [SpectralPoints.Gauges](Gauges.lean#L92) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RoutingNetwork.lean](RoutingNetwork.lean#L34) at line 34
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-lemma gens (a : ℕ) (h : k ≤ a * a) : ∃ g : Fin (4 ^ a) → Bits k, ∀ ξ ≠ 0,
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q : K ) = \mathsf{ind} \thinspace ( p \land q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_mul
+    (p q : Prop) :
+    (ind p * ind q : K) = ind (p ∧ q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Gauges"]
+    m2["ConeDuality"]
+    m3["Metric"]
+    m4["WeightedConstraints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralPoints.Defs](Defs.lean) · [SpectralPoints.Gauges](Gauges.lean) · [SpectralPoints.ConeDuality](ConeDuality.lean) · [SpectralPoints.Metric](Metric.lean) · [SortingNetworks.WeightedConstraints](../SortingNetworks/WeightedConstraints.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteFieldNets | 1 | [SpectralPoints/RoutingNetwork](RoutingNetwork.lean) → [FiniteFieldNets/Balancing](../FiniteFieldNets/Balancing.lean) |
 | Plane | 1 | [SpectralPoints/RandomExtension](RandomExtension.lean) → [Plane/BalancedNetworks](../Plane/BalancedNetworks.lean) |
 | SortingNetworks | 1 | [SpectralPoints/Gauges](Gauges.lean) → [SortingNetworks/WeightedConstraints](../SortingNetworks/WeightedConstraints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

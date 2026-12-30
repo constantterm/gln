@@ -16,17 +16,49 @@ One exit from this directory is [Codimension](Codimension.lean), imported by [Co
 
 [VersalLevel/Codimension](Codimension.lean) → [ThinPolynomials/GaloisGenericBlockGerm](../../../Compressions/ThinPolynomials/GaloisGenericBlockGerm.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Codimension.lean](Codimension.lean#L119) at line 119
+## Statement of `quotRep_one`
 
-~~~lean
-theorem exists_avoid {u w : ι → G → R} (hu : ∀ i, IsPr f (u i)) (hw : ∀ i, IsPr f (w i)) (ne : ∀ i, ∃ g, f (u i g) ≠ f (w i g)) :
-~~~
+In this directory, [VersalLevel.VersalPoints](VersalPoints.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VersalPoints.lean](VersalPoints.lean#L71) at line 71
+- $( g )$
 
-~~~lean
-theorem eventually_vers_of_good (m : 𝔠.modp) (lv : D.IsLevel A.set S) (hS : S.L1) [IsCNL B] (f : 𝒰 O D.K n →+* B) [IsLocalHom f] (l : 𝔠.all O n S ≤ RingHom.ker f) :
-~~~
+The conclusion is
+
+$$
+\mathsf{quotRep} \thinspace C \thinspace f \thinspace 1 \thinspace g = ( \mathsf{quot} \thinspace O \thinspace C \thinspace g ) . \mathsf{map} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quotRep_one
+    (g) :
+    quotRep C f 1 g = (quot O C g).map f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterQuotient"]
+    m1["VersalPoints"]
+    m2["UniformLevel"]
+    m3["Quotient"]
+    m4["Reach"]
+    m5["XiZeros"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[VersalLevel.CharacterQuotient](CharacterQuotient.lean) · [VersalLevel.VersalPoints](VersalPoints.lean) · [VersalLevel.UniformLevel](UniformLevel.lean) · [DirectSums.Quotient](../DirectSums/Quotient.lean) · [Purity.Reach](../Reach.lean) · [RigidFaces.XiZeros](../../../Compressions/LinkedModules/RigidFaces/XiZeros.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 2 | [VersalLevel/Codimension](Codimension.lean) → [ThinPolynomials/GaloisGenericBlockGerm](../../../Compressions/ThinPolynomials/GaloisGenericBlockGerm.lean) |
 | Reach.lean | 2 | [VersalLevel/Cone](Cone.lean) → [Purity/Reach](../Reach.lean) |
 | BlockStep | 1 | [VersalLevel/CharacterQuotient](CharacterQuotient.lean) → [SimpleZeros/DeterminantPair](../../../BlockStep/SimpleZeros/DeterminantPair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

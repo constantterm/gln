@@ -16,17 +16,49 @@ One exit from this directory is [ClassScalarProduct](ClassScalarProduct.lean), i
 
 [GammaFactors/ClassScalarProduct](ClassScalarProduct.lean) → [Eigenforms/LocalTemperedness](../../../../Results/Clauses/AutomorphicForms/Eigenforms/LocalTemperedness.lean) → [Eigenforms/Main](../../../../Results/Clauses/AutomorphicForms/Eigenforms/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassScalarProduct.lean](ClassScalarProduct.lean#L252) at line 252
+## Statement of `exists_charClass_of_dim_eq_one`
 
-~~~lean
-theorem twistDualCount_map_classDual (s) : FF (S.map mirrorClass) (T.map mirrorClass) s = FF S T (-s) := by
-~~~
+In this directory, [GammaFactors.ClassScalarProduct](ClassScalarProduct.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $( h : \mathsf{dm} \thinspace a = 1 )$
 
-~~~lean
-theorem g_all : GammaFactorDependsOnSupports ∧ GamOps ∧ DivLoc ∧ LFactorDividesSupportProduct := ⟨gamLE, gamOps, divLoc, lDiv⟩
-~~~
+The conclusion is
+
+$$
+\exists \chi : \mathsf{Chr} \thinspace x , \mathsf{Continuous} \thinspace \chi \land \mathsf{ch} \thinspace \chi = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_charClass_of_dim_eq_one
+    (h : dm a = 1) :
+    ∃ χ : Chr x, Continuous χ ∧ ch χ = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScholzeTheorem"]
+    m1["ClassScalarProduct"]
+    m2["SegmentsOfCharacters"]
+    m3["Local"]
+    m4["Telescoping"]
+    m5["LocalTemperedness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglandsRankOne.ScholzeTheorem](../../PadicGroups/LocalLanglandsRankOne/ScholzeTheorem.lean) · [GammaFactors.ClassScalarProduct](ClassScalarProduct.lean) · [LocalLanglandsRankOne.SegmentsOfCharacters](../../PadicGroups/LocalLanglandsRankOne/SegmentsOfCharacters.lean) · [BaseChangeAndInduction.Local](../../Statements/BaseChangeAndInduction/Local.lean) · [GammaFactors.Telescoping](Telescoping.lean) · [Eigenforms.LocalTemperedness](../../../../Results/Clauses/AutomorphicForms/Eigenforms/LocalTemperedness.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LandauSiegelZeros | 5 | [GammaFactors/ClassScalarProduct](ClassScalarProduct.lean) → [LandauSiegelZeros/DualFunctionSupport](../LandauSiegelZeros/DualFunctionSupport.lean) |
 | GammaStability | 4 | [GammaFactors/Main](Main.lean) → [GammaStability/Main](../GammaStability/Main.lean) |
 | Reciprocity | 4 | [GammaFactors/ClassScalarProduct](ClassScalarProduct.lean) → [BaseChange/IsobaricMembers](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/IsobaricMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

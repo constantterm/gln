@@ -16,17 +16,56 @@ One exit from this directory is [IntegerPoints](IntegerPoints.lean), imported by
 
 [MarkedLine/IntegerPoints](IntegerPoints.lean) → [SectionOne/Part24](../../LemmasTwo/SectionOne/Part24.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerPoints.lean](IntegerPoints.lean#L55) at line 55
+## Statement of `pl_iff_exists_place_comap_eq`
 
-~~~lean
-theorem exists_marked_line_integer_points (p : ℕ) [Fact p.Prime] (F k : Type) [Field F] [Field k] [Algebra F k] [Normal F k] [CharZero k] [IsAlgClosed k] :
-~~~
+In this directory, [MarkedLine.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+$$
+( \mathsf{al} : \forall z , \mathsf{IsAlgebraic} \thinspace F \thinspace z \leftrightarrow \exists c , \mathsf{algebraMap} \thinspace C . M \thinspace C . \Omega \thinspace ( \mathsf{algebraMap} \thinspace C . k \thinspace C . M \thinspace c ) = z )
+$$
 
-~~~lean
-theorem puncturedLineExample_holds : PuncturedLineExample := by
-~~~
+- $( O : \mathbf{N1} \thinspace C . \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `IsPlaceTrivialOnConstants`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace F \thinspace O \leftrightarrow \exists V : \mathsf{Place} \thinspace C . k \thinspace C . M , O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace C . M \thinspace C . \Omega ) = V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pl_iff_exists_place_comap_eq
+    (al : ∀ z, IsAlgebraic F z ↔ ∃ c, algebraMap C.M C.Ω (algebraMap C.k C.M c) = z)
+    (O : ValuationSubring C.Ω) :
+    IsPlaceTrivialOnConstants F O ↔ ∃ V : Place C.k C.M, O.comap (algebraMap C.M C.Ω) = V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerPoints"]
+    m1["Main"]
+    m2["KernelAndConstants"]
+    m3["CappedLevelSteps"]
+    m4["Part34"]
+    m5["GenusZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedLine.IntegerPoints](IntegerPoints.lean) · [MarkedLine.Main](Main.lean) · [ProSigmaHomConjecture.KernelAndConstants](../../ProSigmaHomConjecture/KernelAndConstants.lean) · [AbsoluteGenusZero.CappedLevelSteps](../CappedLevelSteps.lean) · [SectionOne.Part34](../../LemmasTwo/SectionOne/Part34.lean) · [LevelQuotients.GenusZero](../../InfiniteGeometricImage/LevelQuotients/GenusZero.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 1 | [MarkedLine/IntegerPoints](IntegerPoints.lean) → [AbsoluteProP/FunctionFieldOverItself](../../AbsoluteProP/FunctionFieldOverItself.lean) |
 | Assembly.lean | 1 | [MarkedLine/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | Curves | 1 | [MarkedLine/IntegerPoints](IntegerPoints.lean) → [Part01/Part13](../../Curves/Part01/Part01/Part13.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

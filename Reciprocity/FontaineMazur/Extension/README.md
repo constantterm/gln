@@ -16,17 +16,49 @@ One exit from this directory is [BaseChange/Curve](BaseChange/Curve.lean), impor
 
 [BaseChange/Curve](BaseChange/Curve.lean) → [Towers/Main](../Local/Towers/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange/Curve.lean](BaseChange/Curve.lean#L73) at line 73
+## Statement of `sub_le_sub`
 
-~~~lean
-theorem HasMarks.extension {s : Set ℝ} (h : G.HasMarks V s) (e : G.Extension G' φ) : G'.HasMarks (V.map φ) s :=
-~~~
+In this directory, [Extension.Defs](Defs.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scalars.lean](Scalars.lean#L5) at line 5
+- $\lbrace S \thinspace T : E . \mathsf{Sub} \rbrace$
 
-~~~lean
-theorem Ground.exists_extension_splitPlaces {Λ : DepthSpace} (G : Ground Λ) :
-~~~
+The conclusion is
+
+$$
+b . \mathsf{sub} \thinspace S \le b . \mathsf{sub} \thinspace T \leftrightarrow S \le T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_sub
+    {S T : E.Sub} :
+    b.sub S ≤ b.sub T ↔ S ≤ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Copies"]
+    m1["Extension.Defs"]
+    m2["Registers.Defs"]
+    m3["ExtendedDepths"]
+    m4["Slope"]
+    m5["Position"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ground.Copies](../Ground/Copies.lean) · [Extension.Defs](Defs.lean) · [Registers.Defs](../Registers/Defs.lean) · [Scalars.ExtendedDepths](Scalars/ExtendedDepths.lean) · [BaseChange.Slope](BaseChange/Slope.lean) · [Extension.Position](Position.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 11 | [BaseChange/Curve](BaseChange/Curve.lean) → [Towers/Main](../Local/Towers/Main.lean) |
 | FineMarks | 3 | [BaseChange/Curve](BaseChange/Curve.lean) → [Trace/SheetsExist](../FineMarks/Trace/SheetsExist.lean) |
 | Windows | 1 | [BaseChange/Registers](BaseChange/Registers.lean) → [Windows/LimitsAndExtensions](../Windows/LimitsAndExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

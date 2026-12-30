@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [PowerSeriesDerivations/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L9) at line 9
+## Statement of `exists_finset_partialDeriv_eq_zero`
 
-~~~lean
-theorem ser_exists_der {M : Type} [AddCommGroup M] [Module (Ser O τ) M] [Module O M] [IsScalarTower O (Ser O τ) M] (m : τ → M) :
-~~~
+In this directory, [PowerSeriesDerivations.PartialDerivatives](PartialDerivatives.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialDerivatives.lean](PartialDerivatives.lean#L83) at line 83
+- $( r : \mathsf{Ser} \thinspace O \thinspace \tau )$
 
-~~~lean
-theorem exists_der [IsCNL O] {M : Type} [AddCommGroup M] [Module (Ser O τ) M] [Module O M] [IsScalarTower O (Ser O τ) M] (m : τ → M) :
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace \tau , \forall b \notin s , \mathsf{pd} \thinspace b \thinspace r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_partialDeriv_eq_zero
+    (r : Ser O τ) :
+    ∃ s : Finset τ, ∀ b ∉ s, pd b r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["PartialDerivatives"]
+    m2["SeriesRings"]
+    m3["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [PowerSeriesDerivations.PartialDerivatives](PartialDerivatives.lean) · [RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) · [PowerSeriesDerivations.Basic](Basic.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 1 | [PowerSeriesDerivations/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

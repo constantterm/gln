@@ -16,17 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [Twiste
 
 [ProductTorus/Existence](Existence.lean) → [GenericOrder/Main](../GenericOrder/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L35) at line 35
+## Statement of `toCl_surj`
 
-~~~lean
-theorem exists_prod (h : Good X (X ⊔ S) x) (deep : S.IsDeep) (l1 : S.L1) (f1 : F.F1) {a : F.G →* Rˣ} (has : S.Has a) (small : ∀ g, (a g).1 - 1 ∈ maximalIdeal R) {e : ℤ}
-~~~
+In this directory, [ProductTorus.SaturatedSubgroup](SaturatedSubgroup.lean#L131) gives the following theorem. Section variables and instances remain in scope.
 
-From [WildRetraction.lean](WildRetraction.lean#L28) at line 28
+The conclusion is
 
-~~~lean
-theorem product_torus_of_wild_retraction {W : F.Lev} (r₀ : Retr 𝒯 (Gal.wildLev F) T) (hd : ∀ (r : CyclotomicRetraction 𝒯 W (X ⊔ S) T) c, 𝒯.d (r.1.φ c) = 𝒯.d (r₀.φ c)) :
-~~~
+$$
+\mathsf{Function} . \mathsf{Surjective} \thinspace T^{\prime} . \mathsf{toCl}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toCl_surj :
+    Function.Surjective T'.toCl
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SaturatedSubgroup"]
+    m2["Retractions"]
+    m3["Main"]
+    m4["WildRetraction"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [ProductTorus.SaturatedSubgroup](SaturatedSubgroup.lean) · [Companions.Retractions](../../../../AllFields/EveryField/Companions/Retractions.lean) · [TameSplitting.Main](../TameSplitting/Main.lean) · [ProductTorus.WildRetraction](WildRetraction.lean) · [ProductTorus.Existence](Existence.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericOrder | 5 | [ProductTorus/Existence](Existence.lean) → [GenericOrder/Main](../GenericOrder/Main.lean) |
 | Persistence | 1 | [ProductTorus/WildRetraction](WildRetraction.lean) → [Persistence/Main](../Persistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

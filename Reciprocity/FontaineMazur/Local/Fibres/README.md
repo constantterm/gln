@@ -16,17 +16,52 @@ One exit from this directory is [SharpCells/MarkingValues](SharpCells/MarkingVal
 
 [SharpCells/MarkingValues](SharpCells/MarkingValues.lean) → [Transport/RegularFamilies](../Transport/RegularFamilies.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SharpCells/MarkingValues.lean](SharpCells/MarkingValues.lean#L83) at line 83
+## Statement of `exists_subset_strip`
 
-~~~lean
-theorem hasTails_infoSubWhole_for_noise (Z : A → α) : HasTails (2 * (tailConstant * L)) (G.points.noise Z) :=
-~~~
+In this directory, [Fibres.PlaceSums](PlaceSums.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularFamilyOperations.lean](RegularFamilyOperations.lean#L52) at line 52
+- $\lbrace B : \mathsf{Set} \thinspace ( \mathsf{Pt} \thinspace K ) \rbrace$
 
-~~~lean
-theorem sum {G : Ground Λ} {y z : Pt K → RealFiltration G.Sub} (hy : T.IsRegular g ε M y) (hz : T.IsRegular g ε M z)
-~~~
+- $( h : \mathsf{IsCompact} \thinspace B )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b , a \le b \land B \subseteq \mathsf{strip} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_subset_strip
+    {B : Set (Pt K)}
+    (h : IsCompact B) :
+    ∃ a b, a ≤ b ∧ B ⊆ strip a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["PlaceSums"]
+    m2["Marking"]
+    m3["Chart"]
+    m4["Defs"]
+    m5["Cells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fibres.Gauge](Gauge.lean) · [Fibres.PlaceSums](PlaceSums.lean) · [Fibres.Marking](Marking.lean) · [Lattice.Chart](../../Ground/Lattice/Chart.lean) · [SharpCells.Defs](SharpCells/Defs.lean) · [Fibres.Cells](Cells.lean)
 
 ## Subdirectories
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lipschitz | 4 | [Fibres/Gauge](Gauge.lean) → [Lipschitz/Doubling](../Lipschitz/Doubling.lean) |
 | Transport | 3 | [Fibres/RegularFamilyOperations](RegularFamilyOperations.lean) → [Transport/RegularFamilies](../Transport/RegularFamilies.lean) |
 | Infinity | 2 | [SharpCells/MarkingValues](SharpCells/MarkingValues.lean) → [Windows/ProgressionBarycentres](../Infinity/Windows/ProgressionBarycentres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

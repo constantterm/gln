@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [TiltMap/Main](Main.lean) → [CurveModels/Part24](../../Assembly/CurveModels/Part24.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_bound_lt_one_of_finset`
 
-~~~lean
-theorem U0_of (hE1 : E1) (hM1 : M1) (hM3 : M3) (hL1 : L1) (hN1 : N1) (hN2 : N2) (hN4 : N4) (hW1 : W1) (hE2 : E2)
-~~~
+In this directory, [TiltMap.Compactness](Compactness.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L47) at line 47
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isInducedByPoint_unique (hW1 : W1) (hN1 : N1) (hN2 : N2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i : Fin M.n)
-~~~
+- $( s : \mathsf{Finset} \thinspace \alpha )$
+
+- $( g : \alpha \to \mathbb{R} )$
+
+- $( \mathsf{hg} : \forall x \in s , g \thinspace x \lt 1 )$
+
+The conclusion is
+
+$$
+\exists M , M \lt 1 \land \forall x \in s , g \thinspace x \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound_lt_one_of_finset
+    {α : Type}
+    (s : Finset α)
+    (g : α → ℝ)
+    (hg : ∀ x ∈ s, g x < 1) :
+    ∃ M, M < 1 ∧ ∀ x ∈ s, g x ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["Compactness"]
+    m2["FinitelyManyNorms"]
+    m3["InverseRelation"]
+    m4["CoefficientBound"]
+    m5["ResidueFieldMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveModels.Covers](../../Statements/CurveModels/Covers.lean) · [TiltMap.Compactness](Compactness.lean) · [UniformizerAndResidueField.FinitelyManyNorms](../../LocalFields/UniformizerAndResidueField/FinitelyManyNorms.lean) · [TiltMap.InverseRelation](InverseRelation.lean) · [TiltMap.CoefficientBound](CoefficientBound.lean) · [SemilinearSubstitution.ResidueFieldMap](../SemilinearSubstitution/ResidueFieldMap.lean)
 
 ## Files here
 
@@ -74,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 9 | [TiltMap/DifferenceParameter](DifferenceParameter.lean) → [GaloisEquivariance/Part01](../../EllipticCurves/GaloisEquivariance/Part01.lean) |
 | SemilinearSubstitution | 5 | [TiltMap/NearPointDifferences](NearPointDifferences.lean) → [SemilinearSubstitution/NearPointDifferences](../SemilinearSubstitution/NearPointDifferences.lean) |
 | Assembly | 1 | [TiltMap/Main](Main.lean) → [CurveModels/Part24](../../Assembly/CurveModels/Part24.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [PairingCommuting](PairingCommuting.lean), impor
 
 [UniversalNorms/PairingCommuting](PairingCommuting.lean) → [GraphsOfSurfaceGroups/Part04](../GraphsOfSurfaceGroups/Part04.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairingCommuting.lean](PairingCommuting.lean#L74) at line 74
+## Statement of `pairing_zero_iff`
 
-~~~lean
-theorem u_cm {a b} (c : Commute a b) : I U a b = 0 := by_contra fun n => by
-~~~
+In this directory, [UniversalNorms.PairingCommuting](PairingCommuting.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassStabilizer.lean](ClassStabilizer.lean#L63) at line 63
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem fo_zpowers_sup_of_form_conj_fixed (c : Continuous k) (cO : IsOpenCharacteristicSubgroup O) {t : Y.Q} {m : ℕ} (m0 : m ≠ 0) (f : ∀ q : Y.Q, ∀ l : Y.Q → ℂ_[p], IsZeroExtendedHom O l → l ((k ^ m) (q…
-~~~
+Here $\mathbf{N1}$ denotes `PairingVanishesOn`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace U \thinspace a \thinspace b \leftrightarrow I \thinspace U \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairing_zero_iff
+    {a b} :
+    PairingVanishesOn U a b ↔ I U a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Row"]
+    m1["PairingCommuting"]
+    m2["Averages"]
+    m3["OrthogonalPairStatements"]
+    m4["LogarithmRank"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymplecticForm.Row](../../IrreducibleLayers/SymplecticForm/Row.lean) · [UniversalNorms.PairingCommuting](PairingCommuting.lean) · [Centralizers.Averages](../Centralizers/Averages.lean) · [InfiniteGeometricImage.OrthogonalPairStatements](../OrthogonalPairStatements.lean) · [UniversalNorms.LogarithmRank](LogarithmRank.lean) · [Steps.Part01](Steps/Part01.lean)
 
 ## Subdirectories
 
@@ -81,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 9 | [Dichotomy/Main](Dichotomy/Main.lean) → [InfiniteGeometricImage/Main](../Main.lean) |
 | LevelQuotients | 7 | [UniversalNorms/ClassStabilizer](ClassStabilizer.lean) → [LevelQuotients/DeepSubgroups](../LevelQuotients/DeepSubgroups.lean) |
 | PairingFamilies | 5 | [UniversalNorms/PairingCommuting](PairingCommuting.lean) → [PairingFamilies/FormValues](../PairingFamilies/FormValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

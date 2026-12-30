@@ -16,17 +16,49 @@ One exit from this directory is [UnramifiedCrystalline](UnramifiedCrystalline.le
 
 [AdmissibleRepresentations/UnramifiedCrystalline](UnramifiedCrystalline.lean) → [SenTheory/SenTheorem](../../../../Results/AllFields/SenTheory/SenTheorem.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedCrystalline.lean](UnramifiedCrystalline.lean#L207) at line 207
+## Statement of `F0_iff`
 
-~~~lean
-theorem local_admissibility_laws (p : ℕ) [Fact p.Prime] : T.HodgeTateDeRhamProperties p := W.local_admissibility_laws_of_unramified (crystalline_weight_zero_of_unramified p)
-~~~
+In this directory, [AdmissibleRepresentations.WittIdempotents](WittIdempotents.lean#L903) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroup.lean](DecompositionGroup.lean#L435) at line 435
+- $\lbrace x : \mathsf{TT} \thinspace p \rbrace$
 
-~~~lean
-theorem IsAdmissibleOver.desc (hσ : ∀ g h x, σ (g * h) x = σ g (σ h x)) (Z : Subgroup (Γ p)) [Z.Normal]
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{F0} \thinspace p \leftrightarrow \forall l , \mathsf{Fil} \thinspace ( \mathsf{co} \thinspace \mathsf{q1} \thinspace l \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F0_iff
+    {x : TT p} :
+    x ∈ F0 p ↔ ∀ l, Fil (co q1 l x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["WittIdempotents"]
+    m2["DeRhamCoefficients"]
+    m3["FrobeniusMax<br/>ToCrystalline"]
+    m4["UnramifiedCrystalline"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.DecompositionGroup](DecompositionGroup.lean) · [AdmissibleRepresentations.WittIdempotents](WittIdempotents.lean) · [PeriodRings.DeRhamCoefficients](../PeriodRings/DeRhamCoefficients.lean) · [PeriodRings.FrobeniusMaxToCrystalline](../PeriodRings/FrobeniusMaxToCrystalline.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](UnramifiedCrystalline.lean) · [AdmissibleRepresentations.MainTheorems](MainTheorems.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 38 | [AdmissibleRepresentations/TransportToPlaces](TransportToPlaces.lean) → [WeilDeligne/Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) |
 | PotentialDiagonalisability | 6 | [AdmissibleRepresentations/OrdinaryLifts](OrdinaryLifts.lean) → [PotentialDiagonalisability/Main02](../PotentialDiagonalisability/Main02.lean) |
 | AutomorphicForms | 5 | [AdmissibleRepresentations/Main](Main.lean) → [RankOne/Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

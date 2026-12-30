@@ -16,17 +16,47 @@ One exit from this directory is [RiemannRochLargeDegree](RiemannRochLargeDegree.
 
 [AdditiveCharacterCongruences/RiemannRochLargeDegree](RiemannRochLargeDegree.lean) → [WittVectors/Part07Reduction](../../ClassFieldTheory/WittVectors/Part07Reduction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochLargeDegree.lean](RiemannRochLargeDegree.lean#L89) at line 89
+## Statement of `divisor_deg_add₆`
 
-~~~lean
-theorem valuation_pow_card_residue_sub_one_lt_one [Finite ka] (hb : FunctionFieldBasicProperties ka K) (V : B.HPlace ka K) {b : K}
-~~~
+In this directory, [AdditiveCharacterCongruences.RiemannRochLargeDegree](RiemannRochLargeDegree.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L47) at line 47
+- $( D \thinspace E : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem additiveCongruence_of_bounded_integral_halves (hV : A5ValL) (hD : A5DifL) (hI : A5IntL) (hC : A5CongL) (h1 : AdditiveCongruenceFirstHalf)
-~~~
+The conclusion is
+
+$$
+( D + E ) . \mathsf{deg} = D . \mathsf{deg} + E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₆
+    (D E : B.HDiv ka K) :
+    (D + E).deg = D.deg + E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RiemannRochLargeDegree"]
+    m2["ClassInvariance"]
+    m3["SeparatingFunctions"]
+    m4["Part07Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdditiveCharacterCongruences.Statement](Statement.lean) · [AdditiveCharacterCongruences.RiemannRochLargeDegree](RiemannRochLargeDegree.lean) · [WhittakerSums.ClassInvariance](../WhittakerSums/ClassInvariance.lean) · [AdditiveCharacterCongruences.SeparatingFunctions](SeparatingFunctions.lean) · [WittVectors.Part07Reduction](../../ClassFieldTheory/WittVectors/Part07Reduction.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [AdditiveCharacterCongruences/RiemannRochLargeDegree](RiemannRochLargeDegree.lean) → [WittVectors/Part07Reduction](../../ClassFieldTheory/WittVectors/Part07Reduction.lean) |
 | Curves | 1 | [AdditiveCharacterCongruences/SeparatingFunctions](SeparatingFunctions.lean) → [FunctionsOfBoundedDegree/DegreeTwoFunctions](../../Curves/FunctionsOfBoundedDegree/DegreeTwoFunctions.lean) |
 | GaloisRepresentations | 1 | [AdditiveCharacterCongruences/Statement](Statement.lean) → [WithLevel/LocalRelation](../../GaloisRepresentations/WithLevel/LocalRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

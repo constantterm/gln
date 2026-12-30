@@ -16,17 +16,48 @@ One exit from this directory is [CompactInvariance](CompactInvariance.lean), imp
 
 [UnitaryCohomology/CompactInvariance](CompactInvariance.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactInvariance.lean](CompactInvariance.lean#L170) at line 170
+## Statement of `V1_of`
 
-~~~lean
-theorem existsGeneralLinearSymmetricSpace_holds (N : ℕ) : ExistsGeneralLinearSymmetricSpace N :=
-~~~
+In this directory, [UnitaryCohomology.FiniteVectorsSmooth](FiniteVectorsSmooth.lean#L458) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductLaplacians.lean](ProductLaplacians.lean#L399) at line 399
+- $( \mathsf{hV} : \mathsf{StV} )$
 
-~~~lean
-theorem archimedeanWeightProperties_pi (h1 : W1) (h3 : W3S) (h4 : W4S) : ArchimedeanWeightProperties a (symP N I) (cfP hw) := by
-~~~
+- $( N : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists \mathsf{k0} : \mathbb{N} , \forall k \ge \mathsf{k0} , \mathsf{V1} \thinspace N \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V1_of
+    (hV : StV)
+    (N : ℕ) :
+    ∃ k0 : ℕ, ∀ k ≥ k0, V1 N k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FiniteVectorsSmooth"]
+    m2["UnitaryCartanBases"]
+    m3["ProductAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryCohomology.Statements](Statements.lean) · [UnitaryCohomology.FiniteVectorsSmooth](FiniteVectorsSmooth.lean) · [SymmetricSpaces.UnitaryCartanBases](../SymmetricSpaces/UnitaryCartanBases.lean) · [UnitaryLatticeDatum.ProductAtInfinity](../../TraceFormula/UnitaryLatticeDatum/ProductAtInfinity.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LieTheory | 2 | [UnitaryCohomology/DualCoefficientModule](DualCoefficientModule.lean) → [UnitaryCohomology/Nonvanishing](../../LieTheory/UnitaryCohomology/Nonvanishing.lean) |
 | Adeles | 1 | [UnitaryCohomology/CompactInvariance](CompactInvariance.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) |
 | ArtinConjecture | 1 | [UnitaryCohomology/ProductLaplacians](ProductLaplacians.lean) → [HarmonicCochains/CoefficientCochains](../../../../ArtinConjecture/AllFieldsProofs/AutomorphicForms/HarmonicCochains/CoefficientCochains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

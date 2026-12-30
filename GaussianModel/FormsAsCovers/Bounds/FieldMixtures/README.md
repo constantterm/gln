@@ -16,17 +16,42 @@ One exit from this directory is [Example](Example.lean), imported by [Wild/Joint
 
 [FieldMixtures/Example](Example.lean) → [JointIndependence/WordIndependence](../../MainTheorem/FarBound/Wild/JointIndependence/WordIndependence.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Example.lean](Example.lean#L56) at line 56
+## Statement of `rightExact_iff`
 
-~~~lean
-theorem Letter.dominates_self {𝔄 : Type} [QuaternionForms.NRing 𝔄] {W : Words K 𝔄} (ρ : 𝔄 →+* End X) (M : Letter Y W S deg) (v) : M.Dominates ρ M v := by
-~~~
+In this directory, [FieldMixtures.ExactPairRanks](ExactPairRanks.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [EigenvalueGenerators.lean](EigenvalueGenerators.lean#L165) at line 165
+The conclusion is
 
-~~~lean
-theorem share_onto {o φ : End X} (h : size o ≤ size (o * φ)) : share ρ 𝒰 o ≤ share ρ 𝒰 (o * φ) :=
-~~~
+$$
+\mathsf{RightExact} \thinspace x \thinspace y \leftrightarrow \mathsf{row} \thinspace x \thinspace y + \mathsf{size} \thinspace ( x \cdot y ) = \mathsf{size} \thinspace x + \mathsf{size} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightExact_iff :
+    RightExact x y ↔ row x y + size (x * y) = size x + size y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ExactPairRanks"]
+    m2["RankRings"]
+    m3["Pieces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FieldMixtures.Defs](Defs.lean) · [FieldMixtures.ExactPairRanks](ExactPairRanks.lean) · [HallTheorem.RankRings](../../HallTheorem/RankRings.lean) · [FieldMixtures.Pieces](Pieces.lean)
 
 ## Subdirectories
 
@@ -73,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 5 | [FieldMixtures/Example](Example.lean) → [JointIndependence/WordIndependence](../../MainTheorem/FarBound/Wild/JointIndependence/WordIndependence.lean) |
 | DominatedMixtures.lean | 1 | [FieldMixtures/EigenvalueGenerators](EigenvalueGenerators.lean) → [Bounds/DominatedMixtures](../DominatedMixtures.lean) |
 | Linear | 1 | [FieldMixtures/Main](Main.lean) → [Linear/Eigenvalues](../Linear/Eigenvalues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

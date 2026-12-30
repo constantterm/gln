@@ -16,17 +16,51 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [GaussPoints/
 
 [Base/Bounds](Bounds.lean) → [RamifiedBase/RadiusChoice](../../../SenTheoryFullRank/GaussPoints/RamifiedBase/RadiusChoice.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L11) at line 11
+## Statement of `pkg_exists`
 
-~~~lean
-theorem exists_norm_bounds_of_jointly_injective {h d e : ℕ} (c : Fin (d + 1) → (padicRationalSpace p h →+ ℂ_[p]))
-~~~
+In a related module on the import path, [GaussPointBase.Main](../Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteGaloisGroups.lean](FiniteGaloisGroups.lean#L12) at line 12
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem galois_exists_smul_eq_algEquiv_completedMaxUnramified {Cp : Type} [Field Cp] (io : ℂ_[p] →+* Cp) {G : Type} [Group G]
-~~~
+Here $\mathbf{N1}$ denotes `gaussFieldModel`.
+
+The conclusion is
+
+$$
+\mathsf{Nonempty} \thinspace ( \mathbf{N1} \thinspace p \thinspace d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pkg_exists
+    (d : ℕ) :
+    Nonempty (gaussFieldModel p d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["Main"]
+    m2["Bound"]
+    m3["RadiusChoice"]
+    m4["FiniteGaloisGroups"]
+    m5["ResidueFieldClosed"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[Base.Bounds](Bounds.lean) · [GaussPointBase.Main](../Main.lean) · [HodgeTateLatticeBase.Bound](../../../SingleWeightOne/HodgeTateLatticeBase/Bound.lean) · [RamifiedBase.RadiusChoice](../../../SenTheoryFullRank/GaussPoints/RamifiedBase/RadiusChoice.lean) · [Base.FiniteGaloisGroups](FiniteGaloisGroups.lean) · [Base.ResidueFieldClosed](ResidueFieldClosed.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 4 | [Base/Bounds](Bounds.lean) → [GaussPointBase/Main](../Main.lean) |
 | SenTheoryFullRank | 1 | [Base/Bounds](Bounds.lean) → [RamifiedBase/RadiusChoice](../../../SenTheoryFullRank/GaussPoints/RamifiedBase/RadiusChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

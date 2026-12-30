@@ -16,17 +16,42 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [ArthurPa
 
 [Lamination/Pullback](Pullback.lean) → [SquareIntegrable/Main](../Main.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L124) at line 124
+## Statement of `presents_zero`
 
-~~~lean
-theorem IsWeakLamination.of_hom [L : C.IsWeakLamination 𝒞] [Y.Projective] [Y.Integral] {D : Y.Covering Γ} (f : D.Hom C) [l : f.Linear]
-~~~
+In this subtree, [Nef.TensorAlgebra](Nef/TensorAlgebra.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [Nef/ColouredModule.lean](Nef/ColouredModule.lean#L114) at line 114
+The conclusion is
 
-~~~lean
-theorem additive_rootEuler : Variety.IsAdditive π.Z fun V : P.Mod => V.rootEuler p 0 := by
-~~~
+$$
+\exists M \thinspace \pi , E . \mathsf{Presents} \thinspace \delta \thinspace 0 \thinspace M \thinspace \pi \land \forall v \thinspace G , \pi \thinspace ( \mathsf{letter} \thinspace X \thinspace E . U \thinspace v \cdot G ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem presents_zero :
+    ∃ M π, E.Presents δ 0 M π ∧ ∀ v G, π (letter X E.U v * G) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorRegular"]
+    m1["TensorAlgebra"]
+    m2["Limit"]
+    m3["WordRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Nef.TensorRegular](Nef/TensorRegular.lean) · [Nef.TensorAlgebra](Nef/TensorAlgebra.lean) · [Operators.Limit](../../../Ramanujan/Laminations/Operators/Limit.lean) · [Nef.WordRelations](Nef/WordRelations.lean)
 
 ## Subdirectories
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tower | 4 | [Lamination/Pullback](Pullback.lean) → [Tower/Main](../../Tower/Main.lean) |
 | Main.lean | 1 | [Lamination/Pullback](Pullback.lean) → [SquareIntegrable/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

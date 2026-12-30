@@ -16,17 +16,49 @@ One exit from this directory is [GluedExtension](GluedExtension.lean), imported 
 
 [Weights/GluedExtension](GluedExtension.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GluedExtension.lean](GluedExtension.lean#L15) at line 15
+## Statement of `gluedExtensionWeights_of_link`
 
-~~~lean
-theorem gluedExtensionWeights_of_link (hLk : NodalSurfaceGroup.Link_Cut p) : GluedExtensionWeights p := by
-~~~
+In this directory, [Weights.GluedExtension](GluedExtension.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsZeroOne.lean](WeightsZeroOne.lean#L10) at line 10
+- $( \mathsf{hLk} : \mathbf{N1} . \mathbf{N2} \thinspace p )$
 
-~~~lean
-theorem hodgeTateWeights_zero_one_of_subgroups (p : ℕ) [Fact p.Prime] : HT_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `NodalSurfaceGroup`, $\mathbf{N2}$ denotes `Link_Cut`, $\mathbf{N3}$ denotes `GluedExtensionWeights`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gluedExtensionWeights_of_link
+    (hLk : NodalSurfaceGroup.Link_Cut p) :
+    GluedExtensionWeights p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnGraphOfGroups"]
+    m1["GluedExtension"]
+    m2["InertiaEigenvectors"]
+    m3["OpenSubgroup"]
+    m4["ConverseFixedGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Weights.ActionOnGraphOfGroups](ActionOnGraphOfGroups.lean) · [Weights.GluedExtension](GluedExtension.lean) · [Weights.InertiaEigenvectors](InertiaEigenvectors.lean) · [Weights.OpenSubgroup](OpenSubgroup.lean) · [ClosedProPNodal.ConverseFixedGraph](../ConverseFixedGraph.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 3 | [Weights/InertiaEigenvectors](InertiaEigenvectors.lean) → [MarkedExtension/WeightsGluedExtension](../../ClosedProfiniteNodal/MarkedExtension/WeightsGluedExtension.lean) |
 | ConverseFixedGraph.lean | 2 | [Weights/GluedExtension](GluedExtension.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

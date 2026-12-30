@@ -16,17 +16,49 @@ One exit from this directory is [AsymmetricStatement](AsymmetricStatement.lean),
 
 [Eigenforms/AsymmetricStatement](AsymmetricStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [AsymmetricStatement.lean](AsymmetricStatement.lean#L9) at line 9
+## Statement of `completedCharacter_apply_eq_one`
 
-~~~lean
-def IsAsymmetricCurve {K : Type} [Field K] [NumberField K] {p g : ℕ} [Fact p.Prime] (C : Over (Spec (.of K)))
-~~~
+In this subtree, [BigImage.Cohomology](BigImage/Cohomology.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AsymmetricTowersAreCurves.lean](AsymmetricTowersAreCurves.lean#L9) at line 9
+- $\lbrace y : P \rbrace$
 
-~~~lean
-theorem asymmetricEigenformsAreCurves : AsymmetricEigenformsAreCurves :=
-~~~
+Here $\mathbf{N1}$ denotes `completedCharacter`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace t \thinspace y = 1 \leftrightarrow t \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completedCharacter_apply_eq_one
+    {y : P} :
+    completedCharacter t y = 1 ↔ t y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Torelli"]
+    m1["Cohomology"]
+    m2["Commutators"]
+    m3["Gram"]
+    m4["Conjugates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BigImage.Torelli](BigImage/Torelli.lean) · [BigImage.Cohomology](BigImage/Cohomology.lean) · [BigImage.Commutators](BigImage/Commutators.lean) · [Density.Gram](../Density/Gram.lean) · [BigImage.Conjugates](BigImage/Conjugates.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityAtEveryPrime | 22 | [Eigenforms/Statement](Statement.lean) → [ReciprocityAtEveryPrime/Statement](../ReciprocityAtEveryPrime/Statement.lean) |
 | PuncturedCurves | 7 | [Eigenforms/ProPReciprocityTheorem](ProPReciprocityTheorem.lean) → [PuncturedCurves/ProPReciprocityWithCuspsTheorem](../PuncturedCurves/ProPReciprocityWithCuspsTheorem.lean) |
 | Results | 2 | [Eigenforms/AsymmetricStatement](AsymmetricStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

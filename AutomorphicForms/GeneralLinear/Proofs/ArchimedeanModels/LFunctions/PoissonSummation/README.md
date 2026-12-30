@@ -16,17 +16,46 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [PoissonSummation/CompactSupport](CompactSupport.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L14) at line 14
+## Statement of `jE_neg_one_eq_dia`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → RankinSelbergIntegrals.St_log → GodementJacquet.AdicCompletionProperMeas…
-~~~
+In this directory, [PoissonSummation.MinusOneAtInfinity](MinusOneAtInfinity.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [LeftSide.lean](LeftSide.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `blockScalarDiagonal`.
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdmissibility.ClassInnerProductPrope…
-~~~
+The conclusion is
+
+$$
+( \mathsf{jE} \thinspace ( - 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{EE} \thinspace k ) ) : G \thinspace k \thinspace n ) = \mathbf{N1} \thinspace n \thinspace ( \mathsf{zm} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jE_neg_one_eq_dia :
+    (jE (-1 : GL (Fin n) (EE k)) : G k n) = blockScalarDiagonal n (zm k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelCoefficient"]
+    m1["MinusOneAtInfinity"]
+    m2["ProductIntegral"]
+    m3["OneStep"]
+    m4["RightSide"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoissonSummation.LevelCoefficient](LevelCoefficient.lean) · [PoissonSummation.MinusOneAtInfinity](MinusOneAtInfinity.lean) · [PoissonSummation.ProductIntegral](ProductIntegral.lean) · [FourierCoefficients.OneStep](../../../MirabolicExpansion/FourierCoefficients/OneStep.lean) · [PoissonSummation.RightSide](RightSide.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [PoissonSummation/ProductIntegral](ProductIntegral.lean) → [WhittakerConvergence/ScaledIntegrand](../../../ArchimedeanParameters/WhittakerConvergence/ScaledIntegrand.lean) |
 | CayleyRelation | 1 | [PoissonSummation/EulerProduct](EulerProduct.lean) → [CayleyRelation/GodementJacquetEquation](../../../CayleyRelation/GodementJacquetEquation.lean) |
 | EisensteinSums | 1 | [PoissonSummation/EulerProduct](EulerProduct.lean) → [ZetaIntegrals/SingularMatrices](../../../EisensteinSums/ZetaIntegrals/SingularMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

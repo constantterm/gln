@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [GradedRing/Main](Main.lean) → [CrystallineLift/Grading](../../DeformationComponents/CrystallineLift/Grading.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `powerSeriesConst_mem_maximalIdeal`
 
-~~~lean
-theorem grade : ST.l8grade (p := p) := by
-~~~
+In this directory, [GradedRing.Completion](Completion.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RescaledEntries.lean](RescaledEntries.lean#L86) at line 86
+$$
+\lbrace a : \mathsf{IntegerSubring}_{2} \thinspace E \rbrace
+$$
 
-~~~lean
-theorem rescale_mul {n : ℕ} {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (w : S) {x y : Mat n R}
-~~~
+$$
+( h : a \in \mathsf{maximalIdeal} \thinspace ( \mathsf{IntegerSubring}_{2} \thinspace E ) )
+$$
+
+Here $\mathbf{N1}$ denotes `IntegralPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{cX} \thinspace a \in \mathsf{maximalIdeal} \thinspace ( \mathbf{N1}_{4} \thinspace E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powerSeriesConst_mem_maximalIdeal
+    {a : IntegerSubring₂ E}
+    (h : a ∈ maximalIdeal (IntegerSubring₂ E)) :
+    cX a ∈ maximalIdeal (IntegralPowerSeries₄ E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Completion"]
+    m2["ScalarExtension"]
+    m3["LargeCoefficients"]
+    m4["Generators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [GradedRing.Completion](Completion.lean) · [CompleteLocalRings.ScalarExtension](../../../SolubleLayers/Algebra/CompleteLocalRings/ScalarExtension.lean) · [Statements.LargeCoefficients](../../DeformationComponents/Statements/LargeCoefficients.lean) · [GradedRing.Generators](Generators.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [GradedRing/Main](Main.lean) → [CrystallineLift/Grading](../../DeformationComponents/CrystallineLift/Grading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [MonicReduction](MonicReduction.lean), imported 
 
 [SmallNorm/MonicReduction](MonicReduction.lean) → [SmallIndexReductions/Main](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/SmallIndexReductions/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MonicReduction.lean](MonicReduction.lean#L226) at line 226
+## Statement of `intPolynomialLength_neg`
 
-~~~lean
-theorem exists_monic_reduction_coeff_bound {K : Type} [Field K] [NumberField K] (f : MvPolynomial Bool (𝓞 K)) (δ : ℕ) (h : (f - X true ^ δ).degreeOf true < δ) :
-~~~
+In this directory, [SmallNorm.PolynomialLength](PolynomialLength.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( p : \mathbb{Z} [ X ] )$
 
-~~~lean
-theorem norm_small (K : Type) [Field K] [NumberField K] {B : Type} [Fintype B] (ω : Module.Basis B ℤ (𝓞 K)) (f : MvPolynomial Bool (𝓞 K)) (δ : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `IntPolynomialLength`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( - p ) = \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intPolynomialLength_neg
+    (p : ℤ[X]) :
+    IntPolynomialLength (-p) = IntPolynomialLength p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialLength"]
+    m1["Main"]
+    m2["GeneralPoint"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SmallNorm.PolynomialLength](PolynomialLength.lean) · [SmallNorm.Main](Main.lean) · [LengthsOfValues.GeneralPoint](../../../../PadicPeriodBound/TranscendenceDegreeOne/Lattices/LengthsOfValues/GeneralPoint.lean)
 
 ## Files here
 
@@ -47,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 2 | [SmallNorm/MonicReduction](MonicReduction.lean) → [SmallIndexReductions/Main](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/SmallIndexReductions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

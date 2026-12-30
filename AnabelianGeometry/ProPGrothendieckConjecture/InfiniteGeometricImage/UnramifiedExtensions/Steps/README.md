@@ -16,17 +16,51 @@ One exit from this directory is [Part05](Part05.lean), imported by [InfiniteGeom
 
 [Steps/Part05](Part05.lean) → [CurveTowers/FibreKilledByCharacters](../../CurveTowers/FibreKilledByCharacters.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L22) at line 22
+## Statement of `in_kl`
 
-~~~lean
-theorem curveHasNoInvariantForm_of (ab : SingleIrreducibleLayer.CharacterFiniteOrderOverAlgebraic) : CurveHasNoInvariantForm := by
-~~~
+In this directory, [Steps.Part01](Part01.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L59) at line 59
+- $( l : \mathsf{UnmarkedLevel} \thinspace p \thinspace Q )$
 
-~~~lean
-theorem in_of (pw : PW) (lu : LevelsCofinal₂) (fa : ForallExtensionsForPrimeSets fun p _ Q _ _ _ _ _ _ _ => ∀ l : UnmarkedLevel p Q, l.IsFaithfulLevel) : InfiniteLevelOfNoFiniteOrbit := by
-~~~
+Here $\mathbf{N1}$ denotes `primeSetResidualKernel`.
+
+The conclusion is
+
+$$
+l . q . \mathsf{ker} = \mathbf{N1} \thinspace \lbrace p \rbrace \thinspace \lbrace 1 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_kl
+    (l : UnmarkedLevel p Q) :
+    l.q.ker = primeSetResidualKernel {p} {1}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InnerOnDeeperLevel"]
+    m1["Part01"]
+    m2["InvariantClass"]
+    m3["TwoLevelNodes"]
+    m4["Part10"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Levels.InnerOnDeeperLevel](../../../IrreducibleLayers/Levels/InnerOnDeeperLevel.lean) · [Steps.Part01](Part01.lean) · [UnramifiedExtensions.InvariantClass](../InvariantClass.lean) · [Statements.TwoLevelNodes](../Statements/TwoLevelNodes.lean) · [Steps.Part10](Part10.lean) · [UnramifiedExtensions.Main](../Main.lean)
 
 ## Files here
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveTowers | 1 | [Steps/Part05](Part05.lean) → [CurveTowers/FibreKilledByCharacters](../../CurveTowers/FibreKilledByCharacters.lean) |
 | FiniteOrbits | 1 | [Steps/Part13](Part13.lean) → [Steps/Part11](../../FiniteOrbits/Steps/Part11.lean) |
 | TwistVanishing.lean | 1 | [Steps/Part15](Part15.lean) → [UnramifiedExtensions/TwistVanishing](../TwistVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

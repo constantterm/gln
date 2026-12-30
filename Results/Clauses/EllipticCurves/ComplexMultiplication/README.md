@@ -16,17 +16,53 @@ One exit from this directory is [AutomorphismDefinitionField](AutomorphismDefini
 
 [ComplexMultiplication/AutomorphismDefinitionField](AutomorphismDefinitionField.lean) → [SatoTate/Main](../SatoTate/Main.lean) → [JointSatoTate/Main](../../AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [AutomorphismDefinitionField.lean](AutomorphismDefinitionField.lean#L281) at line 281
+## Statement of `j_I`
 
-~~~lean
-theorem st_special (limit : St_limit) : St_special := by
-~~~
+In this directory, [ComplexMultiplication.AutomorphismDefinitionField](AutomorphismDefinitionField.lean#L250) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefinitionFieldOnTorsion.lean](DefinitionFieldOnTorsion.lean#L229) at line 229
+- $( V : \mathbf{N1} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem st_level : St_level := by
-~~~
+- $[ V . \mathsf{IsElliptic} ]$
+
+- $( \mathsf{hV} : V . c_{6} = 0 )$
+
+Here $\mathbf{N1}$ denotes `WeierstrassCurve`.
+
+The conclusion is
+
+$$
+\mathsf{jInvariant} \thinspace \mathsf{UpperHalfPlane} . I = V . j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_I
+    (V : WeierstrassCurve ℂ)
+    [V.IsElliptic]
+    (hV : V.c₆ = 0) :
+    jInvariant UpperHalfPlane.I = V.j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismConjugates"]
+    m1["Automorphism<br/>DefinitionField"]
+    m2["DefinitionFieldSteps"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ComplexMultiplication.AutomorphismConjugates](AutomorphismConjugates.lean) · [ComplexMultiplication.AutomorphismDefinitionField](AutomorphismDefinitionField.lean) · [ComplexMultiplication.DefinitionFieldSteps](DefinitionFieldSteps.lean) · [SatoTate.Main](../SatoTate/Main.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SatoTate | 4 | [ComplexMultiplication/AutomorphismDefinitionField](AutomorphismDefinitionField.lean) → [SatoTate/Main](../SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

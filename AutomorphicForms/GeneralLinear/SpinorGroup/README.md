@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [SpinorGroup/Statement](Statement.lean) → [SpinorGroup/CliffordRelations](../Proofs/SpinorGroup/CliffordRelations.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `W_lt`
 
-~~~lean
-structure Rel (R : Type) [CommRing R] (n : ℕ) : Prop where
-~~~
+In a related module on the import path, [Walls.Lemmas](../Proofs/SpinorGroup/Walls/Lemmas.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+W \thinspace n \thinspace a \lt W \thinspace n \thinspace b \leftrightarrow b \lt a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem W_lt
+    {n : ℕ}
+    (a b : Fin n) :
+    W n a < W n b ↔ b < a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpinorGroup.Statement"]
+    m1["Lemmas"]
+    m2["Defs"]
+    m3["CliffordRelations"]
+    m4["LocalSpherical<br/>Integrals.Statement"]
+    m5["ClosedNormaliser"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[SpinorGroup.Statement](Statement.lean) · [Walls.Lemmas](../Proofs/SpinorGroup/Walls/Lemmas.lean) · [SpinorDefinitions.Defs](../SpinorDefinitions/Defs.lean) · [SpinorGroup.CliffordRelations](../Proofs/SpinorGroup/CliffordRelations.lean) · [LocalSphericalIntegrals.Statement](../LocalSphericalIntegrals/Statement.lean) · [Topology.ClosedNormaliser](../Proofs/SpinorGroup/Topology/ClosedNormaliser.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 12 | [SpinorGroup/Statement](Statement.lean) → [SpinorGroup/CliffordRelations](../Proofs/SpinorGroup/CliffordRelations.lean) |
 | LocalSphericalIntegrals | 1 | [SpinorGroup/Statement](Statement.lean) → [LocalSphericalIntegrals/Statement](../LocalSphericalIntegrals/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

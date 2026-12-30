@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Abelia
 
 [Kernels/Existence](Existence.lean) → [BaseExistence/SaturatedRealisation](../../../../Motives/AbelianVarieties/BaseExistence/SaturatedRealisation.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L67) at line 67
+## Statement of `bdl_flow_iff`
 
-~~~lean
-theorem Integers.Theta.Over.exists_square [Large L] (O : Θ.Over) : ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (k : φ.Keeps) (_ : Large L')
-~~~
+In this directory, [Kernels.Flow](Flow.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Energy.lean](Energy.lean#L120) at line 120
+- $( m : \Theta . \mathsf{field} \thinspace X )$
 
-~~~lean
-theorem leading (p : Profile χ) (c : Continuous χ) (o : OpenProfile ψ) (l : ∀ σ ∈ tsupport χ, χ σ < ψ σ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Bdl} \thinspace ( \Theta . \mathsf{tr} \thinspace t \thinspace X ) \leftrightarrow \mathsf{Bdl} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdl_flow_iff
+    (m : Θ.field X) :
+    Bdl (Θ.tr t X) ↔ Bdl X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Square.Defs"]
+    m1["Flow"]
+    m2["Factor"]
+    m3["TangentLine.Defs"]
+    m4["NormalClosureQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Square.Defs](../Defs.lean) · [Kernels.Flow](Flow.lean) · [Kernels.Factor](Factor.lean) · [TangentLine.Defs](../../SecondReduction/PascalLine/TangentLine/Defs.lean) · [Crossings.NormalClosureQuotient](../Crossings/NormalClosureQuotient.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arithmetic | 4 | [Kernels/Main](Main.lean) → [Stepanov/Main](../../Arithmetic/Stepanov/Main.lean) |
 | Heights | 4 | [Kernels/TriangleRule](TriangleRule.lean) → [TaylorLayers/SmallHeightLayer](../../Heights/TaylorLayers/SmallHeightLayer.lean) |
 | ModerateSize | 4 | [Kernels/Energy](Energy.lean) → [ModerateSize/FarImageRates](../ModerateSize/FarImageRates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

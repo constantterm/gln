@@ -16,17 +16,54 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProPGrothend
 
 [Statements/Part02](Part02.lean) → [Reductions/Part01](../Part01.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L9) at line 9
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₃`
 
-~~~lean
-def IsInertiaOfPlace : Prop := ∀ z ∈ V, V.valuation (τ z - z) < 1
-~~~
+In a related module on the import path, [Reductions.Part01](../Part01.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L8) at line 8
+- $\lbrace V : \mathbf{N1} \thinspace \Omega \rbrace$
 
-~~~lean
-def CharacterPeriods : Set R := {t | (∀ σ ∈ C.H, ac σ t = χ σ • t) ∧ φ t = l ^ 2 • t}
-~~~
+- $\lbrace z : \Omega \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₃
+    {V : ValuationSubring Ω}
+    {z : Ω} :
+    V.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part01"]
+    m2["Part03"]
+    m3["GaussPoint"]
+    m4["QuotientsThroughProP"]
+    m5["InertiaLifting"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Statements.Part02](Part02.lean) · [Reductions.Part01](../Part01.lean) · [Statements.Part03](Part03.lean) · [Statements.GaussPoint](../../SurfaceGroupActions/Statements/GaussPoint.lean) · [CurvesBelowTowers.QuotientsThroughProP](../../CurvesBelowTowers/QuotientsThroughProP.lean) · [AlmostPurity.InertiaLifting](../../SurfaceGroupActions/SenTheory/AlmostPurity/InertiaLifting.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part05 | 2 | [Statements/Part06](Part06.lean) → [Statements/Part01](../Part05/Statements/Part01.lean) |
 | Part01.lean | 1 | [Statements/Part02](Part02.lean) → [Reductions/Part01](../Part01.lean) |
 | Part04 | 1 | [Statements/Part04](Part04.lean) → [Statements/Part04](../Part04/Statements/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

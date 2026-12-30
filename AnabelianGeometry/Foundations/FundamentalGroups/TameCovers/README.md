@@ -16,17 +16,58 @@ One exit from this directory is [FiniteExtension](FiniteExtension.lean), importe
 
 [TameCovers/FiniteExtension](FiniteExtension.lean) → [KummerCover/GlobalPower](../../Curves/KummerCover/GlobalPower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtension.lean](FiniteExtension.lean#L12) at line 12
+## Statement of `field_le_of_toSubfield_eq_constant_adjoin`
 
-~~~lean
-theorem isFunField_of_finiteDimensional {k F L : Type} [Field k] [Field F] [Field L] [Algebra k F] [Algebra k L] [Algebra F L]
-~~~
+In a related module on the import path, [WeilReciprocity.GeometricGaloisGroup](../../ClassFieldTheory/WeilReciprocity/GeometricGaloisGroup.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusGrowth.lean](GenusGrowth.lean#L13) at line 13
+- $( p : \mathbb{N} )$
 
-~~~lean
-def G1b : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ (X₀ : Cv K) a₀, X₀.IsAdmissibleCurve p a₀ → ∃ c : ℕ, ∀ (X : Cv K) a (ka : Type) [Field ka] [Algebra ka X.F]
-~~~
+- $( X \thinspace X^{\prime} : \mathsf{Cv} \thinspace K )$
+
+- $( a : \mathbb{N} )$
+
+- $( h : X^{\prime} . F . \mathsf{toSubfield} = \mathbf{N1} \thinspace p \thinspace ( X . F : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) ) \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `SubfieldWithFiniteConstants`.
+
+The conclusion is
+
+$$
+X . F \le X^{\prime} . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem field_le_of_toSubfield_eq_constant_adjoin
+    (p : ℕ)
+    (X X' : Cv K)
+    (a : ℕ)
+    (h : X'.F.toSubfield = SubfieldWithFiniteConstants p (X.F : Set (HE.Cl K)) a) :
+    X.F ≤ X'.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusGrowth"]
+    m1["GeometricGaloisGroup"]
+    m2["NonOrdinaryPoint"]
+    m3["TameFiniteRamification"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m1 --> m4
+```
+
+[TameCovers.GenusGrowth](GenusGrowth.lean) · [WeilReciprocity.GeometricGaloisGroup](../../ClassFieldTheory/WeilReciprocity/GeometricGaloisGroup.lean) · [UnitRootCharacters.NonOrdinaryPoint](../../Statements/UnitRootCharacters/NonOrdinaryPoint.lean) · [RiemannHurwitz.TameFiniteRamification](../../Curves/RiemannHurwitz/TameFiniteRamification.lean) · [WeilReciprocity.Part01](../../ClassFieldTheory/WeilReciprocity/Part01.lean)
 
 ## Files here
 
@@ -54,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 1 | [TameCovers/GenusGrowth](GenusGrowth.lean) → [WeilReciprocity/GeometricGaloisGroup](../../ClassFieldTheory/WeilReciprocity/GeometricGaloisGroup.lean) |
 | Curves | 1 | [TameCovers/FiniteExtension](FiniteExtension.lean) → [KummerCover/GlobalPower](../../Curves/KummerCover/GlobalPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

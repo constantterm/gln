@@ -16,17 +16,54 @@ One exit from this directory is [TwoScales](TwoScales.lean), imported by [TowerB
 
 [TwoScaleZeros/TwoScales](TwoScales.lean) → [ZerosNearCusps/Main](../ZerosNearCusps/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoScales.lean](TwoScales.lean#L128) at line 128
+## Statement of `n2_eta`
 
-~~~lean
-theorem n2_main (h : In p) {n : ℕ} (J J1 : Set (Fin n)) (hJ : J ⊆ J1) (e : ℕ → ℕ → Fin n → ℕ)
-~~~
+In this directory, [TwoScaleZeros.TwoScales](TwoScales.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuityOfZeros.lean](ContinuityOfZeros.lean#L15) at line 15
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem n2_zero {n : ℕ} (g0 g1 : Fin n → M) (θ : Fin n → E) (hθ : AlgebraicIndependent k θ) (h00 : g0 ≠ 0)
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace n )
+$$
+
+The conclusion is
+
+$$
+\mathsf{letI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n2_eta
+    {n : ℕ}
+    (G : GaussField₂ p n) :
+    letI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuityOfZeros"]
+    m1["TwoScales"]
+    m2["IteratedUltrafilter"]
+    m3["LeadingForms"]
+    m4["Main"]
+    m5["NearCuspidalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoScaleZeros.ContinuityOfZeros](ContinuityOfZeros.lean) · [TwoScaleZeros.TwoScales](TwoScales.lean) · [ZerosNearCusps.IteratedUltrafilter](../ZerosNearCusps/IteratedUltrafilter.lean) · [ZerosNearCusps.LeadingForms](../ZerosNearCusps/LeadingForms.lean) · [ZerosNearCusps.Main](../ZerosNearCusps/Main.lean) · [TowerBranchPoint.NearCuspidalPlace](../NearCuspidalPlace.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [TwoScaleZeros/TwoScales](TwoScales.lean) → [TwoScaleZeros/TwoScales](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/TwoScaleZeros/TwoScales.lean) |
 | NearCuspidalPlace.lean | 1 | [TwoScaleZeros/TwoScales](TwoScales.lean) → [TowerBranchPoint/NearCuspidalPlace](../NearCuspidalPlace.lean) |
 | ZerosNearCusps | 1 | [TwoScaleZeros/TwoScales](TwoScales.lean) → [ZerosNearCusps/Main](../ZerosNearCusps/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

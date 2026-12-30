@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Part03/Ma
 
 [AbelianQuotient/Main](Main.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `eq_zero_of_commute_of_trace_eq_zero`
 
-~~~lean
-theorem normalSubgroupsSpanEqually_holds : ProPGrothendieck.IR.NormalSubgroupsSpanEqually := by
-~~~
+In this directory, [AbelianQuotient.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L14) at line 14
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem commute_of_commute_on_normal_subgroup [TopologicalSpace N] [IsTopologicalGroup N] (ca : ∀ k, Continuous (a · k)) (M : Subgroup N) [nM : M.Normal]
-~~~
+- $( h : \forall g , \rho \thinspace g \cdot b = b \cdot \rho \thinspace g )$
+
+- $( t : b . \mathsf{trace} = 0 )$
+
+The conclusion is
+
+$$
+b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_commute_of_trace_eq_zero
+    {b}
+    (h : ∀ g, ρ g * b = b * ρ g)
+    (t : b.trace = 0) :
+    b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["AbelianQuotient.Main"]
+    m2["TwistedConjugation"]
+    m3["TraceDeterminant<br/>Statements"]
+    m4["Part03.Main"]
+    m5["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianQuotient.Part01](Part01.lean) · [AbelianQuotient.Main](Main.lean) · [AnalyticCharacters.TwistedConjugation](../../../HyperbolicCurves/AnalyticCharacters/TwistedConjugation.lean) · [IrreducibleLayers.TraceDeterminantStatements](../../TraceDeterminantStatements.lean) · [Part03.Main](../../../Curves/Part03/Main.lean) · [Part03.Part09](../../../Curves/Part03/Part09.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtuallySolubleAction | 2 | [AbelianQuotient/Main](Main.lean) → [Cocycles/Part01](../../../VirtuallySolubleAction/BoundedFunctions/Cocycles/Part01.lean) |
 | IrreducibleLayer | 1 | [AbelianQuotient/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [AbelianQuotient/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

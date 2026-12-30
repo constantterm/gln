@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Ration
 
 [IntegralBases/Main](Main.lean) → [RationalModel/ModelsFromPurity](../ModelsFromPurity.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `RowAt.le`
 
-~~~lean
-theorem Source.hasBases (src : Source Q) (ground : Cover.Rational.Ground C k₀) (le : Q.k ≤ C.preimage (Q.emb ()))
-~~~
+In this directory, [IntegralBases.FinitelyManyRows](FinitelyManyRows.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasisLimit.lean](BasisLimit.lean#L157) at line 157
+- $\lbrace \alpha \rbrace$
 
-~~~lean
-theorem Diagram.exists_limit [Countable A] {dim e π F} (h : Diagram L N U s t u dim e π F) (onto : t.Surjective)
-~~~
+- $[ \mathsf{Fintype} \thinspace \alpha ]$
+
+- $\lbrace \Theta \thinspace \eta \thinspace v \thinspace z \thinspace w \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{RowAt} \thinspace Q \thinspace \alpha \thinspace U \thinspace \theta \thinspace \Theta \thinspace \eta \thinspace v \thinspace z \thinspace w \thinspace N \to \eta \le \varepsilon \to \mathsf{RowAt} \thinspace Q \thinspace \alpha \thinspace U \thinspace \theta \thinspace \Theta \thinspace \varepsilon \thinspace v \thinspace z \thinspace w \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RowAt.le
+    {α}
+    [Fintype α]
+    {Θ η v z w N} :
+    RowAt Q α U θ Θ η v z w N → η ≤ ε → RowAt Q α U θ Θ ε v z w N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["FinitelyManyRows"]
+    m2["RowRelations"]
+    m3["RichSubfields"]
+    m4["ApproximateBases"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegralBases.Constants](Constants.lean) · [IntegralBases.FinitelyManyRows](FinitelyManyRows.lean) · [IntegralBases.RowRelations](RowRelations.lean) · [RichFields.RichSubfields](../../../../MaassForms/RichFields/RichSubfields.lean) · [IntegralBases.ApproximateBases](ApproximateBases.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModelsFromPurity.lean | 1 | [IntegralBases/Main](Main.lean) → [RationalModel/ModelsFromPurity](../ModelsFromPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

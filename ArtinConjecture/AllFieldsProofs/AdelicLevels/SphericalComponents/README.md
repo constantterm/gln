@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [SphericalComponents/Main](Main.lean) → [Count/EigensystemSeparation](../../RankInduction/AutomorphicCount/Count/EigensystemSeparation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `main`
 
-~~~lean
-theorem main : EigensystemSeparation := by
-~~~
+In this directory, [SphericalComponents.Main](Main.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [CongruenceWitness.lean](CongruenceWitness.lean#L54) at line 54
+Here $\mathbf{N1}$ denotes `EigensystemSeparation`.
 
-~~~lean
-theorem exists_witness_of_not_good (p : ℕ) [Fact p.Prime] (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) (κ : ℕ) (W₀ : Finset (Pl k)) (w₁ : Pl k)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    EigensystemSeparation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceWitness"]
+    m1["Main"]
+    m2["LocalFixedVector"]
+    m3["EigenvalueProjection"]
+    m4["EigensystemSeparation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SphericalComponents.CongruenceWitness](CongruenceWitness.lean) · [SphericalComponents.Main](Main.lean) · [SphericalComponents.LocalFixedVector](LocalFixedVector.lean) · [SpectralCount.EigenvalueProjection](../../../GaloisFields/HeckeAlgebras/SpectralCount/EigenvalueProjection.lean) · [Count.EigensystemSeparation](../../RankInduction/AutomorphicCount/Count/EigensystemSeparation.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [SphericalComponents/Main](Main.lean) → [Count/EigensystemSeparation](../../RankInduction/AutomorphicCount/Count/EigensystemSeparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

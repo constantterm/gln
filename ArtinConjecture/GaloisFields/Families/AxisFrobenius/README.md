@@ -16,17 +16,48 @@ One exit from this directory is [GeneratorOrder](GeneratorOrder.lean), imported 
 
 [AxisFrobenius/GeneratorOrder](GeneratorOrder.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorOrder.lean](GeneratorOrder.lean#L71) at line 71
+## Statement of `exists_nat_mem`
 
-~~~lean
-theorem ordAt2_holds : ArtinGalois.Fam.FrobeniusPowerValuation.OrdAt2 := by
-~~~
+In this directory, [AxisFrobenius.TwoCyclePrimes](TwoCyclePrimes.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeMain.lean](HeckeMain.lean#L5) at line 5
+- $\lbrace \gamma : \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.HeckeFrobeniusValues.n_join_holds : ArtinGalois.Fam.HeckeFrobeniusValues.N_join := by
-~~~
+- $( h : \gamma \ne 0 )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , N \ne 0 \land ( N : \mathsf{Zb} ) \in \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace \gamma \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_mem
+    {γ : Zb}
+    (h : γ ≠ 0) :
+    ∃ N : ℕ, N ≠ 0 ∧ (N : Zb) ∈ Ideal.span {γ}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPowers"]
+    m1["TwoCyclePrimes"]
+    m2["DistinctPrimes"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AxisFrobenius.FrobeniusPowers](FrobeniusPowers.lean) · [AxisFrobenius.TwoCyclePrimes](TwoCyclePrimes.lean) · [AxisFrobenius.DistinctPrimes](DistinctPrimes.lean) · [AxisFrobenius.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [AxisFrobenius/FrobeniusPowerStatements](FrobeniusPowerStatements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | ArithmeticCharacters | 1 | [AxisFrobenius/Statements](Statements.lean) → [ArithmeticCharacters/SmallPrimeStatement](../ArithmeticCharacters/SmallPrimeStatement.lean) |
 | AxisValues | 1 | [AxisFrobenius/Statements](Statements.lean) → [AxisValues/PairValuation](../AxisValues/PairValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

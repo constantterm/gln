@@ -16,17 +16,44 @@ One exit from this directory is [CompactGroup](CompactGroup.lean), imported by [
 
 [Limit/CompactGroup](CompactGroup.lean) → [Trace/SheetsExist](../Trace/SheetsExist.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactGroup.lean](CompactGroup.lean#L106) at line 106
+## Statement of `exists_isTameCentre_mark`
 
-~~~lean
-theorem exists_isSteadyCoverFamily_of_isOver (base : G.HasBaseCurve V.primes) (cover : F.IsExactCover G 𝓠)
-~~~
+In this directory, [Limit.FamiliesOfPoints](FamiliesOfPoints.lean#L98) gives the following theorem. Section variables and instances remain in scope.
 
-From [FineSequence.lean](FineSequence.lean#L35) at line 35
+The conclusion is
 
-~~~lean
-theorem Member.IsLatticeOf.exists_isFineSeq (h : T.IsLatticeOf bad H (w τ) τ σ ι κ) (isList : IsList bad q w list)
-~~~
+$$
+\exists L , \forall n \ge t , \mathsf{IsTameCentre} \thinspace L \thinspace ( T . \mathsf{groundMark} \thinspace G \thinspace V \thinspace \iota \thinspace t \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isTameCentre_mark :
+    ∃ L, ∀ n ≥ t, IsTameCentre L (T.groundMark G V ι t n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepBarycentres"]
+    m1["FamiliesOfPoints"]
+    m2["ReadingAtStages"]
+    m3["GaloisStages"]
+    m4["FineSequence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Limit.DeepBarycentres](DeepBarycentres.lean) · [Limit.FamiliesOfPoints](FamiliesOfPoints.lean) · [Limit.ReadingAtStages](ReadingAtStages.lean) · [Ground.GaloisStages](../../Boxes/Ground/GaloisStages.lean) · [Limit.FineSequence](FineSequence.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Trace | 4 | [Limit/CompactGroup](CompactGroup.lean) → [Trace/SheetsExist](../Trace/SheetsExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

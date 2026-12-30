@@ -16,17 +16,54 @@ One exit from this directory is [SliceLinear](SliceLinear.lean), imported by [Li
 
 [SphericalEigenvalues/SliceLinear](SliceLinear.lean) → [Slices/Existence](../Slices/Existence.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SliceLinear.lean](SliceLinear.lean#L40) at line 40
+## Statement of `exists_euler_sph`
 
-~~~lean
-theorem sliceLin (hF : Main.FamilyTheorems) (Δ : Main.Data J) (c) (G : Main.Ground Δ c) (M : Model G B) : ∃ h : G.fam.HeckeRingScalarExtension, h ≠ 0 ∧
-~~~
+In this directory, [SphericalEigenvalues.SphericalEulerFactor](SphericalEulerFactor.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryFamilyHypotheses.lean](AuxiliaryFamilyHypotheses.lean#L11) at line 11
+- $( \mathsf{hF} : \mathsf{Main} . \mathsf{FamilyTheorems} )$
 
-~~~lean
-theorem FamilyThroughAnchor.sphericalFamilyHypothesis_holds : ArtinGalois.ZZ.PatF := hFalse.elim
-~~~
+- $( M : \mathsf{Model} \thinspace G \thinspace B )$
+
+- $( \mathsf{hv} : v . \mathsf{char} = J . p )$
+
+- $( h : \neg \mathsf{IsHida} \thinspace G \thinspace v )$
+
+The conclusion is
+
+$$
+\exists k \thinspace P , \mathsf{IsEuler} \thinspace G \thinspace B \thinspace v \thinspace k \thinspace P \land P . \mathsf{natDegree} = J . p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_euler_sph
+    (hF : Main.FamilyTheorems)
+    (M : Model G B)
+    (hv : v.char = J.p)
+    (h : ¬ IsHida G v) :
+    ∃ k P, IsEuler G B v k P ∧ P.natDegree = J.p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerPolynomial"]
+    m1["SphericalEulerFactor"]
+    m2["EulerSpherical"]
+    m3["GenericPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spherical.EulerPolynomial](Spherical/EulerPolynomial.lean) · [SphericalEigenvalues.SphericalEulerFactor](SphericalEulerFactor.lean) · [PatchedFamilies.EulerSpherical](../../../LinearMethod/PatchedFamilies/EulerSpherical.lean) · [SphericalEigenvalues.GenericPoint](GenericPoint.lean)
 
 ## Subdirectories
 
@@ -83,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 3 | [SphericalEigenvalues/Limits](Limits.lean) → [Germs/PatchedLimits](../Multivectors/Germs/PatchedLimits.lean) |
 | Families | 2 | [SphericalEigenvalues/AuxiliaryFamilyLinear](AuxiliaryFamilyLinear.lean) → [Families/Linearisation](../Families/Linearisation.lean) |
 | Slices | 1 | [SphericalEigenvalues/SliceLinear](SliceLinear.lean) → [Slices/Existence](../Slices/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

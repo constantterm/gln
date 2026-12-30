@@ -16,17 +16,54 @@ One exit from this directory is [GaloisStableLevels](GaloisStableLevels.lean), i
 
 [FamilyComplexes/GaloisStableLevels](GaloisStableLevels.lean) → [CohomologyComparison/Main](../../Families/CohomologyComparison/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisStableLevels.lean](GaloisStableLevels.lean#L6) at line 6
+## Statement of `exists_ne_zero_of_convolution_ne_zero₃`
 
-~~~lean
-def LowDegreeCohomologyOfComparison : Prop := CmpIn → CountIn → SpecializedCohomologyLowDegrees
-~~~
+In a related module on the import path, [HomotopyActions.HeckeConvolution](../../Families/HomotopyActions/HeckeConvolution.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBound.lean](RankBound.lean#L6) at line 6
+$$
+\lbrace g : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
 
-~~~lean
-def DirectSummandOfParts : Prop := ResCorOfGaloisPermutation → DirectSummandOfUniformizers → ResCorIdentityOfNormalized → OpsIn2 → GalStabIn → ArtinGalois.ParahoricJacquetModule.ParahoricHeckeRestrictio…
-~~~
+- $( \mathsf{hg} : \mathsf{cv} \thinspace \mathsf{hh} \thinspace \mathsf{hh}^{\prime} \thinspace \mathsf{Rs} \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists x \in \mathsf{Rs} , \mathsf{hh} . h \thinspace x \ne 0 \land \mathsf{hh}^{\prime} . h \thinspace ( x^{-1} \cdot g ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_of_convolution_ne_zero₃
+    {g : FiniteAdelicGL₁₁ D}
+    (hg : cv hh hh' Rs g ≠ 0) :
+    ∃ x ∈ Rs, hh.h x ≠ 0 ∧ hh'.h (x⁻¹ * g) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonAndCount"]
+    m1["HeckeConvolution"]
+    m2["GaloisStableLevels"]
+    m3["ClosedForms"]
+    m4["GaloisOperators"]
+    m5["AdmissibleLoci"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[FamilyComplexes.ComparisonAndCount](ComparisonAndCount.lean) · [HomotopyActions.HeckeConvolution](../../Families/HomotopyActions/HeckeConvolution.lean) · [FamilyComplexes.GaloisStableLevels](GaloisStableLevels.lean) · [CochainOperators.ClosedForms](../CochainOperators/ClosedForms.lean) · [CochainOperators.GaloisOperators](../CochainOperators/GaloisOperators.lean) · [HidaFamilies.AdmissibleLoci](../HidaFamilies/AdmissibleLoci.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyComparison | 2 | [FamilyComplexes/ComparisonAndCount](ComparisonAndCount.lean) → [CohomologyComparison/CountOperators](../CohomologyComparison/CountOperators.lean) |
 | FreeQuotients | 2 | [FamilyComplexes/ComparisonAndCount](ComparisonAndCount.lean) → [FreeQuotients/Basic](../FreeQuotients/Basic.lean) |
 | LevelComparison | 2 | [FamilyComplexes/ComparisonAndCount](ComparisonAndCount.lean) → [LevelComparison/RestrictionCorestriction](../LevelComparison/RestrictionCorestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

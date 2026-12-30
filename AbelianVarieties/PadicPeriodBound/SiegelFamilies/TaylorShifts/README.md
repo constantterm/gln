@@ -16,17 +16,53 @@ One exit from this directory is [TaylorSums](TaylorSums.lean), imported by [Sieg
 
 [TaylorShifts/TaylorSums](TaylorSums.lean) → [Discs/FrameCocycle](../Discs/FrameCocycle.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorSums.lean](TaylorSums.lean#L122) at line 122
+## Statement of `split`
 
-~~~lean
-theorem hs_der {F' : Amb.Hm Y Y'} (h : ∀ x, HasSum (tm d F t x) (F' x)) (D : Derivation ℤ Y'.A Y'.A) (hD : ∀ x, ‖D x‖ ≤ ‖x‖) (x) :
-~~~
+In this directory, [TaylorShifts.DividedPowers](DividedPowers.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruentMaps.lean](CongruentMaps.lean#L169) at line 169
+- $\lbrace a : \mathsf{Fin} \thinspace r \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem tayRow_of : TayRow := fun _ _ _ _ _ _ _ _ _ h h' F _ i V hF hF' hV hG =>
-~~~
+- $\lbrace s \rbrace$
+
+- $( h : a \thinspace s \ne 0 )$
+
+The conclusion is
+
+$$
+\exists a^{\prime} : \mathsf{Fin} \thinspace r \to \mathbb{N} , a = a^{\prime} + \mathsf{Pi} . \mathsf{single} \thinspace s \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem split
+    {a : Fin r → ℕ}
+    {s}
+    (h : a s ≠ 0) :
+    ∃ a' : Fin r → ℕ, a = a' + Pi.single s 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["DividedPowers"]
+    m2["TaylorSums"]
+    m3["Steps"]
+    m4["FrameCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SiegelFamilies.Rows](../Rows.lean) · [TaylorShifts.DividedPowers](DividedPowers.lean) · [TaylorShifts.TaylorSums](TaylorSums.lean) · [Family.Steps](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Steps.lean) · [Discs.FrameCocycle](../Discs/FrameCocycle.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [TaylorShifts/CongruentMaps](CongruentMaps.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
 | Discs | 2 | [TaylorShifts/TaylorSums](TaylorSums.lean) → [Discs/FrameCocycle](../Discs/FrameCocycle.lean) |
 | Projection | 1 | [TaylorShifts/CongruentMaps](CongruentMaps.lean) → [Projection/FlatMatrix](../Projection/FlatMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

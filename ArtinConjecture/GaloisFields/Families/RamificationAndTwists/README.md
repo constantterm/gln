@@ -16,17 +16,55 @@ One exit from this directory is [Gluing](Gluing.lean), imported by [Families/Cyc
 
 [RamificationAndTwists/Gluing](Gluing.lean) → [CyclicDescent/FamilyDescent](../CyclicDescent/FamilyDescent.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Gluing.lean](Gluing.lean#L9) at line 9
+## Statement of `ofQ_D`
 
-~~~lean
-theorem ArtinGaloisProofs.rk5_d.n_Glue_holds : ArtinGaloisProofs.rk5_d.N_Glue := by
-~~~
+In this directory, [RamificationAndTwists.MovingPrimes](MovingPrimes.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamificationAndLevelReading.lean](RamificationAndLevelReading.lean#L30) at line 30
+- $\lbrace v : \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem ArtinGaloisProofs.rk5_d.n_ReadLev_holds : ArtinGaloisProofs.rk5_d.N_ReadLev := by
-~~~
+- $\lbrace g : \mathsf{GQ} \rbrace$
+
+- $( h : g \in v . D )$
+
+The conclusion is
+
+$$
+\mathsf{ofAbsGaloisRat} \thinspace p \thinspace g \in ( \mathsf{Place} . \mathsf{ofQ} \thinspace p \thinspace v ) . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofQ_D
+    {v : QPlace}
+    {g : GQ}
+    (h : g ∈ v.D) :
+    ofAbsGaloisRat p g ∈ (Place.ofQ p v).D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceTranslation"]
+    m1["MovingPrimes"]
+    m2["DescentStatements"]
+    m3["Ramification<br/>AndLevelReading"]
+    m4["TotalRamification<br/>Transport"]
+    m5["PrimeUnderTamePlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicDescent.PlaceTranslation](../CyclicDescent/PlaceTranslation.lean) · [RamificationAndTwists.MovingPrimes](MovingPrimes.lean) · [CyclicDescent.DescentStatements](../CyclicDescent/DescentStatements.lean) · [RamificationAndTwists.RamificationAndLevelReading](RamificationAndLevelReading.lean) · [RamificationAndTwists.TotalRamificationTransport](TotalRamificationTransport.lean) · [BaseChangePeriods.PrimeUnderTamePlace](../BaseChangePeriods/PrimeUnderTamePlace.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CyclicDescent | 3 | [RamificationAndTwists/Gluing](Gluing.lean) → [CyclicDescent/FamilyDescent](../CyclicDescent/FamilyDescent.lean) |
 | BaseChangePeriods | 1 | [RamificationAndTwists/MovingPrimes](MovingPrimes.lean) → [BaseChangePeriods/PrimeUnderTamePlace](../BaseChangePeriods/PrimeUnderTamePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

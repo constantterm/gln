@@ -16,17 +16,46 @@ One exit from this directory is [InertMain](InertMain.lean), imported by [Linear
 
 [FlickerIntegrals/InertMain](InertMain.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertMain.lean](InertMain.lean#L5) at line 5
+## Statement of `exists_dec`
 
-~~~lean
-theorem l5c_holds : L5c := by
-~~~
+In this directory, [FlickerIntegrals.InertObjects](InertObjects.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [SplitMain.lean](SplitMain.lean#L5) at line 5
+The conclusion is
 
-~~~lean
-theorem splitFlickerGammaAllFields_holds : SplitFlickerGammaAllFields := by
-~~~
+$$
+\exists \delta , \forall a , \exists p \thinspace q , a = \mathsf{eF} \thinspace Q \thinspace p + \delta \cdot \mathsf{eF} \thinspace Q \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dec :
+    ∃ δ, ∀ a, ∃ p q, a = eF Q p + δ * eF Q q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticDescent"]
+    m1["InertObjects"]
+    m2["QuotientIntegral"]
+    m3["WeilDeligneTwists"]
+    m4["InertFunctionalEquation"]
+    m5["InertUniformiser"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlickerIntegrals.QuadraticDescent](QuadraticDescent.lean) · [FlickerIntegrals.InertObjects](InertObjects.lean) · [LocalRankinSelberg.QuotientIntegral](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/QuotientIntegral.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [FlickerIntegrals.InertFunctionalEquation](InertFunctionalEquation.lean) · [QuadraticExtensions.InertUniformiser](../../LocalFields/QuadraticExtensions/InertUniformiser.lean)
 
 ## Files here
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [FlickerIntegrals/WhittakerTransport](WhittakerTransport.lean) → [BlockPolynomials/DegreeOnePlaces](../../Families/BlockPolynomials/DegreeOnePlaces.lean) |
 | SplitZetaContinuation | 2 | [FlickerIntegrals/WhittakerTransport](WhittakerTransport.lean) → [SplitZetaContinuation/MonomialInverse](../SplitZetaContinuation/MonomialInverse.lean) |
 | Adeles | 1 | [FlickerIntegrals/WhittakerTransport](WhittakerTransport.lean) → [AdditiveCharacter/Unramified02](../../Adeles/AdditiveCharacter/Unramified02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

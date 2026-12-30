@@ -16,17 +16,51 @@ One exit from this directory is [RationalPart](RationalPart.lean), imported by [
 
 [SemilinearAction/RationalPart](RationalPart.lean) → [LemmasPart01/Part04](../../../Monodromy/LemmasPart01/Part04.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalPart.lean](RationalPart.lean#L87) at line 87
+## Statement of `mem_continuousTwistedCocycles_iff₂`
 
-~~~lean
-theorem exists_rational_part_on_layer [CompactSpace Q] [O.Normal] {U : Subgroup Q} (le : O ≤ U) {e : ℕ} (ix : O.index = p ^ e) (ph : ∀ f : Q → ZMod p, IsZeroExtendedHom U f → ∀ y ∈ O, f y = 0) {l : Q → …
-~~~
+In this directory, [SemilinearAction.RationalPart](RationalPart.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesRoots.lean](PowerSeriesRoots.lean#L96) at line 96
+- $\lbrace c : V \to R \rbrace$
 
-~~~lean
-theorem eq_of_pow_eq_of_constantCoeff_eq {A B : MvPowerSeries I ℤ_[p]} {r : ℕ} (r0 : r ≠ 0) (h : A ^ r = B ^ r) (e : constantCoeff A = constantCoeff B) (n : constantCoeff B ≠ 0) : A = B := by
-~~~
+Here $\mathbf{N1}$ denotes `ContinuousTwistedCocycles`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N1} \thinspace \psi \leftrightarrow \mathsf{Continuous} \thinspace c \land \forall u \thinspace v , c \thinspace ( u \cdot v ) = c \thinspace u + \psi \thinspace u \cdot c \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_continuousTwistedCocycles_iff₂
+    {c : V → R} :
+    c ∈ ContinuousTwistedCocycles ψ ↔ Continuous c ∧ ∀ u v, c (u * v) = c u + ψ u * c v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesRoots"]
+    m1["RationalPart"]
+    m2["ScalarRatioNorm"]
+    m3["Coordinates"]
+    m4["Part04"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemilinearAction.PowerSeriesRoots](PowerSeriesRoots.lean) · [SemilinearAction.RationalPart](RationalPart.lean) · [SemilinearAction.ScalarRatioNorm](ScalarRatioNorm.lean) · [SemilinearAction.Coordinates](Coordinates.lean) · [LemmasPart01.Part04](../../../Monodromy/LemmasPart01/Part04.lean) · [LemmasPart01.Part02](../../../Monodromy/LemmasPart01/Part02.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monodromy | 4 | [SemilinearAction/RationalPart](RationalPart.lean) → [LemmasPart01/Part04](../../../Monodromy/LemmasPart01/Part04.lean) |
 | Automorphisms | 2 | [SemilinearAction/RationalPart](RationalPart.lean) → [Automorphisms/LayerScalar](../../Automorphisms/LayerScalar.lean) |
 | InertiaAction | 2 | [SemilinearAction/Main](Main.lean) → [Lemmas/Part06](../../InertiaAction/Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

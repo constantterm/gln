@@ -16,17 +16,47 @@ One exit from this directory is [TensorSpectrum](TensorSpectrum.lean), imported 
 
 [Kronecker/TensorSpectrum](TensorSpectrum.lean) → [Eigenvalues/Main](../../Units/Eigenvalues/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TensorSpectrum.lean](TensorSpectrum.lean#L63) at line 63
+## Statement of `mem_spectrum_inv`
 
-~~~lean
-theorem trace_eq_map [IsAlgClosed K] (τ : K ≃+* K)
-~~~
+In this directory, [Kronecker.TensorSpectrum](TensorSpectrum.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L70) at line 70
+- $( h : \mathsf{IsUnit} \thinspace B )$
 
-~~~lean
-theorem exists_reduction {p m b N : ℕ} [Fact p.Prime] {κ : Type} [Fintype κ] {S : Sys F ι} {T : Framed ℤ_[p] ι κ m b} {e : F →+* ℚ_[p]}
-~~~
+The conclusion is
+
+$$
+b \in \mathsf{spectrum} \thinspace K \thinspace B^{-1} \leftrightarrow b^{-1} \in \mathsf{spectrum} \thinspace K \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spectrum_inv
+    (h : IsUnit B) :
+    b ∈ spectrum K B⁻¹ ↔ b⁻¹ ∈ spectrum K B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSpectrum"]
+    m1["Kronecker.Main"]
+    m2["Eigenvalues.Main"]
+    m3["Frobenius.Main"]
+    m4["Units.Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Kronecker.TensorSpectrum](TensorSpectrum.lean) · [Kronecker.Main](Main.lean) · [Eigenvalues.Main](../../Units/Eigenvalues/Main.lean) · [Frobenius.Main](../Main.lean) · [Units.Main](../../Units/Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Kronecker/Main](Main.lean) → [Frobenius/Main](../Main.lean) |
 | Units | 1 | [Kronecker/TensorSpectrum](TensorSpectrum.lean) → [Eigenvalues/Main](../../Units/Eigenvalues/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

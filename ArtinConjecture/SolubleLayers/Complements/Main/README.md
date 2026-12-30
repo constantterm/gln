@@ -16,17 +16,48 @@ One exit from this directory is [FamilyHypotheses](FamilyHypotheses.lean), impor
 
 [Main/FamilyHypotheses](FamilyHypotheses.lean) → [Assembly/AxisExistence](../LinearMethod/Assembly/AxisExistence.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamilyHypotheses.lean](FamilyHypotheses.lean#L15) at line 15
+## Statement of `Joint.F_R_hecke_type`
 
-~~~lean
-theorem Partner.F_type : FamilyTheorems := hFalse.elim
-~~~
+In this directory, [Main.HeckeModelHypotheses](HeckeModelHypotheses.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakTransferHypothesis.lean](WeakTransferHypothesis.lean#L6) at line 6
+- $( \mathsf{hF} : \mathsf{FamilyTheorems} )$
 
-~~~lean
-theorem ArtinSoluble.Main.Partner.A_type : ArtinGalois.E.SingleFormBaseChange := hFalse.elim
-~~~
+- $( M : G . \mathsf{Model} \thinspace \mathsf{Bz} )$
+
+The conclusion is
+
+$$
+R . \mathsf{Hecke} \thinspace M . Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Joint.F_R_hecke_type
+    (hF : FamilyTheorems)
+    (M : G.Model Bz) :
+    R.Hecke M.Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeAlgebraModel"]
+    m1["HeckeModelHypotheses"]
+    m2["HeckeModel"]
+    m3["Model"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Main.HeckeAlgebraModel](../../Main/HeckeAlgebraModel.lean) · [Main.HeckeModelHypotheses](HeckeModelHypotheses.lean) · [Assembly.HeckeModel](../LinearMethod/Assembly/HeckeModel.lean) · [Assembly.Model](../LinearMethod/Assembly/Model.lean)
 
 ## Subdirectories
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 6 | [Main/FamilyHypotheses](FamilyHypotheses.lean) → [Assembly/AxisExistence](../LinearMethod/Assembly/AxisExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

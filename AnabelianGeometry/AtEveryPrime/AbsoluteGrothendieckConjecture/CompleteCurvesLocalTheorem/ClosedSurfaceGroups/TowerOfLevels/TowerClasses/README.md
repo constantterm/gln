@@ -16,17 +16,57 @@ One exit from this directory is [ClassesAtPoint](ClassesAtPoint.lean), imported 
 
 [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [ClassesAtPoint.lean](ClassesAtPoint.lean#L32) at line 32
+## Statement of `exists_mem_ab_eq₃_atEveryPrime`
 
-~~~lean
-theorem cl_ev_co_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) {g : ℕ} (G : GaussField₂ p g) (L : Matrix (Fin M.h) (Fin (M.d + 1)) ℂ_[p])
-~~~
+In this directory, [TowerClasses.FormRelations](FormRelations.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaLowerBound.lean](EtaLowerBound.lean#L16) at line 16
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem eval_eq_ap_of_sub_mem_span_weight_zero_atEveryPrime {M : L0.ModAtEveryPrime X} {z : PtAtEveryPrime M} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω] {y : Fin (M.d + 1) → Ω}
-~~~
+- $( M : \mathsf{L0} . \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₃_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : L0.ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairOfClosedGroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.FormRelations"]
+    m2["Notation"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.FormRelations"]
+    m4["IndexLowerBound"]
+    m5["ConjugationWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.PairOfClosedGroup](../../PairOfClosedGroup.lean) · [TowerClasses.FormRelations](FormRelations.lean) · [Statements.Notation](../Statements/Notation.lean) · [TowerClasses.FormRelations](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/TowerClasses/FormRelations.lean) · [Stabilisers.IndexLowerBound](../Stabilisers/IndexLowerBound.lean) · [Stabilisers.ConjugationWeight](../Stabilisers/ConjugationWeight.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossedProducts | 3 | [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
 | Stabilisers | 2 | [TowerClasses/FormRelations](FormRelations.lean) → [Stabilisers/ConjugationWeight](../Stabilisers/ConjugationWeight.lean) |
 | Steps | 1 | [TowerClasses/FormRelations](FormRelations.lean) → [Steps/DetectingSubgroup](../Steps/DetectingSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

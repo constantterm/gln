@@ -16,17 +16,55 @@ One exit from this directory is [Defs](Defs.lean), imported by [EtaleCohomology/
 
 [ContinuousCocycles/Defs](Defs.lean) → [LefschetzTrace/LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `inv_conj_mem_geometricProLKernelSet`
 
-~~~lean
-def GeometricCocycles (X : Cv K) {m : Type} [Fintype m] [DecidableEq m] (W : X.G →* Matrix.GeneralLinearGroup m (EllAdicAlgClosure l)) :
-~~~
+In this directory, [ContinuousCocycles.ConjugationOperator](ConjugationOperator.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L86) at line 86
+- $\lbrace X : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-theorem conditionalCocyclesFiniteDimConj_of_towerExists (hb : GeometricFunctionFieldTowerExists) : ConditionalCocyclesFiniteDimConj := fun _ => cocyclesFiniteDimConjExists_of_towerExists hb
-~~~
+- $( g_{0} \thinspace h : X . G )$
+
+- $( \mathsf{hh} : h . 1 \in \mathbf{N1} \thinspace p \thinspace l \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `GeometricProLKernelSet`.
+
+The conclusion is
+
+$$
+( g_{0}^{-1} \cdot h \cdot g_{0} ) . 1 \in \mathbf{N1} \thinspace p \thinspace l \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_conj_mem_geometricProLKernelSet
+    {X : Cv K}
+    (g₀ h : X.G)
+    (hh : h.1 ∈ GeometricProLKernelSet p l X) :
+    (g₀⁻¹ * h * g₀).1 ∈ GeometricProLKernelSet p l X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConjugationOperator"]
+    m2["Main"]
+    m3["LogarithmicDerivative"]
+    m4["Surjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ContinuousCocycles.Defs](Defs.lean) · [ContinuousCocycles.ConjugationOperator](ConjugationOperator.lean) · [ContinuousCocycles.Main](Main.lean) · [LefschetzTrace.LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean) · [LatticeCocycles.Surjectivity](../LatticeCocycles/Surjectivity.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeCocycles | 3 | [ContinuousCocycles/Defs](Defs.lean) → [LatticeCocycles/StableLatticeStatement](../LatticeCocycles/StableLatticeStatement.lean) |
 | Statements | 2 | [ContinuousCocycles/Defs](Defs.lean) → [Correspondences/FrobeniusAtZeros](../../Statements/Correspondences/FrobeniusAtZeros.lean) |
 | EtaleCohomology | 1 | [ContinuousCocycles/Defs](Defs.lean) → [LefschetzTrace/LogarithmicDerivative](../../EtaleCohomology/LefschetzTrace/LogarithmicDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

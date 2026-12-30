@@ -16,17 +16,52 @@ One exit from this directory is [Asymmetric](Asymmetric.lean), imported by [Exac
 
 [Twist/Asymmetric](Asymmetric.lean) → [Example/Main](../Example/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Asymmetric.lean](Asymmetric.lean#L52) at line 52
+## Statement of `exists_derived_le`
 
-~~~lean
-theorem isAsymmetric_iff {Φ : Extension (SurfaceGroup p g) G} {X : Level p g k G} (f : Φ.Surjection X)
-~~~
+In this directory, [Twist.Homology](Homology.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L130) at line 130
+- $\lbrace U : \mathsf{Subgroup} \thinspace \Phi . \mathsf{group} \rbrace$
 
-~~~lean
-theorem normalisationTheorem_of
-~~~
+- $( \mathsf{hU} : \mathsf{IsOpenIn} \thinspace U \thinspace \Phi . \mathsf{kernel} )$
+
+The conclusion is
+
+$$
+\exists k , \mathsf{derived} \thinspace \Phi . \mathsf{kernel} \thinspace k \le U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derived_le
+    {U : Subgroup Φ.group}
+    (hU : IsOpenIn U Φ.kernel) :
+    ∃ k, derived Φ.kernel k ≤ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Homology"]
+    m2["Main"]
+    m3["Profinite.Limit"]
+    m4["Twist.Limit"]
+    m5["Cocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twist.Defs](Defs.lean) · [Twist.Homology](Homology.lean) · [Lefschetz.Main](../../Lefschetz/Main.lean) · [Profinite.Limit](../../Profinite/Limit.lean) · [Twist.Limit](Limit.lean) · [Twist.Cocycles](Cocycles.lean)
 
 ## Files here
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AsymmetricCurves | 1 | [Twist/Asymmetric](Asymmetric.lean) → [AsymmetricCurves/AsymmetricCurveAndTower](../AsymmetricCurves/AsymmetricCurveAndTower.lean) |
 | Example | 1 | [Twist/Asymmetric](Asymmetric.lean) → [Example/Main](../Example/Main.lean) |
 | Forms | 1 | [Twist/Asymmetric](Asymmetric.lean) → [Forms/Main](../Forms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

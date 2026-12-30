@@ -16,17 +16,50 @@ One exit from this directory is [ProcyclicSubgroups/ProcyclicCriterion](Procycli
 
 [ProcyclicSubgroups/ProcyclicCriterion](ProcyclicSubgroups/ProcyclicCriterion.lean) → [Lemmas/Part24](../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProcyclicSubgroups/ProcyclicCriterion.lean](ProcyclicSubgroups/ProcyclicCriterion.lean#L134) at line 134
+## Statement of `cl_k`
 
-~~~lean
-theorem commutingProPIsProcyclic_of (hF : ProPGrothendieck.RestrictedRamification.ClosedFieldProperties ∧ ProPGrothendieck.RestrictedRamification.LocalPowersAndCharacters ∧ ProPGrothendieck.RestrictedRa…
-~~~
+In this subtree, [KummerCharacters.FixedField](KummerCharacters/FixedField.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedProPSubgroups/KernelGenerators.lean](ClosedProPSubgroups/KernelGenerators.lean#L123) at line 123
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem ker_eq_closure_of_finitely_many_conjugates {p : ℕ} [Fact p.Prime] {G : Type} [Group G] [TopologicalSpace G] [Pf G] (θ : G →ₜ* Multiplicative ℤ_[p]) {F : Subgroup G} (pz : IsClosedProP p F) (s : …
-~~~
+- $( o : \rho \thinspace s = 1 )$
+
+The conclusion is
+
+$$
+\exists t , \mathsf{clI} \thinspace h \thinspace t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_k
+    {s}
+    (o : ρ s = 1) :
+    ∃ t, clI h t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPower"]
+    m1["FixedField"]
+    m2["Part01"]
+    m3["MemLp"]
+    m4["LocalSymbols"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCharacters.FrobeniusPower](KummerCharacters/FrobeniusPower.lean) · [KummerCharacters.FixedField](KummerCharacters/FixedField.lean) · [KummerCharacters.Part01](KummerCharacters/Part01.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [DecompositionGroups.LocalSymbols](DecompositionGroups/LocalSymbols.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 3 | [ClosedProPSubgroups/KernelGenerators](ClosedProPSubgroups/KernelGenerators.lean) → [Lemmas/Part24](../LemmasTwo/Part20/Part02/Lemmas/Part24.lean) |
 | FourPuncturedLine | 2 | [DecompositionGroups/InertiaFixesRoot](DecompositionGroups/InertiaFixesRoot.lean) → [ConstantFieldExtension/UnramifiedKummer](../FourPuncturedLine/ConstantFieldExtension/UnramifiedKummer.lean) |
 | AbsoluteProP | 1 | [RestrictedRamification/CharacterExtension](CharacterExtension.lean) → [LocalFields/CentralEmbeddingProblems](../AbsoluteProP/LocalFields/CentralEmbeddingProblems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

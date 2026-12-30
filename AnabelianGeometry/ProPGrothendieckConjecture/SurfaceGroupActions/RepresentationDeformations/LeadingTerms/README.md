@@ -16,17 +16,51 @@ One exit from this directory is [Orthogonality](Orthogonality.lean), imported by
 
 [LeadingTerms/Orthogonality](Orthogonality.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Orthogonality.lean](Orthogonality.lean#L61) at line 61
+## Statement of `generator_weight_eq_one_iff`
 
-~~~lean
-theorem noProjectiveDeformation_of_hypothesis (sp : HandleSymplecticLieAlgebra) : NoProjectiveDeformation := by
-~~~
+In this directory, [LeadingTerms.WeightReduction](WeightReduction.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentraliserReduction.lean](CentraliserReduction.lean#L183) at line 183
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem evenSymplecticOffHandleTerm_of_wordGrading (sk : LeadingTermCalculusRules) (fm : GradedRingOneRelation) (gr : WordGrading) : EvenSymplecticOffHandleTerm := by
-~~~
+- $( o : \mathsf{Fin} \thinspace g )$
+
+- $( k )$
+
+The conclusion is
+
+$$
+\mathsf{ncd} \thinspace o \thinspace k = 1 \leftrightarrow k . \mathsf{elim} \thinspace \mathsf{id} \thinspace \mathsf{id} \ne o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generator_weight_eq_one_iff
+    {g : ℕ}
+    (o : Fin g)
+    (k) :
+    ncd o k = 1 ↔ k.elim id id ≠ o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Calculus"]
+    m1["WeightReduction"]
+    m2["TriangularRepresentation"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeadingTerms.Calculus](Calculus.lean) · [LeadingTerms.WeightReduction](WeightReduction.lean) · [LeadingTerms.TriangularRepresentation](TriangularRepresentation.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BracketSymbolStatements.lean | 1 | [LeadingTerms/Calculus](Calculus.lean) → [SurfaceGroupActions/BracketSymbolStatements](../../BracketSymbolStatements.lean) |
 | GenusOneOnePuncture | 1 | [LeadingTerms/SummableOperators](SummableOperators.lean) → [PowerSeries/PolynomialApproximation](../../GenusOneOnePuncture/PowerSeries/PolynomialApproximation.lean) |
 | LeadingTermStatements.lean | 1 | [LeadingTerms/Calculus](Calculus.lean) → [SurfaceGroupActions/LeadingTermStatements](../../LeadingTermStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [HodgeTateForms/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `expansion_eq_zero`
 
-~~~lean
-theorem resolutionStep : ResolutionStep := by
-~~~
+In this directory, [HodgeTateForms.Expansion](Expansion.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L21) at line 21
+- $( \mathsf{hf} : f \in \mathsf{germs} \thinspace z )$
 
-~~~lean
-structure IsGoodAt (g : ℕ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{expansion} \thinspace z \thinspace t \thinspace f = 0 \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expansion_eq_zero
+    (hf : f ∈ germs z) :
+    expansion z t f = 0 ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constants"]
+    m1["Expansion"]
+    m2["Derivative"]
+    m3["Kummer"]
+    m4["ArtinSchreier"]
+    m5["Gauss"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeTateForms.Constants](Constants.lean) · [HodgeTateForms.Expansion](Expansion.lean) · [HodgeTateForms.Derivative](Derivative.lean) · [HodgeTateForms.Kummer](Kummer.lean) · [HodgeTateForms.ArtinSchreier](ArtinSchreier.lean) · [HodgeTateForms.Gauss](Gauss.lean)
 
 ## Files here
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Covers | 3 | [HodgeTateForms/Differentials](Differentials.lean) → [SmoothModels/Genus](../Covers/SmoothModels/Genus.lean) |
 | Main.lean | 1 | [HodgeTateForms/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

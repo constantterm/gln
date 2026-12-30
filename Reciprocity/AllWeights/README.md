@@ -16,17 +16,47 @@ One exit from this directory is [GaloisRepresentations/AutomorphicToGalois/Local
 
 [AutomorphicToGalois/LocalLanglandsUniqueness](GaloisRepresentations/AutomorphicToGalois/LocalLanglandsUniqueness.lean) → [Definitions/ChosenObjects](../../Results/Clauses/Statements/Definitions/ChosenObjects.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [GaloisRepresentations/AutomorphicToGalois/LocalLanglandsUniqueness.lean](GaloisRepresentations/AutomorphicToGalois/LocalLanglandsUniqueness.lean#L11) at line 11
+## Statement of `mem_killed`
 
-~~~lean
-theorem ReciprocityAllWeights.eq_rec' (r : ∀ x : WeilDeligneTheory.Pt, AutomorphicRepresentationsGL.RecFun x) (h : AutomorphicRepresentationsGL.IsRecs r) (x : WeilDeligneTheory.Pt) (ι : Type) [Fintype ι…
-~~~
+In this subtree, [WeightMonodromy.PeriodFlag](PadicHodgeTheory/WeightMonodromy/PeriodFlag.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphicForms/AdmissibleFields/ExistenceTheorem.lean](AutomorphicForms/AdmissibleFields/ExistenceTheorem.lean#L4) at line 4
+- $\lbrace z : B \rbrace$
 
-~~~lean
-theorem ReciprocityAllWeights.AdmissibleFields₃.claim : ReciprocityAllWeights.AdmissibleFields₃.Claim := ReciprocityAllWeights.AdmissibleFields₃.claim_of_existence GeneralLinearForms.Reciprocity.existen…
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{killed} \thinspace S \leftrightarrow \exists \eta \in S , \eta \cdot z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_killed
+    {z : B} :
+    z ∈ killed S ↔ ∃ η ∈ S, η * z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodMatrixBasisChange"]
+    m1["PeriodFlag"]
+    m2["BlockTriangularMatrices"]
+    m3["RepresentationPurity"]
+    m4["Fontaine<br/>Semisimplification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightMonodromy.PeriodMatrixBasisChange](PadicHodgeTheory/WeightMonodromy/PeriodMatrixBasisChange.lean) · [WeightMonodromy.PeriodFlag](PadicHodgeTheory/WeightMonodromy/PeriodFlag.lean) · [WeightMonodromy.BlockTriangularMatrices](PadicHodgeTheory/WeightMonodromy/BlockTriangularMatrices.lean) · [WeightMonodromy.RepresentationPurity](PadicHodgeTheory/WeightMonodromy/RepresentationPurity.lean) · [PureRepresentations.FontaineSemisimplification](../../Results/Clauses/GaloisRepresentations/PureRepresentations/FontaineSemisimplification.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ theorem ReciprocityAllWeights.AdmissibleFields₃.claim : ReciprocityAllWeights.
 | LocalLanglands | 7 | [GaloisConjugates/Main](AutomorphicForms/GaloisConjugates/Main.lean) → [Conjugates/InfinitePlaces](../LocalLanglands/Conjugates/InfinitePlaces.lean) |
 | Motives | 6 | [FrobeniusSemisimplicity/SemisimpleMatrices](GaloisRepresentations/FrobeniusSemisimplicity/SemisimpleMatrices.lean) → [WeightOneSystems/WeilDeligneParameters](../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/WeilDeligneParameters.lean) |
 | GaussianModel | 4 | [MainTheorems/AllTheoremsAndComplements](Assembly/MainTheorems/AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

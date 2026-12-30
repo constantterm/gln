@@ -16,17 +16,47 @@ One exit from this directory is [Family](Family.lean), imported by [Axiomatic/Co
 
 [Degree/Family](Family.lean) → [Counting/ExtremeSlopes](../Axiomatic/Counting/ExtremeSlopes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L210) at line 210
+## Statement of `even_iff_block`
 
-~~~lean
-theorem Incl.deg_le (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Rational Y) (i) : 𝓕.deg X i ≤ 𝓕.deg Y i :=
-~~~
+In this directory, [Degree.Block](Block.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Block.lean](Block.lean#L114) at line 114
+- $( x : X . \mathsf{Over} \thinspace k \thinspace F )$
 
-~~~lean
-theorem Even.mul (e : h.Even X D t η) (e' : h.Even Y D' t η) (x : X.Over k F) (y : Y.Over k F) (l : η ≤ 1) : h.Even (X * Y) (D + D') (4 * t) (3 * η) := by
-~~~
+The conclusion is
+
+$$
+h . \mathsf{Even} \thinspace X \thinspace D \thinspace t \thinspace \eta \leftrightarrow h . \mathsf{Block} \thinspace X \thinspace D \thinspace t \thinspace t \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem even_iff_block
+    (x : X.Over k F) :
+    h.Even X D t η ↔ h.Block X D t t η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductDistribution"]
+    m1["Block"]
+    m2["Family"]
+    m3["HighPowers"]
+    m4["Sizes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Degree.ProductDistribution](ProductDistribution.lean) · [Degree.Block](Block.lean) · [Degree.Family](Family.lean) · [Degree.HighPowers](HighPowers.lean) · [CountingFunctions.Sizes](../../../AllRanks/CountingFunctions/Sizes.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 8 | [Degree/EvenSystems](EvenSystems.lean) → [FarCycle/Ample](../../../AllRanks/Heights/FarCycle/Ample.lean) |
 | Yomdin | 4 | [Degree/Main](Main.lean) → [Yomdin/Main](../Yomdin/Main.lean) |
 | Axiomatic | 3 | [Degree/Family](Family.lean) → [Counting/ExtremeSlopes](../Axiomatic/Counting/ExtremeSlopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

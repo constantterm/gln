@@ -16,17 +16,51 @@ One exit from this directory is [CenterLineForm](CenterLineForm.lean), imported 
 
 [Conclusion/CenterLineForm](CenterLineForm.lean) → [Diagonalization/Conclusion](../Conclusion.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CenterLineForm.lean](CenterLineForm.lean#L78) at line 78
+## Statement of `rank_add_le`
 
-~~~lean
-lemma form_trunc (hi : 1 ≤ i) (e : ∀ j z a b, VariablesInRange 0 i (Ce j z a b)) (n : ∀ j z a b, nrm Fr.D (Ce j z a b) ≤ 2 ^ m)
-~~~
+In this directory, [Conclusion.RankBound](RankBound.lean#L93) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inputs.lean](Inputs.lean#L61) at line 61
+- $\lbrace X \thinspace Y : \mathsf{Type} \rbrace$
 
-~~~lean
-lemma exists_net {I : Type} {s α h₀ y : ℕ} {Ψ : I → (Bits 𝓛.T → 𝓛.CopyInputBit → F) → ℤ}
-~~~
+- $[ \mathsf{Fintype} \thinspace Y ]$
+
+- $( A \thinspace B : \mathsf{Matrix} \thinspace X \thinspace Y \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+( A + B ) . \mathsf{rank} \le A . \mathsf{rank} + B . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rank_add_le
+    {X Y : Type}
+    [Fintype Y]
+    (A B : Matrix X Y ℚ) :
+    (A + B).rank ≤ A.rank + B.rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rewriting"]
+    m1["RankBound"]
+    m2["CenterLineForm"]
+    m3["Conclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiagonalArgument.Rewriting](../../Rewriting.lean) · [Conclusion.RankBound](RankBound.lean) · [Conclusion.CenterLineForm](CenterLineForm.lean) · [Diagonalization.Conclusion](../Conclusion.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Conclusion.lean | 2 | [Conclusion/CenterLineForm](CenterLineForm.lean) → [Diagonalization/Conclusion](../Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

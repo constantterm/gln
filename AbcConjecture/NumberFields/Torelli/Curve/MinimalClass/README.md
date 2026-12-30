@@ -16,17 +16,56 @@ One exit from this directory is [AbelTheorem](AbelTheorem.lean), imported by [To
 
 [MinimalClass/AbelTheorem](AbelTheorem.lean) → [Curve/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelTheorem.lean](AbelTheorem.lean#L115) at line 115
+## Statement of `exists_div`
 
-~~~lean
-theorem abelTheoremLemmas_holds : AbelTheoremLemmasOf := by
-~~~
+In this directory, [MinimalClass.CanonicalDivisors](CanonicalDivisors.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Albanese.lean](Albanese.lean#L96) at line 96
+- $( \mathsf{hm} : c . \mathsf{MinimalIn} \thinspace K )$
 
-~~~lean
-theorem albaneseLemmas_holds : AlbaneseLemmasOf := by
-~~~
+- $\lbrace w : W \rbrace$
+
+- $( \mathsf{hw} : w \in K )$
+
+- $( \mathsf{h0} : w \ne 0 )$
+
+The conclusion is
+
+$$
+\exists D , c . \mathsf{IsDiv} \thinspace 1 \thinspace ( c . \mathsf{form} \thinspace w ) \thinspace D \land 0 \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_div
+    (hm : c.MinimalIn K)
+    {w : W}
+    (hw : w ∈ K)
+    (h0 : w ≠ 0) :
+    ∃ D, c.IsDiv 1 (c.form w) D ∧ 0 ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["CanonicalDivisors"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [MinimalClass.CanonicalDivisors](CanonicalDivisors.lean) · [Curve.Main](../Main.lean) · [Jacobian.Main](../../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 9 | [MinimalClass/AbelTheorem](AbelTheorem.lean) → [Curve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

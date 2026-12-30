@@ -16,17 +16,45 @@ One exit from this directory is [Tensors](Tensors.lean), imported by [ProPRecipr
 
 [Span/Tensors](Tensors.lean) → [BaseCases/Span](../Span.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tensors.lean](Tensors.lean#L73) at line 73
+## Statement of `mul_blockRow`
 
-~~~lean
-theorem spanStep_of_slow (slow : Slow2) : SpanStep := by
-~~~
+In this directory, [Span.Curve](Curve.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L142) at line 142
+- $( R \thinspace X \thinspace Y : \mathsf{Mat} \thinspace S \thinspace g )$
 
-~~~lean
-theorem exists_isogeny (χ : SL(2, ℚ)) {τ : ℍ} (h : (τ : ℂ) • v ∈ Φ.T)
-~~~
+The conclusion is
+
+$$
+R \cdot \mathsf{blockRow} \thinspace X \thinspace Y = \mathsf{blockRow} \thinspace ( R \cdot X ) \thinspace ( R \cdot Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_blockRow
+    (R X Y : Mat S g) :
+    R * blockRow X Y = blockRow (R * X) (R * Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameShape"]
+    m1["Curve"]
+    m2["CurveSteps"]
+    m3["Tensors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Conclusion.FrameShape](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Conclusion/FrameShape.lean) · [Span.Curve](Curve.lean) · [BaseCases.CurveSteps](../CurveSteps.lean) · [Span.Tensors](Tensors.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Span.lean | 1 | [Span/Tensors](Tensors.lean) → [BaseCases/Span](../Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ApproximateSections](ApproximateSections.lean),
 
 [VectorBundles/ApproximateSections](ApproximateSections.lean) → [UniversalBoxes/UpperBound](../UniversalBoxes/UpperBound.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ApproximateSections.lean](ApproximateSections.lean#L49) at line 49
+## Statement of `differentiableAt_iff_dbar`
 
-~~~lean
-theorem exists_section_near (he : 0 < e) (ν : ℕ) (L : ℝ) {K₀ : Set ℂ} (hK : IsCompact K₀) (hP : Disjoint K₀ P) :
-~~~
+In this directory, [VectorBundles.CauchyTransform](CauchyTransform.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [CauchyTransform.lean](CauchyTransform.lean#L150) at line 150
+Here $\mathbf{N1}$ denotes `DifferentiableAt`.
 
-~~~lean
-theorem dbar_of_tendsto {F : ℕ → ℂ → V} (hU : U ∈ 𝓝 z) (hF : ∀ m, ContDiffOn ℝ ∞ (F m) U) (hg : ContDiffOn ℝ ∞ g U)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathbb{C} \thinspace f \thinspace z \leftrightarrow \mathbf{N1} \thinspace \mathbb{R} \thinspace f \thinspace z \land \mathsf{dbar} \thinspace f \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem differentiableAt_iff_dbar :
+    DifferentiableAt ℂ f z ↔ DifferentiableAt ℝ f z ∧ dbar f z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyPompeiu"]
+    m1["CauchyTransform"]
+    m2["FramedCover"]
+    m3["WeightedCauchyTransform"]
+    m4["CousinProblem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bundle.CauchyPompeiu](../../GaussianModel/Foundations/Existence/Bundle/CauchyPompeiu.lean) · [VectorBundles.CauchyTransform](CauchyTransform.lean) · [CauchyRiemannEquation.FramedCover](CauchyRiemannEquation/FramedCover.lean) · [CauchyRiemannEquation.WeightedCauchyTransform](CauchyRiemannEquation/WeightedCauchyTransform.lean) · [Periods.CousinProblem](../Monodromy/Periods/CousinProblem.lean)
 
 ## Subdirectories
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cusps | 1 | [VectorBundles/HolomorphicApproximation](HolomorphicApproximation.lean) → [Cusps/SmoothSection](../Cusps/SmoothSection.lean) |
 | GaussianExtension | 1 | [VectorBundles/Main](Main.lean) → [GaussianExtension/GermFamilies](../GaussianExtension/GermFamilies.lean) |
 | Germs | 1 | [VectorBundles/PeakSections](PeakSections.lean) → [Germs/Main](../Germs/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

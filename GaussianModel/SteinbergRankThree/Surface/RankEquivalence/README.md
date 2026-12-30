@@ -16,11 +16,45 @@ One exit from this directory is [EqualRanks](EqualRanks.lean), imported by [Stei
 
 [RankEquivalence/EqualRanks](EqualRanks.lean) → [Surface/RankEquivalence](../RankEquivalence.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EqualRanks.lean](EqualRanks.lean#L166) at line 166
+## Statement of `eq`
 
-~~~lean
-theorem le (k : X ≤ X') (l : Y ≤ (joint U).pow ι) (p : Parallel b x y T U X Y) (q : Parallel b x y T U X' Y') : Y ≤ Y' := by
-~~~
+In this directory, [RankEquivalence.EqualRanks](EqualRanks.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Parallel} \thinspace b \thinspace x \thinspace x \thinspace T \thinspace T \thinspace X \thinspace X^{\prime} )$
+
+The conclusion is
+
+$$
+X = X^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq
+    (h : Parallel b x x T T X X') :
+    X = X'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundFieldEmbeddings"]
+    m1["EqualRanks"]
+    m2["Copies"]
+    m3["RankEquivalence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Extension.GroundFieldEmbeddings](../Extension/GroundFieldEmbeddings.lean) · [RankEquivalence.EqualRanks](EqualRanks.lean) · [Surface.Copies](../Copies.lean) · [Surface.RankEquivalence](../RankEquivalence.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankEquivalence.lean | 1 | [RankEquivalence/EqualRanks](EqualRanks.lean) → [Surface/RankEquivalence](../RankEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

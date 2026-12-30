@@ -16,17 +16,45 @@ One exit from this directory is [NumberFields/DecompositionGroups](NumberFields/
 
 [NumberFields/DecompositionGroups](NumberFields/DecompositionGroups.lean) → [AsaiLifts/DecompositionGroups](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/AsaiLifts/DecompositionGroups.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NumberFields/DecompositionGroups.lean](NumberFields/DecompositionGroups.lean#L147) at line 147
+## Statement of `hasseArf_slope_integer_of_abelian`
 
-~~~lean
-theorem exists_res_iff {g : GalQ} {j : ℕ} : (∃ w, WeilGroup.deg w = j ∧ res ι w = g) ↔ ∀ x, g • x - x ^ p ^ j ∈ place ι := by
-~~~
+In this directory, [WeilGroup.HasseArf](HasseArf.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFields/Profinite.lean](NumberFields/Profinite.lean#L53) at line 53
+- $( s : \mathsf{Slope} \thinspace R \thinspace q \thinspace J \thinspace K \thinspace u )$
 
-~~~lean
-theorem eq_top_of_classes {H : Subgroup (WeilGroup p)} (c : IsClosed (H : Set (WeilGroup p)))
-~~~
+The conclusion is
+
+$$
+\mathsf{Abelian} \thinspace J \thinspace K \to \exists n : \mathbb{N} , u = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasseArf_slope_integer_of_abelian
+    (s : Slope R q J K u) :
+    Abelian J K → ∃ n : ℕ, u = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerm"]
+    m1["HasseArf"]
+    m2["ConnectedGroups"]
+    m3["DecompositionGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WeilGroup.LeadingTerm](LeadingTerm.lean) · [WeilGroup.HasseArf](HasseArf.lean) · [WeilGroup.ConnectedGroups](ConnectedGroups.lean) · [Hermite.DecompositionGroups](../../../AutomorphicForms/UnramifiedPlaces/Hermite/DecompositionGroups.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [NumberFields/DecompositionGroups](NumberFields/DecompositionGroups.lean) → [AsaiLifts/DecompositionGroups](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/AsaiLifts/DecompositionGroups.lean) |
 | Cone | 2 | [NumberFields/Defs](NumberFields/Defs.lean) → [Cone/CrossingMeasureHypothesis](../Cone/CrossingMeasureHypothesis.lean) |
 | PCurvature | 1 | [NumberFields/Defs](NumberFields/Defs.lean) → [Conjugation/Gamma](../../../PCurvature/Hull/Conjugation/Gamma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

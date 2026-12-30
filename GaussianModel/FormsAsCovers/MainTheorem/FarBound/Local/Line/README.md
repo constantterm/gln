@@ -16,17 +16,47 @@ One exit from this directory is [Shifts/Slopes](Shifts/Slopes.lean), imported by
 
 [Shifts/Slopes](Shifts/Slopes.lean) → [Tilts/SequenceLevels](../../TorsionSheavesShort/Tilts/SequenceLevels.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Shifts/Slopes.lean](Shifts/Slopes.lean#L90) at line 90
+## Statement of `exists_joins`
 
-~~~lean
-theorem le_slope (cv : IsConvex D) {p q} {c : ι × Bool → ℝ} (z : ∀ e, 0 ≤ c e) (a : f.fst q = f.fst p) (b : ∀ i, f.υ i q = f.υ i p + c (i, true) - c (i, false)) :
-~~~
+In this directory, [Line.LongLineTest](LongLineTest.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LongLineRows.lean](LongLineRows.lean#L125) at line 125
+- $( p : 0 \lt \varepsilon )$
 
-~~~lean
-theorem IsWide.exists_row (q : L.IsWide z n' Q m η) (old : L.IsOld) (l : L.Late z n) (near : IsNear W Q ((21 * (z.M : ℕ) : ℝ) • L.wide n') η (Y.wide.rich H'))
-~~~
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \mathsf{HasJoins} \thinspace \varepsilon \thinspace z \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_joins
+    (p : 0 < ε) :
+    ∃ δ > 0, HasJoins ε z δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlindEndIndependence"]
+    m1["LongLineTest"]
+    m2["OneSidedRounding"]
+    m3["Approximate<br/>ConstancyAlongLines"]
+    m4["TwoSidedTwist"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Line.BlindEndIndependence](BlindEndIndependence.lean) · [Line.LongLineTest](LongLineTest.lean) · [Line.OneSidedRounding](OneSidedRounding.lean) · [GlobalPolarisation.ApproximateConstancyAlongLines](../../LongSheaves/GlobalPolarisation/ApproximateConstancyAlongLines.lean) · [Line.TwoSidedTwist](TwoSidedTwist.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorsionSheavesShort | 9 | [Shifts/Slopes](Shifts/Slopes.lean) → [Tilts/SequenceLevels](../../TorsionSheavesShort/Tilts/SequenceLevels.lean) |
 | PiecesTheorem | 7 | [Shifts/Main](Shifts/Main.lean) → [RankAgreement/GroundRingAxes](../../../PiecesTheorem/StrongRank/RankAgreement/GroundRingAxes.lean) |
 | Model | 4 | [Line/ModuleExtension](ModuleExtension.lean) → [Frobenius/Main](../../../Model/Frobenius/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

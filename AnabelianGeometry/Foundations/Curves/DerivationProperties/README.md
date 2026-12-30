@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ExactForm
 
 [DerivationProperties/Main](Main.lean) → [ExactFormsSpecialization/Main](../ExactFormsSpecialization/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `riemannRochSpace_mono₁₃`
 
-~~~lean
-theorem derivationStatementTwo_holds : DerivationStatementTwo := derivationRationality_glue DerivationValuation.gl derivationPreservesFunctionsOver_holds
-~~~
+In this directory, [DerivationProperties.ExactPoleOrder](ExactPoleOrder.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochLargeDegree.lean](RiemannRochLargeDegree.lean#L16) at line 16
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem riemann_roch_of_large_degree {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω]
-~~~
+- $\lbrace E \thinspace E^{\prime} : C . \mathsf{Dv} \rbrace$
+
+- $( h : E \le E^{\prime} )$
+
+The conclusion is
+
+$$
+B . \mathsf{LSp} \thinspace E \le B . \mathsf{LSp} \thinspace E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem riemannRochSpace_mono₁₃
+    (C : Cv K Ω)
+    {E E' : C.Dv}
+    (h : E ≤ E') :
+    B.LSp E ≤ B.LSp E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochLargeDegree"]
+    m1["ExactPoleOrder"]
+    m2["BasicProperties"]
+    m3["UniformizerValuation"]
+    m4["Part10"]
+    m5["SpanningSetValuation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DerivationProperties.RiemannRochLargeDegree](RiemannRochLargeDegree.lean) · [DerivationProperties.ExactPoleOrder](ExactPoleOrder.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DerivationExistence.UniformizerValuation](../DerivationExistence/UniformizerValuation.lean) · [DerivationProperties.Part10](Part10.lean) · [DerivationProperties.SpanningSetValuation](SpanningSetValuation.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalVanishingOrder | 2 | [DerivationProperties/Main](Main.lean) → [DiagonalVanishingOrder/DifferenceQuotientForm](../DiagonalVanishingOrder/DifferenceQuotientForm.lean) |
 | DivisorSpecialization | 2 | [DerivationProperties/ExactPoleOrder](ExactPoleOrder.lean) → [DivisorSpecialization/DivisorFromRiemannRochSpaces](../DivisorSpecialization/DivisorFromRiemannRochSpaces.lean) |
 | AdeleCorrespondence | 1 | [DerivationProperties/Main](Main.lean) → [AdeleCorrespondence/Main](../AdeleCorrespondence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

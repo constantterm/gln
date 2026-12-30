@@ -16,17 +16,47 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Fibr
 
 [Fibres/Hypotheses](Hypotheses.lean) → [Bands/Main](../../../../FormsAsCovers/FibrePowers/Bands/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L25) at line 25
+## Statement of `cell_spec`
 
-~~~lean
-theorem k9_of_matches {γ : Z →ₜ* Motives.GalQ} (m : Matches γ c) (h : Subcurve c c' q) (a : c'.Arithmetic) (F : IntermediateField ℚ Motives.Qbar)
-~~~
+In this directory, [Fibres.Sections](Sections.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constancy.lean](Constancy.lean#L133) at line 133
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem valuesIn [Complete Ω] (h : Subcurve c c' q) (arith : c'.Arithmetic) (k9 : K9 c' ℓ) (x : c.Valued Ω)
-~~~
+The conclusion is
+
+$$
+\mathsf{Thin} \thinspace ( 1 / ( n + 1 ) ) \thinspace 1 \thinspace ( \mathsf{cell} \thinspace Z \thinspace n ) \land 0 \lt \mathsf{mass} \thinspace ( \mathsf{cell} \thinspace Z \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_spec
+    (n : ℕ) :
+    Thin (1 / (n + 1)) 1 (cell Z n) ∧ 0 < mass (cell Z n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Genericity"]
+    m1["Sections"]
+    m2["Lists"]
+    m3["FibreRestriction"]
+    m4["Constancy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibres.Genericity](Genericity.lean) · [Fibres.Sections](Sections.lean) · [Fibres.Lists](Lists.lean) · [FixedLeg.FibreRestriction](../../FixedLeg/FibreRestriction.lean) · [Fibres.Constancy](Constancy.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [Fibres/Hypotheses](Hypotheses.lean) → [Bands/Main](../../../../FormsAsCovers/FibrePowers/Bands/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

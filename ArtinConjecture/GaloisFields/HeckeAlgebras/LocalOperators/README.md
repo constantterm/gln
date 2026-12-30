@@ -16,17 +16,43 @@ One exit from this directory is [BlockSymmetricToSymmetric](BlockSymmetricToSymm
 
 [LocalOperators/BlockSymmetricToSymmetric](BlockSymmetricToSymmetric.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockSymmetricToSymmetric.lean](BlockSymmetricToSymmetric.lean#L107) at line 107
+## Statement of `modelPolynomial_coeff`
 
-~~~lean
-theorem ArtinGalois.Fam.locBridge2N_holds : ArtinGalois.Fam.LocBridge2N := by
-~~~
+In this directory, [LocalOperators.CoprimeFactorisation](CoprimeFactorisation.lean#L121) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Injectivity.lean](Injectivity.lean#L136) at line 136
+- $( b \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.local_operator_injective : ArtinGalois.Fam.TwistedResultantOperatorInjective := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{pp} \thinspace R \thinspace b ) . \mathsf{coeff} \thinspace j = \mathsf{pc} \thinspace R \thinspace b \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma modelPolynomial_coeff
+    (b j : ℕ) :
+    (pp R b).coeff j = pc R b j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoprimeFactorisation"]
+    m1["CommutingFactorisation"]
+    m2["BlockSymmetric<br/>ToSymmetric"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LocalOperators.CoprimeFactorisation](CoprimeFactorisation.lean) · [LocalOperators.CommutingFactorisation](CommutingFactorisation.lean) · [LocalOperators.BlockSymmetricToSymmetric](BlockSymmetricToSymmetric.lean)
 
 ## Files here
 
@@ -72,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BernsteinTypes | 1 | [LocalOperators/SupportAtOnePlace](SupportAtOnePlace.lean) → [BernsteinTypes/LocalFixedSpace](../BernsteinTypes/LocalFixedSpace.lean) |
 | TraceCommutation | 1 | [LocalOperators/IdentityDoubleCoset](IdentityDoubleCoset.lean) → [TraceCommutation/Main](../TraceCommutation/Main.lean) |
 | UnramifiedOperators | 1 | [LocalOperators/SupportAtOnePlace](SupportAtOnePlace.lean) → [UnramifiedOperators/FixedVectorOperator](../UnramifiedOperators/FixedVectorOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

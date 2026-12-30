@@ -16,17 +16,50 @@ One exit from this directory is [InfinityExistence](InfinityExistence.lean), imp
 
 [ArtinSchreierPlaces/InfinityExistence](InfinityExistence.lean) → [GenericValues/PrescribedValue](../GenericValues/PrescribedValue.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinityExistence.lean](InfinityExistence.lean#L14) at line 14
+## Statement of `exists_place_notMem_of_transcendental`
 
-~~~lean
-theorem exists_place_notMem_of_transcendental (z : Y) (hz : Transcendental k z) : ∃ V : B.HPlace k Y, z ∉ V.1 := by
-~~~
+In this directory, [ArtinSchreierPlaces.InfinityExistence](InfinityExistence.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fractions.lean](Fractions.lean#L26) at line 26
+- $( z : Y )$
 
-~~~lean
-theorem isIntegral_bivariateAeval_of_artinSchreier (p : ℕ) (hp : 2 ≤ p) (f : k[X]) (z y : Y)
-~~~
+- $( \mathsf{hz} : \mathsf{Transcendental} \thinspace k \thinspace z )$
+
+The conclusion is
+
+$$
+\exists V : B . \mathsf{HPlace} \thinspace k \thinspace Y , z \notin V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_notMem_of_transcendental
+    (z : Y)
+    (hz : Transcendental k z) :
+    ∃ V : B.HPlace k Y, z ∉ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["InfinityExistence"]
+    m2["OfUniqueness"]
+    m3["PrescribedValue"]
+    m4["MonicModel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ArtinSchreierPlaces.InfinityExistence](InfinityExistence.lean) · [ArtinSchreierPlaces.OfUniqueness](OfUniqueness.lean) · [GenericValues.PrescribedValue](../GenericValues/PrescribedValue.lean) · [CharTwoFixedPlaces.MonicModel](../CharTwoFixedPlaces/MonicModel.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierGenus | 4 | [ArtinSchreierPlaces/Polynomial](Polynomial.lean) → [ArtinSchreierGenus/DimensionLowerBound](../ArtinSchreierGenus/DimensionLowerBound.lean) |
 | ArtinSchreierFamily | 2 | [ArtinSchreierPlaces/FixedPlaceCount](FixedPlaceCount.lean) → [ArtinSchreierFamily/OfGoodReduction](../ArtinSchreierFamily/OfGoodReduction.lean) |
 | GenericValues | 1 | [ArtinSchreierPlaces/InfinityExistence](InfinityExistence.lean) → [GenericValues/PrescribedValue](../GenericValues/PrescribedValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

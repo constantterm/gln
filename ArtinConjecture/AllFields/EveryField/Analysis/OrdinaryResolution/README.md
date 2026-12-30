@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/TestCom
 
 [OrdinaryResolution/Main](Main.lean) → [TestComplex/Ordinary](../TestComplex/Ordinary.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `right`
 
-~~~lean
-theorem roots_dvd (gap : ∀ i i', 𝒱.wt i + 1 ≠ 𝒱.wt i') : ∃ b : ℕ, ∀ (R : Type) [CommRing R], IsNilpotent (p : R) → ∀ (a : V.ι → Fin N → Rˣ) u i',
-~~~
+In this directory, [OrdinaryResolution.PositiveDoubleCosets](PositiveDoubleCosets.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowAction.lean](RowAction.lean#L76) at line 76
+- $( h : j \in \Gamma . J )$
 
-~~~lean
-theorem exists_lAct {γ : Geo (GL (Fin N) L) (Fin N)} (hJ : γ.J = iwahoriSubgroup₈ L N) (ht : ∀ n, γ.t n = tt n ϖ) : ∃ m ≠ 0, ∀ {R : Type} [CommRing R], IsNilpotent (p : R) →
-~~~
+The conclusion is
+
+$$
+x \cdot j \in \Gamma . \mathsf{cell} \thinspace H \thinspace n \leftrightarrow x \in \Gamma . \mathsf{cell} \thinspace H \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem right
+    (h : j ∈ Γ.J) :
+    x * j ∈ Γ.cell H n ↔ x ∈ Γ.cell H n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeRepresentatives"]
+    m1["PositiveDoubleCosets"]
+    m2["NormalisedOperators"]
+    m3["ContractingDiagonal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IwahoriHecke.HeckeRepresentatives](../IwahoriHecke/HeckeRepresentatives.lean) · [OrdinaryResolution.PositiveDoubleCosets](PositiveDoubleCosets.lean) · [OrdinaryResolution.NormalisedOperators](NormalisedOperators.lean) · [OrdinaryResolution.ContractingDiagonal](ContractingDiagonal.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TestComplex | 1 | [OrdinaryResolution/Main](Main.lean) → [TestComplex/Ordinary](../TestComplex/Ordinary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

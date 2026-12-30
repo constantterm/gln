@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [TensorProducts/W
 
 [QuadraticErrorBoundsCost/Defs](Defs.lean) → [WeilInequality/Defs](../../WeilInequality/Defs.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `effective_le`
 
-~~~lean
-inductive Based (H Y : ι → P → ℝ) : (ι → Cls P) → Prop
-~~~
+In this directory, [QuadraticErrorBoundsCost.NegligibleClasses](NegligibleClasses.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rules.lean](Rules.lean#L184) at line 184
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem linear (l : IsLinear R u) (h : Admits R H x)
-~~~
+The conclusion is
+
+$$
+\mathsf{effective} \thinspace H \le \mathsf{monomials} \thinspace H \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem effective_le
+    {S} :
+    effective H ≤ monomials H S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["NegligibleClasses"]
+    m2["Main"]
+    m3["Sign"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[QuadraticErrorBoundsCost.Basic](Basic.lean) · [QuadraticErrorBoundsCost.NegligibleClasses](NegligibleClasses.lean) · [QuadraticErrorBoundsCost.Main](Main.lean) · [Polarisation.Sign](../Sign.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sign.lean | 1 | [QuadraticErrorBoundsCost/Main](Main.lean) → [Polarisation/Sign](../Sign.lean) |
 | Stumps | 1 | [QuadraticErrorBoundsCost/Rules](Rules.lean) → [Stumps/DivisorAction](../Stumps/DivisorAction.lean) |
 | WeilInequality | 1 | [QuadraticErrorBoundsCost/Defs](Defs.lean) → [WeilInequality/Defs](../../WeilInequality/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

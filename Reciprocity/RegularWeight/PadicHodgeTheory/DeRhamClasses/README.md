@@ -16,17 +16,49 @@ One exit from this directory is [SplittingModule](SplittingModule.lean), importe
 
 [DeRhamClasses/SplittingModule](SplittingModule.lean) → [Comparison/BergerTheorem](../Comparison/BergerTheorem.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplittingModule.lean](SplittingModule.lean#L600) at line 600
+## Statement of `ex_delta`
 
-~~~lean
-theorem mono (n : ℕ) (H : Subgroup (Γ p)) (ρ : LRep p n) (h : DeR H ρ) :
-~~~
+In this directory, [DeRhamClasses.FirstOrderPoints](FirstOrderPoints.lean#L551) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenTraceBound.lean](SenTraceBound.lean#L1373) at line 1373
+- $( \sigma : \mathsf{Sg} \thinspace E )$
 
-~~~lean
-theorem scale {V : Γ p → Matrix ι ι E} (hs : IsCongruentOneModP H V) {z : Γ p → ι → E} (hz : IsContinuousCocycleOn H V z) :
-~~~
+The conclusion is
+
+$$
+\exists \delta : \Gamma \thinspace p , \forall a : E , \sigma \thinspace a = \delta^{-1} \thinspace ( a : \mathsf{Qp} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_delta
+    (σ : Sg E) :
+    ∃ δ : Γ p, ∀ a : E, σ a = δ⁻¹ (a : Qp p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenTraceBound"]
+    m1["FirstOrderPoints"]
+    m2["WittIdempotents"]
+    m3["Defs"]
+    m4["AdjointBound"]
+    m5["DeRhamComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamClasses.SenTraceBound](SenTraceBound.lean) · [DeRhamClasses.FirstOrderPoints](FirstOrderPoints.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [BreuilKisinModules.Defs](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Defs.lean) · [DeRhamClasses.AdjointBound](AdjointBound.lean) · [DeRhamFamilies.DeRhamComponent](../DeRhamFamilies/DeRhamComponent.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [DeRhamClasses/OpenSubgroupCharacters](OpenSubgroupCharacters.lean) → [CrystallineCharacter/LubinTateCharacter](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/CrystallineCharacter/LubinTateCharacter.lean) |
 | Assembly | 2 | [DeRhamClasses/OpenSubgroupCharacters](OpenSubgroupCharacters.lean) → [Reciprocity/LocalGlobalAtP02](../../Assembly/Reciprocity/LocalGlobalAtP02.lean) |
 | DeRhamFamilies | 2 | [DeRhamClasses/FirstOrderPoints](FirstOrderPoints.lean) → [DeRhamFamilies/DeRhamComponent](../DeRhamFamilies/DeRhamComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

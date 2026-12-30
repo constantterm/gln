@@ -16,17 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [Closed
 
 [AbelConverse/Statement](Statement.lean) → [Classes/ClassCocycle](../Classes/ClassCocycle.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L256) at line 256
+## Statement of `lattice_embedding_injective_atEveryPrime`
 
-~~~lean
-structure InCAtEveryPrime : Prop where
-~~~
+In this directory, [AbelConverse.Permutation](Permutation.lean#L285) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VisiblePoints.lean](VisiblePoints.lean#L253) at line 253
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem gaussPointVisibilityStatement_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : GaussPointVisibilityStatementAtEveryPrime p := by
-~~~
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $\lbrace a \thinspace b : M . B \rbrace$
+
+- $( \mathsf{hab} : z . \beta \thinspace a = z . \beta \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lattice_embedding_injective_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    (z : PtAtEveryPrime M)
+    {a b : M.B}
+    (hab : z.β a = z.β b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.AbelConverse.Permutation"]
+    m2["PairOfClosedGroup"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.AbelConverse.Permutation"]
+    m4["LevelData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelConverse.Statement](Statement.lean) · [AbelConverse.Permutation](Permutation.lean) · [ClosedSurfaceGroups.PairOfClosedGroup](../../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PairOfClosedGroup.lean) · [AbelConverse.Permutation](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/AbelConverse/Permutation.lean) · [AbelConverse.LevelData](LevelData.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelRelation | 6 | [AbelConverse/ClosedForm](ClosedForm.lean) → [AbelRelation/Tower](../AbelRelation/Tower.lean) |
 | Classes | 1 | [AbelConverse/Statement](Statement.lean) → [Classes/ClassCocycle](../Classes/ClassCocycle.lean) |
 | TowerPoints | 1 | [AbelConverse/VisiblePoints](VisiblePoints.lean) → [TowerPoints/GaussPointStatement](../TowerPoints/GaussPointStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

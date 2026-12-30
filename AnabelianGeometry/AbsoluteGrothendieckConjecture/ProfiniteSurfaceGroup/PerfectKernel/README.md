@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PerfectKernel/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `MemLp.and`
 
-~~~lean
-theorem perfectness_main (hUp : Up_Cut) (hR : Rank_Cut) (hO : Orb_Cut) (hG : Gal_Cut) (hH : RiemannHurwitzOpenSubgroup)
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
+
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Main"]
+    m2["QuotientMarking"]
+    m3["IntermediateTheorems"]
+    m4["MaximalProPExtension"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PerfectKernel.Main](Main.lean) · [SufficientConditions.QuotientMarking](../SufficientConditions/QuotientMarking.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../IntermediateTheorems.lean) · [OpenSubgroupCurve.MaximalProPExtension](../../CurveGroupIsomorphisms/OpenSubgroupCurve/MaximalProPExtension.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CurveGroupIsomorphisms | 1 | [PerfectKernel/Main](Main.lean) → [OpenSubgroupCurve/MaximalProPExtension](../../CurveGroupIsomorphisms/OpenSubgroupCurve/MaximalProPExtension.lean) |
 | IntermediateTheorems.lean | 1 | [PerfectKernel/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

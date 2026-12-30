@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Profin
 
 [NoNode/Statement](Statement.lean) → [Converse/ProPGroupOfCurve](../../ProfiniteSurfaceGroupLocalTheorem/Converse/ProPGroupOfCurve.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `mem_conjActingSubgroup_iff`
 
-~~~lean
-structure FinitelyRamifiedPretower {X : Base p} (A : Arith X) extends Pre0 A where
-~~~
+In this directory, [NoNode.Forms](Forms.lean#L265) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forms.lean](Forms.lean#L1080) at line 1080
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem closedSurfaceTowers_Conj1 : ConjugationStatement p := OM.conj_main (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingSubgroup_iff
+    (x : ArithSemidirectProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabilizers"]
+    m1["Forms"]
+    m2["HyperplanePointClass"]
+    m3["RamifiedTowerPoints"]
+    m4["FormsPointsClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NoNode.PlaceStabilizers](PlaceStabilizers.lean) · [NoNode.Forms](Forms.lean) · [NoNode.HyperplanePointClass](HyperplanePointClass.lean) · [NoNode.RamifiedTowerPoints](RamifiedTowerPoints.lean) · [NoNode.FormsPointsClasses](FormsPointsClasses.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 4 | [NoNode/Forms](Forms.lean) → [TowerClasses/SurfaceGroupTowers](../../../ProPGrothendieckConjecture/TowerClasses/SurfaceGroupTowers.lean) |
 | NoNodeTheorems.lean | 3 | [NoNode/HyperplanePointClass](HyperplanePointClass.lean) → [CompleteCurvesLocal/NoNodeTheorems](../NoNodeTheorems.lean) |
 | CurveTower | 2 | [NoNode/Statement](Statement.lean) → [CurveTower/GroupConditionEquivalence](../CurveTower/GroupConditionEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

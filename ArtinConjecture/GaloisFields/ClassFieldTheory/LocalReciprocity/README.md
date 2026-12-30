@@ -16,11 +16,46 @@ One exit from this directory is [NormCompatibility](NormCompatibility.lean), imp
 
 [LocalReciprocity/NormCompatibility](NormCompatibility.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormCompatibility.lean](NormCompatibility.lean#L6) at line 6
+## Statement of `ArtinGalois.LocalClassFieldConductor.artinReciprocityCommutesWithNorm_holds`
 
-~~~lean
-theorem ArtinGalois.LocalClassFieldConductor.artinReciprocityCommutesWithNorm_holds : ArtinGalois.LocalClassFieldConductor.ArtinReciprocityCommutesWithNorm := by
-~~~
+In this directory, [LocalReciprocity.NormCompatibility](NormCompatibility.lean#L6) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `LocalClassFieldConductor`, $\mathbf{N2}$ denotes `ArtinReciprocityCommutesWithNorm`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.LocalClassFieldConductor.artinReciprocityCommutesWithNorm_holds :
+    ArtinGalois.LocalClassFieldConductor.ArtinReciprocityCommutesWithNorm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainTheorems"]
+    m1["NormCompatibility"]
+    m2["WeilDeligneTwists"]
+    m3["LocalClassFieldTheory"]
+    m4["RamifiedPlacesConclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.MainTheorems](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/MainTheorems.lean) · [LocalReciprocity.NormCompatibility](NormCompatibility.lean) · [LocalGlobal.WeilDeligneTwists](../../../../Reciprocity/RegularWeight/GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) · [RamifiedPlaces.LocalClassFieldTheory](../../Statements/RamifiedPlaces/LocalClassFieldTheory.lean) · [VerticalStripBounds.RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [LocalReciprocity/NormCompatibility](NormCompatibility.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

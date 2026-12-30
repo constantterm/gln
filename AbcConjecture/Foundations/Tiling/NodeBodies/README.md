@@ -16,17 +16,48 @@ One exit from this directory is [PlaneGeometry](PlaneGeometry.lean), imported by
 
 [NodeBodies/PlaneGeometry](PlaneGeometry.lean) → [Tiling/Bodies](../Bodies.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaneGeometry.lean](PlaneGeometry.lean#L79) at line 79
+## Statement of `g_eq_halfPerimeter_range`
 
-~~~lean
-theorem exists_polygon_between {K : Set E2} (hne : K.Nonempty) (hK : IsCompact K) (hc : Convex ℝ K) :
-~~~
+In this directory, [NodeBodies.Teleportation](Teleportation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Teleportation.lean](Teleportation.lean#L73) at line 73
+- $( F : \mathsf{Flat} )$
 
-~~~lean
-theorem I_le_of_dist (b : B) (pos pos' : A → R) {δ : ℝ} (hd : ∀ a, dist (pos a : E2) (pos' a) ≤ δ) :
-~~~
+- $( y : A \to \mathsf{E2} )$
+
+The conclusion is
+
+$$
+F . g \thinspace y = \mathsf{HalfPerimeter} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g_eq_halfPerimeter_range
+    (F : Flat)
+    (y : A → E2) :
+    F.g y = HalfPerimeter (Set.range y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nodes"]
+    m1["Teleportation"]
+    m2["Bodies"]
+    m3["ActiveEntry"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tiling.Nodes](../Nodes.lean) · [NodeBodies.Teleportation](Teleportation.lean) · [Tiling.Bodies](../Bodies.lean) · [Tiling.ActiveEntry](../ActiveEntry.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bodies.lean | 3 | [NodeBodies/PlaneGeometry](PlaneGeometry.lean) → [Tiling/Bodies](../Bodies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

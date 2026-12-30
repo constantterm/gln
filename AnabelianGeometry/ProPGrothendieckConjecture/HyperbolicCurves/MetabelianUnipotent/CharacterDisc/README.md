@@ -16,17 +16,47 @@ One exit from this directory is [MatchedRows](MatchedRows.lean), imported by [Cu
 
 [CharacterDisc/MatchedRows](MatchedRows.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MatchedRows.lean](MatchedRows.lean#L89) at line 89
+## Statement of `symplectic_exp_sub_one_formalCocycle_eq_zero`
 
-~~~lean
-theorem t9_holds : T9 := by
-~~~
+In this directory, [CharacterDisc.FormalCocycleModule](FormalCocycleModule.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommutationUpToScalar.lean](CommutationUpToScalar.lean#L86) at line 86
+- $( m : c \in \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem t7_holds : ProPGrothendieck.HyperbolicCurves.T7 := by
-~~~
+Here $\mathbf{N1}$ denotes `formalCocycleSubmodule`.
+
+The conclusion is
+
+$$
+\mathsf{sy} \thinspace ( \mathsf{ex} \thinspace \circ l \thinspace \circ x - 1 ) \thinspace ( c \thinspace \circ x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem symplectic_exp_sub_one_formalCocycle_eq_zero
+    (m : c ∈ formalCocycleSubmodule l) :
+    sy (ex ∘ l ∘ x - 1) (c ∘ x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousCoefficients"]
+    m1["FormalCocycleModule"]
+    m2["CommutationUpToScalar"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterDisc.ContinuousCoefficients](ContinuousCoefficients.lean) · [CharacterDisc.FormalCocycleModule](FormalCocycleModule.lean) · [CharacterDisc.CommutationUpToScalar](CommutationUpToScalar.lean) · [Assembly.Part05](../../Assembly/Part05.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [CharacterDisc/CommutationUpToScalar](CommutationUpToScalar.lean) → [Assembly/Part05](../../Assembly/Part05.lean) |
 | Curves | 1 | [CharacterDisc/MatchedRows](MatchedRows.lean) → [Part03/Main](../../../Curves/Part03/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

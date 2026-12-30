@@ -16,17 +16,47 @@ One exit from this directory is [Stokes](Stokes.lean), imported by [LinearMethod
 
 [LabelledChains/Stokes](Stokes.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stokes.lean](Stokes.lean#L9) at line 9
+## Statement of `ptγ_mul`
 
-~~~lean
-theorem stokes_of (hB : BoundarySimplexLabelsNotSpanning) : LabelledChainStokes := by
-~~~
+In this directory, [LabelledChains.LabelsAndPoints](LabelsAndPoints.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabelValues.lean](LabelValues.lean#L53) at line 53
+- $( g \thinspace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem val_tr {A : Type} [AddCommGroup A] (X : Setup K N) (L : X.Z → GL (Fin N) K) (h : FiniteAdelicGeneralLinear₂ K N)
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \gamma \thinspace X \thinspace ( g \cdot \gamma ) = X . \mathsf{act} \thinspace g \thinspace ( \mathsf{pt} \gamma \thinspace X \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptγ_mul
+    (g γ : GL (Fin N) K) :
+    ptγ X (g * γ) = X.act g (ptγ X γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedForms"]
+    m1["LabelsAndPoints"]
+    m2["PrismOperator"]
+    m3["CocycleOperator.<br/>Eigenvalue"]
+    m4["LocallySymmetric<br/>Spaces.Eigenvalue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StokesOnSimplices.ClosedForms](../../Analysis/StokesOnSimplices/ClosedForms.lean) · [LabelledChains.LabelsAndPoints](LabelsAndPoints.lean) · [ListCochains.PrismOperator](../../HomologicalAlgebra/ListCochains/PrismOperator.lean) · [CocycleOperator.Eigenvalue](../../Statements/CocycleOperator/Eigenvalue.lean) · [LocallySymmetricSpaces.Eigenvalue](../../Assembly/LocallySymmetricSpaces/Eigenvalue.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainIndependence | 1 | [LabelledChains/LabelValues](LabelValues.lean) → [ChainIndependence/PrismAndLabels](../ChainIndependence/PrismAndLabels.lean) |
 | DeRhamTheorem | 1 | [LabelledChains/VertexAction](VertexAction.lean) → [DeRhamTheorem/Injectivity](../DeRhamTheorem/Injectivity.lean) |
 | SolubleLayers | 1 | [LabelledChains/Stokes](Stokes.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

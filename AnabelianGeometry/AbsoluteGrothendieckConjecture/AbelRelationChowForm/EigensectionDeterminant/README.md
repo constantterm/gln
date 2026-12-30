@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigensectionDeterminant/Main](Main.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `constantCoeff_es`
 
-~~~lean
-theorem eigensection_det_of_inputs : InC p → GaussFieldCocycleHypotheses p → DerivationAgreementNormBound p → EigensectionDeterminantLimit p := fun hC =>
-~~~
+In this directory, [EigensectionDeterminant.LeadingCoefficientGalois](LeadingCoefficientGalois.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( y : \mathsf{CC} )$
 
-~~~lean
-def solvesRegularSingularOde {K : Type} [Field K] (aa : PowerSeries K) (R : ℕ) (c : K) (y : PowerSeries K) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{es} \thinspace y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_es
+    (y : CC) :
+    constantCoeff (es y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantProperties"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.EigensectionDeterminant.LeadingCoefficientGalois"]
+    m2["GaussFieldAutomorphisms"]
+    m3["LeadingCoefficient"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.EigensectionDeterminant.LeadingCoefficientGalois"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EigensectionDeterminant.DeterminantProperties](DeterminantProperties.lean) · [EigensectionDeterminant.LeadingCoefficientGalois](LeadingCoefficientGalois.lean) · [EigensectionDeterminant.GaussFieldAutomorphisms](GaussFieldAutomorphisms.lean) · [EigensectionDeterminant.LeadingCoefficient](LeadingCoefficient.lean) · [EigensectionDeterminant.LeadingCoefficientGalois](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AbelRelationChowForm/EigensectionDeterminant/LeadingCoefficientGalois.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelConverseData | 1 | [EigensectionDeterminant/DerivationUniqueness](DerivationUniqueness.lean) → [AbelConverseData/RankOneRows](../AbelConverseData/RankOneRows.lean) |
 | ClosedSurfaceGroups | 1 | [EigensectionDeterminant/Main](Main.lean) → [AbelRelation/DeterminantParts](../../ClosedSurfaceGroups/AbelRelation/DeterminantParts.lean) |
 | CompleteCurvesLocalTheorem | 1 | [EigensectionDeterminant/Main](Main.lean) → [AbelRelation/DeterminantDefs](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/AbelRelation/DeterminantDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

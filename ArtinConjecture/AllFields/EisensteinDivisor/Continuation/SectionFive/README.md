@@ -16,17 +16,49 @@ One exit from this directory is [SpecialPoint](SpecialPoint.lean), imported by [
 
 [SectionFive/SpecialPoint](SpecialPoint.lean) → [WildCollision/Reflection](../WildCollision/Reflection.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SpecialPoint.lean](SpecialPoint.lean#L124) at line 124
+## Statement of `u_sub`
 
-~~~lean
-theorem dzeta_notMem {V i} (sp : (z.comap 𝒜.ι).Special V i j.succ) (spared : (z.comap 𝒜.ι).IsApartAtNewDeepPrimes T) {a : S.H}
-~~~
+In this directory, [SectionFive.SpecialPoint](SpecialPoint.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L184) at line 184
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem GenericLocalData.special (H : Imports F Th n) {𝒜 : Base O (n + 1) b S} (Γ : GenericLocalData Th 𝒜) {z : Point 𝒜.A} {V i k}
-~~~
+The conclusion is
+
+$$
+\sigma . u \thinspace i \thinspace a - \sigma . u \thinspace l \thinspace a \in I \leftrightarrow \mathsf{ch} \thinspace ( I . \mathsf{comap} \thinspace \sigma . \delta ) \thinspace ( S . \mathsf{emb} \thinspace i \thinspace a / S . \mathsf{emb} \thinspace l \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u_sub
+    {a} :
+    σ.u i a - σ.u l a ∈ I ↔ ch (I.comap σ.δ) (S.emb i a / S.emb l a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisPoints.LargeLevels"]
+    m1["SpecialPoint"]
+    m2["VanishingOrder.<br/>LargeLevels"]
+    m3["Main"]
+    m4["LastStep"]
+    m5["Reflection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.LargeLevels](../../../GaloisPoints/LargeLevels.lean) · [SectionFive.SpecialPoint](SpecialPoint.lean) · [VanishingOrder.LargeLevels](../../../BaseChange/VanishingOrder/LargeLevels.lean) · [InitialPoints.Main](../InitialPoints/Main.lean) · [SectionFive.LastStep](LastStep.lean) · [WildCollision.Reflection](../WildCollision/Reflection.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conormal | 1 | [SectionFive/SpecialPoint](SpecialPoint.lean) → [Conormal/LevelRaisingPoint](../Conormal/LevelRaisingPoint.lean) |
 | PatchedComplexes | 1 | [SectionFive/SpecialPoint](SpecialPoint.lean) → [SmoothCrossing/Main](../../../PatchedComplexes/SmoothCrossing/Main.lean) |
 | Refinement | 1 | [SectionFive/Main](Main.lean) → [Refinement/Main](../Refinement/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

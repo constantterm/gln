@@ -16,17 +16,53 @@ One exit from this directory is [Fields](Fields.lean), imported by [SiegelFamili
 
 [Assembly/Fields](Fields.lean) → [Isogenies/SecondOrderJets](../Isogenies/SecondOrderJets.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fields.lean](Fields.lean#L94) at line 94
+## Statement of `standardSymplectic_apply_eq_intCast`
 
-~~~lean
-theorem brgRow : BrgRow := by
-~~~
+In this directory, [Assembly.AdjointCount](AdjointCount.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingsAndSystems.lean](RingsAndSystems.lean#L46) at line 46
+- $\lbrace S : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem endo (h : SiegelFamiliesDef5) : EndRow := endRow_of stk chow ex nat hatRow_of liftRow_of heat der span rel h tf
-~~~
+- $[ \mathsf{CommRing} \thinspace S ]$
+
+- $( i \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `StandardAlternatingMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace S \thinspace g \thinspace i \thinspace j = ( \mathbf{N1}_{2} \thinspace \mathbb{Z} \thinspace g \thinspace i \thinspace j : \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem standardSymplectic_apply_eq_intCast
+    {S : Type}
+    [CommRing S]
+    (i j) :
+    StandardAlternatingMatrix₂ S g i j = (StandardAlternatingMatrix₂ ℤ g i j : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorTransport"]
+    m1["AdjointCount"]
+    m2["LargeCase"]
+    m3["TensorsAndAdjoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LegendreDisc.TensorTransport](../../TranscendenceDegreeOne/EllipticCurves/LegendreDisc/TensorTransport.lean) · [Assembly.AdjointCount](AdjointCount.lean) · [Conclusion.LargeCase](../Conclusion/LargeCase.lean) · [Conclusion.TensorsAndAdjoint](../Conclusion/TensorsAndAdjoint.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Projection | 2 | [Assembly/Fields](Fields.lean) → [Projection/Data](../Projection/Data.lean) |
 | Rescaling | 2 | [Assembly/FamilyStatements](FamilyStatements.lean) → [Rescaling/LinearParameters](../Rescaling/LinearParameters.lean) |
 | ThetaSeries | 2 | [Assembly/FamilyStatements](FamilyStatements.lean) → [ThetaSeries/ChartDerivatives](../ThetaSeries/ChartDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

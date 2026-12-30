@@ -16,17 +16,49 @@ One exit from this directory is [HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.
 
 [LocalGlobalCompatibility/HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean) → [Reciprocity/GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeRingsGaloisPoints.lean](HeckeRingsGaloisPoints.lean#L1234) at line 1234
+## Statement of `residueCardUnit_conj`
 
-~~~lean
-theorem resultant_factorisation [IsDomain T] (A B ℓ : ℕ) (hℓ : (ℓ : T) ≠ 0) (τ₁ τ₂ : ℕ → T) (h₁ : τ₁ 0 = 1) (h₂ : τ₂ 0 = 1) :
-~~~
+In this directory, [LocalGlobalCompatibility.HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean#L795) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorWilesPlaces.lean](TaylorWilesPlaces.lean#L13) at line 13
+- $( w : \mathsf{Pl} \thinspace F )$
 
-~~~lean
-def SpQ {F : Fld} [NumberField F] [IsCMField F] (E₀ : Fld) {n : ℕ} {S : Finset (Pl F)} {κ : Type} : IxG n S ⊕ κ → Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{qu} \thinspace p \thinspace ( \mathsf{cP} \thinspace w ) = \mathsf{qu} \thinspace p \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueCardUnit_conj
+    (w : Pl F) :
+    qu p (cP w) = qu p w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["HeckeRingsGaloisPoints"]
+    m2["AnisotropicGroup"]
+    m3["ShimuraVariety"]
+    m4["Parametric<br/>ShiftingStatements"]
+    m5["GaloisRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalGlobalCompatibility.HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean) · [UnitaryDefinitions.AnisotropicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/AnisotropicGroup.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [LocalGlobalCompatibility.ParametricShiftingStatements](ParametricShiftingStatements.lean) · [Reciprocity.GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 8 | [LocalGlobalCompatibility/HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean) → [TraceLimits/LeviLimit](../../GaloisRepresentations/TraceLimits/LeviLimit.lean) |
 | Algebra | 3 | [LocalGlobalCompatibility/HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean) → [CommutativeRings/UniversalResultant](../../Algebra/CommutativeRings/UniversalResultant.lean) |
 | Assembly | 3 | [LocalGlobalCompatibility/HeckeRingsGaloisPoints](HeckeRingsGaloisPoints.lean) → [Reciprocity/GaloisRepresentations](../../Assembly/Reciprocity/GaloisRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

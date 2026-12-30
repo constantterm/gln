@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [FixedFields/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `natCard_eq_natCard_dual`
 
-~~~lean
-theorem loc_holds₂ : ComponentQuotient := loc_join loc_one loc_two loc_three
-~~~
+In this directory, [FixedFields.Part03](Part03.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L67) at line 67
+- $( K \thinspace W : \mathsf{Type} )$
 
-~~~lean
-theorem loc_one : QuotientCurveGenusFormula := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace W ]$
+
+- $[ \mathsf{Module} \thinspace K \thinspace W ]$
+
+- $[ \mathsf{Finite} \thinspace W ]$
+
+The conclusion is
+
+$$
+\mathsf{Nat} . \mathsf{card} \thinspace W = \mathsf{Nat} . \mathsf{card} \thinspace ( \mathsf{Module} . \mathsf{Dual} \thinspace K \thinspace W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natCard_eq_natCard_dual
+    (K W : Type)
+    [Field K]
+    [AddCommGroup W]
+    [Module K W]
+    [Finite W] :
+    Nat.card W = Nat.card (Module.Dual K W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part03"]
+    m2["CharacteristicZero.Main"]
+    m3["ClassNumber"]
+    m4["FixedFields.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedFields.Statement](Statement.lean) · [FixedFields.Part03](Part03.lean) · [CharacteristicZero.Main](../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/CharacteristicZero/Main.lean) · [DivisorCounting.ClassNumber](../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/DivisorCounting/ClassNumber.lean) · [FixedFields.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [FixedFields/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | CurveTowers | 1 | [FixedFields/Part01](Part01.lean) → [CurveTowers/FixedField](../../CurveTowers/FixedField.lean) |
 | Main.lean | 1 | [FixedFields/Main](Main.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

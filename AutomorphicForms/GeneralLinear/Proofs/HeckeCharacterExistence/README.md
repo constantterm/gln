@@ -16,17 +16,48 @@ One exit from this directory is [UnramifiedFrobenius](UnramifiedFrobenius.lean),
 
 [HeckeCharacterExistence/UnramifiedFrobenius](UnramifiedFrobenius.lean) → [PlacesAndEmbeddings/Frobenius](../PlacesAndEmbeddings/Frobenius.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedFrobenius.lean](UnramifiedFrobenius.lean#L73) at line 73
+## Statement of `common`
 
-~~~lean
-theorem gal_frob (w : Pl K) (hi : w.asIdeal.inertia Gal(K/k) = ⊥) :
-~~~
+In this directory, [HeckeCharacterExistence.RationalLogarithmCase](RationalLogarithmCase.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $\lbrace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : St_avoid → CharacterTrivialOnUnitsInfiniteOrder → ExistsFormOfUnramifiedCharacter → St_hecke := by
-~~~
+- $( q : \mathsf{Fin} \thinspace r \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\exists N : \mathbb{N} , 0 \lt N \land \exists z : \mathsf{Fin} \thinspace r \to \mathbb{Z} , \forall i , ( N : \mathbb{Q} ) \cdot q \thinspace i = z \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma common
+    {r : ℕ}
+    (q : Fin r → ℚ) :
+    ∃ N : ℕ, 0 < N ∧ ∃ z : Fin r → ℤ, ∀ i, (N : ℚ) * q i = z i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicEmbedding"]
+    m1["RationalLogarithmCase"]
+    m2["ModulusOneCase"]
+    m3["InfiniteOrderCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HeckeCharacterExistence.LogarithmicEmbedding](LogarithmicEmbedding.lean) · [HeckeCharacterExistence.RationalLogarithmCase](RationalLogarithmCase.lean) · [HeckeCharacterExistence.ModulusOneCase](ModulusOneCase.lean) · [HeckeCharacterExistence.InfiniteOrderCharacter](InfiniteOrderCharacter.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [HeckeCharacterExistence/Main](Main.lean) → [NumberFields/Family](../../Assembly/NumberFields/Family.lean) |
 | GodementJacquet | 1 | [HeckeCharacterExistence/Main](Main.lean) → [HeckeCharacters/FormOnGL1](../GodementJacquet/HeckeCharacters/FormOnGL1.lean) |
 | PlacesAndEmbeddings | 1 | [HeckeCharacterExistence/UnramifiedFrobenius](UnramifiedFrobenius.lean) → [PlacesAndEmbeddings/Frobenius](../PlacesAndEmbeddings/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [GenericSheaves
 
 [Cuts/Basic](Basic.lean) → [Duality/GenericIndependence](../Duality/GenericIndependence.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L124) at line 124
+## Statement of `lo`
 
-~~~lean
-theorem dvd_strict (h : W.IsStrict (K.sheaves reg R) β κ) : Flat.eqn K W.τ ∣ Flat.eqn K β ^ 2 * Flat.eqn K κ := by
-~~~
+In this directory, [Cuts.ConeSlices](ConeSlices.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L97) at line 97
+- $( \theta \thinspace X )$
 
-~~~lean
-theorem OnLong.mono {κ D D' t} (h : W.OnLong T κ D t) (l : ∀ p, 0 < D' p → D' p ≤ D p) : W.OnLong T κ D' t := fun ε p =>
-~~~
+The conclusion is
+
+$$
+p \thinspace ( \sigma . \mathsf{lo} \thinspace \theta \thinspace X ) \le 16 \cdot p \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo
+    (θ X) :
+    p (σ.lo θ X) ≤ 16 * p X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyFlat<br/>Sheaves.ConeSlices"]
+    m1["Cuts.ConeSlices"]
+    m2["Basic"]
+    m3["GenericIndependence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NearlyFlatSheaves.ConeSlices](../../NearlyFlatSheaves/ConeSlices.lean) · [Cuts.ConeSlices](ConeSlices.lean) · [Cuts.Basic](Basic.lean) · [Duality.GenericIndependence](../Duality/GenericIndependence.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Duality | 1 | [Cuts/Basic](Basic.lean) → [Duality/GenericIndependence](../Duality/GenericIndependence.lean) |
 | ModelAlgebras.lean | 1 | [Cuts/Defs](Defs.lean) → [GenericSheaves/ModelAlgebras](../ModelAlgebras.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

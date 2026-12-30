@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Larg
 
 [Hybrid/Main](Main.lean) → [LargeSieve/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `mem_below`
 
-~~~lean
-theorem mem_below {Y : ℝ} {ψ : Hecke F} : ψ ∈ below F Y ↔ ψ.Primitive ∧ Normal ψ ∧ ∃ t, condAt ψ t ≤ Y := by
-~~~
+In this directory, [Hybrid.Main](Main.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boxes.lean](Boxes.lean#L124) at line 124
+- $\lbrace Y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem boxes : ∃ C : ℝ, ∀ Q ≥ (1 : ℝ), ∀ s : Finset (Hecke F), (∀ ψ ∈ s, ψ.Primitive ∧ Normal ψ ∧ ψ.𝔪.absNorm ≤ Q) →
-~~~
+- $\lbrace \psi : \mathsf{Hecke} \thinspace F \rbrace$
+
+The conclusion is
+
+$$
+\psi \in \mathsf{below} \thinspace F \thinspace Y \leftrightarrow \psi . \mathsf{Primitive} \land \mathsf{Normal} \thinspace \psi \land \exists t , \mathsf{condAt} \thinspace \psi \thinspace t \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_below
+    {Y : ℝ}
+    {ψ : Hecke F} :
+    ψ ∈ below F Y ↔ ψ.Primitive ∧ Normal ψ ∧ ∃ t, condAt ψ t ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boxes"]
+    m1["Hybrid.Main"]
+    m2["CharacterCount"]
+    m3["LargeSieve.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Hybrid.Boxes](Boxes.lean) · [Hybrid.Main](Main.lean) · [LargeSieve.CharacterCount](../CharacterCount.lean) · [LargeSieve.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Hybrid/Main](Main.lean) → [LargeSieve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [HeckeCharacters](HeckeCharacters.lean), importe
 
 [WeilForms/HeckeCharacters](HeckeCharacters.lean) → [WeilForm/LanglandsToWeilGroup](../../../../../Results/AllFields/WeilForm/LanglandsToWeilGroup.lean) → [WeilForm/Main](../../../../../Results/AllFields/WeilForm/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HeckeCharacters.lean](HeckeCharacters.lean#L87) at line 87
+## Statement of `eq`
 
-~~~lean
-theorem s_hecke : St_hecke := by
-~~~
+In this directory, [WeilForms.Quotient](Quotient.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifts.lean](Lifts.lean#L72) at line 72
+- $\lbrace w^{\prime} \rbrace$
 
-~~~lean
-theorem s_lifts (c : Cuspidal.St_char) (m : Cuspidal.St_mem) (h2 : St_hecke) (h4 : St_local) (h11 : St_class) (h13 : St_param) : St_lifts := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace B \thinspace w = \mathsf{mk} \thinspace B \thinspace w^{\prime} \leftrightarrow w^{-1} \cdot w^{\prime} \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq
+    {w'} :
+    mk B w = mk B w' ↔ w⁻¹ * w' ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Quotient"]
+    m2["Main"]
+    m3["Lifts"]
+    m4["StatementComparison"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeilForms.Lemmas](Lemmas.lean) · [WeilForms.Quotient](Quotient.lean) · [WeilForms.Main](Main.lean) · [WeilForms.Lifts](Lifts.lean) · [WeilGroup.StatementComparison](../../Statements/WeilGroup/StatementComparison.lean)
 
 ## Files here
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [WeilForms/Main](Main.lean) → [WeilGroup/StatementComparison](../../Statements/WeilGroup/StatementComparison.lean) |
 | LocalFields | 1 | [WeilForms/IdeleClassGroups](IdeleClassGroups.lean) → [Completions/IdeleNorm](../../LocalFields/Completions/IdeleNorm.lean) |
 | PadicGroups | 1 | [WeilForms/CompactModuloCentre](CompactModuloCentre.lean) → [LocalLanglandsBijection/SlopeDecomposition](../../PadicGroups/LocalLanglandsBijection/SlopeDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

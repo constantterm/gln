@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [RankinSelbergFunctionalEquation/Statement](Statement.lean) → [LevelFunctionalEquation/IdeleOfInteger](../Proofs/LevelFunctionalEquation/IdeleOfInteger.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `component_det_val`
 
-~~~lean
-def HasClassLevelOnPlaces (M : (Ad k)ˣ) (f : Form k) : Prop := ∀ v ∈ S, ∃ φ, InCuspidalClass f φ ∧ HasLevelAlong v (finitePlaceEmbedding v) (pv v M.val) φ
-~~~
+In a related module on the import path, [LevelFunctionalEquation.TwistCoefficients](../Proofs/LevelFunctionalEquation/TwistCoefficients.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathsf{pv} \thinspace v \thinspace ( \mathbf{N1} . \mathsf{det} \thinspace g ) . \mathsf{val} = ( \mathsf{gv} \thinspace v \thinspace g ) . \mathsf{val} . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem component_det_val
+    (v : Pl k)
+    (g : G k n) :
+    pv v (GeneralLinearGroup.det g).val = (gv v g).val.det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelbergFunctional<br/>Equation.Statement"]
+    m1["TwistCoefficients"]
+    m2["SelfDualMeasure"]
+    m3["RankinSelbergExplicit<br/>Levels.Statement"]
+    m4["IdeleOfInteger"]
+    m5["LevelRaising"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[RankinSelbergFunctionalEquation.Statement](Statement.lean) · [LevelFunctionalEquation.TwistCoefficients](../Proofs/LevelFunctionalEquation/TwistCoefficients.lean) · [ProductsFromTransfers.SelfDualMeasure](../ProductsFromTransfers/SelfDualMeasure.lean) · [RankinSelbergExplicitLevels.Statement](../RankinSelbergExplicitLevels/Statement.lean) · [LevelFunctionalEquation.IdeleOfInteger](../Proofs/LevelFunctionalEquation/IdeleOfInteger.lean) · [LevelFunctionalEquation.LevelRaising](../Proofs/LevelFunctionalEquation/LevelRaising.lean)
 
 ## Files here
 
@@ -48,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 7 | [RankinSelbergFunctionalEquation/Statement](Statement.lean) → [LevelFunctionalEquation/IdeleOfInteger](../Proofs/LevelFunctionalEquation/IdeleOfInteger.lean) |
 | AdditiveExponents | 1 | [RankinSelbergFunctionalEquation/Statement](Statement.lean) → [AdditiveExponents/Statement](../AdditiveExponents/Statement.lean) |
 | InducedParameters | 1 | [RankinSelbergFunctionalEquation/Statement](Statement.lean) → [InducedParameters/Statement](../InducedParameters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

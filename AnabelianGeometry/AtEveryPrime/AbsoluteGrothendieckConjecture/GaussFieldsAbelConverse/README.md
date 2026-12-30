@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaussFieldsAbelConverse/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../SenDataSplitting/GaussFieldsAndJets.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `descentTheorem_holds₄_atEveryPrime`
 
-~~~lean
-theorem tateTwistH1VanishingCompletion_holds₂_atEveryPrime : TateTwistH1VanishingCompletionAtEveryPrime := Ch.tateTwistH1VanishingCompletion_of_cp_atEveryPrime restrictionToOpenSubgroup_holds₂ completed…
-~~~
+In this directory, [GaussFieldsAbelConverse.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwistedCohomology/CohomologyVanishing.lean](TwistedCohomology/CohomologyVanishing.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `DescentTheoremAtEveryPrime`.
 
-~~~lean
-theorem tate_twist_h1_cp_vanishes_atEveryPrime : TateTwistH1VanishingCpAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem descentTheorem_holds₄_atEveryPrime :
+    DescentTheoremAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyVanishing"]
+    m1["Main"]
+    m2["Kernel"]
+    m3["Descent"]
+    m4["GaussFieldsAndJets"]
+    m5["EtaClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedCohomology.CohomologyVanishing](TwistedCohomology/CohomologyVanishing.lean) · [GaussFieldsAbelConverse.Main](Main.lean) · [GaloisRestriction.Kernel](GaloisRestriction/Kernel.lean) · [StabilityDegree.Descent](StabilityDegree/Descent.lean) · [SenDataSplitting.GaussFieldsAndJets](../SenDataSplitting/GaussFieldsAndJets.lean) · [Visibility.EtaClosed](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Visibility/EtaClosed.lean)
 
 ## Subdirectories
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 5 | [GaussFieldsAbelConverse/TwistedCocycleStatements](TwistedCocycleStatements.lean) → [ClosedGroupPair/SplittingComparison](../ClosedSurfaceGroups/ClosedGroupPair/SplittingComparison.lean) |
 | SenDataSplitting | 4 | [GaussFieldsAbelConverse/Main](Main.lean) → [SenDataSplitting/GaussFieldsAndJets](../SenDataSplitting/GaussFieldsAndJets.lean) |
 | TransportRankOne | 4 | [GaussFieldsAbelConverse/TwistedCocycleStatements](TwistedCocycleStatements.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Heights/ArchimedeanBaseChange](Heights/Archimed
 
 [Heights/ArchimedeanBaseChange](Heights/ArchimedeanBaseChange.lean) → [WitnessTraces/CharpolyHeight](../../HeightInequalities/Points/WitnessTraces/CharpolyHeight.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heights/ArchimedeanBaseChange.lean](Heights/ArchimedeanBaseChange.lean#L37) at line 37
+## Statement of `shapeHeight_nonneg`
 
-~~~lean
-theorem archBaseChange : ArchBaseChange := by
-~~~
+In this subtree, [Heights.HeightControl](Heights/HeightControl.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights/CoefficientHeight.lean](Heights/CoefficientHeight.lean#L92) at line 92
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coeffHeight : CoeffHeight := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $( g : F [ X ] )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{shapeHeight} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shapeHeight_nonneg
+    {F : Type}
+    [Field F]
+    [NumberField F]
+    (g : F[X]) :
+    0 ≤ shapeHeight g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["HeightControl"]
+    m2["CharpolyHeight"]
+    m3["Main"]
+    m4["CoefficientHeight"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Roots](Heights/Statements/Roots.lean) · [Heights.HeightControl](Heights/HeightControl.lean) · [WitnessTraces.CharpolyHeight](../../HeightInequalities/Points/WitnessTraces/CharpolyHeight.lean) · [WitnessTraces.Main](../../HeightInequalities/Points/WitnessTraces/Main.lean) · [Heights.CoefficientHeight](Heights/CoefficientHeight.lean)
 
 ## Subdirectories
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 6 | [Heights/ArchimedeanBaseChange](Heights/ArchimedeanBaseChange.lean) → [WitnessTraces/CharpolyHeight](../../HeightInequalities/Points/WitnessTraces/CharpolyHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

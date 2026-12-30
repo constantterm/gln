@@ -16,17 +16,54 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Absolu
 
 [WeightOneDimension/Dimension](Dimension.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L9) at line 9
+## Statement of `formSpaceDimEqGenus_holds`
 
-~~~lean
-theorem formSpaceDimEqGenus_holds (p : ℕ) [Fact p.Prime] : DimensionStatement p := by
-~~~
+In this directory, [WeightOneDimension.Dimension](Dimension.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HalfDimension.lean](HalfDimension.lean#L52) at line 52
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem finrank_span_weight_one_eq_genus (hV : IsOpen (V : Set X.F)) :
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `DimensionStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formSpaceDimEqGenus_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    DimensionStatement p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HalfDimension"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.WeightOneDimension.Dimension"]
+    m2["Span"]
+    m3["Theorems"]
+    m4["CompleteCurves.Dimension"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.WeightOneDimension.Dimension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneDimension.HalfDimension](HalfDimension.lean) · [WeightOneDimension.Dimension](Dimension.lean) · [CuspGroups.Span](../../TowersToLine/CuspGroups/Span.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean) · [CompleteCurves.Dimension](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Dimension.lean) · [WeightOneDimension.Dimension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/WeightOneDimension/Dimension.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurveRecognition | 1 | [WeightOneDimension/InertiaGroupCondition](InertiaGroupCondition.lean) → [CompleteCurveRecognition/WeightsFromJets](../CompleteCurveRecognition/WeightsFromJets.lean) |
 | ProPGrothendieckConjecture | 1 | [WeightOneDimension/HalfDimension](HalfDimension.lean) → [FreeGroupTowers/DeepLevelWeights](../../../ProPGrothendieckConjecture/FreeGroupTowers/DeepLevelWeights.lean) |
 | Theorems.lean | 1 | [WeightOneDimension/Dimension](Dimension.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [InducedModules](InducedModules.lean), imported 
 
 [Twist/InducedModules](InducedModules.lean) → [PatchedComplexes/Twist](../Twist.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedModules.lean](InducedModules.lean#L138) at line 138
+## Statement of `th_apply`
 
-~~~lean
-theorem TwistedComplexIso.chains {V V' : RepCochainComplex R (GA K N)} (a : TwistedComplexIso (th N X S χ) V V') (c : IsClassFn S χ) :
-~~~
+In this directory, [Twist.InducedModules](InducedModules.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operators.lean](Operators.lean#L109) at line 109
+- $( a )$
 
-~~~lean
-theorem conj_hecke (lev : IsLev p S) {v} (hv : v ∉ S) (i) :
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace N \thinspace X \thinspace S \thinspace \chi \thinspace a = \chi \thinspace ( \mathsf{part} \thinspace S \thinspace ( X . \mathsf{cls} \thinspace a ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_apply
+    (a) :
+    th N X S χ a = χ (part S (X.cls a))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["InducedModules"]
+    m2["Representations"]
+    m3["FixedField"]
+    m4["Twist"]
+    m5["TwistedWeightCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Twist.Operators](Operators.lean) · [Twist.InducedModules](InducedModules.lean) · [Twist.Representations](Representations.lean) · [PatchedComplexes.FixedField](../FixedField.lean) · [PatchedComplexes.Twist](../Twist.lean) · [Comparison.TwistedWeightCharacter](../../../../AllFieldsProofs/EveryField/StageKoszulMaps/Comparison/TwistedWeightCharacter.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Twist/InducedModules](InducedModules.lean) → [Comparison/TwistedWeightCharacter](../../../../AllFieldsProofs/EveryField/StageKoszulMaps/Comparison/TwistedWeightCharacter.lean) |
 | Automorphy | 1 | [Twist/Operators](Operators.lean) → [CentreOrder/TwistClassFunction](../../Automorphy/TrivialZeros/CentreOrder/TwistClassFunction.lean) |
 | Twist.lean | 1 | [Twist/InducedModules](InducedModules.lean) → [PatchedComplexes/Twist](../Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

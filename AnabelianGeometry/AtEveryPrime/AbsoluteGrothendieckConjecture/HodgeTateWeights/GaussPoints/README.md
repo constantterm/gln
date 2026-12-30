@@ -16,17 +16,62 @@ One exit from this directory is [AlgebraicPointSection](AlgebraicPointSection.le
 
 [GaussPoints/AlgebraicPointSection](AlgebraicPointSection.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicPointSection.lean](AlgebraicPointSection.lean#L12) at line 12
+## Statement of `dep_gens_atEveryPrime`
 
-~~~lean
-theorem section_of_algebraic_point_atEveryPrime : Sct_Cut_atEveryPrime p := by
-~~~
+In this directory, [GaussPoints.OpenStabiliserGenerators](OpenStabiliserGenerators.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsOverZeros.lean](PointsOverZeros.lean#L11) at line 11
+- $( \mathsf{hg} : R . \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem dep_pts_atEveryPrime : Pts_Cut_atEveryPrime p := by
-~~~
+- $( T : R . \mathbf{N2} \thinspace A )$
+
+- $( V : \mathsf{Subgroup} \thinspace X . F )$
+
+- $( \mathsf{B0} : \mathsf{Finset} \thinspace T . \mathsf{KK} )$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . F ) )$
+
+- $( \mathsf{hB0} : \forall b \in \mathsf{B0} , b \in T . M \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `GaloisTheoryStatementAtEveryPrime`, $\mathbf{N2}$ denotes `Pre0AtEveryPrime`, $\mathbf{N3}$ denotes `dep_Gens_atEveryPrime`.
+
+The conclusion is
+
+$$
+\exists B \thinspace U , \mathsf{B0} \subseteq B \land \mathbf{N3} \thinspace T \thinspace V \thinspace B \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dep_gens_atEveryPrime
+    (hg : R.GaloisTheoryStatementAtEveryPrime p)
+    (T : R.Pre0AtEveryPrime A)
+    (V : Subgroup X.F)
+    (B0 : Finset T.KK)
+    (hV : IsOpen (V : Set X.F))
+    (hB0 : ∀ b ∈ B0, b ∈ T.M V) :
+    ∃ B U, B0 ⊆ B ∧ dep_Gens_atEveryPrime T V B U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.GaussPoints.OpenStabiliserGenerators"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.GaussPoints.OpenStabiliserGenerators"]
+    m3["AutomorphismLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SemilinearTower.Statement](../SemilinearTower/Statement.lean) · [GaussPoints.OpenStabiliserGenerators](OpenStabiliserGenerators.lean) · [GaussPoints.OpenStabiliserGenerators](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/GaussPoints/OpenStabiliserGenerators.lean) · [GaussPoints.AutomorphismLift](AutomorphismLift.lean)
 
 ## Files here
 
@@ -59,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigensectionCount.lean | 2 | [GaussPoints/AlgebraicPointSection](AlgebraicPointSection.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

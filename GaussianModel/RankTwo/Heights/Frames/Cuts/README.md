@@ -16,17 +16,48 @@ One exit from this directory is [NewtonInequality](NewtonInequality.lean), impor
 
 [Cuts/NewtonInequality](NewtonInequality.lean) → [Frames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NewtonInequality.lean](NewtonInequality.lean#L198) at line 198
+## Statement of `forall_along`
 
-~~~lean
-theorem hasCuts (𝓛 : Legs S j) : 𝓛.HasCuts := (𝓛.cuttable_plain.half.and (moderate_le 2 1)).mono fun η ζ e0 e1 z0 _ ⟨cut, l⟩ H τ ⟨t0, t1⟩ r hr A hA => by
-~~~
+In this directory, [Cuts.ThinFrameCut](ThinFrameCut.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L68) at line 68
+- $( i : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem Legs.hasRoofs (b : 𝓛.HasBases) : 𝓛.HasRoofs := by
-~~~
+- $\lbrace p : \mathsf{Fin} \thinspace 2 \to \mathsf{Prop} \rbrace$
+
+The conclusion is
+
+$$
+( \forall k , p \thinspace k ) \leftrightarrow p \thinspace i \land p \thinspace i . \mathsf{rev}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_along
+    (i : Fin 2)
+    {p : Fin 2 → Prop} :
+    (∀ k, p k) ↔ p i ∧ p i.rev
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowMultiplicities"]
+    m1["ThinFrameCut"]
+    m2["RankDecay"]
+    m3["GeneratingCuts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cuts.LowMultiplicities](LowMultiplicities.lean) · [Cuts.ThinFrameCut](ThinFrameCut.lean) · [Cuts.RankDecay](../../../Foundations/Cuts/RankDecay.lean) · [Cuts.GeneratingCuts](GeneratingCuts.lean)
 
 ## Files here
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BalancedSystems.lean | 1 | [Cuts/Defs](Defs.lean) → [Frames/BalancedSystems](../BalancedSystems.lean) |
 | Exact | 1 | [Cuts/EvenProducts](EvenProducts.lean) → [Generic/BoxCovers](../Exact/Filters/Generic/BoxCovers.lean) |
 | FinerBases.lean | 1 | [Cuts/FlatProducts](FlatProducts.lean) → [Frames/FinerBases](../FinerBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

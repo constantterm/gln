@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Degenerations/Ha
 
 [FlatSystems/Main](Main.lean) → [HardSubspaceWidth/SiteChoice](../../Degenerations/HardSubspaceWidth/SiteChoice.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `fieldOver_id`
 
-~~~lean
-theorem exists_exchange (n : ℕ) {J : Type} (𝒱 : Ultrafilter J) : ∃ τ : PartialFieldEmb ((A.upow 𝒱).field n) (FieldUltrapower 𝒱 (MultiSurfaceFunctions n A.k)), τ.range ≤ (A.field n).upow 𝒱 ∧
-~~~
+In this directory, [FlatSystems.ConstantPresentation](ConstantPresentation.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIsomorphism.lean](ApproximateIsomorphism.lean#L27) at line 27
+- $( S : \mathsf{IsFunctions} \thinspace F )$
 
-~~~lean
-theorem exists_close : ∃ C : ℝ, ∀ {I : Type} [Countable I] {𝒰 : Ultrafilter I} {k : Lin} [Tensor k] [Complete k] [IsRich k]
-~~~
+The conclusion is
+
+$$
+\mathsf{fieldOver} \thinspace F \thinspace ( . \mathsf{id} \thinspace E ) = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fieldOver_id
+    (S : IsFunctions F) :
+    fieldOver F (.id E) = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimiserQuotient"]
+    m1["ConstantPresentation"]
+    m2["FunctionField"]
+    m3["FunctionFieldExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlatSystems.MinimiserQuotient](MinimiserQuotient.lean) · [FlatSystems.ConstantPresentation](ConstantPresentation.lean) · [Values.FunctionField](../../../BaseChange/Values/FunctionField.lean) · [FlatSystems.FunctionFieldExtension](FunctionFieldExtension.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Degenerations | 4 | [FlatSystems/Main](Main.lean) → [HardSubspaceWidth/SiteChoice](../../Degenerations/HardSubspaceWidth/SiteChoice.lean) |
 | Existence | 2 | [FlatSystems/Main](Main.lean) → [Existence/Hulls](../Existence/Hulls.lean) |
 | FormsAsCovers | 1 | [FlatSystems/Flat](Flat.lean) → [Legs/FibrePower](../../../../FormsAsCovers/MainTheorem/PiecesTheorem/Legs/FibrePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

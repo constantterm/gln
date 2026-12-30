@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [RegularFunctions/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `val_algebraMap_eq`
 
-~~~lean
-theorem regularFunctions_of_specialFibre (hM2 : M2) : M4 := regularFunctions_of_specialFibre_aux hM2
-~~~
+In this directory, [RegularFunctions.ValueAtPlace](ValueAtPlace.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueAtPlace.lean](ValueAtPlace.lean#L34) at line 34
+- $\lbrace P : \mathsf{HPlace} \thinspace K \thinspace L \rbrace$
 
-~~~lean
-theorem val_eq_zero_of_valuation_lt_one {P : HPlace K L} {x : L} {c : K} (h : Val P x c) (hx : P.1.valuation x < 1) : c = 0 := by
-~~~
+- $\lbrace z \thinspace c : K \rbrace$
+
+- $( h : \mathsf{Val} \thinspace P \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace z ) \thinspace c )$
+
+The conclusion is
+
+$$
+c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_algebraMap_eq
+    {P : HPlace K L}
+    {z c : K}
+    (h : Val P (algebraMap K L z) c) :
+    c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constant"]
+    m1["ValueAtPlace"]
+    m2["Constants"]
+    m3["Part01"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RegularFunctions.Constant](Constant.lean) · [RegularFunctions.ValueAtPlace](ValueAtPlace.lean) · [CurveModels.Constants](../../Statements/CurveModels/Constants.lean) · [RiemannRoch.Part01](../RiemannRoch/Part01.lean) · [RegularFunctions.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RegularFunctions/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

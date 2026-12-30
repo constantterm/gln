@@ -16,17 +16,50 @@ One exit from this directory is [PrimitiveElement](PrimitiveElement.lean), impor
 
 [Root/PrimitiveElement](PrimitiveElement.lean) → [SmallTraceModel/SmallGenerator](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/SmallTraceModel/SmallGenerator.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PrimitiveElement.lean](PrimitiveElement.lean#L316) at line 316
+## Statement of `ncard_le_of_subset_smallRoots`
 
-~~~lean
-theorem IsSmallFamily.hasSmallLinearRelations {W : Set K} {t : ℕ} (h : IsSmallFamily σ s S W)
-~~~
+In this directory, [Root.Basic](Basic.lean#L282) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L374) at line 374
+- $( h \sigma : \sigma . \mathsf{Absorbs} \thinspace \mathsf{id} )$
 
-~~~lean
-theorem zpow_mem_smallRoots {n : ℤ} (ha : a ∈ smallRoots (σ s) S) (hn : n.natAbs ≤ σ s) :
-~~~
+- $( \mathsf{small} : S \subseteq \mathsf{smallRoots} \thinspace ( \sigma \thinspace s ) \thinspace \varnothing )$
+
+The conclusion is
+
+$$
+S . \mathsf{Finite} \land S . \mathsf{ncard} \le \sigma \thinspace ( s + 6 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ncard_le_of_subset_smallRoots
+    (hσ : σ.Absorbs id)
+    (small : S ⊆ smallRoots (σ s) ∅) :
+    S.Finite ∧ S.ncard ≤ σ (s + 6)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SameSmallRelations"]
+    m1["Basic"]
+    m2["Derivative"]
+    m3["TranscendenceBasis"]
+    m4["CongruenceFreeTuples"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Elimination.SameSmallRelations](../SameSmallRelations.lean) · [Root.Basic](Basic.lean) · [Root.Derivative](Derivative.lean) · [Specialization.TranscendenceBasis](../Specialization/TranscendenceBasis.lean) · [SmallTraceModel.CongruenceFreeTuples](../../../Reciprocity/FontaineMazur/DeRham/Algebraic/SmallTraceModel/CongruenceFreeTuples.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arithmetic | 1 | [Root/ChangeOfBasis](ChangeOfBasis.lean) → [Arithmetic/Height](../Arithmetic/Height.lean) |
 | DegreeHeightBounds.lean | 1 | [Root/ChangeOfBasis](ChangeOfBasis.lean) → [Elimination/DegreeHeightBounds](../DegreeHeightBounds.lean) |
 | Ideal | 1 | [Root/PrimitiveElement](PrimitiveElement.lean) → [Ideal/Relation](../Ideal/Relation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

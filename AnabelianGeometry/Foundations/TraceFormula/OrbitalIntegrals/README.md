@@ -16,17 +16,47 @@ One exit from this directory is [BoundedFamily](BoundedFamily.lean), imported by
 
 [OrbitalIntegrals/BoundedFamily](BoundedFamily.lean) → [ConstantFieldExtension/IntegralClosureSpan](../ConstantFieldExtension/IntegralClosureSpan.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFamily.lean](BoundedFamily.lean#L119) at line 119
+## Statement of `lg_one_eq_fj`
 
-~~~lean
-theorem finite_range_coset_of_boundedMatrixFamilies (H : LocalExtensionProperties X x t) (hfin : {W | liesOverPlace₄ X x W}.Finite) {g : ι → G X k} (h : (fun i => (g i).val) ∈ BoundedMatrixFamilies X x …
-~~~
+In this directory, [OrbitalIntegrals.Part04](Part04.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepCommutantLattices.lean](DeepCommutantLattices.lean#L133) at line 133
+- $( j : \mathbb{Z} )$
 
-~~~lean
-theorem conj_mem_kb_of_deep_commutant (H : LocalExtensionProperties X x t) (hN : 1 ≤ N) (hk : 1 ≤ k) {γ : GL (Fin k) K} (hγ : Irreducible γ.val.charpoly) : ∃ c : ℕ,
-~~~
+The conclusion is
+
+$$
+( \mathsf{lg} \thinspace ( \mathsf{one} \thinspace \mathsf{ka} \thinspace K ) \thinspace x \thinspace x \thinspace j : G \thinspace ( \mathsf{one} \thinspace \mathsf{ka} \thinspace K ) \thinspace k \to \mathsf{Om} ) = \mathsf{fj} \thinspace x \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lg_one_eq_fj
+    (j : ℤ) :
+    (lg (one ka K) x x j : G (one ka K) k → Om) = fj x j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitalIntegrals.Part02"]
+    m1["Part04"]
+    m2["Part01"]
+    m3["BaseChange.Part02"]
+    m4["UnitNorms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OrbitalIntegrals.Part02](Part02.lean) · [OrbitalIntegrals.Part04](Part04.lean) · [BaseChange.Part01](../../Assembly/BaseChange/Part01.lean) · [BaseChange.Part02](../../Assembly/BaseChange/Part02.lean) · [ConstantFieldExtension.UnitNorms](../ConstantFieldExtension/UnitNorms.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricSide | 4 | [OrbitalIntegrals/Part03](Part03.lean) → [GeometricSide/Part02](../GeometricSide/Part02.lean) |
 | TwistedConjugacy | 3 | [OrbitalIntegrals/Part03](Part03.lean) → [TwistedConjugacy/Part02](../TwistedConjugacy/Part02.lean) |
 | LiftedWeights | 2 | [OrbitalIntegrals/TwistedRepresentative](TwistedRepresentative.lean) → [LiftedWeights/Part02](../LiftedWeights/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

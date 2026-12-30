@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [LargeSieve/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `toCoords_eq_zero`
 
-~~~lean
-instance hasHeckeFamilyEstimates₂ : HasHeckeFamilyEstimates F where
-~~~
+In this directory, [LargeSieve.PoissonOnUnits](PoissonOnUnits.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L51) at line 51
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_poly_le (Z c) : ∃ C, ∀ (ψ : Hecke F) t, ‖poly Z c ψ t‖ ≤ C :=
-~~~
+The conclusion is
+
+$$
+\mathsf{toCoords} \thinspace F \thinspace x = 0 \leftrightarrow \forall w \ne w_{0} , x \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toCoords_eq_zero
+    {x} :
+    toCoords F x = 0 ↔ ∀ w ≠ w₀, x w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fourier"]
+    m1["PoissonOnUnits"]
+    m2["CharacterCount"]
+    m3["Main"]
+    m4["DyadicTerms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LargeSieve.Fourier](Fourier.lean) · [LargeSieve.PoissonOnUnits](PoissonOnUnits.lean) · [LargeSieve.CharacterCount](CharacterCount.lean) · [Hybrid.Main](Hybrid/Main.lean) · [DivisorSwitching.DyadicTerms](DivisorSwitching/DyadicTerms.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PhaseRigidity | 1 | [LargeSieve/Defs](Defs.lean) → [PhaseRigidity/RandomCharacterSample](../PhaseRigidity/RandomCharacterSample.lean) |
 | RankinBound | 1 | [LargeSieve/Basic](Basic.lean) → [RankinBound/DivisorSwitching](../RankinBound/DivisorSwitching.lean) |
 | SecondMoment | 1 | [LargeSieve/Defs](Defs.lean) → [SecondMoment/DyadicMoments](../SecondMoment/DyadicMoments.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

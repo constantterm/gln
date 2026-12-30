@@ -16,17 +16,45 @@ One exit from this directory is [MainInequality](MainInequality.lean), imported 
 
 [RunBound/MainInequality](MainInequality.lean) → [Places/RunBound](../RunBound.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainInequality.lean](MainInequality.lean#L130) at line 130
+## Statement of `le_succ`
 
-~~~lean
-theorem exists_coupling_le_couplingEntropy_add (D : ∀ ℓ : Nat.Primes, Z.Local ℓ) (P : Finset Nat.Primes) {ε : ℝ} (hε : 0 < ε) :
-~~~
+In this directory, [RunBound.TelescopingIntegrals](TelescopingIntegrals.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Indices.lean](Indices.lean#L94) at line 94
+- $( i : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem exists_join {s : Sys Name ρ κ} (hs : s.Valid LeveledPartitionParty.Plus) : ∃ B : D.R.T.Sub ρ,
-~~~
+The conclusion is
+
+$$
+S \thinspace i \le S \thinspace ( i + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_succ
+    (i : Fin n) :
+    S i ≤ S (i + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnSpans"]
+    m1["TelescopingIntegrals"]
+    m2["Indices"]
+    m3["MainInequality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RunBound.ColumnSpans](ColumnSpans.lean) · [RunBound.TelescopingIntegrals](TelescopingIntegrals.lean) · [RunBound.Indices](Indices.lean) · [RunBound.MainInequality](MainInequality.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RunBound.lean | 1 | [RunBound/MainInequality](MainInequality.lean) → [Places/RunBound](../RunBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

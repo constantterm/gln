@@ -16,17 +16,48 @@ One exit from this directory is [AdjointStatement](AdjointStatement.lean), impor
 
 [ResidualImage/AdjointStatement](AdjointStatement.lean) → [GaloisComparison/ReducedHypotheses](../../Assembly/GaloisComparison/ReducedHypotheses.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjointStatement.lean](AdjointStatement.lean#L155) at line 155
+## Statement of `mem_M`
 
-~~~lean
-theorem setting_nonempty : Setting 2 5 4 (GaloisField 2 (2 * 5)) ∧ Setting 3 3 3 (GaloisField 3 (2 * 3)) :=
-~~~
+In this directory, [ResidualImage.HeightFiltration](HeightFiltration.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CliffordStatement.lean](CliffordStatement.lean#L5) at line 5
+- $\lbrace h : \mathbb{Z} \rbrace$
 
-~~~lean
-def DistinctEigenvaluesPermutedCyclically : Prop :=
-~~~
+- $\lbrace X : \mathsf{Mat} \thinspace m \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+X \in M \thinspace m \thinspace k \thinspace h \leftrightarrow \forall a \thinspace b : \mathsf{Fin} \thinspace m , ( b : \mathbb{Z} ) - a \lt h \to X \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_M
+    {h : ℤ}
+    {X : Mat m k} :
+    X ∈ M m k h ↔ ∀ a b : Fin m, (b : ℤ) - a < h → X a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointStatement"]
+    m1["HeightFiltration"]
+    m2["LocalGalois<br/>GroupStructure"]
+    m3["AdequacyIrreducibility"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ResidualImage.AdjointStatement](AdjointStatement.lean) · [ResidualImage.HeightFiltration](HeightFiltration.lean) · [TameLiftingRings.LocalGaloisGroupStructure](../../GaloisRepresentations/TameLiftingRings/LocalGaloisGroupStructure.lean) · [GaloisComparison.AdequacyIrreducibility](../../Assembly/GaloisComparison/AdequacyIrreducibility.lean)
 
 ## Files here
 
@@ -47,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [ResidualImage/AdjointStatement](AdjointStatement.lean) → [GaloisComparison/ReducedHypotheses](../../Assembly/GaloisComparison/ReducedHypotheses.lean) |
 | GaloisRepresentations | 1 | [ResidualImage/HeightFiltration](HeightFiltration.lean) → [TameLiftingRings/LocalGaloisGroupStructure](../../GaloisRepresentations/TameLiftingRings/LocalGaloisGroupStructure.lean) |
 | NumberFields | 1 | [ResidualImage/CliffordStatement](CliffordStatement.lean) → [CharactersWithLocalConditions/InductiveStep](../../NumberFields/CharactersWithLocalConditions/InductiveStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

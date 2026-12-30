@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Coordinates/Many
 
 [NearbyPoints/Main](Main.lean) → [ManySolutions/MaximumPrinciple](../MaximumPrinciple.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `degree_exponent_le_card_mul`
 
-~~~lean
-theorem _root_.SteinbergRankThree.Coordinates.Many.exists_near
-~~~
+In this directory, [NearbyPoints.RescaledBoxes](RescaledBoxes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Columns.lean](Columns.lean#L101) at line 101
+- $( e : \nu \to \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem exists_coordinates (b : LinearIndependent Cl v) : ∃ c > 0, ∀ {ρ : Cl}, ρ ≠ 0 → ∀ {x}, c * ‖x‖ ≤ ‖ρ‖ →
-~~~
+The conclusion is
+
+$$
+( \mathsf{expo} \thinspace e ) . \mathsf{degree} \le \mathsf{Fintype} . \mathsf{card} \thinspace \nu \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_exponent_le_card_mul
+    (e : ν → Fin n) :
+    (expo e).degree ≤ Fintype.card ν * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussSeminorm"]
+    m1["RescaledBoxes"]
+    m2["Length.Main"]
+    m3["NearbyPoints.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Interpolation.GaussSeminorm](../../Interpolation/GaussSeminorm.lean) · [NearbyPoints.RescaledBoxes](RescaledBoxes.lean) · [Length.Main](../Length/Main.lean) · [NearbyPoints.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MaximumPrinciple.lean | 1 | [NearbyPoints/Main](Main.lean) → [ManySolutions/MaximumPrinciple](../MaximumPrinciple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OpenSubgroupCurve/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `proP_group_of_openSubgroup_curve`
 
-~~~lean
-theorem proP_group_of_openSubgroup_curve : Lev_Cut p := by
-~~~
+In this directory, [OpenSubgroupCurve.Main](Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [MaximalProPExtension.lean](MaximalProPExtension.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `Lev_Cut`.
 
-~~~lean
-theorem noFurtherPExtension_holds : NoFurtherPExtension p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proP_group_of_openSubgroup_curve :
+    Lev_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveOfSubgroup"]
+    m1["OpenSubgroupCurve.Main"]
+    m2["MaximalProPExtension"]
+    m3["AbsoluteGaloisSurjection"]
+    m4["CurveGroup<br/>Isomorphisms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OpenSubgroupCurve.CurveOfSubgroup](CurveOfSubgroup.lean) · [OpenSubgroupCurve.Main](Main.lean) · [OpenSubgroupCurve.MaximalProPExtension](MaximalProPExtension.lean) · [CompactGroupGalois.AbsoluteGaloisSurjection](../../ProfiniteSurfaceGroup/CompactGroupGalois/AbsoluteGaloisSurjection.lean) · [CurveGroupIsomorphisms.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [OpenSubgroupCurve/Main](Main.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

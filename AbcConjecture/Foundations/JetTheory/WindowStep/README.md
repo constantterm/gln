@@ -16,17 +16,55 @@ One exit from this directory is [RaisingLevel](RaisingLevel.lean), imported by [
 
 [WindowStep/RaisingLevel](RaisingLevel.lean) → [Lifts/LevelFiltration](../../WittJets/ExactJets/Lifts/LevelFiltration.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RaisingLevel.lean](RaisingLevel.lean#L71) at line 71
+## Statement of `up_up`
 
-~~~lean
-theorem proj_shift_up {D : Digits W} {η l : ℝ} (h : Par p η l) {G : UniformVariablePoint W j} (hG : Good D η l j G) (hn : j + 1 ≤ n)
-~~~
+In this directory, [WindowStep.RaisingLevel](RaisingLevel.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifts.lean](Lifts.lean#L73) at line 73
+- $( h : i \le j )$
 
-~~~lean
-theorem curve_six (hq : O.Lift (WindowUpperEndNNReal η l) (psi η l) q) {S : Set ℝ} (hS : MeasurableSet S) (hA : win η l ⊆ S)
-~~~
+- $( h^{\prime} : j \le n )$
+
+- $( x : \mathbf{N1} \thinspace W \thinspace i )$
+
+Here $\mathbf{N1}$ denotes `UniformVariablePoint`.
+
+The conclusion is
+
+$$
+( x . \mathsf{up} \thinspace j ) . \mathsf{up} \thinspace n = x . \mathsf{up} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_up
+    (h : i ≤ j)
+    (h' : j ≤ n)
+    (x : UniformVariablePoint W i) :
+    (x.up j).up n = x.up n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighDigits"]
+    m1["RaisingLevel"]
+    m2["LevelFiltration"]
+    m3["WindowJets"]
+    m4["Lifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WindowStep.HighDigits](HighDigits.lean) · [WindowStep.RaisingLevel](RaisingLevel.lean) · [Lifts.LevelFiltration](../../WittJets/ExactJets/Lifts/LevelFiltration.lean) · [JetTheory.WindowJets](../WindowJets.lean) · [ExactJets.Lifts](../../WittJets/ExactJets/Lifts.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 9 | [WindowStep/Lifts](Lifts.lean) → [Lifts/LevelFiltration](../../WittJets/ExactJets/Lifts/LevelFiltration.lean) |
 | NumberFields | 5 | [WindowStep/RaisingLevel](RaisingLevel.lean) → [LinearLifts/ConsecutiveJets](../../../NumberFields/Effective/LinearLifts/ConsecutiveJets.lean) |
 | WindowJets.lean | 2 | [WindowStep/Lifts](Lifts.lean) → [JetTheory/WindowJets](../WindowJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

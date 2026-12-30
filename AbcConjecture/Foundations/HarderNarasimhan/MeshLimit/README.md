@@ -16,17 +16,50 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [MeshLimit/Approximation](Approximation.lean) → [JetTheory/TripodFiberFormula](../../JetTheory/TripodFiberFormula.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L84) at line 84
+## Statement of `nonpos_of_le_mul`
 
-~~~lean
-theorem Concl.inv_smul {L : OnePoint K → FiberFiltration M} {Y : Set (FiberFiltration M)} (h : Concl p L Y) (j : ℕ) :
-~~~
+In this directory, [MeshLimit.Approximation](Approximation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SL2Structures.lean](SL2Structures.lean#L109) at line 109
+- $\lbrace x \thinspace c : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_slStr {L : OnePoint K → FiberFiltration M} (hL : Tripod p L) (ha : Atomless p L) (j : ℕ) :
-~~~
+- $( h : \forall \varepsilon \gt 0 , x \le c \cdot \varepsilon )$
+
+The conclusion is
+
+$$
+x \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonpos_of_le_mul
+    {x c : ℝ}
+    (h : ∀ ε > 0, x ≤ c * ε) :
+    x ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tripod"]
+    m1["Approximation"]
+    m2["TripodFiberFormula"]
+    m3["Contact"]
+    m4["ZetaCone"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GradedStructure.Tripod](../../JetTheory/GradedStructure/Tripod.lean) · [MeshLimit.Approximation](Approximation.lean) · [JetTheory.TripodFiberFormula](../../JetTheory/TripodFiberFormula.lean) · [GradedStructure.Contact](../../JetTheory/GradedStructure/Contact.lean) · [Transfer.ZetaCone](../../Heights/Transfer/ZetaCone.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetTheory | 2 | [MeshLimit/Approximation](Approximation.lean) → [JetTheory/TripodFiberFormula](../../JetTheory/TripodFiberFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

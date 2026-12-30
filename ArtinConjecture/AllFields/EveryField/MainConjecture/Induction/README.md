@@ -16,17 +16,47 @@ One exit from this directory is [Shrinking](Shrinking.lean), imported by [EveryF
 
 [Induction/Shrinking](Shrinking.lean) → [MainConjecture/Induction](../Induction.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Shrinking.lean](Shrinking.lean#L139) at line 139
+## Statement of `homs_res`
 
-~~~lean
-theorem exists_image (h : IsTuple S P) (op : maximalIdeal R ^ e ≤ 𝔞) : ∃ (G : Type) (_ : Group G) (_ : Finite G) (r : K.G →* G),
-~~~
+In this directory, [Induction.Basic](Basic.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L221) at line 221
+- $( l : F \le K )$
 
-~~~lean
-theorem indicator_pow_mem_induced (hK : IsFixedField K.G) (hS : Fix S) {N : Set (Place p)}
-~~~
+The conclusion is
+
+$$
+\psi \thinspace \circ \mathsf{Fld} . \mathsf{res} \thinspace l \in ( S . \mathsf{above} \thinspace l ) . \mathsf{homs} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homs_res
+    (l : F ≤ K) :
+    ψ ∘ Fld.res l ∈ (S.above l).homs A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["Removal"]
+    m3["Shrinking"]
+    m4["Step"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../Monodromy/Lemmas.lean) · [Induction.Basic](Basic.lean) · [MainConjecture.Removal](../Removal.lean) · [Induction.Shrinking](Shrinking.lean) · [Tower.Step](../Descent/Tower/Step.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Descent | 1 | [Induction/Basic](Basic.lean) → [Tower/Step](../Descent/Tower/Step.lean) |
 | Induction.lean | 1 | [Induction/Shrinking](Shrinking.lean) → [MainConjecture/Induction](../Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

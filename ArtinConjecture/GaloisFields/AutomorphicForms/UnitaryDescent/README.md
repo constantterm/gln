@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnitaryDescent/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `finrank_sqrtField_le_two`
 
-~~~lean
-theorem ArtinGalois.GL.h_setup_holds : ArtinGalois.GL.H_setup := by
-~~~
+In this directory, [UnitaryDescent.UnramifiedAboveP](UnramifiedAboveP.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateSelfDual.lean](ConjugateSelfDual.lean#L49) at line 49
+- $( a : \mathbb{Q} )$
 
-~~~lean
-theorem conjSelfDual_of_polarised (f : RamanujanSelberg.Form k) (polarization_condition : ArtinGalois.Aut.Polarised f) (P : AutomorphicRepresentationsGL.Cusp k (Fin f.n)) (hU : P.Unitary)
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace ( \mathsf{sqrtF} \thinspace a ) \le 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_sqrtField_le_two
+    (a : ℚ) :
+    Module.finrank ℚ (sqrtF a) ≤ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCMField"]
+    m1["UnramifiedAboveP"]
+    m2["Principal<br/>CongruenceSubgroup"]
+    m3["TorsionFree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitaryDescent.UnramifiedCMField](UnramifiedCMField.lean) · [UnitaryDescent.UnramifiedAboveP](UnramifiedAboveP.lean) · [UnitaryDescent.PrincipalCongruenceSubgroup](PrincipalCongruenceSubgroup.lean) · [UnitaryDescent.TorsionFree](TorsionFree.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 1 | [UnitaryDescent/LocalComponents](LocalComponents.lean) → [LocalParameters/UnitarySum](../../GaloisRepresentations/LocalParameters/UnitarySum.lean) |
 | LocalComponents | 1 | [UnitaryDescent/ConjugateSelfDual](ConjugateSelfDual.lean) → [LocalComponents/ConjugateDual02](../LocalComponents/ConjugateDual02.lean) |
 | SolubleLayers | 1 | [UnitaryDescent/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

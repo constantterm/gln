@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Endomorphisms/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L139) at line 139
+## Statement of `pullback_apply`
 
-~~~lean
-theorem formalMapExists (p : ℕ) [Fact p.Prime] : FormalMapExists p :=
-~~~
+In this directory, [Endomorphisms.Theta](Theta.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finite.lean](Finite.lean#L116) at line 116
+- $( \alpha )$
 
-~~~lean
-theorem exists_field_near (hU : ∀ i, IsOverFinite (U i)) (hb : ∀ i, BoundedBy 1 (U i)) (hε : 0 < ε)
-~~~
+- $( f : \mathsf{Fn} \thinspace g )$
+
+- $( v )$
+
+The conclusion is
+
+$$
+\mathsf{pullback} \thinspace O \thinspace \alpha \thinspace f \thinspace v = f \thinspace ( \alpha \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullback_apply
+    (α)
+    (f : Fn g)
+    (v) :
+    pullback O α f v = f (α v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Squares"]
+    m1["Theta"]
+    m2["Integral"]
+    m3["Formulas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Endomorphisms.Squares](Squares.lean) · [Endomorphisms.Theta](Theta.lean) · [Endomorphisms.Integral](Integral.lean) · [Specialise.Formulas](../../Family/Varieties/Specialise/Formulas.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrimeTwo | 2 | [Endomorphisms/Finite](Finite.lean) → [Homomorphisms/FiniteExtensions](../../PrimeTwo/ThetaFormalGroup/Homomorphisms/FiniteExtensions.lean) |
 | Family | 1 | [Endomorphisms/Theta](Theta.lean) → [Specialise/Formulas](../../Family/Varieties/Specialise/Formulas.lean) |
 | Main.lean | 1 | [Endomorphisms/Main](Main.lean) → [Comparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

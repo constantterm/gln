@@ -16,17 +16,47 @@ One exit from this directory is [FactorialNorms](FactorialNorms.lean), imported 
 
 [ExponentialIndependence/FactorialNorms](FactorialNorms.lean) → [TwistedRankOneModule/GaussNorms](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FactorialNorms.lean](FactorialNorms.lean#L127) at line 127
+## Statement of `rescale_exp_ne_zero`
 
-~~~lean
-theorem exists_last_max_of_tendsto_zero (u : ℕ → ℝ) (h0 : ∀ j, 0 ≤ u j) (ht : Filter.Tendsto u Filter.atTop (nhds 0))
-~~~
+In this directory, [ExponentialIndependence.Main](Main.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RadiusOfConvergence.lean](RadiusOfConvergence.lean#L75) at line 75
+- $( a : K )$
 
-~~~lean
-theorem eq_zero_of_restricted_exp_mul {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] {p : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{rescale} \thinspace a \thinspace ( \mathsf{exp} \thinspace K ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rescale_exp_ne_zero
+    (a : K) :
+    rescale a (exp K) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RadiusOfConvergence"]
+    m1["Exponential<br/>Independence.Main"]
+    m2["PowerSeriesDerivatives"]
+    m3["MemLp"]
+    m4["Injectivity.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExponentialIndependence.RadiusOfConvergence](RadiusOfConvergence.lean) · [ExponentialIndependence.Main](Main.lean) · [ExponentialIndependence.PowerSeriesDerivatives](PowerSeriesDerivatives.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Injectivity.Main](../Injectivity/Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateRankTwoLattice | 2 | [ExponentialIndependence/FactorialNorms](FactorialNorms.lean) → [TwistedRankOneModule/GaussNorms](../../../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) |
 | Injectivity | 1 | [ExponentialIndependence/Main](Main.lean) → [Injectivity/Main](../Injectivity/Main.lean) |
 | LeafConnection | 1 | [ExponentialIndependence/FactorialNorms](FactorialNorms.lean) → [ClosedDisc/ExponentialIndependence](../../../LeafConnection/ClosedDisc/ExponentialIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

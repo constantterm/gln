@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [BranchPointCharacter/Main](Main.lean) → [WeakMarkings/Main](../../Main.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_congruentToConstant_of_valuation_eq_one_atEveryPrime`
 
-~~~lean
-theorem branchPointGivesCyclotomic_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : BranchPointGivesCyclotomicAtEveryPrime p := by
-~~~
+In this directory, [BranchPointCharacter.CompatibleRoots](CompatibleRoots.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOnRoots.lean](ActionOnRoots.lean#L52) at line 52
+- $( u : T . \mathsf{KK} )$
 
-~~~lean
-theorem act_conj_root_div_congruent_galois_atEveryPrime {s : ℕ → T.KK} (hs : ∀ k, s k ≠ 0) {ν : X.F} (hν : T.GaussTowerMapsPlace ν O O) {e : T.E} (he : spPAtEveryPrime T O s e)
-~~~
+- $( \mathsf{hu} : O . 1 . \mathsf{valuation} \thinspace u = 1 )$
+
+Here $\mathbf{N1}$ denotes `congruentToConstant`.
+
+The conclusion is
+
+$$
+\exists c : \mathsf{Qb} \thinspace p , c \ne 0 \land \mathbf{N1} \thinspace O . 1 \thinspace u \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_congruentToConstant_of_valuation_eq_one_atEveryPrime
+    (u : T.KK)
+    (hu : O.1.valuation u = 1) :
+    ∃ c : Qb p, c ≠ 0 ∧ congruentToConstant O.1 u c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedProducts"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.<br/>CrossedProducts.BranchPointCharacter.CompatibleRoots"]
+    m2["StabiliserGenerator"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.BranchPointCharacter.CompatibleRoots"]
+    m4["KummerSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonsplitLocalTheorem.CrossedProducts](../../../NonsplitLocalTheorem/CrossedProducts.lean) · [BranchPointCharacter.CompatibleRoots](CompatibleRoots.lean) · [CappedGroups.StabiliserGenerator](../Towers/CappedGroups/StabiliserGenerator.lean) · [BranchPointCharacter.CompatibleRoots](../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/BranchPointCharacter/CompatibleRoots.lean) · [BranchPointCharacter.KummerSubgroup](KummerSubgroup.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [BranchPointCharacter/Main](Main.lean) → [WeakMarkings/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

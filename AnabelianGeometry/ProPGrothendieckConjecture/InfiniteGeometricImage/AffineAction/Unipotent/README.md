@@ -16,17 +16,45 @@ One exit from this directory is [Layers/FixedField](Layers/FixedField.lean), imp
 
 [Layers/FixedField](Layers/FixedField.lean) → [Steps/Part04](../../UnramifiedExtensions/Steps/Part04.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Layers/FixedField.lean](Layers/FixedField.lean#L22) at line 22
+## Statement of `shift_commute_and_fix_X`
 
-~~~lean
-theorem l1_of (fn : VirtuallySolubleAction.FiniteOrbitOfAllLayers) (th : VirtuallySolubleAction.IrreducibleLayersOfNotSoluble) (ns : VirtuallySolubleAction.SolubleNormalSubgroupFinite) (gs : GeometricGr…
-~~~
+In this subtree, [PowerSeries.Shift](PowerSeries/Shift.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/Part03.lean](Assembly/Part03.lean#L200) at line 200
+- $( f )$
 
-~~~lean
-theorem cusp_statement_holds : PairDefectNilpotent := by
-~~~
+The conclusion is
+
+$$
+\sigma \thinspace ( \mathsf{aw} \thinspace f ) = \mathsf{aw} \thinspace ( \sigma \thinspace f ) \land \sigma \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_commute_and_fix_X
+    (f) :
+    σ (aw f) = aw (σ f) ∧ σ X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopologicalNilpotence"]
+    m1["Shift"]
+    m2["Polynomial<br/>FunctionOperators"]
+    m3["SubalgebraCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeries.TopologicalNilpotence](PowerSeries/TopologicalNilpotence.lean) · [PowerSeries.Shift](PowerSeries/Shift.lean) · [LogarithmWeights.PolynomialFunctionOperators](../../LogarithmWeights/PolynomialFunctionOperators.lean) · [PowerSeries.SubalgebraCoefficients](PowerSeries/SubalgebraCoefficients.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ theorem cusp_statement_holds : PairDefectNilpotent := by
 | Preliminaries.lean | 1 | [BoundedCoefficients/Words](BoundedCoefficients/Words.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) |
 | RootProjectorStatements.lean | 1 | [SecondOperator/Basic](SecondOperator/Basic.lean) → [AffineAction/RootProjectorStatements](../RootProjectorStatements.lean) |
 | UnramifiedExtensions | 1 | [Layers/FixedField](Layers/FixedField.lean) → [Steps/Part04](../../UnramifiedExtensions/Steps/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

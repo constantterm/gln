@@ -16,17 +16,47 @@ One exit from this directory is [JacobianNilpotentLiftLocalRing](JacobianNilpote
 
 [GroupLawLifting/JacobianNilpotentLiftLocalRing](JacobianNilpotentLiftLocalRing.lean) → [GroupLawExistence/JacobianGroupLawOfSmoothProjective](../GroupLawExistence/JacobianGroupLawOfSmoothProjective.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianNilpotentLiftLocalRing.lean](JacobianNilpotentLiftLocalRing.lean#L1066) at line 1066
+## Statement of `inter_vertex`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [GroupLawLifting.JacobianResidueLiftOfCoboundary](JacobianResidueLiftOfCoboundary.lean#L491) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianLiftAlongSmallExtension.lean](JacobianLiftAlongSmallExtension.lean#L667) at line 667
+- $( i : K . \iota )$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_mul_lift_of_smallExtension
-~~~
+The conclusion is
+
+$$
+K . \mathsf{inter} \thinspace ( \mathsf{vertex} \thinspace K \thinspace i ) = K . U \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inter_vertex
+    (i : K.ι) :
+    K.inter (vertex K i) = K.U i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianResidue<br/>LiftOfCoboundary"]
+    m2["RelativePicardZero"]
+    m3["OpenCommand"]
+    m4["JacobianLiftAlong<br/>SmallExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [GroupLawLifting.JacobianResidueLiftOfCoboundary](JacobianResidueLiftOfCoboundary.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GroupLawLifting.JacobianLiftAlongSmallExtension](JacobianLiftAlongSmallExtension.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroupLawExistence | 2 | [GroupLawLifting/JacobianNilpotentLiftLocalRing](JacobianNilpotentLiftLocalRing.lean) → [GroupLawExistence/JacobianGroupLawLocusOpen](../GroupLawExistence/JacobianGroupLawLocusOpen.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

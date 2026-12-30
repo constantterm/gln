@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [MemberShape/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `galover`
 
-~~~lean
-theorem ArtinGalois.PAN.memShapeN_holds : ArtinGalois.PAN.MemShapeN := by
-~~~
+In this directory, [MemberShape.HeckeCharacterRestriction](HeckeCharacterRestriction.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnramifiedTempered.lean](UnramifiedTempered.lean#L64) at line 64
+The conclusion is
 
-~~~lean
-theorem regular_norm (hT : ArtinGalois.AutomorphicAnalyticInputs.Tree) (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) {k : Type} [Field k] [NumberField k]
-~~~
+$$
+\mathsf{GalOver} \thinspace ( \mathsf{kp} \thinspace k ) \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galover :
+    GalOver (kp k) k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSideVanishing"]
+    m1["HeckeCharacter<br/>Restriction"]
+    m2["GrunwaldPrimeDegree"]
+    m3["QuadraticDescent"]
+    m4["InertPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonSolubleDescent.GeometricSideVanishing](../../../../Functoriality/SmallRank/AutomorphicForms/NonSolubleDescent/GeometricSideVanishing.lean) · [MemberShape.HeckeCharacterRestriction](HeckeCharacterRestriction.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../../../Functoriality/SmallRank/ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [Automorphy.QuadraticDescent](../../../../Functoriality/SmallRank/GaloisRepresentations/Automorphy/QuadraticDescent.lean) · [MemberShape.InertPlaces](InertPlaces.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [MemberShape/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

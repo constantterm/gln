@@ -16,17 +16,47 @@ One exit from this directory is [Structure](Structure.lean), imported by [AllFie
 
 [ArchimedeanWeilGroups/Structure](Structure.lean) → [WeilDeligne/DefinitionsAgree](../../../Results/AllFields/WeilDeligne/DefinitionsAgree.lean) → [WeilDeligne/Main](../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Structure.lean](Structure.lean#L110) at line 110
+## Statement of `two_ne`
 
-~~~lean
-theorem norm_j : ‖quatJUnit.val‖ = 1 := by
-~~~
+In this directory, [ArchimedeanWeilGroups.SymmetricPowerBasis](SymmetricPowerBasis.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassDeterminesRepresentation.lean](ClassDeterminesRepresentation.lean#L660) at line 660
+- $\lbrace a : \mathsf{Fin} \thinspace 2 \rbrace$
 
-~~~lean
-theorem wAll : ArchimedeanWeilGroupFacts :=
-~~~
+The conclusion is
+
+$$
+\neg a = 1 \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_ne
+    {a : Fin 2} :
+    ¬ a = 1 ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Structure"]
+    m1["SymmetricPowerBasis"]
+    m2["ClassDetermines<br/>Representation"]
+    m3["StandardModules"]
+    m4["DefinitionsAgree"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ArchimedeanWeilGroups.Structure](Structure.lean) · [ArchimedeanWeilGroups.SymmetricPowerBasis](SymmetricPowerBasis.lean) · [ArchimedeanWeilGroups.ClassDeterminesRepresentation](ClassDeterminesRepresentation.lean) · [RestrictedTensorProducts.StandardModules](../../../Results/AllFields/RestrictedTensorProducts/StandardModules.lean) · [WeilDeligne.DefinitionsAgree](../../../Results/AllFields/WeilDeligne/DefinitionsAgree.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 9 | [ArchimedeanWeilGroups/ClassDeterminesRepresentation](ClassDeterminesRepresentation.lean) → [StrongArtin/InfinitePlaces](../../../ArtinConjecture/GaloisFields/Assembly/StrongArtin/InfinitePlaces.lean) |
 | TensorProducts | 6 | [ArchimedeanWeilGroups/Traces](Traces.lean) → [ExactParameter/IrreducibleQuotient](../../TensorProducts/ExactParameter/IrreducibleQuotient.lean) |
 | AdmissibleClasses | 5 | [ArchimedeanWeilGroups/ClassDeterminesRepresentation](ClassDeterminesRepresentation.lean) → [TensorProducts/TemperedInduction](../../AdmissibleClasses/TensorProducts/TemperedInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

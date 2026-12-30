@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [Cohomology/Field
 
 [Pigeonhole/Defs](Defs.lean) → [Field/Defs](../../Cohomology/Field/Defs.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L111) at line 111
+## Statement of `mem_axes`
 
-~~~lean
-theorem IsHard.map [h : IsHard L] : IsHard L' := ⟨h.out.imp fun _ => .map φ⟩
-~~~
+In this directory, [Pigeonhole.Defs](Defs.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Width.lean](Width.lean#L93) at line 93
+- $\lbrace A : \mathsf{Set} \thinspace \iota \rbrace$
 
-~~~lean
-theorem width_eq_zero_of_splits (h : y.In (Splits p)) (f : β → ℝ) : (wid y fun i => f (p i)) = 0 := by
-~~~
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in ( \mathsf{axes} \thinspace A : L . \mathsf{Sub} \thinspace \iota ) \leftrightarrow \forall i \notin A , x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_axes
+    {A : Set ι}
+    {x} :
+    x ∈ (axes A : L.Sub ι) ↔ ∀ i ∉ A, x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Pigeonhole.Defs"]
+    m2["Basic"]
+    m3["Field.Defs"]
+    m4["Laminations.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flag.Main](../../Foundations/Flag/Main.lean) · [Pigeonhole.Defs](Defs.lean) · [Pigeonhole.Basic](Basic.lean) · [Field.Defs](../../Cohomology/Field/Defs.lean) · [Laminations.Defs](../Laminations/Defs.lean)
 
 ## Files here
 
@@ -85,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 3 | [Pigeonhole/Defs](Defs.lean) → [Field/Defs](../../Cohomology/Field/Defs.lean) |
 | Laminations | 3 | [Pigeonhole/Defs](Defs.lean) → [Laminations/Defs](../Laminations/Defs.lean) |
 | Averaging | 2 | [Pigeonhole/MatchingError](MatchingError.lean) → [LinkedCubes/MeanFunctors](../Averaging/LinkedCubes/MeanFunctors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GenusZeroAndOpen
 
 [FinitePGroupNormalForm/Main](Main.lean) → [RelatorNormalForm/Main](../RelatorNormalForm/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L208) at line 208
+## Statement of `exists_lowerPCentralSeries_eq_bot`
 
-~~~lean
-theorem finitePGroupRelatorNormalForm_holds : FinitePGroupRelatorNormalForm p := by
-~~~
+In this directory, [FinitePGroupNormalForm.CentralSeriesTerminates](CentralSeriesTerminates.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralSeriesTerminates.lean](CentralSeriesTerminates.lean#L130) at line 130
+- $( P : \mathsf{Type} )$
 
-~~~lean
-theorem exists_lowerPCentralSeries_eq_bot (P : Type) [Group P] [Finite P] (hP : IsPGroup p P) : ∃ k, lam p P k = ⊥ :=
-~~~
+- $[ \mathsf{Group} \thinspace P ]$
+
+- $[ \mathsf{Finite} \thinspace P ]$
+
+- $( \mathsf{hP} : \mathsf{IsPGroup} \thinspace p \thinspace P )$
+
+The conclusion is
+
+$$
+\exists k , \mathsf{lam} \thinspace p \thinspace P \thinspace k = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lowerPCentralSeries_eq_bot
+    (P : Type)
+    [Group P]
+    [Finite P]
+    (hP : IsPGroup p P) :
+    ∃ k, lam p P k = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["CentralSeriesTerminates"]
+    m2["Main"]
+    m3["InverseLimit"]
+    m4["DetPart01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [FinitePGroupNormalForm.CentralSeriesTerminates](CentralSeriesTerminates.lean) · [FinitePGroupNormalForm.Main](Main.lean) · [RelatorNormalForm.InverseLimit](../RelatorNormalForm/InverseLimit.lean) · [RelatorNormalForm.DetPart01](../RelatorNormalForm/DetPart01.lean)
 
 ## Files here
 
@@ -53,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelatorNormalForm | 3 | [FinitePGroupNormalForm/Main](Main.lean) → [RelatorNormalForm/Main](../RelatorNormalForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [UnitIdeles](UnitIdeles.lean), imported by [Clas
 
 [RayClassFiniteness/UnitIdeles](UnitIdeles.lean) → [IdeleRayGroup/Subgroup](../../ClassFieldTheory/IdeleRayGroup/Subgroup.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitIdeles.lean](UnitIdeles.lean#L31) at line 31
+## Statement of `invariant_of_mem_closure_idele`
 
-~~~lean
-theorem of_okZ {l : ℕ} [Fact l.Prime] {d : AD l ka K} {Z : Finset (B.HPlace ka K)}
-~~~
+In this directory, [RayClassFiniteness.Invariance](Invariance.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPlaceQuotient.lean](RationalPlaceQuotient.lean#L92) at line 92
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finite_ide_quot_raySubgroup_sup_zpowers_piE (hka : Finite ka) (pi : B.HPlace ka K → Kˣ) (hpi : ∀ V, B.IsUnif V (pi V : K))
-~~~
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{Ide} \thinspace \mathsf{ka} \thinspace K ) \rbrace$
+
+- $\lbrace F : \mathsf{Ide} \thinspace \mathsf{ka} \thinspace K \to R \rbrace$
+
+- $( \mathsf{hS} : \forall h \in S , \forall x , F \thinspace ( x \cdot h ) = F \thinspace x )$
+
+The conclusion is
+
+$$
+\forall h \in \mathsf{Subgroup} . \mathsf{closure} \thinspace S , \forall x , F \thinspace ( x \cdot h ) = F \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariant_of_mem_closure_idele
+    {R : Type}
+    {S : Set (Ide ka K)}
+    {F : Ide ka K → R}
+    (hS : ∀ h ∈ S, ∀ x, F (x * h) = F x) :
+    ∀ h ∈ Subgroup.closure S, ∀ x, F (x * h) = F x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitIdeles"]
+    m1["Invariance"]
+    m2["PlacesOfGivenDegree"]
+    m3["Finiteness"]
+    m4["GradedGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RayClassFiniteness.UnitIdeles](UnitIdeles.lean) · [RayClassFiniteness.Invariance](Invariance.lean) · [DivisorFiniteness.PlacesOfGivenDegree](../../Curves/DivisorFiniteness/PlacesOfGivenDegree.lean) · [FunctionFieldStatements.Finiteness](../../Curves/FunctionFieldStatements/Finiteness.lean) · [RayClassFiniteness.GradedGroups](GradedGroups.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [RayClassFiniteness/RationalPlaceQuotient](RationalPlaceQuotient.lean) → [IdeleRayGroup/Subgroup](../../ClassFieldTheory/IdeleRayGroup/Subgroup.lean) |
 | AutomorphicForms | 1 | [RayClassFiniteness/IdeleQuotient](IdeleQuotient.lean) → [WhittakerZetaSums/LocalSums](../../AutomorphicForms/WhittakerZetaSums/LocalSums.lean) |
 | Curves | 1 | [RayClassFiniteness/IdeleQuotient](IdeleQuotient.lean) → [FunctionFieldStatements/Finiteness](../../Curves/FunctionFieldStatements/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

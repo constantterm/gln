@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [GenericFibreSmoothness/Main](Main.lean) → [ComponentExistence/FormallySmooth](../../DeformationComponents/ComponentExistence/FormallySmooth.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `integersToField_apply₂`
 
-~~~lean
-theorem kSmooth_of_hasArtinianLifting (_hE : FiniteDimensional ℚ_[p] E) (kr : KisinCrystallineLiftingRing 𝒦 n m E) (hl : HasArtinianLifting kr) : KSmooth kr := by
-~~~
+In this directory, [GenericFibreSmoothness.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormallySmoothPoint.lean](FormallySmoothPoint.lean#L41) at line 41
+$$
+( a : \mathsf{IntegerSubring}_{2} \thinspace E )
+$$
 
-~~~lean
-theorem ps_of_point [FiniteDimensional E L] [IsLocalRing S] [IsNoetherianRing S]
-~~~
+Here $\mathbf{N1}$ denotes `integersToField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E \thinspace a = \mathsf{ofIntegers} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integersToField_apply₂
+    (a : IntegerSubring₂ E) :
+    integersToField E a = ofIntegers a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormallySmoothPoint"]
+    m1["Main"]
+    m2["ComponentExistence"]
+    m3["FormallySmooth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenericFibreSmoothness.FormallySmoothPoint](FormallySmoothPoint.lean) · [GenericFibreSmoothness.Main](Main.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [ComponentExistence.FormallySmooth](../../DeformationComponents/ComponentExistence/FormallySmooth.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [GenericFibreSmoothness/Main](Main.lean) → [ComponentExistence/FormallySmooth](../../DeformationComponents/ComponentExistence/FormallySmooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

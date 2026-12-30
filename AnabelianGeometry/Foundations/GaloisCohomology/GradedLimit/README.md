@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisCohomology
 
 [GradedLimit/Main](Main.lean) → [CrossedHomomorphisms/GradedPieceStatements](../CrossedHomomorphisms/GradedPieceStatements.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `augmentationCuspViaIso_done`
 
-~~~lean
-theorem augmentationCusp_done {l : ℕ} (D : SdDatum l) (hl : l.Prime) (hRes : sdRes D)
-~~~
+In this directory, [GradedLimit.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [FactoringStatement.lean](FactoringStatement.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `DatumInducedAugmentationValues`, $\mathbf{N2}$ denotes `DatumInducedCuspRealization`, $\mathbf{N3}$ denotes `AugmentationCuspViaIso`.
 
-~~~lean
-def InducedFactoringOfGrading : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2} \land \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem augmentationCuspViaIso_done :
+    DatumInducedAugmentationValues ∧ DatumInducedCuspRealization ∧ AugmentationCuspViaIso
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Isomorphism"]
+    m1["GradedLimit.Main"]
+    m2["KummerReduction"]
+    m3["InducedModules.Main"]
+    m4["GradedPieceStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GradedLimit.Isomorphism](Isomorphism.lean) · [GradedLimit.Main](Main.lean) · [GradedLimit.KummerReduction](KummerReduction.lean) · [InducedModules.Main](../InducedModules/Main.lean) · [CrossedHomomorphisms.GradedPieceStatements](../CrossedHomomorphisms/GradedPieceStatements.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossedHomomorphisms | 3 | [GradedLimit/Main](Main.lean) → [CrossedHomomorphisms/GradedPieceStatements](../CrossedHomomorphisms/GradedPieceStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

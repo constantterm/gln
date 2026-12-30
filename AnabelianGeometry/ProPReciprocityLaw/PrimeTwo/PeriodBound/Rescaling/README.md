@@ -16,17 +16,49 @@ One exit from this directory is [OverconvergentModelExists](OverconvergentModelE
 
 [Rescaling/OverconvergentModelExists](OverconvergentModelExists.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OverconvergentModelExists.lean](OverconvergentModelExists.lean#L13) at line 13
+## Statement of `mem_algebraicOver_empty`
 
-~~~lean
-theorem modelExists_of (ι : ℂ ≃+* ℂ_[2]) (bounded : DerivativesAreBounded) (chart : SeparatingChartExists ι)
-~~~
+In this directory, [Rescaling.AlgebraicOrigin](AlgebraicOrigin.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Overconvergence.lean](Overconvergence.lean#L95) at line 95
+- $\lbrace x : \mathbb{C} \rbrace$
 
-~~~lean
-theorem good_rescale (hY : IsCentred ι Φ Y l N y₀) (odd : Odd l) (le : R ≤ rescaledBase Φ Y)
-~~~
+Here $\mathbf{N1}$ denotes `MumfordTateTateForms`.
+
+The conclusion is
+
+$$
+x \in \mathsf{algebraicOver} \thinspace \varnothing \leftrightarrow x \in \mathbf{N1} . \mathsf{Qb}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_algebraicOver_empty
+    {x : ℂ} :
+    x ∈ algebraicOver ∅ ↔ x ∈ MumfordTateTateForms.Qb
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartStatements"]
+    m1["AlgebraicOrigin"]
+    m2["Disc"]
+    m3["GaussSmallDisc<br/>Polynomials"]
+    m4["Overconvergent<br/>ModelExists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodBound.ChartStatements](../ChartStatements.lean) · [Rescaling.AlgebraicOrigin](AlgebraicOrigin.lean) · [Varieties.Disc](../../../Family/Varieties/Disc.lean) · [Rescaling.GaussSmallDiscPolynomials](../../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Rescaling/GaussSmallDiscPolynomials.lean) · [Rescaling.OverconvergentModelExists](OverconvergentModelExists.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscFromDyadicFamilies.lean | 1 | [Rescaling/OverconvergentModelExists](OverconvergentModelExists.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

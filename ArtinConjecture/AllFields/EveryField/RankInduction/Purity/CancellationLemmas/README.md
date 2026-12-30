@@ -16,17 +16,47 @@ One exit from this directory is [ProductRules](ProductRules.lean), imported by [
 
 [CancellationLemmas/ProductRules](ProductRules.lean) → [ModulusChange/AdmissibleModulus](../ModulusChange/AdmissibleModulus.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ProductRules.lean](ProductRules.lean#L128) at line 128
+## Statement of `mem_upTo`
 
-~~~lean
-theorem times_unique {s : C.𝕋₃ (OO W) D.K →+* k} (dp : S.IsDeep) (h : ZetaOperatorFamily.Times u s a a' c) (h' : ZetaOperatorFamily.Times u s a a' c') : c = c' := by
-~~~
+In this directory, [CancellationLemmas.Noetherian](Noetherian.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleMeasures.lean](ModuleMeasures.lean#L214) at line 214
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem cancel {t : B} (h : ∀ 𝔭 : Ideal B, 𝔭.IsPrime → t ∉ 𝔭 → NoDiv N 𝔭 f) :
-~~~
+The conclusion is
+
+$$
+r \in \mathsf{upTo} \thinspace J \thinspace s \leftrightarrow \exists x , r - ( \mathsf{SerAux} . \mathsf{inc} \thinspace O \thinspace s ) . \mathsf{comp} \thinspace ( \mathsf{SerAux} . \mathsf{res} \thinspace O \thinspace s ) \thinspace x \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_upTo
+    {r} :
+    r ∈ upTo J s ↔ ∃ x, r - (SerAux.inc O s).comp (SerAux.res O s) x ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisDerivations"]
+    m1["Noetherian"]
+    m2["GeometryDefs"]
+    m3["Representability"]
+    m4["MeasureSubstitution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.GaloisDerivations](../../GaloisDerivations.lean) · [CancellationLemmas.Noetherian](Noetherian.lean) · [Purity.GeometryDefs](../GeometryDefs.lean) · [RankInduction.Representability](../../Representability.lean) · [CancellationLemmas.MeasureSubstitution](MeasureSubstitution.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [CancellationLemmas/ModuleMeasures](ModuleMeasures.lean) → [CriticalZero/UnipotentTwists](../../../Automorphy/TrivialZeros/CriticalZero/UnipotentTwists.lean) |
 | Cancellation.lean | 1 | [CancellationLemmas/MeasureSubstitution](MeasureSubstitution.lean) → [Purity/Cancellation](../Cancellation.lean) |
 | KatzMeasure | 1 | [CancellationLemmas/ModuleMeasures](ModuleMeasures.lean) → [KatzMeasure/Sheet](../KatzMeasure/Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

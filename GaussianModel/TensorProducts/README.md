@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Tempered/Exponen
 
 [TensorProducts/Main](Main.lean) → [ExponentBound/RiemannHypothesisFactors](../FormsAsCovers/MainTheorem/Tempered/ExponentBound/RiemannHypothesisFactors.lean) → … 8 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `exists_coset`
 
-~~~lean
-theorem symmetricPowers : Statement.SymmetricPowers := geometry.weak.symmetricPowers
-~~~
+In this subtree, [ThetaSums.Cosets](Cycles/ThetaSums/Cosets.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreProduct/Main.lean](FibreProduct/Main.lean#L81) at line 81
+- $( x : \mathsf{Coset} \thinspace n )$
 
-~~~lean
-theorem exists_setting [Nonempty I] (n : I → ℕ) (two : ∀ i, 2 ≤ n i) : ∃ P : Type, Nonempty (Setting I n P) := by
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace A , \mathsf{Pos} \thinspace a \land \mathsf{coset} \thinspace a \thinspace A = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coset
+    (x : Coset n) :
+    ∃ a A, Pos a ∧ coset a A = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealWhittaker"]
+    m1["Cosets"]
+    m2["Terms"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSums.RealWhittaker](Cycles/ThetaSums/RealWhittaker.lean) · [ThetaSums.Cosets](Cycles/ThetaSums/Cosets.lean) · [ThetaSums.Terms](Cycles/ThetaSums/Terms.lean) · [ThetaSums.Main](Cycles/ThetaSums/Main.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 6 | [CuspForms/SmoothVector](CuspForms/SmoothVector.lean) → [UnramifiedPlaces/FromAlmostAllPrimes](../../AutomorphicForms/UnramifiedPlaces/FromAlmostAllPrimes.lean) |
 | FormsAsCovers | 4 | [TensorProducts/Main](Main.lean) → [ExponentBound/RiemannHypothesisFactors](../FormsAsCovers/MainTheorem/Tempered/ExponentBound/RiemannHypothesisFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

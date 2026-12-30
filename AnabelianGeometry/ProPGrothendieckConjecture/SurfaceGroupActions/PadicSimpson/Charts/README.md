@@ -16,17 +16,60 @@ One exit from this directory is [Derivation](Derivation.lean), imported by [Part
 
 [Charts/Derivation](Derivation.lean) → [Lemmas/Part26](../../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Derivation.lean](Derivation.lean#L49) at line 49
+## Statement of `exists_derivation_parameter_eq_one`
 
-~~~lean
-theorem circle_charts_with_derivation_of_base : W0 → CircleChartsWithDerivation := by
-~~~
+In this directory, [Charts.Derivation](Derivation.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCocycle.lean](OpenCocycle.lean#L59) at line 59
+- $( \mathsf{ev} : \mathbf{N1} )$
 
-~~~lean
-theorem isOpenUnramifiedOnChart_and_matrixCocycle (c : AnnulusChart X) (M : CompletedChartRing c) (y : c.Y0 ⊆ X.PP t Bᶜ) (k : ∃ a b : Qb p, t = X.c a + X.c b * c.τ 0 ∨ t = X.c a + X.c b / c.τ 0) :
-~~~
+- $( \mathsf{hp} : p \ne 2 )$
+
+- $\lbrace t : X . \Omega \rbrace$
+
+- $( \mathsf{ht} : \mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `PlaceValuesAndConjugacy`.
+
+The conclusion is
+
+$$
+\exists D : \mathsf{Derivation} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace X . \Omega \thinspace X . \Omega , D \thinspace t = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derivation_parameter_eq_one
+    (ev : PlaceValuesAndConjugacy)
+    (hp : p ≠ 2)
+    {t : X.Ω}
+    (ht : Transcendental (Qb p) t) :
+    ∃ D : Derivation (Qb p) X.Ω X.Ω, D t = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCocycle"]
+    m1["Derivation"]
+    m2["RootsExistence"]
+    m3["ValueHomomorphism"]
+    m4["Part26"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Charts.OpenCocycle](OpenCocycle.lean) · [Charts.Derivation](Derivation.lean) · [Towers.RootsExistence](../../SenTheory/Towers/RootsExistence.lean) · [Basic.ValueHomomorphism](../../SenTheory/Basic/ValueHomomorphism.lean) · [Lemmas.Part26](../../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) · [HyperplaneProjection.Main](../../../HyperbolicCurves/HyperplaneProjection/Main.lean)
 
 ## Files here
 
@@ -72,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedRing | 5 | [Charts/OpenCocycle](OpenCocycle.lean) → [FixedRing/IdealGenerator](../FixedRing/IdealGenerator.lean) |
 | HyperbolicCurves | 5 | [Charts/Derivation](Derivation.lean) → [HyperplaneProjection/Main](../../../HyperbolicCurves/HyperplaneProjection/Main.lean) |
 | RegularPart | 5 | [Charts/Derivation](Derivation.lean) → [RegularPart/OneComponent](../RegularPart/OneComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

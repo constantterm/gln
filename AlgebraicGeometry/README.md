@@ -18,17 +18,61 @@ One exit from this directory is [Resolution/Charts/BlowupSmoothness](Resolution/
 
 [Charts/BlowupSmoothness](Resolution/Charts/BlowupSmoothness.lean) → [ProperCorrespondences/HironakaChowLemma](../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [Resolution/Charts/BlowupSmoothness.lean](Resolution/Charts/BlowupSmoothness.lean#L93) at line 93
+### What makes the modification universal?
 
-~~~lean
-theorem smooth_comp_of_isBlowup_nil [Smooth p]
-~~~
+In [IsBlowup](Resolution/Statement.lean#L17) the transform of the ideal $I$ along $\pi\colon X'\to X$ must be effective Cartier. For every test map $g\colon W\to X$ the second requirement is
 
-From [Resolution/Principalization/MarkedOrderReduction/PullbackCompare.lean](Resolution/Principalization/MarkedOrderReduction/PullbackCompare.lean#L1262) at line 1262
+$$
+g^* I\quad \text{effective Cartier}
+\quad\Longrightarrow\quad
+\exists !\thinspace h\colon W\to X',\qquad \pi\circ h=g.
+$$
 
-~~~lean
-theorem isPullbackSeq_concat_marked_two {k k' : Type u} [Field k] [Field k']
-~~~
+Existence gives a lift. Uniqueness makes lifts compatible with further test maps whenever the new pullback still meets the condition.
+
+## Statement of `exists_inv`
+
+In this subtree, [Quotients.FiniteFlatEquivalenceRelation](CurvesAndAbelianSchemes/Theorems/Schemes/Quotients/FiniteFlatEquivalenceRelation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r : R )$
+
+The conclusion is
+
+$$
+\exists r^{\prime} : R , s \thinspace r^{\prime} = t \thinspace r \land t \thinspace r^{\prime} = s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r : R) :
+    ∃ r' : R, s r' = t r ∧ t r' = s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteFlat<br/>EquivalenceRelation"]
+    m2["FiniteLocallyFree<br/>QuotientBaseChange"]
+    m3["AffineFiniteFlat<br/>EquivalenceRelation"]
+    m4["JacobianAbelianScheme<br/>ByFiniteFlatSubgroup"]
+    m5["JacobianSmoothQuotient<br/>ByNormalSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](CurvesAndAbelianSchemes/Proofs/OpenCommand.lean) · [Quotients.FiniteFlatEquivalenceRelation](CurvesAndAbelianSchemes/Theorems/Schemes/Quotients/FiniteFlatEquivalenceRelation.lean) · [Morphisms.FiniteLocallyFreeQuotientBaseChange](CurvesAndAbelianSchemes/Theorems/Schemes/Morphisms/FiniteLocallyFreeQuotientBaseChange.lean) · [Quotients.AffineFiniteFlatEquivalenceRelation](CurvesAndAbelianSchemes/Theorems/Schemes/Quotients/AffineFiniteFlatEquivalenceRelation.lean) · [GroupSchemeQuotients.JacobianAbelianSchemeByFiniteFlatSubgroup](CurvesAndAbelianSchemes/Theorems/Schemes/GroupSchemeQuotients/JacobianAbelianSchemeByFiniteFlatSubgroup.lean) · [GroupSchemeQuotients.JacobianSmoothQuotientByNormalSubgroup](CurvesAndAbelianSchemes/Theorems/Schemes/GroupSchemeQuotients/JacobianSmoothQuotientByNormalSubgroup.lean)
 
 ## Subdirectories
 
@@ -58,5 +102,3 @@ theorem isPullbackSeq_concat_marked_two {k k' : Type u} [Field k] [Field k']
 | Results | 126 | [BlowUps/BoundaryLocus](BlowUps/BoundaryLocus.lean) → [ProperCorrespondences/EliminationOfIndeterminacy](../Results/AllFields/ProperCorrespondences/EliminationOfIndeterminacy.lean) |
 | Reciprocity | 52 | [TateCurve/WeierstrassGaloisPointsEquivSignTwist](CurvesAndAbelianSchemes/Theorems/EllipticCurves/TateCurve/WeierstrassGaloisPointsEquivSignTwist.lean) → [Conclusions/EllipticCurves](../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
 | AnabelianGeometry | 51 | [FunctionFields/CurveOfAlgebraicallyClosed](CurvesAndAbelianSchemes/Theorems/Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) → [RiemannRoch/Main](../AnabelianGeometry/SectionConjecture/RiemannRoch/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

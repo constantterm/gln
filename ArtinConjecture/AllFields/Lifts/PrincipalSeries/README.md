@@ -16,17 +16,45 @@ One exit from this directory is [IwahoriGrading](IwahoriGrading.lean), imported 
 
 [PrincipalSeries/IwahoriGrading](IwahoriGrading.lean) → [KoszulRegularity/ChamberGrading](../../../AllFieldsProofs/EveryField/KoszulRegularity/ChamberGrading.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriGrading.lean](IwahoriGrading.lean#L120) at line 120
+## Statement of `up_ign_eq_of_mem`
 
-~~~lean
-theorem exists_symm (two : IsUnit (2 : Λ)) (span : ∀ b, b ∈ Submodule.span Λ (.range fun t => τ (q t))) (w : Equiv.Perm (Fin N) → B →ₐ[Λ] B) (hw : ∀ s t, w s (τ (q t)) = τ (q (t ∘ s.symm)))
-~~~
+In this subtree, [TensorProduct.CoefficientSplitting](TensorProduct/CoefficientSplitting.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct/CoefficientSplitting.lean](TensorProduct/CoefficientSplitting.lean#L98) at line 98
+- $( h : w \in S )$
 
-~~~lean
-theorem same_coef [Algebra ℤ_[p] Λ] {A k} (m : IsMod A χ k) (hw : w ∉ S) (hV : ∀ f, f ∈ coef S' U π' ↔ IndAt f χ ∧ f ∈ coef (insert w S) U (up S π)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace S \thinspace ( \mathsf{ign} \thinspace w : \mathsf{Submodule} \thinspace \Lambda \thinspace ( \mathsf{GA} \thinspace K \thinspace N \to W ) ) = \mathsf{ign} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_ign_eq_of_mem
+    (h : w ∈ S) :
+    up S (ign w : Submodule Λ (GA K N → W)) = ign w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactInduction"]
+    m1["CoefficientSplitting"]
+    m2["AdelicCell"]
+    m3["PrincipalSeriesQuotient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TensorProduct.CompactInduction](TensorProduct/CompactInduction.lean) · [TensorProduct.CoefficientSplitting](TensorProduct/CoefficientSplitting.lean) · [RegularSequence.AdelicCell](../../EveryField/PatchedComplexes/CuspForms/RegularSequence/AdelicCell.lean) · [RegularSequence.PrincipalSeriesQuotient](../../EveryField/PatchedComplexes/CuspForms/RegularSequence/PrincipalSeriesQuotient.lean)
 
 ## Subdirectories
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [PrincipalSeries/IwahoriGrading](IwahoriGrading.lean) → [KoszulRegularity/ChamberGrading](../../../AllFieldsProofs/EveryField/KoszulRegularity/ChamberGrading.lean) |
 | EveryField | 1 | [TensorProduct/CoefficientSplitting](TensorProduct/CoefficientSplitting.lean) → [RegularSequence/AdelicCell](../../EveryField/PatchedComplexes/CuspForms/RegularSequence/AdelicCell.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

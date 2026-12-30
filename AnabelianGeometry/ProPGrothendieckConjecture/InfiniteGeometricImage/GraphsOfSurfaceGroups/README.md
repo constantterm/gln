@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [FiniteOrbits
 
 [GraphsOfSurfaceGroups/Lemmas](Lemmas.lean) → [Steps/Part10](../FiniteOrbits/Steps/Part10.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L34) at line 34
+## Statement of `flK_eq_conj_mul`
 
-~~~lean
-theorem powersKeepFlags_holds : PowersKeepFlags := by
-~~~
+In this directory, [GraphsOfSurfaceGroups.ProductTopology](ProductTopology.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L96) at line 96
+- $( e )$
 
-~~~lean
-theorem multiplierLinesOrthogonal_holds : MultiplierLinesOrthogonal := by
-~~~
+The conclusion is
+
+$$
+\mathsf{flK} \thinspace \tau \thinspace e = \mathsf{conj} \thinspace e . \mathsf{left} \cdot \tau \thinspace e . \mathsf{right}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flK_eq_conj_mul
+    (e) :
+    flK τ e = conj e.left * τ e.right
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProductTopology"]
+    m2["DoubleEquations.Main"]
+    m3["ClassStabilizer"]
+    m4["GraphsOfSurface<br/>Groups.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GraphsOfSurfaceGroups.Defs](Defs.lean) · [GraphsOfSurfaceGroups.ProductTopology](ProductTopology.lean) · [DoubleEquations.Main](../../MarkedGroups/DoubleEquations/Main.lean) · [LevelQuotients.ClassStabilizer](../LevelQuotients/ClassStabilizer.lean) · [GraphsOfSurfaceGroups.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteOrbits | 12 | [GraphsOfSurfaceGroups/Lemmas](Lemmas.lean) → [Steps/Part10](../FiniteOrbits/Steps/Part10.lean) |
 | UnramifiedExtensions | 12 | [GraphsOfSurfaceGroups/Part01](Part01.lean) → [UnramifiedExtensions/Main](../UnramifiedExtensions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [EigenhomomorphismsKillCusps](Eigenhomomorphisms
 
 [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [WeightOneMultiplicity/Heis](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/Heis.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenhomomorphismsKillCusps.lean](EigenhomomorphismsKillCusps.lean#L51) at line 51
+## Statement of `mem_of_prod_mem_of_others_mem`
 
-~~~lean
-theorem eigenhomKillsCusps_holds : EigenhomKillsCusps p := by
-~~~
+In this directory, [CuspWeights.TwoRamifiedCusps](TwoRamifiedCusps.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusZeroWeights.lean](GenusZeroWeights.lean#L243) at line 243
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem g0_of (hCuspFormOfCuspidalRep : CuspProperties p) (hLOC : LocalProperty p) (hCW : EigenhomKillsCusps p) (hTWO : TwofoldProperty p)
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( S : \mathsf{Subgroup} \thinspace G )$
+
+The conclusion is
+
+$$
+\forall ( n : \mathbb{N} ) \thinspace ( x : \mathsf{Fin} \thinspace n \to G ) \thinspace ( i : \mathsf{Fin} \thinspace n ) , ( \forall j , j \ne i \to x \thinspace j \in S ) \to ( \mathsf{List} . \mathsf{ofFn} \thinspace x ) . \mathsf{prod} \in S \to x \thinspace i \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_prod_mem_of_others_mem
+    {G : Type}
+    [Group G]
+    (S : Subgroup G) :
+    ∀ (n : ℕ) (x : Fin n → G) (i : Fin n), (∀ j, j ≠ i → x j ∈ S) → (List.ofFn x).prod ∈ S → x i ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["TwoRamifiedCusps"]
+    m2["Eigenhomomorphisms<br/>KillCusps"]
+    m3["SubgroupTransport"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [CuspWeights.TwoRamifiedCusps](TwoRamifiedCusps.lean) · [CuspWeights.EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) · [CuspidalDouble.SubgroupTransport](../../DeterminantFactorization/CuspidalDouble/SubgroupTransport.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 2 | [CuspWeights/TwoRamifiedCusps](TwoRamifiedCusps.lean) → [CuspidalDouble/SubgroupTransport](../../DeterminantFactorization/CuspidalDouble/SubgroupTransport.lean) |
 | FirstOrderJets | 1 | [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [CuspidalHomomorphisms/VanishingOnCusps](../../FirstOrderJets/CuspidalHomomorphisms/VanishingOnCusps.lean) |
 | GenusBound | 1 | [CuspWeights/EigenhomomorphismsKillCusps](EigenhomomorphismsKillCusps.lean) → [WeightOneConstantTerms/CuspDerivativeWeight](../../GenusBound/WeightOneConstantTerms/CuspDerivativeWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

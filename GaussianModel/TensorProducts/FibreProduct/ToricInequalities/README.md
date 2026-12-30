@@ -16,17 +16,52 @@ One exit from this directory is [ClosedCondition](ClosedCondition.lean), importe
 
 [ToricInequalities/ClosedCondition](ClosedCondition.lean) → [FibreSquare/ClosedConditions](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/ClosedConditions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedCondition.lean](ClosedCondition.lean#L120) at line 120
+## Statement of `exists_tends`
 
-~~~lean
-theorem exists_divisor (one : d = 1) {b : P → Chain d} (h : IsChains c) (k : IsChains b) {q} (pos : 0 < (c x).zp q) (no : ¬Obeys (c x) (densityTime (b x))) :
-~~~
+In this directory, [ToricInequalities.ClosedCondition](ClosedCondition.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $\lbrace S : \mathsf{Set} \thinspace P \rbrace$
 
-~~~lean
-theorem exists_countable_toric_inequalities (two : 2 ≤ n) (one : d = 1) : ∃ (φ : ℕ → Exponent n × Exponent d) (T : Set ((Val (Exponent n × Exponent d) → ℝ) × ℝ)),
-~~~
+- $( h : \forall u , \mathsf{IsDivisor} \thinspace u \to 0 \lt u \thinspace x \to \exists p \in S , 0 \lt u \thinspace p )$
+
+The conclusion is
+
+$$
+\exists l \thinspace s , \mathsf{NeBot} \thinspace l \land S \in l \land \mathsf{Tends} \thinspace l \thinspace s \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tends
+    {S : Set P}
+    (h : ∀ u, IsDivisor u → 0 < u x → ∃ p ∈ S, 0 < u p) :
+    ∃ l s, NeBot l ∧ S ∈ l ∧ Tends l s x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatCoordinates.Main"]
+    m1["ClosedCondition"]
+    m2["AdelicFrames"]
+    m3["Rational"]
+    m4["ToricInequalities.Main"]
+    m5["ClosedConditions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatCoordinates.Main](../../../FormsAsCovers/SheafTests/FlatCoordinates/Main.lean) · [ToricInequalities.ClosedCondition](ClosedCondition.lean) · [FlatCoordinates.AdelicFrames](../../../FormsAsCovers/SheafTests/FlatCoordinates/AdelicFrames.lean) · [FibreProduct.Rational](../Rational.lean) · [ToricInequalities.Main](Main.lean) · [FibreSquare.ClosedConditions](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/ClosedConditions.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [ToricInequalities/ClosedCondition](ClosedCondition.lean) → [FibreSquare/ClosedConditions](../../../FormsAsCovers/MainTheorem/Model/FibreSquare/ClosedConditions.lean) |
 | Transfer | 1 | [ToricInequalities/Main](Main.lean) → [Transfer/Main](../Transfer/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

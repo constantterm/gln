@@ -16,17 +16,54 @@ One exit from this directory is [Dimension](Dimension.lean), imported by [Automo
 
 [CrystallineLiftingRings/Dimension](Dimension.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dimension.lean](Dimension.lean#L1510) at line 1510
+## Statement of `mem_localSubgroup_iff₃`
 
-~~~lean
-theorem dimEq : T.DimEq := fun n l _ k P E ρb R ρ h I S q 𝔮 m => by
-~~~
+In this directory, [CrystallineLiftingRings.Dimension](Dimension.lean#L1084) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L19) at line 19
+- $( \mathsf{hj} : \mathsf{Ind} \thinspace j \thinspace P )$
 
-~~~lean
-structure UniversalLiftingRingData {n : ℕ} (k : Fld) (P : Ideal Zb) (E : Cf l) (ρb : Rep n (kl l)) (R : CompleteNoetherianLocalAlgebra E)
-~~~
+- $\lbrace g : \Gamma \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `localGaloisComap`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace j \thinspace k \thinspace P \leftrightarrow \forall a : k , g \thinspace ( j \thinspace a ) = j \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_localSubgroup_iff₃
+    (hj : Ind j P)
+    {g : Γ p} :
+    g ∈ localGaloisComap j k P ↔ ∀ a : k, g (j a) = j a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Dimension"]
+    m2["TateTheorem"]
+    m3["Main"]
+    m4["SingleMember"]
+    m5["FromGaloisCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrystallineLiftingRings.Statement](Statement.lean) · [CrystallineLiftingRings.Dimension](Dimension.lean) · [CrystallineLiftingRings.TateTheorem](TateTheorem.lean) · [BreuilKisinModules.Main](../BreuilKisinModules/Main.lean) · [PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) · [Patching.FromGaloisCohomology](../../GaloisRepresentations/Patching/FromGaloisCohomology.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 4 | [CrystallineLiftingRings/Dimension](Dimension.lean) → [KisinCrystallineRing/Main](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/KisinCrystallineRing/Main.lean) |
 | AutomorphicForms | 1 | [CrystallineLiftingRings/Dimension](Dimension.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) |
 | CrystallineComparison | 1 | [CrystallineLiftingRings/Dimension](Dimension.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

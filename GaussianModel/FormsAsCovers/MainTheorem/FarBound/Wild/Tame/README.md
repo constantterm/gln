@@ -16,17 +16,45 @@ One exit from this directory is [NearlyRegularComplexes](NearlyRegularComplexes.
 
 [Tame/NearlyRegularComplexes](NearlyRegularComplexes.lean) → [FineSheaves/ComplexThickness](../Square/FineSheaves/ComplexThickness.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [NearlyRegularComplexes.lean](NearlyRegularComplexes.lean#L87) at line 87
+## Statement of `rk_one`
 
-~~~lean
-theorem exists_back (r n : ℕ) : ∃ C ≥ 0, ∀ {G : Type} [AddCommGroup G] {h c : G} {f : G → ℝ} {x}, op h ((.X - .C 1) ^ (r + 1)) f = 0 →
-~~~
+In this directory, [Tame.ApproximateCommutation](ApproximateCommutation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FineSheafLengths.lean](FineSheafLengths.lean#L30) at line 30
+- $( a )$
 
-~~~lean
-theorem exists_core [NeZero d] (K : ℕ) : ∃ κ ≥ K + d + 4, ∀ o : ℕ, ∃ (I : Type) (_ : Fintype I) (w : I → ℝ), ∀ᶠ c : ℝ in atTop, ∀ n : ℕ, ∃ C ≥ 1,
-~~~
+The conclusion is
+
+$$
+\mathsf{Mx} . \mathsf{rk} \thinspace ( R . \mathsf{act} \thinspace a \thinspace a \thinspace 1 ) = \mathsf{len} \thinspace ( S . \mathsf{obj} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_one
+    (a) :
+    Mx.rk (R.act a a 1) = len (S.obj a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeModuleMaps"]
+    m1["ApproximateCommutation"]
+    m2["RegularSubmodule"]
+    m3["Charts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tame.FreeModuleMaps](FreeModuleMaps.lean) · [Tame.ApproximateCommutation](ApproximateCommutation.lean) · [ConstantExtension.RegularSubmodule](../../../NearSheaf/Lift/ConstantExtension/RegularSubmodule.lean) · [Tame.Charts](Charts.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LongSheaves | 1 | [Tame/FineSheafLengths](FineSheafLengths.lean) → [EnlargedPolarisation/RoundingSpan](../../LongSheaves/EnlargedPolarisation/RoundingSpan.lean) |
 | Square | 1 | [Tame/NearlyRegularComplexes](NearlyRegularComplexes.lean) → [FineSheaves/ComplexThickness](../Square/FineSheaves/ComplexThickness.lean) |
 | TorsionSheavesShort | 1 | [Tame/NearlyRegularComplexes](NearlyRegularComplexes.lean) → [ProductWithLine/FreeCoverRounding](../../TorsionSheavesShort/ProductWithLine/FreeCoverRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

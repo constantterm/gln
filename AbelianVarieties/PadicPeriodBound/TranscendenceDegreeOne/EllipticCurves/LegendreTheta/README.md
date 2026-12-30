@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/PeriodB
 
 [LegendreTheta/Main](Main.lean) → [PeriodBound/Main](../../Assembly/PeriodBound/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L110) at line 110
+## Statement of `mobius_im_div_one_add_mul_pos`
 
-~~~lean
-theorem legendreSharpConditions_of_sigmaFibre (h : SigmaFibreStatement) : LegendreSharpConditions := fun l hl o => ⟨_, _, th_leg (h _ l hl o (thetaFamily_raw_moving hl.ne_zero))⟩
-~~~
+In this directory, [LegendreTheta.Main](Main.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SigmaFunctions.lean](SigmaFunctions.lean#L8) at line 8
+- $( h : 0 \lt \tau . \mathsf{im} )$
 
-~~~lean
-structure IsSig (t : ℂ) (s : Fin 4 → ℂ → ℂ) (P η : Fin 2 → ℂ) : Prop where
-~~~
+- $( r : \mathbb{R} )$
+
+The conclusion is
+
+$$
+1 + r \cdot \tau \ne 0 \land 0 \lt ( \tau / ( 1 + r \cdot \tau ) ) . \mathsf{im}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mobius_im_div_one_add_mul_pos
+    (h : 0 < τ.im)
+    (r : ℝ) :
+    1 + r * τ ≠ 0 ∧ 0 < (τ / (1 + r * τ)).im
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyAnalytic"]
+    m1["LegendreTheta.Main"]
+    m2["PeriodBound.Main"]
+    m3["Isogenies<br/>TransportFrobenius"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LegendreTheta.FamilyAnalytic](FamilyAnalytic.lean) · [LegendreTheta.Main](Main.lean) · [PeriodBound.Main](../../Assembly/PeriodBound/Main.lean) · [LegendreFamily.IsogeniesTransportFrobenius](../../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LegendreFamily | 2 | [LegendreTheta/SigmaFunctions](SigmaFunctions.lean) → [LegendreFamily/QuasiPeriodicZeros](../LegendreFamily/QuasiPeriodicZeros.lean) |
 | Assembly | 1 | [LegendreTheta/Main](Main.lean) → [PeriodBound/Main](../../Assembly/PeriodBound/Main.lean) |
 | Statements | 1 | [LegendreTheta/Main](Main.lean) → [LegendreFamily/IsogeniesTransportFrobenius](../../Statements/LegendreFamily/IsogeniesTransportFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

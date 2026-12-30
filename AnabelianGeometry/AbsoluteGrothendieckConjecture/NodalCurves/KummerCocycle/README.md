@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [KummerCocycle/Main](Main.lean) → [NodalCurves/GluingAndThickness](../GluingAndThickness.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `curveTower_constant_eq_algebraMap`
 
-~~~lean
-theorem kap_of (hIn : In p) : KummerCocycleProperties p := by
-~~~
+In this directory, [KummerCocycle.CurveTowerBasic](CurveTowerBasic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantUniformiser.lean](InvariantUniformiser.lean#L46) at line 46
+- $( c : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem exists_invariant_parameter [IsTopologicalGroup E] [CompactSpace E] (hI : C.IsCurveGaloisGroup ε ι pr y h g) (hr : ι.range = pr.ker)
-~~~
+The conclusion is
+
+$$
+C . \mathsf{cs} \thinspace c = \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( \mathsf{Fx} \thinspace C . \pi ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveTower_constant_eq_algebraMap
+    (c : Qb p) :
+    C.cs c = algebraMap (Qb p) (Fx C.π) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CurveTowerBasic"]
+    m2["NodalDataFieldStatements"]
+    m3["ConstantActionContinuity"]
+    m4["CuspPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaceStabilisers.Main](../../ProPIsomorphisms/PlaceStabilisers/Main.lean) · [KummerCocycle.CurveTowerBasic](CurveTowerBasic.lean) · [NodalCurves.NodalDataFieldStatements](../NodalDataFieldStatements.lean) · [KummerCocycle.ConstantActionContinuity](ConstantActionContinuity.lean) · [KummerCocycle.CuspPlace](CuspPlace.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataProfiniteIntegers | 5 | [KummerCocycle/InvariantUniformiser](InvariantUniformiser.lean) → [KummerCocycles/FixedUniformiser](../../NodalDataProfiniteIntegers/KummerCocycles/FixedUniformiser.lean) |
 | GluingAndThickness.lean | 1 | [KummerCocycle/Main](Main.lean) → [NodalCurves/GluingAndThickness](../GluingAndThickness.lean) |
 | IsomorphismLifting | 1 | [KummerCocycle/CanonicalGeneratorImage](CanonicalGeneratorImage.lean) → [IsomorphismLifting/AlgebraicClosureIsomorphisms](../IsomorphismLifting/AlgebraicClosureIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FinitelyGenerated](FinitelyGenerated.lean), imp
 
 [CoefficientLattice/FinitelyGenerated](FinitelyGenerated.lean) → [LocalModels/Relations](../LocalModels/Relations.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitelyGenerated.lean](FinitelyGenerated.lean#L78) at line 78
+## Statement of `up_iff`
 
-~~~lean
-theorem descendedLatticeFreeSpanningAllBases_holds : DescendedLatticeFreeSpanningAllBases := fun B => descendedLatticeFreeSpanning_holds (B := B)
-~~~
+In this directory, [CoefficientLattice.FactorPlaces](FactorPlaces.lean#L150) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralStability.lean](IntegralStability.lean#L142) at line 142
+- $( i : \mathsf{Fac} \thinspace D )$
 
-~~~lean
-theorem descendedLatticeIntegralStableAllBases_holds : DescendedLatticeIntegralStableAllBases := fun _ => descendedLatticeIntegralStable_holds
-~~~
+The conclusion is
+
+$$
+i . \mathsf{Up} \leftrightarrow \mathsf{Str} \thinspace D \thinspace i . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma up_iff
+    (i : Fac D) :
+    i.Up ↔ Str D i.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeylModuleLattices"]
+    m1["FactorPlaces"]
+    m2["NormalizedDiagonal<br/>PreservesLattice"]
+    m3["FiniteOrderExponents"]
+    m4["CoefficientWeight"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CochainOperators.WeylModuleLattices](../../Statements/CochainOperators/WeylModuleLattices.lean) · [CoefficientLattice.FactorPlaces](FactorPlaces.lean) · [CoefficientLattice.NormalizedDiagonalPreservesLattice](NormalizedDiagonalPreservesLattice.lean) · [OccurringSystems.FiniteOrderExponents](../OccurringSystems/FiniteOrderExponents.lean) · [Weights.CoefficientWeight](../../AutomorphicForms/Weights/CoefficientWeight.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisAction | 4 | [CoefficientLattice/NormalizedDiagonalPreservesLattice](NormalizedDiagonalPreservesLattice.lean) → [GaloisAction/LocalOperators](../GaloisAction/LocalOperators.lean) |
 | HeckeAlgebras | 4 | [CoefficientLattice/FinitelyGenerated](FinitelyGenerated.lean) → [BlockIdempotents/ModuloOpenIdeal](../../HeckeAlgebras/BlockIdempotents/ModuloOpenIdeal.lean) |
 | CohomologyLattice | 3 | [CoefficientLattice/IntegralStability](IntegralStability.lean) → [CohomologyLattice/CoefficientLattice](../CohomologyLattice/CoefficientLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [InductiveStep/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `lo_uni`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → LocalZetaFunction.St_ball → LocalZetaFunction.St_ser → AdelicAnalysis.St_bas → ReductionTheory.St_mat → LocalZetaFunction.St_chr → LocalZetaFunction.LevelIffLocalL…
-~~~
+In this directory, [InductiveStep.LowerBlockEmbedding](LowerBlockEmbedding.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ramified.lean](Ramified.lean#L17) at line 17
+- $( h : i + ( l + 1 ) = n )$
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → AdelicAnalysis.St_cmp → LocalZetaFunction.St_ball → LocalZetaFunction.St_ser → AdelicAnalysis.St_bas → ReductionTheory.St_mat → LocalZetaFunc…
-~~~
+- $( x : \mathsf{Blk} \thinspace ( l + 1 ) \thinspace 1 \to R )$
+
+The conclusion is
+
+$$
+\mathsf{Uni} \thinspace ( \mathsf{lo} \thinspace h \thinspace ( \mathsf{uni} \thinspace x ) ) \land \mathsf{sup} \thinspace ( i + 1 ) \thinspace ( \mathsf{lo} \thinspace h \thinspace ( \mathsf{uni} \thinspace x ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_uni
+    (h : i + (l + 1) = n)
+    (x : Blk (l + 1) 1 → R) :
+    Uni (lo h (uni x)) ∧ sup (i + 1) (lo h (uni x)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentRemoval"]
+    m1["LowerBlockEmbedding"]
+    m2["Truncation"]
+    m3["Induced<br/>TransformationLaws"]
+    m4["TypeRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaMultiplicativity.ExponentRemoval](../../../GammaMultiplicativity/ExponentRemoval.lean) · [InductiveStep.LowerBlockEmbedding](LowerBlockEmbedding.lean) · [InductiveStep.Truncation](Truncation.lean) · [Twists.InducedTransformationLaws](../Twists/InducedTransformationLaws.lean) · [WhittakerSupport.TypeRestriction](../WhittakerSupport/TypeRestriction.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Stages | 2 | [InductiveStep/RestrictionType](RestrictionType.lean) → [Stages/CommutingElements](../Stages/CommutingElements.lean) |
 | LocalCutoff | 1 | [InductiveStep/SeriesRelation](SeriesRelation.lean) → [LocalCutoff/BlockDecomposition](../LocalCutoff/BlockDecomposition.lean) |
 | LocalLevelBound | 1 | [InductiveStep/Truncation](Truncation.lean) → [LocalLevelBound/AdditiveCharacterConductor](../../LocalLevelBound/AdditiveCharacterConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

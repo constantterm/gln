@@ -16,17 +16,50 @@ One exit from this directory is [Invariance](Invariance.lean), imported by [Cons
 
 [Packing/Invariance](Invariance.lean) → [GradedFibre/GradingLemma](../GradingLemma.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Invariance.lean](Invariance.lean#L63) at line 63
+## Statement of `pow`
 
-~~~lean
-theorem recorded (r : E.Recorded η) (G : ∀ ρ, Flag (D.Member ρ)) (o : ∀ ρ t, On S (G ρ t).1) (f) (free : ∀ ρ t, D.Free (G ρ t).1)
-~~~
+In this directory, [Packing.Invariance](Invariance.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedFormula.lean](BoundedFormula.lean#L49) at line 49
+- $\lbrace X : L . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
 
-~~~lean
-theorem sum_rk_cells {V : Type} [Fintype V] [DecidableEq V] {B : V → L.Sub Unit} (h : Pairwise fun a b => Indep (B a) (B b)) :
-~~~
+- $( o : \mathsf{On} \thinspace E . S \thinspace X )$
+
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( X . \mathsf{pow} \thinspace \iota ) \land P . \mathsf{pack} \thinspace ( X . \mathsf{pow} \thinspace \iota ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow
+    {X : L.Sub Unit}
+    (o : On E.S X) :
+    On S (X.pow ι) ∧ P.pack (X.pow ι) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Links"]
+    m1["Invariance"]
+    m2["GradingLemma"]
+    m3["Main"]
+    m4["Positions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GradedFibre.Links](../Links.lean) · [Packing.Invariance](Invariance.lean) · [GradedFibre.GradingLemma](../GradingLemma.lean) · [GradedFibre.Main](../Main.lean) · [FlatPieces.Positions](../../FlatPieces/Positions.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GradingLemma.lean | 1 | [Packing/Invariance](Invariance.lean) → [GradedFibre/GradingLemma](../GradingLemma.lean) |
 | Links.lean | 1 | [Packing/BoundedFormula](BoundedFormula.lean) → [GradedFibre/Links](../Links.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

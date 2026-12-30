@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [Reductions/P
 
 [Statements/Part02](Part02.lean) → [Part06/Statement](../../Part06/Statement.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L13) at line 13
+## Statement of `pn_right_unique`
 
-~~~lean
-def Tm : Prop := ∃ φ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p, ∀ y, ‖y‖ ≤ 1 → ‖φ y - y ^ p‖ < 1
-~~~
+In a related module on the import path, [FourPuncturedLine.ScalarConjugation](../../../FourPuncturedLine/ScalarConjugation.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L10) at line 10
+- $( h : A . \mathsf{ActsOnPlaneAs} \thinspace a \thinspace B \thinspace C )$
 
-~~~lean
-def SatisfiesCoverEquations {Ω F : Type} [Field Ω] [Field F] [Algebra Ω F] (l m : ℕ) (x ζ : Ω) (u y : F) (d : RingAut F) : Prop := adjoin Ω {u, y} = ⊤ ∧ Transcendental Ω u ∧ IsPrimitiveRoot ζ (l ^ (m + …
-~~~
+- $( h^{\prime} : A . \mathsf{ActsOnPlaneAs} \thinspace a \thinspace B \thinspace C^{\prime} )$
+
+The conclusion is
+
+$$
+C = C^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pn_right_unique
+    (h : A.ActsOnPlaneAs a B C)
+    (h' : A.ActsOnPlaneAs a B C') :
+    C = C'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarConjugation"]
+    m1["Part01"]
+    m2["AlgebraicPoints<br/>Statements"]
+    m3["FunctionFieldTower"]
+    m4["Part03"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FourPuncturedLine.ScalarConjugation](../../../FourPuncturedLine/ScalarConjugation.lean) · [Statements.Part01](Part01.lean) · [ConstantFieldExtension.AlgebraicPointsStatements](../../../FourPuncturedLine/ConstantFieldExtension/AlgebraicPointsStatements.lean) · [FourPuncturedLine.FunctionFieldTower](../../../FourPuncturedLine/FunctionFieldTower.lean) · [Statements.Part03](Part03.lean) · [Statements.Part04](Part04.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 1 | [Statements/Part02](Part02.lean) → [Part06/Statement](../../Part06/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

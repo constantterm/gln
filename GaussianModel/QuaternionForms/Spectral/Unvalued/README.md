@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Unvalued/Main](Main.lean) → [GlobalCurve/Defs](../../GlobalCurve/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotents.lean](Idempotents.lean#L175) at line 175
+## Statement of `Maps.mul_event`
 
-~~~lean
-theorem map_event (j : K →ᵣ K') (m : MeasurableSet V) : j (ρ.event V) = (j.toAct.comp ρ).event V := act_event j.toAct (by apart) m
-~~~
+In this directory, [Unvalued.Idempotents](Idempotents.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measure.lean](Measure.lean#L183) at line 183
+- $( h : \rho . \mathsf{Maps} \thinspace \tau \thinspace f )$
 
-~~~lean
-theorem Maps.spectrum_exact (m : ρ'.Maps ρ f) (n : ρ.Maps ρ'' h) (e : h * f = 0) (r : ‖ρ' 1‖ ≤ ‖f‖) (r' : ‖ρ'' 1‖ ≤ ‖h‖) (t : ‖ρ 1‖ ≤ ‖f‖ + ‖h‖) :
-~~~
+- $( m : \mathsf{MeasurableSet} \thinspace V )$
+
+The conclusion is
+
+$$
+f \cdot \rho . \mathsf{event} \thinspace V = \tau . \mathsf{event} \thinspace V \cdot f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Maps.mul_event
+    (h : ρ.Maps τ f)
+    (m : MeasurableSet V) :
+    f * ρ.event V = τ.event V * f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measure"]
+    m1["Idempotents"]
+    m2["Main"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Unvalued.Measure](Measure.lean) · [Unvalued.Idempotents](Idempotents.lean) · [Unvalued.Main](Main.lean) · [GlobalCurve.Defs](../../GlobalCurve/Defs.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GlobalCurve | 1 | [Unvalued/Main](Main.lean) → [GlobalCurve/Defs](../../GlobalCurve/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

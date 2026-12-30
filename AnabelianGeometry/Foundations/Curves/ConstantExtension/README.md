@@ -16,17 +16,49 @@ One exit from this directory is [Main03](Main03.lean), imported by [Assembly/Imp
 
 [ConstantExtension/Main03](Main03.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main03.lean](Main03.lean#L8) at line 8
+## Statement of `exists_pole_only_at_place`
 
-~~~lean
-theorem jacobianConstantExtension_of (hPv : PlaceDivisorSecondStatement) (hLD : PlaceDivisorFirstStatement) (hFl0 : CurveWithFormSixthStatement) : UpJ :=
-~~~
+In this directory, [ConstantExtension.PolarDivisor](PolarDivisor.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExistenceMain.lean](ExistenceMain.lean#L14) at line 14
+- $( x : P \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem X0_holds : X0 := by
-~~~
+The conclusion is
+
+$$
+\exists t : K , \forall V : P \thinspace \mathsf{ka} \thinspace K , t \in V . 1 \leftrightarrow V \ne x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pole_only_at_place
+    (x : P ka K) :
+    ∃ t : K, ∀ V : P ka K, t ∈ V.1 ↔ V ≠ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldPlaces.Main"]
+    m1["PolarDivisor"]
+    m2["WeilDifferentials.Main"]
+    m3["PrincipalDegreeZero"]
+    m4["AffineRingBasis"]
+    m5["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldPlaces.Main](../FunctionFieldPlaces/Main.lean) · [ConstantExtension.PolarDivisor](PolarDivisor.lean) · [WeilDifferentials.Main](../WeilDifferentials/Main.lean) · [FunctionFieldPlaces.PrincipalDegreeZero](../FunctionFieldPlaces/PrincipalDegreeZero.lean) · [ConstantExtension.AffineRingBasis](AffineRingBasis.lean) · [Chebotarev.Main02](../../GaloisRepresentations/Chebotarev/Main02.lean)
 
 ## Files here
 
@@ -183,5 +215,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 12 | [ConstantExtension/Defs02](Defs02.lean) → [LPolynomialDegree/PlaceOrbits](../../LFunctions/LPolynomialDegree/PlaceOrbits.lean) |
 | PicardTorsion | 9 | [ConstantExtension/CountableModel](CountableModel.lean) → [PicardTorsion/AllClosedFields](../PicardTorsion/AllClosedFields.lean) |
 | Valuations | 8 | [ConstantExtension/Defs](Defs.lean) → [ConstantExtensionPlaces/Constants](../../Valuations/ConstantExtensionPlaces/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

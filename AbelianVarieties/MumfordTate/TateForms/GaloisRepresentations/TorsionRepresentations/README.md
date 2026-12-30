@@ -16,17 +16,49 @@ One exit from this directory is [LongOrbits](LongOrbits.lean), imported by [Galo
 
 [TorsionRepresentations/LongOrbits](LongOrbits.lean) → [ComplexMultiplication/PadicEigenvectors](../ComplexMultiplication/PadicEigenvectors.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LongOrbits.lean](LongOrbits.lean#L202) at line 202
+## Statement of `expTwoPiI_add₃`
 
-~~~lean
-theorem exists_long_orbit {X : GalRep K n} (hX : OpenKer X) {p : ℕ} [Fact p.Prime] {j : ℕ}
-~~~
+In this directory, [TorsionRepresentations.Restriction](Restriction.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L212) at line 212
+- $( a \thinspace b : \mathbb{R} )$
 
-~~~lean
-theorem exists_symplecticPairing_mulVec_eq_add {N : ℕ} {U : Mat ℤ (g + g)} {χ : ℤ}
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace ( a + b ) = \mathsf{ee} \thinspace a \cdot \mathsf{ee} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expTwoPiI_add₃
+    (a b : ℝ) :
+    ee (a + b) = ee a * ee b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaPairingDefs"]
+    m1["Restriction"]
+    m2["FiniteFamilies"]
+    m3["FrameShape"]
+    m4["HeatEquation"]
+    m5["HalfShift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.ThetaPairingDefs](../../AbelianVarieties/ThetaSeries/ThetaPairingDefs.lean) · [TorsionRepresentations.Restriction](Restriction.lean) · [SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [Conclusion.FrameShape](../../../../PadicPeriodBound/SiegelFamilies/Conclusion/FrameShape.lean) · [Derivations.HeatEquation](../../../../PadicPeriodBound/SiegelFamilies/Derivations/HeatEquation.lean) · [ThetaSeries.HalfShift](../../../../PadicPeriodBound/SiegelFamilies/ThetaSeries/HalfShift.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexMultiplication | 2 | [TorsionRepresentations/LongOrbits](LongOrbits.lean) → [ComplexMultiplication/PadicEigenvectors](../ComplexMultiplication/PadicEigenvectors.lean) |
 | Motives | 2 | [TorsionRepresentations/Restriction](Restriction.lean) → [TateHodgeTensors/FieldExtension](../../Motives/TateHodgeTensors/FieldExtension.lean) |
 | MumfordTateGroup | 2 | [TorsionRepresentations/LongOrbits](LongOrbits.lean) → [MumfordTateGroup/StableLines](../MumfordTateGroup/StableLines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

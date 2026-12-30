@@ -16,17 +16,53 @@ One exit from this directory is [SetSection](SetSection.lean), imported by [Weak
 
 [CrossedProduct/SetSection](SetSection.lean) → [CrossedProductReduction/Main](../../WeakMarkings/CrossedProductReduction/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SetSection.lean](SetSection.lean#L39) at line 39
+## Statement of `sectionFactorSystem_one_left`
 
-~~~lean
-theorem mul_mem_inertiaSet {Γ : Subgroup (padicAbsGaloisGroup p)} (σ τ : rdC p Γ) : (σ : Γ) * (τ : Γ) ∈ rdC p Γ :=
-~~~
+In this directory, [CrossedProduct.FactorSystem](FactorSystem.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $( \mathsf{hs} : \forall \sigma , \pi \thinspace ( s \thinspace \sigma ) = \sigma )$
 
-~~~lean
-theorem reduction_to_crossed_products : Red_Cut p := by
-~~~
+- $( \mathsf{hs1} : s \thinspace 1 = 1 )$
+
+- $( \tau : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `sectionFactorSystem`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \pi \thinspace s \thinspace \mathsf{hs} \thinspace 1 \thinspace \tau = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionFactorSystem_one_left
+    (hs : ∀ σ, π (s σ) = σ)
+    (hs1 : s 1 = 1)
+    (τ : Γ) :
+    sectionFactorSystem π s hs 1 τ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProduct.FactorSystem"]
+    m2["HodgeTate"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.CrossedProduct.FactorSystem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NonsplitLocalTheorem.Statement](../Statement.lean) · [CrossedProduct.FactorSystem](FactorSystem.lean) · [CrossedProduct.HodgeTate](HodgeTate.lean) · [CrossedProduct.FactorSystem](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/CrossedProduct/FactorSystem.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakMarkings | 2 | [CrossedProduct/SetSection](SetSection.lean) → [CrossedProductReduction/Main](../../WeakMarkings/CrossedProductReduction/Main.lean) |
 | CuspidalSection | 1 | [CrossedProduct/Main](Main.lean) → [CuspidalSection/CrossedProductReduction](../CuspidalSection/CrossedProductReduction.lean) |
 | HomologyCharacter | 1 | [CrossedProduct/SetSection](SetSection.lean) → [InnerExtensions/Main](../../HomologyCharacter/InnerExtensions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

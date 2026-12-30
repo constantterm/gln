@@ -16,17 +16,49 @@ One exit from this directory is [CosetParts](CosetParts.lean), imported by [Auto
 
 [TwoVariables/CosetParts](CosetParts.lean) → [TrivialZeros/OrdinaryZero](../../../Automorphy/TrivialZeros/OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CosetParts.lean](CosetParts.lean#L118) at line 118
+## Statement of `rel_lev`
 
-~~~lean
-theorem ext_twist [Algebra (Z2 p) R] (unr : ∀ g ∈ 𝒯.E.D, η g = 1) {s} {φ : GL (Fin N) K → R} {Θ} (x : 𝒯.Ext F s φ Θ) :
-~~~
+In this directory, [TwoVariables.Subquotient](Subquotient.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Purity.lean](Purity.lean#L86) at line 86
+- $( e )$
 
-~~~lean
-theorem ext_of_smul [Algebra (Z2 p) R] {s} {φ : GL (Fin N) K → R} {a : R} {Θ} (reg : IsRegular a) (x : 𝒯.Ext F s φ (a • Θ)) : Nonempty (𝒯.Ext F s φ Θ) := by
-~~~
+The conclusion is
+
+$$
+\exists c , \forall x , \forall u \in \mathsf{lev} \thinspace K \thinspace N \thinspace c , \mathsf{Rel} \thinspace e \thinspace P \thinspace 1 \thinspace x \thinspace ( x \cdot u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_lev
+    (e) :
+    ∃ c, ∀ x, ∀ u ∈ lev K N c, Rel e P 1 x (x * u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subquotient"]
+    m2["TestVectorLimit"]
+    m3["AlgebraicWeights"]
+    m4["Coefficients"]
+    m5["Continuation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwoVariables.Defs](Defs.lean) · [TwoVariables.Subquotient](Subquotient.lean) · [TwoVariables.TestVectorLimit](TestVectorLimit.lean) · [Continuation.AlgebraicWeights](../../Continuation/AlgebraicWeights.lean) · [TwoVariables.Coefficients](Coefficients.lean) · [PatchedHomology.Continuation](../PatchedHomology/Continuation.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedHomology | 3 | [TwoVariables/Purity](Purity.lean) → [PatchedHomology/Continuation](../PatchedHomology/Continuation.lean) |
 | AllFieldsProofs | 2 | [TwoVariables/Purity](Purity.lean) → [Persistence/EulerFactorPullback](../../../../../AllFieldsProofs/EveryField/TwistedOrder/Persistence/EulerFactorPullback.lean) |
 | Taylor | 2 | [TwoVariables/BoundaryTwist](BoundaryTwist.lean) → [Taylor/MeasureSeries](../../Taylor/MeasureSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

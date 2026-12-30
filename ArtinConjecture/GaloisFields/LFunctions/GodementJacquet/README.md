@@ -16,17 +16,48 @@ One exit from this directory is [ZetaIntegralGL1](ZetaIntegralGL1.lean), importe
 
 [GodementJacquet/ZetaIntegralGL1](ZetaIntegralGL1.lean) → [SplitMean/Scaling](../SplitMean/Scaling.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZetaIntegralGL1.lean](ZetaIntegralGL1.lean#L166) at line 166
+## Statement of `weilDeligne_one_trivial_of_det_eq_one`
 
-~~~lean
-theorem exists_zetaIntegral_eq_mul_intN (D : Ms x) (μ : Measure (x.G 1)) [μ.IsHaarMeasure] : ∃ κ : ℂ, κ ≠ 0 ∧ ∀ (χ : x.Kˣ →* ℂˣ),
-~~~
+In this directory, [GodementJacquet.FunctionalEquationPairs](FunctionalEquationPairs.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L129) at line 129
+- $( T : \mathsf{WD} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem ArtinGalois.Z.godementJacquetGenericOfJPSS_holds : ArtinGalois.Z.GodementJacquetGenericOfJPSS := by
-~~~
+- $( \mathsf{hd} : \forall w , ( T . \rho \thinspace w ) . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+( \forall w , T . \rho \thinspace w = 1 ) \land T . N = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weilDeligne_one_trivial_of_det_eq_one
+    (T : WD x 1)
+    (hd : ∀ w, (T.ρ w).det = 1) :
+    (∀ w, T.ρ w = 1) ∧ T.N = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquet"]
+    m1["FunctionalEquationPairs"]
+    m2["FunctionalEquation"]
+    m3["TateRamifiedConstant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalZetaIntegrals.GodementJacquet](../../Statements/LocalZetaIntegrals/GodementJacquet.lean) · [GodementJacquet.FunctionalEquationPairs](FunctionalEquationPairs.lean) · [GodementJacquet.FunctionalEquation](FunctionalEquation.lean) · [EpsilonFactors.TateRamifiedConstant](../EpsilonFactors/TateRamifiedConstant.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Doubling | 2 | [GodementJacquet/ZetaIntegralGL1](ZetaIntegralGL1.lean) → [Doubling/FixedVectors](../Doubling/FixedVectors.lean) |
 | EpsilonFactors | 2 | [GodementJacquet/FunctionalEquationPairs](FunctionalEquationPairs.lean) → [EpsilonFactors/TateRamifiedConstant](../EpsilonFactors/TateRamifiedConstant.lean) |
 | SolubleLayers | 2 | [GodementJacquet/FunctionalEquation](FunctionalEquation.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

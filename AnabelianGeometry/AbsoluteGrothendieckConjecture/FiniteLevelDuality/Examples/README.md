@@ -16,11 +16,52 @@ One exit from this directory is [KoszulNormElements](KoszulNormElements.lean), i
 
 [Examples/KoszulNormElements](KoszulNormElements.lean) → [FiniteLevelDuality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulNormElements.lean](KoszulNormElements.lean#L42) at line 42
+## Statement of `KN_mul_KT`
 
-~~~lean
-theorem koszulCounterexample_holds : KoszulDivisibilityFailsAtZeroScalar p := by
-~~~
+In this directory, [Examples.KoszulNormElements](KoszulNormElements.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t \thinspace k : \mathbb{N} )$
+
+- $( i : \mathsf{Fin} \thinspace t )$
+
+Here $\mathbf{N1}$ denotes `KoszulNormElement`, $\mathbf{N2}$ denotes `KoszulGenerator`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace t \thinspace k \thinspace i \cdot \mathbf{N2} \thinspace p \thinspace t \thinspace k \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem KN_mul_KT
+    (t k : ℕ)
+    (i : Fin t) :
+    KoszulNormElement p t k i * KoszulGenerator p t k i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLevel<br/>Duality.Statement"]
+    m1["KoszulNormElements"]
+    m2["FiniteLevelDuality.Main"]
+    m3["OpenSubgroups.Main"]
+    m4["WeightMultiplicities.<br/>Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiniteLevelDuality.Statement](../Statement.lean) · [Examples.KoszulNormElements](KoszulNormElements.lean) · [FiniteLevelDuality.Main](../Main.lean) · [OpenSubgroups.Main](../../OpenSubgroups/Main.lean) · [WeightMultiplicities.Statement](../../WeightMultiplicities/Statement.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Examples/KoszulNormElements](KoszulNormElements.lean) → [FiniteLevelDuality/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

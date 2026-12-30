@@ -16,17 +16,53 @@ One exit from this directory is [EndStatements/GaloisDefinitions](EndStatements/
 
 [EndStatements/GaloisDefinitions](EndStatements/GaloisDefinitions.lean) → [Reciprocity/GaloisRepresentations](../Assembly/Reciprocity/GaloisRepresentations.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EndStatements/GaloisDefinitions.lean](EndStatements/GaloisDefinitions.lean#L1332) at line 1332
+## Statement of `eq_singleton_of_multiplicityInner_eq_one`
 
-~~~lean
-theorem ps_iff (B : Basic) (a : W.RankFunctorialityLaw) (hk : Nice k) (ι : Ql p ≃+* ℂ) (A : W.I k) (w : ℤ) {ρ : Rep p n}
-~~~
+In this subtree, [EndStatements.GaloisDefinitions](EndStatements/GaloisDefinitions.lean#L690) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean](LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean#L1234) at line 1234
+- $\lbrace A : W . I \thinspace k \rbrace$
 
-~~~lean
-theorem resultant_factorisation [IsDomain T] (A B ℓ : ℕ) (hℓ : (ℓ : T) ≠ 0) (τ₁ τ₂ : ℕ → T) (h₁ : τ₁ 0 = 1) (h₂ : τ₂ 0 = 1) :
-~~~
+- $( \mathsf{h0} : A \ne 0 )$
+
+- $( h : \mathsf{ip} \thinspace A \thinspace A = 1 )$
+
+The conclusion is
+
+$$
+\exists \pi , A = \lbrace \pi \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_singleton_of_multiplicityInner_eq_one
+    {A : W.I k}
+    (h0 : A ≠ 0)
+    (h : ip A A = 1) :
+    ∃ π, A = {π}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalReciprocity"]
+    m1["GaloisDefinitions"]
+    m2["GaloisRepresentations"]
+    m3["TotallyRealCharacters"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EndStatements.GlobalReciprocity](EndStatements/GlobalReciprocity.lean) · [EndStatements.GaloisDefinitions](EndStatements/GaloisDefinitions.lean) · [Reciprocity.GaloisRepresentations](../Assembly/Reciprocity/GaloisRepresentations.lean) · [Reciprocity.TotallyRealCharacters](../Assembly/Reciprocity/TotallyRealCharacters.lean) · [BaseChange.Defs](../AutomorphicForms/BaseChange/Defs.lean)
 
 ## Subdirectories
 
@@ -63,5 +99,3 @@ theorem resultant_factorisation [IsDomain T] (A B ℓ : ℕ) (hℓ : (ℓ : T) �
 | AutomorphicForms | 47 | [EndStatements/GaloisDefinitions](EndStatements/GaloisDefinitions.lean) → [BaseChange/Defs](../AutomorphicForms/BaseChange/Defs.lean) |
 | HeckeAlgebras | 34 | [ArithmeticCohomology/FormalProperties](ArithmeticCohomology/FormalProperties.lean) → [Satake/IwahoriSatake](../HeckeAlgebras/Satake/IwahoriSatake.lean) |
 | HomologicalAlgebra | 30 | [ArithmeticCohomology/FormalProperties](ArithmeticCohomology/FormalProperties.lean) → [DegreeShifting/HeckeActionStatements](../HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

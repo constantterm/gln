@@ -16,17 +16,47 @@ One exit from this directory is [Ladders/LadderTheorem](Ladders/LadderTheorem.le
 
 [Ladders/LadderTheorem](Ladders/LadderTheorem.lean) → [PatchedLimit/Main](../PatchedLimit/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ladders/LadderTheorem.lean](Ladders/LadderTheorem.lean#L33) at line 33
+## Statement of `cl_eq`
 
-~~~lean
-theorem ladderLaw (t w) (_ : @Stable p (dataOf t w)) (D : @ChainData p (dataOf t w))
-~~~
+In this directory, [Patching.HomologyClasses](HomologyClasses.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace x \thinspace y : M \rbrace$
 
-~~~lean
-theorem exists_ladder (pt : Patchable p β (Units.coeHom κ) ξ) (Y : ∀ k ≤ n, ∀ i, Layer p (β i) (LayerCategory C S p k) (α i)) (w : ∀ i, List (α i))
-~~~
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace x = \mathsf{cl} \thinspace y \leftrightarrow \exists w , x = y + d \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_eq
+    {x y : M} :
+    cl x = cl y ↔ ∃ w, x = y + d w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateDefs"]
+    m1["HomologyClasses"]
+    m2["Homotopy"]
+    m3["BidiagonalWord"]
+    m4["BorelHomotopyOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Patching.TateDefs](TateDefs.lean) · [Patching.HomologyClasses](HomologyClasses.lean) · [Chains.Homotopy](../../Chains/Homotopy.lean) · [Patching.BidiagonalWord](BidiagonalWord.lean) · [Patching.BorelHomotopyOrbits](BorelHomotopyOrbits.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaSpaces | 5 | [Patching/StableOperations](StableOperations.lean) → [StableCategory/Instance](../../GammaSpaces/StableCategory/Instance.lean) |
 | ChainDiagram.lean | 1 | [Patching/LinearDiagrams](LinearDiagrams.lean) → [SphereSpectrum/ChainDiagram](../ChainDiagram.lean) |
 | Layer.lean | 1 | [Patching/Defs](Defs.lean) → [SphereSpectrum/Layer](../Layer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Recipro
 
 [IwahoriModels/Main](Main.lean) → [Reciprocity/GaloisRepresentationExistence](../../Assembly/Reciprocity/GaloisRepresentationExistence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1770) at line 1770
+## Statement of `rot_lt`
 
-~~~lean
-theorem van_ofD (hC : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.UniformAbstractVanishing (ZMod (p ^ k)) p) : Van :=
-~~~
+In this directory, [IwahoriModels.IsogenyBaseChange](IsogenyBaseChange.lean#L528) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupSchemeMap.lean](SubgroupSchemeMap.lean#L1371) at line 1371
+- $( N \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem hFin (h : LevelDoubleCosetDecomposition) (hc : UOperatorsCommute) (hn : IwahoriHeckeGenerationCounts) (hs : SatakeActionOnSphericalVectors) (hp : SphericalAlgebraCommutative) : HFin := by
-~~~
+- $( \mathsf{hb} : b \le N )$
+
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+( \mathsf{rot} \thinspace N \thinspace b \thinspace \mathsf{hb} \thinspace i ) . \mathsf{val} \lt N - b \leftrightarrow b \le i . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rot_lt
+    (N b : ℕ)
+    (hb : b ≤ N)
+    (i : Fin N) :
+    (rot N b hb i).val < N - b ↔ b ≤ i.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldExtensionPoints"]
+    m1["IsogenyBaseChange"]
+    m2["FlatClosure"]
+    m3["PointsBaseChange"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriModels.FieldExtensionPoints](FieldExtensionPoints.lean) · [IwahoriModels.IsogenyBaseChange](IsogenyBaseChange.lean) · [IwahoriModels.FlatClosure](FlatClosure.lean) · [IntegralModels.PointsBaseChange](../../../../Functoriality/SmallRank/ModuliSpaces/IntegralModels/PointsBaseChange.lean) · [IwahoriModels.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 2 | [IwahoriModels/BaseSchemes](BaseSchemes.lean) → [UnitaryVanishing/ComplexFibre](../../EtaleCohomology/UnitaryVanishing/ComplexFibre.lean) |
 | HeckeAlgebras | 2 | [IwahoriModels/BaseSchemes](BaseSchemes.lean) → [OrdinaryCount/CorrespondenceCounts](../../HeckeAlgebras/OrdinaryCount/CorrespondenceCounts.lean) |
 | Assembly | 1 | [IwahoriModels/Main](Main.lean) → [Reciprocity/GaloisRepresentationExistence](../../Assembly/Reciprocity/GaloisRepresentationExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

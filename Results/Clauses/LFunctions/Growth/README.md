@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Has
 
 [Growth/Main](Main.lean) → [HasseWeilTransport/Main](../../NumberFields/HasseWeilTransport/Main.lean) → [AbstractNumberField/Main](../../AbelianVarieties/AbstractNumberField/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_mem`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Growth.result : MainClauses.ArithmeticGeometry.Growth.Result :=
-~~~
+In this directory, [Growth.ExponentsAndPoles](ExponentsAndPoles.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentsAndPoles.lean](ExponentsAndPoles.lean#L97) at line 97
+- $( \pi : \mathsf{CF} \thinspace k )$
 
-~~~lean
-theorem exponents_main : Exponents := fun k _ => by
-~~~
+- $( v )$
+
+Here $\mathbf{N1}$ denotes `finiteParameter`.
+
+The conclusion is
+
+$$
+\exists a , a \in \mathbf{N1} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace ( \lbrace \pi \rbrace : \mathsf{Isob} \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem
+    (π : CF k)
+    (v) :
+    ∃ a, a ∈ finiteParameter (ptV k v) ({π} : Isob k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitarySums"]
+    m1["ExponentsAndPoles"]
+    m2["WeilConjectures"]
+    m3["FunctorialProduct"]
+    m4["IsobaricSums"]
+    m5["GaloisSide"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Growth.UnitarySums](UnitarySums.lean) · [Growth.ExponentsAndPoles](ExponentsAndPoles.lean) · [Automorphy.WeilConjectures](../../EtaleCohomology/Automorphy/WeilConjectures.lean) · [Growth.FunctorialProduct](FunctorialProduct.lean) · [Growth.IsobaricSums](IsobaricSums.lean) · [LawsOfLifts.GaloisSide](../../../AllFields/LawsOfLifts/GaloisSide.lean)
 
 ## Files here
 
@@ -77,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 15 | [Growth/ExponentsAndPoles](ExponentsAndPoles.lean) → [LawsOfLifts/GaloisSide](../../../AllFields/LawsOfLifts/GaloisSide.lean) |
 | NumberFields | 4 | [Growth/Main](Main.lean) → [HasseWeilTransport/Main](../../NumberFields/HasseWeilTransport/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

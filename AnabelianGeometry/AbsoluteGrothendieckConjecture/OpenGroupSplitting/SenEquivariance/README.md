@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [SenEquivariance/Main](Main.lean) → [SenOperator/TrivialModule](../../HodgeTateWeights/SenOperator/TrivialModule.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `eq_main`
 
-~~~lean
-theorem eq_uniq : Uniqueness₂ p := by
-~~~
+In this directory, [SenEquivariance.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L34) at line 34
+Here $\mathbf{N1}$ denotes `SenCommutesEquivariantMap`.
 
-~~~lean
-theorem eq_dens {r : ℝ} (hr0 : 0 < r) (M : Matrix (Fin R') (Fin R) (MvPowerSeries (Fin g) ℂ_[p]))
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_main :
+    SenCommutesEquivariantMap p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["SenEquivariance.Main"]
+    m2["SenEquivariance<br/>Statements"]
+    m3["RadiiAndCharacters"]
+    m4["TrivialModule"]
+    m5["PlaneSplitting.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenEquivariance.Density](Density.lean) · [SenEquivariance.Main](Main.lean) · [OpenGroupSplitting.SenEquivarianceStatements](../SenEquivarianceStatements.lean) · [Jets.RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) · [SenOperator.TrivialModule](../../HodgeTateWeights/SenOperator/TrivialModule.lean) · [PlaneSplitting.Main](../../ConstantClasses/PlaneSplitting/Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [SenEquivariance/Main](Main.lean) → [SenEquivariance/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/OpenGroupSplitting/SenEquivariance/Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [SenEquivariance/Main](Main.lean) → [SenOperator/PowerSeriesOperator](../../ClosedGroupsModuloCusps/SenOperator/PowerSeriesOperator.lean) |
 | ConstantClasses | 1 | [SenEquivariance/Main](Main.lean) → [PlaneSplitting/Main](../../ConstantClasses/PlaneSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [AttachedFactor](AttachedFactor.lean), imported 
 
 [WeightedTensors/AttachedFactor](AttachedFactor.lean) → [Tiling/WeightedTensorLaws](../WeightedTensorLaws.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AttachedFactor.lean](AttachedFactor.lean#L234) at line 234
+## Statement of `Comp.ne_none_iff`
 
-~~~lean
-theorem step_addWt_labelTransfer_comm {Q : Type} [Fintype Q] [DecidableEq Q] (q : Q → E2) (g : a.X v₀ → ℝ) :
-~~~
+In this directory, [WeightedTensors.Compression](Compression.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainRule.lean](ChainRule.lean#L33) at line 33
+- $( \mathsf{hc} : \mathsf{Comp} \thinspace P \thinspace h \thinspace \eta \thinspace \xi )$
 
-~~~lean
-theorem chain_slices (F : Flat) (a : WeightedPlacedTensor) {M ι : Type} [DecidableEq M] [Fintype ι] (S : Finset a.V)
-~~~
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\eta \thinspace i \ne \mathsf{none} \leftrightarrow i \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Comp.ne_none_iff
+    (hc : Comp P h η ξ)
+    (i : Fin n) :
+    η i ≠ none ↔ i ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Products"]
+    m1["Compression"]
+    m2["AttachedFactor"]
+    m3["WeightedTensorLaws"]
+    m4["ChainRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeightedTensors.Products](Products.lean) · [WeightedTensors.Compression](Compression.lean) · [WeightedTensors.AttachedFactor](AttachedFactor.lean) · [Tiling.WeightedTensorLaws](../WeightedTensorLaws.lean) · [WeightedTensors.ChainRule](ChainRule.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightedTensorLaws.lean | 2 | [WeightedTensors/AttachedFactor](AttachedFactor.lean) → [Tiling/WeightedTensorLaws](../WeightedTensorLaws.lean) |
 | CokernelSymbol | 1 | [WeightedTensors/Products](Products.lean) → [CokernelSymbol/Lemmas](../CokernelSymbol/Lemmas.lean) |
 | PencilProducts | 1 | [WeightedTensors/AttachedFactor](AttachedFactor.lean) → [PencilProducts/LinkProducts](../PencilProducts/LinkProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

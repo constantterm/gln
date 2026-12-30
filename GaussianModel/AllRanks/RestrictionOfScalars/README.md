@@ -16,17 +16,49 @@ One exit from this directory is [Adeles](Adeles.lean), imported by [Clauses/Rule
 
 [RestrictionOfScalars/Adeles](Adeles.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Adeles.lean](Adeles.lean#L190) at line 190
+## Statement of `realGL_restrictScalarsGL_eq_one`
 
-~~~lean
-theorem rationalGL_mem_linearGL {γ} : ratGL γ ∈ linearGL n ↔ γ ∈ linearIn n ℚ := by
-~~~
+In this directory, [RestrictionOfScalars.Adeles](Adeles.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L254) at line 254
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem fmirror_multGL (c) (φ : Exponent n) : exponentFieldMirror (multGL n c • φ) = multGL n c⁻¹ • exponentFieldMirror φ := ext (Test.fmirror_multGL ..)
-~~~
+The conclusion is
+
+$$
+\mathsf{realGL} \thinspace ( \mathsf{resGL} \thinspace n \thinspace g ) = 1 \leftrightarrow \mathsf{compArch} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem realGL_restrictScalarsGL_eq_one
+    {g} :
+    realGL (resGL n g) = 1 ↔ compArch g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicExtension"]
+    m1["Adeles"]
+    m2["LinearDirections"]
+    m3["AdelicGroups"]
+    m4["LocalComponents"]
+    m5["Measure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RestrictionOfScalars.AdelicExtension](AdelicExtension.lean) · [RestrictionOfScalars.Adeles](Adeles.lean) · [RestrictionOfScalars.LinearDirections](LinearDirections.lean) · [Automorphic.AdelicGroups](../../Ramanujan/Automorphic/AdelicGroups.lean) · [RestrictionOfScalars.LocalComponents](LocalComponents.lean) · [RestrictionOfScalars.Measure](Measure.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaField | 4 | [RestrictionOfScalars/Defs](Defs.lean) → [ShtukaField/StableLattices](../ShtukaField/StableLattices.lean) |
 | Chain | 3 | [RestrictionOfScalars/Defs](Defs.lean) → [Chain/Fixed](../Chain/Fixed.lean) |
 | Results | 3 | [RestrictionOfScalars/Adeles](Adeles.lean) → [RuledForms/PairingOfGraphs](../../../Results/Clauses/RuledForms/PairingOfGraphs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

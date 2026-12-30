@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Tower/Main](Main.lean) → [SquareIntegrable/Main](../SquareIntegrable/Main.lean) → … 2 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `exists_segre`
 
-~~~lean
-theorem nearFibres (Λ : π.Lamination 𝒞 𝔽) {B : P.Params} [B.Good π.I] (R : Roots B) [Symmetric R] (F : P.Frames p π.I) (lef : P.WeakLefschetz₃ π.I) (hB : B.Regular)
-~~~
+In this directory, [Tower.Pushforward](Pushforward.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearFibres.lean](NearFibres.lean#L93) at line 93
+- $( c : \mathsf{Coords} \thinspace X )$
 
-~~~lean
-theorem nearFibres_of (balls : Spectator.Exists k) : NearFibres π 𝒞 (fun i => B.deg (B.block (R.e i))) (cross π w z) := by
-~~~
+- $( q )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Segre} \thinspace q \thinspace X , s . S . \mathsf{deg} = c . S . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_segre
+    (c : Coords X)
+    (q) :
+    ∃ s : Segre q X, s.S.deg = c.S.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Additivity"]
+    m1["Pushforward"]
+    m2["DegreeSlice"]
+    m3["ExternalProduct"]
+    m4["FibreRegularity"]
+    m5["TotalModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.Additivity](Additivity.lean) · [Tower.Pushforward](Pushforward.lean) · [Tower.DegreeSlice](DegreeSlice.lean) · [Tower.ExternalProduct](ExternalProduct.lean) · [Lift.FibreRegularity](Lift/FibreRegularity.lean) · [Tower.TotalModule](TotalModule.lean)
 
 ## Subdirectories
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SquareIntegrable | 1 | [Tower/Main](Main.lean) → [SquareIntegrable/Main](../SquareIntegrable/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

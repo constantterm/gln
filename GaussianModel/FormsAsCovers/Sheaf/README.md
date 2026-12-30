@@ -16,17 +16,44 @@ One exit from this directory is [Growth/UniformBound](Growth/UniformBound.lean),
 
 [Growth/UniformBound](Growth/UniformBound.lean) → [Polarisation/Volumes](../MainTheorem/Boundary/Polarisation/Volumes.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Growth/UniformBound.lean](Growth/UniformBound.lean#L102) at line 102
+## Statement of `Absorbs.vol_pos`
 
-~~~lean
-theorem Legs.hasGraphs [RamanujanBound.IsHard (lin K)] : letI T := l.tower S fast; HasGraphs T.ρ T.Pos atTop T.h T.pencil :=
-~~~
+In this subtree, [SequenceRing.Flatness](SequenceRing/Flatness.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Irregularity/KoszulLength.lean](Irregularity/KoszulLength.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem exists_defect {A : Type*} [Category A] [Abelian A] (M : GrMod 𝒜 A) (a b c : G) : ∃ H : A, ∀ {R : Type} [Ring R] [BigLength R]
-~~~
+$$
+\mathsf{Absorbs} \thinspace X \thinspace W \to 0 \lt X . \mathsf{vol} \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Absorbs.vol_pos :
+    Absorbs X W → 0 < X.vol W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RanksVolumes"]
+    m1["Flatness"]
+    m2["BoundedGeneration"]
+    m3["Tower"]
+    m4["Defect"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SequenceRing.RanksVolumes](SequenceRing/RanksVolumes.lean) · [SequenceRing.Flatness](SequenceRing/Flatness.lean) · [SequenceRing.BoundedGeneration](SequenceRing/BoundedGeneration.lean) · [SequenceRing.Tower](SequenceRing/Tower.lean) · [Free.Defect](../MainTheorem/Model/Free/Defect.lean)
 
 ## Subdirectories
 
@@ -76,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuantitativeTransport | 5 | [Growth/UniformBound](Growth/UniformBound.lean) → [Growth/Defs](../QuantitativeTransport/Growth/Defs.lean) |
 | Bounds | 1 | [Sheaf/RationalSheaves](RationalSheaves.lean) → [Base/ModuleDifference](../Bounds/Base/ModuleDifference.lean) |
 | FibrePowers | 1 | [GenericFibre/Defs](GenericFibre/Defs.lean) → [TotalSpace/Main](../FibrePowers/TotalSpace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

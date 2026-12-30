@@ -16,17 +16,50 @@ One exit from this directory is [GeometricKernelField](GeometricKernelField.lean
 
 [Homomorphisms/GeometricKernelField](GeometricKernelField.lean) → [HomConjecture/ReductionPart01](../../HomConjecture/ReductionPart01.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricKernelField.lean](GeometricKernelField.lean#L107) at line 107
+## Statement of `hmR.base`
 
-~~~lean
-theorem hmR.base (R : hmR ψ F T e) (z : M) : (z : Ω) ∈ Set.range e := (R.rng _).2 fun s _ _ => s.commutes z
-~~~
+In this directory, [Homomorphisms.GeometricKernelField](GeometricKernelField.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L59) at line 59
+- $( R : \mathsf{hmR} \thinspace \psi \thinspace F \thinspace T \thinspace e )$
 
-~~~lean
-theorem proPHomConjectureForCurves_of_tower_statements (F : InF) (H : ConstantDescentStatements) (hp : CurvesBelowTowersStatements.CompleteQuotientIsProP) (hl : RestrictionToConstantsOpenSurjective) (ho…
-~~~
+- $( z : M )$
+
+The conclusion is
+
+$$
+( z : \Omega ) \in \mathsf{Set} . \mathsf{range} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hmR.base
+    (R : hmR ψ F T e)
+    (z : M) :
+    (z : Ω) ∈ Set.range e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GeometricKernelField"]
+    m2["FieldEmbedding"]
+    m3["ReductionPart01"]
+    m4["ReductionPart02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveGroupHomomorphisms.Defs](../Defs.lean) · [Homomorphisms.GeometricKernelField](GeometricKernelField.lean) · [Homomorphisms.FieldEmbedding](FieldEmbedding.lean) · [HomConjecture.ReductionPart01](../../HomConjecture/ReductionPart01.lean) · [HomConjecture.ReductionPart02](../../HomConjecture/ReductionPart02.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomConjecture | 4 | [Homomorphisms/GeometricKernelField](GeometricKernelField.lean) → [HomConjecture/ReductionPart01](../../HomConjecture/ReductionPart01.lean) |
 | Assembly | 1 | [Homomorphisms/Main](Main.lean) → [Assembly/Part03](../Assembly/Part03.lean) |
 | ProSigmaSurfaceGroups | 1 | [Homomorphisms/GeometricKernelField](GeometricKernelField.lean) → [ProSigmaSurfaceGroups/DiscreteValuationCase](../../ProSigmaSurfaceGroups/DiscreteValuationCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [FreeThickening](FreeThickening.lean), imported 
 
 [FineSheaves/FreeThickening](FreeThickening.lean) → [Covers/EmbeddingHypotheses](../../Robustness/Covers/EmbeddingHypotheses.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FreeThickening.lean](FreeThickening.lean#L102) at line 102
+## Statement of `turned_zero`
 
-~~~lean
-theorem exists_freeCoverSubspace_hall [NeZero d] {wide U} (odd : A.Odd wide U) (big : 0 ≤ h.1) (fin : ∀ D, ParametrisedFamilies.gauge _ (F.of U D) ⊥ ≠ ∞) (e) :
-~~~
+In this directory, [FineSheaves.FreeThickening](FreeThickening.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L61) at line 61
+- $\lbrace g \thinspace v \rbrace$
 
-~~~lean
-theorem SheafComparison.HasLinks.compares (links : HasLinks d N) {B : Base X} {H : P → ℝ} {l : Filter I} {E : I → B.cone} {h : I → (convex P).Convex}
-~~~
+- $( m : ( 0 , v ) \in \mathsf{turned} \thinspace F \thinspace g )$
+
+The conclusion is
+
+$$
+v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem turned_zero
+    {g v}
+    (m : (0, v) ∈ turned F g) :
+    v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFreeLattice"]
+    m1["FreeThickening"]
+    m2["GenericFlag"]
+    m3["Statement"]
+    m4["Main"]
+    m5["EmbeddingHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Square.ProductFreeLattice](../../FarBound/Wild/Square/ProductFreeLattice.lean) · [FineSheaves.FreeThickening](FreeThickening.lean) · [Graded.GenericFlag](../Graded/GenericFlag.lean) · [Diagonal.Statement](../Statement.lean) · [FineSheaves.Main](Main.lean) · [Covers.EmbeddingHypotheses](../../Robustness/Covers/EmbeddingHypotheses.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 2 | [FineSheaves/FreeThickening](FreeThickening.lean) → [Covers/EmbeddingHypotheses](../../Robustness/Covers/EmbeddingHypotheses.lean) |
 | PiecesTheorem | 1 | [FineSheaves/FreeThickening](FreeThickening.lean) → [RayComparison/NarrowTwist](../../PiecesTheorem/StrongRank/RayComparison/NarrowTwist.lean) |
 | Sheaves | 1 | [FineSheaves/Main](Main.lean) → [Sheaves/FineSheaves](../Sheaves/FineSheaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

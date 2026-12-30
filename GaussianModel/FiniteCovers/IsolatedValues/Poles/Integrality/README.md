@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [IsolatedValues/P
 
 [Integrality/Main](Main.lean) → [Poles/Growth](../Growth.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `cap_digits`
 
-~~~lean
-theorem Over.den_powers (a : S.a = 0) {p} (good : p ∈ S.Λ.good) : ∃ D > 0, ∀ᶠ r : ℕ in atTop, ∀ z, IsConj (S.Λ.cls p ^ r) z → den (S.f z) ∣ D := by
-~~~
+In this directory, [Integrality.DigitChain](DigitChain.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/ReadingWords.lean](Lemmas/ReadingWords.lean#L211) at line 211
+- $( h : j \le L )$
 
-~~~lean
-theorem times_small {X : ℝ} {n : ℕ} (h : |s| ≤ exp X) (l : 4 * (log B + X) ≤ n) : |s| ≤ 4 ^ n ∧ ∀ x, |(Push.times B s).u x| ≤ 2 ^ (n / 2 : ℝ) := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{digits} \thinspace P \thinspace L \thinspace j ) . \mathsf{cap} = ( L - j ) \cdot \mathsf{log} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_digits
+    (h : j ≤ L) :
+    (digits P L j).cap = (L - j) * log P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["DigitChain"]
+    m2["SecondJump"]
+    m3["ExceptionalPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Integrality.Lemmas](Lemmas.lean) · [Integrality.DigitChain](DigitChain.lean) · [Integrality.SecondJump](SecondJump.lean) · [Arithmetic.ExceptionalPrimes](../../../GenericPrime/Arithmetic/ExceptionalPrimes.lean)
 
 ## Subdirectories
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 8 | [Lemmas/ReadingWords](Lemmas/ReadingWords.lean) → [Marks/Main](../../../GenericPrime/Marks/Main.lean) |
 | Algebraicity.lean | 1 | [Integrality/Main](Main.lean) → [Poles/Algebraicity](../Algebraicity.lean) |
 | Growth.lean | 1 | [Integrality/Main](Main.lean) → [Poles/Growth](../Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

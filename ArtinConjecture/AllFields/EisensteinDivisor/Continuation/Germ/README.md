@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [AllFields/Comple
 
 [Germ/Defs](Defs.lean) → [Complexes/Transitions](../../../Complexes/Transitions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `ideal_le`
 
-~~~lean
-structure Twist (χ : Λ →+* Z) where
-~~~
+In this directory, [Germ.Frames](Frames.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L302) at line 302
+- $\lbrace I : \mathsf{Ideal} \thinspace X \rbrace$
 
-~~~lean
-theorem frame_isDomain (h : IsFrame τ) : IsDomain X :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ideal} \thinspace \tau \le I \leftrightarrow \forall i , \tau \thinspace i \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideal_le
+    {I : Ideal X} :
+    ideal τ ≤ I ↔ ∀ i, τ i ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularityDefs"]
+    m1["Frames"]
+    m2["MemLp"]
+    m3["LeadingCoefficient"]
+    m4["Reflection"]
+    m5["Algebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Germ.RegularityDefs](RegularityDefs.lean) · [Germ.Frames](Frames.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Germ.LeadingCoefficient](LeadingCoefficient.lean) · [WildCollision.Reflection](../WildCollision/Reflection.lean) · [Gluing.Algebra](../Gluing/Algebra.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 2 | [Germ/RegularityDefs](RegularityDefs.lean) → [Cone/LocalCoordinates](../Cone/LocalCoordinates.lean) |
 | Conormal | 2 | [Germ/Frames](Frames.lean) → [Conormal/CompletedLocalRings](../Conormal/CompletedLocalRings.lean) |
 | InitialPoints | 2 | [Germ/Frames](Frames.lean) → [InitialPoints/CompletedLocalRing](../InitialPoints/CompletedLocalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

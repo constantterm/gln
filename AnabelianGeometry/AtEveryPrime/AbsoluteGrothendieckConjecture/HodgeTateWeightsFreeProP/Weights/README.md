@@ -16,11 +16,51 @@ One exit from this directory is [WeightsWellDefined](WeightsWellDefined.lean), i
 
 [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [GraphOfGroups/ClosedGroupHypotheses](../../NodalSurfaceGroups/GraphOfGroups/ClosedGroupHypotheses.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightsWellDefined.lean](WeightsWellDefined.lean#L11) at line 11
+## Statement of `diffQuotientLimitZero_holds_atEveryPrime`
 
-~~~lean
-theorem diffQuotientLimitZero_holds_atEveryPrime (hp : 2 ≤ p) : AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p := by
-~~~
+In this directory, [Weights.WeightsWellDefined](WeightsWellDefined.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hp} : 2 \le p )$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenDataFromTilt`, $\mathbf{N3}$ denotes `diffQuotientLimitZero`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . J . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffQuotientLimitZero_holds_atEveryPrime
+    (hp : 2 ≤ p) :
+    AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeightsFreeProP.Weights.WeightsWellDefined"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeightsFreeProP.Weights.WeightsWellDefined"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["ClosedGroupHypotheses"]
+    m5["InertiaSection<br/>ToExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.WeightsWellDefined](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [Weights.WeightsWellDefined](WeightsWellDefined.lean) · [NormalizedTraces.Main](../../SenDataFromTilt/NormalizedTraces/Main.lean) · [SenDataFromTilt.Theorems](../../SenDataFromTilt/Theorems.lean) · [GraphOfGroups.ClosedGroupHypotheses](../../NodalSurfaceGroups/GraphOfGroups/ClosedGroupHypotheses.lean) · [NodalTheorems.InertiaSectionToExtension](../../HomologyCharacter/NodalTheorems/InertiaSectionToExtension.lean)
 
 ## Files here
 
@@ -50,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 3 | [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [NodalTheorems/InertiaSectionToExtension](../../HomologyCharacter/NodalTheorems/InertiaSectionToExtension.lean) |
 | NonsplitLocalTheorem | 2 | [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [InertiaSection/Weights](../../NonsplitLocalTheorem/InertiaSection/Weights.lean) |
 | ProPCurveGroup | 2 | [Weights/WeightsWellDefined](WeightsWellDefined.lean) → [Weights/Quotients](../../ProPCurveGroup/Weights/Quotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

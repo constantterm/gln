@@ -16,17 +16,43 @@ One exit from this directory is [ConjugationAndBaseChange](ConjugationAndBaseCha
 
 [CentralCharacterAvatars/ConjugationAndBaseChange](ConjugationAndBaseChange.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationAndBaseChange.lean](ConjugationAndBaseChange.lean#L209) at line 209
+## Statement of `glOne_eq_one_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.F8_pol.centralAvatarBaseChange_holds : ArtinGalois.Fam.F8_pol.CentralAvatarBaseChange := by
-~~~
+In this directory, [CentralCharacterAvatars.PadicRootsOfUnity](PadicRootsOfUnity.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrder.lean](FiniteOrder.lean#L22) at line 22
+- $\lbrace a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.AvatarFiniteOrderLimit.pAv_holds : ArtinGalois.Fam.AvatarFiniteOrderLimit.PAv := by
-~~~
+The conclusion is
+
+$$
+a = 1 \leftrightarrow a . \mathsf{val} \thinspace 0 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glOne_eq_one_iff
+    {a : GL (Fin 1) R} :
+    a = 1 ↔ a.val 0 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicRootsOfUnity"]
+    m1["Chebotarev<br/>FrobeniusChoice"]
+    m2["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CentralCharacterAvatars.PadicRootsOfUnity](PadicRootsOfUnity.lean) · [CentralCharacterAvatars.ChebotarevFrobeniusChoice](ChebotarevFrobeniusChoice.lean) · [CentralCharacterAvatars.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -72,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [CentralCharacterAvatars/FiniteOrderStatements](FiniteOrderStatements.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | Polarisation | 2 | [CentralCharacterAvatars/PolarizationAssemblyStatement](PolarizationAssemblyStatement.lean) → [Polarisation/Main](../Polarisation/Main.lean) |
 | CentralCharacter | 1 | [CentralCharacterAvatars/LimitStatements](LimitStatements.lean) → [CentralCharacter/LimitOfAvatars](../CentralCharacter/LimitOfAvatars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

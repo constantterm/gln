@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [IwasawaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `pow_exp`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → LocalZetaFunction.…
-~~~
+In this directory, [IwasawaIntegral.TriangularBound](TriangularBound.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularBound.lean](TriangularBound.lean#L61) at line 61
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem tri_bd (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k n) {y : GL (Fin n) (v.adicCompletion k)} (hy : y ∈ KO v n) (b : Tri n → v.adicCompletion k) {R : ℝ} (R0 : 0 ≤ R)
-~~~
+- $( \mathsf{hx} : 0 \lt x )$
+
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( ( x^{i} : \mathbb{R} ) : \mathbb{C} ) = \mathsf{exp} \thinspace ( i \cdot \mathsf{Real} . \mathsf{log} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_exp
+    {x : ℝ}
+    (hx : 0 < x)
+    (i : ℕ) :
+    ((x ^ i : ℝ) : ℂ) = exp (i * Real.log x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrationFormula"]
+    m1["TriangularBound"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IwasawaIntegral.IntegrationFormula](IntegrationFormula.lean) · [IwasawaIntegral.TriangularBound](TriangularBound.lean) · [IwasawaIntegral.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [IwasawaIntegral/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

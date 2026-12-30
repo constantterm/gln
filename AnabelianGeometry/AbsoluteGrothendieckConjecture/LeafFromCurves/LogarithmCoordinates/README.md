@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LogarithmCoordinates/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InversePair.lean](InversePair.lean#L56) at line 56
+## Statement of `subst_eq_iff`
 
-~~~lean
-theorem subst_smul_expLin (c : Cp) (lam : Fin S.g → Cp) :
-~~~
+In this directory, [LogarithmCoordinates.InversePair](InversePair.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearParts.lean](LinearParts.lean#L61) at line 61
+- $( f \thinspace g : S . \mathsf{PS} )$
 
-~~~lean
-theorem psmul_lat (a : padicRationalSpace p S.h) (n : ℕ) (ha : a ∈ S.lat n) :
-~~~
+The conclusion is
+
+$$
+\mathsf{subst} \thinspace D . \mathsf{li} \thinspace f = g \leftrightarrow f = \mathsf{subst} \thinspace D . l \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subst_eq_iff
+    (f g : S.PS) :
+    subst D.li f = g ↔ f = subst D.l g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafStatements"]
+    m1["InversePair"]
+    m2["NormalFormUniqueness"]
+    m3["LinearParts"]
+    m4["MultiplicationIterates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeafFromCurves.LeafStatements](../LeafStatements.lean) · [LogarithmCoordinates.InversePair](InversePair.lean) · [ComponentDecomposition.NormalFormUniqueness](../../PadicPeriodAnalysis/ComponentDecomposition/NormalFormUniqueness.lean) · [LogarithmCoordinates.LinearParts](LinearParts.lean) · [TaylorCoefficients.MultiplicationIterates](../TaylorCoefficients/MultiplicationIterates.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisActionOnSeries | 1 | [LogarithmCoordinates/LinearParts](LinearParts.lean) → [GaloisActionOnSeries/SemilinearAction](../GaloisActionOnSeries/SemilinearAction.lean) |
 | LeafFromCurvesAndDiscs.lean | 1 | [LogarithmCoordinates/Main](Main.lean) → [LeafFromCurves/LeafFromCurvesAndDiscs](../LeafFromCurvesAndDiscs.lean) |
 | TaylorCoefficients | 1 | [LogarithmCoordinates/InversePair](InversePair.lean) → [TaylorCoefficients/MultiplicationIterates](../TaylorCoefficients/MultiplicationIterates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

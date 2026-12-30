@@ -16,17 +16,49 @@ One exit from this directory is [Landau](Landau.lean), imported by [RankinSelber
 
 [Nonvanishing/Landau](Landau.lean) → [Pole/Convergence](../../RankinSelberg/Pole/Convergence.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Landau.lean](Landau.lean#L97) at line 97
+## Statement of `det_upper`
 
-~~~lean
-theorem singular {α β : Place F → ℂ} {A : ℂ → ℂ} (u : ∀ v ∉ S, ‖α v * β v‖ = 1) (d : DifferentiableOn ℂ A {s | 0 < s.re}) :
-~~~
+In this directory, [Nonvanishing.Twist](Twist.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $( x : R )$
 
-~~~lean
-theorem not_meanSquare_hecke [HasStandard] [HasSaving] [HasFourth] [Known.RankinSelberg] (f : Eigenform F) (ψ : Hecke F) :
-~~~
+The conclusion is
+
+$$
+\mathsf{det} \thinspace ( \mathsf{upperRightHom} \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_upper
+    (x : R) :
+    det (upperRightHom x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideles.Main"]
+    m1["Twist"]
+    m2["Characters"]
+    m3["Group"]
+    m4["Nonvanishing.Main"]
+    m5["Reflection.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ideles.Main](../../../../Foundations/Ideles/Main.lean) · [Nonvanishing.Twist](Twist.lean) · [Hecke.Characters](../../../../Foundations/Hecke/Characters.lean) · [Adelic.Group](../../Adelic/Group.lean) · [Nonvanishing.Main](Main.lean) · [Reflection.Main](../../Reflection/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Primes | 1 | [Nonvanishing/Main](Main.lean) → [Primes/Correlation](../../Primes/Correlation.lean) |
 | RankinSelberg | 1 | [Nonvanishing/Landau](Landau.lean) → [Pole/Convergence](../../RankinSelberg/Pole/Convergence.lean) |
 | Reflection | 1 | [Nonvanishing/Twist](Twist.lean) → [Reflection/Main](../../Reflection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

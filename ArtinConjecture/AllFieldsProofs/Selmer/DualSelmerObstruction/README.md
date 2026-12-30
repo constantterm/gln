@@ -16,17 +16,47 @@ One exit from this directory is [Smoothness](Smoothness.lean), imported by [Selm
 
 [DualSelmerObstruction/Smoothness](Smoothness.lean) → [LiftingObstruction/TraceZeroFiniteLayer](../LiftingObstruction/TraceZeroFiniteLayer.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smoothness.lean](Smoothness.lean#L100) at line 100
+## Statement of `smul_adj`
 
-~~~lean
-theorem smooth_traceZeroAdjointRep {x : F.G → Mat n R} (h : IsLift x) : Smooth (traceZeroAdjointRep h) := by
-~~~
+In this directory, [DualSelmerObstruction.LocalConditions](LocalConditions.lean#L240) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroupBounds.lean](DecompositionGroupBounds.lean#L27) at line 27
+- $( u : R )$
 
-~~~lean
-theorem coboundaries_le_selmerLocalCondition_le_cocycles [IsLocalRing R] [Finite R] {S : F.Lev} {P : Sol F n R} (hP : IsSol S P) (i : LevelPrime S) :
-~~~
+The conclusion is
+
+$$
+\forall M \thinspace y , \mathsf{evB} \thinspace p \thinspace n \thinspace R \thinspace ( \mathsf{smulHom} \thinspace u \thinspace M ) \thinspace y = \mathsf{evB} \thinspace p \thinspace n \thinspace R \thinspace M \thinspace ( \mathsf{smulHomD} \thinspace p \thinspace u \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smul_adj
+    (u : R) :
+    ∀ M y, evB p n R (smulHom u M) y = evB p n R M (smulHomD p u y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointModule"]
+    m1["LocalConditions"]
+    m2["DefectAnnihilation"]
+    m3["Smoothness"]
+    m4["DualCocycleLocal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualSelmerObstruction.AdjointModule](AdjointModule.lean) · [DualSelmerObstruction.LocalConditions](LocalConditions.lean) · [DualSelmerObstruction.DefectAnnihilation](DefectAnnihilation.lean) · [DualSelmerObstruction.Smoothness](Smoothness.lean) · [DualSelmerObstruction.DualCocycleLocal](DualCocycleLocal.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftingObstruction | 4 | [DualSelmerObstruction/DecompositionGroupBounds](DecompositionGroupBounds.lean) → [LiftingObstruction/TraceZeroFiniteLayer](../LiftingObstruction/TraceZeroFiniteLayer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

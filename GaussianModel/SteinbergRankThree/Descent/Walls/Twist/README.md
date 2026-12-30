@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Walls/Sh
 
 [Twist/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_dot`
 
-~~~lean
-theorem exists_twisted_wall (h : ∀ α, Nef α → Safe e α → α = (1, 0)) (α : F.S.SystemClass₂) {δ : ℝ} (p : 0 < δ) :
-~~~
+In this directory, [Twist.Cone](Cone.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L47) at line 47
+$$
+( \varphi : F . S . \mathsf{SystemClass}_{2} \to L [ \mathbb{R} ] \thinspace \mathbb{R} )
+$$
 
-~~~lean
-theorem exists_pair (h : ∀ α, Nef α → Safe e α → α = (1, 0)) (α : F.S.SystemClass₂) {ε : ℝ} (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\exists \beta , \forall \gamma , \varphi \thinspace \gamma = \mathsf{dot} \thinspace \beta \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dot
+    (φ : F.S.SystemClass₂ →L[ℝ] ℝ) :
+    ∃ β, ∀ γ, φ γ = dot β γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WallBoundCriterion"]
+    m1["Cone"]
+    m2["ZariskiDecomposition"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Twist.WallBoundCriterion](WallBoundCriterion.lean) · [Twist.Cone](Cone.lean) · [LoweringClasses.ZariskiDecomposition](../LoweringClasses/ZariskiDecomposition.lean) · [Twist.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpWalls.lean | 1 | [Twist/Main](Main.lean) → [Walls/SharpWalls](../SharpWalls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

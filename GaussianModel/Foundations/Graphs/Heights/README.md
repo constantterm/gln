@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Grap
 
 [Heights/Main](Main.lean) → [Graphs/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `Prunes.pos`
 
-~~~lean
-theorem isKernel_graph {φ : Z → ℝ} {z z' : Z} {t : ℝ} (p : IsProfile φ)
-~~~
+In this directory, [Heights.Pruning](Pruning.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L57) at line 57
+- $\lbrace m \thinspace d \thinspace r \rbrace$
 
-~~~lean
-theorem cutsOut_pullback (p : 0 < h) (z : Z) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Prunes} \thinspace m \thinspace d \thinspace r \to 0 \lt m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Prunes.pos
+    {m d r} :
+    Prunes m d r → 0 < m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PruningInduction"]
+    m1["Pruning"]
+    m2["Words"]
+    m3["TensorSlopes02"]
+    m4["SpanSheaves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Heights.PruningInduction](PruningInduction.lean) · [Heights.Pruning](Pruning.lean) · [Sites.Words](../../Sites/Words.lean) · [Slopes.TensorSlopes02](../../Slopes/TensorSlopes02.lean) · [Heights.SpanSheaves](SpanSheaves.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Integers | 1 | [Heights/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) |
 | Main.lean | 1 | [Heights/Main](Main.lean) → [Graphs/Main](../Main.lean) |
 | Motives | 1 | [Heights/Main](Main.lean) → [Crossings/Defs](../../Motives/Crossings/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

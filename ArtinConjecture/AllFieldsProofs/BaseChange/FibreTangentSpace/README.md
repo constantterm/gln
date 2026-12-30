@@ -16,17 +16,49 @@ One exit from this directory is [Derivatives](Derivatives.lean), imported by [Ba
 
 [FibreTangentSpace/Derivatives](Derivatives.lean) → [GenericPoints/Fibre](../../../AllFields/BaseChange/GenericPoints/Fibre.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Derivatives.lean](Derivatives.lean#L217) at line 217
+## Statement of `aug_mem_iff`
 
-~~~lean
-theorem maximal_le₂ {J : Ideal (Iwasawa Ω Γ)} {B : Set Γ} (hB : augIdeal Ω B ≤ J) {e e' : Γ → ℤ_[p]} (he : IsAdd e) (he' : IsAdd e')
-~~~
+In this directory, [FibreTangentSpace.Derivatives](Derivatives.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L173) at line 173
+- $( \mu : \mathsf{Iwasawa} \thinspace \Omega \thinspace \Gamma )$
 
-~~~lean
-theorem mem_nrm_layer {ψ' : F'.G → ℤ_[p]} (h : IsTwin S ψ ξ) (l : IsLayer ψ 1 ψ') {a : (S.above l.le).H}
-~~~
+The conclusion is
+
+$$
+\mathsf{aug} \thinspace \Omega \thinspace \Gamma \thinspace \mu = 0 \leftrightarrow \mu \in \mathsf{maximalIdeal} \thinspace ( \mathsf{Iwasawa} \thinspace \Omega \thinspace \Gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_mem_iff
+    (μ : Iwasawa Ω Γ) :
+    aug Ω Γ μ = 0 ↔ μ ∈ maximalIdeal (Iwasawa Ω Γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialPointLemmas"]
+    m1["Derivatives"]
+    m2["InitialPointDefs"]
+    m3["LocalRing"]
+    m4["Components"]
+    m5["Determinant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [FibreTangentSpace.Derivatives](Derivatives.lean) · [Main.InitialPointDefs](../../../AllFields/BaseChange/Main/InitialPointDefs.lean) · [IntersectionLength.LocalRing](../../../AllFields/BaseChange/IntersectionLength/LocalRing.lean) · [FibreTangentSpace.Components](Components.lean) · [FibreTangentSpace.Determinant](Determinant.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [FibreTangentSpace/Components](Components.lean) → [GenericPoints/Fibre](../../../AllFields/BaseChange/GenericPoints/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

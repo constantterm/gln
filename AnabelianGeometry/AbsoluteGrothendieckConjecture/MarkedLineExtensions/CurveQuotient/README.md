@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CurveQuotient/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `qr_trans`
 
-~~~lean
-theorem curve_quotient_is_line : AbsoluteGrothendieck.LocalLinesDensityOne.Quo_Cut p := by
-~~~
+In this directory, [CurveQuotient.FixedFieldFiniteExtension](FixedFieldFiniteExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientAlgebraicallyClosed.lean](QuotientAlgebraicallyClosed.lean#L17) at line 17
+- $( \mathsf{M0} : \mathbf{N1} \thinspace k \thinspace \mathsf{Mf} )$
 
-~~~lean
-theorem exists_quotient_coordinate_algClosed (hsem : ∀ e : Γ, ∀ s : k, am e (algebraMap k Mf s) ∈ Set.range (algebraMap k Mf))
-~~~
+- $[ \mathbf{N2} \thinspace \mathsf{M0} \thinspace \mathsf{Mf} ]$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Mf} , u \in \mathsf{M0} \land \mathsf{Transcendental} \thinspace k \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qr_trans
+    (M0 : IntermediateField k Mf)
+    [FiniteDimensional M0 Mf] :
+    ∃ u : Mf, u ∈ M0 ∧ Transcendental k u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldTheorems"]
+    m1["FixedField<br/>FiniteExtension"]
+    m2["Quotient<br/>AlgebraicallyClosed"]
+    m3["GeometricGroupComparison"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AbsoluteGrothendieckConjecture.FunctionFieldTheorems](../../FunctionFieldTheorems.lean) · [CurveQuotient.FixedFieldFiniteExtension](FixedFieldFiniteExtension.lean) · [CurveQuotient.QuotientAlgebraicallyClosed](QuotientAlgebraicallyClosed.lean) · [CurvesBelowTowers.GeometricGroupComparison](../../../ProPGrothendieckConjecture/CurvesBelowTowers/GeometricGroupComparison.lean) · [CurveQuotient.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalStep.lean | 1 | [CurveQuotient/Main](Main.lean) → [MarkedLineExtensions/LocalStep](../LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

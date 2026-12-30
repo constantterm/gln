@@ -16,17 +16,45 @@ One exit from this directory is [BrauerInduction/InducedHeckeCharacters](BrauerI
 
 [BrauerInduction/InducedHeckeCharacters](BrauerInduction/InducedHeckeCharacters.lean) → [OperationsPreservation/InducedTraces](../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BrauerInduction/InducedHeckeCharacters.lean](BrauerInduction/InducedHeckeCharacters.lean#L47) at line 47
+## Statement of `zD_symplecticCharacter_eq`
 
-~~~lean
-theorem piece (hM : Main) (hO : Ops) (hA : ArtinGalois.ArtinFamilyInduction.ArtinInductionCompatibility) {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : Loc…
-~~~
+In this subtree, [WeylIntegralMean.SymplecticTorusIntegral](WeylIntegralMean/SymplecticTorusIntegral.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BrauerInduction/IdentityOfFamilies.lean](BrauerInduction/IdentityOfFamilies.lean#L38) at line 38
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nBrauerD_holds : ArtinGalois.ConditionalReductions.NBrauerD := by
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{zD} \thinspace n ) . 1 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zD_symplecticCharacter_eq
+    {n : ℕ} :
+    ((zD n).1 : Fin n → ℤ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryTorusIntegral"]
+    m1["SymplecticTorusIntegral"]
+    m2["TracePolynomialLimits"]
+    m3["TorusContinuity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylIntegralMean.UnitaryTorusIntegral](WeylIntegralMean/UnitaryTorusIntegral.lean) · [WeylIntegralMean.SymplecticTorusIntegral](WeylIntegralMean/SymplecticTorusIntegral.lean) · [WeylIntegralMean.TracePolynomialLimits](WeylIntegralMean/TracePolynomialLimits.lean) · [WeylIntegralMean.TorusContinuity](WeylIntegralMean/TorusContinuity.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ theorem ArtinGalois.ConditionalReductions.nBrauerD_holds : ArtinGalois.Condition
 | Assembly | 8 | [BrauerInduction/BrauerTheorem](BrauerInduction/BrauerTheorem.lean) → [InductionBaseChange/Main](../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 8 | [Burnside/Main](Burnside/Main.lean) → [DegreeDecomposition/IntegralLevel](../AutomorphicForms/DegreeDecomposition/IntegralLevel.lean) |
 | GaloisRepresentations | 5 | [BrauerInduction/InducedHeckeCharacters](BrauerInduction/InducedHeckeCharacters.lean) → [OperationsPreservation/InducedTraces](../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

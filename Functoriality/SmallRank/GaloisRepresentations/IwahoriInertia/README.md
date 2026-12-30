@@ -16,17 +16,58 @@ One exit from this directory is [CyclotomicCharacter](CyclotomicCharacter.lean),
 
 [IwahoriInertia/CyclotomicCharacter](CyclotomicCharacter.lean) → [ResidualHypotheses/Statements](../ResidualHypotheses/Statements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacter.lean](CyclotomicCharacter.lean#L279) at line 279
+## Statement of `ex_fn`
 
-~~~lean
-theorem galoisInertiaSeparatedBlocks_of (hrt : RtU) (hA : IwahoriInertiaTraces.IwahoriInertiaEigenvaluesRootsOfUnity) (hB : IwahoriInertiaTraces.IwahoriInertiaTraceCongruence) : GaloisInertiaSeparatedBl…
-~~~
+In this directory, [IwahoriInertia.CyclotomicCharacter](CyclotomicCharacter.lean#L227) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnlinkedCharacters.lean](UnlinkedCharacters.lean#L61) at line 61
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ps_gen (hJ : TameTaylorWilesSystems.T.Jac) (hL : TameTaylorWilesSystems.T.PrincipalSeriesOfTraces) (hGP : UnitaryTraceFormula.GaloisPrincipalSeriesSplit) (hG : BaseChangeAndInduction.Glob) {l a …
-~~~
+- $( s : \mathsf{Multiset} \thinspace \alpha )$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : s . \mathsf{card} = n )$
+
+The conclusion is
+
+$$
+\exists f : \mathsf{Fin} \thinspace n \to \alpha , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace f = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_fn
+    {α : Type}
+    (s : Multiset α)
+    {n : ℕ}
+    (h : s.card = n) :
+    ∃ f : Fin n → α, Finset.univ.val.map f = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SolubleDescent"]
+    m1["CyclotomicCharacter"]
+    m2["PlacesAndInertia"]
+    m3["Statements"]
+    m4["Main"]
+    m5["RootsOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphy.SolubleDescent](../Automorphy/SolubleDescent.lean) · [IwahoriInertia.CyclotomicCharacter](CyclotomicCharacter.lean) · [DiagonalCurves.PlacesAndInertia](../../Curves/DiagonalCurves/PlacesAndInertia.lean) · [LocalGlobalTorsion.Statements](../LocalGlobalTorsion/Statements.lean) · [IwahoriInertia.Main](Main.lean) · [IwahoriInertia.RootsOfUnity](RootsOfUnity.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [IwahoriInertia/UnlinkedCharacters](UnlinkedCharacters.lean) → [LocalGlobalCompatibility/SemistableAllWeights](../../../../Reciprocity/RegularWeight/Assembly/LocalGlobalCompatibility/SemistableAllWeights.lean) |
 | LocalGlobalUnramified | 1 | [IwahoriInertia/TraceCongruence](TraceCongruence.lean) → [LocalGlobalUnramified/FontaineLaffailleClause](../LocalGlobalUnramified/FontaineLaffailleClause.lean) |
 | ResidualHypotheses | 1 | [IwahoriInertia/CyclotomicCharacter](CyclotomicCharacter.lean) → [ResidualHypotheses/Statements](../ResidualHypotheses/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

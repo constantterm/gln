@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [SpecialFibre/Win
 
 [Charts/Main](Main.lean) → [Windows/Main](../Windows/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `exists_swap`
 
-~~~lean
-theorem IsAlgebraic.thick : (al.charts ι).Thick := fun a => (al.bezoutWitnessCostOfAlgebraic ι).thick a
-~~~
+In this directory, [Charts.TensorToDirectSum](TensorToDirectSum.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( A : N \to L . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-structure IsNorm (Λ : L.Mod κ) : Prop where
-~~~
+- $( g )$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists f : L . \mathsf{Map} \thinspace \mathsf{Unit} \thinspace \mathsf{Unit} , \forall i , \mathsf{dist} \thinspace ( f . \mathsf{image} \thinspace ( \mathsf{perm} \thinspace g \thinspace ( A \thinspace i ) ) ) \thinspace ( A \thinspace i ) \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_swap
+    (A : N → L.Sub Unit)
+    (g)
+    (e : 0 < ε) :
+    ∃ f : L.Map Unit Unit, ∀ i, dist (f.image (perm g (A i))) (A i) ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixture"]
+    m1["TensorToDirectSum"]
+    m2["ExactIsomorphism"]
+    m3["SubfieldConstants"]
+    m4["Majority"]
+    m5["TestPullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Mixture](../../../../MaassForms/RichFields/Mixture.lean) · [Charts.TensorToDirectSum](TensorToDirectSum.lean) · [RichFields.ExactIsomorphism](../../../../MaassForms/RichFields/ExactIsomorphism.lean) · [RichFields.SubfieldConstants](../../../../MaassForms/RichFields/SubfieldConstants.lean) · [Charts.Majority](Majority.lean) · [Charts.TestPullback](TestPullback.lean)
 
 ## Files here
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Polynomials | 2 | [Charts/BezoutTransfer](BezoutTransfer.lean) → [Model/FieldIndependence](../Polynomials/Model/FieldIndependence.lean) |
 | Windows | 2 | [Charts/Main](Main.lean) → [Windows/Main](../Windows/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

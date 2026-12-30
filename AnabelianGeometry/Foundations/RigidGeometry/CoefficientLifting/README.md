@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CoefficientLifting/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_oneUnit_class_eq`
 
-~~~lean
-theorem LtL_W2_holds (hN1 : N1) (hN2 : N2) : W2 := by
-~~~
+In this directory, [CoefficientLifting.LiftOnClasses](LiftOnClasses.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftOnClasses.lean](LiftOnClasses.lean#L87) at line 87
+- $( \mathsf{hN1} : \mathsf{N1} )$
 
-~~~lean
-theorem lift_iff_forall_isClassLift {l : ℕ} (ψ : C.toCe.Z l →+ C'.toCe.Z l) :
-~~~
+- $\lbrace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{NormedCommRing} \thinspace K ]$
+
+- $( C : \mathsf{Ce} \thinspace K )$
+
+- $\lbrace g : C . Q \rbrace$
+
+- $( \mathsf{hg} : g \in C . G \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists u , \mathsf{U1} \thinspace u \land C . \mathsf{cl} \thinspace u = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_oneUnit_class_eq
+    (hN1 : N1)
+    {K : Type}
+    [NormedCommRing K]
+    (C : Ce K)
+    {g : C.Q}
+    (hg : g ∈ C.G 1) :
+    ∃ u, U1 u ∧ C.cl u = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WellDefined"]
+    m1["LiftOnClasses"]
+    m2["Main"]
+    m3["CurveOverSubring"]
+    m4["InverseRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CoefficientLifting.WellDefined](WellDefined.lean) · [CoefficientLifting.LiftOnClasses](LiftOnClasses.lean) · [CoefficientLifting.Main](Main.lean) · [TiltLegendreCurve.CurveOverSubring](../../PadicHodgeTheory/TiltLegendreCurve/CurveOverSubring.lean) · [TiltMap.InverseRelation](../TiltMap/InverseRelation.lean)
 
 ## Files here
 
@@ -64,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TiltMap | 3 | [CoefficientLifting/TailBound](TailBound.lean) → [TiltMap/TeichmullerParameter](../TiltMap/TeichmullerParameter.lean) |
 | Assembly | 1 | [CoefficientLifting/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | EllipticCurves | 1 | [CoefficientLifting/Existence](Existence.lean) → [GaloisEquivariance/Part01](../../EllipticCurves/GaloisEquivariance/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

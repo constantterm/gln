@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [UltraproductPlaces/Main](Main.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `rep`
 
-~~~lean
-theorem limit_places_eq_ultraproduct_places {g : ℤ} (H0 : HypPlaces g) (H1 : HypOnePole g) (H2 : HypPoleBound g)
-~~~
+In this directory, [UltraproductPlaces.Membership](Membership.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L84) at line 84
+- $( x : \mathsf{UP} \thinspace U \thinspace L )$
 
-~~~lean
-theorem mem_limitPlaceSet_iff (hS : (S : Set (UP U L)) = BoundedDegreeClasses (k := k) U) (P : ∀ i, B.HPlace (k i) (L i))
-~~~
+The conclusion is
+
+$$
+\exists f : \forall i , L \thinspace i , \mathsf{mk} \thinspace U \thinspace f = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep
+    (x : UP U L) :
+    ∃ f : ∀ i, L i, mk U f = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Membership"]
+    m2["FunctionFieldStatement"]
+    m3["BoundedDegreeField"]
+    m4["ValuationSubring"]
+    m5["CommonPole"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultraproduct.Defs](../../FieldTheory/Ultraproduct/Defs.lean) · [UltraproductPlaces.Membership](Membership.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [Ultralimit.BoundedDegreeField](../../FieldTheory/Ultralimit/BoundedDegreeField.lean) · [UltraproductPlaces.ValuationSubring](ValuationSubring.lean) · [UltraproductPlaces.CommonPole](CommonPole.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [UltraproductPlaces/Main](Main.lean) → [Ultralimit/Places](../../FieldTheory/Ultralimit/Places.lean) |
 | LimitField | 1 | [UltraproductPlaces/Membership](Membership.lean) → [LimitField/CoordinatewisePlaces](../LimitField/CoordinatewisePlaces.lean) |
 | Poles | 1 | [UltraproductPlaces/Main](Main.lean) → [Poles/PoleCount](../Poles/PoleCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

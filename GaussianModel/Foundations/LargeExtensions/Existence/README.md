@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Existence/Main](Main.lean) → [Integers/ThetaCodeExistence](../../Integers/ThetaCodeExistence.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `one`
 
-~~~lean
-theorem exists_large {P : Type} [Infinite P] (π : PrimeDivisors L P) (s : (Neutral : Class L).HasSwaps) :
-~~~
+In this directory, [Existence.RichSets](RichSets.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relations.lean](Relations.lean#L163) at line 163
+- $( c : \mathsf{El} \thinspace m )$
 
-~~~lean
-theorem exists_emb (C : Class m.N) (named : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : m.N.Sub ι⦄, C X → ∃ a ∈ t, a.get ι = X) :
-~~~
+The conclusion is
+
+$$
+\exists g : \mathsf{El} \thinspace m \to \mathsf{El} \thinspace m , \mathsf{Keeps} \thinspace \lbrace c \rbrace \thinspace g \land g \thinspace c \in t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one
+    (c : El m) :
+    ∃ g : El m → El m, Keeps {c} g ∧ g c ∈ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relations"]
+    m1["RichSets"]
+    m2["Substructure"]
+    m3["Countable"]
+    m4["Limits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Existence.Relations](Relations.lean) · [Existence.RichSets](RichSets.lean) · [Existence.Substructure](Substructure.lean) · [Classes.Countable](../../Classes/Countable.lean) · [Existence.Limits](Limits.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 2 | [Existence/Main](Main.lean) → [GaloisCurves/DivisorCopies](../../Motives/GaloisCurves/DivisorCopies.lean) |
 | Integers | 1 | [Existence/Main](Main.lean) → [Integers/ThetaCodeExistence](../../Integers/ThetaCodeExistence.lean) |
 | MaassForms | 1 | [Existence/Substructure](Substructure.lean) → [Field/FactorExchange](../../../MaassForms/RemoteFields/Field/FactorExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Reciprocity](Reciprocity.lean), imported by [St
 
 [Parameters/Reciprocity](Reciprocity.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Reciprocity.lean](Reciprocity.lean#L150) at line 150
+## Statement of `par`
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K := by
-~~~
+In this directory, [Parameters.Theorem](Theorem.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorem.lean](Theorem.lean#L206) at line 206
+- $[ \mathsf{Footing} ]$
 
-~~~lean
-theorem group [Footing] (W : CommonWitness) (K : Type) [Field K] [NumberField K] (g : Good K) : Group Good W.L K := ⟨fun ε a => by
-~~~
+- $( \mathsf{hA} : \mathsf{IsAbsolute} \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{HasParameter} \thinspace W . L \thinspace \varepsilon \thinspace a \leftrightarrow \mathsf{Represents} \thinspace \Theta \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem par
+    [Footing]
+    (hA : IsAbsolute N) :
+    HasParameter W.L ε a ↔ Represents Θ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanUniqueness"]
+    m1["Parameters.Theorem"]
+    m2["FrobeniusElements"]
+    m3["Footing"]
+    m4["Complements.Theorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Parameters.ArchimedeanUniqueness](ArchimedeanUniqueness.lean) · [Parameters.Theorem](Theorem.lean) · [Parameters.FrobeniusElements](FrobeniusElements.lean) · [Parts.Footing](../../Parts/Footing.lean) · [Complements.Theorem](../Complements/Theorem.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complements | 4 | [Parameters/Reciprocity](Reciprocity.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
 | Varieties | 4 | [Parameters/Reciprocity](Reciprocity.lean) → [Varieties/EllipticCurves](../Varieties/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

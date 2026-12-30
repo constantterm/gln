@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Copies/Main
 
 [Rigidity/Main](Main.lean) → [Copies/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `weight_pos`
 
-~~~lean
-theorem exists_rigid {X : Sys B.Ω} (x : B.V.Finite X) {ε : ℝ} (e : 0 < ε) :
-~~~
+In this directory, [Rigidity.Ruzsa](Ruzsa.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RuzsaInequalitySets.lean](RuzsaInequalitySets.lean#L35) at line 35
+- $( z : 0 \lt \delta )$
 
-~~~lean
-theorem eventually_radius_le (sharp : V.IsSharp) (h : Nef H) (one : H ⬝ H = 1) (x : V.Finite X) (z : 0 < η) (d : 0 < δ) (n : ℕ) :
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+0 \lt \mathsf{weight} \thinspace \delta \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_pos
+    (z : 0 < δ)
+    (i) :
+    0 < weight δ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HullLimitsPrice"]
+    m1["Rigidity.Ruzsa"]
+    m2["Volume.Ruzsa"]
+    m3["RuzsaInequalitySets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Volume.HullLimitsPrice](../../../../HodgeIndex/Volume/HullLimitsPrice.lean) · [Rigidity.Ruzsa](Ruzsa.lean) · [Volume.Ruzsa](../../../../HodgeIndex/Volume/Ruzsa.lean) · [Rigidity.RuzsaInequalitySets](RuzsaInequalitySets.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Rigidity/Main](Main.lean) → [Copies/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

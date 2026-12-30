@@ -16,17 +16,48 @@ One exit from this directory is [Eigencochain](Eigencochain.lean), imported by [
 
 [Eigenvector/Eigencochain](Eigencochain.lean) → [WildClass/Eigenvector](../Eigenvector.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Eigencochain.lean](Eigencochain.lean#L104) at line 104
+## Statement of `exists_shift_ne`
 
-~~~lean
-theorem exists_eigencochain : ∃ V ∈ 𝓝 (1 : G), ∀ w, IsEven w → 0 ≤ w → w.support ⊆ V → 0 < ∫ u, w u → Nonempty (Eigencochain f w) := by
-~~~
+In this directory, [Eigenvector.Eigencochain](Eigencochain.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantPart.lean](InvariantPart.lean#L49) at line 49
+- $( m : F \in \mathsf{span} \thinspace f )$
 
-~~~lean
-theorem exists_ofType {y} (t : A.IsTrue y) (gram : ∀ a b, A.act a y ⬝ A.act b y = -(κ * ⟪v a, v b⟫ + d)) (d0 : 0 ≤ d) (k0 : κ ≠ 0) (moves : ∃ g, v g ≠ v 1) :
-~~~
+- $( n : F \ne 0 )$
+
+The conclusion is
+
+$$
+\exists g , \mathsf{shift} \thinspace g \thinspace F \ne F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift_ne
+    (m : F ∈ span f)
+    (n : F ≠ 0) :
+    ∃ g, shift g F ≠ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactOperator"]
+    m1["Eigencochain"]
+    m2["StrongApproximation"]
+    m3["Eigenvector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Eigenvector.CompactOperator](CompactOperator.lean) · [Eigenvector.Eigencochain](Eigencochain.lean) · [ArithmeticGroup.StrongApproximation](../../../ArithmeticGroup/StrongApproximation.lean) · [WildClass.Eigenvector](../Eigenvector.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Eigenvector.lean | 2 | [Eigenvector/Eigencochain](Eigencochain.lean) → [WildClass/Eigenvector](../Eigenvector.lean) |
 | Minors | 1 | [Eigenvector/SymmetricWeights](SymmetricWeights.lean) → [Spectral/CompactConvolution](../../Minors/Spectral/CompactConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

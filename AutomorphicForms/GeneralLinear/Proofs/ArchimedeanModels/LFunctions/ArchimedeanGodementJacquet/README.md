@@ -16,17 +16,50 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [Ge
 
 [ArchimedeanGodementJacquet/Convergence](Convergence.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L22) at line 22
+## Statement of `root_bd`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_kl → ArchimedeanRankinSelberg.PrincipalSeriesWeakEquation₂ → ArchimedeanParameters.St_nz → KernelOperatorStatement → St_fkG → WhittakerCoefficientCommutes…
-~~~
+In this directory, [ArchimedeanGodementJacquet.CuspidalClass](CuspidalClass.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalClass.lean](CuspidalClass.lean#L19) at line 19
+- $( q : \mathbb{C} [ X ] )$
 
-~~~lean
-theorem main : ArchimedeanParameters.St_nz → KernelOperatorPreservesInvariantSpace → KernelAnnihilationTransfer → WhittakerCoefficientCommutesWithKernel → ClassWhittakerCoefficientNonzero → ArchimedeanW…
-~~~
+- $( \mathsf{hq} : q \ne 0 )$
+
+The conclusion is
+
+$$
+\exists R : \mathbb{R} , \forall s : \mathbb{C} , R \lt s . \mathsf{re} \to q . \mathsf{eval} \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_bd
+    (q : ℂ[X])
+    (hq : q ≠ 0) :
+    ∃ R : ℝ, ∀ s : ℂ, R < s.re → q.eval s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnihilatingKernel"]
+    m1["CuspidalClass"]
+    m2["ZetaDerivatives"]
+    m3["InducedModel"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArchimedeanGodementJacquet.AnnihilatingKernel](AnnihilatingKernel.lean) · [ArchimedeanGodementJacquet.CuspidalClass](CuspidalClass.lean) · [ArchimedeanModels.ZetaDerivatives](../../../../ArchimedeanModels/ZetaDerivatives.lean) · [WhittakerModel.InducedModel](../../RealGroups/WhittakerModel/InducedModel.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -83,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 13 | [ArchimedeanGodementJacquet/Convergence](Convergence.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [ArchimedeanGodementJacquet/Transposition](Transposition.lean) → [GaugeFunctions/TransposeInverseIntegral](../../../ArchimedeanConverse/GaugeFunctions/TransposeInverseIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

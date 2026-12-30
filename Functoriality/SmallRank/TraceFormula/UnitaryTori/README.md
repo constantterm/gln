@@ -16,17 +16,48 @@ One exit from this directory is [CentraliserProperness](CentraliserProperness.le
 
 [UnitaryTori/CentraliserProperness](CentraliserProperness.lean) → [UnitaryClasses/MinimalPolynomialFactorisations](../UnitaryClasses/MinimalPolynomialFactorisations.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentraliserProperness.lean](CentraliserProperness.lean#L57) at line 57
+## Statement of `eis_coeff_lt`
 
-~~~lean
-theorem twistedConj_on_centralizer_of_elliptic : ConjugationProperness.MatrixTorusProper := fun _ _ _ _ _ _ _ _ _ _ _ _ A _ _ _ _ => torPrp A (by omega)
-~~~
+In this directory, [UnitaryTori.UnitaryDeterminantEisenstein](UnitaryDeterminantEisenstein.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CMNormProperness.lean](CMNormProperness.lean#L272) at line 272
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem conjugateNormHom_ker_cocompact : ∃ Q : Set (ProductFiniteAdeles K)ˣ, IsCompact Q ∧ ∀ u ∈ (ConjugateNormHom K).ker, ∃ t : (∀ j, K j)ˣ, star t.val * t.val = 1 ∧ ∃ q ∈ Q,
-~~~
+- $( \mathsf{hn} : n \lt N )$
+
+The conclusion is
+
+$$
+\exists b , ( \mathsf{eis} \thinspace N \thinspace p ) . \mathsf{coeff} \thinspace n = p \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eis_coeff_lt
+    {n : ℕ}
+    (hn : n < N) :
+    ∃ b, (eis N p).coeff n = p * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryDeterminant<br/>Eisenstein"]
+    m1["Classes"]
+    m2["StrongApproximation"]
+    m3["GeometricSide"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[UnitaryTori.UnitaryDeterminantEisenstein](UnitaryDeterminantEisenstein.lean) · [ParabolicDescent.Classes](../ParabolicDescent/Classes.lean) · [AlgebrasWithInvolution.StrongApproximation](../../Adeles/AlgebrasWithInvolution/StrongApproximation.lean) · [UnitaryGroups.GeometricSide](../../Assembly/UnitaryGroups/GeometricSide.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 2 | [UnitaryTori/HermitianCommutant](HermitianCommutant.lean) → [LocalMatching/IwahoriSubgroup](../../PadicGroups/LocalMatching/IwahoriSubgroup.lean) |
 | UnitaryClasses | 2 | [UnitaryTori/CentraliserProperness](CentraliserProperness.lean) → [UnitaryClasses/MinimalPolynomialFactorisations](../UnitaryClasses/MinimalPolynomialFactorisations.lean) |
 | UnitaryGeometricSide | 2 | [UnitaryTori/CentraliserProperness](CentraliserProperness.lean) → [UnitaryGeometricSide/Properness](../UnitaryGeometricSide/Properness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

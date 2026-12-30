@@ -16,17 +16,51 @@ One exit from this directory is [Part01](Part01.lean), imported by [AbsoluteGrot
 
 [Preliminaries/Part01](Part01.lean) → [GenusBound/Hypotheses](../../Hypotheses.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L15) at line 15
+## Statement of `cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime`
 
-~~~lean
-theorem hyperplaneClassEigensectionValues_of_valuesAtZero₂_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) (hY : W80.EigensectionValuesAtZeroAtEveryPrime p) : HyperplaneClassEigensectionValuesAtEve…
-~~~
+In this directory, [Preliminaries.Part02](Part02.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L14) at line 14
+- $( h : \mathbf{N1} . \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `TowerFormsPoints`, $\mathbf{N2}$ denotes `CuspClassesMultiplicityOneAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime
+    (h : TowerFormsPoints.InAtEveryPrime p) :
+    CuspClassesMultiplicityOneAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.MultiplicityOne.Preliminaries.Part02"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.MultiplicityOne.Preliminaries.Part02"]
+    m3["CuspClassStatements"]
+    m4["Hypotheses"]
+    m5["SingleClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.Main](../../../TowersToLine/Main.lean) · [Preliminaries.Part02](Part02.lean) · [Preliminaries.Part02](../../../../../AbsoluteGrothendieckConjecture/GenusBound/MultiplicityOne/Preliminaries/Part02.lean) · [AnyGenus.CuspClassStatements](../../../AnyGenus/CuspClassStatements.lean) · [GenusBound.Hypotheses](../../Hypotheses.lean) · [MultiplicityOne.SingleClass](../SingleClass.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusUpperBound.lean | 1 | [Preliminaries/Part01](Part01.lean) → [MultiplicityOne/GenusUpperBound](../GenusUpperBound.lean) |
 | SingleClass.lean | 1 | [Preliminaries/Part02](Part02.lean) → [MultiplicityOne/SingleClass](../SingleClass.lean) |
 | WeightOneInjectivity | 1 | [Preliminaries/Part01](Part01.lean) → [WeightOneInjectivity/Main](../../WeightOneInjectivity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [ConstantsRing](ConstantsRing.lean), imported by
 
 [FixedRootCount/ConstantsRing](ConstantsRing.lean) → [RootReduction/Congruences](../../Valuations/RootReduction/Congruences.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantsRing.lean](ConstantsRing.lean#L16) at line 16
+## Statement of `exists_map_subtype_eq_of_coeff_mem₄`
 
-~~~lean
-theorem rc1KRing_holds : ConstantsFormRing := by
-~~~
+In this directory, [FixedRootCount.IrreducibleFactorSum](IrreducibleFactorSum.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
 
-~~~lean
-def rc1Cnt {p : ℕ} [Fact p.Prime] (F : Polynomial (HE.RatFuncZModClosure p)) (x : HE.RatFuncZModGaloisGroup p) : ℕ :=
-~~~
+- $( i : \mathbb{N} )$
+
+- $( A : D . \mathsf{Om} [ X ] )$
+
+- $( \mathsf{hA} : \forall n , A . \mathsf{coeff} \thinspace n \in D . R \thinspace i )$
+
+The conclusion is
+
+$$
+\exists A^{\prime} : ( D . R \thinspace i ) [ X ] , A^{\prime} . \mathsf{map} \thinspace ( D . R \thinspace i ) . \mathsf{subtype} = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_subtype_eq_of_coeff_mem₄
+    (D : HE.Datum K)
+    (i : ℕ)
+    (A : D.Om[X])
+    (hA : ∀ n, A.coeff n ∈ D.R i) :
+    ∃ A' : (D.R i)[X], A'.map (D.R i).subtype = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparableEvaluation"]
+    m1["IrreducibleFactorSum"]
+    m2["DegreeInduction"]
+    m3["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FixedRootCount.SeparableEvaluation](SeparableEvaluation.lean) · [FixedRootCount.IrreducibleFactorSum](IrreducibleFactorSum.lean) · [FixedRootCount.DegreeInduction](DegreeInduction.lean) · [FixedRootCount.Main02](Main02.lean)
 
 ## Files here
 
@@ -75,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 10 | [FixedRootCount/ConstantsRing](ConstantsRing.lean) → [RootReduction/Congruences](../../Valuations/RootReduction/Congruences.lean) |
 | FundamentalGroups | 2 | [FixedRootCount/Main](Main.lean) → [FrobeniusCorrespondenceOneClass/Main](../../FundamentalGroups/FrobeniusCorrespondenceOneClass/Main.lean) |
 | Assembly | 1 | [FixedRootCount/Main02](Main02.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

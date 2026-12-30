@@ -16,17 +16,55 @@ One exit from this directory is [DescentLemmas](DescentLemmas.lean), imported by
 
 [ConstantExtension/DescentLemmas](DescentLemmas.lean) → [KummerGroupCount/Main](../../Curves/KummerGroupCount/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DescentLemmas.lean](DescentLemmas.lean#L442) at line 442
+## Statement of `exists_eq_const_of_isDivOf_zero`
 
-~~~lean
-theorem CPDesc_tau_fix_adjoin {A : Finset k} {n : ConstantPreservingAut₃ k F} (hn : GaloisFixesBaseFunctionField₂ (F₀ := F₀) n)
-~~~
+In this directory, [ConstantExtension.DescentLemmas](DescentLemmas.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAboveStatements.lean](PlacesAboveStatements.lean#L11) at line 11
+- $( \mathsf{hL} : \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace F ) ) = 1 )$
 
-~~~lean
-def ZeroDivisorDegreeEqFinrank : Prop :=
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace 0 )$
+
+The conclusion is
+
+$$
+\exists c : k , f = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_const_of_isDivOf_zero
+    (hL : Module.finrank k (LSp (0 : HDiv k F)) = 1)
+    {f : F}
+    (hf : IsDivOf k F f 0) :
+    ∃ c : k, f = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["DescentLemmas"]
+    m2["CurveStatements.<br/>DescentOfClasses"]
+    m3["ConstantExtension.<br/>DescentOfClasses"]
+    m4["Main"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveStatements.BasicProperties](../CurveStatements/BasicProperties.lean) · [ConstantExtension.DescentLemmas](DescentLemmas.lean) · [CurveStatements.DescentOfClasses](../CurveStatements/DescentOfClasses.lean) · [ConstantExtension.DescentOfClasses](DescentOfClasses.lean) · [KummerGroupCount.Main](../../Curves/KummerGroupCount/Main.lean) · [WeilPairing.Basic](../../Curves/Curves/WeilPairing/Basic.lean)
 
 ## Files here
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [ConstantExtension/DescentLemmas](DescentLemmas.lean) → [KummerCoverTrace/TorsionModule](../../TraceFormula/KummerCoverTrace/TorsionModule.lean) |
 | Families | 1 | [ConstantExtension/DescentLemmas](DescentLemmas.lean) → [DefinableFunctions/FunctionDegree](../../Families/DefinableFunctions/FunctionDegree.lean) |
 | RigidGeometry | 1 | [ConstantExtension/GenusLemmas](GenusLemmas.lean) → [AbelTheorem/SpanOfReductions](../../RigidGeometry/AbelTheorem/SpanOfReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

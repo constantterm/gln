@@ -16,17 +16,60 @@ One exit from this directory is [KrullDimensionOneQuotientAvoiding](KrullDimensi
 
 [LocalRings/KrullDimensionOneQuotientAvoiding](KrullDimensionOneQuotientAvoiding.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullDimensionOneQuotientAvoiding.lean](KrullDimensionOneQuotientAvoiding.lean#L148) at line 148
+## Statement of `eq_bot_of_height_eq_zero`
 
-~~~lean
-theorem IsLocalRing.exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
-~~~
+In this directory, [LocalRings.KrullDimensionOneQuotientAvoiding](KrullDimensionOneQuotientAvoiding.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallExtensionFibreProduct.lean](SmallExtensionFibreProduct.lean#L375) at line 375
+- $\lbrace R : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem IsLocalRing.exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsDomain} \thinspace R ]$
+
+- $\lbrace q : \mathsf{Ideal} \thinspace R \rbrace$
+
+- $[ q . \mathsf{IsPrime} ]$
+
+- $( h : q . \mathsf{height} = 0 )$
+
+The conclusion is
+
+$$
+q = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_bot_of_height_eq_zero
+    {R : Type u}
+    [CommRing R]
+    [IsDomain R]
+    {q : Ideal R}
+    [q.IsPrime]
+    (h : q.height = 0) :
+    q = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["KrullDimensionOne<br/>QuotientAvoiding"]
+    m2["DiscreteValuation<br/>Completion"]
+    m3["ResidueUniversallyClosed<br/>DiscreteValuationCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [LocalRings.KrullDimensionOneQuotientAvoiding](KrullDimensionOneQuotientAvoiding.lean) · [UnitaryShimuraVariety.DiscreteValuationCompletion](../../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) · [Morphisms.ResidueUniversallyClosedDiscreteValuationCriterion](../../Schemes/Morphisms/ResidueUniversallyClosedDiscreteValuationCriterion.lean)
 
 ## Files here
 
@@ -55,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Schemes | 4 | [LocalRings/KrullDimensionOneQuotientAvoiding](KrullDimensionOneQuotientAvoiding.lean) → [Morphisms/ResidueUniversallyClosedDiscreteValuationCriterion](../../Schemes/Morphisms/ResidueUniversallyClosedDiscreteValuationCriterion.lean) |
 | AbelianVarieties | 2 | [LocalRings/ResidueSmallExtensionKernel](ResidueSmallExtensionKernel.lean) → [GroupLawLifting/JacobianLiftAlongSmallExtension](../../AbelianVarieties/GroupLawLifting/JacobianLiftAlongSmallExtension.lean) |
 | Functoriality | 1 | [LocalRings/KrullDimensionOneQuotientAvoiding](KrullDimensionOneQuotientAvoiding.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../../../../Functoriality/SmallRank/Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

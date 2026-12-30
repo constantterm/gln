@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Elimination/In
 
 [IntegralExtension/Basic](Basic.lean) → [Integral/Growth](../../Elimination/Integral/Growth.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L65) at line 65
+## Statement of `IsReduction.le_integralClosure`
 
-~~~lean
-theorem IsIntegral.isAlmostIntegral_of_mem_closure {Ω : Type*} [Field Ω] {R : Subring Ω} {s : Ω}
-~~~
+In this directory, [IntegralExtension.Ideal](Ideal.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugate.lean](Conjugate.lean#L108) at line 108
+- $( h : J . \mathsf{IsReduction} \thinspace I )$
 
-~~~lean
-theorem Subfield.mem_of_forall_smul_eq {Ω G : Type*} [Field Ω] [CharZero Ω] [Group G]
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+I \le J . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsReduction.le_integralClosure
+    (h : J.IsReduction I) :
+    I ≤ J.integralClosure
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Ideal"]
+    m2["IntegralDependence"]
+    m3["ValuativeCriteria"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [IntegralExtension.Ideal](Ideal.lean) · [OneDenominator.IntegralDependence](../../../GaussianModel/AbcAndZeta/WittVanishing/OneDenominator/IntegralDependence.lean) · [AbsoluteValue.ValuativeCriteria](../../Valuation/AbsoluteValue/ValuativeCriteria.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Field | 1 | [IntegralExtension/Conjugate](Conjugate.lean) → [Automorphism/Galois](../../Field/Automorphism/Galois.lean) |
 | GaussianModel | 1 | [IntegralExtension/Ideal](Ideal.lean) → [OneDenominator/IntegralDependence](../../../GaussianModel/AbcAndZeta/WittVanishing/OneDenominator/IntegralDependence.lean) |
 | LaurentSeries | 1 | [IntegralExtension/Basic](Basic.lean) → [LaurentSeries/Convergent](../../LaurentSeries/Convergent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

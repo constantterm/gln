@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Varieties/Produc
 
 [Descent/Defs](Defs.lean) → [Product/FlatCycleProduct](../Product/FlatCycleProduct.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `mem_kernel`
 
-~~~lean
-theorem IsCycle.mem_rational [Fintype α] {W : Problem S F α} (h : γ.IsCycle W) (c : W.Countable) : γ.cl X W ∈ γ.rational X :=
-~~~
+In this directory, [Descent.Acyclic](Acyclic.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace g : \iota \to N \rbrace$
 
-~~~lean
-theorem rational_eq_top [IsHard (lin F)] [AlgClosed F] [γ.HasSections] : γ.rational X = ⊤ := by
-~~~
+- $\lbrace m \rbrace$
+
+The conclusion is
+
+$$
+m \in \mathsf{kernel} \thinspace g \leftrightarrow \forall i , m \cdot g \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kernel
+    {g : ι → N}
+    {m} :
+    m ∈ kernel g ↔ ∀ i, m * g i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceExtensions"]
+    m1["Acyclic"]
+    m2["ChangeOfAxes"]
+    m3["SplitComplex"]
+    m4["Regular"]
+    m5["Morita"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.SubspaceExtensions](SubspaceExtensions.lean) · [Descent.Acyclic](Acyclic.lean) · [Jets.ChangeOfAxes](../Jets/ChangeOfAxes.lean) · [Jets.SplitComplex](../Jets/SplitComplex.lean) · [Descent.Regular](Regular.lean) · [Descent.Morita](Morita.lean)
 
 ## Subdirectories
 
@@ -110,5 +145,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilCohomology | 2 | [Descent/Main](Main.lean) → [WeilCohomology/CyclesAndBundles](../WeilCohomology/CyclesAndBundles.lean) |
 | Arakelov | 1 | [Descent/Main](Main.lean) → [CycleModels/ClosedFormFunctional](../../Arakelov/Currents/CycleModels/ClosedFormFunctional.lean) |
 | Product | 1 | [Descent/Defs](Defs.lean) → [Product/FlatCycleProduct](../Product/FlatCycleProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

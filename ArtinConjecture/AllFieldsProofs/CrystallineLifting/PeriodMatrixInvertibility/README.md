@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [PeriodMatrixInvertibility/Main](Main.lean) → [CrystallinityFromPeriods/InvertiblePeriodMatrix](../CrystallinityFromPeriods/InvertiblePeriodMatrix.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L153) at line 153
+## Statement of `coe_algebraMap_integers`
 
-~~~lean
-theorem exists_mul_eq_period_pow_smul_one (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] {N : ℕ} (H : Subgroup (Γ p)) (hH : IsOpen (H : Set (Γ p)))
-~~~
+In this directory, [PeriodMatrixInvertibility.NormOfDeterminant](NormOfDeterminant.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormOfDeterminant.lean](NormOfDeterminant.lean#L61) at line 61
+- $( a : \mathsf{OE} \thinspace E )$
 
-~~~lean
-theorem norm_det_eta {N : ℕ} (M : Matrix (Fin N) (Fin N) E) (r : Matrix (Fin N) (Fin N) (OE E)) (k : ℕ)
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{algebraMap} \thinspace ( \mathsf{OE} \thinspace E ) \thinspace E \thinspace a : E ) : \mathsf{Qp} \thinspace p ) = ( a : \mathsf{Qp} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_algebraMap_integers
+    (a : OE E) :
+    ((algebraMap (OE E) E a : E) : Qp p) = (a : Qp p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Spanning"]
+    m1["NormOfDeterminant"]
+    m2["Admissibility"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AinfModules.Spanning](../../../../Functoriality/SmallRank/PadicHodgeTheory/AinfModules/Spanning.lean) · [PeriodMatrixInvertibility.NormOfDeterminant](NormOfDeterminant.lean) · [CrystallinityFromPeriods.Admissibility](../CrystallinityFromPeriods/Admissibility.lean) · [PeriodMatrixInvertibility.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrystallinityFromPeriods | 1 | [PeriodMatrixInvertibility/Main](Main.lean) → [CrystallinityFromPeriods/InvertiblePeriodMatrix](../CrystallinityFromPeriods/InvertiblePeriodMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Mono
 
 [SenOperator/Finiteness](Finiteness.lean) → [LemmasPart01/Part05](../../../Monodromy/LemmasPart01/Part05.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L84) at line 84
+## Statement of `sen_fixedField_top_le₂`
 
-~~~lean
-theorem sen_fin {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) {H : Subgroup (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicInertiaSubgroup p)} (o : IsOpen (H : Set (padicInertiaSubgroup p))) {ι : T…
-~~~
+In this directory, [SenOperator.IndexPSubgroup](IndexPSubgroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AxSenTate.lean](AxSenTate.lean#L38) at line 38
+- $\lbrace C : \mathsf{Subgroup} \thinspace A \rbrace$
 
-~~~lean
-theorem sen_ax (hp : p.Prime) (p3 : 3 ≤ p) (np : ‖(p : K)‖ = (p : ℝ)⁻¹) (iso : ∀ (g : Γ) (y : K), ‖g • y‖ = ‖y‖) (n : ℕ) : ∀ (x : K) (O : Finset K), #O = n → (∀ v, v ∈ O ↔ ∃ g : Γ, g • x = v) → ∀ ε : ℝ,…
-~~~
+Here $\mathbf{N1}$ denotes `sen_F`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E \thinspace ( \top : \mathsf{Subgroup} \thinspace A ) \le \mathbf{N1} \thinspace E \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sen_fixedField_top_le₂
+    {C : Subgroup A} :
+    sen_F E (⊤ : Subgroup A) ≤ sen_F E C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceNorm"]
+    m1["IndexPSubgroup"]
+    m2["MemLp"]
+    m3["LevelInvariant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SenOperator.TraceNorm](TraceNorm.lean) · [SenOperator.IndexPSubgroup](IndexPSubgroup.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SenOperator.LevelInvariant](LevelInvariant.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lemmas | 2 | [SenOperator/Finiteness](Finiteness.lean) → [Lemmas/Part11](../Lemmas/Part11.lean) |
 | Monodromy | 1 | [SenOperator/Finiteness](Finiteness.lean) → [LemmasPart01/Part05](../../../Monodromy/LemmasPart01/Part05.lean) |
 | WeightsOfLogarithms | 1 | [SenOperator/Finiteness](Finiteness.lean) → [Triangularization/Part01](../../WeightsOfLogarithms/Triangularization/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

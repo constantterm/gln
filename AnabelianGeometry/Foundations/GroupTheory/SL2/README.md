@@ -16,17 +16,52 @@ One exit from this directory is [Action](Action.lean), imported by [Statements/P
 
 [SL2/Action](Action.lean) → [Places/SmallerCurve](../../Statements/Places/SmallerCurve.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L15) at line 15
+## Type of `hv`
 
-~~~lean
-abbrev IntegersAwayFrom (l : ℕ) : Type := Localization.Away (l : ℤ)
-~~~
+In a related module on the import path, [CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean#L18) gives the following def. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L9) at line 9
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def gam (I : Ideal A) : Subgroup (Matrix.SpecialLinearGroup (Fin 2) A) :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+The result has type
+
+$$
+\mathsf{Option} \thinspace F \to \mathsf{Fin} \thinspace 2 \to F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+def hv
+    {F : Type}
+    [Field F] :
+    Option F → Fin 2 → F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsModuloLevel"]
+    m1["SmallerCurve"]
+    m2["Action"]
+    m3["CongruenceSubgroup"]
+    m4["BernoulliDigits"]
+    m5["Digits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[CharacterSums.RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean) · [Places.SmallerCurve](../../Statements/Places/SmallerCurve.lean) · [SL2.Action](Action.lean) · [SL2.CongruenceSubgroup](CongruenceSubgroup.lean) · [Cyclotomic.BernoulliDigits](../../NumberFields/Cyclotomic/BernoulliDigits.lean) · [Cyclotomic.Digits](../../NumberFields/Cyclotomic/Digits.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 2 | [SL2/Action](Action.lean) → [Places/SmallerCurve](../../Statements/Places/SmallerCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

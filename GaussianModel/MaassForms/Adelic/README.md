@@ -16,17 +16,53 @@ One exit from this directory is [HilbertSchmidt](HilbertSchmidt.lean), imported 
 
 [Adelic/HilbertSchmidt](HilbertSchmidt.lean) → [PlaneLattices/CompactOperator](../../RankTwo/Automorphic/LevelOneMaassForms/PlaneLattices/CompactOperator.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HilbertSchmidt.lean](HilbertSchmidt.lean#L119) at line 119
+## Statement of `exists_unipotents`
 
-~~~lean
-theorem hs_of_kernel {X : Type} [MeasurableSpace X] {μ : Measure X} (j : E →ₗᵢ[ℝ] Lp ℝ 2 μ) {k : X → E} (m : MemLp k 2 μ)
-~~~
+In this directory, [Adelic.Unipotent](Unipotent.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measure/FundamentalDomain.lean](Measure/FundamentalDomain.lean#L88) at line 88
+- $( g : \mathsf{SL} ( 2 , R ) )$
 
-~~~lean
-theorem invInvariant [SecondCountableTopology G] [LocallyCompactSpace G] (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] : μ.IsInvInvariant := by
-~~~
+- $\lbrace x : R \rbrace$
+
+- $( h : \mathsf{IsUnit} \thinspace ( g \thinspace 1 \thinspace 0 + x \cdot g \thinspace 0 \thinspace 0 ) )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b \thinspace c , g = \mathsf{lower} \thinspace ( - x ) \cdot \mathsf{upper} \thinspace a \cdot \mathsf{lower} \thinspace b \cdot \mathsf{upper} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unipotents
+    (g : SL(2, R))
+    {x : R}
+    (h : IsUnit (g 1 0 + x * g 0 0)) :
+    ∃ a b c, g = lower (-x) * upper a * lower b * upper c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrix"]
+    m1["Unipotent"]
+    m2["AdelicGroup"]
+    m3["StrongApproximation"]
+    m4["Horocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Adelic.Matrix](Matrix.lean) · [Adelic.Unipotent](Unipotent.lean) · [Adelic.AdelicGroup](AdelicGroup.lean) · [Arithmetic.StrongApproximation](Arithmetic/StrongApproximation.lean) · [SpectralGap.Horocycle](../Automorphic/SpectralGap/Horocycle.lean)
 
 ## Subdirectories
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Line | 3 | [Adelic/AdeleRing](AdeleRing.lean) → [Line/Plane](../Line/Plane.lean) |
 | Ramanujan | 3 | [Measure/FundamentalDomain](Measure/FundamentalDomain.lean) → [PoincareSeries/FundamentalDomain](../../Ramanujan/BaseChange/PoincareSeries/FundamentalDomain.lean) |
 | Lamination | 2 | [Adelic/CuspVolume](CuspVolume.lean) → [Tree/Divisors](../Lamination/Tree/Divisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

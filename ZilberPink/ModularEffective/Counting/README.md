@@ -16,17 +16,51 @@ One exit from this directory is [Constants](Constants.lean), imported by [Siegel
 
 [Counting/Constants](Constants.lean) → [PointCount/Main](../../SiegelEffective/PointCount/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L28) at line 28
+## Statement of `gap`
 
-~~~lean
-theorem cst_holds (al : KhovanskiiBound.PfaffianCalculusFacts) (rg : KhovanskiiBound.RegularCriticalPointLimit) : UniformDatum := by
-~~~
+In this directory, [Counting.Constants](Constants.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L70) at line 70
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cnt_holds (al : KhovanskiiBound.PfaffianCalculusFacts) (cst : UniformDatum) (low : RelationLowering) : EffectivePointCount := by
-~~~
+- $[ \mathsf{MetricSpace} \thinspace X ]$
+
+- $( P : \mathsf{Finset} \thinspace X )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathbb{R} , 0 \lt \delta \land \forall p \in P , \forall q \in P , p \ne q \to 2 \cdot \delta \lt \mathsf{dist} \thinspace p \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap
+    {X : Type}
+    [MetricSpace X]
+    (P : Finset X) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ p ∈ P, ∀ q ∈ P, p ≠ q → 2 * δ < dist p q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Constants"]
+    m2["Main"]
+    m3["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ModularEffective.Defs](../Defs.lean) · [Counting.Constants](Constants.lean) · [PointCount.Main](../../SiegelEffective/PointCount/Main.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [Counting/Constants](Constants.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | SiegelEffective | 2 | [Counting/Constants](Constants.lean) → [PointCount/Main](../../SiegelEffective/PointCount/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseChange/Tow
 
 [TowerExistence/Basic](Basic.lean) → [Towers/TwoTowers](../../../AllFields/BaseChange/Towers/TwoTowers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L49) at line 49
+## Statement of `exists_two`
 
-~~~lean
-theorem smoothOn_mono {𝔭 : Ideal S.Λ} {A B : Set (F.G → ℤ_[p])} (h : A ⊆ B) (hA : SmoothOn S 𝔭 A) : SmoothOn S 𝔭 B :=
-~~~
+In this directory, [TowerExistence.PowerAdjustment](PowerAdjustment.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( F : \mathsf{Fld} \thinspace E )$
 
-~~~lean
-theorem main_towers (hS : S.Full) {ψ₀ : F.G → ZMod p} (h : F.IsStep F' ψ₀) (hψ : ψ₀ ∈ S.homs (ZMod p))
-~~~
+- $( a \thinspace b : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{ZMod} \thinspace p , c \ne a \land c \ne b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two
+    (F : Fld E)
+    (a b : ZMod p) :
+    ∃ c : ZMod p, c ≠ a ∧ c ≠ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalGenerators"]
+    m1["PowerAdjustment"]
+    m2["SplitPairs"]
+    m3["LinesExistence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerExistence.NormalGenerators](NormalGenerators.lean) · [TowerExistence.PowerAdjustment](PowerAdjustment.lean) · [TowerExistence.SplitPairs](SplitPairs.lean) · [TowerExistence.LinesExistence](LinesExistence.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [TowerExistence/Basic](Basic.lean) → [Towers/TwoTowers](../../../AllFields/BaseChange/Towers/TwoTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

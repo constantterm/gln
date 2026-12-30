@@ -16,17 +16,53 @@ One exit from this directory is [ConstantSubfield](ConstantSubfield.lean), impor
 
 [KummerMatching/ConstantSubfield](ConstantSubfield.lean) → [PointCount/FieldPullback](../../Valuations/PointCount/FieldPullback.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantSubfield.lean](ConstantSubfield.lean#L55) at line 55
+## Statement of `mapJ_eval_X`
 
-~~~lean
-theorem root_mem (f : (HE.Cl F)[X]) (hf : f ≠ 0) (hc : ∀ n, f.coeff n ∈ HE.kSet (K := F) p)
-~~~
+In this directory, [KummerMatching.StabiliserIntersection](StabiliserIntersection.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L102) at line 102
+- $( j : D . \mathsf{Om} \to \mathsf{Cl} \thinspace K )$
 
-~~~lean
-theorem pointwiseAutomorphismExists_of_compactness (hTr : PolynomialNeZeroAtNonconstant) (hNz : PolyOverConstantsNeZeroAtNonconstant) (hXnc : VariableNotConstant)
-~~~
+- $( \mathsf{hj} : j \thinspace 1 = 1 )$
+
+- $( y : \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `mapCoefficients`.
+
+The conclusion is
+
+$$
+( \mathbf{N1}_{2} \thinspace D \thinspace j \thinspace X ) . \mathsf{eval} \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapJ_eval_X
+    (j : D.Om → Cl K)
+    (hj : j 1 = 1)
+    (y : Cl K) :
+    (mapCoefficients₂ D j X).eval y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Agreement"]
+    m1["StabiliserIntersection"]
+    m2["RootsMovedStatement"]
+    m3["GlobalFromKummer"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[KummerMatching.Agreement](Agreement.lean) · [KummerMatching.StabiliserIntersection](StabiliserIntersection.lean) · [KummerMatching.RootsMovedStatement](RootsMovedStatement.lean) · [FunctionFieldHomomorphisms.GlobalFromKummer](../../Assembly/FunctionFieldHomomorphisms/GlobalFromKummer.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [KummerMatching/MatchingPolynomials](MatchingPolynomials.lean) → [FunctionFieldHomomorphisms/Global](../../Assembly/FunctionFieldHomomorphisms/Global.lean) |
 | Valuations | 3 | [KummerMatching/ConstantSubfield](ConstantSubfield.lean) → [PointCount/FieldPullback](../../Valuations/PointCount/FieldPullback.lean) |
 | FundamentalGroups | 1 | [KummerMatching/ConstantSubfield](ConstantSubfield.lean) → [SpecializationIsomorphism/Injective](../../FundamentalGroups/SpecializationIsomorphism/Injective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

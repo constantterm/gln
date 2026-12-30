@@ -16,17 +16,47 @@ One exit from this directory is [Curve](Curve.lean), imported by [AbelianVarieti
 
 [Tables/Curve](Curve.lean) → [Model/Tables](../Tables.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L94) at line 94
+## Statement of `above_eq`
 
-~~~lean
-theorem ae_curve_vanish : ∀ᵐ ω ∂allPlaces Zn.D, ∀ (u : AlgebraicPrime) (g) (B : Strip G) (a Δ), u.p ∈ A → B.Ok → r g = B.σ → g • u = Zn.pri ω →
-~~~
+In this directory, [Tables.Basic](Basic.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscriminantBoundCost.lean](DiscriminantBoundCost.lean#L19) at line 19
+- $( h : 5 \le q . \mathsf{val} )$
 
-~~~lean
-theorem Tied.cost_exists_stripEnergyBound (t : Tied Zn c γ) : ∃ C : ℝ, ∀ K : Level, ∃ cost, 0 ≤ cost ∧ cost ≤ C * (1 + K.cost) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{above} \thinspace c \thinspace q = \mathsf{placesOver} \thinspace \mathsf{Zn} . \mathsf{primes} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_eq
+    (h : 5 ≤ q.val) :
+    above c q = placesOver Zn.primes q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseHypothesis"]
+    m1["Tables.Basic"]
+    m2["Table"]
+    m3["Curve.Basic"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.BaseHypothesis](../BaseHypothesis.lean) · [Tables.Basic](Basic.lean) · [Model.Table](../Table.lean) · [Curve.Basic](../../Covers/Curve/Basic.lean) · [Tables.Defs](Defs.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tables.lean | 4 | [Tables/Curve](Curve.lean) → [Model/Tables](../Tables.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

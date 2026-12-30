@@ -16,17 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Genera
 
 [LabelledPrincipalSeries/Statement](Statement.lean) → [IwahoriForms/LocalCharactersTwists](../IwahoriForms/LocalCharactersTwists.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `det_uni`
 
-~~~lean
-def IsUniformiserAndLevel {k : Type} [Field k] [NumberField k] (v : Pl k) (ϖ : (v.adicCompletion k)ˣ) (t : v.adicCompletion k) : Prop := Unif v ϖ ∧ t ≠ 0 ∧ ‖t‖ < 1
-~~~
+In a related module on the import path, [Twists.TwistedForm](../Proofs/IwahoriForms/Twists/TwistedForm.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-def CharactersOfLevelTrivialAt (ϖ : (v.adicCompletion k)ˣ) (t : v.adicCompletion k) : Subgroup ((v.adicCompletion k)ˣ →* ℂˣ) where
-~~~
+- $( x : \mathsf{Blk} \thinspace n \thinspace i \to A )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Matrix} . \mathbf{N1} . \mathsf{det} \thinspace ( \mathsf{uni} \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_uni
+    {i : ℕ}
+    (x : Blk n i → A) :
+    Matrix.GeneralLinearGroup.det (uni x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCharactersTwists"]
+    m1["TwistedForm"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["TwistedSeriesOrders"]
+    m5["SeriesConvergence"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[IwahoriForms.LocalCharactersTwists](../IwahoriForms/LocalCharactersTwists.lean) · [Twists.TwistedForm](../Proofs/IwahoriForms/Twists/TwistedForm.lean) · [LabelledPrincipalSeries.Statement](Statement.lean) · [LabelledPrincipalSeries.Defs](Defs.lean) · [GammaMultiplicativity.TwistedSeriesOrders](../GammaMultiplicativity/TwistedSeriesOrders.lean) · [EigenvectorFromZeros.SeriesConvergence](../EigenvectorFromZeros/SeriesConvergence.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GammaMultiplicativity | 1 | [LabelledPrincipalSeries/Statement](Statement.lean) → [GammaMultiplicativity/TwistedSeriesOrders](../GammaMultiplicativity/TwistedSeriesOrders.lean) |
 | IwahoriForms | 1 | [LabelledPrincipalSeries/Statement](Statement.lean) → [IwahoriForms/LocalCharactersTwists](../IwahoriForms/LocalCharactersTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

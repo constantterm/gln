@@ -16,17 +16,47 @@ One exit from this directory is [CriticalRatio/CriticalRatio](CriticalRatio/Crit
 
 [CriticalRatio/CriticalRatio](CriticalRatio/CriticalRatio.lean) → [ParallelLoci/Critical](../../AllFields/EveryField/ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CriticalRatio/CriticalRatio.lean](CriticalRatio/CriticalRatio.lean#L27) at line 27
+## Statement of `exists_extWt`
 
-~~~lean
-theorem ratio {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {W : Type} [CommRing W] [IsScal p W] [Algebra ℤ_[p] W]
-~~~
+In this subtree, [ArcExistence.BoundedPowerSeries](ArcExistence/BoundedPowerSeries.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphy/ArithmeticHypotheses/TotallyComplex.lean](Automorphy/ArithmeticHypotheses/TotallyComplex.lean#L9) at line 9
+- $( M : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-theorem settingFieldTotallyComplex_holds : SettingFieldTotallyComplex := fun p _ D K _ h =>
-~~~
+The conclusion is
+
+$$
+\exists w , \mathsf{ExtWt} \thinspace w \land \forall k , k \ne 0 \to M \thinspace k \le w \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_extWt
+    (M : ℕ → ℝ) :
+    ∃ w, ExtWt w ∧ ∀ k, k ≠ 0 → M k ≤ w k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["BoundedPowerSeries"]
+    m2["BoundaryExtension"]
+    m3["GaussPoints"]
+    m4["Extension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MainConjecture.Ring](../../AllFields/EveryField/MainConjecture/Ring.lean) · [ArcExistence.BoundedPowerSeries](ArcExistence/BoundedPowerSeries.lean) · [ArcExistence.BoundaryExtension](ArcExistence/BoundaryExtension.lean) · [ParallelLoci.GaussPoints](../../AllFields/EveryField/ParallelLoci/GaussPoints.lean) · [ArcExistence.Extension](ArcExistence/Extension.lean)
 
 ## Subdirectories
 
@@ -145,5 +175,3 @@ theorem settingFieldTotallyComplex_holds : SettingFieldTotallyComplex := fun p _
 | PatchedComplexes | 4 | [KoszulRegularity/Main](KoszulRegularity/Main.lean) → [ChartPrincipalSeries/DiscriminantAnnihilation](../PatchedComplexes/ChartPrincipalSeries/DiscriminantAnnihilation.lean) |
 | HomologicalAlgebra | 2 | [LatticeReduction/Defs](Automorphy/LatticeReduction/Defs.lean) → [CharacteristicZeroChains/Statement](../HomologicalAlgebra/CharacteristicZeroChains/Statement.lean) |
 | RankInduction | 1 | [PrimeDegreeWeilDeligne/Limit](PrimeDegreeWeilDeligne/Limit.lean) → [AutomorphicCount/KernelElement](../RankInduction/AutomorphicCount/KernelElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

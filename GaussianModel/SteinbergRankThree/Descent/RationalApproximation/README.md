@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Algebrai
 
 [RationalApproximation/Main](Main.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `gentle_perm`
 
-~~~lean
-theorem imitated (h : IsTrue D) (ne : D ≠ 0) : Nonempty (Imitated e D) := by
-~~~
+In this subtree, [Pieces.Slopes](Pieces/Slopes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( g )$
 
-~~~lean
-structure Full (X : ∀ n, Sys (Ω n)) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{Gentle} \thinspace S \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) \thinspace \mu \leftrightarrow \mathsf{Gentle} \thinspace S \thinspace A \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gentle_perm
+    (g) :
+    Gentle S (perm g A) μ ↔ Gentle S A μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformlyTameTerms"]
+    m1["Slopes"]
+    m2["Product.Main"]
+    m3["Slopes.Main"]
+    m4["Chain"]
+    m5["PositiveWidthHull"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.UniformlyTameTerms](../../../RankTwo/TameSystems/Limit/UniformlyTameTerms.lean) · [Pieces.Slopes](Pieces/Slopes.lean) · [Product.Main](../Walls/Product/Main.lean) · [Slopes.Main](../Walls/Slopes/Main.lean) · [Pieces.Chain](Pieces/Chain.lean) · [Pieces.PositiveWidthHull](Pieces/PositiveWidthHull.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Walls | 6 | [Pieces/PositiveWidthHull](Pieces/PositiveWidthHull.lean) → [Graded/ClassRigidity](../Walls/Graded/ClassRigidity.lean) |
 | Flat | 4 | [RationalApproximation/Defs](Defs.lean) → [Flat/Hypotheses](../Flat/Hypotheses.lean) |
 | AlgebraicClasses | 1 | [RationalApproximation/Main](Main.lean) → [AlgebraicClasses/WildToFlat](../AlgebraicClasses/WildToFlat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

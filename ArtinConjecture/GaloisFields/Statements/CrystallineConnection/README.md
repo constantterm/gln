@@ -16,11 +16,48 @@ One exit from this directory is [ApproximateEquality](ApproximateEquality.lean),
 
 [CrystallineConnection/ApproximateEquality](ApproximateEquality.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateEquality.lean](ApproximateEquality.lean#L4) at line 4
+## Statement of `approxRelationFacts_holds`
 
-~~~lean
-def ApproxRelationFacts : Prop := ApproxFacts
-~~~
+In a related module on the import path, [CrystallineConnection.Main](../../PadicHodgeTheory/CrystallineConnection/Main.lean#L36) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ApproxRelationFacts`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem approxRelationFacts_holds :
+    ApproxRelationFacts
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateEquality"]
+    m1["Crystalline<br/>Connection.Main"]
+    m2["CrystallineLiftingRings"]
+    m3["AutomorphyLifting.Main"]
+    m4["DirectSum"]
+    m5["RankOneLattices"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[CrystallineConnection.ApproximateEquality](ApproximateEquality.lean) · [CrystallineConnection.Main](../../PadicHodgeTheory/CrystallineConnection/Main.lean) · [GaloisDeformations.CrystallineLiftingRings](../GaloisDeformations/CrystallineLiftingRings.lean) · [AutomorphyLifting.Main](../AutomorphyLifting/Main.lean) · [CrystallineConnection.DirectSum](../../PadicHodgeTheory/CrystallineConnection/DirectSum.lean) · [CrystallineConnection.RankOneLattices](../../PadicHodgeTheory/CrystallineConnection/RankOneLattices.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphyLifting | 1 | [CrystallineConnection/ApproximateEquality](ApproximateEquality.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) |
 | PadicHodgeTheory | 1 | [CrystallineConnection/ApproximateEquality](ApproximateEquality.lean) → [CrystallineConnection/Main](../../PadicHodgeTheory/CrystallineConnection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

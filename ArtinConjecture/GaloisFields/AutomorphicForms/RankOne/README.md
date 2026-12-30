@@ -16,17 +16,56 @@ One exit from this directory is [LocalNorm](LocalNorm.lean), imported by [Galois
 
 [RankOne/LocalNorm](LocalNorm.lean) → [OperationsPreservation/Determinants](../../GaloisRepresentations/OperationsPreservation/Determinants.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalNorm.lean](LocalNorm.lean#L83) at line 83
+## Statement of `character_twist_unramified_iff`
 
-~~~lean
-theorem loc_norm_res (hM : Main) (hNP : NearPar) (hk : HeckeCharacterRankOneForm) (χ : RamanujanSelberg.Form F) (χ' : RamanujanSelberg.Form K) (hn : χ.n = 1)
-~~~
+In this directory, [RankOne.CharacterTwist](CharacterTwist.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace V : \mathsf{WD} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-theorem ArtinGalois.EL.rankOneReduction_holds : ArtinGalois.EL.RankOneReduction₂ := by
-~~~
+- $( C : \mathsf{WD} \thinspace x \thinspace 1 )$
+
+- $( \mathsf{hV} : V . \mathsf{Unr} )$
+
+- $( \mathsf{hn} : 0 \lt n )$
+
+The conclusion is
+
+$$
+( \mathsf{tw1} \thinspace V \thinspace C ) . \mathsf{Unr} \leftrightarrow C . \mathsf{Unr}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_twist_unramified_iff
+    {V : WD x n}
+    (C : WD x 1)
+    (hV : V.Unr)
+    (hn : 0 < n) :
+    (tw1 V C).Unr ↔ C.Unr
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalProduct"]
+    m1["CharacterTwist"]
+    m2["UnramifiedTwist"]
+    m3["RankOneCompatibility"]
+    m4["InertiaInvariantVector"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankOne.LocalProduct](LocalProduct.lean) · [RankOne.CharacterTwist](CharacterTwist.lean) · [RankOne.UnramifiedTwist](UnramifiedTwist.lean) · [TwistsAndDuals.RankOneCompatibility](../TwistsAndDuals/RankOneCompatibility.lean) · [SmallParameters.InertiaInvariantVector](../../GaloisRepresentations/SmallParameters/InertiaInvariantVector.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakInduction | 3 | [RankOne/Main](Main.lean) → [WeakInduction/Main02](../WeakInduction/Main02.lean) |
 | LFunctions | 2 | [RankOne/Main](Main.lean) → [TwistComparison/Main](../../LFunctions/TwistComparison/Main.lean) |
 | Assembly | 1 | [RankOne/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [OrthonormalBasis](OrthonormalBasis.lean), impor
 
 [Kunneth/OrthonormalBasis](OrthonormalBasis.lean) → [PerfectoidPolydiscs/PolarParts](../PolarParts.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrthonormalBasis.lean](OrthonormalBasis.lean#L154) at line 154
+## Statement of `nonneg_of_mem_exponents`
 
-~~~lean
-theorem IsPerfPoly.isBasis {e : α → AlexanderSpanierDeRhamCochain p R} (b : PerfectoidKunneth.IsBasis Z k e) :
-~~~
+In this directory, [Kunneth.FibreFunctions](FibreFunctions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GermValue.lean](GermValue.lean#L93) at line 93
+- $\lbrace a : \mathbb{Q} \rbrace$
 
-~~~lean
-theorem small_iff {ω : Form ℂ_[p] R} (h : Val x (Form.body ω) v) (r0 : 0 < r) : ω ∈ x.smallForms r ↔ ‖v‖ < r := by
-~~~
+Here $\mathbf{N1}$ denotes `PInvertedNaturals`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace p \to 0 \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_of_mem_exponents
+    {a : ℚ} :
+    a ∈ PInvertedNaturals p → 0 ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CousinProblem"]
+    m1["FibreFunctions"]
+    m2["BerkovichPoints"]
+    m3["ResidueField"]
+    m4["PolydiscTower"]
+    m5["AnnulusKunneth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Kunneth.CousinProblem](CousinProblem.lean) · [Kunneth.FibreFunctions](FibreFunctions.lean) · [PerfectoidPolydiscs.BerkovichPoints](../BerkovichPoints.lean) · [PerfectoidPolydiscs.ResidueField](../ResidueField.lean) · [Kunneth.PolydiscTower](PolydiscTower.lean) · [PerfectoidPolydiscs.AnnulusKunneth](../AnnulusKunneth.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ContourIntegrals | 1 | [Kunneth/GermValue](GermValue.lean) → [ContourIntegrals/StepFunctions](../ContourIntegrals/StepFunctions.lean) |
 | Kunneth.lean | 1 | [Kunneth/PolydiscTower](PolydiscTower.lean) → [PerfectoidPolydiscs/Kunneth](../Kunneth.lean) |
 | PolarParts.lean | 1 | [Kunneth/OrthonormalBasis](OrthonormalBasis.lean) → [PerfectoidPolydiscs/PolarParts](../PolarParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

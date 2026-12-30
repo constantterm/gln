@@ -16,17 +16,47 @@ One exit from this directory is [HidaEigenvalues](HidaEigenvalues.lean), importe
 
 [Weights/HidaEigenvalues](HidaEigenvalues.lean) → [StageComplexes/Comparison](../../../../AllFieldsProofs/EveryField/Automorphy/StageComplexes/Comparison.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HidaEigenvalues.lean](HidaEigenvalues.lean#L176) at line 176
+## Statement of `cls_eq`
 
-~~~lean
-theorem hida (hA : A = ∅ ∨ A = .univ) {V : Set (Af K)ˣ} (hV : V ∈ 𝓝 1) (n : ℤ) : ∃ l : List ℕ, ∀ (R : Type) [CommRing R] [CharP R p] [Algebra ℤ_[p] R]
-~~~
+In this directory, [Weights.SchwartzLift](SchwartzLift.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nakayama.lean](Nakayama.lean#L86) at line 86
+- $\lbrace n \thinspace a \thinspace b \rbrace$
 
-~~~lean
-theorem finite_adjoin [IsLocalRing U] [IsNoetherianRing U] [Finite (ResidueField U)] [IsLocalRing A] [IsNoetherianRing A] [IsAdicComplete (maximalIdeal A) A]
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace J \thinspace t \thinspace n \thinspace a = \mathsf{cls} \thinspace J \thinspace t \thinspace n \thinspace b \leftrightarrow t \thinspace n \cdot ( a^{-1} \cdot b ) \cdot ( t \thinspace n )^{-1} \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq
+    {n a b} :
+    cls J t n a = cls J t n b ↔ t n * (a⁻¹ * b) * (t n)⁻¹ ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic.CompactInduction"]
+    m1["SchwartzLift"]
+    m2["ContractingConjugates"]
+    m3["BorelIwasawa"]
+    m4["FiniteGeneration.<br/>CompactInduction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Basic.CompactInduction](../../../Complexes/OrdinaryChains/Basic/CompactInduction.lean) · [Weights.SchwartzLift](SchwartzLift.lean) · [Weights.ContractingConjugates](ContractingConjugates.lean) · [Basic.BorelIwasawa](../../../Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) · [FiniteGeneration.CompactInduction](../FiniteGeneration/CompactInduction.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analysis | 1 | [Weights/Nakayama](Nakayama.lean) → [Slope/Eigenvalues](../../Analysis/Slope/Eigenvalues.lean) |
 | BlockStep | 1 | [Weights/Nakayama](Nakayama.lean) → [SimpleZeros/RootNumberings](../../BlockStep/SimpleZeros/RootNumberings.lean) |
 | FiniteGeneration | 1 | [Weights/ContractingConjugates](ContractingConjugates.lean) → [FiniteGeneration/CompactInduction](../FiniteGeneration/CompactInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

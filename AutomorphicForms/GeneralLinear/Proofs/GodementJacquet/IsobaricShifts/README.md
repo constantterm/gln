@@ -16,17 +16,57 @@ One exit from this directory is [Induction](Induction.lean), imported by [Genera
 
 [IsobaricShifts/Induction](Induction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L10) at line 10
+## Statement of `zero_of_sum`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_up → St_fib → RankinSelbergIntegrals.SatakeTheoryBasicProperties → St_sq → CuspidalSumHasNoShift → WeakInductionHasNoShift := by
-~~~
+In this directory, [IsobaricShifts.NoPositiveShift](NoPositiveShift.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoShift.lean](NoShift.lean#L14) at line 14
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : DirichletAnalysis.St_pole → DirichletAnalysis.St_mean → NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_ok0 → RankinSelbergIntegrals.SatakeTheoryBasicProperties → EulerProductPoles.St…
-~~~
+- $( m : \mathsf{Multiset} \thinspace \alpha )$
+
+- $( f : \alpha \to \mathbb{R} )$
+
+- $( h : \forall x \in m , f \thinspace x \le 0 )$
+
+- $( \mathsf{h0} : ( m . \mathsf{map} \thinspace f ) . \mathsf{sum} = 0 )$
+
+The conclusion is
+
+$$
+\forall x \in m , f \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_of_sum
+    {α : Type}
+    (m : Multiset α)
+    (f : α → ℝ)
+    (h : ∀ x ∈ m, f x ≤ 0)
+    (h0 : (m.map f).sum = 0) :
+    ∀ x ∈ m, f x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResiduesOfPairs"]
+    m1["NoPositiveShift"]
+    m2["NoShift"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EulerProductPoles.ResiduesOfPairs](../../EulerProductPoles/ResiduesOfPairs.lean) · [IsobaricShifts.NoPositiveShift](NoPositiveShift.lean) · [IsobaricShifts.NoShift](NoShift.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [IsobaricShifts/Induction](Induction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | WhittakerExponentBound | 1 | [IsobaricShifts/TensorProduct](TensorProduct.lean) → [Doubling/NoShift](../../WhittakerExponentBound/Doubling/NoShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

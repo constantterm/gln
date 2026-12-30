@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightedBounds/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_cell_iff`
 
-~~~lean
-theorem w_main : AbsoluteGrothendieck.ScaledProcyclicMoments.WeightedBoundLemma p := w_of_val p (gridValueNormBound_holds p)
-~~~
+In this directory, [WeightedBounds.Cells](Cells.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PushforwardInvariance.lean](PushforwardInvariance.lean#L82) at line 82
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem inv_cut : InvarianceStep p := by
-~~~
+- $( e : \mathbb{N} )$
+
+- $( a \thinspace x : \mathsf{Lat} \thinspace p \thinspace \iota )$
+
+The conclusion is
+
+$$
+x \in \mathsf{cell} \thinspace p \thinspace e \thinspace a \leftrightarrow \forall l , \mathsf{ap} \thinspace p \thinspace e \thinspace ( x \thinspace l ) = \mathsf{ap} \thinspace p \thinspace e \thinspace ( a \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cell_iff
+    {ι : Type}
+    (e : ℕ)
+    (a x : Lat p ι) :
+    x ∈ cell p e a ↔ ∀ l, ap p e (x l) = ap p e (a l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialBasis"]
+    m1["Cells"]
+    m2["PolynomialBounds"]
+    m3["TensorPowers"]
+    m4["Main"]
+    m5["CyclotomicReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightedBounds.BinomialBasis](BinomialBasis.lean) · [WeightedBounds.Cells](Cells.lean) · [WeightedBounds.PolynomialBounds](PolynomialBounds.lean) · [WeightedBounds.TensorPowers](TensorPowers.lean) · [WeightedBounds.Main](Main.lean) · [WeightedBounds.CyclotomicReduction](CyclotomicReduction.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeSliceGrowth | 1 | [WeightedBounds/Main](Main.lean) → [LatticeSliceGrowth/Theorem](../LatticeSliceGrowth/Theorem.lean) |
 | Main.lean | 1 | [WeightedBounds/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
 | OrderOneVanishing | 1 | [WeightedBounds/PushforwardInvariance](PushforwardInvariance.lean) → [OrderOneVanishing/ConditionalVanishing](../OrderOneVanishing/ConditionalVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

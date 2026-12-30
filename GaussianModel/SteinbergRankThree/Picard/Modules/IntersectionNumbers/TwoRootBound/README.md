@@ -16,17 +16,44 @@ One exit from this directory is [RootRelations](RootRelations.lean), imported by
 
 [TwoRootBound/RootRelations](RootRelations.lean) → [IntersectionNumbers/RiemannRoch](../RiemannRoch.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RootRelations.lean](RootRelations.lean#L67) at line 67
+## Statement of `ample_good`
 
-~~~lean
-theorem Flat.IsStem.eventually_grown {R γ} (s : IsStem 𝓕 R γ) (y : 𝓕.Over Y) : ∀ᶠ p in 𝓕.bases, ∀ r : Rooted s Y p, Grown 𝓕 Y r.root := by
-~~~
+In this directory, [TwoRootBound.StableHull](StableHull.lean#L30) gives the following theorem. Section variables and instances remain in scope.
 
-From [NegligibleRelations.lean](NegligibleRelations.lean#L49) at line 49
+The conclusion is
 
-~~~lean
-theorem share_le (a : On Q A) (i : InGraphs β γ φ) (l : φ ≤ β) (j : T.K x β ⊔ T.D T' ψ ⊔ (R'.D T' β ⊔ Z') ≤ J) :
-~~~
+$$
+\mathsf{Ample} \thinspace ( \mathsf{Good} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ample_good :
+    Ample (Good v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootRelations"]
+    m1["StableHull"]
+    m2["RootModule"]
+    m3["Statement"]
+    m4["TwoRootBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwoRootBound.RootRelations](RootRelations.lean) · [TwoRootBound.StableHull](StableHull.lean) · [IntersectionNumbers.RootModule](../RootModule.lean) · [IntersectionNumbers.Statement](../Statement.lean) · [IntersectionNumbers.TwoRootBound](../TwoRootBound.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TwoRootBound.lean | 2 | [TwoRootBound/NegligibleRelations](NegligibleRelations.lean) → [IntersectionNumbers/TwoRootBound](../TwoRootBound.lean) |
 | RiemannRoch.lean | 1 | [TwoRootBound/RootRelations](RootRelations.lean) → [IntersectionNumbers/RiemannRoch](../RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

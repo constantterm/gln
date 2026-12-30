@@ -16,17 +16,46 @@ One exit from this directory is [EnoughThetaFunctions](EnoughThetaFunctions.lean
 
 [Polytopes/EnoughThetaFunctions](EnoughThetaFunctions.lean) → [Frame/Main](../../NearSheaf/Frame/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EnoughThetaFunctions.lean](EnoughThetaFunctions.lean#L134) at line 134
+## Statement of `isHull_iff`
 
-~~~lean
-theorem exists_ready {G : Set (GL (Fin n) 𝔸)} {T : Set (Grand.Test (Fin n) ℝ)} {A : Set (Op (Sht (matrices L) n))} (sub : G ⊆ special n) (g : G.Countable)
-~~~
+In this directory, [Polytopes.ThetaPolytopes](ThetaPolytopes.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenericPlaces.lean](GenericPlaces.lean#L112) at line 112
+The conclusion is
 
-~~~lean
-theorem negligible_base (A : T.counted.Atlas) (φ χ) : A.model.Negligible (Robustness.Polytopes.legs 𝔠) |fun p => Over.val (T.place p) ((0, φ), χ)| :=
-~~~
+$$
+\mathsf{IsHull} \thinspace A \leftrightarrow \mathsf{IsPoly} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isHull_iff :
+    IsHull A ↔ IsPoly A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ThetaPolytopes"]
+    m2["Basic"]
+    m3["ThetaOrder"]
+    m4["EnoughThetaFunctions"]
+    m5["FibreIntersection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatCoordinates.Defs](../../../SheafTests/FlatCoordinates/Defs.lean) · [Polytopes.ThetaPolytopes](ThetaPolytopes.lean) · [ShtukaGraph.Basic](../../../ShtukaGraph/Basic.lean) · [Equation.ThetaOrder](../../../ShtukaSquare/Equation/ThetaOrder.lean) · [Polytopes.EnoughThetaFunctions](EnoughThetaFunctions.lean) · [Polytopes.FibreIntersection](FibreIntersection.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UltralimitComparison | 4 | [Polytopes/EnoughThetaFunctions](EnoughThetaFunctions.lean) → [UltralimitComparison/TotalSpace](../UltralimitComparison/TotalSpace.lean) |
 | Boundary | 2 | [Polytopes/GenericPlaces](GenericPlaces.lean) → [NarrowDenominators/Main](../../Boundary/NarrowDenominators/Main.lean) |
 | Fibres | 2 | [Polytopes/GenericPlaces](GenericPlaces.lean) → [Polytope/Majorant](../../Fibres/Polytope/Majorant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

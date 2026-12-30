@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ClassFieldTheory
 
 [DivisorOfNorm/Main](Main.lean) → [HeckeCharacterPullback/Main](../../ClassFieldTheory/HeckeCharacterPullback/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `place_deg_eq_zero_of_infinite_residueField`
 
-~~~lean
-theorem divisorOfNormFormula_holds : PadicSections.G.FunctionFieldLFunctionRoots.DivisorOfNormFormula := by
-~~~
+In this directory, [DivisorOfNorm.ResidueFieldCard](ResidueFieldCard.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormDivisor.lean](NormDivisor.lean#L18) at line 18
+- $[ \mathsf{Finite} \thinspace k ]$
 
-~~~lean
-theorem isDivOf_algebraNorm (hU : ∀ Q : HPlace k F, ∃ t : F, IsUnif Q t) (b : F) (hb : b ≠ 0)
-~~~
+- $( h : \neg \mathsf{Finite} \thinspace ( \mathsf{IsLocalRing} . \mathsf{ResidueField} \thinspace Q . 1 ) )$
+
+The conclusion is
+
+$$
+Q . \mathsf{deg} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_deg_eq_zero_of_infinite_residueField
+    [Finite k]
+    (h : ¬ Finite (IsLocalRing.ResidueField Q.1)) :
+    Q.deg = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["ResidueFieldCard"]
+    m2["ResidueDegrees"]
+    m3["PointsOfPlace"]
+    m4["SplittingOfPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [DivisorOfNorm.ResidueFieldCard](ResidueFieldCard.lean) · [DivisorOfNorm.ResidueDegrees](ResidueDegrees.lean) · [OrdinaryCharacters.PointsOfPlace](../../LFunctions/OrdinaryCharacters/PointsOfPlace.lean) · [ConstantFieldExtension.SplittingOfPlaces](../ConstantFieldExtension/SplittingOfPlaces.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [DivisorOfNorm/Main](Main.lean) → [HeckeCharacterPullback/Main](../../ClassFieldTheory/HeckeCharacterPullback/Main.lean) |
 | LFunctions | 1 | [DivisorOfNorm/ResidueFieldCard](ResidueFieldCard.lean) → [OrdinaryCharacters/PointsOfPlace](../../LFunctions/OrdinaryCharacters/PointsOfPlace.lean) |
 | PlacesAndDivisors | 1 | [DivisorOfNorm/NormDivisor](NormDivisor.lean) → [PlacesAndDivisors/FundamentalIdentity](../PlacesAndDivisors/FundamentalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

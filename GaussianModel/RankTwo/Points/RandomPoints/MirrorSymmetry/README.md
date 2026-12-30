@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [RankTwo/SignComp
 
 [MirrorSymmetry/Defs](Defs.lean) → [SignComparison/Defs](../../../SignComparison/Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L69) at line 69
+## Statement of `value_const`
 
-~~~lean
-theorem Symmetric.scale (h : F.Symmetric Y f e) : ∀ᶠ z in (F.w.pow n).ae, ∀ t > 0, SameReducedTests t (F.eval Y f e z) (F.evalBy Y f e (.act S (.of t t)) z) :=
-~~~
+In this directory, [MirrorSymmetry.Defs](Defs.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanTests.lean](MeanTests.lean#L69) at line 69
+- $( C : E . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem sameLaw [Q.HasMembers Y] [Q.Pointwise] [Q.Taylor] [Q.Reciprocity] [Q.Rationals] [HasCopies L] [Q.Kernels] [Q.Margins]
-~~~
+The conclusion is
+
+$$
+( \mathsf{const} \thinspace C ) . \mathsf{value} \thinspace j \thinspace A = j \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem value_const
+    (C : E.Sub ι) :
+    (const C).value j A = j C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedTests"]
+    m1["MirrorSymmetry.Defs"]
+    m2["Definable"]
+    m3["RandomPoints.Defs"]
+    m4["FineSequences"]
+    m5["SignComparison.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MirrorSymmetry.ReducedTests](ReducedTests.lean) · [MirrorSymmetry.Defs](Defs.lean) · [RandomPoints.Definable](../Definable.lean) · [RandomPoints.Defs](../Defs.lean) · [MirrorSymmetry.FineSequences](FineSequences.lean) · [SignComparison.Defs](../../../SignComparison/Defs.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SecondReduction | 2 | [MirrorSymmetry/Members](Members.lean) → [Columns/LongBasisIndependence](../../../SecondReduction/LeafDensity/Columns/LongBasisIndependence.lean) |
 | SignComparison | 2 | [MirrorSymmetry/Defs](Defs.lean) → [SignComparison/Defs](../../../SignComparison/Defs.lean) |
 | TypicalPrime.lean | 2 | [MirrorSymmetry/Main](Main.lean) → [Points/TypicalPrime](../../TypicalPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

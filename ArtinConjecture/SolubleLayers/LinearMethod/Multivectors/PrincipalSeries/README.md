@@ -16,17 +16,47 @@ One exit from this directory is [SatakeWeylSymmetry](SatakeWeylSymmetry.lean), i
 
 [PrincipalSeries/SatakeWeylSymmetry](SatakeWeylSymmetry.lean) → [NewVectorLines/Existence](../NewVectorLines/Existence.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SatakeWeylSymmetry.lean](SatakeWeylSymmetry.lean#L164) at line 164
+## Statement of `cell_right`
 
-~~~lean
-theorem exists_permanent (n) (d : Fin n → Kˣ) : ∃ P : MvPolynomial Kˣ ℂ_[p], ∀ (R : Type) [CommRing R] [Algebra ℂ_[p] R] (η : Fin N → Kˣ →* Rˣ),
-~~~
+In this directory, [PrincipalSeries.IwasawaDecomposition](IwasawaDecomposition.lean#L162) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericCoefficient.lean](GenericCoefficient.lean#L157) at line 157
+- $( m : k \in U )$
 
-~~~lean
-theorem cyclic_pair (h : Λ.IsSph η ω) (gen : Generic η) {w : Ind (chi (opp η))} {v : Ind (chi η)} (e : ∀ g, ω g = pair w (tr g v)) :
-~~~
+The conclusion is
+
+$$
+g \cdot k \in \mathsf{cell} \thinspace U \leftrightarrow g \in \mathsf{cell} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_right
+    (m : k ∈ U) :
+    g * k ∈ cell U ↔ g ∈ cell U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwasawaDecomposition"]
+    m2["Volume"]
+    m3["CongruenceSubgroupMeans"]
+    m4["ZetaFunctional"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NewVectorLines.Defs](../NewVectorLines/Defs.lean) · [PrincipalSeries.IwasawaDecomposition](IwasawaDecomposition.lean) · [PrincipalSeries.Volume](Volume.lean) · [Measures.CongruenceSubgroupMeans](../Measures/CongruenceSubgroupMeans.lean) · [PerfectoidPolydiscs.ZetaFunctional](../../PerfectoidPolydiscs/ZetaFunctional.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PerfectoidPolydiscs | 4 | [PrincipalSeries/IwasawaDecomposition](IwasawaDecomposition.lean) → [PerfectoidPolydiscs/ZetaFunctional](../../PerfectoidPolydiscs/ZetaFunctional.lean) |
 | NewVectorLines | 2 | [PrincipalSeries/SatakeWeylSymmetry](SatakeWeylSymmetry.lean) → [NewVectorLines/Existence](../NewVectorLines/Existence.lean) |
 | Measures | 1 | [PrincipalSeries/IwasawaDecomposition](IwasawaDecomposition.lean) → [Measures/CongruenceSubgroupMeans](../Measures/CongruenceSubgroupMeans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

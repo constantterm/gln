@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [OpenGroupSplitti
 
 [BaseChange/Main](Main.lean) → [Assembly/DeterminantOperator](../Assembly/DeterminantOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `ps_K0_map`
 
-~~~lean
-theorem ps_E : DerivationBaseChangeCompat p := by
-~~~
+In this directory, [BaseChange.InertiaConjugation](InertiaConjugation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaConjugation.lean](InertiaConjugation.lean#L27) at line 27
+- $( \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem conjugationExists_inertia : ConjugationExists p := by
-~~~
+- $\lbrace a : \mathsf{PadicAlgCl} \thinspace p \rbrace$
+
+- $( \mathsf{ha} : a \in \mathsf{maxUnramified} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\tau \thinspace a \in \mathsf{maxUnramified} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_K0_map
+    (τ : padicAbsGaloisGroup p)
+    {a : PadicAlgCl p}
+    (ha : a ∈ maxUnramified p) :
+    τ a ∈ maxUnramified p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenBaseChangeStatements"]
+    m1["InertiaConjugation"]
+    m2["Main"]
+    m3["DeterminantOperator"]
+    m4["ArithmeticSymmetryTwist"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenGroupSplitting.SenBaseChangeStatements](../SenBaseChangeStatements.lean) · [BaseChange.InertiaConjugation](InertiaConjugation.lean) · [BaseChange.Main](Main.lean) · [Assembly.DeterminantOperator](../Assembly/DeterminantOperator.lean) · [TransportsAndPairs.ArithmeticSymmetryTwist](../../TransportRankOne/TransportsAndPairs/ArithmeticSymmetryTwist.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [BaseChange/InertiaConjugation](InertiaConjugation.lean) → [Assembly/DeterminantOperator](../Assembly/DeterminantOperator.lean) |
 | AbelRelationChowForm | 1 | [BaseChange/RingMap](RingMap.lean) → [ClassPermutation/GaloisPermutation](../../AbelRelationChowForm/ClassPermutation/GaloisPermutation.lean) |
 | ClosedSurfaceGroups | 1 | [BaseChange/Main](Main.lean) → [Transport/SenOperatorsModuloCusps](../../ClosedSurfaceGroups/Transport/SenOperatorsModuloCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

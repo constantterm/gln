@@ -16,17 +16,47 @@ One exit from this directory is [GenericPointExistence](GenericPointExistence.le
 
 [Curve/GenericPointExistence](GenericPointExistence.lean) → [MovingDivisors/Defs](../MovingDivisors/Defs.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [GenericPointExistence.lean](GenericPointExistence.lean#L91) at line 91
+## Statement of `on_tr_iff`
 
-~~~lean
-theorem frequently_pure : ∃ᶠ y in c.generic, volume (y.Ω .univ) ≠ 0 := by
-~~~
+In this directory, [Curve.Translation](Translation.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PurePlaces.lean](PurePlaces.lean#L99) at line 99
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem measurableSet_Ω (h : MeasurableSet S) : MeasurableSet (y.Ω S) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( c . \mathsf{tr} \thinspace u \thinspace X ) \leftrightarrow \mathsf{On} \thinspace S \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_tr_iff
+    {S} :
+    On S (c.tr u X) ↔ On S X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Translation"]
+    m2["GenericPoint"]
+    m3["CoverAsCurve"]
+    m4["Congruence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.Defs](Defs.lean) · [Curve.Translation](Translation.lean) · [Curve.GenericPoint](GenericPoint.lean) · [Integers.CoverAsCurve](../Integers/CoverAsCurve.lean) · [Orbits.Congruence](../Orbits/Congruence.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CodesAndCurves | 3 | [Curve/Defs](Defs.lean) → [Rigidity/Defs](../CodesAndCurves/Rigidity/Defs.lean) |
 | FiniteCovers | 2 | [Curve/GenericPointExistence](GenericPointExistence.lean) → [StageProbes/GenericOrders](../../FiniteCovers/Shadows/StageProbes/GenericOrders.lean) |
 | MovingDivisors | 2 | [Curve/GenericPointExistence](GenericPointExistence.lean) → [MovingDivisors/Defs](../MovingDivisors/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

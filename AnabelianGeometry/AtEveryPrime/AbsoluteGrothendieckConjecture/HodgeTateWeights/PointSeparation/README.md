@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PointSeparation/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `coordinate_sub_const_mem_fixedField_atEveryPrime`
 
-~~~lean
-theorem points_separated_by_forms_atEveryPrime : Sep_Cut_atEveryPrime p := by
-~~~
+In this directory, [PointSeparation.PlacesOverPoint](PlacesOverPoint.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOverPoint.lean](PlacesOverPoint.lean#L33) at line 33
+- $( a : \mathsf{Qb} \thinspace p )$
 
-~~~lean
-theorem dx_local_parameter_eq_one_atEveryPrime [FiniteDimensional (RatFunc (Qb p)) (T.M V)] (a : Qb p) :
-~~~
+The conclusion is
+
+$$
+T . x - \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . \mathsf{KK} \thinspace a \in T . M \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinate_sub_const_mem_fixedField_atEveryPrime
+    (a : Qb p) :
+    T.x - algebraMap (Qb p) T.KK a ∈ T.M V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.PointSeparation.PlacesOverPoint"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>HodgeTateWeights.PointSeparation.PlacesOverPoint"]
+    m2["Places"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointSeparation.PlacesOverPoint](../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/PointSeparation/PlacesOverPoint.lean) · [PointSeparation.PlacesOverPoint](PlacesOverPoint.lean) · [GaloisTheory.Places](../SemilinearTower/GaloisTheory/Places.lean) · [PointSeparation.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigensectionCount.lean | 1 | [PointSeparation/Main](Main.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

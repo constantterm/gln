@@ -16,17 +16,47 @@ One exit from this directory is [TorusHypotheses](TorusHypotheses.lean), importe
 
 [MonomialFiltrations/TorusHypotheses](TorusHypotheses.lean) → [IteratedAveraging/Main](../IteratedAveraging/Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TorusHypotheses.lean](TorusHypotheses.lean#L35) at line 35
+## Statement of `depth_mem`
 
-~~~lean
-theorem exists_ground {T : Steady.Strip (linearExponents atlas small)} {F : Steady.Foot T (torusOf atlas)} (flat : Boxes.Flattens F.A) (slow : IsConvex H ∧ IsLarge H)
-~~~
+In this directory, [MonomialFiltrations.AsymptoticParameters](AsymptoticParameters.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthContinuity.lean](LengthContinuity.lean#L139) at line 139
+- $( l : r \le S )$
 
-~~~lean
-theorem trade_twisted [AddCommGroup E] {μ : Torus E X} {φ} (same : Agrees M f (monomial μ φ)) (m : F + μ.ord φ ∈ B.cone) :
-~~~
+The conclusion is
+
+$$
+\mathsf{depth} \thinspace r \thinspace C \thinspace S \in \mathsf{Set} . \mathsf{Icc} \thinspace S \thinspace ( ( 3 \cdot C + 5 ) \cdot S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_mem
+    (l : r ≤ S) :
+    depth r C S ∈ Set.Icc S ((3 * C + 5) * S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralConstruction"]
+    m1["AsymptoticParameters"]
+    m2["PolarisedConstruction"]
+    m3["Main"]
+    m4["TorusHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MonomialFiltrations.GeneralConstruction](GeneralConstruction.lean) · [MonomialFiltrations.AsymptoticParameters](AsymptoticParameters.lean) · [MonomialFiltrations.PolarisedConstruction](PolarisedConstruction.lean) · [MonomialFiltrations.Main](Main.lean) · [MonomialFiltrations.TorusHypotheses](TorusHypotheses.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cone | 4 | [MonomialFiltrations/LengthContinuity](LengthContinuity.lean) → [Cone/SecondHullLinearGaps](../Cone/SecondHullLinearGaps.lean) |
 | IteratedAveraging | 1 | [MonomialFiltrations/TorusHypotheses](TorusHypotheses.lean) → [IteratedAveraging/Main](../IteratedAveraging/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

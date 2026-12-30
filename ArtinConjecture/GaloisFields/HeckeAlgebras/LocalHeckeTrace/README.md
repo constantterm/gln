@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalHeckeTrace/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `phi_apply`
 
-~~~lean
-theorem ArtinGalois.Fam.heckeLocalOfLocalLines_holds : ArtinGalois.Fam.HeckeLocalOfLocalLines := fun _ _ _ => ArtinGalois.Fam.heckeLocalOfComparison_holds
-~~~
+In this directory, [LocalHeckeTrace.LocalEndomorphisms](LocalEndomorphisms.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalLevels.lean](LocalLevels.lean#L220) at line 220
+- $( w : \mathsf{hS} . \mathsf{toFinset} )$
 
-~~~lean
-theorem lev {χ : Arith D} {f : AbstractLevelHeckeAlgebra D c n →+* Ql B.p} {φ : RamanujanSelberg.G D.K D.N → ℂ} (hfin : IsOfFinOrder χ.μ)
-~~~
+- $( a : \mathsf{Module} . \mathsf{End} \thinspace \mathbb{C} \thinspace ( \mathsf{Fix} \thinspace ( \sigma w \thinspace w ) \thinspace ( \mathsf{Uw} \thinspace w ) ) )$
+
+$$
+( y : \mathbf{N1}_{2} \thinspace D \thinspace U \thinspace \sigma \thinspace S \thinspace A \thinspace D . \beta )
+$$
+
+Here $\mathbf{N1}$ denotes `GeneralisedHeckeEigenspace`.
+
+The conclusion is
+
+$$
+\mathsf{phi} \thinspace e \thinspace w \thinspace a \thinspace y = e . \mathsf{symm} \thinspace ( \mathsf{upd} \thinspace w \thinspace a \thinspace ( e \thinspace y ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_apply
+    (w : hS.toFinset)
+    (a : Module.End ℂ (Fix (σw w) (Uw w)))
+    (y : GeneralisedHeckeEigenspace₂ D U σ S A D.β) :
+    phi e w a y = e.symm (upd w a (e y))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalLevels"]
+    m1["LocalEndomorphisms"]
+    m2["Irreducibility"]
+    m3["SemilinearEigenclasses"]
+    m4["LocalOperator"]
+    m5["Stability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalHeckeTrace.LocalLevels](LocalLevels.lean) · [LocalHeckeTrace.LocalEndomorphisms](LocalEndomorphisms.lean) · [LocalComponents.Irreducibility](../../AutomorphicForms/LocalComponents/Irreducibility.lean) · [CuspidalPoints.SemilinearEigenclasses](../../Families/CuspidalPoints/SemilinearEigenclasses.lean) · [LocalHeckeTrace.LocalOperator](LocalOperator.lean) · [LocalHeckeTrace.Stability](Stability.lean)
 
 ## Files here
 
@@ -65,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 8 | [LocalHeckeTrace/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | LocalOperators | 2 | [LocalHeckeTrace/LocalLevels](LocalLevels.lean) → [LocalOperators/SupportAtOnePlace](../LocalOperators/SupportAtOnePlace.lean) |
 | BernsteinTypes | 1 | [LocalHeckeTrace/LocalLevels](LocalLevels.lean) → [BernsteinTypes/LocalOperatorNonzero](../BernsteinTypes/LocalOperatorNonzero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

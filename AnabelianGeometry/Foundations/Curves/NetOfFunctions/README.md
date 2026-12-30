@@ -16,17 +16,49 @@ One exit from this directory is [LinearCombination](LinearCombination.lean), imp
 
 [NetOfFunctions/LinearCombination](LinearCombination.lean) → [ResidueDiscs/TameInertia](../../Valuations/ResidueDiscs/TameInertia.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LinearCombination.lean](LinearCombination.lean#L57) at line 57
+## Statement of `netFunction_zero`
 
-~~~lean
-theorem membersThroughPointHyperplaneEff_holds (k F : Type) [Field k] [Field F] [Algebra k F] : MembersThroughPointHyperplaneEff k F := by
-~~~
+In this directory, [NetOfFunctions.LinearCombination](LinearCombination.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorOfScalarMultiple.lean](DivisorOfScalarMultiple.lean#L18) at line 18
+- $( y \thinspace g : F )$
 
-~~~lean
-theorem divisorConstMul_holds (k F : Type) [Field k] [Field F] [Algebra k F] : DivisorConstMul k F := by
-~~~
+The conclusion is
+
+$$
+\mathsf{NetFunction} \thinspace y \thinspace g \thinspace ( 0 : \mathsf{Fin} \thinspace 3 \to k ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem netFunction_zero
+    (y g : F) :
+    NetFunction y g (0 : Fin 3 → k) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorOfScalarMultiple"]
+    m1["LinearCombination"]
+    m2["BasicProperties"]
+    m3["MinimalDivisor<br/>IsPoleDivisor"]
+    m4["TameInertia"]
+    m5["ValuationUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NetOfFunctions.DivisorOfScalarMultiple](DivisorOfScalarMultiple.lean) · [NetOfFunctions.LinearCombination](LinearCombination.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ReductionOfPlaces.MinimalDivisorIsPoleDivisor](../Curves/ReductionOfPlaces/MinimalDivisorIsPoleDivisor.lean) · [ResidueDiscs.TameInertia](../../Valuations/ResidueDiscs/TameInertia.lean) · [ReciprocityTame.ValuationUnits](../../ClassFieldTheory/ReciprocityTame/ValuationUnits.lean)
 
 ## Files here
 
@@ -90,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreDifference | 2 | [NetOfFunctions/DivisorUnique](DivisorUnique.lean) → [FibreDifference/Bihomogeneous](../FibreDifference/Bihomogeneous.lean) |
 | Valuations | 2 | [NetOfFunctions/LinearCombination](LinearCombination.lean) → [ResidueDiscs/TameInertia](../../Valuations/ResidueDiscs/TameInertia.lean) |
 | GaloisCohomology | 1 | [NetOfFunctions/Part05](Part05.lean) → [RestrictionToInertia/PlaceRestriction](../../GaloisCohomology/RestrictionToInertia/PlaceRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

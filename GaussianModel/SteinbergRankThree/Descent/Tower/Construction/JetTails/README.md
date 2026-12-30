@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Sec
 
 [JetTails/Main](Main.lean) → [SectionDescent/Descent](../SectionDescent/Descent.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `MovingFatPoint.points_jets`
 
-~~~lean
-def Origin₃.HasTails (B : Ball) (δ C : ℝ) : Prop := ∀ (u : ℕ → ℕ) (f : Fin 2 → _) (E b), (∀ k, (K.scaled u).Box (f k) (Pi.single k 1)) → (K.scaled u).Box E b →
-~~~
+In this directory, [JetTails.FatPointDegree](FatPointDegree.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FatPointDegree.lean](FatPointDegree.lean#L18) at line 18
+- $( T : \mathsf{MovingFatPoint} \thinspace O \thinspace B \thinspace u )$
 
-~~~lean
-theorem MovingFatPoint.Line.deg_le_sq {T : MovingFatPoint O B u} {X b} {x : ℝ} (h : T.Line X) (box : (K.scaled u).Box X b) (x1 : 1 ≤ x) (l : ∀ k, b k ≤ x + 1) (i) :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{points} . \mathsf{jets} = T . \mathsf{jets}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MovingFatPoint.points_jets
+    (T : MovingFatPoint O B u) :
+    T.points.jets = T.jets
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FatPoint"]
+    m1["FatPointDegree"]
+    m2["LineBundleJets"]
+    m3["Defs"]
+    m4["Rigidity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tails.FatPoint](../../../../../RankTwo/Multipliers/Tails/FatPoint.lean) · [JetTails.FatPointDegree](FatPointDegree.lean) · [Jets.LineBundleJets](../Jets/LineBundleJets.lean) · [JetTails.Defs](Defs.lean) · [Tails.Rigidity](../../Tails/Rigidity.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tails | 2 | [JetTails/Defs](Defs.lean) → [Tails/Main](../../Tails/Main.lean) |
 | CommonClass | 1 | [JetTails/Main](Main.lean) → [CommonClass/HighPowerJets](../CommonClass/HighPowerJets.lean) |
 | SectionDescent | 1 | [JetTails/Main](Main.lean) → [SectionDescent/Descent](../SectionDescent/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

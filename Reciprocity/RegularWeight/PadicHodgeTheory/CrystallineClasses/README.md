@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusSemilinear](FrobeniusSemilinear.lean),
 
 [CrystallineClasses/FrobeniusSemilinear](FrobeniusSemilinear.lean) → [UnbrokenRestriction/Slope](../../../../ArtinConjecture/AllFieldsProofs/PotentialDiagonalizability/UnbrokenRestriction/Slope.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusSemilinear.lean](FrobeniusSemilinear.lean#L665) at line 665
+## Statement of `Sub.le_def`
 
-~~~lean
-theorem sPR : SpreadingOfMatching := by
-~~~
+In this directory, [CrystallineClasses.PeriodRingOfPiece](PeriodRingOfPiece.lean#L229) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L26) at line 26
+- $\lbrace X \thinspace Y : \mathsf{Sub} \thinspace G \rbrace$
 
-~~~lean
-theorem frob_mem_ideal_of_mem (B : Pf p) : ∀ x ∈ B.tI, B.frob.toRingHom x ∈ B.tI := fun x hx =>
-~~~
+The conclusion is
+
+$$
+X \le Y \leftrightarrow \forall c \thinspace x , x \in X . \mathsf{car} \thinspace c \to x \in Y . \mathsf{car} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sub.le_def
+    {X Y : Sub G} :
+    X ≤ Y ↔ ∀ c x, x ∈ X.car c → x ∈ Y.car c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PeriodRingOfPiece"]
+    m2["TotalComplexes"]
+    m3["InverseLimits"]
+    m4["SubquotientFunctors"]
+    m5["CharacteristicPolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PerfectRings.Defs](../../../../Functoriality/SmallRank/PadicHodgeTheory/PerfectRings/Defs.lean) · [CrystallineClasses.PeriodRingOfPiece](PeriodRingOfPiece.lean) · [FunctorCohomology.TotalComplexes](../../../../Functoriality/SmallRank/HomologicalAlgebra/FunctorCohomology/TotalComplexes.lean) · [CrystallineComparison.InverseLimits](../../../../Functoriality/SmallRank/PadicHodgeTheory/CrystallineComparison/InverseLimits.lean) · [CrystallineClasses.SubquotientFunctors](SubquotientFunctors.lean) · [CrystallineFrobenius.CharacteristicPolynomial](../CrystallineFrobenius/CharacteristicPolynomial.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [CrystallineClasses/FrobeniusSemilinear](FrobeniusSemilinear.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | CrystallineFrobenius | 3 | [CrystallineClasses/Statement](Statement.lean) → [CrystallineFrobenius/RankOneSlope](../CrystallineFrobenius/RankOneSlope.lean) |
 | Schemes | 3 | [CrystallineClasses/LinearFormProducts](LinearFormProducts.lean) → [NormalisationTower/NormalSections](../../Schemes/NormalisationTower/NormalSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

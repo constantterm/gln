@@ -16,17 +16,49 @@ One exit from this directory is [LevelMapOnCharts](LevelMapOnCharts.lean), impor
 
 [Correspondences/LevelMapOnCharts](LevelMapOnCharts.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelMapOnCharts.lean](LevelMapOnCharts.lean#L469) at line 469
+## Statement of `exists_nat`
 
-~~~lean
-theorem heckeCorr_map_exists (hIU : HomBaseChangeLift.HeckeMapAffineIsogeny) (hK : KillsKernelIsClosed) (hO : ObjAt) (tl : IsogenyThroughLevelPoints.HeckeInputs) (hD : IsogenyLatticeDictionary) (hP : He…
-~~~
+In this directory, [Correspondences.AmbientScheme](AmbientScheme.lean#L896) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L399) at line 399
+- $( c : \mathsf{kw} \thinspace u )$
 
-~~~lean
-theorem isPullback_specialFibre₃ : IsPullback c.ia c.A.fs c.S.f (spm c.sκ) := by
-~~~
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , ( n : \mathsf{kw} \thinspace u ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat
+    (c : kw u) :
+    ∃ n : ℕ, (n : kw u) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AmbientScheme"]
+    m2["ProjectiveSpace"]
+    m3["SubspaceProjections"]
+    m4["FieldExtensionPoints"]
+    m5["FamilyFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Correspondences.Statement](Statement.lean) · [Correspondences.AmbientScheme](AmbientScheme.lean) · [ProperBaseChange.ProjectiveSpace](../../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/ProjectiveSpace.lean) · [UnitarySimilitude.SubspaceProjections](../../../../Functoriality/SmallRank/HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [IwahoriModels.FieldExtensionPoints](../IwahoriModels/FieldExtensionPoints.lean) · [Uniformisation.FamilyFibres](../Uniformisation/FamilyFibres.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PELModuli | 8 | [Correspondences/GL4Generation](GL4Generation.lean) → [PELModuli/ObjectsAtPoints](../PELModuli/ObjectsAtPoints.lean) |
 | IwahoriModels | 6 | [Correspondences/LevelMapOnCharts](LevelMapOnCharts.lean) → [IwahoriModels/Main](../IwahoriModels/Main.lean) |
 | ParahoricCells | 6 | [Correspondences/ClosedSubschemeCriterion](ClosedSubschemeCriterion.lean) → [ParahoricCells/GenericFibreDense](../ParahoricCells/GenericFibreDense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

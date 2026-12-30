@@ -16,17 +16,48 @@ One exit from this directory is [Motive](Motive.lean), imported by [QuaternionFo
 
 [Galois/Motive](Motive.lean) → [ModularCurves/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Motive.lean](Motive.lean#L30) at line 30
+## Statement of `exists_embed`
 
-~~~lean
-theorem exists_motive {ρ : GalQ →* Matrix (Fin r) (Fin r) ℚ_[ℓ]} (c : Continuous ρ) {x : Fin r → ℂ} (nx : x ≠ 0) {a : ℕ → ℂ} {C : ℕ}
-~~~
+In this directory, [Galois.Valuations](Valuations.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateModule.lean](TateModule.lean#L106) at line 106
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_representation : ∃ ρ : GalQ →* Matrix (Fin r) (Fin r) ℤ_[ℓ], Continuous ρ ∧ ∀ p g, p.Prime → ¬ p ∣ 6 * (ℓ * N) →
-~~~
+- $( h : \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists x , \mathsf{embed} \thinspace x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_embed
+    {z : ℂ}
+    (h : IsAlgebraic ℚ z) :
+    ∃ x, embed x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisFrobenius"]
+    m1["Valuations"]
+    m2["Automorphisms"]
+    m3["TateModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Arithmetic.GaloisFrobenius](../../../Foundations/Motives/Arithmetic/GaloisFrobenius.lean) · [Galois.Valuations](Valuations.lean) · [RationalRelations.Automorphisms](../../../Foundations/SlidingFunctions/RationalRelations/Automorphisms.lean) · [Galois.TateModule](TateModule.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Galois/Motive](Motive.lean) → [ModularCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

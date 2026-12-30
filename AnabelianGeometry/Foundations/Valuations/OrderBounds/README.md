@@ -16,17 +16,67 @@ One exit from this directory is [AtPoint](AtPoint.lean), imported by [Statements
 
 [OrderBounds/AtPoint](AtPoint.lean) → [Tripod/Main](../../Statements/Tripod/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AtPoint.lean](AtPoint.lean#L7) at line 7
+## Statement of `zlt`
 
-~~~lean
-structure FrobeniusPsiRing where
-~~~
+In this directory, [OrderBounds.UniformiserDigits](UniformiserDigits.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionalPartSum.lean](FractionalPartSum.lean#L5) at line 5
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def OrderSumZeroInequality : Prop :=
-~~~
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $\lbrace \gamma : G \rbrace$
+
+- $( \mathsf{h0} : \gamma \ne 0 )$
+
+- $( \mathsf{h1} : \gamma \lt 1 )$
+
+- $\lbrace a \thinspace b : \mathbb{Z} \rbrace$
+
+- $( \mathsf{hab} : a \lt b )$
+
+Here $\mathbf{N1}$ denotes `LinearOrderedCommGroupWithZero`.
+
+The conclusion is
+
+$$
+\gamma^{b} \lt \gamma^{a}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zlt
+    {G : Type}
+    [LinearOrderedCommGroupWithZero G]
+    {γ : G}
+    (h0 : γ ≠ 0)
+    (h1 : γ < 1)
+    {a b : ℤ}
+    (hab : a < b) :
+    γ ^ b < γ ^ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["UniformiserDigits"]
+    m2["FrobeniusCongruence"]
+    m3["Core"]
+    m4["UniformiserDenominators"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RamifiedWittVectors.Digits](../../Algebra/RamifiedWittVectors/Digits.lean) · [OrderBounds.UniformiserDigits](UniformiserDigits.lean) · [DecompositionGroups.FrobeniusCongruence](../DecompositionGroups/FrobeniusCongruence.lean) · [TowerActions.Core](../../FundamentalGroups/TowerActions/Core.lean) · [DecompositionGroups.UniformiserDenominators](../DecompositionGroups/UniformiserDenominators.lean)
 
 ## Files here
 
@@ -57,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 5 | [OrderBounds/AtPoint](AtPoint.lean) → [Tripod/Main](../../Statements/Tripod/Main.lean) |
 | Algebra | 1 | [OrderBounds/AtPoint](AtPoint.lean) → [RamifiedWittVectors/Digits](../../Algebra/RamifiedWittVectors/Digits.lean) |
 | DecompositionGroups | 1 | [OrderBounds/UniformiserDigits](UniformiserDigits.lean) → [DecompositionGroups/FrobeniusCongruence](../DecompositionGroups/FrobeniusCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

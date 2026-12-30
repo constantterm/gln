@@ -16,17 +16,50 @@ One exit from this directory is [ConstantsEmbedding](ConstantsEmbedding.lean), i
 
 [FunctionFieldCharacters/ConstantsEmbedding](ConstantsEmbedding.lean) → [KummerCharacters/Main](../KummerCharacters/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantsEmbedding.lean](ConstantsEmbedding.lean#L11) at line 11
+## Statement of `exists_kummerCharacters_of_hypotheses`
 
-~~~lean
-theorem exists_constants_embedding (p l : ℕ) (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) (ka K : Type) [Field ka]
-~~~
+In this directory, [FunctionFieldCharacters.Main](Main.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L13) at line 13
+- $( \mathsf{hR} : \mathbf{N1} \thinspace p \thinspace l \thinspace D )$
 
-~~~lean
-theorem exists_isMultiplicativeKummerCharacter (p l : ℕ) (hp : p.Prime) (hl : l.Prime) (hpl : p ≠ l) (ka K : Type) [Field ka]
-~~~
+- $( L : \mathbf{N2} \thinspace p \thinspace l \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `DensityEvaluationRootConditions`, $\mathbf{N2}$ denotes `KummerCharacterHypotheses`, $\mathbf{N3}$ denotes `EmbeddingWithCharacters`.
+
+The conclusion is
+
+$$
+\exists \mathsf{io} \thinspace \mathsf{ch} , \mathbf{N3} \thinspace p \thinspace l \thinspace D \thinspace \mathsf{io} \thinspace \mathsf{ch}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_kummerCharacters_of_hypotheses
+    (hR : DensityEvaluationRootConditions p l D)
+    (L : KummerCharacterHypotheses p l D) :
+    ∃ io ch, EmbeddingWithCharacters p l D io ch
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reconstruction.Main"]
+    m1["FunctionField<br/>Characters.Main"]
+    m2["Reduction"]
+    m3["Equivariance"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reconstruction.Main](../../Assembly/Reconstruction/Main.lean) · [FunctionFieldCharacters.Main](Main.lean) · [KummerCharacters.Reduction](../KummerCharacters/Reduction.lean) · [KummerCharacters.Equivariance](../KummerCharacters/Equivariance.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterExistence | 4 | [FunctionFieldCharacters/FrobeniusPowers](FrobeniusPowers.lean) → [CharacterExistence/Multiplicative](../CharacterExistence/Multiplicative.lean) |
 | KummerCharacters | 4 | [FunctionFieldCharacters/ConstantsEmbedding](ConstantsEmbedding.lean) → [KummerCharacters/Main](../KummerCharacters/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

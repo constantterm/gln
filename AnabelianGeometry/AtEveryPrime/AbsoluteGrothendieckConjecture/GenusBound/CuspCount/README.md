@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspCount/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `c2_main_atEveryPrime`
 
-~~~lean
-theorem c2_main_atEveryPrime (h : InAtEveryPrime p) : CuspClassesSpanDimAndRelationsAtEveryPrime p := by
-~~~
+In this directory, [CuspCount.Main](Main.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspNumberBound.lean](CuspNumberBound.lean#L28) at line 28
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem c2_le_atEveryPrime {X : CtxAtEveryPrime p} {V : Subgroup X.F} {N N' : ℕ} {c : Fin N → Fin X.n} {t : Fin N → X.F}
-~~~
+Here $\mathbf{N1}$ denotes `CuspClassesSpanDimAndRelationsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c2_main_atEveryPrime
+    (h : InAtEveryPrime p) :
+    CuspClassesSpanDimAndRelationsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspNumberBound"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.GenusBound.CuspCount.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.GenusBound.CuspCount.Main"]
+    m3["GenusBound.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspCount.CuspNumberBound](CuspNumberBound.lean) · [CuspCount.Main](Main.lean) · [CuspCount.Main](../../../../AbsoluteGrothendieckConjecture/GenusBound/CuspCount/Main.lean) · [GenusBound.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CuspCount/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

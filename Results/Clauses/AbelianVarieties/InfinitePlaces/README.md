@@ -16,17 +16,47 @@ One exit from this directory is [DegreeOnePrimes](DegreeOnePrimes.lean), importe
 
 [InfinitePlaces/DegreeOnePrimes](DegreeOnePrimes.lean) → [Assembly/Main](../Assembly/Main.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [DegreeOnePrimes.lean](DegreeOnePrimes.lean#L7) at line 7
+## Statement of `mem_multiples`
 
-~~~lean
-theorem degree_one (hs : MainClauses.IntegralRep.NumberFieldArithmeticProperties) (hp : MainClauses.IntegralRep.St_places) : St_degree_one := fun N _ _ hfin => by
-~~~
+In this directory, [InfinitePlaces.UnitIdeles](UnitIdeles.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantValuation.lean](DeterminantValuation.lean#L163) at line 163
+- $\lbrace s : \mathsf{Set} \thinspace \mathbb{Z} \rbrace$
 
-~~~lean
-theorem frobenius_exists (h₁ : MainClauses.IntegralRep.St_frobenius) : St_frobenius_exists := by
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{multiples} \leftrightarrow \exists M : \mathbb{N} , 0 \lt M \land \forall k : \mathbb{Z} , ( M : \mathbb{Z} ) \cdot k \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_multiples
+    {s : Set ℤ} :
+    s ∈ multiples ↔ ∃ M : ℕ, 0 < M ∧ ∀ k : ℤ, (M : ℤ) * k ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.<br/>InfinitePlaces"]
+    m1["UnitIdeles"]
+    m2["Assembly.InfinitePlaces"]
+    m3["Main"]
+    m4["DegreeOnePrimes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.InfinitePlaces](../Statements/InfinitePlaces.lean) · [InfinitePlaces.UnitIdeles](UnitIdeles.lean) · [Assembly.InfinitePlaces](../Assembly/InfinitePlaces.lean) · [Assembly.Main](../Assembly/Main.lean) · [InfinitePlaces.DegreeOnePrimes](DegreeOnePrimes.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Endomorphisms | 1 | [InfinitePlaces/ArtinianAlgebras](ArtinianAlgebras.lean) → [Endomorphisms/CentralIdempotent](../Endomorphisms/CentralIdempotent.lean) |
 | Motives | 1 | [InfinitePlaces/DeterminantValuation](DeterminantValuation.lean) → [Untwisting/PrimeRestriction](../../../../Motives/AbelianVarieties/ClassicalResults/Motives/Untwisting/PrimeRestriction.lean) |
 | Parts | 1 | [InfinitePlaces/CentralCharacter](CentralCharacter.lean) → [Parts/Central](../Parts/Central.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

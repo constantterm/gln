@@ -16,17 +16,50 @@ One exit from this directory is [ValueAtPlace](ValueAtPlace.lean), imported by [
 
 [RegularDifferentials/ValueAtPlace](ValueAtPlace.lean) → [WeilPairingAdjunction/BasedMorphism](../../AbelianVarieties/WeilPairingAdjunction/BasedMorphism.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValueAtPlace.lean](ValueAtPlace.lean#L52) at line 52
+## Statement of `mem_ring`
 
-~~~lean
-theorem valuation_sub_value_lt_one_of_mem (V : C.CurvePlace₂) {f : C.F} (hV : f ∈ V.1) (hex : ∃ a : Ω, V.1.valuation (f - algebraMap Ω C.F a) < 1) :
-~~~
+In this directory, [RegularDifferentials.RegularAtPlace](RegularAtPlace.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalDimension.lean](CanonicalDimension.lean#L56) at line 56
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem ell_K (hU : IsUniversalDomain p K k Ω) (hC : C.IsCurveModel) (Δ : CoordinateDerivation₂ C) : C.ℓ Δ.K₀ = C.g := by
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in V . \mathsf{ring} \leftrightarrow V . 1 . \mathsf{valuation} \thinspace f \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ring
+    {V : HPlace k F}
+    {f : F} :
+    f ∈ V.ring ↔ V.1.valuation f ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["RegularAtPlace"]
+    m2["RiemannInequality"]
+    m3["Statements"]
+    m4["LocalRegularity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Residues.LaurentExpansion](../Curves/Residues/LaurentExpansion.lean) · [RegularDifferentials.RegularAtPlace](RegularAtPlace.lean) · [RiemannRoch.RiemannInequality](../Curves/RiemannRoch/RiemannInequality.lean) · [ThetaSetProper.Statements](../ThetaSetProper/Statements.lean) · [RegularDifferentials.LocalRegularity](LocalRegularity.lean)
 
 ## Files here
 
@@ -87,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorSpecialization | 3 | [RegularDifferentials/ValueAtPlace](ValueAtPlace.lean) → [DivisorSpecialization/IdentitySpecialization](../DivisorSpecialization/IdentitySpecialization.lean) |
 | ExactFormsSpecialization | 3 | [RegularDifferentials/DivisorReduction](DivisorReduction.lean) → [ExactFormsSpecialization/EffectiveDivisorUnique](../ExactFormsSpecialization/EffectiveDivisorUnique.lean) |
 | LogarithmicDerivative | 2 | [RegularDifferentials/CanonicalDimension](CanonicalDimension.lean) → [LogarithmicDerivative/BasePointFree](../LogarithmicDerivative/BasePointFree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

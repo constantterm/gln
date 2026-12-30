@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [ShearedStability
 
 [StableValues/Defs](Defs.lean) → [ProductOfLines/Product](../ProductOfLines/Product.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L102) at line 102
+## Statement of `mass_nonneg`
 
-~~~lean
-theorem mass_retract (r : Retract X Y) (y : S.P Y) : S.mass X ≤ S.mass Y := by
-~~~
+In this directory, [StableValues.Defs](Defs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induced.lean](Induced.lean#L137) at line 137
+- $( X : V )$
 
-~~~lean
-theorem induce : ∃ T : Stable M, Induced T.toCond S.toCond U.obj := by
-~~~
+The conclusion is
+
+$$
+0 \le S . \mathsf{mass} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_nonneg
+    (X : V) :
+    0 ≤ S.mass X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchySequences"]
+    m1["Defs"]
+    m2["Mass"]
+    m3["Induced"]
+    m4["Sums"]
+    m5["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[StableValues.CauchySequences](CauchySequences.lean) · [StableValues.Defs](Defs.lean) · [Stability.Mass](../../../Ramanujan/Stability/Mass.lean) · [StableValues.Induced](Induced.lean) · [StableValues.Sums](Sums.lean) · [ProductOfLines.Product](../ProductOfLines/Product.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductOfLines | 4 | [StableValues/Defs](Defs.lean) → [ProductOfLines/Product](../ProductOfLines/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

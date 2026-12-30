@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [FoxCalculus/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L96) at line 96
+## Statement of `projDerivProjVanishes_holds_atEveryPrime`
 
-~~~lean
-theorem existsFoxData_holds_atEveryPrime : ExistsFoxDataAtEveryPrime p := existsFoxData_of_surfaceGeneratorsFreeBasis_atEveryPrime p (AbsoluteGrothendieck.MagnusFoxCusps.ExistsTypeProjector.surface_gene…
-~~~
+In a related module on the import path, [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean#L18) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ProjDerivProjVanishesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projDerivProjVanishes_holds_atEveryPrime :
+    ProjDerivProjVanishesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>MarkedGroupsManyCusps.FoxCalculus.Main"]
+    m1["ProvedStatements"]
+    m2["FreeBasis"]
+    m3["IntermediateStatements"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.MarkedGroupsManyCusps.FoxCalculus.Main"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[FoxCalculus.Main](Main.lean) · [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean) · [ProjectorKernelDimension.FreeBasis](../ProjectorKernelDimension/FreeBasis.lean) · [MarkedGroupsManyCusps.IntermediateStatements](../IntermediateStatements.lean) · [FoxCalculus.Main](../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/FoxCalculus/Main.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [FoxCalculus/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

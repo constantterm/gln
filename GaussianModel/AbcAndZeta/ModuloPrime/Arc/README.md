@@ -16,17 +16,48 @@ One exit from this directory is [CharactersOverArc](CharactersOverArc.lean), imp
 
 [Arc/CharactersOverArc](CharactersOverArc.lean) → [SpectralMeasure/Main](../SpectralMeasure/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharactersOverArc.lean](CharactersOverArc.lean#L150) at line 150
+## Statement of `exists_le_keepArc_add`
 
-~~~lean
-theorem keepArc_eq_outerPart_inf (killed : p·Y = ⊥) : T s 1 Y = outerPart e (Ici s) ⊓ Y := by
-~~~
+In this directory, [Arc.ArcRestriction](ArcRestriction.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueReduction.lean](ResidueReduction.lean#L30) at line 30
+- $( r )$
 
-~~~lean
-theorem reduction_reduction {q : ℕ} (le : i ≤ j) (x : ZMod q) :
-~~~
+- $( \mathsf{kept} : Y \le T \thinspace s \thinspace t \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists Z : \mathsf{Indicator} \thinspace G . M . \mathsf{Filtration} \thinspace \Gamma , \mathsf{val} \thinspace Z = \mathsf{val} \thinspace Y \land Z \le T \thinspace ( s + r ) \thinspace ( t + r ) \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_keepArc_add
+    (r)
+    (kept : Y ≤ T s t Y) :
+    ∃ Z : Indicator G.M.Filtration Γ, val Z = val Y ∧ Z ≤ T (s + r) (t + r) Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ArcRestriction"]
+    m2["PencilFibre"]
+    m3["CharactersOverArc"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Family.Steps](../Family/Steps.lean) · [Arc.ArcRestriction](ArcRestriction.lean) · [Saturation.PencilFibre](../Saturation/PencilFibre.lean) · [Arc.CharactersOverArc](CharactersOverArc.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpectralMeasure | 2 | [Arc/CharactersOverArc](CharactersOverArc.lean) → [SpectralMeasure/Main](../SpectralMeasure/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

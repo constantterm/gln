@@ -16,11 +16,52 @@ One exit from this directory is [BoundedHeightCount](BoundedHeightCount.lean), i
 
 [RationalPoints/BoundedHeightCount](BoundedHeightCount.lean) → [CuspFormDecay/Abstract](../../AutomorphicForms/CuspFormDecay/Abstract.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedHeightCount.lean](BoundedHeightCount.lean#L248) at line 248
+## Statement of `one_le_hv`
 
-~~~lean
-theorem tSm : TSm := by
-~~~
+In this directory, [RationalPoints.BoundedHeightCount](BoundedHeightCount.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathsf{Pl} \thinspace F )$
+
+- $( \gamma : \mathsf{Sp} \thinspace n \thinspace F )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{hv} \thinspace v \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_hv
+    (v : Pl F)
+    (γ : Sp n F) :
+    1 ≤ hv v γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductFormula"]
+    m1["BoundedHeightCount"]
+    m2["StrongApproximation"]
+    m3["SectionStatements"]
+    m4["Abstract"]
+    m5["Symplectic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.ProductFormula](../../Adeles/AdelicGroups/ProductFormula.lean) · [RationalPoints.BoundedHeightCount](BoundedHeightCount.lean) · [AdelicGroups.StrongApproximation](../../Adeles/AdelicGroups/StrongApproximation.lean) · [SymplecticTransfer.SectionStatements](../../Statements/SymplecticTransfer/SectionStatements.lean) · [CuspFormDecay.Abstract](../../AutomorphicForms/CuspFormDecay/Abstract.lean) · [CuspFormDecay.Symplectic](../../AutomorphicForms/CuspFormDecay/Symplectic.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 6 | [RationalPoints/BoundedHeightCount](BoundedHeightCount.lean) → [CuspFormDecay/Abstract](../../AutomorphicForms/CuspFormDecay/Abstract.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

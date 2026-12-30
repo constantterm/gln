@@ -16,17 +16,54 @@ One exit from this directory is [AlgebraicNumbers/RankOne](AlgebraicNumbers/Rank
 
 [AlgebraicNumbers/RankOne](AlgebraicNumbers/RankOne.lean) → [Shafarevich/RankOneClosure](../Shafarevich/RankOneClosure.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicNumbers/RankOne.lean](AlgebraicNumbers/RankOne.lean#L22) at line 22
+## Statement of `vlt`
 
-~~~lean
-theorem VTowBaseRk_base (hCh : V.PartsDef38) : V.FixedDiscBaseExists₂ :=
-~~~
+In this subtree, [GaloisExtensions.Transitivity](GaloisExtensions/Transitivity.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicNumbers/ResidueFieldAlgebraicallyClosed.lean](AlgebraicNumbers/ResidueFieldAlgebraicallyClosed.lean#L11) at line 11
+- $( W : \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem residueFieldIsAlgClosed_holds : ResidueFieldIsAlgClosed₂.{u} := by
-~~~
+- $( y : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y = 0 \lor y^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vlt
+    (W : ValuationSubring L)
+    (y : L) :
+    W.valuation y < 1 ↔ y = 0 ∨ y⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralClosureCentre"]
+    m1["Transitivity"]
+    m2["Statements"]
+    m3["Fibres"]
+    m4["PlaceRestriction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisExtensions.IntegralClosureCentre](GaloisExtensions/IntegralClosureCentre.lean) · [GaloisExtensions.Transitivity](GaloisExtensions/Transitivity.lean) · [GaloisExtensions.Statements](GaloisExtensions/Statements.lean) · [WeilPairingPerfect.Fibres](../Curves/WeilPairingPerfect/Fibres.lean) · [WeilPairingPerfect.PlaceRestriction](../Curves/WeilPairingPerfect/PlaceRestriction.lean) · [KummerTheory.Main](../../CurvesGoodReduction/KummerTheory/Main.lean)
 
 ## Subdirectories
 
@@ -58,5 +95,3 @@ theorem residueFieldIsAlgClosed_holds : ResidueFieldIsAlgClosed₂.{u} := by
 | Shafarevich | 3 | [AlgebraicNumbers/RankOne](AlgebraicNumbers/RankOne.lean) → [Shafarevich/RankOneClosure](../Shafarevich/RankOneClosure.lean) |
 | UnramifiedKummer | 3 | [GaloisExtensions/ArchimedeanAlgebraicExtension](GaloisExtensions/ArchimedeanAlgebraicExtension.lean) → [UnramifiedKummer/Converse](../UnramifiedKummer/Converse.lean) |
 | Curves | 2 | [GaloisExtensions/Transitivity](GaloisExtensions/Transitivity.lean) → [WeilPairingPerfect/Fibres](../Curves/WeilPairingPerfect/Fibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [MixedIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `ArtinGalois.EllipticWhittakerLocal.xMixInt2_holds`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xMixInt2_holds : ArtinGalois.EllipticWhittakerLocal.XMixInt2 := by
-~~~
+In this directory, [MixedIntegrability.Main](Main.lean#L84) gives the following theorem. Section variables and instances remain in scope.
 
-From [JointIntegrability.lean](JointIntegrability.lean#L18) at line 18
+Here $\mathbf{N1}$ denotes `EllipticWhittakerLocal`.
 
-~~~lean
-theorem joint_moved (hOJ : SplitOrbitalJointIntegrable (F := F) (k := k)) (G : Glob F k) (Q : QS G) (n r j : ℕ) (h2r : 2 * r < n)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{XMixInt2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.EllipticWhittakerLocal.xMixInt2_holds :
+    ArtinGalois.EllipticWhittakerLocal.XMixInt2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointIntegrability"]
+    m1["Main"]
+    m2["TestFunction"]
+    m3["UnipotentGluing"]
+    m4["LocalIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MixedIntegrability.JointIntegrability](JointIntegrability.lean) · [MixedIntegrability.Main](Main.lean) · [MixedIntegrability.TestFunction](TestFunction.lean) · [ColumnMove.UnipotentGluing](../ColumnMove/UnipotentGluing.lean) · [AutomorphicFamilies.LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [MixedIntegrability/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

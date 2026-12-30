@@ -16,17 +16,47 @@ One exit from this directory is [IntegralModels/SplitPlaces](IntegralModels/Spli
 
 [IntegralModels/SplitPlaces](IntegralModels/SplitPlaces.lean) → [Patching/RamifiedCharacter](../GaloisRepresentations/Patching/RamifiedCharacter.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralModels/SplitPlaces.lean](IntegralModels/SplitPlaces.lean#L135) at line 135
+## Statement of `pt_eq_iff`
 
-~~~lean
-theorem manyW_holds : InfinitelyManySplitPlaces := by
-~~~
+In this subtree, [ComplexUniformisation.RatioOfSections](ComplexUniformisation/RatioOfSections.lean#L885) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PELDatum/Existence.lean](PELDatum/Existence.lean#L3) at line 3
+- $\lbrace v \thinspace w \rbrace$
 
-~~~lean
-theorem UnitaryShimuraModels.divisionAlgebraDatumExists_holds : UnitaryShimuraModels.DivisionAlgebraDatumExists :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace e \thinspace v = \mathsf{pt} \thinspace e \thinspace w \leftrightarrow - v + w \in \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_iff
+    {v w} :
+    pt e v = pt e w ↔ -v + w ∈ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackLocalSection"]
+    m1["RatioOfSections"]
+    m2["SectionsTensorBasic"]
+    m3["TorsionTranslation<br/>Multiplication"]
+    m4["FiniteCoverings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheavesOfModules.PullbackLocalSection](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/SheavesOfModules/PullbackLocalSection.lean) · [ComplexUniformisation.RatioOfSections](ComplexUniformisation/RatioOfSections.lean) · [SheavesOfModules.SectionsTensorBasic](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/SheavesOfModules/SectionsTensorBasic.lean) · [RiemannForm.TorsionTranslationMultiplication](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/RiemannForm/TorsionTranslationMultiplication.lean) · [ComplexUniformisation.FiniteCoverings](ComplexUniformisation/FiniteCoverings.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ theorem UnitaryShimuraModels.divisionAlgebraDatumExists_holds : UnitaryShimuraMo
 | AbelianVarieties | 42 | [PeriodMap/ExponentialMap](PeriodMap/ExponentialMap.lean) → [ComplexUniformization/PeriodExistence](../AbelianVarieties/ComplexUniformization/PeriodExistence.lean) |
 | Schemes | 30 | [UnitaryShimuraModels/LinearFormCoefficients](UnitaryShimuraModels/LinearFormCoefficients.lean) → [ProjectiveSpace/ProjectiveLineGluing](../Schemes/ProjectiveSpace/ProjectiveLineGluing.lean) |
 | Adeles | 23 | [ComplexUniformisation/ComplexStructure](ComplexUniformisation/ComplexStructure.lean) → [UnitarySimilitudes/PrincipalLevels](../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [GroupOfPairs/Defs](Defs.lean) → [GenusZeroFiniteness/Defs](../GenusZeroFiniteness/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L62) at line 62
+## Statement of `range_lineCuspPlace`
 
-~~~lean
-theorem towerPairSection_pi (s : HE.GK K → (MarkedLineTower l a ≃+* MarkedLineTower l a)) (hm : ∀ g₁ g₂ x, s (g₁ * g₂) x = s g₁ (s g₂ x))
-~~~
+In this directory, [GroupOfPairs.CuspsOfLine](CuspsOfLine.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionWithCusps.lean](DecompositionWithCusps.lean#L85) at line 85
+- $( a : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace k )$
 
-~~~lean
-theorem sectionTower_of_four_parts_with_inertia (hW : WeilSchmidtFrobenius) (hG : CurveFamilyAllGenera) (hV : virtualCurveTowerWitnessUnique) (hEx : TowerPairGroupProfiniteWithInertia DenseOffPlaces)
-~~~
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{lineCuspPlace} \thinspace a ) = \mathsf{ptS} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_lineCuspPlace
+    (a : Fin n → Option k) :
+    Set.range (lineCuspPlace a) = ptS a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllGenera"]
+    m1["CuspsOfLine"]
+    m2["Frobenius"]
+    m3["PlaceOfPointInjective"]
+    m4["FrobeniusOrbits"]
+    m5["FourPuncturedCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedCurves.AllGenera](../../Statements/MarkedCurves/AllGenera.lean) · [GroupOfPairs.CuspsOfLine](CuspsOfLine.lean) · [MobiusCoordinate.Frobenius](../../Curves/MobiusCoordinate/Frobenius.lean) · [ProjectiveLinePlaces.PlaceOfPointInjective](../../Curves/ProjectiveLinePlaces/PlaceOfPointInjective.lean) · [GroupOfPairs.FrobeniusOrbits](FrobeniusOrbits.lean) · [Sections.FourPuncturedCurve](../Sections/FourPuncturedCurve.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TripodGroup | 3 | [GroupOfPairs/Profinite](Profinite.lean) → [TripodGroup/CuspGenerators](../TripodGroup/CuspGenerators.lean) |
 | GenusZeroFrobeniusCriterion | 2 | [GroupOfPairs/Profinite](Profinite.lean) → [GenusZeroFrobeniusCriterion/TripodExample](../GenusZeroFrobeniusCriterion/TripodExample.lean) |
 | CuspInertia | 1 | [GroupOfPairs/CuspsAndInertia](CuspsAndInertia.lean) → [CuspInertia/CanonicalCuspElements](../CuspInertia/CanonicalCuspElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

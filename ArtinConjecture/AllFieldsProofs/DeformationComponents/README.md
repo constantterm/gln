@@ -16,17 +16,46 @@ One exit from this directory is [WeightChoice/PathConclusion](WeightChoice/PathC
 
 [WeightChoice/PathConclusion](WeightChoice/PathConclusion.lean) → [Automorphy/LocalPath](../../AllFields/EveryField/Automorphy/LocalPath.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightChoice/PathConclusion.lean](WeightChoice/PathConclusion.lean#L9) at line 9
+## Statement of `exists_s1`
 
-~~~lean
-theorem join : ST.join (p := p) := ArtinAllFieldsProofs.ResiduallyTrivialTowers.join_main
-~~~
+In this subtree, [Statements.LeavingOrdinaryComponent](Statements/LeavingOrdinaryComponent.lean#L1263) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeightChoice/Statements.lean](WeightChoice/Statements.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-def ST.subsequenceSelection : Prop := ∀ (C : Const p) (ws : ℕ → ℕ) (Vs : ℕ → PadicHodge.LRep p C.N) (Vinf : PadicHodge.LRep p C.N),
-~~~
+$$
+\exists s : \Gamma \thinspace p , s \notin \mathsf{H0} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_s1 :
+    ∃ s : Γ p, s ∉ H0 p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["LeavingOrdinaryComponent"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["Statements"]
+    m5["PeriodAtEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [Statements.LeavingOrdinaryComponent](Statements/LeavingOrdinaryComponent.lean) · [LinearMethod.Weights](../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Families.Statements](Families/Statements.lean) · [ExactPoleOrder.PeriodAtEmbedding](../CrystallineLifting/ExactPoleOrder/PeriodAtEmbedding.lean)
 
 ## Subdirectories
 
@@ -64,5 +93,3 @@ def ST.subsequenceSelection : Prop := ∀ (C : Const p) (ws : ℕ → ℕ) (Vs :
 | --- | ---: | --- |
 | CrystallineLifting | 101 | [Corollary/Main](Corollary/Main.lean) → [OrdinaryPath/Main](../CrystallineLifting/OrdinaryPath/Main.lean) |
 | AllFields | 2 | [WeightChoice/PathConclusion](WeightChoice/PathConclusion.lean) → [Automorphy/LocalPath](../../AllFields/EveryField/Automorphy/LocalPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

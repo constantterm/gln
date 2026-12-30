@@ -16,17 +16,55 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [Part03/Part01](Part01.lean) → [FreeCase/Part01](../../../FreeCase/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `exists_galois_intertwining_ringAut`
 
-~~~lean
-structure PrimeFreeCorrespondence where
-~~~
+In this directory, [Part03.Part02](Part02.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L161) at line 161
+- $( a : \mathsf{RingAut} \thinspace F )$
 
-~~~lean
-theorem topPowerWeightCofinally_transfer (rb : CompleteCurveMapsFreeValues) {k K : Type} [Field k] [IsAlgClosed k] [Field K] [Algebra k K] [IsAlgClosed K] (ι : k →+* Ω) (J : K →+* F) (C : IntermediateFi…
-~~~
+- $( h : \forall z \in C , a \thinspace z \in C^{\prime} )$
+
+- $( v : \mathsf{Ge} \thinspace C^{\prime} )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Ge} \thinspace C , \forall z , v . 1 \thinspace ( a \thinspace z ) = a \thinspace ( u . 1 \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_galois_intertwining_ringAut
+    (a : RingAut F)
+    (h : ∀ z ∈ C, a z ∈ C')
+    (v : Ge C') :
+    ∃ u : Ge C, ∀ z, v.1 (a z) = a (u.1 z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Part02"]
+    m2["ConjugationExtension"]
+    m3["TransferAdditiveMap"]
+    m4["Part03.Part04"]
+    m5["Part05.Part04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part03.Statements](Statements.lean) · [Part03.Part02](Part02.lean) · [CoveringCorrespondences.ConjugationExtension](../../../AbsoluteGenusZero/CoveringCorrespondences/ConjugationExtension.lean) · [CoveringCorrespondences.TransferAdditiveMap](../../../AbsoluteGenusZero/CoveringCorrespondences/TransferAdditiveMap.lean) · [Part03.Part04](Part04.lean) · [Part05.Part04](../Part05/Part04.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeCase | 2 | [Part03/Part01](Part01.lean) → [FreeCase/Part01](../../../FreeCase/Part01.lean) |
 | Part05 | 2 | [Part03/Part02](Part02.lean) → [Part05/Part04](../Part05/Part04.lean) |
 | Part04 | 1 | [Part03/Defs](Defs.lean) → [Part04/Statements](../Part04/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

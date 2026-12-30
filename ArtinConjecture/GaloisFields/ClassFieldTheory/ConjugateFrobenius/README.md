@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [ConjugateFrobenius/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `mem_Gal_map'`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.r11_1_holds : ArtinGalois.ReciprocityTheoremAssembly.ConjugateFrobeniusLemma :=
-~~~
+In this directory, [ConjugateFrobenius.FrobeniusDegrees](FrobeniusDegrees.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L7) at line 7
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-def ConjugateFrobeniusLemma : Prop := ArtinGalois.Fam.AxisWeightMapUnique → ∀ (B : ArtinGalois.Fam.Base) (D : ArtinGalois.Fam.Datum B) (A : ArtinGalois.Fam.F0 D) (L : DworkFamily.St.Fld),
-~~~
+- $\lbrace s \thinspace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( K . \mathsf{map} \thinspace s . \mathsf{toAlgHom} ) \leftrightarrow s^{-1} \cdot g \cdot s \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_Gal_map'
+    {K : Fld}
+    {s g : AbsGaloisRat} :
+    g ∈ Gal (K.map s.toAlgHom) ↔ s⁻¹ * g * s ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelfConjugatePrimes"]
+    m1["FrobeniusDegrees"]
+    m2["HeckeCharacterProduct"]
+    m3["RamifiedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateFrobenius.SelfConjugatePrimes](SelfConjugatePrimes.lean) · [ConjugateFrobenius.FrobeniusDegrees](FrobeniusDegrees.lean) · [ConjugateFrobenius.HeckeCharacterProduct](HeckeCharacterProduct.lean) · [ConjugateFrobenius.RamifiedPlaces](RamifiedPlaces.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [ConjugateFrobenius/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
 | Statements | 1 | [ConjugateFrobenius/Statement](Statement.lean) → [GaloisFamilies/FamilySystem](../../Statements/GaloisFamilies/FamilySystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

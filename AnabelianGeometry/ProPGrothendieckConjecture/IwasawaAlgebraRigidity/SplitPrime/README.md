@@ -16,17 +16,52 @@ One exit from this directory is [CharacterOfUnit](CharacterOfUnit.lean), importe
 
 [SplitPrime/CharacterOfUnit](CharacterOfUnit.lean) → [LemmasPart11/Part10](../../LemmasTwo/SectionTwo/LemmasPart11/Part10.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOfUnit.lean](CharacterOfUnit.lean#L140) at line 140
+## Statement of `exists_eq_aeval_primitiveRoot_sub_one`
 
-~~~lean
-theorem localCyclotomicSurjectiveBound_holds : LocalCyclotomicSurjectiveBound := by
-~~~
+In this directory, [SplitPrime.CyclotomicFixedUnits](CyclotomicFixedUnits.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MapsToPGroups.lean](MapsToPGroups.lean#L43) at line 43
+- $\lbrace x : \mathsf{Qb} \thinspace p \rbrace$
 
-~~~lean
-theorem mapsTrivialOnCharacters_holds : MapsTrivialOnCharacters := fun _ _ _ _ _ _ _ i _ z h V =>
-~~~
+- $( h : \forall g : \mathsf{G0} \thinspace p , g \thinspace \zeta = \zeta \to g \thinspace x = x )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists f : \mathbb{Q} \mathbf{N1} [ p ] [ X ] , f . \mathsf{natDegree} \lt p - 1 \land x = \mathsf{aeval} \thinspace ( \zeta - 1 ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_aeval_primitiveRoot_sub_one
+    {x : Qb p}
+    (h : ∀ g : G0 p, g ζ = ζ → g x = x) :
+    ∃ f : ℚ_[p][X], f.natDegree < p - 1 ∧ x = aeval (ζ - 1) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormaliserStatements"]
+    m1["CyclotomicFixedUnits"]
+    m2["PadicContinuity"]
+    m3["CountRootOfUnity"]
+    m4["CharacterOfUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SplitPrime.NormaliserStatements](NormaliserStatements.lean) · [SplitPrime.CyclotomicFixedUnits](CyclotomicFixedUnits.lean) · [Measures.PadicContinuity](../../MeasureValuedCocycles/Measures/PadicContinuity.lean) · [CoveringCorrespondences.CountRootOfUnity](../../AbsoluteGenusZero/CoveringCorrespondences/CountRootOfUnity.lean) · [SplitPrime.CharacterOfUnit](CharacterOfUnit.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [SplitPrime/MapsToPGroups](MapsToPGroups.lean) → [Part02/Part10](../../Curves/Part02/Part10.lean) |
 | LemmasTwo | 1 | [SplitPrime/CharacterOfUnit](CharacterOfUnit.lean) → [LemmasPart11/Part10](../../LemmasTwo/SectionTwo/LemmasPart11/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

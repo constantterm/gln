@@ -16,17 +16,54 @@ One exit from this directory is [ArtinRees](ArtinRees.lean), imported by [Selmer
 
 [ContinuousSections/ArtinRees](ArtinRees.lean) → [ObstructionCocycle/SetTheoreticLift](../ObstructionCocycle/SetTheoreticLift.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinRees.lean](ArtinRees.lean#L9) at line 9
+## Statement of `res_one_iff`
 
-~~~lean
-theorem isCont_thru {T P V : Type} [TopologicalSpace T] [CommRing P] [CommRing V] [IsNoetherianRing P]
-~~~
+In this directory, [ContinuousSections.PrescribedDeterminant](PrescribedDeterminant.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegerUnits.lean](IntegerUnits.lean#L23) at line 23
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem p_mem_max {p : ℕ} [Fact p.Prime] {E : PField p} (L : Dom E) (m : ℕ) :
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+- $( a : R )$
+
+The conclusion is
+
+$$
+a - 1 \in \mathsf{maximalIdeal} \thinspace R \leftrightarrow \mathsf{residue} \thinspace R \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_one_iff
+    {R : Type}
+    [CommRing R]
+    [IsLocalRing R]
+    (a : R) :
+    a - 1 ∈ maximalIdeal R ↔ residue R a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixSection"]
+    m1["PrescribedDeterminant"]
+    m2["PrincipalUnitRoots"]
+    m3["SetTheoreticLift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ContinuousSections.MatrixSection](MatrixSection.lean) · [ContinuousSections.PrescribedDeterminant](PrescribedDeterminant.lean) · [ContinuousSections.PrincipalUnitRoots](PrincipalUnitRoots.lean) · [ObstructionCocycle.SetTheoreticLift](../ObstructionCocycle/SetTheoreticLift.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionCocycle | 4 | [ContinuousSections/ArtinRees](ArtinRees.lean) → [ObstructionCocycle/SetTheoreticLift](../ObstructionCocycle/SetTheoreticLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

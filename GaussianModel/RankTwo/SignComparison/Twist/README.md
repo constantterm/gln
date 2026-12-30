@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SignComparison/F
 
 [Twist/Main](Main.lean) → [FarClasses/Main](../FarClasses/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_hasSteps`
 
-~~~lean
-theorem hasTwists (h : 𝒜.Ready) : HasTwists 𝒜.good (h.fits one_pos).frames :=
-~~~
+In this subtree, [Volume.Main](Volume/Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( h : \mathsf{IsType} \thinspace \varphi )$
 
-~~~lean
-structure Solves : Prop where
-~~~
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathsf{HasSteps} \thinspace \varphi \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasSteps
+    (h : IsType φ) :
+    ∃ M > 0, HasSteps φ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Volume.Main"]
+    m2["LineBundleProductBound"]
+    m3["NearClasses"]
+    m4["Twist.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Volume.Defs](Volume/Defs.lean) · [Volume.Main](Volume/Main.lean) · [Volume.LineBundleProductBound](Volume/LineBundleProductBound.lean) · [Sides.NearClasses](../../Descent/Sides/NearClasses.lean) · [Twist.Main](Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarClasses | 3 | [Twist/Main](Main.lean) → [FarClasses/Main](../FarClasses/Main.lean) |
 | Cuts | 2 | [GenericSolutions/OppositeLineBundles](GenericSolutions/OppositeLineBundles.lean) → [Cuts/StrongLimit](../Cuts/StrongLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

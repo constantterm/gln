@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [Automo
 
 [CochainOperators/Existence](Existence.lean) → [CohomologyOccurrence/Reduction](../../AutomorphicForms/CohomologyOccurrence/Reduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L109) at line 109
+## Statement of `zero_off`
 
-~~~lean
-theorem ArtinGalois.ZCoh.heckeOperatorExistsAll_holds : ArtinGalois.ZCoh.HeckeOperatorExistsAll := by
-~~~
+In this directory, [CochainOperators.SphericalSumsCommute](SphericalSumsCommute.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutativity.lean](Commutativity.lean#L9) at line 9
+- $\lbrace \varphi : \Gamma \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem ArtinGalois.GeneralizedEigenclassMatrices.heckeComm_holds : ArtinGalois.GeneralizedEigenclassMatrices.HeckeComm := by
-~~~
+- $( h \varphi : \mathbf{N1} . \mathsf{HFn} \thinspace K \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `UnitarySimilitudeShimura`.
+
+The conclusion is
+
+$$
+\forall \delta \notin \mathbf{N1} . \mathsf{Hk} . \mathsf{sup} \thinspace h \varphi , \varphi \thinspace \delta . \mathsf{out} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_off
+    {φ : Γ → ℤ}
+    (hφ : UnitarySimilitudeShimura.HFn K φ) :
+    ∀ δ ∉ UnitarySimilitudeShimura.Hk.sup hφ, φ δ.out = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingOperators"]
+    m1["SphericalSumsCommute"]
+    m2["CommuteOffLevel"]
+    m3["NullHomotopy"]
+    m4["JointSpectrum"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HeckeWords.CommutingOperators](../HeckeWords/CommutingOperators.lean) · [CochainOperators.SphericalSumsCommute](SphericalSumsCommute.lean) · [CochainOperators.CommuteOffLevel](CommuteOffLevel.lean) · [CochainOperators.NullHomotopy](NullHomotopy.lean) · [SphericalSpectralMeasures.JointSpectrum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/SphericalSpectralMeasures/JointSpectrum.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [CochainOperators/Commutativity](Commutativity.lean) → [ZetaTower/TowerLemma](../../Assembly/ZetaTower/TowerLemma.lean) |
 | AutomorphicForms | 1 | [CochainOperators/Existence](Existence.lean) → [CohomologyOccurrence/Reduction](../../AutomorphicForms/CohomologyOccurrence/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

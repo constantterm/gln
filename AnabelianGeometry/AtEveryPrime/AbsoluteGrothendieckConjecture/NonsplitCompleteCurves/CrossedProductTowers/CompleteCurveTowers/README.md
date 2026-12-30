@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [CrossedProductTo
 
 [CompleteCurveTowers/Defs](Defs.lean) → [Notation/Part02](../Notation/Part02.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `mem_conjSubgroup_iff_atEveryPrime`
 
-~~~lean
-structure Pre0AtEveryPrime {X : BaseAtEveryPrime p} (A : ArithAtEveryPrime X) where
-~~~
+In this directory, [CompleteCurveTowers.ConjugateTowers](ConjugateTowers.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateTowers.lean](ConjugateTowers.lean#L954) at line 954
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem closedSurfaceTowers_Conj_atEveryPrime : ConjugationStatementAtEveryPrime p := OM.conj_main_atEveryPrime (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+Here $\mathbf{N1}$ denotes `CrossedProductAtEveryPrime`, $\mathbf{N2}$ denotes `omEAtEveryPrime`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff_atEveryPrime
+    (x : CrossedProductAtEveryPrime A) :
+    x ∈ omEAtEveryPrime T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitComplete<br/>Curves.CrossedProductTowers.CompleteCurveTowers.ConjugateTowers"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitComplete<br/>Curves.CrossedProductTowers.CompleteCurveTowers.ConjugateTowers"]
+    m3["Generators"]
+    m4["TowerFromParts"]
+    m5["LocalTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.DecompositionGroups](DecompositionGroups.lean) · [CompleteCurveTowers.ConjugateTowers](ConjugateTowers.lean) · [CompleteCurveTowers.ConjugateTowers](../../../../../AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/ConjugateTowers.lean) · [CompleteCurveTowers.Generators](Generators.lean) · [Towers.TowerFromParts](../../../CompleteCurvesLocalTheorem/CrossedProducts/Towers/TowerFromParts.lean) · [NonsplitCompleteCurves.LocalTheorem](../../LocalTheorem.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntermediateStatements.lean | 1 | [CompleteCurveTowers/LocalTheoremStatements](LocalTheoremStatements.lean) → [NonsplitCompleteCurves/IntermediateStatements](../../IntermediateStatements.lean) |
 | LocalTheorem.lean | 1 | [CompleteCurveTowers/ConjugateTowers](ConjugateTowers.lean) → [NonsplitCompleteCurves/LocalTheorem](../../LocalTheorem.lean) |
 | Notation | 1 | [CompleteCurveTowers/Defs](Defs.lean) → [Notation/Part02](../Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

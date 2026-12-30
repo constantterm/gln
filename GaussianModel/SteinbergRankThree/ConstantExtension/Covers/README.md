@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantExtensio
 
 [Covers/Main](Main.lean) → [SmallField/Covers](../SmallField/Covers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `mem_iff`
 
-~~~lean
-theorem closure_stable [Tensor L] (closure : IsClosure m.range ⊤) (τ : SitedFieldEmbedding M L) {F : SubField L} (σ : PartialFieldEmb F L) (α : SitedFieldEmbedding K K)
-~~~
+In this directory, [Covers.GroupSurjective](GroupSurjective.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupSurjective.lean](GroupSurjective.lean#L88) at line 88
+- $( x : N . \mathsf{field} \thinspace X )$
 
-~~~lean
-theorem exists_extends (le : j.range ≤ N'.field) : ∃ f, Extends N N' j f := by
-~~~
+The conclusion is
+
+$$
+\Theta . \mathsf{field} \thinspace X \leftrightarrow \Theta^{\prime} . \mathsf{field} \thinspace ( j \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (x : N.field X) :
+    Θ.field X ↔ Θ'.field (j X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientField"]
+    m1["GroupSurjective"]
+    m2["PrimeTransport"]
+    m3["CompositumEmbedding"]
+    m4["Main"]
+    m5["ExtensionInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.AmbientField](../../../MaassForms/RichFields/AmbientField.lean) · [Covers.GroupSurjective](GroupSurjective.lean) · [ConstantExtension.PrimeTransport](../PrimeTransport.lean) · [RichFields.CompositumEmbedding](../../../MaassForms/RichFields/CompositumEmbedding.lean) · [Covers.Main](Main.lean) · [Group.ExtensionInvariance](../../../LanglandsGroup/Group/ExtensionInvariance.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LanglandsGroup | 1 | [Covers/GroupSurjective](GroupSurjective.lean) → [Group/ExtensionInvariance](../../../LanglandsGroup/Group/ExtensionInvariance.lean) |
 | SmallField | 1 | [Covers/Main](Main.lean) → [SmallField/Covers](../SmallField/Covers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

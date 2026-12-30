@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Gen
 
 [Arithmetic/Main](Main.lean) → [GenericPrime/IntegralTraces](../IntegralTraces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `mem_below`
 
-~~~lean
-theorem isTamed (real : R.IsReal) (f : ∀ z, S.f z = (R.tr z).re) (field : S.Over E) (descends : Descends S E) (twisted : Twisted S) : IsTamed R S.Λ :=
-~~~
+In this directory, [Arithmetic.CommonPrimePowers](CommonPrimePowers.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparisons.lean](Comparisons.lean#L142) at line 142
+- $\lbrace X \thinspace q \rbrace$
 
-~~~lean
-theorem notIsolated (cls : ∀ x y, IsConj x y → S.f x = S.f y) (σ : ℂ →+* ℂ) : ∃ C, NotIsolated C fun p r => ‖σ (S.f (S.Λ.cls p ^ r))‖ := by
-~~~
+The conclusion is
+
+$$
+q \in \mathsf{below} \thinspace X \leftrightarrow \mathsf{log} \thinspace q \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_below
+    {X q} :
+    q ∈ below X ↔ log q ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mertens"]
+    m1["CommonPrimePowers"]
+    m2["Sweeps"]
+    m3["Heights"]
+    m4["LargePoles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RiemannZeta.Mertens](../../../Foundations/Zeros/RiemannZeta/Mertens.lean) · [Arithmetic.CommonPrimePowers](CommonPrimePowers.lean) · [Integrality.Sweeps](../../IsolatedValues/Poles/Integrality/Sweeps.lean) · [Jumps.Heights](../../IsolatedValues/Poles/Jumps/Heights.lean) · [Arithmetic.LargePoles](LargePoles.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegralTraces.lean | 1 | [Arithmetic/Main](Main.lean) → [GenericPrime/IntegralTraces](../IntegralTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

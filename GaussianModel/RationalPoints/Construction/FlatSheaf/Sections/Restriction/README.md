@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FlatSheaf/Sectio
 
 [Restriction/Main](Main.lean) → [Sections/TwistRules](../TwistRules.lean) → … 5 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L121) at line 121
+## Statement of `Fin.ht_isForm`
 
-~~~lean
-theorem cut {X : K.Sub κ} (emb : F.Embeds Y' Y X) (n : F.Neutral M.x Y') (fin : G.sheaf.Fin (v, 0) (G.Γ Y)) (s : c.spectrum.Divisor ψ) (e : c.spectrum.classOf ψ = φ)
-~~~
+In this directory, [Restriction.Mean](Mean.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L120) at line 120
+- $( h : W . \mathsf{Fin} \thinspace X )$
 
-~~~lean
-theorem BestOn.price_eventually_stageDegreeExcess_shift_le (b : W.BestOn 𝒰 X B) (h : W.Fin X) (size : Tendsto (fun n => (W n).size) 𝒰 (𝓝 1)) (m : ∀ z : Z, Probe.shift z x + v ∈ B)
-~~~
+- $( n )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Form} \thinspace U , \forall p , g \thinspace p = ( W \thinspace n ) . \mathsf{ht} \thinspace p \thinspace ( X \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fin.ht_isForm
+    (h : W.Fin X)
+    (n) :
+    ∃ g : Form U, ∀ p, g p = (W n).ht p (X n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["Mean"]
+    m2["Quadratic"]
+    m3["QuotientSections"]
+    m4["GraphSections"]
+    m5["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatSheaf.Heights](../../Heights.lean) · [Restriction.Mean](Mean.lean) · [Restriction.Quadratic](../../../Restriction/Quadratic.lean) · [Restriction.QuotientSections](../../../Restriction/QuotientSections.lean) · [Restriction.GraphSections](GraphSections.lean) · [Restriction.Bound](Bound.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BellInequality | 1 | [Restriction/Mean](Mean.lean) → [Comparison/RoundedTwists](../../../BellInequality/Comparison/RoundedTwists.lean) |
 | TwistRules.lean | 1 | [Restriction/Main](Main.lean) → [Sections/TwistRules](../TwistRules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

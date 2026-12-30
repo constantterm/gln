@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Closed
 
 [LevelTower/Statement](Statement.lean) → [TowerPoints/Lattice](../TowerPoints/Lattice.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L787) at line 787
+## Statement of `chainSubgroup_succ_le_atEveryPrime`
 
-~~~lean
-structure InAtEveryPrime : Prop where
-~~~
+In this directory, [LevelTower.FormDetection](FormDetection.lean#L737) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFromTower.lean](ClassFromTower.lean#L1018) at line 1018
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem visibleClassFromTower_of_inputs_atEveryPrime (hI : InAtEveryPrime p) : LevelTowerBasics.VisibleClassFromTowerAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+S . V \thinspace ( l + 1 ) \le S . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chainSubgroup_succ_le_atEveryPrime
+    (l : ℕ) :
+    S.V (l + 1) ≤ S.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.LevelTower.FormDetection"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.LevelTower.FormDetection"]
+    m3["StableChains"]
+    m4["Generation"]
+    m5["FixedField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelTower.Decomposition](Decomposition.lean) · [LevelTower.FormDetection](FormDetection.lean) · [LevelTower.FormDetection](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/LevelTower/FormDetection.lean) · [LevelTower.StableChains](StableChains.lean) · [LevelTower.Generation](Generation.lean) · [LevelTower.FixedField](FixedField.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainStabilisers | 4 | [LevelTower/DiagonalBound](DiagonalBound.lean) → [ChainStabilisers/Procyclic](../ChainStabilisers/Procyclic.lean) |
 | LimitForm | 4 | [LevelTower/NormalisedPoint](NormalisedPoint.lean) → [LimitForm/Hyperplanes](../LimitForm/Hyperplanes.lean) |
 | TowerPoints | 4 | [LevelTower/ClassFromTower](ClassFromTower.lean) → [TowerPoints/TowerExistence](../TowerPoints/TowerExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [CurveModels/Main](CurveModels/Main.lean), impor
 
 [CurveModels/Main](CurveModels/Main.lean) → [CyclotomicCharacter/Lemmas](../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CurveModels/Main.lean](CurveModels/Main.lean#L22) at line 22
+## Statement of `exists_forall_coeff_mem_omm`
 
-~~~lean
-theorem lt_closed : PadicSections.G.ArtinSchreierPicard.LocalMapsFromCorrespondences :=
-~~~
+In this subtree, [FunctionFieldHomomorphisms.GlobalStatements](FunctionFieldHomomorphisms/GlobalStatements.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerReduction/Statements.lean](KummerReduction/Statements.lean#L177) at line 177
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem top (hZ : KummerSourceDichotomy) (hY : ReductionHypothesisOfKummer) (hA : Alg) : FiniteFieldElementStatement := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+- $( \mathsf{hmono} : \mathsf{Monotone} \thinspace D . \mathsf{Omm} )$
+
+- $( \mathsf{hex} : \forall x : D . \mathsf{Om} , \exists m , x \in D . \mathsf{Omm} \thinspace m )$
+
+- $( P : \mathsf{Polynomial} \thinspace D . \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\exists M , \forall n , P . \mathsf{coeff} \thinspace n \in D . \mathsf{Omm} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_coeff_mem_omm
+    {K : Type}
+    [Field K]
+    (D : HE.Datum K)
+    (hmono : Monotone D.Omm)
+    (hex : ∀ x : D.Om, ∃ m, x ∈ D.Omm m)
+    (P : Polynomial D.Om) :
+    ∃ M, ∀ n, P.coeff n ∈ D.Omm M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldMaps"]
+    m1["GlobalStatements"]
+    m2["GlobalFromParts"]
+    m3["Statements"]
+    m4["FrobeniusFixedPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reconstruction.FieldMaps](Reconstruction/FieldMaps.lean) · [FunctionFieldHomomorphisms.GlobalStatements](FunctionFieldHomomorphisms/GlobalStatements.lean) · [FunctionFieldHomomorphisms.GlobalFromParts](FunctionFieldHomomorphisms/GlobalFromParts.lean) · [KummerMatching.Statements](../FieldTheory/KummerMatching/Statements.lean) · [ConstantAutomorphismLimits.FrobeniusFixedPoints](../FieldTheory/ConstantAutomorphismLimits/FrobeniusFixedPoints.lean)
 
 ## Subdirectories
 
@@ -88,5 +133,3 @@ theorem top (hZ : KummerSourceDichotomy) (hY : ReductionHypothesisOfKummer) (hA 
 | AbelianVarieties | 26 | [ThetaFunctions/Jacobian](ThetaFunctions/Jacobian.lean) → [TorsionZeroCount/AbelJacobi](../AbelianVarieties/TorsionZeroCount/AbelJacobi.lean) |
 | FieldTheory | 20 | [FunctionFieldReconstruction/Part01](FunctionFieldReconstruction/Part01.lean) → [KummerRelation/Statements](../FieldTheory/KummerRelation/Statements.lean) |
 | Statements | 17 | [Reconstruction/FieldMaps](Reconstruction/FieldMaps.lean) → [FrobeniusCorrespondence/Clauses](../Statements/FrobeniusCorrespondence/Clauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

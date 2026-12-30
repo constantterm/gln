@@ -16,17 +16,47 @@ One exit from this directory is [UnitCube](UnitCube.lean), imported by [Complexe
 
 [KatzMeasure/UnitCube](UnitCube.lean) → [KroneckerClass/HeckeSeries](../HeckeSeries.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnitCube.lean](UnitCube.lean#L69) at line 69
+## Statement of `punct_unit`
 
-~~~lean
-theorem moment_unit_cube_eq_hecke (hV : ∀ v, v ∈ V ↔ v.under (𝓞 E) ∈ X.conn) (hu : IsFund u) {μ c} (h : IsKatz X μ) (hc : (lin J X.conn χ).IsCocycle (Fintype.card J) c)
-~~~
+In this directory, [KatzMeasure.Existence](Existence.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightLimit.lean](WeightLimit.lean#L103) at line 103
+- $\lbrace y : \mathsf{Unit} \to \mathsf{Af} \thinspace E \rbrace$
 
-~~~lean
-theorem exists_digit {x : E} (h : DividesAt X.conn 1 x) : ∃ a < p, ‖X.ι (sg X x) - a‖ ≤ ‖(p : ℂ_[p])‖ := by
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{punct} \thinspace P \leftrightarrow y \thinspace ( ) \in \mathsf{punct} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem punct_unit
+    {y : Unit → Af E} :
+    y ∈ punct P ↔ y () ∈ punct P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCocycle"]
+    m1["Existence"]
+    m2["Distributions"]
+    m3["Action"]
+    m4["SczechRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KatzMeasure.ThetaCocycle](ThetaCocycle.lean) · [KatzMeasure.Existence](Existence.lean) · [Basic.Distributions](../Basic/Distributions.lean) · [Basic.Action](../Basic/Action.lean) · [KatzMeasure.SczechRelation](SczechRelation.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeSeries.lean | 2 | [KatzMeasure/UnitCube](UnitCube.lean) → [KroneckerClass/HeckeSeries](../HeckeSeries.lean) |
 | EveryField | 1 | [KatzMeasure/UnitCube](UnitCube.lean) → [HeckeSeries/GaussianTerm](../../../EveryField/Operators/RankOneMainConjecture/HeckeSeries/GaussianTerm.lean) |
 | KatzMeasure.lean | 1 | [KatzMeasure/Residue](Residue.lean) → [KroneckerClass/KatzMeasure](../KatzMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

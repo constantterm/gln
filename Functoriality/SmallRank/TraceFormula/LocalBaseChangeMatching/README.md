@@ -16,17 +16,49 @@ One exit from this directory is [TwistedConjugationNorms](TwistedConjugationNorm
 
 [LocalBaseChangeMatching/TwistedConjugationNorms](TwistedConjugationNorms.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedConjugationNorms.lean](TwistedConjugationNorms.lean#L1694) at line 1694
+## Statement of `mem_elementCentralizer_iff_comm`
 
-~~~lean
-theorem S_open (hd : 0 < d) {ρ0 : ℝ} (h0 : 0 < ρ0) (h1 : ρ0 < 1)
-~~~
+In this directory, [LocalBaseChangeMatching.IwahoriFiltration](IwahoriFiltration.lean#L517) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitElements.lean](UnitElements.lean#L514) at line 514
+- $\lbrace \gamma \thinspace c : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace v \rbrace$
 
-~~~lean
-theorem SimpleTraceFormula.unit : AdelicGroupProperties → AdelicToriProperties → LF → LocalTwistedCentraliserProperties → UnitFundamentalLemma := fun hs hAP hL _ F L _ _ _ _ _ _ _ σ m n hp hd ho hn T N …
-~~~
+Here $\mathbf{N1}$ denotes `ElementCentralizer`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N1} \thinspace \gamma \leftrightarrow c \cdot \gamma = \gamma \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_elementCentralizer_iff_comm
+    {γ c : GLv (Fin n) v} :
+    c ∈ ElementCentralizer γ ↔ c * γ = γ * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearGroup"]
+    m1["IwahoriFiltration"]
+    m2["LocalDivision<br/>Ramification"]
+    m3["CyclicBaseChange"]
+    m4["BaseChangeIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Characters.GeneralLinearGroup](../../PadicGroups/Characters/GeneralLinearGroup.lean) · [LocalBaseChangeMatching.IwahoriFiltration](IwahoriFiltration.lean) · [CentralSimpleAlgebras.LocalDivisionRamification](../../Algebra/CentralSimpleAlgebras/LocalDivisionRamification.lean) · [SimpleTraceFormula.CyclicBaseChange](../../Statements/SimpleTraceFormula/CyclicBaseChange.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMBaseChange | 2 | [LocalBaseChangeMatching/TwistedConjugationNorms](TwistedConjugationNorms.lean) → [CMBaseChange/BanachComplexification](../CMBaseChange/BanachComplexification.lean) |
 | ArtinConjecture | 1 | [LocalBaseChangeMatching/TwistedConjugationNorms](TwistedConjugationNorms.lean) → [CyclicBaseChange/OrbitalIntegralTransport](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/CyclicBaseChange/OrbitalIntegralTransport.lean) |
 | UnitaryClasses | 1 | [LocalBaseChangeMatching/TwistedConjugationNorms](TwistedConjugationNorms.lean) → [UnitaryClasses/GramDeterminants](../UnitaryClasses/GramDeterminants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

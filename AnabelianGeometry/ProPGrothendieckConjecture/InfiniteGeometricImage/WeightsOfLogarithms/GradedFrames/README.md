@@ -16,17 +16,48 @@ One exit from this directory is [ChangeOfBasis](ChangeOfBasis.lean), imported by
 
 [GradedFrames/ChangeOfBasis](ChangeOfBasis.lean) → [InfiniteGeometricImage/Main](../../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L95) at line 95
+## Statement of `eq_zero_and_eq_zero_of_natCast_add_eq_zero`
 
-~~~lean
-theorem secondPlaneAtGoodPoint_of_gradedCohomologyBasis (gt : GradedCohomologyBasis) (sq : StrictAtGoodPoint) : SecondPlaneAtGoodPoint := by
-~~~
+In this directory, [GradedFrames.WeightRaisingMap](WeightRaisingMap.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L137) at line 137
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem gt_of (gb : ExistsEigenbasis) (_ : ST) : GradedCohomologyBasis := by
-~~~
+- $( h : ( a : k ) + b = 0 )$
+
+The conclusion is
+
+$$
+a = 0 \land b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_and_eq_zero_of_natCast_add_eq_zero
+    {a b : ℕ}
+    (h : (a : k) + b = 0) :
+    a = 0 ∧ b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueAtOrigin"]
+    m1["WeightRaisingMap"]
+    m2["Part02"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GradedFrames.ValueAtOrigin](ValueAtOrigin.lean) · [GradedFrames.WeightRaisingMap](WeightRaisingMap.lean) · [GradedFrames.Part02](Part02.lean) · [InfiniteGeometricImage.Main](../../Main.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Planes | 6 | [GradedFrames/ChangeOfBasis](ChangeOfBasis.lean) → [Planes/Main](../Planes/Main.lean) |
 | AffineAction | 1 | [GradedFrames/Bracket](Bracket.lean) → [SecondOperator/ConstantTrace](../../AffineAction/Unipotent/SecondOperator/ConstantTrace.lean) |
 | CommutatorCocycles | 1 | [GradedFrames/HomogeneousEigenvectors](HomogeneousEigenvectors.lean) → [CommutatorCocycles/LinearDichotomy](../../CommutatorCocycles/LinearDichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

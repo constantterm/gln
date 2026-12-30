@@ -16,17 +16,49 @@ One exit from this directory is [Genus](Genus.lean), imported by [PadicSection/M
 
 [Basic/Genus](Genus.lean) → [MiddleConvolution/RiemannRoch](../MiddleConvolution/RiemannRoch.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Genus.lean](Genus.lean#L127) at line 127
+## Statement of `exists_baseChange_eq`
 
-~~~lean
-theorem genus_le_genus_algebraicClosure : genus k F ≤ genus (algebraicClosure k E) E :=
-~~~
+In this directory, [Basic.Galois](Galois.lean#L208) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L398) at line 398
+- $( \mathsf{hK} : K \le X . \mathsf{geometric} )$
 
-~~~lean
-theorem exists_residue_cover (Z : X.Cover) [FiniteDimensional X.F Z] (hz : IsPlace X.k z) :
-~~~
+The conclusion is
+
+$$
+\exists k^{\prime} , X . \mathsf{baseChange} \thinspace k^{\prime} = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_baseChange_eq
+    (hK : K ≤ X.geometric) :
+    ∃ k', X.baseChange k' = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unramified<br/>OutsideS.Places"]
+    m1["Galois"]
+    m2["Defs"]
+    m3["KrullTopology"]
+    m4["Basic.Places"]
+    m5["Constants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnramifiedOutsideS.Places](../../SectionConjecture/UnramifiedOutsideS/Places.lean) · [Basic.Galois](Galois.lean) · [PadicSection.Defs](../Defs.lean) · [HypothesisComparison.KrullTopology](../../SectionConjecture/HypothesisComparison/KrullTopology.lean) · [Basic.Places](Places.lean) · [RationalPoint.Constants](../RationalPoint/Constants.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalPoint | 8 | [Basic/Cover](Cover.lean) → [RationalPoint/Tower](../RationalPoint/Tower.lean) |
 | HodgeTateForms | 7 | [Basic/Places](Places.lean) → [HodgeTateForms/Betti](../HodgeTateForms/Betti.lean) |
 | Index | 5 | [Basic/Sections](Sections.lean) → [Index/Section](../Index/Section.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

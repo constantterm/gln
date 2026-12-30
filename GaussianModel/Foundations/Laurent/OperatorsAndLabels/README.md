@@ -16,17 +16,47 @@ One exit from this directory is [RankComparison](RankComparison.lean), imported 
 
 [OperatorsAndLabels/RankComparison](RankComparison.lean) → [Foundations/Ring](../../../QuaternionForms/Foundations/Ring.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankComparison.lean](RankComparison.lean#L182) at line 182
+## Statement of `exists_unit_regular`
 
-~~~lean
-theorem exists_compression {n : ℕ} (l : 1 ≤ n * ‖x‖) : ∃ a b : Fin n → R, ∑ i, a i * x * b i = 1 := by
-~~~
+In this directory, [OperatorsAndLabels.RankComparison](RankComparison.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorField.lean](OperatorField.lean#L180) at line 180
+- $( x : R )$
 
-~~~lean
-@[simp] theorem algebraMap_scalar (a : Scalar R) : algebraMap _ R' (φ.scalar a) = φ (algebraMap _ R a) := rfl
-~~~
+The conclusion is
+
+$$
+\exists u , \mathsf{IsUnit} \thinspace u \land x \cdot u \cdot x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit_regular
+    (x : R) :
+    ∃ u, IsUnit u ∧ x * u * x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorField"]
+    m1["RankComparison"]
+    m2["Ring"]
+    m3["Defs"]
+    m4["Rank"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OperatorsAndLabels.OperatorField](OperatorField.lean) · [OperatorsAndLabels.RankComparison](RankComparison.lean) · [Foundations.Ring](../../../QuaternionForms/Foundations/Ring.lean) · [Cohomology.Defs](../../../Cohomology/Defs.lean) · [Spaces.Rank](../../../Ramanujan/Field/Spaces/Rank.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 3 | [OperatorsAndLabels/RankComparison](RankComparison.lean) → [Cohomology/Defs](../../../Cohomology/Defs.lean) |
 | GaloisGroup | 3 | [OperatorsAndLabels/Cover](Cover.lean) → [GaloisGroup/Defs](../GaloisGroup/Defs.lean) |
 | QuaternionForms | 3 | [OperatorsAndLabels/RankComparison](RankComparison.lean) → [Foundations/Ring](../../../QuaternionForms/Foundations/Ring.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

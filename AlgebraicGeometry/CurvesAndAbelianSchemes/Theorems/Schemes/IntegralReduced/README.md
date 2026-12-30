@@ -16,17 +16,47 @@ One exit from this directory is [ReducedOfSmooth](ReducedOfSmooth.lean), importe
 
 [IntegralReduced/ReducedOfSmooth](ReducedOfSmooth.lean) → [GroupSchemes/FiniteSubgroups](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/FiniteSubgroups.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReducedOfSmooth.lean](ReducedOfSmooth.lean#L130) at line 130
+## Statement of `exists_mem_zeroLocus_minimalPrimes`
 
-~~~lean
-theorem AlgebraicGeometry.isReduced_of_smooth_of_field
-~~~
+In this directory, [IntegralReduced.IntegralOfDomainStalks](IntegralOfDomainStalks.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralOfDomainStalks.lean](IntegralOfDomainStalks.lean#L235) at line 235
+- $( x : \mathsf{PrimeSpectrum} \thinspace R )$
 
-~~~lean
-theorem AlgebraicGeometry.isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-~~~
+The conclusion is
+
+$$
+\exists q \in \mathsf{minimalPrimes} \thinspace R , x \in \mathsf{PrimeSpectrum} . \mathsf{zeroLocus} \thinspace ( q : \mathsf{Set} \thinspace R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_zeroLocus_minimalPrimes
+    (x : PrimeSpectrum R) :
+    ∃ q ∈ minimalPrimes R, x ∈ PrimeSpectrum.zeroLocus (q : Set R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["IntegralOfDomainStalks"]
+    m2["SmoothGeometrically<br/>Connected"]
+    m3["SmoothPreconnected"]
+    m4["JacobianGeometrically<br/>IntegralOverField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [IntegralReduced.IntegralOfDomainStalks](IntegralOfDomainStalks.lean) · [IntegralReduced.SmoothGeometricallyConnected](SmoothGeometricallyConnected.lean) · [IntegralReduced.SmoothPreconnected](SmoothPreconnected.lean) · [AbelianSchemes.JacobianGeometricallyIntegralOverField](../../AbelianVarieties/AbelianSchemes/JacobianGeometricallyIntegralOverField.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 4 | [IntegralReduced/ReducedOfEtale](ReducedOfEtale.lean) → [UnitaryShimuraHecke/ForgetfulMapEtale](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraHecke/ForgetfulMapEtale.lean) |
 | AlgebraicGroupStructure | 3 | [IntegralReduced/ReducedOfSmooth](ReducedOfSmooth.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
 | Motives | 3 | [IntegralReduced/ReducedOfSmooth](ReducedOfSmooth.lean) → [AppellHumbert/Sections](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/AppellHumbert/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

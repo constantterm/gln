@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Copies/Rigidity/
 
 [Growth/Main](Main.lean) → [Rigidity/Main](../Rigidity/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `Polarised.OftenGrowthLe.slow`
 
-~~~lean
-theorem frequently_lt_hull (x : s.variety.Finite X) {d K : ℝ} (l : d < s.H ⬝ s.variety.cls X) (k : 1 < K) :
-~~~
+In this directory, [Growth.Degree](Degree.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Petridis.lean](Petridis.lean#L160) at line 160
+- $( h : V . \mathsf{OftenGrowthLe} \thinspace X \thinspace d )$
 
-~~~lean
-theorem exists_grows {L : ℕ} (o : T.Over k ⊤) (x : X.Over k ⊤) (l : 0 < Λ) (t1 : 1 < t) (a0 : 0 ≤ a) (a1 : a < 1) (s0 : 0 < s) (p : 0 < θ)
-~~~
+- $( x : V . \mathsf{Finite} \thinspace X )$
+
+- $( \mathsf{lt} : d \lt c )$
+
+The conclusion is
+
+$$
+\exists \eta \gt 0 , \exists \sigma \gt 0 , \mathsf{Slow} \thinspace V \thinspace X \thinspace \eta \thinspace \sigma \thinspace ( 1 + c / \eta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Polarised.OftenGrowthLe.slow
+    (h : V.OftenGrowthLe X d)
+    (x : V.Finite X)
+    (lt : d < c) :
+    ∃ η > 0, ∃ σ > 0, Slow V X η σ (1 + c / η)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Degree"]
+    m2["MinkowskiBound"]
+    m3["Mixtures"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Growth.Defs](Defs.lean) · [Growth.Degree](Degree.lean) · [Growth.MinkowskiBound](MinkowskiBound.lean) · [FixedSystems.Mixtures](../../../../HodgeIndex/FixedSystems/Mixtures.lean) · [Growth.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Jets | 2 | [Growth/Petridis](Petridis.lean) → [Relations/WideBaseGrowth](../../Jets/Relations/WideBaseGrowth.lean) |
 | HullComparison.lean | 1 | [Growth/Main](Main.lean) → [Copies/HullComparison](../HullComparison.lean) |
 | Rigidity | 1 | [Growth/Main](Main.lean) → [Rigidity/Main](../Rigidity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

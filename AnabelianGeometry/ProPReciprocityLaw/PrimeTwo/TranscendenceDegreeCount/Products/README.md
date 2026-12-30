@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [PrimeTwo/Hecke
 
 [Products/Basic](Basic.lean) → [HeckeTranslates/HeckeTranslatesByRotations](../../HeckeTranslates/HeckeTranslatesByRotations.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L111) at line 111
+## Statement of `inv_prodMatrix`
 
-~~~lean
-theorem productFacts (ι : ℂ ≃+* ℂ_[2]) : ProductFacts ι where
-~~~
+In this directory, [Products.Basic](Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodBoundOnSeveralDiscs.lean](PeriodBoundOnSeveralDiscs.lean#L87) at line 87
+- $( h \gamma : \mathsf{IsUnit} \thinspace \gamma )$
 
-~~~lean
-theorem smallDiscBound_of {ι : ℂ ≃+* ℂ_[2]} (regular : TransportsAreRegular ι) (one : SmallDisc.OneDiscBound ι) :
-~~~
+- $( h \delta : \mathsf{IsUnit} \thinspace \delta )$
+
+The conclusion is
+
+$$
+( \mathsf{prodMatrix} \thinspace \gamma \thinspace \delta )^{-1} = \mathsf{prodMatrix} \thinspace \gamma^{-1} \thinspace \delta^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_prodMatrix
+    (hγ : IsUnit γ)
+    (hδ : IsUnit δ) :
+    (prodMatrix γ δ)⁻¹ = prodMatrix γ⁻¹ δ⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaJets"]
+    m1["Basic"]
+    m2["ConjugatesAndProducts"]
+    m3["TaylorSums"]
+    m4["Finite"]
+    m5["HeckeTranslates<br/>ByRotations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Products.ThetaJets](ThetaJets.lean) · [Products.Basic](Basic.lean) · [Reduction.ConjugatesAndProducts](../../Reduction/ConjugatesAndProducts.lean) · [HeckeTranslates.TaylorSums](../../HeckeTranslates/TaylorSums.lean) · [Products.Finite](Finite.lean) · [HeckeTranslates.HeckeTranslatesByRotations](../../HeckeTranslates/HeckeTranslatesByRotations.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeTranslates | 1 | [Products/Basic](Basic.lean) → [HeckeTranslates/HeckeTranslatesByRotations](../../HeckeTranslates/HeckeTranslatesByRotations.lean) |
 | LocalMapsAreGlobalAtTwo.lean | 1 | [Products/PeriodBoundOnSeveralDiscs](PeriodBoundOnSeveralDiscs.lean) → [TranscendenceDegreeCount/LocalMapsAreGlobalAtTwo](../LocalMapsAreGlobalAtTwo.lean) |
 | PeriodBound | 1 | [Products/Basic](Basic.lean) → [ThetaGerms/AlgebraicHomomorphisms](../../PeriodBound/ThetaGerms/AlgebraicHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

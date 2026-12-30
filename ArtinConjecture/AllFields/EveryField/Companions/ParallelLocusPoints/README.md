@@ -16,17 +16,49 @@ One exit from this directory is [GaloisRepresentation](GaloisRepresentation.lean
 
 [ParallelLocusPoints/GaloisRepresentation](GaloisRepresentation.lean) → [Companions/ParallelLocus](../ParallelLocus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaloisRepresentation.lean](GaloisRepresentation.lean#L164) at line 164
+## Statement of `δ_one`
 
-~~~lean
-theorem IsGen.isog (dual) : ∃ P : Matrix _ _ z₀.R, P.det ≠ 0 ∧ ∀ g, z₀.rep dual g * P = P * (cond dual (dualRep (z₀.rep false)) (z₀.rep false)) g := by
-~~~
+In this directory, [ParallelLocusPoints.GaloisRepresentation](GaloisRepresentation.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerPoint.lean](InnerPoint.lean#L138) at line 138
+- $( v \thinspace i )$
 
-~~~lean
-theorem exists_leg {𝔅 : Bases O A} {𝔜 : RankInduction₂.Chain O A} (un : 𝔅.Under 𝔜) (a n b) : ∀ᶠ S in high A, ∃ 𝔮, Leg A b S (𝔜.pt a n) 𝔮 (𝔅.P a n b S) := by
-~~~
+The conclusion is
+
+$$
+z . \mathsf{sol} . \delta \thinspace v \thinspace 1 \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem δ_one
+    (v i) :
+    z.sol.δ v 1 i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseField"]
+    m1["GaloisRepresentation"]
+    m2["ParallelLocusDefs"]
+    m3["GaloisWeilCharacters"]
+    m4["DataExistence"]
+    m5["ParallelLocus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EveryField.BaseField](../../BaseField.lean) · [ParallelLocusPoints.GaloisRepresentation](GaloisRepresentation.lean) · [Companions.ParallelLocusDefs](../ParallelLocusDefs.lean) · [PatchedHomology.GaloisWeilCharacters](../../Analysis/MatrixCoefficients/PatchedHomology/GaloisWeilCharacters.lean) · [ParallelLocusPoints.DataExistence](DataExistence.lean) · [Companions.ParallelLocus](../ParallelLocus.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IteratedProduct.lean | 2 | [ParallelLocusPoints/BoundaryPoint](BoundaryPoint.lean) → [Companions/IteratedProduct](../IteratedProduct.lean) |
 | CharacterSumInduction.lean | 1 | [ParallelLocusPoints/CharacterSum](CharacterSum.lean) → [Companions/CharacterSumInduction](../CharacterSumInduction.lean) |
 | Compressions | 1 | [ParallelLocusPoints/InnerPoint](InnerPoint.lean) → [ThinPolynomials/HeckeRingRegularity](../../Compressions/ThinPolynomials/HeckeRingRegularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

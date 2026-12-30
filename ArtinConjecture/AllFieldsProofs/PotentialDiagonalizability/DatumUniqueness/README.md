@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [PotentialDiago
 
 [DatumUniqueness/Basic](Basic.lean) → [Connection/DatumUniqueness](../../RankInduction/PotentialDiagonalizability/Connection/DatumUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L85) at line 85
+## Statement of `inc_comp`
 
-~~~lean
-theorem main (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ)
-~~~
+In this directory, [DatumUniqueness.Basic](Basic.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E \thinspace E^{\prime} \thinspace E^{\prime \prime} : \mathbf{N1} \thinspace p \rbrace$
+
+- $( h : E \le E^{\prime} )$
+
+- $( h^{\prime} : E^{\prime} \le E^{\prime \prime} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+( \mathsf{inc} \thinspace h^{\prime} ) . \mathsf{comp} \thinspace ( \mathsf{inc} \thinspace h ) = \mathsf{inc} \thinspace ( h . \mathsf{trans} \thinspace h^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_comp
+    {E E' E'' : PadicCoeffField p}
+    (h : E ≤ E')
+    (h' : E' ≤ E'') :
+    (inc h').comp (inc h) = inc (h.trans h')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Basic"]
+    m2["Functoriality"]
+    m3["CoefficientExtension"]
+    m4["DatumUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [DatumUniqueness.Basic](Basic.lean) · [RationalData.Functoriality](../../RankInduction/PotentialDiagonalizability/RationalData/Functoriality.lean) · [Attached.CoefficientExtension](../../RankInduction/PotentialDiagonalizability/Attached/CoefficientExtension.lean) · [Connection.DatumUniqueness](../../RankInduction/PotentialDiagonalizability/Connection/DatumUniqueness.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DatumUniqueness/Basic](Basic.lean) → [Connection/DatumUniqueness](../../RankInduction/PotentialDiagonalizability/Connection/DatumUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

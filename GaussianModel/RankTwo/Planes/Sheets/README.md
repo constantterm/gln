@@ -16,17 +16,50 @@ One exit from this directory is [WordsAtStages](WordsAtStages.lean), imported by
 
 [Sheets/WordsAtStages](WordsAtStages.lean) → [States/SymmetricFunction](../States/SymmetricFunction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WordsAtStages.lean](WordsAtStages.lean#L60) at line 60
+## Statement of `mem_natIdeal`
 
-~~~lean
-theorem exists_free (d) {r : Leg} (z : r.cls = 0) (o : ((1 : Leg) : ℝ) ≤ r) (σ) : ∃ ε ≤ 1, ∃ δ, down (d := d) (δ, 1) = 1 ∧ ∀ lip B (j : ℕ) V,
-~~~
+In this directory, [Sheets.Ideals](Ideals.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceLevels.lean](CongruenceLevels.lean#L183) at line 183
+- $( p : 0 \le a )$
 
-~~~lean
-theorem congruent (c : Congruent W V h P Q) : Joined W V (lip * h) lip d P Q := by
-~~~
+- $\lbrace z \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{natIdeal} \thinspace a \leftrightarrow ( z : \mathsf{Fld} ) \in \mathsf{ideal} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_natIdeal
+    (p : 0 ≤ a)
+    {z} :
+    z ∈ natIdeal a ↔ (z : Fld) ∈ ideal a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Problem"]
+    m1["Ideals"]
+    m2["ScaledLattices"]
+    m3["Defs"]
+    m4["Count"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Planes.Problem](../Problem.lean) · [Sheets.Ideals](Ideals.lean) · [Sheets.ScaledLattices](ScaledLattices.lean) · [Planes.Defs](../Defs.lean) · [Codes.Count](../Codes/Count.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lines | 3 | [Sheets/CongruenceLevels](CongruenceLevels.lean) → [Lines/Basic](../Lines/Basic.lean) |
 | Codes | 1 | [Sheets/ScaledLattices](ScaledLattices.lean) → [Codes/Count](../Codes/Count.lean) |
 | States | 1 | [Sheets/WordsAtStages](WordsAtStages.lean) → [States/SymmetricFunction](../States/SymmetricFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

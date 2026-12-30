@@ -16,17 +16,47 @@ One exit from this directory is [Iteration](Iteration.lean), imported by [EveryF
 
 [NewtonIteration/Iteration](Iteration.lean) → [NewtonLemma/Approximation](../NewtonLemma/Approximation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iteration.lean](Iteration.lean#L20) at line 20
+## Statement of `res1_iff`
 
-~~~lean
-theorem exists_of_step [CA.IsCNL R] (hp : ¬ IsUnit (p : R)) (hN : ¬ p ∣ n + 1) {u : R} (hu : ¬ IsUnit u) {𝔟 I₀ : Ideal R}
-~~~
+In this directory, [NewtonIteration.Limit](Limit.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L73) at line 73
+- $\lbrace a : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem exists_limit_sol {T : F.Lev} (hN : IsUnit ((n + 1 : ℕ) : R)) {I₀ : Ideal R} (hI : I₀ ≤ maximalIdeal R)
-~~~
+Here $\mathbf{N1}$ denotes `IsResiduallyTrivial`, $\mathbf{N2}$ denotes `MatrixCongruent`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \leftrightarrow \mathbf{N2} \thinspace ( \mathsf{maximalIdeal} \thinspace R ) \thinspace a \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res1_iff
+    {a : Mat n R} :
+    IsResiduallyTrivial a ↔ MatrixCongruent (maximalIdeal R) a 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicLimits"]
+    m1["Limit"]
+    m2["Defs"]
+    m3["Iteration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NewtonIteration.AdicLimits](AdicLimits.lean) · [NewtonIteration.Limit](Limit.lean) · [NewtonLemma.Defs](../NewtonLemma/Defs.lean) · [NewtonIteration.Iteration](Iteration.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NewtonLemma | 1 | [NewtonIteration/Iteration](Iteration.lean) → [NewtonLemma/Approximation](../NewtonLemma/Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

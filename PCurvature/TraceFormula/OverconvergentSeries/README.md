@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Trace
 
 [OverconvergentSeries/Main](Main.lean) → [TraceFormula/PadicCrystal](../PadicCrystal.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `Unital.mem_poles_iff_coord`
 
-~~~lean
-theorem value_stretch (h : Stable q Q) (hα : ‖α‖ ≤ 1) (hu : ‖q.eval α‖ = 1) (hf : Over q f) :
-~~~
+In this directory, [OverconvergentSeries.Basic](Basic.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L250) at line 250
+- $( \mathsf{hq} : \mathsf{Unital} \thinspace q )$
 
-~~~lean
-theorem Unital.within_proj (hq : Unital q) (h : Within q ε b f) (n : ℕ) : Within q ε b (proj q n f) :=
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{poles} \thinspace q \thinspace n \leftrightarrow \forall k , ( q . \mathsf{natDegree} + 1 ) \cdot n \le k \to \mathsf{coord} \thinspace q \thinspace k \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Unital.mem_poles_iff_coord
+    (hq : Unital q) :
+    f ∈ poles q n ↔ ∀ k, (q.natDegree + 1) * n ≤ k → coord q k f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["Basic"]
+    m2["Evaluation"]
+    m3["Frobenius"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OverconvergentSeries.GaussNorm](GaussNorm.lean) · [OverconvergentSeries.Basic](Basic.lean) · [OverconvergentSeries.Evaluation](Evaluation.lean) · [OverconvergentSeries.Frobenius](Frobenius.lean) · [FrobeniusPowers.Main](../FrobeniusPowers/Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Nuclear | 2 | [OverconvergentSeries/Basic](Basic.lean) → [Nuclear/Slope](../Nuclear/Slope.lean) |
 | Dwork | 1 | [OverconvergentSeries/Main](Main.lean) → [Dwork/TeichmullerPoints](../Dwork/TeichmullerPoints.lean) |
 | PadicCrystal.lean | 1 | [OverconvergentSeries/Main](Main.lean) → [TraceFormula/PadicCrystal](../PadicCrystal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

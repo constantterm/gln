@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RuledSurface/Hei
 
 [SubsheafSections/Main](Main.lean) → [Heights/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `Completes.rank`
 
-~~~lean
-theorem IsNull.hasPads (h : Φ.IsNull N) : HasPads N := fun Z y Λ ε z y0 _ e => by
-~~~
+In this directory, [SubsheafSections.Kernel](Kernel.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernel.lean](Kernel.lean#L34) at line 34
+- $( h : V . \mathsf{Completes} \thinspace \xi \thinspace M \thinspace A \thinspace A^{\prime} )$
 
-~~~lean
-theorem exists_inverse (n : Nef ξ) (x : V.Finite (sys M A)) (p : V.Finite P) (sK : V.Sheaf K) (oM : On R M) (oA : On R A) (oK : On Rᶜ K)
-~~~
+The conclusion is
+
+$$
+1 - \mathsf{rk} \thinspace A^{\prime} = \mathsf{exc} \thinspace M \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Completes.rank
+    (h : V.Completes ξ M A A') :
+    1 - rk A' = exc M A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopeShift"]
+    m1["Kernel"]
+    m2["SectionCount"]
+    m3["ConstantDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SubsheafSections.SlopeShift](SlopeShift.lean) · [SubsheafSections.Kernel](Kernel.lean) · [SubsheafSections.SectionCount](SectionCount.lean) · [Untwisting.ConstantDegree](../../../../HodgeIndex/Untwisting/ConstantDegree.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeIndex | 1 | [SubsheafSections/Kernel](Kernel.lean) → [Untwisting/ConstantDegree](../../../../HodgeIndex/Untwisting/ConstantDegree.lean) |
 | Main.lean | 1 | [SubsheafSections/Main](Main.lean) → [Heights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

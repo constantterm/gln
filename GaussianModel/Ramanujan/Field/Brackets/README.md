@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Liftin
 
 [Brackets/Main](Main.lean) → [Lifting/FrobeniusRootWeight](../../Lifting/FrobeniusRootWeight.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `ap_exact`
 
-~~~lean
-theorem Fld.exists_functor (H : ∀ r, ∃ (D : LenCat K) (B : (Fin r → 𝓛) ⥤ F.spaces k ⥤ D), (∀ E, (B.obj E).Additive) ∧
-~~~
+In this directory, [Brackets.LinearAlgebraOfObject](LinearAlgebraOfObject.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearAlgebraOfObject.lean](LinearAlgebraOfObject.lean#L142) at line 142
+- $\lbrace S : \mathsf{ShortComplex} \thinspace D \rbrace$
 
-~~~lean
-theorem exists_lin_of_object {D : Type} [SmallCategory D] [Abelian D] [Length D] {Y : D} (p : 0 < len Y) : ∃ (N : Lin) (_ : Ranked N) (φ : End Y →+* Op N),
-~~~
+- $( h : S . \mathsf{Exact} )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+\mathsf{ap} \thinspace S . g \thinspace x = 0 \leftrightarrow \exists y , \mathsf{ap} \thinspace S . f \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ap_exact
+    {S : ShortComplex D}
+    (h : S.Exact)
+    (x) :
+    ap S.g x = 0 ↔ ∃ y, ap S.f y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operator<br/>Correspondence.Basic"]
+    m1["LinearAlgebraOfObject"]
+    m2["Ultralimits.Basic"]
+    m3["LengthCategory.Basic"]
+    m4["BracketsOfLattice"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Brackets.LinearAlgebraOfObject](LinearAlgebraOfObject.lean) · [Ultralimits.Basic](../../../Foundations/Ultralimits/Basic.lean) · [LengthCategory.Basic](../../LengthCategory/Basic.lean) · [Brackets.BracketsOfLattice](BracketsOfLattice.lean) · [HallTheorem.Main](../../../FormsAsCovers/HallTheorem/Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Brackets/LinearAlgebraOfObject](LinearAlgebraOfObject.lean) → [HallTheorem/Main](../../../FormsAsCovers/HallTheorem/Main.lean) |
 | Lifting | 2 | [Brackets/Main](Main.lean) → [Lifting/FrobeniusRootWeight](../../Lifting/FrobeniusRootWeight.lean) |
 | SteinbergForms | 1 | [Brackets/LinearAlgebraOfObject](LinearAlgebraOfObject.lean) → [Amalgam/Subquotients](../../../SteinbergForms/Lifting/Amalgam/Subquotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

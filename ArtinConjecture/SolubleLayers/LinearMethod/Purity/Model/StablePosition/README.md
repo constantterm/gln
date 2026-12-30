@@ -16,17 +16,45 @@ One exit from this directory is [LocalGenerators](LocalGenerators.lean), importe
 
 [StablePosition/LocalGenerators](LocalGenerators.lean) → [Model/StablePosition](../StablePosition.lean) → … 18 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalGenerators.lean](LocalGenerators.lean#L93) at line 93
+## Statement of `le_of`
 
-~~~lean
-theorem Runs.gens [IsAlgClosed C] : ∀ᶠ a in (B.edge (toCl L.toSubgroup S)).near C, ∃ δ' : F'ˣ →ₜ* Cˣ, c.Fits g i δ' (Y a) ∧
-~~~
+In this directory, [StablePosition.FittingCharacters](FittingCharacters.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FittingCharacters.lean](FittingCharacters.lean#L70) at line 70
+- $( h : F^{\prime} . \mathsf{fixingSubgroup} \le F . \mathsf{fixingSubgroup} )$
 
-~~~lean
-theorem Runs.near {Y} (h : Runs B F g Y) (n) : ∀ᶠ a in (B.edge (toCl L.toSubgroup S)).near C, ∀ δ : Fˣ →ₜ* Cˣ, c.Fits g i δ (Y a) → Near n δ := by
-~~~
+The conclusion is
+
+$$
+F \le F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of
+    (h : F'.fixingSubgroup ≤ F.fixingSubgroup) :
+    F ≤ F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["FittingCharacters"]
+    m2["Blocks"]
+    m3["LocalGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Blocks.WeilReciprocity](../../../Blocks/WeilReciprocity.lean) · [StablePosition.FittingCharacters](FittingCharacters.lean) · [Model.Blocks](../Blocks.lean) · [StablePosition.LocalGenerators](LocalGenerators.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StablePosition.lean | 1 | [StablePosition/LocalGenerators](LocalGenerators.lean) → [Model/StablePosition](../StablePosition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

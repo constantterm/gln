@@ -16,17 +16,54 @@ One exit from this directory is [Chain](Chain.lean), imported by [PotentialDiago
 
 [BreuilKisinFactorisation/Chain](Chain.lean) → [CrystallinePoints/Factorisation](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/Factorisation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L193) at line 193
+## Statement of `mem_wittSubring_bundled_iff`
 
-~~~lean
-theorem chain (hB : T.BdRPlusProperties p) (hC : T.Cmp p) (hs : Splits K E) {π : Qp p} (hπ : π ∈ K)
-~~~
+In this directory, [BreuilKisinFactorisation.BreuilKisinSubring](BreuilKisinSubring.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepWeights.lean](StepWeights.lean#L71) at line 71
+- $\lbrace K : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem row_step (hB : T.BdRPlusProperties p) (hC : T.Cmp p) {π : Qp p} (hπ : π ∈ K) (hπ1 : ‖π‖ < 1) {u : Fl p}
-~~~
+- $( a : \mathsf{Ainf} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `WittResidueFieldSet`.
+
+The conclusion is
+
+$$
+a \in \mathsf{WkS} \thinspace K \leftrightarrow a \in \mathbf{N2} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wittSubring_bundled_iff
+    {K : PadicCoeffField p}
+    (a : Ainf p) :
+    a ∈ WkS K ↔ a ∈ WittResidueFieldSet K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["BreuilKisinSubring"]
+    m2["Frame"]
+    m3["Chain"]
+    m4["StepWeights"]
+    m5["ThetaMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [BreuilKisinFactorisation.BreuilKisinSubring](BreuilKisinSubring.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [BreuilKisinFactorisation.Chain](Chain.lean) · [BreuilKisinFactorisation.StepWeights](StepWeights.lean) · [BreuilKisinFactorisation.ThetaMap](ThetaMap.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [BreuilKisinFactorisation/Chain](Chain.lean) → [CrystallinePoints/Factorisation](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/Factorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

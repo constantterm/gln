@@ -16,11 +16,45 @@ One exit from this directory is [IwahoriPlace/LocalTraces](IwahoriPlace/LocalTra
 
 [IwahoriPlace/LocalTraces](IwahoriPlace/LocalTraces.lean) → [IwahoriCongruence/PolarisedCase](../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IwahoriPlace/LocalTraces.lean](IwahoriPlace/LocalTraces.lean#L1435) at line 1435
+## Statement of `nn_le`
 
-~~~lean
-theorem cPol_HP_of_spherical {w : Pl k} {μ χ : Hecke k} {ν : G → (Ol p)ˣ} {rj : Rep (n + 1) (Ol p)} {c' : Rep 1 (Ol p)}
-~~~
+In this subtree, [IwahoriPlace.TestFunctions](IwahoriPlace/TestFunctions.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace b \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace i \le \mathsf{Fin} . \mathsf{natAdd} \thinspace a \thinspace j \leftrightarrow i \le j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_le
+    {i j : Fin b} :
+    Fin.natAdd a i ≤ Fin.natAdd a j ↔ i ≤ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriTestFunctions"]
+    m1["TestFunctions"]
+    m2["DoubleCosetComposition"]
+    m3["LocalTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterTraces.IwahoriTestFunctions](../../../Functoriality/SmallRank/PadicGroups/CharacterTraces/IwahoriTestFunctions.lean) · [IwahoriPlace.TestFunctions](IwahoriPlace/TestFunctions.lean) · [DefiniteUnitary.DoubleCosetComposition](../AutomorphicForms/DefiniteUnitary/DoubleCosetComposition.lean) · [IwahoriPlace.LocalTraces](IwahoriPlace/LocalTraces.lean)
 
 ## Subdirectories
 
@@ -45,5 +79,3 @@ theorem cPol_HP_of_spherical {w : Pl k} {μ χ : Hecke k} {ν : G → (Ol p)ˣ} 
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [IwahoriPlace/LocalTraces](IwahoriPlace/LocalTraces.lean) → [IwahoriCongruence/PolarisedCase](../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

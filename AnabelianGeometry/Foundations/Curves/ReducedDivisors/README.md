@@ -16,17 +16,49 @@ One exit from this directory is [ShiftedOrders](ShiftedOrders.lean), imported by
 
 [ReducedDivisors/ShiftedOrders](ShiftedOrders.lean) → [FundamentalIdentity/SinglePole](../../Valuations/FundamentalIdentity/SinglePole.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShiftedOrders.lean](ShiftedOrders.lean#L68) at line 68
+## Statement of `mul_succ_div_two_eq_choose_two_add₂`
 
-~~~lean
-theorem divisor_eq_neg_one_on_and_nonneg_off [IsAlgClosed k] (hunif : ∀ V : HPlace k F, ∃ t : F, IsUnif V t) {h : F} {H : HDiv k F}
-~~~
+In this directory, [ReducedDivisors.Perturbation](Perturbation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentOrder.lean](LaurentOrder.lean#L49) at line 49
+- $( e : \mathbb{N} )$
 
-~~~lean
-theorem isDivOf_unique_of_isUnif {k F : Type} [Field k] [Field F] [Algebra k F]
-~~~
+The conclusion is
+
+$$
+e \cdot ( e + 1 ) / 2 = e . \mathsf{choose} \thinspace 2 + e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_succ_div_two_eq_choose_two_add₂
+    (e : ℕ) :
+    e * (e + 1) / 2 = e.choose 2 + e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement02"]
+    m1["Perturbation"]
+    m2["Main02"]
+    m3["BasicProperties"]
+    m4["Main03"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReducedDivisors.Statement02](Statement02.lean) · [ReducedDivisors.Perturbation](Perturbation.lean) · [RiemannRoch.Main02](../Curves/RiemannRoch/Main02.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ReducedDivisors.Main03](Main03.lean) · [FibreDifference.Main](../../Assembly/FibreDifference/Main.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [ReducedDivisors/GeneralPerturbation](GeneralPerturbation.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
 | NetOfFunctions | 5 | [ReducedDivisors/DoubleZerosFinite](DoubleZerosFinite.lean) → [NetOfFunctions/Lines](../NetOfFunctions/Lines.lean) |
 | DifferentialForms | 4 | [ReducedDivisors/SimplePoles](SimplePoles.lean) → [DifferentialForms/SimplePole](../DifferentialForms/SimplePole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Pairing](Pairing.lean), imported by [Adelic/Lat
 
 [Place/Pairing](Pairing.lean) → [Lattices/Defs](../../Model/Adelic/Lattices/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pairing.lean](Pairing.lean#L253) at line 253
+## Statement of `ray_le_iff`
 
-~~~lean
-theorem degreeChange_add_index_le {μ ν : Type} [Fintype μ] [Fintype ν] {p : Matrix ι μ O} {A}
-~~~
+In this directory, [Place.GenericFibre](GenericFibre.lean#L48) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenericFibre.lean](GenericFibre.lean#L105) at line 105
+The conclusion is
 
-~~~lean
-theorem Action.mapRay_infComap (g : G) :
-~~~
+$$
+A \le A^{\prime} \leftrightarrow A . 1 \le A^{\prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ray_le_iff :
+    A ≤ A' ↔ A.1 ≤ A'.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeRays"]
+    m1["GenericFibre"]
+    m2["Filtration"]
+    m3["IntegralStructure"]
+    m4["Steps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Place.LatticeRays](LatticeRays.lean) · [Place.GenericFibre](GenericFibre.lean) · [RankModule.Filtration](../RankModule/Filtration.lean) · [Place.IntegralStructure](IntegralStructure.lean) · [Model.Steps](../../Model/Gaussian/Model/Steps.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Model | 3 | [Place/Pairing](Pairing.lean) → [Lattices/Defs](../../Model/Adelic/Lattices/Defs.lean) |
 | ModuloPrime | 1 | [Place/Pairing](Pairing.lean) → [ParabolicBundle/Taylor](../../ModuloPrime/ParabolicBundle/Taylor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

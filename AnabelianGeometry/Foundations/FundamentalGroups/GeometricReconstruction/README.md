@@ -16,17 +16,52 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Fundam
 
 [GeometricReconstruction/Reduction](Reduction.lean) → [CharacteristicTwo/Reduction](../CharacteristicTwo/Reduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L56) at line 56
+## Statement of `geometricTowerReconstruction_of_halves`
 
-~~~lean
-theorem geometricTowerReconstruction_of_layerMaps (hGA : PlacesMatchedByInertia) (hK : TowerKummerRelationExists) (hA : TowerOrderUnitExists) (hL2 : LayerPrincipalMatchCharTwo)
-~~~
+In this directory, [GeometricReconstruction.Statement](Statement.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerDefs.lean](LayerDefs.lean#L15) at line 15
+- $( \mathsf{hA} : \mathbf{N1} )$
 
-~~~lean
-abbrev fixedLayer (H : Subgroup (fullTowerGaloisGroup k L A l)) : IntermediateField L (maximalProLExtension k L A l) :=
-~~~
+- $( \mathsf{hB} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `PlacesMatchedByInertia`, $\mathbf{N2}$ denotes `TowerIsoOfMatchedPlaces`, $\mathbf{N3}$ denotes `GeometricTowerReconstruction`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricTowerReconstruction_of_halves
+    (hA : PlacesMatchedByInertia)
+    (hB : TowerIsoOfMatchedPlaces) :
+    GeometricTowerReconstruction
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Statement"]
+    m2["LayerDefs"]
+    m3["Statements"]
+    m4["LayerStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeometricReconstruction.Defs](Defs.lean) · [GeometricReconstruction.Statement](Statement.lean) · [GeometricReconstruction.LayerDefs](LayerDefs.lean) · [InverseLimit.Statements](../InverseLimit/Statements.lean) · [StabiliserMatching.LayerStatements](../StabiliserMatching/LayerStatements.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaMatching | 2 | [GeometricReconstruction/LayerDefs](LayerDefs.lean) → [InertiaMatching/Reduction](../InertiaMatching/Reduction.lean) |
 | StabiliserMatching | 2 | [GeometricReconstruction/Statement](Statement.lean) → [StabiliserMatching/LayerStatements](../StabiliserMatching/LayerStatements.lean) |
 | CharacteristicTwo | 1 | [GeometricReconstruction/Reduction](Reduction.lean) → [CharacteristicTwo/Reduction](../CharacteristicTwo/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SelfDualFourierStatement](SelfDualFourierStatem
 
 [GL2BaseChangeSpectral/SelfDualFourierStatement](SelfDualFourierStatement.lean) → [Icosahedral/TotallyComplexTemperedness](../../../Icosahedral/TotallyComplexTemperedness.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SelfDualFourierStatement.lean](SelfDualFourierStatement.lean#L144) at line 144
+## Statement of `mem_Gamma1_iff_cj_mem`
 
-~~~lean
-theorem hasCharacterComponents_inv (h : IsCh χ l t z) : IsCh χ⁻¹ (-l) (-t) (-z) := by
-~~~
+In this directory, [GL2BaseChangeSpectral.MellinInversion](MellinInversion.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L419) at line 419
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem mellin_integral_fubini {κ : ℝ → ℂ} (h : Kap κ) (A : ℝ) {d : X → ℝ} (hd : Measurable d) (d0 : ∀ x, 0 < d x) {a b : X → ℂ}
-~~~
+- $( u : \mathsf{GG} \thinspace K \thinspace n )$
+
+The conclusion is
+
+$$
+u \in \Gamma 1 \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) \leftrightarrow \mathsf{cj} \thinspace ( \mathsf{rG} \thinspace \gamma ) \thinspace u \in \Gamma 1 \thinspace K \thinspace ( \mathsf{Fin} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gamma1_iff_cj_mem
+    (γ : GL (Fin n) K)
+    (u : GG K n) :
+    u ∈ Γ1 K (Fin n) ↔ cj (rG γ) u ∈ Γ1 K (Fin n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MellinInversion"]
+    m2["EqualRankIntegrands"]
+    m3["DualGauge"]
+    m4["Main"]
+    m5["FibrewiseSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GL2BaseChangeSpectral.Statement](Statement.lean) · [GL2BaseChangeSpectral.MellinInversion](MellinInversion.lean) · [EulerProducts.EqualRankIntegrands](../../LFunctions/EulerProducts/EqualRankIntegrands.lean) · [ConverseTheorem.DualGauge](../../LFunctions/ConverseTheorem/DualGauge.lean) · [GL2BaseChangeSpectral.Main](Main.lean) · [GL2BaseChangeSpectral.FibrewiseSums](FibrewiseSums.lean)
 
 ## Files here
 
@@ -86,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [GL2BaseChangeSpectral/HeckeCharacterTwist](HeckeCharacterTwist.lean) → [TwistsAndDuals/TwistParameters](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TwistsAndDuals/TwistParameters.lean) |
 | GL2BaseChangeGeometric | 1 | [GL2BaseChangeSpectral/Main](Main.lean) → [GL2BaseChangeGeometric/DifferentiationUnderIntegral](../GL2BaseChangeGeometric/DifferentiationUnderIntegral.lean) |
 | Icosahedral | 1 | [GL2BaseChangeSpectral/SelfDualFourierStatement](SelfDualFourierStatement.lean) → [Icosahedral/TotallyComplexTemperedness](../../../Icosahedral/TotallyComplexTemperedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

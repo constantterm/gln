@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ModerateGrowth/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `exists_den`
 
-~~~lean
-theorem thetaSeries_bounded : ArtinGalois.AutomorphicHeckeAnalysis.Sq.XBd := by
-~~~
+In this directory, [ModerateGrowth.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L33) at line 33
+- $\lbrace \Omega \rbrace$
 
-~~~lean
-theorem unifAt {Φ : Matrix (Fin N) (Fin N) ℂ → ℂ} {κ : ℕ} (sm : ∀ a, IsUnit a.det → ContDiffAt ℝ ∞ (fun a => Φ (tw 1 a)) a)
-~~~
+- $( h : \mathsf{IsCompact} \thinspace \Omega )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists L \ne 0 , \forall x : \mathbf{N1} . G \thinspace k \thinspace N , \mathsf{fp} \thinspace x \in \Omega \to \mathsf{Den} \thinspace L \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_den
+    {Ω}
+    (h : IsCompact Ω) :
+    ∃ L ≠ 0, ∀ x : RamanujanSelberg.G k N, fp x ∈ Ω → Den L x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Local"]
+    m1["Main"]
+    m2["MemLp"]
+    m3["StrongApproximation"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModerateGrowth.Local](Local.lean) · [ModerateGrowth.Main](Main.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Adele.StrongApproximation](../../../ZetaCocycles/KroneckerCocycle/Adele/StrongApproximation.lean) · [Assembly.Part01](../../../LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [ModerateGrowth/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

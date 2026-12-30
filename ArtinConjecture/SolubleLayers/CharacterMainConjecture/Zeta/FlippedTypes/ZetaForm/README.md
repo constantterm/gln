@@ -16,17 +16,49 @@ One exit from this directory is [Zeta](Zeta.lean), imported by [Zeta/FlippedType
 
 [ZetaForm/Zeta](Zeta.lean) → [FlippedTypes/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Zeta.lean](Zeta.lean#L26) at line 26
+## Statement of `decAt_mem`
 
-~~~lean
-theorem hasZeta {𝒜} (rich : Aux.Rich K 𝒜) (h : IsFlip t star) (hK : t.Over K) (fixed : IsFixedField K.toSubgroup) {fr : Frame t K} (z : P.Roots p) {L : MixedPrime fr → Leg p}
-~~~
+In this directory, [ZetaForm.DeterminantForms](DeterminantForms.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L86) at line 86
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem frame_spec : (∀ i : MixedPrime fr, B.inducedPlace i.g ∈ t.mixed) ∧ (⋃ i : MixedPrime fr, primeOf (fixedGrp K) (B.inducedPlace i.g)) = t.mixed ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{decAt} \thinspace B \thinspace i . \mathsf{base} \thinspace s \in K \leftrightarrow s \in L . K . \mathsf{fixingSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem decAt_mem
+    {s} :
+    decAt B i.base s ∈ K ↔ s ∈ L.K.fixingSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["DeterminantForms"]
+    m2["Points"]
+    m3["Continuity"]
+    m4["Zeta"]
+    m5["Epsilon"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ZetaForm.Frames](Frames.lean) · [ZetaForm.DeterminantForms](DeterminantForms.lean) · [MixedTypes.Points](../../../MixedTypes/Points.lean) · [Cochains.Continuity](../../../../SelmerGroups/Cochains/Continuity.lean) · [ZetaForm.Zeta](Zeta.lean) · [HolomorphicIdentity.Epsilon](../../../HolomorphicIdentity/Epsilon.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CriticalTwists | 1 | [ZetaForm/Frames](Frames.lean) → [CriticalTwists/WeightCount](../../../CriticalTwists/WeightCount.lean) |
 | Global.lean | 1 | [ZetaForm/Frames](Frames.lean) → [FlippedTypes/Global](../Global.lean) |
 | Main.lean | 1 | [ZetaForm/Zeta](Zeta.lean) → [FlippedTypes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

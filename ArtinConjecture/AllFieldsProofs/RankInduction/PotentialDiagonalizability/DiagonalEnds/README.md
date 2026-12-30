@@ -16,17 +16,58 @@ One exit from this directory is [ConnectionToDiagonal](ConnectionToDiagonal.lean
 
 [DiagonalEnds/ConnectionToDiagonal](ConnectionToDiagonal.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConnectionToDiagonal.lean](ConnectionToDiagonal.lean#L10) at line 10
+## Statement of `col_ne`
 
-~~~lean
-theorem exists_diagonal_point_connected (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.…
-~~~
+In a related module on the import path, [DiagonalTupleEquivalence.Basic](../../../PotentialDiagonalizability/DiagonalTupleEquivalence/Basic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem diagEnd (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x) {N : ℕ} (st : F…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+- $( l : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists k , g . \mathsf{val} \thinspace k \thinspace l \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_ne
+    {K : Type}
+    [Field K]
+    (g : GL (Fin n) K)
+    (l : Fin n) :
+    ∃ k, g.val k l ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DiagonalSolutions<br/>Equivalent"]
+    m2["Frame"]
+    m3["SameClass"]
+    m4["AinfWithCoefficients"]
+    m5["DiagonalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[DiagonalTupleEquivalence.Basic](../../../PotentialDiagonalizability/DiagonalTupleEquivalence/Basic.lean) · [DiagonalEnds.DiagonalSolutionsEquivalent](DiagonalSolutionsEquivalent.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [DiagonalEnds.SameClass](SameClass.lean) · [PeriodRings.AinfWithCoefficients](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfWithCoefficients.lean) · [PotentialDiagonalisability.DiagonalPoint](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/DiagonalPoint.lean)
 
 ## Files here
 
@@ -70,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFields | 4 | [DiagonalEnds/SubdivisionDefs](SubdivisionDefs.lean) → [AuxiliaryFields/RamifiedDensity](../AuxiliaryFields/RamifiedDensity.lean) |
 | Connection | 2 | [DiagonalEnds/ConnectionToDiagonal](ConnectionToDiagonal.lean) → [Connection/UnbrokenSameClassProof](../Connection/UnbrokenSameClassProof.lean) |
 | PointData | 1 | [DiagonalEnds/SubdivisionDefs](SubdivisionDefs.lean) → [PointData/StepBaseChange](../PointData/StepBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

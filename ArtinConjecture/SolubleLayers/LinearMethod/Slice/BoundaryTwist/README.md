@@ -16,17 +16,47 @@ One exit from this directory is [AnticyclotomicHomomorphism](AnticyclotomicHomom
 
 [BoundaryTwist/AnticyclotomicHomomorphism](AnticyclotomicHomomorphism.lean) → [Slice/BoundaryTwist](../BoundaryTwist.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnticyclotomicHomomorphism.lean](AnticyclotomicHomomorphism.lean#L134) at line 134
+## Statement of `minus_apply`
 
-~~~lean
-theorem exists_char {T : SliceModulus D} {z : σ → Marked p} (h : IsPairs T z) : ∃ (S : LagrangianBundles.Lev D) (a : D.T S.S →ₜ* Multiplicative ℤ_[p]),
-~~~
+In this directory, [BoundaryTwist.AnticyclotomicHomomorphism](AnticyclotomicHomomorphism.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundaryCurve.lean](BoundaryCurve.lean#L22) at line 22
+- $( x )$
 
-~~~lean
-theorem exists_curve [IsLocalRing B] [IsNoetherianRing B] [IsAdicComplete (maximalIdeal B) B] (E : Edge p G) (a : G →ₜ* Multiplicative ℤ_[p])
-~~~
+The conclusion is
+
+$$
+\mathsf{minus} \thinspace F \thinspace x = F \thinspace x \cdot ( F \thinspace ( D . \mathsf{cK} \thinspace x ) )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem minus_apply
+    (x) :
+    minus F x = F x * (F (D.cK x))⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twists"]
+    m1["Anticyclotomic<br/>Homomorphism"]
+    m2["Defs"]
+    m3["BoundaryTwist"]
+    m4["SeparationArc"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slice.Twists](../../../FittingIdeals/Slice/Twists.lean) · [BoundaryTwist.AnticyclotomicHomomorphism](AnticyclotomicHomomorphism.lean) · [Slice.Defs](../Defs.lean) · [Slice.BoundaryTwist](../BoundaryTwist.lean) · [Slice.SeparationArc](../SeparationArc.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundaryTwist.lean | 3 | [BoundaryTwist/AnticyclotomicHomomorphism](AnticyclotomicHomomorphism.lean) → [Slice/BoundaryTwist](../BoundaryTwist.lean) |
 | SeparationArc.lean | 1 | [BoundaryTwist/AnticyclotomicHomomorphism](AnticyclotomicHomomorphism.lean) → [Slice/SeparationArc](../SeparationArc.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

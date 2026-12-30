@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Selmer/LiftingOb
 
 [LayerCorrections/Main](Main.lean) → [LiftingObstruction/PassageToLimit](../LiftingObstruction/PassageToLimit.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L211) at line 211
+## Statement of `conjRep_apply`
 
-~~~lean
-theorem layer_main {R : Type} [CommRing R] [ArtinSoluble.CA.IsCNL R] [Finite (ResidueField R)]
-~~~
+In this directory, [LayerCorrections.FiniteSolutions](FiniteSolutions.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSolutions.lean](FiniteSolutions.lean#L38) at line 38
+- $( \rho : F . G \to \mathsf{Mat} \thinspace n \thinspace A )$
 
-~~~lean
-theorem finite_sols {A : Type} [CommRing A] [Finite A] (hp : ∃ N : ℕ, (p : A) ^ N = 0) (S : F.Lev)
-~~~
+- $( h \rho : \forall g \thinspace h , \rho \thinspace ( g \cdot h ) = \rho \thinspace g \cdot \rho \thinspace h )$
+
+- $( h \rho 1 : \rho \thinspace 1 = 1 )$
+
+- $( g : F . G )$
+
+- $( M : \mathsf{Mat} \thinspace n \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{conjRep} \thinspace \rho \thinspace h \rho \thinspace h \rho 1 \thinspace g \thinspace M = \rho \thinspace g \cdot M \cdot \rho \thinspace g^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjRep_apply
+    (ρ : F.G → Mat n A)
+    (hρ : ∀ g h, ρ (g * h) = ρ g * ρ h)
+    (hρ1 : ρ 1 = 1)
+    (g : F.G)
+    (M : Mat n A) :
+    conjRep ρ hρ hρ1 g M = ρ g * M * ρ g⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteSolutions"]
+    m2["Main"]
+    m3["PassageToLimit"]
+    m4["DefectOfLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LiftingObstruction.Defs](../LiftingObstruction/Defs.lean) · [LayerCorrections.FiniteSolutions](FiniteSolutions.lean) · [LayerCorrections.Main](Main.lean) · [LiftingObstruction.PassageToLimit](../LiftingObstruction/PassageToLimit.lean) · [LiftingObstruction.DefectOfLift](../LiftingObstruction/DefectOfLift.lean)
 
 ## Files here
 
@@ -53,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LiftingObstruction | 1 | [LayerCorrections/Main](Main.lean) → [LiftingObstruction/PassageToLimit](../LiftingObstruction/PassageToLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

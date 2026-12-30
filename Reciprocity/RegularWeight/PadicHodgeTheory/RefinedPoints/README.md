@@ -16,17 +16,55 @@ One exit from this directory is [TorsionLimits](TorsionLimits.lean), imported by
 
 [RefinedPoints/TorsionLimits](TorsionLimits.lean) → [Statements/UniversalRing](../../../../ArtinConjecture/AllFieldsProofs/DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionLimits.lean](TorsionLimits.lean#L16) at line 16
+## Statement of `mem_initialSegment_iff₂`
 
-~~~lean
-theorem perFinM : Classicality.T.PerFin p := perFin p (etaLimM p) (wCrisK1_holds p) (periodLimit_holds p) (w2m_holds p)
-~~~
+In this directory, [RefinedPoints.DeRhamEigenbasis](DeRhamEigenbasis.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousFamilies.lean](ContinuousFamilies.lean#L591) at line 591
+- $\lbrace m \thinspace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem perChrF (p : ℕ) [Fact p.Prime] : PerChrF p := by
-~~~
+- $( \mathsf{hi} : i \le m )$
+
+- $( l : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+l \in ( \mathsf{initialSegment} \thinspace m \thinspace i \thinspace \mathsf{hi} ) . 1 \leftrightarrow l . \mathsf{val} \lt i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_initialSegment_iff₂
+    {m i : ℕ}
+    (hi : i ≤ m)
+    (l : Fin m) :
+    l ∈ (initialSegment m i hi).1 ↔ l.val < i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DeRhamEigenbasis"]
+    m2["UnramifiedCrystalline"]
+    m3["Statement"]
+    m4["IntegralPoints"]
+    m5["ResidueDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RefinedPoints.Statements](Statements.lean) · [RefinedPoints.DeRhamEigenbasis](DeRhamEigenbasis.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [CrystallineFrobenius.Statement](../CrystallineFrobenius/Statement.lean) · [RefinedPoints.IntegralPoints](IntegralPoints.lean) · [DiagonalPoints.ResidueDegrees](../DiagonalPoints/ResidueDegrees.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalPoints | 11 | [RefinedPoints/BlockCompoundMatrix](BlockCompoundMatrix.lean) → [DiagonalPoints/CoboundaryLattice](../DiagonalPoints/CoboundaryLattice.lean) |
 | SemistableBase | 11 | [RefinedPoints/ContinuousFamilies](ContinuousFamilies.lean) → [SemistableBase/Main](../SemistableBase/Main.lean) |
 | CrystallineCharacters | 10 | [RefinedPoints/CrystallineLimit](CrystallineLimit.lean) → [CrystallineCharacters/DegreeCharacter](../CrystallineCharacters/DegreeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

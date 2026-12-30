@@ -16,17 +16,50 @@ One exit from this directory is [HighTwistNarrow](HighTwistNarrow.lean), importe
 
 [RationalHeart/HighTwistNarrow](HighTwistNarrow.lean) → [Spans/Main](../../MainTheorem/Products/Spans/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighTwistNarrow.lean](HighTwistNarrow.lean#L64) at line 64
+## Statement of `exists_unit`
 
-~~~lean
-theorem HighTwistAnglesNear.ideal (h : HighTwistAnglesNear σ 0 1 X) (g : Good σ z K) (K0 : 0 < K) (adm : Admissible z) (p : Points z 0) (good : Good τ (ideal r) K') (pos : 0 < ξ)
-~~~
+In this directory, [RationalHeart.PolynomialConditionTwists](PolynomialConditionTwists.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLengthModules.lean](FiniteLengthModules.lean#L73) at line 73
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem isoError_toQuot (f : M ⟶ N) (h k) : isoError (homMk ((toQuot R).map f) : (⟨_, h⟩ : Spaces R) ⟶ ⟨_, k⟩) =
-~~~
+- $( K : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{Q} , \mathsf{Narrow} \thinspace r \thinspace K \thinspace a \land ( a : \mathbb{R} ) \lt 1 / 4 / \mathsf{speed} \thinspace r \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit
+    (r : ℕ)
+    (K : ℝ) :
+    ∃ a : ℚ, Narrow r K a ∧ (a : ℝ) < 1 / 4 / speed r K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighTwistNarrow"]
+    m1["Polynomial<br/>ConditionTwists"]
+    m2["HilbertComplexes"]
+    m3["RegularSheafSlopes"]
+    m4["HeartExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RationalHeart.HighTwistNarrow](HighTwistNarrow.lean) · [RationalHeart.PolynomialConditionTwists](PolynomialConditionTwists.lean) · [Regular.HilbertComplexes](../../HallTheorem/Angles/Regular/HilbertComplexes.lean) · [Roof.RegularSheafSlopes](../Roof/RegularSheafSlopes.lean) · [RationalHeart.HeartExistence](HeartExistence.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 4 | [RationalHeart/HighTwistNarrow](HighTwistNarrow.lean) → [Spans/Main](../../MainTheorem/Products/Spans/Main.lean) |
 | HallTheorem | 2 | [RationalHeart/HighTwistNarrow](HighTwistNarrow.lean) → [OrdinaryConstructions/Main](../../HallTheorem/Angles/OrdinaryConstructions/Main.lean) |
 | QuantitativeTransport | 1 | [RationalHeart/FiniteLengthModules](FiniteLengthModules.lean) → [Ambient/CompleteLength](../../QuantitativeTransport/Ambient/CompleteLength.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

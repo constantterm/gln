@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Recipro
 
 [DeRhamPotentialAutomorphy/Main](Main.lean) → [Reciprocity/AutomorphyFromChangeOfWeight](../../Assembly/Reciprocity/AutomorphyFromChangeOfWeight.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L373) at line 373
+## Statement of `sub_one`
 
-~~~lean
-theorem pa1 (i : DeRhamReciprocity.N.In) (hL : SemistableCompatibility.T.SemistableLocalLaws) (hX : SemistableCompatibility.T.SphericalCrystallinePure) (hSL : SemistableCompatibility.T.SeparationByMonod…
-~~~
+In this directory, [DeRhamPotentialAutomorphy.PairConstruction](PairConstruction.lean#L305) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedData.lean](InducedData.lean#L9) at line 9
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem xStepF_holds : XStepF := FieldExtensionStep₂.xStepF
-~~~
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $( V : \mathsf{Submodule} \thinspace A \thinspace ( \mathsf{Fin} \thinspace 1 \to A ) )$
+
+The conclusion is
+
+$$
+V = \bot \lor V = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_one
+    {A : Type}
+    [Field A]
+    (V : Submodule A (Fin 1 → A)) :
+    V = ⊥ ∨ V = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairPurityAtP"]
+    m1["PairConstruction"]
+    m2["UnramifiedCrystalline"]
+    m3["DeRhamLaws"]
+    m4["JordanTypeAtP"]
+    m5["ProductPurity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DeRhamPotentialAutomorphy.PairPurityAtP](PairPurityAtP.lean) · [DeRhamPotentialAutomorphy.PairConstruction](PairConstruction.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [AdmissibleRepresentations.DeRhamLaws](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DeRhamLaws.lean) · [DeRhamPotentialAutomorphy.JordanTypeAtP](JordanTypeAtP.lean) · [DeRhamPotentialAutomorphy.ProductPurity](ProductPurity.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 5 | [DeRhamPotentialAutomorphy/Main](Main.lean) → [Reciprocity/AutomorphyFromChangeOfWeight](../../Assembly/Reciprocity/AutomorphyFromChangeOfWeight.lean) |
 | Automorphy | 4 | [DeRhamPotentialAutomorphy/AvoidedField](AvoidedField.lean) → [Automorphy/Genericity](../Automorphy/Genericity.lean) |
 | Nonpolarised | 2 | [DeRhamPotentialAutomorphy/PairConstruction](PairConstruction.lean) → [Nonpolarised/Main](../Nonpolarised/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

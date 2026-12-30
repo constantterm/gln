@@ -16,17 +16,44 @@ One exit from this directory is [BranchPoint/Corollaries](BranchPoint/Corollarie
 
 [BranchPoint/Corollaries](BranchPoint/Corollaries.lean) → [BranchedTower/Existence](../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BranchPoint/Corollaries.lean](BranchPoint/Corollaries.lean#L164) at line 164
+## Statement of `levelGroup_add_le_atEveryPrime`
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_in_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+In this subtree, [LevelTower.ChainCount](LevelTower/ChainCount.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [BranchPoint/Theorems.lean](BranchPoint/Theorems.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem picardReductionImplication_holds₅_atEveryPrime : GaussPointClassStatementAtEveryPrime p := fun h hc =>
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelGroup_add_le_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.LevelTower.ChainCount"]
+    m3["ClusterShift"]
+    m4["IndexLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFields.GaussPointClasses](GaussFields/GaussPointClasses.lean) · [LevelTower.ChainCount](LevelTower/ChainCount.lean) · [LevelTower.ChainCount](../../../../../AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/LevelTower/ChainCount.lean) · [LevelTower.ClusterShift](LevelTower/ClusterShift.lean) · [LevelTower.IndexLowerBound](LevelTower/IndexLowerBound.lean)
 
 ## Subdirectories
 
@@ -56,5 +83,3 @@ theorem picardReductionImplication_holds₅_atEveryPrime : GaussPointClassStatem
 | BranchedTower | 8 | [BranchPoint/Corollaries](BranchPoint/Corollaries.lean) → [BranchedTower/Existence](../BranchedTower/Existence.lean) |
 | BranchPointCharacter | 4 | [TowersToLine/CuspConjugation](TowersToLine/CuspConjugation.lean) → [BranchPointCharacter/ActionOnRoots](../BranchPointCharacter/ActionOnRoots.lean) |
 | BranchPointStatement.lean | 1 | [GaussFields/GaussPointClasses](GaussFields/GaussPointClasses.lean) → [CrossedProducts/BranchPointStatement](../BranchPointStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

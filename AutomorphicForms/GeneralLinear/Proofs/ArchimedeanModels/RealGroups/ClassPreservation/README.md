@@ -16,17 +16,61 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Gene
 
 [ClassPreservation/Continuity](Continuity.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L15) at line 15
+## Statement of `left`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_hg → ElementAtInfinityEqProductOfParts → KernelOperatorPreservesClass → BumpProductPreservesClass := by
-~~~
+In this directory, [ClassPreservation.SatakeParameters](SatakeParameters.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedConvolution.lean](IteratedConvolution.lean#L6) at line 6
+- $( w : G \thinspace k \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem main : IntegrableKernelPreservesClass → KernelOperatorPreservesClass := by
-~~~
+- $( a : G \thinspace k \thinspace n )$
+
+- $( c : \mathbb{C} )$
+
+- $( h : \forall g , w \thinspace ( a \cdot g ) = c \cdot w \thinspace g )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{cJ} \thinspace \mu \thinspace A \thinspace i \thinspace F \thinspace w \thinspace ( a \cdot g ) = c \cdot \mathsf{cJ} \thinspace \mu \thinspace A \thinspace i \thinspace F \thinspace w \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem left
+    (w : G k n → ℂ)
+    (a : G k n)
+    (c : ℂ)
+    (h : ∀ g, w (a * g) = c * w g)
+    (g : G k n) :
+    cJ μ A i F w (a * g) = c * cJ μ A i F w g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingContinuity"]
+    m1["SatakeParameters"]
+    m2["FiniteSums"]
+    m3["InvariantSpace"]
+    m4["Main"]
+    m5["Averaging"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassPreservation.EmbeddingContinuity](EmbeddingContinuity.lean) · [ClassPreservation.SatakeParameters](SatakeParameters.lean) · [Translates.FiniteSums](../../../ConverseTheoremPreliminaries/Translates/FiniteSums.lean) · [SmoothVectors.InvariantSpace](../../../SmoothVectors/InvariantSpace.lean) · [ClassPreservation.Main](Main.lean) · [Admissibility.Averaging](../Admissibility/Averaging.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Admissibility | 3 | [ClassPreservation/EmbeddingContinuity](EmbeddingContinuity.lean) → [Admissibility/CoefficientBound](../Admissibility/CoefficientBound.lean) |
 | EveryPlace | 3 | [ClassPreservation/Continuity](Continuity.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | HarmonicAnalysis | 1 | [ClassPreservation/EmbeddingContinuity](EmbeddingContinuity.lean) → [ApproximateIdentity/NormalisedKernel](../../HarmonicAnalysis/ApproximateIdentity/NormalisedKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

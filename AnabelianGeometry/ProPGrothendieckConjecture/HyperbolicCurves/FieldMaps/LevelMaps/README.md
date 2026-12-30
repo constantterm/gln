@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [LevelMaps/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `exists_fixedField_of_isOpen`
 
-~~~lean
-theorem n3p_of (hY : ProPGrothendieck.HyperbolicCurves.CharacterDiscOfFreeGroup ∧ ProPGrothendieck.HyperbolicCurves.ProperRingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.ProperSmallGrowthVanishing …
-~~~
+In this directory, [LevelMaps.ThricePuncturedLine](ThricePuncturedLine.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThricePuncturedLine.lean](ThricePuncturedLine.lean#L75) at line 75
+- $( f : L . \mathsf{FG} )$
 
-~~~lean
-theorem hasTripodInfiniteImage_transfer {P : Set ℕ} (h : HasTripodInfiniteImage P K) {t : Ω} [Algebra.IsAlgebraic K⟮t⟯ Ω] {D} (tp : IsThreePointSet (K := K) t D) : HasInfiniteOuterImage₂ P _ D := by
-~~~
+- $( U : \mathsf{Subgroup} \thinspace ( \mathsf{Ge} \thinspace L ) )$
+
+- $( o : \mathsf{IsOpen} \thinspace ( U : \mathsf{Set} \thinspace ( \mathsf{Ge} \thinspace L ) ) )$
+
+The conclusion is
+
+$$
+\exists M , L \le M \land M . \mathsf{FG} \land \forall u : \mathsf{Ge} \thinspace L , u \in U \leftrightarrow \forall z \in M , u . 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixedField_of_isOpen
+    (f : L.FG)
+    (U : Subgroup (Ge L))
+    (o : IsOpen (U : Set (Ge L))) :
+    ∃ M, L ≤ M ∧ M.FG ∧ ∀ u : Ge L, u ∈ U ↔ ∀ z ∈ M, u.1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups.Main"]
+    m1["ThricePuncturedLine"]
+    m2["OpenLifting"]
+    m3["CommonKernel"]
+    m4["LevelMaps.Main"]
+    m5["CoveringsAndCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DecompositionGroups.Main](../../DecompositionGroups/Main.lean) · [LevelMaps.ThricePuncturedLine](ThricePuncturedLine.lean) · [PuncturedCurves.OpenLifting](../../PuncturedCurves/OpenLifting.lean) · [Reductions.CommonKernel](../../Reductions/CommonKernel.lean) · [LevelMaps.Main](Main.lean) · [GaloisTowers.CoveringsAndCusps](../../BigImage/GaloisTowers/CoveringsAndCusps.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [LevelMaps/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
 | BigImage | 1 | [LevelMaps/ThricePuncturedLine](ThricePuncturedLine.lean) → [GaloisTowers/CoveringsAndCusps](../../BigImage/GaloisTowers/CoveringsAndCusps.lean) |
 | InertiaGroups | 1 | [LevelMaps/ThricePuncturedLine](ThricePuncturedLine.lean) → [InertiaGroups/HyperbolicCompletion](../../InertiaGroups/HyperbolicCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

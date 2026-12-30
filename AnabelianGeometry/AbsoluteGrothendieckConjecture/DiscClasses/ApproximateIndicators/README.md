@@ -16,17 +16,48 @@ One exit from this directory is [UnionsOfDiscs](UnionsOfDiscs.lean), imported by
 
 [ApproximateIndicators/UnionsOfDiscs](UnionsOfDiscs.lean) → [EigenvectorExpansion/DiscProjectors](../../ClosedGroupsModuloCusps/EigenvectorExpansion/DiscProjectors.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnionsOfDiscs.lean](UnionsOfDiscs.lean#L66) at line 66
+## Statement of `exists_forall_one_div_nat_add_one_le`
 
-~~~lean
-theorem discIndicatorApproximation_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.Run_Cut p := by
-~~~
+In this directory, [ApproximateIndicators.SeparatedDiscs](SeparatedDiscs.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L6) at line 6
+- $\lbrace e : \mathbb{R} \rbrace$
 
-~~~lean
-theorem coneOfIndicatorApprox_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.ConeOfIndicatorApprox p := by
-~~~
+- $( \mathsf{he} : 0 \lt e )$
+
+The conclusion is
+
+$$
+\exists \mathsf{N0} : \mathbb{N} , \forall N , \mathsf{N0} \le N \to ( 1 : \mathbb{R} ) / ( N + 1 ) \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_one_div_nat_add_one_le
+    {e : ℝ}
+    (he : 0 < e) :
+    ∃ N0 : ℕ, ∀ N, N0 ≤ N → (1 : ℝ) / (N + 1) ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnionsOfDiscs"]
+    m1["SeparatedDiscs"]
+    m2["Splitting"]
+    m3["ApproximateOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ApproximateIndicators.UnionsOfDiscs](UnionsOfDiscs.lean) · [ApproximateIndicators.SeparatedDiscs](SeparatedDiscs.lean) · [ApproximateIndicators.Splitting](Splitting.lean) · [ApproximateIndicators.ApproximateOrbits](ApproximateOrbits.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [ApproximateIndicators/Cone](Cone.lean) → [DiscClasses/Main](../Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [ApproximateIndicators/UnionsOfDiscs](UnionsOfDiscs.lean) → [EigenvectorExpansion/DiscProjectors](../../ClosedGroupsModuloCusps/EigenvectorExpansion/DiscProjectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

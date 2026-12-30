@@ -16,11 +16,48 @@ One exit from this directory is [RankinSelbergHypotheses](RankinSelbergHypothese
 
 [CuspForms/RankinSelbergHypotheses](RankinSelbergHypotheses.lean) → [RankinSelberg/CollectedStatements](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CollectedStatements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankinSelbergHypotheses.lean](RankinSelbergHypotheses.lean#L24) at line 24
+## Statement of `fl`
 
-~~~lean
-theorem all : All := ⟨rankinSelbergHypotheses_holds, loc, fl, tr, un, dic⟩
-~~~
+In this directory, [CuspForms.RankinSelbergHypotheses](RankinSelbergHypotheses.lean#L17) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FlickerConverseHypotheses`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fl :
+    FlickerConverseHypotheses
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelEqualsConductor"]
+    m1["RankinSelbergHypotheses"]
+    m2["DefiniteUnitaryGroups"]
+    m3["SymplecticMatrixDatum"]
+    m4["CollectedStatements"]
+    m5["NonemptyTowersLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductor.LevelEqualsConductor](../../../../Functoriality/SmallRank/EllipticCurves/Conductor/LevelEqualsConductor.lean) · [CuspForms.RankinSelbergHypotheses](RankinSelbergHypotheses.lean) · [UnitaryBaseChange.DefiniteUnitaryGroups](../../../../Functoriality/SmallRank/Assembly/UnitaryBaseChange/DefiniteUnitaryGroups.lean) · [StrongMultiplicityOne.SymplecticMatrixDatum](../../../../Functoriality/SmallRank/AutomorphicForms/StrongMultiplicityOne/SymplecticMatrixDatum.lean) · [RankinSelberg.CollectedStatements](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CollectedStatements.lean) · [RankinSelberg.NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [CuspForms/RankinSelbergHypotheses](RankinSelbergHypotheses.lean) → [RankinSelberg/CollectedStatements](../../../SolubleLayers/AutomorphicForms/RankinSelberg/CollectedStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

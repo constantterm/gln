@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Galo
 
 [IwahoriOperators/Statements](Statements.lean) → [IwahoriPatching/Main](../../GaloisRepresentations/IwahoriPatching/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L587) at line 587
+## Statement of `sh_eq_zero_iff`
 
-~~~lean
-theorem base : T.BaseExU := by
-~~~
+In this directory, [IwahoriOperators.HeckeModuleExtension](HeckeModuleExtension.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriFixedVectors.lean](IwahoriFixedVectors.lean#L587) at line 587
+- $( \tau : \Gamma \to \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace A )$
 
-~~~lean
-theorem iwahoriPlaceFactor : FramedDeformation.IwahoriPlaceInputs.T.IwahoriPlaceFactor₂ := by
-~~~
+- $( u \thinspace g : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `TameTaylorWilesSystems`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{sh} \thinspace \tau \thinspace u \thinspace g = 0 \leftrightarrow \tau \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_eq_zero_iff
+    (τ : Γ → Matrix ι ι A)
+    (u g : Γ) :
+    TameTaylorWilesSystems.sh τ u g = 0 ↔ τ u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["HeckeModuleExtension"]
+    m2["Main"]
+    m3["PolarisedCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IwahoriOperators.Statements](Statements.lean) · [IwahoriOperators.HeckeModuleExtension](HeckeModuleExtension.lean) · [IwahoriPatching.Main](../../GaloisRepresentations/IwahoriPatching/Main.lean) · [IwahoriCongruence.PolarisedCase](../../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 11 | [IwahoriOperators/AutomorphicData](AutomorphicData.lean) → [IwahoriPatching/Main](../../GaloisRepresentations/IwahoriPatching/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

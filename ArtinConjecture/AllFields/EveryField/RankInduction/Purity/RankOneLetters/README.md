@@ -16,17 +16,45 @@ One exit from this directory is [GaloisGlobalCharacters](GaloisGlobalCharacters.
 
 [RankOneLetters/GaloisGlobalCharacters](GaloisGlobalCharacters.lean) → [Purity/Letters](../Letters.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GaloisGlobalCharacters.lean](GaloisGlobalCharacters.lean#L250) at line 250
+## Statement of `scalar_mem_hk`
 
-~~~lean
-theorem Root.val_sec [IsScal p (OO W)] (ρ : RankOneLetters.Root 𝔣) (dp : S.IsDeep) (full : S.Full) [IsCNL B] (hp : (p : B) ∈ maximalIdeal B) (g : 𝒰 (OO W) F 0 →+* B) [lo : IsLocalHom g]
-~~~
+In this directory, [RankOneLetters.HeckePolynomials](HeckePolynomials.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryComplex.lean](OrdinaryComplex.lean#L116) at line 116
+- $( a )$
 
-~~~lean
-theorem only (h : 𝔣.Has (𝔣.ord 𝔫) g val) (φ : A →+* k) (eq : γ = φ.comp g) {V : Type} [AddCommGroup V] [Module k V] {N : Submodule k ((𝔣.cx (𝔣.ord 𝔫) γ).homology j)}
-~~~
+The conclusion is
+
+$$
+( \sigma \thinspace a , x \thinspace a ) \in \mathsf{hk} \thinspace \sigma \thinspace x \thinspace t \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scalar_mem_hk
+    (a) :
+    (σ a, x a) ∈ hk σ x t b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexDefs"]
+    m1["HeckePolynomials"]
+    m2["PolynomialAction"]
+    m3["PatchedEigenvector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.ComplexDefs](../../ComplexDefs.lean) · [RankOneLetters.HeckePolynomials](HeckePolynomials.lean) · [Projectors.PolynomialAction](../../../PatchedComplexes/Projectors/PolynomialAction.lean) · [RankOneLetters.PatchedEigenvector](PatchedEigenvector.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzRankOne.lean | 2 | [RankOneLetters/GaloisGlobalCharacters](GaloisGlobalCharacters.lean) → [Purity/KatzRankOne](../KatzRankOne.lean) |
 | Letters.lean | 2 | [RankOneLetters/GaloisGlobalCharacters](GaloisGlobalCharacters.lean) → [Purity/Letters](../Letters.lean) |
 | ModulusChange | 1 | [RankOneLetters/OrdinaryComplex](OrdinaryComplex.lean) → [ModulusChange/AdmissibleModulus](../ModulusChange/AdmissibleModulus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

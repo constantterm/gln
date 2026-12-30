@@ -16,17 +16,45 @@ One exit from this directory is [ModularChains](ModularChains.lean), imported by
 
 [Khovanskii/ModularChains](ModularChains.lean) → [ModularEffective/Defs](../../ModularEffective/Defs.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModularChains.lean](ModularChains.lean#L12) at line 12
+## Statement of `zT_im_eq_add_yT`
 
-~~~lean
-def realToOpenInterval (t : ℝ) : ℝ := 2 * t / (1 + Real.sqrt (1 + 4 * t ^ 2))
-~~~
+In this directory, [Khovanskii.ModularCountLemmas](ModularCountLemmas.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModularCount.lean](ModularCount.lean#L257) at line 257
+- $( t \thinspace u : \mathbb{R} )$
 
-~~~lean
-theorem J5_of (j0 : J0) (hJ : KhovanskiiBoundEisenstein) : J5 := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{zT} \thinspace t \thinspace u ) . \mathsf{im} = 3 / 4 + \mathsf{yT} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zT_im_eq_add_yT
+    (t u : ℝ) :
+    (zT t u).im = 3 / 4 + yT u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularChains"]
+    m1["ModularCountLemmas"]
+    m2["ChainLinear"]
+    m3["ModularCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Khovanskii.ModularChains](ModularChains.lean) · [Khovanskii.ModularCountLemmas](ModularCountLemmas.lean) · [Khovanskii.ChainLinear](ChainLinear.lean) · [Khovanskii.ModularCount](ModularCount.lean)
 
 ## Subdirectories
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SiegelEffective | 4 | [Khovanskii/ModularCount](ModularCount.lean) → [RegularZeros/Chains](../../SiegelEffective/RegularZeros/Chains.lean) |
 | ModularEffective | 2 | [Khovanskii/ModularChains](ModularChains.lean) → [ModularEffective/Defs](../../ModularEffective/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

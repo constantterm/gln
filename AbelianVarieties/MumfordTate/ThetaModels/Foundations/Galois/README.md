@@ -16,17 +16,48 @@ One exit from this directory is [Embedding](Embedding.lean), imported by [Founda
 
 [Galois/Embedding](Embedding.lean) → [ThetaFunction/SymplecticLattices](../ThetaFunction/SymplecticLattices.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Embedding.lean](Embedding.lean#L281) at line 281
+## Statement of `mem_range_of_forall_ringAut_fixed`
 
-~~~lean
-theorem exists_ringAut_comp_eq_embedding {Ω : Type} [Field Ω] [CharZero Ω]
-~~~
+In this directory, [Galois.ComplexAutomorphism](ComplexAutomorphism.lean#L146) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPlaces.lean](PadicPlaces.lean#L433) at line 433
+- $\lbrace x : \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_integer_separating_embeddings_of_isGalois [IsGalois ℚ K] (ι τ : K →+* PadicAlgCl p)
-~~~
+- $( h : \forall \psi : \mathsf{RingAut} \thinspace \mathbb{C} , ( \forall a , \psi \thinspace ( e \thinspace a ) = e \thinspace a ) \to \psi \thinspace x = x )$
+
+The conclusion is
+
+$$
+x \in e . \mathsf{range}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_of_forall_ringAut_fixed
+    {x : ℂ}
+    (h : ∀ ψ : RingAut ℂ, (∀ a, ψ (e a) = e a) → ψ x = x) :
+    x ∈ e.range
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointHom"]
+    m1["ComplexAutomorphism"]
+    m2["Embedding"]
+    m3["Projection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianVariety.PointHom](../AbelianVariety/PointHom.lean) · [Galois.ComplexAutomorphism](ComplexAutomorphism.lean) · [Galois.Embedding](Embedding.lean) · [ProjectiveModel.Projection](../ProjectiveModel/Projection.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComplexTorus | 1 | [Galois/Embedding](Embedding.lean) → [ComplexTorus/Conjugate](../ComplexTorus/Conjugate.lean) |
 | Constructible | 1 | [Galois/AlgebraicNumbers](AlgebraicNumbers.lean) → [Constructible/Chow](../Constructible/Chow.lean) |
 | ProjectiveModel | 1 | [Galois/ComplexAutomorphism](ComplexAutomorphism.lean) → [ProjectiveModel/Projection](../ProjectiveModel/Projection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

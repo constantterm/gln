@@ -16,17 +16,47 @@ One exit from this directory is [Crossing](Crossing.lean), imported by [Diagonal
 
 [CrossingRouterGadget/Crossing](Crossing.lean) → [Splitting/CrossingRouterGadget](../CrossingRouterGadget.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Crossing.lean](Crossing.lean#L95) at line 95
+## Statement of `le_unit`
 
-~~~lean
-theorem cross_words (h : Quad D j p 4 (2 ^ l) s) :
-~~~
+In this directory, [CrossingRouterGadget.RouterSizes](RouterSizes.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RouterUniversalTable.lean](RouterUniversalTable.lean#L184) at line 184
+- $( m \thinspace R \thinspace \sigma : \mathbb{N} )$
 
-~~~lean
-theorem exists_universal_router_table {k d β ld b K C C' n J : ℕ} {g : Fin d → Bits k} (hd : 0 < d) (hβ : 0 < β)
-~~~
+The conclusion is
+
+$$
+m \cdot R + m \cdot ( \sigma + 1 ) \le \mathsf{unit} \thinspace m \thinspace R \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma le_unit
+    (m R σ : ℕ) :
+    m * R + m * (σ + 1) ≤ unit m R σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RouterBlockNet"]
+    m1["RouterSizes"]
+    m2["RouterWords"]
+    m3["RouterTables"]
+    m4["RouterUniversalTable"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CrossingRouterGadget.RouterBlockNet](RouterBlockNet.lean) · [CrossingRouterGadget.RouterSizes](RouterSizes.lean) · [CrossingRouterGadget.RouterWords](RouterWords.lean) · [CrossingRouterGadget.RouterTables](RouterTables.lean) · [CrossingRouterGadget.RouterUniversalTable](RouterUniversalTable.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrossingRouterGadget.lean | 2 | [CrossingRouterGadget/Crossing](Crossing.lean) → [Splitting/CrossingRouterGadget](../CrossingRouterGadget.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

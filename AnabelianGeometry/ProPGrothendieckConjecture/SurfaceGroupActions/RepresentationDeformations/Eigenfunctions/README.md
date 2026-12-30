@@ -16,17 +16,52 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [Eigenfunctions/ExtensionByZero](ExtensionByZero.lean) → [Eigenfunctions/ExtensionByZero](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/ExtensionByZero.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L86) at line 86
+## Statement of `trace_eq_natCast_of_idempotent`
 
-~~~lean
-theorem g1_of : LogarithmConvergenceBounds → InducedOperatorExists → StableFunctionSpaceDescent₂ → InducedOperatorGroupLaw → IntegralWeightsOnJets₂ → G1 := by
-~~~
+In this directory, [Eigenfunctions.EigenvalueDescent](EigenvalueDescent.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueSum.lean](EigenvalueSum.lean#L84) at line 84
+- $\lbrace A : \mathsf{Matrix} \thinspace n \thinspace n \thinspace K \rbrace$
 
-~~~lean
-theorem senEigenvectors_of_senTheoryOnInertia : SenTheoryOnInertia → SenEigenvectors := by
-~~~
+- $( h : A \cdot A = A )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , A . \mathsf{trace} = m \land ( m = 0 \to A = 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_eq_natCast_of_idempotent
+    {A : Matrix n n K}
+    (h : A * A = A) :
+    ∃ m : ℕ, A.trace = m ∧ (m = 0 → A = 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JordanDecomposition"]
+    m1["EigenvalueDescent"]
+    m2["GoodThickening"]
+    m3["SimilitudeLifting"]
+    m4["Part03"]
+    m5["OpenImagePart01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigenfunctions.JordanDecomposition](JordanDecomposition.lean) · [Eigenfunctions.EigenvalueDescent](EigenvalueDescent.lean) · [Assembly.GoodThickening](../Assembly/GoodThickening.lean) · [CocycleClause.SimilitudeLifting](../CocycleClause/SimilitudeLifting.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnipotentFunctions | 7 | [Eigenfunctions/WeightEigenfunctions](WeightEigenfunctions.lean) → [UnipotentFunctions/WeightEigenfunctions](../../UnipotentFunctions/WeightEigenfunctions.lean) |
 | AtEveryPrime | 4 | [Eigenfunctions/EigenvalueSum](EigenvalueSum.lean) → [Eigenfunctions/EigenvalueSum](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/EigenvalueSum.lean) |
 | OnePuncture | 3 | [Eigenfunctions/EigenvalueDescent](EigenvalueDescent.lean) → [Cocycles/TwoCuspCharacters](../../OnePuncture/Cocycles/TwoCuspCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

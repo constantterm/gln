@@ -16,17 +16,50 @@ One exit from this directory is [DivisorsOnCover](DivisorsOnCover.lean), importe
 
 [PrimeDivisors/DivisorsOnCover](DivisorsOnCover.lean) → [Group/FrobeniusExistence](../Group/FrobeniusExistence.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DivisorsOnCover.lean](DivisorsOnCover.lean#L37) at line 37
+## Statement of `Over.mono`
 
-~~~lean
-theorem exists_isEven [Sheaves D] [Places D] (R : Realisation N D) {v} (l : Z.HasLength (R.curve.stab v) (Real.log p)) :
-~~~
+In this directory, [PrimeDivisors.DivisorImage](DivisorImage.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+- $\lbrace P \thinspace Q : \mathsf{Class} \thinspace L \rbrace$
 
-~~~lean
-theorem IsPrime.exists_frobenius (h : IsPrime N p 𝔽.field J) : ∃ z, IsFrobenius H.N p z ∧ IsFrobenius N p (H.hom z) := by
-~~~
+- $( l : P \le Q )$
+
+The conclusion is
+
+$$
+\mathsf{Over} \thinspace P \thinspace J \to \mathsf{Over} \thinspace Q \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Over.mono
+    {P Q : Class L}
+    (l : P ≤ Q) :
+    Over P J → Over Q J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Excess"]
+    m1["DivisorImage"]
+    m2["Convergence"]
+    m3["FunctionsOnPlaces"]
+    m4["EvenDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Graphs.Excess](../../Foundations/Graphs/Excess.lean) · [PrimeDivisors.DivisorImage](DivisorImage.lean) · [RegularDivisors.Convergence](../../Foundations/MovingDivisors/RegularDivisors/Convergence.lean) · [Twists.FunctionsOnPlaces](../../SteinbergRankThree/ConstantExtension/Twists/FunctionsOnPlaces.lean) · [PrimeDivisors.EvenDivisors](EvenDivisors.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Group | 1 | [PrimeDivisors/DivisorsOnCover](DivisorsOnCover.lean) → [Group/FrobeniusExistence](../Group/FrobeniusExistence.lean) |
 | TransferCountabilityGerms.lean | 1 | [PrimeDivisors/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

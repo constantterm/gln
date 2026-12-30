@@ -16,17 +16,46 @@ One exit from this directory is [DescendMorphism](DescendMorphism.lean), importe
 
 [NoetherianApproximation/DescendMorphism](DescendMorphism.lean) → [GroupSchemes/Polarisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Polarisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DescendMorphism.lean](DescendMorphism.lean#L100) at line 100
+## Statement of `restrictOpen_X₀`
 
-~~~lean
-theorem AlgebraicGeometry.exists_fg_subalgebra_hom_pullback_of_hom_pullback_of_locallyOfFinitePresentation
-~~~
+In this directory, [NoetherianApproximation.FinitePresentationModel](FinitePresentationModel.lean#L1229) gives the following theorem. Section variables and instances remain in scope.
 
-From [FinitePresentationModel.lean](FinitePresentationModel.lean#L1590) at line 1590
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation
-~~~
+$$
+( M . \mathsf{restrictOpen} \thinspace W_{0} \thinspace \mathsf{hc} \thinspace k \thinspace h \thinspace \mathsf{gW} \thinspace \mathsf{hgW} ) . X_{0} = W_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictOpen_X₀ :
+    (M.restrictOpen W₀ hc k h gW hgW).X₀ = W₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescendMorphism"]
+    m1["FinitePresentationModel"]
+    m2["DescendMorphismEquality"]
+    m3["OpenCommand"]
+    m4["ProperFlatModel"]
+    m5["SmoothProjectiveModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NoetherianApproximation.DescendMorphism](DescendMorphism.lean) · [NoetherianApproximation.FinitePresentationModel](FinitePresentationModel.lean) · [NoetherianApproximation.DescendMorphismEquality](DescendMorphismEquality.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NoetherianApproximation.ProperFlatModel](ProperFlatModel.lean) · [NoetherianApproximation.SmoothProjectiveModel](SmoothProjectiveModel.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupLawDescent | 4 | [NoetherianApproximation/FinitePresentationModel](FinitePresentationModel.lean) → [GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel](../GroupLawDescent/JacobianAbelianSchemeFinitelyGeneratedModel.lean) |
 | Curves | 2 | [NoetherianApproximation/SpecLimitFinitelyGenerated](SpecLimitFinitelyGenerated.lean) → [RelativePicard/RepresentabilityReducedBase](../../Curves/RelativePicard/RepresentabilityReducedBase.lean) |
 | Flatness | 2 | [NoetherianApproximation/DescendMorphism](DescendMorphism.lean) → [Flatness/FibrewiseIsomorphismLocusQuasiCompact](../Flatness/FibrewiseIsomorphismLocusQuasiCompact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

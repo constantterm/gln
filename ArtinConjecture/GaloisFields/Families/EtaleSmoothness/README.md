@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [EtaleSmoothness/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_norm_eq_one_mk`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.n_K_l2_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_l2 := ArtinGaloisProofs.rk_l2.n_K_l2_of ArtinGaloisProofs.rk_l2.nuOpen ArtinGaloisProofs.rk_l2.ax…
-~~~
+In this directory, [EtaleSmoothness.NormOpen](NormOpen.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormOpen.lean](NormOpen.lean#L60) at line 60
+- $( L : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{DatumLiesOver} \thinspace D \thinspace D^{\prime} )$
 
-~~~lean
-theorem nuOpen : NuOpen := by
-~~~
+- $( \delta : \mathsf{Dg} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists \delta^{\prime} : \mathsf{Dg} \thinspace D^{\prime} , L . \nu \thinspace ( 1 , \delta^{\prime} ) = ( 1 , \delta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_norm_eq_one_mk
+    (L : ArtinGalois.Fam.DatumLiesOver D D')
+    (δ : Dg D) :
+    ∃ δ' : Dg D', L.ν (1, δ') = (1, δ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersAreNorms"]
+    m1["NormOpen"]
+    m2["Main"]
+    m3["FamilyHypothesis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EtaleSmoothness.PowersAreNorms](PowersAreNorms.lean) · [EtaleSmoothness.NormOpen](NormOpen.lean) · [EtaleSmoothness.Main](Main.lean) · [FamilyReciprocity.FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [EtaleSmoothness/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [FieldMap/Main](Main.lean) → [LayerFieldMaps/Reduction](../../FundamentalGroups/LayerFieldMaps/Reduction.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `divisorAbsSum_pos`
 
-~~~lean
-theorem fieldMapInputs_holds (l : ℕ) (k L k' L' : Type) [Field k] [Field L] [Algebra k L] [Field k']
-~~~
+In a related module on the import path, [FunctionFibres.PowerOfSeparable](../../Curves/FunctionFibres/PowerOfSeparable.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathsf{HDiv} \thinspace k \thinspace L \rbrace$
+
+- $( \mathsf{hE} : E \ne 0 )$
+
+The conclusion is
+
+$$
+1 \le \mathsf{DivisorAbsSum} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorAbsSum_pos
+    {E : HDiv k L}
+    (hE : E ≠ 0) :
+    1 ≤ DivisorAbsSum E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerOfSeparable"]
+    m1["Main"]
+    m2["AddOne"]
+    m3["Multiplicative"]
+    m4["ValuationRings"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[FunctionFibres.PowerOfSeparable](../../Curves/FunctionFibres/PowerOfSeparable.lean) · [FieldMap.Main](Main.lean) · [FieldMap.AddOne](../../Curves/FieldMap/AddOne.lean) · [FieldMap.Multiplicative](../../Curves/FieldMap/Multiplicative.lean) · [FieldMap.ValuationRings](../../Curves/FieldMap/ValuationRings.lean) · [LayerFieldMaps.Reduction](../../FundamentalGroups/LayerFieldMaps/Reduction.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 1 | [FieldMap/Main](Main.lean) → [LayerFieldMaps/Reduction](../../FundamentalGroups/LayerFieldMaps/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

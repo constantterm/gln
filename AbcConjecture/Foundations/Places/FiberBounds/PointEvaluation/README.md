@@ -16,17 +16,55 @@ One exit from this directory is [Forms](Forms.lean), imported by [Laws/FibreIneq
 
 [PointEvaluation/Forms](Forms.lean) → [FibreInequalities/TorsionLowerBound](../../../../NumberFields/AllDegrees/Laws/FibreInequalities/TorsionLowerBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L144) at line 144
+## Statement of `exists_split_mulLin`
 
-~~~lean
-theorem norm_centering_le_of_isIntegerLabel {y : A.M.F} {R : ℕ} (hy : IsIntegerLabel y R) : nrm y.ctr ≤ R := by
-~~~
+In this directory, [PointEvaluation.Forms](Forms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Primes.lean](Primes.lean#L55) at line 55
+- $\lbrace \alpha \thinspace \beta : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem dvd_det {a b a' b' m : ℤ} {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2) (h : m ∣ a * p.1 + b * p.2)
-~~~
+- $( h : \mathsf{IsCoprime} \thinspace \alpha \thinspace \beta )$
+
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace e ) \thinspace ( \mathsf{Fin} \thinspace ( e + 1 ) ) \thinspace \mathbb{Z} , s \cdot \mathsf{mulLin} \thinspace \alpha \thinspace \beta \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_split_mulLin
+    {α β : ℤ}
+    (h : IsCoprime α β)
+    (e : ℕ) :
+    ∃ s : Matrix (Fin e) (Fin (e + 1)) ℤ, s * mulLin α β e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Calculus"]
+    m1["Forms"]
+    m2["Centering"]
+    m3["RelativeLength"]
+    m4["LocalTorsion"]
+    m5["Volume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefinableSubmodules.Calculus](../../../Preliminaries/DefinableSubmodules/Calculus.lean) · [PointEvaluation.Forms](Forms.lean) · [Filtrations.Centering](../../../Preliminaries/Filtrations/Centering.lean) · [DefinableSubmodules.RelativeLength](../../../Preliminaries/DefinableSubmodules/RelativeLength.lean) · [PointEvaluation.LocalTorsion](LocalTorsion.lean) · [PointEvaluation.Volume](Volume.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 5 | [PointEvaluation/Forms](Forms.lean) → [FibreInequalities/TorsionLowerBound](../../../../NumberFields/AllDegrees/Laws/FibreInequalities/TorsionLowerBound.lean) |
 | PointEvaluation.lean | 2 | [PointEvaluation/Primes](Primes.lean) → [FiberBounds/PointEvaluation](../PointEvaluation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

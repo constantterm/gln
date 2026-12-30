@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [WhittakerZetaIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `unip_v2`
 
-~~~lean
-theorem ArtinGalois.LocalZetaUnfolding.coreL_holds : ArtinGalois.LocalZetaUnfolding.CoreOfCompanionIntegrable := by
-~~~
+In this directory, [WhittakerZetaIntegral.UnipotentEquivariance](UnipotentEquivariance.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L70) at line 70
+- $( v : \mathsf{UnipotentIndex} \thinspace n \to x . K )$
 
-~~~lean
-theorem core_of (hI2 : CompanionIntegrable) (hE1 : ElementaryZetaIdentity) (hCv2 : DualZetaAbsoluteConvergence) (hUnf : HaarMeasureIwasawaFormula) (hHsF : HsF) (hDec : Dec) (hSw : Swap)
-~~~
+The conclusion is
+
+$$
+\mathsf{unip} \thinspace ( \mathsf{v2} \thinspace v ) = \mathsf{shU} \thinspace ( \mathsf{unip} \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unip_v2
+    (v : UnipotentIndex n → x.K) :
+    unip (v2 v) = shU (unip v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HessenbergDecomposition"]
+    m1["UnipotentEquivariance"]
+    m2["UnitriangularMaps"]
+    m3["TranslatedPieces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WhittakerZetaIntegral.HessenbergDecomposition](HessenbergDecomposition.lean) · [WhittakerZetaIntegral.UnipotentEquivariance](UnipotentEquivariance.lean) · [UnipotentUnfolding.UnitriangularMaps](../../PadicGroups/UnipotentUnfolding/UnitriangularMaps.lean) · [WhittakerZetaIntegral.TranslatedPieces](TranslatedPieces.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [WhittakerZetaIntegral/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [WhittakerZetaIntegral/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [GlobalToLocal](GlobalToLocal.lean), imported by
 
 [FixedVectors/GlobalToLocal](GlobalToLocal.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalToLocal.lean](GlobalToLocal.lean#L82) at line 82
+## Statement of `one_le_q`
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.fixLocX_holds : ArtinGalois.CuspidalOccurrence.FixLocX := by
-~~~
+In this directory, [FixedVectors.ConductorExponent](ConductorExponent.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalToGlobal.lean](LocalToGlobal.lean#L84) at line 84
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.fixVec_holds : ArtinGalois.CuspidalOccurrence.FixVec := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+- $( u : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+( 1 : \mathbb{R} ) \le ( ( \mathbf{N2} . \mathsf{lf} \thinspace u ) . q : \mathbb{R} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_q
+    {F : Type}
+    [Field F]
+    [NumberField F]
+    (u : RamanujanSelberg.Pl F) :
+    (1 : ℝ) ≤ ((LocalCorrespondence.lf u).q : ℝ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConductorExponent"]
+    m2["DualConductor"]
+    m3["FinitePlacesConclusion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FixedVectors.ConductorExponent](ConductorExponent.lean) · [RankinSelberg.DualConductor](../../Statements/RankinSelberg/DualConductor.lean) · [VerticalStripBounds.FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [FixedVectors/CongruenceFixedDimension](CongruenceFixedDimension.lean) → [BernsteinTypes/UnramifiedOperator](../../HeckeAlgebras/BernsteinTypes/UnramifiedOperator.lean) |
 | Families | 1 | [FixedVectors/CongruenceFixedDimension](CongruenceFixedDimension.lean) → [PatchedEigenspace/EigenCycle](../../Families/PatchedEigenspace/EigenCycle.lean) |
 | LFunctions | 1 | [FixedVectors/ConductorExponent](ConductorExponent.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

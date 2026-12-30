@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [TiedLocusFrames/Basic](Basic.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L65) at line 65
+## Statement of `idx_surj`
 
-~~~lean
-theorem tan_other {P : Ideal (𝒰 O D.K n)} (C : Cut n) {d : 𝒰 O D.K n →ₗ[O] 𝒰 O D.K n ⧸ P}
-~~~
+In this directory, [TiedLocusFrames.Gluing](Gluing.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameScaling.lean](FrameScaling.lean#L26) at line 26
+- $( i : \mathsf{Fin} \thinspace ( k + k + 1 + 1 ) )$
 
-~~~lean
-theorem frame_fix {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} (U : IsUnobstructed₃ 𝔶 S) (h : b + 2 * D.b ≤ k)
-~~~
+The conclusion is
+
+$$
+\exists x , \mathsf{idx} \thinspace k \thinspace x = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idx_surj
+    (i : Fin (k + k + 1 + 1)) :
+    ∃ x, idx k x = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinkedSums"]
+    m1["Gluing"]
+    m2["BasePoint"]
+    m3["GenericSummands"]
+    m4["Lift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankInduction.LinkedSums](../../../AllFields/EveryField/RankInduction/LinkedSums.lean) · [TiedLocusFrames.Gluing](Gluing.lean) · [TiedLocusFrames.BasePoint](BasePoint.lean) · [RankInduction.GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) · [TiedLocusFrames.Lift](Lift.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [TiedLocusFrames/Basic](Basic.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

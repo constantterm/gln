@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [BaseChangeData/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `ArtinGalois.TopFieldSteps.datB_holds`
 
-~~~lean
-theorem ArtinGalois.TopFieldSteps.datB_holds : ArtinGalois.TopFieldSteps.WeakBaseChangeSatakeData := by
-~~~
+In this directory, [BaseChangeData.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [AlmostEverywhere.lean](AlmostEverywhere.lean#L100) at line 100
+Here $\mathbf{N1}$ denotes `WeakBaseChangeSatakeData`.
 
-~~~lean
-theorem weakBaseChange_of_ae (hE : k ≤ E) (h : E ≤ E') (t : {w : RamanujanSelberg.Pl k // w ∉ S} → Multiset ℂ)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{TopFieldSteps} . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.TopFieldSteps.datB_holds :
+    ArtinGalois.TopFieldSteps.WeakBaseChangeSatakeData
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostEverywhere"]
+    m1["Main"]
+    m2["TopFieldSteps"]
+    m3["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BaseChangeData.AlmostEverywhere](AlmostEverywhere.lean) · [BaseChangeData.Main](Main.lean) · [RamifiedPlaces.TopFieldSteps](../../Statements/RamifiedPlaces/TopFieldSteps.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [BaseChangeData/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

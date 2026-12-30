@@ -16,17 +16,50 @@ One exit from this directory is [WeakLimits](WeakLimits.lean), imported by [Infi
 
 [Cocycles/WeakLimits](WeakLimits.lean) → [Centralizers/RelatorMultiplier](../../../InfiniteGeometricImage/Centralizers/RelatorMultiplier.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeakLimits.lean](WeakLimits.lean#L153) at line 153
+## Statement of `character_generator_sub_one_ne_zero_or`
 
-~~~lean
-theorem existsUnique_coordinates_of_cocycle {p : ℕ} [Fact p.Prime] {I G Y B W : Type} [Fintype I] [DecidableEq I] [Group G] [TopologicalSpace G] {π : FreeGroup I →* G} {r : FreeGroup I} {D} (hD : tmF D)…
-~~~
+In this directory, [Cocycles.Class](Class.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WordBeforeGenerator.lean](WordBeforeGenerator.lean#L75) at line 75
+- $( c : \mathsf{Continuous} \thinspace \psi )$
 
-~~~lean
-theorem cocyclesFromValues_of_representationsFromValues (sf : OpenSubgroupIsSurfaceGroup₂) (k3 : K3) (re : RepresentationsFromValues) : CocyclesFromValues₂ := fun p _ g n X O p2 => by
-~~~
+- $( n : \psi \ne 1 )$
+
+The conclusion is
+
+$$
+\psi \thinspace ( Y . x \thinspace 0 ) - 1 \ne 0 \lor \psi \thinspace ( Y . x \thinspace 1 ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_generator_sub_one_ne_zero_or
+    (c : Continuous ψ)
+    (n : ψ ≠ 1) :
+    ψ (Y.x 0) - 1 ≠ 0 ∨ ψ (Y.x 1) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part11"]
+    m1["Class"]
+    m2["Part04"]
+    m3["Part03"]
+    m4["Bound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Lemmas.Part11](../Lemmas/Part11.lean) · [Cocycles.Class](Class.lean) · [Assembly.Part04](../Assembly/Part04.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [AdditiveFunctions.Bound](../AdditiveFunctions/Bound.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [Cocycles/WeakLimits](WeakLimits.lean) → [Centralizers/RelatorMultiplier](../../../InfiniteGeometricImage/Centralizers/RelatorMultiplier.lean) |
 | Lemmas | 1 | [Cocycles/Unipotent](Unipotent.lean) → [Lemmas/Part03](../Lemmas/Part03.lean) |
 | Statements | 1 | [Cocycles/Unipotent](Unipotent.lean) → [Statements/ConjugationByPoint](../Statements/ConjugationByPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [CurveFromFillings](CurveFromFillings.lean), imp
 
 [GluingOfFilledLevels/CurveFromFillings](CurveFromFillings.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveFromFillings.lean](CurveFromFillings.lean#L10) at line 10
+## Statement of `exists_under_eq`
 
-~~~lean
-theorem puncturedCurveOfCurveFillings_at_every_prime (p : ℕ) [Fact p.Prime] : PuncturedCurveOfCurveFillings p :=
-~~~
+In this directory, [GluingOfFilledLevels.InertiaGroupsOfRamifiedCover](InertiaGroupsOfRamifiedCover.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveFromFillingsStatement.lean](CurveFromFillingsStatement.lean#L10) at line 10
+- $( v : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-def PuncturedCurveOfCurveFillings (p : ℕ) [Fact p.Prime] : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Place} \thinspace k \thinspace E , w . \mathsf{under} \thinspace F = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_under_eq
+    (v : Place k F) :
+    ∃ w : Place k E, w.under F = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedCovers"]
+    m1["InertiaGroups<br/>OfRamifiedCover"]
+    m2["ConditionalCurve<br/>FromFillings"]
+    m3["CurveFromFillings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GluingOfFilledLevels.RamifiedCovers](RamifiedCovers.lean) · [GluingOfFilledLevels.InertiaGroupsOfRamifiedCover](InertiaGroupsOfRamifiedCover.lean) · [GluingOfFilledLevels.ConditionalCurveFromFillings](ConditionalCurveFromFillings.lean) · [GluingOfFilledLevels.CurveFromFillings](CurveFromFillings.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConditionalReciprocityFromWeilLayers.lean | 1 | [GluingOfFilledLevels/CurveFromFillingsStatement](CurveFromFillingsStatement.lean) → [ReciprocityAtEveryPrime/ConditionalReciprocityFromWeilLayers](../ConditionalReciprocityFromWeilLayers.lean) |
 | ProPReciprocityAtEveryPrime.lean | 1 | [GluingOfFilledLevels/CurveFromFillings](CurveFromFillings.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

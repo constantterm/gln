@@ -16,17 +16,51 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [CrossedP
 
 [GaussFields/Theorems](Theorems.lean) → [BranchedTower/Existence](../../BranchedTower/Existence.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L11) at line 11
+## Statement of `inertiaPartOfInf₂_le`
 
-~~~lean
-theorem w71_Ex : GaussFieldDataExistence p := Ex.ex_main p (Gf.isCompatibleRootsOfUnity_eps p) (Gf.nonempty_gaussField p)
-~~~
+In this directory, [GaussFields.InertiaRestriction](InertiaRestriction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArithmeticSymmetries.lean](ArithmeticSymmetries.lean#L294) at line 294
+- $( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem exists_symmetry_of_twistedConjugation (X : Ctx p) (M : Mod X) (A : Arith X) (v : X.F) (σ : A.G1) (hF : M.IsFull)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `inertiaPartOfInf`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace A \thinspace H \le X . \mathsf{H0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaPartOfInf₂_le
+    (H : Subgroup (padicAbsGaloisGroup p)) :
+    inertiaPartOfInf₂ A H ≤ X.H0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["InertiaRestriction"]
+    m2["Notation"]
+    m3["Theorems"]
+    m4["InitialStep"]
+    m5["FullModulePullback"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFields.GaussPointClasses](GaussPointClasses.lean) · [GaussFields.InertiaRestriction](InertiaRestriction.lean) · [CrossedProducts.Notation](../../Notation.lean) · [GaussFields.Theorems](Theorems.lean) · [TowersToLine.InitialStep](../TowersToLine/InitialStep.lean) · [BranchPoint.FullModulePullback](../BranchPoint/FullModulePullback.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowersToLine | 15 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [TowersToLine/CuspTheorem](../TowersToLine/CuspTheorem.lean) |
 | CappedGroups | 13 | [GaussFields/GaussPointClasses](GaussPointClasses.lean) → [CappedGroups/Theorems](../CappedGroups/Theorems.lean) |
 | AtEveryPrime | 6 | [GaussFields/ArithmeticSymmetries](ArithmeticSymmetries.lean) → [GaussFields/ArithmeticSymmetries](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/GaussFields/ArithmeticSymmetries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

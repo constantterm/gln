@@ -16,17 +16,49 @@ One exit from this directory is [CuspRelations](CuspRelations.lean), imported by
 
 [CuspRelations/CuspRelations](CuspRelations.lean) → [ProjectorDerivativeVanishing/FirstOrderMinors](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/FirstOrderMinors.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspRelations.lean](CuspRelations.lean#L11) at line 11
+## Statement of `two_le_prime_of_two_le_atEveryPrime`
 
-~~~lean
-theorem oneSubSenMatrix_mem_tateAlgebra_atEveryPrime (hp2 : 2 ≤ p) {h R : ℕ} (k : ℕ)
-~~~
+In this directory, [CuspRelations.JetDetermination](JetDetermination.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralEigenvectors.lean](IntegralEigenvectors.lean#L56) at line 56
+- $( \mathsf{hp2} : 2 \le p )$
 
-~~~lean
-theorem one_sub_senMatrix_eigenvector_of_leibniz_atEveryPrime : eigenvectorRelationOfLeibnizAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_two_le_atEveryPrime
+    (hp2 : 2 ≤ p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstOrderJet"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m3["Main"]
+    m4["LevelIndependence"]
+    m5["JetDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspRelations.FirstOrderJet](FirstOrderJet.lean) · [CuspRelations.JetDetermination](JetDetermination.lean) · [CuspRelations.JetDetermination](../../../../AbsoluteGrothendieckConjecture/DepthTwo/CuspRelations/JetDetermination.lean) · [SenMatrix.Main](../../HodgeTateWeightsFreeProP/SenMatrix/Main.lean) · [ProjectorDerivativeVanishing.LevelIndependence](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/LevelIndependence.lean) · [MagnusExpansion.JetDerivative](../MagnusExpansion/JetDerivative.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroupsManyCusps | 9 | [CuspRelations/CuspRelations](CuspRelations.lean) → [CuspEigenvectors/EigenvectorValues](../../MarkedGroupsManyCusps/CuspEigenvectors/EigenvectorValues.lean) |
 | InnerNilpotentPart | 5 | [CuspRelations/KernelFromRows](KernelFromRows.lean) → [TwistedClasses/TorsionFibres](../../InnerNilpotentPart/TwistedClasses/TorsionFibres.lean) |
 | MagnusExpansion | 1 | [CuspRelations/JetDetermination](JetDetermination.lean) → [MagnusExpansion/JetDerivative](../MagnusExpansion/JetDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

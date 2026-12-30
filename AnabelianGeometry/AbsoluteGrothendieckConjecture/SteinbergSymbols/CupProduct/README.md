@@ -16,17 +16,50 @@ One exit from this directory is [Symbol](Symbol.lean), imported by [PadicSection
 
 [CupProduct/Symbol](Symbol.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Symbol.lean](Symbol.lean#L72) at line 72
+## Statement of `exists_dual_ne_zero_twoCochainsModCoboundaries`
 
-~~~lean
-theorem of_existsFiltration_of_moore_of_cupProductNonzero (hF : ExistsFiltration p) (hM : MooreSteinbergUniqueness p) (hN : CupProductNonzero p) : SymAuxiliaryStatement p := by
-~~~
+In this directory, [CupProduct.Symbol](Symbol.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SteinbergRelation.lean](SteinbergRelation.lean#L92) at line 92
+- $\lbrace v : \mathbf{N1} \thinspace E \rbrace$
 
-~~~lean
-theorem cupProductSteinberg_holds : CupProductSteinberg p := by
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `twoCochainsModCoboundaries`.
+
+The conclusion is
+
+$$
+\exists \mathsf{ph} : \mathsf{Module} . \mathsf{Dual} \thinspace ( \mathsf{ZMod} \thinspace p ) \thinspace ( \mathbf{N1} \thinspace E ) , \mathsf{ph} \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dual_ne_zero_twoCochainsModCoboundaries
+    {v : twoCochainsModCoboundaries E}
+    (hv : v ≠ 0) :
+    ∃ ph : Module.Dual (ZMod p) (twoCochainsModCoboundaries E), ph v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SteinbergRelation"]
+    m1["Symbol"]
+    m2["HilbertWild"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CupProduct.SteinbergRelation](SteinbergRelation.lean) · [CupProduct.Symbol](Symbol.lean) · [Index.HilbertWild](../../../PadicSection/Index/HilbertWild.lean) · [Index.Main](../../../PadicSection/Index/Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [CupProduct/Symbol](Symbol.lean) → [Index/HilbertWild](../../../PadicSection/Index/HilbertWild.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

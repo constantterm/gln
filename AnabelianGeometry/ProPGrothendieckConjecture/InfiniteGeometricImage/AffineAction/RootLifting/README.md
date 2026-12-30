@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [RootLifting/Main](Main.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `comp_eq_of_mem_Bc`
 
-~~~lean
-theorem roots_map_onto_roots : RootsMapOntoRoots := fun _ _ _ _ _ _ _ _ le bb o' st _ _ _ _ _ _ _ _ kb kb' rt rt' ne => ⟨exists_root_below_congr_root_above le bb o' st kb kb' rt rt' ne, exists_root_abov…
-~~~
+In this directory, [RootLifting.Eigenvalues](Eigenvalues.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrderCharacters.lean](FiniteOrderCharacters.lean#L179) at line 179
+- $( k \theta : \forall u , \theta \thinspace ( \kappa \thinspace u ) = \theta \thinspace u )$
 
-~~~lean
-theorem coe_iterate_eq_pow_apply {W : Subgroup Y.Q} {k : MulAut Y.Q} {k' : W → W} (hk : ∀ y, (k' y : Y.Q) = k y) (m : ℕ) (y : W) : ((k'^[m]) y : Y.Q) = (k ^ m) y := by
-~~~
+- $\lbrace c : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( m : c \in \mathbf{N2} \thinspace \theta )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+c \thinspace \circ \kappa = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq_of_mem_Bc
+    (kθ : ∀ u, θ (κ u) = θ u)
+    {c : V → ℂ_[p]}
+    (m : c ∈ TwistedCoboundaries θ) :
+    c ∘ κ = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Eigenvalues"]
+    m2["Row"]
+    m3["FiniteOrderCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RootLifting.Basic](Basic.lean) · [RootLifting.Eigenvalues](Eigenvalues.lean) · [SymplecticForm.Row](../../../IrreducibleLayers/SymplecticForm/Row.lean) · [RootLifting.FiniteOrderCharacters](FiniteOrderCharacters.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalPlane | 1 | [RootLifting/FiniteOrderCharacters](FiniteOrderCharacters.lean) → [RationalPlane/PullbackMinusOne](../RationalPlane/PullbackMinusOne.lean) |
 | Unipotent | 1 | [RootLifting/CharacterClasses](CharacterClasses.lean) → [Roots/FaithfulCharacter](../Unipotent/Roots/FaithfulCharacter.lean) |
 | UniversalNorms | 1 | [RootLifting/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../UniversalNorms/Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

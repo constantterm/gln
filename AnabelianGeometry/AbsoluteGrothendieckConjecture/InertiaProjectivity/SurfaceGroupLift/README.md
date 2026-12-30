@@ -16,17 +16,45 @@ One exit from this directory is [CompatiblePairsProjection](CompatiblePairsProje
 
 [SurfaceGroupLift/CompatiblePairsProjection](CompatiblePairsProjection.lean) → [FreeCoverLift/ProjectionKernel](../../HomologyCharacter/FreeCoverLift/ProjectionKernel.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompatiblePairsProjection.lean](CompatiblePairsProjection.lean#L105) at line 105
+## Statement of `fin_two_eq_zero_or_one`
 
-~~~lean
-theorem exists_action_lift_of_section₂ (hCharacterProjectionTrace : InertiaProjectiveProP p) (hH0 : IsOpen (H0 : Set (padicInertiaSubgroup p))) (hPF : ProP p F) :
-~~~
+In this directory, [SurfaceGroupLift.SurfaceGroupPresentation](SurfaceGroupPresentation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationCommutatorFilling.lean](RelationCommutatorFilling.lean#L41) at line 41
+- $( j : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-theorem liftChangeFillsCommutator_holds : LiftChangeFillsCommutator p := by
-~~~
+The conclusion is
+
+$$
+j = 0 \lor j = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_two_eq_zero_or_one
+    (j : Fin 2) :
+    j = 0 ∨ j = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPEndomorphisms"]
+    m1["SurfaceGroupPresentation"]
+    m2["Main"]
+    m3["Generators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupLift.FreeProPEndomorphisms](FreeProPEndomorphisms.lean) · [SurfaceGroupLift.SurfaceGroupPresentation](SurfaceGroupPresentation.lean) · [SurfaceGroupLift.Main](Main.lean) · [FreeCover.Generators](../../SurfaceQuotient/FreeCover/Generators.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectivityFromCohomologyVanishing.lean | 2 | [SurfaceGroupLift/Main](Main.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) |
 | SenOperatorWeights | 2 | [SurfaceGroupLift/CompatiblePairsGroup](CompatiblePairsGroup.lean) → [RelationModule/PadicPowers](../../SenOperatorWeights/RelationModule/PadicPowers.lean) |
 | CuspSections | 1 | [SurfaceGroupLift/CompatiblePairsTopology](CompatiblePairsTopology.lean) → [Sections/CocycleTwist](../../CuspSections/Sections/CocycleTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

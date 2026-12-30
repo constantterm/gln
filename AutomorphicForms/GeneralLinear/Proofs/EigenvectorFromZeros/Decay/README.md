@@ -16,17 +16,45 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [GeneralLinea
 
 [Decay/Lemmas](Lemmas.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L12) at line 12
+## Statement of `ext_last`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → EigenvectorFromZeros.St_dif := by
-~~~
+In this directory, [Decay.VanishingAverages](VanishingAverages.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( x : \mathsf{Fin} \thinspace m \to \mathbb{R} )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → SmoothVectors₃.SiegelSetReduction → ConverseTheoremPreliminaries.SimpleTypeAutomorphicCuspidal → EigenvectorFromZeros.St_dif → St_decay := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ext} \thinspace x \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_last
+    (x : Fin m → ℝ) :
+    ext x (Fin.last m) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalElements"]
+    m1["VanishingAverages"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Decay.DiagonalElements](DiagonalElements.lean) · [Decay.VanishingAverages](VanishingAverages.lean) · [Decay.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [Decay/Lemmas](Lemmas.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanConverse | 1 | [Decay/Convolution](Convolution.lean) → [Convolution/LebesgueMeasure](../../ArchimedeanConverse/Convolution/LebesgueMeasure.lean) |
 | EisensteinSums | 1 | [Decay/Convolution](Convolution.lean) → [ArchimedeanKernel/Convolution](../../EisensteinSums/ArchimedeanKernel/Convolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

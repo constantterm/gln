@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [HeightLimitLatti
 
 [MumfordTateGroup/Defs](Defs.lean) → [TorsionCongruence/General](../../../../PadicPeriodBound/HeightLimitLattices/TorsionCongruence/General.lean) → [ProPReciprocityLaw/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `glPi_mul`
 
-~~~lean
-def Opn (F : IntermediateField ℚ ℂ) (γ : ℂ ≃ₐ[K] ℂ) : Prop := ∀ z ∈ F, γ z = z
-~~~
+In this directory, [MumfordTateGroup.TateLineIsHodge](TateLineIsHodge.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZariskiClosure.lean](ZariskiClosure.lean#L73) at line 73
+- $( \iota : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem Pt.group (all : ∀ (g : ℕ) (y : Pt g), TensorAll y.X (FrameComplexStructure₅ y.k))
-~~~
+- $( B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{glPi} \thinspace S \thinspace \iota \cdot B = B . \mathsf{submatrix} \thinspace \iota \thinspace \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glPi_mul
+    (ι : Fin n → Fin m)
+    (B : Matrix (Fin m) (Fin k) S) :
+    glPi S ι * B = B.submatrix ι id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TateLineIsHodge"]
+    m2["LieAlgebraBasis"]
+    m3["StableLines"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MumfordTateGroup.Defs](Defs.lean) · [MumfordTateGroup.TateLineIsHodge](TateLineIsHodge.lean) · [StabilizerOrbits.LieAlgebraBasis](../../RealGroups/StabilizerOrbits/LieAlgebraBasis.lean) · [MumfordTateGroup.StableLines](StableLines.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TateTensors | 2 | [MumfordTateGroup/Defs](Defs.lean) → [TateTensors/CyclotomicSummand](../TateTensors/CyclotomicSummand.lean) |
 | ClassFieldTheory | 1 | [MumfordTateGroup/Defs](Defs.lean) → [PadicCharacters/PotentiallyUnramifiedFinite](../../ClassFieldTheory/PadicCharacters/PotentiallyUnramifiedFinite.lean) |
 | LinearAlgebra | 1 | [MumfordTateGroup/Defs](Defs.lean) → [TensorForms/Pluecker](../../LinearAlgebra/TensorForms/Pluecker.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

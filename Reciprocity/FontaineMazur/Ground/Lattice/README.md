@@ -16,17 +16,45 @@ One exit from this directory is [Degree](Degree.lean), imported by [FontaineMazu
 
 [Lattice/Degree](Degree.lean) → [Marks/FiltrationSubspaces](../../Marks/FiltrationSubspaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L231) at line 231
+## Statement of `le_glue_iff`
 
-~~~lean
-theorem relVal_red_finsetInf_le {V : ι → E.Sub} {h : ι → ℝ} (hδ : 0 ≤ δ) (hV : ∀ i ∈ s, (V i).DegGE (-h i))
-~~~
+In this directory, [Lattice.Gluing](Gluing.lean#L249) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chart.lean](Chart.lean#L229) at line 229
+- $( \mathsf{le} : \forall i \in s , Y \thinspace i \le E . o )$
 
-~~~lean
-theorem mem_of_local [TopologicalSpace X] [SecondCountableTopology X] (hI : Depth.IsClosedIdeal I) (hf : Integrable f μ)
-~~~
+The conclusion is
+
+$$
+X \le \mathsf{glue} \thinspace s \thinspace Y \leftrightarrow X \le E . o \land \forall i \in s , X \le Y \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_glue_iff
+    (le : ∀ i ∈ s, Y i ≤ E.o) :
+    X ≤ glue s Y ↔ X ≤ E.o ∧ ∀ i ∈ s, X ≤ Y i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceByPlace"]
+    m1["Gluing"]
+    m2["DisjointDepthLattice"]
+    m3["MarkedFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Lattice.PlaceByPlace](PlaceByPlace.lean) · [Lattice.Gluing](Gluing.lean) · [Pairing.DisjointDepthLattice](../Pairing/DisjointDepthLattice.lean) · [Prime.MarkedFamilies](../../MonodromyGroup/Prime/MarkedFamilies.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonodromyGroup | 8 | [Lattice/Contact](Contact.lean) → [Family/Defs](../../MonodromyGroup/Family/Defs.lean) |
 | BaseCurve | 6 | [Lattice/Contact](Contact.lean) → [Construction/CompactSupportReduction](../../BaseCurve/Construction/CompactSupportReduction.lean) |
 | Pairing | 6 | [Lattice/Degree](Degree.lean) → [Pairing/Height](../Pairing/Height.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

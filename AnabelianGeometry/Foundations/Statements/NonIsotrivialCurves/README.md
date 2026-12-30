@@ -16,17 +16,48 @@ One exit from this directory is [EigenfunctionDivisors](EigenfunctionDivisors.le
 
 [NonIsotrivialCurves/EigenfunctionDivisors](EigenfunctionDivisors.lean) → [TransversalSums/Main](../../PadicGroups/TransversalSums/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenfunctionDivisors.lean](EigenfunctionDivisors.lean#L17) at line 17
+## Statement of `curve_condition_iff_field_change`
 
-~~~lean
-def Kx {C Cm : Cv k Ω} (j : C.F →ₐ[Ω] Cm.F) {G : Type} [Group G] (ρ : G →* (Cm.F ≃ₐ[Ω] Cm.F))
-~~~
+In a related module on the import path, [TwistedTowers.PrimeFields](../../Curves/TwistedTowers/PrimeFields.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `IsNonIsotrivial`.
 
-~~~lean
-def IsNonIsotrivial (k F : Type) [Field k] [Field F] [Algebra k F] : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathsf{Mv} . \mathbf{N1} \thinspace k \thinspace F \leftrightarrow \mathsf{PadicSections} . G . \mathsf{Mv} . \mathbf{N1} \thinspace k \thinspace F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curve_condition_iff_field_change :
+    PadicSections.G.Mv.IsNonIsotrivial k F ↔ PadicSections.G.Mv.IsNonIsotrivial k F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrimeFields"]
+    m2["Constants"]
+    m3["GaloisStatements"]
+    m4["SemilinearIntertwiner"]
+    m5["TowerPairs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[NonIsotrivialCurves.Defs](Defs.lean) · [TwistedTowers.PrimeFields](../../Curves/TwistedTowers/PrimeFields.lean) · [ThetaStatements.Constants](../../AbelianVarieties/ThetaStatements/Constants.lean) · [GenericTower.GaloisStatements](../../FundamentalGroups/GenericTower/GaloisStatements.lean) · [NonIsotrivialCurves.SemilinearIntertwiner](SemilinearIntertwiner.lean) · [CurvesAndJacobians.TowerPairs](../CurvesAndJacobians/TowerPairs.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesAndJacobians | 2 | [NonIsotrivialCurves/Defs](Defs.lean) → [CurvesAndJacobians/TowerPairs](../CurvesAndJacobians/TowerPairs.lean) |
 | Assembly | 1 | [NonIsotrivialCurves/EigenfunctionDivisors](EigenfunctionDivisors.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
 | PadicGroups | 1 | [NonIsotrivialCurves/EigenfunctionDivisors](EigenfunctionDivisors.lean) → [TransversalSums/Main](../../PadicGroups/TransversalSums/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

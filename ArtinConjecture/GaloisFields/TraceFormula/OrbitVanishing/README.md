@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [OrbitVanishing/Main](Main.lean) → [HidaFamilies/Vanishing](../../Assembly/HidaFamilies/Vanishing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `unitriangular_entries_of_adelicUnipotent`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.OBd.noncontributing_orbit_vanishes : ArtinGalois.AutomorphicHeckeAnalysis.OBd.OrbitVanishingOfUnimodular₂ := by
-~~~
+In this directory, [OrbitVanishing.Stabiliser](Stabiliser.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NontrivialCharacter.lean](NontrivialCharacter.lean#L85) at line 85
+- $( u : \mathbf{N1} \thinspace k \thinspace N )$
 
-~~~lean
-theorem exists_h0 (g : GlobalChoices k) (s₀ : g.RationalSymmetricSpaceModCenter N) (hCS : ArtinGalois.BaseChangeLemmaOfInputs.ConjStd) (hN : ArtinGalois.AutomorphicHeckeAnalysis.Vn.IsNonContributing (re…
-~~~
+Here $\mathbf{N1}$ denotes `AdelicUpperUnipotent`.
+
+The conclusion is
+
+$$
+( \forall i \thinspace j , j \lt i \to u . 1 . \mathsf{val} \thinspace i \thinspace j = 0 ) \land \forall i , u . 1 . \mathsf{val} \thinspace i \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitriangular_entries_of_adelicUnipotent
+    (u : AdelicUpperUnipotent k N) :
+    (∀ i j, j < i → u.1.val i j = 0) ∧ ∀ i, u.1.val i i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unitriangular"]
+    m1["Stabiliser"]
+    m2["StabilizerUnimodular"]
+    m3["NontrivialCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Unimodularity.Unitriangular](../../Adeles/Unimodularity/Unitriangular.lean) · [OrbitVanishing.Stabiliser](Stabiliser.lean) · [Orbits.StabilizerUnimodular](../../Statements/Orbits/StabilizerUnimodular.lean) · [OrbitVanishing.NontrivialCharacter](NontrivialCharacter.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [OrbitVanishing/Main](Main.lean) → [HidaFamilies/Vanishing](../../Assembly/HidaFamilies/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Statements](Statements.lean), imported by [Solu
 
 [SliceRings/Statements](Statements.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L53) at line 53
+## Statement of `exists_good_Obr`
 
-~~~lean
-structure Slice (a : Axis A 𝓕) (b : FiniteOrderDiamondBase D c) where
-~~~
+In this directory, [SliceRings.CoefficientRings](CoefficientRings.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L179) at line 179
+- $( c : \mathsf{Coef} \thinspace B )$
 
-~~~lean
-theorem ArtinGalois.Fam.sliceCompleteLocal_holds : ArtinGalois.Fam.N_F11_2a := by
-~~~
+The conclusion is
+
+$$
+\exists \pi , \mathsf{Good} \thinspace ( \mathsf{Obr} \thinspace ( \mathsf{Oof} \thinspace B \thinspace c . \mathsf{Ep} ) ) \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good_Obr
+    (c : Coef B) :
+    ∃ π, Good (Obr (Oof B c.Ep)) π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaAlgebra.Main"]
+    m1["CoefficientRings"]
+    m2["Implications"]
+    m3["CompletedUltrapower"]
+    m4["SliceRings.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [SliceRings.CoefficientRings](CoefficientRings.lean) · [FamilyAssembly.Implications](../../Statements/FamilyAssembly/Implications.lean) · [CoefficientRings.CompletedUltrapower](../../LocalFields/CoefficientRings/CompletedUltrapower.lean) · [SliceRings.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [SliceRings/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | CentralCharacter | 1 | [SliceRings/Statements](Statements.lean) → [CentralCharacter/RamifiedPlaces](../CentralCharacter/RamifiedPlaces.lean) |
 | CoefficientExtension | 1 | [SliceRings/Statements](Statements.lean) → [CoefficientExtension/NormalisationFinite](../CoefficientExtension/NormalisationFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

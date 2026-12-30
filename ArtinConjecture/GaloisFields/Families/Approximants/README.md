@@ -16,17 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [Approximants/Existence](Existence.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L7) at line 7
+## Statement of `n_pos`
 
-~~~lean
-theorem ArtinGalois.ZApU.apprExU_holds : ArtinGalois.ZApU.ApprExU := by
-~~~
+In this directory, [Approximants.LevelForms](LevelForms.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.ApproximantBaseChange.approximantFormsAll_holds : ArtinGalois.ApproximantBaseChange.ApproximantFormsAll := by
-~~~
+$$
+0 \lt D . N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n_pos :
+    0 < D.N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalCuspidal"]
+    m1["LevelForms"]
+    m2["Infinitesimal<br/>Character.Main"]
+    m3["SphericalForms"]
+    m4["Approximants.Main"]
+    m5["CuspidalOpen"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormSpan.SphericalCuspidal](../../AutomorphicForms/CuspFormSpan/SphericalCuspidal.lean) · [Approximants.LevelForms](LevelForms.lean) · [InfinitesimalCharacter.Main](../../AutomorphicForms/InfinitesimalCharacter/Main.lean) · [ClassicalPointTrace.SphericalForms](../ClassicalPointTrace/SphericalForms.lean) · [Approximants.Main](Main.lean) · [HidaFamilies.CuspidalOpen](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/HidaFamilies/CuspidalOpen.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 6 | [Approximants/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

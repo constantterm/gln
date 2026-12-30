@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Variety
 
 [Product/Main](Main.lean) → [Variety/Product](../../Variety/Product.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `exists_finite`
 
-~~~lean
-theorem exact [Module.Finite ℚ E] [Module.Finite ℚ E'] {Λ : Val (E × E') → ℝ} (p : IsPolytope Λ) (u : E × E') (pos : 0 < t) :
-~~~
+In this directory, [Product.ConvexSets](ConvexSets.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexSets.lean](ConvexSets.lean#L188) at line 188
+- $( h : x \in \mathsf{total} \thinspace n \thinspace t \thinspace A )$
 
-~~~lean
-theorem Stairs.inf_le [Module.Finite ℚ E] [Module.Finite ℚ E'] [Finite ι] (h : Stairs n) {ℓ : ι → E × E' →ₗ[ℚ] ℚ} (varies : Varies n ℓ)
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Set} \thinspace U , F \subseteq A \land F . \mathsf{Finite} \land x \in \mathsf{total} \thinspace n \thinspace t \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite
+    (h : x ∈ total n t A) :
+    ∃ F : Set U, F ⊆ A ∧ F.Finite ∧ x ∈ total n t F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exactness"]
+    m1["ConvexSets"]
+    m2["Main"]
+    m3["Product"]
+    m4["MonomialModules"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Toric.Exactness](../../Toric/Exactness.lean) · [Product.ConvexSets](ConvexSets.lean) · [Product.Main](Main.lean) · [Variety.Product](../../Variety/Product.lean) · [Toric.MonomialModules](../../Toric/MonomialModules.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Variety | 1 | [Product/Main](Main.lean) → [Variety/Product](../../Variety/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

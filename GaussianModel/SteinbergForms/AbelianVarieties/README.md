@@ -16,17 +16,47 @@ One exit from this directory is [FormalGroups/FormalMaps](FormalGroups/FormalMap
 
 [FormalGroups/FormalMaps](FormalGroups/FormalMaps.lean) → [Points/FlagIdeals](../Legs/Points/FlagIdeals.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FormalGroups/FormalMaps.lean](FormalGroups/FormalMaps.lean#L239) at line 239
+## Statement of `not_isUnit_iff`
 
-~~~lean
-theorem map_inv {z : Germ ι ι R} (u : IsUnit (jacobian z)) (j : R →+* S) : z.inv.map j = (z.map j).inv := by
-~~~
+In this directory, [AbelianVarieties.IntegralModels](IntegralModels.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalGroupLaw.lean](FormalGroupLaw.lean#L193) at line 193
+- $\lbrace x : P . \mathsf{ring} \rbrace$
 
-~~~lean
-theorem IsHom.map (h : G.IsHom G' ψ) (j : R →+* S) : (G.map j).IsHom (G'.map j) (ψ.map j) := by
-~~~
+The conclusion is
+
+$$
+\neg \mathsf{IsUnit} \thinspace x \leftrightarrow P . v \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_isUnit_iff
+    {x : P.ring} :
+    ¬IsUnit x ↔ P.v x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalGroupLaw"]
+    m1["IntegralModels"]
+    m2["Defs"]
+    m3["TameTorsion"]
+    m4["AlgebraicIntegers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbelianVarieties.FormalGroupLaw](FormalGroupLaw.lean) · [AbelianVarieties.IntegralModels](IntegralModels.lean) · [FormalGroups.Defs](FormalGroups/Defs.lean) · [SpecialFibre.TameTorsion](SpecialFibre/TameTorsion.lean) · [Reduction.AlgebraicIntegers](Reduction/AlgebraicIntegers.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 12 | [FormalGroups/ShimuraTaniyama](FormalGroups/ShimuraTaniyama.lean) → [Shells/MixedCoordinates](../Deformation/Shells/MixedCoordinates.lean) |
 | Theta | 10 | [Complex/Main](Complex/Main.lean) → [Torus/PolarisationClasses](../Theta/Torus/PolarisationClasses.lean) |
 | Local | 9 | [Points/BasicLattice](Points/BasicLattice.lean) → [ThetaSections/AdelicFrames](../Local/ThetaSections/AdelicFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

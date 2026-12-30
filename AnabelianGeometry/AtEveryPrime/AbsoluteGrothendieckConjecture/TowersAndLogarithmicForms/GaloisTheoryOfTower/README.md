@@ -16,17 +16,49 @@ One exit from this directory is [GaussPoints](GaussPoints.lean), imported by [Ab
 
 [GaloisTheoryOfTower/GaussPoints](GaussPoints.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussPoints.lean](GaussPoints.lean#L74) at line 74
+## Statement of `exists_open_mem_fixedField₃_atEveryPrime`
 
-~~~lean
-theorem gauss_points_statement_of_existence_atEveryPrime (hE : GenusZeroDataExistAtEveryPrime p) : Pnt_Cut_atEveryPrime p := gauss_points_statement_of_nonempty_gaussField_atEveryPrime p (hE.2.1 1)
-~~~
+In this directory, [GaloisTheoryOfTower.FunctionFields](FunctionFields.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L61) at line 61
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem places_agree_on_fixedField_iff_exists_mv_atEveryPrime (hV : IsOpen (V : Set X.F)) (O O' : Place (Qb p) T.KK) :
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField₃_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateFields"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m3["GaussFieldDerivations"]
+    m4["Places"]
+    m5["CanonicalGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTheoryOfTower.IntermediateFields](IntermediateFields.lean) · [GaloisTheoryOfTower.FunctionFields](FunctionFields.lean) · [GaloisTheoryOfTower.FunctionFields](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/GaloisTheoryOfTower/FunctionFields.lean) · [GaloisTheoryOfTower.GaussFieldDerivations](GaussFieldDerivations.lean) · [GaloisTheoryOfTower.Places](Places.lean) · [CoordinateOnTheLine.CanonicalGenerators](../CoordinateOnTheLine/CanonicalGenerators.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RamificationAtCusps | 2 | [GaloisTheoryOfTower/Places](Places.lean) → [RamificationAtCusps/GeneratorPowers](../RamificationAtCusps/GeneratorPowers.lean) |
 | SmoothCurveNoNode | 2 | [GaloisTheoryOfTower/Main](Main.lean) → [Assembly/FullTowerNoNode](../../SmoothCurveNoNode/Assembly/FullTowerNoNode.lean) |
 | KummerElementOrders | 1 | [GaloisTheoryOfTower/Places](Places.lean) → [KummerElementOrders/Main](../KummerElementOrders/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [StabiliserNeighbourhood](StabiliserNeighbourhoo
 
 [Stabilisers/StabiliserNeighbourhood](StabiliserNeighbourhood.lean) → [Tower/Main](../Tower/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [StabiliserNeighbourhood.lean](StabiliserNeighbourhood.lean#L371) at line 371
+## Statement of `tower_subgroup_add_le`
 
-~~~lean
-theorem exists_stabiliser_subset_nhds_chainFixingSubgroup (hNL : LevelMatricesCocycle p) (a : Φ.J 0) (y : ∀ m, Φ.J m → Φ.C 0) (hy : Φ.Chain a y) (W : Set X.F)
-~~~
+In this directory, [Stabilisers.CongruentCosets](CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugationWeight.lean](ConjugationWeight.lean#L88) at line 88
+The conclusion is
 
-~~~lean
-theorem comp_conj_mem_weightSpace (X : Ctx p) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) (s : X.F)
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_subgroup_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["CongruentCosets"]
+    m2["Notation"]
+    m3["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [Stabilisers.CongruentCosets](CongruentCosets.lean) · [Statements.Notation](../Statements/Notation.lean) · [Stabilisers.FreeChainStabiliser](FreeChainStabiliser.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [Stabilisers/ConjugationWeight](ConjugationWeight.lean) → [Stabilisers/ConjugationWeight](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Stabilisers/ConjugationWeight.lean) |
 | Tower | 3 | [Stabilisers/FreeChains](FreeChains.lean) → [Tower/Main](../Tower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [DensityOnePrimes](DensityOnePrimes.lean), impor
 
 [LegendreCurvesDensity/DensityOnePrimes](DensityOnePrimes.lean) → [DensityOnePoint/TwoLevels](../MarkedLineExtensions/DensityOnePoint/TwoLevels.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DensityOnePrimes.lean](DensityOnePrimes.lean#L69) at line 69
+## Statement of `mem_integralElements_iff_isIntegral`
 
-~~~lean
-theorem ae_main : AE_Cut := fun _ _ _ =>
-~~~
+In this directory, [LegendreCurvesDensity.ResidueFields](ResidueFields.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFields.lean](ResidueFields.lean#L61) at line 61
+- $\lbrace b : \mathbf{N1} \thinspace k \rbrace$
 
-~~~lean
-theorem eq_of_pow_residueCard_eq (v : HeightOneSpectrum (𝓞 k)) {x y : ResidueFieldAlgClosure v} (h : x ^ nq v = y ^ nq v) : x = y := by
-~~~
+Here $\mathbf{N1}$ denotes `RatFuncAlgebraicClosure`.
+
+The conclusion is
+
+$$
+b \in \mathsf{BB} \thinspace k \leftrightarrow \mathsf{IsIntegral} \thinspace ( \mathsf{A0} \thinspace k ) \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralElements_iff_isIntegral
+    {b : RatFuncAlgebraicClosure k} :
+    b ∈ BB k ↔ IsIntegral (A0 k) b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusReduction"]
+    m1["ResidueFields"]
+    m2["ProfiniteCharacters"]
+    m3["DensityOnePrimes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LegendreCurvesDensity.FrobeniusReduction](FrobeniusReduction.lean) · [LegendreCurvesDensity.ResidueFields](ResidueFields.lean) · [VirtualSections.ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) · [LegendreCurvesDensity.DensityOnePrimes](DensityOnePrimes.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedLineExtensions | 1 | [LegendreCurvesDensity/DensityOnePrimes](DensityOnePrimes.lean) → [DensityOnePoint/TwoLevels](../MarkedLineExtensions/DensityOnePoint/TwoLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

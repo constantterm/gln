@@ -16,17 +16,49 @@ One exit from this directory is [InertialAutomorphisms](InertialAutomorphisms.le
 
 [Assembly/InertialAutomorphisms](InertialAutomorphisms.lean) → [IrreducibleLayer/GeometricFiniteness](../../IrreducibleLayer/GeometricFiniteness.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertialAutomorphisms.lean](InertialAutomorphisms.lean#L28) at line 28
+## Statement of `movingCuspNormalizer_surjective`
 
-~~~lean
-theorem infiniteInertiaCriterion_of (og : ProPGrothendieck.IR.OneLayerGivesAllLayers) (g0 : ProPGrothendieck.IR.G0) (fi : ProPGrothendieck.IR.IrreducibleLayersFiniteIndex) (zc : ProPGrothendieck.IR.Irre…
-~~~
+In this directory, [Assembly.Part05](Part05.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( x : X . E )$
 
-~~~lean
-theorem infiniteInertiaCriterion_and_example : InfiniteInertiaCriterion ∧ InfiniteInertiaExample := infiniteInertiaCriterion_and_example_of (LogKillsPowerClasses.d_head LogKillsPowerClasses.c_head)
-~~~
+Here $\mathbf{N1}$ denotes `MovingCuspNormalizer`.
+
+The conclusion is
+
+$$
+\exists e : \mathbf{N1} \thinspace U , U . A . N . \pi \thinspace e = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem movingCuspNormalizer_surjective
+    (x : X.E) :
+    ∃ e : MovingCuspNormalizer U, U.A.N.π e = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspNormalizer"]
+    m1["Part05"]
+    m2["Part06"]
+    m3["Section"]
+    m4["CentralModuloSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.CuspNormalizer](../Statements/CuspNormalizer.lean) · [Assembly.Part05](Part05.lean) · [Assembly.Part06](Part06.lean) · [Lemmas.Section](../Lemmas/Section.lean) · [Irreducibility.CentralModuloSubgroup](../Irreducibility/CentralModuloSubgroup.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Representations | 2 | [Assembly/Part05](Part05.lean) → [Representations/Part02](../Representations/Part02.lean) |
 | Cocycles | 1 | [Assembly/Part05](Part05.lean) → [Cocycles/Unipotent](../Cocycles/Unipotent.lean) |
 | Irreducibility | 1 | [Assembly/Part05](Part05.lean) → [Irreducibility/CentralModuloSubgroup](../Irreducibility/CentralModuloSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

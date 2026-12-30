@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [RescaledCodes/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `subbundle_eq_iff`
 
-~~~lean
-theorem limitsHaveTestObjects_holds : LimitsHaveTestObjects := fun Z _ π F τ G lie ind code ⟨C, lip⟩ f => by
-~~~
+In this directory, [RescaledCodes.Codes](Codes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernels.lean](Kernels.lean#L33) at line 33
+- $( x : \mathsf{IsSubbundle} \thinspace X )$
 
-~~~lean
-theorem Solved.kernels {F : Family Z} {K : Completion F.C L} (R : Solved F K) {τ δ} (r : Realizes τ δ (K.chart R.site R.spec)) (code : IsCode π τ F.A)
-~~~
+- $( y : \mathsf{IsSubbundle} \thinspace Y )$
+
+The conclusion is
+
+$$
+X = Y \leftrightarrow \mathsf{distance} \thinspace X \thinspace Y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subbundle_eq_iff
+    (x : IsSubbundle X)
+    (y : IsSubbundle Y) :
+    X = Y ↔ distance X Y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOffsetTestObjects"]
+    m1["Codes"]
+    m2["HiddenLimitDivisors"]
+    m3["CategoriesAnd<br/>Structures.Main"]
+    m4["RescaledCodes.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RescaledCodes.FiniteOffsetTestObjects](FiniteOffsetTestObjects.lean) · [RescaledCodes.Codes](Codes.lean) · [RescaledCodes.HiddenLimitDivisors](HiddenLimitDivisors.lean) · [CategoriesAndStructures.Main](../../CategoriesAndStructures/Main.lean) · [RescaledCodes.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [RescaledCodes/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

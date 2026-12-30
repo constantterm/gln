@@ -16,11 +16,61 @@ One exit from this directory is [ObstructionVanishing](ObstructionVanishing.lean
 
 [JacobianCriterion/ObstructionVanishing](ObstructionVanishing.lean) → [VersalDeformation/Jacobian](../../RankInduction/VersalDeformation/Jacobian.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ObstructionVanishing.lean](ObstructionVanishing.lean#L17) at line 17
+## Statement of `Der.tan`
 
-~~~lean
-theorem obstruction {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (hN : ¬ p ∣ n + 1)
-~~~
+In a related module on the import path, [RankInduction.SmoothMaps](../../../AllFields/EveryField/RankInduction/SmoothMaps.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \delta \rbrace$
+
+- $\lbrace s : \mathsf{Set} \thinspace B \rbrace$
+
+- $( h : \mathsf{Der} \thinspace g . \mathsf{toRingHom} \thinspace \delta )$
+
+- $( o : \forall a , \delta \thinspace ( \mathsf{algebraMap} \thinspace O \thinspace B \thinspace a ) = 0 )$
+
+- $( z : \forall x \in s , \delta \thinspace x = 0 )$
+
+The conclusion is
+
+$$
+\exists d \in \mathsf{Tan} \thinspace g \thinspace s , \forall x , d \thinspace x = \delta \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Der.tan
+    {δ}
+    {s : Set B}
+    (h : Der g.toRingHom δ)
+    (o : ∀ a, δ (algebraMap O B a) = 0)
+    (z : ∀ x ∈ s, δ x = 0) :
+    ∃ d ∈ Tan g s, ∀ x, d x = δ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothMaps"]
+    m1["ObstructionVanishing"]
+    m2["Defs"]
+    m3["SolutionMaps"]
+    m4["Jacobian"]
+    m5["CharacterPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[RankInduction.SmoothMaps](../../../AllFields/EveryField/RankInduction/SmoothMaps.lean) · [JacobianCriterion.ObstructionVanishing](ObstructionVanishing.lean) · [VersalDeformation.Defs](../../RankInduction/VersalDeformation/Defs.lean) · [VersalDeformation.SolutionMaps](../../RankInduction/VersalDeformation/SolutionMaps.lean) · [VersalDeformation.Jacobian](../../RankInduction/VersalDeformation/Jacobian.lean) · [Monodromy.CharacterPoints](../../../AllFields/Monodromy/CharacterPoints.lean)
 
 ## Files here
 
@@ -47,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [JacobianCriterion/ObstructionVanishing](ObstructionVanishing.lean) → [VersalDeformation/Jacobian](../../RankInduction/VersalDeformation/Jacobian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

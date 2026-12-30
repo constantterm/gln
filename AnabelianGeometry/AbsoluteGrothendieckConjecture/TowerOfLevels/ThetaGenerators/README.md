@@ -16,11 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ThetaGenerators/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `t2_theta`
 
-~~~lean
-theorem t2_T2 (hI : In p) (hyy : LimitPointProperties p) (hqw : TowerStabiliserGroup p) : TowerFieldIsUnionOfCurveFields p := by
-~~~
+In this directory, [ThetaGenerators.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( j : \mathsf{Fin} \thinspace g )$
+
+The conclusion is
+
+$$
+G . \theta \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t2_theta
+    {g : ℕ}
+    (G : GaussField₂ p g)
+    (j : Fin g) :
+    G.θ j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockCompatibility"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ThetaGenerators.Main"]
+    m2["Main02"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ThetaGenerators.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LevelMatrices.BlockCompatibility](../LevelMatrices/BlockCompatibility.lean) · [ThetaGenerators.Main](Main.lean) · [TowerOfLevels.Main02](../Main02.lean) · [ThetaGenerators.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ThetaGenerators/Main.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [ThetaGenerators/Main](Main.lean) → [ThetaGenerators/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ThetaGenerators/Main.lean) |
 | Main02.lean | 1 | [ThetaGenerators/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

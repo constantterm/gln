@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Columns/Main](Main.lean) → [LeafDensity/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `rep_mul`
 
-~~~lean
-theorem typical_longColumns (same : ∀ p, Θ.primes.div p = W.primes.div p) : ∀ᶠ F in typicalFar W, ∀ [Far.Principal F] {α : Type} [Fintype α] {p : α → Equiv.Perm Site},
-~~~
+In this directory, [Columns.LatticeBasisIndependence](LatticeBasisIndependence.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslateLaws.lean](TranslateLaws.lean#L79) at line 79
+- $( g )$
 
-~~~lean
-theorem integral_mul_le (γ : G) : ∃ C > 0, ∀ (e : G → ℝ), ∀ δ > 0, Measurable e → Bdd e → 0 ≤ e → (∀ g, ∫ θ in Adele.cell 1, e (g * slide θ) ≤ δ) →
-~~~
+The conclusion is
+
+$$
+\forall \gamma \in \Gamma m \thinspace N , \mathsf{rep} \thinspace N \thinspace ( g \cdot \gamma ) = \mathsf{rep} \thinspace N \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_mul
+    (g) :
+    ∀ γ ∈ Γm N, rep N (g * γ) = rep N g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rounding"]
+    m1["LatticeBasisIndependence"]
+    m2["Main"]
+    m3["LongBasisIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RandomPoints.Rounding](../../../Points/RandomPoints/Rounding.lean) · [Columns.LatticeBasisIndependence](LatticeBasisIndependence.lean) · [SmallNumbers.Main](../../../Points/RandomPoints/SmallNumbers/Main.lean) · [Columns.LongBasisIndependence](LongBasisIndependence.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LongPoints | 1 | [Columns/TranslateLaws](TranslateLaws.lean) → [LongPoints/LatticeHaarLimit](../LongPoints/LatticeHaarLimit.lean) |
 | Main.lean | 1 | [Columns/Main](Main.lean) → [LeafDensity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

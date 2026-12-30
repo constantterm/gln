@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [DivisorsOnDiscs/Main](Main.lean) → [CurveModels/Part14](../../Assembly/CurveModels/Part14.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_and_valuation_eq_one_of_red_ne_zero₂`
 
-~~~lean
-theorem OnA_of (hND : PadicSections.G.LocalCurveModels.NoDefect₂) (hM2 : PadicSections.G.LocalCurveModels.M2) (hM3 : PadicSections.G.LocalCurveModels.M3) (hM4 : PadicSections.G.LocalCurveModels.M4)
-~~~
+In this directory, [DivisorsOnDiscs.ScaledReduction](ScaledReduction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuesOverBadPoints.lean](ValuesOverBadPoints.lean#L26) at line 26
+- $\lbrace i : \mathsf{Fin} \thinspace M . n \rbrace$
 
-~~~lean
-theorem val_pow_div_over_bad_point (hM2 : M2) {D E : HDiv Ω F} (hDon : M.IsSupportedOverGoodPoints D) (hEon : M.IsSupportedOverGoodPoints E) {h : F}
-~~~
+- $\lbrace y : F \rbrace$
+
+- $( h : M . \mathsf{red} \thinspace i \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+y \in M . V \thinspace i \land ( M . V \thinspace i ) . \mathsf{valuation} \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_and_valuation_eq_one_of_red_ne_zero₂
+    {i : Fin M.n}
+    {y : F}
+    (h : M.red i y ≠ 0) :
+    y ∈ M.V i ∧ (M.V i).valuation y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericNonvanishing"]
+    m1["ScaledReduction"]
+    m2["ValuesOverBadPoints"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DivisorsOnDiscs.GenericNonvanishing](GenericNonvanishing.lean) · [DivisorsOnDiscs.ScaledReduction](ScaledReduction.lean) · [DivisorsOnDiscs.ValuesOverBadPoints](ValuesOverBadPoints.lean) · [DivisorsOnDiscs.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DivisorsOnDiscs/Main](Main.lean) → [CurveModels/Part14](../../Assembly/CurveModels/Part14.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

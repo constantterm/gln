@@ -16,17 +16,49 @@ One exit from this directory is [LogarithmicDerivative](LogarithmicDerivative.le
 
 [EulerProducts/LogarithmicDerivative](LogarithmicDerivative.lean) → [PoissonSummation/DivisorConductor](../PoissonSummation/DivisorConductor.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmicDerivative.lean](LogarithmicDerivative.lean#L27) at line 27
+## Statement of `geometricPowerSeries_inv`
 
-~~~lean
-theorem eul_holds : Eul := by
-~~~
+In this directory, [EulerProducts.GeometricSeries](GeometricSeries.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductOverPlaces.lean](ProductOverPlaces.lean#L56) at line 56
+- $( a : R )$
 
-~~~lean
-theorem eulerProduct_over_places_of_logDeriv (hE : Eul) : EulerProductCoefficientIdentity := by
-~~~
+Here $\mathbf{N1}$ denotes `geometricPowerSeries`.
+
+The conclusion is
+
+$$
+( 1 - C \thinspace a \cdot X ) \cdot \mathbf{N1} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometricPowerSeries_inv
+    (a : R) :
+    (1 - C a * X) * geometricPowerSeries a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacters"]
+    m1["GeometricSeries"]
+    m2["FiniteProduct<br/>Coefficients"]
+    m3["FunctionFieldData"]
+    m4["GradedFinsuppSum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFieldIdeles.HeckeCharacters](../../Adeles/FunctionFieldIdeles/HeckeCharacters.lean) · [EulerProducts.GeometricSeries](GeometricSeries.lean) · [EulerProducts.FiniteProductCoefficients](FiniteProductCoefficients.lean) · [HondaTateConverse.FunctionFieldData](../../FundamentalGroups/HondaTateConverse/FunctionFieldData.lean) · [EulerProducts.GradedFinsuppSum](GradedFinsuppSum.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [EulerProducts/Additivity](Additivity.lean) → [ExponentCalculus/WeightZeta](../../Families/ExponentCalculus/WeightZeta.lean) |
 | PoissonSummation | 2 | [EulerProducts/LogarithmicDerivative](LogarithmicDerivative.lean) → [PoissonSummation/DivisorConductor](../PoissonSummation/DivisorConductor.lean) |
 | TraceFormula | 2 | [EulerProducts/LogarithmicDerivative](LogarithmicDerivative.lean) → [NormMap/Vanishing](../../TraceFormula/NormMap/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

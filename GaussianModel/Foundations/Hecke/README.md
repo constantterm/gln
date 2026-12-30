@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [Hecke/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_eq_normChar`
 
-~~~lean
-theorem primeSums : Statement.PrimeSums := Statement.Hecke.primeSums (riemannHypothesis W)
-~~~
+In this directory, [Hecke.LaplaceTransforms](LaplaceTransforms.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equidistribution.lean](Equidistribution.lean#L122) at line 122
+- $( h : \forall z , \mathsf{pos} \thinspace z = 0 \to \chi \thinspace z = 1 )$
 
-~~~lean
-theorem chebyshev : ∃ C > 0, ∀ a b : ℝ, a ≤ b → primeMass {v : DegOne K | Real.log (pnorm v.1) ∈ Icc a b} ≤ C * (b - a + 1) := by
-~~~
+The conclusion is
+
+$$
+\exists \tau , \chi = \mathsf{normChar} \thinspace K \thinspace \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_normChar
+    (h : ∀ z, pos z = 0 → χ z = 1) :
+    ∃ τ, χ = normChar K τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["LaplaceTransforms"]
+    m2["Measures"]
+    m3["Poles"]
+    m4["Equidistribution"]
+    m5["AverageLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Hecke.Characters](Characters.lean) · [Hecke.LaplaceTransforms](LaplaceTransforms.lean) · [Hecke.Measures](Measures.lean) · [Hecke.Poles](Poles.lean) · [Hecke.Equidistribution](Equidistribution.lean) · [Hecke.AverageLowerBound](AverageLowerBound.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [Hecke/CompactDual](CompactDual.lean) → [LanglandsGroupIsogeny/AbelianPart](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/AbelianPart.lean) |
 | Motives | 8 | [LFunctions/PrimeSums](LFunctions/PrimeSums.lean) → [ClassicalTheorems/PrimeWeights](../Motives/ClassicalTheorems/PrimeWeights.lean) |
 | MaassForms | 7 | [Hecke/CompactDual](CompactDual.lean) → [Frobenius/IdeleClassCharacters](../../MaassForms/TwoLegs/Frobenius/IdeleClassCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

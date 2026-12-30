@@ -16,17 +16,45 @@ One exit from this directory is [Example](Example.lean), imported by [Foundation
 
 [CategoriesAndStructures/Example](Example.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Example.lean](Example.lean#L7) at line 7
+## Statement of `mem_along`
 
-~~~lean
-theorem enough_codes [ChargedBitModelsExist] {K : Type} [Field K] [NumberField K] (χ : Ideles.Class K →ₜ* Circle) :
-~~~
+In this directory, [CategoriesAndStructures.Constants](Constants.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem liouville (τ : Twists C P) (h : IsConstant U) (b : IsSubbundle Y) (b' : IsSubbundle Y') {s : Finset P} {Δ : P → ℝ} (pos : ∀ p ∈ s, 0 < Δ p) :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{along} \thinspace f \thinspace Y \leftrightarrow \exists y \in Y , \mathsf{ev} \thinspace f \thinspace ( y \thinspace ( ) ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_along
+    {x} :
+    x ∈ along f Y ↔ ∃ y ∈ Y, ev f (y ()) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Codes"]
+    m1["Constants"]
+    m2["Main"]
+    m3["Subobjects"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CategoriesAndStructures.Codes](Codes.lean) · [CategoriesAndStructures.Constants](Constants.lean) · [CategoriesAndStructures.Main](Main.lean) · [Categories.Subobjects](../Categories/Subobjects.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Categories | 7 | [CategoriesAndStructures/Main](Main.lean) → [RescaledCodes/Codes](../Categories/RescaledCodes/Codes.lean) |
 | Assembly | 1 | [CategoriesAndStructures/Example](Example.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) |
 | Statement | 1 | [CategoriesAndStructures/Defs](Defs.lean) → [Statement/MainTheorems](../Statement/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

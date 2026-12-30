@@ -16,17 +16,53 @@ One exit from this directory is [CellsOfGrading](CellsOfGrading.lean), imported 
 
 [RangeChange/CellsOfGrading](CellsOfGrading.lean) → [HarderNarasimhan/IntegerLabelInvariance](../IntegerLabelInvariance.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellsOfGrading.lean](CellsOfGrading.lean#L51) at line 51
+## Statement of `mem_Gam`
 
-~~~lean
-theorem mapEnd_le_box (img : ∀ m, Sub.mapEnd (π m) ⊤ = c.z.step m ⊓ c.z'.step (-m)) {x : M.F}
-~~~
+In this directory, [RangeChange.RangeIndependence](RangeIndependence.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Maps.lean](Maps.lean#L102) at line 102
+- $\lbrace D : \mathsf{Data} \thinspace M \thinspace k \rbrace$
 
-~~~lean
-theorem hnCurve_mapEnd_le {f : M.toPP.defEnd} {D D' : Data M k} (hg : D'.g = D.g)
-~~~
+- $\lbrace e : \mathbb{N} \rbrace$
+
+- $\lbrace x : \mathsf{Fin} \thinspace e \to M . W \rbrace$
+
+The conclusion is
+
+$$
+x \in ( D . \mathsf{Gam} \thinspace e ) . 1 \leftrightarrow \forall v , x \in ( \mathsf{sec} \thinspace ( D . g \thinspace v ) \thinspace ( \mathsf{lab} \thinspace D \thinspace v ) \thinspace e ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gam
+    {D : Data M k}
+    {e : ℕ}
+    {x : Fin e → M.W} :
+    x ∈ (D.Gam e).1 ↔ ∀ v, x ∈ (sec (D.g v) (lab D v) e).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodeCondition"]
+    m1["RangeIndependence"]
+    m2["InjectiveImageLength"]
+    m3["SectionLaws"]
+    m4["Maps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RangeChange.NodeCondition](NodeCondition.lean) · [RangeChange.RangeIndependence](RangeIndependence.lean) · [DefinableSubmodules.InjectiveImageLength](../../Preliminaries/DefinableSubmodules/InjectiveImageLength.lean) · [HarderNarasimhan.SectionLaws](../SectionLaws.lean) · [RangeChange.Maps](Maps.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegerLabelInvariance.lean | 2 | [RangeChange/CellsOfGrading](CellsOfGrading.lean) → [HarderNarasimhan/IntegerLabelInvariance](../IntegerLabelInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

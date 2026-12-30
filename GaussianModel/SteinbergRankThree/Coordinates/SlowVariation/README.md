@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Coordinates/Sepa
 
 [SlowVariation/Main](Main.lean) → [Separation/GenericPeriods](../Separation/GenericPeriods.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `mem_cube`
 
-~~~lean
-theorem Pattern.isSlow_slice (z : Hs) {ζ : P → Fin 3 → Cl} (hζ : IsFn 𝕜 ζ) : IsSlow fun x => p.value z (ζ x) :=
-~~~
+In this directory, [SlowVariation.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscMatrices.lean](DiscMatrices.lean#L73) at line 73
+- $\lbrace d \thinspace k \rbrace$
 
-~~~lean
-theorem ordRank_onJets_le [∀ i, Fintype (ι i)] [∀ i, Fintype (κ i)] {m : P → ∀ i, Matrix (ι i) (ι i) Cl} (p : 0 < η)
-~~~
+The conclusion is
+
+$$
+k \in \mathsf{cube} \thinspace d \leftrightarrow \forall j , k \thinspace j \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cube
+    {d k} :
+    k ∈ cube d ↔ ∀ j, k j < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Taylor"]
+    m1["SlowVariation.Defs"]
+    m2["Interpolation.Defs"]
+    m3["CoefficientOrders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicHalfSpace.Taylor](../../PadicHalfSpace/Taylor.lean) · [SlowVariation.Defs](Defs.lean) · [Interpolation.Defs](../Interpolation/Defs.lean) · [SlowVariation.CoefficientOrders](CoefficientOrders.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Algebraic | 2 | [SlowVariation/DiscMatrices](DiscMatrices.lean) → [ThinJets/Substitution](../Algebraic/ThinJets/Substitution.lean) |
 | Separation | 1 | [SlowVariation/Main](Main.lean) → [Separation/GenericPeriods](../Separation/GenericPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

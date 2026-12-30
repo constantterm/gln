@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FarBound/Lift/De
 
 [PolarisationIndependence/Main](Main.lean) → [Lift/Defs](../Defs.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `mass`
 
-~~~lean
-theorem exists_same (r : ℕ) [NeZero r] : ∃ (C : ℝ) (z : Fin (r + 1) → ℂ) (σ : ∀ i : Frame.Case r, i.G → Stability (i.𝔸.Mod i.c.R)), ∑ n, z n = 1 ∧
-~~~
+In this directory, [PolarisationIndependence.RowCondition](RowCondition.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SharpConditions.lean](SharpConditions.lean#L100) at line 100
+- $( X )$
 
-~~~lean
-theorem exists_comes (r : ℕ) [NeZero r] : (∀ (i : Case r) (X : i.s.D), IsZero X) ∨ ∃ (C : ℝ) (z : Fin (r + 1) → ℂ) (ρ : ℕ), 1 ≤ C ∧ ∑ n, z n = 1 ∧
-~~~
+The conclusion is
+
+$$
+\sigma^{\prime} . \mathsf{mass} \thinspace ( F . \mathsf{obj} \thinspace X ) = \sigma . \mathsf{mass} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass
+    (X) :
+    σ'.mass (F.obj X) = σ.mass X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformConstants"]
+    m1["RowCondition"]
+    m2["InvertedSection"]
+    m3["SharpConditions"]
+    m4["ChangeOfAxes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StabilityConditions.UniformConstants](../../../Transport/StabilityConditions/UniformConstants.lean) · [PolarisationIndependence.RowCondition](RowCondition.lean) · [PolarisationIndependence.InvertedSection](InvertedSection.lean) · [PolarisationIndependence.SharpConditions](SharpConditions.lean) · [StabilityConditions.ChangeOfAxes](../../../Transport/StabilityConditions/ChangeOfAxes.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Defs.lean | 1 | [PolarisationIndependence/Main](Main.lean) → [Lift/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

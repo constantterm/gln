@@ -16,17 +16,50 @@ One exit from this directory is [ReductionSystems](ReductionSystems.lean), impor
 
 [LocalTheory/ReductionSystems](ReductionSystems.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionSystems.lean](ReductionSystems.lean#L919) at line 919
+## Statement of `mem_place`
 
-~~~lean
-theorem tor_card (hd : DegOne u l) (hp : l.Prime) (h : Adapted C B B' I) (hint : ∀ y, IsIntegralLocalVector y → s y = 0)
-~~~
+In this directory, [LocalTheory.PlacesAndUnits](PlacesAndUnits.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdersAndHeight.lean](OrdersAndHeight.lean#L958) at line 958
+- $\lbrace w : W \rbrace$
 
-~~~lean
-theorem height_holds₂ : Height := by
-~~~
+- $\lbrace x : O \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{place} \thinspace L \thinspace w \leftrightarrow \exists a \thinspace b , x = ( L . l : O ) \cdot a + ( 1 - L . e \thinspace w ) \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_place
+    {w : W}
+    {x : O} :
+    x ∈ place L w ↔ ∃ a b, x = (L.l : O) * a + (1 - L.e w) * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PlacesAndUnits"]
+    m2["Transversality"]
+    m3["KernelPointCounts"]
+    m4["ObjectsAtPoints"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalTheory.Defs](Defs.lean) · [LocalTheory.PlacesAndUnits](PlacesAndUnits.lean) · [IsogenyChains.Transversality](../IsogenyChains/Transversality.lean) · [IsogenyKernels.KernelPointCounts](../IsogenyKernels/KernelPointCounts.lean) · [PELModuli.ObjectsAtPoints](../../ModuliSpaces/PELModuli/ObjectsAtPoints.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MonogenicSubgroups | 10 | [LocalTheory/Defs](Defs.lean) → [MonogenicSubgroups/OrderLemma](../MonogenicSubgroups/OrderLemma.lean) |
 | HeckeAlgebras | 6 | [LocalTheory/ReductionSystems](ReductionSystems.lean) → [OrdinaryCount/ParahoricCosets](../../HeckeAlgebras/OrdinaryCount/ParahoricCosets.lean) |
 | IsogenyKernels | 6 | [LocalTheory/FrobeniusKernel](FrobeniusKernel.lean) → [IsogenyKernels/EtaleDualExclusion](../IsogenyKernels/EtaleDualExclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

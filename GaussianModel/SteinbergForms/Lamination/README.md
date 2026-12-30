@@ -16,17 +16,49 @@ One exit from this directory is [Groups](Groups.lean), imported by [SteinbergFor
 
 [Lamination/Groups](Groups.lean) → [Model/Group](../Model/Group.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Groups.lean](Groups.lean#L270) at line 270
+## Statement of `G.toGc_eq_one`
 
-~~~lean
-theorem Gd.measurePreserving_conj (h : Addrˣ) : MeasurePreserving (Gd.conj h) := by
-~~~
+In this directory, [Lamination.Groups](Groups.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cells/CellPoints.lean](Cells/CellPoints.lean#L134) at line 134
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem volume_onLeaf (u : Gd) (Z : Set LeafGroup) : volume.real Z = haarRatio * volume.real (onLeaf u '' Z) := by
-~~~
+The conclusion is
+
+$$
+G . \mathsf{toGc} \thinspace g = 1 \leftrightarrow g . 1 \in \mathsf{unseen}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G.toGc_eq_one
+    {g : G} :
+    G.toGc g = 1 ↔ g.1 ∈ unseen
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocompactLattice"]
+    m1["Groups"]
+    m2["LocalComparison"]
+    m3["Volume"]
+    m4["CanonicalBundles"]
+    m5["Group"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticGroups.CocompactLattice](../ArithmeticGroups/CocompactLattice.lean) · [Lamination.Groups](Groups.lean) · [ArithmeticGroups.LocalComparison](../ArithmeticGroups/LocalComparison.lean) · [ArithmeticGroups.Volume](../ArithmeticGroups/Volume.lean) · [Lamination.CanonicalBundles](CanonicalBundles.lean) · [Model.Group](../Model/Group.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Minors | 11 | [Lamination/Main](Main.lean) → [Modules/ForestSections](../Minors/Modules/ForestSections.lean) |
 | Cycles | 9 | [Lamination/Main](Main.lean) → [ScalarSections/Main](../Cycles/ScalarSections/Main.lean) |
 | Deformation | 4 | [Cells/Connectedness](Cells/Connectedness.lean) → [Kernel/Main](../Deformation/Kernel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Bound
 
 [RiemannRoch/Part01](Part01.lean) → [BoundedDegreePoints/OpenStabiliser](../BoundedDegreePoints/OpenStabiliser.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L61) at line 61
+## Statement of `divisor_deg_add₄`
 
-~~~lean
-theorem riemannRoch_exists_section_basePointFree [IsAlgClosed K] (hF : IsFunField K F) : ∃ g : ℕ,
-~~~
+In this directory, [RiemannRoch.Part01](Part01.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D \thinspace D^{\prime} : \mathsf{HDiv} \thinspace K \thinspace F )$
+
+The conclusion is
+
+$$
+( D + D^{\prime} ) . \mathsf{deg} = D . \mathsf{deg} + D^{\prime} . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₄
+    (D D' : HDiv K F) :
+    (D + D').deg = D.deg + D'.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["Part01"]
+    m2["LargeDegree"]
+    m3["LaurentExpansion"]
+    m4["OpenStabiliser"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [RiemannRoch.Part01](Part01.lean) · [RiemannRoch.LargeDegree](../Curves/RiemannRoch/LargeDegree.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [BoundedDegreePoints.OpenStabiliser](../BoundedDegreePoints/OpenStabiliser.lean) · [DivisorPushforward.Main](../../EllipticCurves/DivisorPushforward/Main.lean)
 
 ## Files here
 
@@ -52,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiscDivisorClasses | 2 | [RiemannRoch/Part01](Part01.lean) → [DiscDivisorClasses/Comparison](../DiscDivisorClasses/Comparison.lean) |
 | DivisorReduction | 2 | [RiemannRoch/Part01](Part01.lean) → [DivisorReduction/Uniformizers](../DivisorReduction/Uniformizers.lean) |
 | GapCount | 2 | [RiemannRoch/Part01](Part01.lean) → [GapCount/RiemannRochDimension](../GapCount/RiemannRochDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

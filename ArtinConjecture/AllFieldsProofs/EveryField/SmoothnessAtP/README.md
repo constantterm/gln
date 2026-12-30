@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Local
 
 [SmoothnessAtP/Main](Main.lean) → [LocalAtP/Lift](../../../AllFields/EveryField/LocalAtP/Lift.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `ofCo_co`
 
-~~~lean
-theorem head_holds : Head := by
-~~~
+In this directory, [SmoothnessAtP.CoordinateContinuity](CoordinateContinuity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-def Head : Prop :=
-~~~
+- $( g : \mathsf{El} \thinspace n \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{ofCo} \thinspace ( \mathsf{co} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofCo_co
+    {R : Type}
+    (g : El n R) :
+    ofCo (co g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unobstructed"]
+    m1["CoordinateContinuity"]
+    m2["GroupIdentities"]
+    m3["GlobalCorrection"]
+    m4["CompleteSubringDescent"]
+    m5["CentralUnits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmoothnessAtP.Unobstructed](Unobstructed.lean) · [SmoothnessAtP.CoordinateContinuity](CoordinateContinuity.lean) · [GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [SmoothnessAtP.GlobalCorrection](GlobalCorrection.lean) · [SmoothnessAtP.CompleteSubringDescent](CompleteSubringDescent.lean) · [SmoothnessAtP.CentralUnits](CentralUnits.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SmoothnessAtP/Main](Main.lean) → [LocalAtP/Lift](../../../AllFields/EveryField/LocalAtP/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

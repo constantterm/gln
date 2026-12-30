@@ -16,17 +16,43 @@ One exit from this directory is [Pairs](Pairs.lean), imported by [Places/Folner/
 
 [Lindeberg/Pairs](Pairs.lean) → [Folner/Lindeberg](../Folner/Lindeberg.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pairs.lean](Pairs.lean#L119) at line 119
+## Statement of `tri_apply`
 
-~~~lean
-theorem charFunDual_normalPair (L : StrongDual ℝ (ℝ × ℝ)) :
-~~~
+In this directory, [Lindeberg.Pairs](Pairs.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L52) at line 52
+- $( z : \mathbb{R} \times \mathbb{R} )$
 
-~~~lean
-theorem tendsto_prod_exp {ι : Type*} {s : ℕ → Finset ι} {w : ℕ → ι → ℝ} (hsq : ∀ i, ∑ c ∈ s i, w i c ^ 2 = 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{tri} \thinspace p \thinspace q \thinspace r \thinspace z = ( p \cdot z . 1 , q \cdot z . 1 + r \cdot z . 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_apply
+    (z : ℝ × ℝ) :
+    tri p q r z = (p * z.1, q * z.1 + r * z.2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairs"]
+    m1["Lindeberg"]
+    m2["Defs"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Lindeberg.Pairs](Pairs.lean) · [Folner.Lindeberg](../Folner/Lindeberg.lean) · [Folner.Defs](../Folner/Defs.lean)
 
 ## Files here
 
@@ -45,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Folner | 3 | [Lindeberg/Pairs](Pairs.lean) → [Folner/Lindeberg](../Folner/Lindeberg.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

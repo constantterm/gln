@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Boxes/Ground/Mai
 
 [FirstVariation/Main](Main.lean) → [Ground/Main](../../Boxes/Ground/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mix_eq`
 
-~~~lean
-theorem hasVariation_of_hasCurve (C : ℝ) : ∃ C' : ℕ, ∀ {Λ : DepthSpace} {K : Type} [Fintype K] [Group K] [SheetGroup K]
-~~~
+In this directory, [FirstVariation.MixedEnergy](MixedEnergy.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Window.lean](Window.lean#L14) at line 14
+- $( x \thinspace u : \mathbb{R} )$
 
-~~~lean
-structure Window (J : Jets V S b θ Γ T) (x : ℝ) (n : ℕ) (s α : ℝ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{mix} \thinspace A \thinspace z \thinspace z^{\prime} \thinspace x \thinspace u = z^{\prime} \thinspace u \lor \mathsf{mix} \thinspace A \thinspace z \thinspace z^{\prime} \thinspace x \thinspace u = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mix_eq
+    (x u : ℝ) :
+    mix A z z' x u = z' u ∨ mix A z z' x u = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeAtLevel"]
+    m1["MixedEnergy"]
+    m2["Energy"]
+    m3["Barycentre"]
+    m4["EnergyDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FirstVariation.DegreeAtLevel](DegreeAtLevel.lean) · [FirstVariation.MixedEnergy](MixedEnergy.lean) · [FirstVariation.Energy](Energy.lean) · [Fibres.Barycentre](../Barycentre.lean) · [FirstVariation.EnergyDerivative](EnergyDerivative.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 3 | [FirstVariation/Main](Main.lean) → [Ground/Main](../../Boxes/Ground/Main.lean) |
 | Curve | 1 | [FirstVariation/Window](Window.lean) → [Curve/Window](../Curve/Window.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

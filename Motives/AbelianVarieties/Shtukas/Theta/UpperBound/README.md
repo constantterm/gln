@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Theta/Ma
 
 [UpperBound/Main](Main.lean) → [Theta/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `mem_big`
 
-~~~lean
-theorem sol_le {W : HeightedPlaceSystem} {V : Type} [AddCommGroup V] [Finite V] (hn : n ≠ 0) (kill : ∀ x : V, ℓ ^ n • x = 0)
-~~~
+In this directory, [UpperBound.RampFunction](RampFunction.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [RampFunction.lean](RampFunction.lean#L160) at line 160
+The conclusion is
 
-~~~lean
-theorem exists_rampFunction_chart [Fact ℓ.Prime] (S : System) (D : AddSubgroup V) (kill : ∀ x : V, ℓ ^ n • x = 0) {m : Option ι → ι → ZMod ℓ}
-~~~
+$$
+x \in \mathsf{big} \thinspace \iota \thinspace A \leftrightarrow x . 1 \in A \land \forall k , x . 2 \thinspace k \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_big :
+    x ∈ big ι A ↔ x.1 ∈ A ∧ ∀ k, x.2 k ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ramp"]
+    m1["RampFunction"]
+    m2["UpperBound.Main"]
+    m3["NakayamaGroups"]
+    m4["Theta.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chart.Ramp](../../Chart/Ramp.lean) · [UpperBound.RampFunction](RampFunction.lean) · [UpperBound.Main](Main.lean) · [Chart.NakayamaGroups](../../Chart/NakayamaGroups.lean) · [Theta.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [UpperBound/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Twist](Twist.lean), imported by [TwistedOrder/C
 
 [ContinuationTwist/Twist](Twist.lean) → [Continuation/Twist](../../EveryField/TwistedOrder/Continuation/Twist.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L20) at line 20
+## Statement of `cycPow_inv_mul`
 
-~~~lean
-theorem Continues_twist (h : 𝒯.Continues F s b (ref R w) ω Θ x f)
-~~~
+In this directory, [ContinuationTwist.TwistReferenceFunction](TwistReferenceFunction.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistTrivialCharacter.lean](TwistTrivialCharacter.lean#L37) at line 37
+- $\lbrace z : K \rbrace$
 
-~~~lean
-theorem character_eq_one_of_norm_eq_one {χ₀ : Chars 𝒯.G C} {k : ℤ} {ρ : ℝ} (hρ : ρ < 1) (h1 : ∀ g, ‖(χ₀ g : C) - 1‖ ≤ ρ)
-~~~
+- $( \mathsf{hz} : z \ne 0 )$
+
+- $( k : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{cycPow} \thinspace k \thinspace z^{-1} \cdot \mathsf{cycPow} \thinspace k \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cycPow_inv_mul
+    {z : K}
+    (hz : z ≠ 0)
+    (k : ℤ) :
+    cycPow k z⁻¹ * cycPow k z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuationRules.Twist"]
+    m1["TwistReferenceFunction"]
+    m2["TwistContinuation"]
+    m3["Product"]
+    m4["ContinuationTwist.Twist"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ContinuationRules.Twist](../../../AllFields/EveryField/Analysis/ContinuationRules/Twist.lean) · [ContinuationTwist.TwistReferenceFunction](TwistReferenceFunction.lean) · [ContinuationTwist.TwistContinuation](TwistContinuation.lean) · [ContinuationRules.Product](../../../AllFields/EveryField/Analysis/ContinuationRules/Product.lean) · [ContinuationTwist.Twist](Twist.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [ContinuationTwist/Twist](Twist.lean) → [Continuation/Twist](../../EveryField/TwistedOrder/Continuation/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

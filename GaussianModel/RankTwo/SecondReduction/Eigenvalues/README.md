@@ -16,17 +16,47 @@ One exit from this directory is [EigenvalueRanks](EigenvalueRanks.lean), importe
 
 [Eigenvalues/EigenvalueRanks](EigenvalueRanks.lean) → [Realisation/OperatorMatrixRank](../../../SteinbergRankThree/LineBundles/Isogeny/Realisation/OperatorMatrixRank.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueRanks.lean](EigenvalueRanks.lean#L46) at line 46
+## Statement of `inv_fix`
 
-~~~lean
-theorem exists_eigenvalue_rk (cR : R.Countable) (inf : R.Infinite) (copies : Copies R S g) {a : ∀ j, K.Map (ι j) (κ j)} (o : ∀ j, On (R ∪ S) (a j).graph)
-~~~
+In this directory, [Eigenvalues.CommutingOperators](CommutingOperators.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Galois.lean](Galois.lean#L54) at line 54
+- $( f : \forall s \in R , g \thinspace s = s )$
 
-~~~lean
-theorem exists_small_loss (h : IsGaloisExt F N) (rich : F.Rich) (f : Mat ι κ) {X} (m : N X) {ε : ℝ} (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\forall s \in R , g^{-1} \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_fix
+    (f : ∀ s ∈ R, g s = s) :
+    ∀ s ∈ R, g⁻¹ s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorRings"]
+    m1["CommutingOperators"]
+    m2["MinimalPolynomialRoot"]
+    m3["OptimalLattice"]
+    m4["Depth"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Eigenvalues.OperatorRings](OperatorRings.lean) · [Eigenvalues.CommutingOperators](CommutingOperators.lean) · [Eigenvalues.MinimalPolynomialRoot](MinimalPolynomialRoot.lean) · [Eigenvalues.OptimalLattice](OptimalLattice.lean) · [ValuedFields.Depth](../../../SteinbergForms/AbsoluteConstants/ValuedFields/Depth.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 6 | [Eigenvalues/EigenvalueRanks](EigenvalueRanks.lean) → [Realisation/OperatorMatrixRank](../../../SteinbergRankThree/LineBundles/Isogeny/Realisation/OperatorMatrixRank.lean) |
 | Orbits | 2 | [Eigenvalues/Defs](Defs.lean) → [Galois/ExtensionOfValuations](../Orbits/Galois/ExtensionOfValuations.lean) |
 | TwoPrimes | 1 | [Eigenvalues/Galois](Galois.lean) → [TwoPrimes/Places](../TwoPrimes/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [ConjugateRestriction/Main](Main.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `σA_tm'`
 
-~~~lean
-theorem construct (h0 : Lemma1 p) (h1 : ExistsEmbeddingIdempotentPair p) (h2 : NPeriods p) (h3 : NDwork p) (h4 : NFrobBasis p)
-~~~
+In this directory, [ConjugateRestriction.FixedElements](FixedElements.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L77) at line 77
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem crys_res_conj {n : ℕ} {𝒦₁ 𝒦₂ : PField p} (hf : FiniteDimensional ℚ_[p] 𝒦₂) (hle : 𝒦₁ ≤ 𝒦₂)
-~~~
+- $( x : \mathsf{Fl} \thinspace p )$
+
+The conclusion is
+
+$$
+\sigma A \thinspace g \thinspace ( \mathsf{tm} \thinspace x ) = \mathsf{tm} \thinspace ( \sigma F \thinspace g \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σA_tm'
+    (g : Γ p)
+    (x : Fl p) :
+    σA g (tm x) = tm (σF g x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusDegreeKernel"]
+    m1["FixedElements"]
+    m2["TorsionFreeQuotient"]
+    m3["FrobeniusOccurrence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FontaineLaffailleRankTwo.FrobeniusDegreeKernel](../../../../Functoriality/SmallRank/PadicHodgeTheory/FontaineLaffailleRankTwo/FrobeniusDegreeKernel.lean) · [ConjugateRestriction.FixedElements](FixedElements.lean) · [TangentBound.TorsionFreeQuotient](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/TorsionFreeQuotient.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) · [ConjugateRestriction.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ConjugateRestriction/Main](Main.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

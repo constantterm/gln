@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/BaseCha
 
 [ParabolicCohomology/Main](Main.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `absDet_mul₄`
 
-~~~lean
-theorem cohN_holds : CohomologyStatementTotallyComplex := by
-~~~
+In this directory, [ParabolicCohomology.ArchimedeanCoordinates](ArchimedeanCoordinates.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicSubgroups.lean](ParabolicSubgroups.lean#L124) at line 124
+- $( g \thinspace h : \mathsf{GLa} \thinspace E \thinspace N )$
 
-~~~lean
-theorem S2 (l : ArtinGalois.RCt.WeightWithModels E (n + 1)) (r : ℝ) (hr : 0 < r) : ∏ i : AutomorphicRepresentationsGL.CP E, ((r ^ (n + 1)) ^ (-l.ex) *
-~~~
+The conclusion is
+
+$$
+\mathsf{abD} \thinspace ( g \cdot h ) = \mathsf{abD} \thinspace g \cdot \mathsf{abD} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absDet_mul₄
+    (g h : GLa E N) :
+    abD (g * h) = abD g * abD h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalCohomology"]
+    m1["ArchimedeanCoordinates"]
+    m2["CentralCharacters"]
+    m3["ParabolicSubgroups"]
+    m4["ScalarAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TotallyComplexFields.CuspidalCohomology](../../Statements/TotallyComplexFields/CuspidalCohomology.lean) · [ParabolicCohomology.ArchimedeanCoordinates](ArchimedeanCoordinates.lean) · [HarmonicForms.CentralCharacters](../../../../Reciprocity/RegularWeight/AutomorphicForms/HarmonicForms/CentralCharacters.lean) · [ParabolicCohomology.ParabolicSubgroups](ParabolicSubgroups.lean) · [Weights.ScalarAction](../Weights/ScalarAction.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ParabolicCohomology/Main](Main.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) |
 | HarmonicForms | 2 | [ParabolicCohomology/Main](Main.lean) → [HarmonicForms/AdjointHeckeScalars](../HarmonicForms/AdjointHeckeScalars.lean) |
 | SolubleLayers | 2 | [ParabolicCohomology/Main](Main.lean) → [ClozelRationality/Franke](../../../SolubleLayers/AutomorphicForms/ClozelRationality/Franke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

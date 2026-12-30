@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ConjugateConnect
 
 [Boxes/Main](Main.lean) → [GeometricSpaces/GFunctionSpaces](../GeometricSpaces/GFunctionSpaces.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `natDegree_part`
 
-~~~lean
-theorem exists_body (e : F →+* ℂ) {q : ℂ[X]} {α : ℂ} (h0 : q.eval 0 ≠ 0) (hα : q.eval α ≠ 0) {c : ℂ → ℂ → Matrix μ μ F}
-~~~
+In this directory, [Boxes.CauchyEstimates](CauchyEstimates.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Atlas.lean](Atlas.lean#L109) at line 109
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_order {η : ℝ} (hη : 0 < η) (D : ℕ) : ∃ δ > (0 : ℝ), ∀ᶠ N : ℕ in atTop, ∃ n ≤ N, δ * N ≤ n ∧ (D + 1) * n ≤ η * N := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{part} \thinspace f \thinspace a \thinspace n ) . \mathsf{natDegree} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_part
+    (n : ℕ) :
+    (part f a n).natDegree ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CauchyEstimates"]
+    m2["RungeApproximation"]
+    m3["HolomorphicRows"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConjugateConnections.Basic](../Basic.lean) · [Boxes.CauchyEstimates](CauchyEstimates.lean) · [Boxes.RungeApproximation](RungeApproximation.lean) · [Boxes.HolomorphicRows](HolomorphicRows.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GeometricSpaces | 1 | [Boxes/Main](Main.lean) → [GeometricSpaces/GFunctionSpaces](../GeometricSpaces/GFunctionSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

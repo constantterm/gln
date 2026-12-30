@@ -16,17 +16,44 @@ One exit from this directory is [Positivity](Positivity.lean), imported by [Prod
 
 [Numbers/Positivity](Positivity.lean) → [TestIdeals/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Positivity.lean](Positivity.lean#L23) at line 23
+## Statement of `number_empty`
 
-~~~lean
-theorem Grove.number_bare_pos (d : τ.HasDegree) {T₀ : Framing K} {I : Finset (Curve T₀.source.sites)} (h : Curve.Apart I) : 0 < (bare h).number f τ {∅} := by
-~~~
+In this directory, [Numbers.TestNumbers](TestNumbers.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [WideSheafNumbers.lean](WideSheafNumbers.lean#L45) at line 45
+The conclusion is
 
-~~~lean
-theorem number_mul (R₁ : Z₁.Row A₁) (R₂ : Z₂.Row A₂) (u : I₁ ⊕ I₂ ≃ I) (e : A₁ ⊕ A₂ ≃ A) (l : ∀ a, R.label (e a) = a.elim R₁.label R₂.label)
-~~~
+$$
+D . \mathsf{number} \thinspace f \thinspace \tau \thinspace \varnothing = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem number_empty :
+    D.number f τ ∅ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WideSheafNumbers"]
+    m1["TestNumbers"]
+    m2["TwistedModule"]
+    m3["Defs"]
+    m4["Positivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Numbers.WideSheafNumbers](WideSheafNumbers.lean) · [Numbers.TestNumbers](TestNumbers.lean) · [TestIdeals.TwistedModule](../TwistedModule.lean) · [Subspaces.Defs](../Subspaces/Defs.lean) · [Numbers.Positivity](Positivity.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Numbers/Positivity](Positivity.lean) → [TestIdeals/Main](../Main.lean) |
 | Picard | 1 | [Numbers/WideSheafNumbers](WideSheafNumbers.lean) → [Invariants/RankDifferences](../../../../Picard/WildClass/Trees/Invariants/RankDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

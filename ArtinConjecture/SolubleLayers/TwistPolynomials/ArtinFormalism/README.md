@@ -16,17 +16,47 @@ One exit from this directory is [ProductFormula](ProductFormula.lean), imported 
 
 [ArtinFormalism/ProductFormula](ProductFormula.lean) → [Slice/ArtinFormalism](../../LinearMethod/Slice/ArtinFormalism.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFormula.lean](ProductFormula.lean#L139) at line 139
+## Statement of `Artin.exists_cl`
 
-~~~lean
-theorem prod (h : C.Dual L L' η) (o : Over L L' w w' π) (hχ : C.IsChar L χ) (m : C.MovesOn L L' χ) (r : C.Reg L' χ)
-~~~
+In this directory, [ArtinFormalism.Arcs](Arcs.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivatives.lean](Derivatives.lean#L92) at line 92
+- $( x : \mathsf{Cl} \thinspace L . \mathsf{toSubgroup} \thinspace S )$
 
-~~~lean
-theorem hub {k z o} (ne : k ≠ z) (hz : Nat.card {l // π l = π z} = 1) (h0 : ∀ s ≠ o, d s (π z) = 0) (h1 : d o (π k) = 1)
-~~~
+The conclusion is
+
+$$
+\exists g \in L , \mathsf{cl} \thinspace L . \mathsf{toSubgroup} \thinspace S \thinspace g = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Artin.exists_cl
+    (x : Cl L.toSubgroup S) :
+    ∃ g ∈ L, cl L.toSubgroup S g = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualGroup"]
+    m1["Arcs"]
+    m2["Main"]
+    m3["Basic"]
+    m4["ProductFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArtinFormalism.DualGroup](DualGroup.lean) · [ArtinFormalism.Arcs](Arcs.lean) · [Kurihara.Main](../../SelmerGroups/Kurihara/Main.lean) · [Characters.Basic](../Characters/Basic.lean) · [ArtinFormalism.ProductFormula](ProductFormula.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 3 | [ArtinFormalism/ProductFormula](ProductFormula.lean) → [Slice/ArtinFormalism](../../LinearMethod/Slice/ArtinFormalism.lean) |
 | ArtinFormalism.lean | 2 | [ArtinFormalism/Derivatives](Derivatives.lean) → [TwistPolynomials/ArtinFormalism](../ArtinFormalism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

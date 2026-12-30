@@ -16,17 +16,48 @@ One exit from this directory is [ClassIsobaric](ClassIsobaric.lean), imported by
 
 [AlgebraAtPrime/ClassIsobaric](ClassIsobaric.lean) → [LocalAlgebra/Main](../../AllDegrees/BinaryForms/LocalAlgebra/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassIsobaric.lean](ClassIsobaric.lean#L124) at line 124
+## Statement of `swapped_ne_zero`
 
-~~~lean
-theorem classIsobaric : ClassIsobaric := by
-~~~
+In this directory, [AlgebraAtPrime.LevelZeroForms](LevelZeroForms.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorExpansion.lean](TaylorExpansion.lean#L10) at line 10
+- $\lbrace h : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace K \rbrace$
 
-~~~lean
-def levelWeight (p : ℕ) {ι : Type} (dep : ι → ℕ) : Var dep → ℕ := fun v => p ^ v.1.2
-~~~
+- $( \mathsf{h0} : h \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{swapped} \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swapped_ne_zero
+    {h : MvPolynomial (Fin 2) K}
+    (h0 : h ≠ 0) :
+    swapped h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HigherStagesStatement"]
+    m1["LevelZeroForms"]
+    m2["BinaryForms"]
+    m3["LevelZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraAtPrime.HigherStagesStatement](HigherStagesStatement.lean) · [AlgebraAtPrime.LevelZeroForms](LevelZeroForms.lean) · [DiagonalLocus.BinaryForms](../../../Foundations/WittJets/WittPolynomials/DiagonalLocus/BinaryForms.lean) · [LocalAlgebra.LevelZero](../../AllDegrees/BinaryForms/LocalAlgebra/LevelZero.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllDegrees | 15 | [AlgebraAtPrime/ClassIsobaric](ClassIsobaric.lean) → [LocalAlgebra/Main](../../AllDegrees/BinaryForms/LocalAlgebra/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

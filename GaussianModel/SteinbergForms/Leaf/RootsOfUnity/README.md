@@ -16,11 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [SteinbergForms
 
 [RootsOfUnity/Basic](Basic.lean) → [Leaf/RootsOfUnity](../RootsOfUnity.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L337) at line 337
+## Statement of `negPower_le_negPower`
 
-~~~lean
-theorem exists_apply_one {c : K} (h : ‖c - 1‖ < 1) : ∃ x : Roots K, x 1 = c := by
-~~~
+In this directory, [RootsOfUnity.Basic](Basic.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace u \thinspace v : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace u \le \mathsf{pw} \thinspace v \leftrightarrow v \le u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem negPower_le_negPower
+    {u v : ℝ} :
+    pw u ≤ pw v ↔ v ≤ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientFields"]
+    m1["Basic"]
+    m2["RootsOfUnity"]
+    m3["LogarithmExponential"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicHalfSpace.CoefficientFields](../../../SteinbergRankThree/PadicHalfSpace/CoefficientFields.lean) · [RootsOfUnity.Basic](Basic.lean) · [Leaf.RootsOfUnity](../RootsOfUnity.lean) · [Affinoid.LogarithmExponential](../Affinoid/LogarithmExponential.lean) · [Adic.Defs](../../../SteinbergRankThree/Adic/Defs.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootsOfUnity.lean | 1 | [RootsOfUnity/Basic](Basic.lean) → [Leaf/RootsOfUnity](../RootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

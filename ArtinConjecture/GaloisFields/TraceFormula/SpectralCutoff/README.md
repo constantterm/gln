@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SpectralCutoff/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `T_cases`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Fz.paleyWienerStatement_holds : ArtinGalois.AutomorphicHeckeAnalysis.Fz.PaleyWienerTowerBounds := by
-~~~
+In this directory, [SpectralCutoff.Mass](Mass.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cutoff.lean](Cutoff.lean#L41) at line 41
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem pCut_of (hB : QBad) (hM : QMean) (hC : QCont) (hF : QFin) : PCut := by
-~~~
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
+
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Tw} . T \thinspace e = 0 \lor 1 \le \mathsf{Tw} . T \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_cases
+    {k : Fld}
+    [NumberField k]
+    [IsCMField k]
+    (Tw : Tower2 k)
+    (e : ℕ) :
+    Tw.T e = 0 ∨ 1 ≤ Tw.T e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part07"]
+    m1["Mass"]
+    m2["Main"]
+    m3["Part09"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Parts.Part07](../../Parts/Part07.lean) · [SpectralCutoff.Mass](Mass.lean) · [CompactGroupPolynomials.Main](../../HarmonicAnalysis/CompactGroupPolynomials/Main.lean) · [Parts.Part09](../../Parts/Part09.lean) · [SpectralCutoff.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SpectralCutoff/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

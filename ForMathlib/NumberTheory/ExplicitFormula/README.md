@@ -16,11 +16,51 @@ One exit from this directory is [Growth](Growth.lean), imported by [Local/Parame
 
 [ExplicitFormula/Growth](Growth.lean) → [Parameters/CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Growth.lean](Growth.lean#L113) at line 113
+## Statement of `real_Gamma_le`
 
-~~~lean
-lemma hasDerivAt_Gammaℝ {z : ℂ} (hz : 0 < z.re) :
-~~~
+In this directory, [ExplicitFormula.Growth](Growth.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
+
+- $( \mathsf{hx} : 1 / 4 \le x )$
+
+- $( \mathsf{hy} : x + 2 \le y )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{Gamma} \thinspace x \le 4 \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( 4 \cdot y^{( 5 / 4 : \mathbb{R} )} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma real_Gamma_le
+    {x y : ℝ}
+    (hx : 1 / 4 ≤ x)
+    (hy : x + 2 ≤ y) :
+    Real.Gamma x ≤ 4 * Real.exp (4 * y ^ (5 / 4 : ℝ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Growth"]
+    m2["Mellin"]
+    m3["CompletionFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proof.Defs](Proof/Defs.lean) · [ExplicitFormula.Growth](Growth.lean) · [Quadratic.Mellin](../LargeSieve/Quadratic/Mellin.lean) · [Parameters.CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean)
 
 ## Subdirectories
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [ExplicitFormula/Growth](Growth.lean) → [Parameters/CompletionFactors](../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

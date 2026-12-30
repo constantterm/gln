@@ -16,17 +16,49 @@ One exit from this directory is [PointExtension](PointExtension.lean), imported 
 
 [Primes/PointExtension](PointExtension.lean) → [FixedLeg/ConstantOnOrbits](../../TwoLegs/FixedLeg/ConstantOnOrbits.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointExtension.lean](PointExtension.lean#L126) at line 126
+## Statement of `translate_apply`
 
-~~~lean
-theorem mem_periods_extend {u : Z} : u ∈ R.curve.periods (R.extend x) ↔ ∀ (ι : Type) [Finite ι] (X : L.Sub ι), N.field X → x (N.act u X) = x X := by
-~~~
+In this directory, [Primes.LargePrimes](LargePrimes.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargePrimes.lean](LargePrimes.lean#L115) at line 115
+- $( u )$
 
-~~~lean
-theorem likely_orbit (a : N.field X) (b : N.field Y) (pos : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\mathsf{translate} \thinspace x \thinspace u \thinspace X = x \thinspace ( N . \mathsf{act} \thinspace u \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_apply
+    (u) :
+    translate x u X = x (N.act u X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointExtension"]
+    m1["LargePrimes"]
+    m2["ClosedOrbits"]
+    m3["TwoReductions"]
+    m4["Main"]
+    m5["EulerArtinReciprocity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Primes.PointExtension](PointExtension.lean) · [Primes.LargePrimes](LargePrimes.lean) · [Primes.ClosedOrbits](ClosedOrbits.lean) · [Primes.TwoReductions](TwoReductions.lean) · [Primes.Main](Main.lean) · [DecompositionGroups.EulerArtinReciprocity](../../../SteinbergRankThree/Shimura/DecompositionGroups/EulerArtinReciprocity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 1 | [Primes/LargePrimes](LargePrimes.lean) → [DecompositionGroups/EulerArtinReciprocity](../../../SteinbergRankThree/Shimura/DecompositionGroups/EulerArtinReciprocity.lean) |
 | ValuationRanks | 1 | [Primes/LargePrimes](LargePrimes.lean) → [ValuationRanks/SoundPlaces](../ValuationRanks/SoundPlaces.lean) |
 | Varieties | 1 | [Primes/Main](Main.lean) → [IntegralPlaces/Main](../../../Varieties/Contraction/IntegralPlaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

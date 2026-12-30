@@ -16,17 +16,59 @@ One exit from this directory is [Algebraic](Algebraic.lean), imported by [Curves
 
 [ResidueTower/Algebraic](Algebraic.lean) → [CuspPlaces/PlaceComparison](../CuspPlaces/PlaceComparison.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebraic.lean](Algebraic.lean#L26) at line 26
+## Statement of `valuation_lt_one_iff_inv_notMem₅`
 
-~~~lean
-theorem residueClosure_isAlgebraic : ResidueClosureAlgebraic := by
-~~~
+In this directory, [ResidueTower.UnramifiedOutside](UnramifiedOutside.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def layerResidueField {k₁ L A : Type} [Field k₁] [Field L] [Algebra k₁ L] [Field A] [Algebra L A] {l n : ℕ}
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₅
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    {x : K}
+    (hx : x ≠ 0) :
+    A.valuation x < 1 ↔ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedPlaceStatements"]
+    m1["UnramifiedOutside"]
+    m2["Main"]
+    m3["LayerInertia"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ResidueTower.RamifiedPlaceStatements](RamifiedPlaceStatements.lean) · [ResidueTower.UnramifiedOutside](UnramifiedOutside.lean) · [UnramifiedExtensions.Main](../UnramifiedExtensions/Main.lean) · [ResidueUnramified.LayerInertia](../ResidueUnramified/LayerInertia.lean)
 
 ## Files here
 
@@ -68,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [ResidueTower/Algebraic](Algebraic.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | FundamentalGroups | 3 | [ResidueTower/CountTransportDefs](CountTransportDefs.lean) → [SpecializationMap/ResidueExtensionDefs](../../FundamentalGroups/SpecializationMap/ResidueExtensionDefs.lean) |
 | ResidueUnramified | 3 | [ResidueTower/Defs](Defs.lean) → [ResidueUnramified/FixedPlaceCount](../ResidueUnramified/FixedPlaceCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

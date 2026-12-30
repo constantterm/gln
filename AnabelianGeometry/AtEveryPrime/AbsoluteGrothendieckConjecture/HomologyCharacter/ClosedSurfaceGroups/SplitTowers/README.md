@@ -16,17 +16,49 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Cl
 
 [SplitTowers/Conjugation](Conjugation.lean) → [CompleteCurves/Injectivity](../CompleteCurves/Injectivity.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L989) at line 989
+## Statement of `exists_isOpen_mem_fixedField₂_atEveryPrime`
 
-~~~lean
-theorem closedSurfaceTowers_Conj_atEveryPrime : ConjugationStatementAtEveryPrime p := SplitTowerConjugation.conj_main_atEveryPrime (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturali…
-~~~
+In this directory, [SplitTowers.Points](Points.lean#L345) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding.lean](Embedding.lean#L97) at line 97
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem exists_embedding_algebraicClosure_galois_proj_atEveryPrime (hG : CrossedProductTowers.GaloisTheoryStatementAtEveryPrime p) (hE : T.E = ⊤) :
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isOpen_mem_fixedField₂_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.SplitTowers.Points"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.ClosedSurfaceGroups.SplitTowers.Points"]
+    m3["GaloisAction"]
+    m4["Embedding"]
+    m5["PlaceStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitTowers.Defs](Defs.lean) · [SplitTowers.Points](Points.lean) · [SplitTowers.Points](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/SplitTowers/Points.lean) · [SurfaceGroupTowers.GaloisAction](../../../CompleteCurvesLocal/SurfaceGroupTowers/GaloisAction.lean) · [SplitTowers.Embedding](Embedding.lean) · [SplitTowers.PlaceStabiliser](PlaceStabiliser.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelConverse | 1 | [SplitTowers/Defs](Defs.lean) → [AbelConverse/Statement](../AbelConverse/Statement.lean) |
 | Classes | 1 | [SplitTowers/GaloisAction](GaloisAction.lean) → [Classes/Defs](../Classes/Defs.lean) |
 | ConstantClasses | 1 | [SplitTowers/Defs](Defs.lean) → [ConstantClasses/PlanePair](../ConstantClasses/PlanePair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

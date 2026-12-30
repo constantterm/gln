@@ -16,17 +16,53 @@ One exit from this directory is [Adapted](Adapted.lean), imported by [AllFields/
 
 [Letters/Adapted](Adapted.lean) → [SphereSpectrum/Letters](../Letters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adapted.lean](Adapted.lean#L48) at line 48
+## Statement of `int_of`
 
-~~~lean
-theorem adapted {Pa : Patched E O} (K : Associated (Pa.katz S) (mapCoeff S.LevelClassGroup (padicIntHom p O) S.zeta)) {x : Pt O (S.Tor N) κ} {f}
-~~~
+In this directory, [Letters.LeadingCoefficient](LeadingCoefficient.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompatibleSections.lean](CompatibleSections.lean#L50) at line 50
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem exists_lifts {L : ℕ → Fld E} {S : (L 0).Lev} {ψ : (L 0).G → ℤ_[p]} {ψ' : ∀ k, (L k).G → ℤ_[p]} (h : ∀ k, IsLayer ψ k (ψ' k))
-~~~
+- $( \mathsf{hf} : S . \mathsf{IsFn} \thinspace f )$
+
+- $( g )$
+
+The conclusion is
+
+$$
+S . \mathsf{int} \thinspace ( \mathsf{of} \thinspace \kappa \thinspace ( S . \mathsf{toCl} \thinspace g ) ) \thinspace f = \mathsf{padicIntHom} \thinspace p \thinspace \kappa \thinspace ( f \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_of
+    {f}
+    (hf : S.IsFn f)
+    (g) :
+    S.int (of κ (S.toCl g)) f = padicIntHom p κ (f g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InitialPointLemmas"]
+    m1["LeadingCoefficient"]
+    m2["Congruence"]
+    m3["ZetaChangeOfLevel"]
+    m4["Adapted"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.InitialPointLemmas](../../Monodromy/InitialPointLemmas.lean) · [Letters.LeadingCoefficient](LeadingCoefficient.lean) · [Main.Congruence](../../BaseChange/Main/Congruence.lean) · [Towers.ZetaChangeOfLevel](../../BaseChange/Towers/ZetaChangeOfLevel.lean) · [Letters.Adapted](Adapted.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Letters.lean | 2 | [Letters/Adapted](Adapted.lean) → [SphereSpectrum/Letters](../Letters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

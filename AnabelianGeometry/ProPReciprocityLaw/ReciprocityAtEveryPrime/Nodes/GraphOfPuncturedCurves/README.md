@@ -16,17 +16,50 @@ One exit from this directory is [PuncturedCurveOfUniversalCover](PuncturedCurveO
 
 [GraphOfPuncturedCurves/PuncturedCurveOfUniversalCover](PuncturedCurveOfUniversalCover.lean) → [Nodes/LocalLawWithNode](../LocalLawWithNode.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PuncturedCurveOfUniversalCover.lean](PuncturedCurveOfUniversalCover.lean#L141) at line 141
+## Statement of `coe_comapEquiv`
 
-~~~lean
-theorem exists_puncturedCurve_of_isCover (p : ℕ) [Fact p.Prime] : CoversAreCurves p := by
-~~~
+In this directory, [GraphOfPuncturedCurves.MarkedGraphOfGroupsComparison](MarkedGraphOfGroupsComparison.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedGraphOfGroupsComparison.lean](MarkedGraphOfGroupsComparison.lean#L50) at line 50
+- $( D : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem isPGroup_quotient_of_subgroup (D : Subgroup P) (N : OpenNormalSubgroup D) : IsPGroup p (D ⧸ N.toSubgroup) := by
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+( \mathsf{comapEquiv} \thinspace \varphi \thinspace D \thinspace x : F ) = \varphi \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_comapEquiv
+    (D : Subgroup F)
+    (x) :
+    (comapEquiv φ D x : F) = φ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PuncturedCurves<br/>AndGraphsOfGroups"]
+    m1["MarkedGraphOf<br/>GroupsComparison"]
+    m2["PadicPowers"]
+    m3["LocalLawHypotheses"]
+    m4["GraphOfPuncturedCurves"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nodes.PuncturedCurvesAndGraphsOfGroups](../PuncturedCurvesAndGraphsOfGroups.lean) · [GraphOfPuncturedCurves.MarkedGraphOfGroupsComparison](MarkedGraphOfGroupsComparison.lean) · [NodalCurves.PadicPowers](../../../../AbsoluteGrothendieckConjecture/NodalCurves/PadicPowers.lean) · [GraphOfPuncturedCurves.LocalLawHypotheses](LocalLawHypotheses.lean) · [Nodes.GraphOfPuncturedCurves](../GraphOfPuncturedCurves.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GraphOfPuncturedCurves.lean | 4 | [GraphOfPuncturedCurves/CurvesAtVertices](CurvesAtVertices.lean) → [Nodes/GraphOfPuncturedCurves](../GraphOfPuncturedCurves.lean) |
 | LocalLawWithNode.lean | 1 | [GraphOfPuncturedCurves/PuncturedCurveOfUniversalCover](PuncturedCurveOfUniversalCover.lean) → [Nodes/LocalLawWithNode](../LocalLawWithNode.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

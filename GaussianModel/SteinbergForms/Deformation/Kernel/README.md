@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [Kernel/Main](Main.lean) → [Model/GenericLimit](../../Model/GenericLimit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `mem_box`
 
-~~~lean
-theorem tendsto_typical {I : Type} {𝒰 : Ultrafilter I} {X : Variety K 𝔾 Lam.Point} {t : I → Width} {S : Variety (FieldUltrapower 𝒰 K) 𝔾 (I → Lam.Point)}
-~~~
+In this directory, [Kernel.BoxJetAxioms](BoxJetAxioms.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypicalPoints.lean](TypicalPoints.lean#L58) at line 58
+- $\lbrace d \rbrace$
 
-~~~lean
-theorem typical_box (L : Label K Hs₂ Γ LeafGroup) (hz : z ∈ region Hs₂ 0) : ∃ V ∈ 𝓝 (1 : Gd), ∀ O ⊆ V, IsOpen O → O.Nonempty → ∀ {I : Type} (𝒰 : Ultrafilter I)
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{staircaseJets} \thinspace m \thinspace \lbrace T \rbrace \thinspace i \leftrightarrow \forall j , \mathsf{orders} \thinspace d \thinspace j \lt \mathsf{expo} \thinspace ( T \thinspace j ) \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_box
+    {d} :
+    d ∈ staircaseJets m {T} i ↔ ∀ j, orders d j < expo (T j) i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HasseJets"]
+    m1["BoxJetAxioms"]
+    m2["VertexRestriction"]
+    m3["KernelColengthCost"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Kernel.HasseJets](HasseJets.lean) · [Kernel.BoxJetAxioms](BoxJetAxioms.lean) · [Chow.VertexRestriction](../Chow/VertexRestriction.lean) · [Kernel.KernelColengthCost](KernelColengthCost.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 1 | [Kernel/Main](Main.lean) → [Model/GenericLimit](../../Model/GenericLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

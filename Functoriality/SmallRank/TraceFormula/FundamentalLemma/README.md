@@ -16,17 +16,47 @@ One exit from this directory is [HermitianSpaces](HermitianSpaces.lean), importe
 
 [FundamentalLemma/HermitianSpaces](HermitianSpaces.lean) → [UnitaryGroups/GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianSpaces.lean](HermitianSpaces.lean#L1720) at line 1720
+## Statement of `mem_unitPreimageIdeal`
 
-~~~lean
-theorem unitOrbitalIntegralBasics_holds : UnitOrbitalIntegralBasics := fl0
-~~~
+In this directory, [FundamentalLemma.StableLatticesIdeals](StableLatticesIdeals.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( s : E )$
 
-~~~lean
-structure IsUnramifiedQuadratic₂ (q : ℕ) (ϖ : K) : Prop where
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{aI} \thinspace \Phi \thinspace u \leftrightarrow \exists t , \Phi \thinspace s = u \cdot \Phi \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unitPreimageIdeal
+    (s : E) :
+    s ∈ aI Φ u ↔ ∃ t, Φ s = u * Φ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetRallis<br/>LatticeIdentity"]
+    m1["StableLatticesIdeals"]
+    m2["Statements"]
+    m3["HermitianSpaces"]
+    m4["WeightedCorrespondence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalLemma.JacquetRallisLatticeIdentity](JacquetRallisLatticeIdentity.lean) · [FundamentalLemma.StableLatticesIdeals](StableLatticesIdeals.lean) · [Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [FundamentalLemma.HermitianSpaces](HermitianSpaces.lean) · [FundamentalLemma.WeightedCorrespondence](WeightedCorrespondence.lean)
 
 ## Files here
 
@@ -83,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [FundamentalLemma/HermitianSpaces](HermitianSpaces.lean) → [UnitaryGroups/GaloisRepresentations](../../Assembly/UnitaryGroups/GaloisRepresentations.lean) |
 | OrbitalIntegrals | 1 | [FundamentalLemma/Statement](Statement.lean) → [OrbitalIntegrals/Herbrand](../OrbitalIntegrals/Herbrand.lean) |
 | ParabolicDescent | 1 | [FundamentalLemma/Statement](Statement.lean) → [ParabolicDescent/Resultant](../ParabolicDescent/Resultant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

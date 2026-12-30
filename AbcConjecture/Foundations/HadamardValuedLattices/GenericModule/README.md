@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Hada
 
 [GenericModule/Main](Main.lean) → [HadamardValuedLattices/SylvesterRank](../SylvesterRank.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `mem_tag`
 
-~~~lean
-theorem TopRank.exists_len : ∃ (M : FiniteLengthSystem.{0} R) (U : T → M.Sub Unit), Monotone U ∧ U ⊤ = ⊤ ∧
-~~~
+In this directory, [GenericModule.Main](Main.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankNullity.lean](RankNullity.lean#L78) at line 78
+- $\lbrace t : T \rbrace$
 
-~~~lean
-theorem isPreLen : IsPreLen M fun A B => ENNReal.ofReal (l A - l (A ⊓ B)) where
-~~~
+- $\lbrace x : \mathsf{Unit} \to \mathsf{Gen} \thinspace R \thinspace T \rbrace$
+
+Here $\mathbf{N1}$ denotes `taggedSubmodule`.
+
+The conclusion is
+
+$$
+x \in ( \mathsf{tag} \thinspace R \thinspace t ) . 1 \leftrightarrow x \thinspace ( ) \in \mathbf{N1} \thinspace R \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tag
+    {t : T}
+    {x : Unit → Gen R T} :
+    x ∈ (tag R t).1 ↔ x () ∈ taggedSubmodule R t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PresentedSubmodules"]
+    m1["Main"]
+    m2["RankInequality"]
+    m3["RankNullity"]
+    m4["SylvesterRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericModule.PresentedSubmodules](PresentedSubmodules.lean) · [GenericModule.Main](Main.lean) · [GenericModule.RankInequality](RankInequality.lean) · [GenericModule.RankNullity](RankNullity.lean) · [HadamardValuedLattices.SylvesterRank](../SylvesterRank.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SylvesterRank.lean | 1 | [GenericModule/Main](Main.lean) → [HadamardValuedLattices/SylvesterRank](../SylvesterRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

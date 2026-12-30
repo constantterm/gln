@@ -16,11 +16,49 @@ One exit from this directory is [NewtonMethod](NewtonMethod.lean), imported by [
 
 [Obstructions/NewtonMethod](NewtonMethod.lean) → [Selmer/TamePoitouTateDuality](../../Statements/Selmer/TamePoitouTateDuality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NewtonMethod.lean](NewtonMethod.lean#L36) at line 36
+## Statement of `mf_map_mul`
 
-~~~lean
-structure FrobeniusTameData (ι : Type) where
-~~~
+In a related module on the import path, [JetDeformations.DeformationCocycle](../../GaloisRepresentations/JetDeformations/DeformationCocycle.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( X \thinspace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{DualNumber} \thinspace R ) )$
+
+The conclusion is
+
+$$
+\mathsf{mf} \thinspace ( X \cdot Y ) = \mathsf{mf} \thinspace X \cdot \mathsf{mf} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mf_map_mul
+    (X Y : Matrix (Fin n) (Fin n) (DualNumber R)) :
+    mf (X * Y) = mf X * mf Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonMethod"]
+    m1["DeformationCocycle"]
+    m2["TwistedGroupLifts"]
+    m3["TamePoitouTateDuality"]
+    m4["Stabiliser"]
+    m5["NewtonPolygonLifts"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Obstructions.NewtonMethod](NewtonMethod.lean) · [JetDeformations.DeformationCocycle](../../GaloisRepresentations/JetDeformations/DeformationCocycle.lean) · [GaloisDeformations.TwistedGroupLifts](../../Statements/GaloisDeformations/TwistedGroupLifts.lean) · [Selmer.TamePoitouTateDuality](../../Statements/Selmer/TamePoitouTateDuality.lean) · [LevelCocycles.Stabiliser](../LevelCocycles/Stabiliser.lean) · [GaloisDeformations.NewtonPolygonLifts](../../Statements/GaloisDeformations/NewtonPolygonLifts.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [Obstructions/NewtonMethod](NewtonMethod.lean) → [Selmer/TamePoitouTateDuality](../../Statements/Selmer/TamePoitouTateDuality.lean) |
 | GaloisRepresentations | 1 | [Obstructions/NewtonMethod](NewtonMethod.lean) → [JetDeformations/DeformationCocycle](../../GaloisRepresentations/JetDeformations/DeformationCocycle.lean) |
 | LevelCocycles | 1 | [Obstructions/NewtonMethod](NewtonMethod.lean) → [LevelCocycles/Stabiliser](../LevelCocycles/Stabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

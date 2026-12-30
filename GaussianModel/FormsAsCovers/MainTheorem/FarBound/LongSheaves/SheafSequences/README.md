@@ -16,17 +16,55 @@ One exit from this directory is [StripBound](StripBound.lean), imported by [Main
 
 [SheafSequences/StripBound](StripBound.lean) → [MainTheorem/TorsionBound](../../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [StripBound.lean](StripBound.lean#L176) at line 176
+## Statement of `exists_rat_small`
 
-~~~lean
-theorem strips : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasStrips w := (ready G).mono fun C h _ =>
-~~~
+In this directory, [SheafSequences.StripReduction](StripReduction.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StripReduction.lean](StripReduction.lean#L104) at line 104
+- $( c : \mathbb{R} )$
 
-~~~lean
-theorem ExistsSmallCornerTests.hasStrips [Nonempty ι] [f.IsPerfect] (lows : ExistsSmallCornerTests turn w f) (sound : IsSound w) (middle : IsMiddle w (Short.middle f)) (inscribes : X.NearlyContainsPolyt…
-~~~
+- $\lbrace a : \mathbb{R} \rbrace$
+
+- $( \mathsf{pos} : 0 \lt a )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , ( 0 : \mathbb{R} ) \lt q \land c \cdot q \lt a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rat_small
+    (c : ℝ)
+    {a : ℝ}
+    (pos : 0 < a) :
+    ∃ q : ℚ, (0 : ℝ) < q ∧ c * q < a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultipleCovers"]
+    m1["StripReduction"]
+    m2["PolarisationChoice"]
+    m3["BoundReduction"]
+    m4["AdmissiblePolarisations"]
+    m5["Annihilators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheafSequences.MultipleCovers](MultipleCovers.lean) · [SheafSequences.StripReduction](StripReduction.lean) · [SheafSequences.PolarisationChoice](PolarisationChoice.lean) · [LongSheaves.BoundReduction](../BoundReduction.lean) · [SheafSequences.AdmissiblePolarisations](AdmissiblePolarisations.lean) · [SheafSequences.Annihilators](Annihilators.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CornerBounds | 1 | [SheafSequences/SecondAveraging](SecondAveraging.lean) → [CornerBounds/TwoSidedCornerBound](../CornerBounds/TwoSidedCornerBound.lean) |
 | MainTheorem | 1 | [SheafSequences/StripBound](StripBound.lean) → [MainTheorem/TorsionBound](../../../MainTheorem/TorsionBound.lean) |
 | MonomialFiltrations | 1 | [SheafSequences/KernelAdmissibility](KernelAdmissibility.lean) → [MonomialFiltrations/TorusHypotheses](../MonomialFiltrations/TorusHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

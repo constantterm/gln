@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ModPIsomorphism/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `tilt_eq_zero_or_eq_zero_of_mul_eq_zero₂`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.annulusQuotModPIsoCircleAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.AnnulusQuotModPIsoCircleAllPrimes := by
-~~~
+In this directory, [ModPIsomorphism.UniformizerRatio](UniformizerRatio.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFree.lean](TorsionFree.lean#L45) at line 45
+- $\lbrace x \thinspace y : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem main : ArtinGalois.AinfAnnulus.AnnulusQuotModPIsoCircle p := by
-~~~
+- $( h : x \cdot y = 0 )$
+
+The conclusion is
+
+$$
+x = 0 \lor y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt_eq_zero_or_eq_zero_of_mul_eq_zero₂
+    {x y : Fl p}
+    (h : x * y = 0) :
+    x = 0 ∨ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AinfCompleteness"]
+    m1["UniformizerRatio"]
+    m2["Defs"]
+    m3["CoefficientMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean) · [ModPIsomorphism.UniformizerRatio](UniformizerRatio.lean) · [FrobeniusAnnulus.Defs](../FrobeniusAnnulus/Defs.lean) · [ModPIsomorphism.CoefficientMap](CoefficientMap.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AcrisMap | 1 | [ModPIsomorphism/TorsionFree](TorsionFree.lean) → [AcrisMap/TorsionFreeQuotient](../AcrisMap/TorsionFreeQuotient.lean) |
 | Algebra | 1 | [ModPIsomorphism/TorsionFree](TorsionFree.lean) → [AdicCompletion/CoefficientRing](../../Algebra/AdicCompletion/CoefficientRing.lean) |
 | SolubleLayers | 1 | [ModPIsomorphism/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

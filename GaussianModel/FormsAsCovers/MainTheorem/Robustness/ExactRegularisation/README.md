@@ -16,17 +16,47 @@ One exit from this directory is [ProductInHeart](ProductInHeart.lean), imported 
 
 [ExactRegularisation/ProductInHeart](ProductInHeart.lean) → [Labels/CellTests](../../PiecesTheorem/StrongRank/Labels/CellTests.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductInHeart.lean](ProductInHeart.lean#L73) at line 73
+## Statement of `mem_mix`
 
-~~~lean
-theorem exists_core (r : ℕ) [NeZero r] : ∃ (p : Plan) (C : ℝ) (z : Fin (r + 1) → ℂ),
-~~~
+In this directory, [ExactRegularisation.CornerRelations](CornerRelations.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostIsomorphisms.lean](AlmostIsomorphisms.lean#L122) at line 122
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem mapDefect_matrix_le {m n} {x : Fin n → Fin m → ∀ i, U i →ₗ[Λ] V i} {c} (h : ∀ j k, mapsToDefect G (x j k) A S ≤ c) :
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{mix} \thinspace E \thinspace X \leftrightarrow \forall j , E \thinspace j \thinspace j \thinspace v \in X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mix
+    {v} :
+    v ∈ mix E X ↔ ∀ j, E j j v ∈ X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostIsomorphisms"]
+    m1["CornerRelations"]
+    m2["CyclicShifts"]
+    m3["Defs"]
+    m4["ComparableProducts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactRegularisation.AlmostIsomorphisms](AlmostIsomorphisms.lean) · [ExactRegularisation.CornerRelations](CornerRelations.lean) · [ExactRegularisation.CyclicShifts](CyclicShifts.lean) · [Covers.Defs](../Covers/Defs.lean) · [ExactRegularisation.ComparableProducts](ComparableProducts.lean)
 
 ## Files here
 
@@ -97,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ExactRegularisation/FixedMatrices](FixedMatrices.lean) → [TotalSpace/ExactSections](../Assembly/TotalSpace/ExactSections.lean) |
 | FarBound | 2 | [ExactRegularisation/ProductInHeart](ProductInHeart.lean) → [Thickening/HilbertPolynomialTwists](../../FarBound/Local/Subquotient/Thickening/HilbertPolynomialTwists.lean) |
 | PiecesTheorem | 2 | [ExactRegularisation/ProductInHeart](ProductInHeart.lean) → [Labels/CellTests](../../PiecesTheorem/StrongRank/Labels/CellTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

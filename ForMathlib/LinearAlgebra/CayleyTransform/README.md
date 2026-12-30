@@ -16,11 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [WeylIntegration/
 
 [CayleyTransform/Defs](Defs.lean) → [Proof/Defs](../../Analysis/WeylIntegration/Proof/Defs.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `ofMat_toMat`
 
-~~~lean
-noncomputable def cayley (Y : Matrix m m R) : Matrix m m R := (1 + Y) * (1 - Y)⁻¹
-~~~
+In a related module on the import path, [Proof.Defs](../../Analysis/WeylIntegration/Proof/Defs.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{Coords} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{ofMat} \thinspace ( \mathsf{toMat} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofMat_toMat
+    (x : Coords n) :
+    ofMat (toMat x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CayleyTransform.Defs"]
+    m1["Proof.Defs"]
+    m2["WeylIntegration.Defs"]
+    m3["Coords"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CayleyTransform.Defs](Defs.lean) · [Proof.Defs](../../Analysis/WeylIntegration/Proof/Defs.lean) · [WeylIntegration.Defs](../../Analysis/WeylIntegration/Defs.lean) · [WeylIntegration.Coords](../../Analysis/WeylIntegration/Coords.lean)
 
 ## Files here
 
@@ -37,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analysis | 1 | [CayleyTransform/Defs](Defs.lean) → [Proof/Defs](../../Analysis/WeylIntegration/Proof/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

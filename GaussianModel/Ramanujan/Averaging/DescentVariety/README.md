@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Averaging/Generi
 
 [DescentVariety/Defs](Defs.lean) → [GenericFibre/Defs](../GenericFibre/Defs.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L88) at line 88
+## Statement of `top_notMem`
 
-~~~lean
-theorem δ_deg (g : P.G) : R.δ G ((R.toBase n).deg g) = g := (R.δ_mk G (R.π.deg g) 0).trans (by simp [R.retract_deg])
-~~~
+In this directory, [DescentVariety.GraphEquations](GraphEquations.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFlatCover.lean](FiniteFlatCover.lean#L153) at line 153
+- $( z : T )$
 
-~~~lean
-theorem nonempty_roots [P.Projective] [Infinite k] : Nonempty (Roots B) :=
-~~~
+The conclusion is
+
+$$
+\exists j , ( G . \mathsf{top} \thinspace z \thinspace j ) . \mathsf{val} \notin z . 1 . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_notMem
+    (z : T) :
+    ∃ j, (G.top z j).val ∉ z.1.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GraphEquations"]
+    m2["LocalUnits"]
+    m3["IntegralVarieties"]
+    m4["Basic"]
+    m5["CoordinateGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DescentVariety.Defs](Defs.lean) · [DescentVariety.GraphEquations](GraphEquations.lean) · [DescentVariety.LocalUnits](LocalUnits.lean) · [Dimension.IntegralVarieties](../../Variety/Dimension/IntegralVarieties.lean) · [DescentVariety.Basic](Basic.lean) · [Poles.CoordinateGraph](../Poles/CoordinateGraph.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 2 | [DescentVariety/Defs](Defs.lean) → [Lifting/GenericFibre](../../Lifting/GenericFibre.lean) |
 | Poles | 2 | [DescentVariety/Periodicity](Periodicity.lean) → [Poles/FramedModules](../Poles/FramedModules.lean) |
 | Corner | 1 | [DescentVariety/Cohomology](Cohomology.lean) → [Corner/ThetaRestriction](../Corner/ThetaRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

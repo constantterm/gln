@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [GluingTwoPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `fin_min`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.CongruenceSubgroupWeakApproximation → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → ConverseTheoremPreli…
-~~~
+In this directory, [GluingTwoPlaces.Translation](Translation.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation.lean](Translation.lean#L113) at line 113
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem transl [IsTotallyReal k] {S : Finset (Pl k)} {u u' : Pl k} {sh : G k (m + 1) → ℂ}
-~~~
+- $( s : \mathsf{Finset} \thinspace \alpha )$
+
+- $( f : \alpha \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall y \in s , 0 \lt f \thinspace y )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall y \in s , \varepsilon \le f \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_min
+    {α : Type}
+    (s : Finset α)
+    (f : α → ℝ)
+    (hf : ∀ y ∈ s, 0 < f y) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ y ∈ s, ε ≤ f y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Summability"]
+    m1["Translation"]
+    m2["Smoothing"]
+    m3["IwasawaEntryBound"]
+    m4["DeepCongruence"]
+    m5["TwistedSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GluingTwoPlaces.Summability](Summability.lean) · [GluingTwoPlaces.Translation](Translation.lean) · [ForcedZeros.Smoothing](../../ForcedZeros/Smoothing.lean) · [LaurentExpansion.IwasawaEntryBound](../../GammaMultiplicativity/LaurentExpansion/IwasawaEntryBound.lean) · [GluingTwoPlaces.DeepCongruence](DeepCongruence.lean) · [Summability.TwistedSeries](../Summability/TwistedSeries.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cutoff | 1 | [GluingTwoPlaces/Translation](Translation.lean) → [Cutoff/LevelOfSum](../Cutoff/LevelOfSum.lean) |
 | EveryPlace | 1 | [GluingTwoPlaces/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 1 | [GluingTwoPlaces/Translation](Translation.lean) → [FunctionalEquationLevel/DeeperModuli](../../FunctionalEquationLevel/DeeperModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

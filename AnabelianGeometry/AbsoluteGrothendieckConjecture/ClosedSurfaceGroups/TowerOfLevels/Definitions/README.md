@@ -16,17 +16,46 @@ One exit from this directory is [Notation](Notation.lean), imported by [TowerOfL
 
 [Definitions/Notation](Notation.lean) → [Definitions/Notation](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TowerStatements.lean](TowerStatements.lean#L14) at line 14
+## Statement of `family_V_add_le`
 
-~~~lean
-structure In : Prop where
-~~~
+In a related module on the import path, [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaussPointStatements.lean](GaussPointStatements.lean#L69) at line 69
+The conclusion is
 
-~~~lean
-structure InC : Prop where
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem family_V_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.TowerOfLevels.Definitions.Notation"]
+    m1["CongruentCosets"]
+    m2["BranchPointExistence"]
+    m3["ClosedGroupPair"]
+    m4["GaussPointStatements"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.TowerOfLevels.Definitions.Notation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Definitions.Notation](Notation.lean) · [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean) · [TowerBranchPoint.BranchPointExistence](../../../TowerBranchPoint/BranchPointExistence.lean) · [ClosedSurfaceGroups.ClosedGroupPair](../../ClosedGroupPair.lean) · [Definitions.GaussPointStatements](GaussPointStatements.lean) · [Definitions.Notation](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelConverse | 14 | [Definitions/Notation](Notation.lean) → [AbelConverse/LevelData](../AbelConverse/LevelData.lean) |
 | Towers | 14 | [Definitions/Notation](Notation.lean) → [Towers/ClassFromTower](../Towers/ClassFromTower.lean) |
 | Stabilisers | 10 | [Definitions/Notation](Notation.lean) → [Stabilisers/ProcyclicStabiliser](../Stabilisers/ProcyclicStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

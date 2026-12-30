@@ -16,17 +16,55 @@ One exit from this directory is [EmbeddingLaws](EmbeddingLaws.lean), imported by
 
 [KummerTheory/EmbeddingLaws](EmbeddingLaws.lean) → [UnitRootCharacters/NonOrdinaryPoint](../UnitRootCharacters/NonOrdinaryPoint.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingLaws.lean](EmbeddingLaws.lean#L12) at line 12
+## Statement of `fix_closure`
 
-~~~lean
-def EmL : Prop := ForallTeichmullerPlaceData fun p l _ _ K _ _ 𝒪 r₀ θ => ∀ E a Fd em, Eis p E → IsEmbeddingOverResidueMap p l E a 𝒪 r₀ Fd em → (∃ h : (𝒪.toSubring ⊓ Fd.toSubring : Subring (EllAdicAlgClo…
-~~~
+In a related module on the import path, [FrobeniusElements.LeastDegree](../../Valuations/FrobeniusElements/LeastDegree.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonFrobenius.lean](CommonFrobenius.lean#L15) at line 15
+- $\lbrace g : \mathsf{HE} . \mathsf{GK} \thinspace K \rbrace$
 
-~~~lean
-abbrev GeometricGaloisSubgroup₃ (X : Cv K) : Subgroup (HE.GK K) := X.G ⊓ fixingSubgroup (HE.GK K) (HE.kSet (K := K) p)
-~~~
+- $\lbrace T : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $( \mathsf{hT} : \forall x \in T , g \thinspace x = x )$
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{Subfield} . \mathsf{closure} \thinspace T , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_closure
+    {g : HE.GK K}
+    {T : Set (HE.Cl K)}
+    (hT : ∀ x ∈ T, g x = x) :
+    ∀ x ∈ Subfield.closure T, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingLaws"]
+    m1["LeastDegree"]
+    m2["DivisorExponents"]
+    m3["Determinant"]
+    m4["NonOrdinaryPoint"]
+    m5["EmbeddingRing"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[KummerTheory.EmbeddingLaws](EmbeddingLaws.lean) · [FrobeniusElements.LeastDegree](../../Valuations/FrobeniusElements/LeastDegree.lean) · [KummerTheory.DivisorExponents](DivisorExponents.lean) · [Tripod.Determinant](../Tripod/Determinant.lean) · [UnitRootCharacters.NonOrdinaryPoint](../UnitRootCharacters/NonOrdinaryPoint.lean) · [FermatCovers.EmbeddingRing](../FermatCovers/EmbeddingRing.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FermatCovers | 3 | [KummerTheory/CommonFrobenius](CommonFrobenius.lean) → [FermatCovers/EmbeddingRing](../FermatCovers/EmbeddingRing.lean) |
 | FieldTheory | 3 | [KummerTheory/EmbeddingLaws](EmbeddingLaws.lean) → [KummerElements/TorsionFree](../../FieldTheory/KummerElements/TorsionFree.lean) |
 | ProLTower | 3 | [KummerTheory/DegreeZeroDivisors](DegreeZeroDivisors.lean) → [ProLTower/TowerLevel](../ProLTower/TowerLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

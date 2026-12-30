@@ -16,17 +16,52 @@ One exit from this directory is [FrobeniusSubrings](FrobeniusSubrings.lean), imp
 
 [Elimination/FrobeniusSubrings](FrobeniusSubrings.lean) → [WittPolynomials/Elimination](../Elimination.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusSubrings.lean](FrobeniusSubrings.lean#L120) at line 120
+## Statement of `deg_liftExponent`
 
-~~~lean
-theorem exists_map_eq [Finite ι] (hφ : ∀ v, φ (X v) = X (incl h v) ^ p ^ (dep v.1.1 - dep' v.1.1))
-~~~
+In this directory, [Elimination.FrobeniusSubrings](FrobeniusSubrings.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LastNonzeroPower.lean](LastNonzeroPower.lean#L90) at line 90
+- $( h : \forall l , \mathsf{dep}^{\prime} \thinspace l \le \mathsf{dep} \thinspace l )$
 
-~~~lean
-theorem exists_last_pow [CharP K p] [Infinite K] (hy : y.1.2 + 1 = dep y.1.1) {γ : ℝ} (hQ : Q ≠ 0)
-~~~
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep}^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace p \thinspace 1 \thinspace ( \mathsf{upE} \thinspace p \thinspace h \thinspace a ) = \mathsf{deg} \thinspace p \thinspace 1 \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_liftExponent
+    (h : ∀ l, dep' l ≤ dep l)
+    (a : Mon dep') :
+    deg p 1 (upE p h a) = deg p 1 a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedIdeal"]
+    m1["FrobeniusSubrings"]
+    m2["PowerSubstitution"]
+    m3["Elimination"]
+    m4["LowestForm"]
+    m5["EliminationWeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Elimination.GradedIdeal](GradedIdeal.lean) · [Elimination.FrobeniusSubrings](FrobeniusSubrings.lean) · [Elimination.PowerSubstitution](PowerSubstitution.lean) · [WittPolynomials.Elimination](../Elimination.lean) · [Elimination.LowestForm](../../../../NumberFields/Elimination/LowestForm.lean) · [Taylor.EliminationWeights](../../../../NumberFields/Vojta/Taylor/EliminationWeights.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 7 | [Elimination/FrobeniusSubrings](FrobeniusSubrings.lean) → [Elimination/LowestForm](../../../../NumberFields/Elimination/LowestForm.lean) |
 | Elimination.lean | 2 | [Elimination/FrobeniusSubrings](FrobeniusSubrings.lean) → [WittPolynomials/Elimination](../Elimination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

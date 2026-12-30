@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Pu
 
 [EndLemmas/Main](Main.lean) → [Purity/Ends](../Ends.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L166) at line 166
+## Statement of `root`
 
-~~~lean
-theorem onto {𝔰 : Ideal (𝒰 O D.K n)} (q : 𝔰.IsPrime) {𝔠 : Cond D.K} (l : 𝔠.all O n S ≤ 𝔰) (t : ∀ j : Fin n, j.1 ∈ 𝔠.zero)
-~~~
+In this directory, [EndLemmas.Numberings](Numberings.lean#L209) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Numberings.lean](Numberings.lean#L214) at line 214
+- $( v )$
 
-~~~lean
-theorem contributes [IsCNL B] (dp : S.IsDeep) (hp : (p : B) ∈ maximalIdeal B) {δ χ} (nb : Numbers S P δ) (o : IsOne S P₂ χ) (i : TamePrimeOfLevel S → Fin (n + 1))
-~~~
+The conclusion is
+
+$$
+( P . Q \thinspace v ) . \mathsf{eval} \thinspace ( - P_{2} . a \thinspace v \thinspace 0 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root
+    (v) :
+    (P.Q v).eval (-P₂.a v 0) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SummandsAndTwists"]
+    m1["Numberings"]
+    m2["LargeLevels"]
+    m3["GeometryDefs"]
+    m4["Main"]
+    m5["Truncation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankInduction.SummandsAndTwists](../../SummandsAndTwists.lean) · [EndLemmas.Numberings](Numberings.lean) · [GaloisPoints.LargeLevels](../../../../GaloisPoints/LargeLevels.lean) · [Purity.GeometryDefs](../GeometryDefs.lean) · [EndLemmas.Main](Main.lean) · [RigidFaces.Truncation](../../../Compressions/LinkedModules/RigidFaces/Truncation.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 1 | [EndLemmas/Numberings](Numberings.lean) → [RigidFaces/Truncation](../../../Compressions/LinkedModules/RigidFaces/Truncation.lean) |
 | Ends.lean | 1 | [EndLemmas/Main](Main.lean) → [Purity/Ends](../Ends.lean) |
 | KatzMeasure | 1 | [EndLemmas/Main](Main.lean) → [KatzMeasure/RankOneRing](../KatzMeasure/RankOneRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

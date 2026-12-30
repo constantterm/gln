@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [GluedLifts/Main](Main.lean) → [CurveModels/Part23](../../Assembly/CurveModels/Part23.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L146) at line 146
+## Statement of `mem_B_iff_neg_coeff_eq_zero`
 
-~~~lean
-theorem U7_holds (hM1 : M1) (hM2 : M2) (hM3 : M3) (hAx : AxLemma₄) (hN1 : N1) (hL1 : L1) : U7 := U7_of hM1 hM2 hM3 hAx hN1 hL1
-~~~
+In this directory, [GluedLifts.PointOnDiscs](PointOnDiscs.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointOnDiscs.lean](PointOnDiscs.lean#L57) at line 57
+- $( S : \mathsf{Sv} \thinspace P \thinspace r )$
 
-~~~lean
-theorem u7a (hAx : AxLemma₄) (hN1 : N1) (hL1 : L1) {E : El P b a ε} {S : Sv P r} {S' : Sv P r'} (X : ModelInDiscsAtInfinity M τ S.C)
-~~~
+- $( x : S . K )$
+
+The conclusion is
+
+$$
+x \in S . C . B \leftrightarrow \forall j , \forall n \lt ( 0 : \mathbb{Z} ) , S . C . \mathsf{co} \thinspace x \thinspace j \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_B_iff_neg_coeff_eq_zero
+    (S : Sv P r)
+    (x : S.K) :
+    x ∈ S.C.B ↔ ∀ j, ∀ n < (0 : ℤ), S.C.co x j n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantPoint"]
+    m1["PointOnDiscs"]
+    m2["UnitPerturbation"]
+    m3["LiftExistence"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GluedLifts.ConstantPoint](ConstantPoint.lean) · [GluedLifts.PointOnDiscs](PointOnDiscs.lean) · [GluedLifts.UnitPerturbation](UnitPerturbation.lean) · [LegendreLift.LiftExistence](../LegendreLift/LiftExistence.lean) · [GluedLifts.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [GluedLifts/Main](Main.lean) → [CurveModels/Part23](../../Assembly/CurveModels/Part23.lean) |
 | ProPGrothendieckConjecture | 1 | [GluedLifts/Main](Main.lean) → [SectionEight/Part08](../../../ProPGrothendieckConjecture/LemmasOne/SectionEight/Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

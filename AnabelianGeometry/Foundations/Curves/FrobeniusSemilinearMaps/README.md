@@ -16,17 +16,49 @@ One exit from this directory is [Hypotheses](Hypotheses.lean), imported by [Fund
 
 [FrobeniusSemilinearMaps/Hypotheses](Hypotheses.lean) → [PrimeToPHomForm/OrdinaryWords](../../FundamentalGroups/PrimeToPHomForm/OrdinaryWords.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hypotheses.lean](Hypotheses.lean#L53) at line 53
+## Statement of `psiAddMonoidHom_apply`
 
-~~~lean
-structure FrobeniusSemilinearHypotheses (p : ℕ) [Fact p.Prime] (k0 Kt : Type) [Field k0] [Finite k0] [CharP k0 p] [Field Kt]
-~~~
+In this directory, [FrobeniusSemilinearMaps.ValuesOnPowers](ValuesOnPowers.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactOrders.lean](ExactOrders.lean#L30) at line 30
+- $( x : K )$
 
-~~~lean
-theorem ordEq_psi_of_ceilOrderStep (p : ℕ) [Fact p.Prime] [NeZero p] [Finite k0] [CharP k0 p]
-~~~
+Here $\mathbf{N1}$ denotes `psiAddMonoidHom`, $\mathbf{N2}$ denotes `PsiSemilinearData`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace \mathsf{Dq} \thinspace x = \mathbf{N2} . \mathsf{psi} \thinspace \mathsf{Dq} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psiAddMonoidHom_apply
+    (x : K) :
+    psiAddMonoidHom₂ Dq x = PsiSemilinearData.psi Dq x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Semi"]
+    m1["ValuesOnPowers"]
+    m2["ImageOfIdealPowers"]
+    m3["LocalExponentValues"]
+    m4["LinearMap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Sections.Semi](../../FundamentalGroups/Sections/Semi.lean) · [FrobeniusSemilinearMaps.ValuesOnPowers](ValuesOnPowers.lean) · [FrobeniusSemilinearMaps.ImageOfIdealPowers](ImageOfIdealPowers.lean) · [FrobeniusSemilinearMaps.LocalExponentValues](LocalExponentValues.lean) · [FrobeniusContraction.LinearMap](../../Algebra/FrobeniusContraction/LinearMap.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [FrobeniusSemilinearMaps/Hypotheses](Hypotheses.lean) → [PrimeToPHomForm/OrdinaryWords](../../FundamentalGroups/PrimeToPHomForm/OrdinaryWords.lean) |
 | Heights | 1 | [FrobeniusSemilinearMaps/ExactOrders](ExactOrders.lean) → [FunctionFieldHeight/ResidueMap](../../Heights/FunctionFieldHeight/ResidueMap.lean) |
 | Valuations | 1 | [FrobeniusSemilinearMaps/MainStatement](MainStatement.lean) → [FrobeniusBasis/ValuationOfSums](../../Valuations/FrobeniusBasis/ValuationOfSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

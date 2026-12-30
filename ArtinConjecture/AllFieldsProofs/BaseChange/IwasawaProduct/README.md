@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [Ladder/Links/P
 
 [IwasawaProduct/Basic](Basic.lean) → [Links/Product](../../../AllFields/EisensteinDivisor/Ladder/Links/Product.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L216) at line 216
+## Statement of `ι_p_mem`
 
-~~~lean
-theorem exists_seed (hP : ∀ P : Fin (n + 1) → Ideal (Iwasawa O S.LevelClassGroup), (∀ i, (P i).IsPrime) → (∀ i, (p : Iwasawa O S.LevelClassGroup) ∈ P i) →
-~~~
+In this directory, [IwasawaProduct.Basic](Basic.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : O \rbrace$
+
+- $( h : a \in \mathsf{maximalIdeal} \thinspace O )$
+
+The conclusion is
+
+$$
+z . \iota \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ι_p_mem
+    {a : O}
+    (h : a ∈ maximalIdeal O) :
+    z.ι a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["UnitsKummerClasses"]
+    m3["InitialPointLemmas"]
+    m4["Product"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [IwasawaProduct.Basic](Basic.lean) · [Towers.UnitsKummerClasses](../../../AllFields/BaseChange/Towers/UnitsKummerClasses.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [Links.Product](../../../AllFields/EisensteinDivisor/Ladder/Links/Product.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [IwasawaProduct/Basic](Basic.lean) → [Links/Product](../../../AllFields/EisensteinDivisor/Ladder/Links/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

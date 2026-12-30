@@ -16,17 +16,47 @@ One exit from this directory is [FourierSeries](FourierSeries.lean), imported by
 
 [Poisson/FourierSeries](FourierSeries.lean) → [Automorphic/AdelicGroups](../../../../Ramanujan/Automorphic/AdelicGroups.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierSeries.lean](FourierSeries.lean#L168) at line 168
+## Statement of `exists_psi_adeleAt_ne`
 
-~~~lean
-theorem Periodic.eq_zero (p : Periodic f) (c : Continuous f) (h : ∀ a, mode f a = 0) (x) : f x = 0 :=
-~~~
+In this directory, [Poisson.StandardCharacter](StandardCharacter.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L106) at line 106
+- $( v : \mathsf{Place} \thinspace F )$
 
-~~~lean
-theorem constant_term (f : RankTwoForms.Statement.Eigenform F) (g : GA F) : ∫ x in domain F, f.φ (upperRightHom x * g) = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists x , \mathsf{psi} \thinspace ( \mathsf{adeleAt} \thinspace v \thinspace x ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_psi_adeleAt_ne
+    (v : Place F) :
+    ∃ x, psi (adeleAt v x) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacter"]
+    m1["StandardCharacter"]
+    m2["FourierSeries"]
+    m3["Defs"]
+    m4["CongruenceCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WiltonBound.AdditiveCharacter](../../WiltonBound/AdditiveCharacter.lean) · [Poisson.StandardCharacter](StandardCharacter.lean) · [Poisson.FourierSeries](FourierSeries.lean) · [Poisson.Defs](Defs.lean) · [EigenformExistence.CongruenceCharacter](../../EigenformExistence/CongruenceCharacter.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vectors | 5 | [Poisson/FundamentalDomain](FundamentalDomain.lean) → [Spectral/AtkinOperator](../../Vectors/Spectral/AtkinOperator.lean) |
 | AllRanks | 4 | [Poisson/BasicFunctions](BasicFunctions.lean) → [TestFunctions/AdeleComparison](../../../../AllRanks/TestFunctions/AdeleComparison.lean) |
 | Ramanujan | 2 | [Poisson/FourierSeries](FourierSeries.lean) → [Automorphic/AdelicGroups](../../../../Ramanujan/Automorphic/AdelicGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

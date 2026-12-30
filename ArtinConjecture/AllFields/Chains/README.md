@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [HomologicalAlg
 
 [Chains/Basic](Basic.lean) → [CharacteristicZeroChains/CongruenceSubgroupFiniteness](../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L151) at line 151
+## Statement of `stab_iff`
 
-~~~lean
-theorem Valid.res [Group Γ'] (v : Φ.Valid) (ι : Γ' →* Γ) (inj : Function.Injective ι) : (Φ.res ι).Valid :=
-~~~
+In this directory, [Chains.PullbackLemmas](PullbackLemmas.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ToCochainComplex.lean](ToCochainComplex.lean#L73) at line 73
+- $\lbrace \gamma \thinspace a \rbrace$
 
-~~~lean
-theorem homotopy {a b : h.cx ⟶ k.cx} {f g : M → N} (H : Htpy R 0 f g) (ha : ∀ i x, k.val i ((a.f i).hom x) = f (h.val i x))
-~~~
+The conclusion is
+
+$$
+\gamma \in \mathsf{stab} \thinspace \alpha \thinspace a \leftrightarrow \forall x \in a , \alpha \thinspace \gamma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_iff
+    {γ a} :
+    γ ∈ stab α a ↔ ∀ x ∈ a, α γ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PullbackLemmas"]
+    m2["FundamentalChainDefs"]
+    m3["ListFormulas"]
+    m4["PullbackCoefficients"]
+    m5["FixedPointSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Chains.Basic](Basic.lean) · [Chains.PullbackLemmas](PullbackLemmas.lean) · [Chains.FundamentalChainDefs](FundamentalChainDefs.lean) · [Chains.ListFormulas](ListFormulas.lean) · [Chains.PullbackCoefficients](PullbackCoefficients.lean) · [Operator.FixedPointSum](../SphereSpectrum/BrauerQuotient/Operator/FixedPointSum.lean)
 
 ## Subdirectories
 
@@ -106,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 31 | [Chains/Homotopy](Homotopy.lean) → [FiniteGeneration/DegreeShift](../EveryField/PatchedComplexes/FiniteGeneration/DegreeShift.lean) |
 | AllFieldsProofs | 21 | [Chains/Basic](Basic.lean) → [CharacteristicZeroChains/CongruenceSubgroupFiniteness](../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) |
 | PatchedComplexes | 8 | [Chains/ToCochainComplex](ToCochainComplex.lean) → [PatchedChains/Defs](../PatchedComplexes/PatchedChains/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

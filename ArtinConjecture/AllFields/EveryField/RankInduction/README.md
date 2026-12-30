@@ -16,17 +16,49 @@ One exit from this directory is [Levels](Levels.lean), imported by [Automorphy/C
 
 [RankInduction/Levels](Levels.lean) → [CriticalPoints/Main](../Automorphy/CriticalPoints/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L179) at line 179
+## Statement of `exists_tan`
 
-~~~lean
-theorem far_L1 : ∀ᶠ S in far A, S.L1 := by
-~~~
+In this directory, [RankInduction.SeriesRings](SeriesRings.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unobstructedness.lean](Unobstructedness.lean#L123) at line 123
+- $( a : \sigma \to B )$
 
-~~~lean
-theorem Akin.locus_eq (a : Akin A 𝔶 𝔶') (h : IsBase A 𝔶) (h' : IsBase A 𝔶') :
-~~~
+The conclusion is
+
+$$
+\exists d \in \mathsf{Tan} \thinspace f \thinspace \varnothing , \forall i , d \thinspace ( X \thinspace O \thinspace i ) = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tan
+    (a : σ → B) :
+    ∃ d ∈ Tan f ∅, ∀ i, d (X O i) = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticRingDefs"]
+    m1["SeriesRings"]
+    m2["Completeness"]
+    m3["AdicCompleteness"]
+    m4["FiniteSubalgebra"]
+    m5["ClosedConditions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankInduction.AnalyticRingDefs](AnalyticRingDefs.lean) · [RankInduction.SeriesRings](SeriesRings.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [IwasawaAlgebra.AdicCompleteness](../../../SolubleLayers/Algebra/IwasawaAlgebra/AdicCompleteness.lean) · [ThetaCoefficients.FiniteSubalgebra](ThetaCoefficients/FiniteSubalgebra.lean) · [Representability.ClosedConditions](Representability/ClosedConditions.lean)
 
 ## Subdirectories
 
@@ -117,5 +149,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 51 | [Complexes/EigenvectorBaseChange](Complexes/EigenvectorBaseChange.lean) → [PatchedComplexes/HeckeEigenline](../PatchedComplexes/HeckeEigenline.lean) |
 | LocalAtP | 46 | [RankInduction/InductionDefs](InductionDefs.lean) → [ParallelSolutions/Defs](../LocalAtP/ParallelSolutions/Defs.lean) |
 | MainConjecture | 34 | [RankInduction/Complexes](Complexes.lean) → [MainConjecture/ThetaDefs](../MainConjecture/ThetaDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [LatticeSumDominance](LatticeSumDominance.lean),
 
 [ReducedForms/LatticeSumDominance](LatticeSumDominance.lean) → [PoissonSummation/LatticeGaussianTail](../PoissonSummation/LatticeGaussianTail.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeSumDominance.lean](LatticeSumDominance.lean#L14) at line 14
+## Statement of `totalDegree_oneAddSumSqPow`
 
-~~~lean
-def IsReducedForm (c C : ℝ) (Y : Matrix (Fin g) (Fin g) ℝ) : Prop :=
-~~~
+In a related module on the import path, [SiegelBound.ThetaFunctionDominance](../SiegelBound/ThetaFunctionDominance.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g \thinspace d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{oneAddSumSqPow} \thinspace g \thinspace d ) . \mathsf{totalDegree} \le 2 \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem totalDegree_oneAddSumSqPow
+    (g d : ℕ) :
+    (oneAddSumSqPow g d).totalDegree ≤ 2 * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumDominance"]
+    m1["ThetaFunctionDominance"]
+    m2["LatticeGaussianTail"]
+    m3["LeadingTermDominance"]
+    m4["ReducedFormQuadraticGap"]
+    m5["Main"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[ReducedForms.LatticeSumDominance](LatticeSumDominance.lean) · [SiegelBound.ThetaFunctionDominance](../SiegelBound/ThetaFunctionDominance.lean) · [PoissonSummation.LatticeGaussianTail](../PoissonSummation/LatticeGaussianTail.lean) · [SiegelBound.LeadingTermDominance](../SiegelBound/LeadingTermDominance.lean) · [SiegelBound.ReducedFormQuadraticGap](../SiegelBound/ReducedFormQuadraticGap.lean) · [Statements.Main](../Statements/Main.lean)
 
 ## Files here
 
@@ -39,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelBound | 3 | [ReducedForms/LatticeSumDominance](LatticeSumDominance.lean) → [SiegelBound/LeadingTermDominance](../SiegelBound/LeadingTermDominance.lean) |
 | PoissonSummation | 1 | [ReducedForms/LatticeSumDominance](LatticeSumDominance.lean) → [PoissonSummation/LatticeGaussianTail](../PoissonSummation/LatticeGaussianTail.lean) |
 | Statements | 1 | [ReducedForms/LatticeSumDominance](LatticeSumDominance.lean) → [Statements/ModularTransformation](../Statements/ModularTransformation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

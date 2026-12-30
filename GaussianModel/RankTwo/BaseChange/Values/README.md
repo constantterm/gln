@@ -16,17 +16,52 @@ One exit from this directory is [FunctionField](FunctionField.lean), imported by
 
 [Values/FunctionField](FunctionField.lean) → [BaseChange/Functoriality](../Functoriality.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionField.lean](FunctionField.lean#L139) at line 139
+## Statement of `_root_.RankTwoForms.Values.exists_small`
 
-~~~lean
-theorem exists_exchange : ∃ τ : PartialFieldEmb (S.fieldOver (.ulim 𝒰 f)) (FieldUltraproduct 𝒰 fun i => Fun (K i)),
-~~~
+In this directory, [Values.Presentation](Presentation.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatAtIndependentPointsSample.lean](FlatAtIndependentPointsSample.lean#L153) at line 153
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem Fun.Samples.self {Y} {v : α → k.Sub ι} (h : Fun.Samples ε Y v) (C) : |(𝔼 j, rk (C ⊓ v j)) - rk (Fun.const k C ⊓ Y)| ≤ ε := by
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , 4 \cdot \delta \le \varepsilon \land 4 \cdot \delta + n \cdot \delta \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.RankTwoForms.Values.exists_small
+    (n : ℕ)
+    (e : 0 < ε) :
+    ∃ δ > 0, 4 * δ ≤ ε ∧ 4 * δ + n * δ ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shrink"]
+    m1["Presentation"]
+    m2["SingleMultiplicity"]
+    m3["Subfield"]
+    m4["FunctionField"]
+    m5["CountableConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.Shrink](Shrink.lean) · [Values.Presentation](Presentation.lean) · [Values.SingleMultiplicity](SingleMultiplicity.lean) · [RichFields.Subfield](../../../MaassForms/RichFields/Subfield.lean) · [Values.FunctionField](FunctionField.lean) · [Ultrapower.CountableConstants](../../../SteinbergRankThree/Descent/AlgebraicClasses/Ultrapower/CountableConstants.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multipliers | 4 | [Values/GenericPoints](GenericPoints.lean) → [Generic/IndependentCentres](../../Multipliers/Balls/Generic/IndependentCentres.lean) |
 | Descent | 3 | [Values/FlatSystems](FlatSystems.lean) → [DirectImage/Basic](../../Descent/DirectImage/Basic.lean) |
 | ClassCalculus | 1 | [Values/FunctionField](FunctionField.lean) → [ClassCalculus/HeightUniqueness](../ClassCalculus/HeightUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

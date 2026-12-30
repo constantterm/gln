@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [SatoTateConjugacy/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `iff_typed`
 
-~~~lean
-theorem whole : Whole := ⟨result, fun D h k _ => ⟨s_cases D k (heads h k),
-~~~
+In this directory, [SatoTateConjugacy.InfinityTypes](InfinityTypes.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactLanglandsGroup.lean](CompactLanglandsGroup.lean#L84) at line 84
+- $( \mathsf{par} : \mathsf{IsParameter} \thinspace B \thinspace \rho )$
 
-~~~lean
-theorem exists_compact_langlands_group : (∀ D : LocalLanglandsTheory.Datum, D.IsLanglands → All D) → St_make → ExistsCompactGroupOverGalois := fun all make => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Motivic} \thinspace \rho \leftrightarrow \forall \pi \in B , \mathsf{Typed} \thinspace D \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_typed
+    (par : IsParameter B ρ) :
+    Motivic ρ ↔ ∀ π ∈ B, Typed D π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["InfinityTypes"]
+    m2["ArchimedeanPlaces"]
+    m3["ParameterExistence"]
+    m4["MotivicAtInfinity"]
+    m5["AlgebraicIsobaric<br/>Realisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTateConjugacy.Steps](Steps.lean) · [SatoTateConjugacy.InfinityTypes](InfinityTypes.lean) · [LanglandsParameters.ArchimedeanPlaces](../../AutomorphicForms/LanglandsParameters/ArchimedeanPlaces.lean) · [SatoTateGroups.ParameterExistence](../SatoTateGroups/ParameterExistence.lean) · [SatoTateConjugacy.MotivicAtInfinity](MotivicAtInfinity.lean) · [SatoTateConjugacy.AlgebraicIsobaricRealisation](AlgebraicIsobaricRealisation.lean)
 
 ## Files here
 
@@ -94,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatoTateGroups | 5 | [SatoTateConjugacy/Steps](Steps.lean) → [SatoTateGroups/AlgebraicSubgroup](../SatoTateGroups/AlgebraicSubgroup.lean) |
 | AutomorphicForms | 3 | [SatoTateConjugacy/AlgebraicHeckeCharacters](AlgebraicHeckeCharacters.lean) → [TwistedDescent/TateTheorem](../../AutomorphicForms/TwistedDescent/TateTheorem.lean) |
 | Main.lean | 1 | [SatoTateConjugacy/Main](Main.lean) → [Results/Main](../../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

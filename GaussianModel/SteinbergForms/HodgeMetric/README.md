@@ -16,17 +16,47 @@ One exit from this directory is [Points/LabelHaarMeasure](Points/LabelHaarMeasur
 
 [Points/LabelHaarMeasure](Points/LabelHaarMeasure.lean) → [Vectors/GaussListTranslation](../Crossing/Vectors/GaussListTranslation.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Points/LabelHaarMeasure.lean](Points/LabelHaarMeasure.lean#L134) at line 134
+## Statement of `deep_iff`
 
-~~~lean
-theorem exists_isLabel (i : OfLabels Γ J (· ∈ A)) (z : μ (frontier A) = 0) {S : Set Site} (c : S.Countable) :
-~~~
+In this subtree, [Purity.Main](Purity/Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L33) at line 33
+- $\lbrace a : \mathsf{Bop} \thinspace K \rbrace$
 
-~~~lean
-theorem hasMonomials (erg : T.Ergodic) (flags : T.Flags) (dim : G.m + 1 = n) (ne : ∀ j, ¬φ.Collapses j)
-~~~
+The conclusion is
+
+$$
+a . \mathsf{Deep} \thinspace s \leftrightarrow a . \mathsf{lattice} \le \mathsf{ball} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep_iff
+    {a : Bop K} :
+    a.Deep s ↔ a.lattice ≤ ball s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowRelations"]
+    m1["Purity.Main"]
+    m2["FibresToLists"]
+    m3["RationalSections.Main"]
+    m4["HodgeMetric.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lengths.RowRelations](Lengths/RowRelations.lean) · [Purity.Main](Purity/Main.lean) · [Purity.FibresToLists](Purity/FibresToLists.lean) · [RationalSections.Main](RationalSections/Main.lean) · [HodgeMetric.Main](Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FilledFibre | 15 | [GaussUnits/Main](GaussUnits/Main.lean) → [GenericFibre/Main](../FilledFibre/GenericFibre/Main.lean) |
 | Local | 4 | [Points/CoordinateContinuity](Points/CoordinateContinuity.lean) → [SpecialPoints/LeafCoordinates](../Local/SpecialPoints/LeafCoordinates.lean) |
 | Model | 2 | [FiniteDegreeVote/Lamination](FiniteDegreeVote/Lamination.lean) → [RationalFrames/TowerProperties](../Model/RationalFrames/TowerProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

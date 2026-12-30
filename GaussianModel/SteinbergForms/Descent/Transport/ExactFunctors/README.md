@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Descent/Transpor
 
 [ExactFunctors/Defs](Defs.lean) → [Transport/StabilityConditions](../StabilityConditions.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L132) at line 132
+## Statement of `mem_term`
 
-~~~lean
-theorem sees_formula [Fintype J] {Γ : J → k.Sub (J × κ)} (s : Supported Γ) (g : O.κ → ∀ j, On Rᶜ (Γ j)) :
-~~~
+In this directory, [ExactFunctors.CohomologyBounds](CohomologyBounds.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyBounds.lean](CohomologyBounds.lean#L161) at line 161
+- $\lbrace c \thinspace x \rbrace$
 
-~~~lean
-theorem act {x : W → ℤ → J → Ω.Sub G.ι} (r : ∀ n j, t.rel (G.sub n j) (x · n j)) (ω : Oper Ω B J J') (e : GaussianFoundations.Hom Ω F)
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{term} \thinspace \omega \thinspace k \thinspace c \leftrightarrow x \in \omega . \mathsf{sub} \thinspace k \land \forall a , ( B . \mathsf{deg} \thinspace a , \omega . \mathsf{corner} \thinspace a \thinspace k ) \ne c \to x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_term
+    {c x} :
+    x ∈ term ω k c ↔ x ∈ ω.sub k ∧ ∀ a, (B.deg a, ω.corner a k) ≠ c → x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TypeConvergence"]
+    m1["CohomologyBounds"]
+    m2["Grading"]
+    m3["QuotientFormula"]
+    m4["TwistedCone"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Transport.TypeConvergence](../TypeConvergence.lean) · [ExactFunctors.CohomologyBounds](CohomologyBounds.lean) · [Towers.Grading](../Towers/Grading.lean) · [ExactFunctors.QuotientFormula](QuotientFormula.lean) · [NarrowComplexes.TwistedCone](../NarrowComplexes/TwistedCone.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NarrowComplexes | 2 | [ExactFunctors/CohomologyBounds](CohomologyBounds.lean) → [NarrowComplexes/TwistedCone](../NarrowComplexes/TwistedCone.lean) |
 | FinitelyManyFormulas.lean | 1 | [ExactFunctors/Defs](Defs.lean) → [Transport/FinitelyManyFormulas](../FinitelyManyFormulas.lean) |
 | StabilityConditions.lean | 1 | [ExactFunctors/Defs](Defs.lean) → [Transport/StabilityConditions](../StabilityConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

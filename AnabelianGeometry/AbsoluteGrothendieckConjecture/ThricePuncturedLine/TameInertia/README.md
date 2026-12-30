@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TameInertia/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `conj_mem_inertia_of_mem_decomposition`
 
-~~~lean
-theorem tameInertia_of_residueAction (l : ℕ) [Fact l.Prime] (hR : Res_Cut) : Tame_Cut l := by
-~~~
+In this directory, [TameInertia.FrobeniusTameRelation](FrobeniusTameRelation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularPrimes.lean](RegularPrimes.lean#L43) at line 43
+$$
+\lbrace \varphi \thinspace \tau : \mathsf{AbsGaloisGroup}_{2} \thinspace k \rbrace
+$$
 
-~~~lean
-theorem tameInertia_reg : RegularityStatement := by
-~~~
+- $( h \varphi : \varphi \in \mathsf{Dec} \thinspace O )$
+
+- $( h \tau : \tau \in \mathsf{Inr} \thinspace O )$
+
+The conclusion is
+
+$$
+\varphi \cdot \tau \cdot \varphi^{-1} \in \mathsf{Inr} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_inertia_of_mem_decomposition
+    {φ τ : AbsGaloisGroup₂ k}
+    (hφ : φ ∈ Dec O)
+    (hτ : τ ∈ Inr O) :
+    φ * τ * φ⁻¹ ∈ Inr O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WildInertia"]
+    m1["FrobeniusTameRelation"]
+    m2["Main"]
+    m3["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TameInertia.WildInertia](WildInertia.lean) · [TameInertia.FrobeniusTameRelation](FrobeniusTameRelation.lean) · [TameInertia.Main](Main.lean) · [ThricePuncturedLine.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 2 | [TameInertia/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

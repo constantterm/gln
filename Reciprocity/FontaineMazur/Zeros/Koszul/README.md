@@ -16,17 +16,48 @@ One exit from this directory is [HighDegreeVanishing](HighDegreeVanishing.lean),
 
 [Koszul/HighDegreeVanishing](HighDegreeVanishing.lean) → [Zeros/Vanishing](../Vanishing.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighDegreeVanishing.lean](HighDegreeVanishing.lean#L146) at line 146
+## Statement of `insert_mem_faces`
 
-~~~lean
-theorem rank_nonneg : 0 ≤ (-1) ^ #J * S.χ.rank (X ∪ J) fun l => if l ∈ X then #J * w + α else 0 := by
-~~~
+In this directory, [Koszul.Excess](Excess.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowDegreeVanishing.lean](LowDegreeVanishing.lean#L70) at line 70
+- $( h : a \in L )$
 
-~~~lean
-theorem Fit.low_union (h : S.Fit 0 0 ((X ∪ J) ×ˢ univ) s P 0) (sub : X ∪ J ⊆ s) (apart : Disjoint X J) (hJ : S.Exhausted J P)
-~~~
+- $( \mathsf{hT} : T \in \mathsf{faces} \thinspace ( \mathsf{away} \thinspace L \thinspace a . 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{insert} \thinspace a \thinspace T \in \mathsf{faces} \thinspace L \land a \notin T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem insert_mem_faces
+    (h : a ∈ L)
+    (hT : T ∈ faces (away L a.1)) :
+    insert a T ∈ faces L ∧ a ∉ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cycles"]
+    m1["Excess"]
+    m2["ConfigurationComplex"]
+    m3["VertexDeletion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Koszul.Cycles](Cycles.lean) · [Koszul.Excess](Excess.lean) · [Koszul.ConfigurationComplex](ConfigurationComplex.lean) · [Koszul.VertexDeletion](VertexDeletion.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Vanishing.lean | 1 | [Koszul/HighDegreeVanishing](HighDegreeVanishing.lean) → [Zeros/Vanishing](../Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

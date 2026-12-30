@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [ConstantClasses/
 
 [LeafRestriction/Defs](Defs.lean) → [LeafRestriction/Defs](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/LeafRestriction/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L38) at line 38
+## Statement of `exists_eq_scaledLatticeVector`
 
-~~~lean
-theorem leafRingToPlane_mono (c : Fin S.g → K) (a : padicRationalSpace p S.h) (f : S.PS) :
-~~~
+In this directory, [LeafRestriction.GroupLikeElements](GroupLikeElements.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Substitution.lean](Substitution.lean#L141) at line 141
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem co_levelLeafSeriesToPlane (c : Fin S.g → K) (f : S.PS) (i j : ℕ) :
-~~~
+- $\lbrace a : \mathbf{N1} \thinspace p \thinspace s . S . h \rbrace$
+
+- $( \mathsf{ha} : a \in s . S . \mathsf{lat} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `padicRationalSpace`, $\mathbf{N2}$ denotes `scaledLatticeVector`.
+
+The conclusion is
+
+$$
+\exists b : M . B , a = \mathbf{N2}_{4} \thinspace s \thinspace n \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_scaledLatticeVector
+    {n : ℕ}
+    {a : padicRationalSpace p s.S.h}
+    (ha : a ∈ s.S.lat n) :
+    ∃ b : M.B, a = scaledLatticeVector₄ s n b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainRule"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LeafRestriction.GroupLikeElements"]
+    m2["Basic"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LeafRestriction.GroupLikeElements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LeafRestriction.ChainRule](ChainRule.lean) · [LeafRestriction.GroupLikeElements](GroupLikeElements.lean) · [LeafRestriction.Basic](Basic.lean) · [LeafRestriction.GroupLikeElements](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/LeafRestriction/GroupLikeElements.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlaneSpectralNorm | 3 | [LeafRestriction/Basic](Basic.lean) → [PlaneSpectralNorm/GaussNormUpperBound](../PlaneSpectralNorm/GaussNormUpperBound.lean) |
 | ClosedGroupsModuloCusps | 2 | [LeafRestriction/Substitution](Substitution.lean) → [DegeneratePlaneSplitting/IteratedSeries](../../ClosedGroupsModuloCusps/DegeneratePlaneSplitting/IteratedSeries.lean) |
 | PlaneSplitting | 1 | [LeafRestriction/Basic](Basic.lean) → [PlaneSplitting/PolydiscRestriction](../PlaneSplitting/PolydiscRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

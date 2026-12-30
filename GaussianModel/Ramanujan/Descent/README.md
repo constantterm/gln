@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Averag
 
 [Descent/Main](Main.lean) → [Averaging/CornerDescent](../Averaging/CornerDescent.lean) → … 6 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `le_def`
 
-~~~lean
-theorem exists_descent (p : ℕ) [Fact p.Prime] [CharP k p] (fits : 𝔸'.Fits) (reg : 𝔸.Regular) (reg' : 𝔸'.Regular) (L : Fin n → 𝔸.Line) :
-~~~
+In this directory, [Descent.RoofCube](RoofCube.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreMultiple.lean](FibreMultiple.lean#L49) at line 49
+- $\lbrace u \thinspace v : \mathsf{Cube} \thinspace s \rbrace$
 
-~~~lean
-theorem abs_fibre_le (L : Fin n → 𝔸.Line) (h : ∀ v, v ∈ J v) {ζ : 𝔸.Mod R → ℝ} (add : TriAdditive ζ) (E : 𝔸.Mod R) :
-~~~
+The conclusion is
+
+$$
+u \le v \leftrightarrow \forall i \thinspace b , u . \mathsf{side} \thinspace i = \mathsf{some} \thinspace b \to v . \mathsf{side} \thinspace i = \mathsf{some} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {u v : Cube s} :
+    u ≤ v ↔ ∀ i b, u.side i = some b → v.side i = some b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineDescent"]
+    m1["RoofCube"]
+    m2["LargeModules"]
+    m3["Averaging.CubeFaces"]
+    m4["Transport.CubeFaces"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Descent.LineDescent](LineDescent.lean) · [Descent.RoofCube](RoofCube.lean) · [Descent.LargeModules](LargeModules.lean) · [Averaging.CubeFaces](../Averaging/CubeFaces.lean) · [Transport.CubeFaces](../../AllRanks/Transport/CubeFaces.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averaging | 3 | [Descent/FibreMultiple](FibreMultiple.lean) → [Averaging/CornerDescent](../Averaging/CornerDescent.lean) |
 | Pairing | 2 | [Descent/SupportedModules](SupportedModules.lean) → [FlatModules/LocalVanishing](../Pairing/FlatModules/LocalVanishing.lean) |
 | ArthurParameters | 1 | [Descent/Main](Main.lean) → [Tower/SaturatedDescent](../../ArthurParameters/Tower/SaturatedDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

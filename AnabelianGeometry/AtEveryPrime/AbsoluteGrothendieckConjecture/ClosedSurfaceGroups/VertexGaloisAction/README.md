@@ -16,11 +16,46 @@ One exit from this directory is [CuspPreservingSection](CuspPreservingSection.le
 
 [VertexGaloisAction/CuspPreservingSection](CuspPreservingSection.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspPreservingSection.lean](CuspPreservingSection.lean#L12) at line 12
+## Statement of `sectionKeepingCuspClasses_holds_atEveryPrime`
 
-~~~lean
-theorem sectionKeepingCuspClasses_holds_atEveryPrime : SectionKeepingCuspClassesAtEveryPrime p := by
-~~~
+In this directory, [VertexGaloisAction.CuspPreservingSection](CuspPreservingSection.lean#L12) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `SectionKeepingCuspClassesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionKeepingCuspClasses_holds_atEveryPrime :
+    SectionKeepingCuspClassesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.VertexGaloisAction.CuspPreservingSection"]
+    m2["Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.VertexGaloisAction.CuspPreservingSection"]
+    m4["GraphOfGroupsReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClosedSurfaceGroups.IntermediateStatements](../IntermediateStatements.lean) · [VertexGaloisAction.CuspPreservingSection](CuspPreservingSection.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [VertexGaloisAction.CuspPreservingSection](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/VertexGaloisAction/CuspPreservingSection.lean) · [ClosedSurfaceGroups.GraphOfGroupsReduction](../GraphOfGroupsReduction.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GraphOfGroupsReduction.lean | 1 | [VertexGaloisAction/CuspPreservingSection](CuspPreservingSection.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

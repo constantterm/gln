@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [WangSpecialCase/
 
 [Modules/Main](Main.lean) → [Embeddings/Main](../Embeddings/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `admissible_of_below`
 
-~~~lean
-theorem _root_.SteinbergForms.Definite.Wang.Slide.Relates.obeys (h : Slide.Relates t e c) (O : Over K S) (adic : SteinbergRankThree.Picard.Adic O.ext.emb) (onto : Function.Surjective O.f)
-~~~
+In this directory, [Modules.VanishingLines](VanishingLines.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( h : \nu . \mathsf{Below} \thinspace \mu )$
 
-~~~lean
-structure Slide where
-~~~
+The conclusion is
+
+$$
+\nu \in \mathsf{admissible} \thinspace \iota \to \mu \in \mathsf{admissible} \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem admissible_of_below
+    (h : ν.Below μ) :
+    ν ∈ admissible ι → μ ∈ admissible ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackOfLines"]
+    m1["VanishingLines"]
+    m2["EdgeIdeal"]
+    m3["RootsAndLeaves"]
+    m4["CycleBound"]
+    m5["Matching"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modules.PullbackOfLines](PullbackOfLines.lean) · [Modules.VanishingLines](VanishingLines.lean) · [Nets.EdgeIdeal](../../../Minors/Nets/EdgeIdeal.lean) · [Nets.RootsAndLeaves](../../../Minors/Nets/RootsAndLeaves.lean) · [Modules.CycleBound](CycleBound.lean) · [Modules.Matching](Matching.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Embeddings | 2 | [Modules/Main](Main.lean) → [Embeddings/Main](../Embeddings/Main.lean) |
 | ClassCount | 1 | [Modules/Defs](Defs.lean) → [ClassCount/TwistedMatchingRelation](../ClassCount/TwistedMatchingRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

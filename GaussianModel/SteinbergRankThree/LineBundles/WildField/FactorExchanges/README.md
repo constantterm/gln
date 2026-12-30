@@ -16,17 +16,47 @@ One exit from this directory is [FromGenerators](FromGenerators.lean), imported 
 
 [FactorExchanges/FromGenerators](FromGenerators.lean) → [DeFinetti/SymmetricSystemField](../../../../Ramanujan/Field/DeFinetti/SymmetricSystemField.lean) → … 10 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FromGenerators.lean](FromGenerators.lean#L61) at line 61
+## Statement of `asOp_inj`
 
-~~~lean
-theorem exists_fEmb_of_dense {a : A →+* Op L} {b : A →+* Op F} (d : DenseRange a) (l : ∀ x, ‖b x‖ ≤ ‖a x‖)
-~~~
+In this directory, [FactorExchanges.SaturatedExchanges](SaturatedExchanges.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExchangesEmbeddings.lean](ExchangesEmbeddings.lean#L74) at line 74
+- $\lbrace a \thinspace b : \mathsf{Bop} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_fEmb [Complete F] (κ : Bop K →+* Op F) (h : ∀ (g : Perm Site) a, κ (g • a) = g • κ a) :
-~~~
+The conclusion is
+
+$$
+\mathsf{asOp} \thinspace a = \mathsf{asOp} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem asOp_inj
+    {a b : Bop K} :
+    asOp a = asOp b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromGenerators"]
+    m1["SaturatedExchanges"]
+    m2["Douglas"]
+    m3["SaturatedComplete"]
+    m4["ExchangesEmbeddings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FactorExchanges.FromGenerators](FromGenerators.lean) · [FactorExchanges.SaturatedExchanges](SaturatedExchanges.lean) · [Adic.Douglas](../../../Adic/Douglas.lean) · [Adic.SaturatedComplete](../../../Adic/SaturatedComplete.lean) · [FactorExchanges.ExchangesEmbeddings](ExchangesEmbeddings.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundedOperators.lean | 1 | [FactorExchanges/ExchangesEmbeddings](ExchangesEmbeddings.lean) → [WildField/BoundedOperators](../BoundedOperators.lean) |
 | Ramanujan | 1 | [FactorExchanges/FromGenerators](FromGenerators.lean) → [DeFinetti/SymmetricSystemField](../../../../Ramanujan/Field/DeFinetti/SymmetricSystemField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

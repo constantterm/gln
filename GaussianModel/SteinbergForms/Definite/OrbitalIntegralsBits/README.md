@@ -16,17 +16,55 @@ One exit from this directory is [MaximalSubfields](MaximalSubfields.lean), impor
 
 [OrbitalIntegralsBits/MaximalSubfields](MaximalSubfields.lean) → [DivisionAlgebraModel/EisensteinClasses](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/DivisionAlgebraModel/EisensteinClasses.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaximalSubfields.lean](MaximalSubfields.lean#L102) at line 102
+## Statement of `exists_aeval`
 
-~~~lean
-theorem exists_gamma_baseReducedCharpoly_eq {B' : Type} [DivisionRing B'] [Algebra F B'] [Cyclic B'] {γ : Gamma B'} (i : Irreducible (baseReducedCharpoly γ.1.1))
-~~~
+In this directory, [OrbitalIntegralsBits.MaximalSubfields](MaximalSubfields.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SkolemNoether.lean](SkolemNoether.lean#L148) at line 148
+- $\lbrace x \thinspace z : B \rbrace$
 
-~~~lean
-theorem isConj_of_reducedCharpoly_eq {a b : B} (s : Irreducible (baseReducedCharpoly a)) (e : baseReducedCharpoly b = baseReducedCharpoly a) : IsConj a b := by
-~~~
+- $( i : \mathsf{Irreducible} \thinspace ( \mathbf{N1} \thinspace x ) )$
+
+- $( c : \mathsf{Commute} \thinspace z \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `baseReducedCharpoly`.
+
+The conclusion is
+
+$$
+\exists q : F [ X ] , \mathsf{aeval} \thinspace x \thinspace q = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_aeval
+    {x z : B}
+    (i : Irreducible (baseReducedCharpoly x))
+    (c : Commute z x) :
+    ∃ q : F[X], aeval x q = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HasseSchilling"]
+    m1["MaximalSubfields"]
+    m2["LocalComparison"]
+    m3["LatticeConjugacyMatching"]
+    m4["EisensteinClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroups.HasseSchilling](../../ArithmeticGroups/HasseSchilling.lean) · [OrbitalIntegralsBits.MaximalSubfields](MaximalSubfields.lean) · [ArithmeticGroups.LocalComparison](../../ArithmeticGroups/LocalComparison.lean) · [OrbitalIntegralsBits.LatticeConjugacyMatching](LatticeConjugacyMatching.lean) · [DivisionAlgebraModel.EisensteinClasses](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/DivisionAlgebraModel/EisensteinClasses.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Traces | 2 | [OrbitalIntegralsBits/Main](Main.lean) → [Traces/Main](../Traces/Main.lean) |
 | WangSpecialCase | 2 | [OrbitalIntegralsBits/Main](Main.lean) → [Traces/ConjugacyMatching](../WangSpecialCase/Traces/ConjugacyMatching.lean) |
 | Cells | 1 | [OrbitalIntegralsBits/Defs](Defs.lean) → [Cells/Defs](../Cells/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

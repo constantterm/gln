@@ -16,17 +16,45 @@ One exit from this directory is [SectionAlgebra/Towers](SectionAlgebra/Towers.le
 
 [SectionAlgebra/Towers](SectionAlgebra/Towers.lean) → [Flat/NoCommonZero](../../MainTheorem/Model/Flat/NoCommonZero.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionAlgebra/Towers.lean](SectionAlgebra/Towers.lean#L94) at line 94
+## Statement of `exists_mem_symmetries`
 
-~~~lean
-theorem Bounded.mem_sec (b : Bounded F) {big big'} {s : (tower S big).Ring} {s' : (tower S' big').Ring} (zero : s = 0 → s' = 0)
-~~~
+In this directory, [Model.RankInvariance](RankInvariance.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionAlgebra/Scalars.lean](SectionAlgebra/Scalars.lean#L49) at line 49
+- $( g )$
 
-~~~lean
-theorem Independent.norm_le {x : AddChar E G} {x' : AddChar E G'} (h : Independent j x) (h' : Independent j' x') (c : ∀ k s, Commute (x k) s)
-~~~
+The conclusion is
+
+$$
+\exists \gamma , ( g , \gamma ) \in \mathsf{symmetries} \thinspace E \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_symmetries
+    (g) :
+    ∃ γ, (g, γ) ∈ symmetries E x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoCompactQuotient"]
+    m1["RankInvariance"]
+    m2["Pair"]
+    m3["AdelicAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.NoCompactQuotient](NoCompactQuotient.lean) · [Model.RankInvariance](RankInvariance.lean) · [JointVariety.Pair](../../FibrePowers/JointVariety/Pair.lean) · [Model.AdelicAction](AdelicAction.lean)
 
 ## Subdirectories
 
@@ -82,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 1 | [Model/Tropical](Tropical.lean) → [Base/Main](../Base/Main.lean) |
 | Main.lean | 1 | [Model/Main](Main.lean) → [Cover/Main](../Main.lean) |
 | ShtukaSquare | 1 | [Model/HeightBoundCost](HeightBoundCost.lean) → [Lines/SmallHeight](../../ShtukaSquare/ThickPoint/Lines/SmallHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

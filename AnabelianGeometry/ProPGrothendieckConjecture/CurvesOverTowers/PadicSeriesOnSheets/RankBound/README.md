@@ -16,17 +16,73 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [RankBound/Main](Main.lean) → [AllIsomorphisms/FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `rank_add_two_le_two_mul_genus_add_card`
 
-~~~lean
-theorem goodClassesGenericAtPoint : GoodClassesGenericAtPoint₂ := goodClassesGenericAtPoint_holds
-~~~
+In this directory, [RankBound.RankAndGenus](RankAndGenus.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L113) at line 113
+- $\lbrace A : \mathsf{CurveWithCusps} \thinspace X \rbrace$
 
-~~~lean
-theorem exists_eq_sum_integralClass_mul {l : Q → ℂ_[p]} (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) : ∃ (N : ℕ) (f : Fin N → X.Au → ℤ_[p]) (β : Fin N → ℂ_[p]), (∀ i, D.IsPadicClass p (f i)) ∧…
-~~~
+- $( \mathsf{p2} : p \ne 2 )$
+
+$$
+( \mathsf{hy} : A . \mathsf{IsHyperbolic}_{2} )
+$$
+
+- $\lbrace r \thinspace c : \mathbb{N} \rbrace$
+
+- $( \mathsf{ev} : A . \mathbf{N1} \thinspace r \thinspace c )$
+
+- $( \mathsf{gn} : \mathbf{N2} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace M \thinspace g )$
+
+- $( j : A . J = X . \mathbf{N3} \thinspace M )$
+
+- $\lbrace S \rbrace$
+
+- $( \mathsf{hS} : \mathsf{IsCuspSet} \thinspace M \thinspace A \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `RankCuspCondition`, $\mathbf{N2}$ denotes `IsFunctionFieldOfGenus`, $\mathbf{N3}$ denotes `PointwiseFixingSubgroup`.
+
+The conclusion is
+
+$$
+r + 2 \le 2 \cdot g + S . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_add_two_le_two_mul_genus_add_card
+    {A : CurveWithCusps X}
+    (p2 : p ≠ 2)
+    (hy : A.IsHyperbolic₂)
+    {r c : ℕ}
+    (ev : A.RankCuspCondition r c)
+    (gn : IsFunctionFieldOfGenus (Qb p) M g)
+    (j : A.J = X.PointwiseFixingSubgroup M)
+    {S}
+    (hS : IsCuspSet M A S) :
+    r + 2 ≤ 2 * g + S.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RankAndGenus"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [RankBound.RankAndGenus](RankAndGenus.lean) · [Forms.Main](../../KummerClasses/Forms/Main.lean) · [RankBound.Part02](Part02.lean)
 
 ## Files here
 
@@ -57,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllIsomorphisms | 1 | [RankBound/Main](Main.lean) → [AllIsomorphisms/FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) |
 | GraphsAndZeros | 1 | [RankBound/Part02](Part02.lean) → [ZeroLocus/PolynomialEquation](../../GraphsAndZeros/ZeroLocus/PolynomialEquation.lean) |
 | MainTheorems | 1 | [RankBound/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

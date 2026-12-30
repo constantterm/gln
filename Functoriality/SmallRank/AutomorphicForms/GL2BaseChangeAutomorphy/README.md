@@ -16,17 +16,52 @@ One exit from this directory is [DegreeInduction](DegreeInduction.lean), importe
 
 [GL2BaseChangeAutomorphy/DegreeInduction](DegreeInduction.lean) → [Statements/BaseChangeGL2](../../../AdmissibleClasses/Statements/BaseChangeGL2.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeInduction.lean](DegreeInduction.lean#L185) at line 185
+## Statement of `pole_ne`
 
-~~~lean
-theorem asm (I : AutomorphicTensorProduct.In) : Asm := fun sb m1 m2 o2 iz ne hv ht a1 mv el b1 ie g sp de k _ _ hB D L _ h hs => by
-~~~
+In this directory, [GL2BaseChangeAutomorphy.GammaFactorProducts](GammaFactorProducts.lean#L172) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStatement.lean](InductionStatement.lean#L183) at line 183
+- $\lbrace y : \mathbb{C} \rbrace$
 
-~~~lean
-theorem entirePartialLFunctions_holds (I : AutomorphicTensorProduct.In) : EntirePartialLFunctions := by
-~~~
+- $( h : \mathsf{pole} \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{pole} \thinspace y = 1 \land \exists n : \mathbb{N} , y = - n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_ne
+    {y : ℂ}
+    (h : pole y ≠ 0) :
+    pole y = 1 ∧ ∃ n : ℕ, y = -n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionStatement"]
+    m1["GammaFactorProducts"]
+    m2["TateIntegralConvergence"]
+    m3["Main"]
+    m4["AssemblyPart01"]
+    m5["InfinitesimalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GL2BaseChangeAutomorphy.InductionStatement](InductionStatement.lean) · [GL2BaseChangeAutomorphy.GammaFactorProducts](GammaFactorProducts.lean) · [GL2BaseChangeAutomorphy.TateIntegralConvergence](TateIntegralConvergence.lean) · [GammaFactors.Main](../../LFunctions/GammaFactors/Main.lean) · [GL2BaseChangeAutomorphy.AssemblyPart01](AssemblyPart01.lean) · [GL2BaseChangeAutomorphy.InfinitesimalCharacters](InfinitesimalCharacters.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [GL2BaseChangeAutomorphy/TestFunctions](TestFunctions.lean) → [ConverseNiceness/GeneralPolynomialGrowth](../../../../ArtinConjecture/GaloisFields/LFunctions/ConverseNiceness/GeneralPolynomialGrowth.lean) |
 | Icosahedral | 1 | [GL2BaseChangeAutomorphy/InductionStatement](InductionStatement.lean) → [Icosahedral/TotallyComplexTemperedness](../../../Icosahedral/TotallyComplexTemperedness.lean) |
 | LFunctions | 1 | [GL2BaseChangeAutomorphy/VoronoiTateStatement](VoronoiTateStatement.lean) → [GL2ConverseTheorem/Main](../../LFunctions/GL2ConverseTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

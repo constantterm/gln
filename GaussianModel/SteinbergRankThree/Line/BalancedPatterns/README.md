@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [AllRan
 
 [BalancedPatterns/Existence](Existence.lean) → [Descent/GaussianMarks](../../../AllRanks/Descent/GaussianMarks.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L106) at line 106
+## Statement of `exists_tail`
 
-~~~lean
-theorem Balanced.exists_image {d δ ρ} {P : Pattern L (Fin d → ℝ)} (b : Balanced P δ ρ) (φ : Emb L L') (n : ∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) :
-~~~
+In this directory, [BalancedPatterns.GaussianModel](GaussianModel.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $( h : \rho \in \mathsf{Set} . \mathsf{Ioo} \thinspace 0 \thinspace 1 )$
 
-~~~lean
-theorem Balanced.le {P : Pattern L (Fin d → ℝ)} {δ ρ} (b : Balanced P δ ρ) {Ω : Lin} [Tensor Ω] (j : SitedFieldEmbedding L Ω) (Y : Ω.Sub Unit) :
-~~~
+The conclusion is
+
+$$
+\exists t , \mathsf{tail} \thinspace t = \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tail
+    (h : ρ ∈ Set.Ioo 0 1) :
+    ∃ t, tail t = ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteModel"]
+    m1["GaussianModel"]
+    m2["GaussianModelDigits"]
+    m3["Existence"]
+    m4["LeadingDigitReadingMarks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Patterns.FiniteModel](../../../MaassForms/TwoLegs/Patterns/FiniteModel.lean) · [BalancedPatterns.GaussianModel](GaussianModel.lean) · [Patterns.GaussianModelDigits](../../../MaassForms/TwoLegs/Patterns/GaussianModelDigits.lean) · [BalancedPatterns.Existence](Existence.lean) · [ManySolutions.LeadingDigitReadingMarks](../../../SteinbergForms/Theta/ManySolutions/LeadingDigitReadingMarks.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [BalancedPatterns/Existence](Existence.lean) → [Descent/GaussianMarks](../../../AllRanks/Descent/GaussianMarks.lean) |
 | Dilation | 1 | [BalancedPatterns/Defs](Defs.lean) → [Dilation/Main](../Dilation/Main.lean) |
 | SteinbergForms | 1 | [BalancedPatterns/GaussianModel](GaussianModel.lean) → [ManySolutions/LeadingDigitReadingMarks](../../../SteinbergForms/Theta/ManySolutions/LeadingDigitReadingMarks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

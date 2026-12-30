@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part21/Main/
 
 [LemmasPart12/Part02](Part02.lean) → [Main/Part03](../../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `conj_relation_iff_eq_action`
 
-~~~lean
-theorem genusClaim_one_of_lemmas (sq : SubquotientClaim) (lq : SecondCurveClaim) (vq : LocalDataTransfer) (lm : FirstCurveClaim) (c0 : C0) (c1 : C1) (wq : FifthTripodClaim) (vg : SixthTripodClaim) (ea :…
-~~~
+In this directory, [LemmasPart12.Part11](Part11.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L21) at line 21
+- $\lbrace e : E \rbrace$
 
-~~~lean
-theorem k0_of : K0 := by
-~~~
+- $\lbrace x \thinspace y : P \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{ActionSendsTo} \thinspace X \thinspace e \thinspace x \thinspace y \leftrightarrow y = \mathsf{KernelConj} \thinspace X \thinspace e \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_relation_iff_eq_action
+    {e : E}
+    {x y : P} :
+    ActionSendsTo X e x y ↔ y = KernelConj X e x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationOnKernel"]
+    m1["Part11"]
+    m2["UniversalCharacter"]
+    m3["Part22"]
+    m4["Part12"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalInertia.ConjugationOnKernel](../../../CuspidalExtensions/CuspidalInertia/ConjugationOnKernel.lean) · [LemmasPart12.Part11](Part11.lean) · [Cohomology.UniversalCharacter](../../../IrreducibleLayers/SurfaceGroupCase/Cohomology/UniversalCharacter.lean) · [SectionOne.Part22](../../SectionOne/Part22.lean) · [LemmasPart12.Part12](Part12.lean) · [LemmasPart11.Part08](../LemmasPart11/Part08.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart13 | 3 | [LemmasPart12/Part07](Part07.lean) → [LemmasPart13/Part02](../LemmasPart13/Part02.lean) |
 | LemmasPart14 | 1 | [LemmasPart12/Part07](Part07.lean) → [LemmasPart14/Part02](../LemmasPart14/Part02.lean) |
 | Part20 | 1 | [LemmasPart12/Part06](Part06.lean) → [Lemmas/Part19](../../Part20/Part01/Lemmas/Part19.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

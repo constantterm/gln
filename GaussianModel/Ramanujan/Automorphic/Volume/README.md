@@ -16,17 +16,47 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [Proofs
 
 [Volume/Reduction](Reduction.lean) → [Round/Part09](../../../../AutomorphicForms/GeneralLinear/Proofs/Round/Part09.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L124) at line 124
+## Statement of `exists_lower`
 
-~~~lean
-theorem reductionSL : ∃ C : Set (AdelicSpecialLinear n E), IsCompact C ∧ ∀ g, ∃ γ t h, Antitone t ∧ ∃ c ∈ C, g = globalSL γ * torusSL E t h * c := by
-~~~
+In this directory, [Volume.Reduction](Reduction.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L48) at line 48
+- $( g : \mathsf{GA} \thinspace n \thinspace E )$
 
-~~~lean
-@[simp] theorem toGL_torusSL (t : Fin n → ℝ) (h) : (torusSL E t h).toGL = torus E t := Units.ext rfl
-~~~
+The conclusion is
+
+$$
+\exists b , \forall \gamma \thinspace m , \mathsf{Fits} \thinspace ( \mathsf{global} \thinspace \gamma \cdot g ) \thinspace m \to \forall i , b \le m \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lower
+    (g : GA n E) :
+    ∃ b, ∀ γ m, Fits (global γ * g) m → ∀ i, b ≤ m i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NoShortVectors"]
+    m1["Reduction"]
+    m2["Main"]
+    m3["Part09"]
+    m4["ModerateGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Volume.NoShortVectors](NoShortVectors.lean) · [Volume.Reduction](Reduction.lean) · [Volume.Main](Main.lean) · [Round.Part09](../../../../AutomorphicForms/GeneralLinear/Proofs/Round/Part09.lean) · [BoundedForms.ModerateGrowth](../BoundedForms/ModerateGrowth.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedForms | 2 | [Volume/Reduction](Reduction.lean) → [BoundedForms/ModerateGrowth](../BoundedForms/ModerateGrowth.lean) |
 | Spectrum | 2 | [Volume/Main](Main.lean) → [Spectrum/OrbitMean](../Spectrum/OrbitMean.lean) |
 | AutomorphicForms | 1 | [Volume/Reduction](Reduction.lean) → [Round/Part09](../../../../AutomorphicForms/GeneralLinear/Proofs/Round/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

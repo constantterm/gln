@@ -16,17 +16,49 @@ One exit from this directory is [ChevalleyCongruenceTheorem](ChevalleyCongruence
 
 [RankinSelbergPairs/ChevalleyCongruenceTheorem](ChevalleyCongruenceTheorem.lean) → [ClassicalForms/ChevalleyUnits](../../../../../Results/AllFields/ClassicalForms/ChevalleyUnits.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChevalleyCongruenceTheorem.lean](ChevalleyCongruenceTheorem.lean#L49) at line 49
+## Statement of `exists_one`
 
-~~~lean
-theorem s_chevalley (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] : St_chevalley K := by
-~~~
+In this directory, [RankinSelbergPairs.LocalLemmas](LocalLemmas.lean#L292) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $( h : W \ne 0 )$
 
-~~~lean
-theorem result (t : AdelicTransferComparison.Transfers) : Result :=
-~~~
+The conclusion is
+
+$$
+\exists W^{\prime} \in \mathsf{translates} \thinspace W , W^{\prime} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one
+    (h : W ≠ 0) :
+    ∃ W' ∈ translates W, W' 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InjectivityStatement"]
+    m1["LocalLemmas"]
+    m2["Main"]
+    m3["RankinSelbergFactors"]
+    m4["HoweVectors"]
+    m5["DeepHeckeCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergPairs.InjectivityStatement](InjectivityStatement.lean) · [RankinSelbergPairs.LocalLemmas](LocalLemmas.lean) · [GodementJacquetRankinSelberg.Main](../GodementJacquetRankinSelberg/Main.lean) · [GodementJacquetRankinSelberg.RankinSelbergFactors](../GodementJacquetRankinSelberg/RankinSelbergFactors.lean) · [RankinSelbergPairs.HoweVectors](HoweVectors.lean) · [RankinSelbergPairs.DeepHeckeCharacters](DeepHeckeCharacters.lean)
 
 ## Files here
 
@@ -94,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 3 | [RankinSelbergPairs/ChevalleyCongruenceTheorem](ChevalleyCongruenceTheorem.lean) → [LocalArtinMap/GrunwaldWang](../../ClassFieldTheory/LocalArtinMap/GrunwaldWang.lean) |
 | LocalFields | 2 | [RankinSelbergPairs/Main](Main.lean) → [Completions/PadicEmbeddings](../../LocalFields/Completions/PadicEmbeddings.lean) |
 | AutomorphicForms | 1 | [RankinSelbergPairs/TwistFactors](TwistFactors.lean) → [SolubleFields/DeepTwistLocalConstants](../../AutomorphicForms/SolubleFields/DeepTwistLocalConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

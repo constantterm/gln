@@ -16,17 +16,53 @@ One exit from this directory is [Basic](Basic.lean), imported by [AbelianVarieti
 
 [Isogenies/Basic](Basic.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L225) at line 225
+## Statement of `hom_bot`
 
-~~~lean
-theorem AbelianUniformBounds.P.is1 (hZH : AbelianUniformBounds.CoherentResidueProperties) : AbelianUniformBounds.IS1 := by
-~~~
+In this directory, [Isogenies.Conjugation](Conjugation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L223) at line 223
+- $\lbrace L : \mathsf{Sys} \thinspace \Gamma \thinspace \iota \rbrace$
 
-~~~lean
-theorem AbelianUniformBounds.P.is2 (zh : AbelianUniformBounds.CoherentResidueProperties) (_is1 : AbelianUniformBounds.IS1) : AbelianUniformBounds.ConjugationAlongIsogenies := by
-~~~
+- $\lbrace L^{\prime} : \mathsf{Sys} \thinspace \Gamma \thinspace \kappa \rbrace$
+
+- $\lbrace a : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{Hom} \thinspace L \thinspace L^{\prime} \thinspace \bot \leftrightarrow \mathsf{zc} \thinspace \mathbb{R} \thinspace a \cdot L . j = L^{\prime} . j \cdot \mathsf{zc} \thinspace \mathbb{R} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_bot
+    {L : Sys Γ ι}
+    {L' : Sys Γ κ}
+    {a : Matrix κ ι ℤ} :
+    a ∈ Hom L L' ⊥ ↔ zc ℝ a * L.j = L'.j * zc ℝ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMarkingStatements"]
+    m1["Conjugation"]
+    m2["UniformBounds.Main"]
+    m3["Adjoint"]
+    m4["TeichmullerForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UniformBounds.LatticeMarkingStatements](../LatticeMarkingStatements.lean) · [Isogenies.Conjugation](Conjugation.lean) · [UniformBounds.Main](../Main.lean) · [Endomorphisms.Adjoint](../Endomorphisms/Adjoint.lean) · [TeichmullerForms.Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 7 | [Isogenies/Basic](Basic.lean) → [UniformBounds/Main](../Main.lean) |
 | RelativeMain.lean | 1 | [Isogenies/Basic](Basic.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

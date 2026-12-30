@@ -16,17 +16,51 @@ One exit from this directory is [WeilTraceSum](WeilTraceSum.lean), imported by [
 
 [AutomorphicFamilies/WeilTraceSum](WeilTraceSum.lean) → [Assembly/ArtinTheorems](../../../AllFields/EveryField/Assembly/ArtinTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilTraceSum.lean](WeilTraceSum.lean#L246) at line 246
+## Statement of `ae`
 
-~~~lean
-theorem singleFormBaseChangeReduction_holds : ArtinGalois.LocalConstantInductionReductions.SingleFormBaseChangeReduction := fun _ M B O => let ⟨_, _, _, L⟩ := M.llc.2.2.1; WeilTraceSum.main B M O L
-~~~
+In this directory, [AutomorphicFamilies.WeilTraceSum](WeilTraceSum.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilTraceFamilies.lean](WeilTraceFamilies.lean#L124) at line 124
+- $\lbrace a \thinspace b : \mathsf{Dat} \thinspace F \rbrace$
 
-~~~lean
-theorem core (indep : ∀ A A' : Multiset (Tr ℚ), (∀ c ∈ A + A', C c) → D A.sum = D A'.sum → A = A') (fin : S.Finite) (ut : ∀ v ∉ S, IsUnramifiedTraceAt t v)
-~~~
+Here $\mathbf{N1}$ denotes `EqAtAlmostAllPlaces`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace b \leftrightarrow \mathsf{germ} \thinspace a = \mathsf{germ} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ae
+    {a b : Dat F} :
+    EqAtAlmostAllPlaces a b ↔ germ a = germ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilTraceFamilies"]
+    m1["WeilTraceSum"]
+    m2["SolvableCase"]
+    m3["StrongArtin"]
+    m4["ArtinTheorems"]
+    m5["VaryingPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphicFamilies.WeilTraceFamilies](WeilTraceFamilies.lean) · [AutomorphicFamilies.WeilTraceSum](WeilTraceSum.lean) · [BaseChange.SolvableCase](../../../GaloisFields/Assembly/BaseChange/SolvableCase.lean) · [StrongArtinGalois.StrongArtin](../../../GaloisFields/Assembly/StrongArtinGalois/StrongArtin.lean) · [Assembly.ArtinTheorems](../../../AllFields/EveryField/Assembly/ArtinTheorems.lean) · [Assembly.VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean)
 
 ## Subdirectories
 
@@ -135,5 +169,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 4 | [AutomorphicFamilies/WeilTraceSum](WeilTraceSum.lean) → [Assembly/ArtinTheorems](../../../AllFields/EveryField/Assembly/ArtinTheorems.lean) |
 | AllFieldsProofs | 3 | [AutomorphicFamilies/LocalCorrespondenceExists](LocalCorrespondenceExists.lean) → [IrreducibleWeilDeligne/Main](../../../AllFieldsProofs/AdelicLevels/IrreducibleWeilDeligne/Main.lean) |
 | EpsilonFactors | 2 | [AutomorphicFamilies/EpsilonChangeOfCharacter](EpsilonChangeOfCharacter.lean) → [EpsilonFactors/EpsilonValue](../EpsilonFactors/EpsilonValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

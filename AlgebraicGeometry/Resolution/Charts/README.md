@@ -16,17 +16,55 @@ One exit from this directory is [BlowupSmoothness](BlowupSmoothness.lean), impor
 
 [Charts/BlowupSmoothness](BlowupSmoothness.lean) → [ProperCorrespondences/HironakaChowLemma](../../../Results/AllFields/ProperCorrespondences/HironakaChowLemma.lean) → [ProperCorrespondences/Main](../../../Results/AllFields/ProperCorrespondences/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BlowupSmoothness.lean](BlowupSmoothness.lean#L93) at line 93
+## Statement of `mem_liftFinset`
 
-~~~lean
-theorem smooth_comp_of_isBlowup_nil [Smooth p]
-~~~
+In this directory, [Charts.BlowupModel](BlowupModel.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlowupChartRules.lean](BlowupChartRules.lean#L635) at line 635
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem bijective_presQuotHom (B : BlowupChart π c S s) (hU : IsAffineOpen U)
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace m ) )$
+
+- $( x : \mathsf{ULift} . \lbrace u \rbrace \thinspace ( \mathsf{Fin} \thinspace m ) )$
+
+The conclusion is
+
+$$
+x \in \mathsf{liftFinset} . \lbrace u \rbrace \thinspace m \thinspace S \leftrightarrow x . \mathsf{down} \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_liftFinset
+    {m : ℕ}
+    (S : Finset (Fin m))
+    (x : ULift.{u} (Fin m)) :
+    x ∈ liftFinset.{u} m S ↔ x.down ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChartSubst"]
+    m1["BlowupModel"]
+    m2["CoordChart"]
+    m3["BlowupBasic"]
+    m4["BlowupChart"]
+    m5["BlowupDerivEstimate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Charts.ChartSubst](ChartSubst.lean) · [Charts.BlowupModel](BlowupModel.lean) · [Charts.CoordChart](CoordChart.lean) · [Blowup.BlowupBasic](../Blowup/BlowupBasic.lean) · [Charts.BlowupChart](BlowupChart.lean) · [Derivations.BlowupDerivEstimate](../Derivations/BlowupDerivEstimate.lean)
 
 ## Files here
 
@@ -79,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaximalContact | 11 | [Charts/BlowupSmoothness](BlowupSmoothness.lean) → [MaximalContact/TuningSequence](../MaximalContact/TuningSequence.lean) |
 | Descent | 6 | [Charts/BlowupFlat](BlowupFlat.lean) → [Descent/FlatBaseChangeSeq](../Descent/FlatBaseChangeSeq.lean) |
 | Resolution | 5 | [Charts/BlowupSubscheme](BlowupSubscheme.lean) → [Resolution/KollarPrincipalization](../Resolution/KollarPrincipalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

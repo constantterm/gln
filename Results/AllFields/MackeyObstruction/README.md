@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [MackeyObstruction/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `mem_orb`
 
-~~~lean
-theorem SectionsAndComplements.Close.Gu.result : SectionsAndComplements.Close.Gu.Descents ∧ SectionsAndComplements.Close.Gu.Products :=
-~~~
+In this directory, [MackeyObstruction.CliffordCorrespondence](CliffordCorrespondence.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalityCriterion.lean](CuspidalityCriterion.lean#L114) at line 114
+- $\lbrace \pi \thinspace \pi^{\prime} : \mathbf{N1} \thinspace K \rbrace$
 
-~~~lean
-theorem products : Products := fun a ε rec L F _ _ => by
-~~~
+Here $\mathbf{N1}$ denotes `CuspidalRepresentation`.
+
+The conclusion is
+
+$$
+\pi^{\prime} \in \mathsf{orb} \thinspace L \thinspace F \thinspace \pi \leftrightarrow \pi^{\prime} \in \mathsf{orbit} \thinspace \mathsf{rec} \thinspace F \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orb
+    {π π' : CuspidalRepresentation K} :
+    π' ∈ orb L F π ↔ π' ∈ orbit rec F π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CliffordCounting"]
+    m1["CliffordCorrespondence"]
+    m2["Steps"]
+    m3["Main"]
+    m4["DescentOfSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MackeyObstruction.CliffordCounting](CliffordCounting.lean) · [MackeyObstruction.CliffordCorrespondence](CliffordCorrespondence.lean) · [MackeyObstruction.Steps](Steps.lean) · [MackeyObstruction.Main](Main.lean) · [MackeyObstruction.DescentOfSums](DescentOfSums.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [MackeyObstruction/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

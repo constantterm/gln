@@ -16,17 +16,53 @@ One exit from this directory is [AnalyticContinuation](AnalyticContinuation.lean
 
 [GodementJacquet/AnalyticContinuation](AnalyticContinuation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnalyticContinuation.lean](AnalyticContinuation.lean#L11) at line 11
+## Statement of `gvE`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → St_chr → St_aux → ClassFormIsLevelVector → AuxiliaryTestIntegralValue → GluedTestFunctionFourierTransform → AuxiliaryIntegralProperty → GodementJacquetCoefficientI…
-~~~
+In this directory, [GodementJacquet.LocalTranslation](LocalTranslation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L12) at line 12
+- $( u : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → RankinSelbergIntegrals.St_log → St_chr → St_ball → TruncatedZetaOperatorStability → LevelIffLocalLevel → LocalTransformsPreserveTestFunctio…
-~~~
+- $( y : G \thinspace k \thinspace n )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+( \mathsf{gv} \thinspace u \thinspace y ) . \mathsf{val} \thinspace a \thinspace b = \mathsf{pv} \thinspace u \thinspace ( y . \mathsf{val} \thinspace a \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gvE
+    (u : Pl k)
+    (y : G k n)
+    (a b : Fin n) :
+    (gv u y).val a b = pv u (y.val a b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuliAndShifts"]
+    m1["LocalTranslation"]
+    m2["TransposeMeasurable"]
+    m3["Modulus"]
+    m4["AnalyticContinuation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalZetaFunction.ModuliAndShifts](../../../LocalZetaFunction/ModuliAndShifts.lean) · [GodementJacquet.LocalTranslation](LocalTranslation.lean) · [GodementJacquet.TransposeMeasurable](TransposeMeasurable.lean) · [Levels.Modulus](../Levels/Modulus.lean) · [GodementJacquet.AnalyticContinuation](AnalyticContinuation.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 2 | [GodementJacquet/DeepTwistCharacters](DeepTwistCharacters.lean) → [GodementJacquet/CoprimePlacesDisjoint](../../GammaMultiplicativity/GodementJacquet/CoprimePlacesDisjoint.lean) |
 | Admissibility | 1 | [GodementJacquet/TwistedEulerProduct](TwistedEulerProduct.lean) → [Admissibility/UnramifiedCharacter](../Admissibility/UnramifiedCharacter.lean) |
 | ArchimedeanModels | 1 | [GodementJacquet/TwistedEulerProduct](TwistedEulerProduct.lean) → [PoissonSummation/SchwartzFunctions](../../ArchimedeanModels/LFunctions/PoissonSummation/SchwartzFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

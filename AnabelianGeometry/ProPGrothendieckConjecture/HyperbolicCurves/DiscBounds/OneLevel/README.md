@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Open/Pa
 
 [OneLevel/Main](Main.lean) → [Open/Part01](../../Assembly/Open/Part01.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L129) at line 129
+## Statement of `k0_kf`
 
-~~~lean
-theorem k0_of (hR : RestrictionCompositionFormRules ∧ OrderOfZeroOfForms ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ GeneratorsAndCharacterOnLine) (st : ST) (s0 : S0) (s1p : S1') (s2p : S2') (s3 : S3…
-~~~
+In this directory, [OneLevel.SheetBound](SheetBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SheetBound.lean](SheetBound.lean#L101) at line 101
+- $\lbrace \Gamma : \mathsf{Subgroup} \thinspace X . \mathsf{Au} \rbrace$
 
-~~~lean
-theorem norm_mul_norm_le_pow_twelve (co : RestrictionCompositionFormRules) {l} (z : NodalCurveWithGroup.IsCharacterCocyclePair N.toSubgroup 1 l) (n : ∀ u ∈ N, ‖l u‖ ≤ 1) : ‖ρ‖ * ‖A.bz 1 l V‖ ≤ p ^ 12 := by
-~~~
+- $\lbrace a : \mathsf{Qb} \thinspace p \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cu} . \mathsf{Kf} \thinspace \Gamma \leftrightarrow \forall s \in \Gamma , X . \mathsf{res} \thinspace s \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_kf
+    {Γ : Subgroup X.Au}
+    {a : Qb p} :
+    a ∈ Cu.Kf Γ ↔ ∀ s ∈ Γ, X.res s a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroFreePolynomial"]
+    m1["SheetBound"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OneLevel.ZeroFreePolynomial](ZeroFreePolynomial.lean) · [OneLevel.SheetBound](SheetBound.lean) · [OneLevel.Main](Main.lean) · [Open.Part01](../../Assembly/Open/Part01.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [OneLevel/Main](Main.lean) → [Open/Part01](../../Assembly/Open/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

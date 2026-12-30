@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RationalFrames/T
 
 [Wronskians/Main](Main.lean) → [TowerProperties/TowerLimit](../../Model/RationalFrames/TowerProperties/TowerLimit.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `exists_spread_base`
 
-~~~lean
-theorem wronskians (L : Limit E 𝒰 v (X · |>.frames) s) (lam : ∀ i, (X i).frames = frames (K i)) (small : ∀ i, S.nhd ⊆ (X i).nhd) (large : ∀ i, 1 ≤ s i) :
-~~~
+In this directory, [Wronskians.NarrowExtension](NarrowExtension.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedRankMaps.lean](BoundedRankMaps.lean#L108) at line 108
+- $( e : \mathsf{Edge} \thinspace V )$
 
-~~~lean
-theorem eventually_spread {h ε : ℝ} (z : 0 < h) (l : h < rate / (m + 1)) (e : 0 < ε) : ∀ᶠ n : ℕ in atTop, ∀ {t : Width} {w : Option (Fin n) → Width} {O},
-~~~
+- $( \delta \thinspace y \thinspace z \thinspace j )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{spread} \thinspace ( e . \mathsf{base} \thinspace \delta \thinspace y \thinspace j ) \thinspace ( e . \mathsf{base} \thinspace \delta \thinspace z \thinspace j ) \le \mathsf{spread} \thinspace ( y \thinspace v \thinspace j ) \thinspace ( z \thinspace v \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spread_base
+    (e : Edge V)
+    (δ y z j) :
+    ∃ v, spread (e.base δ y j) (e.base δ z j) ≤ spread (y v j) (z v j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CousinCutoff"]
+    m1["NarrowExtension"]
+    m2["DiagonalVanishing"]
+    m3["TriangleEdges"]
+    m4["ProductJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Wronskians.CousinCutoff](CousinCutoff.lean) · [Wronskians.NarrowExtension](NarrowExtension.lean) · [Wronskians.DiagonalVanishing](DiagonalVanishing.lean) · [LocalIdeals.TriangleEdges](../../Lamination/LocalIdeals/TriangleEdges.lean) · [Wronskians.ProductJets](ProductJets.lean)
 
 ## Subdirectories
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 1 | [Wronskians/Main](Main.lean) → [TowerProperties/TowerLimit](../../Model/RationalFrames/TowerProperties/TowerLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

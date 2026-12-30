@@ -16,17 +16,47 @@ One exit from this directory is [QuadraticMultiplier](QuadraticMultiplier.lean),
 
 [NormalizedTheta/QuadraticMultiplier](QuadraticMultiplier.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuadraticMultiplier.lean](QuadraticMultiplier.lean#L8) at line 8
+## Statement of `c_neg`
 
-~~~lean
-theorem thetaMultiplier_quadratic_and_normalisingRoot_affine : Qq := by
-~~~
+In this directory, [NormalizedTheta.CharacterUnit](CharacterUnit.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( y : T . \Lambda )$
 
-~~~lean
-theorem lFunctionRoots_of_theta_inputs (hQq : Qq) (hC0 : C0) (hS0a : S0a) (hS3 : S3) (hDv : Dv) : NormalisedThetaValuesBounded := by
-~~~
+The conclusion is
+
+$$
+T . c \thinspace ( - y ) = T . c \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_neg
+    (y : T.Λ) :
+    T.c (-y) = T.c y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CharacterUnit"]
+    m2["AffineCombination"]
+    m3["QuadraticMultiplier"]
+    m4["Conjunction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [NormalizedTheta.CharacterUnit](CharacterUnit.lean) · [NormalizedTheta.AffineCombination](AffineCombination.lean) · [NormalizedTheta.QuadraticMultiplier](QuadraticMultiplier.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelImages | 2 | [NormalizedTheta/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | NormalisedValues | 2 | [NormalizedTheta/PeriodShift](PeriodShift.lean) → [NormalisedValues/DegreeBoundValues](../NormalisedValues/DegreeBoundValues.lean) |
 | EigenSectionExistence | 1 | [NormalizedTheta/AffineCombination](AffineCombination.lean) → [EigenSectionExistence/Statements](../EigenSectionExistence/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

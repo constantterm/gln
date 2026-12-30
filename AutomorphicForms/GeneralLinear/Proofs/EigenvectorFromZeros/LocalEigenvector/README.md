@@ -16,17 +16,54 @@ One exit from this directory is [Centre](Centre.lean), imported by [GeneralLinea
 
 [LocalEigenvector/Centre](Centre.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centre.lean](Centre.lean#L27) at line 27
+## Statement of `eq_or_eq_one_of_mem_support_difference`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → SeriesCentralEigenfunction := by
-~~~
+In this directory, [LocalEigenvector.LevelInvariance](LevelInvariance.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L10) at line 10
+- $\lbrace H : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ExistsLocalZetaIntegralData → SeriesAgreeOnMirabolicLocus → AutomorphicGluingExists → WhittakerRayVectorExists → LocalZetaOfWhittakerRayVector → WhittakerRays.St_ml1 := by
-~~~
+- $[ \mathsf{Group} \thinspace H ]$
+
+- $\lbrace t \thinspace y : H \rbrace$
+
+- $( h : y \in ( \mathsf{dm} \thinspace t ) . \mathsf{support} )$
+
+The conclusion is
+
+$$
+y = t \lor y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_or_eq_one_of_mem_support_difference
+    {H : Type}
+    [Group H]
+    {t y : H}
+    (h : y ∈ (dm t).support) :
+    y = t ∨ y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnInvariance"]
+    m1["LevelInvariance"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalEigenvector.ColumnInvariance](ColumnInvariance.lean) · [LocalEigenvector.LevelInvariance](LevelInvariance.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -89,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalLevelBound | 4 | [LocalEigenvector/TorusReduction](TorusReduction.lean) → [HeckeOperator/Main](../../LocalLevelBound/HeckeOperator/Main.lean) |
 | RankinSelbergHolomorphy | 4 | [LocalEigenvector/DoubleCoset](DoubleCoset.lean) → [RankinSelbergHolomorphy/BoundedSupport](../RankinSelbergHolomorphy/BoundedSupport.lean) |
 | SphericalZetaIntegral | 4 | [LocalEigenvector/Main](Main.lean) → [Evaluation/CosetRepresentatives](../../SphericalZetaIntegral/Evaluation/CosetRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

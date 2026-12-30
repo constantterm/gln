@@ -16,17 +16,45 @@ One exit from this directory is [Image](Image.lean), imported by [Existence/Cons
 
 [VonNeumannAlgebra/Image](Image.lean) → [Constants/Field](../Constants/Field.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Image.lean](Image.lean#L135) at line 135
+## Statement of `exists_small`
 
-~~~lean
-theorem dist_push_le (f : Matrix κ ι N) (A B) : dist (push f A) (push f B) ≤ dist A B := add_le_add (excess_push_le ..) (excess_push_le ..)
-~~~
+In this directory, [VonNeumannAlgebra.Factor](Factor.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factor.lean](Factor.lean#L156) at line 156
+- $( p : 0 \lt c )$
 
-~~~lean
-theorem exists_le_rk (p : 0 ≤ c) (h : c ≤ rk A) : ∃ B ≤ A, rk B = c := (exists_between_rk bot_le (by simpa [rk_bot]) h).imp fun _ => And.right
-~~~
+The conclusion is
+
+$$
+\exists A : \mathsf{Sp} \thinspace N , 0 \lt \mathsf{rk} \thinspace A \land \mathsf{rk} \thinspace A \lt c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (p : 0 < c) :
+    ∃ A : Sp N, 0 < rk A ∧ rk A < c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialTrace"]
+    m1["Factor"]
+    m2["PackingsAndExchanges"]
+    m3["FixedFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[VonNeumannAlgebra.PartialTrace](PartialTrace.lean) · [VonNeumannAlgebra.Factor](Factor.lean) · [Constants.PackingsAndExchanges](../Constants/PackingsAndExchanges.lean) · [Gates.FixedFields](../../Nullstellensatz/Gates/FixedFields.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalFamilies | 3 | [VonNeumannAlgebra/Image](Image.lean) → [RationalFamilies/FolnerCount](../RationalFamilies/FolnerCount.lean) |
 | TracialUltrapower | 2 | [VonNeumannAlgebra/PartialTrace](PartialTrace.lean) → [TracialUltrapower/Lift](../TracialUltrapower/Lift.lean) |
 | Defs.lean | 1 | [VonNeumannAlgebra/Subspace](Subspace.lean) → [Existence/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

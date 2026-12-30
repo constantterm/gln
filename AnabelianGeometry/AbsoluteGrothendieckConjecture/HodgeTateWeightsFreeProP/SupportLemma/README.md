@@ -16,17 +16,66 @@ One exit from this directory is [CoverLemmas](CoverLemmas.lean), imported by [Se
 
 [SupportLemma/CoverLemmas](CoverLemmas.lean) → [Assembly/TwistedJetTheorem](../../SenOperatorOnFunctions/Assembly/TwistedJetTheorem.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverLemmas.lean](CoverLemmas.lean#L68) at line 68
+## Statement of `levelSubgroup_conj_mem`
 
-~~~lean
-theorem levelSubgroup_isOpen (hab : abelianizationCoordinates p) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F]
-~~~
+In this directory, [SupportLemma.CoverLemmas](CoverLemmas.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedHomsOffWalls.lean](CrossedHomsOffWalls.lean#L111) at line 111
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem scaledAddCharOnTop_ne_one (hp2 : p ≠ 2) {n : ℕ} (hn : 1 ≤ n) (δ : F →* Multiplicative ℤ_[p])
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $( m : \mathbb{N} )$
+
+- $( g \thinspace u : F )$
+
+- $( \mathsf{hu} : u \in \mathbf{N2} \thinspace p \thinspace F \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `zmodPrimePowHomKernel`.
+
+The conclusion is
+
+$$
+g \cdot u \cdot g^{-1} \in \mathbf{N2} \thinspace p \thinspace F \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_conj_mem
+    {F : Type}
+    [Group F]
+    [TopologicalSpace F]
+    (m : ℕ)
+    (g u : F)
+    (hu : u ∈ zmodPrimePowHomKernel p F m) :
+    g * u * g⁻¹ ∈ zmodPrimePowHomKernel p F m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Abelianisation"]
+    m1["CoverLemmas"]
+    m2["CoverStatement"]
+    m3["Support"]
+    m4["TwistedJetTheorem"]
+    m5["WeightEigenvalue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupportLemma.Abelianisation](Abelianisation.lean) · [SupportLemma.CoverLemmas](CoverLemmas.lean) · [SupportLemma.CoverStatement](CoverStatement.lean) · [SupportLemma.Support](Support.lean) · [Assembly.TwistedJetTheorem](../../SenOperatorOnFunctions/Assembly/TwistedJetTheorem.lean) · [MarkedLine.WeightEigenvalue](../../../ProPGrothendieckConjecture/MarkedLine/WeightEigenvalue.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 1 | [SupportLemma/CoverLemmas](CoverLemmas.lean) → [MarkedLine/WeightEigenvalue](../../../ProPGrothendieckConjecture/MarkedLine/WeightEigenvalue.lean) |
 | SenOperatorOnFunctions | 1 | [SupportLemma/CoverLemmas](CoverLemmas.lean) → [Assembly/TwistedJetTheorem](../../SenOperatorOnFunctions/Assembly/TwistedJetTheorem.lean) |
 | TowersAndLogarithmicForms | 1 | [SupportLemma/CrossedHomsOffWalls](CrossedHomsOffWalls.lean) → [WeightSum/Main](../../TowersAndLogarithmicForms/WeightSum/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

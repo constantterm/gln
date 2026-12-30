@@ -16,17 +16,47 @@ One exit from this directory is [RegularSequences](RegularSequences.lean), impor
 
 [Family/RegularSequences](RegularSequences.lean) → [Dimension/RegularSequences](../RegularSequences.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RegularSequences.lean](RegularSequences.lean#L113) at line 113
+## Statement of `homog_mem`
 
-~~~lean
-theorem weaklyRegular_powers (h : IsWeaklyRegular M s) (e : List.Forall₂ (fun a b => ∃ n : ℕ, b = a ^ n) s t) : IsWeaklyRegular M t := by
-~~~
+In this directory, [Family.HorizontalPoints](HorizontalPoints.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChangeArcs.lean](BaseChangeArcs.lean#L118) at line 118
+- $( h : x \in P . \mathsf{zeros} \thinspace ( F . \mathsf{ideal} \thinspace c ) )$
 
-~~~lean
-theorem FlatAt.extend (h : F.FlatAt P.A c) {a : ι → PowerSeries k} (e : ∀ i, (a i).constantCoeff = c i) :
-~~~
+The conclusion is
+
+$$
+( F . \mathsf{homog} \thinspace p ) . \mathsf{val} \in x . \mathsf{ideal} \leftrightarrow p . \mathsf{eval} \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homog_mem
+    (h : x ∈ P.zeros (F.ideal c)) :
+    (F.homog p).val ∈ x.ideal ↔ p.eval c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericFreeness"]
+    m1["HorizontalPoints"]
+    m2["ClosedMaps"]
+    m3["Family"]
+    m4["SurjectiveFibres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Family.GenericFreeness](GenericFreeness.lean) · [Family.HorizontalPoints](HorizontalPoints.lean) · [Dimension.ClosedMaps](../ClosedMaps.lean) · [Dimension.Family](../Family.lean) · [Family.SurjectiveFibres](SurjectiveFibres.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cycles | 1 | [Family/RegularSequences](RegularSequences.lean) → [Hypersurface/RegularSequence](../../../Cycles/Hypersurface/RegularSequence.lean) |
 | Lefschetz | 1 | [Family/SurjectiveFibres](SurjectiveFibres.lean) → [Lefschetz/GenericFibre](../../Lefschetz/GenericFibre.lean) |
 | RegularSequences.lean | 1 | [Family/RegularSequences](RegularSequences.lean) → [Dimension/RegularSequences](../RegularSequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

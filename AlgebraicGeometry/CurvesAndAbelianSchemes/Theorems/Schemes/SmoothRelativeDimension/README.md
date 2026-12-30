@@ -16,17 +16,57 @@ One exit from this directory is [KrullDimensionUpperBound](KrullDimensionUpperBo
 
 [SmoothRelativeDimension/KrullDimensionUpperBound](KrullDimensionUpperBound.lean) → [GroupSchemes/GroupLaws](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/GroupLaws.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KrullDimensionUpperBound.lean](KrullDimensionUpperBound.lean#L207) at line 207
+## Statement of `exists_not_isNilpotent`
 
-~~~lean
-theorem AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le
-~~~
+In this directory, [SmoothRelativeDimension.OfIrreducible](OfIrreducible.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullFibreDimension.lean](KrullFibreDimension.lean#L45) at line 45
+- $\lbrace S : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_preimage_singleton_eq
-~~~
+- $[ \mathsf{CommRing} \thinspace S ]$
+
+- $[ \mathsf{Nontrivial} \thinspace S ]$
+
+- $\lbrace s : \mathsf{Set} \thinspace S \rbrace$
+
+- $( \mathsf{hs} : \mathsf{Ideal} . \mathsf{span} \thinspace s = \top )$
+
+The conclusion is
+
+$$
+\exists t \in s , \neg \mathsf{IsNilpotent} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not_isNilpotent
+    {S : Type u}
+    [CommRing S]
+    [Nontrivial S]
+    {s : Set S}
+    (hs : Ideal.span s = ⊤) :
+    ∃ t ∈ s, ¬IsNilpotent t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["OfIrreducible"]
+    m2["JacobianProperFinite<br/>IndexAbelianSubvariety"]
+    m3["SmoothIrreducible<br/>FibresOpen"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SmoothRelativeDimension.OfIrreducible](OfIrreducible.lean) · [AlgebraicGroupStructure.JacobianProperFiniteIndexAbelianSubvariety](../AlgebraicGroupStructure/JacobianProperFiniteIndexAbelianSubvariety.lean) · [GeometricProperties.SmoothIrreducibleFibresOpen](../GeometricProperties/SmoothIrreducibleFibresOpen.lean)
 
 ## Files here
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 7 | [SmoothRelativeDimension/SectionStalkDiscreteValuation](SectionStalkDiscreteValuation.lean) → [SmoothProperCurve/FiniteMapUnitDegree](../../Curves/SmoothProperCurve/FiniteMapUnitDegree.lean) |
 | AlgebraicGroupStructure | 5 | [SmoothRelativeDimension/KrullDimensionLowerBound](KrullDimensionLowerBound.lean) → [AlgebraicGroupStructure/JacobianSmoothIdentityComponentPerfectField](../AlgebraicGroupStructure/JacobianSmoothIdentityComponentPerfectField.lean) |
 | GeometricProperties | 3 | [SmoothRelativeDimension/KrullDimensionLowerBound](KrullDimensionLowerBound.lean) → [GeometricProperties/SmoothIrreducibleFibresOpen](../GeometricProperties/SmoothIrreducibleFibresOpen.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [EigenvalueSum](EigenvalueSum.lean), imported by
 
 [Eigenfunctions/EigenvalueSum](EigenvalueSum.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EigenvalueSum.lean](EigenvalueSum.lean#L86) at line 86
+## Statement of `action_inv_apply_action₃_atEveryPrime`
 
-~~~lean
-theorem senEigenvectors_of_senTheoryOnInertia_atEveryPrime : SenTheoryOnInertiaAtEveryPrime → SenEigenvectorsAtEveryPrime := by
-~~~
+In this directory, [Eigenfunctions.WeightEigenfunctions](WeightEigenfunctions.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L14) at line 14
+- $( e : X . E )$
 
-~~~lean
-theorem polynomial_two_of_isZeroExtendedHom_atEveryPrime (U : Subgroup X.Q) (f : X.F) (hf : IsZeroExtendedHom U f) : IsKilledByAugmentationPowerAtEveryPrime U 2 f := by
-~~~
+- $( q : X . Q )$
+
+The conclusion is
+
+$$
+X . \kappa \thinspace e^{-1} \thinspace ( X . \kappa \thinspace e \thinspace q ) = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem action_inv_apply_action₃_atEveryPrime
+    (e : X.E)
+    (q : X.Q) :
+    X.κ e⁻¹ (X.κ e q) = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.Eigenfunctions.WeightEigenfunctions"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.Eigenfunctions.WeightEigenfunctions"]
+    m3["SumOfConjugates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [Eigenfunctions.WeightEigenfunctions](WeightEigenfunctions.lean) · [Eigenfunctions.WeightEigenfunctions](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Eigenfunctions/WeightEigenfunctions.lean) · [UniformAction.SumOfConjugates](../UniformAction/SumOfConjugates.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Monodromy | 3 | [Eigenfunctions/EigenvalueSum](EigenvalueSum.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) |
 | UniformAction | 1 | [Eigenfunctions/WeightEigenfunctions](WeightEigenfunctions.lean) → [UniformAction/SumOfConjugates](../UniformAction/SumOfConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

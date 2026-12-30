@@ -16,17 +16,50 @@ One exit from this directory is [AffineModels/TameInertia](AffineModels/TameIner
 
 [AffineModels/TameInertia](AffineModels/TameInertia.lean) → [Lemmas/Part30](../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AffineModels/TameInertia.lean](AffineModels/TameInertia.lean#L111) at line 111
+## Statement of `exists_proj_last_eq_of_movingCuspTower`
 
-~~~lean
-theorem uniqueGaussPointNoInertia_of (ga : GaussPoints₂) (gu : PowerBasisAtGaussPoints) : UniqueGaussPointNoInertia := by
-~~~
+In this directory, [MarkedExtensions.InnerConjugation](InnerConjugation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineModels/Part05.lean](AffineModels/Part05.lean#L59) at line 59
+- $( t : \mathbf{N1} \thinspace X \thinspace r \thinspace Y )$
 
-~~~lean
-theorem gaussPoints_holds : GaussPoints₂ := fun K L _ _ _ _ x t O => ⟨exists_gaussPoint t O, fun R G => ⟨fun f => by
-~~~
+- $( q : X . F )$
+
+Here $\mathbf{N1}$ denotes `MovingCuspTower`.
+
+The conclusion is
+
+$$
+\exists y , t . \mathsf{pj} \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace r ) \thinspace ( Y . M . j \thinspace y ) = X . M . j \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_proj_last_eq_of_movingCuspTower
+    (t : MovingCuspTower X r Y)
+    (q : X.F) :
+    ∃ y, t.pj (Fin.last r) (Y.M.j y) = X.M.j q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MapToFibre"]
+    m1["InnerConjugation"]
+    m2["FibreCuspStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedExtensions.MapToFibre](MapToFibre.lean) · [MarkedExtensions.InnerConjugation](InnerConjugation.lean) · [MarkedExtensions.FibreCuspStatements](FibreCuspStatements.lean) · [MarkedExtensions.Main](Main.lean)
 
 ## Subdirectories
 
@@ -101,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 15 | [FieldTheory/Part01](FieldTheory/Part01.lean) → [LemmasNineteen/Part12](../Curves/LemmasNineteen/Part12.lean) |
 | FourPuncturedLine | 5 | [AffineModels/Part05](AffineModels/Part05.lean) → [Tower/PointInLayer](../FourPuncturedLine/Tower/PointInLayer.lean) |
 | InfiniteGeometricImage | 4 | [CocycleExtension/Cocycles](UnipotentPart/CocycleExtension/Cocycles.lean) → [CommonKernel/LayerHomology](../InfiniteGeometricImage/WeightsOfLogarithms/CommonKernel/LayerHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

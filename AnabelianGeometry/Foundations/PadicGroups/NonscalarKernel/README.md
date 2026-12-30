@@ -16,17 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [NonscalarKernel/Defs](Defs.lean) → [AffineTowerLinear/Defs](../../FundamentalGroups/AffineTowerLinear/Defs.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `nonscalarKernelOverFractionField_holds`
 
-~~~lean
-class WRing (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [IsDomain R] [Algebra ℤ_[p] R]
-~~~
+In this directory, [NonscalarKernel.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `NonscalarKernelOverFractionField`.
 
-~~~lean
-theorem nonscalarKernelOverFractionField_holds : NonscalarKernelOverFractionField := groupLieImplicationFinite_holds compactGroupLogLieLattice_holds lieProjectionObstructionFinite_holds
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonscalarKernelOverFractionField_holds :
+    NonscalarKernelOverFractionField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["NonscalarKernel.Main"]
+    m2["PadicLieAlgebra.Main"]
+    m3["Logarithm.Main"]
+    m4["CommutatorSubmodule.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonscalarKernel.Gluing](Gluing.lean) · [NonscalarKernel.Main](Main.lean) · [PadicLieAlgebra.Main](../../LieTheory/PadicLieAlgebra/Main.lean) · [Logarithm.Main](../Logarithm/Main.lean) · [CommutatorSubmodule.Main](../../RepresentationTheory/CommutatorSubmodule/Main.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Logarithm | 2 | [NonscalarKernel/LogarithmLatticeDefs](LogarithmLatticeDefs.lean) → [Logarithm/PrimePowerCongruence](../Logarithm/PrimePowerCongruence.lean) |
 | FundamentalGroups | 1 | [NonscalarKernel/Defs](Defs.lean) → [AffineTowerLinear/Defs](../../FundamentalGroups/AffineTowerLinear/Defs.lean) |
 | LocalFields | 1 | [NonscalarKernel/Defs](Defs.lean) → [WittCoefficients/ModuleTopology](../../LocalFields/WittCoefficients/ModuleTopology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

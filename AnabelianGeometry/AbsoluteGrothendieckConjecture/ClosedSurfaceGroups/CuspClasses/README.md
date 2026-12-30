@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspClasses/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `cn_ne`
 
-~~~lean
-theorem cuspClassesNearAlongStep_of_hyps (hCu : CuspStatement p) (hIso : KernelClassesInvariant p) (hCL : ClassesOfPoint p) : CuspClassesNearAlongStep p := by
-~~~
+In this directory, [CuspClasses.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspSectionFamily.lean](CuspSectionFamily.lean#L11) at line 11
+- $\lbrace z : \mathsf{Pt} \thinspace M \rbrace$
 
-~~~lean
-theorem exists_cusp_section_finrank_eq_card (hM : MarkSys p α β y) (hC : CuspsOf X.x M.V y) :
-~~~
+- $\lbrace z^{\prime} : \mathsf{Pt} \thinspace M^{\prime} \rbrace$
+
+- $( s : \mathsf{Step} \thinspace z \thinspace z^{\prime} )$
+
+The conclusion is
+
+$$
+\exists v , z . \beta \thinspace ( s . \pi \thinspace v ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cn_ne
+    {z : Pt M}
+    {z' : Pt M'}
+    (s : Step z z') :
+    ∃ v, z.β (s.π v) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspSectionFamily"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ClosedSurfaceGroups.CuspClasses.Main"]
+    m2["IntermediateStatements"]
+    m3["FromExistence"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.CuspClasses.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspClasses.CuspSectionFamily](CuspSectionFamily.lean) · [CuspClasses.Main](Main.lean) · [Clusters.IntermediateStatements](../Clusters/IntermediateStatements.lean) · [ClosedSurfaceGroups.FromExistence](../FromExistence.lean) · [CuspClasses.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/CuspClasses/Main.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [CuspClasses/Main](Main.lean) → [CuspClasses/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/CuspClasses/Main.lean) |
 | FromExistence.lean | 1 | [CuspClasses/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

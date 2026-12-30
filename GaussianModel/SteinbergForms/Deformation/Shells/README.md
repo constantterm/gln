@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Deformation/Sect
 
 [Shells/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L254) at line 254
+## Statement of `inType_idx`
 
-~~~lean
-theorem Setup.nonempty_tubes : Nonempty (Tubes (blockOf c) S.q (S.φ.map S.toCl) (S.X.log.map S.e) S.Lifts) := by
-~~~
+In this directory, [Shells.QuasiLogarithms](QuasiLogarithms.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalGroupTubes.lean](FormalGroupTubes.lean#L31) at line 31
+- $\lbrace o \thinspace k \rbrace$
 
-~~~lean
-theorem nonempty_tubes {log : Germ ι ι Cl} (I : LinearIndependent Cl log) (h : ∀ b, log b ∈ Submodule.span Cl (S.lg '' {c | S.pr c = S.pr b}))
-~~~
+The conclusion is
+
+$$
+\mathsf{InType} \thinspace o \thinspace ( \mathsf{idx} \thinspace k ) \leftrightarrow \mathsf{InType} \thinspace o \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inType_idx
+    {o k} :
+    InType o (idx k) ↔ InType o k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["QuasiLogarithms"]
+    m2["SuccessiveMinima"]
+    m3["Defs"]
+    m4["FormalMapMatrices"]
+    m5["FrobeniusKernels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shells.Evaluation](Evaluation.lean) · [Shells.QuasiLogarithms](QuasiLogarithms.lean) · [Shells.SuccessiveMinima](SuccessiveMinima.lean) · [FormalGroups.Defs](../../AbelianVarieties/FormalGroups/Defs.lean) · [Shells.FormalMapMatrices](FormalMapMatrices.lean) · [Shells.FrobeniusKernels](FrobeniusKernels.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 3 | [Shells/Main](Main.lean) → [Deformation/Sections](../../Definite/WangSpecialCase/Deformation/Sections.lean) |
 | Tubes | 2 | [Shells/Defs](Defs.lean) → [Tubes/Pencil](../Tubes/Pencil.lean) |
 | Sections | 1 | [Shells/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

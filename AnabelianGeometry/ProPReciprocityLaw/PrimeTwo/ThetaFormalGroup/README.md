@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PrimeTwo/Crystal
 
 [ThetaFormalGroup/Main](Main.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `generator_mem`
 
-~~~lean
-theorem nearbyModelsExist_of : NearbyModelsExist ι :=
-~~~
+In this directory, [ThetaFormalGroup.IntegralCoordinates](IntegralCoordinates.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L71) at line 71
+- $( i )$
 
-~~~lean
-theorem Represents.comp {g g' g'' l : ℕ} [Fact l.Prime] {Ω : Mat g ℂ} {Ω' : Mat g' ℂ} {Ω'' : Mat g'' ℂ}
-~~~
+The conclusion is
+
+$$
+w \thinspace i \in \mathsf{ofDegree} \thinspace \Omega \thinspace 1 \land \mathsf{SupLE} \thinspace \iota \thinspace 1 \thinspace ( w \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generator_mem
+    (i) :
+    w i ∈ ofDegree Ω 1 ∧ SupLE ι 1 (w i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["IntegralCoordinates"]
+    m2["Smooth"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFormalGroup.Restriction](Restriction.lean) · [ThetaFormalGroup.IntegralCoordinates](IntegralCoordinates.lean) · [ThetaFormalGroup.Smooth](Smooth.lean) · [ThetaFormalGroup.Main](Main.lean)
 
 ## Subdirectories
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineComparison | 3 | [ThetaFormalGroup/Main](Main.lean) → [CrystallineComparison/Main](../CrystallineComparison/Main.lean) |
 | HeckeTranslates | 1 | [ThetaFormalGroup/Statements](Statements.lean) → [ReturnOfTranslates/TransportOnOddTorsion](../HeckeTranslates/ReturnOfTranslates/TransportOnOddTorsion.lean) |
 | PeriodBound | 1 | [ThetaFormalGroup/Main](Main.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../PeriodBound/SmallDiscFromDyadicFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

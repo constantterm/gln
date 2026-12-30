@@ -16,17 +16,49 @@ One exit from this directory is [WittCoefficients](WittCoefficients.lean), impor
 
 [LocalMeasure/WittCoefficients](WittCoefficients.lean) → [MainConjecture/ThetaDefs](../../MainConjecture/ThetaDefs.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WittCoefficients.lean](WittCoefficients.lean#L54) at line 54
+## Statement of `exists_period`
 
-~~~lean
-theorem alg_alg [Algebra (Z2 p) Λ] [h : Agree p Λ] (z : Z2 p) : algebraMap (Witt p) Λ (algebraMap _ _ z) = algebraMap _ Λ z := (h.out _ _ rfl).symm
-~~~
+In this directory, [LocalMeasure.PowerSeriesUnits](PowerSeriesUnits.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicIntegral.lean](AdicIntegral.lean#L189) at line 189
+- $( h : \mathbf{N1} \thinspace f )$
 
-~~~lean
-theorem adic_comm (d' : IsDist .univ n) (h : IsCont I Φ) : (adic I n fun y => adic I m fun x => Φ (y, x)) = adic I m fun x => adic I n fun y => Φ (y, x) :=
-~~~
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace Z , \forall u \in U , \forall z , f \thinspace ( u \cdot z ) = f \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_period
+    (h : IsLocallyConstant f) :
+    ∃ U : OpenSubgroup Z, ∀ u ∈ U, ∀ z, f (u * z) = f z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicIntegral"]
+    m1["PowerSeriesUnits"]
+    m2["WittRing"]
+    m3["DiagonalMeasure"]
+    m4["WeightShift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalMeasure.AdicIntegral](AdicIntegral.lean) · [LocalMeasure.PowerSeriesUnits](PowerSeriesUnits.lean) · [Operators.WittRing](../WittRing.lean) · [TwoVariables.DiagonalMeasure](../../Analysis/MatrixCoefficients/TwoVariables/DiagonalMeasure.lean) · [AnalyticProduct.WeightShift](../../../../AllFieldsProofs/Analysis/AnalyticProduct/WeightShift.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerCycles | 6 | [LocalMeasure/Existence](Existence.lean) → [Interpolation/TameWildComponents](../EulerCycles/Interpolation/TameWildComponents.lean) |
 | MainConjecture | 5 | [LocalMeasure/WittCoefficients](WittCoefficients.lean) → [MainConjecture/ThetaDefs](../../MainConjecture/ThetaDefs.lean) |
 | ConstantTermRatio | 4 | [LocalMeasure/PowerSeriesUnits](PowerSeriesUnits.lean) → [ConstantTermRatio/SmoothSetDistribution](../ConstantTermRatio/SmoothSetDistribution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

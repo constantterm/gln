@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Relativ
 
 [BumpFunction/Main](Main.lean) → [RelativeChains/RelativeVanishing](../../Topology/RelativeChains/RelativeVanishing.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `inv_tri`
 
-~~~lean
-theorem ArtinGalois.ConeIntegralRelativeDegree.bumpEx_holds : ArtinGalois.ConeIntegralRelativeDegree.BumpEx := by
-~~~
+In this directory, [BumpFunction.TriangularForm](TriangularForm.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TentFunction.lean](TentFunction.lean#L83) at line 83
+- $( T : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace F )$
 
-~~~lean
-theorem Fs_cont (hB : IsComponentBallChoice X c bx br) (b₀ q : FiniteAdelicGeneralLinear₂ K N ⧸ X.U) :
-~~~
+- $( \mathsf{hT} : \forall i \thinspace j : \mathsf{Fin} \thinspace N , j \lt i \to T . \mathsf{val} \thinspace i \thinspace j = 0 )$
+
+The conclusion is
+
+$$
+\forall i \thinspace j : \mathsf{Fin} \thinspace N , j \lt i \to ( T^{-1} ) . \mathsf{val} \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_tri
+    (T : GL (Fin N) F)
+    (hT : ∀ i j : Fin N, j < i → T.val i j = 0) :
+    ∀ i j : Fin N, j < i → (T⁻¹).val i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["TriangularForm"]
+    m2["IwasawaDecomposition"]
+    m3["LatticeLengthInvariance"]
+    m4["BalancedPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BumpFunction.TriangularForm](TriangularForm.lean) · [AdelicGroups.IwasawaDecomposition](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/IwasawaDecomposition.lean) · [MahlerCriterion.LatticeLengthInvariance](../MahlerCriterion/LatticeLengthInvariance.lean) · [BumpFunction.BalancedPoint](BalancedPoint.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [BumpFunction/TentFunction](TentFunction.lean) → [RelativeCycles/BumpFunction](../../../SolubleLayers/LinearMethod/RelativeCycles/BumpFunction.lean) |
 | Topology | 1 | [BumpFunction/Main](Main.lean) → [RelativeChains/RelativeVanishing](../../Topology/RelativeChains/RelativeVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

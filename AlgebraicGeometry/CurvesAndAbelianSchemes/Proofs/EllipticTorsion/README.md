@@ -16,17 +16,47 @@ One exit from this directory is [WeierstrassTorsionCard](WeierstrassTorsionCard.
 
 [EllipticTorsion/WeierstrassTorsionCard](WeierstrassTorsionCard.lean) → [Torsion/WeierstrassTorsionCardinality](../../Theorems/EllipticCurves/Torsion/WeierstrassTorsionCardinality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassTorsionCard.lean](WeierstrassTorsionCard.lean#L1330) at line 1330
+## Statement of `torsionAuxiliaryPolynomial_ne_zero`
 
-~~~lean
-theorem solution {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [IsAlgClosed K] [DecidableEq K] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hn : (n : K) ≠ 0) : Nat.card (Submodule.torsio…
-~~~
+In this directory, [EllipticTorsion.WeierstrassTorsionCard](WeierstrassTorsionCard.lean#L570) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassReductionInjective.lean](WeierstrassReductionInjective.lean#L98) at line 98
+- $( x : K )$
 
-~~~lean
-theorem solution
-~~~
+Here $\mathbf{N1}$ denotes `torsionAuxiliaryPolynomial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace W \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma torsionAuxiliaryPolynomial_ne_zero
+    (x : K) :
+    torsionAuxiliaryPolynomial W x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["WeierstrassTorsionCard"]
+    m2["Elliptic<br/>DivisibilitySequence"]
+    m3["Weierstrass<br/>TorsionCardinality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [EllipticTorsion.WeierstrassTorsionCard](WeierstrassTorsionCard.lean) · [WeierstrassCurve.EllipticDivisibilitySequence](../../Definitions/WeierstrassCurve/EllipticDivisibilitySequence.lean) · [Torsion.WeierstrassTorsionCardinality](../../Theorems/EllipticCurves/Torsion/WeierstrassTorsionCardinality.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 9 | [EllipticTorsion/WeierstrassTorsionCard](WeierstrassTorsionCard.lean) → [Torsion/WeierstrassTorsionCardinality](../../Theorems/EllipticCurves/Torsion/WeierstrassTorsionCardinality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

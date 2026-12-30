@@ -16,17 +16,51 @@ One exit from this directory is [Closed](Closed.lean), imported by [GaloisRepres
 
 [DecompositionGroups/Closed](Closed.lean) → [Chebotarev/GeometricTransitivity](../../GaloisRepresentations/Chebotarev/GeometricTransitivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Closed.lean](Closed.lean#L39) at line 39
+## Statement of `forall_pow_pow_mul_eq_self`
 
-~~~lean
-theorem isClosed_setOf_act_eq (u u' : ValuationSubring (HE.Cl K)) : IsClosed {g : HE.GK K | HE.act g u = u'} := by
-~~~
+In this directory, [DecompositionGroups.FrobeniusCongruence](FrobeniusCongruence.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace c : \mathsf{HE} . \mathsf{Cl} \thinspace K \rbrace$
 
-~~~lean
-def DecompositionGroupBasics : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ w : ValuationSubring (HE.Cl K), w ≠ ⊤ → (∀ (M : IntermediateField K (HE.Cl K)) w', (∀ z ∈ M, z ∈ w ↔ z ∈ w') →
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : c^{( p^{n} )} = c )$
+
+The conclusion is
+
+$$
+\forall i , c^{( p^{( n \cdot i )} )} = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_pow_pow_mul_eq_self
+    {c : HE.Cl K}
+    {n : ℕ}
+    (h : c ^ p ^ n = c) :
+    ∀ i, c ^ p ^ (n * i) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscreteStatement"]
+    m1["FrobeniusCongruence"]
+    m2["UniformiserDigits"]
+    m3["UniformiserDenominators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DecompositionGroups.DiscreteStatement](DiscreteStatement.lean) · [DecompositionGroups.FrobeniusCongruence](FrobeniusCongruence.lean) · [OrderBounds.UniformiserDigits](../OrderBounds/UniformiserDigits.lean) · [DecompositionGroups.UniformiserDenominators](UniformiserDenominators.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [DecompositionGroups/ConstantsUnramified](ConstantsUnramified.lean) → [ProLTower/FinitePlacesAbove](../../FundamentalGroups/ProLTower/FinitePlacesAbove.lean) |
 | TameInertia | 3 | [DecompositionGroups/Statement](Statement.lean) → [TameInertia/RootOfUniformiser](../TameInertia/RootOfUniformiser.lean) |
 | GaloisRepresentations | 2 | [DecompositionGroups/Closed](Closed.lean) → [Chebotarev/GeometricTransitivity](../../GaloisRepresentations/Chebotarev/GeometricTransitivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

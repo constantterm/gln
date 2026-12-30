@@ -16,11 +16,49 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Operators/Me
 
 [SpecialisedMinors/Lemmas](Lemmas.lean) → [MeasureTwist/SpecialisedMinors](../MeasureTwist/SpecialisedMinors.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L117) at line 117
+## Statement of `map_univ`
 
-~~~lean
-theorem rTensor_twSum {Z X ι B B' : Type} [CommGroup Z] [TopologicalSpace Z] [IsTopologicalGroup Z] [CompactSpace Z]
-~~~
+In a related module on the import path, [Systems.ShearAlgebra](../../../SolubleLayers/LinearMethod/GaloisRepresentations/Systems/ShearAlgebra.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g )$
+
+The conclusion is
+
+$$
+\mathsf{Edge} . \mathsf{map} \thinspace k \thinspace f \thinspace ( E . \mathsf{univ} \thinspace \Lambda \thinspace g ) = E^{\prime} . \mathsf{univ} \thinspace \Lambda^{\prime} \thinspace ( \varphi \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_univ
+    (g) :
+    Edge.map k f (E.univ Λ g) = E'.univ Λ' (φ g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShearAlgebra"]
+    m1["Lemmas"]
+    m2["UniversalCharacter"]
+    m3["CentreAction"]
+    m4["SpecialisedMinors"]
+    m5["Maps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Systems.ShearAlgebra](../../../SolubleLayers/LinearMethod/GaloisRepresentations/Systems/ShearAlgebra.lean) · [SpecialisedMinors.Lemmas](Lemmas.lean) · [MeasureTwist.UniversalCharacter](../MeasureTwist/UniversalCharacter.lean) · [MeasureTwist.CentreAction](../MeasureTwist/CentreAction.lean) · [MeasureTwist.SpecialisedMinors](../MeasureTwist/SpecialisedMinors.lean) · [BoundaryRing.Maps](../../../SolubleLayers/LinearMethod/BoundaryRing/Maps.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeasureTwist | 1 | [SpecialisedMinors/Lemmas](Lemmas.lean) → [MeasureTwist/SpecialisedMinors](../MeasureTwist/SpecialisedMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

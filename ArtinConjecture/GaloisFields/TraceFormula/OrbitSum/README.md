@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [OrbitSum/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_transversalMeasure_eq_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Orb2.j2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Orb2.J2 :=
-~~~
+In this directory, [OrbitSum.UnipotentVolume](UnipotentVolume.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnipotentVolume.lean](UnipotentVolume.lean#L54) at line 54
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
 
-~~~lean
-theorem unipotentQuotientVolumeOne_holds : UnipotentQuotientVolumeOne := by
-~~~
+- $( N : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists B , \mu Y \thinspace g \thinspace N \thinspace 0 \thinspace B = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_transversalMeasure_eq_one
+    (g : GlobalChoices k)
+    (N : ℕ) :
+    ∃ B, μY g N 0 B = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedAdeleVolume"]
+    m1["UnipotentVolume"]
+    m2["Main"]
+    m3["MiddleHaarMeasure"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[OrbitSum.FixedAdeleVolume](FixedAdeleVolume.lean) · [OrbitSum.UnipotentVolume](UnipotentVolume.lean) · [OrbitSum.Main](Main.lean) · [UnipotentFibration.MiddleHaarMeasure](../UnipotentFibration/MiddleHaarMeasure.lean)
 
 ## Files here
 
@@ -76,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnipotentQuotient | 2 | [OrbitSum/ExactFundamentalDomain](ExactFundamentalDomain.lean) → [UnipotentQuotient/VolumeOne](../UnipotentQuotient/VolumeOne.lean) |
 | SolubleLayers | 1 | [OrbitSum/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | UnipotentFibration | 1 | [OrbitSum/UnipotentVolume](UnipotentVolume.lean) → [UnipotentFibration/MiddleHaarMeasure](../UnipotentFibration/MiddleHaarMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [MeanRank](MeanRank.lean), imported by [Boundary
 
 [BandSheaves/MeanRank](MeanRank.lean) → [NearlyFlatSheaves/FormalLimit](../../Boundary/NearlyFlatSheaves/FormalLimit.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanRank.lean](MeanRank.lean#L83) at line 83
+## Statement of `right`
 
-~~~lean
-theorem mrank_comp_le_of_tri {f : A ⟶ B} {g : B ⟶ C} (t : IsTri f g) (u : W ⟶ B) (v : B ⟶ Y) :
-~~~
+In this directory, [BandSheaves.KernelsAndImages](KernelsAndImages.lean#L83) gives the following theorem. Section variables and instances remain in scope.
 
-From [KernelsAndImages.lean](KernelsAndImages.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem mass_cone_le (x : σ.below b A) (y : σ.below b B) (l : θ ≤ b := by angles) (w : b ≤ θ + 2 * π / 3 := by angles) :
-~~~
+$$
+\mathsf{IsExt} \thinspace I \thinspace B \thinspace ( \sigma . \mathsf{hi} \thinspace \theta \thinspace ( \mathsf{cone} \thinspace f ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem right :
+    IsExt I B (σ.hi θ (cone f))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["KernelsAndImages"]
+    m2["Heart"]
+    m3["ConeSlices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BandSheaves.Defs](Defs.lean) · [BandSheaves.KernelsAndImages](KernelsAndImages.lean) · [Stability.Heart](../../../Ramanujan/Stability/Heart.lean) · [NearlyFlatSheaves.ConeSlices](../../Boundary/NearlyFlatSheaves/ConeSlices.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Boundary | 3 | [BandSheaves/MeanRank](MeanRank.lean) → [NearlyFlatSheaves/FormalLimit](../../Boundary/NearlyFlatSheaves/FormalLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

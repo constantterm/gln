@@ -16,11 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicH
 
 [HodgeTateWeights/Statement](Statement.lean) → [PeriodRingComparison/NumberFieldStatement](../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldStatement.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `exists_eq_realOrCMPart`
 
-~~~lean
-def HasSignedWeights {ℓ r : ℕ} [Fact ℓ.Prime] {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω] (ρ : Gal(Ω/F) →* GL (Fin r) (PadicAlgCl ℓ))
-~~~
+In a related module on the import path, [Weights.CMSubfield](../Automorphy/Weights/CMSubfield.lean#L44) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\exists K : \mathsf{Subfield} \thinspace F , ( \mathsf{IsTotallyReal} \thinspace K \lor \mathsf{IsCMField} \thinspace K ) \land \mathsf{realOrCMPart} \thinspace F = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_realOrCMPart :
+    ∃ K : Subfield F, (IsTotallyReal K ∨ IsCMField K) ∧ realOrCMPart F = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTate<br/>Weights.Statement"]
+    m1["CMSubfield"]
+    m2["DeRham.Statement"]
+    m3["NumberFieldStatement"]
+    m4["SignedWeights"]
+    m5["GaloisConjugates.<br/>Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HodgeTateWeights.Statement](Statement.lean) · [Weights.CMSubfield](../Automorphy/Weights/CMSubfield.lean) · [DeRham.Statement](../DeRham/Statement.lean) · [PeriodRingComparison.NumberFieldStatement](../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldStatement.lean) · [Weights.SignedWeights](../Automorphy/Weights/SignedWeights.lean) · [GaloisConjugates.Statement](../../AllWeights/AutomorphicForms/GaloisConjugates/Statement.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 2 | [HodgeTateWeights/Statement](Statement.lean) → [Weights/SignedWeights](../Automorphy/Weights/SignedWeights.lean) |
 | AllWeights | 1 | [HodgeTateWeights/Statement](Statement.lean) → [GaloisConjugates/Statement](../../AllWeights/AutomorphicForms/GaloisConjugates/Statement.lean) |
 | Results | 1 | [HodgeTateWeights/Statement](Statement.lean) → [PeriodRingComparison/NumberFieldStatement](../../../Results/Clauses/PadicHodgeTheory/PeriodRingComparison/NumberFieldStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Cusps/Main](Cusps/Main.lean), imported by [SenO
 
 [Cusps/Main](Cusps/Main.lean) → [CosetEigenvectors/Main](../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cusps/Main.lean](Cusps/Main.lean#L14) at line 14
+## Statement of `cuspDifferenceLowersWeight_holds_atEveryPrime`
 
-~~~lean
-theorem cuspDifferenceLowersWeight_holds_atEveryPrime : CuspPropertiesAtEveryPrime p := by
-~~~
+In this subtree, [Cusps.Main](Cusps/Main.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Words/LinearEigenvalues.lean](Words/LinearEigenvalues.lean#L14) at line 14
+Here $\mathbf{N1}$ denotes `CuspPropertiesAtEveryPrime`.
 
-~~~lean
-theorem eigenvalue_zero_or_one_of_linear_part_ne_zero_atEveryPrime {H : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V] [TopologicalSpace V]
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspDifferenceLowersWeight_holds_atEveryPrime :
+    CuspPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.IwasawaAlgebraModules.Cusps.Main"]
+    m2["GenusZeroAndOpen<br/>Subgroups.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.IwasawaAlgebraModules.Cusps.Main"]
+    m4["CosetEigenvectors.Main"]
+    m5["SecondOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](IdealsAndModules.lean) · [Cusps.Main](Cusps/Main.lean) · [GenusZeroAndOpenSubgroups.Main](../GenusZeroAndOpenSubgroups/Main.lean) · [Cusps.Main](../../../AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/Cusps/Main.lean) · [CosetEigenvectors.Main](../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) · [Assembly.SecondOrder](../SenOperatorOnFunctions/Assembly/SecondOrder.lean)
 
 ## Subdirectories
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SenOperatorOnFunctions | 2 | [Cusps/Main](Cusps/Main.lean) → [CosetEigenvectors/Main](../SenOperatorOnFunctions/CosetEigenvectors/Main.lean) |
 | SenOperatorBound | 1 | [Words/LinearEigenvalues](Words/LinearEigenvalues.lean) → [SenOperatorBound/DerivativeStructure](../SenOperatorBound/DerivativeStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

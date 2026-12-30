@@ -16,17 +16,60 @@ One exit from this directory is [InertiaGenerators](InertiaGenerators.lean), imp
 
 [KummerCocycles/InertiaGenerators](InertiaGenerators.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaGenerators.lean](InertiaGenerators.lean#L133) at line 133
+## Statement of `exists_openNormalSubgroup_notMem`
 
-~~~lean
-theorem inertiaGenerators_ab (l n : ℕ) (hl : l.Prime) (hl0 : (l : k') ≠ 0) (hn : 3 ≤ n)
-~~~
+In this directory, [KummerCocycles.InertiaGenerators](InertiaGenerators.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualCharacters.lean](DualCharacters.lean#L26) at line 26
+- $( l \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem inertiaGeneratorsAbelianization_holds : InertiaGeneratorsAbelianization := by
-~~~
+- $( b : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace k^{\prime} )$
+
+- $( y : \mathsf{HR} . \mathbf{N1} \thinspace l \thinspace b )$
+
+- $( \mathsf{hy} : y \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `MarkedLineGaloisGroup`, $\mathbf{N2}$ denotes `OpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+\exists V : \mathbf{N2} \thinspace ( \mathsf{HR} . \mathbf{N1} \thinspace l \thinspace b ) , y \notin ( V : \mathsf{Subgroup} \thinspace ( \mathsf{HR} . \mathbf{N1} \thinspace l \thinspace b ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openNormalSubgroup_notMem
+    (l n : ℕ)
+    (b : Fin n → Option k')
+    (y : HR.MarkedLineGaloisGroup l b)
+    (hy : y ≠ 1) :
+    ∃ V : OpenNormalSubgroup (HR.MarkedLineGaloisGroup l b), y ∉ (V : Subgroup (HR.MarkedLineGaloisGroup l b))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualCharacters"]
+    m1["InertiaGenerators"]
+    m2["MemLp"]
+    m3["CharacterSeparation"]
+    m4["DualCharactersStatement"]
+    m5["CharacterCombinations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerCocycles.DualCharacters](DualCharacters.lean) · [KummerCocycles.InertiaGenerators](InertiaGenerators.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LowerCentralSeries.CharacterSeparation](../../ProfiniteGroups/LowerCentralSeries/CharacterSeparation.lean) · [MarkedElements.DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) · [MarkedElements.CharacterCombinations](../../FundamentalGroups/MarkedElements/CharacterCombinations.lean)
 
 ## Files here
 
@@ -58,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 4 | [KummerCocycles/InertiaGenerators](InertiaGenerators.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) |
 | Statements | 1 | [KummerCocycles/Statement](Statement.lean) → [PuncturedLine/SecondStageNormForm](../../Statements/PuncturedLine/SecondStageNormForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

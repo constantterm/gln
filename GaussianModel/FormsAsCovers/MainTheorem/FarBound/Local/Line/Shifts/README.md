@@ -16,17 +16,47 @@ One exit from this directory is [Slopes](Slopes.lean), imported by [TorsionSheav
 
 [Shifts/Slopes](Slopes.lean) → [Tilts/SequenceLevels](../../../TorsionSheavesShort/Tilts/SequenceLevels.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Slopes.lean](Slopes.lean#L90) at line 90
+## Statement of `mem_grid`
 
-~~~lean
-theorem le_slope (cv : IsConvex D) {p q} {c : ι × Bool → ℝ} (z : ∀ e, 0 ≤ c e) (a : f.fst q = f.fst p) (b : ∀ i, f.υ i q = f.υ i p + c (i, true) - c (i, false)) :
-~~~
+In this directory, [Shifts.NestedFolnerSets](NestedFolnerSets.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L155) at line 155
+- $\lbrace a \thinspace b \thinspace v \rbrace$
 
-~~~lean
-theorem mem_all (M : Moving (Y := f.hom.under Y) f Z (f.powerOn Y .univ)) (m : s ∈ X'.self.all.sec D) : M.ring s ∈ Y.wideSec D := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{grid} \thinspace \iota \thinspace N \thinspace a \thinspace b \leftrightarrow \forall i , \exists x : \mathbb{Z} , ( a \le x \land x \lt b ) \land x / N = v \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_grid
+    {a b v} :
+    v ∈ grid ι N a b ↔ ∀ i, ∃ x : ℤ, (a ≤ x ∧ x < b) ∧ x / N = v i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellRanks"]
+    m1["NestedFolnerSets"]
+    m2["GroundField"]
+    m3["Weights"]
+    m4["Cells"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Shifts.CellRanks](CellRanks.lean) · [Shifts.NestedFolnerSets](NestedFolnerSets.lean) · [Shifts.GroundField](GroundField.lean) · [Shifts.Weights](Weights.lean) · [Line.Cells](../Cells.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 2 | [Shifts/MixedModules](MixedModules.lean) → [Frobenius/Main](../../../../Model/Frobenius/Main.lean) |
 | Cells.lean | 1 | [Shifts/GroundField](GroundField.lean) → [Line/Cells](../Cells.lean) |
 | Frame | 1 | [Shifts/Slopes](Slopes.lean) → [Frame/ClearingPolynomials](../../Frame/ClearingPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

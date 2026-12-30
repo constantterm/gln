@@ -16,17 +16,56 @@ One exit from this directory is [GenericFibreIrreducible](GenericFibreIrreducibl
 
 [Ideals/GenericFibreIrreducible](GenericFibreIrreducible.lean) → [DimensionTheory/KrullCurveThroughTwoPoints](../DimensionTheory/KrullCurveThroughTwoPoints.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericFibreIrreducible.lean](GenericFibreIrreducible.lean#L1273) at line 1273
+## Statement of `exists_nat_eq`
 
-~~~lean
-theorem Ideal.exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
-~~~
+In this directory, [Ideals.GenericFibreIrreducible](GenericFibreIrreducible.lean#L465) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteBasicOpenCover.lean](FiniteBasicOpenCover.lean#L39) at line 39
+- $\lbrace x : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem Ideal.exists_finset_span_eq_top_of_forall_prime_exists_not_mem
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{h0} : 0 \le x )$
+
+- $( h : x \le n )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{N} , x = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_nat_eq
+    {x : WithBot ℕ∞}
+    {n : ℕ}
+    (h0 : 0 ≤ x)
+    (h : x ≤ n) :
+    ∃ a : ℕ, x = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["GenericFibreIrreducible"]
+    m2["KrullHeight<br/>DimensionFormula"]
+    m3["Statements"]
+    m4["KrullCurve<br/>ThroughTwoPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Ideals.GenericFibreIrreducible](GenericFibreIrreducible.lean) · [DimensionTheory.KrullHeightDimensionFormula](../DimensionTheory/KrullHeightDimensionFormula.lean) · [Compatibility.Statements](../../../../../ForMathlib/Compatibility/Statements.lean) · [DimensionTheory.KrullCurveThroughTwoPoints](../DimensionTheory/KrullCurveThroughTwoPoints.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [Ideals/FiniteBasicOpenCover](FiniteBasicOpenCover.lean) → [ThetaGroup/SchrodingerFrameOfLevelLifts](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfLevelLifts.lean) |
 | ModuliSpaces | 2 | [Ideals/FiniteBasicOpenCover](FiniteBasicOpenCover.lean) → [PolarisedAbelianSchemes/FineModuliFramedQuotient](../../ModuliSpaces/PolarisedAbelianSchemes/FineModuliFramedQuotient.lean) |
 | DimensionTheory | 1 | [Ideals/GenericFibreIrreducible](GenericFibreIrreducible.lean) → [DimensionTheory/KrullCurveThroughTwoPoints](../DimensionTheory/KrullCurveThroughTwoPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

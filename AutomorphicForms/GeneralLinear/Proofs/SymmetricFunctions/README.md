@@ -16,17 +16,53 @@ One exit from this directory is [CauchyPowerSeries](CauchyPowerSeries.lean), imp
 
 [SymmetricFunctions/CauchyPowerSeries](CauchyPowerSeries.lean) → [Shintani/PieriUniversalPolynomial](../EisensteinSums/Shintani/PieriUniversalPolynomial.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CauchyPowerSeries.lean](CauchyPowerSeries.lean#L146) at line 146
+## Statement of `mem_revCompl`
 
-~~~lean
-theorem cauchy : St_cauchy := by
-~~~
+In this directory, [SymmetricFunctions.CosetCountSymmetry](CosetCountSymmetry.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GardingDensity.lean](GardingDensity.lean#L12) at line 12
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem garding_smooth_vectors_dense [CompleteSpace V] {v : V} (h : v ∈ ContinuousVectors π) {ε : ℝ} (e0 : 0 < ε) :
-~~~
+- $( I : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+x \in \mathsf{fl} \thinspace I \leftrightarrow \mathsf{Fin} . \mathsf{rev} \thinspace x \notin I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_revCompl
+    {n : ℕ}
+    (I : Finset (Fin n))
+    (x) :
+    x ∈ fl I ↔ Fin.rev x ∉ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CosetCountSymmetry"]
+    m2["CosetOrbitCount"]
+    m3["InverseTranspose"]
+    m4["HeckeOrbits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SymmetricFunctions.Statement](../../SymmetricFunctions/Statement.lean) · [SymmetricFunctions.CosetCountSymmetry](CosetCountSymmetry.lean) · [SymmetricFunctions.CosetOrbitCount](CosetOrbitCount.lean) · [PeriodLemmas.InverseTranspose](../PeriodLemmas/InverseTranspose.lean) · [PrimePowerMeans.HeckeOrbits](../PrimePowerMeans/HeckeOrbits.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 3 | [SymmetricFunctions/IwasawaDecomposition](IwasawaDecomposition.lean) → [JacquetModules/Conjugation](../ArchimedeanConverse/JacquetModules/Conjugation.lean) |
 | EisensteinSums | 3 | [SymmetricFunctions/CauchyPowerSeries](CauchyPowerSeries.lean) → [Shintani/PieriUniversalPolynomial](../EisensteinSums/Shintani/PieriUniversalPolynomial.lean) |
 | ConverseTheoremPreliminaries | 2 | [SymmetricFunctions/CosetOrbitCount](CosetOrbitCount.lean) → [HeckeOperators/AdjointIntegrals](../ConverseTheoremPreliminaries/HeckeOperators/AdjointIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Adequacy](Adequacy.lean), imported by [Assembly
 
 [ResiduallyIrreducible/Adequacy](Adequacy.lean) → [EllipticCurves/TotallyRealModularity](../../Assembly/EllipticCurves/TotallyRealModularity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adequacy.lean](Adequacy.lean#L1896) at line 1896
+## Statement of `mem_conjSub`
 
-~~~lean
-theorem topIrr : (ResiduallyIrreducibleStatements.FontaineMazurIrredFiniteInertia ∧ ResiduallyIrreducibleStatements.FontaineMazurIrredLargePrime) ∧ ResiduallyIrreducibleStatements.CompatibleSystemModula…
-~~~
+In this directory, [ResiduallyIrreducible.Dickson](Dickson.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralHeckeEigenvalues.lean](IntegralHeckeEigenvalues.lean#L189) at line 189
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace k ) \rbrace$
 
-~~~lean
-theorem eigenIntegral (bA : HilbertGaloisRepresentation.WeightTwoConstituentExists) (bC : QuaternionJacquetLanglands.WeightTwoTotallyRealBaseChangeCuspidal) (jI : QuaternionJacquetLanglands.GL2ToQuatern…
-~~~
+- $\lbrace Y \thinspace s : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace k \rbrace$
+
+The conclusion is
+
+$$
+s \in \mathsf{conjSub} \thinspace H \thinspace Y \leftrightarrow Y \cdot s \cdot Y^{-1} \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSub
+    {H : Subgroup (GL (Fin 2) k)}
+    {Y s : GL (Fin 2) k} :
+    s ∈ conjSub H Y ↔ Y * s * Y⁻¹ ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DicksonUnipotent"]
+    m1["Dickson"]
+    m2["TeichmullerLift"]
+    m3["SerreWeakForm"]
+    m4["Adequacy"]
+    m5["FiniteOrderTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialAutomorphy.DicksonUnipotent](../PotentialAutomorphy/DicksonUnipotent.lean) · [ResiduallyIrreducible.Dickson](Dickson.lean) · [SerreConjecture.TeichmullerLift](../SerreConjecture/TeichmullerLift.lean) · [SerreFontaineMazur.SerreWeakForm](../../Statements/SerreFontaineMazur/SerreWeakForm.lean) · [ResiduallyIrreducible.Adequacy](Adequacy.lean) · [ResiduallyIrreducible.FiniteOrderTwist](FiniteOrderTwist.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 2 | [ResiduallyIrreducible/Adequacy](Adequacy.lean) → [TwistingCharacter/RayClassCharacter](../../../../Reciprocity/RegularWeight/ClassFieldTheory/TwistingCharacter/RayClassCharacter.lean) |
 | Assembly | 1 | [ResiduallyIrreducible/Adequacy](Adequacy.lean) → [EllipticCurves/TotallyRealModularity](../../Assembly/EllipticCurves/TotallyRealModularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

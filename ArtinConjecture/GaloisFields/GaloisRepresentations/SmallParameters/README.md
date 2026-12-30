@@ -16,17 +16,47 @@ One exit from this directory is [LocalFactorBounds](LocalFactorBounds.lean), imp
 
 [SmallParameters/LocalFactorBounds](LocalFactorBounds.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactorBounds.lean](LocalFactorBounds.lean#L44) at line 44
+## Statement of `gammaC_zero`
 
-~~~lean
-theorem smallParameterNoCommonPole_holds : SmallParameterNoCommonPole := by
-~~~
+In this directory, [SmallParameters.ArchimedeanPlaces](ArchimedeanPlaces.lean#L99) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determination.lean](Determination.lean#L5) at line 5
+- $\lbrace s : \mathbb{C} \rbrace$
 
-~~~lean
-theorem smallIsoOfTraceEq_holds : SmallIsoOfTraceEq := fun x n U V hU hV h => ArtinGaloisProofs.SmallParameterTraceDetermination.iso_of_tr x n U V hU hV h
-~~~
+The conclusion is
+
+$$
+( \mathsf{Gamma} \mathbb{C} \thinspace s )^{-1} = 0 \leftrightarrow \exists n : \mathbb{N} , s = - ( n : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gammaC_zero
+    {s : ℂ} :
+    (Gammaℂ s)⁻¹ = 0 ↔ ∃ n : ℕ, s = -(n : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ArchimedeanPlaces"]
+    m2["StepBound"]
+    m3["Main"]
+    m4["ArchimedeanEquality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.Steps](../../Statements/BaseChange/Steps.lean) · [SmallParameters.ArchimedeanPlaces](ArchimedeanPlaces.lean) · [ConductorBounds.StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) · [InductionBaseChange.Main](../../Assembly/InductionBaseChange/Main.lean) · [LocalComparison.ArchimedeanEquality](../../LFunctions/LocalComparison/ArchimedeanEquality.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [SmallParameters/ArchimedeanPlaces](ArchimedeanPlaces.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | AutomorphicForms | 2 | [SmallParameters/InertiaInvariantVector](InertiaInvariantVector.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../../AutomorphicForms/BaseChangeGL2/InertiaInvariantsOfSums.lean) |
 | WeilDeligne | 2 | [SmallParameters/FinitePlace](FinitePlace.lean) → [WeilDeligne/GammaDeterminesFactors](../WeilDeligne/GammaDeterminesFactors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Polarisable/Main](Polarisable/Main.lean), impor
 
 [Polarisable/Main](Polarisable/Main.lean) → [Conclusions/Automorphy](../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Polarisable/Main.lean](Polarisable/Main.lean#L809) at line 809
+## Statement of `wt_neg`
 
-~~~lean
-theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM ∧ Rational ∧ UnitaryFundamentalLemma ∧ UnitOrbitalIntegra…
-~~~
+In this subtree, [WeilDeligne.Statement](WeilDeligne/Statement.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligne/Statement.lean](WeilDeligne/Statement.lean#L1123) at line 1123
+- $\lbrace m \thinspace v \rbrace$
 
-~~~lean
-lemma grunwald_real_places (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hW : T.Weil)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{wt} \thinspace ( - h ) \thinspace m \leftrightarrow v \in \mathsf{wt} \thinspace h \thinspace ( - m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_neg
+    {m v} :
+    v ∈ wt (-h) m ↔ v ∈ wt h (-m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetCount"]
+    m1["Statement"]
+    m2["LocalStatement"]
+    m3["ReciprocityStatements"]
+    m4["CharacterDecomposition"]
+    m5["LocalParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AutomorphyLifting.DoubleCosetCount](AutomorphyLifting/DoubleCosetCount.lean) · [WeilDeligne.Statement](WeilDeligne/Statement.lean) · [AutomorphicComparison.LocalStatement](../Assembly/AutomorphicComparison/LocalStatement.lean) · [ArtinMap.ReciprocityStatements](../ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [WeilDeligne.CharacterDecomposition](WeilDeligne/CharacterDecomposition.lean) · [ArtinRepresentations.LocalParameters](ArtinRepresentations/LocalParameters.lean)
 
 ## Subdirectories
 
@@ -123,5 +155,3 @@ lemma grunwald_real_places (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hW :
 | ArtinConjecture | 186 | [DworkResidualMatching/BrauerNesbittIrreducible](DworkResidualMatching/BrauerNesbittIrreducible.lean) → [Descent/Clifford](../../../ArtinConjecture/AllFields/EveryField/Automorphy/Descent/Clifford.lean) |
 | EllipticCurves | 146 | [HilbertModularForms/Main](HilbertModularForms/Main.lean) → [HasseWeil/Main](../EllipticCurves/HasseWeil/Main.lean) |
 | Assembly | 120 | [AttachedRepresentations/ClozelConjugation](AttachedRepresentations/ClozelConjugation.lean) → [TensorProduct/FromCohomology](../Assembly/TensorProduct/FromCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [Fu
 
 [CoverOfLine/Conjugation](Conjugation.lean) → [TripodGroup/FrobeniusOnCusps](../TripodGroup/FrobeniusOnCusps.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L43) at line 43
+## Statement of `towerConstantsHom_apply`
 
-~~~lean
-theorem conjEx (ψ : MarkedLineTower l b ≃+* MarkedLineTower l b)
-~~~
+In this directory, [CoverOfLine.GaloisFixedField](GaloisFixedField.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L78) at line 78
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem comap_place_isPlace_of_value (W : ValuationSubring (MarkedLineTower l b)) (hW : ∀ c : k, cM l b c ∈ W) (x : Option k1)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( b : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace k )$
+
+- $( c : k )$
+
+Here $\mathbf{N1}$ denotes `towerConstantsHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l \thinspace b \thinspace c = \mathsf{cM} \thinspace l \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerConstantsHom_apply
+    (l : ℕ)
+    {n : ℕ}
+    (b : Fin n → Option k)
+    (c : k) :
+    towerConstantsHom l b c = cM l b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GaloisFixedField"]
+    m2["RationalFunctionField"]
+    m3["LinearPrimes"]
+    m4["AlgebraicClosures"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoverOfLine.Statement](Statement.lean) · [CoverOfLine.GaloisFixedField](GaloisFixedField.lean) · [CoverOfLine.RationalFunctionField](RationalFunctionField.lean) · [ProjectiveLine.LinearPrimes](../../Curves/ProjectiveLine/LinearPrimes.lean) · [CoverOfLine.AlgebraicClosures](AlgebraicClosures.lean)
 
 ## Files here
 
@@ -69,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionBaseChange | 3 | [CoverOfLine/Conjugation](Conjugation.lean) → [SectionBaseChange/FrobeniusPowers](../SectionBaseChange/FrobeniusPowers.lean) |
 | CanonicalInertiaGenerators | 1 | [CoverOfLine/Conjugation](Conjugation.lean) → [CanonicalInertiaGenerators/FrobeniusConjugation](../CanonicalInertiaGenerators/FrobeniusConjugation.lean) |
 | TripodGroup | 1 | [CoverOfLine/Conjugation](Conjugation.lean) → [TripodGroup/FrobeniusOnCusps](../TripodGroup/FrobeniusOnCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

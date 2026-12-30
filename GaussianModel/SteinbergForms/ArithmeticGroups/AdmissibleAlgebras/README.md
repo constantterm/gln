@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AdmissibleAlgebras/Main](Main.lean) → [DivisionAlgebraModel/ModelSteps](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/DivisionAlgebraModel/ModelSteps.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `exists_noInertia`
 
-~~~lean
-theorem Statement.exists_admissible {n ℓ N : ℕ} (h : 3 ≤ n) (p : ℓ.Prime) (z : N ≠ 0) (ω : DirichletCharacter ℂ N) (one : ω ℓ = 1) :
-~~~
+In this directory, [AdmissibleAlgebras.Frobenius](Frobenius.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicPresentation.lean](CyclicPresentation.lean#L82) at line 82
+- $[ \mathsf{IsGalois} \thinspace \mathbb{Q} \thinspace E ]$
 
-~~~lean
-theorem exists_cyclic (h : ∀ v, IsNormAt M v a ∨ (ℓ : 𝓞 F) ∈ v.asIdeal ∧ (ord v a = -1 ∨ ord v a = 1)) {v : Place F} (m : (ℓ : 𝓞 F) ∈ v.asIdeal)
-~~~
+The conclusion is
+
+$$
+\exists N , \forall p \gt N , p . \mathsf{Prime} \to \mathsf{NoInertia} \thinspace E \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_noInertia
+    [IsGalois ℚ E] :
+    ∃ N, ∀ p > N, p.Prime → NoInertia E p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertPrimes"]
+    m1["Frobenius"]
+    m2["CyclicPresentation"]
+    m3["AbelianFields"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdmissibleAlgebras.InertPrimes](InertPrimes.lean) · [AdmissibleAlgebras.Frobenius](Frobenius.lean) · [AdmissibleAlgebras.CyclicPresentation](CyclicPresentation.lean) · [AdmissibleAlgebras.AbelianFields](AbelianFields.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrunwaldWang | 1 | [AdmissibleAlgebras/CyclicPresentation](CyclicPresentation.lean) → [GrunwaldWang/SignCondition](../GrunwaldWang/SignCondition.lean) |
 | MaximalSubfields.lean | 1 | [AdmissibleAlgebras/AbelianFields](AbelianFields.lean) → [ArithmeticGroups/MaximalSubfields](../MaximalSubfields.lean) |
 | StatementTransfer.lean | 1 | [AdmissibleAlgebras/CyclicPresentation](CyclicPresentation.lean) → [ArithmeticGroups/StatementTransfer](../StatementTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

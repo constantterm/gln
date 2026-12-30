@@ -16,17 +16,49 @@ One exit from this directory is [FrameData](FrameData.lean), imported by [Comple
 
 [FrameConstruction/FrameData](FrameData.lean) → [ZetaOperator/Frame](../Frame.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrameData.lean](FrameData.lean#L70) at line 70
+## Statement of `aug_apply`
 
-~~~lean
-theorem exists_stage {ΨE : OrdinaryCoefficientSystem n K A A} {ΨY : OrdinaryCoefficientSystem (n + 1) K A A} (hE : IsDifferentialGraded A ΨE.Ch) (hY : IsDifferentialGraded A ΨY.Ch) (eE : ΨE = X.ord S (δ…
-~~~
+In this directory, [FrameConstruction.EndOperators](EndOperators.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L228) at line 228
+- $( x )$
 
-~~~lean
-theorem framed {bound : ℤ → ℕ} (hb : ∀ i, i.natAbs + Bd + deg K * n + 2 * r < bound i) {c : A} (bd : HasBdry P.κ₁ S n (false == G.b) (P.φ₁ c)) :
-~~~
+The conclusion is
+
+$$
+H . \mathsf{aug} \thinspace b \thinspace x = \mathsf{tot} \thinspace H \thinspace ( H . \mathsf{endMap} \thinspace 1 \thinspace b \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_apply
+    (x) :
+    H.aug b x = tot H (H.endMap 1 b x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["EndOperators"]
+    m2["Ends"]
+    m3["BoundaryValue"]
+    m4["FiveComplexes"]
+    m5["CapCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneChains.Operators](../RankOneChains/Operators.lean) · [FrameConstruction.EndOperators](EndOperators.lean) · [OrdinaryChains.Ends](../../OrdinaryChains/Ends.lean) · [ZetaOperator.BoundaryValue](../BoundaryValue.lean) · [FrameConstruction.FiveComplexes](FiveComplexes.lean) · [FrameConstruction.CapCommutation](CapCommutation.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 13 | [FrameConstruction/CommutingMaps](CommutingMaps.lean) → [Propagation/KatzLowering](../../../EveryField/MainConjecture/Propagation/KatzLowering.lean) |
 | ChangeOfRings.lean | 1 | [FrameConstruction/CommutingMaps](CommutingMaps.lean) → [ZetaOperator/ChangeOfRings](../ChangeOfRings.lean) |
 | Frame.lean | 1 | [FrameConstruction/FrameData](FrameData.lean) → [ZetaOperator/Frame](../Frame.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

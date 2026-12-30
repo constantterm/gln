@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Ran
 
 [TrivialRibbon/Basic](Basic.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L286) at line 286
+## Statement of `mul_triv_iff`
 
-~~~lean
-theorem exists_isLocal {𝔩 : Ideal (𝔹 O D)} (h : 𝔩.IsPrime) (q : (ordinaryBlockComponent O D).IsPrime) : ∃ V, IsLocal V 𝔩 :=
-~~~
+In this directory, [TrivialRibbon.Basic](Basic.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( m : \mathbb{N} )$
+
+- $( r : R )$
+
+The conclusion is
+
+$$
+w \cdot r \in \mathsf{triv} \thinspace \varphi \thinspace w \thinspace J \thinspace ( m + 1 ) \leftrightarrow r \in \mathsf{triv} \thinspace \varphi \thinspace w \thinspace J \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_triv_iff
+    (m : ℕ)
+    (r : R) :
+    w * r ∈ triv φ w J (m + 1) ↔ r ∈ triv φ w J m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representability"]
+    m1["TrivialRibbon.Basic"]
+    m2["BlockSpace"]
+    m3["GaloisRibbon"]
+    m4["ParallelSolutions.Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [TrivialRibbon.Basic](Basic.lean) · [RankInduction.BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) · [RankInduction.GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) · [ParallelSolutions.Basic](../../../AllFields/EveryField/LocalAtP/ParallelSolutions/Basic.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TrivialRibbon/Basic](Basic.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

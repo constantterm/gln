@@ -16,17 +16,47 @@ One exit from this directory is [Group](Group.lean), imported by [Automorphic/Ei
 
 [Adelic/Group](Group.lean) → [EigenformExistence/CongruenceCharacter](../EigenformExistence/CongruenceCharacter.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Group.lean](Group.lean#L167) at line 167
+## Statement of `iwasawa_local`
 
-~~~lean
-theorem iwasawa (g : GA F) : ∃ k ∈ congruence ⊤, ∀ v, ev v ((g * k).1 1 0) = 0 := by
-~~~
+In this directory, [Adelic.Group](Group.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ring.lean](Ring.lean#L99) at line 99
+- $( g : \mathsf{GAt} \thinspace v )$
 
-~~~lean
-theorem exists_sub_le_absAt (z : Adele F) (h : 𝔫 ≠ ⊥) : ∃ a : F, ∀ v, ‖ev v z - algebraMap F _ a‖ ≤ absAt v 𝔫 := by
-~~~
+The conclusion is
+
+$$
+\exists k \in \mathsf{localLevel} \thinspace v \thinspace \top , ( g \cdot k ) . 1 \thinspace 1 \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iwasawa_local
+    (g : GAt v) :
+    ∃ k ∈ localLevel v ⊤, (g * k).1 1 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["Group"]
+    m2["CongruenceCharacter"]
+    m3["FundamentalDomain"]
+    m4["HeckeCosets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Adelic.Ring](Ring.lean) · [Adelic.Group](Group.lean) · [EigenformExistence.CongruenceCharacter](../EigenformExistence/CongruenceCharacter.lean) · [Poisson.FundamentalDomain](../Measure/Poisson/FundamentalDomain.lean) · [EigenformExistence.HeckeCosets](../EigenformExistence/HeckeCosets.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WiltonBound | 2 | [Adelic/Group](Group.lean) → [WiltonBound/WhittakerModel](../WiltonBound/WhittakerModel.lean) |
 | Eigenforms | 1 | [Adelic/Group](Group.lean) → [Eigenforms/IwahoriNormaliser](../Eigenforms/IwahoriNormaliser.lean) |
 | HeckeCharacters | 1 | [Adelic/Group](Group.lean) → [Nonvanishing/Twist](../HeckeCharacters/Nonvanishing/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Rotations/Passiv
 
 [Nodes/Main](Main.lean) → [PassiveFactor/DimensionBound](../PassiveFactor/DimensionBound.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_halves`
 
-~~~lean
-theorem exists_nodes : ∃ C : ℕ, ∀ {s t τ η : ℝ}, 0 < s → 0 < t → t + 3 * s ≤ τ → 0 < η → η ≤ τ → ∀ (p : Hs) (μ : σ → Var Hs →₀ ℕ),
-~~~
+In this directory, [Nodes.Operators](Operators.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( \beta : \mathsf{Jet} \thinspace ( P \times Q ) \thinspace n )$
 
-~~~lean
-structure IsNode (p : Hs) (δ : Dˣ) (η : ℝ) (Ψ : σ → ((Fin 3 → Hs) → Cl) → (Fin 3 → Hs) → Cl) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists d : \mathsf{Jet} \thinspace P \thinspace n \times \mathsf{Jet} \thinspace Q \thinspace n , d . 1 . 1 . \mathsf{sumElim} \thinspace d . 2 . 1 = \beta . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_halves
+    (β : Jet (P × Q) n) :
+    ∃ d : Jet P n × Jet Q n, d.1.1.sumElim d.2.1 = β.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Operators"]
+    m2["Degree"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Nodes.Defs](Defs.lean) · [Nodes.Operators](Operators.lean) · [Nodes.Degree](Degree.lean) · [Nodes.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PassiveFactor | 2 | [Nodes/Main](Main.lean) → [PassiveFactor/DimensionBound](../PassiveFactor/DimensionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

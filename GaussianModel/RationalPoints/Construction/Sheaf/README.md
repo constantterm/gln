@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FlatPieces/Links
 
 [Sheaf/Main](Main.lean) → [Links/Existence](../FlatPieces/Links/Existence.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L113) at line 113
+## Statement of `exists_eq`
 
-~~~lean
-theorem Lifts.fits {D} (h : V.Lifts x D) : V.Fits D := ⟨fun m => (h.divisor m).smooth, h.lt⟩
-~~~
+In this directory, [Sheaf.ChangeOfVariables](ChangeOfVariables.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionDegrees.lean](SectionDegrees.lean#L110) at line 110
+- $( m : G \in V^{\prime} . \mathsf{axes} )$
 
-~~~lean
-theorem deg_pole {Q : L.Sub Unit} {t : ℝ} {v : Axis c → c.spectrum.N} (n' : V.New F (w + t)) (p : 0 ≤ t) (l : A ≤ V.amb.pow ι)
-~~~
+The conclusion is
+
+$$
+\exists F \in V . \mathsf{axes} , e \thinspace F = G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (m : G ∈ V'.axes) :
+    ∃ F ∈ V.axes, e F = G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ChangeOfVariables"]
+    m2["Subsheaves"]
+    m3["Positions"]
+    m4["Substitution"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Sheaf.Defs](Defs.lean) · [Sheaf.ChangeOfVariables](ChangeOfVariables.lean) · [Sheaf.Subsheaves](Subsheaves.lean) · [FlatPieces.Positions](../FlatPieces/Positions.lean) · [Sheaf.Substitution](Substitution.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Family | 1 | [Sheaf/Main](Main.lean) → [Probe/Sections](../Family/Probe/Sections.lean) |
 | Peeling | 1 | [Sheaf/Main](Main.lean) → [Peeling/SectionDegrees](../Peeling/SectionDegrees.lean) |
 | RegularSheaves | 1 | [Sheaf/Defs](Defs.lean) → [Family/Defs](../RegularSheaves/Family/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

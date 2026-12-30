@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TowersAndLogarit
 
 [KummerElementOrders/Main](Main.lean) → [FormsOfHomomorphisms/Main](../FormsOfHomomorphisms/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `kummerFunctionsExist_holds₇`
 
-~~~lean
-theorem kummerFunctionOrder_holds₇ : kummerFunctionOrder p := by
-~~~
+In this directory, [KummerElementOrders.Main](Main.lean#L17) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `kummerFunctionsExist`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerFunctionsExist_holds₇ :
+    kummerFunctionsExist p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LagrangeResolvent"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.KummerElementOrders.Main"]
+    m2["KummerStatements"]
+    m3["GeneratorPowers"]
+    m4["FormsOf<br/>Homomorphisms.Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.KummerElementOrders.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerExtensions.LagrangeResolvent](../../FunctionFields/KummerExtensions/LagrangeResolvent.lean) · [KummerElementOrders.Main](Main.lean) · [FormsOfHomomorphisms.KummerStatements](../FormsOfHomomorphisms/KummerStatements.lean) · [RamificationAtCusps.GeneratorPowers](../RamificationAtCusps/GeneratorPowers.lean) · [FormsOfHomomorphisms.Main](../FormsOfHomomorphisms/Main.lean) · [KummerElementOrders.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/KummerElementOrders/Main.lean)
 
 ## Files here
 
@@ -48,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [KummerElementOrders/Main](Main.lean) → [KummerElementOrders/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/KummerElementOrders/Main.lean) |
 | FormsOfHomomorphisms | 1 | [KummerElementOrders/Main](Main.lean) → [FormsOfHomomorphisms/Main](../FormsOfHomomorphisms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

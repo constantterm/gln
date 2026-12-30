@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [ClosedSubalgebra/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `inv_mem_of_isClosed_subalgebra`
 
-~~~lean
-theorem SU_holds : SU := by
-~~~
+In this directory, [ClosedSubalgebra.GaloisGraph](GaloisGraph.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisGraph.lean](GaloisGraph.lean#L72) at line 72
+- $( A : \mathsf{Subalgebra} \thinspace \mathbb{Q} \thinspace \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem exists_galois_smul_fst_eq_snd_of_norm_eq (A : Subalgebra ℚ (ℂ_[p] × ℂ_[p])) (c : IsClosed (A : Set (ℂ_[p] × ℂ_[p]))) (h : ∀ z ∈ A, ‖z.2‖ = ‖z.1‖) : ∃ τ : padicAbsGaloisGroup p, ∀ z ∈ A, τ • z.1 …
-~~~
+- $( c : \mathsf{IsClosed} \thinspace ( A : \mathsf{Set} \thinspace \mathbb{C} \mathbf{N1} [ p ] ) )$
+
+- $( v : \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( h : v \in A )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+v^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_of_isClosed_subalgebra
+    (A : Subalgebra ℚ ℂ_[p])
+    (c : IsClosed (A : Set ℂ_[p]))
+    (v : ℂ_[p])
+    (h : v ∈ A) :
+    v⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerExponents"]
+    m1["GaloisGraph"]
+    m2["KummerExtension"]
+    m3["Main"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AffineCurveAndLocalFields.KummerExponents](../KummerExponents.lean) · [ClosedSubalgebra.GaloisGraph](GaloisGraph.lean) · [AffineCurveAndLocalFields.KummerExtension](../KummerExtension.lean) · [ClosedSubalgebra.Main](Main.lean) · [WildIndex.Part03](../../PadicSeriesOnSheets/WildIndex/Part03.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentLinearity.lean | 1 | [ClosedSubalgebra/Main](Main.lean) → [AffineCurveAndLocalFields/ExponentLinearity](../ExponentLinearity.lean) |
 | KummerClasses | 1 | [ClosedSubalgebra/Main](Main.lean) → [TrivialInertia/Main](../../KummerClasses/TrivialInertia/Main.lean) |
 | MainTheorems | 1 | [ClosedSubalgebra/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [GeneralLinearCountLemmas](GeneralLinearCountLem
 
 [AutomorphyLifting/GeneralLinearCountLemmas](GeneralLinearCountLemmas.lean) → [GeneralLinearCount/ConstituentBound](../../AutomorphicForms/GeneralLinearCount/ConstituentBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralLinearCountLemmas.lean](GeneralLinearCountLemmas.lean#L10) at line 10
+## Statement of `F0_iff`
 
-~~~lean
-def ConductorExponentLe {k : CharactersWithLocalConditions.Fld} [NumberField k] {N : ℕ} {w : AdelicSymplecticBasics.Pl k} (e₀ : ℕ) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin N) w)) : …
-~~~
+In a related module on the import path, [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean#L903) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientExtension.lean](CoefficientExtension.lean#L6) at line 6
+- $\lbrace x : \mathsf{TT} \thinspace p \rbrace$
 
-~~~lean
-def Enlarge : Prop := AllData fun p _ _ _ _ _ _ _ _ d8 => ∀ (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) S x₀ x₁ r₀ r₁,
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{F0} \thinspace p \leftrightarrow \forall l , \mathsf{Fil} \thinspace ( \mathsf{co} \thinspace \mathsf{q1} \thinspace l \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F0_iff
+    {x : TT p} :
+    x ∈ F0 p ↔ ∀ l, Fil (co q1 l x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittIdempotents"]
+    m1["Part02"]
+    m2["Part01"]
+    m3["Statements"]
+    m4["Main"]
+    m5["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [AutomorphyLifting.Part02](Part02.lean) · [AutomorphyLifting.Part01](Part01.lean) · [TangentBound.Statements](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TangentBound/Statements.lean) · [FrobeniusFixedPeriods.Main](../../PadicHodgeTheory/FrobeniusFixedPeriods/Main.lean) · [UnramifiedRepresentation.Existence](../../GaloisRepresentations/UnramifiedRepresentation/Existence.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [AutomorphyLifting/Part02](Part02.lean) → [UnramifiedRepresentation/Existence](../../GaloisRepresentations/UnramifiedRepresentation/Existence.lean) |
 | ClassFieldTheory | 3 | [AutomorphyLifting/PadicHomomorphism](PadicHomomorphism.lean) → [PadicHomomorphism/UnitRank](../../ClassFieldTheory/PadicHomomorphism/UnitRank.lean) |
 | Assembly | 2 | [AutomorphyLifting/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

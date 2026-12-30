@@ -16,11 +16,60 @@ One exit from this directory is [Statement](Statement.lean), imported by [Number
 
 [PuncturedPlane/Statement](Statement.lean) → [PlacesFrobenius/Defs](../../NumberFields/PlacesFrobenius/Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L24) at line 24
+## Statement of `exists_mem_sheet_of_joinedIn`
 
-~~~lean
-structure Cusped (K : IntermediateField ℚ ℂ) (n : ℕ) where
-~~~
+In a related module on the import path, [UniversalCover.Sheets](../../Topology/UniversalCover/Sheets.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace U : \mathsf{Set} \thinspace Z \rbrace$
+
+$$
+( y : \mathsf{UniversalCover}_{2} \thinspace x )
+$$
+
+- $\lbrace q : Z \rbrace$
+
+- $( h : \mathsf{JoinedIn} \thinspace U \thinspace y . 1 \thinspace q )$
+
+The conclusion is
+
+$$
+\exists p \in \mathsf{sheet} \thinspace U \thinspace y , p . 1 = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_sheet_of_joinedIn
+    {U : Set Z}
+    (y : UniversalCover₂ x)
+    {q : Z}
+    (h : JoinedIn U y.1 q) :
+    ∃ p ∈ sheet U y, p.1 = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalCover.Defs"]
+    m1["Sheets"]
+    m2["Statement"]
+    m3["Defs02"]
+    m4["PlacesFrobenius.Defs"]
+    m5["FramesJetOperators"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m2 --> m5
+```
+
+[UniversalCover.Defs](../../Topology/UniversalCover/Defs.lean) · [UniversalCover.Sheets](../../Topology/UniversalCover/Sheets.lean) · [PuncturedPlane.Statement](Statement.lean) · [TensorPowers.Defs02](../../LinearAlgebra/TensorPowers/Defs02.lean) · [PlacesFrobenius.Defs](../../NumberFields/PlacesFrobenius/Defs.lean) · [PuncturedPlane.FramesJetOperators](../../Analysis/PuncturedPlane/FramesJetOperators.lean)
 
 ## Files here
 
@@ -47,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Analysis | 1 | [PuncturedPlane/Statement](Statement.lean) → [PuncturedPlane/FramesJetOperators](../../Analysis/PuncturedPlane/FramesJetOperators.lean) |
 | NumberFields | 1 | [PuncturedPlane/Statement](Statement.lean) → [PlacesFrobenius/Defs](../../NumberFields/PlacesFrobenius/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

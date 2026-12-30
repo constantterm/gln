@@ -16,17 +16,47 @@ One exit from this directory is [TraceFormGram](TraceFormGram.lean), imported by
 
 [Cohomology/TraceFormGram](TraceFormGram.lean) → [LemmasPart01/Part04](../../../Monodromy/LemmasPart01/Part04.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TraceFormGram.lean](TraceFormGram.lean#L40) at line 40
+## Statement of `exists_symplecticForm_eq_one`
 
-~~~lean
-theorem span_top_iff_trace_gram_det_ne_zero {r : ℕ} (hr : finrank K M = r) : Submodule.span K S = ⊤ ↔
-~~~
+In this directory, [Cohomology.DirectSummand](DirectSummand.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L68) at line 68
+- $( u : \mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace \xi ) = \top )$
 
-~~~lean
-theorem foxMatrixStatement_of_foxVector (fx : FX) : SurfaceCohomologyMatrixStatement := by
-~~~
+The conclusion is
+
+$$
+\exists b , \mathsf{mu} \thinspace \xi \thinspace b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_symplecticForm_eq_one
+    (u : Ideal.span (Set.range ξ) = ⊤) :
+    ∃ b, mu ξ b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Trace"]
+    m1["DirectSummand"]
+    m2["CoefficientRing"]
+    m3["Main"]
+    m4["UniversalCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SymplecticForm.Trace](../../SymplecticForm/Trace.lean) · [Cohomology.DirectSummand](DirectSummand.lean) · [Cohomology.CoefficientRing](CoefficientRing.lean) · [Main.Main](../Main/Main.lean) · [Cohomology.UniversalCharacter](UniversalCharacter.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monodromy | 13 | [Cohomology/TraceFormGram](TraceFormGram.lean) → [LemmasPart01/Part04](../../../Monodromy/LemmasPart01/Part04.lean) |
 | VirtuallySolubleAction | 13 | [Cohomology/FoxCalculus](FoxCalculus.lean) → [CocyclePaths/ArcsWithTangent](../../../VirtuallySolubleAction/CocyclePaths/ArcsWithTangent.lean) |
 | InertiaAction | 11 | [Cohomology/CocyclesWithGivenValues](CocyclesWithGivenValues.lean) → [Irreducibility/CentralModuloSubgroup](../../InertiaAction/Irreducibility/CentralModuloSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

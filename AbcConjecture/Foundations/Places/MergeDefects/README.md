@@ -16,17 +16,51 @@ One exit from this directory is [Steps](Steps.lean), imported by [Laws/Collision
 
 [MergeDefects/Steps](Steps.lean) → [Collision/MergeInequality](../../../NumberFields/AllDegrees/Laws/Collision/MergeInequality.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L100) at line 100
+## Statement of `mergeNetworkOutputWire_fst`
 
-~~~lean
-theorem exists_comparator_bound {x : ℝ} (hx : 1 ≤ x) :
-~~~
+In this directory, [MergeDefects.MergeNetworkWire](MergeNetworkWire.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MergeNetworkWire.lean](MergeNetworkWire.lean#L145) at line 145
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem sum_le_sum_outWire_merge (d : Degree A) (hY : Merge.IsBoundedRangeChain r Y) (hZ : Merge.IsBoundedRangeChain r Z) {q : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `mergeNetworkOutputWire`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace r \thinspace Y \thinspace Z \thinspace i ) . 1 = \mathsf{Merge} . \mathsf{conv} \thinspace r \thinspace Y \thinspace Z \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mergeNetworkOutputWire_fst
+    (i : ℤ) :
+    (mergeNetworkOutputWire r Y Z i).1 = Merge.conv r Y Z i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["MergeNetworkWire"]
+    m2["Torsion"]
+    m3["RelativeLengthModular"]
+    m4["MergeDefects"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.Heights](../Heights.lean) · [MergeDefects.MergeNetworkWire](MergeNetworkWire.lean) · [Places.Torsion](../Torsion.lean) · [DefinableSubmodules.RelativeLengthModular](../../Preliminaries/DefinableSubmodules/RelativeLengthModular.lean) · [Places.MergeDefects](../MergeDefects.lean) · [Collision.Defs](../../../NumberFields/AllDegrees/Laws/Collision/Defs.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MergeDefects.lean | 2 | [MergeDefects/MergeNetworkWire](MergeNetworkWire.lean) → [Places/MergeDefects](../MergeDefects.lean) |
 | NumberFields | 2 | [MergeDefects/Steps](Steps.lean) → [Collision/MergeInequality](../../../NumberFields/AllDegrees/Laws/Collision/MergeInequality.lean) |
 | WittJets | 1 | [MergeDefects/Steps](Steps.lean) → [ChainSums/Chain](../../WittJets/LiouvillePoints/ChainSums/Chain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

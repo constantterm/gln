@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Leaf/Mai
 
 [GreenFunction/Main](Main.lean) → [Leaf/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `Deg.exists_system`
 
-~~~lean
-theorem eventually_critical {I : Type} {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)] {V : ∀ i, Place 𝓛.toFunctions (K i)} {f : Filter I}
-~~~
+In this directory, [GreenFunction.ExponentConvexSet](ExponentConvexSet.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sheets.lean](Sheets.lean#L89) at line 89
+- $( h : \mathsf{Deg} \thinspace D \thinspace n \thinspace S )$
 
-~~~lean
-theorem nonempty_sheets (O : Origin V) : Nonempty (Sheets H O) := by
-~~~
+The conclusion is
+
+$$
+\exists M : \mathsf{System} \thinspace D \thinspace n , \forall f \in S , f \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Deg.exists_system
+    (h : Deg D n S) :
+    ∃ M : System D n, ∀ f ∈ S, f ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusFunctions"]
+    m1["ExponentConvexSet"]
+    m2["GenericPointsOfDiscs"]
+    m3["JensenOnChains"]
+    m4["Dwork"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GreenFunction.TorusFunctions](TorusFunctions.lean) · [GreenFunction.ExponentConvexSet](ExponentConvexSet.lean) · [Jensen.GenericPointsOfDiscs](../Jensen/GenericPointsOfDiscs.lean) · [GreenFunction.JensenOnChains](JensenOnChains.lean) · [GreenFunction.Dwork](Dwork.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GreenFunction/Main](Main.lean) → [Leaf/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

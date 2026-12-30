@@ -16,17 +16,51 @@ One exit from this directory is [Exponential](Exponential.lean), imported by [Se
 
 [TateSen/Exponential](Exponential.lean) → [SenOperator/Uniqueness](../SenOperator/Uniqueness.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Exponential.lean](Exponential.lean#L106) at line 106
+## Statement of `exists_mem_openSubgroup_iff_apply_eq`
 
-~~~lean
-theorem ey_holds₂_atEveryPrime : ExponentialIntertwinersAtEveryPrime := fun p _ E _ _ _ _ h2 _ x hx => ⟨fun _ b hy => norm_mul_exp_sub_exp_mul_atEveryPrime h2 b hx hy, fun E' _ _ _ _ _ f hf => by
-~~~
+In this directory, [TateSen.FiniteExtension](FiniteExtension.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L168) at line 168
+- $( U : \mathsf{OpenSubgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem tb_holds₃_atEveryPrime : TateBound₃AtEveryPrime := by
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists a : \mathsf{PadicAlgCl} \thinspace p , \forall s , s \in U . 1 \leftrightarrow s \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_openSubgroup_iff_apply_eq
+    (U : OpenSubgroup (padicAbsGaloisGroup p)) :
+    ∃ a : PadicAlgCl p, ∀ s, s ∈ U.1 ↔ s a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.TateSen.FiniteExtension"]
+    m3["NormalizedTraces.Main"]
+    m4["Products"]
+    m5["Assembly.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [TateSen.FiniteExtension](FiniteExtension.lean) · [TateSen.FiniteExtension](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/FiniteExtension.lean) · [NormalizedTraces.Main](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [SenOperator.Products](../SenOperator/Products.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [TateSen/ChartConditions](ChartConditions.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | SenOperator | 2 | [TateSen/Exponential](Exponential.lean) → [SenOperator/Uniqueness](../SenOperator/Uniqueness.lean) |
 | HyperbolicCurves | 1 | [TateSen/FiniteExtension](FiniteExtension.lean) → [Lemmas/Part06](../../../HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Points/HardSubsp
 
 [Cost/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `exists_arr_support_subset`
 
-~~~lean
-theorem rough_empty (X : Type) [Fintype X] [DecidableEq X] {x : ℝ} (h : 0 ≤ x) : Rough q 0 x (mergeArray X 0) :=
-~~~
+In this directory, [Cost.EntryOperators](EntryOperators.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L27) at line 27
+- $( m : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace ( \mathsf{Entry} \thinspace A \thinspace \iota ) )$
 
-~~~lean
-structure MatrixWeightDataCost {P : Type} [Fintype P] (v : P → AbsoluteValue K ℝ) where
-~~~
+The conclusion is
+
+$$
+\exists E , \forall n \thinspace i \thinspace j , ( \mathsf{arr} \thinspace \Phi \thinspace m \thinspace n \thinspace i \thinspace j ) . \mathsf{coeff} . \mathsf{support} \subseteq E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_arr_support_subset
+    (m : Matrix α β (Entry A ι)) :
+    ∃ E, ∀ n i j, (arr Φ m n i j).coeff.support ⊆ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EntryOperators"]
+    m2["WordCount"]
+    m3["GatesAndShifts"]
+    m4["MatrixCost"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cost.Defs](Defs.lean) · [Cost.EntryOperators](EntryOperators.lean) · [HardSubspace.WordCount](../WordCount.lean) · [ComplexityCalculus.GatesAndShifts](../../../Foundations/CostComplexityMeasures/ComplexityCalculus/GatesAndShifts.lean) · [Cost.MatrixCost](MatrixCost.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Volume | 2 | [Cost/Defs](Defs.lean) → [Volume/Defs](../Volume/Defs.lean) |
 | Arakelov | 1 | [Cost/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Main.lean | 1 | [Cost/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

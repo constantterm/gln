@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [PowerSeries/Main](Main.lean) → [Disc/Defs](../../Disc/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L179) at line 179
+## Statement of `lies_iff`
 
-~~~lean
-@[simp] theorem series_inVar (i : σ) : ρ.series (inVar i p) = inVar i (ρ.series p) := series_rename _ _
-~~~
+In this directory, [PowerSeries.Main](Main.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Substitution.lean](Substitution.lean#L186) at line 186
+- $[ \mathsf{Countable} \thinspace \sigma ]$
 
-~~~lean
-@[simp] theorem curry_rename_inl [Finite σ] : curry (τ := τ) (rename .inl f) = map C f := by rw [← uncurry_map_C, curry_uncurry]
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace f \leftrightarrow \forall n , \mathsf{Lies} \thinspace S \thinspace ( \mathsf{coeff} \thinspace n \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    [Countable σ] :
+    Lies S f ↔ ∀ n, Lies S (coeff n f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Substitution"]
+    m1["PowerSeries.Main"]
+    m2["Rings.Main"]
+    m3["Disc.Defs"]
+    m4["Weierstrass.Defs"]
+    m5["Zeros.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeries.Substitution](Substitution.lean) · [PowerSeries.Main](Main.lean) · [Rings.Main](../Main.lean) · [Disc.Defs](../../Disc/Defs.lean) · [Weierstrass.Defs](../Weierstrass/Defs.lean) · [Zeros.Defs](../../Zeros/Defs.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeros | 2 | [PowerSeries/Main](Main.lean) → [Zeros/Defs](../../Zeros/Defs.lean) |
 | Spectral | 1 | [PowerSeries/Main](Main.lean) → [Quotient/PowerSeriesLattices](../../Spectral/Quotient/PowerSeriesLattices.lean) |
 | Weierstrass | 1 | [PowerSeries/Main](Main.lean) → [Weierstrass/Defs](../Weierstrass/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

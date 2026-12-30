@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [Frames/NarrowS
 
 [JetBundle/Basic](Basic.lean) → [NarrowSystems/LayerFiltration](../../NarrowSystems/LayerFiltration.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L125) at line 125
+## Statement of `bundle_one`
 
-~~~lean
-theorem into_bundle (m : T ∈ v.frames) (f : S.Fits T E) (_ : E ≠ 0) (z : Z.Over v.const v.field) :
-~~~
+In this directory, [JetBundle.Basic](Basic.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellInclusions.lean](CellInclusions.lean#L76) at line 76
+- $( m : T \in v . \mathsf{frames} )$
 
-~~~lean
-theorem jets_shade_le (m : T ∈ v.frames) (f : S.Fits T E') (g : S.Fits T α) (c : S.IsCell α.star) (e : S.IsCell E) (i : Margin α E E')
-~~~
+- $( f : S . \mathsf{Fits} \thinspace T \thinspace E )$
+
+The conclusion is
+
+$$
+v . \mathsf{bundle} \thinspace T \thinspace E \thinspace 1 = v . \mathsf{pad} \thinspace T \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bundle_one
+    (m : T ∈ v.frames)
+    (f : S.Fits T E) :
+    v.bundle T E 1 = v.pad T E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellInclusions"]
+    m1["JetSystems.Jet<br/>Bundle.Basic"]
+    m2["TightSystems.<br/>JetBundle.Basic"]
+    m3["Defs"]
+    m4["LayerFiltration"]
+    m5["JetBundle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetBundle.CellInclusions](CellInclusions.lean) · [JetBundle.Basic](Basic.lean) · [JetBundle.Basic](../../../../SteinbergRankThree/Frames/TightSystems/JetBundle/Basic.lean) · [JetSystems.Defs](../Defs.lean) · [NarrowSystems.LayerFiltration](../../NarrowSystems/LayerFiltration.lean) · [JetSystems.JetBundle](../JetBundle.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetBundle.lean | 2 | [JetBundle/Basic](Basic.lean) → [JetSystems/JetBundle](../JetBundle.lean) |
 | ThickPoints | 2 | [JetBundle/StackInclusions](StackInclusions.lean) → [RationalFormula/FreeModule](../../ThickPoints/RationalFormula/FreeModule.lean) |
 | NarrowSystems | 1 | [JetBundle/Basic](Basic.lean) → [NarrowSystems/LayerFiltration](../../NarrowSystems/LayerFiltration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

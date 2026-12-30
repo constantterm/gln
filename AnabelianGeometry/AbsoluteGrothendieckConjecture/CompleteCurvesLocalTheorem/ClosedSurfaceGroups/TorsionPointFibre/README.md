@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [TorsionPointFibre/Main](Main.lean) → [AbelRelation/Main](../AbelRelation/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `constantCoeff_log_coordinate_eq_zero`
 
-~~~lean
-theorem torsion_fibre_mod_values : FibreCoordinatesModuloSpanExist p := by
-~~~
+In this directory, [TorsionPointFibre.TorsionPointValues](TorsionPointValues.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-def vz {h R : ℕ} (ζ : Fin h → ℂ_[p]) (m : Fin R → padicIntMvPowerSeries p h) : Fin R → ℂ_[p] := fun r => evZ p ζ (iA p (m r))
-~~~
+- $( i : \mathsf{Fin} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{logOneAddX}_{2} \thinspace p \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_log_coordinate_eq_zero
+    {h : ℕ}
+    (i : Fin h) :
+    constantCoeff (logOneAddX₂ p i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates<br/>ModuloSubspace"]
+    m1["TorsionPointValues"]
+    m2["Main"]
+    m3["ConstantTerms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionPointFibre.CoordinatesModuloSubspace](CoordinatesModuloSubspace.lean) · [TorsionPointFibre.TorsionPointValues](TorsionPointValues.lean) · [TorsionPointFibre.Main](Main.lean) · [SenMatrixAtOrigin.ConstantTerms](../../SenMatrixAtOrigin/ConstantTerms.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatConnection | 2 | [TorsionPointFibre/StableLines](StableLines.lean) → [FlatConnection/Main](../FlatConnection/Main.lean) |
 | SenMatrixAtOrigin | 1 | [TorsionPointFibre/TorsionPointValues](TorsionPointValues.lean) → [SenMatrixAtOrigin/ConstantTerms](../../SenMatrixAtOrigin/ConstantTerms.lean) |
 | UniversalNorms | 1 | [TorsionPointFibre/StableLines](StableLines.lean) → [UniversalNorms/WeightZeroValues](../UniversalNorms/WeightZeroValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

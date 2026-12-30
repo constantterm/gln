@@ -16,17 +16,54 @@ One exit from this directory is [ImagesPreimages](ImagesPreimages.lean), importe
 
 [Lengths/ImagesPreimages](ImagesPreimages.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ImagesPreimages.lean](ImagesPreimages.lean#L200) at line 200
+## Statement of `le_mul_errorTerm`
 
-~~~lean
-theorem mapLaws (F : FormLaws) (A : Arith) : MapLaws A where
-~~~
+In this directory, [Lengths.MonotoneModular](MonotoneModular.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L8) at line 8
+- $( H : \mathsf{HtLaws} \thinspace \mathsf{dg} \thinspace C )$
 
-~~~lean
-theorem lenLaws {A : Arith} {dg : Degree A} {C : ℝ} (F : FormLaws) (T : TauLaws dg) (H : HtLaws dg C)
-~~~
+- $\lbrace h : \mathbb{R} \rbrace$
+
+- $( \mathsf{h0} : 0 \le h )$
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( h + 1 ) \cdot m \le C \cdot \mathsf{er} \thinspace h \thinspace m \land C \cdot \mathsf{mu} \thinspace m \le C \cdot \mathsf{er} \thinspace h \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_mul_errorTerm
+    (H : HtLaws dg C)
+    {h : ℝ}
+    (h0 : 0 ≤ h)
+    (m : ℕ) :
+    (h + 1) * m ≤ C * er h m ∧ C * mu m ≤ C * er h m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Comparison"]
+    m1["MonotoneModular"]
+    m2["RankNullity"]
+    m3["MorphismsOffSubspace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Heights.Comparison](../Heights/Comparison.lean) · [Lengths.MonotoneModular](MonotoneModular.lean) · [Lengths.RankNullity](RankNullity.lean) · [Lengths.MorphismsOffSubspace](MorphismsOffSubspace.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ComplexReduction | 2 | [Lengths/ImagesPreimages](ImagesPreimages.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) |
 | LimitCones | 2 | [Lengths/Morphisms](Morphisms.lean) → [LimitCones/FamiliesFiniteLevel](../LimitCones/FamiliesFiniteLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

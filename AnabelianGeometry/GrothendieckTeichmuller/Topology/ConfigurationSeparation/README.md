@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Configu
 
 [ConfigurationSeparation/Main](Main.lean) → [ConfigurationWinding/Main](../ConfigurationWinding/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L144) at line 144
+## Statement of `mem_nodes₂`
 
-~~~lean
-theorem SeparatedTwistLoops.main (cn : ConfigurationFact) (tc : T.ClusterTurnsExistAndConjugate) (tp : ModuliFrameLemmas.TurnTransport) (fr : ModuliFrameLemmas.FrameProperties₂) (s1 : WindingAndOrder.S1…
-~~~
+In this directory, [ConfigurationSeparation.Part01](Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L158) at line 158
+- $\lbrace A : \mathsf{Set} \thinspace I \rbrace$
 
-~~~lean
-theorem NestedScales.main : WindingAndOrder.S1 := by
-~~~
+The conclusion is
+
+$$
+A \in \mathsf{nd} \thinspace L \leftrightarrow A = \mathsf{Set} . \mathsf{univ} \lor A \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nodes₂
+    {A : Set I} :
+    A ∈ nd L ↔ A = Set.univ ∨ A ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Part01"]
+    m2["Configuration<br/>Winding.Main"]
+    m3["Grothendieck<br/>Teichmuller.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConfigurationSeparation.Defs](Defs.lean) · [ConfigurationSeparation.Part01](Part01.lean) · [ConfigurationWinding.Main](../ConfigurationWinding/Main.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConfigurationWinding | 6 | [ConfigurationSeparation/Main](Main.lean) → [ConfigurationWinding/Main](../ConfigurationWinding/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

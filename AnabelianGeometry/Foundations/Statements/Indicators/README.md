@@ -16,11 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [ModuliSpaces/Def
 
 [Indicators/Defs](Defs.lean) → [DefinableFamilies/ClassesOfSets](../../ModuliSpaces/DefinableFamilies/ClassesOfSets.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `frame_extSz`
 
-~~~lean
-def B6 (F : Fam) (U : Ultrafilter ℕ) : Prop :=
-~~~
+In a related module on the import path, [FrattiniSeries.Basic](../../ProfiniteGroups/FrattiniSeries/Basic.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{IsoL} : ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to \mathsf{Prop} )$
+
+- $( U : \mathsf{Ultrafilter} \thinspace \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `MarkedFamilyMember`.
+
+The conclusion is
+
+$$
+\forall o \thinspace x , ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{Ext} \thinspace o \thinspace x \to ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace x = ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace o + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_extSz
+    (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop)
+    (U : Ultrafilter ℕ) :
+    ∀ o x, (frame F IsoL U).Ext o x → (frame F IsoL U).sz x = (frame F IsoL U).sz o + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Family"]
+    m2["Defs"]
+    m3["DefinableZeros"]
+    m4["ProjectionStatement"]
+    m5["ClassesOfSets"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[FrattiniSeries.Basic](../../ProfiniteGroups/FrattiniSeries/Basic.lean) · [FiniteClasses.Family](../../Assembly/FiniteClasses/Family.lean) · [Indicators.Defs](Defs.lean) · [MarkedCurves.DefinableZeros](../MarkedCurves/DefinableZeros.lean) · [EulerProducts.ProjectionStatement](../../LFunctions/EulerProducts/ProjectionStatement.lean) · [DefinableFamilies.ClassesOfSets](../../ModuliSpaces/DefinableFamilies/ClassesOfSets.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 1 | [Indicators/Defs](Defs.lean) → [DefinableFamilies/ClassesOfSets](../../ModuliSpaces/DefinableFamilies/ClassesOfSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

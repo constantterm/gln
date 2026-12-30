@@ -16,17 +16,52 @@ One exit from this directory is [Transitivity](Transitivity.lean), imported by [
 
 [Conjugacy/Transitivity](Transitivity.lean) → [GaussProlongation/Finiteness](../GaussProlongation/Finiteness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Transitivity.lean](Transitivity.lean#L55) at line 55
+## Statement of `nonunits_iff'`
 
-~~~lean
-theorem trans [IsGalois M K] (W₁ W₂ : ValuationSubring K)
-~~~
+In this directory, [Conjugacy.Transitivity](Transitivity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminedByCentre.lean](DeterminedByCentre.lean#L32) at line 32
+- $( W : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem det [Algebra.IsAlgebraic M K] (V V' : ValuationSubring K) (S : Subring K)
-~~~
+- $\lbrace z : K \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+z \in W . \mathsf{nonunits} \leftrightarrow ( z = 0 \lor z^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonunits_iff'
+    (W : ValuationSubring K)
+    {z : K} :
+    z ∈ W.nonunits ↔ (z = 0 ∨ z⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminedByCentre"]
+    m1["Transitivity"]
+    m2["Finiteness"]
+    m3["Conjugacy"]
+    m4["MaximalIdeals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Conjugacy.DeterminedByCentre](DeterminedByCentre.lean) · [Conjugacy.Transitivity](Transitivity.lean) · [GaussProlongation.Finiteness](../GaussProlongation/Finiteness.lean) · [Cusps.Conjugacy](../../FundamentalGroups/Cusps/Conjugacy.lean) · [Specialization.MaximalIdeals](../Specialization/MaximalIdeals.lean)
 
 ## Files here
 
@@ -49,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Specialization | 2 | [Conjugacy/DeterminedByCentre](DeterminedByCentre.lean) → [Specialization/PolynomialCongruence](../Specialization/PolynomialCongruence.lean) |
 | GaloisRepresentations | 1 | [Conjugacy/DeterminedByCentre](DeterminedByCentre.lean) → [PlacesAndPoints/CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) |
 | GaussProlongation | 1 | [Conjugacy/Transitivity](Transitivity.lean) → [GaussProlongation/Finiteness](../GaussProlongation/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BuildingEulerCharacteristic](BuildingEulerChara
 
 [Traces/BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean) → [Traces/BuildingEulerCharacteristic](../WangSpecialCase/Traces/BuildingEulerCharacteristic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BuildingEulerCharacteristic.lean](BuildingEulerCharacteristic.lean#L91) at line 91
+## Statement of `mem_wall`
 
-~~~lean
-theorem steinberg_le : (finrank ℝ (steinberg e) : ℝ) ≤ ∑ S ∈ faces 0, (finrank ℝ (invariants t S) : ℝ) - ∑ S ∈ faces 1, (finrank ℝ (invariants t S) : ℝ) := by
-~~~
+In this directory, [Traces.Coxeter](Coxeter.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L72) at line 72
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem IsTest.finrank_le (t : IsTest U e) (zero : ∫ u, e u = 0) : Module.finrank ℝ (steinberg e) ≤ Module.finrank ℂ (image e) := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{wall} \thinspace p \thinspace s \leftrightarrow \forall j \ne s , g \in \mathsf{stab} \thinspace p \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wall
+    {s} :
+    g ∈ wall p s ↔ ∀ j ≠ s, g ∈ stab p j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Coxeter"]
+    m2["RegularFunctions"]
+    m3["TestFunctionAction"]
+    m4["TwistedTraceFormula"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Definite.Defs](../Defs.lean) · [Traces.Coxeter](Coxeter.lean) · [Traces.RegularFunctions](RegularFunctions.lean) · [Forms.TestFunctionAction](../Forms/TestFunctionAction.lean) · [Traces.TwistedTraceFormula](../WangSpecialCase/Traces/TwistedTraceFormula.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WangSpecialCase | 3 | [Traces/BuildingEulerCharacteristic](BuildingEulerCharacteristic.lean) → [Traces/BuildingEulerCharacteristic](../WangSpecialCase/Traces/BuildingEulerCharacteristic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SingleCosetForms](SingleCosetForms.lean), impor
 
 [CocompactLattices/SingleCosetForms](SingleCosetForms.lean) → [DefiniteUnitary/SplitPlaceLevels](../DefiniteUnitary/SplitPlaceLevels.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleCosetForms.lean](SingleCosetForms.lean#L266) at line 266
+## Statement of `trace_matrixRepLinear`
 
-~~~lean
-theorem exf : ExistsFormWithTypes := by
-~~~
+In this directory, [CocompactLattices.SpaceOfForms](SpaceOfForms.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryLattice.lean](UnitaryLattice.lean#L138) at line 138
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem gd (h : RegularVanishing) (hS : Soft) (hAM : AdelicMatchingOfLocalMatching) (hLM : InertPointwiseMatching) (hP : EllipticOrbitsProper) (hO : SimpleTraceFormula.SupercuspidalCoefficients) : Defin…
-~~~
+The conclusion is
+
+$$
+\mathsf{LinearMap} . \mathsf{trace} \thinspace \mathbb{C} \thinspace ( \kappa \to \mathbb{C} ) \thinspace ( \mathsf{rL} \thinspace \rho \thinspace \gamma ) = ( \rho \thinspace \gamma ) . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_matrixRepLinear
+    (γ : Γ) :
+    LinearMap.trace ℂ (κ → ℂ) (rL ρ γ) = (ρ γ).trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosets"]
+    m1["SpaceOfForms"]
+    m2["AdelicLatticeFiniteness"]
+    m3["ConvolutionOperators"]
+    m4["UnitaryLattice"]
+    m5["LatticeWithout<br/>ShortVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CocompactLattices.DoubleCosets](DoubleCosets.lean) · [CocompactLattices.SpaceOfForms](SpaceOfForms.lean) · [ClassNumberFiniteness.AdelicLatticeFiniteness](../../Lattices/ClassNumberFiniteness/AdelicLatticeFiniteness.lean) · [Characters.ConvolutionOperators](../../PadicGroups/Characters/ConvolutionOperators.lean) · [CocompactLattices.UnitaryLattice](UnitaryLattice.lean) · [Minkowski.LatticeWithoutShortVectors](../../Lattices/Minkowski/LatticeWithoutShortVectors.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [CocompactLattices/SingleCosetForms](SingleCosetForms.lean) → [RankinSelberg/DeepTypeCuspForms](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/DeepTypeCuspForms.lean) |
 | ClozelConjugation | 1 | [CocompactLattices/SpaceOfForms](SpaceOfForms.lean) → [ClozelConjugation/Main](../ClozelConjugation/Main.lean) |
 | Lattices | 1 | [CocompactLattices/SpaceOfForms](SpaceOfForms.lean) → [Minkowski/LatticeWithoutShortVectors](../../Lattices/Minkowski/LatticeWithoutShortVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

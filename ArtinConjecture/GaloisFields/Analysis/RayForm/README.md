@@ -16,17 +16,45 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Assembly
 
 [RayForm/Assembly](Assembly.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L13) at line 13
+## Statement of `hmR_zero`
 
-~~~lean
-theorem beT_of_rayFormClosed_of_omegaIntegralEq (hC : RayFormClosedOfTheta) (hO : OmegaIntegralEqRayFormWedgeOfTheta) : ArtinGalois.OmegaClosedThetaDecay.BeT := by
-~~~
+In this directory, [RayForm.RadialDerivative](RadialDerivative.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CycleProperty.lean](CycleProperty.lean#L6) at line 6
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Z.dualCycleIntegralOfFormLemmas_holds : ArtinGalois.Z.DualCycleIntegralOfFormLemmas := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hmR_zero
+    {n : ℕ} :
+    hm (0 : Fin n → Fin n → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RadialDerivative"]
+    m2["FormScaling"]
+    m3["RayIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RayForm.Defs](Defs.lean) · [RayForm.RadialDerivative](RadialDerivative.lean) · [ZetaIntegralEntire.FormScaling](../../LFunctions/ZetaIntegralEntire/FormScaling.lean) · [RayForm.RayIntegral](RayIntegral.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [RayForm/Assembly](Assembly.lean) → [RayFormIntegral/EdgeVectors](../../AutomorphicForms/RayFormIntegral/EdgeVectors.lean) |
 | Assembly | 2 | [RayForm/Assembly](Assembly.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) |
 | DifferentialForms | 1 | [RayForm/WedgeForm](WedgeForm.lean) → [DifferentialForms/WedgeMatrixVector](../DifferentialForms/WedgeMatrixVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

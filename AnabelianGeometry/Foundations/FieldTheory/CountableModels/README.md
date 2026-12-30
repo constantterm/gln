@@ -16,17 +16,52 @@ One exit from this directory is [ZerosAndPoles](ZerosAndPoles.lean), imported by
 
 [CountableModels/ZerosAndPoles](ZerosAndPoles.lean) → [LimitField/PlaceRestriction](../../Curves/LimitField/PlaceRestriction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZerosAndPoles.lean](ZerosAndPoles.lean#L36) at line 36
+## Statement of `top_adjoin`
 
-~~~lean
-theorem mem_of_root {F : Type} [Field F] (V : ValuationSubring F) {a : F} (p : Polynomial F)
-~~~
+In this directory, [CountableModels.RestrictionIsomorphism](RestrictionIsomorphism.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitCores.lean](LimitCores.lean#L103) at line 103
+$$
+( \mathsf{hM} : ( M : \mathsf{Set} \thinspace A ) \subseteq \mathbf{N1} . \mathsf{adjoin} \thinspace F \thinspace ( j \thinspace^{\prime \prime} \thinspace ( \mathsf{M1} : \mathsf{Set} \thinspace \mathsf{A1} ) ) )
+$$
 
-~~~lean
-theorem core_of
-~~~
+- $( x : M )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} . \mathsf{adjoin} \thinspace F \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{iota} \thinspace j \thinspace \mathsf{M1} \thinspace M \thinspace \mathsf{hjM} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_adjoin
+    (hM : (M : Set A) ⊆ IntermediateField.adjoin F (j '' (M1 : Set A1)))
+    (x : M) :
+    x ∈ IntermediateField.adjoin F (Set.range (iota j M1 M hjM))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisRestriction"]
+    m1["RestrictionIsomorphism"]
+    m2["LayerCorrespondence"]
+    m3["BackAndForth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CountableModels.GaloisRestriction](GaloisRestriction.lean) · [CountableModels.RestrictionIsomorphism](RestrictionIsomorphism.lean) · [CountableModels.LayerCorrespondence](LayerCorrespondence.lean) · [FiniteClasses.BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 4 | [CountableModels/LiftingStatement](LiftingStatement.lean) → [BackAndForthGluing/Main](../../Families/BackAndForthGluing/Main.lean) |
 | FundamentalGroups | 2 | [CountableModels/ZerosAndPoles](ZerosAndPoles.lean) → [MultiplicityOne/PeriodicPlaces](../../FundamentalGroups/MultiplicityOne/PeriodicPlaces.lean) |
 | Curves | 1 | [CountableModels/ZerosAndPoles](ZerosAndPoles.lean) → [LimitField/PlaceRestriction](../../Curves/LimitField/PlaceRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

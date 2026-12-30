@@ -16,17 +16,51 @@ One exit from this directory is [PointError](PointError.lean), imported by [Cong
 
 [LeastMeanExponent/PointError](PointError.lean) → [Rows/LeastMeanExponent](../LeastMeanExponent.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PointError.lean](PointError.lean#L42) at line 42
+## Statement of `exists_error_lt`
 
-~~~lean
-theorem abs_sub_le_error (n : ℕ) (cp : Copies ∅ (T ∪ S) g) (d : Disjoint T S) {M X Y : Bool → K.Mod Unit} (s o : Bool → ℝ)
-~~~
+In this directory, [LeastMeanExponent.PointError](PointError.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSumPower.lean](LatticeSumPower.lean#L97) at line 97
+- $( C \thinspace h : \mathbb{R} )$
 
-~~~lean
-theorem abs_len_power {M X Y : Bool → K.Mod Unit} (s o : Bool → ℝ) (lies : ∀ b, Lies T (M b)) (on : On T c) (w : ∀ b, M b ≲ ball 0)
-~~~
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists n , \mathsf{error} \thinspace n \thinspace C \thinspace h \thinspace 1 \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_error_lt
+    (C h : ℝ)
+    {ε : ℝ}
+    (e : 0 < ε) :
+    ∃ n, error n C h 1 < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSumPower"]
+    m1["PointError"]
+    m2["ArtinReesKrull"]
+    m3["LeastMeanExponent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeastMeanExponent.LatticeSumPower](LatticeSumPower.lean) · [LeastMeanExponent.PointError](PointError.lean) · [ValuedFields.ArtinReesKrull](../../../Foundations/ValuedFields/ArtinReesKrull.lean) · [Rows.LeastMeanExponent](../LeastMeanExponent.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeastMeanExponent.lean | 1 | [LeastMeanExponent/PointError](PointError.lean) → [Rows/LeastMeanExponent](../LeastMeanExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

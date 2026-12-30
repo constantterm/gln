@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [PadicG
 
 [DeligneLanglandsConstants/Statement](Statement.lean) → [LocalLanglandsCorrespondence/Statement](../../PadicGroups/LocalLanglandsCorrespondence/Statement.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L31) at line 31
+## Statement of `conjugate`
 
-~~~lean
-structure IsDeligneLanglands (ε : Constants) : Prop where
-~~~
+In this directory, [DeligneLanglandsConstants.IntermediateWeilGroups](IntermediateWeilGroups.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateGaussSums.lean](TateGaussSums.lean#L138) at line 138
+- $\lbrace v : \mathsf{Pl} \thinspace K \rbrace$
 
-~~~lean
-theorem s_tate [Footing] (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] : St_tate K := fun v ξ => ⟨existsUnique ξ, fun z t => by
-~~~
+- $( h : \mathsf{PlaceOf} \thinspace t \thinspace v )$
+
+- $( h^{\prime} : \mathsf{PlaceOf} \thinspace t^{\prime} \thinspace v )$
+
+The conclusion is
+
+$$
+\exists w , \mathsf{move} \thinspace w \thinspace t = t^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugate
+    {v : Pl K}
+    (h : PlaceOf t v)
+    (h' : PlaceOf t' v) :
+    ∃ w, move w t = t'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroups"]
+    m1["IntermediateWeilGroups"]
+    m2["SatakeLemmas"]
+    m3["PlaceOfEmbedding"]
+    m4["HeckeCharacterForms"]
+    m5["WeilGroup<br/>AdditiveCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AsaiLifts.DecompositionGroups](../../AutomorphicForms/AsaiLifts/DecompositionGroups.lean) · [DeligneLanglandsConstants.IntermediateWeilGroups](IntermediateWeilGroups.lean) · [AsaiLifts.SatakeLemmas](../../AutomorphicForms/AsaiLifts/SatakeLemmas.lean) · [LocalParameters.PlaceOfEmbedding](../../AutomorphicForms/LocalParameters/PlaceOfEmbedding.lean) · [DeligneLanglandsConstants.HeckeCharacterForms](HeckeCharacterForms.lean) · [Completions.WeilGroupAdditiveCharacter](../../LocalFields/Completions/WeilGroupAdditiveCharacter.lean)
 
 ## Files here
 
@@ -76,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 7 | [DeligneLanglandsConstants/Statement](Statement.lean) → [LocalLanglandsCorrespondence/Statement](../../PadicGroups/LocalLanglandsCorrespondence/Statement.lean) |
 | ClassFieldTheory | 3 | [DeligneLanglandsConstants/GoodFieldRules](GoodFieldRules.lean) → [LocalArtinMap/ReciprocityLaws](../../ClassFieldTheory/LocalArtinMap/ReciprocityLaws.lean) |
 | LocalFields | 1 | [DeligneLanglandsConstants/IntermediateWeilGroups](IntermediateWeilGroups.lean) → [Completions/WeilGroupAdditiveCharacter](../../LocalFields/Completions/WeilGroupAdditiveCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

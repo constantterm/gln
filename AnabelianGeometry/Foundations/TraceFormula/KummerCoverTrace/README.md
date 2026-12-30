@@ -16,17 +16,58 @@ One exit from this directory is [TorsionModule](TorsionModule.lean), imported by
 
 [KummerCoverTrace/TorsionModule](TorsionModule.lean) → [PicardPTorsion/PicardAction](../../Curves/PicardPTorsion/PicardAction.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionModule.lean](TorsionModule.lean#L47) at line 47
+## Statement of `valuation_lt_one_iff_mem_and_not_inv_mem₂`
 
-~~~lean
-theorem tors_id (hd : PlaceDegreeAutInvariant.{0}) (s : ConstantPreservingAut₃ Om F) (h : ∀ z, s.σ z = z)
-~~~
+In this directory, [KummerCoverTrace.PlaceBelow](PlaceBelow.lean#L152) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L48) at line 48
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tr_of (htf : PadicSections.G.FrobeniusTraceFormula.TraceFormulaModPrimePower) (hbr : PadicSections.G.ConstantBaseChange.ConstantBaseChangeProperties) (hp : PadicSections.G.LFunctionModPrime.Char…
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in A \land \neg ( x \ne 0 \land x^{-1} \in A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_not_inv_mem₂
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ x ∈ A ∧ ¬ (x ≠ 0 ∧ x⁻¹ ∈ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCommutation"]
+    m1["PlaceBelow"]
+    m2["PlacesDegreeOne"]
+    m3["FiniteFixedPlaces"]
+    m4["AutomorphismPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerCoverTrace.FrobeniusCommutation](FrobeniusCommutation.lean) · [KummerCoverTrace.PlaceBelow](PlaceBelow.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [EffectiveDivisorSums.FiniteFixedPlaces](../../LFunctions/EffectiveDivisorSums/FiniteFixedPlaces.lean) · [KummerCoverTrace.AutomorphismPowers](AutomorphismPowers.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [KummerCoverTrace/TorsionModule](TorsionModule.lean) → [PicardPTorsion/PicardAction](../../Curves/PicardPTorsion/PicardAction.lean) |
 | LFunctions | 1 | [KummerCoverTrace/Main](Main.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaloisAction/Main](Main.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `mem_procyclic_iff_conj_of_edge_relation`
 
-~~~lean
-theorem act_of (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hS : Stab_Cut p) (_hK : KummerCocycleProperties p) (hT : EdgeThicknessClass p) :
-~~~
+In this directory, [GaloisAction.FlagGroups](FlagGroups.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vertices.lean](Vertices.lean#L14) at line 14
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta )$
 
-~~~lean
-theorem ac_dat (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hS : Stab_Cut p) (hp : p ≠ 2)
-~~~
+- $\lbrace t \thinspace \mathsf{y1} \thinspace \mathsf{y2} : \pi . \mathsf{ker} \rbrace$
+
+- $( H : t \cdot \mathsf{y2} \cdot t^{-1} \cdot \mathsf{y1} = 1 )$
+
+- $( z : \pi . \mathsf{ker} )$
+
+Here $\mathbf{N1}$ denotes `IsCyclotomicSurfaceExtension`.
+
+The conclusion is
+
+$$
+z \in \mathsf{Cyc} \thinspace \mathsf{y2} \leftrightarrow t \cdot z \cdot t^{-1} \in \mathsf{Cyc} \thinspace \mathsf{y1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_iff_conj_of_edge_relation
+    (hH : IsCyclotomicSurfaceExtension p π α β)
+    {t y1 y2 : π.ker}
+    (H : t * y2 * t⁻¹ * y1 = 1)
+    (z : π.ker) :
+    z ∈ Cyc y2 ↔ t * z * t⁻¹ ∈ Cyc y1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIsomorphisms"]
+    m1["NodalSurfaceGroups.<br/>GaloisAction.FlagGroups"]
+    m2["NodalCurves.Galois<br/>Action.FlagGroups"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NodalData.LocalIsomorphisms](../NodalData/LocalIsomorphisms.lean) · [GaloisAction.FlagGroups](FlagGroups.lean) · [GaloisAction.FlagGroups](../../NodalCurves/GaloisAction/FlagGroups.lean) · [GaloisAction.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPNodal | 1 | [GaloisAction/Main](Main.lean) → [ClosedProPNodal/Notation](../../ClosedProPNodal/Notation.lean) |
 | GluingAndThickness.lean | 1 | [GaloisAction/Main](Main.lean) → [NodalSurfaceGroups/GluingAndThickness](../GluingAndThickness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

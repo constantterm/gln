@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Gode
 
 [ThetaSeries/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `exists_form_ne`
 
-~~~lean
-theorem norm_le (h : v ∉ f.S) (i) : ‖f.α v i‖ ≤ (pnorm v : ℝ) ^ 3 := by
-~~~
+In this directory, [ThetaSeries.Main](Main.lean#L20) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem IsForm.twist {φ} (h : IsForm φ) (χ : Global) : IsForm fun g => χ (det g : Idele E) * φ g where
-~~~
+$$
+\exists g , \mathsf{form} \thinspace f \thinspace g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_ne :
+    ∃ g, form f g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuation"]
+    m1["ThetaSeries.Main"]
+    m2["LaplaceTransforms"]
+    m3["Chambers"]
+    m4["GodementJacquet.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaSeries.Continuation](Continuation.lean) · [ThetaSeries.Main](Main.lean) · [Hecke.LaplaceTransforms](../../../../Foundations/Hecke/LaplaceTransforms.lean) · [Eigenforms.Chambers](../../../ArithmeticGroup/Eigenforms/Chambers.lean) · [GodementJacquet.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerProduct | 1 | [ThetaSeries/Defs](Defs.lean) → [EulerProduct/Main](../EulerProduct/Main.lean) |
 | GlobalEquation | 1 | [ThetaSeries/Defs](Defs.lean) → [GlobalEquation/GlobalTestFunction](../GlobalEquation/GlobalTestFunction.lean) |
 | Main.lean | 1 | [ThetaSeries/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

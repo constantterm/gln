@@ -16,17 +16,47 @@ One exit from this directory is [AbelRelation/CoboundaryVanishing](AbelRelation/
 
 [AbelRelation/CoboundaryVanishing](AbelRelation/CoboundaryVanishing.lean) → [SenWeights/HomomorphismWeight](../DeterminantFactorization/SenWeights/HomomorphismWeight.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbelRelation/CoboundaryVanishing.lean](AbelRelation/CoboundaryVanishing.lean#L13) at line 13
+## Statement of `logDerivTruncation_self`
 
-~~~lean
-theorem hom_eq_zero_of_coboundary_holds : homEqZeroOfCoboundary p :=
-~~~
+In this subtree, [Logarithm.DerivativeIdentity](AbelRelation/Logarithm/DerivativeIdentity.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelRelation/Shapiro/IdentityTheorem.lean](AbelRelation/Shapiro/IdentityTheorem.lean#L113) at line 113
+- $( K : \mathbb{N} )$
 
-~~~lean
-theorem torsionIdentityTheorem_holds : torsionIdentityTheorem p := by
-~~~
+Here $\mathbf{N1}$ denotes `logDerivTruncation`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace K \thinspace K = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDerivTruncation_self
+    (K : ℕ) :
+    logDerivTruncation p K K = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["DerivativeIdentity"]
+    m2["AdditionFormula"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Logarithm.Series](AbelRelation/Logarithm/Series.lean) · [Logarithm.DerivativeIdentity](AbelRelation/Logarithm/DerivativeIdentity.lean) · [FormalLogarithm.AdditionFormula](../MultiplicativeFormalGroupLeaf/FormalLogarithm/AdditionFormula.lean) · [Logarithm.Defs](AbelRelation/Logarithm/Defs.lean)
 
 ## Subdirectories
 
@@ -58,5 +88,3 @@ theorem torsionIdentityTheorem_holds : torsionIdentityTheorem p := by
 | GaussFieldsAbelConverse | 4 | [WeightZero/Cocycles](AbelRelation/TorsionValues/WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | DepthTwo | 3 | [Shapiro/IdentityTheorem](AbelRelation/Shapiro/IdentityTheorem.lean) → [MagnusExpansion/FoxMagnusCoordinates](../DepthTwo/MagnusExpansion/FoxMagnusCoordinates.lean) |
 | HodgeTateWeightsFreeProP | 3 | [AbelRelation/CoboundaryVanishing](AbelRelation/CoboundaryVanishing.lean) → [RankOne/RankThreeLemmas](../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

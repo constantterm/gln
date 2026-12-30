@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [Fibres/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `meet_self`
 
-~~~lean
-theorem exists_separates (r0 : 0 < r) : ∃ (K : L.Sub Unit) (δ : ℝ), c.Expr K ∧ On c.σ.sitesᶜ K ∧ 0 < δ ∧ Separates c K δ r := by
-~~~
+In this directory, [Fibres.Defs](Defs.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L134) at line 134
+The conclusion is
 
-~~~lean
-theorem map_left_sup_right (h : P X) (h' : P Y) (i : Indep X Y) : x (X.left κ ⊔ Y.right ι) = (x X).left κ ⊔ (x Y).right ι := by
-~~~
+$$
+c . \mathsf{Meet} \thinspace x \thinspace z \thinspace x \thinspace z^{\prime} \leftrightarrow z^{-1} \cdot z^{\prime} \in c . \mathsf{periods} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem meet_self :
+    c.Meet x z x z' ↔ z⁻¹ * z' ∈ c.periods x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Point"]
+    m1["Fibres.Defs"]
+    m2["FlatFamilies"]
+    m3["MovingDivisors.Defs"]
+    m4["Overlap"]
+    m5["LeadingCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Fibres.Point](Point.lean) · [Fibres.Defs](Defs.lean) · [Fibres.FlatFamilies](FlatFamilies.lean) · [MovingDivisors.Defs](../MovingDivisors/Defs.lean) · [Fibres.Overlap](Overlap.lean) · [Fibres.LeadingCoefficients](LeadingCoefficients.lean)
 
 ## Files here
 
@@ -71,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Orbits | 4 | [Fibres/Defs](Defs.lean) → [Orbits/ClosedOrbits](../Orbits/ClosedOrbits.lean) |
 | Integers | 3 | [Fibres/Main](Main.lean) → [Integers/Main](../Integers/Main.lean) |
 | Zeros | 2 | [Fibres/Packings](Packings.lean) → [Zeros/Main](../Zeros/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

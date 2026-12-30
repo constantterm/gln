@@ -16,17 +16,47 @@ One exit from this directory is [MatrixBinomial](MatrixBinomial.lean), imported 
 
 [PadicEstimates/MatrixBinomial](MatrixBinomial.lean) → [AxSenTate/PrincipalUnitPowers](../../PadicHodgeTheory/AxSenTate/PrincipalUnitPowers.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixBinomial.lean](MatrixBinomial.lean#L37) at line 37
+## Statement of `A4_eval_half`
 
-~~~lean
-theorem T6_A_binom {Y : Matrix n n ℂ_[l]} {ε : ℝ} (hY : EntriesNormLe₁₆ Y ε) (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (a : ℕ) :
-~~~
+In this directory, [PadicEstimates.RootNearRootOfUnity](RootNearRootOfUnity.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixPowers.lean](MatrixPowers.lean#L29) at line 29
+- $[ \mathsf{CharZero} \thinspace F ]$
 
-~~~lean
-theorem T6_B_Ybd {D : Matrix n n ℂ_[l]} {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ ≤ ((l : ℝ) ^ 2)⁻¹)
-~~~
+The conclusion is
+
+$$
+( \mathsf{A4} \thinspace F ) . \mathsf{eval} \thinspace ( 1 / 2 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem A4_eval_half
+    [CharZero F] :
+    (A4 F).eval (1 / 2) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodModule"]
+    m1["RootNearRootOfUnity"]
+    m2["Derivation"]
+    m3["Existence"]
+    m4["ClassOfProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionDatum.PeriodModule](../../FundamentalGroups/SectionDatum/PeriodModule.lean) · [PadicEstimates.RootNearRootOfUnity](RootNearRootOfUnity.lean) · [GaussPoints.Derivation](../../Valuations/GaussPoints/Derivation.lean) · [GaussPoints.Existence](../../Valuations/GaussPoints/Existence.lean) · [LineDataEvaluation.ClassOfProduct](../../RigidGeometry/LineDataEvaluation/ClassOfProduct.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicComplex | 1 | [PadicEstimates/DifferenceOfPowers](DifferenceOfPowers.lean) → [PadicComplex/RationalPolynomialRoots](../PadicComplex/RationalPolynomialRoots.lean) |
 | RigidGeometry | 1 | [PadicEstimates/RootNearRootOfUnity](RootNearRootOfUnity.lean) → [LineDataEvaluation/ClassOfProduct](../../RigidGeometry/LineDataEvaluation/ClassOfProduct.lean) |
 | Valuations | 1 | [PadicEstimates/IrrationalRadius](IrrationalRadius.lean) → [GaussPointsOfDiscs/NormOfProduct](../../Valuations/GaussPointsOfDiscs/NormOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

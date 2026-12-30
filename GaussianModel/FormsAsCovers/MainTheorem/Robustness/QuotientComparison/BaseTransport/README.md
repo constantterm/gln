@@ -16,17 +16,49 @@ One exit from this directory is [ExactSubmodules/PolesAndEquations](ExactSubmodu
 
 [ExactSubmodules/PolesAndEquations](ExactSubmodules/PolesAndEquations.lean) → [UniformModulus/ExactEventualTerms](../UniformModulus/ExactEventualTerms.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ExactSubmodules/PolesAndEquations.lean](ExactSubmodules/PolesAndEquations.lean#L95) at line 95
+## Statement of `exists_img`
 
-~~~lean
-theorem kills {Ω} (fading : Generic.HasNarrowDenominators X a.Θ.z.1 Ω) (large : ∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) (on : Robustness.Link.Wide.OnBase 𝓑 Z) (cZ : Cvx Z.1) {g : Deg H} (dom : Cvx (Z +…
-~~~
+In this directory, [BaseTransport.Descent](Descent.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactSubmodules/BaseHypotheses.lean](ExactSubmodules/BaseHypotheses.lean#L71) at line 71
+- $( h : U . \mathsf{FG} )$
 
-~~~lean
-theorem AbsorbsExponent.eventually_isBase : ∀ᶠ H : (convex _).Convex in Fibres.polars C.Top, (∃ δ > (0 : ℝ), δ • majorant ≤ H.1) → ∀ {u} {a : ℝ} {Z : Deg H}, IsSolid C u → 0 < a → tameSize C ≤ a • u →
-~~~
+The conclusion is
+
+$$
+\exists A : \mathsf{Matrix} \thinspace \alpha \thinspace \alpha \thinspace K , U = \mathsf{Mx} . \mathsf{img} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_img
+    (h : U.FG) :
+    ∃ A : Matrix α α K, U = Mx.img A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Descent"]
+    m2["SaturatedLimits"]
+    m3["PolynomialCountKey"]
+    m4["Bertini"]
+    m5["TransportedSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseTransport.Defs](Defs.lean) · [BaseTransport.Descent](Descent.lean) · [Comparison.SaturatedLimits](../../../../../QuaternionForms/Disc/Comparison/SaturatedLimits.lean) · [Boxes.PolynomialCountKey](../../../PiecesTheorem/Comparison/Boxes/PolynomialCountKey.lean) · [ExactSubmodules.Bertini](ExactSubmodules/Bertini.lean) · [BaseTransport.TransportedSubspaces](TransportedSubspaces.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformModulus | 4 | [ExactSubmodules/PolesAndEquations](ExactSubmodules/PolesAndEquations.lean) → [UniformModulus/ExactEventualTerms](../UniformModulus/ExactEventualTerms.lean) |
 | Assembly | 1 | [ExactSubmodules/BaseHypotheses](ExactSubmodules/BaseHypotheses.lean) → [Assembly/BaseInclusion](../Assembly/BaseInclusion.lean) |
 | Decision | 1 | [ExactSubmodules/Main](ExactSubmodules/Main.lean) → [Decision/TwistedSummands](../Decision/TwistedSummands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

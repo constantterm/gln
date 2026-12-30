@@ -16,17 +16,47 @@ One exit from this directory is [LiesOver](LiesOver.lean), imported by [Cover/Ba
 
 [Divisors/LiesOver](LiesOver.lean) → [Base/GraphMeasures](../../Cover/Base/GraphMeasures.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiesOver.lean](LiesOver.lean#L160) at line 160
+## Statement of `exists_finset`
 
-~~~lean
-theorem main (places : Hecke.Places Ω (fun p => (x p).chain) fun p => graph (x p).det) (k : IsChains fun p => (x p).det) (good : ∀ 𝔭 ∉ S, ∃ G : Hecke.Good n N, G.v = 𝔭)
-~~~
+In this directory, [Divisors.PlacesOverShtukas](PlacesOverShtukas.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesOverShtukas.lean](PlacesOverShtukas.lean#L222) at line 222
+- $( h : \mathsf{IsToric} \thinspace D )$
 
-~~~lean
-theorem Sized.exists_places (z : Sized d Y Q) {S} (h : LivesOn Y (val '' S)) : ∃ (P : Type) (_ : Meets d P) (x : P → _), Realises x Y S := by
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace E , \forall G \thinspace G^{\prime} : \mathsf{Val} \thinspace E , \mathsf{Set} . \mathsf{EqOn} \thinspace G \thinspace G^{\prime} \thinspace s \to D \thinspace G = D \thinspace G^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset
+    (h : IsToric D) :
+    ∃ s : Finset E, ∀ G G' : Val E, Set.EqOn G G' s → D G = D G'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JointPlaces"]
+    m1["PlacesOverShtukas"]
+    m2["TrivialUnits"]
+    m3["Variety"]
+    m4["DenseUnits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Measure.JointPlaces](../../ShtukaGraph/Measure/JointPlaces.lean) · [Divisors.PlacesOverShtukas](PlacesOverShtukas.lean) · [Divisors.TrivialUnits](TrivialUnits.lean) · [Divisors.Variety](Variety.lean) · [TotalSpace.DenseUnits](../../MainTheorem/Model/TotalSpace/DenseUnits.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 10 | [Divisors/LiesOver](LiesOver.lean) → [Base/GraphMeasures](../../Cover/Base/GraphMeasures.lean) |
 | MainTheorem | 7 | [Divisors/LiesOver](LiesOver.lean) → [Finite/Main](../../MainTheorem/Fibres/Finite/Main.lean) |
 | TotalSpace.lean | 1 | [Divisors/AlmostFlatDivisor](AlmostFlatDivisor.lean) → [Period/TotalSpace](../TotalSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [OnePlace/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L60) at line 60
+## Statement of `logNormDet_mul_eq_add₂`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → ReductionTheory.St_mat → ReductionTheory.St_right → ForcedZeros.CompactMeanIntegrable := by
-~~~
+In this directory, [OnePlace.Part01](Part01.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L10) at line 10
+- $( \mathsf{hl} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → ForcedZeros.CompactMeanLocalFactor := by
-~~~
+- $( a \thinspace b : G \thinspace k \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+\mathsf{lnd} \thinspace ( a \cdot b ) = \mathsf{lnd} \thinspace a + \mathsf{lnd} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logNormDet_mul_eq_add₂
+    (hl : IdeleLogNormProperties k)
+    (a b : G k m) :
+    lnd (a * b) = lnd a + lnd b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactMean"]
+    m1["Part01"]
+    m2["RationalInvariance"]
+    m3["UnipotentInvariance"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ForcedZeros.CompactMean](../../../ForcedZeros/CompactMean.lean) · [OnePlace.Part01](Part01.lean) · [EulerFactorisation.RationalInvariance](../../RankinSelbergIntegrals/EulerFactorisation/RationalInvariance.lean) · [EulerFactorisation.UnipotentInvariance](../../RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Smoothing.lean | 1 | [OnePlace/Part02](Part02.lean) → [ForcedZeros/Smoothing](../Smoothing.lean) |
 | VectorPreparation.lean | 1 | [OnePlace/Part02](Part02.lean) → [ForcedZeros/VectorPreparation](../VectorPreparation.lean) |
 | WhittakerExponentBound | 1 | [OnePlace/AwayFromPlace](AwayFromPlace.lean) → [Denominators/LeadingTerms](../../WhittakerExponentBound/Denominators/LeadingTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

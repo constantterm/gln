@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/GaloisSym
 
 [GaloisModel/Main](Main.lean) → [GaloisSymmetry/ReductionDiscreteValuation](../../Curves/GaloisSymmetry/ReductionDiscreteValuation.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_integralClosure_iff_of_coe_eq`
 
-~~~lean
-theorem cover_statement_of_level_statement (hR1c : R1c) (hBL2 : FrobeniusLevelData.LevelSubmoduleStatementDVR) : GaloisModelSubmoduleStatement := cover_statement_of_level_statement_of_witt R1_holds hR1c…
-~~~
+In this directory, [GaloisModel.IntermediateFieldEquiv](IntermediateFieldEquiv.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L17) at line 17
+- $( \mathsf{S1} : \mathsf{Subalgebra} \thinspace \mathsf{F1} \thinspace E )$
 
-~~~lean
-def ScalingGaloisElements : Set (Kt ≃ₐ[IntermediateField.adjoin X.k {yt}] Kt) :=
-~~~
+- $( \mathsf{S2} : \mathsf{Subalgebra} \thinspace \mathsf{F2} \thinspace E )$
+
+- $( h : ( \mathsf{S1} : \mathsf{Set} \thinspace E ) = \mathsf{S2} )$
+
+- $( x : E )$
+
+Here $\mathbf{N1}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \mathsf{S1} \thinspace E \leftrightarrow x \in \mathbf{N1} \thinspace \mathsf{S2} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralClosure_iff_of_coe_eq
+    (S1 : Subalgebra F1 E)
+    (S2 : Subalgebra F2 E)
+    (h : (S1 : Set E) = S2)
+    (x : E) :
+    x ∈ integralClosure S1 E ↔ x ∈ integralClosure S2 E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DataTransport"]
+    m1["IntermediateFieldEquiv"]
+    m2["FiniteDimensional"]
+    m3["FieldAxioms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaloisModel.DataTransport](DataTransport.lean) · [GaloisModel.IntermediateFieldEquiv](IntermediateFieldEquiv.lean) · [GaloisModel.FiniteDimensional](FiniteDimensional.lean) · [GaloisModel.FieldAxioms](FieldAxioms.lean)
 
 ## Files here
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [GaloisModel/Main](Main.lean) → [GaloisSymmetry/ReductionDiscreteValuation](../../Curves/GaloisSymmetry/ReductionDiscreteValuation.lean) |
 | Assembly | 1 | [GaloisModel/Main](Main.lean) → [WordOperators/GaloisModelTheorem](../../Assembly/WordOperators/GaloisModelTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

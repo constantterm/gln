@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/M
 
 [Graph/Main](Main.lean) → [Minors/MatchingRelation](../MatchingRelation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `exists_side_le`
 
-~~~lean
-theorem exists_family (fits : ∀ e, M.Fits e) (e : Edge ι) (sparse : Sparse (ℓ * horizon * ℓ * (ℓ * horizon * ℓ)) e.U) :
-~~~
+In this directory, [Graph.DiagonalNorm](DiagonalNorm.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HalfSpaceChernPolynomial.lean](HalfSpaceChernPolynomial.lean#L124) at line 124
+- $( y \thinspace z : \mathsf{Hs} \thinspace m )$
 
-~~~lean
-theorem IsTangent.map_eq {e h Q} (t : IsTangent (e false) Q) (o : Germ ι) {A} (near : ∀ z ∈ A, logGap (couple e h true z) (couple e h false z) < 1) :
-~~~
+The conclusion is
+
+$$
+\exists a \ne 0 , \mathsf{side} \thinspace y \thinspace z \thinspace \mathsf{false} \thinspace a \le \mathsf{side} \thinspace y \thinspace z \thinspace \mathsf{true} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_side_le
+    (y z : Hs m) :
+    ∃ a ≠ 0, side y z false a ≤ side y z true a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GrothendieckRelation"]
+    m1["DiagonalNorm"]
+    m2["HalfSpaceChernPolynomial"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Graph.GrothendieckRelation](GrothendieckRelation.lean) · [Graph.DiagonalNorm](DiagonalNorm.lean) · [Graph.HalfSpaceChernPolynomial](HalfSpaceChernPolynomial.lean) · [Graph.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MatchingRelation.lean | 1 | [Graph/Main](Main.lean) → [Minors/MatchingRelation](../MatchingRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

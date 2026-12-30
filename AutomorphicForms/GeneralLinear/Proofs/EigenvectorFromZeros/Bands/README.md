@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Bands/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `D_nonneg`
 
-~~~lean
-theorem main : PartialFractionExpansions → GodementJacquet.St_per → LaplaceTransformBands := by
-~~~
+In this directory, [Bands.DominatedSums](DominatedSums.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSeries.lean](GeometricSeries.lean#L46) at line 46
+- $( h \rho : 0 \lt \rho )$
 
-~~~lean
-theorem alg {ι : Type} [Fintype ι] (q : ℕ) (c γ : ι → ℂ) (I : ℤ → ℂ)
-~~~
+- $( n : \mathbb{Z} )$
+
+- $( x : X )$
+
+The conclusion is
+
+$$
+0 \le D \thinspace l \thinspace F \thinspace w \thinspace \rho \thinspace M \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_nonneg
+    (hρ : 0 < ρ)
+    (n : ℤ)
+    (x : X) :
+    0 ≤ D l F w ρ M n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicAnalyticLemmas"]
+    m1["DominatedSums"]
+    m2["Tiling"]
+    m3["Discriminant"]
+    m4["PeriodicSums"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EigenvectorFromZeros.AlgebraicAnalyticLemmas](../../../EigenvectorFromZeros/AlgebraicAnalyticLemmas.lean) · [Bands.DominatedSums](DominatedSums.lean) · [Bands.Tiling](Tiling.lean) · [Preliminaries.Discriminant](../Preliminaries/Discriminant.lean) · [Bands.PeriodicSums](PeriodicSums.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Bands/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

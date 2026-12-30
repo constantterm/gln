@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ChangeOfModel/Main](Main.lean) → [CurveModels/Part25](../../Assembly/CurveModels/Part25.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `supersingularLift_filtration_le_one`
 
-~~~lean
-theorem changeOfModel_of_parts (hN2 : N2) (hN4 : N4) (hG1 : G1) (hE1 : E1) (hM1 : M1) (hM3 : M3) (hL1 : L1) : ChartEnlargementStatement := by
-~~~
+In this directory, [ChangeOfModel.PointTransport](PointTransport.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumComparison.lean](SumComparison.lean#L69) at line 69
+- $( E : \mathsf{El} \thinspace P \thinspace b \thinspace a \thinspace \varepsilon )$
 
-~~~lean
-theorem pointComparison_ind (hG1 : G1) (E : El P b a ε) (E' : El P' b a ε) (X : ModelInDiscsAtInfinity M τ S.C) (X' : ModelInDiscsAtInfinity M' τ S'.C)
-~~~
+- $\lbrace \delta : \mathbb{R} \rbrace$
+
+- $( h \delta : \delta \le 1 )$
+
+The conclusion is
+
+$$
+E . C . \mathsf{toCe} . G \thinspace \delta \le E . C . \mathsf{toCe} . G \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supersingularLift_filtration_le_one
+    (E : El P b a ε)
+    {δ : ℝ}
+    (hδ : δ ≤ 1) :
+    E.C.toCe.G δ ≤ E.C.toCe.G 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterEquality"]
+    m1["PointTransport"]
+    m2["InertiaInvariants"]
+    m3["PointComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChangeOfModel.ParameterEquality](ParameterEquality.lean) · [ChangeOfModel.PointTransport](PointTransport.lean) · [CoverVanishing.InertiaInvariants](../../PadicHodgeTheory/CoverVanishing/InertiaInvariants.lean) · [ChangeOfModel.PointComparison](PointComparison.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ChangeOfModel/Main](Main.lean) → [CurveModels/Part25](../../Assembly/CurveModels/Part25.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

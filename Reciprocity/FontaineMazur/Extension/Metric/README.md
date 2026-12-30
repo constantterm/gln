@@ -16,17 +16,45 @@ One exit from this directory is [CompactSpace](CompactSpace.lean), imported by [
 
 [Metric/CompactSpace](CompactSpace.lean) → [Extension/Metric](../Metric.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactSpace.lean](CompactSpace.lean#L68) at line 68
+## Statement of `exists_spread_eq_bot`
 
-~~~lean
-theorem DenseFamilyDistances.nonempty_position (R : DenseFamilyDistances D ι) : Nonempty (G.Position D) := by
-~~~
+In this directory, [Metric.Nets](Nets.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nets.lean](Nets.lean#L192) at line 192
+- $( \mathsf{pos} : 0 \lt r )$
 
-~~~lean
-theorem exists_pairs : ∃ (close : ℕ → Set ((ℕ × ℕ) × ℝ)) (nets : ℕ → Set (Finset (ℕ × ℕ) × ℝ)),
-~~~
+The conclusion is
+
+$$
+\exists n , \mathsf{spread} \thinspace D \thinspace ( r + r ) \thinspace n = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spread_eq_bot
+    (pos : 0 < r) :
+    ∃ n, spread D (r + r) n = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FramePairs"]
+    m1["Nets"]
+    m2["Metric"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Metric.FramePairs](FramePairs.lean) · [Metric.Nets](Nets.lean) · [Extension.Metric](../Metric.lean) · [Branches.Main](../../MonodromyGroup/Branches/Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Metric.lean | 3 | [Metric/CompactSpace](CompactSpace.lean) → [Extension/Metric](../Metric.lean) |
 | MonodromyGroup | 1 | [Metric/Defs](Defs.lean) → [Frame/Defs](../../MonodromyGroup/Frame/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

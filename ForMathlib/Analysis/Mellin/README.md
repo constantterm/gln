@@ -16,17 +16,47 @@ One exit from this directory is [Laplace](Laplace.lean), imported by [ForMathlib
 
 [Mellin/Laplace](Laplace.lean) → [LFunction/PrimeError](../../LFunction/PrimeError.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Laplace.lean](Laplace.lean#L179) at line 179
+## Statement of `autocorrelation_nonneg`
 
-~~~lean
-theorem isBigO_laplace_sub (hf : HasLaplaceSingularPart f F) (hβ : β ∈ Icc 0 1)
-~~~
+In this directory, [Mellin.PrimePowerWeight](PrimePowerWeight.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimePowerWeight.lean](PrimePowerWeight.lean#L169) at line 169
+- $( q \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem integral_autocorrelation (z : ℂ) :
-~~~
+Here $\mathbf{N1}$ denotes `autocorrelation`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace q \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem autocorrelation_nonneg
+    (q y : ℝ) :
+    0 ≤ autocorrelation q y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta"]
+    m1["PrimePowerWeight"]
+    m2["PrimeError"]
+    m3["StepApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Zeta](../../Compatibility02/Zeta.lean) · [Mellin.PrimePowerWeight](PrimePowerWeight.lean) · [LFunction.PrimeError](../../LFunction/PrimeError.lean) · [ExplicitFormula.StepApproximation](../../../GaussianModel/AbcAndZeta/Zeta/ExplicitFormula/StepApproximation.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunction | 3 | [Mellin/Laplace](Laplace.lean) → [LFunction/PrimeError](../../LFunction/PrimeError.lean) |
 | Fourier | 1 | [Mellin/Basic](Basic.lean) → [Fourier/Torus](../Fourier/Torus.lean) |
 | GaussianModel | 1 | [Mellin/PrimePowerWeight](PrimePowerWeight.lean) → [ExplicitFormula/StepApproximation](../../../GaussianModel/AbcAndZeta/Zeta/ExplicitFormula/StepApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

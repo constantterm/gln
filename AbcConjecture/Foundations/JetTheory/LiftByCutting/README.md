@@ -16,17 +16,45 @@ One exit from this directory is [Bands](Bands.lean), imported by [JetTheory/Wind
 
 [LiftByCutting/Bands](Bands.lean) → [WindowStep/Lifts](../WindowStep/Lifts.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bands.lean](Bands.lean#L115) at line 115
+## Statement of `nE_inj`
 
-~~~lean
-theorem CurveProfiles.digits (hb : CurveProfiles p η l γp γm) (h : Par p η l) (hS : MeasurableSet S) (c : ℝ≥0)
-~~~
+In this directory, [LiftByCutting.RemovingCarries](RemovingCarries.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L73) at line 73
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Lim.lift (hΦ : Lim O u Φ) {a a' : ℝ → ℝ≥0} (hu : Curve O (three p l) a a' u) :
-~~~
+The conclusion is
+
+$$
+\mathsf{nE} \thinspace p \thinspace j \thinspace a = \mathsf{nE} \thinspace p \thinspace j \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nE_inj
+    {a b : ℕ} :
+    nE p j a = nE p j b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DigitBandSums"]
+    m1["RemovingCarries"]
+    m2["Cones"]
+    m3["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftByCutting.DigitBandSums](DigitBandSums.lean) · [LiftByCutting.RemovingCarries](RemovingCarries.lean) · [JetTheory.Cones](../Cones.lean) · [LiftByCutting.UpperBound](UpperBound.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LiftByCutting.lean | 1 | [LiftByCutting/Splitting](Splitting.lean) → [JetTheory/LiftByCutting](../LiftByCutting.lean) |
 | NumberFields | 1 | [LiftByCutting/Bands](Bands.lean) → [Lifts/LowerCutDatum](../../../NumberFields/HeightInequalities/Lifts/LowerCutDatum.lean) |
 | WindowStep | 1 | [LiftByCutting/Bands](Bands.lean) → [WindowStep/Lifts](../WindowStep/Lifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

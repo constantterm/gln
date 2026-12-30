@@ -16,17 +16,55 @@ One exit from this directory is [PlaceClasses](PlaceClasses.lean), imported by [
 
 [ProductFormula/PlaceClasses](PlaceClasses.lean) → [ExplicitBounds/PolynomialModels](../../../AllDegrees/Vojta/ExplicitBounds/PolynomialModels.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceClasses.lean](PlaceClasses.lean#L20) at line 20
+## Statement of `one_le_one_add_log_discr`
 
-~~~lean
-def RootJetsWith : Prop := ∀ N c n : ℕ, ∃ c' ≤ G (N + c + n), ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p]
-~~~
+In a related module on the import path, [ProductFormula.OnePlace](../../../HeightInequalities/Effective/ProductFormula/OnePlace.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFunctions.lean](RationalFunctions.lean#L14) at line 14
+- $( F : \mathsf{Type} )$
 
-~~~lean
-def CoverSize (g : ℕ) {γ ι ζ φ : Type} (𝒜 : Cover γ ι ζ φ) : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{NumberField} \thinspace F ]$
+
+The conclusion is
+
+$$
+1 \le \mathsf{lD} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_one_add_log_discr
+    (F : Type)
+    [Field F]
+    [NumberField F] :
+    1 ≤ lD F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunctions"]
+    m1["OnePlace"]
+    m2["Defs"]
+    m3["Statement"]
+    m4["PlaceClasses"]
+    m5["WittAssembly"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ProductFormula.RationalFunctions](RationalFunctions.lean) · [ProductFormula.OnePlace](../../../HeightInequalities/Effective/ProductFormula/OnePlace.lean) · [Effective.Defs](../Defs.lean) · [RationalFunctions.Statement](../../RationalFunctions/Statement.lean) · [ProductFormula.PlaceClasses](PlaceClasses.lean) · [ProductFormula.WittAssembly](../../../HeightInequalities/Effective/ProductFormula/WittAssembly.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 1 | [ProductFormula/PlaceClasses](PlaceClasses.lean) → [ExplicitBounds/PolynomialModels](../../../AllDegrees/Vojta/ExplicitBounds/PolynomialModels.lean) |
 | Assembly.lean | 1 | [ProductFormula/PlaceClasses](PlaceClasses.lean) → [Effective/Assembly](../Assembly.lean) |
 | TripleExponential | 1 | [ProductFormula/PlaceClasses](PlaceClasses.lean) → [TripleExponential/ProductFormula](../../TripleExponential/ProductFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

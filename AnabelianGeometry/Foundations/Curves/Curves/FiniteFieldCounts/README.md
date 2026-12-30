@@ -16,17 +16,64 @@ One exit from this directory is [FrobeniusOnPlaces](FrobeniusOnPlaces.lean), imp
 
 [FiniteFieldCounts/FrobeniusOnPlaces](FrobeniusOnPlaces.lean) → [PicardTorsionFiniteField/Main](../PicardTorsionFiniteField/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FrobeniusOnPlaces.lean](FrobeniusOnPlaces.lean#L53) at line 53
+## Statement of `dg_eq_divisor_deg`
 
-~~~lean
-theorem modelPlacePermProperties_holds : PadicSections.K.ModelPlacePermProperties := by
-~~~
+In this directory, [FiniteFieldCounts.LargeDegreeCount](LargeDegreeCount.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeDegreeCount.lean](LargeDegreeCount.lean#L19) at line 19
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem invariantEffectiveCountLargeDegree_of_lines (hL : InvariantEffectiveDivisorsAsLines) : PadicSections.K.InvariantEffectiveCountLargeDegree := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( \mathsf{hdeg} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . \mathsf{deg} = 1 )$
+
+- $( E : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{dg} \thinspace E = \mathsf{HDiv} . \mathsf{deg} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dg_eq_divisor_deg
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (hdeg : ∀ V : HPlace k F, V.deg = 1)
+    (E : HDiv k F) :
+    dg E = HDiv.deg E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicallyClosed"]
+    m1["LargeDegreeCount"]
+    m2["BasicProperties"]
+    m3["LargeDegreeDimension"]
+    m4["CanonicalDegreeCount"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRoch.AlgebraicallyClosed](../RiemannRoch/AlgebraicallyClosed.lean) · [FiniteFieldCounts.LargeDegreeCount](LargeDegreeCount.lean) · [Curves.BasicProperties](../../../CurvesGoodReduction/Curves/BasicProperties.lean) · [LevelVectors.LargeDegreeDimension](../LevelVectors/LargeDegreeDimension.lean) · [FiniteFieldCounts.CanonicalDegreeCount](CanonicalDegreeCount.lean) · [PicardTorsionFiniteField.Main](../PicardTorsionFiniteField/Main.lean)
 
 ## Files here
 
@@ -63,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsionFiniteField | 4 | [FiniteFieldCounts/AbstractCount](AbstractCount.lean) → [PicardTorsionFiniteField/Main](../PicardTorsionFiniteField/Main.lean) |
 | PRank | 3 | [FiniteFieldCounts/CanonicalDegreeCount](CanonicalDegreeCount.lean) → [PRank/FiniteFieldModel](../../PRank/FiniteFieldModel.lean) |
 | ZetaFunction | 1 | [FiniteFieldCounts/CanonicalClass](CanonicalClass.lean) → [ZetaFunction/FixedPlaces](../../ZetaFunction/FixedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

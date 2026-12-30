@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Ring/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `exists_t_eq`
 
-~~~lean
-theorem periodRingExists (tate : ∀ (p : ℕ) [Fact p.Prime], AxSenTate p) : PeriodRingExists :=
-~~~
+In this directory, [Ring.Main](Main.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Cyclotomic.lean](Cyclotomic.lean#L141) at line 141
+The conclusion is
 
-~~~lean
-theorem gal_t [Normal ℚ_[p] K] (hσ : FixesResidues K σ) :
-~~~
+$$
+\exists s , S . t \thinspace h \varepsilon = S . u \cdot s \land S . \theta \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_t_eq :
+    ∃ s, S.t hε = S.u * s ∧ S.θ s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cyclotomic"]
+    m1["Ring.Main"]
+    m2["Comparison.Main"]
+    m3["FormalGroupPeriods"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Ring.Cyclotomic](Cyclotomic.lean) · [Ring.Main](Main.lean) · [Comparison.Main](../Main.lean) · [CrystallineComparison.FormalGroupPeriods](../../PrimeTwo/CrystallineComparison/FormalGroupPeriods.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Ring/Main](Main.lean) → [Comparison/Main](../Main.lean) |
 | PrimeTwo | 1 | [Ring/Main](Main.lean) → [CrystallineComparison/FormalGroupPeriods](../../PrimeTwo/CrystallineComparison/FormalGroupPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

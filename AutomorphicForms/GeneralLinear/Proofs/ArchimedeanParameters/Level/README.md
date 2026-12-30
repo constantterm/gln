@@ -16,17 +16,49 @@ One exit from this directory is [LogarithmicBound](LogarithmicBound.lean), impor
 
 [Level/LogarithmicBound](LogarithmicBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LogarithmicBound.lean](LogarithmicBound.lean#L9) at line 9
+## Statement of `nm_nonneg₂`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → BoundedContinuousModerateGrowth := by
-~~~
+In this directory, [Level.KernelAdditiveCharacter](KernelAdditiveCharacter.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{EE} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_cusp → SymmetricFunctions.St_cos → ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_vol → SmoothVectors₃.LevelEig…
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{nm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nm_nonneg₂
+    (y : GL (Fin n) (EE k)) :
+    0 ≤ nm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SchwartzAndHaar"]
+    m1["KernelAdditiveCharacter"]
+    m2["KernelExchange"]
+    m3["ChangeOfRing"]
+    m4["Kernel"]
+    m5["OpenNeighbourhood"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanWhittakerIntegrals.SchwartzAndHaar](../../../ArchimedeanWhittakerIntegrals/SchwartzAndHaar.lean) · [Level.KernelAdditiveCharacter](KernelAdditiveCharacter.lean) · [CapelliEigenvalues.KernelExchange](../../ArchimedeanModels/RealGroups/CapelliEigenvalues/KernelExchange.lean) · [Matrices.ChangeOfRing](../../ReductionTheory/Matrices/ChangeOfRing.lean) · [Level.Kernel](Kernel.lean) · [InvariantMeasure.OpenNeighbourhood](../InvariantMeasure/OpenNeighbourhood.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantOperators | 1 | [Level/CentralCharacter](CentralCharacter.lean) → [DeterminantOperators/Part07](../../DeterminantOperators/Part07.lean) |
 | InvariantMeasure | 1 | [Level/KernelAdditiveCharacter](KernelAdditiveCharacter.lean) → [InvariantMeasure/OpenNeighbourhood](../InvariantMeasure/OpenNeighbourhood.lean) |
 | SphericalVectors | 1 | [Level/CentralCharacter](CentralCharacter.lean) → [SphericalVectors/Level](../../SphericalVectors/Level.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

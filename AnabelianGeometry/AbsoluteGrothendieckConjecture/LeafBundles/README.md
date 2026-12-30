@@ -16,17 +16,53 @@ One exit from this directory is [Example/ActionOnGroupAlgebra](Example/ActionOnG
 
 [Example/ActionOnGroupAlgebra](Example/ActionOnGroupAlgebra.lean) → [SenWeights/ElementaryRules](../DeterminantFactorization/SenWeights/ElementaryRules.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Example/ActionOnGroupAlgebra.lean](Example/ActionOnGroupAlgebra.lean#L164) at line 164
+## Statement of `exists_lt_and_forall_lt_finset`
 
-~~~lean
-theorem ainfAction_mono₂ (S : W4Base p Cp G) (σ : G) (a : padicRationalSpace p S.h) (f : S.PS) :
-~~~
+In this subtree, [ClassSums.Uniqueness](ClassDecomposition/ClassSums/Uniqueness.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example/GaloisData.lean](Example/GaloisData.lean#L7) at line 7
+- $( D : \mathsf{Finset} \thinspace \mathbb{R} )$
 
-~~~lean
-structure discreteValuedGaloisData (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-~~~
+- $\lbrace \mu : \mathbb{R} \rbrace$
+
+- $( h : \forall d \in D , \mu \lt d )$
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , \mu \lt t \land \forall d \in D , t \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lt_and_forall_lt_finset
+    (D : Finset ℝ)
+    {μ : ℝ}
+    (h : ∀ d ∈ D, μ < d) :
+    ∃ t : ℝ, μ < t ∧ ∀ d ∈ D, t < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialDensity"]
+    m1["Uniqueness"]
+    m2["VectorIndependence"]
+    m3["SectionIndependence"]
+    m4["GaussNormBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RungeTheorem.PolynomialDensity](../PadicPeriodAnalysis/RungeTheorem/PolynomialDensity.lean) · [ClassSums.Uniqueness](ClassDecomposition/ClassSums/Uniqueness.lean) · [ClassSums.VectorIndependence](ClassDecomposition/ClassSums/VectorIndependence.lean) · [ClassSums.SectionIndependence](ClassDecomposition/ClassSums/SectionIndependence.lean) · [ApproximateIndicators.GaussNormBounds](../DiscClasses/ApproximateIndicators/GaussNormBounds.lean)
 
 ## Subdirectories
 
@@ -58,5 +94,3 @@ structure discreteValuedGaloisData (p : ℕ) [Fact p.Prime] (Cp : Type) [Nontriv
 | AlmostOrthogonalBases | 3 | [Example/ActionOnGroupAlgebra](Example/ActionOnGroupAlgebra.lean) → [AlmostOrthogonalBases/Statement](../AlmostOrthogonalBases/Statement.lean) |
 | PadicGaloisTowers | 3 | [Embeddings/Isometry](TraceDecomposition/Embeddings/Isometry.lean) → [GaloisAutomorphisms/AlgebraicElements](../PadicGaloisTowers/GaloisAutomorphisms/AlgebraicElements.lean) |
 | SenOperatorRankOne | 3 | [Example/Evaluation](Example/Evaluation.lean) → [TorsionPointNormalForm/TaylorCoefficients](../SenOperatorRankOne/TorsionPointNormalForm/TaylorCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

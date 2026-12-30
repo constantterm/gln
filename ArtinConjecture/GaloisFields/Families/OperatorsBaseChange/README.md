@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Families/ModelRe
 
 [OperatorsBaseChange/Main](Main.lean) → [ModelReduction/LeviOperators](../ModelReduction/LeviOperators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L146) at line 146
+## Statement of `GaloisElementData.stab`
 
-~~~lean
-theorem ArtinGalois.Fam.FiniteModelHeckeGalois.operators_baseChange_holds : ArtinGalois.Fam.FiniteModelHeckeGalois.OperatorsCoefficientChange₂ := by
-~~~
+In this directory, [OperatorsBaseChange.GaloisConjugation](GaloisConjugation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L115) at line 115
+- $( X : \mathbf{N1} \thinspace \mathsf{W0} \thinspace f \thinspace \mathsf{cc} \thinspace \gamma \thinspace h \gamma \thinspace a \thinspace P )$
 
-~~~lean
-theorem cochain_smul_sub_smul_comp_intertwines {A : Type} [CommRing A] {X : CochainComplex (ModuleCat.{0} A) ℕ}
-~~~
+$$
+( u : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
+
+Here $\mathbf{N1}$ denotes `GaloisElementData`.
+
+The conclusion is
+
+$$
+\mathsf{gA} \thinspace D \thinspace a \thinspace \gamma \thinspace u \in \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace \mathsf{cc} \leftrightarrow u \in \mathsf{LevelSubgroup} \thinspace D \thinspace n \thinspace \mathsf{cc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem GaloisElementData.stab
+    (X : GaloisElementData W0 f cc γ hγ a P)
+    (u : FiniteAdelicGL₁₁ D) :
+    gA D a γ u ∈ LevelSubgroup D n cc ↔ u ∈ LevelSubgroup D n cc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfUniformiser"]
+    m1["GaloisConjugation"]
+    m2["DefiningProperties"]
+    m3["GaloisAction"]
+    m4["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OperatorsBaseChange.ChangeOfUniformiser](ChangeOfUniformiser.lean) · [OperatorsBaseChange.GaloisConjugation](GaloisConjugation.lean) · [OperatorsBaseChange.DefiningProperties](DefiningProperties.lean) · [OperatorsBaseChange.GaloisAction](GaloisAction.lean) · [OperatorsBaseChange.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [OperatorsBaseChange/Main](Main.lean) → [AutomorphicFamilies/FiniteModelGalois](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FiniteModelGalois.lean) |
 | ModelReduction | 1 | [OperatorsBaseChange/Main](Main.lean) → [ModelReduction/LeviOperators](../ModelReduction/LeviOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

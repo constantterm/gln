@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TrueCovers/Spin/
 
 [Poisson/Main](Main.lean) → [Spin/ClassFunctionRank](../../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L205) at line 205
+## Statement of `χ_rec`
 
-~~~lean
-theorem harmonicIsPoisson : HarmonicIsPoisson := by
-~~~
+In this directory, [Poisson.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L59) at line 59
+- $( n \thinspace g )$
 
-~~~lean
-theorem central_ext (h : Central μ) (k : Central ν) (e : ∀ ρ, Dirichlet.fourier ρ μ = Dirichlet.fourier ρ ν) : μ = ν := by
-~~~
+The conclusion is
+
+$$
+\chi \thinspace ( n + 2 ) \thinspace g = 2 \cdot \mathsf{height} \thinspace g \cdot \chi \thinspace ( n + 1 ) \thinspace g - \chi \thinspace n \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem χ_rec
+    (n g) :
+    χ (n + 2) g = 2 * height g * χ (n + 1) g - χ n g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Poisson.Main"]
+    m2["Clifford.Main"]
+    m3["Dirichlet.Main"]
+    m4["ClassFunctionRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Poisson.Characters](Characters.lean) · [Poisson.Main](Main.lean) · [Clifford.Main](../Clifford/Main.lean) · [Dirichlet.Main](../Dirichlet/Main.lean) · [Spin.ClassFunctionRank](../../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergForms | 1 | [Poisson/Main](Main.lean) → [Spin/ClassFunctionRank](../../../SteinbergForms/TrueCovers/Spin/ClassFunctionRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

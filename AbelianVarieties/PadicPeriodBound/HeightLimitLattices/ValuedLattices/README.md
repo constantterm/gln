@@ -16,17 +16,45 @@ One exit from this directory is [FiniteFamilies](FiniteFamilies.lean), imported 
 
 [ValuedLattices/FiniteFamilies](FiniteFamilies.lean) → [ComplexReduction/Main](../ComplexReduction/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFamilies.lean](FiniteFamilies.lean#L114) at line 114
+## Statement of `le_def`
 
-~~~lean
-theorem famLat : FamLat := fun L _ P _ c hc =>
-~~~
+In this directory, [ValuedLattices.Quotient](Quotient.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Folner.lean](Folner.lean#L39) at line 39
+- $( a \thinspace b : P . W )$
 
-~~~lean
-theorem folnerAlmostFixedPoint_holds : FolnerAlmostFixedPoint := by
-~~~
+The conclusion is
+
+$$
+a \le b \leftrightarrow P . \mathsf{le} \thinspace ( P . \mathsf{out} \thinspace a ) \thinspace ( P . \mathsf{out} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    (a b : P.W) :
+    a ≤ b ↔ P.le (P.out a) (P.out b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Quotient"]
+    m2["DiagonalLimit"]
+    m3["FamilySystems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ComplexReduction.Basic](../ComplexReduction/Basic.lean) · [ValuedLattices.Quotient](Quotient.lean) · [LimitLattices.DiagonalLimit](../LimitLattices/DiagonalLimit.lean) · [Cones.FamilySystems](../Cones/FamilySystems.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitCones | 2 | [ValuedLattices/FiniteFamilies](FiniteFamilies.lean) → [LimitCones/LimitLatticeStatements](../LimitCones/LimitLatticeStatements.lean) |
 | LimitInequality | 2 | [ValuedLattices/Folner](Folner.lean) → [LimitInequality/Operators](../LimitInequality/Operators.lean) |
 | Atoms | 1 | [ValuedLattices/LeastNormPoint](LeastNormPoint.lean) → [Atoms/Atom](../Atoms/Atom.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

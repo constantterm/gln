@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [Height/MetricInd
 
 [NegligibleClasses/Main](Main.lean) → [MetricIndependence/EdgeFunctions](../MetricIndependence/EdgeFunctions.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `of_eq_of`
 
-~~~lean
-theorem exists_tames {σ τ : Type} {u : σ → I → P → ℝ} {c : τ → I → ℝ} (hu : ∀ s, u s ∈ moderate P S.l) (hc : ∀ t, Slow S.l (c t)) (g : S.Δ ∈ growing P) (pos : 0 ≤ S.Δ)
-~~~
+In this directory, [NegligibleClasses.Complexification](Complexification.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantPaths.lean](ConstantPaths.lean#L203) at line 203
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem eq_of_flows {x} (h : x ∈ S.flows) (zero : x.2.2.snd = 0) : x.1 = x.2.1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \thinspace K \thinspace a = \mathsf{of} \thinspace K \thinspace b \leftrightarrow a - b \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_eq_of
+    {a b} :
+    of K a = of K b ↔ a - b ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complexification"]
+    m1["QuotientRing"]
+    m2["GreenChainRule"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[NegligibleClasses.Complexification](Complexification.lean) · [NegligibleClasses.QuotientRing](QuotientRing.lean) · [NegligibleClasses.GreenChainRule](GreenChainRule.lean)
 
 ## Files here
 
@@ -65,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Flags | 1 | [NegligibleClasses/Main](Main.lean) → [Flags/NullForms](../Flags/NullForms.lean) |
 | Induction | 1 | [NegligibleClasses/Main](Main.lean) → [Induction/SmoothPaths](../Induction/SmoothPaths.lean) |
 | MetricIndependence | 1 | [NegligibleClasses/Main](Main.lean) → [MetricIndependence/EdgeFunctions](../MetricIndependence/EdgeFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

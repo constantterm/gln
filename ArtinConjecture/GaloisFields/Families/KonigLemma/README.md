@@ -16,17 +16,56 @@ One exit from this directory is [HeckeOperators](HeckeOperators.lean), imported 
 
 [KonigLemma/HeckeOperators](HeckeOperators.lean) → [Specialization/FreenessCorollary](../Specialization/FreenessCorollary.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeOperators.lean](HeckeOperators.lean#L6) at line 6
+## Statement of `konig_seq`
 
-~~~lean
-theorem ArtinGalois.Fam.konigTopN_holds : ArtinGalois.Fam.KonigTopN := by
-~~~
+In this directory, [KonigLemma.CompatibleSequence](CompatibleSequence.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RetractData.lean](RetractData.lean#L5) at line 5
+- $( S : \mathbb{N} \to \mathsf{Type} )$
 
-~~~lean
-theorem ArtinGalois.Fam.konigRetN_holds : ArtinGalois.Fam.KonigRetN := by
-~~~
+- $[ \forall k , \mathsf{Finite} \thinspace ( S \thinspace k ) ]$
+
+- $[ \forall k , \mathsf{Nonempty} \thinspace ( S \thinspace k ) ]$
+
+- $( \varphi : \forall k , S \thinspace ( k + 1 ) \to S \thinspace k )$
+
+The conclusion is
+
+$$
+\exists \sigma : \forall k , S \thinspace k , \forall k , \varphi \thinspace k \thinspace ( \sigma \thinspace ( k + 1 ) ) = \sigma \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem konig_seq
+    (S : ℕ → Type)
+    [∀ k, Finite (S k)]
+    [∀ k, Nonempty (S k)]
+    (φ : ∀ k, S (k + 1) → S k) :
+    ∃ σ : ∀ k, S k, ∀ k, φ k (σ (k + 1)) = σ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HidaComplexes.<br/>MatrixComplexes"]
+    m1["CompatibleSequence"]
+    m2["HomotopyLimit"]
+    m3["ReductionRelations"]
+    m4["MinimalModels.<br/>MatrixComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HidaComplexes.MatrixComplexes](../../Statements/HidaComplexes/MatrixComplexes.lean) · [KonigLemma.CompatibleSequence](CompatibleSequence.lean) · [KonigLemma.HomotopyLimit](HomotopyLimit.lean) · [KonigLemma.ReductionRelations](ReductionRelations.lean) · [MinimalModels.MatrixComplexes](../MinimalModels/MatrixComplexes.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Specialization | 2 | [KonigLemma/HeckeOperators](HeckeOperators.lean) → [Specialization/FreenessCorollary](../Specialization/FreenessCorollary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

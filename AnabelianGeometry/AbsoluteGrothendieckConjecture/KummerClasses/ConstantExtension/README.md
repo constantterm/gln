@@ -16,17 +16,49 @@ One exit from this directory is [TorsionClasses](TorsionClasses.lean), imported 
 
 [ConstantExtension/TorsionClasses](TorsionClasses.lean) → [TorsionPoints/CharZeroCount](../../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionClasses.lean](TorsionClasses.lean#L76) at line 76
+## Statement of `iota_X`
 
-~~~lean
-theorem torC {k k' : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field k'] [CharZero k'] [IsAlgClosed k']
-~~~
+In this directory, [ConstantExtension.TorsionClasses](TorsionClasses.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentRatios.lean](IndependentRatios.lean#L51) at line 51
+- $( h \iota : \mathsf{IsConstExt} \thinspace k \thinspace k^{\prime} \thinspace \iota )$
 
-~~~lean
-theorem rationalTateModule_map_bijective_of_torsion {A B : Type} [AddCommGroup A] [AddCommGroup B] (f : A →+ B) (hf : Function.Injective f)
-~~~
+The conclusion is
+
+$$
+\iota \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{RatFunc} \thinspace k ) \thinspace X . F \thinspace \mathsf{RatFunc} . X ) = \mathsf{algebraMap} \thinspace ( \mathsf{RatFunc} \thinspace k^{\prime} ) \thinspace X^{\prime} . F \thinspace \mathsf{RatFunc} . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_X
+    (hι : IsConstExt k k' ι) :
+    ι (algebraMap (RatFunc k) X.F RatFunc.X) = algebraMap (RatFunc k') X'.F RatFunc.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentRatios"]
+    m1["TorsionClasses"]
+    m2["FunctionFields.<br/>ConstantFieldExtension"]
+    m3["CharZeroCount"]
+    m4["MattuckTheorem.<br/>ConstantFieldExtension"]
+    m5["BoundedOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantExtension.IndependentRatios](IndependentRatios.lean) · [ConstantExtension.TorsionClasses](TorsionClasses.lean) · [FunctionFields.ConstantFieldExtension](../../FunctionFields/ConstantFieldExtension.lean) · [TorsionPoints.CharZeroCount](../../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean) · [MattuckTheorem.ConstantFieldExtension](../../MattuckTheorem/ConstantFieldExtension.lean) · [Descent.BoundedOrbits](../../MattuckTheorem/Descent/BoundedOrbits.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MattuckTheorem | 2 | [ConstantExtension/TorsionClasses](TorsionClasses.lean) → [MattuckTheorem/ConstantFieldExtension](../../MattuckTheorem/ConstantFieldExtension.lean) |
 | PicardTorsionPairing | 1 | [ConstantExtension/TorsionClasses](TorsionClasses.lean) → [TorsionPoints/CharZeroCount](../../PicardTorsionPairing/TorsionPoints/CharZeroCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

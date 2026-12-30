@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitFlickerIntegrals/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `nn_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xS3fold_holds : ArtinGalois.EllipticWhittakerLocal.SplitFoldingOfPointwise := by
-~~~
+In this directory, [SplitFlickerIntegrals.FiniteSumKernel](FiniteSumKernel.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteSums.lean](FiniteSums.lean#L80) at line 80
+- $( a \thinspace g : x . G \thinspace n )$
 
-~~~lean
-theorem term₂ {φ : Q.x.G (r + 1) → (Fin (r + 1) → Q.y.K) → ℂ} {g : Q.x.G (r + 1)}
-~~~
+The conclusion is
+
+$$
+\mathsf{nn} \thinspace ( a \cdot g ) = \mathsf{nn} \thinspace a \cdot \mathsf{nn} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn_mul
+    (a g : x.G n) :
+    nn (a * g) = nn a * nn g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetIntegrals"]
+    m1["FiniteSumKernel"]
+    m2["IntegralsModuloCentre"]
+    m3["ZetaAbsoluteConvergence"]
+    m4["FourierSubstitution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SplitFlickerIntegrals.CosetIntegrals](CosetIntegrals.lean) · [SplitFlickerIntegrals.FiniteSumKernel](FiniteSumKernel.lean) · [SupercuspidalTestFunctions.IntegralsModuloCentre](../../PadicGroups/SupercuspidalTestFunctions/IntegralsModuloCentre.lean) · [SplitFlickerIntegrals.ZetaAbsoluteConvergence](ZetaAbsoluteConvergence.lean) · [SplitFlickerIntegrals.FourierSubstitution](FourierSubstitution.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SplitFlickerIntegrals/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

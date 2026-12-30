@@ -16,17 +16,50 @@ One exit from this directory is [ApproximateKernel](ApproximateKernel.lean), imp
 
 [Tower/ApproximateKernel](ApproximateKernel.lean) → [AbsorbingSystems/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ApproximateKernel.lean](ApproximateKernel.lean#L17) at line 17
+## Statement of `exists_deg`
 
-~~~lean
-theorem KeepsShares.near (h : v.KeepsShares δ V (R.act φ B) (R.act φ C) fun τ => R.act φ (R.shade s ψ τ (B ⊔ C))) (e : R.Cells s ψ) (m : φ ∈ s)
-~~~
+In this directory, [Tower.TameSystems](TameSystems.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyConstant.lean](NearlyConstant.lean#L45) at line 45
+- $( x : X \in \mathsf{tame} \thinspace R )$
 
-~~~lean
-theorem plateau_weight_le (n : s.Nonempty) (a : R.field A) (e : 0 < ε) (t) :
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+\exists d \gt 0 , \forall w \gt 0 , \mathsf{Deg} \thinspace R \thinspace s \thinspace ( \mathsf{level} \thinspace R \thinspace X \thinspace w ) \thinspace ( w \cdot d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deg
+    (x : X ∈ tame R)
+    (s) :
+    ∃ d > 0, ∀ w > 0, Deg R s (level R X w) (w * d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WideFrame"]
+    m1["TameSystems"]
+    m2["Basic"]
+    m3["RationalFieldWeights"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tower.WideFrame](WideFrame.lean) · [Tower.TameSystems](TameSystems.lean) · [Degrees.Basic](../../../Degrees/Basic.lean) · [AbsorbingSystems.RationalFieldWeights](../RationalFieldWeights.lean) · [AbsorbingSystems.Main](../Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [Tower/ApproximateKernel](ApproximateKernel.lean) → [AbsorbingSystems/Main](../Main.lean) |
 | SteinbergForms | 2 | [Tower/RandomDivisor](RandomDivisor.lean) → [RationalTowers/BoundedWidth](../../../../../SteinbergForms/Frames/RationalTowers/BoundedWidth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

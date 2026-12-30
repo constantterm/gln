@@ -16,17 +16,54 @@ One exit from this directory is [WeilCohomology](WeilCohomology.lean), imported 
 
 [Statement/WeilCohomology](WeilCohomology.lean) → [Varieties/Statement](../Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeilCohomology.lean](WeilCohomology.lean#L12) at line 12
+## Statement of `LiesOnLine₂.rep`
 
-~~~lean
-@[ext] structure Morphism (X Y : Factor) where
-~~~
+In a related module on the import path, [WeilCohomology.Morphisms](../WeilCohomology/Morphisms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classical.lean](Classical.lean#L8) at line 8
+$$
+( h : \mathsf{LiesOnLine}_{2} \thinspace v \thinspace x )
+$$
 
-~~~lean
-def Riemann (α : ℕ → Multiset ℂ) (N j r : ℕ) : Prop := ∃ F : ℂ → ℂ, DifferentiableOn ℂ F {s : ℂ | (j : ℝ) / 2 < s.re} ∧
-~~~
+- $( n : \exists j , v \thinspace j \ne 0 )$
+
+The conclusion is
+
+$$
+\exists c , \forall j , x . 1 . \mathsf{rep} \thinspace j = c \cdot v \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LiesOnLine₂.rep
+    (h : LiesOnLine₂ v x)
+    (n : ∃ j, v j ≠ 0) :
+    ∃ c, ∀ j, x.1.rep j = c * v j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilCohomology"]
+    m1["Morphisms"]
+    m2["Defs"]
+    m3["Statement"]
+    m4["IntegralModel"]
+    m5["Spectrum"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.WeilCohomology](WeilCohomology.lean) · [WeilCohomology.Morphisms](../WeilCohomology/Morphisms.lean) · [Varieties.Defs](../Defs.lean) · [Varieties.Statement](../Statement.lean) · [PointCounts.IntegralModel](../PointCounts/IntegralModel.lean) · [Tate.Spectrum](../Tate/Spectrum.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Statement/WeilCohomology](WeilCohomology.lean) → [Statement/Heights](../../Arakelov/Statement/Heights.lean) |
 | PointCounts | 1 | [Statement/WeilCohomology](WeilCohomology.lean) → [PointCounts/IntegralModel](../PointCounts/IntegralModel.lean) |
 | Product | 1 | [Statement/WeilCohomology](WeilCohomology.lean) → [Product/Tensor](../Product/Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

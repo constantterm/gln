@@ -16,17 +16,44 @@ One exit from this directory is [BoundedComplexes](BoundedComplexes.lean), impor
 
 [Bounded/BoundedComplexes](BoundedComplexes.lean) → [Complexes/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [BoundedComplexes.lean](BoundedComplexes.lean#L151) at line 151
+## Statement of `tri_val`
 
-~~~lean
-theorem IsModule.lines (h : O.IsModule D F r η) (p : 0 ≤ η) {G : (ι → ℕ) → Cls O.Core} (e : ∀ a, val (G a) = F a) (q : ∀ a ≤ 1, r a = s a) :
-~~~
+In this directory, [Bounded.BoundedComplexes](BoundedComplexes.lean#L99) gives the following theorem. Section variables and instances remain in scope.
 
-From [EulerTriangles.lean](EulerTriangles.lean#L77) at line 77
+The conclusion is
 
-~~~lean
-theorem Bounded.beilinson (h : O.Bounded E) (k : ι) :
-~~~
+$$
+\mathsf{Tri} \thinspace ( \mathsf{val} \thinspace A ) \thinspace ( \mathsf{val} \thinspace E ) \thinspace ( \mathsf{val} \thinspace Q ) \leftrightarrow \mathsf{Tri} \thinspace A \thinspace E \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_val :
+    Tri (val A) (val E) (val Q) ↔ Tri A E Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerTriangles"]
+    m1["BoundedComplexes"]
+    m2["Defs"]
+    m3["Basic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Bounded.EulerTriangles](EulerTriangles.lean) · [Bounded.BoundedComplexes](BoundedComplexes.lean) · [Complexes.Defs](../Defs.lean) · [Ranks.Basic](../../Ranks/Basic.lean) · [Complexes.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Bounded/BoundedComplexes](BoundedComplexes.lean) → [Complexes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

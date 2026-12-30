@@ -16,17 +16,50 @@ One exit from this directory is [Duality](Duality.lean), imported by [ClassField
 
 [RepartitionDuality/Duality](Duality.lean) → [FunctionFieldReciprocity/CharactersOfPrimeOrder](../../ClassFieldTheory/FunctionFieldReciprocity/CharactersOfPrimeOrder.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L58) at line 58
+## Statement of `repartitionSpace_mono`
 
-~~~lean
-theorem repartitionDuality_holds : FunctionFieldLFunctionRoots.RepartitionDuality := by
-~~~
+In this directory, [RepartitionDuality.Membership](Membership.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Membership.lean](Membership.lean#L31) at line 31
+- $\lbrace D \thinspace D^{\prime} : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem mem_holds : Mem := by
-~~~
+- $( h : D \le D^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{PadicSections} . K . \mathsf{RrA} \thinspace D \le \mathsf{PadicSections} . K . \mathsf{RrA} \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repartitionSpace_mono
+    {D D' : B.HDiv ka K}
+    (h : D ≤ D') :
+    PadicSections.K.RrA D ≤ PadicSections.K.RrA D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationStatements"]
+    m1["Membership"]
+    m2["IdeleRepresentative"]
+    m3["LowDegree"]
+    m4["GL2InvarianceStatement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerSums.RelationStatements](../../AutomorphicForms/WhittakerSums/RelationStatements.lean) · [RepartitionDuality.Membership](Membership.lean) · [WhittakerSums.IdeleRepresentative](../../AutomorphicForms/WhittakerSums/IdeleRepresentative.lean) · [WhittakerSums.LowDegree](../../AutomorphicForms/WhittakerSums/LowDegree.lean) · [WhittakerSums.GL2InvarianceStatement](../../AutomorphicForms/WhittakerSums/GL2InvarianceStatement.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [RepartitionDuality/Membership](Membership.lean) → [WhittakerSums/IdeleRepresentative](../../AutomorphicForms/WhittakerSums/IdeleRepresentative.lean) |
 | ClassFieldTheory | 1 | [RepartitionDuality/Duality](Duality.lean) → [FunctionFieldReciprocity/CharactersOfPrimeOrder](../../ClassFieldTheory/FunctionFieldReciprocity/CharactersOfPrimeOrder.lean) |
 | LFunctions | 1 | [RepartitionDuality/Duality](Duality.lean) → [GaussSums/Nonvanishing](../../LFunctions/GaussSums/Nonvanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RealGroups/KType
 
 [ExteriorWeightSpace/Main](Main.lean) → [KTypes/Surjectivity](../../RealGroups/KTypes/Surjectivity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exteriorPairDerivation_adLie_zero`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.exteriorWeightSpace_holds : ArtinGalois.HarmonicFormComparison.WtC := by
-~~~
+In this directory, [ExteriorWeightSpace.LieAlgebraStability](LieAlgebraStability.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicityOne.lean](MultiplicityOne.lean#L45) at line 45
+- $( y : \mathsf{WW} \thinspace D )$
 
-~~~lean
-theorem wt_main (v : WW D) (hv : v ∈ S D j e t)
-~~~
+The conclusion is
+
+$$
+\mathsf{Wop} \thinspace D . \beta \thinspace ( \mathsf{adX} \thinspace D \thinspace 0 ) \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exteriorPairDerivation_adLie_zero
+    (y : WW D) :
+    Wop D.β (adX D 0) y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointBrackets"]
+    m1["LieAlgebraStability"]
+    m2["DiagonalAdjointAction"]
+    m3["TransvectionStability"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExteriorWeightSpace.AdjointBrackets](AdjointBrackets.lean) · [ExteriorWeightSpace.LieAlgebraStability](LieAlgebraStability.lean) · [ExteriorWeightSpace.DiagonalAdjointAction](DiagonalAdjointAction.lean) · [ExteriorWeightSpace.TransvectionStability](TransvectionStability.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RealGroups | 1 | [ExteriorWeightSpace/Main](Main.lean) → [KTypes/Surjectivity](../../RealGroups/KTypes/Surjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

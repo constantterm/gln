@@ -16,17 +16,48 @@ One exit from this directory is [CrudeParameterBound](CrudeParameterBound.lean),
 
 [EulerProducts/CrudeParameterBound](CrudeParameterBound.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CrudeParameterBound.lean](CrudeParameterBound.lean#L98) at line 98
+## Statement of `normPower_mul_normPower`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → SymmetricFunctions.St_cos → RankinSelbergIntegrals.SatakeParameterPowerBound := by
-~~~
+In this directory, [EulerProducts.Shift](Shift.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspSystems.lean](CuspSystems.lean#L10) at line 10
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.St_one → TwistsAndConjugates.ConjugateFormExists → TwistsAndConjugates.St_det → TwistsAndConjugates.St_tw → St_herm → St_log → St_self → Sata…
-~~~
+- $( s \thinspace t : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace t \cdot \mathsf{qs} \thinspace v \thinspace s = \mathsf{qs} \thinspace v \thinspace ( s + t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normPower_mul_normPower
+    (v : Pl k)
+    (s t : ℂ) :
+    qs v t * qs v s = qs v (s + t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleOrders"]
+    m1["Shift"]
+    m2["PartialLFunctions"]
+    m3["EqualityOfSystems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IsobaricUniqueness.IdeleOrders](../../../IsobaricUniqueness/IdeleOrders.lean) · [EulerProducts.Shift](Shift.lean) · [RankinSelbergIntegrals.PartialLFunctions](../../../RankinSelbergIntegrals/PartialLFunctions.lean) · [EulerProducts.EqualityOfSystems](EqualityOfSystems.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InducedSystems | 8 | [EulerProducts/CrudeParameterBound](CrudeParameterBound.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

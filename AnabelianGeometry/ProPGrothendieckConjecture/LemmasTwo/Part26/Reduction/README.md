@@ -16,17 +16,49 @@ One exit from this directory is [Part06](Part06.lean), imported by [CurvesPositi
 
 [Reduction/Part06](Part06.lean) → [FirstLemmas/Part03](../CurvesPositiveCharacteristic/FirstLemmas/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L10) at line 10
+## Statement of `cover_stable`
 
-~~~lean
-structure Fn (k : Type) [Field k] where
-~~~
+In a related module on the import path, [Prym.OrbitBallCircle](../../../../ReciprocityLaw/Prym/OrbitBallCircle.lean#L188) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L10) at line 10
+- $( k : \mathbb{N} )$
 
-~~~lean
-def CharacterConditionAlongHom (p : ℕ) [Fact p.Prime] {V W : Type} [Group V] [TopologicalSpace V] [Group W] [TopologicalSpace W] (f : V →* W) (A : (V →* ℂ_[p]) → Prop) : Prop := ∃ (e : V →* Multiplicati…
-~~~
+The conclusion is
+
+$$
+\forall d \in Z . \mathsf{cover} \thinspace k , c \thinspace d \in Z . \mathsf{cover} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cover_stable
+    (k : ℕ) :
+    ∀ d ∈ Z.cover k, c d ∈ Z.cover k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction.Part01"]
+    m1["OrbitBallCircle"]
+    m2["Part12"]
+    m3["OrbitDefs"]
+    m4["Lemmas.Part01"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Reduction.Part01](Part01.lean) · [Prym.OrbitBallCircle](../../../../ReciprocityLaw/Prym/OrbitBallCircle.lean) · [Reduction.Part12](Part12.lean) · [Prym.OrbitDefs](../../../../ReciprocityLaw/Prym/OrbitDefs.lean) · [Lemmas.Part01](../Part01/Lemmas/Part01.lean) · [Main.Part02](../Main/Part02.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part08 | 26 | [Reduction/Part15](Part15.lean) → [FirstLemmas/Part08](../Part08/FirstLemmas/Part08.lean) |
 | Part13 | 10 | [Reduction/Part10](Part10.lean) → [Lemmas/Part10](../Part13/Lemmas/Part10.lean) |
 | Part05 | 9 | [Reduction/Part05](Part05.lean) → [Lemmas/Part07](../Part05/Lemmas/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

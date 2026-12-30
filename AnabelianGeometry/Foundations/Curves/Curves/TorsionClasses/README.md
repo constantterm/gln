@@ -16,17 +16,54 @@ One exit from this directory is [PicardTorsion](PicardTorsion.lean), imported by
 
 [TorsionClasses/PicardTorsion](PicardTorsion.lean) → [QuotientCurve/FixedTateModule](../../../FunctionFields/QuotientCurve/FixedTateModule.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PicardTorsion.lean](PicardTorsion.lean#L13) at line 13
+## Statement of `isDivOf_mul_of_isDivOf₂`
 
-~~~lean
-theorem picZeroTorsionStructure_of_count (hC : PicTorsionCardCharZeroOrAlgOverFinite) (hS : TorsionStructureOfCard.{0}) : PicZeroTorsionStructure := by
-~~~
+In this directory, [TorsionClasses.KummerRoots](KummerRoots.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeTorsionFinite.lean](PrimeTorsionFinite.lean#L53) at line 53
+- $\lbrace f \thinspace g : F \rbrace$
 
-~~~lean
-theorem picTorsionBy_prime_finite (p : ℕ) [Fact p.Prime] :
-~~~
+- $\lbrace D \thinspace E : B . \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
+
+- $( \mathsf{hf} : B . \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace D )$
+
+- $( \mathsf{hg} : B . \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace g \thinspace E )$
+
+The conclusion is
+
+$$
+B . \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace ( f \cdot g ) \thinspace ( D + E )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDivOf_mul_of_isDivOf₂
+    {f g : F}
+    {D E : B.HDiv k F}
+    (hf : B.IsDivOf k F f D)
+    (hg : B.IsDivOf k F g E) :
+    B.IsDivOf k F (f * g) (D + E)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrdersDivisible"]
+    m1["KummerRoots"]
+    m2["PrimeTorsionFinite"]
+    m3["ZeroDivisorConstant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionClasses.OrdersDivisible](OrdersDivisible.lean) · [TorsionClasses.KummerRoots](KummerRoots.lean) · [TorsionClasses.PrimeTorsionFinite](PrimeTorsionFinite.lean) · [PicardTorsionCharZero.ZeroDivisorConstant](../PicardTorsionCharZero/ZeroDivisorConstant.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsionCharZero | 2 | [TorsionClasses/PrimeTorsionFinite](PrimeTorsionFinite.lean) → [PicardTorsionCharZero/UpperBound](../PicardTorsionCharZero/UpperBound.lean) |
 | FunctionFields | 1 | [TorsionClasses/PicardTorsion](PicardTorsion.lean) → [QuotientCurve/FixedTateModule](../../../FunctionFields/QuotientCurve/FixedTateModule.lean) |
 | KummerTrace | 1 | [TorsionClasses/PicardTorsion](PicardTorsion.lean) → [KummerTrace/FrobeniusTraceCount](../../KummerTrace/FrobeniusTraceCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

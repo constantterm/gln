@@ -16,17 +16,49 @@ One exit from this directory is [Frame](Frame.lean), imported by [CharacterMainC
 
 [Local/Frame](Frame.lean) → [MixedTypes/Local](../Local.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frame.lean](Frame.lean#L197) at line 197
+## Statement of `res_apply`
 
-~~~lean
-theorem cut (hp : p ≠ 2) (ht : t.Good) (hK : t.Over K) {I c} (h : fr.BK I χ c) (i) :
-~~~
+In this directory, [Local.Frame](Frame.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlochKatoSubspaces.lean](BlochKatoSubspaces.lean#L76) at line 76
+- $( h \thinspace s \thinspace u )$
 
-~~~lean
-theorem Lists.cut_im (w : ∀ t ∈ Φ, ∃ j : ℕ, P.wt μ t = j + 1) (gen : ¬ Exceptional H μ (Subtype.val : Φ → _))
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace \mathsf{fr} \thinspace i \thinspace h \thinspace ( \mathsf{toLoc} \thinspace \mathsf{fr} \thinspace i \thinspace s ) \thinspace u = h \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_apply
+    (h s u) :
+    res fr i h (toLoc fr i s) u = h s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlochKatoSubspaces"]
+    m1["Frame"]
+    m2["SelmerDeterminant"]
+    m3["Continuity"]
+    m4["Local"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Local.BlochKatoSubspaces](BlochKatoSubspaces.lean) · [Local.Frame](Frame.lean) · [CharacterMainConjecture.SelmerDeterminant](../../SelmerDeterminant.lean) · [PadicPeriods.Continuity](../../../PadicPeriods/Continuity.lean) · [MixedTypes.Local](../Local.lean) · [FunctionalEquation.Main](../../Zeta/FunctionalEquation/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 1 | [Local/Frame](Frame.lean) → [ZetaFormComparison/PluckerDependence](../../../LinearMethod/Characters/ZetaFormComparison/PluckerDependence.lean) |
 | Local.lean | 1 | [Local/Frame](Frame.lean) → [MixedTypes/Local](../Local.lean) |
 | Zeta | 1 | [Local/Frame](Frame.lean) → [FunctionalEquation/Main](../../Zeta/FunctionalEquation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

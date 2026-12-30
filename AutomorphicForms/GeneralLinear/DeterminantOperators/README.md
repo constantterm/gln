@@ -16,17 +16,55 @@ One exit from this directory is [DerivativeLemmas](DerivativeLemmas.lean), impor
 
 [DeterminantOperators/DerivativeLemmas](DerivativeLemmas.lean) → [DeterminantOperators/Trace](../Proofs/DeterminantOperators/Trace.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DerivativeLemmas.lean](DerivativeLemmas.lean#L10) at line 10
+## Statement of `P_supp`
 
-~~~lean
-def DetArchimedeanInclusion : Prop := ∀ (k : Type) [Field k] [NumberField k] (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (w : InfinitePlace k) (e : w.Completion ≃+* 𝕜) (y : GL (Fin n) 𝕜),
-~~~
+In a related module on the import path, [DeterminantOperators.Part03](../Proofs/DeterminantOperators/Part03.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierSupportCommutation.lean](FourierSupportCommutation.lean#L10) at line 10
+- $( b : E \to \mathbb{C} )$
 
-~~~lean
-def DeterminantOperatorFourier : Prop := ∀ (k : Type) [Field k] [NumberField k] (n : ℕ) (σ : k →+* ℂ) (b : (Fin (n * n) → EE k) → ℂ) (u : Fin (n * n) → EE k), ContDiff ℝ (⊤ : ℕ∞) b → HasCompactSupport b →
-~~~
+- $( v \thinspace w : E )$
+
+- $( d : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{tsupport} \thinspace ( P \thinspace v \thinspace w \thinspace d \thinspace b ) \subseteq \mathsf{tsupport} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_supp
+    (b : E → ℂ)
+    (v w : E)
+    (d : ℂ) :
+    tsupport (P v w d b) ⊆ tsupport b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeLemmas"]
+    m1["Part03"]
+    m2["FourierSupport<br/>Commutation"]
+    m3["Trace"]
+    m4["IteratedTraceExponential"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[DeterminantOperators.DerivativeLemmas](DerivativeLemmas.lean) · [DeterminantOperators.Part03](../Proofs/DeterminantOperators/Part03.lean) · [DeterminantOperators.FourierSupportCommutation](FourierSupportCommutation.lean) · [DeterminantOperators.Trace](../Proofs/DeterminantOperators/Trace.lean) · [DeterminantOperators.IteratedTraceExponential](../Proofs/DeterminantOperators/IteratedTraceExponential.lean) · [DeterminantOperators.Part01](../Proofs/DeterminantOperators/Part01.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 13 | [DeterminantOperators/DerivativeLemmas](DerivativeLemmas.lean) → [DeterminantOperators/IteratedTraceExponential](../Proofs/DeterminantOperators/IteratedTraceExponential.lean) |
 | CayleyRelation | 2 | [DeterminantOperators/DerivativeLemmas](DerivativeLemmas.lean) → [CayleyRelation/ZetaIntegralRecursion](../CayleyRelation/ZetaIntegralRecursion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

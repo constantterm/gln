@@ -16,17 +16,50 @@ One exit from this directory is [SlopeBound](SlopeBound.lean), imported by [Main
 
 [GroupContinuity/SlopeBound](SlopeBound.lean) → [ExactTests/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SlopeBound.lean](SlopeBound.lean#L229) at line 229
+## Statement of `exists_scale`
 
-~~~lean
-theorem TubeFamily.IsBand.patches_isPlaceComparison [IsPrincipalIdealRing (𝓞 (Grand.Fld n))] [NeZero n] {A : TubeFamily N pr ε} {o ψ} (band : A.IsBand o ψ V) (h : A.Drift) (f i) : ∀ η > 0, ∀ᶠ g in 𝓝 1,
-~~~
+In this directory, [GroupContinuity.LongComplexes](LongComplexes.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AllComplexes.lean](AllComplexes.lean#L192) at line 192
+- $\lbrace N : \mathbb{R} \rbrace$
 
-~~~lean
-theorem Stock.isCalm {B₀} (exact : ζ.IsExact V (F.H ∘ Inert.of) (Z' ∘ Inert.of) κ (m + 1) B₀) : ζ.HasSmallDefect pr V (F.H ∘ Inert.of) (Z' ∘ Inert.of) κ := fun R one ε pε => by
-~~~
+- $( \mathsf{big} : 1 \le N )$
+
+The conclusion is
+
+$$
+\exists k : \mathbb{N} , k + 1 \le N \land N / 2 \le k + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_scale
+    {N : ℝ}
+    (big : 1 ≤ N) :
+    ∃ k : ℕ, k + 1 ≤ N ∧ N / 2 ≤ k + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostContinuity"]
+    m1["LongComplexes"]
+    m2["PatchTranslate"]
+    m3["GreenFormTranslate"]
+    m4["Torsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GroupContinuity.AlmostContinuity](AlmostContinuity.lean) · [GroupContinuity.LongComplexes](LongComplexes.lean) · [GroupContinuity.PatchTranslate](PatchTranslate.lean) · [GroupContinuity.GreenFormTranslate](GreenFormTranslate.lean) · [Purity.Torsion](../Purity/Torsion.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CauchyConvergence | 2 | [GroupContinuity/BandAtInfinity](BandAtInfinity.lean) → [CauchyConvergence/Main](../CauchyConvergence/Main.lean) |
 | FarBound | 2 | [GroupContinuity/TotalSpace](TotalSpace.lean) → [TorsionSheavesShort/LocalConstancy](../../FarBound/TorsionSheavesShort/LocalConstancy.lean) |
 | Height | 2 | [GroupContinuity/Tubes](Tubes.lean) → [Flags/NearlyFlatDivisors](../Height/Flags/NearlyFlatDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

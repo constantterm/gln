@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ClassFieldTheory
 
 [AsaiLifts/Main](Main.lean) → [WeilForms/Lifts](../../ClassFieldTheory/WeilForms/Lifts.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `M_mul`
 
-~~~lean
-theorem GeneralLinearForms.Link.joinTwisted_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinTwisted :=
-~~~
+In this directory, [AsaiLifts.TensorPower](TensorPower.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionGroups.lean](DecompositionGroups.lean#L36) at line 36
+- $( G \thinspace H : W \thinspace \Gamma \thinspace X \thinspace n )$
 
-~~~lean
-theorem s_dec : St_dec := by
-~~~
+The conclusion is
+
+$$
+M \thinspace ( G \cdot H ) = M \thinspace G \cdot M \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem M_mul
+    (G H : W Γ X n) :
+    M (G * H) = M G * M H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LGroup"]
+    m1["TensorPower"]
+    m2["Main"]
+    m3["Lifts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AsaiLifts.LGroup](LGroup.lean) · [AsaiLifts.TensorPower](TensorPower.lean) · [AsaiLifts.Main](Main.lean) · [WeilForms.Lifts](../../ClassFieldTheory/WeilForms/Lifts.lean)
 
 ## Files here
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GoodFieldLifts | 7 | [AsaiLifts/SatakeLemmas](SatakeLemmas.lean) → [GoodFieldLifts/ExponentsAtInfinity](../GoodFieldLifts/ExponentsAtInfinity.lean) |
 | LFunctions | 6 | [AsaiLifts/DecompositionGroups](DecompositionGroups.lean) → [RankinSelbergPairs/ResidueDegrees](../../LFunctions/RankinSelbergPairs/ResidueDegrees.lean) |
 | GaloisRepresentations | 3 | [AsaiLifts/DecompositionGroups](DecompositionGroups.lean) → [LanglandsGroupLocalParameters/RealPlaceDatum](../../GaloisRepresentations/LanglandsGroupLocalParameters/RealPlaceDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

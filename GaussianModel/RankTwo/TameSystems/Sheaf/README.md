@@ -16,17 +16,48 @@ One exit from this directory is [HeightConvergence](HeightConvergence.lean), imp
 
 [Sheaf/HeightConvergence](HeightConvergence.lean) → [ClassCalculus/Rulings](../../BaseChange/ClassCalculus/Rulings.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeightConvergence.lean](HeightConvergence.lean#L95) at line 95
+## Statement of `rank_quot`
 
-~~~lean
-theorem Subsheaf.exists_converges (y : 𝓕.Subsheaf Y) (p : 0 < 𝓕.corank Y) : ∃ X, 𝓕.Subsheaf X ∧ 𝓕.gap X Y = 0 ∧ 𝓕.Converges (quot X) := by
-~~~
+In this directory, [Sheaf.Rank](Rank.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subsheaves.lean](Subsheaves.lean#L190) at line 190
+- $( Y : \forall n , ( \Omega \thinspace n ) . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem exists_bundle_near (t : 0 ≤ τ) (e : 0 < ε) : ∃ τ' ≥ 0, ∀ (Ω : Lin) [Tensor Ω] [Complete Ω] (V : Variety Ω (Fin 2)) (N A : Ω.Sub Unit), ∀ u > 0,
-~~~
+- $( n )$
+
+The conclusion is
+
+$$
+( \mathsf{quot} \thinspace Y \thinspace n ) . \mathsf{rank} = 1 - \mathsf{rk} \thinspace ( Y \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_quot
+    (Y : ∀ n, (Ω n).Sub Unit)
+    (n) :
+    (quot Y n).rank = 1 - rk (Y n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Rank"]
+    m2["ClassRelations"]
+    m3["HeightSemicontinuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TameSystems.Basic](../Basic.lean) · [Sheaf.Rank](Rank.lean) · [Sheaves.ClassRelations](../../../MaassForms/Variety/Axiomatic/Sheaves/ClassRelations.lean) · [Sheaf.HeightSemicontinuity](HeightSemicontinuity.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Perturbation | 4 | [Sheaf/HeightConvergence](HeightConvergence.lean) → [Perturbation/TameSubsheaves](../Perturbation/TameSubsheaves.lean) |
 | Algebraicity | 3 | [Sheaf/HeightConvergence](HeightConvergence.lean) → [Gauss/TruncatedHeightBound](../../Algebraicity/Gauss/TruncatedHeightBound.lean) |
 | FatPointMass | 3 | [Sheaf/Subsheaves](Subsheaves.lean) → [Base/BoundedDegree](../../FatPointMass/FatDiagonals/Base/BoundedDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Part02](Part02.lean), imported by [AbsoluteGrot
 
 [ConnectionBounds/Part02](Part02.lean) → [AlmostOrthogonalBases/ConnectionBoundsMain](../ConnectionBoundsMain.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L8) at line 8
+## Statement of `triangular_lower_bound_quotient`
 
-~~~lean
-theorem normLeFirstCoordinates_holds : normLeFirstCoordinates := by
-~~~
+In this directory, [ConnectionBounds.TriangularLowerBound](TriangularLowerBound.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L37) at line 37
+Here $\mathbf{N1}$ denotes `triangularLowerBoundQuotient`.
 
-~~~lean
-theorem projectors_uniformly_bounded : projectorsUniformlyBounded := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triangular_lower_bound_quotient :
+    triangularLowerBoundQuotient
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TriangularLowerBound"]
+    m2["QuotientFormExpansion"]
+    m3["ClassLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConnectionBounds.Statement](Statement.lean) · [ConnectionBounds.TriangularLowerBound](TriangularLowerBound.lean) · [AlmostOrthogonalBases.QuotientFormExpansion](../QuotientFormExpansion.lean) · [AlmostOrthogonalBases.ClassLowerBound](../ClassLowerBound.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConnectionBoundsMain.lean | 2 | [ConnectionBounds/Part02](Part02.lean) → [AlmostOrthogonalBases/ConnectionBoundsMain](../ConnectionBoundsMain.lean) |
 | DistanceToSpan | 2 | [ConnectionBounds/Statement](Statement.lean) → [DistanceToSpan/AdjoinedVector](../DistanceToSpan/AdjoinedVector.lean) |
 | ClassLowerBound.lean | 1 | [ConnectionBounds/TriangularLowerBound](TriangularLowerBound.lean) → [AlmostOrthogonalBases/ClassLowerBound](../ClassLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

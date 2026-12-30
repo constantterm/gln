@@ -16,17 +16,45 @@ One exit from this directory is [SecondCohomologyVanishing](SecondCohomologyVani
 
 [Hilbert90/SecondCohomologyVanishing](SecondCohomologyVanishing.lean) → [InertiaProjectivity/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SecondCohomologyVanishing.lean](SecondCohomologyVanishing.lean#L9) at line 9
+## Statement of `cocycleExtensionInl_one`
 
-~~~lean
-theorem secondCohomologyVanishing_holds : H2VanishingOfH1AndNorms p := by
-~~~
+In this directory, [Hilbert90.CocycleExtension](CocycleExtension.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dedekind.lean](Dedekind.lean#L36) at line 36
+- $[ \mathsf{Fact} \thinspace ( \mathbf{N1} \thinspace c ) ]$
 
-~~~lean
-theorem inertiaHilbert90_holds : InertiaHilbert90 p := by
-~~~
+Here $\mathbf{N1}$ denotes `IsMulTwoCocycle`, $\mathbf{N2}$ denotes `cocycleExtensionInl`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace c \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocycleExtensionInl_one
+    [Fact (IsMulTwoCocycle c)] :
+    cocycleExtensionInl c 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleExtension"]
+    m1["SectionExtension"]
+    m2["SecondCohomology<br/>Vanishing"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Hilbert90.CocycleExtension](CocycleExtension.lean) · [Hilbert90.SectionExtension](SectionExtension.lean) · [Hilbert90.SecondCohomologyVanishing](SecondCohomologyVanishing.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProjectivityFromCohomologyVanishing.lean | 2 | [Hilbert90/Dedekind](Dedekind.lean) → [InertiaProjectivity/ProjectivityFromCohomologyVanishing](../ProjectivityFromCohomologyVanishing.lean) |
 | Main.lean | 1 | [Hilbert90/SecondCohomologyVanishing](SecondCohomologyVanishing.lean) → [InertiaProjectivity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

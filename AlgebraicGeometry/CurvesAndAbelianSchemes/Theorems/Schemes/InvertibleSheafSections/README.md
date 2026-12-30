@@ -16,17 +16,49 @@ One exit from this directory is [FlatBaseChange](FlatBaseChange.lean), imported 
 
 [InvertibleSheafSections/FlatBaseChange](FlatBaseChange.lean) → [NeronOggShafarevich/RationalSections](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/RationalSections.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatBaseChange.lean](FlatBaseChange.lean#L474) at line 474
+## Statement of `toFun'_zero`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensorProduct_linearEquiv_sections_pullback_of_flat
-~~~
+In this directory, [InvertibleSheafSections.AffineBaseChange](AffineBaseChange.lean#L239) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOfProper.lean](FiniteOfProper.lean#L52) at line 52
+- $( W : Z . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.finite_sections_of_isProper
-~~~
+The conclusion is
+
+$$
+\mathsf{toFun}^{\prime} \thinspace O \thinspace W \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toFun'_zero
+    (W : Z.Opens) :
+    toFun' O W 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["AffineBaseChange"]
+    m2["SectionsTensor"]
+    m3["OpenCommand"]
+    m4["FlatBaseChange"]
+    m5["PullbackTwist<br/>PushforwardEquiv"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [InvertibleSheafSections.AffineBaseChange](AffineBaseChange.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [InvertibleSheafSections.FlatBaseChange](FlatBaseChange.lean) · [CechCohomology.PullbackTwistPushforwardEquiv](../CechCohomology/PullbackTwistPushforwardEquiv.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 3 | [InvertibleSheafSections/TensorSectionNonzero](TensorSectionNonzero.lean) → [UnitaryShimuraVariety/AbelianSchemes](../../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/AbelianSchemes.lean) |
 | CechCohomology | 2 | [InvertibleSheafSections/AffineBaseChange](AffineBaseChange.lean) → [CechCohomology/Kunneth](../CechCohomology/Kunneth.lean) |
 | Motives | 2 | [InvertibleSheafSections/FlatBaseChange](FlatBaseChange.lean) → [NeronOggShafarevich/RationalSections](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/RationalSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

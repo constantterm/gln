@@ -16,17 +16,47 @@ One exit from this directory is [DerivedSeries](DerivedSeries.lean), imported by
 
 [TraceForm/DerivedSeries](DerivedSeries.lean) → [PadicLieAlgebra/Main](../PadicLieAlgebra/Main.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivedSeries.lean](DerivedSeries.lean#L57) at line 57
+## Statement of `trace_end_mul_comm`
 
-~~~lean
-theorem endConj_mem_endDerivedSeries (D0 : Submodule K (Module.End K V)) (g : V ≃ₗ[K] V)
-~~~
+In this directory, [TraceForm.ConjugationBrackets](ConjugationBrackets.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PerfectLieAlgebra.lean](PerfectLieAlgebra.lean#L15) at line 15
+- $( f \thinspace g : \mathsf{Module} . \mathsf{End} \thinspace K \thinspace M )$
 
-~~~lean
-theorem not_invariant_map_of_perfect_lieAlgebra (L : LieSubalgebra K (Module.End K M))
-~~~
+The conclusion is
+
+$$
+\mathsf{trace} \thinspace K \thinspace M \thinspace ( f \cdot g ) = \mathsf{trace} \thinspace K \thinspace M \thinspace ( g \cdot f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_end_mul_comm
+    (f g : Module.End K M) :
+    trace K M (f * g) = trace K M (g * f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceZeroNilpotent"]
+    m1["ConjugationBrackets"]
+    m2["DerivedSeries"]
+    m3["CartanCriterion"]
+    m4["Engel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PadicLieAlgebra.TraceZeroNilpotent](../PadicLieAlgebra/TraceZeroNilpotent.lean) · [TraceForm.ConjugationBrackets](ConjugationBrackets.lean) · [TraceForm.DerivedSeries](DerivedSeries.lean) · [TraceForm.CartanCriterion](CartanCriterion.lean) · [PadicLieAlgebra.Engel](../PadicLieAlgebra/Engel.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicLieAlgebra | 4 | [TraceForm/DerivedSeries](DerivedSeries.lean) → [PadicLieAlgebra/Main](../PadicLieAlgebra/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

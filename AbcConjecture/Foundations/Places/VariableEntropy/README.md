@@ -16,17 +16,47 @@ One exit from this directory is [Chain](Chain.lean), imported by [Foundations/Pl
 
 [VariableEntropy/Chain](Chain.lean) → [Places/VariableFiltrationCalculus](../VariableFiltrationCalculus.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L165) at line 165
+## Statement of `Plus.norm_eq_zero`
 
-~~~lean
-theorem CopyWord.norm_ap (W : CopyWord) {x : LeveledPartitionParty Name} (h : x.Plus) : (W.ap x).norm = x.norm := by
-~~~
+In this directory, [VariableEntropy.Chain](Chain.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L321) at line 321
+- $( h : x . \mathsf{Plus} )$
 
-~~~lean
-theorem exists_move {g : Equiv.Perm (Omega Name)} (hg : Renaming g I) :
-~~~
+The conclusion is
+
+$$
+x . \mathsf{norm} = 0 \leftrightarrow x = \mathsf{zero}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Plus.norm_eq_zero
+    (h : x.Plus) :
+    x.norm = 0 ↔ x = zero
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Chain"]
+    m2["Level"]
+    m3["PartiesVariables<br/>AndSystems"]
+    m4["Variable<br/>FiltrationCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VariableEntropy.Basic](Basic.lean) · [VariableEntropy.Chain](Chain.lean) · [Chain.Level](Chain/Level.lean) · [Models.PartiesVariablesAndSystems](../../Models/PartiesVariablesAndSystems.lean) · [Places.VariableFiltrationCalculus](../VariableFiltrationCalculus.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tiling | 1 | [VariableEntropy/Basic](Basic.lean) → [Tiling/EvenCover](../../Tiling/EvenCover.lean) |
 | VariableConjugacy | 1 | [VariableEntropy/Basic](Basic.lean) → [VariableConjugacy/Conjugacy](../VariableConjugacy/Conjugacy.lean) |
 | VariableFiltrationCalculus.lean | 1 | [VariableEntropy/Chain](Chain.lean) → [Places/VariableFiltrationCalculus](../VariableFiltrationCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

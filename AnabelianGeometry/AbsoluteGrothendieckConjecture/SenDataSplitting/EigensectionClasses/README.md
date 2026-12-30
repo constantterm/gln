@@ -16,17 +16,51 @@ One exit from this directory is [BasisMultiplicitiesAction](BasisMultiplicitiesA
 
 [EigensectionClasses/BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) → [EigensectionDuality/Duality](../EigensectionDuality/Duality.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasisMultiplicitiesAction.lean](BasisMultiplicitiesAction.lean#L52) at line 52
+## Statement of `chi_map_mul`
 
-~~~lean
-theorem finrank_eig_le_finrank_eig_twist (hEx : GenusZeroDataExist p) (hF : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (h0 : FreeModuleSplittingOnSigma p) (hS : SplittingProperty p)
-~~~
+In this directory, [EigensectionClasses.BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointEigensection.lean](PointEigensection.lean#L73) at line 73
+- $( u \thinspace v : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem point_eigensection_of_higgsComponentsHolomorphic (hEx : GenusZeroDataExist p) (hF : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (hC : ClassesOfPoint p) (hA : Act_Cut p)
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace p \thinspace ( u \cdot v ) = \mathsf{chi} \thinspace p \thinspace u \cdot \mathsf{chi} \thinspace p \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_map_mul
+    (u v : padicAbsGaloisGroup p) :
+    chi p (u * v) = chi p u * chi p v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointMapFoxDerivatives"]
+    m1["BasisMultiplicities<br/>Action"]
+    m2["SemilinearMaps"]
+    m3["TwistedInvariants"]
+    m4["ClassStabiliser"]
+    m5["RankAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionClasses.PointMapFoxDerivatives](PointMapFoxDerivatives.lean) · [EigensectionClasses.BasisMultiplicitiesAction](BasisMultiplicitiesAction.lean) · [EigensectionClasses.SemilinearMaps](SemilinearMaps.lean) · [TwistedCohomology.TwistedInvariants](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedInvariants.lean) · [EigensectionClasses.ClassStabiliser](ClassStabiliser.lean) · [EigensectionClasses.RankAdditivity](RankAdditivity.lean)
 
 ## Files here
 
@@ -77,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 7 | [EigensectionClasses/AdaptedBasis](AdaptedBasis.lean) → [RadialSplitting/AdaptedBasis](../../ClosedGroupsModuloCusps/RadialSplitting/AdaptedBasis.lean) |
 | ClosedSurfaceGroups | 7 | [EigensectionClasses/PointMapFoxDerivatives](PointMapFoxDerivatives.lean) → [ModuleJets/SemisimpleOnCycles](../../ClosedSurfaceGroups/ModuleJets/SemisimpleOnCycles.lean) |
 | HodgeTateWeights | 6 | [EigensectionClasses/RankAdditivity](RankAdditivity.lean) → [SenOperator/TrivialModule](../../HodgeTateWeights/SenOperator/TrivialModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Galoi
 
 [Assembly/Main](Main.lean) → [GaloisAction/Assembly](../../GrothendieckTeichmuller/Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_derivative_mul_add_mul_eq_one_of_isUnit_discr`
 
-~~~lean
-theorem riemannExistence_holds : RiemannExistenceTheorem := riemannExistence_of_trivialisationReduction genericLineReduction_proof
-~~~
+In this directory, [Assembly.UnitDiscriminant](UnitDiscriminant.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionToGenericLine.lean](ReductionToGenericLine.lean#L23) at line 23
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem riemannExistence_of_trivialisationReduction (H5 : GenericLineReduction) : RiemannExistenceTheorem := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( P : R [ X ] )$
+
+- $( \mathsf{hP} : P . \mathsf{Monic} )$
+
+- $( \mathsf{hd} : \mathsf{IsUnit} \thinspace P . \mathsf{discr} )$
+
+The conclusion is
+
+$$
+\exists p_{1} \thinspace p_{2} : R [ X ] , \mathsf{derivative} \thinspace P \cdot p_{1} + P \cdot p_{2} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derivative_mul_add_mul_eq_one_of_isUnit_discr
+    {R : Type}
+    [CommRing R]
+    (P : R[X])
+    (hP : P.Monic)
+    (hd : IsUnit P.discr) :
+    ∃ p₁ p₂ : R[X], derivative P * p₁ + P * p₂ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["UnitDiscriminant"]
+    m2["ReductionToGenericLine"]
+    m3["Main"]
+    m4["ChartAndCompletion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RiemannExistence.IntermediateStatements](../IntermediateStatements.lean) · [Assembly.UnitDiscriminant](UnitDiscriminant.lean) · [Assembly.ReductionToGenericLine](ReductionToGenericLine.lean) · [Assembly.Main](Main.lean) · [Assembly.ChartAndCompletion](ChartAndCompletion.lean)
 
 ## Subdirectories
 
@@ -70,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GrothendieckTeichmuller | 1 | [Assembly/Main](Main.lean) → [GaloisAction/Assembly](../../GrothendieckTeichmuller/Statements/GaloisAction/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

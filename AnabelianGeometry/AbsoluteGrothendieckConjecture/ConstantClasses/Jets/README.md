@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [Jets/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `planeCoeff_add`
 
-~~~lean
-theorem jetsAtOrigin_holds (p : ℕ) [Fact p.Prime] : Jets_Cut p := by
-~~~
+In this directory, [Jets.Span](Span.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Span.lean](Span.lean#L95) at line 95
+- $( f \thinspace g : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem exists_degreeVanishing_sub_sum_pow_mul {A : Type} [CommRing A] {R N : ℕ} (j : A →+* IteratedPowerSeries K) (v : Fin N → Fin R → A)
-~~~
+- $( i \thinspace j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace ( f + g ) \thinspace i \thinspace j = \mathsf{co} \thinspace f \thinspace i \thinspace j + \mathsf{co} \thinspace g \thinspace i \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem planeCoeff_add
+    (f g : IteratedPowerSeries K)
+    (i j : ℕ) :
+    co (f + g) i j = co f i j + co g i j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["All"]
+    m1["Span"]
+    m2["Main"]
+    m3["CharacterLogarithm"]
+    m4["JetsModuloVector"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantClasses.All](../All.lean) · [Jets.Span](Span.lean) · [Jets.Main](Main.lean) · [PlaneJets.CharacterLogarithm](../../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) · [PlaneJets.JetsModuloVector](../../CompleteCurvesLocalTheorem/PlaneJets/JetsModuloVector.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [Jets/Span](Span.lean) → [PlaneJets/CharacterLogarithm](../../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) |
 | AtEveryPrime | 1 | [Jets/Main](Main.lean) → [Jets/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/Jets/Main.lean) |
 | Nonpersistence | 1 | [Jets/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

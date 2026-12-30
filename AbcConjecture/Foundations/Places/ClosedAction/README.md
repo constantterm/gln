@@ -16,11 +16,50 @@ One exit from this directory is [ChangeOfAtoms](ChangeOfAtoms.lean), imported by
 
 [ClosedAction/ChangeOfAtoms](ChangeOfAtoms.lean) → [Places/ClosedAction](../ClosedAction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfAtoms.lean](ChangeOfAtoms.lean#L180) at line 180
+## Statement of `le_iff`
 
-~~~lean
-theorem app_eq (h : ClosedWindowCorrespondence U V S S') : c.app S = S' := c.unique (c.correspondence_app h.left) h
-~~~
+In this directory, [ClosedAction.ChangeOfAtoms](ChangeOfAtoms.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace U \thinspace V \thinspace S \thinspace S^{\prime} )$
+
+- $( h^{\prime} : \mathbf{N1} \thinspace U \thinspace V \thinspace X \thinspace X^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ClosedWindowCorrespondence`.
+
+The conclusion is
+
+$$
+S^{\prime} \le X^{\prime} \leftrightarrow S \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    (h : ClosedWindowCorrespondence U V S S')
+    (h' : ClosedWindowCorrespondence U V X X') :
+    S' ≤ X' ↔ S ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubobjects"]
+    m1["ChangeOfAtoms"]
+    m2["Graph"]
+    m3["ClosedAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Places.ClosedSubobjects](../ClosedSubobjects.lean) · [ClosedAction.ChangeOfAtoms](ChangeOfAtoms.lean) · [Norms.Graph](../Tags/Norms/Graph.lean) · [Places.ClosedAction](../ClosedAction.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedAction.lean | 1 | [ClosedAction/ChangeOfAtoms](ChangeOfAtoms.lean) → [Places/ClosedAction](../ClosedAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

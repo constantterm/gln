@@ -16,17 +16,49 @@ One exit from this directory is [AlternatingForms](AlternatingForms.lean), impor
 
 [TopClass/AlternatingForms](AlternatingForms.lean) → [CrystallineComparison/TopClass](../CrystallineComparison/TopClass.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlternatingForms.lean](AlternatingForms.lean#L1605) at line 1605
+## Statement of `tj_eb_eq`
 
-~~~lean
-theorem ch (H : Hyp p) : ChartTopCohomology p := by
-~~~
+In this directory, [TopClass.AlternatingForms](AlternatingForms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( j \thinspace i : \mathsf{Fin} \thinspace d )$
 
-~~~lean
-def PerfectTestObject.zp (c : PerfectTestObject p) (ζ : PadicComplexIntegers₃ p) {n : ℕ} (a : LocallyConstant (PrimeSpectrum c.A) (ZMod (p ^ n))) : c.A :=
-~~~
+The conclusion is
+
+$$
+\mathsf{tj} \thinspace j \thinspace ( \mathsf{eb} \thinspace i : \mathsf{Fin} \thinspace ( d + 1 ) \to A ) = \mathsf{eb} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tj_eb_eq
+    (j i : Fin d) :
+    tj j (eb i : Fin (d + 1) → A) = eb i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopClass.Statement"]
+    m1["AlternatingForms"]
+    m2["SplitCovers"]
+    m3["FunctorCohomology.<br/>Statement"]
+    m4["KummerClass"]
+    m5["TopClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TopClass.Statement](Statement.lean) · [TopClass.AlternatingForms](AlternatingForms.lean) · [PerfectRings.SplitCovers](../PerfectRings/SplitCovers.lean) · [FunctorCohomology.Statement](../../HomologicalAlgebra/FunctorCohomology/Statement.lean) · [TopClass.KummerClass](KummerClass.lean) · [CrystallineComparison.TopClass](../CrystallineComparison/TopClass.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [TopClass/AlternatingForms](AlternatingForms.lean) → [ToricChart/ExponentSplitting](../../../../Reciprocity/AllWeights/PadicHodgeTheory/ToricChart/ExponentSplitting.lean) |
 | EtaleCohomology | 2 | [TopClass/Statement](Statement.lean) → [SheavesToFunctors/LocallyConstantFunctions](../../EtaleCohomology/SheavesToFunctors/LocallyConstantFunctions.lean) |
 | ToricTower | 2 | [TopClass/AlternatingForms](AlternatingForms.lean) → [ToricTower/PullbackCalculus](../ToricTower/PullbackCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

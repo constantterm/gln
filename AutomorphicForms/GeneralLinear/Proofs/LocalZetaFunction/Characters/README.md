@@ -16,17 +16,45 @@ One exit from this directory is [AuxiliaryDeepCharacter](AuxiliaryDeepCharacter.
 
 [Characters/AuxiliaryDeepCharacter](AuxiliaryDeepCharacter.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AuxiliaryDeepCharacter.lean](AuxiliaryDeepCharacter.lean#L43) at line 43
+## Statement of `abs_ne`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → NumberFieldPlaces.St_q1 → DeepCharacters.HighlyRamifiedCharacterFamily → MatrixZetaIntegrals.St_T → AdelicAnalysis.St_cmp → GodementJacquet…
-~~~
+In this directory, [Characters.AuxiliaryDeepCharacter](AuxiliaryDeepCharacter.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedClassNumber.lean](UnramifiedClassNumber.lean#L47) at line 47
+- $( u : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → GodementJacquet.St_lcF2 → GodementJacquet.St_lin → GodementJacquet.…
-~~~
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{absNorm} \thinspace u . \mathsf{asIdeal} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abs_ne
+    (u : Pl k) :
+    Ideal.absNorm u.asIdeal ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepTwistCharacters"]
+    m1["AuxiliaryDeepCharacter"]
+    m2["IntegralRootGroup"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GodementJacquet.DeepTwistCharacters](../GodementJacquet/DeepTwistCharacters.lean) · [Characters.AuxiliaryDeepCharacter](AuxiliaryDeepCharacter.lean) · [Newforms.IntegralRootGroup](../../RecurrencesAndSeparation/Newforms/IntegralRootGroup.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [Characters/AuxiliaryDeepCharacter](AuxiliaryDeepCharacter.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FunctionalEquationLevel | 1 | [Characters/AdditiveCharacter](AdditiveCharacter.lean) → [Growth/Part01](../../FunctionalEquationLevel/Growth/Part01.lean) |
 | IwahoriForms | 1 | [Characters/ProductDecomposition](ProductDecomposition.lean) → [Twists/UnramifiedCharacter](../../IwahoriForms/Twists/UnramifiedCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

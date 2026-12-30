@@ -16,17 +16,45 @@ One exit from this directory is [BoundedPoints](BoundedPoints.lean), imported by
 
 [PureIndexFunction/BoundedPoints](BoundedPoints.lean) → [Places/PureIndexFunction](../PureIndexFunction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedPoints.lean](BoundedPoints.lean#L146) at line 146
+## Statement of `drop_zero`
 
-~~~lean
-theorem tendsto_trunc (x : T.toNormSys.X) : Tendsto (trunc x) atTop (𝓝 x) := by
-~~~
+In this directory, [PureIndexFunction.BoundedPoints](BoundedPoints.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Index.lean](Index.lean#L120) at line 120
+- $( \mathsf{hB} : B \in T . L \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem rel_uniformizerPow_le_add (hS : T.Pure S) (hS' : T.Pure S') (h : S ≤ S') {φ : ℝ} (hφ : 0 ≤ φ)
-~~~
+The conclusion is
+
+$$
+\mathsf{drop} \thinspace A \thinspace B \thinspace 0 = ( T . \mathsf{rel} \thinspace A \thinspace B ) . \mathsf{toReal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem drop_zero
+    (hB : B ∈ T.L Unit) :
+    drop A B 0 = (T.rel A B).toReal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Index"]
+    m1["BoundedPoints"]
+    m2["PureIndexFunction"]
+    m3["Places"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PureIndexFunction.Index](Index.lean) · [PureIndexFunction.BoundedPoints](BoundedPoints.lean) · [Places.PureIndexFunction](../PureIndexFunction.lean) · [Places.Places](../Places.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiberBounds | 2 | [PureIndexFunction/Index](Index.lean) → [Contact/Fiber](../FiberBounds/Contact/Fiber.lean) |
 | PureIndexFunction.lean | 1 | [PureIndexFunction/BoundedPoints](BoundedPoints.lean) → [Places/PureIndexFunction](../PureIndexFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

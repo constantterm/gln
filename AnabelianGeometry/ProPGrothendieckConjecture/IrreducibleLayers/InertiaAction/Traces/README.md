@@ -16,17 +16,48 @@ One exit from this directory is [AnnihilatorSquare](AnnihilatorSquare.lean), imp
 
 [Traces/AnnihilatorSquare](AnnihilatorSquare.lean) → [Assembly/Part04](../Assembly/Part04.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnnihilatorSquare.lean](AnnihilatorSquare.lean#L68) at line 68
+## Statement of `extendByZero_character_mul`
 
-~~~lean
-theorem th_of : OpenSubgroupIsSurfaceGroup₂ → AdmissibleSpaceThickening := by
-~~~
+In this directory, [Traces.RationalParts](RationalParts.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients.lean](Coefficients.lean#L91) at line 91
+- $( x : O . \mathsf{toSubgroup} )$
 
-~~~lean
-theorem tracesFixedStatement_of_steps (k3 : K3) (k4 : K4) (th : AdmissibleSpaceThickening) (tm : TM) (kc : CommutesWithCommutatorsOnCohomology) (mz : NoInvariantMeasure) (sm : PolynomialMomentStatement)…
-~~~
+- $( y : X . F )$
+
+The conclusion is
+
+$$
+\mathsf{cfE} \thinspace O \thinspace \psi \thinspace ( x \cdot y ) = \psi \thinspace x \cdot \mathsf{cfE} \thinspace O \thinspace \psi \thinspace y \land \mathsf{cfE} \thinspace O \thinspace \psi \thinspace ( y \cdot x ) = \psi \thinspace x \cdot \mathsf{cfE} \thinspace O \thinspace \psi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extendByZero_character_mul
+    (x : O.toSubgroup)
+    (y : X.F) :
+    cfE O ψ (x * y) = ψ x * cfE O ψ y ∧ cfE O ψ (y * x) = ψ x * cfE O ψ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingCharacters"]
+    m1["RationalParts"]
+    m2["Invariance"]
+    m3["Coefficients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Traces.SeparatingCharacters](SeparatingCharacters.lean) · [Traces.RationalParts](RationalParts.lean) · [Traces.Invariance](Invariance.lean) · [Traces.Coefficients](Coefficients.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Traces/AnnihilatorSquare](AnnihilatorSquare.lean) → [Assembly/Part04](../Assembly/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

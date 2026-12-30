@@ -16,17 +16,65 @@ One exit from this directory is [Injective](Injective.lean), imported by [Faltin
 
 [Realization/Injective](Injective.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Injective.lean](Injective.lean#L62) at line 62
+## Statement of `formIn_ne_zero`
 
-~~~lean
-theorem realizeInjective_holds : RealizeInjective := by
-~~~
+In this directory, [Realization.WronskianCoefficient](WronskianCoefficient.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingHomAlmostEverywhere.lean](RingHomAlmostEverywhere.lean#L65) at line 65
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-public theorem realizeAeval_holds : RealizeAeval := by
-~~~
+- $\lbrace L \thinspace K : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{NumberField} \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace K ]$
+
+- $( m : \mathsf{TopFormModel} \thinspace L \thinspace K \thinspace g )$
+
+The conclusion is
+
+$$
+m . \mathsf{formIn} \thinspace L \thinspace K \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formIn_ne_zero
+    {g : ℕ}
+    {L K : Type}
+    [Field L]
+    [NumberField L]
+    [Field K]
+    [Algebra L K]
+    (m : TopFormModel L K g) :
+    m.formIn L K ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaFunctionNonzero"]
+    m1["WronskianCoefficient"]
+    m2["AnalyticZeroSetNull"]
+    m3["ThetaAnalytic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FaltingsNormBounds.ThetaFunctionNonzero](../../FaltingsNormBounds/ThetaFunctionNonzero.lean) · [Realization.WronskianCoefficient](WronskianCoefficient.lean) · [FaltingsNormBounds.AnalyticZeroSetNull](../../FaltingsNormBounds/AnalyticZeroSetNull.lean) · [FaltingsNormBounds.ThetaAnalytic](../../FaltingsNormBounds/ThetaAnalytic.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean)
 
 ## Files here
 
@@ -57,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 5 | [Realization/Injective](Injective.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

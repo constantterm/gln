@@ -16,17 +16,53 @@ One exit from this directory is [CentralizersNormalizers](CentralizersNormalizer
 
 [SurfaceGroups/CentralizersNormalizers](CentralizersNormalizers.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralizersNormalizers.lean](CentralizersNormalizers.lean#L102) at line 102
+## Statement of `not_procyclic_of_surfSys`
 
-~~~lean
-theorem gr_Gi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p := by
-~~~
+In this directory, [SurfaceGroups.Retract](Retract.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneClosed.lean](WeightOneClosed.lean#L11) at line 11
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem weightOneHomClosed_holds : AbsoluteGrothendieck.DeterminantFactorization.WeightOneHomClosed p := by
-~~~
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace g \to ( \top : \mathsf{Subgroup} \thinspace D ) \rbrace$
+
+- $( \mathsf{hS} : \mathsf{SurfSys} \thinspace p \thinspace \top \thinspace g \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+\neg \exists c : D , ( \top : \mathsf{Subgroup} \thinspace D ) \le \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_procyclic_of_surfSys
+    {g : ℕ}
+    {a b : Fin g → (⊤ : Subgroup D)}
+    (hS : SurfSys p ⊤ g a b) :
+    ¬ ∃ c : D, (⊤ : Subgroup D) ≤ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoIndependent<br/>Homomorphisms"]
+    m1["Retract"]
+    m2["Main"]
+    m3["AbelianizationClasses"]
+    m4["NonProcyclicQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroups.TwoIndependentHomomorphisms](TwoIndependentHomomorphisms.lean) · [SurfaceGroups.Retract](Retract.lean) · [Double.Main](../../PuncturedSurfaceWeights/Double/Main.lean) · [SurfaceGroups.AbelianizationClasses](AbelianizationClasses.lean) · [SurfaceGroups.NonProcyclicQuotient](NonProcyclicQuotient.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AssociativityTheorem.lean | 3 | [SurfaceGroups/AbelianizationClasses](AbelianizationClasses.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
 | SurfaceGroupHomomorphisms | 1 | [SurfaceGroups/NonProcyclicQuotient](NonProcyclicQuotient.lean) → [SurfaceGroupHomomorphisms/Main](../SurfaceGroupHomomorphisms/Main.lean) |
 | WeightOneTheorem.lean | 1 | [SurfaceGroups/WeightOneMarked](WeightOneMarked.lean) → [DeterminantFactorization/WeightOneTheorem](../WeightOneTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

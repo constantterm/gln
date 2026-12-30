@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [Asai/Statement](Statement.lean) → [LawsOfLifts/TensorInductionAsai](../../../../Results/AllFields/LawsOfLifts/TensorInductionAsai.lean) → [LawsOfLifts/Main](../../../../Results/AllFields/LawsOfLifts/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1293) at line 1293
+## Statement of `ex_over`
 
-~~~lean
-theorem asaiLocalIntegralAnyPlace_holds (hC : Cmp) : AsaiLocalIntegralAnyPlace := by
-~~~
+In this directory, [Asai.Statement](Statement.lean#L1174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualsAndTwists.lean](DualsAndTwists.lean#L538) at line 538
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem infinitesimalChar_zero_of_baseChange (I : AutomorphicTensorProduct.In) (hBt : BCt) (hT : TwF) (hA : MtA) (hB : MtB) (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hr : TotallyRealFuncto…
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Pl} \thinspace L , w \in \mathsf{placesOver}_{3} \thinspace L \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_over
+    (v : Pl K) :
+    ∃ w : Pl L, w ∈ placesOver₃ L v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacter<br/>Restriction"]
+    m1["Statement"]
+    m2["JordanChains"]
+    m3["AdditiveEulerProduct"]
+    m4["ClosedSubgroupCharacter"]
+    m5["FiniteAdeles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticInduction.HeckeCharacterRestriction](../../AutomorphicForms/QuadraticInduction/HeckeCharacterRestriction.lean) · [Asai.Statement](Statement.lean) · [TensorProducts.JordanChains](../../AutomorphicForms/TensorProducts/JordanChains.lean) · [EulerProducts.AdditiveEulerProduct](../EulerProducts/AdditiveEulerProduct.lean) · [Asai.ClosedSubgroupCharacter](ClosedSubgroupCharacter.lean) · [Asai.FiniteAdeles](FiniteAdeles.lean)
 
 ## Files here
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 15 | [Asai/Statement02](Statement02.lean) → [CompletedLFunctions/AdjointLiftStatements](../../../Statements/Statements/CompletedLFunctions/AdjointLiftStatements.lean) |
 | ExteriorSquare | 6 | [Asai/FlickerIntegral](FlickerIntegral.lean) → [ExteriorSquare/GlobalIntegral](../ExteriorSquare/GlobalIntegral.lean) |
 | GaloisRepresentations | 5 | [Asai/PoleTransport](PoleTransport.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

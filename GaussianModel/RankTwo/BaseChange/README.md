@@ -16,17 +16,52 @@ One exit from this directory is [GroundField](GroundField.lean), imported by [Ra
 
 [BaseChange/GroundField](GroundField.lean) → [Multipliers/CentresAndBalls](../Multipliers/CentresAndBalls.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GroundField.lean](GroundField.lean#L44) at line 44
+## Statement of `_root_.RankTwoForms.Values.exists_small`
 
-~~~lean
-@[simp] theorem cl_comp (g : B.Hom C) (f : A.Hom B) (α) : (g.comp f).cl α = g.cl (f.cl α) := Prod.ext rfl (prim_comp ..)
-~~~
+In this subtree, [Values.Presentation](Values/Presentation.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassCalculus/Rulings.lean](ClassCalculus/Rulings.lean#L10) at line 10
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem nef_rulings {a : Fin 2 → ℝ} (p : 0 ≤ a) : Nef ((a, 0) : S.SystemClass₂) := by
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , 4 \cdot \delta \le \varepsilon \land 4 \cdot \delta + n \cdot \delta \le \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.RankTwoForms.Values.exists_small
+    (n : ℕ)
+    (e : 0 < ε) :
+    ∃ δ > 0, 4 * δ ≤ ε ∧ 4 * δ + n * δ ≤ ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shrink"]
+    m1["Presentation"]
+    m2["SingleMultiplicity"]
+    m3["Subfield"]
+    m4["FunctionField"]
+    m5["CountableConstants"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Values.Shrink](Values/Shrink.lean) · [Values.Presentation](Values/Presentation.lean) · [Values.SingleMultiplicity](Values/SingleMultiplicity.lean) · [RichFields.Subfield](../../MaassForms/RichFields/Subfield.lean) · [Values.FunctionField](Values/FunctionField.lean) · [Ultrapower.CountableConstants](../../SteinbergRankThree/Descent/AlgebraicClasses/Ultrapower/CountableConstants.lean)
 
 ## Subdirectories
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 28 | [Slopes/FrameExtension](Slopes/FrameExtension.lean) → [Curve/HullInvariance](../../SteinbergRankThree/ConstantExtension/Curve/HullInvariance.lean) |
 | Algebraicity | 20 | [BaseChange/GroundField](GroundField.lean) → [Algebraicity/Defs](../Algebraicity/Defs.lean) |
 | HybridCorrelationCriterion | 18 | [ClassCalculus/Limits](ClassCalculus/Limits.lean) → [LosTheorem/SubsheafTerms](../HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

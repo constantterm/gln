@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightIdentity/Main](Main.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `id_main`
 
-~~~lean
-theorem id_main : AbsoluteGrothendieck.SenOperatorClosedSurface.SurfaceTraceIdentity p := by
-~~~
+In this directory, [WeightIdentity.Main](Main.lean#L13) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenOperatorClosedSurface`, $\mathbf{N3}$ denotes `SurfaceTraceIdentity`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_main :
+    AbsoluteGrothendieck.SenOperatorClosedSurface.SurfaceTraceIdentity p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorExistence.Main"]
+    m1["WeightIdentity.Main"]
+    m2["IdempotentTrace"]
+    m3["IsotypicTraceKey"]
+    m4["ConditionalTheorem"]
+    m5["ZerothMoment"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorExistence.Main](../OperatorExistence/Main.lean) · [WeightIdentity.Main](Main.lean) · [WeightIdentity.IdempotentTrace](../../SenOperatorFreeGroup/WeightIdentity/IdempotentTrace.lean) · [WeightIdentity.IsotypicTraceKey](../../SenOperatorFreeGroup/WeightIdentity/IsotypicTraceKey.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../ConditionalTheorem.lean) · [SenOperatorTrace.ZerothMoment](../../ClosedSurfaceWeights/SenOperatorTrace/ZerothMoment.lean)
 
 ## Files here
 
@@ -49,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [WeightIdentity/Main](Main.lean) → [WeightIdentity/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/WeightIdentity/Main.lean) |
 | ClosedSurfaceWeights | 1 | [WeightIdentity/Main](Main.lean) → [SenOperatorTrace/ZerothMoment](../../ClosedSurfaceWeights/SenOperatorTrace/ZerothMoment.lean) |
 | ConditionalTheorem.lean | 1 | [WeightIdentity/Main](Main.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

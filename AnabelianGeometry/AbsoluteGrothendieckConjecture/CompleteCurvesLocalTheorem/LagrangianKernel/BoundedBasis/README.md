@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [BoundedBasis/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gramMatrix_det_ne_zero_of_frame`
 
-~~~lean
-theorem boundedBasis_of_orth_of_RR (p : ℕ) [Fact p.Prime] : Orth_Cut → AlmostInvariantFunctionsSmall p → frameNormAndGramInverse p := by
-~~~
+In this directory, [BoundedBasis.GramMatrix](GramMatrix.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClearingDenominators.lean](ClearingDenominators.lean#L33) at line 33
+- $( \mathsf{hF} : D . \mathsf{Frame} \thinspace n \thinspace D . F \thinspace \mathsf{CE} \thinspace e \thinspace g )$
 
-~~~lean
-theorem exists_Tri_of_norm_inv_gram_le (hF : D.Frame n D.F CE e g) {C : ℝ} (hC : 0 ≤ C) (hD : spectralNormBoundsComponents D.toPB n C)
-~~~
+Here $\mathbf{N1}$ denotes `planeGramMatrix`.
+
+The conclusion is
+
+$$
+( \mathbf{N1}_{2} \thinspace g ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gramMatrix_det_ne_zero_of_frame
+    (hF : D.Frame n D.F CE e g) :
+    (planeGramMatrix₂ g).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedWedgeAction"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.LagrangianKernel.BoundedBasis.GramMatrix"]
+    m2["EigensectionRestriction"]
+    m3["DualVectors"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.LagrangianKernel.BoundedBasis.GramMatrix"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BoundedBasis.TwistedWedgeAction](TwistedWedgeAction.lean) · [BoundedBasis.GramMatrix](GramMatrix.lean) · [EigensectionFreeness.EigensectionRestriction](../../../ConstantClasses/EigensectionFreeness/EigensectionRestriction.lean) · [BoundedBasis.DualVectors](DualVectors.lean) · [BoundedBasis.GramMatrix](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/BoundedBasis/GramMatrix.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [BoundedBasis/Main](Main.lean) → [BoundedBasis/Main](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/BoundedBasis/Main.lean) |
 | Main.lean | 1 | [BoundedBasis/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

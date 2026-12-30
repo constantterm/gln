@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [HeckeEigenvalues/Main](Main.lean) → [Count/Hecke](../../RankInduction/AutomorphicCount/Count/Hecke.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `splitPlaceElement_mul`
 
-~~~lean
-theorem heckeD : HeckeD := by
-~~~
+In this directory, [HeckeEigenvalues.GlobalTransfer](GlobalTransfer.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalComponent.lean](SphericalComponent.lean#L16) at line 16
+- $( x \thinspace y : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) ) \thinspace w )$
 
-~~~lean
-theorem hecke_gen (Z : Fr k n 𝔅) {w : Pl k} (hw : w ∉ Z.SB) (hc : cP w ≠ w) {M : Rp (FiniteAdelicUnitaryGroup₃ k 𝔅)}
-~~~
+The conclusion is
+
+$$
+\mathsf{el} \thinspace Z \thinspace \mathsf{hw} \thinspace ( x \cdot y ) = \mathsf{el} \thinspace Z \thinspace \mathsf{hw} \thinspace x \cdot \mathsf{el} \thinspace Z \thinspace \mathsf{hw} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitPlaceElement_mul
+    (x y : GLv (Fin (2 * n + 1)) w) :
+    el Z hw (x * y) = el Z hw x * el Z hw y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AscentDescent"]
+    m1["GlobalTransfer"]
+    m2["InverseEigenvalues"]
+    m3["SphericalComponent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryBaseChange.AscentDescent](../../../../Functoriality/SmallRank/TraceFormula/UnitaryBaseChange/AscentDescent.lean) · [HeckeEigenvalues.GlobalTransfer](GlobalTransfer.lean) · [UnitaryGroup.InverseEigenvalues](../../../GaloisFields/HeckeAlgebras/UnitaryGroup/InverseEigenvalues.lean) · [HeckeEigenvalues.SphericalComponent](SphericalComponent.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [HeckeEigenvalues/Main](Main.lean) → [Count/Hecke](../../RankInduction/AutomorphicCount/Count/Hecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [IwahoriULDecomposition](IwahoriULDecomposition.
 
 [DistributionModules/IwahoriULDecomposition](IwahoriULDecomposition.lean) → [ClassicalModules/FamilyFibre](../ClassicalModules/FamilyFibre.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriULDecomposition.lean](IwahoriULDecomposition.lean#L178) at line 178
+## Statement of `gL_surj`
 
-~~~lean
-theorem claimTHolds : ChangeOfWeight.T.ClaimT := PhiModuleTheory.TorusConjugation.claimT
-~~~
+In this directory, [DistributionModules.Filtration](Filtration.lean#L303) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDataComparison.lean](LocalDataComparison.lean#L9) at line 9
+- $( \mathsf{hs} : \mathsf{Function} . \mathsf{Surjective} \thinspace \varphi )$
 
-~~~lean
-structure LocalDataDictionary {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E]
-~~~
+- $( w : M^{\prime} . X )$
+
+The conclusion is
+
+$$
+\exists v , \mathsf{gL} \thinspace \varphi \thinspace \varepsilon \thinspace \varepsilon^{\prime} \thinspace v = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gL_surj
+    (hs : Function.Surjective φ)
+    (w : M'.X) :
+    ∃ v, gL φ ε ε' v = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusConjugation"]
+    m1["Filtration"]
+    m2["DoubleCosetContraction"]
+    m3["TorsionCokernel"]
+    m4["UnitriangularMinors"]
+    m5["LatticeFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DistributionModules.TorusConjugation](TorusConjugation.lean) · [DistributionModules.Filtration](Filtration.lean) · [DistributionModules.DoubleCosetContraction](DoubleCosetContraction.lean) · [Distributions.TorsionCokernel](../Distributions/TorsionCokernel.lean) · [DistributionModules.UnitriangularMinors](UnitriangularMinors.lean) · [ClassicalModules.LatticeFiniteness](../ClassicalModules/LatticeFiniteness.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Distributions | 7 | [DistributionModules/KernelDefs](KernelDefs.lean) → [Distributions/TorsionCokernel](../Distributions/TorsionCokernel.lean) |
 | HeckeAlgebras | 3 | [DistributionModules/ChangeOfRadius](ChangeOfRadius.lean) → [PatchedPoints/TwistFactor](../../HeckeAlgebras/PatchedPoints/TwistFactor.lean) |
 | Analysis | 2 | [DistributionModules/IwahoriULDecomposition](IwahoriULDecomposition.lean) → [BinomialWeights/CoefficientRing](../../Analysis/BinomialWeights/CoefficientRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

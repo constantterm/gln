@@ -16,17 +16,52 @@ One exit from this directory is [Flag](Flag.lean), imported by [EisensteinDiviso
 
 [Arc/Flag](Flag.lean) → [Ladder/Arc](../Arc.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Flag.lean](Flag.lean#L42) at line 42
+## Statement of `trace_toMat`
 
-~~~lean
-theorem galAt (h : ∀ m, CycAt Th σ.Γ.x (σ.t ^ m)) (h2 : ∃ r, LiftsBy a.x a.T 2 r) (hG : ∀ g h : Option (Full (n + 1)) → F.G, gram a.T g h = 0) :
-~~~
+In this directory, [Arc.Basic](Basic.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InitialPoint.lean](InitialPoint.lean#L77) at line 77
+- $( t : \mathsf{Fin} \thinspace n \to R )$
 
-~~~lean
-theorem exists_sd (H : Hyp Th n) : ∃ z : Sd F O (n + 1), z.IsAt S ∧ z.InCharts ∧ z.pt S = σ.Γ.x.centre ∧
-~~~
+- $( y )$
+
+The conclusion is
+
+$$
+( \mathsf{toMat} \thinspace t \thinspace y ) . \mathsf{trace} = y . \mathsf{trace}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trace_toMat
+    (t : Fin n → R)
+    (y) :
+    (toMat t y).trace = y.trace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Site"]
+    m1["Basic"]
+    m2["Main"]
+    m3["ArcDefs"]
+    m4["Law"]
+    m5["Flag"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ladder.Site](../Site.lean) · [Arc.Basic](Basic.lean) · [InitialPoints.Main](../../Continuation/InitialPoints/Main.lean) · [Ladder.ArcDefs](../ArcDefs.lean) · [Arc.Law](Law.lean) · [Arc.Flag](Flag.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Arc.lean | 3 | [Arc/Flag](Flag.lean) → [Ladder/Arc](../Arc.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

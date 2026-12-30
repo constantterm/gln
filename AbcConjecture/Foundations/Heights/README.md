@@ -16,17 +16,45 @@ One exit from this directory is [Transfer/ZetaCone](Transfer/ZetaCone.lean), imp
 
 [Transfer/ZetaCone](Transfer/ZetaCone.lean) → [Definitions/Word](../WittJets/Definitions/Word.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Transfer/ZetaCone.lean](Transfer/ZetaCone.lean#L37) at line 37
+## Statement of `lipschitz_cone_inner_sub_le_norm_mul_dist`
 
-~~~lean
-structure IsZeta {W : JetTheory.ResData p} {n : ℕ} (ζ : Comb W n) (κ κ₁ : ℝ) (l : ℝ≥0) : Prop where
-~~~
+In this directory, [Heights.Cones](Cones.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameOperations/RoundingAndShifts.lean](TameOperations/RoundingAndShifts.lean#L129) at line 129
+- $( x \thinspace y \thinspace y^{\prime} : X )$
 
-~~~lean
-theorem D_box_le {C : ℝ} (hC : 0 ≤ C) (box : d.BoxLaw C) {r : ℕ} (hr : 1 ≤ r) (fy : A.Fin' y) (fz : A.Fin' z)
-~~~
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace x \thinspace y - \mathsf{ip} \thinspace x \thinspace y^{\prime} \le \mathsf{nrm} \thinspace x \cdot \mathsf{dist} \thinspace y \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lipschitz_cone_inner_sub_le_norm_mul_dist
+    (x y y' : X) :
+    ip x y - ip x y' ≤ nrm x * dist y y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HadamardValuedLattices"]
+    m1["Cones"]
+    m2["Defs"]
+    m3["Cancellation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Foundations.HadamardValuedLattices](../HadamardValuedLattices.lean) · [Heights.Cones](Cones.lean) · [LimitSpace.Defs](LimitSpace/Defs.lean) · [DyadicMeans.Cancellation](DyadicMeans/Cancellation.lean)
 
 ## Subdirectories
 
@@ -91,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 53 | [Transfer/ZetaCone](Transfer/ZetaCone.lean) → [Definitions/Word](../WittJets/Definitions/Word.lean) |
 | NumberFields | 37 | [TameOperations/RoundingAndShifts](TameOperations/RoundingAndShifts.lean) → [BasePoint/ReferenceLatticeIncrement](../../NumberFields/RootDiscriminantBound/BasePoint/ReferenceLatticeIncrement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

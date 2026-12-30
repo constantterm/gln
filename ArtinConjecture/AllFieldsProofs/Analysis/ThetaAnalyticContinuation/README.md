@@ -16,17 +16,52 @@ One exit from this directory is [Boundedness](Boundedness.lean), imported by [An
 
 [ThetaAnalyticContinuation/Boundedness](Boundedness.lean) → [LinearForm/Main](../../../AllFields/EveryField/Analysis/LinearForm/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Boundedness.lean](Boundedness.lean#L20) at line 20
+## Statement of `hk_eq_zero_of_notMem_cpt`
 
-~~~lean
-theorem cont_bdd (hρ : P.IsSub ρ) (hι : IsPointWithWeightVariable K ι) (h : HasBdry F P ρ S Z θ) (hz : (z : K) = p) (hω : Eig F P ρ S Z (P.ctr ρ z) 1 ω)
-~~~
+In this directory, [ThetaAnalyticContinuation.ZetaMeasureAdditivity](ZetaMeasureAdditivity.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeFunctionApproximation.lean](HeckeFunctionApproximation.lean#L20) at line 20
+- $\lbrace x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \rbrace$
 
-~~~lean
-theorem exists_compactSupport_approx_heckeFunction (hρ : P.IsSub ρ) (e : ℕ) : ∃ g : GL (Fin N) K → B, ArtinSoluble.L.Loc.IsCc g ∧ ∀ x, (p : B) ^ e ∣ P.hk ρ 1 x - g x := by
-~~~
+- $( \mathsf{hx} : x \notin \mathsf{Vec} . \mathsf{cpt} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+P . \mathsf{hk} \thinspace \rho \thinspace 1 \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hk_eq_zero_of_notMem_cpt
+    {x : GL (Fin N) K}
+    (hx : x ∉ Vec.cpt K N) :
+    P.hk ρ 1 x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureCoefficientBound"]
+    m1["ZetaMeasureAdditivity"]
+    m2["Overconvergence"]
+    m3["Measures"]
+    m4["HeckeFunction<br/>Approximation"]
+    m5["ZetaMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaAnalyticContinuation.MeasureCoefficientBound](MeasureCoefficientBound.lean) · [ThetaAnalyticContinuation.ZetaMeasureAdditivity](ZetaMeasureAdditivity.lean) · [CriticalModule.Overconvergence](../../../AllFields/EveryField/Analysis/CriticalModule/Overconvergence.lean) · [LinearForm.Measures](../../../AllFields/EveryField/Analysis/LinearForm/Measures.lean) · [ThetaAnalyticContinuation.HeckeFunctionApproximation](HeckeFunctionApproximation.lean) · [ThetaAnalyticContinuation.ZetaMeasure](ZetaMeasure.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 7 | [ThetaAnalyticContinuation/Boundedness](Boundedness.lean) → [LinearForm/Main](../../../AllFields/EveryField/Analysis/LinearForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

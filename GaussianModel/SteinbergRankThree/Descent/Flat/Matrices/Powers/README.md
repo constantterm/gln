@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Flat/Matrices/Se
 
 [Powers/Main](Main.lean) → [Matrices/SemistableSubspace](../SemistableSubspace.lean) → … 16 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `IsRank.exists_test`
 
-~~~lean
-theorem exists_rises (e : SitedFieldEmbedding K F) {G : F.Sub κ} (s : S.Countable) (p : P.Countable) (o : On (S ∪ P) G)
-~~~
+In this directory, [Powers.RankSemiring](RankSemiring.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankSemiring.lean](RankSemiring.lean#L82) at line 82
+- $( h : \mathsf{IsRank} \thinspace f )$
 
-~~~lean
-theorem IsRank.combine (h : IsRank f) (h' : IsRank f') (op : ℝ → ℝ → ℝ)
-~~~
+The conclusion is
+
+$$
+\exists ( t : \mathsf{Test} \thinspace F \thinspace S \thinspace P \thinspace \kappa ) \thinspace ( c : \mathbb{R} ) , \forall x , f \thinspace x = c - t . \mathsf{val} \thinspace x . \sigma \thinspace x . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRank.exists_test
+    (h : IsRank f) :
+    ∃ (t : Test F S P κ) (c : ℝ), ∀ x, f x = c - t.val x.σ x.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["RankSemiring"]
+    m2["NaturalTests"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.LinearAlgebra](../../../../../Foundations/Galois/LinearAlgebra.lean) · [Powers.RankSemiring](RankSemiring.lean) · [Matrices.NaturalTests](../NaturalTests.lean) · [Powers.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SemistableSubspace.lean | 1 | [Powers/Main](Main.lean) → [Matrices/SemistableSubspace](../SemistableSubspace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Reduc
 
 [KatzTheorems/Main](Main.lean) → [ReductionToIrreducible/Main](../ReductionToIrreducible/Main.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `residue_eq_zero`
 
-~~~lean
-theorem Flat.tame (h : S.Flat) (hs : S.q.Splits) : S.Tame := by
-~~~
+In this directory, [KatzTheorems.LargePrimes](LargePrimes.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularityFromGalochkin.lean](RegularityFromGalochkin.lean#L8) at line 8
+- $( a : v )$
 
-~~~lean
-theorem regular_of_galochkin {q : K[X]} {A : Matrix ι ι K[X]} (hq : q ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace v \thinspace a = 0 \leftrightarrow v . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_zero
+    (a : v) :
+    residue v a = 0 ↔ v.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargePrimes"]
+    m1["Reduction"]
+    m2["VanishingSequences"]
+    m3["Discriminant"]
+    m4["HigherDerivatives"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[KatzTheorems.LargePrimes](LargePrimes.lean) · [KatzTheorems.Reduction](Reduction.lean) · [Kronecker.VanishingSequences](Kronecker/VanishingSequences.lean) · [Kronecker.Discriminant](Kronecker/Discriminant.lean) · [KatzTheorems.HigherDerivatives](HigherDerivatives.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConjugateConnections | 4 | [KatzTheorems/RegularityFromGalochkin](RegularityFromGalochkin.lean) → [RationalMaps/Main](../ConjugateConnections/RationalMaps/Main.lean) |
 | ReductionToIrreducible | 1 | [KatzTheorems/Main](Main.lean) → [ReductionToIrreducible/Main](../ReductionToIrreducible/Main.lean) |
 | Units | 1 | [KatzTheorems/EulerOperator](EulerOperator.lean) → [ScalarEquation/Fuchs](../Units/ScalarEquation/Fuchs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

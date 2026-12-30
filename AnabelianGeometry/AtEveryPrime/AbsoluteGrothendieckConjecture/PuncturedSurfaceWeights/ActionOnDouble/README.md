@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ActionOnDouble/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `phi_main_of_atEveryPrime`
 
-~~~lean
-theorem phi_main_of_atEveryPrime (hL : LocalPropertyAtEveryPrime p) : ActionExtendsToDoubleAtEveryPrime p := by
-~~~
+In this directory, [ActionOnDouble.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hL} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `LocalPropertyAtEveryPrime`, $\mathbf{N2}$ denotes `ActionExtendsToDoubleAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_main_of_atEveryPrime
+    (hL : LocalPropertyAtEveryPrime p) :
+    ActionExtendsToDoubleAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.ActionOnDouble.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>PuncturedSurfaceWeights.ActionOnDouble.Main"]
+    m2["IntermediateStatements"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["MirrorDouble"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ActionOnDouble.Main](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/ActionOnDouble/Main.lean) · [ActionOnDouble.Main](Main.lean) · [PuncturedSurfaceWeights.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../Main.lean) · [CuspidalElements.MirrorDouble](../../GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZeroAndOpenSubgroups | 1 | [ActionOnDouble/Main](Main.lean) → [CuspidalElements/MirrorDouble](../../GenusZeroAndOpenSubgroups/CuspidalElements/MirrorDouble.lean) |
 | Main.lean | 1 | [ActionOnDouble/Main](Main.lean) → [PuncturedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

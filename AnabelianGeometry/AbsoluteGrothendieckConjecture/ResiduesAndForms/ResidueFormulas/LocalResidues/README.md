@@ -16,17 +16,58 @@ One exit from this directory is [FullStatement](FullStatement.lean), imported by
 
 [LocalResidues/FullStatement](FullStatement.lean) → [TorsorsToCurve/Statement](../../../GaussFields/TorsorsToCurve/Statement.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FullStatement.lean](FullStatement.lean#L11) at line 11
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₂`
 
-~~~lean
-def abAB_one (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] (d : ℕ) (HH : Type)
-~~~
+In this directory, [LocalResidues.ResidueChangeOfVariable](ResidueChangeOfVariable.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullStatementProof.lean](FullStatementProof.lean#L97) at line 97
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem abAB_whole_thm : abAB_whole := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( V : \mathbf{N1} \thinspace F )$
+
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a \in V \land ( a \ne 0 \to a^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₂
+    {F : Type}
+    [Field F]
+    (V : ValuationSubring F)
+    (a : F) :
+    V.valuation a < 1 ↔ a ∈ V ∧ (a ≠ 0 → a⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationChainRule"]
+    m1["ResidueChangeOfVariable"]
+    m2["LogarithmicResiduesDlog"]
+    m3["Additivity"]
+    m4["PlacesComparisonProof"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalResidues.DerivationChainRule](DerivationChainRule.lean) · [LocalResidues.ResidueChangeOfVariable](ResidueChangeOfVariable.lean) · [Residues.LogarithmicResiduesDlog](../../Foundations/Residues/LogarithmicResiduesDlog.lean) · [Residues.Additivity](../../Foundations/Residues/Additivity.lean) · [LocalResidues.PlacesComparisonProof](PlacesComparisonProof.lean)
 
 ## Files here
 
@@ -80,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaussFields | 2 | [LocalResidues/FullStatement](FullStatement.lean) → [TorsorsToCurve/Statement](../../../GaussFields/TorsorsToCurve/Statement.lean) |
 | AbelRelationChowForm | 1 | [LocalResidues/FullStatementProof](FullStatementProof.lean) → [AbelConverseData/Defs](../../../AbelRelationChowForm/AbelConverseData/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

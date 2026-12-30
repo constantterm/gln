@@ -16,17 +16,49 @@ One exit from this directory is [Spectrum](Spectrum.lean), imported by [MaassFor
 
 [Factor/Spectrum](Spectrum.lean) → [Defs/Model](../Defs/Model.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spectrum.lean](Spectrum.lean#L25) at line 25
+## Statement of `wideFrames_mono`
 
-~~~lean
-structure HasSpectrum (Smooth : Profile G → Prop) (hs op : Profile G → ℝ) : Prop where
-~~~
+In this directory, [Factor.Basic](Basic.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L114) at line 114
+- $( l : F . \mathsf{frames} \subseteq F^{\prime} . \mathsf{frames} )$
 
-~~~lean
-theorem tendsto_frame_sub {E} (d : F.Div E) : Tendsto (Frame.sub · E) (late F) (late F) := fun _ h =>
-~~~
+The conclusion is
+
+$$
+\mathsf{late} \thinspace F \le \mathsf{late} \thinspace F^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wideFrames_mono
+    (l : F.frames ⊆ F'.frames) :
+    late F ≤ late F'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["Basic"]
+    m2["PointCalculus"]
+    m3["SiteRelations"]
+    m4["Defects"]
+    m5["Operators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Complement](../RichFields/Complement.lean) · [Factor.Basic](Basic.lean) · [RichFields.PointCalculus](../RichFields/PointCalculus.lean) · [RichFields.SiteRelations](../RichFields/SiteRelations.lean) · [Factor.Defects](Defects.lean) · [Diagonal.Operators](../../FormsAsCovers/NearClass/Diagonal/Operators.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs | 1 | [Factor/Spectrum](Spectrum.lean) → [Defs/Model](../Defs/Model.lean) |
 | FormsAsCovers | 1 | [Factor/Basic](Basic.lean) → [Diagonal/Operators](../../FormsAsCovers/NearClass/Diagonal/Operators.lean) |
 | RankTwo | 1 | [Factor/Basic](Basic.lean) → [GenericLimit/ImposedConditions](../../RankTwo/GenericSurface/GenericLimit/ImposedConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

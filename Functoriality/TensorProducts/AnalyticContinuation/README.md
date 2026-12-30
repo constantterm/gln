@@ -16,17 +16,47 @@ One exit from this directory is [ContinuationLemmas](ContinuationLemmas.lean), i
 
 [AnalyticContinuation/ContinuationLemmas](ContinuationLemmas.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ContinuationLemmas.lean](ContinuationLemmas.lean#L198) at line 198
+## Statement of `lProduct_comm`
 
-~~~lean
-theorem at2 : EntireFamilyProperties := EntireFamilies.at2
-~~~
+In this directory, [AnalyticContinuation.DualPoleOrder](DualPoleOrder.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualPoleOrder.lean](DualPoleOrder.lean#L44) at line 44
+- $( M \thinspace M^{\prime} : \mathsf{Multiset} \thinspace ( \mathsf{PP} \thinspace C ) )$
 
-~~~lean
-theorem dualPoleOrder_implication_holds : DualSideImplication := by
-~~~
+The conclusion is
+
+$$
+L . \mathsf{aa} \thinspace M \thinspace M^{\prime} = L . \mathsf{aa} \thinspace M^{\prime} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lProduct_comm
+    (M M' : Multiset (PP C)) :
+    L.aa M M' = L.aa M' M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFunctionalEquation"]
+    m1["DualPoleOrder"]
+    m2["AnalyticLocalTheorem"]
+    m3["Reduction"]
+    m4["EqualRanks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GodementSections.LocalFunctionalEquation](../../SmallRank/RealGroups/GodementSections/LocalFunctionalEquation.lean) · [AnalyticContinuation.DualPoleOrder](DualPoleOrder.lean) · [Statements.AnalyticLocalTheorem](../Statements/AnalyticLocalTheorem.lean) · [GlobalIntegral.Reduction](../GlobalIntegral/Reduction.lean) · [LocalTheorem.EqualRanks](../LocalTheorem/EqualRanks.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GlobalIntegral | 3 | [AnalyticContinuation/ContinuationLemmas](ContinuationLemmas.lean) → [GlobalIntegral/LocalReduction](../GlobalIntegral/LocalReduction.lean) |
 | LocalTheorem | 1 | [AnalyticContinuation/DualPoleOrder](DualPoleOrder.lean) → [LocalTheorem/EqualRanks](../LocalTheorem/EqualRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

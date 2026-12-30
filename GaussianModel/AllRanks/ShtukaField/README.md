@@ -16,17 +16,45 @@ One exit from this directory is [FarPoints](FarPoints.lean), imported by [Clause
 
 [ShtukaField/FarPoints](FarPoints.lean) → [Shtukas/OverIntegers](../../../Results/Clauses/Shtukas/OverIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [FarPoints.lean](FarPoints.lean#L122) at line 122
+## Statement of `isStable_mul_left`
 
-~~~lean
-theorem tendsto_count (t : FarTest L n) : Tendsto (·.count W t) (generic W n) (𝓝 (genericCount W t)) :=
-~~~
+In this directory, [ShtukaField.StableLattices](StableLattices.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeLinearDirections.lean](LatticeLinearDirections.lean#L62) at line 62
+- $( m : h \in \mathsf{linearGL} \thinspace n )$
 
-~~~lean
-theorem exists_basis_linearAt (g : GL (Fin n) 𝔸) : ∃ B : Fin (frank n) → Fin n → 𝓞 (Fld n), (∀ i, intDir (B i) ∈ linearAt g) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{IsStable} \thinspace ( h \cdot g ) \leftrightarrow \mathsf{IsStable} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isStable_mul_left
+    (m : h ∈ linearGL n) :
+    IsStable (h * g) ↔ IsStable g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RecedingLattices"]
+    m1["StableLattices"]
+    m2["Defs"]
+    m3["LatticeLinearDirections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShtukaField.RecedingLattices](RecedingLattices.lean) · [ShtukaField.StableLattices](StableLattices.lean) · [RestrictionOfScalars.Defs](../RestrictionOfScalars/Defs.lean) · [ShtukaField.LatticeLinearDirections](LatticeLinearDirections.lean)
 
 ## Subdirectories
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 9 | [ShtukaField/Legs](Legs.lean) → [FarHeight/Flow](../Heights/FarHeight/Flow.lean) |
 | MirrorAutomorphism | 6 | [ShtukaField/Defs](Defs.lean) → [MirrorAutomorphism/Defs](../MirrorAutomorphism/Defs.lean) |
 | AmbientModel | 2 | [ShtukaField/FrameComparison](FrameComparison.lean) → [AmbientModel/MixtureInvarianceVote](../AmbientModel/MixtureInvarianceVote.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

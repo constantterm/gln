@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FibreToQuadrics/
 
 [Frames/Main](Main.lean) → [Types/Main](../../../Congruence/FibreToQuadrics/Types/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `hullAt`
 
-~~~lean
-theorem _root_.RankTwoForms.Points.Far.IsGood.hasColumnBlocks_of_fits {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} {F : Far W}
-~~~
+In this directory, [Frames.LatticeAsSystem](LatticeAsSystem.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L96) at line 96
+- $( w \thinspace \theta \thinspace \Lambda )$
 
-~~~lean
-theorem isFrame (F : 𝓢.Fits Q) (a0 : 0 < A) (b0 : 0 < b) : 𝓢.IsFrame 𝒰 (fun i => (x i).frame A b) (fun i => (x i).κ) b A :=
-~~~
+The conclusion is
+
+$$
+T . \mathsf{hullAt} \thinspace w \thinspace \theta \thinspace \Lambda = w . \mathsf{hullAt} \thinspace \theta \thinspace \Lambda \thinspace J \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hullAt
+    (w θ Λ) :
+    T.hullAt w θ Λ = w.hullAt θ Λ J A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionsOfGivenExponent"]
+    m1["LatticeAsSystem"]
+    m2["GeneralSections"]
+    m3["Defs"]
+    m4["ConstantExponent<br/>Sublattices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.SectionsOfGivenExponent](SectionsOfGivenExponent.lean) · [Frames.LatticeAsSystem](LatticeAsSystem.lean) · [Frames.GeneralSections](../../../Heights/Frames/GeneralSections.lean) · [ColumnBlocks.Defs](../Defs.lean) · [Frames.ConstantExponentSublattices](ConstantExponentSublattices.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Frames/Main](Main.lean) → [ColumnBlocks/Main](../Main.lean) |
 | SignComparison | 1 | [Frames/BezoutBound](BezoutBound.lean) → [Scaling/StableHullBlocks](../../../SignComparison/Twist/Scaling/StableHullBlocks.lean) |
 | Spans | 1 | [Frames/Basic](Basic.lean) → [Spans/Main](../Spans/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

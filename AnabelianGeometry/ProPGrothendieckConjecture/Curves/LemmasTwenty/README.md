@@ -16,17 +16,49 @@ One exit from this directory is [Part10](Part10.lean), imported by [ProPGrothend
 
 [LemmasTwenty/Part10](Part10.lean) → [LemmasTwo/Part01](../../LemmasTwo/Part01.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L21) at line 21
+## Statement of `derivation_ne_zero_and_div_mem_disc`
 
-~~~lean
-theorem gm_of (om : A.OrdinaryMotivicLemma) : GenusOneMotivicLemma := fun q hq h2 H => om q hq h2 fun p _ Ω Q _ _ _ _ _ _ _ _ M C r x h 𝓘 hp fe mc K κ E _ _ _ _ _ _ _ _ _ ι j π a b c d e f lo n pq g =>
-~~~
+In this subtree, [Section02.Part23](Section02/Part23.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Section02/Part12.lean](Section02/Part12.lean#L260) at line 260
+- $( \mathsf{D0} : D \thinspace s \ne 0 )$
 
-~~~lean
-theorem h0_of : H0' := h0_main
-~~~
+The conclusion is
+
+$$
+D \thinspace t \ne 0 \land \forall a \in W . A , D \thinspace a / D \thinspace t \in W . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivation_ne_zero_and_div_mem_disc
+    (D0 : D s ≠ 0) :
+    D t ≠ 0 ∧ ∀ a ∈ W.A, D a / D t ∈ W.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part23"]
+    m2["Part25"]
+    m3["Part01"]
+    m4["Part08"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasTwenty.Part03](Part03.lean) · [Section02.Part23](Section02/Part23.lean) · [Part05.Part25](../Part05/Part25.lean) · [Lemmas.Part01](../../LemmasTwo/Part26/Part02/Lemmas/Part01.lean) · [Part06.Part08](../Part06/Part08.lean) · [Lemmas.Part04](../../LemmasTwo/Part26/Part04/Lemmas/Part04.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwentyThree | 54 | [Section11/Part03](Section11/Part03.lean) → [LemmasTwentyThree/Lemmas](../LemmasTwentyThree/Lemmas.lean) |
 | LemmasTwentyTwo | 30 | [Section11/Part08](Section11/Part08.lean) → [Section01/Part14](../LemmasTwentyTwo/Section01/Part14.lean) |
 | InfiniteGeometricImage | 12 | [Section02/Part14](Section02/Part14.lean) → [Lemmas/Part05](../../InfiniteGeometricImage/SenTheory/Lemmas/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

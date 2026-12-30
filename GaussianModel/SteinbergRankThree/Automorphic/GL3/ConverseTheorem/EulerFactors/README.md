@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Conver
 
 [EulerFactors/Statement](Statement.lean) → [Statement/Sequences](../Statement/Sequences.lean) → … 5 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `slit`
 
-~~~lean
-def factor (p : ℕ) (s : ℂ) : ℂ := ((α p).map fun z => (1 - z * (p : ℂ) ^ (-s))⁻¹).prod
-~~~
+In a related module on the import path, [EulerProduct.IntegratedFormula](../../../../../Foundations/Zeros/EulerProduct/IntegratedFormula.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LFunctions/SparseMultiplicities.lean](LFunctions/SparseMultiplicities.lean#L32) at line 32
+- $( \mathsf{hs} : 1 \lt s . \mathsf{re} )$
 
-~~~lean
-theorem Formula.lSeriesSummable {a} (h : Formula a d m n) {s : ℂ} (hs : 1 < s.re) :
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{slitPlane} \land s - 1 \in \mathsf{slitPlane}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slit
+    (hs : 1 < s.re) :
+    s ∈ slitPlane ∧ s - 1 ∈ slitPlane
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegratedFormula"]
+    m1["SparseMultiplicities"]
+    m2["EntireFunction"]
+    m3["Bound"]
+    m4["FactorLogarithms"]
+    m5["ProductOverZeros"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[EulerProduct.IntegratedFormula](../../../../../Foundations/Zeros/EulerProduct/IntegratedFormula.lean) · [LFunctions.SparseMultiplicities](LFunctions/SparseMultiplicities.lean) · [ParameterConductorBound.EntireFunction](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/EntireFunction.lean) · [Continuation.Bound](../ExplicitFormula/Continuation/Bound.lean) · [EulerProduct.FactorLogarithms](../../../../../Foundations/Zeros/EulerProduct/FactorLogarithms.lean) · [EulerProduct.ProductOverZeros](../../../../../Foundations/Zeros/EulerProduct/ProductOverZeros.lean)
 
 ## Subdirectories
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [LFunctions/SparseMultiplicities](LFunctions/SparseMultiplicities.lean) → [ParameterConductorBound/EntireFunction](../../../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/EntireFunction.lean) |
 | ExplicitFormula | 1 | [LFunctions/SparseMultiplicities](LFunctions/SparseMultiplicities.lean) → [Continuation/Bound](../ExplicitFormula/Continuation/Bound.lean) |
 | Statement | 1 | [EulerFactors/Statement](Statement.lean) → [Statement/Sequences](../Statement/Sequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

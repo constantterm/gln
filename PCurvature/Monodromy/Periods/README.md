@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Monodromy/Versal
 
 [Periods/Main](Main.lean) → [VersalFamily/Main](../VersalFamily/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `moderate_deriv`
 
-~~~lean
-theorem exists_periods (ι : F →+* ℂ) (S : Sys F r) (tame : (S.map ι).Tame) (hP : ∀ z, (S.map ι).q.eval z = 0 ↔ z ∈ P)
-~~~
+In this directory, [Periods.Surjectivity](Surjectivity.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( \mathsf{hd} : \mathbf{N1} \thinspace \mathbb{C} \thinspace f \thinspace i . \mathsf{set} )$
 
-~~~lean
-def raise (S : Sys R r) (m : ℕ) : Sys R r := S.scale (S.q ^ m) (by simpa [coeff_zero_eq_eval_zero] using S.unit.pow m)
-~~~
+- $( \mathsf{hf} : f \in \mathsf{moderate} \thinspace P \thinspace i . \mathsf{set} )$
+
+Here $\mathbf{N1}$ denotes `DifferentiableOn`.
+
+The conclusion is
+
+$$
+\mathsf{deriv} \thinspace f \in \mathsf{moderate} \thinspace P \thinspace ( \mathsf{core} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moderate_deriv
+    (hd : DifferentiableOn ℂ f i.set)
+    (hf : f ∈ moderate P i.set) :
+    deriv f ∈ moderate P (core i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CousinProblem"]
+    m1["Surjectivity"]
+    m2["Forms"]
+    m3["TameSystems.Main"]
+    m4["Periods.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Periods.CousinProblem](CousinProblem.lean) · [Periods.Surjectivity](Surjectivity.lean) · [Periods.Forms](Forms.lean) · [TameSystems.Main](../../TameSystems/Main.lean) · [Periods.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VersalFamily | 2 | [Periods/Main](Main.lean) → [VersalFamily/Main](../VersalFamily/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

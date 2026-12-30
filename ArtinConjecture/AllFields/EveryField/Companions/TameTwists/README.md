@@ -16,17 +16,52 @@ One exit from this directory is [TameTorus](TameTorus.lean), imported by [Trivia
 
 [TameTwists/TameTorus](TameTorus.lean) → [CentreOrder/Order](../../Automorphy/TrivialZeros/CentreOrder/Order.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TameTorus.lean](TameTorus.lean#L9) at line 9
+## Statement of `one_le_bound`
 
-~~~lean
-theorem eventually_tameKer_ne_top (l : X ⊔ Q ≤ S) : ∀ᶠ T in mods X S Q, tameKer (wildLev F).set (wildLev F).set T ≠ ⊤ := fun S' d => by
-~~~
+In a related module on the import path, [CentreOrder.Order](../../Automorphy/TrivialZeros/CentreOrder/Order.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorCoefficient.lean](TaylorCoefficient.lean#L41) at line 41
+- $( w : \mathsf{Fin} \thinspace N \to \mathbb{Z} )$
 
-~~~lean
-theorem taylor_lead (hnt : ∀ ε > (0 : ℝ), ∃ x : 𝕜, x ≠ 0 ∧ ‖x‖ < ε) {s : ℕ} {ε ρ : ℝ} (hε : 0 < ε) (c : ℕ → (Fin s → ℕ) → 𝕜)
-~~~
+- $( i )$
+
+The conclusion is
+
+$$
+1 \le w \thinspace i + \mathsf{An} . \mathsf{bound} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_bound
+    (w : Fin N → ℤ)
+    (i) :
+    1 ≤ w i + An.bound w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameTorus"]
+    m1["Order"]
+    m2["GlobalTwistDefs"]
+    m3["Annihilation"]
+    m4["Main"]
+    m5["FieldsWeights<br/>LevelsLemmas"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[TameTwists.TameTorus](TameTorus.lean) · [CentreOrder.Order](../../Automorphy/TrivialZeros/CentreOrder/Order.lean) · [Companions.GlobalTwistDefs](../GlobalTwistDefs.lean) · [MainConjecture.Annihilation](../../MainConjecture/Annihilation.lean) · [Companions.Main](../Main.lean) · [EveryField.FieldsWeightsLevelsLemmas](../../FieldsWeightsLevelsLemmas.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [TameTwists/TaylorCoefficient](TaylorCoefficient.lean) → [GenericOrder/NowhereVanishing](../../../../AllFieldsProofs/EveryField/TwistedOrder/GenericOrder/NowhereVanishing.lean) |
 | Automorphy | 1 | [TameTwists/TameTorus](TameTorus.lean) → [CentreOrder/Order](../../Automorphy/TrivialZeros/CentreOrder/Order.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

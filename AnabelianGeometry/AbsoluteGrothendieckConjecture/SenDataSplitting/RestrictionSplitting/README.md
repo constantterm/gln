@@ -16,17 +16,47 @@ One exit from this directory is [FreeModuleSplitting](FreeModuleSplitting.lean),
 
 [RestrictionSplitting/FreeModuleSplitting](FreeModuleSplitting.lean) → [SenDataSplitting/ClassesAndPoints](../ClassesAndPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeModuleSplitting.lean](FreeModuleSplitting.lean#L31) at line 31
+## Statement of `rescaling_rescale_es`
 
-~~~lean
-theorem freeModuleSplittingOnSigma_of_leafExists (hL : LeafExists p) (hB : BaseStatement p) (hF : FunAuxiliaryStatement p) : FreeModuleSplittingOnSigma p := by
-~~~
+In this directory, [RestrictionSplitting.Rescaling](Rescaling.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L99) at line 99
+- $( l \thinspace y : \mathsf{CC} )$
 
-~~~lean
-theorem senBundleRestrictionSplitsEmb_of_discFunctionProperties (hF : FunAuxiliaryStatement p) : SenBundleRestrictionSplitsEmb p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PowerSeries} . \mathsf{rescale} \thinspace l \thinspace ( \mathsf{es} \thinspace y ) = \mathsf{es} \thinspace ( l \cdot y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rescaling_rescale_es
+    (l y : CC) :
+    PowerSeries.rescale l (es y) = es (l * y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Rescaling"]
+    m2["PullbackRestrictionKey"]
+    m3["RestrictionToCurve"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [RestrictionSplitting.Rescaling](Rescaling.lean) · [RestrictionSplitting.PullbackRestrictionKey](PullbackRestrictionKey.lean) · [RestrictionSplitting.RestrictionToCurve](RestrictionToCurve.lean) · [TorsionTranslateSplitting.Main](../TorsionTranslateSplitting/Main.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassesAndPoints.lean | 1 | [RestrictionSplitting/FreeModuleSplitting](FreeModuleSplitting.lean) → [SenDataSplitting/ClassesAndPoints](../ClassesAndPoints.lean) |
 | FunctionsAndSplittings.lean | 1 | [RestrictionSplitting/Splitting](Splitting.lean) → [SenDataSplitting/FunctionsAndSplittings](../FunctionsAndSplittings.lean) |
 | SurfaceQuotient | 1 | [RestrictionSplitting/SeriesDecomposition](SeriesDecomposition.lean) → [ProjectorExtension/DivisionByPrime](../../SurfaceQuotient/ProjectorExtension/DivisionByPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

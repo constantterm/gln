@@ -16,17 +16,53 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Gene
 
 [Pairs/Evaluation](Evaluation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L10) at line 10
+## Statement of `occ`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → ReductionTheory.St_mat → ExistsHeckeSumOfTranslates → WhittakerFa…
-~~~
+In this directory, [Pairs.DualSeries](DualSeries.lean#L28) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( \mathsf{hq} : 1 \lt Q_{0} )$
 
-~~~lean
-theorem main : ExistsInfinitelyManyUnitaryTwists → ExistsPreparedData → GodementJacquetEquationIsobaricSum → PreparedPairIntegralEvaluation → St_e1 → LocalSeriesHolomorphicExtension → LocalWhittakerFact…
-~~~
+- $( y : \mathbb{C} )$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{C} , ( Q_{0} : \mathbb{C} )^{( - ( s - 1 / 2 ) )} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma occ
+    (hq : 1 < Q₀)
+    (y : ℂ)
+    (hy : y ≠ 0) :
+    ∃ s : ℂ, (Q₀ : ℂ) ^ (-(s - 1 / 2)) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalPairSeries"]
+    m1["DualSeries"]
+    m2["Composition"]
+    m3["Main"]
+    m4["LaurentCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalIntertwining.LocalPairSeries](../../../LocalIntertwining/LocalPairSeries.lean) · [Pairs.DualSeries](DualSeries.lean) · [Rationality.Composition](../../GammaMultiplicativity/Rationality/Composition.lean) · [Pairs.Main](Main.lean) · [LocalFunctionalEquation.LaurentCoefficients](../../FiniteTemperedness/LocalFunctionalEquation/LaurentCoefficients.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [Pairs/Evaluation](Evaluation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | FiniteTemperedness | 1 | [Pairs/DualSeries](DualSeries.lean) → [LocalFunctionalEquation/LaurentCoefficients](../../FiniteTemperedness/LocalFunctionalEquation/LaurentCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [GraphAction](GraphAction.lean), imported by [Cu
 
 [CycleClasses/GraphAction](GraphAction.lean) → [CycleModels/Main](../Currents/CycleModels/Main.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GraphAction.lean](GraphAction.lean#L134) at line 134
+## Statement of `exists_section`
 
-~~~lean
-theorem pull_injective {f : Morphism Y X} (s : Surjective f) : Injective (pull γ f) := (injective_iff_map_eq_zero _).2 fun y z =>
-~~~
+In this directory, [CycleClasses.GraphAction](GraphAction.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubvarietyClass.lean](SubvarietyClass.lean#L123) at line 123
+- $\lbrace f : \mathsf{Morphism} \thinspace Y \thinspace X \rbrace$
 
-~~~lean
-theorem mul_ω {X : Factor} (g : W ⟶ obj X) {z : W.var.Point} (e : z.dim = m + 1) :
-~~~
+- $( s : \mathsf{Surjective} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists v , \forall y , ( \mathsf{toH} \thinspace \gamma \thinspace v \cdot \mathsf{pull} \thinspace \gamma \thinspace f \thinspace y ) . \mathsf{chi} = y . \mathsf{chi}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_section
+    {f : Morphism Y X}
+    (s : Surjective f) :
+    ∃ v, ∀ y, (toH γ v * pull γ f y).chi = y.chi
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubvarietyClass"]
+    m1["GraphAction"]
+    m2["Main"]
+    m3["DiagonalClass"]
+    m4["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CycleClasses.SubvarietyClass](SubvarietyClass.lean) · [CycleClasses.GraphAction](GraphAction.lean) · [CycleModels.Main](../Currents/CycleModels/Main.lean) · [FlagBundles.DiagonalClass](../FlagBundles/DiagonalClass.lean) · [Hodge.Pullback](../Hodge/Pullback.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlagBundles | 2 | [CycleClasses/GraphAction](GraphAction.lean) → [FlagBundles/DiagonalClass](../FlagBundles/DiagonalClass.lean) |
 | Currents | 1 | [CycleClasses/GraphAction](GraphAction.lean) → [CycleModels/Main](../Currents/CycleModels/Main.lean) |
 | Hodge | 1 | [CycleClasses/GraphAction](GraphAction.lean) → [Hodge/Pullback](../Hodge/Pullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

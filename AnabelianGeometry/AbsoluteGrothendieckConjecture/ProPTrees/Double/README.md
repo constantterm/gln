@@ -16,17 +16,56 @@ One exit from this directory is [MaximalProcyclicSubgroups](MaximalProcyclicSubg
 
 [Double/MaximalProcyclicSubgroups](MaximalProcyclicSubgroups.lean) → [ProPTree/Rigidity](../../NodalCurves/ProPTree/Rigidity.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MaximalProcyclicSubgroups.lean](MaximalProcyclicSubgroups.lean#L8) at line 8
+## Statement of `mem_cyc_of_coe_mem_cyc₂`
 
-~~~lean
-theorem maximalProcyclicMalnormal_holds₂ : MaximalProcyclicMalnormalOfType p := by
-~~~
+In this directory, [Double.VertexGroupTransport](VertexGroupTransport.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspNodeFamily.lean](CuspNodeFamily.lean#L178) at line 178
+- $( S : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem familyHypotheses_holds₂ : FamilyHypotheses p := fun h => familyHypotheses_of_orthogonalityOneCusp p h h
-~~~
+- $( \mathsf{hS} : \mathsf{IsClosed} \thinspace ( S : \mathsf{Set} \thinspace F ) )$
+
+- $\lbrace a \thinspace b : S \rbrace$
+
+- $( h : ( a : F ) \in \mathsf{Cyc} \thinspace ( b : F ) )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_of_coe_mem_cyc₂
+    (S : Subgroup F)
+    (hS : IsClosed (S : Set F))
+    {a b : S}
+    (h : (a : F) ∈ Cyc (b : F)) :
+    a ∈ Cyc b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodeFamilyGraph"]
+    m1["VertexGroupTransport"]
+    m2["GraphOfGroups"]
+    m3["DoubleEdgeClasses"]
+    m4["CuspClassExponent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.NodeFamilyGraph](../Assembly/NodeFamilyGraph.lean) · [Double.VertexGroupTransport](VertexGroupTransport.lean) · [Double.GraphOfGroups](GraphOfGroups.lean) · [DoubleFunctoriality.DoubleEdgeClasses](../../NodalCurves/DoubleFunctoriality/DoubleEdgeClasses.lean) · [VertexGroupAction.CuspClassExponent](../VertexGroupAction/CuspClassExponent.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [Double/ActionExtension](ActionExtension.lean) → [Double/ActionExtension](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ProPTrees/Double/ActionExtension.lean) |
 | ClosedSurfaceGroups | 2 | [Double/VertexGroupTransport](VertexGroupTransport.lean) → [Assembly/GraphOfGroups](../../ClosedSurfaceGroups/Assembly/GraphOfGroups.lean) |
 | VertexGroupAction | 2 | [Double/MaximalProcyclicSubgroups](MaximalProcyclicSubgroups.lean) → [VertexGroupAction/ConjugatorsNearOne](../VertexGroupAction/ConjugatorsNearOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

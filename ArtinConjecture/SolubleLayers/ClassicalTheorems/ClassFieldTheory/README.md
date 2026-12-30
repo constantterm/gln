@@ -16,17 +16,46 @@ One exit from this directory is [ZpExtensions](ZpExtensions.lean), imported by [
 
 [ClassFieldTheory/ZpExtensions](ZpExtensions.lean) → [Zeta/ArtinReciprocityProof](../../CharacterMainConjecture/Zeta/ArtinReciprocityProof.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZpExtensions.lean](ZpExtensions.lean#L180) at line 180
+## Statement of `classNo_ne`
 
-~~~lean
-theorem exists_anticyclotomic_characters {F : Fld} [NumberField F] (hle : Gal k ≤ Gal F) (h2 : (Gal k).relIndex (Gal F) = 2)
-~~~
+In this directory, [ClassFieldTheory.ZpExtensions](ZpExtensions.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L79) at line 79
+The conclusion is
 
-~~~lean
-theorem exists_extend [CommGroup A] [IsTopologicalGroup A] {Z : Type} [CommGroup Z] [TopologicalSpace Z] [IsTopologicalGroup Z]
-~~~
+$$
+\mathsf{classNo} \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classNo_ne :
+    classNo k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["ZpExtensions"]
+    m2["ImplicationsPart03"]
+    m3["TameSums"]
+    m4["ArtinReciprocityProof"]
+    m5["QuadraticCharacterPair"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassFieldTheory.Logarithm](Logarithm.lean) · [ClassFieldTheory.ZpExtensions](ZpExtensions.lean) · [EndTheorems.ImplicationsPart03](../../../../Functoriality/SmallRank/Assembly/EndTheorems/ImplicationsPart03.lean) · [TaylorWilesLevel.TameSums](../../../../Reciprocity/RegularWeight/HeckeAlgebras/TaylorWilesLevel/TameSums.lean) · [Zeta.ArtinReciprocityProof](../../CharacterMainConjecture/Zeta/ArtinReciprocityProof.lean) · [PadicHomomorphisms.QuadraticCharacterPair](../../../GaloisFields/ClassFieldTheory/PadicHomomorphisms/QuadraticCharacterPair.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 1 | [ClassFieldTheory/ZpExtensions](ZpExtensions.lean) → [Zeta/ArtinReciprocityProof](../../CharacterMainConjecture/Zeta/ArtinReciprocityProof.lean) |
 | LinearMethod | 1 | [ClassFieldTheory/ZpExtensions](ZpExtensions.lean) → [Construction/CrystallineHeckeCharacter](../../LinearMethod/Construction/CrystallineHeckeCharacter.lean) |
 | PadicPeriods | 1 | [ClassFieldTheory/ZpExtensions](ZpExtensions.lean) → [PadicPeriods/WeightsSpan](../../PadicPeriods/WeightsSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

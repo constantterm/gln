@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Purity/ClearPo
 
 [CharacterFamilies/Basic](Basic.lean) → [ClearPoints/FamilyCharacter](../../../AllFields/EveryField/RankInduction/Purity/ClearPoints/FamilyCharacter.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L224) at line 224
+## Statement of `χ_one`
 
-~~~lean
-theorem finite_homs (S : F.Lev) : Module.Finite (ZMod p) (S.homs (ZMod p)) := by
-~~~
+In this directory, [CharacterFamilies.Characters](Characters.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L195) at line 195
+- $( i : \mathsf{Fin} \thinspace ( n + 1 ) )$
 
-~~~lean
-theorem isTest_ne {κ : Type} (s : Finset κ) {f : F.G →* z.k} {f' : κ → F.G →* z.k}
-~~~
+The conclusion is
+
+$$
+z . \mathsf{pt} . \chi \thinspace i \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem χ_one
+    (i : Fin (n + 1)) :
+    z.pt.χ i 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Characters"]
+    m2["Dimensions"]
+    m3["ContributingFamilies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacterFamilies.Basic](Basic.lean) · [CharacterFamilies.Characters](Characters.lean) · [Selmer.Dimensions](../../../SolubleLayers/SelmerGroups/Selmer/Dimensions.lean) · [GaloisPoints.ContributingFamilies](../../../AllFields/GaloisPoints/ContributingFamilies.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [CharacterFamilies/Basic](Basic.lean) → [ClearPoints/FamilyCharacter](../../../AllFields/EveryField/RankInduction/Purity/ClearPoints/FamilyCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

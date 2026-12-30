@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Assemb
 
 [FontaineMazurGL2/Statement](Statement.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `ek_eq_one_iff`
 
-~~~lean
-def IntersectionSolubleTotallyReal : Prop := ∀ (l : ℕ) [Fact l.Prime] (F T L X : Fld) (ρb : Rep 2 (kl l)) k₀ Y, 7 ≤ l → TR F → SolStep F T →
-~~~
+In this directory, [FontaineMazurGL2.SubgroupsNormalizedBySL2](SubgroupsNormalizedBySL2.lean#L380) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParallelWeight.lean](ParallelWeight.lean#L22) at line 22
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem fontaineMazurOddWeight_of_residual (k : LgK) (C : ℕ) (Q : ResidualMatrixCondition) (h : 6 ≤ C) (r : ResidualPotentialAutomorphy C Q) : FontaineMazurOddWeight C Q :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ek} \thinspace l \thinspace g = 1 \leftrightarrow g \in \mathsf{Gal} \thinspace ( \mathsf{cyc} \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ek_eq_one_iff
+    {g : G} :
+    ek l g = 1 ↔ g ∈ Gal (cyc l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["SubgroupsNormalizedBySL2"]
+    m2["WeierstrassScheme"]
+    m3["Adequacy"]
+    m4["Main"]
+    m5["ResidualDeterminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FontaineMazurGL2.Statement](Statement.lean) · [FontaineMazurGL2.SubgroupsNormalizedBySL2](SubgroupsNormalizedBySL2.lean) · [TateModule.WeierstrassScheme](../../EllipticCurves/TateModule/WeierstrassScheme.lean) · [GlobalLifts.Adequacy](../GlobalLifts/Adequacy.lean) · [FontaineMazurGL2.Main](Main.lean) · [FontaineMazurGL2.ResidualDeterminant](ResidualDeterminant.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompatibleSystemsCM | 8 | [FontaineMazurGL2/ResidualSystem](ResidualSystem.lean) → [CompatibleSystemsCM/ResidualReducibility](../CompatibleSystemsCM/ResidualReducibility.lean) |
 | Reciprocity | 8 | [FontaineMazurGL2/ParallelWeight](ParallelWeight.lean) → [Reciprocity/TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean) |
 | PotentialAutomorphy | 7 | [FontaineMazurGL2/ParallelWeight](ParallelWeight.lean) → [PotentialAutomorphy/Main](../PotentialAutomorphy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

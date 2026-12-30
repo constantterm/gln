@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EtaComparison/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_anc_succ_par_eq₂_atEveryPrime`
 
-~~~lean
-theorem levelTowerEtaComparison_of_limitPointProperties_atEveryPrime (hI : InAtEveryPrime p) (hdec : WeightZeroOneDecompositionAtEveryPrime p) (hnl : LevelMatricesCocycleAtEveryPrime p) (hpr : PairsPerm…
-~~~
+In this directory, [EtaComparison.AncestorsAndOrbits](AncestorsAndOrbits.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $\lbrace m \thinspace l : \mathbb{N} \rbrace$
 
-~~~lean
-def ppKAtEveryPrime {X : CtxAtEveryPrime p} : KapAtEveryPrime X := fun M0 _ M => 9 * M.R ^ 2 + M0.R.factorial + M.R + 9
-~~~
+- $\lbrace x : \Phi . I \thinspace m \rbrace$
+
+- $\lbrace x^{\prime} : \Phi . I \thinspace l \rbrace$
+
+- $( h : \Phi . \mathsf{IsAncestorOf} \thinspace x \thinspace l \thinspace x^{\prime} )$
+
+- $( \mathsf{hl} : l \lt m )$
+
+The conclusion is
+
+$$
+\exists x^{\prime \prime} , \Phi . \mathsf{IsAncestorOf} \thinspace x \thinspace ( l + 1 ) \thinspace x^{\prime \prime} \land \Phi . \mathsf{par} \thinspace l \thinspace x^{\prime \prime} = x^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_anc_succ_par_eq₂_atEveryPrime
+    {m l : ℕ}
+    {x : Φ.I m}
+    {x' : Φ.I l}
+    (h : Φ.IsAncestorOf x l x')
+    (hl : l < m) :
+    ∃ x'', Φ.IsAncestorOf x (l + 1) x'' ∧ Φ.par l x'' = x'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositeSteps"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaComparison.AncestorsAndOrbits"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.EtaComparison.AncestorsAndOrbits"]
+    m3["Congruence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EtaComparison.CompositeSteps](CompositeSteps.lean) · [EtaComparison.AncestorsAndOrbits](AncestorsAndOrbits.lean) · [EtaComparison.AncestorsAndOrbits](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/EtaComparison/AncestorsAndOrbits.lean) · [EtaComparison.Congruence](Congruence.lean)
 
 ## Files here
 
@@ -69,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EtaEquivariance | 1 | [EtaComparison/Statement](Statement.lean) → [EtaEquivariance/Main](../EtaEquivariance/Main.lean) |
 | Main02.lean | 1 | [EtaComparison/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

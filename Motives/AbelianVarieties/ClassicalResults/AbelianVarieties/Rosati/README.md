@@ -16,17 +16,49 @@ One exit from this directory is [TraceForm](TraceForm.lean), imported by [Abelia
 
 [Rosati/TraceForm](TraceForm.lean) → [FaltingsTheorems/SemisimpleEndomorphisms](../FaltingsTheorems/SemisimpleEndomorphisms.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TraceForm.lean](TraceForm.lean#L124) at line 124
+## Statement of `point_zero`
 
-~~~lean
-theorem traceForm : StTraceForm := fun K _ _ A _ _ _ _ S φ f hφ hf h0 =>
-~~~
+In this directory, [Rosati.TraceForm](TraceForm.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( S : \mathsf{TateModule} \thinspace A \thinspace \rho )$
 
-~~~lean
-theorem rosati : StRosati :=
-~~~
+The conclusion is
+
+$$
+S . \mathsf{point} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_zero
+    (S : TateModule A ρ) :
+    S.point 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateModuleStatements"]
+    m1["TraceForm"]
+    m2["Coordinates"]
+    m3["InducedMatrix"]
+    m4["Main"]
+    m5["SemisimpleEndomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rosati.TateModuleStatements](TateModuleStatements.lean) · [Rosati.TraceForm](TraceForm.lean) · [TateModules.Coordinates](../../../../../Results/Clauses/AbelianVarieties/TateModules/Coordinates.lean) · [TateModules.InducedMatrix](../../../../../Results/Clauses/AbelianVarieties/TateModules/InducedMatrix.lean) · [Rosati.Main](Main.lean) · [FaltingsTheorems.SemisimpleEndomorphisms](../FaltingsTheorems/SemisimpleEndomorphisms.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [Rosati/RiemannFormDeterminant](RiemannFormDeterminant.lean) → [VersalFamily/KernelCardinality](../../Families/VersalFamily/KernelCardinality.lean) |
 | Assembly | 1 | [Rosati/Main](Main.lean) → [MainTheorems/OfFirstHypotheses](../../Assembly/MainTheorems/OfFirstHypotheses.lean) |
 | FaltingsTheorems | 1 | [Rosati/TraceForm](TraceForm.lean) → [FaltingsTheorems/SemisimpleEndomorphisms](../FaltingsTheorems/SemisimpleEndomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

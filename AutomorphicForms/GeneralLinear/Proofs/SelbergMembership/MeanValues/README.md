@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [MeanValues/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `nf_mem`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → RankinSelbergIntegrals.St_ok0 → SatakeSystems.ProductsAndWeakLiftsTransfer → TraceMeans.St_mean → TraceMeans.St_word → SelbergMembership.St_pol := by
-~~~
+In this directory, [MeanValues.Linearity](Linearity.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L59) at line 59
+- $\lbrace S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) \rbrace$
 
-~~~lean
-theorem dens (q2 : ∀ v : Pl k, 2 ≤ q v) (hsum : ∀ σ : ℝ, 1 < σ → Summable fun v : Pl k => Real.log (q v) * q v ^ (-σ))
-~~~
+- $\lbrace c : \mathbf{N1} . \mathsf{Sys} \thinspace k \rbrace$
+
+- $( h : \mathsf{Good} \thinspace S \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `SatakeSystemBackground`.
+
+The conclusion is
+
+$$
+\mathsf{nf} \thinspace S \thinspace c \in \mathsf{GG} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nf_mem
+    {S : Finset (Pl k)}
+    {c : SatakeSystemBackground.Sys k}
+    (h : Good S c) :
+    nf S c ∈ GG S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceBounds"]
+    m1["Linearity"]
+    m2["TraceMonomials"]
+    m3["Density"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceMeans.TraceBounds](../../TraceMeans/TraceBounds.lean) · [MeanValues.Linearity](Linearity.lean) · [TraceMeans.TraceMonomials](../../TraceMeans/TraceMonomials.lean) · [MeanValues.Density](Density.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [MeanValues/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Variety/Constructions](Variety/Constructions.le
 
 [Variety/Constructions](Variety/Constructions.lean) → [Varieties/Defs](../Varieties/Defs.lean) → [Pascal/Field](../Varieties/Pascal/Field.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Variety/Constructions.lean](Variety/Constructions.lean#L249) at line 249
+## Statement of `chern_eq_zero_iff`
 
-~~~lean
-theorem aeval_mem {σ G : Type} [AddCommGroup G] {w : σ → G} (e : G →+ X.G) {v : σ → X.A} (hv : ∀ s, v s ∈ X.deg (e (w s))) {p : MvPolynomial σ k} {g : G}
-~~~
+In this subtree, [Cycles.ChernClass](Cycles/ChernClass.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variety/Koszul/Complex.lean](Variety/Koszul/Complex.lean#L94) at line 94
+- $\lbrace g : X . G \rbrace$
 
-~~~lean
-theorem exists_d_eq_of_regular [Fintype σ]
-~~~
+The conclusion is
+
+$$
+\mathsf{chern} \thinspace g \thinspace t = 0 \leftrightarrow \mathsf{twist} \thinspace g \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chern_eq_zero_iff
+    {g : X.G} :
+    chern g t = 0 ↔ twist g t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionFiltration"]
+    m1["ChernClass"]
+    m2["ChangeOfCovering"]
+    m3["Basic"]
+    m4["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cycles.DimensionFiltration](Cycles/DimensionFiltration.lean) · [Cycles.ChernClass](Cycles/ChernClass.lean) · [Cycles.ChangeOfCovering](Cycles/ChangeOfCovering.lean) · [Degree.Basic](Cycles/Degree/Basic.lean) · [Tor.Pullback](Cycles/Tor/Pullback.lean)
 
 ## Subdirectories
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 153 | [Ramanujan/Main](Main.lean) → [Correspondence/Main](../FormsAsCovers/Correspondence/Main.lean) |
 | AllRanks | 60 | [Automorphic/AdelicGroups](Automorphic/AdelicGroups.lean) → [RestrictionOfScalars/Adeles](../AllRanks/RestrictionOfScalars/Adeles.lean) |
 | SteinbergForms | 51 | [Ramanujan/Main](Main.lean) → [Patching/Main](../SteinbergForms/TrueCovers/Patching/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [FrameBoxes](FrameBoxes.lean), imported by [Stei
 
 [Diagonals/FrameBoxes](FrameBoxes.lean) → [Frames/Lamination](../../Frames/Lamination.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameBoxes.lean](FrameBoxes.lean#L83) at line 83
+## Statement of `app_mem_zeroAt`
 
-~~~lean
-theorem boxed (S : Surface K 𝔾 Point) (e : S.frames = frames K) : S.Boxed := Listed.boxed (e ▸ listed_frames K)
-~~~
+In this directory, [Diagonals.CellProducts](CellProducts.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame.lean](Frame.lean#L98) at line 98
+- $\lbrace A \rbrace$
 
-~~~lean
-theorem le_layer {T T' : Frame K 𝔾 Point} (m : T ∈ frames K) (m' : T' ∈ frames K) (d : Disjoint T.sites T'.sites) (x) {ψ A B C E : Profile 𝔾}
-~~~
+- $( o : \mathsf{IsOper} \thinspace A )$
+
+The conclusion is
+
+$$
+s \in L . \mathsf{zeroAt} \thinspace g \to L . \mathsf{app} \thinspace A \thinspace s \in L . \mathsf{zeroAt} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem app_mem_zeroAt
+    {A}
+    (o : IsOper A) :
+    s ∈ L.zeroAt g → L.app A s ∈ L.zeroAt g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetDetermination"]
+    m1["CellProducts"]
+    m2["TaylorIdentities"]
+    m3["StrictInclusion"]
+    m4["Frame"]
+    m5["BoundedCells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Diagonals.JetDetermination](JetDetermination.lean) · [Diagonals.CellProducts](CellProducts.lean) · [Diagonals.TaylorIdentities](TaylorIdentities.lean) · [Profile.StrictInclusion](../../Surface/Profile/StrictInclusion.lean) · [Diagonals.Frame](Frame.lean) · [Diagonals.BoundedCells](BoundedCells.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 8 | [Diagonals/Defs](Defs.lean) → [TestIdeals/Defs](../../LineBundles/Product/TestIdeals/Defs.lean) |
 | Generation | 5 | [Diagonals/Frame](Frame.lean) → [Transfer/Points](../../Generation/Transfer/Points.lean) |
 | Forests | 3 | [Diagonals/Frame](Frame.lean) → [Forests/ContinuousProfiles](../Forests/ContinuousProfiles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

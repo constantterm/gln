@@ -16,17 +16,52 @@ One exit from this directory is [RealPlace](RealPlace.lean), imported by [LFunct
 
 [QuadraticBaseChangeGL2/RealPlace](RealPlace.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealPlace.lean](RealPlace.lean#L236) at line 236
+## Statement of `exists_eps`
 
-~~~lean
-theorem maass_archimedean_quadratic_baseChange (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : RankinSelbergTheory.GodementJacquetGammaFactor) …
-~~~
+In this directory, [QuadraticBaseChangeGL2.GammaIntegrals](GammaIntegrals.lean#L322) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexParameters.lean](ComplexParameters.lean#L110) at line 110
+- $\lbrace D : \mathbb{R} \rbrace$
 
-~~~lean
-theorem pi_self (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : RankinSelbergTheory.GodementJacquetGammaFactor) (MS : RankinSelbergTheory.ArchimedeanComponentProperty) [IsTotallyComplex k] (w0…
-~~~
+- $( h : D \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , ( \varepsilon = 1 \lor \varepsilon = - 1 ) \land 0 \lt \varepsilon \cdot D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_eps
+    {D : ℝ}
+    (h : D ≠ 0) :
+    ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ 0 < ε * D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GammaIntegrals"]
+    m2["ComplexPrincipalSeries"]
+    m3["Part04"]
+    m4["Main"]
+    m5["Holomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticInduction.Statement](../../AutomorphicForms/QuadraticInduction/Statement.lean) · [QuadraticBaseChangeGL2.GammaIntegrals](GammaIntegrals.lean) · [TateThesis.ComplexPrincipalSeries](../TateThesis/ComplexPrincipalSeries.lean) · [BaseChangeAndInduction.Part04](../../Statements/BaseChangeAndInduction/Part04.lean) · [QuadraticInduction.Main](../../AutomorphicForms/QuadraticInduction/Main.lean) · [Asai.Holomorphy](../Asai/Holomorphy.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheorem | 2 | [QuadraticBaseChangeGL2/ConverseTheoremClasses](ConverseTheoremClasses.lean) → [ConverseTheorem/LocalRepresentations](../ConverseTheorem/LocalRepresentations.lean) |
 | GL2ConverseTheorem | 2 | [QuadraticBaseChangeGL2/ConverseTheoremClasses](ConverseTheoremClasses.lean) → [GL2ConverseTheorem/LocalFamily](../GL2ConverseTheorem/LocalFamily.lean) |
 | ArtinConjecture | 1 | [QuadraticBaseChangeGL2/ComplexParameters](ComplexParameters.lean) → [CuspFormLift/InfinitesimalCharacterSum](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CuspFormLift/InfinitesimalCharacterSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

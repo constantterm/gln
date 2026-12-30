@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Shadows/
 
 [Hall/Main](Main.lean) → [Shadows/TestSequences](../TestSequences.lean) → … 26 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `after_spec`
 
-~~~lean
-theorem Generic.subquot [Complete L] [IsRich L] (h : Generic A T Q Θ g ε) (c : (A ∪ T ∪ Q).Countable) (v : V.Countable) (d : Disjoint Q (A ∪ T))
-~~~
+In this directory, [Hall.BidiagonalBlock](BidiagonalBlock.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingPaths.lean](AlternatingPaths.lean#L136) at line 136
+- $( h : \mathsf{IsMap} \thinspace \Lambda )$
 
-~~~lean
-theorem fine (s : S.Countable) (t0 : 0 < t) (t1 : t ≤ 1) (d : 0 < δ) : Fine S A t δ := by
-~~~
+- $( t : \mathsf{IsMap} \thinspace \Theta )$
+
+- $\lbrace \Lambda^{\prime} \rbrace$
+
+- $( \mathsf{eq} : \Lambda^{\prime} = \mathsf{after} \thinspace \Lambda \thinspace \Theta )$
+
+The conclusion is
+
+$$
+\mathsf{IsMap} \thinspace \Lambda^{\prime} \land \forall \lbrace \iota : \mathsf{Type} \rbrace \thinspace [ \mathsf{Finite} \thinspace \iota ] \thinspace ( Y : L . \mathsf{Sub} \thinspace ( \iota \times \kappa ) ) , \mathsf{turn} \thinspace \Theta \thinspace ( \mathsf{pack} \thinspace ( \mathsf{packAlong} \thinspace \iota \thinspace \Lambda ) \thinspace Y ) \le \mathsf{pack} \thinspace ( \mathsf{packAlong} \thinspace \iota \thinspace \Lambda^{\prime} ) \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem after_spec
+    (h : IsMap Λ)
+    (t : IsMap Θ)
+    {Λ'}
+    (eq : Λ' = after Λ Θ) :
+    IsMap Λ' ∧ ∀ {ι : Type} [Finite ι] (Y : L.Sub (ι × κ)), turn Θ (pack (packAlong ι Λ) Y) ≤ pack (packAlong ι Λ') Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RichFields.Hall.<br/>BidiagonalBlock"]
+    m1["Shadows.Hall.<br/>BidiagonalBlock"]
+    m2["AlternatingPaths"]
+    m3["ExchangeableFamilies"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Hall.BidiagonalBlock](../../../../MaassForms/RichFields/Hall/BidiagonalBlock.lean) · [Hall.BidiagonalBlock](BidiagonalBlock.lean) · [Hall.AlternatingPaths](AlternatingPaths.lean) · [HallLemma.ExchangeableFamilies](../../../../RankTwo/Foundations/LangtonValuedLattices/HallLemma/ExchangeableFamilies.lean) · [Hall.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SectionRank.lean | 1 | [Hall/Main](Main.lean) → [Shadows/SectionRank](../SectionRank.lean) |
 | TestSequences.lean | 1 | [Hall/Main](Main.lean) → [Shadows/TestSequences](../TestSequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

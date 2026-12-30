@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [DescentComponent/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_orderGeIdeal_one`
 
-~~~lean
-theorem ArtinGalois.Fam.DescentMinimalPrime.n_join_holds : ArtinGalois.Fam.DescentMinimalPrime.N_join := by
-~~~
+In this directory, [DescentComponent.PowerSeriesLift](PowerSeriesLift.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesLift.lean](PowerSeriesLift.lean#L148) at line 148
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace k \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.SubfieldDescentStep.satPow_holds : ArtinGalois.Fam.SubfieldDescentStep.SatPow := by
-~~~
+The conclusion is
+
+$$
+f \in \mathsf{orderGeIdeal} \thinspace \sigma \thinspace k \thinspace 1 \leftrightarrow \mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_orderGeIdeal_one
+    {f : MvPowerSeries σ k} :
+    f ∈ orderGeIdeal σ k 1 ↔ MvPowerSeries.constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselLiftStatement"]
+    m1["PowerSeriesLift"]
+    m2["HeckePolynomialPowers"]
+    m3["FirstConclusion"]
+    m4["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DescentComponent.HenselLiftStatement](HenselLiftStatement.lean) · [DescentComponent.PowerSeriesLift](PowerSeriesLift.lean) · [FamilyBaseChange.HeckePolynomialPowers](../FamilyBaseChange/HeckePolynomialPowers.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [DescentComponent/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 3 | [DescentComponent/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | Parts | 2 | [DescentComponent/SimplePointsOpen](SimplePointsOpen.lean) → [Parts/Part05](../../Parts/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

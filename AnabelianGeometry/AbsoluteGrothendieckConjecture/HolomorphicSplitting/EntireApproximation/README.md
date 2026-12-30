@@ -16,17 +16,50 @@ One exit from this directory is [Strip](Strip.lean), imported by [AbsoluteGrothe
 
 [EntireApproximation/Strip](Strip.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Strip.lean](Strip.lean#L49) at line 49
+## Statement of `gaussian_le_div_one_add_sq`
 
-~~~lean
-theorem entireApproximationStrip_of_shift : Shift_Cut → Par_Cut → EntireApproximationStrip := by
-~~~
+In this directory, [EntireApproximation.GaussianKernelBounds](GaussianKernelBounds.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianIntegral.lean](GaussianIntegral.lean#L57) at line 57
+- $( a \thinspace v : \mathbb{R} )$
 
-~~~lean
-theorem gaussian_line_integral_eq_centered (hS : Shift_Cut) {s t C x n : ℝ} {F : ℂ → E} (hn : 0 < n) (hs : s < x)
-~~~
+- $( \mathsf{ha} : 0 \lt a )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{exp} \thinspace ( - a \cdot v^{2} ) \le ( 1 + a^{-1} ) / ( 1 + v^{2} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussian_le_div_one_add_sq
+    (a v : ℝ)
+    (ha : 0 < a) :
+    Real.exp (-a * v ^ 2) ≤ (1 + a⁻¹) / (1 + v ^ 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["GaussianKernelBounds"]
+    m2["GaussianIntegral"]
+    m3["Strip"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HolomorphicSplitting.IntermediateStatements](../IntermediateStatements.lean) · [EntireApproximation.GaussianKernelBounds](GaussianKernelBounds.lean) · [EntireApproximation.GaussianIntegral](GaussianIntegral.lean) · [EntireApproximation.Strip](Strip.lean) · [ExteriorApproximation.Main](../ExteriorApproximation/Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [EntireApproximation/Strip](Strip.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

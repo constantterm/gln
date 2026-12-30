@@ -16,17 +16,50 @@ One exit from this directory is [BorelVector/Section](BorelVector/Section.lean),
 
 [BorelVector/Section](BorelVector/Section.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BorelVector/Section.lean](BorelVector/Section.lean#L51) at line 51
+## Statement of `cN_congr_of_wall_lt_iff`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SymmetricFunctions.LocalIwasawaDecomposition₃ → SpinorGroup…
-~~~
+In this subtree, [RootChain.Congruence](RootChain/Congruence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelVector/Spherical.lean](BorelVector/Spherical.lean#L98) at line 98
+- $\lbrace \tau \thinspace \tau^{\prime} : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SymmetricFunctions.St_cos → SymmetricFunctions.LocalIwasawaDecomposition₃ → LocalSphericalIntegrals.LocalHaarMea…
-~~~
+- $( h : \forall \beta : \mathsf{RadicalRoot} \thinspace d \thinspace n , \mathsf{wall} \thinspace \beta \lt \tau \leftrightarrow \mathsf{wall} \thinspace \beta \lt \tau^{\prime} )$
+
+The conclusion is
+
+$$
+( \mathsf{cN} \thinspace d \thinspace \tau : \mathsf{Fin} \thinspace n \to \mathbb{N} ) = \mathsf{cN} \thinspace d \thinspace \tau^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cN_congr_of_wall_lt_iff
+    {τ τ' : ℤ}
+    (h : ∀ β : RadicalRoot d n, wall β < τ ↔ wall β < τ') :
+    (cN d τ : Fin n → ℕ) = cN d τ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Congruence"]
+    m2["IteratedIntegral"]
+    m3["Sections"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalSphericalIntegrals.Statement](../../LocalSphericalIntegrals/Statement.lean) · [RootChain.Congruence](RootChain/Congruence.lean) · [RootChain.IteratedIntegral](RootChain/IteratedIntegral.lean) · [LocalSphericalIntegrals.Sections](Sections.lean) · [RootChain.Main](RootChain/Main.lean)
 
 ## Subdirectories
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 4 | [HaarMeasure/Main](HaarMeasure/Main.lean) → [SchwartzBruhat/EulerProduct](../LocalZetaFunction/SchwartzBruhat/EulerProduct.lean) |
 | FiniteTemperedness | 2 | [SphericalUniqueness/PermutationMatrices](SphericalUniqueness/PermutationMatrices.lean) → [Recurrence/WhittakerStep](../FiniteTemperedness/Recurrence/WhittakerStep.lean) |
 | GodementJacquet | 2 | [HaarMeasure/Scaling](HaarMeasure/Scaling.lean) → [LocalTestFunctions/FinitePlace](../GodementJacquet/LocalTestFunctions/FinitePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

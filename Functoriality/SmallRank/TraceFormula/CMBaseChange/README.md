@@ -16,17 +16,52 @@ One exit from this directory is [SpectralStatements](SpectralStatements.lean), i
 
 [CMBaseChange/SpectralStatements](SpectralStatements.lean) → [QuadraticBaseChange/SpectralStatements](../QuadraticBaseChange/SpectralStatements.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralStatements.lean](SpectralStatements.lean#L13) at line 13
+## Statement of `IsUnitGroupRealisation.u_j`
 
-~~~lean
-def SmoothTestFunctionsAdmissible : Prop := One fun K _ _ n c s => (∀ A, TensorTestFunction.T4 (mI K n) A → SmI A) ∧
-~~~
+In this directory, [CMBaseChange.BanachComplexification](BanachComplexification.lean#L611) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( g : G )$
 
-~~~lean
-theorem cm_baseChange_totallyReal (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (px : BaseChangeAndInduction.PoleOrderAtOneComparison) (gl : BaseChangeAndInduction.Glob) (ex : Base…
-~~~
+- $( x : G^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{rr} \thinspace X \thinspace P^{\prime} \thinspace ( j \thinspace g \cdot x ) ) \leftrightarrow \mathsf{IsUnit} \thinspace ( \mathsf{rr} \thinspace X \thinspace P^{\prime} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsUnitGroupRealisation.u_j
+    (g : G)
+    (x : G') :
+    IsUnit (rr X P' (j g * x)) ↔ IsUnit (rr X P' x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientIntegrals"]
+    m1["BanachComplexification"]
+    m2["Statement"]
+    m3["TwistedConjugationNorms"]
+    m4["CMBaseChange.<br/>ArchimedeanDescent"]
+    m5["QuadraticBaseChange.<br/>ArchimedeanDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SimpleTraceFormula.QuotientIntegrals](../../Statements/SimpleTraceFormula/QuotientIntegrals.lean) · [CMBaseChange.BanachComplexification](BanachComplexification.lean) · [GeometricComparison.Statement](../GeometricComparison/Statement.lean) · [LocalBaseChangeMatching.TwistedConjugationNorms](../LocalBaseChangeMatching/TwistedConjugationNorms.lean) · [CMBaseChange.ArchimedeanDescent](ArchimedeanDescent.lean) · [QuadraticBaseChange.ArchimedeanDescent](../QuadraticBaseChange/ArchimedeanDescent.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuadraticBaseChange | 6 | [CMBaseChange/Main](Main.lean) → [QuadraticBaseChange/Main](../QuadraticBaseChange/Main.lean) |
 | Assembly | 1 | [CMBaseChange/Main](Main.lean) → [CMFields/InductionBaseChange](../../Assembly/CMFields/InductionBaseChange.lean) |
 | HarmonicAnalysis | 1 | [CMBaseChange/SpectralStatements](SpectralStatements.lean) → [FiniteOrderFactorisation/SmoothConvolution](../../HarmonicAnalysis/FiniteOrderFactorisation/SmoothConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

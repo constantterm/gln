@@ -16,17 +16,51 @@ One exit from this directory is [LimitMap](LimitMap.lean), imported by [ZetaOper
 
 [Patching/LimitMap](LimitMap.lean) → [KatzMeasure/SelmerDeterminant](../../Complexes/ZetaOperator/KatzMeasure/SelmerDeterminant.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitMap.lean](LimitMap.lean#L249) at line 249
+## Statement of `patchedGradedMap_eq`
 
-~~~lean
-theorem isLim : IsLim StageUltrafilter₃ (lim W Γ) := by
-~~~
+In this directory, [Patching.Transfer](Transfer.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitDefs.lean](LimitDefs.lean#L132) at line 132
+- $( f : \forall i , \mathsf{Mat} \thinspace ( X \thinspace i ) \thinspace ( Y \thinspace i ) )$
 
-~~~lean
-theorem lim_red (μ : StageIndex₂ → Iwasawa W Γ) : lim W Γ (fun i => red W Γ i.1 (μ i)) = limitIwasawa W Γ μ := (exists_lim W Γ).choose_spec μ
-~~~
+Here $\mathbf{N1}$ denotes `patchedGradedMap`, $\mathbf{N2}$ denotes `coefficientGradedMap`, $\mathbf{N3}$ denotes `OperatorCalculus`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \thinspace f = \mathbf{N2} \thinspace ( \mathbf{N3} . \mathsf{tens} \thinspace x ) \thinspace ( \mathsf{FrameProduct} . \mathsf{pm} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem patchedGradedMap_eq
+    (f : ∀ i, Mat (X i) (Y i)) :
+    patchedGradedMap x f = coefficientGradedMap (OperatorCalculus.tens x) (FrameProduct.pm f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitMap"]
+    m1["Transfer"]
+    m2["FrameProduct"]
+    m3["Cones"]
+    m4["Frame"]
+    m5["PatchedResolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Patching.LimitMap](LimitMap.lean) · [Patching.Transfer](Transfer.lean) · [Patching.FrameProduct](FrameProduct.lean) · [Patching.Cones](Cones.lean) · [Patching.Frame](Frame.lean) · [RankOne.PatchedResolution](../RankOne/PatchedResolution.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedChains | 4 | [Patching/Hypotheses](Hypotheses.lean) → [PatchedChains/Defs](../PatchedChains/Defs.lean) |
 | SphereSpectrum | 3 | [Patching/LimitDefs](LimitDefs.lean) → [PatchedLimit/LettersIsogeny](../../SphereSpectrum/PatchedLimit/LettersIsogeny.lean) |
 | RankOne | 2 | [Patching/FrameProduct](FrameProduct.lean) → [RankOne/PatchedResolution](../RankOne/PatchedResolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

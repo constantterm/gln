@@ -16,17 +16,47 @@ One exit from this directory is [BinomialBasis](BinomialBasis.lean), imported by
 
 [LogSubstitutionIsometryKey/BinomialBasis](BinomialBasis.lean) → [DifferenceQuotients/VectorNorms](../../SenOperatorRankOne/DifferenceQuotients/VectorNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BinomialBasis.lean](BinomialBasis.lean#L81) at line 81
+## Statement of `scaledLogSeries_const`
 
-~~~lean
-theorem binomialBasisSum_bound {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹)
-~~~
+In this directory, [LogSubstitutionIsometryKey.Perturbation](Perturbation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogTermNorms.lean](LogTermNorms.lean#L147) at line 147
+- $( p \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem levelRadius_bounds {p : ℕ} (hp : p.Prime) (n : ℕ) :
-~~~
+Here $\mathbf{N1}$ denotes `scaledLogSeries`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathbf{N1} \thinspace K \thinspace p \thinspace n ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaledLogSeries_const
+    (p n : ℕ) :
+    constantCoeff (scaledLogSeries K p n) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubstitutionGaussNorm"]
+    m1["Perturbation"]
+    m2["Part01"]
+    m3["TateAlgebraImage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LogSubstitutionIsometryKey.SubstitutionGaussNorm](SubstitutionGaussNorm.lean) · [LogSubstitutionIsometryKey.Perturbation](Perturbation.lean) · [LogSubstitutionIsometryKey.Part01](Part01.lean) · [RestrictionMaps.TateAlgebraImage](../RestrictionMaps/TateAlgebraImage.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafWitness | 1 | [LogSubstitutionIsometryKey/LogTermNorms](LogTermNorms.lean) → [LeafWitness/Radii](../LeafWitness/Radii.lean) |
 | LogSubstitutionSurjectivity | 1 | [LogSubstitutionIsometryKey/Isometry](Isometry.lean) → [LogSubstitutionSurjectivity/RestrictedSeries](../LogSubstitutionSurjectivity/RestrictedSeries.lean) |
 | RankOneDecomposition | 1 | [LogSubstitutionIsometryKey/Isometry](Isometry.lean) → [RankOneDecomposition/Injectivity](../RankOneDecomposition/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

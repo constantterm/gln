@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [ConductorTower/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../VerticalStripBounds/RamifiedPlacesSupport.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `res_res`
 
-~~~lean
-theorem ArtinGalois.TemperedBaseChangeBounds.conductorBoundOfTemperedSteps_holds : ArtinGalois.TemperedBaseChangeBounds.ConductorBoundOfTemperedSteps := by
-~~~
+In this directory, [ConductorTower.OneStepBound](OneStepBound.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundAtPlaces.lean](BoundAtPlaces.lean#L12) at line 12
+- $( d : \mathsf{Dat} \thinspace K )$
 
-~~~lean
-theorem boundK (htemperedMember : ArtinGalois.InducedDatumApproximation.TemperedAtUnramifiedPlaces) (hC : ArtinGalois.BoundedStepLemmas.StepCond) (hE : ArtinGalois.BoundedStepLemmas.StepEx) (hTop : Arti…
-~~~
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace F^{\prime} )$
+
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace F^{\prime} \thinspace ( \mathsf{res} \thinspace F \thinspace d ) \thinspace w \thinspace m = \mathsf{res} \thinspace F^{\prime} \thinspace d \thinspace w \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_res
+    (d : Dat K)
+    (w : RamanujanSelberg.Pl F')
+    (m : ℕ) :
+    res F' (res F d) w m = res F' d w m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesAbove"]
+    m1["OneStepBound"]
+    m2["RankEquality"]
+    m3["FirstStepBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConductorTower.PlacesAbove](PlacesAbove.lean) · [ConductorTower.OneStepBound](OneStepBound.lean) · [WeilParameters.RankEquality](../../LocalFields/WeilParameters/RankEquality.lean) · [ConductorTower.FirstStepBound](FirstStepBound.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VerticalStripBounds | 1 | [ConductorTower/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../VerticalStripBounds/RamifiedPlacesSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

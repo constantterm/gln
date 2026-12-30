@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitInductiveStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `unipotentRow_zero`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.splitStepPosOfLeftProductForm_holds : ArtinGalois.EllipticWhittakerLocal.SplitStepPosOfLeftProductForm := by
-~~~
+In this directory, [SplitInductiveStep.ColumnUnipotent](ColumnUnipotent.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightReduction.lean](RightReduction.lean#L58) at line 58
+- $\lbrace x : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem redR_holds {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] :
-~~~
+- $( n \thinspace r \thinspace j : \mathbb{N} )$
+
+- $( \mathsf{hrj} : r \lt j )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `lowerUnipotentRow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace n \thinspace r \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace r \to x . K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentRow_zero
+    {x : LocalCorrespondence.LF}
+    (n r j : ℕ)
+    (hrj : r < j) :
+    lowerUnipotentRow n r j (0 : Fin r → x.K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabiliserSection"]
+    m1["ColumnUnipotent"]
+    m2["LevelMerge"]
+    m3["AveragedTestFunctions"]
+    m4["Iteration"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SplitOrbitalIntegrals.StabiliserSection](../SplitOrbitalIntegrals/StabiliserSection.lean) · [SplitInductiveStep.ColumnUnipotent](ColumnUnipotent.lean) · [SplitInductiveStep.LevelMerge](LevelMerge.lean) · [SplitInductiveStep.AveragedTestFunctions](AveragedTestFunctions.lean) · [SplitLastOrbit.Iteration](../SplitLastOrbit/Iteration.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MixedIntegrability | 3 | [SplitInductiveStep/RightReduction](RightReduction.lean) → [MixedIntegrability/TestFunction](../MixedIntegrability/TestFunction.lean) |
 | SolubleLayers | 1 | [SplitInductiveStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

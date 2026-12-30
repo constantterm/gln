@@ -16,11 +16,44 @@ One exit from this directory is [TorusOperators](TorusOperators.lean), imported 
 
 [TorusAction/TorusOperators](TorusOperators.lean) → [Control/Hecke](../Control/Hecke.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorusOperators.lean](TorusOperators.lean#L133) at line 133
+## Statement of `torusHeckeAction_mul`
 
-~~~lean
-theorem descendT [IsDomain O] [IsLocalRing O] [Finite (ResidueField O)] (fin : r.Finite)
-~~~
+In this directory, [TorusAction.TorusOperators](TorusOperators.lean#L75) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `torusHeckeAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( T \cdot T^{\prime} ) \thinspace f = \mathbf{N1} \thinspace T \thinspace ( \mathbf{N1} \thinspace T^{\prime} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torusHeckeAction_mul :
+    torusHeckeAction (T * T') f = torusHeckeAction T (torusHeckeAction T' f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OverField"]
+    m1["TorusOperators"]
+    m2["OrdinaryHomologyDefs"]
+    m3["Hecke"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Duality.OverField](../../LiftingRing/Duality/OverField.lean) · [TorusAction.TorusOperators](TorusOperators.lean) · [TameLevel.OrdinaryHomologyDefs](../OrdinaryHomologyDefs.lean) · [Control.Hecke](../Control/Hecke.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Control | 1 | [TorusAction/TorusOperators](TorusOperators.lean) → [Control/Hecke](../Control/Hecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

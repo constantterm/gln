@@ -16,17 +16,47 @@ One exit from this directory is [ProportionalForms](ProportionalForms.lean), imp
 
 [SurfaceForm/ProportionalForms](ProportionalForms.lean) → [MaximalProPQuotient/FormUnderAutomorphism](../../ProfiniteSurfaceGroupLocalTheorem/MaximalProPQuotient/FormUnderAutomorphism.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProportionalForms.lean](ProportionalForms.lean#L83) at line 83
+## Statement of `h2_Hs_mul_u1`
 
-~~~lean
-theorem surfaceForm_proportional : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.LemmaA_Cut p := by
-~~~
+In this directory, [SurfaceForm.CommutatorProductForms](CommutatorProductForms.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L79) at line 79
+- $( x \thinspace y : \mathbf{N1} \thinspace p \thinspace k )$
 
-~~~lean
-theorem h2_main (hCH : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.OpenSubgroupIndexPInduction p) (hSS : AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.SurfStep_Cut p)
-~~~
+Here $\mathbf{N1}$ denotes `h2_Hs`.
+
+The conclusion is
+
+$$
+( x \cdot y ) . \mathsf{u1} = x . \mathsf{u1} + y . \mathsf{u1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h2_Hs_mul_u1
+    (x y : h2_Hs p k) :
+    (x * y).u1 = x.u1 + y.u1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PresentationsHeisenberg"]
+    m1["CommutatorProductForms"]
+    m2["IntermediateStatements"]
+    m3["ProportionalForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SupportOnEigenvectors.PresentationsHeisenberg](../../SecondMomentCircles/SupportOnEigenvectors/PresentationsHeisenberg.lean) · [SurfaceForm.CommutatorProductForms](CommutatorProductForms.lean) · [OpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [SurfaceForm.ProportionalForms](ProportionalForms.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 2 | [SurfaceForm/ProportionalForms](ProportionalForms.lean) → [DemushkinWeights/Nondegeneracy](../../UniformWeights/DemushkinWeights/Nondegeneracy.lean) |
 | Main.lean | 1 | [SurfaceForm/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [SurfaceForm/ProportionalForms](ProportionalForms.lean) → [MaximalProPQuotient/FormUnderAutomorphism](../../ProfiniteSurfaceGroupLocalTheorem/MaximalProPQuotient/FormUnderAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

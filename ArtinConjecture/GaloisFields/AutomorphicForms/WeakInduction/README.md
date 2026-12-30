@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Inducti
 
 [WeakInduction/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `bdP_of_mem_span`
 
-~~~lean
-theorem ArtinGalois.LocalConstantInductionReductions.singleFormBaseChangeReduction_holds₂ : ArtinGalois.LocalConstantInductionReductions.SingleFormBaseChangeReduction := by
-~~~
+In this directory, [WeakInduction.SpanLimits](SpanLimits.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L6) at line 6
+- $( \mathsf{hL} : \mathbf{N1} )$
 
-~~~lean
-theorem ArtinGalois.EN.nCore_holds : ArtinGalois.EN.NCore := fun hM hB hCh hCI _ _ _ _ _ _ _ hTP hPP B hBs =>
-~~~
+- $( \mathsf{hR1} : \mathsf{ArtinGalois} . \mathsf{EL} . \mathsf{R1} )$
+
+Here $\mathbf{N1}$ denotes `LuoRudnickSarnakExponentBound`, $\mathbf{N2}$ denotes `HasExponentBound`.
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{Span} \thinspace k \thinspace K , \mathbf{N2} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdP_of_mem_span
+    (hL : LuoRudnickSarnakExponentBound)
+    (hR1 : ArtinGalois.EL.R1) :
+    ∀ x ∈ Span k K, HasExponentBound x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorLimits"]
+    m1["SpanLimits"]
+    m2["WeakConvergence"]
+    m3["Density"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeakInduction.GeneratorLimits](GeneratorLimits.lean) · [WeakInduction.SpanLimits](SpanLimits.lean) · [WeakInduction.WeakConvergence](WeakConvergence.lean) · [WeakInduction.Density](Density.lean)
 
 ## Files here
 
@@ -97,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [WeakInduction/CharacterBounds](CharacterBounds.lean) → [PairingSeries/FormBound](../../LFunctions/PairingSeries/FormBound.lean) |
 | Assembly | 2 | [WeakInduction/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | BaseChangeGL2 | 1 | [WeakInduction/TemperedMembers](TemperedMembers.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../BaseChangeGL2/InertiaInvariantsOfSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

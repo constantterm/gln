@@ -16,17 +16,50 @@ One exit from this directory is [Main02](Main02.lean), imported by [Main/Layers/
 
 [InductionBaseChange/Main02](Main02.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L9) at line 9
+## Statement of `chi_mul`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.induction_base_change_reduction_holds : ArtinGalois.ComparisonReductions.InductionTransferOfLocalGlobal := by
-~~~
+In this directory, [InductionBaseChange.TwistedFamilies](TwistedFamilies.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L713) at line 713
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem ArtinGalois.InductionBaseChangeConclusions.jHead_holds  : ArtinGalois.InductionBaseChangeConclusions.JHead := by
-~~~
+- $( g \thinspace g^{\prime} : \Delta )$
+
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace x \thinspace ( g \cdot g^{\prime} ) = \mathsf{chi} \thinspace x \thinspace g \cdot \mathsf{chi} \thinspace x \thinspace g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_mul
+    (x : ℝ)
+    (g g' : Δ) :
+    chi x (g * g') = chi x g * chi x g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedTwist"]
+    m1["TwistedFamilies"]
+    m2["InductionUniqueness"]
+    m3["Twisting"]
+    m4["TwistsAndSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EpsilonFactors.UnramifiedTwist](../../../../Functoriality/SmallRank/LFunctions/EpsilonFactors/UnramifiedTwist.lean) · [InductionBaseChange.TwistedFamilies](TwistedFamilies.lean) · [LocalGlobal.InductionUniqueness](../../../../Functoriality/Statements/Assembly/LocalGlobal/InductionUniqueness.lean) · [CentralCharacter.Twisting](../../../../Functoriality/Statements/AutomorphicForms/CentralCharacter/Twisting.lean) · [InductionBaseChange.TwistsAndSums](TwistsAndSums.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [InductionBaseChange/Main02](Main02.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

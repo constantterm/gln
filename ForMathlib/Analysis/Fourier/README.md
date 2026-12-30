@@ -16,17 +16,42 @@ One exit from this directory is [Poisson](Poisson.lean), imported by [LFunction/
 
 [Fourier/Poisson](Poisson.lean) → [Hecke/Gaussian](../../LFunction/Hecke/Gaussian.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Poisson.lean](Poisson.lean#L85) at line 85
+## Statement of `standardGaussian_zero`
 
-~~~lean
-theorem exists_hasSum_standardGaussian (a : ι → ℝ) :
-~~~
+In this directory, [Fourier.Poisson](Poisson.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [MellinExp.lean](MellinExp.lean#L61) at line 61
+The conclusion is
 
-~~~lean
-theorem integral_gammaIntegrand (z : ℂ) (hz : 0 < z.re) (b : ℝ) (hb : 0 < b) :
-~~~
+$$
+G \thinspace ( 0 : \iota \to \mathbb{R} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem standardGaussian_zero :
+    G (0 : ι → ℝ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianSum"]
+    m1["Poisson"]
+    m2["Torus"]
+    m3["Gaussian"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Fourier.GaussianSum](GaussianSum.lean) · [Fourier.Poisson](Poisson.lean) · [Fourier.Torus](Torus.lean) · [Hecke.Gaussian](../../LFunction/Hecke/Gaussian.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberTheory | 3 | [Fourier/MellinExp](MellinExp.lean) → [Theta/Unfolding](../../NumberTheory/HeckeLFunction/Theta/Unfolding.lean) |
 | LFunction | 1 | [Fourier/Poisson](Poisson.lean) → [Hecke/Gaussian](../../LFunction/Hecke/Gaussian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

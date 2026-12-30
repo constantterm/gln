@@ -16,17 +16,49 @@ One exit from this directory is [Amplitude](Amplitude.lean), imported by [Presen
 
 [InverseImage/Amplitude](Amplitude.lean) → [ThickAlongDivisor/ThickPart](../../PresentedModules/ThickAlongDivisor/ThickPart.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Amplitude.lean](Amplitude.lean#L70) at line 70
+## Statement of `sees_homology`
 
-~~~lean
-theorem exists_cohomology_amplitude (M : 𝔸.Mod R) : ∃ N : ℕ, ∀ a, ∀ j : ℤ, N < |j| → M.obj.hl a j = 0 := by
-~~~
+In this directory, [InverseImage.Cohomology](Cohomology.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derived.lean](Derived.lean#L79) at line 79
+- $( k : \mathbb{Z} )$
 
-~~~lean
-theorem exists_twist {g : G} {g' : G'} (e : GrMod.twistF 𝒜 _ g ⋙ T ≅ T ⋙ GrMod.twistF 𝒜' _ g') (E : 𝔸.Large R) :
-~~~
+Here $\mathbf{N1}$ denotes `homologyFunctor`.
+
+The conclusion is
+
+$$
+\mathsf{Sees} \thinspace ( \mathbf{N1} \thinspace A \thinspace k ) \thinspace k \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sees_homology
+    (k : ℤ) :
+    Sees (homologyFunctor A k) k k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derived"]
+    m1["Cohomology"]
+    m2["Depth"]
+    m3["FreeComplex"]
+    m4["TwistColimit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InverseImage.Derived](Derived.lean) · [InverseImage.Cohomology](Cohomology.lean) · [KoszulHomology.Depth](../../FormsAtInfinity/CuspFormClass/Inverse/KoszulHomology/Depth.lean) · [KoszulHomology.FreeComplex](../../FormsAtInfinity/CuspFormClass/Inverse/KoszulHomology/FreeComplex.lean) · [ThickComplexes.TwistColimit](../../PresentedModules/ThickComplexes/TwistColimit.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 3 | [InverseImage/ProductValues](ProductValues.lean) → [Line/ModuleExtension](../../MainTheorem/FarBound/Local/Line/ModuleExtension.lean) |
 | PresentedModules | 3 | [InverseImage/Amplitude](Amplitude.lean) → [ThickAlongDivisor/ThickPart](../../PresentedModules/ThickAlongDivisor/ThickPart.lean) |
 | FormsAtInfinity | 2 | [InverseImage/Defs](Defs.lean) → [Inverse/PolytopeSlices](../../FormsAtInfinity/CuspFormClass/Inverse/PolytopeSlices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

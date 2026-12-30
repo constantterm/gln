@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/TensorP
 
 [UnitaryShimuraVariety/Main](Main.lean) → [TensorProduct/FromCohomology](../TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `comp_add_left`
 
-~~~lean
-theorem shVar : UnitarySimilitudeShimura.ShVar := Done.shVar_of'' divisionAlgebraDatumExists_holds pelDatumDictionary_holds₂ Done.perEx
-~~~
+In this directory, [UnitaryShimuraVariety.DiscreteValuationCompletion](DiscreteValuationCompletion.lean#L1745) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalLifts.lean](CanonicalLifts.lean#L16) at line 16
+- $( a \thinspace b : \mathsf{Hom} \thinspace Y \thinspace Z )$
 
-~~~lean
-theorem shVar_of'' (br : DivisionAlgebraDatumExists) (bd : PELDatumDictionary) (pe : PerEx) : UnitarySimilitudeShimura.ShVar :=
-~~~
+- $( c : \mathsf{Hom} \thinspace X \thinspace Y )$
+
+The conclusion is
+
+$$
+\mathsf{Hom} . \mathsf{comp} \thinspace ( a + b ) \thinspace c = \mathsf{Hom} . \mathsf{comp} \thinspace a \thinspace c + \mathsf{Hom} . \mathsf{comp} \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_add_left
+    (a b : Hom Y Z)
+    (c : Hom X Y) :
+    Hom.comp (a + b) c = Hom.comp a c + Hom.comp b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DiscreteValuation<br/>Completion"]
+    m2["JacobianExtensionOver<br/>DiscreteValuationRing"]
+    m3["MorphismFromSections"]
+    m4["HeckeMapsAndModels"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [UnitaryShimuraVariety.DiscreteValuationCompletion](DiscreteValuationCompletion.lean) · [LineBundles.JacobianExtensionOverDiscreteValuationRing](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/LineBundles/JacobianExtensionOverDiscreteValuationRing.lean) · [ProjectiveEmbeddings.MorphismFromSections](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveEmbeddings/MorphismFromSections.lean) · [UnitaryShimuraVariety.HeckeMapsAndModels](HeckeMapsAndModels.lean) · [TwistedShimuraVariety.Main](../../ModuliSpaces/TwistedShimuraVariety/Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [UnitaryShimuraVariety/DiscreteValuationCompletion](DiscreteValuationCompletion.lean) → [PotentialGoodReduction/Projectivity](../../AbelianVarieties/PotentialGoodReduction/Projectivity.lean) |
 | TensorProduct | 2 | [UnitaryShimuraVariety/Main](Main.lean) → [TensorProduct/FromCohomology](../TensorProduct/FromCohomology.lean) |
 | Adeles | 1 | [UnitaryShimuraVariety/GenericSmoothness](GenericSmoothness.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

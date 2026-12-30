@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Dif
 
 [Marginals/Main](Main.lean) → [Diffusion/PieceEstimates](../PieceEstimates.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `max`
 
-~~~lean
-theorem exists_marginals (m : IsSubbundlePair M' M) (u : IsSubbundlePair U' U) (oM' : On S M') (oM : On S M) (oU' : On Sᶜ U') (oU : On Sᶜ U) (y : Bdl Y)
-~~~
+In this directory, [Marginals.Limit](Limit.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L89) at line 89
+- $( u : \mathbb{R} )$
 
-~~~lean
-theorem integral_ht (g : Bound S U' U m f G) : (∀ᵐ u ∂volume.restrict (Ioo 0 m), Bdl (w.marginal u)) ∧
-~~~
+- $( x : \mathsf{Within} \thinspace S \thinspace U^{\prime} \thinspace U \thinspace X )$
+
+The conclusion is
+
+$$
+f \thinspace X - u \cdot \mathsf{rk} \thinspace X \le f \thinspace ( w . \mathsf{marginal} \thinspace u ) - u \cdot \mathsf{rk} \thinspace ( w . \mathsf{marginal} \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max
+    (u : ℝ)
+    (x : Within S U' U X) :
+    f X - u * rk X ≤ f (w.marginal u) - u * rk (w.marginal u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankDegreeBound"]
+    m1["Limit"]
+    m2["Height"]
+    m3["Completion"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Marginals.RankDegreeBound](RankDegreeBound.lean) · [Marginals.Limit](Limit.lean) · [FlagGeometry.Height](../../../Foundations/Motives/FlagGeometry/Height.lean) · [Splitting.Completion](../../../Foundations/LargeExtensions/Splitting/Completion.lean) · [Marginals.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PieceEstimates.lean | 1 | [Marginals/Main](Main.lean) → [Diffusion/PieceEstimates](../PieceEstimates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

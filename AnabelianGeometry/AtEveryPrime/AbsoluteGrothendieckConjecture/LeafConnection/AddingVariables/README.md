@@ -16,11 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedGroupsModu
 
 [AddingVariables/Main](Main.lean) → [LeafLattices/VariableRestriction](../../ClosedGroupsModuloCusps/LeafLattices/VariableRestriction.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `leaf_radius_nonneg_atEveryPrime`
 
-~~~lean
-theorem leaf_radius_nonneg_atEveryPrime {p : ℕ} [Fact p.Prime] {m : ℕ} (Z : LeafData₂AtEveryPrime p m) (n : ℕ) (a : Fin m → ℕ∞) (i : Fin (m + 1)) :
-~~~
+In this directory, [AddingVariables.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+$$
+( Z : \mathsf{LeafData}_{2} \mathsf{AtEveryPrime} \thinspace p \thinspace m )
+$$
+
+- $( n : \mathbb{N} )$
+
+- $( a : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty )$
+
+- $( i : \mathsf{Fin} \thinspace ( m + 1 ) )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{rd} \thinspace p \thinspace Z . R \thinspace Z . \delta \thinspace n \thinspace a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leaf_radius_nonneg_atEveryPrime
+    {p : ℕ}
+    [Fact p.Prime]
+    {m : ℕ}
+    (Z : LeafData₂AtEveryPrime p m)
+    (n : ℕ)
+    (a : Fin m → ℕ∞)
+    (i : Fin (m + 1)) :
+    0 ≤ rd p Z.R Z.δ n a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.AddingVariables.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>LeafConnection.AddingVariables.Main"]
+    m2["LeafModuleStatements"]
+    m3["VariableRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AddingVariables.Main](../../../../AbsoluteGrothendieckConjecture/LeafConnection/AddingVariables/Main.lean) · [AddingVariables.Main](Main.lean) · [LeafConnection.LeafModuleStatements](../LeafModuleStatements.lean) · [LeafLattices.VariableRestriction](../../ClosedGroupsModuloCusps/LeafLattices/VariableRestriction.lean)
 
 ## Files here
 
@@ -46,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [AddingVariables/Main](Main.lean) → [LeafLattices/VariableRestriction](../../ClosedGroupsModuloCusps/LeafLattices/VariableRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

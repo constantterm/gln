@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LimitFunction/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `unramifiedCharacter_one`
 
-~~~lean
-theorem main : LocalZetaFunction.St_ball → TranslatesPreserveLocalWhittaker → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.St_chr → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → Ade…
-~~~
+In this directory, [LimitFunction.TorusEquivariance](TorusEquivariance.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ramified.lean](Ramified.lean#L19) at line 19
+- $( L : \mathsf{List} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : LocalZetaFunction.St_ball → TranslatesPreserveLocalWhittaker → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.St_chr → IwahoriForms.LocalCharactersFiniteUnitary → AdelicA…
-~~~
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{chU} \thinspace v \thinspace L \thinspace j \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedCharacter_one
+    (L : List ℂ)
+    (j : ℕ) :
+    chU v L j 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentEquivariance"]
+    m1["TorusEquivariance"]
+    m2["Level"]
+    m3["Ramified"]
+    m4["OperatorProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitFunction.UnipotentEquivariance](UnipotentEquivariance.lean) · [LimitFunction.TorusEquivariance](TorusEquivariance.lean) · [LimitFunction.Level](Level.lean) · [FirstRow.Ramified](../FirstRow/Ramified.lean) · [IwahoriVectors.OperatorProduct](../IwahoriVectors/OperatorProduct.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstRow | 1 | [LimitFunction/TorusEquivariance](TorusEquivariance.lean) → [FirstRow/Ramified](../FirstRow/Ramified.lean) |
 | IwahoriVectors | 1 | [LimitFunction/TorusEquivariance](TorusEquivariance.lean) → [IwahoriVectors/OperatorProduct](../IwahoriVectors/OperatorProduct.lean) |
 | Stages | 1 | [LimitFunction/Relations](Relations.lean) → [Stages/VanishingCase](../Stages/VanishingCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [TermRays](TermRays.lean), imported by [PiecesTh
 
 [RankAgreement/TermRays](TermRays.lean) → [Terms/TermStructure](../../Terms/TermStructure.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TermRays.lean](TermRays.lean#L105) at line 105
+## Statement of `axes_central`
 
-~~~lean
-theorem eventually_floor {Z : GaussianFoundations.Flow} {W : Integers.Cover (thetaCode L) Z} {Λ₀ : LanglandsGroupTheory.Labels W (Fld n)} {F : CoverField L} [Summit.Closed.IsCover F] (le : F.field ≤ S.F…
-~~~
+In this directory, [RankAgreement.SequenceRing](SequenceRing.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroundRingAxes.lean](GroundRingAxes.lean#L10) at line 10
+- $( i )$
 
-~~~lean
-theorem Ends.Scalars.exists_divides (am : Transport.IsAmple (X.self.all.rich H) h) :
-~~~
+The conclusion is
+
+$$
+\exists z : \mathsf{Subring} . \mathsf{center} \thinspace A , F . \mathsf{value} \thinspace ( ( F . \mathsf{axes} \thinspace H ) . x \thinspace i ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axes_central
+    (i) :
+    ∃ z : Subring.center A, F.value ((F.axes H).x i) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Localization"]
+    m1["SequenceRing"]
+    m2["RegularSubquotients"]
+    m3["ComparisonRank"]
+    m4["SequenceAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankAgreement.Localization](Localization.lean) · [RankAgreement.SequenceRing](SequenceRing.lean) · [Defect.RegularSubquotients](../Defect/RegularSubquotients.lean) · [RankAgreement.ComparisonRank](ComparisonRank.lean) · [RankAgreement.SequenceAction](SequenceAction.lean)
 
 ## Files here
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 5 | [RankAgreement/KernelRows](KernelRows.lean) → [Conclusion/PieceLift](../../Lift/Conclusion/PieceLift.lean) |
 | Cells | 4 | [RankAgreement/RankAxioms](RankAxioms.lean) → [Cells/SubquotientBrackets](../Cells/SubquotientBrackets.lean) |
 | Edge | 3 | [RankAgreement/GroundRingPoles](GroundRingPoles.lean) → [Edge/FirmCellProducts](../Edge/FirmCellProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

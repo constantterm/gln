@@ -16,17 +16,58 @@ One exit from this directory is [Solution](Solution.lean), imported by [Absolute
 
 [SectionToBlock/Solution](Solution.lean) → [SenDataSplitting/ClassesAndPoints](../ClassesAndPoints.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Solution.lean](Solution.lean#L64) at line 64
+## Statement of `point_beta_add₆_atEveryPrime`
 
-~~~lean
-theorem section_gives_block_of_eigensectionInKernelExists_atEveryPrime (hHy : EtaExistsUnique p) (hCL1 : ClassesOfPointAtEveryPrime p) (hCl : eigensectionInKernelExists₂AtEveryPrime p) : GenusZeroSectio…
-~~~
+In this directory, [SectionToBlock.SolutionAverage](SolutionAverage.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneCocycles.lean](WeightOneCocycles.lean#L10) at line 10
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem weight_one_cocycle_is_coboundary_atEveryPrime (hp : 2 ≤ p) {g : ℕ} (G : GaussField₂ p g) {L : Subfield G.CC} {x0 : G.CC} {F : Polynomial G.CC}
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( a \thinspace b : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_add₆_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousHomomorphism"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.SectionToBlock.SolutionAverage"]
+    m2["SolutionOnSubgroup"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.SectionToBlock.SolutionAverage"]
+    m4["Solution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SectionToBlock.ContinuousHomomorphism](ContinuousHomomorphism.lean) · [SectionToBlock.SolutionAverage](SolutionAverage.lean) · [SectionToBlock.SolutionOnSubgroup](SolutionOnSubgroup.lean) · [SectionToBlock.SolutionAverage](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/SectionToBlock/SolutionAverage.lean) · [SectionToBlock.Solution](Solution.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [SectionToBlock/WeightOneCocycles](WeightOneCocycles.lean) → [SectionBlock/OpenSubgroupHomomorphism](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/SectionBlock/OpenSubgroupHomomorphism.lean) |
 | EigensectionClasses | 1 | [SectionToBlock/Statements](Statements.lean) → [EigensectionClasses/PointEigensection](../EigensectionClasses/PointEigensection.lean) |
 | HodgeTateWeights | 1 | [SectionToBlock/WeightOneCocycles](WeightOneCocycles.lean) → [EigensectionCount/TwistedCoboundarySolution](../../HodgeTateWeights/EigensectionCount/TwistedCoboundarySolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

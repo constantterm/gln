@@ -16,17 +16,46 @@ One exit from this directory is [Rank](Rank.lean), imported by [BaseChange/Main/
 
 [IntersectionLength/Rank](Rank.lean) → [Main/Stalk](../Main/Stalk.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rank.lean](Rank.lean#L79) at line 79
+## Statement of `cuts_zero_one`
 
-~~~lean
-theorem exists_rank {A ι Φ : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra W A] [Fintype ι] [CommGroup Φ] [Fintype Φ]
-~~~
+In this directory, [IntersectionLength.LocalRing](LocalRing.lean#L108) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+The conclusion is
 
-~~~lean
-theorem comul_of (g : Γ) : comul W Γ (of W g) = algebraMap (Iwasawa W Γ) _ (of W g) * of (Iwasawa W Γ) g := by
-~~~
+$$
+\mathsf{Cuts} \thinspace I \thinspace 0 \thinspace 1 \leftrightarrow \mathsf{maximalIdeal} \thinspace A \le I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuts_zero_one :
+    Cuts I 0 1 ↔ maximalIdeal A ≤ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalRing"]
+    m2["Dimension"]
+    m3["EquivariantParameters"]
+    m4["Semicontinuity"]
+    m5["Components"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntersectionLength.Defs](Defs.lean) · [IntersectionLength.LocalRing](LocalRing.lean) · [CohenMacaulay.Dimension](../../../SolubleLayers/Algebra/CohenMacaulay/Dimension.lean) · [IntersectionLength.EquivariantParameters](EquivariantParameters.lean) · [IntersectionLength.Semicontinuity](Semicontinuity.lean) · [FibreTangentSpace.Components](../../../AllFieldsProofs/BaseChange/FibreTangentSpace/Components.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConicCount | 2 | [IntersectionLength/Defs](Defs.lean) → [ConicCount/Defs](../ConicCount/Defs.lean) |
 | VanishingOrder | 2 | [IntersectionLength/Defs](Defs.lean) → [VanishingOrder/LargeLevels](../VanishingOrder/LargeLevels.lean) |
 | GenericPoints | 1 | [IntersectionLength/TorusPrime](TorusPrime.lean) → [GenericPoints/Induction](../GenericPoints/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

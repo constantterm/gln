@@ -16,17 +16,44 @@ One exit from this directory is [PeriodFrames](PeriodFrames.lean), imported by [
 
 [Forms/PeriodFrames](PeriodFrames.lean) → [Periods/Frames](../../UniformBounds/Periods/Frames.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PeriodFrames.lean](PeriodFrames.lean#L75) at line 75
+## Statement of `isLinear_iff`
 
-~~~lean
-theorem periodFrames : PeriodFrames := fun K _ => by
-~~~
+In this directory, [Forms.Rigidity](Rigidity.lean#L66) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugatePolarisation.lean](ConjugatePolarisation.lean#L84) at line 84
+The conclusion is
 
-~~~lean
-theorem conjugateForms : ConjugateForms := fun K _ A e g F χ hχ E k hE => by
-~~~
+$$
+\mathsf{IsLinear} \thinspace j \thinspace j \thinspace a \leftrightarrow a \in \mathsf{endRing} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLinear_iff :
+    IsLinear j j a ↔ a ∈ endRing j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parts"]
+    m1["Rigidity"]
+    m2["ConjugatePolarisation"]
+    m3["InvariantRiemannForm"]
+    m4["PeriodFrames"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Forms.Parts](Parts.lean) · [Forms.Rigidity](Rigidity.lean) · [Forms.ConjugatePolarisation](ConjugatePolarisation.lean) · [Periods.InvariantRiemannForm](../../UniformBounds/Periods/InvariantRiemannForm.lean) · [Forms.PeriodFrames](PeriodFrames.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniformBounds | 4 | [Forms/ConjugatePolarisation](ConjugatePolarisation.lean) → [Periods/InvariantRiemannForm](../../UniformBounds/Periods/InvariantRiemannForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

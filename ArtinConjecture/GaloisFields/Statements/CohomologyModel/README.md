@@ -16,17 +16,55 @@ One exit from this directory is [EigenclassPairing](EigenclassPairing.lean), imp
 
 [CohomologyModel/EigenclassPairing](EigenclassPairing.lean) → [BottomDegreeCohomology/HarmonicPairing](../../../SolubleLayers/AutomorphicForms/BottomDegreeCohomology/HarmonicPairing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenclassPairing.lean](EigenclassPairing.lean#L11) at line 11
+## Statement of `mem_conjSubgroup_iff₁₃`
 
-~~~lean
-def CpF {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))}
-~~~
+In a related module on the import path, [LevelConjugation.StableLattice](../../AutomorphicForms/LevelConjugation/StableLattice.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZeroExponent.lean](ZeroExponent.lean#L11) at line 11
+- $\lbrace g : G \rbrace$
 
-~~~lean
-def C1z : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) (wt : (D.K →+* ℂ) → Fin D.N → ℤ) {V : Type} [AddCommGroup V]
-~~~
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
+
+- $\lbrace x : G \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{cj} \thinspace g \thinspace U \leftrightarrow g^{-1} \cdot x \cdot g \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff₁₃
+    {g : G}
+    {U : Subgroup G}
+    {x : G} :
+    x ∈ cj g U ↔ g⁻¹ * x * g ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelConjugation"]
+    m1["StableLattice"]
+    m2["IntegralLevels"]
+    m3["SphericalEigenvector"]
+    m4["IntegralLevel"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[CohomologyModel.LevelConjugation](LevelConjugation.lean) · [LevelConjugation.StableLattice](../../AutomorphicForms/LevelConjugation/StableLattice.lean) · [CohomologyModel.IntegralLevels](IntegralLevels.lean) · [CohomologyModel.SphericalEigenvector](SphericalEigenvector.lean) · [CompactEigenclasses.IntegralLevel](../../AutomorphicForms/CompactEigenclasses/IntegralLevel.lean) · [SpectralHeckeAction.Main](../../HeckeAlgebras/SpectralHeckeAction/Main.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 4 | [CohomologyModel/SphericalEigenvectorAnyLevel](SphericalEigenvectorAnyLevel.lean) → [Spherical/HarmonicCochainEigenvectors](../../HeckeAlgebras/Spherical/HarmonicCochainEigenvectors.lean) |
 | AllFieldsProofs | 3 | [CohomologyModel/TensorDescription](TensorDescription.lean) → [HarmonicCochains/Statement](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/Statement.lean) |
 | SolubleLayers | 3 | [CohomologyModel/BottomDegree](BottomDegree.lean) → [BottomDegreeCohomology/FlathIsomorphism](../../../SolubleLayers/AutomorphicForms/BottomDegreeCohomology/FlathIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

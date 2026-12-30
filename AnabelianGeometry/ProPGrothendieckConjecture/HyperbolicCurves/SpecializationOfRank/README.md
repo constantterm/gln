@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [SpecializationOfRank/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `countableConstantsSpecialise_holds`
 
-~~~lean
-theorem countableConstantsSpecialise_holds : CountableConstantsSpecialise := fun k C _ _ _ _ _ A hA => nonempty_algHom_ring_of_rank_le_aleph0 k _ (rank_adjoin_countable_le_aleph0 k C A hA)
-~~~
+In this directory, [SpecializationOfRank.Main](Main.lean#L34) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CountableConstantsSpecialise`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem countableConstantsSpecialise_holds :
+    CountableConstantsSpecialise
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedMap"]
+    m1["Main"]
+    m2["Statement"]
+    m3["GenericDeterminant"]
+    m4["GenericFamily"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [SpecializationOfRank.Main](Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Genericity.GenericDeterminant](../AffineCurves/Genericity/GenericDeterminant.lean) · [ProperCurves.GenericFamily](../ProperCurves/GenericFamily.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurves | 1 | [SpecializationOfRank/Main](Main.lean) → [Genericity/GenericDeterminant](../AffineCurves/Genericity/GenericDeterminant.lean) |
 | HomTheorem | 1 | [SpecializationOfRank/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | ProperCurves | 1 | [SpecializationOfRank/Main](Main.lean) → [ProperCurves/GenericFamily](../ProperCurves/GenericFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

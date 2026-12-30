@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [HodgeTat
 
 [SenDataFromTilt/Theorems](Theorems.lean) → [Weights/WeightsWellDefined](../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L92) at line 92
+## Statement of `matrixSupNorm_zero_tilt`
 
-~~~lean
-theorem kummer_exists_leafBundle_realizes_decomposes (p : ℕ) [Fact p.Prime] (hp3 : 3 ≤ p) :
-~~~
+In this subtree, [Decompletion.Main](CharacteristicP/Decompletion/Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalizedTraces/Main.lean](NormalizedTraces/Main.lean#L13) at line 13
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cyclotomicTateSenProjection_of_three_le (hp3 : 3 ≤ p) : cyclotomicTateSenProjection p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{matrixSupNorm} \thinspace ( 0 : J \to J \to \mathsf{Cb} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixSupNorm_zero_tilt
+    {J : Type} :
+    matrixSupNorm (0 : J → J → Cb) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Construction"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.CharacteristicP.Decompletion.Main"]
+    m2["GramMatrix"]
+    m3["ZeroBlock"]
+    m4["Theorem"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.CharacteristicP.Decompletion.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.Construction](CharacteristicP/Decompletion/Construction.lean) · [Decompletion.Main](CharacteristicP/Decompletion/Main.lean) · [Decompletion.GramMatrix](CharacteristicP/Decompletion/GramMatrix.lean) · [Decompletion.ZeroBlock](CharacteristicP/Decompletion/ZeroBlock.lean) · [CharacteristicP.Theorem](CharacteristicP/Theorem.lean) · [Decompletion.Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Decompletion/Main.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeightsFreeProP | 19 | [DifferenceQuotients/Main](DifferenceQuotients/Main.lean) → [Weights/WeightsWellDefined](../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) |
 | DepthTwo | 14 | [MatrixPower/Main](DifferentiableBasis/MatrixPower/Main.lean) → [MagnusExpansion/LogarithmStableSubspace](../DepthTwo/MagnusExpansion/LogarithmStableSubspace.lean) |
 | RankOneSenTheory | 14 | [MatrixPower/UnitLogarithm](DifferentiableBasis/MatrixPower/UnitLogarithm.lean) → [WeightZero/Cocycles](../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

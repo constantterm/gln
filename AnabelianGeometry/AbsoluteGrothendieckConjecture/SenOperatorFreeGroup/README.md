@@ -16,17 +16,51 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [SenOperatorFreeGroup/IntermediateStatements](IntermediateStatements.lean) → [OperatorExistence/FiniteDimension](../SenOperatorSurfaceGroup/OperatorExistence/FiniteDimension.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L12) at line 12
+## Statement of `mem_preimageSubgroup_iff₂`
 
-~~~lean
-def SenOp (ρ : H0 →* MulAut F) (N : Subgroup F) : Module.End ℂ_[p] (ContinuousPadicComplexHoms p N) :=
-~~~
+In this subtree, [GaloisTransport.HomTransport](GaloisTransport/HomTransport.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorExistence/Main.lean](OperatorExistence/Main.lean#L8) at line 8
+- $( x : F )$
 
-~~~lean
-theorem th_main : AbsoluteGrothendieck.SenOperatorFreeProP.TH_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `preimageSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace \tau \thinspace N \leftrightarrow \rho \thinspace \tau \thinspace x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_preimageSubgroup_iff₂
+    (x : F) :
+    x ∈ preimageSubgroup ρ τ N ↔ ρ τ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["HomTransport"]
+    m2["SemilinearTrace"]
+    m3["RankThreeLemmas"]
+    m4["MomentTransport"]
+    m5["SenOperatorTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTransport.Integrality](GaloisTransport/Integrality.lean) · [GaloisTransport.HomTransport](GaloisTransport/HomTransport.lean) · [GaloisTransport.SemilinearTrace](GaloisTransport/SemilinearTrace.lean) · [RankOne.RankThreeLemmas](../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) · [GaloisTransport.MomentTransport](GaloisTransport/MomentTransport.lean) · [OperatorTransport.SenOperatorTransport](OperatorTransport/SenOperatorTransport.lean)
 
 ## Subdirectories
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedSurfaceWeights | 12 | [Interpolation/CharacterOrthogonality](Interpolation/CharacterOrthogonality.lean) → [WeightOfLifts/Main](../PuncturedSurfaceWeights/WeightOfLifts/Main.lean) |
 | ClosedSurfaceWeights | 8 | [GaloisTransport/IdempotentTraces](GaloisTransport/IdempotentTraces.lean) → [NonzeroUniformWeights/Basic](../ClosedSurfaceWeights/NonzeroUniformWeights/Basic.lean) |
 | UniformWeights | 4 | [SenOperatorFreeGroup/Statement](Statement.lean) → [InertiaExtension/EigenvectorApproximation](../UniformWeights/InertiaExtension/EigenvectorApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

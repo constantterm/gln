@@ -16,17 +16,50 @@ One exit from this directory is [LevelData](LevelData.lean), imported by [Absolu
 
 [AbelConverse/LevelData](LevelData.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelData.lean](LevelData.lean#L219) at line 219
+## Statement of `pointBlocks_beta_add`
 
-~~~lean
-theorem chowFormAnyGenus_of_abelRelation (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hR : LevelEtaRankOne p) (h0 : AbelRelation p) : L1.ChowFormAnyGenus p := by
-~~~
+In this directory, [AbelConverse.EtaWellDefined](EtaWellDefined.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodCoboundary.lean](PeriodCoboundary.lean#L10) at line 10
+- $( z : \mathsf{Pt} \thinspace M )$
 
-~~~lean
-theorem beta_period_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) {x : z.G.CC} {σ : z.G.De} (h : Eqv z.β x (σ.1 x)) :
-~~~
+- $( a \thinspace b : M . B )$
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pointBlocks_beta_add
+    (z : Pt M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["EtaWellDefined"]
+    m2["TowerStatements"]
+    m3["EtaSums"]
+    m4["LevelDataParts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Definitions.Notation](../Definitions/Notation.lean) · [AbelConverse.EtaWellDefined](EtaWellDefined.lean) · [Definitions.TowerStatements](../Definitions/TowerStatements.lean) · [AbelConverse.EtaSums](EtaSums.lean) · [AbelConverse.LevelDataParts](LevelDataParts.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Persistence | 1 | [AbelConverse/PeriodCoboundary](PeriodCoboundary.lean) → [Persistence/EtaBound](../Persistence/EtaBound.lean) |
 | TowerAssembly.lean | 1 | [AbelConverse/LevelData](LevelData.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

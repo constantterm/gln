@@ -16,17 +16,47 @@ One exit from this directory is [Characters](Characters.lean), imported by [Sphe
 
 [Adeles/Characters](Characters.lean) → [EisensteinKronecker/AdelicLemmas](../AdelicLemmas.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L96) at line 96
+## Statement of `exists_generates`
 
-~~~lean
-theorem conn_subset_wild (X : CMTypeData E p) : X.conn ⊆ ArtinAllFields.Cx.wild p E := by
-~~~
+In this directory, [Adeles.Characters](Characters.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KroneckerTrace.lean](KroneckerTrace.lean#L124) at line 124
+- $( T : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace E ) )$
 
-~~~lean
-theorem exists_tr (nz : IsNonzeroOnSomeTorus P (Fintype.card J) (κ.c J)) :
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace ( J \to \mathsf{half} \thinspace T ) , \mathsf{Generates} \thinspace s \land \forall u \in s , \exists v : J \to E , \mathsf{line} \thinspace ( \mathsf{half} \thinspace T ) \thinspace v \thinspace 1 = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_generates
+    (T : Set (Pl E)) :
+    ∃ s : Finset (J → half T), Generates s ∧ ∀ u ∈ s, ∃ v : J → E, line (half T) v 1 = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicCoordinates"]
+    m1["Characters"]
+    m2["Line"]
+    m3["ContinuousMeasures"]
+    m4["AdelicLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryChains.AdelicCoordinates](../../../Complexes/OrdinaryChains/AdelicCoordinates.lean) · [Adeles.Characters](Characters.lean) · [AdelicLine.Line](../../PerfectRings/AdelicLine/Line.lean) · [EisensteinKronecker.ContinuousMeasures](../ContinuousMeasures.lean) · [EisensteinKronecker.AdelicLemmas](../AdelicLemmas.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AdelicLemmas.lean | 2 | [Adeles/Characters](Characters.lean) → [EisensteinKronecker/AdelicLemmas](../AdelicLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

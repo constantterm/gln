@@ -16,17 +16,48 @@ One exit from this directory is [Galleries](Galleries.lean), imported by [Steinb
 
 [Simplices/Galleries](Galleries.lean) → [PadicHalfSpace/BuildingVertices](../BuildingVertices.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galleries.lean](Galleries.lean#L109) at line 109
+## Statement of `IsSimplex.exists_divisor`
 
-~~~lean
-theorem isSimplex_iff_spread : IsSimplex S ↔ ∀ u ∈ S, ∀ v ∈ S, spread u.pt v.pt ≤ ℓ := by
-~~~
+In this directory, [Simplices.Units](Units.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarmonicCochains.lean](HarmonicCochains.lean#L79) at line 79
+- $( h : \mathsf{IsSimplex} \thinspace S )$
 
-~~~lean
-theorem exists_affine_cochain {f : GL (Fin 3) ℚ_[ℓ] → ℝ} (h : IsHarmonic f) (u v) :
-~~~
+- $( m : \mathsf{Vertex} \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists d \in \mathsf{divisors} , \mathsf{EqOn} \thinspace d \thinspace m \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSimplex.exists_divisor
+    (h : IsSimplex S)
+    (m : Vertex → ℤ) :
+    ∃ d ∈ divisors, EqOn d m S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Panels"]
+    m1["Units"]
+    m2["HarmonicCochains"]
+    m3["PanelRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Simplices.Panels](Panels.lean) · [Simplices.Units](Units.lean) · [Simplices.HarmonicCochains](HarmonicCochains.lean) · [Simplices.PanelRelation](PanelRelation.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BuildingVertices.lean | 3 | [Simplices/Galleries](Galleries.lean) → [PadicHalfSpace/BuildingVertices](../BuildingVertices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

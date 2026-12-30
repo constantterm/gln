@@ -16,17 +16,46 @@ One exit from this directory is [ValuesAtPlace](ValuesAtPlace.lean), imported by
 
 [PrimeSpecialization/ValuesAtPlace](ValuesAtPlace.lean) → [MovingDivisor/FiniteNonunitPlaces](../MovingDivisor/FiniteNonunitPlaces.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlace.lean](ValuesAtPlace.lean#L70) at line 70
+## Statement of `degreeOf_eq_zero_iff_forall_support`
 
-~~~lean
-theorem exists_vValAt_of_valuation_le_one [IsAlgClosed k] (hF : IsFunField k K₁) (P : HPlace k K₁) {c : K₁}
-~~~
+In this directory, [PrimeSpecialization.DegreeInVariable](DegreeInVariable.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialReduction.lean](PolynomialReduction.lean#L103) at line 103
+- $( j : \sigma )$
 
-~~~lean
-theorem valuation_coeff_le_one_of_polynomial_reduction {σ : Type} {P : HPlace k K₁} {f : MvPolynomial σ K₁}
-~~~
+- $( r : \mathsf{MvPolynomial} \thinspace \sigma \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{MvPolynomial} . \mathsf{degreeOf} \thinspace j \thinspace r = 0 \leftrightarrow \forall d \in r . \mathsf{support} , d \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeOf_eq_zero_iff_forall_support
+    (j : σ)
+    (r : MvPolynomial σ K) :
+    MvPolynomial.degreeOf j r = 0 ↔ ∀ d ∈ r.support, d j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeInVariable"]
+    m1["PrimeSpecialization.Main"]
+    m2["Bihomogeneous<br/>Relation.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PrimeSpecialization.DegreeInVariable](DegreeInVariable.lean) · [PrimeSpecialization.Main](Main.lean) · [BihomogeneousRelation.Main](../BihomogeneousRelation/Main.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BihomogeneousRelation | 1 | [PrimeSpecialization/Main](Main.lean) → [BihomogeneousRelation/Main](../BihomogeneousRelation/Main.lean) |
 | FibreDifference | 1 | [PrimeSpecialization/PolynomialReduction](PolynomialReduction.lean) → [FibreDifference/LinearFormReduction](../FibreDifference/LinearFormReduction.lean) |
 | TaylorEvaluation | 1 | [PrimeSpecialization/ValuesAtPlace](ValuesAtPlace.lean) → [TaylorEvaluation/BadPlaces](../TaylorEvaluation/BadPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

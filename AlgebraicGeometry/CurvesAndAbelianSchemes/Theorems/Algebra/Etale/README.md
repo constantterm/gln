@@ -16,17 +16,48 @@ One exit from this directory is [NormalLocalization](NormalLocalization.lean), i
 
 [Etale/NormalLocalization](NormalLocalization.lean) → [Smooth/StalkNormal](../../Schemes/Smooth/StalkNormal.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalLocalization.lean](NormalLocalization.lean#L234) at line 234
+## Statement of `piPoint_apply`
 
-~~~lean
-theorem Algebra.Etale.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-~~~
+In this directory, [Etale.PointsSeparateElements](PointsSeparateElements.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfUnramifiedStandardSmooth.lean](OfUnramifiedStandardSmooth.lean#L134) at line 134
+- $( i : \iota )$
 
-~~~lean
-theorem Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
-~~~
+- $( g : \iota \to K )$
+
+The conclusion is
+
+$$
+\mathsf{piPoint} \thinspace K \thinspace \Omega \thinspace i \thinspace g = \mathsf{algebraMap} \thinspace K \thinspace \Omega \thinspace ( g \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piPoint_apply
+    (i : ι)
+    (g : ι → K) :
+    piPoint K Ω i g = algebraMap K Ω (g i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["PointsSeparateElements"]
+    m2["SplitOver<br/>AlgebraicallyClosed"]
+    m3["IsogenyRelation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Etale.PointsSeparateElements](PointsSeparateElements.lean) · [Etale.SplitOverAlgebraicallyClosed](SplitOverAlgebraicallyClosed.lean) · [AbelianSchemes.IsogenyRelation](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyRelation.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 6 | [Etale/NormalLocalization](NormalLocalization.lean) → [Lefschetz/TraceFormula](../../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceFormula.lean) |
 | Schemes | 2 | [Etale/NormalLocalization](NormalLocalization.lean) → [Smooth/StalkNormal](../../Schemes/Smooth/StalkNormal.lean) |
 | Smooth | 1 | [Etale/NormalLocalization](NormalLocalization.lean) → [Smooth/NormalLocalization](../Smooth/NormalLocalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

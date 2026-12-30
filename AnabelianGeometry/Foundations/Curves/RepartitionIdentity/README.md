@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [RepartitionIdentity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `FL_bot_le`
 
-~~~lean
-theorem hz_of_ka0_srP_ar_av0_leR_r2_rs_de2 (hKa0 : KodairaSpencerStatement) (hSrP : SrP) (hAR : DerivationReductionStep) (hAv0 : LocalEquationProperties) (hLeR : LocalEquationAuxiliaryC) (hR2 : R2)
-~~~
+In this directory, [RepartitionIdentity.Lemmas](Lemmas.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalCase.lean](LocalCase.lean#L28) at line 28
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem localLiftIdentity_of_localEquationProperties (hKa0 : KodairaSpencerStatement) (hDe2 : DerivationStatementTwo) (hAv0 : LocalEquationProperties) (hAR2 : DerivationReductionSpecialization) (hLeR : …
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+- $( L : \mathbf{N1} \thinspace K \thinspace \Omega )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N2} \thinspace \bot \le C . \mathbf{N2} \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FL_bot_le
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    (L : IntermediateField K Ω) :
+    C.FunctionSubfieldOver ⊥ ≤ C.FunctionSubfieldOver L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Lemmas"]
+    m2["Values"]
+    m3["PairingIndependence"]
+    m4["LocalCase"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RepartitionIdentity.Statement](Statement.lean) · [RepartitionIdentity.Lemmas](Lemmas.lean) · [RationalPlaces.Values](../RationalPlaces/Values.lean) · [AdeleCorrespondence.PairingIndependence](../AdeleCorrespondence/PairingIndependence.lean) · [RepartitionIdentity.LocalCase](LocalCase.lean) · [RepartitionIdentity.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [RepartitionIdentity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

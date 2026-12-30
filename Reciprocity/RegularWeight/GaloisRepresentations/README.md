@@ -16,17 +16,49 @@ One exit from this directory is [LocalGlobal/WeilDeligneTwists](LocalGlobal/Weil
 
 [LocalGlobal/WeilDeligneTwists](LocalGlobal/WeilDeligneTwists.lean) → [LocalGlobal/SymmetricPowerTwists](../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalGlobal/WeilDeligneTwists.lean](LocalGlobal/WeilDeligneTwists.lean#L1307) at line 1307
+## Statement of `chr_bdd`
 
-~~~lean
-theorem localGlobalImplications_holds : LocalGlobalImplications := RegularReciprocity.WeilDeligneComparison₂.local_global_comparison RegularReciprocity.WeilDeligneComparison₂.wdAt_holds
-~~~
+In this subtree, [WeilDeligne.AlignedDiagonalPoints](WeilDeligne/AlignedDiagonalPoints.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphy/Uniqueness.lean](Automorphy/Uniqueness.lean#L171) at line 171
+- $( h : \mathsf{Chr} \thinspace H \thinspace \chi \thinspace a )$
 
-~~~lean
-theorem galUp (B : Basic) : GalUp := fun hC => by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{Z} , \forall \gamma \thinspace l , 0 \le a \thinspace \gamma \thinspace l + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chr_bdd
+    (h : Chr H χ a) :
+    ∃ c : ℤ, ∀ γ l, 0 ≤ a γ l + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["AlignedDiagonalPoints"]
+    m2["Statement"]
+    m3["FrobeniusDegreeKernel"]
+    m4["SymmetricPowerMatrix"]
+    m5["TypesByRanks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialDiagonalisability.Main02](../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [WeilDeligne.AlignedDiagonalPoints](WeilDeligne/AlignedDiagonalPoints.lean) · [Polytope.Statement](../PadicHodgeTheory/Polytope/Statement.lean) · [FontaineLaffailleRankTwo.FrobeniusDegreeKernel](../../../Functoriality/SmallRank/PadicHodgeTheory/FontaineLaffailleRankTwo/FrobeniusDegreeKernel.lean) · [WeilDeligne.SymmetricPowerMatrix](WeilDeligne/SymmetricPowerMatrix.lean) · [TensorInduction.TypesByRanks](TensorInduction/TypesByRanks.lean)
 
 ## Subdirectories
 
@@ -98,5 +130,3 @@ theorem galUp (B : Basic) : GalUp := fun hC => by
 | PadicHodgeTheory | 133 | [WeilDeligne/AlignedDiagonalPoints](WeilDeligne/AlignedDiagonalPoints.lean) → [Polytope/UnitMoves](../PadicHodgeTheory/Polytope/UnitMoves.lean) |
 | AutomorphicForms | 92 | [Polarisations/InducedIrreducible](Polarisations/InducedIrreducible.lean) → [BaseChange/Defs](../AutomorphicForms/BaseChange/Defs.lean) |
 | Families | 74 | [DeformationPaths/TangentBound](DeformationPaths/TangentBound.lean) → [GaloisDeformations/StepRingGenerators](../Families/GaloisDeformations/StepRingGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

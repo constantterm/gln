@@ -16,17 +16,50 @@ One exit from this directory is [BalancedEigensystems/WeightedDefs](BalancedEige
 
 [BalancedEigensystems/WeightedDefs](BalancedEigensystems/WeightedDefs.lean) → [CuspForms/HeckeRoots](../../AllFields/EveryField/PatchedComplexes/CuspForms/HeckeRoots.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BalancedEigensystems/WeightedDefs.lean](BalancedEigensystems/WeightedDefs.lean#L8) at line 8
+## Statement of `exists_esymm`
 
-~~~lean
-def IsBalancedOfWeight {E : CharactersWithLocalConditions.Fld} [NumberField E] (w : ℝ) (N : ℕ) (c : AdelicSymplecticBasics.Pl E → ℕ → ℂ) : Prop :=
-~~~
+In this subtree, [BettiBound.ClosedFormsClassMaps](BettiBound/ClosedFormsClassMaps.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClozelConjugation/InfinitesimalCharacterUniqueness.lean](ClozelConjugation/InfinitesimalCharacterUniqueness.lean#L78) at line 78
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem inf_uniq {τ : K →+* ℂ} {φ : RamanujanSelberg.G K n → ℂ} {l l' : Multiset ℂ} (H : RamanujanSelberg.HasInfinitesimalCharacter τ φ l) (H' : RamanujanSelberg.HasInfinitesimalCharacter τ φ l')
-~~~
+- $( c : \mathsf{Fin} \thinspace N \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\exists A : \mathsf{Multiset} \thinspace \mathbb{C} , \forall j : \mathsf{Fin} \thinspace N , A . \mathsf{esymm} \thinspace ( j . \mathsf{val} + 1 ) = c \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esymm
+    (N : ℕ)
+    (c : Fin N → ℂ) :
+    ∃ A : Multiset ℂ, ∀ j : Fin N, A.esymm (j.val + 1) = c j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ClosedFormsClassMaps"]
+    m2["DifferenceOperator"]
+    m3["DeRhamClass"]
+    m4["SphericalModelTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BettiBound.Lemmas](BettiBound/Lemmas.lean) · [BettiBound.ClosedFormsClassMaps](BettiBound/ClosedFormsClassMaps.lean) · [HarmonicForms.DifferenceOperator](../../../Reciprocity/RegularWeight/AutomorphicForms/HarmonicForms/DifferenceOperator.lean) · [HarmonicCochains.DeRhamClass](../../GaloisFields/AutomorphicForms/HarmonicCochains/DeRhamClass.lean) · [BettiBound.SphericalModelTransfer](BettiBound/SphericalModelTransfer.lean)
 
 ## Subdirectories
 
@@ -64,5 +97,3 @@ theorem inf_uniq {τ : K →+* ℂ} {φ : RamanujanSelberg.G K n → ℂ} {l l' 
 | LieTheory | 2 | [BalancedParabolicStep/ModelAlgebraicity](BalancedParabolicStep/ModelAlgebraicity.lean) → [KoszulComplexModel/UnipotentDerivative](../LieTheory/KoszulComplexModel/UnipotentDerivative.lean) |
 | MatchingEigensystems | 2 | [BalancedEigensystems/Main](BalancedEigensystems/Main.lean) → [MatchingEigensystems/Defs](../MatchingEigensystems/Defs.lean) |
 | HeckeAlgebras | 1 | [BettiBound/Statement](BettiBound/Statement.lean) → [OrdinaryLine/Lemmas](../HeckeAlgebras/OrdinaryLine/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

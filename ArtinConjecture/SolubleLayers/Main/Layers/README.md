@@ -16,17 +16,48 @@ One exit from this directory is [GaloisTheory](GaloisTheory.lean), imported by [
 
 [Layers/GaloisTheory](GaloisTheory.lean) → [ClassesOfFields/Main](../../../../Functoriality/ClassesOfFields/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisTheory.lean](GaloisTheory.lean#L46) at line 46
+## Statement of `mem_gal`
 
-~~~lean
-theorem IsLayer.exists_complex (h : IsLayer F) :
-~~~
+In this directory, [Layers.AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L5) at line 5
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-def IsLayer (F : Type) [Field F] : Prop :=
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AbsoluteGaloisGroup"]
+    m2["StatementComparison"]
+    m3["GaloisTheory"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Layers.Defs](Defs.lean) · [Layers.AbsoluteGaloisGroup](AbsoluteGaloisGroup.lean) · [SolubleTransfers.StatementComparison](../../../../Functoriality/SmallRank/Assembly/SolubleTransfers/StatementComparison.lean) · [Layers.GaloisTheory](GaloisTheory.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [Layers/Assembly](Assembly.lean) → [Assembly/TransferLemmas](../../../AllFields/EveryField/Assembly/TransferLemmas.lean) |
 | Functoriality | 2 | [Layers/GaloisTheory](GaloisTheory.lean) → [ClassesOfFields/Main](../../../../Functoriality/ClassesOfFields/Main.lean) |
 | WeakTransfer.lean | 1 | [Layers/Assembly](Assembly.lean) → [Main/WeakTransfer](../WeakTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

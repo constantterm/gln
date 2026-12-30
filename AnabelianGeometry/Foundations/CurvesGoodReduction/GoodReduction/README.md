@@ -16,17 +16,56 @@ One exit from this directory is [RankOneStatements](RankOneStatements.lean), imp
 
 [GoodReduction/RankOneStatements](RankOneStatements.lean) → [Prym/SpecialiseDefs](../../../ReciprocityLaw/Prym/SpecialiseDefs.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneStatements.lean](RankOneStatements.lean#L13) at line 13
+## Statement of `closedRk1_of_closedRk1F`
 
-~~~lean
-def ClosedRk1 (E : Type u) [Field E] (O : ValuationSubring E) : Prop :=
-~~~
+In this directory, [GoodReduction.TorsionReductionStatements](TorsionReductionStatements.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceReductionStatements.lean](PlaceReductionStatements.lean#L13) at line 13
+- $\lbrace E : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-def GoodRed.NoDefect {E : Type u} [Field E] {O : ValuationSubring E} {F : Type u} [Field F]
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $\lbrace O : \mathbf{N1} \thinspace E \rbrace$
+
+- $( h : \mathsf{ClosedRk1F} \thinspace E \thinspace O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{ClosedRk1} \thinspace E \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedRk1_of_closedRk1F
+    {E : Type u}
+    [Field E]
+    {O : ValuationSubring E}
+    (h : ClosedRk1F E O) :
+    ClosedRk1 E O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneStatements"]
+    m1["TorsionReduction<br/>Statements"]
+    m2["Main"]
+    m3["Surjectivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.RankOneStatements](RankOneStatements.lean) · [GoodReduction.TorsionReductionStatements](TorsionReductionStatements.lean) · [TorsionInjectivity.Main](../../Curves/TorsionInjectivity/Main.lean) · [TorsionReduction.Surjectivity](../../OrdinaryCovers/TorsionReduction/Surjectivity.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCovers | 5 | [GoodReduction/RankOneStatements](RankOneStatements.lean) → [KummerCover/Statements](../../OrdinaryCovers/KummerCover/Statements.lean) |
 | ResidueAction | 4 | [GoodReduction/AlmostAllPlacesStatement](AlmostAllPlacesStatement.lean) → [ResidueAction/ReductionOfPlaces](../ResidueAction/ReductionOfPlaces.lean) |
 | FunctionFields | 3 | [GoodReduction/PlaceReductionStatements](PlaceReductionStatements.lean) → [KummerCover/AlgebraicClosureStatements](../../FunctionFields/KummerCover/AlgebraicClosureStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

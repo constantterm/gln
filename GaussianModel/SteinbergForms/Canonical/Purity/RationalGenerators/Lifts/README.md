@@ -16,17 +16,53 @@ One exit from this directory is [BasedLinesWide](BasedLinesWide.lean), imported 
 
 [Lifts/BasedLinesWide](BasedLinesWide.lean) → [Forms/Main](../Forms/Main.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BasedLinesWide.lean](BasedLinesWide.lean#L78) at line 78
+## Statement of `dep_deeper`
 
-~~~lean
-theorem Broad.wide (h : Broad X σ) : Wide X σ.div := fun u e ⟨e₀, e₁⟩ => by
-~~~
+In this directory, [Lifts.TwoReadingsAgree](TwoReadingsAgree.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( p : 0 \le D )$
 
-~~~lean
-theorem Twigs.lifts (X : Twigs Q) (Z : ∀ p, (C p).Twinned) (wide : ∀ p, letI := (C p).datum; Wide (Z p).X (C p).scales.div)
-~~~
+- $( i : M \le \mathsf{ball} \thinspace 0 )$
+
+- $( A )$
+
+The conclusion is
+
+$$
+\mathsf{dep} \thinspace ( D + \theta ) \thinspace ( \mathsf{twist} \thinspace D \thinspace M ) \thinspace ( \mathsf{sub} \thinspace A ) = \mathsf{dep} \thinspace \theta \thinspace M \thinspace ( \mathsf{sub} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dep_deeper
+    (p : 0 ≤ D)
+    (i : M ≤ ball 0)
+    (A) :
+    dep (D + θ) (twist D M) (sub A) = dep θ M (sub A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSections"]
+    m1["TwoReadingsAgree"]
+    m2["BoundedFillingSections"]
+    m3["Lifts.Main"]
+    m4["Twins.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Twins.BoundedSections](../../../Twins/BoundedSections.lean) · [Lifts.TwoReadingsAgree](TwoReadingsAgree.lean) · [Lifts.BoundedFillingSections](BoundedFillingSections.lean) · [Lifts.Main](Main.lean) · [Twins.Main](../../../Twins/Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Forms | 2 | [Lifts/BasedLinesWide](BasedLinesWide.lean) → [Forms/Main](../Forms/Main.lean) |
 | Defs.lean | 1 | [Lifts/Defs](Defs.lean) → [RationalGenerators/Defs](../Defs.lean) |
 | Lech | 1 | [Lifts/BasedLinesWide](BasedLinesWide.lean) → [Lech/GaussValues](../../Lech/GaussValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

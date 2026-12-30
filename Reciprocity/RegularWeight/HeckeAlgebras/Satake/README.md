@@ -16,17 +16,52 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Au
 
 [Satake/Integrality](Integrality.lean) → [TotallyComplexCohomology/PrincipalLevel](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/PrincipalLevel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L219) at line 219
+## Statement of `P_blk`
 
-~~~lean
-theorem satakeIntegralityIsobaric_holds : SatakeIntegralityIsobaric₂ := fun E _ _ S a b φ h _ _ => ⟨SatakeIntegralityIsobaric.sat_integral φ h, fun θ' h1 h2 => SatakeIntegralityIsobaric.sat_iso φ h θ' h…
-~~~
+In this directory, [Satake.IwahoriSatake](IwahoriSatake.lean#L174) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaCosets.lean](IwasawaCosets.lean#L1384) at line 1384
+- $\lbrace g : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace ( a + b ) ) \thinspace w \rbrace$
 
-~~~lean
-theorem levi_holds : Levi :=
-~~~
+- $( \mathsf{hg} : g \in \mathsf{parJ} \thinspace ( \mathsf{Fv} \thinspace F \thinspace w ) \thinspace ( a + b ) \thinspace a )$
+
+The conclusion is
+
+$$
+\exists A \thinspace B \thinspace u , g = \mathsf{gB} \thinspace A \thinspace B \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_blk
+    {g : GLv (Fin (a + b)) w}
+    (hg : g ∈ parJ (Fv F w) (a + b) a) :
+    ∃ A B u, g = gB A B u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamificationBound"]
+    m1["IwahoriSatake"]
+    m2["IwahoriDoubleCosets"]
+    m3["LocalFieldParahorics"]
+    m4["FunctionComparison"]
+    m5["GaloisStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Satake.RamificationBound](RamificationBound.lean) · [Satake.IwahoriSatake](IwahoriSatake.lean) · [Satake.IwahoriDoubleCosets](IwahoriDoubleCosets.lean) · [ParahoricTypes.LocalFieldParahorics](../../../../Functoriality/SmallRank/PadicGroups/ParahoricTypes/LocalFieldParahorics.lean) · [Eigensystems.FunctionComparison](../../AutomorphicForms/Eigensystems/FunctionComparison.lean) · [IwahoriLevel.GaloisStatements](../../AutomorphicForms/IwahoriLevel/GaloisStatements.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [Satake/Purity](Purity.lean) → [RegularElements/BigImageBaseChange](../../GaloisRepresentations/RegularElements/BigImageBaseChange.lean) |
 | PadicGroups | 3 | [Satake/RamificationBound](RamificationBound.lean) → [SupercuspidalTypes/Statements](../../PadicGroups/SupercuspidalTypes/Statements.lean) |
 | Assembly | 2 | [Satake/Purity](Purity.lean) → [LocalGlobalCompatibility/GaloisPointsFromVanishing](../../Assembly/LocalGlobalCompatibility/GaloisPointsFromVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

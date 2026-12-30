@@ -16,17 +16,55 @@ One exit from this directory is [TraceExtension](TraceExtension.lean), imported 
 
 [Lefschetz/TraceExtension](TraceExtension.lean) → [DelignePurity/TraceDuality](../../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/TraceDuality.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceExtension.lean](TraceExtension.lean#L1012) at line 1012
+## Statement of `mem_van`
 
-~~~lean
-theorem finiteLevel_concentration_aux (Λ : Type) [CommRing Λ] (n : ℕ) [Coef Λ l n] (U : X.Opens) (I : Type) [Fintype I] (c : I → IntegralCorrespondence f)
-~~~
+In this directory, [Lefschetz.Kunneth](Kunneth.lean#L469) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kunneth.lean](Kunneth.lean#L1439) at line 1439
+- $[ \mathsf{IsAffine} \thinspace X ]$
 
-~~~lean
-theorem lefschetz_alternating_trace_field {t : EtaleHypercohomology (done Λ X) (2 * d) →ₗ[Λ] Λ} (ht : Perfect t) {c : C ⟶ X} [IsFinite c] {γ : C ⟶ X}
-~~~
+- $\lbrace p : X \rbrace$
+
+- $\lbrace t : \Gamma ( X , \top ) \rbrace$
+
+The conclusion is
+
+$$
+t \in \mathsf{van} \thinspace p \leftrightarrow p \notin X . \mathsf{basicOpen} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_van
+    [IsAffine X]
+    {p : X}
+    {t : Γ(X, ⊤)} :
+    t ∈ van p ↔ p ∉ X.basicOpen t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositionMaps"]
+    m1["Kunneth"]
+    m2["Defs"]
+    m3["FreeUpToTorsion"]
+    m4["TraceFormula"]
+    m5["KunnethDegreeOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lefschetz.CompositionMaps](CompositionMaps.lean) · [Lefschetz.Kunneth](Kunneth.lean) · [Lefschetz.Defs](Defs.lean) · [Lefschetz.FreeUpToTorsion](FreeUpToTorsion.lean) · [Lefschetz.TraceFormula](TraceFormula.lean) · [AbelianVarieties.KunnethDegreeOne](../../../../Results/AllFields/AbelianVarieties/KunnethDegreeOne.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardLefschetz | 7 | [Lefschetz/Kunneth](Kunneth.lean) → [PicardLefschetz/AffineLineHomotopy](../PicardLefschetz/AffineLineHomotopy.lean) |
 | WeilCohomology | 7 | [Lefschetz/GeometricFrobenius](GeometricFrobenius.lean) → [WeilCohomology/EtalePropertiesLemmas](../WeilCohomology/EtalePropertiesLemmas.lean) |
 | Duality | 5 | [Lefschetz/TraceFormula](TraceFormula.lean) → [Duality/AffineSpaceOverLine](../Duality/AffineSpaceOverLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

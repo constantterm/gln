@@ -16,17 +16,48 @@ One exit from this directory is [ExistsPositiveOrder](ExistsPositiveOrder.lean),
 
 [Places/ExistsPositiveOrder](ExistsPositiveOrder.lean) → [PlaceExtensions/FundamentalEquality](../../Theorems/Curves/PlaceExtensions/FundamentalEquality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistsPositiveOrder.lean](ExistsPositiveOrder.lean#L33) at line 33
+## Statement of `rowMain`
 
-~~~lean
-theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) :
-~~~
+In this directory, [Places.OrderZeroIff](OrderZeroIff.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderZeroIff.lean](OrderZeroIff.lean#L37) at line 37
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} (hf : f ≠ 0) :
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+The conclusion is
+
+$$
+v . \mathsf{ord} \thinspace f = 0 \leftrightarrow v . \mathsf{adicValuation} \thinspace f = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowMain
+    {f : F}
+    (hf : f ≠ 0) :
+    v.ord f = 0 ↔ v.adicValuation f = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["OrderZeroIff"]
+    m2["OpenCommand"]
+    m3["FundamentalEquality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [Places.OrderZeroIff](OrderZeroIff.lean) · [Proofs.OpenCommand](../OpenCommand.lean) · [PlaceExtensions.FundamentalEquality](../../Theorems/Curves/PlaceExtensions/FundamentalEquality.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 13 | [Places/ExistsPositiveOrder](ExistsPositiveOrder.lean) → [PlaceExtensions/FundamentalEquality](../../Theorems/Curves/PlaceExtensions/FundamentalEquality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

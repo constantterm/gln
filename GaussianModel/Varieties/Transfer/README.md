@@ -16,17 +16,45 @@ One exit from this directory is [MatrixAction](MatrixAction.lean), imported by [
 
 [Transfer/MatrixAction](MatrixAction.lean) → [Pascal/Main](../Pascal/Main.lean) → … 4 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [MatrixAction.lean](MatrixAction.lean#L137) at line 137
+## Statement of `mem_jets`
 
-~~~lean
-theorem compare {ι ι' : I → Type} [∀ i, Fintype (ι i)] [∀ i, Fintype (ι' i)] {q : ∀ i, J → Matrix (ι i) (ι' i) B} {V W : I → Type} [∀ i, Fintype (V i)] [∀ i, Fintype (W i)]
-~~~
+In this directory, [Transfer.Hilbert](Hilbert.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L29) at line 29
+- $\lbrace \kappa \rbrace$
 
-~~~lean
-class HasLine : Prop where
-~~~
+The conclusion is
+
+$$
+\kappa \in \mathsf{jets} \thinspace \tau \thinspace k \leftrightarrow \kappa . \mathsf{degree} \lt k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_jets
+    {κ} :
+    κ ∈ jets τ k ↔ κ.degree < k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorFormula"]
+    m1["Hilbert"]
+    m2["ApproximateIsomorphism"]
+    m3["SectionsOfVariety"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Transfer.TaylorFormula](TaylorFormula.lean) · [Transfer.Hilbert](Hilbert.lean) · [Transfer.ApproximateIsomorphism](ApproximateIsomorphism.lean) · [Transfer.SectionsOfVariety](SectionsOfVariety.lean)
 
 ## Files here
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibre | 3 | [Transfer/Main](Main.lean) → [Fibre/Residues](../Fibre/Residues.lean) |
 | CycleClasses | 2 | [Transfer/Main](Main.lean) → [CycleClasses/BaseChange](../CycleClasses/BaseChange.lean) |
 | Heart | 2 | [Transfer/FactorLatticeTerm](FactorLatticeTerm.lean) → [Translation/VectorFields](../Heart/Translation/VectorFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

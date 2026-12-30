@@ -16,17 +16,48 @@ One exit from this directory is [SemilinearReduction](SemilinearReduction.lean),
 
 [FoxCalculus/SemilinearReduction](SemilinearReduction.lean) → [EigensectionClasses/BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilinearReduction.lean](SemilinearReduction.lean#L70) at line 70
+## Statement of `binomialMonomial_zero`
 
-~~~lean
-theorem mk_eq_semilinearReduction (act : OpenInertiaAction p h) (U : padicInertiaSubgroup p → Matrix (Fin N) (Fin N) (padicIntMvPowerSeries p h))
-~~~
+In this directory, [FoxCalculus.ScalarModule](ScalarModule.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [ActionMatrixDefs.lean](ActionMatrixDefs.lean#L69) at line 69
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem binomialMonomial_action_eq_openActionSubst (hP : Pair p ρ V act ab) (σ : H0) (hσ : (σ : padicInertiaSubgroup p) ∈ act.G) {v : F}
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialMonomial_zero :
+    th p (0 : Fin h → ℤ_[p]) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsAndModules"]
+    m1["ScalarModule"]
+    m2["HomCoordinates"]
+    m3["CrossedMapUniqueness"]
+    m4["Substitution"]
+    m5["TorsionPointJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebraModules.IdealsAndModules](../../IwasawaAlgebraModules/IdealsAndModules.lean) · [FoxCalculus.ScalarModule](ScalarModule.lean) · [FreeProPGroups.HomCoordinates](../../HodgeTateWeightsFreeProP/FreeProPGroups/HomCoordinates.lean) · [FoxCalculus.CrossedMapUniqueness](CrossedMapUniqueness.lean) · [FoxCalculus.Substitution](Substitution.lean) · [SemisimpleJets.TorsionPointJets](../../SenOperatorWeights/SemisimpleJets/TorsionPointJets.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorWeights | 8 | [FoxCalculus/ActionMatrixDefs](ActionMatrixDefs.lean) → [Abelianisation/Forms](../../SenOperatorWeights/Abelianisation/Forms.lean) |
 | ClosedSurfaceGroups | 7 | [FoxCalculus/Main](Main.lean) → [ModuleJets/Main](../../ClosedSurfaceGroups/ModuleJets/Main.lean) |
 | MetabelianJets | 7 | [FoxCalculus/ActionMatrixDefs](ActionMatrixDefs.lean) → [Abelianisation/Forms](../../MetabelianJets/SenOperatorWeights/Abelianisation/Forms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [TwistWeightOne](TwistWeightOne.lean), imported 
 
 [StableChains/TwistWeightOne](TwistWeightOne.lean) → [StableChains/TwistWeightOne](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/StableChains/TwistWeightOne.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistWeightOne.lean](TwistWeightOne.lean#L35) at line 35
+## Statement of `cj_inv_cj_apply`
 
-~~~lean
-theorem sc_twist {X : Ctx p} {M : Mod X} (y : Sym M M) (c : Fin M.h → ℂ_[p]) (hc : M.FormHasWeight 1 c) :
-~~~
+In this directory, [StableChains.SemilinearMatrix02](SemilinearMatrix02.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseGroup.lean](BaseGroup.lean#L23) at line 23
+$$
+( e : \mathbf{N1}_{2} \thinspace A )
+$$
 
-~~~lean
-theorem sc_b0 (hI : In p) {X : Ctx p} (A : Arith X) (hn : 2 ≤ X.n) : Nonempty (sc_B0 A) := by
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace e^{-1} \thinspace ( \mathsf{cj} \thinspace e \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_inv_cj_apply
+    (e : ArithSemidirectProduct₂ A)
+    (v : X.F) :
+    cj e⁻¹ (cj e v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedFormWeight"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.StableChains.SemilinearMatrix02"]
+    m2["ActionOnForms02"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.StableChains.SemilinearMatrix02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[StableChains.TwistedFormWeight](TwistedFormWeight.lean) · [StableChains.SemilinearMatrix02](SemilinearMatrix02.lean) · [StableChains.ActionOnForms02](ActionOnForms02.lean) · [StableChains.SemilinearMatrix02](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/StableChains/SemilinearMatrix02.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main02.lean | 1 | [StableChains/Main02](Main02.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 1 | [StableChains/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
 | TowerBranchPoint | 1 | [StableChains/BaseLevel](BaseLevel.lean) → [ModulesAndCusps/KernelChains](../../TowerBranchPoint/ModulesAndCusps/KernelChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

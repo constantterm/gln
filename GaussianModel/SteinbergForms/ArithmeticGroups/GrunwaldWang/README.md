@@ -16,17 +16,56 @@ One exit from this directory is [SignCondition](SignCondition.lean), imported by
 
 [GrunwaldWang/SignCondition](SignCondition.lean) → [Spin/Twist](../../TrueCovers/Spin/Twist.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SignCondition.lean](SignCondition.lean#L32) at line 32
+## Statement of `of_pow_two`
 
-~~~lean
-theorem Statement.Eigenform.IsSteinberg.unsigned {f : Eigenform n F D} (s : f.IsSteinberg) (A : Adeles F D ≃+* Full D)
-~~~
+In this directory, [GrunwaldWang.Local](Local.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L96) at line 96
+- $( \mathsf{two} : \neg \mathsf{IsSquare} \thinspace ( 2 : K ) )$
 
-~~~lean
-theorem pow_of_two (two : ¬IsSquare (2 : K)) : ∃ b, b ^ n = a ∨ 8 ∣ n ∧ b ^ n * 2 ^ (n / 2) = a := by
-~~~
+- $( k : \mathbb{N} )$
+
+- $\lbrace x : \mathbf{N1} \thinspace K \thinspace ( - 1 ) \thinspace 0 \rbrace$
+
+- $( h : ( x^{( 2^{k} )} ) . \mathsf{im} = 0 )$
+
+Here $\mathbf{N1}$ denotes `QuadraticAlgebra`.
+
+The conclusion is
+
+$$
+x . \mathsf{re} \cdot x . \mathsf{im} = 0 \lor 2 \le k \land x . \mathsf{re}^{2} = x . \mathsf{im}^{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_pow_two
+    (two : ¬IsSquare (2 : K))
+    (k : ℕ)
+    {x : QuadraticAlgebra K (-1) 0}
+    (h : (x ^ 2 ^ k).im = 0) :
+    x.re * x.im = 0 ∨ 2 ≤ k ∧ x.re ^ 2 = x.im ^ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Global"]
+    m1["Local"]
+    m2["NormForm"]
+    m3["GrunwaldWang"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GrunwaldWang.Global](Global.lean) · [GrunwaldWang.Local](Local.lean) · [QuadraticCharacter.NormForm](../../../Ramanujan/BaseChange/QuadraticCharacter/NormForm.lean) · [ArithmeticGroups.GrunwaldWang](../GrunwaldWang.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 1 | [GrunwaldWang/SignCondition](SignCondition.lean) → [Eigenform/Defs](../../Crossing/Eigenform/Defs.lean) |
 | GrunwaldWang.lean | 1 | [GrunwaldWang/Local](Local.lean) → [ArithmeticGroups/GrunwaldWang](../GrunwaldWang.lean) |
 | TrueCovers | 1 | [GrunwaldWang/SignCondition](SignCondition.lean) → [Spin/Twist](../../TrueCovers/Spin/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

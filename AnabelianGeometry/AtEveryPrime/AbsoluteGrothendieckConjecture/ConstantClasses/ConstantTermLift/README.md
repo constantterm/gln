@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [ConstantTermLift/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `lt_main_atEveryPrime`
 
-~~~lean
-theorem lt_main_atEveryPrime (p : ℕ) [Fact p.Prime] : Lft_Cut_atEveryPrime p := by
-~~~
+In this directory, [ConstantTermLift.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTermEigenvectors.lean](ConstantTermEigenvectors.lean#L11) at line 11
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem senOperator_origin_on_eigenvector_atEveryPrime (hp3 : 2 ≤ p) (hJ : ThetaEigenvalueOnJetsAtEveryPrime p) {d e : ℕ} {act : OpenInertiaAction p (d + 1 + e)} {c up U T}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Lft_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    Lft_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantTermEigenvectors"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.ConstantTermLift.Main"]
+    m2["StepStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.ConstantTermLift.Main"]
+    m4["NoPersistentClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantTermLift.ConstantTermEigenvectors](ConstantTermEigenvectors.lean) · [ConstantTermLift.Main](Main.lean) · [ConstantClasses.StepStatements](../StepStatements.lean) · [ConstantTermLift.Main](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/ConstantTermLift/Main.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusBound | 1 | [ConstantTermLift/ConstantTermEigenvectors](ConstantTermEigenvectors.lean) → [WeightOneConstantTerms/Recovery](../../GenusBound/WeightOneConstantTerms/Recovery.lean) |
 | Nonpersistence | 1 | [ConstantTermLift/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

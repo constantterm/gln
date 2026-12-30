@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FormalDegree/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_Kg_iff_mem_KO`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.d7Join_holds : ArtinGalois.EllipticWhittakerLocal.D7Join := by
-~~~
+In this directory, [FormalDegree.FrobeniusReciprocity](FrobeniusReciprocity.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orthogonality.lean](Orthogonality.lean#L201) at line 201
+- $\lbrace g : x . G \thinspace n \rbrace$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.d7Orth_holds : ArtinGalois.EllipticWhittakerLocal.D7Orth := by
-~~~
+Here $\mathbf{N1}$ denotes `IntegralPointsGL`.
+
+The conclusion is
+
+$$
+g \in \mathsf{Kg} \thinspace x \thinspace n \leftrightarrow g \in \mathbf{N1} \thinspace x \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Kg_iff_mem_KO
+    {g : x.G n} :
+    g ∈ Kg x n ↔ g ∈ IntegralPointsGL x n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSchurOrthogonality"]
+    m1["FrobeniusReciprocity"]
+    m2["Topology"]
+    m3["SmoothIrreducible"]
+    m4["WhittakerPairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormalDegree.FiniteSchurOrthogonality](FiniteSchurOrthogonality.lean) · [FormalDegree.FrobeniusReciprocity](FrobeniusReciprocity.lean) · [AdelicGroups.Topology](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/Topology.lean) · [CompactInduction.SmoothIrreducible](../CompactInduction/SmoothIrreducible.lean) · [FormalDegree.WhittakerPairing](WhittakerPairing.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [FormalDegree/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | TraceFormula | 1 | [FormalDegree/KirillovVectors](KirillovVectors.lean) → [LocalComparison/InertGroup](../../TraceFormula/LocalComparison/InertGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

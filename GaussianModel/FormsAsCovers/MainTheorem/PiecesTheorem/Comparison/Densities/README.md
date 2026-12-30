@@ -16,17 +16,56 @@ One exit from this directory is [ScaleBound](ScaleBound.lean), imported by [Comp
 
 [Densities/ScaleBound](ScaleBound.lean) → [Boxes/GenericBoxComparison](../Boxes/GenericBoxComparison.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ScaleBound.lean](ScaleBound.lean#L17) at line 17
+## Statement of `exists_narrow`
 
-~~~lean
-theorem scale_le : g.scale ≤ 6 := by
-~~~
+In this directory, [Densities.Cutoff](Cutoff.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RoundTestDensities.lean](RoundTestDensities.lean#L88) at line 88
+- $\lbrace W \rbrace$
 
-~~~lean
-theorem exists_covers (abs : LanglandsGroupTheory.IsAbsolute V) (isTrue : Λ.IsTrue (Period.Fast.ordinary L n)) (frob : Close.AreFrobenius Λ Fr) (rank : 2 ≤ frank n) (tame : Tests.Cusp.IsTame N φ)
-~~~
+- $( c : \mathsf{Continuous} \thinspace \psi )$
+
+- $( \mathsf{ne} : \psi \ne 0 )$
+
+- $( h : \mathsf{IsPlateau} \thinspace \psi \thinspace W )$
+
+The conclusion is
+
+$$
+\exists U , \mathsf{AreNarrow} \thinspace U \land U \thinspace \psi = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_narrow
+    {W}
+    (c : Continuous ψ)
+    (ne : ψ ≠ 0)
+    (h : IsPlateau ψ W) :
+    ∃ U, AreNarrow U ∧ U ψ = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffsOnFactors"]
+    m1["Cutoff"]
+    m2["Density"]
+    m3["CoarseDensity"]
+    m4["RoundTestDensities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Densities.CutoffsOnFactors](CutoffsOnFactors.lean) · [Densities.Cutoff](Cutoff.lean) · [Fibres.Density](../../../Fibres/Density.lean) · [Refinement.CoarseDensity](../../../Fibres/Refinement/CoarseDensity.lean) · [Densities.RoundTestDensities](RoundTestDensities.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Divisors | 1 | [Densities/RoundTestDensities](RoundTestDensities.lean) → [Divisors/PulledBackBands](../Divisors/PulledBackBands.lean) |
 | Rays | 1 | [Densities/RoundTestDensities](RoundTestDensities.lean) → [Rays/RaysForAllCovers](../Rays/RaysForAllCovers.lean) |
 | RoundTests | 1 | [Densities/RoundTestDensities](RoundTestDensities.lean) → [RoundTests/DoubleTestSpecialFibre](../RoundTests/DoubleTestSpecialFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

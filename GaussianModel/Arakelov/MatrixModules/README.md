@@ -16,17 +16,43 @@ One exit from this directory is [SiteScale](SiteScale.lean), imported by [Arakel
 
 [MatrixModules/SiteScale](SiteScale.lean) → [Spectrum/BothHardnesses](../Spectrum/BothHardnesses.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SiteScale.lean](SiteScale.lean#L141) at line 141
+## Statement of `scalar_on`
 
-~~~lean
-theorem hasSwaps (h : (Neutral : Class L).HasSwaps) : (Neutral : Class (Merged L)).HasSwaps := fun g _ c fix _ _ X ε p =>
-~~~
+In this directory, [MatrixModules.RowFiniteMatrices](RowFiniteMatrices.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixEntries.lean](MatrixEntries.lean#L175) at line 175
+- $( a : A )$
 
-~~~lean
-theorem exists_legs {ι : Type} [Finite ι] {P : ι → (τ → A) → Prop} [∀ j, SumClosed (P j)] {x : ι → Legs τ A} {S} (h : ∀ j, x j ∈ sized (P j) S) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{scalar} \thinspace a : \mathsf{Rows} \thinspace ( \Lambda \to n ) \thinspace A ) \in \mathsf{lying} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scalar_on
+    (a : A) :
+    (scalar a : Rows (Λ → n) A) ∈ lying S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowFiniteMatrices"]
+    m1["Defs"]
+    m2["MatrixReindexing"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MatrixModules.RowFiniteMatrices](RowFiniteMatrices.lean) · [MatrixModules.Defs](Defs.lean) · [MatrixModules.MatrixReindexing](MatrixReindexing.lean)
 
 ## Files here
 
@@ -77,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 2 | [MatrixModules/MatrixEntries](MatrixEntries.lean) → [CycleModels/InfinitePlace](../Currents/CycleModels/InfinitePlace.lean) |
 | Digits | 2 | [MatrixModules/Realisation](Realisation.lean) → [Digits/AdmissibleNumbers](../Digits/AdmissibleNumbers.lean) |
 | Eigenspaces | 2 | [MatrixModules/LegsAndSites](LegsAndSites.lean) → [Eigenspaces/FrameExchange](../Eigenspaces/FrameExchange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

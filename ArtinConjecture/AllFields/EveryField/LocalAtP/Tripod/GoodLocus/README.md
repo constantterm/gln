@@ -16,17 +16,49 @@ One exit from this directory is [LocalSmoothness](LocalSmoothness.lean), importe
 
 [GoodLocus/LocalSmoothness](LocalSmoothness.lean) → [Tripod/GoodPoints](../GoodPoints.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LocalSmoothness.lean](LocalSmoothness.lean#L195) at line 195
+## Statement of `pars_X_eq_pv`
 
-~~~lean
-theorem plainLocalToUniversal_pv (q) : plainLocalToUniversal O D J n (pv D O q) = parameters₂ (uP O D J n) q := by cases q <;> exact Smo.plainLocalToUniversal_X _
-~~~
+In this directory, [GoodLocus.LocalSmoothness](LocalSmoothness.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Openness.lean](Openness.lean#L111) at line 111
+- $( q )$
 
-~~~lean
-theorem good_comap_figureAlgHom {𝔭 : Ideal (PlainUniversalRing O D J n)} (g : Good S d 𝔭) (h : IsFigure d Q Z e) (z : ∀ q, parameters₂ (uP O D J n) q ∈ 𝔭 ↔ q ∈ Z) : Good S 0 (𝔭.comap (figureAlgHom O D d…
-~~~
+Here $\mathbf{N1}$ denotes `nonvanishingParameterHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace O \thinspace Z \thinspace ( \mathsf{Ser} . X \thinspace O \thinspace q ) = \mathsf{pv} \thinspace D \thinspace O \thinspace q . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pars_X_eq_pv
+    (q) :
+    nonvanishingParameterHom D O Z (Ser.X O q) = pv D O q.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothMaps"]
+    m1["LocalSmoothness"]
+    m2["LocalCharacterPolydisc"]
+    m3["LocalSecondCohomology"]
+    m4["GoodPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.SmoothMaps](../../../RankInduction/SmoothMaps.lean) · [GoodLocus.LocalSmoothness](LocalSmoothness.lean) · [Complexes.LocalCharacterPolydisc](../../../RankInduction/Complexes/LocalCharacterPolydisc.lean) · [Smoothness.LocalSecondCohomology](../../ParallelSolutions/Smoothness/LocalSecondCohomology.lean) · [Tripod.GoodPoints](../GoodPoints.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GoodPoints.lean | 2 | [GoodLocus/LocalSmoothness](LocalSmoothness.lean) → [Tripod/GoodPoints](../GoodPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

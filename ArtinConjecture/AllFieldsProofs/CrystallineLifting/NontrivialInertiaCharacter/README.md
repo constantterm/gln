@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [NontrivialInertiaCharacter/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `cyclotomicCharacter_conj₅`
 
-~~~lean
-theorem exists_ne_one {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) [H.Normal] (s : Γ p)
-~~~
+In this directory, [NontrivialInertiaCharacter.Main](Main.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( s \thinspace g : \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{epsL} \thinspace ( s^{-1} \cdot g \cdot s ) = \mathsf{epsL} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicCharacter_conj₅
+    (s g : Γ p) :
+    epsL (s⁻¹ * g * s) = epsL g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialFibre"]
+    m1["Main"]
+    m2["Weights"]
+    m3["Statement"]
+    m4["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialDiagonalisability.SpecialFibre](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/SpecialFibre.lean) · [NontrivialInertiaCharacter.Main](Main.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [NontrivialInertiaCharacter/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

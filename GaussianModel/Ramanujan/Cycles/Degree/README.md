@@ -16,17 +16,49 @@ One exit from this directory is [Points](Points.lean), imported by [Degeneration
 
 [Degree/Points](Points.lean) → [HyperplaneSection/Degree](../../../ArthurParameters/Degeneration/HyperplaneSection/Degree.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L119) at line 119
+## Statement of `exists_point`
 
-~~~lean
-theorem number_space {σ : Type} [Finite σ] {x : (space k σ).Point} (h : IsBot x) : x.number (.replicate (Nat.card σ - 1) (1 : ℤ)) = 1 := by
-~~~
+In this directory, [Degree.Points](Points.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L81) at line 81
+- $( x : X . \mathsf{Point} )$
 
-~~~lean
-theorem degree_prod_chern (o : V.IsCoherentSupportedIn (C.dom ρ c)) (e : ∀ x ∈ X.supp V, φ x (c x) = b) {l : List X.G} (d : ∀ x ∈ X.supp V, x.dim ≤ l.length) :
-~~~
+The conclusion is
+
+$$
+\exists y , x \le y \land \mathsf{IsMax} \thinspace y \land \forall m , C . \mathsf{point} \thinspace \rho \thinspace x \thinspace m = C . \mathsf{gen} \thinspace \rho \thinspace y \thinspace ( C . \mathsf{spread} \thinspace \rho \thinspace x \thinspace m \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_point
+    (x : X.Point) :
+    ∃ y, x ≤ y ∧ IsMax y ∧ ∀ m, C.point ρ x m = C.gen ρ y (C.spread ρ x m y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Points"]
+    m2["ChangeOfCovering"]
+    m3["Main"]
+    m4["DirectImage"]
+    m5["Degree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Degree.Basic](Basic.lean) · [Degree.Points](Points.lean) · [Cycles.ChangeOfCovering](../ChangeOfCovering.lean) · [Jacobian.Main](../Jacobian/Main.lean) · [Degree.DirectImage](DirectImage.lean) · [HyperplaneSection.Degree](../../../ArthurParameters/Degeneration/HyperplaneSection/Degree.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeSign | 2 | [Degree/Points](Points.lean) → [HodgeSign/AdelicAction](../../HodgeSign/AdelicAction.lean) |
 | BlowUp | 1 | [Degree/Points](Points.lean) → [BlowUp/FibreDegree](../BlowUp/FibreDegree.lean) |
 | GramIntersectionMatrix | 1 | [Degree/Basic](Basic.lean) → [Excess/Zeros](../../GramIntersectionMatrix/Excess/Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [GaussPositions](GaussPositions.lean), imported 
 
 [Graph/GaussPositions](GaussPositions.lean) → [Atoms/Defs](../../Atoms/Defs.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussPositions.lean](GaussPositions.lean#L147) at line 147
+## Statement of `mem_tile`
 
-~~~lean
-theorem prob_position [MeasurableSpace (G × SL(n, ℚ_[ℓ]))] {μ} (big : (10 * n) ^ 6 ≤ ℓ) (L : Embeds Γ) (spread : Spreads Γ μ) {C} (c : IsCompact C) (o : IsOpen B)
-~~~
+In this directory, [Graph.Tiling](Tiling.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmBump.lean](LogarithmBump.lean#L133) at line 133
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem exists_bump [NeZero q] (d : ‖a.det‖ = q) {y : Roots Cl} (F : Fit n r s ‖log (a.det • y)‖₊) (k : Fin n) : ∃ f : Pt n → Cl,
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{tile} \thinspace \Gamma \thinspace U \thinspace Z \thinspace k \leftrightarrow \exists \gamma \in \Gamma , \gamma . 1 \cdot h . 1 \in Z \land k^{-1} \cdot ( \gamma . 2 \cdot h . 2 ) \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tile
+    {h} :
+    h ∈ tile Γ U Z k ↔ ∃ γ ∈ Γ, γ.1 * h.1 ∈ Z ∧ k⁻¹ * (γ.2 * h.2) ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMean"]
+    m1["Tiling"]
+    m2["LawOfLargeNumbersSample"]
+    m3["Measure"]
+    m4["DeepForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ArithmeticGroups.LatticeMean](../../../ArithmeticGroups/LatticeMean.lean) · [Graph.Tiling](Tiling.lean) · [Weights.LawOfLargeNumbersSample](../../../../RankTwo/Foundations/Weights/LawOfLargeNumbersSample.lean) · [Weights.Measure](../../../../RankTwo/Foundations/Weights/Measure.lean) · [Graph.DeepForms](DeepForms.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Atoms | 4 | [Graph/GaussPositions](GaussPositions.lean) → [Atoms/Defs](../../Atoms/Defs.lean) |
 | Connectedness | 1 | [Graph/GaussPositions](GaussPositions.lean) → [Connectedness/SeparatingCoordinate](../Connectedness/SeparatingCoordinate.lean) |
 | GaussPointTypes | 1 | [Graph/GaussPositions](GaussPositions.lean) → [GaussPointTypes/PositionLaw](../../GaussPointTypes/PositionLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

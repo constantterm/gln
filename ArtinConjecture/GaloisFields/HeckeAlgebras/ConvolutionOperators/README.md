@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ConvolutionOperators/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mul_mul_mem_doubleCoset_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.convOpR_holds : ArtinGalois.Fam.ConvOpR := by
-~~~
+In this directory, [ConvolutionOperators.OperatorExistence](OperatorExistence.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorExistence.lean](OperatorExistence.lean#L108) at line 108
+$$
+( t \thinspace y \thinspace j \thinspace j^{\prime} : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem main : (∀ (w : AuxiliaryLevelPlace D n) (k : ℕ), ∃ t, LocPos D w.1 k t) ∧
-~~~
+- $( \mathsf{hj} : j \in U )$
+
+- $( \mathsf{hj}^{\prime} : j^{\prime} \in U )$
+
+The conclusion is
+
+$$
+j^{\prime} \cdot y \cdot j \in \mathsf{doubleCosetSet}_{5} \thinspace U \thinspace t \leftrightarrow y \in \mathsf{doubleCosetSet}_{5} \thinspace U \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mul_mem_doubleCoset_iff
+    (t y j j' : FiniteAdelicGL₁₁ D)
+    (hj : j ∈ U)
+    (hj' : j' ∈ U) :
+    j' * y * j ∈ doubleCosetSet₅ U t ↔ y ∈ doubleCosetSet₅ U t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalElements"]
+    m1["OperatorExistence"]
+    m2["LocalOperators"]
+    m3["OpenCompact"]
+    m4["Main"]
+    m5["PositiveExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConvolutionOperators.LocalElements](LocalElements.lean) · [ConvolutionOperators.OperatorExistence](OperatorExistence.lean) · [GaloisAction.LocalOperators](../../Families/GaloisAction/LocalOperators.lean) · [LevelSubgroups.OpenCompact](../../Families/LevelSubgroups/OpenCompact.lean) · [ConvolutionOperators.Main](Main.lean) · [LocalOperators.PositiveExistence](../../Families/LocalOperators/PositiveExistence.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [ConvolutionOperators/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Families | 1 | [ConvolutionOperators/OperatorExistence](OperatorExistence.lean) → [LocalOperators/PositiveExistence](../../Families/LocalOperators/PositiveExistence.lean) |
 | MonomialRestriction | 1 | [ConvolutionOperators/OperatorExistence](OperatorExistence.lean) → [MonomialRestriction/LocalGroup](../MonomialRestriction/LocalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

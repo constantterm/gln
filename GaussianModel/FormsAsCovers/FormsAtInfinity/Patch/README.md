@@ -16,17 +16,43 @@ One exit from this directory is [LeafPoint](LeafPoint.lean), imported by [FormsA
 
 [Patch/LeafPoint](LeafPoint.lean) → [DeepTube/PatchDivisor](../DeepTube/PatchDivisor.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeafPoint.lean](LeafPoint.lean#L86) at line 86
+## Statement of `Radial.primitive`
 
-~~~lean
-theorem exists_leaf : ∃ ε > 0, ∀ {c : Chain n} {b}, IsComplex K c → InPatch c ε b → ∃ x, Represents K b.toBallForms x := by
-~~~
+In this directory, [Patch.AxialHarmonicFunction](AxialHarmonicFunction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostEveryPlace.lean](AlmostEveryPlace.lean#L108) at line 108
+- $( h : \mathsf{Radial} \thinspace R \thinspace F )$
 
-~~~lean
-theorem almost_determinant_of_planar {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) :
-~~~
+The conclusion is
+
+$$
+\exists G , \mathsf{Radial} \thinspace R \thinspace G \land \mathsf{deriv} \thinspace G = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Radial.primitive
+    (h : Radial R F) :
+    ∃ G, Radial R G ∧ deriv G = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxialHarmonicFunction"]
+    m1["FlatFunctionMeanZero"]
+    m2["ConstantOnCurves"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Patch.AxialHarmonicFunction](AxialHarmonicFunction.lean) · [Patch.FlatFunctionMeanZero](FlatFunctionMeanZero.lean) · [Patch.ConstantOnCurves](ConstantOnCurves.lean)
 
 ## Files here
 
@@ -91,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Phase | 4 | [Patch/AlmostEveryPlace](AlmostEveryPlace.lean) → [Phase/Main](../Phase/Main.lean) |
 | Polarisation | 3 | [Patch/ComplexPlanarChain](ComplexPlanarChain.lean) → [Polarisation/GaussianPlanarChains](../Polarisation/GaussianPlanarChains.lean) |
 | MainTheorem | 2 | [Patch/ZonalHarmonics](ZonalHarmonics.lean) → [LocalTests/NewtonPotential](../../MainTheorem/FarBound/LongSheaves/LocalTests/NewtonPotential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

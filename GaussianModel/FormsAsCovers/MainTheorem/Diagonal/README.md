@@ -16,17 +16,47 @@ One exit from this directory is [ShtukaModels/Main](ShtukaModels/Main.lean), imp
 
 [ShtukaModels/Main](ShtukaModels/Main.lean) → [TotalSpace/AtlasTranslates](../Robustness/Assembly/TotalSpace/AtlasTranslates.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShtukaModels/Main.lean](ShtukaModels/Main.lean#L144) at line 144
+## Statement of `prod_le`
 
-~~~lean
-theorem true_square (k : T.HasSquare) : ∃ Γ₀ : Set (Special n), Γ₀.Countable ∧ ∀ Γ ⊇ Γ₀, Γ.Countable → ∀ C, ∀ᶠ B in k.counted.models, ∀ ⦃A⦄ (above : k.Above A B),
-~~~
+In this directory, [Diagonal.KernelUpperBound](KernelUpperBound.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShtukaModels/FibredCompositum.lean](ShtukaModels/FibredCompositum.lean#L173) at line 173
+- $\lbrace V \rbrace$
 
-~~~lean
-theorem exists_big {m} (mem : ∀ ψ : C.V, H.hom.exp ψ ∈ (A.piece m).V) {e : Fin 2 → C.V} (big : 0 < (C.chart.map (C.change H.hom)).variety.vol (Lower.cube e)) :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{prod} \thinspace L \thinspace Z \le V \leftrightarrow \forall u \in L , \forall \xi \in Z , T . \mathsf{mul} \thinspace u \thinspace \xi \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prod_le
+    {V} :
+    T.prod L Z ≤ V ↔ ∀ u ∈ L, ∀ ξ ∈ Z, T.mul u ξ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThickPoint"]
+    m1["KernelUpperBound"]
+    m2["KernelBounds"]
+    m3["Action"]
+    m4["Approximately<br/>ExactProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Diagonal.ThickPoint](ThickPoint.lean) · [Diagonal.KernelUpperBound](KernelUpperBound.lean) · [Diagonal.KernelBounds](KernelBounds.lean) · [Graded.Action](Graded/Action.lean) · [Cone.ApproximatelyExactProduct](../FarBound/LongSheaves/Cone/ApproximatelyExactProduct.lean)
 
 ## Subdirectories
 
@@ -92,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 8 | [ShtukaModels/FibredCompositum](ShtukaModels/FibredCompositum.lean) → [Terms/TupleOverCover](../PiecesTheorem/Terms/TupleOverCover.lean) |
 | Fibres | 1 | [LatticeTests/FiniteRelations](LatticeTests/FiniteRelations.lean) → [Refinement/UltrapowerAction](../Fibres/Refinement/UltrapowerAction.lean) |
 | Model | 1 | [RelativeFreeModule/BaseSections](RelativeFreeModule/BaseSections.lean) → [Frobenius/Main](../Model/Frobenius/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

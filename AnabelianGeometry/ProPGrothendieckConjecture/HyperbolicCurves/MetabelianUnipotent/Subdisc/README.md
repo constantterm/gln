@@ -16,17 +16,52 @@ One exit from this directory is [Domain](Domain.lean), imported by [HyperbolicCu
 
 [Subdisc/Domain](Domain.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Domain.lean](Domain.lean#L116) at line 116
+## Statement of `exists_weight_one_ne_zero_of_no_cusp`
 
-~~~lean
-theorem subdiscAutomorphismSubgroup_of_subdiscAnalyticVanishing (cd : ProPGrothendieck.HyperbolicCurves.SubdiscAnalyticVanishing) : ProPGrothendieck.HyperbolicCurves.SubdiscAutomorphismSubgroup := by
-~~~
+In this directory, [Subdisc.Scalars](Scalars.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeLine.lean](FreeLine.lean#L109) at line 109
+$$
+( \mathsf{tg} : A . \mathbf{N1}_{2} )
+$$
 
-~~~lean
-theorem subdiscAnalyticVanishing_holds : SubdiscAnalyticVanishing := by
-~~~
+- $( \mathsf{nc} : \forall V , \neg A . \mathsf{IsCuspPlace} \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `IsProPGroupOfCurve`.
+
+The conclusion is
+
+$$
+\exists l \thinspace u , A . \mathsf{HasWeight}_{2} \thinspace \top \thinspace 1 \thinspace l \land l \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weight_one_ne_zero_of_no_cusp
+    (tg : A.IsProPGroupOfCurve₂)
+    (nc : ∀ V, ¬ A.IsCuspPlace V) :
+    ∃ l u, A.HasWeight₂ ⊤ 1 l ∧ l u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalCocycles"]
+    m1["Scalars"]
+    m2["InnerElements"]
+    m3["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Propositions.FormalCocycles](../Propositions/FormalCocycles.lean) · [Subdisc.Scalars](Scalars.lean) · [Assembly.InnerElements](../../Assembly/InnerElements.lean) · [Assembly.Part05](../../Assembly/Part05.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Subdisc/Dichotomy](Dichotomy.lean) → [Assembly/Part05](../../Assembly/Part05.lean) |
 | CharacterDisc | 1 | [Subdisc/FreeLine](FreeLine.lean) → [CharacterDisc/ChangeOfGroup](../CharacterDisc/ChangeOfGroup.lean) |
 | OpenCurves | 1 | [Subdisc/Basic](Basic.lean) → [OpenCurves/LineThroughPoint](../OpenCurves/LineThroughPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Points](Points.lean), imported by [AbelianVarie
 
 [FormalGroup/Points](Points.lean) → [RelativeGroupLaw/JacobianInfinitesimalPointsTorsion](../../Theorems/AbelianVarieties/RelativeGroupLaw/JacobianInfinitesimalPointsTorsion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L476) at line 476
+## Statement of `constantCoeff_nthSeries`
 
-~~~lean
-theorem evalPoints_map (ψ : Hom F G) (φ : S →ₐ[R] S') (hJ : J.FG)
-~~~
+In this directory, [FormalGroup.EndomorphismRing](EndomorphismRing.lean#L985) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L356) at line 356
+- $( F : \mathsf{MvFormalGroup} \thinspace g \thinspace R )$
 
-~~~lean
-theorem nthSeries_succ (F : MvFormalGroup g R) (n : ℕ) : F.nthSeries (n + 1) = fun i =>
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall i , ( F . \mathsf{nthSeries} \thinspace n \thinspace i ) . \mathsf{constantCoeff} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_nthSeries
+    (F : MvFormalGroup g R)
+    (n : ℕ) :
+    ∀ i, (F.nthSeries n i).constantCoeff = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["EndomorphismRing"]
+    m2["Inverse"]
+    m3["FormalGroupAlongSection"]
+    m4["Points"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FormalGroup.Basic](Basic.lean) · [FormalGroup.EndomorphismRing](EndomorphismRing.lean) · [FormalGroup.Inverse](Inverse.lean) · [AbelianSchemes.FormalGroupAlongSection](../AbelianSchemes/FormalGroupAlongSection.lean) · [FormalGroup.Points](Points.lean)
 
 ## Files here
 
@@ -48,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 7 | [FormalGroup/Points](Points.lean) → [RelativeGroupLaw/JacobianInfinitesimalPointsTorsion](../../Theorems/AbelianVarieties/RelativeGroupLaw/JacobianInfinitesimalPointsTorsion.lean) |
 | AbelianSchemes | 1 | [FormalGroup/Basic](Basic.lean) → [AbelianSchemes/FormalGroupAlongSection](../AbelianSchemes/FormalGroupAlongSection.lean) |
 | CerednikDrinfeld | 1 | [FormalGroup/Inverse](Inverse.lean) → [CerednikDrinfeld/SpecialFormalModule](../CerednikDrinfeld/SpecialFormalModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

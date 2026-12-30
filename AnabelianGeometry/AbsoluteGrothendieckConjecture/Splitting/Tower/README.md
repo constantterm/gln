@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Tower/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `tw_th_zero`
 
-~~~lean
-theorem tw_Tow (p : ℕ) [Fact p.Prime] : UniformWeightSurfaceGroups.SubAuxiliaryStatement p → UniformWeightSurfaceGroups.SymAuxiliaryStatement p → UniformWeightSurfaceGroups.TowerProperty p := by
-~~~
+In this directory, [Tower.FloorExistence](FloorExistence.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableQuotient.lean](StableQuotient.lean#L9) at line 9
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tw_quo (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.WeightTowerSplitting.Quo_Cut p := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_th_zero
+    {h : ℕ} :
+    th p (0 : Fin h → ℤ_[p]) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Floors"]
+    m1["FloorExistence"]
+    m2["GroupElements"]
+    m3["Forms"]
+    m4["RankLowerBound"]
+    m5["QuotientAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tower.Floors](Floors.lean) · [Tower.FloorExistence](FloorExistence.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [Abelianisation.Forms](../../SenOperatorWeights/Abelianisation/Forms.lean) · [Tower.RankLowerBound](RankLowerBound.lean) · [Tower.QuotientAction](QuotientAction.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Tower/GaloisStability](GaloisStability.lean) → [Assembly/SplittingConclusion](../Assembly/SplittingConclusion.lean) |
 | TransferStatements.lean | 2 | [Tower/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
 | UniformWeights | 1 | [Tower/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../../UniformWeights/TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

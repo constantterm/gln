@@ -16,17 +16,51 @@ One exit from this directory is [HypothesisReductions](HypothesisReductions.lean
 
 [FamilyHypotheses/HypothesisReductions](HypothesisReductions.lean) → [BlockIdempotents/BernsteinMaximalCompact](../../HeckeAlgebras/BlockIdempotents/BernsteinMaximalCompact.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesisReductions.lean](HypothesisReductions.lean#L19) at line 19
+## Statement of `mem_iff`
 
-~~~lean
-def OldformPropertyOfStrongMultOne : Prop := StrongMultiplicityOneHypothesis → (∃ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r) → ComplexOldformProperty
-~~~
+In a related module on the import path, [ControlTheorem.FiniteIndexLevels](../../Families/ControlTheorem/FiniteIndexLevels.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HypothesisImplications.lean](HypothesisImplications.lean#L5) at line 5
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-def LiftIn : Prop := OpsIn2 ∧ GalStabIn ∧ IwasawaCompleteForOpenIdeals ∧ OpenFin
-~~~
+The conclusion is
+
+$$
+g \in U^{\prime} \leftrightarrow \forall w , \mathsf{atW} \thinspace D \thinspace w \thinspace g \in \mathsf{Uw} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_iff
+    (g : FiniteAdelicGL₁₁ D) :
+    g ∈ U' ↔ ∀ w, atW D w g ∈ Uw w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classical<br/>CoefficientSystem"]
+    m1["FiniteIndexLevels"]
+    m2["FiniteModelCases"]
+    m3["IntegralFormControl"]
+    m4["RestrictionLeftInverse"]
+    m5["TorsionFreeSubgroup"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FamilyHypotheses.ClassicalCoefficientSystem](ClassicalCoefficientSystem.lean) · [ControlTheorem.FiniteIndexLevels](../../Families/ControlTheorem/FiniteIndexLevels.lean) · [FamilyHypotheses.FiniteModelCases](FiniteModelCases.lean) · [HidaControl.IntegralFormControl](../../Families/HidaControl/IntegralFormControl.lean) · [ControlTheorem.RestrictionLeftInverse](../../Families/ControlTheorem/RestrictionLeftInverse.lean) · [CohomologyFiniteness.TorsionFreeSubgroup](../../Families/CohomologyFiniteness/TorsionFreeSubgroup.lean)
 
 ## Files here
 
@@ -83,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 5 | [FamilyHypotheses/SphericalAndToral](SphericalAndToral.lean) → [ToralDimension/Main](../../PadicGroups/ToralDimension/Main.lean) |
 | SolubleLayers | 3 | [FamilyHypotheses/BiinvariantBlockIdempotent](BiinvariantBlockIdempotent.lean) → [PrincipalBlocks/Main](../../../SolubleLayers/AutomorphicForms/PrincipalBlocks/Main.lean) |
 | AutomorphicForms | 2 | [FamilyHypotheses/HypothesisReductions](HypothesisReductions.lean) → [AlgebraicCentralCharacter/PadicAvatar](../../AutomorphicForms/AlgebraicCentralCharacter/PadicAvatar.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

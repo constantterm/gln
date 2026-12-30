@@ -16,17 +16,47 @@ One exit from this directory is [RestrictionEquivariance](RestrictionEquivarianc
 
 [SectionToBlock/RestrictionEquivariance](RestrictionEquivariance.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionEquivariance.lean](RestrictionEquivariance.lean#L28) at line 28
+## Statement of `binomial_constantCoeff_es`
 
-~~~lean
-theorem restriction_to_sigma_equivariant : Act_Cut p := by
-~~~
+In this directory, [SectionToBlock.BinomialSeries](BinomialSeries.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicGenerators.lean](AlgebraicGenerators.lean#L58) at line 58
+- $( y : \mathsf{CC} )$
 
-~~~lean
-theorem isAlgebraicOverSubfield_generator_of_genOver {CC : Type} [NontriviallyNormedField CC] {K L : Subfield CC} {x : CC}
-~~~
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{es} \thinspace y ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomial_constantCoeff_es
+    (y : CC) :
+    constantCoeff (es y) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["BinomialSeries"]
+    m2["CoefficientAction"]
+    m3["CrossedProducts"]
+    m4["RestrictionEquivariance"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GenusZero.GaussPointClasses](../../GenusZero/GaussPointClasses.lean) · [SectionToBlock.BinomialSeries](BinomialSeries.lean) · [SectionToBlock.CoefficientAction](CoefficientAction.lean) · [NonsplitLocalTheorem.CrossedProducts](../../NonsplitLocalTheorem/CrossedProducts.lean) · [SectionToBlock.RestrictionEquivariance](RestrictionEquivariance.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassesAndPoints.lean | 1 | [SectionToBlock/Solution](Solution.lean) → [SenDataSplitting/ClassesAndPoints](../ClassesAndPoints.lean) |
 | GaussFieldsAndJets.lean | 1 | [SectionToBlock/RestrictionEquivariance](RestrictionEquivariance.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
 | PureWeightJets | 1 | [SectionToBlock/RestrictionEquivariance](RestrictionEquivariance.lean) → [PureWeightJets/Truncations](../PureWeightJets/Truncations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

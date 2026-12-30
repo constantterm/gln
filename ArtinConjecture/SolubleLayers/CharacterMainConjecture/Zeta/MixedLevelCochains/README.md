@@ -16,17 +16,49 @@ One exit from this directory is [CMTypes](CMTypes.lean), imported by [CharacterM
 
 [MixedLevelCochains/CMTypes](CMTypes.lean) → [Zeta/Cochains](../Cochains.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CMTypes.lean](CMTypes.lean#L75) at line 75
+## Statement of `exists_nat`
 
-~~~lean
-theorem periodOf_katz (hB : B.IsStd) (g) (hg : g ∈ B.type false) : B.Ω = periodOf B.ι B.E (B.type false) g := by
-~~~
+In this directory, [MixedLevelCochains.Congruences](Congruences.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L293) at line 293
+- $( \mathsf{hc} : c \ne 0 )$
 
-~~~lean
-theorem unique (H : IsLevel S ω N C u E) (H' : IsLevel S ω N' C' u E') (hω : ∀ s, ‖X.Ω s / X.ι (ω s)‖ = 1) {φ} (h : IsTest V Mx N φ)
-~~~
+The conclusion is
+
+$$
+\exists M : \mathbb{N} , M \ne 0 \land \forall V , \mathsf{DividesAt} \thinspace V \thinspace c \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat
+    (hc : c ≠ 0) :
+    ∃ M : ℕ, M ≠ 0 ∧ ∀ V, DividesAt V c M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Congruences"]
+    m2["Hermite"]
+    m3["Smooth"]
+    m4["Fourier"]
+    m5["Units"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [MixedLevelCochains.Congruences](Congruences.lean) · [Ramification.Hermite](../../../SelmerGroups/Ramification/Hermite.lean) · [KoszulCochains.Smooth](../KoszulCochains/Smooth.lean) · [MixedLevelCochains.Fourier](Fourier.lean) · [MixedLevelCochains.Units](Units.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 2 | [MixedLevelCochains/Level](Level.lean) → [KatzMeasure/WeightLimit](../../../../AllFields/Complexes/KroneckerClass/KatzMeasure/WeightLimit.lean) |
 | Cochains.lean | 1 | [MixedLevelCochains/CMTypes](CMTypes.lean) → [Zeta/Cochains](../Cochains.lean) |
 | FlippedTypes | 1 | [MixedLevelCochains/Fourier](Fourier.lean) → [KuhnCycle/TestTransform](../FlippedTypes/KuhnCycle/TestTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

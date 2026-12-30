@@ -16,17 +16,53 @@ One exit from this directory is [FrameShape](FrameShape.lean), imported by [Sieg
 
 [Conclusion/FrameShape](FrameShape.lean) → [Isogenies/SecondOrderJets](../Isogenies/SecondOrderJets.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameShape.lean](FrameShape.lean#L81) at line 81
+## Statement of `smoothPoint_iff_of_subset_span`
 
-~~~lean
-theorem shapeRow_of (hK : Stk) : ShapeRow := by
-~~~
+In this directory, [Conclusion.SymmetricMatrixCoordinates](SymmetricMatrixCoordinates.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorsAndAdjoint.lean](TensorsAndAdjoint.lean#L119) at line 119
+- $( h : S \subseteq S^{\prime} )$
 
-~~~lean
-theorem map_adj {S S' : Type} [CommRing S] [CommRing S'] (f : S →+* S') (M : Mx g S) : (adj M).map f = adj (M.map f) := by
-~~~
+- $( h^{\prime} : S^{\prime} \subseteq \mathsf{Submodule} . \mathsf{span} \thinspace F \thinspace S )$
+
+- $( r \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{Smt} \thinspace S \thinspace r \thinspace x \leftrightarrow \mathsf{Smt} \thinspace S^{\prime} \thinspace r \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smoothPoint_iff_of_subset_span
+    (h : S ⊆ S')
+    (h' : S' ⊆ Submodule.span F S)
+    (r x) :
+    Smt S r x ↔ Smt S' r x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChowMembership"]
+    m1["SymmetricMatrix<br/>Coordinates"]
+    m2["NullConeSmoothness"]
+    m3["Curve"]
+    m4["ThetaConsequence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Conclusion.ChowMembership](ChowMembership.lean) · [Conclusion.SymmetricMatrixCoordinates](SymmetricMatrixCoordinates.lean) · [Conclusion.NullConeSmoothness](NullConeSmoothness.lean) · [Theta.Curve](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Curve.lean) · [Endomorphisms.ThetaConsequence](../Endomorphisms/ThetaConsequence.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Endomorphisms | 3 | [Conclusion/FrameShape](FrameShape.lean) → [Endomorphisms/ThetaConsequence](../Endomorphisms/ThetaConsequence.lean) |
 | Isogenies | 3 | [Conclusion/FrameShape](FrameShape.lean) → [Isogenies/SecondOrderJets](../Isogenies/SecondOrderJets.lean) |
 | Tensors | 3 | [Conclusion/TensorsAndAdjoint](TensorsAndAdjoint.lean) → [Tensors/Weights](../Tensors/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

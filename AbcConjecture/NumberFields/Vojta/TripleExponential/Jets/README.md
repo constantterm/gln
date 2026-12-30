@@ -16,17 +16,51 @@ One exit from this directory is [GrowthFunctions](GrowthFunctions.lean), importe
 
 [Jets/GrowthFunctions](GrowthFunctions.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GrowthFunctions.lean](GrowthFunctions.lean#L78) at line 78
+## Statement of `deg_one_nonneg`
 
-~~~lean
-theorem polyDominatingIterateLaws_holds : PolyDominatingIterateLaws := fun a =>
-~~~
+In this directory, [Jets.UniversalTensorCoefficient](UniversalTensorCoefficient.lean#L84) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tensorSection : TensorSection :=
-~~~
+- $\lbrace \mathsf{dep} : \iota \to \mathbb{N} \rbrace$
+
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{deg} \thinspace p \thinspace ( 1 : \iota \to \mathbb{R} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma deg_one_nonneg
+    {ι : Type}
+    {dep : ι → ℕ}
+    (a : Mon dep) :
+    0 ≤ deg p (1 : ι → ℝ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearSubstitutions"]
+    m1["UniversalTensor<br/>Coefficient"]
+    m2["TensorSection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.LinearSubstitutions](LinearSubstitutions.lean) · [Jets.UniversalTensorCoefficient](UniversalTensorCoefficient.lean) · [Jets.TensorSection](TensorSection.lean) · [Jets.Main](Main.lean)
 
 ## Subdirectories
 
@@ -91,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlgebraicPoints | 1 | [Jets/GrowthFunctions](GrowthFunctions.lean) → [AlgebraicPoints/Assembly](../../../AlgebraicPoints/Assembly.lean) |
 | RelativeDiscriminant | 1 | [Jets/Main](Main.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

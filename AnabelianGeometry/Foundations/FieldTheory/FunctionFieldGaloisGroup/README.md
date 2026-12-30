@@ -16,17 +16,54 @@ One exit from this directory is [Statements](Statements.lean), imported by [Valu
 
 [FunctionFieldGaloisGroup/Statements](Statements.lean) → [UniqueFixedPlace/Statements](../../Valuations/UniqueFixedPlace/Statements.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L157) at line 157
+## Statement of `isInertiaElement_iff_inertAt`
 
-~~~lean
-theorem fixesValuationSubring_of_commute (L : GaloisInertiaProperties p ka E A) (hS : IsFiniteFunctionFieldSetting p ka E A)
-~~~
+In this directory, [FunctionFieldGaloisGroup.ComparisonOfDefinitions](ComparisonOfDefinitions.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonOfDefinitions.lean](ComparisonOfDefinitions.lean#L74) at line 74
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace E )$
 
-~~~lean
-theorem isFiniteFunctionFieldSetting_closure (p : ℕ) (ka : Type) [Field ka] [Algebra ka E] (hp : p.Prime)
-~~~
+- $( W : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace E ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `IsInertiaElement`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace g \thinspace W \leftrightarrow \mathsf{HE} . \mathsf{InertAt} \thinspace g \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInertiaElement_iff_inertAt
+    (g : HE.GK E)
+    (W : ValuationSubring (HE.Cl E)) :
+    IsInertiaElement g W ↔ HE.InertAt g W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ComparisonOfDefinitions"]
+    m2["AbsoluteGaloisGroup"]
+    m3["InertiaNormaliser"]
+    m4["TransportStatements"]
+    m5["SylowRestrictScalars"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldGaloisGroup.Statements](Statements.lean) · [FunctionFieldGaloisGroup.ComparisonOfDefinitions](ComparisonOfDefinitions.lean) · [ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [FunctionFieldGaloisGroup.InertiaNormaliser](InertiaNormaliser.lean) · [UnramifiedCharacterLifting.TransportStatements](../../ClassFieldTheory/UnramifiedCharacterLifting/TransportStatements.lean) · [RationalFunctionField.SylowRestrictScalars](../RationalFunctionField/SylowRestrictScalars.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [FunctionFieldGaloisGroup/InertiaNormaliserStatements](InertiaNormaliserStatements.lean) → [PlaceCorrespondence/Statement](../../Assembly/PlaceCorrespondence/Statement.lean) |
 | ClassFieldTheory | 2 | [FunctionFieldGaloisGroup/ComparisonOfDefinitions](ComparisonOfDefinitions.lean) → [UnramifiedCharacterLifting/TransportStatements](../../ClassFieldTheory/UnramifiedCharacterLifting/TransportStatements.lean) |
 | Curves | 2 | [FunctionFieldGaloisGroup/AtAlgebraicClosure](AtAlgebraicClosure.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

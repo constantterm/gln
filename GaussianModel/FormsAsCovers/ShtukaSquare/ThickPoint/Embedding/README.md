@@ -16,17 +16,56 @@ One exit from this directory is [GeneratedSquare](GeneratedSquare.lean), importe
 
 [Embedding/GeneratedSquare](GeneratedSquare.lean) → [ModuleRanks/SideConditions](../../ModuleRanks/SideConditions.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneratedSquare.lean](GeneratedSquare.lean#L23) at line 23
+## Statement of `IsMean.exists_lt`
 
-~~~lean
-theorem exists_isGenerated (le : 𝔾 ≤ special n) : ∃ Q : HodgeSquare M, Q.IsGenerated := by
-~~~
+In this directory, [Embedding.Minimax](Minimax.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L122) at line 122
+- $\lbrace m \rbrace$
 
-~~~lean
-theorem isThick [NeZero (2 * frank n - 2)] (h : ∀ β ∈ 𝓝 1, ∃ μ : Law L n, μ.Within β ∧ μ.IsSharp 𝓖) (gen : Q.IsGenerated) {Θ : ℕ → V} (mem : ∀ i, (Θ i).1 ∈ thetas n) (m : β ∈ 𝓝 1) :
-~~~
+- $( h : \mathsf{IsMean} \thinspace m )$
+
+- $( b : \mathsf{Bdd} \thinspace f )$
+
+- $( l : m \thinspace f \lt \eta )$
+
+The conclusion is
+
+$$
+\exists z , f \thinspace z \lt \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsMean.exists_lt
+    {m}
+    (h : IsMean m)
+    (b : Bdd f)
+    (l : m f < η) :
+    ∃ z, f z < η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricallyIrreducible"]
+    m1["Minimax"]
+    m2["ContactLimits"]
+    m3["Square"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Density.GeometricallyIrreducible](../../Density/GeometricallyIrreducible.lean) · [Embedding.Minimax](Minimax.lean) · [Embedding.ContactLimits](ContactLimits.lean) · [Density.Square](../../Density/Square.lean) · [ReductionRules.Main](../ReductionRules/Main.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 1 | [Embedding/Main](Main.lean) → [Layers/TorusFrames](../../../MainTheorem/Diagonal/Layers/TorusFrames.lean) |
 | ModuleRanks | 1 | [Embedding/GeneratedSquare](GeneratedSquare.lean) → [ModuleRanks/SideConditions](../../ModuleRanks/SideConditions.lean) |
 | ReductionRules | 1 | [Embedding/ContactLimits](ContactLimits.lean) → [ReductionRules/Main](../ReductionRules/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

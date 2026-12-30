@@ -16,17 +16,43 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [Lemmas/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L77) at line 77
+## Statement of `degreeFiltration_le_succ`
 
-~~~lean
-theorem genericPointDerivations_holds : GenericPointDerivations₂ := by
-~~~
+In this directory, [Lemmas.Part03](Part03.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L97) at line 97
+- $( d )$
 
-~~~lean
-theorem auxiliary_proposition_holds : TensorAtIndependentPointsSimple := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tsP} \thinspace C \thinspace \Gamma \thinspace d \le \mathsf{tsP} \thinspace C \thinspace \Gamma \thinspace ( d + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degreeFiltration_le_succ
+    (d) :
+    tsP C Γ d ≤ tsP C Γ (d + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part02"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Lemmas.Part03](Part03.lean) · [Lemmas.Part02](Part02.lean) · [VirtuallySolubleAction.Main](../../Main.lean)
 
 ## Files here
 
@@ -59,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [Lemmas/Part01](Part01.lean) → [PairingFamilies/PointDuality](../../../InfiniteGeometricImage/PairingFamilies/PointDuality.lean) |
 | Restriction | 1 | [Lemmas/Part01](Part01.lean) → [Restriction/CommonFactor](../Restriction/CommonFactor.lean) |
 | TriangularCocycles | 1 | [Lemmas/Part01](Part01.lean) → [NoIntertwiners/LinearSystem](../../TriangularCocycles/NoIntertwiners/LinearSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

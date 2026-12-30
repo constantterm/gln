@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Points/Cuts/Main
 
 [Blocks/Main](Main.lean) → [Cuts/Main](../Cuts/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `size_onLine`
 
-~~~lean
-theorem typical_fills (σ) : ∀ᶠ F in typicalFar W, ∀ γ > 0, ∀ᶠ j : ℕ in atTop, ∀ᶠ r in atTop, ∀ δ > 0, |log δ| ≤ 2 * log r → ∀ t η, γ * (j * δ) ≤ η →
-~~~
+In this directory, [Blocks.NearLegValues](NearLegValues.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyConstant.lean](NearlyConstant.lean#L23) at line 23
+- $( \mathsf{le} : ( l . 2 : \mathbb{R} ) \le l . 1 )$
 
-~~~lean
-theorem typical_steady {Y : Coordinate W} (rate : HasRate Y.toRules) : ∀ᶠ F in typicalFar W, ∀ j : ℕ, ∀ η > 0, ∀ᶠ r in atTop, ∀ δ > 0, |log δ| ≤ 2 * log r → ∀ t,
-~~~
+- $( B )$
+
+The conclusion is
+
+$$
+\exists C , \forall t \ge 1 , \forall \zeta : \mathbb{N} , \zeta \le \mathsf{exp} \thinspace t \to ( \mathsf{onLine} \thinspace B \thinspace l \thinspace \zeta ) . \mathsf{Size} \thinspace ( C \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_onLine
+    (le : (l.2 : ℝ) ≤ l.1)
+    (B) :
+    ∃ C, ∀ t ≥ 1, ∀ ζ : ℕ, ζ ≤ exp t → (onLine B l ζ).Size (C * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TypicalPlace"]
+    m1["NearLegValues"]
+    m2["FactorExchange"]
+    m3["MemberDirections"]
+    m4["RandomSlopes"]
+    m5["SmallExcess"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.TypicalPlace](TypicalPlace.lean) · [Blocks.NearLegValues](NearLegValues.lean) · [Planes.FactorExchange](../../Planes/FactorExchange.lean) · [Line.MemberDirections](../Line/MemberDirections.lean) · [Blocks.RandomSlopes](RandomSlopes.lean) · [FixedPoints.SmallExcess](../FixedPoints/SmallExcess.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPoints | 2 | [Blocks/NearLegValues](NearLegValues.lean) → [FixedPoints/SmallExcess](../FixedPoints/SmallExcess.lean) |
 | Levels | 2 | [Blocks/TypicalPlace](TypicalPlace.lean) → [Levels/TypicalPlace](../Levels/TypicalPlace.lean) |
 | Planes | 2 | [Blocks/TypicalPlace](TypicalPlace.lean) → [States/GenericFibreProperties](../../Planes/States/GenericFibreProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

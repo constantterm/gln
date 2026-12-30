@@ -16,17 +16,47 @@ One exit from this directory is [ConcreteModel/CommonBase](ConcreteModel/CommonB
 
 [ConcreteModel/CommonBase](ConcreteModel/CommonBase.lean) → [Terms/CommonChoices](../Terms/CommonChoices.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConcreteModel/CommonBase.lean](ConcreteModel/CommonBase.lean#L72) at line 72
+## Statement of `mem_ring`
 
-~~~lean
-theorem eventually_lower {p : ∀ C : Choices G, C.base.counted.Atlas → Prop} (h : ∀ C : Choices G, ∃ A : C.base.counted.Atlas, ∀ atlases, p { C with atlases } A) :
-~~~
+In this directory, [Matrices.TameLocalMatrices](TameLocalMatrices.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConcreteModel/CompositumFunctions.lean](ConcreteModel/CompositumFunctions.lean#L102) at line 102
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem ConstantCompositum.exists_hom : ∃ ι : U.F →ₒ E, (∀ a : K, ι (emb _ _ a) = emb _ _ a) ∧ ∀ s, ι (U.hom s) = c'.hom s := by
-~~~
+The conclusion is
+
+$$
+x \in N . \mathsf{ring} \leftrightarrow B . \mathsf{IsLocal} \thinspace ( N . \Phi \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ring
+    {x} :
+    x ∈ N.ring ↔ B.IsLocal (N.Φ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixInvariance"]
+    m1["TameLocalMatrices"]
+    m2["Defs"]
+    m3["InnerMatrices"]
+    m4["ScalarReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Matrices.MatrixInvariance](MatrixInvariance.lean) · [Matrices.TameLocalMatrices](TameLocalMatrices.lean) · [Matrices.Defs](Defs.lean) · [Matrices.InnerMatrices](InnerMatrices.lean) · [ConcreteModel.ScalarReduction](ConcreteModel/ScalarReduction.lean)
 
 ## Subdirectories
 
@@ -107,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 11 | [ConcreteModel/SitePlacement](ConcreteModel/SitePlacement.lean) → [Base/Poles](../../Robustness/QuotientComparison/TestFunctional/Base/Poles.lean) |
 | Terms | 10 | [ConcreteModel/CommonBase](ConcreteModel/CommonBase.lean) → [Terms/CommonChoices](../Terms/CommonChoices.lean) |
 | StrongRank | 9 | [ConcreteModel/GenericRegularity](ConcreteModel/GenericRegularity.lean) → [RankAgreement/RayExistence](../StrongRank/RankAgreement/RayExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

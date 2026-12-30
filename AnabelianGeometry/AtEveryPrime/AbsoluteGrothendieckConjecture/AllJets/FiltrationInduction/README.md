@@ -16,11 +16,48 @@ One exit from this directory is [AllOrders](AllOrders.lean), imported by [Absolu
 
 [FiltrationInduction/AllOrders](AllOrders.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllOrders.lean](AllOrders.lean#L6) at line 6
+## Statement of `functionNormBound_holds₂_atEveryPrime`
 
-~~~lean
-theorem filtrationToAllJets_of_closedFamiliesAreBoundaries_atEveryPrime {p : ℕ} [Fact p.Prime] (hTS : SemisimplePartExists) (hTO : SenOperatorWeightFactsAtEveryPrime p) (hG : GenericOrGeneratorStatement…
-~~~
+In a related module on the import path, [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean#L31) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FunctionNormBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionNormBound_holds₂_atEveryPrime :
+    FunctionNormBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.FiltrationInduction.AllOrders"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.AuxiliaryTheorems"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.FiltrationInduction.AllOrders"]
+    m3["FunctionStatements"]
+    m4["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.AuxiliaryTheorems"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[FiltrationInduction.AllOrders](AllOrders.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean) · [FiltrationInduction.AllOrders](../../../../AbsoluteGrothendieckConjecture/AllJets/FiltrationInduction/AllOrders.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [AllJets.AuxiliaryTheorems](../../../../AbsoluteGrothendieckConjecture/AllJets/AuxiliaryTheorems.lean) · [Curl.Main](../Curl/Main.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [FiltrationInduction/AllOrders](AllOrders.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

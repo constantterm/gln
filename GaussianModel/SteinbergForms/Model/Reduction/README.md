@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Model/ChowTheore
 
 [Reduction/Main](Main.lean) → [ChowTheorem/Main](../ChowTheorem/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `dist_le_of_share`
 
-~~~lean
-theorem exists_reduces (T : O.Stretch) (𝒱 : Ultrafilter ℕ) (C : TrueCover O) [C.Large] (p : NeutralPattern O) : ∃ s : Set (RankTest T.L), s.Countable ∧
-~~~
+In this directory, [Reduction.Continuity](Continuity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroundFieldPoints.lean](GroundFieldPoints.lean#L67) at line 67
+- $\lbrace a \thinspace b \thinspace q : \mathbb{R} \rbrace$
 
-~~~lean
-theorem TrueCover.eventually_val_adic [C.Large] (p : NeutralPattern O) (s) (γ : GalQ) : ∀ᶠ 𝔊 in generalGround T 𝒱, ∀ g ∈ fits s, ∀ B t, s = ∅ ∨ s = {column} ∧ B = 1 →
-~~~
+- $( z : 0 \le a )$
+
+- $( o : a \le 1 )$
+
+- $( l : q \cdot a \le b )$
+
+- $( u : b \le q \cdot a + ( 1 - q ) )$
+
+The conclusion is
+
+$$
+a \le b + ( 1 - q ) \land b \le a + ( 1 - q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_le_of_share
+    {a b q : ℝ}
+    (z : 0 ≤ a)
+    (o : a ≤ 1)
+    (l : q * a ≤ b)
+    (u : b ≤ q * a + (1 - q)) :
+    a ≤ b + (1 - q) ∧ b ≤ a + (1 - q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Continuity"]
+    m2["CountableTests"]
+    m3["GroundFieldPoints"]
+    m4["Morphisms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Torus.Basic](../../Theta/Torus/Basic.lean) · [Reduction.Continuity](Continuity.lean) · [Reduction.CountableTests](CountableTests.lean) · [Reduction.GroundFieldPoints](GroundFieldPoints.lean) · [Torus.Morphisms](../../Theta/Torus/Morphisms.lean)
 
 ## Files here
 
@@ -64,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Canonical | 1 | [Reduction/GroundFieldPoints](GroundFieldPoints.lean) → [Lech/GeneralGroundField](../../Canonical/Purity/Lech/GeneralGroundField.lean) |
 | ChowTheorem | 1 | [Reduction/Main](Main.lean) → [ChowTheorem/Main](../ChowTheorem/Main.lean) |
 | Sheets | 1 | [Reduction/GroundFieldPoints](GroundFieldPoints.lean) → [GaloisClosure/Main](../../Sheets/GaloisClosure/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

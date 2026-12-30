@@ -16,17 +16,48 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [FrobeniusStableRank/Statements](Statements.lean) → [SeparatingFunctionFibres/Statements](../SeparatingFunctionFibres/Statements.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L12) at line 12
+## Statement of `neg_add_single_apply_le`
 
-~~~lean
-def IsFrobeniusPowerOperator {k L : Type} [Field k] [Field L] [Algebra k L] (C : Set (HPlace k L)) (D : HDiv k L)
-~~~
+In this directory, [FrobeniusStableRank.KernelAction](KernelAction.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AddingPlace.lean](AddingPlace.lean#L50) at line 50
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem stableRankAddPlace_holds : StableRankAddPlace := by
-~~~
+- $\lbrace x : \mathsf{HPlace} \thinspace k \thinspace F \rbrace$
+
+The conclusion is
+
+$$
+\forall V , ( - ( D + \mathsf{Finsupp} . \mathsf{single} \thinspace x \thinspace 1 ) : \mathsf{HDiv} \thinspace k \thinspace F ) \thinspace V \le ( - D ) \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_add_single_apply_le
+    {D : HDiv k F}
+    {x : HPlace k F} :
+    ∀ V, (-(D + Finsupp.single x 1) : HDiv k F) V ≤ (-D) V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalOrder"]
+    m1["KernelAction"]
+    m2["AddingPlace"]
+    m3["AbstractCase"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusStableRank.LocalOrder](LocalOrder.lean) · [FrobeniusStableRank.KernelAction](KernelAction.lean) · [FrobeniusStableRank.AddingPlace](AddingPlace.lean) · [UnramifiedArtinSchreier.AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [FrobeniusStableRank/AddingPlace](AddingPlace.lean) → [UnramifiedArtinSchreier/AbstractCase](../../ClassFieldTheory/UnramifiedArtinSchreier/AbstractCase.lean) |
 | Families | 1 | [FrobeniusStableRank/Statements](Statements.lean) → [FrobeniusRankSpecialisation/TwistedMatrixStatements](../../Families/FrobeniusRankSpecialisation/TwistedMatrixStatements.lean) |
 | SeparatingFunctionFibres | 1 | [FrobeniusStableRank/Statements](Statements.lean) → [SeparatingFunctionFibres/Statements](../SeparatingFunctionFibres/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ZpExtensions](ZpExtensions.lean), imported by [
 
 [Foundations/ZpExtensions](ZpExtensions.lean) → [ClassicalTheorems/Anticyclotomic](../Anticyclotomic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZpExtensions.lean](ZpExtensions.lean#L180) at line 180
+## Statement of `finite`
 
-~~~lean
-theorem exists_anticyclotomic_characters {F : Fld} [NumberField F] (hle : Gal k ≤ Gal F) (h2 : (Gal k).relIndex (Gal F) = 2)
-~~~
+In this directory, [Foundations.ArtinSymbol](ArtinSymbol.lean#L227) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFieldTheory/Part23.lean](ClassFieldTheory/Part23.lean#L600) at line 600
+- $( o : \mathsf{Ok} \thinspace U \thinspace \chi \thinspace a )$
 
-~~~lean
-theorem degree_eq₂ {L : Fld} [NumberField L] {w : AdelicSymplecticBasics.Pl L} (h : (l : 𝓞 L) ∈ w.asIdeal) {P : Ideal AlgebraicIntegers₂}
-~~~
+The conclusion is
+
+$$
+\exists n , \forall v : \mathsf{QPlace} , n \lt v . \mathsf{char} \to s \thinspace U \thinspace v \thinspace \chi \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite
+    (o : Ok U χ a) :
+    ∃ n, ∀ v : QPlace, n < v.char → s U v χ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part23"]
+    m1["ArtinSymbol"]
+    m2["CyclicClasses"]
+    m3["BrauerInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ClassFieldTheory.Part23](ClassFieldTheory/Part23.lean) · [Foundations.ArtinSymbol](ArtinSymbol.lean) · [Brauer.CyclicClasses](../../SelmerGroups/Brauer/CyclicClasses.lean) · [GreenbergWiles.BrauerInvariants](../../SelmerGroups/PoitouTate/GreenbergWiles/BrauerInvariants.lean)
 
 ## Subdirectories
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Anticyclotomic.lean | 1 | [Foundations/ZpExtensions](ZpExtensions.lean) → [ClassicalTheorems/Anticyclotomic](../Anticyclotomic.lean) |
 | GaloisChebotarev.lean | 1 | [ClassFieldTheory/Part23](ClassFieldTheory/Part23.lean) → [ClassicalTheorems/GaloisChebotarev](../GaloisChebotarev.lean) |
 | Krasner.lean | 1 | [ClassFieldTheory/Part23](ClassFieldTheory/Part23.lean) → [ClassicalTheorems/Krasner](../Krasner.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

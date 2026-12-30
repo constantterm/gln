@@ -16,17 +16,48 @@ One exit from this directory is [Notation](Notation.lean), imported by [ClosedSu
 
 [FreeCover/Notation](Notation.lean) → [AbelRelation/UnramifiedNorms](../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/UnramifiedNorms.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DualityAndTransport/TwistGroup.lean](DualityAndTransport/TwistGroup.lean#L314) at line 314
+## Statement of `op_neg_atEveryPrime`
 
-~~~lean
-theorem exists_isFoxDerivationMatrix_transportedBasis_atEveryPrime (hP : Pair p X.ρ M.V act M.ab) (hP1 : Pair p X1.ρ M1.V act1 M1.ab) :
-~~~
+In this subtree, [ConstantClasses.PlaneRestrictionAction](ConstantClasses/PlaneRestrictionAction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualityAndTransport/GeneratorDerivativeMatrix.lean](DualityAndTransport/GeneratorDerivativeMatrix.lean#L231) at line 231
+- $( b : s . \mathsf{IsPlaneBase} \thinspace H )$
 
-~~~lean
-theorem boundary_equivariant_of_isFoxDerivationMatrix₂_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.…
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+s . \beta \thinspace ( - a ) = - s . \beta \thinspace a \land s . \gamma \thinspace ( - a ) = - s . \gamma \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_neg_atEveryPrime
+    (b : s.IsPlaneBase H)
+    (a : M.B) :
+    s.β (-a) = -s.β a ∧ s.γ (-a) = -s.γ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.PlaneRestrictionAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.FreeCover.ConstantClasses.PlaneRestrictionAction"]
+    m3["OneCuspData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.Statement](ConstantClasses/Statement.lean) · [ConstantClasses.PlaneRestrictionAction](ConstantClasses/PlaneRestrictionAction.lean) · [ConstantClasses.PlaneRestrictionAction](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/FreeCover/ConstantClasses/PlaneRestrictionAction.lean) · [ConstantClasses.OneCuspData](../ConstantClasses/OneCuspData.lean)
 
 ## Subdirectories
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 5 | [FreeCover/Notation](Notation.lean) → [AbelRelation/PeriodMapRank](../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/PeriodMapRank.lean) |
 | SenMatrixAtOrigin | 2 | [ConstantClasses/ActionCommutesWithDifferential](ConstantClasses/ActionCommutesWithDifferential.lean) → [SenMatrixAtOrigin/Main](../SenMatrixAtOrigin/Main.lean) |
 | Transport | 2 | [DualityAndTransport/TwistGroup](DualityAndTransport/TwistGroup.lean) → [Transport/SymmetryEquivariance](../Transport/SymmetryEquivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [EigenvectorForm](EigenvectorForm.lean), importe
 
 [CoverTower/EigenvectorForm](EigenvectorForm.lean) → [WeightOneForms/FormInField](../../DensityOnePlaces/WeightOneForms/FormInField.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvectorForm.lean](EigenvectorForm.lean#L8) at line 8
+## Statement of `additive_eq_zero_on_cyc_conj`
 
-~~~lean
-theorem form_eigenvector_of_eigenvector (hOm : DifferentialOfCharacter p) (T : Pre A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)] (hD : T.D = ⊤)
-~~~
+In this directory, [CoverTower.WeightOneFormRegular](WeightOneFormRegular.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularFormConditions.lean](RegularFormConditions.lean#L9) at line 9
+- $\lbrace w : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem regular_form_mem_nonunits (hOm : DifferentialOfCharacter p) (T : Pre A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)] (g1 : T.M ⊤)
-~~~
+- $( \mathsf{hc} : \mathsf{Continuous} \thinspace w )$
+
+- $( \mathsf{ha} : \forall v \thinspace v^{\prime} , w \thinspace ( v \cdot v^{\prime} ) = w \thinspace v + w \thinspace v^{\prime} )$
+
+- $\lbrace y : X . F \rbrace$
+
+- $( \mathsf{hy} : w \thinspace y = 0 )$
+
+- $( t : X . F )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\forall d \in \mathsf{Cyc} \thinspace ( t \cdot y \cdot t^{-1} ) , w \thinspace d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_eq_zero_on_cyc_conj
+    {w : X.F → ℂ_[p]}
+    (hc : Continuous w)
+    (ha : ∀ v v', w (v * v') = w v + w v')
+    {y : X.F}
+    (hy : w y = 0)
+    (t : X.F) :
+    ∀ d ∈ Cyc (t * y * t⁻¹), w d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["WeightOneFormRegular"]
+    m2["CoverStatement"]
+    m3["FormInField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowersAndLogarithmicForms.TowerDefs](../../TowersAndLogarithmicForms/TowerDefs.lean) · [CoverTower.WeightOneFormRegular](WeightOneFormRegular.lean) · [MarkedLineExtensions.CoverStatement](../CoverStatement.lean) · [WeightOneForms.FormInField](../../DensityOnePlaces/WeightOneForms/FormInField.lean)
 
 ## Files here
 
@@ -62,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DensityOnePlaces | 4 | [CoverTower/EigenvectorForm](EigenvectorForm.lean) → [WeightOneForms/FormInField](../../DensityOnePlaces/WeightOneForms/FormInField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

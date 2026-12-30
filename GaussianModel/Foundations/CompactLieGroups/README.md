@@ -16,17 +16,47 @@ One exit from this directory is [SimpleFactors](SimpleFactors.lean), imported by
 
 [CompactLieGroups/SimpleFactors](SimpleFactors.lean) → [CompactLieGroups/OuterAutomorphisms](../../../AutomorphicForms/GeneralLinear/NumberFields/LieTheory/CompactLieGroups/OuterAutomorphisms.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SimpleFactors.lean](SimpleFactors.lean#L140) at line 140
+## Statement of `mem_center_iff_Ad`
 
-~~~lean
-theorem quotient_center_prod_simple : ∃ (ι : Type) (_ : Finite ι) (S : ι → SimpleGrp), Nonempty (G ⧸ center G ≃ₜ* ∀ i, (S i).G) :=
-~~~
+In this directory, [CompactLieGroups.SimpleFactors](SimpleFactors.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubgroupChains.lean](SubgroupChains.lean#L76) at line 76
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem exists_finset_dense : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G) := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{center} \thinspace G \leftrightarrow \forall X , \mathsf{Ad} \thinspace g \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_center_iff_Ad
+    {g : G} :
+    g ∈ center G ↔ ∀ X, Ad g X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupChains"]
+    m1["SimpleFactors"]
+    m2["OuterAutomorphisms"]
+    m3["ProjectiveLifting"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactLieGroups.SubgroupChains](SubgroupChains.lean) · [CompactLieGroups.SimpleFactors](SimpleFactors.lean) · [CompactLieGroups.OuterAutomorphisms](../../../AutomorphicForms/GeneralLinear/NumberFields/LieTheory/CompactLieGroups/OuterAutomorphisms.lean) · [LanglandsGroupIsogeny.ProjectiveLifting](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ProjectiveLifting.lean) · [LanglandsGroupUniqueness.Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/Statement.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [CompactLieGroups/SimpleFactors](SimpleFactors.lean) → [LanglandsGroupIsogeny/ProjectiveLifting](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/ProjectiveLifting.lean) |
 | FormsAsCovers | 4 | [CompactLieGroups/Basic](Basic.lean) → [Recurrences/IdentityNeighbourhood](../../FormsAsCovers/Correspondence/Recurrences/IdentityNeighbourhood.lean) |
 | Motives | 3 | [CompactLieGroups/LieAlgebra](LieAlgebra.lean) → [ArtinInduction/WeylDensity](../Motives/ArtinInduction/WeylDensity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

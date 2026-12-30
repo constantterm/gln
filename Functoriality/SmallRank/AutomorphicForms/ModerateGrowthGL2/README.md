@@ -16,17 +16,56 @@ One exit from this directory is [BoundedAndSmooth](BoundedAndSmooth.lean), impor
 
 [ModerateGrowthGL2/BoundedAndSmooth](BoundedAndSmooth.lean) → [Capelli/SmoothFamilies](../../RealGroups/Capelli/SmoothFamilies.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedAndSmooth.lean](BoundedAndSmooth.lean#L89) at line 89
+## Statement of `exists_nonneg_real_eq_bump`
 
-~~~lean
-theorem smT : SmT := fun K _ _ π 𝕜 _ j P T cj hP hT f hf g => by
-~~~
+In this directory, [ModerateGrowthGL2.BumpFunctions](BumpFunctions.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L138) at line 138
+- $( \varepsilon : \mathbb{R} )$
 
-~~~lean
-theorem isoM : ModerateCuspFormTransport := fun K _ _ e φ hE hφ => by
-~~~
+$$
+( M : \mathbf{N1}_{2} \thinspace K \thinspace 2 )
+$$
+
+Here $\mathbf{N1}$ denotes `ArchimedeanMatrixAlgebra`.
+
+The conclusion is
+
+$$
+\exists s : \mathbb{R} , 0 \le s \land \mathsf{bf} \thinspace \varepsilon \thinspace M = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nonneg_real_eq_bump
+    (ε : ℝ)
+    (M : ArchimedeanMatrixAlgebra₂ K 2) :
+    ∃ s : ℝ, 0 ≤ s ∧ bf ε M = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BumpFunctions"]
+    m2["AdeleRing"]
+    m3["Computation"]
+    m4["LatticeCuspMeans"]
+    m5["SmoothingAverages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModerateGrowthGL2.Defs](Defs.lean) · [ModerateGrowthGL2.BumpFunctions](BumpFunctions.lean) · [FlathNumberField.AdeleRing](../FlathNumberField/AdeleRing.lean) · [RamanujanSelbergGL2.Computation](../RamanujanSelbergGL2/Computation.lean) · [ModerateGrowthGL2.LatticeCuspMeans](LatticeCuspMeans.lean) · [TotallyRealModularity.SmoothingAverages](../../EllipticCurves/TotallyRealModularity/SmoothingAverages.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [ModerateGrowthGL2/BoundedAndSmooth](BoundedAndSmooth.lean) → [FiniteVectors/TestFunctions](../../../Statements/AutomorphicForms/FiniteVectors/TestFunctions.lean) |
 | ArtinConjecture | 1 | [ModerateGrowthGL2/BoundedAndSmooth](BoundedAndSmooth.lean) → [FlickerPeriods/SmoothApproximation](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/FlickerPeriods/SmoothApproximation.lean) |
 | CuspFormVectors | 1 | [ModerateGrowthGL2/BoundedVectors](BoundedVectors.lean) → [CuspFormVectors/CompactAveraging](../CuspFormVectors/CompactAveraging.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

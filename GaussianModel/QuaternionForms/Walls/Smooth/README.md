@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuaternionForms/
 
 [Smooth/Defs](Defs.lean) → [Walls/Defs](../Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L32) at line 32
+## Statement of `SmoothOn.exists_countable`
 
-~~~lean
-structure IsBump (φ : X → ℝ) (U : Set X) : Prop where
-~~~
+In this directory, [Smooth.CoordinateChange](CoordinateChange.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L55) at line 55
+- $( a : \mathsf{SmoothOn} \thinspace H \thinspace u \thinspace K )$
 
-~~~lean
-theorem cauchy (a : Tests H φ {.sq f}) (b : Tests H ψ {.sq g}) (p : IsCut H c (tsupport φ ∪ tsupport ψ)) :
-~~~
+- $( k : \mathsf{IsSigmaCompact} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists H_{1} \subseteq H , H_{1} . \mathsf{Countable} \land \mathsf{SmoothOn} \thinspace H_{1} \thinspace u \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SmoothOn.exists_countable
+    (a : SmoothOn H u K)
+    (k : IsSigmaCompact K) :
+    ∃ H₁ ⊆ H, H₁.Countable ∧ SmoothOn H₁ u K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functions"]
+    m1["CoordinateChange"]
+    m2["TestFunctions"]
+    m3["PartitionOfUnity"]
+    m4["Measures"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Smooth.Functions](Functions.lean) · [Smooth.CoordinateChange](CoordinateChange.lean) · [Smooth.TestFunctions](TestFunctions.lean) · [Smooth.PartitionOfUnity](PartitionOfUnity.lean) · [Smooth.Measures](Measures.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Threefold | 2 | [Smooth/Defs](Defs.lean) → [Curve/Defs](../../Threefold/Curve/Defs.lean) |
 | Defs.lean | 1 | [Smooth/Defs](Defs.lean) → [Walls/Defs](../Defs.lean) |
 | Position | 1 | [Smooth/Main](Main.lean) → [Gradient/Cone](../../Position/Gradient/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

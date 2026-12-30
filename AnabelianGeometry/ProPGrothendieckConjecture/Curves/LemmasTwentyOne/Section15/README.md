@@ -16,17 +16,57 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Part0
 
 [Section15/Part01](Part01.lean) → [Part06/Part07](../../Part06/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L184) at line 184
+## Statement of `ncard_orbit_eq_relIndex_stabilizer`
 
-~~~lean
-theorem o2_of (uc : ConstantsAndShiftsAreRoots) (pf : RootsModuloP) : O2 := by
-~~~
+In this directory, [Section15.Part02](Part02.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L142) at line 142
+- $\lbrace G \thinspace Y : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem o2_int {k D : ℕ} {l y : PadicAlgCl p} {c : ℝ} (l1 : ‖l‖ < 1) (c1 : c < 1) (h : (p : ℝ)⁻¹ ≤ c * ‖l‖ ^ k) (y1 : ‖y‖ ≤ 1) {Z : Finset (PadicAlgCl p)} {a : Fin k × Fin (D + 1) → ℚ_[p]} (a0 : ∃ i, a …
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathsf{MulAction} \thinspace G \thinspace Y ]$
+
+- $( z : Y )$
+
+- $( A : \mathsf{Subgroup} \thinspace G )$
+
+The conclusion is
+
+$$
+( \mathsf{MulAction} . \mathsf{orbit} \thinspace A \thinspace z ) . \mathsf{ncard} = ( \mathsf{MulAction} . \mathsf{stabilizer} \thinspace G \thinspace z ) . \mathsf{relIndex} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ncard_orbit_eq_relIndex_stabilizer
+    {G Y : Type}
+    [Group G]
+    [MulAction G Y]
+    (z : Y)
+    (A : Subgroup G) :
+    (MulAction.orbit A z).ncard = (MulAction.stabilizer G z).relIndex A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part02"]
+    m2["Part04"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Section15.Part02](Part02.lean) · [LemmasTwentyOne.Part04](../Part04.lean) · [Section15.Part01](Part01.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 1 | [Section15/Part01](Part01.lean) → [Part06/Part07](../../Part06/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

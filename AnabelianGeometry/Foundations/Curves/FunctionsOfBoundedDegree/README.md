@@ -16,17 +16,53 @@ One exit from this directory is [PullbackPlace](PullbackPlace.lean), imported by
 
 [FunctionsOfBoundedDegree/PullbackPlace](PullbackPlace.lean) → [RegularOffDiscs/MaximumPrinciple](../../RigidGeometry/RegularOffDiscs/MaximumPrinciple.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackPlace.lean](PullbackPlace.lean#L61) at line 61
+## Statement of `const_of_val`
 
-~~~lean
-theorem fix_top (a : L ≃ₐ[k] L) (f : L) (hf : a f = f) (hgen : IntermediateField.adjoin k {f} = ⊤) :
-~~~
+In this directory, [FunctionsOfBoundedDegree.UnitsFiniteness](UnitsFiniteness.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointDifferenceClass.lean](PointDifferenceClass.lean#L147) at line 147
+- $( \mathsf{hL0} : \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace ( 0 : \mathsf{HDiv} \thinspace k \thinspace F ) ) = 1 )$
 
-~~~lean
-theorem highGenusFunctionPairs_holds : HighGenusFunctionPairs := by
-~~~
+- $( u : F )$
+
+- $( h : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . 1 . \mathsf{valuation} \thinspace u \le 1 )$
+
+The conclusion is
+
+$$
+\exists c : k , u = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_val
+    (hL0 : Module.finrank k (LSp (0 : HDiv k F)) = 1)
+    (u : F)
+    (h : ∀ V : HPlace k F, V.1.valuation u ≤ 1) :
+    ∃ c : k, u = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleDivisor"]
+    m1["UnitsFiniteness"]
+    m2["OrderAtAffinePlaces"]
+    m3["UnitEquationFiniteness"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionsOfBoundedDegree.SimpleDivisor](SimpleDivisor.lean) · [FunctionsOfBoundedDegree.UnitsFiniteness](UnitsFiniteness.lean) · [HyperellipticDivisors.OrderAtAffinePlaces](../Curves/HyperellipticDivisors/OrderAtAffinePlaces.lean) · [MasonInequality.UnitEquationFiniteness](../MasonInequality/UnitEquationFiniteness.lean) · [FunctionsOfBoundedDegree.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalExpansions | 1 | [FunctionsOfBoundedDegree/PointDifferenceClass](PointDifferenceClass.lean) → [LocalExpansions/RegularFunctions](../LocalExpansions/RegularFunctions.lean) |
 | RigidGeometry | 1 | [FunctionsOfBoundedDegree/PullbackPlace](PullbackPlace.lean) → [RegularOffDiscs/MaximumPrinciple](../../RigidGeometry/RegularOffDiscs/MaximumPrinciple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

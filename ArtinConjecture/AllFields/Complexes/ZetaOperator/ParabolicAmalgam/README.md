@@ -16,17 +16,51 @@ One exit from this directory is [Group](Group.lean), imported by [ZetaOperator/D
 
 [ParabolicAmalgam/Group](Group.lean) → [DualThetaLift/Main](../DualThetaLift/Main.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Group.lean](Group.lean#L347) at line 347
+## Statement of `exists_forall_mem_latt`
 
-~~~lean
-theorem sweep_hom {Γ : Subgroup (grp X S a)} {ζ : List (SubspaceFlagVertex K n × SubspaceFlagVertex K 1) → (cover X S χ a T).Ch} {e : ℤ} (l : ∀ g ∈ Γ, g.1.t = 0)
-~~~
+In this directory, [ParabolicAmalgam.CellTrace](CellTrace.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HyperplaneChart.lean](HyperplaneChart.lean#L181) at line 181
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem chart_mem (h : H.Ok χ) (i : F ∈ tens a H) : chart X S χ a F ∈ coef S (cong p K _) (X.ind S H.π χ) := by
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $( f : \iota \to \mathsf{Fin} \thinspace n \to \mathsf{Af} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists A , \forall i , f \thinspace i \in \mathsf{latticeOffS} \thinspace S \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_mem_latt
+    {ι : Type}
+    [Finite ι]
+    (f : ι → Fin n → Af K) :
+    ∃ A, ∀ i, f i ∈ latticeOffS S A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitPeriods"]
+    m1["CellTrace"]
+    m2["AdelicLatticeIndex"]
+    m3["Levi"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ParabolicAmalgam.UnitPeriods](UnitPeriods.lean) · [ParabolicAmalgam.CellTrace](CellTrace.lean) · [AmalgamEnds.AdelicLatticeIndex](../AmalgamEnds/AdelicLatticeIndex.lean) · [ParabolicAmalgam.Levi](Levi.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AmalgamChainMap.lean | 2 | [ParabolicAmalgam/Levi](Levi.lean) → [ZetaOperator/AmalgamChainMap](../AmalgamChainMap.lean) |
 | ResidueFormula | 2 | [ParabolicAmalgam/BlockLattices](BlockLattices.lean) → [ResidueFormula/LatticeCompositionStep](../ResidueFormula/LatticeCompositionStep.lean) |
 | AmalgamBasic.lean | 1 | [ParabolicAmalgam/Trace](Trace.lean) → [ZetaOperator/AmalgamBasic](../AmalgamBasic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

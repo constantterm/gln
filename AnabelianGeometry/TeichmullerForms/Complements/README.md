@@ -16,17 +16,53 @@ One exit from this directory is [MultiplicityStatement](MultiplicityStatement.le
 
 [Complements/MultiplicityStatement](MultiplicityStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [MultiplicityStatement.lean](MultiplicityStatement.lean#L22) at line 22
+## Statement of `hasType_iff_completion`
 
-~~~lean
-structure EachOnce : Prop where
-~~~
+In this directory, [Complements.Parameters](Parameters.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParametersStatement.lean](ParametersStatement.lean#L26) at line 26
+- $\lbrace X : \mathsf{Extension} \thinspace K \rbrace$
 
-~~~lean
-structure GivenCurve (C : SmoothCurve K) : Prop where
-~~~
+- $( I : X . \mathsf{Identification} \thinspace C )$
+
+- $( P : C . \mathsf{Completion} )$
+
+The conclusion is
+
+$$
+X . \mathsf{HasType} \thinspace g \thinspace n \leftrightarrow P . \mathsf{HasType} \thinspace g \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasType_iff_completion
+    {X : Extension K}
+    (I : X.Identification C)
+    (P : C.Completion) :
+    X.HasType g n ↔ P.HasType g n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Parameters"]
+    m2["Statement"]
+    m3["Composition"]
+    m4["ParametersMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Complements.BaseChange](BaseChange.lean) · [Complements.Parameters](Parameters.lean) · [LGroup.Statement](../LGroup/Statement.lean) · [Complements.Composition](../../ReciprocityLaw/Complements/Composition.lean) · [Complements.ParametersMain](ParametersMain.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 4 | [Complements/MultiplicityMain](MultiplicityMain.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

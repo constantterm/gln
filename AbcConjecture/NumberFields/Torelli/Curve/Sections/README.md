@@ -16,17 +16,47 @@ One exit from this directory is [AbelProductsTranslates](AbelProductsTranslates.
 
 [Sections/AbelProductsTranslates](AbelProductsTranslates.lean) → [Curve/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelProductsTranslates.lean](AbelProductsTranslates.lean#L261) at line 261
+## Statement of `symplectic_add_left`
 
-~~~lean
-theorem abelSufficiencyLemmas_holds : AbelSufficiencyLemmasOf := by
-~~~
+In this directory, [Sections.AbelProductsTranslates](AbelProductsTranslates.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L260) at line 260
+- $( x \thinspace y \thinspace l : W )$
 
-~~~lean
-theorem thetaLevelLemmas_holds : ThetaLevelLemmasOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sy} \thinspace ( x + y ) \thinspace l = \mathsf{sy} \thinspace x \thinspace l + \mathsf{sy} \thinspace y \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma symplectic_add_left
+    (x y l : W) :
+    sy (x + y) l = sy x l + sy y l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["AbelProductsTranslates"]
+    m2["Curve.Main"]
+    m3["Jacobian.Main"]
+    m4["RiemannSurface"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [Sections.AbelProductsTranslates](AbelProductsTranslates.lean) · [Curve.Main](../Main.lean) · [Jacobian.Main](../../Jacobian/Main.lean) · [Prym.RiemannSurface](../../../../../AnabelianGeometry/TeichmullerForms/Prym/RiemannSurface.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 10 | [Sections/AbelProductsTranslates](AbelProductsTranslates.lean) → [Curve/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SizedCancellation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L49) at line 49
+## Statement of `le_one_of_pow_bdd`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L13.sizedKernelComparisonUniformIndex_holds : ArtinGalois.AutomorphicHeckeAnalysis.L13.SizedKernelComparisonUniformIndex := by
-~~~
+In a related module on the import path, [LocalCancellation.OneSliceClass](../LocalCancellation/OneSliceClass.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceKernel.lean](SliceKernel.lean#L178) at line 178
+- $\lbrace a \thinspace B : \mathbb{R} \rbrace$
 
-~~~lean
-theorem sizedGlobalSliceKernel_of_factorisation (T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS) (gc : ArtinGalois.TwistedNonvanishingTowers₂.GoodnessConstants) (g : GlobalChoices k) (n : …
-~~~
+- $( h : \forall m : \mathbb{N} , a^{m} \le B )$
+
+The conclusion is
+
+$$
+a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_one_of_pow_bdd
+    {a B : ℝ}
+    (h : ∀ m : ℕ, a ^ m ≤ B) :
+    a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneSliceClass"]
+    m1["SliceKernel"]
+    m2["Kernels"]
+    m3["SliceReading"]
+    m4["Main"]
+    m5["AdelicToLocalBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[LocalCancellation.OneSliceClass](../LocalCancellation/OneSliceClass.lean) · [SizedCancellation.SliceKernel](SliceKernel.lean) · [SizedCancellation.Kernels](Kernels.lean) · [SizedCancellation.SliceReading](SliceReading.lean) · [SizedCancellation.Main](Main.lean) · [LocalKernels.AdelicToLocalBounds](../../Statements/LocalKernels/AdelicToLocalBounds.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SizedCancellation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

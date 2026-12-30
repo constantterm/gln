@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Selmer/Determina
 
 [FreeComplement/Main](Main.lean) → [DeterminantTwist/FreeComplementLift](../DeterminantTwist/FreeComplementLift.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `wildCl_le`
 
-~~~lean
-theorem free_lift_of {D : Setting p} {A : D.Cls} {S : D.K.Lev} (hSA : D.IsLevel A.set S) (hl : S.L1) (hsat : Sat S)
-~~~
+In this directory, [FreeComplement.WildSubgroupSaturated](WildSubgroupSaturated.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Saturation.lean](Saturation.lean#L102) at line 102
+- $( S : F . \mathsf{Lev} )$
 
-~~~lean
-theorem sat_of {D : ArtinAllFields.EF.Setting p} {S : D.K.Lev} (hS : S.L1) (hd : S.IsDeep) : Sat S := by
-~~~
+The conclusion is
+
+$$
+\mathsf{wildCl} \thinspace S \le ( \mathsf{shallow} \thinspace S ) . \mathsf{map} \thinspace S . \mathsf{art} . \mathsf{toMonoidHom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wildCl_le
+    (S : F.Lev) :
+    wildCl S ≤ (shallow S).map S.art.toMonoidHom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullLevel"]
+    m1["WildSubgroupSaturated"]
+    m2["Character"]
+    m3["Saturation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Units.FullLevel](../../../AllFields/BaseChange/Units/FullLevel.lean) · [FreeComplement.WildSubgroupSaturated](WildSubgroupSaturated.lean) · [Descent.Character](../../../AllFields/EveryField/MainConjecture/Descent/Character.lean) · [FreeComplement.Saturation](Saturation.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantTwist | 2 | [FreeComplement/Main](Main.lean) → [DeterminantTwist/FreeComplementLift](../DeterminantTwist/FreeComplementLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

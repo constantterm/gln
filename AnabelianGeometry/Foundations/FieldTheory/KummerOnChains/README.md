@@ -16,17 +16,47 @@ One exit from this directory is [UnramifiedOrder](UnramifiedOrder.lean), importe
 
 [KummerOnChains/UnramifiedOrder](UnramifiedOrder.lean) → [Specialisation/FromReducedPlace](../../FundamentalGroups/Specialisation/FromReducedPlace.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedOrder.lean](UnramifiedOrder.lean#L88) at line 88
+## Statement of `below_eq`
 
-~~~lean
-theorem rootMultiplicityDivisibleOffBranchSet_holds : RootMultiplicityDivisibleOffBranchSet := by
-~~~
+In this directory, [KummerOnChains.PlaceBelow](PlaceBelow.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimePowerStatement.lean](PrimePowerStatement.lean#L63) at line 63
+- $( W : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )$
 
-~~~lean
-theorem fixedPowerFactorisationPrime_of_b (h : FixedPowerFactorisationPrimePow) : FixedPowerFactorisationPrime := by
-~~~
+The conclusion is
+
+$$
+W . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace ( \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) ) = ( \mathsf{below} \thinspace W ) . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_eq
+    (W : towerPlace k L A l S) :
+    W.1.comap (algebraMap L (twT k L A l S)) = (below W).1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialValuation"]
+    m1["PlaceBelow"]
+    m2["DatumAxioms"]
+    m3["Profinite"]
+    m4["ValuationLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerOnChains.PolynomialValuation](PolynomialValuation.lean) · [KummerOnChains.PlaceBelow](PlaceBelow.lean) · [GenericTower.DatumAxioms](../../FundamentalGroups/GenericTower/DatumAxioms.lean) · [TowerGaloisGroup.Profinite](../../FundamentalGroups/TowerGaloisGroup/Profinite.lean) · [KummerOnChains.ValuationLemmas](ValuationLemmas.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 9 | [KummerOnChains/UnramifiedOrder](UnramifiedOrder.lean) → [Specialisation/FromReducedPlace](../../FundamentalGroups/Specialisation/FromReducedPlace.lean) |
 | KummerStep | 1 | [KummerOnChains/Statement](Statement.lean) → [KummerStep/Exponents](../KummerStep/Exponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

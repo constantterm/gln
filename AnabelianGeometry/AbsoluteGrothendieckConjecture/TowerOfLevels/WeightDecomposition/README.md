@@ -16,17 +16,55 @@ One exit from this directory is [WeightSplitting](WeightSplitting.lean), importe
 
 [WeightDecomposition/WeightSplitting](WeightSplitting.lean) → [WeightDecomposition/WeightSplitting](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/WeightDecomposition/WeightSplitting.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightSplitting.lean](WeightSplitting.lean#L44) at line 44
+## Statement of `genusZero_exists_mem_ab_eq`
 
-~~~lean
-theorem weight_one_zero_split_and_disjoint (X : Ctx p) (M : L0.Mod X) :
-~~~
+In this directory, [WeightDecomposition.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L133) at line 133
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem weightZeroOneDecomposition_holds₁₁ (hI : In p) : WeightZeroOneDecomposition p := by
-~~~
+- $( M : \mathsf{L0} . \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZero_exists_mem_ab_eq
+    {X : Ctx p}
+    (M : L0.Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightSplitting"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.WeightDecomposition.Main"]
+    m2["OpenSubgroupInvariants"]
+    m3["Main02"]
+    m4["BlockCompatibility"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.WeightDecomposition.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightDecomposition.WeightSplitting](WeightSplitting.lean) · [WeightDecomposition.Main](Main.lean) · [WeightDecomposition.OpenSubgroupInvariants](OpenSubgroupInvariants.lean) · [TowerOfLevels.Main02](../Main02.lean) · [LevelMatrices.BlockCompatibility](../LevelMatrices/BlockCompatibility.lean) · [WeightDecomposition.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/WeightDecomposition/Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChowForms | 1 | [WeightDecomposition/GaloisAction](GaloisAction.lean) → [ChowForms/ChowFormSplitting](../ChowForms/ChowFormSplitting.lean) |
 | FiniteCentres | 1 | [WeightDecomposition/Main](Main.lean) → [FiniteCentres/DivisibilitySubgroup02](../FiniteCentres/DivisibilitySubgroup02.lean) |
 | Main02.lean | 1 | [WeightDecomposition/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Frobenius
 
 [FrobeniusBasis/Main](Main.lean) → [FrobeniusSemilinearMaps/LocalExponentExistence](../../Curves/FrobeniusSemilinearMaps/LocalExponentExistence.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L63) at line 63
+## Statement of `co_add`
 
-~~~lean
-theorem loc_holds : Loc := by
-~~~
+In this directory, [FrobeniusBasis.Coordinates](Coordinates.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseFrobeniusLinearMaps.lean](InverseFrobeniusLinearMaps.lean#L14) at line 14
+- $( x \thinspace y : K )$
 
-~~~lean
-theorem core (v : ValuationSubring K) {t : K} (ht : InverseFrobeniusLinearOrders.OrdOne v t) (ht0 : t ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{co} \thinspace \mathsf{hb} \thinspace ( x + y ) = \mathsf{co} \thinspace \mathsf{hb} \thinspace x + \mathsf{co} \thinspace \mathsf{hb} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_add
+    (x y : K) :
+    co hb (x + y) = co hb x + co hb y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["Coordinates"]
+    m2["NoCancellation"]
+    m3["InverseFrobenius<br/>LinearMaps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusBasis.Dimension](Dimension.lean) · [FrobeniusBasis.Coordinates](Coordinates.lean) · [FrobeniusBasis.NoCancellation](NoCancellation.lean) · [FrobeniusBasis.InverseFrobeniusLinearMaps](InverseFrobeniusLinearMaps.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [FrobeniusBasis/Main](Main.lean) → [FrobeniusSemilinearMaps/LocalExponentExistence](../../Curves/FrobeniusSemilinearMaps/LocalExponentExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

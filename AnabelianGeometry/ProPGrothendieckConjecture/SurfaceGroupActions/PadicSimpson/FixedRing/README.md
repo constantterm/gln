@@ -16,17 +16,53 @@ One exit from this directory is [BoundedUnramified](BoundedUnramified.lean), imp
 
 [FixedRing/BoundedUnramified](BoundedUnramified.lean) → [KodairaSpencer/ClassModulo](../../KodairaSpencer/ClassModulo.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedUnramified.lean](BoundedUnramified.lean#L140) at line 140
+## Statement of `IsCircleFunctionRing.dvd`
 
-~~~lean
-theorem galoisFixedSubring_closed : IsClosed {a | ModelElementCondition c M a} := by
-~~~
+In this directory, [FixedRing.CircleFunctions](CircleFunctions.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdealGenerator.lean](IdealGenerator.lean#L175) at line 175
+- $( h : \mathbf{N1} \thinspace e \thinspace T )$
 
-~~~lean
-theorem lp_GE : W0 → FX → LevelZeroOnSheet → CircleLineUnitGenerator := by
-~~~
+- $\lbrace a : B \rbrace$
+
+- $( n : a \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsCircleFunctionRing`.
+
+The conclusion is
+
+$$
+\exists R : K [ X ] , R \ne 0 \land \exists v , a \cdot v = \mathsf{aeval} \thinspace T \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCircleFunctionRing.dvd
+    (h : IsCircleFunctionRing e T)
+    {a : B}
+    (n : a ≠ 0) :
+    ∃ R : K[X], R ≠ 0 ∧ ∃ v, a * v = aeval T R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction<br/>StatementsPart01"]
+    m1["CircleFunctions"]
+    m2["GaussNorm"]
+    m3["Factorisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroupActions.ReductionStatementsPart01](../../ReductionStatementsPart01.lean) · [FixedRing.CircleFunctions](CircleFunctions.lean) · [Charts.GaussNorm](../../SenTheory/Charts/GaussNorm.lean) · [FixedRing.Factorisation](Factorisation.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Homomorphisms | 4 | [FixedRing/BoundedUnramified](BoundedUnramified.lean) → [Homomorphisms/SimplePoleForms](../Homomorphisms/SimplePoleForms.lean) |
 | Inertia | 4 | [FixedRing/BoundedUnramified](BoundedUnramified.lean) → [Inertia/LayerGroup](../Inertia/LayerGroup.lean) |
 | KodairaSpencer | 4 | [FixedRing/BoundedUnramified](BoundedUnramified.lean) → [KodairaSpencer/ClassModulo](../../KodairaSpencer/ClassModulo.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LarsenAlternative/TangentVectors](LarsenAlterna
 
 [LarsenAlternative/TangentVectors](LarsenAlternative/TangentVectors.lean) → [TestFunctions/InertiaClusterPoint](../EtaleCohomology/TestFunctions/InertiaClusterPoint.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LarsenAlternative/TangentVectors.lean](LarsenAlternative/TangentVectors.lean#L116) at line 116
+## Statement of `main`
 
-~~~lean
-theorem eq_one (g : Matrix (Fin n) (Fin n) E) (r : ℕ) (hr : (r : E) ≠ 0) (h : ∀ a b, ‖(g - 1) a b‖ < ‖(r : E)‖) (φ : ℕ → ℕ)
-~~~
+In this subtree, [LyndonWords.BracketInSpanKey](LyndonWords/BracketInSpanKey.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LarsenAlternative/Main.lean](LarsenAlternative/Main.lean#L71) at line 71
+- $( \mathsf{hF} : \mathbf{N1} . \mathsf{FactSt} )$
 
-~~~lean
-theorem larsen_alternative_holds : Lar := by
-~~~
+Here $\mathbf{N1}$ denotes `LyndonWordBrackets`.
+
+The conclusion is
+
+$$
+\forall N \thinspace ( l \thinspace m : \mathsf{List} \thinspace X ) , l . \mathsf{length} + m . \mathsf{length} = N \to C \thinspace R \thinspace f \thinspace l \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main
+    (hF : LyndonWordBrackets.FactSt) :
+    ∀ N (l m : List X), l.length + m.length = N → C R f l m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardBracket"]
+    m1["BracketInSpanKey"]
+    m2["MagnusWitt"]
+    m3["TorsionFreeMagnus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LyndonWords.StandardBracket](LyndonWords/StandardBracket.lean) · [LyndonWords.BracketInSpanKey](LyndonWords/BracketInSpanKey.lean) · [LyndonWords.MagnusWitt](LyndonWords/MagnusWitt.lean) · [LowerCentralSeries.TorsionFreeMagnus](../ProfiniteGroups/LowerCentralSeries/TorsionFreeMagnus.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ theorem larsen_alternative_holds : Lar := by
 | GaloisRepresentations | 2 | [LarsenAlternative/Main](LarsenAlternative/Main.lean) → [BigMonodromy/Density](../GaloisRepresentations/BigMonodromy/Density.lean) |
 | ProfiniteGroups | 2 | [LyndonWords/MagnusWitt](LyndonWords/MagnusWitt.lean) → [LowerCentralSeries/TorsionFreeMagnus](../ProfiniteGroups/LowerCentralSeries/TorsionFreeMagnus.lean) |
 | EtaleCohomology | 1 | [LarsenAlternative/TangentVectors](LarsenAlternative/TangentVectors.lean) → [TestFunctions/InertiaClusterPoint](../EtaleCohomology/TestFunctions/InertiaClusterPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [LocalDegree](LocalDegree.lean), imported by [Mo
 
 [ProductFormula/LocalDegree](LocalDegree.lean) → [Gaussian/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalDegree.lean](LocalDegree.lean#L150) at line 150
+## Statement of `hadamardSlack_le`
 
-~~~lean
-theorem exists_isGeneralizedLimit_hadamardSlack_nonneg :
-~~~
+In this directory, [ProductFormula.LocalDegree](LocalDegree.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L36) at line 36
+- $\lbrace Q \rbrace$
 
-~~~lean
-theorem RankFamily.rotate_comm (a b) : (rotate (K := K) a).Commute (rotate b) := fun i => by
-~~~
+- $( \mathsf{subset} : P \subseteq Q )$
+
+The conclusion is
+
+$$
+\mathsf{hadamardSlack} \thinspace Q \thinspace v \thinspace p \le \mathsf{hadamardSlack} \thinspace P \thinspace v \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hadamardSlack_le
+    {Q}
+    (subset : P ⊆ Q) :
+    hadamardSlack Q v p ≤ hadamardSlack P v p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["LocalDegree"]
+    m2["Tails"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProductFormula.Rank](Rank.lean) · [ProductFormula.LocalDegree](LocalDegree.lean) · [Rank.Tails](../Rank/Tails.lean) · [Gaussian.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [ProductFormula/Defs](Defs.lean) → [Rotation/UpperBound](../../../../../AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Rotation/UpperBound.lean) |
 | Main.lean | 1 | [ProductFormula/LocalDegree](LocalDegree.lean) → [Gaussian/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

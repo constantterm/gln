@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Surface/Main](Main.lean) → [HermitianCurveAlgebras/Main](../Main.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `of_R`
 
-~~~lean
-theorem Power.exists_of_claim (P : Power k) (h : Round.Claim k P.p P.q (P.q + 1)) : Exists k := by
-~~~
+In this directory, [Surface.FormalFunctionsOnLines](FormalFunctionsOnLines.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MapsToHermitianCurve.lean](MapsToHermitianCurve.lean#L92) at line 92
+- $( h : x \in L . R \thinspace j )$
 
-~~~lean
-theorem exists_curve (H : ∀ (O : Type) [CommRing O] [Algebra k O], (ℤ → Submodule k O) → O → Prop) (h : ∀ C : Curve k P.p P.q (P.q + 1) m, H C.O C.F C.w) :
-~~~
+The conclusion is
+
+$$
+x \in L . \mathsf{light} \thinspace j \land \forall M , x \in L . \mathsf{fixed} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_R
+    (h : x ∈ L.R j) :
+    x ∈ L.light j ∧ ∀ M, x ∈ L.fixed M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesWeights"]
+    m1["FormalFunctionsOnLines"]
+    m2["Cover"]
+    m3["ShtukaCover"]
+    m4["ShtukaEquation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Surface.PowerSeriesWeights](PowerSeriesWeights.lean) · [Surface.FormalFunctionsOnLines](FormalFunctionsOnLines.lean) · [Surface.Cover](Cover.lean) · [Surface.ShtukaCover](ShtukaCover.lean) · [Surface.ShtukaEquation](ShtukaEquation.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Surface/Main](Main.lean) → [HermitianCurveAlgebras/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

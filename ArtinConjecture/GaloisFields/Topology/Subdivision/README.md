@@ -16,17 +16,51 @@ One exit from this directory is [FaceOrbitSplitting](FaceOrbitSplitting.lean), i
 
 [Subdivision/FaceOrbitSplitting](FaceOrbitSplitting.lean) → [RelativeChains/RelativeVanishing](../RelativeChains/RelativeVanishing.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FaceOrbitSplitting.lean](FaceOrbitSplitting.lean#L83) at line 83
+## Statement of `phi_inj`
 
-~~~lean
-theorem ArtinGalois.FactorFourRefinement.faceSplit_holds : ArtinGalois.FactorFourRefinement.FaceSplit := by
-~~~
+In this directory, [Subdivision.WeakApproximation](WeakApproximation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem ArtinGalois.FactorFourRefinement.subCore_holds : ArtinGalois.FactorFourRefinement.SubCore :=
-~~~
+- $\lbrace \sigma \thinspace \sigma^{\prime} : X . \Phi \rbrace$
+
+- $( h : \mathsf{InfinitePlace} . \mathsf{mk} \thinspace \sigma . 1 = \mathsf{InfinitePlace} . \mathsf{mk} \thinspace \sigma^{\prime} . 1 )$
+
+The conclusion is
+
+$$
+\sigma = \sigma^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_inj
+    (X : Setup K N)
+    {σ σ' : X.Φ}
+    (h : InfinitePlace.mk σ.1 = InfinitePlace.mk σ'.1) :
+    σ = σ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallHull"]
+    m1["WeakApproximation"]
+    m2["Main"]
+    m3["LoewnerBalls"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Subdivision.SmallHull](SmallHull.lean) · [Subdivision.WeakApproximation](WeakApproximation.lean) · [Subdivision.Main](Main.lean) · [RelativeChains.LoewnerBalls](../RelativeChains/LoewnerBalls.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeChains | 3 | [Subdivision/FaceOrbitSplitting](FaceOrbitSplitting.lean) → [RelativeChains/RelativeVanishing](../RelativeChains/RelativeVanishing.lean) |
 | LinearAlgebra | 1 | [Subdivision/GeometricHypotheses](GeometricHypotheses.lean) → [HermitianForms/VariationalInequality](../../LinearAlgebra/HermitianForms/VariationalInequality.lean) |
 | SolubleLayers | 1 | [Subdivision/GeometricHypotheses](GeometricHypotheses.lean) → [LebesgueNumber/IteratedSubdivision](../../../SolubleLayers/LinearMethod/RelativeCycles/LebesgueNumber/IteratedSubdivision.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

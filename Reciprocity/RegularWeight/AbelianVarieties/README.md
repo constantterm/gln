@@ -16,17 +16,50 @@ One exit from this directory is [HeckeIsogenies/IsogenyPoints](HeckeIsogenies/Is
 
 [HeckeIsogenies/IsogenyPoints](HeckeIsogenies/IsogenyPoints.lean) → [IwahoriLevel/IntegralPoints](../ModuliSpaces/IwahoriLevel/IntegralPoints.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeIsogenies/IsogenyPoints.lean](HeckeIsogenies/IsogenyPoints.lean#L612) at line 612
+## Statement of `sim_iff`
 
-~~~lean
-theorem isogPtsK_holds : IsogPtsK := by
-~~~
+In this subtree, [MonogenicSubgroups.MarkedPoints](MonogenicSubgroups/MarkedPoints.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsogenyKernels/KernelSpecialisation.lean](IsogenyKernels/KernelSpecialisation.lean#L581) at line 581
+- $( a : c . \iota )$
 
-~~~lean
-theorem valP_holds : ValuationEqSupIdealLevels := by
-~~~
+- $( p \thinspace p^{\prime} : R . P )$
+
+The conclusion is
+
+$$
+R . \mathsf{Sim} \thinspace a \thinspace p \thinspace p^{\prime} \leftrightarrow \exists \theta , \mathsf{SimBy} \thinspace R \thinspace a \thinspace p \thinspace p^{\prime} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sim_iff
+    (a : c.ι)
+    (p p' : R.P) :
+    R.Sim a p p' ↔ ∃ θ, SimBy R a p p' θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MarkedPoints"]
+    m2["FirstOrderPoints"]
+    m3["OrdersAndHeight"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IsogenyChains.Defs](IsogenyChains/Defs.lean) · [MonogenicSubgroups.MarkedPoints](MonogenicSubgroups/MarkedPoints.lean) · [LevelStructures.FirstOrderPoints](LevelStructures/FirstOrderPoints.lean) · [LocalTheory.OrdersAndHeight](LocalTheory/OrdersAndHeight.lean) · [IwahoriModels.Main](../ModuliSpaces/IwahoriModels/Main.lean)
 
 ## Subdirectories
 
@@ -62,5 +95,3 @@ theorem valP_holds : ValuationEqSupIdealLevels := by
 | EtaleCohomology | 2 | [LocalTheory/Defs](LocalTheory/Defs.lean) → [UnitaryVanishing/ComplexFibre](../EtaleCohomology/UnitaryVanishing/ComplexFibre.lean) |
 | Lattices | 2 | [IsogenyChains/Defs](IsogenyChains/Defs.lean) → [Flags/FlagAdaptedLatticeBasis](../Lattices/Flags/FlagAdaptedLatticeBasis.lean) |
 | Schemes | 1 | [IsogenyChains/SchemeCriteria](IsogenyChains/SchemeCriteria.lean) → [SmoothSchemes/GenericResidueField](../Schemes/SmoothSchemes/GenericResidueField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

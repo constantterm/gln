@@ -16,17 +16,49 @@ One exit from this directory is [AbsoluteGrothendieckConjecture/NodalSurfaceGrou
 
 [NodalSurfaceGroups/TreeAndCurves](AbsoluteGrothendieckConjecture/NodalSurfaceGroups/TreeAndCurves.lean) → [Nodes/LocalLawWithNode](../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/LocalLawWithNode.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [AbsoluteGrothendieckConjecture/NodalSurfaceGroups/TreeAndCurves.lean](AbsoluteGrothendieckConjecture/NodalSurfaceGroups/TreeAndCurves.lean#L36) at line 36
+## Statement of `exists_tangentForm_ne_zero_atEveryPrime`
 
-~~~lean
-theorem nodalTheoremClosed_holds_atEveryPrime : NodalTheoremClosedAtEveryPrime p := nodalTheoremClosed_of_tree_atEveryPrime (treeWithCharacterAction_holds_atEveryPrime p) (nodal_stabiliser_theorem_atEve…
-~~~
+In this subtree, [EulerOperator.TorsionLeafModule](AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/TorsionLeafModule.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean](ProPGrothendieckConjecture/InfiniteGeometricImage/OuterAutomorphisms/Main.lean#L13) at line 13
+- $( i : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem exists_actsOnSecondHomologyBy_atEveryPrime {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroupAtEveryPrime p} {k : MulAut Y.Q} (c : Continuous k) : ∃ u : ℤ_[p]ˣ, AbsoluteGrothendieck.NodalSurface…
-~~~
+The conclusion is
+
+$$
+\exists r , \beta \thinspace i \thinspace ( M . \delta \thinspace r ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tangentForm_ne_zero_atEveryPrime
+    (i : Fin (m + 1)) :
+    ∃ r, β i (M.δ r) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafRestrictionValues"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorWeights.EulerOperator.TorsionLeafModule"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorWeights.EulerOperator.TorsionLeafModule"]
+    m3["GaussPointLine"]
+    m4["WeightOneLines"]
+    m5["TorsionLineLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EulerOperator.LeafRestrictionValues](AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/LeafRestrictionValues.lean) · [EulerOperator.TorsionLeafModule](AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [EulerOperator.TorsionLeafModule](../AbsoluteGrothendieckConjecture/SenOperatorWeights/EulerOperator/TorsionLeafModule.lean) · [RadialSplitting.GaussPointLine](AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) · [LineEigenbases.WeightOneLines](AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LineEigenbases/WeightOneLines.lean) · [LeafLattices.TorsionLineLattice](AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LeafLattices/TorsionLineLattice.lean)
 
 ## Subdirectories
 
@@ -51,5 +83,3 @@ theorem exists_actsOnSecondHomologyBy_atEveryPrime {p : ℕ} [Fact p.Prime] {Y :
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityLaw | 36 | [NodalSurfaceGroups/TreeAndCurves](AbsoluteGrothendieckConjecture/NodalSurfaceGroups/TreeAndCurves.lean) → [Nodes/LocalLawWithNode](../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/LocalLawWithNode.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

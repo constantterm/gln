@@ -16,17 +16,54 @@ One exit from this directory is [RestrictionLogarithm](RestrictionLogarithm.lean
 
 [SenOperatorJets/RestrictionLogarithm](RestrictionLogarithm.lean) → [WeightOneConstantTerms/Main](../../GenusBound/WeightOneConstantTerms/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionLogarithm.lean](RestrictionLogarithm.lean#L44) at line 44
+## Statement of `exists_formalSeriesExp_eq_one_add_mul`
 
-~~~lean
-theorem onS_log (io : ℂ_[p] →+* CC) (β : (Fin h → ℤ_[p]) → CC) (i : Fin h) :
-~~~
+In this directory, [SenOperatorJets.FormalExponential](FormalExponential.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquivariantMapCommutes.lean](EquivariantMapCommutes.lean#L18) at line 18
+- $\lbrace a : \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-theorem equivariant_map_commutes_with_theta : AbsoluteGrothendieck.W71.EquivariantMapCommutesTheta p := by
-~~~
+- $( \mathsf{ha} : \mathsf{constantCoeff} \thinspace a = 0 )$
+
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `formalSeriesExp`.
+
+The conclusion is
+
+$$
+\exists G , \mathbf{N2} \thinspace a = 1 + a \cdot G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_formalSeriesExp_eq_one_add_mul
+    {a : padicComplexPowerSeries p h}
+    (ha : constantCoeff a = 0) :
+    ∃ G, formalSeriesExp a = 1 + a * G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleFunctionPairing"]
+    m1["FormalExponential"]
+    m2["ChainRule"]
+    m3["LogarithmAction"]
+    m4["PureWeightSpan"]
+    m5["LeafRestrictionValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorJets.ModuleFunctionPairing](ModuleFunctionPairing.lean) · [SenOperatorJets.FormalExponential](FormalExponential.lean) · [LeafPullback.ChainRule](../../GaussPointSenTheory/LeafPullback/ChainRule.lean) · [SenOperator.LogarithmAction](../../GaussPointSenTheory/SenOperator/LogarithmAction.lean) · [SenOperatorJets.PureWeightSpan](PureWeightSpan.lean) · [EulerOperator.LeafRestrictionValues](../../SenOperatorWeights/EulerOperator/LeafRestrictionValues.lean)
 
 ## Files here
 
@@ -75,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 5 | [SenOperatorJets/Restriction](Restriction.lean) → [SenOperator/SectionChange](../../ClosedGroupsModuloCusps/SenOperator/SectionChange.lean) |
 | ConstantClasses | 5 | [SenOperatorJets/EquivariantMapCommutes](EquivariantMapCommutes.lean) → [DifferentialCommutation/Main](../../ConstantClasses/DifferentialCommutation/Main.lean) |
 | DualityForm | 3 | [SenOperatorJets/RestrictionRingMap](RestrictionRingMap.lean) → [DualityForm/Inversion](../DualityForm/Inversion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

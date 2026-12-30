@@ -16,17 +16,42 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [TowerOfLevels/Statement](Statement.lean) → [TowerBranchPoint/Defs](../TowerBranchPoint/Defs.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L22) at line 22
+## Statement of `levelSubgroup_add_le₄`
 
-~~~lean
-structure In : Prop where
-~~~
+In this subtree, [ChainCounting.Cosets](ChainCounting/Cosets.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClassPeriods/Lemmas.lean](ClassPeriods/Lemmas.lean#L53) at line 53
+The conclusion is
 
-~~~lean
-theorem apply_eq_zero_of_mem_span_weight_zero₂ {X : Ctx p} {V : Subgroup X.F} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω]
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₄ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ancestors"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChainCounting.Cosets"]
+    m2["Pairs"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ChainCounting.Cosets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ChainCounting.Ancestors](ChainCounting/Ancestors.lean) · [ChainCounting.Cosets](ChainCounting/Cosets.lean) · [ChainCounting.Pairs](ChainCounting/Pairs.lean) · [ChainCounting.Cosets](../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/Cosets.lean)
 
 ## Subdirectories
 
@@ -104,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 1 | [TowerOfLevels/ArbitraryGenus](ArbitraryGenus.lean) → [GenusBound/Hypotheses](../GenusBound/Hypotheses.lean) |
 | GenusZero | 1 | [TowerOfLevels/Statement](Statement.lean) → [GenusZero/Main](../GenusZero/Main.lean) |
 | LocalTheoremGenusZero.lean | 1 | [TowerOfLevels/Results](Results.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremGenusZero](../LocalTheoremGenusZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

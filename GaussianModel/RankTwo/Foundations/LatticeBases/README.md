@@ -16,17 +16,49 @@ One exit from this directory is [Operators](Operators.lean), imported by [Steinb
 
 [LatticeBases/Operators](Operators.lean) → [Adic/Defs](../../../SteinbergRankThree/Adic/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L184) at line 184
+## Statement of `lies_raiseMod`
 
-~~~lean
-theorem exists_act_lat_off {U : Set Site} (n : U.Countable) (m : Lies Uᶜ M) (w : M ≲ ball 0 := by within) :
-~~~
+In this directory, [LatticeBases.Reduction](Reduction.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedTests.lean](ReducedTests.lean#L188) at line 188
+- $\lbrace S \rbrace$
 
-~~~lean
-@[fun_prop] theorem continuous_distMod (h : 0 < θ) (x : Continuous X) (y : Continuous Y) : Continuous fun t => distMod θ (X t) (Y t) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace ( \mathsf{raiseMod} \thinspace V ) \leftrightarrow \mathsf{On} \thinspace S \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_raiseMod
+    {S} :
+    Lies S (raiseMod V) ↔ On S V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientRank"]
+    m1["Reduction"]
+    m2["Support"]
+    m3["Length"]
+    m4["ReducedTests"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultralimits.SubquotientRank](../../../Foundations/Ultralimits/SubquotientRank.lean) · [LatticeBases.Reduction](Reduction.lean) · [ValuedFields.Support](../ValuedFields/Support.lean) · [ValuedFields.Length](../ValuedFields/Length.lean) · [LatticeBases.ReducedTests](ReducedTests.lean) · [NearModule.Defs](../../Lift/NearModule/Defs.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 18 | [LatticeBases/Operators](Operators.lean) → [Adic/Defs](../../../SteinbergRankThree/Adic/Defs.lean) |
 | Congruence | 16 | [LatticeBases/Operators](Operators.lean) → [Congruence/Defs](../../Congruence/Defs.lean) |
 | Points | 10 | [LatticeBases/CommutationWithReduction](CommutationWithReduction.lean) → [Skew/Defs](../../Points/Skew/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

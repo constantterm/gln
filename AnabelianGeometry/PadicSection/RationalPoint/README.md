@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [RationalPoint/Main](Main.lean) → [PadicSection/Main](../Main.lean) → [Statement/Main](../../SectionConjecture/Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_res_eq`
 
-~~~lean
-theorem pointStep : PointStep :=
-~~~
+In this directory, [RationalPoint.Sections](Sections.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Configuration.lean](Configuration.lean#L64) at line 64
+- $( \mathsf{hS} : X . \mathsf{IsSection} \thinspace S )$
 
-~~~lean
-theorem configurationStep : ConfigurationStep := by
-~~~
+- $( \gamma : B . \Gamma )$
+
+The conclusion is
+
+$$
+\exists \sigma \in S . \mathsf{fixingSubgroup} , B . \mathsf{res} \thinspace \sigma = \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_res_eq
+    (hS : X.IsSection S)
+    (γ : B.Γ) :
+    ∃ σ ∈ S.fixingSubgroup, B.res σ = γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RationalPoint.Sections"]
+    m2["Basic.Sections"]
+    m3["ExistenceUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalPoint.Statements](Statements.lean) · [RationalPoint.Sections](Sections.lean) · [Basic.Sections](../Basic/Sections.lean) · [RationalPoint.ExistenceUniqueness](ExistenceUniqueness.lean)
 
 ## Files here
 
@@ -87,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [RationalPoint/Main](Main.lean) → [PadicSection/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

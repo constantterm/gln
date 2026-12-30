@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/St
 
 [Crossing/Main](Main.lean) → [SteinbergForms/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `on_of`
 
-~~~lean
-theorem IsForm.coefficientIn (f : IsForm a φ) (ne : φ 1 ≠ 0) (ramanujan : ∀ᶠ v in cofinite, ‖a v‖ ≤ n) (fin : ∀ t, RankTwoForms.finitary (O.codes.Θ.A t)) :
-~~~
+In this subtree, [Fibres.BlockPermutations](Fibres/BlockPermutations.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenform/Bounded.lean](Eigenform/Bounded.lean#L18) at line 18
+- $\lbrace X : k . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem exists_ne {b} (bound : ∀ h ∈ CM.units, ∀ x : NormOneGroup D FullAdeleRing, ‖φ (x * h)‖ ≤ b) (ne : φ 1 ≠ 0) {p} [Fact p.Prime] {P : SplitPrime D p} {t} (trace : HasTrace P t φ)
-~~~
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( \mathsf{of} \thinspace X ) \leftrightarrow \mathsf{On} \thinspace ( \mathsf{owner} \thinspace^{-1\prime} \thinspace S ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_of
+    {X : k.Sub ι} :
+    On S (of X) ↔ On (owner ⁻¹' S) X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableParts"]
+    m1["BlockPermutations"]
+    m2["Covariances"]
+    m3["BidiagonalBlock"]
+    m4["FieldTower"]
+    m5["ConjugateCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Galois.CountableParts](../../RankTwo/SecondReduction/Orbits/Galois/CountableParts.lean) · [Fibres.BlockPermutations](Fibres/BlockPermutations.lean) · [ChargedBits.Covariances](../../Foundations/ChargedBits/Covariances.lean) · [Hall.BidiagonalBlock](../../MaassForms/RichFields/Hall/BidiagonalBlock.lean) · [Fibres.FieldTower](Fibres/FieldTower.lean) · [Fibres.ConjugateCombination](Fibres/ConjugateCombination.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FilledFibre | 10 | [Diagonal/LevelSets](Diagonal/LevelSets.lean) → [AnnulusComparison/AnnulusPartition](../FilledFibre/AnnulusComparison/AnnulusPartition.lean) |
 | Lifting | 2 | [Depth/ModuleNumbers](Depth/ModuleNumbers.lean) → [AbsoluteField/PackedTestNumber](../Lifting/AbsoluteField/PackedTestNumber.lean) |
 | Main.lean | 1 | [Crossing/Main](Main.lean) → [SteinbergForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

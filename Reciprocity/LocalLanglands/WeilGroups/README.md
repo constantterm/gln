@@ -16,17 +16,50 @@ One exit from this directory is [FrobeniusElements](FrobeniusElements.lean), imp
 
 [WeilGroups/FrobeniusElements](FrobeniusElements.lean) → [Eigenforms/ArtinRepresentations](../../../Results/Clauses/AutomorphicForms/Eigenforms/ArtinRepresentations.lean) → [Eigenforms/Main](../../../Results/Clauses/AutomorphicForms/Eigenforms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusElements.lean](FrobeniusElements.lean#L181) at line 181
+## Statement of `inv_apply_eq`
 
-~~~lean
-theorem absNorm_eq {K : Type} [Field K] [NumberField K] (v : RamanujanSelberg.Pl K) {p : ℕ} (hp : p.Prime) (h : (p : 𝓞 K) ∈ v.asIdeal) :
-~~~
+In this directory, [WeilGroups.LocalMaps](LocalMaps.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalMaps.lean](LocalMaps.lean#L139) at line 139
+- $( g : \mathsf{GQ} )$
 
-~~~lean
-theorem s_weil : St_weil := fun D =>
-~~~
+- $( a \thinspace b : \mathsf{Qb} )$
+
+The conclusion is
+
+$$
+g^{-1} \thinspace a = b \leftrightarrow a = g \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_apply_eq
+    (g : GQ)
+    (a b : Qb) :
+    g⁻¹ a = b ↔ a = g b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusElements"]
+    m1["LocalMaps"]
+    m2["InfinitePlaces"]
+    m3["InducedRestriction"]
+    m4["FrobeniusDensity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilGroups.FrobeniusElements](FrobeniusElements.lean) · [WeilGroups.LocalMaps](LocalMaps.lean) · [Transfer.InfinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/InfinitePlaces.lean) · [SatoTateConjugacy.InducedRestriction](../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/InducedRestriction.lean) · [SatoTateIndependence.FrobeniusDensity](../../../Results/AllFields/SatoTateIndependence/FrobeniusDensity.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 16 | [WeilGroups/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [Covers/NumberFieldModels](../../../Results/Clauses/GaloisRepresentations/Covers/NumberFieldModels.lean) |
 | Compatibility | 3 | [WeilGroups/LocalMaps](LocalMaps.lean) → [Compatibility/Main](../Compatibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

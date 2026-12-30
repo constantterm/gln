@@ -16,17 +16,50 @@ One exit from this directory is [BinaryNormalForm](BinaryNormalForm.lean), impor
 
 [RingIdentity/BinaryNormalForm](BinaryNormalForm.lean) → [Spectral/RingIdentity](../RingIdentity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BinaryNormalForm.lean](BinaryNormalForm.lean#L128) at line 128
+## Statement of `RingApprox.ringIdentity`
 
-~~~lean
-theorem NormalForm.collect {X : Type} {a : X → ℤ} {Good Good' : (X → ℤ) → Prop} {J lo hi acc z : ℕ}
-~~~
+In this directory, [RingIdentity.Terms](Terms.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitTensorImageWire.lean](UnitTensorImageWire.lean#L23) at line 23
+- $( h : \mathsf{RingApprox} \thinspace ( \mathsf{Fin} \thinspace ( 2^{n} ) ) \thinspace N \thinspace J \thinspace \theta \thinspace \mathsf{acc} )$
 
-~~~lean
-theorem isSignTensorNetworkContractionWire_contract {X : Type} {p q : ℕ} (T : Fin 4 → X → Fin (2 ^ p) → Fin (2 ^ q) → SignType) :
-~~~
+- $( \mathsf{hN} : N \le n )$
+
+The conclusion is
+
+$$
+\exists J^{\prime} : \mathbb{N} , ( J^{\prime} : \mathbb{R} ) \le J \land \mathsf{RingIdentity} \thinspace n \thinspace J^{\prime} \thinspace \theta \thinspace \mathsf{acc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RingApprox.ringIdentity
+    (h : RingApprox (Fin (2 ^ n)) N J θ acc)
+    (hN : N ≤ n) :
+    ∃ J' : ℕ, (J' : ℝ) ≤ J ∧ RingIdentity n J' θ acc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingIdentity"]
+    m1["Terms"]
+    m2["WeightedApproximation"]
+    m3["Words"]
+    m4["UnitTensorImageWire"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statement.RingIdentity](../../Statement/RingIdentity.lean) · [RingIdentity.Terms](Terms.lean) · [Preorder.WeightedApproximation](../Preorder/WeightedApproximation.lean) · [RingIdentity.Words](Words.lean) · [RingIdentity.UnitTensorImageWire](UnitTensorImageWire.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RingIdentity.lean | 3 | [RingIdentity/BinaryNormalForm](BinaryNormalForm.lean) → [Spectral/RingIdentity](../RingIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

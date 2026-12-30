@@ -16,17 +16,53 @@ One exit from this directory is [PowerResidues](PowerResidues.lean), imported by
 
 [WeilReciprocity/PowerResidues](PowerResidues.lean) → [DivisorClassLevel/Lemmas](../../Curves/DivisorClassLevel/Lemmas.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerResidues.lean](PowerResidues.lean#L80) at line 80
+## Statement of `valuation_const_eq_one_of_ne_zero₄`
 
-~~~lean
-theorem modEq_functionDivisor_card_sub_one (hW : WRa) (hA : WeakApproximationByConstants) (hL : B.IsFunField ka L) (Z T' : Finset (B.HPlace ka L))
-~~~
+In this directory, [WeilReciprocity.PowerResidues](PowerResidues.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L51) at line 51
+- $( z : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace L )$
 
-~~~lean
-theorem weilReciprocityImplication_of_orderCongruencesImplication (hk : CurveOrderCongruencesImplication) : WeilReciprocityImplication := fun h1 h2 h3 h4 h5 h6 h7 => nmCbL_of_k (hk h1 h2 h3 h4 h5 h6 h7)
-~~~
+- $( c : \mathsf{ka} )$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+z . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \mathsf{ka} \thinspace L \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_const_eq_one_of_ne_zero₄
+    (z : B.HPlace ka L)
+    (c : ka)
+    (hc : c ≠ 0) :
+    z.1.valuation (algebraMap ka L c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["PowerResidues"]
+    m2["ZerosAndPoles"]
+    m3["Lemmas"]
+    m4["RegularFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeilReciprocity.Part01](Part01.lean) · [WeilReciprocity.PowerResidues](PowerResidues.lean) · [ConverseTheorem.ZerosAndPoles](../../Curves/ConverseTheorem/ZerosAndPoles.lean) · [DivisorClassLevel.Lemmas](../../Curves/DivisorClassLevel/Lemmas.lean) · [LocalExpansions.RegularFunctions](../../Curves/LocalExpansions/RegularFunctions.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [WeilReciprocity/PowerResidues](PowerResidues.lean) → [DivisorClassLevel/Lemmas](../../Curves/DivisorClassLevel/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

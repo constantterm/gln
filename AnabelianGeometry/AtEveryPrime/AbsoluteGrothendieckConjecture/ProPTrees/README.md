@@ -16,17 +16,48 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [GraphOfGroups/NodeGraph](../NodalSurfaceGroups/GraphOfGroups/NodeGraph.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L19) at line 19
+## Statement of `stab_main_atEveryPrime`
 
-~~~lean
-theorem graphOfGroupsVertexTheorem_holds_atEveryPrime : GraphOfGroupsVertexTheoremAtEveryPrime p := z1v_of_atEveryPrime p (graphOfGroupsPairedFlags_holds_atEveryPrime p)
-~~~
+In this subtree, [VertexGroupAction.ConjugatorsNearOne](VertexGroupAction/ConjugatorsNearOne.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Assembly/Reduction.lean](Assembly/Reduction.lean#L28) at line 28
+Here $\mathbf{N1}$ denotes `StabilityStepAtEveryPrime`.
 
-~~~lean
-theorem graphOfGroupsPairedFlags_of_vertexGroupsMarkedByEdges_atEveryPrime (hV : VertexGroupsMarkedByEdgesAtEveryPrime p) : GraphOfGroupsPairedFlagsAtEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_main_atEveryPrime :
+    StabilityStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPTrees.VertexGroupAction.ConjugatorsNearOne"]
+    m2["ClassPreservation<br/>Statements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPTrees.VertexGroupAction.ConjugatorsNearOne"]
+    m4["Reduction"]
+    m5["InertiaReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPTrees.TreeStatements](TreeStatements.lean) · [VertexGroupAction.ConjugatorsNearOne](VertexGroupAction/ConjugatorsNearOne.lean) · [ProPTrees.ClassPreservationStatements](ClassPreservationStatements.lean) · [VertexGroupAction.ConjugatorsNearOne](../../../AbsoluteGrothendieckConjecture/ProPTrees/VertexGroupAction/ConjugatorsNearOne.lean) · [Assembly.Reduction](Assembly/Reduction.lean) · [ClosedSurfaceGroups.InertiaReduction](../ClosedSurfaceGroups/InertiaReduction.lean)
 
 ## Subdirectories
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalCurves | 2 | [Assembly/Main](Assembly/Main.lean) → [VertexCurves/Nodes](../NodalCurves/VertexCurves/Nodes.lean) |
 | NodalSurfaceGroups | 1 | [Assembly/Main](Assembly/Main.lean) → [GraphOfGroups/NodeGraph](../NodalSurfaceGroups/GraphOfGroups/NodeGraph.lean) |
 | TowersAndLogarithmicForms | 1 | [VertexGroupAction/ConjugatorsNearOne](VertexGroupAction/ConjugatorsNearOne.lean) → [Reduction/Lemmas](../TowersAndLogarithmicForms/Reduction/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

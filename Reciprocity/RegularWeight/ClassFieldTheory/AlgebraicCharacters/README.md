@@ -16,17 +16,58 @@ One exit from this directory is [LocalCharacters](LocalCharacters.lean), importe
 
 [AlgebraicCharacters/LocalCharacters](LocalCharacters.lean) → [CrystallineCharacter/LubinTateCharacter](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/CrystallineCharacter/LubinTateCharacter.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalCharacters.lean](LocalCharacters.lean#L781) at line 781
+## Statement of `conjIff`
 
-~~~lean
-theorem yStepZ_final (hK : AvoidFieldsAndWitnesses) (hFr : FrattiniAvoidFieldKeepsJointImage) (hW : W2I) (hAP : AutPol) (hB : BlkUp) (hC : CurveTowerSplit) (hNe : WNe) (h1 : IrreducibleBigWitness)
-~~~
+In this directory, [AlgebraicCharacters.Statements](Statements.lean#L1316) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L1387) at line 1387
+- $\lbrace F \thinspace M : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem inducedTracePolarised_holds : InducedTracePolarised := InducedPolarisation.inducedTracePolarised₂
-~~~
+- $( \mathsf{hc} : \mathsf{CM} \thinspace F \thinspace M )$
+
+- $\lbrace c \thinspace y : G \rbrace$
+
+- $( \mathsf{hcF} : c \in \mathsf{Gal} \thinspace F )$
+
+The conclusion is
+
+$$
+c \cdot y \cdot c^{-1} \in \mathsf{Gal} \thinspace M \leftrightarrow y \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma conjIff
+    {F M : Fld}
+    (hc : CM F M)
+    {c y : G}
+    (hcF : c ∈ Gal F) :
+    c * y * c⁻¹ ∈ Gal M ↔ y ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedNorm"]
+    m1["Statements"]
+    m2["MemLp"]
+    m3["LocalGlobalCompatibility"]
+    m4["LocalCharacters"]
+    m5["TowerAscent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCharacters.PrescribedNorm](PrescribedNorm.lean) · [AlgebraicCharacters.Statements](Statements.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Automorphy.LocalGlobalCompatibility](../../../../Functoriality/SmallRank/GaloisRepresentations/Automorphy/LocalGlobalCompatibility.lean) · [AlgebraicCharacters.LocalCharacters](LocalCharacters.lean) · [AlgebraicCharacters.TowerAscent](TowerAscent.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [AlgebraicCharacters/LocalCharacters](LocalCharacters.lean) → [CrystallineCharacter/LubinTateCharacter](../../../../ArtinConjecture/GaloisFields/PadicHodgeTheory/CrystallineCharacter/LubinTateCharacter.lean) |
 | Families | 1 | [AlgebraicCharacters/Statements](Statements.lean) → [GenericRoots/ClassicalWeightFiniteness](../../Families/GenericRoots/ClassicalWeightFiniteness.lean) |
 | NumberFields | 1 | [AlgebraicCharacters/PrescribedNorm](PrescribedNorm.lean) → [CMFields/CyclotomicSubfield](../../NumberFields/CMFields/CyclotomicSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

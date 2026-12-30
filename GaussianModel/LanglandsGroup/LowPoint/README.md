@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [LanglandsGroup
 
 [LowPoint/Basic](Basic.lean) → [Merit/Main](../Merit/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L41) at line 41
+## Statement of `J_nonneg`
 
-~~~lean
-theorem J_sum {ι : Type*} (s : Finset ι) {ψ : ι → Z → ℝ} (h : ∀ i, IsBump (ψ i)) : S.J (∑ i ∈ s, ψ i) = ∑ i ∈ s, S.J (ψ i) := by
-~~~
+In this directory, [LowPoint.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L75) at line 75
+- $( h : \mathsf{IsBump} \thinspace \psi )$
 
-~~~lean
-theorem exists_low [Integers.Large L] {Θ : Integers.Theta L} {F₀ F : SubField L} (M : Cover Θ Z) (lie : Z.Lie) (primes : DefinesPrimes Θ F₀)
-~~~
+The conclusion is
+
+$$
+0 \le S . J \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem J_nonneg
+    (h : IsBump ψ) :
+    0 ≤ S.J ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Energy"]
+    m3["DivisorsOverCover"]
+    m4["LimitOfCopies"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LowPoint.Defs](Defs.lean) · [LowPoint.Basic](Basic.lean) · [Profiles.Energy](../Profiles/Energy.lean) · [LowPoint.DivisorsOverCover](DivisorsOverCover.lean) · [LowPoint.LimitOfCopies](LimitOfCopies.lean) · [Merit.Main](../Merit/Main.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Merit | 1 | [LowPoint/Basic](Basic.lean) → [Merit/Main](../Merit/Main.lean) |
 | SplitPrimes | 1 | [LowPoint/Main](Main.lean) → [SplitPrimes/SheetAction](../SplitPrimes/SheetAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

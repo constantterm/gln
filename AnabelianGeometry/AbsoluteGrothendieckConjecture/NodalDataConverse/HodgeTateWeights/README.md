@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [HodgeTateWeights/Main](Main.lean) → [NodalDataConverse/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `ht_chi_mul`
 
-~~~lean
-theorem ht_main (p : ℕ) [Fact p.Prime] : HT_Cut p := by
-~~~
+In this directory, [HodgeTateWeights.WeightOneLifting](WeightOneLifting.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightVectors.lean](WeightVectors.lean#L19) at line 19
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_weight_vectors_mod_killing_homs [IsTopologicalGroup F] [T2Space F] (hR : ht_Rep e π)
-~~~
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `cyclotomicCharPow`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( \sigma \cdot \tau ) \thinspace 1 = \mathbf{N2} \thinspace p \thinspace \sigma \thinspace 1 \cdot \mathbf{N2} \thinspace p \thinspace \tau \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_chi_mul
+    (σ τ : padicInertiaSubgroup p) :
+    cyclotomicCharPow p (σ * τ) 1 = cyclotomicCharPow p σ 1 * cyclotomicCharPow p τ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalHomomorphismForm"]
+    m1["WeightOneLifting"]
+    m2["CohomologyVanishing"]
+    m3["WeightVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HodgeTateWeights.CuspidalHomomorphismForm](CuspidalHomomorphismForm.lean) · [HodgeTateWeights.WeightOneLifting](WeightOneLifting.lean) · [TwistedCohomology.CohomologyVanishing](../../GaussFieldsAbelConverse/TwistedCohomology/CohomologyVanishing.lean) · [HodgeTateWeights.WeightVectors](WeightVectors.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProPNodal | 2 | [HodgeTateWeights/Main](Main.lean) → [Weights/WeightsZeroOne](../../ClosedProPNodal/Weights/WeightsZeroOne.lean) |
 | Main.lean | 1 | [HodgeTateWeights/Main](Main.lean) → [NodalDataConverse/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [IteratedDecomposition](IteratedDecomposition.le
 
 [BlockPolynomials/IteratedDecomposition](IteratedDecomposition.lean) → [SymmetricPolynomials/TwoBlockEvaluation](../SymmetricPolynomials/TwoBlockEvaluation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IteratedDecomposition.lean](IteratedDecomposition.lean#L147) at line 147
+## Statement of `invariantDecompositionIdentity_holds`
 
-~~~lean
-theorem ArtinGalois.BlockPermutationLemmas.existsInvariantDecomposition_holds : ArtinGalois.BlockPermutationLemmas.ExistsInvariantDecomposition := fun _ _ _ m =>
-~~~
+In this directory, [BlockPolynomials.VanishingIdentity](VanishingIdentity.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [VanishingIdentity.lean](VanishingIdentity.lean#L37) at line 37
+Here $\mathbf{N1}$ denotes `InvariantDecompositionIdentity`.
 
-~~~lean
-theorem invariantDecompositionIdentity_holds : InvariantDecompositionIdentity := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invariantDecompositionIdentity_holds :
+    InvariantDecompositionIdentity
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicLemmas"]
+    m1["VanishingIdentity"]
+    m2["TwoBlockEvaluation"]
+    m3["Families"]
+    m4["LocalHeckeAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HidaFamilies.AlgebraicLemmas](../../Statements/HidaFamilies/AlgebraicLemmas.lean) · [BlockPolynomials.VanishingIdentity](VanishingIdentity.lean) · [SymmetricPolynomials.TwoBlockEvaluation](../SymmetricPolynomials/TwoBlockEvaluation.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) · [LevelComparison.LocalHeckeAction](../../Statements/LevelComparison/LocalHeckeAction.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SymmetricPolynomials | 2 | [BlockPolynomials/IteratedDecomposition](IteratedDecomposition.lean) → [SymmetricPolynomials/TwoBlockEvaluation](../SymmetricPolynomials/TwoBlockEvaluation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/ModEl
 
 [DivisibilityModPrime/Main](Main.lean) → [ModEllCongruence/Main](../ModEllCongruence/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_lifts_subtype_iff_coeffs_subset`
 
-~~~lean
-theorem lPolynomialComparisonModPrime_holds : LPolynomialComparisonModPrime :=
-~~~
+In this directory, [DivisibilityModPrime.Assembly](Assembly.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceStatements.lean](TraceStatements.lean#L68) at line 68
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem one_of_cut (ha : NewtonPowerSumRecurrence) (ht : GeometricTraceStatement) : LPolynomialDeterminantFormulaModPrime := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( T : \mathsf{Subring} \thinspace R )$
+
+- $( P : R [ X ] )$
+
+The conclusion is
+
+$$
+P \in \mathsf{Polynomial} . \mathsf{lifts} \thinspace T . \mathsf{subtype} \leftrightarrow ( P . \mathsf{coeffs} : \mathsf{Set} \thinspace R ) \subseteq T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lifts_subtype_iff_coeffs_subset
+    {R : Type}
+    [CommRing R]
+    (T : Subring R)
+    (P : R[X]) :
+    P ∈ Polynomial.lifts T.subtype ↔ (P.coeffs : Set R) ⊆ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Assembly"]
+    m2["Reduction"]
+    m3["Transport"]
+    m4["FromTraceKummerResidue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DivisibilityModPrime.Defs](Defs.lean) · [DivisibilityModPrime.Assembly](Assembly.lean) · [ModEllCongruence.Reduction](../ModEllCongruence/Reduction.lean) · [ModEllCongruence.Transport](../ModEllCongruence/Transport.lean) · [ModEllCongruence.FromTraceKummerResidue](../ModEllCongruence/FromTraceKummerResidue.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 7 | [DivisibilityModPrime/Defs](Defs.lean) → [KummerTheory/TransportStatement](../../GaloisCohomology/KummerTheory/TransportStatement.lean) |
 | TraceFormula | 3 | [DivisibilityModPrime/TraceStatements](TraceStatements.lean) → [KummerCoverTrace/NontrivialCover](../../TraceFormula/KummerCoverTrace/NontrivialCover.lean) |
 | LinearAlgebra | 2 | [DivisibilityModPrime/TraceStatements](TraceStatements.lean) → [TraceIdentities/IsotypicProjection](../../LinearAlgebra/TraceIdentities/IsotypicProjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,51 @@ One exit from this directory is [TensorFunctor](TensorFunctor.lean), imported by
 
 [TensorLength/TensorFunctor](TensorFunctor.lean) → [Tiling/Words](../Words.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorFunctor.lean](TensorFunctor.lean#L135) at line 135
+## Statement of `map_tens_le`
 
-~~~lean
-theorem prod_map_ker {n : M.Sub ι}
-~~~
+In this directory, [TensorLength.TensorFunctor](TensorFunctor.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : \mathsf{Matrix} \thinspace \iota^{\prime} \thinspace \iota \thinspace R )$
+
+- $( S : M . \mathsf{Sub} \thinspace \iota )$
+
+- $( T : M . \mathsf{Sub} \thinspace \kappa )$
+
+The conclusion is
+
+$$
+( S . \mathsf{tens} \thinspace T ) . \mathsf{map} \thinspace ( \mathsf{tensOne} \thinspace \kappa \thinspace t ) \le ( S . \mathsf{map} \thinspace t ) . \mathsf{tens} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_tens_le
+    (t : Matrix ι' ι R)
+    (S : M.Sub ι)
+    (T : M.Sub κ) :
+    (S.tens T).map (tensOne κ t) ≤ (S.map t).tens T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["TensorFunctor"]
+    m2["InjectiveImageLength"]
+    m3["Words"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.FiltrationModel](../../Models/FiltrationModel.lean) · [TensorLength.TensorFunctor](TensorFunctor.lean) · [DefinableSubmodules.InjectiveImageLength](../../Preliminaries/DefinableSubmodules/InjectiveImageLength.lean) · [Tiling.Words](../Words.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Words.lean | 1 | [TensorLength/TensorFunctor](TensorFunctor.lean) → [Tiling/Words](../Words.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

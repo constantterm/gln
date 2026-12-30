@@ -16,17 +16,47 @@ One exit from this directory is [JacobianMultiplicationDegreeInvertible](Jacobia
 
 [EndomorphismDegree/JacobianMultiplicationDegreeInvertible](JacobianMultiplicationDegreeInvertible.lean) → [GroupSchemes/Polarisation](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/Polarisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianMultiplicationDegreeInvertible.lean](JacobianMultiplicationDegreeInvertible.lean#L1503) at line 1503
+## Statement of `g₀_eq_self_iff`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.endDegree_nsmul_idPoint_eq_pow_of_natCast_ne_zero
-~~~
+In this directory, [EndomorphismDegree.JacobianEtaleKernelOfPolynomial](JacobianEtaleKernelOfPolynomial.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianHomogeneousPolynomial.lean](JacobianHomogeneousPolynomial.lean#L597) at line 597
+- $( z : \mathsf{DualNumber} \thinspace K )$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.exists_isHomogeneous_eval_eq_endDegree_of_abelianSchemePropertyBundle
-~~~
+The conclusion is
+
+$$
+g_{0} \thinspace K \thinspace z = z \leftrightarrow z . \mathsf{snd} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g₀_eq_self_iff
+    (z : DualNumber K) :
+    g₀ K z = z ↔ z.snd = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["JacobianEtale<br/>KernelOfPolynomial"]
+    m2["RelativePicardZero"]
+    m3["OpenCommand"]
+    m4["FiniteField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [EndomorphismDegree.JacobianEtaleKernelOfPolynomial](JacobianEtaleKernelOfPolynomial.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AbelianSurfaces.FiniteField](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/FiniteField.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functoriality | 11 | [EndomorphismDegree/JacobianMultiplicationDegree](JacobianMultiplicationDegree.lean) → [AbelianSchemes/KernelOrderDegree](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/KernelOrderDegree.lean) |
 | Results | 5 | [EndomorphismDegree/JacobianHomogeneousPolynomial](JacobianHomogeneousPolynomial.lean) → [GroupSchemes/TorsionPointsShort](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/TorsionPointsShort.lean) |
 | TorsionSubschemes | 3 | [EndomorphismDegree/JacobianMultiplicationDegree](JacobianMultiplicationDegree.lean) → [TorsionSubschemes/JacobianKernelRank](../TorsionSubschemes/JacobianKernelRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

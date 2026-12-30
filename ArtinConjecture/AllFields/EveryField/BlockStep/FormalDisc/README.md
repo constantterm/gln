@@ -16,17 +16,52 @@ One exit from this directory is [SimpleZeroStability](SimpleZeroStability.lean),
 
 [FormalDisc/SimpleZeroStability](SimpleZeroStability.lean) → [PolarMeasure/IntegrationRelations](../../../../AllFieldsProofs/EveryField/PolarMeasure/IntegrationRelations.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimpleZeroStability.lean](SimpleZeroStability.lean#L160) at line 160
+## Statement of `Cls.exists_kummer_eq`
 
-~~~lean
-theorem reg_map [IsDomain O] [IsDomain O'] {g} (h : IsReg S ρ χ g) : IsReg S (ρ.map j) ((Units.map j.toMonoidHom).comp χ) g := by
-~~~
+In this directory, [FormalDisc.SimpleZeroStability](SimpleZeroStability.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscreteValuationCase.lean](DiscreteValuationCase.lean#L48) at line 48
+- $( h : \mathsf{Cls} \thinspace S \thinspace \alpha )$
 
-~~~lean
-theorem core [IsDomain O] [IsDiscreteValuationRing O] [IsFractionRing O k] (clear : P.Clear ((algebraMap O k).comp f)) (x : 𝔯.Λ →+* L) (under : RingHom.ker x ≤ RingHom.ker f)
-~~~
+- $( l : S . \mathsf{Large} )$
+
+The conclusion is
+
+$$
+\exists a \in S . U_{0} , S . \mathsf{kummerClass} \thinspace a = \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cls.exists_kummer_eq
+    (h : Cls S α)
+    (l : S.Large) :
+    ∃ a ∈ S.U₀, S.kummerClass a = α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Measures"]
+    m1["SimpleZeroStability"]
+    m2["UnitsKummerClasses"]
+    m3["CharacteristicPFibre"]
+    m4["IntegrationRelations"]
+    m5["SelmerDeterminantMoments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FormalDisc.Measures](Measures.lean) · [FormalDisc.SimpleZeroStability](SimpleZeroStability.lean) · [Towers.UnitsKummerClasses](../../../BaseChange/Towers/UnitsKummerClasses.lean) · [FormalDisc.CharacteristicPFibre](CharacteristicPFibre.lean) · [PolarMeasure.IntegrationRelations](../../../../AllFieldsProofs/EveryField/PolarMeasure/IntegrationRelations.lean) · [SimpleZeros.SelmerDeterminantMoments](../SimpleZeros/SelmerDeterminantMoments.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantLetters.lean | 2 | [FormalDisc/LetterPolynomials](LetterPolynomials.lean) → [BlockStep/ConstantLetters](../ConstantLetters.lean) |
 | PatchedFunctors | 2 | [FormalDisc/LetterPolynomials](LetterPolynomials.lean) → [PatchedFunctors/DiscFunctors](../PatchedFunctors/DiscFunctors.lean) |
 | PolarLetter.lean | 1 | [FormalDisc/DiscreteValuationCase](DiscreteValuationCase.lean) → [BlockStep/PolarLetter](../PolarLetter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [NonzeroEigenform](NonzeroEigenform.lean), impor
 
 [ClassicalMaassForms/NonzeroEigenform](NonzeroEigenform.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonzeroEigenform.lean](NonzeroEigenform.lean#L47) at line 47
+## Statement of `smoothAt_iff_forall_translate`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ConverseTheoremPreliminaries.St_base → SmoothVectors₃.AllRightTranslationProperties → ConverseTheoremPreliminaries.SliceMeasureIntegration …
-~~~
+In this directory, [ClassicalMaassForms.TranslatePullback](TranslatePullback.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicEigenform.lean](AdelicEigenform.lean#L10) at line 10
+- $( \Phi : H \to \mathbb{C} )$
 
-~~~lean
-theorem main : St_Cl → MaassFormGivesAdelicEigenform := by
-~~~
+The conclusion is
+
+$$
+\mathsf{SmoothAt} \thinspace j \thinspace \Phi \leftrightarrow \forall g , \mathsf{SmoothAt} \thinspace ( \mathsf{MonoidHom} . \mathsf{id} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} ) ) \thinspace ( T \thinspace j \thinspace g \thinspace \Phi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smoothAt_iff_forall_translate
+    (Φ : H → ℂ) :
+    SmoothAt j Φ ↔ ∀ g, SmoothAt (MonoidHom.id (GL (Fin n) ℝ)) (T j g Φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupsHermitianForms"]
+    m1["TranslatePullback"]
+    m2["RealGroupPullback"]
+    m3["TraceZero"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ClassicalMaassForms.GroupsHermitianForms](../../ClassicalMaassForms/GroupsHermitianForms.lean) · [ClassicalMaassForms.TranslatePullback](TranslatePullback.lean) · [LaplaceEigenvalues.RealGroupPullback](../LaplaceEigenvalues/RealGroupPullback.lean) · [ClassicalMaassForms.TraceZero](TraceZero.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -112,5 +142,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalHecke | 1 | [ClassicalMaassForms/RotationFixedEigenforms](RotationFixedEigenforms.lean) → [ClassicalHecke/EigenformDecomposition](../ClassicalHecke/EigenformDecomposition.lean) |
 | ExactTransfers | 1 | [ClassicalMaassForms/EigenformUntwisting](EigenformUntwisting.lean) → [ExactTransfers/Representatives](../ExactTransfers/Representatives.lean) |
 | NumberFields | 1 | [ClassicalMaassForms/NonzeroEigenform](NonzeroEigenform.lean) → [TwistedTraceFormula/EigenformOfLevel](../../NumberFields/TraceFormula/TwistedTraceFormula/EigenformOfLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

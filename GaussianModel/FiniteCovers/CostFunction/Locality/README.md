@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CostFunction/Mar
 
 [Locality/Main](Main.lean) → [Markings/Transfer](../Markings/Transfer.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `gate_apply_mem_cell_iff`
 
-~~~lean
-theorem bounded_gate_smul_of_dist_le (a : ℕ) : ∃ C > 0, ∀ (c b x N : ℝ) (g : P.Gates) (Y) (J : Type) [Fintype J] (φ : J → Z → ℝ) (Γ : (J → Idx a → ℂ) → Aut L),
-~~~
+In this directory, [Locality.PartitionLattice](PartitionLattice.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedOrders.lean](BoundedOrders.lean#L44) at line 44
+- $( g : P . \mathsf{Gates} )$
 
-~~~lean
-theorem crossLen_le_lintegral (p : IsOpenProfile α) (q : IsOpenProfile β) (d : α ⊓ β = 0) (loc : P.c.IsLocal v κ) :
-~~~
+- $( z \thinspace U \thinspace x )$
+
+The conclusion is
+
+$$
+( g . 1 \thinspace z ) . 1 . 1 \thinspace x \in B . \mathsf{cell} \thinspace U \leftrightarrow x \in B . \mathsf{cell} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gate_apply_mem_cell_iff
+    (g : P.Gates)
+    (z U x) :
+    (g.1 z).1.1 x ∈ B.cell U ↔ x ∈ B.cell U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedOrders"]
+    m1["PartitionLattice"]
+    m2["LatticeColength"]
+    m3["CellwiseGates"]
+    m4["CellSeparation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Locality.BoundedOrders](BoundedOrders.lean) · [Locality.PartitionLattice](PartitionLattice.lean) · [Locality.LatticeColength](LatticeColength.lean) · [CostFunction.CellwiseGates](../CellwiseGates.lean) · [Locality.CellSeparation](CellSeparation.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Markings | 2 | [Locality/Main](Main.lean) → [Markings/Transfer](../Markings/Transfer.lean) |
 | Slopes | 1 | [Locality/BoundedOrders](BoundedOrders.lean) → [Slopes/Main](../Slopes/Main.lean) |
 | TestFunctions | 1 | [Locality/Main](Main.lean) → [TestFunctions/GeneralInductionStep](../TestFunctions/GeneralInductionStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [NormTwistSpherical](NormTwistSpherical.lean), i
 
 [IsobaricSums/NormTwistSpherical](NormTwistSpherical.lean) → [LiftsOfSpectralMeasures/TwistedSatakeParameters](../../AutomorphicForms/LiftsOfSpectralMeasures/TwistedSatakeParameters.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormTwistSpherical.lean](NormTwistSpherical.lean#L143) at line 143
+## Statement of `g_ne`
 
-~~~lean
-theorem sph_of_twAbs {π : AutomorphicRepresentationsGL.Cusp F (Fin n)} {z : ℂ} (h : ((π.twAbs z).loc v).Sph) : (π.loc v).Sph := by
-~~~
+In this directory, [IsobaricSums.BoundedLogarithm](BoundedLogarithm.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamakrishnanLemma.lean](RamakrishnanLemma.lean#L8) at line 8
+- $( \mathsf{ha} : \mathsf{Good} \thinspace S \thinspace \alpha )$
 
-~~~lean
-structure VirtualIsobaricSum₂ (F : Type) [Field F] [NumberField F] (k : ℕ) where
-~~~
+- $( \mathsf{hb} : \mathsf{Good} \thinspace S \thinspace \beta )$
+
+- $\lbrace s : \mathbb{C} \rbrace$
+
+- $( \mathsf{hs} : 1 \le s . \mathsf{re} )$
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g \thinspace S \thinspace \alpha \thinspace \beta \thinspace s \thinspace v \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g_ne
+    (ha : Good S α)
+    (hb : Good S β)
+    {s : ℂ}
+    (hs : 1 ≤ s.re)
+    (v : RamanujanSelberg.Pl F) :
+    g S α β s v ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacquetShalikaReduction"]
+    m1["BoundedLogarithm"]
+    m2["NewtonUniqueness"]
+    m3["SatakePowerSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IsobaricSums.JacquetShalikaReduction](JacquetShalikaReduction.lean) · [IsobaricSums.BoundedLogarithm](BoundedLogarithm.lean) · [SatakeData.NewtonUniqueness](../../HeckeAlgebras/SatakeData/NewtonUniqueness.lean) · [IsobaricSums.SatakePowerSums](SatakePowerSums.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [IsobaricSums/NormTwistSpherical](NormTwistSpherical.lean) → [LiftsOfSpectralMeasures/TwistedSatakeParameters](../../AutomorphicForms/LiftsOfSpectralMeasures/TwistedSatakeParameters.lean) |
 | HeckeAlgebras | 1 | [IsobaricSums/RamakrishnanLemma](RamakrishnanLemma.lean) → [SmallOperators/CharacterStatement](../../HeckeAlgebras/SmallOperators/CharacterStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

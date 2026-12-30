@@ -16,17 +16,55 @@ One exit from this directory is [Newton](Newton.lean), imported by [MainConjectu
 
 [Hensel/Newton](Newton.lean) → [Density/Hensel](../Hensel.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Newton.lean](Newton.lean#L187) at line 187
+## Statement of `mem_right`
 
-~~~lean
-theorem pderiv_pow_mem [IsLocalRing R] (i : σ) : ∀ (n : ℕ) (a : MvPowerSeries σ R),
-~~~
+In this directory, [Hensel.Newton](Newton.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Order.lean](Order.lean#L85) at line 85
+- $\lbrace I \thinspace J : \mathsf{Ideal} \thinspace S \rbrace$
 
-~~~lean
-theorem diagonal {α : Type} [Nonempty α] (P : ℕ → ℕ → α → Prop) (mono : ∀ e e' m v, e ≤ e' → P e' m v → P e m v)
-~~~
+- $\lbrace x : S \rbrace$
+
+- $( h : x \in I \cdot J )$
+
+The conclusion is
+
+$$
+x \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_right
+    {I J : Ideal S}
+    {x : S}
+    (h : x ∈ I * J) :
+    x ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Newton"]
+    m2["Completeness"]
+    m3["AdicCompleteness"]
+    m4["Order"]
+    m5["Hensel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [Hensel.Newton](Newton.lean) · [CompleteLocalRings.Completeness](../../../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [IwasawaAlgebra.AdicCompleteness](../../../../../SolubleLayers/Algebra/IwasawaAlgebra/AdicCompleteness.lean) · [Hensel.Order](Order.lean) · [Density.Hensel](../Hensel.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Hensel.lean | 2 | [Hensel/Newton](Newton.lean) → [Density/Hensel](../Hensel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

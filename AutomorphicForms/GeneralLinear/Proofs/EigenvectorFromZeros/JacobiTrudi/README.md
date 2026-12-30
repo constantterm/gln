@@ -16,17 +16,45 @@ One exit from this directory is [Growth](Growth.lean), imported by [GeneralLinea
 
 [JacobiTrudi/Growth](Growth.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Growth.lean](Growth.lean#L7) at line 7
+## Statement of `Sd_zero`
 
-~~~lean
-theorem main : GeneralLinearForms.EigenvectorFromZeros.RecurrentVectorSequenceGrowth := by
-~~~
+In this directory, [JacobiTrudi.DeterminantBound](DeterminantBound.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( t : \mathbb{N} \to R )$
 
-~~~lean
-theorem main : EigenvectorFromZeros.JacobiTrudiPieriRule → EigenvectorFromZeros.RecurrentVectorSequenceGrowth → EigenvectorFromZeros.CommutingOperatorsPieriGrowth := by
-~~~
+The conclusion is
+
+$$
+\mathsf{JacobiTrudiDet} \thinspace t \thinspace ( 0 : \mathsf{Fin} \thinspace J \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sd_zero
+    (t : ℕ → R) :
+    JacobiTrudiDet t (0 : Fin J → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["DeterminantBound"]
+    m2["OperatorNorm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[JacobiTrudi.Uniqueness](Uniqueness.lean) · [JacobiTrudi.DeterminantBound](DeterminantBound.lean) · [JacobiTrudi.OperatorNorm](OperatorNorm.lean) · [JacobiTrudi.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [JacobiTrudi/Growth](Growth.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [WeightZero/Cocycles](WeightZero/Cocycles.lean),
 
 [WeightZero/Cocycles](WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightZero/Cocycles.lean](WeightZero/Cocycles.lean#L102) at line 102
+## Statement of `padicLogLimit_one`
 
-~~~lean
-theorem cyclotomicCharLevelSubgroup_open (H : Subgroup (padicInertiaSubgroup p)) (hH : IsOpen (H : Set (padicInertiaSubgroup p))) (l : ℕ) :
-~~~
+In this subtree, [WeightZero.DiscApproximation](WeightZero/DiscApproximation.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZero/Statement.lean](WeightZero/Statement.lean#L11) at line 11
+- $( \mathsf{hp} : p \ne 2 )$
 
-~~~lean
-def padicLogLimit (x : ℂ_[p]) : ℂ_[p] :=
-~~~
+The conclusion is
+
+$$
+\mathsf{padicLogLimit} \thinspace p \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicLogLimit_one
+    (hp : p ≠ 2) :
+    padicLogLimit p 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coboundary"]
+    m1["DiscApproximation"]
+    m2["Logarithm"]
+    m3["DenseSolutions"]
+    m4["DiscSubgroup"]
+    m5["CharacterLogarithm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightZero.Coboundary](WeightZero/Coboundary.lean) · [WeightZero.DiscApproximation](WeightZero/DiscApproximation.lean) · [WeightZero.Logarithm](WeightZero/Logarithm.lean) · [KummerCocycle.DenseSolutions](../../../SenDataFromTilt/KummerCocycle/DenseSolutions.lean) · [WeightZero.DiscSubgroup](WeightZero/DiscSubgroup.lean) · [PlaneJets.CharacterLogarithm](../../../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 2 | [WeightZero/DiscSubgroup](WeightZero/DiscSubgroup.lean) → [SenExponential/CyclotomicLogarithm](../../../AllJets/SenExponential/CyclotomicLogarithm.lean) |
 | GaussFieldsAbelConverse | 2 | [WeightZero/Cocycles](WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | ClosedGroupsModuloCusps | 1 | [WeightZero/Statement](WeightZero/Statement.lean) → [SurfaceGroupClasses/GradedSenMatrix](../../../ClosedGroupsModuloCusps/SurfaceGroupClasses/GradedSenMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

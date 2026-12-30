@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PointBlocks/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L144) at line 144
+## Statement of `pr_liftToMarked_atEveryPrime`
 
-~~~lean
-theorem point_statement_of_classHypotheses_atEveryPrime (p : ℕ) [Fact p.Prime] : Pt_Of_atEveryPrime p := fun h => pt4_of_atEveryPrime (W71.etaExistsUnique_holds₂ p) h.cl (section_block_of_classHypothese…
-~~~
+In this directory, [PointBlocks.FormsKillingCusps](FormsKillingCusps.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HiggsEquation.lean](HiggsEquation.lean#L107) at line 107
+- $( y : X . F )$
 
-~~~lean
-theorem dd_higgs_component_eq_zero_atEveryPrime (hdd : ∀ v ∈ M.up.V, dd z.β M.δ (fun r => onZ z.G.io z.β (M.D v r)) = es (z.β (M.ab (X.pr v))) - 1)
-~~~
+Here $\mathbf{N1}$ denotes `liftToMarkedAtEveryPrime`.
+
+The conclusion is
+
+$$
+X . \mathsf{pr} \thinspace ( \mathbf{N1} \thinspace X \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_liftToMarked_atEveryPrime
+    (y : X.F) :
+    X.pr (liftToMarkedAtEveryPrime X y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaOfSolution"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.PointBlocks.FormsKillingCusps"]
+    m2["PointMapFoxDerivatives"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.PointBlocks.FormsKillingCusps"]
+    m4["CocycleModuloCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PointBlocks.EtaOfSolution](EtaOfSolution.lean) · [PointBlocks.FormsKillingCusps](FormsKillingCusps.lean) · [PointsAndTransports.PointMapFoxDerivatives](../FreeModules/PointsAndTransports/PointMapFoxDerivatives.lean) · [PointBlocks.FormsKillingCusps](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/PointBlocks/FormsKillingCusps.lean) · [PointBlocks.CocycleModuloCusps](CocycleModuloCusps.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results.lean | 1 | [PointBlocks/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

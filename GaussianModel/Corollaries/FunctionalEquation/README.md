@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Co
 
 [FunctionalEquation/Main](Main.lean) → [Corollaries/RepresentationTheorems](../RepresentationTheorems.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `factor_add`
 
-~~~lean
-theorem equations_rational (c : ConverseRational) {Q : RationalCuspForms} {F : AllForms} (known : AllSatisfyClassicalTheorems Q F) : Equations ℚ := fun _ _ _ _ h _ r =>
-~~~
+In this directory, [FunctionalEquation.CuspFormSums](CuspFormSums.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormSums.lean](CuspFormSums.lean#L94) at line 94
+- $( v : \mathsf{Place} \thinspace E )$
 
-~~~lean
-theorem quadratic [quadratic : IsImaginaryQuadratic E] {τ : F.Form} (one : ∀ᶠ v in cofinite, F.α τ v = {1}) (σ : F.Form) : Completes (F.α σ) := by
-~~~
+- $( a \thinspace b \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{factor} \thinspace v \thinspace ( a + b ) \thinspace s = \mathsf{factor} \thinspace v \thinspace a \thinspace s \cdot \mathsf{factor} \thinspace v \thinspace b \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor_add
+    (v : Place E)
+    (a b s) :
+    factor v (a + b) s = factor v a s * factor v b s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticContinuation"]
+    m1["CuspFormSums"]
+    m2["Rational"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionalEquation.AnalyticContinuation](AnalyticContinuation.lean) · [FunctionalEquation.CuspFormSums](CuspFormSums.lean) · [Theta.Rational](../../Foundations/Theta/Rational.lean) · [FunctionalEquation.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RepresentationTheorems.lean | 1 | [FunctionalEquation/Main](Main.lean) → [Corollaries/RepresentationTheorems](../RepresentationTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

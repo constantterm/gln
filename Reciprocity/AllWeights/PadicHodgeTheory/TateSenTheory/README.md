@@ -16,17 +16,50 @@ One exit from this directory is [PassageToIntervalRing](PassageToIntervalRing.le
 
 [TateSenTheory/PassageToIntervalRing](PassageToIntervalRing.lean) → [DeRhamComparison/DeRhamPeriods](../DeRhamComparison/DeRhamPeriods.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PassageToIntervalRing.lean](PassageToIntervalRing.lean#L100) at line 100
+## Statement of `π_eq_zero`
 
-~~~lean
-theorem Bridge.kills {A : Type} [CommRing A] [Algebra ℤ_[p] A] {S : Setting p (PadicAbsoluteGaloisGroup₃ p) A} {j : A →+* ExtendedRobbaInterval p} (B : Bridge S j)
-~~~
+In this directory, [TateSenTheory.TwistedModule](TwistedModule.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntervalRingWeights.lean](IntervalRingWeights.lean#L18) at line 18
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-structure Bridge {A : Type} [CommRing A] [Algebra ℤ_[p] A] (S : Setting p (PadicAbsoluteGaloisGroup₃ p) A) (j : A →+* ExtendedRobbaInterval p) : Prop where
-~~~
+- $\lbrace a : A \rbrace$
+
+The conclusion is
+
+$$
+\pi \thinspace S \thinspace m \thinspace a = 0 \leftrightarrow a \in S . J \thinspace 1 \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem π_eq_zero
+    {m : ℕ}
+    {a : A} :
+    π S m a = 0 ↔ a ∈ S.J 1 m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistDefs"]
+    m1["TwistedModule"]
+    m2["TwistWeight"]
+    m3["SiteCoefficients"]
+    m4["KernelCokernelTwist"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HodgeTateWeights.TwistDefs](../HodgeTateWeights/TwistDefs.lean) · [TateSenTheory.TwistedModule](TwistedModule.lean) · [TateSenTheory.TwistWeight](TwistWeight.lean) · [PeriodSheaf.SiteCoefficients](../PeriodSheaf/SiteCoefficients.lean) · [TateSenTheory.KernelCokernelTwist](KernelCokernelTwist.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRhamComparison | 2 | [TateSenTheory/PassageToIntervalRing](PassageToIntervalRing.lean) → [DeRhamComparison/DeRhamPeriods](../DeRhamComparison/DeRhamPeriods.lean) |
 | PrimitiveComparison | 2 | [TateSenTheory/IntervalRingWeights](IntervalRingWeights.lean) → [PrimitiveComparison/PeriodRingQuotient](../PrimitiveComparison/PeriodRingQuotient.lean) |
 | HomologicalAlgebra | 1 | [TateSenTheory/IsogenySumTwist](IsogenySumTwist.lean) → [CohomologyWithOperators/Functoriality](../../HomologicalAlgebra/CohomologyWithOperators/Functoriality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

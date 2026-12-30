@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Modules/Intersec
 
 [Flat/Main](Main.lean) → [IntersectionNumbers/RiemannRoch](../IntersectionNumbers/RiemannRoch.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `exists_below`
 
-~~~lean
-theorem isFlat [IsAddTorsionFree Ω.M] (𝓛 : LeafFamily v) (c : Cells S φ γ) (e : 𝓕.𝒰 = hyperfilter ℕ) (y : Y = L ^ a * L' ^ b * (L * L') ^ k)
-~~~
+In this subtree, [Algebra.RegularQuotient](Algebra/RegularQuotient.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L143) at line 143
+- $( l : k_{0} + \mathsf{Pi} . \mathsf{single} \thinspace c \thinspace 1 \le k )$
 
-~~~lean
-theorem gives : ((X.sheaf s a).mul r.copy).Gives 𝓕 (X.unit s * r.copy.rank) (weight 𝓕 p) (fun n => (X.test n).space a ⊓ (r.root n).source)
-~~~
+The conclusion is
+
+$$
+\exists k^{\prime} \ge k_{0} , k^{\prime} + \mathsf{Pi} . \mathsf{single} \thinspace c \thinspace 1 = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_below
+    (l : k₀ + Pi.single c 1 ≤ k) :
+    ∃ k' ≥ k₀, k' + Pi.single c 1 = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulMcCoy"]
+    m1["RegularQuotient"]
+    m2["NegligibleRank"]
+    m3["GeneralSections"]
+    m4["QuotientAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Algebra.KoszulMcCoy](Algebra/KoszulMcCoy.lean) · [Algebra.RegularQuotient](Algebra/RegularQuotient.lean) · [Algebra.NegligibleRank](Algebra/NegligibleRank.lean) · [Algebra.GeneralSections](Algebra/GeneralSections.lean) · [Algebra.QuotientAnnihilation](Algebra/QuotientAnnihilation.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionNumbers | 15 | [Flat/Main](Main.lean) → [IntersectionNumbers/RiemannRoch](../IntersectionNumbers/RiemannRoch.lean) |
 | SteinbergForms | 2 | [Algebra/LinearSections](Algebra/LinearSections.lean) → [Flat/SplittingOperator](../../../../SteinbergForms/Minors/Modules/Flat/SplittingOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

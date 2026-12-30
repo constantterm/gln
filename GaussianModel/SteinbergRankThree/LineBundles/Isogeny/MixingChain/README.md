@@ -16,17 +16,47 @@ One exit from this directory is [Scalars/Main](Scalars/Main.lean), imported by [
 
 [Scalars/Main](Scalars/Main.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Scalars/Main.lean](Scalars/Main.lean#L51) at line 51
+## Statement of `mem_map_signs`
 
-~~~lean
-theorem exists_scalars (K : Lin) [Ranked K] (h : ∀ (n : ℕ) (v : K.M), n ≠ 0 → n • v = 0 → v = 0) :
-~~~
+In this directory, [MixingChain.SignActionFlags](SignActionFlags.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L41) at line 41
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_gaussianMixingBounds {K L : Lin} [Tensor K] [Ranked L] [Complete L] [Scalars L] (h : Maass.HardSubspace₂.Separating (⊤ : Class K))
-~~~
+The conclusion is
+
+$$
+x \in X . \mathsf{map} \thinspace ( \mathsf{signs} \thinspace S ) \leftrightarrow ( \mathsf{signs} \thinspace S ) . \mathsf{app} \thinspace x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_map_signs
+    {x} :
+    x ∈ X.map (signs S) ↔ (signs S).app x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignChanges"]
+    m1["SignActionFlags"]
+    m2["Main"]
+    m3["HardFlag"]
+    m4["FlagHalving"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MixingChain.SignChanges](SignChanges.lean) · [MixingChain.SignActionFlags](SignActionFlags.lean) · [Flag.Main](../../../../Foundations/Flag/Main.lean) · [MixingChain.HardFlag](HardFlag.lean) · [MixingChain.FlagHalving](FlagHalving.lean)
 
 ## Subdirectories
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LimitSheaf | 2 | [MixingChain/Main](Main.lean) → [LimitSheaf/Main](../LimitSheaf/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

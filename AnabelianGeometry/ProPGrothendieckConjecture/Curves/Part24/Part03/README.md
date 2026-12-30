@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [Part26/Part1
 
 [Part03/Part03](Part03.lean) → [Part12/Main](../../../LemmasTwo/Part26/Part12/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L72) at line 72
+## Statement of `c2_of`
 
-~~~lean
-theorem cl_of (r1 : R1) (r2 : R2) (ca : T.R.NonPowerTermRamifies) (np : NP) : CurveTowerFirstAuxProperty := by
-~~~
+In this directory, [Part03.Part01](Part01.lean#L115) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L115) at line 115
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `LoneTermRamifies`.
 
-~~~lean
-theorem c2_of : R1 → R2 → ProPGrothendieck.CurveTowers.R.LoneTermRamifies → C2 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{R1} \to \mathsf{R2} \to \mathbf{N1} . \mathsf{CurveTowers} . R . \mathbf{N2} \to \mathsf{C2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c2_of :
+    R1 → R2 → ProPGrothendieck.CurveTowers.R.LoneTermRamifies → C2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part03.Part01"]
+    m2["Section12.Part01"]
+    m3["Main"]
+    m4["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Part03.Part03](Part03.lean) · [Part03.Part01](Part01.lean) · [Section12.Part01](../../LemmasTwentyTwo/Section12/Part01.lean) · [Part12.Main](../../../LemmasTwo/Part26/Part12/Main.lean) · [Lemmas.Part06](../Lemmas/Part06.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 7 | [Part03/Part01](Part01.lean) → [Part12/Main](../../../LemmasTwo/Part26/Part12/Main.lean) |
 | Lemmas | 6 | [Part03/Part01](Part01.lean) → [Lemmas/Part06](../Lemmas/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

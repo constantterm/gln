@@ -16,17 +16,45 @@ One exit from this directory is [LimitLaws](LimitLaws.lean), imported by [PadicP
 
 [LawsAtPrimes/LimitLaws](LimitLaws.lean) → [ConeSystems/ExponentialClassUnits](../../ConeSystems/ExponentialClassUnits.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitLaws.lean](LimitLaws.lean#L128) at line 128
+## Statement of `one_le_logScale₂`
 
-~~~lean
-theorem red (hT : MonomialMatrixTauStatement) (hP : ∀ j, S.T j ≤ S.P₀ j) (Y : ∀ j, S.σ j → Setoid (S.Hat j))
-~~~
+In this directory, [LawsAtPrimes.TightnessAndFlats](TightnessAndFlats.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearUniformTestFunctions.lean](NearUniformTestFunctions.lean#L137) at line 137
+- $( j )$
 
-~~~lean
-theorem testNearUniform_zmod_val (M P : ℕ) [NeZero M] [NeZero P] : IsNearUniformOnTestFunctions (2 * P / M) fun x : ZMod M => (x.val : ZMod P) := by
-~~~
+The conclusion is
+
+$$
+1 \le S . \mathsf{LevelLogScale} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_logScale₂
+    (j) :
+    1 ≤ S.LevelLogScale j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingularPointCount"]
+    m1["TightnessAndFlats"]
+    m2["LimitLaws"]
+    m3["ExponentialClassUnits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LawsAtPrimes.SingularPointCount](SingularPointCount.lean) · [LawsAtPrimes.TightnessAndFlats](TightnessAndFlats.lean) · [LawsAtPrimes.LimitLaws](LimitLaws.lean) · [ConeSystems.ExponentialClassUnits](../../ConeSystems/ExponentialClassUnits.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConeSystems | 2 | [LawsAtPrimes/LimitLaws](LimitLaws.lean) → [ConeSystems/ExponentialClassUnits](../../ConeSystems/ExponentialClassUnits.lean) |
 | GradedLattices | 1 | [LawsAtPrimes/Main](Main.lean) → [GradedLattices/LongChainFlat](../../GradedLattices/LongChainFlat.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

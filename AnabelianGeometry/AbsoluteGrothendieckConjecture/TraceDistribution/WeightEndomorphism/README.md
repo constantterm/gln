@@ -16,17 +16,50 @@ One exit from this directory is [LargerPowers](LargerPowers.lean), imported by [
 
 [WeightEndomorphism/LargerPowers](LargerPowers.lean) → [Converse/ActionOnForm](../../CompleteCurvesLocal/Converse/ActionOnForm.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargerPowers.lean](LargerPowers.lean#L139) at line 139
+## Statement of `index_ne_zero_of_isOpen₂`
 
-~~~lean
-theorem kills_level_add {F : Type} [Group F] [TopologicalSpace F] (φ : MulAut F)
-~~~
+In this directory, [WeightEndomorphism.Assembly](Assembly.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L86) at line 86
+- $( N : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem MFree_of (hTop : SecondMomentOnCircles p) (hPolynomialPresentation : PresentationImpHypotheses p) (hHQ : PadicHomsFiniteDimensional p)
-~~~
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace F ) )$
+
+The conclusion is
+
+$$
+N . \mathsf{index} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_ne_zero_of_isOpen₂
+    (N : Subgroup F)
+    (hN : IsOpen (N : Set F)) :
+    N.index ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Endomorphisms"]
+    m1["WeightEndomorphism.<br/>Assembly"]
+    m2["Existence"]
+    m3["TraceBoundAssembly"]
+    m4["SenOperatorFree<br/>Group.Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Endomorphisms](../Statements/Endomorphisms.lean) · [WeightEndomorphism.Assembly](Assembly.lean) · [WeightEndomorphism.Existence](Existence.lean) · [CrossedHomomorphisms.TraceBoundAssembly](../CrossedHomomorphisms/TraceBoundAssembly.lean) · [SenOperatorFreeGroup.Assembly](../../SenOperatorFreeGroup/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocal | 1 | [WeightEndomorphism/LargerPowers](LargerPowers.lean) → [Converse/ActionOnForm](../../CompleteCurvesLocal/Converse/ActionOnForm.lean) |
 | Invariance | 1 | [WeightEndomorphism/LargerPowers](LargerPowers.lean) → [Invariance/Main](../Invariance/Main.lean) |
 | PowerCompatibility | 1 | [WeightEndomorphism/LargerPowers](LargerPowers.lean) → [PowerCompatibility/GroupEigenspaces](../PowerCompatibility/GroupEigenspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

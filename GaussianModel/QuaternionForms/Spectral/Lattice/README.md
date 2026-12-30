@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Spectral/Spectra
 
 [Lattice/Main](Main.lean) → [SpectralParts/Basic](../SpectralParts/Basic.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Measure.lean](Measure.lean#L125) at line 125
+## Statement of `exists_isSummandQuotient`
 
-~~~lean
-theorem measure_eq_of_len [HasConst R] (r : μ.Regular) (m : ∀ᵐ x ∂ρ.measure, x ∈ Pt.above ι) (n : ∀ᵐ x ∂μ, x ∈ Pt.above ι) (z : γ)
-~~~
+In this directory, [Lattice.Algebra](Algebra.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dissection.lean](Dissection.lean#L110) at line 110
+- $( d : \rho . \mathbf{N1} \thinspace \rho^{\prime} \thinspace \rho^{\prime \prime} )$
 
-~~~lean
-theorem len_eq : len (ρ.pad a : E) = len (ρ'.pad a : E) + len (ρ''.pad a : E) := by
-~~~
+Here $\mathbf{N1}$ denotes `IsSummandQuotient`.
+
+The conclusion is
+
+$$
+\exists \chi^{\prime} \thinspace \chi^{\prime \prime} , H . \chi . \mathbf{N1} \thinspace \chi^{\prime} \thinspace \chi^{\prime \prime} \land \chi^{\prime} \thinspace 1 = \rho^{\prime} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isSummandQuotient
+    (d : ρ.IsSummandQuotient ρ' ρ'') :
+    ∃ χ' χ'', H.χ.IsSummandQuotient χ' χ'' ∧ χ' 1 = ρ' 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dissection"]
+    m1["Algebra"]
+    m2["Tensor.Results"]
+    m3["Row.Results"]
+    m4["Measure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lattice.Dissection](Dissection.lean) · [Lattice.Algebra](Algebra.lean) · [Tensor.Results](../../Rings/Tensor/Results.lean) · [Row.Results](../../ValuedField/Row/Results.lean) · [Lattice.Measure](Measure.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Unvalued | 2 | [Lattice/Main](Main.lean) → [Unvalued/Measure](../Unvalued/Measure.lean) |
 | AllRanks | 1 | [Lattice/Measure](Measure.lean) → [FatPoints/CommutingOperators](../../../AllRanks/Weight/FatPoints/CommutingOperators.lean) |
 | SpectralParts | 1 | [Lattice/Main](Main.lean) → [SpectralParts/Basic](../SpectralParts/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

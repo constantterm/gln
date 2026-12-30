@@ -16,17 +16,45 @@ One exit from this directory is [Modulus](Modulus.lean), imported by [TwoLegs/Th
 
 [Sites/Modulus](Modulus.lean) → [Theta/Sections](../../TwoLegs/Theta/Sections.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Modulus.lean](Modulus.lean#L138) at line 138
+## Statement of `exists_affine`
 
-~~~lean
-@[simp] theorem mass_pullProfile (α : Profile (Shift ℓ)) : (pullProfile g α).mass = α.mass / modulus g := mass_pull g α
-~~~
+In this directory, [Sites.AffineGroup](AffineGroup.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poles.lean](Poles.lean#L135) at line 135
+- $( g : F . \mathsf{Affine} )$
 
-~~~lean
-theorem poly (h : IsLevel ℓ σ r) : σ.Poly fun i => Fintype.card (ι i) := h.poly_of_tendsto (P.tendsto_card h.tendsto)
-~~~
+The conclusion is
+
+$$
+\exists c \thinspace f , g = F . \mathsf{affine} \thinspace ( c , f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_affine
+    (g : F.Affine) :
+    ∃ c f, g = F.affine (c, f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Modulus"]
+    m1["AffineGroup"]
+    m2["Circle"]
+    m3["Groups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sites.Modulus](Modulus.lean) · [Sites.AffineGroup](AffineGroup.lean) · [Sites.Circle](Circle.lean) · [Diagonals.Groups](../Diagonals/Groups.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonals | 2 | [Sites/AffineGroup](AffineGroup.lean) → [Diagonals/Groups](../Diagonals/Groups.lean) |
 | Frames | 2 | [Sites/Poles](Poles.lean) → [Frames/LaurentSeries](../Frames/LaurentSeries.lean) |
 | SteinbergRankThree | 1 | [Sites/Poles](Poles.lean) → [Sites/Poles](../../../SteinbergRankThree/Line/Sites/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

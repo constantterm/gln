@@ -16,17 +16,47 @@ One exit from this directory is [KernelOfSurjection](KernelOfSurjection.lean), i
 
 [Flatness/KernelOfSurjection](KernelOfSurjection.lean) → [ModuleComplexes/ExactOfFibrewiseExact](../../HomologicalAlgebra/ModuleComplexes/ExactOfFibrewiseExact.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelOfSurjection.lean](KernelOfSurjection.lean#L45) at line 45
+## Statement of `exists_fg_mem_imageSubmodule`
 
-~~~lean
-theorem Module.Flat.ker_of_surjective_of_flat
-~~~
+In this directory, [Flatness.LocalFiniteTypeApproximation](LocalFiniteTypeApproximation.lean#L768) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrullMiracleFlatness.lean](KrullMiracleFlatness.lean#L1312) at line 1312
+- $( g : J \thinspace p_{0} \thinspace R )$
 
-~~~lean
-theorem Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-~~~
+The conclusion is
+
+$$
+\exists E : \mathsf{Subalgebra} \thinspace R_{0} \thinspace R , E . \mathsf{FG} \land g \in \mathsf{JR} \thinspace p_{0} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fg_mem_imageSubmodule
+    (g : J p₀ R) :
+    ∃ E : Subalgebra R₀ R, E.FG ∧ g ∈ JR p₀ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCriterion"]
+    m1["LocalFiniteType<br/>Approximation"]
+    m2["OpenCommand"]
+    m3["ResidueFibrewise<br/>Criterion"]
+    m4["FiniteTypeApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flatness.LocalCriterion](LocalCriterion.lean) · [Flatness.LocalFiniteTypeApproximation](LocalFiniteTypeApproximation.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Flatness.ResidueFibrewiseCriterion](ResidueFibrewiseCriterion.lean) · [Flatness.FiniteTypeApproximation](FiniteTypeApproximation.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 4 | [Flatness/KernelOfSurjection](KernelOfSurjection.lean) → [ModuleComplexes/ExactOfFibrewiseExact](../../HomologicalAlgebra/ModuleComplexes/ExactOfFibrewiseExact.lean) |
 | Curves | 3 | [Flatness/ResidueFibrewiseCriterion](ResidueFibrewiseCriterion.lean) → [TwoChartMaps/PoleDatumLevelSetFree](../../Curves/TwoChartMaps/PoleDatumLevelSetFree.lean) |
 | ArtinConjecture | 1 | [Flatness/LocalFibrewiseCriterion](LocalFibrewiseCriterion.lean) → [PowerSeriesNormality/CoefficientReduction](../../../../../ArtinConjecture/GaloisFields/Algebra/PowerSeriesNormality/CoefficientReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

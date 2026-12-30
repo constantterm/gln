@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [ThetaZeroFiniteness/Main](Main.lean) → [ThetaPullbackSum/Main](../ThetaPullbackSum/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `placeValue_map_zero`
 
-~~~lean
-theorem thetaZeroPlacesFinite_of_hypotheses (hXt : PlaceDivisorEleventhStatement) (hJR : CurveWithFormFifthStatement) (hGv : GenericValuesStatement) (hS0a : S0a) (hS0b : S0b) (hJ8L : J8L) :
-~~~
+In this directory, [ThetaZeroFiniteness.Lemmas](Lemmas.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstHypothesis.lean](FirstHypothesis.lean#L14) at line 14
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem thetaRatioIsValue_of_hypotheses (hXt : PlaceDivisorEleventhStatement) (hJR : CurveWithFormFifthStatement) (hGv : GenericValuesStatement) (hS0a : S0a) (hS0b : S0b) (hJ8L : J8L) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+The conclusion is
+
+$$
+C . \mathsf{vl} \thinspace V \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeValue_map_zero
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    (V : C.CurvePlace₂) :
+    C.vl V 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroGroup"]
+    m1["Lemmas"]
+    m2["Part05"]
+    m3["NonvanishingDenominator"]
+    m4["FunctionZerosFinite"]
+    m5["FieldOfDefinition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveWithForm.ZeroGroup](../../Curves/CurveWithForm/ZeroGroup.lean) · [ThetaZeroFiniteness.Lemmas](Lemmas.lean) · [CurvesAndJacobians.Part05](../../Statements/CurvesAndJacobians/Part05.lean) · [ThetaSections.NonvanishingDenominator](../ThetaSections/NonvanishingDenominator.lean) · [ThetaZeroFiniteness.FunctionZerosFinite](FunctionZerosFinite.lean) · [ThetaZeroFiniteness.FieldOfDefinition](FieldOfDefinition.lean)
 
 ## Files here
 
@@ -64,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaDivisorClass | 1 | [ThetaZeroFiniteness/Main](Main.lean) → [ThetaDivisorClass/ReductionToDegree](../ThetaDivisorClass/ReductionToDegree.lean) |
 | ThetaDivisorExistence | 1 | [ThetaZeroFiniteness/Main](Main.lean) → [ThetaDivisorExistence/AvoidingFiniteSets](../ThetaDivisorExistence/AvoidingFiniteSets.lean) |
 | ThetaPullback | 1 | [ThetaZeroFiniteness/Main](Main.lean) → [ThetaPullback/AdditivityInPointMain](../ThetaPullback/AdditivityInPointMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

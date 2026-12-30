@@ -16,17 +16,47 @@ One exit from this directory is [UnequalRankCharacters](UnequalRankCharacters.le
 
 [PairIntegral/UnequalRankCharacters](UnequalRankCharacters.lean) → [SatakeParameters/CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnequalRankCharacters.lean](UnequalRankCharacters.lean#L92) at line 92
+## Statement of `tensor_multiset_comm₃`
 
-~~~lean
-theorem close (hc : AdelicGLComponentProperties k n) {F : G k n → ℂ} (hF : Continuous F) (g : G k n) {β : ℝ} (hβ : 0 < β) :
-~~~
+In this directory, [PairIntegral.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualRankContinuity.lean](EqualRankContinuity.lean#L131) at line 131
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem co_lev (h1 : St_co1) (c : k) (p : ℕ) (φ : G k n → ℂ) {S : Set (Pl k)} {M : (Ad k)ˣ} (h : Lev S M φ) : Lev S M (co c p φ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace b = \mathsf{ten} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_multiset_comm₃
+    (a b : Multiset ℂ) :
+    ten a b = ten b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialLFunctions"]
+    m1["PairIntegral.Main"]
+    m2["InducedSystems.Main"]
+    m3["Part05"]
+    m4["IdeleClassCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelbergIntegrals.PartialLFunctions](../../../RankinSelbergIntegrals/PartialLFunctions.lean) · [PairIntegral.Main](Main.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [SolubleTowerLemmas.Part05](../../SolubleTowerLemmas/Part05.lean) · [ConverseTheoremPreliminaries.IdeleClassCharacters](../../../ConverseTheoremPreliminaries/IdeleClassCharacters.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [PairIntegral/UnequalRankCharacters](UnequalRankCharacters.lean) → [SatakeParameters/CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean) |
 | ArchimedeanParameters | 1 | [PairIntegral/UnequalRankHypotheses](UnequalRankHypotheses.lean) → [RankinSelberg/UnequalRankTranslation](../../ArchimedeanParameters/RankinSelberg/UnequalRankTranslation.lean) |
 | GodementJacquet | 1 | [PairIntegral/UnequalRankCharacters](UnequalRankCharacters.lean) → [LocalTestFunctions/FinitePlaceComplements](../../GodementJacquet/LocalTestFunctions/FinitePlaceComplements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Constructi
 
 [Existence/Main](Main.lean) → [Construction/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `Fits₃.nonneg`
 
-~~~lean
-theorem _root_.RankTwoForms.Origin₃.hasTowers {K : Ground} (O : Origin₃ K) : SteinbergRankThree.Descent.HasTowers K := by
-~~~
+In this directory, [Existence.TowerOfBalls](TowerOfBalls.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerOfBalls.lean](TowerOfBalls.lean#L100) at line 100
+$$
+\lbrace O : \mathsf{Origins}_{3} \thinspace A \rbrace
+$$
 
-~~~lean
-theorem tower₃ [Finite β] {O : Origins₃ A₀} {base : A₀.Hom A} (h : Fits₃ u B m D O) (norm : ∀ j, ‖x j‖ ≤ 2) (gap : v * (8 - 7 * ρ) ≤ 1) (k : Sized x fun _ => v)
-~~~
+$$
+( h : \mathsf{Fits}_{3} \thinspace u \thinspace B \thinspace m \thinspace D \thinspace O )
+$$
+
+The conclusion is
+
+$$
+0 \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits₃.nonneg
+    {O : Origins₃ A}
+    (h : Fits₃ u B m D O) :
+    0 ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curves"]
+    m1["TowerOfBalls"]
+    m2["Construction"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Existence.Curves](Curves.lean) · [Existence.TowerOfBalls](TowerOfBalls.lean) · [Tower.Construction](../../../../../RankTwo/HybridCorrelationCriterion/Tower/Construction.lean) · [Existence.Main](Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Existence/Main](Main.lean) → [Construction/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

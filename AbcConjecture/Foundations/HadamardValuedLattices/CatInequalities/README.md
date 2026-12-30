@@ -16,17 +16,47 @@ One exit from this directory is [Busemann](Busemann.lean), imported by [Foundati
 
 [CatInequalities/Busemann](Busemann.lean) → [HadamardValuedLattices/CatInequalities](../CatInequalities.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Busemann.lean](Busemann.lean#L24) at line 24
+## Statement of `cubeDiag_le_cubeEdge`
 
-~~~lean
-theorem IsRay.geodesicConcave_busemann (h : IsRay γ c) : GConcave (auxiliaryFunction₃ γ) := fun x y t ht =>
-~~~
+In this directory, [CatInequalities.Enflo](Enflo.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Enflo.lean](Enflo.lean#L62) at line 62
+- $( x : ( \mathsf{Fin} \thinspace q \to \mathsf{Bool} ) \to X )$
 
-~~~lean
-theorem cubeDiag_le_cubeEdge (x : (Fin q → Bool) → X) : cubeDiag x ≤ cubeEdge x := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cubeDiag} \thinspace x \le \mathsf{cubeEdge} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cubeDiag_le_cubeEdge
+    (x : (Fin q → Bool) → X) :
+    cubeDiag x ≤ cubeEdge x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeodesicLemmas"]
+    m1["Enflo"]
+    m2["CatInequalities"]
+    m3["ConeLemmas"]
+    m4["HadamardValuedLattices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean) · [CatInequalities.Enflo](Enflo.lean) · [HadamardValuedLattices.CatInequalities](../CatInequalities.lean) · [HadamardValuedLattices.ConeLemmas](../ConeLemmas.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CatInequalities.lean | 3 | [CatInequalities/Busemann](Busemann.lean) → [HadamardValuedLattices/CatInequalities](../CatInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

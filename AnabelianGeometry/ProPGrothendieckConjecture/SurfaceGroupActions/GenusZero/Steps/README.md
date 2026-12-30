@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [MarkedGroups
 
 [Steps/Part02](Part02.lean) → [InertiaAndFiniteOrbits/PadicCurveExistence](../../../MarkedGroups/InertiaAndFiniteOrbits/PadicCurveExistence.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L22) at line 22
+## Statement of `word_apply_one_eq_zero`
 
-~~~lean
-theorem genusZero_CV_holds : LocalCurveComparison := by
-~~~
+In this directory, [Steps.Part05](Part05.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L10) at line 10
+- $( w : \mathsf{FreeMagma} \thinspace X . E )$
 
-~~~lean
-theorem genusZero_FA_holds : BasePointsGroupTheoretic := by
-~~~
+- $( f : X . F )$
+
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace f \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem word_apply_one_eq_zero
+    (w : FreeMagma X.E)
+    (f : X.F) :
+    wd w f 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorderedRegularity"]
+    m1["Part05"]
+    m2["IdentityTheorem"]
+    m3["ThickFamily"]
+    m4["Part01"]
+    m5["DeterminantVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Deformations.BorderedRegularity](../../RepresentationDeformations/Deformations/BorderedRegularity.lean) · [Steps.Part05](Part05.lean) · [PowerSeries.IdentityTheorem](../../RepresentationDeformations/PowerSeries/IdentityTheorem.lean) · [GenusZero.ThickFamily](../ThickFamily.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [GeneralPosition.DeterminantVanishing](../../GenusOneOnePuncture/GeneralPosition/DeterminantVanishing.lean)
 
 ## Files here
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 4 | [Steps/Part05](Part05.lean) → [GeneralPosition/DeterminantVanishing](../../GenusOneOnePuncture/GeneralPosition/DeterminantVanishing.lean) |
 | OnePuncture | 4 | [Steps/Part06](Part06.lean) → [Assembly/Main](../../OnePuncture/Assembly/Main.lean) |
 | WordOperators.lean | 2 | [Steps/Part14](Part14.lean) → [GenusZero/WordOperators](../WordOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

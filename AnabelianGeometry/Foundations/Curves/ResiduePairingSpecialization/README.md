@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ResiduePairingSpecialization/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `functionsOver_mono_field`
 
-~~~lean
-theorem pairingAdjoint_cartier_compatible_of_premises (hLeR : LocalEquationAuxiliaryC) (hDe : DerivationStatementTwo) (hCa : CartierOperatorStatement) : CartierCompatibilityAdeles :=
-~~~
+In this directory, [ResiduePairingSpecialization.PairingRationality](PairingRationality.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalPrincipalDivisors.lean](RationalPrincipalDivisors.lean#L31) at line 31
+- $\lbrace C : \mathsf{Cv} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem principalDivisorsRational_holds : PrincipalDivisorsRational := by
-~~~
+- $\lbrace L \thinspace L^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( h : L \le L^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionSubfieldOver`.
+
+The conclusion is
+
+$$
+C . \mathbf{N2} \thinspace L \le C . \mathbf{N2} \thinspace L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionsOver_mono_field
+    {C : Cv K Ω}
+    {L L' : IntermediateField K Ω}
+    (h : L ≤ L') :
+    C.FunctionSubfieldOver L ≤ C.FunctionSubfieldOver L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["PairingRationality"]
+    m2["Supports"]
+    m3["Main"]
+    m4["FinitePoles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ResiduePairingSpecialization.Corollaries](Corollaries.lean) · [ResiduePairingSpecialization.PairingRationality](PairingRationality.lean) · [ThetaRestriction.Supports](../../AbelianVarieties/ThetaRestriction/Supports.lean) · [RationalSpan.Main](../RationalSpan/Main.lean) · [ResiduePairingSpecialization.FinitePoles](FinitePoles.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdeleCorrespondence | 1 | [ResiduePairingSpecialization/Main](Main.lean) → [AdeleCorrespondence/Linearity](../AdeleCorrespondence/Linearity.lean) |
 | Assembly | 1 | [ResiduePairingSpecialization/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | RepartitionIdentity | 1 | [ResiduePairingSpecialization/RationalPrincipalDivisors](RationalPrincipalDivisors.lean) → [RepartitionIdentity/LocalCase](../RepartitionIdentity/LocalCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

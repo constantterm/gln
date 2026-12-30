@@ -16,17 +16,44 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [BigCell/CompactSupport](CompactSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L47) at line 47
+## Statement of `main`
 
-~~~lean
-theorem main : JacquetFunctionals.St_cell → JacquetFunctionals.LongestWeylUnipotentFactorisation → St_cc := by
-~~~
+In this directory, [BigCell.Main](Main.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `JacquetFunctionals`, $\mathbf{N2}$ denotes `St_big1`, $\mathbf{N3}$ denotes `St_cell`.
 
-~~~lean
-theorem main : JacquetFunctionals.St_big1 → St_cell := fun h 𝕜 _ n L F h1 h2 => h 𝕜 n L F ⟨h1, h2⟩
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    JacquetFunctionals.St_big1 → St_cell
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCellSections"]
+    m1["Main"]
+    m2["BruhatCellSections"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanParameters.OpenCellSections](../../../ArchimedeanParameters/OpenCellSections.lean) · [BigCell.Main](Main.lean) · [JacquetFunctionals.BruhatCellSections](../../../JacquetFunctionals/BruhatCellSections.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [BigCell/CompactSupport](CompactSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

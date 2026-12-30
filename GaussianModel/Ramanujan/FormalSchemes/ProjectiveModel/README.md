@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AmbientVariety/F
 
 [ProjectiveModel/Main](Main.lean) → [FormalScheme/Disconnected](../../../ArthurParameters/AmbientVariety/FormalScheme/Disconnected.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `mem_pt_iff`
 
-~~~lean
-theorem Full.nonempty_goodModel (h : 𝔛.Full) : Nonempty 𝔛.GoodModel := by
-~~~
+In this directory, [ProjectiveModel.Basic](Basic.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Affine.lean](Affine.lean#L103) at line 103
+- $( h : a \in M . X . \mathsf{deg} \thinspace g )$
 
-~~~lean
-theorem dense (φ : 𝔛.Series) (N : ℕ) : ∃ ψ ∈ F.affine x, ψ - φ ∈ maximalIdeal _ ^ (N + 1) := by
-~~~
+The conclusion is
+
+$$
+a \in ( M . \mathsf{pt} \thinspace x ) . \mathsf{ideal} \leftrightarrow M . \mathsf{value} \thinspace x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pt_iff
+    (h : a ∈ M.X.deg g) :
+    a ∈ (M.pt x).ideal ↔ M.value x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Ample"]
+    m3["Gluing"]
+    m4["Topology"]
+    m5["SectionRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProjectiveModel.Defs](Defs.lean) · [ProjectiveModel.Basic](Basic.lean) · [Points.Ample](../../Variety/Points/Ample.lean) · [Charts.Gluing](../Charts/Gluing.lean) · [ProjectiveModel.Topology](Topology.lean) · [ProjectiveModel.SectionRing](SectionRing.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [ProjectiveModel/Defs](Defs.lean) → [Completion/Space](../Completion/Space.lean) |
 | Coverings | 1 | [ProjectiveModel/Basic](Basic.lean) → [Coverings/Fractions](../Coverings/Fractions.lean) |
 | FrobeniusRoots | 1 | [ProjectiveModel/Affine](Affine.lean) → [FrobeniusRoots/FrobeniusSpan](../FrobeniusRoots/FrobeniusSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

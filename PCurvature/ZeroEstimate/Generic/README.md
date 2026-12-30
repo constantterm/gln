@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Ult
 
 [Generic/Main](Main.lean) → [Ultraproduct/Main](../Ultraproduct/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `up_apply`
 
-~~~lean
-theorem formal_estimate (C : ℕ) {n : ℕ} (hn : 0 < n) :
-~~~
+In this directory, [Generic.ApparentSingularities](ApparentSingularities.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoint.lean](GenericPoint.lean#L60) at line 60
+- $( A : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace R [ X ] )$
 
-~~~lean
-theorem exists_generic [DecidableEq ι] [CharZero κ] [Algebra κ R] {C d e : ℕ} (hd : 0 < d) {V : Frame κ R ι C}
-~~~
+- $( a \thinspace b )$
+
+The conclusion is
+
+$$
+\mathsf{up} \thinspace A \thinspace a \thinspace b = A \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_apply
+    (A : Matrix ι ι R[X])
+    (a b) :
+    up A a b = A a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalMatrix"]
+    m1["ApparentSingularities"]
+    m2["Basic"]
+    m3["SpecialPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.FundamentalMatrix](../../Basic/FundamentalMatrix.lean) · [Generic.ApparentSingularities](ApparentSingularities.lean) · [ZeroEstimate.Basic](../Basic.lean) · [Generic.SpecialPoint](SpecialPoint.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ultraproduct | 1 | [Generic/Main](Main.lean) → [Ultraproduct/Main](../Ultraproduct/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [WeierstrassGaloisUnramifiedOfGoodReduction](Wei
 
 [Reduction/WeierstrassGaloisUnramifiedOfGoodReduction](WeierstrassGaloisUnramifiedOfGoodReduction.lean) → [WeierstrassTateModule/UnramifiedAtGoodPrime](../../../Proofs/WeierstrassTateModule/UnramifiedAtGoodPrime.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassGaloisUnramifiedOfGoodReduction.lean](WeierstrassGaloisUnramifiedOfGoodReduction.lean#L10) at line 10
+## Statement of `exists_algebraMap_eq_of_valuation_le_one`
 
-~~~lean
-theorem WeierstrassCurve.galoisRepUnramifiedAt_of_hasGoodReduction
-~~~
+In a related module on the import path, [WeierstrassReduction.ReduceSumNonIntegralPoint](../../../Proofs/WeierstrassReduction/ReduceSumNonIntegralPoint.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassIntegralPointReduction.lean](WeierstrassIntegralPointReduction.lean#L6) at line 6
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem WeierstrassCurve.reducePoint_some
-~~~
+- $( \mathsf{hx} : \mathsf{valuation} \thinspace K \thinspace ( \mathsf{maximalIdeal} \thinspace R ) \thinspace x \le 1 )$
+
+The conclusion is
+
+$$
+\exists r : R , \mathsf{algebraMap} \thinspace R \thinspace K \thinspace r = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_algebraMap_eq_of_valuation_le_one
+    {x : K}
+    (hx : valuation K (maximalIdeal R) x ≤ 1) :
+    ∃ r : R, algebraMap R K r = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReduceSumNon<br/>IntegralPoint"]
+    m1["WeierstrassAdditive<br/>NonintegralPoint"]
+    m2["OpenCommand"]
+    m3["PointReduction"]
+    m4["ReducePointAdd"]
+    m5["WeierstrassIntegral<br/>PointReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[WeierstrassReduction.ReduceSumNonIntegralPoint](../../../Proofs/WeierstrassReduction/ReduceSumNonIntegralPoint.lean) · [Reduction.WeierstrassAdditiveNonintegralPoint](WeierstrassAdditiveNonintegralPoint.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [EllipticCurve.PointReduction](../../../Definitions/EllipticCurve/PointReduction.lean) · [WeierstrassReduction.ReducePointAdd](../../../Proofs/WeierstrassReduction/ReducePointAdd.lean) · [Reduction.WeierstrassIntegralPointReduction](WeierstrassIntegralPointReduction.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 20 | [Reduction/WeierstrassGaloisUnramifiedOfGoodReduction](WeierstrassGaloisUnramifiedOfGoodReduction.lean) → [WeierstrassTateModule/UnramifiedAtGoodPrime](../../../Proofs/WeierstrassTateModule/UnramifiedAtGoodPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [LineBundles/Prod
 
 [ThetaKoszul/Defs](Defs.lean) → [Product/IsogenyTwist](../IsogenyTwist.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L26) at line 26
+## Statement of `logLe_iff_lg_le`
 
-~~~lean
-class IsTorus [Monoid Q] [Leaf Q] : Prop where
-~~~
+In this directory, [ThetaKoszul.ThetaGrowth](ThetaGrowth.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenLattices.lean](OpenLattices.lean#L193) at line 193
+- $( h : a \ne 0 )$
 
-~~~lean
-theorem _root_.SteinbergRankThree.Bundles.Sect.commute_left (s : Sect P Γ H) {L : Cuts K P H} (h : 0 < w) (o : L.Avoids a) : Commute (s.scalar L w) (L.left a) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{LogLe} \thinspace a \thinspace t \leftrightarrow \mathsf{lg} \thinspace a \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logLe_iff_lg_le
+    (h : a ≠ 0) :
+    LogLe a t ↔ lg a ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenLattices"]
+    m1["ThetaGrowth"]
+    m2["Characters"]
+    m3["GaussianProducts"]
+    m4["Corona"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaKoszul.OpenLattices](OpenLattices.lean) · [ThetaKoszul.ThetaGrowth](ThetaGrowth.lean) · [ThetaKoszul.Characters](Characters.lean) · [ThetaKoszul.GaussianProducts](GaussianProducts.lean) · [ThetaKoszul.Corona](Corona.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TestIdeals | 2 | [ThetaKoszul/Characters](Characters.lean) → [Distributive/LevelMetrics](../TestIdeals/Distributive/LevelMetrics.lean) |
 | GradedModules.lean | 1 | [ThetaKoszul/Main](Main.lean) → [Product/GradedModules](../GradedModules.lean) |
 | IntersectionForm | 1 | [ThetaKoszul/OpenLattices](OpenLattices.lean) → [Quotient/LatticeSums](../../IntersectionForm/Quotient/LatticeSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

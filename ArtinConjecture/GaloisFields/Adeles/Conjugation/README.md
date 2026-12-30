@@ -16,17 +16,51 @@ One exit from this directory is [Involution](Involution.lean), imported by [Auto
 
 [Conjugation/Involution](Involution.lean) → [RankinSelberg/ConjugatePolarised](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatePolarised.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Involution.lean](Involution.lean#L237) at line 237
+## Statement of `map_inI`
 
-~~~lean
-theorem c_norm (x : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k) : ‖(c x).2 w‖ = ‖x.2 (conjOf w)‖ := by
-~~~
+In this directory, [Conjugation.Involution](Involution.lean#L179) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $( x : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.tConj_holds : ArtinGalois.BaseChangeLemmaOfInputs.StandardConjugationClaim := by
-~~~
+Here $\mathbf{N1}$ denotes `InfiniteAdeleRing`.
+
+The conclusion is
+
+$$
+c \thinspace ( \mathsf{inI} \thinspace x ) = \mathsf{inI} \thinspace ( \mathsf{tau} \thinspace c \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_inI
+    (x : InfiniteAdeleRing k) :
+    c (inI x) = inI (tau c x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["Involution"]
+    m2["DoubleCosetCount"]
+    m3["ConjugatePlaces"]
+    m4["Main"]
+    m5["AdeleClosedEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [Conjugation.Involution](Involution.lean) · [AutomorphyLifting.DoubleCosetCount](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/DoubleCosetCount.lean) · [SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [Conjugation.Main](Main.lean) · [Conjugation.AdeleClosedEmbedding](AdeleClosedEmbedding.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 3 | [Conjugation/FixedPointIsomorphism](FixedPointIsomorphism.lean) → [LocalPeriods/InvarianceByReplacement](../../PadicGroups/LocalPeriods/InvarianceByReplacement.lean) |
 | SolubleLayers | 3 | [Conjugation/Involution](Involution.lean) → [RankinSelberg/ConjugatePolarised](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatePolarised.lean) |
 | IntegralFactorisation | 2 | [Conjugation/Main](Main.lean) → [IntegralFactorisation/Reduction](../IntegralFactorisation/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ThetaCodeGaloisExtension](ThetaCodeGaloisExtens
 
 [Covers/ThetaCodeGaloisExtension](ThetaCodeGaloisExtension.lean) → [Germs/LipschitzPath](../../../../LanglandsGroup/Germs/LipschitzPath.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaCodeGaloisExtension.lean](ThetaCodeGaloisExtension.lean#L63) at line 63
+## Statement of `exists_nearest`
 
-~~~lean
-theorem eventually_isCover : ∀ᶠ 𝔽 : SmallField N in atTop, IsCover 𝔽 := by
-~~~
+In a related module on the import path, [Points.StableSubfield](../Points/StableSubfield.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupSurjective.lean](GroupSurjective.lean#L90) at line 90
+- $( g : \mathsf{Neutral} \thinspace \Gamma )$
 
-~~~lean
-theorem exists_extends (le : j.range ≤ N'.field) : ∃ f, Extends 𝔽 N' j f := by
-~~~
+The conclusion is
+
+$$
+\exists C , F \thinspace C \land \mathsf{Neutral} \thinspace C \land \forall X , F \thinspace X \to \mathsf{dist} \thinspace C \thinspace \Gamma \le \mathsf{dist} \thinspace X \thinspace \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nearest
+    (g : Neutral Γ) :
+    ∃ C, F C ∧ Neutral C ∧ ∀ X, F X → dist C Γ ≤ dist X Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StableSubfield"]
+    m1["ThetaCodeGaloisExtension"]
+    m2["LargeCovers"]
+    m3["GroupSurjective"]
+    m4["LipschitzPath"]
+    m5["Spread"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.StableSubfield](../Points/StableSubfield.lean) · [Covers.ThetaCodeGaloisExtension](ThetaCodeGaloisExtension.lean) · [Covers.LargeCovers](../../../../MaassForms/TwoLegs/Covers/LargeCovers.lean) · [Covers.GroupSurjective](GroupSurjective.lean) · [Germs.LipschitzPath](../../../../LanglandsGroup/Germs/LipschitzPath.lean) · [Constants.Spread](../../../../LanglandsGroup/Constants/Spread.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers.lean | 1 | [Covers/GroupSurjective](GroupSurjective.lean) → [SmallField/Covers](../Covers.lean) |
 | FormsAsCovers | 1 | [Covers/ThetaCodeGaloisExtension](ThetaCodeGaloisExtension.lean) → [AlgebraicClosure/CountableFamily](../../../../FormsAsCovers/MainTheorem/PiecesTheorem/AlgebraicClosure/CountableFamily.lean) |
 | SteinbergForms | 1 | [Covers/ThetaCodeGaloisExtension](ThetaCodeGaloisExtension.lean) → [GroundFields/GenericTranslates](../../../../SteinbergForms/AbsoluteConstants/GroundFields/GenericTranslates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

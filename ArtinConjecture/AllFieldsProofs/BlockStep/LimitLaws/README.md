@@ -16,17 +16,49 @@ One exit from this directory is [SplitKernel](SplitKernel.lean), imported by [Bl
 
 [LimitLaws/SplitKernel](SplitKernel.lean) → [PatchedLaws/Existence](../../../AllFields/EveryField/BlockStep/PatchedLaws/Existence.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitKernel.lean](SplitKernel.lean#L190) at line 190
+## Statement of `cut_cut`
 
-~~~lean
-theorem split_stage {p n M : ℕ} [Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [IsSt p R]
-~~~
+In this directory, [LimitLaws.SplitKernel](SplitKernel.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StageComparison.lean](StageComparison.lean#L67) at line 67
+- $( a : \mathbf{N1} \thinspace n \thinspace M \thinspace K )$
 
-~~~lean
-theorem dict (C : Ctx F W) {𝔯 : Rings p W} {B : Blk n M C.D.K} (𝔫 : NeatLevel p B) (pos : n ≠ 0)
-~~~
+Here $\mathbf{N1}$ denotes `GroupTimesTorus`.
+
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace S \thinspace B \thinspace ( \mathsf{cut} \thinspace S \thinspace B \thinspace a ) = \mathsf{cut} \thinspace S \thinspace B \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_cut
+    (a : GroupTimesTorus n M K) :
+    cut S B (cut S B a) = cut S B a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["SplitKernel"]
+    m2["StageFunctors"]
+    m3["BasicTestDefs"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedField.Basic](../../../AllFields/EveryField/PatchedComplexes/FixedField/Basic.lean) · [LimitLaws.SplitKernel](SplitKernel.lean) · [PatchedFunctors.StageFunctors](../../../AllFields/EveryField/BlockStep/PatchedFunctors/StageFunctors.lean) · [BlockStep.BasicTestDefs](../../../AllFields/EveryField/BlockStep/BasicTestDefs.lean) · [PatchedLaws.Existence](../../../AllFields/EveryField/BlockStep/PatchedLaws/Existence.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [LimitLaws/SplitKernel](SplitKernel.lean) → [PatchedLaws/Existence](../../../AllFields/EveryField/BlockStep/PatchedLaws/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

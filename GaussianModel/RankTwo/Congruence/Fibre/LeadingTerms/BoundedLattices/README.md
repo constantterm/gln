@@ -16,17 +16,47 @@ One exit from this directory is [FlatLattice](FlatLattice.lean), imported by [Fi
 
 [BoundedLattices/FlatLattice](FlatLattice.lean) → [LeadingTerms/BoundedLattices](../BoundedLattices.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FlatLattice.lean](FlatLattice.lean#L22) at line 22
+## Statement of `sys_eq`
 
-~~~lean
-theorem le_of_flat (h : Flat w A (fun _ : Unit => ρ) δ θ fun _ => M) (q : 0 ≤ ρ) (l : 1 ≤ ρ * Λ) : r - δ ≤ ρ * w.hullAt θ Λ M A := by
-~~~
+In this directory, [BoundedLattices.LatticesInPieces](LatticesInPieces.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L68) at line 68
+- $( N : \mathsf{Piece} \thinspace S )$
 
-~~~lean
-theorem Enough.exists_frame [GaussianFoundations.Complete E] [IsRich E] (H : Enough 𝓢 𝓒) (p : 0 < a) (q : 0 < b) :
-~~~
+The conclusion is
+
+$$
+N . \mathsf{sys} = \mathsf{sys} \thinspace ( S . \mathsf{const} . \mathsf{incl} \thinspace N . C ) \thinspace ( N . \mathsf{eval} \thinspace S . \mathsf{const} . \mathsf{incl} \thinspace S . \mathsf{member} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sys_eq
+    (N : Piece S) :
+    N.sys = sys (S.const.incl N.C) (N.eval S.const.incl S.member)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BalancedLatticeSections"]
+    m1["LatticesInPieces"]
+    m2["NearKernels"]
+    m3["Products"]
+    m4["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.BalancedLatticeSections](../../../../Heights/Frames/BalancedLatticeSections.lean) · [BoundedLattices.LatticesInPieces](LatticesInPieces.lean) · [Frames.NearKernels](../../../../MainComponent/Frames/NearKernels.lean) · [Values.Products](../../../../Points/Values/Products.lean) · [BoundedLattices.Frames](Frames.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BoundedLattices.lean | 2 | [BoundedLattices/FlatLattice](FlatLattice.lean) → [LeadingTerms/BoundedLattices](../BoundedLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

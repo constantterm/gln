@@ -16,17 +16,50 @@ One exit from this directory is [TwoClasses](TwoClasses.lean), imported by [AllR
 
 [Zeros/TwoClasses](TwoClasses.lean) → [HodgeSign/Main](../HodgeSign/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TwoClasses.lean](TwoClasses.lean#L37) at line 37
+## Statement of `HasSharp.spec`
 
-~~~lean
-theorem isDualPair_farLabel (dv : fieldLevel n ∣ M) {d d' : Zeta.Datum n s o M ℓ}
-~~~
+In this directory, [Zeros.ExactCuts](ExactCuts.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedLabels.lean](BoundedLabels.lean#L143) at line 143
+- $\lbrace b : \mathsf{Box} \thinspace n \rbrace$
 
-~~~lean
-theorem farLabel_apply : farLabel d U (of.symm (U.g c)) = -(fdeg n : ℂ)⁻¹ * d.label d.test G := by
-~~~
+- $( h : \mathsf{HasSharp} \thinspace b )$
+
+The conclusion is
+
+$$
+\exists y \in b , y . q = 0 \land y . q^{\prime} = 0 \land \mathsf{anchor} \thinspace b = y . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasSharp.spec
+    {b : Box n}
+    (h : HasSharp b) :
+    ∃ y ∈ b, y.q = 0 ∧ y.q' = 0 ∧ anchor b = y.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleFunction"]
+    m1["ExactCuts"]
+    m2["Cover"]
+    m3["BoundedLabels"]
+    m4["LabelContinuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Zeros.AdmissibleFunction](AdmissibleFunction.lean) · [Zeros.ExactCuts](ExactCuts.lean) · [Chart.Cover](../Chart/Cover.lean) · [Zeros.BoundedLabels](BoundedLabels.lean) · [Zeros.LabelContinuity](LabelContinuity.lean)
 
 ## Files here
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeneratingSeries | 5 | [Zeros/GeneratingSeriesHypotheses](GeneratingSeriesHypotheses.lean) → [GeneratingSeries/Leibniz](../GeneratingSeries/Leibniz.lean) |
 | HodgeSign | 3 | [Zeros/TwoClasses](TwoClasses.lean) → [HodgeSign/Main](../HodgeSign/Main.lean) |
 | TensorProducts | 2 | [Zeros/AdelicLatticeMatrix](AdelicLatticeMatrix.lean) → [Tube/AdelicLattice](../../TensorProducts/Cycles/Tube/AdelicLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

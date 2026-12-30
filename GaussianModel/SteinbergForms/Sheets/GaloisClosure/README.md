@@ -16,17 +16,52 @@ One exit from this directory is [FrobeniusClassWeil](FrobeniusClassWeil.lean), i
 
 [GaloisClosure/FrobeniusClassWeil](FrobeniusClassWeil.lean) → [Fibres/ArtinFrobeniusLifts](../../Crossing/Fibres/ArtinFrobeniusLifts.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusClassWeil.lean](FrobeniusClassWeil.lean#L54) at line 54
+## Statement of `Branch.exists_agrees`
 
-~~~lean
-theorem exists_artin {f} (r : Maass.Legs.Restricts C.N N f) (lie : Z.Lie) {F : Type} [Field F] [NumberField F] (i : F →+* Motives.Qbar) {m : ℕ} (n : m ≠ 0) :
-~~~
+In this directory, [GaloisClosure.DiagonalBranches](DiagonalBranches.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpecialBranches.lean](SpecialBranches.lean#L51) at line 51
+- $\lbrace F : \mathsf{Fibre} \thinspace P \rbrace$
 
-~~~lean
-theorem exists_fixed_approach {𝒰 : Ultrafilter I} {Q : I → Power 𝔊.K 𝒦} {F : ∀ i, Fibre (Q i)} {R : I → ℝ} (big : Tendsto R 𝒰 atTop)
-~~~
+- $( b : B . \mathsf{Branch} \thinspace F )$
+
+The conclusion is
+
+$$
+\exists ( g : Z^{\prime} ) \thinspace ( \mathsf{one} : B . f \thinspace g = 1 ) , ( b . \mathsf{twist} \thinspace \mathsf{one} ) . \mathsf{Agrees} \thinspace \rho \thinspace c \thinspace x \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Branch.exists_agrees
+    {F : Fibre P}
+    (b : B.Branch F) :
+    ∃ (g : Z') (one : B.f g = 1), (b.twist one).Agrees ρ c x v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DiagonalBranches"]
+    m2["ConjugateTests"]
+    m3["IdempotentUltrafilter"]
+    m4["FibreCopies"]
+    m5["ConjugateCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisClosure.Defs](Defs.lean) · [GaloisClosure.DiagonalBranches](DiagonalBranches.lean) · [GaloisClosure.ConjugateTests](ConjugateTests.lean) · [GaloisClosure.IdempotentUltrafilter](IdempotentUltrafilter.lean) · [GaloisClosure.FibreCopies](FibreCopies.lean) · [Fibres.ConjugateCombination](../../Crossing/Fibres/ConjugateCombination.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Crossing | 5 | [GaloisClosure/FrobeniusClassWeil](FrobeniusClassWeil.lean) → [Fibres/ArtinFrobeniusLifts](../../Crossing/Fibres/ArtinFrobeniusLifts.lean) |
 | Local | 3 | [GaloisClosure/SpecialBranches](SpecialBranches.lean) → [SpecialPoints/FunctionFieldEmbedding](../../Local/SpecialPoints/FunctionFieldEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

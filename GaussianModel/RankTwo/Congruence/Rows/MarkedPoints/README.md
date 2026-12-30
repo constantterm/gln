@@ -16,17 +16,49 @@ One exit from this directory is [LengthContinuity](LengthContinuity.lean), impor
 
 [MarkedPoints/LengthContinuity](LengthContinuity.lean) → [Jensen/LineRule](../../../SecondReduction/Jensen/LineRule.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LengthContinuity.lean](LengthContinuity.lean#L84) at line 84
+## Statement of `padicNorm_lt_one_iff`
 
-~~~lean
-theorem bdd_gain (Z : Witness M A I θ) (e : ℝ) : Bdd fun g => ultrafilterLimitMean 𝒱 fun q => Z.gain e (A (g, q)) (I (g, q)) := by
-~~~
+In this directory, [MarkedPoints.SlopeClasses](SlopeClasses.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineIntegrals.lean](LineIntegrals.lean#L224) at line 224
+- $\lbrace x : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem exists_altitude (e : 0 < η) : ∃ s, ∀ R ≥ 1, Small R η fun g => if altitude g ≤ s then 0 else 1 := by
-~~~
+The conclusion is
+
+$$
+p . \mathsf{abv} \thinspace x \lt 1 \leftrightarrow p . \mathsf{abv} \thinspace x \le ( p : \mathbb{R} )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicNorm_lt_one_iff
+    {x : Fld} :
+    p.abv x < 1 ↔ p.abv x ≤ (p : ℝ)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equidistribution"]
+    m1["SlopeClasses"]
+    m2["Hecke"]
+    m3["LatticeLaws"]
+    m4["JensenOnMostLines"]
+    m5["MobiusCoordinate"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedPoints.Equidistribution](Equidistribution.lean) · [MarkedPoints.SlopeClasses](SlopeClasses.lean) · [Lattices.Hecke](../../../Lattices/Hecke.lean) · [MarkedPoints.LatticeLaws](LatticeLaws.lean) · [Jensen.JensenOnMostLines](../../../SecondReduction/Jensen/JensenOnMostLines.lean) · [Block.MobiusCoordinate](../Block/MobiusCoordinate.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bound | 2 | [MarkedPoints/LengthContinuity](LengthContinuity.lean) → [Bound/TubePointBound](../Bound/TubePointBound.lean) |
 | Leaf | 2 | [MarkedPoints/LengthContinuity](LengthContinuity.lean) → [Tube/RandomTubePoint](../../../Leaf/Tube/RandomTubePoint.lean) |
 | LeastMeanExponent.lean | 2 | [MarkedPoints/LengthContinuity](LengthContinuity.lean) → [Rows/LeastMeanExponent](../LeastMeanExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

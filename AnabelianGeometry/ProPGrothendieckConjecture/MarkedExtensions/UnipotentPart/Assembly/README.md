@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Part11/MainResul
 
 [Assembly/Main](Main.lean) → [MainResults/Part03](../../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `B0_and_BC_of_KW`
 
-~~~lean
-theorem B0_and_BC_of_KW : B0 ∧ (WeightsOnCurveExactConstants → MarkedExtensions₂.DenseActionsArePure) := ⟨b0_holds, fun kw => BC_of_B0_of_WK b0_holds (wk_of kw)⟩
-~~~
+In this directory, [Assembly.Main](Main.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [Average.lean](Average.lean#L80) at line 80
+Here $\mathbf{N1}$ denotes `WeightsOnCurveExactConstants`, $\mathbf{N2}$ denotes `MarkedExtensions`, $\mathbf{N3}$ denotes `DenseActionsArePure`.
 
-~~~lean
-theorem b0_of (l0 : L0) (bs : ExistsLargeSubgroupClass) (co : LayersAreCofinal) : B0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{B0} \land ( \mathbf{N1} \to \mathbf{N2}_{2} . \mathbf{N3} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem B0_and_BC_of_KW :
+    B0 ∧ (WeightsOnCurveExactConstants → MarkedExtensions₂.DenseActionsArePure)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Average"]
+    m1["Main"]
+    m2["CentralStep"]
+    m3["Combination"]
+    m4["Part03"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Average](Average.lean) · [Assembly.Main](Main.lean) · [Assembly.CentralStep](CentralStep.lean) · [Assembly.Combination](Combination.lean) · [MainResults.Part03](../../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) · [LemmasTwo.Part02](../../../LemmasTwo/Part02.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [Assembly/Main](Main.lean) → [MainResults/Part03](../../../LemmasTwo/Part26/Part11/MainResults/Part03.lean) |
 | Assembly | 1 | [Assembly/Main](Main.lean) → [Assembly/Main](../../Assembly/Main.lean) |
 | IrreducibleLayers | 1 | [Assembly/Average](Average.lean) → [IrreducibleLayer/BaseWeights](../../../IrreducibleLayers/IrreducibleLayer/BaseWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

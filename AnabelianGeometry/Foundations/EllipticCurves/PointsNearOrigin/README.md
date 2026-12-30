@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [PointsNearOrigin/Main](Main.lean) → [CurveModels/Part02](../../Assembly/CurveModels/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gapPart_discPoint_sub_one`
 
-~~~lean
-theorem pointsNearOrigin_holds : G1 := by
-~~~
+In this directory, [PointsNearOrigin.ClassDistance](ClassDistance.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassToPoint.lean](ClassToPoint.lean#L17) at line 17
+- $( w : S )$
 
-~~~lean
-theorem exists_classToPoint_and_nearOrigin_coords (a : O) (hW : IsWeierstrassGapData D a) (hS : IsAlgClosed S) (h2 : ‖(2 : S)‖ = 1) (hla : ‖C.ι a‖ = 1)
-~~~
+The conclusion is
+
+$$
+C . h \thinspace ( C . \mathsf{pt} \thinspace 0 \thinspace w - 1 ) = C . \mathsf{pt} \thinspace 0 \thinspace w - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gapPart_discPoint_sub_one
+    (w : S) :
+    C.h (C.pt 0 w - 1) = C.pt 0 w - 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalFormUniqueness"]
+    m1["ClassDistance"]
+    m2["Monomial"]
+    m3["PointToClass"]
+    m4["Part03"]
+    m5["NearParameters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneUnitClasses.NormalFormUniqueness](../../RigidGeometry/OneUnitClasses/NormalFormUniqueness.lean) · [PointsNearOrigin.ClassDistance](ClassDistance.lean) · [ChordFunctionClass.Monomial](../ChordFunctionClass/Monomial.lean) · [PointsNearOrigin.PointToClass](PointToClass.lean) · [SectionThree.Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) · [TiltMap.NearParameters](../../RigidGeometry/TiltMap/NearParameters.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisEquivariance | 1 | [PointsNearOrigin/Main](Main.lean) → [GaloisEquivariance/Part01](../GaloisEquivariance/Part01.lean) |
 | ProPGrothendieckConjecture | 1 | [PointsNearOrigin/ClassDistance](ClassDistance.lean) → [SectionThree/Part03](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part03.lean) |
 | RigidGeometry | 1 | [PointsNearOrigin/ClassDistance](ClassDistance.lean) → [TiltMap/NearParameters](../../RigidGeometry/TiltMap/NearParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

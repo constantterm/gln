@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [ConverseTheorem/Main](Main.lean) → [CyclicBaseChange/Main02](../../AutomorphicForms/CyclicBaseChange/Main02.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_doubleCoset_decomposition_of_ne_zero`
 
-~~~lean
-theorem converse_theorem_cogdell_piatetskiShapiro (hS : SimpleTraceFormula.SimpleSupercuspidalProperties) (I : AutomorphicTensorProduct.In) : TotallyRealFunctoriality.ConverseTheoremSupercuspidalTwists :=
-~~~
+In this directory, [ConverseTheorem.Statement](Statement.lean#L166) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L314) at line 314
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem principalCongruence_le_KS : PrincipalCongruenceSubgroupGL v (Fin (n + 1)) r ≤ TypeCongruenceLevel t r := fun γ h => ⟨1, one_mem _, γ, h, by simp⟩
-~~~
+- $( h : \mathsf{dc} \thinspace N \thinspace K \thinspace a \thinspace b \thinspace y \thinspace g \ne 0 )$
+
+The conclusion is
+
+$$
+\exists u \in N , \exists k \in K , g = u \cdot y \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_doubleCoset_decomposition_of_ne_zero
+    {g}
+    (h : dc N K a b y g ≠ 0) :
+    ∃ u ∈ N, ∃ k ∈ K, g = u * y * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalFactorsOnClasses"]
+    m1["Statement"]
+    m2["CuspidalZetaIntegrals"]
+    m3["SemilocalStatements"]
+    m4["Convergence"]
+    m5["LocalRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.LocalFactorsOnClasses](../../AutomorphicForms/TensorProduct/LocalFactorsOnClasses.lean) · [ConverseTheorem.Statement](Statement.lean) · [LocalRankinSelberg.CuspidalZetaIntegrals](../LocalRankinSelberg/CuspidalZetaIntegrals.lean) · [UnitaryConverse.SemilocalStatements](../UnitaryConverse/SemilocalStatements.lean) · [ConverseTheorem.Convergence](Convergence.lean) · [ConverseTheorem.LocalRepresentations](LocalRepresentations.lean)
 
 ## Files here
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 8 | [ConverseTheorem/ArchimedeanIntegral](ArchimedeanIntegral.lean) → [GL2BaseChangeGeometric/Oscillation](../../TraceFormula/GL2BaseChangeGeometric/Oscillation.lean) |
 | AutomorphicForms | 3 | [ConverseTheorem/Main](Main.lean) → [CyclicBaseChange/Main02](../../AutomorphicForms/CyclicBaseChange/Main02.lean) |
 | TensorProducts | 2 | [ConverseTheorem/LocalGauges](LocalGauges.lean) → [Converse/WhittakerSpaces](../../../TensorProducts/Converse/WhittakerSpaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

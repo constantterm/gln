@@ -16,17 +16,49 @@ One exit from this directory is [ProjectorForms](ProjectorForms.lean), imported 
 
 [ChernForms/ProjectorForms](ProjectorForms.lean) → [HodgeTheorem/ProjectiveIsKahler](../../../../AutomorphicForms/GeneralLinear/NumberFields/Analysis/HodgeTheorem/ProjectiveIsKahler.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectorForms.lean](ProjectorForms.lean#L189) at line 189
+## Statement of `pure_fubini`
 
-~~~lean
-theorem pure_fubini (i : S.ι) : fubini i ∈ closed S ∧ fubini i ∈ type S 1 1 :=
-~~~
+In this directory, [ChernForms.ProjectorForms](ProjectorForms.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L199) at line 199
+- $( i : S . \iota )$
 
-~~~lean
-theorem Classes.span {C : Currents γ} [C.Supports] (s : Classes C) (X) : Submodule.span ℂ {s.cls (p - q) (obj X) a | (a) (p : ℕ) (q : ℕ) (_ : a ∈ closed _ ∧ a ∈ type _ p q)} = ⊤ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fubini} \thinspace i \in \mathsf{closed} \thinspace S \land \mathsf{fubini} \thinspace i \in \mathsf{type} \thinspace S \thinspace 1 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_fubini
+    (i : S.ι) :
+    fubini i ∈ closed S ∧ fubini i ∈ type S 1 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumsAndTwists"]
+    m1["ProjectorForms"]
+    m2["InducedMaps"]
+    m3["Kunneth"]
+    m4["OrthogonalProjector"]
+    m5["ProjectiveIsKahler"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChernForms.SumsAndTwists](SumsAndTwists.lean) · [ChernForms.ProjectorForms](ProjectorForms.lean) · [DifferentialForms.InducedMaps](../DifferentialForms/InducedMaps.lean) · [DifferentialForms.Kunneth](../DifferentialForms/Kunneth.lean) · [ChernForms.OrthogonalProjector](OrthogonalProjector.lean) · [HodgeTheorem.ProjectiveIsKahler](../../../../AutomorphicForms/GeneralLinear/NumberFields/Analysis/HodgeTheorem/ProjectiveIsKahler.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [ChernForms/ProjectorForms](ProjectorForms.lean) → [HodgeTheorem/ProjectiveIsKahler](../../../../AutomorphicForms/GeneralLinear/NumberFields/Analysis/HodgeTheorem/ProjectiveIsKahler.lean) |
 | WeilGroupAction.lean | 1 | [ChernForms/Main](Main.lean) → [Hodge/WeilGroupAction](../WeilGroupAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

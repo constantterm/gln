@@ -16,17 +16,49 @@ One exit from this directory is [OrdinaryReduction](OrdinaryReduction.lean), imp
 
 [HidaTheory/OrdinaryReduction](OrdinaryReduction.lean) → [CuspForms/LatticeRankDefs](../../../PatchedComplexes/CuspForms/LatticeRankDefs.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OrdinaryReduction.lean](OrdinaryReduction.lean#L126) at line 126
+## Statement of `Dat.exists_one`
 
-~~~lean
-theorem isRed : IsRed (change (Ideal.Quotient.mk I).toSemilinearMap (X.sys D.ps ∅) (X.ord T (characterModIdeal δ I) ∅ (O ⧸ I))) := by
-~~~
+In this directory, [HidaTheory.ControlTheorem](ControlTheorem.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ControlTheorem.lean](ControlTheorem.lean#L257) at line 257
+- $( \mathsf{lev} : \mathsf{IsLev} \thinspace p \thinspace T )$
 
-~~~lean
-theorem Dat.exists_one (lev : IsLev p T) : ∃ f ∈ D.ps, f 1 = 1 := by
-~~~
+The conclusion is
+
+$$
+\exists f \in D . \mathsf{ps} , f \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dat.exists_one
+    (lev : IsLev p T) :
+    ∃ f ∈ D.ps, f 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceGroupHomology"]
+    m1["ControlTheorem"]
+    m2["LocallyAlgebraic<br/>Induction"]
+    m3["MemLp"]
+    m4["OrdinaryReduction"]
+    m5["HidaControl"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HidaTheory.CongruenceGroupHomology](CongruenceGroupHomology.lean) · [HidaTheory.ControlTheorem](ControlTheorem.lean) · [HidaTheory.LocallyAlgebraicInduction](LocallyAlgebraicInduction.lean) · [Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [HidaTheory.OrdinaryReduction](OrdinaryReduction.lean) · [Finiteness.HidaControl](../../../PatchedComplexes/CuspForms/Finiteness/HidaControl.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactInduction | 1 | [HidaTheory/IwahoriDecomposition](IwahoriDecomposition.lean) → [IwahoriDatum/BlockDecomposition](../../CompactInduction/IwahoriDatum/BlockDecomposition.lean) |
 | HidaEigenvalues.lean | 1 | [HidaTheory/Main](Main.lean) → [EulerCycles/HidaEigenvalues](../HidaEigenvalues.lean) |
 | MainConjecture | 1 | [HidaTheory/TorsionFreeComplex](TorsionFreeComplex.lean) → [Theta/Linear](../../../MainConjecture/Descent/Theta/Linear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

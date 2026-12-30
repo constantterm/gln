@@ -16,17 +16,47 @@ One exit from this directory is [Volume](Volume.lean), imported by [TeichmullerF
 
 [Ample/Volume](Volume.lean) → [Moduli/Ample](../Ample.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Volume.lean](Volume.lean#L90) at line 90
+## Statement of `hilbertSchmidt_nonneg`
 
-~~~lean
-theorem isTheta_det {P : Hecke.PeriodMap (ComplexPoint ι A.X A.t) A.genus}
-~~~
+In this directory, [Ample.SiegelMetric](SiegelMetric.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Centres.lean](Centres.lean#L179) at line 179
+- $( T : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} )$
 
-~~~lean
-theorem IsCentreMap.periodMetric_isBigO (hs : x.InChart s) {u : _ → ℝ}
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{hilbertSchmidt} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hilbertSchmidt_nonneg
+    (T : Matrix n n ℂ) :
+    0 ≤ hilbertSchmidt T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Curvature"]
+    m1["SiegelMetric"]
+    m2["Lines"]
+    m3["Metric"]
+    m4["PeriodMetric"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ample.Curvature](Curvature.lean) · [Ample.SiegelMetric](SiegelMetric.lean) · [Hecke.Lines](../../Hecke/Lines.lean) · [Theta.Metric](../../Siegel/Theta/Metric.lean) · [Ample.PeriodMetric](PeriodMetric.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ample.lean | 1 | [Ample/Volume](Volume.lean) → [Moduli/Ample](../Ample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

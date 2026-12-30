@@ -16,17 +16,51 @@ One exit from this directory is [PicardInjection](PicardInjection.lean), importe
 
 [PicardTorsionBound/PicardInjection](PicardInjection.lean) → [FunctionFieldCharacters/Lemmas](../FunctionFieldCharacters/Lemmas.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardInjection.lean](PicardInjection.lean#L50) at line 50
+## Statement of `lower`
 
-~~~lean
-theorem orderPHeckeCountBoundSep_of_constClosureIso (hB : FunctionFieldLFunctionRoots.Base) (hF : FunctionFieldLFunctionRoots.FunctionFieldDivisorFiniteness) (hI : FunctionFieldLFunctionRoots.ConstClosu…
-~~~
+In this directory, [PicardTorsionBound.DivisorPullback](DivisorPullback.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InjectivityReduction.lean](InjectivityReduction.lean#L32) at line 32
+$$
+( W : \mathsf{HPlace} \thinspace ( \mathbf{N1} \thinspace \mathsf{ka} \thinspace K ) \thinspace ( \mathbf{N2}_{3} \thinspace \mathsf{ka} \thinspace K ) )
+$$
 
-~~~lean
-theorem cFP2Inj_of (hU : PicTorsionInjConstClosure) (hI : ConstClosureIso) : PicTorsionInjConstExt := by
-~~~
+Here $\mathbf{N1}$ denotes `closureConstantSubfield`, $\mathbf{N2}$ denotes `ConstantFieldCompositum`.
+
+The conclusion is
+
+$$
+\exists V : \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K , W . 1 . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace ( \mathbf{N2}_{3} \thinspace \mathsf{ka} \thinspace K ) ) = V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lower
+    (W : HPlace (closureConstantSubfield ka K) (ConstantFieldCompositum₃ ka K)) :
+    ∃ V : HPlace ka K, W.1.comap (algebraMap K (ConstantFieldCompositum₃ ka K)) = V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["DivisorPullback"]
+    m2["Galois"]
+    m3["EqualFieldAutomorphisms"]
+    m4["PrincipalDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExactForms.LaurentExpansion](../../Curves/ExactForms/LaurentExpansion.lean) · [PicardTorsionBound.DivisorPullback](DivisorPullback.lean) · [KummerRelation.Galois](../../FieldTheory/KummerRelation/Galois.lean) · [ConstantExtension.EqualFieldAutomorphisms](../../Curves/ConstantExtension/EqualFieldAutomorphisms.lean) · [PicardTorsionBound.PrincipalDescent](PrincipalDescent.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacterBound | 2 | [PicardTorsionBound/CharacterCount](CharacterCount.lean) → [HeckeCharacterBound/EmptyModulus](../HeckeCharacterBound/EmptyModulus.lean) |
 | FieldTheory | 1 | [PicardTorsionBound/InjectivityReduction](InjectivityReduction.lean) → [ConstantExtensions/ConstantClosure](../../FieldTheory/ConstantExtensions/ConstantClosure.lean) |
 | FunctionFieldCharacters | 1 | [PicardTorsionBound/PicardInjection](PicardInjection.lean) → [FunctionFieldCharacters/Lemmas](../FunctionFieldCharacters/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

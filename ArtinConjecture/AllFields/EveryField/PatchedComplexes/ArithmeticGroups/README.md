@@ -16,11 +16,53 @@ One exit from this directory is [NeatOrbitDeformation](NeatOrbitDeformation.lean
 
 [ArithmeticGroups/NeatOrbitDeformation](NeatOrbitDeformation.lean) → [FiniteGeneration/OrbitHomotopy](../FiniteGeneration/OrbitHomotopy.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NeatOrbitDeformation.lean](NeatOrbitDeformation.lean#L102) at line 102
+## Statement of `exists_succ_le_pred_of_monotone`
 
-~~~lean
-theorem exists_htpy (n : ℕ) : ∃ (H : ℕ → List (SubspaceFlagVertex K N) → List (SubspaceFlagVertex K N) →₀ ℤ) (U : Finset (List (SubspaceFlagVertex K N))), (∀ t, Eqv Δ (H t) ∧ H t [] = 0) ∧
-~~~
+In this directory, [ArithmeticGroups.NeatOrbitDeformation](NeatOrbitDeformation.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace F : \mathbb{Z} \to \mathsf{CoordSubspace} \thinspace K \thinspace N \rbrace$
+
+- $( \mathsf{mono} : \mathsf{Monotone} \thinspace F )$
+
+- $( j : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists i , j \le i \land i \le j + 2 \cdot N \land F \thinspace ( i + 1 ) \le F \thinspace ( i - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_succ_le_pred_of_monotone
+    {F : ℤ → CoordSubspace K N}
+    (mono : Monotone F)
+    (j : ℤ) :
+    ∃ i, j ≤ i ∧ i ≤ j + 2 * N ∧ F (i + 1) ≤ F (i - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuccessiveMinima"]
+    m1["NeatOrbitDeformation"]
+    m2["HermitianForms"]
+    m3["Subdivision"]
+    m4["OrbitHomotopy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoincareDuality.SuccessiveMinima](../../../Chains/PoincareDuality/SuccessiveMinima.lean) · [ArithmeticGroups.NeatOrbitDeformation](NeatOrbitDeformation.lean) · [PoincareDuality.HermitianForms](../../../Chains/PoincareDuality/HermitianForms.lean) · [PoincareDuality.Subdivision](../../../Chains/PoincareDuality/Subdivision.lean) · [FiniteGeneration.OrbitHomotopy](../FiniteGeneration/OrbitHomotopy.lean)
 
 ## Files here
 
@@ -45,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteGeneration | 1 | [ArithmeticGroups/NeatOrbitDeformation](NeatOrbitDeformation.lean) → [FiniteGeneration/OrbitHomotopy](../FiniteGeneration/OrbitHomotopy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

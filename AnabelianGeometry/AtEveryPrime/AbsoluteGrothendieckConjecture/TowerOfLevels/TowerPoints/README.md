@@ -16,17 +16,58 @@ One exit from this directory is [CongruenceSubgroup](CongruenceSubgroup.lean), i
 
 [TowerPoints/CongruenceSubgroup](CongruenceSubgroup.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L32) at line 32
+## Statement of `tw_cov_uniq_atEveryPrime`
 
-~~~lean
-theorem tw_congruenceKernelSubgroup_open_atEveryPrime (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) {h : ℕ} (P : X.F → Fin h → ℤ_[p])
-~~~
+In this directory, [TowerPoints.CocycleSubgroup](CocycleSubgroup.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleSubgroup.lean](CocycleSubgroup.lean#L59) at line 59
+- $\lbrace \sigma : ( \Phi . z \thinspace 0 ) . G . \mathsf{De} \rbrace$
 
-~~~lean
-theorem tw_q_mul_atEveryPrime {q : (Φ.z 0).G.De → X.F} (hq : Φ.IsLiftSection T τ q) {σ σ' : (Φ.z 0).G.De}
-~~~
+- $\lbrace d \thinspace d^{\prime} : X . F \rbrace$
+
+- $( h : \Phi . \mathsf{Cov} \thinspace T \thinspace \tau \thinspace \sigma \thinspace d )$
+
+- $( h^{\prime} : \Phi . \mathsf{Cov} \thinspace T \thinspace \tau \thinspace \sigma \thinspace d^{\prime} )$
+
+The conclusion is
+
+$$
+d = d^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_cov_uniq_atEveryPrime
+    {σ : (Φ.z 0).G.De}
+    {d d' : X.F}
+    (h : Φ.Cov T τ σ d)
+    (h' : Φ.Cov T τ σ d') :
+    d = d'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerPoints.CocycleSubgroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.TowerPoints.CocycleSubgroup"]
+    m2["Defs"]
+    m3["ConjugateChain"]
+    m4["ConjugateStabiliser"]
+    m5["PeriodEquivariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerPoints.CocycleSubgroup](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/TowerPoints/CocycleSubgroup.lean) · [TowerPoints.CocycleSubgroup](CocycleSubgroup.lean) · [TowerOfLevels.Defs](../Defs.lean) · [TowerPoints.ConjugateChain](ConjugateChain.lean) · [TowerPoints.ConjugateStabiliser](ConjugateStabiliser.lean) · [Equivariance.PeriodEquivariance](../Equivariance/PeriodEquivariance.lean)
 
 ## Files here
 
@@ -82,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main02.lean | 2 | [TowerPoints/Cusp02](Cusp02.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 2 | [TowerPoints/Cusp](Cusp.lean) → [TowerOfLevels/Results](../Results.lean) |
 | NonsplitLocalTheorem | 1 | [TowerPoints/CongruenceSubgroup](CongruenceSubgroup.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

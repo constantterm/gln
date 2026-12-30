@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [Annihilator/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `fieldOfDefinition_zero`
 
-~~~lean
-theorem annihilatorProperty_of (hNo : JacobianGaloisConjunction) (hId0 : EndomorphismIdempotentProperty) (hDl : CurveBaseChangeStatement) (hBc : JacobianBaseChange₂) (hRk : PadicSections.G.ZarhinThetaJa…
-~~~
+In this directory, [Annihilator.HeightStatement](HeightStatement.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalTateSpace.lean](RationalTateSpace.lean#L52) at line 52
+- $\lbrace p \thinspace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem anG_skel (hA : InvariantPieceExists) (hB : RationalTateSpaceAuxiliary) (hC : TorsionInTateSpace) (hE : IntegralMatrixCombination) (hId0 : EndomorphismIdempotentProperty) (hHn : AdjointClosedUnde…
-~~~
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hT} : T . \mathsf{IsThetaVariety} \thinspace p \thinspace k \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+T . \mathsf{fl} \thinspace 0 = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fieldOfDefinition_zero
+    {p h : ℕ}
+    {T : ThetaVarietyData K Ω}
+    (hT : T.IsThetaVariety p k h) :
+    T.fl 0 = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeightStatement"]
+    m2["HomSums"]
+    m3["GaloisActionOnJacobian"]
+    m4["Main"]
+    m5["HeightPart04"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Annihilator.Statement](Statement.lean) · [Annihilator.HeightStatement](HeightStatement.lean) · [Annihilator.HomSums](HomSums.lean) · [CurvesAndJacobians.GaloisActionOnJacobian](../../Statements/CurvesAndJacobians/GaloisActionOnJacobian.lean) · [Annihilator.Main](Main.lean) · [Annihilator.HeightPart04](HeightPart04.lean)
 
 ## Files here
 
@@ -73,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquivariantJacobianMaps | 2 | [Annihilator/HomSums](HomSums.lean) → [EquivariantJacobianMaps/GroupRingAction](../EquivariantJacobianMaps/GroupRingAction.lean) |
 | GaloisCommutant | 2 | [Annihilator/IntegralityByNorm](IntegralityByNorm.lean) → [GaloisCommutant/Main](../GaloisCommutant/Main.lean) |
 | Assembly | 1 | [Annihilator/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

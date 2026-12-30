@@ -16,17 +16,51 @@ One exit from this directory is [Words](Words.lean), imported by [InfiniteGeomet
 
 [BoundedCoefficients/Words](Words.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Words.lean](Words.lean#L56) at line 56
+## Statement of `lw_single_eq_lg`
 
-~~~lean
-theorem Uc_of_Un (cr : IsOpenCharacteristicSubgroup U) (c : Continuous t) (hx : IsZeroExtendedHom U x) (fx : ∀ y ∈ U, x (t y) = x y) (h : ∀ ψ : U →* ℂ_[p], Continuous ψ → (∀ y : U, x y = 0 → ψ y = 1) → …
-~~~
+In this directory, [BoundedCoefficients.Words](Words.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralForm.lean](IntegralForm.lean#L9) at line 9
+- $( f : Y . Q \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem exists_integral_shiftsPlane_unipotent : ForallSurfaceGroups fun p _ Y => ∀ G (s t : MulAut Y.Q) U α β x a, IsOpenCharacteristicSubgroup U → HyperbolicCurves.ActsTriviallyOnFrattiniQuotient p ⊤ s…
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{lw} \thinspace ( . \mathsf{single} \thinspace s \thinspace 1 ) \thinspace f = \mathsf{lg} \thinspace s \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lw_single_eq_lg
+    (f : Y.Q → ℂ_[p]) :
+    lw (.single s 1) f = lg s f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaneShiftStatements"]
+    m1["Words"]
+    m2["GroupStatements"]
+    m3["LogarithmWords"]
+    m4["IntegralForm"]
+    m5["Preliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineAction.PlaneShiftStatements](../../PlaneShiftStatements.lean) · [BoundedCoefficients.Words](Words.lean) · [AffineAction.GroupStatements](../../GroupStatements.lean) · [IntegralWords.LogarithmWords](../../UniversalNorms/IntegralWords/LogarithmWords.lean) · [BoundedCoefficients.IntegralForm](IntegralForm.lean) · [AffineAction.Preliminaries](../../Preliminaries.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [BoundedCoefficients/IntegralForm](IntegralForm.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Preliminaries.lean | 1 | [BoundedCoefficients/Words](Words.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

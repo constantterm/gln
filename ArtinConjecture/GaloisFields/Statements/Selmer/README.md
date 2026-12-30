@@ -16,17 +16,51 @@ One exit from this directory is [CountingLemmas](CountingLemmas.lean), imported 
 
 [Selmer/CountingLemmas](CountingLemmas.lean) → [SelmerVanishing/CoboundaryLimit](../../GaloisCohomology/SelmerVanishing/CoboundaryLimit.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountingLemmas.lean](CountingLemmas.lean#L8) at line 8
+## Statement of `mem_integralSubring_iff`
 
-~~~lean
-def ExtractZ : Prop := ∀ (p : ℕ) [Fact p.Prime] (δ s : Qb) (F : Fld) (E : Cf p) (r₀ : Rep p (OE E))
-~~~
+In a related module on the import path, [JetDeformations.IntegralModel](../../GaloisRepresentations/JetDeformations/IntegralModel.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointSelmerVanishing.lean](AdjointSelmerVanishing.lean#L11) at line 11
+- $\lbrace x : E \rbrace$
 
-~~~lean
-def GreenbergWilesTotallyReal : Prop := ∀ (p : ℕ) [Fact p.Prime] (M M' A : Type) [AddCommGroup M] [AddCommGroup M'] [AddCommGroup A]
-~~~
+Here $\mathbf{N1}$ denotes `IntegralSubring`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace E \leftrightarrow ( x : \mathsf{Ql} \thinspace p ) \in \mathsf{OE} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralSubring_iff
+    {x : E} :
+    x ∈ IntegralSubring E ↔ (x : Ql p) ∈ OE E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousModelVanishing"]
+    m1["IntegralModel"]
+    m2["AdjointSelmerVanishing"]
+    m3["ContinuousModels"]
+    m4["CountingLemmas"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Selmer.ContinuousModelVanishing](ContinuousModelVanishing.lean) · [JetDeformations.IntegralModel](../../GaloisRepresentations/JetDeformations/IntegralModel.lean) · [Selmer.AdjointSelmerVanishing](AdjointSelmerVanishing.lean) · [Rigidity.ContinuousModels](../Rigidity/ContinuousModels.lean) · [Selmer.CountingLemmas](CountingLemmas.lean) · [JetDeformations.Main](../../GaloisRepresentations/JetDeformations/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [Selmer/AdjointSelmerVanishing](AdjointSelmerVanishing.lean) → [GreenbergWiles/StrictConditionTotallyReal](../../../SolubleLayers/AutomorphicForms/GreenbergWiles/StrictConditionTotallyReal.lean) |
 | AutomorphyLifting | 1 | [Selmer/TamePoitouTateDuality](TamePoitouTateDuality.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) |
 | Deformations | 1 | [Selmer/ContinuousModelVanishing](ContinuousModelVanishing.lean) → [Deformations/IntegralModelContinuity](../Deformations/IntegralModelContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

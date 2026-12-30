@@ -16,17 +16,47 @@ One exit from this directory is [SiegelQuadraticForm](SiegelQuadraticForm.lean),
 
 [EffectiveSizes/SiegelQuadraticForm](SiegelQuadraticForm.lean) → [MumfordTate/HodgeBound](../../../AbelianVarieties/UniformBounds/MumfordTate/HodgeBound.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SiegelQuadraticForm.lean](SiegelQuadraticForm.lean#L265) at line 265
+## Statement of `good_big`
 
-~~~lean
-theorem siegel_quadratic_form_comparable_of_reduced : S4n :=
-~~~
+In this directory, [EffectiveSizes.GoodLevelData](GoodLevelData.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralMatrices.lean](IntegralMatrices.lean#L35) at line 35
+- $( G : \mathsf{Good} \thinspace g \thinspace M \thinspace R )$
 
-~~~lean
-theorem integral_matrix_bound_weighted_form : S5n := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Big} \thinspace R \land g \le R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_big
+    (G : Good g M R) :
+    Big R ∧ g ≤ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleArithmetic"]
+    m1["GoodLevelData"]
+    m2["InverseBounds"]
+    m3["HalfLines"]
+    m4["Ideals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SiegelEffective.ScaleArithmetic](../ScaleArithmetic.lean) · [EffectiveSizes.GoodLevelData](GoodLevelData.lean) · [EffectiveSizes.InverseBounds](InverseBounds.lean) · [EffectiveSizes.HalfLines](HalfLines.lean) · [EffectiveSizes.Ideals](Ideals.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [EffectiveSizes/Main](Main.lean) → [Assembly/Preliminaries](../Assembly/Preliminaries.lean) |
 | GoodLevels | 1 | [EffectiveSizes/HalfLines](HalfLines.lean) → [GoodLevels/LevelMultiples](../GoodLevels/LevelMultiples.lean) |
 | UniformBounds | 1 | [EffectiveSizes/GoodLevelData](GoodLevelData.lean) → [UniformBounds/Descent](../UniformBounds/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

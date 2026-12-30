@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspClasses/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `eucl_th`
 
-~~~lean
-theorem eucl_top (hL : GaussLineGradedMatrixExists p) : Up.L0.GradedOrGrowthStatement p ∧ Up.L0.ClassesOfPoint p ∧ L0.CuspStatement p ∧ L0.EigensectionDictionary p ∧
-~~~
+In this directory, [CuspClasses.PointLine](PointLine.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedMatrix.lean](GradedMatrix.lean#L105) at line 105
+- $( a : M . B )$
 
-~~~lean
-theorem eucl_Gr (hM : Mark_Cut p) (hD : Dat_Cut p) (hL : GaussLineGradedMatrixExists p) : GradedOrGrowthStatement p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{onZ} \thinspace z . G . \mathsf{io} \thinspace z . \beta \thinspace ( \mathsf{th} \thinspace p \thinspace a ) = \mathsf{es} \thinspace ( z . \beta \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eucl_th
+    (a : M.B) :
+    onZ z.G.io z.β (th p a) = es (z.β a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspCocycles"]
+    m1["PointLine"]
+    m2["GradedMatrix"]
+    m3["ArithmeticTorsor"]
+    m4["CuspSection<br/>Multiplicities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspClasses.CuspCocycles](CuspCocycles.lean) · [CuspClasses.PointLine](PointLine.lean) · [CuspClasses.GradedMatrix](GradedMatrix.lean) · [CuspClasses.ArithmeticTorsor](ArithmeticTorsor.lean) · [CuspClasses.CuspSectionMultiplicities](CuspSectionMultiplicities.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 17 | [CuspClasses/Main](Main.lean) → [CuspClasses/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/CuspClasses/Main.lean) |
 | InductiveStep | 3 | [CuspClasses/CuspSectionMultiplicities](CuspSectionMultiplicities.lean) → [InductiveStep/LineCuspVectors](../InductiveStep/LineCuspVectors.lean) |
 | ClassTheorems.lean | 1 | [CuspClasses/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

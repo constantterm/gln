@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SignComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `semilinearMapAtPoint_bd`
 
-~~~lean
-theorem sgnCmpN7_holds : ArtinGalois.Fam.SgnCmpN7 := by
-~~~
+In this directory, [SignComparison.PointToCohomology](PointToCohomology.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointToCohomology.lean](PointToCohomology.lean#L88) at line 88
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem semilinearMapAtPoint_gY_mulVec {γ : AbsGaloisRat} {hγ' : GalK D γ⁻¹}
-~~~
+- $( \mathsf{hx} : x \in C . \mathsf{Bc} \thinspace ( f . \mathsf{comp} \thinspace ( \mathsf{prT} \thinspace D \thinspace c \thinspace n ) ) \thinspace i )$
+
+Here $\mathbf{N1}$ denotes `semilinearMapAtPoint`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace C \thinspace f \thinspace o \thinspace i \thinspace g \thinspace \mathsf{he} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semilinearMapAtPoint_bd
+    {x}
+    (hx : x ∈ C.Bc (f.comp (prT D c n)) i) :
+    semilinearMapAtPoint C f o i g he x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorsAtLevel"]
+    m1["PointToCohomology"]
+    m2["BracketOperators"]
+    m3["RankEquality"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SignComparison.OperatorsAtLevel](OperatorsAtLevel.lean) · [SignComparison.PointToCohomology](PointToCohomology.lean) · [CohomologyComparison.BracketOperators](../CohomologyComparison/BracketOperators.lean) · [FibreComparison.RankEquality](../FibreComparison/RankEquality.lean) · [SignComparison.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [SignComparison/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

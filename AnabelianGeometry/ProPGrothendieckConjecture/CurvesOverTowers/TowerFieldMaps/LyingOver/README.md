@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [LyingOver/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `restrictionHom_eq_one_iff_mem_fixingSubgroup`
 
-~~~lean
-theorem mapOfConstants_holds_of (ta : TA) : MapOfConstants := fun _ _ _ X Y α p2 x y af nt k =>
-~~~
+In this directory, [LyingOver.ClosedField](ClosedField.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedField.lean](ClosedField.lean#L61) at line 61
+- $( q : \mathbf{N1} \thinspace X \thinspace r )$
 
-~~~lean
-theorem exists_lyingOver_of_hasTameConstantExtension (ta : TA) (p2 : p ≠ 2) (α : X.P ≃ₜ* Y.P) (af : X.IsAffineCurve) (nt : HasTameConstantExtension p X.F) (k : ∀ g, Y.FixesConstants₄ (α g) ↔ X.FixesCons…
-~~~
+- $( g )$
+
+Here $\mathbf{N1}$ denotes `isSurjectiveRestrictionHom`.
+
+The conclusion is
+
+$$
+r \thinspace g = 1 \leftrightarrow g \in X . T . \mathsf{fixingSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictionHom_eq_one_iff_mem_fixingSubgroup
+    (q : isSurjectiveRestrictionHom X r)
+    (g) :
+    r g = 1 ↔ g ∈ X.T.fixingSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallElements"]
+    m1["ClosedField"]
+    m2["TowerFieldMaps.Main"]
+    m3["LyingOver.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Decomposition.SmallElements](../../../HyperbolicCurves/InertiaGroups/Decomposition/SmallElements.lean) · [LyingOver.ClosedField](ClosedField.lean) · [TowerFieldMaps.Main](../Main.lean) · [LyingOver.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 1 | [LyingOver/Main](Main.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | PadicSeriesOnSheets | 1 | [LyingOver/Main](Main.lean) → [PadicSeriesOnSheets/Conjugacy](../../PadicSeriesOnSheets/Conjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

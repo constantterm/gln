@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllJets/Quadra
 
 [DerivativeBasics/Basic](Basic.lean) → [QuadraticFormVanishing/Main](../../AllJets/QuadraticFormVanishing/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L130) at line 130
+## Statement of `inertiaAction_map_inv`
 
-~~~lean
-theorem basicProperties_derivative_of_prime (p : ℕ) [Fact p.Prime] : BasicProperties₂ p := fun B c _ hT _ hV =>
-~~~
+In this directory, [DerivativeBasics.LocalityProductRule](LocalityProductRule.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationInnerDerivation.lean](ConjugationInnerDerivation.lean#L8) at line 8
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem conjugationShiftsByInnerDerivation_holds (p : ℕ) [Fact p.Prime] : ConjugationShiftsByInnerDerivation p := by
-~~~
+- $( y : F )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{ac} \thinspace p \thinspace \rho \thinspace \sigma \thinspace y^{-1} = ( \mathsf{ac} \thinspace p \thinspace \rho \thinspace \sigma \thinspace y )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaAction_map_inv
+    (σ : padicInertiaSubgroup p)
+    (y : F) :
+    ac p ρ σ y⁻¹ = (ac p ρ σ y)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.DerivativeBasics.LocalityProductRule"]
+    m2["JetFunctionals"]
+    m3["GroupStatements"]
+    m4["HomomorphismWeights"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Inner<br/>NilpotentPart.DerivativeBasics.LocalityProductRule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [DerivativeBasics.LocalityProductRule](LocalityProductRule.lean) · [CuspsJetsWeights.JetFunctionals](../../FirstOrderJets/CuspsJetsWeights/JetFunctionals.lean) · [InnerNilpotentPart.GroupStatements](../GroupStatements.lean) · [DerivativeBasics.HomomorphismWeights](HomomorphismWeights.lean) · [DerivativeBasics.LocalityProductRule](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/DerivativeBasics/LocalityProductRule.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [DerivativeBasics/Basic](Basic.lean) → [DerivativeBasics/Basic](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/DerivativeBasics/Basic.lean) |
 | AuxiliaryTheorems.lean | 2 | [DerivativeBasics/ConjugationInnerDerivation](ConjugationInnerDerivation.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | KoszulAlgebra | 1 | [DerivativeBasics/Basic](Basic.lean) → [KoszulAlgebra/QuadraticFunctions](../KoszulAlgebra/QuadraticFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [SelfDuality](SelfDuality.lean), imported by [Je
 
 [SharpCurve/SelfDuality](SelfDuality.lean) → [Bands/SharpCurve](../SharpCurve.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SelfDuality.lean](SelfDuality.lean#L150) at line 150
+## Statement of `exists_nnrat_btwn`
 
-~~~lean
-theorem le_of_sat (hR : R.Unstable) (hP : P.Unstable) (h : Compat P R) (sat : Sat P R) {θ : ℝ≥0}
-~~~
+In this directory, [SharpCurve.SelfDuality](SelfDuality.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Applications.lean](Applications.lean#L90) at line 90
+$$
+\lbrace x \thinspace y : \mathbb{R}_{\ge 0} \rbrace
+$$
 
-~~~lean
-theorem star_of_parts (hL : L.Unstable) (h₁ : MemberLe G L) (h₂ : MemberLe L ((p : ℝ≥0) • G)) {c : ℝ≥0} (hT : MemberLe T (c • L))
-~~~
+- $( h : x \lt y )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{Q} \ge 0 , x \lt r \land ( r : \mathbb{R}_{\ge 0} ) \lt y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nnrat_btwn
+    {x y : ℝ≥0}
+    (h : x < y) :
+    ∃ r : ℚ≥0, x < r ∧ (r : ℝ≥0) < y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Applications"]
+    m1["SelfDuality"]
+    m2["SharpCurve"]
+    m3["Saturation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SharpCurve.Applications](Applications.lean) · [SharpCurve.SelfDuality](SelfDuality.lean) · [Bands.SharpCurve](../SharpCurve.lean) · [Bands.Saturation](../Saturation.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpCurve.lean | 1 | [SharpCurve/SelfDuality](SelfDuality.lean) → [Bands/SharpCurve](../SharpCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

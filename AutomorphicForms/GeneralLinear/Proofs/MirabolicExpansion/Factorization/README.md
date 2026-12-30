@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [EisensteinSums/S
 
 [Factorization/Main](Main.lean) → [Shintani/CoefficientFactorisation](../../EisensteinSums/Shintani/CoefficientFactorisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `ev_mul`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → SymmetricFunctions.PieriFunctionUniqueness → SymmetricFunctions.ShintaniFormula₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnaly…
-~~~
+In this directory, [Factorization.MaximalCompact](MaximalCompact.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalCompact.lean](MaximalCompact.lean#L49) at line 49
+- $( \mathsf{hb} : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem diagonalUnits_mem_maximalCompact (hc : AdelicGLComponentProperties k n) (v : Pl k) (e : Fin n → (v.adicCompletion k)ˣ) (he : ∀ i, ‖(e i).val‖ = 1) : dg e ∈ KO v n := by
-~~~
+- $( z : \mathsf{Ad} \thinspace k )$
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( x : v . \mathsf{adicCompletion} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `AdeleComponentProperties`.
+
+The conclusion is
+
+$$
+z \cdot \mathsf{ev} \thinspace v \thinspace x = \mathsf{ev} \thinspace v \thinspace ( \mathsf{pv} \thinspace v \thinspace z \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mul
+    (hb : AdeleComponentProperties k)
+    (z : Ad k)
+    (v : Pl k)
+    (x : v.adicCompletion k) :
+    z * ev v x = ev v (pv v z * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusUnits"]
+    m1["MaximalCompact"]
+    m2["Main"]
+    m3["OnePlace"]
+    m4["AdditiveCharacter<br/>Conductor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Factorization.TorusUnits](TorusUnits.lean) · [Factorization.MaximalCompact](MaximalCompact.lean) · [Factorization.Main](Main.lean) · [SphericalFunction.OnePlace](../../ArchimedeanConverse/SphericalFunction/OnePlace.lean) · [Places.AdditiveCharacterConductor](../../ConverseTheoremPreliminaries/Places/AdditiveCharacterConductor.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 2 | [Factorization/MaximalCompact](MaximalCompact.lean) → [Places/AdditiveCharacterConductor](../../ConverseTheoremPreliminaries/Places/AdditiveCharacterConductor.lean) |
 | EigenvectorFromZeros | 2 | [Factorization/Main](Main.lean) → [WhittakerSupport/ShintaniFormula](../../EigenvectorFromZeros/WhittakerSupport/ShintaniFormula.lean) |
 | RankinSelbergIntegrals | 2 | [Factorization/TorusUnits](TorusUnits.lean) → [EulerFactorisation/UnipotentInvariance](../../RankinSelbergIntegrals/EulerFactorisation/UnipotentInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

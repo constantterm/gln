@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Robustness/Polyt
 
 [FlatCoordinates/Defs](Defs.lean) → [Polytopes/ThetaPolytopes](../../MainTheorem/Robustness/Polytopes/ThetaPolytopes.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `mem_pts_iff`
 
-~~~lean
-structure IsUnits [Divisors P] (c : P → Chain n) : Prop where
-~~~
+In this directory, [FlatCoordinates.StoppingTimes](StoppingTimes.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EntryTimes.lean](EntryTimes.lean#L209) at line 209
+- $( z : v \ne 0 )$
 
-~~~lean
-theorem convex_coage (hl : l ≠ 0) : ∀ᶠ ε in 𝓝[>] 0, ∀ Z g, Near c ε Z g →
-~~~
+- $( m : v \in \mathsf{pts} \thinspace c \thinspace a )$
+
+The conclusion is
+
+$$
+v \in \mathsf{pts} \thinspace c \thinspace t \leftrightarrow \mathsf{arrive} \thinspace c \thinspace v \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pts_iff
+    (z : v ≠ 0)
+    (m : v ∈ pts c a) :
+    v ∈ pts c t ↔ arrive c v ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["StoppingTimes"]
+    m2["Divisors"]
+    m3["Main"]
+    m4["NearlyStandardLattices"]
+    m5["LabelsConstant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatCoordinates.Defs](Defs.lean) · [FlatCoordinates.StoppingTimes](StoppingTimes.lean) · [EntryTimes.Divisors](../../../AllRanks/EntryTimes/Divisors.lean) · [Tubes.Main](../Tubes/Main.lean) · [FlatCoordinates.NearlyStandardLattices](NearlyStandardLattices.lean) · [FlatCoordinates.LabelsConstant](LabelsConstant.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 3 | [FlatCoordinates/EntryTimes](EntryTimes.lean) → [Leaf/DiagonalContinuation](../../Boundary/Leaf/DiagonalContinuation.lean) |
 | GlobalAtlas | 3 | [FlatCoordinates/StandardLatticePatch](StandardLatticePatch.lean) → [GlobalAtlas/PatchExistence](../GlobalAtlas/PatchExistence.lean) |
 | ShtukaSquare | 2 | [FlatCoordinates/EntryTimes](EntryTimes.lean) → [HodgeClass/Lattices](../../ShtukaSquare/HodgeClass/Lattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

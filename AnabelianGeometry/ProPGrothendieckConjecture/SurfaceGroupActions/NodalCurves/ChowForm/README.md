@@ -16,17 +16,51 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [ProPGrot
 
 [ChowForm/Pullback](Pullback.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L269) at line 269
+## Statement of `exists_sy_ne_zero_on_finset`
 
-~~~lean
-theorem chu_of_pencilStatement_unq : FunctionAndNormValues₂ → GraphSumStatement → DualisingSheafSections → ReductionCombinedStatement → PencilStatement → FormUniquenessStatement → ChowFormUnique := by
-~~~
+In this directory, [ChowForm.GenericDensity](GenericDensity.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L23) at line 23
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem unq_holds₂ : FormUniquenessStatement := by
-~~~
+- $( N : \mathsf{Finset} \thinspace ( \mathsf{Ix} \thinspace h \to C_{0} ) )$
+
+- $( \mathsf{h0} : 0 \notin N )$
+
+The conclusion is
+
+$$
+\exists b , \forall n \in N , \mathsf{sy} \thinspace n \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sy_ne_zero_on_finset
+    {h : ℕ}
+    (N : Finset (Ix h → C₀))
+    (h0 : 0 ∉ N) :
+    ∃ b, ∀ n ∈ N, sy n b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction<br/>StatementsPart02"]
+    m1["GenericDensity"]
+    m2["Pullback"]
+    m3["NoLine"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupActions.ReductionStatementsPart02](../../ReductionStatementsPart02.lean) · [ChowForm.GenericDensity](GenericDensity.lean) · [ChowForm.Pullback](Pullback.lean) · [Sections.NoLine](../Sections/NoLine.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 6 | [ChowForm/Existence](Existence.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | CoverCurves | 3 | [ChowForm/Pullback](Pullback.lean) → [Comparison/Part07](../../CoverCurves/Comparison/Part07.lean) |
 | Sections | 1 | [ChowForm/GenericDensity](GenericDensity.lean) → [Sections/NoLine](../Sections/NoLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

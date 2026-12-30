@@ -16,17 +16,45 @@ One exit from this directory is [Products](Products.lean), imported by [ThetaFun
 
 [Chow/Products](Products.lean) → [AlgebraicTheta/Part02](../AlgebraicTheta/Part02.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Products.lean](Products.lean#L244) at line 244
+## Statement of `w_prim`
 
-~~~lean
-theorem VanishesOnMultiples.alg (an : ∀ j, AnalyticOnNhd ℂ (f j) U) (ne : ∀ u ∈ U, ∀ j, f j u ≠ 0)
-~~~
+In this directory, [Chow.FiniteOverAffine](FiniteOverAffine.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DescentOfEquations.lean](DescentOfEquations.lean#L12) at line 12
+- $[ \mathsf{CharZero} \thinspace A ]$
 
-~~~lean
-theorem exists_finset_descended_equations {σ : Type} (k : Fld) (f : MvPolynomial σ Qb) :
-~~~
+The conclusion is
+
+$$
+\exists h : R , \forall x : R , \exists ( D : A ) \thinspace ( G : A [ X ] ) , D \ne 0 \land \mathsf{algebraMap} \thinspace A \thinspace R \thinspace D \cdot x = \mathsf{aeval} \thinspace h \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem w_prim
+    [CharZero A] :
+    ∃ h : R, ∀ x : R, ∃ (D : A) (G : A[X]), D ≠ 0 ∧ algebraMap A R D * x = aeval h G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteOverAffine"]
+    m1["Main"]
+    m2["All"]
+    m3["PencilIntegralClosure"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Chow.FiniteOverAffine](FiniteOverAffine.lean) · [Chow.Main](Main.lean) · [Assembly.All](../Assembly/All.lean) · [Algebraization.PencilIntegralClosure](../Algebraization/PencilIntegralClosure.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicTheta | 1 | [Chow/Products](Products.lean) → [AlgebraicTheta/Part02](../AlgebraicTheta/Part02.lean) |
 | AnabelianGeometry | 1 | [Chow/Products](Products.lean) → [ConjugateTorus/Isomorphism](../../../AnabelianGeometry/TeichmullerForms/Siegel/ConjugateTorus/Isomorphism.lean) |
 | ThetaSeries | 1 | [Chow/Cone](Cone.lean) → [ThetaSeries/Siegel](../ThetaSeries/Siegel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

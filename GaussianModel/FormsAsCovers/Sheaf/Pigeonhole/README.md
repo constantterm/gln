@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [QuantitativeTran
 
 [Pigeonhole/Defs](Defs.lean) → [Matching/Defs](../../QuantitativeTransport/Matching/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `power_succ`
 
-~~~lean
-structure Means (R : ℕ) where
-~~~
+In this directory, [Pigeonhole.Rays](Rays.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth.lean](Growth.lean#L78) at line 78
+- $( k )$
 
-~~~lean
-theorem exists_grows (h : Y.Axioms) (p : IsPolytope H) (ht : 0 < t) (le : t • Y.H ≤ H) : ∃ e, Grows Y H e := by
-~~~
+The conclusion is
+
+$$
+\mathsf{power} \thinspace N \thinspace ( k + 1 ) = \mathsf{tens} \thinspace N \thinspace ( \mathsf{power} \thinspace N \thinspace k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem power_succ
+    (k) :
+    power N (k + 1) = tens N (power N k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatching"]
+    m1["Rays"]
+    m2["Main"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Pigeonhole.BlockMatching](BlockMatching.lean) · [Pigeonhole.Rays](Rays.lean) · [ZeroEstimate.Main](../ZeroEstimate/Main.lean) · [Pigeonhole.Descent](Descent.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 4 | [Pigeonhole/Growth](Growth.lean) → [Growth/InductionStep](../Growth/InductionStep.lean) |
 | QuantitativeTransport | 3 | [Pigeonhole/Defs](Defs.lean) → [Matching/Defs](../../QuantitativeTransport/Matching/Defs.lean) |
 | SequenceRing | 3 | [Pigeonhole/Growth](Growth.lean) → [SequenceRing/LimitModule](../SequenceRing/LimitModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

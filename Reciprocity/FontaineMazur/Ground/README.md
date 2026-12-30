@@ -16,17 +16,47 @@ One exit from this directory is [Limit/CopiesInLimit](Limit/CopiesInLimit.lean),
 
 [Limit/CopiesInLimit](Limit/CopiesInLimit.lean) → [FontaineMazur/CurvesAndFibres](../CurvesAndFibres.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Limit/CopiesInLimit.lean](Limit/CopiesInLimit.lean#L89) at line 89
+## Statement of `factor_inj`
 
-~~~lean
-theorem Ground.exists_common_ground_forall {Λ : DepthSpace} (G : Ground Λ) {κ : Type*} [Countable κ]
-~~~
+In this directory, [Ground.Copies](Copies.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit/Defs.lean](Limit/Defs.lean#L105) at line 105
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Ground.IsIteratedLimit.trans {Λ Λ' Λ'' : DepthSpace} {G : Ground Λ} {G' : Ground Λ'} {G'' : Ground Λ''}
-~~~
+The conclusion is
+
+$$
+\mathsf{factor} \thinspace i \thinspace m = \mathsf{factor} \thinspace j \thinspace n \leftrightarrow i = j \land m = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor_inj
+    {m n : ℕ} :
+    factor i m = factor j n ↔ i = j ∧ m = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ground.Defs"]
+    m1["Copies"]
+    m2["CopiesInLimit"]
+    m3["ConstantSubspaces"]
+    m4["Product.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ground.Defs](Defs.lean) · [Ground.Copies](Copies.lean) · [Limit.CopiesInLimit](Limit/CopiesInLimit.lean) · [Subquotient.ConstantSubspaces](Subquotient/ConstantSubspaces.lean) · [Product.Defs](Product/Defs.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 34 | [Lattice/Chart](Lattice/Chart.lean) → [Fibres/RegularFamilyOperations](../Local/Fibres/RegularFamilyOperations.lean) |
 | Extension | 30 | [Pairing/BarycentreSum](Pairing/BarycentreSum.lean) → [BaseChange/Filtration](../Extension/BaseChange/Filtration.lean) |
 | DeRham | 27 | [Pairing/Embedding](Pairing/Embedding.lean) → [Loss/Submodularity](../DeRham/Loss/Submodularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

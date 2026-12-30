@@ -16,17 +16,47 @@ One exit from this directory is [Additivity](Additivity.lean), imported by [Witt
 
 [ArtinHasse/Additivity](Additivity.lean) → [WittPolynomials/ArtinHassePairing](../ArtinHassePairing.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Additivity.lean](Additivity.lean#L73) at line 73
+## Statement of `exists_padicInt_eq_artinHasse`
 
-~~~lean
-theorem artinHasseProd_add {b : ℕ → ℤ_[p]} {n : ℕ} (hb0 : b 0 = 1)
-~~~
+In this directory, [ArtinHasse.Integrality](Integrality.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L169) at line 169
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_logDer_int : ∃ b : ℕ → ℤ_[p], b 0 = 1 ∧ b 1 = 1 ∧
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists c : \mathbb{Z} \mathbf{N1} [ p ] , ( c : \mathbb{Q} \mathbf{N1} [ p ] ) = \mathsf{ah} \thinspace p \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_padicInt_eq_artinHasse
+    (n : ℕ) :
+    ∃ c : ℤ_[p], (c : ℚ_[p]) = ah p n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicDerivative"]
+    m1["Integrality"]
+    m2["Additivity"]
+    m3["ArtinHassePairing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinHasse.LogarithmicDerivative](LogarithmicDerivative.lean) · [ArtinHasse.Integrality](Integrality.lean) · [ArtinHasse.Additivity](Additivity.lean) · [WittPolynomials.ArtinHassePairing](../ArtinHassePairing.lean)
 
 ## Files here
 
@@ -45,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArtinHassePairing.lean | 1 | [ArtinHasse/Additivity](Additivity.lean) → [WittPolynomials/ArtinHassePairing](../ArtinHassePairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

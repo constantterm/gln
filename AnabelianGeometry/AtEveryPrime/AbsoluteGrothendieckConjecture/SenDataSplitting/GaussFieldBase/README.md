@@ -16,17 +16,50 @@ One exit from this directory is [Unconditional](Unconditional.lean), imported by
 
 [GaussFieldBase/Unconditional](Unconditional.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L6) at line 6
+## Statement of `base_all_atEveryPrime`
 
-~~~lean
-theorem base_all_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.L0.LeafBaseOverGaussFieldAtEveryPrime p := leafBaseOverGaussField_of_restriction_atEveryPrime p AbsoluteGrothendieck.GaussFiel…
-~~~
+In this directory, [GaussFieldBase.Unconditional](Unconditional.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem leafBaseOverGaussField_of_restriction_atEveryPrime (p : ℕ) [Fact p.Prime] (hRes : GaussFieldAbelConverse.RestrictionStatement) : AbsoluteGrothendieck.L0.LeafBaseOverGaussFieldAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `LeafBaseOverGaussFieldAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{L0} . \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_all_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.L0.LeafBaseOverGaussFieldAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.GaussFieldBase.Unconditional"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.GaussFieldBase.Unconditional"]
+    m3["GaussFieldsAndJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaussFieldBase.Main](Main.lean) · [GaussFieldBase.Unconditional](Unconditional.lean) · [GaussFieldBase.Unconditional](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/GaussFieldBase/Unconditional.lean) · [SenDataSplitting.GaussFieldsAndJets](../GaussFieldsAndJets.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussFieldsAndJets.lean | 1 | [GaussFieldBase/Unconditional](Unconditional.lean) → [SenDataSplitting/GaussFieldsAndJets](../GaussFieldsAndJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

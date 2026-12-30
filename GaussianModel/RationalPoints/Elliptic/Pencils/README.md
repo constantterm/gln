@@ -16,17 +16,49 @@ One exit from this directory is [CommutingProducts](CommutingProducts.lean), imp
 
 [Pencils/CommutingProducts](CommutingProducts.lean) → [Elliptic/Product](../Product.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingProducts.lean](CommutingProducts.lean#L47) at line 47
+## Statement of `mem_null_bas`
 
-~~~lean
-theorem exists_prod [Ground k] (h : P.Commute Q) : ∃ R, P.IsProd Q R := by
-~~~
+In this directory, [Pencils.DualForms](DualForms.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionToPoint.lean](ExtensionToPoint.lean#L59) at line 59
+- $\lbrace \varphi \rbrace$
 
-~~~lean
-theorem exists_point (x : F.Exact) (s : F.Extends) (z : F.Z = null V) : ∃ P, F.Gives P := by
-~~~
+The conclusion is
+
+$$
+\varphi \in \mathsf{null} \thinspace V \thinspace d \leftrightarrow \forall l , \varphi \thinspace ( \mathsf{bas} \thinspace d \thinspace l ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null_bas
+    {φ} :
+    φ ∈ null V d ↔ ∀ l, φ (bas d l) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalBundleMaps"]
+    m1["DualForms"]
+    m2["FibreRanks"]
+    m3["ExtensionToPoint"]
+    m4["PositiveExponents"]
+    m5["RestrictionOfPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pencils.DiagonalBundleMaps](DiagonalBundleMaps.lean) · [Pencils.DualForms](DualForms.lean) · [Algebra.FibreRanks](../Algebra/FibreRanks.lean) · [Pencils.ExtensionToPoint](ExtensionToPoint.lean) · [Pencils.PositiveExponents](PositiveExponents.lean) · [Pencils.RestrictionOfPoint](RestrictionOfPoint.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PencilGeneration.lean | 2 | [Pencils/ExtensionToPoint](ExtensionToPoint.lean) → [Elliptic/PencilGeneration](../PencilGeneration.lean) |
 | Construction | 1 | [Pencils/ExactnessDefect](ExactnessDefect.lean) → [Poincare/LineBundleQuotients](../../Construction/Poincare/LineBundleQuotients.lean) |
 | Product.lean | 1 | [Pencils/CommutingProducts](CommutingProducts.lean) → [Elliptic/Product](../Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

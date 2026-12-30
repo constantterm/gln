@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LimitShe
 
 [Dimension/Main](Main.lean) → [LimitSheaf/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `exists_fg_lt_realDim`
 
-~~~lean
-theorem realises [Scalars K] : Realises K (Op K)ᵐᵒᵖ := fun M _ _ _ _ ⟨α, _, g, j⟩ p => by
-~~~
+In this directory, [Dimension.Lemmas](Lemmas.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorModules.lean](OperatorModules.lean#L114) at line 114
+- $\lbrace d : \mathbb{R} \rbrace$
 
-~~~lean
-@[simp] theorem realDim_top_op : realDim (⊤ : Submodule (Op K)ᵐᵒᵖ (Op K)) = 1 := by simp [realDim]
-~~~
+- $( l : d \lt \mathsf{realDim} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists B \le A , B . \mathsf{FG} \land d \lt \mathsf{realDim} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fg_lt_realDim
+    {d : ℝ}
+    (l : d < realDim A) :
+    ∃ B ≤ A, B.FG ∧ d < realDim B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension.Defs"]
+    m1["Lemmas"]
+    m2["Realisation"]
+    m3["TensorFunctions"]
+    m4["Ulrich.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Dimension.Defs](Defs.lean) · [Dimension.Lemmas](Lemmas.lean) · [Dimension.Realisation](Realisation.lean) · [SurfaceCount.TensorFunctions](../SurfaceCount/TensorFunctions.lean) · [Ulrich.Defs](../../FlatSheaves/Ulrich/Defs.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BellInequality | 1 | [Dimension/Lemmas](Lemmas.lean) → [BellInequality/GradedPieces](../BellInequality/GradedPieces.lean) |
 | Defs.lean | 1 | [Dimension/Defs](Defs.lean) → [LimitSheaf/Defs](../Defs.lean) |
 | LineBundleTwist.lean | 1 | [Dimension/Lemmas](Lemmas.lean) → [LimitSheaf/LineBundleTwist](../LineBundleTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

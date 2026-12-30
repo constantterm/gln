@@ -16,17 +16,44 @@ One exit from this directory is [PatchedComplexFiniteness/Main](PatchedComplexFi
 
 [PatchedComplexFiniteness/Main](PatchedComplexFiniteness/Main.lean) → [PatchedComplexes/ChartFiniteness](../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PatchedComplexFiniteness/Main.lean](PatchedComplexFiniteness/Main.lean#L120) at line 120
+## Statement of `triv_map`
 
-~~~lean
-theorem perf_join (hu : ∃ e : ℕ, u = p ^ e) (hs : (∃ (k : ℕ) (r : ℤ → ℕ), ∀ᶠ i in StageUltrafilter₃, ∀ n, ArtinAllFields.OperatorCalculus.RankAt (.id (R i.1))
-~~~
+In this subtree, [Deformation.ProjectiveChains](FineGroupModule/Deformation/ProjectiveChains.lean#L171) gives the following theorem. Section variables and instances remain in scope.
 
-From [WildTowers/Towers.lean](WildTowers/Towers.lean#L69) at line 69
+The conclusion is
 
-~~~lean
-theorem isTower_blk {y : Datum N (StageRingProduct R) S} (ok : y.Ok) (B : Blk N M D.K) (π : Tower M D.K R)
-~~~
+$$
+\forall h : \mathsf{Hs} , ( h : \mathsf{GA} \thinspace K \thinspace N ) \in V \to \chi^{\prime} \thinspace h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triv_map :
+    ∀ h : Hs, (h : GA K N) ∈ V → χ' h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Closure"]
+    m1["ProjectiveChains"]
+    m2["BorelIwasawa"]
+    m3["BaseChange"]
+    m4["GroupRingExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Deformation.Closure](FineGroupModule/Deformation/Closure.lean) · [Deformation.ProjectiveChains](FineGroupModule/Deformation/ProjectiveChains.lean) · [Basic.BorelIwasawa](../../AllFields/Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) · [Basic.BaseChange](../../AllFields/Complexes/OrdinaryChains/Basic/BaseChange.lean) · [Deformation.GroupRingExtension](FineGroupModule/Deformation/GroupRingExtension.lean)
 
 ## Subdirectories
 
@@ -78,5 +105,3 @@ theorem isTower_blk {y : Datum N (StageRingProduct R) S} (ok : y.Ok) (B : Blk N 
 | PatchedComplexes | 23 | [NullDegreeRange/Basic](NullDegreeRange/Basic.lean) → [ChartFiniteness/DegreeBound](../PatchedComplexes/ChartFiniteness/DegreeBound.lean) |
 | EveryField | 17 | [Deformation/TwistedModule](FineGroupModule/Deformation/TwistedModule.lean) → [StageFrame/Main](../EveryField/StageFrame/Main.lean) |
 | AllFields | 7 | [PatchedComplexFiniteness/Main](PatchedComplexFiniteness/Main.lean) → [PatchedComplexes/ChartFiniteness](../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

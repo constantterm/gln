@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Gen
 
 [Descent/Main](Main.lean) → [GenericPrime/IntegralTraces](../IntegralTraces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L99) at line 99
+## Statement of `ample_iff`
 
-~~~lean
-theorem descends [Linear Z] (S : Scene P) (M : ∀ n, Model S.G (Box S.D n)) (E : Subfield ℝ) [NumberField E] {T : Setting Z} (hΛ : T.Λ = P.toLocal)
-~~~
+In this directory, [Descent.DivisorReduction](DivisorReduction.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [Stage.lean](Stage.lean#L129) at line 129
+The conclusion is
 
-~~~lean
-theorem stage : ∀ᶠ K : ℕ in atTop, ∀ {c n' n t U d} [NeZero n] [NeZero n'], Step S K c n' n t U d → ∀ s ≤ 1,
-~~~
+$$
+\mathsf{Ample} \thinspace x \thinspace X \leftrightarrow \mathsf{Bdl} \thinspace X \land \mathsf{h0} \thinspace \bot \thinspace X \thinspace x \le x \cdot \mathsf{rk} \thinspace X - \mathsf{ht} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ample_iff :
+    Ample x X ↔ Bdl X ∧ h0 ⊥ X x ≤ x * rk X - ht X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DivisorReduction"]
+    m2["Main"]
+    m3["SubspaceSections"]
+    m4["FlagGain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Probes.Defs](../../Probes/Defs.lean) · [Descent.DivisorReduction](DivisorReduction.lean) · [FlagGeometry.Main](../../../Foundations/Motives/FlagGeometry/Main.lean) · [Square.SubspaceSections](../../Square/SubspaceSections.lean) · [Descent.FlagGain](FlagGain.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegralTraces.lean | 1 | [Descent/Main](Main.lean) → [GenericPrime/IntegralTraces](../IntegralTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

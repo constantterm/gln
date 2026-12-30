@@ -16,17 +16,47 @@ One exit from this directory is [TrivialOverField](TrivialOverField.lean), impor
 
 [InvertibleSheaf/TrivialOverField](TrivialOverField.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TrivialOverField.lean](TrivialOverField.lean#L42) at line 42
+## Statement of `forall_isUnit_globalSection_iterated_baseChange`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.nonempty_iso_tensorUnit_of_field
-~~~
+In this directory, [InvertibleSheaf.TrivialityLocusIdeal](TrivialityLocusIdeal.lean#L1076) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldPresentation.lean](FunctionFieldPresentation.lean#L281) at line 281
+- $( h : \forall t : \Gamma ( \mathsf{XB} \thinspace c \thinspace C , \top ) , t \ne 0 \to \mathsf{IsUnit} \thinspace t )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_functionField_presentation
-~~~
+The conclusion is
+
+$$
+\forall t : \Gamma ( \mathsf{XBC} \thinspace c \thinspace B \thinspace C , \top ) , t \ne 0 \to \mathsf{IsUnit} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_isUnit_globalSection_iterated_baseChange
+    (h : ∀ t : Γ(XB c C, ⊤), t ≠ 0 → IsUnit t) :
+    ∀ t : Γ(XBC c B C, ⊤), t ≠ 0 → IsUnit t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["TrivialityLocusIdeal"]
+    m2["SectionsTensor"]
+    m3["OpenCommand"]
+    m4["IsomorphismLocusClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [InvertibleSheaf.TrivialityLocusIdeal](TrivialityLocusIdeal.lean) · [SheavesOfModules.SectionsTensor](../../../Definitions/SheavesOfModules/SectionsTensor.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [InvertibleSheaf.IsomorphismLocusClosed](IsomorphismLocusClosed.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleSheafDescent | 5 | [InvertibleSheaf/TildeProjectiveRankOne](TildeProjectiveRankOne.lean) → [InvertibleSheafDescent/EffectiveOverAffine](../InvertibleSheafDescent/EffectiveOverAffine.lean) |
 | Curves | 3 | [InvertibleSheaf/RigidifyPullbackTensor](RigidifyPullbackTensor.lean) → [RelativePicard/CartierOpenChartFromDivisors](../../Curves/RelativePicard/CartierOpenChartFromDivisors.lean) |
 | Results | 2 | [InvertibleSheaf/FunctionFieldPresentation](FunctionFieldPresentation.lean) → [GroupSchemes/LineBundleSections](../../../../../Results/Clauses/AbelianVarieties/GroupSchemes/LineBundleSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

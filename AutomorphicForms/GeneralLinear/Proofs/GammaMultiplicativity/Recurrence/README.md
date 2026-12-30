@@ -16,17 +16,53 @@ One exit from this directory is [Ramified](Ramified.lean), imported by [GeneralL
 
 [Recurrence/Ramified](Ramified.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ramified.lean](Ramified.lean#L77) at line 77
+## Statement of `rightTranslationMap_apply₂`
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → ReductionTheory.St_mat → SymmetricFunctions.L…
-~~~
+In this directory, [Recurrence.AnnihilatingPolynomial](AnnihilatingPolynomial.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelSpan.lean](LevelSpan.lean#L73) at line 73
+- $( x : \Gamma )$
 
-~~~lean
-theorem mem_span_and_level_of_mem_span {S : Finset (Pl k)} {M : (Ad k)ˣ} {φ ψ : G k n → ℂ} (h : ψ ∈ Submodule.span ℂ {ψ | ψ ∈ spn S φ ∧ Lev S M ψ}) : ψ ∈ spn S φ ∧ Lev S M ψ := by
-~~~
+- $( \psi : \Gamma \to \mathbb{C} )$
+
+- $( g : \Gamma )$
+
+Here $\mathbf{N1}$ denotes `RightTranslationMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace x \thinspace \psi \thinspace g = \psi \thinspace ( g \cdot x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslationMap_apply₂
+    (x : Γ)
+    (ψ : Γ → ℂ)
+    (g : Γ) :
+    RightTranslationMap₂ x ψ g = ψ (g * x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalShift"]
+    m1["AnnihilatingPolynomial"]
+    m2["LevelSpan"]
+    m3["DiagonalCharacterKey"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Recurrence.DiagonalShift](DiagonalShift.lean) · [Recurrence.AnnihilatingPolynomial](AnnihilatingPolynomial.lean) · [Recurrence.LevelSpan](LevelSpan.lean) · [InnerProducts.DiagonalCharacterKey](../../IwahoriForms/InnerProducts/DiagonalCharacterKey.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalIntertwining | 2 | [Recurrence/LevelSpan](LevelSpan.lean) → [LocalIntertwining/MeanAndLevel](../../LocalIntertwining/MeanAndLevel.lean) |
 | LocalZetaFunction | 2 | [Recurrence/LevelSpan](LevelSpan.lean) → [Classes/SmoothingKernel](../../LocalZetaFunction/Classes/SmoothingKernel.lean) |
 | EveryPlace | 1 | [Recurrence/Ramified](Ramified.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

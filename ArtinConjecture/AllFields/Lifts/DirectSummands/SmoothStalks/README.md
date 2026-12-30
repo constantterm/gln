@@ -16,11 +16,44 @@ One exit from this directory is [CommutativeAlgebra](CommutativeAlgebra.lean), i
 
 [SmoothStalks/CommutativeAlgebra](CommutativeAlgebra.lean) → [EdgeLemmas/PurePoint](../../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommutativeAlgebra.lean](CommutativeAlgebra.lean#L122) at line 122
+## Statement of `subset_dom`
 
-~~~lean
-theorem exists_stalk [IsRegularLocalRing R] [FFinite p R] (pr : Prime (p : R)) (e : R →+* k) : ∃ (D : Type) (_ : CommRing D) (_ : IsCNL D) (_ : IsDomain D) (i : R →+* D) (r : D →+* k),
-~~~
+In this directory, [SmoothStalks.CommutativeAlgebra](CommutativeAlgebra.lean#L16) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+s \subseteq \mathsf{dom} \thinspace p \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subset_dom :
+    s ⊆ dom p s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRings"]
+    m1["CommutativeAlgebra"]
+    m2["Stalk"]
+    m3["Generization"]
+    m4["PurePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RigidSpaces.RegularLocalRings](../../../RigidSpaces/RegularLocalRings.lean) · [SmoothStalks.CommutativeAlgebra](CommutativeAlgebra.lean) · [RigidSpaces.Stalk](../../../RigidSpaces/Stalk.lean) · [DirectSummands.Generization](../Generization.lean) · [EdgeLemmas.PurePoint](../../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryField | 1 | [SmoothStalks/CommutativeAlgebra](CommutativeAlgebra.lean) → [EdgeLemmas/PurePoint](../../../EveryField/RankInduction/Purity/EdgeLemmas/PurePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

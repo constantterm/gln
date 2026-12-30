@@ -16,17 +16,50 @@ One exit from this directory is [CommonPoles](CommonPoles.lean), imported by [De
 
 [Poles/CommonPoles](CommonPoles.lean) → [Algebraic/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommonPoles.lean](CommonPoles.lean#L144) at line 144
+## Statement of `kronecker_ne_zero`
 
-~~~lean
-theorem common_poles (mT : IsModerate T) : ∃ B, IsModerate B ∧ ∀ᶠ ω in atTop, ∀ s : Stage R d ω,
-~~~
+In this directory, [Poles.KroneckerSubstitution](KroneckerSubstitution.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolesOfPowers.lean](PolesOfPowers.lean#L209) at line 209
+- $( h : \mathsf{Bounded} \thinspace f \thinspace W \thinspace W )$
 
-~~~lean
-theorem Stage.exists_conductor {R : Rep} {d ω : ℕ} (s : Stage R d ω) : ∃ δ : Poly d, δ ≠ 0 ∧
-~~~
+- $( \mathsf{ne} : f \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{kronecker} \thinspace d \thinspace W \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kronecker_ne_zero
+    (h : Bounded f W W)
+    (ne : f ≠ 0) :
+    kronecker d W f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GelfondLemmaFactor"]
+    m1["KroneckerSubstitution"]
+    m2["MemLp"]
+    m3["PolynomialBoxes"]
+    m4["CommonPoles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Poles.GelfondLemmaFactor](GelfondLemmaFactor.lean) · [Poles.KroneckerSubstitution](KroneckerSubstitution.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Register.PolynomialBoxes](../Register/PolynomialBoxes.lean) · [Poles.CommonPoles](CommonPoles.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Poles/CommonPoles](CommonPoles.lean) → [Algebraic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

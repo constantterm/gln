@@ -16,17 +16,49 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [Sites/Independence](Independence.lean) → [Covers/ExistenceOfData](../../../../Results/AllFields/Covers/ExistenceOfData.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L146) at line 146
+## Statement of `mem_toV`
 
-~~~lean
-theorem separate_pi [Finite τ] {P : σ → Point k L} {Q : τ → Point k L} (p : Joint P) (q : Joint Q) (h : ∀ j l, Indep (P j line) (Q l line)) :
-~~~
+In this directory, [Sites.Basic](Basic.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sums.lean](Sums.lean#L251) at line 251
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem comb_comb [Fintype τ] (c) (B : Matrix τ σ GaussianInt) : comb c (fun l => comb (B l) P) = comb (B.vecMul c) P := by
-~~~
+The conclusion is
+
+$$
+x \in P . \mathsf{toV} \thinspace E \leftrightarrow x \in P \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_toV
+    {x} :
+    x ∈ P.toV E ↔ x ∈ P E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateFormula"]
+    m1["Basic"]
+    m2["Maps"]
+    m3["Product"]
+    m4["RankPreservation"]
+    m5["PointsOnPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Elliptic.CoordinateFormula](../CoordinateFormula.lean) · [Sites.Basic](Basic.lean) · [Scalars.Maps](../../Scalars/Maps.lean) · [Sites.Product](Product.lean) · [Sites.RankPreservation](RankPreservation.lean) · [CommutingPairs.PointsOnPowers](../CommutingPairs/PointsOnPowers.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutingPairs | 2 | [Sites/Defs](Defs.lean) → [CommutingPairs/Defs](../CommutingPairs/Defs.lean) |
 | ScalarFields | 2 | [Sites/HeightsAndLimits](HeightsAndLimits.lean) → [ScalarFields/Defs](../ScalarFields/Defs.lean) |
 | SquareVolumes | 2 | [Sites/Product](Product.lean) → [SquareVolumes/DeterminantalPolynomial](../../SquareVolumes/DeterminantalPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

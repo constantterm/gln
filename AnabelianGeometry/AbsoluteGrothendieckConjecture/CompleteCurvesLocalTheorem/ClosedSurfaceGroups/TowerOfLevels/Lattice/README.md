@@ -16,17 +16,55 @@ One exit from this directory is [LatticeSpan](LatticeSpan.lean), imported by [Co
 
 [Lattice/LatticeSpan](LatticeSpan.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LatticeSpan.lean](LatticeSpan.lean#L147) at line 147
+## Statement of `exists_mem_ab_eq₂`
 
-~~~lean
-theorem algebraicFormsSpan_holds₅ (p : ℕ) [Fact p.Prime] (h : In p) : AlgebraicFormsSpan p := by
-~~~
+In this directory, [Lattice.LatticeSpan](LatticeSpan.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenStabiliserGenerators.lean](OpenStabiliserGenerators.lean#L10) at line 10
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $( a : \mathsf{Fin} \thinspace M . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₂
+    {X : Ctx p}
+    (M : Mod X)
+    (a : Fin M.h → ℤ_[p]) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Lattice.LatticeSpan"]
+    m2["TowerAssembly"]
+    m3["Part02"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Lattice.LatticeSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [Lattice.LatticeSpan](LatticeSpan.lean) · [ClosedSurfaceGroups.TowerAssembly](../../TowerAssembly.lean) · [Notation.Part02](../../../CrossedProducts/Notation/Part02.lean) · [Lattice.LatticeSpan](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Lattice/LatticeSpan.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerAssembly.lean | 3 | [Lattice/LatticeSpan](LatticeSpan.lean) → [ClosedSurfaceGroups/TowerAssembly](../../TowerAssembly.lean) |
 | AtEveryPrime | 1 | [Lattice/LatticeSpan](LatticeSpan.lean) → [Lattice/LatticeSpan](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Lattice/LatticeSpan.lean) |
 | TowerClasses | 1 | [Lattice/FormPullback](FormPullback.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

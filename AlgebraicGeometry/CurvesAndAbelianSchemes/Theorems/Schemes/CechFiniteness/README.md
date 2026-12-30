@@ -16,17 +16,44 @@ One exit from this directory is [LocallyTrivial](LocallyTrivial.lean), imported 
 
 [CechFiniteness/LocallyTrivial](LocallyTrivial.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocallyTrivial.lean](LocallyTrivial.lean#L44) at line 44
+## Statement of `cechFinite_iff_of_cochainEquiv`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.cechFinite_ofModules_of_locallyTrivial
-~~~
+In this directory, [CechFiniteness.Pushforward](Pushforward.lean#L71) gives the following theorem. Section variables and instances remain in scope.
 
-From [Proper.lean](Proper.lean#L952) at line 952
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.cechFinite_of_isProper
-~~~
+$$
+F . \mathsf{CechFinite} \thinspace K \leftrightarrow G . \mathsf{CechFinite} \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cechFinite_iff_of_cochainEquiv :
+    F.CechFinite K ↔ G.CechFinite K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Pushforward"]
+    m2["OrderedAffineCover"]
+    m3["Constructions"]
+    m4["Proper"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CechFiniteness.Pushforward](Pushforward.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [ModulePresheaf.Constructions](../../../Definitions/ModulePresheaf/Constructions.lean) · [CechFiniteness.Proper](Proper.lean)
 
 ## Files here
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerCharacteristic | 4 | [CechFiniteness/Proper](Proper.lean) → [EulerCharacteristic/LeadingCoefficientGenericRank](../EulerCharacteristic/LeadingCoefficientGenericRank.lean) |
 | CoherentCohomology | 3 | [CechFiniteness/LocallyTrivial](LocallyTrivial.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean) |
 | CohomologyBaseChange | 2 | [CechFiniteness/LocallyTrivial](LocallyTrivial.lean) → [CohomologyBaseChange/TwoTermComplex](../CohomologyBaseChange/TwoTermComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

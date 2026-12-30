@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [SplitPlaces/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `shift_zero`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nSplitEx_holds : ArtinGalois.ComparisonReductions.NSplitEx := by
-~~~
+In this directory, [SplitPlaces.WeakBaseChange](WeakBaseChange.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakBaseChange.lean](WeakBaseChange.lean#L106) at line 106
+- $\lbrace l : \mathbf{N1} . \mathsf{Loc} \rbrace$
 
-~~~lean
-theorem weakBaseChange_of_data_eq (glob : BaseChangeAndInduction.Glob) {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-~~~
+- $( \varphi : l . \mathsf{Par} )$
+
+Here $\mathbf{N1}$ denotes `SymmetricPowerDeduction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Loc} . \mathsf{shift} \thinspace 0 \thinspace \varphi = \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_zero
+    {l : SymmetricPowerDeduction.Loc}
+    (φ : l.Par) :
+    SymmetricPowerDeduction.Loc.shift 0 φ = φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftedForm"]
+    m1["WeakBaseChange"]
+    m2["LocalLanglands.Main"]
+    m3["SatakeInduction<br/>Restriction"]
+    m4["SplitPlaces.Main"]
+    m5["ComponentParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SplitPlaces.LiftedForm](LiftedForm.lean) · [SplitPlaces.WeakBaseChange](WeakBaseChange.lean) · [LocalLanglands.Main](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/Main.lean) · [Parameters.SatakeInductionRestriction](../../../../Functoriality/Statements/AutomorphicForms/Parameters/SatakeInductionRestriction.lean) · [SplitPlaces.Main](Main.lean) · [LocalParameters.ComponentParameter](../../GaloisRepresentations/LocalParameters/ComponentParameter.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [SplitPlaces/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
 | Assembly | 1 | [SplitPlaces/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | GaloisRepresentations | 1 | [SplitPlaces/WeakBaseChange](WeakBaseChange.lean) → [LocalParameters/ComponentParameter](../../GaloisRepresentations/LocalParameters/ComponentParameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

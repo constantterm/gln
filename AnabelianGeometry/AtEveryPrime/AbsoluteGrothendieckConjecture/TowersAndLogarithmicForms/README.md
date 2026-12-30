@@ -16,17 +16,49 @@ One exit from this directory is [CuspsOfOpenSubgroups/MarkingAndOrbits](CuspsOfO
 
 [CuspsOfOpenSubgroups/MarkingAndOrbits](CuspsOfOpenSubgroups/MarkingAndOrbits.lean) → [CuspReduction/InvariantOpenSubgroup](../WeakMarkings/CrossedProducts/CuspReduction/InvariantOpenSubgroup.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspsOfOpenSubgroups/MarkingAndOrbits.lean](CuspsOfOpenSubgroups/MarkingAndOrbits.lean#L42) at line 42
+## Statement of `exists_open_mem_fixedField₃_atEveryPrime`
 
-~~~lean
-theorem subgroupCusp_eq_of_cyc_generator_conj_atEveryPrime (hp : 2 ≤ p) (hP : ProP p F) (hFr : IsFreeProP p (⊤ : Subgroup F)) (hM : MarkSys p α β x)
-~~~
+In this subtree, [GaloisTheoryOfTower.FunctionFields](GaloisTheoryOfTower/FunctionFields.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem towerGenusZero₂AtEveryPrime : TowerGenusZeroAtEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField₃_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateFields"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.GaloisTheoryOfTower.FunctionFields"]
+    m3["GaussFieldDerivations"]
+    m4["CanonicalGenerators"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTheoryOfTower.IntermediateFields](GaloisTheoryOfTower/IntermediateFields.lean) · [GaloisTheoryOfTower.FunctionFields](GaloisTheoryOfTower/FunctionFields.lean) · [GaloisTheoryOfTower.FunctionFields](../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/GaloisTheoryOfTower/FunctionFields.lean) · [GaloisTheoryOfTower.GaussFieldDerivations](GaloisTheoryOfTower/GaussFieldDerivations.lean) · [CoordinateOnTheLine.CanonicalGenerators](CoordinateOnTheLine/CanonicalGenerators.lean) · [GaloisTheoryOfTower.Places](GaloisTheoryOfTower/Places.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothCurveNoNode | 10 | [CuspsOfOpenSubgroups/Main](CuspsOfOpenSubgroups/Main.lean) → [IndependentForms/Main](../SmoothCurveNoNode/IndependentForms/Main.lean) |
 | TowerBranchPoint | 9 | [ActionOnTower/ActionOnPlaces](ActionOnTower/ActionOnPlaces.lean) → [TowerEnlargement/Level](../TowerBranchPoint/TowerEnlargement/Level.lean) |
 | TowersToLine | 6 | [TowersAndLogarithmicForms/CappedGroupStatements](CappedGroupStatements.lean) → [TowersToLine/Statement](../TowersToLine/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

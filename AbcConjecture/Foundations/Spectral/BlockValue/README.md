@@ -16,11 +16,51 @@ One exit from this directory is [Places](Places.lean), imported by [Foundations/
 
 [BlockValue/Places](Places.lean) → [Spectral/BlockValue](../BlockValue.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L91) at line 91
+## Statement of `corner_inj`
 
-~~~lean
-theorem diagSum_le (hm : 0 < m) (F : PFun (Grid m)) (hd : OffDiag F.d) : diagSum F.d ≤ 8 * √2 := by
-~~~
+In this directory, [BlockValue.Places](Places.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hm} : 0 \lt m )$
+
+- $\lbrace a \thinspace b \thinspace a^{\prime} \thinspace b^{\prime} : \mathsf{Bool} \rbrace$
+
+- $( h : \mathsf{corner} \thinspace m \thinspace a \thinspace b = \mathsf{corner} \thinspace m \thinspace a^{\prime} \thinspace b^{\prime} )$
+
+The conclusion is
+
+$$
+a = a^{\prime} \land b = b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem corner_inj
+    (hm : 0 < m)
+    {a b a' b' : Bool}
+    (h : corner m a b = corner m a' b') :
+    a = a' ∧ b = b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArrayDefs"]
+    m1["Places"]
+    m2["CrossingIdentity"]
+    m3["BlockValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Spectral.ArrayDefs](../ArrayDefs.lean) · [BlockValue.Places](Places.lean) · [Spectral.CrossingIdentity](../CrossingIdentity.lean) · [Spectral.BlockValue](../BlockValue.lean)
 
 ## Files here
 
@@ -46,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BlockValue.lean | 1 | [BlockValue/Places](Places.lean) → [Spectral/BlockValue](../BlockValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

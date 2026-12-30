@@ -16,17 +16,57 @@ One exit from this directory is [Wild](Wild.lean), imported by [Curves/Automorph
 
 [QuotientGenus/Wild](Wild.lean) → [AutomorphismsTrivialOnTorsion/PrimeOrder](../AutomorphismsTrivialOnTorsion/PrimeOrder.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Wild.lean](Wild.lean#L22) at line 22
+## Statement of `autLinearMap_apply`
 
-~~~lean
-theorem hurwitzPrimeOrderWild_holds : HurwitzPrimeOrderWild := by
-~~~
+In this directory, [QuotientGenus.RiemannRochSpaceStable](RiemannRochSpaceStable.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameAndWild.lean](TameAndWild.lean#L21) at line 21
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-theorem hurwitzPrimeOrderAut_of_tame_of_wild (ht : HurwitzPrimeOrderTame) (hw : HurwitzPrimeOrderWild) : HurwitzPrimeOrderAut := by
-~~~
+- $( \mathsf{hs} : \mathsf{e2OverK} \thinspace s )$
+
+- $( y : F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\mathsf{AutLinearMap} \thinspace s \thinspace \mathsf{hs} \thinspace y = s . \sigma \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem autLinearMap_apply
+    (s : ConstantPreservingAut₃ k F)
+    (hs : e2OverK s)
+    (y : F) :
+    AutLinearMap s hs y = s.σ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WildPart01"]
+    m1["RiemannRochSpaceStable"]
+    m2["LaurentExpansion"]
+    m3["ReductionToPrimeOrder"]
+    m4["DimensionBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[QuotientGenus.WildPart01](WildPart01.lean) · [QuotientGenus.RiemannRochSpaceStable](RiemannRochSpaceStable.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [TorsionFaithful.ReductionToPrimeOrder](../TorsionFaithful/ReductionToPrimeOrder.lean) · [QuotientGenus.DimensionBound](DimensionBound.lean)
 
 ## Files here
 
@@ -71,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TorsionFaithful | 3 | [QuotientGenus/FixedFunctionField](FixedFunctionField.lean) → [TorsionFaithful/Main](../TorsionFaithful/Main.lean) |
 | AutomorphismsTrivialOnTorsion | 1 | [QuotientGenus/Wild](Wild.lean) → [AutomorphismsTrivialOnTorsion/PrimeOrder](../AutomorphismsTrivialOnTorsion/PrimeOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [DeterminantCentral](DeterminantCentral.lean), i
 
 [Capelli/DeterminantCentral](DeterminantCentral.lean) → [Tempered/Defs](../../MainTheorem/Tempered/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantCentral.lean](DeterminantCentral.lean#L220) at line 220
+## Statement of `commutator_eq_zero_iff_commute`
 
-~~~lean
-lemma envelope_translate {B} (b : B ∈ envelope n) (k) : Commute (translate 1 k) B := by
-~~~
+In this directory, [Capelli.WeylClifford](WeylClifford.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L197) at line 197
+- $\lbrace x \thinspace y : A \rbrace$
 
-~~~lean
-theorem Q_source (s : ∀ B ∈ ops n, ∀ W ∈ N, each ι B W ∈ N) {T : ι → Forms n} (m : T ∈ N)
-~~~
+The conclusion is
+
+$$
+\mathsf{br} \thinspace x \thinspace y = 0 \leftrightarrow \mathsf{Commute} \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma commutator_eq_zero_iff_commute
+    {x y : A} :
+    br x y = 0 ↔ Commute x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["WeylClifford"]
+    m2["LeafProjector"]
+    m3["CharacteristicPolynomial"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Capelli.Determinant](Determinant.lean) · [Capelli.WeylClifford](WeylClifford.lean) · [Capelli.LeafProjector](LeafProjector.lean) · [Means.CharacteristicPolynomial](../../MainTheorem/Tempered/Means/CharacteristicPolynomial.lean) · [Capelli.Defs](Defs.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NewtonPotential | 2 | [Capelli/InfinitesimalCharacter](InfinitesimalCharacter.lean) → [NewtonPotential/CuspFormBound](../NewtonPotential/CuspFormBound.lean) |
 | NearClass | 1 | [Capelli/LeftDerivativeBounds](LeftDerivativeBounds.lean) → [RealPlaces/CuspWeights](../../NearClass/RealPlaces/CuspWeights.lean) |
 | SheafTests | 1 | [Capelli/InfinitesimalCharacter](InfinitesimalCharacter.lean) → [CuspForms/TameCharacter](../../SheafTests/CuspForms/TameCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

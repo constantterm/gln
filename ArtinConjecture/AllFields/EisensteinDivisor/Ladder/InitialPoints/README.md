@@ -16,17 +16,52 @@ One exit from this directory is [Tower](Tower.lean), imported by [EisensteinDivi
 
 [InitialPoints/Tower](Tower.lean) → [Ladder/Spreading](../Spreading.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L185) at line 185
+## Statement of `exists_frob`
 
-~~~lean
-theorem of_inCharts {𝔰 : Ideal (S.𝔸 O (n + 1))} (h𝔰 : IsChainPt 𝔰) : Q S 𝔰 := by
-~~~
+In this directory, [InitialPoints.Tower](Tower.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseField.lean](BaseField.lean#L27) at line 27
+- $( a : z . \mathsf{IsAt} \thinspace S )$
 
-~~~lean
-theorem exists_isBase {N : ℕ} (le : F' ≤ F) (f1 : F'.F1) (sp : ∀ w ∈ pPlaces p, w.Split F.G F'.G) (hm : 25 ≤ F'.G.relIndex F.G)
-~~~
+- $( \mathsf{hw} : w \in S )$
+
+The conclusion is
+
+$$
+\exists \varphi : F . G , w . \mathsf{IsFrob} \thinspace F . G \thinspace \varphi \land \forall j , \mathsf{lk} \thinspace z \thinspace j \thinspace \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frob
+    (a : z.IsAt S)
+    (hw : w ∈ S) :
+    ∃ φ : F.G, w.IsFrob F.G φ ∧ ∀ j, lk z j φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseField"]
+    m1["Tower"]
+    m2["Domination"]
+    m3["InitialPoints"]
+    m4["Spreading"]
+    m5["InitialPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InitialPoints.BaseField](BaseField.lean) · [InitialPoints.Tower](Tower.lean) · [InitialPoints.Domination](Domination.lean) · [Ladder.InitialPoints](../InitialPoints.lean) · [Ladder.Spreading](../Spreading.lean) · [Arc.InitialPoint](../Arc/InitialPoint.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arc | 1 | [InitialPoints/Tower](Tower.lean) → [Arc/InitialPoint](../Arc/InitialPoint.lean) |
 | Continuation | 1 | [InitialPoints/Transverse](Transverse.lean) → [Conormal/TransverseLine](../../Continuation/Conormal/TransverseLine.lean) |
 | CrossingAxes.lean | 1 | [InitialPoints/Transverse](Transverse.lean) → [Ladder/CrossingAxes](../CrossingAxes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

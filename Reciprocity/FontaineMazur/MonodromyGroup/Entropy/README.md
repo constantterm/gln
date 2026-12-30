@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicFamilyApproximation](AlgebraicFamilyAp
 
 [Entropy/AlgebraicFamilyApproximation](AlgebraicFamilyApproximation.lean) → [Galois/TwistedSequenceApproximation](../Galois/TwistedSequenceApproximation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicFamilyApproximation.lean](AlgebraicFamilyApproximation.lean#L58) at line 58
+## Statement of `Roomy.exists_back`
 
-~~~lean
-theorem Fine.exists_algebraic (hA : Fine P atTop 𝓠 atTop A) (hε : 0 < ε) :
-~~~
+In this directory, [Entropy.LevelClosure](LevelClosure.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortPolynomialDetermination.lean](ShortPolynomialDetermination.lean#L68) at line 68
+- $( h : \mathsf{Roomy} \thinspace y )$
 
-~~~lean
-theorem Fine.exists_built [IsThick 𝓠] {A : ι → ℝ → G.Sub} (base : G.HasBaseCurve P) (hA : Fine P atTop 𝓠 F A) (hε : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\exists g , ( H . \mathsf{rename} \thinspace g ) . \mathsf{sub} \thinspace ( H . \mathsf{tensor} . \mathsf{left} \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Roomy.exists_back
+    (h : Roomy y) :
+    ∃ g, (H.rename g).sub (H.tensor.left y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DisjointFactors"]
+    m1["LevelClosure"]
+    m2["NearlyFlatPiece"]
+    m3["Germs"]
+    m4["Product"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Product.DisjointFactors](../../Ground/Product/DisjointFactors.lean) · [Entropy.LevelClosure](LevelClosure.lean) · [Entropy.NearlyFlatPiece](NearlyFlatPiece.lean) · [Entropy.Germs](Germs.lean) · [Entropy.Product](Product.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Galois | 3 | [Entropy/AlgebraicFamilyApproximation](AlgebraicFamilyApproximation.lean) → [Galois/ContactAtMostPlaces](../Galois/ContactAtMostPlaces.lean) |
 | RandomBranchSample | 1 | [Entropy/ShortPolynomialDetermination](ShortPolynomialDetermination.lean) → [RandomBranchSample/Entropy](../RandomBranchSample/Entropy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

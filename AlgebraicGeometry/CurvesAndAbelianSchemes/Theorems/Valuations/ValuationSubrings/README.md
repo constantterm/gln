@@ -16,17 +16,49 @@ One exit from this directory is [InertiaRestrictNormal](InertiaRestrictNormal.le
 
 [ValuationSubrings/InertiaRestrictNormal](InertiaRestrictNormal.lean) → [WeierstrassReduction/GaloisUnramifiedOfGoodReduction](../../../Proofs/WeierstrassReduction/GaloisUnramifiedOfGoodReduction.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaRestrictNormal.lean](InertiaRestrictNormal.lean#L5) at line 5
+## Statement of `exists_inv`
 
-~~~lean
-theorem ValuationSubring.exists_inertiaSubgroup_restrictNormal_eq
-~~~
+In a related module on the import path, [Quotients.FiniteFlatEquivalenceRelation](../../Schemes/Quotients/FiniteFlatEquivalenceRelation.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationEqualsComap.lean](ValuationEqualsComap.lean#L5) at line 5
+- $( r : R )$
 
-~~~lean
-theorem Valuation.eq_comap_of_valuationSubring_le_comap {L L' : Type*} [Field L] [Field L'] {v : Valuation L' (WithZero (Multiplicative ℤ))} {w : Valuation L (WithZero (Multiplicative ℤ))} (hv : Functio…
-~~~
+The conclusion is
+
+$$
+\exists r^{\prime} : R , s \thinspace r^{\prime} = t \thinspace r \land t \thinspace r^{\prime} = s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    (r : R) :
+    ∃ r' : R, s r' = t r ∧ t r' = s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteFlat<br/>EquivalenceRelation"]
+    m2["InertiaRestrictNormal"]
+    m3["InertiaRestriction"]
+    m4["GaloisUnramified<br/>OfGoodReduction"]
+    m5["FiniteLocallyFree<br/>QuotientBaseChange"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Quotients.FiniteFlatEquivalenceRelation](../../Schemes/Quotients/FiniteFlatEquivalenceRelation.lean) · [ValuationSubrings.InertiaRestrictNormal](InertiaRestrictNormal.lean) · [Valuations.InertiaRestriction](../../../Proofs/Valuations/InertiaRestriction.lean) · [WeierstrassReduction.GaloisUnramifiedOfGoodReduction](../../../Proofs/WeierstrassReduction/GaloisUnramifiedOfGoodReduction.lean) · [Morphisms.FiniteLocallyFreeQuotientBaseChange](../../Schemes/Morphisms/FiniteLocallyFreeQuotientBaseChange.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 2 | [ValuationSubrings/InertiaRestrictNormal](InertiaRestrictNormal.lean) → [WeierstrassReduction/GaloisUnramifiedOfGoodReduction](../../../Proofs/WeierstrassReduction/GaloisUnramifiedOfGoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Geometry/Jouanolou](Geometry/Jouanolou.lean), i
 
 [Geometry/Jouanolou](Geometry/Jouanolou.lean) → [DelignePurity/ZetaRiemannHypothesis](../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Geometry/Jouanolou.lean](Geometry/Jouanolou.lean#L224) at line 224
+## Statement of `exists_lsum`
 
-~~~lean
-theorem val_eq (y : Point k (_ ⊕ _)) {ψ} (lies : 𝓜.Lies (y.val ∘ inl) ((𝓜.U a).π.map ψ))
-~~~
+In this directory, [WeilConjectures.Basic](Basic.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [Cohomology/WeilNumbers.lean](Cohomology/WeilNumbers.lean#L38) at line 38
+The conclusion is
 
-~~~lean
-theorem numbers {X : Over (Spec (.of F))} [SmoothOfRelativeDimension d X.hom]
-~~~
+$$
+\exists s : \mathsf{Module} . \mathsf{Dual} \thinspace K \thinspace ( \alpha \to K ) , \forall a \thinspace x , \mathsf{HasSum} \thinspace a \thinspace x \to s \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lsum :
+    ∃ s : Module.Dual K (α → K), ∀ a x, HasSum a x → s a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Weights"]
+    m2["WeilNumbers"]
+    m3["Lifting"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[WeilConjectures.Basic](Basic.lean) · [ExponentialSums.Weights](ExponentialSums/Weights.lean) · [Cohomology.WeilNumbers](Cohomology/WeilNumbers.lean) · [Dwork.Lifting](Dwork/Lifting.lean)
 
 ## Subdirectories
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 5 | [Cohomology/WeilNumbers](Cohomology/WeilNumbers.lean) → [DelignePurity/ZetaRiemannHypothesis](../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Centralisers/Main](Main.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `mulAut_mul_conj`
 
-~~~lean
-theorem centraliserTheorem_holds₄ : CentraliserTheorem := by
-~~~
+In this directory, [Centralisers.UltrafilterLimits](UltrafilterLimits.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterLifting.lean](CharacterLifting.lean#L82) at line 82
+- $( \psi : \mathsf{MulAut} \thinspace F )$
 
-~~~lean
-theorem exists_finite_isPGroup_quotient {N A M : OpenSubgroup F} (hA : Nle A N) (hM : Lam l N A M) : ∃ (Q : Type) (_ : Group Q) (_ : Finite Q)
-~~~
+- $( b : F )$
+
+The conclusion is
+
+$$
+\psi \cdot \mathsf{MulAut} . \mathsf{conj} \thinspace b = \mathsf{MulAut} . \mathsf{conj} \thinspace ( \psi \thinspace b ) \cdot \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mulAut_mul_conj
+    (ψ : MulAut F)
+    (b : F) :
+    ψ * MulAut.conj b = MulAut.conj (ψ b) * ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismGroups"]
+    m1["UltrafilterLimits"]
+    m2["FiniteLevelGroups"]
+    m3["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Centralisers.AutomorphismGroups](AutomorphismGroups.lean) · [Centralisers.UltrafilterLimits](UltrafilterLimits.lean) · [Centralisers.FiniteLevelGroups](FiniteLevelGroups.lean) · [Centralisers.Main02](Main02.lean)
 
 ## Files here
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupsAndGraphSystems.lean | 2 | [Centralisers/Main02](Main02.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) |
 | GraphSystemTheorems.lean | 1 | [Centralisers/Main](Main.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) |
 | ThreeLevels | 1 | [Centralisers/CharacterLifting](CharacterLifting.lean) → [ThreeLevels/ProPResiduals](../ThreeLevels/ProPResiduals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Condi
 
 [Frobenius/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) → [PCurvature/Main](../Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `ord_loc_none`
 
-~~~lean
-theorem Sys.AlgebraicMonodromy.algebraic (K : Hull.TheoremK) (U : Units) [Nonempty ι] {S : Sys ℂ ι}
-~~~
+In this directory, [Frobenius.LaurentSeries](LaurentSeries.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kronecker/TensorSpectrum.lean](Kronecker/TensorSpectrum.lean#L63) at line 63
+- $\lbrace P : R [ X ] \rbrace$
 
-~~~lean
-theorem trace_eq_map [IsAlgClosed K] (τ : K ≃+* K)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ord} \thinspace ( - n ) \thinspace ( \mathsf{loc} \thinspace \mathsf{none} \thinspace P ) \leftrightarrow P . \mathsf{natDegree} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_loc_none
+    {P : R[X]}
+    {n : ℕ} :
+    Ord (-n) (loc none P) ↔ P.natDegree ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FramedSystems"]
+    m1["LaurentSeries"]
+    m2["FuchsRelation"]
+    m3["LocalExpansions"]
+    m4["Orders"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frobenius.FramedSystems](FramedSystems.lean) · [Frobenius.LaurentSeries](LaurentSeries.lean) · [FramedModels.FuchsRelation](FramedModels/FuchsRelation.lean) · [PoleBounds.LocalExpansions](PoleBounds/LocalExpansions.lean) · [Semistability.Orders](Semistability/Orders.lean)
 
 ## Subdirectories
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Units | 4 | [Kronecker/TensorSpectrum](Kronecker/TensorSpectrum.lean) → [Eigenvalues/Main](../Units/Eigenvalues/Main.lean) |
 | Conditional.lean | 1 | [Frobenius/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) |
 | TraceFormula | 1 | [Frobenius/Defs](Defs.lean) → [TraceFormula/PadicCrystal](../TraceFormula/PadicCrystal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

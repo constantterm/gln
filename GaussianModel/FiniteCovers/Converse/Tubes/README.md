@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Con
 
 [Tubes/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mul_mem`
 
-~~~lean
-instance hasTubes : S.HasTubes := Tubes.hasTubes S
-~~~
+In this directory, [Tubes.StripChains](StripChains.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( l : i \le J )$
 
-~~~lean
-structure Picture (x B ε : ℝ) (V : L.SubspaceFlag) (Λ : Fin 2 → L.SubspaceFlag) (Ξ : Z → L.SubspaceFlag) (label : GalQ → L.SubspaceFlag) : Prop where
-~~~
+The conclusion is
+
+$$
+i \cdot \eta \in \mathsf{Icc} \thinspace 0 \thinspace ( 1 / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem
+    (l : i ≤ J) :
+    i * η ∈ Icc 0 (1 / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitePlace"]
+    m1["StripChains"]
+    m2["TypicalPlace"]
+    m3["StripTwistedReading"]
+    m4["Parameters"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Tubes.InfinitePlace](InfinitePlace.lean) · [Tubes.StripChains](StripChains.lean) · [Tubes.TypicalPlace](TypicalPlace.lean) · [Tubes.StripTwistedReading](StripTwistedReading.lean) · [Tubes.Parameters](Parameters.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 1 | [Tubes/Defs](Defs.lean) → [Boxes/Main](../Boxes/Main.lean) |
 | CharactersAtInfinity.lean | 1 | [Tubes/Main](Main.lean) → [Converse/CharactersAtInfinity](../CharactersAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

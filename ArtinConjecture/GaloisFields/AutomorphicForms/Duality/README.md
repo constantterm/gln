@@ -16,17 +16,42 @@ One exit from this directory is [SelfDual](SelfDual.lean), imported by [LFunctio
 
 [Duality/SelfDual](SelfDual.lean) → [EpsilonFactors/WhittakerModels](../../LFunctions/EpsilonFactors/WhittakerModels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SelfDual.lean](SelfDual.lean#L6) at line 6
+## Statement of `signT0_holds`
 
-~~~lean
-theorem ArtinGalois.F3G.selfDual_holds : ArtinGalois.F3G.SelfDual := by
-~~~
+In this directory, [Duality.Sign](Sign.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Sign.lean](Sign.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-theorem signT0_holds : SignT0 := by
-~~~
+$$
+\mathsf{SignT0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signT0_holds :
+    SignT0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignInCoordinates"]
+    m1["Sign"]
+    m2["FixedPrimesPreliminaries"]
+    m3["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CochainModel.SignInCoordinates](../../Statements/CochainModel/SignInCoordinates.lean) · [Duality.Sign](Sign.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [SignLemma.FromHypotheses](../SignLemma/FromHypotheses.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [Duality/SelfDual](SelfDual.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
 | LFunctions | 1 | [Duality/SelfDual](SelfDual.lean) → [EpsilonFactors/WhittakerModels](../../LFunctions/EpsilonFactors/WhittakerModels.lean) |
 | SignLemma | 1 | [Duality/Sign](Sign.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

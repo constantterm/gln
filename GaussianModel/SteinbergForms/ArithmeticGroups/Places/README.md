@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [Definite/Orbit
 
 [Places/Basic](Basic.lean) → [OrbitalIntegralsBits/SkolemNoether](../../Definite/OrbitalIntegralsBits/SkolemNoether.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L202) at line 202
+## Statement of `val_eq_zero`
 
-~~~lean
-theorem Split.isAt_ofAlgEquiv (ρ) : (ofAlgEquiv (B := B) h ρ).IsAt v := fun _ => rfl
-~~~
+In this directory, [Places.Commuting](Commuting.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commuting.lean](Commuting.lean#L125) at line 125
+- $\lbrace r \rbrace$
 
-~~~lean
-theorem sl_mem_level {m : SL(n, K)} (h : ∀ i j, ‖m.1 i j‖ ≤ 1) (n : ‖(N : K)‖ = 1) : s.sl m ∈ NormOneGroup.level B S N :=
-~~~
+The conclusion is
+
+$$
+s . \mathsf{val} \thinspace r = 0 \leftrightarrow s . \mathsf{idem} \cdot r = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_zero
+    {r} :
+    s.val r = 0 ↔ s.idem * r = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Commuting"]
+    m2["HeckeNeighbours"]
+    m3["InfinitePlaces"]
+    m4["DensityOutsideTube"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Places.Basic](Basic.lean) · [Places.Commuting](Commuting.lean) · [ArithmeticGroups.HeckeNeighbours](../HeckeNeighbours.lean) · [ArithmeticGroups.InfinitePlaces](../InfinitePlaces.lean) · [Forms.DensityOutsideTube](../../FactorTheorem/Forms/DensityOutsideTube.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [Places/Basic](Basic.lean) → [Points/Adeles](../../AbelianVarieties/Points/Adeles.lean) |
 | Approximation | 1 | [Places/Basic](Basic.lean) → [Approximation/Strong](../Approximation/Strong.lean) |
 | Definite | 1 | [Places/Basic](Basic.lean) → [OrbitalIntegralsBits/SkolemNoether](../../Definite/OrbitalIntegralsBits/SkolemNoether.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

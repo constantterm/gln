@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/JetT
 
 [ProfileCurves/Main](Main.lean) → [JetTheory/BandCurves](../BandCurves.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `phi_of_hom_gap`
 
-~~~lean
-theorem exists_plane {d d' : Vec p} (hd : LinearIndependent (ZMod p) ![d, d']) : ∃ B' : Bands p M, B'.m = B.m ∧
-~~~
+In this directory, [ProfileCurves.WeightProfiles](WeightProfiles.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DisjointSupports.lean](DisjointSupports.lean#L177) at line 177
+- $( h : \mathsf{hom} \thinspace ( \mathsf{gap} \thinspace N \thinspace s \thinspace t ) \thinspace \gamma \thinspace \mu \ne 0 )$
 
-~~~lean
-theorem nrm_field_sq : nrm (field B a b) ^ 2 = ∫ μ, density (a μ) (fun t => b t μ) ∂B.m := by
-~~~
+The conclusion is
+
+$$
+\gamma \thinspace \mu \ne 0 \land \mathsf{phi} \thinspace N \thinspace ( \gamma \thinspace \mu / \mu . \mathsf{toNNReal} ) \thinspace s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_of_hom_gap
+    (h : hom (gap N s t) γ μ ≠ 0) :
+    γ μ ≠ 0 ∧ phi N (γ μ / μ.toNNReal) s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandUniqueness"]
+    m1["WeightProfiles"]
+    m2["Main"]
+    m3["BandCurves"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[JetTheory.BandUniqueness](../BandUniqueness.lean) · [ProfileCurves.WeightProfiles](WeightProfiles.lean) · [ProfileCurves.Main](Main.lean) · [JetTheory.BandCurves](../BandCurves.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BandCurves.lean | 1 | [ProfileCurves/Main](Main.lean) → [JetTheory/BandCurves](../BandCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

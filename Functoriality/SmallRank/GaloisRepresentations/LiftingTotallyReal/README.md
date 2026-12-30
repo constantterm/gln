@@ -16,17 +16,53 @@ One exit from this directory is [DihedralCosetSpan](DihedralCosetSpan.lean), imp
 
 [LiftingTotallyReal/DihedralCosetSpan](DihedralCosetSpan.lean) → [AutomorphyLifting/WeightMonodromyVariants](../AutomorphyLifting/WeightMonodromyVariants.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DihedralCosetSpan.lean](DihedralCosetSpan.lean#L392) at line 392
+## Statement of `mem_gal_harrisField_iff`
 
-~~~lean
-theorem adT2 : AdequateTensorDihedral := by
-~~~
+In this directory, [LiftingTotallyReal.DihedralInduced](DihedralInduced.lean#L72) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L42) at line 42
+- $( h : \mathbf{N1} \thinspace c \thinspace L \thinspace M \thinspace \mathsf{Mt} \thinspace L_{2} \thinspace \sigma )$
 
-~~~lean
-theorem monoXMain : ExactMonodromy := exactMonodromy_of_galoisRepresentationExists harris_step_with_level (parDom_of global_property_holds exponent_finite_place_holds) (AutomorphyLifting.X.g4S Automorph…
-~~~
+- $\lbrace g : G \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{Gal} \thinspace L_{2} )$
+
+Here $\mathbf{N1}$ denotes `HarrisFieldsEveryRank`.
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace \mathsf{Mt} \leftrightarrow g \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal_harrisField_iff
+    (h : HarrisFieldsEveryRank c L M Mt L₂ σ)
+    {g : G}
+    (hg : g ∈ Gal L₂) :
+    g ∈ Gal Mt ↔ g ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DihedralCosetSpan"]
+    m1["DihedralInduced"]
+    m2["SplitAbelianExtension"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftingTotallyReal.DihedralCosetSpan](DihedralCosetSpan.lean) · [LiftingTotallyReal.DihedralInduced](DihedralInduced.lean) · [LiftingAnyWeight.SplitAbelianExtension](../LiftingAnyWeight/SplitAbelianExtension.lean) · [LiftingTotallyReal.Main](Main.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphyLifting | 2 | [LiftingTotallyReal/DihedralCosetSpan](DihedralCosetSpan.lean) → [AutomorphyLifting/WeightMonodromyVariants](../AutomorphyLifting/WeightMonodromyVariants.lean) |
 | Reciprocity | 2 | [LiftingTotallyReal/DihedralTensorProduct](DihedralTensorProduct.lean) → [Transfer/SymmetricPowerStatements](../../../../Reciprocity/RegularWeight/AutomorphicForms/Transfer/SymmetricPowerStatements.lean) |
 | LocalGlobalCompatibility | 1 | [LiftingTotallyReal/MonodromyStatement](MonodromyStatement.lean) → [LocalGlobalCompatibility/MonodromyDefs](../LocalGlobalCompatibility/MonodromyDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

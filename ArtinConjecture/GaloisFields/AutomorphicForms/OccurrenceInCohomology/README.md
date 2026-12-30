@@ -16,17 +16,49 @@ One exit from this directory is [GivenDegree](GivenDegree.lean), imported by [Li
 
 [OccurrenceInCohomology/GivenDegree](GivenDegree.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GivenDegree.lean](GivenDegree.lean#L19) at line 19
+## Statement of `a2i_of_in`
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.occurrenceInLowestDegreeOfSome_holds : ArtinGalois.CuspidalOccurrence.OccurrenceInLowestDegreeOfSome := by
-~~~
+In this directory, [OccurrenceInCohomology.Hypotheses](Hypotheses.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( h : \mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem ArtinGalois.CuspidalOccurrence.occurrenceOfLevelConjugation_holds : ArtinGalois.CuspidalOccurrence.OccurrenceOfLevelConjugation := by
-~~~
+Here $\mathbf{N1}$ denotes `CuspidalCohomologyInputs`, $\mathbf{N2}$ denotes `CuspidalCohomologyHypothesesFlath`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{RCt} . \mathsf{A2i}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem a2i_of_in
+    (h : ArtinGalois.CuspidalCohomologyInputs.CuspidalCohomologyHypothesesFlath) :
+    ArtinGalois.RCt.A2i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Step"]
+    m1["Hypotheses"]
+    m2["EigenclassExistence"]
+    m3["Basic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaTower.Step](../../Assembly/ZetaTower/Step.lean) · [OccurrenceInCohomology.Hypotheses](Hypotheses.lean) · [TotallyComplexCohomology.EigenclassExistence](../TotallyComplexCohomology/EigenclassExistence.lean) · [Occurrence.Basic](../../Statements/Occurrence/Basic.lean) · [OccurrenceInCohomology.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 10 | [OccurrenceInCohomology/GivenDegree](GivenDegree.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | CohomologyOccurrence | 2 | [OccurrenceInCohomology/Core](Core.lean) → [CohomologyOccurrence/EigenspaceNonzero](../CohomologyOccurrence/EigenspaceNonzero.lean) |
 | CochainDecomposition | 1 | [OccurrenceInCohomology/Comparison](Comparison.lean) → [CochainDecomposition/LocalComponent](../CochainDecomposition/LocalComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

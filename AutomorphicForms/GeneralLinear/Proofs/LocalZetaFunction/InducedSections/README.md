@@ -16,17 +16,45 @@ One exit from this directory is [BigCell](BigCell.lean), imported by [GeneralLin
 
 [InducedSections/BigCell](BigCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCell.lean](BigCell.lean#L16) at line 16
+## Statement of `u0`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → EisensteinSums.BigCellFactorsUnique → EisensteinSums.St_cell → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → Gode…
-~~~
+In this directory, [InducedSections.UnipotentSubgroup](UnipotentSubgroup.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellTypePreserved.lean](CellTypePreserved.lean#L23) at line 23
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ReductionTheory.St_mat → EisensteinSums.BigCellFactorsUnique → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → Gode…
-~~~
+The conclusion is
+
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u0
+    {n j : ℕ} :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induced"]
+    m1["UnipotentSubgroup"]
+    m2["InvariantMeanUniqueness"]
+    m3["CellTypePreserved"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalSections.Induced](../LocalSections/Induced.lean) · [InducedSections.UnipotentSubgroup](UnipotentSubgroup.lean) · [WhittakerFunctional.InvariantMeanUniqueness](../WhittakerFunctional/InvariantMeanUniqueness.lean) · [InducedSections.CellTypePreserved](CellTypePreserved.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedModel | 1 | [InducedSections/CharacterSections](CharacterSections.lean) → [InducedModel/IndexedTranslates](../InducedModel/IndexedTranslates.lean) |
 | LocalIntertwining | 1 | [InducedSections/BigCellSection](BigCellSection.lean) → [Adjoint/Main](../../LocalIntertwining/Adjoint/Main.lean) |
 | SphericalVectors | 1 | [InducedSections/BigCellSection](BigCellSection.lean) → [Unramified/Vector](../../SphericalVectors/Unramified/Vector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

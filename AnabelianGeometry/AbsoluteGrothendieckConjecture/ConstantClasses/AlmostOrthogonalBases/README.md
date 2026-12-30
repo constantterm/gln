@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [AlmostOrthogonalBases/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `norm_sub_le_max_vector`
 
-~~~lean
-theorem or_main : Orth_Cut := by
-~~~
+In this directory, [AlmostOrthogonalBases.Basic](Basic.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostInvariantCombinations.lean](AlmostInvariantCombinations.lean#L13) at line 13
+- $( v \thinspace w : \mathsf{Fin} \thinspace R \to \Phi )$
 
-~~~lean
-theorem or_step2 {N : (Fin R → Φ) → ℝ} {Γ : Type} {a : Γ → Φ →+* Φ}
-~~~
+The conclusion is
+
+$$
+N \thinspace ( v - w ) \le \mathsf{max} \thinspace ( N \thinspace v ) \thinspace ( N \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem norm_sub_le_max_vector
+    (v w : Fin R → Φ) :
+    N (v - w) ≤ max (N v) (N w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["Basic"]
+    m2["TriangularMatrices"]
+    m3["AddingVector"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [AlmostOrthogonalBases.Basic](Basic.lean) · [AlmostOrthogonalBases.TriangularMatrices](TriangularMatrices.lean) · [AlmostOrthogonalBases.AddingVector](AddingVector.lean) · [GenusBound.Statement](../../GenusBound/Statement.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AlmostOrthonormalBasis | 1 | [AlmostOrthogonalBases/Main](Main.lean) → [AlmostOrthonormalBasis/NormExtension](../AlmostOrthonormalBasis/NormExtension.lean) |
 | Nonpersistence | 1 | [AlmostOrthogonalBases/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

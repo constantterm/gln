@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Heights/Subsheaf
 
 [DimensionCount/Main](Main.lean) → [SubsheafSections/LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `Flow.IsNull.exists_slender`
 
-~~~lean
-theorem Variety.eventually_rawHull_le₂ (sharp : V.IsSharp) (z : V.Finite Z) (a : Nef α) (b : Nef β) (big : 0 < V.cls Z ⬝ V.cls Z)
-~~~
+In a related module on the import path, [SubsheafSections.LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bogomolov.lean](Bogomolov.lean#L122) at line 122
+- $( h : \Phi . \mathsf{IsNull} \thinspace N )$
 
-~~~lean
-theorem eventually_le_of_level (sharp : V.IsSharp) (na : Nef α) (nb : Nef β) (two : β ⬝ α = 2) (l : 0 ≤ Λ) (d0 : 0 < d) (e : 0 < ε) :
-~~~
+- $( \mathsf{y0} : 0 \lt y )$
+
+- $( e : 0 \lt \varepsilon )$
+
+- $( C : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists k \gt ( 0 : \mathbb{R} ) , \exists r \gt ( 0 : \mathbb{R} ) , \exists X \thinspace Z , B . V . \mathsf{Finite} \thinspace X \land B . V . \mathsf{Finite} \thinspace Z \land \mathsf{letI} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Flow.IsNull.exists_slender
+    (h : Φ.IsNull N)
+    (y0 : 0 < y)
+    (e : 0 < ε)
+    (C : ℝ) :
+    ∃ k > (0 : ℝ), ∃ r > (0 : ℝ), ∃ X Z, B.V.Finite X ∧ B.V.Finite Z ∧ letI x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DimensionCount.Main"]
+    m1["LargeScale"]
+    m2["Bogomolov"]
+    m3["FineLineBundles"]
+    m4["Semicontinuous.Main"]
+    m5["SubsheafSections.Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[DimensionCount.Main](Main.lean) · [SubsheafSections.LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean) · [DimensionCount.Bogomolov](Bogomolov.lean) · [Boxes.FineLineBundles](../../Descent/RuledSurface/Boxes/FineLineBundles.lean) · [Semicontinuous.Main](../../Descent/RuledSurface/Heights/Semicontinuous/Main.lean) · [SubsheafSections.Main](../../Descent/RuledSurface/Heights/SubsheafSections/Main.lean)
 
 ## Files here
 
@@ -53,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Descent | 1 | [DimensionCount/Main](Main.lean) → [SubsheafSections/LargeScale](../../Descent/RuledSurface/Heights/SubsheafSections/LargeScale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [LocalLifting/Main](Main.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L195) at line 195
+## Statement of `apply_eq_or_eq_neg₂`
 
-~~~lean
-theorem ArtinGalois.DeformationLinkStatements.locQ_holds : ArtinGalois.DeformationLinkStatements.LocQ := ArtinGaloisProofs.LocalAuxiliaryPrimes.locQ
-~~~
+In this directory, [LocalLifting.QuadraticCharacter](QuadraticCharacter.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameInertia.lean](TameInertia.lean#L80) at line 80
+- $( g : G )$
 
-~~~lean
-theorem tame_key {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] {I : Ideal A} (hpA : (p : A) ∈ I)
-~~~
+The conclusion is
+
+$$
+g \thinspace \delta = \delta \lor g \thinspace \delta = - \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_eq_or_eq_neg₂
+    (g : G) :
+    g δ = δ ∨ g δ = -δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusDegree"]
+    m1["QuadraticCharacter"]
+    m2["CommutingLift"]
+    m3["Unramified"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalLifting.FrobeniusDegree](FrobeniusDegree.lean) · [LocalLifting.QuadraticCharacter](QuadraticCharacter.lean) · [LocalLifting.CommutingLift](CommutingLift.lean) · [LocalLifting.Unramified](Unramified.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LocalLifting/Main](Main.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

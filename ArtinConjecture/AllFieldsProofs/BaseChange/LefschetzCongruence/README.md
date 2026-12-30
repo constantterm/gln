@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LefschetzCongrue
 
 [LefschetzCongruence/Main](Main.lean) → [Lefschetz/TruncatedHomology](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/TruncatedHomology.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L271) at line 271
+## Statement of `cls_eq_zero`
 
-~~~lean
-theorem map_lefschetz_of_single_degree (hπ : Irreducible π) (hj0 : 0 < j) (hs : Function.Surjective φ)
-~~~
+In this directory, [LefschetzCongruence.Reduction](Reduction.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L271) at line 271
+- $( x : \mathsf{LinearMap} . \mathsf{ker} \thinspace ( E . d \thinspace i \thinspace ( i - 1 ) ) . \mathsf{hom} )$
 
-~~~lean
-theorem homologyModInjective_of_quasiIso (hs : Function.Surjective φ) (hker : RingHom.ker φ = Ideal.span {c}) (u : C ⟶ P)
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace E \thinspace i \thinspace x = 0 \leftrightarrow x . 1 \in \mathsf{LinearMap} . \mathsf{range} \thinspace ( E . d \thinspace ( i + 1 ) \thinspace i ) . \mathsf{hom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq_zero
+    (x : LinearMap.ker (E.d i (i - 1)).hom) :
+    cls E i x = 0 ↔ x.1 ∈ LinearMap.range (E.d (i + 1) i).hom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomologyModPowers"]
+    m1["Reduction"]
+    m2["FreeComplexes"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LefschetzCongruence.HomologyModPowers](HomologyModPowers.lean) · [LefschetzCongruence.Reduction](Reduction.lean) · [Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) · [LefschetzCongruence.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LefschetzCongruence/Main](Main.lean) → [Lefschetz/TruncatedHomology](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/TruncatedHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

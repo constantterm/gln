@@ -16,17 +16,60 @@ One exit from this directory is [LiftExistence](LiftExistence.lean), imported by
 
 [LegendreLift/LiftExistence](LiftExistence.lean) → [SectionOne/Part09](../../../ProPGrothendieckConjecture/LemmasOne/SectionOne/Part09.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftExistence.lean](LiftExistence.lean#L25) at line 25
+## Statement of `mem_part_ring_of_integralOverChart`
 
-~~~lean
-theorem legendreLiftExists_of_expansions (hLa : ExpansionsNearlyOnCurve) (hLe : ExpansionPoleOrders) : LegendreLiftExists := by
-~~~
+In this directory, [LegendreLift.Expansions](Expansions.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterNorm.lean](ParameterNorm.lean#L42) at line 42
+- $( M : \mathsf{GaussModel} \thinspace b \thinspace F )$
 
-~~~lean
-theorem legendreLift_pullback_of_steps (hL : LegendreLiftExists) (hP : ChordMapOnCovers) (hF : CoverMapCommutesFrobenius) (hM : TiltCoverMapIsPullback) (hN2 : N2) (hN4 : N4) : U2 := by
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+- $( a : F )$
+
+- $( \mathsf{ha} : a \in \mathbf{N1} \thinspace b \thinspace M . t )$
+
+Here $\mathbf{N1}$ denotes `IntegralOverChart`.
+
+The conclusion is
+
+$$
+a \in M . V \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_part_ring_of_integralOverChart
+    (M : GaussModel b F)
+    (i : Fin M.n)
+    (a : F)
+    (ha : a ∈ IntegralOverChart b M.t) :
+    a ∈ M.V i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftExistence"]
+    m1["Expansions"]
+    m2["ExpansionStatements"]
+    m3["SenOperatorFamily"]
+    m4["TailProducts"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LegendreLift.LiftExistence](LiftExistence.lean) · [LegendreLift.Expansions](Expansions.lean) · [LegendreLift.ExpansionStatements](ExpansionStatements.lean) · [SenTheory.SenOperatorFamily](../../Statements/SenTheory/SenOperatorFamily.lean) · [LegendreLift.TailProducts](TailProducts.lean) · [ChartChange.Part02](../../Curves/ChartChange/Part02.lean)
 
 ## Files here
 
@@ -68,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [LegendreLift/Expansions](Expansions.lean) → [ChartChange/Part02](../../Curves/ChartChange/Part02.lean) |
 | GluedLifts | 2 | [LegendreLift/LiftExistence](LiftExistence.lean) → [GluedLifts/PointOnDiscs](../GluedLifts/PointOnDiscs.lean) |
 | Assembly | 1 | [LegendreLift/Main](Main.lean) → [CurveModels/Part12](../../Assembly/CurveModels/Part12.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

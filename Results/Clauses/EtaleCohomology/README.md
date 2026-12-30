@@ -16,17 +16,50 @@ One exit from this directory is [SmoothProper/LFunctionMain](SmoothProper/LFunct
 
 [SmoothProper/LFunctionMain](SmoothProper/LFunctionMain.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [SmoothProper/LFunctionMain.lean](SmoothProper/LFunctionMain.lean#L9) at line 9
+## Statement of `small_iff`
 
-~~~lean
-theorem lFunctions : SmoothProperLFunctions ∧ GoodReduction :=
-~~~
+In this subtree, [Mixed.BaseChange](Mixed/BaseChange.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothProper/Main.lean](SmoothProper/Main.lean#L35) at line 35
+- $( T : \mathsf{Set} \thinspace X )$
 
-~~~lean
-theorem weightMonodromy : WeightMonodromy :=
-~~~
+- $( d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{IsSmall} \thinspace f \thinspace T \thinspace d \leftrightarrow \forall x \in T , \mathsf{td} \thinspace f \thinspace x \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_iff
+    (T : Set X)
+    (d : ℕ) :
+    IsSmall f T d ↔ ∀ x ∈ T, td f x < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSteps"]
+    m1["BaseChange"]
+    m2["LFunctionFromSummand"]
+    m3["Modification<br/>BaseExtension"]
+    m4["PoincareDuality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Mixed.GeometricSteps](Mixed/GeometricSteps.lean) · [Mixed.BaseChange](Mixed/BaseChange.lean) · [SmoothProper.LFunctionFromSummand](SmoothProper/LFunctionFromSummand.lean) · [SmoothProper.ModificationBaseExtension](SmoothProper/ModificationBaseExtension.lean) · [ProperCorrespondences.PoincareDuality](../../AllFields/ProperCorrespondences/PoincareDuality.lean)
 
 ## Subdirectories
 
@@ -60,5 +93,3 @@ theorem weightMonodromy : WeightMonodromy :=
 | AbelianVarieties | 5 | [Automorphy/CommonIsobaricSum](Automorphy/CommonIsobaricSum.lean) → [Modularity/FromWeilPolynomials](../AbelianVarieties/Modularity/FromWeilPolynomials.lean) |
 | Motives | 5 | [Automorphy/WeilConjectures](Automorphy/WeilConjectures.lean) → [Projectors/SpreadingCorrespondence](../Motives/Projectors/SpreadingCorrespondence.lean) |
 | GaloisRepresentations | 4 | [Automorphy/CommonIsobaricSum](Automorphy/CommonIsobaricSum.lean) → [ArtinFormalism/RestrictionInduction](../GaloisRepresentations/ArtinFormalism/RestrictionInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

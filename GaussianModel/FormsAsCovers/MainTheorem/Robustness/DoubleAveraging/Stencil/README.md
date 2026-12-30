@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Doubl
 
 [Stencil/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `sites_meet`
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Robustness.Second.hasStencils (c : Blur.ModuleRanks.Setup L n) : HasNearSpanningEquations c := by
-~~~
+In this directory, [Stencil.StencilRows](StencilRows.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorSections.lean](FactorSections.lean#L94) at line 94
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-theorem hasNicePads : HasNicePads M.X := fun D p => (Slow.pad_level (M := M) p).mono fun i h g z m => by
-~~~
+- $( e : \mathsf{xSites} \thinspace a = \mathsf{ySites} \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `tripleEvenEmbedding`.
+
+The conclusion is
+
+$$
+\exists s , \mathsf{even} \thinspace ( \mathsf{even} \thinspace s ) = a \land \mathbf{N1} \thinspace s = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sites_meet
+    {a b}
+    (e : xSites a = ySites b) :
+    ∃ s, even (even s) = a ∧ tripleEvenEmbedding s = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CokernelRelation"]
+    m1["StencilRows"]
+    m2["SheafApproximation"]
+    m3["IdealSpanningSample"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Stencil.CokernelRelation](CokernelRelation.lean) · [Stencil.StencilRows](StencilRows.lean) · [Stencil.SheafApproximation](SheafApproximation.lean) · [Stencil.IdealSpanningSample](IdealSpanningSample.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Stencil/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

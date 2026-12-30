@@ -16,17 +16,50 @@ One exit from this directory is [Ultralimit](Ultralimit.lean), imported by [JetT
 
 [GradedCuts/Ultralimit](Ultralimit.lean) → [Bands/Degenerations](../Degenerations.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ultralimit.lean](Ultralimit.lean#L109) at line 109
+## Statement of `grAlong_eq`
 
-~~~lean
-theorem exists_equivariant_grAlong_of_invariant (O : Obj K G) (V : O.M.F) (hV : ∀ g, O.a.fil g V = V) :
-~~~
+In this directory, [GradedCuts.FiltrationFunctions](FiltrationFunctions.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteCells.lean](FiniteCells.lean#L136) at line 136
+- $\lbrace W : M . F \rbrace$
 
-~~~lean
-theorem fixed {G : Type} [Group G] (a : Act G M) (g : G) (hb : a.fil g b = b) (hb' : a.fil g b' = b') :
-~~~
+- $( \mathsf{ho} : \mathsf{Fil} . \mathsf{Opp} \thinspace V \thinspace W )$
+
+The conclusion is
+
+$$
+c . \mathsf{fil} \thinspace W = V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grAlong_eq
+    {W : M.F}
+    (ho : Fil.Opp V W) :
+    c.fil W = V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Associativity"]
+    m1["FiltrationFunctions"]
+    m2["RiemannSums"]
+    m3["GroupActions"]
+    m4["FiniteCells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.Associativity](../../../Preliminaries/Filtrations/Associativity.lean) · [GradedCuts.FiltrationFunctions](FiltrationFunctions.lean) · [Filtrations.RiemannSums](../../../Preliminaries/Filtrations/RiemannSums.lean) · [Bands.GroupActions](../GroupActions.lean) · [GradedCuts.FiniteCells](FiniteCells.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Degenerations.lean | 1 | [GradedCuts/Ultralimit](Ultralimit.lean) → [Bands/Degenerations](../Degenerations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

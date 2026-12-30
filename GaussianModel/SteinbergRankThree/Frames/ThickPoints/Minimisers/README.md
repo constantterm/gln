@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoints/Rati
 
 [Minimisers/Main](Main.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `layer_le_shade`
 
-~~~lean
-theorem Setting.exists_matches (R : v.Setting Φ) (ρ : ℝ) (p : 0 < c) (e : 0 < ε) : ∃ K ≥ 1, ∃ δ > 0,
-~~~
+In this directory, [Minimisers.Relations](Relations.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalQuotients/FlagPullback.lean](RationalQuotients/FlagPullback.lean#L99) at line 99
+- $( \tau )$
 
-~~~lean
-theorem keeps (k : v.KeepsShares δ U (A ⊔ B) C σ) (c : W.Countable) (s : U ⊆ W) (a : On W (A ⊔ B)) (o : ∀ τ, On W (σ τ)) (q : On Wᶜ Q')
-~~~
+The conclusion is
+
+$$
+\mathsf{lay} \thinspace \top \thinspace R \thinspace J \thinspace ( \tau \cdot \kappa ) \le v . \mathsf{shade} \thinspace \psi \thinspace \tau \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layer_le_shade
+    (τ) :
+    lay ⊤ R J (τ * κ) ≤ v.shade ψ τ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShadowComparison"]
+    m1["Relations"]
+    m2["Basic"]
+    m3["FatPointVanishing"]
+    m4["GlobalMinimisers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Minimisers.ShadowComparison](ShadowComparison.lean) · [Minimisers.Relations](Relations.lean) · [Degrees.Basic](../../Degrees/Basic.lean) · [Surface.FatPointVanishing](../../../Surface/FatPointVanishing.lean) · [Minimisers.GlobalMinimisers](GlobalMinimisers.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergForms | 5 | [RationalQuotients/ErrorDistribution](RationalQuotients/ErrorDistribution.lean) → [Minimisers/FrameCount](../../../../SteinbergForms/Frames/ThickPoints/Minimisers/FrameCount.lean) |
 | RationalApproximation | 1 | [Minimisers/Main](Main.lean) → [RationalApproximation/WideProduct](../RationalApproximation/WideProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

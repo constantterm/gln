@@ -16,17 +16,47 @@ One exit from this directory is [KernelSize](KernelSize.lean), imported by [Auto
 
 [EllipticExample/KernelSize](KernelSize.lean) → [Examples/HasseZetaFunction](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/HasseZetaFunction.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KernelSize.lean](KernelSize.lean#L87) at line 87
+## Statement of `xRep_ne`
 
-~~~lean
-theorem torsion [CharZero k] {n : ℕ} (hn : 0 < n) :
-~~~
+In this directory, [EllipticExample.Degree](Degree.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactors.lean](LocalFactors.lean#L57) at line 57
+- $( P : W . \mathsf{Point} )$
 
-~~~lean
-theorem local_model (W : WeierstrassCurve ℤ) (c : VariableChange K) (m : W.map (Int.castRingHom K) = c • E) (d : ¬(p : ℤ) ∣ W.Δ) :
-~~~
+The conclusion is
+
+$$
+P . \mathsf{xRep} \thinspace 0 \ne 0 \lor P . \mathsf{xRep} \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xRep_ne
+    (P : W.Point) :
+    P.xRep 0 ≠ 0 ∨ P.xRep 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Degree"]
+    m1["KernelSize"]
+    m2["Points"]
+    m3["HasseZetaFunction"]
+    m4["TateModule"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[EllipticExample.Degree](Degree.lean) · [EllipticExample.KernelSize](KernelSize.lean) · [EllipticCurves.Points](../../SlidingFunctions/EllipticCurves/Points.lean) · [Examples.HasseZetaFunction](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/HasseZetaFunction.lean) · [EllipticCurves.TateModule](../../SlidingFunctions/EllipticCurves/TateModule.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [EllipticExample/Examples](Examples.lean) → [Fibres/ArtinFrobeniusLifts](../../../SteinbergForms/Crossing/Fibres/ArtinFrobeniusLifts.lean) |
 | AutomorphicForms | 1 | [EllipticExample/KernelSize](KernelSize.lean) → [Examples/HasseZetaFunction](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/HasseZetaFunction.lean) |
 | QuaternionForms | 1 | [EllipticExample/RiemannHypothesis](RiemannHypothesis.lean) → [WeightTwoForms/TateCurve](../../../QuaternionForms/Cone/WeightTwoForms/TateCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

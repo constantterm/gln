@@ -16,17 +16,63 @@ One exit from this directory is [Statement](Statement.lean), imported by [Fundam
 
 [GenusZeroTame/Statement](Statement.lean) → [GenusOne/CofinitePlaces](../GenusOne/CofinitePlaces.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L80) at line 80
+## Statement of `nrDenOff_act_ne_top`
 
-~~~lean
-theorem genusZeroPrimeToPCofinite_of_core (h : GenusZeroPrimeToPStatement) (hD : DenOff) : GenusZeroPrimeToPCofinite := by
-~~~
+In this directory, [GenusZeroTame.DensityOffFiniteSet](DensityOffFiniteSet.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DensityOffFiniteSet.lean](DensityOffFiniteSet.lean#L21) at line 21
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem nrDenOff : DenOff := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( \mathsf{hu} : u \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{act} \thinspace g \thinspace u \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrDenOff_act_ne_top
+    {K : Type}
+    [Field K]
+    (g : HE.GK K)
+    (u : ValuationSubring (HE.Cl K))
+    (hu : u ≠ ⊤) :
+    HE.act g u ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DensityOffFiniteSet"]
+    m2["FrobeniusDensity"]
+    m3["Density"]
+    m4["CofinitePlaces"]
+    m5["AllPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZeroTame.Statement](Statement.lean) · [GenusZeroTame.DensityOffFiniteSet](DensityOffFiniteSet.lean) · [FrobeniusUniqueness.FrobeniusDensity](../FrobeniusUniqueness/FrobeniusDensity.lean) · [OpenSubgroupField.Density](../OpenSubgroupField/Density.lean) · [GenusOne.CofinitePlaces](../GenusOne/CofinitePlaces.lean) · [PuncturedLine.AllPlaces](../../Statements/PuncturedLine/AllPlaces.lean)
 
 ## Files here
 
@@ -63,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOne | 2 | [GenusZeroTame/DensityOffFiniteSet](DensityOffFiniteSet.lean) → [GenusOne/CofinitePlaces](../GenusOne/CofinitePlaces.lean) |
 | ConverseFromCharacters | 1 | [GenusZeroTame/Statement](Statement.lean) → [ConverseFromCharacters/Defs](../ConverseFromCharacters/Defs.lean) |
 | Curves | 1 | [GenusZeroTame/Statement](Statement.lean) → [ConverseTheorem/AffineCurves](../../Curves/ConverseTheorem/AffineCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

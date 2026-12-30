@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [RankinSelberg/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `R_zero`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.pairs : MainClauses.ArithmeticGeometry.Pairs := MainClauses.ArithmeticGeometry.pairs_of (Collection.Top.langlandsGroup.2.1.imp fun _ h => h.1)
-~~~
+In this directory, [RankinSelberg.RiemannHypothesis](RiemannHypothesis.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHypothesis.lean](RiemannHypothesis.lean#L284) at line 284
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.pairs_of (G : LocalLanglandsTheory.LanglandsGroup) : MainClauses.ArithmeticGeometry.Pairs :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Two} . R \thinspace T \thinspace ( 1 + t \cdot I ) = 0 \leftrightarrow t \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_zero
+    (t : ℝ) :
+    Two.R T (1 + t * I) = 0 ↔ t ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameters"]
+    m1["RiemannHypothesis"]
+    m2["Statement"]
+    m3["LocalGlobal"]
+    m4["Main"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.ArchimedeanParameters](ArchimedeanParameters.lean) · [RankinSelberg.RiemannHypothesis](RiemannHypothesis.lean) · [RankinSelberg.Statement](Statement.lean) · [Compatibility.LocalGlobal](../../../../Reciprocity/LocalLanglands/Compatibility/LocalGlobal.lean) · [RankinSelberg.Main](Main.lean) · [Covers.Families](../../../AllFields/Covers/Families.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrandRiemannHypothesis | 3 | [RankinSelberg/Main](Main.lean) → [GrandRiemannHypothesis/Main](../GrandRiemannHypothesis/Main.lean) |
 | GaloisRepresentations | 2 | [RankinSelberg/ArchimedeanParameters](ArchimedeanParameters.lean) → [Artin/Conductor](../../GaloisRepresentations/Artin/Conductor.lean) |
 | DualFunctionalEquation | 1 | [RankinSelberg/RiemannHypothesis](RiemannHypothesis.lean) → [DualFunctionalEquation/Pure](../DualFunctionalEquation/Pure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

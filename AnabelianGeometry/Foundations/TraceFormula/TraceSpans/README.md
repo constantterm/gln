@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [TraceSpans/Main](Main.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `system_ev_degree_zero`
 
-~~~lean
-theorem j4w_holds : J4w := by
-~~~
+In this directory, [TraceSpans.DualCombination](DualCombination.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L8) at line 8
+- $( R : \mathsf{Sys} \thinspace C \thinspace l \thinspace S )$
 
-~~~lean
-theorem j4z_holds : J4z := by
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+R . \mathsf{ev} \thinspace 0 \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem system_ev_degree_zero
+    (R : Sys C l S)
+    (z) :
+    R.ev 0 z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["DualCombination"]
+    m2["DimensionBound"]
+    m3["TwistedTraces"]
+    m4["SmallTerms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldLanglands.Hypotheses](../../Statements/FunctionFieldLanglands/Hypotheses.lean) · [TraceSpans.DualCombination](DualCombination.lean) · [ConstantFieldExtension.DimensionBound](../../Curves/ConstantFieldExtension/DimensionBound.lean) · [MomentMethod.TwistedTraces](../MomentMethod/TwistedTraces.lean) · [TraceSpans.SmallTerms](SmallTerms.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [TraceSpans/Main](Main.lean) → [UnramifiedCorrespondence/Conjunctions](../../Assembly/UnramifiedCorrespondence/Conjunctions.lean) |
 | AutomorphicForms | 1 | [TraceSpans/SmallTerms](SmallTerms.lean) → [CuspidalMatching/PairAsymptotics](../../AutomorphicForms/CuspidalMatching/PairAsymptotics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

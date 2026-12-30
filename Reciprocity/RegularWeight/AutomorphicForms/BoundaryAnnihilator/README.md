@@ -16,17 +16,54 @@ One exit from this directory is [IwahoriLevel](IwahoriLevel.lean), imported by [
 
 [BoundaryAnnihilator/IwahoriLevel](IwahoriLevel.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IwahoriLevel.lean](IwahoriLevel.lean#L1715) at line 1715
+## Statement of `matrixActionEnd_apply`
 
-~~~lean
-theorem normBd_holds : HypercohomologyNormStatements.NormBd := by
-~~~
+In this directory, [BoundaryAnnihilator.Defs](Defs.lean#L451) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \Lambda )$
 
-~~~lean
-theorem asm (hHc : RelativeAnnihilatorKillsComplex) (hNm : NormBd) (hFl : FlagStabiliserAnnihilation) : Classicality.T.BdAnn := by
-~~~
+- $( y : \mathsf{Fin} \thinspace d \to N )$
+
+Here $\mathbf{N1}$ denotes `matrixActionEnd`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace A : \mathsf{Module} . \mathsf{End} \thinspace \Lambda \thinspace ( \mathsf{Fin} \thinspace d \to N ) ) \thinspace y = \mathsf{mE} \thinspace A \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixActionEnd_apply
+    (A : Matrix (Fin d) (Fin d) Λ)
+    (y : Fin d → N) :
+    (matrixActionEnd A : Module.End Λ (Fin d → N)) y = mE A y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedBasis"]
+    m1["Defs"]
+    m2["MemLp"]
+    m3["LocalField"]
+    m4["IwahoriLevel"]
+    m5["SphericalExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundaryAnnihilator.TwistedBasis](TwistedBasis.lean) · [BoundaryAnnihilator.Defs](Defs.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [BoundaryAnnihilator.IwahoriLevel](IwahoriLevel.lean) · [BoundaryAnnihilator.SphericalExtension](SphericalExtension.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [BoundaryAnnihilator/AnnihilatorForm](AnnihilatorForm.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | IwahoriCompatibility | 3 | [BoundaryAnnihilator/Defs](Defs.lean) → [IwahoriCompatibility/LevelComparisonMaps](../IwahoriCompatibility/LevelComparisonMaps.lean) |
 | Eigensystems | 2 | [BoundaryAnnihilator/IwahoriLevel](IwahoriLevel.lean) → [Eigensystems/StandardParabolics](../Eigensystems/StandardParabolics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

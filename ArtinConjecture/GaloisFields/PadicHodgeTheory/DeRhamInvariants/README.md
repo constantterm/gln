@@ -16,17 +16,50 @@ One exit from this directory is [Idempotents](Idempotents.lean), imported by [Pa
 
 [DeRhamInvariants/Idempotents](Idempotents.lean) → [CharacterWeights/GaloisCosets](../CharacterWeights/GaloisCosets.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotents.lean](Idempotents.lean#L197) at line 197
+## Statement of `exists_eq_mul_out_RQ`
 
-~~~lean
-theorem deRham_full (f0 : 0 < f) {H : Subgroup (Γ p)} (hH : IsExt f H) (ρ : Γ p → Module.End (Qp p) U)
-~~~
+In this directory, [DeRhamInvariants.DimensionBounds](DimensionBounds.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionBounds.lean](DimensionBounds.lean#L194) at line 194
+- $( H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) )$
 
-~~~lean
-theorem WM_last_surjective_of_finrank_eq {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p)))
-~~~
+- $( \delta : \Gamma \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `RightCosetQuotient`.
+
+The conclusion is
+
+$$
+\exists g \in H , \exists q : \mathbf{N1} \thinspace H , \delta = g \cdot q . \mathsf{out}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_out_RQ
+    (H : Subgroup (Γ p))
+    (δ : Γ p) :
+    ∃ g ∈ H, ∃ q : RightCosetQuotient H, δ = g * q.out
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightAdditivity"]
+    m1["DimensionBounds"]
+    m2["RamifiedTowerTraces"]
+    m3["Idempotents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeRhamInvariants.WeightAdditivity](WeightAdditivity.lean) · [DeRhamInvariants.DimensionBounds](DimensionBounds.lean) · [AinfModules.RamifiedTowerTraces](../../../../Functoriality/SmallRank/PadicHodgeTheory/AinfModules/RamifiedTowerTraces.lean) · [DeRhamInvariants.Idempotents](Idempotents.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CharacterWeights | 1 | [DeRhamInvariants/Idempotents](Idempotents.lean) → [CharacterWeights/GaloisCosets](../CharacterWeights/GaloisCosets.lean) |
 | SolubleLayers | 1 | [DeRhamInvariants/Idempotents](Idempotents.lean) → [AnnulusCohomology/TeichmullerIdempotents](../../../SolubleLayers/AutomorphicForms/TwistFamilies/AnnulusCohomology/TeichmullerIdempotents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

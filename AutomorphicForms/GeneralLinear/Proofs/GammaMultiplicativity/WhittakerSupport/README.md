@@ -16,17 +16,51 @@ One exit from this directory is [AdditiveCharacter](AdditiveCharacter.lean), imp
 
 [WhittakerSupport/AdditiveCharacter](AdditiveCharacter.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L9) at line 9
+## Statement of `sup_one`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → AdditiveCharacterTrivialNearZero := by
-~~~
+In this directory, [WhittakerSupport.TypeRestriction](TypeRestriction.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L19) at line 19
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat → St_w0 := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( n \thinspace p : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{sup} \thinspace p \thinspace ( 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sup_one
+    {R : Type}
+    [CommRing R]
+    (n p : ℕ) :
+    sup p (1 : GL (Fin n) R) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedExponentRemoval"]
+    m1["TypeRestriction"]
+    m2["LowerBlockEmbedding"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GammaMultiplicativity.RamifiedExponentRemoval](../../../GammaMultiplicativity/RamifiedExponentRemoval.lean) · [WhittakerSupport.TypeRestriction](TypeRestriction.lean) · [InductiveStep.LowerBlockEmbedding](../InductiveStep/LowerBlockEmbedding.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [WhittakerSupport/AdditiveCharacter](AdditiveCharacter.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalLevelBound | 1 | [WhittakerSupport/Main](Main.lean) → [HeckeOperator/Dominance](../../LocalLevelBound/HeckeOperator/Dominance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

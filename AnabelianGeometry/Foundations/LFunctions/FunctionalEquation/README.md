@@ -16,17 +16,60 @@ One exit from this directory is [HeckeStatements](HeckeStatements.lean), importe
 
 [FunctionalEquation/HeckeStatements](HeckeStatements.lean) → [GaussSums/InverseProduct](../GaussSums/InverseProduct.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeStatements.lean](HeckeStatements.lean#L13) at line 13
+## Statement of `ne_top_of_below_ne_top`
 
-~~~lean
-def HeckeCharacterModConductor : Prop :=
-~~~
+In this directory, [FunctionalEquation.Tau](Tau.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsFrobeniusOverPlace (x : B.HPlace ka K) (g : HE.GK K) : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( h : \mathsf{HE} . \mathsf{below} \thinspace w \ne \top )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_top_of_below_ne_top
+    {K : Type}
+    [Field K]
+    (w : ValuationSubring (HE.Cl K))
+    (h : HE.below w ≠ ⊤) :
+    w ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorFunction"]
+    m1["Tau"]
+    m2["PlaceDegree"]
+    m3["Part03"]
+    m4["CommonRootTrace"]
+    m5["DegreeCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionalEquation.DivisorFunction](DivisorFunction.lean) · [FunctionalEquation.Tau](Tau.lean) · [GeometricTower.PlaceDegree](../GeometricTower/PlaceDegree.lean) · [FunctionalEquation.Part03](../../Assembly/FunctionalEquation/Part03.lean) · [PoleChebotarev.CommonRootTrace](../PoleChebotarev/CommonRootTrace.lean) · [FunctionFieldCharacters.DegreeCharacter](../../ClassFieldTheory/FunctionFieldCharacters/DegreeCharacter.lean)
 
 ## Files here
 
@@ -65,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootDuality | 5 | [FunctionalEquation/Defs](Defs.lean) → [RootDuality/PowerSumInjectivity](../RootDuality/PowerSumInjectivity.lean) |
 | SquareCongruence | 5 | [FunctionalEquation/RootStatements](RootStatements.lean) → [SquareCongruence/TwistedCongruence](../SquareCongruence/TwistedCongruence.lean) |
 | ArtinInduction | 4 | [FunctionalEquation/HeckeStatements](HeckeStatements.lean) → [ArtinInduction/CharacterFactorisation](../ArtinInduction/CharacterFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

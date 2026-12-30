@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [NumberFields/Main](Main.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `inducedParameter_ne_zero`
 
-~~~lean
-theorem everyPlaceFromTransfers [Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] : EveryPlaceFromTransfers := by
-~~~
+In this directory, [NumberFields.Tempered](Tempered.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L33) at line 33
+- $\lbrace x \thinspace y : \mathbf{N1} . \mathsf{Pt} \rbrace$
 
-~~~lean
-structure TransfersOverEveryField : Prop where
-~~~
+- $\lbrace s : \mathbf{N2} . G \rbrace$
+
+- $( o : \mathbf{N1} . \mathsf{Ov} \thinspace x \thinspace y \thinspace s )$
+
+- $( a : \mathbf{N1} . \mathsf{IrrF} \thinspace y \times \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `CharactersWithLocalConditions`, $\mathbf{N3}$ denotes `induceIndecomposable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N3} \thinspace x \thinspace y \thinspace s \thinspace a . 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inducedParameter_ne_zero
+    {x y : WeilDeligneTheory.Pt}
+    {s : CharactersWithLocalConditions.G}
+    (o : WeilDeligneTheory.Ov x y s)
+    (a : WeilDeligneTheory.IrrF y × ℝ) :
+    WeilDeligneTheory.induceIndecomposable x y s a.1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induction"]
+    m1["Tempered"]
+    m2["FinitePlaces"]
+    m3["Main"]
+    m4["Signs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NumberFields.Induction](Induction.lean) · [NumberFields.Tempered](Tempered.lean) · [NumberFields.FinitePlaces](FinitePlaces.lean) · [NumberFields.Main](Main.lean) · [NumberFields.Signs](Signs.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllWeights | 4 | [NumberFields/Main](Main.lean) → [Descent/Main](../../../AllWeights/AutomorphicForms/Descent/Main.lean) |
 | Conclusions | 1 | [NumberFields/Main](Main.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

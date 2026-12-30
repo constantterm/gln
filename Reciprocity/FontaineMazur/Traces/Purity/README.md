@@ -16,17 +16,50 @@ One exit from this directory is [Weights](Weights.lean), imported by [DeRham/Pur
 
 [Purity/Weights](Weights.lean) → [Purity/Weights](../../DeRham/Purity/Weights.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Weights.lean](Weights.lean#L193) at line 193
+## Statement of `exists_mul_den_eq`
 
-~~~lean
-theorem exists_sum : ∃ (bad weights : Finset ℕ) (τ : ℕ → Gal(Ω/ℚ) → PadicAlgCl ℓ),
-~~~
+In this directory, [Purity.WeilNumbers](WeilNumbers.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L144) at line 144
+- $\lbrace w : \mathbb{Q} \rbrace$
 
-~~~lean
-theorem integralTracesImplyPurity (U : UPlus) : IntegralTracesImplyPurity := by
-~~~
+- $( \mathsf{nonneg} : 0 \le w )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{N} , ( w : \mathbb{R} ) \cdot w . \mathsf{den} = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_den_eq
+    {w : ℚ}
+    (nonneg : 0 ≤ w) :
+    ∃ a : ℕ, (w : ℝ) * w.den = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["WeilNumbers"]
+    m2["Galois"]
+    m3["ElementarySymmetric"]
+    m4["LargestExponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Purity.WeilNumbers](WeilNumbers.lean) · [Character.Galois](../../Character/Galois.lean) · [Deficiency.ElementarySymmetric](../Deficiency/ElementarySymmetric.lean) · [Purity.LargestExponent](LargestExponent.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 1 | [Purity/Main](Main.lean) → [Twists/Purity](../../Automorphy/Galois/Twists/Purity.lean) |
 | DeRham | 1 | [Purity/Weights](Weights.lean) → [Purity/Weights](../../DeRham/Purity/Weights.lean) |
 | Results | 1 | [Purity/Main](Main.lean) → [SatoTateLaw/IntegralRepresentations](../../../../Results/Clauses/GaloisRepresentations/SatoTateLaw/IntegralRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [IntegrandExpansion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `one_len`
 
-~~~lean
-theorem expandA_holds : ArtinGalois.MeanValueTheory.ExpandA := fun hT =>
-~~~
+In this directory, [IntegrandExpansion.TermDifference](TermDifference.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOverSubsets.lean](SumOverSubsets.lean#L89) at line 89
+- $( i : W . \mathsf{Fam} )$
 
-~~~lean
-theorem ctx_of_legs (hT : MeanValueTheory.BasicEstimatesConjunction) (fabs : FactorConvergenceClaims.InteractionAbsolutelyConvergent) (fleg : FactorConvergenceClaims.LegSizeBounds) (c : Consts) (e₁ : ℝ)…
-~~~
+The conclusion is
+
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_len
+    (i : W.Fam) :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrandBound"]
+    m1["TermDifference"]
+    m2["SumOverSubsets"]
+    m3["PolynomialFamily"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IntegrandExpansion.IntegrandBound](IntegrandBound.lean) · [IntegrandExpansion.TermDifference](TermDifference.lean) · [IntegrandExpansion.SumOverSubsets](SumOverSubsets.lean) · [IntegralInterchange.PolynomialFamily](../IntegralInterchange/PolynomialFamily.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralInterchange | 2 | [IntegrandExpansion/SumOverSubsets](SumOverSubsets.lean) → [IntegralInterchange/ShiftedIntegrand](../IntegralInterchange/ShiftedIntegrand.lean) |
 | MeanValueAssembly | 1 | [IntegrandExpansion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | TruncationTail | 1 | [IntegrandExpansion/HolomorphicOperators](HolomorphicOperators.lean) → [TruncationTail/Differentiability](../TruncationTail/Differentiability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SliceAxis](SliceAxis.lean), imported by [Linear
 
 [InducedAxis/SliceAxis](SliceAxis.lean) → [FamilySlices/Existence](../../LinearMethod/FamilySlices/Existence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SliceAxis.lean](SliceAxis.lean#L17) at line 17
+## Statement of `mem_inducingSubgroup_iff`
 
-~~~lean
-theorem pro_p (hM : Main.LayerFamilies.AuxiliaryFamilyStatements) (j g) (hg : g ∈ M.S.kF) (e : M.S.act g j = j) : (M.Y.ψ j g).1 - 1 ∈ IsLocalRing.maximalIdeal M.Y.O := fun u => by
-~~~
+In this directory, [InducedAxis.InducedCharacter](InducedCharacter.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedCharacter.lean](InducedCharacter.lean#L119) at line 119
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem eq_charpolyRev_of_frobenius (hS : ArtinGalois.Fam.WeightRingProperties) {w Q} (h : G.A.IsInducedFrobeniusPolynomial c w Q) {v : ℕ → QPlace} (l : ∀ᶠ n in NatHyperfilter, ArtinGalois.Fam.Lies (v n…
-~~~
+- $( h : g \in M . S . \mathsf{kF} )$
+
+Here $\mathbf{N1}$ denotes `toAbsoluteGalois`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace J . p \thinspace g \in \mathsf{grpM} \thinspace G \leftrightarrow M . S . \mathsf{rot} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_inducingSubgroup_iff
+    {g}
+    (h : g ∈ M.S.kF) :
+    toAbsoluteGalois J.p g ∈ grpM G ↔ M.S.rot g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Axis"]
+    m1["InducedCharacter"]
+    m2["SliceAxis"]
+    m3["Existence"]
+    m4["LocalComponents"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LayerFamilies.Axis](../../Main/LayerFamilies/Axis.lean) · [InducedAxis.InducedCharacter](InducedCharacter.lean) · [InducedAxis.SliceAxis](SliceAxis.lean) · [FamilySlices.Existence](../../LinearMethod/FamilySlices/Existence.lean) · [InducedAxis.LocalComponents](../../LinearMethod/Families/InducedAxis/LocalComponents.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 2 | [InducedAxis/SliceAxis](SliceAxis.lean) → [FamilySlices/Existence](../../LinearMethod/FamilySlices/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

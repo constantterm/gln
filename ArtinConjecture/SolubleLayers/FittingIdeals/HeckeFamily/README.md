@@ -16,17 +16,50 @@ One exit from this directory is [GaloisProperties](GaloisProperties.lean), impor
 
 [HeckeFamily/GaloisProperties](GaloisProperties.lean) → [Main/Defs](../../Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisProperties.lean](GaloisProperties.lean#L25) at line 25
+## Statement of `Cyc.split`
 
-~~~lean
-theorem Statement.hasRho (h : Statement Y) : HasRho Y := ⟨h.1, h.a, h.b, h.d, h.e⟩
-~~~
+In this directory, [HeckeFamily.Rigidity](Rigidity.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L8) at line 8
+- $( \mathsf{hc} : \mathsf{Cyc} \thinspace \varepsilon \thinspace c )$
 
-~~~lean
-structure SliceOf where
-~~~
+- $( g : G )$
+
+The conclusion is
+
+$$
+\exists x \thinspace y , \varepsilon \thinspace x = \varepsilon \thinspace y \land g = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cyc.split
+    (hc : Cyc ε c)
+    (g : G) :
+    ∃ x y, ε x = ε y ∧ g = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Identities"]
+    m1["Rigidity"]
+    m2["Gluing"]
+    m3["InertPivot"]
+    m4["Descent"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Determinants.Identities](../../Algebra/Determinants/Identities.lean) · [HeckeFamily.Rigidity](Rigidity.lean) · [HeckeFamily.Gluing](Gluing.lean) · [FixedPrimes.InertPivot](../../LinearMethod/FixedPrimes/InertPivot.lean) · [BoundaryRing.Descent](../../LinearMethod/GaloisRepresentations/BoundaryRing/Descent.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundaryPoints | 3 | [HeckeFamily/Defs](Defs.lean) → [BoundaryPoints/Setting](../../BoundaryPoints/Setting.lean) |
 | GaloisFields | 2 | [HeckeFamily/GaloisProperties](GaloisProperties.lean) → [GermRepresentation/Crystalline](../../../GaloisFields/Families/GermRepresentation/Crystalline.lean) |
 | Algebra | 1 | [HeckeFamily/MatrixAlgebra](MatrixAlgebra.lean) → [Determinants/AbsolutelyIrreducible](../../Algebra/Determinants/AbsolutelyIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Factorisation](Factorisation.lean), imported by
 
 [WhittakerModel/Factorisation](Factorisation.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Factorisation.lean](Factorisation.lean#L11) at line 11
+## Statement of `emb_sup`
 
-~~~lean
-theorem main : JacquetFunctionals.St_k2 → ArchimedeanWhittaker.WhittakerFunctionalUniqueness₄ → ArchimedeanParameters.St_nz → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → FiniteAndInfiniteEle…
-~~~
+In this directory, [WhittakerModel.UnipotentEmbedding](UnipotentEmbedding.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanParameters.St_cls → ExistsArchimedeanWhittakerModel → ModelInfinitesimalCharacters → PrincipalSeriesModelExists := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sup} \thinspace 0 \thinspace ( \mathsf{emb} \thinspace e \thinspace y ) = e \thinspace ( \mathsf{sup} \thinspace 0 \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_sup
+    (y : GL (Fin n) R) :
+    sup 0 (emb e y) = e (sup 0 y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embeddings"]
+    m1["UnipotentEmbedding"]
+    m2["WhittakerNonvanishing"]
+    m3["EnumerationOfPlaces"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Admissibility.Embeddings](../Admissibility/Embeddings.lean) · [WhittakerModel.UnipotentEmbedding](UnipotentEmbedding.lean) · [WhittakerModel.WhittakerNonvanishing](WhittakerNonvanishing.lean) · [AdelicComparison.EnumerationOfPlaces](../AdelicComparison/EnumerationOfPlaces.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 4 | [WhittakerModel/Factorisation](Factorisation.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | LFunctions | 1 | [WhittakerModel/InducedModel](InducedModel.lean) → [ArchimedeanGodementJacquet/CuspidalClass](../../LFunctions/ArchimedeanGodementJacquet/CuspidalClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

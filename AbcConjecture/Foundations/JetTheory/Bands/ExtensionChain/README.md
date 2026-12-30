@@ -16,17 +16,50 @@ One exit from this directory is [Chain](Chain.lean), imported by [JetTheory/Band
 
 [ExtensionChain/Chain](Chain.lean) → [Bands/Enlargement](../Enlargement.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L52) at line 52
+## Statement of `exists_half_map`
 
-~~~lean
-theorem exists_over_chain (s : ℕ → BandedDegeneration K p) (E : ∀ n, Ext (s n).S (s (n + 1)).S)
-~~~
+In this directory, [ExtensionChain.Halves](Halves.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Halves.lean](Halves.lean#L45) at line 45
+- $( Q : \mathsf{Half} \thinspace a )$
 
-~~~lean
-theorem half_fixed (Q : Half a) (g : FinitaryGL p) (hg : coact g (eStar p 1) = eStar p 1) :
-~~~
+- $( i : \mathsf{EquivariantHom} \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+\exists Q^{\prime} : \mathsf{Half} \thinspace b , \forall v , Q^{\prime} . F \thinspace v = i . \mathsf{fil} \thinspace ( Q . F \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_half_map
+    (Q : Half a)
+    (i : EquivariantHom a b) :
+    ∃ Q' : Half b, ∀ v, Q'.F v = i.fil (Q.F v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepAdditivity"]
+    m1["Halves"]
+    m2["SmallFrames"]
+    m3["Degenerations"]
+    m4["Enlargement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Filtrations.StepAdditivity](../../../Preliminaries/Filtrations/StepAdditivity.lean) · [ExtensionChain.Halves](Halves.lean) · [FlatFamily.SmallFrames](../FlatFamily/SmallFrames.lean) · [Bands.Degenerations](../Degenerations.lean) · [Bands.Enlargement](../Enlargement.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Enlargement.lean | 2 | [ExtensionChain/Chain](Chain.lean) → [Bands/Enlargement](../Enlargement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

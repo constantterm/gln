@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AffineAction/Uni
 
 [RootTower/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `apply_mem_map_mulAut_iff`
 
-~~~lean
-theorem tw_of (ro : RootsMapOntoRoots) : SaturatedKernelRootTower := curveTowers_of_rootsMapOntoRoots (U.rootsOfFiniteOrder_of VirtuallySolubleAction.sectionsFoxVectorsFibres_holds (VirtuallySolubleActi…
-~~~
+In this directory, [RootTower.RootEquivariance](RootEquivariance.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootEquivariance.lean](RootEquivariance.lean#L64) at line 64
+- $\lbrace y : Y . Q \rbrace$
 
-~~~lean
-theorem tw_tr {r : ℕ} {c : Fin r → U} (h : SO.U.HasRootsOnCharacters U u B c) : SO.U.HasRootsOnCharacters (U.map κ.toMonoidHom) (κ * u * κ⁻¹) (B.map κ.toMonoidHom) fun i => ⟨κ (c i), (apply_mem_map_mulA…
-~~~
+The conclusion is
+
+$$
+\kappa \thinspace y \in U . \mathsf{map} \thinspace \kappa . \mathsf{toMonoidHom} \leftrightarrow y \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_map_mulAut_iff
+    {y : Y.Q} :
+    κ y ∈ U.map κ.toMonoidHom ↔ y ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferStatements"]
+    m1["RootEquivariance"]
+    m2["FrattiniQuotient"]
+    m3["OrthogonalWeightZero"]
+    m4["Subgroup"]
+    m5["RootsFromBelow"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineAction.TransferStatements](../../TransferStatements.lean) · [RootTower.RootEquivariance](RootEquivariance.lean) · [DerivedGroup.FrattiniQuotient](../../../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean) · [Roots.OrthogonalWeightZero](../../../WeightsOfLogarithms/Roots/OrthogonalWeightZero.lean) · [RootTower.Subgroup](Subgroup.lean) · [Restriction.RootsFromBelow](../Restriction/RootsFromBelow.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Nondegeneracy.lean | 1 | [RootTower/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
 | Restriction | 1 | [RootTower/RootEquivariance](RootEquivariance.lean) → [Restriction/RootsFromBelow](../Restriction/RootsFromBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

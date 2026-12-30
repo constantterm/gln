@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [Jacobian/Main](Main.lean) → [Prym/TorsionClasses](../../../../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `support_dzBar_subset_tsupport`
 
-~~~lean
-theorem Abel.done [UptoEnergy] : Abel.Stages where
-~~~
+In this directory, [Jacobian.WeylLemma](WeylLemma.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodMatrices.lean](PeriodMatrices.lean#L13) at line 13
+- $\lbrace \theta : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-def genus : ℕ := Module.finrank ℂ (Submodule.span ℂ {a | ∀ P, S.HolAt 1 a P})
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{support} \thinspace ( \mathsf{dzBar} \thinspace \theta ) \subseteq \mathsf{tsupport} \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_dzBar_subset_tsupport
+    {θ : ℂ → ℂ} :
+    Function.support (dzBar θ) ⊆ tsupport θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["WeylLemma"]
+    m2["CauchyKernel"]
+    m3["Gluing"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Jacobian.Statements](Statements.lean) · [Jacobian.WeylLemma](WeylLemma.lean) · [WeylLemma.CauchyKernel](WeylLemma/CauchyKernel.lean) · [WeylLemma.Gluing](WeylLemma/Gluing.lean) · [Jacobian.Main](Main.lean)
 
 ## Subdirectories
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 5 | [Jacobian/Main](Main.lean) → [Prym/TorsionClasses](../../../../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Weights](Weights.lean), imported by [Representa
 
 [Assembly/Weights](Weights.lean) → [UniformAction/PointOperator](../../RepresentationDeformations/UniformAction/PointOperator.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Weights.lean](Weights.lean#L97) at line 97
+## Statement of `sen_iff_sen_repExtendByOne_atEveryPrime`
 
-~~~lean
-theorem ws_and_wr_of_ev_pt_wi_atEveryPrime : PlaceValuesAndConjugacyAtEveryPrime → UnramifiedCoordinateExistsAtEveryPrime → ShiftInvarianceOverLineAtEveryPrime → SenPolynomialConstantAtEveryPrime ∧ Shif…
-~~~
+In this directory, [Assembly.ClosedFieldFrame](ClosedFieldFrame.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace F \thinspace X . \Omega ]$
 
-~~~lean
-theorem senTheorem_head_atEveryPrime : ProPGrothendieck.SenPolynomialConstantAtEveryPrime ∧ ProPGrothendieck.ExistsDistinctHodgeTateWeightsInfiniteOrderAtEveryPrime := ⟨(ws_and_wr_of_ev_pt_wi_atEveryPri…
-~~~
+- $( h : ( \top : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace F ) . \mathsf{FG} )$
+
+- $( V : X . \mathsf{ValuationRings} )$
+
+- $( \Theta )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `SenAtEveryPrime`, $\mathbf{N4}$ denotes `IsSenOperatorAtValuationAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p \thinspace \rho \thinspace V \thinspace \Theta \leftrightarrow X . \mathbf{N4} \thinspace ( \mathsf{repExtendByOne} \thinspace \rho ) \thinspace V \thinspace \Theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sen_iff_sen_repExtendByOne_atEveryPrime
+    [Algebra.IsAlgebraic F X.Ω]
+    (h : (⊤ : IntermediateField ℚ_[p] F).FG)
+    (V : X.ValuationRings)
+    (Θ) :
+    SenAtEveryPrime p ρ V Θ ↔ X.IsSenOperatorAtValuationAtEveryPrime (repExtendByOne ρ) V Θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.Assembly.ClosedFieldFrame"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.Surface<br/>GroupActions.SenTheory.Assembly.ClosedFieldFrame"]
+    m3["Weights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [Assembly.ClosedFieldFrame](ClosedFieldFrame.lean) · [Assembly.ClosedFieldFrame](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Assembly/ClosedFieldFrame.lean) · [Assembly.Weights](Weights.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RepresentationDeformations | 2 | [Assembly/Main](Main.lean) → [PolynomialFunctions/OrbitBound](../../RepresentationDeformations/PolynomialFunctions/OrbitBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

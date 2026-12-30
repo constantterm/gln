@@ -16,17 +16,47 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [AbsoluteGr
 
 [CharacteristicP/Theorem](Theorem.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L14) at line 14
+## Statement of `em_mem_Lsub`
 
-~~~lean
-theorem charP_tilt_descent_basis : CharPNormalCosetFamily := by
-~~~
+In this directory, [CharacteristicP.LaurentFields](LaurentFields.lean#L333) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decompletion/Main.lean](Decompletion/Main.lean#L35) at line 35
+- $\lbrace y : \mathsf{Cb} \rbrace$
 
-~~~lean
-theorem ln_lin (hp3 : 3 ≤ p) (TD : CyclotomicTiltData p Cb) (hEm : normFieldLevelProps p TD)
-~~~
+Here $\mathbf{N1}$ denotes `uniformizerLaurentSubring`, $\mathbf{N2}$ denotes `isUniformizerLaurentPoly`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} \thinspace \mathsf{TD} \thinspace m \leftrightarrow \mathbf{N2} \thinspace \mathsf{TD} \thinspace m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_mem_Lsub
+    {y : Cb} :
+    y ∈ uniformizerLaurentSubring TD m ↔ isUniformizerLaurentPoly TD m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LaurentFields"]
+    m2["Main"]
+    m3["LaurentDensity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharacteristicP.Statement](Statement.lean) · [CharacteristicP.LaurentFields](LaurentFields.lean) · [CyclotomicKernelFixedField.Main](../CyclotomicKernelFixedField/Main.lean) · [CharacteristicP.LaurentDensity](LaurentDensity.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorSurfaceGroup | 1 | [CharacteristicP/OpenSubgroups](OpenSubgroups.lean) → [FreeCover/SpecialLiftConjugates](../../SenOperatorSurfaceGroup/FreeCover/SpecialLiftConjugates.lean) |
 | SingleWeightOne | 1 | [CharacteristicP/Theorem](Theorem.lean) → [TateBound/Frames](../../SingleWeightOne/TateBound/Frames.lean) |
 | Theorems.lean | 1 | [CharacteristicP/Theorem](Theorem.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

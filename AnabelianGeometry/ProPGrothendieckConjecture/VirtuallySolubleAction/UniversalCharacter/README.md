@@ -16,17 +16,47 @@ One exit from this directory is [DeckGroupFaithful](DeckGroupFaithful.lean), imp
 
 [UniversalCharacter/DeckGroupFaithful](DeckGroupFaithful.lean) → [OuterAutomorphisms/GradedPairs](../../InfiniteGeometricImage/OuterAutomorphisms/GradedPairs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeckGroupFaithful.lean](DeckGroupFaithful.lean#L81) at line 81
+## Statement of `Br_ne_zero_iff_exists_value_ne_zero`
 
-~~~lean
-theorem deepGroupProperties_holds : DeepGroupProperties := by
-~~~
+In this directory, [UniversalCharacter.ValueSpan](ValueSpan.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionRing.lean](FunctionRing.lean#L50) at line 50
+- $\lbrace f : \mathsf{Br} \thinspace p \thinspace V \rbrace$
 
-~~~lean
-theorem boundedRingNoetherianFactorial_holds : BoundedRingNoetherianFactorial := by
-~~~
+The conclusion is
+
+$$
+f \ne 0 \leftrightarrow \exists \Psi , \mathsf{vl} \thinspace \Psi \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Br_ne_zero_iff_exists_value_ne_zero
+    {f : Br p V} :
+    f ≠ 0 ↔ ∃ Ψ, vl Ψ f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ValueSpan"]
+    m2["Sections"]
+    m3["Part02"]
+    m4["BoundedFunctionRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UniversalCharacter.Basic](Basic.lean) · [UniversalCharacter.ValueSpan](ValueSpan.lean) · [UniversalCharacter.Sections](Sections.lean) · [Steps.Part02](../../InfiniteGeometricImage/PairingFamilies/Steps/Part02.lean) · [Cocycles.BoundedFunctionRing](../BoundedFunctions/Cocycles/BoundedFunctionRing.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JumpDivisors | 32 | [UniversalCharacter/Basic](Basic.lean) → [JumpDivisors/WallsPart02](../JumpDivisors/WallsPart02.lean) |
 | TriangularCocycles | 13 | [UniversalCharacter/HomologyLemmas](HomologyLemmas.lean) → [TriangularCocycles/Main](../TriangularCocycles/Main.lean) |
 | CocyclePaths | 11 | [UniversalCharacter/Basic](Basic.lean) → [CocyclePaths/FormOffWalls](../CocyclePaths/FormOffWalls.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

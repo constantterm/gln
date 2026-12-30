@@ -16,17 +16,50 @@ One exit from this directory is [FlatModuleNumbers/Defs](FlatModuleNumbers/Defs.
 
 [FlatModuleNumbers/Defs](FlatModuleNumbers/Defs.lean) → [Product/GradedModules](../Product/GradedModules.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatModuleNumbers/Defs.lean](FlatModuleNumbers/Defs.lean#L35) at line 35
+## Statement of `exists_unshift`
 
-~~~lean
-theorem Weights.Hom.sec_sub (f : M'.Hom M) {a b : M'.nef} {s} (h : s ∈ M'.sec (b - a)) : f.ring s ∈ M.sec (f.up b - f.up a) := by
-~~~
+In this subtree, [IntersectionNumbers.HilbertDerivatives](IntersectionNumbers/HilbertDerivatives.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankFunctions/Main.lean](RankFunctions/Main.lean#L40) at line 40
+- $( h : p \in \mathsf{poly} \thinspace n )$
 
-~~~lean
-theorem State.exists_good (ρ : State M R e) (p : P.Good) :
-~~~
+- $( x )$
+
+The conclusion is
+
+$$
+\exists q \in \mathsf{poly} \thinspace n , \forall a , q \thinspace ( a + x ) = p \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unshift
+    (h : p ∈ poly n)
+    (x) :
+    ∃ q ∈ poly n, ∀ a, q (a + x) = p a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericColength"]
+    m1["HilbertDerivatives"]
+    m2["Cokernel"]
+    m3["LocalUnits"]
+    m4["RegularSequence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[IntersectionNumbers.GenericColength](IntersectionNumbers/GenericColength.lean) · [IntersectionNumbers.HilbertDerivatives](IntersectionNumbers/HilbertDerivatives.lean) · [IntersectionNumbers.Cokernel](IntersectionNumbers/Cokernel.lean) · [IntersectionNumbers.LocalUnits](IntersectionNumbers/LocalUnits.lean) · [IntersectionNumbers.RegularSequence](IntersectionNumbers/RegularSequence.lean)
 
 ## Subdirectories
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntersectionNumber | 3 | [FlatModuleNumbers/Linearity](FlatModuleNumbers/Linearity.lean) → [IntersectionNumber/Main](../IntersectionNumber/Main.lean) |
 | SteinbergForms | 3 | [Curves/Length](Length.lean) → [Lifting/Statements](../../../SteinbergForms/Lifting/Statements.lean) |
 | IntersectionForm | 2 | [TopIntersection/Main](TopIntersection/Main.lean) → [Quotient/SurfaceForm](../IntersectionForm/Quotient/SurfaceForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

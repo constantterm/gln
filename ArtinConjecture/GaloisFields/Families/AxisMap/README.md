@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [AxisMap/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `heckeOperatorValue_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.baseChange_family_maps_to_axis_holds : ArtinGalois.Fam.SecondAxisImplication := by
-~~~
+In this directory, [AxisMap.HeckeAlgebraMap](HeckeAlgebraMap.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletedGroupRings.lean](CompletedGroupRings.lean#L168) at line 168
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace \mathsf{K2} )$
 
-~~~lean
-theorem ev_ext [IsTopologicalGroup G] [CompactSpace G] {x y : ArtinSoluble.Iwasawa O G}
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `heckeOperatorValue`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace A \thinspace c \thinspace w \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeOperatorValue_zero
+    (w : RamanujanSelberg.Pl K2) :
+    heckeOperatorValue A c w 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletedGroupRings"]
+    m1["HeckeAlgebraMap"]
+    m2["ArithmeticFrobenius"]
+    m3["UnitaryHalfTwist"]
+    m4["Evaluation"]
+    m5["IntermediateFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AxisMap.CompletedGroupRings](CompletedGroupRings.lean) · [AxisMap.HeckeAlgebraMap](HeckeAlgebraMap.lean) · [Lefschetz.ArithmeticFrobenius](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/ArithmeticFrobenius.lean) · [ComplexMultiplication.UnitaryHalfTwist](../../../../Functoriality/SmallRank/EllipticCurves/ComplexMultiplication/UnitaryHalfTwist.lean) · [AxisMap.Evaluation](Evaluation.lean) · [LargeScalars.IntermediateFields](../../Assembly/LargeScalars/IntermediateFields.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxisConstruction | 1 | [AxisMap/BasePointCharacter](BasePointCharacter.lean) → [AxisConstruction/BasePointTrivialCharacter](../AxisConstruction/BasePointTrivialCharacter.lean) |
 | CentralCharacter | 1 | [AxisMap/Evaluation](Evaluation.lean) → [CentralCharacter/FrobeniusValues](../CentralCharacter/FrobeniusValues.lean) |
 | CentralCharacterAvatars | 1 | [AxisMap/Evaluation](Evaluation.lean) → [CentralCharacterAvatars/Uniqueness](../CentralCharacterAvatars/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

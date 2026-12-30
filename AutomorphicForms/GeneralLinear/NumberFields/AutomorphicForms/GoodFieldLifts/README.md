@@ -16,17 +16,52 @@ One exit from this directory is [ExponentsAtInfinity](ExponentsAtInfinity.lean),
 
 [GoodFieldLifts/ExponentsAtInfinity](ExponentsAtInfinity.lean) → [LanglandsGroup/InfinitePlaces](../../Statements/LanglandsGroup/InfinitePlaces.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentsAtInfinity.lean](ExponentsAtInfinity.lean#L28) at line 28
+## Statement of `eW_pow_eq_eW_mul`
 
-~~~lean
-theorem s_infty : St_infty := by
-~~~
+In this directory, [GoodFieldLifts.ExponentsAtInfinity](ExponentsAtInfinity.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lifts.lean](Lifts.lean#L4) at line 4
+- $( \zeta : \mathbb{C} )$
 
-~~~lean
-theorem GeneralLinearForms.GoodFieldModel.s_lifts : GeneralLinearForms.GoodFieldModel.St_lifts := GeneralLinearForms.GoodFieldModel.s_lifts_of GeneralLinearForms.GoodFieldModel.s_fun
-~~~
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{eW} \thinspace \zeta^{k} = \mathsf{eW} \thinspace ( k \cdot \zeta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eW_pow_eq_eW_mul
+    (ζ : ℂ)
+    (k : ℕ) :
+    eW ζ ^ k = eW (k * ζ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroup"]
+    m1["ExponentsAtInfinity"]
+    m2["SatakeLemmas"]
+    m3["Exponents"]
+    m4["InfinitePlaces"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.WeilGroup](../ArchimedeanParameters/WeilGroup.lean) · [GoodFieldLifts.ExponentsAtInfinity](ExponentsAtInfinity.lean) · [AsaiLifts.SatakeLemmas](../AsaiLifts/SatakeLemmas.lean) · [Artin.Exponents](../../../Assembly/Artin/Exponents.lean) · [LanglandsGroup.InfinitePlaces](../../Statements/LanglandsGroup/InfinitePlaces.lean) · [GoodFieldLocal.Main](../GoodFieldLocal/Main.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GoodFieldLocal | 6 | [GoodFieldLifts/ExponentsAtInfinity](ExponentsAtInfinity.lean) → [GoodFieldLocal/Main](../GoodFieldLocal/Main.lean) |
 | Statements | 1 | [GoodFieldLifts/ExponentsAtInfinity](ExponentsAtInfinity.lean) → [LanglandsGroup/InfinitePlaces](../../Statements/LanglandsGroup/InfinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

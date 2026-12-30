@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Reduc
 
 [AbelianIntegrals/Main](Main.lean) → [ReductionToIrreducible/StableProjector](../ReductionToIrreducible/StableProjector.lean) → … 2 modules … → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_from`
 
-~~~lean
-theorem AlmostIntegral.isAlgebraic {u : K⟦X⟧} (h : AlmostIntegral u) (hd : IsAlgebraic K[X] (PowerSeries.derivative u)) : IsAlgebraic K[X] u := by
-~~~
+In this directory, [AbelianIntegrals.LowestTerms](LowestTerms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralDivisorWeights.lean](GeneralDivisorWeights.lean#L103) at line 103
+- $( o : \mathsf{MonomialOrder} \thinspace \sigma )$
 
-~~~lean
-theorem coeff_newton_single (n : ℕ) : coeff (.single 0 n) (newton K (g + 1)) = if n = 0 then 0 else 1 := by
-~~~
+- $( h : f \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \alpha , \mathsf{coeff} \thinspace \alpha \thinspace f \ne 0 \land \mathsf{From} \thinspace o \thinspace f \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_from
+    (o : MonomialOrder σ)
+    (h : f ≠ 0) :
+    ∃ α, coeff α f ≠ 0 ∧ From o f α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowestTerms"]
+    m1["AuxiliaryFunction"]
+    m2["ChudnovskyCriterion"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[AbelianIntegrals.LowestTerms](LowestTerms.lean) · [AbelianIntegrals.AuxiliaryFunction](AuxiliaryFunction.lean) · [AbelianIntegrals.ChudnovskyCriterion](ChudnovskyCriterion.lean)
 
 ## Subdirectories
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReductionToIrreducible | 1 | [AbelianIntegrals/Main](Main.lean) → [ReductionToIrreducible/StableProjector](../ReductionToIrreducible/StableProjector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

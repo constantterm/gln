@@ -16,17 +16,50 @@ One exit from this directory is [WeilPairingDefs](WeilPairingDefs.lean), importe
 
 [TateModule/WeilPairingDefs](WeilPairingDefs.lean) → [CurveStatements/TorsionPerfectnessResidues](../CurveStatements/TorsionPerfectnessResidues.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilPairingDefs.lean](WeilPairingDefs.lean#L10) at line 10
+## Statement of `torsionCombination_zero`
 
-~~~lean
-def TateModuleWeilPairingData : Prop := ∀ (k F K F' : Type) [Field k] [IsAlgClosed k] [Field F] [Field K]
-~~~
+In this directory, [TateModule.CompatibleBases](CompatibleBases.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EndomorphismMatrices.lean](EndomorphismMatrices.lean#L151) at line 151
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem tateEndMatrix_id (φ : TateMod K F p ≃+ (ι → ℤ_[p])) (T : TateMod K F p →+ TateMod K F p)
-~~~
+- $( u : \iota \to \mathsf{PicardZero} \thinspace K \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `TorsionCombination`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace n \thinspace u \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionCombination_zero
+    (n : ℕ)
+    (u : ι → PicardZero K F) :
+    TorsionCombination p n u 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndomorphismMatrices"]
+    m1["CompatibleBases"]
+    m2["Basis"]
+    m3["TateBasis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateModule.EndomorphismMatrices](EndomorphismMatrices.lean) · [TateModule.CompatibleBases](CompatibleBases.lean) · [TateModule.Basis](Basis.lean) · [QuotientCurve.TateBasis](../../FunctionFields/QuotientCurve/TateBasis.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilPairing | 2 | [TateModule/EndomorphismMatrices](EndomorphismMatrices.lean) → [WeilPairing/GaloisEquivariance02](../WeilPairing/GaloisEquivariance02.lean) |
 | ConstantExtension | 1 | [TateModule/PairingDataFromCount](PairingDataFromCount.lean) → [ConstantExtension/GenusLemmas](../ConstantExtension/GenusLemmas.lean) |
 | CurveStatements | 1 | [TateModule/WeilPairingDefs](WeilPairingDefs.lean) → [CurveStatements/TorsionPerfectnessResidues](../CurveStatements/TorsionPerfectnessResidues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

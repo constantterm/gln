@@ -16,17 +16,45 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Abe
 
 [Parts/Part02](Part02.lean) → [AbelianFamily/ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L136) at line 136
+## Statement of `parts_lemma41`
 
-~~~lean
-theorem towerStmt : ApproximatingTowers := by
-~~~
+In this directory, [Parts.Part03](Part03.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L191) at line 191
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem parts_lemma35 (c B n : ℕ) : ∃ K0, ∀ κ ≥ K0, 2 ≤ κ ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{PartsDef18} \thinspace ( - P ) = \mathsf{PartsDef18} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parts_lemma41
+    (P : MvPolynomial σ ℤ) :
+    PartsDef18 (-P) = PartsDef18 P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticLemmas"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["Presentation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianFamily.ArithmeticLemmas](../Statements/AbelianFamily/ArithmeticLemmas.lean) · [Parts.Part03](Part03.lean) · [Parts.Part02](Part02.lean) · [Sheets.Presentation](../Curves/Sheets/Presentation.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Parts/Part02](Part02.lean) → [AbelianFamily/ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) |
 | Curves | 1 | [Parts/Part03](Part03.lean) → [Sheets/Presentation](../Curves/Sheets/Presentation.lean) |
 | Heights | 1 | [Parts/Part02](Part02.lean) → [TruncatedSeries/Presentation](../Heights/TruncatedSeries/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

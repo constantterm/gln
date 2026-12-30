@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [Example/Statement](Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L7) at line 7
+## Statement of `sign_eq_one`
 
-~~~lean
-def FullCurveTheorem : Prop :=
-~~~
+In this directory, [Example.Burau](Burau.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L30) at line 30
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem towerExistenceTheorem : TowerExistenceTheorem :=
-~~~
+The conclusion is
+
+$$
+( \mathsf{colouring} \thinspace p \thinspace x ) . \mathsf{sign} = 1 \leftrightarrow x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sign_eq_one
+    {x} :
+    (colouring p x).sign = 1 ↔ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineSteps"]
+    m1["Burau"]
+    m2["Birman"]
+    m3["Conclusion"]
+    m4["TripleCover"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Example.LineSteps](LineSteps.lean) · [Example.Burau](Burau.lean) · [LGroup.Birman](../../TeichmullerForms/LGroup/Birman.lean) · [Example.Conclusion](Conclusion.lean) · [AsymmetricCurves.TripleCover](../Exact/AsymmetricCurves/TripleCover.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Exact | 7 | [Example/Conclusion](Conclusion.lean) → [AsymmetricCurves/Existence](../Exact/AsymmetricCurves/Existence.lean) |
 | Results | 2 | [Example/Conclusion](Conclusion.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

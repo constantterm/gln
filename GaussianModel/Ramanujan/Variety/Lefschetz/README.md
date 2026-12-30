@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [Laminations/Prod
 
 [Lefschetz/Main](Main.lean) → [Product/Main](../../Laminations/Product/Main.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `LocalWeakLefschetz.exists_thickening`
 
-~~~lean
-theorem WeakLefschetz₃.fibre [(X.extend K).Integral] (w : X.WeakLefschetz₃ I) {P : Variety k} [P.Projective] {ι : Type} (F : P.Family ι) (a : ι → K)
-~~~
+In this directory, [Lefschetz.WeakLefschetz](WeakLefschetz.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L82) at line 82
+- $( w : M . \mathbf{N1} \thinspace I )$
 
-~~~lean
-theorem WeakLefschetz₃.prod (w : X.WeakLefschetz₃ I) (w' : Y.WeakLefschetz₃ J) : (X.prod Y).WeakLefschetz₃ (I.map (X.fst Y).ring ⊔ J.map (X.snd Y).ring) := by
-~~~
+- $( g : X . G )$
+
+Here $\mathbf{N1}$ denotes `LocalWeakLefschetz`.
+
+The conclusion is
+
+$$
+\exists n , \forall F \in M . \mathsf{formalDeg} \thinspace I \thinspace g , F . 1 \thinspace n = 0 \to F = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LocalWeakLefschetz.exists_thickening
+    (w : M.LocalWeakLefschetz I)
+    (g : X.G) :
+    ∃ n, ∀ F ∈ M.formalDeg I g, F.1 n = 0 → F = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinRees"]
+    m1["Lefschetz.WeakLefschetz"]
+    m2["Pullback"]
+    m3["LargeDegrees"]
+    m4["Product"]
+    m5["Sheaf.WeakLefschetz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lefschetz.ArtinRees](ArtinRees.lean) · [Lefschetz.WeakLefschetz](WeakLefschetz.lean) · [Lefschetz.Pullback](Pullback.lean) · [Points.LargeDegrees](../Points/LargeDegrees.lean) · [Lefschetz.Product](Product.lean) · [Sheaf.WeakLefschetz](../../Sheaf/WeakLefschetz.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laminations | 3 | [Lefschetz/Main](Main.lean) → [Product/Main](../../Laminations/Product/Main.lean) |
 | Averaging | 2 | [Lefschetz/Basic](Basic.lean) → [DescentVariety/Defs](../../Averaging/DescentVariety/Defs.lean) |
 | Sheaf | 2 | [Lefschetz/WeakLefschetz](WeakLefschetz.lean) → [Sheaf/WeakLefschetz](../../Sheaf/WeakLefschetz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

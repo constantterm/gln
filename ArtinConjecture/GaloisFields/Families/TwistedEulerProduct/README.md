@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TwistedEulerProduct/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exists_out`
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedEulerPolynomials₂.n_join_holds : ArtinGalois.Fam.TwistedEulerPolynomials₂.N_join := by
-~~~
+In this directory, [TwistedEulerProduct.CyclicCharacters](CyclicCharacters.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( \mathsf{hc} : \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{CycExt} \thinspace f \thinspace K \thinspace K^{\prime} )$
 
-~~~lean
-abbrev ChK (K K' : Fld) : Type := {η : Gal K →* ℂˣ // ∀ g : Gal K, g.1 ∈ Gal K' → η g = 1}
-~~~
+- $( \mathsf{hf} : f \ne 1 )$
+
+The conclusion is
+
+$$
+\exists s \in \mathsf{Gal} \thinspace K , s \notin \mathsf{Gal} \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_out
+    (hc : ArtinGalois.Data.CycExt f K K')
+    (hf : f ≠ 1) :
+    ∃ s ∈ Gal K, s ∉ Gal K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckePolynomial"]
+    m1["CyclicCharacters"]
+    m2["PlacesBelow"]
+    m3["CharacterTwists"]
+    m4["InertiaAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TwistedEulerProduct.HeckePolynomial](HeckePolynomial.lean) · [TwistedEulerProduct.CyclicCharacters](CyclicCharacters.lean) · [FormBaseChange.PlacesBelow](../FormBaseChange/PlacesBelow.lean) · [CyclicDescent.CharacterTwists](../../AutomorphicForms/CyclicDescent/CharacterTwists.lean) · [TwistedEulerProduct.InertiaAction](InertiaAction.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RamifiedDescent | 2 | [TwistedEulerProduct/Statement](Statement.lean) → [RamifiedDescent/LocalProduct](../RamifiedDescent/LocalProduct.lean) |
 | SolubleLayers | 2 | [TwistedEulerProduct/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Statements | 1 | [TwistedEulerProduct/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

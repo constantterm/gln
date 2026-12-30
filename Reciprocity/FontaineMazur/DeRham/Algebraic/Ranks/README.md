@@ -16,17 +16,45 @@ One exit from this directory is [Existence](Existence.lean), imported by [Algebr
 
 [Ranks/Existence](Existence.lean) → [Poles/CommonPoles](../Poles/CommonPoles.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L21) at line 21
+## Statement of `mem_ker_modulo`
 
-~~~lean
-theorem exists_ranks (R : Rep) (k : ℕ) : ∃ C : ℕ, ∀ {n m D β : ℕ} {Λ J Q : ℝ} {Ψ Ψ' : Set (ZMod (R.ℓ ^ n))}
-~~~
+In this directory, [Ranks.SeedPolynomials](SeedPolynomials.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace I \thinspace v \rbrace$
 
-~~~lean
-structure AreRanks (Big : ℕ → ℕ → ℤ → Prop) (s : Finset ℕ) (F : ℕ → Ideal ℤ[X]) (D β Y : ℕ) (w K : ℝ) :
-~~~
+The conclusion is
+
+$$
+v \in ( c . \mathsf{modulo} \thinspace I ) . \mathsf{ker} \leftrightarrow \forall x , c . \kappa \thinspace ( v \thinspace x ) \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker_modulo
+    {I v} :
+    v ∈ (c.modulo I).ker ↔ ∀ x, c.κ (v x) ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SeedPolynomials"]
+    m2["TraceAtPrimePowers"]
+    m3["LargeRankPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ranks.Defs](Defs.lean) · [Ranks.SeedPolynomials](SeedPolynomials.lean) · [Boxes.TraceAtPrimePowers](../Boxes/TraceAtPrimePowers.lean) · [Ranks.LargeRankPoints](LargeRankPoints.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Roots | 2 | [Ranks/Defs](Defs.lean) → [Roots/Main](../Roots/Main.lean) |
 | Boxes | 1 | [Ranks/RankOnBoxIdeal](RankOnBoxIdeal.lean) → [Boxes/RelativeDimension](../Boxes/RelativeDimension.lean) |
 | Poles | 1 | [Ranks/Existence](Existence.lean) → [Poles/CommonPoles](../Poles/CommonPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

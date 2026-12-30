@@ -16,17 +16,46 @@ One exit from this directory is [CountableDescent](CountableDescent.lean), impor
 
 [Affinoids/CountableDescent](CountableDescent.lean) → [Covers/Raynaud](../../PadicSection/Covers/Raynaud.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CountableDescent.lean](CountableDescent.lean#L108) at line 108
+## Statement of `r0_b`
 
-~~~lean
-theorem r0_holds : R0 := by
-~~~
+In this directory, [Affinoids.CountableDescent](CountableDescent.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReductionSteps.lean](ReductionSteps.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `DivisorDivisibleBy`.
 
-~~~lean
-def IsReductionMap {K E : Type} [NormedField K] [Field E] (r : K → E) : Prop := (∀ a b, ‖a‖ ≤ 1 → ‖b‖ ≤ 1 → r (a + b) = r a + r b ∧ r (a * b) = r a * r b ∧ (r a = 0 ↔ ‖a‖ < 1)) ∧ ∀ z, ∃ a, ‖a‖ ≤ 1 ∧ r a…
-~~~
+The conclusion is
+
+$$
+\exists f : \mathsf{Fin} \thinspace ( \mathsf{gen} \thinspace k \thinspace M + \mathsf{gen} \thinspace k \thinspace M ) \to M , \mathsf{Ind} \thinspace l \thinspace f \land \forall j , \mathbf{N1} \thinspace k \thinspace l \thinspace ( f \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r0_b :
+    ∃ f : Fin (gen k M + gen k M) → M, Ind l f ∧ ∀ j, DivisorDivisibleBy k l (f j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionSteps"]
+    m1["CountableDescent"]
+    m2["ConstantFieldExtension"]
+    m3["RiemannRoch"]
+    m4["Raynaud"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Affinoids.ReductionSteps](ReductionSteps.lean) · [Affinoids.CountableDescent](CountableDescent.lean) · [FunctionFields.ConstantFieldExtension](../../AbsoluteGrothendieckConjecture/FunctionFields/ConstantFieldExtension.lean) · [FunctionFields.RiemannRoch](../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannRoch.lean) · [Covers.Raynaud](../../PadicSection/Covers/Raynaud.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicSection | 1 | [Affinoids/CountableDescent](CountableDescent.lean) → [Covers/Raynaud](../../PadicSection/Covers/Raynaud.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

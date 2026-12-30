@@ -16,17 +16,45 @@ One exit from this directory is [ComplexPair](ComplexPair.lean), imported by [Li
 
 [CechComplexes/ComplexPair](ComplexPair.lean) → [GaloisRepresentations/Stalk](../../LinearMethod/GaloisRepresentations/Stalk.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexPair.lean](ComplexPair.lean#L50) at line 50
+## Statement of `Datum.mem_faceIndexUnion`
 
-~~~lean
-theorem raw_triangle_Y (t) : ((D.tri (.hat u f S)).Y t).Raw p := (h.liftedQuot hS hM t).raw (h.quasiIso_coker_res hS t)
-~~~
+In this directory, [CechComplexes.Defs](Defs.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BundleFamily.lean](BundleFamily.lean#L84) at line 84
+- $\lbrace q \rbrace$
 
-~~~lean
-theorem glue_hyp (lam : ℤ_[p]ˣ) : Glue.Family.Hyp (F := D.frame X.n lam) (C.glue K) p := C.bundles.glue_hyp K lam
-~~~
+The conclusion is
+
+$$
+q \in a . \mathsf{faceIndexUnion} \thinspace I \leftrightarrow \exists i \in I . \mathsf{set} , q \in a . Q \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Datum.mem_faceIndexUnion
+    {q} :
+    q ∈ a.faceIndexUnion I ↔ ∃ i ∈ I.set, q ∈ a.Q i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Defs"]
+    m2["TwoTermComplexes"]
+    m3["Triangles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CechComplexes.Sections](Sections.lean) · [CechComplexes.Defs](Defs.lean) · [Cech.TwoTermComplexes](../../Algebra/Cech/TwoTermComplexes.lean) · [CechComplexes.Triangles](Triangles.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 2 | [CechComplexes/BundleFamily](BundleFamily.lean) → [Complexes/CohenMacaulayCoefficients](../Complexes/CohenMacaulayCoefficients.lean) |
 | StrictSystems | 2 | [CechComplexes/ComplexPair](ComplexPair.lean) → [StrictSystems/PairExistence](../StrictSystems/PairExistence.lean) |
 | AllFields | 1 | [CechComplexes/Nakayama](Nakayama.lean) → [FarrellTheorem/Higman](../../../AllFields/SphereSpectrum/SmithTheory/FarrellTheorem/Higman.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

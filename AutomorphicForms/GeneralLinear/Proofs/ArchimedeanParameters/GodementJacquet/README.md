@@ -16,17 +16,59 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [GodementJacquet/CompactSupport](CompactSupport.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L8) at line 8
+## Statement of `id_right`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → CompactSupportZetaEntireNonzero := by
-~~~
+In this directory, [GodementJacquet.EntireQuotient](EntireQuotient.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalEquation.lean](LocalEquation.lean#L11) at line 11
+- $\lbrace f \thinspace g : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : ArchimedeanModels.MellinZetaFunctionalEquation → ArchimedeanWhittakerIntegrals.St_kl → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → InfinitePlacesFunctionalEquation := by
-~~~
+- $( \mathsf{hf} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
+
+- $( \mathsf{hg} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace g )$
+
+- $( \sigma : \mathbb{R} )$
+
+- $( h : \forall s : \mathbb{C} , \sigma \lt s . \mathsf{re} \to f \thinspace s = g \thinspace s )$
+
+The conclusion is
+
+$$
+f = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_right
+    {f g : ℂ → ℂ}
+    (hf : Differentiable ℂ f)
+    (hg : Differentiable ℂ g)
+    (σ : ℝ)
+    (h : ∀ s : ℂ, σ < s.re → f s = g s) :
+    f = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedTwist"]
+    m1["EntireQuotient"]
+    m2["Main"]
+    m3["MellinTranslation"]
+    m4["RecursionLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArchimedeanParameters.RamifiedTwist](../../../ArchimedeanParameters/RamifiedTwist.lean) · [GodementJacquet.EntireQuotient](EntireQuotient.lean) · [GodementJacquet.Main](Main.lean) · [PeelingInduction.MellinTranslation](../../ArchimedeanModels/RealGroups/PeelingInduction/MellinTranslation.lean) · [ArchimedeanGammaFactor.RecursionLemmas](../../ArchimedeanModels/LFunctions/ArchimedeanGammaFactor/RecursionLemmas.lean)
 
 ## Files here
 
@@ -71,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 3 | [GodementJacquet/CoefficientFubini](CoefficientFubini.lean) → [Kernels/GaugeScaling](../../ArchimedeanConverse/Kernels/GaugeScaling.lean) |
 | ClassicalMaassForms | 2 | [GodementJacquet/CoefficientFubini](CoefficientFubini.lean) → [ClassicalMaassForms/KernelSpace](../../ClassicalMaassForms/KernelSpace.lean) |
 | QuadraticCharacter | 2 | [GodementJacquet/EmbeddingContinuity](EmbeddingContinuity.lean) → [QuadraticCharacter/RealCharacter](../QuadraticCharacter/RealCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

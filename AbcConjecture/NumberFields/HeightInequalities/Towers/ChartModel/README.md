@@ -16,17 +16,47 @@ One exit from this directory is [ChartSizes](ChartSizes.lean), imported by [Numb
 
 [ChartModel/ChartSizes](ChartSizes.lean) → [RelativeDiscriminant/ChartModel](../../../RelativeDiscriminant/ChartModel.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChartSizes.lean](ChartSizes.lean#L164) at line 164
+## Statement of `pivot_map`
 
-~~~lean
-theorem chartSizes : ChartSizes := by
-~~~
+In this directory, [ChartModel.ChartNaturality](ChartNaturality.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartCount.lean](ChartCount.lean#L66) at line 66
+- $( i : \mathsf{Fin} \thinspace ( s + r + 1 ) )$
 
-~~~lean
-theorem legalCharts : LegalCharts := by
-~~~
+The conclusion is
+
+$$
+\kappa . \mathsf{pivot} \thinspace ( z . \mathsf{map} \thinspace f ) \thinspace i = f \thinspace ( \kappa . \mathsf{pivot} \thinspace z \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pivot_map
+    (i : Fin (s + r + 1)) :
+    κ.pivot (z.map f) i = f (κ.pivot z i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicStatements"]
+    m1["ChartNaturality"]
+    m2["ChartModel"]
+    m3["QuotientOfPolynomials"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ChartModel.AlgebraicStatements](AlgebraicStatements.lean) · [ChartModel.ChartNaturality](ChartNaturality.lean) · [RelativeDiscriminant.ChartModel](../../../RelativeDiscriminant/ChartModel.lean) · [ChartModel.QuotientOfPolynomials](QuotientOfPolynomials.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 9 | [ChartModel/ChartCount](ChartCount.lean) → [RelativeDiscriminant/ChartModel](../../../RelativeDiscriminant/ChartModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

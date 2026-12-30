@@ -16,17 +16,52 @@ One exit from this directory is [GeneralHyperplane](GeneralHyperplane.lean), imp
 
 [HyperplaneSpan/GeneralHyperplane](GeneralHyperplane.lean) → [FunctionFields/HyperplaneSpan](../HyperplaneSpan.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralHyperplane.lean](GeneralHyperplane.lean#L7) at line 7
+## Statement of `const_of_regular`
 
-~~~lean
-theorem hyperplane_points_span_of_linearIndependent (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M]
-~~~
+In a related module on the import path, [FunctionFields.Divisors](../../../FunctionFields/Divisors.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanDimension.lean](SpanDimension.lean#L28) at line 28
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem finrank_span_add_one_le_of_hyperplane {Ω : Type} [Field Ω] {m : ℕ} (S : Set (Fin m → Ω)) (θ : Fin m → Ω) (i0 : Fin m)
-~~~
+- $( h : \forall V : \mathsf{Place} \thinspace k \thinspace F , 0 \le \mathsf{ord} \thinspace V \thinspace f )$
+
+The conclusion is
+
+$$
+\exists c : k , f = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_of_regular
+    {f : F}
+    (h : ∀ V : Place k F, 0 ≤ ord V f) :
+    ∃ c : k, f = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisors"]
+    m1["HyperplaneSection"]
+    m2["GeneralHyperplane"]
+    m3["SpanDimension"]
+    m4["HyperplaneSpan"]
+    m5["DimensionBound"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m0
+```
+
+[FunctionFields.Divisors](../../../FunctionFields/Divisors.lean) · [FunctionFields.HyperplaneSection](../../../TowersToLine/FunctionFields/HyperplaneSection.lean) · [HyperplaneSpan.GeneralHyperplane](GeneralHyperplane.lean) · [HyperplaneSpan.SpanDimension](SpanDimension.lean) · [FunctionFields.HyperplaneSpan](../HyperplaneSpan.lean) · [Divisors.DimensionBound](../../../FunctionFields/Divisors/DimensionBound.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HyperplaneSpan.lean | 1 | [HyperplaneSpan/GeneralHyperplane](GeneralHyperplane.lean) → [FunctionFields/HyperplaneSpan](../HyperplaneSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

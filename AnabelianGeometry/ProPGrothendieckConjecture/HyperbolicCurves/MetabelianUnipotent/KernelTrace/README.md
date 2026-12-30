@@ -16,17 +16,49 @@ One exit from this directory is [ProductActions](ProductActions.lean), imported 
 
 [KernelTrace/ProductActions](ProductActions.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductActions.lean](ProductActions.lean#L35) at line 35
+## Statement of `rowDerivativeAnalytic_of_smallRepresentationBound`
 
-~~~lean
-theorem d2p_holds : D2' := by
-~~~
+In this directory, [KernelTrace.Analyticity](Analyticity.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedFields.lean](BoundedFields.lean#L7) at line 7
+- $( \mathsf{un3} : \mathbf{N1} )$
 
-~~~lean
-theorem smallRepresentationBound_holds : SmallRepresentationBound := by
-~~~
+Here $\mathbf{N1}$ denotes `SmallRepresentationBound`, $\mathbf{N2}$ denotes `RowDerivativeAnalytic`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rowDerivativeAnalytic_of_smallRepresentationBound
+    (un3 : SmallRepresentationBound) :
+    RowDerivativeAnalytic
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferenceQuotients"]
+    m1["Analyticity"]
+    m2["KoszulCocycles"]
+    m3["PowersExistence"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KernelTrace.DifferenceQuotients](DifferenceQuotients.lean) · [KernelTrace.Analyticity](Analyticity.lean) · [KernelTrace.KoszulCocycles](KoszulCocycles.lean) · [ProperCurves.PowersExistence](../../ProperCurves/PowersExistence.lean) · [Assembly.Part05](../../Assembly/Part05.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExponentialGerms | 1 | [KernelTrace/BoundedFields](BoundedFields.lean) → [ExponentialGerms/FieldContinuity](../ExponentialGerms/FieldContinuity.lean) |
 | Hyperplanes | 1 | [KernelTrace/ProductActions](ProductActions.lean) → [Hyperplanes/Degrees](../Hyperplanes/Degrees.lean) |
 | InvariantSurjection | 1 | [KernelTrace/KoszulCocycles](KoszulCocycles.lean) → [InvariantSurjection/CornerJets](../InvariantSurjection/CornerJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

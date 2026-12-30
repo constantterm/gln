@@ -16,17 +16,51 @@ One exit from this directory is [GaloisInertia](GaloisInertia.lean), imported by
 
 [Places/GaloisInertia](GaloisInertia.lean) → [LocalFields/PrimeOfEmbedding](../LocalFields/PrimeOfEmbedding.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisInertia.lean](GaloisInertia.lean#L63) at line 63
+## Statement of `exists_finite_galois_intermediateField_mem`
 
-~~~lean
-theorem gal_place (p : ℕ) [Fact p.Prime] : ∃ v : Ideal (𝓞 K), v.IsMaximal ∧ (p : 𝓞 K) ∈ v := by
-~~~
+In this directory, [Places.PlaceBelowMaximalIdeal](PlaceBelowMaximalIdeal.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L40) at line 40
+- $( b : \Omega )$
 
-~~~lean
-theorem thIS : FiniteSubextensionProperty := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists L : \mathbf{N1} \thinspace F \thinspace \Omega , \mathbf{N2} \thinspace F \thinspace L \land \mathsf{IsGalois} \thinspace F \thinspace L \land b \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite_galois_intermediateField_mem
+    (b : Ω) :
+    ∃ L : IntermediateField F Ω, FiniteDimensional F L ∧ IsGalois F L ∧ b ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisInertia"]
+    m1["PlaceBelowMaximalIdeal"]
+    m2["MemLp"]
+    m3["Statements.Cocycles"]
+    m4["Part05"]
+    m5["Assembly.Cocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.GaloisInertia](GaloisInertia.lean) · [Places.PlaceBelowMaximalIdeal](PlaceBelowMaximalIdeal.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Statements.Cocycles](../Statements/Cocycles.lean) · [Cocycles.Part05](../Cocycles/Part05.lean) · [Assembly.Cocycles](../Assembly/Cocycles.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicLogarithm | 5 | [Places/GaloisInertia](GaloisInertia.lean) → [PadicLogarithm/TotallyComplexGaloisField](../PadicLogarithm/TotallyComplexGaloisField.lean) |
 | Reciprocity | 4 | [Places/GaloisInertia](GaloisInertia.lean) → [Reciprocity/FrobeniusExistence](../Reciprocity/FrobeniusExistence.lean) |
 | CuspidalExtensions | 2 | [Places/GaloisInertia](GaloisInertia.lean) → [Extensions/FibreProduct](../../CuspidalExtensions/Extensions/FibreProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

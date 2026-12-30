@@ -16,17 +16,51 @@ One exit from this directory is [SatakeOrConjugate](SatakeOrConjugate.lean), imp
 
 [EichlerShimura/SatakeOrConjugate](SatakeOrConjugate.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeOrConjugate.lean](SatakeOrConjugate.lean#L92) at line 92
+## Statement of `rightTranslate_apply₆`
 
-~~~lean
-theorem s_both : St_both := by
-~~~
+In this directory, [EichlerShimura.UnitarianTrick](UnitarianTrick.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L20) at line 20
+- $( y : Z )$
 
-~~~lean
-theorem eichlerShimura_satake : EichlerShimuraStatement₂ := by
-~~~
+- $( f : Z \to \mathbb{C} )$
+
+- $( \sigma : Z )$
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace y \thinspace f \thinspace \sigma = f \thinspace ( \sigma \cdot y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslate_apply₆
+    (y : Z)
+    (f : Z → ℂ)
+    (σ : Z) :
+    rt y f σ = f (σ * y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["UnitarianTrick"]
+    m2["SatakeOrConjugate"]
+    m3["SatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[BasedRings.LatticeTheoremDefs](../BasedRings/LatticeTheoremDefs.lean) · [EichlerShimura.UnitarianTrick](UnitarianTrick.lean) · [EichlerShimura.SatakeOrConjugate](SatakeOrConjugate.lean) · [EichlerShimura.SatakeParameters](SatakeParameters.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 4 | [EichlerShimura/SatakeOrConjugate](SatakeOrConjugate.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

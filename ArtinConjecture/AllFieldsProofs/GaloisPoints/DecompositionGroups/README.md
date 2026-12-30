@@ -16,17 +16,47 @@ One exit from this directory is [AbelianProPQuotient](AbelianProPQuotient.lean),
 
 [DecompositionGroups/AbelianProPQuotient](AbelianProPQuotient.lean) → [GaloisPoints/DemushkinPresentation](../../../AllFields/GaloisPoints/DemushkinPresentation.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbelianProPQuotient.lean](AbelianProPQuotient.lean#L80) at line 80
+## Statement of `mem_Tors`
 
-~~~lean
-theorem exists_basis (hF : F.F1) (hv : Wild v) :
-~~~
+In this directory, [DecompositionGroups.AbelianProPQuotient](AbelianProPQuotient.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeCocycleValues.lean](FreeCocycleValues.lean#L98) at line 98
+- $\lbrace h : \mathsf{Dec} \thinspace v \rbrace$
 
-~~~lean
-theorem free_or_small (hv : Wild v) (s : Dec v) (g : Fin (v.place.locDeg F.G + 1) → Dec v)
-~~~
+The conclusion is
+
+$$
+\uparrow h \in \mathsf{Tors} \thinspace v \leftrightarrow \mathsf{IsOfFinOrder} \thinspace ( \mathsf{proj} \thinspace v \thinspace h )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Tors
+    {h : Dec v} :
+    ↑h ∈ Tors v ↔ IsOfFinOrder (proj v h)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerCharacteristic"]
+    m1["AbelianProPQuotient"]
+    m2["Lemmas"]
+    m3["LocalGenerators"]
+    m4["DemushkinPresentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DecompositionGroups.EulerCharacteristic](EulerCharacteristic.lean) · [DecompositionGroups.AbelianProPQuotient](AbelianProPQuotient.lean) · [Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [GaloisPoints.LocalGenerators](../../../AllFields/GaloisPoints/LocalGenerators.lean) · [GaloisPoints.DemushkinPresentation](../../../AllFields/GaloisPoints/DemushkinPresentation.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [DecompositionGroups/AbelianProPQuotient](AbelianProPQuotient.lean) → [GaloisPoints/DemushkinPresentation](../../../AllFields/GaloisPoints/DemushkinPresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

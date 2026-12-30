@@ -16,17 +16,47 @@ One exit from this directory is [Flags](Flags.lean), imported by [Foundations/St
 
 [Digit/Flags](Flags.lean) → [Statement/Coherence](../../Statement/Coherence.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flags.lean](Flags.lean#L10) at line 10
+## Statement of `offset_eq`
 
-~~~lean
-def midList : {n : ℕ} → ((Fin n → Bool) → L.SubspaceFlag) → L.SubspaceFlag
-~~~
+In this directory, [Digit.Variables](Variables.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace \omega \thinspace \omega^{\prime} \rbrace$
 
-~~~lean
-structure VariesOn (k : (I → Fin ℓ) → α) (x : (I → Fin ℓ) → UnitAddCircle) : Prop where
-~~~
+The conclusion is
+
+$$
+K . \mathsf{offset} \thinspace \omega = K . \mathsf{offset} \thinspace \omega^{\prime} \leftrightarrow \mathsf{EqOn} \thinspace \omega \thinspace \omega^{\prime} \thinspace K . \mathsf{digits}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem offset_eq
+    {ω ω'} :
+    K.offset ω = K.offset ω' ↔ EqOn ω ω' K.digits
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Variables"]
+    m2["Fano"]
+    m3["Flags"]
+    m4["Mark"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Digit.Defs](Defs.lean) · [Digit.Variables](Variables.lean) · [Readings.Fano](../Readings/Fano.lean) · [Digit.Flags](Flags.lean) · [Digit.Mark](Mark.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 2 | [Digit/Mark](Mark.lean) → [Boxes/ThinMarks](../Boxes/ThinMarks.lean) |
 | Statement | 1 | [Digit/Flags](Flags.lean) → [Statement/Coherence](../../Statement/Coherence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

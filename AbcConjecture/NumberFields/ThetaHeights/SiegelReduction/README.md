@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Siegel/ThetaHeig
 
 [SiegelReduction/Defs](Defs.lean) → [ThetaHeightComparison/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L36) at line 36
+## Statement of `map_intCast_mul`
 
-~~~lean
-theorem coneMap_none (act : Matrix (Fin g) (Fin g) ℂ → Matrix (Fin g) (Fin g) ℂ)
-~~~
+In this directory, [SiegelReduction.SymplecticComposition](SymplecticComposition.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Symplectic.lean](Symplectic.lean#L196) at line 196
+- $( X \thinspace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem det_im_mobius {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
-~~~
+The conclusion is
+
+$$
+( X \cdot Y ) . \mathsf{map} \thinspace ( ( \uparrow ) : \mathbb{Z} \to \mathbb{C} ) = X . \mathsf{map} \thinspace ( \uparrow ) \cdot Y . \mathsf{map} \thinspace ( \uparrow )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma map_intCast_mul
+    (X Y : Matrix (Fin g) (Fin g) ℤ) :
+    (X * Y).map ((↑) : ℤ → ℂ) = X.map (↑) * Y.map (↑)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Symplectic"]
+    m1["SymplecticComposition"]
+    m2["SymplecticSymmetry"]
+    m3["JacobiReduction"]
+    m4["ExactReduction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SiegelReduction.Symplectic](Symplectic.lean) · [SiegelReduction.SymplecticComposition](SymplecticComposition.lean) · [SiegelReduction.SymplecticSymmetry](SymplecticSymmetry.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [SiegelReduction.ExactReduction](ExactReduction.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaBicone | 2 | [SiegelReduction/Defs](Defs.lean) → [Bicone/ParametrisationContinuous](../ThetaBicone/Bicone/ParametrisationContinuous.lean) |
 | ZilberPink | 2 | [SiegelReduction/Defs](Defs.lean) → [ThetaHeightComparison/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) |
 | Level | 1 | [SiegelReduction/ExactReduction](ExactReduction.lean) → [Level/ThetaCone](../Level/ThetaCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

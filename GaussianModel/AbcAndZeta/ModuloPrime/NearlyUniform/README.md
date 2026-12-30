@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lift/Adelic/Redu
 
 [NearlyUniform/Defs](Defs.lean) → [Adelic/ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L79) at line 79
+## Statement of `nearlyUniform_comp_iff`
 
-~~~lean
-theorem norm_sq_add_le {φ : Θ' → Δ} (h' : x'.NearlyUniform φ δ')
-~~~
+In this directory, [NearlyUniform.Defs](Defs.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L97) at line 97
+- $\lbrace \pi : \Theta^{\prime} \to \Theta \rbrace$
 
-~~~lean
-theorem norm_condProj_le_sqrt :
-~~~
+- $( h \pi : \mathsf{IsBalanced} \thinspace \pi )$
+
+The conclusion is
+
+$$
+v . \mathsf{NearlyUniform} \thinspace ( \psi \thinspace \circ \pi ) \thinspace \delta \leftrightarrow v . \mathsf{NearlyUniform} \thinspace \psi \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nearlyUniform_comp_iff
+    {π : Θ' → Θ}
+    (hπ : IsBalanced π) :
+    v.NearlyUniform (ψ ∘ π) δ ↔ v.NearlyUniform ψ δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["Defs"]
+    m2["ReductionModuloPrime"]
+    m3["SmallIntegers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NearlyUniform.Extension](Extension.lean) · [NearlyUniform.Defs](Defs.lean) · [Adelic.ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) · [DigitPoint.SmallIntegers](../../Lift/DigitPoint/SmallIntegers.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lift | 3 | [NearlyUniform/Defs](Defs.lean) → [Adelic/ReductionModuloPrime](../../Lift/Adelic/ReductionModuloPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

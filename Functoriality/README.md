@@ -18,17 +18,61 @@ One exit from this directory is [SmallRank/Assembly/CuspForms/Main](SmallRank/As
 
 [CuspForms/Main](SmallRank/Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../Results/Main.lean) → [Results/All](../Results/All.lean)
 
-From [SmallRank/Assembly/CuspForms/Main.lean](SmallRank/Assembly/CuspForms/Main.lean#L279) at line 279
+### Which parameters must have unit norm?
 
-~~~lean
-theorem main : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-~~~
+Consider the small-rank alternative in [Ram6](AllFields/Statement.lean#L9). Fix a cuspidal unitary representation $\pi$ with corresponding parameter $\phi$. In rank $n\le 6$, that alternative already satisfies the disjunction in the hypothesis. The conclusion requires temperedness of both objects and
 
-From [SmallRank/GaloisRepresentations/Polarisable/Main.lean](SmallRank/GaloisRepresentations/Polarisable/Main.lean#L809) at line 809
+$$
+\forall v,a,\quad
+\mathrm{HasSatakeParameters}(\pi,v,a)
+\Longrightarrow \forall z\in a,\quad |z|=1.
+$$
 
-~~~lean
-theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM ∧ Rational ∧ UnitaryFundamentalLemma ∧ UnitOrbitalIntegra…
-~~~
+The clause tests every multiset supplied at a place. It leaves existence of such a multiset to other hypotheses or results.
+
+## Statement of `mem_ΓL`
+
+In this subtree, [FlathNumberField.AdeleRing](SmallRank/AutomorphicForms/FlathNumberField/AdeleRing.lean#L683) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathsf{GG} \thinspace F \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+g \in \Gamma 1 \thinspace F \thinspace ( \mathsf{Fin} \thinspace n ) \leftrightarrow \exists \gamma , \mathsf{rG} \thinspace \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ΓL
+    {g : GG F n} :
+    g ∈ Γ1 F (Fin n) ↔ ∃ γ, rG γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["AdeleRing"]
+    m2["IwasawaDecomposition"]
+    m3["Abstract"]
+    m4["FunctionsAnd<br/>Representations"]
+    m5["EigenvectorExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [FlathNumberField.AdeleRing](SmallRank/AutomorphicForms/FlathNumberField/AdeleRing.lean) · [ReductionTheory.IwasawaDecomposition](SmallRank/Adeles/ReductionTheory/IwasawaDecomposition.lean) · [CuspFormDecay.Abstract](SmallRank/AutomorphicForms/CuspFormDecay/Abstract.lean) · [CuspForms.FunctionsAndRepresentations](SmallRank/Assembly/CuspForms/FunctionsAndRepresentations.lean) · [AdelicDefinitionsGL2.EigenvectorExistence](SmallRank/AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean)
 
 ## Subdirectories
 
@@ -66,5 +110,3 @@ theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTo
 | Results | 331 | [CuspForms/DefinitionComparison](SmallRank/Assembly/CuspForms/DefinitionComparison.lean) → [ArchimedeanComponents/Main](../Results/AllFields/ArchimedeanComponents/Main.lean) |
 | AutomorphicForms | 7 | [RankOne/Lemmas](SmallRank/AutomorphicForms/RankOne/Lemmas.lean) → [LocalLanglandsComparison/Steps](../AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LocalLanglandsComparison/Steps.lean) |
 | GaussianModel | 3 | [CuspFormVectors/FiniteVectors](SmallRank/AutomorphicForms/CuspFormVectors/FiniteVectors.lean) → [RankTwo/LocalLanglandsDuality](../GaussianModel/RankTwo/LocalLanglandsDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

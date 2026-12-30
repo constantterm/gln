@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [RankTwo/SignComp
 
 [NearClasses/Defs](Defs.lean) → [SignComparison/Defs](../../../SignComparison/Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `Shallow.sides_pos`
 
-~~~lean
-theorem Shallow.sides_pos (B : Shallow S) : 0 < B.sides.1 ∧ 0 < B.sides.2 := ⟨one_pos, Real.exp_pos _⟩
-~~~
+In this directory, [NearClasses.Defs](Defs.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShallowField.lean](ShallowField.lean#L127) at line 127
+- $( B : \mathsf{Shallow} \thinspace S )$
 
-~~~lean
-protected theorem compl : Q.IsNear s Uᶜ (nearSum s - ν) := fun ε e => by
-~~~
+The conclusion is
+
+$$
+0 \lt B . \mathsf{sides} . 1 \land 0 \lt B . \mathsf{sides} . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Shallow.sides_pos
+    (B : Shallow S) :
+    0 < B.sides.1 ∧ 0 < B.sides.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent.Defs"]
+    m1["NearClasses.Defs"]
+    m2["Sides.Defs"]
+    m3["ShallowField"]
+    m4["LevelSets"]
+    m5["FormulaLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.Defs](../../Defs.lean) · [NearClasses.Defs](Defs.lean) · [Sides.Defs](../Defs.lean) · [NearClasses.ShallowField](ShallowField.lean) · [NearClasses.LevelSets](LevelSets.lean) · [NearClasses.FormulaLimits](FormulaLimits.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassProducts.lean | 1 | [NearClasses/Defs](Defs.lean) → [Descent/ClassProducts](../../ClassProducts.lean) |
 | Classes | 1 | [NearClasses/Defs](Defs.lean) → [Classes/Length](../../Classes/Length.lean) |
 | Pairing | 1 | [NearClasses/ShallowField](ShallowField.lean) → [Pairing/Main](../../Pairing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

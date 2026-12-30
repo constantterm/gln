@@ -16,17 +16,48 @@ One exit from this directory is [FixedPoints](FixedPoints.lean), imported by [He
 
 [PlaceTransfer/FixedPoints](FixedPoints.lean) → [Transfer/TwistBound](../Transfer/TwistBound.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedPoints.lean](FixedPoints.lean#L120) at line 120
+## Statement of `weightedSqDist_nonneg`
 
-~~~lean
-theorem sum_dist_le {n : S.Pts} (hn : S.BdPts u n) {a : ℝ}
-~~~
+In this directory, [PlaceTransfer.FixedPoints](FixedPoints.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourNodes.lean](FourNodes.lean#L85) at line 85
+- $( n \thinspace n^{\prime} : S . \mathsf{Pts} )$
 
-~~~lean
-theorem upper_bound_at_index {A : Arith} {d : Degree A} {C : ℝ} (hub : d.AbcPointLaw C) {a b c : ℕ}
-~~~
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+0 \le S . \mathsf{weightedDistSq} \thinspace u \thinspace n \thinspace n^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weightedSqDist_nonneg
+    (n n' : S.Pts)
+    (i : ℕ) :
+    0 ≤ S.weightedDistSq u n n' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scale"]
+    m1["FixedPoints"]
+    m2["ProductFixedPoints"]
+    m3["TwistBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PlaceTransfer.Scale](Scale.lean) · [PlaceTransfer.FixedPoints](FixedPoints.lean) · [HadamardSpaces.ProductFixedPoints](../../Preliminaries/HadamardSpaces/ProductFixedPoints.lean) · [Transfer.TwistBound](../Transfer/TwistBound.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 2 | [PlaceTransfer/FixedPoints](FixedPoints.lean) → [Transfer/TwistBound](../Transfer/TwistBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

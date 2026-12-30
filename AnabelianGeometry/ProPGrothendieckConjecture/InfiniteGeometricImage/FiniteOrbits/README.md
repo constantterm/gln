@@ -16,17 +16,54 @@ One exit from this directory is [Steps/Part10](Steps/Part10.lean), imported by [
 
 [Steps/Part10](Steps/Part10.lean) → [Lemmas/Part07](../../LemmasTwo/Part20/Lemmas/Part07.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps/Part10.lean](Steps/Part10.lean#L120) at line 120
+## Statement of `isCochainWithBoundary_ovT_iff_ovZ`
 
-~~~lean
-theorem s0_holds : S0 := by
-~~~
+In this directory, [FiniteOrbits.VertexMapExtension](VertexMapExtension.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements/FiniteOrbit.lean](Statements/FiniteOrbit.lean#L10) at line 10
+- $\lbrace D : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-def HasFiniteCyclicOrbit (x : Q) : Prop := ∀ᶠ e in nhds 1, ∃ q, α e x ∈ Cyc (q * x * q⁻¹)
-~~~
+- $\lbrace u : F \to X \to A \rbrace$
+
+Here $\mathbf{N1}$ denotes `isCochainWithBoundary`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{ovT} \thinspace D \thinspace u \leftrightarrow \mathsf{ovZ} \thinspace D \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCochainWithBoundary_ovT_iff_ovZ
+    {D : Subgroup F}
+    {u : F → X → A} :
+    isCochainWithBoundary ovT D u ↔ ovZ D u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VertexCochainGluing"]
+    m1["VertexMapExtension"]
+    m2["UniversalProperty"]
+    m3["FormOfFamily"]
+    m4["OneVertexLemmas"]
+    m5["DualGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteOrbits.VertexCochainGluing](VertexCochainGluing.lean) · [FiniteOrbits.VertexMapExtension](VertexMapExtension.lean) · [ProPTree.UniversalProperty](../../../AbsoluteGrothendieckConjecture/NodalCurves/ProPTree/UniversalProperty.lean) · [Centralizers.FormOfFamily](../Centralizers/FormOfFamily.lean) · [FiniteOrbits.OneVertexLemmas](OneVertexLemmas.lean) · [Graph.DualGraph](../../../ProPReciprocityLaw/Eigenforms/Nodes/Graph/DualGraph.lean)
 
 ## Subdirectories
 
@@ -82,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveTowers | 1 | [Statements/FiniteOrbit](Statements/FiniteOrbit.lean) → [CurveTowers/Statement](../CurveTowers/Statement.lean) |
 | Monodromy | 1 | [Statements/FiniteOrbit](Statements/FiniteOrbit.lean) → [Monodromy/Part04](../../Monodromy/Part04.lean) |
 | ProPReciprocityLaw | 1 | [FiniteOrbits/VertexMapExtension](VertexMapExtension.lean) → [Graph/DualGraph](../../../ProPReciprocityLaw/Eigenforms/Nodes/Graph/DualGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

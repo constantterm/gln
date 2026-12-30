@@ -16,17 +16,52 @@ One exit from this directory is [LocalParameters](LocalParameters.lean), importe
 
 [RamifiedDescent/LocalParameters](LocalParameters.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalParameters.lean](LocalParameters.lean#L15) at line 15
+## Statement of `gal_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.FixedComponentDescentParts.pLoc_holds : ArtinGalois.Fam.FixedComponentDescentParts.DescentParameterTotallyRamified := by
-~~~
+In this directory, [RamifiedDescent.GroupLemmas](GroupLemmas.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalProduct.lean](LocalProduct.lean#L19) at line 19
+- $\lbrace A : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedEulerPolynomials₂.qLoc_holds : ArtinGalois.Fam.TwistedEulerPolynomials₂.LocalEulerProductAtRamifiedPlace := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace A \leftrightarrow \forall x \in A , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    {A : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal A ↔ ∀ x ∈ A, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinRestriction"]
+    m1["GroupLemmas"]
+    m2["Main"]
+    m3["CharacterOperations"]
+    m4["InertialCharacters"]
+    m5["CharacterSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalConstants.ArtinRestriction](../../LFunctions/LocalConstants/ArtinRestriction.lean) · [RamifiedDescent.GroupLemmas](GroupLemmas.lean) · [CyclicTowerBaseChange.Main](../../AutomorphicForms/CyclicTowerBaseChange/Main.lean) · [ToralBaseChange.CharacterOperations](../../AutomorphicForms/ToralBaseChange/CharacterOperations.lean) · [RamifiedDescent.InertialCharacters](InertialCharacters.lean) · [TraceApproximation.CharacterSums](../TraceApproximation/CharacterSums.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [RamifiedDescent/LocalParameters](LocalParameters.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | DescentLevel | 2 | [RamifiedDescent/ToralDescent](ToralDescent.lean) → [DescentLevel/TowerDescent](../DescentLevel/TowerDescent.lean) |
 | TraceApproximation | 1 | [RamifiedDescent/GroupLemmas](GroupLemmas.lean) → [TraceApproximation/CharacterSums](../TraceApproximation/CharacterSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

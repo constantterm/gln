@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TateModulePairing/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `eq_zero_iff`
 
-~~~lean
-theorem existsTorsionBasisWithWeilPairing_of (hDv : Dv) (hCn : ThetaFunctionFifthStatement) (hS2 : S2) : ExistsTorsionBasisWithWeilPairing :=
-~~~
+In this directory, [TateModulePairing.WeilPairingProduct](WeilPairingProduct.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L42) at line 42
+- $( z : \mathbf{N1} \thinspace ( T . \mathsf{prod} \thinspace T^{\prime} ) )$
 
-~~~lean
-theorem existsTorsionBasisWithWeilPairing_of_parts (hA : DivisibleGroupPrimaryTorsionStructure) (hJ : TorsionCardEq) (hB : S2 → PairingHasIntegralMatrix) (hC : PairingOnProducts) (hDv : Dv) (hCn : Theta…
-~~~
+Here $\mathbf{N1}$ denotes `ThetaQuotientGroup`.
+
+The conclusion is
+
+$$
+z = 0 \leftrightarrow \mathsf{jFst} \thinspace T \thinspace T^{\prime} \thinspace z = 0 \land \mathsf{jSnd} \thinspace T \thinspace T^{\prime} \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_iff
+    (z : ThetaQuotientGroup (T.prod T')) :
+    z = 0 ↔ jFst T T' z = 0 ∧ jSnd T T' z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPairingData"]
+    m1["WeilPairingProduct"]
+    m2["Part05"]
+    m3["GaloisEquivariance"]
+    m4["Products"]
+    m5["Congruence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateModulePairing.WeilPairingData](WeilPairingData.lean) · [TateModulePairing.WeilPairingProduct](WeilPairingProduct.lean) · [ThetaStatements.Part05](../ThetaStatements/Part05.lean) · [ThetaProduct.GaloisEquivariance](../ThetaProduct/GaloisEquivariance.lean) · [TateModulePairing.Products](Products.lean) · [TateModuleSimilitude.Congruence](../../GaloisRepresentations/TateModuleSimilitude/Congruence.lean)
 
 ## Files here
 
@@ -72,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [TateModulePairing/Statement](Statement.lean) → [TateModuleSimilitude/Main](../../GaloisRepresentations/TateModuleSimilitude/Main.lean) |
 | Assembly | 2 | [TateModulePairing/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | TorsionMatrices | 2 | [TateModulePairing/WeilPairingMatrix](WeilPairingMatrix.lean) → [TorsionMatrices/Existence](../TorsionMatrices/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

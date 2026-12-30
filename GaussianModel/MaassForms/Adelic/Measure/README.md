@@ -16,17 +16,45 @@ One exit from this directory is [FundamentalDomain](FundamentalDomain.lean), imp
 
 [Measure/FundamentalDomain](FundamentalDomain.lean) → [Arithmetic/InvariantMeasure](../../../ArthurParameters/Arithmetic/InvariantMeasure.lean) → … 5 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L88) at line 88
+## Statement of `alt_mul_le`
 
-~~~lean
-theorem invInvariant [SecondCountableTopology G] [LocallyCompactSpace G] (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] : μ.IsInvInvariant := by
-~~~
+In this directory, [Measure.LatticePointCount](LatticePointCount.lean#L193) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticePointCount.lean](LatticePointCount.lean#L207) at line 207
+- $( h : \mathsf{IsCompact} \thinspace K )$
 
-~~~lean
-theorem isSquare_of_alt (h : IsCompact K) : ∃ c : ℝ, ∀ (g) (γ : RationalGLUnitDet ℓ) (r : ℕ), g * rat γ * g⁻¹ ∈ K →
-~~~
+The conclusion is
+
+$$
+\exists c , \forall k \in K , \forall g , \mathsf{alt} \thinspace ( k \cdot g ) \le c \cdot \mathsf{alt} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem alt_mul_le
+    (h : IsCompact K) :
+    ∃ c, ∀ k ∈ K, ∀ g, alt (k * g) ≤ c * alt g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiegelReduction"]
+    m1["LatticePointCount"]
+    m2["HaarMeasure"]
+    m3["Unfolding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Measure.SiegelReduction](SiegelReduction.lean) · [Measure.LatticePointCount](LatticePointCount.lean) · [Adelic.HaarMeasure](../HaarMeasure.lean) · [Operators.Unfolding](../Operators/Unfolding.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ramanujan | 3 | [Measure/FundamentalDomain](FundamentalDomain.lean) → [PoincareSeries/FundamentalDomain](../../../Ramanujan/BaseChange/PoincareSeries/FundamentalDomain.lean) |
 | ArthurParameters | 1 | [Measure/FundamentalDomain](FundamentalDomain.lean) → [Arithmetic/InvariantMeasure](../../../ArthurParameters/Arithmetic/InvariantMeasure.lean) |
 | SteinbergForms | 1 | [Measure/FundamentalDomain](FundamentalDomain.lean) → [ConstantLabels/AdelicActions](../../../SteinbergForms/ConstantLabels/AdelicActions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

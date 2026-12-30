@@ -16,17 +16,47 @@ One exit from this directory is [FrameInclusion/LocalOperators](FrameInclusion/L
 
 [FrameInclusion/LocalOperators](FrameInclusion/LocalOperators.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameInclusion/LocalOperators.lean](FrameInclusion/LocalOperators.lean#L122) at line 122
+## Statement of `monomialExponent_inj`
 
-~~~lean
-theorem Label.eventually_bdd_series (L : Label K P Γ H) {τ : σ → H → P → ℝ≥0} (d : j.Decays τ) (g : H) (R c) : ∀ᶠ Y in (𝓝 g).smallSets,
-~~~
+In this subtree, [Casimir.MonomialMatrices](Casimir/MonomialMatrices.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $\lbrace e \thinspace f : \mathsf{Mono} \thinspace d \rbrace$
 
-~~~lean
-theorem Surface.AtGeneric.forms (X : S₀.AtGeneric) [X.v.Pointed] (lam : S₀.frames = Lam.frames K) (L : Lam.Label K Hs Γ G) (low : L.Lower)
-~~~
+The conclusion is
+
+$$
+\mathsf{expo} \thinspace e = \mathsf{expo} \thinspace f \leftrightarrow e = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialExponent_inj
+    {e f : Mono d} :
+    expo e = expo f ↔ e = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MonomialMatrices"]
+    m2["Eigenvalues"]
+    m3["Polarisation"]
+    m4["TraceBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Casimir.Defs](Casimir/Defs.lean) · [Casimir.MonomialMatrices](Casimir/MonomialMatrices.lean) · [Casimir.Eigenvalues](Casimir/Eigenvalues.lean) · [Casimir.Polarisation](Casimir/Polarisation.lean) · [Casimir.TraceBound](Casimir/TraceBound.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Picard | 2 | [FrameInclusion/LocalOperators](FrameInclusion/LocalOperators.lean) → [FullFrames/Rescaling](../../Picard/WildClass/Trees/FullFrames/Rescaling.lean) |
 | ApproximateRationality.lean | 1 | [Forms/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) |
 | ThickPoints | 1 | [Correction/Basic](Correction/Basic.lean) → [Isolation/CoarseEquations](../ThickPoints/Isolation/CoarseEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

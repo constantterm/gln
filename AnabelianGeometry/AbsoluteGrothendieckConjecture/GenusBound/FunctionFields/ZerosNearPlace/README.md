@@ -16,17 +16,51 @@ One exit from this directory is [ValueLimit](ValueLimit.lean), imported by [Genu
 
 [ZerosNearPlace/ValueLimit](ValueLimit.lean) → [FunctionFields/ZerosNearPlace](../ZerosNearPlace.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ValueLimit.lean](ValueLimit.lean#L9) at line 9
+## Statement of `ne_inv_zero`
 
-~~~lean
-theorem ne_lim (Q : ℕ → Place K F) (𝒰 : Ultrafilter ℕ) (P : Place K F) (ψ : F)
-~~~
+In this directory, [ZerosNearPlace.ValuesAtPlaces](ValuesAtPlaces.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrafilterLimitPlace.lean](UltrafilterLimitPlace.lean#L60) at line 60
+- $( Q : \mathsf{Place} \thinspace K \thinspace F )$
 
-~~~lean
-theorem ne_mem_O (a : F) : a ∈ ne_O Q 𝒰 ↔ ne_Bd Q 𝒰 a := Iff.rfl
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \notin Q . 1 )$
+
+The conclusion is
+
+$$
+Q . 1 . \mathsf{valuation} \thinspace ( f^{-1} - \mathsf{algebraMap} \thinspace K \thinspace F \thinspace 0 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_inv_zero
+    (Q : Place K F)
+    {f : F}
+    (hf : f ∉ Q.1) :
+    Q.1.valuation (f⁻¹ - algebraMap K F 0) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Values"]
+    m1["ValuesAtPlaces"]
+    m2["ResidueSum"]
+    m3["UltrafilterLimitPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residues.Values](../../../ResiduesAndForms/Foundations/Residues/Values.lean) · [ZerosNearPlace.ValuesAtPlaces](ValuesAtPlaces.lean) · [CuspClasses.ResidueSum](../../../TowersToLine/CuspClasses/ResidueSum.lean) · [ZerosNearPlace.UltrafilterLimitPlace](UltrafilterLimitPlace.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZerosNearPlace.lean | 1 | [ZerosNearPlace/ValueLimit](ValueLimit.lean) → [FunctionFields/ZerosNearPlace](../ZerosNearPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

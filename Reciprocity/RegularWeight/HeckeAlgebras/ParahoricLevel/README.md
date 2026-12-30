@@ -16,17 +16,49 @@ One exit from this directory is [ConjugatePartition](ConjugatePartition.lean), i
 
 [ParahoricLevel/ConjugatePartition](ConjugatePartition.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePartition.lean](ConjugatePartition.lean#L496) at line 496
+## Statement of `cl_iff`
 
-~~~lean
-theorem rowAt_tw {β : SymplecticTransfer.Blocks (n₀ * m)} {Ks : ℕ} {S : Fin Ks → WeightChangeStepData p n₀ m} (h : RowAt β S)
-~~~
+In this directory, [ParahoricLevel.ConjugatePartition](ConjugatePartition.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusFlagRoots.lean](FrobeniusFlagRoots.lean#L445) at line 445
+- $( t \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem locK_of_localDataAtFinalField {L : Fld} {a : G → Ql l} {r r' : G → BlockMatrix₃ (n₀ * mC) (Ql l)} {𝒞 : LocalRepCondition l (n₀ * mC)} {ν ν' : HodgeTateWeightFamily l}
-~~~
+The conclusion is
+
+$$
+i \lt \mathsf{cl} \thinspace d \thinspace R \thinspace t \leftrightarrow t \lt d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_iff
+    (t i : ℕ) :
+    i < cl d R t ↔ t < d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisedFrobeniusValue"]
+    m1["ConjugatePartition"]
+    m2["TensorWithLattice"]
+    m3["CrystallineCase"]
+    m4["FrobeniusFlagRoots"]
+    m5["GenericTuples"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightChangeAtP.NormalisedFrobeniusValue](../../PadicHodgeTheory/WeightChangeAtP/NormalisedFrobeniusValue.lean) · [ParahoricLevel.ConjugatePartition](ConjugatePartition.lean) · [SemistableLattices.TensorWithLattice](../../PadicHodgeTheory/SemistableLattices/TensorWithLattice.lean) · [WeightChangeAtP.CrystallineCase](../../PadicHodgeTheory/WeightChangeAtP/CrystallineCase.lean) · [ParahoricLevel.FrobeniusFlagRoots](FrobeniusFlagRoots.lean) · [ParahoricLevel.GenericTuples](GenericTuples.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 20 | [ParahoricLevel/BaseStatements](BaseStatements.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | Families | 3 | [ParahoricLevel/ResidueFieldCardinality](ResidueFieldCardinality.lean) → [ChangeOfWeight/BaseAndSteps](../../Families/ChangeOfWeight/BaseAndSteps.lean) |
 | PadicHodgeTheory | 2 | [ParahoricLevel/FrobeniusFlagRoots](FrobeniusFlagRoots.lean) → [WeightChangeAtP/SemistableLifting](../../PadicHodgeTheory/WeightChangeAtP/SemistableLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

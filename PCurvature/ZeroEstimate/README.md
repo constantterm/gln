@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Monod
 
 [ZeroEstimate/Main](Main.lean) → [Monodromy/Main](../Monodromy/Main.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `image_eq_zero`
 
-~~~lean
-theorem estimate (φ : F →+* ℂ) (flat : S.Flat) (irred : S.Irred) (tame : S.Tame) (eff : Effective S B) {n : ℕ} (hn : 0 < n) :
-~~~
+In this subtree, [FrobeniusAntecedent.Reduction](FrobeniusAntecedent/Reduction.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace x : \Lambda \rbrace$
 
-~~~lean
-def family : Sys (MvPolynomial τ R) ι :=
-~~~
+The conclusion is
+
+$$
+\mathsf{image} \thinspace \Lambda \thinspace I \thinspace x = 0 \leftrightarrow x . 1 \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_eq_zero
+    {x : Λ} :
+    image Λ I x = 0 ↔ x.1 ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order.Main"]
+    m1["Reduction"]
+    m2["Family"]
+    m3["FrobeniusAntecedent.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Order.Main](Order/Main.lean) · [FrobeniusAntecedent.Reduction](FrobeniusAntecedent/Reduction.lean) · [FrobeniusAntecedent.Family](FrobeniusAntecedent/Family.lean) · [FrobeniusAntecedent.Main](FrobeniusAntecedent/Main.lean)
 
 ## Subdirectories
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Monodromy | 3 | [ZeroEstimate/Main](Main.lean) → [Monodromy/Main](../Monodromy/Main.lean) |
 | Frobenius | 1 | [Jets/Shidlovsky](Jets/Shidlovsky.lean) → [NearlyHorizontalMaps/JetBounds](../Frobenius/NearlyHorizontalMaps/JetBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

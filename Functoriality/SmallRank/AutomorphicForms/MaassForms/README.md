@@ -16,17 +16,49 @@ One exit from this directory is [AdelicLift](AdelicLift.lean), imported by [Auto
 
 [MaassForms/AdelicLift](AdelicLift.lean) → [AdelicDefinitionsGL2/ClassicalMaassForms](../AdelicDefinitionsGL2/ClassicalMaassForms.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicLift.lean](AdelicLift.lean#L844) at line 844
+## Statement of `exists_col`
 
-~~~lean
-theorem selOf : SelOf := selOf_of stArith
-~~~
+In this directory, [MaassForms.AdelicLift](AdelicLift.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenFormula.lean](GreenFormula.lean#L208) at line 208
+- $( s \thinspace t : \mathbb{Q} )$
 
-~~~lean
-theorem realDictionaryOfVector_holds : RealDictionaryOfVector := fun _ _ V R v₀ ρ _ lam w hb h0 hn =>
-~~~
+The conclusion is
+
+$$
+\exists g : \mathsf{SL} ( 2 , \mathbb{Z} ) , ( g \thinspace 0 \thinspace 0 : \mathbb{Q} ) \cdot t = g \thinspace 1 \thinspace 0 \cdot s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_col
+    (s t : ℚ) :
+    ∃ g : SL(2, ℤ), (g 0 0 : ℚ) * t = g 1 0 * s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeEigenvalueBound"]
+    m1["AdelicLift"]
+    m2["IntermediateStatements"]
+    m3["LaplacianCalculus"]
+    m4["SphericalVectors"]
+    m5["ClassicalMaassForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MaassForms.HeckeEigenvalueBound](HeckeEigenvalueBound.lean) · [MaassForms.AdelicLift](AdelicLift.lean) · [MaassForms.IntermediateStatements](IntermediateStatements.lean) · [MaassForms.LaplacianCalculus](LaplacianCalculus.lean) · [MaassForms.SphericalVectors](SphericalVectors.lean) · [AdelicDefinitionsGL2.ClassicalMaassForms](../AdelicDefinitionsGL2/ClassicalMaassForms.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassRamanujan | 3 | [MaassForms/AdelicLift](AdelicLift.lean) → [MaassRamanujan/CasimirPositivity](../MaassRamanujan/CasimirPositivity.lean) |
 | Reciprocity | 2 | [MaassForms/HeckeEigenvalueBound](HeckeEigenvalueBound.lean) → [CohomologyVanishing/CompletedIntegers](../../../../Reciprocity/RegularWeight/AutomorphicForms/CohomologyVanishing/CompletedIntegers.lean) |
 | AdelicDefinitionsGL2 | 1 | [MaassForms/AdelicLift](AdelicLift.lean) → [AdelicDefinitionsGL2/ClassicalMaassForms](../AdelicDefinitionsGL2/ClassicalMaassForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

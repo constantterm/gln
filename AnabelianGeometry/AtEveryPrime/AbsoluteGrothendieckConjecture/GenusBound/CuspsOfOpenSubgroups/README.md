@@ -16,17 +16,60 @@ One exit from this directory is [ThreeCusps](ThreeCusps.lean), imported by [Abso
 
 [CuspsOfOpenSubgroups/ThreeCusps](ThreeCusps.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThreeCusps.lean](ThreeCusps.lean#L10) at line 10
+## Statement of `exists_form_top_ne_zero_atEveryPrime`
 
-~~~lean
-theorem t3_main_atEveryPrime (h : InAtEveryPrime p) : T3_Cut_atEveryPrime p := fun X => ⟨t3_exists_atEveryPrime X, fun V hV h3 =>
-~~~
+In this directory, [CuspsOfOpenSubgroups.FormsWithCuspValues](FormsWithCuspValues.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeCuspsExistence.lean](ThreeCuspsExistence.lean#L49) at line 49
+- $( h : \mathbf{N1} . \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem t3_exists_atEveryPrime (X : CtxAtEveryPrime p) (h2 : 2 ≤ X.n) : ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ T3AtEveryPrime X N := by
-~~~
+- $( T : \mathbf{N2} \thinspace A )$
+
+- $( \mathsf{hF} : T . \mathsf{Full} )$
+
+- $( \mathsf{h2} : 2 \le X . n )$
+
+Here $\mathbf{N1}$ denotes `TowerFormsPoints`, $\mathbf{N2}$ denotes `PreAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists \mathsf{g0} \in T . \mathsf{Frm} \thinspace \top , \mathsf{g0} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_top_ne_zero_atEveryPrime
+    (h : TowerFormsPoints.InAtEveryPrime p)
+    (T : PreAtEveryPrime A)
+    (hF : T.Full)
+    (h2 : 2 ≤ X.n) :
+    ∃ g0 ∈ T.Frm ⊤, g0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeCuspsMonotonicity"]
+    m1["FormsWithCuspValues"]
+    m2["FormsNearBranchPoint"]
+    m3["RatioStabiliserSubgroup"]
+    m4["RatioStabiliser<br/>KeepsCusps"]
+    m5["CuspStability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspsOfOpenSubgroups.ThreeCuspsMonotonicity](ThreeCuspsMonotonicity.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](FormsWithCuspValues.lean) · [CuspsOfOpenSubgroups.FormsNearBranchPoint](FormsNearBranchPoint.lean) · [CuspsOfOpenSubgroups.RatioStabiliserSubgroup](RatioStabiliserSubgroup.lean) · [CuspsOfOpenSubgroups.RatioStabiliserKeepsCusps](RatioStabiliserKeepsCusps.lean) · [FormRatios.CuspStability](../../ProPIsomorphisms/FormRatios/CuspStability.lean)
 
 ## Files here
 
@@ -68,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 2 | [CuspsOfOpenSubgroups/FormsWithCuspValues](FormsWithCuspValues.lean) → [FormRatios/CuspStability](../../ProPIsomorphisms/FormRatios/CuspStability.lean) |
 | Hypotheses.lean | 1 | [CuspsOfOpenSubgroups/ThreeCusps](ThreeCusps.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
 | UnramifiedTowers | 1 | [CuspsOfOpenSubgroups/RatioStabiliserSubgroup](RatioStabiliserSubgroup.lean) → [ZeroDeterminedByForm/Main](../../UnramifiedTowers/ZeroDeterminedByForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

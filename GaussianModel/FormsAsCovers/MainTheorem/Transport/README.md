@@ -16,17 +16,49 @@ One exit from this directory is [Square](Square.lean), imported by [MainTheorem/
 
 [Transport/Square](Square.lean) → [MainTheorem/Defs](../MainTheorem/Defs.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Square.lean](Square.lean#L21) at line 21
+## Statement of `cost_const_one_le_slip`
 
-~~~lean
-theorem exists_spare_square : ∃ (B : h.counted.Atlas) (k : h.Above A B), IsSpare k.model :=
-~~~
+In this directory, [Transport.Rate](Rate.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinSheafRoofs/GenericAtlas.lean](ThinSheafRoofs/GenericAtlas.lean#L27) at line 27
+- $( d )$
 
-~~~lean
-theorem eventually_isSpare [Graph.Meets d P] (W : Counted P) : ∀ᶠ A in W.models, IsSpare A.model :=
-~~~
+Here $\mathbf{N1}$ denotes `enlargementConstant`.
+
+The conclusion is
+
+$$
+\mathsf{cost} \thinspace d \thinspace 1 \le \mathbf{N1} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cost_const_one_le_slip
+    (d) :
+    cost d 1 ≤ enlargementConstant d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SingleRound"]
+    m1["Rate"]
+    m2["UniformBound"]
+    m3["DeepSheafBounds"]
+    m4["Poles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Transport.SingleRound](SingleRound.lean) · [Transport.Rate](Rate.lean) · [Growth.UniformBound](../../Sheaf/Growth/UniformBound.lean) · [Transport.DeepSheafBounds](DeepSheafBounds.lean) · [Polytope.Poles](../Fibres/Polytope/Poles.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Products | 20 | [FreeAction/Main](FreeAction/Main.lean) → [Correspondences/SingleRow](../Products/Correspondences/SingleRow.lean) |
 | PiecesTheorem | 19 | [FreeAction/Main](FreeAction/Main.lean) → [RankAgreement/GroundRingAxes](../PiecesTheorem/StrongRank/RankAgreement/GroundRingAxes.lean) |
 | Boundary | 11 | [Transport/FixedThickness](FixedThickness.lean) → [Polarisation/Main](../Boundary/Polarisation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

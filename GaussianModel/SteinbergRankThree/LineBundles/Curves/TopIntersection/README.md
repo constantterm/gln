@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LeadingT
 
 [TopIntersection/Main](Main.lean) → [LeadingTerm/TopFormProduct](../../Isogeny/LeadingTerm/TopFormProduct.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `gap_add`
 
-~~~lean
-theorem NefGradedModule.Flat.exists_top {n} (t : T.Flat) (d : T.HasDim n) : ∃ B : _ →+ MultilinearMap ℤ (fun _ : Fin n => M.Λ) ℝ, T.IsTop B := by
-~~~
+In this directory, [TopIntersection.Cocycle](Cocycle.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cocycle.lean](Cocycle.lean#L42) at line 42
+- $( h : 1 \in M . \mathsf{sec} \thinspace ( b - a ) )$
 
-~~~lean
-theorem Counts.cocycle (t : T.Flat) (p : 0 ≤ δ) (q : 0 ≤ ε) (h : Counts T δ L) (h' : Counts T ε L') (k : Counts T (δ + ε) L'') (x) :
-~~~
+- $( k : 1 \in M . \mathsf{sec} \thinspace ( c - b ) )$
+
+- $( i : \mathsf{Injective} \thinspace ( T . \mathsf{act} \thinspace b \thinspace c \thinspace 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{gap} \thinspace T \thinspace a \thinspace c = \mathsf{gap} \thinspace T \thinspace a \thinspace b + \mathsf{gap} \thinspace T \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gap_add
+    (h : 1 ∈ M.sec (b - a))
+    (k : 1 ∈ M.sec (c - b))
+    (i : Injective (T.act b c 1)) :
+    gap T a c = gap T a b + gap T b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingForm"]
+    m1["Cocycle"]
+    m2["RegularModules.Main"]
+    m3["TopIntersection.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TopIntersection.LeadingForm](LeadingForm.lean) · [TopIntersection.Cocycle](Cocycle.lean) · [RegularModules.Main](../RegularModules/Main.lean) · [TopIntersection.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatModuleNumbers | 1 | [TopIntersection/Main](Main.lean) → [FlatModuleNumbers/StateCocycles](../FlatModuleNumbers/StateCocycles.lean) |
 | IntersectionNumber | 1 | [TopIntersection/Main](Main.lean) → [IntersectionNumber/Locality](../../IntersectionNumber/Locality.lean) |
 | Isogeny | 1 | [TopIntersection/Main](Main.lean) → [LeadingTerm/TopFormProduct](../../Isogeny/LeadingTerm/TopFormProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

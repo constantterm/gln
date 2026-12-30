@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [EigenvalueOneQua
 
 [Basic/Main](Main.lean) → [Model/InvariantHeightModelPrice](../../Model/InvariantHeightModelPrice.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `exists_good`
 
-~~~lean
-theorem exists_model (K : Type) [Field K] [NumberField K] :
-~~~
+In this directory, [Basic.Main](Main.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [DegreeFamilies.lean](DegreeFamilies.lean#L147) at line 147
+The conclusion is
 
-~~~lean
-theorem Good.isThinFamily (h : X.Good) : IsThinFamily X.J X.Δ where
-~~~
+$$
+\exists X : \mathsf{Family} \thinspace K , X . \mathsf{Good} \land 0 \lt \mathsf{nu} \thinspace X . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good :
+    ∃ X : Family K, X.Good ∧ 0 < nu X.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model.Basic"]
+    m1["Basic.Main"]
+    m2["Pieces.Basic"]
+    m3["Selection.Main"]
+    m4["InvariantHeight<br/>ModelPrice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Model.Basic](../Model/Basic.lean) · [Basic.Main](Main.lean) · [Pieces.Basic](../Pieces/Basic.lean) · [Selection.Main](../Selection/Main.lean) · [Model.InvariantHeightModelPrice](../../Model/InvariantHeightModelPrice.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pieces | 1 | [Basic/DegreeFamilies](DegreeFamilies.lean) → [Pieces/LatticeImages](../Pieces/LatticeImages.lean) |
 | Rotation | 1 | [Basic/DisjointProfiles](DisjointProfiles.lean) → [Rotation/Main](../Rotation/Main.lean) |
 | Selection | 1 | [Basic/DegreeFamilies](DegreeFamilies.lean) → [Selection/CompactFamilies](../Selection/CompactFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,54 @@ One exit from this directory is [LineNearness](LineNearness.lean), imported by [
 
 [RationalInterpolation/LineNearness](LineNearness.lean) → [RationalData/Interpolation](../../RankInduction/PotentialDiagonalizability/RationalData/Interpolation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineNearness.lean](LineNearness.lean#L10) at line 10
+## Statement of `exists_inv`
 
-~~~lean
-theorem line_near {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (h : E ≤ E') {A : Type} [CommRing A]
-~~~
+In a related module on the import path, [CrystallineDatumExistence.Basic](../CrystallineDatumExistence/Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
+
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma \thinspace p , \forall a : E , \gamma \thinspace ( \sigma \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {E : PadicCoeffField p}
+    (σ : Sg E) :
+    ∃ γ : Γ p, ∀ a : E, γ (σ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["Basic"]
+    m2["LineNearness"]
+    m3["Interpolation"]
+    m4["Admissible<br/>Representations.Main"]
+    m5["BreuilKisinModules.Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [CrystallineDatumExistence.Basic](../CrystallineDatumExistence/Basic.lean) · [RationalInterpolation.LineNearness](LineNearness.lean) · [RationalData.Interpolation](../../RankInduction/PotentialDiagonalizability/RationalData/Interpolation.lean) · [AdmissibleRepresentations.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean)
 
 ## Files here
 
@@ -45,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [RationalInterpolation/LineNearness](LineNearness.lean) → [RationalData/Interpolation](../../RankInduction/PotentialDiagonalizability/RationalData/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

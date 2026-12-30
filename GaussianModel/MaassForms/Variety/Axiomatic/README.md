@@ -16,17 +16,46 @@ One exit from this directory is [Sheaves/Slopes](Sheaves/Slopes.lean), imported 
 
 [Sheaves/Slopes](Sheaves/Slopes.lean) → [GaussianFlags/SemistableChains](../../../RankTwo/TameSystems/GaussianFlags/SemistableChains.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sheaves/Slopes.lean](Sheaves/Slopes.lean#L46) at line 46
+## Statement of `lies_sys`
 
-~~~lean
-theorem sum (b' : Gentle t B') (c : Gentle t C) (c' : Gentle t C') (l : 0 ≤ t) (p : B' ≤ B) (q : C' ≤ C) (o₁ : On S B) (o₂ : On S B') (o₃ : On Sᶜ C)
-~~~
+In this subtree, [Roofs.IndependentSums](Roofs/IndependentSums.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [Counting/ExtremeSlopes.lean](Counting/ExtremeSlopes.lean#L110) at line 110
+The conclusion is
 
-~~~lean
-theorem moved_mono {n : I} (l : 0 ≤ t) (c : 𝓕.field n (N n)) (a : 𝓕.field n (A n)) (c' : 𝓕.field n (N' n)) (a' : 𝓕.field n (A' n))
-~~~
+$$
+\mathsf{Lies} \thinspace k \thinspace F \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) \leftrightarrow k \thinspace N \land F \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_sys :
+    Lies k F (sys N A) ↔ k N ∧ F A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactIsomorphism"]
+    m1["IndependentSums"]
+    m2["SubfieldConstants"]
+    m3["Basic"]
+    m4["ChebyshevBound"]
+    m5["Quotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.ExactIsomorphism](../../RichFields/ExactIsomorphism.lean) · [Roofs.IndependentSums](Roofs/IndependentSums.lean) · [RichFields.SubfieldConstants](../../RichFields/SubfieldConstants.lean) · [Cut.Basic](../Cut/Basic.lean) · [Roofs.ChebyshevBound](Roofs/ChebyshevBound.lean) · [Ideals.Quotients](../../../RankTwo/HybridCorrelationCriterion/Tower/Ideals/Quotients.lean)
 
 ## Subdirectories
 
@@ -59,5 +88,3 @@ theorem moved_mono {n : I} (l : 0 ≤ t) (c : 𝓕.field n (N n)) (a : 𝓕.fiel
 | RankTwo | 12 | [Sheaves/Slopes](Sheaves/Slopes.lean) → [GaussianFlags/SemistableChains](../../../RankTwo/TameSystems/GaussianFlags/SemistableChains.lean) |
 | SteinbergRankThree | 4 | [Sheaves/ClassRelations](Sheaves/ClassRelations.lean) → [GenericJets/Normalisation](../../../SteinbergRankThree/Descent/Flat/GenericJets/Normalisation.lean) |
 | AllRanks | 2 | [Counting/ExtremeSlopes](Counting/ExtremeSlopes.lean) → [Codes/Main](../../../AllRanks/AmbientModel/Codes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

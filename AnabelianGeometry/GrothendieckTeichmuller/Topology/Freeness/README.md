@@ -16,17 +16,50 @@ One exit from this directory is [BumpFunction](BumpFunction.lean), imported by [
 
 [Freeness/BumpFunction](BumpFunction.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BumpFunction.lean](BumpFunction.lean#L27) at line 27
+## Statement of `ofFn_rank_symm_zero_one`
 
-~~~lean
-theorem bumpFunctionStatement_holds : bumpFunctionStatement := by
-~~~
+In this directory, [Freeness.Part01](Part01.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L7) at line 7
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem galoisActionStatement6_holds : galoisActionStatement6 := by
-~~~
+- $( e : \mathsf{Fin} \thinspace 2 \simeq \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{List} . \mathsf{ofFn} \thinspace ( \mathsf{rk} \thinspace e \thinspace \mathsf{a01} ) . \mathsf{symm} = [ 0 , 1 ]
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofFn_rank_symm_zero_one
+    {m : ℕ}
+    (e : Fin 2 ≃ Fin m) :
+    List.ofFn (rk e a01).symm = [0, 1]
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part01"]
+    m2["Part02"]
+    m3["Assembly"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisAction.Part04](../../Statements/GaloisAction/Part04.lean) · [Freeness.Part01](Part01.lean) · [Freeness.Part02](Part02.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean) · [Freeness.Part03](Part03.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 3 | [Freeness/BumpFunction](BumpFunction.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Tits](Tits.lean), imported by [Automorphy/Devis
 
 [CompactSupportClasses/Tits](Tits.lean) → [Devissage/ParabolicSystem](../../../AllFieldsProofs/EveryField/Automorphy/Devissage/ParabolicSystem.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tits.lean](Tits.lean#L136) at line 136
+## Statement of `vec_eq_zero`
 
-~~~lean
-theorem acy {ρ : Representation T (GL (Fin N) K) M} {S} {P : Finset ℕ → Subgroup (GL (Fin N) K)} (mem : ∀ {σ g}, g ∈ P σ ↔ ∀ j ∈ σ, Keeps j g)
-~~~
+In this directory, [CompactSupportClasses.AdaptedPartition](AdaptedPartition.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeRhamClass.lean](DeRhamClass.lean#L14) at line 14
+- $( \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem deRhamCompactRepresentative_holds : ArtinGalois.FundamentalChainEigenclass.DeRhamCompactRepresentative := by
-~~~
+- $( v )$
+
+The conclusion is
+
+$$
+\mathsf{vec} \thinspace \gamma \thinspace v = 0 \leftrightarrow v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_eq_zero
+    (γ : GL (Fin N) K)
+    (v) :
+    vec γ v = 0 ↔ v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeVectorAnnihilator"]
+    m1["AdaptedPartition"]
+    m2["EquivariantPartition<br/>OfUnity.Main"]
+    m3["WhitneyForms.Main"]
+    m4["Whitney"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShortVectors.LatticeVectorAnnihilator](../../../GaloisFields/Lattices/ShortVectors/LatticeVectorAnnihilator.lean) · [CompactSupportClasses.AdaptedPartition](AdaptedPartition.lean) · [EquivariantPartitionOfUnity.Main](../../../GaloisFields/Analysis/EquivariantPartitionOfUnity/Main.lean) · [WhitneyForms.Main](../../../GaloisFields/Analysis/WhitneyForms/Main.lean) · [CompactSupportClasses.Whitney](Whitney.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [CompactSupportClasses/Tits](Tits.lean) → [Devissage/ParabolicSystem](../../../AllFieldsProofs/EveryField/Automorphy/Devissage/ParabolicSystem.lean) |
 | LinearMethod | 1 | [CompactSupportClasses/DeRhamClass](DeRhamClass.lean) → [Assembly/Automorphic](../../LinearMethod/Assembly/Automorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

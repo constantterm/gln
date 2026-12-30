@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Product/Signs/Tw
 
 [Permutation/Main](Main.lean) → [Signs/TwistedSectionDimensions](../Signs/TwistedSectionDimensions.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L43) at line 43
+## Statement of `sub_eq`
 
-~~~lean
-@[simp] theorem pi_apply {ι : Type*} (x i) : e.pi ι x i = e (x i) := rfl
-~~~
+In this directory, [Permutation.PermutationInvariance](PermutationInvariance.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L61) at line 61
+- $\lbrace A \thinspace B \rbrace$
 
-~~~lean
-theorem copies (L : Label K P Γ H) (e : ∀ s ∈ L.allSites, g (p s) = q s) : IsCopy .id g (L.copy p) (L.copy q) :=
-~~~
+The conclusion is
+
+$$
+e . \mathsf{sub} \thinspace A = B \leftrightarrow \forall x , e \thinspace x \in B \leftrightarrow x \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_eq
+    {A B} :
+    e.sub A = B ↔ ∀ x, e x ∈ B ↔ x ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PermutationInvariance"]
+    m2["BoundedLattices"]
+    m3["LabelledFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Permutation.Defs](Defs.lean) · [Permutation.PermutationInvariance](PermutationInvariance.lean) · [Length.BoundedLattices](../Length/BoundedLattices.lean) · [Permutation.LabelledFunctions](LabelledFunctions.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TestIdeals | 3 | [Permutation/Defs](Defs.lean) → [TestIdeals/Defs](../TestIdeals/Defs.lean) |
 | Multiplicativity.lean | 1 | [Permutation/Main](Main.lean) → [Product/Multiplicativity](../Multiplicativity.lean) |
 | Signs | 1 | [Permutation/Main](Main.lean) → [Signs/TwistedSectionDimensions](../Signs/TwistedSectionDimensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

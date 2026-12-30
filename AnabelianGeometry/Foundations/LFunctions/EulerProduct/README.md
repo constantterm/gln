@@ -16,17 +16,51 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [EulerProduct/Coefficients](Coefficients.lean) → [RamificationBound/Characters](../../Valuations/RamificationBound/Characters.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L41) at line 41
+## Statement of `MemLp.and`
 
-~~~lean
-theorem coeff_eulerProduct_eq_cf {I R : Type} [CommRing R] (pi : B.HPlace ka K → Kˣ) (ch : Ide ka K →* Rˣ)
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EffectiveDivisors.lean](EffectiveDivisors.lean#L87) at line 87
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem coeff_eulerProduct_eq_sum_effective {I R : Type} [CommRing R] (Z : Finset (B.HPlace ka K)) (e : I ≃ {x : B.HPlace ka K // x ∉ Z})
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["EffectiveDivisors"]
+    m2["NonOrdinaryPoint"]
+    m3["Coefficients"]
+    m4["Lemmas"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [EulerProduct.EffectiveDivisors](EffectiveDivisors.lean) · [UnitRootCharacters.NonOrdinaryPoint](../../Statements/UnitRootCharacters/NonOrdinaryPoint.lean) · [EulerProduct.Coefficients](Coefficients.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Valuations | 1 | [EulerProduct/Coefficients](Coefficients.lean) → [RamificationBound/Characters](../../Valuations/RamificationBound/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

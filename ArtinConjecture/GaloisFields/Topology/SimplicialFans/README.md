@@ -16,17 +16,51 @@ One exit from this directory is [OrderedSubdivision](OrderedSubdivision.lean), i
 
 [SimplicialFans/OrderedSubdivision](OrderedSubdivision.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderedSubdivision.lean](OrderedSubdivision.lean#L124) at line 124
+## Statement of `pick_max`
 
-~~~lean
-theorem ArtinGalois.SmallRelativeCycleSubdivision.ordSub2_holds : ArtinGalois.SmallRelativeCycleSubdivision.OrdSub2 := by
-~~~
+In this directory, [SimplicialFans.VertexMapEquivariance](VertexMapEquivariance.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypedFanExistence.lean](TypedFanExistence.lean#L6) at line 6
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.SmallRelativeCycleSubdivision.fineFanOfOrderedSubdivision_holds : ArtinGalois.SmallRelativeCycleSubdivision.FineFanOfOrderedSubdivision := by
-~~~
+- $( \mathsf{d0} : \mathsf{Fin} \thinspace d )$
+
+- $( t : \mathsf{Fin} \thinspace d \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall j , t \thinspace j \le t \thinspace ( \mathsf{pick} \thinspace \mathsf{d0} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pick_max
+    {d : ℕ}
+    (d0 : Fin d)
+    (t : Fin d → ℝ) :
+    ∀ j, t j ≤ t (pick d0 t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedCones"]
+    m1["VertexMapEquivariance"]
+    m2["VertexMapLocal"]
+    m3["VertexMap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SimplicialFans.ClosedCones](ClosedCones.lean) · [SimplicialFans.VertexMapEquivariance](VertexMapEquivariance.lean) · [SimplicialFans.VertexMapLocal](VertexMapLocal.lean) · [SimplicialFans.VertexMap](VertexMap.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeChains | 3 | [SimplicialFans/OrderedSubdivision](OrderedSubdivision.lean) → [RelativeChains/Assembly](../RelativeChains/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

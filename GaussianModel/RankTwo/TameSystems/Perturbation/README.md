@@ -16,17 +16,46 @@ One exit from this directory is [TameSubsheaves](TameSubsheaves.lean), imported 
 
 [Perturbation/TameSubsheaves](TameSubsheaves.lean) → [OppositeClasses/Sections](../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/OppositeClasses/Sections.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameSubsheaves.lean](TameSubsheaves.lean#L25) at line 25
+## Statement of `moveConst_pos`
 
-~~~lean
-theorem Subsheaf.exists_fixed_tame {Ω : Lin} [Tensor Ω] [Complete Ω] {V : Variety Ω (Fin 2)} {Y : Ω.Sub Unit} (y : V.family.Subsheaf fun _ => Y) (e : 0 < ε) :
-~~~
+In this directory, [Perturbation.ClassSemicontinuity](ClassSemicontinuity.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [ClassSemicontinuity.lean](ClassSemicontinuity.lean#L266) at line 266
+The conclusion is
 
-~~~lean
-theorem Subsheaf.exists_tame (y : 𝓕.Subsheaf Y) (e : 0 < ε) :
-~~~
+$$
+0 \lt \mathsf{moveConst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moveConst_pos :
+    0 < moveConst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Perturbation.Main"]
+    m1["ClassSemicontinuity"]
+    m2["Norm.Main"]
+    m3["TwoHeights"]
+    m4["TameSubsheaves"]
+    m5["Limits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Perturbation.Main](Main.lean) · [Perturbation.ClassSemicontinuity](ClassSemicontinuity.lean) · [Norm.Main](../Norm/Main.lean) · [Heights.TwoHeights](../Heights/TwoHeights.lean) · [Perturbation.TameSubsheaves](TameSubsheaves.lean) · [ClassCalculus.Limits](../../BaseChange/ClassCalculus/Limits.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebraicity | 1 | [Perturbation/ClassSemicontinuity](ClassSemicontinuity.lean) → [GaussianFlags/TruncatedHeights](../../Algebraicity/Gauss/GaussianFlags/TruncatedHeights.lean) |
 | BaseChange | 1 | [Perturbation/ClassSemicontinuity](ClassSemicontinuity.lean) → [ClassCalculus/Limits](../../BaseChange/ClassCalculus/Limits.lean) |
 | GaussianFlags | 1 | [Perturbation/ClassSemicontinuity](ClassSemicontinuity.lean) → [GaussianFlags/SubsheafHeights](../GaussianFlags/SubsheafHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

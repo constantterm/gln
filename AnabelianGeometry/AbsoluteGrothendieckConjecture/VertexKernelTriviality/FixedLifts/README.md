@@ -16,17 +16,53 @@ One exit from this directory is [GraphPropagation](GraphPropagation.lean), impor
 
 [FixedLifts/GraphPropagation](GraphPropagation.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GraphPropagation.lean](GraphPropagation.lean#L106) at line 106
+## Statement of `mul_apply_inv_mem_autCommutator`
 
-~~~lean
-theorem vertexKernelThirdStep_of_prime (p : ℕ) [Fact p.Prime] : VertexKernelThirdStep p := vertexKernelThirdStep_of_fixedLifts p (fixedLifts_of_prime p)
-~~~
+In this directory, [FixedLifts.OperatorLemmas](OperatorLemmas.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedLifts.lean](FixedLifts.lean#L66) at line 66
+- $\lbrace K : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem fixedLifts_of_prime (p : ℕ) [Fact p.Prime] : Lift_Cut p := by
-~~~
+- $\lbrace k : F \rbrace$
+
+- $( \mathsf{hk} : k \in K )$
+
+The conclusion is
+
+$$
+k \cdot ( \varphi \thinspace k )^{-1} \in \mathsf{CmA} \thinspace K \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_apply_inv_mem_autCommutator
+    {K : Subgroup F}
+    {k : F}
+    (hk : k ∈ K) :
+    k * (φ k)⁻¹ ∈ CmA K φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedLifts"]
+    m1["OperatorLemmas"]
+    m2["LevelLemmas"]
+    m3["IntermediateStatements02"]
+    m4["TrivialOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedLifts.FixedLifts](FixedLifts.lean) · [FixedLifts.OperatorLemmas](OperatorLemmas.lean) · [VertexKernelTriviality.LevelLemmas](../LevelLemmas.lean) · [VertexKernelTriviality.IntermediateStatements02](../IntermediateStatements02.lean) · [FixedLifts.TrivialOperators](TrivialOperators.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chains | 4 | [FixedLifts/FixedLifts](FixedLifts.lean) → [Triviality/Part02](../Chains/Triviality/Part02.lean) |
 | GraphSystemTheorems.lean | 1 | [FixedLifts/GraphPropagation](GraphPropagation.lean) → [VertexKernelTriviality/GraphSystemTheorems](../GraphSystemTheorems.lean) |
 | GroupsAndGraphSystems.lean | 1 | [FixedLifts/Main](Main.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

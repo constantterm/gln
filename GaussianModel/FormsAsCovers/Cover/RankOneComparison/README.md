@@ -16,17 +16,53 @@ One exit from this directory is [EquationAgreement](EquationAgreement.lean), imp
 
 [RankOneComparison/EquationAgreement](EquationAgreement.lean) → [CoverTower/BandEquations](../../MainTheorem/Model/CoverTower/BandEquations.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EquationAgreement.lean](EquationAgreement.lean#L101) at line 101
+## Statement of `exists_slow`
 
-~~~lean
-theorem agree_equations {θ₀} {e : ℕ → Eqn R.curve} {e₀ : ℕ → Eqn R₀.curve} (h : ∀ i, IsEquation (e i) θ (1 / (i + 1))) (h₀ : ∀ i, IsEquation (e₀ i) θ₀ (1 / (i + 1)))
-~~~
+In this directory, [RankOneComparison.GraphMeasure](GraphMeasure.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L167) at line 167
+- $[ \mathsf{Zeros} . \mathsf{Riemann} ]$
 
-~~~lean
-theorem main (rich : (consts R.curve).Rich) (lie : Z.Lie) (𝓖 : Setting L n) (𝓗 : Setting L (base n)) (𝓜 : (𝔽).Moderate) (𝓣 : (𝔽).Two) {s : Set (Triple L' Z)}
-~~~
+- $\lbrace M : \mathsf{Zeros} . \mathsf{Spectrum} \thinspace Z \rbrace$
+
+- $( G : M . \mathsf{Gives} \thinspace C . \mathsf{energy} )$
+
+The conclusion is
+
+$$
+\exists \Omega , \mathsf{IsTheta} \thinspace C \thinspace \Omega \land \mathsf{slow} \thinspace Z \thinspace ( 3 / 4 ) \le \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slow
+    [Zeros.Riemann]
+    {M : Zeros.Spectrum Z}
+    (G : M.Gives C.energy) :
+    ∃ Ω, IsTheta C Ω ∧ slow Z (3 / 4) ≤ Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaplaceUniqueness"]
+    m1["GraphMeasure"]
+    m2["ThetaProfileDensity"]
+    m3["Main"]
+    m4["ThetaApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankOneComparison.LaplaceUniqueness](LaplaceUniqueness.lean) · [RankOneComparison.GraphMeasure](GraphMeasure.lean) · [Divisors.ThetaProfileDensity](../../Period/Divisors/ThetaProfileDensity.lean) · [RankOneComparison.Main](Main.lean) · [Base.ThetaApproximation](../Base/ThetaApproximation.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Base | 4 | [RankOneComparison/Main](Main.lean) → [Base/BandProperties](../Base/BandProperties.lean) |
 | MainTheorem | 2 | [RankOneComparison/EquationAgreement](EquationAgreement.lean) → [CoverTower/BandEquations](../../MainTheorem/Model/CoverTower/BandEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

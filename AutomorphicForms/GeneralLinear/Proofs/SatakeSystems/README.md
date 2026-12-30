@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [SatakeSystems/Part01](Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L36) at line 36
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.EulerProductPoles.CuspSystemInClosedFamily → GeneralLinearForms.EulerProductPoles.ClosedFamilyHeightsConstant → SatakeSyste…
-~~~
+In this directory, [SatakeSystems.Part04](Part04.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L37) at line 37
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_up`, $\mathbf{N3}$ denotes `WeakLiftsOfSatakeSystems`.
 
-~~~lean
-theorem main : GeneralLinearForms.Rq.St_leg → GeneralLinearForms.Rq.St_dir → GeneralLinearForms.JacquetShalikaBound.QuadraticBaseChangeHeckeCharacter → SatakeSystemAnalyticProperties → WeakLiftsOfSatake…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    NumberFieldPlaces.St_up → WeakLiftsOfSatakeSystems
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductsAndLifts"]
+    m1["Part04"]
+    m2["Main"]
+    m3["Part05"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SatakeSystems.ProductsAndLifts](../../SatakeSystems/ProductsAndLifts.lean) · [SatakeSystems.Part04](Part04.lean) · [InducedSystems.Main](../../InducedSystems/Main.lean) · [SolubleTowerLemmas.Part05](../SolubleTowerLemmas/Part05.lean) · [PairGroupings.Statement](../../PairGroupings/Statement.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InducedSystems | 3 | [SatakeSystems/Part02](Part02.lean) → [InducedSystems/Main](../../InducedSystems/Main.lean) |
 | EveryPlace | 1 | [SatakeSystems/Part01](Part01.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

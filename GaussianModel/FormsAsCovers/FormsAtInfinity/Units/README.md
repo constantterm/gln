@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [FormsAtInfinity/
 
 [Units/Defs](Defs.lean) → [Patch/GaussianBallPoint](../Patch/GaussianBallPoint.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L28) at line 28
+## Statement of `expMulI_add`
 
-~~~lean
-structure Bump {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (φ : V → ℝ) : Prop where
-~~~
+In this directory, [Units.RegularBumps](RegularBumps.lean#L225) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveDefinite.lean](PositiveDefinite.lean#L149) at line 149
+- $( a \thinspace b )$
 
-~~~lean
-theorem exists_penalty (hp : p ≠ 0) (h : Regular p (K + 1) φ) : ∃ β, Regular p K β ∧ Positive β ∧ 0 < β 0 ∧ ∃ S > 0, ∃ C ≥ 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{expMulI} \thinspace ( a + b ) = \mathsf{expMulI} \thinspace a \cdot \mathsf{expMulI} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expMulI_add
+    (a b) :
+    expMulI (a + b) = expMulI a * expMulI b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RegularBumps"]
+    m2["GaussianSmoothing"]
+    m3["GaussianBallPoint"]
+    m4["SpectrumVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Units.Defs](Defs.lean) · [Units.RegularBumps](RegularBumps.lean) · [Units.GaussianSmoothing](GaussianSmoothing.lean) · [Patch.GaussianBallPoint](../Patch/GaussianBallPoint.lean) · [Polarisation.SpectrumVanishing](../Polarisation/SpectrumVanishing.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Polarisation | 5 | [Units/PositiveDefinite](PositiveDefinite.lean) → [Polarisation/BallCoordinates](../Polarisation/BallCoordinates.lean) |
 | Patch | 4 | [Units/Defs](Defs.lean) → [Patch/GaussianBallPoint](../Patch/GaussianBallPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

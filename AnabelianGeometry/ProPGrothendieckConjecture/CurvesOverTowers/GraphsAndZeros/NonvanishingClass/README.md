@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [CurvesOverTowers
 
 [NonvanishingClass/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `card_simple_zeros_le_rank`
 
-~~~lean
-theorem zeroCountUpperBound_holds_of (lm : SimpleZerosLiftsValues) (sp : ZeroSplits) : ZeroCountUpperBound := by
-~~~
+In this directory, [NonvanishingClass.SimpleZerosBound](SimpleZerosBound.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleZerosBound.lean](SimpleZerosBound.lean#L130) at line 130
+- $( \mathsf{p2} : p \ne 2 )$
 
-~~~lean
-theorem card_simple_zeros_le_rank (p2 : p ≠ 2) (z : IsZeroFamilyOffCusps A e d) (ev : A.RankCuspCondition r c) : k ≤ r := by
-~~~
+- $( z : \mathbf{N1} \thinspace A \thinspace e \thinspace d )$
+
+- $( \mathsf{ev} : A . \mathbf{N2} \thinspace r \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `IsZeroFamilyOffCusps`, $\mathbf{N2}$ denotes `RankCuspCondition`.
+
+The conclusion is
+
+$$
+k \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_simple_zeros_le_rank
+    (p2 : p ≠ 2)
+    (z : IsZeroFamilyOffCusps A e d)
+    (ev : A.RankCuspCondition r c) :
+    k ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsolatedZeros"]
+    m1["SimpleZerosBound"]
+    m2["Main"]
+    m3["GeometricRank"]
+    m4["Conjugacy"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PairsNearIdentity.IsolatedZeros](../PairsNearIdentity/IsolatedZeros.lean) · [NonvanishingClass.SimpleZerosBound](SimpleZerosBound.lean) · [NonvanishingClass.Main](Main.lean) · [MainTheorems.GeometricRank](../../MainTheorems/GeometricRank.lean) · [PointsOverPoint.Conjugacy](../PointsOverPoint/Conjugacy.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorems | 1 | [NonvanishingClass/Main](Main.lean) → [MainTheorems/GeometricRank](../../MainTheorems/GeometricRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [FiltrationGradings](FiltrationGradings.lean), i
 
 [HadamardValuedLattices/FiltrationGradings](FiltrationGradings.lean) → [ValuedLattices/FiniteFamilies](../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ValuedLattices/FiniteFamilies.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiltrationGradings.lean](FiltrationGradings.lean#L130) at line 130
+## Statement of `Opp.keeps_iff`
 
-~~~lean
-theorem convex_order {x y : Fil L} (h : ∀ a, 0 ≤ ip (ind (x.step a)) y) (c : ℝ) :
-~~~
+In this directory, [HadamardValuedLattices.FiltrationGradings](FiltrationGradings.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entropy.lean](Entropy.lean#L255) at line 255
+- $\lbrace x \thinspace x^{\prime} : \mathsf{Fil} \thinspace L \rbrace$
 
-~~~lean
-theorem fano' (Y : Ω → α) (Z : Ω → β) (f : β → α) (s : Finset α) (hs : ∀ ω, Y ω ∈ s) :
-~~~
+- $( h : \mathsf{Opp} \thinspace x \thinspace x^{\prime} )$
+
+- $( z : \mathsf{Fil} \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace x \thinspace x^{\prime} \thinspace z \leftrightarrow \mathsf{ip} \thinspace z \thinspace x + \mathsf{ip} \thinspace z \thinspace x^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Opp.keeps_iff
+    {x x' : Fil L}
+    (h : Opp x x')
+    (z : Fil L) :
+    Keeps x x' z ↔ ip z x + ip z x' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeOpposite"]
+    m1["FiltrationGradings"]
+    m2["Restriction"]
+    m3["LatticeUltraproduct"]
+    m4["Subquotients"]
+    m5["Cells"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HadamardValuedLattices.ConeOpposite](ConeOpposite.lean) · [HadamardValuedLattices.FiltrationGradings](FiltrationGradings.lean) · [GradingLaws.Restriction](GradingLaws/Restriction.lean) · [HadamardValuedLattices.LatticeUltraproduct](LatticeUltraproduct.lean) · [HadamardValuedLattices.Subquotients](Subquotients.lean) · [HadamardValuedLattices.Cells](Cells.lean)
 
 ## Subdirectories
 
@@ -143,5 +181,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Preliminaries | 25 | [HadamardValuedLattices/DefinableSubmoduleCalculus](DefinableSubmoduleCalculus.lean) → [DefinableSubmodules/Elements](../Preliminaries/DefinableSubmodules/Elements.lean) |
 | AbelianVarieties | 14 | [HadamardValuedLattices/Entropy](Entropy.lean) → [Partitions/Entropy](../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Partitions/Entropy.lean) |
 | JetTheory | 11 | [GradedLimit/StairFunctions](GradedLimit/StairFunctions.lean) → [JetTheory/Rigidity](../JetTheory/Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

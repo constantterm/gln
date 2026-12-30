@@ -16,17 +16,45 @@ One exit from this directory is [PolynomialOperators](PolynomialOperators.lean),
 
 [Jets/PolynomialOperators](PolynomialOperators.lean) → [Types/LeavesAtPlaces](../../../Congruence/FibreToQuadrics/Types/LeavesAtPlaces.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialOperators.lean](PolynomialOperators.lean#L93) at line 93
+## Statement of `error_mono`
 
-~~~lean
-theorem rem_opers (q : IsMonic R Q m s) (q' : IsMonic R Q m' t)
-~~~
+In this directory, [Jets.Windows](Windows.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L189) at line 189
+- $( l : D \le D^{\prime} )$
 
-~~~lean
-theorem Circles.uniform (h : x.Circles A σ b) (M : ℝ) : ∀ᶠ ε in 𝓝[>] 0, ∀ D, Thin ε D → mass D ≤ M → ∀ {κ : Type} [Finite κ] {m s a : ℝ}, 0 ≤ m →
-~~~
+The conclusion is
+
+$$
+x . \mathsf{error} \thinspace A \thinspace D \thinspace \sigma \le x . \mathsf{error} \thinspace A \thinspace D^{\prime} \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem error_mono
+    (l : D ≤ D') :
+    x.error A D σ ≤ x.error A D' σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["Windows"]
+    m2["ThinCollisions"]
+    m3["Torsion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Jets.Fibre](Fibre.lean) · [Jets.Windows](Windows.lean) · [Jets.ThinCollisions](ThinCollisions.lean) · [Frames.Torsion](../../Frames/Torsion.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Series | 5 | [Jets/Basic](Basic.lean) → [Gauss/Jets](../../Series/Gauss/Jets.lean) |
 | Frames | 4 | [Jets/Existence](Existence.lean) → [Frames/Orders](../../Frames/Orders.lean) |
 | MainComponent | 3 | [Jets/Fibre](Fibre.lean) → [ConservationLaw/ChangeOfBasis](../../../MainComponent/ConservationLaw/ChangeOfBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

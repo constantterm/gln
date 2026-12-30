@@ -16,17 +16,51 @@ One exit from this directory is [Systems](Systems.lean), imported by [GeneralLin
 
 [SatakeUniqueness/Systems](Systems.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Systems.lean](Systems.lean#L10) at line 10
+## Statement of `multiset_eq_of_esymm_eq₁₅`
 
-~~~lean
-theorem main : SatakeUniqueness.MemberSystemsClaim := by
-~~~
+In this directory, [SatakeUniqueness.Uniqueness](Uniqueness.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L35) at line 35
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : SatakeUniqueness.SatakeUniquenessImplication := by
-~~~
+- $( \mathsf{hc} : \mathsf{Multiset} . \mathsf{card} \thinspace a = \mathsf{Multiset} . \mathsf{card} \thinspace b )$
+
+- $( \mathsf{he} : \forall i \le \mathsf{Multiset} . \mathsf{card} \thinspace a , a . \mathsf{esymm} \thinspace i = b . \mathsf{esymm} \thinspace i )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_eq_of_esymm_eq₁₅
+    (a b : Multiset ℂ)
+    (hc : Multiset.card a = Multiset.card b)
+    (he : ∀ i ≤ Multiset.card a, a.esymm i = b.esymm i) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["Uniqueness"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SatakeUniqueness.Implications](../../SatakeUniqueness/Implications.lean) · [SatakeUniqueness.Uniqueness](Uniqueness.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [SatakeUniqueness/Systems](Systems.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PuncturedLine/Fu
 
 [MarkedRestriction/Main](Main.lean) → [FundamentalGroup/PadicRestriction](../../PuncturedLine/FundamentalGroup/PadicRestriction.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `gm_main`
 
-~~~lean
-theorem gm_main (p : ℕ) [Fact p.Prime] : Gm_Cut p := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hc hs hP hk hι hx =>
-~~~
+In this directory, [MarkedRestriction.Main](Main.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Gm_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_main
+    (p : ℕ)
+    [Fact p.Prime] :
+    Gm_Cut p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionKernel"]
+    m1["Main"]
+    m2["PadicRestriction"]
+    m3["Theorems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Eigenforms.RestrictionKernel](../Eigenforms/RestrictionKernel.lean) · [MarkedRestriction.Main](Main.lean) · [FundamentalGroup.PadicRestriction](../../PuncturedLine/FundamentalGroup/PadicRestriction.lean) · [DensityOnePlaces.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PuncturedLine | 1 | [MarkedRestriction/Main](Main.lean) → [FundamentalGroup/PadicRestriction](../../PuncturedLine/FundamentalGroup/PadicRestriction.lean) |
 | Theorems.lean | 1 | [MarkedRestriction/Main](Main.lean) → [DensityOnePlaces/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

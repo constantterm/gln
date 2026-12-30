@@ -16,17 +16,47 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [GeneralLinea
 
 [InverseTranspose/Kernel](Kernel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L64) at line 64
+## Statement of `th_left`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → ReductionTheory.St_mat → EisensteinSums.ArchimedeanHaarUnimodular → GeneralLinearForms.GammaMultiplicativity.SmoothingKernelTransposeInvers…
-~~~
+In this directory, [InverseTranspose.LocalInvolution](LocalInvolution.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeParameters.lean](SatakeParameters.lean#L15) at line 15
+- $( y \thinspace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → AdelicAnalysis.St_bas → ReductionTheory.St_mat → SymmetricFunctions.St_cos → DualSatakeParametersInverse := by
-~~~
+The conclusion is
+
+$$
+\mathsf{th} \thinspace ( y \cdot g ) = \mathsf{cj} \thinspace y \cdot \mathsf{th} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_left
+    (y g : GL (Fin n) R) :
+    th (y * g) = cj y * th g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaceLemmas"]
+    m1["LocalInvolution"]
+    m2["DualClass"]
+    m3["SatakeParameters"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GammaMultiplicativity.FinitePlaceLemmas](../../../GammaMultiplicativity/FinitePlaceLemmas.lean) · [InverseTranspose.LocalInvolution](LocalInvolution.lean) · [Duality.DualClass](../../IwahoriForms/Duality/DualClass.lean) · [InverseTranspose.SatakeParameters](SatakeParameters.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [InverseTranspose/Kernel](Kernel.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | IwahoriForms | 1 | [InverseTranspose/LocalInvolution](LocalInvolution.lean) → [Duality/DualClass](../../IwahoriForms/Duality/DualClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

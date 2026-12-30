@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Legendr
 
 [NodeToDisc/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `exists_rightInverse_shiftMatrix`
 
-~~~lean
-theorem nodeToDiscPassage_of_wholeJetsIsometricOnLow (ws : BranchesFirstProperty) (wh : WholeJetsIsometricOnLow) : NodeToDiscPassage := fun k A dg 𝒮 𝒮₁ => ((ws k A dg 𝒮 𝒮₁).and (wh k A dg 𝒮 𝒮₁)).mono
-~~~
+In this directory, [NodeToDisc.SheetIdempotents](SheetIdempotents.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointsOver.lean](PointsOver.lean#L86) at line 86
+- $( h : \forall i , o \thinspace i \le m \thinspace i )$
 
-~~~lean
-theorem points_over_of_components (hP : PtStmt) (hL : LocalDataExist₂) (hM : NodeMovesStatement) (hD : DecompositionGroupKeepsClass) : ExistsPointOverDiscCentre := fun k A dg 𝒮 𝒮₁ =>
-~~~
+- $( d : \mathsf{Fin} \thinspace n \to R )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{Matrix} \thinspace ( \mathsf{ExponentBox}_{5} \thinspace m ) \thinspace ( \mathsf{ExponentBox}_{5} \thinspace o ) \thinspace R , \mathsf{Tm} \thinspace o \thinspace m \thinspace d \cdot U = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rightInverse_shiftMatrix
+    (h : ∀ i, o i ≤ m i)
+    (d : Fin n → R) :
+    ∃ U : Matrix (ExponentBox₅ m) (ExponentBox₅ o) R, Tm o m d * U = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueDisc"]
+    m1["SheetIdempotents"]
+    m2["ValuesAtPoint"]
+    m3["ClassesModuloPowersEnv"]
+    m4["Intertwiners"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AnalyticFunctions.ResidueDisc](../../../../MumfordTate/TateForms/Families/AnalyticFunctions/ResidueDisc.lean) · [NodeToDisc.SheetIdempotents](SheetIdempotents.lean) · [PeriodBound.ValuesAtPoint](../../Statements/PeriodBound/ValuesAtPoint.lean) · [LocalValues.ClassesModuloPowersEnv](../../Families/LocalValues/ClassesModuloPowersEnv.lean) · [NodeToDisc.Intertwiners](Intertwiners.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [NodeToDisc/Main](Main.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Recurrence](Recurrence.lean), imported by [Hybr
 
 [Sampling/Recurrence](Recurrence.lean) → [EigenvalueCorrelation/Main](../../HybridCorrelationCriterion/EigenvalueCorrelation/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Recurrence.lean](Recurrence.lean#L97) at line 97
+## Statement of `step_subset`
 
-~~~lean
-theorem volume_not_recurs_le (lt : 1 / 9 < m) (h : ∀ n, m ≤ ∑ p ∈ primesIn 1 (t n), gain b Λ p) : ∃ γ > 0, ∃ K > 0, ∀ ε > 0, ∃ δ > 0,
-~~~
+In this directory, [Sampling.GenericPositions](GenericPositions.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values/Main.lean](Values/Main.lean#L100) at line 100
+- $( j : \mathsf{Fin} \thinspace M )$
 
-~~~lean
-theorem exists_cover (C : Closure Θ) (s : Finset C.Test) {V : Set C.G} (e : 0 < ε) (n : V ∈ 𝓝 1) :
-~~~
+The conclusion is
+
+$$
+t \le t + j / M \land t + j / M + ( M : \mathbb{R} )^{-1} \le t + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_subset
+    (j : Fin M) :
+    t ≤ t + j / M ∧ t + j / M + (M : ℝ)⁻¹ ≤ t + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GenericPositions"]
+    m2["PositionBoxes"]
+    m3["TraceMeanSquare"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sampling.Basic](Basic.lean) · [Sampling.GenericPositions](GenericPositions.lean) · [Arithmetic.PositionBoxes](../PositionBoxes.lean) · [Sampling.TraceMeanSquare](TraceMeanSquare.lean) · [SignComparison.Defs](../../SignComparison/Defs.lean)
 
 ## Subdirectories
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SignComparison | 5 | [Sampling/GenericPositions](GenericPositions.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) |
 | HybridCorrelationCriterion | 3 | [Sampling/Recurrence](Recurrence.lean) → [EigenvalueCorrelation/Main](../../HybridCorrelationCriterion/EigenvalueCorrelation/Main.lean) |
 | Assembly | 1 | [Values/Local](Values/Local.lean) → [Assembly/BaseFields](../Assembly/BaseFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

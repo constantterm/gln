@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Scale/Theta/Resc
 
 [Marks/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `mem_marked`
 
-~~~lean
-theorem marksSeparate (𝓜 : LargeMatrices K L) [Lines 𝓜] [PrimeFacts K] (bub : Bubbles 𝓜 C) (H : HasCharges L C') : MarksSeparate 𝓜 := by
-~~~
+In this directory, [Marks.Short](Short.lean#L19) gives the following theorem. Section variables and instances remain in scope.
 
-From [Bits.lean](Bits.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem exists_bits (H : HasCharges L C) (s : Finset Site) :
-~~~
+$$
+b \in ( \mathsf{marked} \thinspace X ) . \mathsf{pts} \leftrightarrow X . \mathsf{mark} \thinspace b \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_marked :
+    b ∈ (marked X).pts ↔ X.mark b ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortValue"]
+    m1["Short"]
+    m2["TestFunctions"]
+    m3["Value"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Marks.ShortValue](../../../../../Foundations/Theta/Marks/ShortValue.lean) · [Marks.Short](Short.lean) · [Theta.TestFunctions](../TestFunctions.lean) · [Marks.Value](Value.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 4 | [Marks/Bits](Bits.lean) → [Model/Main](../NumberFields/Model/Main.lean) |
 | Rescaling.lean | 1 | [Marks/Main](Main.lean) → [Theta/Rescaling](../Rescaling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

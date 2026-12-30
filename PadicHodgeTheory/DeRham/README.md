@@ -16,17 +16,48 @@ One exit from this directory is [Global/Main](Global/Main.lean), imported by [LF
 
 [Global/Main](Global/Main.lean) → [Varieties/Main](../../Results/Clauses/LFunctions/Varieties/Main.lean) → [JointSatoTate/Main](../../Results/Clauses/AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Global/Main.lean](Global/Main.lean#L6) at line 6
+## Statement of `gaussNorm_le_iff_term_le`
 
-~~~lean
-theorem arithmeticRepresentationsAreDeRham : ArithmeticRepresentationsAreDeRham :=
-~~~
+In this subtree, [RobbaRings.GaussNorm](RobbaRings/GaussNorm.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RobbaRings/GaussIrrationalRadiusField.lean](RobbaRings/GaussIrrationalRadiusField.lean#L32) at line 32
+- $\lbrace a : \mathsf{Ainf} \thinspace p \rbrace$
 
-~~~lean
-theorem nonempty_robbaField : Nonempty (RobbaField p) := by
-~~~
+- $\lbrace c : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{gn} \thinspace r \thinspace a \le c \leftrightarrow \forall n , \mathsf{term} \thinspace r \thinspace a \thinspace n \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussNorm_le_iff_term_le
+    {a : Ainf p}
+    {c : ℝ} :
+    gn r a ≤ c ↔ ∀ n, term r a n ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GaussNorm"]
+    m2["GaussIrrational<br/>RadiusField"]
+    m3["Unramified<br/>AlgebraicElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tilt.Basic](Tilt/Basic.lean) · [RobbaRings.GaussNorm](RobbaRings/GaussNorm.lean) · [RobbaRings.GaussIrrationalRadiusField](RobbaRings/GaussIrrationalRadiusField.lean) · [PeriodRings.UnramifiedAlgebraicElements](../../Results/Clauses/PadicHodgeTheory/PeriodRings/UnramifiedAlgebraicElements.lean)
 
 ## Subdirectories
 
@@ -61,5 +92,3 @@ theorem nonempty_robbaField : Nonempty (RobbaField p) := by
 | --- | ---: | --- |
 | Reciprocity | 23 | [Tilt/Theta](Tilt/Theta.lean) → [PrimitiveComparison/TiltOfIntegers](../../Reciprocity/AllWeights/PadicHodgeTheory/PrimitiveComparison/TiltOfIntegers.lean) |
 | Results | 5 | [Global/Main](Global/Main.lean) → [WeightMonodromy/ArithmeticRepresentations](../../Results/Clauses/GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

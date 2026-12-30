@@ -16,17 +16,49 @@ One exit from this directory is [BaseChangeSupport](BaseChangeSupport.lean), imp
 
 [HarrisTrick/BaseChangeSupport](BaseChangeSupport.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChangeSupport.lean](BaseChangeSupport.lean#L1976) at line 1976
+## Statement of `c1_one`
 
-~~~lean
-theorem uMt (S : da.Sp) (B2 : BaseChangeAndInduction.LocBC2) (hD : BaseChangeAndInduction.Desc) (hGal : GaloisRepresentationAtSplitPlace) (hBc : K.BaseChangeExistsAlongTower) (hAt : K.At) (hUp : K.Up) (…
-~~~
+In this directory, [HarrisTrick.HeckeCharacter](HeckeCharacter.lean#L66) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1486) at line 1486
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem le_of_fieldTower₂ {K K' : Fld} (h : FieldTower₃ K K') : K ≤ K' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{c1} \thinspace \theta \thinspace g = 1 \leftrightarrow \theta \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma c1_one
+    {g : G} :
+    c1 θ g = 1 ↔ θ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["HeckeCharacter"]
+    m2["InducedImage"]
+    m3["WildCharacters"]
+    m4["InducedExistence"]
+    m5["TotallyRealCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarrisTrick.Statement](Statement.lean) · [HarrisTrick.HeckeCharacter](HeckeCharacter.lean) · [HarrisTrick.InducedImage](InducedImage.lean) · [HarrisTrick.WildCharacters](WildCharacters.lean) · [HarrisTrick.InducedExistence](InducedExistence.lean) · [Reciprocity.TotallyRealCharacters](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/TotallyRealCharacters.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProductLifting | 12 | [HarrisTrick/InducedExistence](InducedExistence.lean) → [TensorProductLifting/Hypotheses](../TensorProductLifting/Hypotheses.lean) |
 | EllipticCurves | 11 | [HarrisTrick/BaseChangeSupport](BaseChangeSupport.lean) → [RealJInvariant/QuadraticCharacter](../../EllipticCurves/RealJInvariant/QuadraticCharacter.lean) |
 | LiftingEveryRank | 9 | [HarrisTrick/HeckeCharacter](HeckeCharacter.lean) → [LiftingEveryRank/FiniteOrderCharacters](../LiftingEveryRank/FiniteOrderCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

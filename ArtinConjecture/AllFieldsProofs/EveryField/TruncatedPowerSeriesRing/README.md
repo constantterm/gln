@@ -16,11 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/App
 
 [TruncatedPowerSeriesRing/Basic](Basic.lean) → [ApproximateLifting/LinkingRepresentations](../ApproximateLifting/LinkingRepresentations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L239) at line 239
+## Statement of `mem_truncatedRadical_of_not_isUnit`
 
-~~~lean
-theorem pair_eq {a a' : IntegerSubring₂ E} {b b' : PowerSeries (ZMod p)} (ha : Ideal.Quotient.mk (PrimePowerIdeal E j) a = Ideal.Quotient.mk (PrimePowerIdeal E j) a')
-~~~
+In this directory, [TruncatedPowerSeriesRing.Basic](Basic.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+\lbrace f : \mathsf{PowerSeries} \thinspace ( \mathsf{IntegerSubring}_{2} \thinspace E ) \rbrace
+$$
+
+- $( h : \neg \mathsf{IsUnit} \thinspace ( \mathsf{PowerSeries} . \mathsf{coeff} \thinspace 0 \thinspace f ) )$
+
+Here $\mathbf{N1}$ denotes `TruncatedRadical`.
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace E \thinspace j \thinspace f \in \mathbf{N1}_{2} \thinspace E \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_truncatedRadical_of_not_isUnit
+    {f : PowerSeries (IntegerSubring₂ E)}
+    (h : ¬ IsUnit (PowerSeries.coeff 0 f)) :
+    mk E j f ∈ TruncatedRadical₂ E j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealTowers"]
+    m1["Basic"]
+    m2["DomainFamilies"]
+    m3["Main"]
+    m4["LinkingRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) · [TruncatedPowerSeriesRing.Basic](Basic.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean) · [ApproximateLifting.LinkingRepresentations](../ApproximateLifting/LinkingRepresentations.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ApproximateLifting | 1 | [TruncatedPowerSeriesRing/Basic](Basic.lean) → [ApproximateLifting/LinkingRepresentations](../ApproximateLifting/LinkingRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Automorp
 
 [StandardLFunction/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `exists_small`
 
-~~~lean
-theorem Deep.mul {X : Twist f} (d : X.Deep) (a : Admissible 𝔮 B ψ) (n : 𝔮 ∉ X.S) : (X.mul ψ).Deep := fun v m => by
-~~~
+In this directory, [StandardLFunction.WhittakerCutoff](WhittakerCutoff.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RamifiedCharacter.lean](RamifiedCharacter.lean#L44) at line 44
+- $( m : \mathsf{IsVector} \thinspace f \thinspace S \thinspace \varphi )$
 
-~~~lean
-theorem exists_deep (f : Eigenform F) : ∃ X : Twist f, X.Deep := by
-~~~
+- $\lbrace A : \mathbb{R} \rbrace$
+
+- $( p : 0 \le A )$
+
+The conclusion is
+
+$$
+\exists n , \exists M \ge 0 , \mathsf{Small} \thinspace A \thinspace n \thinspace M \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small
+    (m : IsVector f S φ)
+    {A : ℝ}
+    (p : 0 ≤ A) :
+    ∃ n, ∃ M ≥ 0, Small A n M φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentConvolution"]
+    m1["WhittakerCutoff"]
+    m2["HeckeIntegral"]
+    m3["EntireContinuation"]
+    m4["ArchimedeanCutoff"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Vectors.UnipotentConvolution](../Vectors/UnipotentConvolution.lean) · [StandardLFunction.WhittakerCutoff](WhittakerCutoff.lean) · [StandardLFunction.HeckeIntegral](HeckeIntegral.lean) · [StandardLFunction.EntireContinuation](EntireContinuation.lean) · [TestVectors.ArchimedeanCutoff](../RankinSelberg/TestVectors/ArchimedeanCutoff.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Measure | 2 | [StandardLFunction/IdeleHaarMeasure](IdeleHaarMeasure.lean) → [Measure/Petersson](../Measure/Petersson.lean) |
 | SteinbergForms | 2 | [StandardLFunction/RamifiedCharacter](RamifiedCharacter.lean) → [Spin/Twist](../../../SteinbergForms/TrueCovers/Spin/Twist.lean) |
 | Main.lean | 1 | [StandardLFunction/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

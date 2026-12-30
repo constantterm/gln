@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Cohomology/Motiv
 
 [CommutingProjectors/Main](Main.lean) → [Motive/PrimitiveProjectors](../Motive/PrimitiveProjectors.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L129) at line 129
+## Statement of `exists_quasi`
 
-~~~lean
-theorem IsProj.exists_squares [AlgClosed R] (p : IsProj e) (s : ε * ε = 1) (h : IsCov (ε • e)) :
-~~~
+In this directory, [CommutingProjectors.CommutingIdempotents](CommutingIdempotents.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Overlap.lean](Overlap.lean#L5) at line 5
+- $\lbrace x : R \rbrace$
 
-~~~lean
-structure Overlap (R : Type) [OpField R] (κ b : ℝ) where
-~~~
+- $( i : Z \cdot Z = Z )$
+
+- $( c : \mathsf{Commute} \thinspace Z \thinspace x )$
+
+The conclusion is
+
+$$
+\exists q , x \cdot q \cdot x = x \land \mathsf{Commute} \thinspace Z \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_quasi
+    {x : R}
+    (i : Z * Z = Z)
+    (c : Commute Z x) :
+    ∃ q, x * q * x = x ∧ Commute Z q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutingIdempotents02"]
+    m1["CommutingIdempotents"]
+    m2["Frequency"]
+    m3["JointLaw"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CommutingProjectors.CommutingIdempotents02](CommutingIdempotents02.lean) · [CommutingProjectors.CommutingIdempotents](CommutingIdempotents.lean) · [CommutingProjectors.Frequency](Frequency.lean) · [CommutingProjectors.JointLaw](JointLaw.lean)
 
 ## Subdirectories
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 5 | [Cocycle/OrthogonalCocycle](Cocycle/OrthogonalCocycle.lean) → [Descent/HiddenVectorRationality](../../Varieties/Descent/HiddenVectorRationality.lean) |
 | Motive | 1 | [CommutingProjectors/Main](Main.lean) → [Motive/PrimitiveProjectors](../Motive/PrimitiveProjectors.lean) |
 | Spreading | 1 | [CommutingProjectors/Main](Main.lean) → [Spreading/OddPart](../Spreading/OddPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

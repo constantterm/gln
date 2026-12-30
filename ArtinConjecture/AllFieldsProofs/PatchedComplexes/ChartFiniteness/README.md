@@ -16,17 +16,52 @@ One exit from this directory is [DegreeBound](DegreeBound.lean), imported by [Ev
 
 [ChartFiniteness/DegreeBound](DegreeBound.lean) → [PatchedComplexes/ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeBound.lean](DegreeBound.lean#L15) at line 15
+## Statement of `Oper.over_iff`
 
-~~~lean
-theorem stage_bound {V : Tower N D.K R} (tw : IsTower (wild p D.K) V) (ok : y.Ok) (h𝒜 : 𝒜 = ⊥ ∨ 𝒜 = ⊤) :
-~~~
+In a related module on the import path, [PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockStages.lean](BlockStages.lean#L14) at line 14
+- $( Z : \mathsf{Oper} \thinspace N \thinspace R \thinspace X \thinspace S )$
 
-~~~lean
-theorem stage_blk (ok : y.Ok) (h𝒜 : 𝒜 = ⊥ ∨ 𝒜 = ⊤) {M : ℕ} (B : Blk N M D.K) (π : Tower M D.K R) (c : ℕ)
-~~~
+- $( Z^{\prime} : \mathsf{Oper} \thinspace N \thinspace R^{\prime} \thinspace X \thinspace T )$
+
+The conclusion is
+
+$$
+Z . \mathsf{Over} \thinspace \varphi \thinspace Z^{\prime} \leftrightarrow Z . \mathsf{push} \thinspace \varphi \thinspace T = Z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Oper.over_iff
+    (Z : Oper N R X S)
+    (Z' : Oper N R' X T) :
+    Z.Over φ Z' ↔ Z.push φ T = Z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModules"]
+    m1["ChainsTensor"]
+    m2["Main"]
+    m3["Basic"]
+    m4["SemilinearTensor"]
+    m5["Stage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [ChartFiniteness.ChainsTensor](ChainsTensor.lean) · [ChainsBaseChange.Main](../../Finiteness/ChainsBaseChange/Main.lean) · [ChainsTensor.Basic](../../Finiteness/ChainsTensor/Basic.lean) · [ClosedFibre.SemilinearTensor](../../Finiteness/ClosedFibre/SemilinearTensor.lean) · [BlockIsomorphism.Stage](../../Finiteness/BlockIsomorphism/Stage.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Finiteness | 29 | [ChartFiniteness/BlockStages](BlockStages.lean) → [PatchedComplexFiniteness/Main](../../Finiteness/PatchedComplexFiniteness/Main.lean) |
 | AllFields | 2 | [ChartFiniteness/DegreeBound](DegreeBound.lean) → [PatchedComplexes/ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) |
 | BlockStep | 1 | [ChartFiniteness/StagewiseFiniteness](StagewiseFiniteness.lean) → [BasicTestFiniteness/ParabolicStage](../../BlockStep/BasicTestFiniteness/ParabolicStage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

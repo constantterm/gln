@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/HenselNor
 
 [MultivariateHensel/Main](Main.lean) → [HenselNormLifting/HenselEquations](../../Curves/HenselNormLifting/HenselEquations.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `exists_ne_zero_valuation_lt_of_ne_top`
 
-~~~lean
-theorem multivariateHensel_holds : MultivariateHenselLemma := by
-~~~
+In this directory, [MultivariateHensel.RankOne](RankOne.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L22) at line 22
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_extension_zero_newton_limit {E : Type} [Field E] (O : ValuationSubring E) (hS : IsClosedEquicharRankOneValuedField E O) {n : ℕ}
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( O : \mathbf{N1} \thinspace E )$
+
+- $( \mathsf{hO} : O \ne \top )$
+
+- $( x : E )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists \mathsf{x0} : O , \mathsf{x0} \ne 0 \land O . \mathsf{valuation} \thinspace ( \mathsf{x0} : E ) \lt O . \mathsf{valuation} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_valuation_lt_of_ne_top
+    {E : Type}
+    [Field E]
+    (O : ValuationSubring E)
+    (hO : O ≠ ⊤)
+    (x : E)
+    (hx : x ≠ 0) :
+    ∃ x0 : O, x0 ≠ 0 ∧ O.valuation (x0 : E) < O.valuation x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RankOne"]
+    m2["Limit"]
+    m3["PlaceBelow"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GoodReduction.Defs](../../Curves/GoodReduction/Defs.lean) · [MultivariateHensel.RankOne](RankOne.lean) · [MultivariateHensel.Limit](Limit.lean) · [ReductionLifting.PlaceBelow](../../Curves/ReductionLifting/PlaceBelow.lean) · [MultivariateHensel.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [MultivariateHensel/Main](Main.lean) → [GoodReduction/HenselAndResidue](../../Assembly/GoodReduction/HenselAndResidue.lean) |
 | Curves | 1 | [MultivariateHensel/Main](Main.lean) → [HenselNormLifting/HenselEquations](../../Curves/HenselNormLifting/HenselEquations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

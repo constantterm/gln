@@ -16,17 +16,60 @@ One exit from this directory is [SectionThroughClosedPoint](SectionThroughClosed
 
 [RationalPoints/SectionThroughClosedPoint](SectionThroughClosedPoint.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionThroughClosedPoint.lean](SectionThroughClosedPoint.lean#L38) at line 38
+## Statement of `exists_eval_ne_zero`
 
-~~~lean
-theorem AlgebraicGeometry.exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-~~~
+In this directory, [RationalPoints.SeparablePointOfSmooth](SeparablePointOfSmooth.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedPointsCorrespondence.lean](ClosedPointsCorrespondence.lean#L40) at line 40
+- $\lbrace K : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.eq_of_base_closedPoint_eq_and_exists_base_closedPoint_eq_and_isClosed_of_isAlgClosed
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Infinite} \thinspace K ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace h : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
+
+- $( \mathsf{hh} : h \ne 0 )$
+
+The conclusion is
+
+$$
+\exists a : \mathsf{Fin} \thinspace n \to K , \mathsf{MvPolynomial} . \mathsf{eval} \thinspace a \thinspace h \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_eval_ne_zero
+    {K : Type u}
+    [Field K]
+    [Infinite K]
+    {n : ℕ}
+    {h : MvPolynomial (Fin n) K}
+    (hh : h ≠ 0) :
+    ∃ a : Fin n → K, MvPolynomial.eval a h ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["SeparablePointOfSmooth"]
+    m2["JacobianQuasiRetraction<br/>OntoProperSubgroup"]
+    m3["FiniteEtale<br/>PointHenselian"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RationalPoints.SeparablePointOfSmooth](SeparablePointOfSmooth.lean) · [AlgebraicGroupStructure.JacobianQuasiRetractionOntoProperSubgroup](../AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) · [Smooth.FiniteEtalePointHenselian](../Smooth/FiniteEtalePointHenselian.lean)
 
 ## Files here
 
@@ -65,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicGroupStructure | 2 | [RationalPoints/SeparablePointOfSmooth](SeparablePointOfSmooth.lean) → [AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup](../AlgebraicGroupStructure/JacobianQuasiRetractionOntoProperSubgroup.lean) |
 | Curves | 2 | [RationalPoints/SectionThroughClosedPoint](SectionThroughClosedPoint.lean) → [RelativePicard/EulerAlgebraicEquivalenceCriterion](../../Curves/RelativePicard/EulerAlgebraicEquivalenceCriterion.lean) |
 | Reciprocity | 2 | [RationalPoints/MorphismExtGeometricPoints](MorphismExtGeometricPoints.lean) → [Uniformisation/FamilyFibres](../../../../../Reciprocity/RegularWeight/ModuliSpaces/Uniformisation/FamilyFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

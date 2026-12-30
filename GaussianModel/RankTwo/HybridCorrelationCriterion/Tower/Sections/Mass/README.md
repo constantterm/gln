@@ -16,17 +16,49 @@ One exit from this directory is [ConvolutionBound](ConvolutionBound.lean), impor
 
 [Mass/ConvolutionBound](ConvolutionBound.lean) → [Tower/Main](../../Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConvolutionBound.lean](ConvolutionBound.lean#L31) at line 31
+## Statement of `le_ballAtStep`
 
-~~~lean
-theorem prod_le_mass : ∏ j ∈ s, (O.of j).weight (rung B s.card 0) ≤ O.mass u s B := by
-~~~
+In this directory, [Mass.HammingDimensions](HammingDimensions.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionCount.lean](SectionCount.lean#L52) at line 52
+- $( l : t \le R )$
 
-~~~lean
-theorem vol_le (R : ℕ) (p : 0 < τ) :
-~~~
+The conclusion is
+
+$$
+B \le \mathsf{rung} \thinspace B \thinspace R \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ballAtStep
+    (l : t ≤ R) :
+    B ≤ rung B R t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HammingWords"]
+    m1["Tower.Sections.Mass.<br/>HammingDimensions"]
+    m2["Defs"]
+    m3["IdealSections"]
+    m4["SectionCount"]
+    m5["Existence.Sections.<br/>Mass.HammingDimensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Mass.HammingWords](HammingWords.lean) · [Mass.HammingDimensions](HammingDimensions.lean) · [Factor.Defs](../Factor/Defs.lean) · [Jets.IdealSections](../../../../Multipliers/Jets/IdealSections.lean) · [Mass.SectionCount](SectionCount.lean) · [Mass.HammingDimensions](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Mass/HammingDimensions.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 5 | [Mass/ConvolutionBound](ConvolutionBound.lean) → [Sections/Existence](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Existence.lean) |
 | Existence.lean | 1 | [Mass/ConvolutionBound](ConvolutionBound.lean) → [Sections/Existence](../Existence.lean) |
 | Main.lean | 1 | [Mass/ConvolutionBound](ConvolutionBound.lean) → [Tower/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

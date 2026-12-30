@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/LimitC
 
 [Descent/Main](Main.lean) → [LimitComparison/Purity](../LimitComparison/Purity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `le`
 
-~~~lean
-theorem Twigs.spans [Q.Full] (slow : X.Slow) (pure : X.Pure) : Q.rational.Spans := by
-~~~
+In this directory, [Descent.Lattices](Lattices.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L145) at line 145
+- $( p \thinspace y )$
 
-~~~lean
-theorem near_values [DecidableEq m] {h c s : m → C.Fun} (pθ : 0 < θ) (pξ : 0 ≤ ξ) (ξ₁ : ξ ≤ 1) (iq : ∀ y, (q y).lattice ≤ ball 0) (ih : ∀ j y, (h j y).lattice ≤ ball (-ξ))
-~~~
+The conclusion is
+
+$$
+\mathsf{ball} \thinspace \theta \le I \thinspace p \thinspace y \land \mathsf{Lies} \thinspace L \thinspace ( I \thinspace p \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le
+    (p y) :
+    ball θ ≤ I p y ∧ Lies L (I p y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OptimalRationalLattice"]
+    m1["Lattices"]
+    m2["RationalFunctions"]
+    m3["RationalSections"]
+    m4["RowRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Descent.OptimalRationalLattice](OptimalRationalLattice.lean) · [Descent.Lattices](Lattices.lean) · [Canonical.RationalFunctions](../RationalFunctions.lean) · [Descent.RationalSections](RationalSections.lean) · [IntegralBases.RowRelations](../RationalModel/IntegralBases/RowRelations.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RationalModel | 6 | [Descent/Lemmas](Lemmas.lean) → [RationalFunctions/Descent](../RationalModel/RationalFunctions/Descent.lean) |
 | Twins | 2 | [Descent/Congruences](Congruences.lean) → [Twins/FormsToJets](../Twins/FormsToJets.lean) |
 | LimitComparison | 1 | [Descent/Main](Main.lean) → [LimitComparison/Purity](../LimitComparison/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

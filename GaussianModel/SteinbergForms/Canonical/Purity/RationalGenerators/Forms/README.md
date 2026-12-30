@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/LimitC
 
 [Forms/Main](Main.lean) → [LimitComparison/Purity](../../../LimitComparison/Purity.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L152) at line 152
+## Statement of `exists_spanning`
 
-~~~lean
-theorem Twigs.of_pure {Ω : Lin} [Tensor Ω] [Complete Ω] {G : DimGroup} {P : Type} [MulAction G P] {S : Variety Ω G P} {v : S.Var} {Z : ∀ p, (C p).Twinned} (h : Q.Carries v Z)
-~~~
+In this directory, [Forms.MonomialGenerators](MonomialGenerators.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( p : \forall k , 0 \lt u \thinspace k )$
 
-~~~lean
-structure Chart.IsFlat (C : Chart n) (N : ℕ) (D δ : ℝ) (w : Fin 2 → ℝ) (B : C.Pt → C.K.Sub Unit) (κ : C.Fun) : Prop where
-~~~
+- $( v )$
+
+The conclusion is
+
+$$
+\exists M , \forall w \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace v , \mathsf{Spanning} \thinspace Y \thinspace u \thinspace w \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spanning
+    (p : ∀ k, 0 < u k)
+    (v) :
+    ∃ M, ∀ w ∈ Set.Icc 0 v, Spanning Y u w M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["MonomialGenerators"]
+    m2["SectionsAsFractions"]
+    m3["Hall"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Descent.Lemmas](../../../Descent/Lemmas.lean) · [Forms.MonomialGenerators](MonomialGenerators.lean) · [Forms.SectionsAsFractions](SectionsAsFractions.lean) · [Cores.Hall](../../Cores/Hall.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cores | 2 | [Forms/MonomialGenerators](MonomialGenerators.lean) → [Cores/Hall](../../Cores/Hall.lean) |
 | FlatLines | 1 | [Forms/Defs](Defs.lean) → [FlatLines/Main](../../FlatLines/Main.lean) |
 | LimitComparison | 1 | [Forms/Main](Main.lean) → [LimitComparison/Purity](../../../LimitComparison/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

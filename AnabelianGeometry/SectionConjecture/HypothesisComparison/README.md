@@ -16,17 +16,45 @@ One exit from this directory is [MochizukiHomTheorem](MochizukiHomTheorem.lean),
 
 [HypothesisComparison/MochizukiHomTheorem](MochizukiHomTheorem.lean) → [Layers/MochizukiHomTheorem](../../ReciprocityLaw/Layers/MochizukiHomTheorem.lean) → [Statement/Main](../Statement/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MochizukiHomTheorem.lean](MochizukiHomTheorem.lean#L61) at line 61
+## Statement of `isAlgebraic_coe_unr`
 
-~~~lean
-theorem exists_equivariant (θ : AlgebraicClosure F →ₐ[K] AlgebraicClosure Y) (hθ : ∀ z : img K F, θ z ∈ img K Y)
-~~~
+In this directory, [HypothesisComparison.FundamentalGroup](FundamentalGroup.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricGaloisGroup.lean](GeometricGaloisGroup.lean#L170) at line 170
+- $( x : \mathsf{unr} \thinspace k \thinspace F \thinspace S )$
 
-~~~lean
-theorem fixes_of_img (T : IntermediateField (img k F) (AlgebraicClosure F)) (hT : ∀ x, x ∈ T ↔ x ∈ unr k F ∅)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace k \thinspace x . 1 \leftrightarrow \mathsf{IsAlgebraic} \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_coe_unr
+    (x : unr k F S) :
+    IsAlgebraic k x.1 ↔ IsAlgebraic k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extensions"]
+    m1["FundamentalGroup"]
+    m2["InertiaAndRamification"]
+    m3["Models"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HypothesisComparison.Extensions](Extensions.lean) · [HypothesisComparison.FundamentalGroup](FundamentalGroup.lean) · [UnramifiedOutsideS.InertiaAndRamification](../UnramifiedOutsideS/InertiaAndRamification.lean) · [HypothesisComparison.Models](Models.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 3 | [HypothesisComparison/KrullTopology](KrullTopology.lean) → [Basic/Cover](../../PadicSection/Basic/Cover.lean) |
 | ReciprocityLaw | 2 | [HypothesisComparison/MochizukiHomTheorem](MochizukiHomTheorem.lean) → [Layers/MochizukiHomTheorem](../../ReciprocityLaw/Layers/MochizukiHomTheorem.lean) |
 | Statement | 1 | [HypothesisComparison/LocalToGlobal](LocalToGlobal.lean) → [Statement/FromHypotheses](../Statement/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

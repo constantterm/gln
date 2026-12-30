@@ -16,17 +16,49 @@ One exit from this directory is [SemisimpleLimit](SemisimpleLimit.lean), importe
 
 [CrystallineBox/SemisimpleLimit](SemisimpleLimit.lean) → [RefinedPoints/TorsionLimits](../RefinedPoints/TorsionLimits.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemisimpleLimit.lean](SemisimpleLimit.lean#L92) at line 92
+## Statement of `localCyclotomic_mul`
 
-~~~lean
-theorem crLimS : CrystallineSemisimpleLimit := semisimpleLimitOfAlgebraBox_holds algBox tQs_holds
-~~~
+In this directory, [CrystallineBox.Statements](Statements.lean#L1001) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L1198) at line 1198
+- $( a \thinspace b : \Gamma \thinspace p )$
 
-~~~lean
-theorem box_of_quot (hT : ∀ (p : ℕ) [Fact p.Prime], TorsionCrystallineLiu p) {lo hi : ℤ} {r : Rep N (Ol p)}
-~~~
+The conclusion is
+
+$$
+\mathsf{epsL} \thinspace ( a \cdot b ) = \mathsf{epsL} \thinspace a \cdot \mathsf{epsL} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localCyclotomic_mul
+    (a b : Γ p) :
+    epsL (a * b) = epsL a * epsL b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["Statements"]
+    m2["ConjugatePlace"]
+    m3["ArbitraryWeightStatement"]
+    m4["SemisimpleLimit"]
+    m5["InverseFrobeniusDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [CrystallineBox.Statements](Statements.lean) · [UnitaryDefinitions.ConjugatePlace](../../../../Functoriality/SmallRank/AutomorphicForms/UnitaryDefinitions/ConjugatePlace.lean) · [Crystallinity.ArbitraryWeightStatement](../../../../Functoriality/SmallRank/GaloisRepresentations/Crystallinity/ArbitraryWeightStatement.lean) · [CrystallineBox.SemisimpleLimit](SemisimpleLimit.lean) · [CrystallineBox.InverseFrobeniusDensity](InverseFrobeniusDensity.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [CrystallineBox/Statements](Statements.lean) → [AutomorphyLifting/CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean) |
 | ExactWeights | 5 | [CrystallineBox/InverseFrobeniusDensity](InverseFrobeniusDensity.lean) → [ExactWeights/SenOperatorBound](../ExactWeights/SenOperatorBound.lean) |
 | TorsionLimits | 4 | [CrystallineBox/SemisimpleLimit](SemisimpleLimit.lean) → [TorsionLimits/RestrictionOfScalars](../TorsionLimits/RestrictionOfScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [UniformDecay/Statement](Statement.lean) → [UniformDecay/Families](../Proofs/UniformDecay/Families.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `zr_inv_eq_zr_neg`
 
-~~~lean
-def UniformRapidDecay {ι : Type} (w : ι → G k m → ℂ) : Prop := ∀ N : ℕ, ∃ C, ∀ x (g : G k m),
-~~~
+In a related module on the import path, [UniformDecay.BoxScaling](../Proofs/UniformDecay/BoxScaling.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( L : \mathbf{N1} \thinspace k )$
+
+- $( x : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `IdeleLogNormProperties`.
+
+The conclusion is
+
+$$
+( \mathsf{zr} \thinspace k \thinspace x )^{-1} = \mathsf{zr} \thinspace k \thinspace ( - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zr_inv_eq_zr_neg
+    (L : IdeleLogNormProperties k)
+    (x : ℝ) :
+    (zr k x)⁻¹ = zr k (-x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformDecay.Statement"]
+    m1["BoxScaling"]
+    m2["MatrixZeta<br/>Integrals.Statement"]
+    m3["TestVectorFamilies"]
+    m4["Families"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[UniformDecay.Statement](Statement.lean) · [UniformDecay.BoxScaling](../Proofs/UniformDecay/BoxScaling.lean) · [MatrixZetaIntegrals.Statement](../MatrixZetaIntegrals/Statement.lean) · [RankinSelbergIntegrals.TestVectorFamilies](../RankinSelbergIntegrals/TestVectorFamilies.lean) · [UniformDecay.Families](../Proofs/UniformDecay/Families.lean) · [InducedSystems.Main](../InducedSystems/Main.lean)
 
 ## Files here
 
@@ -49,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 1 | [UniformDecay/Statement](Statement.lean) → [InducedSystems/Main](../InducedSystems/Main.lean) |
 | StandardLFunctions | 1 | [UniformDecay/Statement](Statement.lean) → [StandardLFunctions/Continuation](../StandardLFunctions/Continuation.lean) |
 | WeakTransferTowers | 1 | [UniformDecay/Statement](Statement.lean) → [WeakTransferTowers/PrimeDegreeStep](../WeakTransferTowers/PrimeDegreeStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

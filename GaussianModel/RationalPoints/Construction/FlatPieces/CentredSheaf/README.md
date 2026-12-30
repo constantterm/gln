@@ -16,17 +16,51 @@ One exit from this directory is [Degree](Degree.lean), imported by [Construction
 
 [CentredSheaf/Degree](Degree.lean) → [FlatPieces/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L71) at line 71
+## Statement of `fin_signs`
 
-~~~lean
-theorem loss : ∃ K : ℝ, ∀ {C η : ℝ} {n : ℕ} (s : Setup b C n N), 0 < n → 0 ≤ η → (∀ᶠ p in general (s.Pt k), (s.fibre (s.lines p)).Recorded η) →
-~~~
+In this directory, [CentredSheaf.Signs](Signs.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatChain.lean](FlatChain.lean#L17) at line 17
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_term [Halves L] (b : WeightedConfiguration.Bond c.spectrum) (hC : 0 < C) (hK : 0 ≤ K) : ∃ β > 0, ∀ ε > 0, ∃ N, ∀ K' : ℝ, ∃ η > 0,
-~~~
+- $\lbrace Y : L . \mathsf{Sub} \thinspace \iota \rbrace$
+
+- $( h : V . \mathsf{Fin} \thinspace x \thinspace Y )$
+
+The conclusion is
+
+$$
+V . \mathsf{Fin} \thinspace x \thinspace ( \mathsf{signs} \thinspace \iota \thinspace Q \thinspace t \thinspace Y ) \land V . \mathsf{deg} \thinspace x \thinspace ( \mathsf{signs} \thinspace \iota \thinspace Q \thinspace t \thinspace Y ) = V . \mathsf{deg} \thinspace x \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_signs
+    {x}
+    {Y : L.Sub ι}
+    (h : V.Fin x Y) :
+    V.Fin x (signs ι Q t Y) ∧ V.deg x (signs ι Q t Y) = V.deg x Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SignOperators"]
+    m1["Signs"]
+    m2["Degrees"]
+    m3["SheafFibres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GradedFibre.SignOperators](../../GradedFibre/SignOperators.lean) · [CentredSheaf.Signs](Signs.lean) · [Family.Degrees](../../RegularSheaves/Family/Degrees.lean) · [CentredSheaf.SheafFibres](SheafFibres.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [CentredSheaf/Degree](Degree.lean) → [FlatPieces/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PuncturedLine/Co
 
 [PrimeIdealZeta/Main](Main.lean) → [Counting/OddPrimes](../../PuncturedLine/Counting/OddPrimes.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `z_one_le`
 
-~~~lean
-theorem z_main : Z_Cut := by
-~~~
+In this directory, [PrimeIdealZeta.Bounds](Bounds.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L51) at line 51
+- $\lbrace s : \mathbb{R} \rbrace$
 
-~~~lean
-theorem z_L_tendsto : Tendsto (fun s : ℝ ↦ Real.log (1 / (s - 1))) (𝓝[>] 1) atTop := by
-~~~
+- $( \mathsf{hs} : 1 \lt s )$
+
+Here $\mathbf{N1}$ denotes `realDedekindZetaSum`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} \thinspace K \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z_one_le
+    {s : ℝ}
+    (hs : 1 < s) :
+    1 ≤ realDedekindZetaSum K s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UpperBound"]
+    m1["Bounds"]
+    m2["MemLp"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PrimeIdealZeta.UpperBound](UpperBound.lean) · [PrimeIdealZeta.Bounds](Bounds.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PrimeIdealZeta.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [PrimeIdealZeta/Main](Main.lean) → [KummerClasses/Main](../Main.lean) |
 | PuncturedLine | 1 | [PrimeIdealZeta/Main](Main.lean) → [Counting/OddPrimes](../../PuncturedLine/Counting/OddPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

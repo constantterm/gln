@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [CuspSections/Ass
 
 [GenusZeroAndOpenSubgroups/Main](Main.lean) → [Assembly/Implications](../CuspSections/Assembly/Implications.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `genusZeroWeightsZeroOne_of_supportStructure_atEveryPrime`
 
-~~~lean
-theorem cusp_group_conditions_imply_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.LinkStatementAtEveryPrime p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.WeightOneMultiplicity₂.lin…
-~~~
+In this directory, [GenusZeroAndOpenSubgroups.GenusZeroAssembly](GenusZeroAssembly.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction/Main.lean](Restriction/Main.lean#L11) at line 11
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem restrictionToOpenSubgroup_holds₃_atEveryPrime : RestrictionStatementAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `GenusZeroSupportStructureAtEveryPrime`, $\mathbf{N2}$ denotes `GenusZeroStatementAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZeroWeightsZeroOne_of_supportStructure_atEveryPrime
+    (hZ : GenusZeroSupportStructureAtEveryPrime p) :
+    GenusZeroStatementAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.GenusZeroAssembly"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusZeroAndOpenSubgroups.GenusZeroAssembly"]
+    m3["GenusZeroMain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusZeroWeights.Main](GenusZeroWeights/Main.lean) · [GenusZeroAndOpenSubgroups.GenusZeroAssembly](GenusZeroAssembly.lean) · [GenusZeroAndOpenSubgroups.GenusZeroAssembly](../../../AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/GenusZeroAssembly.lean) · [GenusZeroAndOpenSubgroups.GenusZeroMain](GenusZeroMain.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 3 | [GenusZeroAndOpenSubgroups/Main](Main.lean) → [SurfaceGroups/WeightOneMarked](../DeterminantFactorization/SurfaceGroups/WeightOneMarked.lean) |
 | AbelRelationChowForm | 2 | [GenusZeroAndOpenSubgroups/Main](Main.lean) → [GenusZeroLemmas/Independence](../AbelRelationChowForm/GenusZeroLemmas/Independence.lean) |
 | ClosedSurfaceGroups | 2 | [CappedGroupWeights/Main](CappedGroupWeights/Main.lean) → [CuspSections/PreimageMarking](../ClosedSurfaceGroups/CuspSections/PreimageMarking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

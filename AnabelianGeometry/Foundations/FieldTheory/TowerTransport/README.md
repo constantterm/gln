@@ -16,17 +16,56 @@ One exit from this directory is [SemilinearEndomorphism](SemilinearEndomorphism.
 
 [TowerTransport/SemilinearEndomorphism](SemilinearEndomorphism.lean) → [ProLTower/AutomorphismExtension](../../Curves/ProLTower/AutomorphismExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SemilinearEndomorphism.lean](SemilinearEndomorphism.lean#L56) at line 56
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₀`
 
-~~~lean
-theorem apply_mem_twT_of_semilinear {l : ℕ} (hl : l.Prime) (S : Set (HPlace k L)) (m : L ≃+* L) (g : A →+* A)
-~~~
+In this directory, [TowerTransport.ValuationsAndInertia](ValuationsAndInertia.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionToTowers.lean](ExtensionToTowers.lean#L33) at line 33
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem curveIsoExtendsToTowers_holds : CurveIsoExtendsToTowers := by
-~~~
+- $[ \mathsf{Field} \thinspace T ]$
+
+- $( W : \mathbf{N1} \thinspace T )$
+
+- $( x : T )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₀
+    {T : Type}
+    [Field T]
+    (W : ValuationSubring T)
+    (x : T) :
+    W.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisConjugation"]
+    m1["ValuationsAndInertia"]
+    m2["Defs"]
+    m3["DefiningFamily"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerTransport.GaloisConjugation](GaloisConjugation.lean) · [TowerTransport.ValuationsAndInertia](ValuationsAndInertia.lean) · [GenericTower.Defs](../../FundamentalGroups/GenericTower/Defs.lean) · [TowerTransport.DefiningFamily](DefiningFamily.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [TowerTransport/ExtensionToTowers](ExtensionToTowers.lean) → [ProSigmaModels/CurveIsomorphism](../../FundamentalGroups/ProSigmaModels/CurveIsomorphism.lean) |
 | Curves | 1 | [TowerTransport/SemilinearEndomorphism](SemilinearEndomorphism.lean) → [ProLTower/AutomorphismExtension](../../Curves/ProLTower/AutomorphismExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

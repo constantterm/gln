@@ -16,17 +16,54 @@ One exit from this directory is [PadicGroups/LocalLanglands/FiniteExtensions](Pa
 
 [LocalLanglands/FiniteExtensions](PadicGroups/LocalLanglands/FiniteExtensions.lean) → [WeilDeligne/Readings](../../Results/AllFields/WeilDeligne/Readings.lean) → [WeilDeligne/Main](../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [PadicGroups/LocalLanglands/FiniteExtensions.lean](PadicGroups/LocalLanglands/FiniteExtensions.lean#L1413) at line 1413
+## Statement of `small_iff_memAinfPowAddXiPow`
 
-~~~lean
-theorem blocksToQuotient_holds : BlocksToQuotient := fun _ _ β _ σ f z τ h =>
-~~~
+In this subtree, [PhiModules.PositiveSlopeEigenvectors](PadicHodgeTheory/PhiModules/PositiveSlopeEigenvectors.lean#L239) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicGroups/LocalLanglands/InductionAndRestriction.lean](PadicGroups/LocalLanglands/InductionAndRestriction.lean#L1828) at line 1828
+- $\lbrace \kappa \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem pInd : LocalCorrespondence.ParameterInductionCompat := WeilDeligneDictionary.pInd flat pIso pSum ovFact inducedWeilDeligneExistence_holds indPar
-~~~
+- $\lbrace y : \mathsf{BdRPlus} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `MemAinfPowAddXiPow`.
+
+The conclusion is
+
+$$
+\mathsf{SmP} \thinspace \kappa \thinspace m \thinspace y \leftrightarrow \mathbf{N1} \thinspace \kappa \thinspace m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_iff_memAinfPowAddXiPow
+    {κ m : ℕ}
+    {y : BdRPlus p} :
+    SmP κ m y ↔ MemAinfPowAddXiPow κ m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractAnnuli"]
+    m1["PositiveSlope<br/>Eigenvectors"]
+    m2["DeRhamCoefficients"]
+    m3["MaxToDeRham"]
+    m4["TermsToOneIndex"]
+    m5["LatticeModification"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PhiModules.AbstractAnnuli](PadicHodgeTheory/PhiModules/AbstractAnnuli.lean) · [PhiModules.PositiveSlopeEigenvectors](PadicHodgeTheory/PhiModules/PositiveSlopeEigenvectors.lean) · [PeriodRings.DeRhamCoefficients](../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [PeriodRings.MaxToDeRham](../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/MaxToDeRham.lean) · [PhiModules.TermsToOneIndex](PadicHodgeTheory/PhiModules/TermsToOneIndex.lean) · [PhiModules.LatticeModification](PadicHodgeTheory/PhiModules/LatticeModification.lean)
 
 ## Subdirectories
 
@@ -85,5 +122,3 @@ theorem pInd : LocalCorrespondence.ParameterInductionCompat := WeilDeligneDictio
 | Results | 13 | [LocalLanglands/FiniteExtensions](PadicGroups/LocalLanglands/FiniteExtensions.lean) → [RestrictedTensorProducts/FinitePlace](../../Results/AllFields/RestrictedTensorProducts/FinitePlace.lean) |
 | LocalLanglands | 2 | [LocalLanglands/HenniartEpsilonFactors](PadicGroups/LocalLanglands/HenniartEpsilonFactors.lean) → [Conjugates/BernsteinZelevinsky](../LocalLanglands/Conjugates/BernsteinZelevinsky.lean) |
 | AllWeights | 1 | [LocalLanglands/HenniartEpsilonFactors](PadicGroups/LocalLanglands/HenniartEpsilonFactors.lean) → [AutomorphicToGalois/LocalLanglandsUniqueness](../AllWeights/GaloisRepresentations/AutomorphicToGalois/LocalLanglandsUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

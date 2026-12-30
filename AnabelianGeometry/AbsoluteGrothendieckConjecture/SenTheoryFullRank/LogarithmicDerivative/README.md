@@ -16,17 +16,48 @@ One exit from this directory is [Eigenvalue/MeansOfTwists](Eigenvalue/MeansOfTwi
 
 [Eigenvalue/MeansOfTwists](Eigenvalue/MeansOfTwists.lean) → [AlmostOrthogonalFamily/Generation](../../AlmostOrthogonalBases/AlmostOrthogonalFamily/Generation.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenvalue/MeansOfTwists.lean](Eigenvalue/MeansOfTwists.lean#L119) at line 119
+## Statement of `dA_mono_zero_C`
 
-~~~lean
-theorem weightedTwistMean_comp (m M : ℕ) (htriv : ∀ i, ∀ w ∈ S.lat m, ζ i w = 0)
-~~~
+In this subtree, [Eigenvalue.Twists](Eigenvalue/Twists.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem approx_logDeriv_eigenvalue : approxLogDerivEigenvalue := by
-~~~
+- $( c : \mathsf{Cp} )$
+
+The conclusion is
+
+$$
+Y . \mathsf{dA} \thinspace n \thinspace ( S . \mathsf{mono} \thinspace 0 \thinspace ( C \thinspace c ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dA_mono_zero_C
+    (n : ℕ)
+    (c : Cp) :
+    Y.dA n (S.mono 0 (C c)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Twists"]
+    m2["Connection"]
+    m3["MeansOfTwists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Eigenvalue.Characters](Eigenvalue/Characters.lean) · [Eigenvalue.Twists](Eigenvalue/Twists.lean) · [LeafBundleTheorem.Connection](../../PadicPeriodAnalysis/LeafBundleTheorem/Connection.lean) · [Eigenvalue.MeansOfTwists](Eigenvalue/MeansOfTwists.lean)
 
 ## Subdirectories
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlmostOrthogonalBases | 2 | [Eigenvalue/MeansOfTwists](Eigenvalue/MeansOfTwists.lean) → [AlmostOrthogonalFamily/Generation](../../AlmostOrthogonalBases/AlmostOrthogonalFamily/Generation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

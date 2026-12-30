@@ -16,17 +16,51 @@ One exit from this directory is [Descent](Descent.lean), imported by [RankTwo/Mu
 
 [IdealMultipliers/Descent](Descent.lean) → [Multipliers/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L56) at line 56
+## Statement of `exists_part`
 
-~~~lean
-theorem exists_descends (small : O.Small B) (jets : HasJets O B.members) {c : ℕ} (c0 : 0 < c) : ∃ a ≥ 60, ∃ a', ∀ᶠ b : ℕ in atTop,
-~~~
+In this directory, [IdealMultipliers.Ideals](Ideals.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NefClasses.lean](NefClasses.lean#L173) at line 173
+- $( h : X . \mathsf{whole} = \mathsf{sys} \thinspace N \thinspace A )$
 
-~~~lean
-theorem nonempty_labels (T : Term Q b Λ ξ) {β : Type} (j : β ↪ Fin b) {P : F.S.Prim} {C : ℕ} {σ η : ℝ} (σ0 : 0 ≤ σ) (snd : ξ.2 = σ • P) (norm : 3 * ‖ξ‖ ≤ C * σ)
-~~~
+Here $\mathbf{N1}$ denotes `subsystemClassMk`.
+
+The conclusion is
+
+$$
+\exists C , \mathbf{N1} \thinspace C \thinspace N \thinspace A = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (h : X.whole = sys N A) :
+    ∃ C, subsystemClassMk C N A = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ideals"]
+    m2["LayerAbsorption"]
+    m3["SectionQuotient"]
+    m4["Poles"]
+    m5["IdealCompletion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IdealMultipliers.Defs](Defs.lean) · [IdealMultipliers.Ideals](Ideals.lean) · [IdealMultipliers.LayerAbsorption](LayerAbsorption.lean) · [IdealMultipliers.SectionQuotient](SectionQuotient.lean) · [IdealMultipliers.Poles](Poles.lean) · [Sections.IdealCompletion](../../HybridCorrelationCriterion/Tower/Sections/IdealCompletion.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HybridCorrelationCriterion | 7 | [IdealMultipliers/Descent](Descent.lean) → [Factor/Main](../../HybridCorrelationCriterion/Tower/Sections/Factor/Main.lean) |
 | SteinbergRankThree | 4 | [IdealMultipliers/Descent](Descent.lean) → [Factor/Main](../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Factor/Main.lean) |
 | Main.lean | 2 | [IdealMultipliers/Descent](Descent.lean) → [Multipliers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

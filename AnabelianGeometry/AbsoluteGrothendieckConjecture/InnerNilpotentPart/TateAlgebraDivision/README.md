@@ -16,17 +16,55 @@ One exit from this directory is [TaylorSeries](TaylorSeries.lean), imported by [
 
 [TateAlgebraDivision/TaylorSeries](TaylorSeries.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorSeries.lean](TaylorSeries.lean#L73) at line 73
+## Statement of `nonneg_of_gaussNormLe`
 
-~~~lean
-theorem taylorSeriesAtTorsionPoint_holds : TaylorSeriesAtTorsionPoint p := by
-~~~
+In this directory, [TateAlgebraDivision.GaussNorms](GaussNorms.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L76) at line 76
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace h ) \thinspace \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem divisionLeadingForm_holds₃ : PowerSeriesDivisionStep p := by
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+- $( \mathsf{hf} : \mathbf{N2} \thinspace p \thinspace k \thinspace f \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `HasTateGaussNormLe`.
+
+The conclusion is
+
+$$
+0 \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg_of_gaussNormLe
+    {f : MvPowerSeries (Fin h) ℂ_[p]}
+    {B : ℝ}
+    (hf : HasTateGaussNormLe p k f B) :
+    0 ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInversion"]
+    m1["GaussNorms"]
+    m2["AnalyticStatements"]
+    m3["GaussNorm"]
+    m4["MonomialDivision"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionDivision.FourierInversion](../../DepthTwo/TorsionDivision/FourierInversion.lean) · [TateAlgebraDivision.GaussNorms](GaussNorms.lean) · [InnerNilpotentPart.AnalyticStatements](../AnalyticStatements.lean) · [TateAlgebra.GaussNorm](../../PadicPeriodAnalysis/TateAlgebra/GaussNorm.lean) · [TateAlgebraDivision.MonomialDivision](MonomialDivision.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 2 | [TateAlgebraDivision/Main](Main.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

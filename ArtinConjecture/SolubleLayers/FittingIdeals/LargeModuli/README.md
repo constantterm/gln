@@ -16,17 +16,49 @@ One exit from this directory is [AuxiliarySets](AuxiliarySets.lean), imported by
 
 [LargeModuli/AuxiliarySets](AuxiliarySets.lean) → [Bundles/SplittingLeadingForms](../../LinearMethod/Bundles/SplittingLeadingForms.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliarySets.lean](AuxiliarySets.lean#L88) at line 88
+## Statement of `Fresh.exists_cStable`
 
-~~~lean
-theorem ev_L1 : HoldsForLargeModuli D fun S => ∀ q : Marked p, q.IsDeep D.K → q.w ∈ S → ∀ w ∉ q.w.prime D.K,
-~~~
+In this directory, [LargeModuli.AuxiliarySets](AuxiliarySets.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L15) at line 15
+- $( h : \mathsf{Fresh} \thinspace D \thinspace Z \thinspace Q )$
 
-~~~lean
-theorem IsGoodModulus.exists_large (hS : D.IsGoodModulus S) : ∃ S', S ⊆ S' ∧ D.IsLarge S' ∧ D.CStable S' := by
-~~~
+The conclusion is
+
+$$
+\exists Q^{\prime} , Q \subseteq Q^{\prime} \land \mathsf{Fresh} \thinspace D \thinspace Z \thinspace Q^{\prime} \land D . \mathsf{CStable} \thinspace Q^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fresh.exists_cStable
+    (h : Fresh D Z Q) :
+    ∃ Q', Q ⊆ Q' ∧ Fresh D Z Q' ∧ D.CStable Q'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryPrimes"]
+    m1["AuxiliarySets"]
+    m2["BasicData"]
+    m3["Nonvanishing"]
+    m4["SplittingLeadingForms"]
+    m5["Polarisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SelmerGroups.AuxiliaryPrimes](../../SelmerGroups/AuxiliaryPrimes.lean) · [LargeModuli.AuxiliarySets](AuxiliarySets.lean) · [FittingIdeals.BasicData](../BasicData.lean) · [LargeModuli.Nonvanishing](Nonvanishing.lean) · [Bundles.SplittingLeadingForms](../../LinearMethod/Bundles/SplittingLeadingForms.lean) · [GaloisRepresentations.Polarisation](../../LinearMethod/GaloisRepresentations/Polarisation.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lagrangian | 4 | [LargeModuli/Defs](Defs.lean) → [Lagrangian/Defs](../Lagrangian/Defs.lean) |
 | MainRepresentation | 2 | [LargeModuli/PrimitiveMeasures](PrimitiveMeasures.lean) → [MainRepresentation/OfDivisibility](../MainRepresentation/OfDivisibility.lean) |
 | Slice | 2 | [LargeModuli/PrimitiveMeasures](PrimitiveMeasures.lean) → [Slice/FrobeniusPolynomials](../Slice/FrobeniusPolynomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

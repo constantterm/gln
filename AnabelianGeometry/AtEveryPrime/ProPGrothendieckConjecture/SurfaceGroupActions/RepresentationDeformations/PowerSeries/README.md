@@ -16,17 +16,57 @@ One exit from this directory is [FunctionCoefficients](FunctionCoefficients.lean
 
 [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [Eigenfunctions/ZeroWeight](../Eigenfunctions/ZeroWeight.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FunctionCoefficients.lean](FunctionCoefficients.lean#L132) at line 132
+## Statement of `EvOpAtEveryPrime.mem`
 
-~~~lean
-theorem EvOpAtEveryPrime.co {T : X.F → X.F} (h : EvOpAtEveryPrime T) {κ : Type} [Fintype κ] {u v : κ → X.F} {f} (a : ∀ k, u k ∈ evSAtEveryPrime X ∧ v k ∈ evSAtEveryPrime X) (b : f ∈ evSAtEveryPrime X)
-~~~
+In this directory, [PowerSeries.FunctionCoefficients](FunctionCoefficients.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L38) at line 38
+- $\lbrace T : X . F \to X . F \rbrace$
 
-~~~lean
-lemma eventually_rel_action_inv_atEveryPrime {R : X.Q → X.Q → Prop} (hR : ∀ q, ∀ᶠ x in nhds (q, q), R x.1 x.2) : ∀ᶠ e in nhds (1 : X.E), ∀ q, R q (X.κ e⁻¹ q) := by
-~~~
+- $( h : \mathbf{N1} \thinspace T )$
+
+- $\lbrace f \rbrace$
+
+Here $\mathbf{N1}$ denotes `EvOpAtEveryPrime`, $\mathbf{N2}$ denotes `evSAtEveryPrime`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace X \to T \thinspace f \in \mathbf{N2} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem EvOpAtEveryPrime.mem
+    {T : X.F → X.F}
+    (h : EvOpAtEveryPrime T)
+    {f} :
+    f ∈ evSAtEveryPrime X → T f ∈ evSAtEveryPrime X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.PowerSeries.FunctionCoefficients"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.PowerSeries.FunctionCoefficients"]
+    m3["ZeroWeight"]
+    m4["LogarithmBound"]
+    m5["OperatorExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [PowerSeries.FunctionCoefficients](FunctionCoefficients.lean) · [PowerSeries.FunctionCoefficients](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/PowerSeries/FunctionCoefficients.lean) · [Eigenfunctions.ZeroWeight](../Eigenfunctions/ZeroWeight.lean) · [Analytic.LogarithmBound](../Analytic/LogarithmBound.lean) · [Derivations.OperatorExistence](../Derivations/OperatorExistence.lean)
 
 ## Files here
 
@@ -57,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenfunctions | 1 | [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [Eigenfunctions/ZeroWeight](../Eigenfunctions/ZeroWeight.lean) |
 | SurfaceRelation | 1 | [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [SurfaceRelation/RegularRepresentation](../SurfaceRelation/RegularRepresentation.lean) |
 | UniformAction | 1 | [PowerSeries/TensorProduct](TensorProduct.lean) → [UniformAction/SumOfConjugates](../UniformAction/SumOfConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

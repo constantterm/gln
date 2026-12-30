@@ -16,17 +16,45 @@ One exit from this directory is [Dual](Dual.lean), imported by [TensorProducts/C
 
 [Windows/Dual](Dual.lean) → [Cycles/Horocycle](../Cycles/Horocycle.lean) → … 18 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L105) at line 105
+## Statement of `Over.sharp`
 
-~~~lean
-theorem IsRadius.exists_lt (h : IsRadius c x s) (k : IsCut c x) (l : a < x) : ∃ r < s, c.Atomic r ∧ c.time 1 r = a :=
-~~~
+In this directory, [Windows.PatchLattice](PatchLattice.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L89) at line 89
+- $( o : \mathsf{Over} \thinspace c \thinspace \mathsf{top} )$
 
-~~~lean
-theorem Data.depth_nonneg (h : 0 ≤ top) : 0 ≤ K.depth c x top j := by rw [depth]; split <;> simp [h]
-~~~
+The conclusion is
+
+$$
+c . z = 0 \land c . \mathsf{mirror} . z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Over.sharp
+    (o : Over c top) :
+    c.z = 0 ∧ c.mirror.z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["PatchLattice"]
+    m2["Covectors"]
+    m3["Depth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Windows.Frame](Frame.lean) · [Windows.PatchLattice](PatchLattice.lean) · [Windows.Covectors](Covectors.lean) · [Windows.Depth](Depth.lean)
 
 ## Subdirectories
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cycles | 3 | [Windows/Dual](Dual.lean) → [Cycles/Horocycle](../Cycles/Horocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

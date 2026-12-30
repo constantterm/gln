@@ -16,17 +16,50 @@ One exit from this directory is [Part03](Part03.lean), imported by [TraceFormula
 
 [GeometricSide/Part03](Part03.lean) → [OrbitalIntegrals/BoundedFamily](../OrbitalIntegrals/BoundedFamily.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L103) at line 103
+## Statement of `mem_level_zero_iff_mem_integral`
 
-~~~lean
-theorem twistedKernelSummand_invariant (h0 : E0) (hB : ClosureApproximationDescent) (hX : X.IsValidConstantExtension) (hk : 1 ≤ k) {N N' T} (hP : IsPullbackDivisor X N N') {Φ : ExtendedMatrixFamily X k …
-~~~
+In this directory, [GeometricSide.Part01](Part01.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L31) at line 31
+- $\lbrace x : P \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem geometricSide_lemma_two : E0 → ClosureApproximationDescent → TwistedClassNorms → LevelQuotientProductEquiv := by
-~~~
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace k ) \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Kb} \thinspace ( \mathsf{one} \thinspace \mathsf{ka} \thinspace K ) \thinspace x \thinspace 0 \leftrightarrow g \in \mathsf{Kx} \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_level_zero_iff_mem_integral
+    {x : P ka K}
+    {g : GL (Fin k) K} :
+    g ∈ Kb (one ka K) x 0 ↔ g ∈ Kx k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PicardQuotientFinite"]
+    m1["GeometricSide.Part01"]
+    m2["TestFunctionPair"]
+    m3["Part04"]
+    m4["BaseChange.Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeometricSide.PicardQuotientFinite](PicardQuotientFinite.lean) · [GeometricSide.Part01](Part01.lean) · [SpectralComparison.TestFunctionPair](../SpectralComparison/TestFunctionPair.lean) · [GeometricSide.Part04](Part04.lean) · [BaseChange.Part01](../../Assembly/BaseChange/Part01.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpectralComparison | 3 | [GeometricSide/Part02](Part02.lean) → [SpectralComparison/TwistedFrobenius](../SpectralComparison/TwistedFrobenius.lean) |
 | NormMap | 2 | [GeometricSide/PicardQuotientFinite](PicardQuotientFinite.lean) → [NormMap/Part01](../NormMap/Part01.lean) |
 | OrbitalIntegrals | 1 | [GeometricSide/Part03](Part03.lean) → [OrbitalIntegrals/BoundedFamily](../OrbitalIntegrals/BoundedFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

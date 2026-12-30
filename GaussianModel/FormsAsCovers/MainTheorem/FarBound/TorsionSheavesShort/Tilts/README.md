@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [FarBou
 
 [Tilts/Existence](Existence.lean) → [TorsionSheavesShort/SequenceAndBoundaryBounds](../SequenceAndBoundaryBounds.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L26) at line 26
+## Statement of `pole_mem`
 
-~~~lean
-theorem tilts : OnFour G fun _ _ _ _ _ _ w mid => IsTilted w mid := by
-~~~
+In this directory, [Tilts.SequenceLevels](SequenceLevels.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerTilt.lean](CornerTilt.lean#L97) at line 97
+- $( e )$
 
-~~~lean
-theorem isWorthy {N C₁ C₂ a x} (excess : Subquotient₃.HasExcess d N C₁) (rounds : Line.HasRounds ι d₀ d (N + 1) n C₂) (signs : 0 ≤ C₁ ∧ 0 ≤ C₂)
-~~~
+The conclusion is
+
+$$
+\mathsf{pole} \thinspace R . \mathsf{along} . \upsilon \thinspace e \in R . \mathsf{map} . \mathsf{base} . \mathsf{cone}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_mem
+    (e) :
+    pole R.along.υ e ∈ R.map.base.cone
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SequenceReduction"]
+    m1["SequenceLevels"]
+    m2["CornerModule"]
+    m3["Slopes"]
+    m4["PointCharts"]
+    m5["TiltedAveraging"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionSheavesShort.SequenceReduction](../SequenceReduction.lean) · [Tilts.SequenceLevels](SequenceLevels.lean) · [Thickening.CornerModule](../../Local/Subquotient/Thickening/CornerModule.lean) · [Shifts.Slopes](../../Local/Line/Shifts/Slopes.lean) · [Tilts.PointCharts](PointCharts.lean) · [Tilts.TiltedAveraging](TiltedAveraging.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 1 | [Tilts/CornerTilt](CornerTilt.lean) → [Boxes/SizeFormula](../../Local/Subquotient/Boxes/SizeFormula.lean) |
 | SequenceAndBoundaryBounds.lean | 1 | [Tilts/Existence](Existence.lean) → [TorsionSheavesShort/SequenceAndBoundaryBounds](../SequenceAndBoundaryBounds.lean) |
 | StableLattices | 1 | [Tilts/PathExistence](PathExistence.lean) → [TopClass/PathExistence](../../StableLattices/TopClass/PathExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

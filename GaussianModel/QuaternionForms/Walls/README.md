@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [Threefold/Ordina
 
 [Walls/Defs](Defs.lean) → [OrdinaryLines/Defs](../Threefold/OrdinaryLines/Defs.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `exists_deep`
 
-~~~lean
-structure IsForm (K : Set (Z.space y)) (δ : ℝ) (i : ι) (f : Z.space y → ℝ) (ψ : Pt R → ℝ≥0∞) : Prop where
-~~~
+In this directory, [Walls.Space](Space.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth/Defs.lean](Smooth/Defs.lean#L32) at line 32
+- $\lbrace K : \mathsf{Set} \thinspace ( Z . \mathsf{space} \thinspace y ) \rbrace$
 
-~~~lean
-structure IsBump (φ : X → ℝ) (U : Set X) : Prop where
-~~~
+- $( k : \mathsf{IsCompact} \thinspace K )$
+
+- $( i )$
+
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall x \in K , c \le Z . \mathsf{depth} \thinspace i \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deep
+    {K : Set (Z.space y)}
+    (k : IsCompact K)
+    (i) :
+    ∃ c > 0, ∀ x ∈ K, c ≤ Z.depth i x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Walls.Defs"]
+    m1["Space"]
+    m2["Theorems"]
+    m3["Concave.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Walls.Defs](Defs.lean) · [Walls.Space](Space.lean) · [Zeros.Theorems](../Zeros/Theorems.lean) · [Concave.Defs](Concave/Defs.lean)
 
 ## Subdirectories
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Threefold | 7 | [Brackets/Main](Brackets/Main.lean) → [OrdinaryLines/Gluing](../Threefold/OrdinaryLines/Gluing.lean) |
 | Position | 1 | [Smooth/Main](Smooth/Main.lean) → [Gradient/Cone](../Position/Gradient/Cone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

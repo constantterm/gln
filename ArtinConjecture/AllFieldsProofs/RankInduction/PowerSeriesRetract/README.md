@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [PowerSeriesRetract/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L9) at line 9
+## Statement of `exists_tan`
 
-~~~lean
-theorem exists_retract (e : σ → τ) (he : Function.Injective e) (f : Ser O σ →ₐ[O] Ser O τ) (hf : ∀ a, f (Ser.X O a) = Ser.X O (e a))
-~~~
+In a related module on the import path, [RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean#L201) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Presentation.lean](Presentation.lean#L43) at line 43
+- $( a : \sigma \to B )$
 
-~~~lean
-theorem mem_range {O τ : Type} [CommRing O] [IsCNL O] (F : Finset τ) {u : Type} [Finite u]
-~~~
+The conclusion is
+
+$$
+\exists d \in \mathsf{Tan} \thinspace f \thinspace \varnothing , \forall i , d \thinspace ( X \thinspace O \thinspace i ) = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tan
+    (a : σ → B) :
+    ∃ d ∈ Tan f ∅, ∀ i, d (X O i) = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesRings"]
+    m1["Basic"]
+    m2["Presentation"]
+    m3["DerivationOfLift"]
+    m4["Completeness"]
+    m5["AnalyticRingDefs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[RankInduction.SeriesRings](../../../AllFields/EveryField/RankInduction/SeriesRings.lean) · [PowerSeriesRetract.Basic](Basic.lean) · [PowerSeriesRetract.Presentation](Presentation.lean) · [ObstructionVanishing.DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) · [CompleteLocalRings.Completeness](../../../SolubleLayers/Algebra/CompleteLocalRings/Completeness.lean) · [RankInduction.AnalyticRingDefs](../../../AllFields/EveryField/RankInduction/AnalyticRingDefs.lean)
 
 ## Files here
 
@@ -52,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionVanishing | 1 | [PowerSeriesRetract/Basic](Basic.lean) → [ObstructionVanishing/DerivationOfLift](../ObstructionVanishing/DerivationOfLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

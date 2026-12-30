@@ -16,17 +16,52 @@ One exit from this directory is [LineCase](LineCase.lean), imported by [Absolute
 
 [EigensectionCount/LineCase](LineCase.lean) → [HodgeTateWeights/LineHodgeTate](../LineHodgeTate.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LineCase.lean](LineCase.lean#L99) at line 99
+## Statement of `dec_S.ker`
 
-~~~lean
-theorem puncturedLineHomologyHodgeTate_of_exists_of_quotient (hC : CoreStatement₂ p) (hT : LT_Cut p) (hL : OpenSubgroupIsCurveGroup p) (hPi : PuncturedLineInertia.PuncturedLineGroupType p)
-~~~
+In this directory, [EigensectionCount.TwistedCoboundarySolution](TwistedCoboundarySolution.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineField.lean](LineField.lean#L14) at line 14
+- $( S : \mathbf{N1} \thinspace A \thinspace \mathsf{res} \thinspace V \thinspace \mathsf{cc} )$
 
-~~~lean
-theorem dec_lt : LT_Cut p := by
-~~~
+- $( \sigma : \mathbf{N2} \thinspace A . H )$
+
+Here $\mathbf{N1}$ denotes `dec_S`, $\mathbf{N2}$ denotes `isometricAutFixing`.
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace \sigma = 1 \leftrightarrow \forall a \in L , \sigma . 1 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec_S.ker
+    (S : dec_S A res V cc)
+    (σ : isometricAutFixing A.H) :
+    res σ = 1 ↔ ∀ a ∈ L, σ.1 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistsAndAdditivity"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.EigensectionCount.TwistedCoboundarySolution"]
+    m2["Statement"]
+    m3["PointEigensections"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.EigensectionCount.TwistedCoboundarySolution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenDataSplitting.TwistsAndAdditivity](../../SenDataSplitting/TwistsAndAdditivity.lean) · [EigensectionCount.TwistedCoboundarySolution](TwistedCoboundarySolution.lean) · [HodgeTateWeights.Statement](../Statement.lean) · [EigensectionCount.PointEigensections](PointEigensections.lean) · [EigensectionCount.TwistedCoboundarySolution](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/EigensectionCount/TwistedCoboundarySolution.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [EigensectionCount/Count](Count.lean) → [EigensectionCount/Count](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeights/EigensectionCount/Count.lean) |
 | LineHodgeTate.lean | 2 | [EigensectionCount/LineCase](LineCase.lean) → [HodgeTateWeights/LineHodgeTate](../LineHodgeTate.lean) |
 | EigensectionCount.lean | 1 | [EigensectionCount/Count](Count.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

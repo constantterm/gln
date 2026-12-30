@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [PadicHodgeTheory
 
 [PolarisedPair/Defs](Defs.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L1342) at line 1342
+## Statement of `lin_zero`
 
-~~~lean
-theorem rightDirectionalDerivation_coe {F ι : Type} [Field F] [Fintype ι] (X : Matrix ι ι F) : ⇑(rightDirectionalDerivation X) = rightDirectionalDeriv X := rfl
-~~~
+In this directory, [PolarisedPair.BlockSumField](BlockSumField.lean#L705) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrystallineTensorChain.lean](CrystallineTensorChain.lean#L1398) at line 1398
+- $( i : \iota )$
 
-~~~lean
-theorem unif : FlagRescalingStatements.UniformBoundBelowOne := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lin} \thinspace i \thinspace ( 0 : \iota \to F ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin_zero
+    (i : ι) :
+    lin i (0 : ι → F) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BlockSumField"]
+    m2["TruncatedExponential"]
+    m3["GaloisDefinitions"]
+    m4["NilpotentElements"]
+    m5["LiftingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolarisedPair.Defs](Defs.lean) · [PolarisedPair.BlockSumField](BlockSumField.lean) · [InvariantForms.TruncatedExponential](../../RepresentationTheory/InvariantForms/TruncatedExponential.lean) · [EndStatements.GaloisDefinitions](../../Statements/EndStatements/GaloisDefinitions.lean) · [PolarisedPair.NilpotentElements](NilpotentElements.lean) · [Reciprocity.LiftingTheorems](../../Assembly/Reciprocity/LiftingTheorems.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallinePotentialAutomorphy | 7 | [PolarisedPair/CrystallineTensorChain](CrystallineTensorChain.lean) → [CrystallinePotentialAutomorphy/DecompositionRootsOfUnity](../CrystallinePotentialAutomorphy/DecompositionRootsOfUnity.lean) |
 | AutomorphicForms | 6 | [PolarisedPair/Defs](Defs.lean) → [Transfer/SymmetricPowerStatements](../../AutomorphicForms/Transfer/SymmetricPowerStatements.lean) |
 | PadicHodgeTheory | 6 | [PolarisedPair/Defs](Defs.lean) → [PotentiallyCrystalline/FiniteHodgeTateWeights](../../PadicHodgeTheory/PotentiallyCrystalline/FiniteHodgeTateWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

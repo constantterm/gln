@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FlatPieces/Centr
 
 [GradedFibre/Main](Main.lean) → [CentredSheaf/Degree](../FlatPieces/CentredSheaf/Degree.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L127) at line 127
+## Statement of `mem_signs`
 
-~~~lean
-theorem free_sup (s : Finset (Perm (Fin h.R))) {X : Perm (Fin h.R) → L.Sub ι} (o : ∀ π ∈ s, On D.Sᶜ (X π)) : D.Free (s.sup fun π => X π ⊓ D.H π) :=
-~~~
+In this directory, [GradedFibre.SignOperators](SignOperators.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gap/LowerBound.lean](Gap/LowerBound.lean#L65) at line 65
+- $\lbrace s \thinspace X \rbrace$
 
-~~~lean
-theorem gap_large {Γ : (Perm (Fin h.R) → ℝ) → ℝ} (pos : 0 < n) (t : 0 < θ) (c : C⁻¹ = 8 * θ) (m : MemLp φ 2 (gaussianReal 0 1))
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{signs} \thinspace \iota \thinspace Q \thinspace s \thinspace X \leftrightarrow \mathsf{sign} \thinspace Q \thinspace s \thinspace x \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_signs
+    {s X} :
+    x ∈ signs ι Q s X ↔ sign Q s x ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSummands"]
+    m1["SignOperators"]
+    m2["Isomorphism"]
+    m3["Mixing"]
+    m4["Defs"]
+    m5["Examples"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GradedFibre.DirectSummands](DirectSummands.lean) · [GradedFibre.SignOperators](SignOperators.lean) · [Maass.Isomorphism](../../HardConstants/Maass/Isomorphism.lean) · [Maass.Mixing](../../HardConstants/Maass/Mixing.lean) · [GradedFibre.Defs](Defs.lean) · [GradedFibre.Examples](Examples.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatPieces | 12 | [GradedFibre/Main](Main.lean) → [CentredSheaf/Degree](../FlatPieces/CentredSheaf/Degree.lean) |
 | RegularSheaves | 2 | [GradedFibre/DirectSummands](DirectSummands.lean) → [Family/EnsembleMembers](../RegularSheaves/Family/EnsembleMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

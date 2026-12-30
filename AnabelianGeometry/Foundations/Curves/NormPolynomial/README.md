@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/GenericPl
 
 [NormPolynomial/Main](Main.lean) → [GenericPlaceEvaluation/DivisorClassDivisible](../GenericPlaceEvaluation/DivisorClassDivisible.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `exists_coeff_max_valuation`
 
-~~~lean
-theorem exists_integral_norm_polynomial : NormPolynomialReduction := by
-~~~
+In this directory, [NormPolynomial.PolynomialReduction](PolynomialReduction.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasisLift.lean](BasisLift.lean#L79) at line 79
+- $( p : E [ X ] )$
 
-~~~lean
-theorem exists_lifted_basis_of_reduction (ht : t ∈ G.A)
-~~~
+- $( \mathsf{hp} : p \ne 0 )$
+
+The conclusion is
+
+$$
+\exists i , p . \mathsf{coeff} \thinspace i \ne 0 \land \forall j , O . \mathsf{valuation} \thinspace ( p . \mathsf{coeff} \thinspace j ) \le O . \mathsf{valuation} \thinspace ( p . \mathsf{coeff} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coeff_max_valuation
+    (p : E[X])
+    (hp : p ≠ 0) :
+    ∃ i, p.coeff i ≠ 0 ∧ ∀ j, O.valuation (p.coeff j) ≤ O.valuation (p.coeff i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PolynomialReduction"]
+    m2["Main"]
+    m3["BasisLift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReduction.Defs](../../CurvesGoodReduction/GoodReduction/Defs.lean) · [NormPolynomial.PolynomialReduction](PolynomialReduction.lean) · [NormPolynomial.Main](Main.lean) · [NormPolynomial.BasisLift](BasisLift.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [NormPolynomial/Main](Main.lean) → [GoodReduction/FrattiniAndLift](../../Assembly/GoodReduction/FrattiniAndLift.lean) |
 | GenericPlaceEvaluation | 1 | [NormPolynomial/Main](Main.lean) → [GenericPlaceEvaluation/DivisorClassDivisible](../GenericPlaceEvaluation/DivisorClassDivisible.lean) |
 | PicardReduction | 1 | [NormPolynomial/Main](Main.lean) → [PicardReduction/LiftingClasses](../PicardReduction/LiftingClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

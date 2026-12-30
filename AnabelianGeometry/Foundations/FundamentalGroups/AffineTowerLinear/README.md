@@ -16,17 +16,50 @@ One exit from this directory is [TranscendenceDegree](TranscendenceDegree.lean),
 
 [AffineTowerLinear/TranscendenceDegree](TranscendenceDegree.lean) → [ZeroDivisorDegree/PlaceBelow](../../Curves/ZeroDivisorDegree/PlaceBelow.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TranscendenceDegree.lean](TranscendenceDegree.lean#L73) at line 73
+## Statement of `psi_add`
 
-~~~lean
-theorem ratFunc_isAlgebraic_adjoin_pair (hF : B.IsFunField k0 K) (u w c d : K) (hu : Transcendental k0 u) (hw : w ≠ 0) :
-~~~
+In this directory, [AffineTowerLinear.PsiOnDecomposition](PsiOnDecomposition.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $( D : \mathsf{Dat} \thinspace A \thinspace q )$
 
-~~~lean
-instance addLNeZeroCard (k0 : Type) [Field k0] [Finite k0] : NeZero (Nat.card k0) :=
-~~~
+- $( a \thinspace a^{\prime} : A )$
+
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace D \thinspace ( a + a^{\prime} ) = \mathsf{psi} \thinspace D \thinspace a + \mathsf{psi} \thinspace D \thinspace a^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_add
+    (D : Dat A q)
+    (a a' : A) :
+    psi D (a + a') = psi D a + psi D a'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PsiOnDecomposition"]
+    m2["PsiOperator"]
+    m3["Semi"]
+    m4["LinearBijection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AffineTowerLinear.Defs](Defs.lean) · [AffineTowerLinear.PsiOnDecomposition](PsiOnDecomposition.lean) · [FrobeniusModels.PsiOperator](../../Algebra/FrobeniusModels/PsiOperator.lean) · [Sections.Semi](../Sections/Semi.lean) · [FrobeniusSemilinearMaps.LinearBijection](../../Curves/FrobeniusSemilinearMaps/LinearBijection.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 5 | [AffineTowerLinear/TranscendenceDegree](TranscendenceDegree.lean) → [ZeroDivisorDegree/PlaceBelow](../../Curves/ZeroDivisorDegree/PlaceBelow.lean) |
 | AffineTower | 2 | [AffineTowerLinear/Statements](Statements.lean) → [AffineTower/FourPointGluing](../AffineTower/FourPointGluing.lean) |
 | LFunctions | 1 | [AffineTowerLinear/Defs](Defs.lean) → [CharacterSums/RootsModuloLevel](../../LFunctions/CharacterSums/RootsModuloLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

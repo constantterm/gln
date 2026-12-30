@@ -16,11 +16,57 @@ One exit from this directory is [TripodTowerMaps](TripodTowerMaps.lean), importe
 
 [BirationalSections/TripodTowerMaps](TripodTowerMaps.lean) → [Sections/BirationalForm](../../Statements/Sections/BirationalForm.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TripodTowerMaps.lean](TripodTowerMaps.lean#L12) at line 12
+## Statement of `towerSectionUniquePlace_of_goodLayer`
 
-~~~lean
-def IsSemilinearGaloisAction {K : Type} [Field K] (T : Type) [Field T] [Algebra (HE.Cl K) T]
-~~~
+In a related module on the import path, [Sections.BirationalForm](../../Statements/Sections/BirationalForm.lean#L186) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hL} : \mathbf{N1} )$
+
+- $( \mathsf{hO} : \mathbf{N2} )$
+
+- $( \mathsf{hU} : \mathbf{N3} )$
+
+Here $\mathbf{N1}$ denotes `LayerInGoodLayer`, $\mathbf{N2}$ denotes `GoodLayerUniquePlace`, $\mathbf{N3}$ denotes `GoodLayerPlacesGlue`, $\mathbf{N4}$ denotes `TowerSectionUniquePlace`.
+
+The conclusion is
+
+$$
+\mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerSectionUniquePlace_of_goodLayer
+    (hL : LayerInGoodLayer)
+    (hO : GoodLayerUniquePlace)
+    (hU : GoodLayerPlacesGlue) :
+    TowerSectionUniquePlace
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TripodTowerMaps"]
+    m1["BirationalForm"]
+    m2["SectionTrichotomy"]
+    m3["HyperbolicCurves"]
+    m4["LayerReduction"]
+    m5["PointsAtGoodReduction"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[BirationalSections.TripodTowerMaps](TripodTowerMaps.lean) · [Sections.BirationalForm](../../Statements/Sections/BirationalForm.lean) · [FiniteSupport.SectionTrichotomy](../FiniteSupport/SectionTrichotomy.lean) · [Sections.HyperbolicCurves](../../Statements/Sections/HyperbolicCurves.lean) · [TowerRigidity.LayerReduction](../TowerRigidity/LayerReduction.lean) · [Sections.PointsAtGoodReduction](../Sections/PointsAtGoodReduction.lean)
 
 ## Files here
 
@@ -45,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [BirationalSections/TripodTowerMaps](TripodTowerMaps.lean) → [Sections/BirationalForm](../../Statements/Sections/BirationalForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

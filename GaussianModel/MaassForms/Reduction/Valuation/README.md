@@ -16,17 +16,45 @@ One exit from this directory is [ResidueField](ResidueField.lean), imported by [
 
 [Valuation/ResidueField](ResidueField.lean) → [ValuationRanks/SmithForm](../ValuationRanks/SmithForm.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueField.lean](ResidueField.lean#L101) at line 101
+## Statement of `graphIso_rk`
 
-~~~lean
-theorem exists_onto : ∃ (k : Lin) (_ : Tensor k) (_ : Complete k) (_ : IsRich k) (ρ : Point F k) (j : SitedFieldEmbedding k Ω),
-~~~
+In this directory, [Valuation.ResidueLifting](ResidueLifting.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LangtonLatticeIndex.lean](LangtonLatticeIndex.lean#L112) at line 112
+- $( h : \mathsf{GraphIso} \thinspace R \thinspace A^{\prime} \thinspace A \thinspace B^{\prime} \thinspace B )$
 
-~~~lean
-theorem ae_exists_presented (D : PrimeDivisors L Nat.Primes) (p) {N : SubField L} {A : Type} [Fintype A] {s : A → Finset (L.Sub Unit)}
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace R = \mathsf{rk} \thinspace A + \mathsf{rk} \thinspace B^{\prime} \land \mathsf{rk} \thinspace R = \mathsf{rk} \thinspace B + \mathsf{rk} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphIso_rk
+    (h : GraphIso R A' A B' B) :
+    rk R = rk A + rk B' ∧ rk R = rk B + rk A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubfieldConstants"]
+    m1["ResidueLifting"]
+    m2["Defs"]
+    m3["ResidueField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.SubfieldConstants](../../RichFields/SubfieldConstants.lean) · [Valuation.ResidueLifting](ResidueLifting.lean) · [Reduction.Defs](../Defs.lean) · [Valuation.ResidueField](ResidueField.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ValuationRanks | 3 | [Valuation/ResidueField](ResidueField.lean) → [ValuationRanks/SmithForm](../ValuationRanks/SmithForm.lean) |
 | AllRanks | 1 | [Valuation/LangtonLatticeIndex](LangtonLatticeIndex.lean) → [Sections/ResultantOrders](../../../AllRanks/Weight/Sections/ResultantOrders.lean) |
 | Primes | 1 | [Valuation/Defs](Defs.lean) → [Primes/Main](../Primes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

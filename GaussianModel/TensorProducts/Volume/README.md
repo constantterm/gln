@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/W
 
 [Volume/Main](Main.lean) → [WeilInequality/Main](../WeilInequality/Main.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `clean_iff`
 
-~~~lean
-theorem exists_volume {I : Type} {n N : I → ℕ} [Fintype I] [Nonempty I] (P : Type) [Setting I n P] {α : ∀ j, GaussianFoundations.Ideles.Place ℚ → Fin (n j) → ℂ}
-~~~
+In this directory, [Volume.Halves](Halves.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L23) at line 23
+- $( z : c . z = 0 )$
 
-~~~lean
-structure Volume.Profiles {𝕜 : Type} [RCLike 𝕜] (R : ι → ℝ) (ρ : ℝ) (α : ι → ℝ) (a : ι → ℝ → 𝕜) : Prop where
-~~~
+- $( \mathsf{pos} : 0 \lt w )$
+
+The conclusion is
+
+$$
+x \le \mathsf{stopTime} \thinspace c \thinspace w \leftrightarrow \mathsf{Clean} \thinspace c \thinspace w \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clean_iff
+    (z : c.z = 0)
+    (pos : 0 < w) :
+    x ≤ stopTime c w ↔ Clean c w x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tube"]
+    m1["Halves"]
+    m2["WeightedSupremum"]
+    m3["ProjectionFormulaFactor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Volume.Tube](Tube.lean) · [Volume.Halves](Halves.lean) · [UnitHalves.WeightedSupremum](../../FormsAsCovers/Boundary/UnitHalves/WeightedSupremum.lean) · [Volume.ProjectionFormulaFactor](ProjectionFormulaFactor.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Volume/Main](Main.lean) → [UnramifiedPlaces/Tempered](../../../AutomorphicForms/UnramifiedPlaces/Tempered.lean) |
 | Crossing | 1 | [Volume/Defs](Defs.lean) → [Crossing/DenseTests](../Crossing/DenseTests.lean) |
 | WeilInequality | 1 | [Volume/Main](Main.lean) → [WeilInequality/Main](../WeilInequality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

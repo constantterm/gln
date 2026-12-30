@@ -16,17 +16,49 @@ One exit from this directory is [UnitMultiples](UnitMultiples.lean), imported by
 
 [Currents/UnitMultiples](UnitMultiples.lean) → [Modules/Defs](../../Definite/WangSpecialCase/Modules/Defs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitMultiples.lean](UnitMultiples.lean#L178) at line 178
+## Statement of `fixes_anti`
 
-~~~lean
-theorem mem_negligible {f : Spot ι → _} (h : f ∈ M.sections invariants (k + 1) ∅)
-~~~
+In this directory, [Currents.LeafTiling](LeafTiling.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeafTiling.lean](LeafTiling.lean#L107) at line 107
+- $( h : S \subseteq S^{\prime} )$
 
-~~~lean
-theorem exists_tiles (S : Set ((ι × Fin 2) × Fin (m + 1))) : ∃ (k : ℕ) (Z : Fin k → _), (∀ j, IsTile (Z j)) ∧ ∀ g, ∃! j, g ∈ sweep S (Z j) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{fixes} \thinspace S^{\prime} \le \mathsf{fixes} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixes_anti
+    (h : S ⊆ S') :
+    fixes S' ≤ fixes S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntersectionNumbers"]
+    m1["LeafTiling"]
+    m2["Defs"]
+    m3["DiagonalCocycle"]
+    m4["VerticalDivisors"]
+    m5["Forms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nets.IntersectionNumbers](../Nets/IntersectionNumbers.lean) · [Currents.LeafTiling](LeafTiling.lean) · [FiniteRank.Defs](../FiniteRank/Defs.lean) · [Cocycle.DiagonalCocycle](../Cocycle/DiagonalCocycle.lean) · [Currents.VerticalDivisors](VerticalDivisors.lean) · [Building.Forms](../../Unitary/Building/Forms.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicKernelCocycle.lean | 1 | [Currents/UnitMultiples](UnitMultiples.lean) → [Minors/AutomorphicKernelCocycle](../AutomorphicKernelCocycle.lean) |
 | Graph | 1 | [Currents/UnitMultiples](UnitMultiples.lean) → [Graph/GrothendieckRelation](../Graph/GrothendieckRelation.lean) |
 | Unitary | 1 | [Currents/LeafTiling](LeafTiling.lean) → [Building/Forms](../../Unitary/Building/Forms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

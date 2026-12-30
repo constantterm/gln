@@ -16,17 +16,45 @@ One exit from this directory is [Skoda](Skoda.lean), imported by [TeichmullerFor
 
 [Analytic/Skoda](Skoda.lean) → [Theta/PeriodMapFunctionals](../../Theta/PeriodMapFunctionals.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Skoda.lean](Skoda.lean#L153) at line 153
+## Statement of `exists_patch`
 
-~~~lean
-theorem skoda : Skoda F := by
-~~~
+In this directory, [Analytic.Mollifier](Mollifier.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KodairaGlobalGeneration.lean](KodairaGlobalGeneration.lean#L86) at line 86
+- $( p : M )$
 
-~~~lean
-theorem exists_adjoint_generator (hW : IsSmoothLevel W t) (hR : R.IsModelOf W) {e₁ e₂ : Set F}
-~~~
+The conclusion is
+
+$$
+\exists P : \mathsf{Patch} \thinspace M , P . s \thinspace P . \mathsf{centre} = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_patch
+    (p : M) :
+    ∃ P : Patch M, P.s P.centre = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestFunctions"]
+    m1["Mollifier"]
+    m2["Weyl"]
+    m3["Bochner"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Analytic.TestFunctions](TestFunctions.lean) · [Analytic.Mollifier](Mollifier.lean) · [Analytic.Weyl](Weyl.lean) · [Analytic.Bochner](Bochner.lean)
 
 ## Files here
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Analytic/Separation](Separation.lean) → [Transfer/Main](../Main.lean) |
 | ProPReciprocityLaw | 1 | [Analytic/Liouville](Liouville.lean) → [Variation/Monodromy](../../../ProPReciprocityLaw/Index/Variation/Monodromy.lean) |
 | Theta | 1 | [Analytic/Skoda](Skoda.lean) → [Theta/PeriodMapFunctionals](../../Theta/PeriodMapFunctionals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

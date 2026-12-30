@@ -16,17 +16,51 @@ One exit from this directory is [WindowProperties](WindowProperties.lean), impor
 
 [WindowTowers/WindowProperties](WindowProperties.lean) → [JetGap/Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WindowProperties.lean](WindowProperties.lean#L140) at line 140
+## Statement of `mix_one`
 
-~~~lean
-theorem nodes_Phi (s : ℤ) : dist (hZ p c (fun v => T.q j (ln E₁ E₂ (c v)) ⊞₂ hiN η l • T.G j E₂) s)
-~~~
+In this directory, [WindowTowers.WindowProperties](WindowProperties.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegerNodes.lean](IntegerNodes.lean#L118) at line 118
+- $( x \thinspace y : \mathbf{N1} \thinspace W \thinspace n )$
 
-~~~lean
-theorem nodes_eq_nodesZeroTwoThree : nodes p (fun v => (n3 v : ℤ)) = NodesZeroTwoThree p := by
-~~~
+Here $\mathbf{N1}$ denotes `UniformVariablePoint`.
+
+The conclusion is
+
+$$
+\mathsf{mix} \thinspace x \thinspace y \thinspace 1 = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mix_one
+    (x y : UniformVariablePoint W n) :
+    mix x y 1 = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerNodes"]
+    m1["WindowProperties"]
+    m2["Variables"]
+    m3["BandLawByMoments"]
+    m4["Part02"]
+    m5["Lifts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WindowTowers.IntegerNodes](IntegerNodes.lean) · [WindowTowers.WindowProperties](WindowProperties.lean) · [ShiftOrder.Variables](../../ShiftOrder/Variables.lean) · [JetTheory.BandLawByMoments](../../BandLawByMoments.lean) · [JetGap.Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) · [ExactJets.Lifts](../../../WittJets/ExactJets/Lifts.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [WindowTowers/WindowProperties](WindowProperties.lean) → [JetGap/Part02](../../../../../AbelianVarieties/PadicPeriodBound/JetGap/Part02.lean) |
 | WindowTowers.lean | 1 | [WindowTowers/WindowProperties](WindowProperties.lean) → [Lifts/WindowTowers](../WindowTowers.lean) |
 | WittJets | 1 | [WindowTowers/WindowProperties](WindowProperties.lean) → [ExactJets/Lifts](../../../WittJets/ExactJets/Lifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

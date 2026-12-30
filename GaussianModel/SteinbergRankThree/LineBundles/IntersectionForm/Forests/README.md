@@ -16,17 +16,50 @@ One exit from this directory is [LevelFunctionsFactors](LevelFunctionsFactors.le
 
 [Forests/LevelFunctionsFactors](LevelFunctionsFactors.lean) → [Ranks/IndependentEdges](../../../Picard/WildClass/Trees/Ranks/IndependentEdges.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LevelFunctionsFactors.lean](LevelFunctionsFactors.lean#L104) at line 104
+## Statement of `onChart_mono`
 
-~~~lean
-theorem isForest_xBranch {a b : κ → A} (n : ∀ c, a c ≠ b c) {ψ : κ → Gt → ℝ} (h : ∀ c, IsLogEdge (ψ c)) (i : Injective b)
-~~~
+In this directory, [Forests.RegularSubmodules](RegularSubmodules.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SaturatedIdeal.lean](SaturatedIdeal.lean#L87) at line 87
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem IsForest.divides [Fintype ι] (h : IsForest e d) (t : ∀ c, (e c).a.TameCanon p ∧ (e c).b.TameCanon p) :
-~~~
+- $( l : \forall k , A \thinspace k \le B \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{onChart} \thinspace x \thinspace A \thinspace k \le \mathsf{onChart} \thinspace x \thinspace B \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onChart_mono
+    {x}
+    (l : ∀ k, A k ≤ B k) :
+    onChart x A k ≤ onChart x B k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rees"]
+    m1["RegularSubmodules"]
+    m2["RegionDivision"]
+    m3["LabelledDivision"]
+    m4["NullFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PadicHalfSpace.Rees](../../../PadicHalfSpace/Rees.lean) · [Forests.RegularSubmodules](RegularSubmodules.lean) · [Forests.RegionDivision](RegionDivision.lean) · [Forests.LabelledDivision](LabelledDivision.lean) · [Ordinary.NullFunctions](../../../Lamination/Ordinary/NullFunctions.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Picard | 2 | [Forests/LevelFunctionsFactors](LevelFunctionsFactors.lean) → [Ranks/IndependentEdges](../../../Picard/WildClass/Trees/Ranks/IndependentEdges.lean) |
 | Product | 2 | [Forests/LevelFunctionsFactors](LevelFunctionsFactors.lean) → [Distributive/LevelMetrics](../../Product/TestIdeals/Distributive/LevelMetrics.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

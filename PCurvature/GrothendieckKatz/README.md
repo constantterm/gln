@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [GrothendieckKatz/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `mem_multiples`
 
-~~~lean
-structure Connection where
-~~~
+In this subtree, [Galois.Contains](Galois/Contains.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementFields.lean](StatementFields.lean#L10) at line 10
+- $\lbrace z : L \rbrace$
 
-~~~lean
-def ZeroModP (c : ℕ → L) : Prop :=
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{multiples} \thinspace B \thinspace p \leftrightarrow \exists b \in B , p \cdot b = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multiples
+    {z : L} :
+    z ∈ multiples B p ↔ ∃ b ∈ B, p * b = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["Contains"]
+    m2["Fields"]
+    m3["Converse"]
+    m4["PLinear"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Frobenius](Basic/Frobenius.lean) · [Galois.Contains](Galois/Contains.lean) · [Independence.Fields](Independence/Fields.lean) · [Model.Converse](Model/Converse.lean) · [Independence.PLinear](Independence/PLinear.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 6 | [GrothendieckKatz/Final](Final.lean) → [Results/Main](../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

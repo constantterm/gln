@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Bun
 
 [Ampleness/Main](Main.lean) → [Bundles/SliceHypotheses](../../Bundles/SliceHypotheses.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L184) at line 184
+## Statement of `PassesThroughLine₂.cobd`
 
-~~~lean
-theorem _root_.ArtinSoluble.L.SliceTheory.Meas.Laws.ample (hM : M.Laws) (sg : M.Sign) (fl : M.Flips) (tr : M.IsTrue) : M.Ample := by
-~~~
+In this directory, [Ampleness.Density](Density.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenPairs.lean](GreenPairs.lean#L104) at line 104
+$$
+( h : P . \mathbf{N1}_{2} \thinspace b \thinspace v )
+$$
 
-~~~lean
-theorem exists_dominant : ∃ (m : ℕ) (z : Fin m → Marked p), P.Tests F z ∧ Dominant C w c z := by
-~~~
+- $( \mathsf{hk} : k \in P . B \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `PassesThroughLine`.
+
+The conclusion is
+
+$$
+P . \mathsf{sz} \thinspace v \thinspace k = 0 \land P . \mathsf{fz} \thinspace v \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem PassesThroughLine₂.cobd
+    (h : P.PassesThroughLine₂ b v)
+    (hk : k ∈ P.B b) :
+    P.sz v k = 0 ∧ P.fz v k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representations"]
+    m1["Density"]
+    m2["ConditionsAboveP"]
+    m3["SelmerVanishing"]
+    m4["IndeterminateSlopes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ampleness.Representations](Representations.lean) · [Ampleness.Density](Density.lean) · [Ampleness.ConditionsAboveP](ConditionsAboveP.lean) · [Ampleness.SelmerVanishing](SelmerVanishing.lean) · [Ampleness.IndeterminateSlopes](IndeterminateSlopes.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bundles | 1 | [Ampleness/Main](Main.lean) → [Bundles/SliceHypotheses](../../Bundles/SliceHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PatchExistence](PatchExistence.lean), imported 
 
 [GlobalAtlas/PatchExistence](PatchExistence.lean) → [RealPlaces/LatticeTubes](../../NearClass/RealPlaces/LatticeTubes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PatchExistence.lean](PatchExistence.lean#L35) at line 35
+## Statement of `net_bump`
 
-~~~lean
-theorem exists_charts (U : Flat.IsUnits c) (two : 2 ≤ frank n) (f : ∀ p ∈ S, (c p).IsFixed) (s : ∀ p ∈ S, (c p).z = 0) (t : ∀ p ∈ S, Tropical (c p) (τ p))
-~~~
+In this directory, [GlobalAtlas.LatticeAtlas](LatticeAtlas.lean#L191) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+- $( l )$
 
-~~~lean
-theorem shtuka_space_rich_neBot (R : Type) [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R] : (space {p : P | (pair p).chain.z = 0}).rich.NeBot := by
-~~~
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \exists h , K . \mathsf{net} . \mathsf{bump} \thinspace l = \mathsf{bump} \thinspace \delta \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem net_bump
+    (l) :
+    ∃ δ > 0, ∃ h, K.net.bump l = bump δ h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LatticeAtlas"]
+    m2["EntryTimes"]
+    m3["SumOverPatches"]
+    m4["PatchExistence"]
+    m5["LatticePartitionOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GlobalAtlas.Defs](Defs.lean) · [GlobalAtlas.LatticeAtlas](LatticeAtlas.lean) · [FlatCoordinates.EntryTimes](../FlatCoordinates/EntryTimes.lean) · [SheafTests.SumOverPatches](../SumOverPatches.lean) · [GlobalAtlas.PatchExistence](PatchExistence.lean) · [RealPlaces.LatticePartitionOfUnity](../../NearClass/RealPlaces/LatticePartitionOfUnity.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeRecurrence | 4 | [GlobalAtlas/BandTests](BandTests.lean) → [HeckeRecurrence/ShtukaSatakeRecurrence](../HeckeRecurrence/ShtukaSatakeRecurrence.lean) |
 | CrossingNumbers | 3 | [GlobalAtlas/BandTests](BandTests.lean) → [CrossingNumbers/BandFormula](../CrossingNumbers/BandFormula.lean) |
 | NearClass | 3 | [GlobalAtlas/PatchExistence](PatchExistence.lean) → [RealPlaces/LatticeTubes](../../NearClass/RealPlaces/LatticeTubes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

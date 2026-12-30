@@ -16,17 +16,57 @@ One exit from this directory is [FrobeniusPowers](FrobeniusPowers.lean), importe
 
 [KummerCharacters/FrobeniusPowers](FrobeniusPowers.lean) → [BrauerInduction/LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L19) at line 19
+## Statement of `mem_act_inv_iff`
 
-~~~lean
-theorem isFrobenius_pow {p : ℕ} {g : GK K} {u : ValuationSubring (Cl K)} {n : ℕ} (h : Fr p g u n) (k : ℕ) (hk : 1 ≤ k) :
-~~~
+In this directory, [KummerCharacters.FrobeniusConjugation](FrobeniusConjugation.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L29) at line 29
+- $( s : \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem blockK_holds : BlockK := blockK_of_kummerCharacterHypotheses kummerCharacterHypotheses_of_isFunField
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
+
+- $( a : \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{act} \thinspace s^{-1} \thinspace u \leftrightarrow s \thinspace a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act_inv_iff
+    (s : GK K)
+    (u : ValuationSubring (Cl K))
+    (a : Cl K) :
+    a ∈ act s⁻¹ u ↔ s a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenNormalFixingSubgroup"]
+    m1["FrobeniusConjugation"]
+    m2["EvaluationFrobeniusFixed"]
+    m3["ConstantsEmbeddingPowers"]
+    m4["EquivarianceLemma"]
+    m5["DegreeResidues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerCharacters.OpenNormalFixingSubgroup](OpenNormalFixingSubgroup.lean) · [KummerCharacters.FrobeniusConjugation](FrobeniusConjugation.lean) · [FrobeniusCharacters.EvaluationFrobeniusFixed](../FrobeniusCharacters/EvaluationFrobeniusFixed.lean) · [KummerCharacters.ConstantsEmbeddingPowers](ConstantsEmbeddingPowers.lean) · [KummerCharacters.EquivarianceLemma](EquivarianceLemma.lean) · [KummerReadings.DegreeResidues](../../GaloisCohomology/KummerReadings/DegreeResidues.lean)
 
 ## Files here
 
@@ -90,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 5 | [KummerCharacters/OpenNormalFixingSubgroup](OpenNormalFixingSubgroup.lean) → [FrobeniusCorrespondenceLevels/LimitsOfConjugates](../../FundamentalGroups/FrobeniusCorrespondenceLevels/LimitsOfConjugates.lean) |
 | Valuations | 5 | [KummerCharacters/Frobenius](Frobenius.lean) → [KummerChebotarev/FrobeniusFiniteOrbits](../../Valuations/KummerChebotarev/FrobeniusFiniteOrbits.lean) |
 | Curves | 2 | [KummerCharacters/Kummer](Kummer.lean) → [KummerPicardTorsion/KummerRoots](../../Curves/KummerPicardTorsion/KummerRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

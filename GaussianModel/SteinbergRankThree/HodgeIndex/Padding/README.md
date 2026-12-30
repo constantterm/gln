@@ -16,17 +16,54 @@ One exit from this directory is [WideVolume](WideVolume.lean), imported by [Pica
 
 [Padding/WideVolume](WideVolume.lean) → [WildClass/VolumeLimit](../../Picard/WildClass/VolumeLimit.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WideVolume.lean](WideVolume.lean#L157) at line 157
+## Statement of `exists_zero`
 
-~~~lean
-theorem Variety.frequently_hull_pad {X : Sys Ω} (x : V.Finite X) (w : 0 < η) (l : 0 ≤ Λ) (e : 0 < ε) : ∃ᶠ m : ℕ in atTop, ∀ᶠ p in V.pads (η * m),
-~~~
+In this directory, [Padding.LongCutBounds](LongCutBounds.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L72) at line 72
+- $( k : \mathsf{SubField} \thinspace \Omega )$
 
-~~~lean
-theorem Variety.frequently_mapsInto_pad (a : V.IsAdditive) (e : 0 < ε) :
-~~~
+- $( W : \mathsf{Sys} \thinspace \Omega )$
+
+- $( m : \mathbb{N} )$
+
+- $( X : \mathsf{Sys} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Sys} \thinspace \Omega , S . \mathsf{rank} = 0 \land \mathsf{Long} \thinspace k \thinspace W \thinspace m \thinspace 0 \thinspace X \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_zero
+    (k : SubField Ω)
+    (W : Sys Ω)
+    (m : ℕ)
+    (X : Sys Ω) :
+    ∃ S : Sys Ω, S.rank = 0 ∧ Long k W m 0 X S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleCuts"]
+    m1["LongCutBounds"]
+    m2["LongCutSequences"]
+    m3["KernelProduct"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannTheorem.SimpleCuts](../RiemannTheorem/SimpleCuts.lean) · [Padding.LongCutBounds](LongCutBounds.lean) · [Padding.LongCutSequences](LongCutSequences.lean) · [Untwisting.KernelProduct](../Untwisting/KernelProduct.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Untwisting | 3 | [Padding/PencilInverse](PencilInverse.lean) → [Untwisting/LongCuts](../Untwisting/LongCuts.lean) |
 | SingleScale | 1 | [Padding/PetridisApplications](PetridisApplications.lean) → [SingleScale/TameSubsystem](../SingleScale/TameSubsystem.lean) |
 | Surface | 1 | [Padding/Main](Main.lean) → [Uniqueness/WidthAdditivity](../../Surface/Uniqueness/WidthAdditivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

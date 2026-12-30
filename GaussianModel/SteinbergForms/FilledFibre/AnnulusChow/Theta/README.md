@@ -16,17 +16,48 @@ One exit from this directory is [GeneralGroundField](GeneralGroundField.lean), i
 
 [Theta/GeneralGroundField](GeneralGroundField.lean) → [Fibres/FibresAtPrime](../../../Crossing/Fibres/FibresAtPrime.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralGroundField.lean](GeneralGroundField.lean#L59) at line 59
+## Statement of `len_mem`
 
-~~~lean
-theorem General.shares (P : Passage B X) (gen : ∀ i, (B i).IsGeneric (r i)) (small : ∀ i, ‖(r i).centre‖ ^ 2 ≤ (ℓ : ℝ)⁻¹) (stocks : Chow.Stocks S.back X)
-~~~
+In this directory, [Theta.FatouMean](FatouMean.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L72) at line 72
+- $( d : \mathsf{Deep} \thinspace 0 \thinspace a )$
 
-~~~lean
-theorem goodOver (L : Setting K n Γ c.𝔭.G) (rat : (L.toG.prod L.toSL).range ≤ leafLattice c.𝔭) (cont : Theta.Family.Continuous 𝔪.far C.tameFamily) {𝒱 : Ultrafilter ℕ}
-~~~
+- $( p : 0 \le \theta )$
+
+The conclusion is
+
+$$
+a . \mathsf{len} \thinspace \theta \in \mathsf{Icc} \thinspace 0 \thinspace \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_mem
+    (d : Deep 0 a)
+    (p : 0 ≤ θ) :
+    a.len θ ∈ Icc 0 θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPointColumns"]
+    m1["FatouMean"]
+    m2["DominatedConvergence"]
+    m3["GeneralProjector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Theta.GenericPointColumns](GenericPointColumns.lean) · [Theta.FatouMean](FatouMean.lean) · [Weights.DominatedConvergence](../../../../RankTwo/Foundations/Weights/DominatedConvergence.lean) · [Theta.GeneralProjector](GeneralProjector.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Crossing | 1 | [Theta/GeneralGroundField](GeneralGroundField.lean) → [Fibres/FibresAtPrime](../../../Crossing/Fibres/FibresAtPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

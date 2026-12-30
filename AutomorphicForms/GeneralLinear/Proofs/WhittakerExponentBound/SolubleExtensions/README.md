@@ -16,17 +16,46 @@ One exit from this directory is [DegreeOne](DegreeOne.lean), imported by [Genera
 
 [SolubleExtensions/DegreeOne](DegreeOne.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeOne.lean](DegreeOne.lean#L5) at line 5
+## Statement of `main`
 
-~~~lean
-theorem main : GeneralLinearForms.WhittakerExponentBound.St_deg1 := by
-~~~
+In this directory, [SolubleExtensions.GaloisClosure](GaloisClosure.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisPrimeDegree.lean](GaloisPrimeDegree.lean#L5) at line 5
+Here $\mathbf{N1}$ denotes `ReachPrimeDegreeExtension`.
 
-~~~lean
-theorem main : GeneralLinearForms.WhittakerExponentBound.DegreeOneExtensionIsGalois := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    ReachPrimeDegreeExtension
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeDegreeExtensions"]
+    m1["GaloisClosure"]
+    m2["ProductsOverExtensions"]
+    m3["Assembly"]
+    m4["GaloisExtensionField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WhittakerExponentBound.PrimeDegreeExtensions](../../../WhittakerExponentBound/PrimeDegreeExtensions.lean) · [SolubleExtensions.GaloisClosure](GaloisClosure.lean) · [ProductsFromTransfers.ProductsOverExtensions](../../ProductsFromTransfers/ProductsOverExtensions.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Induction.GaloisExtensionField](../Induction/GaloisExtensionField.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 2 | [SolubleExtensions/DegreeOne](DegreeOne.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ProductsFromTransfers | 1 | [SolubleExtensions/GaloisClosure](GaloisClosure.lean) → [ProductsFromTransfers/ProductsOverExtensions](../../ProductsFromTransfers/ProductsOverExtensions.lean) |
 | SolubleTowerLemmas | 1 | [SolubleExtensions/NormalSubgroups](NormalSubgroups.lean) → [SolubleTowerLemmas/SolubleTower](../../SolubleTowerLemmas/SolubleTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

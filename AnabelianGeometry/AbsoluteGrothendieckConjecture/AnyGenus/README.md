@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [AbsoluteGrothend
 
 [AnyGenus/Defs](Defs.lean) → [ProPCurveGroup/Defs](../ProPCurveGroup/Defs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L10) at line 10
+## Statement of `cuspClassesMultiplicityOne_of_hypotheses`
 
-~~~lean
-def IsCurve1 {G1 : Subgroup (padicAbsGaloisGroup p)} {F : Type} [Group F] [TopologicalSpace F] (ρ1 : G1 →* MulAut F) {n : ℕ}
-~~~
+In a related module on the import path, [Preliminaries.Part02](../GenusBound/MultiplicityOne/Preliminaries/Part02.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspClassStatements.lean](CuspClassStatements.lean#L8) at line 8
+- $( h : \mathbf{N1} . \mathsf{In} \thinspace p )$
 
-~~~lean
-def CuspClassesMultiplicityOne : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F),
-~~~
+Here $\mathbf{N1}$ denotes `TowerFormsPoints`, $\mathbf{N2}$ denotes `CuspClassesMultiplicityOne`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspClassesMultiplicityOne_of_hypotheses
+    (h : TowerFormsPoints.In p) :
+    CuspClassesMultiplicityOne p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspClassStatements"]
+    m1["Part02"]
+    m2["Statements"]
+    m3["Statement"]
+    m4["Defs"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[AnyGenus.CuspClassStatements](CuspClassStatements.lean) · [Preliminaries.Part02](../GenusBound/MultiplicityOne/Preliminaries/Part02.lean) · [AnyGenus.Statements](Statements.lean) · [GenusBound.Statement](../GenusBound/Statement.lean) · [TowerBranchPoint.Defs](../TowerBranchPoint/Defs.lean) · [Preliminaries.Part01](../GenusBound/MultiplicityOne/Preliminaries/Part01.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerOfLevels | 2 | [AnyGenus/Statements](Statements.lean) → [TowerOfLevels/Defs02](../TowerOfLevels/Defs02.lean) |
 | NonsplitLocalTheorem | 1 | [AnyGenus/Defs](Defs.lean) → [NonsplitLocalTheorem/Statement](../NonsplitLocalTheorem/Statement.lean) |
 | ProPCurveGroup | 1 | [AnyGenus/Defs](Defs.lean) → [ProPCurveGroup/Defs](../ProPCurveGroup/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

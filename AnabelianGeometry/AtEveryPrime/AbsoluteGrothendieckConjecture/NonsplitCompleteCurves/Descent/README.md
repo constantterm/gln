@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Descent/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheoremUnconditional](../LocalTheoremUnconditional.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `completeCurve_descent_from_open_subgroup_atEveryPrime`
 
-~~~lean
-theorem completeCurve_descent_from_open_subgroup_atEveryPrime : Dsc_Of_atEveryPrime p := by
-~~~
+In this directory, [Descent.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `Dsc_Of_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeCurve_descent_from_open_subgroup_atEveryPrime :
+    Dsc_Of_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NonsplitCompleteCurves.Descent.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NonsplitCompleteCurves.Descent.Main"]
+    m2["IntermediateStatements"]
+    m3["LocalTheorem<br/>Unconditional"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Descent.Main](../../../../AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/Descent/Main.lean) · [Descent.Main](Main.lean) · [NonsplitCompleteCurves.IntermediateStatements](../IntermediateStatements.lean) · [NonsplitCompleteCurves.LocalTheoremUnconditional](../LocalTheoremUnconditional.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalTheoremUnconditional.lean | 1 | [Descent/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheoremUnconditional](../LocalTheoremUnconditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

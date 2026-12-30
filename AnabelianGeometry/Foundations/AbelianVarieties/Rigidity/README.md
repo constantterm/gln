@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [Rigidity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `To_unique`
 
-~~~lean
-theorem equivariantPointedMapAdditive_of (hPs : ThetaFunctionFourthStatement) (hSp0 : RingHomExtendsToSpecialization) : EquivariantPointedMapAdditive := by
-~~~
+In this directory, [Rigidity.Specializations](Specializations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specializations.lean](Specializations.lean#L26) at line 26
+- $\lbrace s : \mathsf{Sp} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem pole (hSp0 : RingHomExtendsToSpecialization) (L : IntermediateField K Ω) (hL : IsAlgClosedFiniteTrdeg L) (t : Ω) (ht : t ∉ L) :
-~~~
+- $\lbrace a \thinspace b \thinspace b^{\prime} : \Omega \rbrace$
+
+$$
+( h : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b )
+$$
+
+$$
+( h^{\prime} : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b^{\prime} )
+$$
+
+The conclusion is
+
+$$
+b = b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem To_unique
+    {s : Sp Ω}
+    {a b b' : Ω}
+    (h : s.SpecializesTo₂ a b)
+    (h' : s.SpecializesTo₂ a b') :
+    b = b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization"]
+    m1["Specializations"]
+    m2["Nonvanishing"]
+    m3["GaloisFixedShift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveWithForm.Specialization](../../Curves/CurveWithForm/Specialization.lean) · [Rigidity.Specializations](Specializations.lean) · [Rigidity.Nonvanishing](Nonvanishing.lean) · [QuotientPigeonhole.GaloisFixedShift](../QuotientPigeonhole/GaloisFixedShift.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Rigidity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | QuotientPigeonhole | 1 | [Rigidity/Specializations](Specializations.lean) → [QuotientPigeonhole/GaloisFixedShift](../QuotientPigeonhole/GaloisFixedShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Induction](Induction.lean), imported by [GenusZ
 
 [OpenSubgroupCusps/Induction](Induction.lean) → [OpenSubgroupType/Main](../OpenSubgroupType/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L46) at line 46
+## Statement of `monomialForgetSecond_base`
 
-~~~lean
-theorem wreathExtensionOfMaps_holds : WreathExtensionOfMaps p := by
-~~~
+In this directory, [OpenSubgroupCusps.MonomialGroup](MonomialGroup.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L65) at line 65
+- $( b : X \to P )$
 
-~~~lean
-theorem cuspLogarithm_holds₂ : CuspProperty p := by
-~~~
+Here $\mathbf{N1}$ denotes `monomialForgetSecond`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{monomialBase} \thinspace F \thinspace b ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialForgetSecond_base
+    (b : X → P) :
+    monomialForgetSecond (monomialBase F b) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["MonomialGroup"]
+    m2["CocycleConjugation"]
+    m3["MonomialPermutations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [OpenSubgroupCusps.MonomialGroup](MonomialGroup.lean) · [OpenSubgroupCusps.CocycleConjugation](CocycleConjugation.lean) · [CuspidalDouble.MonomialPermutations](../../DeterminantFactorization/CuspidalDouble/MonomialPermutations.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeSystems | 2 | [OpenSubgroupCusps/Induction](Induction.lean) → [FreeSystems/CuspClassRelation](../FreeSystems/CuspClassRelation.lean) |
 | OpenSubgroupType | 2 | [OpenSubgroupCusps/Induction](Induction.lean) → [OpenSubgroupType/Main](../OpenSubgroupType/Main.lean) |
 | CuspFormNondegeneracy | 1 | [OpenSubgroupCusps/Induction](Induction.lean) → [CuspFormNondegeneracy/Injectivity](../CuspFormNondegeneracy/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SolubleLayers/Tw
 
 [CyclotomicDerivative/Main](Main.lean) → [TwistPolynomials/CyclotomicDerivative](../CyclotomicDerivative.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L364) at line 364
+## Statement of `good_hull`
 
-~~~lean
-theorem up {η : σ' → C.UnitValuedFunctions} (hL : IsFld D L) (hi : Inert D L v) (r : RealExt D L L') (du : C.Dual L L' η)
-~~~
+In this directory, [CyclotomicDerivative.Main](Main.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebra.lean](Algebra.lean#L237) at line 237
+- $( \mathsf{hL} : \mathsf{IsFld} \thinspace D \thinspace L )$
 
-~~~lean
-theorem base (hT : ∀ i, (T i).constantCoeff = 0) {c : ι → ι} (hc : Function.Involutive c) (hq : c q = q) (Z : Finset ι)
-~~~
+- $( h : D . \mathsf{Good} \thinspace z )$
+
+The conclusion is
+
+$$
+\forall y \in \mathsf{hull} \thinspace D \thinspace L \thinspace \lbrace z \rbrace , D . \mathsf{Good} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_hull
+    (hL : IsFld D L)
+    (h : D.Good z) :
+    ∀ y ∈ hull D L {z}, D.Good y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Main"]
+    m2["Lemmas"]
+    m3["GroundField"]
+    m4["CyclotomicDerivative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclotomicDerivative.Algebra](Algebra.lean) · [CyclotomicDerivative.Main](Main.lean) · [Descent.Lemmas](../Descent/Lemmas.lean) · [TwistPolynomials.GroundField](../GroundField.lean) · [TwistPolynomials.CyclotomicDerivative](../CyclotomicDerivative.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CyclotomicDerivative.lean | 1 | [CyclotomicDerivative/Main](Main.lean) → [TwistPolynomials/CyclotomicDerivative](../CyclotomicDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

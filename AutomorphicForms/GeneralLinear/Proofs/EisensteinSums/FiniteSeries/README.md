@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [FiniteSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_apply_eq_xm`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.LocalIwasawaDecomposition₃ → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties …
-~~~
+In this directory, [FiniteSeries.BottomRows](BottomRows.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterTriviality.lean](CharacterTriviality.lean#L86) at line 86
+- $( \xi : \mathsf{Blk} \thinspace ( i + l ) \thinspace l \to R )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → ReductionTheory.St_mat → MirabolicExpansi…
-~~~
+- $( p : \mathsf{Blk} \thinspace ( i + l ) \thinspace l )$
+
+The conclusion is
+
+$$
+\exists r \thinspace s , \xi \thinspace p = \mathsf{xm} \thinspace \xi \thinspace r \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_eq_xm
+    (ξ : Blk (i + l) l → R)
+    (p : Blk (i + l) l) :
+    ∃ r s, ξ p = xm ξ r s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCoefficient"]
+    m1["BottomRows"]
+    m2["Blocks"]
+    m3["DominatedSeries"]
+    m4["CoefficientCongruence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EisensteinSums.WhittakerCoefficient](../../../EisensteinSums/WhittakerCoefficient.lean) · [FiniteSeries.BottomRows](BottomRows.lean) · [BigCell.Blocks](../BigCell/Blocks.lean) · [FiniteSeries.DominatedSeries](DominatedSeries.lean) · [VerticalLines.CoefficientCongruence](../VerticalLines/CoefficientCongruence.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [FiniteSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | HeightBounds | 1 | [FiniteSeries/ZeroTerm](ZeroTerm.lean) → [HeightBounds/CramerAbsoluteValues](../HeightBounds/CramerAbsoluteValues.lean) |
 | VerticalLines | 1 | [FiniteSeries/BottomRows](BottomRows.lean) → [VerticalLines/CoefficientCongruence](../VerticalLines/CoefficientCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

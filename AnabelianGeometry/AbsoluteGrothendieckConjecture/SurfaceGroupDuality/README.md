@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SurfaceGroupDuality/Main](Main.lean) → [SenDataSplitting/Duality](../SenDataSplitting/Duality.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `mem_characterOrbitSet_of_mem`
 
-~~~lean
-theorem markedSurfaceSystemsArePresentations_holds : MarkedSurfaceSystemsArePresentations p := DualityTheorem.as_bridge p
-~~~
+In this subtree, [ExtensionSections.RelatorLift](ExtensionSections/RelatorLift.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `characterOrbitSet`.
 
-~~~lean
-theorem TwistedHeisenbergMatrix.inv_def {R : Type} [CommRing R] (A : TwistedHeisenbergMatrix R) :
-~~~
+The conclusion is
+
+$$
+\forall r \in T , r \in \mathbf{N1} \thinspace \psi \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_characterOrbitSet_of_mem :
+    ∀ r ∈ T, r ∈ characterOrbitSet ψ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormAndCone"]
+    m1["RelatorLift"]
+    m2["CompactSpan"]
+    m3["OneRelator<br/>UniversalProperty"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.FormAndCone](Duality/FormAndCone.lean) · [ExtensionSections.RelatorLift](ExtensionSections/RelatorLift.lean) · [ExtensionSections.CompactSpan](ExtensionSections/CompactSpan.lean) · [Double.OneRelatorUniversalProperty](../PuncturedSurfaceWeights/Double/OneRelatorUniversalProperty.lean) · [ExtensionSections.Sections](ExtensionSections/Sections.lean)
 
 ## Subdirectories
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedTowers | 4 | [SurfaceGroupDuality/Main](Main.lean) → [NonFreeness/Vanishing](../UnramifiedTowers/NonFreeness/Vanishing.lean) |
 | ClosedSurfaceGroups | 3 | [SurfaceGroupDuality/Main](Main.lean) → [CycleJets/GeneratorDerivatives](../ClosedSurfaceGroups/CycleJets/GeneratorDerivatives.lean) |
 | Splitting | 3 | [SurfaceGroupDuality/Main](Main.lean) → [GenericRank/ZeroCount](../Splitting/GenericRank/ZeroCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [HomotopyCategory](HomotopyCategory.lean), impor
 
 [DayConvolution/HomotopyCategory](HomotopyCategory.lean) → [Picard/SuspensionComonoids](../Picard/SuspensionComonoids.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomotopyCategory.lean](HomotopyCategory.lean#L128) at line 128
+## Statement of `exists_pt`
 
-~~~lean
-theorem exists_strict [MonoidalCategory (HomotopyCategoryOfSpectra p I)] [(ho p I).Monoidal] (X : HomotopyCategoryOfSpectra p I) : ∃ Ψ : (I ⥤ GSp) ⥤ I ⥤ GSp,
-~~~
+In this directory, [DayConvolution.Monoidal](Monoidal.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monoidal.lean](Monoidal.lean#L128) at line 128
+- $\lbrace K \rbrace$
 
-~~~lean
-theorem hom_ext {A B : FlatGammaDiagram I} {f g : A ⟶ B} (h : ∀ i n, ((f.app i).app n).f = ((g.app i).app n).f) : f = g :=
-~~~
+$$
+( i : \mathsf{GammaSet}_{2} . \mathsf{unit} . \mathsf{obj} \thinspace K )
+$$
+
+The conclusion is
+
+$$
+\exists u , \mathsf{GammaSet}_{2} . \mathsf{unit} . \mathsf{map} \thinspace u \thinspace \mathsf{pt} = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pt
+    {K}
+    (i : GammaSet₂.unit.obj K) :
+    ∃ u, GammaSet₂.unit.map u pt = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Linearization"]
+    m1["Monoidal"]
+    m2["DayConvolution"]
+    m3["SmashProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DayConvolution.Linearization](Linearization.lean) · [DayConvolution.Monoidal](Monoidal.lean) · [TensorProduct.DayConvolution](../TensorProduct/DayConvolution.lean) · [TensorProduct.SmashProduct](../TensorProduct/SmashProduct.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Picard | 2 | [DayConvolution/HomotopyCategory](HomotopyCategory.lean) → [Picard/ExactProduct](../Picard/ExactProduct.lean) |
 | TensorProduct | 1 | [DayConvolution/Monoidal](Monoidal.lean) → [TensorProduct/DayConvolution](../TensorProduct/DayConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

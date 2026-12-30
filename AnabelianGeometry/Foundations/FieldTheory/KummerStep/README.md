@@ -16,17 +16,58 @@ One exit from this directory is [Character](Character.lean), imported by [Fundam
 
 [KummerStep/Character](Character.lean) → [DecompositionGroup/FromKummerCharacters](../../FundamentalGroups/DecompositionGroup/FromKummerCharacters.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Character.lean](Character.lean#L10) at line 10
+## Statement of `eq_some_xv_of_ne_none`
 
-~~~lean
-theorem indexPrimeSubgroupIsCharacterKernel_holds : IndexPrimeSubgroupIsCharacterKernel := by
-~~~
+In this directory, [KummerStep.ProductFormula](ProductFormula.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducible.lean](Irreducible.lean#L11) at line 11
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem reducedKummerPolynomialIrreducible_holds : ReducedKummerPolynomialIrreducible := by
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $\lbrace i : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( h : a \thinspace i \ne \mathsf{none} )$
+
+The conclusion is
+
+$$
+a \thinspace i = \mathsf{some} \thinspace ( \mathsf{xv} \thinspace a \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_some_xv_of_ne_none
+    {n : ℕ}
+    {a : Fin n → Option (HE.Cl K)}
+    {i : Fin n}
+    (h : a i ≠ none) :
+    a i = some (xv a i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ProductFormula"]
+    m2["NotAPower"]
+    m3["OfGaussData"]
+    m4["Irreducible"]
+    m5["Exponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerStep.Statement](Statement.lean) · [KummerStep.ProductFormula](ProductFormula.lean) · [KummerStep.NotAPower](NotAPower.lean) · [GaussRing.OfGaussData](../../Valuations/GaussRing/OfGaussData.lean) · [KummerStep.Irreducible](Irreducible.lean) · [KummerStep.Exponents](Exponents.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 5 | [KummerStep/Character](Character.lean) → [DecompositionGroup/FromKummerCharacters](../../FundamentalGroups/DecompositionGroup/FromKummerCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

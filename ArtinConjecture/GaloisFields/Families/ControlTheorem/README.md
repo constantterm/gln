@@ -16,17 +16,49 @@ One exit from this directory is [HidaControl](HidaControl.lean), imported by [Li
 
 [ControlTheorem/HidaControl](HidaControl.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HidaControl.lean](HidaControl.lean#L8) at line 8
+## Statement of `mem_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.hidaControlIntegralForm_holds : ArtinGalois.Fam.HidaControlIntegralForm := by
-~~~
+In this directory, [ControlTheorem.FiniteIndexLevels](FiniteIndexLevels.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryControl.lean](OrdinaryControl.lean#L8) at line 8
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-theorem ordinaryControlOfParts_holds : ArtinGalois.Fam.OrdinaryControlOfParts := by
-~~~
+The conclusion is
+
+$$
+g \in U^{\prime} \leftrightarrow \forall w , \mathsf{atW} \thinspace D \thinspace w \thinspace g \in \mathsf{Uw} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_iff
+    (g : FiniteAdelicGL₁₁ D) :
+    g ∈ U' ↔ ∀ w, atW D w g ∈ Uw w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFreeSubgroup"]
+    m1["FiniteIndexLevels"]
+    m2["UniformizerRatio"]
+    m3["NebentypusKernelLevels"]
+    m4["Restriction<br/>ClassicalLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologyFiniteness.TorsionFreeSubgroup](../CohomologyFiniteness/TorsionFreeSubgroup.lean) · [ControlTheorem.FiniteIndexLevels](FiniteIndexLevels.lean) · [OperatorExistence.UniformizerRatio](../../HeckeAlgebras/OperatorExistence/UniformizerRatio.lean) · [LevelComparison.NebentypusKernelLevels](../LevelComparison/NebentypusKernelLevels.lean) · [ControlTheorem.RestrictionClassicalLevel](RestrictionClassicalLevel.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 12 | [ControlTheorem/HidaControl](HidaControl.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | GaloisRepresentations | 1 | [ControlTheorem/IntegralFormTensorSpan](IntegralFormTensorSpan.lean) → [Descent/LatticeTwistedModules](../../GaloisRepresentations/Descent/LatticeTwistedModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

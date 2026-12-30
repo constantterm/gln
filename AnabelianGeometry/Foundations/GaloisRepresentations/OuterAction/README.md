@@ -16,17 +16,51 @@ One exit from this directory is [Extension](Extension.lean), imported by [Fundam
 
 [OuterAction/Extension](Extension.lean) → [PrimitiveClasses/InductiveStep](../../FundamentalGroups/PrimitiveClasses/InductiveStep.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L14) at line 14
+## Statement of `genusZeroNumberFieldInstance_of`
 
-~~~lean
-def OuterActionExtension : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField K],
-~~~
+In a related module on the import path, [GenusZero.NumberFieldInstance](../../FundamentalGroups/GenusZero/NumberFieldInstance.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DescentToRationals.lean](DescentToRationals.lean#L19) at line 19
+- $( h : \mathbf{N1} . \mathsf{InstLeaves} )$
 
-~~~lean
-def G1 : Prop := ∀ l : ℕ, l.Prime → ∀ (K : Type) [Field K] [NumberField K],
-~~~
+Here $\mathbf{N1}$ denotes `GenusZeroSpecialisation`, $\mathbf{N2}$ denotes `GenusZeroNumberFieldInstance`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZeroNumberFieldInstance_of
+    (h : GenusZeroSpecialisation.InstLeaves) :
+    GenusZeroNumberFieldInstance
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NumberFieldInstance"]
+    m1["GeneralBase"]
+    m2["Orientation"]
+    m3["PlacesOffS"]
+    m4["OuterAutomorphisms"]
+    m5["DescentToRationals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.NumberFieldInstance](../../FundamentalGroups/GenusZero/NumberFieldInstance.lean) · [OuterAction.GeneralBase](GeneralBase.lean) · [GenusZeroFiniteness.Orientation](../../FundamentalGroups/GenusZeroFiniteness/Orientation.lean) · [UnramifiedTowers.PlacesOffS](../../FundamentalGroups/UnramifiedTowers/PlacesOffS.lean) · [OuterAction.OuterAutomorphisms](OuterAutomorphisms.lean) · [OuterAction.DescentToRationals](DescentToRationals.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [OuterAction/Extension](Extension.lean) → [PrimitiveClasses/InductiveStep](../../FundamentalGroups/PrimitiveClasses/InductiveStep.lean) |
 | Statements | 1 | [OuterAction/DescentToRationals](DescentToRationals.lean) → [ModTwoSections/Part04](../../Statements/ModTwoSections/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [TamePoints](TamePoints.lean), imported by [DeRh
 
 [Ground/TamePoints](TamePoints.lean) → [Noise/Projection](../../DeRham/Noise/Projection.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TamePoints.lean](TamePoints.lean#L79) at line 79
+## Statement of `restrict_eq_iff`
 
-~~~lean
-theorem exists_dist_truncate_le_of_isTame : ∃ T : ℕ, ∀ {Λ : DepthSpace} {G : Ground Λ} [Registers G]
-~~~
+In this directory, [Ground.GaloisLevels](GaloisLevels.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $\lbrace g \thinspace k : \mathsf{Gal} ( \Omega / \mathbb{Q} ) \rbrace$
 
-~~~lean
-theorem Boxes.exists_frobeniusSetting_stage (bad : Finset ℕ) : ∃ W : FrobeniusSetting Gal(Ω/ℚ), W.bad = bad ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{restrict} \thinspace \Omega \thinspace ( \mathsf{fieldOf} \thinspace U ) \thinspace g = \mathsf{restrict} \thinspace \Omega \thinspace ( \mathsf{fieldOf} \thinspace U ) \thinspace k \leftrightarrow g^{-1} \cdot k \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrict_eq_iff
+    {g k : Gal(Ω/ℚ)} :
+    restrict Ω (fieldOf U) g = restrict Ω (fieldOf U) k ↔ g⁻¹ * k ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inertia"]
+    m1["GaloisLevels"]
+    m2["Places"]
+    m3["Model"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.Inertia](../../Character/Galois/Inertia.lean) · [Ground.GaloisLevels](GaloisLevels.lean) · [Marks.Places](../../Marks/Places.lean) · [Ground.Model](Model.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 2 | [Ground/TamePoints](TamePoints.lean) → [Noise/Projection](../../DeRham/Noise/Projection.lean) |
 | Local | 2 | [Ground/TamePoints](TamePoints.lean) → [SharpCells/MarkingValues](../../Local/Fibres/SharpCells/MarkingValues.lean) |
 | WittVectors | 1 | [Ground/TamePoints](TamePoints.lean) → [WittVectors/RegularFamilies](../../WittVectors/RegularFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

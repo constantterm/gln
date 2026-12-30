@@ -16,17 +16,47 @@ One exit from this directory is [EqualRank](EqualRank.lean), imported by [Genera
 
 [RankinSelberg/EqualRank](EqualRank.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EqualRank.lean](EqualRank.lean#L10) at line 10
+## Statement of `om1`
 
-~~~lean
-theorem main : FinitePartSetEulerContinuation → LocalIntegralConvergenceFarRight → St_wGa → CutOffWhittakerFormula → St_wOm → SmoothVectors₃.St_kf → RankinSelbergIntegrals.RankinSelbergAuxiliaryStatemen…
-~~~
+In this directory, [RankinSelberg.UnequalRankIntegrand](UnequalRankIntegrand.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $( F : G \thinspace k \thinspace m \to \mathbb{C} )$
 
-~~~lean
-theorem main : ExistsPreparedFactoredVector → RankinSelbergEqualRanks → RankinSelbergUnequalRanks → LocalIntegralConvergenceFarRight → RankinSelbergForFactoredVectors := by
-~~~
+Here $\mathbf{N1}$ denotes `FinitePartStabiliserSet`, $\mathbf{N2}$ denotes `glInfiniteComponent`.
+
+The conclusion is
+
+$$
+\forall z \in \mathbf{N1} \thinspace F , \mathbf{N2} \thinspace z = 1 \land \forall v , \mathsf{NK} \thinspace v \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem om1
+    (F : G k m → ℂ) :
+    ∀ z ∈ FinitePartStabiliserSet F, glInfiniteComponent z = 1 ∧ ∀ v, NK v z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnequalRankEulerFactors"]
+    m1["UnequalRankIntegrand"]
+    m2["Uniqueness"]
+    m3["UnequalRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankinSelberg.UnequalRankEulerFactors](UnequalRankEulerFactors.lean) · [RankinSelberg.UnequalRankIntegrand](UnequalRankIntegrand.lean) · [LocalParameter.Uniqueness](../LocalParameter/Uniqueness.lean) · [RankinSelberg.UnequalRank](UnequalRank.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GlobalArchimedeanVectors | 2 | [RankinSelberg/EqualRankContinuation](EqualRankContinuation.lean) → [GlobalArchimedeanVectors/ConjugateCharacter](../../GlobalArchimedeanVectors/ConjugateCharacter.lean) |
 | LevelFunctionalEquation | 1 | [RankinSelberg/TranslateLevel](TranslateLevel.lean) → [LevelFunctionalEquation/FiniteTranslateSums](../../LevelFunctionalEquation/FiniteTranslateSums.lean) |
 | LocalParameter | 1 | [RankinSelberg/LevelProduct](LevelProduct.lean) → [LocalParameter/TwistCharacter](../LocalParameter/TwistCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

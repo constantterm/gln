@@ -16,17 +16,49 @@ One exit from this directory is [Averaging](Averaging.lean), imported by [Proofs
 
 [CompactAverages/Averaging](Averaging.lean) → [HarishChandraFunction/LastRowIntegral](../../HarishChandraFunction/LastRowIntegral.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Averaging.lean](Averaging.lean#L27) at line 27
+## Statement of `exists_entryBound_gl`
 
-~~~lean
-theorem avg (h2 : Lc2 Kp) (hc : Continuous (bt : GL (Fin (n + 1)) K → ℝ)) (ν : Measure (GL (Fin (n + 1)) K))
-~~~
+In this directory, [CompactAverages.InverseLastRow](InverseLastRow.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerInequality.lean](PowerInequality.lean#L13) at line 13
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
 
-~~~lean
-theorem ennreal_rpow_neg_le_of_le_mul (a : ℝ) (p w F : ℝ≥0∞) (hw : w ≠ ⊤) (hF0 : F ≠ 0) (hF : F ≠ ⊤) (ha : 0 ≤ a) (h : p ≤ F * w) :
-~~~
+Here $\mathbf{N1}$ denotes `HasEntriesBoundedBy`.
+
+The conclusion is
+
+$$
+\exists C , \mathbf{N1} \thinspace C \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_entryBound_gl
+    (g : GL (Fin n) K) :
+    ∃ C, HasEntriesBoundedBy C g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HarishChandraFunction"]
+    m1["InverseLastRow"]
+    m2["Weight"]
+    m3["LocalFieldComplements"]
+    m4["PowerInequality"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.HarishChandraFunction](../../../GodementJacquet/HarishChandraFunction.lean) · [CompactAverages.InverseLastRow](InverseLastRow.lean) · [CompactAverages.Weight](Weight.lean) · [LocalTestFunctions.LocalFieldComplements](../LocalTestFunctions/LocalFieldComplements.lean) · [CompactAverages.PowerInequality](PowerInequality.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarishChandraFunction | 1 | [CompactAverages/Averaging](Averaging.lean) → [HarishChandraFunction/LastRowIntegral](../../HarishChandraFunction/LastRowIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [PureRoots](PureRoots.lean), imported by [Galois
 
 [PurityGLn/PureRoots](PureRoots.lean) → [Weights/LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PureRoots.lean](PureRoots.lean#L7) at line 7
+## Statement of `mS`
 
-~~~lean
-def IsPureOffSet (σ : Gal K l r) (S : Finset (P ka K)) (A : Sat ka K (LadicAlgebraicClosure₂ l)) (io : LadicAlgebraicClosure₂ l →+* ℂ) : Prop := S.Nonempty ∧ ∀ V ∉ S, σ.HasFrobeniusRootsAt V (A V) ∧ ∀ a…
-~~~
+In a related module on the import path, [Weights.LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSide.lean](GaloisSide.lean#L8) at line 8
+- $\lbrace T : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) \rbrace$
 
-~~~lean
-structure Gal (K : Type) [Field K] (l : ℕ) [Fact l.Prime] (r : ℕ) where
-~~~
+- $\lbrace x : P \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+x . 1 \in \mathsf{B2} . \mathsf{sS} \thinspace T \leftrightarrow x \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mS
+    {T : Finset (P ka K)}
+    {x : P ka K} :
+    x.1 ∈ B2.sS T ↔ x ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureRoots"]
+    m1["LocalFactorRoots"]
+    m2["GaloisSide"]
+    m3["CuspidalEigensystems"]
+    m4["PlacesAndPoints"]
+    m5["Roots"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[PurityGLn.PureRoots](PureRoots.lean) · [Weights.LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean) · [PurityGLn.GaloisSide](GaloisSide.lean) · [PurityGLn.CuspidalEigensystems](CuspidalEigensystems.lean) · [PurityGLn.PlacesAndPoints](PlacesAndPoints.lean) · [LocalSystems.Roots](../../EtaleCohomology/LocalSystems/Roots.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [PurityGLn/CosetSums](CosetSums.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
 | EtaleCohomology | 1 | [PurityGLn/PlacesAndPoints](PlacesAndPoints.lean) → [ArtinSchreierTwist/EigenvalueDuality](../../EtaleCohomology/ArtinSchreierTwist/EigenvalueDuality.lean) |
 | FiniteLevel | 1 | [PurityGLn/PlacesAndPoints](PlacesAndPoints.lean) → [FiniteLevel/PointsToLevel](../FiniteLevel/PointsToLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Hurwitz](Hurwitz.lean), imported by [Assembly/G
 
 [CuspGroups/Hurwitz](Hurwitz.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hurwitz.lean](Hurwitz.lean#L18) at line 18
+## Statement of `cuspOfClass_surjective`
 
-~~~lean
-theorem hurwitzCyclicLayerStep_holds : HurwitzCyclicLayerStep :=
-~~~
+In this directory, [CuspGroups.ClassOrbits](ClassOrbits.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cyclic.lean](Cyclic.lean#L13) at line 13
+- $( \mathsf{hS} : \mathsf{Function} . \mathsf{Injective} \thinspace S )$
 
-~~~lean
-theorem cuspGroupCyclicModOpen_holds : CuspGroupCyclicModOpen := by
-~~~
+$$
+( H : \mathsf{Subgroup} \thinspace ( \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) ) )
+$$
+
+- $( i : \mathsf{Fin} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists q , \mathsf{cuspOfClass} \thinspace \mathsf{hS} \thinspace H \thinspace q = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspOfClass_surjective
+    (hS : Function.Injective S)
+    (H : Subgroup (towerGaloisGroup₂ k L A l (Set.range S)))
+    (i : Fin n) :
+    ∃ q, cuspOfClass hS H q = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceExists"]
+    m1["ClassOrbits"]
+    m2["ClassStabilizer"]
+    m3["Transitivity"]
+    m4["ClassCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspGroups.PlaceExists](PlaceExists.lean) · [CuspGroups.ClassOrbits](ClassOrbits.lean) · [CuspGroups.ClassStabilizer](ClassStabilizer.lean) · [TowerGaloisGroup.Transitivity](../TowerGaloisGroup/Transitivity.lean) · [CuspGroups.ClassCount](ClassCount.lean)
 
 ## Files here
 
@@ -83,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [CuspGroups/Assembly](Assembly.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | Curves | 3 | [CuspGroups/Cyclic](Cyclic.lean) → [CuspPlaces/CuspGenerator](../../Curves/CuspPlaces/CuspGenerator.lean) |
 | Valuations | 1 | [CuspGroups/EqualGenera](EqualGenera.lean) → [ResidueIsomorphism/Statements](../../Valuations/ResidueIsomorphism/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

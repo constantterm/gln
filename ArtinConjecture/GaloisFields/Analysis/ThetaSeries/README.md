@@ -16,17 +16,52 @@ One exit from this directory is [RayIntegralClosed](RayIntegralClosed.lean), imp
 
 [ThetaSeries/RayIntegralClosed](RayIntegralClosed.lean) → [ZetaCocycle/FirstCyclePairing](../../Assembly/ZetaCocycle/FirstCyclePairing.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RayIntegralClosed.lean](RayIntegralClosed.lean#L98) at line 98
+## Statement of `dom_ball`
 
-~~~lean
-theorem ArtinGalois.Z.t2_holds : ArtinGalois.Z.T2 := by
-~~~
+In this directory, [ThetaSeries.TermDerivative](TermDerivative.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecayAtInfinity.lean](DecayAtInfinity.lean#L143) at line 143
+- $\lbrace \mathsf{H0} : J \to J \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Z.theta_decay_at_infinity_holds : ArtinGalois.Z.T1a := by
-~~~
+- $( h : \mathsf{H0} \in \mathsf{Dom} \thinspace J )$
+
+The conclusion is
+
+$$
+\exists \rho \gt 0 , \mathsf{Metric} . \mathsf{closedBall} \thinspace \mathsf{H0} \thinspace \rho \subseteq \mathsf{Dom} \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom_ball
+    {H0 : J → J → ℂ}
+    (h : H0 ∈ Dom J) :
+    ∃ ρ > 0, Metric.closedBall H0 ρ ⊆ Dom J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyEstimate"]
+    m1["TermDerivative"]
+    m2["ThetaSeries"]
+    m3["RayIntegralDerivative"]
+    m4["IteratedDerivativeNorm"]
+    m5["CombinationOfForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSeries.CauchyEstimate](CauchyEstimate.lean) · [ThetaSeries.TermDerivative](TermDerivative.lean) · [ZetaCocycle.ThetaSeries](../../Statements/ZetaCocycle/ThetaSeries.lean) · [ThetaSeries.RayIntegralDerivative](RayIntegralDerivative.lean) · [ThetaSeries.IteratedDerivativeNorm](IteratedDerivativeNorm.lean) · [GaussianCocycle.CombinationOfForms](../GaussianCocycle/CombinationOfForms.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianCocycle | 2 | [ThetaSeries/DecayAtInfinity](DecayAtInfinity.lean) → [GaussianCocycle/CombinationOfForms](../GaussianCocycle/CombinationOfForms.lean) |
 | HolomorphicSmooth | 1 | [ThetaSeries/CauchyEstimate](CauchyEstimate.lean) → [HolomorphicSmooth/CauchyDirectionalDerivative](../HolomorphicSmooth/CauchyDirectionalDerivative.lean) |
 | LFunctions | 1 | [ThetaSeries/DecayAtInfinity](DecayAtInfinity.lean) → [ZetaIntegralUnfolding/LatticeSumDecay](../../LFunctions/ZetaIntegralUnfolding/LatticeSumDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

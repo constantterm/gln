@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Global/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mc_one`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → AdelicAnalysis.CharacterWeakApproximation → ReductionTheory.St_sl → ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdmissibility.St_no …
-~~~
+In this directory, [Global.MatrixCoefficients](MatrixCoefficients.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixCoefficients.lean](MatrixCoefficients.lean#L114) at line 114
+- $( h \psi : \mathsf{IsCuspForm} \thinspace \psi )$
 
-~~~lean
-theorem integral_matrixCoefficient_eq_zero (hβ : Integrable β m) (hj : Continuous j) (hψ : IsCuspForm ψ) (h0 : ∀ g, ∫ x, β x * ψ (g * j x) ∂m = 0) (g : G k n) : ∫ x, β x * mc μ ψ (g * j x) ∂m = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mc} \thinspace \mu \thinspace \psi \thinspace 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mc_one
+    (hψ : IsCuspForm ψ) :
+    mc μ ψ 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassVectors"]
+    m1["Global.Matrix<br/>Coefficients"]
+    m2["LpMeans"]
+    m3["SpectralBounds.<br/>MatrixCoefficients"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Global.ClassVectors](ClassVectors.lean) · [Global.MatrixCoefficients](MatrixCoefficients.lean) · [Global.LpMeans](LpMeans.lean) · [SpectralBounds.MatrixCoefficients](../../GodementJacquet/SpectralBounds/MatrixCoefficients.lean) · [Global.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Global/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

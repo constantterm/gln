@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [LinearMethod/B
 
 [StationaryPhase/Basic](Basic.lean) → [Blocks/DegreesDigitsReciprocityWeil](../../LinearMethod/Blocks/DegreesDigitsReciprocityWeil.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L276) at line 276
+## Statement of `le_K`
 
-~~~lean
-theorem E_ppow (k : ℕ) (x : L.X) : L.E ((p : WittVector p κ) ^ k • x) = frobeniusZPow p k (L.E x) := by
-~~~
+In this directory, [StationaryPhase.Weights](Weights.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L31) at line 31
+- $( \mathsf{hf} : 2 \le f )$
 
-~~~lean
-structure Teich (R : Type) [NormedCommRing R] where
-~~~
+The conclusion is
+
+$$
+k \le K \thinspace f \thinspace e \thinspace j \leftrightarrow f \cdot k \le j + k \land f \cdot k \le j + 1 + e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_K
+    (hf : 2 ≤ f) :
+    k ≤ K f e j ↔ f * k ≤ j + k ∧ f * k ≤ j + 1 + e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Weights"]
+    m2["OneVariable"]
+    m3["DegreesDigits<br/>ReciprocityWeil"]
+    m4["BallAction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[StationaryPhase.Basic](Basic.lean) · [StationaryPhase.Weights](Weights.lean) · [StationaryPhase.OneVariable](OneVariable.lean) · [Blocks.DegreesDigitsReciprocityWeil](../../LinearMethod/Blocks/DegreesDigitsReciprocityWeil.lean) · [StationaryPhase.BallAction](BallAction.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterMainConjecture | 2 | [StationaryPhase/Basic](Basic.lean) → [Galois/KummerCocyclesLattice](../../CharacterMainConjecture/ExplicitReciprocity/Galois/KummerCocyclesLattice.lean) |
 | HondaFormalModule | 2 | [StationaryPhase/TeichmullerMap](TeichmullerMap.lean) → [HondaFormalModule/Tilt](../HondaFormalModule/Tilt.lean) |
 | PeriodRings | 2 | [StationaryPhase/Basic](Basic.lean) → [PeriodRings/FiniteGeneration](../PeriodRings/FiniteGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

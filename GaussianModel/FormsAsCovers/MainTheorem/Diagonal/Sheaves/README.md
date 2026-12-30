@@ -16,17 +16,50 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Long
 
 [Sheaves/BaseChange](BaseChange.lean) → [GlobalPolarisation/CornerRegularity](../../FarBound/LongSheaves/GlobalPolarisation/CornerRegularity.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L83) at line 83
+## Statement of `share_map`
 
-~~~lean
-theorem isProper_ground : (groundMap Y H).IsProper := by
-~~~
+In this directory, [Sheaves.Ultrapower](Ultrapower.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularLatticeScales.lean](RegularLatticeScales.lean#L70) at line 70
+- $( s )$
 
-~~~lean
-theorem exists_uniformLattices [NeZero d] (K : ℕ) (lag : ℕ := 0) : ∃ (N : ℕ) (C : ℝ≥0), 4 ≤ C ∧ K + 3 * d + 2 ≤ N ∧ ∀ {P : Type} (κ : Type) [Divisors P] [Fintype κ] {X : Model P d} {H} (cv : IsConvex H)…
-~~~
+- $( U : A . \mathsf{Sub} )$
+
+The conclusion is
+
+$$
+\mathsf{share} \thinspace \rho \thinspace ( U . \mathsf{map} \thinspace ( \rho \thinspace s ) ) \le \mathsf{share} \thinspace \rho \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem share_map
+    (s)
+    (U : A.Sub) :
+    share ρ (U.map (ρ s)) ≤ share ρ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientLimit"]
+    m1["Ultrapower"]
+    m2["CoveringLattices"]
+    m3["BaseChangeLimit"]
+    m4["LimitIdentities"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaves.AmbientLimit](AmbientLimit.lean) · [Sheaves.Ultrapower](Ultrapower.lean) · [Sheaves.CoveringLattices](CoveringLattices.lean) · [Sheaves.BaseChangeLimit](BaseChangeLimit.lean) · [RegularityAlongPolarisation.LimitIdentities](../../FarBound/LongSheaves/RegularityAlongPolarisation/LimitIdentities.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 4 | [Sheaves/BaseChange](BaseChange.lean) → [RankDescent/GroundSectionSubstitution](../../PiecesTheorem/StrongRank/RankDescent/GroundSectionSubstitution.lean) |
 | CoveredQuotients | 3 | [Sheaves/LatticePairs](LatticePairs.lean) → [CoveredQuotients/Defs](../CoveredQuotients/Defs.lean) |
 | RelativeFreeModule | 2 | [Sheaves/BaseChange](BaseChange.lean) → [RelativeFreeModule/BaseSections](../RelativeFreeModule/BaseSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

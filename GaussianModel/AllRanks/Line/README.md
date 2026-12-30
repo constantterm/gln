@@ -16,17 +16,47 @@ One exit from this directory is [TwistedLine](TwistedLine.lean), imported by [Al
 
 [Line/TwistedLine](TwistedLine.lean) → [Descent/TwistedLine](../Descent/TwistedLine.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TwistedLine.lean](TwistedLine.lean#L154) at line 154
+## Statement of `powers_lift`
 
-~~~lean
-theorem kernelAtInfty_twisted (e) : (C.twisted t).KernelAtInfinity (T.twisted t) e = udiag 𝒰 k (C.KernelAtInfinity T e) := ((exists_twisted t C).choose_spec.2.2 T m).2 e
-~~~
+In this directory, [Line.OrdinaryLines](OrdinaryLines.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicCoordinates.lean](AdelicCoordinates.lean#L101) at line 101
+- $\lbrace s : \mathsf{Finset} \thinspace S \rbrace$
 
-~~~lean
-theorem tendsto_integral_phase {f : (Fin n → 𝔸) × 𝕋 → ℝ} (c : Continuous f) (s : HasCompactSupport f) :
-~~~
+The conclusion is
+
+$$
+\forall x \in s , \mathsf{Powers} \thinspace R \thinspace ( \Lambda . \mathsf{lift} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem powers_lift
+    {s : Finset S} :
+    ∀ x ∈ s, Powers R (Λ.lift x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialLine"]
+    m1["OrdinaryLines"]
+    m2["PointAtInfinity"]
+    m3["Division"]
+    m4["DiscreteCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Line.PolynomialLine](PolynomialLine.lean) · [Line.OrdinaryLines](OrdinaryLines.lean) · [Line.PointAtInfinity](PointAtInfinity.lean) · [Line.Division](Division.lean) · [Pencil.DiscreteCurve](../Heights/Pencil/DiscreteCurve.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaField | 4 | [Line/AdelicCoordinates](AdelicCoordinates.lean) → [Cone/CoordinateDirections](../ShtukaField/Cone/CoordinateDirections.lean) |
 | Theta | 3 | [Line/GenericFarLine](GenericFarLine.lean) → [Theta/Line](../Theta/Line.lean) |
 | Heights | 2 | [Line/OrdinaryLines](OrdinaryLines.lean) → [Pencil/DiscreteCurve](../Heights/Pencil/DiscreteCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

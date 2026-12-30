@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [CrystallineDatumExistence/Main](Main.lean) → [CrystallinePoints/CrystallineDatum](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/CrystallineDatum.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_inv`
 
-~~~lean
-theorem main (B : Base p) (V : LRep p n) (hc : Crys B.𝒦.fixingSubgroup V)
-~~~
+In this directory, [CrystallineDatumExistence.Basic](Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L135) at line 135
+- $\lbrace E : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_integral_rep_eq {K E : PadicCoeffField p} {V : LRep p n} (hR : IsRepL K.fixingSubgroup V)
-~~~
+- $( \sigma : \mathsf{Sg} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma \thinspace p , \forall a : E , \gamma \thinspace ( \sigma \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {E : PadicCoeffField p}
+    (σ : Sg E) :
+    ∃ γ : Γ p, ∀ a : E, γ (σ a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissible<br/>Representations.Main"]
+    m1["Basic"]
+    m2["BreuilKisinModules.Main"]
+    m3["Frame"]
+    m4["CrystallineDatum<br/>Existence.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [CrystallineDatumExistence.Basic](Basic.lean) · [BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [AuxiliaryFields.Frame](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/Frame.lean) · [CrystallineDatumExistence.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CrystallineDatumExistence/Main](Main.lean) → [CrystallinePoints/CrystallineDatum](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/CrystallineDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

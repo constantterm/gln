@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Tw
 
 [UnitFactorization/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `const_mem_rationalPart_A`
 
-~~~lean
-theorem productPowerUnitFactorisation_holds (hN1 : N1) (hN3 : N3) (hL3 : L3) : ProductPowerUnitFactorisation :=
-~~~
+In this directory, [UnitFactorization.CoefficientSubrings](CoefficientSubrings.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L8) at line 8
+- $( \mathsf{hL3} : \mathsf{L3} )$
 
-~~~lean
-theorem normalFormsFromLogarithms_of (hN1 : N1) (hN3 : N3) (hL3 : L3) : NormalFormsFromLogarithms := by
-~~~
+The conclusion is
+
+$$
+\forall t \in k . 1 , S . C . c \thinspace t \in \mathsf{RationalPart} \thinspace S \thinspace S . C . A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_mem_rationalPart_A
+    (hL3 : L3) :
+    ∀ t ∈ k.1, S.C.c t ∈ RationalPart S S.C.A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerFactorization"]
+    m1["CoefficientSubrings"]
+    m2["Classes"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitFactorization.PowerFactorization](PowerFactorization.lean) · [UnitFactorization.CoefficientSubrings](CoefficientSubrings.lean) · [UnitFactorization.Classes](Classes.lean) · [UnitFactorization.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwoVariableSeries | 1 | [UnitFactorization/Main](Main.lean) → [TwoVariableSeries/Main](../TwoVariableSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [TorsionInjectivity/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ArtinGalois.TorVanishingStrictness.torQC_holds`
 
-~~~lean
-theorem ArtinGalois.TorVanishingStrictness.torQC_holds : ArtinGalois.TorVanishingStrictness.TorVanishingRegularCokernel := by
-~~~
+In this directory, [TorsionInjectivity.Main](Main.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorInjective.lean](TensorInjective.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `TorVanishingStrictness`, $\mathbf{N2}$ denotes `TorVanishingRegularCokernel`.
 
-~~~lean
-theorem main (p : ℕ) [Fact p.Prime] (Q : Type) [CommRing Q] [Algebra (Polynomial ℤ_[p]) Q]
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.TorVanishingStrictness.torQC_holds :
+    ArtinGalois.TorVanishingStrictness.TorVanishingRegularCokernel
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorInjective"]
+    m1["Main"]
+    m2["TorVanishing"]
+    m3["BoundaryValueHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionInjectivity.TensorInjective](TensorInjective.lean) · [TorsionInjectivity.Main](Main.lean) · [FrobeniusAnnulus.TorVanishing](../../PadicHodgeTheory/FrobeniusAnnulus/TorVanishing.lean) · [TwistFamilies.BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TorsionInjectivity/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

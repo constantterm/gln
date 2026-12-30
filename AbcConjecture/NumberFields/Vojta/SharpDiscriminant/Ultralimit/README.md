@@ -16,11 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [SharpD
 
 [Ultralimit/Statement](Statement.lean) → [Cartan/Statement](../Cartan/Statement.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L77) at line 77
+## Statement of `exists_valuationSubring`
 
-~~~lean
-theorem limit_of (dual : DualExists) (ext : Bertini.DerivationExt) (height : HeightLaws) (value : ValueLaws)
-~~~
+In a related module on the import path, [Bertini.Normalisation](../../Bertini/Normalisation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace P : \mathsf{Subring} \thinspace K \rbrace$
+
+- $\lbrace x : K \rbrace$
+
+- $( \mathsf{hx} : \neg \mathsf{IsIntegral} \thinspace P \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists O : \mathbf{N1} \thinspace K , P \le O . \mathsf{toSubring} \land x \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring
+    {P : Subring K}
+    {x : K}
+    (hx : ¬ IsIntegral P x) :
+    ∃ O : ValuationSubring K, P ≤ O.toSubring ∧ x ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bertini.Statement"]
+    m1["Normalisation"]
+    m2["Ultralimit.Statement"]
+    m3["Defs"]
+    m4["Cartan.Statement"]
+    m5["Assembly"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m1 --> m5
+```
+
+[Bertini.Statement](../../Bertini/Statement.lean) · [Bertini.Normalisation](../../Bertini/Normalisation.lean) · [Ultralimit.Statement](Statement.lean) · [SharpDiscriminant.Defs](../Defs.lean) · [Cartan.Statement](../Cartan/Statement.lean) · [AlgebraicPoints.Assembly](../../../AlgebraicPoints/Assembly.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cartan | 1 | [Ultralimit/Statement](Statement.lean) → [Cartan/Statement](../Cartan/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

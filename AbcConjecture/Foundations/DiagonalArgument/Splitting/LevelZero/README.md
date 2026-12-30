@@ -16,17 +16,53 @@ One exit from this directory is [LargeArity](LargeArity.lean), imported by [Diag
 
 [LevelZero/LargeArity](LargeArity.lean) → [Splitting/LevelZero](../LevelZero.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LargeArity.lean](LargeArity.lean#L86) at line 86
+## Statement of `ow_pe_cancel`
 
-~~~lean
-theorem level0 (h : HasFac 𝓜 Vi) (hm : 2 * 2 ^ l ≤ mo) (ha : Vi.a + 3 ≤ z) {P : SplittingParameters} {p : UseSizes}
-~~~
+In this directory, [LevelZero.TaggedWires](TaggedWires.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sizes.lean](Sizes.lean#L58) at line 58
+- $( k : D )$
 
-~~~lean
-lemma room {c f a I α y T' : ℕ} (ha : c + f ≤ a) (hα : 3 ≤ α) (hy : 1 ≤ y) (h : α ^ 2 * y * 2 ^ (a * I) ≤ 2 ^ T') :
-~~~
+- $( b : \mathsf{Bool} )$
+
+- $( o : X )$
+
+The conclusion is
+
+$$
+\mathsf{edgeAtEndpoint} \thinspace \pi \thinspace k \thinspace b \thinspace ( \mathsf{pe} \thinspace \pi \thinspace k \thinspace b \thinspace o ) = o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ow_pe_cancel
+    (k : D)
+    (b : Bool)
+    (o : X) :
+    edgeAtEndpoint π k b (pe π k b o) = o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TaggedWires"]
+    m2["LevelZero"]
+    m3["CloudRouting"]
+    m4["PieceSystems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Splitting.Defs](../Defs.lean) · [LevelZero.TaggedWires](TaggedWires.lean) · [Splitting.LevelZero](../LevelZero.lean) · [Splitting.CloudRouting](../CloudRouting.lean) · [Windows.PieceSystems](../../Windows/PieceSystems.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelZero.lean | 3 | [LevelZero/LargeArity](LargeArity.lean) → [Splitting/LevelZero](../LevelZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

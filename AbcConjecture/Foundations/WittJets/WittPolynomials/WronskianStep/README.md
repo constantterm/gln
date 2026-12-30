@@ -16,17 +16,45 @@ One exit from this directory is [InvariantDerivations](InvariantDerivations.lean
 
 [WronskianStep/InvariantDerivations](InvariantDerivations.lean) → [WittPolynomials/WronskianStep](../WronskianStep.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantDerivations.lean](InvariantDerivations.lean#L111) at line 111
+## Statement of `ε_C`
 
-~~~lean
-theorem exists_root [CharP K p] {y : Var dep} (hy : y.1.2 + 1 = dep y.1.1) (hy0 : y.1.2 ≠ 0) :
-~~~
+In this directory, [WronskianStep.Expansion](Expansion.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Expansion.lean](Expansion.lean#L124) at line 124
+- $( a : \mathsf{Off} \thinspace K \thinspace y )$
 
-~~~lean
-theorem coeff_θ_mem_dEq {y : Var dep} {Q : O K dep} {γ : ℝ} (h : Q ∈ dEq p dep K ω γ) (k : ℕ) :
-~~~
+The conclusion is
+
+$$
+\varepsilon \thinspace K \thinspace y \thinspace ( \mathsf{Polynomial} . C \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ε_C
+    (a : Off K y) :
+    ε K y (Polynomial.C a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Wronskian"]
+    m1["Expansion"]
+    m2["Polynomial<br/>Representations"]
+    m3["InvariantDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WronskianStep.Wronskian](Wronskian.lean) · [WronskianStep.Expansion](Expansion.lean) · [WittPolynomials.PolynomialRepresentations](../PolynomialRepresentations.lean) · [WronskianStep.InvariantDerivations](InvariantDerivations.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WronskianStep.lean | 1 | [WronskianStep/InvariantDerivations](InvariantDerivations.lean) → [WittPolynomials/WronskianStep](../WronskianStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [TrivialZeta](TrivialZeta.lean), imported by [Tr
 
 [InvariantDivisorZeta/TrivialZeta](TrivialZeta.lean) → [DualTraceFormula/Main](../../TraceFormula/DualTraceFormula/Main.lean) → … 24 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TrivialZeta.lean](TrivialZeta.lean#L74) at line 74
+## Statement of `mem_grdEff_add_grdOrb_iff`
 
-~~~lean
-theorem zetaTrivial_holds : ZetaTrivialOfNoFixedPlace := by
-~~~
+In this directory, [InvariantDivisorZeta.OrbitSplitting](OrbitSplitting.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitFactor.lean](OrbitFactor.lean#L18) at line 18
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem zeta_addOrbit_holds : ZetaAddOrbit := by
-~~~
+- $( E : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+E \in \mathsf{grdEff} \thinspace s \thinspace ( S + \mathsf{grdOrb} \thinspace s \thinspace P \thinspace n ) \thinspace N \leftrightarrow E \in \mathsf{grdEff} \thinspace s \thinspace S \thinspace N \land E \thinspace P = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_grdEff_add_grdOrb_iff
+    (N : ℕ)
+    (E : HDiv k F) :
+    E ∈ grdEff s (S + grdOrb s P n) N ↔ E ∈ grdEff s S N ∧ E P = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialZeta"]
+    m1["OrbitSplitting"]
+    m2["OrbitAdmissible"]
+    m3["OrbitInduction"]
+    m4["OrbitFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InvariantDivisorZeta.TrivialZeta](TrivialZeta.lean) · [InvariantDivisorZeta.OrbitSplitting](OrbitSplitting.lean) · [DualTraceFormula.OrbitAdmissible](../../TraceFormula/DualTraceFormula/OrbitAdmissible.lean) · [DualTraceFormula.OrbitInduction](../../TraceFormula/DualTraceFormula/OrbitInduction.lean) · [InvariantDivisorZeta.OrbitFactor](OrbitFactor.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 2 | [InvariantDivisorZeta/OrbitFactor](OrbitFactor.lean) → [DualTraceFormula/Main](../../TraceFormula/DualTraceFormula/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

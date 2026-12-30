@@ -16,17 +16,56 @@ One exit from this directory is [Division](Division.lean), imported by [Absolute
 
 [FunctionRing/Division](Division.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Division.lean](Division.lean#L7) at line 7
+## Statement of `const_notMem`
 
-~~~lean
-theorem as_div : Div_Cut := by
-~~~
+In this directory, [FunctionRing.Freeness](Freeness.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Freeness.lean](Freeness.lean#L61) at line 61
+- $\lbrace p : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem as_free : Free_Cut := by
-~~~
+- $( \mathsf{hp} : p . \mathsf{IsPrime} )$
+
+- $\lbrace d : \mathbb{C} \rbrace$
+
+- $( \mathsf{hd} : d \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathbb{C} \thinspace R \thinspace d \notin p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_notMem
+    {p : Ideal R}
+    (hp : p.IsPrime)
+    {d : ℂ}
+    (hd : d ≠ 0) :
+    algebraMap ℂ R d ∉ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Freeness"]
+    m2["Main"]
+    m3["RegularRepresentation"]
+    m4["FreenessMarkingDescent"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RiemannExistence.Basic](../Basic.lean) · [FunctionRing.Freeness](Freeness.lean) · [RiemannExistence.Main](../Main.lean) · [FunctionRing.RegularRepresentation](RegularRepresentation.lean) · [PuncturedLine.FreenessMarkingDescent](../../PuncturedLine/FreenessMarkingDescent.lean)
 
 ## Files here
 
@@ -57,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [FunctionRing/Division](Division.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

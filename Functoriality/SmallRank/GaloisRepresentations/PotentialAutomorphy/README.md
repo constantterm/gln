@@ -16,17 +16,52 @@ One exit from this directory is [CyclicTowers](CyclicTowers.lean), imported by [
 
 [PotentialAutomorphy/CyclicTowers](CyclicTowers.lean) → [Functoriality/ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicTowers.lean](CyclicTowers.lean#L560) at line 560
+## Statement of `odd_zero`
 
-~~~lean
-theorem _root_.AutomorphicRepresentationsGL.automorphy_soluble_descent_odd : AutomorphySolubleDescentOdd := fun n F F' l _ ι R hn hF hF' S => by
-~~~
+In this directory, [PotentialAutomorphy.PolarizedPairs](PolarizedPairs.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistingAndInduction.lean](TwistingAndInduction.lean#L436) at line 436
+- $( \mathsf{hn} : 0 \lt n )$
 
-~~~lean
-theorem _root_.AutomorphicRepresentationsGL.automorphy_induction_prime : AutomorphyInductionPrime := fun n d F F' E₀ σ l _ ι r R hd hn od hF hE c rr ir ind au => by
-~~~
+- $\lbrace r : \mathsf{Rep} \thinspace n \thinspace ( \mathsf{Ql} \thinspace l ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{PolOddE} \thinspace k \thinspace 0 \thinspace r \leftrightarrow \mathsf{PolOdd} \thinspace k \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem odd_zero
+    (hn : 0 < n)
+    {r : Rep n (Ql l)} :
+    PolOddE k 0 r ↔ PolOdd k r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarizationCharacters"]
+    m1["PolarizedPairs"]
+    m2["UnramifiedCrystalline"]
+    m3["LocalGlobalCompatibility"]
+    m4["Defs"]
+    m5["LiftingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PotentialAutomorphy.PolarizationCharacters](PolarizationCharacters.lean) · [PotentialAutomorphy.PolarizedPairs](PolarizedPairs.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [Automorphy.LocalGlobalCompatibility](../Automorphy/LocalGlobalCompatibility.lean) · [GaloisImage.Defs](../../EllipticCurves/GaloisImage/Defs.lean) · [RankOne.LiftingTheorems](../RankOne/LiftingTheorems.lean)
 
 ## Files here
 
@@ -85,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 9 | [PotentialAutomorphy/PolarizationCharacters](PolarizationCharacters.lean) → [AutomorphyLifting/Part03](../../../../ArtinConjecture/GaloisFields/Assembly/AutomorphyLifting/Part03.lean) |
 | ResiduallyIrreducible | 6 | [PotentialAutomorphy/AnyResidueField](AnyResidueField.lean) → [ResiduallyIrreducible/Adequacy](../ResiduallyIrreducible/Adequacy.lean) |
 | EllipticCurves | 5 | [PotentialAutomorphy/PolarizedPairs](PolarizedPairs.lean) → [GaloisImage/Defs](../../EllipticCurves/GaloisImage/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

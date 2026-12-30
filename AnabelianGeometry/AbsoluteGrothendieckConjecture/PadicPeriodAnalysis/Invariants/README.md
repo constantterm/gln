@@ -16,17 +16,49 @@ One exit from this directory is [ComponentLemmas](ComponentLemmas.lean), importe
 
 [Invariants/ComponentLemmas](ComponentLemmas.lean) → [Jets/RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentLemmas.lean](ComponentLemmas.lean#L303) at line 303
+## Statement of `forall_rad_pos`
 
-~~~lean
-theorem fixedFieldFinite_thm : fixedFieldFinite S := by
-~~~
+In this directory, [Invariants.TaylorSeries](TaylorSeries.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFieldFinite.lean](FixedFieldFinite.lean#L126) at line 126
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem fixedFieldClosedFinite_thm (S : W4Base p Cp G) : fixedFieldClosedFinite S := by
-~~~
+The conclusion is
+
+$$
+\forall i , 0 \lt S . \mathsf{rad} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_rad_pos
+    (S : W4Base p Cp G) :
+    ∀ i, 0 < S.rad i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TaylorSeries"]
+    m2["FrobeniusPowerSeries"]
+    m3["MultiplicationIterates"]
+    m4["Main"]
+    m5["FromIteration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Invariants.Statement](Statement.lean) · [Invariants.TaylorSeries](TaylorSeries.lean) · [Invariants.FrobeniusPowerSeries](FrobeniusPowerSeries.lean) · [Invariants.MultiplicationIterates](MultiplicationIterates.lean) · [Invariants.Main](Main.lean) · [AlmostOrthogonalFamily.FromIteration](../../AlmostOrthogonalBases/AlmostOrthogonalFamily/FromIteration.lean)
 
 ## Files here
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ComponentDecomposition | 10 | [Invariants/CoefficientDensity](CoefficientDensity.lean) → [BaseChange/ClassComponents](../ComponentDecomposition/BaseChange/ClassComponents.lean) |
 | ConstantClasses | 7 | [Invariants/AxSenTate](AxSenTate.lean) → [BaseProperties/Main](../../ConstantClasses/BaseProperties/Main.lean) |
 | LeafBundles | 5 | [Invariants/OpenSubgroups](OpenSubgroups.lean) → [MainTheorems/Invariance](../../LeafBundles/MainTheorems/Invariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

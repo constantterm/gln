@@ -16,17 +16,57 @@ One exit from this directory is [AlgebraicBound](AlgebraicBound.lean), imported 
 
 [TranscendenceDegree/AlgebraicBound](AlgebraicBound.lean) → [SpecializationLocus/DimensionDrop](../../AbelianVarieties/SpecializationLocus/DimensionDrop.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicBound.lean](AlgebraicBound.lean#L9) at line 9
+## Statement of `cardinal_eq_and_eq_one_of_add_eq_succ`
 
-~~~lean
-theorem trdeg_le_of_alg (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω] (Φ : IntermediateField F Ω)
-~~~
+In this directory, [TranscendenceDegree.Chain](Chain.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionField.lean](FractionField.lean#L9) at line 9
+- $\lbrace a \thinspace c : \mathsf{Cardinal} \rbrace$
 
-~~~lean
-theorem trdeg_frac (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω] (S : Set Ω) :
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( h : a + c = ( ( m + 1 : \mathbb{N} ) : \mathsf{Cardinal} ) )$
+
+- $( \mathsf{ha} : ( m : \mathsf{Cardinal} ) \le a )$
+
+- $( \mathsf{hc} : 1 \le c )$
+
+The conclusion is
+
+$$
+a = ( m : \mathsf{Cardinal} ) \land c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cardinal_eq_and_eq_one_of_add_eq_succ
+    {a c : Cardinal}
+    {m : ℕ}
+    (h : a + c = ((m + 1 : ℕ) : Cardinal))
+    (ha : (m : Cardinal) ≤ a)
+    (hc : 1 ≤ c) :
+    a = (m : Cardinal) ∧ c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateFields"]
+    m1["Chain"]
+    m2["IntermediateClosedField"]
+    m3["ClosedExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PicardDivisibility.IntermediateFields](../../Curves/PicardDivisibility/IntermediateFields.lean) · [TranscendenceDegree.Chain](Chain.lean) · [TranscendenceDegree.IntermediateClosedField](IntermediateClosedField.lean) · [PicardDivisibility.ClosedExtension](../../Curves/PicardDivisibility/ClosedExtension.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [TranscendenceDegree/AlgebraicBound](AlgebraicBound.lean) → [SpecializationLocus/DimensionDrop](../../AbelianVarieties/SpecializationLocus/DimensionDrop.lean) |
 | Curves | 3 | [TranscendenceDegree/ClosedExtension](ClosedExtension.lean) → [GenericPoints/IndependentEmbeddings](../../Curves/GenericPoints/IndependentEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

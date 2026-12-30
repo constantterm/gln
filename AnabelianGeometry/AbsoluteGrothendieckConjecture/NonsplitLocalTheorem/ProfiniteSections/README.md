@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProfiniteSections/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `clopen_between`
 
-~~~lean
-theorem artinSurjectivity_holds : Art_Cut := fun _ _ _ _ _ _ _ Φ hΦ T hT => exists_eq_aut_of_fixes_fixedField Φ hΦ T hT
-~~~
+In this directory, [ProfiniteSections.Clopen](Clopen.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinSurjectivity.lean](ArtinSurjectivity.lean#L6) at line 6
+- $\lbrace K \thinspace O : \mathsf{Set} \thinspace X \rbrace$
 
-~~~lean
-theorem exists_eq_aut_of_fixes_fixedField {G L : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-~~~
+- $( \mathsf{hK} : \mathsf{IsClosed} \thinspace K )$
+
+- $( \mathsf{hO} : \mathsf{IsOpen} \thinspace O )$
+
+- $( h : K \subseteq O )$
+
+The conclusion is
+
+$$
+\exists V : \mathsf{Set} \thinspace X , \mathsf{IsClopen} \thinspace V \land K \subseteq V \land V \subseteq O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clopen_between
+    {K O : Set X}
+    (hK : IsClosed K)
+    (hO : IsOpen O)
+    (h : K ⊆ O) :
+    ∃ V : Set X, IsClopen V ∧ K ⊆ V ∧ V ⊆ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clopen"]
+    m1["ShrinkingSubgroup"]
+    m2["ContinuousSection"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ProfiniteSections.Clopen](Clopen.lean) · [ProfiniteSections.ShrinkingSubgroup](ShrinkingSubgroup.lean) · [ProfiniteSections.ContinuousSection](ContinuousSection.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSection | 1 | [ProfiniteSections/Main](Main.lean) → [CuspidalSection/CrossedProductReduction](../CuspidalSection/CrossedProductReduction.lean) |
 | Descent | 1 | [ProfiniteSections/Main](Main.lean) → [Descent/Main](../Descent/Main.lean) |
 | Main.lean | 1 | [ProfiniteSections/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

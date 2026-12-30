@@ -16,17 +16,52 @@ One exit from this directory is [PowerTransitivity](PowerTransitivity.lean), imp
 
 [Terms/PowerTransitivity](PowerTransitivity.lean) → [MainTheorem/Pieces](../../MainTheorem/Pieces.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerTransitivity.lean](PowerTransitivity.lean#L19) at line 19
+## Statement of `le_of_loss`
 
-~~~lean
-theorem Presented.copy_twice {ν ν' : Mult ι} (p : Presented ((E.pow ν').pow ν)) (a : Lat.Copy E E') (b : Lat.Copy E' E'') :
-~~~
+In this directory, [Terms.DeepBoxModulus](DeepBoxModulus.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolutionBound.lean](SolutionBound.lean#L44) at line 44
+- $( h : \mathsf{IsPlain} \thinspace M )$
 
-~~~lean
-theorem exists_first_le (y : ℝ) : ∃ c ≥ 0, ∀ Q : Fin 2 → C.T.P → ℝ, (∃ U, Fibres.Polytope.Exceeds C.total (C.fast + ∑ j, ![C.slow] j) majorant U (Q 1)) →
-~~~
+- $( l : \mathsf{loss} \thinspace M \thinspace a \thinspace b \thinspace s \le \varepsilon )$
+
+The conclusion is
+
+$$
+\mathsf{dim} \thinspace M \thinspace a \le \mathsf{reach} \thinspace M \thinspace a \thinspace b \thinspace s + \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_loss
+    (h : IsPlain M)
+    (l : loss M a b s ≤ ε) :
+    dim M a ≤ reach M a b s + ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientKernelBounds"]
+    m1["DeepBoxModulus"]
+    m2["UniformModulus"]
+    m3["BaseAtlas"]
+    m4["QuotientPoles"]
+    m5["NarrowUnitSurjectivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitSubmodules.QuotientKernelBounds](../LimitSubmodules/QuotientKernelBounds.lean) · [Terms.DeepBoxModulus](DeepBoxModulus.lean) · [Cells.UniformModulus](../TestFunctionals/Cells/UniformModulus.lean) · [Terms.BaseAtlas](BaseAtlas.lean) · [Terms.QuotientPoles](QuotientPoles.lean) · [Terms.NarrowUnitSurjectivity](NarrowUnitSurjectivity.lean)
 
 ## Files here
 
@@ -98,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 9 | [Terms/PowerTransitivity](PowerTransitivity.lean) → [MainTheorem/Pieces](../../MainTheorem/Pieces.lean) |
 | Robustness | 8 | [Terms/CommonModulus](CommonModulus.lean) → [UniformModulus/ExactEventualTerms](../../Robustness/QuotientComparison/UniformModulus/ExactEventualTerms.lean) |
 | Comparison | 6 | [Terms/CommonAtlasCountable](CommonAtlasCountable.lean) → [RoundTests/AgreementAndComparison](../Comparison/RoundTests/AgreementAndComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

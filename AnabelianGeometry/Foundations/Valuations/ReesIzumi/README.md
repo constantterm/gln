@@ -16,11 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Automo
 
 [ReesIzumi/Statement](Statement.lean) → [WeightTwo/WeightPolynomials](../../AutomorphicForms/WeightTwo/WeightPolynomials.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L185) at line 185
+## Statement of `finrank_Fx_eq_index`
 
-~~~lean
-inductive RealQuadraticChain : Subgroup (HE.GK ℚ) → Subgroup (HE.GK ℚ) → Prop
-~~~
+In a related module on the import path, [OpenSubgroups.FixedFieldDegree](../../NumberFields/OpenSubgroups/FixedFieldDegree.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( W : \mathsf{Subgroup} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace \mathbb{Q} ) )$
+
+- $( \mathsf{hW} : \mathsf{IsOpen} \thinspace ( W : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{GK} \thinspace \mathbb{Q} ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace ( \mathsf{Fx} \thinspace W ) = W . \mathsf{index}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_Fx_eq_index
+    (W : Subgroup (HE.GK ℚ))
+    (hW : IsOpen (W : Set (HE.GK ℚ))) :
+    Module.finrank ℚ (Fx W) = W.index
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedFieldDegree"]
+    m2["FiniteIndex"]
+    m3["FixedFieldStatements"]
+    m4["WeightPolynomials"]
+    m5["PointConditions"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ReesIzumi.Statement](Statement.lean) · [OpenSubgroups.FixedFieldDegree](../../NumberFields/OpenSubgroups/FixedFieldDegree.lean) · [ModularFunctions.FiniteIndex](../../AutomorphicForms/ModularFunctions/FiniteIndex.lean) · [FunctionFieldReconstruction.FixedFieldStatements](../../Statements/FunctionFieldReconstruction/FixedFieldStatements.lean) · [WeightTwo.WeightPolynomials](../../AutomorphicForms/WeightTwo/WeightPolynomials.lean) · [OpenSubgroups.PointConditions](../../NumberFields/OpenSubgroups/PointConditions.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 3 | [ReesIzumi/Statement](Statement.lean) → [OpenSubgroups/PointConditions](../../NumberFields/OpenSubgroups/PointConditions.lean) |
 | AutomorphicForms | 2 | [ReesIzumi/Statement](Statement.lean) → [WeightTwo/WeightPolynomials](../../AutomorphicForms/WeightTwo/WeightPolynomials.lean) |
 | GaloisCohomology | 2 | [ReesIzumi/Statement](Statement.lean) → [ModTwoClasses/Coboundaries](../../GaloisCohomology/ModTwoClasses/Coboundaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

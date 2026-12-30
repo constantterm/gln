@@ -16,17 +16,45 @@ One exit from this directory is [OneCusp](OneCusp.lean), imported by [AbsoluteGr
 
 [CuspidalDouble/OneCusp](OneCusp.lean) → [DeterminantFactorization/WeightOneTheorem](../WeightOneTheorem.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneCusp.lean](OneCusp.lean#L85) at line 85
+## Statement of `sub_cyc`
 
-~~~lean
-theorem surfaceGroupKernelWithCusps_of_firstProperty (hGi : SurfaceSubgroupFirstProperty p) : SurfaceGroupPropertyKWithCusps p := by
-~~~
+In this directory, [CuspidalDouble.SubgroupTransport](SubgroupTransport.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoCusps.lean](TwoCusps.lean#L7) at line 7
+- $( z \thinspace w : \mathsf{F1} )$
 
-~~~lean
-theorem procyclic_of_cappedOrthogonal_two_le_cusps (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{Cyc} \thinspace z \leftrightarrow ( w : F ) \in \mathsf{Cyc} \thinspace ( z : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_cyc
+    (z w : F1) :
+    w ∈ Cyc z ↔ (w : F) ∈ Cyc (z : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedCyclicSubgroups"]
+    m1["SubgroupTransport"]
+    m2["TwoRamifiedCusps"]
+    m3["SubgroupCappedPairing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspidalDouble.ClosedCyclicSubgroups](ClosedCyclicSubgroups.lean) · [CuspidalDouble.SubgroupTransport](SubgroupTransport.lean) · [CuspWeights.TwoRamifiedCusps](../../PuncturedSurfaceWeights/CuspWeights/TwoRamifiedCusps.lean) · [CuspidalDouble.SubgroupCappedPairing](SubgroupCappedPairing.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeightOneTheorem.lean | 1 | [CuspidalDouble/OneCusp](OneCusp.lean) → [DeterminantFactorization/WeightOneTheorem](../WeightOneTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

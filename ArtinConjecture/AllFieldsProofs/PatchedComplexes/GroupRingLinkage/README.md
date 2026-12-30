@@ -16,17 +16,45 @@ One exit from this directory is [FlatLocalMap](FlatLocalMap.lean), imported by [
 
 [GroupRingLinkage/FlatLocalMap](FlatLocalMap.lean) → [SmoothCrossing/TorsionQuotient](../../../AllFields/PatchedComplexes/SmoothCrossing/TorsionQuotient.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatLocalMap.lean](FlatLocalMap.lean#L149) at line 149
+## Statement of `ann_map`
 
-~~~lean
-theorem flatOver_map' (fl : f.Flat) {G : Type} [CommGroup G] (χ : G →* A) :
-~~~
+In this directory, [GroupRingLinkage.FlatLocalMap](FlatLocalMap.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AugmentationQuotient.lean](AugmentationQuotient.lean#L54) at line 54
+- $( \mathsf{fl} : f . \mathsf{Flat} )$
 
-~~~lean
-theorem same_span (h : s - t * γ ∈ J) (h' : s - t * γ' ∈ J) (ha : Ann (J ⊔ span {s}) t γ) (ns : s ∉ J) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Ann} \thinspace ( J . \mathsf{map} \thinspace f ) \thinspace ( f \thinspace x ) \thinspace ( f \thinspace y ) \leftrightarrow \mathsf{Ann} \thinspace J \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ann_map
+    (fl : f.Flat) :
+    Ann (J.map f) (f x) (f y) ↔ Ann J x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AugmentationQuotient"]
+    m1["FlatLocalMap"]
+    m2["FlatColonIdeals"]
+    m3["TorsionQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GroupRingLinkage.AugmentationQuotient](AugmentationQuotient.lean) · [GroupRingLinkage.FlatLocalMap](FlatLocalMap.lean) · [CohenMacaulay.FlatColonIdeals](../../../SolubleLayers/Algebra/CohenMacaulay/FlatColonIdeals.lean) · [SmoothCrossing.TorsionQuotient](../../../AllFields/PatchedComplexes/SmoothCrossing/TorsionQuotient.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [GroupRingLinkage/FlatLocalMap](FlatLocalMap.lean) → [SmoothCrossing/TorsionQuotient](../../../AllFields/PatchedComplexes/SmoothCrossing/TorsionQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

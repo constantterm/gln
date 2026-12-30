@@ -16,17 +16,49 @@ One exit from this directory is [Embedding/Main](Embedding/Main.lean), imported 
 
 [Embedding/Main](Embedding/Main.lean) → [LargeMatrices/AllNumberFields](../../../MaassForms/AdicConstants/LargeMatrices/AllNumberFields.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embedding/Main.lean](Embedding/Main.lean#L101) at line 101
+## Statement of `exists_mem_layer`
 
-~~~lean
-theorem Base.eventually_theta (B : Base L) : ∀ᶠ c in atTop, ∀ {𝒰} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 (fun _ => L) c L'),
-~~~
+In this directory, [NumberFields.Defs](Defs.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embedding/Matrices.lean](Embedding/Matrices.lean#L65) at line 65
+- $( x )$
 
-~~~lean
-theorem limit_matrices {𝒰 c} {L' : Lin} [World L'] (Λ : ModelUltralimit 𝒰 L c L') (hc : ∀ n, finrank ℚ (layer n) / finrank ℚ K = c n) :
-~~~
+The conclusion is
+
+$$
+\exists n , x \in \mathsf{layer} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_layer
+    (x) :
+    ∃ n, x ∈ layer n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSystems"]
+    m1["NumberFields.Defs"]
+    m2["Theta.Defs"]
+    m3["Embedding.Defs"]
+    m4["FrobeniusClasses"]
+    m5["FermatBinomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statement.GaloisSystems](../../Statement/GaloisSystems.lean) · [NumberFields.Defs](Defs.lean) · [Theta.Defs](../../Theta/Defs.lean) · [Embedding.Defs](Embedding/Defs.lean) · [Cover.FrobeniusClasses](Cover/FrobeniusClasses.lean) · [MarkedLine.FermatBinomial](MarkedLine/FermatBinomial.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [Cover/FrobeniusClasses](Cover/FrobeniusClasses.lean) → [BaseExistence/SelectedPrimes](../../../../Motives/AbelianVarieties/BaseExistence/SelectedPrimes.lean) |
 | RankTwo | 3 | [NumberFields/Statement](Statement.lean) → [RayClass/Defs](../../../RankTwo/BaseField/RayClass/Defs.lean) |
 | SteinbergForms | 3 | [Embedding/Matrices](Embedding/Matrices.lean) → [Points/FlowClasses](../../../SteinbergForms/Legs/Points/FlowClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

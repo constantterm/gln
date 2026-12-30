@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Heights/
 
 [LimitLinearSeries/Main](Main.lean) → [Heights/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `Lies.exists_countable`
 
-~~~lean
-theorem hasPresentations [Counted 𝓢] {C₀} (fits : 𝓛.Fits 𝓢) (lo : 𝓛.lo ≤ 0) (hi : 0 < 𝓛.hi) (sec : 𝓛.Sections C₀) (bases : 𝓛.HasBases) (mult : 𝓛.HasMultipliers)
-~~~
+In this directory, [LimitLinearSeries.ModuleEquivalence](ModuleEquivalence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FinitePrecisionModules.lean](FinitePrecisionModules.lean#L8) at line 8
+- $[ \mathsf{Countable} \thinspace \alpha ]$
 
-~~~lean
-structure LenLe (ε : ℝ) (Y Z : K.Mod ι) : Prop where
-~~~
+- $( h : y . \mathsf{Lies} \thinspace S )$
+
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land y . \mathsf{Lies} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lies.exists_countable
+    [Countable α]
+    (h : y.Lies S) :
+    ∃ T ⊆ S, T.Countable ∧ y.Lies T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateInclusions"]
+    m1["ModuleEquivalence"]
+    m2["LatticeBasis"]
+    m3["DirectSumInvariance"]
+    m4["GeneralSection<br/>Multiplication"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitLinearSeries.ApproximateInclusions](ApproximateInclusions.lean) · [LimitLinearSeries.ModuleEquivalence](ModuleEquivalence.lean) · [LimitLinearSeries.LatticeBasis](LatticeBasis.lean) · [LimitLinearSeries.DirectSumInvariance](DirectSumInvariance.lean) · [CompleteSystems.GeneralSectionMultiplication](../CompleteSystems/GeneralSectionMultiplication.lean)
 
 ## Files here
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [LimitLinearSeries/Defs](Defs.lean) → [Generic/FrameExactness](../Frames/Exact/Filters/Generic/FrameExactness.lean) |
 | Main.lean | 1 | [LimitLinearSeries/Main](Main.lean) → [Heights/Main](../Main.lean) |
 | TaylorLayers | 1 | [LimitLinearSeries/ApproximateInclusions](ApproximateInclusions.lean) → [TaylorLayers/IsomorphicPresentations](../TaylorLayers/IsomorphicPresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

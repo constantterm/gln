@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Points/Skew/Defs
 
 [Grid/Defs](Defs.lean) → [Skew/Defs](../../Points/Skew/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L25) at line 25
+## Statement of `mem_range_idem`
 
-~~~lean
-structure Grid where
-~~~
+In a related module on the import path, [OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExplicitRing.lean](ExplicitRing.lean#L63) at line 63
+- $( i : e \cdot e = e )$
 
-~~~lean
-theorem van_swap (A : ρ → γ → K.Sub Unit) (s t Θ) : C.swap.van (fun c r => A r c) t s Θ = C.van A s t Θ := Finset.inf_comm ..
-~~~
+The conclusion is
+
+$$
+v \in e . \mathsf{range} \leftrightarrow e \thinspace ( v \thinspace ( ) ) = v \thinspace ( )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_idem
+    (i : e * e = e) :
+    v ∈ e.range ↔ e (v ()) = v ()
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ExplicitRing"]
+    m2["ValuedFields.Defs"]
+    m3["Grid.Defs"]
+    m4["NewtonInterpolation"]
+    m5["PetridisDoubling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Basic](../../../Foundations/Laurent/OperatorCorrespondence/Basic.lean) · [Grid.ExplicitRing](ExplicitRing.lean) · [ValuedFields.Defs](../../Foundations/ValuedFields/Defs.lean) · [Grid.Defs](Defs.lean) · [Balance.NewtonInterpolation](../../Points/Balance/NewtonInterpolation.lean) · [Pencil.PetridisDoubling](../Pencil/PetridisDoubling.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 3 | [Grid/Defs](Defs.lean) → [Local/NewtonInterpolation](../Local/NewtonInterpolation.lean) |
 | Defs.lean | 1 | [Grid/Defs](Defs.lean) → [MainComponent/Defs](../Defs.lean) |
 | Pencil | 1 | [Grid/ExplicitRing](ExplicitRing.lean) → [Pencil/PetridisDoubling](../Pencil/PetridisDoubling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

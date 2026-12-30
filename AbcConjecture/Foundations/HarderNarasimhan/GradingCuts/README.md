@@ -16,17 +16,45 @@ One exit from this directory is [AssociatedGraded](AssociatedGraded.lean), impor
 
 [GradingCuts/AssociatedGraded](AssociatedGraded.lean) → [HarderNarasimhan/IntegerGradings](../IntegerGradings.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AssociatedGraded.lean](AssociatedGraded.lean#L157) at line 157
+## Statement of `keepsSub_iff_cut`
 
-~~~lean
-theorem length_gr_inf_step (S : M.Sub Unit) (b : ℝ) :
-~~~
+In this directory, [GradingCuts.CutsAndCells](CutsAndCells.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mesh.lean](Mesh.lean#L58) at line 58
+- $( S : M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem comp_mesh'_step (hδ : 0 < δ) (n' : M.F) {m : ℤ} (low : -(R : ℤ) < m) (high : m ≤ R) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Fil} . \mathsf{KeepsSub} \thinspace z \thinspace z^{\prime} \thinspace S \leftrightarrow \forall m , S . \mathsf{mapEnd} \thinspace ( e \thinspace m ) \le S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keepsSub_iff_cut
+    (S : M.Sub Unit) :
+    Fil.KeepsSub z z' S ↔ ∀ m, S.mapEnd (e m) ≤ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["CutsAndCells"]
+    m2["EndomorphismImages"]
+    m3["AssociatedGraded"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HarderNarasimhan.DirectSum](../DirectSum.lean) · [GradingCuts.CutsAndCells](CutsAndCells.lean) · [DefinableSubmodules.EndomorphismImages](../../Preliminaries/DefinableSubmodules/EndomorphismImages.lean) · [GradingCuts.AssociatedGraded](AssociatedGraded.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegerGradings.lean | 2 | [GradingCuts/AssociatedGraded](AssociatedGraded.lean) → [HarderNarasimhan/IntegerGradings](../IntegerGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

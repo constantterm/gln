@@ -16,17 +16,52 @@ One exit from this directory is [PlaceLocalGroups](PlaceLocalGroups.lean), impor
 
 [CentreFiniteness/PlaceLocalGroups](PlaceLocalGroups.lean) → [RestrictedTensorProducts/LocalGroups](../../../Results/AllFields/RestrictedTensorProducts/LocalGroups.lean) → [RestrictedTensorProducts/Main](../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PlaceLocalGroups.lean](PlaceLocalGroups.lean#L81) at line 81
+## Statement of `exists_polynomial_eval_of_mem_Plc`
 
-~~~lean
-theorem lie_eq (h0 : LieDerivInCoordinates) {𝕜 : Type} [RCLike 𝕜] (ι : 𝕜 →ₙ+* InfiniteAdeleSpace F) (hι : ∀ (r : ℝ) x, ι (r • x) = r • ι x)
-~~~
+In this directory, [CentreFiniteness.PolynomialCurves](PolynomialCurves.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LieDerivativeCoordinates.lean](LieDerivativeCoordinates.lean#L255) at line 255
+- $\lbrace f : \mathbb{R} \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem zL1 : LieActionOfCoordinates := fun _ => lieActionEndomorphismExistence_holds
-~~~
+- $( h : f \in \mathbf{N1} \thinspace \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `PolynomialCurveSpace`.
+
+The conclusion is
+
+$$
+\exists p : \mathbb{R} [ X ] , \forall t , f \thinspace t = p . \mathsf{eval} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polynomial_eval_of_mem_Plc
+    {f : ℝ → ℝ}
+    (h : f ∈ PolynomialCurveSpace ℝ) :
+    ∃ p : ℝ[X], ∀ t, f t = p.eval t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieDerivativeCoordinates"]
+    m1["PolynomialCurves"]
+    m2["Assembly"]
+    m3["LieDerivativeCommutator"]
+    m4["Complements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CentreFiniteness.LieDerivativeCoordinates](LieDerivativeCoordinates.lean) · [CentreFiniteness.PolynomialCurves](PolynomialCurves.lean) · [CentreFiniteness.Assembly](Assembly.lean) · [CentreFiniteness.LieDerivativeCommutator](LieDerivativeCommutator.lean) · [AutomorphicRepresentations.Complements](../Assembly/AutomorphicRepresentations/Complements.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [CentreFiniteness/Main](Main.lean) → [AutomorphicRepresentations/Main](../Assembly/AutomorphicRepresentations/Main.lean) |
 | Results | 2 | [CentreFiniteness/PlaceLocalGroups](PlaceLocalGroups.lean) → [RestrictedTensorProducts/LocalGroups](../../../Results/AllFields/RestrictedTensorProducts/LocalGroups.lean) |
 | Statements | 1 | [CentreFiniteness/Statement](Statement.lean) → [AutomorphicRepresentations/EnvelopingAlgebraCentre](../Statements/AutomorphicRepresentations/EnvelopingAlgebraCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

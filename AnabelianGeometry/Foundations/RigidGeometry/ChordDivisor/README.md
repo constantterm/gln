@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EllipticCurves/L
 
 [ChordDivisor/Main](Main.lean) → [LegendreLift/Main](../../EllipticCurves/LegendreLift/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `chart_disc_place_eq_inv`
 
-~~~lean
-theorem chordClassEqSumOfZeros_holds : ChordClassEqSumOfZeros := chordClassEqSumOfZeros_of_seriesRoot seriesHasRootInOpenDisc_holds
-~~~
+In this directory, [ChordDivisor.PoleValue](PoleValue.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L20) at line 20
+- $( j : \mathsf{Fin} \thinspace ( r + 1 ) )$
 
-~~~lean
-theorem chordZerosGivePullback_of (hE1 : E1) (hE3 : E3) (hX1 : X1) (hY : LocalSeriesLemmaMu) : ChordZerosGivePullback := by
-~~~
+The conclusion is
+
+$$
+M . \mathsf{ch} \thinspace ( X . w \thinspace j ) = M . t^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chart_disc_place_eq_inv
+    (j : Fin (r + 1)) :
+    M.ch (X.w j) = M.t⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PoleValue"]
+    m2["ValuationRingReduction"]
+    m3["PoleDiscPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ChordDivisor.Statement](Statement.lean) · [ChordDivisor.PoleValue](PoleValue.lean) · [ChordDivisor.ValuationRingReduction](ValuationRingReduction.lean) · [ChordDivisor.PoleDiscPoint](PoleDiscPoint.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 3 | [ChordDivisor/Main](Main.lean) → [LegendreLift/Main](../../EllipticCurves/LegendreLift/Main.lean) |
 | SeriesFactorization | 2 | [ChordDivisor/Statement](Statement.lean) → [SeriesFactorization/Truncation](../SeriesFactorization/Truncation.lean) |
 | AbelTheorem | 1 | [ChordDivisor/DiscCentre](DiscCentre.lean) → [AbelTheorem/Constants](../AbelTheorem/Constants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

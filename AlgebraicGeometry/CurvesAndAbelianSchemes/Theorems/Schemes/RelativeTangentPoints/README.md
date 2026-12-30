@@ -16,17 +16,44 @@ One exit from this directory is [ZeroSectionRigidity](ZeroSectionRigidity.lean),
 
 [RelativeTangentPoints/ZeroSectionRigidity](ZeroSectionRigidity.lean) → [Rigidity/JacobianResidueSmallExtensionUniqueness](../../AbelianVarieties/Rigidity/JacobianResidueSmallExtensionUniqueness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ZeroSectionRigidity.lean](ZeroSectionRigidity.lean#L289) at line 289
+## Statement of `zeroSection_surjective`
 
-~~~lean
-theorem AlgebraicGeometry.RelTangentPoints.eq_comp_zeroSection_of_thickenedPoint_comp_eq
-~~~
+In this directory, [RelativeTangentPoints.ZeroSectionRigidity](ZeroSectionRigidity.lean#L86) gives the following theorem. Section variables and instances remain in scope.
 
-From [FactorThroughOpen.lean](FactorThroughOpen.lean#L75) at line 75
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.RelTangentPoints.existsUnique_comp_openInclusion_eq
-~~~
+$$
+\mathsf{Surjective} \thinspace ( \mathsf{SquareZero} . \mathsf{zeroSection} \thinspace V \thinspace f_{0} \thinspace q_{1} \thinspace q_{2} \thinspace \mathsf{hZ} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeroSection_surjective :
+    Surjective (SquareZero.zeroSection V f₀ q₁ q₂ hZ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeGroupLaw"]
+    m1["ZeroSectionRigidity"]
+    m2["OpenCommand"]
+    m3["Homeomorphism"]
+    m4["JacobianResidueSmall<br/>ExtensionUniqueness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [RelativeTangentPoints.ZeroSectionRigidity](ZeroSectionRigidity.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [NilpotentThickenings.Homeomorphism](../NilpotentThickenings/Homeomorphism.lean) · [Rigidity.JacobianResidueSmallExtensionUniqueness](../../AbelianVarieties/Rigidity/JacobianResidueSmallExtensionUniqueness.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmallExtension | 4 | [RelativeTangentPoints/FactorThroughOpen](FactorThroughOpen.lean) → [SmallExtension/TangentCoordinatesAdd](../SmallExtension/TangentCoordinatesAdd.lean) |
 | AbelianVarieties | 1 | [RelativeTangentPoints/ZeroSectionRigidity](ZeroSectionRigidity.lean) → [Rigidity/JacobianResidueSmallExtensionUniqueness](../../AbelianVarieties/Rigidity/JacobianResidueSmallExtensionUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

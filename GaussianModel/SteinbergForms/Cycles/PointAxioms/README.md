@@ -16,17 +16,45 @@ One exit from this directory is [Lamination](Lamination.lean), imported by [Mode
 
 [PointAxioms/Lamination](Lamination.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lamination.lean](Lamination.lean#L112) at line 112
+## Statement of `small`
 
-~~~lean
-theorem _root_.SteinbergForms.Scalar.eventually_original [HasLabels K] : ∀ᶠ U in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (Lam.frames K) b U).Original := by
-~~~
+In this directory, [PointAxioms.TreeRanks](TreeRanks.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupRestriction.lean](OpenSubgroupRestriction.lean#L14) at line 14
+- $( l : S . \mathsf{Like} \thinspace S_{0} )$
 
-~~~lean
-theorem listed (h : S.Listed) : (f.variety S n).Listed := by
-~~~
+The conclusion is
+
+$$
+S . \mathsf{Small} \thinspace \psi \leftrightarrow S_{0} . \mathsf{Small} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small
+    (l : S.Like S₀) :
+    S.Small ψ ↔ S₀.Small ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameDiagonals"]
+    m1["TreeRanks"]
+    m2["UltraproductRanks"]
+    m3["LaminationExtensions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Flat.FrameDiagonals](../../Minors/Modules/Flat/FrameDiagonals.lean) · [PointAxioms.TreeRanks](TreeRanks.lean) · [ScalarSections.UltraproductRanks](../ScalarSections/UltraproductRanks.lean) · [Modules.LaminationExtensions](../../Minors/Modules/LaminationExtensions.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Minors | 1 | [PointAxioms/Lamination](Lamination.lean) → [Minors/Main](../../Minors/Main.lean) |
 | Model | 1 | [PointAxioms/Lamination](Lamination.lean) → [RationalFrames/TowerProperties](../../Model/RationalFrames/TowerProperties.lean) |
 | ScalarProperties.lean | 1 | [PointAxioms/Defs](Defs.lean) → [Cycles/ScalarProperties](../ScalarProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [StablePoint](StablePoint.lean), imported by [Ro
 
 [OperatorLaws/StablePoint](StablePoint.lean) → [Degree/OperatorLaws](../OperatorLaws.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StablePoint.lean](StablePoint.lean#L12) at line 12
+## Statement of `operatorLawsOf`
 
-~~~lean
-theorem isStable_nu (h : IsBuiltOnPowers (ω := ω) B) (ℓ : Nat.Primes) (y : B.M.F) (hy : B.Fin' y) :
-~~~
+In a related module on the import path, [Degree.OperatorLaws](../OperatorLaws.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [Unimodular.lean](Unimodular.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem bAt_map (h : IsBuiltOnPowers (ω := ω) B) (ℓ : Nat.Primes) {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+$$
+\mathsf{OperatorLawsOf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem operatorLawsOf :
+    OperatorLawsOf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StablePoint"]
+    m1["OperatorLaws"]
+    m2["RelativeLength"]
+    m3["Unimodular"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[OperatorLaws.StablePoint](StablePoint.lean) · [Degree.OperatorLaws](../OperatorLaws.lean) · [OperatorLaws.RelativeLength](RelativeLength.lean) · [OperatorLaws.Unimodular](Unimodular.lean) · [Degree.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OperatorLaws.lean | 2 | [OperatorLaws/StablePoint](StablePoint.lean) → [Degree/OperatorLaws](../OperatorLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Statements/Complements/Theorem](Statements/Comp
 
 [Complements/Theorem](Statements/Complements/Theorem.lean) → [Newforms/Main](../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/Complements/Theorem.lean](Statements/Complements/Theorem.lean#L35) at line 35
+## Statement of `mem_fix`
 
-~~~lean
-theorem final₂' : (∀ (F : Type) [Field F] [NumberField F], Good F) → Result ∧ AllFieldsComplements := fun g => theorem_and_complements_of_transfers (transfers_iff.2 g)
-~~~
+In this subtree, [SatoTateUniqueness.ModuloCentre](AutomorphicForms/SatoTateUniqueness/ModuloCentre.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisRepresentations/LanglandsGroupCovers/EmbeddingsTheorem.lean](GaloisRepresentations/LanglandsGroupCovers/EmbeddingsTheorem.lean#L15) at line 15
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem oneGroup₂ : AdelicTransferComparison.Transfers → CoverGroupIdentification := fun t =>
-~~~
+The conclusion is
+
+$$
+\sigma \in \mathsf{Fix} \thinspace \varepsilon \leftrightarrow \forall a , \sigma \thinspace ( \varepsilon \thinspace a ) = \varepsilon \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    {σ} :
+    σ ∈ Fix ε ↔ ∀ a, σ (ε a) = ε a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Footing"]
+    m1["ModuloCentre"]
+    m2["Uniqueness"]
+    m3["Statement"]
+    m4["TateTheorem"]
+    m5["HilbertNinety<br/>IdeleClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Parts.Footing](Parts/Footing.lean) · [SatoTateUniqueness.ModuloCentre](AutomorphicForms/SatoTateUniqueness/ModuloCentre.lean) · [LanglandsGroup.Uniqueness](Statements/LanglandsGroup/Uniqueness.lean) · [SatoTateUniqueness.Statement](AutomorphicForms/SatoTateUniqueness/Statement.lean) · [TwistedDescent.TateTheorem](../../../Results/Clauses/AutomorphicForms/TwistedDescent/TateTheorem.lean) · [SatoTateConjugacy.HilbertNinetyIdeleClasses](../../../Results/Clauses/GaloisRepresentations/SatoTateConjugacy/HilbertNinetyIdeleClasses.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ theorem oneGroup₂ : AdelicTransferComparison.Transfers → CoverGroupIdentific
 | Reciprocity | 23 | [GaussianField/Unconditional](Assembly/GaussianField/Unconditional.lean) → [AdmissibleFields/ExistenceOverOneField](../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceOverOneField.lean) |
 | BridgeLanglandsGroup | 3 | [SelfDualConverse/ComplexFunctions](LFunctions/SelfDualConverse/ComplexFunctions.lean) → [BridgeLanglandsGroup/Basic](../BridgeLanglandsGroup/Basic.lean) |
 | GaussianModel | 2 | [LanglandsGroupLocalParameters/FromTransfers](GaloisRepresentations/LanglandsGroupLocalParameters/FromTransfers.lean) → [RankTwo/CombinedTheorems](../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

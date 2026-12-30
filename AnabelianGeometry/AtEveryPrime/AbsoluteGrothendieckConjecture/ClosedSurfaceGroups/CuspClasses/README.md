@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProductTo
 
 [CuspClasses/Main](Main.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `cn_ne_atEveryPrime`
 
-~~~lean
-theorem cuspClassesNearAlongStep_of_hyps_atEveryPrime (hCu : CuspStatementAtEveryPrime p) (hIso : KernelClassesInvariantAtEveryPrime p) (hCL : ClassesOfPointAtEveryPrime p) : CuspClassesNearAlongStepAtE…
-~~~
+In this directory, [CuspClasses.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspSectionFamily.lean](CuspSectionFamily.lean#L13) at line 13
+- $\lbrace z : \mathsf{PtAtEveryPrime} \thinspace M \rbrace$
 
-~~~lean
-theorem exists_cusp_section_finrank_eq_card_atEveryPrime (hM : MarkSys p α β y) (hC : CuspsOf X.x M.V y) :
-~~~
+- $\lbrace z^{\prime} : \mathsf{PtAtEveryPrime} \thinspace M^{\prime} \rbrace$
+
+- $( s : \mathbf{N1} \thinspace z \thinspace z^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `StepAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v , z . \beta \thinspace ( s . \pi \thinspace v ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cn_ne_atEveryPrime
+    {z : PtAtEveryPrime M}
+    {z' : PtAtEveryPrime M'}
+    (s : StepAtEveryPrime z z') :
+    ∃ v, z.β (s.π v) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspSectionFamily"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.CuspClasses.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ClosedSurfaceGroups.CuspClasses.Main"]
+    m3["IntermediateStatements"]
+    m4["Part01"]
+    m5["FromExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspClasses.CuspSectionFamily](CuspSectionFamily.lean) · [CuspClasses.Main](Main.lean) · [CuspClasses.Main](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/CuspClasses/Main.lean) · [Clusters.IntermediateStatements](../Clusters/IntermediateStatements.lean) · [Notation.Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) · [ClosedSurfaceGroups.FromExistence](../FromExistence.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FromExistence.lean | 1 | [CuspClasses/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | NonsplitCompleteCurves | 1 | [CuspClasses/Main](Main.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

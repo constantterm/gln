@@ -16,17 +16,45 @@ One exit from this directory is [PolarisedTorus/Chow/Part04](PolarisedTorus/Chow
 
 [Chow/Part04](PolarisedTorus/Chow/Part04.lean) → [Algebraisation/Chow](../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/Algebraisation/Chow.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolarisedTorus/Chow/Part04.lean](PolarisedTorus/Chow/Part04.lean#L207) at line 207
+## Statement of `N_generic`
 
-~~~lean
-theorem main (hΛ : IsLat Λ) (hS : Sieg Λ E) (hsep : Sep Λ E) (hb : ∀ w, 0 < w → ∀ v, ∃ θ ∈ Th Λ E w, θ v ≠ 0)
-~~~
+In this directory, [KroneckerCocycle.GoodReductionTheta](GoodReductionTheta.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlipExists.lean](FlipExists.lean#L128) at line 128
+- $( h : \mathsf{IsPol} \thinspace L \thinspace H )$
 
-~~~lean
-theorem cover (h7 : 7 ≤ p) {f : ℕ} (hf : 2 ≤ f) : ∃ (κ : Type) (_ : Field κ) (_ : Fintype κ) (_ : CharP κ p), Nonempty (P.Cover B f κ) := by
-~~~
+The conclusion is
+
+$$
+\exists f \in N \thinspace L \thinspace H , \forall z \in \mathsf{tor} \thinspace L , f \thinspace z \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem N_generic
+    (h : IsPol L H) :
+    ∃ f ∈ N L H, ∀ z ∈ tor L, f z ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaFunctions"]
+    m1["GoodReductionTheta"]
+    m2["Basic"]
+    m3["GoodReductionAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KroneckerCocycle.ThetaFunctions](ThetaFunctions.lean) · [KroneckerCocycle.GoodReductionTheta](GoodReductionTheta.lean) · [KroneckerCocycle.Basic](Basic.lean) · [KroneckerCocycle.GoodReductionAction](GoodReductionAction.lean)
 
 ## Subdirectories
 
@@ -127,5 +155,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 34 | [KroneckerCocycle/FlipExists](FlipExists.lean) → [KatzMeasure/BaseField](../../../AllFields/Complexes/ZetaOperator/KatzMeasure/BaseField.lean) |
 | LinearMethod | 26 | [KroneckerCocycle/StandardTypes](StandardTypes.lean) → [Characters/TypesAndFrames](../../LinearMethod/Characters/TypesAndFrames.lean) |
 | GaloisFields | 13 | [KroneckerCocycle/Adele](Adele.lean) → [IntegrandMajorant/SupportCovering](../../../GaloisFields/Adeles/IntegrandMajorant/SupportCovering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [LevelSets](LevelSets.lean), imported by [Founda
 
 [LevelFunctions/LevelSets](LevelSets.lean) → [HadamardValuedLattices/Levels](../Levels.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelSets.lean](LevelSets.lean#L20) at line 20
+## Statement of `exists_of_lt_top`
 
-~~~lean
-theorem exists_lev_of_cells (C : CellAlg Ω L) {g : Ω → ℝ} (hg : Measurable g) {x x' : Fil L}
-~~~
+In this directory, [LevelFunctions.JointMeasure](JointMeasure.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiltrationOfLaw.lean](FiltrationOfLaw.lean#L116) at line 116
+- $\lbrace p : X \rbrace$
 
-~~~lean
-theorem cut_inf {A B S T : L} (h : Disjoint A B) (hS : S = S ⊓ A ⊔ S ⊓ B) (hT : T = T ⊓ A ⊔ T ⊓ B) :
-~~~
+- $\lbrace a : \mathbb{R} \rbrace$
+
+- $( h : ( a : \mathsf{EReal} ) \lt \mathsf{top} \thinspace A \thinspace p )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , a \lt q \land p \in A \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_lt_top
+    {p : X}
+    {a : ℝ}
+    (h : (a : EReal) < top A p) :
+    ∃ q : ℚ, a < q ∧ p ∈ A q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationOfLaw"]
+    m1["JointMeasure"]
+    m2["Cells"]
+    m3["HadamardValuedLattices"]
+    m4["Slabs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LevelFunctions.FiltrationOfLaw](FiltrationOfLaw.lean) · [LevelFunctions.JointMeasure](JointMeasure.lean) · [HadamardValuedLattices.Cells](../Cells.lean) · [Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [ModelNorms.Slabs](../../Places/ModelNorms/Slabs.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Levels.lean | 1 | [LevelFunctions/LevelSets](LevelSets.lean) → [HadamardValuedLattices/Levels](../Levels.lean) |
 | Places | 1 | [LevelFunctions/FiltrationOfLaw](FiltrationOfLaw.lean) → [ModelNorms/Slabs](../../Places/ModelNorms/Slabs.lean) |
 | Tiling | 1 | [LevelFunctions/FiltrationOfLaw](FiltrationOfLaw.lean) → [ChainPartyFiltrations/Steps](../../Tiling/ChainPartyFiltrations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

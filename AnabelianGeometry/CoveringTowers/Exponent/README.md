@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Exponent/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) → [CoveringTowers/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `Point.ne_one`
 
-~~~lean
-theorem exponentStep (h : Standing ρ X) : ExponentStep ρ X := fun hk _ hV L _ =>
-~~~
+In this directory, [Exponent.Divisor](Divisor.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adams.lean](Adams.lean#L68) at line 68
+- $( \chi : \mathsf{Point} \thinspace p \thinspace z )$
 
-~~~lean
-theorem eq_augmentation_of_map_powerMap {m : ℤ_[p]} (hm : ∀ n, m ^ (n + 1) ≠ 1) {a : Iwasawa p T}
-~~~
+The conclusion is
+
+$$
+\chi . \mathsf{char} \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Point.ne_one
+    (χ : Point p z) :
+    χ.char ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Divisor"]
+    m2["DehnTwist"]
+    m3["Congruence"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Iwasawa.Characters](../Iwasawa/Characters.lean) · [Exponent.Divisor](Divisor.lean) · [Exponent.DehnTwist](DehnTwist.lean) · [Exponent.Congruence](Congruence.lean) · [Metabelian.Basic](../Metabelian/Basic.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Forms | 1 | [Exponent/Adams](Adams.lean) → [Unimodular/Adams](../Forms/Unimodular/Adams.lean) |
 | LiftingMain.lean | 1 | [Exponent/Main](Main.lean) → [CoveringTowers/LiftingMain](../LiftingMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [CurveG
 
 [FundamentalGroup/Existence](Existence.lean) → [CoversOfLine/OpenSubgroupOfLine](../../CurveGroupPresentation/CoversOfLine/OpenSubgroupOfLine.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L95) at line 95
+## Statement of `as_cpt`
 
-~~~lean
-theorem as_pre {m : ℕ} (x : Fin (m + 1) → F) (h1 : (List.ofFn x).prod = 1)
-~~~
+In this directory, [FundamentalGroup.Existence](Existence.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [PadicRestriction.lean](PadicRestriction.lean#L96) at line 96
+The conclusion is
 
-~~~lean
-theorem puncturedRationalLineHypotheses_of_global (hL : LineGroupIsMarkedExtension) (hD : PuncturedLineGlobalHypotheses) (hR : ∀ (p : ℕ) [Fact p.Prime], PuncturedLineDegreeOneHypotheses p) (hQ : OddPrim…
-~~~
+$$
+\mathsf{CompactSpace} \thinspace ( \mathsf{Geo} \thinspace K \thinspace \Omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_cpt :
+    CompactSpace (Geo K Ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfiniteQuotients"]
+    m1["Existence"]
+    m2["DecompositionSurjective"]
+    m3["QuotientGroup"]
+    m4["FreeGenerators"]
+    m5["OpenSubgroupOfLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineGroup.ProfiniteQuotients](../../GenusZeroGluing/LineGroup/ProfiniteQuotients.lean) · [FundamentalGroup.Existence](Existence.lean) · [LineQuotient.DecompositionSurjective](../../MarkedLineExtensions/LineQuotient/DecompositionSurjective.lean) · [LineQuotient.QuotientGroup](../../MarkedLineExtensions/LineQuotient/QuotientGroup.lean) · [FundamentalGroup.FreeGenerators](FreeGenerators.lean) · [CoversOfLine.OpenSubgroupOfLine](../../CurveGroupPresentation/CoversOfLine/OpenSubgroupOfLine.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupPresentation | 1 | [FundamentalGroup/Existence](Existence.lean) → [CoversOfLine/OpenSubgroupOfLine](../../CurveGroupPresentation/CoversOfLine/OpenSubgroupOfLine.lean) |
 | FreenessMarkingDescent.lean | 1 | [FundamentalGroup/PadicRestriction](PadicRestriction.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) |
 | MarkingRootsOfUnity.lean | 1 | [FundamentalGroup/Marking](Marking.lean) → [PuncturedLine/MarkingRootsOfUnity](../MarkingRootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

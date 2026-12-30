@@ -16,17 +16,60 @@ One exit from this directory is [ImageDerivation](ImageDerivation.lean), importe
 
 [TowersToLine/ImageDerivation](ImageDerivation.lean) → [BranchPoint/ChainStatements](../BranchPoint/ChainStatements.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ImageDerivation.lean](ImageDerivation.lean#L371) at line 371
+## Statement of `cap_cyc_mem_ker_atEveryPrime`
 
-~~~lean
-theorem cap_foxDerivationMatrix_image_atEveryPrime (hc : CapAtEveryPrime A A' U y0 π) {V' : Subgroup Y.F} {n R q : ℕ} {act : OpenInertiaAction p n}
-~~~
+In this directory, [TowersToLine.ImageDerivation](ImageDerivation.lean#L332) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( \mathsf{hc} : \mathbf{N1} \thinspace A \thinspace A^{\prime} \thinspace U \thinspace \mathsf{y0} \thinspace \pi )$
 
-~~~lean
-theorem hyperplanePointGivesClass_holds₅_atEveryPrime (h : InAtEveryPrime p) : HyperplanePointGivesBlockAtEveryPrime p := KY.hyperplanePointGivesClass_of_span_of_generators_atEveryPrime h (algebraicForm…
-~~~
+- $\lbrace f \thinspace d : X . F \rbrace$
+
+- $( \mathsf{hf} : f \in U )$
+
+- $( \mathsf{hd} : d \in \mathsf{Cyc} \thinspace ( f \cdot \mathsf{y0} \cdot f^{-1} ) )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+d \in U \land \pi \thinspace d = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cap_cyc_mem_ker_atEveryPrime
+    (hc : CapAtEveryPrime A A' U y0 π)
+    {f d : X.F}
+    (hf : f ∈ U)
+    (hd : d ∈ Cyc (f * y0 * f⁻¹)) :
+    d ∈ U ∧ π d = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspCentralisers"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>LocalTheorem.Towers.TowersToLine.ImageDerivation"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NonsplitLocalTheorem.Towers.TowersToLine.ImageDerivation"]
+    m3["ChainStatements"]
+    m4["FullModulePullback"]
+    m5["CuspClass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowersToLine.CuspCentralisers](CuspCentralisers.lean) · [TowersToLine.ImageDerivation](ImageDerivation.lean) · [TowersToLine.ImageDerivation](../../../../../AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/TowersToLine/ImageDerivation.lean) · [BranchPoint.ChainStatements](../BranchPoint/ChainStatements.lean) · [BranchPoint.FullModulePullback](../BranchPoint/FullModulePullback.lean) · [BranchPoint.CuspClass](../BranchPoint/CuspClass.lean)
 
 ## Files here
 
@@ -60,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BranchPoint | 16 | [TowersToLine/ImageDerivation](ImageDerivation.lean) → [BranchPoint/ChainStatements](../BranchPoint/ChainStatements.lean) |
 | ClassChains | 1 | [TowersToLine/FormPullback](FormPullback.lean) → [ClassChains/ClassFromTower](../ClassChains/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

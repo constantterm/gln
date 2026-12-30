@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AmbientVariety/F
 
 [CartierTrace/Main](Main.lean) → [FormalScheme/Disconnected](../../../ArthurParameters/AmbientVariety/FormalScheme/Disconnected.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `jet_eq_zero`
 
-~~~lean
-theorem Space.Jacobian.full [IsLocallyFinite k p] (J : 𝔛.Jacobian) : 𝔛.Full where
-~~~
+In this directory, [CartierTrace.BilinearForm](BilinearForm.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L48) at line 48
+- $\lbrace f : \iota \to S \rbrace$
 
-~~~lean
-theorem eventually_values (J : 𝔛.Jacobian) (S : Finset 𝔛.Z) (φ : 𝔛.Z → k) :
-~~~
+The conclusion is
+
+$$
+\mathsf{jet} \thinspace N \thinspace f = 0 \leftrightarrow \forall x , \mathsf{Small} \thinspace N \thinspace ( f \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jet_eq_zero
+    {f : ι → S} :
+    jet N f = 0 ↔ ∀ x, Small N (f x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cartier"]
+    m1["BilinearForm"]
+    m2["Sections"]
+    m3["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CartierTrace.Cartier](Cartier.lean) · [CartierTrace.BilinearForm](BilinearForm.lean) · [CartierTrace.Sections](Sections.lean) · [CartierTrace.Jets](Jets.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArthurParameters | 1 | [CartierTrace/Main](Main.lean) → [FormalScheme/Disconnected](../../../ArthurParameters/AmbientVariety/FormalScheme/Disconnected.lean) |
 | Tube | 1 | [CartierTrace/Main](Main.lean) → [Tube/Main](../../Tube/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

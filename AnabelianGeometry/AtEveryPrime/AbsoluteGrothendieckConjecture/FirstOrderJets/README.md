@@ -16,17 +16,49 @@ One exit from this directory is [PolynomialDifferences/Main](PolynomialDifferenc
 
 [PolynomialDifferences/Main](PolynomialDifferences/Main.lean) → [CommutatorFunctionals/AnalyticBounds](../AllJets/CommutatorFunctionals/AnalyticBounds.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialDifferences/Main.lean](PolynomialDifferences/Main.lean#L32) at line 32
+## Statement of `projToImage_surjective`
 
-~~~lean
-theorem killsQuotientFunctions_holds_atEveryPrime : InvarianceStepAtEveryPrime p := tgt_inv_of_atEveryPrime p (poly_difference_finite_dim_atEveryPrime p) (Top.weightVectorIsEigenvector_holds_atEveryPrim…
-~~~
+In this subtree, [CuspidalHomomorphisms.ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean#L78) at line 78
+- $( U : \mathsf{Subgroup} \thinspace c . F )$
 
-~~~lean
-theorem cappedGroupContext_holds : CappedGroupContextAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Surjective} \thinspace ( \mathsf{projToImage} \thinspace c \thinspace U )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projToImage_surjective
+    (U : Subgroup c.F) :
+    Function.Surjective (projToImage c U)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualityStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.FirstOrder<br/>Jets.CuspidalHomomorphisms.ClosedGroupHomomorphisms"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.First<br/>OrderJets.CuspidalHomomorphisms.ClosedGroupHomomorphisms"]
+    m3["WeightBasis"]
+    m4["VanishingOnCusps"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FirstOrderJets.DualityStatements](DualityStatements.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](../../../AbsoluteGrothendieckConjecture/FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) · [ModuleJets.WeightBasis](../ClosedSurfaceGroups/ModuleJets/WeightBasis.lean) · [CuspidalHomomorphisms.VanishingOnCusps](CuspidalHomomorphisms/VanishingOnCusps.lean) · [DerivativeBasics.Basic](../InnerNilpotentPart/DerivativeBasics/Basic.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 25 | [PolynomialDifferences/Main](PolynomialDifferences/Main.lean) → [CommutatorFunctionals/AnalyticBounds](../AllJets/CommutatorFunctionals/AnalyticBounds.lean) |
 | InnerNilpotentPart | 16 | [CuspidalHomomorphisms/ClosedGroupHomomorphisms](CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) → [DerivativeBasics/Basic](../InnerNilpotentPart/DerivativeBasics/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

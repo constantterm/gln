@@ -16,17 +16,51 @@ One exit from this directory is [FiniteOrbit](FiniteOrbit.lean), imported by [Pr
 
 [Statements/FiniteOrbit](FiniteOrbit.lean) → [Monodromy/Part04](../../../Monodromy/Part04.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteOrbit.lean](FiniteOrbit.lean#L10) at line 10
+## Statement of `pairing_zero_iff`
 
-~~~lean
-def HasFiniteCyclicOrbit (x : Q) : Prop := ∀ᶠ e in nhds 1, ∃ q, α e x ∈ Cyc (q * x * q⁻¹)
-~~~
+In a related module on the import path, [UniversalNorms.PairingCommuting](../../UniversalNorms/PairingCommuting.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleLines.lean](SimpleLines.lean#L6) at line 6
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-def S0 : Prop := ForallSurfaceGroups fun p _ Y => ∀ (s : MulAut Y.Q) (u v : ℤ_[p]ˣ), ∀ a ≠ (1 : Y.Q), HasMultiplier₂ s u → AbsoluteGrothendieck.MarkedGraphOfGroups.IsPadicPower₄ p a v (s a) → Og a a ∨ ¬…
-~~~
+Here $\mathbf{N1}$ denotes `PairingVanishesOn`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace U \thinspace a \thinspace b \leftrightarrow I \thinspace U \thinspace a \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairing_zero_iff
+    {a b} :
+    PairingVanishesOn U a b ↔ I U a b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairingCommuting"]
+    m1["Part01"]
+    m2["Defs"]
+    m3["Part07"]
+    m4["Part05"]
+    m5["DoubleCells"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniversalNorms.PairingCommuting](../../UniversalNorms/PairingCommuting.lean) · [Statements.Part01](Part01.lean) · [GraphsOfSurfaceGroups.Defs](../../GraphsOfSurfaceGroups/Defs.lean) · [Steps.Part07](../Steps/Part07.lean) · [Steps.Part05](../Steps/Part05.lean) · [FiniteOrbits.DoubleCells](../DoubleCells.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphismPowers.lean | 1 | [Statements/FiniteOrbit](FiniteOrbit.lean) → [FiniteOrbits/AutomorphismPowers](../AutomorphismPowers.lean) |
 | CurveTowers | 1 | [Statements/FiniteOrbit](FiniteOrbit.lean) → [CurveTowers/Statement](../../CurveTowers/Statement.lean) |
 | DoubleCells.lean | 1 | [Statements/Part01](Part01.lean) → [FiniteOrbits/DoubleCells](../DoubleCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

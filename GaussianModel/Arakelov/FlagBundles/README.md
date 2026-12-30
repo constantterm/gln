@@ -16,17 +16,51 @@ One exit from this directory is [DiagonalClass](DiagonalClass.lean), imported by
 
 [FlagBundles/DiagonalClass](DiagonalClass.lean) → [ChernForms/Main](../Hodge/ChernForms/Main.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DiagonalClass.lean](DiagonalClass.lean#L54) at line 54
+## Statement of `Linear.ev_zero`
 
-~~~lean
-theorem IsChern.diagonal {ν} (h : IsChern γ ν) (X : Factor) (pos : 0 < X.d) :
-~~~
+In this directory, [FlagBundles.Cones](Cones.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImagesAndKernels.lean](ImagesAndKernels.lean#L122) at line 122
+- $[ \mathsf{Algebra} \thinspace \mathbb{Z} \thinspace K ]$
 
-~~~lean
-theorem exists_line (h : IsSub E 1) : ∃ v, Free (ent v) ∧ ∀ x, E x = Qbar ∙ v x := by
-~~~
+- $\lbrace c \thinspace \Phi \thinspace \Psi \rbrace$
+
+- $( h : \mathsf{Linear} \thinspace S \thinspace T \thinspace c \thinspace \Phi \thinspace \Psi )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \Phi \thinspace ( 0 : \sigma \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Linear.ev_zero
+    [Algebra ℤ K]
+    {c Φ Ψ}
+    (h : Linear S T c Φ Ψ) :
+    ev Φ (0 : σ → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImagesAndKernels"]
+    m1["Cones"]
+    m2["SmoothFactor"]
+    m3["ProjectiveBundles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlagBundles.ImagesAndKernels](ImagesAndKernels.lean) · [FlagBundles.Cones](Cones.lean) · [FlagBundles.SmoothFactor](SmoothFactor.lean) · [FlagBundles.ProjectiveBundles](ProjectiveBundles.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Hodge | 2 | [FlagBundles/DiagonalClass](DiagonalClass.lean) → [ChernForms/Main](../Hodge/ChernForms/Main.lean) |
 | IntegralModels | 2 | [FlagBundles/ChernRoots](ChernRoots.lean) → [IntegralModels/InvertibleIdeals](../IntegralModels/InvertibleIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

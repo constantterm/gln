@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Au
 
 [AuxiliaryFields/Main](Main.lean) → [Automorphy/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `exists_tuple`
 
-~~~lean
-theorem hasAuxiliaryForms [Borrowed] (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] [IsAbelianGalois ℚ E] : HasAuxiliaryForms E :=
-~~~
+In this directory, [AuxiliaryFields.AuxiliaryForms](AuxiliaryForms.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Artin.lean](Artin.lean#L23) at line 23
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem monomialArtin_of_towers (h : SolubleTowers.Towers) : MonomialArtin := by
-~~~
+- $( Z : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h : Z . \mathsf{card} = q )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Fin} \thinspace q \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace t = Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tuple
+    {q : ℕ}
+    (Z : Multiset ℂ)
+    (h : Z.card = q) :
+    ∃ t : Fin q → ℂ, Finset.univ.val.map t = Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Artin"]
+    m1["AuxiliaryForms"]
+    m2["Monomial"]
+    m3["Systems"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AuxiliaryFields.Artin](Artin.lean) · [AuxiliaryFields.AuxiliaryForms](AuxiliaryForms.lean) · [AuxiliaryFields.Monomial](Monomial.lean) · [Completion.Systems](../Completion/Systems.lean) · [AuxiliaryFields.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMFields | 1 | [AuxiliaryFields/Restriction](Restriction.lean) → [CMFields/Systems](../CMFields/Systems.lean) |
 | Hypotheses.lean | 1 | [AuxiliaryFields/Artin](Artin.lean) → [Automorphy/Hypotheses](../Hypotheses.lean) |
 | Main.lean | 1 | [AuxiliaryFields/Main](Main.lean) → [Automorphy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

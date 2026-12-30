@@ -16,17 +16,49 @@ One exit from this directory is [ModelExistence](ModelExistence.lean), imported 
 
 [Model/ModelExistence](ModelExistence.lean) → [AbelianVarieties/MainTheorems](../MainTheorems.lean) → [MainTheorems/Shtukas](../ClassicalResults/Assembly/MainTheorems/Shtukas.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModelExistence.lean](ModelExistence.lean#L13) at line 13
+## Statement of `natOf_spec`
 
-~~~lean
-theorem mainTheoremB_two_of_comparison (h : ModelBaseHypothesis) (K : Abelian.AbelianVarietyHypotheses) : Abelian.TheoremB 2 := theoremB_of_model (modelExists_of_comparison h) K
-~~~
+In this directory, [Model.PrimeDivisors](PrimeDivisors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseHypothesis.lean](BaseHypothesis.lean#L12) at line 12
+- $( r )$
 
-~~~lean
-structure Tied {L : Lin} [GaussianFoundations.World L] [Sheaves L] [Places L] (Zn : Zones L) {Z : Flow} (c : GaussianFoundations.Curve L Z) (γ : Z →ₜ* GalQ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{natOf} \thinspace r = 0 \lor ( \mathsf{natOf} \thinspace r ) . \mathsf{Prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natOf_spec
+    (r) :
+    natOf r = 0 ∨ (natOf r).Prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeMeasureSpace"]
+    m1["PrimeDivisors"]
+    m2["Places"]
+    m3["AlgebraicPrimes"]
+    m4["UltraMatrices"]
+    m5["Table"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.PrimeMeasureSpace](PrimeMeasureSpace.lean) · [Model.PrimeDivisors](PrimeDivisors.lean) · [Model.Places](Places.lean) · [Galois.AlgebraicPrimes](../Shtukas/Galois/AlgebraicPrimes.lean) · [Model.UltraMatrices](UltraMatrices.lean) · [Model.Table](Table.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseExistence | 2 | [Model/BaseHypothesis](BaseHypothesis.lean) → [BaseExistence/Main](../BaseExistence/Main.lean) |
 | Covers | 1 | [Model/Tensor](Tensor.lean) → [Covers/ProductSpaceSlopes](../Covers/ProductSpaceSlopes.lean) |
 | MainTheorems.lean | 1 | [Model/ModelExistence](ModelExistence.lean) → [AbelianVarieties/MainTheorems](../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

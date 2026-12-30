@@ -16,17 +16,55 @@ One exit from this directory is [FixedLoci](FixedLoci.lean), imported by [Sphere
 
 [CyclicTower/FixedLoci](FixedLoci.lean) → [Towers/FirstTermTower](../../SphereSpectrum/Towers/FirstTermTower.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedLoci.lean](FixedLoci.lean#L116) at line 116
+## Statement of `exists_of_cast_eq`
 
-~~~lean
-theorem Ladder.exists_tower (hp : p ≠ 2) (L : Ladder S p κ n) :
-~~~
+In this directory, [CyclicTower.WreathProduct](WreathProduct.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L47) at line 47
+- $[ \mathsf{NeZero} \thinspace b ]$
 
-~~~lean
-lemma step (p k : ℕ) : p ^ k ∣ p ^ (k + 1) := pow_dvd_pow p k.le_succ
-~~~
+- $\lbrace x \thinspace y : \mathsf{ZMod} \thinspace b \rbrace$
+
+$$
+( e : \mathsf{ZMod} . \mathsf{castHom} \thinspace h \thinspace ( \mathsf{ZMod} \thinspace a ) \thinspace y = \mathsf{ZMod} . \mathsf{castHom} \thinspace h \thinspace ( \mathsf{ZMod} \thinspace a ) \thinspace x )
+$$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{N} , a \cdot j \lt b \land x - j \cdot a = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_cast_eq
+    [NeZero b]
+    {x y : ZMod b}
+    (e : ZMod.castHom h (ZMod a) y = ZMod.castHom h (ZMod a) x) :
+    ∃ j : ℕ, a * j < b ∧ x - j * a = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WreathProduct"]
+    m2["FixedLoci"]
+    m3["LevelShift"]
+    m4["NeighbouringLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CyclicTower.Defs](Defs.lean) · [CyclicTower.WreathProduct](WreathProduct.lean) · [CyclicTower.FixedLoci](FixedLoci.lean) · [LadderLimits.LevelShift](../LadderLimits/LevelShift.lean) · [SmithTheory.NeighbouringLayers](../../SphereSpectrum/SmithTheory/NeighbouringLayers.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Straightening | 3 | [CyclicTower/ShiftsAndRoofs](ShiftsAndRoofs.lean) → [Straightening/SuspensionShift](../Straightening/SuspensionShift.lean) |
 | CellAttachment | 2 | [CyclicTower/ShiftsAndRoofs](ShiftsAndRoofs.lean) → [CellAttachment/StableRange](../CellAttachment/StableRange.lean) |
 | TwistedChains | 2 | [CyclicTower/InductionDefs](InductionDefs.lean) → [TwistedChains/Induction](../TwistedChains/Induction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

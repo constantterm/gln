@@ -16,17 +16,45 @@ One exit from this directory is [BrauerInvariants](BrauerInvariants.lean), impor
 
 [GreenbergWiles/BrauerInvariants](BrauerInvariants.lean) → [ClassicalTheorems/PoitouTate](../../../ClassicalTheorems/PoitouTate.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BrauerInvariants.lean](BrauerInvariants.lean#L27) at line 27
+## Statement of `mem_cob`
 
-~~~lean
-theorem ClassicalResults.brauer (p : ℕ) [Fact p.Prime] : ∃ inv, IsBrauer p inv :=
-~~~
+In this directory, [GreenbergWiles.LocalConditions](LocalConditions.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restatements.lean](Restatements.lean#L9) at line 9
+- $\lbrace F \rbrace$
 
-~~~lean
-theorem sha_two_vanishes_holds : type_of% @sha_two_vanishes_of_dual_sha_one := @sha_two_vanishes_of_dual_sha_one
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace H \thinspace F \in ( \mathsf{cob} \thinspace H \thinspace \rho ) . \mathsf{range} \leftrightarrow \mathsf{OneCoboundary} \thinspace \rho \thinspace H \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cob
+    {F} :
+    res H F ∈ (cob H ρ).range ↔ OneCoboundary ρ H F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["LocalConditions"]
+    m2["ChangeOfConditions"]
+    m3["DualAction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GreenbergWiles.Levels](Levels.lean) · [GreenbergWiles.LocalConditions](LocalConditions.lean) · [GreenbergWiles.ChangeOfConditions](ChangeOfConditions.lean) · [PoitouTateTame.DualAction](../../../../GaloisFields/GaloisCohomology/PoitouTateTame/DualAction.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 2 | [GreenbergWiles/LocalConditions](LocalConditions.lean) → [PoitouTateTame/DualAction](../../../../GaloisFields/GaloisCohomology/PoitouTateTame/DualAction.lean) |
 | AllFields | 1 | [GreenbergWiles/TotallyReal](TotallyReal.lean) → [GreenbergWiles/RealPlaces](../../../../AllFields/EveryField/MainConjecture/Density/GreenbergWiles/RealPlaces.lean) |
 | AllFieldsProofs | 1 | [GreenbergWiles/Levels](Levels.lean) → [GrunwaldWang/PoitouTate](../../../../AllFieldsProofs/EveryField/GrunwaldWang/PoitouTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

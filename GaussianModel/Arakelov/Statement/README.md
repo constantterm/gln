@@ -16,17 +16,46 @@ One exit from this directory is [Hodge](Hodge.lean), imported by [Motives/GammaF
 
 [Statement/Hodge](Hodge.lean) → [GammaFactors/Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hodge.lean](Hodge.lean#L28) at line 28
+## Statement of `isInfinite_iff`
 
-~~~lean
-structure Comparison where
-~~~
+In a related module on the import path, [Places.WeilGroup](../Places/WeilGroup.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Heights.lean](Heights.lean#L46) at line 46
+The conclusion is
 
-~~~lean
-structure Model (X : Factor) where
-~~~
+$$
+\mathsf{IsInfinite} \thinspace v \leftrightarrow \mathsf{periods} \thinspace v = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInfinite_iff :
+    IsInfinite v ↔ periods v = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hodge"]
+    m1["WeilGroup"]
+    m2["Varieties.Statement"]
+    m3["GammaFactors.Statement"]
+    m4["Comparison"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Statement.Hodge](Hodge.lean) · [Places.WeilGroup](../Places/WeilGroup.lean) · [Varieties.Statement](../../Varieties/Statement.lean) · [GammaFactors.Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Statement.lean) · [DifferentialForms.Comparison](../Hodge/DifferentialForms/Comparison.lean) · [Places.Main](../Places/Main.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Statement/Hodge](Hodge.lean) → [GammaFactors/Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/GammaFactors/Statement.lean) |
 | Hodge | 1 | [Statement/Hodge](Hodge.lean) → [DifferentialForms/Comparison](../Hodge/DifferentialForms/Comparison.lean) |
 | Places | 1 | [Statement/Hodge](Hodge.lean) → [Places/WeilGroup](../Places/WeilGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

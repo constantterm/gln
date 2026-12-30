@@ -16,17 +16,44 @@ One exit from this directory is [Weights](Weights.lean), imported by [EtaleCohom
 
 [ExponentialSums/Weights](Weights.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Weights.lean](Weights.lean#L196) at line 196
+## Statement of `finite_affine`
 
-~~~lean
-theorem weights {ρ : Type} [Fintype ρ] (h : ρ → MvPolynomial σ F) :
-~~~
+In this directory, [ExponentialSums.Weights](Weights.lean#L121) gives the following theorem. Section variables and instances remain in scope.
 
-From [Fourier.lean](Fourier.lean#L166) at line 166
+The conclusion is
 
-~~~lean
-theorem thom_sebastiani (n : ℕ) : 𝓗.Hc (∑ j : Fin (n + 1), f.rename (j, ·)) .univ =
-~~~
+$$
+\exists M , A \thinspace f = . \mathsf{of} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_affine :
+    ∃ M, A f = .of M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StationaryPhase"]
+    m1["Weights"]
+    m2["MemLp"]
+    m3["Basic"]
+    m4["ZetaRiemannHypothesis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExponentialSums.StationaryPhase](StationaryPhase.lean) · [ExponentialSums.Weights](Weights.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [WeilConjectures.Basic](../Basic.lean) · [DelignePurity.ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dwork | 1 | [ExponentialSums/Fourier](Fourier.lean) → [Dwork/FrobeniusEigenvalues](../Dwork/FrobeniusEigenvalues.lean) |
 | Geometry | 1 | [ExponentialSums/StationaryPhase](StationaryPhase.lean) → [Geometry/Devissage](../Geometry/Devissage.lean) |
 | Reciprocity | 1 | [ExponentialSums/Weights](Weights.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

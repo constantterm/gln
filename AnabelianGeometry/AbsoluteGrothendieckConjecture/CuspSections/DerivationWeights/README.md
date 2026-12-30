@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [CuspSections/Ass
 
 [DerivationWeights/Main](Main.lean) → [Assembly/VertexStep](../Assembly/VertexStep.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `mem_J1`
 
-~~~lean
-theorem truncated_derivation_weight_one : TruncatedDerivationWeightOne p := by
-~~~
+In this directory, [DerivationWeights.Filtration](Filtration.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaugeExistence.lean](GaugeExistence.lean#L46) at line 46
+- $\lbrace x : \mathsf{W0} \thinspace R \thinspace 3 \to K \rbrace$
 
-~~~lean
-theorem exists_gauge_mem_lengthFiltration_three {m : ℕ} (hT : IsAugmentedDerivation T) (hPP : derivationLinearPart T * derivationLinearPart T = derivationLinearPart T) (hSS : IsDiagonalisableModLengthTh…
-~~~
+Here $\mathbf{N1}$ denotes `lengthFiltration`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace K \thinspace R \thinspace 1 \leftrightarrow x \thinspace \mathsf{emptyWord} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J1
+    {x : W0 R 3 → K} :
+    x ∈ lengthFiltration K R 1 ↔ x emptyWord = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusTruncation"]
+    m1["Filtration"]
+    m2["WeightVectors"]
+    m3["WeightPolynomial"]
+    m4["BilinearProductRule"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TruncatedSeries.MagnusTruncation](../TruncatedSeries/MagnusTruncation.lean) · [DerivationWeights.Filtration](Filtration.lean) · [DerivationWeights.WeightVectors](WeightVectors.lean) · [DerivationWeights.WeightPolynomial](WeightPolynomial.lean) · [LeibnizRule.BilinearProductRule](../LeibnizRule/BilinearProductRule.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DerivationWeights/Main](Main.lean) → [Assembly/VertexStep](../Assembly/VertexStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

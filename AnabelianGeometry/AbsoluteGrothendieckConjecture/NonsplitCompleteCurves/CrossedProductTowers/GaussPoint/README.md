@@ -16,17 +16,62 @@ One exit from this directory is [OpenStabiliserGenerators](OpenStabiliserGenerat
 
 [GaussPoint/OpenStabiliserGenerators](OpenStabiliserGenerators.lean) → [SurfaceGroupTowers/TowerFromParts](../SurfaceGroupTowers/TowerFromParts.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OpenStabiliserGenerators.lean](OpenStabiliserGenerators.lean#L12) at line 12
+## Statement of `mem_WK_congr₃`
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+In this directory, [GaussPoint.FormPullback](FormPullback.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormPullbackTheorem.lean](FormPullbackTheorem.lean#L15) at line 15
+- $\lbrace V : \mathsf{Subgroup} \thinspace X . F \rbrace$
 
-~~~lean
-theorem hyperplanePointGivesClass_of_formsSpan (h : In p) (hsp : AlgebraicFormsSpan p) (hge : GeneratorsOpenStabiliser p) : HyperplanePointGivesBlock p := by
-~~~
+- $\lbrace w \thinspace w^{\prime} : X . F \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+$$
+( \mathsf{hw} : w \in \mathsf{WeightOneHoms}_{2} \thinspace A \thinspace V )
+$$
+
+- $( h : \forall v \in V , w \thinspace v = w^{\prime} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+w^{\prime} \in \mathsf{WeightOneHoms}_{2} \thinspace A \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_WK_congr₃
+    {V : Subgroup X.F}
+    {w w' : X.F → ℂ_[p]}
+    (hw : w ∈ WeightOneHoms₂ A V)
+    (h : ∀ v ∈ V, w v = w' v) :
+    w' ∈ WeightOneHoms₂ A V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FormPullback"]
+    m2["Part02"]
+    m3["Statement"]
+    m4["FormPullbackTheorem"]
+    m5["HyperplanePoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../CompleteCurveTowers/Defs.lean) · [GaussPoint.FormPullback](FormPullback.lean) · [Notation.Part02](../Notation/Part02.lean) · [LevelTower.Statement](../LevelTower/Statement.lean) · [GaussPoint.FormPullbackTheorem](FormPullbackTheorem.lean) · [GaussPoint.HyperplanePoint](HyperplanePoint.lean)
 
 ## Files here
 
@@ -62,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SurfaceGroupTowers | 4 | [GaussPoint/FormPullbackTheorem](FormPullbackTheorem.lean) → [SurfaceGroupTowers/TowerFromParts](../SurfaceGroupTowers/TowerFromParts.lean) |
 | LevelTower | 2 | [GaussPoint/FormPullback](FormPullback.lean) → [LevelTower/ClassFromTower](../LevelTower/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

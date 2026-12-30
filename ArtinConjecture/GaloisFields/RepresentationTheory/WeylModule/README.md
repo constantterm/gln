@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Eigenva
 
 [WeylModule/Main](Main.lean) → [EigenvalueIntegrality/Main](../../Families/EigenvalueIntegrality/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `tr_tr`
 
-~~~lean
-theorem weylDataExist_holds : ArtinGalois.Fam.WeylDataExist := by
-~~~
+In this directory, [WeylModule.CyclicSpan](CyclicSpan.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducible.lean](Irreducible.lean#L44) at line 44
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace L )$
 
-~~~lean
-theorem lowestWeightCyclicSpan_irreducible (hc : Monotone c) (k : ℕ) (S' : Submodule L (TensorPowerDetModel L n (mm c B))) (hS' : S' ≤ WW c B L k)
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace ( \mathsf{tr} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_tr
+    (g : GL (Fin n) L) :
+    tr (tr g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TopGrade"]
+    m1["CyclicSpan"]
+    m2["RationalDensity"]
+    m3["Irreducible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylModule.TopGrade](TopGrade.lean) · [WeylModule.CyclicSpan](CyclicSpan.lean) · [WeylModule.RationalDensity](RationalDensity.lean) · [WeylModule.Irreducible](Irreducible.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 2 | [WeylModule/Main](Main.lean) → [EigenvalueIntegrality/Main](../../Families/EigenvalueIntegrality/Main.lean) |
 | WeylModules | 1 | [WeylModule/Main](Main.lean) → [WeylModules/ExtendedWeightDatum](../WeylModules/ExtendedWeightDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

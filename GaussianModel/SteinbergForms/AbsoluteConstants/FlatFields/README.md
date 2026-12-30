@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RationalModel/Fl
 
 [FlatFields/Main](Main.lean) → [FlatField/GridSubfield](../../Canonical/RationalModel/FlatField/GridSubfield.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `exists_into`
 
-~~~lean
-theorem IsTrivialValuationOn.flat : ValuedFlat j (slowField j.range) := h.imitable.flat
-~~~
+In this directory, [FlatFields.Folner](Folner.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedApproximation.lean](ValuedApproximation.lean#L145) at line 145
+- $\lbrace S : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-protected theorem absolute (h : Imitable j C) : Absolute (j.codRestrict C fun _ _ => h.mem) := Joins.of_local fun S c => by
-~~~
+- $( c : S . \mathsf{Countable} )$
+
+- $( \mathsf{big} : H . \mathsf{Infinite} )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{Equiv} . \mathsf{Perm} \thinspace \mathsf{Site} , g \thinspace^{\prime \prime} \thinspace S \subseteq H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_into
+    {S : Set Site}
+    (c : S.Countable)
+    (big : H.Infinite) :
+    ∃ g : Equiv.Perm Site, g '' S ⊆ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientSystems"]
+    m1["Folner"]
+    m2["OptimalConstant"]
+    m3["SubspaceComparison"]
+    m4["Limit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlatFields.QuotientSystems](QuotientSystems.lean) · [FlatFields.Folner](Folner.lean) · [FlatFields.OptimalConstant](OptimalConstant.lean) · [RichFields.SubspaceComparison](../../../MaassForms/RichFields/SubspaceComparison.lean) · [FlatFields.Limit](Limit.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Canonical | 2 | [FlatFields/Main](Main.lean) → [FlatField/GridSubfield](../../Canonical/RationalModel/FlatField/GridSubfield.lean) |
 | Lifting | 1 | [FlatFields/ValuedApproximation](ValuedApproximation.lean) → [AbsoluteField/FlatValuedField](../../Lifting/AbsoluteField/FlatValuedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

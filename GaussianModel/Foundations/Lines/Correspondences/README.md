@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Lines/Points/Box
 
 [Correspondences/Main](Main.lean) → [Points/BoxRule](../Points/BoxRule.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reversal.lean](Reversal.lean#L110) at line 110
+## Statement of `exists_rank_ne_zero`
 
-~~~lean
-theorem exists_iso (h : T.HasGraph B) (h' : T'.HasGraph B) (ne : i ≠ j := by legs) (hi : i ∉ P := by legs)
-~~~
+In this directory, [Correspondences.Basic](Basic.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Strips.lean](Strips.lean#L51) at line 51
+- $( S : \mathsf{Set} \thinspace \Lambda )$
 
-~~~lean
-theorem corresponds_deg_inf_m {U : Tripod L i} (V : Tripod L j) (e : b.strips = stripsAt U.1 B.1 w) (hu : B'.unit * V.unit = B.unit * U.unit)
-~~~
+The conclusion is
+
+$$
+\exists V : L , \mathsf{FinRank} \thinspace S \thinspace V \land \mathsf{rank} \thinspace S \thinspace V \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rank_ne_zero
+    (S : Set Λ) :
+    ∃ V : L, FinRank S V ∧ rank S V ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Isomorphisms"]
+    m4["BridgeComposition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Correspondences.Defs](Defs.lean) · [Correspondences.Basic](Basic.lean) · [Calculus.Main](../Calculus/Main.lean) · [Correspondences.Isomorphisms](Isomorphisms.lean) · [Correspondences.BridgeComposition](BridgeComposition.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [Correspondences/Main](Main.lean) → [Points/BoxRule](../Points/BoxRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

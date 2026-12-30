@@ -16,17 +16,49 @@ One exit from this directory is [FlathIsomorphism](FlathIsomorphism.lean), impor
 
 [BottomDegreeCohomology/FlathIsomorphism](FlathIsomorphism.lean) → [Assembly/Families](../../LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlathIsomorphism.lean](FlathIsomorphism.lean#L127) at line 127
+## Statement of `move_apply`
 
-~~~lean
-theorem harmonicCochain_flath_isomorphism : ArtinGalois.HarmonicCochainModel.BottomDegreeHarmonicIsomorphism := by
-~~~
+In this directory, [BottomDegreeCohomology.HarmonicPairing](HarmonicPairing.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarmonicPairing.lean](HarmonicPairing.lean#L284) at line 284
+- $( u \thinspace x )$
 
-~~~lean
-theorem harmonic_compactSupport_pairing : ArtinGalois.HarmonicCochainModel.CompactSupportHarmonicPairing := by
-~~~
+The conclusion is
+
+$$
+\mathsf{move} \thinspace u \thinspace c \thinspace x = c \thinspace ( x . 1 , x . 2 \cdot u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_apply
+    (u x) :
+    move u c x = c (x.1, x.2 * u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassMap"]
+    m1["HarmonicPairing"]
+    m2["HeckeStable"]
+    m3["HarmonicCochain<br/>Eigenvectors"]
+    m4["Families"]
+    m5["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarmonicCochains.ClassMap](../../../GaloisFields/AutomorphicForms/HarmonicCochains/ClassMap.lean) · [BottomDegreeCohomology.HarmonicPairing](HarmonicPairing.lean) · [HarmonicSpaces.HeckeStable](../../../GaloisFields/AutomorphicForms/HarmonicSpaces/HeckeStable.lean) · [Spherical.HarmonicCochainEigenvectors](../../../GaloisFields/HeckeAlgebras/Spherical/HarmonicCochainEigenvectors.lean) · [Assembly.Families](../../LinearMethod/Assembly/Families.lean) · [Assembly.FixedPrimesPreliminaries](../../LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LinearMethod | 10 | [BottomDegreeCohomology/FlathIsomorphism](FlathIsomorphism.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | CuspidalCohomology | 1 | [BottomDegreeCohomology/Irreducible](Irreducible.lean) → [CuspidalCohomology/HarmonicIrreducible](../CuspidalCohomology/HarmonicIrreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

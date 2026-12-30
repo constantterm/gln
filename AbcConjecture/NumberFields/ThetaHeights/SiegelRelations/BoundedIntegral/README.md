@@ -16,17 +16,54 @@ One exit from this directory is [Elements](Elements.lean), imported by [SiegelRe
 
 [BoundedIntegral/Elements](Elements.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Elements.lean](Elements.lean#L27) at line 27
+## Statement of `exists_monic_zero`
 
-~~~lean
-theorem boundedIntegralOf_holds : BoundedIntegralOf := by
-~~~
+In this directory, [BoundedIntegral.OverIdeal](OverIdeal.lean#L23) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteMapLifting.lean](FiniteMapLifting.lean#L246) at line 246
+- $( A : \mathsf{Type} )$
 
-~~~lean
-theorem finiteLiftNearOf_holds : FiniteLiftNearOf := by
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{Nontrivial} \thinspace A ]$
+
+- $( I : \mathsf{Ideal} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists p : \mathsf{Polynomial} \thinspace A , p . \mathsf{Monic} \land ( \forall i , p . \mathsf{coeff} \thinspace i \in I^{( p . \mathsf{natDegree} - i )} ) \land p . \mathsf{eval} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_monic_zero
+    (A : Type)
+    [CommRing A]
+    [Nontrivial A]
+    (I : Ideal A) :
+    ∃ p : Polynomial A, p.Monic ∧ (∀ i, p.coeff i ∈ I ^ (p.natDegree - i)) ∧ p.eval 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["OverIdeal"]
+    m2["Main"]
+    m3["GoodLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BoundedIntegral.Density](Density.lean) · [BoundedIntegral.OverIdeal](OverIdeal.lean) · [Statements.Main](../Statements/Main.lean) · [ThetaHeightComparison.GoodLevel](../../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean)
 
 ## Files here
 
@@ -47,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ComplexPoints | 6 | [BoundedIntegral/Density](Density.lean) → [ComplexPoints/ImageContainsPrincipalOpen](../ComplexPoints/ImageContainsPrincipalOpen.lean) |
 | Statements | 4 | [BoundedIntegral/Elements](Elements.lean) → [Statements/Main](../Statements/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

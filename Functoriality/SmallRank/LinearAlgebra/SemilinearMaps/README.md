@@ -16,11 +16,53 @@ One exit from this directory is [FixedBasis](FixedBasis.lean), imported by [Modu
 
 [SemilinearMaps/FixedBasis](FixedBasis.lean) → [PELLocalTheory/SpecialisationMaps](../../ModuliSpaces/PELLocalTheory/SpecialisationMaps.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedBasis.lean](FixedBasis.lean#L1553) at line 1553
+## Statement of `exists_artin`
 
-~~~lean
-theorem superspecialFinite_of_calculus (K : LocalIsogenyCalculus₂) (nc : NilCalc) : SuperspecialFinite := by
-~~~
+In this directory, [SemilinearMaps.FixedBasis](FixedBasis.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( q : \mathbb{N} )$
+
+- $( \mathsf{hq} : 2 \le q )$
+
+- $( c : \kappa )$
+
+The conclusion is
+
+$$
+\exists y : \kappa , y^{q} + c = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_artin
+    (q : ℕ)
+    (hq : 2 ≤ q)
+    (c : κ) :
+    ∃ y : κ, y ^ q + c = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsogenyCriterion"]
+    m1["FixedBasis"]
+    m2["IsogenyLifting"]
+    m3["AbelianSchemes"]
+    m4["SpecialisationMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelianSchemes.IsogenyCriterion](../../AbelianVarieties/AbelianSchemes/IsogenyCriterion.lean) · [SemilinearMaps.FixedBasis](FixedBasis.lean) · [HeckeAction.IsogenyLifting](../../ModuliSpaces/HeckeAction/IsogenyLifting.lean) · [UnitaryShimuraVariety.AbelianSchemes](../../Statements/UnitaryShimuraVariety/AbelianSchemes.lean) · [PELLocalTheory.SpecialisationMaps](../../ModuliSpaces/PELLocalTheory/SpecialisationMaps.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 1 | [SemilinearMaps/FixedBasis](FixedBasis.lean) → [PELLocalTheory/SpecialisationMaps](../../ModuliSpaces/PELLocalTheory/SpecialisationMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

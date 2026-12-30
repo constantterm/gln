@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Transport/ThinSh
 
 [Growth/Main](Main.lean) → [ThinSheafRoofs/NarrowPolytopes](../../MainTheorem/Transport/ThinSheafRoofs/NarrowPolytopes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `scaled_nonneg`
 
-~~~lean
-theorem IsUniform.rates (u : IsUniform X) (fibre : X.vol X.H < X.vol (X.H + seg φ)) (pos : 0 < ε) : ∃ δ > 0, ∃ n₀ > 0, ∀ δ' > 0, ∃ e : ℕ, ∀ n ≥ n₀, ∀ p > 0,
-~~~
+In this directory, [Growth.Main](Main.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L90) at line 90
+- $\lbrace n \thinspace p \rbrace$
 
-~~~lean
-theorem IsUniform.rays (u : IsUniform X) (r : ℕ) (pos : 0 < δ) : ∃ e : ℕ, ∀ D, Edges r D → Ring.Absorbs X D → ∀ᶠ N in X.sections D,
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{scaled} \thinspace X \thinspace \varphi \thinspace n \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaled_nonneg
+    {n p} :
+    0 ≤ scaled X φ n p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantExtension"]
+    m1["Main"]
+    m2["Denominator"]
+    m3["UnitPowers"]
+    m4["NarrowPolytopes"]
+    m5["UniformGrowthBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Growth.ConstantExtension](ConstantExtension.lean) · [Growth.Main](Main.lean) · [Growth.Denominator](Denominator.lean) · [Growth.UnitPowers](UnitPowers.lean) · [ThinSheafRoofs.NarrowPolytopes](../../MainTheorem/Transport/ThinSheafRoofs/NarrowPolytopes.lean) · [ThinSheafRoofs.UniformGrowthBound](../../MainTheorem/Transport/ThinSheafRoofs/UniformGrowthBound.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 4 | [Growth/Main](Main.lean) → [ThinSheafRoofs/NarrowPolytopes](../../MainTheorem/Transport/ThinSheafRoofs/NarrowPolytopes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

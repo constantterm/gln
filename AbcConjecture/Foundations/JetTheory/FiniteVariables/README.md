@@ -16,17 +16,54 @@ One exit from this directory is [Independence](Independence.lean), imported by [
 
 [FiniteVariables/Independence](Independence.lean) → [JetTheory/Variables](../Variables.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Independence.lean](Independence.lean#L181) at line 181
+## Statement of `exists_values`
 
-~~~lean
-theorem sameLaw_pair {Z Y : NameSampleSpace → Γ} {Z' Y' : NameSampleSpace → Δ} (h : Indep Z Z') (h' : Indep Y Y') (l : SameLaw Z Y)
-~~~
+In this directory, [FiniteVariables.Probability](Probability.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugacy.lean](Conjugacy.lean#L159) at line 159
+- $\lbrace Z : \mathbf{N1} \to \Gamma \rbrace$
 
-~~~lean
-theorem IndepF.exists_conj_dependsOn_disjoint_family {σ : Type} [Fintype σ] {Γ : σ → Type} {Z : ∀ α, NameSampleSpace → Γ α} (h : IndepF Z) :
-~~~
+- $( h : \mathsf{Loc} \thinspace Z )$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace \Gamma , \forall \omega , Z \thinspace \omega \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_values
+    {Z : NameSampleSpace → Γ}
+    (h : Loc Z) :
+    ∃ s : Finset Γ, ∀ ω, Z ω ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Probability"]
+    m2["Support"]
+    m3["Independence"]
+    m4["Variables"]
+    m5["AddBoundedFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteVariables.Defs](Defs.lean) · [FiniteVariables.Probability](Probability.lean) · [ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [FiniteVariables.Independence](Independence.lean) · [JetTheory.Variables](../Variables.lean) · [IntegerVariables.AddBoundedFunction](../../../NumberFields/Effective/IntegerVariables/AddBoundedFunction.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Variables.lean | 6 | [FiniteVariables/Blocks](Blocks.lean) → [JetTheory/Variables](../Variables.lean) |
 | NumberFields | 5 | [FiniteVariables/Conjugacy](Conjugacy.lean) → [SingleScale/SpreadDoubling](../../../NumberFields/AllDegrees/SingleScale/SpreadDoubling.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

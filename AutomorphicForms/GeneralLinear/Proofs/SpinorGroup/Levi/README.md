@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Levi/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `gh_anti`
 
-~~~lean
-theorem main : GeneralLinearForms.SpinorGroup.St_rel → GeneralLinearForms.SpinorGroup.St_row → GeneralLinearForms.SpinorGroup.AllLeviEmbeddingProperties := by
-~~~
+In this directory, [Levi.Homomorphism](Homomorphism.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementaryMatrices.lean](ElementaryMatrices.lean#L47) at line 47
+- $( \mathsf{hr} : \mathsf{Rel} \thinspace R \thinspace n )$
 
-~~~lean
-theorem lv_elementary_val_eq_one_add_smul (hr : Rel R n) (hw : St_row) (h : GL (Fin n) R) (i j : Fin n) (y : R) (hij : i ≠ j)
-~~~
+- $( h : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+The conclusion is
+
+$$
+\forall i \thinspace j , \mathsf{gh} \thinspace h \thinspace i \cdot \mathsf{gh} \thinspace h \thinspace j + \mathsf{gh} \thinspace h \thinspace j \cdot \mathsf{gh} \thinspace h \thinspace i = 0 \land \mathsf{gh} \thinspace h \thinspace i \cdot \mathsf{gh} \thinspace h \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gh_anti
+    (hr : Rel R n)
+    (h : Matrix (Fin n) (Fin n) R) :
+    ∀ i j, gh h i * gh h j + gh h j * gh h i = 0 ∧ gh h i * gh h i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RaisingMatrices"]
+    m1["Homomorphism"]
+    m2["Conjugation"]
+    m3["TransposeInverse"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Levi.RaisingMatrices](RaisingMatrices.lean) · [Levi.Homomorphism](Homomorphism.lean) · [Levi.Conjugation](Conjugation.lean) · [Levi.TransposeInverse](TransposeInverse.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Levi/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

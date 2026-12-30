@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MagnusCoordinates/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `exists_magnus_coordinate_ne_zero`
 
-~~~lean
-theorem magnusCoord_log : Log_Cut p := log_main p
-~~~
+In this directory, [MagnusCoordinates.LogarithmPowers](LogarithmPowers.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L11) at line 11
+- $( \mathsf{hB} : \mathbf{N1} \thinspace p \thinspace H \thinspace V \thinspace \rho \thinspace b )$
 
-~~~lean
-theorem log_main : Log_Cut p := by
-~~~
+$$
+( h \mu : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
+
+- $( z : V )$
+
+- $( \mathsf{hz} : z \ne 1 )$
+
+Here $\mathbf{N1}$ denotes `IsFreeProPContinuousAction`.
+
+The conclusion is
+
+$$
+\exists w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace R ) , w \ne [ ] \land \mu \thinspace z \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_magnus_coordinate_ne_zero
+    (hB : IsFreeProPContinuousAction p H V ρ b)
+    (hμ : IsMagnusSeries₂ p b μ)
+    (z : V)
+    (hz : z ≠ 1) :
+    ∃ w : List (Fin R), w ≠ [] ∧ μ z w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bound"]
+    m1["LogarithmPowers"]
+    m2["Basic"]
+    m3["MagnusTruncation"]
+    m4["LogarithmOneParameter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenOperatorBound.Bound](../../SenOperatorBound/Bound.lean) · [MagnusCoordinates.LogarithmPowers](LogarithmPowers.lean) · [SenOperatorExistence.Basic](../../SenOperatorOnFunctions/SenOperatorExistence/Basic.lean) · [TruncatedSeries.MagnusTruncation](../../CuspSections/TruncatedSeries/MagnusTruncation.lean) · [MagnusCoordinates.LogarithmOneParameter](LogarithmOneParameter.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups.lean | 1 | [MagnusCoordinates/Main](Main.lean) → [UniformWeights/MarkedGroups](../MarkedGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

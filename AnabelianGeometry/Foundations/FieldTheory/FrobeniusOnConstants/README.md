@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Frob
 
 [FrobeniusOnConstants/Main](Main.lean) → [FrobeniusConjugacy/FrobeniusOnConstants](../../FrobeniusConjugacy/FrobeniusOnConstants.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `ratFuncEmbedding_X`
 
-~~~lean
-theorem fs_main : ∃ σ : HE.RatFuncZModGaloisGroup p, ∀ c ∈ HE.kSet (K := RatFunc (ZMod p)) p, σ c = c ^ p := by
-~~~
+In this directory, [FrobeniusOnConstants.BaseEmbedding](BaseEmbedding.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseEmbedding.lean](BaseEmbedding.lean#L49) at line 49
+The conclusion is
 
-~~~lean
-theorem fs_ψm : (fsψ p).comp (fsm p) = algebraMap (fsK p) (fsC p) := by
-~~~
+$$
+\mathsf{fsm} \thinspace p \thinspace \mathsf{RatFunc} . X = \mathsf{RatFunc} . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratFuncEmbedding_X :
+    fsm p RatFunc.X = RatFunc.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BaseEmbedding"]
+    m2["Main"]
+    m3["FrobeniusOnConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusOnConstants.Defs](Defs.lean) · [FrobeniusOnConstants.BaseEmbedding](BaseEmbedding.lean) · [FrobeniusOnConstants.Main](Main.lean) · [FrobeniusConjugacy.FrobeniusOnConstants](../../FrobeniusConjugacy/FrobeniusOnConstants.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FrobeniusConjugacy | 1 | [FrobeniusOnConstants/Main](Main.lean) → [FrobeniusConjugacy/FrobeniusOnConstants](../../FrobeniusConjugacy/FrobeniusOnConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

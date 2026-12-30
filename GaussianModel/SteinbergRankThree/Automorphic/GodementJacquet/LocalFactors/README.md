@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Gode
 
 [LocalFactors/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `unique`
 
-~~~lean
-theorem Factors.exists_series [HasDense] (F : Factors S α) (h : ∀ v ∉ S, ∀ i, ‖α v i‖ ≤ (pnorm v : ℝ) ^ 3) (u : ∀ v ∉ S, IsUnitary (α v)) {S'} (l : S ⊆ S') :
-~~~
+In this directory, [LocalFactors.ConstantModulus](ConstantModulus.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotalPhaseRate.lean](TotalPhaseRate.lean#L91) at line 91
+- $( a : \mathsf{Turns} \thinspace h \thinspace m \thinspace r )$
 
-~~~lean
-theorem equicontinuous (B) {η : ℝ} (p : 0 < η) : ∃ δ > (0 : ℝ), ∀ Q ψ φ, InFamily S B Q ψ → InFamily S B Q φ → (∀ w, |ψ.t w - φ.t w| ≤ δ) →
-~~~
+The conclusion is
+
+$$
+\mathsf{Turns} \thinspace h \thinspace n \thinspace q \to m = n \land r = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique
+    (a : Turns h m r) :
+    Turns h n q → m = n ∧ r = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCharacters"]
+    m1["ConstantModulus"]
+    m2["GammaFactor"]
+    m3["SeparationOfVariables"]
+    m4["UniformBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalFactors.LocalCharacters](LocalCharacters.lean) · [LocalFactors.ConstantModulus](ConstantModulus.lean) · [LocalFactors.GammaFactor](GammaFactor.lean) · [LocalFactors.SeparationOfVariables](SeparationOfVariables.lean) · [LocalFactors.UniformBounds](UniformBounds.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [LocalFactors/Main](Main.lean) → [GodementJacquet/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [StandardSpace](StandardSpace.lean), imported by
 
 [Model/StandardSpace](StandardSpace.lean) → [Value/FreeModule](../../MainTheorem/FarBound/Local/Line/Value/FreeModule.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardSpace.lean](StandardSpace.lean#L94) at line 94
+## Statement of `exists_pick`
 
-~~~lean
-theorem nonempty_product {σ : R → (X ⟶ X)} {x : 𝔅 → (X ⟶ X)} (pos : 0 < len X) (std : ∀ f : X ⟶ F.W, CommutesWithRemote σ (F.op ·) f)
-~~~
+In this directory, [Model.Subquotients](Subquotients.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TotalModule.lean](TotalModule.lean#L82) at line 82
+- $( X : ( \mathsf{lin} \thinspace ( F . \mathsf{obj} \thinspace M ) ) . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem isSub_of_keeps {𝒜 : G → S} [GradedRing 𝒜] {d : J → G} {C : Type} [SmallCategory C] [Abelian C] [Length C] [CauchyComplete C] {M : Modules 𝒜 d C}
-~~~
+The conclusion is
+
+$$
+\exists P : \mathsf{Subobject} \thinspace M , \mathsf{IsSub} \thinspace F \thinspace X \to \mathsf{span} \thinspace ( F . \mathsf{map} \thinspace P . \mathsf{arrow} ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pick
+    (X : (lin (F.obj M)).Sub Unit) :
+    ∃ P : Subobject M, IsSub F X → span (F.map P.arrow) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuperadditiveLowerBound"]
+    m1["Subquotients"]
+    m2["Main"]
+    m3["TotalModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Descent.SuperadditiveLowerBound](../../GenericFibre/Descent/SuperadditiveLowerBound.lean) · [Model.Subquotients](Subquotients.lean) · [RationalModel.Main](../../GenericFibre/RationalModel/Main.lean) · [Model.TotalModule](TotalModule.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 2 | [Model/StandardSpace](StandardSpace.lean) → [Value/FreeModule](../../MainTheorem/FarBound/Local/Line/Value/FreeModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CoordinateBounds](CoordinateBounds.lean), impor
 
 [TorsionPoints/CoordinateBounds](CoordinateBounds.lean) → [NodeJets/BoundedDegreeCoordinates](../../../../PadicPeriodBound/TranscendenceDegreeOne/FormalGeometry/NodeJets/BoundedDegreeCoordinates.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoordinateBounds.lean](CoordinateBounds.lean#L43) at line 43
+## Statement of `mul_add_two_mul_add_le_mul_mul`
 
-~~~lean
-theorem co_ex (h : Std Φ K l) (δ C₁ C : ℕ) : ∃ C₂ C₃ : ℕ, ∀ N (X : Tow Φ K N) t s (B : X.Frame t s),
-~~~
+In this directory, [TorsionPoints.CoordinateBounds](CoordinateBounds.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Numerators.lean](Numerators.lean#L38) at line 38
+- $( C \thinspace u \thinspace s \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem num_ex : AllG fun {_ _ g Φ K _} G l => ∀ C₀, ∃ C, ∀ ν ≠ 0, ∀ X : Tow Φ K (l ^ ν),
-~~~
+The conclusion is
+
+$$
+C \cdot ( u + 2 \cdot s + k + 1 ) \le C \cdot ( k + 2 ) \cdot ( u + s + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_add_two_mul_add_le_mul_mul
+    (C u s k : ℕ) :
+    C * (u + 2 * s + k + 1) ≤ C * (k + 2) * (u + s + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodDeterminant"]
+    m1["CoordinateBounds"]
+    m2["RegularFunctionSize"]
+    m3["SizeInTower"]
+    m4["BoundedDegreeCoordinates"]
+    m5["Sizes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnalyticFunctions.PeriodDeterminant](../../Families/AnalyticFunctions/PeriodDeterminant.lean) · [TorsionPoints.CoordinateBounds](CoordinateBounds.lean) · [AnalyticFunctions.RegularFunctionSize](../../Families/AnalyticFunctions/RegularFunctionSize.lean) · [AnalyticFunctions.SizeInTower](../../Families/AnalyticFunctions/SizeInTower.lean) · [NodeJets.BoundedDegreeCoordinates](../../../../PadicPeriodBound/TranscendenceDegreeOne/FormalGeometry/NodeJets/BoundedDegreeCoordinates.lean) · [MonomialMoves.Sizes](../../../../PadicPeriodBound/TranscendenceDegreeOne/LinearAlgebra/MonomialMoves/Sizes.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriodBound | 6 | [TorsionPoints/CoordinateBounds](CoordinateBounds.lean) → [NodeJets/BoundedDegreeCoordinates](../../../../PadicPeriodBound/TranscendenceDegreeOne/FormalGeometry/NodeJets/BoundedDegreeCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

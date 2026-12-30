@@ -16,17 +16,56 @@ One exit from this directory is [OpenImageReduction](OpenImageReduction.lean), i
 
 [Assembly/OpenImageReduction](OpenImageReduction.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [OpenImageReduction.lean](OpenImageReduction.lean#L8) at line 8
+## Statement of `mem_of_isClosed_of_generators_mem₄_atEveryPrime`
 
-~~~lean
-theorem C.layerCohomology_holds_atEveryPrime : C.LayerCohomologyAtEveryPrime := C.layerCohomology_of_basisDualToPoints_atEveryPrime C.basisDualToPoints_holds_atEveryPrime
-~~~
+In this directory, [Assembly.GoodThickening](GoodThickening.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L11) at line 11
+- $( D : \mathsf{Subgroup} \thinspace X . Q )$
 
-~~~lean
-theorem C.lp_holds_atEveryPrime : C.BasisFreeInertiaBoundAtEveryPrime ∧ InertiaRepresentationBoundAtEveryPrime := lp_of_atEveryPrime se_holds₂_atEveryPrime adaptedBasisExists_holds₂ (lc_of_atEveryPrime …
-~~~
+- $( c : \mathsf{IsClosed} \thinspace ( D : \mathsf{Set} \thinspace X . Q ) )$
+
+- $( h : \forall i , X . z \thinspace i \in D )$
+
+- $( y )$
+
+The conclusion is
+
+$$
+y \in D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isClosed_of_generators_mem₄_atEveryPrime
+    (D : Subgroup X.Q)
+    (c : IsClosed (D : Set X.Q))
+    (h : ∀ i, X.z i ∈ D)
+    (y) :
+    y ∈ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniTrivialAction"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Assembly.GoodThickening"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroup<br/>Actions.RepresentationDeformations.Assembly.GoodThickening"]
+    m3["Unipotence"]
+    m4["Stability"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.FrattiniTrivialAction](../../Statements/FrattiniTrivialAction.lean) · [Assembly.GoodThickening](GoodThickening.lean) · [Assembly.GoodThickening](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Assembly/GoodThickening.lean) · [UniformAction.Unipotence](../UniformAction/Unipotence.lean) · [Analytic.Stability](../Analytic/Stability.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Analytic | 1 | [Assembly/GoodThickening](GoodThickening.lean) → [Analytic/Stability](../Analytic/Stability.lean) |
 | IrreducibleLayers | 1 | [Assembly/OpenImagePart01](OpenImagePart01.lean) → [Jets/DualBasis](../../../IrreducibleLayers/SurfaceGroupCase/Jets/DualBasis.lean) |
 | UniformAction | 1 | [Assembly/GoodThickening](GoodThickening.lean) → [UniformAction/Unipotence](../UniformAction/Unipotence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

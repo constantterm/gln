@@ -16,17 +16,45 @@ One exit from this directory is [TropicalCocycles](TropicalCocycles.lean), impor
 
 [Cocycle/TropicalCocycles](TropicalCocycles.lean) → [Building/Types](../../Unitary/Building/Types.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TropicalCocycles.lean](TropicalCocycles.lean#L109) at line 109
+## Statement of `mem_flags`
 
-~~~lean
-theorem IsClass.cup {z w} (h : IsClass M φ d z) (k : IsClass M φ d' w) : IsClass M φ (d + d') fun x p => cup (z x p) (w x p) where
-~~~
+In this directory, [Cocycle.FlagChoices](FlagChoices.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalCocycle.lean](DiagonalCocycle.lean#L150) at line 150
+- $\lbrace q \rbrace$
 
-~~~lean
-theorem isClass_diagonal (h : Bool → SL(m + 1, ℚ_[ℓ])) : IsClass M id m fun δ => diagonal e fun s => h s * (δ (e s))⁻¹ where
-~~~
+The conclusion is
+
+$$
+q \in \mathsf{flags} \thinspace y \thinspace z \leftrightarrow \mathsf{Good} \thinspace ( \mathsf{reach} \thinspace m ) \thinspace y \thinspace z \thinspace q . \mathsf{rep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_flags
+    {q} :
+    q ∈ flags y z ↔ Good (reach m) y z q.rep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantOneNorms"]
+    m1["FlagChoices"]
+    m2["TropicalCocycles"]
+    m3["Types"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Norms.DeterminantOneNorms](../Norms/DeterminantOneNorms.lean) · [Cocycle.FlagChoices](FlagChoices.lean) · [Cocycle.TropicalCocycles](TropicalCocycles.lean) · [Building.Types](../../Unitary/Building/Types.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Currents | 1 | [Cocycle/DiagonalCocycle](DiagonalCocycle.lean) → [Currents/LeafTiling](../Currents/LeafTiling.lean) |
 | Unitary | 1 | [Cocycle/TropicalCocycles](TropicalCocycles.lean) → [Building/Types](../../Unitary/Building/Types.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

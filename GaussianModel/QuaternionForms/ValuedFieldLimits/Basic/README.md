@@ -16,17 +16,45 @@ One exit from this directory is [TightFamilies](TightFamilies.lean), imported by
 
 [Basic/TightFamilies](TightFamilies.lean) → [Variety/Ultrapowers](../../../AllRanks/Variety/Ultrapowers.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TightFamilies.lean](TightFamilies.lean#L145) at line 145
+## Statement of `Limit.exists_gt_rks_lt`
 
-~~~lean
-protected theorem congr (h : Tight l a) (e : ∀ᶠ i in l, a i = b i) (k : Lies univ b := by exact Nominal.lies _) : Tight l b :=
-~~~
+In this directory, [Basic.WeakConvergenceOfLaws](WeakConvergenceOfLaws.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TightLimits.lean](TightLimits.lean#L152) at line 152
+- $( h : \mathsf{rks} \thinspace s \thinspace x \lt r )$
 
-~~~lean
-theorem exists_reindex {V : Ultrafilter κ} {f : κ → ι} (Λ : Lim V (fun j => E (f j)) F) (t : Tendsto f V U) :
-~~~
+The conclusion is
+
+$$
+\exists t \gt s , \mathsf{rks} \thinspace t \thinspace x \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Limit.exists_gt_rks_lt
+    (h : rks s x < r) :
+    ∃ t > s, rks t x < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TightFamilies"]
+    m1["WeakConvergenceOfLaws"]
+    m2["TightLimits"]
+    m3["TightFamilyRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.TightFamilies](TightFamilies.lean) · [Basic.WeakConvergenceOfLaws](WeakConvergenceOfLaws.lean) · [Basic.TightLimits](TightLimits.lean) · [Ultraproduct.TightFamilyRing](../Ultraproduct/TightFamilyRing.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ultraproduct | 3 | [Basic/TightLimits](TightLimits.lean) → [Ultraproduct/Main](../Ultraproduct/Main.lean) |
 | AllRanks | 2 | [Basic/TightFamilies](TightFamilies.lean) → [Variety/Ultrapowers](../../../AllRanks/Variety/Ultrapowers.lean) |
 | Length | 1 | [Basic/TightLimits](TightLimits.lean) → [Matrix/UltraproductLimit](../../Length/Matrix/UltraproductLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

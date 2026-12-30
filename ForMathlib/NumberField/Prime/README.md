@@ -16,17 +16,52 @@ One exit from this directory is [Counting](Counting.lean), imported by [LFunctio
 
 [Prime/Counting](Counting.lean) → [Artin/PrimeSums](../../LFunction/Artin/PrimeSums.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Counting.lean](Counting.lean#L110) at line 110
+## Statement of `exists_prime_mem_Ioc_sq`
 
-~~~lean
-@[simp] theorem mem_primesAbove {S : Finset ℕ} {v : HeightOneSpectrum (𝓞 K)} :
-~~~
+In this directory, [Prime.Counting](Counting.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weight.lean](Weight.lean#L65) at line 65
+- $( \mathsf{hx} : 100 \le x )$
 
-~~~lean
-theorem IsDedekindDomain.HeightOneSpectrum.nnord_le_of_mem_span
-~~~
+- $( \mathsf{le} : 4 \cdot B \le x )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{N} , q . \mathsf{Prime} \land ( q : \mathbb{R} ) \in \mathsf{Set} . \mathsf{Ioc} \thinspace x \thinspace ( x^{2} ) \land P \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_prime_mem_Ioc_sq
+    (hx : 100 ≤ x)
+    (le : 4 * B ≤ x) :
+    ∃ q : ℕ, q.Prime ∧ (q : ℝ) ∈ Set.Ioc x (x ^ 2) ∧ P q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["Counting"]
+    m2["MeanLogNorm"]
+    m3["ExceptionalPrimes"]
+    m4["PadicPoint"]
+    m5["PrimeSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NumberField.Order](../Order.lean) · [Prime.Counting](Counting.lean) · [House.MeanLogNorm](../House/MeanLogNorm.lean) · [Arithmetic.ExceptionalPrimes](../../Arithmetic/ExceptionalPrimes.lean) · [Prime.PadicPoint](PadicPoint.lean) · [Artin.PrimeSums](../../LFunction/Artin/PrimeSums.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximation | 1 | [Prime/Counting](Counting.lean) → [Approximation/Scale](../Approximation/Scale.lean) |
 | Discriminant | 1 | [Prime/Counting](Counting.lean) → [Discriminant/Bounds](../Discriminant/Bounds.lean) |
 | House | 1 | [Prime/PadicPoint](PadicPoint.lean) → [House/SmallResidue](../House/SmallResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

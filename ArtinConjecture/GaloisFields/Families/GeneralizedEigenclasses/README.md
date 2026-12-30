@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Patched
 
 [GeneralizedEigenclasses/Main](Main.lean) → [PatchedEigenspace/EigenCycle](../PatchedEigenspace/EigenCycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `eq_of_pts`
 
-~~~lean
-theorem generalizedEigenclasses_of_heckeComm_of_core (hH : HeckeComm) (hC : Core) : ScalarTowerHidaElementExists := generalizedEigenclasses_of_place_of_heckeComm_of_core plsOut hH hC
-~~~
+In this directory, [GeneralizedEigenclasses.EqualityAtPoints](EqualityAtPoints.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFibre.lean](GenericFibre.lean#L76) at line 76
+- $\lbrace a \thinspace b : H . \Lambda \rbrace$
 
-~~~lean
-theorem core_of (hG : GenericGeneralizedEigenclasses) (hS : Spec) : ArtinGalois.GeneralizedEigenclassMatrices.Core := by
-~~~
+- $( h : \forall x \in H . \mathsf{pts} , x \thinspace a = x \thinspace b )$
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_pts
+    {a b : H.Λ}
+    (h : ∀ x ∈ H.pts, x a = x b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EqualityAtPoints"]
+    m2["MatrixReduction"]
+    m3["GenericFibre"]
+    m4["HeckeCommutation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GeneralizedEigenclasses.Defs](Defs.lean) · [GeneralizedEigenclasses.EqualityAtPoints](EqualityAtPoints.lean) · [GeneralizedEigenclasses.MatrixReduction](MatrixReduction.lean) · [GeneralizedEigenclasses.GenericFibre](GenericFibre.lean) · [GeneralizedEigenclasses.HeckeCommutation](HeckeCommutation.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 2 | [GeneralizedEigenclasses/GenericFibre](GenericFibre.lean) → [EigenclassSpecialization/GenericFibre](../../HomologicalAlgebra/EigenclassSpecialization/GenericFibre.lean) |
 | HeckeAlgebras | 1 | [GeneralizedEigenclasses/Main](Main.lean) → [CochainOperators/Commutativity](../../HeckeAlgebras/CochainOperators/Commutativity.lean) |
 | PatchedEigenspace | 1 | [GeneralizedEigenclasses/Main](Main.lean) → [PatchedEigenspace/EigenCycle](../PatchedEigenspace/EigenCycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

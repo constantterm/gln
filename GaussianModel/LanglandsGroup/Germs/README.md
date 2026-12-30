@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/La
 
 [Germs/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `exists_path`
 
-~~~lean
-theorem theorem3_of_claims [KeepsPrimes] [KeepsSteps] [HasSteadyGenerators] [NoNewCovers] [CountablyMany] : Statement.FieldOfGerms := by
-~~~
+In this directory, [Germs.LipschitzPath](LipschitzPath.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldOfGerms.lean](FieldOfGerms.lean#L47) at line 47
+- $( \Theta : \mathsf{Integers} . \mathsf{Theta} \thinspace L )$
 
-~~~lean
-theorem nonempty_galExt (cover : IsCover 𝔽) (gen : thetaField 𝔽 ≤ (𝔽.field ⊓ constants L).adjoin A) :
-~~~
+The conclusion is
+
+$$
+\exists A , \mathsf{IsPath} \thinspace \Theta \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_path
+    (Θ : Integers.Theta L) :
+    ∃ A, IsPath Θ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Crossings.Main"]
+    m1["LipschitzPath"]
+    m2["ArithmeticCurve"]
+    m3["Covers"]
+    m4["Germs.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Crossings.Main](../../Foundations/Motives/Crossings/Main.lean) · [Germs.LipschitzPath](LipschitzPath.lean) · [GaloisCurves.ArithmeticCurve](../../Foundations/Motives/GaloisCurves/ArithmeticCurve.lean) · [GaloisCurves.Covers](../../Foundations/Motives/GaloisCurves/Covers.lean) · [Germs.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferCountabilityGerms.lean | 1 | [Germs/Main](Main.lean) → [LanglandsGroup/TransferCountabilityGerms](../TransferCountabilityGerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

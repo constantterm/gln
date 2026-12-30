@@ -16,17 +16,50 @@ One exit from this directory is [Part01](Part01.lean), imported by [Part24/Part0
 
 [Part04/Part01](Part01.lean) → [Part01/Part15](../../Part24/Part01/Part15.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L54) at line 54
+## Statement of `val_eq_one_and_mem_of_valuation_sub_one_lt`
 
-~~~lean
-theorem rootsOnDisc_of (lu : K.SmoothLayersFormModPower) (_ : B.H0') : RootsOnDisc := by
-~~~
+In this directory, [Part04.Part01](Part01.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L41) at line 41
+- $\lbrace h : F \rbrace$
 
-~~~lean
-theorem exists_Km_pow_eq_smul_of_h0P (H : dmH v D (fx _ T.af U) W s sA φ) (vc : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (ur : B.IsUnbranchedOverDisc T (τ.ker.map U.toSubgroup.subtype) U W) {γ : Qb p} (γ…
-~~~
+- $( \mathsf{hW} : R . \mathsf{valuation} \thinspace ( h - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+v \thinspace h = 1 \land h \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_one_and_mem_of_valuation_sub_one_lt
+    {h : F}
+    (hW : R.valuation (h - 1) < 1) :
+    v h = 1 ∧ h ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part01"]
+    m2["Part15"]
+    m3["Part11"]
+    m4["Part12"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Part04.Part03](Part03.lean) · [Part04.Part01](Part01.lean) · [Part01.Part15](../../Part24/Part01/Part15.lean) · [Section01.Part11](../../LemmasTwentyTwo/Section01/Part11.lean) · [Section01.Part12](../../LemmasTwentyTwo/Section01/Part12.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwentyTwo | 2 | [Part04/Part01](Part01.lean) → [Section01/Part11](../../LemmasTwentyTwo/Section01/Part11.lean) |
 | Part24 | 2 | [Part04/Part01](Part01.lean) → [Part01/Part15](../../Part24/Part01/Part15.lean) |
 | Part08.lean | 1 | [Part04/Part01](Part01.lean) → [LemmasTwentyThree/Part08](../Part08.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

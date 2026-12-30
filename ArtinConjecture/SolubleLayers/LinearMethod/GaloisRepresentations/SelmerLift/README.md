@@ -16,17 +16,42 @@ One exit from this directory is [Existence](Existence.lean), imported by [Linear
 
 [SelmerLift/Existence](Existence.lean) → [GaloisRepresentations/Deformation](../Deformation.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L10) at line 10
+## Statement of `exists_layer`
 
-~~~lean
-theorem SelmerModules.nonempty_lift (Y : SelmerModules X) : Nonempty Y.Lift := by
-~~~
+In this directory, [SelmerLift.EdgeCocycle](EdgeCocycle.lean#L180) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L22) at line 22
+The conclusion is
 
-~~~lean
-structure SelmerModules.Lift extends R.Main.LocalExt (Iwasawa X.Λ D.Γ) where
-~~~
+$$
+\exists N : D . \mathsf{Layer} , \forall g \in N . \mathsf{sub} , h \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_layer :
+    ∃ N : D.Layer, ∀ g ∈ N.sub, h g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["EdgeCocycle"]
+    m2["StalkDefs"]
+    m3["ProductModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SelmerLift.Descent](Descent.lean) · [SelmerLift.EdgeCocycle](EdgeCocycle.lean) · [Selmer.StalkDefs](../Selmer/StalkDefs.lean) · [FittingIdeals.ProductModules](../FittingIdeals/ProductModules.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 1 | [SelmerLift/EdgeCocycle](EdgeCocycle.lean) → [FittingIdeals/ProductModules](../FittingIdeals/ProductModules.lean) |
 | Freeness | 1 | [SelmerLift/Defs](Defs.lean) → [Freeness/BoundaryFibres](../Freeness/BoundaryFibres.lean) |
 | Selmer | 1 | [SelmerLift/Defs](Defs.lean) → [Selmer/Sections](../Selmer/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

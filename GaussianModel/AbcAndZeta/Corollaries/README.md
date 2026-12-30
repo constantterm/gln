@@ -16,11 +16,49 @@ One exit from this directory is [SerreUniformity/Uniformity](SerreUniformity/Uni
 
 [SerreUniformity/Uniformity](SerreUniformity/Uniformity.lean) → [Proof/SerreUniformityQuestion](../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SerreUniformity/Uniformity.lean](SerreUniformity/Uniformity.lean#L212) at line 212
+## Statement of `exists_trace_eq_zero_notMem`
 
-~~~lean
-theorem hasLargeImage_of_abcBound {F : Type} [Field F] [NumberField F]
-~~~
+In this subtree, [SerreUniformity.Hyperplanes](SerreUniformity/Hyperplanes.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hv} : v \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `lineTransporter`.
+
+The conclusion is
+
+$$
+\exists Z \notin \mathbf{N1} \thinspace p \thinspace v \thinspace w , Z . \mathsf{trace} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trace_eq_zero_notMem
+    (hv : v ≠ 0) :
+    ∃ Z ∉ lineTransporter p v w, Z.trace = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weight"]
+    m1["Hyperplanes"]
+    m2["LemmasPart03"]
+    m3["Intersection"]
+    m4["CongruentIsogeny"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AbelProblem.Weight](SerreUniformity/AbelProblem/Weight.lean) · [SerreUniformity.Hyperplanes](SerreUniformity/Hyperplanes.lean) · [Compatibility02.LemmasPart03](../../../ForMathlib/Compatibility02/LemmasPart03.lean) · [SerreUniformity.Intersection](SerreUniformity/Intersection.lean) · [SerreUniformity.CongruentIsogeny](SerreUniformity/CongruentIsogeny.lean)
 
 ## Subdirectories
 
@@ -44,5 +82,3 @@ theorem hasLargeImage_of_abcBound {F : Type} [Field F] [NumberField F]
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbcConjecture | 1 | [SerreUniformity/Uniformity](SerreUniformity/Uniformity.lean) → [Proof/SerreUniformityQuestion](../../../AbcConjecture/SerreUniformity/Proof/SerreUniformityQuestion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

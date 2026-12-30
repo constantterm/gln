@@ -16,17 +16,66 @@ One exit from this directory is [Lemmas/Part01](Lemmas/Part01.lean), imported by
 
 [Lemmas/Part01](Lemmas/Part01.lean) → [Main/Part03](../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part01.lean](Lemmas/Part01.lean#L37) at line 37
+## Statement of `m1_g`
 
-~~~lean
-theorem openCurveMarkedExtension_statement : OpenCurveMarkedExtension := openCurveMarkedExtension_holds
-~~~
+In this subtree, [Lemmas.Part04](Lemmas/Part04.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part04.lean](Lemmas/Part04.lean#L48) at line 48
+- $[ \mathsf{Pf} \thinspace Q ]$
 
-~~~lean
-theorem m1_of (gx : OpenCurveMarkedExtension) (gm : CurveTowers.T.GenusOneMotivicLemma) : M1 := fun q hq h2 H => gm q hq h2 fun p _ Ω Q _ _ _ _ _ _ _ _ M C r x h 𝓘 hp fe mc K κ E _ _ _ _ _ _ _ _ _ ι j π…
-~~~
+- $[ \mathsf{IsAlgClosed} \thinspace \Omega ]$
+
+- $\lbrace g \thinspace n : \mathbb{N} \rbrace$
+
+- $( S : \mathbf{N1} . \mathbf{N2} \thinspace p \thinspace g \thinspace n \thinspace Q )$
+
+$$
+( b : \mathbf{N3} \thinspace p \thinspace \lbrace p \rbrace \thinspace ( \mathsf{CuspGroups}_{4} \thinspace S ) \thinspace M \thinspace C \thinspace h )
+$$
+
+- $( f : A . \mathsf{G1} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `CuspidalExtension`, $\mathbf{N2}$ denotes `ProPSurfaceGroup`, $\mathbf{N3}$ denotes `IsHyperbolicCurveProGroup`.
+
+The conclusion is
+
+$$
+g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m1_g
+    [Pf Q]
+    [IsAlgClosed Ω]
+    {g n : ℕ}
+    (S : CuspidalExtension.ProPSurfaceGroup p g n Q)
+    (b : IsHyperbolicCurveProGroup p {p} (CuspGroups₄ S) M C h)
+    (f : A.G1 M) :
+    g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part04"]
+    m2["BadPlacesOverConstants"]
+    m3["Part05"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasTwo.Part01](../Part01.lean) · [Lemmas.Part04](Lemmas/Part04.lean) · [WeightCriterion.BadPlacesOverConstants](../../SurfaceGroupActions/WeightCriterion/BadPlacesOverConstants.lean) · [Statements.Part05](../Statements/Part05.lean) · [Main.Part03](../Part21/Main/Part03.lean)
 
 ## Subdirectories
 
@@ -54,5 +103,3 @@ theorem m1_of (gx : OpenCurveMarkedExtension) (gm : CurveTowers.T.GenusOneMotivi
 | --- | ---: | --- |
 | Part21 | 2 | [Lemmas/Part01](Lemmas/Part01.lean) → [Main/Part03](../Part21/Main/Part03.lean) |
 | Part20 | 1 | [Lemmas/Part01](Lemmas/Part01.lean) → [Lemmas/Part07](../Part20/Part03/Lemmas/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

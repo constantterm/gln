@@ -16,17 +16,49 @@ One exit from this directory is [Model](Model.lean), imported by [LinearMethod/A
 
 [FamilyModel/Model](Model.lean) → [Assembly/Part03](../../../SolubleLayers/LinearMethod/Assembly/Part03.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Model.lean](Model.lean#L10) at line 10
+## Statement of `gl_one_mul_entry`
 
-~~~lean
-def F_R_model : Prop := ∀ {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bz : ArtinSoluble.Z.Base B.p},
-~~~
+In a related module on the import path, [ModelHeckeData.StabilizerConjugation](../../Families/ModelHeckeData/StabilizerConjugation.lean#L53) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartnerBaseChange.lean](PartnerBaseChange.lean#L13) at line 13
+- $( U \thinspace V : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace R )$
 
-~~~lean
-def PartnerArch : Prop := ArtinSoluble.Main.LayerFamilies.Arch
-~~~
+The conclusion is
+
+$$
+( U \cdot V ) . \mathsf{val} \thinspace 0 \thinspace 0 = U . \mathsf{val} \thinspace 0 \thinspace 0 \cdot V . \mathsf{val} \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma gl_one_mul_entry
+    (U V : GL (Fin 1) R) :
+    (U * V).val 0 0 = U.val 0 0 * V.val 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCocycle"]
+    m1["StabilizerConjugation"]
+    m2["Model"]
+    m3["HeckePolynomial"]
+    m4["Cocycle"]
+    m5["InertiaAtSmallPlaces"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[FamilyModel.HeckeCocycle](HeckeCocycle.lean) · [ModelHeckeData.StabilizerConjugation](../../Families/ModelHeckeData/StabilizerConjugation.lean) · [FamilyModel.Model](Model.lean) · [FamilyModel.HeckePolynomial](HeckePolynomial.lean) · [ModelHeckeData.Cocycle](../../Families/ModelHeckeData/Cocycle.lean) · [DihedralInduction.InertiaAtSmallPlaces](../../GaloisRepresentations/DihedralInduction/InertiaAtSmallPlaces.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [FamilyModel/Model](Model.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | SolubleLayers | 2 | [FamilyModel/Model](Model.lean) → [AutomorphicFamilies/DataPropertiesAssembly](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/DataPropertiesAssembly.lean) |
 | FamilyModels | 1 | [FamilyModel/Model](Model.lean) → [FamilyModels/ModelFromMarkedPrimes](../FamilyModels/ModelFromMarkedPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BaseCoordinates](BaseCoordinates.lean), importe
 
 [Polarisation/BaseCoordinates](BaseCoordinates.lean) → [MainTheorem/ChoicesExist](../../MainTheorem/ChoicesExist.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseCoordinates.lean](BaseCoordinates.lean#L75) at line 75
+## Statement of `le_vol`
 
-~~~lean
-theorem eventually_isGrid : ∀ᶠ A in T.counted.models, (A.model.IsGrid 𝐟 ![𝐬] ∧ A.model.IsGrid 𝐬 ![𝐟]) ∧
-~~~
+In this directory, [Polarisation.Volumes](Volumes.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L270) at line 270
+- $( a : \mathsf{IsConvex} \thinspace A )$
 
-~~~lean
-theorem eventually (mu : u ∈ X.charted) (mv : v ∈ X.charted) (bu : X.Negligible (f + a) |u|) (bv : X.Negligible (f + a) |v|) (le : a ≤ c • |v|) :
-~~~
+The conclusion is
+
+$$
+0 \le X . \mathsf{vol} \thinspace ( A + s ) - X . \mathsf{vol} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_vol
+    (a : IsConvex A) :
+    0 ≤ X.vol (A + s) - X.vol A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealPolytopes"]
+    m1["Volumes"]
+    m2["SiuInequality"]
+    m3["ExcessVolume"]
+    m4["Main"]
+    m5["Volume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polarisation.RealPolytopes](RealPolytopes.lean) · [Polarisation.Volumes](Volumes.lean) · [Base.SiuInequality](../../Fibres/Base/SiuInequality.lean) · [Polytopes.ExcessVolume](../../Robustness/Polytopes/ExcessVolume.lean) · [Polarisation.Main](Main.lean) · [FirstMoment.Volume](../../NearSheaf/FirstMoment/Volume.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 1 | [Polarisation/Volumes](Volumes.lean) → [Square/NumericalDimension](../../FarBound/Wild/Square/NumericalDimension.lean) |
 | FibreTransport.lean | 1 | [Polarisation/Main](Main.lean) → [Boundary/FibreTransport](../FibreTransport.lean) |
 | MainTheorem | 1 | [Polarisation/BaseCoordinates](BaseCoordinates.lean) → [MainTheorem/ChoicesExist](../../MainTheorem/ChoicesExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

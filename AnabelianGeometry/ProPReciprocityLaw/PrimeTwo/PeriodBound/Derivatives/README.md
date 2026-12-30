@@ -16,17 +16,53 @@ One exit from this directory is [BoundedDenominators](BoundedDenominators.lean),
 
 [Derivatives/BoundedDenominators](BoundedDenominators.lean) → [PeriodBound/SmallDiscsOfSiegelSpace](../SmallDiscsOfSiegelSpace.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedDenominators.lean](BoundedDenominators.lean#L81) at line 81
+## Statement of `largest_bounds`
 
-~~~lean
-theorem derivativesAreBounded : DerivativesAreBounded := by
-~~~
+In this directory, [Derivatives.Valuation](Valuation.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralThetaJets.lean](IntegralThetaJets.lean#L58) at line 58
+- $( \mathsf{per} : \mathsf{Per} \thinspace N \thinspace \zeta \thinspace Z )$
 
-~~~lean
-theorem exists_isIntegral_two_pow_mul_torsionThetaJet (h : MumfordTateTateForms.LG.Std Φ K l) (le : RegK Φ K ≤ saturation R) :
-~~~
+- $( \mathsf{hN} : N \ne 0 )$
+
+- $( m )$
+
+The conclusion is
+
+$$
+v \thinspace ( Z \thinspace m \thinspace ( j \thinspace m ) \thinspace 0 ) \le C \land 1 \le C \cdot v \thinspace ( Z \thinspace m \thinspace ( j \thinspace m ) \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem largest_bounds
+    (per : Per N ζ Z)
+    (hN : N ≠ 0)
+    (m) :
+    v (Z m (j m) 0) ≤ C ∧ 1 ≤ C * v (Z m (j m) 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Valuation"]
+    m2["Connection"]
+    m3["LevelInvertible"]
+    m4["IntegralThetaJets"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TorsionTower.Defs](../../../../../AbelianVarieties/MumfordTate/TateForms/Families/TorsionTower/Defs.lean) · [Derivatives.Valuation](Valuation.lean) · [Derivatives.Connection](Connection.lean) · [TorsionTower.LevelInvertible](../../../../../AbelianVarieties/MumfordTate/TateForms/Families/TorsionTower/LevelInvertible.lean) · [Derivatives.IntegralThetaJets](IntegralThetaJets.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscsOfSiegelSpace.lean | 1 | [Derivatives/BoundedDenominators](BoundedDenominators.lean) → [PeriodBound/SmallDiscsOfSiegelSpace](../SmallDiscsOfSiegelSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

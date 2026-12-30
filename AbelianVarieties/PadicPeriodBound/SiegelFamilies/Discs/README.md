@@ -16,17 +16,45 @@ One exit from this directory is [FrameCocycle](FrameCocycle.lean), imported by [
 
 [Discs/FrameCocycle](FrameCocycle.lean) → [Varieties/Frames](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Frames.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrameCocycle.lean](FrameCocycle.lean#L162) at line 162
+## Statement of `P0_one`
 
-~~~lean
-theorem padic_period_map_transport_cocycle (hw : w ∈ Φ.T) (hg : Φ.Good io w) {γ δ : Mx g ℤ_[l]} (t : Tr Φ io z s γ) (u : Tr Φ io s w δ) :
-~~~
+In this directory, [Discs.Primitives](Primitives.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classes.lean](Classes.lean#L121) at line 121
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem seedJoin_of : SeedJoin := by
-~~~
+The conclusion is
+
+$$
+x \in Y . \mathsf{P0} \thinspace s \thinspace 1 \leftrightarrow x \in P \thinspace Y \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P0_one
+    {x} :
+    x ∈ Y.P0 s 1 ↔ x ∈ P Y s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["Primitives"]
+    m2["TaylorSums"]
+    m3["CupProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Discs.Logarithm](Logarithm.lean) · [Discs.Primitives](Primitives.lean) · [TaylorShifts.TaylorSums](../TaylorShifts/TaylorSums.lean) · [Discs.CupProduct](CupProduct.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | One.lean | 2 | [Discs/Klein](Klein.lean) → [SiegelFamilies/One](../One.lean) |
 | Parts | 2 | [Discs/FrameCocycle](FrameCocycle.lean) → [Parts/Part01](../Parts/Part01.lean) |
 | Assembly | 1 | [Discs/CupProduct](CupProduct.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

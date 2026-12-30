@@ -16,17 +16,45 @@ One exit from this directory is [AlgebraicTowerSlope](AlgebraicTowerSlope.lean),
 
 [EigenvalueSupport/AlgebraicTowerSlope](AlgebraicTowerSlope.lean) → [Block/SupportsClosed](../../../AllFields/EveryField/Analysis/Block/SupportsClosed.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicTowerSlope.lean](AlgebraicTowerSlope.lean#L9) at line 9
+## Statement of `integralPointHom_val`
 
-~~~lean
-theorem isSlope_ind_alg' (𝒱' : Weight D.N) {R : ℕ → Type} [∀ n, CommRing (R n)] (hp : ∀ n, IsNilpotent (p : R n))
-~~~
+In this directory, [EigenvalueSupport.LiftIndependencePoint](LiftIndependencePoint.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicTowerTest.lean](AlgebraicTowerTest.lean#L9) at line 9
+- $( a : B )$
 
-~~~lean
-theorem isTest_ind_alg' (𝒱' : Weight D.N) {R : ℕ → Type} [∀ n, CommRing (R n)] (hp : ∀ n, IsNilpotent (p : R n))
-~~~
+The conclusion is
+
+$$
+( \mathsf{gO} \thinspace b \thinspace m \thinspace a ) . 1 = b . f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralPointHom_val
+    (a : B) :
+    (gO b m a).1 = b.f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftIndependence<br/>BaseChange"]
+    m1["LiftIndependencePoint"]
+    m2["OperatorPushforward"]
+    m3["LiftIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EigenvalueSupport.LiftIndependenceBaseChange](LiftIndependenceBaseChange.lean) · [EigenvalueSupport.LiftIndependencePoint](LiftIndependencePoint.lean) · [PatchedComplexes.OperatorPushforward](../../../AllFields/EveryField/PatchedComplexes/OperatorPushforward.lean) · [EigenvalueSupport.LiftIndependence](LiftIndependence.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [EigenvalueSupport/AlgebraicTowerSlope](AlgebraicTowerSlope.lean) → [Block/SupportsClosed](../../../AllFields/EveryField/Analysis/Block/SupportsClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

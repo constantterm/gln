@@ -16,17 +16,58 @@ One exit from this directory is [BaseMap](BaseMap.lean), imported by [Families/H
 
 [GermAtOrigin/BaseMap](BaseMap.lean) → [HidaVanishing/OccurrenceInDegree](../HidaVanishing/OccurrenceInDegree.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseMap.lean](BaseMap.lean#L182) at line 182
+## Statement of `origin_m`
 
-~~~lean
-theorem lim_base (hS : WeightRingProperties) {χ : Arith D} (hμ : IsOfFinOrder χ.μ) {y : bT D c →+* Ql B.p}
-~~~
+In this directory, [GermAtOrigin.ChangeOfData](ChangeOfData.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L52) at line 52
+- $( \mathsf{hS} : \mathbf{N1} )$
 
-~~~lean
-theorem germAtOriginImplication_holds : GermAtOriginImplication := by
-~~~
+- $( c : \mathsf{Coef} \thinspace B )$
+
+- $\lbrace \chi : \mathsf{Arith} \thinspace D \rbrace$
+
+- $( h \mu : \chi . \mu = 1 )$
+
+Here $\mathbf{N1}$ denotes `WeightRingProperties`.
+
+The conclusion is
+
+$$
+( \forall \tau , \chi . m \thinspace \tau = 0 ) \land \forall v \thinspace x , \chi . \chi \thinspace v \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem origin_m
+    (hS : WeightRingProperties)
+    (c : Coef B)
+    {χ : Arith D}
+    (hμ : χ.μ = 1) :
+    (∀ τ, χ.m τ = 0) ∧ ∀ v x, χ.χ v x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseMap"]
+    m1["ChangeOfData"]
+    m2["DegreeOneTowers"]
+    m3["Implications"]
+    m4["HeckeIwasawaMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GermAtOrigin.BaseMap](BaseMap.lean) · [GermAtOrigin.ChangeOfData](ChangeOfData.lean) · [BaseChange.DegreeOneTowers](../../Assembly/BaseChange/DegreeOneTowers.lean) · [FamilyAssembly.Implications](../../Statements/FamilyAssembly/Implications.lean) · [GermAtOrigin.HeckeIwasawaMaps](HeckeIwasawaMaps.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GermAtOrigin/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | ClassicalPointSelection | 1 | [GermAtOrigin/BaseMap](BaseMap.lean) → [ClassicalPointSelection/FiniteOrderCharacter](../ClassicalPointSelection/FiniteOrderCharacter.lean) |
 | CyclicTwist | 1 | [GermAtOrigin/HeckeIwasawaMaps](HeckeIwasawaMaps.lean) → [CyclicTwist/BaseChangeInvariance](../CyclicTwist/BaseChangeInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

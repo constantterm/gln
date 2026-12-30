@@ -16,17 +16,54 @@ One exit from this directory is [CommutingEndomorphismGrowth](CommutingEndomorph
 
 [Temperedness/CommutingEndomorphismGrowth](CommutingEndomorphismGrowth.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutingEndomorphismGrowth.lean](CommutingEndomorphismGrowth.lean#L1845) at line 1845
+## Statement of `spherical_singleton_iff`
 
-~~~lean
-theorem spec : Spec := by
-~~~
+In this directory, [Temperedness.IsobaricTensorProducts](IsobaricTensorProducts.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalConverse.lean](GlobalConverse.lean#L586) at line 586
+- $\lbrace \pi : \mathsf{CF} \thinspace k \rbrace$
 
-~~~lean
-theorem formCoefficientToAllCoefficients_holds : FormCoefficientToAllCoefficients := by
-~~~
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\mathsf{SphI} \thinspace ( \lbrace \pi \rbrace : \mathsf{Isob} \thinspace k ) \thinspace v \leftrightarrow ( \pi . f . \mathsf{loc} \thinspace v ) . \mathsf{Sph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spherical_singleton_iff
+    {π : CF k}
+    {v : AutomorphicTensorProduct.Pl k} :
+    SphI ({π} : Isob k) v ↔ (π.f.loc v).Sph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaassForms"]
+    m1["IsobaricTensorProducts"]
+    m2["JordanChains"]
+    m3["GrunwaldPrimeDegree"]
+    m4["HeckeCharacterAction"]
+    m5["Ramanujan"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorProduct.MaassForms](../TensorProduct/MaassForms.lean) · [Temperedness.IsobaricTensorProducts](IsobaricTensorProducts.lean) · [TensorProducts.JordanChains](../TensorProducts/JordanChains.lean) · [CyclicExtensions.GrunwaldPrimeDegree](../../ClassFieldTheory/CyclicExtensions/GrunwaldPrimeDegree.lean) · [SolubleTransfers.HeckeCharacterAction](../SolubleTransfers/HeckeCharacterAction.lean) · [IsobaricTwists.Ramanujan](../IsobaricTwists/Ramanujan.lean)
 
 ## Files here
 
@@ -78,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 14 | [Temperedness/CommutingEndomorphismGrowth](CommutingEndomorphismGrowth.lean) → [CuspForms/Main](../../Assembly/CuspForms/Main.lean) |
 | LFunctions | 9 | [Temperedness/AsaiFactors](AsaiFactors.lean) → [Asai/Statement02](../../LFunctions/Asai/Statement02.lean) |
 | RamanujanInfinitePlaces | 9 | [Temperedness/AlmostSquareIntegrable](AlmostSquareIntegrable.lean) → [RamanujanInfinitePlaces/CyclicSubspaces](../RamanujanInfinitePlaces/CyclicSubspaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

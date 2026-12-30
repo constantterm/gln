@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MonodromyGroup/C
 
 [Equidistribution/Main](Main.lean) → [Cover/Quotient](../Cover/Quotient.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L141) at line 141
+## Statement of `val_below`
 
-~~~lean
-theorem Frobenius.IsCover.equidistributed (base : G.HasBaseCurve P) (h : V.IsCover G 𝓠) :
-~~~
+In this directory, [Equidistribution.ClosedSetBound](ClosedSetBound.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedSetBound.lean](ClosedSetBound.lean#L50) at line 50
+- $\lbrace s : \mathbb{R} \rbrace$
 
-~~~lean
-theorem low_of_isClosed (base : G.HasBaseCurve P) (h : V.IsCover G 𝓠) (closed : IsClosed C) :
-~~~
+- $( h : s \in \mathsf{Icc} \thinspace 0 \thinspace 1 )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( G . \mathsf{uniform} . \mathsf{below} \thinspace s ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_below
+    {s : ℝ}
+    (h : s ∈ Icc 0 1) :
+    val (G.uniform.below s) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Means"]
+    m1["ClosedSetBound"]
+    m2["Semistable"]
+    m3["ConstantSubspaces"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Equidistribution.Means](Means.lean) · [Equidistribution.ClosedSetBound](ClosedSetBound.lean) · [Equidistribution.Semistable](Semistable.lean) · [Subquotient.ConstantSubspaces](../../Ground/Subquotient/ConstantSubspaces.lean) · [Equidistribution.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 1 | [Equidistribution/Main](Main.lean) → [Cover/Quotient](../Cover/Quotient.lean) |
 | Galois | 1 | [Equidistribution/Main](Main.lean) → [Galois/Haar](../Galois/Haar.lean) |
 | Main.lean | 1 | [Equidistribution/Main](Main.lean) → [MonodromyGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

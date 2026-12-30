@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [FontaineMazur/Ga
 
 [GaussianStairs/Defs](Defs.lean) → [Gaussian/Main](../../Gaussian/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L14) at line 14
+## Statement of `Fits.le`
 
-~~~lean
-structure Stairs (W : Bundle Λ) (P : PrimeDepths Λ) where
-~~~
+In this directory, [GaussianStairs.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dual.lean](Dual.lean#L14) at line 14
+- $( h : \mathsf{Fits} \thinspace n \thinspace l )$
 
-~~~lean
-theorem isOpposite_dual (d : Dual W W') {x y : RealFiltration W.Sub} (h : IsOpposite x y) :
-~~~
+The conclusion is
+
+$$
+n \le 1 / \mathsf{log} \thinspace 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fits.le
+    (h : Fits n l) :
+    n ≤ 1 / log 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianStairs.Defs"]
+    m1["Basic"]
+    m2["Fold"]
+    m3["Product"]
+    m4["Span.Defs"]
+    m5["TailFamily.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianStairs.Defs](Defs.lean) · [GaussianStairs.Basic](Basic.lean) · [WeilPairing.Fold](../../WeilPairing/Fold.lean) · [Pairing.Product](../../Ground/Pairing/Product.lean) · [Span.Defs](../Span/Defs.lean) · [TailFamily.Defs](../TailFamily/Defs.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main02.lean | 1 | [GaussianStairs/Dual](Dual.lean) → [BaseCurve/Main02](../Main02.lean) |
 | Span | 1 | [GaussianStairs/Basic](Basic.lean) → [Span/Defs](../Span/Defs.lean) |
 | TailFamily | 1 | [GaussianStairs/Basic](Basic.lean) → [TailFamily/Defs](../TailFamily/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

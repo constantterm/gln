@@ -16,17 +16,51 @@ One exit from this directory is [RiemannRochSpaces](RiemannRochSpaces.lean), imp
 
 [GenericPoint/RiemannRochSpaces](RiemannRochSpaces.lean) → [Shafarevich/DeuringReduction](../Shafarevich/DeuringReduction.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L69) at line 69
+## Statement of `mem_place_of_mem_adjoin`
 
-~~~lean
-theorem valuation_gt_of_notMem_riemannRochSpace_sub_single {E : HDiv k F} {Q : HPlace k F} {h : F} (h1 : h ∈ LSp E)
-~~~
+In this directory, [GenericPoint.FinitelyGeneratedAlgebra](FinitelyGeneratedAlgebra.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L37) at line 37
+- $( Q : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem isFunField_of_finiteDimensional₅ [IsAlgClosed k] [FiniteDimensional F F₁] (hF : IsFunField k F) :
-~~~
+- $( s : \mathsf{Set} \thinspace F )$
+
+- $( \mathsf{hs} : \forall x \in s , x \in Q . 1 )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Algebra} . \mathsf{adjoin} \thinspace k \thinspace s , a \in Q . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_place_of_mem_adjoin
+    (Q : HPlace k F)
+    (s : Set F)
+    (hs : ∀ x ∈ s, x ∈ Q.1) :
+    ∀ a ∈ Algebra.adjoin k s, a ∈ Q.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpaces"]
+    m1["FinitelyGeneratedAlgebra"]
+    m2["Evaluation"]
+    m3["AlgebraProperties"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenericPoint.RiemannRochSpaces](RiemannRochSpaces.lean) · [GenericPoint.FinitelyGeneratedAlgebra](FinitelyGeneratedAlgebra.lean) · [GenericPoint.Evaluation](Evaluation.lean) · [GenericPoint.AlgebraProperties](AlgebraProperties.lean)
 
 ## Files here
 
@@ -84,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPlaces | 2 | [GenericPoint/FiniteExtension](FiniteExtension.lean) → [FixedPlaces/GenusExists](../FixedPlaces/GenusExists.lean) |
 | KummerGenus | 2 | [GenericPoint/FiniteExtension](FiniteExtension.lean) → [KummerGenus/RootsFixedLemmas](../KummerGenus/RootsFixedLemmas.lean) |
 | MovingPoint | 2 | [GenericPoint/Main](Main.lean) → [MovingPoint/GenericStep](../MovingPoint/GenericStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

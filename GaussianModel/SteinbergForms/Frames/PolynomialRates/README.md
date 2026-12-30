@@ -16,17 +16,49 @@ One exit from this directory is [HolderFunctions](HolderFunctions.lean), importe
 
 [PolynomialRates/HolderFunctions](HolderFunctions.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HolderFunctions.lean](HolderFunctions.lean#L76) at line 76
+## Statement of `Fills.map`
 
-~~~lean
-theorem exists_tiled_cell {α : Profile G} (q : t.Pos) (e : 0 < ε) (b : v.field B) (h : ∀ᶠ ψ in G.plateau t, v.acts ψ B B ≤ ε) (a : tsupport α ⊆ S.nhd)
-~~~
+In this directory, [PolynomialRates.PolynomialWidth](PolynomialWidth.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialWidth.lean](PolynomialWidth.lean#L185) at line 185
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem HasRates.hasPolynomialWidth_sys {X : K.Sub Unit} (h : v.HasRates (j · X)) (a : ∀ s, v.field (j s X)) (pos : 0 < exc ⊤ X) : v.HasPolynomialWidth fun s => sys ⊤ (j s X) := by
-~~~
+The conclusion is
+
+$$
+v . \mathsf{Fills} \thinspace T \thinspace \delta \thinspace A \to v . \mathsf{Fills} \thinspace T \thinspace ( 5 \cdot \delta ) \thinspace ( A . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fills.map
+    (f : Mat ι κ) :
+    v.Fills T δ A → v.Fills T (5 * δ) (A.map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PolynomialWidth"]
+    m2["BoundedWidth"]
+    m3["Vanishing"]
+    m4["HolderFunctions"]
+    m5["SizeFormulation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolynomialRates.Defs](Defs.lean) · [PolynomialRates.PolynomialWidth](PolynomialWidth.lean) · [RationalTowers.BoundedWidth](../RationalTowers/BoundedWidth.lean) · [Variety.Vanishing](../../Variety/Vanishing.lean) · [PolynomialRates.HolderFunctions](HolderFunctions.lean) · [Rotations.SizeFormulation](../../Model/RationalFrames/TowerProperties/Rotations/SizeFormulation.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Model | 2 | [PolynomialRates/HolderFunctions](HolderFunctions.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) |
 | RationalTowers | 2 | [PolynomialRates/Main](Main.lean) → [RationalTowers/Main](../RationalTowers/Main.lean) |
 | ThickPoints | 1 | [PolynomialRates/Defs](Defs.lean) → [ThickPoints/Conjugates](../ThickPoints/Conjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

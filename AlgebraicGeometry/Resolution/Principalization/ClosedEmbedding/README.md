@@ -16,17 +16,55 @@ One exit from this directory is [ClosedEmbeddingCodim](ClosedEmbeddingCodim.lean
 
 [ClosedEmbedding/ClosedEmbeddingCodim](ClosedEmbeddingCodim.lean) → [Resolution/KollarPrincipalization](../../Resolution/KollarPrincipalization.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedEmbeddingCodim.lean](ClosedEmbeddingCodim.lean#L423) at line 423
+## Statement of `dimShift_mono`
 
-~~~lean
-theorem closedEmbeddingCompat (B : AlgorithmRules.{u}) (hB : B.Correct) :
-~~~
+In this directory, [ClosedEmbedding.CoverGeom](CoverGeom.lean#L571) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverEmbedding.lean](CoverEmbedding.lean#L499) at line 499
+- $\lbrace a \thinspace b : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem contactIdeal_eq_imageIdeal_starFactor (C : CoverDatum p τ I c)
-~~~
+- $( \mathsf{hab} : a \le b )$
+
+- $( \mathsf{hb} : b \lt \top )$
+
+The conclusion is
+
+$$
+\mathsf{dimShift} \thinspace a \le \mathsf{dimShift} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dimShift_mono
+    {a b : WithBot ℕ∞}
+    (hab : a ≤ b)
+    (hb : b < ⊤) :
+    dimShift a ≤ dimShift b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlowupBasic"]
+    m1["CoverGeom"]
+    m2["ChartGeom"]
+    m3["SNC"]
+    m4["ClosedEmbeddingCodim"]
+    m5["CoverCodim"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blowup.BlowupBasic](../../Blowup/BlowupBasic.lean) · [ClosedEmbedding.CoverGeom](CoverGeom.lean) · [Coordinates.ChartGeom](../../Coordinates/ChartGeom.lean) · [Coordinates.SNC](../../Coordinates/SNC.lean) · [ClosedEmbedding.ClosedEmbeddingCodim](ClosedEmbeddingCodim.lean) · [ClosedEmbedding.CoverCodim](CoverCodim.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [ClosedEmbedding/StrictTransformClosedImmersion](StrictTransformClosedImmersion.lean) → [Descent/ChartPushforward](../../Descent/ChartPushforward.lean) |
 | Charts | 1 | [ClosedEmbedding/CoverEmbedding](CoverEmbedding.lean) → [Charts/BlowupTotalTransform](../../Charts/BlowupTotalTransform.lean) |
 | DivisorReduction | 1 | [ClosedEmbedding/AmbientTowerFlatBaseChange](AmbientTowerFlatBaseChange.lean) → [DivisorReduction/DivisorRedHardAssembly](../DivisorReduction/DivisorRedHardAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

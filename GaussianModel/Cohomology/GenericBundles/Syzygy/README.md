@@ -16,17 +16,47 @@ One exit from this directory is [Hilbert](Hilbert.lean), imported by [State/Rest
 
 [Syzygy/Hilbert](Hilbert.lean) → [Restriction/Resolutions](../../State/Restriction/Resolutions.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hilbert.lean](Hilbert.lean#L99) at line 99
+## Statement of `part_zero`
 
-~~~lean
-theorem Stage.exists_chain (S : Stage k σ) :
-~~~
+In this directory, [Syzygy.Hilbert](Hilbert.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Koszul.lean](Koszul.lean#L37) at line 37
+- $( p : A )$
 
-~~~lean
-theorem boundary_exact (u : Face r (n + 1) → MvPolynomial (Fin (r + 1)) k) (h : u ᵥ* boundary k r n = 0) (z : n = 0 → ∀ a, constantCoeff (u a) = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{part} \thinspace 0 \thinspace p = C \thinspace ( \mathsf{constantCoeff} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_zero
+    (p : A) :
+    part 0 p = C (constantCoeff p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteResolution"]
+    m1["Hilbert"]
+    m2["Resolutions"]
+    m3["Graded"]
+    m4["FlatComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Free.FiniteResolution](../../../Ramanujan/Module/Free/FiniteResolution.lean) · [Syzygy.Hilbert](Hilbert.lean) · [Restriction.Resolutions](../../State/Restriction/Resolutions.lean) · [Restriction.Graded](../../State/Restriction/Graded.lean) · [Free.FlatComplexes](../../../Ramanujan/Module/Free/FlatComplexes.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | State | 2 | [Syzygy/Hilbert](Hilbert.lean) → [Restriction/Resolutions](../../State/Restriction/Resolutions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

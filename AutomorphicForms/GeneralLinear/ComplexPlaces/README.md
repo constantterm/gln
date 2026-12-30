@@ -16,17 +16,49 @@ One exit from this directory is [SeparatingRootCounts](SeparatingRootCounts.lean
 
 [ComplexPlaces/SeparatingRootCounts](SeparatingRootCounts.lean) → [ComplexPlaces/Separation](../Proofs/ComplexPlaces/Separation.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SeparatingRootCounts.lean](SeparatingRootCounts.lean#L13) at line 13
+## Statement of `conjGL_conjGL₇`
 
-~~~lean
-def Fre {F : Type} [Field F] [NumberField F] (V : Finset (Pl F)) (fd : Pl F → ℕ) (c : Pl F → ℂ) : Prop := (∀ u, ‖c u‖ = 1) ∧ ∀ u ∈ V, ∀ u' ∈ V, u ≠ u' → ¬ IsOfFinOrder (c u ^ fd u' / c u' ^ fd u)
-~~~
+In a related module on the import path, [ComplexPlaces.EntrywiseConjugate](../Proofs/ComplexPlaces/EntrywiseConjugate.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacters.lean](InfinitesimalCharacters.lean#L11) at line 11
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-def ArU {K : Type} [Field K] [NumberField K] (A' : UniformInfinitePlaces K ℂ (InfinitePlace K)) : Prop := ∀ (n : ℕ) (w : InfinitePlace K) (e : w.Completion ≃+* ℂ),
-~~~
+The conclusion is
+
+$$
+\mathsf{cjG} \thinspace n \thinspace ( \mathsf{cjG} \thinspace n \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjGL_conjGL₇
+    (x : GL (Fin n) ℂ) :
+    cjG n (cjG n x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfinitesimalCharacters"]
+    m1["EntrywiseConjugate"]
+    m2["WeakProductsAndTheta"]
+    m3["CMComparison"]
+    m4["Statement"]
+    m5["Unramified<br/>HeckeCharacters"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[ComplexPlaces.InfinitesimalCharacters](InfinitesimalCharacters.lean) · [ComplexPlaces.EntrywiseConjugate](../Proofs/ComplexPlaces/EntrywiseConjugate.lean) · [ArchimedeanConverse.WeakProductsAndTheta](../ArchimedeanConverse/WeakProductsAndTheta.lean) · [ArchimedeanParameters.CMComparison](../ArchimedeanParameters/CMComparison.lean) · [TemperedProducts.Statement](../TemperedProducts/Statement.lean) · [ProductsFromTransfers.UnramifiedHeckeCharacters](../ProductsFromTransfers/UnramifiedHeckeCharacters.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 1 | [ComplexPlaces/InfinitesimalCharacters](InfinitesimalCharacters.lean) → [SolubleFields/ConverseSteps](../NumberFields/AutomorphicForms/SolubleFields/ConverseSteps.lean) |
 | ProductsFromTransfers | 1 | [ComplexPlaces/InfinitesimalCharacters](InfinitesimalCharacters.lean) → [ProductsFromTransfers/UnramifiedHeckeCharacters](../ProductsFromTransfers/UnramifiedHeckeCharacters.lean) |
 | RationalPlaces | 1 | [ComplexPlaces/InfinitesimalCharacters](InfinitesimalCharacters.lean) → [RationalPlaces/Statement](../RationalPlaces/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

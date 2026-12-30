@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [Ideal/Main](Main.lean) → [Cover/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `nonneg`
 
-~~~lean
-theorem HasWeakCurve.exists_freeBumps (h : HasWeakCurve G V) :
-~~~
+In this directory, [Ideal.Sheaf](Sheaf.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-def outside (r : ℝ) (c : ℝ → ℝ) : Pt K → ℝ := {x : Pt K | r ≤ dist x.sheet 1}.indicator (base c)
-~~~
+$$
+0 \le \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg :
+    0 ≤ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonLeftFactor"]
+    m1["Sheaf"]
+    m2["Basic"]
+    m3["Operations"]
+    m4["Product"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ideal.CommonLeftFactor](CommonLeftFactor.lean) · [Ideal.Sheaf](Sheaf.lean) · [Divisor.Basic](../Divisor/Basic.lean) · [WeakCurve.Operations](../WeakCurve/Operations.lean) · [Ideal.Product](Product.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Ideal/Main](Main.lean) → [Cover/Main](../Main.lean) |
 | Sections | 1 | [Ideal/Defs](Defs.lean) → [Sections/Divisors](../Sections/Divisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

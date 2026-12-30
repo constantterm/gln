@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [Part06/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `mem_geometric_galois_iff_restrict_eq_one`
 
-~~~lean
-theorem curveOfWeightsNoFiniteOrbit_of_markedNormalForm (nd : MarkedNormalForm) (ky : ExistsCurveFibreOfWeights) (gy : GeometricOfCurveFibre) : CurveOfWeightsNoFiniteOrbit := by
-~~~
+In a related module on the import path, [WeightsAtPoint.TwoFormsOfWeights](../WeightsAtPoint/TwoFormsOfWeights.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( e : E )$
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`.
+
+The conclusion is
+
+$$
+\pi \thinspace e \in \mathbf{N1} . \mathsf{Ge} \thinspace F \leftrightarrow r \thinspace e = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_geometric_galois_iff_restrict_eq_one
+    (e : E) :
+    π e ∈ ProPGrothendieck.Ge F ↔ r e = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleDefs"]
+    m1["TwoFormsOfWeights"]
+    m2["Part06.Main"]
+    m3["FramesAnd<br/>Derivations.Main"]
+    m4["NormaliserConditions"]
+    m5["WeightsAtPoint.Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [WeightsAtPoint.TwoFormsOfWeights](../WeightsAtPoint/TwoFormsOfWeights.lean) · [Part06.Main](Main.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean) · [HigherDimensionalBase.NormaliserConditions](../../SurfaceGroupActions/HigherDimensionalBase/NormaliserConditions.lean) · [WeightsAtPoint.Main](../WeightsAtPoint/Main.lean)
 
 ## Files here
 
@@ -45,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FramesAndDerivations | 1 | [Part06/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

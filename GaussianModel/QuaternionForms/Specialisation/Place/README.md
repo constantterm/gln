@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Place/Main](Main.lean) → [Completion/Defs](../../Completion/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EntireBases.lean](EntireBases.lean#L139) at line 139
+## Statement of `exists_coimage`
 
-~~~lean
-theorem CSubring.exists_conj (l : entire L ≤ R) (h : p ∈ R) (i : p * p = p) : ∃ u : Lˣ, ↑u ∈ R ∧ ↑u⁻¹ ∈ R ∧ u * p * ↑u⁻¹ ∈ consts L :=
-~~~
+In this directory, [Place.Basis](Basis.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleRank.lean](PoleRank.lean#L231) at line 231
+- $( a : L )$
 
-~~~lean
-theorem pol_tensor_idem (h : a ⫫ p) (f : p ∈ z.finite) (i : p * p = p) : z.pol (a * p) = z.pol a * ‖p‖ := by
-~~~
+The conclusion is
+
+$$
+\exists q \in R , a \cdot q = a \land \exists y , q = y \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coimage
+    (a : L) :
+    ∃ q ∈ R, a * q = a ∧ ∃ y, q = y * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Basis"]
+    m2["Defs"]
+    m3["Results"]
+    m4["Fractions"]
+    m5["PartialActions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rings.Main](../../Rings/Main.lean) · [Place.Basis](Basis.lean) · [Specialisation.Defs](../Defs.lean) · [GenericMaps.Results](../../ValuedField/GenericMaps/Results.lean) · [Place.Fractions](Fractions.lean) · [ModeratePlaces.PartialActions](../../../AllRanks/ModeratePlaces/PartialActions.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [Place/Main](Main.lean) → [Completion/Defs](../../Completion/Defs.lean) |
 | GlobalCurve | 1 | [Place/Main](Main.lean) → [GlobalCurve/Defs](../../GlobalCurve/Defs.lean) |
 | Points | 1 | [Place/Main](Main.lean) → [Points/Matrix](../Points/Matrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [ConstantTermLift/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `taylorCoeff_zero_eq_zc_constantCoeff`
 
-~~~lean
-theorem lt_main (p : ℕ) [Fact p.Prime] : Lft_Cut p := by
-~~~
+In this directory, [ConstantTermLift.LatticeFactorisation](LatticeFactorisation.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTermEigenvectors.lean](ConstantTermEigenvectors.lean#L78) at line 78
+- $( f : \mathbf{N1} \thinspace p \thinspace h )$
 
-~~~lean
-theorem senOperator_origin_on_eigenvector (hp3 : 3 ≤ p) (hJ : ThetaEigenvalueOnJets p) {d e : ℕ} {act : OpenInertiaAction p (d + 1 + e)} {c up U T}
-~~~
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `padicSeriesTaylorCoeff`, $\mathbf{N3}$ denotes `_`, $\mathbf{N4}$ denotes `GaussFieldAbelConverse`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N3} [ p ] ) \thinspace f \thinspace 0 = \mathbf{N4} . \mathsf{zc} \thinspace p \thinspace ( \mathsf{constantCoeff} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem taylorCoeff_zero_eq_zc_constantCoeff
+    (f : padicIntMvPowerSeries p h) :
+    padicSeriesTaylorCoeff p (0 : Fin h → ℂ_[p]) f 0 = GaussFieldAbelConverse.zc p (constantCoeff f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["LatticeFactorisation"]
+    m2["Derivative"]
+    m3["Substitution"]
+    m4["ConstantTermEigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [ConstantTermLift.LatticeFactorisation](LatticeFactorisation.lean) · [KummerModule.Derivative](../../SenOperatorRankOne/KummerModule/Derivative.lean) · [FoxCalculus.Substitution](../../OpenGroupSplitting/FoxCalculus/Substitution.lean) · [ConstantTermLift.ConstantTermEigenvectors](ConstantTermEigenvectors.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 1 | [ConstantTermLift/ConstantTermEigenvectors](ConstantTermEigenvectors.lean) → [SenMatrixAtOrigin/ConstantTerms](../../CompleteCurvesLocalTheorem/SenMatrixAtOrigin/ConstantTerms.lean) |
 | GenusBound | 1 | [ConstantTermLift/ConstantTermEigenvectors](ConstantTermEigenvectors.lean) → [WeightOneConstantTerms/Recovery](../../GenusBound/WeightOneConstantTerms/Recovery.lean) |
 | Nonpersistence | 1 | [ConstantTermLift/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

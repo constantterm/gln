@@ -16,17 +16,44 @@ One exit from this directory is [Existence](Existence.lean), imported by [EveryF
 
 [HolomorphicForms/Existence](Existence.lean) → [Companions/TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L25) at line 25
+## Statement of `cochainsVanishingFrom_zero`
 
-~~~lean
-theorem exists_forms' (𝔈 : Curve p) (γ : Path 𝒯 t C m) (pt : IsPoint ι) {r : MatRep K.fixingSubgroup (Fin N) Λ} {w 𝔰} (cont : r.Cont Λ)
-~~~
+In this directory, [HolomorphicForms.CoordinateFiltration](CoordinateFiltration.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [GenericBound.lean](GenericBound.lean#L22) at line 22
+Here $\mathbf{N1}$ denotes `cochainsVanishingFrom`.
 
-~~~lean
-theorem generic_bound {σ : Type} [Fintype σ] [DecidableEq σ] (γ : Path 𝒯 t C m) {ι : Λ →+* C} (pt : IsPoint ι) {Fr : Blk.Frame K}
-~~~
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace 0 : \mathsf{Submodule} \thinspace k \thinspace ( \Gamma \to \mathsf{Fin} \thinspace N \to k ) ) = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cochainsVanishingFrom_zero :
+    (cochainsVanishingFrom 0 : Submodule k (Γ → Fin N → k)) = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericDefs"]
+    m1["CoordinateFiltration"]
+    m2["GenericBound"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HolomorphicForms.GenericDefs](GenericDefs.lean) · [HolomorphicForms.CoordinateFiltration](CoordinateFiltration.lean) · [HolomorphicForms.GenericBound](GenericBound.lean) · [HolomorphicForms.Existence](Existence.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [HolomorphicForms/Existence](Existence.lean) → [Companions/TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

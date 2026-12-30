@@ -16,17 +16,45 @@ One exit from this directory is [DiscCentres](DiscCentres.lean), imported by [Ri
 
 [RiemannRochSpaces/DiscCentres](DiscCentres.lean) → [TwoVariableSeries/Main](../../RigidGeometry/TwoVariableSeries/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscCentres.lean](DiscCentres.lean#L9) at line 9
+## Statement of `deg_centreDivisor`
 
-~~~lean
-theorem GdQ_holds : GdQ := by
-~~~
+In this directory, [RiemannRochSpaces.DegreeHom](DegreeHom.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L8) at line 8
+- $( \mathsf{hd} : \forall V : \mathsf{HPlace} \thinspace \Omega \thinspace F^{\prime} , V . \mathsf{deg} = 1 )$
 
-~~~lean
-theorem systemDivisors_of_seriesPoles (hLm : RiemannRochSpaceSeriesPoles) (hQ : GdQ) : Gd := by
-~~~
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{D0} \thinspace X^{\prime} ) = r^{\prime} + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_centreDivisor
+    (hd : ∀ V : HPlace Ω F', V.deg = 1) :
+    HDiv.deg (D0 X') = r' + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DegreeHom"]
+    m2["PrincipalDegreeZero"]
+    m3["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannRochSpaces.Statement](Statement.lean) · [RiemannRochSpaces.DegreeHom](DegreeHom.lean) · [RiemannRoch.PrincipalDegreeZero](../Curves/RiemannRoch/PrincipalDegreeZero.lean) · [RiemannRochSpaces.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 6 | [RiemannRochSpaces/DiscCentres](DiscCentres.lean) → [TwoVariableSeries/Main](../../RigidGeometry/TwoVariableSeries/Main.lean) |
 | CorrespondencePeriods | 1 | [RiemannRochSpaces/PolarCoefficients](PolarCoefficients.lean) → [CorrespondencePeriods/PrescribedPoles](../CorrespondencePeriods/PrescribedPoles.lean) |
 | RegularFunctions | 1 | [RiemannRochSpaces/ValuationCriterion](ValuationCriterion.lean) → [RegularFunctions/ValueAtPlace](../RegularFunctions/ValueAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

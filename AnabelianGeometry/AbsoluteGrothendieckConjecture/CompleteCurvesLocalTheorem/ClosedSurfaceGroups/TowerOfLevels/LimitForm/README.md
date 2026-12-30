@@ -16,17 +16,49 @@ One exit from this directory is [ConjugatePoints](ConjugatePoints.lean), importe
 
 [LimitForm/ConjugatePoints](ConjugatePoints.lean) → [LimitForm/ConjugatePoints](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/LimitForm/ConjugatePoints.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L354) at line 354
+## Statement of `towerClassLimits_transport_map_iff`
 
-~~~lean
-theorem conjugate_mem_limitPoints (hI : In p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+In this directory, [LimitForm.ConjugatePoints](ConjugatePoints.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L257) at line 257
+- $( x : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem exists_normalised_approximant_chowForm (hI : In p) {X : Ctx p} {A : Arith X.toBase} (hG : G0 X) (Φ : Fam A) (l t : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{z1} . \mathsf{Cl} \thinspace ( t . \mathsf{map} \thinspace x ) \leftrightarrow z . \mathsf{Cl} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerClassLimits_transport_map_iff
+    (x : z.G.CC) :
+    z1.Cl (t.map x) ↔ z.Cl x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["ConjugatePoints"]
+    m2["DetectingSubgroup"]
+    m3["ScalingLemmas"]
+    m4["Existence"]
+    m5["NoBasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Notation](../Statements/Notation.lean) · [LimitForm.ConjugatePoints](ConjugatePoints.lean) · [Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [Tower.ScalingLemmas](../Tower/ScalingLemmas.lean) · [LimitForm.Existence](Existence.lean) · [LimitForm.NoBasePoints](NoBasePoints.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 2 | [LimitForm/ApproximantHyperplanes](ApproximantHyperplanes.lean) → [Tower/Main](../Tower/Main.lean) |
 | Persistence | 1 | [LimitForm/Defs](Defs.lean) → [Persistence/EtaBound](../Persistence/EtaBound.lean) |
 | TowerClasses | 1 | [LimitForm/ConjugatePoints](ConjugatePoints.lean) → [TowerClasses/TransportChains](../TowerClasses/TransportChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

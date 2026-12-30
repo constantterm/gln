@@ -16,17 +16,44 @@ One exit from this directory is [LocalNorms](LocalNorms.lean), imported by [Iwah
 
 [HaarModulus/LocalNorms](LocalNorms.lean) → [Conjugation/ConjugateCharacters](../../IwahoriForms/Conjugation/ConjugateCharacters.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalNorms.lean](LocalNorms.lean#L61) at line 61
+## Statement of `main`
 
-~~~lean
-theorem norm_pow (B : AdeleComponentProperties k) (v : Pl k) (x : v.adicCompletion k) (hx : x ≠ 0) : ∃ j : ℤ, ‖x‖ = q v ^ (-j) := by
-~~~
+In this directory, [HaarModulus.Main](Main.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [MixedSpaceVolume.lean](MixedSpaceVolume.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `NumberFieldPlaces`, $\mathbf{N2}$ denotes `St_q1`, $\mathbf{N3}$ denotes `St_bas`, $\mathbf{N4}$ denotes `St_box`, $\mathbf{N5}$ denotes `St_sa`, $\mathbf{N6}$ denotes `St_mu`, $\mathbf{N7}$ denotes `AllIdeleLogNormProperties`, $\mathbf{N8}$ denotes `St_scal`.
 
-~~~lean
-theorem vol_mul (x : mixedSpace K) (s : Set (mixedSpace K)) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5} \to \mathbf{N6} \to \mathbf{N7} \to \mathbf{N8}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    NumberFieldPlaces.St_q1 → St_bas → St_box → St_sa → St_mu → AllIdeleLogNormProperties → St_scal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitIdeles"]
+    m1["HaarModulus.Main"]
+    m2["Statement"]
+    m3["InducedSystems.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HaarModulus.UnitIdeles](UnitIdeles.lean) · [HaarModulus.Main](Main.lean) · [NumberFieldPlaces.Statement](../../../NumberFieldPlaces/Statement.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 1 | [HaarModulus/MixedSpaceVolume](MixedSpaceVolume.lean) → [GrowthBounds/NormsAtInfinity](../../GodementJacquet/GrowthBounds/NormsAtInfinity.lean) |
 | InducedSystems | 1 | [HaarModulus/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | IwahoriForms | 1 | [HaarModulus/LocalNorms](LocalNorms.lean) → [Conjugation/ConjugateCharacters](../../IwahoriForms/Conjugation/ConjugateCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

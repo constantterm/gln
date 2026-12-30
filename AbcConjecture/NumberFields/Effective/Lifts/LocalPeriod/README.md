@@ -16,11 +16,46 @@ One exit from this directory is [NumericalBounds](NumericalBounds.lean), importe
 
 [LocalPeriod/NumericalBounds](NumericalBounds.lean) → [Lifts/LocalPeriod](../LocalPeriod.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NumericalBounds.lean](NumericalBounds.lean#L20) at line 20
+## Statement of `eta_mem`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.ev_num (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
-~~~
+In a related module on the import path, [LocalPeriodicity.Sizes](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Sizes.lean#L83) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+0 \le s . \mathsf{eta} \land s . \mathsf{eta} \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_mem :
+    0 ≤ s.eta ∧ s.eta ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sizes"]
+    m1["NumericalBounds"]
+    m2["Cone"]
+    m3["Scale"]
+    m4["LocalPeriod"]
+    m5["Periodicity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m0 --> m5
+```
+
+[LocalPeriodicity.Sizes](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Sizes.lean) · [LocalPeriod.NumericalBounds](NumericalBounds.lean) · [LocalPeriodicity.Cone](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Cone.lean) · [Lifts.Scale](../Scale.lean) · [Lifts.LocalPeriod](../LocalPeriod.lean) · [LocalPeriodicity.Periodicity](../../../../Foundations/JetTheory/Lifts/LocalPeriodicity/Periodicity.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalPeriod.lean | 1 | [LocalPeriod/NumericalBounds](NumericalBounds.lean) → [Lifts/LocalPeriod](../LocalPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

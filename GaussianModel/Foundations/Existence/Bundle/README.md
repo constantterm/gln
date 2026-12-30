@@ -16,11 +16,43 @@ One exit from this directory is [CauchyPompeiu](CauchyPompeiu.lean), imported by
 
 [Bundle/CauchyPompeiu](CauchyPompeiu.lean) → [VectorBundles/CauchyTransform](../../../../PCurvature/VectorBundles/CauchyTransform.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CauchyPompeiu.lean](CauchyPompeiu.lean#L164) at line 164
+## Statement of `wirtinger_cutoff_eq_zero`
 
-~~~lean
-theorem pompeiu (h : Bump A a) (x : ℂ) : ∫ t, (t - x)⁻¹ * wirtingerDeriv₂ I a t = -(mass * a x) := by
-~~~
+In this directory, [Bundle.CauchyPompeiu](CauchyPompeiu.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( m : z \in \mathsf{ball} \thinspace x \thinspace ( r / 2 ) )$
+
+The conclusion is
+
+$$
+\mathsf{wirtingerDeriv}_{2} \thinspace c \thinspace ( \mathsf{cut} \thinspace x \thinspace r ) \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wirtinger_cutoff_eq_zero
+    (m : z ∈ ball x (r / 2)) :
+    wirtingerDeriv₂ c (cut x r) z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyPompeiu"]
+    m1["CauchyTransform"]
+    m2["CousinProblem"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Bundle.CauchyPompeiu](CauchyPompeiu.lean) · [VectorBundles.CauchyTransform](../../../../PCurvature/VectorBundles/CauchyTransform.lean) · [Periods.CousinProblem](../../../../PCurvature/Monodromy/Periods/CousinProblem.lean)
 
 ## Files here
 
@@ -37,5 +69,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PCurvature | 1 | [Bundle/CauchyPompeiu](CauchyPompeiu.lean) → [VectorBundles/CauchyTransform](../../../../PCurvature/VectorBundles/CauchyTransform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

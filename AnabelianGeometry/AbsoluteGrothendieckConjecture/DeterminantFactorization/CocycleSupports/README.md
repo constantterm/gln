@@ -16,17 +16,53 @@ One exit from this directory is [LevelWeights](LevelWeights.lean), imported by [
 
 [CocycleSupports/LevelWeights](LevelWeights.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelWeights.lean](LevelWeights.lean#L8) at line 8
+## Statement of `exists_fin_ne_ne_of_three_le`
 
-~~~lean
-theorem levelWeightCoefficients_of_weight_rules (hEV : GroupRingEvaluationRules p) (hSW : SenWeightRules p) : LevelWeightCoefficients p := by
-~~~
+In this directory, [CocycleSupports.Lines](Lines.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientHomomorphisms.lean](CoefficientHomomorphisms.lean#L45) at line 45
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem senWeight_ev_eq_sum_mul_levelCharacter (hp2 : p ≠ 2) (hSW : SenWeightRules p) {h : ℕ} {H : Subgroup (padicInertiaSubgroup p)}
-~~~
+- $( \mathsf{hn} : 3 \le n )$
+
+- $( c \thinspace c^{\prime} : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Fin} \thinspace n , e \ne c \land e \ne c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin_ne_ne_of_three_le
+    {n : ℕ}
+    (hn : 3 ≤ n)
+    (c c' : Fin n) :
+    ∃ e : Fin n, e ≠ c ∧ e ≠ c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelCharacters"]
+    m1["Lines"]
+    m2["VanishingSumsTwoPoints"]
+    m3["DecompositionUniqueness"]
+    m4["BallMasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CocycleSupports.LevelCharacters](LevelCharacters.lean) · [CocycleSupports.Lines](Lines.lean) · [CocycleSupports.VanishingSumsTwoPoints](VanishingSumsTwoPoints.lean) · [CocycleSupports.DecompositionUniqueness](DecompositionUniqueness.lean) · [InvariantMeasures.BallMasses](../../Splitting/InvariantMeasures/BallMasses.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Splitting | 4 | [CocycleSupports/Compactness](Compactness.lean) → [InvariantMeasures/AdditiveCoboundary](../../Splitting/InvariantMeasures/AdditiveCoboundary.lean) |
 | AssociativityTheorem.lean | 1 | [CocycleSupports/LevelWeights](LevelWeights.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
 | FactorizationTheorem.lean | 1 | [CocycleSupports/Main](Main.lean) → [DeterminantFactorization/FactorizationTheorem](../FactorizationTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

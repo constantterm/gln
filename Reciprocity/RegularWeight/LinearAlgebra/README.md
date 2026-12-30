@@ -16,17 +16,49 @@ One exit from this directory is [Minors/OrthogonalIdempotentBasis](Minors/Orthog
 
 [Minors/OrthogonalIdempotentBasis](Minors/OrthogonalIdempotentBasis.lean) → [SemistablePeriods/IntegralFrobeniusEigenvalues](../PadicHodgeTheory/SemistablePeriods/IntegralFrobeniusEigenvalues.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Minors/OrthogonalIdempotentBasis.lean](Minors/OrthogonalIdempotentBasis.lean#L662) at line 662
+## Statement of `exp_bound`
 
-~~~lean
-theorem exists_conj_of_minors_vanish [Algebra ℚ T] (I : Ideal T) (hI : ∀ t ∈ I, IsNilpotent t) (J : Matrix (Fin n) (Fin n) ℤ)
-~~~
+In this subtree, [LUDecomposition.IwahoriValuedField](LUDecomposition/IwahoriValuedField.lean#L275) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices/TriangularModMaximalIdeal.lean](Matrices/TriangularModMaximalIdeal.lean#L1259) at line 1259
+- $( a : L . V \to \mathsf{Fin} \thinspace m \to \mathbb{Z} )$
 
-~~~lean
-lemma mk_card (v : V) : (Finset.univ.filter fun e => (mkLoc E hc hE pa hpa ϖ hϖ).pl e = v).card =
-~~~
+The conclusion is
+
+$$
+\exists c : \mathbb{N} , \forall v \thinspace i \thinspace j , a \thinspace v \thinspace i - a \thinspace v \thinspace j \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_bound
+    (a : L.V → Fin m → ℤ) :
+    ∃ c : ℕ, ∀ v i j, a v i - a v j ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriLocalRing"]
+    m1["IwahoriValuedField"]
+    m2["StrictMapsAndIsogenies"]
+    m3["PositiveTorus"]
+    m4["LocalIwahoriData"]
+    m5["LatticeIwahoriAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LUDecomposition.IwahoriLocalRing](LUDecomposition/IwahoriLocalRing.lean) · [LUDecomposition.IwahoriValuedField](LUDecomposition/IwahoriValuedField.lean) · [Classicality.StrictMapsAndIsogenies](../Families/Classicality/StrictMapsAndIsogenies.lean) · [DoubleCosets.PositiveTorus](../HeckeAlgebras/DoubleCosets/PositiveTorus.lean) · [LimitPoints.LocalIwahoriData](../Families/LimitPoints/LocalIwahoriData.lean) · [InitialPoint.LatticeIwahoriAction](../Families/InitialPoint/LatticeIwahoriAction.lean)
 
 ## Subdirectories
 
@@ -62,5 +94,3 @@ lemma mk_card (v : V) : (Finset.univ.filter fun e => (mkLoc E hc hE pa hpa ϖ h�
 | PadicHodgeTheory | 14 | [Minors/OrthogonalIdempotentBasis](Minors/OrthogonalIdempotentBasis.lean) → [SemistablePeriods/IntegralFrobeniusEigenvalues](../PadicHodgeTheory/SemistablePeriods/IntegralFrobeniusEigenvalues.lean) |
 | AutomorphicForms | 6 | [Matrices/NilpotentSkew](Matrices/NilpotentSkew.lean) → [DefiniteUnitary/UniformiserEmbeddings](../AutomorphicForms/DefiniteUnitary/UniformiserEmbeddings.lean) |
 | EllipticCurves | 5 | [Matrices/UltrametricPerturbation](Matrices/UltrametricPerturbation.lean) → [MonodromyOverP/Statements](../EllipticCurves/MonodromyOverP/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

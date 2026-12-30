@@ -16,11 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [MainConjecture
 
 [StageCharacters/Basic](Basic.lean) → [Density/Stage](../Stage.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L116) at line 116
+## Statement of `exp_Q`
 
-~~~lean
-theorem noSha_stage (hF : IsFixedField F.G) {S : F.Lev} {S' : ℕ → F.Lev} (st : Stages S S')
-~~~
+In this directory, [StageCharacters.Basic](Basic.lean#L15) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \forall q : Q \thinspace p , q^{( p^{n} )} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_Q :
+    ∃ n : ℕ, ∀ q : Q p, q ^ p ^ n = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["Measures"]
+    m3["PlacesAboveP"]
+    m4["Stage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Monodromy.Lemmas](../../../../Monodromy/Lemmas.lean) · [StageCharacters.Basic](Basic.lean) · [LimitFields.Measures](../../../../../SolubleLayers/SelmerGroups/LimitFields/Measures.lean) · [ZetaCocycles.PlacesAboveP](../../../../../SolubleLayers/ZetaCocycles/PlacesAboveP.lean) · [Density.Stage](../Stage.lean)
 
 ## Files here
 
@@ -48,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Stage.lean | 1 | [StageCharacters/Basic](Basic.lean) → [Density/Stage](../Stage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [Points/G
 
 [Cone/Diagonal](Diagonal.lean) → [Grid/Existence](../Existence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L116) at line 116
+## Statement of `range_le`
 
-~~~lean
-theorem Plot.hasDiagonal (P : Plot V row col ε μ) (ψ : Rep K B V S) (one : ∀ j, (col j).ℓ = 1) : (P.cone ψ).HasDiagonal := by
-~~~
+In this directory, [Cone.LocalEquations](LocalEquations.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L105) at line 105
+- $( m : r \in s \lor c \in s^{\prime} )$
 
-~~~lean
-@[simp] theorem cone_ker (r c) : (P.cone ψ).ker r c = ψ.space (P.Z r c) := rfl
-~~~
+The conclusion is
+
+$$
+N . \mathsf{IsEqn} \thinspace w \thinspace s \thinspace s^{\prime} \thinspace F \to F . \mathsf{range} \le Z \thinspace r \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_le
+    (m : r ∈ s ∨ c ∈ s') :
+    N.IsEqn w s s' F → F.range ≤ Z r c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VariableExchange"]
+    m1["LocalEquations"]
+    m2["OrdinaryGridRing"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cone.VariableExchange](VariableExchange.lean) · [Cone.LocalEquations](LocalEquations.lean) · [Grid.OrdinaryGridRing](../OrdinaryGridRing.lean) · [Cone.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Existence.lean | 1 | [Cone/Diagonal](Diagonal.lean) → [Grid/Existence](../Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

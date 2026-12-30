@@ -16,17 +16,45 @@ One exit from this directory is [Points](Points.lean), imported by [Diagonal/Sht
 
 [Canonical/Points](Points.lean) → [ShtukaModels/SplitShtukaPoint](../../MainTheorem/Diagonal/ShtukaModels/SplitShtukaPoint.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L70) at line 70
+## Statement of `detGL_lattice`
 
-~~~lean
-theorem exists_isCanonical : ∃ p : Dense L n, IsCanonical p := by
-~~~
+In this directory, [Canonical.Determinant](Determinant.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shtukas.lean](Shtukas.lean#L105) at line 105
+- $( i )$
 
-~~~lean
-theorem IsPower.exists_symmetry {P : (least L n).Power u} (h : IsPower p P) (c : IsCanonical p) (π) {g : Fin u → _} {d} (det : ∀ j, detGL n (g j) = d) :
-~~~
+The conclusion is
+
+$$
+\mathsf{detGL} \thinspace n \thinspace ( \mathsf{lattice} \thinspace n \thinspace B \thinspace i ) = \mathsf{standard} \thinspace n \thinspace B \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detGL_lattice
+    (i) :
+    detGL n (lattice n B i) = standard n B i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericCount"]
+    m1["Determinant"]
+    m2["Density"]
+    m3["Points"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JointVariety.GenericCount](../JointVariety/GenericCount.lean) · [Canonical.Determinant](Determinant.lean) · [Points.Density](../Points/Density.lean) · [Canonical.Points](Points.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 4 | [Canonical/Points](Points.lean) → [ShtukaModels/SplitShtukaPoint](../../MainTheorem/Diagonal/ShtukaModels/SplitShtukaPoint.lean) |
 | JointVariety | 1 | [Canonical/Main](Main.lean) → [JointVariety/Pair](../JointVariety/Pair.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

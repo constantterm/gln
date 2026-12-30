@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [BackwardTransport/Main](Main.lean) → [Count/TransportInverse](../../RankInduction/AutomorphicCount/Count/TransportInverse.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `back`
 
-~~~lean
-theorem back : CongruentEigenformsBackwardTransport := by
-~~~
+In this directory, [BackwardTransport.Main](Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `CongruentEigenformsBackwardTransport`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem back :
+    CongruentEigenformsBackwardTransport
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportDefs"]
+    m1["Main"]
+    m2["TransportInverse"]
+    m3["IndexBoundAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Count.TransportDefs](../../RankInduction/AutomorphicCount/Count/TransportDefs.lean) · [BackwardTransport.Main](Main.lean) · [Count.TransportInverse](../../RankInduction/AutomorphicCount/Count/TransportInverse.lean) · [Count.IndexBoundAssembly](../../RankInduction/AutomorphicCount/Count/IndexBoundAssembly.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [BackwardTransport/Main](Main.lean) → [Count/TransportInverse](../../RankInduction/AutomorphicCount/Count/TransportInverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

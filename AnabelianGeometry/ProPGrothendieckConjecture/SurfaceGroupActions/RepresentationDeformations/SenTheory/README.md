@@ -16,17 +16,49 @@ One exit from this directory is [TameDefs](TameDefs.lean), imported by [Represen
 
 [SenTheory/TameDefs](TameDefs.lean) → [Eigenfunctions/EigenvalueSum](../Eigenfunctions/EigenvalueSum.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TameDefs.lean](TameDefs.lean#L8) at line 8
+## Statement of `mem_cyclotomicKernelFixedField_iff`
 
-~~~lean
-def Tm : Prop := p ≠ 2 ∧ IsOpen (T : Set (padicInertiaSubgroup p)) ∧ ¬ p ∣ T.index ∧ ∀ s : T, (p : ℤ_[p]) ∣ (cH s : ℤ_[p]) - 1
-~~~
+In this directory, [SenTheory.CyclotomicDecomposition](CyclotomicDecomposition.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperator.lean](SenOperator.lean#L197) at line 197
+- $\lbrace x : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem se_holds₂ : SenTheoryOnInertia := fun _ _ H hp o =>
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `cyclotomicKernelFixedField`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace T \leftrightarrow x \in \mathsf{Lw} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyclotomicKernelFixedField_iff
+    {x : ℂ_[p]} :
+    x ∈ cyclotomicKernelFixedField T ↔ x ∈ Lw T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.SenTheory.CyclotomicDecomposition"]
+    m2["Part03"]
+    m3["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.SenTheory.CyclotomicDecomposition"]
+    m4["OpenImagePart01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenTheory.Density](Density.lean) · [SenTheory.CyclotomicDecomposition](CyclotomicDecomposition.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [SenTheory.CyclotomicDecomposition](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/SenTheory/CyclotomicDecomposition.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [SenTheory/CyclotomicDecomposition](CyclotomicDecomposition.lean) → [SenTheory/CyclotomicDecomposition](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/SenTheory/CyclotomicDecomposition.lean) |
 | UnipotentFunctions | 7 | [SenTheory/CyclotomicDecomposition](CyclotomicDecomposition.lean) → [UnipotentFunctions/FreeModuleTraces](../../UnipotentFunctions/FreeModuleTraces.lean) |
 | Eigenfunctions | 6 | [SenTheory/TameDefs](TameDefs.lean) → [Eigenfunctions/EigenvalueSum](../Eigenfunctions/EigenvalueSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

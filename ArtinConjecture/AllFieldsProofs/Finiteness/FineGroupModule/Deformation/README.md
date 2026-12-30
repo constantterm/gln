@@ -16,17 +16,44 @@ One exit from this directory is [TwistedModule](TwistedModule.lean), imported by
 
 [Deformation/TwistedModule](TwistedModule.lean) → [BlockStep/BasicTestHypotheses](../../../../AllFields/EveryField/BlockStep/BasicTestHypotheses.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistedModule.lean](TwistedModule.lean#L45) at line 45
+## Statement of `triv_map`
 
-~~~lean
-theorem deforms_ext_tw : FrameConstruction.Deforms q ((⟨F, piTw X S T χ (piZero X 𝔫 S R F w), ∅, ∅⟩ : Hyp n R X T).ext q) := by
-~~~
+In this directory, [Deformation.ProjectiveChains](ProjectiveChains.lean#L171) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L35) at line 35
+The conclusion is
 
-~~~lean
-theorem deforms_ext_of_high : FrameConstruction.Deforms q ((⟨F, pi p S T (piZero X 𝔫 S R F w), ∅, ∅⟩ : Hyp n R X T).ext q) := by
-~~~
+$$
+\forall h : \mathsf{Hs} , ( h : \mathsf{GA} \thinspace K \thinspace N ) \in V \to \chi^{\prime} \thinspace h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triv_map :
+    ∀ h : Hs, (h : GA K N) ∈ V → χ' h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Closure"]
+    m1["ProjectiveChains"]
+    m2["BorelIwasawa"]
+    m3["BaseChange"]
+    m4["GroupRingExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Deformation.Closure](Closure.lean) · [Deformation.ProjectiveChains](ProjectiveChains.lean) · [Basic.BorelIwasawa](../../../../AllFields/Complexes/OrdinaryChains/Basic/BorelIwasawa.lean) · [Basic.BaseChange](../../../../AllFields/Complexes/OrdinaryChains/Basic/BaseChange.lean) · [Deformation.GroupRingExtension](GroupRingExtension.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryField | 7 | [Deformation/TwistedModule](TwistedModule.lean) → [StageFrame/Main](../../../EveryField/StageFrame/Main.lean) |
 | AllFields | 1 | [Deformation/TwistedModule](TwistedModule.lean) → [BlockStep/BasicTestHypotheses](../../../../AllFields/EveryField/BlockStep/BasicTestHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

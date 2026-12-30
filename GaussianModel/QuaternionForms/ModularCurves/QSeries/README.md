@@ -16,17 +16,45 @@ One exit from this directory is [Convergence](Convergence.lean), imported by [Mo
 
 [QSeries/Convergence](Convergence.lean) → [Kummer/Characters](../Kummer/Characters.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Convergence.lean](Convergence.lean#L86) at line 86
+## Statement of `cis_eq_one`
 
-~~~lean
-theorem convergent_of_der (hh : h ≠ 0) (hw : w ∈ grid h) (hc : c ∈ grid h) (nc : c ≠ 0) (H : ∀ n, c * der^[n] w ∈ convergent) : w ∈ convergent := by
-~~~
+In this directory, [QSeries.Basic](Basic.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DividedDerivatives.lean](DividedDerivatives.lean#L124) at line 124
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem GaussNormLe₂.derBy (hz : P.GaussNormLe₂ 1 z) (nz : Modular.der z ≠ 0) (iz : P.GaussNormLe₂ 1 (Modular.der z)⁻¹) (h : P.GaussNormLe₂ r F) (n : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cis} \thinspace z = 1 \leftrightarrow \exists n : \mathbb{Z} , z = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cis_eq_one
+    {z : ℂ} :
+    cis z = 1 ↔ ∃ n : ℤ, z = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingTerms"]
+    m1["Basic"]
+    m2["Expansion"]
+    m3["GaussNorm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[QSeries.LeadingTerms](LeadingTerms.lean) · [QSeries.Basic](Basic.lean) · [QSeries.Expansion](Expansion.lean) · [QSeries.GaussNorm](GaussNorm.lean)
 
 ## Files here
 
@@ -49,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModularFunctions | 3 | [QSeries/DividedDerivatives](DividedDerivatives.lean) → [ModularFunctions/QExpansionPrinciple](../ModularFunctions/QExpansionPrinciple.lean) |
 | Kummer | 1 | [QSeries/Convergence](Convergence.lean) → [Kummer/Characters](../Kummer/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

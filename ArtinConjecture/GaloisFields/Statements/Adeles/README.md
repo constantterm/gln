@@ -16,11 +16,49 @@ One exit from this directory is [AntiInvariantHaarMeasure](AntiInvariantHaarMeas
 
 [Adeles/AntiInvariantHaarMeasure](AntiInvariantHaarMeasure.lean) → [IntegralFactorisation/LocalContinuity](../../Adeles/IntegralFactorisation/LocalContinuity.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AntiInvariantHaarMeasure.lean](AntiInvariantHaarMeasure.lean#L16) at line 16
+## Statement of `rho_emb`
 
-~~~lean
-instance finiteAdele_measurableSpace : MeasurableSpace (FiniteAdeleRing (𝓞 k) k) := borel _
-~~~
+In a related module on the import path, [IntegralFactorisation.LocalContinuity](../../Adeles/IntegralFactorisation/LocalContinuity.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( b : Q . y . K )$
+
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace Q \thinspace ( Q . \delta v \cdot Q . e . f \thinspace b ) = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_emb
+    (b : Q.y.K) :
+    rho Q (Q.δv * Q.e.f b) = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AntiInvariantHaarMeasure"]
+    m1["LocalContinuity"]
+    m2["IdentityOrbit<br/>Factorization"]
+    m3["SystemExistencePieces"]
+    m4["LocalNormContinuity"]
+    m5["LocalConjugation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[Adeles.AntiInvariantHaarMeasure](AntiInvariantHaarMeasure.lean) · [IntegralFactorisation.LocalContinuity](../../Adeles/IntegralFactorisation/LocalContinuity.lean) · [Orbits.IdentityOrbitFactorization](../Orbits/IdentityOrbitFactorization.lean) · [TestFunctions.SystemExistencePieces](../TestFunctions/SystemExistencePieces.lean) · [DatumTransport.LocalNormContinuity](../../Families/DatumTransport/LocalNormContinuity.lean) · [IntegralFactorisation.LocalConjugation](../../Adeles/IntegralFactorisation/LocalConjugation.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Adeles | 1 | [Adeles/AntiInvariantHaarMeasure](AntiInvariantHaarMeasure.lean) → [IntegralFactorisation/LocalContinuity](../../Adeles/IntegralFactorisation/LocalContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

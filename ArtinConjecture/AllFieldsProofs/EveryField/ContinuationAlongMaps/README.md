@@ -16,17 +16,43 @@ One exit from this directory is [ReferenceMeasureUnit](ReferenceMeasureUnit.lean
 
 [ContinuationAlongMaps/ReferenceMeasureUnit](ReferenceMeasureUnit.lean) → [Companions/ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReferenceMeasureUnit.lean](ReferenceMeasureUnit.lean#L152) at line 152
+## Statement of `q_lift`
 
-~~~lean
-theorem exists_isUnit_mu_referenceFunction [Fact (7 ≤ p)] {𝔈 : Loc.Curve p} [IsLocalRing Λ]
-~~~
+In this directory, [ContinuationAlongMaps.PowerSeriesTruncation](PowerSeriesTruncation.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalarCancellation.lean](ScalarCancellation.lean#L9) at line 9
+- $( z : A )$
 
-~~~lean
-theorem isOver_of_smul {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {𝒯 : Torus K}
-~~~
+The conclusion is
+
+$$
+q \thinspace ( \mathsf{lift} \thinspace \mathsf{qs} \thinspace \mathsf{qk} \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_lift
+    (z : A) :
+    q (lift qs qk z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeriesTruncation"]
+    m1["ArcContinuation"]
+    m2["ContinuationOrder"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ContinuationAlongMaps.PowerSeriesTruncation](PowerSeriesTruncation.lean) · [ContinuationAlongMaps.ArcContinuation](ArcContinuation.lean) · [Companions.ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean)
 
 ## Files here
 
@@ -63,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 4 | [ContinuationAlongMaps/ArcContinuation](ArcContinuation.lean) → [Companions/ContinuationOrder](../../../AllFields/EveryField/Companions/ContinuationOrder.lean) |
 | MildCentre | 1 | [ContinuationAlongMaps/OrderAlongMaps](OrderAlongMaps.lean) → [MildCentre/ReturnToGenericPoint](../MildCentre/ReturnToGenericPoint.lean) |
 | SeriesAlongArc | 1 | [ContinuationAlongMaps/ReferenceMeasureUnit](ReferenceMeasureUnit.lean) → [SeriesAlongArc/OverconvergentValues](../SeriesAlongArc/OverconvergentValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

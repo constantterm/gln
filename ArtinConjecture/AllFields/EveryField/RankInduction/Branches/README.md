@@ -16,17 +16,47 @@ One exit from this directory is [Loci](Loci.lean), imported by [Compressions/Thi
 
 [Branches/Loci](Loci.lean) → [ThinPolynomials/FormAgreement](../../Compressions/ThinPolynomials/FormAgreement.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Loci.lean](Loci.lean#L150) at line 150
+## Statement of `eq_zero`
 
-~~~lean
-theorem tied_half {𝔶 : Ideal (𝒰 O D.K (k + k + 1))} (h : b + 2 * D.b ≤ k) (s) : (tied₀ D ((Cut.half k s).c + b) k).locus 𝔶 S = (tied₀ D b k).locus 𝔶 S := by
-~~~
+In this directory, [Branches.Branch](Branch.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Branch.lean](Branch.lean#L231) at line 231
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem err (g : IsRibbon (f w) G Y) (fl : FlatAt (f w) G 𝔭) (m0 : 0 < m) (l : I m ≤ (G m).comap f) {G'} (g' : IsRibbon (f w) G' 𝔭) (le : ∀ m, G m ≤ G' m)
-~~~
+The conclusion is
+
+$$
+\rho \thinspace a = 0 \leftrightarrow a \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero
+    {a} :
+    ρ a = 0 ↔ a ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ribbons"]
+    m1["Branch"]
+    m2["Loci"]
+    m3["Basic"]
+    m4["Amalgamation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankInduction.Ribbons](../Ribbons.lean) · [Branches.Branch](Branch.lean) · [Branches.Loci](Loci.lean) · [Branches.Basic](Basic.lean) · [Faces.Amalgamation](../../Compressions/Faces/Amalgamation.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exchange.lean | 2 | [Branches/Basic](Basic.lean) → [RankInduction/Exchange](../Exchange.lean) |
 | Purity | 2 | [Branches/Loci](Loci.lean) → [BranchLemmas/FrameComplexes](../Purity/BranchLemmas/FrameComplexes.lean) |
 | ParallelLoci | 1 | [Branches/Loci](Loci.lean) → [RegularCompressions/ThetaValues](../../ParallelLoci/RegularCompressions/ThetaValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

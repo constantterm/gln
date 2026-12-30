@@ -16,17 +16,54 @@ One exit from this directory is [QuotientComparison](QuotientComparison.lean), i
 
 [GenusComparison/QuotientComparison](QuotientComparison.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientComparison.lean](QuotientComparison.lean#L15) at line 15
+## Statement of `cm_res_mem`
 
-~~~lean
-theorem quotient_comparison_of_genus_bound (hFa : FaithfulActionStatement p) (hSur : Sur_Cut p) (hUpC : ProfiniteSurfaceGroupLocal.Up_Cut) (hOrb : ProfiniteSurfaceGroupLocal.Orb_Cut)
-~~~
+In a related module on the import path, [QuotientComparison.PlaceRestriction](../../ProfiniteSurfaceGroup/QuotientComparison/PlaceRestriction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusLowerBound.lean](GenusLowerBound.lean#L14) at line 14
+- $( P : \mathsf{Place} \thinspace k \thinspace \mathsf{KK} )$
 
-~~~lean
-theorem fixedField_genus_lower_bound (hp : p ≠ 2) (hUpC : ProfiniteSurfaceGroupLocal.Up_Cut) (hSur : Sur_Cut p) (hGi : DeterminantFactorization.SurfaceSubgroupFirstProperty p) (hGal : ProfiniteSurfaceGr…
-~~~
+- $( z : M )$
+
+Here $\mathbf{N1}$ denotes `cm_res`.
+
+The conclusion is
+
+$$
+z \in ( \mathbf{N1} \thinspace j \thinspace \mathsf{hj} \thinspace P ) . 1 \leftrightarrow j \thinspace z \in P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm_res_mem
+    (P : Place k KK)
+    (z : M) :
+    z ∈ (cm_res j hj P).1 ↔ j z ∈ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceRestriction"]
+    m1["QuotientComparison"]
+    m2["GenusLowerBound"]
+    m3["RiemannHurwitz"]
+    m4["Main"]
+    m5["CuspPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[QuotientComparison.PlaceRestriction](../../ProfiniteSurfaceGroup/QuotientComparison/PlaceRestriction.lean) · [GenusComparison.QuotientComparison](QuotientComparison.lean) · [GenusComparison.GenusLowerBound](GenusLowerBound.lean) · [QuotientComparison.RiemannHurwitz](../../ProfiniteSurfaceGroup/QuotientComparison/RiemannHurwitz.lean) · [ProfiniteSurfaceGroupLocalTheorem.Main](../Main.lean) · [QuotientComparison.CuspPlaces](../../ProfiniteSurfaceGroup/QuotientComparison/CuspPlaces.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GenusComparison/QuotientComparison](QuotientComparison.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

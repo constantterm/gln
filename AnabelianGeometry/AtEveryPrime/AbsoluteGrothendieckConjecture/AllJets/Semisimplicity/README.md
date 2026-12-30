@@ -16,17 +16,49 @@ One exit from this directory is [CubicForm](CubicForm.lean), imported by [Absolu
 
 [Semisimplicity/CubicForm](CubicForm.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CubicForm.lean](CubicForm.lean#L13) at line 13
+## Statement of `descentFromSubgroup_of_senOperatorWeightFacts_atEveryPrime`
 
-~~~lean
-theorem degreeThreeFormVanishes_of_senOperatorWeightFacts_atEveryPrime (hT : SenOperatorWeightFactsAtEveryPrime p) (hU : AuxiliaryLinearStatementAtEveryPrime p) : DegreeThreeFormVanishesAtEveryPrime p :…
-~~~
+In this directory, [Semisimplicity.Descent](Descent.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L31) at line 31
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem descentFromSubgroup_of_senOperatorWeightFacts_atEveryPrime (hT : SenOperatorWeightFactsAtEveryPrime p) : DescentStep₂AtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `SenOperatorWeightFactsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{DescentStep}_{2} \mathsf{AtEveryPrime} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem descentFromSubgroup_of_senOperatorWeightFacts_atEveryPrime
+    (hT : SenOperatorWeightFactsAtEveryPrime p) :
+    DescentStep₂AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.Semisimplicity.Descent"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.Semisimplicity.Descent"]
+    m2["FunctionStatements"]
+    m3["Main"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Semisimplicity.Descent](../../../../AbsoluteGrothendieckConjecture/AllJets/Semisimplicity/Descent.lean) · [Semisimplicity.Descent](Descent.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 3 | [Semisimplicity/CubicForm](CubicForm.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

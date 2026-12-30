@@ -16,17 +16,63 @@ One exit from this directory is [Openness](Openness.lean), imported by [Absolute
 
 [NonFreeness/Openness](Openness.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Openness.lean](Openness.lean#L63) at line 63
+## Statement of `exists_ne_zero_of_ratiosGenerateField`
 
-~~~lean
-theorem unramifiedTowerGroupOpen_of_puncturedCurve (hB : PuncturedTowerCurve p) (hC : Core_Cut p) : OpenGroupStatement p := by
-~~~
+In this directory, [NonFreeness.KeyContradiction](KeyContradiction.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueClass.lean](UniqueClass.lean#L10) at line 10
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem uniqueClass_of_steps (hMo : Mono_Cut p) (hSe : Sep_Cut p) (hZ : Zer_Cut p) (hAl : All_Cut p) (hLi : Lim_Cut p)
-~~~
+- $\lbrace A : \mathsf{Arith} \thinspace X \rbrace$
+
+- $( T : \mathbf{N1} . \mathsf{Pre0} \thinspace A )$
+
+- $\lbrace S : \mathsf{Set} \thinspace T . \mathsf{KK} \rbrace$
+
+- $( h : \mathbf{N2} \thinspace T \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `CrossedProductTowers`, $\mathbf{N2}$ denotes `RatiosGenerateField`.
+
+The conclusion is
+
+$$
+\exists g \in S , g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_of_ratiosGenerateField
+    {X : Ctx p}
+    {A : Arith X}
+    (T : CrossedProductTowers.Pre0 A)
+    {S : Set T.KK}
+    (h : RatiosGenerateField T S) :
+    ∃ g ∈ S, g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.NonFreeness.KeyContradiction"]
+    m2["BranchPoint<br/>FromStatements"]
+    m3["FreeQuotientStatements"]
+    m4["NotAllFree"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.NonFreeness.KeyContradiction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [NonFreeness.KeyContradiction](KeyContradiction.lean) · [TowerBranchPoint.BranchPointFromStatements](../../TowerBranchPoint/BranchPointFromStatements.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [NonFreeness.NotAllFree](NotAllFree.lean) · [NonFreeness.KeyContradiction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/NonFreeness/KeyContradiction.lean)
 
 ## Files here
 
@@ -61,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [NonFreeness/KeyContradiction](KeyContradiction.lean) → [NonFreeness/KeyContradiction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/UnramifiedTowers/NonFreeness/KeyContradiction.lean) |
 | Openness.lean | 3 | [NonFreeness/Openness](Openness.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

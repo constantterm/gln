@@ -16,17 +16,46 @@ One exit from this directory is [ResidualMain](ResidualMain.lean), imported by [
 
 [TaylorWilesSystems/ResidualMain](ResidualMain.lean) → [LiftingEveryRank/LiftingTheorems](../LiftingEveryRank/LiftingTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidualMain.lean](ResidualMain.lean#L6) at line 6
+## Statement of `x_piece`
 
-~~~lean
-theorem sysTMain : TaylorWilesSystemsExist₄ :=
-~~~
+In this directory, [TaylorWilesSystems.CongruenceGradedPieces](CongruenceGradedPieces.lean#L635) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem LR.interpolation_holds : LR.T.InterpolationModPower :=
-~~~
+$$
+\exists u , u \in c . \mathsf{Pd} \thinspace c . \mathsf{hz1} \thinspace c . x \land u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_piece :
+    ∃ u, u ∈ c.Pd c.hz1 c.x ∧ u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceEigenvectors"]
+    m1["CongruenceGradedPieces"]
+    m2["Uniformisers"]
+    m3["GroupRingForms"]
+    m4["Interpolation"]
+    m5["Augmentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TaylorWilesSystems.CongruenceEigenvectors](CongruenceEigenvectors.lean) · [TaylorWilesSystems.CongruenceGradedPieces](CongruenceGradedPieces.lean) · [TaylorWilesSystems.Uniformisers](Uniformisers.lean) · [CongruenceInterpolation.GroupRingForms](../../HeckeAlgebras/CongruenceInterpolation/GroupRingForms.lean) · [TaylorWilesSystems.Interpolation](Interpolation.lean) · [TaylorWilesSystems.Augmentation](Augmentation.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [TaylorWilesSystems/CongruenceEigenvectors](CongruenceEigenvectors.lean) → [DefiniteUnitary/Sphericity](../../AutomorphicForms/DefiniteUnitary/Sphericity.lean) |
 | AutomorphyLifting | 1 | [TaylorWilesSystems/Main](Main.lean) → [AutomorphyLifting/LiftingTheorems](../AutomorphyLifting/LiftingTheorems.lean) |
 | LiftingEveryRank | 1 | [TaylorWilesSystems/ResidualMain](ResidualMain.lean) → [LiftingEveryRank/LiftingTheorems](../LiftingEveryRank/LiftingTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

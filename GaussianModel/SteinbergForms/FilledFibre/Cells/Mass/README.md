@@ -16,17 +16,51 @@ One exit from this directory is [Defs](Defs.lean), imported by [Leaf/Lists/Defs]
 
 [Mass/Defs](Defs.lean) → [Lists/Defs](../../../Leaf/Lists/Defs.lean) → … 19 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L52) at line 52
+## Statement of `Mass.le_iff_of_max`
 
-~~~lean
-structure Expands (P : Set (Pt n)) (Z : ι → Pt n → Cl) (k : ℕ) (β : ν → Pt n → Cl) (c : ν → (ι →₀ ℕ) → (Pt n → Cl) →ₗ[Cl] Cl) (C : ℝ → ℝ) : Prop where
-~~~
+In this directory, [Mass.PolynomialInequalities](PolynomialInequalities.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L117) at line 117
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-theorem Pieces.exists_analytic {V W : Set (Pt n)} {P} {ρ : Pt n → ι → _} (h : Pieces V (integral V) P ρ) (sub : ∀ y ∈ V, P y ⊆ W) {f g : ν → Pt n → Cl}
-~~~
+- $( e : \mathsf{max} \thinspace a \thinspace \varepsilon = \mathsf{max} \thinspace b \thinspace \varepsilon )$
+
+- $( l : \varepsilon \le c )$
+
+The conclusion is
+
+$$
+a \le c \leftrightarrow b \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Mass.le_iff_of_max
+    {a b : ℝ}
+    (e : max a ε = max b ε)
+    (l : ε ≤ c) :
+    a ≤ c ↔ b ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embedding"]
+    m1["PolynomialInequalities"]
+    m2["SaturatedAffinoid"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Mass.Embedding](Embedding.lean) · [Mass.PolynomialInequalities](PolynomialInequalities.lean) · [Mass.SaturatedAffinoid](SaturatedAffinoid.lean) · [Mass.Main](Main.lean)
 
 ## Files here
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 2 | [Mass/Defs](Defs.lean) → [Lists/Defs](../../../Leaf/Lists/Defs.lean) |
 | Canonical | 1 | [Mass/Refinement](Refinement.lean) → [Tubes/Regions](../../../Canonical/Atoms/Tubes/Regions.lean) |
 | JetDualBases.lean | 1 | [Mass/Main](Main.lean) → [Cells/JetDualBases](../JetDualBases.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

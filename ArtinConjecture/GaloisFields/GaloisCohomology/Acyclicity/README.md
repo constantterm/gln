@@ -16,11 +16,44 @@ One exit from this directory is [Openness](Openness.lean), imported by [Automorp
 
 [Acyclicity/Openness](Openness.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Openness.lean](Openness.lean#L34) at line 34
+## Statement of `ArtinGalois.PadicHodgeTateDualityStatements.open178C_holds`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.open178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Open178C := by
-~~~
+In this directory, [Acyclicity.Openness](Openness.lean#L34) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `PadicHodgeTateDualityStatements`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{Open178C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.PadicHodgeTateDualityStatements.open178C_holds :
+    ArtinGalois.PadicHodgeTateDualityStatements.Open178C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainStatement"]
+    m1["Openness"]
+    m2["BoundaryValueHypotheses"]
+    m3["PartsOfClass"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusAnnulus.MainStatement](../../PadicHodgeTheory/FrobeniusAnnulus/MainStatement.lean) · [Acyclicity.Openness](Openness.lean) · [TwistFamilies.BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) · [AnnulusCohomology.PartsOfClass](../../../SolubleLayers/AutomorphicForms/TwistFamilies/AnnulusCohomology/PartsOfClass.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [Acyclicity/Openness](Openness.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

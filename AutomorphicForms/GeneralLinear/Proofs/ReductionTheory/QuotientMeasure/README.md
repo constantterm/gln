@@ -16,17 +16,58 @@ One exit from this directory is [RightInvariance](RightInvariance.lean), importe
 
 [QuotientMeasure/RightInvariance](RightInvariance.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RightInvariance.lean](RightInvariance.lean#L75) at line 75
+## Statement of `invTranspose_invTranspose₁₀`
 
-~~~lean
-theorem main : St_mat → ReductionTheoryDef4 → ReductionTheoryDef5 → St_right := by
-~~~
+In this directory, [QuotientMeasure.RightInvariance](RightInvariance.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L8) at line 8
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GeneralLinearForms.ReductionTheory.St_fd := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace ( \mathbf{N1}_{3} \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invTranspose_invTranspose₁₀
+    {R : Type}
+    [CommRing R]
+    {n : ℕ}
+    (g : GL (Fin n) R) :
+    transposeInverse₃ (transposeInverse₃ g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RightInvariance"]
+    m2["Main"]
+    m3["TwistInvariance"]
+    m4["InverseTransposeChange"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReductionTheory.Part01](../../../ReductionTheory/Part01.lean) · [QuotientMeasure.RightInvariance](RightInvariance.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [Evaluation.TwistInvariance](../../GammaMultiplicativity/Evaluation/TwistInvariance.lean) · [Unfolding.InverseTransposeChange](../../ConverseTheoremPreliminaries/Unfolding/InverseTransposeChange.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConverseTheoremPreliminaries | 1 | [QuotientMeasure/RightInvariance](RightInvariance.lean) → [Unfolding/InverseTransposeChange](../../ConverseTheoremPreliminaries/Unfolding/InverseTransposeChange.lean) |
 | GammaMultiplicativity | 1 | [QuotientMeasure/RightInvariance](RightInvariance.lean) → [Evaluation/TwistInvariance](../../GammaMultiplicativity/Evaluation/TwistInvariance.lean) |
 | InducedSystems | 1 | [QuotientMeasure/RightInvariance](RightInvariance.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [Pr
 
 [Genericity/Determinant](Determinant.lean) → [SurfaceGroupActions/Main](../../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L86) at line 86
+## Statement of `sectionLeastOrder_nonpos`
 
-~~~lean
-theorem residueCurvesAndSheets_of_genericityStatement : FunctionAndNormValues₂ → DualisingSheafSections → ReductionCombinedStatement → SemistableReduction → DeepLayerStatement → ReductionAuxiliaryStatem…
-~~~
+In this directory, [Genericity.LeastOrder](LeastOrder.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $\lbrace X : \mathsf{NodalCurve} \thinspace k \rbrace$
 
-~~~lean
-theorem nodalCurveLimits_of_residueCurvesAndSheets : FunctionAndNormValues₂ → DualisingSheafSections → LimitsOfRows → FiniteElementsStatement → UltraproductCurveStatement → ReductionSecondAuxiliaryState…
-~~~
+- $( w : X . \mathsf{Pt} )$
+
+Here $\mathbf{N1}$ denotes `sectionLeastOrder`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionLeastOrder_nonpos
+    {X : NodalCurve k}
+    (w : X.Pt) :
+    sectionLeastOrder w ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["LeastOrder"]
+    m2["LogarithmicResidue"]
+    m3["SpecialFibre"]
+    m4["Part02"]
+    m5["Lagrangian"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.RiemannRoch](../../../../AbsoluteGrothendieckConjecture/FunctionFields/RiemannRoch.lean) · [Genericity.LeastOrder](LeastOrder.lean) · [FunctionFields.LogarithmicResidue](../FunctionFields/LogarithmicResidue.lean) · [Genericity.SpecialFibre](SpecialFibre.lean) · [Genericity.Part02](Part02.lean) · [Sections.Lagrangian](../Sections/Lagrangian.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Genericity/Determinant](Determinant.lean) → [SurfaceGroupActions/Main](../../Main.lean) |
 | Sections | 3 | [Genericity/Determinant](Determinant.lean) → [Sections/Finiteness](../Sections/Finiteness.lean) |
 | Reduction | 1 | [Genericity/Determinant](Determinant.lean) → [Reduction/Main](../Reduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Part03](Part03.lean), imported by [Assembly/Gro
 
 [ProfiniteCompletion/Part03](Part03.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L93) at line 93
+## Statement of `lx_lt_lx_iff_re_lt`
 
-~~~lean
-structure BraidGroupFacts : Prop where
-~~~
+In this directory, [ProfiniteCompletion.Part09](Part09.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L70) at line 70
+- $\lbrace z \thinspace w : \mathbb{C} \rbrace$
 
-~~~lean
-structure ConfigurationFibrationFacts : Prop where
-~~~
+- $( a : z . \mathsf{im} = 0 )$
+
+- $( b : w . \mathsf{im} = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace z \lt \mathsf{lx} \thinspace w \leftrightarrow z . \mathsf{re} \lt w . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lx_lt_lx_iff_re_lt
+    {z w : ℂ}
+    (a : z.im = 0)
+    (b : w.im = 0) :
+    lx z < lx w ↔ z.re < w.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part09"]
+    m2["Part05"]
+    m3["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfiniteCompletion.Part03](Part03.lean) · [ProfiniteCompletion.Part09](Part09.lean) · [ProfiniteCompletion.Part05](Part05.lean) · [ProfiniteCompletion.Part04](Part04.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 11 | [ProfiniteCompletion/AssemblyPart02](AssemblyPart02.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | GrothendieckTeichmuller | 2 | [ProfiniteCompletion/Part03](Part03.lean) → [GrothendieckTeichmuller/Part03](../GrothendieckTeichmuller/Part03.lean) |
 | CompletionExactness | 1 | [ProfiniteCompletion/Defs](Defs.lean) → [CompletionExactness/Basic](../CompletionExactness/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

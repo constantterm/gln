@@ -16,17 +16,46 @@ One exit from this directory is [NormTwists](NormTwists.lean), imported by [Rigi
 
 [Levels/NormTwists](NormTwists.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormTwists.lean](NormTwists.lean#L166) at line 166
+## Statement of `princ_grp`
 
-~~~lean
-theorem s_flat (lo : St_local) (hil : HilbertPeterssonConvolutionStatement) (cl : St_class) : St_flat := by
-~~~
+In this directory, [Levels.StepKernels](StepKernels.lean#L82) gives the following theorem. Section variables and instances remain in scope.
 
-From [SupBound.lean](SupBound.lean#L70) at line 70
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
 
-~~~lean
-theorem sobolev_bound_of_hilbert (hil : HilbertPeterssonConvolutionStatement) : SobolevTypeConvolutionSupBound := by
-~~~
+The conclusion is
+
+$$
+\exists K : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace v \thinspace n ) , \uparrow K = \mathsf{princ} \thinspace v \thinspace n \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem princ_grp :
+    ∃ K : Subgroup (AdicGeneralLinear v n), ↑K = princ v n m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroups"]
+    m1["StepKernels"]
+    m2["Basic"]
+    m3["CuspFormClasses"]
+    m4["SupBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Levels.CongruenceSubgroups](CongruenceSubgroups.lean) · [Levels.StepKernels](StepKernels.lean) · [SteinbergConverse.Basic](../../../GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverse/Basic.lean) · [CircleMethodConverse.CuspFormClasses](../../../GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/CuspFormClasses.lean) · [Levels.SupBound](SupBound.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Levels/NormTwists](NormTwists.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

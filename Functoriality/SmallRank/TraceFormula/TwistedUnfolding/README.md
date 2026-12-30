@@ -16,17 +16,55 @@ One exit from this directory is [ParabolicSupport](ParabolicSupport.lean), impor
 
 [TwistedUnfolding/ParabolicSupport](ParabolicSupport.lean) → [TwistedTruncation/Main](../TwistedTruncation/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParabolicSupport.lean](ParabolicSupport.lean#L1316) at line 1316
+## Statement of `ex_mul`
 
-~~~lean
-theorem ctl_eq_integral (φ : GC N → ℂ) (m : GC N) : complexRelativeConstantTerm I I' φ m = ∫ u, φ (m * unipotentOfCoordinates I I' u) := by
-~~~
+In this directory, [TwistedUnfolding.BlockDegree](BlockDegree.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockDegree.lean](BlockDegree.lean#L761) at line 761
+- $\lbrace A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace R \rbrace$
 
-~~~lean
-theorem unipotentConjDet_holds : UnipotentConjDet := by
-~~~
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace N \rbrace$
+
+- $( h : ( A \cdot B ) \thinspace a \thinspace b \ne 0 )$
+
+The conclusion is
+
+$$
+\exists c , A \thinspace a \thinspace c \ne 0 \land B \thinspace c \thinspace b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_mul
+    {A B : Matrix (Fin N) (Fin N) R}
+    {a b : Fin N}
+    (h : (A * B) a b ≠ 0) :
+    ∃ c, A a c ≠ 0 ∧ B c b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeviCovering"]
+    m1["BlockDegree"]
+    m2["Statement"]
+    m3["FiniteDifferences"]
+    m4["IwasawaIntegration"]
+    m5["ParabolicSupport"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedTruncation.LeviCovering](../TwistedTruncation/LeviCovering.lean) · [TwistedUnfolding.BlockDegree](BlockDegree.lean) · [TwistedTruncation.Statement](../TwistedTruncation/Statement.lean) · [TwistedUnfolding.FiniteDifferences](FiniteDifferences.lean) · [TwistedUnfolding.IwasawaIntegration](IwasawaIntegration.lean) · [TwistedUnfolding.ParabolicSupport](ParabolicSupport.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GL2BaseChangeGeometric | 1 | [TwistedUnfolding/HeightBound](HeightBound.lean) → [GL2BaseChangeGeometric/IntegrableWeight](../GL2BaseChangeGeometric/IntegrableWeight.lean) |
 | HarmonicAnalysis | 1 | [TwistedUnfolding/IwasawaIntegration](IwasawaIntegration.lean) → [HilbertSchmidt/TruncatedBound](../../HarmonicAnalysis/HilbertSchmidt/TruncatedBound.lean) |
 | RealGroups | 1 | [TwistedUnfolding/ParabolicSupport](ParabolicSupport.lean) → [TwistedConstantTerm/Bounds](../../RealGroups/TwistedConstantTerm/Bounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,51 @@ One exit from this directory is [IndexSets](IndexSets.lean), imported by [Founda
 
 [CutMap/IndexSets](IndexSets.lean) → [JetTheory/CutAndMeetMaps](../CutAndMeetMaps.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndexSets.lean](IndexSets.lean#L121) at line 121
+## Statement of `livesOn_negRestriction`
 
-~~~lean
-theorem cut_box_near_of_disjoint (hd : Disjoint I J) {u₁ u₂ : W.M.F} (h₁ : LivesOn I u₁) (h₂ : LivesOn J u₂) (θ : ℝ≥0)
-~~~
+In this directory, [CutMap.IndexSets](IndexSets.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( I : \mathsf{Finset} \thinspace \mathsf{Name} )$
+
+Here $\mathbf{N1}$ denotes `negCoordinateFiltration`.
+
+The conclusion is
+
+$$
+\mathsf{LivesOn} \thinspace I \thinspace ( \mathbf{N1} \thinspace W \thinspace I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem livesOn_negRestriction
+    (I : Finset Name) :
+    LivesOn I (negCoordinateFiltration W I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["IndexSets"]
+    m2["Averages"]
+    m3["CutAndMeetMaps"]
+    m4["GradingEnds"]
+    m5["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[JetTheory.Order](../Order.lean) · [CutMap.IndexSets](IndexSets.lean) · [ShiftOrder.Averages](../ShiftOrder/Averages.lean) · [JetTheory.CutAndMeetMaps](../CutAndMeetMaps.lean) · [FrameLaws.GradingEnds](../../WittJets/ExactJets/FrameLaws/GradingEnds.lean) · [Level.Frame](../../WittJets/ExactJets/Level/Frame.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 2 | [CutMap/IndexSets](IndexSets.lean) → [FrameLaws/GradingEnds](../../WittJets/ExactJets/FrameLaws/GradingEnds.lean) |
 | CutAndMeetMaps.lean | 1 | [CutMap/IndexSets](IndexSets.lean) → [JetTheory/CutAndMeetMaps](../CutAndMeetMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

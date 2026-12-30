@@ -16,17 +16,55 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Froben
 
 [Takagi/Frobenius](Frobenius.lean) → [Primes/Main](../../../../../PCurvature/Frobenius/Primes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L128) at line 128
+## Statement of `index_mul`
 
-~~~lean
-theorem Arises.descend [Algebra K E] [IsGalois K E] [IsCyclic Gal(E/K)] (ray : Ray r ψ) (h : Arises fun 𝔞 : Ideal (𝓞 E) => ψ (relNorm (𝓞 K) 𝔞)) : Arises ψ := by
-~~~
+In this directory, [Takagi.PowerResidueSymbol](PowerResidueSymbol.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L159) at line 159
+- $( z : \mathbf{N1} \thinspace \zeta \thinspace n )$
 
-~~~lean
-theorem exists_classField : ∃ (H : Type) (_ : Field H) (_ : NumberField H) (_ : Algebra K H), IsAbelianGalois K H ∧ finrank K H = S.index ∧
-~~~
+- $( p : a \ne 0 )$
+
+- $( q : b \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\mathsf{index} \thinspace n \thinspace \zeta \thinspace ( a \cdot b ) = \mathsf{index} \thinspace n \thinspace \zeta \thinspace a + \mathsf{index} \thinspace n \thinspace \zeta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_mul
+    (z : IsPrimitiveRoot ζ n)
+    (p : a ≠ 0)
+    (q : b ≠ 0) :
+    index n ζ (a * b) = index n ζ a + index n ζ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["PowerResidueSymbol"]
+    m2["SUnitCount"]
+    m3["Primes.Main"]
+    m4["Takagi.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Takagi.Frobenius](Frobenius.lean) · [Takagi.PowerResidueSymbol](PowerResidueSymbol.lean) · [Takagi.SUnitCount](SUnitCount.lean) · [Primes.Main](../../../../../PCurvature/Frobenius/Primes/Main.lean) · [Takagi.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OverClassField.lean | 1 | [Takagi/Main](Main.lean) → [BaseField/OverClassField](../../OverClassField.lean) |
 | PCurvature | 1 | [Takagi/Frobenius](Frobenius.lean) → [Primes/Main](../../../../../PCurvature/Frobenius/Primes/Main.lean) |
 | SteinbergForms | 1 | [Takagi/Main](Main.lean) → [TestFunctions/NormEnlargement](../../../../SteinbergForms/Definite/TestFunctions/NormEnlargement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

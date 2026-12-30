@@ -16,17 +16,55 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [HodgeTat
 
 [SenDataFromTilt/Theorems](Theorems.lean) → [Weights/WeightsWellDefined](../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L17) at line 17
+## Statement of `tateSenTraceCp_of_two_le_atEveryPrime`
 
-~~~lean
-theorem derivative_eq_zero_of_fixed_by_open_subgroup_atEveryPrime : ∀ (p : ℕ) [Fact p.Prime], 2 ≤ p → tateSenTraceCp p →
-~~~
+In this directory, [SenDataFromTilt.Theorems](Theorems.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalizedTraces/Main.lean](NormalizedTraces/Main.lean#L11) at line 11
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem cyclotomicTateSenProjection_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : cyclotomicTateSenProjectionAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( \mathsf{hp3} : 2 \le p )$
+
+The conclusion is
+
+$$
+\mathsf{tateSenTraceCp} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateSenTraceCp_of_two_le_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime]
+    (hp3 : 2 ≤ p) :
+    tateSenTraceCp p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicComplex"]
+    m1["Theorems"]
+    m2["Main"]
+    m3["TiltFaithfulness"]
+    m4["WeightsWellDefined"]
+    m5["Products"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlmostSurjectiveTrace.PadicComplex](AlmostSurjectiveTrace/PadicComplex.lean) · [SenDataFromTilt.Theorems](Theorems.lean) · [DifferenceQuotients.Main](DifferenceQuotients/Main.lean) · [FieldOfNorms.TiltFaithfulness](FieldOfNorms/TiltFaithfulness.lean) · [Weights.WeightsWellDefined](../HodgeTateWeightsFreeProP/Weights/WeightsWellDefined.lean) · [SenOperator.Products](../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/SenOperator/Products.lean)
 
 ## Subdirectories
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 9 | [CharacteristicP/Theorem](CharacteristicP/Theorem.lean) → [PowerSeries/Main](../OpenGroupSplitting/SenOperator/PowerSeries/Main.lean) |
 | SenOperatorWeights | 7 | [CharacteristicP/Theorem](CharacteristicP/Theorem.lean) → [SenOperator/SenMatrixExistence](../SenOperatorWeights/SenOperator/SenMatrixExistence.lean) |
 | ClosedGroupsModuloCusps | 5 | [CharacteristicP/Theorem](CharacteristicP/Theorem.lean) → [SenOperator/PowerSeriesOperator](../ClosedGroupsModuloCusps/SenOperator/PowerSeriesOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

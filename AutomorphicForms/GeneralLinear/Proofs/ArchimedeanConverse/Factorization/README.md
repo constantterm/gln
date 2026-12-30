@@ -16,17 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [GeneralLinear/
 
 [Factorization/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `sup_one`
 
-~~~lean
-theorem main : St_fac := by
-~~~
+In this directory, [Factorization.LocalSlice](LocalSlice.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : WhittakerFactorsAlongLowerBlock → WhittakerFactorsAtOneRealPlace → WhittakerProductOverRealPlaces → FactorisableVectorOfFactorisation → FactorisableWhittakerVectorExists := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( p : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `SymmetricFunctions`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{sup} \thinspace p \thinspace ( 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sup_one
+    {R : Type}
+    [CommRing R]
+    (p : ℕ) :
+    SymmetricFunctions.sup p (1 : GL (Fin n) R) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicDecomposition"]
+    m1["LocalSlice"]
+    m2["SchwartzSection"]
+    m3["Part01"]
+    m4["MeansNearIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Factorization.AdelicDecomposition](AdelicDecomposition.lean) · [Factorization.LocalSlice](LocalSlice.lean) · [PartialFourier.SchwartzSection](../../ArchimedeanWhittakerIntegrals/PartialFourier/SchwartzSection.lean) · [Factorization.Part01](Part01.lean) · [Factorization.MeansNearIdentity](MeansNearIdentity.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaugeClass | 1 | [Factorization/PlaceSplitting](PlaceSplitting.lean) → [GaugeClass/WhittakerCoefficient](../GaugeClass/WhittakerCoefficient.lean) |
 | LevelCuts | 1 | [Factorization/Part03](Part03.lean) → [LevelCuts/WhittakerFactorisation](../../LevelCuts/WhittakerFactorisation.lean) |
 | Summability | 1 | [Factorization/AdelicDecomposition](AdelicDecomposition.lean) → [Summability/MirabolicDecomposition](../Summability/MirabolicDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

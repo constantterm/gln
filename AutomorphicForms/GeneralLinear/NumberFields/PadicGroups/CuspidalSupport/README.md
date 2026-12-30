@@ -16,17 +16,45 @@ One exit from this directory is [LaurentSeriesUniqueness](LaurentSeriesUniquenes
 
 [CuspidalSupport/LaurentSeriesUniqueness](LaurentSeriesUniqueness.lean) → [DeligneLanglandsConstants/TateGaussSums](../../LFunctions/DeligneLanglandsConstants/TateGaussSums.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LaurentSeriesUniqueness.lean](LaurentSeriesUniqueness.lean#L53) at line 53
+## Statement of `small_iff`
 
-~~~lean
-theorem s_series {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] (v : Pl K) : St_series v := fun P hP => by
-~~~
+In this directory, [CuspidalSupport.LowerBlock](LowerBlock.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalComponents.lean](LocalComponents.lean#L67) at line 67
+- $\lbrace g : \mathsf{GLv} \thinspace v \thinspace ( m_{1} + m_{2} ) \rbrace$
 
-~~~lean
-theorem s_inputs (K : Type) [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] : St_inputs K := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Small} \thinspace g \leftrightarrow ( \mathsf{corner} \thinspace g ) . \mathsf{det} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_iff
+    {g : GLv v (m₁ + m₂)} :
+    Small g ↔ (corner g).det = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stabiliser"]
+    m1["LowerBlock"]
+    m2["BaireArgument"]
+    m3["OpenCell"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CuspidalSupport.Stabiliser](Stabiliser.lean) · [CuspidalSupport.LowerBlock](LowerBlock.lean) · [CuspidalSupport.BaireArgument](BaireArgument.lean) · [CuspidalSupport.OpenCell](OpenCell.lean)
 
 ## Files here
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 7 | [CuspidalSupport/LaurentSeriesUniqueness](LaurentSeriesUniqueness.lean) → [DeligneLanglandsConstants/TateGaussSums](../../LFunctions/DeligneLanglandsConstants/TateGaussSums.lean) |
 | WhittakerModels | 1 | [CuspidalSupport/LaurentSeriesUniqueness](LaurentSeriesUniqueness.lean) → [WhittakerModels/ZetaIntegrals](../WhittakerModels/ZetaIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ConverseTheorem/
 
 [NarrowPolynomials/Main](Main.lean) → [LargeSieve/Main](../LargeSieve/Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L129) at line 129
+## Statement of `support_normal_le`
 
-~~~lean
-theorem narrow_Fr (hs : #s ≤ K) (hβ : 0 < β) : ∀ᶠ θ in 𝓝[>] 0, ∀ N, ∀ᶠ D in atTop, ∀ ex B τ (x : ι → ℝ) (g : ℝ → Poly k),
-~~~
+In this directory, [NarrowPolynomials.MeanSquare](MeanSquare.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanSquare.lean](MeanSquare.lean#L104) at line 104
+- $( b : \mathsf{Poly} \thinspace k )$
 
-~~~lean
-theorem IsNarrowOfSize.mean_le (hb : IsNarrowOfSize F K N ex θ D y R b) (hw : IsFamily F K N ex θ c D w)
-~~~
+The conclusion is
+
+$$
+\forall m \in ( \mathsf{normal} \thinspace b ) . \mathsf{support} , \exists m^{\prime} \in b . \mathsf{support} , m \le m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_normal_le
+    (b : Poly k) :
+    ∀ m ∈ (normal b).support, ∃ m' ∈ b.support, m ≤ m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MeanSquare"]
+    m2["Wick"]
+    m3["Main"]
+    m4["Basic"]
+    m5["ApproximateVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NarrowPolynomials.Defs](Defs.lean) · [NarrowPolynomials.MeanSquare](MeanSquare.lean) · [ConverseTheorem.Wick](../Wick.lean) · [NarrowPolynomials.Main](Main.lean) · [LargeSieve.Basic](../LargeSieve/Basic.lean) · [AutomorphyOnAverage.ApproximateVanishing](../AutomorphyOnAverage/ApproximateVanishing.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LargeSieve | 4 | [NarrowPolynomials/Main](Main.lean) → [LargeSieve/Main](../LargeSieve/Main.lean) |
 | AutomorphyOnAverage | 3 | [NarrowPolynomials/Main](Main.lean) → [AutomorphyOnAverage/Main](../AutomorphyOnAverage/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

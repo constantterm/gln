@@ -16,17 +16,51 @@ One exit from this directory is [DedekindDomain/QuotientFinite](DedekindDomain/Q
 
 [DedekindDomain/QuotientFinite](DedekindDomain/QuotientFinite.lean) → [GoodReductionSpreading/NormalityIdeals](../GoodReductionSpreading/NormalityIdeals.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DedekindDomain/QuotientFinite.lean](DedekindDomain/QuotientFinite.lean#L9) at line 9
+## Statement of `MemLp.and`
 
-~~~lean
-theorem finite_quotient_of_isDedekindDomain_of_ne_bot (L A : Type*) [Field L] [CommRing A] [IsDedekindDomain A]
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DedekindDomain/DiscriminantClearsDenominators.lean](DedekindDomain/DiscriminantClearsDenominators.lean#L45) at line 45
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_eq_det_trace_mul {P A ι : Type*} [CommRing P] [IsDomain P] [IsIntegrallyClosed P]
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["QuotientFinite"]
+    m2["NormalityIdeals"]
+    m3["Lemmas"]
+    m4["Conditional.Main"]
+    m5["CuspForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DedekindDomain.QuotientFinite](DedekindDomain/QuotientFinite.lean) · [GoodReductionSpreading.NormalityIdeals](../GoodReductionSpreading/NormalityIdeals.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean) · [CuspForms.Main](../../../../Functoriality/SmallRank/Assembly/CuspForms/Main.lean)
 
 ## Subdirectories
 
@@ -50,5 +84,3 @@ theorem exists_eq_det_trace_mul {P A ι : Type*} [CommRing P] [IsDomain P] [IsIn
 | --- | ---: | --- |
 | Curves | 1 | [DedekindDomain/DiscriminantClearsDenominators](DedekindDomain/DiscriminantClearsDenominators.lean) → [MultiplicationTable/TraceFormDiscriminant](../Curves/MultiplicationTable/TraceFormDiscriminant.lean) |
 | GoodReductionSpreading | 1 | [DedekindDomain/QuotientFinite](DedekindDomain/QuotientFinite.lean) → [GoodReductionSpreading/NormalityIdeals](../GoodReductionSpreading/NormalityIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

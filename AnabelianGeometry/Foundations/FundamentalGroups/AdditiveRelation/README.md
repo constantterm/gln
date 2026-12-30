@@ -16,17 +16,60 @@ One exit from this directory is [InfiniteConstants](InfiniteConstants.lean), imp
 
 [AdditiveRelation/InfiniteConstants](InfiniteConstants.lean) → [BrauerInduction/LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteConstants.lean](InfiniteConstants.lean#L61) at line 61
+## Statement of `conj`
 
-~~~lean
-theorem kSet_infinite (p : ℕ) [Fact p.Prime] : (HE.kSet (K := RatFunc (ZMod p)) p).Infinite := by
-~~~
+In this directory, [AdditiveRelation.InfiniteConstants](InfiniteConstants.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonResidue.lean](CommonResidue.lean#L173) at line 173
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kummerValueOfScaling_holds : PairwiseResidueOfLangKummerScaling := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( s \thinspace s^{\prime} : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+- $( h : \mathsf{HE} . \mathsf{below} \thinspace s = \mathsf{HE} . \mathsf{below} \thinspace s^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists g : \mathsf{HE} . \mathsf{GK} \thinspace K , \mathsf{HE} . \mathsf{act} \thinspace g \thinspace s = s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj
+    {K : Type}
+    [Field K]
+    (s s' : ValuationSubring (HE.Cl K))
+    (h : HE.below s = HE.below s') :
+    ∃ g : HE.GK K, HE.act g s = s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonResidue"]
+    m1["InfiniteConstants"]
+    m2["Conjugacy"]
+    m3["InfinitelyManyPlaces"]
+    m4["LocalFrobenius"]
+    m5["Chebotarev"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdditiveRelation.CommonResidue](CommonResidue.lean) · [AdditiveRelation.InfiniteConstants](InfiniteConstants.lean) · [PlacesAboveCount.Conjugacy](../../Valuations/PlacesAboveCount/Conjugacy.lean) · [AdditiveRelation.InfinitelyManyPlaces](InfinitelyManyPlaces.lean) · [BrauerInduction.LocalFrobenius](../../LFunctions/BrauerInduction/LocalFrobenius.lean) · [TraceUniqueness.Chebotarev](../../GaloisRepresentations/TraceUniqueness/Chebotarev.lean)
 
 ## Files here
 
@@ -71,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [AdditiveRelation/InfiniteConstants](InfiniteConstants.lean) → [TraceUniqueness/Chebotarev](../../GaloisRepresentations/TraceUniqueness/Chebotarev.lean) |
 | Curves | 2 | [AdditiveRelation/InfiniteConstants](InfiniteConstants.lean) → [ConstantExtension/PlacesAbove](../../Curves/ConstantExtension/PlacesAbove.lean) |
 | ProLQuotient | 2 | [AdditiveRelation/InfiniteConstants](InfiniteConstants.lean) → [ProLQuotient/AdmissibleSubgroups](../ProLQuotient/AdmissibleSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

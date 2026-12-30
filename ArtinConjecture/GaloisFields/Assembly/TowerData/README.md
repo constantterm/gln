@@ -16,17 +16,58 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [TowerData/Construction](Construction.lean) → [AutomorphicFamilies/AsaiMeanBound](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L119) at line 119
+## Statement of `two_le_q`
 
-~~~lean
-theorem w_pt : ∀ i, (∀ o o' : (world T Tw n gc ω mass).Ω i, o = o') ∧
-~~~
+In this directory, [TowerData.Construction](Construction.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.PAN.towerEstimatesOfParts_holds : ArtinGalois.PAN.TowerEstimatesOfParts := by
-~~~
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+( 2 : \mathbb{R} ) \le \mathbf{N1} . q \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_q
+    {k : Fld}
+    [NumberField k]
+    [IsCMField k]
+    (w : RamanujanSelberg.Pl k) :
+    (2 : ℝ) ≤ RamanujanSelberg.q w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Construction"]
+    m2["GammaData"]
+    m3["Main"]
+    m4["AsaiMeanBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TowerData.Construction](Construction.lean) · [PrimeRankTowers.GammaData](../PrimeRankTowers/GammaData.lean) · [TowerData.Main](Main.lean) · [AutomorphicFamilies.AsaiMeanBound](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 2 | [TowerData/Main](Main.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | SolubleLayers | 1 | [TowerData/Construction](Construction.lean) → [AutomorphicFamilies/AsaiMeanBound](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

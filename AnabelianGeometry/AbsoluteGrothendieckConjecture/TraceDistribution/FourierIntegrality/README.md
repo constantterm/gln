@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FourierIntegrality/Main](Main.lean) → [TraceDistribution/Assembly](../Assembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `isConjugationEndomorphism_one_of_mem`
 
-~~~lean
-theorem traceDistribution_fourier_integral_of_operators (hD1 : D1_Cut p) (hC1 : C1_Cut p) (hHQ1 : PadicHomsFiniteDimensional p) : T2_Cut p := by
-~~~
+In this directory, [FourierIntegrality.Main](Main.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterMeans.lean](CharacterMeans.lean#L71) at line 71
+- $( N : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem characterTraceMeanIntegral_holds : characterTraceMeanIntegral p := by
-~~~
+- $( n : F )$
+
+- $( \mathsf{hn} : n \in N )$
+
+Here $\mathbf{N1}$ denotes `IsConjugationEndomorphism`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace N \thinspace n \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConjugationEndomorphism_one_of_mem
+    (N : Subgroup F)
+    (n : F)
+    (hn : n ∈ N) :
+    IsConjugationEndomorphism p N n 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterMeans"]
+    m1["Main"]
+    m2["GroupEigenspaces"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FourierIntegrality.CharacterMeans](CharacterMeans.lean) · [FourierIntegrality.Main](Main.lean) · [PowerCompatibility.GroupEigenspaces](../PowerCompatibility/GroupEigenspaces.lean) · [TraceDistribution.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [FourierIntegrality/Main](Main.lean) → [TraceDistribution/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

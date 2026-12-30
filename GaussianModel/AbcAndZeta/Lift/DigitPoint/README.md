@@ -16,17 +16,44 @@ One exit from this directory is [LocalFrame](LocalFrame.lean), imported by [Lift
 
 [DigitPoint/LocalFrame](LocalFrame.lean) → [Pencil/Pairs](../Pencil/Pairs.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFrame.lean](LocalFrame.lean#L103) at line 103
+## Statement of `condProjAddIndependentNoise_zero`
 
-~~~lean
-theorem eventually_isFrobenius (ω : Basis δ ℤ (𝓞 F)) :
-~~~
+In this directory, [DigitPoint.DigitFiltration](DigitFiltration.lean#L447) gives the following theorem. Section variables and instances remain in scope.
 
-From [ParabolicDegree.lean](ParabolicDegree.lean#L220) at line 220
+The conclusion is
 
-~~~lean
-theorem le_inner_harderNarasimhanFibre {y : ι → A} {b : ι → ℝ}
-~~~
+$$
+\mu \thinspace 0 = 0 \land \nu \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem condProjAddIndependentNoise_zero :
+    μ 0 = 0 ∧ ν 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Entropy"]
+    m1["DigitFiltration"]
+    m2["Zeta"]
+    m3["CenteredPoints"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Family.Entropy](../../ModuloPrime/Family/Entropy.lean) · [DigitPoint.DigitFiltration](DigitFiltration.lean) · [Compatibility02.Zeta](../../../../ForMathlib/Compatibility02/Zeta.lean) · [FiltrationCone.CenteredPoints](../FiltrationCone/CenteredPoints.lean) · [DigitPoint.Basic](Basic.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Pencil | 2 | [DigitPoint/LocalFrame](LocalFrame.lean) → [Pencil/Pairs](../Pencil/Pairs.lean) |
 | Residue | 2 | [DigitPoint/LocalFrame](LocalFrame.lean) → [Residue/Supermodular](../Residue/Supermodular.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

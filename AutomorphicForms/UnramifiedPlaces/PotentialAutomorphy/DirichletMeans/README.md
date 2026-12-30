@@ -16,17 +16,49 @@ One exit from this directory is [Rationals](Rationals.lean), imported by [Potent
 
 [DirichletMeans/Rationals](Rationals.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rationals.lean](Rationals.lean#L35) at line 35
+## Statement of `coeff_zero_reciprocalRootPoly`
 
-~~~lean
-theorem s_places : St_places := Places.places _ _
-~~~
+In this directory, [DirichletMeans.HalaszMontgomery](HalaszMontgomery.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HalaszMontgomery.lean](HalaszMontgomery.lean#L140) at line 140
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem s_coef : St_coef := by
-~~~
+Here $\mathbf{N1}$ denotes `reciprocalRootPoly`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace a ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_reciprocalRootPoly
+    (a : Multiset ℂ) :
+    (reciprocalRootPoly a).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["HalaszMontgomery"]
+    m2["Weights"]
+    m3["NewtonPolytopeWidths"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BasedRings.LatticeTheoremDefs](../BasedRings/LatticeTheoremDefs.lean) · [DirichletMeans.HalaszMontgomery](HalaszMontgomery.lean) · [HeckeOperators.Weights](../../Rigidity/HeckeOperators/Weights.lean) · [BasedRings.NewtonPolytopeWidths](../BasedRings/NewtonPolytopeWidths.lean) · [Assembly.Main](../../Rigidity/Assembly/Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [DirichletMeans/Rationals](Rationals.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
 | Rigidity | 2 | [DirichletMeans/HalaszMontgomery](HalaszMontgomery.lean) → [HeckeOperators/Weights](../../Rigidity/HeckeOperators/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

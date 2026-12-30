@@ -16,17 +16,50 @@ One exit from this directory is [Pencil](Pencil.lean), imported by [Assembly/Hyp
 
 [SupportRationality/Pencil](Pencil.lean) → [Hypotheses/Conjunction](../../Assembly/Hypotheses/Conjunction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pencil.lean](Pencil.lean#L58) at line 58
+## Statement of `mem_riemannRochSpace_iff_inL₅`
 
-~~~lean
-theorem infinityIsRationalPoint_of_infinityRationalBaseChange (h : InfinityRationalBaseChange) : InfinityIsRationalPoint := h
-~~~
+In this directory, [SupportRationality.UniformizerPowers](UniformizerPowers.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerPowers.lean](UniformizerPowers.lean#L44) at line 44
+- $\lbrace D : B . \mathsf{HDiv} \thinspace \Omega \thinspace F \rbrace$
 
-~~~lean
-theorem valuation_zpow_le_zpow_iff_of_isUnif₃ {V : B.HPlace Ω F} {t : F} (ht : B.IsUnif V t) {m n : ℤ} :
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in B . \mathsf{LSp} \thinspace D \leftrightarrow B . \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₅
+    {D : B.HDiv Ω F}
+    {f : F} :
+    f ∈ B.LSp D ↔ B.InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["UniformizerPowers"]
+    m2["NegativeDegree"]
+    m3["ChangeOfFrame"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [SupportRationality.UniformizerPowers](UniformizerPowers.lean) · [SupportRationality.NegativeDegree](NegativeDegree.lean) · [Frames.ChangeOfFrame](../Frames/ChangeOfFrame.lean) · [ThetaQuasiPeriodicity.Part01](../ThetaQuasiPeriodicity/Part01.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassRepresentatives | 3 | [SupportRationality/Pencil](Pencil.lean) → [ClassRepresentatives/GenericRepresentative](../ClassRepresentatives/GenericRepresentative.lean) |
 | Correspondences | 2 | [SupportRationality/RiemannRochSpace](RiemannRochSpace.lean) → [Correspondences/RigidRepresentative](../Correspondences/RigidRepresentative.lean) |
 | GaloisOrbits | 2 | [SupportRationality/NegativeDegree](NegativeDegree.lean) → [GaloisOrbits/RigidEffectiveDivisor](../GaloisOrbits/RigidEffectiveDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

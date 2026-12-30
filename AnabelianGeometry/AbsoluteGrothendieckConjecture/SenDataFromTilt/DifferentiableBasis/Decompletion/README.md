@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataFromTilt/
 
 [Decompletion/Main](Main.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `HH0_conj`
 
-~~~lean
-theorem decompletionProductFamily_of_three_le (hp3 : 3 ≤ p) : decompletionProductFamily p := by
-~~~
+In this directory, [Decompletion.FixedField](FixedField.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( \sigma \thinspace \tau : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def decompletionFrameVec {I : Type} {d : ℕ} (b : Fin d → ℂ_[p]) (F0 : I → I → ℂ_[p])
-~~~
+- $( h \tau : \tau \in \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `baseGaloisGroup`, $\mathbf{N2}$ denotes `cyclotomicCharKer`.
+
+The conclusion is
+
+$$
+\sigma^{-1} \cdot \tau \cdot \sigma \in \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HH0_conj
+    (σ τ : baseGaloisGroup p)
+    (hτ : τ ∈ cyclotomicCharKer p) :
+    σ⁻¹ * τ * σ ∈ cyclotomicCharKer p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RectangularMatrices"]
+    m1["FixedField"]
+    m2["GramBasis"]
+    m3["BoundedMatrices"]
+    m4["MatrixNearOne"]
+    m5["GaloisConjugateCocycle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Decompletion.RectangularMatrices](RectangularMatrices.lean) · [Decompletion.FixedField](FixedField.lean) · [DifferentiableBasis.GramBasis](../GramBasis.lean) · [TateSenDescent.BoundedMatrices](../../TateSenDescent/BoundedMatrices.lean) · [Decompletion.MatrixNearOne](MatrixNearOne.lean) · [FreeCover.GaloisConjugateCocycle](../../../SenOperatorSurfaceGroup/FreeCover/GaloisConjugateCocycle.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorSurfaceGroup | 1 | [Decompletion/FixedField](FixedField.lean) → [FreeCover/GaloisConjugateCocycle](../../../SenOperatorSurfaceGroup/FreeCover/GaloisConjugateCocycle.lean) |
 | SingleWeightOne | 1 | [Decompletion/Main](Main.lean) → [TateBound/Frames](../../../SingleWeightOne/TateBound/Frames.lean) |
 | Theorem.lean | 1 | [Decompletion/Main](Main.lean) → [DifferentiableBasis/Theorem](../Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

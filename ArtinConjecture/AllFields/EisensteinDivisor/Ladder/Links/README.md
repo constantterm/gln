@@ -16,17 +16,53 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Eisenste
 
 [Links/Assembly](Assembly.lean) → [Ladder/Spreading](../Spreading.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L83) at line 83
+## Statement of `mem_iff_const`
 
-~~~lean
-theorem _root_.ArtinAllFields.EisensteinLadder.exists_level_common_isSeedPt : HoldsAtLargerLevel S fun T _ => z.IsAt T ∧ z'.IsAt T ∧ ∃ 𝔤, T.IsSeedPt 𝔤 ∧ 𝔤 ≤ z.pt T ∧ 𝔤 ≤ z'.pt T := fun 𝒬 q => by
-~~~
+In this directory, [Links.Graph](Graph.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace W : \mathsf{Ideal} \thinspace ( \mathsf{MvPolynomial} \thinspace \iota \thinspace R ) \rbrace$
 
-~~~lean
-structure OnLinkLocus (𝔭 : Ideal S.Λ) : Prop where
-~~~
+- $( h : \forall i , X \thinspace i \in W )$
+
+- $( f )$
+
+The conclusion is
+
+$$
+f \in W \leftrightarrow C \thinspace ( \mathsf{constantCoeff} \thinspace f ) \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_const
+    {W : Ideal (MvPolynomial ι R)}
+    (h : ∀ i, X i ∈ W)
+    (f) :
+    f ∈ W ↔ C (constantCoeff f) ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohenMacaulay"]
+    m1["Graph"]
+    m2["ZetaExpansion"]
+    m3["DroppingDeepPrimes"]
+    m4["RegularLocalRings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RigidSpaces.CohenMacaulay](../../../RigidSpaces/CohenMacaulay.lean) · [Links.Graph](Graph.lean) · [Links.ZetaExpansion](ZetaExpansion.lean) · [Links.DroppingDeepPrimes](DroppingDeepPrimes.lean) · [RigidSpaces.RegularLocalRings](../../../RigidSpaces/RegularLocalRings.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 7 | [Links/Defs](Defs.lean) → [IwasawaProduct/Basic](../../../../AllFieldsProofs/BaseChange/IwasawaProduct/Basic.lean) |
 | SelmerDeterminant | 1 | [Links/ZetaExpansion](ZetaExpansion.lean) → [SelmerDeterminant/Representations](../SelmerDeterminant/Representations.lean) |
 | Spreading.lean | 1 | [Links/Assembly](Assembly.lean) → [Ladder/Spreading](../Spreading.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

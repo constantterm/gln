@@ -16,17 +16,53 @@ One exit from this directory is [Fibration](Fibration.lean), imported by [Linear
 
 [Depth/Fibration](Fibration.lean) → [PerfectoidPolydiscs/Depth](../Depth.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Fibration.lean](Fibration.lean#L146) at line 146
+## Statement of `bounded`
 
-~~~lean
-theorem apart : Deep (Apart Λ J) (Fintype.card J) := by
-~~~
+In this directory, [Depth.RungeKey](RungeKey.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L144) at line 144
+- $( \mathsf{hC} : \mathsf{IsCompact} \thinspace C )$
 
-~~~lean
-theorem depth_spec₂ : IsDeepSpace (spec D) (Fintype.card ι) := ⟨isSpace_spec D, fun _ hr _ hj => vanishes_spec D hr hj.ne⟩
-~~~
+- $( d : \varphi \in \mathsf{deRhamComplex} . \mathsf{deg} \thinspace k )$
+
+- $( h : \forall x \in C , \varphi \in \mathsf{deRhamComplex} . \mathsf{reg} \thinspace x )$
+
+The conclusion is
+
+$$
+\exists r \gt 0 , ( \mathsf{small} \thinspace r ) . \mathsf{NullOn} \thinspace C \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded
+    (hC : IsCompact C)
+    (d : φ ∈ deRhamComplex.deg k)
+    (h : ∀ x ∈ C, φ ∈ deRhamComplex.reg x) :
+    ∃ r > 0, (small r).NullOn C φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassCalculus"]
+    m1["RungeKey"]
+    m2["CompactSupportCohomology"]
+    m3["Sheets"]
+    m4["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PerfectoidPolydiscs.ClassCalculus](../ClassCalculus.lean) · [Depth.RungeKey](RungeKey.lean) · [PerfectoidPolydiscs.CompactSupportCohomology](../CompactSupportCohomology.lean) · [PerfectoidPolydiscs.Sheets](../Sheets.lean) · [Depth.Sections](Sections.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KoecherPrinciple | 2 | [Depth/Sections](Sections.lean) → [KoecherPrinciple/BerkovichSeminorm](../KoecherPrinciple/BerkovichSeminorm.lean) |
 | Depth.lean | 1 | [Depth/Fibration](Fibration.lean) → [PerfectoidPolydiscs/Depth](../Depth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

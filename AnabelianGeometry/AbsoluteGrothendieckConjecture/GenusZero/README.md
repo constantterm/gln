@@ -16,17 +16,49 @@ One exit from this directory is [OpenSubgroupDefs](OpenSubgroupDefs.lean), impor
 
 [GenusZero/OpenSubgroupDefs](OpenSubgroupDefs.lean) → [AnyGenus/Defs](../AnyGenus/Defs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OpenSubgroupDefs.lean](OpenSubgroupDefs.lean#L11) at line 11
+## Statement of `expSeries_add₅`
 
-~~~lean
-def Ext (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) {n : ℕ} (x : Fin n → F) : Prop :=
-~~~
+In this directory, [GenusZero.GaussPointClasses](GaussPointClasses.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L11) at line 11
+- $( y \thinspace y^{\prime} : \mathsf{CC} )$
 
-~~~lean
-def LeafExists : Prop := ∀ (Fr : completeAlgClosedFieldWithAction p) (S : W4Base p Fr.Cp Fr.G), W4Norm S → S.sDom → scholzeWeinsteinLeafExists S
-~~~
+The conclusion is
+
+$$
+\mathsf{es} \thinspace ( y + y^{\prime} ) = \mathsf{es} \thinspace y \cdot \mathsf{es} \thinspace y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expSeries_add₅
+    (y y' : CC) :
+    es (y + y') = es y * es y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["GaussPointClasses"]
+    m2["GaussFieldsAbel<br/>Converse.Statement"]
+    m3["OpenGroup<br/>Splitting.Statement"]
+    m4["OpenSubgroupDefs"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [GenusZero.GaussPointClasses](GaussPointClasses.lean) · [GaussFieldsAbelConverse.Statement](../GaussFieldsAbelConverse/Statement.lean) · [OpenGroupSplitting.Statement](../OpenGroupSplitting/Statement.lean) · [GenusZero.OpenSubgroupDefs](OpenSubgroupDefs.lean) · [GenusZero.Statements](Statements.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowersAndLogarithmicForms | 6 | [GenusZero/OpenSubgroupDefs](OpenSubgroupDefs.lean) → [TowersAndLogarithmicForms/CappedGroupStatements](../TowersAndLogarithmicForms/CappedGroupStatements.lean) |
 | TransportRankOne | 5 | [GenusZero/Statements](Statements.lean) → [TransportRankOne/PartStatements](../TransportRankOne/PartStatements.lean) |
 | AtEveryPrime | 4 | [GenusZero/GaussPointClasses](GaussPointClasses.lean) → [GenusZero/GaussPointClasses](../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZero/GaussPointClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

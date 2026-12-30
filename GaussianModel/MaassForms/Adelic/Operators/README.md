@@ -16,17 +16,45 @@ One exit from this directory is [Unfolding](Unfolding.lean), imported by [Automo
 
 [Operators/Unfolding](Unfolding.lean) → [AdelicLift/Newform](../../Automorphic/AdelicLift/Newform.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unfolding.lean](Unfolding.lean#L46) at line 46
+## Statement of `conjSL_one`
 
-~~~lean
-theorem exists_setIntegral_le {K : Set (G ℓ)} (c : IsCompact K) : ∃ C > 0, ∀ f : Lp ℝ 2 (volume : Measure (Edges ℓ)), ∫ g in K, ‖f g‖ ≤ C * ‖f‖ := by
-~~~
+In this directory, [Operators.Convolution](Convolution.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BumpFunctions.lean](BumpFunctions.lean#L88) at line 88
+- $( k : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace R )$
 
-~~~lean
-theorem exists_smooth_of (ψ : Profile (𝔾 ℓ)) {W : Subgroup (G ℓ)} (c : IsCompact (W : Set (G ℓ))) (f : W ≤ fin.range) (z : M ≠ 0) (o : V ℓ M ≤ W)
-~~~
+The conclusion is
+
+$$
+\mathsf{conjSL} \thinspace k \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjSL_one
+    (k : GL (Fin 2) R) :
+    conjSL k 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothFamily"]
+    m1["Convolution"]
+    m2["HaarMeasure"]
+    m3["BumpFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Operators.SmoothFamily](SmoothFamily.lean) · [Operators.Convolution](Convolution.lean) · [Adelic.HaarMeasure](../HaarMeasure.lean) · [Operators.BumpFunctions](BumpFunctions.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspSpace.lean | 1 | [Operators/Unfolding](Unfolding.lean) → [Adelic/CuspSpace](../CuspSpace.lean) |
 | SmoothFunctions.lean | 1 | [Operators/BumpFunctions](BumpFunctions.lean) → [Adelic/SmoothFunctions](../SmoothFunctions.lean) |
 | TensorProducts | 1 | [Operators/SmoothFamily](SmoothFamily.lean) → [Smooth/Convolution](../../../TensorProducts/CuspForms/Smooth/Convolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

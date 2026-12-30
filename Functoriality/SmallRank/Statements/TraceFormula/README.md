@@ -16,11 +16,52 @@ One exit from this directory is [TwistedTraceFormula](TwistedTraceFormula.lean),
 
 [TraceFormula/TwistedTraceFormula](TwistedTraceFormula.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistedTraceFormula.lean](TwistedTraceFormula.lean#L22) at line 22
+## Statement of `adelicInvolution_mem_lattice_iff`
 
-~~~lean
-structure TestFn (J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w)) (u : Pl E) (φ : SimpleTraceFormula.GF E (n + 1) → ℂ) : Prop where
-~~~
+In a related module on the import path, [LatticeDatum.Defs](../../AutomorphicForms/LatticeDatum/Defs.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathbb{R} )$
+
+- $( x : \mathsf{GA} \thinspace E \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{thH} \thinspace E \thinspace n \thinspace x \in \mathsf{Gam} \thinspace E \thinspace ( n + 1 ) \thinspace c \leftrightarrow x \in \mathsf{Gam} \thinspace E \thinspace ( n + 1 ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adelicInvolution_mem_lattice_iff
+    (c : ℝ)
+    (x : GA E (Fin (n + 1))) :
+    thH E n x ∈ Gam E (n + 1) c ↔ x ∈ Gam E (n + 1) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TwistedTraceFormula"]
+    m2["Basic"]
+    m3["ProductLaplacians"]
+    m4["FromTwistedTraceFormula"]
+    m5["Multiplicativity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeDatum.Defs](../../AutomorphicForms/LatticeDatum/Defs.lean) · [TraceFormula.TwistedTraceFormula](TwistedTraceFormula.lean) · [TensorProduct.Basic](../../AutomorphicForms/TensorProduct/Basic.lean) · [UnitaryCohomology.ProductLaplacians](../../RealGroups/UnitaryCohomology/ProductLaplacians.lean) · [UnitarySpectralSide.FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) · [SphericalOperators.Multiplicativity](../../HeckeAlgebras/SphericalOperators/Multiplicativity.lean)
 
 ## Files here
 
@@ -49,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [TraceFormula/TwistedTraceFormula](TwistedTraceFormula.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
 | HeckeAlgebras | 1 | [TraceFormula/TwistedTraceFormula](TwistedTraceFormula.lean) → [SphericalOperators/Multiplicativity](../../HeckeAlgebras/SphericalOperators/Multiplicativity.lean) |
 | Reciprocity | 1 | [TraceFormula/TwistedTraceFormula](TwistedTraceFormula.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

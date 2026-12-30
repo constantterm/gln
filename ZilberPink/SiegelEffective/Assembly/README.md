@@ -16,17 +16,55 @@ One exit from this directory is [EffectiveBound](EffectiveBound.lean), imported 
 
 [Assembly/EffectiveBound](EffectiveBound.lean) → [MumfordTate/SmallAdmissibleAlgebra](../../../AbelianVarieties/UniformBounds/MumfordTate/SmallAdmissibleAlgebra.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EffectiveBound.lean](EffectiveBound.lean#L12) at line 12
+## Statement of `mem_iff_quarterCondition`
 
-~~~lean
-theorem galois : Y.Galois :=
-~~~
+In this directory, [Assembly.ConditionalBound](ConditionalBound.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformBound.lean](UniformBound.lean#L28) at line 28
+- $( g \thinspace M : \mathbb{N} )$
 
-~~~lean
-theorem effectiveU : EffectiveUniformOptimalBound :=
-~~~
+- $( \mathsf{hM} : 0 \lt M )$
+
+- $( T : \mathsf{Finset} \thinspace ( \mathbf{N1} \thinspace g \thinspace M ) )$
+
+Here $\mathbf{N1}$ denotes `LevelCharacteristic`, $\mathbf{N2}$ denotes `QuarterTransversals`, $\mathbf{N3}$ denotes `SiegelHeightBound`.
+
+The conclusion is
+
+$$
+T \in \mathbf{N2} \thinspace g \thinspace M \leftrightarrow \mathbf{N3} . \mathsf{Qtr} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_quarterCondition
+    (g M : ℕ)
+    (hM : 0 < M)
+    (T : Finset (LevelCharacteristic g M)) :
+    T ∈ QuarterTransversals g M ↔ SiegelHeightBound.Qtr T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preliminaries"]
+    m1["ConditionalBound"]
+    m2["Main"]
+    m3["QuarticRelation"]
+    m4["EffectiveBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Preliminaries](Preliminaries.lean) · [Assembly.ConditionalBound](ConditionalBound.lean) · [EffectiveHeightBound.Main](../EffectiveHeightBound/Main.lean) · [ThetaDerivatives.QuarticRelation](../ThetaDerivatives/QuarticRelation.lean) · [SiegelEffective.EffectiveBound](../EffectiveBound.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [Assembly/EffectiveBound](EffectiveBound.lean) → [MumfordTate/SmallAdmissibleAlgebra](../../../AbelianVarieties/UniformBounds/MumfordTate/SmallAdmissibleAlgebra.lean) |
 | EffectiveBound.lean | 1 | [Assembly/ConditionalBound](ConditionalBound.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

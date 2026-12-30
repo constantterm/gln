@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [Ramanujan/Statement](Statement.lean) → [LGroup/CliffordTheory](../../../../Results/Clauses/GaloisRepresentations/LGroup/CliffordTheory.lean) → [LGroup/DescentMain](../../../../Results/Clauses/GaloisRepresentations/LGroup/DescentMain.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L815) at line 815
+## Statement of `th_u`
 
-~~~lean
-theorem jacquetExponentBound_of_forall_le (g : ρ.Good) (t : ℝ) (h : ∀ μ x, (∀ a, 0 ≤ μ a) → LocalHarmonicAnalysis.WhittakerTypeLFactors.IsRealExponent ρ μ x → -t * (∑ a, μ a : ℤ) ≤ x) : JacquetExponentB…
-~~~
+In this directory, [Ramanujan.Statement](Statement.lean#L210) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L330) at line 330
+- $( I : \mathsf{In} )$
 
-~~~lean
-theorem tz (k : CharactersWithLocalConditions.Fld) [NumberField k] [NumberField.IsTotallyComplex k] : CyclicBaseChange.C.CriticalStripHolomorphy k :=
-~~~
+- $( \rho : \mathsf{CF} \thinspace k )$
+
+The conclusion is
+
+$$
+U \thinspace ( \mathsf{th} \thinspace \rho ) = U \thinspace \rho \land \mathsf{yy} \thinspace ( \mathsf{th} \thinspace \rho ) = - \mathsf{yy} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_u
+    (I : In)
+    (ρ : CF k) :
+    U (th ρ) = U ρ ∧ yy (th ρ) = -yy ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SegmentParameters"]
+    m1["Statement"]
+    m2["MaassForms"]
+    m3["ClebschGordanStrings"]
+    m4["Main"]
+    m5["SquareIntegrable<br/>Coefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealFunctoriality.SegmentParameters](../TotallyRealFunctoriality/SegmentParameters.lean) · [Ramanujan.Statement](Statement.lean) · [TensorProduct.MaassForms](../TensorProduct/MaassForms.lean) · [TensorProducts.ClebschGordanStrings](../TensorProducts/ClebschGordanStrings.lean) · [Ramanujan.Main](Main.lean) · [Ramanujan.SquareIntegrableCoefficients](SquareIntegrableCoefficients.lean)
 
 ## Files here
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 18 | [Ramanujan/Main](Main.lean) → [CyclicBaseChange/Prerequisites](../../../../ArtinConjecture/GaloisFields/Assembly/CyclicBaseChange/Prerequisites.lean) |
 | RamanujanInfinitePlaces | 6 | [Ramanujan/FinitePlaceExponent](FinitePlaceExponent.lean) → [RamanujanInfinitePlaces/MultisetPairingHall](../RamanujanInfinitePlaces/MultisetPairingHall.lean) |
 | GaloisRepresentations | 5 | [Ramanujan/Main](Main.lean) → [Patching/RamifiedCharacter](../../GaloisRepresentations/Patching/RamifiedCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ClassFromTower](ClassFromTower.lean), imported 
 
 [TowerClasses/ClassFromTower](ClassFromTower.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ClassFromTower.lean](ClassFromTower.lean#L92) at line 92
+## Statement of `cl_m0_atEveryPrime`
 
-~~~lean
-theorem visibleClassFromTower_holds₈_atEveryPrime (hI : InAtEveryPrime p) : CrossedTowerAuxiliary.VisibleClassFromTowerAtEveryPrime p := by
-~~~
+In this directory, [TowerClasses.UltrafilterLimits](UltrafilterLimits.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransportChains.lean](TransportChains.lean#L195) at line 195
+- $( x : \Phi . I \thinspace 0 )$
 
-~~~lean
-theorem pairsPermuteClasses_holds₇_atEveryPrime (hI : InAtEveryPrime p) : PairsPermuteClassesAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\Phi . m \thinspace 0 \thinspace x = ( \Phi . z \thinspace 0 ) . m \thinspace ( \Phi . \mathsf{x0} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_m0_atEveryPrime
+    (x : Φ.I 0) :
+    Φ.m 0 x = (Φ.z 0).m (Φ.x0 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.TowerClasses.UltrafilterLimits"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.TowerClasses.UltrafilterLimits"]
+    m3["ClassesAtPoint"]
+    m4["ProcyclicStabiliser"]
+    m5["ConjugatePoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.TowerDefs](../Statements/TowerDefs.lean) · [TowerClasses.UltrafilterLimits](UltrafilterLimits.lean) · [TowerClasses.UltrafilterLimits](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/TowerClasses/UltrafilterLimits.lean) · [TowerClasses.ClassesAtPoint](ClassesAtPoint.lean) · [Stabilisers.ProcyclicStabiliser](../Stabilisers/ProcyclicStabiliser.lean) · [LimitForm.ConjugatePoints](../LimitForm/ConjugatePoints.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 2 | [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [LimitForm/NoBasePoints](../LimitForm/NoBasePoints.lean) |
 | Tower | 2 | [TowerClasses/TransportChains](TransportChains.lean) → [Tower/Main](../Tower/Main.lean) |
 | LocalTheorem | 1 | [TowerClasses/ClassFromTower](ClassFromTower.lean) → [LocalTheorem/CrossedProductTower](../LocalTheorem/CrossedProductTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

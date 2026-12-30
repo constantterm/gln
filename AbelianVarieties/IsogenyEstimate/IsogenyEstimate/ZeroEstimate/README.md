@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [IsogenyEstimate/
 
 [ZeroEstimate/Main](Main.lean) → [IsogenyEstimate/Lattice](../Lattice.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `half_mem`
 
-~~~lean
-theorem zeroEstimate_holds : IsogenyEstimate.TranscendenceArgument.ZeroEstimateStatement :=
-~~~
+In this directory, [ZeroEstimate.Curves](Curves.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L11) at line 11
+- $( L : \mathsf{PeriodPair} )$
 
-~~~lean
-theorem zero_estimate_count : Z5 := by
-~~~
+- $( a \thinspace b : \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{half} \thinspace L \thinspace a \thinspace b \in L . \mathsf{lattice} \leftrightarrow a . \mathsf{den} = 1 \land b . \mathsf{den} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_mem
+    (L : PeriodPair)
+    (a b : ℚ) :
+    half L a b ∈ L.lattice ↔ a.den = 1 ∧ b.den = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Curves"]
+    m2["Main"]
+    m3["FlowsAlongLines"]
+    m4["MaximalIdeal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ZeroEstimate.Statements](Statements.lean) · [ZeroEstimate.Curves](Curves.lean) · [ZeroEstimate.Main](Main.lean) · [ZeroEstimate.FlowsAlongLines](FlowsAlongLines.lean) · [ZeroEstimate.MaximalIdeal](MaximalIdeal.lean)
 
 ## Files here
 
@@ -78,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lattice.lean | 1 | [ZeroEstimate/Main](Main.lean) → [IsogenyEstimate/Lattice](../Lattice.lean) |
 | MainTheorems | 1 | [ZeroEstimate/Main](Main.lean) → [MainTheorems/IsogenyEstimate](../../MainTheorems/IsogenyEstimate.lean) |
 | ZilberPink | 1 | [ZeroEstimate/Main](Main.lean) → [GaloisOrbits/IsogenyEstimateLattice](../../../../ZilberPink/ModularCurves/GaloisOrbits/IsogenyEstimateLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

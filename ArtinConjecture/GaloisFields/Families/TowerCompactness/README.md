@@ -16,17 +16,57 @@ One exit from this directory is [EndomorphismReduction](EndomorphismReduction.le
 
 [TowerCompactness/EndomorphismReduction](EndomorphismReduction.lean) → [HidaTowers/CoefficientChangeFinite](../HidaTowers/CoefficientChangeFinite.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EndomorphismReduction.lean](EndomorphismReduction.lean#L116) at line 116
+## Statement of `cosets`
 
-~~~lean
-theorem push_red (j : ℕ) (e : (𝒯.D (j + 1)).GradedEndomorphismCoordinates ℂ_[p]) {A : Type} [CommRing A] [Algebra ℂ_[p] A]
-~~~
+In this directory, [TowerCompactness.LinearCompactness](LinearCompactness.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CosetTower.lean](CosetTower.lean#L16) at line 16
+- $( N : \mathbb{N} \to \mathsf{Submodule} \thinspace ( \mathsf{WittSubring} \thinspace p ) \thinspace V )$
 
-~~~lean
-theorem tower (r : ∀ j, V (j + 1) →ₗ[WittSubring p] V j) (X : ∀ j, Set (V j)) (M : ∀ j, Submodule (WittSubring p) (V j))
-~~~
+- $( \mathsf{hN} : \mathsf{Antitone} \thinspace N )$
+
+- $( \mathsf{h0} : ( N \thinspace 0 ) . \mathsf{FG} )$
+
+- $( x : \mathbb{N} \to V )$
+
+- $( \mathsf{hx} : \forall i , x \thinspace ( i + 1 ) - x \thinspace i \in N \thinspace i )$
+
+The conclusion is
+
+$$
+\exists y , \forall i , y - x \thinspace i \in N \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosets
+    (N : ℕ → Submodule (WittSubring p) V)
+    (hN : Antitone N)
+    (h0 : (N 0).FG)
+    (x : ℕ → V)
+    (hx : ∀ i, x (i + 1) - x i ∈ N i) :
+    ∃ y, ∀ i, y - x i ∈ N i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Witt"]
+    m1["LinearCompactness"]
+    m2["LevelTowers"]
+    m3["CosetTower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ZetaCocycles.Witt](../../../SolubleLayers/ZetaCocycles/Witt.lean) · [TowerCompactness.LinearCompactness](LinearCompactness.lean) · [ZetaTower.LevelTowers](../../Statements/ZetaTower/LevelTowers.lean) · [TowerCompactness.CosetTower](CosetTower.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HidaTowers | 1 | [TowerCompactness/EndomorphismReduction](EndomorphismReduction.lean) → [HidaTowers/CoefficientChangeFinite](../HidaTowers/CoefficientChangeFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

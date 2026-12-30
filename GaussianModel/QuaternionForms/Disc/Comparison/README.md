@@ -16,17 +16,49 @@ One exit from this directory is [SaturatedLimits](SaturatedLimits.lean), importe
 
 [Comparison/SaturatedLimits](SaturatedLimits.lean) → [Ambient/CompleteLength](../../../FormsAsCovers/QuantitativeTransport/Ambient/CompleteLength.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SaturatedLimits.lean](SaturatedLimits.lean#L54) at line 54
+## Statement of `unit_mem`
 
-~~~lean
-theorem exists_limit (s : ∀ n, Saturated (Y n)) (h : ∑' n, Rk (Y n) (Y (n + 1)) ≠ ∞) : ∃ N, Saturated N ∧
-~~~
+In this directory, [Comparison.RowFiniteMatrices](RowFiniteMatrices.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L54) at line 54
+- $( h : N \le n )$
 
-~~~lean
-theorem DiscComparison.Disc.exists_rescale (Δ : DiscComparison.Disc S) (h : Scales r φ) (o : Surjective φ) (k : ∀ a, φ a ∈ consts F' ↔ a ∈ consts F)
-~~~
+The conclusion is
+
+$$
+( \mathsf{unit} \thinspace n : \mathbb{N} \to R ) \in \mathsf{tail} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_mem
+    (h : N ≤ n) :
+    (unit n : ℕ → R) ∈ tail N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["RowFiniteMatrices"]
+    m2["Rings.Main"]
+    m3["PowerSeries.Main"]
+    m4["ClosedSubmodules"]
+    m5["LengthRescaling"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.Theorems](../../Length/Theorems.lean) · [Comparison.RowFiniteMatrices](RowFiniteMatrices.lean) · [Rings.Main](../../Rings/Main.lean) · [PowerSeries.Main](../../Rings/PowerSeries/Main.lean) · [Comparison.ClosedSubmodules](ClosedSubmodules.lean) · [Comparison.LengthRescaling](LengthRescaling.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Comparison/SaturatedLimits](SaturatedLimits.lean) → [Ambient/CompleteLength](../../../FormsAsCovers/QuantitativeTransport/Ambient/CompleteLength.lean) |
 | Cone | 1 | [Comparison/Theorems](Theorems.lean) → [Cone/Compositum](../../Cone/Compositum.lean) |
 | Position | 1 | [Comparison/Theorems](Theorems.lean) → [Position/PositionTheorem](../../Position/PositionTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

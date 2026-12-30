@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [NearIdentityAutomorphisms/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `gaussField_aeval_mem`
 
-~~~lean
-theorem smallMoveExtendsNearIdentity_holds (p : ℕ) [Fact p.Prime] : SmallMoveExtendsNearIdentity p := by
-~~~
+In this directory, [NearIdentityAutomorphisms.FiniteExtension](FiniteExtension.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L65) at line 65
+- $( S : \mathbf{N1} \thinspace p \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem exists_near_identity_automorphism (S : gaussFieldSetting p CC) (t : Fin S.g → CC) {δ : ℝ} (h0 : 0 ≤ δ) (h2 : δ ≤ 1 / 2)
-~~~
+- $( q : S . \mathsf{FF0} [ X ] )$
+
+Here $\mathbf{N1}$ denotes `gaussFieldSetting`.
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace S . x \thinspace q \in S . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussField_aeval_mem
+    (S : gaussFieldSetting p CC)
+    (q : S.FF0[X]) :
+    aeval S.x q ∈ S.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerLemma"]
+    m1["FiniteExtension"]
+    m2["GaussFieldPerturbation"]
+    m3["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NearIdentityAutomorphisms.EulerLemma](EulerLemma.lean) · [NearIdentityAutomorphisms.FiniteExtension](FiniteExtension.lean) · [NearIdentityAutomorphisms.GaussFieldPerturbation](GaussFieldPerturbation.lean) · [NearIdentityAutomorphisms.Bound](Bound.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [NearIdentityAutomorphisms/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

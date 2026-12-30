@@ -16,17 +16,52 @@ One exit from this directory is [InertiaExtension/InertiaSection](InertiaExtensi
 
 [InertiaExtension/InertiaSection](InertiaExtension/InertiaSection.lean) → [CyclotomicCharacter/CurveGroup](../WeakMarkings/CyclotomicCharacter/CurveGroup.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InertiaExtension/InertiaSection.lean](InertiaExtension/InertiaSection.lean#L38) at line 38
+## Statement of `eventually_le_r`
 
-~~~lean
-theorem exists_section_galois_extension : ExistsSectionGaloisGroupExtension p := by
-~~~
+In this subtree, [OneCuspVector.TorsionPointValues](OneCuspVector/TorsionPointValues.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L10) at line 10
+- $( D : \mathsf{PB} \thinspace p \thinspace h )$
 
-~~~lean
-theorem conditionDAtCuspsGaloisExtension_holds : ConditionDOfWAtCuspsGaloisGroupExtension p := conditionDAtCuspsGaloisExtension_of_vertexGroups p (AbsoluteGrothendieck.ProPTreeDecomposition.Top.vertexGr…
-~~~
+- $( \mathsf{r0} : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists \mathsf{n0} : \mathbb{N} , \forall n , \mathsf{n0} \le n \to \mathsf{r0} \le D . r \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eventually_le_r
+    (D : PB p h)
+    (r0 : ℝ) :
+    ∃ n0 : ℕ, ∀ n, n0 ≤ n → r0 ≤ D.r n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualCycles"]
+    m1["TorsionPointValues"]
+    m2["TorsionTranslation"]
+    m3["SeparationOnLines"]
+    m4["FirstOrderVanishing"]
+    m5["TorsionPointBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneCuspVector.DualCycles](OneCuspVector/DualCycles.lean) · [OneCuspVector.TorsionPointValues](OneCuspVector/TorsionPointValues.lean) · [OneCuspVector.TorsionTranslation](OneCuspVector/TorsionTranslation.lean) · [HolomorphicValues.SeparationOnLines](../AbelRelationChowForm/HolomorphicValues/SeparationOnLines.lean) · [OneCuspVector.FirstOrderVanishing](OneCuspVector/FirstOrderVanishing.lean) · [Line.TorsionPointBound](OneCuspVector/Line/TorsionPointBound.lean)
 
 ## Subdirectories
 
@@ -118,5 +153,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 10 | [ClosedSurfaceGroups/Main](Main.lean) → [TowerClasses/AlgebraicPoints](../../ProPGrothendieckConjecture/TowerClasses/AlgebraicPoints.lean) |
 | CompleteCurvesLocalTheorem | 8 | [Duality/CuspChains](Duality/CuspChains.lean) → [PlaneDuality/SymplecticBasisForm](../CompleteCurvesLocalTheorem/PlaneDuality/SymplecticBasisForm.lean) |
 | FirstOrderJets | 8 | [ModuleJets/WeightBasis](ModuleJets/WeightBasis.lean) → [CuspidalHomomorphisms/ClosedGroupHomomorphisms](../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [SkewHermitianDimension](SkewHermitianDimension.
 
 [Hermitian/SkewHermitianDimension](SkewHermitianDimension.lean) → [IwahoriLevel/TensorDecomposition](../../AutomorphicForms/IwahoriLevel/TensorDecomposition.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SkewHermitianDimension.lean](SkewHermitianDimension.lean#L768) at line 768
+## Statement of `den`
 
-~~~lean
-theorem charpolyFactorTracePolynomials_holds : WeightedShifting.UnipotentInertiaStatements.CharpolyFactorTracePolynomials := by
-~~~
+In this directory, [Hermitian.SkewHermitianDimension](SkewHermitianDimension.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( B : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace K )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , 0 \lt m \land \forall i \thinspace j , \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace ( ( m : K ) \cdot B \thinspace i \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (B : Matrix ι ι K) :
+    ∃ m : ℕ, 0 < m ∧ ∀ i j, IsIntegral ℤ ((m : K) * B i j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonIdentities"]
+    m1["SkewHermitianDimension"]
+    m2["PairMorphismsTransfer"]
+    m3["TensorDecomposition"]
+    m4["LeviRestriction"]
+    m5["SupercuspidalTypeLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCongruences.NewtonIdentities](../../../../Functoriality/SmallRank/AutomorphicForms/WeightCongruences/NewtonIdentities.lean) · [Hermitian.SkewHermitianDimension](SkewHermitianDimension.lean) · [ArithmeticGroupCohomology.PairMorphismsTransfer](../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/PairMorphismsTransfer.lean) · [IwahoriLevel.TensorDecomposition](../../AutomorphicForms/IwahoriLevel/TensorDecomposition.lean) · [IwahoriLevel.LeviRestriction](../../AutomorphicForms/IwahoriLevel/LeviRestriction.lean) · [IwahoriLevel.SupercuspidalTypeLevel](../../AutomorphicForms/IwahoriLevel/SupercuspidalTypeLevel.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 4 | [Hermitian/SkewHermitianDimension](SkewHermitianDimension.lean) → [IwahoriLevel/TensorDecomposition](../../AutomorphicForms/IwahoriLevel/TensorDecomposition.lean) |
 | HomologicalAlgebra | 2 | [Hermitian/SkewHermitianDimension](SkewHermitianDimension.lean) → [WeightedShifting/CoefficientFunctoriality](../../HomologicalAlgebra/WeightedShifting/CoefficientFunctoriality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

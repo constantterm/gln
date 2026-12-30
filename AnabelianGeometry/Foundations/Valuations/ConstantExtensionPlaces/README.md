@@ -16,17 +16,58 @@ One exit from this directory is [ResidueFieldEmbeddings](ResidueFieldEmbeddings.
 
 [ConstantExtensionPlaces/ResidueFieldEmbeddings](ResidueFieldEmbeddings.lean) → [Reciprocity/PrincipalDivisorDegree](../../ClassFieldTheory/Reciprocity/PrincipalDivisorDegree.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ResidueFieldEmbeddings.lean](ResidueFieldEmbeddings.lean#L85) at line 85
+## Statement of `valuation_lt_one_iff_mem_and_inv_not_mem₃`
 
-~~~lean
-theorem card_place_residueField_embeddings {ka K : Type} [Field ka] [Finite ka] [Field K] [Algebra ka K]
-~~~
+In this directory, [ConstantExtensionPlaces.ExtensionComparison](ExtensionComparison.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L53) at line 53
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem constantInConstExt_sub (c d : closureConstantSubfield ka K) : ConstantInConstExt ka K (c - d) = ConstantInConstExt ka K c - ConstantInConstExt ka K d :=
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( W : \mathbf{N1} \thinspace L )$
+
+- $( x : L )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor ( x \in W \land x^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_not_mem₃
+    {L : Type}
+    [Field L]
+    (W : ValuationSubring L)
+    (x : L) :
+    W.valuation x < 1 ↔ x = 0 ∨ (x ∈ W ∧ x⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralPartialSums"]
+    m1["ExtensionComparison"]
+    m2["UniformizerLemmas"]
+    m3["CongruentToConstant"]
+    m4["ResidueValuationRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantExtensionPlaces.IntegralPartialSums](IntegralPartialSums.lean) · [ConstantExtensionPlaces.ExtensionComparison](ExtensionComparison.lean) · [ConstantExtensionPlaces.UniformizerLemmas](UniformizerLemmas.lean) · [ConstantExtensionPlaces.CongruentToConstant](CongruentToConstant.lean) · [GaussPoints.ResidueValuationRing](../GaussPoints/ResidueValuationRing.lean)
 
 ## Files here
 
@@ -79,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [ConstantExtensionPlaces/ResidueFieldEmbeddings](ResidueFieldEmbeddings.lean) → [HondaTateConverse/FunctionFieldData](../../FundamentalGroups/HondaTateConverse/FunctionFieldData.lean) |
 | LFunctions | 2 | [ConstantExtensionPlaces/ResidueFieldEmbeddings](ResidueFieldEmbeddings.lean) → [GeometricTower/PlaceFibres](../../LFunctions/GeometricTower/PlaceFibres.lean) |
 | Approximation | 1 | [ConstantExtensionPlaces/FrobeniusCongruence](FrobeniusCongruence.lean) → [Approximation/FrobeniusCongruenceBase](../Approximation/FrobeniusCongruenceBase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

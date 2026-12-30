@@ -16,17 +16,63 @@ One exit from this directory is [LeastOrder](LeastOrder.lean), imported by [Meta
 
 [Genericity/LeastOrder](LeastOrder.lean) → [GenericForms/JetsAndDerivations](../../MetabelianUnipotent/GenericForms/JetsAndDerivations.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeastOrder.lean](LeastOrder.lean#L85) at line 85
+## Statement of `eval_aevalAeval`
 
-~~~lean
-theorem valuation_le_free_combination (v : IsPlaceTrivialOnConstants ℚ_[p] V) {n : ℕ} {a : Fin n → Qb p} {G : Fin n → X.Ω} {C : Set (Qb p)} (fr : derivationValuesFree C a) (h : ∀ i j, G i / G j ∈ V → X.…
-~~~
+In this directory, [Genericity.LeastOrder](LeastOrder.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuesOfFamily.lean](ValuesOfFamily.lean#L53) at line 53
+- $( v : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace V )$
 
-~~~lean
-theorem freeLinesZeroAndDoubleZero_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ P…
-~~~
+- $\lbrace x \thinspace y : X . \Omega \rbrace$
+
+- $( a : x \in V )$
+
+- $( b : y \in V )$
+
+- $( \Psi : ( \mathsf{Qb} \thinspace p ) [ X ] [ X ] )$
+
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{aevalAeval} \thinspace x \thinspace y \thinspace \Psi \in V \land X . \mathsf{ev} \thinspace V \thinspace ( \mathsf{aevalAeval} \thinspace x \thinspace y \thinspace \Psi ) = \mathsf{aevalAeval} \thinspace ( X . \mathsf{ev} \thinspace V \thinspace x ) \thinspace ( X . \mathsf{ev} \thinspace V \thinspace y ) \thinspace \Psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_aevalAeval
+    (v : IsPlaceTrivialOnConstants ℚ_[p] V)
+    {x y : X.Ω}
+    (a : x ∈ V)
+    (b : y ∈ V)
+    (Ψ : (Qb p)[X][X]) :
+    aevalAeval x y Ψ ∈ V ∧ X.ev V (aevalAeval x y Ψ) = aevalAeval (X.ev V x) (X.ev V y) Ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LeastOrder"]
+    m2["Main"]
+    m3["TangentBasis"]
+    m4["Representatives"]
+    m5["JetsAndDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.Part01](../../Reductions/Part01.lean) · [Genericity.LeastOrder](LeastOrder.lean) · [TaylorPolynomial.Main](../../TaylorPolynomial/Main.lean) · [SeriesGrowth.TangentBasis](../../../SurfaceGroupActions/SeriesGrowth/TangentBasis.lean) · [Genericity.Representatives](Representatives.lean) · [GenericForms.JetsAndDerivations](../../MetabelianUnipotent/GenericForms/JetsAndDerivations.lean)
 
 ## Files here
 
@@ -63,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [Genericity/GenericDeterminant](GenericDeterminant.lean) → [Assembly/Part02](../../Assembly/Part02.lean) |
 | ProperCurves | 2 | [Genericity/ValuesOfFamily](ValuesOfFamily.lean) → [ProperCurves/GenericFamily](../../ProperCurves/GenericFamily.lean) |
 | DiscBounds | 1 | [Genericity/Main](Main.lean) → [Lemmas/Part01](../../DiscBounds/Lemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

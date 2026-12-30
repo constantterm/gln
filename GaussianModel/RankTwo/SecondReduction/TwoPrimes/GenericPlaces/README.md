@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/SecondRe
 
 [GenericPlaces/Main](Main.lean) → [SecondReduction/Main](../../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `exists_finitary_swap`
 
-~~~lean
-theorem typical_columns_piece : ∀ᶠ F in typicalFar W, ∀ N : Piece S, 0 < N.sys.rank → Levels.ColumnsFromRows (Grid.levels W) R F N.sys :=
-~~~
+In this directory, [GenericPlaces.GenericSurface](GenericSurface.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericSurface.lean](GenericSurface.lean#L58) at line 58
+- $( \mathsf{fin} : Y . \mathsf{sites} . \mathsf{Finite} )$
 
-~~~lean
-theorem _root_.RankTwoForms.Planes.Coordinate.exists_genericSurface_part (Y : Coordinate W) (h : Y.HasDegree) (fin : Y.sites.Finite) :
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+\exists \Theta , \mathsf{Neutral} \thinspace \Theta \land \mathsf{finitary} \thinspace \Theta \land \forall P : \mathsf{Problem} , \mathsf{turn} \thinspace \Theta \thinspace ( Y . \mathsf{val} \thinspace P ) = \mathsf{perm} \thinspace g \thinspace ( Y . \mathsf{val} \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finitary_swap
+    (fin : Y.sites.Finite)
+    (g) :
+    ∃ Θ, Neutral Θ ∧ finitary Θ ∧ ∀ P : Problem, turn Θ (Y.val P) = perm g (Y.val P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableParts"]
+    m1["GenericSurface"]
+    m2["Main"]
+    m3["GlobalSurface"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Galois.CountableParts](../../Orbits/Galois/CountableParts.lean) · [GenericPlaces.GenericSurface](GenericSurface.lean) · [GenericSurface.Main](../../../GenericSurface/Main.lean) · [RankTwo.GlobalSurface](../../../GlobalSurface.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [GenericPlaces/Main](Main.lean) → [Local/Main](../../../../SteinbergForms/Local/Main.lean) |
 | GlobalSurface.lean | 1 | [GenericPlaces/GenericSurface](GenericSurface.lean) → [RankTwo/GlobalSurface](../../../GlobalSurface.lean) |
 | Main.lean | 1 | [GenericPlaces/Main](Main.lean) → [SecondReduction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

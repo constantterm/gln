@@ -16,17 +16,61 @@ One exit from this directory is [FiniteEtaleTwist](FiniteEtaleTwist.lean), impor
 
 [Normalisation/FiniteEtaleTwist](FiniteEtaleTwist.lean) → [DeRhamComparison/HodgeTateAffinoid](../../PadicHodgeTheory/DeRhamComparison/HodgeTateAffinoid.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteEtaleTwist.lean](FiniteEtaleTwist.lean#L46) at line 46
+## Statement of `mk_eq_zero`
 
-~~~lean
-theorem FiniteEtale.down (h : FiniteEtale p R₀ R) (s : Splits (algebraMap R₀ R)) {j : ℤ} {q : ℕ} (t : HasTwist j (PointsCohomology p R q)) :
-~~~
+In this directory, [Normalisation.IntegralClosureProduct](IntegralClosureProduct.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L69) at line 69
+- $\lbrace B : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Gen.r_alg (y : R₀ →+* A) (a : R₀) : Gen.r p R y (algebraMap R₀ R a) = algebraMap A (Gen p R y) (y a) :=
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $\lbrace f : B \rbrace$
+
+- $( \mathsf{hf} : \mathbf{N1} \thinspace f )$
+
+- $( x : B )$
+
+Here $\mathbf{N1}$ denotes `IsIdempotentElem`.
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{Quotient} . \mathsf{mk} \thinspace ( \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace 1 - f \rbrace ) \thinspace x = 0 \leftrightarrow f \cdot x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_zero
+    {B : Type}
+    [CommRing B]
+    {f : B}
+    (hf : IsIdempotentElem f)
+    (x : B) :
+    Ideal.Quotient.mk (Ideal.span {1 - f}) x = 0 ↔ f * x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IntegralClosureProduct"]
+    m2["SeparabilityIdempotent"]
+    m3["AbhyankarCover"]
+    m4["ProductDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Normalisation.Defs](Defs.lean) · [Normalisation.IntegralClosureProduct](IntegralClosureProduct.lean) · [Normalisation.SeparabilityIdempotent](SeparabilityIdempotent.lean) · [EtaleCharts.AbhyankarCover](../EtaleCharts/AbhyankarCover.lean) · [Normalisation.ProductDecomposition](ProductDecomposition.lean)
 
 ## Files here
 
@@ -65,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCharts | 5 | [Normalisation/Defs](Defs.lean) → [EtaleCharts/AbhyankarCover](../EtaleCharts/AbhyankarCover.lean) |
 | Schemes | 2 | [Normalisation/ProductDecomposition](ProductDecomposition.lean) → [IntegralModels/NormalisationTrace](../../Schemes/IntegralModels/NormalisationTrace.lean) |
 | PadicHodgeTheory | 1 | [Normalisation/FiniteEtaleTwist](FiniteEtaleTwist.lean) → [DeRhamComparison/HodgeTateAffinoid](../../PadicHodgeTheory/DeRhamComparison/HodgeTateAffinoid.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

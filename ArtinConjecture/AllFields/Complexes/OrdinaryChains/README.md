@@ -16,17 +16,47 @@ One exit from this directory is [Stage](Stage.lean), imported by [ZetaOperator/K
 
 [OrdinaryChains/Stage](Stage.lean) → [KatzMeasure/SelmerDeterminant](../ZetaOperator/KatzMeasure/SelmerDeterminant.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stage.lean](Stage.lean#L38) at line 38
+## Statement of `exists_above`
 
-~~~lean
-theorem HasSplitArtinAndInjectiveUnits.units_st {S : F.Lev} (h : S.HasSplitArtinAndInjectiveUnits) (j : ℕ) : ∀ᶠ m in NatHyperfilter, ∀ u : (F.StageField m)ˣ, Cx.IsSUnit (S.st m) (Cx.princ u) →
-~~~
+In this directory, [OrdinaryChains.EmbeddingLemmas](EmbeddingLemmas.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local/Components.lean](Local/Components.lean#L263) at line 263
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem IsLevelSubgroup.isCompact {U : Subgroup (GA K N)} (h : IsLevelSubgroup p U) : IsCompact (U : Set (GA K N)) :=
-~~~
+The conclusion is
+
+$$
+\exists w , \mathsf{below} \thinspace i \thinspace w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    (v : Pl K) :
+    ∃ w, below i w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldEmbedding"]
+    m1["EmbeddingLemmas"]
+    m2["GaloisDescent"]
+    m3["IdeleTransport"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryChains.FieldEmbedding](FieldEmbedding.lean) · [OrdinaryChains.EmbeddingLemmas](EmbeddingLemmas.lean) · [OrdinaryChains.GaloisDescent](GaloisDescent.lean) · [RankOne.IdeleTransport](../../RankOne/IdeleTransport.lean) · [BoundedChains.Main](../../EveryField/Analysis/MatrixCoefficients/BoundedChains/Main.lean)
 
 ## Subdirectories
 
@@ -117,5 +147,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 64 | [Basic/OrdinarySystems](Basic/OrdinarySystems.lean) → [CharacteristicZeroChains/CongruenceSubgroupFiniteness](../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) |
 | SphereSpectrum | 40 | [OrdinaryChains/Stage](Stage.lean) → [PatchedLimit/WeightTwist](../../SphereSpectrum/PatchedLimit/WeightTwist.lean) |
 | Boundary | 34 | [Ends/Blocks](Ends/Blocks.lean) → [Boundary/AdelicParabolic](../Boundary/AdelicParabolic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

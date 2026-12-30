@@ -16,17 +16,47 @@ One exit from this directory is [Circle](Circle.lean), imported by [CoveringTowe
 
 [Weil/Circle](Circle.lean) → [Forms/Tate](../Tate.lean) → [Forms/Conclusion](../Conclusion.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Circle.lean](Circle.lean#L101) at line 101
+## Statement of `coe_groupEquiv`
 
-~~~lean
-theorem satisfiesTate_of_subfields (Ω : Type) [Field Ω] [Algebra ℚ Ω] [IsAlgClosure ℚ Ω]
-~~~
+In this directory, [Weil.Embeddings](Embeddings.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( \sigma : \mathsf{GaloisGroup} \thinspace ( \mathsf{fieldOf} \thinspace H ) )$
 
-~~~lean
-theorem reciprocityStep (h4 : IntegralRep.Main) (h14 : AbelianCuspForms.WeightsZeroOneIffAbelianVarieties) (K : Type) [Field K]
-~~~
+The conclusion is
+
+$$
+( \mathsf{groupEquiv} \thinspace H \thinspace \sigma ) . 1 = \mathsf{embedding} \thinspace H \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_groupEquiv
+    (σ : GaloisGroup (fieldOf H)) :
+    (groupEquiv H σ).1 = embedding H σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionPlaces"]
+    m1["Embeddings"]
+    m2["Steps"]
+    m3["Circle"]
+    m4["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisRepresentations.InductionPlaces](../../../ReciprocityLaw/GaloisRepresentations/InductionPlaces.lean) · [Weil.Embeddings](Embeddings.lean) · [Forms.Steps](../Steps.lean) · [Weil.Circle](Circle.lean) · [Weil.Restriction](Restriction.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Weil/Main](Main.lean) → [Forms/Main](../Main.lean) |
 | Tate.lean | 1 | [Weil/Circle](Circle.lean) → [Forms/Tate](../Tate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

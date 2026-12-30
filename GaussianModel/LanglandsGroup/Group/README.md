@@ -16,17 +16,50 @@ One exit from this directory is [FrobeniusExistence](FrobeniusExistence.lean), i
 
 [Group/FrobeniusExistence](FrobeniusExistence.lean) → [InfinitePlace/FrobeniusClasses](../../FiniteCovers/InfinitePlace/FrobeniusClasses.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusExistence.lean](FrobeniusExistence.lean#L122) at line 122
+## Statement of `Group.exists_conj_ker`
 
-~~~lean
-theorem isFrobenius_frob (N : Cover Θ Z) (p) : IsFrobenius N p (frob N p) := (exists_frobenius N p).choose_spec
-~~~
+In this directory, [Group.Chebotarev](Chebotarev.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Morphisms.lean](Morphisms.lean#L112) at line 112
+- $\lbrace z \thinspace u : Z \rbrace$
 
-~~~lean
-theorem trans [CountablyMany] (h : SameGroup Θ' Θ) (k : SameGroup Θ Θ'') : SameGroup Θ' Θ'' := fun _ _ _ _ a c =>
-~~~
+- $( h : \mathsf{IsConj} \thinspace z \thinspace u )$
+
+The conclusion is
+
+$$
+\exists g : Z . \mathsf{ker} , g . 1 \cdot z \cdot g . 1^{-1} = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Group.exists_conj_ker
+    {z u : Z}
+    (h : IsConj z u) :
+    ∃ g : Z.ker, g.1 * z * g.1⁻¹ = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusExistence"]
+    m1["Chebotarev"]
+    m2["Morphisms"]
+    m3["WeilSubgroupLabels"]
+    m4["ModelOverNumberField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Group.FrobeniusExistence](FrobeniusExistence.lean) · [Group.Chebotarev](Chebotarev.lean) · [Group.Morphisms](Morphisms.lean) · [Correspondence.WeilSubgroupLabels](../../FormsAsCovers/Correspondence/WeilSubgroupLabels.lean) · [LanglandsGroupUniqueness.ModelOverNumberField](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/ModelOverNumberField.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Constants | 1 | [Group/Main](Main.lean) → [Constants/Main](../Constants/Main.lean) |
 | CountableCovers | 1 | [Group/Main](Main.lean) → [CountableCovers/PullbackEnergy](../CountableCovers/PullbackEnergy.lean) |
 | FormsAsCovers | 1 | [Group/Chebotarev](Chebotarev.lean) → [Correspondence/WeilSubgroupLabels](../../FormsAsCovers/Correspondence/WeilSubgroupLabels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

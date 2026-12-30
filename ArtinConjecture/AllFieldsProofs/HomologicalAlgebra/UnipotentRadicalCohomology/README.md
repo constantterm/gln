@@ -16,17 +16,56 @@ One exit from this directory is [KoszulEquivariance](KoszulEquivariance.lean), i
 
 [UnipotentRadicalCohomology/KoszulEquivariance](KoszulEquivariance.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KoszulEquivariance.lean](KoszulEquivariance.lean#L127) at line 127
+## Statement of `eq_zero_of_invariantForm_eq_zero`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.kosEqv_holds : ArtinAllFieldsProofs.P3_11.KosEqv := by
-~~~
+In this directory, [UnipotentRadicalCohomology.InvariantForms](InvariantForms.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionModel.lean](FunctionModel.lean#L44) at line 44
+$$
+( h : \mathsf{Dat} \thinspace \iota \thinspace \iota^{\prime} \thinspace \pi \thinspace \sigma \thinspace p \thinspace K \thinspace W \thinspace \mathsf{ad} \thinspace u \thinspace U \thinspace \rho \thinspace \mathsf{Pm} )
+$$
 
-~~~lean
-theorem fnModel_holds : ArtinAllFieldsProofs.P3_11.FnModel := by
-~~~
+- $( d : \mathsf{Finset} \thinspace \kappa \times \delta \to \mathbb{C} )$
+
+- $( \mathsf{hd} : \mathsf{Deg} \thinspace j \thinspace d )$
+
+- $( \mathsf{h0} : \mathsf{ff} \thinspace \mathsf{Pm} \thinspace j \thinspace d = 0 )$
+
+The conclusion is
+
+$$
+d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_invariantForm_eq_zero
+    (h : Dat ι ι' π σ p K W ad u U ρ Pm)
+    (d : Finset κ × δ → ℂ)
+    (hd : Deg j d)
+    (h0 : ff Pm j d = 0) :
+    d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormDerivative"]
+    m1["InvariantForms"]
+    m2["BalancedEigensystem"]
+    m3["PrincipalLevel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentRadicalCohomology.FormDerivative](FormDerivative.lean) · [UnipotentRadicalCohomology.InvariantForms](InvariantForms.lean) · [Classicality.BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) · [PrincipalSeriesHomology.PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean)
 
 ## Files here
 
@@ -82,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 16 | [UnipotentRadicalCohomology/DimensionShifting](DimensionShifting.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) |
 | AutomorphicForms | 6 | [UnipotentRadicalCohomology/GradedPolynomialResolutionStatement](GradedPolynomialResolutionStatement.lean) → [BalancedParabolicStep/GradedLeviReductionStatement](../../AutomorphicForms/BalancedParabolicStep/GradedLeviReductionStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

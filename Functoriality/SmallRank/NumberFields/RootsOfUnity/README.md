@@ -16,17 +16,50 @@ One exit from this directory is [MannTheorem](MannTheorem.lean), imported by [Re
 
 [RootsOfUnity/MannTheorem](MannTheorem.lean) → [BasedRings/MassDeterminantBounds](../../RepresentationTheory/BasedRings/MassDeterminantBounds.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MannTheorem.lean](MannTheorem.lean#L644) at line 644
+## Statement of `ne0`
 
-~~~lean
-theorem mann_two_sums_roots_of_unity : MannTwoSumsRootsOfUnity := by
-~~~
+In this directory, [RootsOfUnity.MannTheorem](MannTheorem.lean#L387) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSumCongruence.lean](PowerSumCongruence.lean#L172) at line 172
+- $\lbrace w : \mathbb{C} \rbrace$
 
-~~~lean
-theorem rtU : LocalGlobalTorsion.T.RtU := fun l _ z c h8 ⟨_, hN, hz⟩ hp =>
-~~~
+- $( h : \mathsf{IsOfFinOrder} \thinspace w )$
+
+The conclusion is
+
+$$
+w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne0
+    {w : ℂ}
+    (h : IsOfFinOrder w) :
+    w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MannTheorem"]
+    m2["MassDeterminantBounds"]
+    m3["SeparatingDirection"]
+    m4["PowerSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SatoTate.Defs](../../Statements/SatoTate/Defs.lean) · [RootsOfUnity.MannTheorem](MannTheorem.lean) · [BasedRings.MassDeterminantBounds](../../RepresentationTheory/BasedRings/MassDeterminantBounds.lean) · [TorusMeasures.SeparatingDirection](../../HarmonicAnalysis/TorusMeasures/SeparatingDirection.lean) · [BasedRings.PowerSums](../../RepresentationTheory/BasedRings/PowerSums.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 3 | [RootsOfUnity/MannTheorem](MannTheorem.lean) → [BasedRings/MassDeterminantBounds](../../RepresentationTheory/BasedRings/MassDeterminantBounds.lean) |
 | GaloisRepresentations | 1 | [RootsOfUnity/PowerSumCongruence](PowerSumCongruence.lean) → [IwahoriInertia/Main](../../GaloisRepresentations/IwahoriInertia/Main.lean) |
 | HarmonicAnalysis | 1 | [RootsOfUnity/MannTheorem](MannTheorem.lean) → [TorusMeasures/SeparatingDirection](../../HarmonicAnalysis/TorusMeasures/SeparatingDirection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

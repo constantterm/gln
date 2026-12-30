@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [NumberTheory/S
 
 [Hecke/Basic](Basic.lean) → [SphericalFunctions/Spherical](../Spherical.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L176) at line 176
+## Statement of `pair_orbitSum`
 
-~~~lean
-theorem heckeOperator_mean (hφ : ∀ k ∈ H, ∀ g, φ (g * k) = φ g) {a : G} {e : A}
-~~~
+In this directory, [Hecke.Basic](Basic.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( a : G )$
 
-~~~lean
-abbrev cosetRep (H : Subgroup G) : Representation C G (MonoidAlgebra C (G ⧸ H)) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pair} \thinspace C \thinspace H \thinspace \varphi \thinspace ( \mathsf{orbitSum} \thinspace C \thinspace \mathsf{hfin} \thinspace a ) = \mathsf{heckeOperator} \thinspace H \thinspace a \thinspace \varphi \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_orbitSum
+    (a : G) :
+    pair C H φ (orbitSum C hfin a) = heckeOperator H a φ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Lemmas"]
+    m3["HeckeAlgebra"]
+    m4["Spherical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Hecke.Defs](Defs.lean) · [Hecke.Basic](Basic.lean) · [Compatibility.Lemmas](../../../Compatibility/Lemmas.lean) · [SphericalFunctions.HeckeAlgebra](../HeckeAlgebra.lean) · [SphericalFunctions.Spherical](../Spherical.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Spherical.lean | 1 | [Hecke/Basic](Basic.lean) → [SphericalFunctions/Spherical](../Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

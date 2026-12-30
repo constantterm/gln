@@ -16,17 +16,45 @@ One exit from this directory is [LatticeChains](LatticeChains.lean), imported by
 
 [Horoball/LatticeChains](LatticeChains.lean) → [GoodPrimes/BoundedLatticeDuration](../../Boundary/GoodPrimes/BoundedLatticeDuration.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeChains.lean](LatticeChains.lean#L172) at line 172
+## Statement of `mem_outside`
 
-~~~lean
-theorem duration_le (t : Stays (move c g)) (e : lat g.1 = lat h.1) : duration (move c g) ≤ duration (move c h) := by
-~~~
+In this directory, [Horoball.Divisors](Divisors.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BallRealPoints.lean](BallRealPoints.lean#L226) at line 226
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_long (a : Fin n) {δ : ℝ} (p : 0 < δ) : ∃ R, ∀ (c : Chain n) s s', c.z = 0 → c.mirror.z = 0 → c.Atomic s → c.mirror.Atomic s' →
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{outside} \thinspace B \thinspace i \leftrightarrow B . \mathsf{blk} \thinspace a \ne i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_outside
+    {a} :
+    a ∈ outside B i ↔ B.blk a ≠ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceOnBand"]
+    m1["Divisors"]
+    m2["NullSetPrinciples"]
+    m3["MinimumPrinciple"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Horoball.PlaceOnBand](PlaceOnBand.lean) · [Horoball.Divisors](Divisors.lean) · [ShtukaGraph.NullSetPrinciples](../NullSetPrinciples.lean) · [Horoball.MinimumPrinciple](MinimumPrinciple.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DiagonalEquation.lean | 1 | [Horoball/Main](Main.lean) → [ShtukaGraph/DiagonalEquation](../DiagonalEquation.lean) |
 | FormsAtInfinity | 1 | [Horoball/BallRealPoints](BallRealPoints.lean) → [Phase/LatticeBalls](../../FormsAtInfinity/CuspFormClass/Phase/LatticeBalls.lean) |
 | MainTheorem | 1 | [Horoball/Main](Main.lean) → [TorsionSheavesShort/FinitelyManyFibres](../../MainTheorem/FarBound/TorsionSheavesShort/FinitelyManyFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

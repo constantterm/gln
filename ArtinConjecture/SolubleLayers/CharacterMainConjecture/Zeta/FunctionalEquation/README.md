@@ -16,17 +16,49 @@ One exit from this directory is [Avatar](Avatar.lean), imported by [Analysis/Blo
 
 [FunctionalEquation/Avatar](Avatar.lean) → [Block/Existence](../../../../AllFields/EveryField/Analysis/Block/Existence.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Avatar.lean](Avatar.lean#L162) at line 162
+## Statement of `cc_eq_one`
 
-~~~lean
-theorem sign_mem : ∀ v, (fun η => (lo η v (-1) : ℂ)) ∈ mono B S k F := (place_surjective_of_field F).forall.2 fun v => by
-~~~
+In this directory, [FunctionalEquation.Sequences](Sequences.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hecke.lean](Hecke.lean#L228) at line 228
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem bracket_functional_equation [DecidableEq (Pl K)] {R S T : Finset (Pl K)} (out : ∀ v ∉ R, ∀ s, ep η v s = 1) (a : T ⊆ S) (b : S ⊆ R) :
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace \chi \thinspace g = 1 \leftrightarrow \chi \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_eq_one
+    {g} :
+    cc χ g = 1 ↔ χ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicCharacters"]
+    m1["Sequences"]
+    m2["Points"]
+    m3["LimitKatzMeasure"]
+    m4["Gauss"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Zeta.AlgebraicCharacters](../AlgebraicCharacters.lean) · [FunctionalEquation.Sequences](Sequences.lean) · [MixedTypes.Points](../../MixedTypes/Points.lean) · [ZetaCocycles.LimitKatzMeasure](../../../ZetaCocycles/LimitKatzMeasure.lean) · [FunctionalEquation.Gauss](Gauss.lean) · [CriticalTwists.Defs](../../CriticalTwists/Defs.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [FunctionalEquation/Avatar](Avatar.lean) → [AlgebraicHeckeCharacters/FrobeniusValue](../../../../AllFieldsProofs/ClassFieldTheory/AlgebraicHeckeCharacters/FrobeniusValue.lean) |
 | CriticalTwists | 2 | [FunctionalEquation/Sequences](Sequences.lean) → [CriticalTwists/Defs](../../CriticalTwists/Defs.lean) |
 | AutomorphicForms | 1 | [FunctionalEquation/Avatar](Avatar.lean) → [LocalFactors/TameGauss](../../../AutomorphicForms/LocalFactors/TameGauss.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

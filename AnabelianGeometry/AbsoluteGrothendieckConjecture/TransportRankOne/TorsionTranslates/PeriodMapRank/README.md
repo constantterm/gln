@@ -16,17 +16,67 @@ One exit from this directory is [CupProductCoboundary](CupProductCoboundary.lean
 
 [PeriodMapRank/CupProductCoboundary](CupProductCoboundary.lean) → [PeriodMapRank/CupProductCoboundary](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/TorsionTranslates/PeriodMapRank/CupProductCoboundary.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CupProductCoboundary.lean](CupProductCoboundary.lean#L15) at line 15
+## Statement of `eq_zero_of_forms_vanish`
 
-~~~lean
-theorem cupIsCoboundaryModPow_periodMap (hEx : GenusZeroDataExist p) (hC : ClassesOfPoint p) (hE : GaussFieldAbelConverse.ExtensionStatement) (hD : EigenvalueShiftOperatorsExist p) (hZ : CupProductMulti…
-~~~
+In this directory, [PeriodMapRank.FormsSpan](FormsSpan.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAtLeastTwo.lean](RankAtLeastTwo.lean#L35) at line 35
+- $( \mathsf{hEx} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_linearIndependent_periods₃ (hH : EtaExistsUnique p) (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (hl : z.Level)
-~~~
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
+
+- $\lbrace M : \mathsf{Mod} \thinspace X \rbrace$
+
+- $( z : \mathsf{Pt} \thinspace M )$
+
+- $( y : \mathsf{Fin} \thinspace M . h \to z . G . \mathsf{CC} )$
+
+- $( \mathsf{h1} : \forall j , z . G . \mathsf{frm} \thinspace ( z . c \thinspace j ) \thinspace y = 0 )$
+
+- $( \mathsf{h0} : \forall c : \mathsf{Fin} \thinspace M . h \to \mathbb{C} \mathbf{N2} [ p ] , M . \mathsf{FormHasWeight} \thinspace 0 \thinspace c \to z . G . \mathsf{frm} \thinspace c \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `GenusZeroDataExist`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_forms_vanish
+    (hEx : GenusZeroDataExist p)
+    {X : Ctx p}
+    {M : Mod X}
+    (z : Pt M)
+    (y : Fin M.h → z.G.CC)
+    (h1 : ∀ j, z.G.frm (z.c j) y = 0)
+    (h0 : ∀ c : Fin M.h → ℂ_[p], M.FormHasWeight 0 c → z.G.frm c y = 0) :
+    y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualBasis"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.TorsionTranslates.PeriodMapRank.FormsSpan"]
+    m2["PeriodHomomorphism"]
+    m3["RankOneForm"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.TorsionTranslates.PeriodMapRank.FormsSpan"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FreeRankOneModule.DualBasis](../../../HodgeTateRankTwoLattice/FreeRankOneModule/DualBasis.lean) · [PeriodMapRank.FormsSpan](FormsSpan.lean) · [UniversalUnramifiedNorms.PeriodHomomorphism](../../UniversalUnramifiedNorms/PeriodHomomorphism.lean) · [PeriodMapRank.RankOneForm](RankOneForm.lean) · [PeriodMapRank.FormsSpan](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/TorsionTranslates/PeriodMapRank/FormsSpan.lean)
 
 ## Files here
 
@@ -59,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [PeriodMapRank/CupProductCoboundary](CupProductCoboundary.lean) → [PeriodMapRank/CupProductCoboundary](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/TorsionTranslates/PeriodMapRank/CupProductCoboundary.lean) |
 | PeriodMapRank.lean | 2 | [PeriodMapRank/RankAtLeastTwo](RankAtLeastTwo.lean) → [TorsionTranslates/PeriodMapRank](../PeriodMapRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

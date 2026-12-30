@@ -16,17 +16,58 @@ One exit from this directory is [Torsion](Torsion.lean), imported by [LeafDensit
 
 [Cover/Torsion](Torsion.lean) → [LongPoints/Chart](../../LeafDensity/LongPoints/Chart.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Torsion.lean](Torsion.lean#L133) at line 133
+## Statement of `toU_mem_arc`
 
-~~~lean
-theorem circle (g) : x.Circle (fun θ k => A (F.fixed (g * slide θ) k)) (rank A g) B.b := (collision_fixed h pt le_rfl g).circle h (h.tendsto_rk g)
-~~~
+In this directory, [Cover.Chart](Chart.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticesOnCover.lean](LatticesOnCover.lean#L103) at line 103
+- $( l : \mathsf{Jordan} \thinspace s )$
 
-~~~lean
-theorem continuous_jets (m) : Continuous (P.jets A m) := continuous_iff_continuousAt.2 fun g => Metric.tendsto_nhds.2 fun η p => by
-~~~
+- $( z : 0 \le \varepsilon )$
+
+- $( k : \varepsilon \le \mathsf{Nat} . \mathsf{card} \thinspace \kappa )$
+
+- $\lbrace y \rbrace$
+
+The conclusion is
+
+$$
+P . \mathsf{toU} \thinspace \kappa \thinspace y \in P . \mathsf{arc} \thinspace 0 \thinspace s \thinspace \varepsilon \thinspace \kappa \leftrightarrow y \in P . \mathsf{zeros} \thinspace 0 \thinspace s \thinspace \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toU_mem_arc
+    (l : Jordan s)
+    (z : 0 ≤ ε)
+    (k : ε ≤ Nat.card κ)
+    {y} :
+    P.toU κ y ∈ P.arc 0 s ε κ ↔ y ∈ P.zeros 0 s ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arcs"]
+    m1["Chart"]
+    m2["DigitsBasis"]
+    m3["Moduli"]
+    m4["ArcCover"]
+    m5["CollisionComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Arcs](Arcs.lean) · [Cover.Chart](Chart.lean) · [Cover.DigitsBasis](DigitsBasis.lean) · [Jets.Moduli](../Jets/Moduli.lean) · [Cover.ArcCover](ArcCover.lean) · [Cover.CollisionComparison](CollisionComparison.lean)
 
 ## Files here
 
@@ -75,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Galois | 1 | [Cover/Orbit](Orbit.lean) → [Galois/GenericLeaves](../Galois/GenericLeaves.lean) |
 | Jensen | 1 | [Cover/Main](Main.lean) → [LargePrime/JetDilates](../../Jensen/LargePrime/JetDilates.lean) |
 | LargePrime | 1 | [Cover/LatticesOnCover](LatticesOnCover.lean) → [AngleSeparation/Main](../LargePrime/AngleSeparation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

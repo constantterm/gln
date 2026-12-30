@@ -16,17 +16,47 @@ One exit from this directory is [InvariantMean](InvariantMean.lean), imported by
 
 [WeilGroupCharacters/InvariantMean](InvariantMean.lean) → [SatoTate/CompactGroups](../../../../Corollaries/SatoTate/CompactGroups.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvariantMean.lean](InvariantMean.lean#L106) at line 106
+## Statement of `Mean.unique`
 
-~~~lean
-theorem reducible (h : IsChar N φ) (k : IsChar d f) (lt : d < N) (n : ¬Mean (φ * f) 0) : ∃ e, IsChar e (φ * star φ - 2) := by
-~~~
+In this directory, [WeilGroupCharacters.InvariantMean](InvariantMean.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannZerosAndPoles.lean](RiemannZerosAndPoles.lean#L114) at line 114
+- $( h : \mathsf{Mean} \thinspace f \thinspace m )$
 
-~~~lean
-theorem order_edge {Q : RationalCuspForms} (P : Q.RationalCuspFormHypotheses) {π π' : Q.Form} {τ : ℝ} (u : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ z ∈ Q.α π p, ‖z‖ = 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{Mean} \thinspace f \thinspace n \to m = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Mean.unique
+    (h : Mean f m) :
+    Mean f n → m = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedRepresentations"]
+    m1["InvariantMean"]
+    m2["LocalTerms"]
+    m3["CompactGroups"]
+    m4["IrreducibleUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Curve.InducedRepresentations](../../../../RankTwo/Automorphic/Covers/Curve/InducedRepresentations.lean) · [WeilGroupCharacters.InvariantMean](InvariantMean.lean) · [WeilGroupCharacters.LocalTerms](LocalTerms.lean) · [SatoTate.CompactGroups](../../../../Corollaries/SatoTate/CompactGroups.lean) · [GL3.IrreducibleUniqueness](../../../../LanglandsGroup/AutomorphicForms/GL3/IrreducibleUniqueness.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 2 | [WeilGroupCharacters/InvariantMean](InvariantMean.lean) → [GL3/IrreducibleUniqueness](../../../../LanglandsGroup/AutomorphicForms/GL3/IrreducibleUniqueness.lean) |
 | CaseAnalysis | 1 | [WeilGroupCharacters/RiemannZerosAndPoles](RiemannZerosAndPoles.lean) → [CaseAnalysis/LowerRank](../CaseAnalysis/LowerRank.lean) |
 | FormsAsCovers | 1 | [WeilGroupCharacters/ConverseHypotheses](ConverseHypotheses.lean) → [ConverseTheorem/LocalTerms](../../../../FormsAsCovers/Correspondence/ConverseTheorem/LocalTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

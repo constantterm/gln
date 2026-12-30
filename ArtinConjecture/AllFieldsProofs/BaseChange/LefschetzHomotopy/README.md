@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [LefschetzCongrue
 
 [LefschetzHomotopy/Main](Main.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `dualTensorHom_injective'`
 
-~~~lean
-theorem core (I : Ideal W) {C P : ChainComplex (ModuleCat.{0} W) ℕ}
-~~~
+In this directory, [LefschetzHomotopy.Telescoping](Telescoping.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionEquivalence.lean](ReductionEquivalence.lean#L13) at line 13
+- $\lbrace N \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_homotopyInverse_red (I : Ideal W) (hI : I ≠ ⊥) {C P : ChainComplex (ModuleCat.{0} W) ℕ}
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace N ]$
+
+- $[ \mathsf{Module} \thinspace R \thinspace N ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $[ \mathsf{Module} \thinspace R \thinspace M ]$
+
+- $[ \mathsf{Module} . \mathsf{Free} \thinspace R \thinspace M ]$
+
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{dualTensorHom} \thinspace R \thinspace N \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dualTensorHom_injective'
+    {N M : Type}
+    [AddCommGroup N]
+    [Module R N]
+    [AddCommGroup M]
+    [Module R M]
+    [Module.Free R M] :
+    Function.Injective (dualTensorHom R N M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Telescoping"]
+    m1["Main"]
+    m2["FreeComplexes"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[LefschetzHomotopy.Telescoping](Telescoping.lean) · [LefschetzHomotopy.Main](Main.lean) · [Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean)
 
 ## Files here
 
@@ -51,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [LefschetzHomotopy/Main](Main.lean) → [Lefschetz/FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [LFunct
 
 [ConductorInCovers/Reduction](Reduction.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L3) at line 3
+## Statement of `valuation_eq_one_of_cn`
 
-~~~lean
-theorem conductorInCoversImplication_holds : ConductorInCoversImplication := conductorInCoversImplication_of_nt conductorInCovers_of_reciprocity
-~~~
+In this directory, [ConductorInCovers.Ascent](Ascent.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( h : \mathsf{IsNearOneOver} \thinspace H \thinspace Z \thinspace s \thinspace n \thinspace N \thinspace y )$
 
-~~~lean
-theorem conductorInCovers_of_reciprocity (h1 : E1) (hI : FieldOfCoverExists) (hR : Rec) (hF : DifferentInCovers) : TameCoverNormBound := by
-~~~
+- $( \mathsf{hn} : 1 \le n )$
+
+The conclusion is
+
+$$
+\forall s \ne \top , \mathsf{below} \thinspace s \in Z \to s . \mathsf{valuation} \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_of_cn
+    (h : IsNearOneOver H Z s n N y)
+    (hn : 1 ≤ n) :
+    ∀ s ≠ ⊤, below s ∈ Z → s.valuation y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormOfDivisor"]
+    m1["Ascent"]
+    m2["Characters"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConductorInCovers.NormOfDivisor](NormOfDivisor.lean) · [ConductorInCovers.Ascent](Ascent.lean) · [RamificationBound.Characters](../../Valuations/RamificationBound/Characters.lean) · [ConductorInCovers.Descent](Descent.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 2 | [ConductorInCovers/Reduction](Reduction.lean) → [LocalGammaFactor/Main](../../LFunctions/LocalGammaFactor/Main.lean) |
 | GaloisRepresentations | 1 | [ConductorInCovers/Main](Main.lean) → [FunctionFieldEulerCharacteristic/FromReciprocity](../../GaloisRepresentations/FunctionFieldEulerCharacteristic/FromReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

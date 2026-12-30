@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/DeRham
 
 [MultiplicativeGroup/Main](Main.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L84) at line 84
+## Statement of `affine`
 
-~~~lean
-theorem gm : OpenClosedFunctorLaws → St_Chg → St_Rels → St_GmLevel → St_Lift → St_All → St_Gm := by
-~~~
+In this directory, [MultiplicativeGroup.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerClass.lean](KummerClass.lean#L76) at line 76
+- $( h : \mathsf{IsGm} \thinspace q \thinspace s )$
 
-~~~lean
-theorem gmLevel : OpenClosedFunctorLaws → RelativeCohomologyLawsAllRings → St_Chg → St_Rels → St_GmLevel := by
-~~~
+Here $\mathbf{N1}$ denotes `LocallyOfFiniteType`.
+
+The conclusion is
+
+$$
+\mathsf{IsAffineHom} \thinspace q \land \mathbf{N1} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem affine
+    (h : IsGm q s) :
+    IsAffineHom q ∧ LocallyOfFiniteType q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InverseLimits"]
+    m1["Main"]
+    m2["Statement"]
+    m3["AffineSpace"]
+    m4["Kisin"]
+    m5["RemovingDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultiplicativeGroup.InverseLimits](InverseLimits.lean) · [MultiplicativeGroup.Main](Main.lean) · [NormalCone.Statement](../NormalCone/Statement.lean) · [ProperBaseChange.AffineSpace](../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/AffineSpace.lean) · [DeRham.Kisin](../DeRham/Kisin.lean) · [NormalCone.RemovingDivisor](../NormalCone/RemovingDivisor.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeRham | 3 | [MultiplicativeGroup/KummerClass](KummerClass.lean) → [DeRham/Kisin](../DeRham/Kisin.lean) |
 | NormalCone | 1 | [MultiplicativeGroup/Main](Main.lean) → [NormalCone/RemovingDivisor](../NormalCone/RemovingDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ra
 
 [GenericSurface/Main](Main.lean) → [RankTwo/GlobalSurface](../GlobalSurface.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_formula`
 
-~~~lean
-theorem Coordinate.exists_genericSurface (Y : Coordinate W) (h : Y.HasDegree) :
-~~~
+In this directory, [GenericSurface.Basic](Basic.lean#L198) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L258) at line 258
+- $( X : \Omega . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem tilt_prod (s i) (l : 0 ≤ Λ) : (S.height i).tilt (S.prod s) Λ ≤ Member.degree s i := (S.exactly_prod s i).tilt_le (S.over_prod s).pos l
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists Y , S . \mathsf{Formula} \thinspace Y \land \mathsf{dist} \thinspace X \thinspace Y \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_formula
+    (X : Ω.Sub ι)
+    (e : 0 < ε) :
+    ∃ Y, S.Formula Y ∧ dist X Y < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["TensorSlopes02"]
+    m3["Map"]
+    m4["OverGroundField"]
+    m5["EvenPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericSurface.Defs](Defs.lean) · [GenericSurface.Basic](Basic.lean) · [Slopes.TensorSlopes02](../../Foundations/Slopes/TensorSlopes02.lean) · [Hull.Map](../../MaassForms/Variety/Hull/Map.lean) · [GenericSurface.OverGroundField](OverGroundField.lean) · [Bases.EvenPowers](Bases/EvenPowers.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatPointMass | 13 | [GenericSurface/Basic](Basic.lean) → [FatPointMass/Defs](../FatPointMass/Defs.lean) |
 | Descent | 12 | [Bases/EvenPowers](Bases/EvenPowers.lean) → [Pairing/Main](../Descent/Pairing/Main.lean) |
 | SecondReduction | 11 | [GenericSurface/Main](Main.lean) → [GenericPlaces/GenericSurface](../SecondReduction/TwoPrimes/GenericPlaces/GenericSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

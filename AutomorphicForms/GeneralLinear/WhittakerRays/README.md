@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Genera
 
 [WhittakerRays/Statement](Statement.lean) → [ClassAdmissibility/ClassInnerProduct](../ClassAdmissibility/ClassInnerProduct.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `tr_mul`
 
-~~~lean
-def LevelVectorsFiniteDimensional : Prop := ∀ (k : Type) [Field k] [NumberField k] [TrivialFieldCondition k] [AdeleTopologyProperties k] (f : Form k) φ (S : Finset (Pl k)) M, InCuspidalClass f φ →
-~~~
+In a related module on the import path, [IwahoriEigenvectors.RightTranslation](../Proofs/LocalZetaFunction/IwahoriEigenvectors/RightTranslation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L29) at line 29
+- $( y \thinspace z : H )$
 
-~~~lean
-structure AA (c : k) (S : Finset (Pl k)) (a : Sys k) (Φ : G k n → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace y \cdot \mathsf{tr} \thinspace z = \mathsf{tr} \thinspace ( y \cdot z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_mul
+    (y z : H) :
+    tr y * tr z = tr (y * z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerRays.Defs"]
+    m1["RightTranslation"]
+    m2["RankInduction"]
+    m3["FinitePlaceExponents"]
+    m4["Statement"]
+    m5["Archimedean<br/>Parameters.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[WhittakerRays.Defs](Defs.lean) · [IwahoriEigenvectors.RightTranslation](../Proofs/LocalZetaFunction/IwahoriEigenvectors/RightTranslation.lean) · [GodementJacquet.RankInduction](../GodementJacquet/RankInduction.lean) · [Background.FinitePlaceExponents](../Background/FinitePlaceExponents.lean) · [WhittakerRays.Statement](Statement.lean) · [ArchimedeanParameters.Defs](../ArchimedeanParameters/Defs.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 2 | [WhittakerRays/Statement](Statement.lean) → [EisensteinSums/MirabolicFourierCoefficients](../EisensteinSums/MirabolicFourierCoefficients.lean) |
 | ClassAdmissibility | 1 | [WhittakerRays/Statement](Statement.lean) → [ClassAdmissibility/ClassInnerProduct](../ClassAdmissibility/ClassInnerProduct.lean) |
 | EigenvectorFromZeros | 1 | [WhittakerRays/Statement](Statement.lean) → [EigenvectorFromZeros/Defs](../EigenvectorFromZeros/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

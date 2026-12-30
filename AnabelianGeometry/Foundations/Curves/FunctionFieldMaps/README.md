@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [FunctionFieldMaps/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem mp0_holds (hJ8 : J8) (hJR : CurveWithFormFifthStatement) : FunctionFieldMapProperties :=
-~~~
+In this directory, [FunctionFieldMaps.PointFieldComparison](PointFieldComparison.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceBelow.lean](PlaceBelow.lean#L40) at line 40
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem placeBelow_statement_holds : CurveMapOnPlacesParts.PlaceBelowExists := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( V : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin V )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {F : Type}
+    [Field F]
+    (V : ValuationSubring F)
+    (x : F) :
+    V.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ V)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PointFieldComparison"]
+    m2["Reduction"]
+    m3["ReductionCompatibility"]
+    m4["PropertiesFromParts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FunctionFieldMaps.Statements](Statements.lean) · [FunctionFieldMaps.PointFieldComparison](PointFieldComparison.lean) · [FunctionFieldMaps.Reduction](Reduction.lean) · [FunctionFieldMaps.ReductionCompatibility](ReductionCompatibility.lean) · [FrobeniusTwist.PropertiesFromParts](../FrobeniusTwist/PropertiesFromParts.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantFieldExtension | 2 | [FunctionFieldMaps/PlaceBelow](PlaceBelow.lean) → [ConstantFieldExtension/Main](../ConstantFieldExtension/Main.lean) |
 | Assembly | 1 | [FunctionFieldMaps/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | ExactFormsSpecialization | 1 | [FunctionFieldMaps/FixedField](FixedField.lean) → [ExactFormsSpecialization/RootRationality](../ExactFormsSpecialization/RootRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

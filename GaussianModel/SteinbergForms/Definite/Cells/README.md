@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Definite/Orbital
 
 [Cells/Main](Main.lean) → [OrbitalIntegralsBits/Main](../OrbitalIntegralsBits/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_succ`
 
-~~~lean
-theorem ncard_fixedCells (h : ∀ i, Irreducible (matL i γ.1.1).charpoly) :
-~~~
+In this directory, [Cells.LatticeChains](LatticeChains.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( h : \mathsf{move} \thinspace x \thinspace ( \mathsf{std} \thinspace k ) \lt N )$
 
-~~~lean
-abbrev Facet := Σ S : Fin 2 → Finset (Fin n), LocalSL ⧸ parahoric S
-~~~
+The conclusion is
+
+$$
+\exists y , \mathsf{move} \thinspace y \thinspace ( \mathsf{std} \thinspace ( k + 1 ) ) \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_succ
+    (h : move x (std k) < N) :
+    ∃ y, move y (std (k + 1)) ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardLatticeChain"]
+    m1["LatticeChains"]
+    m2["VertexInvolution"]
+    m3["StableSubspacePairing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cells.StandardLatticeChain](StandardLatticeChain.lean) · [Cells.LatticeChains](LatticeChains.lean) · [Cells.VertexInvolution](VertexInvolution.lean) · [Cells.StableSubspacePairing](StableSubspacePairing.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OrbitalIntegralsBits | 2 | [Cells/Main](Main.lean) → [OrbitalIntegralsBits/Main](../OrbitalIntegralsBits/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

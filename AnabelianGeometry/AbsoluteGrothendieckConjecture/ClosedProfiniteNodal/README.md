@@ -16,17 +16,53 @@ One exit from this directory is [NodalData](NodalData.lean), imported by [Recipr
 
 [ClosedProfiniteNodal/NodalData](NodalData.lean) → [Local/NodalOfGraph](../../ReciprocityLaw/Local/NodalOfGraph.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NodalData.lean](NodalData.lean#L38) at line 38
+## Statement of `vertex_eq_and_mem_normalizer_of_conj_eq`
 
-~~~lean
-theorem closedNodalIsomorphisms_holds : ClosedNodalIsomorphisms p := NodalAlternative.closedNodalIsomorphisms_of_nodalIsomTheorem (nodalIsomTheorem_of_intermediate (extension_isom_holds p) (extension_li…
-~~~
+In this subtree, [LevelChain.Normalisers](LevelChain/Normalisers.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceGroups/ProfiniteMaps.lean](SurfaceGroups/ProfiniteMaps.lean#L67) at line 67
+- $\lbrace v \thinspace w : \mathsf{Fin} \thinspace ( r + 1 ) \rbrace$
 
-~~~lean
-theorem exists_gens_pwA_conj {α β α' β' : Fin g → F} {x x' : Fin n → F} (h : PreAll α β x) (h' : PreAll α' β' x') {u : ProfiniteInt₂}
-~~~
+- $\lbrace f \thinspace f^{\prime} : \pi . \mathsf{ker} \rbrace$
+
+- $( e : \mathsf{cj} \thinspace f \thinspace ( V \thinspace v ) = \mathsf{cj} \thinspace f^{\prime} \thinspace ( V \thinspace w ) )$
+
+The conclusion is
+
+$$
+v = w \land f^{\prime -1} \cdot f \in \mathsf{nz} \thinspace ( V \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vertex_eq_and_mem_normalizer_of_conj_eq
+    {v w : Fin (r + 1)}
+    {f f' : π.ker}
+    (e : cj f (V v) = cj f' (V w)) :
+    v = w ∧ f'⁻¹ * f ∈ nz (V w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VerticesAndFlags"]
+    m1["Normalisers"]
+    m2["TreeConnected"]
+    m3["LevelFields"]
+    m4["LevelGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelChain.VerticesAndFlags](LevelChain/VerticesAndFlags.lean) · [LevelChain.Normalisers](LevelChain/Normalisers.lean) · [LevelGroups.TreeConnected](../NodalTheorem/LevelGroups/TreeConnected.lean) · [LevelChain.LevelFields](LevelChain/LevelFields.lean) · [LevelChain.LevelGroups](LevelChain/LevelGroups.lean)
 
 ## Subdirectories
 
@@ -88,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 13 | [ClosedProfiniteNodal/ConverseAndClassification](ConverseAndClassification.lean) → [Local/BothWeights](../../ReciprocityLaw/Local/BothWeights.lean) |
 | HomologyCharacter | 3 | [ClosedProfiniteNodal/AlternativeStatement](AlternativeStatement.lean) → [HomologyCharacter/Statement](../HomologyCharacter/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

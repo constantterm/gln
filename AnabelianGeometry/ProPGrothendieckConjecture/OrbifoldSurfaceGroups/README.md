@@ -16,17 +16,55 @@ One exit from this directory is [CuspMatching/RescaledMark](CuspMatching/Rescale
 
 [CuspMatching/RescaledMark](CuspMatching/RescaledMark.lean) → [Part24/Part03](../LemmasTwo/Part24/Part03.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CuspMatching/RescaledMark.lean](CuspMatching/RescaledMark.lean#L114) at line 114
+## Statement of `Ob_exists_eq_conj`
 
-~~~lean
-theorem rescaledMark_key {m : Fin n → Multiplicative ℤ_[p] →ₜ* D} {m₁ : Fin n → Multiplicative ℤ_[p] →ₜ* E} {a a' : Fin n → ℤ_[p]} (h : XdS m a) (h₁ : XdS m₁ a')
-~~~
+In this directory, [OrbifoldSurfaceGroups.Reflexivity](Reflexivity.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementsCurveGroup.lean](StatementsCurveGroup.lean#L11) at line 11
+- $( h : \mathbf{N1} \thinspace \chi \thinspace j \thinspace \pi \thinspace m )$
 
-~~~lean
-structure Lo (p : ℕ) [Fact p.Prime] (n : ℕ) where
-~~~
+- $( e : E )$
+
+- $( x : D )$
+
+Here $\mathbf{N1}$ denotes `IsMarkedOrbifoldExtension`.
+
+The conclusion is
+
+$$
+\exists y , j \thinspace y = e \cdot j \thinspace x \cdot e^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ob_exists_eq_conj
+    (h : IsMarkedOrbifoldExtension χ j π m)
+    (e : E)
+    (x : D) :
+    ∃ y, j y = e * j x * e⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementsCurveGroup"]
+    m1["Reflexivity"]
+    m2["PadicContinuity"]
+    m3["Main"]
+    m4["TorsionFreeLayer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrbifoldSurfaceGroups.StatementsCurveGroup](StatementsCurveGroup.lean) · [OrbifoldSurfaceGroups.Reflexivity](Reflexivity.lean) · [Measures.PadicContinuity](../MeasureValuedCocycles/Measures/PadicContinuity.lean) · [OrbifoldSurfaceGroups.Main](Main.lean) · [OrbifoldSurfaceGroups.TorsionFreeLayer](TorsionFreeLayer.lean)
 
 ## Subdirectories
 
@@ -78,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 6 | [OrbifoldSurfaceGroups/NormalFormOnCusps](NormalFormOnCusps.lean) → [Part01/Part19](../Curves/Part01/Part01/Part19.lean) |
 | InfiniteGeometricImage | 4 | [CuspMatching/RescaledMark](CuspMatching/RescaledMark.lean) → [PairingFamilies/DensityBound](../InfiniteGeometricImage/PairingFamilies/DensityBound.lean) |
 | AbsoluteProP | 1 | [Torsion/CuspSeparation](Torsion/CuspSeparation.lean) → [AbsoluteProP/FunctionFieldOverItself](../AbsoluteProP/FunctionFieldOverItself.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

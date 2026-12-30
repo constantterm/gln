@@ -16,17 +16,59 @@ One exit from this directory is [CoordinateUniformizer](CoordinateUniformizer.le
 
 [DiagonalDescent/CoordinateUniformizer](CoordinateUniformizer.lean) → [CartierRankReduction/CanonicalDivisor](../CartierRankReduction/CanonicalDivisor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateUniformizer.lean](CoordinateUniformizer.lean#L46) at line 46
+## Statement of `mul_mem_bx`
 
-~~~lean
-theorem coordinateParameterAtGenericPoint_holds (hDe2 : DerivationStatementTwo) : CoordinateParameterAtGenericPoint := by
-~~~
+In this directory, [DiagonalDescent.Statement](Statement.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericValueNonzero.lean](GenericValueNonzero.lean#L54) at line 54
+- $( \mathsf{L0} : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem value_ne_zero_at_genericPoint {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (C : Cv K Ω) (hcj : C.HasLaurentCoefficients)
-~~~
+- $( x : S . X )$
+
+- $\lbrace a \thinspace b : \Omega \rbrace$
+
+- $( \mathsf{ha} : a \in S . \mathbf{N2} \thinspace \mathsf{L0} \thinspace x )$
+
+- $( \mathsf{hb} : b \in S . \mathbf{N2} \thinspace \mathsf{L0} \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `IntegralElementsAt`.
+
+The conclusion is
+
+$$
+a \cdot b \in S . \mathbf{N2} \thinspace \mathsf{L0} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem_bx
+    (L0 : IntermediateField K Ω)
+    (x : S.X)
+    {a b : Ω}
+    (ha : a ∈ S.IntegralElementsAt L0 x)
+    (hb : b ∈ S.IntegralElementsAt L0 x) :
+    a * b ∈ S.IntegralElementsAt L0 x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Statement"]
+    m2["Descent"]
+    m3["GenericParameter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiagonalDescent.Main](Main.lean) · [DiagonalDescent.Statement](Statement.lean) · [DiagonalDescent.Descent](Descent.lean) · [DiagonalDescent.GenericParameter](GenericParameter.lean)
 
 ## Files here
 
@@ -63,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedCover | 2 | [DiagonalDescent/CoordinateUniformizer](CoordinateUniformizer.lean) → [UnramifiedCover/GenericUniformizer](../UnramifiedCover/GenericUniformizer.lean) |
 | CartierRankReduction | 1 | [DiagonalDescent/CoordinateUniformizer](CoordinateUniformizer.lean) → [CartierRankReduction/CanonicalDivisor](../CartierRankReduction/CanonicalDivisor.lean) |
 | RegularDifferentials | 1 | [DiagonalDescent/CoordinateUniformizer](CoordinateUniformizer.lean) → [RegularDifferentials/Part22](../RegularDifferentials/Part22.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [NormalizedTraces](NormalizedTraces.lean), impor
 
 [TateBound/NormalizedTraces](NormalizedTraces.lean) → [RankOneLatticeBound/LatticeBoundUnfolded](../../PadicGaloisTowers/RankOneLatticeBound/LatticeBoundUnfolded.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormalizedTraces.lean](NormalizedTraces.lean#L150) at line 150
+## Statement of `latticeTateCondition_of_axAndNormalizedTraces`
 
-~~~lean
-theorem latticeTateCondition_of_axAndNormalizedTraces (P : discreteValuedGaloisData p Cp G) (hD : AxAndTateNormalizedTraces P) : latticeTateCondition (rankOneBase P) := by
-~~~
+In this directory, [TateBound.NormalizedTraces](NormalizedTraces.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( P : \mathbf{N1} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
+
+- $( \mathsf{hD} : \mathbf{N2} \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `discreteValuedGaloisData`, $\mathbf{N2}$ denotes `AxAndTateNormalizedTraces`, $\mathbf{N3}$ denotes `latticeTateCondition`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace ( \mathsf{rankOneBase} \thinspace P )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeTateCondition_of_axAndNormalizedTraces
+    (P : discreteValuedGaloisData p Cp G)
+    (hD : AxAndTateNormalizedTraces P) :
+    latticeTateCondition (rankOneBase P)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneBase"]
+    m1["NormalizedTraces"]
+    m2["Main"]
+    m3["LatticeBoundUnfolded"]
+    m4["ConsistencyWeakBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Example.RankOneBase](../../LeafBundles/Example/RankOneBase.lean) · [TateBound.NormalizedTraces](NormalizedTraces.lean) · [SingleRepresentationInvariance.Main](../SingleRepresentationInvariance/Main.lean) · [RankOneLatticeBound.LatticeBoundUnfolded](../../PadicGaloisTowers/RankOneLatticeBound/LatticeBoundUnfolded.lean) · [LeafTheoremInstance.ConsistencyWeakBound](../LeafTheoremInstance/ConsistencyWeakBound.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafTheoremInstance | 1 | [TateBound/NormalizedTraces](NormalizedTraces.lean) → [LeafTheoremInstance/ConsistencyWeakBound](../LeafTheoremInstance/ConsistencyWeakBound.lean) |
 | PadicGaloisTowers | 1 | [TateBound/NormalizedTraces](NormalizedTraces.lean) → [RankOneLatticeBound/LatticeBoundUnfolded](../../PadicGaloisTowers/RankOneLatticeBound/LatticeBoundUnfolded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

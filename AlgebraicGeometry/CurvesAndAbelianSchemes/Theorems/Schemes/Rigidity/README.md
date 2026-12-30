@@ -16,17 +16,49 @@ One exit from this directory is [RigidityLemmaFactorization](RigidityLemmaFactor
 
 [Rigidity/RigidityLemmaFactorization](RigidityLemmaFactorization.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RigidityLemmaFactorization.lean](RigidityLemmaFactorization.lean#L313) at line 313
+## Statement of `mem_range_f₀_iff`
 
-~~~lean
-theorem AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
-~~~
+In a related module on the import path, [Rigidity.JacobianConstantOnAffineLine](../../AbelianVarieties/Rigidity/JacobianConstantOnAffineLine.lean#L802) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorThroughSection.lean](FactorThroughSection.lean#L98) at line 98
+- $( p : \mathsf{A1} \thinspace S )$
 
-~~~lean
-theorem AlgebraicGeometry.comp_section_comp_eq_of_isClosedMap_of_surjective_app
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{Set} . \mathsf{range} \thinspace ( f_{0} \thinspace S ) . \mathsf{base} \leftrightarrow ( X : S [ X ] ) \notin p . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_f₀_iff
+    (p : A1 S) :
+    p ∈ Set.range (f₀ S).base ↔ (X : S[X]) ∉ p.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RigidityLemma"]
+    m1["JacobianConstant<br/>OnAffineLine"]
+    m2["OpenCommand"]
+    m3["BijectiveBaseChange"]
+    m4["JacobianPointedMorphism<br/>IsHomomorphism02"]
+    m5["IsoOfProjectiveEmbedding"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Rigidity.RigidityLemma](RigidityLemma.lean) · [Rigidity.JacobianConstantOnAffineLine](../../AbelianVarieties/Rigidity/JacobianConstantOnAffineLine.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GlobalSections.BijectiveBaseChange](../GlobalSections/BijectiveBaseChange.lean) · [Rigidity.JacobianPointedMorphismIsHomomorphism02](../../AbelianVarieties/Rigidity/JacobianPointedMorphismIsHomomorphism02.lean) · [FramedPolarised.IsoOfProjectiveEmbedding](../../AbelianVarieties/FramedPolarised/IsoOfProjectiveEmbedding.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 8 | [Rigidity/RigidityLemmaFactorization](RigidityLemmaFactorization.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

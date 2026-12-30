@@ -16,17 +16,46 @@ One exit from this directory is [LocalCells](LocalCells.lean), imported by [Mult
 
 [Uniqueness/LocalCells](LocalCells.lean) → [Ideals/SurfaceMultiplicities](../Multiplicity/Ideals/SurfaceMultiplicities.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalCells.lean](LocalCells.lean#L28) at line 28
+## Statement of `orbit_subset`
 
-~~~lean
-theorem Multiplicity.hasCells (M : Multiplicity v.variety) (top : v.field = ⊤) : M.HasCells where
-~~~
+In this directory, [Uniqueness.TubeLimits](TubeLimits.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L49) at line 49
+The conclusion is
 
-~~~lean
-theorem eventually_isUnique (con : 𝓜.v.Contacts V T ψ) (mem : T ∈ 𝓜.v.frames) (level : ∀ k ∈ G.level N, 𝓜.v.act (G.toGt k) (T.K 𝓜.v.pt ψ) = T.K 𝓜.v.pt ψ)
-~~~
+$$
+\rho . \mathsf{orbit} \thinspace O \thinspace \zeta \subseteq . \mathsf{range} \thinspace \mathsf{Pt} . \mathsf{type}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbit_subset :
+    ρ.orbit O ζ ⊆ .range Pt.type
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bezout"]
+    m1["TubeLimits"]
+    m2["BlockRanks"]
+    m3["Separation"]
+    m4["DominantType"]
+    m5["ConjugateIdeals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrderCalculus.Bezout](../OrderCalculus/Bezout.lean) · [Uniqueness.TubeLimits](TubeLimits.lean) · [PointTypes.BlockRanks](../PointTypes/BlockRanks.lean) · [OrderCalculus.Separation](../OrderCalculus/Separation.lean) · [Uniqueness.DominantType](DominantType.lean) · [ZeroEstimate.ConjugateIdeals](../CellLists/ZeroEstimate/ConjugateIdeals.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Uniqueness/Main](Main.lean) → [GaussPoints/Main](../Main.lean) |
 | Multiplicity | 1 | [Uniqueness/LocalCells](LocalCells.lean) → [Ideals/SurfaceMultiplicities](../Multiplicity/Ideals/SurfaceMultiplicities.lean) |
 | PeriodicPointCount | 1 | [Uniqueness/FibreCellsPackings](FibreCellsPackings.lean) → [PeriodicPointCount/PeriodicTubeBound](../PeriodicPointCount/PeriodicTubeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

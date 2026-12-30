@@ -16,17 +16,53 @@ One exit from this directory is [Adjoint](Adjoint.lean), imported by [AbelianVar
 
 [Endomorphisms/Adjoint](Adjoint.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Adjoint.lean](Adjoint.lean#L96) at line 96
+## Statement of `mem_endo`
 
-~~~lean
-theorem AbelianUniformBounds.P.adj (_zh : AbelianUniformBounds.CoherentResidueProperties) : AbelianUniformBounds.AdjointClosureOfEndomorphisms := by
-~~~
+In this directory, [Endomorphisms.Order](Order.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Averaging.lean](Averaging.lean#L123) at line 123
+- $\lbrace L : \mathsf{Sys} \thinspace \Gamma \thinspace \iota \rbrace$
 
-~~~lean
-theorem AbelianUniformBounds.P.avg (zh : AbelianUniformBounds.CoherentResidueProperties) (is1 : AbelianUniformBounds.IS1) (_adj : AbelianUniformBounds.AdjointClosureOfEndomorphisms) : AbelianUniformBoun…
-~~~
+- $\lbrace \Delta : \mathsf{Subgroup} \thinspace \Gamma \rbrace$
+
+- $\lbrace a : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{endo} \thinspace L \thinspace \Delta \leftrightarrow a \in \mathsf{Hom} \thinspace L \thinspace L \thinspace \Delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_endo
+    {L : Sys Γ ι}
+    {Δ : Subgroup Γ}
+    {a : Matrix ι ι ℤ} :
+    a ∈ endo L Δ ↔ a ∈ Hom L L Δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMarkingStatements"]
+    m1["Order"]
+    m2["UniformBounds.Main"]
+    m3["Adjoint"]
+    m4["TeichmullerForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UniformBounds.LatticeMarkingStatements](../LatticeMarkingStatements.lean) · [Endomorphisms.Order](Order.lean) · [UniformBounds.Main](../Main.lean) · [Endomorphisms.Adjoint](Adjoint.lean) · [TeichmullerForms.Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 5 | [Endomorphisms/Adjoint](Adjoint.lean) → [UniformBounds/Main](../Main.lean) |
 | RelativeMain.lean | 1 | [Endomorphisms/Adjoint](Adjoint.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

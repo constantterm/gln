@@ -16,11 +16,49 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Ever
 
 [MeasureDerivative/BaseChange](BaseChange.lean) → [BlockStep/NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L30) at line 30
+## Statement of `integ_of`
 
-~~~lean
-theorem mapCoeff_integ (a : Λ →+* O) [IsLocalHom a] (η : G →* Multiplicative (ZMod p)) (μ : Iwasawa Λ G) :
-~~~
+In a related module on the import path, [Measures.LinearForms](../../../AllFields/PatchedComplexes/Measures/LinearForms.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+\mathsf{integ} \thinspace ( \mathsf{of} \thinspace \Lambda \thinspace g ) \thinspace l = l \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integ_of
+    (g : G) :
+    integ (of Λ g) l = l g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearForms"]
+    m1["BaseChange"]
+    m2["NoPole"]
+    m3["PointsAndMoments"]
+    m4["RiemannSums"]
+    m5["LimitMap"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Measures.LinearForms](../../../AllFields/PatchedComplexes/Measures/LinearForms.lean) · [MeasureDerivative.BaseChange](BaseChange.lean) · [BlockStep.NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) · [Monodromy.PointsAndMoments](../../../AllFields/Monodromy/PointsAndMoments.lean) · [Measures.RiemannSums](../../../AllFields/PatchedComplexes/Measures/RiemannSums.lean) · [Patching.LimitMap](../../../AllFields/PatchedComplexes/Patching/LimitMap.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [MeasureDerivative/BaseChange](BaseChange.lean) → [BlockStep/NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

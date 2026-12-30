@@ -16,17 +16,51 @@ One exit from this directory is [StableSumOfImages](StableSumOfImages.lean), imp
 
 [AutomorphicRepresentations/StableSumOfImages](StableSumOfImages.lean) → [RestrictedTensorProducts/StandardModules](../../../Results/AllFields/RestrictedTensorProducts/StandardModules.lean) → [RestrictedTensorProducts/Main](../../../Results/AllFields/RestrictedTensorProducts/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StableSumOfImages.lean](StableSumOfImages.lean#L572) at line 572
+## Statement of `lieDeriv_mem_imageSum`
 
-~~~lean
-theorem constituent_has_principalSeries_subquotient : ConstituentContainsPrincipalSubquotient := by
-~~~
+In this directory, [AutomorphicRepresentations.StableSumOfImages](StableSumOfImages.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneQuotientMaps.lean](RankOneQuotientMaps.lean#L272) at line 272
+- $( X )$
 
-~~~lean
-theorem aExC : ComplexPrincipalSeriesQuotientParameter := fun n l u N hN gN =>
-~~~
+Here $\mathbf{N1}$ denotes `lieDerivativeAlong`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{VpN} \thinspace W \thinspace V \thinspace j \thinspace P^{\prime} \thinspace N , \mathbf{N1} \thinspace j \thinspace X \thinspace a \in \mathsf{VpN} \thinspace W \thinspace V \thinspace j \thinspace P^{\prime} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lieDeriv_mem_imageSum
+    (X) :
+    ∀ a ∈ VpN W V j P' N, lieDerivativeAlong j X a ∈ VpN W V j P' N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["StableSumOfImages"]
+    m2["SumOfImages"]
+    m3["Main"]
+    m4["StandardModules"]
+    m5["Hypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Statement](../../SmallRank/RealGroups/LanglandsClassification/Statement.lean) · [AutomorphicRepresentations.StableSumOfImages](StableSumOfImages.lean) · [LanglandsQuotients.SumOfImages](../RealGroups/LanglandsQuotients/SumOfImages.lean) · [IrreducibleQuotient.Main](../AutomorphicForms/IrreducibleQuotient/Main.lean) · [RestrictedTensorProducts.StandardModules](../../../Results/AllFields/RestrictedTensorProducts/StandardModules.lean) · [RestrictedTensorProducts.Hypotheses](../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [AutomorphicRepresentations/GaloisParameterUniqueness](GaloisParameterUniqueness.lean) → [AutomorphicRepresentations/Main](../Assembly/AutomorphicRepresentations/Main.lean) |
 | LFunctions | 3 | [AutomorphicRepresentations/ParameterExponents](ParameterExponents.lean) → [CompletedLFunctions/BrauerDegreeZero](../LFunctions/CompletedLFunctions/BrauerDegreeZero.lean) |
 | Results | 3 | [AutomorphicRepresentations/RankOneQuotientMaps](RankOneQuotientMaps.lean) → [RestrictedTensorProducts/Hypotheses](../../../Results/AllFields/RestrictedTensorProducts/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

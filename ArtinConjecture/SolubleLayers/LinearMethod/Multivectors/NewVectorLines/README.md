@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Multivectors/Sca
 
 [NewVectorLines/Defs](Defs.lean) → [Scalars/Defs](../Scalars/Defs.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L32) at line 32
+## Statement of `tr_tr`
 
-~~~lean
-structure Line where
-~~~
+In this directory, [NewVectorLines.TestVectors](TestVectors.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L68) at line 68
+- $( g \thinspace h \thinspace g^{\prime} \thinspace h^{\prime} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem Line.IsMax.exists_poly (h : Λ.IsMax) : ∃ Ω : GL (Fin N) K → MvPolynomial Kˣ ℂ_[p],
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace \delta \thinspace g^{\prime} \thinspace h^{\prime} \thinspace ( \mathsf{tr} \thinspace \delta \thinspace g \thinspace h \thinspace \alpha ) = \mathsf{tr} \thinspace \delta \thinspace ( g \cdot g^{\prime} ) \thinspace ( h^{\prime} \cdot h ) \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_tr
+    (g h g' h' : GL (Fin N) K) :
+    tr δ g' h' (tr δ g h α) = tr δ (g * g') (h' * h) α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["TestVectors"]
+    m2["Defs"]
+    m3["CongruenceSubgroupMeans"]
+    m4["Projection"]
+    m5["JetLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalModel.Properties](../../LocalModel/Properties.lean) · [NewVectorLines.TestVectors](TestVectors.lean) · [Scalars.Defs](../Scalars/Defs.lean) · [Measures.CongruenceSubgroupMeans](../Measures/CongruenceSubgroupMeans.lean) · [NewVectorLines.Projection](Projection.lean) · [Scalars.JetLimit](../Scalars/JetLimit.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 2 | [NewVectorLines/Existence](Existence.lean) → [Boundary/CentralAction](../Boundary/CentralAction.lean) |
 | Kernels | 2 | [NewVectorLines/Projection](Projection.lean) → [Kernels/ApproximateEquivariance](../Kernels/ApproximateEquivariance.lean) |
 | PerfectoidPolydiscs | 2 | [NewVectorLines/Defs](Defs.lean) → [PerfectoidPolydiscs/DeltaOperator](../../PerfectoidPolydiscs/DeltaOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

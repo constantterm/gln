@@ -16,17 +16,59 @@ One exit from this directory is [CompactSupport](CompactSupport.lean), imported 
 
 [CompactRepresentatives/CompactSupport](CompactSupport.lean) → [CompactSupportClasses/Whitney](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Whitney.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactSupport.lean](CompactSupport.lean#L25) at line 25
+## Statement of `Phi_card_pos`
 
-~~~lean
-theorem cptOfFar_holds : CptOfFar := by
-~~~
+In this directory, [CompactRepresentatives.CompactSupport](CompactSupport.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L15) at line 15
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem compactRep_of_split (hB : BorelNear) (hD : DiffSInv) (hM : CptOfFar) : ArtinGalois.StraightSimplexDeRham.CompactRep := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+0 \lt X . \Phi . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Phi_card_pos
+    {K : Type}
+    [Field K]
+    [NumberField K]
+    {N : ℕ}
+    (X : Setup K N) :
+    0 < X.Φ.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["CompactSupport"]
+    m2["CompactTruncation"]
+    m3["ActionAndMeasure"]
+    m4["Whitney"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompactRepresentatives.Reduction](Reduction.lean) · [CompactRepresentatives.CompactSupport](CompactSupport.lean) · [MahlerCriterion.CompactTruncation](../../Lattices/MahlerCriterion/CompactTruncation.lean) · [ConeQuotientIntegration.ActionAndMeasure](../../AutomorphicForms/ConeQuotientIntegration/ActionAndMeasure.lean) · [CompactSupportClasses.Whitney](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Whitney.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CompactRepresentatives/CompactSupport](CompactSupport.lean) → [CompactSupportClasses/Whitney](../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Whitney.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

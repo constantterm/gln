@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Abelian/
 
 [Gluing/Main](Main.lean) → [Abelian/Main](../Abelian/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_fixing`
 
-~~~lean
-instance lists : Lists W where
-~~~
+In this directory, [Gluing.Pairs](Pairs.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairs.lean](Pairs.lean#L208) at line 208
+- $( x )$
 
-~~~lean
-theorem exists_over [Fintype κ] [Module.Finite ℤ_[ℓ] M] {r : ℕ} (g : Gen (ResiduePairHom ℓ ι M n) r) (Z : Finset (Fin D.m → Qbar)) :
-~~~
+The conclusion is
+
+$$
+\exists H : \mathsf{OpenSubgroup} \thinspace \mathsf{GalQ} , \forall \sigma \in H , D . \mathsf{conj} \thinspace \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixing
+    (x) :
+    ∃ H : OpenSubgroup GalQ, ∀ σ ∈ H, D.conj σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Pairs"]
+    m2["IndependentElements"]
+    m3["Orbit"]
+    m4["Entries"]
+    m5["GluedPointExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gluing.Defs](Defs.lean) · [Gluing.Pairs](Pairs.lean) · [Gluing.IndependentElements](IndependentElements.lean) · [Gluing.Orbit](Orbit.lean) · [Gluing.Entries](Entries.lean) · [Gluing.GluedPointExistence](GluedPointExistence.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Abelian | 4 | [Gluing/Main](Main.lean) → [Abelian/Main](../Abelian/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

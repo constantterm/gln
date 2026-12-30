@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbelRelationChow
 
 [DeterminantReduction/Main](Main.lean) → [EigensectionDeterminant/Main](../EigensectionDeterminant/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `point_beta_mem_FF_atEveryPrime`
 
-~~~lean
-theorem determinant_reduction_of_etaClassSum_atEveryPrime (hA : InCAtEveryPrime p → etaClassSumAtEveryPrime p) (hK : InCAtEveryPrime p → GaussFieldCocycleHypothesesAtEveryPrime p → leadingCoeffEquivaria…
-~~~
+In this directory, [DeterminantReduction.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Class.lean](Class.lean#L29) at line 29
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem etaClassSum_holds_atEveryPrime (hC : InCAtEveryPrime p) : etaClassSumAtEveryPrime p := by
-~~~
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \beta \thinspace a \in z . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_mem_FF_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (a : M.B) :
+    z.β a ∈ z.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Class"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DeterminantReduction.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AbelRelationChowForm.DeterminantReduction.Main"]
+    m3["Eigensection<br/>Determinant.Main"]
+    m4["GaloisPermutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeterminantReduction.Class](Class.lean) · [DeterminantReduction.Main](Main.lean) · [DeterminantReduction.Main](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/DeterminantReduction/Main.lean) · [EigensectionDeterminant.Main](../EigensectionDeterminant/Main.lean) · [ClassPermutation.GaloisPermutation](../ClassPermutation/GaloisPermutation.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassPermutation | 1 | [DeterminantReduction/Main](Main.lean) → [ClassPermutation/GaloisPermutation](../ClassPermutation/GaloisPermutation.lean) |
 | EigensectionDeterminant | 1 | [DeterminantReduction/Main](Main.lean) → [EigensectionDeterminant/Main](../EigensectionDeterminant/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

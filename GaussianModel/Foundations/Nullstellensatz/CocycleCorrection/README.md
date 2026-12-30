@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Nullstellensatz/
 
 [CocycleCorrection/Main](Main.lean) → [Hensel/Main](../Hensel/Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `fix_of_fix`
 
-~~~lean
-theorem prop86 : Prop86 := @Prop84.prop86 _ @prop84
-~~~
+In this directory, [CocycleCorrection.ImitationSpace](ImitationSpace.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace g : \mathsf{Perm} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-def Correctable {K : Lin} [Tensor K] {G : Type} [Group G] [MetricSpace G] [MeasurableSpace G] [MeasurableMul₂ G]
-~~~
+- $( f : \forall s , u \thinspace s \in S \to g \thinspace s = s )$
+
+The conclusion is
+
+$$
+\forall t \in S , g . \mathsf{viaEmbedding} \thinspace u \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_of_fix
+    {g : Perm Site}
+    (f : ∀ s, u s ∈ S → g s = s) :
+    ∀ t ∈ S, g.viaEmbedding u t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ImitationSpace"]
+    m2["Cocycle"]
+    m3["Complements"]
+    m4["SmallRelations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flat.Defs](../Flat/Defs.lean) · [CocycleCorrection.ImitationSpace](ImitationSpace.lean) · [CocycleCorrection.Cocycle](Cocycle.lean) · [CocycleCorrection.Complements](Complements.lean) · [PiecesTheorem.SmallRelations](../../../FormsAsCovers/MainTheorem/PiecesTheorem/SmallRelations.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Moduli | 2 | [CocycleCorrection/Complements](Complements.lean) → [Integers/CurvesMeet](../../Moduli/Integers/CurvesMeet.lean) |
 | SteinbergRankThree | 2 | [CocycleCorrection/Complements](Complements.lean) → [Surface/Extension](../../../SteinbergRankThree/Surface/Extension.lean) |
 | CavityMethod | 1 | [CocycleCorrection/Averages](Averages.lean) → [CavityMethod/SpinLaw](../CavityMethod/SpinLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

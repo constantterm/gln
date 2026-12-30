@@ -16,17 +16,45 @@ One exit from this directory is [Surjectivity](Surjectivity.lean), imported by [
 
 [KummerCocycle/Surjectivity](Surjectivity.lean) → [DifferenceQuotients/Main](../DifferenceQuotients/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Surjectivity.lean](Surjectivity.lean#L14) at line 14
+## Statement of `pPowerRootOfP_ne`
 
-~~~lean
-theorem exists_fixed_chi_mul_smul_sub_eq (γ : padicInertiaSubgroup p) (C : ℝ) (hC : 0 < C)
-~~~
+In this directory, [KummerCocycle.Cocycle](Cocycle.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example.lean](Example.lean#L19) at line 19
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem inst_T1C (hT1C : ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p → tateSenTraceCp p) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pPowerRootOfP} \thinspace p \thinspace n \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pPowerRootOfP_ne
+    (n : ℕ) :
+    pPowerRootOfP p n ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Cocycle"]
+    m2["GaloisData"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SenData.Defs](../SenData/Defs.lean) · [KummerCocycle.Cocycle](Cocycle.lean) · [KummerCocycle.GaloisData](GaloisData.lean) · [DifferenceQuotients.Basic](../DifferenceQuotients/Basic.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussFieldsAbelConverse | 3 | [KummerCocycle/Surjectivity](Surjectivity.lean) → [TwistedCohomology/TwistedOperator](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
 | SingleWeightOne | 3 | [KummerCocycle/Main](Main.lean) → [KummerExtension/TwistedCoboundary](../../SingleWeightOne/KummerExtension/TwistedCoboundary.lean) |
 | DepthTwo | 2 | [KummerCocycle/Main](Main.lean) → [MagnusExpansion/DerivativeCommutes](../../DepthTwo/MagnusExpansion/DerivativeCommutes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

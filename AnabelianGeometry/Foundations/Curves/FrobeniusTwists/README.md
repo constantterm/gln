@@ -16,17 +16,47 @@ One exit from this directory is [SeparatingElement](SeparatingElement.lean), imp
 
 [FrobeniusTwists/SeparatingElement](SeparatingElement.lean) → [WeilBound/FromTraceFormula](../WeilBound/FromTraceFormula.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparatingElement.lean](SeparatingElement.lean#L42) at line 42
+## Statement of `exists_over`
 
-~~~lean
-theorem coordinatesSeparatePoints_holds : SeparationProperty₂ := by
-~~~
+In this directory, [FrobeniusTwists.PlacesInExtension](PlacesInExtension.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisClosure.lean](GaloisClosure.lean#L118) at line 118
+- $( V : \mathsf{HPlace} \thinspace k \thinspace \mathsf{K0} )$
 
-~~~lean
-theorem exists_galois_closure_frobenius : FixedPlaceAsymptotics.ExistsGaloisClosureFrobenius := by
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{HPlace} \thinspace k \thinspace M , \mathsf{res} \thinspace W = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (V : HPlace k K0) :
+    ∃ W : HPlace k M, res W = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PlacesInExtension"]
+    m2["ValuationExtension"]
+    m3["ContractionProper"]
+    m4["GaloisCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusTwists.Statements](Statements.lean) · [FrobeniusTwists.PlacesInExtension](PlacesInExtension.lean) · [TowerPlaces.ValuationExtension](../../Valuations/TowerPlaces/ValuationExtension.lean) · [ReductionDescent.ContractionProper](../ReductionDescent/ContractionProper.lean) · [FrobeniusTwists.GaloisCount](GaloisCount.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedCoordinates | 1 | [FrobeniusTwists/SeparatingElement](SeparatingElement.lean) → [BoundedCoordinates/TraceMatrixInvertible](../BoundedCoordinates/TraceMatrixInvertible.lean) |
 | ClassFieldTheory | 1 | [FrobeniusTwists/Iteration](Iteration.lean) → [UnramifiedArtinSchreier/FrobeniusPowerData](../../ClassFieldTheory/UnramifiedArtinSchreier/FrobeniusPowerData.lean) |
 | HurwitzFormula | 1 | [FrobeniusTwists/FiniteExtension](FiniteExtension.lean) → [HurwitzFormula/Main](../HurwitzFormula/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [GenericRanks](GenericRanks.lean), imported by [
 
 [Twist/GenericRanks](GenericRanks.lean) → [Ultraproduct/Twist](../Twist.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GenericRanks.lean](GenericRanks.lean#L77) at line 77
+## Statement of `Scaling.inner_aut`
 
-~~~lean
-theorem exists_ultralimit_embedding (onto : v'.frames = f.frame '' v.frames) : ∃ t : PartialFieldEmb v'.field (FieldUltrapower 𝒰 Ω''),
-~~~
+In a related module on the import path, [Variety.Defs](../../../../Surface/Variety/Defs.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g \thinspace u : G )$
+
+The conclusion is
+
+$$
+( \mathsf{inner} \thinspace g ) . \mathsf{aut} \thinspace u = g^{-1} \cdot u \cdot g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Scaling.inner_aut
+    (g u : G) :
+    (inner g).aut u = g⁻¹ * u * g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variety.Defs"]
+    m1["GenericRanks"]
+    m2["UltraproductSubfields"]
+    m3["GroundFieldEmbeddings"]
+    m4["Twist"]
+    m5["Polarisation.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Variety.Defs](../../../../Surface/Variety/Defs.lean) · [Twist.GenericRanks](GenericRanks.lean) · [RichFields.UltraproductSubfields](../../../../../MaassForms/RichFields/UltraproductSubfields.lean) · [Extension.GroundFieldEmbeddings](../../../../Surface/Extension/GroundFieldEmbeddings.lean) · [Ultraproduct.Twist](../Twist.lean) · [Polarisation.Defs](../../../../Surface/Polarisation/Defs.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Twist.lean | 1 | [Twist/GenericRanks](GenericRanks.lean) → [Ultraproduct/Twist](../Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

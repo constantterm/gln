@@ -16,17 +16,45 @@ One exit from this directory is [AdmissibleAlgebra](AdmissibleAlgebra.lean), imp
 
 [HodgeTensors/AdmissibleAlgebra](AdmissibleAlgebra.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdmissibleAlgebra.lean](AdmissibleAlgebra.lean#L46) at line 46
+## Statement of `le_exp'`
 
-~~~lean
-theorem admissibleAlgebraOfParts_holds : AdmissibleAlgebraOfParts := by
-~~~
+In this directory, [HodgeTensors.AdmissibleAlgebra](AdmissibleAlgebra.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeAlongShortWords.lean](HodgeAlongShortWords.lean#L127) at line 127
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem orbitSpanProjectorOfParts_holds : OrbitSpanProjectorOfParts := by
-~~~
+The conclusion is
+
+$$
+x \le \mathsf{Real} . \mathsf{exp} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_exp'
+    (x : ℝ) :
+    x ≤ Real.exp x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorBounds"]
+    m1["AdmissibleAlgebra"]
+    m2["Geometry"]
+    m3["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Endomorphisms.TensorBounds](../Endomorphisms/TensorBounds.lean) · [HodgeTensors.AdmissibleAlgebra](AdmissibleAlgebra.lean) · [GenericPoint.Geometry](../GenericPoint/Geometry.lean) · [EffectiveHeightGeometry.Part03](../../../SiegelEffective/EffectiveHeightGeometry/Part03.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericPoint | 4 | [HodgeTensors/AdmissibleAlgebra](AdmissibleAlgebra.lean) → [GenericPoint/Geometry](../GenericPoint/Geometry.lean) |
 | SiegelEffective | 4 | [HodgeTensors/AdmissibleAlgebra](AdmissibleAlgebra.lean) → [EffectiveHeightGeometry/Part03](../../../SiegelEffective/EffectiveHeightGeometry/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

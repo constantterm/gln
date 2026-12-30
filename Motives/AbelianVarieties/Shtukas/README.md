@@ -16,17 +16,47 @@ One exit from this directory is [Abelian/ReferenceVariety/Approximation/Defs](Ab
 
 [Approximation/Defs](Abelian/ReferenceVariety/Approximation/Defs.lean) → [HilbertIrreducibility/Branches](../HilbertIrreducibility/Branches.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Abelian/ReferenceVariety/Approximation/Defs.lean](Abelian/ReferenceVariety/Approximation/Defs.lean#L66) at line 66
+## Statement of `isUnit_iff`
 
-~~~lean
-theorem classes_iff {P : (σ → ℤ) → Prop} : (∀ᶠ t in classes σ, P t) ↔
-~~~
+In this subtree, [Basic.Adic](Basic/Adic.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Abelian/ReferenceVariety/Approximation/Bertini.lean](Abelian/ReferenceVariety/Approximation/Bertini.lean#L158) at line 158
+- $\lbrace x : R \rbrace$
 
-~~~lean
-theorem exists_line {P : (MvPolynomial σ k)[X]} (mo : P.Monic) (ir : Irreducible P) : ∃ a b, Irreducible (P.map (line a b)) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace x \leftrightarrow \mathsf{IsUnit} \thinspace ( \mathsf{toZMod} \thinspace 1 \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_iff
+    {x : R} :
+    IsUnit x ↔ IsUnit (toZMod 1 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Index"]
+    m1["Adic"]
+    m2["Nakayama"]
+    m3["GaloisLevels"]
+    m4["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Fibre.Index](Fibre/Index.lean) · [Basic.Adic](Basic/Adic.lean) · [Chart.Nakayama](Chart/Nakayama.lean) · [Shtuka.GaloisLevels](Shtuka/GaloisLevels.lean) · [Shtuka.Lemmas](Shtuka/Lemmas.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HilbertIrreducibility | 4 | [Approximation/Bertini](Abelian/ReferenceVariety/Approximation/Bertini.lean) → [HilbertIrreducibility/Branches](../HilbertIrreducibility/Branches.lean) |
 | AlgebraicSystems.lean | 2 | [Chart/ReadingFlags](Chart/ReadingFlags.lean) → [AbelianVarieties/AlgebraicSystems](../AlgebraicSystems.lean) |
 | BaseExistence | 2 | [Galois/AlgebraicPrimes](Galois/AlgebraicPrimes.lean) → [BaseExistence/Defs](../BaseExistence/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

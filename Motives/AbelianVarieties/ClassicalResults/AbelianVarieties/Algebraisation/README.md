@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [AbelianVarieties
 
 [Algebraisation/Defs](Defs.lean) → [PeriodTheorem/Defs](../PeriodTheorem/Defs.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L36) at line 36
+## Statement of `exists_ne`
 
-~~~lean
-structure Image {V : Type} {n : ℕ} (P : V → Fin (n + 1) → ℂ) where
-~~~
+In this directory, [Algebraisation.DifferenceMorphism](DifferenceMorphism.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L146) at line 146
+- $( I : \mathsf{Image} \thinspace P )$
 
-~~~lean
-theorem principal_torus_mem_family_of_period : AppellHumbert₂.StSymplectic → StPeriod → GoodLevelThreeParametersRealised → PrincipalTorusInLevelThreeFamily := by
-~~~
+- $( z : V )$
+
+The conclusion is
+
+$$
+\exists j , P \thinspace z \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    (I : Image P)
+    (z : V) :
+    ∃ j, P z j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DifferenceMorphism"]
+    m2["ReducedPerfectField"]
+    m3["Sections"]
+    m4["Main"]
+    m5["RiemannTheorem<br/>Conditional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Algebraisation.Defs](Defs.lean) · [Algebraisation.DifferenceMorphism](DifferenceMorphism.lean) · [GeometricProperties.ReducedPerfectField](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/GeometricProperties/ReducedPerfectField.lean) · [AppellHumbert.Sections](../AppellHumbert/Sections.lean) · [SiegelFamily.Main](../../ModuliSpaces/SiegelFamily/Main.lean) · [HalfTwist.RiemannTheoremConditional](../../Motives/HalfTwist/RiemannTheoremConditional.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Algebraisation/Defs](Defs.lean) → [MainTheorems/FirstOfSecondHypotheses](../../Assembly/MainTheorems/FirstOfSecondHypotheses.lean) |
 | CanonicalLifts | 1 | [Algebraisation/Defs](Defs.lean) → [CanonicalLifts/Defs](../CanonicalLifts/Defs.lean) |
 | Heights | 1 | [Algebraisation/Main](Main.lean) → [CanonicalLifts/SmallHeight](../../Heights/CanonicalLifts/SmallHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

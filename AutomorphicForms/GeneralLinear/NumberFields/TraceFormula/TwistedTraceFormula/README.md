@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Gaussia
 
 [TwistedTraceFormula/Main](Main.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `lo_stab`
 
-~~~lean
-theorem twisted : NoTransfers.St_twisted := twisted_of all
-~~~
+In this directory, [TwistedTraceFormula.SplitPlaceTypes](SplitPlaceTypes.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L30) at line 30
+- $( y : \mathsf{Fin} \thinspace m \to \mathbb{R} )$
 
-~~~lean
-structure Fn (c : G k m → ℂ) : Prop where
-~~~
+- $( x : \mathbf{N1} \thinspace v \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
+
+The conclusion is
+
+$$
+X . \mathsf{lo} \thinspace w \thinspace x \in \mathsf{stab} \thinspace w . 1 \thinspace y \leftrightarrow x \in \mathsf{stab} \thinspace v \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_stab
+    (y : Fin m → ℝ)
+    (x : AdicGeneralLinear v m) :
+    X.lo w x ∈ stab w.1 y ↔ x ∈ stab v y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BraidRelations"]
+    m1["SplitPlaceTypes"]
+    m2["SplitPlace"]
+    m3["HilbertNinetySemilocal"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ParahoricProjections.BraidRelations](../../PadicGroups/ParahoricProjections/BraidRelations.lean) · [TwistedTraceFormula.SplitPlaceTypes](SplitPlaceTypes.lean) · [TwistedMatching.SplitPlace](../TwistedMatching/SplitPlace.lean) · [TwistedNorms.HilbertNinetySemilocal](../TwistedNorms/HilbertNinetySemilocal.lean) · [TwistedTraceFormula.Main](Main.lean)
 
 ## Files here
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedNorms | 4 | [TwistedTraceFormula/Steps](Steps.lean) → [TwistedNorms/CompanionMatrices](../TwistedNorms/CompanionMatrices.lean) |
 | AutomorphicForms | 3 | [TwistedTraceFormula/Main](Main.lean) → [RankTwo/Main](../../AutomorphicForms/RankTwo/Main.lean) |
 | Assembly | 1 | [TwistedTraceFormula/Main](Main.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

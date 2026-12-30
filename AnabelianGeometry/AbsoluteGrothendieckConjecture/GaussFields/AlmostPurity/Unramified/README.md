@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Almo
 
 [Unramified/Main](Main.lean) → [AlmostPurity/FromKummerStep](../FromKummerStep.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_pos_real_le_of_pos_withTop`
 
-~~~lean
-theorem almostPurityUnramifiedStep_holds : almostPurityUnramifiedStep := by
-~~~
+In this directory, [Unramified.ApproximatePowers](ApproximatePowers.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstApproximation.lean](FirstApproximation.lean#L83) at line 83
+- $( a : \mathsf{WithTop} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem exists_poly_in_pow_approx_simple_root {N : Type*} [Field N] (p : ℕ) (hp : p.Prime)
-~~~
+- $( h : 0 \lt a )$
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , 0 \lt t \land ( t : \mathsf{WithTop} \thinspace \mathbb{R} ) \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_real_le_of_pos_withTop
+    (a : WithTop ℝ)
+    (h : 0 < a) :
+    ∃ t : ℝ, 0 < t ∧ (t : WithTop ℝ) ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonStep"]
+    m1["ApproximatePowers"]
+    m2["Iteration"]
+    m3["FirstApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Unramified.NewtonStep](NewtonStep.lean) · [Unramified.ApproximatePowers](ApproximatePowers.lean) · [Unramified.Iteration](Iteration.lean) · [Unramified.FirstApproximation](FirstApproximation.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromKummerStep.lean | 1 | [Unramified/Main](Main.lean) → [AlmostPurity/FromKummerStep](../FromKummerStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

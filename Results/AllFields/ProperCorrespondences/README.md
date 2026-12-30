@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ProperCorrespondences/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `isIntegral_obj`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [ProperCorrespondences.ProjectiveBlowUpSequence](ProjectiveBlowUpSequence.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicFamilies.lean](AlgebraicFamilies.lean#L212) at line 212
+- $[ \mathsf{IsIntegral} \thinspace X ]$
 
-~~~lean
-theorem algebraic (_geo : St_Geo) (C : St_Calc) : St_Alg := fun _ _ =>
-~~~
+- $( s : \mathsf{Hironaka} . \mathsf{BlowupSeq} \thinspace X )$
+
+- $[ \mathsf{Nonempty} \thinspace s . \mathsf{top} ]$
+
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+i \le s . \mathsf{length} \to \mathsf{IsIntegral} \thinspace ( s . \mathsf{obj} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isIntegral_obj
+    [IsIntegral X]
+    (s : Hironaka.BlowupSeq X)
+    [Nonempty s.top]
+    (i : ℕ) :
+    i ≤ s.length → IsIntegral (s.obj i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ProjectiveBlowUpSequence"]
+    m2["Comap"]
+    m3["BlowupSequence"]
+    m4["HironakaChowLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProperCorrespondences.Steps](Steps.lean) · [ProperCorrespondences.ProjectiveBlowUpSequence](ProjectiveBlowUpSequence.lean) · [Flattening.Comap](../../../AlgebraicGeometry/Flattening/Comap.lean) · [SmoothProper.BlowupSequence](../../Clauses/EtaleCohomology/SmoothProper/BlowupSequence.lean) · [ProperCorrespondences.HironakaChowLemma](HironakaChowLemma.lean)
 
 ## Files here
 
@@ -84,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorMotives | 4 | [ProperCorrespondences/AlgebraicFamilies](AlgebraicFamilies.lean) → [TensorMotives/GradedRing](../TensorMotives/GradedRing.lean) |
 | Kunneth | 3 | [ProperCorrespondences/InverseAndDirectImages](InverseAndDirectImages.lean) → [Kunneth/CohomologyRing](../Kunneth/CohomologyRing.lean) |
 | Main.lean | 1 | [ProperCorrespondences/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

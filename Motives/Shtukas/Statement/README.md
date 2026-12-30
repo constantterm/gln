@@ -16,11 +16,52 @@ One exit from this directory is [RankTwoEllipticCurves](RankTwoEllipticCurves.le
 
 [Statement/RankTwoEllipticCurves](RankTwoEllipticCurves.lean) → [Statement/Main](../AbelianVarieties/Statement/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankTwoEllipticCurves.lean](RankTwoEllipticCurves.lean#L10) at line 10
+## Statement of `mem_half`
 
-~~~lean
-structure RationalSystem where
-~~~
+In a related module on the import path, [LFunction.DirichletSeries](../../AbelianVarieties/Weights/LFunction/DirichletSeries.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace c : \mathbb{R} \rbrace$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{half} \thinspace c \leftrightarrow c \lt z . \mathsf{re}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_half
+    {c : ℝ}
+    {z : ℂ} :
+    z ∈ half c ↔ c < z.re
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Motives.Weights.<br/>Statement"]
+    m1["DirichletSeries"]
+    m2["RankTwoEllipticCurves"]
+    m3["Main"]
+    m4["EulerProduct"]
+    m5["ConverseTheorem.<br/>Weights.Statement"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Weights.Statement](../../Weights/Statement.lean) · [LFunction.DirichletSeries](../../AbelianVarieties/Weights/LFunction/DirichletSeries.lean) · [Statement.RankTwoEllipticCurves](RankTwoEllipticCurves.lean) · [Statement.Main](../AbelianVarieties/Statement/Main.lean) · [LFunction.EulerProduct](../../AbelianVarieties/Weights/LFunction/EulerProduct.lean) · [Weights.Statement](../../../GaussianModel/SteinbergRankThree/Automorphic/GL3/ConverseTheorem/Weights/Statement.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [Statement/RankTwoEllipticCurves](RankTwoEllipticCurves.lean) → [Statement/Main](../AbelianVarieties/Statement/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

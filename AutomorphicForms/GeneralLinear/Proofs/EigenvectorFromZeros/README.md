@@ -16,17 +16,45 @@ One exit from this directory is [Approximation/MirabolicCentreCosets](Approximat
 
 [Approximation/MirabolicCentreCosets](Approximation/MirabolicCentreCosets.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation/MirabolicCentreCosets.lean](Approximation/MirabolicCentreCosets.lean#L12) at line 12
+## Statement of `Sd_zero`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → AdelicAnalysis.St_cmp → St_inv → MirabolicWeakApproximation → AutomorphicGluingAgreement := by
-~~~
+In this subtree, [JacobiTrudi.DeterminantBound](JacobiTrudi/DeterminantBound.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation/TwoPlacesOverOnePrime.lean](Approximation/TwoPlacesOverOnePrime.lean#L29) at line 29
+- $( t : \mathbb{N} \to R )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → EigenvectorFromZeros.St_two := by
-~~~
+The conclusion is
+
+$$
+\mathsf{JacobiTrudiDet} \thinspace t \thinspace ( 0 : \mathsf{Fin} \thinspace J \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sd_zero
+    (t : ℕ → R) :
+    JacobiTrudiDet t (0 : Fin J → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["DeterminantBound"]
+    m2["OperatorNorm"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[JacobiTrudi.Uniqueness](JacobiTrudi/Uniqueness.lean) · [JacobiTrudi.DeterminantBound](JacobiTrudi/DeterminantBound.lean) · [JacobiTrudi.OperatorNorm](JacobiTrudi/OperatorNorm.lean) · [JacobiTrudi.Main](JacobiTrudi/Main.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → Eigenvect
 | LocalZetaFunction | 9 | [BandIdentity/LogDeterminant](BandIdentity/LogDeterminant.lean) → [SatakeParameters/CosetValues](../LocalZetaFunction/SatakeParameters/CosetValues.lean) |
 | EisensteinSums | 8 | [Decay/Convolution](Decay/Convolution.lean) → [ArchimedeanKernel/Convolution](../EisensteinSums/ArchimedeanKernel/Convolution.lean) |
 | GammaMultiplicativity | 7 | [SatakeParameters/Nonzero](SatakeParameters/Nonzero.lean) → [LocalModels/Main](../GammaMultiplicativity/LocalModels/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

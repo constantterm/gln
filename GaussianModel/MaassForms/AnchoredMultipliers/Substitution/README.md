@@ -16,11 +16,48 @@ One exit from this directory is [SectionsPreimages](SectionsPreimages.lean), imp
 
 [Substitution/SectionsPreimages](SectionsPreimages.lean) → [Functions/Poles](../../Congruence/Functions/Poles.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionsPreimages.lean](SectionsPreimages.lean#L30) at line 30
+## Statement of `pow_le_preimage`
 
-~~~lean
-theorem sections_down {S} {U X : Ω.Sub Unit} {c : Cancel S ⊥ U} (m : T ∈ v.frames) (k : c.In v.const.toClass) (d : Disjoint T.sites (S ∪ c.new))
-~~~
+In this directory, [Substitution.SectionsPreimages](SectionsPreimages.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace Q : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
+
+- $( i : \mathsf{Indep} \thinspace f . \mathsf{graph} \thinspace Q )$
+
+The conclusion is
+
+$$
+Q . \mathsf{pow} \thinspace \iota \le f . \mathsf{preimage} \thinspace ( Q . \mathsf{pow} \thinspace \kappa )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_le_preimage
+    {Q : Ω.Sub Unit}
+    (i : Indep f.graph Q) :
+    Q.pow ι ≤ f.preimage (Q.pow κ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["SectionsPreimages"]
+    m2["Sections"]
+    m3["Poles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.Cancellation](../../RichFields/Cancellation.lean) · [Substitution.SectionsPreimages](SectionsPreimages.lean) · [Curve.Sections](../../Curve/Sections.lean) · [Functions.Poles](../../Congruence/Functions/Poles.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Congruence | 1 | [Substitution/SectionsPreimages](SectionsPreimages.lean) → [Functions/Poles](../../Congruence/Functions/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

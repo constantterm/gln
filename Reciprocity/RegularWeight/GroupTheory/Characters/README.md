@@ -16,17 +16,52 @@ One exit from this directory is [Division](Division.lean), imported by [Statemen
 
 [Characters/Division](Division.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Division.lean](Division.lean#L463) at line 463
+## Statement of `irr_dim`
 
-~~~lean
-theorem multisetEqOfPowerSumsEq_holds : MultisetEqOfPowerSumsEq := fun K _ _ s t hs ht h => MultisetPowerSums.multiset_eq_of_power_sums_eq₂ K s t hs ht h
-~~~
+In this directory, [Characters.Division](Division.lean#L240) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeparatePoints.lean](SeparatePoints.lean#L982) at line 982
+- $\lbrace \theta : \Gamma \to K \rbrace$
 
-~~~lean
-theorem pw (e : ℕ) (g : G) (hg : g ∈ Gal F) (q₀ : ℕ) (hq₀ : chO χ g = (q₀ : Ol p)) (h2 : 2 ≤ q₀) (Mp : ℕ → Fld)
-~~~
+- $( h : \theta \in \mathbf{N1} . \mathbf{N2} \thinspace K \thinspace \Gamma )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `IrreducibleCharacters`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , 1 \le d \land \theta \thinspace 1 = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma irr_dim
+    {θ : Γ → K}
+    (h : θ ∈ WeilDeligneTheory.IrreducibleCharacters K Γ) :
+    ∃ d : ℕ, 1 ≤ d ∧ θ 1 = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerNesbitt"]
+    m1["Division"]
+    m2["HeckeRingsGaloisPoints"]
+    m3["Statements"]
+    m4["CMFieldStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basics.BrauerNesbitt](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/BrauerNesbitt.lean) · [Characters.Division](Division.lean) · [LocalGlobalCompatibility.HeckeRingsGaloisPoints](../../Statements/LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) · [RayClassCharacters.Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) · [AutomorphyLifting.CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 2 | [Characters/Division](Division.lean) → [Semisimple/BlockSums](../../RepresentationTheory/Semisimple/BlockSums.lean) |
 | Assembly | 1 | [Characters/Division](Division.lean) → [Reciprocity/ChangeOfWeight](../../Assembly/Reciprocity/ChangeOfWeight.lean) |
 | ClassFieldTheory | 1 | [Characters/Division](Division.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

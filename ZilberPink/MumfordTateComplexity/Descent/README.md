@@ -16,17 +16,48 @@ One exit from this directory is [AdmissibleAlgebras](AdmissibleAlgebras.lean), i
 
 [Descent/AdmissibleAlgebras](AdmissibleAlgebras.lean) → [PeriodTheorem/Assembly](../PeriodTheorem/Assembly.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdmissibleAlgebras.lean](AdmissibleAlgebras.lean#L152) at line 152
+## Statement of `cong_iff`
 
-~~~lean
-theorem t4 (h2 : L2) (d1 : D1b) (f1 : MumfordTateComplexity.F1) : T4 := fun g M c 𝒯 b hM => by
-~~~
+In this directory, [Descent.Congruences](Congruences.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Congruences.lean](Congruences.lean#L96) at line 96
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem k1 : K1 := fun g u u' 𝔩 𝔩' h hc hr => by
-~~~
+- $\lbrace A \thinspace B : \mathsf{Mat} \thinspace g \thinspace \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Cong} \thinspace N \thinspace A \thinspace B \leftrightarrow \mathsf{red} \thinspace N \thinspace A = \mathsf{red} \thinspace N \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cong_iff
+    {N : ℕ}
+    {A B : Mat g ℤ} :
+    Cong N A B ↔ red N A = red N B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealSpans"]
+    m1["Congruences"]
+    m2["ConjugatePoints"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Descent.RealSpans](RealSpans.lean) · [Descent.Congruences](Congruences.lean) · [Descent.ConjugatePoints](ConjugatePoints.lean) · [PeriodTheorem.Assembly](../PeriodTheorem/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodTheorem | 6 | [Descent/AdmissibleAlgebras](AdmissibleAlgebras.lean) → [PeriodTheorem/Assembly](../PeriodTheorem/Assembly.lean) |
 | SiegelEffective | 1 | [Descent/AdmissibleAlgebras](AdmissibleAlgebras.lean) → [EffectiveComplexity/Descent](../../SiegelEffective/EffectiveComplexity/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

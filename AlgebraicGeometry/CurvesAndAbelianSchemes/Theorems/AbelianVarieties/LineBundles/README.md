@@ -16,17 +16,52 @@ One exit from this directory is [JacobianExistenceOfFiniteBySections](JacobianEx
 
 [LineBundles/JacobianExistenceOfFiniteBySections](JacobianExistenceOfFiniteBySections.lean) → [AbelianVarieties/MultiplicationOnCohomology](../../../../../Results/AllFields/AbelianVarieties/MultiplicationOnCohomology.lean) → [AbelianVarieties/Main](../../../../../Results/AllFields/AbelianVarieties/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianExistenceOfFiniteBySections.lean](JacobianExistenceOfFiniteBySections.lean#L2129) at line 2129
+## Statement of `mem_stab_iff`
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_isInvertible_finiteBySections
-~~~
+In this directory, [LineBundles.JacobianExistenceOfFiniteBySections](JacobianExistenceOfFiniteBySections.lean#L798) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianExtensionOverDiscreteValuationRing.lean](JacobianExtensionOverDiscreteValuationRing.lean#L2071) at line 2071
+- $\lbrace Z : \mathsf{Set} \thinspace X \rbrace$
 
-~~~lean
-theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_isInvertible_pullback_iso_of_isDiscreteValuationRing
-~~~
+- $( x : \mathsf{Pt} \thinspace t )$
+
+The conclusion is
+
+$$
+( \forall z : \mathsf{Pt} \thinspace t , \mathsf{pt} \thinspace z \in Z \leftrightarrow \mathsf{pt} \thinspace ( z \cdot x ) \in Z ) \leftrightarrow \mathsf{pt} \thinspace x \in C \thinspace t \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_stab_iff
+    {Z : Set X}
+    (x : Pt t) :
+    (∀ z : Pt t, pt z ∈ Z ↔ pt (z * x) ∈ Z) ↔ pt x ∈ C t Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubeSectionSupport"]
+    m1["JacobianExistence<br/>OfFiniteBySections"]
+    m2["GroupObject"]
+    m3["RelativeGroupLaw"]
+    m4["Multiplication<br/>OnCohomology"]
+    m5["AmpleLineBundle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LineBundles.CubeSectionSupport](CubeSectionSupport.lean) · [LineBundles.JacobianExistenceOfFiniteBySections](JacobianExistenceOfFiniteBySections.lean) · [AbelianSchemes.GroupObject](../../../Definitions/AbelianSchemes/GroupObject.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [AbelianVarieties.MultiplicationOnCohomology](../../../../../Results/AllFields/AbelianVarieties/MultiplicationOnCohomology.lean) · [NeronOggShafarevich.AmpleLineBundle](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/AmpleLineBundle.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectiveEmbedding | 6 | [LineBundles/CubeBasePointFree](CubeBasePointFree.lean) → [ProjectiveEmbedding/CubeFiniteBySections](../ProjectiveEmbedding/CubeFiniteBySections.lean) |
 | Polarisation | 4 | [LineBundles/JacobianFibreSectionsOfVeryAmple](JacobianFibreSectionsOfVeryAmple.lean) → [Polarisation/VeryAmpleVanishing](../Polarisation/VeryAmpleVanishing.lean) |
 | EndomorphismDegree | 3 | [LineBundles/JacobianExistenceOfFiniteBySections](JacobianExistenceOfFiniteBySections.lean) → [EndomorphismDegree/JacobianMultiplicationDegreeInvertible](../EndomorphismDegree/JacobianMultiplicationDegreeInvertible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

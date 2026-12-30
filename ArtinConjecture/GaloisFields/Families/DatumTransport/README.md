@@ -16,17 +16,52 @@ One exit from this directory is [LocalNormContinuity](LocalNormContinuity.lean),
 
 [DatumTransport/LocalNormContinuity](LocalNormContinuity.lean) → [InertTestFunctions/CentralTwistIntegrality](../../TraceFormula/InertTestFunctions/CentralTwistIntegrality.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalNormContinuity.lean](LocalNormContinuity.lean#L122) at line 122
+## Statement of `gal_iff`
 
-~~~lean
-theorem continuous_unitsMap_localIntegerNorm (e : LocalCorrespondence.Ext (LocalCorrespondence.lf v) (LocalCorrespondence.lf w)) : Continuous (Units.map (nmI e)) :=
-~~~
+In this directory, [DatumTransport.CyclicCompositum](CyclicCompositum.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicCompositum.lean](CyclicCompositum.lean#L143) at line 143
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGaloisProofs.rk_sk.pEx_holds : ArtinGaloisProofs.rk_sk.PEx := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingRange"]
+    m1["CyclicCompositum"]
+    m2["Splitting"]
+    m3["PlaceRepresentatives"]
+    m4["CoherentFamilies"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AxisArtinMap.EmbeddingRange](../../ClassFieldTheory/AxisArtinMap/EmbeddingRange.lean) · [DatumTransport.CyclicCompositum](CyclicCompositum.lean) · [AxisArtinMap.Splitting](../../ClassFieldTheory/AxisArtinMap/Splitting.lean) · [TotallyRealTower.PlaceRepresentatives](../../NumberFields/TotallyRealTower/PlaceRepresentatives.lean) · [SystemOverGroundFields.CoherentFamilies](../SystemOverGroundFields/CoherentFamilies.lean) · [DatumExtension.Main](../DatumExtension/Main.lean)
 
 ## Files here
 
@@ -70,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [DatumTransport/LocalNormContinuity](LocalNormContinuity.lean) → [IntegralFactorisation/LocalContinuity](../../Adeles/IntegralFactorisation/LocalContinuity.lean) |
 | EtaleSmoothness | 1 | [DatumTransport/NormUniqueness](NormUniqueness.lean) → [EtaleSmoothness/PowersAreNorms](../EtaleSmoothness/PowersAreNorms.lean) |
 | SplitWeightSpace | 1 | [DatumTransport/LocalNormContinuity](LocalNormContinuity.lean) → [SplitWeightSpace/NormInvariance](../SplitWeightSpace/NormInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

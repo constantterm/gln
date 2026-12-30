@@ -16,17 +16,47 @@ One exit from this directory is [Quotient](Quotient.lean), imported by [LinearMe
 
 [PrincipalSeries/Quotient](Quotient.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Quotient.lean](Quotient.lean#L91) at line 91
+## Statement of `card_blk`
 
-~~~lean
-theorem quoPS_holds : ArtinGalois.Fam.QuotientOfPrincipalSeries := by
-~~~
+In this directory, [PrincipalSeries.UnlinkedIrreducible](UnlinkedIrreducible.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleMonodromyZero.lean](IrreducibleMonodromyZero.lean#L113) at line 113
+- $( i : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem ArtinGalois.PrincipalSeriesJacquet.irreducibleMonodromyZero_holds : ArtinGalois.PrincipalSeriesJacquet.PrincipalSeriesMonodromyZero := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( ( \mathsf{borel} \thinspace n ) . B \thinspace i ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_blk
+    (i : Fin n) :
+    Fintype.card ((borel n).B i) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnlinkedPrincipalSeries"]
+    m1["UnlinkedIrreducible"]
+    m2["WeightMonodromyVariants"]
+    m3["GenericUnlinked"]
+    m4["Series"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Iwahori.UnlinkedPrincipalSeries](../../../../Functoriality/SmallRank/PadicGroups/Iwahori/UnlinkedPrincipalSeries.lean) · [PrincipalSeries.UnlinkedIrreducible](UnlinkedIrreducible.lean) · [AutomorphyLifting.WeightMonodromyVariants](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/WeightMonodromyVariants.lean) · [PrincipalSeries.GenericUnlinked](GenericUnlinked.lean) · [Downward.Series](../../../AllFields/EveryField/MainConjecture/Descent/Downward/Series.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 6 | [PrincipalSeries/IrreducibleMonodromyZero](IrreducibleMonodromyZero.lean) → [LocalComponents/PrincipalSeriesLevel](../../../SolubleLayers/AutomorphicForms/LocalComponents/PrincipalSeriesLevel.lean) |
 | AllFields | 1 | [PrincipalSeries/UnlinkedIrreducible](UnlinkedIrreducible.lean) → [Downward/Series](../../../AllFields/EveryField/MainConjecture/Descent/Downward/Series.lean) |
 | BorelCoinvariants | 1 | [PrincipalSeries/JacquetImage](JacquetImage.lean) → [BorelCoinvariants/DiagonalAction](../BorelCoinvariants/DiagonalAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Alg
 
 [Fan/Main](Main.lean) → [Algebraicity/Main](../Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `mem_window`
 
-~~~lean
-theorem hasFans {Z : GaussianFoundations.Flow} (S : Stage L Z) (Γ : Gauss C) (K : Cells S.Θ.primes G) [Terms L K] : HasFans (marked Γ K) :=
-~~~
+In this directory, [Fan.TowerParameters](TowerParameters.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( p : \mathsf{Nat} . \mathsf{Primes} )$
 
-~~~lean
-structure IsFan (n t k : ℕ) (L Δ : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+p . 1 \in \mathsf{window} \thinspace x \leftrightarrow x \le \mathsf{log} \thinspace p \land \mathsf{log} \thinspace p \le x + 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_window
+    (p : Nat.Primes) :
+    p.1 ∈ window x ↔ x ≤ log p ∧ log p ≤ x + 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WindowComparison"]
+    m1["TowerParameters"]
+    m2["RootsStatement"]
+    m3["Transfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Fan.WindowComparison](WindowComparison.lean) · [Fan.TowerParameters](TowerParameters.lean) · [Existence.RootsStatement](../Existence/RootsStatement.lean) · [Fan.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverLaws | 1 | [Fan/Defs](Defs.lean) → [CoverLaws/Defs](../CoverLaws/Defs.lean) |
 | Main.lean | 1 | [Fan/Main](Main.lean) → [Algebraicity/Main](../Main.lean) |
 | Noise | 1 | [Fan/Defs](Defs.lean) → [Noise/Fans](../Noise/Fans.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

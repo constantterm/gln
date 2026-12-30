@@ -16,17 +16,50 @@ One exit from this directory is [DecompositionGroupAction](DecompositionGroupAct
 
 [HyperellipticJacobian/DecompositionGroupAction](DecompositionGroupAction.lean) → [Tower/SectionsActionCocycle](../CurvesGoodReduction/Tower/SectionsActionCocycle.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DecompositionGroupAction.lean](DecompositionGroupAction.lean#L154) at line 154
+## Statement of `place_comap_valuation_lt_one_iff`
 
-~~~lean
-theorem quadraticRootsNoRelationOffAntidiagonal_stages (p : ℕ) {Y : Type} {pt : ℕ → Y} (hc : ∀ i, IsCocycle α (c i))
-~~~
+In this subtree, [BaseChange.ClassMap](BaseChange/ClassMap.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussValuation/Main.lean](GaussValuation/Main.lean#L17) at line 17
+- $( V^{\prime} : B . \mathsf{HPlace} \thinspace \mathsf{Om}^{\prime} \thinspace F^{\prime} )$
 
-~~~lean
-theorem existsGaussValuationRing_holds : ExistsGaussValuationRing.{u} := by
-~~~
+- $( a : F )$
+
+The conclusion is
+
+$$
+( V^{\prime} . 1 . \mathsf{comap} \thinspace \varphi ) . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow V^{\prime} . 1 . \mathsf{valuation} \thinspace ( \varphi \thinspace a ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_comap_valuation_lt_one_iff
+    (V' : B.HPlace Om' F')
+    (a : F) :
+    (V'.1.comap φ).valuation a < 1 ↔ V'.1.valuation (φ a) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["ClassMap"]
+    m2["MemLp"]
+    m3["ChartAtInfinity"]
+    m4["TorsionAtAlgebraicPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.Classes](BaseChange/Classes.lean) · [BaseChange.ClassMap](BaseChange/ClassMap.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [HyperellipticOctic.ChartAtInfinity](../Curves/Curves/HyperellipticOctic/ChartAtInfinity.lean) · [HyperellipticPicardDivisibility.TorsionAtAlgebraicPoints](../Curves/Curves/HyperellipticPicardDivisibility/TorsionAtAlgebraicPoints.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 8 | [GaussValuation/Main](GaussValuation/Main.lean) → [HyperellipticReduction/Main](../Curves/Curves/HyperellipticReduction/Main.lean) |
 | FunctionFields | 6 | [KernelPoints/Charts](KernelPoints/Charts.lean) → [LocalDisc/BasePointExistence](../FunctionFields/LocalDisc/BasePointExistence.lean) |
 | CurvesGoodReduction | 2 | [HyperellipticJacobian/DecompositionGroupAction](DecompositionGroupAction.lean) → [Tower/SectionsActionCocycle](../CurvesGoodReduction/Tower/SectionsActionCocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

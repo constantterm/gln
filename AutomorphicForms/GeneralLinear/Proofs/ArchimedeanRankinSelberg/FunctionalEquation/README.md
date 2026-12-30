@@ -16,17 +16,48 @@ One exit from this directory is [ConvolutionRemoval](ConvolutionRemoval.lean), i
 
 [FunctionalEquation/ConvolutionRemoval](ConvolutionRemoval.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvolutionRemoval.lean](ConvolutionRemoval.lean#L10) at line 10
+## Statement of `shiftList_zero`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.UnitsIntegralIsHaar → ArchimedeanWhittakerIntegrals.UnitsConvolutionRules → ArchimedeanWhittakerI…
-~~~
+In this directory, [FunctionalEquation.WhittakerFunctions](WhittakerFunctions.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleIntegrability.lean](DoubleIntegrability.lean#L47) at line 47
+- $( L : \mathsf{List} \thinspace \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → GLProductIntegralConvergence := by
-~~~
+- $( \mathsf{hL} : L . \mathsf{length} = n )$
+
+The conclusion is
+
+$$
+\mathsf{auxiliaryItem}_{4} \thinspace L \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{C} ) = L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shiftList_zero
+    (L : List CharacterEntry)
+    (hL : L.length = n) :
+    auxiliaryItem₄ L (0 : Fin n → ℂ) = L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Products"]
+    m1["WhittakerFunctions"]
+    m2["Determinant"]
+    m3["AveragedIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionalEquation.Products](Products.lean) · [FunctionalEquation.WhittakerFunctions](WhittakerFunctions.lean) · [LastRowIntegration.Determinant](../../ArchimedeanParameters/LastRowIntegration/Determinant.lean) · [Archimedean.AveragedIntegral](../../SphericalVectors/Archimedean/AveragedIntegral.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [FunctionalEquation/TwoBlockDomination](TwoBlockDomination.lean) → [ArchimedeanGodementJacquet/KernelPart03](../../ArchimedeanModels/LFunctions/ArchimedeanGodementJacquet/KernelPart03.lean) |
 | HaarMeasures | 1 | [FunctionalEquation/ScalarMultiples](ScalarMultiples.lean) → [HaarMeasures/IwasawaCoordinates](../HaarMeasures/IwasawaCoordinates.lean) |
 | IwasawaBounds | 1 | [FunctionalEquation/Products](Products.lean) → [IwasawaBounds/HeightInequalities](../IwasawaBounds/HeightInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

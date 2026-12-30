@@ -16,17 +16,52 @@ One exit from this directory is [DerivativeOnFunctions](DerivativeOnFunctions.le
 
 [SenOperatorOnFunctions/DerivativeOnFunctions](DerivativeOnFunctions.lean) → [HomologyCharacter/SplitCase](../HomologyCharacter/SplitCase.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DerivativeOnFunctions.lean](DerivativeOnFunctions.lean#L9) at line 9
+## Statement of `extendByZero_one_mul_left`
 
-~~~lean
-def Dat {X I : Type} [Fintype I] [DecidableEq I] (a : padicInertiaSubgroup p → X → X) (H : Subgroup (padicInertiaSubgroup p))
-~~~
+In this subtree, [OrderOne.ExtensionByZero](OrderOne/ExtensionByZero.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenOperatorExistence/Main.lean](SenOperatorExistence/Main.lean#L9) at line 9
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem ext_main : AuxiliaryIntermediateStatement p := by
-~~~
+- $( q : F )$
+
+The conclusion is
+
+$$
+\forall v \in V , \forall y , \mathsf{xt} \thinspace p \thinspace V \thinspace q \thinspace 1 \thinspace ( v \cdot y ) = \mathsf{xt} \thinspace p \thinspace V \thinspace q \thinspace 1 \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem extendByZero_one_mul_left
+    (V : Subgroup F)
+    (q : F) :
+    ∀ v ∈ V, ∀ y, xt p V q 1 (v * y) = xt p V q 1 y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetStabiliser"]
+    m1["OrderOne.ExtensionByZero"]
+    m2["TwistedDifferences"]
+    m3["WeightFrames.<br/>ExtensionByZero"]
+    m4["WeightVectorExtension"]
+    m5["ClosedGroupHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OrderOne.CosetStabiliser](OrderOne/CosetStabiliser.lean) · [OrderOne.ExtensionByZero](OrderOne/ExtensionByZero.lean) · [Assembly.TwistedDifferences](Assembly/TwistedDifferences.lean) · [WeightFrames.ExtensionByZero](WeightFrames/ExtensionByZero.lean) · [OrderOne.WeightVectorExtension](OrderOne/WeightVectorExtension.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 11 | [SenOperatorOnFunctions/DerivativeOnFunctions](DerivativeOnFunctions.lean) → [HomologyCharacter/SplitCase](../HomologyCharacter/SplitCase.lean) |
 | AllJets | 10 | [Assembly/LinearAlgebra](Assembly/LinearAlgebra.lean) → [LevelVanishing/Main](../AllJets/LevelVanishing/Main.lean) |
 | ClosedSurfaceGroups | 10 | [Assembly/Part01](Assembly/Part01.lean) → [ModuleJets/AugmentationPowerFinite](../ClosedSurfaceGroups/ModuleJets/AugmentationPowerFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

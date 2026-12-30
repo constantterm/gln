@@ -16,17 +16,49 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [Words/Charac
 
 [BlockLift/Blocks](Blocks.lean) → [Characters/BlockCharacter](../../../../NumberFields/AllDegrees/Words/Characters/BlockCharacter.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L149) at line 149
+## Statement of `tw_add`
 
-~~~lean
-theorem Blk.coeff_chr_sub (h : Blk p F D n) (hc : IsArtinHasseCoeff p c) (β : Var dep) (hl : 0 < dep β.1.1) :
-~~~
+In this directory, [BlockLift.Factors](Factors.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factors.lean](Factors.lean#L178) at line 178
+- $( I \thinspace J : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem coeff_prod_fac_sub (hc : IsArtinHasseCoeff p c) (hp : (p : A) = 0) (hR : AddRel R)
-~~~
+The conclusion is
+
+$$
+\mathsf{tw} \thinspace p \thinspace ( I + J ) = \mathsf{tw} \thinspace p \thinspace I + \mathsf{tw} \thinspace p \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_add
+    (I J : Mon dep) :
+    tw p (I + J) = tw p I + tw p J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families"]
+    m1["Factors"]
+    m2["Pairing"]
+    m3["CharacterFactorization"]
+    m4["Blocks"]
+    m5["ArtinHasseFactor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockLift.Families](Families.lean) · [BlockLift.Factors](Factors.lean) · [BlockLift.Pairing](Pairing.lean) · [WittPolynomials.CharacterFactorization](../CharacterFactorization.lean) · [BlockLift.Blocks](Blocks.lean) · [Characters.ArtinHasseFactor](../../../../NumberFields/AllDegrees/Words/Characters/ArtinHasseFactor.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 2 | [BlockLift/Blocks](Blocks.lean) → [Characters/BlockCharacter](../../../../NumberFields/AllDegrees/Words/Characters/BlockCharacter.lean) |
 | GeneratorLift.lean | 1 | [BlockLift/Transfer](Transfer.lean) → [WittPolynomials/GeneratorLift](../GeneratorLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

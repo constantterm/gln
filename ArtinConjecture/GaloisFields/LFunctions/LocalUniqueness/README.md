@@ -16,17 +16,49 @@ One exit from this directory is [Corollary](Corollary.lean), imported by [Linear
 
 [LocalUniqueness/Corollary](Corollary.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corollary.lean](Corollary.lean#L6) at line 6
+## Statement of `one_lt_q`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessRestated.locUniqP_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessRestated.LocUniqP :=
-~~~
+In this directory, [LocalUniqueness.InertComparison](InertComparison.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessOfSpecial.locUniqQ_holds : ArtinGalois.AutomorphicHeckeAnalysis.LocalUniquenessOfSpecial.LocUniqQ := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+1 \lt x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_q
+    (x : LocalCorrespondence.LF) :
+    1 < x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LambdaNonzero"]
+    m1["InertComparison"]
+    m2["PolynomialRelations"]
+    m3["UnitaryCentralCharacter"]
+    m4["SplitComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalUniqueness.LambdaNonzero](LambdaNonzero.lean) · [LocalUniqueness.InertComparison](InertComparison.lean) · [LocalUniqueness.PolynomialRelations](PolynomialRelations.lean) · [LocalIdentity.UnitaryCentralCharacter](../../PadicGroups/LocalIdentity/UnitaryCentralCharacter.lean) · [LocalUniqueness.SplitComparison](SplitComparison.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalUniqueness/Corollary](Corollary.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

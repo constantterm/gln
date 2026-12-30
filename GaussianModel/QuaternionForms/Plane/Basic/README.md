@@ -16,17 +16,48 @@ One exit from this directory is [DirectIntegral](DirectIntegral.lean), imported 
 
 [Basic/DirectIntegral](DirectIntegral.lean) → [ThickDiagonal/Equations](../../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DirectIntegral.lean](DirectIntegral.lean#L273) at line 273
+## Statement of `Moderate.poleAt_bounded`
 
-~~~lean
-theorem HasDirectIntegralInMeasure.len_eq (h : HasDirectIntegralInMeasure u a) (i : ∀ V, 0 ≤ v (u V)) : len (directIntegralInMeasure u a) = ∫⁻ y, len (a y) ∂u.law := by
-~~~
+In this directory, [Basic.Functions](Functions.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Functions.lean](Functions.lean#L224) at line 224
+- $( h : \mathsf{Moderate} \thinspace A )$
 
-~~~lean
-theorem exists_hull_of_continuous (h : ContinuousOn (fun y => toMeas (a y)) U) :
-~~~
+- $( s : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall a \in A , \mathsf{poleAt} \thinspace s \thinspace a \le . \mathsf{ofReal} \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moderate.poleAt_bounded
+    (h : Moderate A)
+    (s : ℝ) :
+    ∃ C : ℝ, ∀ a ∈ A, poleAt s a ≤ .ofReal C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarsAndSpots"]
+    m1["Functions"]
+    m2["Results"]
+    m3["DirectIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Basic.ScalarsAndSpots](ScalarsAndSpots.lean) · [Basic.Functions](Functions.lean) · [GenericMaps.Results](../../ValuedField/GenericMaps/Results.lean) · [Basic.DirectIntegral](DirectIntegral.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [Basic/DirectIntegral](DirectIntegral.lean) → [ThickDiagonal/Equations](../../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

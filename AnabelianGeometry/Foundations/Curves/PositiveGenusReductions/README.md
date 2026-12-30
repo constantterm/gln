@@ -16,17 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [Valu
 
 [PositiveGenusReductions/Statements](Statements.lean) → [AbelianLayerFibre/Statements](../../Valuations/AbelianLayerFibre/Statements.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L62) at line 62
+## Statement of `trans`
 
-~~~lean
-theorem ringOverBase_comm {k₁ L A : Type} [Field k₁] [Field L] [Algebra k₁ L] [Field A] [Algebra L A]
-~~~
+In this directory, [PositiveGenusReductions.DecompositionLemmas](DecompositionLemmas.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L22) at line 22
+- $( N : \mathbf{N1} \thinspace L \thinspace ( \mathsf{twT} \thinspace k_{1} \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) ) )$
 
-~~~lean
-theorem grdOne2R4Fin_fin {k₁ F : Type} [Field k₁] [Field F] (ι : k₁ →+* F) (O : ValuationSubring k₁)
-~~~
+- $( W \thinspace W^{\prime} : \mathbf{N2} \thinspace ( \mathsf{twT} \thinspace k_{1} \thinspace L \thinspace A \thinspace l \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace S ) ) )$
+
+- $( h : W . \mathsf{comap} \thinspace N . \mathsf{val} . \mathsf{toRingHom} = W^{\prime} . \mathsf{comap} \thinspace N . \mathsf{val} . \mathsf{toRingHom} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists \rho \in \mathsf{grdOneH} \thinspace N , \forall y , \rho \thinspace y \in W^{\prime} \leftrightarrow y \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trans
+    (N : IntermediateField L (twT k₁ L A l (Set.range S)))
+    (W W' : ValuationSubring (twT k₁ L A l (Set.range S)))
+    (h : W.comap N.val.toRingHom = W'.comap N.val.toRingHom) :
+    ∃ ρ ∈ grdOneH N, ∀ y, ρ y ∈ W' ↔ y ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transitivity"]
+    m1["DecompositionLemmas"]
+    m2["GaloisOverBase"]
+    m3["LayerSubgroups"]
+    m4["DecompositionConjugacy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisExtensions.Transitivity](../Valuations/GaloisExtensions/Transitivity.lean) · [PositiveGenusReductions.DecompositionLemmas](DecompositionLemmas.lean) · [TowerGaloisGroup.GaloisOverBase](../../FundamentalGroups/TowerGaloisGroup/GaloisOverBase.lean) · [GoodReductionRankOne.LayerSubgroups](../GoodReductionRankOne/LayerSubgroups.lean) · [PositiveGenusReductions.DecompositionConjugacy](DecompositionConjugacy.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 5 | [PositiveGenusReductions/Statements](Statements.lean) → [AbelianLayerFibre/Statements](../../Valuations/AbelianLayerFibre/Statements.lean) |
 | Assembly | 3 | [PositiveGenusReductions/DecompositionConjugacy](DecompositionConjugacy.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | KummerGenus | 1 | [PositiveGenusReductions/Finiteness](Finiteness.lean) → [KummerGenus/RootStatements](../KummerGenus/RootStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

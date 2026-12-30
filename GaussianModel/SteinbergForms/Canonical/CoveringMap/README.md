@@ -16,17 +16,49 @@ One exit from this directory is [WidthPullback](WidthPullback.lean), imported by
 
 [CoveringMap/WidthPullback](WidthPullback.lean) → [Fibres/WidthPullback](../../Crossing/Fibres/WidthPullback.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WidthPullback.lean](WidthPullback.lean#L111) at line 111
+## Statement of `tail_add`
 
-~~~lean
-theorem Covering.Joined.eq [S.Smooth] {v : S.Var} {K : Fin 2 → Lin} [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)] {Y : ∀ i, Fibre n (K i)} {𝒜 : Annulus Y}
-~~~
+In this directory, [CoveringMap.BoundedFunctions](BoundedFunctions.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicReading.lean](AlgebraicReading.lean#L145) at line 145
+- $( t )$
 
-~~~lean
-theorem Spanning.reads (h : Spanning 𝒴.Y A) (u : U.Countable) (d : Disjoint L.sites U) (o : ∀ i y, On U (A i y)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tail} \thinspace t \thinspace ( f + g ) \le \mathsf{tail} \thinspace t \thinspace g + \mathsf{tail} \thinspace t \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_add
+    (t) :
+    tail t (f + g) ≤ tail t g + tail t f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicReading"]
+    m1["BoundedFunctions"]
+    m2["FunctionSequenceRing"]
+    m3["Defs"]
+    m4["StretchedReading"]
+    m5["Convergence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoveringMap.AlgebraicReading](AlgebraicReading.lean) · [CoveringMap.BoundedFunctions](BoundedFunctions.lean) · [CoveringMap.FunctionSequenceRing](FunctionSequenceRing.lean) · [Sections.Defs](../../Crossing/Sections/Defs.lean) · [CoveringMap.StretchedReading](StretchedReading.lean) · [LimitComparison.Convergence](../LimitComparison/Convergence.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 4 | [CoveringMap/ChartsOnLimitFibres](ChartsOnLimitFibres.lean) → [Separation/LimitKernels](../Separation/LimitKernels.lean) |
 | Crossing | 3 | [CoveringMap/WidthPullback](WidthPullback.lean) → [Fibres/WidthPullback](../../Crossing/Fibres/WidthPullback.lean) |
 | RationalModel | 3 | [CoveringMap/ChowWeights](ChowWeights.lean) → [RationalModel/ModelsFromPurity](../RationalModel/ModelsFromPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

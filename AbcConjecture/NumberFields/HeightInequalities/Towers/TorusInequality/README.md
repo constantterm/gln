@@ -16,17 +16,47 @@ One exit from this directory is [PowerSeriesRoot](PowerSeriesRoot.lean), importe
 
 [TorusInequality/PowerSeriesRoot](PowerSeriesRoot.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PowerSeriesRoot.lean](PowerSeriesRoot.lean#L29) at line 29
+## Statement of `subst_generic`
 
-~~~lean
-theorem seriesRoot : SeriesRoot := by
-~~~
+In this directory, [TorusInequality.Torus](Torus.lean#L105) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L379) at line 379
+- $( i : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem torusOf : TorusOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{subst} \thinspace ( \mathsf{coeffs} \thinspace \rho ) \thinspace ( \mathsf{generic} \thinspace \rho \thinspace i ) = \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{castRingHom} \thinspace \mathbb{Q} ) \thinspace ( \rho \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma subst_generic
+    (i : Fin r) :
+    subst (coeffs ρ) (generic ρ i) = map (Int.castRingHom ℚ) (ρ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceClasses"]
+    m1["Torus"]
+    m2["TorusInequality02"]
+    m3["Main"]
+    m4["TorusInequality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TorusDescent.PlaceClasses](../../../TorusDescent/PlaceClasses.lean) · [TorusInequality.Torus](Torus.lean) · [RelativeDiscriminant.TorusInequality02](../../../RelativeDiscriminant/TorusInequality02.lean) · [RelativeDiscriminant.Main](../../../RelativeDiscriminant/Main.lean) · [RelativeDiscriminant.TorusInequality](../../../RelativeDiscriminant/TorusInequality.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RelativeDiscriminant | 2 | [TorusInequality/PowerSeriesRoot](PowerSeriesRoot.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

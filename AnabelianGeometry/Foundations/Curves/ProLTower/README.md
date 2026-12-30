@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ProLTower/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `mem_fixingGroup_iff`
 
-~~~lean
-theorem nonIsotrivialCurveStatement_of_tower (hT : TowerPairProperty) (hG : PadicSections.G.GaloisTowerGroupIsProL) (hU : PadicSections.G.TowerUnramifiedOutside) (hK2 : PadicSections.G.TowerKummerTheory)
-~~~
+In this directory, [ProLTower.FixingFunctionField](FixingFunctionField.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterClause.lean](ParameterClause.lean#L19) at line 19
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem levelParametersPreserved_of (hG : PadicSections.G.GaloisTowerGroupIsProL) (hU : PadicSections.G.TowerUnramifiedOutside) : LevelParametersPreserved := by
-~~~
+- $\lbrace F_{0} : \mathsf{Subfield} \thinspace F \rbrace$
+
+- $( \sigma : \mathsf{RingAut} \thinspace ( \mathsf{TT} \thinspace k \thinspace A \thinspace F \thinspace l ) )$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{PiG} \thinspace k \thinspace A \thinspace l \thinspace F_{0} \leftrightarrow \forall x \in F_{0} , \sigma \thinspace ( \mathsf{aT} \thinspace k \thinspace A \thinspace l \thinspace x ) = \mathsf{aT} \thinspace k \thinspace A \thinspace l \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixingGroup_iff
+    {l : ℕ}
+    {F₀ : Subfield F}
+    (σ : RingAut (TT k A F l)) :
+    σ ∈ PiG k A l F₀ ↔ ∀ x ∈ F₀, σ (aT k A l x) = aT k A l x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CriterionStatement"]
+    m1["FixingFunctionField"]
+    m2["FirstTower"]
+    m3["ConstantsMap"]
+    m4["GenusClause"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProLTower.CriterionStatement](CriterionStatement.lean) · [ProLTower.FixingFunctionField](FixingFunctionField.lean) · [ProLTower.FirstTower](FirstTower.lean) · [ProLTower.ConstantsMap](ConstantsMap.lean) · [ProLTower.GenusClause](GenusClause.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ProLTower/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

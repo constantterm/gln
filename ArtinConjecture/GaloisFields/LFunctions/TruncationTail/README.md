@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TruncationTail/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `one_mem_lengthFiltration`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pt.xTail_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pt.ContourShiftTailInput :=
-~~~
+In this directory, [TruncationTail.PoleCrossing](PoleCrossing.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegratedBound.lean](IntegratedBound.lean#L13) at line 13
+- $( W : \mathbf{N1} \thinspace B )$
 
-~~~lean
-theorem tailBound_holds : TailIntegrandsIntegrable := by
-~~~
+- $( i : W . \mathsf{Fam} )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`.
+
+The conclusion is
+
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_lengthFiltration
+    (W : TowerWithFamilies B)
+    (i : W.Fam) :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelNumerator"]
+    m1["PoleCrossing"]
+    m2["CoefficientBound"]
+    m3["Path"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TruncationTail.KernelNumerator](KernelNumerator.lean) · [TruncationTail.PoleCrossing](PoleCrossing.lean) · [TruncationTail.CoefficientBound](CoefficientBound.lean) · [TruncationTail.Path](Path.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TruncationTail/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

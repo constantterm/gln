@@ -16,17 +16,51 @@ One exit from this directory is [LevelChangeMap](LevelChangeMap.lean), imported 
 
 [IntegralDuality/LevelChangeMap](LevelChangeMap.lean) → [BaseChange/QuadraticCuspidal](../../AutomorphicForms/BaseChange/QuadraticCuspidal.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelChangeMap.lean](LevelChangeMap.lean#L752) at line 752
+## Statement of `cl_surj`
 
-~~~lean
-theorem leib (hC : CupLaw) (hE : Elem) (A : Rep.{0} (ZMod (p ^ k)) Γ) {a b n : ℕ} (e1 : a + 1 + b = n)
-~~~
+In this directory, [IntegralDuality.SquareZeroRing](SquareZeroRing.lean#L684) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CupProductLeibniz.lean](CupProductLeibniz.lean#L990) at line 990
+- $( x : \mathsf{groupHomology} \thinspace ( \mathsf{Rep} . \mathsf{of} \thinspace ( \mathsf{Top} . \mathsf{finRho} \thinspace S \thinspace \rho ) ) \thinspace 0 )$
 
-~~~lean
-theorem cupLaw : CupLaw := by
-~~~
+Here $\mathbf{N1}$ denotes `zerothHomologyClass`.
+
+The conclusion is
+
+$$
+\exists m , \mathbf{N1} \thinspace \rho \thinspace m = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_surj
+    (x : groupHomology (Rep.of (Top.finRho S ρ)) 0) :
+    ∃ m, zerothHomologyClass ρ m = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelChangeMap"]
+    m1["SquareZeroRing"]
+    m2["CupProductLeibniz"]
+    m3["CochainAnnihilation"]
+    m4["PerfectPairing<br/>CharacterModule"]
+    m5["ChainComplexComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralDuality.LevelChangeMap](LevelChangeMap.lean) · [IntegralDuality.SquareZeroRing](SquareZeroRing.lean) · [IntegralDuality.CupProductLeibniz](CupProductLeibniz.lean) · [IntegralDuality.CochainAnnihilation](CochainAnnihilation.lean) · [IntegralDuality.PerfectPairingCharacterModule](PerfectPairingCharacterModule.lean) · [FiniteType.ChainComplexComparison](../FiniteType/ChainComplexComparison.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 6 | [IntegralDuality/CochainAnnihilation](CochainAnnihilation.lean) → [KernelOperators/Convolution](../../HeckeAlgebras/KernelOperators/Convolution.lean) |
 | FiniteType | 4 | [IntegralDuality/LevelChangeMap](LevelChangeMap.lean) → [FiniteType/ChainComplexComparison](../FiniteType/ChainComplexComparison.lean) |
 | SiegelStratum | 2 | [IntegralDuality/LevelChangeMap](LevelChangeMap.lean) → [SiegelStratum/Towers](../SiegelStratum/Towers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

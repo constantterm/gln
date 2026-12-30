@@ -16,17 +16,44 @@ One exit from this directory is [RanksOneAndTwo](RanksOneAndTwo.lean), imported 
 
 [CuspidalSpectrum/RanksOneAndTwo](RanksOneAndTwo.lean) → [Correspondence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RanksOneAndTwo.lean](RanksOneAndTwo.lean#L79) at line 79
+## Statement of `mem_sublattices_zero`
 
-~~~lean
-theorem represents_low {L : Lin} [World L] [Integers.Large L] (h : Equipped L) (Θ : Integers.Theta L) {n}
-~~~
+In this directory, [CuspidalSpectrum.Tamagawa](Tamagawa.lean#L77) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem exists_form {k : Type} [Field k] [NumberField k] [IsImaginaryQuadratic k] {F : Forms k} (K : F.SatisfiesClassicalTheorems) {n : ℕ} (two : 2 ≤ n)
-~~~
+$$
+A \in \mathsf{subs} \thinspace 0 \thinspace B \leftrightarrow A = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_sublattices_zero :
+    A ∈ subs 0 B ↔ A = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StandardL<br/>Function.Tamagawa"]
+    m1["Cuspidal<br/>Spectrum.Tamagawa"]
+    m2["HeckeSatakeComparison"]
+    m3["Projection"]
+    m4["EulerProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[StandardLFunction.Tamagawa](../../../SteinbergForms/Automorphic/StandardLFunction/Tamagawa.lean) · [CuspidalSpectrum.Tamagawa](Tamagawa.lean) · [CuspidalSpectrum.HeckeSatakeComparison](HeckeSatakeComparison.lean) · [CuspidalSpectrum.Projection](Projection.lean) · [EulerProduct.EulerProduct](../../../AllRanks/Zeta/EulerProduct/EulerProduct.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [CuspidalSpectrum/Main](Main.lean) → [Correspondence/Main](../Main.lean) |
 | AutomorphicForms | 1 | [CuspidalSpectrum/RanksOneAndTwo](RanksOneAndTwo.lean) → [RankTwo/LowRank](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/RankTwo/LowRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

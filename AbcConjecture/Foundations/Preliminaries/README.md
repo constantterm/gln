@@ -16,17 +16,47 @@ One exit from this directory is [DefinableSubmodules/Calculus](DefinableSubmodul
 
 [DefinableSubmodules/Calculus](DefinableSubmodules/Calculus.lean) → [Heights/RationalMatrixIndex](../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/Heights/RationalMatrixIndex.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DefinableSubmodules/Calculus.lean](DefinableSubmodules/Calculus.lean#L142) at line 142
+## Statement of `off_iff`
 
-~~~lean
-theorem map_le_inf_comap (U : ι → M.Sub Unit) (j : ι) : (U j).map (selectionMatrix₂ R fun _ => j).transpose ≤
-~~~
+In this subtree, [ProbabilityLemmas.Support](ProbabilityLemmas/Support.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DefinableSubmodules/Elements.lean](DefinableSubmodules/Elements.lean#L58) at line 58
+- $\lbrace \omega \thinspace \omega^{\prime} : \mathsf{Omega} \thinspace N \rbrace$
 
-~~~lean
-theorem eq_of_isEmpty [IsEmpty ι] (A B : M.Sub ι) : A = B :=
-~~~
+The conclusion is
+
+$$
+\mathsf{off} \thinspace I \thinspace \omega \thinspace \omega^{\prime} \leftrightarrow \forall n \notin I , \omega \thinspace n = \omega^{\prime} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem off_iff
+    {ω ω' : Omega N} :
+    off I ω ω' ↔ ∀ n ∉ I, ω n = ω' n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationModel"]
+    m1["Support"]
+    m2["Local"]
+    m3["EvenCover"]
+    m4["Bits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Models.FiltrationModel](../Models/FiltrationModel.lean) · [ProbabilityLemmas.Support](ProbabilityLemmas/Support.lean) · [Tiling.Local](Tiling/Local.lean) · [Tiling.EvenCover](../Tiling/EvenCover.lean) · [BinaryApproximation.Bits](../Places/BinaryApproximation/Bits.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ theorem eq_of_isEmpty [IsEmpty ι] (A B : M.Sub ι) : A = B :=
 | HarderNarasimhan | 95 | [Filtrations/Associativity](Filtrations/Associativity.lean) → [FrobeniusContact/ContactLowerBound](../HarderNarasimhan/FrobeniusContact/ContactLowerBound.lean) |
 | NumberFields | 70 | [DefinableSubmodules/RelativeLengthModular](DefinableSubmodules/RelativeLengthModular.lean) → [Collision/Comparator](../../NumberFields/AllDegrees/Laws/Collision/Comparator.lean) |
 | HadamardValuedLattices | 40 | [Filtrations/LayerCake](Filtrations/LayerCake.lean) → [HadamardValuedLattices/FiltrationGradings](../HadamardValuedLattices/FiltrationGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

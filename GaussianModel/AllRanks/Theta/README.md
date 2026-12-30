@@ -16,17 +16,49 @@ One exit from this directory is [SecondLeg](SecondLeg.lean), imported by [AllRan
 
 [Theta/SecondLeg](SecondLeg.lean) → [Units/SecondLegKernels](../Units/SecondLegKernels.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SecondLeg.lean](SecondLeg.lean#L193) at line 193
+## Statement of `size_perm`
 
-~~~lean
-theorem hasThetas (base : v.base = e.pt 0) : (general h).HasThetas (H.rho 0) where
-~~~
+In this directory, [Theta.GeneralPoints](GeneralPoints.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstLeg/Main.lean](FirstLeg/Main.lean#L93) at line 93
+- $( g )$
 
-~~~lean
-theorem hasThetas_dual : (dual h).HasThetas fun φ => H.rho 0 (Test.realPartFourierTransform φ) where
-~~~
+The conclusion is
+
+$$
+H . \mathsf{Size} \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) \thinspace s \thinspace \delta \leftrightarrow H . \mathsf{Size} \thinspace X \thinspace s \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem size_perm
+    (g) :
+    H.Size (perm g X) s δ ↔ H.Size X s δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Discrepancy"]
+    m1["GeneralPoints"]
+    m2["Hom"]
+    m3["Theta.Defs"]
+    m4["LinearMean"]
+    m5["Base.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Heights.Discrepancy](../Heights/Discrepancy.lean) · [Theta.GeneralPoints](GeneralPoints.lean) · [Curve.Hom](../../MaassForms/Curve/Hom.lean) · [Theta.Defs](Defs.lean) · [Theta.LinearMean](LinearMean.lean) · [Base.Defs](../Base/Defs.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Units | 5 | [FirstLeg/Main](FirstLeg/Main.lean) → [Units/FirstLegDensity](../Units/FirstLegDensity.lean) |
 | FormsAsCovers | 3 | [Theta/TwistedHeights](TwistedHeights.lean) → [RankOneUnits/AlmostScalarMatrix](../../FormsAsCovers/ShtukaGraph/RankOneUnits/AlmostScalarMatrix.lean) |
 | Heights | 1 | [Theta/ApproximateTheta](ApproximateTheta.lean) → [Heights/TensorPowers](../Heights/TensorPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

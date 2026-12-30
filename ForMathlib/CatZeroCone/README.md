@@ -16,17 +16,44 @@ One exit from this directory is [Embedding](Embedding.lean), imported by [Fontai
 
 [CatZeroCone/Embedding](Embedding.lean) → [Traces/Model](../../Reciprocity/FontaineMazur/Traces/Model.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Embedding.lean](Embedding.lean#L118) at line 118
+## Statement of `exists_isMinOn`
 
-~~~lean
-theorem group_smul_coneAdd {G : Type*} [Monoid G] [MulAction G X] [SMulCommClass G ℝ≥0 X]
-~~~
+In this directory, [CatZeroCone.Projection](Projection.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [FiniteSum.lean](FiniteSum.lean#L58) at line 58
+The conclusion is
 
-~~~lean
-theorem sum_inner_le_inner_coneSum (z : X) (s : Finset ι) (u : ι → X) :
-~~~
+$$
+\exists p \in K , \mathsf{IsMinOn} \thinspace \varphi \thinspace K \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isMinOn :
+    ∃ p ∈ K, IsMinOn φ K p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Projection"]
+    m2["Gradient"]
+    m3["Associativity"]
+    m4["Embedding"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CatZeroCone.Basic](Basic.lean) · [CatZeroCone.Projection](Projection.lean) · [CatZeroCone.Gradient](Gradient.lean) · [CatZeroCone.Associativity](Associativity.lean) · [CatZeroCone.Embedding](Embedding.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 19 | [CatZeroCone/ConeEstimates](ConeEstimates.lean) → [Filtration/BusemannPairing](../../GaussianModel/AbcAndZeta/Foundations/Filtration/BusemannPairing.lean) |
 | Reciprocity | 9 | [CatZeroCone/Embedding](Embedding.lean) → [Traces/Model](../../Reciprocity/FontaineMazur/Traces/Model.lean) |
 | ValuedLattice | 5 | [CatZeroCone/Associativity](Associativity.lean) → [RealFiltration/Sum](../ValuedLattice/RealFiltration/Sum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

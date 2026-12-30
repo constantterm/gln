@@ -16,17 +16,45 @@ One exit from this directory is [ScalarLength](ScalarLength.lean), imported by [
 
 [ArithmeticDatum/ScalarLength](ScalarLength.lean) → [Degree/Powers](../../../RootDiscriminantBound/Degree/Powers.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ScalarLength.lean](ScalarLength.lean#L80) at line 80
+## Statement of `pure_iff`
 
-~~~lean
-theorem rel_barOver_opOver (hs : E.ScalarIndex fun _ _ _ => True) (a : 𝓞 𝔽) (S : E.B.M.Sub Unit) (ha : a ≠ 0) :
-~~~
+In this directory, [ArithmeticDatum.Transfer](Transfer.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixAction.lean](MatrixAction.lean#L45) at line 45
+- $( S : T^{\prime} . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem opOver_barOver_le (t : Matrix κ ι (𝓞 𝔽)) (S : E.B.M.Sub ι) :
-~~~
+The conclusion is
+
+$$
+T^{\prime} . \mathsf{Pure} \thinspace S \leftrightarrow T . \mathsf{Pure} \thinspace ( h . e \thinspace \iota \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_iff
+    (S : T'.Sub ι) :
+    T'.Pure S ↔ T.Pure (h.e ι S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularRepresentation"]
+    m1["Transfer"]
+    m2["Bars"]
+    m3["MatrixAction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArithmeticDatum.RegularRepresentation](RegularRepresentation.lean) · [ArithmeticDatum.Transfer](Transfer.lean) · [ArithmeticDatum.Bars](Bars.lean) · [ArithmeticDatum.MatrixAction](MatrixAction.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArithmeticDatum.lean | 1 | [ArithmeticDatum/ScalarLength](ScalarLength.lean) → [FieldExtension/ArithmeticDatum](../ArithmeticDatum.lean) |
 | RootDiscriminantBound | 1 | [ArithmeticDatum/ScalarLength](ScalarLength.lean) → [Degree/Powers](../../../RootDiscriminantBound/Degree/Powers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

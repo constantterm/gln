@@ -16,17 +16,48 @@ One exit from this directory is [SmoothBlock](SmoothBlock.lean), imported by [Ev
 
 [LocalBlockLemma/SmoothBlock](SmoothBlock.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmoothBlock.lean](SmoothBlock.lean#L19) at line 19
+## Statement of `across_iff_ne`
 
-~~~lean
-theorem smooth_block_of_A (hA : ArtinAllFieldsProofs.LocalBlockTriangular.BlockDiagonalSmoothOverBlocks O D n b) {S : D.K.Lev}
-~~~
+In this directory, [LocalBlockLemma.Erasing](Erasing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromCountAndTangent.lean](FromCountAndTangent.lean#L93) at line 93
+- $( Z : \mathsf{Set} \thinspace \mathbb{N} )$
 
-~~~lean
-theorem blockGoal_of (hCnt : ArtinAllFieldsProofs.LocalBlockLemma.BlockCountGoal) (hTan : BlockTanGoal) : ArtinAllFieldsProofs.LocalBlockLemma.BlockGoal := by
-~~~
+- $( i \thinspace k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace Z \thinspace i \thinspace k \leftrightarrow \mathsf{bi} \thinspace Z \thinspace i \ne \mathsf{bi} \thinspace Z \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_iff_ne
+    (Z : Set ℕ)
+    (i k : ℕ) :
+    Across Z i k ↔ bi Z i ≠ bi Z k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EraseEntries"]
+    m1["Erasing"]
+    m2["ErasingMap"]
+    m3["FromCountAndTangent"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalErasing.EraseEntries](../LocalErasing/EraseEntries.lean) · [LocalBlockLemma.Erasing](Erasing.lean) · [LocalBlockLemma.ErasingMap](ErasingMap.lean) · [LocalBlockLemma.FromCountAndTangent](FromCountAndTangent.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [LocalBlockLemma/SmoothBlock](SmoothBlock.lean) → [RankInduction/GaloisRibbon](../../../AllFields/EveryField/RankInduction/GaloisRibbon.lean) |
 | BlockTangentBound | 1 | [LocalBlockLemma/FromCountAndTangent](FromCountAndTangent.lean) → [BlockTangentBound/Main](../BlockTangentBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

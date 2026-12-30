@@ -16,17 +16,50 @@ One exit from this directory is [Reduction/Arcs](Reduction/Arcs.lean), imported 
 
 [Reduction/Arcs](Reduction/Arcs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Reduction/Arcs.lean](Reduction/Arcs.lean#L883) at line 883
+## Statement of `germ_rep`
 
-~~~lean
-theorem T5a_holds : ZilberPinkModular.Z.T5a := T5a_of ZilberPinkModular.Z.FieldEmbeddingLifts.T3a_holds ZilberPinkModular.Z.FieldEmbeddingLifts.T3b_holds
-~~~
+In this subtree, [Reduction.Ultrapower](Reduction/Ultrapower.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction/Statement.lean](Reduction/Statement.lean#L367) at line 367
+- $\lbrace \beta : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem shape_cm_self {n : ℕ} (y : Fin n → ℂ) (hy : ∀ i, IsCMValue (y i)) :
-~~~
+- $( g : \mathsf{Star} \thinspace \beta )$
+
+The conclusion is
+
+$$
+\exists f : \mathbb{N} \to \beta , ( f : \mathsf{Star} \thinspace \beta ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germ_rep
+    {β : Type}
+    (g : Star β) :
+    ∃ f : ℕ → β, (f : Star β) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Ultrapower"]
+    m2["Defs"]
+    m3["RamanujanSystem"]
+    m4["MoebiusRelations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.Statement](Reduction/Statement.lean) · [Reduction.Ultrapower](Reduction/Ultrapower.lean) · [ModularTori.Defs](../ModularTori/Defs.lean) · [Logarithms.RamanujanSystem](../ModularEffective/Logarithms/RamanujanSystem.lean) · [Logarithms.MoebiusRelations](../ModularEffective/Logarithms/MoebiusRelations.lean)
 
 ## Subdirectories
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Siegel | 9 | [ConvergentSeries/WeightedSeries](ConvergentSeries/WeightedSeries.lean) → [PointCounting/MonomialSeries](../Siegel/PointCounting/MonomialSeries.lean) |
 | SiegelEffective | 4 | [Reduction/Arcs](Reduction/Arcs.lean) → [UniformBounds/ConeIdealTree](../SiegelEffective/UniformBounds/ConeIdealTree.lean) |
 | Tori | 4 | [AxSchanuel/Rank](AxSchanuel/Rank.lean) → [Tori/Lemmas](../Tori/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

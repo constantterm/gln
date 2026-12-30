@@ -16,17 +16,50 @@ One exit from this directory is [FiniteLevel](FiniteLevel.lean), imported by [Fa
 
 [ComplexIndependence/FiniteLevel](FiniteLevel.lean) → [CohomologyFiniteness/FiniteCoefficients](../CohomologyFiniteness/FiniteCoefficients.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteLevel.lean](FiniteLevel.lean#L108) at line 108
+## Statement of `at_mul`
 
-~~~lean
-theorem level (hI : Inputs) (D : Datum B) (c : Coef B) (W0 : BasicWeightData D) (C C' : Cx D c (RamifiedHeckeFunction D c W0)) (hD : D.Neat)
-~~~
+In this directory, [ComplexIndependence.MatrixOperators](MatrixOperators.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitOverOpenIdeals.lean](LimitOverOpenIdeals.lean#L144) at line 144
+- $( f \thinspace g : \mathsf{bT} \thinspace D \thinspace c )$
 
-~~~lean
-theorem global (hI : Inputs) (C C' : Cx D c (RamifiedHeckeFunction D c W0)) (hD : D.Neat) (hC : C.Spec2 W0) (hC' : C'.Spec2 W0) (n : ℕ) :
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( f \cdot g ) . \mathsf{at} \thinspace n = f . \mathsf{at} \thinspace n \cdot g . \mathsf{at} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem at_mul
+    (f g : bT D c)
+    (n : ℕ) :
+    (f * g).at n = f.at n * g.at n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitOverOpenIdeals"]
+    m1["MatrixOperators"]
+    m2["TrivialActionAtLevel"]
+    m3["MatrixHomotopies"]
+    m4["ExtensionOfVectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexIndependence.LimitOverOpenIdeals](LimitOverOpenIdeals.lean) · [ComplexIndependence.MatrixOperators](MatrixOperators.lean) · [HomotopyActions.TrivialActionAtLevel](../HomotopyActions/TrivialActionAtLevel.lean) · [LevelComparison.MatrixHomotopies](../LevelComparison/MatrixHomotopies.lean) · [SimplePoints.ExtensionOfVectors](../SimplePoints/ExtensionOfVectors.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [ComplexIndependence/FiniteLevel](FiniteLevel.lean) → [BlockIdempotents/ModuloOpenIdeal](../../HeckeAlgebras/BlockIdempotents/ModuloOpenIdeal.lean) |
 | HomologicalAlgebra | 3 | [ComplexIndependence/FiniteLevel](FiniteLevel.lean) → [RetractData/CochainProjection](../../HomologicalAlgebra/RetractData/CochainProjection.lean) |
 | CohomologyFiniteness | 2 | [ComplexIndependence/FiniteLevel](FiniteLevel.lean) → [CohomologyFiniteness/FiniteCoefficients](../CohomologyFiniteness/FiniteCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

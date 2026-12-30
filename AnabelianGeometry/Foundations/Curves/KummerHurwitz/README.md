@@ -16,17 +16,50 @@ One exit from this directory is [PositiveCharacteristic](PositiveCharacteristic.
 
 [KummerHurwitz/PositiveCharacteristic](PositiveCharacteristic.lean) → [CoversOfLine/ResidueRiemannHurwitz](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueRiemannHurwitz.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveCharacteristic.lean](PositiveCharacteristic.lean#L32) at line 32
+## Statement of `divisorPosPart_eq_zero_or_divisorNegPart_eq_zero`
 
-~~~lean
-theorem kummer_hurwitz_formula_charP (p : ℕ) [CharP k p] (hp : p.Prime) (s : Finset (HPlace k F))
-~~~
+In this directory, [KummerHurwitz.DivisorDegree](DivisorDegree.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorDegree.lean](DivisorDegree.lean#L53) at line 53
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem deg_eq_sum_support_of_deg_one₂ (hd : ∀ V : HPlace k F, V.deg = 1) (D : HDiv k F) :
-~~~
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{DivisorPosPart}_{2} \thinspace D \thinspace V = 0 \lor \mathsf{DivisorNegPart} \thinspace D \thinspace V = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorPosPart_eq_zero_or_divisorNegPart_eq_zero
+    (D : HDiv k F)
+    (V : HPlace k F) :
+    DivisorPosPart₂ D V = 0 ∨ DivisorNegPart D V = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DivisorDegree"]
+    m2["PlacesAbove"]
+    m3["Main"]
+    m4["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrincipalDivisorTransfer.Statement](../PrincipalDivisorTransfer/Statement.lean) · [KummerHurwitz.DivisorDegree](DivisorDegree.lean) · [KummerHurwitz.PlacesAbove](PlacesAbove.lean) · [FundamentalIdentity.Main](../../Valuations/FundamentalIdentity/Main.lean) · [PolarDivisors.Pullback](../PolarDivisors/Pullback.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphismsTrivialOnTorsion | 1 | [KummerHurwitz/Main](Main.lean) → [AutomorphismsTrivialOnTorsion/PrimeOrder](../AutomorphismsTrivialOnTorsion/PrimeOrder.lean) |
 | CubicCover | 1 | [KummerHurwitz/Main](Main.lean) → [CubicCover/GenusOne](../CubicCover/GenusOne.lean) |
 | FixedPlaces | 1 | [KummerHurwitz/Main](Main.lean) → [FixedPlaces/PrimeDegreeStep](../FixedPlaces/PrimeDegreeStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

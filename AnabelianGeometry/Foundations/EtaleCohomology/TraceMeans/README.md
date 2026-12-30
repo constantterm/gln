@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [TraceMeans/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ap_congr`
 
-~~~lean
-theorem f4 : Pts → Lin → Mean → PadicSections.G.PurityGeneralLinear.F4 := fun pts lin mean =>
-~~~
+In this directory, [TraceMeans.PairingAsymptotics](PairingAsymptotics.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L9) at line 9
+- $\lbrace f \thinspace g : \mathbb{N} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem main : Pts → HomSystemPurityStatement := fun hp ka kb _ _ _ l _ A _ _ _ a d io hb h _ P X Y ⟨e, he⟩ ⟨_, _, x1, x2⟩ ⟨_, _, y1, y2⟩ => by
-~~~
+- $( \mathsf{hg} : g \in \mathbf{N1} )$
+
+- $( h : \forall n , 1 \le n \to f \thinspace n = g \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `UnitPowerSpanModSmall`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ap_congr
+    {f g : ℕ → ℂ}
+    (hg : g ∈ UnitPowerSpanModSmall)
+    (h : ∀ n, 1 ≤ n → f n = g n) :
+    f ∈ UnitPowerSpanModSmall
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["PairingAsymptotics"]
+    m2["Orthogonality"]
+    m3["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BigMonodromy.RootsOfUnity](../../GaloisRepresentations/BigMonodromy/RootsOfUnity.lean) · [TraceMeans.PairingAsymptotics](PairingAsymptotics.lean) · [TwistClasses.Orthogonality](../../GaloisRepresentations/TwistClasses/Orthogonality.lean) · [TraceMeans.Part03](Part03.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [TraceMeans/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

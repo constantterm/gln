@@ -16,17 +16,47 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [Descent/Descent](Descent.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L125) at line 125
+## Statement of `automorphismMovesOffFiniteSet_of_movesPoint`
 
-~~~lean
-theorem descentModP_of_bestApproximation (hB : BestApproximationExistence) (hO : OrthonormalBasisExistence) (h1 : ResidueSurjectiveFieldStep) (h2 : AutomorphismMovesOffFiniteSet) : DescentModP := by
-~~~
+In this directory, [Descent.AutomorphismEstimates](AutomorphismEstimates.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AutomorphismEstimates.lean](AutomorphismEstimates.lean#L141) at line 141
+- $( h : \mathbf{N1} )$
 
-~~~lean
-theorem automorphismMovesOffFiniteSet_of_movesPoint (h : IsometricAutomorphismMovesPoint) : AutomorphismMovesOffFiniteSet := by
-~~~
+Here $\mathbf{N1}$ denotes `IsometricAutomorphismMovesPoint`, $\mathbf{N2}$ denotes `AutomorphismMovesOffFiniteSet`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem automorphismMovesOffFiniteSet_of_movesPoint
+    (h : IsometricAutomorphismMovesPoint) :
+    AutomorphismMovesOffFiniteSet
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["AutomorphismEstimates"]
+    m2["IntermediateStatements"]
+    m3["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Descent.AutomorphismEstimates](AutomorphismEstimates.lean) · [WittFrames.IntermediateStatements](../IntermediateStatements.lean) · [Descent.Descent](Descent.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Descent/Descent](Descent.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

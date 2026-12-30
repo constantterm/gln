@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Slices/SingleSli
 
 [Transport/Main](Main.lean) → [SingleSlice/AlmostOptimalPart](../SingleSlice/AlmostOptimalPart.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `len`
 
-~~~lean
-theorem Bridge.Carries.copy (U : Setup F) [∀ E, U.Fits (K.both K' E)] {b : Bridge (K.both K' E) R (Dir.fast.by (R * f))} (h : b.Carries g q A B T η τ) (c : Lat.Copy E E') {A' B' T'}
-~~~
+In this directory, [Transport.TransferInvariants](TransferInvariants.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormalInvariance.lean](FormalInvariance.lean#L64) at line 64
+- $( k : \mathsf{Twin} \thinspace t \thinspace g \thinspace J \thinspace J^{\prime} )$
 
-~~~lean
-theorem IsFormal.copy {b : Bridge (K.both K' E) R e} (h : IsFormal K K' g b) :
-~~~
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace g \thinspace I^{\prime} \thinspace J^{\prime} = \mathsf{exc} \thinspace g \thinspace I \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len
+    (k : Twin t g J J') :
+    exc g I' J' = exc g I J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TightIntervals"]
+    m1["TransferInvariants"]
+    m2["PolynomialScalars"]
+    m3["FormalInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Filtration.TightIntervals](../Filtration/TightIntervals.lean) · [Transport.TransferInvariants](TransferInvariants.lean) · [SubspaceLattice.PolynomialScalars](../../SubspaceLattice/PolynomialScalars.lean) · [Transport.FormalInvariance](FormalInvariance.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SingleSlice | 1 | [Transport/Main](Main.lean) → [SingleSlice/AlmostOptimalPart](../SingleSlice/AlmostOptimalPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

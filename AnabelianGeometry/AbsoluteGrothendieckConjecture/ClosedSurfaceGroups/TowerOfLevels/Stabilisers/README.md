@@ -16,17 +16,42 @@ One exit from this directory is [StabiliserNeighbourhood](StabiliserNeighbourhoo
 
 [Stabilisers/StabiliserNeighbourhood](StabiliserNeighbourhood.lean) → [Towers/Main](../Towers/Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StabiliserNeighbourhood.lean](StabiliserNeighbourhood.lean#L371) at line 371
+## Statement of `family_V_add_le`
 
-~~~lean
-theorem exists_levelPointStabilizer_subset_open (hNL : LevelMatricesCocycle p) (a : Φ.J 0) (y : ∀ m, Φ.J m → Φ.C 0) (hy : Φ.Chain a y) (W : Set X.F)
-~~~
+In this directory, [Stabilisers.CongruentCosets](CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProcyclicStabiliser.lean](ProcyclicStabiliser.lean#L101) at line 101
+The conclusion is
 
-~~~lean
-theorem limitSubgroupInProcyclic_holds (hI : In p) (hNL : LevelMatricesCocycle p) (hF : ApproximantFamilyExists p) (hB0 : AncestorLimitsBaseLevel p) : Cn.limitSubgroupInProcyclic p hNL := by
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem family_V_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["CongruentCosets"]
+    m2["TowerStatements"]
+    m3["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Definitions.Notation](../Definitions/Notation.lean) · [Stabilisers.CongruentCosets](CongruentCosets.lean) · [Definitions.TowerStatements](../Definitions/TowerStatements.lean) · [Stabilisers.FreeChainStabiliser](FreeChainStabiliser.lean)
 
 ## Files here
 
@@ -61,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Towers | 3 | [Stabilisers/ProcyclicStabiliser](ProcyclicStabiliser.lean) → [Towers/Main](../Towers/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

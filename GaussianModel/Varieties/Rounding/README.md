@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Contraction/Roun
 
 [Rounding/Main](Main.lean) → [Rounding/FreeSheaves](../Contraction/Rounding/FreeSheaves.lean) → … 22 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `Adds.near`
 
-~~~lean
-theorem exists_rounding (r : ℕ) [NeZero r] : ∃ l, ∀ w, ∃ (N : ℕ) (κ : Fin (r + 1) → ℝ), 0 < ∑ n, κ n ∧ ∀ C₀, ∃ C > 0,
-~~~
+In this directory, [Rounding.NearlyAdditiveWeight](NearlyAdditiveWeight.lean#L178) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularCore.lean](RegularCore.lean#L83) at line 83
+- $( h : \mathsf{Adds} \thinspace \chi )$
 
-~~~lean
-theorem exists_cores (r w : ℕ) [NeZero r] : ∃ s : Scale r, ∀ C₀, ∃ C ≥ 1, ∀ {B : Graded r} {L : B.Kernel w}, L.Bounded (2 * r + 4) (reach s w) C₀ →
-~~~
+- $( \mathsf{pos} : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists K \ge 0 , \mathsf{Near} \thinspace \pi \thinspace K \thinspace \varepsilon \thinspace \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Adds.near
+    (h : Adds χ)
+    (pos : 0 < ε) :
+    ∃ K ≥ 0, Near π K ε χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankCone"]
+    m1["NearlyAdditiveWeight"]
+    m2["Main"]
+    m3["WeightExtension"]
+    m4["Beilinson"]
+    m5["WholeObjectCut"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rounding.RankCone](RankCone.lean) · [Rounding.NearlyAdditiveWeight](NearlyAdditiveWeight.lean) · [LargeCoefficients.Main](../../Ramanujan/LengthCategory/LargeCoefficients/Main.lean) · [Rounding.WeightExtension](WeightExtension.lean) · [Rounding.Beilinson](Beilinson.lean) · [Rounding.WholeObjectCut](WholeObjectCut.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Contraction | 1 | [Rounding/Main](Main.lean) → [Rounding/FreeSheaves](../Contraction/Rounding/FreeSheaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

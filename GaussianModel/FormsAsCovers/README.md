@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Result
 
 [FormsAsCovers/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) → [Results/All](../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `mem_mix`
 
-~~~lean
-def params (f : Eigenform n E) (v : Place E) : Multiset ℂ := Finset.univ.val.map (f.α v)
-~~~
+In this subtree, [ExactRegularisation.CornerRelations](MainTheorem/Robustness/ExactRegularisation/CornerRelations.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorem/MainTheorem/Main.lean](MainTheorem/MainTheorem/Main.lean#L16) at line 16
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem every_form (known : Tempered.KnownAtInfinity) : Gaussian ∧ Rational :=
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{mix} \thinspace E \thinspace X \leftrightarrow \forall j , E \thinspace j \thinspace j \thinspace v \in X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mix
+    {v} :
+    v ∈ mix E X ↔ ∀ j, E j j v ∈ X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostIsomorphisms"]
+    m1["CornerRelations"]
+    m2["CyclicShifts"]
+    m3["Defs"]
+    m4["ComparableProducts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExactRegularisation.AlmostIsomorphisms](MainTheorem/Robustness/ExactRegularisation/AlmostIsomorphisms.lean) · [ExactRegularisation.CornerRelations](MainTheorem/Robustness/ExactRegularisation/CornerRelations.lean) · [ExactRegularisation.CyclicShifts](MainTheorem/Robustness/ExactRegularisation/CyclicShifts.lean) · [Covers.Defs](MainTheorem/Robustness/Covers/Defs.lean) · [ExactRegularisation.ComparableProducts](MainTheorem/Robustness/ExactRegularisation/ComparableProducts.lean)
 
 ## Subdirectories
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cohomology | 25 | [FieldExtensionSpaces/TrivialFactors](HallTheorem/Angles/FieldExtensionSpaces/TrivialFactors.lean) → [CorankLimits/Pencil](../Cohomology/GenericBundles/CorankLimits/Pencil.lean) |
 | Varieties | 5 | [Gluing/SelfGluing](HallTheorem/Gluing/SelfGluing.lean) → [Rounding/WeightExtension](../Varieties/Rounding/WeightExtension.lean) |
 | Results | 3 | [FormsAsCovers/Statement](Statement.lean) → [Results/Definitions](../../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

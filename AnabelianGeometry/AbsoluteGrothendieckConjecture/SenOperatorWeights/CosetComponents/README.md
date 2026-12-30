@@ -16,17 +16,46 @@ One exit from this directory is [SubgroupRestriction](SubgroupRestriction.lean),
 
 [CosetComponents/SubgroupRestriction](SubgroupRestriction.lean) → [FiniteIndexMultiplicities/ModuleInequality](../FiniteIndexMultiplicities/ModuleInequality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubgroupRestriction.lean](SubgroupRestriction.lean#L42) at line 42
+## Statement of `holomorphicCosetDecomposition_holds₂`
 
-~~~lean
-theorem leafRestriction_subgroup_identities (hFun : Fun_Cut p) (X : Ctx p) (M M' : Mod X) (hV : M'.V ≤ M.V) (io : ℂ_[p] →+* CC)
-~~~
+In this directory, [CosetComponents.Main](Main.lean#L28) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L28) at line 28
+Here $\mathbf{N1}$ denotes `FiniteIndexMultiplicities`, $\mathbf{N2}$ denotes `holomorphicCosetDecomposition`.
 
-~~~lean
-theorem holomorphicCosetDecomposition_holds₂ : FiniteIndexMultiplicities.holomorphicCosetDecomposition p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem holomorphicCosetDecomposition_holds₂ :
+    FiniteIndexMultiplicities.holomorphicCosetDecomposition p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Components"]
+    m1["Main"]
+    m2["EulerOperator"]
+    m3["FractionFieldNorm"]
+    m4["LocalizedComponents"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThickLeafFunctions.Components](../ThickLeafFunctions/Components.lean) · [CosetComponents.Main](Main.lean) · [ThickLeafFunctions.EulerOperator](../ThickLeafFunctions/EulerOperator.lean) · [ThickLeafFunctions.FractionFieldNorm](../ThickLeafFunctions/FractionFieldNorm.lean) · [FiniteIndexMultiplicities.LocalizedComponents](../FiniteIndexMultiplicities/LocalizedComponents.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteIndexMultiplicities | 2 | [CosetComponents/SubgroupRestriction](SubgroupRestriction.lean) → [FiniteIndexMultiplicities/ModuleInequality](../FiniteIndexMultiplicities/ModuleInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DifferenceQuotients/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `diff_quotient_limit_zero_of_tate_sen_atEveryPrime`
 
-~~~lean
-theorem diff_quotient_limit_zero_of_tate_sen_atEveryPrime (hp3 : 2 ≤ p) (hT1C : tateSenTraceCp p) (hT23 : cyclotomicTateSenProjectionAtEveryPrime p) :
-~~~
+In this directory, [DifferenceQuotients.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L10) at line 10
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem exists_mem_nhds_norm_cyclotomicChar_sub_one_eq_atEveryPrime (hp3 : 2 ≤ p) (H1 : Subgroup (padicInertiaSubgroup p)) (hH1 : IsOpen (H1 : Set (padicInertiaSubgroup p)))
-~~~
+- $( \mathsf{hT1C} : \mathsf{tateSenTraceCp} \thinspace p )$
+
+- $( \mathsf{hT23} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `cyclotomicTateSenProjectionAtEveryPrime`, $\mathbf{N2}$ denotes `AbsoluteGrothendieck`, $\mathbf{N3}$ denotes `SenDataFromTilt`, $\mathbf{N4}$ denotes `diffQuotientLimitZero`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathbf{N3} . J . \mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diff_quotient_limit_zero_of_tate_sen_atEveryPrime
+    (hp3 : 2 ≤ p)
+    (hT1C : tateSenTraceCp p)
+    (hT23 : cyclotomicTateSenProjectionAtEveryPrime p) :
+    AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateFixedElements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.DifferenceQuotients.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.DifferenceQuotients.Main"]
+    m3["Theorems"]
+    m4["FixedFrameVectors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DifferenceQuotients.TateFixedElements](TateFixedElements.lean) · [DifferenceQuotients.Main](Main.lean) · [DifferenceQuotients.Main](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferenceQuotients/Main.lean) · [SenDataFromTilt.Theorems](../Theorems.lean) · [TateBound.FixedFrameVectors](../../SingleWeightOne/TateBound/FixedFrameVectors.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneSenTheory | 1 | [DifferenceQuotients/Basic](Basic.lean) → [WeightZero/Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) |
 | SingleWeightOne | 1 | [DifferenceQuotients/Main](Main.lean) → [TateBound/FixedFrameVectors](../../SingleWeightOne/TateBound/FixedFrameVectors.lean) |
 | Theorems.lean | 1 | [DifferenceQuotients/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

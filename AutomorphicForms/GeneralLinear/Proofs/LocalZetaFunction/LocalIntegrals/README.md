@@ -16,17 +16,53 @@ One exit from this directory is [ProductFormula](ProductFormula.lean), imported 
 
 [LocalIntegrals/ProductFormula](ProductFormula.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductFormula.lean](ProductFormula.lean#L9) at line 9
+## Statement of `qsE`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_mu → AdelicAnalysis.St_scal → AdelicAnalysis.St_avg → GodementJacquet.St_lcF2 → AdelicAnalysis.St_cmp → NumberFieldPlaces.St_q1 → GodementJacquet…
-~~~
+In this directory, [LocalIntegrals.Shift](Shift.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalSeries.lean](RationalSeries.lean#L10) at line 10
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → St_rat → St_ser → TruncatedOperatorFiniteSum → LevelIffLocalLevel → St_cau → St_pi → AdelicAnalysis.St_cmp → GodementJacquet.AdicCompleti…
-~~~
+- $( \mathsf{hq} : 0 \lt q \thinspace v )$
+
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace s = \mathsf{exp} \thinspace ( - s \cdot \mathsf{Real} . \mathsf{log} \thinspace ( q \thinspace v ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qsE
+    (v : Pl k)
+    (hq : 0 < q v)
+    (s : ℂ) :
+    qs v s = exp (-s * Real.log (q v))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuliAndShifts"]
+    m1["Shift"]
+    m2["FunctionalsAsEvaluations"]
+    m3["Rationality"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalZetaFunction.ModuliAndShifts](../../../LocalZetaFunction/ModuliAndShifts.lean) · [LocalIntegrals.Shift](Shift.lean) · [LocalIntegrals.FunctionalsAsEvaluations](FunctionalsAsEvaluations.lean) · [GammaFactor.Rationality](../GammaFactor/Rationality.lean) · [LaurentSeries.Basic](../LaurentSeries/Basic.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaFactor | 1 | [LocalIntegrals/Shift](Shift.lean) → [GammaFactor/Rationality](../GammaFactor/Rationality.lean) |
 | GammaMultiplicativity | 1 | [LocalIntegrals/FiniteTranslateSums](FiniteTranslateSums.lean) → [GodementJacquet/InductionOnPlaces](../../GammaMultiplicativity/GodementJacquet/InductionOnPlaces.lean) |
 | GodementJacquet | 1 | [LocalIntegrals/Shift](Shift.lean) → [GodementJacquet/EulerProductConvergence](../GodementJacquet/EulerProductConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Pac
 
 [PackingTheorem/Main](Main.lean) → [Packing/MultiscaleMean](../MultiscaleMean.lean) → … 9 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `lawSupportedIn_Icc_iff₂`
 
-~~~lean
-theorem packing : PackingTheorem.{v} := by
-~~~
+In this directory, [PackingTheorem.RiemannSums](RiemannSums.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularSplitting.lean](RegularSplitting.lean#L188) at line 188
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-theorem piece_least_le_exp_mul_least : ∀ᶠ σ in 𝓝[>] 0, ∀ (E : Type v) [Lattice E] [BoundedOrder E] [RankLattice E] [CompleteSpace E] (D : Segments E ι η) (ℓ)
-~~~
+The conclusion is
+
+$$
+F . \mathsf{LawSupportedIn} \thinspace ( \mathsf{Icc} \thinspace a \thinspace b ) \leftrightarrow \mathsf{const} \thinspace a \le F \land F \le \mathsf{const} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lawSupportedIn_Icc_iff₂
+    {a b : ℝ} :
+    F.LawSupportedIn (Icc a b) ↔ const a ≤ F ∧ F ≤ const b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RiemannSums"]
+    m2["ExponentialIntegral"]
+    m3["LocalTermsLiouville"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PackingTheorem.Defs](Defs.lean) · [PackingTheorem.RiemannSums](RiemannSums.lean) · [PackingTheorem.ExponentialIntegral](ExponentialIntegral.lean) · [PackingTheorem.LocalTermsLiouville](LocalTermsLiouville.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MultiscaleMean.lean | 1 | [PackingTheorem/Main](Main.lean) → [Packing/MultiscaleMean](../MultiscaleMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

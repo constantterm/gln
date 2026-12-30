@@ -16,17 +16,46 @@ One exit from this directory is [Induction](Induction.lean), imported by [Finite
 
 [RepresentationOperations/Induction](Induction.lean) → [CuspForms/Main](../../../FiniteCovers/CuspForms/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L44) at line 44
+## Statement of `card`
 
-~~~lean
-theorem exists_induced (h : Λ.Represents α) : ∃ e, IsSplit e ∧ ∀ᶠ p in cofinite, ∀ θ, IsFrobenius N p θ →
-~~~
+In this directory, [RepresentationOperations.UnitarySpectra](UnitarySpectra.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnitarySpectra.lean](UnitarySpectra.lean#L104) at line 104
+The conclusion is
 
-~~~lean
-theorem exists_roots {n : ℕ} (pos : 0 < n) (s : Multiset ℂ) :
-~~~
+$$
+\exists d , \forall g , ( e \thinspace g ) . \mathsf{card} = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card :
+    ∃ d, ∀ g, (e g).card = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricExteriorPowers"]
+    m1["UnitarySpectra"]
+    m2["Characters"]
+    m3["RegularRepresentation"]
+    m4["Induction"]
+    m5["ModelOverNumberField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RepresentationOperations.SymmetricExteriorPowers](SymmetricExteriorPowers.lean) · [RepresentationOperations.UnitarySpectra](UnitarySpectra.lean) · [Covers.Characters](../../../RankTwo/Automorphic/Covers/Characters.lean) · [Arithmetic.RegularRepresentation](../../../Foundations/Motives/Arithmetic/RegularRepresentation.lean) · [RepresentationOperations.Induction](Induction.lean) · [LanglandsGroupUniqueness.ModelOverNumberField](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupUniqueness/ModelOverNumberField.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [RepresentationOperations/Induction](Induction.lean) → [Correspondence/Irreducible](../../../FormsAsCovers/Correspondence/Irreducible.lean) |
 | RepresentationOperations.lean | 2 | [RepresentationOperations/RationalLabels](RationalLabels.lean) → [AutomorphicForms/RepresentationOperations](../RepresentationOperations.lean) |
 | Corollaries | 1 | [RepresentationOperations/RiemannHypothesis](RiemannHypothesis.lean) → [Primes/ExplicitFormula](../../../Corollaries/Primes/ExplicitFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Avatars](Avatars.lean), imported by [LinearMeth
 
 [CentralCharacters/Avatars](Avatars.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Avatars.lean](Avatars.lean#L33) at line 33
+## Statement of `le_chain`
 
-~~~lean
-theorem ArtinGalois.FiniteOrderLevelPoints.cenExN_holds : ArtinGalois.FiniteOrderLevelPoints.CenExN := by
-~~~
+In this directory, [CentralCharacters.Avatars](Avatars.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChangeAvatar.lean](BaseChangeAvatar.lean#L15) at line 15
+- $\lbrace F : \mathbb{N} \to \mathbb{N} \to \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem exists_centralCharacterAvatar_baseChange (hI : AutomorphicInputs) (B : Base) {K K' : Fld} [NumberField K] [NumberField K'] [IsTotallyComplex K] (hle : K ≤ K')
-~~~
+- $\lbrace e : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
+
+- $( h : \forall i \lt m , \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{CycExt} \thinspace ( e \thinspace i ) \thinspace ( F \thinspace i \thinspace n ) \thinspace ( F \thinspace ( i + 1 ) \thinspace n ) )$
+
+The conclusion is
+
+$$
+\forall i \le m , F \thinspace 0 \thinspace n \le F \thinspace i \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_chain
+    {F : ℕ → ℕ → DworkFamily.St.Fld}
+    {e : ℕ → ℕ}
+    {m n : ℕ}
+    (h : ∀ i < m, ArtinGalois.Data.CycExt (e i) (F i n) (F (i + 1) n)) :
+    ∀ i ≤ m, F 0 n ≤ F i n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeAvatar"]
+    m1["Avatars"]
+    m2["LevelPoints"]
+    m3["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CentralCharacters.BaseChangeAvatar](BaseChangeAvatar.lean) · [CentralCharacters.Avatars](Avatars.lean) · [HidaSlices.LevelPoints](../../Statements/HidaSlices/LevelPoints.lean) · [Assembly.Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CentralCharacters/Avatars](Avatars.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Part04](Part04.lean), imported by [Part04/State
 
 [HilbertEigenformVarieties/Part04](Part04.lean) → [Statements/Part02](../Reductions/Part04/Statements/Part02.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L7) at line 7
+## Statement of `localGlobalComparisonTwo_of_equalOnOpen`
 
-~~~lean
-def PlaneDeterminedByOnePlaceThree : Prop := ∀ (p : ℕ) [Fact p.Prime] (e : Qb →+* ℂ_[p]) (F : IntermediateField ℚ Qb) [NumberField F]
-~~~
+In a related module on the import path, [Part01.Lemmas](../Reductions/Part01/Lemmas.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L7) at line 7
+- $( \mathsf{lc} : \mathbf{N1} )$
 
-~~~lean
-structure To (F : IntermediateField ℚ Qb) (g : ℕ) where
-~~~
+- $( \mathsf{ma} : \mathbf{N2} )$
+
+- $( \mathsf{tr} : \mathsf{TR} )$
+
+Here $\mathbf{N1}$ denotes `EqualOnOpenOfEqualAtPlace`, $\mathbf{N2}$ denotes `VarietyOfPlaneOverNumberField`, $\mathbf{N3}$ denotes `LocalGlobalComparisonTwo`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localGlobalComparisonTwo_of_equalOnOpen
+    (lc : EqualOnOpenOfEqualAtPlace)
+    (ma : VarietyOfPlaneOverNumberField)
+    (tr : TR) :
+    LocalGlobalComparisonTwo
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Lemmas"]
+    m2["HilbertEigenform<br/>Varieties.Part01"]
+    m3["Main"]
+    m4["Statements.Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m1 --> m4
+```
+
+[HilbertEigenformVarieties.Part02](Part02.lean) · [Part01.Lemmas](../Reductions/Part01/Lemmas.lean) · [HilbertEigenformVarieties.Part01](Part01.lean) · [Part05.Main](../Reductions/Part05/Main.lean) · [Statements.Part01](../Reductions/Part04/Statements/Part01.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions | 6 | [HilbertEigenformVarieties/Part04](Part04.lean) → [Statements/Part02](../Reductions/Part04/Statements/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

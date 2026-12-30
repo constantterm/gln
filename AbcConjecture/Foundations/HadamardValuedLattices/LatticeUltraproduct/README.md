@@ -16,17 +16,44 @@ One exit from this directory is [MetricUltraproduct](MetricUltraproduct.lean), i
 
 [LatticeUltraproduct/MetricUltraproduct](MetricUltraproduct.lean) → [HadamardValuedLattices/LatticeUltraproduct](../LatticeUltraproduct.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MetricUltraproduct.lean](MetricUltraproduct.lean#L211) at line 211
+## Statement of `LatticeMetricUltraproduct.val_bot`
 
-~~~lean
-theorem LatticeMetricUltraproduct.val_bot : LatticeMetricUltraproduct.val hC ⊥ = 0 :=
-~~~
+In this directory, [LatticeUltraproduct.MetricUltraproduct](MetricUltraproduct.lean#L211) gives the following theorem. Section variables and instances remain in scope.
 
-From [TwoChains.lean](TwoChains.lean#L105) at line 105
+Here $\mathbf{N1}$ denotes `LatticeMetricUltraproduct`.
 
-~~~lean
-theorem sup_inf_sup (hx : Antitone x) (hy : Antitone y) (s t : Finset (α × β)) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{val} \thinspace \mathsf{hC} \thinspace \bot = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LatticeMetricUltraproduct.val_bot :
+    LatticeMetricUltraproduct.val hC ⊥ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealUltralimit"]
+    m1["MetricUltraproduct"]
+    m2["ValuedLatticeLemmas"]
+    m3["LatticeUltraproduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HadamardValuedLattices.RealUltralimit](../RealUltralimit.lean) · [LatticeUltraproduct.MetricUltraproduct](MetricUltraproduct.lean) · [HadamardValuedLattices.ValuedLatticeLemmas](../ValuedLatticeLemmas.lean) · [HadamardValuedLattices.LatticeUltraproduct](../LatticeUltraproduct.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LatticeUltraproduct.lean | 1 | [LatticeUltraproduct/MetricUltraproduct](MetricUltraproduct.lean) → [HadamardValuedLattices/LatticeUltraproduct](../LatticeUltraproduct.lean) |
 | ValuedLatticeLemmas.lean | 1 | [LatticeUltraproduct/TwoChains](TwoChains.lean) → [HadamardValuedLattices/ValuedLatticeLemmas](../ValuedLatticeLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

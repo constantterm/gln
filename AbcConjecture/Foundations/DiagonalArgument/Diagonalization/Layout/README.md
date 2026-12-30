@@ -16,17 +16,51 @@ One exit from this directory is [Summation](Summation.lean), imported by [Diagon
 
 [Layout/Summation](Summation.lean) → [Diagonalization/Layout](../Layout.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Summation.lean](Summation.lean#L62) at line 62
+## Statement of `cond_bit`
 
-~~~lean
-lemma sum_bus_strands_eq_val (hp : p.IsBalancedSlotAssignment) (hψ : p.Placed) (E : (𝓛.WindowVariable → F) → WeightRing) (κ : Bits 𝓛.T → Fin 𝓛.k₀ → F) :
-~~~
+In this directory, [Layout.CellValue](CellValue.lean#L21) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellValue.lean](CellValue.lean#L81) at line 81
+- $( s : F )$
 
-~~~lean
-lemma cell_eq (hp : p.IsBalancedSlotAssignment) (hψ : p.Placed) (hγ : ∀ g k, γ g (.inr k) = p.auxiliaryFunction₃ w y g k)
-~~~
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
+
+- $( f : F \to \alpha )$
+
+The conclusion is
+
+$$
+\mathsf{cond} \thinspace ( \mathsf{decide} \thinspace ( s = 1 ) ) \thinspace ( f \thinspace 1 ) \thinspace ( f \thinspace 0 ) = f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cond_bit
+    (s : F)
+    {α : Type}
+    (f : F → α) :
+    cond (decide (s = 1)) (f 1) (f 0) = f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellLabels"]
+    m1["CellValue"]
+    m2["Summation"]
+    m3["Layout"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Layout.CellLabels](CellLabels.lean) · [Layout.CellValue](CellValue.lean) · [Layout.Summation](Summation.lean) · [Diagonalization.Layout](../Layout.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Layout.lean | 1 | [Layout/Summation](Summation.lean) → [Diagonalization/Layout](../Layout.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

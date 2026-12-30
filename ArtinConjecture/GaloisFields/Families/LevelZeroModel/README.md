@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LevelZeroModel/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `coeffChangeModule_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.fMMod0cF_holds : ArtinGalois.Fam.LevelZeroNaturalModelFinOrder := by
-~~~
+In this directory, [LevelZeroModel.TwistedAction](TwistedAction.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [Nebentypus.lean](Nebentypus.lean#L55) at line 55
+Here $\mathbf{N1}$ denotes `coeffChangeModule`.
 
-~~~lean
-theorem modG_of_opHyp (hOps : OpsIn2) {B : Base} {D : Datum B} {c : Coef B} (W0 : BasicWeightData D) {n : ℕ} (f : LevelWeightDiamondAlgebra D c n →+* Ql B.p) (hyp226 : D.Neat)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{W0} \thinspace f \thinspace \varphi R \thinspace h \varphi \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffChangeModule_zero :
+    coeffChangeModule W0 f φR hφ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenIdeals"]
+    m1["TwistedAction"]
+    m2["FinitelyGenerated"]
+    m3["RamifiedPlaces"]
+    m4["OperatorFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LevelZeroModel.OpenIdeals](OpenIdeals.lean) · [LevelZeroModel.TwistedAction](TwistedAction.lean) · [CoefficientLattice.FinitelyGenerated](../CoefficientLattice/FinitelyGenerated.lean) · [OperatorExistence.RamifiedPlaces](../../HeckeAlgebras/OperatorExistence/RamifiedPlaces.lean) · [LevelZeroModel.OperatorFormula](OperatorFormula.lean)
 
 ## Files here
 
@@ -63,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [LevelZeroModel/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [FrobeniusEigenvectors/PicardTorsion](FrobeniusE
 
 [FrobeniusEigenvectors/PicardTorsion](FrobeniusEigenvectors/PicardTorsion.lean) → [CoversOfLine/ResidueFrobenius](../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueFrobenius.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusEigenvectors/PicardTorsion.lean](FrobeniusEigenvectors/PicardTorsion.lean#L20) at line 20
+## Statement of `mem_layer_ring_iff_algebraMap_mem`
 
-~~~lean
-theorem picZero_frobenius_eigenvector_bound : PicZeroFrobeniusEigenvectorBound := by
-~~~
+In this subtree, [TowerReductionPlaces.ReductionCriterion](TowerReductionPlaces/ReductionCriterion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameAffineLine/OrderMultiplicative.lean](TameAffineLine/OrderMultiplicative.lean#L25) at line 25
+- $( a : E )$
 
-~~~lean
-theorem ord_algebraMap_eq_ramificationIndex_mul (hUK : ∀ V : HPlace k K, ∃ t, IsUnif V t)
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{Gr} . A \leftrightarrow \mathsf{algebraMap} \thinspace E \thinspace M \thinspace a \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_layer_ring_iff_algebraMap_mem
+    (a : E) :
+    a ∈ Gr.A ↔ algebraMap E M a ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjustmentLemmas"]
+    m1["ReductionCriterion"]
+    m2["Defs"]
+    m3["PlacesFiniteLayer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerReduction.AdjustmentLemmas](TowerReduction/AdjustmentLemmas.lean) · [TowerReductionPlaces.ReductionCriterion](TowerReductionPlaces/ReductionCriterion.lean) · [GoodReduction.Defs](../Curves/GoodReduction/Defs.lean) · [TowerReduction.PlacesFiniteLayer](../Curves/TowerReduction/PlacesFiniteLayer.lean)
 
 ## Subdirectories
 
@@ -240,5 +268,3 @@ theorem ord_algebraMap_eq_ramificationIndex_mul (hUK : ∀ V : HPlace k K, ∃ t
 | Valuations | 137 | [TameAffineLine/GaloisStatements](TameAffineLine/GaloisStatements.lean) → [FundamentalIdentity/Statement](../Valuations/FundamentalIdentity/Statement.lean) |
 | FieldTheory | 115 | [GenusOneFiniteness/OpenSubgroupGalois](GenusOneFiniteness/OpenSubgroupGalois.lean) → [Derivations/Integrality](../FieldTheory/Derivations/Integrality.lean) |
 | Statements | 59 | [GenericTower/GaloisStatements](GenericTower/GaloisStatements.lean) → [NonIsotrivialCurves/Defs](../Statements/NonIsotrivialCurves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [PlacesBelow](PlacesBelow.lean), imported by [Fa
 
 [FormBaseChange/PlacesBelow](PlacesBelow.lean) → [OrdinaryDescent/Blocks](../OrdinaryDescent/Blocks.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesBelow.lean](PlacesBelow.lean#L48) at line 48
+## Statement of `m_zero`
 
-~~~lean
-theorem out_of {D D' : Datum B} (hS : ContainsBadPlacesAbove D D') (hK : D.K ≤ D'.K) (n : ℕ)
-~~~
+In this directory, [FormBaseChange.PullbackCharacter](PullbackCharacter.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOneExtensions.lean](DegreeOneExtensions.lean#L55) at line 55
+- $( \mathsf{hS} : \mathbf{N1} )$
 
-~~~lean
-theorem res_dual {e : LocalCorrespondence.Ext x y} {V A : LocalCorrespondence.WD x n} {V' A' : LocalCorrespondence.WD y n} (hN : V.N = 0)
-~~~
+- $\lbrace D : \mathsf{Datum} \thinspace B \rbrace$
+
+- $( \chi : \mathsf{Arith} \thinspace D )$
+
+- $( h : \mathsf{IsOfFinOrder} \thinspace \chi . \mu )$
+
+Here $\mathbf{N1}$ denotes `WeightRingProperties`.
+
+The conclusion is
+
+$$
+\forall \tau , \chi . m \thinspace \tau = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem m_zero
+    (hS : WeightRingProperties)
+    {D : Datum B}
+    (χ : Arith D)
+    (h : IsOfFinOrder χ.μ) :
+    ∀ τ, χ.m τ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PullbackCharacter"]
+    m2["Weight"]
+    m3["CentralCharacterUnits"]
+    m4["CuspidalSystem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FormBaseChange.Statements](Statements.lean) · [FormBaseChange.PullbackCharacter](PullbackCharacter.lean) · [FormBaseChange.Weight](Weight.lean) · [LocalComponents.CentralCharacterUnits](../../../SolubleLayers/AutomorphicForms/LocalComponents/CentralCharacterUnits.lean) · [CyclicTwist.CuspidalSystem](../CyclicTwist/CuspidalSystem.lean)
 
 ## Files here
 
@@ -77,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryDescent | 7 | [FormBaseChange/DegreeOneExtensions](DegreeOneExtensions.lean) → [OrdinaryDescent/Blocks](../OrdinaryDescent/Blocks.lean) |
 | SolubleLayers | 6 | [FormBaseChange/PullbackCharacter](PullbackCharacter.lean) → [LocalComponents/CentralCharacterUnits](../../../SolubleLayers/AutomorphicForms/LocalComponents/CentralCharacterUnits.lean) |
 | Assembly | 5 | [FormBaseChange/EmbeddingCount](EmbeddingCount.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

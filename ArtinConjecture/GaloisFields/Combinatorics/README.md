@@ -16,17 +16,48 @@ One exit from this directory is [SchurFunctions/LittlewoodIntegerWeights](SchurF
 
 [SchurFunctions/LittlewoodIntegerWeights](SchurFunctions/LittlewoodIntegerWeights.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SchurFunctions/LittlewoodIntegerWeights.lean](SchurFunctions/LittlewoodIntegerWeights.lean#L37) at line 37
+## Statement of `tl_dt_eq_self`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.weightedLittlewoodIdentity_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodSum.WeightedLittlewoodIdentity := by
-~~~
+In this subtree, [OrderedSubdivision.PartialSums](OrderedSubdivision/PartialSums.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConfigurationCounts/BlockGrouping.lean](ConfigurationCounts/BlockGrouping.lean#L65) at line 65
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.GroupPermutationAssembly.gAsm_holds : ArtinGalois.GroupPermutationAssembly.GroupOfUnnestingPerm := by
-~~~
+- $( c : \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall j , \mathsf{tl} \thinspace ( \mathsf{dt} \thinspace c ) \thinspace j = c \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tl_dt_eq_self
+    {n : ℕ}
+    (c : Fin n → ℝ) :
+    ∀ j, tl (dt c) j = c j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderedSubdivision"]
+    m1["PartialSums"]
+    m2["GeneratorSets"]
+    m3["Enumerations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Triangulation.OrderedSubdivision](../Statements/Triangulation/OrderedSubdivision.lean) · [OrderedSubdivision.PartialSums](OrderedSubdivision/PartialSums.lean) · [FanSubdivision.GeneratorSets](../Topology/FanSubdivision/GeneratorSets.lean) · [OrderedSubdivision.Enumerations](OrderedSubdivision/Enumerations.lean)
 
 ## Subdirectories
 
@@ -57,5 +88,3 @@ theorem ArtinGalois.GroupPermutationAssembly.gAsm_holds : ArtinGalois.GroupPermu
 | SolubleLayers | 3 | [SchurFunctions/BialternantJacobiTrudi](SchurFunctions/BialternantJacobiTrudi.lean) → [Unramified/SphericalKirillovNorm](../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/SphericalKirillovNorm.lean) |
 | LFunctions | 2 | [ConfigurationCounts/BlockGrouping](ConfigurationCounts/BlockGrouping.lean) → [MeanValueAssembly/ReductionToHighRank](../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
 | PadicGroups | 2 | [SchurFunctions/ScalingConjugation](SchurFunctions/ScalingConjugation.lean) → [KirillovPairing/SphericalSeries](../PadicGroups/KirillovPairing/SphericalSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

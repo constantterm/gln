@@ -16,17 +16,45 @@ One exit from this directory is [Frames](Frames.lean), imported by [SteinbergRan
 
 [Forests/Frames](Frames.lean) → [Lamination/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L76) at line 76
+## Statement of `dist_le`
 
-~~~lean
-theorem eventually_monomials : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, (Frames.mk (frames K) b V).Monomials := by
-~~~
+In this directory, [Forests.Components](Components.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousProfiles.lean](ContinuousProfiles.lean#L109) at line 109
+- $( n \thinspace \delta \thinspace g \thinspace z )$
 
-~~~lean
-theorem inf_le_ideal (T : DisjointFramings K (Fin 4)) {ψ φ : Profile 𝔾} (a : Sparse graphSpread (support ψ)) (b : Sparse graphSpread (support φ))
-~~~
+The conclusion is
+
+$$
+F . \mathsf{dist} \thinspace ( C . \mathsf{tip} \thinspace n ) \thinspace \delta \thinspace z \le C . \theta \thinspace n \thinspace \delta \thinspace g \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_le
+    (n δ g z) :
+    F.dist (C.tip n) δ z ≤ C.θ n δ g z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Edges"]
+    m1["Components"]
+    m2["MonomialIdealSums"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Forests.Edges](Edges.lean) · [Forests.Components](Components.lean) · [Forests.MonomialIdealSums](MonomialIdealSums.lean) · [Forests.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ideals | 2 | [Forests/BrianconSkoda](BrianconSkoda.lean) → [Ideals/Sections](../Ideals/Sections.lean) |
 | SteinbergForms | 2 | [Forests/BrianconSkoda](BrianconSkoda.lean) → [LocalIdeals/Skoda](../../../SteinbergForms/Lamination/LocalIdeals/Skoda.lean) |
 | FrameRank | 1 | [Forests/ContinuousProfiles](ContinuousProfiles.lean) → [UpperBound/StarKernel](../FrameRank/UpperBound/StarKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

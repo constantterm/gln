@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [EllipticRepresentationCount/Main](Main.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exists_maximalCompact_conj_eq`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.e1f_holds : ArtinGalois.EllipticWhittakerLocal.E1f := by
-~~~
+In this directory, [EllipticRepresentationCount.Conjugation](Conjugation.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L20) at line 20
+- $\lbrace g \thinspace u : x . G \thinspace n \rbrace$
 
-~~~lean
-theorem main (hc : EllipticIsCompactInduction) (hd : CliffordInducingTypeDimensionBound) : CompactInductionCount := by
-~~~
+- $( \mathsf{hg} : g \in \mathbf{N1} \thinspace x \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `CenterMulIntegralPoints`, $\mathbf{N2}$ denotes `IntegralPointsGL`.
+
+The conclusion is
+
+$$
+\exists k , k \in \mathbf{N2} \thinspace x \thinspace n \land g^{-1} \cdot u \cdot g = k^{-1} \cdot u \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_maximalCompact_conj_eq
+    {g u : x.G n}
+    (hg : g ∈ CenterMulIntegralPoints x n) :
+    ∃ k, k ∈ IntegralPointsGL x n ∧ g⁻¹ * u * g = k⁻¹ * u * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentreTimesCompact"]
+    m1["Conjugation"]
+    m2["InducedIsomorphism"]
+    m3["CosetRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EllipticRepresentationCount.CentreTimesCompact](CentreTimesCompact.lean) · [EllipticRepresentationCount.Conjugation](Conjugation.lean) · [EllipticRepresentationCount.InducedIsomorphism](InducedIsomorphism.lean) · [EllipticRepresentationCount.CosetRepresentatives](CosetRepresentatives.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [EllipticRepresentationCount/Main](Main.lean) → [RankinSelberg/NonemptyTowersLemmas](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowersLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

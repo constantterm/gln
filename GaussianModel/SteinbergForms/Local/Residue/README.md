@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/L
 
 [Residue/Main](Main.lean) → [Local/TestModels](../TestModels.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `exists_negPower_eq_of_pos`
 
-~~~lean
-theorem Presented.exists_reads (h : Presented Y u U C) (s : Saturated Y u) (p : 0 ≤ C) (_ : ∀ y ∈ Y, Antitone (U y)) (K : ℝ) :
-~~~
+In this directory, [Residue.GaussNorm](GaussNorm.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NewtonInterpolation.lean](NewtonInterpolation.lean#L129) at line 129
+- $( h : 0 \lt t )$
 
-~~~lean
-theorem Dual.dvd_coord (split : ∀ χ : Polynomial O, χ.Monic → χ.Splits) (d : Dual ν ℓ D eq c) (l : t ∣ ℓ ^ M) {f}
-~~~
+The conclusion is
+
+$$
+\exists s , \mathsf{pw} \thinspace s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_negPower_eq_of_pos
+    (h : 0 < t) :
+    ∃ s, pw s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonInterpolation"]
+    m1["GaussNorm"]
+    m2["Nullstellensatz"]
+    m3["JetBounds"]
+    m4["GenericGrids"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Residue.NewtonInterpolation](NewtonInterpolation.lean) · [Residue.GaussNorm](GaussNorm.lean) · [Local.Nullstellensatz](../Nullstellensatz.lean) · [Residue.JetBounds](JetBounds.lean) · [Lists.GenericGrids](../../Leaf/Lists/GenericGrids.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 3 | [Residue/NewtonInterpolation](NewtonInterpolation.lean) → [PotentialTheory/SmallComponents](../../Leaf/PotentialTheory/SmallComponents.lean) |
 | FilledFibre | 1 | [Residue/Main](Main.lean) → [Mass/TateAlgebra](../../FilledFibre/Cells/Mass/TateAlgebra.lean) |
 | TestModels.lean | 1 | [Residue/Main](Main.lean) → [Local/TestModels](../TestModels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

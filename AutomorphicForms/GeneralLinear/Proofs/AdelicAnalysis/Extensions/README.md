@@ -16,17 +16,45 @@ One exit from this directory is [CompletionMap](CompletionMap.lean), imported by
 
 [Extensions/CompletionMap](CompletionMap.lean) → [Heights/WeakLift](../../ArchimedeanParameters/Heights/WeakLift.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompletionMap.lean](CompletionMap.lean#L59) at line 59
+## Statement of `pinf_iA_eq_iE_pinf`
 
-~~~lean
-theorem under_tendsto : Tendsto (fun w : Pl k' => w.under (𝓞 k)) cofinite cofinite := by
-~~~
+In this directory, [Extensions.AdelicEmbedding](AdelicEmbedding.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicEmbedding.lean](AdelicEmbedding.lean#L43) at line 43
+- $( x : \mathsf{Ad} \thinspace k )$
 
-~~~lean
-theorem main : St_bas → St_ext := fun hb k k' _ _ _ _ _ _ _ => ⟨
-~~~
+The conclusion is
+
+$$
+\mathsf{pinf} \thinspace ( \mathsf{iA} \thinspace k \thinspace k^{\prime} \thinspace x ) = \mathsf{iE} \thinspace k \thinspace k^{\prime} \thinspace ( \mathsf{pinf} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pinf_iA_eq_iE_pinf
+    (x : Ad k) :
+    pinf (iA k k' x) = iE k k' (pinf x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteEmbedding"]
+    m1["AdelicEmbedding"]
+    m2["Main"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Extensions.InfiniteEmbedding](InfiniteEmbedding.lean) · [Extensions.AdelicEmbedding](AdelicEmbedding.lean) · [InducedSystems.Main](../../../InducedSystems/Main.lean) · [SolubleTowerLemmas.Part05](../../SolubleTowerLemmas/Part05.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 3 | [Extensions/AdelicEmbedding](AdelicEmbedding.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
 | ArchimedeanParameters | 1 | [Extensions/CompletionMap](CompletionMap.lean) → [Heights/WeakLift](../../ArchimedeanParameters/Heights/WeakLift.lean) |
 | QuadraticCharacters | 1 | [Extensions/RelativeTrace](RelativeTrace.lean) → [QuadraticCharacters/AbsoluteValueCongruence](../../QuadraticCharacters/AbsoluteValueCongruence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

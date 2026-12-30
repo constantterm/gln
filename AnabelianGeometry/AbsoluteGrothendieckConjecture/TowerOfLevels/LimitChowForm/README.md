@@ -16,17 +16,55 @@ One exit from this directory is [ChowSplitting](ChowSplitting.lean), imported by
 
 [LimitChowForm/ChowSplitting](ChowSplitting.lean) → [LimitChowForm/ChowSplitting](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/LimitChowForm/ChowSplitting.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChowSplitting.lean](ChowSplitting.lean#L65) at line 65
+## Statement of `gaussField_theta_mem`
 
-~~~lean
-theorem exists_chowForm_splitting_on_hyperplanes (hI : In p) {X : Ctx p} (hG : G0 X) (M : L0.Mod X) (z : Pt M) (hM : M.IsFull) (hz : z.Level) :
-~~~
+In this directory, [LimitChowForm.LinearFactors](LinearFactors.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hyperplanes.lean](Hyperplanes.lean#L67) at line 67
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem visible_dim_one_and_visible_of_spec (hI : In p) (hG : G0 X) (Φ : Fam A) (l t : ℕ) (y : Φ.J l → Φ.C l) (hy : (Φ.zt t l).IsVisible₂ y) :
-~~~
+$$
+( G : \mathsf{GaussField}_{2} \thinspace p \thinspace g )
+$$
+
+- $( b : \mathsf{Fin} \thinspace g )$
+
+The conclusion is
+
+$$
+G . \theta \thinspace b \in G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussField_theta_mem
+    {g : ℕ}
+    (G : GaussField₂ p g)
+    (b : Fin g) :
+    G.θ b ∈ G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponents"]
+    m1["LinearFactors"]
+    m2["ClosedSubfields"]
+    m3["SupportAlgebraic"]
+    m4["ClassStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LimitChowForm.Exponents](Exponents.lean) · [LimitChowForm.LinearFactors](LinearFactors.lean) · [LogDerivative.ClosedSubfields](../../GaussFields/HyodoTheorem/LogDerivative/ClosedSubfields.lean) · [LimitChowForm.SupportAlgebraic](SupportAlgebraic.lean) · [ClassPeriods.ClassStabiliser](../ClassPeriods/ClassStabiliser.lean)
 
 ## Files here
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassPeriods | 1 | [LimitChowForm/LinearFactors](LinearFactors.lean) → [ClassPeriods/ClassStabiliser](../ClassPeriods/ClassStabiliser.lean) |
 | Results.lean | 1 | [LimitChowForm/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
 | TowerPoints | 1 | [LimitChowForm/GaussFieldIndependence](GaussFieldIndependence.lean) → [TowerPoints/Specialisation](../TowerPoints/Specialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

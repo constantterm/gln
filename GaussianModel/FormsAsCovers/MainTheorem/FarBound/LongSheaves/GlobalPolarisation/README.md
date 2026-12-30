@@ -16,17 +16,52 @@ One exit from this directory is [LowAndWideClasses](LowAndWideClasses.lean), imp
 
 [GlobalPolarisation/LowAndWideClasses](LowAndWideClasses.lean) → [SheafSequences/SecondAveraging](../SheafSequences/SecondAveraging.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [LowAndWideClasses.lean](LowAndWideClasses.lean#L247) at line 247
+## Statement of `Matches.walls_mem`
 
-~~~lean
-theorem normed_top : W.Normed w x.support (L.norm (B * cost d' 1) n) := fun _ _ has =>
-~~~
+In this directory, [GlobalPolarisation.WallExistence](WallExistence.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CornerRegularity.lean](CornerRegularity.lean#L99) at line 99
+- $( h : \mathsf{Matches} \thinspace f \thinspace w )$
 
-~~~lean
-theorem exists_nearlyRegular_corner (W : ℕ) : ∀ᶠ C : ℝ in atTop, ∀ᶠ K in atTop, ∀ {P₀ P I : Type} [Divisors P₀] [Divisors P] [Nonempty P₀] {X₀ : Summit.Model P₀ d₀} {X : Summit.Model P d}
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+\forall u \in \mathsf{walls} \thinspace w \thinspace s , u \in \mathsf{seeded} \thinspace f \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Matches.walls_mem
+    (h : Matches f w)
+    (s) :
+    ∀ u ∈ walls w s, u ∈ seeded f w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PureTestApproximation"]
+    m1["WallExistence"]
+    m2["Main"]
+    m3["CountableTestFamilies"]
+    m4["StripReduction"]
+    m5["LevelDataExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GlobalPolarisation.PureTestApproximation](PureTestApproximation.lean) · [GlobalPolarisation.WallExistence](WallExistence.lean) · [Kernels.Main](../../TorsionSheavesShort/Kernels/Main.lean) · [TorsionSheavesShort.CountableTestFamilies](../../TorsionSheavesShort/CountableTestFamilies.lean) · [SheafSequences.StripReduction](../SheafSequences/StripReduction.lean) · [TopClass.LevelDataExistence](../../StableLattices/TopClass/LevelDataExistence.lean)
 
 ## Files here
 
@@ -78,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StableLattices | 3 | [GlobalPolarisation/WallExistence](WallExistence.lean) → [TopClass/LevelDataExistence](../../StableLattices/TopClass/LevelDataExistence.lean) |
 | Cone | 1 | [GlobalPolarisation/BranchBox](BranchBox.lean) → [Cone/ContractedRing](../../Cone/ContractedRing.lean) |
 | Lattice | 1 | [GlobalPolarisation/BranchBox](BranchBox.lean) → [Lattice/RowInjection](../Lattice/RowInjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

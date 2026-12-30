@@ -16,17 +16,52 @@ One exit from this directory is [PointAtConstants](PointAtConstants.lean), impor
 
 [SatakeValues/PointAtConstants](PointAtConstants.lean) → [PreliminaryField/CharacterKernelField](../../GaloisRepresentations/PreliminaryField/CharacterKernelField.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointAtConstants.lean](PointAtConstants.lean#L403) at line 403
+## Statement of `exists_fin`
 
-~~~lean
-theorem HeckeValuesAtPlace.heckeValueEqSatakeEsymmOf_holds : HeckeValueEqSatakeEsymmOf := by
-~~~
+In this directory, [SatakeValues.CyclotomicSquareCharacter](CyclotomicSquareCharacter.lean#L464) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorSmallness.lean](GeneratorSmallness.lean#L283) at line 283
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem eigenvalueSumsEqTrace_holds : PointCharacterEigenvalues.EigenvalueSumsEqTrace := by
-~~~
+- $( A : \mathsf{Multiset} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists \alpha : \mathsf{Fin} \thinspace ( \mathsf{Multiset} . \mathsf{card} \thinspace A ) \to K , A = \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin
+    {K : Type}
+    (A : Multiset K) :
+    ∃ α : Fin (Multiset.card A) → K, A = Finset.univ.val.map α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaLifting"]
+    m1["Cyclotomic<br/>SquareCharacter"]
+    m2["LocalParameters"]
+    m3["CMFieldStatements"]
+    m4["PointAtConstants"]
+    m5["GenericElementNonzero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [SatakeValues.CyclotomicSquareCharacter](CyclotomicSquareCharacter.lean) · [WeilDeligne.LocalParameters](../../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/LocalParameters.lean) · [AutomorphyLifting.CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean) · [SatakeValues.PointAtConstants](PointAtConstants.lean) · [SatakeValues.GenericElementNonzero](GenericElementNonzero.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [SatakeValues/PointAtConstants](PointAtConstants.lean) → [PreliminaryField/CharacterKernelField](../../GaloisRepresentations/PreliminaryField/CharacterKernelField.lean) |
 | KernelOperators | 3 | [SatakeValues/FullSymmetricFunctions](FullSymmetricFunctions.lean) → [KernelOperators/DoubleCosetOperators](../KernelOperators/DoubleCosetOperators.lean) |
 | ClassFieldTheory | 2 | [SatakeValues/FullSymmetricFunctions](FullSymmetricFunctions.lean) → [RayClassCharacters/ScalarMatrices](../../ClassFieldTheory/RayClassCharacters/ScalarMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

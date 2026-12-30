@@ -16,17 +16,50 @@ One exit from this directory is [Part03](Part03.lean), imported by [NodalCurves/
 
 [UniformiserRoots/Part03](Part03.lean) → [KummerCocycle/Existence](../Existence.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L13) at line 13
+## Statement of `galois_fixes_const`
 
-~~~lean
-theorem exists_compatible_uniformiser_roots (hP : ProP p F) (π : GaM M →* F) (hc : Continuous π) (hs : Function.Surjective π)
-~~~
+In this directory, [UniformiserRoots.Part01](Part01.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L20) at line 20
+- $( \delta : \mathsf{GaM} \thinspace M )$
 
-~~~lean
-theorem exists_normalised_uniformiser_root (hP : ProP p F) (π : GaM M →* F) (hc : Continuous π) (hs : Function.Surjective π)
-~~~
+- $( c : \mathsf{Qb} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `AlgebraicClosure`.
+
+The conclusion is
+
+$$
+\delta \thinspace ( \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( \mathbf{N1} \thinspace M ) \thinspace c ) = \mathsf{algebraMap} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( \mathbf{N1} \thinspace M ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_fixes_const
+    (δ : GaM M)
+    (c : Qb p) :
+    δ (algebraMap (Qb p) (AlgebraicClosure M) c) = algebraMap (Qb p) (AlgebraicClosure M) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Congruences"]
+    m1["Part01"]
+    m2["Part02"]
+    m3["UniformiserRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerCocycle.Congruences](../Congruences.lean) · [UniformiserRoots.Part01](Part01.lean) · [UniformiserRoots.Part02](Part02.lean) · [KummerCocycles.UniformiserRoots](../../../NodalDataProfiniteIntegers/KummerCocycles/UniformiserRoots.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Existence.lean | 1 | [UniformiserRoots/Part03](Part03.lean) → [KummerCocycle/Existence](../Existence.lean) |
 | NodalDataProfiniteIntegers | 1 | [UniformiserRoots/Part01](Part01.lean) → [KummerCocycles/UniformiserRoots](../../../NodalDataProfiniteIntegers/KummerCocycles/UniformiserRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

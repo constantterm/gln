@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CuspidalSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `splitCaseReduction_holds_atEveryPrime`
 
-~~~lean
-theorem splitCaseReduction_holds_atEveryPrime : AbsoluteGrothendieck.CrossedProductExtension.CuspSectionReductionAtEveryPrime p := crossedProductReduction_holds_atEveryPrime p
-~~~
+In this directory, [CuspidalSection.Main](Main.lean#L67) gives the following theorem. Section variables and instances remain in scope.
 
-From [CrossedProductReduction.lean](CrossedProductReduction.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CrossedProductExtension`, $\mathbf{N3}$ denotes `CuspSectionReductionAtEveryPrime`.
 
-~~~lean
-theorem crossedProductReduction_holds_atEveryPrime : AbsoluteGrothendieck.CrossedProductExtension.CuspSectionReductionAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem splitCaseReduction_holds_atEveryPrime :
+    AbsoluteGrothendieck.CrossedProductExtension.CuspSectionReductionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedProductReduction"]
+    m1["CuspidalSection.Main"]
+    m2["CyclotomicCharacter"]
+    m3["Weights"]
+    m4["NonsplitLocal<br/>Theorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspidalSection.CrossedProductReduction](CrossedProductReduction.lean) · [CuspidalSection.Main](Main.lean) · [CuspidalSection.CyclotomicCharacter](CyclotomicCharacter.lean) · [CuspidalSection.Weights](Weights.lean) · [NonsplitLocalTheorem.Main](../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CuspidalSection/Main](Main.lean) → [NonsplitLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

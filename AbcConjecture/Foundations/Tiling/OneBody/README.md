@@ -16,11 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Ti
 
 [OneBody/Basic](Basic.lean) → [Tiling/Array](../Array.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L97) at line 97
+## Statement of `held_ne_zero_of_ne_zero`
 
-~~~lean
-theorem mean_le_sum (G : Flat) {ι : Type} [Fintype ι] [Nonempty ι] (T : (∀ v, X v) → ℚ) (y : ι → V → E2)
-~~~
+In this directory, [OneBody.Basic](Basic.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{Nonempty} \thinspace A ]$
+
+- $( h : V \times A \to P )$
+
+- $\lbrace T : ( \forall v , X \thinspace v ) \to \mathbb{Q} \rbrace$
+
+- $( \mathsf{hT} : T \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{oneBodyTensor} \thinspace h \thinspace T \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem held_ne_zero_of_ne_zero
+    [Nonempty A]
+    (h : V × A → P)
+    {T : (∀ v, X v) → ℚ}
+    (hT : T ≠ 0) :
+    oneBodyTensor h T ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nodes"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["Array"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tiling.Nodes](../Nodes.lean) · [OneBody.Basic](Basic.lean) · [Thickening.Defs](../Thickening/Defs.lean) · [Tiling.Array](../Array.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Array.lean | 1 | [OneBody/Basic](Basic.lean) → [Tiling/Array](../Array.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

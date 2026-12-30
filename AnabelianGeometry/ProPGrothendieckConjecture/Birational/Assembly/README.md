@@ -16,17 +16,46 @@ One exit from this directory is [KummerAndValuations](KummerAndValuations.lean),
 
 [Assembly/KummerAndValuations](KummerAndValuations.lean) → [PadicCurves/ConjugationMinusIdentity](../PadicCurves/ConjugationMinusIdentity.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerAndValuations.lean](KummerAndValuations.lean#L49) at line 49
+## Statement of `measureValuedCocycles_and_thricePuncturedLine`
 
-~~~lean
-theorem j_z0 : Z0 := z0_of rootFixingSubgroupProperties_holds kf_holds assembly_fourth_statement assembly_fifth_statement j_ex
-~~~
+In this directory, [Assembly.PadicCurves](PadicCurves.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [PadicCurves.lean](PadicCurves.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `IsomorphismsOverPadicTowers`, $\mathbf{N2}$ denotes `ThricePuncturedLineOverPadicTowers`.
 
-~~~lean
-theorem measureValuedCocycles_and_thricePuncturedLine : IsomorphismsOverPadicTowers ∧ ThricePuncturedLineOverPadicTowers :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem measureValuedCocycles_and_thricePuncturedLine :
+    IsomorphismsOverPadicTowers ∧ ThricePuncturedLineOverPadicTowers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicCurves"]
+    m1["PadicCurves"]
+    m2["ClosedConstants"]
+    m3["FixedFields"]
+    m4["RestrictionToTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.AlgebraicCurves](AlgebraicCurves.lean) · [Assembly.PadicCurves](PadicCurves.lean) · [PadicCurves.ClosedConstants](../PadicCurves/ClosedConstants.lean) · [PadicCurves.FixedFields](../PadicCurves/FixedFields.lean) · [TowerFieldMaps.RestrictionToTower](../../CurvesOverTowers/TowerFieldMaps/RestrictionToTower.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicCurves | 5 | [Assembly/KummerAndValuations](KummerAndValuations.lean) → [PadicCurves/ConjugationMinusIdentity](../PadicCurves/ConjugationMinusIdentity.lean) |
 | CurvesOverTowers | 1 | [Assembly/PadicCurves](PadicCurves.lean) → [TowerFieldMaps/RestrictionToTower](../../CurvesOverTowers/TowerFieldMaps/RestrictionToTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

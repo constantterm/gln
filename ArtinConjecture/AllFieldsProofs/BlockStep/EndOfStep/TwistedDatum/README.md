@@ -16,17 +16,54 @@ One exit from this directory is [DiscriminantUnit](DiscriminantUnit.lean), impor
 
 [TwistedDatum/DiscriminantUnit](DiscriminantUnit.lean) → [EndOfStep/DiscFaceFiniteness](../DiscFaceFiniteness.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiscriminantUnit.lean](DiscriminantUnit.lean#L36) at line 36
+## Statement of `mk_artin_eq_one`
 
-~~~lean
-theorem disc_unit (P : Step C 𝔯 n M) (𝔡 : Disc C 𝔯 𝔒) (disc : IsUnit (P.at_ 𝔡.f).disc) :
-~~~
+In a related module on the import path, [BlockEnds.TruncatedTwistedData](../../BlockEnds/TruncatedTwistedData.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factors.lean](Factors.lean#L64) at line 64
+- $( a : S . H )$
 
-~~~lean
-theorem datum_append (w : 𝔯.IwasawaLimitData (ClassGroupModTorsion C.S)) (y : Datum (n + 1) (StageRingProduct 𝔯.R) C.S) (y' : Datum n (StageRingProduct 𝔯.R) C.S) (h : y'.δ = Fin.init y.δ)
-~~~
+- $( h : \mathsf{IsOfFinOrder} \thinspace a \lor a \in S . U )$
+
+Here $\mathbf{N1}$ denotes `ClassGroupModTorsion`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{mk} \thinspace S \thinspace ( S . \mathsf{art} \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_artin_eq_one
+    (a : S.H)
+    (h : IsOfFinOrder a ∨ a ∈ S.U) :
+    ClassGroupModTorsion.mk S (S.art a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedTwistedData"]
+    m1["Factors"]
+    m2["PatchedFunctorDefs"]
+    m3["DiscFaceFiniteness"]
+    m4["BoundaryValueDefs"]
+    m5["XiMeasureDefs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[BlockEnds.TruncatedTwistedData](../../BlockEnds/TruncatedTwistedData.lean) · [TwistedDatum.Factors](Factors.lean) · [BlockStep.PatchedFunctorDefs](../../../../AllFields/EveryField/BlockStep/PatchedFunctorDefs.lean) · [EndOfStep.DiscFaceFiniteness](../DiscFaceFiniteness.lean) · [PatchedComplexes.BoundaryValueDefs](../../../../AllFields/EveryField/PatchedComplexes/BoundaryValueDefs.lean) · [BlockStep.XiMeasureDefs](../../../../AllFields/EveryField/BlockStep/XiMeasureDefs.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DiscFaceFiniteness.lean | 3 | [TwistedDatum/DiscriminantUnit](DiscriminantUnit.lean) → [EndOfStep/DiscFaceFiniteness](../DiscFaceFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

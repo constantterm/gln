@@ -16,17 +16,52 @@ One exit from this directory is [PointCharacters](PointCharacters.lean), importe
 
 [Patching/PointCharacters](PointCharacters.lean) → [PatchedEigenspace/ChainMap](../PatchedEigenspace/ChainMap.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointCharacters.lean](PointCharacters.lean#L109) at line 109
+## Statement of `P_sub`
 
-~~~lean
-theorem triv_ev {J : ArtinGalois.Fam.Base} {D : Datum J} (c : Coef J) (hS : ArtinGalois.Fam.WeightRingProperties) (n : ℕ) :
-~~~
+In this directory, [Patching.PointCharacters](PointCharacters.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyRing.lean](FamilyRing.lean#L9) at line 9
+- $\lbrace J : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{Base} \rbrace$
 
-~~~lean
-def FamilyHeckeRingLocalNoetherian : Prop := ArtinGalois.ZZ.FIn → ArtinGalois.ZZ.AllFake fun J _ _ _ _ _ 𝓕 _ =>
-~~~
+- $( D : \mathsf{Datum} \thinspace J )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+D . P \subseteq ( D . \mathsf{S0} : \mathsf{Set} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace D . F ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_sub
+    {J : ArtinGalois.Fam.Base}
+    (D : Datum J) :
+    D.P ⊆ (D.S0 : Set (RamanujanSelberg.Pl D.F))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelProperties"]
+    m1["PointCharacters"]
+    m2["Transfer"]
+    m3["ComplexesExistence"]
+    m4["ChainMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Patching.LevelProperties](LevelProperties.lean) · [Patching.PointCharacters](PointCharacters.lean) · [ZetaCocycles.Transfer](../../../SolubleLayers/ZetaCocycles/Transfer.lean) · [Patching.ComplexesExistence](ComplexesExistence.lean) · [PatchedEigenspace.ChainMap](../PatchedEigenspace/ChainMap.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [Patching/FamilyRing](FamilyRing.lean) → [AutomorphicFamilies/HeckeFamilyForms](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/HeckeFamilyForms.lean) |
 | AuxiliaryFamilyLevel | 1 | [Patching/FamilyRing](FamilyRing.lean) → [AuxiliaryFamilyLevel/EulerPolynomialGerms](../AuxiliaryFamilyLevel/EulerPolynomialGerms.lean) |
 | Statements | 1 | [Patching/Occurrence](Occurrence.lean) → [AuxiliaryFamily/ClassicalForms](../../Statements/AuxiliaryFamily/ClassicalForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [AffineCurves
 
 [Reductions/Part01](Part01.lean) → [Automorphisms/CountingHomomorphisms](../AffineCurves/Automorphisms/CountingHomomorphisms.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `exists_twistedConj_eq_of_mapsTo`
 
-~~~lean
-structure Cu {p : ℕ} [Fact p.Prime] (X : ClosedCurveField p) (Q : Type) [Group Q] [TopologicalSpace Q] where
-~~~
+In a related module on the import path, [AnalyticCharacters.TwistedConjugation](../AnalyticCharacters/TwistedConjugation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldClass.lean](FieldClass.lean#L8) at line 8
+- $( h : \forall a \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace a \in A )$
 
-~~~lean
-def SubPadicGaloisFieldClass : Prop := ∀ (p : ℕ) [Fact p.Prime] (K K' : Type) [Field K] [Field K'] [Algebra K K'], IsGaloisOverSubPadic p K → Nonempty (AlgebraicClosure K →+* PadicAlgCl p) ∧ ((⊤ : Inter…
-~~~
+The conclusion is
+
+$$
+\forall a \in A , \exists b \in A , \mathsf{diC} \thinspace \sigma \thinspace m \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_twistedConj_eq_of_mapsTo
+    (h : ∀ a ∈ A, diC σ m a ∈ A) :
+    ∀ a ∈ A, ∃ b ∈ A, diC σ m b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["TwistedConjugation"]
+    m2["UnramifiedMap"]
+    m3["Part01"]
+    m4["Part03"]
+    m5["Part04"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Reductions.Characters](Characters.lean) · [AnalyticCharacters.TwistedConjugation](../AnalyticCharacters/TwistedConjugation.lean) · [Reductions.UnramifiedMap](UnramifiedMap.lean) · [Reductions.Part01](Part01.lean) · [Lemmas.Part03](../AnalyticCharacters/Lemmas/Part03.lean) · [Lemmas.Part04](../AnalyticCharacters/Lemmas/Part04.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldMaps | 19 | [Reductions/CommonKernel](CommonKernel.lean) → [Lemmas/Part01](../FieldMaps/Lemmas/Part01.lean) |
 | DiscBounds | 16 | [Reductions/DiscretelyValuedSubfield](DiscretelyValuedSubfield.lean) → [DiscBounds/RootsOfUnityAction](../DiscBounds/RootsOfUnityAction.lean) |
 | AnalyticCharacters | 15 | [Reductions/Characters](Characters.lean) → [Lemmas/Part03](../AnalyticCharacters/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

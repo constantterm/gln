@@ -16,17 +16,49 @@ One exit from this directory is [ProjectionFormula/PerfectForm](ProjectionFormul
 
 [ProjectionFormula/PerfectForm](ProjectionFormula/PerfectForm.lean) → [SurfaceGroupCuts/Pro2SurfaceAutomorphisms](../../../ReciprocityLaw/SurfaceGroupCuts/Pro2SurfaceAutomorphisms.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectionFormula/PerfectForm.lean](ProjectionFormula/PerfectForm.lean#L77) at line 77
+## Statement of `cyc_le_cyc_iff_mem₂`
 
-~~~lean
-theorem surfaceFormNondegenerate_holds : surfaceFormNondegenerate p := by
-~~~
+In this subtree, [ProcyclicSubgroups.FiniteLevels](ProcyclicSubgroups/FiniteLevels.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticRoots/InvariantBilinearForms.lean](QuadraticRoots/InvariantBilinearForms.lean#L166) at line 166
+- $\lbrace x \thinspace y : F \rbrace$
 
-~~~lean
-theorem invariantBilinearFormRankOne_holds : InvariantBilinearFormRankLeOne p := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace x \le \mathsf{Cyc} \thinspace y \leftrightarrow x \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_le_cyc_iff_mem₂
+    {x y : F} :
+    Cyc x ≤ Cyc y ↔ x ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FiniteLevels"]
+    m2["ProcyclicCosets"]
+    m3["FrattiniAutomorphisms"]
+    m4["DescentKey"]
+    m5["SurfaceGroup<br/>Homomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProcyclicSubgroups.Basic](ProcyclicSubgroups/Basic.lean) · [ProcyclicSubgroups.FiniteLevels](ProcyclicSubgroups/FiniteLevels.lean) · [SupportOnEigenvectors.ProcyclicCosets](../../SecondMomentCircles/SupportOnEigenvectors/ProcyclicCosets.lean) · [ProPAutomorphisms.FrattiniAutomorphisms](../../SenOperatorSurfaceGroup/ProPAutomorphisms/FrattiniAutomorphisms.lean) · [ProcyclicSubgroups.DescentKey](ProcyclicSubgroups/DescentKey.lean) · [SharpCount.SurfaceGroupHomomorphisms](../../PuncturedSurfaceWeights/SharpCount/SurfaceGroupHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ theorem invariantBilinearFormRankOne_holds : InvariantBilinearFormRankLeOne p :=
 | ClosedSurfaceGroups | 11 | [Coboundary/ProcyclicOpenIntersection](Coboundary/ProcyclicOpenIntersection.lean) → [Assembly/OpenSubgroups](../../ClosedSurfaceGroups/Assembly/OpenSubgroups.lean) |
 | Main.lean | 10 | [CharacterTree/Reduced](CharacterTree/Reduced.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
 | DepthsAndLogarithms | 6 | [Coboundary/PadicPairingVanishing](Coboundary/PadicPairingVanishing.lean) → [ProcyclicSubgroups/Main](../../DepthsAndLogarithms/ProcyclicSubgroups/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Laurent/Poisson/
 
 [Clifford/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_faithful`
 
-~~~lean
-theorem Towers.trivial_or_SO3 {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [IsLie G]
-~~~
+In this directory, [Clifford.IrreducibleRepresentations](IrreducibleRepresentations.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleRepresentations.lean](IrreducibleRepresentations.lean#L94) at line 94
+- $[ \mathsf{T2Space} \thinspace G ]$
 
-~~~lean
-theorem exists_faithful [T2Space G] [Lie.IsLie G] : ∃ s : Finset (Irrep G), ∀ g, (∀ ρ ∈ s, ρ.hom g = 1) → g = 1 := by
-~~~
+- $[ \mathsf{Lie} . \mathsf{IsLie} \thinspace G ]$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace ( \mathsf{Irrep} \thinspace G ) , \forall g , ( \forall \rho \in s , \rho . \mathsf{hom} \thinspace g = 1 ) \to g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_faithful
+    [T2Space G]
+    [Lie.IsLie G] :
+    ∃ s : Finset (Irrep G), ∀ g, (∀ ρ ∈ s, ρ.hom g = 1) → g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clifford.Defs"]
+    m1["Irreducible<br/>Representations"]
+    m2["CompactLieGroups.Defs"]
+    m3["Spin"]
+    m4["LocalEstimates"]
+    m5["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Clifford.Defs](Defs.lean) · [Clifford.IrreducibleRepresentations](IrreducibleRepresentations.lean) · [CompactLieGroups.Defs](../../CompactLieGroups/Defs.lean) · [Clifford.Spin](Spin.lean) · [Clifford.LocalEstimates](LocalEstimates.lean) · [Poisson.Characters](../Poisson/Characters.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Dirichlet | 2 | [Clifford/Defs](Defs.lean) → [Dirichlet/Fourier](../Dirichlet/Fourier.lean) |
 | Poisson | 2 | [Clifford/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

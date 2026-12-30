@@ -16,17 +16,53 @@ One exit from this directory is [BasicData/LocalRank](BasicData/LocalRank.lean),
 
 [BasicData/LocalRank](BasicData/LocalRank.lean) → [LinearMethod/LimitFieldLemmas](../LinearMethod/LimitFieldLemmas.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BasicData/LocalRank.lean](BasicData/LocalRank.lean#L40) at line 40
+## Statement of `Lift.exists_forbid`
 
-~~~lean
-theorem local_rank (hw : w ∈ pPlaces p) {n : ℕ} (hn : n ≤ 2 * p) :
-~~~
+In this directory, [FittingIdeals.Representability](Representability.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisibility/IdealsAndMinors.lean](Divisibility/IdealsAndMinors.lean#L100) at line 100
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem complementaryMinor_eq {X : Matrix ι (ι ⊕ ι) A} {J : Finset ι} {C : Matrix ι ι A} (h : X * frame J C = 0) :
-~~~
+- $\lbrace w : \mathsf{Place} \thinspace p \rbrace$
+
+- $( \mathsf{hw} : w \notin D . \mathsf{pR} )$
+
+The conclusion is
+
+$$
+\exists T : D . \mathsf{Tower} , T . n = n \land w \in T . \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lift.exists_forbid
+    (n : ℕ)
+    {w : Place p}
+    (hw : w ∉ D.pR) :
+    ∃ T : D.Tower, T.n = n ∧ w ∈ T.Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousLifts"]
+    m1["Representability"]
+    m2["Bounds"]
+    m3["Exponent"]
+    m4["OfComplexes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MainRepresentation.ContinuousLifts](MainRepresentation/ContinuousLifts.lean) · [FittingIdeals.Representability](Representability.lean) · [FittingIdeals.Bounds](Bounds.lean) · [FittingIdeals.Exponent](Exponent.lean) · [MainRepresentation.OfComplexes](MainRepresentation/OfComplexes.lean)
 
 ## Subdirectories
 
@@ -98,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 14 | [HeckeFamily/GaloisProperties](HeckeFamily/GaloisProperties.lean) → [GermRepresentation/Crystalline](../../GaloisFields/Families/GermRepresentation/Crystalline.lean) |
 | AllFields | 9 | [BasicData/LocalRank](BasicData/LocalRank.lean) → [AuxiliaryFields/AnticyclotomicRank](../../AllFields/EveryField/LocalAtP/AuxiliaryFields/AnticyclotomicRank.lean) |
 | Main | 9 | [HeckeFamily/GaloisProperties](HeckeFamily/GaloisProperties.lean) → [Main/Defs](../Main/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

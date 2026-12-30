@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Condi
 
 [GoodPrimes/Main](Main.lean) → [Conditional/Main](../Conditional/Main.lean) → [Conclusions/Automorphy](../../Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `hasRoots_add_zeros`
 
-~~~lean
-theorem pureRepresentationsMatchAtGoodPrimes [Automorphy.Borrowed] : PureRepresentationsMatchAtGoodPrimes ℚ RamanujanSelberg.Form.IsTemperedAtAlmostAllPlaces :=
-~~~
+In this directory, [GoodPrimes.Factors](Factors.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unramified.lean](Unramified.lean#L59) at line 59
+- $\lbrace Y^{\prime} : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem IsRational.exists_exact (h : IsRational σ w τ (ofFn a)) (hn : 0 < n) (unit : ∀ p i, ‖a p i‖ = 1)
-~~~
+- $( \mathsf{zero} : \forall y \in Y^{\prime} , y = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{HasRoots} \thinspace P \thinspace ( Y + Y^{\prime} ) \leftrightarrow \mathsf{HasRoots} \thinspace P \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasRoots_add_zeros
+    {Y' : Multiset ℂ}
+    (zero : ∀ y ∈ Y', y = 0) :
+    HasRoots P (Y + Y') ↔ HasRoots P Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedPrime"]
+    m1["Factors"]
+    m2["Unramified"]
+    m3["Descent.Main"]
+    m4["GoodPrimes.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionalEquations.UnramifiedPrime](../FunctionalEquations/UnramifiedPrime.lean) · [GoodPrimes.Factors](Factors.lean) · [GoodPrimes.Unramified](Unramified.lean) · [Descent.Main](../Descent/Main.lean) · [GoodPrimes.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HasseWeil | 2 | [GoodPrimes/Main](Main.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) |
 | Conditional | 1 | [GoodPrimes/Main](Main.lean) → [Conditional/Main](../Conditional/Main.lean) |
 | Parameters | 1 | [GoodPrimes/Unramified](Unramified.lean) → [Parameters/Tempered](../Parameters/Tempered.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

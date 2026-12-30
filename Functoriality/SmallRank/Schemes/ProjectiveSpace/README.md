@@ -16,17 +16,54 @@ One exit from this directory is [StandardCharts](StandardCharts.lean), imported 
 
 [ProjectiveSpace/StandardCharts](StandardCharts.lean) → [Duality/AffineSpaceOverLine](../../EtaleCohomology/Duality/AffineSpaceOverLine.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardCharts.lean](StandardCharts.lean#L50) at line 50
+## Statement of `exists_isHomogeneousCoordinate`
 
-~~~lean
-theorem exists_chart_mem (R : Type) [CommRing R] (N : ℕ) (x : PP R N) :
-~~~
+In this directory, [ProjectiveSpace.ProjectiveLineGluing](ProjectiveLineGluing.lean#L1099) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveLineGluing.lean](ProjectiveLineGluing.lean#L1355) at line 1355
+- $( Q : \mathsf{P1} \thinspace ( \mathsf{Sp} \thinspace \kappa ) )$
 
-~~~lean
-theorem propCrit : PropCrit := by
-~~~
+- $( t : \mathbf{N1} \thinspace Q . p )$
+
+Here $\mathbf{N1}$ denotes `RationalPointOver`, $\mathbf{N2}$ denotes `IsHomogeneousCoordinate`.
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Fin} \thinspace 2 \to \kappa , v \ne 0 \land \mathbf{N2} \thinspace Q \thinspace t . 1 \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isHomogeneousCoordinate
+    (Q : P1 (Sp κ))
+    (t : RationalPointOver Q.p) :
+    ∃ v : Fin 2 → κ, v ≠ 0 ∧ IsHomogeneousCoordinate Q t.1 v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EtaleSheaves"]
+    m1["ProjectiveLineGluing"]
+    m2["ShimuraVariety"]
+    m3["CountablyManyConjugates"]
+    m4["Statement"]
+    m5["Localisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.EtaleSheaves](../../EtaleCohomology/Foundations/EtaleSheaves.lean) · [ProjectiveSpace.ProjectiveLineGluing](ProjectiveLineGluing.lean) · [UnitaryShimura.ShimuraVariety](../../Statements/UnitaryShimura/ShimuraVariety.lean) · [ComplexUniformization.CountablyManyConjugates](../../AbelianVarieties/ComplexUniformization/CountablyManyConjugates.lean) · [VanishingBelowMiddleDegree.Statement](../../Statements/VanishingBelowMiddleDegree/Statement.lean) · [HeckeOperatorsOnStrata.Localisation](../../EtaleCohomology/HeckeOperatorsOnStrata/Localisation.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 3 | [ProjectiveSpace/StandardCharts](StandardCharts.lean) → [Duality/AffineSpaceOverLine](../../EtaleCohomology/Duality/AffineSpaceOverLine.lean) |
 | Correspondences | 2 | [ProjectiveSpace/ProjectiveLineGluing](ProjectiveLineGluing.lean) → [Correspondences/ResidueFieldsFiniteFibres](../Correspondences/ResidueFieldsFiniteFibres.lean) |
 | SmoothOverDedekind | 2 | [ProjectiveSpace/ProjectiveLineGluing](ProjectiveLineGluing.lean) → [SmoothOverDedekind/FiniteBirationalIsomorphism](../SmoothOverDedekind/FiniteBirationalIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

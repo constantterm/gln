@@ -16,17 +16,47 @@ One exit from this directory is [AdelicOperators](AdelicOperators.lean), importe
 
 [Hecke/AdelicOperators](AdelicOperators.lean) → [CharacteristicZeroChains/BaseChange](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/BaseChange.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdelicOperators.lean](AdelicOperators.lean#L210) at line 210
+## Statement of `mul_le`
 
-~~~lean
-theorem twist {χ : (Af K)ˣ →* Rˣ} (h : IsClassFn S χ) (i) (f : GA K N → W) :
-~~~
+In this directory, [Hecke.LocalOperators](LocalOperators.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOperators.lean](LocalOperators.lean#L251) at line 251
+- $\lbrace x : F \rbrace$
 
-~~~lean
-theorem comm {Φ : GL (Fin N) F → M} (hK : ∀ u ∈ D.K N, ∀ g, Φ (g * u) = Φ g) (i j) :
-~~~
+The conclusion is
+
+$$
+D . v \thinspace x \cdot D . v \thinspace D . \pi \le 1 \leftrightarrow D . v \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le
+    {x : F} :
+    D.v x * D.v D.π ≤ 1 ↔ D.v x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFieldSubspaces"]
+    m1["LocalOperators"]
+    m2["AdelicOperators"]
+    m3["TameLevel.Satake"]
+    m4["OpenFace.Satake"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Hecke.FiniteFieldSubspaces](FiniteFieldSubspaces.lean) · [Hecke.LocalOperators](LocalOperators.lean) · [Hecke.AdelicOperators](AdelicOperators.lean) · [TameLevel.Satake](../../../PatchedComplexes/TameLevel/Satake.lean) · [OpenFace.Satake](../../../EveryField/PatchedComplexes/OpenFace/Satake.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 2 | [Hecke/AdelicOperators](AdelicOperators.lean) → [BruhatCochains/SimpleRoot](../../../PatchedComplexes/BruhatCochains/SimpleRoot.lean) |
 | Basic.lean | 1 | [Hecke/AdelicOperators](AdelicOperators.lean) → [OrdinaryChains/Basic](../Basic.lean) |
 | Ends.lean | 1 | [Hecke/Satake](Satake.lean) → [OrdinaryChains/Ends](../Ends.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

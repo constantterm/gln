@@ -16,17 +16,68 @@ One exit from this directory is [Defs](Defs.lean), imported by [Statements/Frobe
 
 [ClosedRelations/Defs](Defs.lean) → [FrobeniusCorrespondence/Conclusions](../../Statements/FrobeniusCorrespondence/Conclusions.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L89) at line 89
+## Statement of `eq_of_forall_openNormal_mem`
 
-~~~lean
-theorem existsDegreeCompatibleHom_of_finiteLevels (l : ℕ) (hl : l.Prime) (ab : ℕ → ℕ+) (hab : ∀ k : ℕ, ∃ b : ℕ, l ^ k ∣ (ab b : ℕ))
-~~~
+In this directory, [ClosedRelations.CompactIntersection](CompactIntersection.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProRElements.lean](ProRElements.lean#L10) at line 10
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsProRElement (r : ℕ) (y : G') : Prop :=
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $[ \mathbf{N2} \thinspace G ]$
+
+- $[ \mathsf{CompactSpace} \thinspace G ]$
+
+- $[ \mathbf{N3} \thinspace G ]$
+
+- $( a \thinspace b : G )$
+
+- $( h : \forall N : \mathsf{Subgroup} \thinspace G , \mathbf{N4} \thinspace N \to a^{-1} \cdot b \in N )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`, $\mathbf{N3}$ denotes `TotallyDisconnectedSpace`, $\mathbf{N4}$ denotes `IsOpenNormalSubgroup`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_of_forall_openNormal_mem
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    [IsTopologicalGroup G]
+    [CompactSpace G]
+    [TotallyDisconnectedSpace G]
+    (a b : G)
+    (h : ∀ N : Subgroup G, IsOpenNormalSubgroup N → a⁻¹ * b ∈ N) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CompactIntersection"]
+    m2["LimitPoint"]
+    m3["FiniteOpen<br/>NormalOvergroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ClosedRelations.Defs](Defs.lean) · [ClosedRelations.CompactIntersection](CompactIntersection.lean) · [ClosedRelations.LimitPoint](LimitPoint.lean) · [NormalizerHom.FiniteOpenNormalOvergroups](../NormalizerHom/FiniteOpenNormalOvergroups.lean)
 
 ## Files here
 
@@ -67,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [ClosedRelations/Defs](Defs.lean) → [RootsOfUnityDegrees/ExponentOne](../../FieldTheory/RootsOfUnityDegrees/ExponentOne.lean) |
 | FundamentalGroups | 3 | [ClosedRelations/Defs](Defs.lean) → [ProjectiveLineHomomorphism/Conclusion](../../FundamentalGroups/ProjectiveLineHomomorphism/Conclusion.lean) |
 | SylowHomomorphism | 3 | [ClosedRelations/ProRElements](ProRElements.lean) → [SylowHomomorphism/Statement](../SylowHomomorphism/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

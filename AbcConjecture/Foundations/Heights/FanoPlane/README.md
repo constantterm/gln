@@ -16,17 +16,47 @@ One exit from this directory is [Forms](Forms.lean), imported by [Heights/Transf
 
 [FanoPlane/Forms](Forms.lean) → [Transfer/CharacteristicTwoBound](../Transfer/CharacteristicTwoBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Forms.lean](Forms.lean#L89) at line 89
+## Statement of `supNorm_integerNodeMatrix_le_one`
 
-~~~lean
-theorem nrm_tri_le (hq : 2 ≤ q) (ho : Odd q) {U V : NameSampleSpace → ZMod q} (h : Unif (pair U V)) :
-~~~
+In this directory, [FanoPlane.Nodes](Nodes.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nodes.lean](Nodes.lean#L58) at line 58
+- $( v : \mathsf{Fin} \thinspace 3 )$
 
-~~~lean
-theorem nrm_hI_le_hS {d : Degree A} {C : ℝ} (hA : d.HeightLaws C) {y : Fin 3 → A.M.F} (hf : ∀ v, A.Fin' (y v))
-~~~
+The conclusion is
+
+$$
+\mathsf{supNorm} \thinspace ( \mathsf{gz3} \thinspace v ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supNorm_integerNodeMatrix_le_one
+    (v : Fin 3) :
+    supNorm (gz3 v) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["Nodes"]
+    m2["VariableFiltrations"]
+    m3["Places"]
+    m4["CharacteristicTwoBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Places.Words](../../Places/Words.lean) · [FanoPlane.Nodes](Nodes.lean) · [PartyGradings.VariableFiltrations](../../JetTheory/PartyGradings/VariableFiltrations.lean) · [Foundations.Places](../../Places.lean) · [Transfer.CharacteristicTwoBound](../Transfer/CharacteristicTwoBound.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 2 | [FanoPlane/Forms](Forms.lean) → [Transfer/CharacteristicTwoBound](../Transfer/CharacteristicTwoBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

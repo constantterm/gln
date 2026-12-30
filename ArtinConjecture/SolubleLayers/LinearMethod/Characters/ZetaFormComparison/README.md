@@ -16,17 +16,49 @@ One exit from this directory is [PluckerDependence](PluckerDependence.lean), imp
 
 [ZetaFormComparison/PluckerDependence](PluckerDependence.lean) → [Density/AnnihilatingForms](../Density/AnnihilatingForms.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PluckerDependence.lean](PluckerDependence.lean#L120) at line 120
+## Statement of `loc_eq`
 
-~~~lean
-theorem qplace_primeOf_iUnion_eq (hK : Ground B K) : (∀ v w, B.toZ.inducedPlace (toAbsoluteGalois p (P.g w)) ∈ Z.primeOf (fixedGrp K) (B.toZ.inducedPlace (toAbsoluteGalois p (P.g v))) → v = w) ∧
-~~~
+In this directory, [ZetaFormComparison.PluckerDependence](PluckerDependence.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaFactor.lean](GammaFactor.lean#L96) at line 96
+- $( i )$
 
-~~~lean
-theorem exists_local (hK : Ground B K) {v : P.V} (hW : Big (P.F v) W) : ∃ u, IsWtUnit u ∧ ∀ T, IsLevel K.toSubgroup T →
-~~~
+The conclusion is
+
+$$
+\mathsf{fr} . \mathsf{loc} \thinspace \chi \thinspace ( e \thinspace i ) = \mathsf{mu} \thinspace P \thinspace \chi \thinspace i . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_eq
+    (i) :
+    fr.loc χ (e i) = mu P χ i.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TypesAndFrames"]
+    m1["PluckerDependence"]
+    m2["Zeta"]
+    m3["WedgeDagger"]
+    m4["GammaFactor"]
+    m5["AnnihilatingForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.TypesAndFrames](../TypesAndFrames.lean) · [ZetaFormComparison.PluckerDependence](PluckerDependence.lean) · [ZetaForm.Zeta](../../../CharacterMainConjecture/Zeta/FlippedTypes/ZetaForm/Zeta.lean) · [Characters.WedgeDagger](../WedgeDagger.lean) · [ZetaFormComparison.GammaFactor](GammaFactor.lean) · [Density.AnnihilatingForms](../Density/AnnihilatingForms.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Density | 1 | [ZetaFormComparison/PluckerDependence](PluckerDependence.lean) → [Density/AnnihilatingForms](../Density/AnnihilatingForms.lean) |
 | ZetaFormComparison.lean | 1 | [ZetaFormComparison/GammaFactor](GammaFactor.lean) → [Characters/ZetaFormComparison](../ZetaFormComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [ConjugateTypes](ConjugateTypes.lean), imported 
 
 [ResidueDiscCovers/ConjugateTypes](ConjugateTypes.lean) → [KroneckerCocycle/MixedPlaces](../MixedPlaces.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateTypes.lean](ConjugateTypes.lean#L66) at line 66
+## Statement of `LatticeWithClosure.e_neg`
 
-~~~lean
-theorem tendsto_tv_cofinite_zero {d : Type} [Fintype d] [DecidableEq d] (h7 : 7 ≤ p) {r} {Φ : (d → WittVector p κ) → C} (h : L.IsAnalytic r Φ) (e) :
-~~~
+In this directory, [ResidueDiscCovers.LocalRings](LocalRings.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairing.lean](Pairing.lean#L90) at line 90
+- $( G )$
 
-~~~lean
-theorem IsUnif.exists_form [DecidableEq n] [Nonempty n] (h : IsUnif X Y ev) (hW : IsWitt X ev) {Z : Set (n → Af k)} (hZ : X.IsFin Z) {μ}
-~~~
+The conclusion is
+
+$$
+\exists G^{\prime} , \forall x , l . e \thinspace h \thinspace G^{\prime} \thinspace x = l . e \thinspace h \thinspace G \thinspace ( - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LatticeWithClosure.e_neg
+    (G) :
+    ∃ G', ∀ x, l.e h G' x = l.e h G (-x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalGroupPoints"]
+    m1["LocalRings"]
+    m2["Germs"]
+    m3["DenseFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ResidueDiscCovers.FormalGroupPoints](FormalGroupPoints.lean) · [ResidueDiscCovers.LocalRings](LocalRings.lean) · [ResidueDiscCovers.Germs](Germs.lean) · [ResidueDiscCovers.DenseFunctions](DenseFunctions.lean)
 
 ## Subdirectories
 
@@ -88,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MixedPlaces.lean | 6 | [ResidueDiscCovers/ConjugateTypes](ConjugateTypes.lean) → [KroneckerCocycle/MixedPlaces](../MixedPlaces.lean) |
 | AllFieldsProofs | 1 | [StandardCover/Completions](StandardCover/Completions.lean) → [SelfDualVolume/CompletionEmbeddings](../../../../AllFieldsProofs/Lattices/SelfDualVolume/CompletionEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

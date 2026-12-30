@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [GaloisActionOnPeriods/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `mem_nonZeroDivisors_of_mul_eq_zero_imp`
 
-~~~lean
-theorem nActionH : NAction p := by
-~~~
+In this directory, [GaloisActionOnPeriods.Cancellation](Cancellation.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L82) at line 82
+- $\lbrace x : R \rbrace$
 
-~~~lean
-theorem det_isUnit_or_eq_zero {n : ℕ} (h : Fin (n + 1) → ℤ) (w : ℕ) (hn : 1 ≤ n)
-~~~
+- $( h : \forall z , x \cdot z = 0 \to z = 0 )$
+
+Here $\mathbf{N1}$ denotes `nonZeroDivisors`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nonZeroDivisors_of_mul_eq_zero_imp
+    {x : R}
+    (h : ∀ z, x * z = 0 → z = 0) :
+    x ∈ nonZeroDivisors R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cancellation"]
+    m1["Representation"]
+    m2["MatrixIdentities"]
+    m3["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[GaloisActionOnPeriods.Cancellation](Cancellation.lean) · [GaloisActionOnPeriods.Representation](Representation.lean) · [GaloisActionOnPeriods.MatrixIdentities](MatrixIdentities.lean) · [GaloisActionOnPeriods.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [GaloisActionOnPeriods/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

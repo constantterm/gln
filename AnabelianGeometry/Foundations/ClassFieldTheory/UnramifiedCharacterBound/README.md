@@ -16,17 +16,50 @@ One exit from this directory is [Statements](Statements.lean), imported by [Clas
 
 [UnramifiedCharacterBound/Statements](Statements.lean) → [UnramifiedCharacterLifting/Statements](../UnramifiedCharacterLifting/Statements.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L47) at line 47
+## Statement of `conj_mem_geometricAutSubgroup`
 
-~~~lean
-theorem powerRelationKilledByUnramified_of_lifting_of_bound (hL : UnramifiedCharLifting) (hB : UnramifiedCharValueBound) : PowerRelationKilledByUnramified := by
-~~~
+In this directory, [UnramifiedCharacterBound.NormaliserInclusion](NormaliserInclusion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L20) at line 20
+- $( s \thinspace g : \mathbf{N1} \thinspace E \thinspace A )$
 
-~~~lean
-theorem powerRelationKilledByUnramified_of_picardBound (hFun : FunctionFieldOverClosureConstants) (hUnr : RootInertiaFixedIffDivisorDvd) (hFixB : TwistedFixedPicardTorsionBound) :
-~~~
+- $( \mathsf{hg} : g \in \mathbf{N2} \thinspace p \thinspace E \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `GeometricAutSubgroup`.
+
+The conclusion is
+
+$$
+s \cdot g \cdot s^{-1} \in \mathbf{N2} \thinspace p \thinspace E \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_geometricAutSubgroup
+    (s g : GaloisClosureAutGroup E A)
+    (hg : g ∈ GeometricAutSubgroup p E A) :
+    s * g * s⁻¹ ∈ GeometricAutSubgroup p E A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["NormaliserInclusion"]
+    m2["PowerRelationIterates"]
+    m3["Normaliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedCharacterBound.Statements](Statements.lean) · [UnramifiedCharacterBound.NormaliserInclusion](NormaliserInclusion.lean) · [UnramifiedCharacterBound.PowerRelationIterates](PowerRelationIterates.lean) · [UnramifiedCharacterBound.Normaliser](Normaliser.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [UnramifiedCharacterBound/Reduction](Reduction.lean) → [FunctionFieldGaloisGroup/FromFrobeniusPower](../../FieldTheory/FunctionFieldGaloisGroup/FromFrobeniusPower.lean) |
 | Curves | 1 | [UnramifiedCharacterBound/TwistedFixedStatements](TwistedFixedStatements.lean) → [PicardFrobenius/FixedClassStatements](../../Curves/PicardFrobenius/FixedClassStatements.lean) |
 | UnramifiedCharacterLifting | 1 | [UnramifiedCharacterBound/Statements](Statements.lean) → [UnramifiedCharacterLifting/Statements](../UnramifiedCharacterLifting/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

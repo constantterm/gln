@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [AbelianVarieties
 
 [HodgeTensors/Defs](Defs.lean) → [ThetaSeries/ThetaPairingDefs](../../AbelianVarieties/ThetaSeries/ThetaPairingDefs.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L32) at line 32
+## Statement of `ev_mul`
 
-~~~lean
-structure CMData {A : Type} [AddCommGroup A] (u : (Fin g → ℂ) →+ A)
-~~~
+In this directory, [HodgeTensors.DerivationBaseChange](DerivationBaseChange.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeFormCriterion.lean](HodgeFormCriterion.lean#L237) at line 237
+- $( w : ( J \to \mathsf{Fin} \thinspace n ) \to S )$
 
-~~~lean
-theorem mem_of_mem_padicSpan {J : Type} [Fintype J] (l : ℕ) [Fact l.Prime]
-~~~
+- $( R \thinspace T : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace S )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace ( \mathsf{ev} \thinspace w \thinspace R ) \thinspace T = \mathsf{ev} \thinspace w \thinspace ( R \cdot T )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_mul
+    (w : (J → Fin n) → S)
+    (R T : Matrix (Fin n) (Fin n) S) :
+    ev (ev w R) T = ev w (R * T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DerivationBaseChange"]
+    m2["MatrixNorm"]
+    m3["HolomorphicBlocks"]
+    m4["Grading"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HodgeTensors.Defs](Defs.lean) · [HodgeTensors.DerivationBaseChange](DerivationBaseChange.lean) · [SymplecticMatrices.MatrixNorm](../../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) · [ThetaFrames.HolomorphicBlocks](../../AbelianVarieties/ThetaFrames/HolomorphicBlocks.lean) · [SiegelHodgeLocus.Grading](../../ModuliSpaces/SiegelHodgeLocus/Grading.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 4 | [HodgeTensors/Defs](Defs.lean) → [Inertia/PlacesAndInertia](../../NumberFields/Inertia/PlacesAndInertia.lean) |
 | ThetaModels | 4 | [HodgeTensors/Defs](Defs.lean) → [ThetaModels/MumfordTateStatement](../../../ThetaModels/MumfordTateStatement.lean) |
 | Analysis | 3 | [HodgeTensors/Defs](Defs.lean) → [ComplexEstimates/StripDecay](../../Analysis/ComplexEstimates/StripDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [RegularOffDiscs](RegularOffDiscs.lean), importe
 
 [DiscDivisors/RegularOffDiscs](RegularOffDiscs.lean) → [BoundedDegreePoints/OpenStabiliser](../BoundedDegreePoints/OpenStabiliser.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularOffDiscs.lean](RegularOffDiscs.lean#L52) at line 52
+## Statement of `memPlaceIdealPow_zero_iff`
 
-~~~lean
-theorem isPlaceInDisc_centre_zero (X : ModelInDiscsAtInfinity M τ C) : IsPlaceInDisc X (X.Q 0 0) := ⟨0, 0, by simp, rfl⟩
-~~~
+In this directory, [DiscDivisors.IdealPowers](IdealPowers.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscPlacesInjective.lean](DiscPlacesInjective.lean#L55) at line 55
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem discPlace_injective (X : ModelInDiscsAtInfinity M τ C) {j j' : Fin (r + 1)} {z z' : Ω} (hz : ‖b.j z‖ < 1) (hz' : ‖b.j z'‖ < 1)
-~~~
+- $( \pi : F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `MemPlaceIdealPow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace V \thinspace \pi \thinspace 0 \thinspace x \leftrightarrow x \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memPlaceIdealPow_zero_iff
+    (V : HPlace k F)
+    (π : F)
+    (x : F) :
+    MemPlaceIdealPow V π 0 x ↔ x ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularityCriterion"]
+    m1["IdealPowers"]
+    m2["RiemannRochSections"]
+    m3["DiscPlacesInjective"]
+    m4["TaylorExpansion"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DiscDivisors.RegularityCriterion](RegularityCriterion.lean) · [DiscDivisors.IdealPowers](IdealPowers.lean) · [DiscDivisors.RiemannRochSections](RiemannRochSections.lean) · [DiscDivisors.DiscPlacesInjective](DiscPlacesInjective.lean) · [DiscDivisors.TaylorExpansion](TaylorExpansion.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannRochSpaces | 2 | [DiscDivisors/DiscPlacesInjective](DiscPlacesInjective.lean) → [RiemannRochSpaces/DiscCentres](../RiemannRochSpaces/DiscCentres.lean) |
 | UltrafilterLimits | 2 | [DiscDivisors/RegularOffDiscs](RegularOffDiscs.lean) → [UltrafilterLimits/ValuesUnderAction](../UltrafilterLimits/ValuesUnderAction.lean) |
 | BoundedDegreePoints | 1 | [DiscDivisors/RegularOffDiscs](RegularOffDiscs.lean) → [BoundedDegreePoints/OpenStabiliser](../BoundedDegreePoints/OpenStabiliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

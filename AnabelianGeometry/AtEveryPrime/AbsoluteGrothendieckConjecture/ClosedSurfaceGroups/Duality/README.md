@@ -16,17 +16,52 @@ One exit from this directory is [MarkedChains](MarkedChains.lean), imported by [
 
 [Duality/MarkedChains](MarkedChains.lean) → [NonsplitClasses/Defs](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Defs.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MarkedChains.lean](MarkedChains.lean#L55) at line 55
+## Statement of `lineRestriction_apply_eq_onZ_atEveryPrime`
 
-~~~lean
-theorem planeForm_leibniz_atEveryPrime (hA : DualityThetaCompatibilityAtEveryPrime p) (s : SrcAtEveryPrime z) (ho : s.OnP) {g n : ℕ} {α β : Fin g → M.V}
-~~~
+In this directory, [Duality.LineForm](LineForm.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
 
-~~~lean
-theorem classDuality_of_cuspStatement_atEveryPrime (hCu : L0.CuspStatementAtEveryPrime p) : L0.ClassDualityAtEveryPrime p :=
-~~~
+- $( f : \mathbf{N1} \thinspace p \thinspace M . h )$
+
+Here $\mathbf{N1}$ denotes `padicIntMvPowerSeries`, $\mathbf{N2}$ denotes `closedRestrictToSigmaAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace z \thinspace f = \mathsf{onZ} \thinspace z . G . \mathsf{io} \thinspace z . \beta \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lineRestriction_apply_eq_onZ_atEveryPrime
+    (z : PtAtEveryPrime M)
+    (f : padicIntMvPowerSeries p M.h) :
+    closedRestrictToSigmaAtEveryPrime z f = onZ z.G.io z.β f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedChains"]
+    m1["LineForm"]
+    m2["ChainLifts"]
+    m3["Statement"]
+    m4["PlaneForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Duality.MarkedChains](MarkedChains.lean) · [Duality.LineForm](LineForm.lean) · [Duality.ChainLifts](ChainLifts.lean) · [ClosedSurfaceGroups.Statement](../Statement.lean) · [Duality.PlaneForm](PlaneForm.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FromExistence.lean | 1 | [Duality/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | HomologyCharacter | 1 | [Duality/MarkedChains](MarkedChains.lean) → [NonsplitClasses/Defs](../../HomologyCharacter/ClosedSurfaceGroups/NonsplitClasses/Defs.lean) |
 | NonsplitCompleteCurves | 1 | [Duality/MarkedChains](MarkedChains.lean) → [Notation/Part01](../../NonsplitCompleteCurves/CrossedProductTowers/Notation/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

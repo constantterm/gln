@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FewDepths/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `depth_exists_ne_eq_zero`
 
-~~~lean
-theorem depthSumLemma_of_clusters_chain_bound (hA : DepthSystemClusterDecomposition) (hC : ChainTestVectorExists) (hB : WeightedClusterFamilyBound) : DepthSumLemma := by
-~~~
+In this directory, [FewDepths.Restriction](Restriction.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThreeDepths.lean](ThreeDepths.lean#L80) at line 80
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem no_top_class_four_points {m : ℕ} {a b d : Fin m → Fin m → ℝ} {c : ℝ} (h : isDepthTripleConstSum a b d c) {i j l n : Fin m}
-~~~
+- $\lbrace g : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace m \to \mathbb{R} \rbrace$
+
+- $( h : \mathsf{Depth} \thinspace g )$
+
+- $( i : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\exists k , i \ne k \land g \thinspace i \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_exists_ne_eq_zero
+    {m : ℕ}
+    {g : Fin m → Fin m → ℝ}
+    (h : Depth g)
+    (i : Fin m) :
+    ∃ k, i ≠ k ∧ g i k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Restriction"]
+    m2["ThreeDepths"]
+    m3["FewDepths.Main"]
+    m4["IntegralLogarithm.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DepthsAndLogarithms.IntermediateStatements](../IntermediateStatements.lean) · [FewDepths.Restriction](Restriction.lean) · [FewDepths.ThreeDepths](ThreeDepths.lean) · [FewDepths.Main](Main.lean) · [IntegralLogarithm.Main](../IntegralLogarithm/Main.lean)
 
 ## Files here
 
@@ -53,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthTheorems.lean | 1 | [FewDepths/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PrimeTwo/ThetaFo
 
 [FormalGroupLaw/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `cube_rotate`
 
-~~~lean
-theorem modelsHavePoints (H : CoordinatesExist ι) (S : ModelsHaveSeries ι) : ModelsHavePoints ι :=
-~~~
+In this directory, [FormalGroupLaw.TheoremOfTheCube](TheoremOfTheCube.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TheoremOfTheCube.lean](TheoremOfTheCube.lean#L80) at line 80
+- $( x \thinspace y \thinspace w )$
 
-~~~lean
-theorem boundedBy_coboundary_mul (H : HasCoordinates ι Ω) (S : HasSeries M) : letI ζ := M.system.zeta j
-~~~
+The conclusion is
+
+$$
+\mathsf{cube} \thinspace M \thinspace x \thinspace y \thinspace w = \mathsf{cube} \thinspace M \thinspace y \thinspace w \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cube_rotate
+    (x y w) :
+    cube M x y w = cube M y w x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoPointThetaFunctions"]
+    m1["TheoremOfTheCube"]
+    m2["FormalGroupLaw.Main"]
+    m3["ThetaFormalGroup.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FormalGroupLaw.TwoPointThetaFunctions](TwoPointThetaFunctions.lean) · [FormalGroupLaw.TheoremOfTheCube](TheoremOfTheCube.lean) · [FormalGroupLaw.Main](Main.lean) · [ThetaFormalGroup.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FormalGroupLaw/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

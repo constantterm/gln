@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [LongSh
 
 [SecondQuotient/Existence](Existence.lean) → [SheafSequences/SecondAveraging](../SheafSequences/SecondAveraging.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L149) at line 149
+## Statement of `exists_effective`
 
-~~~lean
-theorem exists_second (N N₀ : ℕ) {s : ℕ} (late : d + 2 ≤ s) : ∃ (N' : ℕ) (C : ℝ≥0), ∀ {P I J J' ι : Type} [Divisors P] [Nonempty P] {X : Summit.Model P d} {B : Diagonal.Base X} {𝔅 wide β F₀ t a₀}
-~~~
+In this directory, [SecondQuotient.Skoda](Skoda.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorExactness.lean](FactorExactness.lean#L140) at line 140
+- $\lbrace A : P \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem isSound [NeZero d₀] (f : ScaledKernel κ t) (t0 : 0 < t) (shares : Shares B κ.S) (π : Lined ι X₀ X) {H : (convex P).Convex} {H₀} (cv : IsConvex H₀) (old : IsLarge H₀) (large : IsLarge H.1)
-~~~
+- $( \mathsf{cv} : \mathsf{IsConvex} \thinspace A )$
+
+The conclusion is
+
+$$
+\exists B , \mathsf{IsConvex} \thinspace B \land 0 \le A + B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_effective
+    {A : P → ℝ}
+    (cv : IsConvex A) :
+    ∃ B, IsConvex B ∧ 0 ≤ A + B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeLattice"]
+    m1["Skoda"]
+    m2["Saturation"]
+    m3["LocalSkoda"]
+    m4["DivisorTransfer"]
+    m5["TwistCorners"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.FreeLattice](../../Local/Subquotient/Boxes/FreeLattice.lean) · [SecondQuotient.Skoda](Skoda.lean) · [Thickening.Saturation](../../Local/Subquotient/Thickening/Saturation.lean) · [Base.LocalSkoda](../../Wild/Base/LocalSkoda.lean) · [SecondQuotient.DivisorTransfer](DivisorTransfer.lean) · [RegularityAlongPolarisation.TwistCorners](../RegularityAlongPolarisation/TwistCorners.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularityAlongPolarisation | 3 | [SecondQuotient/DivisorTransfer](DivisorTransfer.lean) → [RegularityAlongPolarisation/AveragingLengths](../RegularityAlongPolarisation/AveragingLengths.lean) |
 | SheafSequences | 3 | [SecondQuotient/Existence](Existence.lean) → [SheafSequences/SecondAveraging](../SheafSequences/SecondAveraging.lean) |
 | Cone | 1 | [SecondQuotient/RowHypotheses](RowHypotheses.lean) → [Cone/Bundles](../Cone/Bundles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

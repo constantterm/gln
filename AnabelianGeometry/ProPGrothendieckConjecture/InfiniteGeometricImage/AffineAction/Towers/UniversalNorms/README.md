@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [UniversalNorms/Main](Main.lean) → [AffineAction/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `exists_pairing_eq_one`
 
-~~~lean
-theorem noUniversalNorm_towerTop_of_rootTowerProperties (fr : AffineActionFrame) (tx : RootTowerProperties) (hs : HS) (w2 : W2) : NoUniversalNormOfTwoForms := by
-~~~
+In this directory, [UniversalNorms.LayerPairing](LayerPairing.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [FreeGroupWeights.lean](FreeGroupWeights.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem w2_of : W2 := by
-~~~
+$$
+\exists y \in U , \exists z \in U , J \thinspace y \thinspace z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pairing_eq_one :
+    ∃ y ∈ U, ∃ z ∈ U, J y z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LayerPairing"]
+    m2["IndependentForms"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniversalNorms.Part01](Part01.lean) · [UniversalNorms.LayerPairing](LayerPairing.lean) · [UniversalNorms.IndependentForms](IndependentForms.lean) · [UniversalNorms.Part02](Part02.lean)
 
 ## Files here
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [UniversalNorms/Main](Main.lean) → [AffineAction/Main](../../Main.lean) |
 | Preliminaries.lean | 1 | [UniversalNorms/FreeGroupWeights](FreeGroupWeights.lean) → [AffineAction/Preliminaries](../../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

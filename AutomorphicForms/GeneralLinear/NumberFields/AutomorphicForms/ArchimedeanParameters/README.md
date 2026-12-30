@@ -16,17 +16,49 @@ One exit from this directory is [Steps](Steps.lean), imported by [AutomorphicFor
 
 [ArchimedeanParameters/Steps](Steps.lean) → [Cuspidality/Steps](../Cuspidality/Steps.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Steps.lean](Steps.lean#L51) at line 51
+## Statement of `inner`
 
-~~~lean
-theorem glueArch (l12 : St_weil) (l13 : St_shifts) (l15 : St_nat) (l16 : St_arch) (l17 : ArchimedeanParameterUniqueness) (l18 : St_exInf) (l19 : St_signs)
-~~~
+In this directory, [ArchimedeanParameters.WeilGroup](WeilGroup.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L24) at line 24
+- $( w : \mathsf{RealWeilGroup} )$
 
-~~~lean
-structure IsArch (A : (K →+* ℂ) → Sys K → RealWeilGroup → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\neg \mathsf{Outer} \thinspace w \leftrightarrow \exists \zeta , w = \mathsf{eW} \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner
+    (w : RealWeilGroup) :
+    ¬ Outer w ↔ ∃ ζ, w = eW ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["WeilGroup"]
+    m2["DeterminantTwist"]
+    m3["Main"]
+    m4["RealPlaceDatum"]
+    m5["ExponentsAtInfinity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.Steps](Steps.lean) · [ArchimedeanParameters.WeilGroup](WeilGroup.lean) · [Artin.DeterminantTwist](../../../Assembly/Artin/DeterminantTwist.lean) · [ArchimedeanParameters.Main](Main.lean) · [LanglandsGroupLocalParameters.RealPlaceDatum](../../GaloisRepresentations/LanglandsGroupLocalParameters/RealPlaceDatum.lean) · [GoodFieldLifts.ExponentsAtInfinity](../GoodFieldLifts/ExponentsAtInfinity.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AsaiLifts | 2 | [ArchimedeanParameters/Statement](Statement.lean) → [AsaiLifts/AsaiLift](../AsaiLifts/AsaiLift.lean) |
 | Cuspidality | 2 | [ArchimedeanParameters/Steps](Steps.lean) → [Cuspidality/Steps](../Cuspidality/Steps.lean) |
 | GoodFieldLifts | 2 | [ArchimedeanParameters/WeilGroup](WeilGroup.lean) → [GoodFieldLifts/ExponentsAtInfinity](../GoodFieldLifts/ExponentsAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

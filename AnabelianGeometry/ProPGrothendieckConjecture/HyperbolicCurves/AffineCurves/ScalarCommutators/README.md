@@ -16,17 +16,51 @@ One exit from this directory is [NontrivialCocycles](NontrivialCocycles.lean), i
 
 [ScalarCommutators/NontrivialCocycles](NontrivialCocycles.lean) → [OpenCurves/ScalarCommutatorsSet](../../MetabelianUnipotent/OpenCurves/ScalarCommutatorsSet.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NontrivialCocycles.lean](NontrivialCocycles.lean#L95) at line 95
+## Statement of `character_ne_zero₂`
 
-~~~lean
-theorem exists_cocycles_form_zero_and_ne_zero (cw : KernelDimension) (hp : p ≠ 2) (A : Cu X Q) (tg : A.IsProPGroupOfCurve₂) (r1 : 1 ≤ r) (fr : Fr p O x) {ζ : CharacterSpace₂ p O} (H : scalarCommutatorHy…
-~~~
+In this directory, [ScalarCommutators.LinearIndependence](LinearIndependence.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem badLayerStatement_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothe…
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`, $\mathbf{N2}$ denotes `cyclotomicCharValue`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace \sigma \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem character_ne_zero₂
+    (σ : padicAbsGaloisGroup p) :
+    cyclotomicCharValue₂ σ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["LinearIndependence"]
+    m2["Main"]
+    m3["Evaluation"]
+    m4["NontrivialCocycles"]
+    m5["KernelPreservation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reductions.Part01](../../Reductions/Part01.lean) · [ScalarCommutators.LinearIndependence](LinearIndependence.lean) · [KernelLemma.Main](../../KernelLemma/Main.lean) · [Basic.Evaluation](../../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [ScalarCommutators.NontrivialCocycles](NontrivialCocycles.lean) · [ScalarCommutators.KernelPreservation](KernelPreservation.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ScalarCommutators/Main](Main.lean) → [Assembly/Part02](../../Assembly/Part02.lean) |
 | CurvesOverTowers | 1 | [ScalarCommutators/KernelPreservation](KernelPreservation.lean) → [TrivialInertia/RootsOfUnity](../../../CurvesOverTowers/KummerClasses/TrivialInertia/RootsOfUnity.lean) |
 | MetabelianUnipotent | 1 | [ScalarCommutators/NontrivialCocycles](NontrivialCocycles.lean) → [OpenCurves/ScalarCommutatorsSet](../../MetabelianUnipotent/OpenCurves/ScalarCommutatorsSet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

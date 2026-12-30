@@ -16,17 +16,51 @@ One exit from this directory is [Carries](Carries.lean), imported by [FiniteCove
 
 [Preliminaries/Carries](Carries.lean) → [IsolatedValues/CrossingWords](../CrossingWords.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Carries.lean](Carries.lean#L98) at line 98
+## Statement of `translate_apply`
 
-~~~lean
-theorem abs_dot_le {c v : Fin D → ℝ} {a b : ℝ} (h : ∀ i, |c i| ≤ a) (h' : ∀ i, |v i| ≤ b) : |c ⬝ᵥ v| ≤ D * (a * b) := by
-~~~
+In this directory, [Preliminaries.Translates](Translates.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translates.lean](Translates.lean#L117) at line 117
+- $( z : Z )$
 
-~~~lean
-theorem exists_of_finite {f : Z → ℝ} (fin : FiniteDimensional ℝ (translates f)) (ne : f ≠ 0) (c : Continuous f)
-~~~
+- $( f : Z \to \mathbb{R} )$
+
+- $( x : Z )$
+
+The conclusion is
+
+$$
+\mathsf{translate} \thinspace z \thinspace f \thinspace x = f \thinspace ( x \cdot z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem translate_apply
+    (z : Z)
+    (f : Z → ℝ)
+    (x : Z) :
+    translate z f x = f (x * z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFlows"]
+    m1["Translates"]
+    m2["MarkVariables"]
+    m3["TranslateSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cells.LinearFlows](../../Cells/LinearFlows.lean) · [Preliminaries.Translates](Translates.lean) · [IsolatedValues.MarkVariables](../MarkVariables.lean) · [IsolatedValues.TranslateSpace](../TranslateSpace.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrossingWords.lean | 1 | [Preliminaries/Carries](Carries.lean) → [IsolatedValues/CrossingWords](../CrossingWords.lean) |
 | GenericPrime | 1 | [Preliminaries/Carries](Carries.lean) → [Marks/WordsUpToCarry](../../GenericPrime/Marks/WordsUpToCarry.lean) |
 | TranslateSpace.lean | 1 | [Preliminaries/Translates](Translates.lean) → [IsolatedValues/TranslateSpace](../TranslateSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

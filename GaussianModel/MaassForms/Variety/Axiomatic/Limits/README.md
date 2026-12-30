@@ -16,17 +16,45 @@ One exit from this directory is [Volumes](Volumes.lean), imported by [TameSystem
 
 [Limits/Volumes](Volumes.lean) → [Limit/ClassConvergence](../../../../RankTwo/TameSystems/Limit/ClassConvergence.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Volumes.lean](Volumes.lean#L237) at line 237
+## Statement of `Terms.exists_sum`
 
-~~~lean
-theorem inter_bundle (ξ : α → NefSum 𝓕) (e : s.card = card ι) :
-~~~
+In this directory, [Limits.Volumes](Volumes.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitVariety.lean](LimitVariety.lean#L166) at line 166
+- $( h : S . \mathsf{Terms} \thinspace \xi \thinspace \xi^{\prime} )$
 
-~~~lean
-theorem tendsto_hull_limit (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) :
-~~~
+The conclusion is
+
+$$
+\exists \rho , \mathsf{toCl} \thinspace \rho = \xi \land ( \forall k , \mathsf{termOf} \thinspace k \thinspace \rho = \xi^{\prime} \thinspace k ) \land \mathsf{HasTerms} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Terms.exists_sum
+    (h : S.Terms ξ ξ') :
+    ∃ ρ, toCl ρ = ξ ∧ (∀ k, termOf k ρ = ξ' k) ∧ HasTerms ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Powers"]
+    m1["Volumes"]
+    m2["ClassConvergence"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Limits.Powers](Powers.lean) · [Limits.Volumes](Volumes.lean) · [Limit.ClassConvergence](../../../../RankTwo/TameSystems/Limit/ClassConvergence.lean) · [Multipliers.Main](../../../../RankTwo/Multipliers/Main.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 3 | [Limits/Volumes](Volumes.lean) → [Limit/ClassConvergence](../../../../RankTwo/TameSystems/Limit/ClassConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

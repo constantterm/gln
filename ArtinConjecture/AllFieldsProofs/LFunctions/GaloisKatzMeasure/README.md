@@ -16,17 +16,47 @@ One exit from this directory is [AdelicComparison](AdelicComparison.lean), impor
 
 [GaloisKatzMeasure/AdelicComparison](AdelicComparison.lean) → [RankOne/AdelicComparison](../../../AllFields/RankOne/AdelicComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicComparison.lean](AdelicComparison.lean#L174) at line 174
+## Statement of `fieldE_quad`
 
-~~~lean
-theorem bridge_join (n1 : BaseIsNumberField (p := p)) (n2 : StdOfBase (p := p)) (n3 : ExtensionOfBaseTotallyComplex (p := p)) (n4 : ModulusIsLevel (p := p))
-~~~
+In this directory, [GaloisKatzMeasure.ImaginaryQuadraticLevel](ImaginaryQuadraticLevel.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicComparisonAllPrimes.lean](AdelicComparisonAllPrimes.lean#L5) at line 5
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-def BaseIsNumberFieldAllPrimes : Prop := ∀ (p : ℕ) [Fact p.Prime], BaseIsNumberField (p := p)
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace ( \mathsf{fieldE} \thinspace B ) = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fieldE_quad
+    (B : Base p) :
+    Module.finrank ℚ (fieldE B) = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicComparison"]
+    m1["ImaginaryQuadraticLevel"]
+    m2["PlacesAboveP"]
+    m3["ComplexEmbeddings"]
+    m4["FiniteOrderTwistDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisKatzMeasure.AdelicComparison](AdelicComparison.lean) · [GaloisKatzMeasure.ImaginaryQuadraticLevel](ImaginaryQuadraticLevel.lean) · [ZetaCocycles.PlacesAboveP](../../../SolubleLayers/ZetaCocycles/PlacesAboveP.lean) · [AlgebraicHeckeCharacters.ComplexEmbeddings](../../ClassFieldTheory/AlgebraicHeckeCharacters/ComplexEmbeddings.lean) · [GaloisKatzMeasure.FiniteOrderTwistDensity](FiniteOrderTwistDensity.lean)
 
 ## Files here
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzMeasureRelations | 16 | [GaloisKatzMeasure/ModulusLevel](ModulusLevel.lean) → [KatzMeasureRelations/GaloisProjection](../KatzMeasureRelations/GaloisProjection.lean) |
 | GammaFactors | 5 | [GaloisKatzMeasure/AdelicComparison](AdelicComparison.lean) → [GammaFactors/DeligneTateReduction](../GammaFactors/DeligneTateReduction.lean) |
 | TateZetaComparison | 3 | [GaloisKatzMeasure/AdelicComparison](AdelicComparison.lean) → [TateZetaComparison/FourierTransformStatement](../TateZetaComparison/FourierTransformStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

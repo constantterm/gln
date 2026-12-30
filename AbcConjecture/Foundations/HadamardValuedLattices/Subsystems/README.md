@@ -16,17 +16,42 @@ One exit from this directory is [ClosedClasses](ClosedClasses.lean), imported by
 
 [Subsystems/ClosedClasses](ClosedClasses.lean) → [Residue/Lift](../../Places/Residue/Lift.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedClasses.lean](ClosedClasses.lean#L118) at line 118
+## Statement of `range_incl`
 
-~~~lean
-theorem isFLen_sys (h : PP.OpClosed C) (hc : ∀ ι [Fintype ι], ValLat.cl (L := M.Sub ι) (C ι) ⊆ C ι) : IsFLen
-~~~
+In this directory, [Subsystems.ClosedClasses](ClosedClasses.lean#L55) gives the following theorem. Section variables and instances remain in scope.
 
-From [WordLengths.lean](WordLengths.lean#L65) at line 65
+The conclusion is
 
-~~~lean
-theorem exists_hom_of_cl (hgen : ∀ (ι : Type) [Fintype ι],
-~~~
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( h . \mathsf{incl} . \mathsf{app} \thinspace \iota ) = C \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_incl :
+    Set.range (h.incl.app ι) = C ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLengthLattices"]
+    m1["ClosedClasses"]
+    m2["WordLengths"]
+    m3["Lift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HadamardValuedLattices.FiniteLengthLattices](../FiniteLengthLattices.lean) · [Subsystems.ClosedClasses](ClosedClasses.lean) · [Subsystems.WordLengths](WordLengths.lean) · [Residue.Lift](../../Places/Residue/Lift.lean)
 
 ## Files here
 
@@ -53,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GeneratedSystems.lean | 1 | [Subsystems/WordLengths](WordLengths.lean) → [HadamardValuedLattices/GeneratedSystems](../GeneratedSystems.lean) |
 | Places | 1 | [Subsystems/ClosedClasses](ClosedClasses.lean) → [Residue/Lift](../../Places/Residue/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

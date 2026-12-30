@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [HomologyCharacte
 
 [SenOperatorExistence/Main](Main.lean) → [WeightOneNotAlone/Main](../../HomologyCharacter/WeightOneNotAlone/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `ext_le_sat`
 
-~~~lean
-theorem ext_main : AuxiliaryIntermediateStatement p := by
-~~~
+In this directory, [SenOperatorExistence.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectSum.lean](DirectSum.lean#L20) at line 20
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ext_add (hp : p ≠ 2) {X : Type} {a : padicInertiaSubgroup p → X → X} {I1 I2 : Type} [Fintype I1]
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $[ \mathsf{Module} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace M ]$
+
+- $( S : \mathsf{Submodule} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `ext_sat`.
+
+The conclusion is
+
+$$
+S \le \mathbf{N2} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_le_sat
+    {M : Type}
+    [AddCommGroup M]
+    [Module ℤ_[p] M]
+    (S : Submodule ℤ_[p] M) :
+    S ≤ ext_sat S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOnFunctions"]
+    m1["Basic"]
+    m2["RelatorFixed"]
+    m3["Representation"]
+    m4["DirectSum"]
+    m5["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [SenOperatorExistence.Basic](Basic.lean) · [MagnusExpansion.RelatorFixed](../../DepthTwo/MagnusExpansion/RelatorFixed.lean) · [SenOperatorExistence.Representation](Representation.lean) · [SenOperatorExistence.DirectSum](DirectSum.lean) · [SenOperatorExistence.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -62,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 2 | [SenOperatorExistence/Main](Main.lean) → [WeightOneNotAlone/Main](../../HomologyCharacter/WeightOneNotAlone/Main.lean) |
 | InnerNilpotentPart | 2 | [SenOperatorExistence/Basic](Basic.lean) → [NormsAndFiniteness/FiniteFunctionDescent](../../InnerNilpotentPart/NormsAndFiniteness/FiniteFunctionDescent.lean) |
 | AllJets | 1 | [SenOperatorExistence/Main](Main.lean) → [VanishingOrder/Main](../../AllJets/VanishingOrder/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

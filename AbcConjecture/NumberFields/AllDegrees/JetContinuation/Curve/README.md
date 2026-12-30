@@ -16,17 +16,49 @@ One exit from this directory is [FibreGram](FibreGram.lean), imported by [AllDeg
 
 [Curve/FibreGram](FibreGram.lean) → [JetContinuation/FibreLaw](../FibreLaw.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FibreGram.lean](FibreGram.lean#L53) at line 53
+## Statement of `gramForm_zero_left`
 
-~~~lean
-theorem fibreGram : FibreGram := by
-~~~
+In this directory, [Curve.OneOrderFrames](OneOrderFrames.lean#L227) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibrePairSum.lean](FibrePairSum.lean#L158) at line 158
+$$
+( c : A \times \mathsf{Fin} \thinspace n \to \mathbb{R}_{\ge 0} )
+$$
 
-~~~lean
-theorem fibrePairSum : FibrePairSum := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gramForm}_{2} \thinspace \kappa \thinspace 0 \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gramForm_zero_left
+    (c : A × Fin n → ℝ≥0) :
+    gramForm₂ κ 0 c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreGram"]
+    m1["OneOrderFrames"]
+    m2["FibrePairSum"]
+    m3["PlaneStatement"]
+    m4["OneOrderStandardFrame"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Curve.FibreGram](FibreGram.lean) · [Curve.OneOrderFrames](OneOrderFrames.lean) · [Curve.FibrePairSum](FibrePairSum.lean) · [Curve.PlaneStatement](PlaneStatement.lean) · [Curve.OneOrderStandardFrame](OneOrderStandardFrame.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CurveLaw.lean | 8 | [Curve/CurveFromOrders](CurveFromOrders.lean) → [JetContinuation/CurveLaw](../CurveLaw.lean) |
 | FibreLaw.lean | 6 | [Curve/ConeFibre](ConeFibre.lean) → [JetContinuation/FibreLaw](../FibreLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

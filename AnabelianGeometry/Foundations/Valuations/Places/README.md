@@ -16,17 +16,58 @@ One exit from this directory is [InfinitelyMany](InfinitelyMany.lean), imported 
 
 [Places/InfinitelyMany](InfinitelyMany.lean) → [TestFunctions/Chart](../../EtaleCohomology/TestFunctions/Chart.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitelyMany.lean](InfinitelyMany.lean#L38) at line 38
+## Statement of `apply_mem_iff_of_act_eq₂`
 
-~~~lean
-theorem good_infinite {ka K Dd : Type} [Field ka] [Field K] [Algebra ka K] [Field Dd]
-~~~
+In this directory, [Places.InertiaAndFrobenius](InertiaAndFrobenius.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $\lbrace g : \mathsf{HE} . \mathsf{GK} \thinspace K \rbrace$
 
-~~~lean
-theorem pcOf_holds₂ : PlacesReductionOne₂ := by
-~~~
+- $\lbrace w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $( h : \mathsf{HE} . \mathsf{act} \thinspace g \thinspace w = w )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+g \thinspace a \in w \leftrightarrow a \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_mem_iff_of_act_eq₂
+    {g : HE.GK K}
+    {w : ValuationSubring (HE.Cl K)}
+    (h : HE.act g w = w)
+    (a : HE.Cl K) :
+    g a ∈ w ↔ a ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueSection"]
+    m1["InertiaAndFrobenius"]
+    m2["ConstantCompositum"]
+    m3["FiniteOrbits"]
+    m4["TrivialValuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Places.ResidueSection](ResidueSection.lean) · [Places.InertiaAndFrobenius](InertiaAndFrobenius.lean) · [Places.ConstantCompositum](ConstantCompositum.lean) · [Places.FiniteOrbits](FiniteOrbits.lean) · [DecompositionGroups.TrivialValuation](../DecompositionGroups/TrivialValuation.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DecompositionGroups | 1 | [Places/ResidueSection](ResidueSection.lean) → [DecompositionGroups/TrivialValuation](../DecompositionGroups/TrivialValuation.lean) |
 | EtaleCohomology | 1 | [Places/InfinitelyMany](InfinitelyMany.lean) → [TestFunctions/Chart](../../EtaleCohomology/TestFunctions/Chart.lean) |
 | GaloisRepresentations | 1 | [Places/Main](Main.lean) → [OrdinaryPlaces/MatrixCriterion](../../GaloisRepresentations/OrdinaryPlaces/MatrixCriterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

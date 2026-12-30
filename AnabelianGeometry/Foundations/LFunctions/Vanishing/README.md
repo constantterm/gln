@@ -16,17 +16,54 @@ One exit from this directory is [PadicBound](PadicBound.lean), imported by [Fiel
 
 [Vanishing/PadicBound](PadicBound.lean) → [Embeddings/PadicComplexIsomorphism](../../FieldTheory/Embeddings/PadicComplexIsomorphism.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicBound.lean](PadicBound.lean#L30) at line 30
+## Statement of `valuation_add_two_add_inv_mul_eq_one_iff`
 
-~~~lean
-theorem V0_holds : V0 := by
-~~~
+In this directory, [Vanishing.Powers](Powers.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace u : K \rbrace$
 
-~~~lean
-theorem van_holds : Van := by
-~~~
+- $( \mathsf{hu} : u \ne 0 )$
+
+- $\lbrace q : \mathsf{NNReal} \rbrace$
+
+- $( \mathsf{hq} : q \lt 1 )$
+
+The conclusion is
+
+$$
+v \thinspace ( u + 2 + u^{-1} ) \cdot q = 1 \leftrightarrow \mathsf{maxValInv} \thinspace v \thinspace u \cdot q = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_add_two_add_inv_mul_eq_one_iff
+    {u : K}
+    (hu : u ≠ 0)
+    {q : NNReal}
+    (hq : q < 1) :
+    v (u + 2 + u⁻¹) * q = 1 ↔ maxValInv v u * q = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Powers"]
+    m2["PowerEigenvalueRatio"]
+    m3["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[OrdinaryPlaces.Statements](../../GaloisRepresentations/OrdinaryPlaces/Statements.lean) · [Vanishing.Powers](Powers.lean) · [FiniteFibres.PowerEigenvalueRatio](../../FundamentalGroups/FiniteFibres/PowerEigenvalueRatio.lean) · [ConstantFieldExtension.Main02](../../Curves/ConstantFieldExtension/Main02.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinInduction | 1 | [Vanishing/Main](Main.lean) → [ArtinInduction/Hurwitz](../ArtinInduction/Hurwitz.lean) |
 | Curves | 1 | [Vanishing/Powers](Powers.lean) → [ConstantFieldExtension/Main02](../../Curves/ConstantFieldExtension/Main02.lean) |
 | FieldTheory | 1 | [Vanishing/PadicBound](PadicBound.lean) → [Embeddings/PadicComplexIsomorphism](../../FieldTheory/Embeddings/PadicComplexIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

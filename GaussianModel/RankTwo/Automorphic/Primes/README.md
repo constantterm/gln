@@ -16,17 +16,50 @@ One exit from this directory is [Correlation](Correlation.lean), imported by [Ra
 
 [Primes/Correlation](Correlation.lean) → [Automorphic/GeometricDatum](../GeometricDatum.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Correlation.lean](Correlation.lean#L88) at line 88
+## Statement of `poly_congr`
 
-~~~lean
-theorem Traces.CorrelatesWithTrace.rep (h : T.CorrelatesWithTrace (f.α + f.β)) : T.Rep 2 (f.α + f.β) := by
-~~~
+In this directory, [Primes.RiemannRamanujan](RiemannRamanujan.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeResidues.lean](HeckeResidues.lean#L43) at line 43
+- $\lbrace \gamma \thinspace \delta \rbrace$
 
-~~~lean
-theorem mean_one : Mean (fun _ : Place F => 1) 1 := fun τ => residue_congr (residue_hecke 1 τ) (.of_forall fun v => one_χ v.ne_bot) <| by
-~~~
+- $( e : \alpha + \beta = \gamma + \delta \land \alpha \cdot \beta = \gamma \cdot \delta )$
+
+The conclusion is
+
+$$
+\mathsf{poly} \thinspace m \thinspace v \thinspace \alpha \thinspace \beta \thinspace s = \mathsf{poly} \thinspace m \thinspace v \thinspace \gamma \thinspace \delta \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poly_congr
+    {γ δ}
+    (e : α + β = γ + δ ∧ α * β = γ * δ) :
+    poly m v α β s = poly m v γ δ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCompletions"]
+    m1["RiemannRamanujan"]
+    m2["PrimePowers"]
+    m3["Defs"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ideles.FiniteCompletions](../../../Foundations/Ideles/FiniteCompletions.lean) · [Primes.RiemannRamanujan](RiemannRamanujan.lean) · [LFunctions.PrimePowers](../../../Foundations/Hecke/LFunctions/PrimePowers.lean) · [AnalyticStatements.Defs](../AnalyticStatements/Defs.lean) · [Nonvanishing.Main](../HeckeCharacters/Nonvanishing/Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeCharacters | 3 | [Primes/ConvolutionPole](ConvolutionPole.lean) → [Nonvanishing/Main](../HeckeCharacters/Nonvanishing/Main.lean) |
 | GeometricDatum.lean | 1 | [Primes/Correlation](Correlation.lean) → [Automorphic/GeometricDatum](../GeometricDatum.lean) |
 | TensorProducts | 1 | [Primes/Correlation](Correlation.lean) → [TensorProducts/Irreducible](../TensorProducts/Irreducible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,59 @@ One exit from this directory is [RootsAtPlace](RootsAtPlace.lean), imported by [
 
 [ProductFormula/RootsAtPlace](RootsAtPlace.lean) → [Weights/LocalFactorRoots](../../GaloisRepresentations/Weights/LocalFactorRoots.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsAtPlace.lean](RootsAtPlace.lean#L104) at line 104
+## Statement of `lo`
 
-~~~lean
-theorem sg {r} (hr : 1 ≤ r) {A B : Multiset (PadicAlgClosure₃ l)} (hA : 0 ∉ A) (hB : 0 ∉ B) (e : pp B = expand _ r (pp A)) : (-1) ^ A.card * A.prod = (-1) ^ B.card * B.prod := by
-~~~
+In this directory, [ProductFormula.KroneckerEigenvalues](KroneckerEigenvalues.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Invariants.lean](Invariants.lean#L8) at line 8
+- $( \mathsf{hB} : \mathbf{N1} \thinspace l \thinspace p \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem productFormula_invariants_holds : FunctionFieldValuationSubringFact := by
-~~~
+$$
+( h : \mathbf{N2}_{2} \thinspace H )
+$$
+
+- $( \mathsf{hs} : s \ne \top )$
+
+Here $\mathbf{N1}$ denotes `IsFunctionFieldCharPrimeToEll`, $\mathbf{N2}$ denotes `IsOpenGaloisSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{fr} \thinspace p \thinspace H \thinspace s \in H \land \mathsf{Fr} \thinspace p \thinspace ( \mathsf{fr} \thinspace p \thinspace H \thinspace s ) \thinspace s \thinspace ( \mathsf{dg} \thinspace p \thinspace H \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo
+    (hB : IsFunctionFieldCharPrimeToEll l p ka K)
+    (h : IsOpenGaloisSubgroup₂ H)
+    (hs : s ≠ ⊤) :
+    fr p H s ∈ H ∧ Fr p (fr p H s) s (dg p H s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["KroneckerEigenvalues"]
+    m2["Invariants"]
+    m3["Part02"]
+    m4["Part04"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrobeniusOnCocycles.Roots](../../GaloisCohomology/FrobeniusOnCocycles/Roots.lean) · [ProductFormula.KroneckerEigenvalues](KroneckerEigenvalues.lean) · [ProductFormula.Invariants](../../Statements/ProductFormula/Invariants.lean) · [Duality.Part02](../Duality/Part02.lean) · [ProductFormula.Part04](Part04.lean) · [ProductFormula.Part05](Part05.lean)
 
 ## Files here
 
@@ -70,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ProductFormula/Assembly](Assembly.lean) → [UnramifiedCorrespondence/Main](../../Assembly/UnramifiedCorrespondence/Main.lean) |
 | ClassFieldTheory | 1 | [ProductFormula/Part03](Part03.lean) → [WittVectors/Main](../../ClassFieldTheory/WittVectors/Main.lean) |
 | FundamentalGroups | 1 | [ProductFormula/Invariants](Invariants.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

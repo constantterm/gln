@@ -16,17 +16,44 @@ One exit from this directory is [FieldTower](FieldTower.lean), imported by [Arth
 
 [HasseNorm/FieldTower](FieldTower.lean) → [BaseChange/Main](../Main.lean) → [ArthurParameters/Main](../../Main.lean) → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldTower.lean](FieldTower.lean#L18) at line 18
+## Statement of `coprime_degree`
 
-~~~lean
-theorem Ascends.reaches (A : Ascends N Q) (h : Q E v) (hd : d.Prime) (lt : N < d) (big : v.asIdeal.absNorm < d) (r₀ : ℕ) :
-~~~
+In this directory, [HasseNorm.KummerGrunwaldWang](KummerGrunwaldWang.lean#L79) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-theorem hasse_norm [Algebra E F] [IsGalois E F] (prime : (finrank E F).Prime) (odd : 2 < finrank E F) {x : E} (y : 𝔸[F]ˣ)
-~~~
+$$
+l . \mathsf{Coprime} \thinspace ( \mathsf{finrank} \thinspace E \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coprime_degree :
+    l.Coprime (finrank E K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["KummerGrunwaldWang"]
+    m2["Cyclotomic"]
+    m3["Kummer"]
+    m4["FieldTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.Defs](../Defs.lean) · [HasseNorm.KummerGrunwaldWang](KummerGrunwaldWang.lean) · [FieldExtensions.Cyclotomic](../../Spectrum/FieldExtensions/Cyclotomic.lean) · [FieldExtensions.Kummer](../../Spectrum/FieldExtensions/Kummer.lean) · [HasseNorm.FieldTower](FieldTower.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualGroup | 1 | [HasseNorm/FieldTower](FieldTower.lean) → [DualGroup/Main](../../DualGroup/Main.lean) |
 | Main.lean | 1 | [HasseNorm/FieldTower](FieldTower.lean) → [BaseChange/Main](../Main.lean) |
 | Norm | 1 | [HasseNorm/Main](Main.lean) → [Norm/TorusCohomology](../Norm/TorusCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

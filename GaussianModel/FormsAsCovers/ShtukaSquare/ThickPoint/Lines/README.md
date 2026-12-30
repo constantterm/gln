@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ThickPoint/Sprea
 
 [Lines/Main](Main.lean) → [SpreadLaw/LimitLaw](../SpreadLaw/LimitLaw.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `loss_emb`
 
-~~~lean
-theorem exists_estimate :
-~~~
+In this directory, [Lines.Semicontinuity](Semicontinuity.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchwarzForRows.lean](SchwarzForRows.lean#L57) at line 57
+- $( V )$
 
-~~~lean
-theorem exists_obeys (two : 2 ≤ frank n) (𝓖 : Setting L n) (lin : γ ∈ linearGL n) (det : absDet γ = 1) (d0 : 0 < δ) (d1 : δ ≤ 1 / 20) :
-~~~
+- $( X \thinspace Y : L . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+( \mathsf{red} \thinspace V ) . \mathsf{loss} \thinspace ( \Lambda . \mathsf{emb} \thinspace X ) \thinspace ( \Lambda . \mathsf{emb} \thinspace Y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loss_emb
+    (V)
+    (X Y : L.Sub ι) :
+    (red V).loss (Λ.emb X) (Λ.emb Y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannInequality"]
+    m1["Semicontinuity"]
+    m2["SchwarzOnAllLines"]
+    m3["Depth"]
+    m4["SchwarzForRows"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaussPoints.RiemannInequality](../../GaussPoints/RiemannInequality.lean) · [Lines.Semicontinuity](Semicontinuity.lean) · [Lines.SchwarzOnAllLines](SchwarzOnAllLines.lean) · [GaussPoints.Depth](../../GaussPoints/Depth.lean) · [Lines.SchwarzForRows](SchwarzForRows.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpreadLaw | 1 | [Lines/Main](Main.lean) → [SpreadLaw/LimitLaw](../SpreadLaw/LimitLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedExtensions
 
 [FrobeniusLift/Main](Main.lean) → [FrobeniusLifts/ConstantFieldCardinality](../ConstantFieldCardinality.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L67) at line 67
+## Statement of `kf_alg`
 
-~~~lean
-theorem kf_holds : FrobeniusElementsStatement := by
-~~~
+In this directory, [FrobeniusLift.Main](Main.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerMap.lean](PowerMap.lean#L111) at line 111
+- $\lbrace k \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kf_frob (p n : ℕ) [ExpChar K p] (A : ValuationSubring Ω) (h : ∀ c, algebraMap K Ω c ∈ A → A.valuation (algebraMap K Ω c ^ p ^ n - algebraMap K Ω c) < 1) :
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Finite} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \Omega ]$
+
+- $\lbrace y : \Omega \rbrace$
+
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} \thinspace k \thinspace \Omega \leftrightarrow y = 0 \lor \mathsf{IsOfFinOrder} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kf_alg
+    {k Ω : Type}
+    [Field k]
+    [Finite k]
+    [Field Ω]
+    [Algebra k Ω]
+    {y : Ω} :
+    y ∈ algebraicClosure k Ω ↔ y = 0 ∨ IsOfFinOrder y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerMap"]
+    m1["FrobeniusLift.Main"]
+    m2["ConstantFieldCardinality"]
+    m3["Assembly.Main"]
+    m4["Part11"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusLift.PowerMap](PowerMap.lean) · [FrobeniusLift.Main](Main.lean) · [FrobeniusLifts.ConstantFieldCardinality](../ConstantFieldCardinality.lean) · [Assembly.Main](../../UnipotentPart/Assembly/Main.lean) · [Lemmas.Part11](../../../IrreducibleLayers/IrreducibleLayer/Lemmas/Part11.lean)
 
 ## Files here
 
@@ -56,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantFieldCardinality.lean | 1 | [FrobeniusLift/Main](Main.lean) → [FrobeniusLifts/ConstantFieldCardinality](../ConstantFieldCardinality.lean) |
 | Curves | 1 | [FrobeniusLift/Main](Main.lean) → [Part19/Part48](../../../Curves/LemmasTwentyThree/Part19/Part48.lean) |
 | LemmasTwo | 1 | [FrobeniusLift/PowerMap](PowerMap.lean) → [Lemmas/Part54](../../../LemmasTwo/Part26/Part03/Lemmas/Part54.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

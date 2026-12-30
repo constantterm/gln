@@ -16,17 +16,54 @@ One exit from this directory is [VanishingStability](VanishingStability.lean), i
 
 [HarmonicSpaces/VanishingStability](VanishingStability.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VanishingStability.lean](VanishingStability.lean#L12) at line 12
+## Statement of `gen_deg`
 
-~~~lean
-theorem c3stab_holds : C3stab := by
-~~~
+In this directory, [HarmonicSpaces.DegreePreserved](DegreePreserved.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L3) at line 3
+- $( Q : P \to \mathsf{Prop} )$
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.harmonicDegreeOfParts_holds : ArtinGalois.HarmonicCochainModel.HarmonicDegreeOfParts := by
-~~~
+- $\lbrace y : Y \rbrace$
+
+- $( \mathsf{hy} : \forall p , Q \thinspace p \to i \thinspace y \thinspace p = 0 )$
+
+- $( r : \mathsf{MonoidAlgebra} \thinspace \mathbb{C} \thinspace G )$
+
+The conclusion is
+
+$$
+\forall p , Q \thinspace p \to i \thinspace ( \pi . \mathsf{asAlgebraHom} \thinspace r \thinspace y ) \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_deg
+    (Q : P → Prop)
+    {y : Y}
+    (hy : ∀ p, Q p → i y p = 0)
+    (r : MonoidAlgebra ℂ G) :
+    ∀ p, Q p → i (π.asAlgebraHom r y) p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowDegreeVanishing"]
+    m1["DegreePreserved"]
+    m2["DoubleCosetFixed"]
+    m3["LocalDoubleCosetFixed"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HarmonicSpaces.LowDegreeVanishing](LowDegreeVanishing.lean) · [HarmonicSpaces.DegreePreserved](DegreePreserved.lean) · [HarmonicSpaces.DoubleCosetFixed](DoubleCosetFixed.lean) · [HarmonicSpaces.LocalDoubleCosetFixed](LocalDoubleCosetFixed.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 12 | [HarmonicSpaces/HeckeStable](HeckeStable.lean) → [BottomDegreeCohomology/FlathIsomorphism](../../../SolubleLayers/AutomorphicForms/BottomDegreeCohomology/FlathIsomorphism.lean) |
 | HeckeAlgebras | 1 | [HarmonicSpaces/VanishingStability](VanishingStability.lean) → [FlathDecomposition/LocalHeckeOperator](../../HeckeAlgebras/FlathDecomposition/LocalHeckeOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

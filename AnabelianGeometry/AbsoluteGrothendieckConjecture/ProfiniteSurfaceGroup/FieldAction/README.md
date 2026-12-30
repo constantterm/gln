@@ -16,17 +16,51 @@ One exit from this directory is [CurveField](CurveField.lean), imported by [Abso
 
 [FieldAction/CurveField](CurveField.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveField.lean](CurveField.lean#L9) at line 9
+## Statement of `ac_mv`
 
-~~~lean
-theorem ac_act (hUp : Up_Cut) (malnormal_quotientKernel : Mal_Cut p) (hPl : ProPCurveIsomorphisms.Plc_Cut p) (hTr : Tr_Cut p) : Act_Cut p := by
-~~~
+In this directory, [FieldAction.ExtensionAction](ExtensionAction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( h : \mathsf{Lin} \thinspace k \thinspace \mathsf{af} )$
 
-~~~lean
-theorem ac_iso (hUp : Up_Cut) (malnormal_quotientKernel : Mal_Cut p) (hSub : Sub_Cut) (hNum : Num_Cut p) (hTr : Tr_Cut p) : Iso_Cut p := by
-~~~
+- $( O : \mathsf{Place} \thinspace k \thinspace \mathsf{KK} )$
+
+- $( t : G )$
+
+The conclusion is
+
+$$
+\exists O^{\prime} : \mathsf{Place} \thinspace k \thinspace \mathsf{KK} , \forall z : \mathsf{KK} , z \in O^{\prime} . 1 \leftrightarrow \mathsf{af} \thinspace t \thinspace z \in O . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_mv
+    (h : Lin k af)
+    (O : Place k KK)
+    (t : G) :
+    ∃ O' : Place k KK, ∀ z : KK, z ∈ O'.1 ↔ af t z ∈ O.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenNormalSubgroup"]
+    m1["ExtensionAction"]
+    m2["CurveField"]
+    m3["TransportStatement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FieldAction.OpenNormalSubgroup](OpenNormalSubgroup.lean) · [FieldAction.ExtensionAction](ExtensionAction.lean) · [FieldAction.CurveField](CurveField.lean) · [Towers.TransportStatement](../../LevelComparison/Towers/TransportStatement.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteSurfaceGroupLocalTheorem | 2 | [FieldAction/OpenNormalSubgroup](OpenNormalSubgroup.lean) → [LevelActions/ActionOnLevelField](../../ProfiniteSurfaceGroupLocalTheorem/LevelActions/ActionOnLevelField.lean) |
 | DensityOnePlaces | 1 | [FieldAction/OpenNormalSubgroup](OpenNormalSubgroup.lean) → [Eigenforms/CuspElements](../../DensityOnePlaces/Eigenforms/CuspElements.lean) |
 | LevelComparison | 1 | [FieldAction/ExtensionAction](ExtensionAction.lean) → [Towers/TransportStatement](../../LevelComparison/Towers/TransportStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

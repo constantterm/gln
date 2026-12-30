@@ -16,17 +16,60 @@ One exit from this directory is [Statement](Statement.lean), imported by [LFunct
 
 [TemperedForms/Statement](Statement.lean) → [RankinSelberg/Statements](../../LFunctions/RankinSelberg/Statements.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `eV_ne`
 
-~~~lean
-def TransferTemperedAtFinitePlaces (ψ : GlobalAddCharacter F S0) (m : SymplecticMeasureData F S0 n) (σ0 : Sigma0 F S0 n κ) : Prop :=
-~~~
+In this directory, [TemperedForms.IntermediateStatements](IntermediateStatements.lean#L711) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonemptinessStatement.lean](NonemptinessStatement.lean#L5) at line 5
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def TwistFamilyNonemptyNoEisenstein : Prop := ∀ (n d n0 : ℕ), 1 ≤ n → ∃ κ1 : ℝ, ∀ κ ≥ κ1,
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hn} : 1 \le n )$
+
+Here $\mathbf{N1}$ denotes `lastBasisVector`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace n \thinspace F \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eV_ne
+    {F : Type}
+    [Field F]
+    {n : ℕ}
+    (hn : 1 ≤ n) :
+    lastBasisVector n F ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IntermediateStatements"]
+    m2["GeneratingFamily"]
+    m3["LocalData"]
+    m4["TrivialDatum"]
+    m5["Unramified<br/>PrincipalSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TemperedForms.Statement](Statement.lean) · [TemperedForms.IntermediateStatements](IntermediateStatements.lean) · [SymplecticTransfer.GeneratingFamily](../../Assembly/SymplecticTransfer/GeneratingFamily.lean) · [TemperedForms.LocalData](LocalData.lean) · [UnitaryConverse.TrivialDatum](../../LFunctions/UnitaryConverse/TrivialDatum.lean) · [GammaStability.UnramifiedPrincipalSeries](../../LFunctions/GammaStability/UnramifiedPrincipalSeries.lean)
 
 ## Files here
 
@@ -61,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [TemperedForms/NonemptinessStatement](NonemptinessStatement.lean) → [AutomorphicComparison/LocalStatement](../../Assembly/AutomorphicComparison/LocalStatement.lean) |
 | MaassForms | 1 | [TemperedForms/IntermediateStatements](IntermediateStatements.lean) → [MaassForms/SphericalVectors](../MaassForms/SphericalVectors.lean) |
 | PadicGroups | 1 | [TemperedForms/IntermediateStatements](IntermediateStatements.lean) → [CasselmanShalika/FunctionBounds](../../PadicGroups/CasselmanShalika/FunctionBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

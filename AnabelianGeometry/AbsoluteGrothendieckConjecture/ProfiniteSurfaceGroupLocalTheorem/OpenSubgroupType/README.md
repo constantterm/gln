@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/H
 
 [OpenSubgroupType/Main](Main.lean) → [HodgeTateWeights/FillingExists](../../../ReciprocityLaw/HodgeTateWeights/FillingExists.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `rel_fin_one_eq_rel_mul`
 
-~~~lean
-theorem openSubgroupIsSurfaceGroup_of_hasType (hA : CurveGroupType.OpenSubgroupHasType) : OpenSubgroupIsSurfaceGroup := by
-~~~
+In this directory, [OpenSubgroupType.FreeProfiniteGroup](FreeProfiniteGroup.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeProfiniteGroup.lean](FreeProfiniteGroup.lean#L87) at line 87
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kill_cusps_of_map_generators {Ft : Type} [Group Ft] [TopologicalSpace Ft] [CompactSpace Ft] {a b : Fin g → Ft} {x : Fin n → Ft}
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace g \to G )$
+
+- $( x : \mathsf{Fin} \thinspace 1 \to G )$
+
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace a \thinspace b \thinspace x = \mathsf{rel} \thinspace a \thinspace b \thinspace ( \mathsf{Fin} . \mathsf{elim0} : \mathsf{Fin} \thinspace 0 \to G ) \cdot x \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_fin_one_eq_rel_mul
+    {G : Type}
+    [Group G]
+    {g : ℕ}
+    (a b : Fin g → G)
+    (x : Fin 1 → G) :
+    rel a b x = rel a b (Fin.elim0 : Fin 0 → G) * x 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasesAndQuotients"]
+    m1["FreeProfiniteGroup"]
+    m2["HeisenbergGroupDegree"]
+    m3["PreimageOfOpenSubgroup"]
+    m4["ProfiniteMaps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroupStructure.BasesAndQuotients](../../CurveGroupPresentation/SurfaceGroupStructure/BasesAndQuotients.lean) · [OpenSubgroupType.FreeProfiniteGroup](FreeProfiniteGroup.lean) · [OpenSubgroupType.HeisenbergGroupDegree](HeisenbergGroupDegree.lean) · [OpenSubgroupType.PreimageOfOpenSubgroup](PreimageOfOpenSubgroup.lean) · [SurfaceGroups.ProfiniteMaps](../../ClosedProfiniteNodal/SurfaceGroups/ProfiniteMaps.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 1 | [OpenSubgroupType/FreeProfiniteGroup](FreeProfiniteGroup.lean) → [SurfaceGroups/ProfiniteMaps](../../ClosedProfiniteNodal/SurfaceGroups/ProfiniteMaps.lean) |
 | ClosedSurfaceLevels | 1 | [OpenSubgroupType/Main](Main.lean) → [ProPQuotientInvariants/Genus](../../ClosedSurfaceLevels/ProPQuotientInvariants/Genus.lean) |
 | Main.lean | 1 | [OpenSubgroupType/Main](Main.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

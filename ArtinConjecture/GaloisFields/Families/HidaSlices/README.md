@@ -16,17 +16,64 @@ One exit from this directory is [FiniteOrderDense](FiniteOrderDense.lean), impor
 
 [HidaSlices/FiniteOrderDense](FiniteOrderDense.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderDense.lean](FiniteOrderDense.lean#L92) at line 92
+## Statement of `K_of_isOf`
 
-~~~lean
-theorem ArtinGalois.FiniteOrderPointsDense.finiteOrderDenseAll_holds : ArtinGalois.FiniteOrderPointsDense.FiniteOrderDenseAll := by
-~~~
+In this directory, [HidaSlices.LevelPoints](LevelPoints.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlicePoints.lean](SlicePoints.lean#L56) at line 56
+- $\lbrace \pi : \mathsf{Form} \rbrace$
 
-~~~lean
-theorem ArtinGalois.FiniteOrderLevelPoints.slicedBaseFieldOfInputs_holds : ArtinGalois.FiniteOrderLevelPoints.SlicedBaseFieldOfInputs := by
-~~~
+- $\lbrace K : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace \varphi : \mathbf{N1} . G \thinspace K \thinspace n \to \mathbb{C} \rbrace$
+
+- $( h : \mathsf{IsOf} \thinspace \pi \thinspace \varphi )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\pi . K = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_of_isOf
+    {π : Form}
+    {K : DworkFamily.St.Fld}
+    [NumberField K]
+    {n : ℕ}
+    {φ : RamanujanSelberg.G K n → ℂ}
+    (h : IsOf π φ) :
+    π.K = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Hida<br/>Slices.LevelPoints"]
+    m1["Families.Hida<br/>Slices.LevelPoints"]
+    m2["SliceStep"]
+    m3["Tower"]
+    m4["SlicePoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HidaSlices.LevelPoints](../../Statements/HidaSlices/LevelPoints.lean) · [HidaSlices.LevelPoints](LevelPoints.lean) · [HidaSlices.SliceStep](SliceStep.lean) · [Assembly.Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) · [HidaSlices.SlicePoints](SlicePoints.lean)
 
 ## Files here
 
@@ -57,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [HidaSlices/FiniteOrderDense](FiniteOrderDense.lean) → [HidaFamilies/ClassicalPoint](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/HidaFamilies/ClassicalPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

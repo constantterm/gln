@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Rational
 
 [Pieces/Main](Main.lean) → [RationalApproximation/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `gentle_perm`
 
-~~~lean
-theorem exists_pieces (a : Walled e (fun _ => c, D)) (b : Walled e (fun _ => c, -D)) (big : ‖D‖ < c) :
-~~~
+In this directory, [Pieces.Slopes](Slopes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PieceSections.lean](PieceSections.lean#L74) at line 74
+- $( g )$
 
-~~~lean
-theorem nonempty_cut (n : F.S.V.const N) (a : K.S.V.field A) (b : K.S.V.field B) (ab : A ≤ B) (t : T.Over K.S.V.const K.S.V.field)
-~~~
+The conclusion is
+
+$$
+\mathsf{Gentle} \thinspace S \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) \thinspace \mu \leftrightarrow \mathsf{Gentle} \thinspace S \thinspace A \thinspace \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gentle_perm
+    (g) :
+    Gentle S (perm g A) μ ↔ Gentle S A μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformlyTameTerms"]
+    m1["Slopes"]
+    m2["Product.Main"]
+    m3["Slopes.Main"]
+    m4["Chain"]
+    m5["PositiveWidthHull"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Limit.UniformlyTameTerms](../../../../RankTwo/TameSystems/Limit/UniformlyTameTerms.lean) · [Pieces.Slopes](Slopes.lean) · [Product.Main](../../Walls/Product/Main.lean) · [Slopes.Main](../../Walls/Slopes/Main.lean) · [Pieces.Chain](Chain.lean) · [Pieces.PositiveWidthHull](PositiveWidthHull.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Walls | 6 | [Pieces/PositiveWidthHull](PositiveWidthHull.lean) → [Graded/ClassRigidity](../../Walls/Graded/ClassRigidity.lean) |
 | Twist | 2 | [Pieces/PieceSections](PieceSections.lean) → [Twist/SparseSystems](../Twist/SparseSystems.lean) |
 | Main.lean | 1 | [Pieces/Main](Main.lean) → [RationalApproximation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

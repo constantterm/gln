@@ -16,17 +16,49 @@ One exit from this directory is [TopologicalGenerators](TopologicalGenerators.le
 
 [DualCocycles/TopologicalGenerators](TopologicalGenerators.lean) → [ParallelSolutions/FreenessAtPrimes](../../EveryField/LocalAtP/ParallelSolutions/FreenessAtPrimes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopologicalGenerators.lean](TopologicalGenerators.lean#L56) at line 56
+## Statement of `X_inv`
 
-~~~lean
-theorem isCont_surj {A B X T : Type} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B] [Algebra A B] [AddCommGroup X]
-~~~
+In this directory, [DualCocycles.PoitouTate](PoitouTate.lean#L182) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraRepresentations.lean](AlgebraRepresentations.lean#L117) at line 117
+- $( g )$
 
-~~~lean
-theorem good_poly {w} (h : z.pt.Good w S) (c : z.k) : ∃ η, (poly η (rep h0 (frob w ^ b.deg w))).y = c • (z.pt.x (frob w)).y := by
-~~~
+The conclusion is
+
+$$
+X \thinspace g \cdot X \thinspace g^{-1} = 1 \land X \thinspace g^{-1} \cdot X \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_inv
+    (g) :
+    X g * X g⁻¹ = 1 ∧ X g⁻¹ * X g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeLevels"]
+    m1["DualCocycles.PoitouTate"]
+    m2["Duality.PoitouTate"]
+    m3["CocycleLift"]
+    m4["FibreDimension"]
+    m5["Undetected"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.LargeLevels](../LargeLevels.lean) · [DualCocycles.PoitouTate](PoitouTate.lean) · [Duality.PoitouTate](../../../SolubleLayers/SelmerGroups/Duality/PoitouTate.lean) · [DualCocycles.CocycleLift](CocycleLift.lean) · [DualCocycles.FibreDimension](FibreDimension.lean) · [DualCocycles.Undetected](Undetected.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 10 | [DualCocycles/TopologicalGenerators](TopologicalGenerators.lean) → [ParallelSolutions/FreenessAtPrimes](../../EveryField/LocalAtP/ParallelSolutions/FreenessAtPrimes.lean) |
 | TangentVectorsFromPrimes.lean | 3 | [DualCocycles/CocycleLift](CocycleLift.lean) → [GaloisPoints/TangentVectorsFromPrimes](../TangentVectorsFromPrimes.lean) |
 | Lifts | 2 | [DualCocycles/TopologicalGenerators](TopologicalGenerators.lean) → [Duality/OverField](../../Lifts/LiftingRing/Duality/OverField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

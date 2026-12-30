@@ -16,17 +16,54 @@ One exit from this directory is [ConstantExtension](ConstantExtension.lean), imp
 
 [FunctionFields/ConstantExtension](ConstantExtension.lean) → [ConstantExtension/RuptureField](../../ProPCurveGroup/ConstantExtension/RuptureField.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExtension.lean](ConstantExtension.lean#L43) at line 43
+## Statement of `map_mem_place_iff_of_over`
 
-~~~lean
-theorem constantClassDimensionBound_holds₃ (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
-~~~
+In this directory, [FunctionFields.ValuationCombinations](ValuationCombinations.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearSystemDegree.lean](LinearSystemDegree.lean#L7) at line 7
+- $\lbrace V^{\prime} : \mathsf{Place} \thinspace \Omega \thinspace M^{\prime} \rbrace$
 
-~~~lean
-theorem hyperplaneSectionPullback_of_functionField (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
-~~~
+- $\lbrace V : \mathsf{Place} \thinspace k \thinspace M \rbrace$
+
+- $( h : \mathsf{Over} \thinspace \iota \thinspace V^{\prime} \thinspace V )$
+
+- $( a : M )$
+
+The conclusion is
+
+$$
+\iota \thinspace a \in V^{\prime} . 1 \leftrightarrow a \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_place_iff_of_over
+    {V' : Place Ω M'}
+    {V : Place k M}
+    (h : Over ι V' V)
+    (a : M) :
+    ι a ∈ V'.1 ↔ a ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantExtension"]
+    m1["ValuationCombinations"]
+    m2["GeneralHyperplaneSection"]
+    m3["NearbyPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionFields.ConstantExtension](ConstantExtension.lean) · [FunctionFields.ValuationCombinations](ValuationCombinations.lean) · [FunctionFields.GeneralHyperplaneSection](../../FunctionFields/GeneralHyperplaneSection.lean) · [CuspClasses.NearbyPoints](../CuspClasses/NearbyPoints.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [FunctionFields/LinearSystemDegree](LinearSystemDegree.lean) → [TowersToLine/Main](../Main.lean) |
 | MattuckTheorem | 1 | [FunctionFields/ConstantExtension](ConstantExtension.lean) → [Descent/FromCompleteField](../../MattuckTheorem/Descent/FromCompleteField.lean) |
 | ProPCurveGroup | 1 | [FunctionFields/ConstantExtension](ConstantExtension.lean) → [ConstantExtension/RuptureField](../../ProPCurveGroup/ConstantExtension/RuptureField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Valuations](Valuations.lean), imported by [Reci
 
 [CoversOfLine/Valuations](Valuations.lean) → [Nodes/FillingInCusps](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/FillingInCusps.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Valuations.lean](Valuations.lean#L323) at line 323
+## Statement of `exists_above`
 
-~~~lean
-theorem exists_fixed_congr {V : ValuationSubring Ω} {z : Ω} (hz : z ∈ V)
-~~~
+In this directory, [CoversOfLine.ResidueOrders](ResidueOrders.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SemistableReduction.lean](SemistableReduction.lean#L13) at line 13
+- $( V : \mathsf{HPlace} \thinspace \kappa \thinspace K )$
 
-~~~lean
-theorem lineSkeleton : LineSkeleton :=
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{HPlace} \thinspace \kappa \thinspace F , \mathsf{below} \thinspace K \thinspace W = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    (V : HPlace κ K) :
+    ∃ W : HPlace κ F, below K W = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Orders"]
+    m1["ResidueOrders"]
+    m2["PrincipalDegreeZero"]
+    m3["BasicProperties"]
+    m4["ResidueRiemannHurwitz"]
+    m5["ResidueInertia"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannHurwitz.Orders](../../../Foundations/Curves/Curves/RiemannHurwitz/Orders.lean) · [CoversOfLine.ResidueOrders](ResidueOrders.lean) · [RiemannRoch.PrincipalDegreeZero](../../../Foundations/Curves/Curves/RiemannRoch/PrincipalDegreeZero.lean) · [Curves.BasicProperties](../../../Foundations/CurvesGoodReduction/Curves/BasicProperties.lean) · [CoversOfLine.ResidueRiemannHurwitz](ResidueRiemannHurwitz.lean) · [CoversOfLine.ResidueInertia](ResidueInertia.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 3 | [CoversOfLine/Valuations](Valuations.lean) → [Nodes/FillingInCusps](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Nodes/FillingInCusps.lean) |
 | DualGraphs | 1 | [CoversOfLine/SemistableReduction](SemistableReduction.lean) → [DualGraphs/StableReduction](../DualGraphs/StableReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

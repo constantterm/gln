@@ -16,17 +16,48 @@ One exit from this directory is [Geometry](Geometry.lean), imported by [PatchedC
 
 [Paths/Geometry](Geometry.lean) → [AutomorphicLocus/Path](../Path.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Geometry.lean](Geometry.lean#L195) at line 195
+## Statement of `eps`
 
-~~~lean
-theorem IsFlaggedSolution₂.coll {D : Setting p} {v : WildPrime D.K} {W} {𝔶 : Ideal (𝒰 O D.K n)} {S} {M : Model O B W v a b (𝔶.comap (RankInduction₂.toLoc O D.K n))} {π} {γ : B →+* R}
-~~~
+In this directory, [Paths.Geometry](Geometry.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polydisc.lean](Polydisc.lean#L153) at line 153
+- $( g : F . G )$
 
-~~~lean
-theorem exists_model [IsCNL R] (ad : Adj j a b) (f1 : F.F1) (pos : 0 < v.1.place.locDeg F.G) {V : Set (WildPrime F)} (hv : v ∈ V) {W : WildPrime F → ℕ → Option ℤ}
-~~~
+- $( m )$
+
+The conclusion is
+
+$$
+\pi \thinspace ( \mathsf{epow} \thinspace O \thinspace g \thinspace m ) = \gamma \thinspace ( \mathsf{epow} \thinspace O \thinspace g \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps
+    (g : F.G)
+    (m) :
+    π (epow O g m) = γ (epow O g m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polydisc"]
+    m1["Geometry"]
+    m2["InnerPoints"]
+    m3["Path"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Paths.Polydisc](Polydisc.lean) · [Paths.Geometry](Geometry.lean) · [RankInduction.InnerPoints](../../../RankInduction/InnerPoints.lean) · [AutomorphicLocus.Path](../Path.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Path.lean | 1 | [Paths/Geometry](Geometry.lean) → [AutomorphicLocus/Path](../Path.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

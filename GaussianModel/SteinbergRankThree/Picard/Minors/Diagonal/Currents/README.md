@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Minors/Diagonal/
 
 [Currents/Main](Main.lean) → [Diagonal/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `Within.mem`
 
-~~~lean
-theorem IsCycle.exists_current (h : IsCycle χ) (M : Mesh ι) : ∃ B : Current κ M, ∀ (p : Poly ι) (F : Kernel ι κ),
-~~~
+In this directory, [Currents.LineDifferences](LineDifferences.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TropicalClasses.lean](TropicalClasses.lean#L196) at line 196
+- $\lbrace R \rbrace$
 
-~~~lean
-theorem kernel_eq_mul {K : Pt ι → Pt ι → ℝ} (l : ∀ y, M.Linear (K · y)) (r : ∀ x, M.Linear (K x)) (h : Trop f) (k : Trop g)
-~~~
+- $( h : M . \mathsf{Within} \thinspace x \thinspace R )$
+
+- $( n : M . \mathsf{hat} \thinspace x \thinspace ( \mathsf{pos} \thinspace \circ z ) \ne 0 )$
+
+The conclusion is
+
+$$
+z \in \mathsf{region} \thinspace ( \iota \to \mathsf{Hs} ) \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Within.mem
+    {R}
+    (h : M.Within x R)
+    (n : M.hat x (pos ∘ z) ≠ 0) :
+    z ∈ region (ι → Hs) R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relations.Line<br/>Differences"]
+    m1["Currents.LineDifferences"]
+    m2["Building"]
+    m3["Germs"]
+    m4["TropicalClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Relations.LineDifferences](../../../Nets/Relations/LineDifferences.lean) · [Currents.LineDifferences](LineDifferences.lean) · [CellDecomposition.Building](../../../../LineBundles/CellDecomposition/Building.lean) · [Diagonal.Germs](../Germs.lean) · [Currents.TropicalClasses](TropicalClasses.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Currents/Main](Main.lean) → [Diagonal/Main](../Main.lean) |
 | ProjectiveBundle.lean | 1 | [Currents/TropicalClasses](TropicalClasses.lean) → [Diagonal/ProjectiveBundle](../ProjectiveBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

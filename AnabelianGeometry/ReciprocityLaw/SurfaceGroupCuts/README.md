@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [AnabelianGeometr
 
 [SurfaceGroupCuts/Defs](Defs.lean) → [ReciprocityLaw/StrongStatement](../StrongStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `isProP_coe`
 
-~~~lean
-structure Cut (G : Type) [Group G] [TopologicalSpace G] where
-~~~
+In this directory, [SurfaceGroupCuts.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DyadicMain.lean](DyadicMain.lean#L15) at line 15
+- $\lbrace D : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem nodalIsNotCurveAt : NodalIsNotCurveAt :=
-~~~
+- $\lbrace y : D \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsProP} \thinspace p \thinspace ( y : G ) \leftrightarrow \mathsf{IsProP} \thinspace p \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isProP_coe
+    {D : Subgroup G}
+    {y : D} :
+    IsProP p (y : G) ↔ IsProP p y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Basic"]
+    m2["Malnormal"]
+    m3["Tree"]
+    m4["ProPElementsInLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroupCuts.IntermediateStatements](IntermediateStatements.lean) · [SurfaceGroupCuts.Basic](Basic.lean) · [SurfaceGroupCuts.Malnormal](Malnormal.lean) · [SurfaceGroupCuts.Tree](Tree.lean) · [SurfaceGroupCuts.ProPElementsInLayers](ProPElementsInLayers.lean)
 
 ## Files here
 
@@ -108,5 +141,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Degeneration | 1 | [SurfaceGroupCuts/LocalDefs](LocalDefs.lean) → [DualGraphs/Existence](../Degeneration/DualGraphs/Existence.lean) |
 | StrongMain.lean | 1 | [SurfaceGroupCuts/DyadicMain](DyadicMain.lean) → [ReciprocityLaw/StrongMain](../StrongMain.lean) |
 | StrongStatement.lean | 1 | [SurfaceGroupCuts/Defs](Defs.lean) → [ReciprocityLaw/StrongStatement](../StrongStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

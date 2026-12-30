@@ -16,17 +16,52 @@ One exit from this directory is [GaussValuation](GaussValuation.lean), imported 
 
 [GoodReductionSpreading/GaussValuation](GaussValuation.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussValuation.lean](GaussValuation.lean#L191) at line 191
+## Statement of `riemannRochSpace_mono₆`
 
-~~~lean
-theorem eventually_noDefectBy [IsAlgClosed E] (hF : IsFunField E L) (D : DegreeOnePlaceMulTable E L T) (f : L)
-~~~
+In this directory, [GoodReductionSpreading.SinglePoleFunctions](SinglePoleFunctions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SinglePoleFunctions.lean](SinglePoleFunctions.lean#L88) at line 88
+- $\lbrace D \thinspace D^{\prime} : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem nonempty_degreeOnePlaceMulTable (hF : IsFunField k F) (T : Finset F) (hT : (0 : F) ∉ T) :
-~~~
+- $( h : \forall V , D \thinspace V \le D^{\prime} \thinspace V )$
+
+The conclusion is
+
+$$
+\mathsf{LSp} \thinspace D \le \mathsf{LSp} \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem riemannRochSpace_mono₆
+    {D D' : HDiv k F}
+    (h : ∀ V, D V ≤ D' V) :
+    LSp D ≤ LSp D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparableData"]
+    m1["SinglePoleFunctions"]
+    m2["Table"]
+    m3["DeuringReduction"]
+    m4["GaussValuation"]
+    m5["IntegralBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionSpreading.SeparableData](SeparableData.lean) · [GoodReductionSpreading.SinglePoleFunctions](SinglePoleFunctions.lean) · [DegreeOnePlace.Table](../DegreeOnePlace/Table.lean) · [Shafarevich.DeuringReduction](../Shafarevich/DeuringReduction.lean) · [GoodReductionSpreading.GaussValuation](GaussValuation.lean) · [GoodReductionSpreading.IntegralBasis](IntegralBasis.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [GoodReductionSpreading/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | ReciprocityLaw | 2 | [GoodReductionSpreading/GaussValuation](GaussValuation.lean) → [Prym/SpecialiseKummer](../../../ReciprocityLaw/Prym/SpecialiseKummer.lean) |
 | Assembly | 1 | [GoodReductionSpreading/Main](Main.lean) → [UnramifiedCorrespondence/ChebotarevOnCurves](../../Assembly/UnramifiedCorrespondence/ChebotarevOnCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

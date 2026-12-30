@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Symmetry/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `lipschitz_iff`
 
-~~~lean
-class CodesHaveTestExtension : Prop where
-~~~
+In this directory, [Symmetry.MeanCrossingRule](MeanCrossingRule.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Group.lean](Group.lean#L122) at line 122
+- $( c : \mathsf{Continuous} \thinspace A )$
 
-~~~lean
-theorem codeSymmetries [PrimeNumbers] : CodeSymmetries := ⟨fun _ _ _ _ c =>
-~~~
+The conclusion is
+
+$$
+\theta . \mathsf{Lipschitz} \thinspace A \leftrightarrow \exists C \gt 0 , \mathsf{Lip} \thinspace \theta \thinspace C \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lipschitz_iff
+    (c : Continuous A) :
+    θ.Lipschitz A ↔ ∃ C > 0, Lip θ C A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MeanCrossingRule"]
+    m2["CodeOperations"]
+    m3["RichCodes"]
+    m4["ReducedFamily"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Symmetry.Defs](Defs.lean) · [Symmetry.MeanCrossingRule](MeanCrossingRule.lean) · [Symmetry.CodeOperations](CodeOperations.lean) · [Symmetry.RichCodes](RichCodes.lean) · [Symmetry.ReducedFamily](ReducedFamily.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SlidingFunctions | 2 | [Symmetry/Weights](Weights.lean) → [Systems/Densities](../../SlidingFunctions/Systems/Densities.lean) |
 | CurveInExtension.lean | 1 | [Symmetry/Defs](Defs.lean) → [CodesAndCurves/CurveInExtension](../CurveInExtension.lean) |
 | Motives | 1 | [Symmetry/Liouville](Liouville.lean) → [Reductions/Liouville](../../Motives/Reductions/Liouville.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

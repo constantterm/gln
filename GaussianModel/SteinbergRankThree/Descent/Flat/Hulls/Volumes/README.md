@@ -16,11 +16,58 @@ One exit from this directory is [Evenness](Evenness.lean), imported by [Flat/Hul
 
 [Volumes/Evenness](Evenness.lean) → [Hulls/Volumes](../Volumes.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Evenness.lean](Evenness.lean#L11) at line 11
+## Statement of `hull_up`
 
-~~~lean
-theorem even_of_full (f : Full 𝓕 X) : 𝓕.Even X (𝓕.deg X) := by
-~~~
+In a related module on the import path, [Hulls.SectionBound](../SectionBound.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace Y \thinspace Z : \mathsf{Sys} \thinspace A . \Omega \rbrace$
+
+- $( y : Y . \mathsf{Over} \thinspace A . v . \mathsf{const} \thinspace A . v . \mathsf{field} )$
+
+- $( z : Z . \mathsf{Over} \thinspace A . v . \mathsf{const} \thinspace A . v . \mathsf{field} )$
+
+- $( \Lambda : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( F . \mathsf{incl} . \mathsf{sys} \thinspace Y \cdot F . \mathsf{incl} . \mathsf{sys} \thinspace Z ) . \mathsf{hull} \thinspace F . \mathsf{consts} \thinspace \Lambda = ( Y \cdot Z ) . \mathsf{hull} \thinspace A . v . \mathsf{const} \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_up
+    {Y Z : Sys A.Ω}
+    (y : Y.Over A.v.const A.v.field)
+    (z : Z.Over A.v.const A.v.field)
+    (Λ : ℝ) :
+    (F.incl.sys Y * F.incl.sys Z).hull F.consts Λ = (Y * Z).hull A.v.const Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volumes"]
+    m1["SectionBound"]
+    m2["Evenness"]
+    m3["Basic"]
+    m4["FieldExtension"]
+    m5["HullGrowth"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m1
+    m5 --> m1
+```
+
+[Hulls.Volumes](../Volumes.lean) · [Hulls.SectionBound](../SectionBound.lean) · [Volumes.Evenness](Evenness.lean) · [FullSystems.Basic](../../../RationalApproximation/FullSystems/Basic.lean) · [Hulls.FieldExtension](../FieldExtension.lean) · [Hulls.HullGrowth](../HullGrowth.lean)
 
 ## Files here
 
@@ -45,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Volumes.lean | 1 | [Volumes/Evenness](Evenness.lean) → [Hulls/Volumes](../Volumes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

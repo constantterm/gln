@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [CurvesOverTo
 
 [Lemmas/Part01](Part01.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L29) at line 29
+## Statement of `fixedClassesHaveNoForm_holds`
 
-~~~lean
-theorem nearbyFibres_holds : NearbyFibres := by
-~~~
+In this directory, [Lemmas.Part03](Part03.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L46) at line 46
+Here $\mathbf{N1}$ denotes `FixedClassesHaveNoForm`.
 
-~~~lean
-theorem tt_holds : TT := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedClassesHaveNoForm_holds :
+    FixedClassesHaveNoForm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["Part03"]
+    m2["TateWeightVectors"]
+    m3["ClassesWithoutForms"]
+    m4["AllIsomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheetsAndReduction.Levels](../../SheetsAndReduction/Levels.lean) · [Lemmas.Part03](Part03.lean) · [DiscBounds.TateWeightVectors](../../../HyperbolicCurves/DiscBounds/TateWeightVectors.lean) · [Statements.ClassesWithoutForms](../../Statements/ClassesWithoutForms.lean) · [MainTheorems.AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 3 | [Lemmas/Part01](Part01.lean) → [MainTheorems/AllIsomorphisms](../../MainTheorems/AllIsomorphisms.lean) |
 | GraphsAndZeros | 1 | [Lemmas/Part01](Part01.lean) → [ZeroLocus/DisjointSheets](../../GraphsAndZeros/ZeroLocus/DisjointSheets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

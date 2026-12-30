@@ -16,11 +16,52 @@ One exit from this directory is [Units](Units.lean), imported by [EveryField/Com
 
 [NormOneUnits/Units](Units.lean) → [Companions/Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Units.lean](Units.lean#L22) at line 22
+## Statement of `cmType_nonempty`
 
-~~~lean
-theorem exists_unit {m : Emb p K → ℤ} (np : ∃ σ τ, m σ ≠ m τ) :
-~~~
+In this directory, [NormOneUnits.Units](Units.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{HasQuad} \thinspace K ]$
+
+- $( t : \mathsf{Bool} )$
+
+The conclusion is
+
+$$
+( \mathsf{cmType} \thinspace K \thinspace t ) . \mathsf{Nonempty}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_nonempty
+    [HasQuad K]
+    (t : Bool) :
+    (cmType K t).Nonempty
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalClassFieldTheory"]
+    m1["Units"]
+    m2["AnalyticCoordinates"]
+    m3["WeightLemmas"]
+    m4["Lemmas"]
+    m5["KernelSize"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearMethod.LocalClassFieldTheory](../../../SolubleLayers/LinearMethod/LocalClassFieldTheory.lean) · [NormOneUnits.Units](Units.lean) · [Boundary.AnalyticCoordinates](../../../SolubleLayers/LinearMethod/Multivectors/Boundary/AnalyticCoordinates.lean) · [LinearMethod.WeightLemmas](../../../SolubleLayers/LinearMethod/WeightLemmas.lean) · [Companions.Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) · [TameTwists.KernelSize](../../../AllFields/EveryField/Companions/TameTwists/KernelSize.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [NormOneUnits/Units](Units.lean) → [Companions/Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

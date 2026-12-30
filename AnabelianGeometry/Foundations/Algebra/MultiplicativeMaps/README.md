@@ -16,17 +16,55 @@ One exit from this directory is [ProductOfRingMaps](ProductOfRingMaps.lean), imp
 
 [MultiplicativeMaps/ProductOfRingMaps](ProductOfRingMaps.lean) → [CoverPairing/SemilinearSurjective](../../Curves/CoverPairing/SemilinearSurjective.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductOfRingMaps.lean](ProductOfRingMaps.lean#L68) at line 68
+## Statement of `residueReduction_eq_zero_iff`
 
-~~~lean
-theorem reducedCharacterKernel_of_mul_differences_rootsOfUnity (hMu : ReducedCharacterMul) (hDf : ReducedCharacterDifferences) (hAl : ReducedCharacterRootsOfUnity) : ReducedCharacterKernel := by
-~~~
+In this directory, [MultiplicativeMaps.Reduction](Reduction.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDegreeStatement.lean](FiniteDegreeStatement.lean#L7) at line 7
+- $\lbrace v : \mathsf{Valuation} \thinspace ( \mathsf{PadicAlgCl} \thinspace l ) \thinspace \mathsf{NNReal} \rbrace$
 
-~~~lean
-def iteratedFwdDiff {A k : Type} [AddCommGroup A] [AddCommGroup k] {m : ℕ} (h : Fin m → A) (f : A → k) :
-~~~
+- $\lbrace y : \mathsf{PadicAlgCl} \thinspace l \rbrace$
+
+- $( h : v \thinspace y \le 1 )$
+
+Here $\mathbf{N1}$ denotes `residueReduction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace v \thinspace y = 0 \leftrightarrow v \thinspace y \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueReduction_eq_zero_iff
+    {v : Valuation (PadicAlgCl l) NNReal}
+    {y : PadicAlgCl l}
+    (h : v y ≤ 1) :
+    residueReduction v y = 0 ↔ v y < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Reduction"]
+    m2["ProductFormula"]
+    m3["CharacterProperties"]
+    m4["Multiplicativity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MultiplicativeMaps.Defs](Defs.lean) · [MultiplicativeMaps.Reduction](Reduction.lean) · [MultiplicativeMaps.ProductFormula](ProductFormula.lean) · [MultiplicativeMaps.CharacterProperties](CharacterProperties.lean) · [MultiplicativeMaps.Multiplicativity](Multiplicativity.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [MultiplicativeMaps/ProductOfRingMaps](ProductOfRingMaps.lean) → [CoverPairing/SemilinearSurjective](../../Curves/CoverPairing/SemilinearSurjective.lean) |
 | GaloisRepresentations | 1 | [MultiplicativeMaps/FiniteDegreeStatement](FiniteDegreeStatement.lean) → [WithLevel/LocalRelation](../../GaloisRepresentations/WithLevel/LocalRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

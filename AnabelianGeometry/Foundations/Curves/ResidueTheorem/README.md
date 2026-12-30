@@ -16,17 +16,53 @@ One exit from this directory is [CanonicalDegree](CanonicalDegree.lean), importe
 
 [ResidueTheorem/CanonicalDegree](CanonicalDegree.lean) → [WeilPairingAdjunction/JacobianCurveModel](../../AbelianVarieties/WeilPairingAdjunction/JacobianCurveModel.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalDegree.lean](CanonicalDegree.lean#L47) at line 47
+## Statement of `coordinateLogDeriv_mul`
 
-~~~lean
-theorem canonicalDivisorDegreeDimension_holds : CanonicalDivisorDegreeDimension := by
-~~~
+In this directory, [ResidueTheorem.LogarithmicDerivativePower](LogarithmicDerivativePower.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformizerDerivative.lean](UniformizerDerivative.lean#L27) at line 27
+- $\lbrace a \thinspace b : C . F \rbrace$
 
-~~~lean
-theorem derivation_uniformizer_ne_zero₂ {C : Cv K Ω} (Δ : CoordinateDerivation₂ C) {V : C.CurvePlace₂} {t : C.F} (ht : B.IsUnif V t) :
-~~~
+- $( \mathsf{ha} : a \ne 0 )$
+
+- $( \mathsf{hb} : b \ne 0 )$
+
+The conclusion is
+
+$$
+\Delta . \mathsf{dl} \thinspace ( a \cdot b ) = \Delta . \mathsf{dl} \thinspace a + \Delta . \mathsf{dl} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coordinateLogDeriv_mul
+    {a b : C.F}
+    (ha : a ≠ 0)
+    (hb : b ≠ 0) :
+    Δ.dl (a * b) = Δ.dl a + Δ.dl b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueNondegenerate"]
+    m1["Logarithmic<br/>DerivativePower"]
+    m2["LogarithmicResidue"]
+    m3["LaurentCoefficient"]
+    m4["DivisorOfPower"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ResidueTheorem.ResidueNondegenerate](ResidueNondegenerate.lean) · [ResidueTheorem.LogarithmicDerivativePower](LogarithmicDerivativePower.lean) · [ResidueTheorem.LogarithmicResidue](LogarithmicResidue.lean) · [ResidueTheorem.LaurentCoefficient](LaurentCoefficient.lean) · [LogarithmicDerivative.DivisorOfPower](../LogarithmicDerivative/DivisorOfPower.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RegularDifferentials | 5 | [ResidueTheorem/BoundingDivisor](BoundingDivisor.lean) → [RegularDifferentials/ValueAtPlace](../RegularDifferentials/ValueAtPlace.lean) |
 | ExactForms | 3 | [ResidueTheorem/CanonicalDegree](CanonicalDegree.lean) → [ExactForms/SpanningFamilyExists](../ExactForms/SpanningFamilyExists.lean) |
 | AdeleCorrespondence | 2 | [ResidueTheorem/ResidueNondegenerate](ResidueNondegenerate.lean) → [AdeleCorrespondence/PairingIndependence](../AdeleCorrespondence/PairingIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

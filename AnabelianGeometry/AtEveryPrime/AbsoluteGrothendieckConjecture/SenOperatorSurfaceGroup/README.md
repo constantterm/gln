@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [SenOperatorSurfaceGroup/Statement](Statement.lean) → [ClosedSurfaceGroups/IntermediateStatements](../ClosedSurfaceGroups/IntermediateStatements.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `surfaceTraceIdentity_holds_atEveryPrime`
 
-~~~lean
-def SurfaceGroupGaloisHypothesesAtEveryPrime (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-~~~
+In this directory, [SenOperatorSurfaceGroup.ConditionalTheorem](ConditionalTheorem.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `SurfaceTraceIdentityAtEveryPrime`.
 
-~~~lean
-theorem galois_surfaceWeightTraceVanishing_holds_atEveryPrime : GaloisSurfaceWeightTraceVanishingAtEveryPrime p := AbsoluteGrothendieck.SenOperatorClosedSurface.Final.galois_surfaceWeightTraceVanishing_…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surfaceTraceIdentity_holds_atEveryPrime :
+    SurfaceTraceIdentityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["ConditionalTheorem"]
+    m2["Descent"]
+    m3["SeriesValue"]
+    m4["Main"]
+    m5["HaarDistribution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorSurfaceGroup.Assembly](Assembly.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](ConditionalTheorem.lean) · [FreeCover.Descent](FreeCover/Descent.lean) · [FreeCover.SeriesValue](FreeCover/SeriesValue.lean) · [SenOperatorSurfaceGroup.Main](Main.lean) · [SenOperatorTrace.HaarDistribution](../ClosedSurfaceWeights/SenOperatorTrace/HaarDistribution.lean)
 
 ## Subdirectories
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightMultiplicities | 4 | [SenOperatorSurfaceGroup/Main](Main.lean) → [LargeGenusSubgroups/WeightBound](../WeightMultiplicities/LargeGenusSubgroups/WeightBound.lean) |
 | CompleteCurvesLocal | 1 | [SenOperatorSurfaceGroup/Statement](Statement.lean) → [CompleteCurveRecognition/WeightsFromJets](../CompleteCurvesLocal/CompleteCurveRecognition/WeightsFromJets.lean) |
 | CompleteCurvesLocalTheorem | 1 | [SenOperatorSurfaceGroup/Statement](Statement.lean) → [ClosedSurfaceGroups/TwistedVectorStatements](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TwistedVectorStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [AllData](AllData.lean), imported by [LinearMeth
 
 [OrdinaryPart/AllData](AllData.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllData.lean](AllData.lean#L11) at line 11
+## Statement of `lt_iff`
 
-~~~lean
-theorem ArtinGalois.ConsequencesOfLocalLanglands.ordinaryLineOfLocalLanglands_holds : ArtinGalois.ConsequencesOfLocalLanglands.OrdinaryLineOfLocalLanglands := by
-~~~
+In this directory, [OrdinaryPart.ParabolicMatrices](ParabolicMatrices.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterSumParameters.lean](CharacterSumParameters.lean#L147) at line 147
+- $\lbrace a : \mathsf{Fin} \thinspace ( m + 1 ) \rbrace$
 
-~~~lean
-theorem unr_iff {U : WD x 1} : U.Unr ↔ U.N = 0 ∧ ∀ w, LocalCorrespondence.LF.deg w = 0 → U.ρ w 0 0 = 1 := by
-~~~
+The conclusion is
+
+$$
+a . \mathsf{val} \lt m \leftrightarrow a \ne \mathsf{LastIndex}_{4} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_iff
+    {a : Fin (m + 1)} :
+    a.val < m ↔ a ≠ LastIndex₄ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleCosetSums"]
+    m1["ParabolicMatrices"]
+    m2["LocalHeckeOperators"]
+    m3["ContractingOperator"]
+    m4["PositiveElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryPart.DoubleCosetSums](DoubleCosetSums.lean) · [OrdinaryPart.ParabolicMatrices](ParabolicMatrices.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [JacquetExponents.ContractingOperator](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/ContractingOperator.lean) · [OrdinaryPart.PositiveElements](PositiveElements.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 5 | [OrdinaryPart/AllData](AllData.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | AutomorphicForms | 2 | [OrdinaryPart/CharacterSumParameters](CharacterSumParameters.lean) → [DescendedForm/UnramifiedSummands](../../AutomorphicForms/DescendedForm/UnramifiedSummands.lean) |
 | PadicGroups | 2 | [OrdinaryPart/DoubleCosetFiniteness](DoubleCosetFiniteness.lean) → [LocalTrace/CosetRepresentatives](../../PadicGroups/LocalTrace/CosetRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

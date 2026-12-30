@@ -16,17 +16,45 @@ One exit from this directory is [Colourings](Colourings.lean), imported by [Tree
 
 [IntersectionForm/Colourings](Colourings.lean) → [Invariants/Tubes](../../Picard/WildClass/Trees/Invariants/Tubes.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Colourings.lean](Colourings.lean#L134) at line 134
+## Statement of `mem_parahoric`
 
-~~~lean
-theorem cochain_mul (g g' : G) (δ : Dˣ) (s : SL(3, ℚ_[ℓ])) (π : Equiv.Perm (Fin 3)) :
-~~~
+In this directory, [IntersectionForm.CornerMeasure](CornerMeasure.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatGraphs/NefTwist.lean](FlatGraphs/NefTwist.lean#L136) at line 136
+- $\lbrace k \rbrace$
 
-~~~lean
-theorem exists_power {a b : Map P Δ H Hs Γ G} {p : Polarisation P Δ} (x : a.TameCanon p) (y : b.TameCanon p) : ∃ ν ∈ powers H p,
-~~~
+The conclusion is
+
+$$
+s \in \mathsf{parahoric} \thinspace k \leftrightarrow \mathsf{corner} \thinspace s . \mathsf{toGL} \thinspace k = \mathsf{corner} \thinspace 1 \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_parahoric
+    {k} :
+    s ∈ parahoric k ↔ corner s.toGL k = corner 1 k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoincareSeries"]
+    m1["CornerMeasure"]
+    m2["TopFormsOnFineSets"]
+    m3["CornerSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HaarMeasure.PoincareSeries](HaarMeasure/PoincareSeries.lean) · [IntersectionForm.CornerMeasure](CornerMeasure.lean) · [HaarMeasure.TopFormsOnFineSets](HaarMeasure/TopFormsOnFineSets.lean) · [IntersectionForm.CornerSum](CornerSum.lean)
 
 ## Subdirectories
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 7 | [FlatGraphs/Basic](FlatGraphs/Basic.lean) → [TestIdeals/UntwistedLattices](../Product/TestIdeals/UntwistedLattices.lean) |
 | IntersectionNumber | 1 | [IntersectionForm/Colourings](Colourings.lean) → [IntersectionNumber/StepCochains](../IntersectionNumber/StepCochains.lean) |
 | Isogeny | 1 | [Quotient/ForestDimension](Quotient/ForestDimension.lean) → [LeadingTerm/Main](../Isogeny/LeadingTerm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

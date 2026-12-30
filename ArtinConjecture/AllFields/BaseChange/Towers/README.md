@@ -16,17 +16,49 @@ One exit from this directory is [UnitsKummerClasses](UnitsKummerClasses.lean), i
 
 [Towers/UnitsKummerClasses](UnitsKummerClasses.lean) → [PatchedChains/RankOne](../../PatchedComplexes/PatchedChains/RankOne.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitsKummerClasses.lean](UnitsKummerClasses.lean#L69) at line 69
+## Statement of `exists_deep`
 
-~~~lean
-theorem exists_unit_norm (h : F' ≤ F) (hS' : (S.above h).HasSplitArtinAndInjectiveUnits) {n : ℕ} {ψ : F.G → ZMod (p ^ n)} (hψ : ψ ∈ S.homs _)
-~~~
+In this directory, [Towers.ZetaChangeOfLevel](ZetaChangeOfLevel.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L21) at line 21
+- $( \mathsf{hS} : S . \mathsf{Full} )$
 
-~~~lean
-theorem levels (P : Th.ComplexesTheorems) : Th.Levels := by
-~~~
+The conclusion is
+
+$$
+\exists w \in S , w . \mathsf{IsDeep} \thinspace F . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deep
+    (hS : S.Full) :
+    ∃ w ∈ S, w.IsDeep F.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KidaCongruence"]
+    m1["ZetaChangeOfLevel"]
+    m2["FullLevel"]
+    m3["CorankOne"]
+    m4["DeepPrimeGenerators"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.KidaCongruence](KidaCongruence.lean) · [Towers.ZetaChangeOfLevel](ZetaChangeOfLevel.lean) · [Units.FullLevel](../Units/FullLevel.lean) · [SelmerClasses.CorankOne](../SelmerClasses/CorankOne.lean) · [GaloisPoints.DeepPrimeGenerators](../../GaloisPoints/DeepPrimeGenerators.lean) · [FormalExpansion.Main](../FormalExpansion/Main.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 9 | [Towers/UnitsKummerClasses](UnitsKummerClasses.lean) → [PatchedChains/RankOne](../../PatchedComplexes/PatchedChains/RankOne.lean) |
 | GaloisPoints | 8 | [Towers/UnitsKummerClasses](UnitsKummerClasses.lean) → [GaloisPoints/DeepPrimeGenerators](../../GaloisPoints/DeepPrimeGenerators.lean) |
 | FormalExpansion | 6 | [Towers/UnitsKummerClasses](UnitsKummerClasses.lean) → [FormalExpansion/Main](../FormalExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

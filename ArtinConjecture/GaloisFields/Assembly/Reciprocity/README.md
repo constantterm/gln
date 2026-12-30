@@ -16,17 +16,49 @@ One exit from this directory is [Models](Models.lean), imported by [LinearMethod
 
 [Reciprocity/Models](Models.lean) → [FixedPrimes/FamilyExistence](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyExistence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Models.lean](Models.lean#L14) at line 14
+## Statement of `good_iff`
 
-~~~lean
-def toReciprocityData (Δ : Data B) : FamilySystemData B := ⟨Δ.d1, Δ.d2, Δ.d3, Δ.d4, Δ.d5, Δ.d6, Δ.d7, Δ.d8, Δ.d9, Δ.d10, Δ.d11, Δ.base, Δ.toC⟩
-~~~
+In a related module on the import path, [FamilyReciprocity.GaloisGroupIdentification](../../GaloisRepresentations/FamilyReciprocity/GaloisGroupIdentification.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L6) at line 6
+- $( w : \mathsf{Place} \thinspace p )$
 
-~~~lean
-def H_Five : Prop := FIn → SIn → FA.TwistedTraceHypothesesSpecialPrime → FA.TwistedTraceLemmaSpecialPrime → TopFive
-~~~
+The conclusion is
+
+$$
+S . \mathsf{Good} \thinspace w \leftrightarrow S^{\prime} . \mathsf{Good} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem good_iff
+    (w : Place p) :
+    S.Good w ↔ S'.Good w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Models"]
+    m1["GaloisGroup<br/>Identification"]
+    m2["Defs"]
+    m3["GaloisProperties"]
+    m4["ZetaCocycles.Statement"]
+    m5["Reciprocity.Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Reciprocity.Models](Models.lean) · [FamilyReciprocity.GaloisGroupIdentification](../../GaloisRepresentations/FamilyReciprocity/GaloisGroupIdentification.lean) · [Main.Defs](../../../SolubleLayers/Main/Defs.lean) · [HeckeFamily.GaloisProperties](../../../SolubleLayers/FittingIdeals/HeckeFamily/GaloisProperties.lean) · [ZetaCocycles.Statement](../../../SolubleLayers/ZetaCocycles/Statement.lean) · [Reciprocity.Statement](Statement.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [Reciprocity/Statement](Statement.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
 | SolubleLayers | 1 | [Reciprocity/Models](Models.lean) → [FixedPrimes/FamilyExistence](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

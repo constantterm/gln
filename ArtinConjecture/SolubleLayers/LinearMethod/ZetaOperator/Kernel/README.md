@@ -16,17 +16,45 @@ One exit from this directory is [Dual](Dual.lean), imported by [Operators/LocalM
 
 [Kernel/Dual](Dual.lean) → [LocalMeasure/WittCoefficients](../../../../AllFields/EveryField/Operators/LocalMeasure/WittCoefficients.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L105) at line 105
+## Statement of `exists_radius`
 
-~~~lean
-theorem ev_smul (γ : GL J k) (L : Dual Q J) (α) : ev α (γ • L) = ev (𝔈.pull (γ.val.map Q.e) α) L := by
-~~~
+In this directory, [Kernel.Factorisation](Factorisation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coboundary.lean](Coboundary.lean#L129) at line 129
+- $( h : \mathsf{IsCc} \thinspace \Psi )$
 
-~~~lean
-theorem compares : Compares Q s d d' 𝔠 Ω κ ρ v H := by
-~~~
+The conclusion is
+
+$$
+\exists r \gt 0 , \forall x \thinspace y , \mathsf{dist} \thinspace x \thinspace y \le r \to \Psi \thinspace x = \Psi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_radius
+    (h : IsCc Ψ) :
+    ∃ r > 0, ∀ x y, dist x y ≤ r → Ψ x = Ψ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Factorisation"]
+    m2["Fractions"]
+    m3["Schwartz"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalModel.Defs](../../LocalModel/Defs.lean) · [Kernel.Factorisation](Factorisation.lean) · [Kernel.Fractions](Fractions.lean) · [Kernel.Schwartz](Schwartz.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deuring.lean | 1 | [Kernel/Dual](Dual.lean) → [ZetaOperator/Deuring](../Deuring.lean) |
 | ExistenceLemmas.lean | 1 | [Kernel/Dual](Dual.lean) → [ZetaOperator/ExistenceLemmas](../ExistenceLemmas.lean) |
 | Kernel.lean | 1 | [Kernel/Coboundary](Coboundary.lean) → [ZetaOperator/Kernel](../Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

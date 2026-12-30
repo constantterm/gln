@@ -16,17 +16,50 @@ One exit from this directory is [ArchimedeanRegularity](ArchimedeanRegularity.le
 
 [ThetaConvergence/ArchimedeanRegularity](ArchimedeanRegularity.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanRegularity.lean](ArchimedeanRegularity.lean#L7) at line 7
+## Statement of `le_one_iff_log`
 
-~~~lean
-theorem xArchReg_holds : ArtinGalois.AutomorphicHeckeAnalysis.Th.XArchReg := by
-~~~
+In this directory, [ThetaConvergence.ClassGroupRepresentatives](ClassGroupRepresentatives.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace y : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Th.j_holds : ArtinGalois.AutomorphicHeckeAnalysis.Th.J := by
-~~~
+- $( \mathsf{hy} : y \ne 0 )$
+
+The conclusion is
+
+$$
+y \le 1 \leftrightarrow \mathsf{WithZero} . \mathsf{log} \thinspace y \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_one_iff_log
+    {y : WithZero (Multiplicative ℤ)}
+    (hy : y ≠ 0) :
+    y ≤ 1 ↔ WithZero.log y ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["ClassGroup<br/>Representatives"]
+    m2["ArchimedeanRegularity"]
+    m3["Norm"]
+    m4["RepresentativeCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [ThetaConvergence.ClassGroupRepresentatives](ClassGroupRepresentatives.lean) · [ThetaSystems.ArchimedeanRegularity](../../Statements/ThetaSystems/ArchimedeanRegularity.lean) · [CentralCharacter.Norm](../CentralCharacter/Norm.lean) · [ThetaConvergence.RepresentativeCount](RepresentativeCount.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 3 | [ThetaConvergence/ArchimedeanDecay](ArchimedeanDecay.lean) → [HaarFactorization/TestFunctionFactorization](../../Adeles/HaarFactorization/TestFunctionFactorization.lean) |
 | Statements | 3 | [ThetaConvergence/ArchimedeanCoordinate](ArchimedeanCoordinate.lean) → [Volumes/AdelicTopology](../../Statements/Volumes/AdelicTopology.lean) |
 | ThetaSeriesBound | 3 | [ThetaConvergence/Reduction](Reduction.lean) → [ThetaSeriesBound/RightTranslateDerivatives](../ThetaSeriesBound/RightTranslateDerivatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [PolarCoordinates](PolarCoordinates.lean), impor
 
 [Characters/PolarCoordinates](PolarCoordinates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolarCoordinates.lean](PolarCoordinates.lean#L10) at line 10
+## Statement of `main`
 
-~~~lean
-theorem main : St_rc → ModulusCharacterKernelRules → UnitsIntegralIsHaar → St_pol := by
-~~~
+In this directory, [Characters.Properties](Properties.lean#L90) gives the following theorem. Section variables and instances remain in scope.
 
-From [RadialIntegrand.lean](RadialIntegrand.lean#L48) at line 48
+Here $\mathbf{N1}$ denotes `St_rc`, $\mathbf{N2}$ denotes `ModulusCharacterKernelRules`.
 
-~~~lean
-lemma integrand (G : ℝ → ℂ) : (fun t : 𝕜 => (if h : t = 0 then 0 else (fun u : 𝕜ˣ => G (md u.val)) (Units.mk0 t h)) / md t)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_rc → ModulusCharacterKernelRules
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AngularPart"]
+    m1["Properties"]
+    m2["RowFubini"]
+    m3["CompactKernels"]
+    m4["SupportLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Characters.AngularPart](AngularPart.lean) · [Characters.Properties](Properties.lean) · [RowReduction.RowFubini](../RowReduction/RowFubini.lean) · [Admissibility.CompactKernels](../../ArchimedeanModels/RealGroups/Admissibility/CompactKernels.lean) · [CapelliOperator.SupportLemmas](../../ArchimedeanModels/RealGroups/CapelliOperator/SupportLemmas.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetFunctionals | 2 | [Characters/RealOrComplex](RealOrComplex.lean) → [SmoothFunctions/QuasiCharacterDerivative](../../JacquetFunctionals/SmoothFunctions/QuasiCharacterDerivative.lean) |
 | ArchimedeanParameters | 1 | [Characters/RadialIntegrand](RadialIntegrand.lean) → [Heights/BoxIntegral](../../ArchimedeanParameters/Heights/BoxIntegral.lean) |
 | ArchimedeanRankinSelberg | 1 | [Characters/AngularPart](AngularPart.lean) → [TriangularIntegrals/LeftShiftedSection](../../ArchimedeanRankinSelberg/TriangularIntegrals/LeftShiftedSection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CapelliIdentity/Expansion](CapelliIdentity/Expa
 
 [CapelliIdentity/Expansion](CapelliIdentity/Expansion.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CapelliIdentity/Expansion.lean](CapelliIdentity/Expansion.lean#L82) at line 82
+## Statement of `lowerIndex_eq_iff`
 
-~~~lean
-theorem main : NormalOrderedSumEqDetMulDet := by
-~~~
+In this subtree, [RowDeterminants.FirstRowExpansion](RowDeterminants/FirstRowExpansion.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapelliIdentity/Induction.lean](CapelliIdentity/Induction.lean#L8) at line 8
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace l \rbrace$
 
-~~~lean
-theorem main : CapelliOneColumnStep → ColumnDeterminantNormalOrdering := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lw} \thinspace a = \mathsf{lw} \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lowerIndex_eq_iff
+    {a b : Fin l} :
+    lw a = lw b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedDiagonal"]
+    m1["FirstRowExpansion"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Polynomiality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RowDeterminants.ShiftedDiagonal](RowDeterminants/ShiftedDiagonal.lean) · [RowDeterminants.FirstRowExpansion](RowDeterminants/FirstRowExpansion.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [CapelliOperator.Polynomiality](../RealGroups/CapelliOperator/Polynomiality.lean)
 
 ## Subdirectories
 
@@ -53,5 +83,3 @@ theorem main : CapelliOneColumnStep → ColumnDeterminantNormalOrdering := by
 | EveryPlace | 8 | [CapelliIdentity/Expansion](CapelliIdentity/Expansion.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanBounds | 3 | [RowDeterminants/ShiftedDiagonal](RowDeterminants/ShiftedDiagonal.lean) → [ArchimedeanBounds/EnvelopingIdentity](../../ArchimedeanBounds/EnvelopingIdentity.lean) |
 | RealGroups | 2 | [RowDeterminants/ShiftedDiagonal](RowDeterminants/ShiftedDiagonal.lean) → [CapelliOperator/Polynomiality](../RealGroups/CapelliOperator/Polynomiality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

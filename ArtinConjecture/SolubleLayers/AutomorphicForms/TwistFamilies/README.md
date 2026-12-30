@@ -16,17 +16,51 @@ One exit from this directory is [Family](Family.lean), imported by [SolubleLayer
 
 [TwistFamilies/Family](Family.lean) → [PadicPeriods/CriterionTheorems](../../PadicPeriods/CriterionTheorems.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L37) at line 37
+## Statement of `Pres.lift`
 
-~~~lean
-theorem twistFamily_successive_extensions (p : ℕ) [Fact p.Prime] : PadicPeriodTheoremForCharacter p := fun h7 f f0 C _ _ B H σ _ π ℓ μ r hf hπ hℓ h hr => by
-~~~
+In this directory, [TwistFamilies.FiniteComplex](FiniteComplex.lean#L132) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L136) at line 136
+- $\lbrace C : \mathsf{Matrix} \thinspace m \thinspace J \thinspace A \rbrace$
 
-~~~lean
-theorem Conn.p92 (p : ℕ) [Fact p.Prime] : P9_2 p :=
-~~~
+- $( z : B \cdot C = 0 )$
+
+- $( j )$
+
+The conclusion is
+
+$$
+\exists a \in Z \thinspace \rho , \forall l , a \thinspace ( x \thinspace l ) = C \thinspace l \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Pres.lift
+    {C : Matrix m J A}
+    (z : B * C = 0)
+    (j) :
+    ∃ a ∈ Z ρ, ∀ l, a (x l) = C l j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Padic"]
+    m1["FiniteComplex"]
+    m2["DemushkinPresentation"]
+    m3["FreeFirstCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalEulerCharacteristic.Padic](../../ClassicalTheorems/LocalEulerCharacteristic/Padic.lean) · [TwistFamilies.FiniteComplex](FiniteComplex.lean) · [Rank.DemushkinPresentation](../../LinearMethod/Blocks/Rank/DemushkinPresentation.lean) · [TwistFamilies.FreeFirstCohomology](FreeFirstCohomology.lean)
 
 ## Subdirectories
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicPeriods | 2 | [TwistFamilies/Family](Family.lean) → [PadicPeriods/CriterionTheorems](../../PadicPeriods/CriterionTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Points/HardSubsp
 
 [NeutralFlag/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `le_def`
 
-~~~lean
-theorem firstFlag : FirstFlag K letters D := by
-~~~
+In this directory, [NeutralFlag.ShortLattices](ShortLattices.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace X \thinspace Y : \mathsf{Lat} \thinspace G \rbrace$
 
-~~~lean
-structure Heights (L : Lin) [Ranked L] [Degrees L] extends PrimeDivisors L (Spot K), Kernels K (AddMonoid.End L.M) where
-~~~
+The conclusion is
+
+$$
+X \le Y \leftrightarrow \forall \omega , X . \mathsf{on} \thinspace \omega \le Y . \mathsf{on} \thinspace \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {X Y : Lat G} :
+    X ≤ Y ↔ ∀ ω, X.on ω ≤ Y.on ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalModules"]
+    m1["ShortLattices"]
+    m2["Length"]
+    m3["ConstantLengths"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NeutralFlag.LocalModules](LocalModules.lean) · [NeutralFlag.ShortLattices](ShortLattices.lean) · [NeutralFlag.Length](Length.lean) · [NeutralFlag.ConstantLengths](ConstantLengths.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrthogonalCopies | 2 | [NeutralFlag/Defs](Defs.lean) → [OrthogonalCopies/Defs](../OrthogonalCopies/Defs.lean) |
 | Arakelov | 1 | [NeutralFlag/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Main.lean | 1 | [NeutralFlag/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

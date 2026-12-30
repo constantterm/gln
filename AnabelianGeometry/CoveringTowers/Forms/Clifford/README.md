@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CoveringTowers/F
 
 [Clifford/Main](Main.lean) → [Forms/Eigenform](../Eigenform.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `mem_periods`
 
-~~~lean
-theorem determinantStep {X : Level p g 1 G} (h : Standing ρ X) : DeterminantStep ρ X := fun _ hV =>
-~~~
+In this directory, [Clifford.Mean](Mean.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DepthOne.lean](DepthOne.lean#L114) at line 114
+- $\lbrace n : P \rbrace$
 
-~~~lean
-theorem exists_hasDeterminants (hg : 1 ≤ g) (hV : IsIntegralFamily ρ X V) (h : IsUnimodular ρ X V) :
-~~~
+The conclusion is
+
+$$
+n \in \mathsf{periods} \thinspace f \leftrightarrow \forall x , f \thinspace ( x \cdot n ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_periods
+    {n : P} :
+    n ∈ periods f ↔ ∀ x, f (x * n) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mean"]
+    m1["Character"]
+    m2["Orthogonality"]
+    m3["Basic"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[Clifford.Mean](Mean.lean) · [Clifford.Character](Character.lean) · [Clifford.Orthogonality](Orthogonality.lean) · [Clifford.Basic](Basic.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Eigenform.lean | 1 | [Clifford/Main](Main.lean) → [Forms/Eigenform](../Eigenform.lean) |
 | Matching.lean | 1 | [Clifford/DepthOne](DepthOne.lean) → [Forms/Matching](../Matching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

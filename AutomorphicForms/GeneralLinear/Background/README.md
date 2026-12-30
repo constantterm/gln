@@ -16,17 +16,52 @@ One exit from this directory is [SatakeExponents](SatakeExponents.lean), importe
 
 [Background/SatakeExponents](SatakeExponents.lean) → [JacquetShalikaBound/ParsevalUnfolding](../JacquetShalikaBound/ParsevalUnfolding.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SatakeExponents.lean](SatakeExponents.lean#L11) at line 11
+## Statement of `blk_mul`
 
-~~~lean
-def ht (v : Pl k) (z : ℂ) : ℝ := Real.log ‖z‖ / Real.log (q v)
-~~~
+In a related module on the import path, [EveryPlace.Statement](../EveryPlace/Statement.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalAtRealPlace.lean](SphericalAtRealPlace.lean#L9) at line 9
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-def LastSph : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsTotallyReal F] (τ : F →+* ℂ) (f : Form F) (l : Multiset ℂ),
-~~~
+- $( x \thinspace y : \mathsf{Blk} \thinspace n \thinspace i \to A )$
+
+The conclusion is
+
+$$
+\mathsf{blk} \thinspace x \cdot \mathsf{blk} \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_mul
+    {i : ℕ}
+    (x y : Blk n i → A) :
+    blk x * blk y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EveryPlace.Statement"]
+    m1["Background.Statement"]
+    m2["LevelAtFiniteSet"]
+    m3["SatakeExponents"]
+    m4["HalfIntegralExponents"]
+    m5["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+    m0 --> m5
+```
+
+[EveryPlace.Statement](../EveryPlace/Statement.lean) · [Background.Statement](Statement.lean) · [Background.LevelAtFiniteSet](LevelAtFiniteSet.lean) · [Background.SatakeExponents](SatakeExponents.lean) · [Background.HalfIntegralExponents](HalfIntegralExponents.lean) · [HaarMeasure.Main](../../../Results/AllFields/HaarMeasure/Main.lean)
 
 ## Files here
 
@@ -95,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SatakeSystems | 4 | [Background/ExponentsIndependentOfPlace](ExponentsIndependentOfPlace.lean) → [SatakeSystems/SatakeHeights](../SatakeSystems/SatakeHeights.lean) |
 | WeakTransferTowers | 4 | [Background/QuadraticSymbol](QuadraticSymbol.lean) → [WeakTransferTowers/PrimeDegreeStep](../WeakTransferTowers/PrimeDegreeStep.lean) |
 | InducedSystems | 3 | [Background/CofiniteProducts](CofiniteProducts.lean) → [InducedSystems/Main](../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

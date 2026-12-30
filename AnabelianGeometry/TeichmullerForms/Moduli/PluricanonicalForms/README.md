@@ -16,17 +16,58 @@ One exit from this directory is [Families](Families.lean), imported by [Teichmul
 
 [PluricanonicalForms/Families](Families.lean) → [Moduli/PluricanonicalForms](../PluricanonicalForms.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L188) at line 188
+## Statement of `exists_mul_eq_zero_or`
 
-~~~lean
-theorem isRegularAtLevel_of_slices (hg : 2 ≤ g) (hφ : HasWeight k φ)
-~~~
+In this directory, [PluricanonicalForms.RegularFunctions](RegularFunctions.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L95) at line 95
+- $( p : \mathsf{Ideal} \thinspace A )$
 
-~~~lean
-theorem exists_frameRatio_of_hasMarkedFibre (hN : IsRigid g N) {f : 𝒳.F} (hf : GenericCurve.IsRegular C k f)
-~~~
+- $[ \mathsf{hp} : p . \mathsf{IsPrime} ]$
+
+- $\lbrace x \thinspace y : A \rbrace$
+
+- $( h : x \cdot y = 0 )$
+
+The conclusion is
+
+$$
+\exists s \notin p , s \cdot x = 0 \lor s \cdot y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_zero_or
+    (p : Ideal A)
+    [hp : p.IsPrime]
+    {x y : A}
+    (h : x * y = 0) :
+    ∃ s ∉ p, s * x = 0 ∨ s * y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["RegularFunctions"]
+    m2["Traits"]
+    m3["Henselization"]
+    m4["Values"]
+    m5["GenericFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Points](../../Transfer/Points.lean) · [PluricanonicalForms.RegularFunctions](RegularFunctions.lean) · [Moduli.Traits](../Traits.lean) · [Prym.Henselization](../../Prym/Henselization.lean) · [PluricanonicalForms.Values](Values.lean) · [PluricanonicalForms.GenericFibre](GenericFibre.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PluricanonicalForms.lean | 2 | [PluricanonicalForms/Families](Families.lean) → [Moduli/PluricanonicalForms](../PluricanonicalForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Part02](Part02.lean), imported by [Monodromy/Le
 
 [CharacterVarieties/Part02](Part02.lean) → [LemmasPart05/Part05](../../Monodromy/LemmasPart05/Part05.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L47) at line 47
+## Statement of `level_zero_iff_comp_character_eq_one`
 
-~~~lean
-theorem jet_statement_holds : JetsDetectFlat := by
-~~~
+In this directory, [CharacterVarieties.Part06](Part06.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmOfProduct.lean](LogarithmOfProduct.lean#L44) at line 44
+- $( c : \mathsf{Continuous} \thinspace \mathsf{ev} )$
 
-~~~lean
-theorem lg_prod_of_norm_eq_one {I : Type} (s : Finset I) (u : I → ℂ_[p]) (n1 : ∀ i ∈ s, ‖u i‖ = 1) : lg (∏ i ∈ s, u i) = ∑ i ∈ s, lg (u i) ∧ ‖∏ i ∈ s, u i‖ = 1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 \leftrightarrow \mathsf{ev} . \mathsf{toMonoidHom} . \mathsf{comp} \thinspace X . \chi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_zero_iff_comp_character_eq_one
+    (c : Continuous ev) :
+    IsPointOfLevel ev 0 ↔ ev.toMonoidHom.comp X.χ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearCombinations"]
+    m1["Part06"]
+    m2["CocyclesWithGivenValues"]
+    m3["CoefficientNormalForm"]
+    m4["Determinant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharacterVarieties.LinearCombinations](LinearCombinations.lean) · [CharacterVarieties.Part06](Part06.lean) · [Cohomology.CocyclesWithGivenValues](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/CocyclesWithGivenValues.lean) · [CharacterVarieties.CoefficientNormalForm](CoefficientNormalForm.lean) · [CharacterVarieties.Determinant](Determinant.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Monodromy | 12 | [CharacterVarieties/LogarithmOfProduct](LogarithmOfProduct.lean) → [LemmasPart02/Part01](../../Monodromy/LemmasPart02/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

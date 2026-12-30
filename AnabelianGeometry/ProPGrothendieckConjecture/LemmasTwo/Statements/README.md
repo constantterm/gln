@@ -16,17 +16,53 @@ One exit from this directory is [Part10](Part10.lean), imported by [ReciprocityA
 
 [Statements/Part10](Part10.lean) → [Weights/WeightsAndLocalLawStatements](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLawStatements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part10.lean](Part10.lean#L35) at line 35
+## Statement of `n3_of`
 
-~~~lean
-theorem n4_of {h : ℕ} (x0 : X0) (xl : FirstExponentClaim) (xh : SecondExponentClaim) (xw : ThirdExponentClaim) (xa : EtaNormClaim) (xg : ExponentDescent) (n2 : N2 h) : N4 h := by
-~~~
+In this directory, [Statements.Part06](Part06.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part09.lean](Part09.lean#L15) at line 15
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-def IsFiniteIndexLocalAction : Prop := p ≠ 2 ∧ ProP p Q ∧ Continuous j ∧ Injective j ∧ Continuous r ∧ IsOpen (r.range : Set (padicAbsGaloisGroup p)) ∧ r.comp j = 1 ∧ (∀ e q, j (κ e q) = e * j q * e⁻¹) ∧
-~~~
+- $( l : \mathsf{LL} )$
+
+- $( n : \mathsf{N2} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{N3} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n3_of
+    {h : ℕ}
+    (l : LL)
+    (n : N2 h) :
+    N3 h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part01"]
+    m1["Part06"]
+    m2["Part10"]
+    m3["Lemmas.Part01"]
+    m4["Part03"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Part01](Part01.lean) · [Statements.Part06](Part06.lean) · [Statements.Part10](Part10.lean) · [Lemmas.Part01](../Part24/Lemmas/Part01.lean) · [Lemmas.Part03](../Part24/Lemmas/Part03.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionTwo | 20 | [Statements/Part03](Part03.lean) → [SectionOne/Part02](../SectionTwo/SectionOne/Part02.lean) |
 | Part24 | 7 | [Statements/Part10](Part10.lean) → [Part24/Part05](../Part24/Part05.lean) |
 | Part25 | 6 | [Statements/Part07](Part07.lean) → [Lemmas/Part03](../Part25/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

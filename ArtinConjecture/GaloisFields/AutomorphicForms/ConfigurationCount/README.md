@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ConfigurationCount/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `class_eq`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.L4.configurationCountOfArtinConductor_holds : ArtinGalois.AutomorphicHeckeAnalysis.L4.ConfigurationCountOfArtinConductor := by
-~~~
+In this directory, [ConfigurationCount.Count](Count.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L41) at line 41
+- $( \mathsf{hT} : \mathsf{Tree} )$
 
-~~~lean
-theorem main (hT : Tree) (hF : ArtinGalois.BaseChangeLemmaOfInputs.FormOps) [IsCMField k] {k' L K : DworkFamily.St.Fld} [NumberField K] [NumberField L]
-~~~
+- $\lbrace a \thinspace b : \mathsf{ArtinGalois} . \mathsf{PW} . \mathsf{Form} \thinspace k \rbrace$
+
+- $\lbrace t \thinspace t^{\prime} : \mathbb{R} \rbrace$
+
+- $\lbrace h : \mathbf{N1} . \mathsf{Form} \thinspace k \rbrace$
+
+- $( \mathsf{h1} : \mathsf{Tw} \thinspace a . \mathsf{out} . 1 \thinspace h \thinspace t )$
+
+- $( \mathsf{h2} : \mathsf{Tw} \thinspace b . \mathsf{out} . 1 \thinspace h \thinspace t^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+a = b \land t = t^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem class_eq
+    (hT : Tree)
+    {a b : ArtinGalois.PW.Form k}
+    {t t' : ℝ}
+    {h : RamanujanSelberg.Form k}
+    (h1 : Tw a.out.1 h t)
+    (h2 : Tw b.out.1 h t') :
+    a = b ∧ t = t'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MembersDetermined"]
+    m1["Count"]
+    m2["Main"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConfigurationCount.MembersDetermined](MembersDetermined.lean) · [ConfigurationCount.Count](Count.lean) · [ConfigurationCount.Main](Main.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ConfigurationCount/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

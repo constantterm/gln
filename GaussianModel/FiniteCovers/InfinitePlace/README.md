@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Purity/
 
 [InfinitePlace/Main](Main.lean) → [Purity/FiniteImage](../Assembly/Purity/FiniteImage.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `pos_ι`
 
-~~~lean
-theorem Realises.hasInfinity {P : Plane L' Z'} {C} (h : S.Realises q P C) (g : P.IsGlobal) : P.HasInfinity := by
-~~~
+In this directory, [InfinitePlace.LocalGroup](LocalGroup.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Uniqueness/UnitaryRepresentations.lean](Uniqueness/UnitaryRepresentations.lean#L97) at line 97
+The conclusion is
 
-~~~lean
-theorem exists_conj_of_isConj (f f' : ℂˣ →ₜ* Z) (h : ∀ u, IsConj (f u) (f' u)) : ∃ g, ∀ u, f' u = g * f u * g⁻¹ := by
-~~~
+$$
+\forall x , Z . \mathsf{pos} \thinspace ( I . \iota \thinspace x ) = \mathsf{WeilReal} . \mathsf{pos} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_ι :
+    ∀ x, Z.pos (I.ι x) = WeilReal.pos x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilFormulaBound"]
+    m1["LocalGroup"]
+    m2["ExplicitFormulaFields"]
+    m3["CrossingMeasure"]
+    m4["ExistenceOfPlaces"]
+    m5["GammaFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InfinitePlace.WeilFormulaBound](WeilFormulaBound.lean) · [InfinitePlace.LocalGroup](LocalGroup.lean) · [LocalFactors.ExplicitFormulaFields](../../QuaternionForms/LocalFactors/ExplicitFormulaFields.lean) · [InfinitePlace.CrossingMeasure](CrossingMeasure.lean) · [CompactGroupLifts.ExistenceOfPlaces](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) · [LocalGroups.GammaFactors](../../../AutomorphicForms/UnramifiedPlaces/LocalGroups/GammaFactors.lean)
 
 ## Subdirectories
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Converse | 5 | [GaussianPrimes/EllipticRepresentation](GaussianPrimes/EllipticRepresentation.lean) → [Systems/Exponents](../Converse/Systems/Exponents.lean) |
 | CostFunction | 2 | [InfinitePlace/Plane](Plane.lean) → [CostFunction/Defs](../CostFunction/Defs.lean) |
 | Diffusion | 2 | [InfinitePlace/Plane](Plane.lean) → [Diffusion/Main](../Diffusion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

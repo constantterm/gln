@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DistinguishedOperator/Main](Main.lean) → [VertexKernelTriviality/ClosedNodalFromLevels](../ClosedNodalFromLevels.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `conjSubgroup_mul`
 
-~~~lean
-theorem distinguishedOperator_main : LevelTreeOperatorExists p := by
-~~~
+In this directory, [DistinguishedOperator.OperatorsNearOne](OperatorsNearOne.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialOperatorNeighbourhood.lean](TrivialOperatorNeighbourhood.lean#L46) at line 46
+- $( a \thinspace b : F )$
 
-~~~lean
-theorem operator_preserves_of_mul_inv_mem {N : Subgroup F} {e : E} (h : ∀ f : F, κ e f * f⁻¹ ∈ N) : PreservesSubgroup (κ e) N := fun f =>
-~~~
+- $( X : \mathsf{Subgroup} \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace ( a \cdot b ) \thinspace X = \mathsf{cj} \thinspace a \thinspace ( \mathsf{cj} \thinspace b \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjSubgroup_mul
+    (a b : F)
+    (X : Subgroup F) :
+    cj (a * b) X = cj a (cj b X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["OperatorsNearOne"]
+    m2["AutomorphismImages"]
+    m3["TrivialOperator<br/>Neighbourhood"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedExtensionSingleLevel.Conjugation](../MarkedExtensionSingleLevel/Conjugation.lean) · [DistinguishedOperator.OperatorsNearOne](OperatorsNearOne.lean) · [SubgroupGraphs.AutomorphismImages](../SubgroupGraphs/AutomorphismImages.lean) · [DistinguishedOperator.TrivialOperatorNeighbourhood](TrivialOperatorNeighbourhood.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedNodalFromLevels.lean | 1 | [DistinguishedOperator/Main](Main.lean) → [VertexKernelTriviality/ClosedNodalFromLevels](../ClosedNodalFromLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

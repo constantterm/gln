@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Points/HardSubsp
 
 [Volume/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `exists_shift`
 
-~~~lean
-theorem exists_moved {T : Letters (B × ι)} {S : Letters (Site B ι k)} {l : ℕ} {q c : ℝ} (hT : T.Spans) (hS : S.Spans)
-~~~
+In this directory, [Volume.DisplacementBounds](DisplacementBounds.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orders.lean](Orders.lean#L120) at line 120
+- $( H : \mathsf{Orders} \thinspace O \thinspace O^{\prime} )$
 
-~~~lean
-theorem cost_one_le_localValue_one (h : 1 ≤ X.cost (1 : Matrix Unit Unit (Entry A ι))) (p) (hε : 0 < ε) : 1 ≤ X.costAt p ε (1 : Matrix Unit Unit (Entry A ι)) :=
-~~~
+- $( g : \mathsf{Perm} \thinspace ( X \times \iota ) )$
+
+The conclusion is
+
+$$
+\exists t \ge 0 , \forall x \thinspace y , \mathsf{perm} \thinspace A \thinspace g \thinspace t \thinspace x \thinspace y \in O^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_shift
+    (H : Orders O O')
+    (g : Perm (X × ι)) :
+    ∃ t ≥ 0, ∀ x y, perm A g t x y ∈ O'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PermutationLattice<br/>Displacement"]
+    m1["DisplacementBounds"]
+    m2["RiemannSums"]
+    m3["ExtremalVolume"]
+    m4["Halving"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Volume.PermutationLatticeDisplacement](PermutationLatticeDisplacement.lean) · [Volume.DisplacementBounds](DisplacementBounds.lean) · [Volumes.RiemannSums](../../../Foundations/Cube/Volumes/RiemannSums.lean) · [Volume.ExtremalVolume](ExtremalVolume.lean) · [Volume.Halving](Halving.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NeutralFlag | 2 | [Volume/Defs](Defs.lean) → [NeutralFlag/Defs](../NeutralFlag/Defs.lean) |
 | Arakelov | 1 | [Volume/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Main.lean | 1 | [Volume/Main](Main.lean) → [HardSubspace/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [RatioStabiliser](RatioStabiliser.lean), importe
 
 [CuspsOfOpenSubgroups/RatioStabiliser](RatioStabiliser.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RatioStabiliser.lean](RatioStabiliser.lean#L8) at line 8
+## Statement of `exists_fin_ne_and_ne`
 
-~~~lean
-theorem ratio_stabilizer_of_hypotheses (h : In p) : Fix_Cut p := by
-~~~
+In this directory, [CuspsOfOpenSubgroups.FormsWithCuspValues](FormsWithCuspValues.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctClasses.lean](DistinctClasses.lean#L8) at line 8
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem distinct_classes_of_hypotheses (h : In p) : Dis_Cut p := by
-~~~
+- $( \mathsf{hN} : 3 \le N )$
+
+- $( \mathsf{i0} \thinspace \mathsf{i1} : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\exists \mathsf{i2} : \mathsf{Fin} \thinspace N , \mathsf{i2} \ne \mathsf{i0} \land \mathsf{i2} \ne \mathsf{i1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin_ne_and_ne
+    {N : ℕ}
+    (hN : 3 ≤ N)
+    (i0 i1 : Fin N) :
+    ∃ i2 : Fin N, i2 ≠ i0 ∧ i2 ≠ i1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsNearBranchPoint"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.CuspsOfOpenSubgroups.FormsWithCuspValues"]
+    m2["RatioStabiliser<br/>KeepsCusps"]
+    m3["CuspStability"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Genus<br/>Bound.CuspsOfOpenSubgroups.FormsWithCuspValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CuspsOfOpenSubgroups.FormsNearBranchPoint](FormsNearBranchPoint.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](FormsWithCuspValues.lean) · [CuspsOfOpenSubgroups.RatioStabiliserKeepsCusps](RatioStabiliserKeepsCusps.lean) · [FormRatios.CuspStability](../../ProPIsomorphisms/FormRatios/CuspStability.lean) · [CuspsOfOpenSubgroups.FormsWithCuspValues](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/CuspsOfOpenSubgroups/FormsWithCuspValues.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPIsomorphisms | 2 | [CuspsOfOpenSubgroups/ThreeCuspsExistence](ThreeCuspsExistence.lean) → [Centralisers/Main](../../ProPIsomorphisms/Centralisers/Main.lean) |
 | Hypotheses.lean | 1 | [CuspsOfOpenSubgroups/ThreeCusps](ThreeCusps.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
 | UnramifiedTowers | 1 | [CuspsOfOpenSubgroups/RatioStabiliserSubgroup](RatioStabiliserSubgroup.lean) → [FormStabilizer/TowerAction](../../UnramifiedTowers/FormStabilizer/TowerAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

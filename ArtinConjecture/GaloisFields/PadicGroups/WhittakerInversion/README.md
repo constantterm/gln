@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [WhittakerInversion/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_eq_borderedMatrix`
 
-~~~lean
-theorem splitWhittakerProductAllFields_holds : SplitWhittakerProductAllFields := by
-~~~
+In this directory, [WhittakerInversion.BorderedMatrices](BorderedMatrices.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LastRowIntegral.lean](LastRowIntegral.lean#L106) at line 106
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace K )$
 
-~~~lean
-theorem whittakerOrbitalStepClaim_holds : WhittakerOrbitalStepClaim := by
-~~~
+The conclusion is
+
+$$
+\exists A \thinspace c \thinspace r \thinspace d , M = \mathsf{B4} \thinspace A \thinspace c \thinspace r \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_borderedMatrix
+    (M : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
+    ∃ A c r d, M = B4 A c r d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["BorderedMatrices"]
+    m2["SmoothVectors"]
+    m3["UnipotentBoxIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalIdentity.Hypotheses](../LocalIdentity/Hypotheses.lean) · [WhittakerInversion.BorderedMatrices](BorderedMatrices.lean) · [WhittakerInversion.SmoothVectors](SmoothVectors.lean) · [WhittakerInversion.UnipotentBoxIntegrals](UnipotentBoxIntegrals.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [WhittakerInversion/LastRowIntegral](LastRowIntegral.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | WhittakerPeriods | 3 | [WhittakerInversion/InversionAtIdentity](InversionAtIdentity.lean) → [WhittakerPeriods/PeriodForm](../WhittakerPeriods/PeriodForm.lean) |
 | AutomorphicForms | 2 | [WhittakerInversion/PeriodFunctional](PeriodFunctional.lean) → [ThetaSpectralDecomposition/SplitPlaceAverage](../../AutomorphicForms/ThetaSpectralDecomposition/SplitPlaceAverage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

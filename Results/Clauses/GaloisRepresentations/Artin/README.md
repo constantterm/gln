@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Artin/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `iff_param`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.artin_correspondence_holds : MainClauses.ArithmeticGeometry.Artin.Correspondence := by
-~~~
+In this directory, [Artin.Conductor](Conductor.lean#L255) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L150) at line 150
+- $( h : \mathsf{IsArtin} \thinspace r )$
 
-~~~lean
-theorem s_roots : St_roots :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Corresponds} \thinspace h \thinspace A \leftrightarrow \mathsf{Param} \thinspace r \thinspace A \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iff_param
+    (h : IsArtin r) :
+    Corresponds h A ↔ Param r A D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Conductor"]
+    m2["EulerProduct"]
+    m3["Reciprocity.Main"]
+    m4["Artin.Main"]
+    m5["ArtinRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Artin.Statement](Statement.lean) · [Artin.Conductor](Conductor.lean) · [Poles.EulerProduct](../../LFunctions/Poles/EulerProduct.lean) · [Reciprocity.Main](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Main.lean) · [Artin.Main](Main.lean) · [ReciprocityModels.ArtinRepresentations](../../NumberFields/ReciprocityModels/ArtinRepresentations.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 4 | [Artin/Conductor](Conductor.lean) → [ReciprocityModels/ArtinRepresentations](../../NumberFields/ReciprocityModels/ArtinRepresentations.lean) |
 | ArtinFormalism | 3 | [Artin/Main](Main.lean) → [ArtinFormalism/FrobeniusClasses](../ArtinFormalism/FrobeniusClasses.lean) |
 | LFunctions | 2 | [Artin/Main](Main.lean) → [Growth/Families](../../LFunctions/Growth/Families.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

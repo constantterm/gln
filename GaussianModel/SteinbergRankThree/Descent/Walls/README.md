@@ -16,17 +16,46 @@ One exit from this directory is [IndependentCopies](IndependentCopies.lean), imp
 
 [Walls/IndependentCopies](IndependentCopies.lean) → [SmallField/IndependentCopies](../../ConstantExtension/SmallField/IndependentCopies.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentCopies.lean](IndependentCopies.lean#L6) at line 6
+## Statement of `lie_add`
 
-~~~lean
-structure OrderedCopies {K F : Lin} [Tensor K] [Tensor F] (e : SitedFieldEmbedding K F) (n : ℕ) where
-~~~
+In this directory, [Walls.FiltrationProducts](FiltrationProducts.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-theorem exists_wall {D : F.S.Prim} (plus : Nef (1 / 2, D)) (minus : Nef (1 / 2, -D)) {ε : ℝ} (p : 0 < ε) :
-~~~
+$$
+\mathsf{Lie} \thinspace R \thinspace ( l + m ) \leftrightarrow \mathsf{Lie} \thinspace R \thinspace l \land \mathsf{Lie} \thinspace R \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lie_add :
+    Lie R (l + m) ↔ Lie R l ∧ Lie R m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product.Main"]
+    m1["FiltrationProducts"]
+    m2["Height"]
+    m3["Slopes.Main"]
+    m4["SharpWalls"]
+    m5["MeanWall"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.Main](Product/Main.lean) · [Walls.FiltrationProducts](FiltrationProducts.lean) · [Slopes.Height](Slopes/Height.lean) · [Slopes.Main](Slopes/Main.lean) · [Walls.SharpWalls](SharpWalls.lean) · [IdealCut.MeanWall](IdealCut/MeanWall.lean)
 
 ## Subdirectories
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RationalApproximation | 3 | [Walls/Main](Main.lean) → [RationalApproximation/Main](../RationalApproximation/Main.lean) |
 | ConstantExtension | 1 | [Walls/IndependentCopies](IndependentCopies.lean) → [SmallField/IndependentCopies](../../ConstantExtension/SmallField/IndependentCopies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [AllJ
 
 [GaloisAction/Continuity](Continuity.lean) → [JetCoordinates/ActionMatrices](../../AllJets/JetCoordinates/ActionMatrices.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L89) at line 89
+## Statement of `rep_hom_apply`
 
-~~~lean
-theorem rep_sub_nhds (hA : IsChi p act) (k : ℕ) (f : padicIntMvPowerSeries p h) :
-~~~
+In this directory, [GaloisAction.Continuity](Continuity.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SaturationInvariance.lean](SaturationInvariance.lean#L65) at line 65
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem rep_sub_sat (hA : IsChi p act) (σ : padicInertiaSubgroup p) (n j : ℕ) {f : padicIntMvPowerSeries p h}
-~~~
+- $( f : \mathbf{N2} \thinspace p \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `padicIntMvPowerSeries`, $\mathbf{N3}$ denotes `rep_hom`, $\mathbf{N4}$ denotes `latticeActionSubst`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace \mathsf{act} \thinspace \sigma \thinspace f = \mathbf{N4} \thinspace p \thinspace \mathsf{act} \thinspace \sigma \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_hom_apply
+    (σ : padicInertiaSubgroup p)
+    (f : padicIntMvPowerSeries p h) :
+    rep_hom act σ f = latticeActionSubst p act σ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Continuity"]
+    m2["AffineRepresentation"]
+    m3["HomCoordinates"]
+    m4["SaturationInvariance"]
+    m5["ActionMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebraModules.Statement](../Statement.lean) · [GaloisAction.Continuity](Continuity.lean) · [Logarithm.AffineRepresentation](../../CuspSections/Logarithm/AffineRepresentation.lean) · [FreeProPGroups.HomCoordinates](../../HodgeTateWeightsFreeProP/FreeProPGroups/HomCoordinates.lean) · [GaloisAction.SaturationInvariance](SaturationInvariance.lean) · [JetCoordinates.ActionMatrices](../../AllJets/JetCoordinates/ActionMatrices.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllJets | 1 | [GaloisAction/Continuity](Continuity.lean) → [JetCoordinates/ActionMatrices](../../AllJets/JetCoordinates/ActionMatrices.lean) |
 | OpenGroupSplitting | 1 | [GaloisAction/SaturationInvariance](SaturationInvariance.lean) → [WeightLinearAlgebra/ActionModuloSaturation](../../OpenGroupSplitting/WeightLinearAlgebra/ActionModuloSaturation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

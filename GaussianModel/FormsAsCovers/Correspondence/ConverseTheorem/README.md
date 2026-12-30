@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frames/
 
 [ConverseTheorem/Main](Main.lean) → [Frames/RationalFrame](../../../../AutomorphicForms/GeneralLinear/NumberFields/Assembly/Frames/RationalFrame.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `exists_hecke_eq`
 
-~~~lean
-theorem represents_of_mem {l : Multiset Q.Form} (r : LanglandsGroupTheory.Represents Θ fun p : Place ℚ => Q.params l (ResidueFieldSize p)) {π : Q.Form} (m : π ∈ l) :
-~~~
+In this directory, [ConverseTheorem.RankOne](RankOne.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilGroup.lean](WeilGroup.lean#L83) at line 83
+- $( v : \mathsf{Place} \thinspace k )$
 
-~~~lean
-theorem carries_rational {α : Place ℚ → Multiset ℂ} (W : SteinbergRankThree.Full.Motivic Z) (same : W.frob = 𝒢.frob) (r : Represents Θ α) : Carries W.toWeil α := by
-~~~
+The conclusion is
+
+$$
+\exists a \in \mathsf{orderSet} \thinspace 1 \thinspace v \thinspace 1 , \mathsf{hecke} \thinspace v \thinspace 1 = \mathsf{right} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hecke_eq
+    (v : Place k) :
+    ∃ a ∈ orderSet 1 v 1, hecke v 1 = right a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousCharacter"]
+    m1["RankOne"]
+    m2["ConverseHypotheses"]
+    m3["HeckeCharacter"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConverseTheorem.ContinuousCharacter](ContinuousCharacter.lean) · [ConverseTheorem.RankOne](RankOne.lean) · [ConverseTheorem.ConverseHypotheses](ConverseHypotheses.lean) · [ConverseTheorem.HeckeCharacter](HeckeCharacter.lean) · [ConverseTheorem.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ConverseTheorem/Main](Main.lean) → [Frames/RationalFrame](../../../../AutomorphicForms/GeneralLinear/NumberFields/Assembly/Frames/RationalFrame.lean) |
 | BaseChangeDescent.lean | 1 | [ConverseTheorem/Main](Main.lean) → [Correspondence/BaseChangeDescent](../BaseChangeDescent.lean) |
 | OrthogonalityDichotomy.lean | 1 | [ConverseTheorem/Main](Main.lean) → [Correspondence/OrthogonalityDichotomy](../OrthogonalityDichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

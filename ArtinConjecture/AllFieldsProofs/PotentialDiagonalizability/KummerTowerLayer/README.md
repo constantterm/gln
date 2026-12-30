@@ -16,17 +16,52 @@ One exit from this directory is [Fields](Fields.lean), imported by [RankInductio
 
 [KummerTowerLayer/Fields](Fields.lean) → [AuxiliaryFieldConstruction/KummerLayers](../../RankInduction/AuxiliaryFieldConstruction/KummerLayers.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fields.lean](Fields.lean#L83) at line 83
+## Statement of `le_of_tower₁₅`
 
-~~~lean
-theorem mem_inertiaStabilizer {L : PField p} {x : PadicHodge.Fl p} {s : PadicAbsoluteGaloisGroup₂ p} :
-~~~
+In this directory, [KummerTowerLayer.Fields](Fields.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleInteger.lean](SingleInteger.lean#L15) at line 15
+- $\lbrace L \thinspace L^{\prime} : \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem step (L : PField p) (x : PadicHodge.Fl p) (hL : Plain L)
-~~~
+$$
+( h : \mathsf{IsGaloisTower}_{2} \thinspace L \thinspace L^{\prime} )
+$$
+
+The conclusion is
+
+$$
+L \le L^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_tower₁₅
+    {L L' : PField p}
+    (h : IsGaloisTower₂ L L') :
+    L ≤ L'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Fields"]
+    m2["SingleInteger"]
+    m3["TameInertiaFixed"]
+    m4["KummerLayers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AuxiliaryFieldConstruction.Defs](../../RankInduction/AuxiliaryFieldConstruction/Defs.lean) · [KummerTowerLayer.Fields](Fields.lean) · [KummerTowerLayer.SingleInteger](SingleInteger.lean) · [KummerTowerLayer.TameInertiaFixed](TameInertiaFixed.lean) · [AuxiliaryFieldConstruction.KummerLayers](../../RankInduction/AuxiliaryFieldConstruction/KummerLayers.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [KummerTowerLayer/Fields](Fields.lean) → [AuxiliaryFieldConstruction/KummerLayers](../../RankInduction/AuxiliaryFieldConstruction/KummerLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

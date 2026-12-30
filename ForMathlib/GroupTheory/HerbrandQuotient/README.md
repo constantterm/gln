@@ -16,17 +16,50 @@ One exit from this directory is [Lattice](Lattice.lean), imported by [ClassField
 
 [HerbrandQuotient/Lattice](Lattice.lean) → [NormIndex/UnitHerbrand](../../NumberTheory/ClassFieldTheory/NormIndex/UnitHerbrand.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lattice.lean](Lattice.lean#L131) at line 131
+## Statement of `cardH_id_int`
 
-~~~lean
-theorem cardH_mul_of_lattice {A B : Type} [CommGroup A] [CommGroup B] [Group.FG B] (n : ℕ)
-~~~
+In this directory, [HerbrandQuotient.Basic](Basic.lean#L208) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Permutation.lean](Permutation.lean#L140) at line 140
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem cardH_permutation (τ : Equiv.Perm X) (n : ℕ) (hn : 0 < n) (hτ : τ ^ n = 1)
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+The conclusion is
+
+$$
+\mathsf{cardH0} \thinspace ( \mathsf{MonoidHom} . \mathsf{id} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) ) \thinspace n = n \land \mathsf{cardH1} \thinspace ( \mathsf{MonoidHom} . \mathsf{id} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) ) \thinspace n = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cardH_id_int
+    (n : ℕ)
+    (hn : 0 < n) :
+    cardH0 (MonoidHom.id (Multiplicative ℤ)) n = n ∧ cardH1 (MonoidHom.id (Multiplicative ℤ)) n = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelIndex"]
+    m1["Basic"]
+    m2["Quotient"]
+    m3["Lattice"]
+    m4["Permutation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GroupTheory.RelIndex](../RelIndex.lean) · [HerbrandQuotient.Basic](Basic.lean) · [HerbrandQuotient.Quotient](Quotient.lean) · [HerbrandQuotient.Lattice](Lattice.lean) · [HerbrandQuotient.Permutation](Permutation.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 4 | [HerbrandQuotient/Lattice](Lattice.lean) → [NormIndex/UnitHerbrand](../../NumberTheory/ClassFieldTheory/NormIndex/UnitHerbrand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

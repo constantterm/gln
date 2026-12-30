@@ -16,17 +16,75 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Logar
 
 [CartierThetaSections/Part01](Part01.lean) → [LogarithmicDerivative/Part07](../../Curves/LogarithmicDerivative/Part07.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L20) at line 20
+## Statement of `rational_divisors_mono`
 
-~~~lean
-theorem cartierCoeff_unique (hC : TensorSubspaceThirdProperty) {p : ℕ} {K k Ω : Type} [Field K] [Field k] [Field Ω] [Algebra K k]
-~~~
+In this directory, [CartierThetaSections.PrincipalGenerator](PrincipalGenerator.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootRationality.lean](RootRationality.lean#L157) at line 157
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cartierPreservesRationalPart_of_de2 (hDe2 : DerivationStatementTwo) : CartierPreservesRationalPart := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+- $\lbrace L_{1} \thinspace L_{2} : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hle} : L_{1} \le L_{2} )$
+
+- $\lbrace D : C . \mathsf{Dv} \rbrace$
+
+- $( \mathsf{hD} : D \in \mathbf{N2} \thinspace C \thinspace L_{1} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `RationallySpannedDivisors`.
+
+The conclusion is
+
+$$
+D \in \mathbf{N2} \thinspace C \thinspace L_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rational_divisors_mono
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    {L₁ L₂ : IntermediateField K Ω}
+    (hle : L₁ ≤ L₂)
+    {D : C.Dv}
+    (hD : D ∈ RationallySpannedDivisors C L₁) :
+    D ∈ RationallySpannedDivisors C L₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootRationality"]
+    m1["PrincipalGenerator"]
+    m2["GenericValues"]
+    m3["Difference"]
+    m4["RationalSpan"]
+    m5["Uniformizers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CartierThetaSections.RootRationality](RootRationality.lean) · [CartierThetaSections.PrincipalGenerator](PrincipalGenerator.lean) · [CartierThetaSections.GenericValues](GenericValues.lean) · [RationalDivisors.Difference](../../Curves/RationalDivisors/Difference.lean) · [CartierThetaSections.RationalSpan](RationalSpan.lean) · [ChowRigidity.Uniformizers](../../Curves/ChowRigidity/Uniformizers.lean)
 
 ## Files here
 
@@ -72,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaTensorSpan | 3 | [CartierThetaSections/RationalSpan](RationalSpan.lean) → [ThetaTensorSpan/SpanFromBasis](../ThetaTensorSpan/SpanFromBasis.lean) |
 | MinimalSubspace | 2 | [CartierThetaSections/BoundedSpace](BoundedSpace.lean) → [MinimalSubspace/BoundedSpace](../MinimalSubspace/BoundedSpace.lean) |
 | KummerPairing | 1 | [CartierThetaSections/ThetaRatioRational](ThetaRatioRational.lean) → [KummerPairing/RationalNormalization](../KummerPairing/RationalNormalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

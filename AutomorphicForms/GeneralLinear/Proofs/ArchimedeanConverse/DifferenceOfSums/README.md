@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [DifferenceOfSums/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L10) at line 10
+## Statement of `low`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ConverseTheoremPreliminaries.CongruenceSubgroupWeakApproximation → St_blk → StrongApproximationOffPlace → CongruenceTranslatePrescribedCont…
-~~~
+In this directory, [DifferenceOfSums.UnipotentDecomposition](UnipotentDecomposition.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L52) at line 52
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ReductionTheory.St_right → ReductionTheory.St_trans → GodementJacquet.BandVolumeFinite → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules …
-~~~
+- $( S : \mathsf{Finset} \thinspace \iota )$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall i , 0 \lt f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall i \in S , \varepsilon \le f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low
+    {ι : Type}
+    (S : Finset ι)
+    (f : ι → ℝ)
+    (hf : ∀ i, 0 < f i) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ i ∈ S, ε ≤ f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceConjugation"]
+    m1["UnipotentDecomposition"]
+    m2["Part01"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DifferenceOfSums.CongruenceConjugation](CongruenceConjugation.lean) · [DifferenceOfSums.UnipotentDecomposition](UnipotentDecomposition.lean) · [DifferenceOfSums.Part01](Part01.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [DifferenceOfSums/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Transvections | 2 | [DifferenceOfSums/ElementaryUnipotent](ElementaryUnipotent.lean) → [Transvections/Commutators](../Transvections/Commutators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

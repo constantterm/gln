@@ -16,17 +16,48 @@ One exit from this directory is [LandherrRankFour](LandherrRankFour.lean), impor
 
 [HermitianForms/LandherrRankFour](LandherrRankFour.lean) → [IntegralModels/TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LandherrRankFour.lean](LandherrRankFour.lean#L253) at line 253
+## Statement of `signatureMatrix_eq_fromBlocks₂`
 
-~~~lean
-theorem MiddleDegreeVanishing.landherr_rank_four : MiddleDegreeVanishing.LandherrRankFour := fun F _ _ _ β hU hβ harc hloc => MiddleDegreeVanishing.landherr_rank_four_unramified F hU β hβ harc hloc
-~~~
+In this directory, [HermitianForms.LandherrRankFour](LandherrRankFour.lean#L49) gives the following theorem. Section variables and instances remain in scope.
 
-From [LandherrRankFourStatement.lean](LandherrRankFourStatement.lean#L80) at line 80
+Here $\mathbf{N1}$ denotes `SignatureMatrixTwoTwo`.
 
-~~~lean
-theorem exists_congruent_of_signature_sylvester {H : Matrix (UnitaryLift.EvenUnitaryIndex 2) (UnitaryLift.EvenUnitaryIndex 2) ℂ} (hH : H.IsHermitian) (P N : Submodule ℂ (UnitaryLift.EvenUnitaryIndex 2 →…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} = \mathsf{fromBlocks} \thinspace 1 \thinspace 0 \thinspace 0 \thinspace ( - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signatureMatrix_eq_fromBlocks₂ :
+    SignatureMatrixTwoTwo = fromBlocks 1 0 0 (-1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LandherrRank<br/>FourStatement"]
+    m1["LandherrRankFour"]
+    m2["StrongApproximation"]
+    m3["GeometricSums"]
+    m4["TorusHomomorphismLift"]
+    m5["PrincipalLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HermitianForms.LandherrRankFourStatement](LandherrRankFourStatement.lean) · [HermitianForms.LandherrRankFour](LandherrRankFour.lean) · [AlgebrasWithInvolution.StrongApproximation](../../Adeles/AlgebrasWithInvolution/StrongApproximation.lean) · [UnitaryBaseChange.GeometricSums](../../TraceFormula/UnitaryBaseChange/GeometricSums.lean) · [IntegralModels.TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) · [UnitarySimilitudes.PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModuliSpaces | 2 | [HermitianForms/LandherrRankFour](LandherrRankFour.lean) → [IntegralModels/TorusHomomorphismLift](../../ModuliSpaces/IntegralModels/TorusHomomorphismLift.lean) |
 | Adeles | 1 | [HermitianForms/LandherrRankFour](LandherrRankFour.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

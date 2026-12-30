@@ -16,17 +16,50 @@ One exit from this directory is [TowerLimit](TowerLimit.lean), imported by [Asse
 
 [ResidueFields/TowerLimit](TowerLimit.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerLimit.lean](TowerLimit.lean#L280) at line 280
+## Statement of `div_arith`
 
-~~~lean
-theorem ResFldOfR_holds (hBG : T.GeneralLinearCohomologyBounds) (hFO : T.FibreTowerFinite) (hLI : T.LocalIwahoriFactorisation) (hD : T.TwDep) (hTP : T.PointTowerBoundedNilpotent) (hHN : T.HeckeResiduall…
-~~~
+In this directory, [ResidueFields.RootResidues](RootResidues.lean#L270) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NullIdeal.lean](NullIdeal.lean#L610) at line 610
+- $( c \thinspace d \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem blockScalarFormula_holds₂ : BlockScalarStatements.BlockScalarFormula := MonomialModuleFiniteStep.blockScalarFormula_holds
-~~~
+- $( \mathsf{hc} : 0 \lt c )$
+
+The conclusion is
+
+$$
+i / c \le d + ( i - d ) / c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_arith
+    (c d i : ℕ)
+    (hc : 0 < c) :
+    i / c ≤ d + (i - d) / c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearStatements"]
+    m1["RootResidues"]
+    m2["TowerLimit"]
+    m3["IntegersDiscrete<br/>Valuation"]
+    m4["BoundedTowerCohomology"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SiegelParabolic.GeneralLinearStatements](../../AutomorphicForms/SiegelParabolic/GeneralLinearStatements.lean) · [ResidueFields.RootResidues](RootResidues.lean) · [ResidueFields.TowerLimit](TowerLimit.lean) · [CohomologyVanishing.IntegersDiscreteValuation](../../AutomorphicForms/CohomologyVanishing/IntegersDiscreteValuation.lean) · [CohomologyVanishing.BoundedTowerCohomology](../../AutomorphicForms/CohomologyVanishing/BoundedTowerCohomology.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [ResidueFields/NullIdeal](NullIdeal.lean) → [UnitTorsion/DiagonalTorusAction](../../Families/UnitTorsion/DiagonalTorusAction.lean) |
 | Assembly | 1 | [ResidueFields/TowerLimit](TowerLimit.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | SatakeValues | 1 | [ResidueFields/NullIdeal](NullIdeal.lean) → [SatakeValues/FullSymmetricFunctions](../SatakeValues/FullSymmetricFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

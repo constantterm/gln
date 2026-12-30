@@ -16,17 +16,52 @@ One exit from this directory is [Asymmetric](Asymmetric.lean), imported by [ProP
 
 [Towers/Asymmetric](Asymmetric.lean) → [Eigenforms/AsymmetricTowersAreCurves](../AsymmetricTowersAreCurves.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Asymmetric.lean](Asymmetric.lean#L18) at line 18
+## Statement of `exists_mul_ne_mul`
 
-~~~lean
-theorem asymmetricEigenformsAreCurves_of_normalised (bijection : EigenformsAreCurves) (matching : ExactMatchingTheorem)
-~~~
+In this directory, [Towers.SurfaceGroup](SurfaceGroup.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Layers.lean](Layers.lean#L89) at line 89
+- $( \mathsf{hg} : 2 \le g )$
 
-~~~lean
-theorem hasWeilLayers_iff_hasAutomorphicLayers (G : GaloisSteps) : HasWeilLayers p X ↔ HasAutomorphicLayers p X :=
-~~~
+- $( \mathsf{hP} : \mathbf{N1} \thinspace p \thinspace g \thinspace P )$
+
+Here $\mathbf{N1}$ denotes `IsProSurfaceGroup`.
+
+The conclusion is
+
+$$
+\exists x \thinspace y : P , x \cdot y \ne y \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_ne_mul
+    (hg : 2 ≤ g)
+    (hP : IsProSurfaceGroup p g P) :
+    ∃ x y : P, x * y ≠ y * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteIndex"]
+    m1["SurfaceGroup"]
+    m2["Generic"]
+    m3["Layers"]
+    m4["CurveFromOuterModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Surface.InfiniteIndex](../../../CoveringTowers/Surface/InfiniteIndex.lean) · [Towers.SurfaceGroup](SurfaceGroup.lean) · [Descent.Generic](../../Descent/Generic.lean) · [Towers.Layers](Layers.lean) · [ExtensionsWithoutNodes.CurveFromOuterModel](../../ReciprocityAtEveryPrime/ExtensionsWithoutNodes/CurveFromOuterModel.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianSummands | 1 | [Towers/LocalCurveStatements](LocalCurveStatements.lean) → [AbelianSummands/MembersAreAbelianParts](../AbelianSummands/MembersAreAbelianParts.lean) |
 | AsymmetricTowersAreCurves.lean | 1 | [Towers/Asymmetric](Asymmetric.lean) → [Eigenforms/AsymmetricTowersAreCurves](../AsymmetricTowersAreCurves.lean) |
 | NormalisedTowersAreCurves.lean | 1 | [Towers/CurvesFromReciprocity](CurvesFromReciprocity.lean) → [Eigenforms/NormalisedTowersAreCurves](../NormalisedTowersAreCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Alge
 
 [ModulePresentation/BaseChange](BaseChange.lean) → [Flattening/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L109) at line 109
+## Statement of `baseChangePresentation_map`
 
-~~~lean
-theorem headModule (hCore : RowCore.{u}) (hBC : RowBC.{u}) : HeadModule.{u} := by
-~~~
+In this directory, [ModulePresentation.BaseChange](BaseChange.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L87) at line 87
+- $( p : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace A )$
 
-~~~lean
-lemma mem_powTors (T : Set D) (y : Y) : y ∈ powTors T Y ↔ ∀ f ∈ T, ∃ k : ℕ, f ^ k • y = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pb} \thinspace \pi \thinspace E \thinspace D \thinspace ( \mathsf{map} \thinspace ( \mathsf{algebraMap} \thinspace A \thinspace E ) \thinspace p ) = \mathsf{algebraMap} \thinspace B \thinspace D \thinspace ( \pi \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma baseChangePresentation_map
+    (p : MvPolynomial (Fin n) A) :
+    pb π E D (map (algebraMap A E) p) = algebraMap B D (π p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["BaseChange"]
+    m2["Main"]
+    m3["NagataMain"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ModulePresentation.Basic](Basic.lean) · [ModulePresentation.BaseChange](BaseChange.lean) · [Flattening.Main](../Main.lean) · [Flattening.NagataMain](../NagataMain.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ModulePresentation/BaseChange](BaseChange.lean) → [Flattening/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

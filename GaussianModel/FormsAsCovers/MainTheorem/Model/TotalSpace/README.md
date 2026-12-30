@@ -16,17 +16,44 @@ One exit from this directory is [InscribedPolytopes](InscribedPolytopes.lean), i
 
 [TotalSpace/InscribedPolytopes](InscribedPolytopes.lean) → [MainTheorem/InscribedPolytopes](../../MainTheorem/InscribedPolytopes.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InscribedPolytopes.lean](InscribedPolytopes.lean#L33) at line 33
+## Statement of `exists_cube`
 
-~~~lean
-theorem Total.eventually_inscribes {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)]
-~~~
+In this directory, [TotalSpace.RankIndependence](RankIndependence.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [CoverSquare.lean](CoverSquare.lean#L98) at line 98
+The conclusion is
 
-~~~lean
-theorem val_symmetry (g : Special n) (p ψ) : T.val (g • p) ((T.symmetry g).exp ψ) = T.val p ψ := by
-~~~
+$$
+\exists e : \mathsf{Fin} \thinspace d \to E , 0 \lt X . \mathsf{vol} \thinspace ( \mathsf{cube} \thinspace e )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cube :
+    ∃ e : Fin d → E, 0 < X.vol (cube e)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionTerms"]
+    m1["RankIndependence"]
+    m2["CubeVolume"]
+    m3["Defs"]
+    m4["BaseChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Free.SectionTerms](../Free/SectionTerms.lean) · [TotalSpace.RankIndependence](RankIndependence.lean) · [ShtukaLowerBound.CubeVolume](../../../../AllRanks/ShtukaLowerBound/CubeVolume.lean) · [Measure.Defs](../../../ShtukaGraph/Measure/Defs.lean) · [ShtukaModels.BaseChart](../../Diagonal/ShtukaModels/BaseChart.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Robustness | 5 | [TotalSpace/CoverSquare](CoverSquare.lean) → [Polytopes/GenericPlaces](../../Robustness/Polytopes/GenericPlaces.lean) |
 | PiecesTheorem | 4 | [TotalSpace/CoverSquare](CoverSquare.lean) → [Base/SurfaceModel](../../PiecesTheorem/Base/SurfaceModel.lean) |
 | FarBound | 2 | [TotalSpace/Defs](Defs.lean) → [Base/MonomialPencils](../../FarBound/Wild/Base/MonomialPencils.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

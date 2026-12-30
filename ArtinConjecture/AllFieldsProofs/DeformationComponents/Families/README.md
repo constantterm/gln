@@ -16,17 +16,56 @@ One exit from this directory is [Statements](Statements.lean), imported by [Defo
 
 [Families/Statements](Statements.lean) → [WeightChoice/Statements](../WeightChoice/Statements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L31) at line 31
+## Statement of `deg_iff`
 
-~~~lean
-structure BaseRep (C : Const p) (𝒦 : PField p) (w₀ : ℕ) (V : PadicHodge.LRep p C.N) : Prop where
-~~~
+In a related module on the import path, [CyclotomicUnramifiedTwists.Character](../../CrystallineLifting/CyclotomicUnramifiedTwists/Character.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyExists.lean](FamilyExists.lean#L9) at line 9
+$$
+( s : \mathbf{N1}_{2} \thinspace p )
+$$
 
-~~~lean
-theorem crystallineFamilyExistence_holds : ST.crystallineFamilyExistence (p := p) := ArtinAllFieldsProofs.SimultaneousPreimages.basePointFamily_of lemma7a
-~~~
+- $( k : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{HasDeg} \thinspace s \thinspace k \leftrightarrow \mathsf{PadicHodge} . \mathsf{Deg} \thinspace s \thinspace 0 \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_iff
+    (s : PadicAbsoluteGaloisGroup₂ p)
+    (k : ℕ) :
+    HasDeg s k ↔ PadicHodge.Deg s 0 k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Character"]
+    m1["Delta"]
+    m2["Families"]
+    m3["Part02"]
+    m4["IntegralExtensions"]
+    m5["PowerSeriesValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[CyclotomicUnramifiedTwists.Character](../../CrystallineLifting/CyclotomicUnramifiedTwists/Character.lean) · [Families.Delta](Delta.lean) · [Statements.Families](../Statements/Families.lean) · [Families.Part02](Part02.lean) · [DomainFamilies.IntegralExtensions](../../../AllFields/EveryField/Automorphy/DomainFamilies/IntegralExtensions.lean) · [Annihilation.PowerSeriesValues](../../../AllFields/EveryField/MainConjecture/Annihilation/PowerSeriesValues.lean)
 
 ## Files here
 
@@ -73,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryField | 1 | [Families/Statements](Statements.lean) → [AuxiliaryField/Main](../AuxiliaryField/Main.lean) |
 | CrystallineLift | 1 | [Families/Statements](Statements.lean) → [CrystallineLift/Main](../CrystallineLift/Main.lean) |
 | WeightChoice | 1 | [Families/Statements](Statements.lean) → [WeightChoice/Statements](../WeightChoice/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

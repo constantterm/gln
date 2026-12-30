@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/G
 
 [Padding/Main](Main.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L268) at line 268
+## Statement of `inv_one_add_exp_pow_le₂`
 
-~~~lean
-theorem FontaineMazurTheory.Z.paddingTheorem_holds : FontaineMazurTheory.Z.PaddingTheorem := FontaineMazurTheory.Z.paddingTheorem_of_iwasawa (by open ArchimedeanWhittakerTheory ArchimedeanWhittakerTheor…
-~~~
+In this directory, [Padding.KernelBound](KernelBound.lean#L280) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( M : \mathbb{N} )$
 
-~~~lean
-def hM (g : G 𝕜 n) : ℝ := 1 + ∑ i, ∑ j, ‖g.val i j‖ + ∑ i, ∑ j, ‖g⁻¹.val i j‖
-~~~
+- $( s : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( ( 1 + \mathsf{exp} \thinspace s )^{M} )^{-1} \le \mathsf{exp} \thinspace ( - ( M \cdot \mathsf{max} \thinspace s \thinspace 0 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_one_add_exp_pow_le₂
+    (M : ℕ)
+    (s : ℝ) :
+    ((1 + exp s) ^ M)⁻¹ ≤ exp (-(M * max s 0))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["KernelBound"]
+    m2["MemLp"]
+    m3["HeightsAndGauge"]
+    m4["InductionStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Padding.Statement](Statement.lean) · [Padding.KernelBound](KernelBound.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [ArchimedeanRankinSelberg.HeightsAndGauge](../../SmallRank/LFunctions/ArchimedeanRankinSelberg/HeightsAndGauge.lean) · [Padding.InductionStep](InductionStep.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GlobalIntegral | 2 | [Padding/Main](Main.lean) → [GlobalIntegral/Reduction](../GlobalIntegral/Reduction.lean) |
 | Statements | 1 | [Padding/Statement](Statement.lean) → [Statements/TowersPairFamilies](../Statements/TowersPairFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

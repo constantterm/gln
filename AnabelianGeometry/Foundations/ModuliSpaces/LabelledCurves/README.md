@@ -16,17 +16,56 @@ One exit from this directory is [PoleNumbers](PoleNumbers.lean), imported by [Cu
 
 [LabelledCurves/PoleNumbers](PoleNumbers.lean) → [PlacesInCover/FinitePoles](../../Curves/PlacesInCover/FinitePoles.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleNumbers.lean](PoleNumbers.lean#L100) at line 100
+## Statement of `valAt_iff`
 
-~~~lean
-theorem exists_add_of_two_poleNumbers (hF : IsFunField k F) {g : ℕ} (hg : IsGenus k F (g : ℤ)) (c : HPlace k F) {j : ℕ}
-~~~
+In this directory, [LabelledCurves.PoleNumbers](PoleNumbers.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RigidRange.lean](RigidRange.lean#L12) at line 12
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-def InRigidRange {k : Type} [Field k] {n : ℕ} (g : ℕ) (X : Cu k (n + 1)) : Prop := IsAlgClosed k ∧ 2 * g + 2 ≤ n ∧ IsHyperbolicCurveData k X.L X.A g X.S
-~~~
+- $\lbrace f : F \rbrace$
+
+- $( \mathsf{hf} : f \in V . 1 )$
+
+- $\lbrace a : k \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{HR} . \mathsf{ValAt} \thinspace V \thinspace f \thinspace a \leftrightarrow \mathsf{HValAt} \thinspace V \thinspace f \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valAt_iff
+    {V : HPlace k F}
+    {f : F}
+    (hf : f ∈ V.1)
+    {a : k} :
+    HR.ValAt V f a ↔ HValAt V f a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["PoleNumbers"]
+    m2["BasePoints"]
+    m3["ValuesAtPlace"]
+    m4["FinitePoles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExactForms.LaurentExpansion](../../Curves/ExactForms/LaurentExpansion.lean) · [LabelledCurves.PoleNumbers](PoleNumbers.lean) · [DivisorNormalForm.BasePoints](../../Curves/DivisorNormalForm/BasePoints.lean) · [SeriesEvaluation.ValuesAtPlace](../../Curves/SeriesEvaluation/ValuesAtPlace.lean) · [PlacesInCover.FinitePoles](../../Curves/PlacesInCover/FinitePoles.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerGroups | 2 | [LabelledCurves/IntegerPolynomials](IntegerPolynomials.lean) → [TowerGroups/BaseChange](../TowerGroups/BaseChange.lean) |
 | AdditionalMarkings | 1 | [LabelledCurves/Reconstruction](Reconstruction.lean) → [AdditionalMarkings/Defs](../AdditionalMarkings/Defs.lean) |
 | Curves | 1 | [LabelledCurves/PoleNumbers](PoleNumbers.lean) → [PlacesInCover/FinitePoles](../../Curves/PlacesInCover/FinitePoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

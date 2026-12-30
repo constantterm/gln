@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [CorrespondenceEquivariance/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `automorphismDerivativeFactor_ne`
 
-~~~lean
-theorem correspondenceEquivariance_of_existence (hSrA : SrA) (hSrB : SrB) : SrG :=
-~~~
+In this directory, [CorrespondenceEquivariance.ChainRuleFactor](ChainRuleFactor.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisInvariance.lean](GaloisInvariance.lean#L57) at line 57
+Here $\mathbf{N1}$ denotes `AutomorphismDerivativeFactor`.
 
-~~~lean
-theorem galoisEquivariance_of_premises (hDe2 : DerivationStatementTwo) (hCa0 : CartierOperatorStatement) (hAc : PlaceDivisorThirdStatement) (hJR : CurveWithFormFifthStatement) (hJ8 : J8) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \Delta \thinspace \gamma \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem automorphismDerivativeFactor_ne :
+    AutomorphismDerivativeFactor Δ γ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalingDerivation"]
+    m1["ChainRuleFactor"]
+    m2["Part09"]
+    m3["GaloisConjugate<br/>Derivation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CorrespondenceEquivariance.ScalingDerivation](ScalingDerivation.lean) · [CorrespondenceEquivariance.ChainRuleFactor](ChainRuleFactor.lean) · [CorrespondenceEquivariance.Part09](Part09.lean) · [CorrespondenceEquivariance.GaloisConjugateDerivation](GaloisConjugateDerivation.lean)
 
 ## Files here
 
@@ -73,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CorrespondenceEquivariance/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

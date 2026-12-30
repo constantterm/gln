@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [HeightTwoPeriods/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `tower_eq_zero_of_forall_at`
 
-~~~lean
-theorem C3_holds (hN1 : N1) (hN3 : N3) (hL2 : L2) (hL3 : L3) (hW2 : W2) : C3 :=
-~~~
+In this directory, [HeightTwoPeriods.PeriodInjective](PeriodInjective.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodEigenvalue.lean](PeriodEigenvalue.lean#L8) at line 8
+- $( C : \mathsf{Ce} \thinspace K )$
 
-~~~lean
-theorem periodFrobeniusEigenvalue_holds (hN1 : N1) (hN3 : N3) (hL2 : L2) (hL3 : L3) (hW2 : W2) : PeriodFrobeniusEigenvalue := by
-~~~
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $( x : C . Z \thinspace l )$
+
+- $( h : \forall n , C . \mathsf{at} \thinspace x \thinspace n = 0 )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_eq_zero_of_forall_at
+    (C : Ce K)
+    {l : ℕ}
+    (x : C.Z l)
+    (h : ∀ n, C.at x n = 0) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusScalar"]
+    m1["PeriodInjective"]
+    m2["Statements"]
+    m3["LevelVanishing"]
+    m4["Main"]
+    m5["FrobeniusOnPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeightTwoPeriods.FrobeniusScalar](FrobeniusScalar.lean) · [HeightTwoPeriods.PeriodInjective](PeriodInjective.lean) · [HeightTwoPeriods.Statements](Statements.lean) · [CoverVanishing.LevelVanishing](../CoverVanishing/LevelVanishing.lean) · [HeightTwoPeriods.Main](Main.lean) · [HeightTwoPeriods.FrobeniusOnPeriod](FrobeniusOnPeriod.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [HeightTwoPeriods/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

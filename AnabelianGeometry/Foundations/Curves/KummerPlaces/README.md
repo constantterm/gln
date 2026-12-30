@@ -16,17 +16,49 @@ One exit from this directory is [ConstantResidues](ConstantResidues.lean), impor
 
 [KummerPlaces/ConstantResidues](ConstantResidues.lean) → [CoversOfLine/ResidueInertia](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueInertia.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantResidues.lean](ConstantResidues.lean#L38) at line 38
+## Statement of `exists_place_over₂`
 
-~~~lean
-theorem degreeOnePlace_root {F₁ : Type} [Field F₁] [Algebra k F₁] [IsAlgClosed k] (W : ValuationSubring F₁)
-~~~
+In this directory, [KummerPlaces.PlacesOverAndUnder](PlacesOverAndUnder.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimpleExtensionFunctionField.lean](SimpleExtensionFunctionField.lean#L49) at line 49
+- $( V : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem isFunField_of_adjoin_simple_eq_top [IsAlgClosed k] (y : F₁) (hy : IsIntegral F y)
-~~~
+The conclusion is
+
+$$
+\exists W : \mathsf{HPlace} \thinspace k \thinspace F_{1} , \forall a : F , \mathsf{algebraMap} \thinspace F \thinspace F_{1} \thinspace a \in W . 1 \leftrightarrow a \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_over₂
+    (V : HPlace k F) :
+    ∃ W : HPlace k F₁, ∀ a : F, algebraMap F F₁ a ∈ W.1 ↔ a ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["PlacesOverAndUnder"]
+    m2["PlacesAbove"]
+    m3["Main"]
+    m4["UnramifiedValues"]
+    m5["PrincipalUnitRoots"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [KummerPlaces.PlacesOverAndUnder](PlacesOverAndUnder.lean) · [MaximalProPExtension.PlacesAbove](../FundamentalGroups/MaximalProPExtension/PlacesAbove.lean) · [KummerPlaces.Main](Main.lean) · [KummerPlaces.UnramifiedValues](UnramifiedValues.lean) · [KummerPlaces.PrincipalUnitRoots](PrincipalUnitRoots.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 3 | [KummerPlaces/ConstantResidues](ConstantResidues.lean) → [KummerRamification/OrderNotDivisible](../../Valuations/KummerRamification/OrderNotDivisible.lean) |
 | CyclicCovers | 2 | [KummerPlaces/ConstantResidues](ConstantResidues.lean) → [CyclicCovers/KummerUnramified](../CyclicCovers/KummerUnramified.lean) |
 | JetDeterminant | 1 | [KummerPlaces/ConstantResidues](ConstantResidues.lean) → [JetDeterminant/ResidueRowCombination](../JetDeterminant/ResidueRowCombination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

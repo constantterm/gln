@@ -16,17 +16,54 @@ One exit from this directory is [FunctionalSymmetry](FunctionalSymmetry.lean), i
 
 [MiddleDegreeVanishing/FunctionalSymmetry](FunctionalSymmetry.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionalSymmetry.lean](FunctionalSymmetry.lean#L1528) at line 1528
+## Statement of `id_act`
 
-~~~lean
-theorem uniformAbstractVanishing_zmod_prime_pow (p k : ℕ) (hp : p.Prime) (hk : 0 < k) : UniformAbstractVanishing (ZMod (p ^ k)) p :=
-~~~
+In this directory, [MiddleDegreeVanishing.StalkCriterion](StalkCriterion.lean#L690) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StalkCriterion.lean](StalkCriterion.lean#L1325) at line 1325
+- $\lbrace K : D \thinspace \Lambda \thinspace X \rbrace$
 
-~~~lean
-theorem smoothDivisorPurity_of_locT (hL : LocalPurityAtDivisorPoints Λ l) : SmoothDivisorPurity Λ l := by
-~~~
+- $( c : \mathbf{N1} \thinspace K \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `EtaleHypercohomology`, $\mathbf{N2}$ denotes `DerivedArrowOver`.
+
+The conclusion is
+
+$$
+( \mathbf{N2} . \mathsf{id} \thinspace K ) . \mathsf{act} \thinspace c \thinspace n = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_act
+    {K : D Λ X}
+    (c : EtaleHypercohomology K n) :
+    (DerivedArrowOver.id K).act c n = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalSectionsCriterion"]
+    m1["StalkCriterion"]
+    m2["Specialization"]
+    m3["Main"]
+    m4["FunctionalSymmetry"]
+    m5["IntegralSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MiddleDegreeVanishing.GlobalSectionsCriterion](GlobalSectionsCriterion.lean) · [MiddleDegreeVanishing.StalkCriterion](StalkCriterion.lean) · [Lefschetz.Specialization](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/Specialization.lean) · [ProperBaseChange.Main](../../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/Main.lean) · [MiddleDegreeVanishing.FunctionalSymmetry](FunctionalSymmetry.lean) · [MiddleDegreeVanishing.IntegralSections](IntegralSections.lean)
 
 ## Files here
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [MiddleDegreeVanishing/FunctionalSymmetry](FunctionalSymmetry.lean) → [CohomologyVanishing/IntertwiningPolynomials](../../AutomorphicForms/CohomologyVanishing/IntertwiningPolynomials.lean) |
 | Modifications | 2 | [MiddleDegreeVanishing/TowerBaseChange](TowerBaseChange.lean) → [Modifications/AffineCharts](../Modifications/AffineCharts.lean) |
 | NearbyCycleOperators | 2 | [MiddleDegreeVanishing/GlobalSectionsCriterion](GlobalSectionsCriterion.lean) → [NearbyCycleOperators/GenericPointSpecialisation](../NearbyCycleOperators/GenericPointSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

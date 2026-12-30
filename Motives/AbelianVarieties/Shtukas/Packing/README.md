@@ -16,11 +16,42 @@ One exit from this directory is [CountTheorem](CountTheorem.lean), imported by [
 
 [Packing/CountTheorem](CountTheorem.lean) → [Shtukas/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountTheorem.lean](CountTheorem.lean#L5) at line 5
+## Statement of `countTheorem`
 
-~~~lean
-theorem countTheorem : CountTheorem := countTheorem_of
-~~~
+In this directory, [Packing.CountTheorem](CountTheorem.lean#L5) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{CountTheorem}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem countTheorem :
+    CountTheorem
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count.Main"]
+    m1["CountTheorem"]
+    m2["Shtukas.Main"]
+    m3["Abelian.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Count.Main](../Count/Main.lean) · [Packing.CountTheorem](CountTheorem.lean) · [Shtukas.Main](../Main.lean) · [Abelian.Main](../Abelian/Main.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Packing/CountTheorem](CountTheorem.lean) → [Shtukas/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

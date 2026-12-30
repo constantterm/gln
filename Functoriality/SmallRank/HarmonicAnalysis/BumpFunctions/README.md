@@ -16,17 +16,57 @@ One exit from this directory is [InvariantCutoff](InvariantCutoff.lean), importe
 
 [BumpFunctions/InvariantCutoff](InvariantCutoff.lean) → [GroupCohomology/TwistedAcyclicity](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/GroupCohomology/TwistedAcyclicity.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantCutoff.lean](InvariantCutoff.lean#L1559) at line 1559
+## Statement of `IsL2ClassOfForm.inv`
 
-~~~lean
-theorem R0_hp {X : L2CochainSpace ι g} (h : IsL2ClassOfForm g X c) : IsL2ClassOfForm g (matOp (proj z.z) (rightTranslateL2 g 1) X) (horizontalProjection z c) := by
-~~~
+In this directory, [BumpFunctions.UnitaryConjugationInvariant](UnitaryConjugationInvariant.lean#L276) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryConjugationInvariant.lean](UnitaryConjugationInvariant.lean#L464) at line 464
+- $\lbrace X : \mathsf{L2CochainSpace} \thinspace \iota \thinspace g \rbrace$
 
-~~~lean
-theorem invariant_bump_statement_holds : CompactEigenclassPairingStatement := by
-~~~
+- $\lbrace c : \mathsf{Frm} \thinspace G \thinspace \mathsf{Gf} \thinspace \iota \rbrace$
+
+- $( h : \mathbf{N1} \thinspace g \thinspace X \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `IsL2ClassOfForm`.
+
+The conclusion is
+
+$$
+\forall \gamma \in \mathsf{latticeImage} \thinspace g , \forall x , c \thinspace ( \gamma \cdot x ) = c \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsL2ClassOfForm.inv
+    {X : L2CochainSpace ι g}
+    {c : Frm G Gf ι}
+    (h : IsL2ClassOfForm g X c) :
+    ∀ γ ∈ latticeImage g, ∀ x, c (γ * x) = c x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantCutoff"]
+    m1["UnitaryConjugation<br/>Invariant"]
+    m2["ThreeTermRecurrence"]
+    m3["Main"]
+    m4["CasimirKillsHarmonic"]
+    m5["SquareIntegrableClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BumpFunctions.InvariantCutoff](InvariantCutoff.lean) · [BumpFunctions.UnitaryConjugationInvariant](UnitaryConjugationInvariant.lean) · [CohomologyGL2.ThreeTermRecurrence](../../AutomorphicForms/CohomologyGL2/ThreeTermRecurrence.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean) · [RelativeLieCohomology.CasimirKillsHarmonic](../../RealGroups/RelativeLieCohomology/CasimirKillsHarmonic.lean) · [DeRhamCohomology.SquareIntegrableClasses](../../../../Reciprocity/RegularWeight/AutomorphicForms/DeRhamCohomology/SquareIntegrableClasses.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [BumpFunctions/InvariantCutoff](InvariantCutoff.lean) → [GroupCohomology/TwistedAcyclicity](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/GroupCohomology/TwistedAcyclicity.lean) |
 | RealGroups | 2 | [BumpFunctions/InvariantCutoff](InvariantCutoff.lean) → [RelativeLieCohomology/CasimirKillsHarmonic](../../RealGroups/RelativeLieCohomology/CasimirKillsHarmonic.lean) |
 | AutomorphicForms | 1 | [BumpFunctions/UnitaryConjugationInvariant](UnitaryConjugationInvariant.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

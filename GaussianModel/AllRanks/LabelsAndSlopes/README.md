@@ -16,17 +16,49 @@ One exit from this directory is [FibreMultiples](FibreMultiples.lean), imported 
 
 [LabelsAndSlopes/FibreMultiples](FibreMultiples.lean) → [HodgeSign/FibreProportionality](../HodgeSign/FibreProportionality.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FibreMultiples.lean](FibreMultiples.lean#L155) at line 155
+## Statement of `isTrivial_real`
 
-~~~lean
-theorem exists_cut (k : ℤ) : ∃ x : P → ℝ, Tame x ∧ (∀ p, U.IsSharp (chain p) → x p = U.cutTime k (chain p)) ∧
-~~~
+In this directory, [LabelsAndSlopes.Slope](Slope.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L29) at line 29
+- $\lbrace v : P \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem num_cuts [Fintype ι] (d : fieldLevel n ∣ M) (card : Fintype.card ι = frank n - 1) (cl : U.datum.Clean) (hD : U.Supports D) {f : Square n → ℂ}
-~~~
+The conclusion is
+
+$$
+U . \mathsf{IsTrivial} \thinspace v \leftrightarrow \mathsf{TrivialOn} \thinspace U \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTrivial_real
+    {v : P → ℝ} :
+    U.IsTrivial v ↔ TrivialOn U v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConcaveTimes"]
+    m1["Slope"]
+    m2["Constant"]
+    m3["DualLattices"]
+    m4["FibreMultiples"]
+    m5["VanishingRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LabelsAndSlopes.ConcaveTimes](ConcaveTimes.lean) · [LabelsAndSlopes.Slope](Slope.lean) · [LabelsAndSlopes.Constant](Constant.lean) · [LabelsAndSlopes.DualLattices](DualLattices.lean) · [LabelsAndSlopes.FibreMultiples](FibreMultiples.lean) · [LabelsAndSlopes.VanishingRelations](VanishingRelations.lean)
 
 ## Files here
 
@@ -86,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProducts | 4 | [LabelsAndSlopes/LatticeIntegrals](LatticeIntegrals.lean) → [Volume/OneFactor](../../TensorProducts/Volume/OneFactor.lean) |
 | FormsAsCovers | 2 | [LabelsAndSlopes/UnitMajorant](UnitMajorant.lean) → [Bands/EvenFourierTransform](../../FormsAsCovers/ShtukaGraph/Bands/EvenFourierTransform.lean) |
 | HodgeSign | 1 | [LabelsAndSlopes/FibreMultiples](FibreMultiples.lean) → [HodgeSign/FibreProportionality](../HodgeSign/FibreProportionality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

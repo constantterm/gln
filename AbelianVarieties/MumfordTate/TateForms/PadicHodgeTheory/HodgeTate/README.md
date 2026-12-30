@@ -16,17 +16,55 @@ One exit from this directory is [FiniteIndexFixer](FiniteIndexFixer.lean), impor
 
 [HodgeTate/FiniteIndexFixer](FiniteIndexFixer.lean) → [Assembly/Fields](../../../../PadicPeriodBound/SiegelFamilies/Assembly/Fields.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteIndexFixer.lean](FiniteIndexFixer.lean#L152) at line 152
+## Statement of `nonarchimedean_add_eq_left_of_lt₂`
 
-~~~lean
-theorem finiteIndex_fix (e : Qb →+* PadicAlgCl p) (F : IntermediateField ℚ ℂ)
-~~~
+In this directory, [HodgeTate.GaussNorm](GaussNorm.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaExtension.lean](InertiaExtension.lean#L259) at line 259
+- $( \mathsf{hv} : \mathbf{N1} \thinspace v )$
 
-~~~lean
-theorem Inert.extend {e : Qb →+* PadicAlgCl p} {σ : ℂ ≃+* ℂ} (h : Inert e σ) :
-~~~
+- $\lbrace x \thinspace y : F \rbrace$
+
+- $( h : v \thinspace y \lt v \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `IsNonarchimedean`.
+
+The conclusion is
+
+$$
+v \thinspace ( x + y ) = v \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonarchimedean_add_eq_left_of_lt₂
+    (hv : IsNonarchimedean v)
+    {x y : F}
+    (h : v y < v x) :
+    v (x + y) = v x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GaussNorm"]
+    m2["PeriodMatrixRank"]
+    m3["FiniteIndexFixer"]
+    m4["InertiaEigenvalue"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HodgeTate.Defs](Defs.lean) · [HodgeTate.GaussNorm](GaussNorm.lean) · [HodgeTate.PeriodMatrixRank](PeriodMatrixRank.lean) · [HodgeTate.FiniteIndexFixer](FiniteIndexFixer.lean) · [HodgeTate.InertiaEigenvalue](InertiaEigenvalue.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [HodgeTate/Defs](Defs.lean) → [ThetaSystems/SpanningSystem](../../AbelianVarieties/ThetaSystems/SpanningSystem.lean) |
 | AxSenTate | 2 | [HodgeTate/Defs](Defs.lean) → [AxSenTate/AxLemma](../AxSenTate/AxLemma.lean) |
 | ThetaModels | 2 | [HodgeTate/InertiaEigenvalue](InertiaEigenvalue.lean) → [ThetaModels/HodgeTateValue](../../../ThetaModels/HodgeTateValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

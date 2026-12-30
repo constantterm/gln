@@ -16,17 +16,52 @@ One exit from this directory is [Lemmas/Part28](Lemmas/Part28.lean), imported by
 
 [Lemmas/Part28](Lemmas/Part28.lean) → [Lemmas/Part03](../Part03/Lemmas/Part03.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part28.lean](Lemmas/Part28.lean#L56) at line 56
+## Statement of `exists_preimage_of_mem_fixedField`
 
-~~~lean
-theorem st_of (pc : ProPQuotientCocyclesPass) : ST := by
-~~~
+In this subtree, [Lemmas.Part02](Lemmas/Part02.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part24.lean](Lemmas/Part24.lean#L17) at line 17
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_finset_fixing_mem_openSubgroup₂ {X : Fr p} (M : Subfield X.T.KK) (O : OpenSubgroup X.P) (h : ∀ u, (∀ a ∈ M, X.T.af u a = a) → u ∈ O) : ∃ t : Finset X.T.KK, (∀ a ∈ t, a ∈ M) ∧ ∀ u, (∀ a ∈ …
-~~~
+- $( m : a \in \mathsf{fx} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace X . T . \mathsf{af} \thinspace U )$
+
+The conclusion is
+
+$$
+\exists b , \iota \thinspace b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_preimage_of_mem_fixedField
+    {a}
+    (m : a ∈ fx (Qb p) X.T.af U) :
+    ∃ b, ι b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Part02"]
+    m2["Part26"]
+    m3["Section02.Part01"]
+    m4["Lemmas.Part01"]
+    m5["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Part13.Basic](../Part13/Basic.lean) · [Lemmas.Part02](Lemmas/Part02.lean) · [Section12.Part26](../../../Curves/LemmasTwenty/Section12/Part26.lean) · [Section02.Part01](../../../Curves/LemmasTwenty/Section02/Part01.lean) · [Lemmas.Part01](Lemmas/Part01.lean) · [FirstLemmas.Part09](../Part24/FirstLemmas/Part09.lean)
 
 ## Subdirectories
 
@@ -57,5 +92,3 @@ theorem exists_finset_fixing_mem_openSubgroup₂ {X : Fr p} (M : Subfield X.T.KK
 | Part07 | 5 | [Lemmas/Part14](Lemmas/Part14.lean) → [Lemmas/Part15](../Part07/Lemmas/Part15.lean) |
 | Part13 | 5 | [Lemmas/Part15](Lemmas/Part15.lean) → [Lemmas/Part01](../Part13/Lemmas/Part01.lean) |
 | Part24 | 2 | [Lemmas/Part02](Lemmas/Part02.lean) → [FirstLemmas/Part09](../Part24/FirstLemmas/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

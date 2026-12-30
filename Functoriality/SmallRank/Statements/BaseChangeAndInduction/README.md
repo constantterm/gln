@@ -16,17 +16,49 @@ One exit from this directory is [ConverseTheorem](ConverseTheorem.lean), importe
 
 [BaseChangeAndInduction/ConverseTheorem](ConverseTheorem.lean) → [SolubleTransfers/TowerTransfers](../../AutomorphicForms/SolubleTransfers/TowerTransfers.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConverseTheorem.lean](ConverseTheorem.lean#L1411) at line 1411
+## Statement of `isobaricDual_singleton_iff`
 
-~~~lean
-theorem eta_cusp (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' d s σ η) (hd : d.Prime) : η.cusp.Unitary :=
-~~~
+In this directory, [BaseChangeAndInduction.Global](Global.lean#L532) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L645) at line 645
+- $( a \thinspace b : \mathsf{CF} \thinspace k )$
 
-~~~lean
-theorem isobaricStrongMultiplicityOne_of_partialL_global (hP : RankinSelbergTheory.Part) (hG : Glob) : UnitaryIsobaricStrongMultiplicityOne := UnitarityOfLifts.isobaricStrongMultiplicityOne_of_partialL …
-~~~
+The conclusion is
+
+$$
+\mathsf{dualI} \thinspace \lbrace a \rbrace = \lbrace b \rbrace \leftrightarrow D \thinspace a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isobaricDual_singleton_iff
+    (a b : CF k) :
+    dualI {a} = {b} ↔ D a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacter"]
+    m1["Global"]
+    m2["NormLift"]
+    m3["Basic"]
+    m4["ConverseTheorem"]
+    m5["Unitarity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinMap.HeckeCharacter](../../ClassFieldTheory/ArtinMap/HeckeCharacter.lean) · [BaseChangeAndInduction.Global](Global.lean) · [BaseChangeGL1.NormLift](../../AutomorphicForms/BaseChangeGL1/NormLift.lean) · [TensorProduct.Basic](../../AutomorphicForms/TensorProduct/Basic.lean) · [BaseChangeAndInduction.ConverseTheorem](ConverseTheorem.lean) · [BaseChangeAndInduction.Unitarity](Unitarity.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 12 | [BaseChangeAndInduction/ConverseTheorem](ConverseTheorem.lean) → [SolubleArtin/MonomialOrbits](../../GaloisRepresentations/SolubleArtin/MonomialOrbits.lean) |
 | PadicGroups | 8 | [BaseChangeAndInduction/ConverseTheorem](ConverseTheorem.lean) → [TameDivisionAlgebra/ReducedNormTwist](../../PadicGroups/TameDivisionAlgebra/ReducedNormTwist.lean) |
 | RealGroups | 5 | [BaseChangeAndInduction/ConverseTheorem](ConverseTheorem.lean) → [ArchimedeanTransfer/TwoTwists](../../RealGroups/ArchimedeanTransfer/TwoTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

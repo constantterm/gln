@@ -16,17 +16,45 @@ One exit from this directory is [LatticeTreeOrbital](LatticeTreeOrbital.lean), i
 
 [LocalHecke/LatticeTreeOrbital](LatticeTreeOrbital.lean) → [CerednikDrinfeld/FormalUpperHalfPlaneCharts](../CerednikDrinfeld/FormalUpperHalfPlaneCharts.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeTreeOrbital.lean](LatticeTreeOrbital.lean#L2268) at line 2268
+## Statement of `galVec_zero`
 
-~~~lean
-theorem dvd_of_twistedLatticeMap_map_interLattice_eq_self [IsFractionRing R K]
-~~~
+In this directory, [LocalHecke.LatticeTreeOrbital](LatticeTreeOrbital.lean#L1120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCosetSystem.lean](HeckeCosetSystem.lean#L127) at line 127
+- $( \sigma : \mathsf{IntegralAut} \thinspace R \thinspace K )$
 
-~~~lean
-theorem IsHeckeCosetSystem.measurableSet_doubleCoset {ι : Type*} [Fintype ι] {reps : ι → G}
-~~~
+The conclusion is
+
+$$
+\mathsf{galVec} \thinspace \sigma \thinspace ( 0 : \mathsf{Fin} \thinspace 2 \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galVec_zero
+    (σ : IntegralAut R K) :
+    galVec σ (0 : Fin 2 → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTreeOrbital"]
+    m1["FormalUpper<br/>HalfPlaneCharts"]
+    m2["BruhatTitsTree"]
+    m3["SchemeNilpotentPoints"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[LocalHecke.LatticeTreeOrbital](LatticeTreeOrbital.lean) · [CerednikDrinfeld.FormalUpperHalfPlaneCharts](../CerednikDrinfeld/FormalUpperHalfPlaneCharts.lean) · [CerednikDrinfeld.BruhatTitsTree](../CerednikDrinfeld/BruhatTitsTree.lean) · [CerednikDrinfeld.SchemeNilpotentPoints](../CerednikDrinfeld/SchemeNilpotentPoints.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForm | 2 | [LocalHecke/HeckeCosetSystem](HeckeCosetSystem.lean) → [AutomorphicForm/SmoothCuspRealization](../AutomorphicForm/SmoothCuspRealization.lean) |
 | CerednikDrinfeld | 2 | [LocalHecke/LatticeTreeOrbital](LatticeTreeOrbital.lean) → [CerednikDrinfeld/FormalUpperHalfPlaneCharts](../CerednikDrinfeld/FormalUpperHalfPlaneCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [AffineSpace](AffineSpace.lean), imported by [Al
 
 [ProperBaseChange/AffineSpace](AffineSpace.lean) → [MultiplicativeGroup/Main](../../../../Results/AllFields/MultiplicativeGroup/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffineSpace.lean](AffineSpace.lean#L674) at line 674
+## Statement of `pi_unit_idem`
 
-~~~lean
-theorem gen_A1 {A : Type} [CommRing A] {T : SmallScheme₂} {f : T ⟶ Sp A} {t : Γ(T, ⊤)} (h : IsAffineLineOver f t)
-~~~
+In this directory, [ProperBaseChange.Main](Main.lean#L215) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L2005) at line 2005
+- $( a : \forall i , K \thinspace i )$
 
-~~~lean
-theorem properBaseChange_of_isProj {n : ℕ} [Tor Λ n] {R : Type} [CommRing R] (h : IsUnit (n : R)) {f : X ⟶ Sp R} (hf : IsProj f) :
-~~~
+Here $\mathbf{N1}$ denotes `IsIdempotentElem`.
+
+The conclusion is
+
+$$
+\exists u \thinspace e : ( \forall i , K \thinspace i ) , \mathsf{IsUnit} \thinspace u \land \mathbf{N1} \thinspace e \land a = u \cdot e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_unit_idem
+    (a : ∀ i, K i) :
+    ∃ u e : (∀ i, K i), IsUnit u ∧ IsIdempotentElem e ∧ a = u * e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineSpace"]
+    m1["Main"]
+    m2["ConstantSheafRestriction"]
+    m3["FieldExtensionLimit"]
+    m4["ProperBaseChange"]
+    m5["Specialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProperBaseChange.AffineSpace](AffineSpace.lean) · [ProperBaseChange.Main](Main.lean) · [ProperBaseChange.ConstantSheafRestriction](ConstantSheafRestriction.lean) · [ProperBaseChange.FieldExtensionLimit](FieldExtensionLimit.lean) · [SmoothProper.ProperBaseChange](../../../../Results/Clauses/EtaleCohomology/SmoothProper/ProperBaseChange.lean) · [CohomologyOfPairs.Specialisation](../../../../Results/AllFields/CohomologyOfPairs/Specialisation.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlowupTowers | 8 | [ProperBaseChange/AffineSpace](AffineSpace.lean) → [BlowupTowers/Statements](../BlowupTowers/Statements.lean) |
 | HeckeOperatorsOnStrata | 7 | [ProperBaseChange/AffineSpace](AffineSpace.lean) → [HeckeOperatorsOnStrata/Localisation](../HeckeOperatorsOnStrata/Localisation.lean) |
 | Duality | 6 | [ProperBaseChange/FieldExtensionLimit](FieldExtensionLimit.lean) → [Duality/AffineSpaceOverLine](../Duality/AffineSpaceOverLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

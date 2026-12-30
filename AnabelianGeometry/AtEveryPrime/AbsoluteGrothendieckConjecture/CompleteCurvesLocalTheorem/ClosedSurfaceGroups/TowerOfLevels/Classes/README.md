@@ -16,17 +16,49 @@ One exit from this directory is [CofinalLevels](CofinalLevels.lean), imported by
 
 [Classes/CofinalLevels](CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) → … 7 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [CofinalLevels.lean](CofinalLevels.lean#L74) at line 74
+## Statement of `et_add_atEveryPrime`
 
-~~~lean
-theorem cofinalLevels_of_cuspStatement_atEveryPrime (hC : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.CuspStatementAtEveryPrime p) : Cof_Of_atEveryPrime p := by
-~~~
+In this directory, [Classes.ClassStabiliser](ClassStabiliser.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodMapRank.lean](PeriodMapRank.lean#L13) at line 13
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem exists_linearIndependent_periods₂_atEveryPrime (hH : EtaExistsUnique p) (hC : ClassesOfPointAtEveryPrime p) {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (hl : z.Level)
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem et_add_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal<br/>Theorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser"]
+    m2["Notation"]
+    m3["StepClusters"]
+    m4["EtaClosed"]
+    m5["PairsTwistedInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.ClassStabiliser](../../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Classes/ClassStabiliser.lean) · [Classes.ClassStabiliser](ClassStabiliser.lean) · [Statements.Notation](../Statements/Notation.lean) · [Classes.StepClusters](StepClusters.lean) · [Visibility.EtaClosed](../Visibility/EtaClosed.lean) · [Visibility.PairsTwistedInvariants](../Visibility/PairsTwistedInvariants.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionBlock | 2 | [Classes/BasisMultiplicityAction](BasisMultiplicityAction.lean) → [SectionBlock/SolutionAndEigensection](../../SectionBlock/SolutionAndEigensection.lean) |
 | UniversalNorms | 2 | [Classes/CofinalLevels](CofinalLevels.lean) → [UniversalNorms/CofinalityAndRank](../../UniversalNorms/CofinalityAndRank.lean) |
 | CrossedProducts | 1 | [Classes/LatticeConjugation](LatticeConjugation.lean) → [Notation/Part02](../../../CrossedProducts/Notation/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

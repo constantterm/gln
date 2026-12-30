@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientIdeal](CoefficientIdeal.lean), impor
 
 [ZeroScheme/CoefficientIdeal](CoefficientIdeal.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../../AbelianVarieties/LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientIdeal.lean](CoefficientIdeal.lean#L484) at line 484
+## Statement of `P_comap`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-~~~
+In this directory, [ZeroScheme.CoefficientIdeal](CoefficientIdeal.lean#L382) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameOffSupport.lean](FrameOffSupport.lean#L216) at line 216
+- $( j : \mathsf{Idx} \thinspace M )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
-~~~
+The conclusion is
+
+$$
+( P \thinspace s \thinspace \mathsf{hM} ) . \mathsf{comap} \thinspace j . 1 . 1 . \iota = \mathsf{piece} \thinspace s \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma P_comap
+    (j : Idx M) :
+    (P s hM).comap j.1.1.ι = piece s j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionZeroScheme"]
+    m1["CoefficientIdeal"]
+    m2["OpenCommand"]
+    m3["ComapAffineIdeal"]
+    m4["FrameOffSupport"]
+    m5["GenericPointNotInSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheavesOfModules.SectionZeroScheme](../../../Definitions/SheavesOfModules/SectionZeroScheme.lean) · [ZeroScheme.CoefficientIdeal](CoefficientIdeal.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [IdealSheaves.ComapAffineIdeal](../IdealSheaves/ComapAffineIdeal.lean) · [ZeroScheme.FrameOffSupport](FrameOffSupport.lean) · [ZeroScheme.GenericPointNotInSupport](GenericPointNotInSupport.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [ZeroScheme/GenericPointNotInSupportMonoidal](GenericPointNotInSupportMonoidal.lean) → [VersalFamily/LefschetzPoints](../../../../../Motives/AbelianVarieties/ClassicalResults/Families/VersalFamily/LefschetzPoints.lean) |
 | InvertibleSheafSections | 2 | [ZeroScheme/CoefficientIdealMonoidal](CoefficientIdealMonoidal.lean) → [InvertibleSheafSections/NonvanishingAtPoint](../InvertibleSheafSections/NonvanishingAtPoint.lean) |
 | EulerCharacteristic | 1 | [ZeroScheme/FrameOffSupport](FrameOffSupport.lean) → [EulerCharacteristic/TwistDegreeBound](../EulerCharacteristic/TwistDegreeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

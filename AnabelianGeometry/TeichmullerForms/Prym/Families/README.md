@@ -16,17 +16,47 @@ One exit from this directory is [BilinearRelations](BilinearRelations.lean), imp
 
 [Families/BilinearRelations](BilinearRelations.lean) → [Prym/Families](../Families.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BilinearRelations.lean](BilinearRelations.lean#L185) at line 185
+## Statement of `exists_lift`
 
-~~~lean
-theorem exists_isPrymBasis (hW : W.IsStable g Δ) (hΔ : Δ.Separable) {C : GaloisCurve ℂ g G} (j : C.Presentation W) :
-~~~
+In this directory, [Families.Normalisation](Normalisation.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyTransport.lean](CohomologyTransport.lean#L25) at line 25
+- $( \mathsf{hf} : \forall P , \mathsf{IsEtale} \thinspace \Delta \thinspace j . x \thinspace P \to f \in P . \mathsf{stalk} \thinspace 0 )$
 
-~~~lean
-theorem nonempty_transport (hW : W.IsAdmissible Δ) (ht : ∀ a, AnalyticAt ℂ (fun z => t z a) z₀) :
-~~~
+The conclusion is
+
+$$
+\exists u , \mathsf{lift} \thinspace h \thinspace u = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lift
+    (hf : ∀ P, IsEtale Δ j.x P → f ∈ P.stalk 0) :
+    ∃ u, lift h u = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Atlas"]
+    m1["Normalisation"]
+    m2["Global"]
+    m3["NodalFibre"]
+    m4["HodgeDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.Atlas](Atlas.lean) · [Families.Normalisation](Normalisation.lean) · [Nodal.Global](../../Moduli/Nodal/Global.lean) · [Moduli.NodalFibre](../../Moduli/NodalFibre.lean) · [Families.HodgeDecomposition](HodgeDecomposition.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families.lean | 2 | [Families/BilinearRelations](BilinearRelations.lean) → [Prym/Families](../Families.lean) |
 | Hecke | 1 | [Families/Sections](Sections.lean) → [AbelPrym/Charts](../../Hecke/AbelPrym/Charts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

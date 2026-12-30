@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TensorInduction/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L47) at line 47
+## Statement of `mem_translateFinsetZMod`
 
-~~~lean
-theorem trivial_module_mem_thick_class : Ten_Cut p := by
-~~~
+In this directory, [TensorInduction.ProjectorNormCriterion](ProjectorNormCriterion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialModule.lean](TrivialModule.lean#L26) at line 26
+- $( c \thinspace a : \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem trivial_mem_thick_class_of_tensorInducedRep (hU : IsOpen (U : Set G)) (T : ModuleClass p G) (hT : Thick p U F.x T)
-~~~
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+Here $\mathbf{N1}$ denotes `translateFinsetZMod`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N1} \thinspace c \thinspace S \leftrightarrow a - c \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_translateFinsetZMod
+    (c a : ZMod p)
+    (S : Finset (ZMod p)) :
+    a ∈ translateFinsetZMod c S ↔ a - c ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterCocycle"]
+    m1["ProjectorNormCriterion"]
+    m2["SurfaceQuotientGroups"]
+    m3["OrbitNormCriterion"]
+    m4["FlagProjectors"]
+    m5["Filtration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TensorInduction.CharacterCocycle](CharacterCocycle.lean) · [TensorInduction.ProjectorNormCriterion](ProjectorNormCriterion.lean) · [UniformWeights.SurfaceQuotientGroups](../SurfaceQuotientGroups.lean) · [TensorInduction.OrbitNormCriterion](OrbitNormCriterion.lean) · [TensorInduction.FlagProjectors](FlagProjectors.lean) · [TensorInduction.Filtration](Filtration.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TensorInductionCapping.lean | 1 | [TensorInduction/Main](Main.lean) → [UniformWeights/TensorInductionCapping](../TensorInductionCapping.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

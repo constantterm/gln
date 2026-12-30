@@ -16,17 +16,55 @@ One exit from this directory is [TraitValuationRing](TraitValuationRing.lean), i
 
 [NearbyCycles/TraitValuationRing](TraitValuationRing.lean) → [EichlerShimura/EquivariantPieces](../EichlerShimura/EquivariantPieces.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraitValuationRing.lean](TraitValuationRing.lean#L1380) at line 1380
+## Statement of `cs_lim`
 
-~~~lean
-theorem chartPushforwardStalkColimit_of_localProperty (Λ : Type) [CommRing Λ] (l : ℕ) (hK : NaiveChartFamilyLocalProperty Λ l) : ChartPushforwardStalkColimit Λ l := by
-~~~
+In this directory, [NearbyCycles.CartesianLocalisations](CartesianLocalisations.lean#L807) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricPointStalks.lean](GeometricPointStalks.lean#L899) at line 899
+- $( c : \mathbb{Q} )$
 
-~~~lean
-theorem stalkColimitOfSystem_of_charts (hS : StalkwiseColimitIsGlobal Λ) (hP : PieceCalculus Λ) (hM : ModelProperties Λ l) (hO : ModificationOverProperties Λ l) (hC : ChartV Λ l)
-~~~
+- $( \varepsilon : \mathbb{Q} )$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{N} , c / ( m + 1 ) \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cs_lim
+    (c : ℚ)
+    (ε : ℚ)
+    (hε : 0 < ε) :
+    ∃ m : ℕ, c / (m + 1) < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModelsAndPoints"]
+    m1["CartesianLocalisations"]
+    m2["Localisation"]
+    m3["QuasiFinite<br/>GenericSplitting"]
+    m4["GaussValuation"]
+    m5["SupportFactorisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NearbyCycleOperators.ModelsAndPoints](../NearbyCycleOperators/ModelsAndPoints.lean) · [NearbyCycles.CartesianLocalisations](CartesianLocalisations.lean) · [HeckeOperatorsOnStrata.Localisation](../../../../Functoriality/SmallRank/EtaleCohomology/HeckeOperatorsOnStrata/Localisation.lean) · [Duality.QuasiFiniteGenericSplitting](../../../../Functoriality/SmallRank/EtaleCohomology/Duality/QuasiFiniteGenericSplitting.lean) · [NearbyCycles.GaussValuation](GaussValuation.lean) · [NearbyCycles.SupportFactorisation](SupportFactorisation.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Correspondences | 2 | [NearbyCycles/NullstellensatzPoint](NullstellensatzPoint.lean) → [Correspondences/CartesianArrows](../Correspondences/CartesianArrows.lean) |
 | EichlerShimura | 2 | [NearbyCycles/TraitValuationRing](TraitValuationRing.lean) → [EichlerShimura/EquivariantPieces](../EichlerShimura/EquivariantPieces.lean) |
 | Schemes | 2 | [NearbyCycles/GeometricPointStalks](GeometricPointStalks.lean) → [SmoothSchemes/TorsionFreeChart](../../Schemes/SmoothSchemes/TorsionFreeChart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

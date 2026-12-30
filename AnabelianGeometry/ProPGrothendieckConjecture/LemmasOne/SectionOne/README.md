@@ -16,17 +16,52 @@ One exit from this directory is [Part04](Part04.lean), imported by [LemmasOne/Se
 
 [SectionOne/Part04](Part04.lean) → [SectionNine/Part05](../SectionNine/Part05.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L10) at line 10
+## Statement of `exists_system_level_zero_eq`
 
-~~~lean
-def HasRationalLatticeLogarithms : Prop := (∃ n u u' N, IsRationalDualBasisFamily (n := n) M k τ a u u' N) ∧ finrank ℚ_[l] V = 2 * n ∧ (∀ σ, IsIsometryFixingField k σ → algebraMap _ ℂ_[l] (g σ).det = ch…
-~~~
+In this directory, [SectionOne.Part08](Part08.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part09.lean](Part09.lean#L60) at line 60
+- $\lbrace g : E . C . \mathsf{toCe} . Q \rbrace$
 
-~~~lean
-theorem cover_logarithm_takes_small_values : SecondAuxCondition₂ := by
-~~~
+- $( \mathsf{hg} : g \in E . C . \mathsf{toCe} . G \thinspace 1 )$
+
+The conclusion is
+
+$$
+\exists z : E . \mathsf{toSv} . Z , E . \mathsf{toSv} . \mathsf{at} \thinspace z \thinspace 0 = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_system_level_zero_eq
+    {g : E.C.toCe.Q}
+    (hg : g ∈ E.C.toCe.G 1) :
+    ∃ z : E.toSv.Z, E.toSv.at z 0 = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part08"]
+    m2["Lemmas"]
+    m3["Part09"]
+    m4["Part07"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionOne.Part03](Part03.lean) · [SectionOne.Part08](Part08.lean) · [CyclotomicCharacter.Lemmas](../../AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) · [SectionOne.Part09](Part09.lean) · [SectionThree.Part07](../SectionThree/Part07.lean) · [SectionFour.Part02](../SectionFour/Part02.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionThree | 4 | [SectionOne/Part04](Part04.lean) → [SectionThree/Part01](../SectionThree/Part01.lean) |
 | SectionFive | 3 | [SectionOne/Part01](Part01.lean) → [SectionFive/Part05](../SectionFive/Part05.lean) |
 | SectionSeven | 3 | [SectionOne/Part03](Part03.lean) → [SectionSeven/Part06](../SectionSeven/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

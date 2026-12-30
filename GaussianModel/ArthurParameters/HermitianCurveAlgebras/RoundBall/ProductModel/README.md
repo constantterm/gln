@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [HermitianCurveAl
 
 [ProductModel/Main](Main.lean) → [RoundBall/Main](../Main.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L179) at line 179
+## Statement of `exists_order`
 
-~~~lean
-theorem Round.exists_model (k : Type) [Field k] [IsAlgClosed k] (p : ℕ) [hp : Fact p.Prime] [CharP k p] (e κ : ℕ) (h : 3 ≤ p ^ e) :
-~~~
+In this directory, [ProductModel.CurveFunctions](CurveFunctions.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusSplittings.lean](FrobeniusSplittings.lean#L140) at line 140
+- $( n : f \ne 0 )$
 
-~~~lean
-theorem nonempty_maps (B : Herm.Coords k q) (hB : B.Bounded b) {e : ℕ} (he : p ^ e = q ^ 2) (n : p ≠ 0) (le : e * κ ≤ b) : Nonempty (C.Maps b) := by
-~~~
+The conclusion is
+
+$$
+\exists j , f \notin C . F \thinspace j \land f \in C . F \thinspace ( j + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_order
+    (n : f ≠ 0) :
+    ∃ j, f ∉ C.F j ∧ f ∈ C.F (j + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graph"]
+    m1["CurveFunctions"]
+    m2["Infinity"]
+    m3["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProductModel.Graph](Graph.lean) · [ProductModel.CurveFunctions](CurveFunctions.lean) · [ProductModel.Infinity](Infinity.lean) · [ProductModel.Product](Product.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ProductModel/Main](Main.lean) → [RoundBall/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

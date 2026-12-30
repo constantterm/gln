@@ -16,17 +16,47 @@ One exit from this directory is [MainTheorems/AllTheoremsAndComplements](MainThe
 
 [MainTheorems/AllTheoremsAndComplements](MainTheorems/AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightMonodromy/AllPrimes.lean](WeightMonodromy/AllPrimes.lean#L10) at line 10
+## Statement of `NS_C_eq_zero`
 
-~~~lean
-theorem whole : OverPAdicFields ∧ JannsenOverPAdicFields ∧ PureAtAllPlaces ∧ JannsenOverNumberFields ∧
-~~~
+In this subtree, [WeightMonodromy.JannsenPadicFields](WeightMonodromy/JannsenPadicFields.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorems/PeriodRingsAndGalois.lean](MainTheorems/PeriodRingsAndGalois.lean#L8) at line 8
+- $( z : \mathsf{Bcris} \thinspace p )$
 
-~~~lean
-theorem ReciprocityAllWeights.MainTheorems₅.galois : (GlobalDeRham.ArithmeticRepresentationsAreDeRham ∧ ReciprocityAllWeights.WeightMonodromy₂.WeightMonodromy ∧ ReciprocityAllWeights.CorrespondenceIsUni…
-~~~
+The conclusion is
+
+$$
+\mathsf{BstMonodromy} \thinspace ( \mathsf{Polynomial} . C \thinspace z ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NS_C_eq_zero
+    (z : Bcris p) :
+    BstMonodromy (Polynomial.C z) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PurityInvariance"]
+    m1["JannsenPadicFields"]
+    m2["JannsenWeight<br/>Monodromy.Statement"]
+    m3["DeRhamComparison.<br/>Statement"]
+    m4["JannsenFromDeRham"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JannsenWeightMonodromy.PurityInvariance](../PadicHodgeTheory/JannsenWeightMonodromy/PurityInvariance.lean) · [WeightMonodromy.JannsenPadicFields](WeightMonodromy/JannsenPadicFields.lean) · [JannsenWeightMonodromy.Statement](../PadicHodgeTheory/JannsenWeightMonodromy/Statement.lean) · [DeRhamComparison.Statement](../PadicHodgeTheory/DeRhamComparison/Statement.lean) · [WeightMonodromy.JannsenFromDeRham](WeightMonodromy/JannsenFromDeRham.lean)
 
 ## Subdirectories
 
@@ -57,5 +87,3 @@ theorem ReciprocityAllWeights.MainTheorems₅.galois : (GlobalDeRham.ArithmeticR
 | GaussianModel | 2 | [MainTheorems/AllTheoremsAndComplements](MainTheorems/AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) |
 | AutomorphicForms | 1 | [MainTheorems/BaseHypothesesProof](MainTheorems/BaseHypothesesProof.lean) → [AdmissibleFields/HypothesisClasses](../AutomorphicForms/AdmissibleFields/HypothesisClasses.lean) |
 | PadicHodgeTheory | 1 | [WeightMonodromy/JannsenFromDeRham](WeightMonodromy/JannsenFromDeRham.lean) → [JannsenWeightMonodromy/Main](../PadicHodgeTheory/JannsenWeightMonodromy/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

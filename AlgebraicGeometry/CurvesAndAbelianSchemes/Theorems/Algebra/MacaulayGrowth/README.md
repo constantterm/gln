@@ -16,17 +16,47 @@ One exit from this directory is [MacaulayBound](MacaulayBound.lean), imported by
 
 [MacaulayGrowth/MacaulayBound](MacaulayBound.lean) → [HilbertFunctor/PointOfProjectivePieces](../../ModuliSpaces/HilbertFunctor/PointOfProjectivePieces.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MacaulayBound.lean](MacaulayBound.lean#L1316) at line 1316
+## Statement of `choose_le_iff`
 
-~~~lean
-theorem MvPolynomial.finrank_piece_succ_le_macaulayPow
-~~~
+In this directory, [MacaulayGrowth.MacaulayPowerStrictMono](MacaulayPowerStrictMono.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericLinearFormRegular.lean](GenericLinearFormRegular.lean#L1665) at line 1665
+- $( d \thinspace a \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem MvPolynomial.exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
-~~~
+The conclusion is
+
+$$
+k . \mathsf{choose} \thinspace ( d + 1 ) \le a \leftrightarrow k \le \mathsf{top} \thinspace d \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem choose_le_iff
+    (d a k : ℕ) :
+    k.choose (d + 1) ≤ a ↔ k ≤ top d a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["MacaulayPowerStrictMono"]
+    m2["MacaulayPower"]
+    m3["UniformHilbert<br/>PolynomialBound"]
+    m4["LinearSection<br/>MaximalGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [MacaulayGrowth.MacaulayPowerStrictMono](MacaulayPowerStrictMono.lean) · [CommutativeAlgebra.MacaulayPower](../../../Definitions/CommutativeAlgebra/MacaulayPower.lean) · [HilbertFunctor.UniformHilbertPolynomialBound](../../ModuliSpaces/HilbertFunctor/UniformHilbertPolynomialBound.lean) · [ProjectiveSpace.LinearSectionMaximalGrowth](../../Schemes/ProjectiveSpace/LinearSectionMaximalGrowth.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 23 | [MacaulayGrowth/GenericLinearFormRegular](GenericLinearFormRegular.lean) → [HilbertFunctor/PointOfProjectivePieces](../../ModuliSpaces/HilbertFunctor/PointOfProjectivePieces.lean) |
 | Schemes | 5 | [MacaulayGrowth/GenericLinearFormHyperplaneSection](GenericLinearFormHyperplaneSection.lean) → [ProjectiveSpace/LinearSectionMaximalGrowth](../../Schemes/ProjectiveSpace/LinearSectionMaximalGrowth.lean) |
 | AbelianVarieties | 1 | [MacaulayGrowth/HilbertFunctionPolynomialBound](HilbertFunctionPolynomialBound.lean) → [FramedPolarised/QuasiProjectiveRepresentability](../../AbelianVarieties/FramedPolarised/QuasiProjectiveRepresentability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

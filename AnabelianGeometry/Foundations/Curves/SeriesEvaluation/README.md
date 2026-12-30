@@ -16,17 +16,56 @@ One exit from this directory is [ValuesAtPlace](ValuesAtPlace.lean), imported by
 
 [SeriesEvaluation/ValuesAtPlace](ValuesAtPlace.lean) → [WeilBound/PoleOrderBasis](../WeilBound/PoleOrderBasis.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuesAtPlace.lean](ValuesAtPlace.lean#L102) at line 102
+## Statement of `ev_eq`
 
-~~~lean
-theorem ser_prod {ι : Type} (s : Finset ι) {V : HPlace k F} {T : F} (hT : V.1.valuation T ≤ 1)
-~~~
+In this directory, [SeriesEvaluation.ValuesAtPlace](ValuesAtPlace.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $\lbrace V : \mathsf{HPlace} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem hEv_holds : EvaluatedDetNeZero := by
-~~~
+- $\lbrace f : F \rbrace$
+
+- $\lbrace c : k \rbrace$
+
+- $( \mathsf{hc} : \mathsf{HValAt} \thinspace V \thinspace f \thinspace c )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace V \thinspace f = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_eq
+    {V : HPlace k F}
+    {f : F}
+    {c : k}
+    (hc : HValAt V f c) :
+    ev V f = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniformizerSeries"]
+    m1["ValuesAtPlace"]
+    m2["InductionStep"]
+    m3["PoleOrderBasis"]
+    m4["PoleNumbers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SeriesEvaluation.UniformizerSeries](UniformizerSeries.lean) · [SeriesEvaluation.ValuesAtPlace](ValuesAtPlace.lean) · [SeriesEvaluation.InductionStep](InductionStep.lean) · [WeilBound.PoleOrderBasis](../WeilBound/PoleOrderBasis.lean) · [LabelledCurves.PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaSetProper | 2 | [SeriesEvaluation/Main](Main.lean) → [ThetaSetProper/Main](../ThetaSetProper/Main.lean) |
 | ModuliSpaces | 1 | [SeriesEvaluation/ValuesAtPlace](ValuesAtPlace.lean) → [LabelledCurves/PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) |
 | WeilBound | 1 | [SeriesEvaluation/ValuesAtPlace](ValuesAtPlace.lean) → [WeilBound/PoleOrderBasis](../WeilBound/PoleOrderBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

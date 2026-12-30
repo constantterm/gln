@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Rank/Main](Main.lean) → [Bound/Main](../Main.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `LiftsTranslations.exists_equiv`
 
-~~~lean
-theorem rankLE : RankLE := by
-~~~
+In this directory, [Rank.Coordinates](Coordinates.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Data.lean](Data.lean#L52) at line 52
+- $[ \mathsf{Finite} \thinspace M ]$
 
-~~~lean
-theorem nonempty_chainData_of_adapted {T : Trn s.π s.lam ϱ} {χ : s.Cut} (kf : s.Kf) (spt : T.Spt χ)
-~~~
+- $\lbrace F : M \to N \rbrace$
+
+- $( h : \mathbf{N1} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `LiftsTranslations`.
+
+The conclusion is
+
+$$
+\exists ( m : \mathbb{N} ) \thinspace ( E : M \simeq N \times \mathsf{Fin} \thinspace ( m + 1 ) ) , \forall z , ( E \thinspace z ) . 1 = F \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LiftsTranslations.exists_equiv
+    [Finite M]
+    {F : M → N}
+    (h : LiftsTranslations F) :
+    ∃ (m : ℕ) (E : M ≃ N × Fin (m + 1)), ∀ z, (E z).1 = F z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Level"]
+    m2["Turn"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Rank.Coordinates](Coordinates.lean) · [Rank.Level](Level.lean) · [Rank.Turn](Turn.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Rank/Main](Main.lean) → [Bound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

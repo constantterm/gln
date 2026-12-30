@@ -16,17 +16,47 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [Lift/Ade
 
 [Orbit/Diagonal](Diagonal.lean) → [Adelic/ReductionModuloPrime](../../../Lift/Adelic/ReductionModuloPrime.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L94) at line 94
+## Statement of `orbitMap_mono`
 
-~~~lean
-theorem hasOrbit_diagonal (base : HasOrbit (S.line δ π) ![0, 1]) :
-~~~
+In this directory, [Orbit.Grading](Grading.lean#L224) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scalars.lean](Scalars.lean#L130) at line 130
+- $( \mathsf{le} : x \le y )$
 
-~~~lean
-theorem IsTeichmullerAction.image_le {φ} (h : IsTeichmullerAction φ) {A B}
-~~~
+The conclusion is
+
+$$
+N \thinspace w \thinspace t \thinspace x \le N \thinspace w \thinspace t \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orbitMap_mono
+    (le : x ≤ y) :
+    N w t x ≤ N w t y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting"]
+    m1["Grading"]
+    m2["Vector"]
+    m3["Characters"]
+    m4["Lines"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Orbit.Splitting](Splitting.lean) · [Orbit.Grading](Grading.lean) · [SpectralMeasure.Vector](../Vector.lean) · [Family.Characters](../../Family/Characters.lean) · [Orbit.Lines](Lines.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittVanishing | 3 | [Orbit/Scalars](Scalars.lean) → [WittAction/BlockSplitting](../../../WittVanishing/JetDuality/WittAction/BlockSplitting.lean) |
 | JetCurve.lean | 1 | [Orbit/Scalars](Scalars.lean) → [SpectralMeasure/JetCurve](../JetCurve.lean) |
 | Lift | 1 | [Orbit/Diagonal](Diagonal.lean) → [Adelic/ReductionModuloPrime](../../../Lift/Adelic/ReductionModuloPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

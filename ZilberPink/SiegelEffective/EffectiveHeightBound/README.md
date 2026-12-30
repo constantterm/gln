@@ -16,17 +16,47 @@ One exit from this directory is [PowerBounds](PowerBounds.lean), imported by [Zi
 
 [EffectiveHeightBound/PowerBounds](PowerBounds.lean) → [SiegelEffective/Monotonicity](../Monotonicity.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PowerBounds.lean](PowerBounds.lean#L67) at line 67
+## Statement of `ex`
 
-~~~lean
-theorem HeightBoundAt.mono (h : HeightBoundAt g M c) (hc : c ≤ c') : HeightBoundAt g M c' := fun τ k N h1 h2 => by
-~~~
+In this directory, [EffectiveHeightBound.PowerBounds](PowerBounds.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L856) at line 856
+- $( h : \mathsf{BoundedByPower} \thinspace c \thinspace f )$
 
-~~~lean
-theorem deg_n (smk : MarkingOfThetaConjugate) (aut : F.ComplexAutomorphismExtension₂) (t0 : ThetaCharacteristicShift) : EffectiveDegreeBound := by
-~~~
+The conclusion is
+
+$$
+\exists c^{\prime} , c^{\prime} = c \land \forall X : \mathbb{N} , 2 \le X \to f \thinspace X \le X^{c^{\prime}}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex
+    (h : BoundedByPower c f) :
+    ∃ c', c' = c ∧ ∀ X : ℕ, 2 ≤ X → f X ≤ X ^ c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleBounds"]
+    m1["PowerBounds"]
+    m2["Part01"]
+    m3["Part03"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EffectiveHeightGeometry.ScaleBounds](../EffectiveHeightGeometry/ScaleBounds.lean) · [EffectiveHeightBound.PowerBounds](PowerBounds.lean) · [EffectiveHeightBound.Part01](Part01.lean) · [EffectiveHeightBound.Part03](Part03.lean) · [EffectiveHeightBound.Part02](Part02.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaEquations | 2 | [EffectiveHeightBound/Part01](Part01.lean) → [ThetaEquations/CuttingOutMain](../ThetaEquations/CuttingOutMain.lean) |
 | Assembly | 1 | [EffectiveHeightBound/Main](Main.lean) → [Assembly/ConditionalBound](../Assembly/ConditionalBound.lean) |
 | Monotonicity.lean | 1 | [EffectiveHeightBound/PowerBounds](PowerBounds.lean) → [SiegelEffective/Monotonicity](../Monotonicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

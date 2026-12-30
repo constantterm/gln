@@ -16,17 +16,49 @@ One exit from this directory is [Results](Results.lean), imported by [Specialisa
 
 [GenericMaps/Results](Results.lean) → [Points/Main](../../Specialisation/Points/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L99) at line 99
+## Statement of `across_iff`
 
-~~~lean
-theorem CField.serves (E : Type) [CField E] : (Const.incl E).toNHom.Serves := fun g T x c f =>
-~~~
+In this directory, [GenericMaps.Subspaces](Subspaces.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L100) at line 100
+- $( f : X . \mathsf{FG} )$
 
-~~~lean
-theorem Nearly.step {K : Type} [OpField K] {c : K →ᵣ R} {γ δ} (h : Nearly c A δ γ) (i : Injective c) (o : A.Countable) (t : K)
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace X \thinspace a \leftrightarrow \mathsf{Error} \thinspace X \thinspace a \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_iff
+    (f : X.FG) :
+    Across X a ↔ Error X a 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorPowers"]
+    m1["Subspaces"]
+    m2["Defs"]
+    m3["Field"]
+    m4["Basic"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rings.TensorPowers](../../Rings/TensorPowers.lean) · [GenericMaps.Subspaces](Subspaces.lean) · [ValuedField.Defs](../Defs.lean) · [ValuedField.Field](../Field.lean) · [GenericMaps.Basic](Basic.lean) · [GenericMaps.Lemmas](Lemmas.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [GenericMaps/Existence](Existence.lean) → [Variety/SystemProducts](../../../AllRanks/Variety/SystemProducts.lean) |
 | Row | 1 | [GenericMaps/Main](Main.lean) → [Row/Reduction](../Row/Reduction.lean) |
 | Spectral | 1 | [GenericMaps/Results](Results.lean) → [Unvalued/Types](../../Spectral/Unvalued/Types.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

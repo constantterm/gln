@@ -16,17 +16,47 @@ One exit from this directory is [Sector](Sector.lean), imported by [Transport/St
 
 [Descent/Sector](Sector.lean) → [StabilityConditions/CutErrorBounds](../../MainTheorem/Transport/StabilityConditions/CutErrorBounds.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sector.lean](Sector.lean#L116) at line 116
+## Statement of `concave`
 
-~~~lean
-theorem lo {k ω : ℝ} (l : g E ≤ ω) (v : q * P.vert σ (σ.lo θ E) ≤ k * ω) : g (σ.lo θ E) ≤ c * ((2 + k) * ω) := by
-~~~
+In this directory, [Descent.Chain](Chain.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pencil.lean](Pencil.lean#L195) at line 195
+- $( l : y \le z )$
 
-~~~lean
-theorem above_tw (n : ℕ) (h : σ.above θ E) : σ.above (θ - π) (P.tw n E) := σ.above_iff.2 fun A k =>
-~~~
+The conclusion is
+
+$$
+\rho \thinspace y + ( z - y ) \cdot \rho^{\prime} \thinspace z \le \rho \thinspace z \land \rho \thinspace z \le \rho \thinspace y + ( z - y ) \cdot \rho^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem concave
+    (l : y ≤ z) :
+    ρ y + (z - y) * ρ' z ≤ ρ z ∧ ρ z ≤ ρ y + (z - y) * ρ' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sector"]
+    m1["Chain"]
+    m2["Slice"]
+    m3["CutErrorBounds"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Descent.Sector](Sector.lean) · [Descent.Chain](Chain.lean) · [Descent.Slice](Slice.lean) · [StabilityConditions.CutErrorBounds](../../MainTheorem/Transport/StabilityConditions/CutErrorBounds.lean) · [Descent.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [Descent/Sector](Sector.lean) → [StabilityConditions/CutErrorBounds](../../MainTheorem/Transport/StabilityConditions/CutErrorBounds.lean) |
 | OrdinaryComplexes | 1 | [Descent/Main](Main.lean) → [OrdinaryComplexes/Pencil](../OrdinaryComplexes/Pencil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,65 @@ One exit from this directory is [ValueComparison](ValueComparison.lean), importe
 
 [KummerInertia/ValueComparison](ValueComparison.lean) → [ResidueDiscs/TameInertia](../ResidueDiscs/TameInertia.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValueComparison.lean](ValueComparison.lean#L55) at line 55
+## Statement of `hPlace_valuation_constant_eq_one`
 
-~~~lean
-theorem isUnif_ne_zero₃ {k L : Type} [Field k] [Field L] [Algebra k L] (V : B.HPlace k L)
-~~~
+In this directory, [KummerInertia.ValueComparison](ValueComparison.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L12) at line 12
+- $\lbrace k \thinspace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_algEquiv_stabilizing_mul_root {L A : Type} [Field L] [Field A] [Algebra L A] [IsAlgClosed A]
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $( V : B . \mathsf{HPlace} \thinspace k \thinspace L )$
+
+- $\lbrace x : k \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace L \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hPlace_valuation_constant_eq_one
+    {k L : Type}
+    [Field k]
+    [Field L]
+    [Algebra k L]
+    (V : B.HPlace k L)
+    {x : k}
+    (hx : x ≠ 0) :
+    V.1.valuation (algebraMap k L x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["ValueComparison"]
+    m2["TameInertia"]
+    m3["ResidueConstants"]
+    m4["TameInertiaElement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [KummerInertia.ValueComparison](ValueComparison.lean) · [ResidueDiscs.TameInertia](../ResidueDiscs/TameInertia.lean) · [ReciprocityLocal.ResidueConstants](../../ClassFieldTheory/ReciprocityLocal/ResidueConstants.lean) · [InertiaFixedRoots.TameInertiaElement](../../Curves/InertiaFixedRoots/TameInertiaElement.lean)
 
 ## Files here
 
@@ -64,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 2 | [KummerInertia/Transitivity](Transitivity.lean) → [RestrictionToInertia/Decomposition](../../GaloisCohomology/RestrictionToInertia/Decomposition.lean) |
 | ResidueDiscs | 2 | [KummerInertia/FiniteLevel](FiniteLevel.lean) → [ResidueDiscs/TameInertia](../ResidueDiscs/TameInertia.lean) |
 | FundamentalGroups | 1 | [KummerInertia/Transitivity](Transitivity.lean) → [OuterActionFactoring/FixedFieldUnramified](../../FundamentalGroups/OuterActionFactoring/FixedFieldUnramified.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

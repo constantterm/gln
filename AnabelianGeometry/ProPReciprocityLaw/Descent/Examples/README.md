@@ -16,11 +16,47 @@ One exit from this directory is [Curves](Curves.lean), imported by [ProPReciproc
 
 [Examples/Curves](Curves.lean) → [Descent/Examples](../Examples.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curves.lean](Curves.lean#L144) at line 144
+## Statement of `genus_eq`
 
-~~~lean
-theorem exists_curve : ∃ C : Over (Spec (.of K)), SmoothOfRelativeDimension 1 C.hom ∧ IsProper C.hom ∧
-~~~
+In this directory, [Examples.Curves](Curves.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
+
+The conclusion is
+
+$$
+\mathsf{genus} \thinspace K \thinspace ( \mathsf{Functions} \thinspace K \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genus_eq
+    [IsAlgClosed K] :
+    genus K (Functions K g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Curves"]
+    m2["GenusConstants"]
+    m3["Hyperelliptic"]
+    m4["Examples"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Schemes.Main](../../../ReciprocityLaw/Schemes/Main.lean) · [Examples.Curves](Curves.lean) · [Complements.GenusConstants](../../../ReciprocityLaw/Complements/GenusConstants.lean) · [Rigidity.Hyperelliptic](../../../TeichmullerForms/Rigidity/Hyperelliptic.lean) · [Descent.Examples](../Examples.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Examples.lean | 1 | [Examples/Curves](Curves.lean) → [Descent/Examples](../Examples.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

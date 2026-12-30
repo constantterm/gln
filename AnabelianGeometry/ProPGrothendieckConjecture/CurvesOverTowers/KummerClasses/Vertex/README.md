@@ -16,17 +16,47 @@ One exit from this directory is [Values](Values.lean), imported by [Part02/Lemma
 
 [Vertex/Values](Values.lean) → [Lemmas/Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L63) at line 63
+## Statement of `res_eq_one_of_mem_J`
 
-~~~lean
-theorem kummer_vertex_values_of_lemma (lv : LevelsRanksParameters) : VH := by
-~~~
+In this directory, [Vertex.Values](Values.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L73) at line 73
+- $( j : s \in A . J )$
 
-~~~lean
-theorem exists_vertex_sheet_norm_bounds (hp : p ≠ 2) (ht : Transcendental (Qb p) t) (hJ : A.J ≤ X.PointwiseFixingSubgroup {t}) (h : IsSheetOverDisc X t ∅ A.J V ρ b) {x w : X.Ω} {n n' : ℕ} (n0 : n ≠ 0) (…
-~~~
+The conclusion is
+
+$$
+X . \mathsf{res} \thinspace s = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_one_of_mem_J
+    (j : s ∈ A.J) :
+    X.res s = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallSheets"]
+    m1["Values"]
+    m2["Part37"]
+    m3["Reduction"]
+    m4["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalForms.SmallSheets](../LocalForms/SmallSheets.lean) · [Vertex.Values](Values.lean) · [Lemmas.Part37](../../../LemmasTwo/Part20/Part02/Lemmas/Part37.lean) · [MainTheorems.Reduction](../../MainTheorems/Reduction.lean) · [OneSide.Part01](../../PadicSeriesOnSheets/OneSide/Part01.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 2 | [Vertex/Values](Values.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | AllIsomorphisms | 1 | [Vertex/Values](Values.lean) → [AllIsomorphisms/InvarianceNearIdentity](../../AllIsomorphisms/InvarianceNearIdentity.lean) |
 | LargeGroupOfPairs | 1 | [Vertex/Values](Values.lean) → [LargeGroupOfPairs/Part03](../../LargeGroupOfPairs/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

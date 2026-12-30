@@ -16,17 +16,47 @@ One exit from this directory is [Components](Components.lean), imported by [Homo
 
 [Local/Components](Components.lean) → [CharacteristicZeroChains/CongruenceSubgroupFiniteness](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Components.lean](Components.lean#L263) at line 263
+## Statement of `mem_wild`
 
-~~~lean
-theorem IsLevelSubgroup.isCompact {U : Subgroup (GA K N)} (h : IsLevelSubgroup p U) : IsCompact (U : Set (GA K N)) :=
-~~~
+In this directory, [Local.Components](Components.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integration.lean](Integration.lean#L174) at line 174
+- $\lbrace v : \mathsf{Pl} \thinspace K \rbrace$
 
-~~~lean
-theorem integ_section_mem_of_mem_tests (d : IsDist O μ) (m : h ∈ schwartzTensor Y 𝒮) (sub : ∀ z, h z ≠ 0 → z.2 ∈ O) : (fun z => integ μ fun y => h (z, y)) ∈ 𝒮 := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{wild} \thinspace p \thinspace K \leftrightarrow v . \mathsf{valuation} \thinspace K \thinspace p \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wild
+    {v : Pl K} :
+    v ∈ wild p K ↔ v.valuation K p < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicCoordinates"]
+    m1["Components"]
+    m2["Blocks"]
+    m3["Congruence<br/>SubgroupFiniteness"]
+    m4["Places"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryChains.AdelicCoordinates](../AdelicCoordinates.lean) · [Local.Components](Components.lean) · [Local.Blocks](Blocks.lean) · [CharacteristicZeroChains.CongruenceSubgroupFiniteness](../../../../AllFieldsProofs/HomologicalAlgebra/CharacteristicZeroChains/CongruenceSubgroupFiniteness.lean) · [Stages.Places](../Stages/Places.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaOperator | 8 | [Local/Components](Components.lean) → [RankOneChains/Units](../../ZetaOperator/RankOneChains/Units.lean) |
 | Control | 3 | [Local/Blocks](Blocks.lean) → [Control/InducedFibre](../Control/InducedFibre.lean) |
 | PatchedComplexes | 3 | [Local/Components](Components.lean) → [Stages/ClassFunctions](../../../PatchedComplexes/Stages/ClassFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

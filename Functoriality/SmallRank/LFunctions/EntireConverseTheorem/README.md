@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Soluble
 
 [EntireConverseTheorem/Main](Main.lean) → [SolubleTransfers/BaseChangeInduction](../../Assembly/SolubleTransfers/BaseChangeInduction.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `globalWhittakerTensor_zero`
 
-~~~lean
-theorem converseTheoremEntire_of_simpleSupercuspidal (hS : SimpleTraceFormula.SimpleSupercuspidalProperties) (I : AutomorphicTensorProduct.In) : ConverseTheoremEntire :=
-~~~
+In this directory, [EntireConverseTheorem.PureTensorIdentity](PureTensorIdentity.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauge.lean](Gauge.lean#L88) at line 88
+- $( b \thinspace W )$
 
-~~~lean
-theorem gaugeImplication_holds : GaugeImplication := fun hLF hIn k _ n D L W hW ξ hξ b => by
-~~~
+Here $\mathbf{N1}$ denotes `GlobalWhittakerTensor`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace L \thinspace b \thinspace W \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem globalWhittakerTensor_zero
+    (b W) :
+    GlobalWhittakerTensor L b W 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PureTensorIdentity"]
+    m2["WhittakerSeries"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CyclicBaseChange.Statement](../../AutomorphicForms/CyclicBaseChange/Statement.lean) · [EntireConverseTheorem.PureTensorIdentity](PureTensorIdentity.lean) · [ConverseTheorem.WhittakerSeries](../ConverseTheorem/WhittakerSeries.lean) · [EntireConverseTheorem.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [EntireConverseTheorem/Main](Main.lean) → [SolubleTransfers/BaseChangeInduction](../../Assembly/SolubleTransfers/BaseChangeInduction.lean) |
 | TensorProducts | 1 | [EntireConverseTheorem/Main](Main.lean) → [Converse/PureWhittakerFunctions](../../../TensorProducts/Converse/PureWhittakerFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

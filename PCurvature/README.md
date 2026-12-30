@@ -18,17 +18,59 @@ One exit from this directory is [GrothendieckKatz/Statement](GrothendieckKatz/St
 
 [GrothendieckKatz/Statement](GrothendieckKatz/Statement.lean) → [Results/Definitions](../Results/Definitions.lean) → [Results/All](../Results/All.lean)
 
-From [GrothendieckKatz/Statement.lean](GrothendieckKatz/Statement.lean#L14) at line 14
+### Where does the prime cutoff enter?
 
-~~~lean
-structure Connection where
-~~~
+[Grothendieck](Statement.lean#L10) fixes a nonzero polynomial $q$ and a polynomial matrix $A$ over the integers of a number field. Assume zero curvature for every prime above some cutoff. Expand the coefficients about $a$ in an extension field $L$. For a formal solution $y$ the requested implication is
 
-From [GrothendieckKatz/StatementFields.lean](GrothendieckKatz/StatementFields.lean#L10) at line 10
+$$
+q(a+X)y_i'(X)=\sum_j A_{ij}(a+X)y_j(X)\quad(\forall i)
+\quad\Longrightarrow\quad
+\forall i,\quad y_i\text{ is algebraic over }L[X].
+$$
 
-~~~lean
-def ZeroModP (c : ℕ → L) : Prop :=
-~~~
+The cutoff precedes the choice of extension, expansion point and solution. The equations use multiplication by $q$, so the statement does not require inverting its constant term.
+
+## Statement of `mem_multiples`
+
+In this subtree, [Galois.Contains](GrothendieckKatz/Galois/Contains.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace z : L \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{multiples} \thinspace B \thinspace p \leftrightarrow \exists b \in B , p \cdot b = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multiples
+    {z : L} :
+    z ∈ multiples B p ↔ ∃ b ∈ B, p * b = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frobenius"]
+    m1["Contains"]
+    m2["Fields"]
+    m3["Converse"]
+    m4["PLinear"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Frobenius](GrothendieckKatz/Basic/Frobenius.lean) · [Galois.Contains](GrothendieckKatz/Galois/Contains.lean) · [Independence.Fields](GrothendieckKatz/Independence/Fields.lean) · [Model.Converse](GrothendieckKatz/Model/Converse.lean) · [Independence.PLinear](GrothendieckKatz/Independence/PLinear.lean)
 
 ## Subdirectories
 
@@ -85,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 8 | [EquivalentForms/Variants](EquivalentForms/Variants.lean) → [Results/Definitions](../Results/Definitions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

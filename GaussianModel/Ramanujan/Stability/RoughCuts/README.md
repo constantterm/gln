@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Module
 
 [RoughCuts/Main](Main.lean) → [Module/Main](../../Module/Main.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `Mild.ext`
 
-~~~lean
-theorem exists_stability [PreservesLimitsOfShape (Discrete ℕ) U] {δ : ℝ} (pos : 0 < ε) (l : ε ≤ 1 / 10) (e : δ = 2 * ε) :
-~~~
+In this directory, [RoughCuts.BelowCut](BelowCut.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageConvergence.lean](ImageConvergence.lean#L95) at line 95
+- $( t : \mathsf{IsExt} \thinspace W \thinspace X \thinspace Y )$
 
-~~~lean
-theorem tame (l : σ.Lower (θ + 1) Y) : σ.Tame θ Y := by
-~~~
+- $( l : \sigma . \mathsf{Lower} \thinspace \theta \thinspace W )$
+
+The conclusion is
+
+$$
+\sigma . \mathsf{Mild} \thinspace \theta \thinspace Y \to \sigma . \mathsf{Mild} \thinspace \theta \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Mild.ext
+    (t : IsExt W X Y)
+    (l : σ.Lower θ W) :
+    σ.Mild θ Y → σ.Mild θ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["BelowCut"]
+    m2["Sums"]
+    m3["ImageConvergence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stability.Basic](../Basic.lean) · [RoughCuts.BelowCut](BelowCut.lean) · [Stability.Sums](../Sums.lean) · [RoughCuts.ImageConvergence](ImageConvergence.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [RoughCuts/Main](Main.lean) → [StableValues/Induced](../../../FormsAsCovers/ShearedStability/StableValues/Induced.lean) |
 | Module | 1 | [RoughCuts/Main](Main.lean) → [Module/Main](../../Module/Main.lean) |
 | SteinbergForms | 1 | [RoughCuts/ImageConvergence](ImageConvergence.lean) → [Rounding/InfiniteRelationSums](../../../SteinbergForms/Lifting/Rounding/InfiniteRelationSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ShearInvariance](ShearInvariance.lean), importe
 
 [ProductMeasures/ShearInvariance](ShearInvariance.lean) → [WhittakerCoefficients/ColumnIntegralsVanish](../../AutomorphicForms/WhittakerCoefficients/ColumnIntegralsVanish.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShearInvariance.lean](ShearInvariance.lean#L154) at line 154
+## Statement of `exists_compact`
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.shearI_holds : ArtinGalois.GlobalWhittakerIntegral.ShearI := by
-~~~
+In this directory, [ProductMeasures.SumIndexEquivalence](SumIndexEquivalence.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [SumIndexEquivalence.lean](SumIndexEquivalence.lean#L97) at line 97
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `GlobalWhittakerIntegral`, $\mathbf{N3}$ denotes `AdelicFundamentalBox`.
 
-~~~lean
-theorem ArtinGalois.GlobalWhittakerIntegral.adelicQuotientIntegralBasics_holds : ArtinGalois.GlobalWhittakerIntegral.AdelicQuotientIntegralBasics := by
-~~~
+The conclusion is
+
+$$
+\exists C : \mathsf{Set} \thinspace ( \iota \to \mathbf{N1} . \mathsf{Ad} \thinspace K ) , \mathsf{IsCompact} \thinspace C \land \mathsf{ArtinGalois} . \mathbf{N2} . \mathbf{N3} \thinspace K \thinspace \iota \subseteq C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compact :
+    ∃ C : Set (ι → RamanujanSelberg.Ad K), IsCompact C ∧ ArtinGalois.GlobalWhittakerIntegral.AdelicFundamentalBox K ι ⊆ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixMultiplicationMap"]
+    m1["SumIndexEquivalence"]
+    m2["ColumnIntegralsVanish"]
+    m3["GenericComponents"]
+    m4["HidaTower"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Minors.MatrixMultiplicationMap](../../LinearAlgebra/Minors/MatrixMultiplicationMap.lean) · [ProductMeasures.SumIndexEquivalence](SumIndexEquivalence.lean) · [WhittakerCoefficients.ColumnIntegralsVanish](../../AutomorphicForms/WhittakerCoefficients/ColumnIntegralsVanish.lean) · [SelectedVectors.GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) · [Assembly.HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [ProductMeasures/ShearInvariance](ShearInvariance.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | AutomorphicForms | 2 | [ProductMeasures/ShearInvariance](ShearInvariance.lean) → [WhittakerCoefficients/ColumnIntegralsVanish](../../AutomorphicForms/WhittakerCoefficients/ColumnIntegralsVanish.lean) |
 | HeckeAlgebras | 2 | [ProductMeasures/ShearInvariance](ShearInvariance.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

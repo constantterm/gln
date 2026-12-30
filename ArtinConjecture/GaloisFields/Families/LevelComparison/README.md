@@ -16,17 +16,52 @@ One exit from this directory is [EigenspaceEmbedding](EigenspaceEmbedding.lean),
 
 [LevelComparison/EigenspaceEmbedding](EigenspaceEmbedding.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenspaceEmbedding.lean](EigenspaceEmbedding.lean#L92) at line 92
+## Statement of `ker_open`
 
-~~~lean
-theorem ArtinGalois.Fam.phiModA_holds : ArtinGalois.Fam.PhiModA := ArtinGaloisProofs.EigenspaceEmbedding.main
-~~~
+In this directory, [LevelComparison.NebentypusKernelLevels](NebentypusKernelLevels.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonFromHecke.lean](ComparisonFromHecke.lean#L9) at line 9
+- $( \chi : \mathsf{Arith} \thinspace D )$
 
-~~~lean
-theorem cmpQCofH_holds : ArtinGalois.Fam.CmpQCofH := by
-~~~
+- $( \mathsf{hfin} : \mathsf{IsOfFinOrder} \thinspace \chi . \mu )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace ( \mathsf{WeightGroup} \thinspace D ) , \forall x \in U , \chi . \mu \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_open
+    (χ : Arith D)
+    (hfin : IsOfFinOrder χ.μ) :
+    ∃ U : OpenSubgroup (WeightGroup D), ∀ x ∈ U, χ.μ x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCompact"]
+    m1["NebentypusKernelLevels"]
+    m2["UniformizerRatio"]
+    m3["IntegralStability"]
+    m4["ProductLevel"]
+    m5["ProductLevelIsLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelSubgroups.OpenCompact](../LevelSubgroups/OpenCompact.lean) · [LevelComparison.NebentypusKernelLevels](NebentypusKernelLevels.lean) · [OperatorExistence.UniformizerRatio](../../HeckeAlgebras/OperatorExistence/UniformizerRatio.lean) · [CoefficientLattice.IntegralStability](../CoefficientLattice/IntegralStability.lean) · [LevelComparison.ProductLevel](ProductLevel.lean) · [CuspidalPoints.ProductLevelIsLevel](../CuspidalPoints/ProductLevelIsLevel.lean)
 
 ## Files here
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenspaceCount | 4 | [LevelComparison/CoefficientStability](CoefficientStability.lean) → [EigenspaceCount/StandardCoefficients](../EigenspaceCount/StandardCoefficients.lean) |
 | Occurrence | 4 | [LevelComparison/CoefficientStability](CoefficientStability.lean) → [Occurrence/SatakeTransport](../Occurrence/SatakeTransport.lean) |
 | CohomologyComparison | 3 | [LevelComparison/ProductLevel](ProductLevel.lean) → [CohomologyComparison/HeckeComparison](../CohomologyComparison/HeckeComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [DeepPrimeRetraction](DeepPrimeRetraction.lean),
 
 [GrunwaldWangRetraction/DeepPrimeRetraction](DeepPrimeRetraction.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepPrimeRetraction.lean](DeepPrimeRetraction.lean#L191) at line 191
+## Statement of `deepLE_of_vis`
 
-~~~lean
-theorem eventually_mods_nonempty_uRetr {Q : F.Lev} (fx : ∀ w ∈ X, w.IsFixed) (l : X ≤ S) (q : Q ≤ S) :
-~~~
+In this directory, [GrunwaldWangRetraction.DeepPrimeRetraction](DeepPrimeRetraction.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \mathsf{Xs} \thinspace \mathsf{Qs} : \mathsf{Set} \thinspace ( \mathsf{Place} \thinspace p ) \rbrace$
+
+- $\lbrace S \thinspace T : F . \mathsf{Lev} \rbrace$
+
+- $( h : \mathbf{N1} \thinspace \mathsf{Xs} \thinspace \mathsf{Qs} \thinspace S \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `IsVisibleExtension`.
+
+The conclusion is
+
+$$
+S . \mathsf{DeepLE} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deepLE_of_vis
+    {Xs Qs : Set (Place p)}
+    {S T : F.Lev}
+    (h : IsVisibleExtension Xs Qs S T) :
+    S.DeepLE T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["DeepPrimeRetraction"]
+    m2["AuxiliaryPrimes"]
+    m3["GlobalTwistDefs"]
+    m4["Retractions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [GrunwaldWangRetraction.DeepPrimeRetraction](DeepPrimeRetraction.lean) · [SelmerGroups.AuxiliaryPrimes](../../../SolubleLayers/SelmerGroups/AuxiliaryPrimes.lean) · [Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [GrunwaldWangRetraction/DeepPrimeRetraction](DeepPrimeRetraction.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

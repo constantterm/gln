@@ -16,17 +16,55 @@ One exit from this directory is [Part05](Part05.lean), imported by [PadicSection
 
 [Layers/Part05](Part05.lean) → [RationalPoint/ConfigurationPuncture](../../../PadicSection/RationalPoint/ConfigurationPuncture.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L9) at line 9
+## Statement of `two_lt_two_mul_genus_add_of_Nv`
 
-~~~lean
-theorem orbifoldExtensionLemma1_holds : OrbifoldExtensionLemma1 := by
-~~~
+In this directory, [Layers.ExponentCharacter](ExponentCharacter.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( \mathsf{hT} : \mathbf{N1} )$
 
-~~~lean
-theorem orbifoldLayerLemma_of : ProPSurfaceSubgroupLemma → OrbifoldQuotientLemma1 → OrbifoldQuotientLemma2 → LocalCurveCoverLemma → LocalCurveExtensionLemma → SurfaceMarkingGenusComparison → OrbifoldLay…
-~~~
+- $( \mathsf{hN} : \mathbf{N2} \thinspace F )$
+
+- $( S : \mathbf{N3} \thinspace p \thinspace g \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `OrbifoldQuotientLemma2`, $\mathbf{N2}$ denotes `NotVirtuallyCommutative`, $\mathbf{N3}$ denotes `ProPSurfaceGroup`.
+
+The conclusion is
+
+$$
+2 \lt 2 \cdot g + k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_lt_two_mul_genus_add_of_Nv
+    (hT : OrbifoldQuotientLemma2)
+    (hN : NotVirtuallyCommutative F)
+    (S : ProPSurfaceGroup p g k F) :
+    2 < 2 * g + k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["ExponentCharacter"]
+    m2["StatementsCurveGroup"]
+    m3["LiftToLayer"]
+    m4["Part27"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroups.Part02](../../CuspidalExtensions/SurfaceGroups/Part02.lean) · [Layers.ExponentCharacter](ExponentCharacter.lean) · [OrbifoldSurfaceGroups.StatementsCurveGroup](../StatementsCurveGroup.lean) · [Layers.LiftToLayer](LiftToLayer.lean) · [Part23.Part27](../../LemmasTwo/Part23/Part27.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Layers/Main](Main.lean) → [OrbifoldSurfaceGroups/Main](../Main.lean) |
 | LemmasTwo | 1 | [Layers/ExponentCharacter](ExponentCharacter.lean) → [Part23/Part27](../../LemmasTwo/Part23/Part27.lean) |
 | PadicSection | 1 | [Layers/Part05](Part05.lean) → [RationalPoint/ConfigurationPuncture](../../../PadicSection/RationalPoint/ConfigurationPuncture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

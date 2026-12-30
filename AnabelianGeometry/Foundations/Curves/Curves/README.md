@@ -16,17 +16,48 @@ One exit from this directory is [RiemannRoch/Main02](RiemannRoch/Main02.lean), i
 
 [RiemannRoch/Main02](RiemannRoch/Main02.lean) → [CoversOfLine/ResidueRiemannHurwitz](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueRiemannHurwitz.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch/Main02.lean](RiemannRoch/Main02.lean#L48) at line 48
+## Statement of `neg_mul_le_mul_add_iff`
 
-~~~lean
-theorem riemannRochForFormsAlgClosed_holds : Y.RiemannRochSerreDualityFormsAlgClosed.{0} := holomorphic_forms_of_riemannRoch CBaseT_base riemannRoch_form_divisor
-~~~
+In this subtree, [RiemannHurwitz.RiemannRochSpaces](RiemannHurwitz/RiemannRochSpaces.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHurwitz/CyclicCoverGenus.lean](RiemannHurwitz/CyclicCoverGenus.lean#L12) at line 12
+- $( e \thinspace A \thinspace B \thinspace C : \mathbb{Z} )$
 
-~~~lean
-theorem hurwitz_cyclic_cover_of_riemannRoch : HurwitzCyclicCoverOfRiemannRoch := by
-~~~
+- $( \mathsf{he} : 0 \lt e )$
+
+The conclusion is
+
+$$
+- ( e \cdot A ) \le e \cdot ( C + B ) \leftrightarrow - ( A + B ) \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_mul_le_mul_add_iff
+    (e A B C : ℤ)
+    (he : 0 < e) :
+    -(e * A) ≤ e * (C + B) ↔ -(A + B) ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeDegree"]
+    m1["RiemannRochSpaces"]
+    m2["PlacesInExtensions"]
+    m3["CyclicCoverGenus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RiemannHurwitz.LargeDegree](RiemannHurwitz/LargeDegree.lean) · [RiemannHurwitz.RiemannRochSpaces](RiemannHurwitz/RiemannRochSpaces.lean) · [RiemannHurwitz.PlacesInExtensions](RiemannHurwitz/PlacesInExtensions.lean) · [RiemannHurwitz.CyclicCoverGenus](RiemannHurwitz/CyclicCoverGenus.lean)
 
 ## Subdirectories
 
@@ -96,5 +127,3 @@ theorem hurwitz_cyclic_cover_of_riemannRoch : HurwitzCyclicCoverOfRiemannRoch :=
 | WildCovers | 21 | [GoodReduction/RankOne](GoodReduction/RankOne.lean) → [Chart/UnitConditionGeometric](../../WildCovers/Chart/UnitConditionGeometric.lean) |
 | FunctionFields | 15 | [ReductionOfPlaces/Regularity](ReductionOfPlaces/Regularity.lean) → [ArtinSchreierCurve/PlaceDegree](../../FunctionFields/ArtinSchreierCurve/PlaceDegree.lean) |
 | PRank | 15 | [FiniteFieldCounts/CanonicalDegreeCount](FiniteFieldCounts/CanonicalDegreeCount.lean) → [PRank/FiniteFieldModel](../PRank/FiniteFieldModel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

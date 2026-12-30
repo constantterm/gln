@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [MeanSquareBound/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L176) at line 176
+## Statement of `f_neg`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.longDataEstimateReduction_holds : ArtinGalois.MeanValueTheory.LongDataEstimateReduction := ArtinGaloisProofs.MeanSquareLineBound.main
-~~~
+In this directory, [MeanSquareBound.PolynomialGrowth](PolynomialGrowth.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchurTest.lean](SchurTest.lean#L12) at line 12
+- $( x : \mathbb{R} )$
 
-~~~lean
-lemma im_le (hA : W.Ax c) (hS : A6.Schur) (hM : MeanValueSeriesProperties.Mono) {M : Set B.Form} (hρ : ∀ κ, IsAdmissibleKind W c i M κ → 0 < rho W κ)
-~~~
+The conclusion is
+
+$$
+f \thinspace ( - x ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma f_neg
+    (x : ℝ) :
+    f (-x) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["PolynomialGrowth"]
+    m2["KernelIdentity"]
+    m3["VerticalShift"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [MeanSquareBound.PolynomialGrowth](PolynomialGrowth.lean) · [MeanSquareBound.KernelIdentity](KernelIdentity.lean) · [MeanSquareBound.VerticalShift](VerticalShift.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [MeanSquareBound/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

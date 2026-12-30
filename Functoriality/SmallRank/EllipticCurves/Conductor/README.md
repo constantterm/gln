@@ -16,17 +16,49 @@ One exit from this directory is [LevelEqualsConductor](LevelEqualsConductor.lean
 
 [Conductor/LevelEqualsConductor](LevelEqualsConductor.lean) → [GrandRiemannHypothesis/Main](../../../../Results/Clauses/LFunctions/GrandRiemannHypothesis/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelEqualsConductor.lean](LevelEqualsConductor.lean#L9) at line 9
+## Statement of `detOn_bot`
 
-~~~lean
-theorem mainLevelB : EllipticConductorLevel.Main := EllipticConductor.main_of_newVector newV
-~~~
+In this directory, [Conductor.WeilDeligneTrivialLFactor](WeilDeligneTrivialLFactor.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementComparison.lean](StatementComparison.lean#L1801) at line 1801
+- $( A : \mathsf{Mat} \thinspace n \thinspace \mathbb{C} )$
 
-~~~lean
-theorem san : ConductorUnique := sanCond
-~~~
+The conclusion is
+
+$$
+\mathsf{detOn} \thinspace A \thinspace ( \bot : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detOn_bot
+    (A : Mat n ℂ) :
+    detOn A (⊥ : Submodule ℂ (Fin n → ℂ)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeTransport"]
+    m1["WeilDeligne<br/>TrivialLFactor"]
+    m2["PotentiallyGood"]
+    m3["ConstantTraceCosets"]
+    m4["StatementComparison"]
+    m5["ArtinConductor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conductor.SatakeTransport](SatakeTransport.lean) · [Conductor.WeilDeligneTrivialLFactor](WeilDeligneTrivialLFactor.lean) · [Conductor.PotentiallyGood](PotentiallyGood.lean) · [LocalGlobalCompatibility.ConstantTraceCosets](../LocalGlobalCompatibility/ConstantTraceCosets.lean) · [Conductor.StatementComparison](StatementComparison.lean) · [Modularity.ArtinConductor](../../../../Results/Clauses/EllipticCurves/Modularity/ArtinConductor.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 6 | [Conductor/HeckeOperatorsAndLevels](HeckeOperatorsAndLevels.lean) → [SmallExponents/ComplexSymmetry](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/SmallExponents/ComplexSymmetry.lean) |
 | OverCMFields | 5 | [Conductor/Discriminant](Discriminant.lean) → [OverCMFields/ConductorExponents](../OverCMFields/ConductorExponents.lean) |
 | Assembly | 3 | [Conductor/FunctionalEquation](FunctionalEquation.lean) → [EllipticCurves/TotallyRealModularity](../../Assembly/EllipticCurves/TotallyRealModularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

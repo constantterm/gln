@@ -16,17 +16,47 @@ One exit from this directory is [CuspidalSystem](CuspidalSystem.lean), imported 
 
 [CyclicTwist/CuspidalSystem](CuspidalSystem.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalSystem.lean](CuspidalSystem.lean#L132) at line 132
+## Statement of `refl_one`
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedPointSystem.twSys_holds : ArtinGalois.Fam.TwistedPointSystem.TwSys := by
-~~~
+In this directory, [CyclicTwist.BaseChangeInvariance](BaseChangeInvariance.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactTwist.lean](ExactTwist.lean#L55) at line 55
+- $( a : L )$
 
-~~~lean
-theorem ArtinGalois.Fam.TwistedPointSystem.twExact_holds : ArtinGalois.Fam.TwistedPointSystem.TwExact := by
-~~~
+The conclusion is
+
+$$
+\mathsf{reflect} \thinspace 1 \thinspace ( 1 - C \thinspace a \cdot X ) = X - C \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem refl_one
+    (a : L) :
+    reflect 1 (1 - C a * X) = X - C a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormStatement"]
+    m1["BaseChangeInvariance"]
+    m2["PlacesAndFrobenius"]
+    m3["NonabelianDescent"]
+    m4["CharacterTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CyclicTwist.FormStatement](FormStatement.lean) · [CyclicTwist.BaseChangeInvariance](BaseChangeInvariance.lean) · [DihedralDescent.PlacesAndFrobenius](../../AutomorphicForms/DihedralDescent/PlacesAndFrobenius.lean) · [DihedralFamily.NonabelianDescent](../DihedralFamily/NonabelianDescent.lean) · [CyclicTwist.CharacterTransfer](CharacterTransfer.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 7 | [CyclicTwist/CuspidalSystem](CuspidalSystem.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 7 | [CyclicTwist/CuspidalSystem](CuspidalSystem.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

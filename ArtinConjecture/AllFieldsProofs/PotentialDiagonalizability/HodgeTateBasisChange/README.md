@@ -16,11 +16,60 @@ One exit from this directory is [ChangeOfBasis](ChangeOfBasis.lean), imported by
 
 [HodgeTateBasisChange/ChangeOfBasis](ChangeOfBasis.lean) → [KisinComponent/Chain](../../RankInduction/PotentialDiagonalizability/KisinComponent/Chain.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L13) at line 13
+## Statement of `hodgeTate_multiset_unique`
 
-~~~lean
-theorem conj_keep {H : Subgroup (PadicHodge.Γ p)} {ρ ρ' : PadicHodge.LRep p n} (X : GL (Fin n) (PadicHodge.Qp p)) (hc : PadicHodge.Crys H ρ)
-~~~
+In this directory, [HodgeTateBasisChange.ChangeOfBasis](ChangeOfBasis.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace H : \mathsf{Subgroup} \thinspace ( \mathsf{PadicHodge} . \Gamma \thinspace p ) \rbrace$
+
+- $\lbrace \rho : \mathsf{PadicHodge} . \mathsf{LRep} \thinspace p \thinspace n \rbrace$
+
+- $\lbrace \gamma : \mathsf{PadicHodge} . \Gamma \thinspace p \rbrace$
+
+- $\lbrace M \thinspace M^{\prime} : \mathsf{Multiset} \thinspace \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{PadicHodge} . \mathsf{HasHT} \thinspace H \thinspace \rho \thinspace \gamma \thinspace M )$
+
+- $( h^{\prime} : \mathsf{PadicHodge} . \mathsf{HasHT} \thinspace H \thinspace \rho \thinspace \gamma \thinspace M^{\prime} )$
+
+The conclusion is
+
+$$
+M = M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hodgeTate_multiset_unique
+    {H : Subgroup (PadicHodge.Γ p)}
+    {ρ : PadicHodge.LRep p n}
+    {γ : PadicHodge.Γ p}
+    {M M' : Multiset ℤ}
+    (h : PadicHodge.HasHT H ρ γ M)
+    (h' : PadicHodge.HasHT H ρ γ M') :
+    M = M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["ChangeOfBasis"]
+    m2["DeRhamLaws"]
+    m3["Chain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [HodgeTateBasisChange.ChangeOfBasis](ChangeOfBasis.lean) · [AdmissibleRepresentations.DeRhamLaws](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/DeRhamLaws.lean) · [KisinComponent.Chain](../../RankInduction/PotentialDiagonalizability/KisinComponent/Chain.lean)
 
 ## Files here
 
@@ -45,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [HodgeTateBasisChange/ChangeOfBasis](ChangeOfBasis.lean) → [KisinComponent/Chain](../../RankInduction/PotentialDiagonalizability/KisinComponent/Chain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [LaurentExpansion/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `vc_le`
 
-~~~lean
-theorem laurentExpansion_Cf_holds : CurveWithFormSecondClause := by
-~~~
+In this directory, [LaurentExpansion.PolynomialValuation](PolynomialValuation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicDependence.lean](AlgebraicDependence.lean#L20) at line 20
+- $( a : \Omega )$
 
-~~~lean
-theorem dep (h : PadicSections.B.IsFunField Ω F) {y : F} (hy : Transcendental Ω y) (z : F) :
-~~~
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vc_le
+    (a : Ω) :
+    V.1.valuation (algebraMap Ω F a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicDependence"]
+    m1["PolynomialValuation"]
+    m2["DegreeZeroClasses"]
+    m3["LeadingCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LaurentExpansion.AlgebraicDependence](AlgebraicDependence.lean) · [LaurentExpansion.PolynomialValuation](PolynomialValuation.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [LaurentExpansion.LeadingCoefficient](LeadingCoefficient.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogarithmicDerivative | 4 | [LaurentExpansion/Main](Main.lean) → [LogarithmicDerivative/CoefficientLinearMap](../LogarithmicDerivative/CoefficientLinearMap.lean) |
 | DerivationReduction | 3 | [LaurentExpansion/Main](Main.lean) → [DerivationReduction/RegularLift](../DerivationReduction/RegularLift.lean) |
 | Assembly | 2 | [LaurentExpansion/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

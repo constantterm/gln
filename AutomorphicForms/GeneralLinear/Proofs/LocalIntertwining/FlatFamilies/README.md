@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [FlatFamilies/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `transvection_inv_eq_neg`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → LocalZetaFunction.ScaledCharacterConductor → ReductionTheory.St_mat → GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LocallyConstantOfHasLevel → L…
-~~~
+In this directory, [FlatFamilies.ElementaryTimesTriangular](ElementaryTimesTriangular.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentsUnderElementary.lean](ExponentsUnderElementary.lean#L35) at line 35
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem lw_lI_mul_eq_and_add_eq (I : In k v n ϖ) (a b : Fin n) (hab : a.val + 1 = b.val) (z : v.adicCompletion k) (g : GL (Fin n) (v.adicCompletion k)) :
-~~~
+- $( h : i \ne j )$
+
+- $( c : K )$
+
+The conclusion is
+
+$$
+( \mathsf{tv} \thinspace i \thinspace j \thinspace h \thinspace c )^{-1} = \mathsf{tv} \thinspace i \thinspace j \thinspace h \thinspace ( - c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transvection_inv_eq_neg
+    (i j : Fin n)
+    (h : i ≠ j)
+    (c : K) :
+    (tv i j h c)⁻¹ = tv i j h (-c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerFunctions"]
+    m1["Elementary<br/>TimesTriangular"]
+    m2["IwasawaExponents"]
+    m3["MeasureNormalisation"]
+    m4["ExponentsUnderElementary"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalIntertwining.WhittakerFunctions](../../../LocalIntertwining/WhittakerFunctions.lean) · [FlatFamilies.ElementaryTimesTriangular](ElementaryTimesTriangular.lean) · [FlatFamilies.IwasawaExponents](IwasawaExponents.lean) · [LocalIntertwining.MeasureNormalisation](../MeasureNormalisation.lean) · [FlatFamilies.ExponentsUnderElementary](ExponentsUnderElementary.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [FlatFamilies/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

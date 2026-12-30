@@ -16,17 +16,47 @@ One exit from this directory is [RelationModule](RelationModule.lean), imported 
 
 [KanExtension/RelationModule](RelationModule.lean) → [Existence/TwoSidedResolutions](../Existence/TwoSidedResolutions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelationModule.lean](RelationModule.lean#L195) at line 195
+## Statement of `Const.diff_mul`
 
-~~~lean
-theorem Tate.fine (Θ : Tate R r) {S : Right (toric R r) M} (h : Reg S.axial (-(r + 3))) (t : 0 ≤ Θ.t) : S.Fine 0 Θ.t Θ.T := by
-~~~
+In this directory, [KanExtension.Defs](Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L54) at line 54
+- $( p )$
 
-~~~lean
-theorem Steps.Whole.regular {θ : 𝒯 →ᵍ 𝒟} {E : 𝒟.Mod Λ} {Φ : Steps ξ θ E} {𝒢 : Probes ξ} {η : Monomials 𝒯 𝒞} (W : Φ.Whole 𝒜 𝒢 η) {X 𝓕 k n}
-~~~
+The conclusion is
+
+$$
+c . \mathsf{diff} \thinspace K \thinspace \xi \thinspace ( p + 1 ) \cdot c . \mathsf{diff} \thinspace K \thinspace \xi \thinspace p = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Const.diff_mul
+    (p) :
+    c.diff K ξ (p + 1) * c.diff K ξ p = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ToricExtension"]
+    m1["Defs"]
+    m2["BaseChange"]
+    m3["GradedBimodule"]
+    m4["ApproximateExactness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KanExtension.ToricExtension](ToricExtension.lean) · [KanExtension.Defs](Defs.lean) · [GradedModules.BaseChange](../../GradedModules/BaseChange.lean) · [Vanishing.GradedBimodule](../Vanishing/GradedBimodule.lean) · [ThetaMultipliers.ApproximateExactness](../ApproximateExactness.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PureClosure.lean | 1 | [KanExtension/SolutionSubmodule](SolutionSubmodule.lean) → [ThetaMultipliers/PureClosure](../PureClosure.lean) |
 | RootRings | 1 | [KanExtension/NarrowPresentations](NarrowPresentations.lean) → [RootRings/RegularRing](../../RootRings/RegularRing.lean) |
 | Vanishing | 1 | [KanExtension/Defs](Defs.lean) → [Vanishing/GradedBimodule](../Vanishing/GradedBimodule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

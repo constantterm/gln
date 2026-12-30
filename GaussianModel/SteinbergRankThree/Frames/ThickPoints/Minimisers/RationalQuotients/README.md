@@ -16,17 +16,55 @@ One exit from this directory is [FlagPullback](FlagPullback.lean), imported by [
 
 [RationalQuotients/FlagPullback](FlagPullback.lean) → [Minimisers/RationalQuotients](../RationalQuotients.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FlagPullback.lean](FlagPullback.lean#L99) at line 99
+## Statement of `excess_sub_mono`
 
-~~~lean
-theorem keeps (k : v.KeepsShares δ U (A ⊔ B) C σ) (c : W.Countable) (s : U ⊆ W) (a : On W (A ⊔ B)) (o : ∀ τ, On W (σ τ)) (q : On Wᶜ Q')
-~~~
+In this directory, [RationalQuotients.ErrorDistribution](ErrorDistribution.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelPullback.lean](KernelPullback.lean#L100) at line 100
+- $( l : b \le n )$
 
-~~~lean
-theorem exists_spanning {t : ℝ} (ht : T.unit * β.area * exc ⊤ C * rk Q * exc ⊤ A = t) (f : S.Fits T β) (oA : On (X ∪ U)ᶜ A) (oY : On (X ∪ U)ᶜ Y)
-~~~
+- $\lbrace y \thinspace z : \alpha \rbrace$
+
+- $( k : y \le z )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace b \thinspace y - \mathsf{exc} \thinspace b \thinspace z \le \mathsf{exc} \thinspace n \thinspace y - \mathsf{exc} \thinspace n \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_sub_mono
+    (l : b ≤ n)
+    {y z : α}
+    (k : y ≤ z) :
+    exc b y - exc b z ≤ exc n y - exc n z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stack"]
+    m1["ErrorDistribution"]
+    m2["SiteRelations"]
+    m3["Shadow"]
+    m4["KernelPullback"]
+    m5["FlagPullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Stack](../../../../../MaassForms/RichFields/Stack.lean) · [RationalQuotients.ErrorDistribution](ErrorDistribution.lean) · [RichFields.SiteRelations](../../../../../MaassForms/RichFields/SiteRelations.lean) · [CoordinateFunctions.Shadow](../../../../Coordinates/Algebraic/CoordinateFunctions/Shadow.lean) · [RationalQuotients.KernelPullback](KernelPullback.lean) · [RationalQuotients.FlagPullback](FlagPullback.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RationalQuotients.lean | 2 | [RationalQuotients/FlagPullback](FlagPullback.lean) → [Minimisers/RationalQuotients](../RationalQuotients.lean) |
 | SteinbergForms | 2 | [RationalQuotients/ErrorDistribution](ErrorDistribution.lean) → [Minimisers/FrameCount](../../../../../SteinbergForms/Frames/ThickPoints/Minimisers/FrameCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

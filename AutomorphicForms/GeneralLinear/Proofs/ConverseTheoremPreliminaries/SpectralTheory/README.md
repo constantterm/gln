@@ -16,17 +16,45 @@ One exit from this directory is [CentralAverage](CentralAverage.lean), imported 
 
 [SpectralTheory/CentralAverage](CentralAverage.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CentralAverage.lean](CentralAverage.lean#L82) at line 82
+## Statement of `gen`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_base → GeneralLinearForms.ConverseTheoremPreliminaries.SliceMeasureIntegration → GeneralLinearForms.ConverseTheoremPreliminaries.Averagi…
-~~~
+In this directory, [SpectralTheory.Simplicity](Simplicity.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormCompleteness.lean](CuspFormCompleteness.lean#L10) at line 10
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : St_base → St_ker → CuspidalSpectralCompletenessStep → St_nz → AveragingOverRealScalars → St_spec := by
-~~~
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land v . \mathsf{asIdeal} . \mathsf{under} \thinspace \mathbb{Z} = \mathsf{Ideal} . \mathsf{span} \thinspace \lbrace ( p : \mathbb{Z} ) \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen
+    (v : Pl k) :
+    ∃ p : ℕ, p.Prime ∧ v.asIdeal.under ℤ = Ideal.span {(p : ℤ)}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterLists"]
+    m1["Simplicity"]
+    m2["Part01"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConverseTheoremPreliminaries.ParameterLists](../../../ConverseTheoremPreliminaries/ParameterLists.lean) · [SpectralTheory.Simplicity](Simplicity.lean) · [PlaceNorms.Part01](../../AlgebraicNumberTheory/PlaceNorms/Part01.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalMaassForms | 2 | [SpectralTheory/HeckeStability](HeckeStability.lean) → [ClassicalMaassForms/ClosedCuspidalSpace](../../ClassicalMaassForms/ClosedCuspidalSpace.lean) |
 | PoincareParseval | 2 | [SpectralTheory/RealScalarMatrix](RealScalarMatrix.lean) → [PoincareParseval/CongruenceSubgroup](../../PoincareParseval/CongruenceSubgroup.lean) |
 | ArchimedeanModels | 1 | [SpectralTheory/HeckeStability](HeckeStability.lean) → [Admissibility/SymmetricOperators](../../ArchimedeanModels/RealGroups/Admissibility/SymmetricOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

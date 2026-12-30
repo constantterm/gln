@@ -16,17 +16,44 @@ One exit from this directory is [FromKummerCharacters](FromKummerCharacters.lean
 
 [DecompositionGroup/FromKummerCharacters](FromKummerCharacters.lean) → [Specialisation/Main](../Specialisation/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromKummerCharacters.lean](FromKummerCharacters.lean#L19) at line 19
+## Statement of `kummerValuationExtensionUnique_holds`
 
-~~~lean
-theorem existsSpecialisationDatum_of_kuC (hKu : ChainFixerCharacterIsKummer) (hL : ReducedTowerLeResidueRange) (hO : ReductionContinuousSurjective) (hH : SurjectiveReductionIsIsomorphism) :
-~~~
+In this directory, [DecompositionGroup.KummerUniqueness](KummerUniqueness.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [StabiliserClosed.lean](StabiliserClosed.lean#L33) at line 33
+Here $\mathbf{N1}$ denotes `KummerValuationExtensionUnique`.
 
-~~~lean
-theorem isClosed_keep (w : ValuationSubring M) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kummerValuationExtensionUnique_holds :
+    KummerValuationExtensionUnique
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kummer"]
+    m1["KummerUniqueness"]
+    m2["IntegralityCriterion"]
+    m3["FromKummerStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DecompositionGroup.Kummer](Kummer.lean) · [DecompositionGroup.KummerUniqueness](KummerUniqueness.lean) · [KummerStep.IntegralityCriterion](../../FieldTheory/KummerStep/IntegralityCriterion.lean) · [DecompositionGroup.FromKummerStep](FromKummerStep.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 2 | [DecompositionGroup/StabiliserClosed](StabiliserClosed.lean) → [KummerOnChains/CompatibleRoots](../../FieldTheory/KummerOnChains/CompatibleRoots.lean) |
 | Specialisation | 1 | [DecompositionGroup/FromKummerCharacters](FromKummerCharacters.lean) → [Specialisation/Main](../Specialisation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

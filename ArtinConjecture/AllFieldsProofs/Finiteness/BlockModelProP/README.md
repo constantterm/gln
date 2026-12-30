@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [BlockModelProP/Main](Main.lean) → [ChartFiniteness/BlockModelProP](../../PatchedComplexes/ChartFiniteness/BlockModelProP.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L496) at line 496
+## Statement of `aug_relMap`
 
-~~~lean
-theorem blockModelAt_of_isProP (ok : y.Ok) (h𝒜 : 𝒜 = ⊥ ∨ 𝒜 = ⊤) {M : ℕ} (B : Blk N M D.K) (le : B.V ⊆ wild p _)
-~~~
+In this directory, [BlockModelProP.Main](Main.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( u )$
+
+The conclusion is
+
+$$
+( \mathsf{aug} \thinspace A \thinspace H ) . \mathsf{hom} \thinspace ( ( \mathsf{relMap} \thinspace A \thinspace H ) . \mathsf{hom} \thinspace u ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aug_relMap
+    (u) :
+    (aug A H).hom ((relMap A H).hom u) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedField"]
+    m1["Main"]
+    m2["Chart"]
+    m3["InducedModules"]
+    m4["BlockModelProP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.FixedField](../../../AllFields/EveryField/PatchedComplexes/FixedField.lean) · [BlockModelProP.Main](Main.lean) · [PatchedComplexes.Chart](../../../AllFields/EveryField/PatchedComplexes/Chart.lean) · [PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [ChartFiniteness.BlockModelProP](../../PatchedComplexes/ChartFiniteness/BlockModelProP.lean)
 
 ## Files here
 
@@ -46,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [BlockModelProP/Main](Main.lean) → [ChartFiniteness/BlockModelProP](../../PatchedComplexes/ChartFiniteness/BlockModelProP.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

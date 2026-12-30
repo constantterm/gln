@@ -16,17 +16,44 @@ One exit from this directory is [HeckeCharacter](HeckeCharacter.lean), imported 
 
 [WeightTwoForms/HeckeCharacter](HeckeCharacter.lean) → [Cone/CrossingMeasureHypothesis](../CrossingMeasureHypothesis.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeCharacter.lean](HeckeCharacter.lean#L226) at line 226
+## Statement of `unique`
 
-~~~lean
-theorem weightTwo_cubic : WeightTwo (frobTrace cubic ·) 3 :=
-~~~
+In this directory, [WeightTwoForms.FunctionalEquationPairing](FunctionalEquationPairing.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [TateCurve.lean](TateCurve.lean#L34) at line 34
+The conclusion is
 
-~~~lean
-theorem exists_weightTwo (m : Modularity) {p : ℕ} (hp : p.Prime) :
-~~~
+$$
+\mathsf{Pairs} \thinspace W \thinspace F \thinspace x \to \mathsf{Pairs} \thinspace W \thinspace F \thinspace y \to x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unique :
+    Pairs W F x → Pairs W F y → x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaFactors"]
+    m1["Functional<br/>EquationPairing"]
+    m2["LocalTerms"]
+    m3["Steps"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ExplicitFormula.GammaFactors](../ExplicitFormula/GammaFactors.lean) · [WeightTwoForms.FunctionalEquationPairing](FunctionalEquationPairing.lean) · [WeightTwoForms.LocalTerms](LocalTerms.lean) · [ParameterConductorBound.Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/Steps.lean) · [WeightTwoForms.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConeFromCrossingMeasure.lean | 1 | [WeightTwoForms/Main](Main.lean) → [Cone/ConeFromCrossingMeasure](../ConeFromCrossingMeasure.lean) |
 | FiniteCovers | 1 | [WeightTwoForms/CubicPointCount](CubicPointCount.lean) → [GaussianPrimes/GaussPointCount](../../../FiniteCovers/InfinitePlace/GaussianPrimes/GaussPointCount.lean) |
 | ModularCurves | 1 | [WeightTwoForms/Defs](Defs.lean) → [CuspForms/EulerProduct](../../ModularCurves/CuspForms/EulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

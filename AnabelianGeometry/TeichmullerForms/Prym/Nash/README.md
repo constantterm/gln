@@ -16,17 +16,42 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Teic
 
 [Nash/Embeddings](Embeddings.lean) → [Prym/Nash](../Nash.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L53) at line 53
+## Statement of `constantCoeff_taylor`
 
-~~~lean
-theorem exists_embedding [Algebra.IsAlgebraic A K] [FaithfulSMul A K] [IsAlgClosed C] {L : Type} [Field L]
-~~~
+In this directory, [Nash.Taylor](Taylor.lean#L46) gives the following theorem. Section variables and instances remain in scope.
 
-From [Splitting.lean](Splitting.lean#L169) at line 169
+The conclusion is
 
-~~~lean
-theorem mem_henselization_of_conjugates {ι k l : Type} [Field k] [CharZero k] [Algebra k A] [CommRing l]
-~~~
+$$
+\mathsf{constantCoeff} \thinspace ( \mathsf{taylor} \thinspace x \thinspace f ) = f \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_taylor :
+    constantCoeff (taylor x f) = f x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSeries"]
+    m1["Taylor"]
+    m2["Nash"]
+    m3["LocalPeriods"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nash.PowerSeries](PowerSeries.lean) · [Nash.Taylor](Taylor.lean) · [Prym.Nash](../Nash.lean) · [Prym.LocalPeriods](../LocalPeriods.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nash.lean | 3 | [Nash/Embeddings](Embeddings.lean) → [Prym/Nash](../Nash.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

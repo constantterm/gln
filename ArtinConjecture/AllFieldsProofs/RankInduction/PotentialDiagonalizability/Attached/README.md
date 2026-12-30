@@ -16,11 +16,57 @@ One exit from this directory is [CoefficientExtension](CoefficientExtension.lean
 
 [Attached/CoefficientExtension](CoefficientExtension.lean) → [DatumUniqueness/Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientExtension.lean](CoefficientExtension.lean#L10) at line 10
+## Statement of `inc_comp`
 
-~~~lean
-theorem attached_of_coeff_extension (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) {E' E'' : PadicCoeffField p}
-~~~
+In a related module on the import path, [DatumUniqueness.Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace E \thinspace E^{\prime} \thinspace E^{\prime \prime} : \mathbf{N1} \thinspace p \rbrace$
+
+- $( h : E \le E^{\prime} )$
+
+- $( h^{\prime} : E^{\prime} \le E^{\prime \prime} )$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`.
+
+The conclusion is
+
+$$
+( \mathsf{inc} \thinspace h^{\prime} ) . \mathsf{comp} \thinspace ( \mathsf{inc} \thinspace h ) = \mathsf{inc} \thinspace ( h . \mathsf{trans} \thinspace h^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_comp
+    {E E' E'' : PadicCoeffField p}
+    (h : E ≤ E')
+    (h' : E' ≤ E'') :
+    (inc h').comp (inc h) = inc (h.trans h')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Attached.<br/>CoefficientExtension"]
+    m1["Basic"]
+    m2["Frame"]
+    m3["Functoriality"]
+    m4["DatumSpecialisation.<br/>CoefficientExtension"]
+    m5["CoefficientChange"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Attached.CoefficientExtension](CoefficientExtension.lean) · [DatumUniqueness.Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean) · [AuxiliaryFields.Frame](../AuxiliaryFields/Frame.lean) · [RationalData.Functoriality](../RationalData/Functoriality.lean) · [DatumSpecialisation.CoefficientExtension](../../../PotentialDiagonalizability/DatumSpecialisation/CoefficientExtension.lean) · [DiagonalEndLift.CoefficientChange](../../../PotentialDiagonalizability/DiagonalEndLift/CoefficientChange.lean)
 
 ## Files here
 
@@ -48,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PotentialDiagonalizability | 2 | [Attached/CoefficientExtension](CoefficientExtension.lean) → [DatumUniqueness/Basic](../../../PotentialDiagonalizability/DatumUniqueness/Basic.lean) |
 | RationalData | 1 | [Attached/CoefficientExtension](CoefficientExtension.lean) → [RationalData/SamePeriodMatrix](../RationalData/SamePeriodMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

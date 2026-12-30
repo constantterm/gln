@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/Mar
 
 [Faithful/Main](Main.lean) → [MarkedLine/Main](../MarkedLine/Main.lean) → … 6 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `pnorm_conjPrime`
 
-~~~lean
-theorem exists_line (𝓜 : LargeMatrices K L) (charges : Marks.HasCharges L C) {g : K ≃ₐ[ℚ] K} (ne : g ≠ 1) {𝒰 : Ultrafilter ℕ}
-~~~
+In a related module on the import path, [Faithful.Conjugation](../../../../../../Foundations/Motives/NumberFields/Faithful/Conjugation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Separation.lean](Separation.lean#L11) at line 11
+- $( v : \mathsf{Place} \thinspace K )$
 
-~~~lean
-theorem exists_apart [PrimeFacts K] [MarksSeparate 𝓜] (B : Bubbles 𝓜 C) {u : Idele K} (u1 : inorm u = 1) (ne : (u : Ideles.Class K) ≠ 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{pnorm} \thinspace ( \mathsf{conjPrime} \thinspace g \thinspace v ) = \mathsf{pnorm} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pnorm_conjPrime
+    (v : Place K) :
+    pnorm (conjPrime g v) = pnorm v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["Twist"]
+    m2["NumberFields.Defs"]
+    m3["TestFunctions"]
+    m4["Main"]
+    m5["Hecke.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Faithful.Conjugation](../../../../../../Foundations/Motives/NumberFields/Faithful/Conjugation.lean) · [Faithful.Twist](Twist.lean) · [NumberFields.Defs](../Defs.lean) · [Theta.TestFunctions](../../TestFunctions.lean) · [Faithful.Main](Main.lean) · [Hecke.Defs](../../../../../../Foundations/Hecke/Defs.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedLine | 1 | [Faithful/Main](Main.lean) → [MarkedLine/Main](../MarkedLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

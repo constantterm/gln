@@ -16,17 +16,50 @@ One exit from this directory is [Compatibility](Compatibility.lean), imported by
 
 [AuxiliaryOperators/Compatibility](Compatibility.lean) → [ConvolutionOperators/OperatorExistence](../ConvolutionOperators/OperatorExistence.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compatibility.lean](Compatibility.lean#L75) at line 75
+## Statement of `blockDet_eq_det_block`
 
-~~~lean
-theorem cmp (hEU : EUnif) (hRO : ResOne) {c : Coef B} {W0 : BasicWeightData D} {n : ℕ} {𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)} {cc : ℕ}
-~~~
+In this directory, [AuxiliaryOperators.InvolutionDiagonal](InvolutionDiagonal.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.Fam.positiveOperatorsOfResidueDegreeOne_holds : ArtinGalois.Fam.PositiveOperatorsOfResidueDegreeOne := fun hEU hRO B => ArtinGaloisProofs.AuxiliaryPlaceOperator.positiveOperatorsExis…
-~~~
+- $( g : \mathsf{GLw} \thinspace D \thinspace w )$
+
+The conclusion is
+
+$$
+\mathsf{lowerBlockDet} \thinspace D \thinspace k \thinspace g = ( \mathsf{bS} \thinspace k \thinspace g . \mathsf{val} ) . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockDet_eq_det_block
+    (k : ℕ)
+    (g : GLw D w) :
+    lowerBlockDet D k g = (bS k g.val).det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitPartResidue"]
+    m1["InvolutionDiagonal"]
+    m2["LocalTerms"]
+    m3["Compatibility"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryOperators.UnitPartResidue](UnitPartResidue.lean) · [AuxiliaryOperators.InvolutionDiagonal](InvolutionDiagonal.lean) · [AuxiliaryOperators.LocalTerms](LocalTerms.lean) · [AuxiliaryOperators.Compatibility](Compatibility.lean) · [LocalTrace.Main](../../PadicGroups/LocalTrace/Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConvolutionOperators | 1 | [AuxiliaryOperators/Compatibility](Compatibility.lean) → [ConvolutionOperators/OperatorExistence](../ConvolutionOperators/OperatorExistence.lean) |
 | LocalOperators | 1 | [AuxiliaryOperators/Compatibility](Compatibility.lean) → [LocalOperators/IdentityDoubleCoset](../LocalOperators/IdentityDoubleCoset.lean) |
 | PadicGroups | 1 | [AuxiliaryOperators/UnitPartResidue](UnitPartResidue.lean) → [LocalTrace/Main](../../PadicGroups/LocalTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

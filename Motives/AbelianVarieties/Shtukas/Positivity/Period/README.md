@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Positivi
 
 [Period/Main](Main.lean) → [Positivity/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `top_ge`
 
-~~~lean
-theorem periodsExist (W : HeightedPlaceSystem) [StateTheory] [HeightAverageLaws] [ElementFunctorNoiseTheory] [Chebotarev] [W.HasShtukas] [Shtuka.HasCross W]
-~~~
+In this directory, [Period.RealDigits](RealDigits.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Means/CoverAveragesOneIndex.lean](Means/CoverAveragesOneIndex.lean#L243) at line 243
+The conclusion is
 
-~~~lean
-theorem dist_avg_scale {Ω : Type} [Finite Ω] [Nonempty Ω] {w : ColourProbabilityWeights X} {s : ℝ} {s' B : ℝ} {C : W.Place → W.Flag Ω} :
-~~~
+$$
+2 \cdot ( S . a : \mathbb{R} ) + 100 \le S . \mathsf{top} \land ( 12 : \mathbb{R} ) \le S . a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_ge :
+    2 * (S.a : ℝ) + 100 ≤ S.top ∧ (12 : ℝ) ≤ S.a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoAdicParts"]
+    m1["RealDigits"]
+    m2["Boxes"]
+    m3["ChangeOfFrame"]
+    m4["Parameters"]
+    m5["FixedVectorPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Period.TwoAdicParts](TwoAdicParts.lean) · [Period.RealDigits](RealDigits.lean) · [Period.Boxes](Boxes.lean) · [Period.ChangeOfFrame](ChangeOfFrame.lean) · [Period.Parameters](Parameters.lean) · [Period.FixedVectorPeriod](FixedVectorPeriod.lean)
 
 ## Subdirectories
 
@@ -75,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cover | 2 | [Means/CoverAveragesOneIndex](Means/CoverAveragesOneIndex.lean) → [Cover/PrimeAverages](../Cover/PrimeAverages.lean) |
 | Main.lean | 1 | [Period/Main](Main.lean) → [Positivity/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [InertiaLifting](InertiaLifting.lean), imported 
 
 [AlmostPurity/InertiaLifting](InertiaLifting.lean) → [Prym/SpecialiseInertia](../../../../ReciprocityLaw/Prym/SpecialiseInertia.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaLifting.lean](InertiaLifting.lean#L100) at line 100
+## Statement of `exists_fixed_mul_mem_conjugateIntegralSubring`
 
-~~~lean
-theorem exists_inertia_lift_complex_conj (V : ValuationSubring ℂ) : ∃ t : ℂ ≃ₐ[ℝ] ℂ, (∀ x ∈ V, V.valuation (t x - x) < 1) ∧
-~~~
+In this directory, [AlmostPurity.Separation](Separation.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameCovers.lean](TameCovers.lean#L51) at line 51
+- $\lbrace b : L \rbrace$
 
-~~~lean
-theorem tameCover_ab : PlaceValuesAndConjugacy → KummerTowerGroup → LaurentPolynomialChartBound → MaximumPrinciple₂ → AbhyankarTameRoots := fun ev ku _ _ p _ X hp c S hO hS => by
-~~~
+- $( \mathsf{hb} : v \thinspace b \le 1 )$
+
+Here $\mathbf{N1}$ denotes `conjugateIntegralSubring`.
+
+The conclusion is
+
+$$
+\exists s , v \thinspace s = 1 \land b \cdot s \in \mathbf{N1} \thinspace v \thinspace F \land \forall i \in I , i \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixed_mul_mem_conjugateIntegralSubring
+    {b : L}
+    (hb : v b ≤ 1) :
+    ∃ s, v s = 1 ∧ b * s ∈ conjugateIntegralSubring v F ∧ ∀ i ∈ I, i s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["Separation"]
+    m2["DualBasis"]
+    m3["Main"]
+    m4["PlaceAvoidance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [AlmostPurity.Separation](Separation.lean) · [AlmostPurity.DualBasis](DualBasis.lean) · [AlmostPurity.Main](Main.lean) · [Charts.PlaceAvoidance](../Charts/PlaceAvoidance.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSimpson | 3 | [AlmostPurity/InertiaLifting](InertiaLifting.lean) → [Charts/SeparatingElement](../../PadicSimpson/Charts/SeparatingElement.lean) |
 | Curves | 2 | [AlmostPurity/AlgebraicClosureDescent](AlgebraicClosureDescent.lean) → [Part19/Part48](../../../Curves/LemmasTwentyThree/Part19/Part48.lean) |
 | Birational | 1 | [AlmostPurity/Inertia](Inertia.lean) → [ValuationsAndInertia/Compactness](../../../Birational/ValuationsAndInertia/Compactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Gr
 
 [RiemannRoch/Basic](Basic.lean) → [Graphs/Defs](../Graphs/Defs.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L276) at line 276
+## Statement of `perm_iff`
 
-~~~lean
-theorem excess_sections_sup_le (hF : σ.Dom F) (hG : σ.Dom G) : exc (σ.Γ k (F ⊔ G)) (σ.Γ k F ⊔ σ.Γ k G) ≤ H1 ⊥ (F ⊓ G) k := by
-~~~
+In this directory, [RiemannRoch.Regular](Regular.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L68) at line 68
+- $\lbrace g : \mathsf{Perm} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem Tower.exists_resolved (Ω : Tower) {Z : Flow} {G : Family Z} (h : G.Linear) (φ : ∀ n, Ext G.L (Ω.L n)) {ξ : ℕ → ℝ} (e : ∀ n, Ω.c n = (ξ n).exp)
-~~~
+The conclusion is
+
+$$
+C \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) \leftrightarrow C \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perm_iff
+    {g : Perm Site} :
+    C (perm g X) ↔ C X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Regular"]
+    m2["Metric"]
+    m3["MonoidAction"]
+    m4["Basic"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRoch.Defs](Defs.lean) · [RiemannRoch.Regular](Regular.lean) · [Classes.Metric](../Classes/Metric.lean) · [Sheaves.MonoidAction](../Sheaves/MonoidAction.lean) · [RiemannRoch.Basic](Basic.lean) · [RiemannRoch.Lemmas](Lemmas.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CodesAndCurves | 4 | [RiemannRoch/Statement](Statement.lean) → [CodesAndCurves/Main](../CodesAndCurves/Main.lean) |
 | Graphs | 4 | [RiemannRoch/Basic](Basic.lean) → [Graphs/Defs](../Graphs/Defs.lean) |
 | MovingDivisors | 3 | [RiemannRoch/Basic](Basic.lean) → [RegularDivisors/Sections](../MovingDivisors/RegularDivisors/Sections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

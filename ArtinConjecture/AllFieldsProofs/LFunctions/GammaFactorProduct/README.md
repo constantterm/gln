@@ -16,17 +16,47 @@ One exit from this directory is [GammaOffZero](GammaOffZero.lean), imported by [
 
 [GammaFactorProduct/GammaOffZero](GammaOffZero.lean) → [RankOne/TateGammaInductivity](../../../AllFields/RankOne/TateGammaInductivity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaOffZero.lean](GammaOffZero.lean#L8) at line 8
+## Statement of `inv_apply`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.B.headGammaOff0_holds : ArtinAllFieldsProofs.Z.B.HeadGammaOff0 := by
-~~~
+In this directory, [GammaFactorProduct.PlacesOverCount](PlacesOverCount.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothPartNorm.lean](SmoothPartNorm.lean#L160) at line 160
+- $( x : \mathbb{C} )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.B.smoothPartNormComp_holds : ArtinAllFieldsProofs.Z.B.SmoothPartNormComp := by
-~~~
+The conclusion is
+
+$$
+\mathsf{inv} \thinspace \iota \thinspace ( \iota \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_apply
+    (x : ℂ) :
+    inv ι (ι x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothPartNorm"]
+    m1["PlacesOverCount"]
+    m2["Restriction<br/>CountStatement"]
+    m3["Main"]
+    m4["RestrictionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GammaFactorProduct.SmoothPartNorm](SmoothPartNorm.lean) · [GammaFactorProduct.PlacesOverCount](PlacesOverCount.lean) · [GammaFactorProduct.RestrictionCountStatement](RestrictionCountStatement.lean) · [KatzArtinFormalism.Main](../KatzArtinFormalism/Main.lean) · [GammaFactorProduct.RestrictionCount](RestrictionCount.lean)
 
 ## Files here
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KatzMeasure | 9 | [GammaFactorProduct/Assembly](Assembly.lean) → [KatzMeasure/Main](../KatzMeasure/Main.lean) |
 | ClassFieldTheory | 2 | [GammaFactorProduct/SmoothPartNorm](SmoothPartNorm.lean) → [AlgebraicHeckeCharacters/LocalComponent](../../ClassFieldTheory/AlgebraicHeckeCharacters/LocalComponent.lean) |
 | AllFields | 1 | [GammaFactorProduct/GammaOffZero](GammaOffZero.lean) → [RankOne/TateGammaInductivity](../../../AllFields/RankOne/TateGammaInductivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

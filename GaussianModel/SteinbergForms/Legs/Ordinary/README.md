@@ -16,17 +16,47 @@ One exit from this directory is [PolarisedVarietyCongruences](PolarisedVarietyCo
 
 [Ordinary/PolarisedVarietyCongruences](PolarisedVarietyCongruences.lean) → [Points/Basic](../Heights/Points/Basic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolarisedVarietyCongruences.lean](PolarisedVarietyCongruences.lean#L91) at line 91
+## Statement of `mem_under`
 
-~~~lean
-theorem isPoint {L : Lin} [World L] (W : AllFields τ L) [HasAdic W] [Finite α] [Nonempty ι] [A.Algebraic] (z : Polarised A) (p : 0 < w) (a : α → V × ℝ) :
-~~~
+In this directory, [Ordinary.LocalLinearAlgebra](LocalLinearAlgebra.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PassageToModels.lean](PassageToModels.lean#L205) at line 205
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem HeightLe.exists_model [Nonempty ι] (h : x.HeightLe p₀ c) (γ : GalQ) (s0 : 0 < s) (δ0 : 0 < δ) (δ1 : δ < 1) (H0 : 0 ≤ H) (l : c * s < H) :
-~~~
+The conclusion is
+
+$$
+x \in ( \mathsf{under} \thinspace P \thinspace j ) . \mathsf{asIdeal} \leftrightarrow P . v \thinspace ( j \thinspace x ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_under
+    {x} :
+    x ∈ (under P j).asIdeal ↔ P.v (j x) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionsAtInfinity"]
+    m1["LocalLinearAlgebra"]
+    m2["Place"]
+    m3["MonomialBases"]
+    m4["MatrixHeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heights.ReductionsAtInfinity](../Heights/ReductionsAtInfinity.lean) · [Ordinary.LocalLinearAlgebra](LocalLinearAlgebra.lean) · [Reduction.Place](../../AbelianVarieties/Reduction/Place.lean) · [Ordinary.MonomialBases](MonomialBases.lean) · [Ordinary.MatrixHeights](MatrixHeights.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruences | 2 | [Ordinary/Defs](Defs.lean) → [Congruences/Defs](../Congruences/Defs.lean) |
 | Heights | 2 | [Ordinary/PolarisedVarietyCongruences](PolarisedVarietyCongruences.lean) → [Points/Basic](../Heights/Points/Basic.lean) |
 | Theta | 1 | [Ordinary/PassageToModels](PassageToModels.lean) → [ManySolutions/InductionStep](../../Theta/ManySolutions/InductionStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

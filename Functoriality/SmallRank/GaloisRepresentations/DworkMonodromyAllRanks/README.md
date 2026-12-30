@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [DworkMonodromyAllRanks/Main](Main.lean) → [FontaineMazurSmallPrimes/Main](../FontaineMazurSmallPrimes/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L705) at line 705
+## Statement of `not_mem_of_mul`
 
-~~~lean
-theorem goursat_structure_any_rank (geo : DworkFamily.DeterminantClassAllRanks.GeometricDetClassTrivialAnyRank) : DworkFamily.FontaineMazurAllRanks.DworkBigImageGoursat := goursat_structure_of_big_monod…
-~~~
+In this directory, [DworkMonodromyAllRanks.BigImage](BigImage.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BigImage.lean](BigImage.lean#L1380) at line 1380
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem dworkCharacterSumEvaluation_holds : DworkCharacterSumEvaluation := by
-~~~
+- $( h : ( ( 2 \cdot N : \mathbb{N} ) : \mathsf{Zb} ) \notin P )$
+
+The conclusion is
+
+$$
+( N : \mathsf{Zb} ) \notin P \land ( 2 : \mathsf{Zb} ) \notin P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_of_mul
+    {N : ℕ}
+    (h : ((2 * N : ℕ) : Zb) ∉ P) :
+    (N : Zb) ∉ P ∧ (2 : Zb) ∉ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicResultantBound"]
+    m1["BigImage"]
+    m2["RootsOfUnitySums"]
+    m3["TwistedFrobenius<br/>PointCount"]
+    m4["Main"]
+    m5["DecompositionAnd<br/>GeometricGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DworkMonodromyAllRanks.CyclotomicResultantBound](CyclotomicResultantBound.lean) · [DworkMonodromyAllRanks.BigImage](BigImage.lean) · [DworkMonodromyAllRanks.RootsOfUnitySums](RootsOfUnitySums.lean) · [DworkMonodromyAllRanks.TwistedFrobeniusPointCount](TwistedFrobeniusPointCount.lean) · [DworkMonodromyAllRanks.Main](Main.lean) · [DworkMonodromyAllRanks.DecompositionAndGeometricGroups](DecompositionAndGeometricGroups.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [DworkMonodromyAllRanks/Main](Main.lean) → [Monodromy/InertiaNontrivial](../../../../Reciprocity/RegularWeight/Families/Monodromy/InertiaNontrivial.lean) |
 | FontaineMazurAllRanks | 3 | [DworkMonodromyAllRanks/Main](Main.lean) → [FontaineMazurAllRanks/Main](../FontaineMazurAllRanks/Main.lean) |
 | DeterminantClassesAllRanks | 1 | [DworkMonodromyAllRanks/GeometricElements](GeometricElements.lean) → [DeterminantClassesAllRanks/RationalStructure](../DeterminantClassesAllRanks/RationalStructure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

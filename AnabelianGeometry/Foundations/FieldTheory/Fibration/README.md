@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Fibration/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `trdeg_localization_away₂`
 
-~~~lean
-theorem fib_holds : Fib := by
-~~~
+In this directory, [Fibration.AlgebraicClosureGenerators](AlgebraicClosureGenerators.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicClosureGenerators.lean](AlgebraicClosureGenerators.lean#L101) at line 101
+- $\lbrace a : A \rbrace$
 
-~~~lean
-theorem gens (K : Type) [Field K] [Algebra ka K] [Algebra.EssFiniteType ka K] (F : IntermediateField ka K) (hF : F.FG) :
-~~~
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{trdeg} \thinspace \mathsf{ka} \thinspace ( \mathsf{Localization} . \mathsf{Away} \thinspace a ) = \mathsf{Algebra} . \mathsf{trdeg} \thinspace \mathsf{ka} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trdeg_localization_away₂
+    {a : A}
+    (ha : a ≠ 0) :
+    Algebra.trdeg ka (Localization.Away a) = Algebra.trdeg ka A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["AlgebraicClosure<br/>Generators"]
+    m2["FiniteConstants.Main"]
+    m3["Fibration.Main"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalSystems.Restriction](../../EtaleCohomology/LocalSystems/Restriction.lean) · [Fibration.AlgebraicClosureGenerators](AlgebraicClosureGenerators.lean) · [FiniteConstants.Main](../FiniteConstants/Main.lean) · [Fibration.Main](Main.lean) · [Purity.Part03](../../GaloisRepresentations/Purity/Part03.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 3 | [Fibration/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | EtaleCohomology | 1 | [Fibration/Main](Main.lean) → [WeightGap/Purity](../../EtaleCohomology/WeightGap/Purity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

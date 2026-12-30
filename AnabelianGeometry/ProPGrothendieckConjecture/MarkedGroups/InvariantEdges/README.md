@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Fra
 
 [InvariantEdges/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `auxiliaryStatement_holds₂`
 
-~~~lean
-theorem auxiliaryStatement_holds₂ : ProPGrothendieck.MarkedSurfaceGroups.PointWithGlobalFiniteOrbits := by
-~~~
+In this directory, [InvariantEdges.Main](Main.lean#L73) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `MarkedSurfaceGroups`, $\mathbf{N3}$ denotes `PointWithGlobalFiniteOrbits`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem auxiliaryStatement_holds₂ :
+    ProPGrothendieck.MarkedSurfaceGroups.PointWithGlobalFiniteOrbits
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DoubleDefs"]
+    m1["InvariantEdges.Main"]
+    m2["HigherDimensional<br/>Base.Main"]
+    m3["Assembly"]
+    m4["FramesAnd<br/>Derivations.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [InvariantEdges.Main](Main.lean) · [HigherDimensionalBase.Main](../../SurfaceGroupActions/HigherDimensionalBase/Main.lean) · [NodalFibres.Assembly](../../SurfaceGroupActions/NodalFibres/Assembly.lean) · [FramesAndDerivations.Main](../FramesAndDerivations/Main.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FramesAndDerivations | 1 | [InvariantEdges/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

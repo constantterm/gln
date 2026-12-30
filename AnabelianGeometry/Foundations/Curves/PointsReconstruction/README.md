@@ -16,17 +16,59 @@ One exit from this directory is [InfinitelyManyPlaces](InfinitelyManyPlaces.lean
 
 [PointsReconstruction/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [LegendreCurve/PlacesPointsBijection](../../EllipticCurves/LegendreCurve/PlacesPointsBijection.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitelyManyPlaces.lean](InfinitelyManyPlaces.lean#L25) at line 25
+## Statement of `AInfH1_lt`
 
-~~~lean
-theorem aInf_holds : InfinitelyManyPlaces := by
-~~~
+In this directory, [PointsReconstruction.ZeroOfNonconstant](ZeroOfNonconstant.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneLevelStatements.lean](OneLevelStatements.lean#L8) at line 8
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-structure KummerRelation {F F' : Type} [Field F] [Field F'] (n : ℕ) (R : F → F' → Prop) : Prop where
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( V : \mathbf{N1} \thinspace F )$
+
+- $\lbrace y : F \rbrace$
+
+- $( \mathsf{hy} : y^{-1} \notin V )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace y \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem AInfH1_lt
+    {F : Type}
+    [Field F]
+    (V : ValuationSubring F)
+    {y : F}
+    (hy : y⁻¹ ∉ V) :
+    V.valuation y < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneLevelStatements"]
+    m1["ZeroOfNonconstant"]
+    m2["InfinitelyManyPlaces"]
+    m3["PlacesPointsBijection"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PointsReconstruction.OneLevelStatements](OneLevelStatements.lean) · [PointsReconstruction.ZeroOfNonconstant](ZeroOfNonconstant.lean) · [PointsReconstruction.InfinitelyManyPlaces](InfinitelyManyPlaces.lean) · [LegendreCurve.PlacesPointsBijection](../../EllipticCurves/LegendreCurve/PlacesPointsBijection.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorsModPrime | 1 | [PointsReconstruction/SupportBijection](SupportBijection.lean) → [DivisorsModPrime/Reduction](../DivisorsModPrime/Reduction.lean) |
 | EllipticCurves | 1 | [PointsReconstruction/InfinitelyManyPlaces](InfinitelyManyPlaces.lean) → [LegendreCurve/PlacesPointsBijection](../../EllipticCurves/LegendreCurve/PlacesPointsBijection.lean) |
 | FixedPlaces | 1 | [PointsReconstruction/TrivialDivisorPower](TrivialDivisorPower.lean) → [FixedPlaces/DivisorValuation](../FixedPlaces/DivisorValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

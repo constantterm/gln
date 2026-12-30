@@ -16,17 +16,45 @@ One exit from this directory is [GaussMapHeight](GaussMapHeight.lean), imported 
 
 [ThetaHeight/GaussMapHeight](GaussMapHeight.lean) → [CanonicalLifts/Main](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/Main.lean) → [MainTheorems/Main](../../Motives/AbelianVarieties/ClassicalResults/Assembly/MainTheorems/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [GaussMapHeight.lean](GaussMapHeight.lean#L71) at line 71
+## Statement of `genUnitE_map_eq_single`
 
-~~~lean
-theorem gaussPoly : GaussHyp.GaussWith size fun n d => size n * d ^ (size n + 1) := poly_of gaussAll
-~~~
+In this directory, [ThetaHeight.SymplecticGenerators](SymplecticGenerators.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobiReduction.lean](JacobiReduction.lean#L341) at line 341
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem jacobi_holds : Jacobi := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{genUnitE} \thinspace g ) . \mathsf{map} \thinspace ( ( \uparrow ) : \mathbb{Z} \to \mathbb{C} ) = \mathsf{single} \thinspace 0 \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genUnitE_map_eq_single
+    (g : ℕ) :
+    (genUnitE g).map ((↑) : ℤ → ℂ) = single 0 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionStatements"]
+    m1["SymplecticGenerators"]
+    m2["JacobiReduction"]
+    m3["Generators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaHeight.ReductionStatements](ReductionStatements.lean) · [ThetaHeight.SymplecticGenerators](SymplecticGenerators.lean) · [ThetaHeightExplicit.JacobiReduction](../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) · [SiegelReduction.Generators](../../AbcConjecture/NumberFields/ThetaHeights/SiegelReduction/Generators.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbcConjecture | 4 | [ThetaHeight/JacobiReduction](JacobiReduction.lean) → [Reduction/MinkowskiReduction](../../AbcConjecture/NumberFields/ThetaHeights/ThetaImage/Reduction/MinkowskiReduction.lean) |
 | ZilberPink | 3 | [ThetaHeight/JacobiReduction](JacobiReduction.lean) → [ThetaHeightExplicit/JacobiReduction](../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean) |
 | Motives | 1 | [ThetaHeight/GaussMapHeight](GaussMapHeight.lean) → [CanonicalLifts/Main](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

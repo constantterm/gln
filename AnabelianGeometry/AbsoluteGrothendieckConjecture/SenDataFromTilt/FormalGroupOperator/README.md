@@ -16,17 +16,49 @@ One exit from this directory is [OperatorFromTilt](OperatorFromTilt.lean), impor
 
 [FormalGroupOperator/OperatorFromTilt](OperatorFromTilt.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorFromTilt.lean](OperatorFromTilt.lean#L26) at line 26
+## Statement of `rho_lt_one`
 
-~~~lean
-theorem senOperatorOfBound_holds : senOperatorOfBound := by
-~~~
+In this directory, [FormalGroupOperator.CyclotomicRadii](CyclotomicRadii.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicRadii.lean](CyclotomicRadii.lean#L100) at line 100
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem tiltRadiiCofinal_holds : tiltRadiiCofinal := by
-~~~
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace n \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_lt_one
+    (n : ℕ) :
+    torsionPointRadius p n < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.FormalGroupOperator.CyclotomicRadii"]
+    m2["OperatorConditional"]
+    m3["SenOperator"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.FormalGroupOperator.CyclotomicRadii"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FormalGroupOperator.Statement](Statement.lean) · [FormalGroupOperator.CyclotomicRadii](CyclotomicRadii.lean) · [FormalGroupOperator.OperatorConditional](OperatorConditional.lean) · [TwistedRankOneModule.SenOperator](../../HodgeTateRankTwoLattice/TwistedRankOneModule/SenOperator.lean) · [FormalGroupOperator.CyclotomicRadii](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleWeightOne | 4 | [Cocycle/Matrices](Cocycle/Matrices.lean) → [MultiplicativeLeafOperator/TiltCocycles](../../SingleWeightOne/MultiplicativeLeafOperator/TiltCocycles.lean) |
 | AtEveryPrime | 2 | [FormalGroupOperator/CyclotomicRadii](CyclotomicRadii.lean) → [FormalGroupOperator/CyclotomicRadii](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) |
 | GaussPointSenTheory | 1 | [Leibniz/DerivationBound](Leibniz/DerivationBound.lean) → [SenOperator/LogarithmMatrix](../../GaussPointSenTheory/SenOperator/LogarithmMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

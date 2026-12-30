@@ -16,17 +16,40 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TorsionTranslation/Main](Main.lean) → [TorsionTranslateInvariance/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `valueTaylorSeries_add`
 
-~~~lean
-theorem tau_main (p : ℕ) [Fact p.Prime] : TorsionTranslationReduction p := by
-~~~
+In this directory, [TorsionTranslation.TaylorSeries](TaylorSeries.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [TranslationCommutesDerivation.lean](TranslationCommutesDerivation.lean#L30) at line 30
+The conclusion is
 
-~~~lean
-theorem shift_th {ζ : Fin h → ℂ_[p]} (hz : ∀ i, ‖ζ i - 1‖ < 1) {f : padicComplexPowerSeries p h}
-~~~
+$$
+\forall f \thinspace g , P \thinspace f \to P \thinspace g \to \mathsf{tuG} \thinspace v \thinspace ( f + g ) = \mathsf{tuG} \thinspace v \thinspace f + \mathsf{tuG} \thinspace v \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueTaylorSeries_add :
+    ∀ f g, P f → P g → tuG v (f + g) = tuG v f + tuG v g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorSeries"]
+    m1["TaylorSeries<br/>Representation"]
+    m2["ValueAtTorsionPoint"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TorsionTranslation.TaylorSeries](TaylorSeries.lean) · [TorsionTranslation.TaylorSeriesRepresentation](TaylorSeriesRepresentation.lean) · [TorsionTranslation.ValueAtTorsionPoint](ValueAtTorsionPoint.lean)
 
 ## Files here
 
@@ -66,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [TorsionTranslation/ValueAtTorsionPoint](ValueAtTorsionPoint.lean) → [OneCuspVector/TorsionTranslation](../../ClosedSurfaceGroups/OneCuspVector/TorsionTranslation.lean) |
 | Main.lean | 1 | [TorsionTranslation/Main](Main.lean) → [TorsionTranslateInvariance/Main](../Main.lean) |
 | SenOperatorWeights | 1 | [TorsionTranslation/TranslationCommutesDerivation](TranslationCommutesDerivation.lean) → [EulerOperator/TorsionTranslations](../../SenOperatorWeights/EulerOperator/TorsionTranslations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

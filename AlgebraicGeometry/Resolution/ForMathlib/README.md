@@ -16,17 +16,48 @@ One exit from this directory is [IdealSheafData](IdealSheafData.lean), imported 
 
 [ForMathlib/IdealSheafData](IdealSheafData.lean) → [MarkedOrderReduction/PullbackCompare](../Principalization/MarkedOrderReduction/PullbackCompare.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdealSheafData.lean](IdealSheafData.lean#L604) at line 604
+## Statement of `exists_isAffineOpen_mem`
 
-~~~lean
-theorem exists_iso_subscheme_comap_of_isIso {Y Y' : Scheme.{u}} (g : Y ⟶ Y') [IsIso g]
-~~~
+In this directory, [ForMathlib.AffineOpens](AffineOpens.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineOpens.lean](AffineOpens.lean#L21) at line 21
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
-theorem exists_affineOpens_mem_le {X : Scheme.{u}} {x : X} {U : X.Opens} (hx : x ∈ U) :
-~~~
+- $( x : X )$
+
+The conclusion is
+
+$$
+\exists U : X . \mathsf{Opens} , x \in U \land \mathsf{IsAffineOpen} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isAffineOpen_mem
+    {X : Scheme.{u}}
+    (x : X) :
+    ∃ U : X.Opens, x ∈ U ∧ IsAffineOpen U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineOpens"]
+    m1["IdealSheafData"]
+    m2["SmoothRegular"]
+    m3["NoetherianBlowup"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ForMathlib.AffineOpens](AffineOpens.lean) · [ForMathlib.IdealSheafData](IdealSheafData.lean) · [Coordinates.SmoothRegular](../Coordinates/SmoothRegular.lean) · [Blowup.NoetherianBlowup](../Blowup/NoetherianBlowup.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 24 | [ForMathlib/KerFlatBaseChange](KerFlatBaseChange.lean) → [Descent/ChartLocality](../Descent/ChartLocality.lean) |
 | Resolution | 16 | [ForMathlib/ClopenSubscheme](ClopenSubscheme.lean) → [Resolution/ChartBlowup](../Resolution/ChartBlowup.lean) |
 | Blowup | 15 | [ForMathlib/AffineOpens](AffineOpens.lean) → [Blowup/NoetherianBlowup](../Blowup/NoetherianBlowup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

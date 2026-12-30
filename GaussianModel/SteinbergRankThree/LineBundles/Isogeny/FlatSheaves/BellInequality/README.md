@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/FlatShea
 
 [BellInequality/Main](Main.lean) → [FlatSheaves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `HasHeight.exists_values`
 
-~~~lean
-theorem exists_window (F : Sheaf S M ι τ) (v : F.Violates) (k : F.HasHeight) :
-~~~
+In this directory, [BellInequality.FirstLevelWindows](FirstLevelWindows.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Inequality.lean](Inequality.lean#L10) at line 10
+- $[ \mathsf{DecidableEq} \thinspace \iota ]$
 
-~~~lean
-theorem Bell.le_value [FinMod S M] [Strict S M] (T : Bell τ) (F : Sheaf S M ι τ) (e : Bool ↪ ι) {u : ℝ} (p : 0 < u) (h : F.values u = ⊤) :
-~~~
+- $( h : F . \mathsf{HasHeight} )$
+
+- $( l : \mathsf{realDim} \thinspace A \lt \mathsf{size} \thinspace S \thinspace M )$
+
+The conclusion is
+
+$$
+\exists u , \neg F . \mathsf{values} \thinspace u \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasHeight.exists_values
+    [DecidableEq ι]
+    (h : F.HasHeight)
+    (l : realDim A < size S M) :
+    ∃ u, ¬ F.values u ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubmoduleQuotient"]
+    m1["FirstLevelWindows"]
+    m2["Shear"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BellInequality.SubmoduleQuotient](SubmoduleQuotient.lean) · [BellInequality.FirstLevelWindows](FirstLevelWindows.lean) · [FlatSheaves.Shear](../Shear.lean) · [BellInequality.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [BellInequality/Main](Main.lean) → [FlatSheaves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

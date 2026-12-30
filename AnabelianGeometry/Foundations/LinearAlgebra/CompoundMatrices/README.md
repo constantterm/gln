@@ -16,17 +16,48 @@ One exit from this directory is [Representation](Representation.lean), imported 
 
 [CompoundMatrices/Representation](Representation.lean) → [GreenLifting/FromBrauerClifford](../../RepresentationTheory/GreenLifting/FromBrauerClifford.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Representation.lean](Representation.lean#L39) at line 39
+## Statement of `cmp_mul`
 
-~~~lean
-theorem exteriorPowerEigenvalues_holds : ExteriorPowerEigenvalues₂ := by
-~~~
+In this directory, [CompoundMatrices.ExteriorPower](ExteriorPower.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularEigenvalues.lean](TriangularEigenvalues.lean#L82) at line 82
+- $( m \thinspace i : \mathbb{N} )$
 
-~~~lean
-theorem cmp_roots_tri {m i : ℕ} (T : Matrix (Fin m) (Fin m) k) (b : Fin m → ℕ)
-~~~
+- $( A \thinspace B : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{cmp} \thinspace m \thinspace i \thinspace ( A \cdot B ) = \mathsf{cmp} \thinspace m \thinspace i \thinspace A \cdot \mathsf{cmp} \thinspace m \thinspace i \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmp_mul
+    (m i : ℕ)
+    (A B : Matrix (Fin m) (Fin m) k) :
+    cmp m i (A * B) = cmp m i A * cmp m i B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorPower"]
+    m1["Representation"]
+    m2["TriangularEigenvalues"]
+    m3["FromBrauerClifford"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[CompoundMatrices.ExteriorPower](ExteriorPower.lean) · [CompoundMatrices.Representation](Representation.lean) · [CompoundMatrices.TriangularEigenvalues](TriangularEigenvalues.lean) · [GreenLifting.FromBrauerClifford](../../RepresentationTheory/GreenLifting/FromBrauerClifford.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RepresentationTheory | 1 | [CompoundMatrices/Representation](Representation.lean) → [GreenLifting/FromBrauerClifford](../../RepresentationTheory/GreenLifting/FromBrauerClifford.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

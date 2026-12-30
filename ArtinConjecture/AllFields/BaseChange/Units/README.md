@@ -16,17 +16,47 @@ One exit from this directory is [FullLevel](FullLevel.lean), imported by [EveryF
 
 [Units/FullLevel](FullLevel.lean) → [PatchedComplexes/FixedField](../../EveryField/PatchedComplexes/FixedField.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FullLevel.lean](FullLevel.lean#L168) at line 168
+## Statement of `dε_eq_zero`
 
-~~~lean
-theorem exists_lift {ψ : F.G → ZMod p} (hψ : ψ ∈ S.homs (ZMod p))
-~~~
+In this directory, [Units.LocalPairing](LocalPairing.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerClasses.lean](KummerClasses.lean#L129) at line 129
+- $\lbrace g : F . G \rbrace$
 
-~~~lean
-theorem exists_unit_level (s : Surjective S.art) (t : Surjective T.art) (h : S ≤ T) (ha : a ∈ S.U) :
-~~~
+The conclusion is
+
+$$
+F . d \varepsilon \thinspace g = 0 \leftrightarrow \mathsf{eps} \thinspace p \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dε_eq_zero
+    {g : F.G} :
+    F.dε g = 0 ↔ eps p g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharactersAndRanks"]
+    m1["LocalPairing"]
+    m2["LocalReciprocity"]
+    m3["KidaCongruence"]
+    m4["GrunwaldWang"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Units.CharactersAndRanks](CharactersAndRanks.lean) · [Units.LocalPairing](LocalPairing.lean) · [Units.LocalReciprocity](LocalReciprocity.lean) · [Towers.KidaCongruence](../Towers/KidaCongruence.lean) · [Embedding.GrunwaldWang](../../EveryField/MainConjecture/Embedding/GrunwaldWang.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 3 | [Units/FullLevel](FullLevel.lean) → [PatchedComplexes/FixedField](../../EveryField/PatchedComplexes/FixedField.lean) |
 | PatchedComplexes | 3 | [Units/FullLevel](FullLevel.lean) → [Units/Kummer](../../PatchedComplexes/Units/Kummer.lean) |
 | EisensteinDivisor | 2 | [Units/KummerClasses](KummerClasses.lean) → [Conormal/UnitsKummer](../../EisensteinDivisor/Continuation/Conormal/UnitsKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

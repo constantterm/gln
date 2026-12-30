@@ -16,17 +16,52 @@ One exit from this directory is [Adelic](Adelic.lean), imported by [SteinbergRan
 
 [Eigenforms/Adelic](Adelic.lean) → [ArithmeticGroup/EigenformToSteinbergForm](../EigenformToSteinbergForm.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adelic.lean](Adelic.lean#L98) at line 98
+## Statement of `Forms.exists_central`
 
-~~~lean
-theorem exists_form (h : f.Steinberg lam) : ∃ (F : SteinbergForm) (t : ℝ), ∀ v i, f.α v i = (pnorm v : ℂ) ^ (t * Complex.I) * F.α v i := by
-~~~
+In this directory, [Eigenforms.Twist](Twist.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L171) at line 171
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_twist (n : N ≠ 0) (a : ∀ h, IsCochain (φ h)) {c : Circle} (r : ∀ h s, φ h (s * rotationAt ℓ ^ 3) = c * φ h s) {g s} (z : φ g s ≠ 0) :
-~~~
+- $( h : 0 \lt x )$
+
+The conclusion is
+
+$$
+\exists z , \mathsf{modulus} \thinspace ( \mathsf{central} \thinspace z ) \cdot x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Forms.exists_central
+    {x : ℝ}
+    (h : 0 < x) :
+    ∃ z, modulus (central z) * x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chambers"]
+    m1["Twist"]
+    m2["CocompactLattice"]
+    m3["Adelic"]
+    m4["Main"]
+    m5["Equicontinuity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Eigenforms.Chambers](Chambers.lean) · [Eigenforms.Twist](Twist.lean) · [ArithmeticGroup.CocompactLattice](../CocompactLattice.lean) · [Eigenforms.Adelic](Adelic.lean) · [Cover.Main](../../Frobenius/Cover/Main.lean) · [ReaderField.Equicontinuity](../../Frames/ReaderField/Equicontinuity.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenformToSteinbergForm.lean | 1 | [Eigenforms/Adelic](Adelic.lean) → [ArithmeticGroup/EigenformToSteinbergForm](../EigenformToSteinbergForm.lean) |
 | Frames | 1 | [Eigenforms/Twist](Twist.lean) → [ReaderField/Equicontinuity](../../Frames/ReaderField/Equicontinuity.lean) |
 | Frobenius | 1 | [Eigenforms/Twist](Twist.lean) → [Cover/Main](../../Frobenius/Cover/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [DeterminantTwist/Main](Main.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `chi_one`
 
-~~~lean
-theorem _root_.ArtinGalois.HarmonicFormComparison.detTwistChainMap_holds : ArtinGalois.HarmonicFormComparison.DetTwistChainMap := by
-~~~
+In this directory, [DeterminantTwist.IntertwiningDerivative](IntertwiningDerivative.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L138) at line 138
+- $( b : \mathsf{ArtinGalois} . \mathbf{N1} . \delta N \thinspace M . l )$
 
-~~~lean
-theorem ex_inj (Y Y' : RealLieAlgebraCoordinates D j) (h : ∀ t : ℝ, ex D j (t • Y) = ex D j (t • Y')) : Y = Y' := by
-~~~
+Here $\mathbf{N1}$ denotes `ArchimedeanStandardDatum`.
+
+The conclusion is
+
+$$
+\chi \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_one
+    (b : ArtinGalois.ArchimedeanStandardDatum.δN M.l) :
+    χ 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["IntertwiningDerivative"]
+    m2["AugmentationClosed"]
+    m3["DiagonalUnits"]
+    m4["CompactEquivariance"]
+    m5["Coefficient<br/>Identification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HarmonicForms.Transport](../../Statements/HarmonicForms/Transport.lean) · [DeterminantTwist.IntertwiningDerivative](IntertwiningDerivative.lean) · [DeRhamAugmentation.AugmentationClosed](../DeRhamAugmentation/AugmentationClosed.lean) · [DeterminantTwist.DiagonalUnits](DiagonalUnits.lean) · [RepresentativeIndependence.CompactEquivariance](../RepresentativeIndependence/CompactEquivariance.lean) · [TransportSurjective.CoefficientIdentification](../TransportSurjective/CoefficientIdentification.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicCochains | 4 | [DeterminantTwist/Main](Main.lean) → [HarmonicCochains/TwistExponentChainMap](../HarmonicCochains/TwistExponentChainMap.lean) |
 | TransportSurjective | 2 | [DeterminantTwist/IntertwiningDerivative](IntertwiningDerivative.lean) → [TransportSurjective/CoefficientIdentification](../TransportSurjective/CoefficientIdentification.lean) |
 | FormTransport | 1 | [DeterminantTwist/Main](Main.lean) → [FormTransport/CentralDirectionExponent](../FormTransport/CentralDirectionExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

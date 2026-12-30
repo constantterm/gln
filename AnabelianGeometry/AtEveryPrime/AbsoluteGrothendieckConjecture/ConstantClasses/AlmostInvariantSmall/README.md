@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [AlmostInvariantSmall/Main](Main.lean) → [LagrangianKernel/Main](../../CompleteCurvesLocalTheorem/LagrangianKernel/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `almostInvariantSmall_holds_atEveryPrime`
 
-~~~lean
-theorem almostInvariantSmall_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : AlmostInvariantFunctionsSmallAtEveryPrime p := by
-~~~
+In this directory, [AlmostInvariantSmall.Main](Main.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialisation.lean](Specialisation.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem exists_one_variable_almost_invariant_atEveryPrime (n : ℕ) (a : Fin h → ℤ_[p]) {g k : IteratedPowerSeries D.K} (hg : D.IsConvergentOverSubfield n g) (hk : D.IsConvergentOverSubfield n k)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AlmostInvariantFunctionsSmallAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem almostInvariantSmall_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    AlmostInvariantFunctionsSmallAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormGap"]
+    m1["AlmostInvariant<br/>Small.Main"]
+    m2["Specialisation"]
+    m3["StepStatements"]
+    m4["LagrangianKernel.Main"]
+    m5["NoPersistentClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlmostInvariantSmall.NormGap](NormGap.lean) · [AlmostInvariantSmall.Main](Main.lean) · [AlmostInvariantSmall.Specialisation](Specialisation.lean) · [ConstantClasses.StepStatements](../StepStatements.lean) · [LagrangianKernel.Main](../../CompleteCurvesLocalTheorem/LagrangianKernel/Main.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompleteCurvesLocalTheorem | 1 | [AlmostInvariantSmall/Main](Main.lean) → [LagrangianKernel/Main](../../CompleteCurvesLocalTheorem/LagrangianKernel/Main.lean) |
 | Nonpersistence | 1 | [AlmostInvariantSmall/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

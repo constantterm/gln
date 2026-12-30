@@ -16,17 +16,50 @@ One exit from this directory is [DeterminantCongruence](DeterminantCongruence.le
 
 [GroupRingLogarithm/DeterminantCongruence](DeterminantCongruence.lean) → [Duality/BoundedFunctionalLimit](../../LFunctions/Duality/BoundedFunctionalLimit.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantCongruence.lean](DeterminantCongruence.lean#L52) at line 52
+## Statement of `D_mem`
 
-~~~lean
-theorem cong [IsAlgClosed K] [CharZero K] [Finite G] (S : Subalgebra O K) (p : O) (hp : algebraMap O K p ≠ 0)
-~~~
+In this directory, [GroupRingLogarithm.IteratedDifferences](IteratedDifferences.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L4) at line 4
+- $( W : \mathsf{Submodule} \thinspace O \thinspace T )$
 
-~~~lean
-theorem groupRingLogarithm_exists : PadicSections.G.FunctionFieldLanglands.GroupRingUnramifiedFrobenius.G1 := by
-~~~
+- $( L : \mathsf{List} \thinspace \Gamma )$
+
+The conclusion is
+
+$$
+\forall F : \Gamma \to T , ( \forall h , F \thinspace h \in W ) \to D \thinspace L \thinspace F \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_mem
+    (W : Submodule O T)
+    (L : List Γ) :
+    ∀ F : Γ → T, (∀ h, F h ∈ W) → D L F ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedFrobenius"]
+    m1["IteratedDifferences"]
+    m2["FrobeniusOnCommutators"]
+    m3["FiniteDifferences"]
+    m4["TruncatedGroupRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProductFormula.UnramifiedFrobenius](../../Statements/ProductFormula/UnramifiedFrobenius.lean) · [GroupRingLogarithm.IteratedDifferences](IteratedDifferences.lean) · [GroupRingLogarithm.FrobeniusOnCommutators](FrobeniusOnCommutators.lean) · [GroupRingLogarithm.FiniteDifferences](FiniteDifferences.lean) · [MagnusExpansion.TruncatedGroupRing](../MagnusExpansion/TruncatedGroupRing.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupRingUnits | 3 | [GroupRingLogarithm/Existence](Existence.lean) → [GroupRingUnits/Main](../GroupRingUnits/Main.lean) |
 | LFunctions | 1 | [GroupRingLogarithm/DeterminantCongruence](DeterminantCongruence.lean) → [Duality/BoundedFunctionalLimit](../../LFunctions/Duality/BoundedFunctionalLimit.lean) |
 | MagnusExpansion | 1 | [GroupRingLogarithm/IteratedDifferences](IteratedDifferences.lean) → [MagnusExpansion/TruncatedGroupRing](../MagnusExpansion/TruncatedGroupRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Selection](Selection.lean), imported by [LFunct
 
 [WeightFactorization/Selection](Selection.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Selection.lean](Selection.lean#L9) at line 9
+## Statement of `mem_cut`
 
-~~~lean
-theorem selectN_holds : SelectN := by
-~~~
+In this directory, [WeightFactorization.GlobalExponentSum](GlobalExponentSum.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( s : \mathbb{R} )$
 
-~~~lean
-theorem ArtinGalois.SelectionFamilyTruncation.qAsm_holds : ArtinGalois.SelectionFamilyTruncation.WeightFactorizationReduction := ArtinGaloisProofs.WeightFactorizationAssembly.qAsm_of_restRep ArtinGalois…
-~~~
+- $( p : B . P )$
+
+The conclusion is
+
+$$
+p \in \mathsf{cut} \thinspace \mathsf{hM} \thinspace \mathsf{hP} \thinspace s \leftrightarrow ( \mathsf{nm} \thinspace p : \mathbb{R} ) \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cut
+    (s : ℝ)
+    (p : B.P) :
+    p ∈ cut hM hP s ↔ (nm p : ℝ) ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalExponentSum"]
+    m1["GlobalExponentSum"]
+    m2["RemainderExponentialForm"]
+    m3["RemainderFamily"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeightFactorization.LocalExponentSum](LocalExponentSum.lean) · [WeightFactorization.GlobalExponentSum](GlobalExponentSum.lean) · [WeightFactorization.RemainderExponentialForm](RemainderExponentialForm.lean) · [WeightFactorization.RemainderFamily](RemainderFamily.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValueAssembly | 2 | [WeightFactorization/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | ExponentialFamilies | 1 | [WeightFactorization/Selection](Selection.lean) → [ExponentialFamilies/MonomialExpansion](../ExponentialFamilies/MonomialExpansion.lean) |
 | WeightFamilies | 1 | [WeightFactorization/Selection](Selection.lean) → [WeightFamilies/TotalWeight](../WeightFamilies/TotalWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

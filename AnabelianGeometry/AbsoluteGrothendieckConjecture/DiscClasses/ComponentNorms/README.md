@@ -16,17 +16,47 @@ One exit from this directory is [FiniteRepresentatives](FiniteRepresentatives.le
 
 [ComponentNorms/FiniteRepresentatives](FiniteRepresentatives.lean) → [SkewSaturation/AugmentationIdeals](../../ClosedGroupsModuloCusps/SkewSaturation/AugmentationIdeals.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteRepresentatives.lean](FiniteRepresentatives.lean#L20) at line 20
+## Statement of `additiveBoundedGenericRadii_forall_pos`
 
-~~~lean
-theorem sys_exists {β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC} {r : Fin (m + 1) → ℝ} (hR : Rg β r) :
-~~~
+In this directory, [ComponentNorms.HolomorphicParts](HolomorphicParts.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolesAndLimits.lean](PolesAndLimits.lean#L108) at line 108
+- $( \mathsf{hR} : \mathsf{Rg} \thinspace \beta \thinspace r )$
 
-~~~lean
-theorem exists_isRestricted_coeff_tendsto_of_cauchy [CompleteSpace CC] (hr : ∀ i, 0 < r i) {f : ℕ → PS m CC} (hf : ∀ N, IsRestricted r (f N))
-~~~
+The conclusion is
+
+$$
+\forall i , 0 \lt r \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additiveBoundedGenericRadii_forall_pos
+    (hR : Rg β r) :
+    ∀ i, 0 < r i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentRestrictions<br/>AndShifts"]
+    m1["HolomorphicParts"]
+    m2["Uniqueness"]
+    m3["Truncation"]
+    m4["HolomorphicLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComponentNorms.ExponentRestrictionsAndShifts](ExponentRestrictionsAndShifts.lean) · [ComponentNorms.HolomorphicParts](HolomorphicParts.lean) · [ComponentNorms.Uniqueness](Uniqueness.lean) · [ComponentNorms.Truncation](Truncation.lean) · [EigenvectorExpansion.HolomorphicLimits](../../ClosedGroupsModuloCusps/EigenvectorExpansion/HolomorphicLimits.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 3 | [ComponentNorms/FiniteRepresentatives](FiniteRepresentatives.lean) → [SkewSaturation/AugmentationIdeals](../../ClosedGroupsModuloCusps/SkewSaturation/AugmentationIdeals.lean) |
 | ComponentComparison | 1 | [ComponentNorms/PadicAbsoluteValue](PadicAbsoluteValue.lean) → [ComponentComparison/Approximation](../ComponentComparison/Approximation.lean) |
 | Main.lean | 1 | [ComponentNorms/LocalizedLimits](LocalizedLimits.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

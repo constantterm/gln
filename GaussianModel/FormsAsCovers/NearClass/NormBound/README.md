@@ -16,17 +16,47 @@ One exit from this directory is [FinitePlaces](FinitePlaces.lean), imported by [
 
 [NormBound/FinitePlaces](FinitePlaces.lean) → [Archimedean/PolynomialLimit](../Archimedean/PolynomialLimit.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePlaces.lean](FinitePlaces.lean#L22) at line 22
+## Statement of `exists_bound`
 
-~~~lean
-theorem Hyperplanes.op_eq (h : Hyperplanes π ξ η) (adm : π.Admits w B c) (dD : D ∈ Y.Div) (dμ : μ ∈ Y.Div) (b : Below μ π.e)
-~~~
+In this directory, [NormBound.Tame](Tame.lean#L188) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( C : \mathbb{N} )$
 
-~~~lean
-structure Rules (C : ℕ) (K : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists B \gt 0 , \forall \lbrace P \rbrace \thinspace ( T : \mathsf{Sheaves} \thinspace P ) , T . C = C \to T . \mathsf{price} \thinspace 1 = B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (C : ℕ) :
+    ∃ B > 0, ∀ {P} (T : Sheaves P), T.C = C → T.price 1 = B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Tame"]
+    m2["EdgeBound"]
+    m3["ComplexAxioms"]
+    m4["Slope"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NormBound.Defs](Defs.lean) · [NormBound.Tame](Tame.lean) · [NormBound.EdgeBound](EdgeBound.lean) · [NormBound.ComplexAxioms](ComplexAxioms.lean) · [Archimedean.Slope](../Archimedean/Slope.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealPlaces | 2 | [NormBound/FinitePlaces](FinitePlaces.lean) → [RealPlaces/FinitePlaces](../RealPlaces/FinitePlaces.lean) |
 | MainTheorem | 1 | [NormBound/PatchNorm](PatchNorm.lean) → [ExactTests/DirectImage](../../MainTheorem/ExactTests/DirectImage.lean) |
 | Thick | 1 | [NormBound/ComplexAxioms](ComplexAxioms.lean) → [Thick/Images](../Thick/Images.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

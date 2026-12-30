@@ -16,17 +16,55 @@ One exit from this directory is [AutomorphismMatrix](AutomorphismMatrix.lean), i
 
 [PicardTorsion/AutomorphismMatrix](AutomorphismMatrix.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismMatrix.lean](AutomorphismMatrix.lean#L151) at line 151
+## Statement of `principal_iff_mapDomain_principal`
 
-~~~lean
-theorem picardTorsion_automorphismMatrix_holds : TM := by
-~~~
+In this directory, [PicardTorsion.PicardMap](PicardMap.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L44) at line 44
+- $( \mathsf{hM} : \mathsf{IsModel} \thinspace \mathsf{k1} \thinspace \mathsf{KK} \thinspace \mathsf{F1} \thinspace F )$
 
-~~~lean
-theorem picardTorsion_basis_of_divisible_finite (hDiv : PadicSections.V.Pic0DivisibleCharZeroOrAlgOverFinite) (hFin : PadicSections.V.PicTorsionFiniteCharZeroOrAlgOverFinite) (hDeg : PadicSections.V.Pri…
-~~~
+- $( D : \mathsf{HDiv} \thinspace \mathsf{k1} \thinspace \mathsf{F1} )$
+
+- $( \mathsf{hD} : \mathsf{HDiv} . \mathsf{deg} \thinspace D = 0 )$
+
+The conclusion is
+
+$$
+D \in \mathsf{Prin} \thinspace \mathsf{k1} \thinspace \mathsf{F1} \leftrightarrow D . \mathsf{mapDomain} \thinspace ( \mathsf{ext} \thinspace \mathsf{hM} ) \in \mathsf{Prin} \thinspace \mathsf{KK} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem principal_iff_mapDomain_principal
+    (hM : IsModel k1 KK F1 F)
+    (D : HDiv k1 F1)
+    (hD : HDiv.deg D = 0) :
+    D ∈ Prin k1 F1 ↔ D.mapDomain (ext hM) ∈ Prin KK F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeInvariance"]
+    m1["PicardMap"]
+    m2["PlaceExtension"]
+    m3["RiemannRochDimension"]
+    m4["AllClosedFields"]
+    m5["ValuesUnderExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicardTorsion.DegreeInvariance](DegreeInvariance.lean) · [PicardTorsion.PicardMap](PicardMap.lean) · [ConstantExtension.PlaceExtension](../ConstantExtension/PlaceExtension.lean) · [ConstantExtension.RiemannRochDimension](../ConstantExtension/RiemannRochDimension.lean) · [PicardTorsion.AllClosedFields](AllClosedFields.lean) · [AdditionalMarkings.ValuesUnderExtension](../../ModuliSpaces/AdditionalMarkings/ValuesUnderExtension.lean)
 
 ## Files here
 
@@ -83,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 6 | [PicardTorsion/AutomorphismMatrix](AutomorphismMatrix.lean) → [LatticeTransfer/MatrixMap](../../GaloisRepresentations/LatticeTransfer/MatrixMap.lean) |
 | InvolutionDescent | 3 | [PicardTorsion/GenusComparison](GenusComparison.lean) → [InvolutionDescent/Part01](../InvolutionDescent/Part01.lean) |
 | PicardFrobeniusEigenpart | 3 | [PicardTorsion/AutomorphismMatrix](AutomorphismMatrix.lean) → [PicardFrobeniusEigenpart/CoprimePullback](../PicardFrobeniusEigenpart/CoprimePullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

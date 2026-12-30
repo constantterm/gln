@@ -16,17 +16,52 @@ One exit from this directory is [LatticesOverPID](LatticesOverPID.lean), importe
 
 [IntegralStructures/LatticesOverPID](LatticesOverPID.lean) → [CrystallineBox/Statements](../../PadicHodgeTheory/CrystallineBox/Statements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticesOverPID.lean](LatticesOverPID.lean#L545) at line 545
+## Statement of `gen_mem`
 
-~~~lean
-theorem ker_fac (hT : TateDataModulo l C d ι) (h : Res l' C d φ₀ c φ π) (t : M →ₗ[IntegralGroupRing₂ Γ] P1 l π)
-~~~
+In this directory, [IntegralStructures.LatticesOverPID](LatticesOverPID.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLattice.lean](StableLattice.lean#L20) at line 20
+- $\lbrace c : C \rbrace$
 
-~~~lean
-theorem latGen {Γ : Type} [Group Γ] (ι : Ql l ≃+* ℂ) (E : Cf l) (fd : FiniteDimensional ℚ_[l] E) {δ : Type}
-~~~
+- $( \mathsf{hc} : c \in F )$
+
+The conclusion is
+
+$$
+( \Phi \thinspace c , \Psi \thinspace c ) \in \mathsf{Lam} \thinspace F \thinspace \Phi \thinspace \Psi \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_mem
+    {c : C}
+    (hc : c ∈ F) :
+    (Φ c, Ψ c) ∈ Lam F Φ Ψ a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compatibility.Statements"]
+    m1["LatticesOverPID"]
+    m2["PermutationModules"]
+    m3["Crystalline<br/>Box.Statements"]
+    m4["UltralimitOfQuotients"]
+    m5["CohomologyModPrimePower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [IntegralStructures.LatticesOverPID](LatticesOverPID.lean) · [GreenbergWiles.PermutationModules](../../../../Functoriality/SmallRank/GaloisCohomology/GreenbergWiles/PermutationModules.lean) · [CrystallineBox.Statements](../../PadicHodgeTheory/CrystallineBox/Statements.lean) · [LiftingAlgebra.UltralimitOfQuotients](../../Algebra/LiftingAlgebra/UltralimitOfQuotients.lean) · [PoitouTate.CohomologyModPrimePower](../../GaloisCohomology/PoitouTate/CohomologyModPrimePower.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [IntegralStructures/HighestWeightLattices](HighestWeightLattices.lean) → [Reciprocity/ChangeOfWeight](../../Assembly/Reciprocity/ChangeOfWeight.lean) |
 | AutomorphicForms | 1 | [IntegralStructures/StableLattice](StableLattice.lean) → [AutomorphyLifting/CMFieldStatements](../../AutomorphicForms/AutomorphyLifting/CMFieldStatements.lean) |
 | GaloisCohomology | 1 | [IntegralStructures/LatticesOverPID](LatticesOverPID.lean) → [PoitouTate/CohomologyModPrimePower](../../GaloisCohomology/PoitouTate/CohomologyModPrimePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

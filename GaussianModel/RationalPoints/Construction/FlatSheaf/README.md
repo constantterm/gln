@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [BellInequality/G
 
 [FlatSheaf/Main](Main.lean) → [GradedSheaves/MeanValue](../BellInequality/GradedSheaves/MeanValue.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `mem_domain`
 
-~~~lean
-theorem Stages.Limit.Gives.isFlat_of_flattens (g : Λ.Gives F) (h : W.Flattens 𝒰) : F.IsFlat := let ⟨_, _, _, f, g⟩ := h.exists_isFlat g; g.isFlat f
-~~~
+In this directory, [FlatSheaf.Basic](Basic.lean#L144) gives the following theorem. Section variables and instances remain in scope.
 
-From [StagesAndLimit.lean](StagesAndLimit.lean#L129) at line 129
+The conclusion is
 
-~~~lean
-theorem sup_le_iff {a : K.Sub ι → ℝ} {b : ∀ n, ((W n).J → L.Sub ι) → ℝ} (e : ∀ {X Y}, Λ.To X Y → Tendsto (fun n => b n (X n)) 𝒰 (𝓝 (a Y))) :
-~~~
+$$
+x \in W . \mathsf{domain} \thinspace Y \leftrightarrow W . \mathsf{Fin} \thinspace x \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_domain :
+    x ∈ W.domain Y ↔ W.Fin x Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FlatSheaf.Basic"]
+    m2["Smoothing.Basic"]
+    m3["Maps"]
+    m4["StagesAndLimit"]
+    m5["Comap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatSheaf.Defs](Defs.lean) · [FlatSheaf.Basic](Basic.lean) · [Smoothing.Basic](../../../Foundations/CurveSquare/Smoothing/Basic.lean) · [Scalars.Maps](../../Scalars/Maps.lean) · [FlatSheaf.StagesAndLimit](StagesAndLimit.lean) · [FlatSheaf.Comap](Comap.lean)
 
 ## Subdirectories
 
@@ -100,5 +129,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reading | 7 | [Grading/Basic](Grading/Basic.lean) → [Reading/LabelledGrading](../Reading/LabelledGrading.lean) |
 | Poincare | 5 | [FlatSheaf/TwistBounds](TwistBounds.lean) → [Poincare/WidthBounds](../Poincare/WidthBounds.lean) |
 | Isotropic | 3 | [FlatSheaf/Main](Main.lean) → [Powers/LabelledReadings](../../Isotropic/Powers/LabelledReadings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

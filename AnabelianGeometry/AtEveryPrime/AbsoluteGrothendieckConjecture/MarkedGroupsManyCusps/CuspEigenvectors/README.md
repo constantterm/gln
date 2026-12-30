@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [CuspEigenvectors/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `cuspRelationsAtTorsionPoints_holds_atEveryPrime`
 
-~~~lean
-theorem cuspRelationsAtTorsionPoints_holds_atEveryPrime : CuspRelationsAtTorsionPointsAtEveryPrime p := by
-~~~
+In this directory, [CuspEigenvectors.Main](Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [EigenvectorValues.lean](EigenvectorValues.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `CuspRelationsAtTorsionPointsAtEveryPrime`.
 
-~~~lean
-theorem torsion_point_relations_of_eigenvector_atEveryPrime (hp2 : 2 ≤ p) {h R : ℕ} (k : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspRelationsAtTorsionPoints_holds_atEveryPrime :
+    CuspRelationsAtTorsionPointsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvectorRelation"]
+    m1["Main"]
+    m2["EigenvectorValues"]
+    m3["TorsionPointValues"]
+    m4["ProvedStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspEigenvectors.EigenvectorRelation](EigenvectorRelation.lean) · [CuspEigenvectors.Main](Main.lean) · [CuspEigenvectors.EigenvectorValues](EigenvectorValues.lean) · [CuspEigenvectors.TorsionPointValues](TorsionPointValues.lean) · [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [CuspEigenvectors/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | InnerNilpotentPart | 1 | [CuspEigenvectors/EigenvectorValues](EigenvectorValues.lean) → [RankBound/FoxModuleRank](../../InnerNilpotentPart/RankBound/FoxModuleRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

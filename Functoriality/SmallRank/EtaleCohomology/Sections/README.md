@@ -16,17 +16,59 @@ One exit from this directory is [ConstantSheaf](ConstantSheaf.lean), imported by
 
 [Sections/ConstantSheaf](ConstantSheaf.lean) → [AbelianVarieties/CohomologySteps](../../../../Results/AllFields/AbelianVarieties/CohomologySteps.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantSheaf.lean](ConstantSheaf.lean#L52) at line 52
+## Statement of `etSec_surj3b`
 
-~~~lean
-theorem lcEquiv_act (f : X ⟶ Y) (M : ModuleCat.{0} Λ) (c) (x : X) :
-~~~
+In this directory, [Sections.EtaleSections](EtaleSections.lean#L34) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalSections.lean](GlobalSections.lean#L36) at line 36
+- $( F : \mathsf{Sh} \thinspace \Lambda \thinspace X )$
 
-~~~lean
-theorem h0Equiv_act {f : X ⟶ Y} {F : Sh Λ X} {G : Sh Λ Y} (a : (pb Λ f).obj G ⟶ F) (c) :
-~~~
+- $( U : X . \mathsf{Etale} )$
+
+$$
+( c : \mathbf{N1} \thinspace ( ( \mathsf{singleTerm}_{2} \thinspace \Lambda \thinspace X ) . \mathsf{obj} \thinspace F ) \thinspace ( \mathsf{eh} \thinspace U ) \thinspace 0 )
+$$
+
+Here $\mathbf{N1}$ denotes `PullbackHypercohomologyAlong`, $\mathbf{N2}$ denotes `EtaleHypercohomology`.
+
+The conclusion is
+
+$$
+\exists d : \mathbf{N2} \thinspace ( ( \mathsf{singleTerm}_{2} \thinspace \Lambda \thinspace U . \mathsf{left} ) . \mathsf{obj} \thinspace ( ( \mathsf{pb} \thinspace \Lambda \thinspace ( \mathsf{eh} \thinspace U ) ) . \mathsf{obj} \thinspace F ) ) \thinspace 0 , ( \mathsf{alpha3b} \thinspace \Lambda \thinspace ( \mathsf{eh} \thinspace U ) \thinspace F ) . \mathsf{act} \thinspace d \thinspace 0 = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma etSec_surj3b
+    (F : Sh Λ X)
+    (U : X.Etale)
+    (c : PullbackHypercohomologyAlong ((singleTerm₂ Λ X).obj F) (eh U) 0) :
+    ∃ d : EtaleHypercohomology ((singleTerm₂ Λ U.left).obj ((pb Λ (eh U)).obj F)) 0, (alpha3b Λ (eh U) F).act d 0 = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivedAdjunction"]
+    m1["EtaleSections"]
+    m2["ExtAsArrows"]
+    m3["Frobenius"]
+    m4["EtaleSectionsNaturality"]
+    m5["ArrowCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Foundations.DerivedAdjunction](../Foundations/DerivedAdjunction.lean) · [Sections.EtaleSections](EtaleSections.lean) · [Foundations.ExtAsArrows](../Foundations/ExtAsArrows.lean) · [Foundations.Frobenius](../Foundations/Frobenius.lean) · [Sections.EtaleSectionsNaturality](EtaleSectionsNaturality.lean) · [Foundations.ArrowCalculus](../Foundations/ArrowCalculus.lean)
 
 ## Files here
 
@@ -59,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformisedVarieties | 5 | [Sections/EtaleSectionsNaturality](EtaleSectionsNaturality.lean) → [UniformisedVarieties/InhomogeneousCochains](../UniformisedVarieties/InhomogeneousCochains.lean) |
 | Limits | 4 | [Sections/EtaleSections](EtaleSections.lean) → [Limits/AbelianGroupSystems](../Limits/AbelianGroupSystems.lean) |
 | CompactHausdorffSpaces | 3 | [Sections/ConstantSheaf](ConstantSheaf.lean) → [CompactHausdorffSpaces/Defs](../CompactHausdorffSpaces/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

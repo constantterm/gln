@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/LocalGl
 
 [Level/Main](Main.lean) → [LocalGlobal/Main](../../Assembly/LocalGlobal/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `conj`
 
-~~~lean
-theorem levelsS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Levels := levels S isoCond kSub local_global_fixed_vectors (conductorsS S)
-~~~
+In this directory, [Level.CongruenceSubgroup](CongruenceSubgroup.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceSubgroup.lean](CongruenceSubgroup.lean#L182) at line 182
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem kSub : MirabolicCongruenceSubgroupIsOpen := fun x n l => ⟨ConductorIsoInvariance.oneGrp x n l, rfl, ConductorIsoInvariance.oneOpen l,
-~~~
+- $\lbrace A \thinspace B : \mathsf{Mat} \thinspace n \rbrace$
+
+- $( h : A \cdot X . \mathsf{val} = X . \mathsf{val} \cdot B )$
+
+The conclusion is
+
+$$
+B \cdot ( X^{-1} ) . \mathsf{val} = ( X^{-1} ) . \mathsf{val} \cdot A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj
+    (X : GL (Fin n) ℂ)
+    {A B : Mat n}
+    (h : A * X.val = X.val * B) :
+    B * (X⁻¹).val = (X⁻¹).val * A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CongruenceSubgroup"]
+    m2["LocalField"]
+    m3["LocalHeckeOperators"]
+    m4["Main"]
+    m5["ConductorEpsilon"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Level.Defs](Defs.lean) · [Level.CongruenceSubgroup](CongruenceSubgroup.lean) · [AdelicGroups.LocalField](../../../SmallRank/Adeles/AdelicGroups/LocalField.lean) · [CuspFormVectors.LocalHeckeOperators](../../../SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [Level.Main](Main.lean) · [RankinSelberg.ConductorEpsilon](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/ConductorEpsilon.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinConjecture | 2 | [Level/CongruenceSubgroup](CongruenceSubgroup.lean) → [RankinSelberg/ConductorEpsilon](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/ConductorEpsilon.lean) |
 | Assembly | 1 | [Level/Main](Main.lean) → [LocalGlobal/Main](../../Assembly/LocalGlobal/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

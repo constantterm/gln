@@ -16,17 +16,47 @@ One exit from this directory is [HolomorphicMapLinear](HolomorphicMapLinear.lean
 
 [SiegelFamily/HolomorphicMapLinear](HolomorphicMapLinear.lean) → [PeriodTheorem/GaloisActionTheta](../../AbelianVarieties/PeriodTheorem/GaloisActionTheta.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicMapLinear.lean](HolomorphicMapLinear.lean#L210) at line 210
+## Statement of `same_iff`
 
-~~~lean
-theorem lift (hA : AppellHumbertInputs) : StLift := by
-~~~
+In this directory, [SiegelFamily.HolomorphicMapLinear](HolomorphicMapLinear.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsSurjective.lean](FormsSurjective.lean#L58) at line 58
+- $( v \thinspace w : E \thinspace g )$
 
-~~~lean
-theorem onto : AppellHumbertInputs → StOnto := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Same} \thinspace ( F . \theta \thinspace v ) \thinspace ( F . \theta \thinspace w ) \leftrightarrow \mathsf{Per} \thinspace F \thinspace ( v - w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_iff
+    (v w : E g) :
+    Same (F.θ v) (F.θ w) ↔ Per F (v - w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HolomorphicMapLinear"]
+    m2["AnalyticPropositions"]
+    m3["GaloisActionTheta"]
+    m4["ThetaTuplesWeilPairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SiegelFamily.Defs](Defs.lean) · [SiegelFamily.HolomorphicMapLinear](HolomorphicMapLinear.lean) · [SiegelFamily.AnalyticPropositions](AnalyticPropositions.lean) · [PeriodTheorem.GaloisActionTheta](../../AbelianVarieties/PeriodTheorem/GaloisActionTheta.lean) · [CanonicalThetaHeight.ThetaTuplesWeilPairing](../../Heights/CanonicalThetaHeight/ThetaTuplesWeilPairing.lean)
 
 ## Files here
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HermitianDomain | 9 | [SiegelFamily/ThetaSeriesConvergence](ThetaSeriesConvergence.lean) → [HermitianDomain/HarishChandraRealisation](../HermitianDomain/HarishChandraRealisation.lean) |
 | Motives | 5 | [SiegelFamily/BasePointFree](BasePointFree.lean) → [HalfTwist/RiemannTheorem](../../Motives/HalfTwist/RiemannTheorem.lean) |
 | Curves | 3 | [SiegelFamily/PeriodMatrix](PeriodMatrix.lean) → [InAbelianSchemes/Main](../../Curves/InAbelianSchemes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

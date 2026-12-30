@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Purity/PurityWit
 
 [GluingLines/Main](Main.lean) → [PurityWithLines/UniqueLift](../PurityWithLines/UniqueLift.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `exists_merged`
 
-~~~lean
-theorem Mergeable.exists_unique [Nontrivial ι] (h : Mergeable r c f)
-~~~
+In this directory, [GluingLines.MergingDegree](MergingDegree.lean#L221) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialFunctions.lean](PolynomialFunctions.lean#L81) at line 81
+- $( h : \mathsf{Mergeable} \thinspace r \thinspace c \thinspace f )$
 
-~~~lean
-theorem det_sum {m n : Type} [Fintype m] [DecidableEq m] [Fintype n] [Fintype κ] [DecidableEq κ] (φ : κ → m → k) (e : κ → n → k)
-~~~
+The conclusion is
+
+$$
+\exists \zeta , \mathsf{Merged} \thinspace \zeta \land \forall w , \mathsf{Blk} \thinspace r \thinspace c \thinspace w \to \zeta \thinspace w = f \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_merged
+    (h : Mergeable r c f) :
+    ∃ ζ, Merged ζ ∧ ∀ w, Blk r c w → ζ w = f w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MergingRigidity"]
+    m1["MergingDegree"]
+    m2["ValuationBound"]
+    m3["Merging"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GluingLines.MergingRigidity](MergingRigidity.lean) · [GluingLines.MergingDegree](MergingDegree.lean) · [GluingLines.ValuationBound](ValuationBound.lean) · [GluingLines.Merging](Merging.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PurityWithLines | 2 | [GluingLines/Main](Main.lean) → [PurityWithLines/UniqueLift](../PurityWithLines/UniqueLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

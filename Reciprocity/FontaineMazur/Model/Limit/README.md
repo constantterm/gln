@@ -16,17 +16,45 @@ One exit from this directory is [Field](Field.lean), imported by [FontaineMazur/
 
 [Limit/Field](Field.lean) → [Model/Realisation](../Realisation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Field.lean](Field.lean#L102) at line 102
+## Statement of `degGE_move`
 
-~~~lean
-theorem tendsto_vol (𝔭) (a : ι → ℝ) :
-~~~
+In this directory, [Limit.Degree](Degree.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L197) at line 197
+- $( g )$
 
-~~~lean
-theorem closed : T.finite.IsClosedUnderMatrices :=
-~~~
+The conclusion is
+
+$$
+T . \mathsf{DegGE} \thinspace ( ( T . \mathsf{move} \thinspace g ) . \mathsf{app} \thinspace S ) \thinspace a \leftrightarrow T . \mathsf{DegGE} \thinspace S \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degGE_move
+    (g) :
+    T.DegGE ((T.move g).app S) a ↔ T.DegGE S a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["Degree"]
+    m2["Field"]
+    m3["DirectSumsOfCopies"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Limit.Volume](Volume.lean) · [Limit.Degree](Degree.lean) · [Limit.Field](Field.lean) · [GrowingRank.DirectSumsOfCopies](../../GrowingRank/DirectSumsOfCopies.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GrowingRank | 1 | [Limit/Degree](Degree.lean) → [GrowingRank/DirectSumsOfCopies](../../GrowingRank/DirectSumsOfCopies.lean) |
 | Realisation.lean | 1 | [Limit/Field](Field.lean) → [Model/Realisation](../Realisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

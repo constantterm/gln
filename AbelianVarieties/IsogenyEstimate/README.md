@@ -16,17 +16,49 @@ One exit from this directory is [IsogenyEstimate/Uniformisation/Existence](Isoge
 
 [Uniformisation/Existence](IsogenyEstimate/Uniformisation/Existence.lean) → [JInvariant/Surjectivity](../../ZilberPink/ModularCurves/JInvariant/Surjectivity.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [IsogenyEstimate/Uniformisation/Existence.lean](IsogenyEstimate/Uniformisation/Existence.lean#L422) at line 422
+## Statement of `wt_cases`
 
-~~~lean
-theorem legendreUniformisation_holds : IsogenyEstimate.TranscendenceArgument.U.LegendreUniformisation₂ := legendreUniformisation_aux
-~~~
+In this subtree, [LegendreCurve.UnitSubgroup](LegendreCurve/UnitSubgroup.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L75) at line 75
+- $( a : \mathsf{WithTop} \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem le_isogenyBoundConstant {A : ℝ} (hA : 1 ≤ A) (B : ℕ) {d : ℕ} (hd : 1 ≤ d) : 1024 ≤ IsogenyBoundConstant A B d := by
-~~~
+The conclusion is
+
+$$
+a = \top \lor \exists n : \mathbb{Z} , a = ( n : \mathsf{WithTop} \thinspace \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_cases
+    (a : WithTop ℤ) :
+    a = ⊤ ∨ ∃ n : ℤ, a = (n : WithTop ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["UnitSubgroup"]
+    m2["ValuationBound"]
+    m3["AdditionFormulas"]
+    m4["FunctionField"]
+    m5["PlaceBoundDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LegendreCurve.Statements](LegendreCurve/Statements.lean) · [LegendreCurve.UnitSubgroup](LegendreCurve/UnitSubgroup.lean) · [LegendreCurve.ValuationBound](LegendreCurve/ValuationBound.lean) · [LegendreCurve.AdditionFormulas](LegendreCurve/AdditionFormulas.lean) · [Lifting.FunctionField](Lifting/FunctionField.lean) · [Assembly.PlaceBoundDescent](Assembly/PlaceBoundDescent.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZilberPink | 74 | [Uniformisation/Existence](IsogenyEstimate/Uniformisation/Existence.lean) → [JInvariant/Surjectivity](../../ZilberPink/ModularCurves/JInvariant/Surjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

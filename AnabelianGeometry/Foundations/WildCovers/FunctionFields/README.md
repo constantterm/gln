@@ -16,17 +16,53 @@ One exit from this directory is [PlacesAndForms](PlacesAndForms.lean), imported 
 
 [FunctionFields/PlacesAndForms](PlacesAndForms.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAndForms.lean](PlacesAndForms.lean#L32) at line 32
+## Statement of `functionFields_lemma3`
 
-~~~lean
-theorem forall_cyclicCoverFormsIndepCoprime : ∀ q : ℕ, PadicSections.Z.CyclicCoverFormsIndepCoprime.{0} q := fun q =>
-~~~
+In this directory, [FunctionFields.PoleLemmas](PoleLemmas.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleDegreeBound.lean](PoleDegreeBound.lean#L114) at line 114
+- $( W : \mathsf{Submodule} \thinspace k \thinspace F )$
 
-~~~lean
-theorem pole_degree_finrank_bound (g : ℤ) (K : HDiv k F)
-~~~
+- $( L : \mathbf{N1} \thinspace k \thinspace F )$
+
+- $( \mathsf{hWL} : \forall x \in W , x \in L )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FunctionFieldsDef1`.
+
+The conclusion is
+
+$$
+\forall m : \mathbb{N} , \forall p \in \mathbf{N2} \thinspace W \thinspace m , p \in L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functionFields_lemma3
+    (W : Submodule k F)
+    (L : IntermediateField k F)
+    (hWL : ∀ x ∈ W, x ∈ L) :
+    ∀ m : ℕ, ∀ p ∈ FunctionFieldsDef1 W m, p ∈ L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuesAtDegreeOnePlace"]
+    m1["PoleLemmas"]
+    m2["MovingLemma"]
+    m3["PoleDegreeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionFields.ValuesAtDegreeOnePlace](ValuesAtDegreeOnePlace.lean) · [FunctionFields.PoleLemmas](PoleLemmas.lean) · [Curves.MovingLemma](../../CurvesGoodReduction/Curves/MovingLemma.lean) · [FunctionFields.PoleDegreeBound](PoleDegreeBound.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 9 | [FunctionFields/PlacesAndForms](PlacesAndForms.lean) → [CartierOperator/ComponentRegularity](../../Curves/CartierOperator/ComponentRegularity.lean) |
 | FundamentalGroups | 1 | [FunctionFields/DiscretePlaces](DiscretePlaces.lean) → [KummerUnit/Order](../../FundamentalGroups/KummerUnit/Order.lean) |
 | TraceFormula | 1 | [FunctionFields/DiscretePlaces](DiscretePlaces.lean) → [TrivialDeterminant/BoundedPoleOrder](../../TraceFormula/TrivialDeterminant/BoundedPoleOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

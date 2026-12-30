@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicProperties](AlgebraicProperties.lean),
 
 [DirectImageAction/AlgebraicProperties](AlgebraicProperties.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicProperties.lean](AlgebraicProperties.lean#L96) at line 96
+## Statement of `leafFunctionData_act_zero`
 
-~~~lean
-theorem rhoAlg_thm (N : leafBundle S L Y) (hW : W4Norm S) (j : ℕ) : directImageActionAlgebraic N j :=
-~~~
+In this directory, [DirectImageAction.Basic](Basic.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelFamilies.lean](LevelFamilies.lean#L154) at line 154
+- $( \sigma : G )$
 
-~~~lean
-theorem directImageAction_connection_of_levelFamily (N : leafBundle S L Y) (hW : W4Norm S) (j n : ℕ) (σ : N.H) {v : Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp}
-~~~
+The conclusion is
+
+$$
+Y . \mathsf{act} \thinspace \sigma \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafFunctionData_act_zero
+    (σ : G) :
+    Y.act σ 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionDefs"]
+    m1["Basic"]
+    m2["LevelFamilies"]
+    m3["SplittingBound"]
+    m4["AlgebraicProperties"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DirectImage.ActionDefs](../DirectImage/ActionDefs.lean) · [DirectImageAction.Basic](Basic.lean) · [DirectImageAction.LevelFamilies](LevelFamilies.lean) · [DirectImageBound.SplittingBound](../DirectImageBound/SplittingBound.lean) · [DirectImageAction.AlgebraicProperties](AlgebraicProperties.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DirectImage | 1 | [DirectImageAction/AlgebraicProperties](AlgebraicProperties.lean) → [DirectImage/Existence](../DirectImage/Existence.lean) |
 | DirectImageContinuity | 1 | [DirectImageAction/LevelFamilies](LevelFamilies.lean) → [DirectImageContinuity/ColumnExpansion](../DirectImageContinuity/ColumnExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

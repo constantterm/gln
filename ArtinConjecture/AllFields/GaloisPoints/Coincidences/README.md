@@ -16,17 +16,47 @@ One exit from this directory is [TangentDimensionDrop](TangentDimensionDrop.lean
 
 [Coincidences/TangentDimensionDrop](TangentDimensionDrop.lean) → [GenericPoints/Fibre](../../../AllFieldsProofs/GaloisPoints/GenericPoints/Fibre.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentDimensionDrop.lean](TangentDimensionDrop.lean#L148) at line 148
+## Statement of `root_adj`
 
-~~~lean
-theorem core (ok : Ok n b S) (h0 : I0 n b S ≤ z.ker) (hs : z.pt.Spans) {r : Type} [Fintype r] (i l : r → Fin (n + 1)) (side : Bool)
-~~~
+In this directory, [Coincidences.SpecialFibre](SpecialFibre.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootLocus.lean](RootLocus.lean#L190) at line 190
+- $( \alpha : \mathsf{Root} \thinspace F \thinspace n )$
 
-~~~lean
-theorem rk_sigma : ∀ᶠ S in big F, ∀ z : Point (Y n b S), IsGen z α →
-~~~
+The conclusion is
+
+$$
+\alpha . i . 1 + 1 = \alpha . k . 1 \lor \alpha . k . 1 + 1 = \alpha . i . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_adj
+    (α : Root F n) :
+    α.i.1 + 1 = α.k.1 ∨ α.k.1 + 1 = α.i.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreePoints"]
+    m1["SpecialFibre"]
+    m2["TangentDimensionDrop"]
+    m3["SolutionCharacters"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisPoints.FreePoints](../FreePoints.lean) · [Coincidences.SpecialFibre](SpecialFibre.lean) · [Coincidences.TangentDimensionDrop](TangentDimensionDrop.lean) · [RegularPoints.SolutionCharacters](../../EveryField/PatchedComplexes/RegularPoints/SolutionCharacters.lean) · [SpotPrimes.Basic](../../../AllFieldsProofs/GaloisPoints/SpotPrimes/Basic.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 2 | [Coincidences/IndependentCoincidences](IndependentCoincidences.lean) → [RegularPoints/ConstantCorank](../../EveryField/PatchedComplexes/RegularPoints/ConstantCorank.lean) |
 | SingleCollision | 2 | [Coincidences/LocalCupProducts](LocalCupProducts.lean) → [SingleCollision/FirstOrderExpansion](../SingleCollision/FirstOrderExpansion.lean) |
 | AccidentCodimension.lean | 1 | [Coincidences/IndependentCoincidences](IndependentCoincidences.lean) → [GaloisPoints/AccidentCodimension](../AccidentCodimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

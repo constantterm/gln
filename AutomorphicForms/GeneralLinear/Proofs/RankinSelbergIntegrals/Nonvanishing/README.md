@@ -16,17 +16,48 @@ One exit from this directory is [CuspidalProperties](CuspidalProperties.lean), i
 
 [Nonvanishing/CuspidalProperties](CuspidalProperties.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspidalProperties.lean](CuspidalProperties.lean#L30) at line 30
+## Statement of `mid`
 
-~~~lean
-theorem main : SatakeTheoryBasicProperties → St_G3 → St_ok0 := fun h h3 => ⟨h, satakeSystemTheory_G3 h h3⟩
-~~~
+In this directory, [Nonvanishing.LogarithmSeries](LogarithmSeries.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L53) at line 53
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → TwistsAndConjugates.ConjugateFormExists → EulerProductPoles.St_ps → EulerProductPoles.AllFieldsEulerProductRules → St_patch → St_I0 → St_log → St_lp → St_pos1 → …
-~~~
+- $( h : 1 \lt x )$
+
+The conclusion is
+
+$$
+1 \lt ( 1 + x ) / 2 \land ( 1 + x ) / 2 \lt x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mid
+    {x : ℝ}
+    (h : 1 < x) :
+    1 < (1 + x) / 2 ∧ (1 + x) / 2 < x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorLogarithm"]
+    m1["LogarithmSeries"]
+    m2["SelfPair"]
+    m3["OnTheLine"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Nonvanishing.TensorLogarithm](TensorLogarithm.lean) · [Nonvanishing.LogarithmSeries](LogarithmSeries.lean) · [Nonvanishing.SelfPair](SelfPair.lean) · [Nonvanishing.OnTheLine](OnTheLine.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InducedSystems | 2 | [Nonvanishing/CuspidalProperties](CuspidalProperties.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

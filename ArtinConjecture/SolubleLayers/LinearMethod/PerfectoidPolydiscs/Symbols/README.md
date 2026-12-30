@@ -16,17 +16,50 @@ One exit from this directory is [PolarPartSymbol](PolarPartSymbol.lean), importe
 
 [Symbols/PolarPartSymbol](PolarPartSymbol.lean) → [PerfectoidPolydiscs/Symbol](../Symbol.lean) → … 23 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolarPartSymbol.lean](PolarPartSymbol.lean#L299) at line 299
+## Statement of `lift`
 
-~~~lean
-theorem Pol.map (h : D.IsAdic E φ) {ω : AlexanderSpanierDeRhamCochain p (Hol E)} (H : Pol ω α) : Pol (AlexanderSpanierDeRhamCochain.map (Hol.pull D E φ) ω) (D.pull E φ α) := .limit fun r r0 => by
-~~~
+In this directory, [Symbols.PolarPartSymbol](PolarPartSymbol.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinTubes.lean](ThinTubes.lean#L145) at line 145
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem radii {r s : ι → ℝ} (r0 : ∀ i, 0 < r i) (s0 : ∀ i, 0 < s i) (o : IsCompactlySupportedNear Z (tube r z) κ) (o' : IsCompactlySupportedNear Z (tube s z) κ) (u : R) :
-~~~
+- $( h : f \in D . \mathsf{hol} )$
+
+The conclusion is
+
+$$
+\exists F : \mathsf{Hol} \thinspace D , \mathsf{val} \thinspace F = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift
+    {f}
+    (h : f ∈ D.hol) :
+    ∃ F : Hol D, val F = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransformationLaw"]
+    m1["PolarPartSymbol"]
+    m2["Main"]
+    m3["BerkovichPoints"]
+    m4["Symbol"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Symbols.TransformationLaw](TransformationLaw.lean) · [Symbols.PolarPartSymbol](PolarPartSymbol.lean) · [Fractions.Main](../../../CharacterMainConjecture/ExplicitReciprocity/Fractions/Main.lean) · [PerfectoidPolydiscs.BerkovichPoints](../BerkovichPoints.lean) · [PerfectoidPolydiscs.Symbol](../Symbol.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Symbol.lean | 2 | [Symbols/PolarPartSymbol](PolarPartSymbol.lean) → [PerfectoidPolydiscs/Symbol](../Symbol.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/WeilCo
 
 [CycleClasses/Main](Main.lean) → [WeilCohomology/Cohomology](../WeilCohomology/Cohomology.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `mem_level`
 
-~~~lean
-theorem IsCycle.cl_outer [IsHard (lin R)] [AlgClosed R] (h : γ.IsCycle W) (h' : γ.IsCycle W') (d : Disjoint A B) (a : W.LiesOn A) (b : W'.LiesOn B) :
-~~~
+In this directory, [CycleClasses.KoszulDefect](KoszulDefect.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reindex.lean](Reindex.lean#L96) at line 96
+- $\lbrace m : M \rbrace$
 
-~~~lean
-theorem IsCycle.cl_reindex [IsHard (lin R)] [AlgClosed R] (h : γ.IsCycle W) {σ : S.Iso T} {f : Map X Y} [f.Linear] [f.Moderate] (m : σ.IsMap f) :
-~~~
+The conclusion is
+
+$$
+m \in \mathsf{level} \thinspace M \thinspace g \leftrightarrow m \in M . \mathsf{deg} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_level
+    {m : M} :
+    m ∈ level M g ↔ m ∈ M.deg g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedDimension"]
+    m1["KoszulDefect"]
+    m2["Solutions"]
+    m3["SplitComplex"]
+    m4["Family"]
+    m5["GradedSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CycleClasses.GradedDimension](GradedDimension.lean) · [CycleClasses.KoszulDefect](KoszulDefect.lean) · [Germ.Solutions](../Germ/Solutions.lean) · [Jets.SplitComplex](../Jets/SplitComplex.lean) · [CycleClasses.Family](Family.lean) · [CycleClasses.GradedSubspaces](GradedSubspaces.lean)
 
 ## Files here
 
@@ -113,5 +145,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 10 | [CycleClasses/CycleClass](CycleClass.lean) → [Descent/Defs](../Descent/Defs.lean) |
 | Fibre | 8 | [CycleClasses/Symmetries](Symmetries.lean) → [Composite/CompositeCycle](../Fibre/Composite/CompositeCycle.lean) |
 | Arakelov | 5 | [CycleClasses/Duality](Duality.lean) → [CycleModels/PositiveMeasure](../../Arakelov/Currents/CycleModels/PositiveMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

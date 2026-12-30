@@ -16,17 +16,48 @@ One exit from this directory is [CoefficientLattices/Assembly](CoefficientLattic
 
 [CoefficientLattices/Assembly](CoefficientLattices/Assembly.lean) → [ZetaTower/FamilyLattice](../Assembly/ZetaTower/FamilyLattice.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CoefficientLattices/Assembly.lean](CoefficientLattices/Assembly.lean#L44) at line 44
+## Statement of `rep_rel`
 
-~~~lean
-theorem latFM_of_highestWeight_schur_descent (hLI : LatticeBasisLinearIndependent) (hW : WeylDualHighestWeight) (hF : FacEmb) (hA : TensorLatticeShapeOfFactors) (hE : AdelicEmbeddingExtensionUnique) (hH…
-~~~
+In this subtree, [ShortVectors.ShortestVectorLabelling](ShortVectors/ShortestVectorLabelling.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientLattices/LatticeIsomorphism.lean](CoefficientLattices/LatticeIsomorphism.lean#L60) at line 60
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem latIso_of (hE : AdelicEmbeddingExtensionUnique) (hH : HighestWeightUniquePadic) (hS : SchurU) (hD : IntertwinerIntegralDescent) : LatIso := by
-~~~
+- $( z : X . Z )$
+
+The conclusion is
+
+$$
+\exists g , X . \mathsf{vertexAction}_{2} \thinspace g \thinspace ( \mathsf{rep} \thinspace X \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_rel
+    (X : Setup K N)
+    (z : X.Z) :
+    ∃ g, X.vertexAction₂ g (rep X z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortLattice<br/>VectorsFreeness"]
+    m1["ShortestVectorLabelling"]
+    m2["Realisation"]
+    m3["Covering"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ShortVectors.ShortLatticeVectorsFreeness](ShortVectors/ShortLatticeVectorsFreeness.lean) · [ShortVectors.ShortestVectorLabelling](ShortVectors/ShortestVectorLabelling.lean) · [FundamentalChain.Realisation](../Statements/FundamentalChain/Realisation.lean) · [RelativeChains.Covering](../Topology/RelativeChains/Covering.lean)
 
 ## Subdirectories
 
@@ -61,5 +92,3 @@ theorem latIso_of (hE : AdelicEmbeddingExtensionUnique) (hH : HighestWeightUniqu
 | Analysis | 4 | [MahlerCriterion/LatticeLengthInvariance](MahlerCriterion/LatticeLengthInvariance.lean) → [RelativeWhitneyForms/PushedVertices](../Analysis/RelativeWhitneyForms/PushedVertices.lean) |
 | SolubleLayers | 4 | [ShortVectors/HadamardGeneralField](ShortVectors/HadamardGeneralField.lean) → [RelativeCycles/Independence](../../SolubleLayers/LinearMethod/RelativeCycles/Independence.lean) |
 | Assembly | 3 | [CoefficientLattices/Assembly](CoefficientLattices/Assembly.lean) → [ZetaTower/FamilyLattice](../Assembly/ZetaTower/FamilyLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [IntegerLabels](IntegerLabels.lean), imported by
 
 [TotalDegree/IntegerLabels](IntegerLabels.lean) → [HarderNarasimhan/HarderNarasimhanCurves](../HarderNarasimhanCurves.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegerLabels.lean](IntegerLabels.lean#L89) at line 89
+## Statement of `Q_succ`
 
-~~~lean
-theorem nrm_sq_le_Deg : nrm (D.hn.toStrongCurve Λ 0) ^ 2 ≤ CurveFiltration.Deg N z (D.hn.toStrongCurve Λ 0) := by
-~~~
+In this directory, [TotalDegree.Nodes](Nodes.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curves.lean](Curves.lean#L117) at line 117
+- $( f : \mathbb{N} )$
 
-~~~lean
-theorem Deg_degen {M' : FiniteLengthSystem.{0} K} (d : FiniteLengthSystem.Degen M M') (h : ξ.HasFiniteCurveDegree) :
-~~~
+The conclusion is
+
+$$
+\Lambda . Q \thinspace ( f + 1 ) = \Lambda . q \cdot \Lambda . Q \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Q_succ
+    (f : ℕ) :
+    Λ.Q (f + 1) = Λ.q * Λ.Q f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Nodes"]
+    m2["RiemannSums"]
+    m3["ContactOfCurves"]
+    m4["CurveLattice"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HarderNarasimhan.Defs](../Defs.lean) · [TotalDegree.Nodes](Nodes.lean) · [Filtrations.RiemannSums](../../Preliminaries/Filtrations/RiemannSums.lean) · [HarderNarasimhan.ContactOfCurves](../ContactOfCurves.lean) · [TotalDegree.CurveLattice](CurveLattice.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HarderNarasimhanCurves.lean | 1 | [TotalDegree/IntegerLabels](IntegerLabels.lean) → [HarderNarasimhan/HarderNarasimhanCurves](../HarderNarasimhanCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

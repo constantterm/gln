@@ -16,17 +16,48 @@ One exit from this directory is [AllMembers](AllMembers.lean), imported by [Line
 
 [Matching/AllMembers](AllMembers.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllMembers.lean](AllMembers.lean#L40) at line 40
+## Statement of `ArtinGalois.HarmonicCochainModel.nonEisM_holds`
 
-~~~lean
-theorem ArtinGaloisProofs.InertDistinctionMatching.matchAll_holds : ArtinGaloisProofs.InertDistinctionMatching.MatchAll := by
-~~~
+In this directory, [Matching.NonEisenstein](NonEisenstein.lean#L73) gives the following theorem. Section variables and instances remain in scope.
 
-From [NonEisenstein.lean](NonEisenstein.lean#L73) at line 73
+Here $\mathbf{N1}$ denotes `HarmonicCochainModel`.
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.nonEisM_holds : ArtinGalois.HarmonicCochainModel.NonEisM := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{NonEisM}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.HarmonicCochainModel.nonEisM_holds :
+    ArtinGalois.HarmonicCochainModel.NonEisM
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalNotSum"]
+    m1["NonEisenstein"]
+    m2["RegularAlgebraicForm"]
+    m3["CuspidalOrIsobaric"]
+    m4["FixedPrimesPreliminaries"]
+    m5["PrincipalLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IsobaricEigensystems.CuspidalNotSum](../../AutomorphicForms/IsobaricEigensystems/CuspidalNotSum.lean) · [Matching.NonEisenstein](NonEisenstein.lean) · [IsobaricEigensystems.RegularAlgebraicForm](../../AutomorphicForms/IsobaricEigensystems/RegularAlgebraicForm.lean) · [Weights.CuspidalOrIsobaric](../../AutomorphicForms/Weights/CuspidalOrIsobaric.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [PrincipalSeriesHomology.PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [Matching/NonEisenstein](NonEisenstein.lean) → [HarmonicEigenclasses/NonEisenstein](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/NonEisenstein.lean) |
 | AutomorphicForms | 1 | [Matching/NonEisenstein](NonEisenstein.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | LevelChange | 1 | [Matching/ChainMaps](ChainMaps.lean) → [LevelChange/DoubleCosetExpansion](../LevelChange/DoubleCosetExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

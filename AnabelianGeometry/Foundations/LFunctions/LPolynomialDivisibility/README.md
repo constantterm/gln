@@ -16,17 +16,71 @@ One exit from this directory is [ExceptionalSet](ExceptionalSet.lean), imported 
 
 [LPolynomialDivisibility/ExceptionalSet](ExceptionalSet.lean) → [LPolynomialDegree/DegreeOfPlaces](../LPolynomialDegree/DegreeOfPlaces.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExceptionalSet.lean](ExceptionalSet.lean#L65) at line 65
+## Statement of `valuation_algebraMap_const_eq_one₈`
 
-~~~lean
-theorem reductionHypothesisOfKummer_of (h0 : ExceptionalSetUniformlyBounded) (h1 : SourceLPolynomialDegreeBound) (h1v : LineLPolynomialDegreeLeTwo) (hu : SourceMonomialIsSUnit) (hq : TeichmullerRingFini…
-~~~
+In this directory, [LPolynomialDivisibility.UnitOffPlaces](UnitOffPlaces.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitOffPlaces.lean](UnitOffPlaces.lean#L28) at line 28
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem baUnit_holds : SourceMonomialIsSUnit := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace K ]$
+
+- $( v : \mathbf{N1} \thinspace K )$
+
+- $( \mathsf{hv} : \forall x : k , \mathsf{algebraMap} \thinspace k \thinspace K \thinspace x \in v )$
+
+- $( x : k )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+v . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace K \thinspace x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma valuation_algebraMap_const_eq_one₈
+    {K : Type}
+    [Field K]
+    {k : Type}
+    [Field k]
+    [Algebra k K]
+    (v : ValuationSubring K)
+    (hv : ∀ x : k, algebraMap k K x ∈ v)
+    (x : k)
+    (hx : x ≠ 0) :
+    v.valuation (algebraMap k K x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExceptionalSet"]
+    m1["UnitOffPlaces"]
+    m2["FromModEll"]
+    m3["KummerCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LPolynomialDivisibility.ExceptionalSet](ExceptionalSet.lean) · [LPolynomialDivisibility.UnitOffPlaces](UnitOffPlaces.lean) · [ModEllCongruence.FromModEll](../ModEllCongruence/FromModEll.lean) · [KummerIndependence.KummerCocycle](../../FieldTheory/KummerIndependence/KummerCocycle.lean)
 
 ## Files here
 
@@ -58,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModEllCongruence | 4 | [LPolynomialDivisibility/ExceptionalSet](ExceptionalSet.lean) → [ModEllCongruence/FromModEll](../ModEllCongruence/FromModEll.lean) |
 | DivisibilityModPrime | 1 | [LPolynomialDivisibility/ExceptionalSet](ExceptionalSet.lean) → [DivisibilityModPrime/Defs](../DivisibilityModPrime/Defs.lean) |
 | LPolynomialDegree | 1 | [LPolynomialDivisibility/ExceptionalSet](ExceptionalSet.lean) → [LPolynomialDegree/DegreeOfPlaces](../LPolynomialDegree/DegreeOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

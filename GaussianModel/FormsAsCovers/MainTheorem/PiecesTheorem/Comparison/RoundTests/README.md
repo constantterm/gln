@@ -16,17 +16,58 @@ One exit from this directory is [TwistedTestLinear](TwistedTestLinear.lean), imp
 
 [RoundTests/TwistedTestLinear](TwistedTestLinear.lean) → [GeometricRank/RayChoiceProperties](../../StrongRank/GeometricRank/RayChoiceProperties.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TwistedTestLinear.lean](TwistedTestLinear.lean#L18) at line 18
+## Statement of `_root_.FormsAsCovers.Summit.Prime.Weight.level_above`
 
-~~~lean
-theorem eventually_linearTest (Φ : Summit.Generic.PullbackFormula Z pr (weightOf N (a • φ) ρ) s) (tame : Tests.Cusp.IsTame N φ) (cut : IsCutoff σ ρ) (family : Infinity.True.IsFamily pr)
-~~~
+In a related module on the import path, [Tower.ScaleLowerBound](../Tower/ScaleLowerBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AgreementAndComparison.lean](AgreementAndComparison.lean#L94) at line 94
+- $\lbrace \Psi \rbrace$
 
-~~~lean
-theorem eventually_isOwned : ∀ᶠ C : Main.Choices G in Main.choices G, ∀ [C.HasGrids], C.tower.Obeys (Prime.IsTied C.L G.n) → C.tower.Rises (Prime.AreTied C.L G.n) → IsOwned C := by
-~~~
+- $( \mathsf{level} : p . \psi = \Psi \thinspace \circ C . q )$
+
+- $\lbrace D : \mathsf{LieCover} \thinspace X . \Lambda \rbrace$
+
+- $( l : C \le D )$
+
+The conclusion is
+
+$$
+\exists \Psi , p . \psi = \Psi \thinspace \circ D . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.FormsAsCovers.Summit.Prime.Weight.level_above
+    {Ψ}
+    (level : p.ψ = Ψ ∘ C.q)
+    {D : LieCover X.Λ}
+    (l : C ≤ D) :
+    ∃ Ψ, p.ψ = Ψ ∘ D.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleLowerBound"]
+    m1["AgreementTheorem"]
+    m2["BoundedField"]
+    m3["TestWithRays"]
+    m4["RoundAgreement"]
+    m5["Exhaustion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Tower.ScaleLowerBound](../Tower/ScaleLowerBound.lean) · [RoundTests.AgreementTheorem](AgreementTheorem.lean) · [Cells.BoundedField](../Cells/BoundedField.lean) · [Rays.TestWithRays](../Rays/TestWithRays.lean) · [Cells.RoundAgreement](../Cells/RoundAgreement.lean) · [Solutions.Exhaustion](../Solutions/Exhaustion.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SingleCell | 3 | [RoundTests/AgreementTheorem](AgreementTheorem.lean) → [SingleCell/BandsOnBase](../SingleCell/BandsOnBase.lean) |
 | Terms | 3 | [RoundTests/AgreementAndComparison](AgreementAndComparison.lean) → [Terms/CommonChoices](../../Terms/CommonChoices.lean) |
 | Solutions | 2 | [RoundTests/AgreementOneLevel](AgreementOneLevel.lean) → [Solutions/MainTestSolved](../Solutions/MainTestSolved.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

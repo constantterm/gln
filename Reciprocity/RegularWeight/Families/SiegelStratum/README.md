@@ -16,17 +16,49 @@ One exit from this directory is [GeneralLinearDatum](GeneralLinearDatum.lean), i
 
 [SiegelStratum/GeneralLinearDatum](GeneralLinearDatum.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneralLinearDatum.lean](GeneralLinearDatum.lean#L19) at line 19
+## Statement of `functorMap_act_one`
 
-~~~lean
-structure GLmLevelInput (l : ℕ) [Fact l.Prime] (E : Cf l) (L : Fld) [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ} (Λ : AuxiliaryLocalData L l q U)
-~~~
+In this directory, [SiegelStratum.Statement](Statement.lean#L214) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L351) at line 351
+- $( v : \mathsf{FX} \thinspace P \thinspace F \thinspace M )$
 
-~~~lean
-theorem chain (hZ : T.AutomorphicCellExistence) (hU : T.UpB) (hC : T.CenEx) (hG : T.GenericElementExists) (hT : T.SiegelStratumTorsion) (hB : T.BdZ) (hL : T.LimitPointsOfSidonDirection)
-~~~
+The conclusion is
+
+$$
+\mathsf{fm} \thinspace F \thinspace ( M . \mathsf{act} \thinspace 1 ) \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem functorMap_act_one
+    (v : FX P F M) :
+    fm F (M.act 1) v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralLinearDatum"]
+    m1["Statement"]
+    m2["StrictMapsAndIsogenies"]
+    m3["TorsionAndRegularity"]
+    m4["UnitProductFormula"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SiegelStratum.GeneralLinearDatum](GeneralLinearDatum.lean) · [SiegelStratum.Statement](Statement.lean) · [Classicality.StrictMapsAndIsogenies](../Classicality/StrictMapsAndIsogenies.lean) · [Towers.TorsionAndRegularity](../../HomologicalAlgebra/Towers/TorsionAndRegularity.lean) · [SiegelStratum.UnitProductFormula](UnitProductFormula.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [SiegelStratum/TransportToStratum](TransportToStratum.lean) → [BoundaryCohomology/SiegelTowerCone](../../AutomorphicForms/BoundaryCohomology/SiegelTowerCone.lean) |
 | GaloisRepresentations | 5 | [SiegelStratum/ConstantTermMap](ConstantTermMap.lean) → [PatchingBase/LevelsAndOperators](../../GaloisRepresentations/PatchingBase/LevelsAndOperators.lean) |
 | Statements | 4 | [SiegelStratum/GeneralLinearDatum](GeneralLinearDatum.lean) → [ChangeOfWeight/PatchedFunctorExistence](../../Statements/ChangeOfWeight/PatchedFunctorExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Rounding](Rounding.lean), imported by [Presente
 
 [NearlyRegularModules/Rounding](Rounding.lean) → [ThickAlongDivisor/Socle](../../PresentedModules/ThickAlongDivisor/Socle.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rounding.lean](Rounding.lean#L65) at line 65
+## Statement of `irr_le`
 
-~~~lean
-theorem nonempty_rounding [NeZero r] {s : Scale r} {σ : Stability (𝔸.Mod R)} (st : Standard s σ) (b₀ : s.b₀ = 0)
-~~~
+In this directory, [NearlyRegularModules.RightExactRanks](RightExactRanks.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L16) at line 16
+- $( h : \mathsf{Layers} \thinspace M \thinspace l )$
 
-~~~lean
-structure IsNear (b : ℕ) {M N : GradedModule₂ 𝒜 R} (f : M ⟶ N) (η : ℝ) : Prop where
-~~~
+- $( m : P \thinspace M )$
+
+The conclusion is
+
+$$
+P \thinspace ( \mathsf{total} \thinspace l ) \land \mathsf{irr} \thinspace M \le \mathsf{irr} \thinspace ( \mathsf{total} \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irr_le
+    (h : Layers M l)
+    (m : P M) :
+    P (total l) ∧ irr M ≤ irr (total l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RightExactRanks"]
+    m2["GradedTests"]
+    m3["Defs"]
+    m4["Product"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LengthCategory.Basic](../../../Ramanujan/LengthCategory/Basic.lean) · [NearlyRegularModules.RightExactRanks](RightExactRanks.lean) · [NearlyRegularModules.GradedTests](GradedTests.lean) · [TestFunctions.Defs](../../GenericFibre/TestFunctions/Defs.lean) · [LengthCategory.Product](../../../Ramanujan/LengthCategory/Product.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericFibre | 2 | [NearlyRegularModules/GradedTests](GradedTests.lean) → [TestFunctions/Defs](../../GenericFibre/TestFunctions/Defs.lean) |
 | ModuleRanks | 1 | [NearlyRegularModules/Interpolation](Interpolation.lean) → [FixedSections/FinitePointDetermination](../ModuleRanks/FixedSections/FinitePointDetermination.lean) |
 | PresentedModules | 1 | [NearlyRegularModules/Rounding](Rounding.lean) → [ThickAlongDivisor/Socle](../../PresentedModules/ThickAlongDivisor/Socle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

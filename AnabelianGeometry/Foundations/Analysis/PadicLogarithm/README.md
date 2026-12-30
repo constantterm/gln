@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [PadicLogarithm/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `projH_apply_of_mem_A`
 
-~~~lean
-theorem padicLogarithm_of_oneUnitNormalForm (hN1 : N1) : N3 := by
-~~~
+In this directory, [PadicLogarithm.OneUnitProducts](OneUnitProducts.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitFormula.lean](LimitFormula.lean#L31) at line 31
+- $( x : K )$
 
-~~~lean
-theorem tendsto_logarithm_approx [CompleteSpace K] (h1 : ‖(1:K)‖ ≤ 1) (hI : IsUnit (l : K)) (u : K) (hu : ‖u - 1‖ < 1) :
-~~~
+- $( \mathsf{hx} : x \in C . A )$
+
+The conclusion is
+
+$$
+C . h \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projH_apply_of_mem_A
+    (x : K)
+    (hx : x ∈ C.A) :
+    C.h x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Additivity"]
+    m1["OneUnitProducts"]
+    m2["Exponential"]
+    m3["LogarithmOnClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicLogarithm.Additivity](Additivity.lean) · [PadicLogarithm.OneUnitProducts](OneUnitProducts.lean) · [PadicLogarithm.Exponential](Exponential.lean) · [PadicLogarithm.LogarithmOnClasses](LogarithmOnClasses.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 3 | [PadicLogarithm/LimitFormula](LimitFormula.lean) → [LogarithmResidue/LogarithmicDerivative](../../RigidGeometry/LogarithmResidue/LogarithmicDerivative.lean) |
 | Assembly | 1 | [PadicLogarithm/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | PadicHodgeTheory | 1 | [PadicLogarithm/Main](Main.lean) → [CoverConstruction/ContractingMap](../../PadicHodgeTheory/CoverConstruction/ContractingMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

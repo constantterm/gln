@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Monodr
 
 [IwasawaAlgebra/Main](Main.lean) → [Monodromy/Basic](../../../AllFields/Monodromy/Basic.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `augIdeal_le`
 
-~~~lean
-instance instIsIntegrallyClosed [IsFiniteZpModule p G] [IsMulTorsionFree G] [PComplete p A] [IsDomain A] [IsNoetherianRing A]
-~~~
+In this directory, [IwasawaAlgebra.Kernel](Kernel.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeries.lean](PowerSeries.lean#L123) at line 123
+- $\lbrace s : \mathsf{Set} \thinspace G \rbrace$
 
-~~~lean
-theorem exists_push_ne_zero [Fact p.Prime] [CharP A p] [IsFiniteZpModule p G] [IsMulTorsionFree G] {x : Iwasawa A G} (hx : x ≠ 0) :
-~~~
+- $\lbrace I : \mathsf{Ideal} \thinspace ( \mathsf{Iwasawa} \thinspace A \thinspace G ) \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{augIdeal} \thinspace A \thinspace s \le I \leftrightarrow \forall g \in s , \mathsf{of} \thinspace A \thinspace g - 1 \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem augIdeal_le
+    {s : Set G}
+    {I : Ideal (Iwasawa A G)} :
+    augIdeal A s ≤ I ↔ ∀ g ∈ s, of A g - 1 ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Kernel"]
+    m2["Remainder"]
+    m3["UniversalProperty"]
+    m4["Subgroup"]
+    m5["MeasureRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebra.Basic](Basic.lean) · [IwasawaAlgebra.Kernel](Kernel.lean) · [Measures.Remainder](../Measures/Remainder.lean) · [IwasawaAlgebra.UniversalProperty](UniversalProperty.lean) · [IwasawaAlgebra.Subgroup](Subgroup.lean) · [FaceLemmas.MeasureRelations](../../../AllFields/EveryField/RankInduction/Purity/FaceLemmas/MeasureRelations.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 24 | [IwasawaAlgebra/Main](Main.lean) → [Monodromy/Basic](../../../AllFields/Monodromy/Basic.lean) |
 | LinearMethod | 15 | [IwasawaAlgebra/PowerSeries](PowerSeries.lean) → [LinearMethod/BoundaryRing](../../LinearMethod/BoundaryRing.lean) |
 | FittingIdeals | 8 | [IwasawaAlgebra/Main](Main.lean) → [Divisibility/IdealsAndMinors](../../FittingIdeals/Divisibility/IdealsAndMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

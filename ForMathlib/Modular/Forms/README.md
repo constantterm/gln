@@ -16,17 +16,45 @@ One exit from this directory is [Hecke](Hecke.lean), imported by [Modular/Galois
 
 [Forms/Hecke](Hecke.lean) → [Galois/Matrix](../Galois/Matrix.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hecke.lean](Hecke.lean#L206) at line 206
+## Statement of `exists_weight_two_series_eq_of_even`
 
-~~~lean
-theorem jInvariant_moebiusAct_mem {Z : MatInt} (hZ : Z ∈ heckeReps m) {O : ValuationSubring ℂ}
-~~~
+In this directory, [Forms.Duality](Duality.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Igusa.lean](Igusa.lean#L91) at line 91
+- $( \mathsf{even} : \forall Y , \gamma \thinspace ( - Y ) = \gamma \thinspace Y )$
 
-~~~lean
-theorem smul_mem_coeffSubring_of_prod_mem (pole_le : ∀ g, PoleOrderLE (a * p) (f.1 g).series)
-~~~
+The conclusion is
+
+$$
+\exists u \in \mathsf{forms} \thinspace N \thinspace ( \mathsf{MatMod} \thinspace N ) \thinspace 1 , \forall Y , ( u \thinspace Y ) . \mathsf{series} = \gamma \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weight_two_series_eq_of_even
+    (even : ∀ Y, γ (-Y) = γ Y) :
+    ∃ u ∈ forms N (MatMod N) 1, ∀ Y, (u Y).series = γ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic"]
+    m1["Duality"]
+    m2["LemmasPart03"]
+    m3["HeckeRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Forms.Arithmetic](Arithmetic.lean) · [Forms.Duality](Duality.lean) · [Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [AbelProblem.HeckeRelation](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/AbelProblem/HeckeRelation.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 5 | [Forms/Igusa](Igusa.lean) → [SerreUniformity/HeckeDivisorBounds](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/HeckeDivisorBounds.lean) |
 | Functions | 2 | [Forms/Family](Family.lean) → [Functions/LineUnit](../Functions/LineUnit.lean) |
 | Galois | 2 | [Forms/Hecke](Hecke.lean) → [Galois/Matrix](../Galois/Matrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

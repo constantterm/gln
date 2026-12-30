@@ -16,17 +16,47 @@ One exit from this directory is [MainResults](MainResults.lean), imported by [Li
 
 [Frobenius/MainResults](MainResults.lean) → [ConcreteLines/Main](../ConcreteLines/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L45) at line 45
+## Statement of `lift_mono`
 
-~~~lean
-theorem lift_step [Infinite A.Point] (h : k ≠ l) (hδ : 0 ≤ δ) (a b : A.Point) (c : ℝ) :
-~~~
+In this directory, [Frobenius.Lift](Lift.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Roots.lean](Roots.lean#L86) at line 86
+- $( h : Y \le Z )$
 
-~~~lean
-theorem IsCurve.exists_zero [A.Closed] (h : IsCurve f n η Y) (hn : 1 ≤ n) (hη : n * η = 1 / 100) (inf : (range f).Infinite) : ∃ b, f b = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace G \thinspace T \thinspace w \thinspace s \thinspace \delta \thinspace Y \le \mathsf{lift} \thinspace G \thinspace T \thinspace w \thinspace s \thinspace \delta \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mono
+    (h : Y ≤ Z) :
+    lift G T w s δ Y ≤ lift G T w s δ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graph.Main"]
+    m1["Frobenius.Lift"]
+    m2["Points.Main"]
+    m3["Plane"]
+    m4["Tangent.Lift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Graph.Main](../Graph/Main.lean) · [Frobenius.Lift](Lift.lean) · [Points.Main](../Points/Main.lean) · [Frobenius.Plane](Plane.lean) · [Tangent.Lift](../Tangent/Lift.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Tangent | 2 | [Frobenius/MainResults](MainResults.lean) → [Tangent/Main](../Tangent/Main.lean) |
 | ConcreteLines | 1 | [Frobenius/MainResults](MainResults.lean) → [ConcreteLines/Main](../ConcreteLines/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

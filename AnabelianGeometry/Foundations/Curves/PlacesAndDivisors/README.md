@@ -16,17 +16,52 @@ One exit from this directory is [UniformizerLemmas](UniformizerLemmas.lean), imp
 
 [PlacesAndDivisors/UniformizerLemmas](UniformizerLemmas.lean) → [Shafarevich/NoDefect](../Shafarevich/NoDefect.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformizerLemmas.lean](UniformizerLemmas.lean#L43) at line 43
+## Statement of `mem_riemannRochSpace_iff₃`
 
-~~~lean
-theorem transc {k F : Type} [Field k] [Finite k] [Field F] [Algebra k F] (V : HPlace k F) {x : F}
-~~~
+In this directory, [PlacesAndDivisors.SameDivisor](SameDivisor.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SameDivisor.lean](SameDivisor.lean#L39) at line 39
+- $\lbrace D : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem same_div (hb : FunctionFieldLFunctionRoots.FunctionFieldBasicProperties ka K) {a b : K} (hb0 : b ≠ 0) {P : HDiv ka K}
-~~~
+- $\lbrace f : K \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff₃
+    {D : HDiv ka K}
+    {f : K} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationLemmas"]
+    m1["SameDivisor"]
+    m2["DivisorsAndWeil<br/>Differentials"]
+    m3["DivisorClassFunctions"]
+    m4["Main"]
+    m5["DivisorOfPower"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesAndDivisors.ValuationLemmas](ValuationLemmas.lean) · [PlacesAndDivisors.SameDivisor](SameDivisor.lean) · [FunctionFieldIdeles.DivisorsAndWeilDifferentials](../../Adeles/FunctionFieldIdeles/DivisorsAndWeilDifferentials.lean) · [PlacesAndDivisors.DivisorClassFunctions](DivisorClassFunctions.lean) · [CoverDifferentials.Main](../CoverDifferentials/Main.lean) · [LogarithmicDerivative.DivisorOfPower](../LogarithmicDerivative/DivisorOfPower.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AdeleCorrespondence | 1 | [PlacesAndDivisors/SameDivisor](SameDivisor.lean) → [AdeleCorrespondence/OrthogonalAdeles](../AdeleCorrespondence/OrthogonalAdeles.lean) |
 | AutomorphismAction | 1 | [PlacesAndDivisors/SameDivisor](SameDivisor.lean) → [AutomorphismAction/PushforwardDimension](../AutomorphismAction/PushforwardDimension.lean) |
 | CanonicalRing | 1 | [PlacesAndDivisors/SameDivisor](SameDivisor.lean) → [CanonicalRing/InductionStep](../CanonicalRing/InductionStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

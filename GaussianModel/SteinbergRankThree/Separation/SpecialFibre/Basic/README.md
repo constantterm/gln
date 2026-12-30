@@ -16,17 +16,45 @@ One exit from this directory is [CellPackings](CellPackings.lean), imported by [
 
 [Basic/CellPackings](CellPackings.lean) → [Isogeny/MatchingAwayFromPrime](../Isogeny/MatchingAwayFromPrime.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CellPackings.lean](CellPackings.lean#L86) at line 86
+## Statement of `exists_mem_shell`
 
-~~~lean
-theorem exists_packing : ∃ κ > 0, ∀ a b : ℤ, ∃ (n : ℕ) (u : Fin n → RealAddress), (∀ i, ‖dilRe b (u i)‖ ≤ 1) ∧
-~~~
+In this directory, [Basic.Dilation](Dilation.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gaps.lean](Gaps.lean#L111) at line 111
+- $( h : v \ne 0 )$
 
-~~~lean
-theorem abs_result_sub_le {u u' : ι → Addr} {δ : ℝ} (h : Continuous Y) (h' : Continuous Y')
-~~~
+The conclusion is
+
+$$
+\exists k , \mathsf{dilRe} \thinspace k \thinspace v \in \mathsf{shell}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_shell
+    (h : v ≠ 0) :
+    ∃ k, dilRe k v ∈ shell
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealFiniteParts"]
+    m1["Dilation"]
+    m2["CellPackings"]
+    m3["DilationDifferences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Basic.RealFiniteParts](RealFiniteParts.lean) · [Basic.Dilation](Dilation.lean) · [Basic.CellPackings](CellPackings.lean) · [Isogeny.DilationDifferences](../Isogeny/DilationDifferences.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Basic.lean | 3 | [Basic/CellPackings](CellPackings.lean) → [SpecialFibre/Basic](../Basic.lean) |
 | AdditionLaw | 1 | [Basic/Gaps](Gaps.lean) → [AdditionLaw/FiniteTestSetsSample](../AdditionLaw/FiniteTestSetsSample.lean) |
 | Charts | 1 | [Basic/Gaps](Gaps.lean) → [Charts/FiniteTestSetsSample](../Charts/FiniteTestSetsSample.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

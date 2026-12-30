@@ -16,17 +16,55 @@ One exit from this directory is [FieldIndependence](FieldIndependence.lean), imp
 
 [SmallBall/FieldIndependence](FieldIndependence.lean) → [Jets/FatPointExistence](../../Jets/FatPointExistence.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FieldIndependence.lean](FieldIndependence.lean#L61) at line 61
+## Statement of `Moves.error_eq`
 
-~~~lean
-theorem variation_map (f : K.Hom K') (p : K.S.V.family.Over P) : (O.map f).variation B u (fun n => (Fun.map f.emb).sysMap (P n)) = O.variation B u P := by
-~~~
+In this directory, [SmallBall.FixedTerms](FixedTerms.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L101) at line 101
+- $( h : \mathsf{Moves} \thinspace X \thinspace Y )$
 
-~~~lean
-theorem sum_divisor_le (s : Tendsto (fun n => (X n).share) (hyperfilter ℕ) (𝓝 1)) (e : 0 < ε) : ∀ᶠ n in hyperfilter ℕ,
-~~~
+- $( O : \mathsf{Origin} \thinspace K )$
+
+- $( z \thinspace B \thinspace u )$
+
+The conclusion is
+
+$$
+O . \mathsf{error} \thinspace z \thinspace B \thinspace u \thinspace X = O . \mathsf{error} \thinspace z \thinspace B \thinspace u \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Moves.error_eq
+    (h : Moves X Y)
+    (O : Origin K)
+    (z B u) :
+    O.error z B u X = O.error z B u Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightConvergence"]
+    m1["SmallBall.FixedTerms"]
+    m2["ErrorRules"]
+    m3["Radius"]
+    m4["RadiusContinuity"]
+    m5["SmallBalls.FixedTerms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sheaf.HeightConvergence](../../../TameSystems/Sheaf/HeightConvergence.lean) · [SmallBall.FixedTerms](FixedTerms.lean) · [Balls.ErrorRules](../ErrorRules.lean) · [SmallBall.Radius](Radius.lean) · [SmallBalls.RadiusContinuity](../../../../SteinbergRankThree/Descent/Tower/Construction/Balls/SmallBalls/RadiusContinuity.lean) · [SmallBalls.FixedTerms](../../../../SteinbergRankThree/Descent/Tower/Construction/Balls/SmallBalls/FixedTerms.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IdealMultipliers | 2 | [SmallBall/Main](Main.lean) → [IdealMultipliers/BallPartition](../../IdealMultipliers/BallPartition.lean) |
 | Gauss | 1 | [SmallBall/Main](Main.lean) → [Gauss/Main](../Gauss/Main.lean) |
 | HybridCorrelationCriterion | 1 | [SmallBall/Main](Main.lean) → [Smoothing/VariationBound](../../../HybridCorrelationCriterion/Tower/Smoothing/VariationBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

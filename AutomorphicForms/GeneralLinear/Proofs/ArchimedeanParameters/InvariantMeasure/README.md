@@ -16,17 +16,50 @@ One exit from this directory is [ArchimedeanGroupCoordinates](ArchimedeanGroupCo
 
 [InvariantMeasure/ArchimedeanGroupCoordinates](ArchimedeanGroupCoordinates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArchimedeanGroupCoordinates.lean](ArchimedeanGroupCoordinates.lean#L57) at line 57
+## Statement of `mem_Ct_iff_finite_part_mem`
 
-~~~lean
-theorem main : ArchimedeanParameters.ArchimedeanGLProductIdentification := by
-~~~
+In this directory, [InvariantMeasure.ClassMembership](ClassMembership.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanIntegral.lean](ArchimedeanIntegral.lean#L13) at line 13
+- $( B : \mathsf{Set} \thinspace ( G \thinspace k \thinspace m ) )$
 
-~~~lean
-theorem main : ArchimedeanGLProductIdentification → St_mU → UnipotentInvariantMeasureIsProduct → ArchimedeanGLHaarIsProduct → ExistsUnipotentNormalisedWeight → ProductIwasawaIntegration → ExistsPositive…
-~~~
+- $( g : G \thinspace k \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `FinitePartPreimage`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace B \leftrightarrow \mathsf{fin} \thinspace g \in B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Ct_iff_finite_part_mem
+    (B : Set (G k m))
+    (g : G k m) :
+    g ∈ FinitePartPreimage B ↔ fin g ∈ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassTranslation"]
+    m1["ClassMembership"]
+    m2["OpenFinitePart"]
+    m3["ClassIndicators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InvariantMeasure.ClassTranslation](ClassTranslation.lean) · [InvariantMeasure.ClassMembership](ClassMembership.lean) · [InvariantMeasure.OpenFinitePart](OpenFinitePart.lean) · [GlobalZetaIntegrals.ClassIndicators](../../ArchimedeanConverse/GlobalZetaIntegrals/ClassIndicators.lean)
 
 ## Files here
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 1 | [InvariantMeasure/AlmostEverywhereNonzero](AlmostEverywhereNonzero.lean) → [TriangularIntegrals/LeftWhittakerBound](../../ArchimedeanRankinSelberg/TriangularIntegrals/LeftWhittakerBound.lean) |
 | Level | 1 | [InvariantMeasure/UnipotentClosed](UnipotentClosed.lean) → [Level/KernelAdditiveCharacter](../Level/KernelAdditiveCharacter.lean) |
 | RankinSelberg | 1 | [InvariantMeasure/FinitePartDecomposition](FinitePartDecomposition.lean) → [RankinSelberg/EqualRankSupport](../RankinSelberg/EqualRankSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

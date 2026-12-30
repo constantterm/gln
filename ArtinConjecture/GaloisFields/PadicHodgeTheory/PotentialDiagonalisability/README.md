@@ -16,11 +16,66 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [PotentialDiagonalisability/Statement](Statement.lean) → [Automorphy/IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L5) at line 5
+## Statement of `kill`
 
-~~~lean
-def PotentialDiagonalisability₂ : Prop := ∀ (p n : ℕ) [Fact p.Prime] (k : Fld) (P : Ideal Zb) (U : Rep n (Ql p)), IsPadicPlace p k P → IsPotentiallyCrystallineAt k P U →
-~~~
+In a related module on the import path, [PotentialDiagonalizability.LatticeApproximation](../../GaloisRepresentations/PotentialDiagonalizability/LatticeApproximation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( k : \mathsf{Fld} )$
+
+- $( P : \mathsf{Ideal} \thinspace \mathsf{Zb} )$
+
+- $( \sigma : \mathsf{Rep} \thinspace n \thinspace ( \mathsf{Ol} \thinspace p ) )$
+
+- $( \mathsf{fd} : \mathbf{N1} \thinspace \mathbb{Q} \thinspace k )$
+
+- $( \mathsf{hm} : P . \mathsf{IsMaximal} )$
+
+- $( r : \mathbf{N2} . \mathsf{IsRep} \thinspace ( \mathsf{loc} \thinspace k \thinspace P ) \thinspace \sigma )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `AutomorphyLiftingStatement`.
+
+The conclusion is
+
+$$
+\exists N : \mathsf{Fld} , \mathbf{N1} \thinspace \mathbb{Q} \thinspace N \land \forall g \in \mathsf{loc} \thinspace k \thinspace P , g \in \mathsf{Gal} \thinspace N \to \mathsf{red} \thinspace \sigma \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kill
+    (k : Fld)
+    (P : Ideal Zb)
+    (σ : Rep n (Ol p))
+    (fd : FiniteDimensional ℚ k)
+    (hm : P.IsMaximal)
+    (r : AutomorphyLiftingStatement.IsRep (loc k P) σ) :
+    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ loc k P, g ∈ Gal N → red σ g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LatticeApproximation"]
+    m2["CrystallineLiftingRings"]
+    m3["IntermediateStatements"]
+    m4["RamificationBreaks"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[PotentialDiagonalisability.Statement](Statement.lean) · [PotentialDiagonalizability.LatticeApproximation](../../GaloisRepresentations/PotentialDiagonalizability/LatticeApproximation.lean) · [GaloisDeformations.CrystallineLiftingRings](../../Statements/GaloisDeformations/CrystallineLiftingRings.lean) · [Automorphy.IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) · [Automorphy.RamificationBreaks](../../Statements/Automorphy/RamificationBreaks.lean) · [BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean)
 
 ## Files here
 
@@ -46,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [PotentialDiagonalisability/Statement](Statement.lean) → [Automorphy/IntermediateStatements](../../Statements/Automorphy/IntermediateStatements.lean) |
 | GaloisRepresentations | 1 | [PotentialDiagonalisability/Statement](Statement.lean) → [PotentialDiagonalizability/LatticeApproximation](../../GaloisRepresentations/PotentialDiagonalizability/LatticeApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

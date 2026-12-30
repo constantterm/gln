@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [LinearAlgebra/
 
 [Rank/Basic](Basic.lean) → [Spectrum/Eigenvalue](../Spectrum/Eigenvalue.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L130) at line 130
+## Statement of `exists_submatrix_id_det_ne_zero`
 
-~~~lean
-theorem exists_leftInverse_of_injOn [Fintype α] {V : Submodule K (ι → K)} {A : Matrix α ι K}
-~~~
+In this directory, [Rank.Basic](Basic.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorisation.lean](Factorisation.lean#L54) at line 54
+- $\lbrace A : \mathsf{Matrix} \thinspace \alpha \thinspace \iota \thinspace K \rbrace$
 
-~~~lean
-theorem exists_range_mulVecLin_eq {κ R : Type*} [Fintype κ] [DecidableEq κ]
-~~~
+- $( \mathsf{hA} : \mathsf{Injective} \thinspace A . \mathsf{mulVec} )$
+
+The conclusion is
+
+$$
+\exists \tau : \iota \to \alpha , ( A . \mathsf{submatrix} \thinspace \tau \thinspace \mathsf{id} ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_submatrix_id_det_ne_zero
+    {A : Matrix α ι K}
+    (hA : Injective A.mulVec) :
+    ∃ τ : ι → α, (A.submatrix τ id).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["Factorisation"]
+    m3["Eigenvalue"]
+    m4["MaximalDeterminantBasis"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Rank.Basic](Basic.lean) · [Rank.Factorisation](Factorisation.lean) · [Spectrum.Eigenvalue](../Spectrum/Eigenvalue.lean) · [Determinant.MaximalDeterminantBasis](../Determinant/MaximalDeterminantBasis.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [Rank/Basic](Basic.lean) → [JetElimination/Eliminant](../../../GaussianModel/AbcAndZeta/WittVanishing/JetElimination/Eliminant.lean) |
 | Analysis | 1 | [Rank/Basic](Basic.lean) → [Fourier/Torus](../../Analysis/Fourier/Torus.lean) |
 | BlockMatrix | 1 | [Rank/Basic](Basic.lean) → [BlockMatrix/TensorPower](../BlockMatrix/TensorPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

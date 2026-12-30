@@ -16,17 +16,69 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [UnramifiedCharacters/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `val_const`
 
-~~~lean
-theorem GrdOne2A0_holds : UnramifiedKernelOpenIndex := GrdOne2A0Glue_of GrdOne2A0Grp_holds grdOne2A0Cnt_holds
-~~~
+In this directory, [UnramifiedCharacters.KummerCharacter](KummerCharacter.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L13) at line 13
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unramifiedKernelIsOpen_holds : UnramifiedKernelIsOpen := by
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( W : \mathbf{N1} \thinspace M )$
+
+- $\lbrace c : M \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+- $( \mathsf{h1} : c \in W )$
+
+- $( \mathsf{h2} : c^{-1} \in W )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace c = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_const
+    {M : Type}
+    [Field M]
+    (W : ValuationSubring M)
+    {c : M}
+    (hc : c ≠ 0)
+    (h1 : c ∈ W)
+    (h2 : c⁻¹ ∈ W) :
+    W.valuation c = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerLayer"]
+    m1["KummerCharacter"]
+    m2["Defs"]
+    m3["DivisibleDivisor"]
+    m4["TrivialOnInertia"]
+    m5["LayerDivisors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericTower.KummerLayer](../../FundamentalGroups/GenericTower/KummerLayer.lean) · [UnramifiedCharacters.KummerCharacter](KummerCharacter.lean) · [GeometricReconstruction.Defs](../../FundamentalGroups/GeometricReconstruction/Defs.lean) · [UnramifiedCharacters.DivisibleDivisor](DivisibleDivisor.lean) · [UnramifiedCharacters.TrivialOnInertia](TrivialOnInertia.lean) · [KummerGenus.LayerDivisors](../KummerGenus/LayerDivisors.lean)
 
 ## Files here
 
@@ -71,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerGenus | 3 | [UnramifiedCharacters/CharactersSeparate](CharactersSeparate.lean) → [KummerGenus/FixerOfRoots](../KummerGenus/FixerOfRoots.lean) |
 | Assembly | 2 | [UnramifiedCharacters/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | Valuations | 2 | [UnramifiedCharacters/Main](Main.lean) → [ResidueExtension/Layer02](../../Valuations/ResidueExtension/Layer02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

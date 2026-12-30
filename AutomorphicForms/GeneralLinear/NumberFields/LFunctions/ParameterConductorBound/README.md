@@ -16,17 +16,56 @@ One exit from this directory is [Conductor](Conductor.lean), imported by [Automo
 
 [ParameterConductorBound/Conductor](Conductor.lean) → [RankTwo/InducedConductors](../../AutomorphicForms/RankTwo/InducedConductors.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Conductor.lean](Conductor.lean#L30) at line 30
+## Statement of `NonzeroMeanCharacterProduct.twist`
 
-~~~lean
-theorem s_cond : St_cond := fun Z θ X A h n φ M δ hn hφ hδ => by
-~~~
+In this directory, [ParameterConductorBound.NoPole](NoPole.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductSize.lean](EulerProductSize.lean#L57) at line 57
+- $\lbrace Z : \mathsf{Flow} \rbrace$
 
-~~~lean
-theorem GeneralLinearForms.B.s_euler : GeneralLinearForms.B.St_euler := by
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace \varphi : C ( Z , \mathbb{C} ) \rbrace$
+
+- $( h : \mathsf{IsIrr} \thinspace n \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\exists \chi \in \mathsf{Irr} \thinspace Z , \exists \tau : \mathbb{R} , \forall z , \varphi \thinspace z = \chi \thinspace z \cdot \mathsf{exp} \thinspace ( \tau \cdot Z . \mathsf{pos} \thinspace z \cdot I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem NonzeroMeanCharacterProduct.twist
+    {Z : Flow}
+    {n : ℕ}
+    {φ : C(Z, ℂ)}
+    (h : IsIrr n φ) :
+    ∃ χ ∈ Irr Z, ∃ τ : ℝ, ∀ z, φ z = χ z * exp (τ * Z.pos z * I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["NoPole"]
+    m2["Poles"]
+    m3["RankOne"]
+    m4["ConductorBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ParameterConductorBound.Steps](Steps.lean) · [ParameterConductorBound.NoPole](NoPole.lean) · [RankTwo.Poles](../../AutomorphicForms/RankTwo/Poles.lean) · [Parameters.RankOne](../../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/RankOne.lean) · [Parameters.ConductorBound](../../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/ConductorBound.lean)
 
 ## Files here
 
@@ -83,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 15 | [ParameterConductorBound/Conductor](Conductor.lean) → [RankTwo/InducedConductors](../../AutomorphicForms/RankTwo/InducedConductors.lean) |
 | Conductor | 10 | [ParameterConductorBound/AnalyticConductorRatio](AnalyticConductorRatio.lean) → [Conductor/ZerosGiveConductor](../Conductor/ZerosGiveConductor.lean) |
 | ConductorGrowth | 1 | [ParameterConductorBound/InducedFrobeniusLemmas](InducedFrobeniusLemmas.lean) → [ConductorGrowth/ArchimedeanShift](../ConductorGrowth/ArchimedeanShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

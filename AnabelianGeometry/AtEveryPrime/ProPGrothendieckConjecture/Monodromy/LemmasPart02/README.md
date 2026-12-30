@@ -16,17 +16,46 @@ One exit from this directory is [Part02](Part02.lean), imported by [Monodromy/Le
 
 [LemmasPart02/Part02](Part02.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L36) at line 36
+## Statement of `FdAtEveryPrime.l0`
 
-~~~lean
-theorem monodromy_lemma_holds_atEveryPrime : ZeroLocusAndDegreeAtOneAtEveryPrime := monodromy_lemma_of_finitelyGenerated_atEveryPrime K.chainDegreesNonneg_holds
-~~~
+In this directory, [LemmasPart02.Part05](Part05.lean#L144) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L157) at line 157
+The conclusion is
 
-~~~lean
-theorem coneFrameCocycles_holds_atEveryPrime : ConeFrameCocyclesAtEveryPrime := fun p _ G _ _ _ W X => ⟨fun _ => X.ak, fun ψ => ⟨fun ⟨n, o⟩ => by
-~~~
+$$
+\mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 \leftrightarrow \mathsf{ev} \thinspace \circ X . \rho = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FdAtEveryPrime.l0 :
+    IsPointOfLevel ev 0 ↔ ev ∘ X.ρ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementPart02"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart02.Part05"]
+    m2["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart02.Part05"]
+    m3["Part08"]
+    m4["SecondDiscWithSplitMaps"]
+    m5["MagnusRepresentation<br/>OverIwasawaAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart02.StatementPart02](StatementPart02.lean) · [LemmasPart02.Part05](Part05.lean) · [LemmasPart02.Part05](../../../../ProPGrothendieckConjecture/Monodromy/LemmasPart02/Part05.lean) · [LemmasPart02.Part08](Part08.lean) · [BigImage.SecondDiscWithSplitMaps](../../BigImage/SecondDiscWithSplitMaps.lean) · [BigMonodromy.MagnusRepresentationOverIwasawaAlgebra](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/MagnusRepresentationOverIwasawaAlgebra.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 6 | [LemmasPart02/Part02](Part02.lean) → [BigMonodromy/BigImageOfMagnusRepresentation](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOfMagnusRepresentation.lean) |
 | LemmasPart05 | 3 | [LemmasPart02/Part02](Part02.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
 | LemmasPart06 | 2 | [LemmasPart02/Part03](Part03.lean) → [LemmasPart06/Main](../LemmasPart06/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

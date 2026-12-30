@@ -16,17 +16,52 @@ One exit from this directory is [FiniteQuotientsDensity](FiniteQuotientsDensity.
 
 [VertexGroupPresentation/FiniteQuotientsDensity](FiniteQuotientsDensity.lean) → [SurfaceGroups/ProfiniteMaps](../../ClosedProfiniteNodal/SurfaceGroups/ProfiniteMaps.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteQuotientsDensity.lean](FiniteQuotientsDensity.lean#L107) at line 107
+## Statement of `procyclic_yD_eq_procyclic_zD`
 
-~~~lean
-theorem map_eq_pow_of_mem_procyclic_pow_card {P : Type} [Group P] [Finite P] {f : D →* P} (hf : IsLocallyConstant f) {y w : D} {a : ℕ}
-~~~
+In this directory, [VertexGroupPresentation.EdgeExponents](EdgeExponents.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EdgeExponents.lean](EdgeExponents.lean#L81) at line 81
+- $( \mathsf{hW} : \mathbf{N1} \thinspace G \thinspace x )$
 
-~~~lean
-theorem presAll_of_exists_of_unique (hE : Exp_Cut) (hW : HasCompatibleGeneratingSystems G x) (hx : ∀ e : Fin k, EdgeRelation G e)
-~~~
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `HasCompatibleGeneratingSystems`, $\mathbf{N2}$ denotes `flagCuspInVertexGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Cyc} \thinspace ( G . \mathsf{yD} \thinspace b ) = \mathsf{Cyc} \thinspace ( \mathbf{N2} \thinspace G \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem procyclic_yD_eq_procyclic_zD
+    (hW : HasCompatibleGeneratingSystems G x)
+    (b : GraphFlag k n) :
+    Cyc (G.yD b) = Cyc (flagCuspInVertexGroup G b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteQuotientsDensity"]
+    m1["EdgeExponents"]
+    m2["SurfaceVertexGroups"]
+    m3["FlagGenerators"]
+    m4["VertexGroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VertexGroupPresentation.FiniteQuotientsDensity](FiniteQuotientsDensity.lean) · [VertexGroupPresentation.EdgeExponents](EdgeExponents.lean) · [VertexGroupPresentation.SurfaceVertexGroups](SurfaceVertexGroups.lean) · [SurfaceGroups.FlagGenerators](../../ClosedProfiniteNodal/SurfaceGroups/FlagGenerators.lean) · [SurfaceGroups.VertexGroups](../../ClosedProfiniteNodal/SurfaceGroups/VertexGroups.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 3 | [VertexGroupPresentation/PrescribedCuspOrders](PrescribedCuspOrders.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
 | GraphOfGroupsAssembly | 1 | [VertexGroupPresentation/FiniteQuotientsDensity](FiniteQuotientsDensity.lean) → [GraphOfGroupsAssembly/GeneratorSystems](../GraphOfGroupsAssembly/GeneratorSystems.lean) |
 | VertexCurve | 1 | [VertexGroupPresentation/ProcyclicGenerators](ProcyclicGenerators.lean) → [VertexCurve/CanonicalGenerators](../VertexCurve/CanonicalGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [MixedRepresentations](MixedRepresentations.lean
 
 [SatoTateLaw/MixedRepresentations](MixedRepresentations.lean) → [SatoTateGroups/AlgebraicSubgroup](../SatoTateGroups/AlgebraicSubgroup.lean) → [SatoTateConjugacy/Main](../SatoTateConjugacy/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [MixedRepresentations.lean](MixedRepresentations.lean#L36) at line 36
+## Statement of `emb_val`
 
-~~~lean
-theorem law : St_Law :=
-~~~
+In this directory, [SatoTateLaw.BlockMatrixClosure](BlockMatrixClosure.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryPart.lean](UnitaryPart.lean#L187) at line 187
+- $( g : \mathsf{GL} \thinspace n \thinspace \mathbb{C} )$
 
-~~~lean
-theorem st_part : St_Part where
-~~~
+The conclusion is
+
+$$
+( \mathsf{emb} \thinspace n \thinspace g ) . \mathsf{val} = \mathsf{blk} \thinspace n \thinspace ( g . \mathsf{val} , 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_val
+    (g : GL n ℂ) :
+    (emb n g).val = blk n (g.val, 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["BlockMatrixClosure"]
+    m2["MixedRepresentations"]
+    m3["ZariskiClosure<br/>Neighbourhoods"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SatoTateLaw.Steps](Steps.lean) · [SatoTateLaw.BlockMatrixClosure](BlockMatrixClosure.lean) · [SatoTateLaw.MixedRepresentations](MixedRepresentations.lean) · [SatoTateGroups.ZariskiClosureNeighbourhoods](../SatoTateGroups/ZariskiClosureNeighbourhoods.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [SatoTateLaw/CentralProduct](CentralProduct.lean) → [Functoriality/CentralWeights](../../AutomorphicForms/Functoriality/CentralWeights.lean) |
 | LieTheory | 2 | [SatoTateLaw/Steps](Steps.lean) → [MaximalCompactSubgroups/AlgebraicExtension](../../LieTheory/MaximalCompactSubgroups/AlgebraicExtension.lean) |
 | NumberFields | 1 | [SatoTateLaw/Main](Main.lean) → [HasseWeilTransport/VarietiesSatoTate](../../NumberFields/HasseWeilTransport/VarietiesSatoTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

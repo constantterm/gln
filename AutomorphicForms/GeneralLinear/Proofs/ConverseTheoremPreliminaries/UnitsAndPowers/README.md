@@ -16,17 +16,54 @@ One exit from this directory is [CongruenceUnits](CongruenceUnits.lean), importe
 
 [UnitsAndPowers/CongruenceUnits](CongruenceUnits.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CongruenceUnits.lean](CongruenceUnits.lean#L9) at line 9
+## Statement of `rep_res`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.ChevalleySUnitCongruence → GeneralLinearForms.NumberFieldPlaces.St_up → GeneralLinearForms.NumberFieldPlaces.St_q3 → GeneralLinearForms.Con…
-~~~
+In this directory, [UnitsAndPowers.SUnitsModPowers](SUnitsModPowers.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGlobalPowers.lean](LocalGlobalPowers.lean#L10) at line 10
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem main : RankinSelbergIntegrals.St_ok0 → PrimeOrderCharacters.St_cheb → NumberFieldPlaces.St_up → NumberFieldPlaces.St_unr → NumberFieldPlaces.St_q3 → Hk.St_gal → PowerInExtensionOfPowerModAlmostA…
-~~~
+- $( m : \mathbb{N} )$
+
+- $( x : k )$
+
+- $( \mathsf{hx} : \mathsf{SU} \thinspace S \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{res} \thinspace S \thinspace m \thinspace ( \mathsf{rep} \thinspace S \thinspace m \thinspace ( \mathsf{res} \thinspace S \thinspace m \thinspace x ) ) = \mathsf{res} \thinspace S \thinspace m \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_res
+    (S : Finset (Pl k))
+    (m : ℕ)
+    (x : k)
+    (hx : SU S x) :
+    res S m (rep S m (res S m x)) = res S m x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SUnitLemmas"]
+    m1["SUnitsModPowers"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitsAndPowers.SUnitLemmas](SUnitLemmas.lean) · [UnitsAndPowers.SUnitsModPowers](SUnitsModPowers.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 4 | [UnitsAndPowers/CongruenceUnits](CongruenceUnits.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GodementJacquet | 2 | [UnitsAndPowers/SUnitLemmas](SUnitLemmas.lean) → [HeckeCharacters/Main](../../GodementJacquet/HeckeCharacters/Main.lean) |
 | KernelsHeckeCharacters | 1 | [UnitsAndPowers/Chevalley](Chevalley.lean) → [KernelsHeckeCharacters/ChevalleyLocalCharacterConductor](../../KernelsHeckeCharacters/ChevalleyLocalCharacterConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

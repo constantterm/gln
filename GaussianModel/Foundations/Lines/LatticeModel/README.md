@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Tripod/Gr
 
 [LatticeModel/Main](Main.lean) → [Tripod/GraphCriteria](../../Moduli/Tripod/GraphCriteria.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lines.lean](Lines.lean#L213) at line 213
+## Statement of `hasGraph_iff`
 
-~~~lean
-theorem Point.exists_map (z : (A.map j).Point) (h : ∀ c, ∃ X : A.space.Sub, X.map j = z.step c) : ∃ a : A.Point, a.map j = z := by
-~~~
+In this directory, [LatticeModel.Lines](Lines.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubspaceLattice.lean](SubspaceLattice.lean#L149) at line 149
+- $( n : i \ne j )$
 
-~~~lean
-theorem pair_mem_range (a : E i = F) (b : E j = G) (a' : E' i = F.map φ) (b' : E' j = G.map φ) (n) {Y} :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{HasGraph} \thinspace T^{\prime} \leftrightarrow A . \mathsf{HasGraph} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasGraph_iff
+    (n : i ≠ j) :
+    T.HasGraph T' ↔ A.HasGraph A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceLattice"]
+    m1["Lines"]
+    m2["Graph.Main"]
+    m3["Points.Main"]
+    m4["LatticeModel.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeModel.SubspaceLattice](SubspaceLattice.lean) · [LatticeModel.Lines](Lines.lean) · [Graph.Main](../Graph/Main.lean) · [Points.Main](../Points/Main.lean) · [LatticeModel.Main](Main.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Closure | 1 | [LatticeModel/Main](Main.lean) → [Closure/Lemmas](../Closure/Lemmas.lean) |
 | Isomorphisms | 1 | [LatticeModel/Main](Main.lean) → [Isomorphisms/Graphs](../Isomorphisms/Graphs.lean) |
 | PolynomialModel | 1 | [LatticeModel/Main](Main.lean) → [PolynomialModel/Main](../PolynomialModel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

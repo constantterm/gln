@@ -16,17 +16,45 @@ One exit from this directory is [Radii](Radii.lean), imported by [SenOperatorRan
 
 [LeafWitness/Radii](Radii.lean) → [GammaModules/CocycleDerivative](../../SenOperatorRankOne/GammaModules/CocycleDerivative.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Radii.lean](Radii.lean#L33) at line 33
+## Statement of `three_le_of_ne_two`
 
-~~~lean
-theorem tendsto_levelRadius_one (p : ℕ) [Fact p.Prime] : Tendsto (levelRadius p) atTop (𝓝 1) := by
-~~~
+In this directory, [LeafWitness.WitnessFromTaylorMapsKey](WitnessFromTaylorMapsKey.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $( \mathsf{hp2} : p \ne 2 )$
 
-~~~lean
-theorem multiplicativeLeaf_nonempty (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) (T : leafSectionData P K) :
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_le_of_ne_two
+    (hp2 : p ≠ 2) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WitnessOverCp"]
+    m1["WitnessFromTaylorMapsKey"]
+    m2["Basic"]
+    m3["MinimalHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafWitness.WitnessOverCp](WitnessOverCp.lean) · [LeafWitness.WitnessFromTaylorMapsKey](WitnessFromTaylorMapsKey.lean) · [RestrictionSections.Basic](../RestrictionSections/Basic.lean) · [LeafWitness.MinimalHypotheses](MinimalHypotheses.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafTheoremInstance | 1 | [LeafWitness/TaylorCompatibility](TaylorCompatibility.lean) → [LeafTheoremInstance/Consistency](../LeafTheoremInstance/Consistency.lean) |
 | RankOneDecomposition | 1 | [LeafWitness/Radii](Radii.lean) → [RankOneDecomposition/Injectivity](../RankOneDecomposition/Injectivity.lean) |
 | RestrictionSections | 1 | [LeafWitness/LeafFunctions](LeafFunctions.lean) → [RestrictionSections/Basic](../RestrictionSections/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

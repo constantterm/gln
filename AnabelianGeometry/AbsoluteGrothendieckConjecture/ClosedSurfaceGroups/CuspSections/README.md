@@ -16,17 +16,55 @@ One exit from this directory is [PreimageMarking](PreimageMarking.lean), importe
 
 [CuspSections/PreimageMarking](PreimageMarking.lean) → [FreeGroupTowers/DeepLevelWeights](../../../ProPGrothendieckConjecture/FreeGroupTowers/DeepLevelWeights.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PreimageMarking.lean](PreimageMarking.lean#L99) at line 99
+## Statement of `conj_cusp_mem_rad`
 
-~~~lean
-theorem card_cusps_eq_index_mul (hp : p ≠ 2) (hP : ProP p F) {g0 n0 : ℕ} {α0 β0 : Fin g0 → F} {x : Fin n0 → F}
-~~~
+In this directory, [CuspSections.PreimageMarking](PreimageMarking.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointClasses.lean](PointClasses.lean#L9) at line 9
+- $( x : \mathsf{Fin} \thinspace n \to F )$
 
-~~~lean
-theorem classesOfPoint_closed_surface : ClassesOfPoint p := by
-~~~
+- $( c : \mathsf{Fin} \thinspace n )$
+
+- $( t : F )$
+
+The conclusion is
+
+$$
+t \cdot x \thinspace c \cdot t^{-1} \in \mathsf{Rad} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_cusp_mem_rad
+    (x : Fin n → F)
+    (c : Fin n)
+    (t : F) :
+    t * x c * t⁻¹ ∈ Rad x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupRank"]
+    m1["PreimageMarking"]
+    m2["Main"]
+    m3["Heis"]
+    m4["CuspVectors"]
+    m5["DeepLevelWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [CuspSections.PreimageMarking](PreimageMarking.lean) · [GenusZeroAndOpenSubgroups.Main](../../GenusZeroAndOpenSubgroups/Main.lean) · [WeightOneMultiplicity.Heis](../../GenusZeroAndOpenSubgroups/WeightOneMultiplicity/Heis.lean) · [CuspSections.CuspVectors](CuspVectors.lean) · [FreeGroupTowers.DeepLevelWeights](../../../ProPGrothendieckConjecture/FreeGroupTowers/DeepLevelWeights.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 2 | [CuspSections/PreimageMarking](PreimageMarking.lean) → [PeriodMapRank/TranslateOperators](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/TranslateOperators.lean) |
 | CuspClasses | 1 | [CuspSections/SectionsAtPoint](SectionsAtPoint.lean) → [CuspClasses/CuspSectionFamily](../CuspClasses/CuspSectionFamily.lean) |
 | FromExistence.lean | 1 | [CuspSections/PointClasses](PointClasses.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

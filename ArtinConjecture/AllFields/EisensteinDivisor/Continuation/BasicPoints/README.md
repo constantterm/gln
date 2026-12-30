@@ -16,17 +16,49 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [Purity/Ver
 
 [BasicPoints/Algebra](Algebra.lean) → [VersalLevel/Codimension](../../../EveryField/RankInduction/Purity/VersalLevel/Codimension.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L113) at line 113
+## Statement of `castLE_lt_succ`
 
-~~~lean
-theorem isCoord_of_mem [IsLocalRing R] {u t : ι → R} (h : IsCoord u) (ht : ∀ i, t i ∈ maximalIdeal R) (m : ∀ i, u i ∈ ideal t) : IsCoord t := by
-~~~
+In this directory, [BasicPoints.Main](Main.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L204) at line 204
+- $( i : \mathsf{Fin} \thinspace ( j + 1 ) )$
 
-~~~lean
-theorem exists_larger_level_versalAt_plain {y : Point σ.Λ} [Infinite y.k] (hp : (p : σ.Λ) ∈ y.ker) (ht : ∀ i, (pt fam).t i ∉ y.ker)
-~~~
+The conclusion is
+
+$$
+i . \mathsf{castLE} \thinspace \mathsf{lle} \lt j . \mathsf{succ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem castLE_lt_succ
+    (i : Fin (j + 1)) :
+    i.castLE lle < j.succ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Main"]
+    m2["ProPGroup"]
+    m3["UnitsKummerClasses"]
+    m4["Family"]
+    m5["FieldMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BasicPoints.Algebra](Algebra.lean) · [BasicPoints.Main](Main.lean) · [Ladder.ProPGroup](../../Ladder/ProPGroup.lean) · [Towers.UnitsKummerClasses](../../../BaseChange/Towers/UnitsKummerClasses.lean) · [Theorems.Family](../Theorems/Family.lean) · [Conormal.FieldMain](../Conormal/FieldMain.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conormal | 1 | [BasicPoints/Main](Main.lean) → [Conormal/FieldMain](../Conormal/FieldMain.lean) |
 | EveryField | 1 | [BasicPoints/Algebra](Algebra.lean) → [VersalLevel/Codimension](../../../EveryField/RankInduction/Purity/VersalLevel/Codimension.lean) |
 | Theorems | 1 | [BasicPoints/Main](Main.lean) → [Theorems/Family](../Theorems/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

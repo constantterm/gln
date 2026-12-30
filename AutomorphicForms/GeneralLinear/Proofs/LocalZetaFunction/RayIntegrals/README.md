@@ -16,17 +16,48 @@ One exit from this directory is [DomainDecomposition](DomainDecomposition.lean),
 
 [RayIntegrals/DomainDecomposition](DomainDecomposition.lean) → [BigCell/LevelFunctionsGenerated](../BigCell/LevelFunctionsGenerated.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DomainDecomposition.lean](DomainDecomposition.lean#L76) at line 76
+## Statement of `wz`
 
-~~~lean
-theorem dec (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k n) {t : v.adicCompletion k} (ht : ‖t‖ < 1) {i0 : Fin n} (h0 : i0.val = 0) {x}
-~~~
+In this directory, [RayIntegrals.ShellValues](ShellValues.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L31) at line 31
+- $( w : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → EisensteinSums.MirabolicCoefficientProperties → GodementJacquet.St_lcF2 → GodementJacq…
-~~~
+- $( e : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+w = \mathsf{WithZero} . \mathsf{exp} \thinspace ( - e ) \leftrightarrow w \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - e ) \land \neg w \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( e + 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wz
+    (w : WithZero (Multiplicative ℤ))
+    (e : ℤ) :
+    w = WithZero.exp (-e) ↔ w ≤ WithZero.exp (-e) ∧ ¬ w ≤ WithZero.exp (-(e + 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantVolume"]
+    m1["ShellValues"]
+    m2["Main"]
+    m3["EisensteinCoefficient"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RayIntegrals.DeterminantVolume](DeterminantVolume.lean) · [RayIntegrals.ShellValues](ShellValues.lean) · [RayIntegrals.Main](Main.lean) · [InducedModel.EisensteinCoefficient](../InducedModel/EisensteinCoefficient.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BigCell | 1 | [RayIntegrals/DomainDecomposition](DomainDecomposition.lean) → [BigCell/LevelFunctionsGenerated](../BigCell/LevelFunctionsGenerated.lean) |
 | InducedModel | 1 | [RayIntegrals/Main](Main.lean) → [InducedModel/EisensteinCoefficient](../InducedModel/EisensteinCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

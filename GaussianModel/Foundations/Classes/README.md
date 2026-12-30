@@ -16,17 +16,47 @@ One exit from this directory is [PartialEmbeddings](PartialEmbeddings.lean), imp
 
 [Classes/PartialEmbeddings](PartialEmbeddings.lean) → [LargeExtensions/Defs](../LargeExtensions/Defs.lean) → [Statement/FieldOfIntegers](../Statement/FieldOfIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [PartialEmbeddings.lean](PartialEmbeddings.lean#L149) at line 149
+## Statement of `sInf_apply`
 
-~~~lean
-theorem closed_preimage (c : P.Closed) (c' : P'.Closed) : (φ.preimage P').Closed := fun ι _ =>
-~~~
+In this directory, [Classes.GeneratedClasses](GeneratedClasses.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L181) at line 181
+- $\lbrace S : \mathsf{Set} \thinspace ( \mathsf{Class} \thinspace L ) \rbrace$
 
-~~~lean
-theorem uniformContinuous_extend [UniformSpace T] (c : ∀ g, UniformContinuous (B · g)) (x : C.span A X) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{sInf} \thinspace S ) \thinspace X \leftrightarrow \forall P \in S , P \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sInf_apply
+    {S : Set (Class L)} :
+    (sInf S) X ↔ ∀ P ∈ S, P X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["GeneratedClasses"]
+    m2["PartialEmbeddings"]
+    m3["Countable"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LinearAlgebra.Homomorphisms](../LinearAlgebra/Homomorphisms.lean) · [Classes.GeneratedClasses](GeneratedClasses.lean) · [Classes.PartialEmbeddings](PartialEmbeddings.lean) · [Classes.Countable](Countable.lean) · [Reduction.Defs](../Sheaves/Reduction/Defs.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 11 | [Classes/Metric](Metric.lean) → [RichFields/CauchyCriterion](../../MaassForms/RichFields/CauchyCriterion.lean) |
 | Galois | 10 | [Classes/LinearRelations](LinearRelations.lean) → [Galois/Defs](../Galois/Defs.lean) |
 | RankTwo | 9 | [Classes/Countable](Countable.lean) → [Galois/CountableParts](../../RankTwo/SecondReduction/Orbits/Galois/CountableParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

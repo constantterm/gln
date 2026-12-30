@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Canonical/Purity
 
 [FlatLines/Main](Main.lean) → [Purity/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L161) at line 161
+## Statement of `loss_eq`
 
-~~~lean
-theorem flats {R : Bool → TransportedApproach X 𝒱} {L : ∀ p, (R p).Limit} (G : TransportedApproach.Ground L) (k : TransportedApproach.Linked R) : (Twigs.of (G.carries k)).Flats := fun w pw δ pδ S cS => by
-~~~
+In this directory, [FlatLines.LongProduct](LongProduct.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $( p : 0 \le \theta )$
 
-~~~lean
-structure Corners {K : Lin} [Tensor K] [ValuedField K] (Y : Fibre n K) (B : Y.Pt → K.Sub Unit) (a w : Fin 2 → ℝ) (δ : ℝ)
-~~~
+- $( i : I \le \mathsf{ball} \thinspace 0 )$
+
+- $( A )$
+
+The conclusion is
+
+$$
+\mathsf{loss} \thinspace \theta \thinspace I \thinspace A = \theta \cdot \mathsf{exc} \thinspace \top \thinspace A - \mathsf{dep} \thinspace \theta \thinspace I \thinspace ( \mathsf{sub} \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loss_eq
+    (p : 0 ≤ θ)
+    (i : I ≤ ball 0)
+    (A) :
+    loss θ I A = θ * exc ⊤ A - dep θ I (sub A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bases"]
+    m1["LongProduct"]
+    m2["TranslateLimit"]
+    m3["Lines"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FlatLines.Bases](Bases.lean) · [FlatLines.LongProduct](LongProduct.lean) · [FlatLines.TranslateLimit](TranslateLimit.lean) · [FlatLines.Lines](Lines.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FlatLines/Main](Main.lean) → [Purity/Main](../Main.lean) |
 | TightSplitting | 1 | [FlatLines/Defs](Defs.lean) → [TightSplitting/CornerLifts](../TightSplitting/CornerLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

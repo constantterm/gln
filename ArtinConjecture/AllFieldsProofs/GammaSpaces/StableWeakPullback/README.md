@@ -16,11 +16,46 @@ One exit from this directory is [WeakPullback](WeakPullback.lean), imported by [
 
 [StableWeakPullback/WeakPullback](WeakPullback.lean) → [StableCategory/Existence](../../../AllFields/GammaSpaces/StableCategory/Existence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeakPullback.lean](WeakPullback.lean#L17) at line 17
+## Statement of `nonempty_stab`
 
-~~~lean
-theorem exists_lift_of_stab (S : Stab p I) {A B C E : I ⥤ GSp} {f : A ⟶ B} {g : A ⟶ C} {u : B ⟶ E} {v : C ⟶ E}
-~~~
+In a related module on the import path, [StableCategory.Existence](../../../AllFields/GammaSpaces/StableCategory/Existence.lean#L11) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Nonempty} \thinspace ( \mathsf{Stab} \thinspace p \thinspace I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonempty_stab :
+    Nonempty (Stab p I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakPullback"]
+    m1["Existence"]
+    m2["EilenbergMacLane"]
+    m3["Defs"]
+    m4["StableCategory"]
+    m5["ModelOperations"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[StableWeakPullback.WeakPullback](WeakPullback.lean) · [StableCategory.Existence](../../../AllFields/GammaSpaces/StableCategory/Existence.lean) · [HomotopyCategory.EilenbergMacLane](../../../AllFields/GammaSpaces/HomotopyCategory/EilenbergMacLane.lean) · [StableCategory.Defs](../../../AllFields/GammaSpaces/StableCategory/Defs.lean) · [Products.StableCategory](../../../AllFields/GammaSpaces/Products/StableCategory.lean) · [Patching.ModelOperations](../../../AllFields/SphereSpectrum/Patching/ModelOperations.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [StableWeakPullback/WeakPullback](WeakPullback.lean) → [StableCategory/Existence](../../../AllFields/GammaSpaces/StableCategory/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

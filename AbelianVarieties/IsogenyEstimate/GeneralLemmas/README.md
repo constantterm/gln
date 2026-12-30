@@ -16,17 +16,53 @@ One exit from this directory is [Statements](Statements.lean), imported by [Modu
 
 [GeneralLemmas/Statements](Statements.lean) → [AxSchanuel/Statement](../../../ZilberPink/Modular/AxSchanuel/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `mem_adjoin_aeval`
 
-~~~lean
-def mvNorm {σ : Type} (f : MvPolynomial σ ℤ) : ℕ :=
-~~~
+In this directory, [GeneralLemmas.Derivations](Derivations.lean#L440) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AssemblyStatements.lean](AssemblyStatements.lean#L34) at line 34
+- $( s : K )$
 
-~~~lean
-theorem vectorHeightFieldMapInvariant_holds : VectorHeightFieldMapInvariant := htBridge_hb3
-~~~
+- $\lbrace z : K \rbrace$
+
+- $( \mathsf{hz} : z \in \mathsf{Algebra} . \mathsf{adjoin} \thinspace \kappa \thinspace \lbrace s \rbrace )$
+
+The conclusion is
+
+$$
+\exists P : \kappa [ X ] , \mathsf{aeval} \thinspace s \thinspace P = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_adjoin_aeval
+    (s : K)
+    {z : K}
+    (hz : z ∈ Algebra.adjoin κ {s}) :
+    ∃ P : κ[X], aeval s P = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GeneralLemmas.<br/>Derivations"]
+    m2["Elimination.Derivations"]
+    m3["GenericPointDerivations"]
+    m4["Global"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeneralLemmas.Statements](Statements.lean) · [GeneralLemmas.Derivations](Derivations.lean) · [Elimination.Derivations](../Elimination/Derivations.lean) · [Multiplicity.GenericPointDerivations](../Multiplicity/GenericPointDerivations.lean) · [Multiplicity.Global](../Multiplicity/Global.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Elimination | 12 | [GeneralLemmas/DerivationExtension](DerivationExtension.lean) → [Elimination/Derivations](../Elimination/Derivations.lean) |
 | IsogenyEstimate | 12 | [GeneralLemmas/HeightFieldIndependence](HeightFieldIndependence.lean) → [IsogenyEstimate/HeightUnderFieldMap](../IsogenyEstimate/HeightUnderFieldMap.lean) |
 | ZilberPink | 10 | [GeneralLemmas/Statements](Statements.lean) → [AxSchanuel/Statement](../../../ZilberPink/Modular/AxSchanuel/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

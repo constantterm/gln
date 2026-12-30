@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CochainDecomposition/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L111) at line 111
+## Statement of `mem_fixedVectors_iff₅`
 
-~~~lean
-theorem c3d_holds : ArtinGalois.Fam.C3d := by
-~~~
+In this directory, [CochainDecomposition.IsotypicRepresentations](IsotypicRepresentations.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalComponent.lean](LocalComponent.lean#L79) at line 79
+- $\lbrace U : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem transport {K : Type} [Field K] [NumberField K] {n m : ℕ} (h : n = m + 1) (f : RamanujanSelberg.Form K) (hn : f.n = n)
-~~~
+- $\lbrace x : \sigma \rbrace$
+
+Here $\mathbf{N1}$ denotes `SubgroupFixedVectors`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1}_{4} \thinspace \pi \thinspace U \leftrightarrow \forall u \in U , \pi \thinspace u \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixedVectors_iff₅
+    {U : Subgroup G}
+    {x : σ} :
+    x ∈ SubgroupFixedVectors₄ π U ↔ ∀ u ∈ U, π u x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DensityAndComplements"]
+    m1["IsotypicRepresentations"]
+    m2["CommutingPlaces"]
+    m3["FixedVectorsTensor"]
+    m4["ConvolutionOperators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenericIrreducibility.DensityAndComplements](../../../../Functoriality/SmallRank/PadicGroups/GenericIrreducibility/DensityAndComplements.lean) · [CochainDecomposition.IsotypicRepresentations](IsotypicRepresentations.lean) · [CochainDecomposition.CommutingPlaces](CommutingPlaces.lean) · [CochainDecomposition.FixedVectorsTensor](FixedVectorsTensor.lean) · [Characters.ConvolutionOperators](../../../../Functoriality/SmallRank/PadicGroups/Characters/ConvolutionOperators.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [CochainDecomposition/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | HarmonicCochains | 1 | [CochainDecomposition/LocalComponent](LocalComponent.lean) → [HarmonicCochains/EntriesTwistedCuspSpace](../HarmonicCochains/EntriesTwistedCuspSpace.lean) |
 | RealGroups | 1 | [CochainDecomposition/LocalComponent](LocalComponent.lean) → [CohomologicalWeights/CohomologicalForm](../../RealGroups/CohomologicalWeights/CohomologicalForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

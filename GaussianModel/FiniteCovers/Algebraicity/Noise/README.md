@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FunctionWithPole
 
 [Noise/Main](Main.lean) → [Seesaw/Main](../FunctionWithPoles/Seesaw/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `exists_le`
 
-~~~lean
-@[reducible] def theory (I : Index) : Theory I X where
-~~~
+In this directory, [Noise.Fans](Fans.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkingPieces.lean](MarkingPieces.lean#L429) at line 429
+- $( h : 0 \le \tau )$
 
-~~~lean
-theorem is_H0 : I.IsTameRepresentative (fun i => L.H0 (s.set i) (k i) (x i) (v i) / I.U i) (L.h0 (.dvd s good θ) w u) := by
-~~~
+- $( \mathsf{le} : \tau \le w )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{Bits} \thinspace \tau , \forall i , c . n \thinspace i \le b . n \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le
+    (h : 0 ≤ τ)
+    (le : τ ≤ w) :
+    ∃ c : Bits τ, ∀ i, c.n i ≤ b.n i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionRules"]
+    m1["Fans"]
+    m2["Defs"]
+    m3["Reductions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Noise.ReductionRules](ReductionRules.lean) · [Noise.Fans](Fans.lean) · [Fan.Defs](../Fan/Defs.lean) · [NoiseCalculus.Reductions](../NoiseCalculus/Reductions.lean) · [Noise.Main](Main.lean)
 
 ## Files here
 
@@ -92,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionWithPoles | 5 | [Noise/Main](Main.lean) → [Seesaw/Main](../FunctionWithPoles/Seesaw/Main.lean) |
 | LangTheorem | 3 | [Noise/Vector](Vector.lean) → [LangTheorem/Main](../LangTheorem/Main.lean) |
 | Packing | 2 | [Noise/BoxesClassicalNoises](BoxesClassicalNoises.lean) → [Packing/Main](../Packing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

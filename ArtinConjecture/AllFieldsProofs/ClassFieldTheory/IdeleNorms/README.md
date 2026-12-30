@@ -16,17 +16,44 @@ One exit from this directory is [LocalNormIndexStatement](LocalNormIndexStatemen
 
 [IdeleNorms/LocalNormIndexStatement](LocalNormIndexStatement.lean) → [RankOne/ArtinReciprocity](../../../AllFields/RankOne/ArtinReciprocity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalNormIndexStatement.lean](LocalNormIndexStatement.lean#L10) at line 10
+## Statement of `ArtinAllFieldsProofs.Z.B.headNormIndex_holds`
 
-~~~lean
-def locNormGroup (K : Type) [Field K] [NumberField K] (K₁ : Type) [Field K₁] [NumberField K₁] [Algebra K K₁]
-~~~
+In this directory, [IdeleNorms.NormIndex](NormIndex.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalIdeleNorm.lean](LocalIdeleNorm.lean#L64) at line 64
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`.
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.B.headNormLocal_holds : ArtinAllFieldsProofs.Z.B.HeadNormLocal := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . Z . B . \mathsf{HeadNormIndex}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinAllFieldsProofs.Z.B.headNormIndex_holds :
+    ArtinAllFieldsProofs.Z.B.HeadNormIndex
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormIndexStatement"]
+    m1["NormIndex"]
+    m2["Main"]
+    m3["EulerGammaProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[IdeleNorms.NormIndexStatement](NormIndexStatement.lean) · [IdeleNorms.NormIndex](NormIndex.lean) · [KatzArtinFormalism.Main](../../LFunctions/KatzArtinFormalism/Main.lean) · [KatzMeasure.EulerGammaProducts](../../LFunctions/KatzMeasure/EulerGammaProducts.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 15 | [IdeleNorms/FiniteIndexOpen](FiniteIndexOpen.lean) → [KatzMeasure/EulerGammaProducts](../../LFunctions/KatzMeasure/EulerGammaProducts.lean) |
 | AllFields | 2 | [IdeleNorms/LocalNormIndexStatement](LocalNormIndexStatement.lean) → [RankOne/ArtinReciprocity](../../../AllFields/RankOne/ArtinReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

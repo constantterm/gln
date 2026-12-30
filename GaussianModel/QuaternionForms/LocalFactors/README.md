@@ -16,17 +16,49 @@ One exit from this directory is [MotiveExtensions](MotiveExtensions.lean), impor
 
 [LocalFactors/MotiveExtensions](MotiveExtensions.lean) → [InfinitePlace/Main](../../FiniteCovers/InfinitePlace/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MotiveExtensions.lean](MotiveExtensions.lean#L89) at line 89
+## Statement of `mem_place`
 
-~~~lean
-theorem hasSpin (p : Nat.Primes) : α.HasSpin p := by
-~~~
+In this directory, [LocalFactors.Stabilisers](Stabilisers.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryDecomposition.lean](UnitaryDecomposition.lean#L171) at line 171
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_prime {π : Representation ℂ (WeilGroup p × S3) V} (u : IsUnitaryRep π) {θ : WeilGroup p} (d : WeilGroup.deg θ = 1) :
-~~~
+The conclusion is
+
+$$
+a \in ( f . \mathsf{place} \thinspace x ) . \mathsf{finite} \leftrightarrow 0 \le v \thinspace ( f . e \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_place
+    {a} :
+    a ∈ (f.place x).finite ↔ 0 ≤ v (f.e a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MetrisableSubextensions"]
+    m1["Stabilisers"]
+    m2["LocalGroups"]
+    m3["ExplicitFormulaFields"]
+    m4["ExistenceOfPlaces"]
+    m5["WeilGroupTimesSU2"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalFactors.MetrisableSubextensions](MetrisableSubextensions.lean) · [LocalFactors.Stabilisers](Stabilisers.lean) · [Cone.LocalGroups](../Cone/LocalGroups.lean) · [LocalFactors.ExplicitFormulaFields](ExplicitFormulaFields.lean) · [CompactGroupLifts.ExistenceOfPlaces](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) · [LocalGroups.WeilGroupTimesSU2](../../../AutomorphicForms/UnramifiedPlaces/LocalGroups/WeilGroupTimesSU2.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 4 | [Statements/LocalTheorems](Statements/LocalTheorems.lean) → [Places/Classification](../../Arakelov/Places/Classification.lean) |
 | SteinbergForms | 2 | [LocalFactors/MotiveExtensions](MotiveExtensions.lean) → [Spin/Main](../../SteinbergForms/TrueCovers/Spin/Main.lean) |
 | Complements | 1 | [LocalFactors/NewtonPotentialPoles](NewtonPotentialPoles.lean) → [UnitQuaternionRepresentations/Representations](../Complements/Places/UnitQuaternionRepresentations/Representations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

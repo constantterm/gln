@@ -16,11 +16,44 @@ One exit from this directory is [Main/Part03](Main/Part03.lean), imported by [Le
 
 [Main/Part03](Main/Part03.lean) → [Part23/Main](../Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main/Part03.lean](Main/Part03.lean#L41) at line 41
+## Statement of `nl_one`
 
-~~~lean
-theorem m1_holds : M1 := m1_of openCurveMarkedExtension_holds CurveTowers.T.gm_holds
-~~~
+In this subtree, [Main.Part03](Main/Part03.lean#L40) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{N0} \thinspace 1 \land \mathsf{N1} \thinspace 1 \land \mathsf{N2} \thinspace 1 \land \mathsf{N3} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nl_one :
+    N0 1 ∧ N1 1 ∧ N2 1 ∧ N3 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["Part02"]
+    m3["Part04"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lemmas.Part01](Lemmas/Part01.lean) · [Main.Part03](Main/Part03.lean) · [Main.Part02](Main/Part02.lean) · [SectionOne.Part04](../SectionTwo/SectionOne/Part04.lean) · [Part23.Main](../Part23/Main.lean)
 
 ## Subdirectories
 
@@ -48,5 +81,3 @@ theorem m1_holds : M1 := m1_of openCurveMarkedExtension_holds CurveTowers.T.gm_h
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part23 | 1 | [Main/Part03](Main/Part03.lean) → [Part23/Main](../Part23/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

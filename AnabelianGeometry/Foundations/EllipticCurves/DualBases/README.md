@@ -16,17 +16,64 @@ One exit from this directory is [PolynomialAction](PolynomialAction.lean), impor
 
 [DualBases/PolynomialAction](PolynomialAction.lean) → [SectionEight/Part06](../../../ProPGrothendieckConjecture/LemmasOne/SectionEight/Part06.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialAction.lean](PolynomialAction.lean#L61) at line 61
+## Statement of `coords_eq_of_coords`
 
-~~~lean
-theorem mu_aeval_eq_aeval_push (U : TiltedModelCover X Y) (i : Fin M.n) (s : ConstantPreservingAut₃ B (U.L i))
-~~~
+In this directory, [DualBases.Nonvanishing](Nonvanishing.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+- $\lbrace P : \mathsf{Pt} \thinspace a \rbrace$
 
-~~~lean
-theorem U3_of (h0 : M0) (h3 : M3) (hB1 : B1) (h2 : E2) (hx : M3x) : U3 := by
-~~~
+- $\lbrace x \thinspace y \thinspace x^{\prime} \thinspace y^{\prime} : \kappa \rbrace$
+
+$$
+( h : \mathbf{N1}_{2} \thinspace P \thinspace x \thinspace y )
+$$
+
+$$
+( h^{\prime} : \mathbf{N1}_{2} \thinspace P \thinspace x^{\prime} \thinspace y^{\prime} )
+$$
+
+Here $\mathbf{N1}$ denotes `HasAffineCoordinates`.
+
+The conclusion is
+
+$$
+x = x^{\prime} \land y = y^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coords_eq_of_coords
+    {P : Pt a}
+    {x y x' y' : κ}
+    (h : HasAffineCoordinates₂ P x y)
+    (h' : HasAffineCoordinates₂ P x' y') :
+    x = x' ∧ y = y'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers"]
+    m1["Nonvanishing"]
+    m2["AdditiveAgreement"]
+    m3["Part01"]
+    m4["AddConstant"]
+    m5["PushforwardCommutes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveModels.Covers](../../Statements/CurveModels/Covers.lean) · [DualBases.Nonvanishing](Nonvanishing.lean) · [RationalEndomorphisms.AdditiveAgreement](../RationalEndomorphisms/AdditiveAgreement.lean) · [DualBases.Part01](Part01.lean) · [IntegralFunctions.AddConstant](../../Curves/IntegralFunctions/AddConstant.lean) · [PicardFrobenius.PushforwardCommutes](../../Curves/PicardFrobenius/PushforwardCommutes.lean)
 
 ## Files here
 
@@ -67,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [DualBases/Nonvanishing](Nonvanishing.lean) → [IntegralFunctions/AddConstant](../../Curves/IntegralFunctions/AddConstant.lean) |
 | ProPGrothendieckConjecture | 2 | [DualBases/PolynomialAction](PolynomialAction.lean) → [SectionEight/Part06](../../../ProPGrothendieckConjecture/LemmasOne/SectionEight/Part06.lean) |
 | GluedLifts | 1 | [DualBases/Part01](Part01.lean) → [GluedLifts/Main](../GluedLifts/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

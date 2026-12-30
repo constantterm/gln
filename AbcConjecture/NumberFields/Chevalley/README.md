@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Normal
 
 [Chevalley/Statement](Statement.lean) → [Chevalley/NoetherNormalisation](../HeightInequalities/Towers/NormalFields/Chevalley/NoetherNormalisation.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `exists_det_ne_zero_of_le_rank`
 
-~~~lean
-def cofactorDegree (M g : ℕ) : ℕ := (M + 2) * (g + 1) ^ (M + 2)
-~~~
+In a related module on the import path, [Chevalley.RankConditions](../HeightInequalities/Towers/NormalFields/Chevalley/RankConditions.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A : \mathsf{Matrix} \thinspace m \thinspace n \thinspace K )$
+
+- $\lbrace k : \mathbb{N} \rbrace$
+
+- $( \mathsf{hk} : k \le A . \mathsf{rank} )$
+
+The conclusion is
+
+$$
+\exists ( r : \mathsf{Fin} \thinspace k \to m ) \thinspace ( s : \mathsf{Fin} \thinspace k \to n ) , ( A . \mathsf{submatrix} \thinspace r \thinspace s ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_det_ne_zero_of_le_rank
+    (A : Matrix m n K)
+    {k : ℕ}
+    (hk : k ≤ A.rank) :
+    ∃ (r : Fin k → m) (s : Fin k → n), (A.submatrix r s).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chevalley.Statement"]
+    m1["RankConditions"]
+    m2["Effective.Statement"]
+    m3["NoetherNormalisation"]
+    m4["EffectiveNullstellensatz"]
+    m5["GenericTransfer"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Chevalley.Statement](Statement.lean) · [Chevalley.RankConditions](../HeightInequalities/Towers/NormalFields/Chevalley/RankConditions.lean) · [Effective.Statement](../Vojta/Effective/Statement.lean) · [Chevalley.NoetherNormalisation](../HeightInequalities/Towers/NormalFields/Chevalley/NoetherNormalisation.lean) · [Chevalley.EffectiveNullstellensatz](../HeightInequalities/Towers/NormalFields/Chevalley/EffectiveNullstellensatz.lean) · [Chevalley.GenericTransfer](../HeightInequalities/Towers/NormalFields/Chevalley/GenericTransfer.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightInequalities | 6 | [Chevalley/Statement](Statement.lean) → [Chevalley/EffectiveNullstellensatz](../HeightInequalities/Towers/NormalFields/Chevalley/EffectiveNullstellensatz.lean) |
 | Vojta | 2 | [Chevalley/Statement](Statement.lean) → [TripleExponential/RationalPoints](../Vojta/TripleExponential/RationalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FrobeniusRoots/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `not_isUnit_iff`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.DualFrobeniusRoots.rootsPt3_holds : ArtinGalois.AutomorphicHeckeAnalysis.DualFrobeniusRoots.RootsPt3 := by
-~~~
+In this directory, [FrobeniusRoots.HenselSplitting](HenselSplitting.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L64) at line 64
+- $( x : A )$
 
-~~~lean
-theorem near_twist_of_strongMultiplicityOne {T : ArtinGalois.TwistedNonvanishingTowers₂.Twist k k' L K hS} {r : ℕ} {c : ArtinGalois.AsaiFamilyMasses.Cf (ArtinGalois.PW.base T) r} {t : Fin c.1 → ℝ}
-~~~
+The conclusion is
+
+$$
+\neg \mathsf{IsUnit} \thinspace x \leftrightarrow G \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_isUnit_iff
+    (x : A) :
+    ¬ IsUnit x ↔ G x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselSplitting"]
+    m1["RootExistence"]
+    m2["Main02"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FrobeniusRoots.HenselSplitting](HenselSplitting.lean) · [FrobeniusRoots.RootExistence](RootExistence.lean) · [FrobeniusRoots.Main02](Main02.lean)
 
 ## Files here
 
@@ -72,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [FrobeniusRoots/CompletedRepresentation](CompletedRepresentation.lean) → [FixedPrimes/FamilyTheorems](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyTheorems.lean) |
 | Families | 1 | [FrobeniusRoots/ReverseCharpoly](ReverseCharpoly.lean) → [GermDescent/FrobeniusPowerEigenvalues](../../Families/GermDescent/FrobeniusPowerEigenvalues.lean) |
 | LFunctions | 1 | [FrobeniusRoots/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [EpsilonFactors/UnitaryTwistComponents](../../LFunctions/EpsilonFactors/UnitaryTwistComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

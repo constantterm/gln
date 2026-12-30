@@ -16,17 +16,50 @@ One exit from this directory is [Conjugation](Conjugation.lean), imported by [LF
 
 [ConjugateTwist/Conjugation](Conjugation.lean) → [GroupRingDeterminant/ConstantFieldCardinality](../../LFunctions/GroupRingDeterminant/ConstantFieldCardinality.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Conjugation.lean](Conjugation.lean#L102) at line 102
+## Statement of `below_act₃`
 
-~~~lean
-theorem conjTwistedHom_apply (W : Subgroup (HE.GK K)) (ι : HE.GK K) (hN : ∀ g : W, ι * g.1 * ι⁻¹ ∈ W)
-~~~
+In this directory, [ConjugateTwist.Conjugation](Conjugation.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L24) at line 24
+- $( \iota : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem lift_eq_of_conj_section_eq {K : Type} [Field K] [NumberField K] (S : Set (ValuationSubring K)) (hS : S.Finite)
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{below} \thinspace ( \mathsf{HE} . \mathsf{act} \thinspace \iota \thinspace u ) = \mathsf{HE} . \mathsf{below} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below_act₃
+    (ι : HE.GK K)
+    (u : ValuationSubring (HE.Cl K)) :
+    HE.below (HE.act ι u) = HE.below u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Conjugation"]
+    m2["GaloisActionOnPlaces"]
+    m3["ConstantFieldCardinality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConjugateTwist.Part02](Part02.lean) · [ConjugateTwist.Conjugation](Conjugation.lean) · [MarkedCurves.GaloisActionOnPlaces](../../Families/MarkedCurves/GaloisActionOnPlaces.lean) · [GroupRingDeterminant.ConstantFieldCardinality](../../LFunctions/GroupRingDeterminant/ConstantFieldCardinality.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [ConjugateTwist/Conjugation](Conjugation.lean) → [GroupRingDeterminant/ConstantFieldCardinality](../../LFunctions/GroupRingDeterminant/ConstantFieldCardinality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

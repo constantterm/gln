@@ -16,17 +16,45 @@ One exit from this directory is [Mass](Mass.lean), imported by [ThetaForms/Slice
 
 [Counts/Mass](Mass.lean) → [Slice/Main](../Algebraic/ThetaForms/Slice/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mass.lean](Mass.lean#L132) at line 132
+## Statement of `mem_monomials`
 
-~~~lean
-theorem eventually_le (hA : IsFamily A) (x) (h : 0 < c) : ∀ᶠ y in 𝓝 x, ∀ u, A x u - c ≤ max (A y u) 0 ∧ A y u - c ≤ max (A x u) 0 := by
-~~~
+In this directory, [Counts.JetCount](JetCount.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelIndependence.lean](LevelIndependence.lean#L149) at line 149
+- $\lbrace k \thinspace n \rbrace$
 
-~~~lean
-theorem count_units (hz : LinearIndependent ℚ_[ℓ] z) (hw : 0 < w) (hM : IsProblem M) (δ : Dˣ) :
-~~~
+The conclusion is
+
+$$
+n \in \mathsf{monomials} \thinspace k \leftrightarrow n . \mathsf{degree} \lt k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_monomials
+    {k n} :
+    n ∈ monomials k ↔ n.degree < k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mass"]
+    m1["JetCount"]
+    m2["Kernels"]
+    m3["JetMaps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Counts.Mass](Mass.lean) · [Counts.JetCount](JetCount.lean) · [Counts.Kernels](Kernels.lean) · [SlowVariation.JetMaps](../SlowVariation/JetMaps.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 6 | [Counts/Inequalities](Inequalities.lean) → [Separation/SubspaceSolutions](../Separation/SubspaceSolutions.lean) |
 | Values | 5 | [Counts/CoefficientField](CoefficientField.lean) → [Values/Value](../Values/Value.lean) |
 | SlowVariation | 4 | [Counts/BoundedMaps](BoundedMaps.lean) → [SlowVariation/SolutionCount](../SlowVariation/SolutionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

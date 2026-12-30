@@ -16,17 +16,49 @@ One exit from this directory is [PeriodExistence](PeriodExistence.lean), importe
 
 [ComplexUniformization/PeriodExistence](PeriodExistence.lean) → [UnitaryShimuraVariety/Main](../../Assembly/UnitaryShimuraVariety/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodExistence.lean](PeriodExistence.lean#L10) at line 10
+## Statement of `pt_eq_iff`
 
-~~~lean
-theorem periodExists_of_hypotheses (per : UniformisationInFamilies) (uniformisationExists₄ : UniformisationExists₂) (unsurj : UniformisationSurjective₃) (uniff : UnIff) (ent : Entry) (lv : LevelStructur…
-~~~
+In this directory, [ComplexUniformization.RiemannForms](RiemannForms.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CountablyManyConjugates.lean](CountablyManyConjugates.lean#L684) at line 684
+- $\lbrace z \thinspace w \rbrace$
 
-~~~lean
-theorem glue (G : Fn S) (hG : ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S), FinRep (G.loc x)) : FinRep G := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace h \thinspace z = \mathsf{pt} \thinspace h \thinspace w \leftrightarrow z - w \in \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_eq_iff
+    {z w} :
+    pt h z = pt h w ↔ z - w ∈ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticesComplexStructure"]
+    m1["RiemannForms"]
+    m2["JacobianLatticeQuotient"]
+    m3["ShimuraDatum"]
+    m4["UniformizationData"]
+    m5["ContinuousFamilies<br/>WeilPairing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ComplexUniformization.LatticesComplexStructure](LatticesComplexStructure.lean) · [ComplexUniformization.RiemannForms](RiemannForms.lean) · [ComplexUniformization.JacobianLatticeQuotient](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/ComplexUniformization/JacobianLatticeQuotient.lean) · [UnitaryShimuraVariety.ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) · [ComplexUniformization.UniformizationData](UniformizationData.lean) · [ComplexUniformization.ContinuousFamiliesWeilPairing](ContinuousFamiliesWeilPairing.lean)
 
 ## Files here
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 7 | [ComplexUniformization/CountablyManyConjugates](CountablyManyConjugates.lean) → [UnitaryShimuraVariety/ShimuraDatum](../../Statements/UnitaryShimuraVariety/ShimuraDatum.lean) |
 | Assembly | 5 | [ComplexUniformization/PeriodExistence](PeriodExistence.lean) → [UnitaryShimuraVariety/Main](../../Assembly/UnitaryShimuraVariety/Main.lean) |
 | AbelianSchemes | 2 | [ComplexUniformization/CountablyManyConjugates](CountablyManyConjugates.lean) → [AbelianSchemes/ValuationRingHomomorphisms](../AbelianSchemes/ValuationRingHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

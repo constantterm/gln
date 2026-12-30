@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [TwoVariableSeries/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_finiteExtension_upper_bound`
 
-~~~lean
-theorem patching_of_localCurveModel_hypotheses (N1 : PadicSections.G.LocalCurveModels.N1) (N3 : PadicSections.G.LocalCurveModels.N3) (L1 : PadicSections.G.LocalCurveModels.L1)
-~~~
+In this directory, [TwoVariableSeries.SystemDivisors](SystemDivisors.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SystemDivisors.lean](SystemDivisors.lean#L24) at line 24
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem PT_of (hGa : ExponentialIdealsStatement) (hDe : TwoVariableSeriesStatementOne) (hIo : TwoVariableSeriesStatementTwo) (hSy : LinearSystemOverCurveStatement) (hGd : Gd) : Patching₃ := by
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $( k_{1} \thinspace k_{2} : \mathbf{N1} \thinspace l )$
+
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`.
+
+The conclusion is
+
+$$
+\exists k_{3} : \mathbf{N1} \thinspace l , k_{1} . 1 \le k_{3} . 1 \land k_{2} . 1 \le k_{3} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finiteExtension_upper_bound
+    {l : ℕ}
+    [Fact l.Prime]
+    (k₁ k₂ : FinitePadicSubfield l) :
+    ∃ k₃ : FinitePadicSubfield l, k₁.1 ≤ k₃.1 ∧ k₂.1 ≤ k₃.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoVariable<br/>Series.Statement"]
+    m1["SystemDivisors"]
+    m2["Main"]
+    m3["RiemannRoch<br/>Spaces.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwoVariableSeries.Statement](Statement.lean) · [TwoVariableSeries.SystemDivisors](SystemDivisors.lean) · [TwoVariableSeries.Main](Main.lean) · [RiemannRochSpaces.Statement](../../Curves/RiemannRochSpaces/Statement.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LaurentSeries | 1 | [TwoVariableSeries/Evaluation](Evaluation.lean) → [LaurentSeries/SubringEvaluation](../LaurentSeries/SubringEvaluation.lean) |
 | LineData | 1 | [TwoVariableSeries/Statement](Statement.lean) → [LineData/Defs](../LineData/Defs.lean) |
 | LinearSystem | 1 | [TwoVariableSeries/Statement](Statement.lean) → [LinearSystem/KernelProjection](../LinearSystem/KernelProjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

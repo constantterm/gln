@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TransportRankOne
 
 [HigherOrderDivision/Main](Main.lean) → [GrowthAndVanishing/WeightedBounds](../../TransportRankOne/GrowthAndVanishing/WeightedBounds.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `wordFallingFactorial_ne_zero`
 
-~~~lean
-theorem higherOrderTorsionDivision_holds : higherOrderTorsionDivision p := by
-~~~
+In this directory, [HigherOrderDivision.DerivationOnProducts](DerivationOnProducts.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationOnProducts.lean](DerivationOnProducts.lean#L333) at line 333
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eval_invariantDerivationWord_torsionIdealGenPow_mul {h k : ℕ} (α : Fin h → ℕ) {g : MvPowerSeries (Fin h) ℂ_[p]}
-~~~
+- $( \alpha : \mathsf{Fin} \thinspace h \to \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `wordFallingFactorial`, $\mathbf{N2}$ denotes `letterMultiplicity`.
+
+The conclusion is
+
+$$
+\forall w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace h ) , \mathbf{N1} \thinspace \alpha \thinspace w \ne 0 \leftrightarrow \mathbf{N2} \thinspace w \le \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordFallingFactorial_ne_zero
+    {h : ℕ}
+    (α : Fin h → ℕ) :
+    ∀ w : List (Fin h), wordFallingFactorial α w ≠ 0 ↔ letterMultiplicity w ≤ α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Division"]
+    m1["DerivationOnProducts"]
+    m2["Main"]
+    m3["WeightedBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HigherOrderDivision.Division](Division.lean) · [HigherOrderDivision.DerivationOnProducts](DerivationOnProducts.lean) · [HigherOrderDivision.Main](Main.lean) · [GrowthAndVanishing.WeightedBounds](../../TransportRankOne/GrowthAndVanishing/WeightedBounds.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransportRankOne | 1 | [HigherOrderDivision/Main](Main.lean) → [GrowthAndVanishing/WeightedBounds](../../TransportRankOne/GrowthAndVanishing/WeightedBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

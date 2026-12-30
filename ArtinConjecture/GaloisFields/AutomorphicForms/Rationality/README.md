@@ -16,17 +16,52 @@ One exit from this directory is [Main02](Main02.lean), imported by [LinearMethod
 
 [Rationality/Main02](Main02.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L18) at line 18
+## Statement of `gal_le`
 
-~~~lean
-theorem ArtinGalois.Fam.n_InRat_holds : ArtinGalois.Fam.N_InRat := by
-~~~
+In this directory, [Rationality.FrobeniusTraces](FrobeniusTraces.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeAndInfinity.lean](SatakeAndInfinity.lean#L99) at line 99
+- $\lbrace k \thinspace k^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem exists_regular_parameter_of_weight {B : Base} {D : Datum B} {lam : RegularWeightTuple D} {φ : RamanujanSelberg.G D.K D.N → ℂ} (h : HasWt lam φ)
-~~~
+- $( h : k \le k^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace k^{\prime} \le \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {k k' : Fld}
+    (h : k ≤ k') :
+    Gal k' ≤ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedTraces"]
+    m1["FrobeniusTraces"]
+    m2["ArithmeticFrobenius"]
+    m3["FrobeniusPowerSums"]
+    m4["Rationality.Main"]
+    m5["Coefficients.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Rationality.FixedTraces](FixedTraces.lean) · [Rationality.FrobeniusTraces](FrobeniusTraces.lean) · [Lefschetz.ArithmeticFrobenius](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/ArithmeticFrobenius.lean) · [AbelianSurfaceModularity.FrobeniusPowerSums](../../../../Functoriality/SmallRank/AutomorphicForms/AbelianSurfaceModularity/FrobeniusPowerSums.lean) · [Rationality.Main](Main.lean) · [Coefficients.Main](../../Families/Coefficients/Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Rationality/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | BasicWeight | 2 | [Rationality/SatakeAndInfinity](SatakeAndInfinity.lean) → [BasicWeight/RegularAlgebraicSphericalVector](../BasicWeight/RegularAlgebraicSphericalVector.lean) |
 | Parts | 2 | [Rationality/FixedTraces](FixedTraces.lean) → [Parts/Part03](../../Parts/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Sections](Sections.lean), imported by [ThetaHei
 
 [ThetaFamily/Sections](Sections.lean) → [GradedThetaFamily/Family](../GradedThetaFamily/Family.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sections.lean](Sections.lean#L489) at line 489
+## Statement of `mem_zeroRegular_and_zeroValue_eq`
 
-~~~lean
-theorem exists_scale (g : ℕ) : ∃ σ : TotalField g →+* TotalField g,
-~~~
+In this directory, [ThetaFamily.ZeroSectionValues](ZeroSectionValues.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationLift.lean](DerivationLift.lean#L169) at line 169
+- $\lbrace r : \mathsf{TotalField} \thinspace g \rbrace$
 
-~~~lean
-theorem ThetaBase.exists_derivation_lift {M c : ℕ} {B : Type} [CommRing B] [Algebra B (TotalField g)] (hM : 0 < M) (h2 : 2 ∣ M)
-~~~
+- $( \mathsf{hr} : r \in \mathsf{baseSubfield} \thinspace g )$
+
+The conclusion is
+
+$$
+r \in \mathsf{zeroRegular} \thinspace g \land \mathsf{zeroValue} \thinspace r = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_zeroRegular_and_zeroValue_eq
+    {r : TotalField g}
+    (hr : r ∈ baseSubfield g) :
+    r ∈ zeroRegular g ∧ zeroValue r = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ZeroSectionValues"]
+    m2["Taylor"]
+    m3["Rank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFamily.Defs](Defs.lean) · [ThetaFamily.ZeroSectionValues](ZeroSectionValues.lean) · [ThetaFamily.Taylor](Taylor.lean) · [ThetaFamily.Rank](Rank.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedThetaFamily | 4 | [ThetaFamily/Sections](Sections.lean) → [GradedThetaFamily/Family](../GradedThetaFamily/Family.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

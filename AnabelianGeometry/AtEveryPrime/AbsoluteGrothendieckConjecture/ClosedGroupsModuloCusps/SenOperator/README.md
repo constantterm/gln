@@ -16,17 +16,55 @@ One exit from this directory is [Existence](Existence.lean), imported by [Closed
 
 [SenOperator/Existence](Existence.lean) → [Classes/Existence](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Existence.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L75) at line 75
+## Statement of `exists_mem_preimage_subgroup_proj_eq_atEveryPrime`
 
-~~~lean
-theorem b0_Ex_atEveryPrime (hX : ClosedGroupStatementAtEveryPrime p) : ClosedGroupDataExist₂AtEveryPrime p := by
-~~~
+In this directory, [SenOperator.OpenSubgroupPreimage](OpenSubgroupPreimage.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( \mathsf{hW} : \forall y , y \in W \leftrightarrow X . \mathsf{pr} \thinspace y \in V )$
 
-~~~lean
-theorem b0_all_atEveryPrime : SenEigenvalueOnJetsAtOneAtEveryPrime p ∧ SenEigenvalueOfCoboundaryTwistAtEveryPrime p ∧ SenSectionChangeOnKernelAtEveryPrime p ∧ SenSectionChangeOnKoszulVectorsAtEveryPrime…
-~~~
+- $\lbrace v : X . F \rbrace$
+
+- $( \mathsf{hv} : v \in V )$
+
+The conclusion is
+
+$$
+\exists y \in W , X . \mathsf{pr} \thinspace y = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_preimage_subgroup_proj_eq_atEveryPrime
+    (hW : ∀ y, y ∈ W ↔ X.pr y ∈ V)
+    {v : X.F}
+    (hv : v ∈ V) :
+    ∃ y ∈ W, X.pr y = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SenOperator.OpenSubgroupPreimage"]
+    m2["ClosedGroups"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.SenOperator.OpenSubgroupPreimage"]
+    m4["FullModule"]
+    m5["OpenSubgroupForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceGroups.Classes](../../ClosedSurfaceGroups/Classes.lean) · [SenOperator.OpenSubgroupPreimage](OpenSubgroupPreimage.lean) · [SurfaceGroupClasses.ClosedGroups](../SurfaceGroupClasses/ClosedGroups.lean) · [SenOperator.OpenSubgroupPreimage](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/SenOperator/OpenSubgroupPreimage.lean) · [SenOperator.FullModule](FullModule.lean) · [SenOperator.OpenSubgroupForms](OpenSubgroupForms.lean)
 
 ## Files here
 
@@ -74,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 3 | [SenOperator/Existence](Existence.lean) → [Classes/Existence](../../HomologyCharacter/ClosedSurfaceGroups/Classes/Existence.lean) |
 | AllJets | 1 | [SenOperator/SenMatrix](SenMatrix.lean) → [JetCoordinates/Main](../../AllJets/JetCoordinates/Main.lean) |
 | InductiveStep | 1 | [SenOperator/Statement](Statement.lean) → [InductiveStep/LineCuspVectors](../InductiveStep/LineCuspVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

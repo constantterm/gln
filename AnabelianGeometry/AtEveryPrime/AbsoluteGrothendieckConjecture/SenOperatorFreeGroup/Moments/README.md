@@ -16,17 +16,59 @@ One exit from this directory is [ConjugationInvariance](ConjugationInvariance.le
 
 [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugationInvariance.lean](ConjugationInvariance.lean#L46) at line 46
+## Statement of `eq_senOp_of_spec_atEveryPrime`
 
-~~~lean
-theorem inv_main_atEveryPrime (hTH : TH_Cut_atEveryPrime p) : InvarianceStepAtEveryPrime p := by
-~~~
+In this directory, [Moments.Distribution](Distribution.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Distribution.lean](Distribution.lean#L148) at line 148
+- $( \mathsf{hTH} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem momentDistributionExists_of_senOperator_atEveryPrime (hTH : TH_Cut_atEveryPrime p) : MomentDistributionExistsAtEveryPrime p := by
-~~~
+- $( \mathsf{hyp} : \mathbf{N2} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
+
+- $( N : \mathsf{Subgroup} \thinspace F )$
+
+- $( \mathsf{hn} : N . \mathsf{Normal} )$
+
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `TH_Cut_atEveryPrime`, $\mathbf{N2}$ denotes `FreeProPGaloisHypothesesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\forall T , \mathsf{ThSpec} \thinspace p \thinspace \rho \thinspace N \thinspace T \to T = \mathsf{SenOp} \thinspace p \thinspace \rho \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_senOp_of_spec_atEveryPrime
+    (hTH : TH_Cut_atEveryPrime p)
+    (hyp : FreeProPGaloisHypothesesAtEveryPrime p H0 F ρ)
+    (N : Subgroup F)
+    (hn : N.Normal)
+    (hN : IsOpen (N : Set F)) :
+    ∀ T, ThSpec p ρ N T → T = SenOp p ρ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.Moments.Distribution"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.Moments.Distribution"]
+    m2["IntermediateStatements"]
+    m3["ConjugationInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Moments.Distribution](../../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/Moments/Distribution.lean) · [Moments.Distribution](Distribution.lean) · [SenOperatorFreeGroup.IntermediateStatements](../IntermediateStatements.lean) · [Moments.ConjugationInvariance](ConjugationInvariance.lean)
 
 ## Files here
 
@@ -53,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

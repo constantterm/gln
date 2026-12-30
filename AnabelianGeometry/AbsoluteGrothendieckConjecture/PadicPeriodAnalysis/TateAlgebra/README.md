@@ -16,17 +16,52 @@ One exit from this directory is [GaussNorm](GaussNorm.lean), imported by [Consta
 
 [TateAlgebra/GaussNorm](GaussNorm.lean) → [GaussPoint/Main](../../ConstantClasses/GaussPoint/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussNorm.lean](GaussNorm.lean#L169) at line 169
+## Statement of `polyradiusGaussNorm_nonneg`
 
-~~~lean
-theorem tateGaussAbsoluteValue_thm : tateGaussAbsoluteValue C' g := by
-~~~
+In this directory, [TateAlgebra.Basic](Basic.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L98) at line 98
+- $( \mathsf{rh} : \mathsf{Fin} \thinspace g \to \mathbb{R} )$
 
-~~~lean
-theorem polyradiusGaussNorm_mul {rh : Fin g → ℝ} (hrh : ∀ i, 0 < rh i)
-~~~
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace C^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `polyradiusGaussNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace \mathsf{rh} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polyradiusGaussNorm_nonneg
+    (rh : Fin g → ℝ)
+    (f : MvPowerSeries (Fin g) C') :
+    0 ≤ polyradiusGaussNorm rh f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateAlgebra"]
+    m1["Basic"]
+    m2["GaussNorm"]
+    m3["ConnectionBound"]
+    m4["Decomposition<br/>ComparisonKey"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Defs.TateAlgebra](../Defs/TateAlgebra.lean) · [TateAlgebra.Basic](Basic.lean) · [TateAlgebra.GaussNorm](GaussNorm.lean) · [LevelZeroModule.ConnectionBound](../../LeafConnection/LevelZeroModule/ConnectionBound.lean) · [CoordinateNorm.DecompositionComparisonKey](../../LeafConnection/CoordinateNorm/DecompositionComparisonKey.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafConnection | 6 | [TateAlgebra/Basic](Basic.lean) → [LevelZeroModule/ConnectionBound](../../LeafConnection/LevelZeroModule/ConnectionBound.lean) |
 | SingleWeightOne | 5 | [TateAlgebra/Basic](Basic.lean) → [Restriction/Substitution](../../SingleWeightOne/MultiplicativeFormalGroup/Restriction/Substitution.lean) |
 | DifferentialModules | 4 | [TateAlgebra/GaussNorm](GaussNorm.lean) → [GaussPoints/ConvergentSeries](../../DifferentialModules/GaussPoints/ConvergentSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

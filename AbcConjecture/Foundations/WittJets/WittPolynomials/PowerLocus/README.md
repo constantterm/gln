@@ -16,17 +16,49 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [WittJe
 
 [PowerLocus/Expansion](Expansion.lean) → [WittPolynomials/IndexSplitting](../IndexSplitting.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L93) at line 93
+## Statement of `dLe_of_dEq`
 
-~~~lean
-theorem dvd_of_ordGe {A : O K (constDepth 3 (m + 1))} {s : ℝ} (hA : A ∈ ordGe p K m s) :
-~~~
+In this directory, [PowerLocus.MonomialFactors](MonomialFactors.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialFactors.lean](MonomialFactors.lean#L164) at line 164
+- $( \mathsf{hQ} : Q \in \mathsf{dEq} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace \omega \thinspace \gamma )$
 
-~~~lean
-theorem ev_monomial_dGe (hn : ∀ l, dep l ≤ m + 1) {y : Pt p ι K} {η : Pt p κ (O K dep)}
-~~~
+Here $\mathbf{N1}$ denotes `weightedDegreeLE`.
+
+The conclusion is
+
+$$
+Q \in \mathbf{N1} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace \omega \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dLe_of_dEq
+    (hQ : Q ∈ dEq p dep K ω γ) :
+    Q ∈ weightedDegreeLE p dep K ω γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Filtrations"]
+    m1["MonomialFactors"]
+    m2["Points"]
+    m3["PlaceFormDegrees"]
+    m4["SubmoduleDegrees"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WittPolynomials.Filtrations](../Filtrations.lean) · [PowerLocus.MonomialFactors](MonomialFactors.lean) · [PowerLocus.Points](Points.lean) · [Calculus.PlaceFormDegrees](../../../../NumberFields/Calculus/PlaceFormDegrees.lean) · [Calculus.SubmoduleDegrees](../../../../NumberFields/Calculus/SubmoduleDegrees.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 9 | [PowerLocus/MonomialFactors](MonomialFactors.lean) → [Calculus/PlaceFormDegrees](../../../../NumberFields/Calculus/PlaceFormDegrees.lean) |
 | IndexSplitting.lean | 1 | [PowerLocus/Expansion](Expansion.lean) → [WittPolynomials/IndexSplitting](../IndexSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

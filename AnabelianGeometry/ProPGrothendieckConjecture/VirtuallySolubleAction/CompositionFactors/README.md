@@ -16,17 +16,44 @@ One exit from this directory is [Lemmas/Part01](Lemmas/Part01.lean), imported by
 
 [Lemmas/Part01](Lemmas/Part01.lean) → [VirtuallySolubleAction/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part01.lean](Lemmas/Part01.lean#L77) at line 77
+## Statement of `mem_subquotientAnnihilator_iff`
 
-~~~lean
-theorem genericPointDerivations_holds : GenericPointDerivations₂ := by
-~~~
+In this subtree, [Trace.Derivative](Trace/Derivative.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Trace/Subquotient.lean](Trace/Subquotient.lean#L131) at line 131
+Here $\mathbf{N1}$ denotes `subquotientAnnihilator`.
 
-~~~lean
-theorem stepsDeterminedByTraces_holds : StepsDeterminedByTraces := by
-~~~
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace T^{\prime} \thinspace T \leftrightarrow \forall c \in T , \rho \thinspace x \thinspace c \in T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_subquotientAnnihilator_iff :
+    x ∈ subquotientAnnihilator ρ T' T ↔ ∀ c ∈ T, ρ x c ∈ T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceFormGram"]
+    m1["Derivative"]
+    m2["MatrixRingKernel"]
+    m3["Subquotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cohomology.TraceFormGram](../../IrreducibleLayers/SurfaceGroupCase/Cohomology/TraceFormGram.lean) · [Trace.Derivative](Trace/Derivative.lean) · [Constituents.MatrixRingKernel](../BoundedFunctions/Constituents/MatrixRingKernel.lean) · [Trace.Subquotient](Trace/Subquotient.lean)
 
 ## Subdirectories
 
@@ -68,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TriangularCocycles | 4 | [Lemmas/Part01](Lemmas/Part01.lean) → [NoIntertwiners/LinearSystem](../TriangularCocycles/NoIntertwiners/LinearSystem.lean) |
 | JumpDivisors | 2 | [CompositionFactors/Main](Main.lean) → [JumpDivisors/UniquenessCriterion](../JumpDivisors/UniquenessCriterion.lean) |
 | InfiniteGeometricImage | 1 | [Lemmas/Part01](Lemmas/Part01.lean) → [PairingFamilies/PointDuality](../../InfiniteGeometricImage/PairingFamilies/PointDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

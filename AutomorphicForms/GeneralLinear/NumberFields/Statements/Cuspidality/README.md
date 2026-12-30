@@ -16,17 +16,47 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [Cuspidality/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L7) at line 7
+## Statement of `roots_add`
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K :=
-~~~
+In this directory, [Cuspidality.Criteria](Criteria.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $( P \thinspace Q : \mathsf{Isobaric} \thinspace K )$
 
-~~~lean
-structure Powers (π : CuspidalRep K) : Prop where
-~~~
+The conclusion is
+
+$$
+( P + Q ) . \mathsf{roots} = P . \mathsf{roots} + Q . \mathsf{roots}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem roots_add
+    (P Q : Isobaric K) :
+    (P + Q).roots = P.roots + Q.roots
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Criteria"]
+    m2["BaseChangeInduction"]
+    m3["Footing"]
+    m4["InfinitesimalCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cuspidality.Statement](Statement.lean) · [Cuspidality.Criteria](Criteria.lean) · [Cuspidality.BaseChangeInduction](BaseChangeInduction.lean) · [Parts.Footing](../../Parts/Footing.lean) · [Cuspidality.InfinitesimalCharacters](InfinitesimalCharacters.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Complements | 2 | [Cuspidality/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

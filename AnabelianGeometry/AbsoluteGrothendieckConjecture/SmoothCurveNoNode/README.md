@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SmoothCurveNoNode/Main](Main.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../ProfiniteSurfaceGroupLocalTheorem/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `kerConj_mem_procyclic_of_eq`
 
-~~~lean
-theorem existsCurveGroupExtension_holds : SurfaceGroupExample p := TowerAssembly₂.existsCurveGroupExtension_of_cuspSection (existsCurveGroupWithCuspSection_holds p hN) (smoothCurve_NS_holds p) (smoothCu…
-~~~
+In this subtree, [GroupTheory.EquivalentForms](GroupTheory/EquivalentForms.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L10) at line 10
+- $( n : E )$
 
-~~~lean
-def Two_Cut : Prop := ConnectingDifferentialProperties p → ∀ (X : Ctx p) (A : Arith X) (T : FinitelyRamifiedTower A), Leg T.toPre0 → Node T.toPre0 →
-~~~
+- $( y : \pi . \mathsf{ker} )$
+
+- $( h : \mathsf{Cyc} \thinspace ( \mathsf{kerConj} \thinspace \pi \thinspace n \thinspace y ) = \mathsf{Cyc} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{kerConj} \thinspace \pi \thinspace n \thinspace y \in \mathsf{Cyc} \thinspace y \land \mathsf{kerConj} \thinspace \pi \thinspace n^{-1} \thinspace y \in \mathsf{Cyc} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kerConj_mem_procyclic_of_eq
+    (n : E)
+    (y : π.ker)
+    (h : Cyc (kerConj π n y) = Cyc y) :
+    kerConj π n y ∈ Cyc y ∧ kerConj π n⁻¹ y ∈ Cyc y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["EquivalentForms"]
+    m2["ProcyclicSubgroups"]
+    m3["Main"]
+    m4["OpenStabiliser"]
+    m5["SemidirectProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmoothCurveNoNode.IntermediateStatements](IntermediateStatements.lean) · [GroupTheory.EquivalentForms](GroupTheory/EquivalentForms.lean) · [GroupTheory.ProcyclicSubgroups](GroupTheory/ProcyclicSubgroups.lean) · [SmoothCurveNoNode.Main](Main.lean) · [GroupTheory.OpenStabiliser](GroupTheory/OpenStabiliser.lean) · [NodeTowers.SemidirectProduct](../NodalSurfaceGroups/NodeTowers/SemidirectProduct.lean)
 
 ## Subdirectories
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalSurfaceGroups | 4 | [SmoothCurveNoNode/IntermediateStatements](IntermediateStatements.lean) → [NodalSurfaceGroups/Statement](../NodalSurfaceGroups/Statement.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 3 | [SmoothCurveNoNode/Main](Main.lean) → [ProfiniteSurfaceGroupLocalTheorem/Main](../ProfiniteSurfaceGroupLocalTheorem/Main.lean) |
 | DensityOnePlaces | 2 | [SmoothCurveNoNode/Main](Main.lean) → [WeightOneForms/Main](../DensityOnePlaces/WeightOneForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

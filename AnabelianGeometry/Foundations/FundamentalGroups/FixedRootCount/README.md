@@ -16,17 +16,58 @@ One exit from this directory is [OpenSubgroupFiniteIndex](OpenSubgroupFiniteInde
 
 [FixedRootCount/OpenSubgroupFiniteIndex](OpenSubgroupFiniteIndex.lean) → [ResidueNorm/InertiaConjugation](../../Valuations/ResidueNorm/InertiaConjugation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupFiniteIndex.lean](OpenSubgroupFiniteIndex.lean#L19) at line 19
+## Statement of `zpowers_eq_map_conj`
 
-~~~lean
-theorem finiteIndex_of_isOpen_algEquiv [IsAlgClosed A] [Algebra.IsAlgebraic F A]
-~~~
+In this directory, [FixedRootCount.ConjugateCyclicSubgroups](ConjugateCyclicSubgroups.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace Q : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem levelZeroCyclicClassLocallyConstant_holds : PadicSections.G.LevelZeroCyclicClassLocallyConstant := by
-~~~
+- $[ \mathsf{Group} \thinspace Q ]$
+
+- $[ \mathsf{Finite} \thinspace Q ]$
+
+- $( x \thinspace y \thinspace s \thinspace t : Q )$
+
+- $( \mathsf{h1} : s^{-1} \cdot y \cdot s \in \mathsf{Subgroup} . \mathsf{zpowers} \thinspace x )$
+
+- $( \mathsf{h2} : t^{-1} \cdot x \cdot t \in \mathsf{Subgroup} . \mathsf{zpowers} \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{Subgroup} . \mathsf{zpowers} \thinspace y = ( \mathsf{Subgroup} . \mathsf{zpowers} \thinspace x ) . \mathsf{map} \thinspace ( \mathsf{MulAut} . \mathsf{conj} \thinspace s ) . \mathsf{toMonoidHom}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zpowers_eq_map_conj
+    {Q : Type}
+    [Group Q]
+    [Finite Q]
+    (x y s t : Q)
+    (h1 : s⁻¹ * y * s ∈ Subgroup.zpowers x)
+    (h2 : t⁻¹ * x * t ∈ Subgroup.zpowers y) :
+    Subgroup.zpowers y = (Subgroup.zpowers x).map (MulAut.conj s).toMonoidHom
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateCyclicSubgroups"]
+    m1["EqualCardinality"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FixedRootCount.ConjugateCyclicSubgroups](ConjugateCyclicSubgroups.lean) · [FixedRootCount.EqualCardinality](EqualCardinality.lean) · [FixedRootCount.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [FixedRootCount/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
 | GaloisRepresentations | 1 | [FixedRootCount/OpenSubgroupFiniteIndex](OpenSubgroupFiniteIndex.lean) → [KummerCharacters/FiniteOrder](../../GaloisRepresentations/KummerCharacters/FiniteOrder.lean) |
 | Valuations | 1 | [FixedRootCount/OpenSubgroupFiniteIndex](OpenSubgroupFiniteIndex.lean) → [ResidueNorm/InertiaConjugation](../../Valuations/ResidueNorm/InertiaConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

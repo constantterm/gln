@@ -16,11 +16,47 @@ One exit from this directory is [PrimeQuotient](PrimeQuotient.lean), imported by
 
 [KisinRingQuotient/PrimeQuotient](PrimeQuotient.lean) → [ComponentExistence/Domain](../../DeformationComponents/ComponentExistence/Domain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeQuotient.lean](PrimeQuotient.lean#L163) at line 163
+## Statement of `algPt_le`
 
-~~~lean
-theorem fam_max (sm : KSmooth kr) (hq : P ∈ minimalPrimes kr.R) (E' : PField p) (le : E ≤ E') (B : Dom E')
-~~~
+In this directory, [KisinRingQuotient.PrimeQuotient](PrimeQuotient.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( b : ( \mathsf{quot} \thinspace \mathsf{kr} \thinspace P \thinspace \mathsf{hp} ) . \mathsf{Pt} )$
+
+The conclusion is
+
+$$
+P \le \mathsf{RingHom} . \mathsf{ker} \thinspace ( \mathsf{algPt} \thinspace \mathsf{kr} \thinspace P \thinspace \mathsf{hp} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algPt_le
+    (b : (quot kr P hp).Pt) :
+    P ≤ RingHom.ker (algPt kr P hp b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrimeQuotient"]
+    m2["DomainFamilies"]
+    m3["ComponentExistence"]
+    m4["Domain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [KisinRingQuotient.PrimeQuotient](PrimeQuotient.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [ComponentExistence.Domain](../../DeformationComponents/ComponentExistence/Domain.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [KisinRingQuotient/PrimeQuotient](PrimeQuotient.lean) → [ComponentExistence/Domain](../../DeformationComponents/ComponentExistence/Domain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

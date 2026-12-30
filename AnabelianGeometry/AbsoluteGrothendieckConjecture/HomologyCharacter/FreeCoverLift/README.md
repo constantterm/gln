@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FreeCoverLift/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `c_range`
 
-~~~lean
-theorem action_lifts_to_free_cover : AbsoluteGrothendieck.CharacterOnH2FromWeights.Lift_Cut p := by
-~~~
+In this directory, [FreeCoverLift.PairGroupCompact](PairGroupCompact.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectionKernel.lean](ProjectionKernel.lean#L40) at line 40
+- $( \mathsf{hPF} : \mathsf{ProP} \thinspace p \thinspace F )$
 
-~~~lean
-theorem proP_ker_compatiblePairProjection (hH0 : IsOpen (H0 : Set (padicInertiaSubgroup p))) (hPF : ProP p F) :
-~~~
+Here $\mathbf{N1}$ denotes `compatiblePairCoordinates`, $\mathbf{N2}$ denotes `compatibleCoordinateSet`.
+
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( \mathbf{N1} \thinspace p \thinspace \rho \thinspace \mathsf{gen} \thinspace \mathsf{pr} \thinspace \mathsf{hpre} ) = \mathbf{N2} \thinspace p \thinspace \rho \thinspace \mathsf{gen} \thinspace \mathsf{pr}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c_range
+    (hPF : ProP p F) :
+    Set.range (compatiblePairCoordinates p ρ gen pr hpre) = compatibleCoordinateSet p ρ gen pr
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairGroup"]
+    m1["PairGroupCompact"]
+    m2["ProjectionKernel"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FreeCoverLift.PairGroup](PairGroup.lean) · [FreeCoverLift.PairGroupCompact](PairGroupCompact.lean) · [FreeCoverLift.ProjectionKernel](ProjectionKernel.lean) · [FreeCoverLift.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FreeCoverLift/Main](Main.lean) → [HomologyCharacter/Main](../Main.lean) |
 | ProPGrothendieckConjecture | 1 | [FreeCoverLift/Main](Main.lean) → [SurfaceGroupTowers/CyclotomicCharacterReduction](../../../ProPGrothendieckConjecture/SurfaceGroupTowers/CyclotomicCharacterReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

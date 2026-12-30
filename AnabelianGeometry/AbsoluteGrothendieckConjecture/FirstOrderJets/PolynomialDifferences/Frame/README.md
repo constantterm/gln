@@ -16,17 +16,54 @@ One exit from this directory is [Existence](Existence.lean), imported by [FirstO
 
 [Frame/Existence](Existence.lean) → [PolynomialDifferences/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L12) at line 12
+## Statement of `bdeg_zero₂`
 
-~~~lean
-theorem frame_of (hE : AuxiliaryIntermediateStatement p) (hW : WeightVectorIsEigenvector p) (hF : PolyDifferenceFiniteDim p) (hM : SenOperatorOnFunctions.MagnusExpansion p) : FrameExists p := by
-~~~
+In a related module on the import path, [WeightFrames.MonomialBidegree](../../../SenOperatorOnFunctions/WeightFrames/MonomialBidegree.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisStability.lean](GaloisStability.lean#L11) at line 11
+- $\lbrace R : \mathbb{N} \rbrace$
 
-~~~lean
-theorem frame_gal_of (hFr : FrameExists p) : GaloisActionStep p := by
-~~~
+- $( w : \mathsf{Fin} \thinspace R \to \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `exponentBidegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \thinspace 0 = ( 0 , 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bdeg_zero₂
+    {R : ℕ}
+    (w : Fin R → ℕ) :
+    exponentBidegree w 0 = (0, 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MonomialBidegree"]
+    m1["Monomials"]
+    m2["WeightSpan"]
+    m3["Polynomial<br/>DifferenceStatements"]
+    m4["PolynomialsBySupport"]
+    m5["WeightHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[WeightFrames.MonomialBidegree](../../../SenOperatorOnFunctions/WeightFrames/MonomialBidegree.lean) · [Frame.Monomials](Monomials.lean) · [Frame.WeightSpan](WeightSpan.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../../PolynomialDifferenceStatements.lean) · [Frame.PolynomialsBySupport](PolynomialsBySupport.lean) · [WeightFrames.WeightHomomorphisms](../../../SenOperatorOnFunctions/WeightFrames/WeightHomomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [Frame/Existence](Existence.lean) → [Frame/Existence](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/PolynomialDifferences/Frame/Existence.lean) |
 | Main.lean | 2 | [Frame/Existence](Existence.lean) → [PolynomialDifferences/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

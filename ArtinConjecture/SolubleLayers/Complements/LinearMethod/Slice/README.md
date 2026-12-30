@@ -16,17 +16,49 @@ One exit from this directory is [MeasureOfLayers](MeasureOfLayers.lean), importe
 
 [Slice/MeasureOfLayers](MeasureOfLayers.lean) → [GaloisRepresentations/Bundles](../GaloisRepresentations/Bundles.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MeasureOfLayers.lean](MeasureOfLayers.lean#L87) at line 87
+## Statement of `Forms.Euler.coeff_zero`
 
-~~~lean
-theorem Meas.of_layers (r : AtR 𝒯) : (Meas.of 𝒯 V).Layers := by
-~~~
+In a related module on the import path, [Families.Norm](../Families/Norm.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSystem.lean](GaloisSystem.lean#L20) at line 20
+- $( h : X . \mathsf{Euler} \thinspace \nu \thinspace w \thinspace P )$
 
-~~~lean
-theorem isTrue (h : (SliceTheory.Meas.of s.𝒯 V).Laws) : (SliceTheory.Meas.of s.𝒯 V).IsTrue := h.isTrue fun b => (s.galSys hF hV std b).some.isGalois
-~~~
+The conclusion is
+
+$$
+P . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Forms.Euler.coeff_zero
+    (h : X.Euler ν w P) :
+    P.coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Congruences.Tower"]
+    m2["PrimitiveLevel"]
+    m3["Families.Tower"]
+    m4["MeasureOfLayers"]
+    m5["AutomorphicTwists"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Families.Norm](../Families/Norm.lean) · [Congruences.Tower](Congruences/Tower.lean) · [TowerLaws.PrimitiveLevel](../../../LinearMethod/Slice/TowerLaws/PrimitiveLevel.lean) · [Families.Tower](../Families/Tower.lean) · [Slice.MeasureOfLayers](MeasureOfLayers.lean) · [Families.AutomorphicTwists](../Families/AutomorphicTwists.lean)
 
 ## Subdirectories
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 5 | [Slice/MeasureOfLayers](MeasureOfLayers.lean) → [Purity/Statement](../Purity/Statement.lean) |
 | Bundles | 3 | [Slice/GaloisSystem](GaloisSystem.lean) → [Bundles/AmplePure](../Bundles/AmplePure.lean) |
 | GaloisRepresentations | 1 | [Slice/MeasureOfLayers](MeasureOfLayers.lean) → [GaloisRepresentations/Bundles](../GaloisRepresentations/Bundles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Radical](Radical.lean), imported by [BlockStrat
 
 [Degree/Radical](Radical.lean) → [Radical/Main](../Radical/Main.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Radical.lean](Radical.lean#L12) at line 12
+## Statement of `offOne_mul`
 
-~~~lean
-theorem deg_rad' (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J)
-~~~
+In this directory, [Degree.HomologyBound](HomologyBound.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Devissage.lean](Devissage.lean#L545) at line 545
+- $( \gamma \thinspace \delta : \mathsf{rad} \thinspace F )$
 
-~~~lean
-theorem homologyBound_psi_of_devissage (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R]
-~~~
+The conclusion is
+
+$$
+\mathsf{offOne} \thinspace ( \gamma \cdot \delta ) = \mathsf{offOne} \thinspace \gamma + \mathsf{offOne} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem offOne_mul
+    (γ δ : rad F) :
+    offOne (γ * δ) = offOne γ + offOne δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyGenerated"]
+    m1["HomologyBound"]
+    m2["HomologicalDimension"]
+    m3["Syzygy"]
+    m4["Radical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Degree.FinitelyGenerated](FinitelyGenerated.lean) · [Degree.HomologyBound](HomologyBound.lean) · [Chains.HomologicalDimension](../../../../AllFields/Chains/HomologicalDimension.lean) · [Chains.Syzygy](../../../../AllFields/Chains/Syzygy.lean) · [Degree.Radical](Radical.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Fibres | 2 | [Degree/Devissage](Devissage.lean) → [Fibres/Defs](../Fibres/Defs.lean) |
 | Radical | 2 | [Degree/Radical](Radical.lean) → [Radical/Main](../Radical/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

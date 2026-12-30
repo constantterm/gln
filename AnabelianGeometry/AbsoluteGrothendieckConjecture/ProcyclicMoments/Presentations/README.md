@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Presentations/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `standardSymplecticMatrix_mul_self`
 
-~~~lean
-theorem presentationAbelianHeisenberg_holds : PresentationAbelianisationHeisenberg p := by
-~~~
+In this directory, [Presentations.HeisenbergSurface](HeisenbergSurface.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerTrivialModNormal.lean](PowerTrivialModNormal.lean#L33) at line 33
+- $( g : \mathbb{N} )$
 
-~~~lean
-theorem abelian_heisenberg_powerNearlyFixesHoms_of_presentation {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+Here $\mathbf{N1}$ denotes `standardSymplecticMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace g \cdot \mathbf{N1} \thinspace p \thinspace g = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem standardSymplecticMatrix_mul_self
+    (g : ℕ) :
+    standardSymplecticMatrix p g * standardSymplecticMatrix p g = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeisenbergFree"]
+    m1["HeisenbergSurface"]
+    m2["Presentations.Main"]
+    m3["ProcyclicMoments.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Presentations.HeisenbergFree](HeisenbergFree.lean) · [Presentations.HeisenbergSurface](HeisenbergSurface.lean) · [Presentations.Main](Main.lean) · [ProcyclicMoments.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Presentations/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

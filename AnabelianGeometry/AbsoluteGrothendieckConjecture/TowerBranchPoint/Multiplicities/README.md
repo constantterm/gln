@@ -16,17 +16,55 @@ One exit from this directory is [ClassCount](ClassCount.lean), imported by [Towe
 
 [Multiplicities/ClassCount](ClassCount.lean) → [Multiplicities/ClassCount](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/Multiplicities/ClassCount.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassCount.lean](ClassCount.lean#L12) at line 12
+## Statement of `mu_main`
 
-~~~lean
-theorem mu_cnt (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (k c : ℕ) (hc : 0 < c)
-~~~
+In this directory, [Multiplicities.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L29) at line 29
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem mu_comp (hC : ClassesOfPoint p) {M M1 M2 : Mod X} {z : Pt M} {z1 : Pt M1} {z2 : Pt M2}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( h : \mathsf{In} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `TotalMultiplicityOverClass`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mu_main
+    (p : ℕ)
+    [Fact p.Prime]
+    (h : In p) :
+    TotalMultiplicityOverClass p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Composition"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerBranchPoint.Multiplicities.Main"]
+    m2["ChainStep"]
+    m3["BranchPoint<br/>FromStatements"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.Multiplicities.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Multiplicities.Composition](Composition.lean) · [Multiplicities.Main](Main.lean) · [Multiplicities.ChainStep](ChainStep.lean) · [TowerBranchPoint.BranchPointFromStatements](../BranchPointFromStatements.lean) · [Multiplicities.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/Multiplicities/Main.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 5 | [Multiplicities/ClassCount](ClassCount.lean) → [Multiplicities/ClassCount](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/Multiplicities/ClassCount.lean) |
 | BranchPointFromStatements.lean | 1 | [Multiplicities/Main](Main.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

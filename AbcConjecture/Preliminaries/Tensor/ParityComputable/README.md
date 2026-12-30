@@ -16,17 +16,47 @@ One exit from this directory is [TernaryConstraints](TernaryConstraints.lean), i
 
 [ParityComputable/TernaryConstraints](TernaryConstraints.lean) → [CatZero/CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TernaryConstraints.lean](TernaryConstraints.lean#L58) at line 58
+## Statement of `ind_eq`
 
-~~~lean
-lemma binaryValue_injective {n} : Function.Injective (nv (n := n)) := fun _ _ h => finFunctionFinEquiv.injective (Fin.ext h)
-~~~
+In this directory, [ParityComputable.TernaryConstraints](TernaryConstraints.lean#L36) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingSystems.lean](RingSystems.lean#L19) at line 19
+- $( a : F )$
 
-~~~lean
-lemma resid {q j : ℕ} (S : Finset ℕ) (hS : ∀ a ∈ S, ∀ c ∈ S, ∀ b, a ≤ b → b ≤ c → b ∈ S) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace ( a = 1 ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_eq
+    (a : F) :
+    ind (a = 1) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Crossing"]
+    m1["TernaryConstraints"]
+    m2["RingSystems"]
+    m3["CrossPolytopeFlat"]
+    m4["BitVariables"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FieldOfTwoElements.Crossing](../FieldOfTwoElements/Crossing.lean) · [ParityComputable.TernaryConstraints](TernaryConstraints.lean) · [ParityComputable.RingSystems](RingSystems.lean) · [CatZero.CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) · [FiniteFieldNets.BitVariables](../FiniteFieldNets/BitVariables.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteFieldNets | 2 | [ParityComputable/RingSystems](RingSystems.lean) → [FiniteFieldNets/BitVariables](../FiniteFieldNets/BitVariables.lean) |
 | CatZero | 1 | [ParityComputable/TernaryConstraints](TernaryConstraints.lean) → [CatZero/CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) |
 | Foundations | 1 | [ParityComputable/RingSystems](RingSystems.lean) → [DiagonalArgument/Indicators](../../../Foundations/DiagonalArgument/Indicators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

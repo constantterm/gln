@@ -16,17 +16,42 @@ One exit from this directory is [LargeGapFlag](LargeGapFlag.lean), imported by [
 
 [WeightedFiltration/LargeGapFlag](LargeGapFlag.lean) → [Sheaves/Bogomolov](../../Bogomolov.lean) → … 11 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [LargeGapFlag.lean](LargeGapFlag.lean#L149) at line 149
+## Statement of `integrable_iff`
 
-~~~lean
-theorem bogomolov (z : Z.Pos) (z' : Z'.Nonneg) (e : ∀ j < n, Integrable (excess V (F (j + 1)) (F j) (Z + Z')))
-~~~
+In this directory, [WeightedFiltration.PieceIntegrals](PieceIntegrals.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [PieceIntegrals.lean](PieceIntegrals.lean#L68) at line 68
+The conclusion is
 
-~~~lean
-theorem integral_excess (s : spread V A B Z ≠ ⊤) :
-~~~
+$$
+\mathsf{Integrable} \thinspace ( \mathsf{excess} \thinspace V \thinspace A \thinspace B \thinspace Z ) \leftrightarrow \mathsf{spread} \thinspace V \thinspace A \thinspace B \thinspace Z \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integrable_iff :
+    Integrable (excess V A B Z) ↔ spread V A B Z ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealClasses"]
+    m1["PieceIntegrals"]
+    m2["IncrementAndSpread"]
+    m3["LargeGapFlag"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeightedFiltration.RealClasses](RealClasses.lean) · [WeightedFiltration.PieceIntegrals](PieceIntegrals.lean) · [Sheaves.IncrementAndSpread](../../IncrementAndSpread.lean) · [WeightedFiltration.LargeGapFlag](LargeGapFlag.lean)
 
 ## Files here
 
@@ -56,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bogomolov.lean | 1 | [WeightedFiltration/LargeGapFlag](LargeGapFlag.lean) → [Sheaves/Bogomolov](../../Bogomolov.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

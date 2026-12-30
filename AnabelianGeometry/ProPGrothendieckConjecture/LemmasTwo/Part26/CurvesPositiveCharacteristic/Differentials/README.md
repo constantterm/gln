@@ -16,17 +16,52 @@ One exit from this directory is [ScaledDerivative](ScaledDerivative.lean), impor
 
 [Differentials/ScaledDerivative](ScaledDerivative.lean) → [Covers/Cartier](../../../../../PadicSection/Covers/Cartier.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ScaledDerivative.lean](ScaledDerivative.lean#L85) at line 85
+## Statement of `sd_0`
 
-~~~lean
-theorem scaledDerivative_holds : ConnectionPthPower := by
-~~~
+In this directory, [Differentials.Residue](Residue.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residue.lean](Residue.lean#L106) at line 106
+- $\lbrace V : \mathsf{Place} \thinspace k \thinspace Y . F \rbrace$
 
-~~~lean
-theorem sd_of : HS → FunctionFieldAuxiliaryStatement → RiemannRochWithForms → PrescribedPrincipalParts := by
-~~~
+- $\lbrace a : Y . F \rbrace$
+
+Here $\mathbf{N1}$ denotes `OrderAtPlaceBound`.
+
+The conclusion is
+
+$$
+a \in V . 1 \leftrightarrow \mathbf{N1} \thinspace V \thinspace 0 \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sd_0
+    {V : Place k Y.F}
+    {a : Y.F} :
+    a ∈ V.1 ↔ OrderAtPlaceBound V 0 a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerOperator"]
+    m1["Residue"]
+    m2["Part16"]
+    m3["Part01"]
+    m4["Part23"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Differentials.EulerOperator](EulerOperator.lean) · [Differentials.Residue](Residue.lean) · [FirstLemmas.Part16](../FirstLemmas/Part16.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [Lemmas.Part23](../../Part13/Lemmas/Part23.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 3 | [Differentials/ScaledDerivative](ScaledDerivative.lean) → [Covers/Cartier](../../../../../PadicSection/Covers/Cartier.lean) |
 | CartierOperator | 1 | [Differentials/EulerOperator](EulerOperator.lean) → [CartierOperator/FrobeniusCoefficients](../CartierOperator/FrobeniusCoefficients.lean) |
 | FirstLemmas | 1 | [Differentials/Residue](Residue.lean) → [FirstLemmas/Part16](../FirstLemmas/Part16.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

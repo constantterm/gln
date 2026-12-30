@@ -16,17 +16,44 @@ One exit from this directory is [AssociatedGraded](AssociatedGraded.lean), impor
 
 [InitialForms/AssociatedGraded](AssociatedGraded.lean) → [LevelOperators/InitialParts](../InitialParts.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AssociatedGraded.lean](AssociatedGraded.lean#L197) at line 197
+## Statement of `le_ker_iff`
 
-~~~lean
-theorem mapEnd_inSub_unit {u : (End M)ˣ} (h : ∀ i, Stab u.1 (G.ge i)) (h' : ∀ i, Stab u⁻¹.1 (G.ge i))
-~~~
+In this directory, [InitialForms.AssociatedGraded](AssociatedGraded.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [StepFunctionInduction.lean](StepFunctionInduction.lean#L94) at line 94
+The conclusion is
 
-~~~lean
-theorem tendsto_rank_cfn_sub_of_eventually_eq {M : FiniteLengthSystem.{0} K} (C : CellAlg X (M.Sub Unit)) {f : X → K} {g : ℕ → X → K} (hf : IsSimp f)
-~~~
+$$
+A \le \mathsf{PP} . \mathsf{Sub} . \mathsf{comapEnd} \thinspace f \thinspace \bot \leftrightarrow A . \mathsf{mapEnd} \thinspace f = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ker_iff :
+    A ≤ PP.Sub.comapEnd f ⊥ ↔ A.mapEnd f = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shift"]
+    m1["AssociatedGraded"]
+    m2["InitialParts"]
+    m3["Specialization"]
+    m4["FunctionalCalculus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LevelOperators.Shift](../Shift.lean) · [InitialForms.AssociatedGraded](AssociatedGraded.lean) · [LevelOperators.InitialParts](../InitialParts.lean) · [LevelOperators.Specialization](../Specialization.lean) · [LevelOperators.FunctionalCalculus](../FunctionalCalculus.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InitialParts.lean | 2 | [InitialForms/AssociatedGraded](AssociatedGraded.lean) → [LevelOperators/InitialParts](../InitialParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

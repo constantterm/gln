@@ -16,17 +16,55 @@ One exit from this directory is [WeightSplitting](WeightSplitting.lean), importe
 
 [WeightDecomposition/WeightSplitting](WeightSplitting.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightSplitting.lean](WeightSplitting.lean#L44) at line 44
+## Statement of `genusZero_exists_mem_ab_eq_atEveryPrime`
 
-~~~lean
-theorem weight_one_zero_split_and_disjoint_atEveryPrime (X : CtxAtEveryPrime p) (M : L0.ModAtEveryPrime X) :
-~~~
+In this directory, [WeightDecomposition.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L124) at line 124
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem weightZeroOneDecomposition_holds₁₁_atEveryPrime (hI : InAtEveryPrime p) : WeightZeroOneDecompositionAtEveryPrime p := by
-~~~
+- $( M : \mathsf{L0} . \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genusZero_exists_mem_ab_eq_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : L0.ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightSplitting"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.WeightDecomposition.Main"]
+    m2["Statement02"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.WeightDecomposition.Main"]
+    m4["BlockCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightDecomposition.WeightSplitting](WeightSplitting.lean) · [WeightDecomposition.Main](Main.lean) · [TowerOfLevels.Statement02](../Statement02.lean) · [WeightDecomposition.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/WeightDecomposition/Main.lean) · [LevelMatrices.BlockCompatibility](../LevelMatrices/BlockCompatibility.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [WeightDecomposition/WeightSplitting](WeightSplitting.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | CompleteCurvesLocalTheorem | 1 | [WeightDecomposition/WeightSplitting](WeightSplitting.lean) → [Statements/Notation](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Notation.lean) |
 | LevelMatrices | 1 | [WeightDecomposition/Main](Main.lean) → [LevelMatrices/BlockCompatibility](../LevelMatrices/BlockCompatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

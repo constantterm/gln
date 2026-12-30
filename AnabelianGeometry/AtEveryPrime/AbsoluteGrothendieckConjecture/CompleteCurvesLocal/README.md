@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [ClosedSu
 
 [CompleteCurvesLocal/Theorems](Theorems.lean) → [CompleteCurves/Main](../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L41) at line 41
+## Statement of `exists_open_mem_fixedField_atEveryPrime`
 
-~~~lean
-theorem towerPointsAtClasses_classPointsOfHypotheses_atEveryPrime : Pt.ClassPointsOfHypothesesAtEveryPrime p := Pt.pt_main_atEveryPrime
-~~~
+In this subtree, [SurfaceGroupTowers.GaloisAction](SurfaceGroupTowers/GaloisAction.lean#L335) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Converse/ActionOnForm.lean](Converse/ActionOnForm.lean#L88) at line 88
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem localTheoremConverse_holds₅_atEveryPrime : LocalTheoremConverseAtEveryPrime p := localTheoremConverse_of_H2_atEveryPrime p (unramifiedSurfaceGroup_h2_atEveryPrime p)
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open_mem_fixedField_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.SurfaceGroupTowers.GaloisAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.SurfaceGroupTowers.GaloisAction"]
+    m3["Statements"]
+    m4["ClosureEmbedding"]
+    m5["ClassExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupTowers.Defs](SurfaceGroupTowers/Defs.lean) · [SurfaceGroupTowers.GaloisAction](SurfaceGroupTowers/GaloisAction.lean) · [SurfaceGroupTowers.GaloisAction](../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/SurfaceGroupTowers/GaloisAction.lean) · [GenusZero.Statements](../GenusZero/Statements.lean) · [SurfaceGroupTowers.ClosureEmbedding](SurfaceGroupTowers/ClosureEmbedding.lean) · [RatioField.ClassExtension](RatioField/ClassExtension.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupIsomorphisms | 5 | [CurveTower/TowerFromActions](CurveTower/TowerFromActions.lean) → [CompleteCurves/TowerTransport](../CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) |
 | NodalSurfaceGroups | 4 | [NoNode/Forms](NoNode/Forms.lean) → [NodeTowers/TwoForms](../NodalSurfaceGroups/NodeTowers/TwoForms.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 3 | [NoNode/Statement](NoNode/Statement.lean) → [Converse/ProPGroupOfCurve](../ProfiniteSurfaceGroupLocalTheorem/Converse/ProPGroupOfCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

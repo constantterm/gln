@@ -16,17 +16,59 @@ One exit from this directory is [Iteration](Iteration.lean), imported by [Automo
 
 [SeriesDivisibility/Iteration](Iteration.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iteration.lean](Iteration.lean#L4) at line 4
+## Statement of `divX`
 
-~~~lean
-theorem ArtinGalois.CyclotomicTiltDescent.iter178b_holds : ArtinGalois.CyclotomicTiltDescent.Iter178b := by
-~~~
+In this directory, [SeriesDivisibility.KernelStep](KernelStep.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitDifference.lean](SplitDifference.lean#L8) at line 8
+- $\lbrace z : \mathsf{Fl} \thinspace p \rbrace$
 
-~~~lean
-theorem deltaE2 (hS : SplitS2 (p := p)) (hT : GammaSubOneOrderStep (p := p)) (hθ : Theta178 (p := p)) : TwistedGammaSubOneBound (p := p) := by
-~~~
+- $( \mathsf{hz} : \mathsf{IsZeta} \thinspace z )$
+
+- $\lbrace R : \mathbb{Z} \to \mathsf{Fl} \thinspace p \rbrace$
+
+- $( \mathsf{hR} : \mathbf{N1} \thinspace z \thinspace R )$
+
+- $( \mathsf{h1} : \mathbf{N2} \thinspace z \thinspace 1 \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `IsFixedFieldSeries`, $\mathbf{N2}$ denotes `VarpiPowDvdCoeff`, $\mathbf{N3}$ denotes `completedCircleMulXPow`.
+
+The conclusion is
+
+$$
+\exists S , \mathbf{N1} \thinspace z \thinspace S \land \mathbf{N3} \thinspace z \thinspace 1 \thinspace S = R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divX
+    {z : Fl p}
+    (hz : IsZeta z)
+    {R : ℤ → Fl p}
+    (hR : IsFixedFieldSeries z R)
+    (h1 : VarpiPowDvdCoeff z 1 R) :
+    ∃ S, IsFixedFieldSeries z S ∧ completedCircleMulXPow z 1 S = R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearCombination"]
+    m1["KernelStep"]
+    m2["CoordinateSplitting"]
+    m3["SplitDifference"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CoefficientLifting.LinearCombination](../CoefficientLifting/LinearCombination.lean) · [SeriesDivisibility.KernelStep](KernelStep.lean) · [FrobeniusAnnulus.CoordinateSplitting](../FrobeniusAnnulus/CoordinateSplitting.lean) · [SeriesDivisibility.SplitDifference](SplitDifference.lean)
 
 ## Files here
 
@@ -54,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SeriesDivisibility/Iteration](Iteration.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

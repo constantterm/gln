@@ -16,17 +16,45 @@ One exit from this directory is [FromCohomology](FromCohomology.lean), imported 
 
 [TensorProduct/FromCohomology](FromCohomology.lean) → [Conjugates/FinitePart](../../../../Reciprocity/LocalLanglands/Conjugates/FinitePart.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromCohomology.lean](FromCohomology.lean#L171) at line 171
+## Statement of `fromEt`
 
-~~~lean
-theorem coreFromCoh (h : UnitarySimilitudeShimura.HasCoh) : Core := TensorProductFromCohomology.core_of_hasCoh h
-~~~
+In this directory, [TensorProduct.FromEtaleCohomology](FromEtaleCohomology.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $( e : \mathsf{EtCoh} )$
 
-~~~lean
-theorem coreAll : Core := coreFromCoh (hasCoh etCoh)
-~~~
+The conclusion is
+
+$$
+( \mathsf{MaassForm} . \mathsf{Selberg} \land \mathsf{MaassForm} . \mathsf{Ramanujan} ) \land \mathsf{MaassForm} . \mathsf{SelbergMod} \land \mathsf{MaassForm} . \mathsf{RamanujanMod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fromEt
+    (e : EtCoh) :
+    (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromCohomology"]
+    m1["FromEtaleCohomology"]
+    m2["Crystalline<br/>Comparison.Main"]
+    m3["TensorProduct.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TensorProduct.FromCohomology](FromCohomology.lean) · [TensorProduct.FromEtaleCohomology](FromEtaleCohomology.lean) · [CrystallineComparison.Main](../../PadicHodgeTheory/CrystallineComparison/Main.lean) · [TensorProduct.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 5 | [TensorProduct/CoreHypotheses](CoreHypotheses.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) |
 | GaloisRepresentations | 5 | [TensorProduct/FromCohomology](FromCohomology.lean) → [ConjugateSelfDual/LimitRepresentation](../../GaloisRepresentations/ConjugateSelfDual/LimitRepresentation.lean) |
 | LFunctions | 5 | [TensorProduct/FromCohomology](FromCohomology.lean) → [Asai/DualsAndTwists](../../LFunctions/Asai/DualsAndTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

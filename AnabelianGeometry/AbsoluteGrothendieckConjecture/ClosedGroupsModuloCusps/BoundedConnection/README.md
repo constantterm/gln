@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [BoundedConnection/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `boundedSeminorm_sub_le`
 
-~~~lean
-theorem boundedConnection_holds (p : ℕ) [Fact p.Prime] : RowsToColumnsTransfer p := by
-~~~
+In this directory, [BoundedConnection.Seminorms](Seminorms.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvectorBasis.lean](EigenvectorBasis.lean#L7) at line 7
+- $( H : \mathbf{N1} \thinspace \Psi \thinspace N \thinspace \mathsf{la} \thinspace \nu )$
 
-~~~lean
-theorem bounded_connection_eigenbasis_holds : C3_Cut := by
-~~~
+- $( v \thinspace w : V )$
+
+Here $\mathbf{N1}$ denotes `boundedOperatorSeminorm`.
+
+The conclusion is
+
+$$
+\nu \thinspace ( v - w ) \le \nu \thinspace v + \nu \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundedSeminorm_sub_le
+    (H : boundedOperatorSeminorm Ψ N la ν)
+    (v w : V) :
+    ν (v - w) ≤ ν v + ν w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Seminorms"]
+    m1["EigenvectorBasis"]
+    m2["ClassTheorems"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BoundedConnection.Seminorms](Seminorms.lean) · [BoundedConnection.EigenvectorBasis](EigenvectorBasis.lean) · [ClosedGroupsModuloCusps.ClassTheorems](../ClassTheorems.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassTheorems.lean | 2 | [BoundedConnection/EigenvectorBasis](EigenvectorBasis.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
 | EigenvectorExpansion | 1 | [BoundedConnection/Main](Main.lean) → [EigenvectorExpansion/Main](../EigenvectorExpansion/Main.lean) |
 | FiniteGeneration | 1 | [BoundedConnection/Main](Main.lean) → [FiniteGeneration/PrincipalIdealRing](../FiniteGeneration/PrincipalIdealRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

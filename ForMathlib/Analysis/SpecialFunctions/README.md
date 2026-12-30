@@ -16,17 +16,47 @@ One exit from this directory is [GammaBounds](GammaBounds.lean), imported by [Nu
 
 [SpecialFunctions/GammaBounds](GammaBounds.lean) → [RayClassFields/LFunction](../../NumberTheory/RayClassFields/LFunction.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GammaBounds.lean](GammaBounds.lean#L266) at line 266
+## Statement of `expTwoPiI_add`
 
-~~~lean
-theorem inv_Gammaℂ_eq_mul_inv_Gammaℂ_add_one (s : ℂ) : (Gammaℂ s)⁻¹ = s * ((Gammaℂ (s + 1))⁻¹ / (2 * π)) := by
-~~~
+In this directory, [SpecialFunctions.ExpTwoPiI](ExpTwoPiI.lean#L13) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpTwoPiI.lean](ExpTwoPiI.lean#L48) at line 48
+- $( x \thinspace y : \mathbb{C} )$
 
-~~~lean
-lemma integral_exp_two_pi_I_intCast (k : ℤ) (N : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{expTwoPiI} \thinspace ( x + y ) = \mathsf{expTwoPiI} \thinspace x \cdot \mathsf{expTwoPiI} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma expTwoPiI_add
+    (x y : ℂ) :
+    expTwoPiI (x + y) = expTwoPiI x * expTwoPiI y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpTwoPiI"]
+    m1["InverseDifferent"]
+    m2["LatticePoissonSummation"]
+    m3["Poisson"]
+    m4["RootNumber"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[SpecialFunctions.ExpTwoPiI](ExpTwoPiI.lean) · [NumberField.InverseDifferent](../../NumberTheory/NumberField/InverseDifferent.lean) · [Fourier.LatticePoissonSummation](../Fourier/LatticePoissonSummation.lean) · [Theta.Poisson](../../NumberTheory/HeckeLFunction/Theta/Poisson.lean) · [HeckeCharacter.RootNumber](../../NumberTheory/HeckeCharacter/RootNumber.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberTheory | 3 | [SpecialFunctions/GammaBounds](GammaBounds.lean) → [RayClassFields/LFunction](../../NumberTheory/RayClassFields/LFunction.lean) |
 | Fourier | 1 | [SpecialFunctions/ExpTwoPiI](ExpTwoPiI.lean) → [Fourier/LatticePoissonSummation](../Fourier/LatticePoissonSummation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

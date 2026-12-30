@@ -16,17 +16,49 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [Line
 
 [BaseChangeMap/Comparison](Comparison.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L7) at line 7
+## Statement of `esymm0`
 
-~~~lean
-theorem ArtinGalois.Fam.ShiftedDatumTransfer.qCmp_holds : ArtinGalois.Fam.ShiftedDatumTransfer.FamilyAtLargerSetComparison := by
-~~~
+In this directory, [BaseChangeMap.ClassicalPointInjectivity](ClassicalPointInjectivity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FractionField.lean](FractionField.lean#L23) at line 23
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentHeckeAlgebra.pFrac_holds : ArtinGalois.Fam.CyclicDescentHeckeAlgebra.BaseChangeMapFractionField := by
-~~~
+The conclusion is
+
+$$
+s . \mathsf{esymm} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm0
+    (s : Multiset ℂ) :
+    s.esymm 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeArgument"]
+    m1["ClassicalPoint<br/>Injectivity"]
+    m2["SatakeParameters"]
+    m3["InvariantForms"]
+    m4["FractionField"]
+    m5["SameSatakeParameters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChangeMap.DegreeArgument](DegreeArgument.lean) · [BaseChangeMap.ClassicalPointInjectivity](ClassicalPointInjectivity.lean) · [CyclicDescent.SatakeParameters](../../AutomorphicForms/CyclicDescent/SatakeParameters.lean) · [FormBaseChange.InvariantForms](../FormBaseChange/InvariantForms.lean) · [BaseChangeMap.FractionField](FractionField.lean) · [HidaPoints.SameSatakeParameters](../HidaPoints/SameSatakeParameters.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [BaseChangeMap/Comparison](Comparison.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | HidaPoints | 1 | [BaseChangeMap/ClassicalPointInjectivity](ClassicalPointInjectivity.lean) → [HidaPoints/SameSatakeParameters](../HidaPoints/SameSatakeParameters.lean) |
 | Statements | 1 | [BaseChangeMap/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

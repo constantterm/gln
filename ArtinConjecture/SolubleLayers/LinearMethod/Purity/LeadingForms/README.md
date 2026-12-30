@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientArcs](CoefficientArcs.lean), importe
 
 [LeadingForms/CoefficientArcs](CoefficientArcs.lean) → [Model/Gaussian](../Model/Gaussian.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientArcs.lean](CoefficientArcs.lean#L8) at line 8
+## Statement of `all_up`
 
-~~~lean
-theorem exists_corners (f : E.Fld L) (t : E.Thru χ) (r : E.Reps L w) (sp : ∀ i, (w i).φ ∈ L) {x} (hx : Inv L x) : ∃ A, E.IsLead L χ w x A ∧
-~~~
+In this directory, [LeadingForms.BlocksWithLines](BlocksWithLines.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace P : \Gamma \to \mathsf{Prop} \rbrace$
 
-~~~lean
-structure Site (Z : Sys p C) (ι : Type) where
-~~~
+The conclusion is
+
+$$
+( \forall l \in \mathsf{up} \thinspace M , P \thinspace l ) \leftrightarrow \forall m \in M , P \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_up
+    {P : Γ → Prop} :
+    (∀ l ∈ up M, P l) ↔ ∀ m ∈ M, P m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["BlocksWithLines"]
+    m2["PolynomialWitnesses"]
+    m3["LinesDefs"]
+    m4["Tower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LeadingForms.Order](Order.lean) · [LeadingForms.BlocksWithLines](BlocksWithLines.lean) · [GenericTwist.PolynomialWitnesses](../GenericTwist/PolynomialWitnesses.lean) · [Purity.LinesDefs](../LinesDefs.lean) · [LeadingForms.Tower](Tower.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [LeadingForms/GeneralTwist](GeneralTwist.lean) → [Purity/Main](../Main.lean) |
 | Model | 1 | [LeadingForms/CoefficientArcs](CoefficientArcs.lean) → [Model/Gaussian](../Model/Gaussian.lean) |
 | SliceTransfer | 1 | [LeadingForms/Defs](Defs.lean) → [SliceTransfer/Defs](../SliceTransfer/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

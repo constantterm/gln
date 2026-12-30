@@ -16,17 +16,50 @@ One exit from this directory is [Spherical/Pieri](Spherical/Pieri.lean), importe
 
 [Spherical/Pieri](Spherical/Pieri.lean) → [UnramifiedCorrespondence/Part04](../Assembly/UnramifiedCorrespondence/Part04.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spherical/Pieri.lean](Spherical/Pieri.lean#L59) at line 59
+## Statement of `kr_comp_eq_map_kr`
 
-~~~lean
-theorem pieri_holds : Pieri := by
-~~~
+In this subtree, [HeckeKernels.Products](HeckeKernels/Products.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spherical/ZetaMoebius.lean](Spherical/ZetaMoebius.lean#L107) at line 107
+- $( l )$
 
-~~~lean
-theorem zMu_holds : ZMu := by
-~~~
+- $( \Phi : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k \to \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\forall u , \mathsf{kr} \thinspace l \thinspace ( j \thinspace \circ \Phi ) \thinspace u = j \thinspace ( \mathsf{kr} \thinspace l \thinspace \Phi \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kr_comp_eq_map_kr
+    (l)
+    (Φ : Fam ka K k → Om) :
+    ∀ u, kr l (j ∘ Φ) u = j (kr l Φ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumsInFreeVariables"]
+    m1["Products"]
+    m2["Part02"]
+    m3["Part03"]
+    m4["PolarDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BaseChange.SumsInFreeVariables](../Statements/BaseChange/SumsInFreeVariables.lean) · [HeckeKernels.Products](HeckeKernels/Products.lean) · [BaseChange.Part02](../Assembly/BaseChange/Part02.lean) · [BaseChange.Part03](../Assembly/BaseChange/Part03.lean) · [ConstantExtension.PolarDivisor](../Curves/ConstantExtension/PolarDivisor.lean)
 
 ## Subdirectories
 
@@ -60,5 +93,3 @@ theorem zMu_holds : ZMu := by
 | AutomorphicForms | 4 | [Eigenforms/MassByDegree](Eigenforms/MassByDegree.lean) → [Twists/AdjointHeckeOperator](../AutomorphicForms/Twists/AdjointHeckeOperator.lean) |
 | PadicGroups | 2 | [Spherical/Pieri](Spherical/Pieri.lean) → [GeneralLinear/PieriRecursion](../PadicGroups/GeneralLinear/PieriRecursion.lean) |
 | HarmonicAnalysis | 1 | [HeckeRelations/Dimension](HeckeRelations/Dimension.lean) → [AdelicFourier/ElementaryDivisors](../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

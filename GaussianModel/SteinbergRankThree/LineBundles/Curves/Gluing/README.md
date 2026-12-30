@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/RankFunct
 
 [Gluing/Main](Main.lean) → [RankFunctions/Main](../RankFunctions/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `exists_onto`
 
-~~~lean
-theorem Factor.exists_state (F : Factor M C) (R : Type u) [Ring R] [Length R] : ∃ ρ : State M R 2, ∀ P : NefGradedModule M R, P.Good →
-~~~
+In this directory, [Gluing.DefinableSubmodules](DefinableSubmodules.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubmoduleLattice.lean](SubmoduleLattice.lean#L61) at line 61
+- $( \delta : \mathsf{eff} \thinspace F )$
 
-~~~lean
-theorem comap_map : (A.map u).comap u = A ⊔ comap u ⊥ := by ext1; ext1; simp [Submodule.comap_map_eq]
-~~~
+- $( A : P . \mathsf{Sub} )$
+
+The conclusion is
+
+$$
+\exists B \le A , \mathsf{Onto} \thinspace \delta \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_onto
+    (δ : eff F)
+    (A : P.Sub) :
+    ∃ B ≤ A, Onto δ A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Formulas"]
+    m1["DefinableSubmodules"]
+    m2["EulerCharacteristics"]
+    m3["Measures"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Curves.Formulas](../Formulas.lean) · [Gluing.DefinableSubmodules](DefinableSubmodules.lean) · [Gluing.EulerCharacteristics](EulerCharacteristics.lean) · [Gluing.Measures](Measures.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatModuleNumbers | 1 | [Gluing/Main](Main.lean) → [FlatModuleNumbers/QuotientCocycle](../FlatModuleNumbers/QuotientCocycle.lean) |
 | Formulas.lean | 1 | [Gluing/SubmoduleLattice](SubmoduleLattice.lean) → [Curves/Formulas](../Formulas.lean) |
 | RankFunctions | 1 | [Gluing/Main](Main.lean) → [RankFunctions/Main](../RankFunctions/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

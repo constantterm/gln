@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CrystallineBound/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `dE_symm_apply_eq_swap`
 
-~~~lean
-theorem ArtinGalois.Sel.crisBound_holds : ArtinGalois.Sel.CrisBound := by
-~~~
+In this directory, [CrystallineBound.BlockMatrices](BlockMatrices.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralCocycles.lean](IntegralCocycles.lean#L92) at line 92
+- $( v : \mathsf{Fin} \thinspace 2 \to A )$
 
-~~~lean
-theorem QQ_cut_coboundary (E : Cf p) (δ : Qb) (r₀ : Rep p (OE E)) (H : Subgroup G) (hδ : ∀ g ∈ H, g δ = δ)
-~~~
+The conclusion is
+
+$$
+( \mathsf{dE} \thinspace A ) . \mathsf{symm} \thinspace v = ( v \thinspace 1 , v \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dE_symm_apply_eq_swap
+    (v : Fin 2 → A) :
+    (dE A).symm v = (v 1, v 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RestrictionOfScalars"]
+    m1["BlockMatrices"]
+    m2["DualNumberCoefficients"]
+    m3["HodgeTateWeights"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CrystallineBound.RestrictionOfScalars](RestrictionOfScalars.lean) · [CrystallineBound.BlockMatrices](BlockMatrices.lean) · [CrystallineBound.DualNumberCoefficients](DualNumberCoefficients.lean) · [CrystallineBound.HodgeTateWeights](HodgeTateWeights.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CrystallineBound/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

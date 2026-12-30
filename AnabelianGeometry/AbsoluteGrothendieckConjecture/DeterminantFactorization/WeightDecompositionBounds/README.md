@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightDecompositionBounds/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `hi_x_out`
 
-~~~lean
-theorem hi_main : WeightOneFixedVector p := by
-~~~
+In this directory, [WeightDecompositionBounds.WeightOneBound](WeightOneBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransferSum.lean](TransferSum.lean#L35) at line 35
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem hi_m (hG : GalHyp p H0 F ρ) (V S : Subgroup F) [V.Normal] (hV : IsOpen (V : Set F))
-~~~
+- $( \varphi : V \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $\lbrace y : F \rbrace$
+
+- $( h : y \notin V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `hi_x`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace V \thinspace \varphi \thinspace y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_x_out
+    {V : Subgroup F}
+    (φ : V → ℂ_[p])
+    {y : F}
+    (h : y ∉ V) :
+    hi_x V φ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Saturation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Determinant<br/>Factorization.WeightDecompositionBounds.WeightOneBound"]
+    m2["Main"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.Determinant<br/>Factorization.WeightDecompositionBounds.WeightOneBound"]
+    m4["DerivativeBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightDecompositionBounds.Saturation](Saturation.lean) · [WeightDecompositionBounds.WeightOneBound](WeightOneBound.lean) · [WeightDecompositionBounds.Main](Main.lean) · [WeightDecompositionBounds.WeightOneBound](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/DeterminantFactorization/WeightDecompositionBounds/WeightOneBound.lean) · [FixedWeightOneVectors.DerivativeBound](../../ClosedSurfaceGroups/FixedWeightOneVectors/DerivativeBound.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [WeightDecompositionBounds/Saturation](Saturation.lean) → [FixedWeightOneVectors/AbelianisationCoordinates](../../ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean) |
 | CompleteCurvesLocalTheorem | 2 | [WeightDecompositionBounds/Saturation](Saturation.lean) → [FixedWeightOneVectors/AbelianisationCoordinates](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/FixedWeightOneVectors/AbelianisationCoordinates.lean) |
 | AssociativityTheorem.lean | 1 | [WeightDecompositionBounds/Main](Main.lean) → [DeterminantFactorization/AssociativityTheorem](../AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

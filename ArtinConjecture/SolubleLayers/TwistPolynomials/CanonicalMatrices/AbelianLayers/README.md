@@ -16,17 +16,49 @@ One exit from this directory is [Blocks](Blocks.lean), imported by [Slice/Expone
 
 [AbelianLayers/Blocks](Blocks.lean) → [Exponent/BlockRank](../../../LinearMethod/Slice/Exponent/BlockRank.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Blocks.lean](Blocks.lean#L72) at line 72
+## Statement of `omega_eq_one_or_mul_involution`
 
-~~~lean
-theorem Inv.coset [IsAlgClosed K] [Nontrivial ι] [Finite σ] (h : Inv G) (hf : Function.Surjective f)
-~~~
+In this directory, [AbelianLayers.Characters](Characters.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleLayer.lean](SingleLayer.lean#L231) at line 231
+- $( g )$
 
-~~~lean
-theorem exists_exp {G : Ker D C.Ω} (s : Solves C χ G L Q) {n : ℕ} [NeZero n] {τ : L.Gal} {y : L.Gal →* C.Oˣ}
-~~~
+The conclusion is
+
+$$
+\mathsf{omG} \thinspace C \thinspace L \thinspace g = 1 \lor \mathsf{omG} \thinspace C \thinspace L \thinspace ( g \cdot \mathsf{sg} \thinspace L ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem omega_eq_one_or_mul_involution
+    (g) :
+    omG C L g = 1 ∨ omG C L (g * sg L) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blocks"]
+    m1["Characters"]
+    m2["Frame"]
+    m3["ArtinFormalism"]
+    m4["SingleLayer"]
+    m5["AuxiliaryCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianLayers.Blocks](Blocks.lean) · [AbelianLayers.Characters](Characters.lean) · [StrictSystems.Frame](../../../FittingIdeals/StrictSystems/Frame.lean) · [TwistPolynomials.ArtinFormalism](../../ArtinFormalism.lean) · [AbelianLayers.SingleLayer](SingleLayer.lean) · [AbelianLayers.AuxiliaryCharacter](AuxiliaryCharacter.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 3 | [AbelianLayers/Blocks](Blocks.lean) → [Exponent/BlockRank](../../../LinearMethod/Slice/Exponent/BlockRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

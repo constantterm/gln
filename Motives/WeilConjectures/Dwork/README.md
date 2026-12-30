@@ -16,17 +16,47 @@ One exit from this directory is [FrobeniusEigenvalues](FrobeniusEigenvalues.lean
 
 [Dwork/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FrobeniusEigenvalues.lean](FrobeniusEigenvalues.lean#L135) at line 135
+## Statement of `le_size`
 
-~~~lean
-theorem exists_frobenius [Finite F] : ∃ 𝓗 𝓗' : Rules F 𝕋 (lefschetz ℂ F), 𝓗.Frobenius 𝓗' := by
-~~~
+In this directory, [Dwork.Series](Series.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowestDegree.lean](LowestDegree.lean#L126) at line 126
+- $( v : \sigma )$
 
-~~~lean
-theorem eigenvalues_sum_ne_zero (hx : L.eigenvalues 𝔸.box G 𝔸 x ≠ 0) :
-~~~
+The conclusion is
+
+$$
+- a \thinspace v \le ( \mathsf{size} \thinspace a ) . 1 \land a \thinspace v \le ( \mathsf{size} \thinspace a ) . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_size
+    (v : σ) :
+    -a v ≤ (size a).1 ∧ a v ≤ (size a).2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["Complex"]
+    m2["Robba"]
+    m3["Support"]
+    m4["Lifting"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Dwork.Series](Series.lean) · [Dwork.Complex](Complex.lean) · [Dwork.Robba](Robba.lean) · [Dwork.Support](Support.lean) · [Dwork.Lifting](Lifting.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Dwork/FrobeniusEigenvalues](FrobeniusEigenvalues.lean) → [DelignePurity/ZetaRiemannHypothesis](../../../Reciprocity/AllWeights/EtaleCohomology/DelignePurity/ZetaRiemannHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

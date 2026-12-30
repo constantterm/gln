@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaPullback/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_eq_algebraMap_of_valuation_eq_one₂`
 
-~~~lean
-theorem thetaPullback_of (hS3 : S3) (hPs : ThetaFunctionFourthStatement) (hS0d : S0d) (hS0b : S0b) (hDv : Dv) (hC0 : C0) (hQz : QuadraticProductRelation) :
-~~~
+In this directory, [ThetaPullback.UnitsAreConstants](UnitsAreConstants.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoveringRationality.lean](CoveringRationality.lean#L48) at line 48
+- $( \mathsf{hF} : B . \mathsf{IsFunField} \thinspace \Omega \thinspace C . F )$
 
-~~~lean
-theorem thetaRatiosStableUpToConstant_of_separate (hsep : ThetaSectionsSeparateJacobian) (hS0b : S0b) (hC0 : C0) (hQz : QuadraticProductRelation) : ThetaRatiosStableUpToConstant := by
-~~~
+- $\lbrace G : C . F \rbrace$
+
+$$
+( h : \forall V : C . \mathsf{CurvePlace}_{2} , V . 1 . \mathsf{valuation} \thinspace G = 1 )
+$$
+
+The conclusion is
+
+$$
+\exists \kappa : \Omega , G = \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_algebraMap_of_valuation_eq_one₂
+    (hF : B.IsFunField Ω C.F)
+    {G : C.F}
+    (h : ∀ V : C.CurvePlace₂, V.1.valuation G = 1) :
+    ∃ κ : Ω, G = algebraMap Ω C.F κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualConstantTerms"]
+    m1["UnitsAreConstants"]
+    m2["LocalConditionProduct"]
+    m3["ClassUniqueness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaPullback.EqualConstantTerms](EqualConstantTerms.lean) · [ThetaPullback.UnitsAreConstants](UnitsAreConstants.lean) · [ThetaPullback.LocalConditionProduct](LocalConditionProduct.lean) · [ThetaDivisorClass.ClassUniqueness](../ThetaDivisorClass/ClassUniqueness.lean)
 
 ## Files here
 
@@ -87,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaDivisorClass | 5 | [ThetaPullback/AdditivityInPointMain](AdditivityInPointMain.lean) → [ThetaDivisorClass/Degree](../ThetaDivisorClass/Degree.lean) |
 | KummerPairing | 4 | [ThetaPullback/AdditivityInPoint](AdditivityInPoint.lean) → [KummerPairing/KummerValueFixed](../KummerPairing/KummerValueFixed.lean) |
 | CartierGenerators | 2 | [ThetaPullback/TrivialDivisor](TrivialDivisor.lean) → [CartierGenerators/AutomorphyFactorRational](../CartierGenerators/AutomorphyFactorRational.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

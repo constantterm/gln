@@ -16,17 +16,45 @@ One exit from this directory is [HahnBanach](HahnBanach.lean), imported by [Oper
 
 [PadicKroneckerClass/HahnBanach](HahnBanach.lean) → [GammaKernelPassage/Passage](../../../../AllFieldsProofs/Operators/GammaKernelPassage/Passage.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HahnBanach.lean](HahnBanach.lean#L106) at line 106
+## Statement of `isCompact_trans`
 
-~~~lean
-theorem norm_le_of_forall {r : ℝ} (hr : 0 ≤ r) (h : ∀ a : ℂ_[p], r ≤ ‖a‖ → ‖x‖ ≤ ‖a‖) : ‖x‖ ≤ r := by
-~~~
+In this directory, [PadicKroneckerClass.Boundary](Boundary.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Refinement.lean](Refinement.lean#L142) at line 142
+- $( h : S . \mathsf{Good} \thinspace X )$
 
-~~~lean
-theorem IsLoc.of_symbol {L} (hL : IsLoc X U T d L) (f : I' → I) (C : Cov X S (fun i => U (f i)) Z) (hU : ∀ i, ST X S (U i))
-~~~
+The conclusion is
+
+$$
+\exists C , \mathsf{IsCompact} \thinspace C \land S . \mathsf{trans} \subseteq C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCompact_trans
+    (h : S.Good X) :
+    ∃ C, IsCompact C ∧ S.trans ⊆ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CechChains"]
+    m1["Boundary"]
+    m2["Adele"]
+    m3["Refinement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PadicKroneckerClass.CechChains](CechChains.lean) · [PadicKroneckerClass.Boundary](Boundary.lean) · [KroneckerCocycle.Adele](../Adele.lean) · [PadicKroneckerClass.Refinement](Refinement.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [PadicKroneckerClass/HahnBanach](HahnBanach.lean) → [GammaKernelPassage/Passage](../../../../AllFieldsProofs/Operators/GammaKernelPassage/Passage.lean) |
 | PadicKroneckerClass.lean | 1 | [PadicKroneckerClass/Refinement](Refinement.lean) → [KroneckerCocycle/PadicKroneckerClass](../PadicKroneckerClass.lean) |
 | TowerCechCohomology | 1 | [PadicKroneckerClass/HahnBanach](HahnBanach.lean) → [TowerCechCohomology/TubeDescent](../TowerCechCohomology/TubeDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

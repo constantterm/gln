@@ -16,17 +16,47 @@ One exit from this directory is [DerivativeConjugation](DerivativeConjugation.le
 
 [AlgebraicRepresentations/DerivativeConjugation](DerivativeConjugation.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DerivativeConjugation.lean](DerivativeConjugation.lean#L102) at line 102
+## Statement of `gE_zero`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.derivativeConj_holds : ArtinAllFieldsProofs.P3_11.DerivativeConj := by
-~~~
+In this directory, [AlgebraicRepresentations.DerivativeBracket](DerivativeBracket.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivativeHighestVector.lean](DerivativeHighestVector.lean#L111) at line 111
+- $( k \thinspace l : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.derivativeHighestWeightVector_holds : ArtinAllFieldsProofs.P3_11.DerivativeHighestWeightVector := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gE} \thinspace k \thinspace l \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gE_zero
+    (k l : Fin n) :
+    gE k l 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeDefs"]
+    m1["DerivativeBracket"]
+    m2["BalancedEigensystem"]
+    m3["PrincipalLevel"]
+    m4["DerivativeConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AlgebraicRepresentations.DerivativeDefs](DerivativeDefs.lean) · [AlgebraicRepresentations.DerivativeBracket](DerivativeBracket.lean) · [Classicality.BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) · [PrincipalSeriesHomology.PrincipalLevel](../../../AllFields/EveryField/PatchedComplexes/CuspForms/PrincipalSeriesHomology/PrincipalLevel.lean) · [AlgebraicRepresentations.DerivativeConjugation](DerivativeConjugation.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 14 | [AlgebraicRepresentations/CompleteReducibility](CompleteReducibility.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) |
 | LieTheory | 4 | [AlgebraicRepresentations/DerivativeConjugation](DerivativeConjugation.lean) → [KoszulComplexModel/LeviDerivative](../../LieTheory/KoszulComplexModel/LeviDerivative.lean) |
 | AutomorphicForms | 1 | [AlgebraicRepresentations/OuterTensorDecompositionStatement](OuterTensorDecompositionStatement.lean) → [BalancedParabolicStep/LeviOccurrenceStatement](../../AutomorphicForms/BalancedParabolicStep/LeviOccurrenceStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

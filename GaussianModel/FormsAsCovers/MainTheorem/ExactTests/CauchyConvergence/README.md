@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [CauchyConvergence/Main](Main.lean) → [ExactTests/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L112) at line 112
+## Statement of `Ratios.unique`
 
-~~~lean
-theorem Stock.isCauchy {q N z W t l F Z τ Z' V' π r Det full} (h : Stock κ m q z V W ζ t l F Z τ Z' V' π) (leaf : Leaf (True.wider F) Z τ V' (W ∘ down) π N m r Det full)
-~~~
+In this directory, [CauchyConvergence.SlopeBound](SlopeBound.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlopeBound.lean](SlopeBound.lean#L145) at line 145
+- $( h : \mathsf{Ratios} \thinspace \pi \thinspace E \thinspace v \thinspace U \thinspace \gamma \thinspace \varphi )$
 
-~~~lean
-theorem exists_slants {κ} {ζ : ℕ → _} (ice : ∀ j, ∃ l ≥ j, IsFrozen l V W D π (Freezes (m := m) leaf.A leaf.ω) (ζ j)) (pε : 0 < ε) :
-~~~
+- $( k : \mathsf{Ratios} \thinspace \pi \thinspace E \thinspace v \thinspace U \thinspace \gamma^{\prime} \thinspace \varphi^{\prime} )$
+
+The conclusion is
+
+$$
+\gamma = \gamma^{\prime} \land \varphi = \varphi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ratios.unique
+    (h : Ratios π E v U γ φ)
+    (k : Ratios π E v U γ' φ') :
+    γ = γ' ∧ φ = φ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedRatios"]
+    m1["SlopeBound"]
+    m2["FixedWeights"]
+    m3["LeafForms"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CauchyConvergence.FixedRatios](FixedRatios.lean) · [CauchyConvergence.SlopeBound](SlopeBound.lean) · [CauchyConvergence.FixedWeights](FixedWeights.lean) · [ExactTests.LeafForms](../LeafForms.lean) · [CauchyConvergence.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarBound | 1 | [CauchyConvergence/Main](Main.lean) → [Thickening/LabelLimit](../../FarBound/Local/Subquotient/Thickening/LabelLimit.lean) |
 | Main.lean | 1 | [CauchyConvergence/Main](Main.lean) → [ExactTests/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

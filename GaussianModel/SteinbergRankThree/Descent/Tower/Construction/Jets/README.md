@@ -16,17 +16,49 @@ One exit from this directory is [EntropyBound](EntropyBound.lean), imported by [
 
 [Jets/EntropyBound](EntropyBound.lean) → [Factor/Main](../Existence/Sections/Factor/Main.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EntropyBound.lean](EntropyBound.lean#L9) at line 9
+## Statement of `line_map`
 
-~~~lean
-theorem hull_le (h : O.Small B) (t : Tendsto u (hyperfilter ℕ) atTop) (p : (K.scaled u).Rational P) (v : O.variation B u P ≤ ε) (e : 0 < ε)
-~~~
+In this directory, [Jets.FatPointBaseChange](FatPointBaseChange.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FatPointExistence.lean](FatPointExistence.lean#L126) at line 126
+- $( x : ( K . \mathsf{scaled} \thinspace u ) . \mathsf{Line} \thinspace X )$
 
-~~~lean
-theorem exists_movingFatPoint_line_serves {X P : α → ℕ → Sys (Fun K.k)} (x : ∀ j, (K.scaled u).Line (X j)) (p : ∀ j, (K.scaled u).Rational (P j))
-~~~
+The conclusion is
+
+$$
+( T . \mathsf{map} \thinspace f ) . \mathsf{Line} \thinspace ( \mathsf{seq} \thinspace f \thinspace X ) \leftrightarrow T . \mathsf{Line} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line_map
+    (x : (K.scaled u).Line X) :
+    (T.map f).Line (seq f X) ↔ T.Line X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealSectionCount"]
+    m1["FatPointBaseChange"]
+    m2["BaseChange"]
+    m3["FatPointExistence"]
+    m4["ErrorTransfer"]
+    m5["ConstantQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Jets.IdealSectionCount](IdealSectionCount.lean) · [Jets.FatPointBaseChange](FatPointBaseChange.lean) · [Jets.BaseChange](../../../../../RankTwo/Multipliers/Jets/BaseChange.lean) · [Jets.FatPointExistence](FatPointExistence.lean) · [Jets.ErrorTransfer](ErrorTransfer.lean) · [Taylor.ConstantQuotient](Taylor/ConstantQuotient.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetTails | 1 | [Jets/LineBundleJets](LineBundleJets.lean) → [JetTails/FatPointDegree](../JetTails/FatPointDegree.lean) |
 | SectionDescent | 1 | [Jets/FatPointExistence](FatPointExistence.lean) → [SectionDescent/Descent](../SectionDescent/Descent.lean) |
 | Tails | 1 | [Taylor/ConstantQuotient](Taylor/ConstantQuotient.lean) → [Tails/Rigidity](../../Tails/Rigidity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

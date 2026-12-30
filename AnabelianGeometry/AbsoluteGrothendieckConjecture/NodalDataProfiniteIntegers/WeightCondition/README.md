@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightCondition/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `covering_leg_of_image_leg`
 
-~~~lean
-theorem graphGivesLevelTrees_of_covering (hCon : Con_Cut) (hCov : Cov_Cut) (hCpl : Cpl_Cut p) (hSt : Stab_Cut p) : SpecialCaseStatement p := by
-~~~
+In this directory, [WeightCondition.CoveringFlagsCusps](CoveringFlagsCusps.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPExtensionOfCovering.lean](ProPExtensionOfCovering.lean#L21) at line 21
+- $( \mathsf{hC} : \mathsf{Cov} \thinspace G \thinspace N \thinspace S \thinspace A \thinspace \mathsf{pv} \thinspace \mathsf{fv} \thinspace \mathsf{pb} \thinspace \mathsf{fb} )$
 
-~~~lean
-theorem exists_proP_extension_of_covering (hSt : Stab_Cut p) (hp : p ≠ 2) {g : ℕ} {α β : Fin g → π.ker} {x : Fin n → π.ker} (H : IsAffineMarkedExtension p π α β x)
-~~~
+- $\lbrace b : \mathsf{GraphFlag} \thinspace k^{\prime} \thinspace n^{\prime} \rbrace$
+
+- $\lbrace j : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( h : \mathsf{pb} \thinspace b = \mathsf{Sum} . \mathsf{inr} \thinspace j )$
+
+The conclusion is
+
+$$
+\exists j^{\prime} : \mathsf{Fin} \thinspace n^{\prime} , b = \mathsf{Sum} . \mathsf{inr} \thinspace j^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem covering_leg_of_image_leg
+    (hC : Cov G N S A pv fv pb fb)
+    {b : GraphFlag k' n'}
+    {j : Fin n}
+    (h : pb b = Sum.inr j) :
+    ∃ j' : Fin n', b = Sum.inr j'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupLevel"]
+    m1["CoveringFlagsCusps"]
+    m2["OpenSubgroupCusps"]
+    m3["IntermediateStatements"]
+    m4["ProPExtensionOfCovering"]
+    m5["CoveringVertexEdgeImages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCondition.SubgroupLevel](SubgroupLevel.lean) · [WeightCondition.CoveringFlagsCusps](CoveringFlagsCusps.lean) · [ProPQuotientSignature.OpenSubgroupCusps](../../ProfiniteSurfaceGroup/ProPQuotientSignature/OpenSubgroupCusps.lean) · [NodalDataProfiniteIntegers.IntermediateStatements](../IntermediateStatements.lean) · [WeightCondition.ProPExtensionOfCovering](ProPExtensionOfCovering.lean) · [WeightCondition.CoveringVertexEdgeImages](CoveringVertexEdgeImages.lean)
 
 ## Files here
 
@@ -67,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 4 | [WeightCondition/Main](Main.lean) → [MarkedExtension/Main](../../ClosedProfiniteNodal/MarkedExtension/Main.lean) |
 | Main.lean | 1 | [WeightCondition/Main](Main.lean) → [NodalDataProfiniteIntegers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [SmallSheets](SmallSheets.lean), imported by [Cu
 
 [LocalForms/SmallSheets](SmallSheets.lean) → [PadicSeriesOnSheets/ChangeOfCentre](../../PadicSeriesOnSheets/ChangeOfCentre.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallSheets.lean](SmallSheets.lean#L147) at line 147
+## Statement of `localForm_unique`
 
-~~~lean
-theorem l2_holds : L2 := fun _ _ X hp A t V _ _ _ _ _ h => ⟨fun _ _ _ _ => localForm_unique hp h, fun a _ _ _ k => l2_add hp h k a, fun _ _ _ k n s => ⟨l2_bd h.1 (norm_nonneg _) n, l2_lr hp h.2 k n s⟩, …
-~~~
+In this directory, [LocalForms.Uniqueness](Uniqueness.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniqueness.lean](Uniqueness.lean#L102) at line 102
+- $( \mathsf{hp} : p \ne 2 )$
 
-~~~lean
-theorem localForm_unique (hp : p ≠ 2) (h : A.Lo t V ρ b e c φ) (h' : A.Lo t V ρ' b' e c' φ') : c = c' ∧ φ = φ' := by
-~~~
+- $( h : A . \mathsf{Lo} \thinspace t \thinspace V \thinspace \rho \thinspace b \thinspace e \thinspace c \thinspace \varphi )$
+
+- $( h^{\prime} : A . \mathsf{Lo} \thinspace t \thinspace V \thinspace \rho^{\prime} \thinspace b^{\prime} \thinspace e \thinspace c^{\prime} \thinspace \varphi^{\prime} )$
+
+The conclusion is
+
+$$
+c = c^{\prime} \land \varphi = \varphi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localForm_unique
+    (hp : p ≠ 2)
+    (h : A.Lo t V ρ b e c φ)
+    (h' : A.Lo t V ρ' b' e c' φ') :
+    c = c' ∧ φ = φ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Uniqueness"]
+    m2["SmallSheets"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnitRoots.Main](../UnitRoots/Main.lean) · [LocalForms.Uniqueness](Uniqueness.lean) · [LocalForms.SmallSheets](SmallSheets.lean) · [TateAlgebra.Basic](../../PadicSeriesOnSheets/TateAlgebra/Basic.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Vertex | 2 | [LocalForms/SmallSheets](SmallSheets.lean) → [Vertex/Main](../Vertex/Main.lean) |
 | Forms | 1 | [LocalForms/SmallSheets](SmallSheets.lean) → [Forms/Main](../Forms/Main.lean) |
 | Lifting | 1 | [LocalForms/SmallSheets](SmallSheets.lean) → [Lifting/Main](../Lifting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

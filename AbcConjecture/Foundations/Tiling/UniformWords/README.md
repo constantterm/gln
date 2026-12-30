@@ -16,17 +16,45 @@ One exit from this directory is [InvariantLabelings](InvariantLabelings.lean), i
 
 [UniformWords/InvariantLabelings](InvariantLabelings.lean) → [Tiling/UniformTypes](../UniformTypes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantLabelings.lean](InvariantLabelings.lean#L89) at line 89
+## Statement of `mem_words`
 
-~~~lean
-theorem exists_frame {q : ℕ} (L : Fin (q + 1) → X → Z) (hL : ∀ m, Invariant G (L m))
-~~~
+In this directory, [UniformWords.TypeClassSizes](TypeClassSizes.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StepFunctionIntegral.lean](StepFunctionIntegral.lean#L10) at line 10
+- $\lbrace \omega : K \to A \rbrace$
 
-~~~lean
-theorem integral_Ioi_steps {f : ℝ → ℝ} {n : ℕ} (e : Fin (n + 1) → ℝ) (he : Monotone e) (c : Fin n → ℝ)
-~~~
+The conclusion is
+
+$$
+\omega \in \mathsf{words} \thinspace K \thinspace A \thinspace k \leftrightarrow \mathsf{IsUniform} \thinspace k \thinspace \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_words
+    {ω : K → A} :
+    ω ∈ words K A k ↔ IsUniform k ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TypeClassSizes"]
+    m2["UniformTypes"]
+    m3["EvenCover"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniformWords.Basic](Basic.lean) · [UniformWords.TypeClassSizes](TypeClassSizes.lean) · [Tiling.UniformTypes](../UniformTypes.lean) · [Tiling.EvenCover](../EvenCover.lean)
 
 ## Files here
 
@@ -46,5 +74,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniformTypes.lean | 3 | [UniformWords/InvariantLabelings](InvariantLabelings.lean) → [Tiling/UniformTypes](../UniformTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

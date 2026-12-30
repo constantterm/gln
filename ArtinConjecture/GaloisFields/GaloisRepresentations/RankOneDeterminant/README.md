@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [RankOneDeterminant/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `conj_exp_ofReal_mul_I`
 
-~~~lean
-theorem ArtinGalois.InducedDeterminant.nDetRk1_holds : ArtinGalois.InducedDeterminant.NDetRk1 := by
-~~~
+In this directory, [RankOneDeterminant.ExponentialParameters](ExponentialParameters.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexPlace.lean](ComplexPlace.lean#L29) at line 29
+- $( s : \mathbb{R} )$
 
-~~~lean
-theorem complex_place {χ' : (RamanujanSelberg.Ad K)ˣ →* Circle} {ι : RamanujanSelberg.Ad F →+* RamanujanSelberg.Ad K} (hS : LocalCorrespondence.LocalDataNonempty) (hι : AdeleInclusionCompatible ι)
-~~~
+The conclusion is
+
+$$
+( \mathsf{starRingEnd} \thinspace \mathbb{C} ) \thinspace ( \mathsf{exp} \thinspace ( \uparrow s \cdot I ) ) = \mathsf{exp} \thinspace ( \uparrow ( - s ) \cdot I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_exp_ofReal_mul_I
+    (s : ℝ) :
+    (starRingEnd ℂ) (exp (↑s * I)) = exp (↑(-s) * I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleInclusionComplex"]
+    m1["ExponentialParameters"]
+    m2["RealSigns"]
+    m3["RealPlace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankOneDeterminant.AdeleInclusionComplex](AdeleInclusionComplex.lean) · [RankOneDeterminant.ExponentialParameters](ExponentialParameters.lean) · [RankOneDeterminant.RealSigns](RealSigns.lean) · [RankOneDeterminant.RealPlace](RealPlace.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [RankOneDeterminant/Main](Main.lean) → [NearEquivalence/Hypotheses](../../AutomorphicForms/NearEquivalence/Hypotheses.lean) |
 | LFunctions | 1 | [RankOneDeterminant/Main](Main.lean) → [ArchimedeanParameters/Hypotheses](../../LFunctions/ArchimedeanParameters/Hypotheses.lean) |
 | SolubleLayers | 1 | [RankOneDeterminant/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

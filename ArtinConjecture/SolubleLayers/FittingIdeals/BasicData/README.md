@@ -16,17 +16,50 @@ One exit from this directory is [LocalRank](LocalRank.lean), imported by [Solubl
 
 [BasicData/LocalRank](LocalRank.lean) → [LinearMethod/LimitFieldLemmas](../../LinearMethod/LimitFieldLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalRank.lean](LocalRank.lean#L40) at line 40
+## Statement of `Abelian.exists_rot`
 
-~~~lean
-theorem local_rank (hw : w ∈ pPlaces p) {n : ℕ} (hn : n ≤ 2 * p) :
-~~~
+In this directory, [BasicData.LayersAndProbes](LayersAndProbes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L170) at line 170
+- $( h : L . \mathsf{Abelian} )$
 
-~~~lean
-@[simp] theorem Probe.coe_φK (q : D.Probe) : (q.φK : 𝔾 p) = q.φ := rfl
-~~~
+- $( a : \mathsf{ZMod} \thinspace p )$
+
+The conclusion is
+
+$$
+\exists l \in L . U , D . \mathsf{rot} \thinspace l = a \land \mathsf{eps} \thinspace p \thinspace l = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Abelian.exists_rot
+    (h : L.Abelian)
+    (a : ZMod p) :
+    ∃ l ∈ L.U, D.rot l = a ∧ eps p l = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodPrimes"]
+    m1["LayersAndProbes"]
+    m2["Generators"]
+    m3["BasicData"]
+    m4["Flags"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BasicData.GoodPrimes](GoodPrimes.lean) · [BasicData.LayersAndProbes](LayersAndProbes.lean) · [BasicData.Generators](Generators.lean) · [FittingIdeals.BasicData](../BasicData.lean) · [Bundles.Flags](../../LinearMethod/Bundles/Flags.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [BasicData/LocalRank](LocalRank.lean) → [AuxiliaryFields/AnticyclotomicRank](../../../AllFields/EveryField/LocalAtP/AuxiliaryFields/AnticyclotomicRank.lean) |
 | BaseChange | 2 | [BasicData/GaussRingEmbedding](GaussRingEmbedding.lean) → [BaseChange/Matrices](../BaseChange/Matrices.lean) |
 | BasicData.lean | 2 | [BasicData/LayersAndProbes](LayersAndProbes.lean) → [FittingIdeals/BasicData](../BasicData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

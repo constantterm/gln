@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Galois
 
 [DerivationsCharP/Main](Main.lean) → [GaloisPoints/DimensionByDerivations](../../../AllFields/GaloisPoints/DimensionByDerivations.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L179) at line 179
+## Statement of `der_mono`
 
-~~~lean
-theorem dim_quot_le_add [IsCNL R] (P : Ideal R) (hP : P ≠ ⊤) (s : Finset R) (hs : ∀ a ∈ s, a ∈ maximalIdeal R) :
-~~~
+In this directory, [DerivationsCharP.Derivations](Derivations.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PDegree.lean](PDegree.lean#L180) at line 180
+- $\lbrace s^{\prime} : \mathsf{Set} \thinspace R \rbrace$
 
-~~~lean
-theorem deg_frobenius_series [CharP (FractionRing (MvPowerSeries (Fin n) k)) p] :
-~~~
+- $( h : s \subseteq s^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Der} \thinspace f \thinspace s^{\prime} \le \mathsf{Der} \thinspace f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_mono
+    {s' : Set R}
+    (h : s ⊆ s') :
+    Der f s' ≤ Der f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZariskiTangent"]
+    m1["Derivations"]
+    m2["CohenStructure"]
+    m3["PDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.ZariskiTangent](../../../AllFields/GaloisPoints/ZariskiTangent.lean) · [DerivationsCharP.Derivations](Derivations.lean) · [CompleteLocalRings.CohenStructure](../../../SolubleLayers/Algebra/CompleteLocalRings/CohenStructure.lean) · [DerivationsCharP.PDegree](PDegree.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [DerivationsCharP/Main](Main.lean) → [GaloisPoints/DimensionByDerivations](../../../AllFields/GaloisPoints/DimensionByDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

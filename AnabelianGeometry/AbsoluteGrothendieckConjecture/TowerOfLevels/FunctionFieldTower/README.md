@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FunctionFieldTower/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `to_anti`
 
-~~~lean
-theorem to_Tow (hI : In p) (hfam : ApproximantFamilyExists p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) : TowerProperty p := by
-~~~
+In this directory, [FunctionFieldTower.OpenImage](OpenImage.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFixedField.lean](FiniteFixedField.lean#L50) at line 50
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem to_fin (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) (hG : G0 X) {a : Φ.J 0} (τ : K →+* Φ.C 0)
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Action"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FunctionFieldTower.OpenImage"]
+    m2["FiniteFixedField"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FunctionFieldTower.OpenImage"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FunctionFieldTower.Action](Action.lean) · [FunctionFieldTower.OpenImage](OpenImage.lean) · [FunctionFieldTower.FiniteFixedField](FiniteFixedField.lean) · [FunctionFieldTower.OpenImage](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FunctionFieldTower/OpenImage.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [FunctionFieldTower/Main](Main.lean) → [FunctionFieldTower/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FunctionFieldTower/Main.lean) |
 | Main02.lean | 1 | [FunctionFieldTower/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

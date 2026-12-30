@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Resid
 
 [FunctionFieldCharacters/Part01](Part01.lean) → [Residues/ArtinSchreierCharacter](../../Curves/Residues/ArtinSchreierCharacter.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L14) at line 14
+## Statement of `sz_add`
 
-~~~lean
-theorem cFzOf : CFzOf := by
-~~~
+In this directory, [FunctionFieldCharacters.LeastConductor](LeastConductor.lean#L86) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinStatement.lean](ArtinStatement.lean#L16) at line 16
+- $( a \thinspace b : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-def HeckeLFunctionRoots : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{sz} \thinspace ( a + b ) = \mathsf{sz} \thinspace a + \mathsf{sz} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sz_add
+    (a b : B.HDiv ka K) :
+    sz (a + b) = sz a + sz b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderAtPlace"]
+    m1["LeastConductor"]
+    m2["ExistenceUniqueness"]
+    m3["Conditional"]
+    m4["DivisorConductor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnitRootCharacters.OrderAtPlace](../../Statements/UnitRootCharacters/OrderAtPlace.lean) · [FunctionFieldCharacters.LeastConductor](LeastConductor.lean) · [FunctionFieldReciprocity.ExistenceUniqueness](../FunctionFieldReciprocity/ExistenceUniqueness.lean) · [FunctionFieldReciprocity.Conditional](../FunctionFieldReciprocity/Conditional.lean) · [PoissonSummation.DivisorConductor](../../LFunctions/PoissonSummation/DivisorConductor.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 1 | [FunctionFieldCharacters/Statement](Statement.lean) → [KummerApproximation/CyclotomicField](../../GaloisCohomology/KummerApproximation/CyclotomicField.lean) |
 | GaloisRepresentations | 1 | [FunctionFieldCharacters/Part01](Part01.lean) → [KummerCharacters/CharacterExtension](../../GaloisRepresentations/KummerCharacters/CharacterExtension.lean) |
 | Statements | 1 | [FunctionFieldCharacters/ArtinStatement](ArtinStatement.lean) → [UnitRootCharacters/OrderAtPlace](../../Statements/UnitRootCharacters/OrderAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

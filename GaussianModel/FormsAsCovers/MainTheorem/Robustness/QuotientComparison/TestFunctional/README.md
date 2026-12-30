@@ -16,17 +16,49 @@ One exit from this directory is [Base/Poles](Base/Poles.lean), imported by [Piec
 
 [Base/Poles](Base/Poles.lean) → [Terms/QuotientPoles](../../../PiecesTheorem/Terms/QuotientPoles.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Base/Poles.lean](Base/Poles.lean#L295) at line 295
+## Statement of `irregularity_directImage`
 
-~~~lean
-theorem Host.lies_free {F : Type} [OpField F] [Consts Y.C F] [Serves Y.C F] {S : Exchange Y.C F} {T : NearSectionPair H S} (h : Host A S.toTwin) (p : Placing B T) :
-~~~
+In this directory, [TestFunctional.DirectImageClass](DirectImageClass.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirectImageCommutes.lean](DirectImageCommutes.lean#L88) at line 88
+- $( a )$
 
-~~~lean
-theorem sums_slope {υ C : P → ℝ} (dV : V ∈ (whole P).Div) (le : V ≤ W ⊔ 0) (flat : IsConvex υ ∧ IsConvex (-υ)) (dC : C ∈ (whole P).Div) (pC : 0 ≤ C)
-~~~
+The conclusion is
+
+$$
+\mathsf{irreg} \thinspace ( e . \mathsf{cx} \thinspace m \thinspace E ) \thinspace a = \mathsf{irreg} \thinspace E \thinspace ( e . \mathsf{deg} \thinspace m \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irregularity_directImage
+    (a) :
+    irreg (e.cx m E) a = irreg E (e.deg m a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaVerticalPoles"]
+    m1["DirectImageClass"]
+    m2["Cuts"]
+    m3["BaseChange"]
+    m4["DirectImageCommutes"]
+    m5["LineRemoval"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HodgeBound.ThetaVerticalPoles](../../HodgeBound/ThetaVerticalPoles.lean) · [TestFunctional.DirectImageClass](DirectImageClass.lean) · [ThickComplexes.Cuts](../../../../PresentedModules/ThickComplexes/Cuts.lean) · [Sheaves.BaseChange](../../../Diagonal/Sheaves/BaseChange.lean) · [TestFunctional.DirectImageCommutes](DirectImageCommutes.lean) · [ProductWithLine.LineRemoval](../../../FarBound/TorsionSheavesShort/ProductWithLine/LineRemoval.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 2 | [TestFunctional/DirectImageClass](DirectImageClass.lean) → [ProductWithLine/LineRemoval](../../../FarBound/TorsionSheavesShort/ProductWithLine/LineRemoval.lean) |
 | Degrees | 1 | [Base/Poles](Base/Poles.lean) → [Degrees/Bertini](../Degrees/Bertini.lean) |
 | Fibres | 1 | [TestFunctional/WideComplex](WideComplex.lean) → [Refinement/GermRoundings](../../../Fibres/Refinement/GermRoundings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

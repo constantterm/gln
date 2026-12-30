@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [WeakMarkings/Cro
 
 [LeafRestriction/Defs](Defs.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `gaussVariable_mem_gaussField_atEveryPrime`
 
-~~~lean
-def firstGaussVariable₂AtEveryPrime : s.G.CC := s.G.θ (Fin.castAdd M.e 0)
-~~~
+In this directory, [LeafRestriction.Basic](Basic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L74) at line 74
+- $( i : \mathsf{Fin} \thinspace ( M . d + 1 + M . e ) )$
 
-~~~lean
-theorem rho_norm_atEveryPrime : ∃ n0 : ℕ, ∀ n, n0 ≤ n → ∀ x ∈ s.S.A n ⊤,
-~~~
+The conclusion is
+
+$$
+s . G . \theta \thinspace i \in s . G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussVariable_mem_gaussField_atEveryPrime
+    (i : Fin (M.d + 1 + M.e)) :
+    s.G.θ i ∈ s.G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupLikeElements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.LeafRestriction.Basic"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.LeafRestriction.Basic"]
+    m3["ComponentNormOperations"]
+    m4["LevelGenerators"]
+    m5["GaussNormUpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafRestriction.GroupLikeElements](GroupLikeElements.lean) · [LeafRestriction.Basic](Basic.lean) · [LeafRestriction.Basic](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/LeafRestriction/Basic.lean) · [LevelRings.ComponentNormOperations](../LevelRings/ComponentNormOperations.lean) · [PlaneSplitting.LevelGenerators](../PlaneSplitting/LevelGenerators.lean) · [PlaneSpectralNorm.GaussNormUpperBound](../PlaneSpectralNorm/GaussNormUpperBound.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlaneSplitting | 2 | [LeafRestriction/Basic](Basic.lean) → [PlaneSplitting/LevelGenerators](../PlaneSplitting/LevelGenerators.lean) |
 | NonsplitLocalTheorem | 1 | [LeafRestriction/Defs](Defs.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | WeakMarkings | 1 | [LeafRestriction/Defs](Defs.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

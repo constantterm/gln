@@ -16,17 +16,45 @@ One exit from this directory is [SubquotientFunctor](SubquotientFunctor.lean), i
 
 [AbelianModel/SubquotientFunctor](SubquotientFunctor.lean) → [Complexes/AbelianModel](../AbelianModel.lean) → … 16 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [SubquotientFunctor.lean](SubquotientFunctor.lean#L139) at line 139
+## Statement of `ker_iff`
 
-~~~lean
-theorem near {η} (h : p.graded.Regular R.x η) : Near D η p.functor := fun k a b c e f w => by
-~~~
+In this directory, [AbelianModel.Subquotients](Subquotients.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L195) at line 195
+- $( h : f . \mathsf{graph} . \mathsf{Rel} \thinspace x \thinspace y )$
 
-~~~lean
-theorem epi_iff : Epi f ↔ F.top ≤ range f := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{ker} \thinspace f \leftrightarrow y \in F . \mathsf{bot}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_iff
+    (h : f.graph.Rel x y) :
+    x ∈ ker f ↔ y ∈ F.bot
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraphMaps"]
+    m1["AbelianModel.<br/>Subquotients"]
+    m2["Ranks"]
+    m3["Amalgam.Subquotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Classes.GraphMaps](../../../../../../Foundations/Classes/GraphMaps.lean) · [AbelianModel.Subquotients](Subquotients.lean) · [AbelianModel.Ranks](Ranks.lean) · [Amalgam.Subquotients](../../../../../../SteinbergForms/Lifting/Amalgam/Subquotients.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianModel.lean | 1 | [AbelianModel/SubquotientFunctor](SubquotientFunctor.lean) → [Complexes/AbelianModel](../AbelianModel.lean) |
 | SteinbergForms | 1 | [AbelianModel/Subquotients](Subquotients.lean) → [Amalgam/Subquotients](../../../../../../SteinbergForms/Lifting/Amalgam/Subquotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

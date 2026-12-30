@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EdgeClassDual/Main](Main.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `pi_zmodInclusion_eq_zero`
 
-~~~lean
-theorem edgeClassDual_vanishes_on_stabilizers : EdgeDualKillsStabilisers p := by
-~~~
+In this directory, [EdgeClassDual.ExactnessLemmas](ExactnessLemmas.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevel.lean](FiniteLevel.lean#L8) at line 8
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem toZModPow_edgeClassDual_stabilizer_eq_zero (hU : CrossingHomNeZero p) {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-~~~
+- $( y : \mathsf{ZMod} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `zmodPowSuccReduction`, $\mathbf{N2}$ denotes `zmodMulPowInclusion`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace m \thinspace ( \mathbf{N2} \thinspace p \thinspace m \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_zmodInclusion_eq_zero
+    (m : ℕ)
+    (y : ZMod p) :
+    zmodPowSuccReduction p m (zmodMulPowInclusion p m y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossedMapStatements"]
+    m1["ExactnessLemmas"]
+    m2["ExactnessInduction"]
+    m3["IndicatorPrimitive"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProPTrees.CrossedMapStatements](../../ProPTrees/CrossedMapStatements.lean) · [EdgeClassDual.ExactnessLemmas](ExactnessLemmas.lean) · [EdgeClassDual.ExactnessInduction](ExactnessInduction.lean) · [EdgeClassDual.IndicatorPrimitive](IndicatorPrimitive.lean) · [NodalCurves.Defs](../../NodalCurves/Defs.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GraphOfGroupsReduction.lean | 1 | [EdgeClassDual/Main](Main.lean) → [ClosedSurfaceGroups/GraphOfGroupsReduction](../GraphOfGroupsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Holomorphic/Osgood](Holomorphic/Osgood.lean), i
 
 [Holomorphic/Osgood](Holomorphic/Osgood.lean) → [ThetaFrames/MeromorphicSums](../../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Holomorphic/Osgood.lean](Holomorphic/Osgood.lean#L185) at line 185
+## Statement of `exp_two_mul_eq_one_iff_int`
 
-~~~lean
-theorem exists_compact_maximum_off_zeros {V : Set E} (hV : IsOpen V) {x : E} (hx : x ∈ V) {b : E →
-~~~
+In this subtree, [ThetaFunction.ConjugateTheta](ThetaFunction/ConjugateTheta.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaFunction/Convergence.lean](ThetaFunction/Convergence.lean#L400) at line 400
+- $\lbrace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_riemann_relation_translate (hr : r ≠ 0) (h₀ : (r : k) ≠ 0) {J : Type} [Fintype J]
-~~~
+The conclusion is
+
+$$
+\mathsf{expPiI} \thinspace ( 2 \cdot t ) = 1 \leftrightarrow \exists k : \mathbb{Z} , t = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_two_mul_eq_one_iff_int
+    {t : ℝ} :
+    expPiI (2 * t) = 1 ↔ ∃ k : ℤ, t = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateForm"]
+    m1["ConjugateTheta"]
+    m2["FrobeniusBasis"]
+    m3["TorusExistence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFunction.ConjugateForm](ThetaFunction/ConjugateForm.lean) · [ThetaFunction.ConjugateTheta](ThetaFunction/ConjugateTheta.lean) · [ThetaFunction.FrobeniusBasis](ThetaFunction/FrobeniusBasis.lean) · [AbelianVariety.TorusExistence](AbelianVariety/TorusExistence.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ theorem exists_riemann_relation_translate (hr : r ≠ 0) (h₀ : (r : k) ≠ 0) 
 | AbelianVarieties | 1 | [ThetaFunction/Convergence](ThetaFunction/Convergence.lean) → [SiegelSet/Defs](../AbelianVarieties/SiegelSet/Defs.lean) |
 | TateForms | 1 | [Holomorphic/Osgood](Holomorphic/Osgood.lean) → [ThetaFrames/MeromorphicSums](../../TateForms/AbelianVarieties/ThetaFrames/MeromorphicSums.lean) |
 | TateRationalStatement.lean | 1 | [AbelianVariety/AlgebraicHomomorphisms](AbelianVariety/AlgebraicHomomorphisms.lean) → [ThetaModels/TateRationalStatement](../TateRationalStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

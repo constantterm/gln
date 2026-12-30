@@ -16,17 +16,45 @@ One exit from this directory is [FlagTriangle](FlagTriangle.lean), imported by [
 
 [Triangles/FlagTriangle](FlagTriangle.lean) → [ArcLemmas/FaceTriangle](../FaceTriangle.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [FlagTriangle.lean](FlagTriangle.lean#L23) at line 23
+## Statement of `Same.symm`
 
-~~~lean
-theorem tri_gen {A A' : ℕ → Type} [∀ j, CommRing (A j)] [∀ j, CommRing (A' j)] [∀ j, Algebra ℤ_[p] (A j)] [st : ∀ j, Sh.IsSt p (A' j)]
-~~~
+In this directory, [Triangles.BlockTriangle](BlockTriangle.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdinaryRoots.lean](OrdinaryRoots.lean#L59) at line 59
+- $( h : \mathsf{Same} \thinspace p \thinspace a \thinspace b )$
 
-~~~lean
-theorem st_roots (ν : NumberedSplittingAlgebra (𝔱.fr n S)) (dp : S.IsDeep) (b) (i : StageIndex₂) (u k) : ν.st _ (𝔱.roots n b S i u k) = 𝔱.V.ordRoots 𝔱.V.𝒱 (fun u a =>
-~~~
+The conclusion is
+
+$$
+\mathsf{Same} \thinspace p \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Same.symm
+    (h : Same p a b) :
+    Same p b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalSeriesTriangle"]
+    m1["BlockTriangle"]
+    m2["BoundaryOrdinary"]
+    m3["FlagTriangle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Complexes.PrincipalSeriesTriangle](../../../Complexes/PrincipalSeriesTriangle.lean) · [Triangles.BlockTriangle](BlockTriangle.lean) · [Kunneth.BoundaryOrdinary](../../../../PatchedComplexes/Kunneth/BoundaryOrdinary.lean) · [Triangles.FlagTriangle](FlagTriangle.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaceTriangle.lean | 2 | [Triangles/FlagTriangle](FlagTriangle.lean) → [ArcLemmas/FaceTriangle](../FaceTriangle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

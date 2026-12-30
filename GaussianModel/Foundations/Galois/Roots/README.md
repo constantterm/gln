@@ -16,17 +16,49 @@ One exit from this directory is [Specialisation](Specialisation.lean), imported 
 
 [Roots/Specialisation](Specialisation.lean) → [Cocycle/Specialisation](../Cocycle/Specialisation.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Specialisation.lean](Specialisation.lean#L157) at line 157
+## Statement of `exists_eq`
 
-~~~lean
-theorem specialise {A B : Lin} [Tensor A] [Tensor B] [Sited N] (α : SitedFieldEmbedding A N) (β : SitedFieldEmbedding B N) {Z : N.Sub Unit} (o : On ∅ Z) (n : Z ≠ ⊤)
-~~~
+In this directory, [Roots.AbsorbingFactor](AbsorbingFactor.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L70) at line 70
+- $( o : \mathsf{On} \thinspace ( \mathsf{range} \thinspace j ) \thinspace X )$
 
-~~~lean
-theorem exists_pEmb_of_sup {P : Class L} (φ : ∀ {ι : Type} [Finite ι], L.Sub ι → Ω.Sub ι)
-~~~
+The conclusion is
+
+$$
+\exists Y , s \thinspace Y = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq
+    (o : On (range j) X) :
+    ∃ Y, s Y = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["AbsorbingFactor"]
+    m2["Quotient"]
+    m3["FreeSubquotients"]
+    m4["InfiniteDirectSums"]
+    m5["ApproximateIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Extension](../../Classes/Extension.lean) · [Roots.AbsorbingFactor](AbsorbingFactor.lean) · [Galois.Quotient](../Quotient.lean) · [Roots.FreeSubquotients](FreeSubquotients.lean) · [Lines.InfiniteDirectSums](../../Lines/InfiniteDirectSums.lean) · [Tripod.ApproximateIsomorphism](../../Moduli/Tripod/ApproximateIsomorphism.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 4 | [Roots/AbsorbingFactor](AbsorbingFactor.lean) → [Eigenvalues/CommonSites](../../../RankTwo/SecondReduction/Eigenvalues/CommonSites.lean) |
 | FormsAsCovers | 2 | [Roots/SparseExpectedRank](SparseExpectedRank.lean) → [LimitField/RankMultiplicativity](../../../FormsAsCovers/RankModules/WildModules/LimitField/RankMultiplicativity.lean) |
 | MaassForms | 2 | [Roots/Limit](Limit.lean) → [ValuationRanks/SmithForm](../../../MaassForms/Reduction/ValuationRanks/SmithForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

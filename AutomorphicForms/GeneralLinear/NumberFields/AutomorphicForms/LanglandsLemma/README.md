@@ -16,17 +16,46 @@ One exit from this directory is [LanglandsLemma](LanglandsLemma.lean), imported 
 
 [LanglandsLemma/LanglandsLemma](LanglandsLemma.lean) → [SteinbergConverse/ConverseTheorem](../SteinbergConverse/ConverseTheorem.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LanglandsLemma.lean](LanglandsLemma.lean#L6) at line 6
+## Statement of `langlands_isobaric_lemma`
 
-~~~lean
-theorem s_langlands (k : Type) [Field k] [NumberField k] [GeneralLinearForms.RankinSelbergDefinitions.AdeleTopologyProperties k] : St_langlands k :=
-~~~
+In this directory, [LanglandsLemma.Main](Main.lean#L34) gives the following theorem. Section variables and instances remain in scope.
 
-From [SmoothedTwists.lean](SmoothedTwists.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`, $\mathbf{N2}$ denotes `GodementJacquet`, $\mathbf{N3}$ denotes `LanglandsIsobaricLemma`.
 
-~~~lean
-theorem smoothedEigenformTwists_of_rapidDecay : ConverseTheoremPreliminaries.St_base → St_ht → St_ht2 → KernelsHeckeCharacters.KernelConvolutionProperties → SmoothedCuspidalRapidDecay → RapidDecayStabil…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem langlands_isobaric_lemma :
+    GeneralLinearForms.GodementJacquet.LanglandsIsobaricLemma
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantTerm"]
+    m1["Main"]
+    m2["Descent"]
+    m3["DescentHeckeOperators"]
+    m4["LanglandsLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsLemma.ConstantTerm](ConstantTerm.lean) · [LanglandsLemma.Main](Main.lean) · [LanglandsLemma.Descent](Descent.lean) · [LanglandsLemma.DescentHeckeOperators](DescentHeckeOperators.lean) · [LanglandsLemma.LanglandsLemma](LanglandsLemma.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleFields | 2 | [LanglandsLemma/LanglandsLemma](LanglandsLemma.lean) → [SolubleFields/ConverseTheorem](../SolubleFields/ConverseTheorem.lean) |
 | LFunctions | 1 | [LanglandsLemma/LanglandsLemma](LanglandsLemma.lean) → [SupercuspidalConverse/FromSeriesLimit](../../LFunctions/SupercuspidalConverse/FromSeriesLimit.lean) |
 | SteinbergConverse | 1 | [LanglandsLemma/LanglandsLemma](LanglandsLemma.lean) → [SteinbergConverse/ConverseTheorem](../SteinbergConverse/ConverseTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

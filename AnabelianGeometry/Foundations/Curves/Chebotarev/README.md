@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Chebotarev/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `sq_le_two_pow`
 
-~~~lean
-theorem weak_chebotarev_holds : WeakChebotarevFunctionField := weak_chebotarev_of_constantTwistExists chebotarev_twist_holds
-~~~
+In this directory, [Chebotarev.Asymptotics](Asymptotics.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L43) at line 43
+- $( t : \mathbb{N} )$
 
-~~~lean
-structure ConstantExtensionTwist (ka E E₁ : Type) [Field ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁]
-~~~
+- $( \mathsf{ht} : 4 \le t )$
+
+The conclusion is
+
+$$
+t^{2} \le 2^{t}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_le_two_pow
+    (t : ℕ)
+    (ht : 4 ≤ t) :
+    t ^ 2 ≤ 2 ^ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Asymptotics"]
+    m2["OfTwist"]
+    m3["Counts"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chebotarev.Defs](Defs.lean) · [Chebotarev.Asymptotics](Asymptotics.lean) · [Chebotarev.OfTwist](OfTwist.lean) · [ZetaFunction.Counts](../ZetaFunction/Counts.lean) · [Chebotarev.Main](Main.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChebotarevClassCount | 1 | [Chebotarev/ClassCountStatements](ClassCountStatements.lean) → [ChebotarevClassCount/Main](../ChebotarevClassCount/Main.lean) |
 | ChebotarevDegree | 1 | [Chebotarev/Defs](Defs.lean) → [ChebotarevDegree/ConstantExtension](../ChebotarevDegree/ConstantExtension.lean) |
 | ChebotarevTwist | 1 | [Chebotarev/Defs](Defs.lean) → [ChebotarevTwist/Main](../ChebotarevTwist/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

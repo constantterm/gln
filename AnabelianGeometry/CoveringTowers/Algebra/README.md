@@ -16,17 +16,51 @@ One exit from this directory is [Charpoly](Charpoly.lean), imported by [Exact/Ex
 
 [Algebra/Charpoly](Charpoly.lean) → [Example/Main](../Exact/Example/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Charpoly.lean](Charpoly.lean#L134) at line 134
+## Statement of `exists_nonZeroDivisor`
 
-~~~lean
-theorem exists_map_eq [IsNoetherianRing R] [IsIntegrallyClosed R] [CharZero R] {f : R →+* K}
-~~~
+In this directory, [Algebra.Grade](Grade.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Burnside.lean](Burnside.lean#L216) at line 216
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem exists_linearEquiv_of_trace_eq [IsLocalRing R] {M N : Type*} [AddCommGroup M] [Module R M]
-~~~
+- $( J : \iota \to \mathsf{Ideal} \thinspace R )$
+
+- $( h : \forall i \thinspace r , ( \forall a \in I , a \cdot r \in J \thinspace i ) \to r \in J \thinspace i )$
+
+The conclusion is
+
+$$
+\exists z \in I , \forall i \thinspace r , z \cdot r \in J \thinspace i \to r \in J \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nonZeroDivisor
+    [Finite ι]
+    (J : ι → Ideal R)
+    (h : ∀ i r, (∀ a ∈ I, a * r ∈ J i) → r ∈ J i) :
+    ∃ z ∈ I, ∀ i r, z * r ∈ J i → r ∈ J i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularFamily"]
+    m1["Grade"]
+    m2["CohenMacaulay"]
+    m3["Lifting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Algebra.RegularFamily](RegularFamily.lean) · [Algebra.Grade](Grade.lean) · [Algebra.CohenMacaulay](CohenMacaulay.lean) · [Basic.Lifting](../Exact/Basic/Lifting.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exact | 12 | [Algebra/Charpoly](Charpoly.lean) → [Example/Main](../Exact/Example/Main.lean) |
 | Crowell | 5 | [Algebra/Burnside](Burnside.lean) → [Crowell/Intertwiner](../Crowell/Intertwiner.lean) |
 | Forms | 4 | [Algebra/Charpoly](Charpoly.lean) → [Clifford/DepthOne](../Forms/Clifford/DepthOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

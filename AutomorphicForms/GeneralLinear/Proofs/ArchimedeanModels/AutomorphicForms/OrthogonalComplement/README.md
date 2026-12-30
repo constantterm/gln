@@ -16,17 +16,49 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [OrthogonalComplement/Part01](Part01.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L10) at line 10
+## Statement of `conj_innerProduct`
 
-~~~lean
-theorem main : SmoothVectors₃.AllRightTranslationProperties → LevelKernelWithSmallSupportExists → LevelConvolutionUniformApproximation := by
-~~~
+In this directory, [OrthogonalComplement.InnerProductFunctional](InnerProductFunctional.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L12) at line 12
+- $( a \thinspace b : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : SmoothVectors₃.AllRightTranslationProperties → LevelConvolutionPreservesSpace := by
-~~~
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`.
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{ip} \thinspace ( a : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace b ) = \mathsf{ip} \thinspace ( b : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_innerProduct
+    (a b : AdelicBoundedContinuous k n) :
+    conj (ip (a : G k n → ℂ) b) = ip (b : G k n → ℂ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicKernels"]
+    m1["InnerProductFunctional"]
+    m2["TransferContinuousOrbit"]
+    m3["CoefficientContinuity"]
+    m4["ConjugateLinearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArchimedeanModels.AdelicKernels](../../../../ArchimedeanModels/AdelicKernels.lean) · [OrthogonalComplement.InnerProductFunctional](InnerProductFunctional.lean) · [FunctionalEquationKernels.TransferContinuousOrbit](../../LFunctions/FunctionalEquationKernels/TransferContinuousOrbit.lean) · [OnePlaceZetaIntegrals.CoefficientContinuity](../../LFunctions/OnePlaceZetaIntegrals/CoefficientContinuity.lean) · [InducedPairing.ConjugateLinearity](../../RealGroups/InducedPairing/ConjugateLinearity.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [OrthogonalComplement/InnerProductFunctional](InnerProductFunctional.lean) → [FunctionalEquationKernels/TransferContinuousOrbit](../../LFunctions/FunctionalEquationKernels/TransferContinuousOrbit.lean) |
 | RealGroups | 1 | [OrthogonalComplement/InnerProductFunctional](InnerProductFunctional.lean) → [InducedPairing/ConjugateLinearity](../../RealGroups/InducedPairing/ConjugateLinearity.lean) |
 | RepresentationTheory | 1 | [OrthogonalComplement/InnerProductFunctional](InnerProductFunctional.lean) → [SchurLemma/ConvolutionOrthogonality](../../RepresentationTheory/SchurLemma/ConvolutionOrthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

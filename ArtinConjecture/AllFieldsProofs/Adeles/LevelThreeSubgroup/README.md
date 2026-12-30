@@ -16,17 +16,58 @@ One exit from this directory is [Compact](Compact.lean), imported by [Homologica
 
 [LevelThreeSubgroup/Compact](Compact.lean) → [HomologicalDimension/Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compact.lean](Compact.lean#L94) at line 94
+## Statement of `mem_levelThree_of_near`
 
-~~~lean
-theorem u3Compact_holds : ArtinAllFieldsProofs.Dim.U3Compact := by
-~~~
+In this directory, [LevelThreeSubgroup.Open](Open.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeOfMinkowski.lean](FreeOfMinkowski.lean#L161) at line 161
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.freeActionOfMinkowskiThree_holds : ArtinAllFieldsProofs.Dim.FreeActionOfMinkowskiThree := by
-~~~
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Af} \thinspace \mathbb{Q} ) \rbrace$
+
+- $( h : g . \mathsf{val} \in \mathsf{near} \thinspace N )$
+
+- $( h^{\prime} : ( g^{-1} ) . \mathsf{val} \in \mathsf{near} \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} . \mathsf{Dim} . \mathsf{U3} \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_levelThree_of_near
+    {N : ℕ}
+    {g : GL (Fin N) (Af ℚ)}
+    (h : g.val ∈ near N)
+    (h' : (g⁻¹).val ∈ near N) :
+    g ∈ ArtinAllFieldsProofs.Dim.U3 N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Open"]
+    m2["Main"]
+    m3["Assembly"]
+    m4["HomologicalDimension"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FiniteDomination.Statements](../../HomologicalAlgebra/FiniteDomination/Statements.lean) · [LevelThreeSubgroup.Open](Open.lean) · [HomologicalDimension.Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) · [FiniteDomination.Assembly](../../HomologicalAlgebra/FiniteDomination/Assembly.lean) · [Chains.HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologicalAlgebra | 5 | [LevelThreeSubgroup/Compact](Compact.lean) → [HomologicalDimension/Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

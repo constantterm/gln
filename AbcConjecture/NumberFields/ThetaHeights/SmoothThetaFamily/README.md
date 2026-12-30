@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/ThetaHeig
 
 [SmoothThetaFamily/Main](Main.lean) → [ThetaHeightComparison/ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L147) at line 147
+## Statement of `map_intCast_int`
 
-~~~lean
-theorem chartLocalRegular
-~~~
+In this directory, [SmoothThetaFamily.SiegelTrivialStabilizer](SiegelTrivialStabilizer.lean#L106) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaQuasiPeriodic.lean](ThetaQuasiPeriodic.lean#L67) at line 67
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem thetaQuasiPeriodic_holds : ThetaQuasiPeriodic := by
-~~~
+The conclusion is
+
+$$
+A . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{Z} ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma map_intCast_int
+    (A : Matrix (Fin g) (Fin g) ℤ) :
+    A.map (Int.cast : ℤ → ℤ) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabilizerOrbits"]
+    m1["SiegelTrivialStabilizer"]
+    m2["Main"]
+    m3["ProjectiveNormality"]
+    m4["Proportional<br/>ThetaConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmoothThetaFamily.StabilizerOrbits](StabilizerOrbits.lean) · [SmoothThetaFamily.SiegelTrivialStabilizer](SiegelTrivialStabilizer.lean) · [SmoothThetaFamily.Main](Main.lean) · [ThetaHeightComparison.ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) · [SmoothThetaFamily.ProportionalThetaConstants](ProportionalThetaConstants.lean)
 
 ## Files here
 
@@ -104,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaltingsThetaComparison | 6 | [SmoothThetaFamily/ThetaFunctionField](ThetaFunctionField.lean) → [Presentations/Conjugate](../FaltingsThetaComparison/Presentations/Conjugate.lean) |
 | EffectiveFaltingsHeight | 1 | [SmoothThetaFamily/ThetaFunctionField](ThetaFunctionField.lean) → [EffectiveFaltingsHeight/Statements](../EffectiveFaltingsHeight/Statements.lean) |
 | ThetaImage | 1 | [SmoothThetaFamily/Torus](Torus.lean) → [Torus/Statement](../ThetaImage/Torus/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

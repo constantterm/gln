@@ -16,17 +16,55 @@ One exit from this directory is [RatedClass](RatedClass.lean), imported by [AbcC
 
 [Spectral/RatedClass](RatedClass.lean) → [Foundations/DiagonalArgument](../DiagonalArgument.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RatedClass.lean](RatedClass.lean#L67) at line 67
+## Statement of `exists_common_den`
 
-~~~lean
-theorem ratedCayleyRouting_of (h : ¬ NoRingIdentity) : RatedCayleyRouting := ratedCayleyRouting_of_tree (not_nonTree_cubicOnset h)
-~~~
+In this directory, [Spectral.Tensor](Tensor.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossingIdentity.lean](CrossingIdentity.lean#L28) at line 28
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem quad (a b c e : P) :
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( f : \iota \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\exists q : \mathbb{N} , 0 \lt q \land \forall i , ( q : \mathbb{Q} ) \cdot f \thinspace i \in ( \bot : \mathsf{Subring} \thinspace \mathbb{Q} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_common_den
+    {ι : Type}
+    [Fintype ι]
+    (f : ι → ℚ) :
+    ∃ q : ℕ, 0 < q ∧ ∀ i, (q : ℚ) * f i ∈ (⊥ : Subring ℚ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["Tensor"]
+    m2["SubringRestriction"]
+    m3["Teleportation"]
+    m4["WireCoding"]
+    m5["PlacedFunctional"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tensor.DirectSum](Tensor/DirectSum.lean) · [Spectral.Tensor](Tensor.lean) · [Tensor.SubringRestriction](Tensor/SubringRestriction.lean) · [Tensor.Teleportation](Tensor/Teleportation.lean) · [Gauge.WireCoding](Gauge/WireCoding.lean) · [Spectral.PlacedFunctional](PlacedFunctional.lean)
 
 ## Subdirectories
 
@@ -116,5 +154,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tiling | 5 | [Spectral/CrossingIdentity](CrossingIdentity.lean) → [ActiveEntry/Pairs](../Tiling/ActiveEntry/Pairs.lean) |
 | Spectral.lean | 2 | [Spectral/Main](Main.lean) → [Foundations/Spectral](../Spectral.lean) |
 | DiagonalArgument.lean | 1 | [Spectral/RatedClass](RatedClass.lean) → [Foundations/DiagonalArgument](../DiagonalArgument.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

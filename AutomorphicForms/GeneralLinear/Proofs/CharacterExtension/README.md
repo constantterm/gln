@@ -16,17 +16,47 @@ One exit from this directory is [CompactSubgroupExtension](CompactSubgroupExtens
 
 [CharacterExtension/CompactSubgroupExtension](CompactSubgroupExtension.lean) → [InducedSystems/Main](../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompactSubgroupExtension.lean](CompactSubgroupExtension.lean#L84) at line 84
+## Statement of `existsT`
 
-~~~lean
-theorem main : Rx.St_gr → Rx.CompactGroupCharacterExtension := by
-~~~
+In this directory, [CharacterExtension.IdeleClassExtension](IdeleClassExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdeleClassExtension.lean](IdeleClassExtension.lean#L24) at line 24
+- $( u : \mathbb{R} )$
 
-~~~lean
-theorem main : AdelicAnalysis.AdelesLocallyCompact → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → RankinSelbergIntegrals.ExtensionEmbeddingPropertiesHold → CompactGroupCharacterEx…
-~~~
+The conclusion is
+
+$$
+\exists T : \mathbb{R} , 0 \lt T \land \mathsf{Complex} . \mathsf{exp} \thinspace ( - ( u \cdot T ) \cdot \mathsf{Complex} . I ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsT
+    (u : ℝ) :
+    ∃ T : ℝ, 0 < T ∧ Complex.exp (-(u * T) * Complex.I) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IdeleClassExtension"]
+    m2["Main"]
+    m3["Part01"]
+    m4["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CharacterExtension.Statement](../../CharacterExtension/Statement.lean) · [CharacterExtension.IdeleClassExtension](IdeleClassExtension.lean) · [InducedSystems.Main](../../InducedSystems/Main.lean) · [Round.Part01](../Round/Part01.lean) · [SolubleTowerLemmas.Part05](../SolubleTowerLemmas/Part05.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InducedSystems | 5 | [CharacterExtension/CompactSubgroupExtension](CompactSubgroupExtension.lean) → [InducedSystems/Main](../../InducedSystems/Main.lean) |
 | JacquetShalikaBound | 1 | [CharacterExtension/LocalDeterminants](LocalDeterminants.lean) → [JacquetShalikaBound/NormCharacterAtPlace](../JacquetShalikaBound/NormCharacterAtPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

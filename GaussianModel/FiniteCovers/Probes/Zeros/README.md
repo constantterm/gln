@@ -16,17 +16,45 @@ One exit from this directory is [Count](Count.lean), imported by [FiniteCovers/P
 
 [Zeros/Count](Count.lean) → [Probes/Zeros](../Zeros.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L129) at line 129
+## Statement of `seen_eq_top`
 
-~~~lean
-theorem exists_upper (rate : HasRate P.D P.θ) : ∃ C : ℕ, ∀ ⦃M : Marking P⦄ ⦃w β ξ η Q R H b ε τ⦄, M.Probed w β ξ η Q R → M.SeparatedStripHypotheses β ξ η Q H → R * Q ^ C ≤ exp ξ → 0 < b →
-~~~
+In this directory, [Zeros.CombPrimes](CombPrimes.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProbeZeros.lean](ProbeZeros.lean#L84) at line 84
+- $\lbrace \theta \thinspace z : Z \rbrace$
 
-~~~lean
-theorem Plane.ht_K_le_of_energy (P : Plane L Z) {E : ℝ} (m : mass φ < w) (n : 0 < w) (p : 0 ≤ E) (e : P.energy φ ≤ .ofReal E) :
-~~~
+The conclusion is
+
+$$
+M . \mathsf{seen} \thinspace \theta \thinspace z = \top \leftrightarrow \neg M . \mathsf{Marked} \thinspace ( z \cdot \theta^{-1} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seen_eq_top
+    {θ z : Z} :
+    M.seen θ z = ⊤ ↔ ¬M.Marked (z * θ⁻¹)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiouvilleInequality"]
+    m1["CombPrimes"]
+    m2["StripPrimes"]
+    m3["Count"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Zeros.LiouvilleInequality](LiouvilleInequality.lean) · [Zeros.CombPrimes](CombPrimes.lean) · [Zeros.StripPrimes](StripPrimes.lean) · [Zeros.Count](Count.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CostsPrice.lean | 1 | [Zeros/ProbeZeros](ProbeZeros.lean) → [Probes/CostsPrice](../CostsPrice.lean) |
 | Zeros.lean | 1 | [Zeros/Count](Count.lean) → [Probes/Zeros](../Zeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Kunneth](Kunneth.lean), imported by [Hodge/Cher
 
 [DifferentialForms/Kunneth](Kunneth.lean) → [ChernForms/ProjectorForms](../ChernForms/ProjectorForms.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kunneth.lean](Kunneth.lean#L113) at line 113
+## Statement of `mul_null`
 
-~~~lean
-theorem Simple.kills {j} (h : Simple j B) (z : ∀ m, ∀ a ∈ closed S, ∀ b ∈ closed T, a ∈ charge S m → b ∈ charge T (-m) → B (box a b) = 0)
-~~~
+In this directory, [DifferentialForms.ExteriorAlgebra](ExteriorAlgebra.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedMaps.lean](InducedMaps.lean#L149) at line 149
+- $( h : a \in \mathsf{null} \thinspace T )$
 
-~~~lean
-theorem induced_of (h : ∀ f, Smooth f → ∃ f', Smooth f' ∧ ∀ x ∈ locus _, f' x = f (c.fn x)) : Induced c.fn c.pull := ⟨fun x m => Local.mem _ m (c.valid x m), fun {f} s =>
-~~~
+The conclusion is
+
+$$
+a \cdot b \in \mathsf{null} \thinspace T \land b \cdot a \in \mathsf{null} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_null
+    (h : a ∈ null T) :
+    a * b ∈ null T ∧ b * a ∈ null T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorAlgebra"]
+    m1["ExteriorDerivative"]
+    m2["AlternatingMaps"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DifferentialForms.ExteriorAlgebra](ExteriorAlgebra.lean) · [DifferentialForms.ExteriorDerivative](ExteriorDerivative.lean) · [DifferentialForms.AlternatingMaps](AlternatingMaps.lean)
 
 ## Files here
 
@@ -70,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [DifferentialForms/Comparison](Comparison.lean) → [HodgeTheorem/KahlerSteps](../../../../AutomorphicForms/GeneralLinear/NumberFields/Analysis/HodgeTheorem/KahlerSteps.lean) |
 | Defs.lean | 1 | [DifferentialForms/PullbackAndConjugation](PullbackAndConjugation.lean) → [Hodge/Defs](../Defs.lean) |
 | GraphSupport.lean | 1 | [DifferentialForms/InducedMaps](InducedMaps.lean) → [Hodge/GraphSupport](../GraphSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

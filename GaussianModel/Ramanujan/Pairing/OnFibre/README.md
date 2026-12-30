@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Liftin
 
 [OnFibre/Main](Main.lean) → [Lifting/Weights](../../Lifting/Weights.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `toReal_of`
 
-~~~lean
-theorem Coords.cls_colour {T : π.Piece} {J : Ideal P.A} [P.Homog J] (base : P.zeros J ⊆ T.base) (le : I ≤ J) {A : 𝒞} {l} (hl : IsOverlap p z T A l)
-~~~
+In this directory, [OnFibre.FibreModule](FibreModule.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LabelRestrictions.lean](LabelRestrictions.lean#L117) at line 117
+- $( a \thinspace m )$
 
-~~~lean
-theorem restricts (y : (P.cut I).Point) (hy : z ≤ (P.cutMap I).pt y) (base : P.zeros ((P.cutMap I).pt y).ideal ⊆ (π.closure z hz 1).base)
-~~~
+The conclusion is
+
+$$
+\mathsf{toReal} \thinspace U \thinspace h \thinspace ( ( \mathsf{under} \thinspace M ) . \mathsf{of} \thinspace U \thinspace a \thinspace m ) = \mathsf{Tot} . \mathsf{of} \thinspace ( \mathsf{real} \thinspace U \thinspace h ) \thinspace a \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toReal_of
+    (a m) :
+    toReal U h ((under M).of U a m) = Tot.of (real U h) a m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OnFibre.Quotient"]
+    m1["FibreModule"]
+    m2["Regular"]
+    m3["Lifting.Quotient"]
+    m4["LabelRestrictions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OnFibre.Quotient](Quotient.lean) · [OnFibre.FibreModule](FibreModule.lean) · [Sheaf.Regular](../../Sheaf/Regular.lean) · [Lifting.Quotient](../../Lifting/Quotient.lean) · [OnFibre.LabelRestrictions](LabelRestrictions.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lifting | 1 | [OnFibre/Main](Main.lean) → [Lifting/Weights](../../Lifting/Weights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

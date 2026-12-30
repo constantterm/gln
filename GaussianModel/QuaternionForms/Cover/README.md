@@ -16,17 +16,49 @@ One exit from this directory is [Completion](Completion.lean), imported by [Quat
 
 [Cover/Completion](Completion.lean) → [Statement/LocalGroups](../Statement/LocalGroups.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L189) at line 189
+## Statement of `incl_inj`
 
-~~~lean
-theorem extend_hat {x : L →ₒ E} (p : Scales t x) (σ : D) (q : Scales t' (x.comp (S σ))) (a) : Hat.extend p (S.hat σ a) = Hat.extend q a :=
-~~~
+In this directory, [Cover.Completion](Completion.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesQuotients.lean](SeriesQuotients.lean#L111) at line 111
+- $\lbrace a \thinspace b : \mathsf{Hat} \thinspace L \rbrace$
 
-~~~lean
-theorem len_push (h : T.IsKernel K) (j : F →ᵥ N) {a} (s : a ∈ RIdeal.stab K) :
-~~~
+The conclusion is
+
+$$
+\mathsf{incl} \thinspace L \thinspace a = \mathsf{incl} \thinspace L \thinspace b \leftrightarrow a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem incl_inj
+    {a b : Hat L} :
+    incl L a = incl L b ↔ a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetryLifts"]
+    m1["Completion"]
+    m2["UltrapowerClosed"]
+    m3["Main"]
+    m4["FixedField"]
+    m5["LocalGroups"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.SymmetryLifts](SymmetryLifts.lean) · [Cover.Completion](Completion.lean) · [Galois.UltrapowerClosed](../Galois/UltrapowerClosed.lean) · [Subfield.Main](../Specialisation/Subfield/Main.lean) · [Cover.FixedField](FixedField.lean) · [Statement.LocalGroups](../Statement/LocalGroups.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cone | 3 | [Cover/DiscTheorems](DiscTheorems.lean) → [Cone/Covers](../Cone/Covers.lean) |
 | Completion | 1 | [Cover/SeriesQuotients](SeriesQuotients.lean) → [PeriodicPoints/Finiteness](../Completion/PeriodicPoints/Finiteness.lean) |
 | Statement | 1 | [Cover/Completion](Completion.lean) → [Statement/LocalGroups](../Statement/LocalGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

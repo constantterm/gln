@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisCohomology
 
 [RegularPlace/Main](Main.lean) → [FrobeniusNormalization/Main](../../GaloisCohomology/FrobeniusNormalization/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `adj_mono`
 
-~~~lean
-theorem existsTameInertiaElement_holds : ExistsTameInertiaElement := existsTameInertiaElement_of existsRegularPlaceAtConstant_holds tameInertiaAtRegularPlace_holds
-~~~
+In this directory, [RegularPlace.ValuationProperties](ValuationProperties.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaAction.lean](InertiaAction.lean#L9) at line 9
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem tameInertiaAtRegularPlace_holds : TameInertiaAtRegularPlace := by
-~~~
+- $\lbrace s \thinspace s^{\prime} : \mathsf{Finset} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \rbrace$
+
+- $( h : s \subseteq s^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{adj} \thinspace p \thinspace s \le \mathsf{adj} \thinspace p \thinspace s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adj_mono
+    (p : ℕ)
+    {s s' : Finset (HE.Cl K)}
+    (h : s ⊆ s') :
+    adj p s ≤ adj p s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialCase"]
+    m1["ValuationProperties"]
+    m2["FrobeniusOnConstants"]
+    m3["FromCharacters"]
+    m4["TameElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RegularPlace.TrivialCase](TrivialCase.lean) · [RegularPlace.ValuationProperties](ValuationProperties.lean) · [FrobeniusCharacters.FrobeniusOnConstants](../../GaloisRepresentations/FrobeniusCharacters/FrobeniusOnConstants.lean) · [FunctionFieldGaloisGroup.FromCharacters](../../FieldTheory/FunctionFieldGaloisGroup/FromCharacters.lean) · [RegularPlace.TameElement](TameElement.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisCohomology | 1 | [RegularPlace/Main](Main.lean) → [FrobeniusNormalization/Main](../../GaloisCohomology/FrobeniusNormalization/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

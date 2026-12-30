@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [ReciprocityA
 
 [LemmasPart07/Part01](Part01.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L13) at line 13
+## Statement of `th_holds_atEveryPrime`
 
-~~~lean
-theorem t3b_of_atEveryPrime (kw : B.NormOfCharacterAtEveryPrime) (hs : B.HSAtEveryPrime) (sp : WeightsGiveSimplePartsAtEveryPrime) (e8 : E8AtEveryPrime) : E.B.T3AtEveryPrime := by
-~~~
+In this directory, [LemmasPart07.Part02](Part02.lean#L114) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L114) at line 114
+Here $\mathbf{N1}$ denotes `WeightZeroOneKillingOperatorAtEveryPrime`.
 
-~~~lean
-theorem th_holds_atEveryPrime : WeightZeroOneKillingOperatorAtEveryPrime := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_holds_atEveryPrime :
+    WeightZeroOneKillingOperatorAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part02"]
+    m2["Main"]
+    m3["DualBasis"]
+    m4["WeightsAndLocalLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart07.Statement](Statement.lean) · [LemmasPart07.Part02](Part02.lean) · [OuterAutomorphisms.Main](../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) · [Jets.DualBasis](../../IrreducibleLayers/SurfaceGroupCase/Jets/DualBasis.lean) · [Weights.WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 2 | [LemmasPart07/Part01](Part01.lean) → [Weights/WeightsAndLocalLaw](../../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | LemmasPart04 | 1 | [LemmasPart07/Statement](Statement.lean) → [LemmasPart04/Part01](../LemmasPart04/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Heights](Heights.lean), imported by [NumberFiel
 
 [QuotientFrames/Heights](Heights.lean) → [AlgebraicPoints/QuotientFrameInequality](../QuotientFrameInequality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Heights.lean](Heights.lean#L42) at line 42
+## Statement of `bounded_mono`
 
-~~~lean
-theorem logHeight₁_quot_le {τ : Type} [Fintype τ] (w : τ → F) {g : ℕ}
-~~~
+In this directory, [QuotientFrames.TangentSystem](TangentSystem.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentSystem.lean](TangentSystem.lean#L149) at line 149
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tangent_withQuotients [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν]
-~~~
+- $\lbrace g \thinspace g^{\prime} : \mathbb{N} \rbrace$
+
+- $\lbrace P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} \rbrace$
+
+- $( h : g \le g^{\prime} )$
+
+- $( \mathsf{hP} : \mathsf{Bounded} \thinspace g \thinspace P )$
+
+The conclusion is
+
+$$
+\mathsf{Bounded} \thinspace g^{\prime} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_mono
+    {σ : Type}
+    {g g' : ℕ}
+    {P : MvPolynomial σ ℤ}
+    (h : g ≤ g')
+    (hP : Bounded g P) :
+    Bounded g' P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairStatements"]
+    m1["TangentSystem"]
+    m2["PolynomialValueHeight"]
+    m3["Heights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicPoints.PairStatements](../PairStatements.lean) · [QuotientFrames.TangentSystem](TangentSystem.lean) · [StrongLangVojta.PolynomialValueHeight](../../Vojta/StrongLangVojta/PolynomialValueHeight.lean) · [QuotientFrames.Heights](Heights.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | QuotientFrameInequality.lean | 1 | [QuotientFrames/Heights](Heights.lean) → [AlgebraicPoints/QuotientFrameInequality](../QuotientFrameInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

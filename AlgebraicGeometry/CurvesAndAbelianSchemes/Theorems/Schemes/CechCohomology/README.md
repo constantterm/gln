@@ -16,17 +16,49 @@ One exit from this directory is [DifferentialSquareZero](DifferentialSquareZero.
 
 [CechCohomology/DifferentialSquareZero](DifferentialSquareZero.lean) → [CoherentCohomology/ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DifferentialSquareZero.lean](DifferentialSquareZero.lean#L109) at line 109
+## Statement of `exists_eq_idx0`
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.d_comp_d {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)} (F : OModulePresheaf π) (K : V.OrderedAffineCover) (i : ℕ) : F.d K (i + 1) ∘ₗ F.d K i…
-~~~
+In this directory, [CechCohomology.ZeroCocyclesGlobalSections](ZeroCocyclesGlobalSections.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependenceOfCover.lean](IndependenceOfCover.lean#L1311) at line 1311
+- $( s : K . \mathsf{Idx} \thinspace 0 )$
 
-~~~lean
-theorem AlgebraicGeometry.OModulePresheaf.nonempty_cechEquiv_ofModules_of_isQuasicoherent_of_isSeparated
-~~~
+The conclusion is
+
+$$
+\exists i , s = \mathsf{idx0} \thinspace K \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_idx0
+    (s : K.Idx 0) :
+    ∃ i, s = idx0 K i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ZeroCocycles<br/>GlobalSections"]
+    m2["OrderedAffineCover"]
+    m3["OfModules"]
+    m4["DoubleComplex<br/>ProductCover"]
+    m5["ProjectiveSections<br/>OfVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CechCohomology.ZeroCocyclesGlobalSections](ZeroCocyclesGlobalSections.lean) · [CechCohomology.OrderedAffineCover](../../../Definitions/CechCohomology/OrderedAffineCover.lean) · [ModulePresheaf.OfModules](../../../Definitions/ModulePresheaf/OfModules.lean) · [CechCohomology.DoubleComplexProductCover](DoubleComplexProductCover.lean) · [CoherentCohomology.ProjectiveSectionsOfVanishing](../CoherentCohomology/ProjectiveSectionsOfVanishing.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerCharacteristic | 12 | [CechCohomology/EquivOfIso](EquivOfIso.lean) → [EulerCharacteristic/FieldBaseChange](../EulerCharacteristic/FieldBaseChange.lean) |
 | CohomologyBaseChange | 5 | [CechCohomology/CochainBaseChange](CochainBaseChange.lean) → [CohomologyBaseChange/CechBaseChangeEquiv](../CohomologyBaseChange/CechBaseChangeEquiv.lean) |
 | CechFiniteness | 4 | [CechCohomology/DifferentialSquareZero](DifferentialSquareZero.lean) → [CechFiniteness/ShortExactMiddle](../CechFiniteness/ShortExactMiddle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Limit](Limit.lean), imported by [Lift/Height/Li
 
 [FibreHeight/Limit](Limit.lean) → [Height/Lipschitz](../Height/Lipschitz.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L25) at line 25
+## Statement of `exists_inverse_coeffMatrix`
 
-~~~lean
-theorem PoleDiscs.exists_height_harderNarasimhanAt_le {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+In this directory, [FibreHeight.Poles](Poles.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Poles.lean](Poles.lean#L155) at line 155
+The conclusion is
 
-~~~lean
-theorem nonempty_of_injective (injective : π.Injective) {H : ℝ≥0} (H_ge : 1 ≤ H)
-~~~
+$$
+\exists A : \mathsf{Matrix} \thinspace ( P \times \mathsf{Fin} \thinspace c ) \thinspace ( \mathsf{Fin} \thinspace ( E \thinspace c ) ) \thinspace K , ( B \thinspace c ) \cdot A = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inverse_coeffMatrix :
+    ∃ A : Matrix (P × Fin c) (Fin (E c)) K, (B c) * A = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Capacity"]
+    m1["Poles"]
+    m2["Limit"]
+    m3["Lipschitz"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Pencil.Capacity](../../Model/Adelic/Pencil/Capacity.lean) · [FibreHeight.Poles](Poles.lean) · [FibreHeight.Limit](Limit.lean) · [Height.Lipschitz](../Height/Lipschitz.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Height | 1 | [FibreHeight/Limit](Limit.lean) → [Height/Lipschitz](../Height/Lipschitz.lean) |
 | Zeta | 1 | [FibreHeight/Limit](Limit.lean) → [HeightUpperBound/Jets](../../Zeta/HeightUpperBound/Jets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

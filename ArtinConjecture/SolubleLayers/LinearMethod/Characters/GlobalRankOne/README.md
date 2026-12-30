@@ -16,17 +16,51 @@ One exit from this directory is [ReciprocityComparison](ReciprocityComparison.le
 
 [GlobalRankOne/ReciprocityComparison](ReciprocityComparison.lean) → [Companions/SumsOfCharacters](../../../../AllFields/EveryField/Companions/SumsOfCharacters.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReciprocityComparison.lean](ReciprocityComparison.lean#L116) at line 116
+## Statement of `mem_fixed`
 
-~~~lean
-theorem exists_root {F : IntermediateField ℚ Qb} (e : F.fixingSubgroup = C.Mix.fixedGrp K) : ∃ ζ : F, IsPrimitiveRoot ζ p := by
-~~~
+In this directory, [GlobalRankOne.ReciprocityComparison](ReciprocityComparison.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeatLevel.lean](NeatLevel.lean#L95) at line 95
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem exists_cond {S : Set (RamanujanSelberg.Pl K)} (fin : S.Finite) {N : ℕ} (hN : ¬ p ∣ N) (h : ∀ w ∈ S, (N : 𝓞 K) ∈ w.asIdeal) : ∃ V : OpenSubgroup (FiniteAdeles₈ K)ˣ,
-~~~
+Here $\mathbf{N1}$ denotes `toAbsoluteGalois`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace g \in C . \mathsf{Mix} . \mathsf{fixedGrp} \thinspace K \leftrightarrow g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixed
+    {g} :
+    toAbsoluteGalois p g ∈ C.Mix.fixedGrp K ↔ g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["ReciprocityComparison"]
+    m2["TrivialCharacter"]
+    m3["Avatar"]
+    m4["Measure"]
+    m5["SumsOfCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearMethod.LimitFieldLemmas](../../LimitFieldLemmas.lean) · [GlobalRankOne.ReciprocityComparison](ReciprocityComparison.lean) · [CharacterMainConjecture.TrivialCharacter](../../../CharacterMainConjecture/TrivialCharacter.lean) · [FunctionalEquation.Avatar](../../../CharacterMainConjecture/Zeta/FunctionalEquation/Avatar.lean) · [GlobalRankOne.Measure](Measure.lean) · [Companions.SumsOfCharacters](../../../../AllFields/EveryField/Companions/SumsOfCharacters.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 1 | [GlobalRankOne/Measure](Measure.lean) → [Global/Measure](../../../Complements/LinearMethod/Characters/Global/Measure.lean) |
 | GlobalRankOne.lean | 1 | [GlobalRankOne/Measure](Measure.lean) → [Characters/GlobalRankOne](../GlobalRankOne.lean) |
 | ZetaOperator | 1 | [GlobalRankOne/NeatLevel](NeatLevel.lean) → [ZetaOperator/ArtinMapLemmas](../../ZetaOperator/ArtinMapLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

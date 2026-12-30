@@ -16,17 +16,49 @@ One exit from this directory is [AlgebraicallyClosed](AlgebraicallyClosed.lean),
 
 [RiemannRoch/AlgebraicallyClosed](AlgebraicallyClosed.lean) → [RiemannRoch/Main](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/Main.lean) → [Statement/Main](../../../../../AnabelianGeometry/SectionConjecture/Statement/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlgebraicallyClosed.lean](AlgebraicallyClosed.lean#L124) at line 124
+## Statement of `exists_restrict_eq`
 
-~~~lean
-theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
-~~~
+In this directory, [RiemannRoch.OfResidueTheorem](OfResidueTheorem.lean#L5812) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OfResidueTheorem.lean](OfResidueTheorem.lean#L6266) at line 6266
+- $( v : \mathsf{Place} \thinspace K \thinspace ( \mathsf{RatFunc} \thinspace K ) )$
 
-~~~lean
-theorem AlgebraicCurve.functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
-~~~
+The conclusion is
+
+$$
+\exists w : \mathsf{Place} \thinspace K \thinspace F , w . \mathsf{restrict} \thinspace ( \mathsf{RatFunc} \thinspace K ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_restrict_eq
+    (v : Place K (RatFunc K)) :
+    ∃ w : Place K F, w.restrict (RatFunc K) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["OfResidueTheorem"]
+    m2["CanonicalDivisor"]
+    m3["DivisorClassGroup"]
+    m4["AlgebraicallyClosed"]
+    m5["FirstConsequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [RiemannRoch.OfResidueTheorem](OfResidueTheorem.lean) · [AlgebraicCurve.CanonicalDivisor](../../../Definitions/AlgebraicCurve/CanonicalDivisor.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [RiemannRoch.AlgebraicallyClosed](AlgebraicallyClosed.lean) · [RiemannRoch.FirstConsequences](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/FirstConsequences.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 3 | [RiemannRoch/AlgebraicallyClosed](AlgebraicallyClosed.lean) → [RiemannRoch/Main](../../../../../AnabelianGeometry/SectionConjecture/RiemannRoch/Main.lean) |
 | InvertibleSheaf | 3 | [RiemannRoch/CanonicalDivisorGenus](CanonicalDivisorGenus.lean) → [InvertibleSheaf/SectionsFromEulerCharacteristic](../InvertibleSheaf/SectionsFromEulerCharacteristic.lean) |
 | CechCohomology | 2 | [RiemannRoch/IndexOfSpecialtyFormula](IndexOfSpecialtyFormula.lean) → [CechCohomology/RiemannRoch](../CechCohomology/RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [EffectiveTheta/T
 
 [Equations/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L123) at line 123
+## Statement of `eq_rename_of_pderiv_eq_zero`
 
-~~~lean
-theorem equations_of (kernel : TangentKernel) (rational : TorsionRational) (dense : TorsionDense) :
-~~~
+In this directory, [Equations.VanishingForms](VanishingForms.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallKernelVectors.lean](SmallKernelVectors.lean#L92) at line 92
+- $\lbrace Q : \mathsf{MvPolynomial} \thinspace ( \mathsf{Option} \thinspace \kappa ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_kernel_vector {n Λ : Type} [Fintype n] (i : L →+* ℂ) (r : Λ → n → L) {h : ℝ} (h0 : 0 ≤ h)
-~~~
+- $( h : \mathsf{pderiv} \thinspace \mathsf{none} \thinspace Q = 0 )$
+
+The conclusion is
+
+$$
+\exists R , \mathsf{rename} \thinspace \mathsf{some} \thinspace R = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_rename_of_pderiv_eq_zero
+    {Q : MvPolynomial (Option κ) ℂ}
+    (h : pderiv none Q = 0) :
+    ∃ R, rename some R = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingForms"]
+    m1["Equations.Main"]
+    m2["Theta.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Equations.VanishingForms](VanishingForms.lean) · [Equations.Main](Main.lean) · [Theta.Main](../Theta/Main.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theta | 1 | [Equations/Main](Main.lean) → [Theta/Main](../Theta/Main.lean) |
 | Variety | 1 | [Equations/Main](Main.lean) → [Variety/TorelliStatement](../Variety/TorelliStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

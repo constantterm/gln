@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Inte
 
 [FinitenessCriterion/Defs](Defs.lean) → [Integers/Defs](../Defs.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L23) at line 23
+## Statement of `exists_hull`
 
-~~~lean
-theorem FiniteOver.isAlgebraicExt [Complete Ω] {K F : SubField Ω} (l : K ≤ F) : FiniteOver K F → IsAlgebraicExt K F :=
-~~~
+In this directory, [FinitenessCriterion.Hull](Hull.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( X : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem SeparabilityCondition.lin (l : K ≤ F) (h : SeparabilityCondition K F) : SeparabilityCondition (K.preimage F.incl) ⊤ := fun ε' p => (h ε' p).imp fun ε => .imp_right <| by
-~~~
+The conclusion is
+
+$$
+\exists U , K \thinspace U \land X \le U \land \forall V , K \thinspace V \to X \le V \to U \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hull
+    (X : L.Sub ι) :
+    ∃ U, K U ∧ X ≤ U ∧ ∀ V, K V → X ≤ V → U ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Hull"]
+    m2["Main"]
+    m3["SupermodularMaxima"]
+    m4["RationalMatrices"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FinitenessCriterion.Defs](Defs.lean) · [FinitenessCriterion.Hull](Hull.lean) · [Sites.Main](../../Sites/Main.lean) · [Smoothing.SupermodularMaxima](../../CurveSquare/Smoothing/SupermodularMaxima.lean) · [FinitenessCriterion.RationalMatrices](RationalMatrices.lean) · [Recurrence.Frames](../../Motives/Recurrence/Frames.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisExtensions | 1 | [FinitenessCriterion/UltrapowerHulls](UltrapowerHulls.lean) → [GaloisExtensions/Ultrapower](../GaloisExtensions/Ultrapower.lean) |
 | Main.lean | 1 | [FinitenessCriterion/Main](Main.lean) → [Integers/Main](../Main.lean) |
 | Minimality | 1 | [FinitenessCriterion/Defs](Defs.lean) → [Minimality/GenericHypothesis](../Minimality/GenericHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

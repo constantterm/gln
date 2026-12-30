@@ -16,17 +16,62 @@ One exit from this directory is [EffectiveRationality](EffectiveRationality.lean
 
 [ClassRepresentatives/EffectiveRationality](EffectiveRationality.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EffectiveRationality.lean](EffectiveRationality.lean#L13) at line 13
+## Statement of `exists_eq_of_mem_support_EP`
 
-~~~lean
-theorem placeDivisorTwelfthStatement_of (hJ5 : J5) (hPc : GaloisActionFirstClause) (hAc : PlaceDivisorThirdStatement) : PlaceDivisorTwelfthStatement := by
-~~~
+In this directory, [ClassRepresentatives.TupleSupport](TupleSupport.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericMain.lean](GenericMain.lean#L7) at line 7
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem placeDivisorFifteenthStatement_of (hJ5 : J5) (hPc : GaloisActionFirstClause) (hAc : PlaceDivisorThirdStatement) (hRa : PlaceDivisorFifthStatement) (hJ6 : J6) (hGv : GenericValuesStatement) (hPv …
-~~~
+$$
+( P : \mathsf{Fin} \thinspace C . g \to C . \mathsf{CurvePlace}_{2} )
+$$
+
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+$$
+( \mathsf{hV} : V \in ( C . \mathbf{N1}_{2} \thinspace P ) . \mathsf{support} )
+$$
+
+Here $\mathbf{N1}$ denotes `PlaceSumDivisor`.
+
+The conclusion is
+
+$$
+\exists i , P \thinspace i = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_of_mem_support_EP
+    (C : Cv K Ω)
+    (P : Fin C.g → C.CurvePlace₂)
+    (V : C.CurvePlace₂)
+    (hV : V ∈ (C.PlaceSumDivisor₂ P).support) :
+    ∃ i, P i = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["TupleSupport"]
+    m2["AlgebraicDescent"]
+    m3["GenericRepresentative"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [ClassRepresentatives.TupleSupport](TupleSupport.lean) · [ThetaNetRationality.AlgebraicDescent](../../AbelianVarieties/ThetaNetRationality/AlgebraicDescent.lean) · [ClassRepresentatives.GenericRepresentative](GenericRepresentative.lean)
 
 ## Files here
 
@@ -62,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [ClassRepresentatives/EffectiveRationality](EffectiveRationality.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | TorsionReduction | 3 | [ClassRepresentatives/EffectiveRationality](EffectiveRationality.lean) → [TorsionReduction/Main](../TorsionReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

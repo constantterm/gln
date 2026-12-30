@@ -16,11 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [DworkLimit/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L309) at line 309
+## Statement of `exp_bound`
 
-~~~lean
-theorem dwork (hM : T.AmaxCoefficientProperties p A) {n : ℕ} (l₀ l₁ : Fin (n + 1) → ℕ) (M b : ℕ) (g₀ : ∀ i, l₀ i ≤ M) (g₁ : ∀ i, l₁ i ≤ M)
-~~~
+In this directory, [DworkLimit.Main](Main.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists b , \forall k , c \cdot k \le b + 2^{k}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_bound
+    (c : ℕ) :
+    ∃ b, ∀ k, c * k ≤ b + 2 ^ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["Main"]
+    m2["GaloisAction<br/>Specialisation"]
+    m3["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [DworkLimit.Main](Main.lean) · [PotentialDiagonalisability.GaloisActionSpecialisation](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/GaloisActionSpecialisation.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DworkLimit/Main](Main.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

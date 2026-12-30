@@ -16,11 +16,47 @@ One exit from this directory is [Idempotents](Idempotents.lean), imported by [De
 
 [PeriodRingIdempotents/Idempotents](Idempotents.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Idempotents.lean](Idempotents.lean#L102) at line 102
+## Statement of `frobenius_tensor_coefficient`
 
-~~~lean
-theorem exists_idem (E : PadicHodge.PadicCoeffField p) (hK : ∀ x : PadicAlgCl p, x ^ (p ^ 2 - 1) = 1 → x ∈ E) :
-~~~
+In this directory, [PeriodRingIdempotents.Idempotents](Idempotents.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : A )$
+
+The conclusion is
+
+$$
+( \mathsf{PadicHodge} . m \varphi \thinspace p \thinspace A ) . R \thinspace ( \mathsf{PadicHodge} . \mathsf{aR} \thinspace p \thinspace A \thinspace a ) = \mathsf{PadicHodge} . \mathsf{aR} \thinspace p \thinspace A \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobenius_tensor_coefficient
+    (a : A) :
+    (PadicHodge.mφ p A).R (PadicHodge.aR p A a) = PadicHodge.aR p A a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["Idempotents"]
+    m2["AinfCompleteness"]
+    m3["Weights"]
+    m4["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [PeriodRingIdempotents.Idempotents](Idempotents.lean) · [PeriodRings.AinfCompleteness](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/AinfCompleteness.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -47,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [PeriodRingIdempotents/Idempotents](Idempotents.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

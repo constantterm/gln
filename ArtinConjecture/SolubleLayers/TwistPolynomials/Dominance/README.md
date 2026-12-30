@@ -16,17 +16,45 @@ One exit from this directory is [AdditiveCharacters](AdditiveCharacters.lean), i
 
 [Dominance/AdditiveCharacters](AdditiveCharacters.lean) → [TwistPolynomials/GaloisInvariance](../TwistPolynomials/GaloisInvariance.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdditiveCharacters.lean](AdditiveCharacters.lean#L190) at line 190
+## Statement of `HasSmallValues.mem`
 
-~~~lean
-theorem correct_anti (anti : Prop) (hL : IsFld D L) (hS : IsCStablePrimeSet D L S) (hW : D.CStable W) {q : σ → 𝔾 p → ℤ_[p]}
-~~~
+In this directory, [Dominance.GaussGenericCharacters](GaussGenericCharacters.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L89) at line 89
+- $( h : \mathsf{HasSmallValues} \thinspace \rho )$
 
-~~~lean
-theorem master [Finite σ] (anti : Prop) (hL : IsFld D L) (hW : IsCStablePrimeSet D L W) (hS : IsCStablePrimeSet D L S) (h₀ : C.IsTwist L χ₀) {χ : σ → C.UnitValuedFunctions} (h : ∀ s, C.IsTwist L (χ s))
-~~~
+The conclusion is
+
+$$
+\exists R , C . \mathsf{Small} \thinspace R \land \forall t , ( \rho \thinspace t : C . O ) \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasSmallValues.mem
+    (h : HasSmallValues ρ) :
+    ∃ R, C.Small R ∧ ∀ t, (ρ t : C.O) ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveCharacters"]
+    m1["GaussGenericCharacters"]
+    m2["GenericCoefficient"]
+    m3["ZariskiDensity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Dominance.AdditiveCharacters](AdditiveCharacters.lean) · [Dominance.GaussGenericCharacters](GaussGenericCharacters.lean) · [Dominance.GenericCoefficient](GenericCoefficient.lean) · [RealTwists.ZariskiDensity](../RealTwists/ZariskiDensity.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroundField | 1 | [Dominance/AdditiveCharacters](AdditiveCharacters.lean) → [GroundField/AnticyclotomicUnfolding](../GroundField/AnticyclotomicUnfolding.lean) |
 | LinearMethod | 1 | [Dominance/Unfolding](Unfolding.lean) → [PurityHypotheses/SimpleFactors](../../LinearMethod/Slice/PurityHypotheses/SimpleFactors.lean) |
 | TwistPolynomials | 1 | [Dominance/AdditiveCharacters](AdditiveCharacters.lean) → [TwistPolynomials/GaloisInvariance](../TwistPolynomials/GaloisInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Action](Action.lean), imported by [AllDegrees/J
 
 [Orders/Action](Action.lean) → [JetContinuation/WittAction](../WittAction.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L24) at line 24
+## Statement of `pairRow_mul_shift`
 
-~~~lean
-theorem wittActionOf_of (tori : PairToriOfLevels) (unipotent : PairUnipotentOfTori)
-~~~
+In this directory, [Orders.PairToriOfLevels](PairToriOfLevels.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionOfPlanes.lean](ActionOfPlanes.lean#L93) at line 93
+- $( r : \mathbb{Z} )$
 
-~~~lean
-theorem actionOfPlanes : ActionOfPlanes := by
-~~~
+- $( s : \mathsf{Witt} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{pairRow} \thinspace s \cdot ( \mathsf{shiftMatrix} \thinspace r ) . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathsf{Witt} \thinspace p ) = \mathsf{pairRow} \thinspace ( ( r : \mathsf{Witt} \thinspace p ) + s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pairRow_mul_shift
+    (r : ℤ)
+    (s : Witt p) :
+    pairRow s * (shiftMatrix r).map (Int.cast : ℤ → Witt p) = pairRow ((r : Witt p) + s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionStatement"]
+    m1["PairToriOfLevels"]
+    m2["WittAction"]
+    m3["Action"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Orders.ActionStatement](ActionStatement.lean) · [Orders.PairToriOfLevels](PairToriOfLevels.lean) · [JetContinuation.WittAction](../WittAction.lean) · [Orders.Action](Action.lean) · [JetContinuation.Main](../Main.lean)
 
 ## Files here
 
@@ -82,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittAction.lean | 7 | [Orders/Action](Action.lean) → [JetContinuation/WittAction](../WittAction.lean) |
 | Frames | 1 | [Orders/AgreementStatement](AgreementStatement.lean) → [Frames/OneRowModulusStatement](../Frames/OneRowModulusStatement.lean) |
 | ModulusOfContinuity.lean | 1 | [Orders/MeanBound](MeanBound.lean) → [JetContinuation/ModulusOfContinuity](../ModulusOfContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

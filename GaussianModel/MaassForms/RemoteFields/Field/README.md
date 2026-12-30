@@ -16,17 +16,47 @@ One exit from this directory is [FactorExchange](FactorExchange.lean), imported 
 
 [Field/FactorExchange](FactorExchange.lean) → [Galois/MergingSites](../../../RankTwo/SecondReduction/Orbits/Galois/MergingSites.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FactorExchange.lean](FactorExchange.lean#L12) at line 12
+## Statement of `window_eq_iff_mem_primesIn`
 
-~~~lean
-theorem exists_exact_swap (g : Equiv.Perm Site) {R : Set Site} (r : R.Countable) (f : ∀ s ∈ R, g s = s) {σ : ℕ → Type} [∀ n, Finite (σ n)]
-~~~
+In this directory, [Field.Basic](Basic.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiouvilleEmbedding.lean](LiouvilleEmbedding.lean#L76) at line 76
+- $\lbrace y : \mathsf{PrimePlace} \thinspace L \rbrace$
 
-~~~lean
-@[simp] theorem lowEmb_apply (Y : (FieldUltrapower 𝒱 L).Sub ι) : r.lowEmb Y = red Y := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{win} \thinspace y = n \leftrightarrow y . 1 \in \mathsf{primesIn} \thinspace 1 \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem window_eq_iff_mem_primesIn
+    {y : PrimePlace L} :
+    win y = n ↔ y.1 ∈ primesIn 1 n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["ConstantsAsLimits"]
+    m3["Degeneration"]
+    m4["LiouvilleEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RemoteFields.Defs](../Defs.lean) · [Field.Basic](Basic.lean) · [Field.ConstantsAsLimits](ConstantsAsLimits.lean) · [RemoteFields.Degeneration](../Degeneration.lean) · [Field.LiouvilleEmbedding](LiouvilleEmbedding.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankTwo | 3 | [Field/FactorExchange](FactorExchange.lean) → [Galois/MergingSites](../../../RankTwo/SecondReduction/Orbits/Galois/MergingSites.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

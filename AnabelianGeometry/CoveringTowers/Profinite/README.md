@@ -16,17 +16,49 @@ One exit from this directory is [Limit](Limit.lean), imported by [Exact/Example/
 
 [Profinite/Limit](Limit.lean) → [Example/Main](../Exact/Example/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L84) at line 84
+## Statement of `mk_eq_one_iff`
 
-~~~lean
-theorem Extension.exists_chain {p g : ℕ} [Fact p.Prime] {G : ProfiniteGrp.{0}}
-~~~
+In this directory, [Profinite.Layer](Layer.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace x : U \rbrace$
 
-~~~lean
-theorem limitTheorem : LimitTheorem := fun _ _ _ _ =>
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace U \thinspace x = 1 \leftrightarrow ( x : E ) \in \mathsf{derived} \thinspace U \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq_one_iff
+    {x : U} :
+    mk U x = 1 ↔ (x : E) ∈ derived U 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derived"]
+    m1["Layer"]
+    m2["Defs"]
+    m3["Level"]
+    m4["Large"]
+    m5["Homology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Profinite.Derived](Derived.lean) · [Profinite.Layer](Layer.lean) · [CoveringTowers.Defs](../Defs.lean) · [Profinite.Level](Level.lean) · [Profinite.Large](Large.lean) · [Lefschetz.Homology](../Lefschetz/Homology.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Forms | 6 | [Profinite/Main](Main.lean) → [Forms/Towers](../Forms/Towers.lean) |
 | Lifts | 5 | [Profinite/Cover](Cover.lean) → [Lifts/Limit](../Lifts/Limit.lean) |
 | Lefschetz | 4 | [Profinite/Layer](Layer.lean) → [Lefschetz/Homology](../Lefschetz/Homology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

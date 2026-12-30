@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [FundamentalGro
 
 [GenericTower/Basic](Basic.lean) → [TowerPlaces/Statement](../../FundamentalGroups/TowerPlaces/Statement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L16) at line 16
+## Statement of `twT_mono₄`
 
-~~~lean
-def fixedPlacesOfTowerAut {S : Set (HPlace k L)} (ph : twT k L A l S ≃+* twT k L A l S) : Set (HPlace k L) :=
-~~~
+In a related module on the import path, [BackAndForth.TowerRestriction](../../FundamentalGroups/BackAndForth/TowerRestriction.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPush.lean](FrobeniusPush.lean#L14) at line 14
+- $\lbrace S \thinspace S_{1} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) \rbrace$
 
-~~~lean
-def isTowerDatum {S : Set (HPlace k L)} {x : HPlace k L} (z : ℕ → k)
-~~~
+- $( h : S \subseteq S_{1} )$
+
+The conclusion is
+
+$$
+\mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S \le \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twT_mono₄
+    {S S₁ : Set (HPlace k L)}
+    (h : S ⊆ S₁) :
+    twT k L A l S ≤ twT k L A l S₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.<br/>GenericTower.Basic"]
+    m1["TowerRestriction"]
+    m2["FundamentalGroups.<br/>GenericTower.Basic"]
+    m3["Statement"]
+    m4["KummerLayer"]
+    m5["FixedField"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[GenericTower.Basic](Basic.lean) · [BackAndForth.TowerRestriction](../../FundamentalGroups/BackAndForth/TowerRestriction.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [TowerPlaces.Statement](../../FundamentalGroups/TowerPlaces/Statement.lean) · [GenericTower.KummerLayer](../../FundamentalGroups/GenericTower/KummerLayer.lean) · [FrattiniOpenness.FixedField](../../FundamentalGroups/FrattiniOpenness/FixedField.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 18 | [GenericTower/Basic](Basic.lean) → [TowerPlaces/Statement](../../FundamentalGroups/TowerPlaces/Statement.lean) |
 | Valuations | 1 | [GenericTower/Basic](Basic.lean) → [InertiaIndex/DecompositionGroupOrderKummer](../../Valuations/InertiaIndex/DecompositionGroupOrderKummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisCohomology
 
 [TameInertia/Main](Main.lean) → [FrobeniusOnCocycles/Part06](../../GaloisCohomology/FrobeniusOnCocycles/Part06.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `ginv`
 
-~~~lean
-theorem tameInertia_lemma_holds : PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory.D2 := by
-~~~
+In this directory, [TameInertia.TraceIdentity](TraceIdentity.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopologicallyUnipotent.lean](TopologicallyUnipotent.lean#L69) at line 69
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace k )$
 
-~~~lean
-theorem kill (A : Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l)) (hA : ∀ b ∈ A.charpoly.roots, ‖b - 1‖ < 1)
-~~~
+The conclusion is
+
+$$
+\exists G : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace k , M \cdot G \cdot M = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ginv
+    (M : Matrix (Fin d) (Fin d) k) :
+    ∃ G : Matrix (Fin d) (Fin d) k, M * G * M = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceIdentity"]
+    m1["AveragedTraces"]
+    m2["SubspaceTraces"]
+    m3["TameGenerator"]
+    m4["Main"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[TameInertia.TraceIdentity](TraceIdentity.lean) · [TameInertia.AveragedTraces](AveragedTraces.lean) · [FrobeniusOnCocycles.SubspaceTraces](../../GaloisCohomology/FrobeniusOnCocycles/SubspaceTraces.lean) · [FrobeniusOnCocycles.TameGenerator](../../GaloisCohomology/FrobeniusOnCocycles/TameGenerator.lean) · [TameInertia.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [TameInertia/TopologicallyUnipotent](TopologicallyUnipotent.lean) → [Pushforward/CharpolyRootsInverse](../../EtaleCohomology/Pushforward/CharpolyRootsInverse.lean) |
 | TraceFormula | 1 | [TameInertia/AveragedTraces](AveragedTraces.lean) → [FrobeniusTrace/SecondReduction](../../TraceFormula/FrobeniusTrace/SecondReduction.lean) |
 | TwistClasses | 1 | [TameInertia/TopologicallyUnipotent](TopologicallyUnipotent.lean) → [TwistClasses/Representatives](../TwistClasses/Representatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

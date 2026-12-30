@@ -16,17 +16,50 @@ One exit from this directory is [AxisExpansion](AxisExpansion.lean), imported by
 
 [SelmerVanishing/AxisExpansion](AxisExpansion.lean) → [GaloisRepresentations/SelmerVanishing](../SelmerVanishing.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AxisExpansion.lean](AxisExpansion.lean#L50) at line 50
+## Statement of `exists_marked`
 
-~~~lean
-theorem expands {θ : Sys D X.Λ} (h : θ.IsTrue) (hS : D.IsGoodModulus S.S) (hne : (S.S \ pPlaces p).Nonempty)
-~~~
+In this directory, [SelmerVanishing.TwistExpansion](TwistExpansion.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeLevel.lean](FreeLevel.lean#L36) at line 36
+- $( \mathsf{hT} : \mathsf{IsPrimeSet} \thinspace K \thinspace T )$
 
-~~~lean
-theorem exists_free (hW : W.IsRep A S) (hS : IsLevel D.K S) {n : ℕ} {Q : Fin n → Marked p} (hQ : IsNew D.K S Q) :
-~~~
+- $( h : \forall w \in T , w . \mathsf{IsDeep} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( P : \mathsf{Fin} \thinspace n \to \mathsf{Marked} \thinspace p ) , \mathsf{IsNew} \thinspace K \thinspace \varnothing \thinspace P \land \mathsf{primes} \thinspace K \thinspace P = T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_marked
+    (hT : IsPrimeSet K T)
+    (h : ∀ w ∈ T, w.IsDeep K) :
+    ∃ (n : ℕ) (P : Fin n → Marked p), IsNew K ∅ P ∧ primes K P = T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kolyvagin<br/>KuriharaRelation"]
+    m1["TwistExpansion"]
+    m2["Vector"]
+    m3["LocalIdealMembership"]
+    m4["AxisExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FixedPrimes.KolyvaginKuriharaRelation](../../FixedPrimes/KolyvaginKuriharaRelation.lean) · [SelmerVanishing.TwistExpansion](TwistExpansion.lean) · [Plucker.Vector](../Plucker/Vector.lean) · [FixedPrimes.LocalIdealMembership](../../FixedPrimes/LocalIdealMembership.lean) · [SelmerVanishing.AxisExpansion](AxisExpansion.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Patching | 2 | [SelmerVanishing/AxisExpansion](AxisExpansion.lean) → [Patching/Axis](../Patching/Axis.lean) |
 | SelmerVanishing.lean | 2 | [SelmerVanishing/AxisExpansion](AxisExpansion.lean) → [GaloisRepresentations/SelmerVanishing](../SelmerVanishing.lean) |
 | Bundles | 1 | [SelmerVanishing/LocalConditions](LocalConditions.lean) → [Isotropy/GaussPointCharts](../../Bundles/Residual/Isotropy/GaussPointCharts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

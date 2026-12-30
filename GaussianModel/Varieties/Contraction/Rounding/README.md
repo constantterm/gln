@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Varieties/Contra
 
 [Rounding/Main](Main.lean) → [Contraction/ThinValues](../ThinValues.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L214) at line 214
+## Statement of `eq_zero_of_neg`
 
-~~~lean
-theorem eventually_rounding : ∀ᶠ a : ℕ in atTop, ∀ᶠ w : ℕ in atTop, ∃ κ, 0 < ∑ n, κ n ∧ ∃ B > 0, ∀ {G : Local A} {L : Layout S G} [L.Divisible] (K : L.Kernel X tw c C) (z : G.O) [Central z]
-~~~
+In this directory, [Rounding.OperatorRing](OperatorRing.lean#L252) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorRing.lean](OperatorRing.lean#L285) at line 285
+- $( h : x \in L . \mathsf{deg} \thinspace X \thinspace ( d - c ) )$
 
-~~~lean
-theorem toric_axis (j) : (L.toric X).x (Pi.single j 1) = L.root X j 1 := roots_single j 1
-~~~
+The conclusion is
+
+$$
+d \lt c \to x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_neg
+    (h : x ∈ L.deg X (d - c)) :
+    d < c → x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeSheaves"]
+    m1["OperatorRing"]
+    m2["Kernel"]
+    m3["Module"]
+    m4["PairingRightAdjoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rounding.FreeSheaves](FreeSheaves.lean) · [Rounding.OperatorRing](OperatorRing.lean) · [Contraction.Kernel](../Kernel.lean) · [Rounding.Module](Module.lean) · [IntersectionNumbers.PairingRightAdjoint](../IntersectionNumbers/PairingRightAdjoint.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionNumbers | 2 | [Rounding/Main](Main.lean) → [IntersectionNumbers/Pairing](../IntersectionNumbers/Pairing.lean) |
 | ThinValues.lean | 1 | [Rounding/Main](Main.lean) → [Contraction/ThinValues](../ThinValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

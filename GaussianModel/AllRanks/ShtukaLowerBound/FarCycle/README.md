@@ -16,17 +16,56 @@ One exit from this directory is [VolumeGrowth](VolumeGrowth.lean), imported by [
 
 [FarCycle/VolumeGrowth](VolumeGrowth.lean) → [ShtukaLowerBound/TwoFarCycles](../TwoFarCycles.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VolumeGrowth.lean](VolumeGrowth.lean#L164) at line 164
+## Statement of `Lifts.tilt`
 
-~~~lean
-theorem gains_pow {γ : ℕ → SitedFieldEmbedding Ω Ω} {q : ℕ → ℝ} (one : ∀ R, 1 ≤ q R) (const : ∀ R (A : Ω.Sub Unit), k A → k (γ R A))
-~~~
+In this directory, [FarCycle.FamilyLift](FamilyLift.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallSystemAbsorption.lean](SmallSystemAbsorption.lean#L181) at line 181
+- $( y : C . \mathsf{Lifts} \thinspace d \thinspace X \thinspace Y )$
 
-~~~lean
-theorem cost_hull_le_of_sys_le_add_negligible {X Y M : I → Sys Φ} {z : β → I → InvertibleMatrixClass Φ} (x : (inUnits V 𝒰 u p).Over X) (y : (inUnits V 𝒰 u p).Over Y) (m : (inUnits V 𝒰 u p).Over M)
-~~~
+- $( h : C . \mathsf{HasHeights} \thinspace d \thinspace H )$
+
+- $( i )$
+
+- $( l : 0 \le \Lambda )$
+
+The conclusion is
+
+$$
+( C . \mathsf{family} \thinspace d ) . \mathsf{tilt} \thinspace Y \thinspace i \thinspace \Lambda = ( H \thinspace i ) . \mathsf{tilt} \thinspace X \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lifts.tilt
+    (y : C.Lifts d X Y)
+    (h : C.HasHeights d H)
+    (i)
+    (l : 0 ≤ Λ) :
+    (C.family d).tilt Y i Λ = (H i).tilt X Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveVolume"]
+    m1["FamilyLift"]
+    m2["Ultraproduct<br/>Representatives"]
+    m3["RuzsaInequality<br/>FieldExtensions"]
+    m4["VolumeGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FarCycle.PositiveVolume](PositiveVolume.lean) · [FarCycle.FamilyLift](FamilyLift.lean) · [RichFields.UltraproductRepresentatives](../../../MaassForms/RichFields/UltraproductRepresentatives.lean) · [CountingFunctions.RuzsaInequalityFieldExtensions](../../CountingFunctions/RuzsaInequalityFieldExtensions.lean) · [FarCycle.VolumeGrowth](VolumeGrowth.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [FarCycle/SmallSystemAbsorption](SmallSystemAbsorption.lean) → [Model/HeightBoundCost](../../../FormsAsCovers/Cover/Model/HeightBoundCost.lean) |
 | TwoFarCycles.lean | 1 | [FarCycle/VolumeGrowth](VolumeGrowth.lean) → [ShtukaLowerBound/TwoFarCycles](../TwoFarCycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

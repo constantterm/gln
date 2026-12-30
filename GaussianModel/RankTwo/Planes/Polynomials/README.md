@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllRanks/Ambient
 
 [Polynomials/Main](Main.lean) → [AmbientModel/MonomialModel](../../../AllRanks/AmbientModel/MonomialModel.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `C_mem_powerRing`
 
-~~~lean
-theorem Levels.exists_fresh {S : Set Site} (c : S.Countable) : ∃ Λ : Levels W, Disjoint S Λ.sites := by
-~~~
+In this directory, [Polynomials.AdmissibleRing](AdmissibleRing.lean#L192) gives the following theorem. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L135) at line 135
+The conclusion is
 
-~~~lean
-theorem distAt_kernel_le [Reductions L] (p : Nat.Primes) (y : ℤ) (pos : 0 < l) (o : PosDiv V) (z : 0 ≤ ε) (z' : 0 ≤ θ) (h : ε ≤ v) (h' : v ≤ Nat.card κ)
-~~~
+$$
+C \thinspace c \in \mathsf{powerRing} \thinspace R \leftrightarrow \mathsf{Powers} \thinspace R \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem C_mem_powerRing :
+    C c ∈ powerRing R ↔ Powers R c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AdmissibleRing"]
+    m2["Operators"]
+    m3["NewtonBasis"]
+    m4["TaylorSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Polynomials.Defs](Defs.lean) · [Polynomials.AdmissibleRing](AdmissibleRing.lean) · [Polynomials.Operators](Operators.lean) · [SmallDirections.NewtonBasis](../../../AllRanks/SmallDirections/NewtonBasis.lean) · [Theta.TaylorSeries](../../../AllRanks/Theta/TaylorSeries.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 4 | [Polynomials/Main](Main.lean) → [AmbientModel/MonomialModel](../../../AllRanks/AmbientModel/MonomialModel.lean) |
 | Leaf | 4 | [Polynomials/Frame](Frame.lean) → [Tube/DiscIntegralPolynomials](../../Leaf/Tube/DiscIntegralPolynomials.lean) |
 | Congruence | 2 | [Polynomials/Moebius](Moebius.lean) → [Block/KernelSpan](../../Congruence/Rows/Block/KernelSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

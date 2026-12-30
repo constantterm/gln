@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Commutation/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `one_add_add_eq_mul_of_mul_eq_zero`
 
-~~~lean
-theorem main : St_rel → St_rot → St_comm := by
-~~~
+In this directory, [Commutation.RingIdentities](RingIdentities.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortRoot.lean](ShortRoot.lean#L82) at line 82
+- $\lbrace X \thinspace Y : M \rbrace$
 
-~~~lean
-theorem ne_flip {a : Fin n × Bool} {i : Fin n} (h : a ≠ (i, false)) : ((i, true) : Fin n × Bool).1 ≠ a.1 ∨ ((i, true) : Fin n × Bool).2 = a.2 := by
-~~~
+- $( h : X \cdot Y = 0 )$
+
+The conclusion is
+
+$$
+1 + ( X + Y ) = ( 1 + X ) \cdot ( 1 + Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_add_add_eq_mul_of_mul_eq_zero
+    {X Y : M}
+    (h : X * Y = 0) :
+    1 + (X + Y) = (1 + X) * (1 + Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RingIdentities"]
+    m2["Anticommutation"]
+    m3["LongRoot"]
+    m4["CliffordRelations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpinorGroup.Statement](../../../SpinorGroup/Statement.lean) · [Commutation.RingIdentities](RingIdentities.lean) · [Commutation.Anticommutation](Anticommutation.lean) · [Commutation.LongRoot](LongRoot.lean) · [SpinorGroup.CliffordRelations](../CliffordRelations.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Commutation/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

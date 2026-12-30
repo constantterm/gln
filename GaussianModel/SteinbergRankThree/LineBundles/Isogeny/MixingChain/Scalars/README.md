@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LimitShe
 
 [Scalars/Main](Main.lean) → [LimitSheaf/Main](../../LimitSheaf/Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `keeps_iff`
 
-~~~lean
-theorem exists_scalars (K : Lin) [Ranked K] (h : ∀ (n : ℕ) (v : K.M), n ≠ 0 → n • v = 0 → v = 0) :
-~~~
+In this directory, [Scalars.Main](Main.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalMatrixAction.lean](RationalMatrixAction.lean#L67) at line 67
+- $\lbrace L : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem exists_matrixHom [DecidableEq α] :
-~~~
+- $\lbrace x : \mathsf{Op} \thinspace L \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Keeps} \thinspace x \leftrightarrow \forall ( \iota : \mathsf{Type} ) \thinspace [ \mathsf{Finite} \thinspace \iota ] \thinspace ( X : L . \mathsf{Sub} \thinspace \iota ) , \mathsf{Galois} . \mathsf{turn} \thinspace x . \mathsf{graph} \thinspace X \le X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keeps_iff
+    {L : Lin}
+    {x : Op L} :
+    Keeps x ↔ ∀ (ι : Type) [Finite ι] (X : L.Sub ι), Galois.turn x.graph X ≤ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalMatrixAction"]
+    m1["Scalars.Main"]
+    m2["StableComplement"]
+    m3["LimitSheaf.Main"]
+    m4["MixingChain.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Scalars.RationalMatrixAction](RationalMatrixAction.lean) · [Scalars.Main](Main.lean) · [Scalars.StableComplement](StableComplement.lean) · [LimitSheaf.Main](../../LimitSheaf/Main.lean) · [MixingChain.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LimitSheaf | 1 | [Scalars/Main](Main.lean) → [LimitSheaf/Main](../../LimitSheaf/Main.lean) |
 | Main.lean | 1 | [Scalars/Main](Main.lean) → [MixingChain/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

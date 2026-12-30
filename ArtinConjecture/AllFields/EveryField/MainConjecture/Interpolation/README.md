@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [MainConjecture/D
 
 [Interpolation/Main](Main.lean) → [Duality/Interpolation](../Duality/Interpolation.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `exists_fixed`
 
-~~~lean
-theorem interpolates [IsDomain A] (hX : 𝔷.X = 𝔤.X) (pu : Pushes n 𝔷) {du} (ei : HasEigs n 𝔷 𝔤 du) (rs : Residual 𝔣 θ 𝔷 𝔤) {Θ} (sys : 𝔷.IsSys 𝔣 θ Θ) (fam : IsFamily S P)
-~~~
+In this directory, [Interpolation.NumberAlgebra](NumberAlgebra.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitOfMeasures.lean](LimitOfMeasures.lean#L224) at line 224
+- $\lbrace c : O \rbrace$
 
-~~~lean
-theorem residual [Fits p W] {κ : 𝔸 W (wildLev F).H} (hκ : IsUnit κ) (sp : 𝔬.Splits 𝔣 κ (maximalIdeal R) 1 θ)
-~~~
+- $( m : c \in \mathsf{maximalIdeal} \thinspace O )$
+
+- $( r : \mathsf{Polynomial} \thinspace O )$
+
+The conclusion is
+
+$$
+\exists t , t = 1 + c \cdot r . \mathsf{eval} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixed
+    {c : O}
+    (m : c ∈ maximalIdeal O)
+    (r : Polynomial O) :
+    ∃ t, t = 1 + c * r.eval t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerDefs"]
+    m1["NumberAlgebra"]
+    m2["NumberLimit"]
+    m3["Number"]
+    m4["Sheet"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MainConjecture.TowerDefs](../TowerDefs.lean) · [Interpolation.NumberAlgebra](NumberAlgebra.lean) · [Interpolation.NumberLimit](NumberLimit.lean) · [Interpolation.Number](Number.lean) · [MainConjecture.Sheet](../Sheet.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 1 | [Interpolation/Main](Main.lean) → [Duality/Interpolation](../Duality/Interpolation.lean) |
 | Interpolation.lean | 1 | [Interpolation/Main](Main.lean) → [MainConjecture/Interpolation](../Interpolation.lean) |
 | Operators | 1 | [Interpolation/LimitOfMeasures](LimitOfMeasures.lean) → [ExplicitUnit/Limit](../../Operators/RankOneMainConjecture/ExplicitUnit/Limit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

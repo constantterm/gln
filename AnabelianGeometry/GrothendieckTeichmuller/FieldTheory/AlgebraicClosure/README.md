@@ -16,17 +16,47 @@ One exit from this directory is [KummerPart17](KummerPart17.lean), imported by [
 
 [AlgebraicClosure/KummerPart17](KummerPart17.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerPart17.lean](KummerPart17.lean#L57) at line 57
+## Statement of `mem_range_iff_eq_zero_or_one`
 
-~~~lean
-theorem kummerOfInputs_holds : kummerOfInputs := by
-~~~
+In this directory, [AlgebraicClosure.Part16](Part16.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L136) at line 136
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem actionFirstImplication_holds : actionFirstImplication := by
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Set} . \mathsf{range} \thinspace \mathsf{a01} . 1 \leftrightarrow z = 0 \lor z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_iff_eq_zero_or_one
+    (z : ℂ) :
+    z ∈ Set.range a01.1 ↔ z = 0 ∨ z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Part16"]
+    m2["Assembly"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisAction.Algebra](../../Statements/GaloisAction/Algebra.lean) · [AlgebraicClosure.Part16](Part16.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean) · [Marking.Statement](../../FundamentalGroups/Marking/Statement.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 20 | [AlgebraicClosure/KummerPart17](KummerPart17.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

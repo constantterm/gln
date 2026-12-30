@@ -16,17 +16,45 @@ One exit from this directory is [HasseInvariants](HasseInvariants.lean), importe
 
 [Zip/HasseInvariants](HasseInvariants.lean) → [HasseInvariants/ZipOfDisplay](../HasseInvariants/ZipOfDisplay.lean) → … 6 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HasseInvariants.lean](HasseInvariants.lean#L134) at line 134
+## Statement of `Value.eq_zero`
 
-~~~lean
-theorem exists_pow_turn (dual : 𝔗.C true = (𝔗.C false)ᶜ) {c : ℕ} (le : 𝔗.dim + 1 - c + #(𝔗.C false) ≤ 𝔗.N) (Q : ℕ) :
-~~~
+In this directory, [Zip.HasseOverField](HasseOverField.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortZips.lean](ShortZips.lean#L118) at line 118
+- $( v : \mathsf{Value} \thinspace n \thinspace x \thinspace c )$
 
-~~~lean
-theorem below_of_near {G₀ G₁ H₀ H₁ Z₀ Z₁ : Matrix (Fin 𝔗.N) (Fin 𝔗.N) K}
-~~~
+The conclusion is
+
+$$
+c = 0 \leftrightarrow \mathsf{Below} \thinspace n \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Value.eq_zero
+    (v : Value n x c) :
+    c = 0 ↔ Below n x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Length"]
+    m1["HasseOverField"]
+    m2["ShortZips"]
+    m3["HasseInvariants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Zip.Length](Length.lean) · [Zip.HasseOverField](HasseOverField.lean) · [Zip.ShortZips](ShortZips.lean) · [Zip.HasseInvariants](HasseInvariants.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HasseInvariants | 1 | [Zip/HasseInvariants](HasseInvariants.lean) → [HasseInvariants/ZipOfDisplay](../HasseInvariants/ZipOfDisplay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

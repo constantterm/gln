@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [Pushforward/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `wO`
 
-~~~lean
-theorem rPush_of : Pts → Str → Lin → Rst → PushforwardRelDimZero → PushforwardRelDimOne → Real → Nrm → Det → RPush := by
-~~~
+In this directory, [Pushforward.FibreGaloisGroup](FibreGaloisGroup.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finite.lean](Finite.lean#L6) at line 6
+- $( c )$
 
-~~~lean
-theorem finite_pushforward_holds : PushforwardRelDimZero := by
-~~~
+The conclusion is
+
+$$
+e \thinspace c \in w \leftrightarrow c \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wO
+    (c) :
+    e c ∈ w ↔ c ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cocycles"]
+    m1["FibreGaloisGroup"]
+    m2["NormalizedFibre"]
+    m3["Part01"]
+    m4["FibreCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pushforward.Cocycles](Cocycles.lean) · [Pushforward.FibreGaloisGroup](FibreGaloisGroup.lean) · [Pushforward.NormalizedFibre](NormalizedFibre.lean) · [Specialization.Part01](../../Valuations/Specialization/Part01.lean) · [Pushforward.FibreCocycles](FibreCocycles.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [Pushforward/Finite](Finite.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) |
 | FundamentalGroups | 1 | [Pushforward/CyclotomicCharacter](CyclotomicCharacter.lean) → [BranchLocusPurity/Localization](../../FundamentalGroups/BranchLocusPurity/Localization.lean) |
 | WeightGap | 1 | [Pushforward/CyclotomicCharacter](CyclotomicCharacter.lean) → [WeightGap/DirectSum](../WeightGap/DirectSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

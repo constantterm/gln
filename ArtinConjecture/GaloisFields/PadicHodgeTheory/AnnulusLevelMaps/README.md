@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AnnulusLevelMaps/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `transition_layerAnnulusMap`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.lvl178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Lvl178C := by
-~~~
+In this directory, [AnnulusLevelMaps.TransitionMaps](TransitionMaps.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MapToDeRham.lean](MapToDeRham.lean#L165) at line 165
+- $( q : Q \thinspace p )$
 
-~~~lean
-theorem main (p : ℕ) [Fact p.Prime] : Lvl178 p := by
-~~~
+The conclusion is
+
+$$
+\rho B \thinspace E \thinspace k \thinspace ( \mathsf{qD} \thinspace E \thinspace ( k + 1 ) \thinspace d \thinspace q ) = \mathsf{qD} \thinspace E \thinspace k \thinspace d \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transition_layerAnnulusMap
+    (q : Q p) :
+    ρB E k (qD E (k + 1) d q) = qD E k d q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisEquivariance"]
+    m1["TransitionMaps"]
+    m2["MapToDeRham"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AnnulusLevelMaps.GaloisEquivariance](GaloisEquivariance.lean) · [AnnulusLevelMaps.TransitionMaps](TransitionMaps.lean) · [AnnulusLevelMaps.MapToDeRham](MapToDeRham.lean) · [AnnulusLevelMaps.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [AnnulusLevelMaps/Main](Main.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

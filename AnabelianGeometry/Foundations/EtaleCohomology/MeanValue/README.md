@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [MeanValue/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `FibreEigenvalueData.im2`
 
-~~~lean
-theorem mean_of (hP : Pts) (h1 : PushforwardRelDimOne) (hR : Res) (hRe : Real) : Mean := by
-~~~
+In this directory, [MeanValue.FibreEigenvalueBound](FibreEigenvalueBound.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceBound.lean](TraceBound.lean#L29) at line 29
+- $\lbrace h \rbrace$
 
-~~~lean
-theorem PushforwardCoinvariantData.r1b (hP : Pts) (h1 : PushforwardRelDimOne) (hR : Res) (hA : ∀ a, Nice ka A a → RealTraceSystemsProperty ka kb l a) (hF : PushforwardHypotheses ka kb b X e) (h : IsGalo…
-~~~
+- $( \mathsf{hh} : h \in \mathbf{N1} \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `ImageFixingElements`, $\mathbf{N2}$ denotes `GeometricElements`.
+
+The conclusion is
+
+$$
+\exists g \in \mathbf{N2} \thinspace D , M \thinspace X \thinspace ( \varphi \thinspace g ) = M \thinspace X \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FibreEigenvalueData.im2
+    {h}
+    (hh : h ∈ ImageFixingElements e) :
+    ∃ g ∈ GeometricElements D, M X (φ g) = M X h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FibreEigenvalueBound"]
+    m2["RealSystems"]
+    m3["TraceBound"]
+    m4["RankOne"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WeightGap.Main](../WeightGap/Main.lean) · [MeanValue.FibreEigenvalueBound](FibreEigenvalueBound.lean) · [MeanValue.RealSystems](RealSystems.lean) · [MeanValue.TraceBound](TraceBound.lean) · [LocalSystems.RankOne](../LocalSystems/RankOne.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [MeanValue/Main](Main.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) |
 | GaloisRepresentations | 1 | [MeanValue/TraceBound](TraceBound.lean) → [Weights/DeterminantWeights](../../GaloisRepresentations/Weights/DeterminantWeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

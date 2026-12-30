@@ -16,17 +16,52 @@ One exit from this directory is [SimplePoleForms](SimplePoleForms.lean), importe
 
 [Homomorphisms/SimplePoleForms](SimplePoleForms.lean) → [FibreSums/OrbitDegreeBound](../../FibreSums/OrbitDegreeBound.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimplePoleForms.lean](SimplePoleForms.lean#L66) at line 66
+## Statement of `conj_mem_subgroup_iff`
 
-~~~lean
-theorem logarithmicFormsExist_of_hypotheses : W0 → SurfaceActionWeightCriterion.CurveGroupComparison → LogarithmicFormsExist := by
-~~~
+In this directory, [Homomorphisms.VertexCoboundary](VertexCoboundary.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomomorphismSpace.lean](HomomorphismSpace.lean#L136) at line 136
+- $\lbrace o : Q \rbrace$
 
-~~~lean
-theorem homomorphismSpace_cr_of_rc (c : CornerRules) (hp : p ≠ 2) (h : IsUnramifiedContinuousRep X t B J (n := 0) 1) {l l' : X.Au → ℂ_[p]} (e : ∀ s ∈ J, l' s = l s) {V} (v : V ∈ X.PP t Bᶜ) : cr X t 1 l'…
-~~~
+- $( f : Q )$
+
+The conclusion is
+
+$$
+f \cdot o \cdot f^{-1} \in O \leftrightarrow o \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_subgroup_iff
+    {o : Q}
+    (f : Q) :
+    f * o * f⁻¹ ∈ O ↔ o ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroup"]
+    m1["VertexCoboundary"]
+    m2["GraphClassStatements"]
+    m3["ChartSolutionStatements"]
+    m4["VertexFunctions"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.SurfaceGroup](../../Statements/SurfaceGroup.lean) · [Homomorphisms.VertexCoboundary](VertexCoboundary.lean) · [SurfaceGroupActions.GraphClassStatements](../../GraphClassStatements.lean) · [Assembly.ChartSolutionStatements](../Assembly/ChartSolutionStatements.lean) · [Homomorphisms.VertexFunctions](VertexFunctions.lean) · [Assembly.Part02](../Assembly/Part02.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGenusZero | 2 | [Homomorphisms/SimplePoleForms](SimplePoleForms.lean) → [CyclotomicCharacter/Basic](../../../AbsoluteGenusZero/CyclotomicCharacter/Basic.lean) |
 | Curves | 1 | [Homomorphisms/SimplePoleForms](SimplePoleForms.lean) → [Part04/Part09](../../../Curves/Part01/Part04/Part09.lean) |
 | CurvesOverTowers | 1 | [Homomorphisms/SimplePoleForms](SimplePoleForms.lean) → [FiniteKernel/PrincipalDivisorDegree](../../../CurvesOverTowers/PadicSeriesOnSheets/FiniteKernel/PrincipalDivisorDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

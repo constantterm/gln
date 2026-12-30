@@ -16,17 +16,49 @@ One exit from this directory is [AutomorphicInduction](AutomorphicInduction.lean
 
 [OverRationals/AutomorphicInduction](AutomorphicInduction.lean) → [Correspondence/BaseChangeDescent](../../../../../FormsAsCovers/Correspondence/BaseChangeDescent.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AutomorphicInduction.lean](AutomorphicInduction.lean#L111) at line 111
+## Statement of `eulerPoly_of_powerSum`
 
-~~~lean
-theorem exists_double (H : Q.RationalCuspFormHypotheses) (B : Q.BaseChange F) (T : F.ConverseTheorem) {d : ℕ} {S : Finset ℕ} {t : ℕ → Multiset ℂ}
-~~~
+In this directory, [OverRationals.AutomorphicInduction](AutomorphicInduction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankinSelbergPoles.lean](RankinSelbergPoles.lean#L101) at line 101
+- $( h : \forall j : \mathbb{N} + , \mathsf{powerSum} \thinspace t \thinspace j = \mathsf{powerSum} \thinspace u \thinspace j )$
 
-~~~lean
-theorem tendsto_meanSquare (l : Multiset Q.Form) (h : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ z ∈ Q.params l p, ‖z‖ ≤ 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{eulerPoly} \thinspace t = \mathsf{eulerPoly} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eulerPoly_of_powerSum
+    (h : ∀ j : ℕ+, powerSum t j = powerSum u j) :
+    eulerPoly t = eulerPoly u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelbergPoles"]
+    m1["AutomorphicInduction"]
+    m2["SplitQuadraticFields"]
+    m3["ConverseTheorem"]
+    m4["Main"]
+    m5["BaseChangeDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OverRationals.RankinSelbergPoles](RankinSelbergPoles.lean) · [OverRationals.AutomorphicInduction](AutomorphicInduction.lean) · [OverRationals.SplitQuadraticFields](SplitQuadraticFields.lean) · [Statement.ConverseTheorem](../Statement/ConverseTheorem.lean) · [OverRationals.Main](Main.lean) · [Correspondence.BaseChangeDescent](../../../../../FormsAsCovers/Correspondence/BaseChangeDescent.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [OverRationals/AutomorphicInduction](AutomorphicInduction.lean) → [Correspondence/BaseChangeDescent](../../../../../FormsAsCovers/Correspondence/BaseChangeDescent.lean) |
 | FromFamily.lean | 1 | [OverRationals/Main](Main.lean) → [ConverseTheorem/FromFamily](../FromFamily.lean) |
 | WeilGroupCharacters | 1 | [OverRationals/RankinSelbergPoles](RankinSelbergPoles.lean) → [WeilGroupCharacters/RiemannZerosAndPoles](../../WeilGroupCharacters/RiemannZerosAndPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

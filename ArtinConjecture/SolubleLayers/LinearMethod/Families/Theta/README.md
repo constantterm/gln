@@ -16,17 +16,48 @@ One exit from this directory is [Functions](Functions.lean), imported by [Famili
 
 [Theta/Functions](Functions.lean) → [LimitFields/AlgebraicCharacters](../LimitFields/AlgebraicCharacters.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Functions.lean](Functions.lean#L64) at line 64
+## Statement of `rotationKernelField_le`
 
-~~~lean
-theorem IsΘ.hasΘ {Θ} (h : V.IsΘ X ν S Θ) : V.HasΘ X ν S := Classical.epsilon_spec ⟨Θ, h⟩
-~~~
+In this directory, [Theta.Defs](Defs.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [HeckeAlgebra.lean](HeckeAlgebra.lean#L111) at line 111
+Here $\mathbf{N1}$ denotes `RotationKernelField`.
 
-~~~lean
-theorem exists_psi : ∃ ψ : Cl (RotationKernelField M.setting).toSubgroup (pPlaces J.p) →* (Iwasawa M.Y.O M.S.W)ˣ, (∀ g, ¬ IsUnit ((ψ g).1 - 1)) ∧
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \le D . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rotationKernelField_le :
+    RotationKernelField D ≤ D.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicTwists"]
+    m1["Defs"]
+    m2["Maps"]
+    m3["Setting"]
+    m4["XiDefs"]
+    m5["Primitivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitFields.AlgebraicTwists](../LimitFields/AlgebraicTwists.lean) · [Theta.Defs](Defs.lean) · [Coefficients.Maps](../Coefficients/Maps.lean) · [LinearMethod.Setting](../../Setting.lean) · [Galois.XiDefs](../Galois/XiDefs.lean) · [Comparison.Primitivity](../Comparison/Primitivity.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 5 | [Theta/Functions](Functions.lean) → [Construction/Statement](../../Multivectors/Construction/Statement.lean) |
 | Galois | 4 | [Theta/HeckeAlgebra](HeckeAlgebra.lean) → [Galois/SelmerDeterminants](../Galois/SelmerDeterminants.lean) |
 | LimitFields | 3 | [Theta/Functions](Functions.lean) → [LimitFields/AlgebraicCharacters](../LimitFields/AlgebraicCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

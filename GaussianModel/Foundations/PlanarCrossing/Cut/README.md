@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Plan
 
 [Cut/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `pieces_mem`
 
-~~~lean
-theorem cutClaim (names : LabelledPlaneGraphStatement) (division : DivisionClaim) (contract : ContractClaim) : CutClaim := by
-~~~
+In this directory, [Cut.Count](Count.lean#L64) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L239) at line 239
+- $( K : \mathsf{Multiset} \thinspace ( A . \mathsf{Filled} \thinspace Z \thinspace m \thinspace T ) )$
 
-~~~lean
-theorem bijOn_tiles (h2 : 2 ≤ m) (hm : ∀ t e s, (.inr e, s) ∈ ports t → e < m) (hZ : ∀ t, count t ∈ Z)
-~~~
+The conclusion is
+
+$$
+\forall p \in K . \mathsf{map} \thinspace \mathsf{piece} , p \in A . \mathsf{Ps}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pieces_mem
+    (K : Multiset (A.Filled Z m T)) :
+    ∀ p ∈ K.map piece, p ∈ A.Ps
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapes"]
+    m1["Count"]
+    m2["Cut.Main"]
+    m3["PlanarCrossing.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cut.Shapes](Shapes.lean) · [Cut.Count](Count.lean) · [Cut.Main](Main.lean) · [PlanarCrossing.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Cut/Main](Main.lean) → [PlanarCrossing/Main](../Main.lean) |
 | Ramanujan | 1 | [Cut/Main](Main.lean) → [WireCrossingDiagonalArgument/Main](../../../Ramanujan/HardFields/WireCrossingDiagonalArgument/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

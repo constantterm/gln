@@ -16,17 +16,50 @@ One exit from this directory is [CuspKernelMatrix](CuspKernelMatrix.lean), impor
 
 [ClosedGroupSteps/CuspKernelMatrix](CuspKernelMatrix.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspKernelMatrix.lean](CuspKernelMatrix.lean#L78) at line 78
+## Statement of `sc_eta`
 
-~~~lean
-theorem cusp_values_eq_matrix_kernel : ExistsCuspKernelMatrix₂ p := cusp_values_eq_matrix_kernel_of_classes p (AbsoluteGrothendieck.W71.discFunctionProperties_holds₃ p) (Up.markedGroups_classesOfPoint p)
-~~~
+In this directory, [ClosedGroupSteps.EtaGrowth](EtaGrowth.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaGrowthBound.lean](EtaGrowthBound.lean#L7) at line 7
+- $( z : \mathsf{Pt} \thinspace M )$
 
-~~~lean
-theorem sc_HI_top : L0.OldEtaComponentsGrowthBound p := sc_HI p (Up.up_HI p)
-~~~
+- $( x : z . G . \mathsf{CC} )$
+
+The conclusion is
+
+$$
+z . \mathsf{up} . \mathsf{eta} \thinspace x = z . \mathsf{eta} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_eta
+    (z : Pt M)
+    (x : z.G.CC) :
+    z.up.eta x = z.eta x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ClosedGroupSteps.EtaGrowth"]
+    m2["EtaGrowthBound"]
+    m3["FineStep"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.ClosedGroupSteps.EtaGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedSurfaceGroups.Statement](../Statement.lean) · [ClosedGroupSteps.EtaGrowth](EtaGrowth.lean) · [ClosedGroupSteps.EtaGrowthBound](EtaGrowthBound.lean) · [Clusters.FineStep](../Clusters/FineStep.lean) · [ClosedGroupSteps.EtaGrowth](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ClosedGroupSteps/EtaGrowth.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FromExistence.lean | 2 | [ClosedGroupSteps/CuspKernelMatrix](CuspKernelMatrix.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | ClosedGroupsModuloCusps | 1 | [ClosedGroupSteps/CuspKernelMatrix](CuspKernelMatrix.lean) → [InductiveStep/ClassKernel](../../ClosedGroupsModuloCusps/InductiveStep/ClassKernel.lean) |
 | Clusters | 1 | [ClosedGroupSteps/EtaGrowth](EtaGrowth.lean) → [Clusters/FineStep](../Clusters/FineStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

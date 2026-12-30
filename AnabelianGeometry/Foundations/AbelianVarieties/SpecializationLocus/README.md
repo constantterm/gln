@@ -16,17 +16,58 @@ One exit from this directory is [ConjugatePoints](ConjugatePoints.lean), importe
 
 [SpecializationLocus/ConjugatePoints](ConjugatePoints.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L13) at line 13
+## Statement of `to_unique`
 
-~~~lean
-theorem conjugate_points_statement_of_parts (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hPs : ThetaFunctionFourthStatement) (hSp0 : RingHomExtendsToSpecialization) (hXs : PlaceDivisorTenthState…
-~~~
+In this directory, [SpecializationLocus.RelationsInclusion](RelationsInclusion.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionDrop.lean](DimensionDrop.lean#L32) at line 32
+- $\lbrace s : \mathsf{Sp} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem locus_trdeg_of_hypotheses (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hPs : ThetaFunctionFourthStatement) (hSp0 : RingHomExtendsToSpecialization) (hC0 : C0) :
-~~~
+- $\lbrace a \thinspace b \thinspace b^{\prime} : \Omega \rbrace$
+
+$$
+( \mathsf{h1} : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b )
+$$
+
+$$
+( \mathsf{h2} : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b^{\prime} )
+$$
+
+The conclusion is
+
+$$
+b = b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_unique
+    {s : Sp Ω}
+    {a b b' : Ω}
+    (h1 : s.SpecializesTo₂ a b)
+    (h2 : s.SpecializesTo₂ a b') :
+    b = b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homogenization"]
+    m1["RelationsInclusion"]
+    m2["VanishingCriterion"]
+    m3["LocusFromRelations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SpecializationLocus.Homogenization](Homogenization.lean) · [SpecializationLocus.RelationsInclusion](RelationsInclusion.lean) · [SpecializationLocus.VanishingCriterion](VanishingCriterion.lean) · [SpecializationLocus.LocusFromRelations](LocusFromRelations.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [SpecializationLocus/ConjugatePoints](ConjugatePoints.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

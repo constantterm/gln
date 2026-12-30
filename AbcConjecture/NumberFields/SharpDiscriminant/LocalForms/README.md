@@ -16,17 +16,57 @@ One exit from this directory is [Statements](Statements.lean), imported by [Vojt
 
 [LocalForms/Statements](Statements.lean) → [TripleExponential/Jets](../../Vojta/TripleExponential/Jets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L12) at line 12
+## Statement of `vec_coeff_zero`
 
-~~~lean
-def ChartForm {R : Type} [CommRing R] [Algebra K R] {s m : ℕ} (V : Submodule K R) (κ : ℕ) (q : JetPolynomial₂ R s m)
-~~~
+In this directory, [LocalForms.TeichmullerLocalForm](TeichmullerLocalForm.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L10) at line 10
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-structure FrameAlg (Λ 𝒜 : Type) [CommRing Λ] [CommRing 𝒜] [Algebra Λ 𝒜] (s g ρ : ℕ) (G B : Type) where
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( x_{0} : A )$
+
+- $( y : \mathsf{Fin} \thinspace m \to A )$
+
+The conclusion is
+
+$$
+( \mathsf{vec} \thinspace p \thinspace x_{0} \thinspace y ) . \mathsf{coeff} \thinspace 0 = x_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_coeff_zero
+    {A : Type}
+    [CommRing A]
+    {m : ℕ}
+    (x₀ : A)
+    (y : Fin m → A) :
+    (vec p x₀ y).coeff 0 = x₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TeichmullerLocalForm"]
+    m2["JetCharts"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalForms.Statements](Statements.lean) · [LocalForms.TeichmullerLocalForm](TeichmullerLocalForm.lean) · [AuxiliaryPolynomial.JetCharts](../AuxiliaryPolynomial/JetCharts.lean) · [Jets.Main](../../Vojta/TripleExponential/Jets/Main.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Vojta | 7 | [LocalForms/FineForm](FineForm.lean) → [Jets/Main](../../Vojta/TripleExponential/Jets/Main.lean) |
 | StateDescent | 1 | [LocalForms/InertiaInvariants](InertiaInvariants.lean) → [StateDescent/Places](../StateDescent/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

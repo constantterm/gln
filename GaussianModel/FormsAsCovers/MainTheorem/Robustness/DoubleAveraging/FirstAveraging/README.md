@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Doubl
 
 [FirstAveraging/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `len_side`
 
-~~~lean
-theorem blursOnce {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] (c : Blur.ModuleRanks.Setup L n) : FirstSmoothing c := by
-~~~
+In this directory, [FirstAveraging.ExactAverages](ExactAverages.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlowInvariance.lean](FlowInvariance.lean#L108) at line 108
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem first_flow {β 𝓔 r m ε ε' P} (h : IsFirst c (σ.pull M) G β (𝓓.image (· * σ.c)) (Finset.image (· * σ.c) 𝓔) (a * σ.c) (u * σ.c) r m ε (σ.c ^ (2 * frank n - 2) * S) P)
-~~~
+- $[ \mathsf{OpField} \thinspace K ]$
+
+- $\lbrace d \rbrace$
+
+- $\lbrace X : \mathsf{Polarised} \thinspace K \thinspace \mathsf{Unit} \thinspace d \rbrace$
+
+- $( J : \mathsf{Joint} \thinspace X . \mathsf{Lim} \thinspace \Lambda \thinspace k )$
+
+- $( j )$
+
+- $( P : \mathsf{Formal} \thinspace X . \mathsf{Lim} \thinspace k )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+P . \mathsf{len} \thinspace ( J . \mathsf{side} \thinspace \mathsf{true} ) \thinspace G \thinspace t = P . \mathsf{len} \thinspace ( J . \mathsf{side} \thinspace j ) \thinspace G \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_side
+    {K : Type}
+    [OpField K]
+    {d}
+    {X : Polarised K Unit d}
+    (J : Joint X.Lim Λ k)
+    (j)
+    (P : Formal X.Lim k)
+    (t) :
+    P.len (J.side true) G t = P.len (J.side j) G t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparableSheaves"]
+    m1["ExactAverages"]
+    m2["CommonDegree"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FirstAveraging.ComparableSheaves](ComparableSheaves.lean) · [FirstAveraging.ExactAverages](ExactAverages.lean) · [FirstAveraging.CommonDegree](CommonDegree.lean) · [FirstAveraging.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [FirstAveraging/Main](Main.lean) → [DoubleAveraging/Main](../Main.lean) |
 | ScaleOne.lean | 1 | [FirstAveraging/FlowInvariance](FlowInvariance.lean) → [DoubleAveraging/ScaleOne](../ScaleOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

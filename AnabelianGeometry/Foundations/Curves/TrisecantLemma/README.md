@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TrisecantLemma/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `d_zero`
 
-~~~lean
-theorem tri_of : PadicSections.G.Mv.Tri :=
-~~~
+In this directory, [TrisecantLemma.DerivationKernel](DerivationKernel.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationsRankOne.lean](DerivationsRankOne.lean#L37) at line 37
+- $( D : F \to M )$
 
-~~~lean
-theorem der_one [IsAlgClosed k] (hF : PadicSections.B.IsFunField k F) (dr : Derivation k F F)
-~~~
+- $( \mathsf{hadd} : \forall x \thinspace y , D \thinspace ( x + y ) = D \thinspace x + D \thinspace y )$
+
+The conclusion is
+
+$$
+D \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_zero
+    (D : F → M)
+    (hadd : ∀ x y, D (x + y) = D x + D y) :
+    D 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["DerivationKernel"]
+    m2["DerivationsRankOne"]
+    m3["TangentRelation"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurvesAndJacobians.Part02](../../Statements/CurvesAndJacobians/Part02.lean) · [TrisecantLemma.DerivationKernel](DerivationKernel.lean) · [TrisecantLemma.DerivationsRankOne](DerivationsRankOne.lean) · [TrisecantLemma.TangentRelation](TangentRelation.lean) · [Hypotheses.Bundle](../../Assembly/Hypotheses/Bundle.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TrisecantLemma/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | FundamentalGroups | 1 | [TrisecantLemma/DerivationsRankOne](DerivationsRankOne.lean) → [CurvesAndFunctionFields/CoordinateFunction](../../FundamentalGroups/CurvesAndFunctionFields/CoordinateFunction.lean) |
 | GaloisRepresentations | 1 | [TrisecantLemma/DerivationsRankOne](DerivationsRankOne.lean) → [PlacesAndPoints/CentredValuation](../../GaloisRepresentations/PlacesAndPoints/CentredValuation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

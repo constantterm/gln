@@ -16,17 +16,51 @@ One exit from this directory is [GeometricGroup](GeometricGroup.lean), imported 
 
 [FreeProL/GeometricGroup](GeometricGroup.lean) → [ProductFormula/Assembly](../../LFunctions/ProductFormula/Assembly.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricGroup.lean](GeometricGroup.lean#L7) at line 7
+## Statement of `freeOfSchreierCount_holds`
 
-~~~lean
-theorem freeProL_geometricGroup_of_frobeniusOnTower (h0 : T0) : GeometricProEllGroup := by
-~~~
+In this directory, [FreeProL.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L7) at line 7
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem cgA1Dense_holds : PadicSections.G.DenseOfSeparatingCharacters := by
-~~~
+Here $\mathbf{N1}$ denotes `FreeOfSchreierCount`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeOfSchreierCount_holds
+    (l : ℕ) :
+    FreeOfSchreierCount l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Density"]
+    m1["Main"]
+    m2["Chain"]
+    m3["CharacterCount"]
+    m4["FreeProLGroup"]
+    m5["FreeGroupLifting"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeProL.Density](Density.lean) · [FreeProL.Main](Main.lean) · [FreeProL.Chain](Chain.lean) · [FreeProL.CharacterCount](CharacterCount.lean) · [FiniteLevels.FreeProLGroup](../../TraceFormula/FiniteLevels/FreeProLGroup.lean) · [CentralLifting.FreeGroupLifting](../CentralLifting/FreeGroupLifting.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [FreeProL/GeometricGroup](GeometricGroup.lean) → [ProductFormula/Assembly](../../LFunctions/ProductFormula/Assembly.lean) |
 | ProLGroups | 1 | [FreeProL/Main](Main.lean) → [ProLGroups/Main](../ProLGroups/Main.lean) |
 | StableSubgroups | 1 | [FreeProL/Density](Density.lean) → [StableSubgroups/TopologicalGenerators](../StableSubgroups/TopologicalGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

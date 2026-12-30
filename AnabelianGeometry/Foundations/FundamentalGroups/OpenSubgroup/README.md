@@ -16,17 +16,65 @@ One exit from this directory is [RestrictionStatement](RestrictionStatement.lean
 
 [OpenSubgroup/RestrictionStatement](RestrictionStatement.lean) → [UnramifiedSubtower/Frobenius](../UnramifiedSubtower/Frobenius.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionStatement.lean](RestrictionStatement.lean#L16) at line 16
+## Statement of `isGenus_unique₁₁`
 
-~~~lean
-def inertiaClosureSubgroup {S : Set (HPlace k L)} (H : Subgroup (towerGaloisGroup₂ k L A l S)) : Subgroup (towerGaloisGroup₂ k L A l S) :=
-~~~
+In this directory, [OpenSubgroup.FrobeniusConjugation](FrobeniusConjugation.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L164) at line 164
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem match_restricts_to_layer (hRes : RestrictionToUnramifiedTower) (hFr : FrobeniusRestrictsToUnramifiedTower) (hK : TowerKummerTheory) :
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $\lbrace g \thinspace g^{\prime} : \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g )$
+
+- $( h^{\prime} : \mathsf{IsGenus} \thinspace K \thinspace F \thinspace g^{\prime} )$
+
+The conclusion is
+
+$$
+g = g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGenus_unique₁₁
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    {g g' : ℤ}
+    (h : IsGenus K F g)
+    (h' : IsGenus K F g') :
+    g = g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["FrobeniusConjugation"]
+    m2["Main"]
+    m3["Stability"]
+    m4["Ranks"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenericTower.Basic](../../Statements/GenericTower/Basic.lean) · [OpenSubgroup.FrobeniusConjugation](FrobeniusConjugation.lean) · [OpenSubgroup.Main](Main.lean) · [UnramifiedSubtower.Stability](../UnramifiedSubtower/Stability.lean) · [StabiliserMatching.Ranks](../StabiliserMatching/Ranks.lean)
 
 ## Files here
 
@@ -66,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [OpenSubgroup/FrobeniusConjugation](FrobeniusConjugation.lean) → [TowerReduction/MarkedPlaces](../../Curves/TowerReduction/MarkedPlaces.lean) |
 | CanonicalInertiaGenerators | 1 | [OpenSubgroup/FrobeniusConjugation](FrobeniusConjugation.lean) → [CanonicalInertiaGenerators/CanonicalGenerator](../CanonicalInertiaGenerators/CanonicalGenerator.lean) |
 | GenericTower | 1 | [OpenSubgroup/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

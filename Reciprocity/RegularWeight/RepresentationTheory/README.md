@@ -16,17 +16,46 @@ One exit from this directory is [InvariantForms/TruncatedExponential](InvariantF
 
 [InvariantForms/TruncatedExponential](InvariantForms/TruncatedExponential.lean) → [CompatibleSystems/KroneckerProduct](../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/KroneckerProduct.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InvariantForms/TruncatedExponential.lean](InvariantForms/TruncatedExponential.lean#L481) at line 481
+## Statement of `exists_imag`
 
-~~~lean
-theorem charpoly_free (σ : G →* GL m K) (g : G)
-~~~
+In this subtree, [HighestWeight.Factorisation](HighestWeight/Factorisation.lean#L987) gives the following theorem. Section variables and instances remain in scope.
 
-From [HighestWeight/AdjointCompatibility.lean](HighestWeight/AdjointCompatibility.lean#L995) at line 995
+The conclusion is
 
-~~~lean
-theorem highestWeightTensorSummand_holds : HighestWeightTensorSummand := by
-~~~
+$$
+\exists \theta : F , \theta \ne 0 \land \mathsf{star} \thinspace \theta = - \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_imag :
+    ∃ θ : F, θ ≠ 0 ∧ star θ = -θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjointCompatibility"]
+    m1["Factorisation"]
+    m2["LatticeFiltration"]
+    m3["Statements"]
+    m4["BlockCalculus"]
+    m5["IntegralEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HighestWeight.AdjointCompatibility](HighestWeight/AdjointCompatibility.lean) · [HighestWeight.Factorisation](HighestWeight/Factorisation.lean) · [SupercuspidalTypes.LatticeFiltration](../PadicGroups/SupercuspidalTypes/LatticeFiltration.lean) · [SupercuspidalTypes.Statements](../PadicGroups/SupercuspidalTypes/Statements.lean) · [SiegelParabolic.BlockCalculus](../HeckeAlgebras/SiegelParabolic/BlockCalculus.lean) · [WeightedShifting.IntegralEntries](../HomologicalAlgebra/WeightedShifting/IntegralEntries.lean)
 
 ## Subdirectories
 
@@ -62,5 +91,3 @@ theorem highestWeightTensorSummand_holds : HighestWeightTensorSummand := by
 | HeckeAlgebras | 5 | [HighestWeight/Factorisation](HighestWeight/Factorisation.lean) → [SiegelParabolic/BlockCalculus](../HeckeAlgebras/SiegelParabolic/BlockCalculus.lean) |
 | HomologicalAlgebra | 5 | [Semisimple/BlockSums](Semisimple/BlockSums.lean) → [WeightedShifting/Statement](../HomologicalAlgebra/WeightedShifting/Statement.lean) |
 | PadicHodgeTheory | 2 | [Branching/VanishingIdealSums](Branching/VanishingIdealSums.lean) → [ExactWeights/SenOperatorBound](../PadicHodgeTheory/ExactWeights/SenOperatorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

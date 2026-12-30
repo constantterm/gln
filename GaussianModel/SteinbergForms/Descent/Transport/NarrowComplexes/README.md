@@ -16,17 +16,47 @@ One exit from this directory is [Slices](Slices.lean), imported by [Transport/Ex
 
 [NarrowComplexes/Slices](Slices.lean) → [ExactFunctors/Defs](../ExactFunctors/Defs.lean) → … 23 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Slices.lean](Slices.lean#L126) at line 126
+## Statement of `zero`
 
-~~~lean
-theorem reaches (g : G.In Q) (pos : 0 < ε) : m.Reaches σ τ ρ ν D G ε := by
-~~~
+In this directory, [NarrowComplexes.TowerSum](TowerSum.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degeneration.lean](Degeneration.lean#L173) at line 173
+- $( n )$
 
-~~~lean
-theorem exists_of_ready {ε : ℝ} (pos : 0 < ε) : ∃ δ > 0, ∀ {Ω : Lin} [Tensor Ω] {J : Type} [Preorder J] {P : J → Class Ω} {σ : Angles (QuasiIsoClass P)}
-~~~
+The conclusion is
+
+$$
+\rho \thinspace n \thinspace ( \mathsf{ofCut} \thinspace ( . \mathsf{zero} \thinspace \Omega \thinspace J ) \thinspace B ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero
+    (n) :
+    ρ n (ofCut (.zero Ω J) B) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tails"]
+    m1["TowerSum"]
+    m2["QuotientFormula"]
+    m3["Main"]
+    m4["Degeneration"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NarrowComplexes.Tails](Tails.lean) · [NarrowComplexes.TowerSum](TowerSum.lean) · [ExactFunctors.QuotientFormula](../ExactFunctors/QuotientFormula.lean) · [Towers.Main](../Towers/Main.lean) · [NarrowComplexes.Degeneration](Degeneration.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExactFunctors | 1 | [NarrowComplexes/Slices](Slices.lean) → [ExactFunctors/Defs](../ExactFunctors/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

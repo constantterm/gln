@@ -16,17 +16,60 @@ One exit from this directory is [CommonExtension](CommonExtension.lean), importe
 
 [EquivariantCorrespondence/CommonExtension](CommonExtension.lean) → [CyclotomicCharacter/PicardAssembly](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/PicardAssembly.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonExtension.lean](CommonExtension.lean#L7) at line 7
+## Statement of `commute_inverse_of_commute`
 
-~~~lean
-theorem exists_common_extension_field {l : ℕ} [Fact l.Prime] (k₀ : FinitePadicSubfield l) {n : ℕ} (ks : Fin n → FinitePadicSubfield l) :
-~~~
+In this directory, [EquivariantCorrespondence.Eigenpart](Eigenpart.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisionSequences.lean](DivisionSequences.lean#L68) at line 68
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem comp_division_sequence (hTM : ArtinSchreierPicard.TM) (T : PicardTorsionBasis l Ω F) (g : Pic Ω F →+ Pic Ω F) (v : Fin T.w → ℚ_[l]) :
-~~~
+- $[ \mathsf{Ring} \thinspace R ]$
+
+- $\lbrace x \thinspace y \thinspace y^{\prime} : R \rbrace$
+
+- $( \mathsf{h1} : y \cdot y^{\prime} = 1 )$
+
+- $( \mathsf{h2} : y^{\prime} \cdot y = 1 )$
+
+- $( h : x \cdot y = y \cdot x )$
+
+The conclusion is
+
+$$
+x \cdot y^{\prime} = y^{\prime} \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commute_inverse_of_commute
+    {R : Type}
+    [Ring R]
+    {x y y' : R}
+    (h1 : y * y' = 1)
+    (h2 : y' * y = 1)
+    (h : x * y = y * x) :
+    x * y' = y' * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphismStatement"]
+    m1["Eigenpart"]
+    m2["DivisionSequences"]
+    m3["FromFactorization"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[EquivariantCorrespondence.AutomorphismStatement](AutomorphismStatement.lean) · [EquivariantCorrespondence.Eigenpart](Eigenpart.lean) · [EquivariantCorrespondence.DivisionSequences](DivisionSequences.lean) · [EquivariantCorrespondence.FromFactorization](FromFactorization.lean)
 
 ## Files here
 
@@ -84,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 4 | [EquivariantCorrespondence/CommonExtension](CommonExtension.lean) → [CyclotomicCharacter/PicardAssembly](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/PicardAssembly.lean) |
 | Assembly | 1 | [EquivariantCorrespondence/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) |
 | Curves | 1 | [EquivariantCorrespondence/Levels](Levels.lean) → [ChartChange/NonconstantReduction](../../Curves/ChartChange/NonconstantReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

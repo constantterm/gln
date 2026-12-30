@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [ClassMaps/Statement](Statement.lean) → [VirtualSections/Defs](../VirtualSections/Defs.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `profinite_exists_open_normal_subset`
 
-~~~lean
-structure ClassMap (l : ℕ) {Γ H : Type} [Group Γ] [TopologicalSpace Γ] [Group H] [TopologicalSpace H]
-~~~
+In a related module on the import path, [VirtualSections.ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{Pf} \thinspace P ]$
+
+- $\lbrace W : \mathsf{Set} \thinspace P \rbrace$
+
+- $( h : W \in \mathsf{nhds} \thinspace ( 1 : P ) )$
+
+The conclusion is
+
+$$
+\exists N : \mathsf{Subgroup} \thinspace P , N . \mathsf{Normal} \land \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace P ) \land ( N : \mathsf{Set} \thinspace P ) \subseteq W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profinite_exists_open_normal_subset
+    [Pf P]
+    {W : Set P}
+    (h : W ∈ nhds (1 : P)) :
+    ∃ N : Subgroup P, N.Normal ∧ IsOpen (N : Set P) ∧ (N : Set P) ⊆ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProfiniteCharacters"]
+    m2["ClassMaps.Statement"]
+    m3["LocalPoints.Statement"]
+    m4["ClassFunctions.Statement"]
+    m5["CupProductRepresentation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m5 --> m1
+```
+
+[VirtualSections.Defs](../VirtualSections/Defs.lean) · [VirtualSections.ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) · [ClassMaps.Statement](Statement.lean) · [LocalPoints.Statement](../LocalPoints/Statement.lean) · [ClassFunctions.Statement](../VirtualCharacters/ClassFunctions/Statement.lean) · [InducedRepresentations.CupProductRepresentation](../LocalPoints/InducedRepresentations/CupProductRepresentation.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VirtualSections | 1 | [ClassMaps/Statement](Statement.lean) → [VirtualSections/Defs](../VirtualSections/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

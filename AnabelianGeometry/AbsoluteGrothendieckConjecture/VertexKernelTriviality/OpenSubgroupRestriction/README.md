@@ -16,17 +16,45 @@ One exit from this directory is [Operators](Operators.lean), imported by [Absolu
 
 [OpenSubgroupRestriction/Operators](Operators.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L88) at line 88
+## Statement of `up_eq_up_iff`
 
-~~~lean
-theorem openSubgroup_restriction_main (p : ℕ) [Fact p.Prime] : Res_Cut p := by
-~~~
+In this directory, [OpenSubgroupRestriction.Subgroups](Subgroups.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subgroups.lean](Subgroups.lean#L112) at line 112
+- $\lbrace X \thinspace Y : \mathsf{Subgroup} \thinspace ( \mathsf{N0} : \mathsf{Subgroup} \thinspace F ) \rbrace$
 
-~~~lean
-theorem index_up_eq_mul (N : Subgroup (N0 : Subgroup F)) : (up N0 N).index = N.index * (N0 : Subgroup F).index :=
-~~~
+The conclusion is
+
+$$
+\mathsf{up} \thinspace \mathsf{N0} \thinspace X = \mathsf{up} \thinspace \mathsf{N0} \thinspace Y \leftrightarrow X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_eq_up_iff
+    {X Y : Subgroup (N0 : Subgroup F)} :
+    up N0 X = up N0 Y ↔ X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubgroupGraphs"]
+    m1["Subgroups"]
+    m2["OneLevel"]
+    m3["ExtensionToKernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[VertexKernelTriviality.SubgroupGraphs](../SubgroupGraphs.lean) · [OpenSubgroupRestriction.Subgroups](Subgroups.lean) · [OpenSubgroupRestriction.OneLevel](OneLevel.lean) · [Chains.ExtensionToKernel](../Chains/ExtensionToKernel.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Chains | 1 | [OpenSubgroupRestriction/Subgroups](Subgroups.lean) → [Chains/ExtensionToKernel](../Chains/ExtensionToKernel.lean) |
 | GroupsAndGraphSystems.lean | 1 | [OpenSubgroupRestriction/Operators](Operators.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

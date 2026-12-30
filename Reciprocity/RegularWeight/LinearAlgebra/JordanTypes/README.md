@@ -16,17 +16,60 @@ One exit from this directory is [BlockKroneckerRanks](BlockKroneckerRanks.lean),
 
 [JordanTypes/BlockKroneckerRanks](BlockKroneckerRanks.lean) → [RankTwoBlocks/Existence](../../GaloisRepresentations/RankTwoBlocks/Existence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockKroneckerRanks.lean](BlockKroneckerRanks.lean#L973) at line 973
+## Statement of `conj_iff`
 
-~~~lean
-theorem jointDensityConjugation_holds : JointDensityConjugation :=
-~~~
+In this directory, [JordanTypes.NilpotentConjugacy](NilpotentConjugacy.lean#L801) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NilpotentConjugacy.lean](NilpotentConjugacy.lean#L969) at line 969
+- $( \mathsf{hG} : \mathsf{GalOver} \thinspace L \thinspace M )$
 
-~~~lean
-theorem nilpotentConjOfRanks_holds : NilpotentConjOfRanks := fun _ _ _ X X' hX _ h => NilpotentConjugacy.conj_of_nil X X' hX h
-~~~
+- $( \mathsf{hR} : \mathbf{N1} \thinspace L \thinspace M \thinspace \sigma )$
+
+- $( i : I )$
+
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `IsCosetRepresentativeSystem`.
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace M \leftrightarrow ( \sigma \thinspace i )^{-1} \cdot g \cdot \sigma \thinspace i \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_iff
+    (hG : GalOver L M)
+    (hR : IsCosetRepresentativeSystem L M σ)
+    (i : I)
+    (g : G) :
+    g ∈ Gal M ↔ (σ i)⁻¹ * g * σ i ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularNilpotent"]
+    m1["NilpotentConjugacy"]
+    m2["InertiaLifting"]
+    m3["PrimeTrichotomy"]
+    m4["BlockKroneckerRanks"]
+    m5["SymmetricPowerProducts"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilGroup.RegularNilpotent](../../../../Functoriality/SmallRank/LocalFields/WeilGroup/RegularNilpotent.lean) · [JordanTypes.NilpotentConjugacy](NilpotentConjugacy.lean) · [CharactersWithLocalConditions.InertiaLifting](../../../../Functoriality/SmallRank/NumberFields/CharactersWithLocalConditions/InertiaLifting.lean) · [AutomorphyLifting.PrimeTrichotomy](../../../../Functoriality/SmallRank/GaloisRepresentations/AutomorphyLifting/PrimeTrichotomy.lean) · [JordanTypes.BlockKroneckerRanks](BlockKroneckerRanks.lean) · [JordanTypes.SymmetricPowerProducts](SymmetricPowerProducts.lean)
 
 ## Files here
 
@@ -63,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 21 | [JordanTypes/BlockKroneckerRanks](BlockKroneckerRanks.lean) → [RankTwoBlocks/Existence](../../GaloisRepresentations/RankTwoBlocks/Existence.lean) |
 | Matrices | 1 | [JordanTypes/NilpotentConjugacy](NilpotentConjugacy.lean) → [Matrices/JordanTypes](../Matrices/JordanTypes.lean) |
 | NumberFields | 1 | [JordanTypes/BlockKroneckerRanks](BlockKroneckerRanks.lean) → [CMFields/CyclotomicSubfield](../../NumberFields/CMFields/CyclotomicSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [SphericalFunctio
 
 [SquareZeroUnits/Defs](Defs.lean) → [Proof/Defs](../../NumberTheory/SphericalFunctions/Proof/Defs.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L5) at line 5
+## Statement of `factorSeries_zero`
 
-~~~lean
-def squareZeroGroup (R : Type*) [Ring R] : Subgroup Rˣ :=
-~~~
+In a related module on the import path, [SphericalFunctions.CauchySeries](../../NumberTheory/SphericalFunctions/CauchySeries.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : A )$
+
+The conclusion is
+
+$$
+\mathsf{factorSeries} \thinspace t \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factorSeries_zero
+    (t : A) :
+    factorSeries t 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["CauchySeries"]
+    m2["SquareZeroUnits.Defs"]
+    m3["CauchyPieri"]
+    m4["SphericalFunctions.Defs"]
+    m5["WeylIntegration.Defs"]
+    m0 --> m1
+    m2 --> m0
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[Proof.Defs](../../NumberTheory/SphericalFunctions/Proof/Defs.lean) · [SphericalFunctions.CauchySeries](../../NumberTheory/SphericalFunctions/CauchySeries.lean) · [SquareZeroUnits.Defs](Defs.lean) · [SphericalFunctions.CauchyPieri](../../NumberTheory/SphericalFunctions/CauchyPieri.lean) · [SphericalFunctions.Defs](../../NumberTheory/SphericalFunctions/Defs.lean) · [WeylIntegration.Defs](../../Analysis/WeylIntegration/Defs.lean)
 
 ## Files here
 
@@ -37,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [SquareZeroUnits/Defs](Defs.lean) → [Proof/Defs](../../NumberTheory/SphericalFunctions/Proof/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

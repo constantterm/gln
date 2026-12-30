@@ -16,17 +16,51 @@ One exit from this directory is [ProperBaseChange](ProperBaseChange.lean), impor
 
 [EichlerShimura/ProperBaseChange](ProperBaseChange.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProperBaseChange.lean](ProperBaseChange.lean#L336) at line 336
+## Statement of `mem_iwahoriSubgroupGL`
 
-~~~lean
-theorem isFr_pre (Y₀ : A.M.Opens) (hη : ((DerivedArrowOver.cartesianArrow Y₀.ι (A.Ψ Λ)).comp (A.eta Λ) Y₀.ι 0).IsCartesianOfDegree) (s : TruncationPiece A.M)
-~~~
+In this directory, [EichlerShimura.Statement](Statement.lean#L176) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelativeFrobenius.lean](RelativeFrobenius.lean#L468) at line 468
+- $( g : \mathsf{GLw} \thinspace w \thinspace N )$
 
-~~~lean
-theorem bcR_eq_baseChange (R A M : Type) [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module R M]
-~~~
+Here $\mathbf{N1}$ denotes `iwahoriSubgroupGL`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace w \thinspace N \leftrightarrow g \in V . \mathsf{IwahoriSet} \thinspace w \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iwahoriSubgroupGL
+    (g : GLw w N) :
+    g ∈ iwahoriSubgroupGL w N ↔ g ∈ V.IwahoriSet w N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothProjective<br/>BaseChange"]
+    m1["Statement"]
+    m2["TraceExtension"]
+    m3["Theorems"]
+    m4["ExtensionByZero"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ShimuraTower.SmoothProjectiveBaseChange](../../../../Functoriality/SmallRank/EtaleCohomology/ShimuraTower/SmoothProjectiveBaseChange.lean) · [EichlerShimura.Statement](Statement.lean) · [Lefschetz.TraceExtension](../../../../Functoriality/SmallRank/EtaleCohomology/Lefschetz/TraceExtension.lean) · [WeilCohomology.Theorems](../../../../Functoriality/SmallRank/EtaleCohomology/WeilCohomology/Theorems.lean) · [EichlerShimura.ExtensionByZero](ExtensionByZero.lean) · [IwahoriModel.Defs](../../ModuliSpaces/IwahoriModel/Defs.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 9 | [EichlerShimura/CellFiltration](CellFiltration.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) |
 | ModuliSpaces | 2 | [EichlerShimura/Statement](Statement.lean) → [IwahoriModel/Defs](../../ModuliSpaces/IwahoriModel/Defs.lean) |
 | GaloisRepresentations | 1 | [EichlerShimura/Statement](Statement.lean) → [IwahoriCongruence/ShimuraVarietyStatement](../../GaloisRepresentations/IwahoriCongruence/ShimuraVarietyStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

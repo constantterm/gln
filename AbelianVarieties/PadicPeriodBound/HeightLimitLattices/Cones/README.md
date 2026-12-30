@@ -16,17 +16,48 @@ One exit from this directory is [ProductsAndReading](ProductsAndReading.lean), i
 
 [Cones/ProductsAndReading](ProductsAndReading.lean) → [Truncation/Cones](../../JetModuleSystems/Truncation/Cones.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductsAndReading.lean](ProductsAndReading.lean#L134) at line 134
+## Statement of `rep_word0`
 
-~~~lean
-theorem endCone : EndCone := by
-~~~
+In this directory, [Cones.ReductionOfFamilies](ReductionOfFamilies.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L188) at line 188
+- $( Z : \mathsf{Lat0} \thinspace \mathsf{dg} \thinspace R )$
 
-~~~lean
-theorem chart_boxSum (ha : ∀ a b, Ψ (a + b) = Ψ a ⊞₂ Ψ b) (a : ℕ → ι → ℝ≥0) (n : ℕ) :
-~~~
+- $( z : Z . N )$
+
+The conclusion is
+
+$$
+\exists x , Z . U . \mathsf{cls} \thinspace x = z \land \forall j \thinspace u , A . \mathsf{Word} \thinspace ( x \thinspace j \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_word0
+    (Z : Lat0 dg R)
+    (z : Z.N) :
+    ∃ x, Z.U.cls x = z ∧ ∀ j u, A.Word (x j u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedLattices"]
+    m1["ReductionOfFamilies"]
+    m2["OverFieldAndPlaces"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Cones.InducedLattices](InducedLattices.lean) · [Cones.ReductionOfFamilies](ReductionOfFamilies.lean) · [Cones.OverFieldAndPlaces](OverFieldAndPlaces.lean) · [Cones.Existence](Existence.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineAction | 2 | [Cones/Basic](Basic.lean) → [AffineAction/AffineMaps](../AffineAction/AffineMaps.lean) |
 | JetGap | 2 | [Cones/RationalLattice](RationalLattice.lean) → [Gap/Statement](../../JetGap/Gap/Statement.lean) |
 | Atoms | 1 | [Cones/Basic](Basic.lean) → [Atoms/PointedResidues](../Atoms/PointedResidues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

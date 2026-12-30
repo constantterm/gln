@@ -16,17 +16,50 @@ One exit from this directory is [Mixtures](Mixtures.lean), imported by [Steinber
 
 [FixedSystems/Mixtures](Mixtures.lean) → [HodgeIndex/VarietyTheory](../VarietyTheory.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mixtures.lean](Mixtures.lean#L53) at line 53
+## Statement of `pure_up_of`
 
-~~~lean
-theorem chern_add_le (x : V.Finite (sys N A)) (c : V.const C) (l : C ≤ N) : V.chern (sys C A) + V.chern (sys N (A ⊔ C)) ≤ V.chern (sys N A) := by
-~~~
+In this directory, [FixedSystems.Powers](Powers.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embeddings.lean](Embeddings.lean#L211) at line 211
+- $( x : V . \mathsf{Finite} \thinspace X )$
 
-~~~lean
-@[simp] theorem scale_comp : (ψ.comp φ).scale = ψ.scale * φ.scale := by rw [scale_eq]; simp
-~~~
+- $( h : V . \mathsf{HasVolume} \thinspace X \thinspace v )$
+
+The conclusion is
+
+$$
+V . \mathsf{powers} . \mathsf{Pure} \thinspace ( \mathsf{up} \thinspace X ) \land V . \mathsf{powers} . \mathsf{vol} \thinspace ( \mathsf{up} \thinspace X ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pure_up_of
+    (x : V.Finite X)
+    (h : V.HasVolume X v) :
+    V.powers.Pure (up X) ∧ V.powers.vol (up X) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteDegree"]
+    m1["Powers"]
+    m2["Volume.Main"]
+    m3["IntersectionForm.Main"]
+    m4["TermVolumes"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FixedSystems.FiniteDegree](FiniteDegree.lean) · [FixedSystems.Powers](Powers.lean) · [Volume.Main](../Volume/Main.lean) · [IntersectionForm.Main](../IntersectionForm/Main.lean) · [Powers.TermVolumes](../Volume/Powers/TermVolumes.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VarietyTheory.lean | 3 | [FixedSystems/Embeddings](Embeddings.lean) → [HodgeIndex/VarietyTheory](../VarietyTheory.lean) |
 | DimensionCount | 2 | [FixedSystems/Mixtures](Mixtures.lean) → [DimensionCount/Bogomolov](../DimensionCount/Bogomolov.lean) |
 | IntersectionForm | 2 | [FixedSystems/CompletedSpan](CompletedSpan.lean) → [IntersectionForm/Main](../IntersectionForm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

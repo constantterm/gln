@@ -16,11 +16,60 @@ One exit from this directory is [Defs](Defs.lean), imported by [SenTheoryFullRan
 
 [FamilyTaylorMaps/Defs](Defs.lean) → [CleanQuotient/FormalExponential](../FormalExponential.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `ev_unif`
 
-~~~lean
-def formalExp {σ K : Type} [Field K] [CharZero K] (φ : MvPowerSeries σ K) : MvPowerSeries σ K :=
-~~~
+In a related module on the import path, [TateAlgebras.Evaluation](../TateAlgebras/Evaluation.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : \mathsf{Fin} \thinspace h \to \mathbb{R} )$
+
+- $( \mathsf{ht} : \forall i , t \thinspace i \lt 1 )$
+
+- $( r_{0} : \mathbb{R} )$
+
+$$
+( \mathsf{hr}_{0} : r_{0} \lt 1 )
+$$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{R} , r_{0} \le s \land s \lt 1 \land \forall i , t \thinspace i \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_unif
+    (t : Fin h → ℝ)
+    (ht : ∀ i, t i < 1)
+    (r₀ : ℝ)
+    (hr₀ : r₀ < 1) :
+    ∃ s : ℝ, r₀ ≤ s ∧ s < 1 ∧ ∀ i, t i ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["Defs"]
+    m2["FamilyRing"]
+    m3["FormalExponential"]
+    m4["MemLp"]
+    m5["TaylorSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[TateAlgebras.Evaluation](../TateAlgebras/Evaluation.lean) · [FamilyTaylorMaps.Defs](Defs.lean) · [TateAlgebras.FamilyRing](../TateAlgebras/FamilyRing.lean) · [CleanQuotient.FormalExponential](../FormalExponential.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [TorsionCoset.TaylorSeries](../TorsionCoset/TaylorSeries.lean)
 
 ## Files here
 
@@ -45,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormalExponential.lean | 1 | [FamilyTaylorMaps/Defs](Defs.lean) → [CleanQuotient/FormalExponential](../FormalExponential.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

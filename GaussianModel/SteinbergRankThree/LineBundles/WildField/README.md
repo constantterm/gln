@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [WildClass/Trees/
 
 [WildField/Main](Main.lean) → [Trees/Main](../../Picard/WildClass/Trees/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `stable_graph`
 
-~~~lean
-theorem Tests.HasModels.exists_values (h : 𝒯.HasModels) :
-~~~
+In this directory, [WildField.InnerSymmetries02](InnerSymmetries02.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactMaps.lean](ExactMaps.lean#L73) at line 73
+- $\lbrace r \thinspace s : \mathsf{Op} \thinspace N \rbrace$
 
-~~~lean
-theorem image_eq (p : Y.exact P) (z : Y.exact (P ⊓ r.1.ker)) (q : Y.exact ((toMap r.1).image P)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{stable} \thinspace r \thinspace s . \mathsf{graph} \leftrightarrow \mathsf{Commute} \thinspace r \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable_graph
+    {r s : Op N} :
+    stable r s.graph ↔ Commute r s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricSites"]
+    m1["InnerSymmetries02"]
+    m2["LimitPiecesTorsion"]
+    m3["GeneratedClasses"]
+    m4["SystemField"]
+    m5["PowerSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WildField.SymmetricSites](SymmetricSites.lean) · [WildField.InnerSymmetries02](InnerSymmetries02.lean) · [WildField.LimitPiecesTorsion](LimitPiecesTorsion.lean) · [Classes.GeneratedClasses](../../../Foundations/Classes/GeneratedClasses.lean) · [WildField.SystemField](SystemField.lean) · [WildField.PowerSum](PowerSum.lean)
 
 ## Subdirectories
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 6 | [WildField/ExactMaps](ExactMaps.lean) → [ValuedFields/IntegralOperators](../../../SteinbergForms/AbsoluteConstants/ValuedFields/IntegralOperators.lean) |
 | Picard | 3 | [WildField/Main](Main.lean) → [Trees/Main](../../Picard/WildClass/Trees/Main.lean) |
 | Product | 1 | [WildField/Defs](Defs.lean) → [TestIdeals/Forest](../Product/TestIdeals/Forest.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

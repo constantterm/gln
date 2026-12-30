@@ -16,17 +16,47 @@ One exit from this directory is [CharacterTree](CharacterTree.lean), imported by
 
 [VertexGroupRigidity/CharacterTree](CharacterTree.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterTree.lean](CharacterTree.lean#L9) at line 9
+## Statement of `nr_closed`
 
-~~~lean
-theorem existsTreeNoPartCoboundary_of_characterTree : ExistsTreeNoPartCoboundary p := by
-~~~
+In this directory, [VertexGroupRigidity.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L69) at line 69
+- $( v : V )$
 
-~~~lean
-theorem nr_near_of (hMo : TransportStatement p) (hC : CoboundaryOnStabilisers p) (hF : CoboundaryFixesVertex p) (hS : FixesTwoVerticesFixesEdge p)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsClosed} \thinspace ( \mathsf{stabilizer} \thinspace F \thinspace v : \mathsf{Set} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nr_closed
+    (v : V) :
+    IsClosed (stabilizer F v : Set F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassPreservation<br/>Statements"]
+    m1["VertexGroupRigidity.Main"]
+    m2["OpenNormalLimits"]
+    m3["PuncturedSurface<br/>Weights.Main"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPTrees.ClassPreservationStatements](../ClassPreservationStatements.lean) · [VertexGroupRigidity.Main](Main.lean) · [ProfiniteTree.OpenNormalLimits](../ProfiniteTree/OpenNormalLimits.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [Assembly.Reduction](../Assembly/Reduction.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [VertexGroupRigidity/CharacterTree](CharacterTree.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

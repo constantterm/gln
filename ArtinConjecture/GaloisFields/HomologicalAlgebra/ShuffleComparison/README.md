@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Locally
 
 [ShuffleComparison/Main](Main.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `range_succ_sh`
 
-~~~lean
-theorem ArtinGalois.GaussianShuffleComparison.shuffleComparison_holds : ArtinGalois.GaussianShuffleComparison.ComparisonOfGaussConvergence := by
-~~~
+In this directory, [ShuffleComparison.ShuffleSum](ShuffleSum.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationMatching.lean](RepresentationMatching.lean#L115) at line 115
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem comp_of_rest (h1 : RepMatch) (h2 : GaussConv) (h3 : CompHom) : ArtinGalois.FundamentalChainEigenclass.Comp :=
-~~~
+The conclusion is
+
+$$
+\mathsf{range} \thinspace ( k + 1 ) = \mathsf{insert} \thinspace 0 \thinspace ( ( \mathsf{range} \thinspace k ) . \mathsf{map} \thinspace \mathsf{sh} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_succ_sh
+    (k : ℕ) :
+    range (k + 1) = insert 0 ((range k).map sh)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainMapDefs"]
+    m1["ShuffleSum"]
+    m2["ThetaGaussian"]
+    m3["SymmetricFraction"]
+    m4["AutomorphicDefs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ZetaOperator.ChainMapDefs](../../../SolubleLayers/LinearMethod/ZetaOperator/ChainMapDefs.lean) · [ShuffleComparison.ShuffleSum](ShuffleSum.lean) · [ShuffleComparison.ThetaGaussian](ThetaGaussian.lean) · [ShuffleComparison.SymmetricFraction](SymmetricFraction.lean) · [ZetaOperator.AutomorphicDefs](../../../SolubleLayers/LinearMethod/ZetaOperator/AutomorphicDefs.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Analysis | 1 | [ShuffleComparison/RepresentationMatching](RepresentationMatching.lean) → [GaussianCocycle/Convergence](../../Analysis/GaussianCocycle/Convergence.lean) |
 | Assembly | 1 | [ShuffleComparison/Main](Main.lean) → [LocallySymmetricSpaces/Comparison](../../Assembly/LocallySymmetricSpaces/Comparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

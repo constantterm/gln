@@ -16,17 +16,49 @@ One exit from this directory is [Product](Product.lean), imported by [Motives/Av
 
 [Slopes/Product](Product.lean) → [Averages/Bundle](../../Motives/Averages/Bundle.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Product.lean](Product.lean#L205) at line 205
+## Statement of `Step_eq_right`
 
-~~~lean
-theorem H1_ideal_smul (F : L.Sheaf ι) (w : ℝ) : H1 ⊥ (ideal V • F) w = H1 ⊥ F (w - ddeg V) := by
-~~~
+In this directory, [Slopes.Steps](Steps.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bundles.lean](Bundles.lean#L115) at line 115
+- $( h : F^{\prime} \le F )$
 
-~~~lean
-protected theorem Lies.Step (h' : Lies S F') (h : Lies S F) (a : ℝ) : Lies S (Step F' F a) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Step} \thinspace F^{\prime} \thinspace F \thinspace a = F \leftrightarrow \mathsf{Above} \thinspace F^{\prime} \thinspace F \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Step_eq_right
+    (h : F' ≤ F) :
+    Step F' F a = F ↔ Above F' F a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Steps"]
+    m2["Degree"]
+    m3["Presentations"]
+    m4["Bundles"]
+    m5["CongruenceBundle"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Slopes.Basic](Basic.lean) · [Slopes.Steps](Steps.lean) · [Slopes.Degree](../../Slopes/Degree.lean) · [Sheaves.Presentations](../Presentations.lean) · [Slopes.Bundles](Bundles.lean) · [Growth.CongruenceBundle](../../CodesAndCurves/Growth/CongruenceBundle.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 3 | [Slopes/Product](Product.lean) → [Averages/Bundle](../../Motives/Averages/Bundle.lean) |
 | FiniteCovers | 2 | [Slopes/Defs](Defs.lean) → [Degrees/LatticeSteps](../../../FiniteCovers/Shadows/Degrees/LatticeSteps.lean) |
 | RiemannRoch | 2 | [Slopes/Bundles](Bundles.lean) → [RiemannRoch/SheafSections](../../RiemannRoch/SheafSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

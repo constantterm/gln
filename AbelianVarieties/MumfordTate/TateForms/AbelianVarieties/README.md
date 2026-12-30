@@ -16,17 +16,49 @@ One exit from this directory is [AuxiliaryFunctions/Defs](AuxiliaryFunctions/Def
 
 [AuxiliaryFunctions/Defs](AuxiliaryFunctions/Defs.lean) → [MumfordTateGroup/Defs](../GaloisRepresentations/MumfordTateGroup/Defs.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AuxiliaryFunctions/Defs.lean](AuxiliaryFunctions/Defs.lean#L20) at line 20
+## Statement of `blk_ex`
 
-~~~lean
-structure Sys (n ν r : ℕ) where
-~~~
+In this subtree, [ThetaFrames.HolomorphicBlocks](ThetaFrames/HolomorphicBlocks.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KleinSystems/Jets.lean](KleinSystems/Jets.lean#L244) at line 244
+- $( T : \mathsf{Mat} \thinspace \mathbb{C} \thinspace ( g + g ) )$
 
-~~~lean
-theorem Klein.exists_jets [NumberField K] (Θ : Klein K n g ι Rel) :
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace b \thinspace c \thinspace d , T = \mathsf{blk} \thinspace a \thinspace b \thinspace c \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blk_ex
+    (T : Mat ℂ (g + g)) :
+    ∃ a b c d, T = blk a b c d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["HolomorphicBlocks"]
+    m2["Defs"]
+    m3["ThetaJetDifferentiable"]
+    m4["NormalFormInverse"]
+    m5["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KleinSystems.Jets](KleinSystems/Jets.lean) · [ThetaFrames.HolomorphicBlocks](ThetaFrames/HolomorphicBlocks.lean) · [SiegelHodgeLocus.Defs](../ModuliSpaces/SiegelHodgeLocus/Defs.lean) · [SiegelHodgeLocus.ThetaJetDifferentiable](../ModuliSpaces/SiegelHodgeLocus/ThetaJetDifferentiable.lean) · [ThetaFrames.NormalFormInverse](ThetaFrames/NormalFormInverse.lean) · [Theta.Level](../../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Theta/Level.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ theorem Klein.exists_jets [NumberField K] (Θ : Klein K n g ι Rel) :
 | Analysis | 11 | [ThetaQuotients/Statement](ThetaQuotients/Statement.lean) → [ThetaGrowth/QuasiPeriodicity](../Analysis/ThetaGrowth/QuasiPeriodicity.lean) |
 | Heights | 11 | [ThetaSystems/Defs](ThetaSystems/Defs.lean) → [SmallAlgebraicIntegers/FiniteFamilies](../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) |
 | ModuliSpaces | 9 | [ThetaFrames/NormalFormInverse](ThetaFrames/NormalFormInverse.lean) → [SiegelHodgeLocus/SubexponentialGrowth](../ModuliSpaces/SiegelHodgeLocus/SubexponentialGrowth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

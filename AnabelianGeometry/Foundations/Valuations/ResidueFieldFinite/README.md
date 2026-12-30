@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Frobe
 
 [ResidueFieldFinite/Main](Main.lean) → [FrobeniusExistence/Main](../FrobeniusExistence/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_mem_ne_zero_valuation_lt_one`
 
-~~~lean
-theorem placeResidueFieldFinite_holds : PlaceResidueFieldFinite := by
-~~~
+In this directory, [ResidueFieldFinite.SmallElement](SmallElement.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DimensionBound.lean](DimensionBound.lean#L66) at line 66
+- $( V : \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem finiteDimensional_quotient_placeMaximalSubmodule (V : HPlace ka K) {z : K} (hz0 : z ≠ 0) (hzm : V.1.valuation z < 1)
-~~~
+- $( L : \mathbf{N1} \thinspace \mathsf{ka} \thinspace K )$
+
+- $( \mathsf{halg} : \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace L \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists z \in L , z \ne 0 \land V . 1 . \mathsf{valuation} \thinspace z \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ne_zero_valuation_lt_one
+    (V : HPlace ka K)
+    (L : IntermediateField ka K)
+    (halg : Algebra.IsAlgebraic L K) :
+    ∃ z ∈ L, z ≠ 0 ∧ V.1.valuation z < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["SmallElement"]
+    m2["ResidueFieldFinite.Main"]
+    m3["DegreeZeroClasses"]
+    m4["FrobeniusExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ResidueFieldFinite.SmallElement](SmallElement.lean) · [ResidueFieldFinite.Main](Main.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [FrobeniusExistence.Main](../FrobeniusExistence/Main.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ResidueFieldFinite/Main](Main.lean) → [FunctionFieldPlaces/ResidueFieldCard](../../Curves/FunctionFieldPlaces/ResidueFieldCard.lean) |
 | FrobeniusElements | 1 | [ResidueFieldFinite/Main](Main.lean) → [FrobeniusElements/Existence](../FrobeniusElements/Existence.lean) |
 | FrobeniusExistence | 1 | [ResidueFieldFinite/Main](Main.lean) → [FrobeniusExistence/Main](../FrobeniusExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [LevelCardinality](LevelCardinality.lean), impor
 
 [NonabelianHondaTate/LevelCardinality](LevelCardinality.lean) → [LocalSystems/RankOne](../../EtaleCohomology/LocalSystems/RankOne.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelCardinality.lean](LevelCardinality.lean#L22) at line 22
+## Statement of `Lev.frobeniusZpowersHom_mem_of_level`
 
-~~~lean
-theorem padicAlgClEmbedsComplex_holds : PadicAlgClEmbedsComplex := by
-~~~
+In this directory, [NonabelianHondaTate.GroupData](GroupData.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L14) at line 14
+- $\lbrace N : \mathsf{Subgroup} \thinspace \mathsf{Ga} \rbrace$
 
-~~~lean
-structure IdeleCharacterData where
-~~~
+- $\lbrace j : \mathbb{N} \rbrace$
+
+- $( \mathsf{hL} : V . \mathsf{Lev} \thinspace N \thinspace j )$
+
+- $( n : \mathsf{Multiplicative} \thinspace \mathbb{Z} )$
+
+- $\lbrace g : \mathsf{Ga} \rbrace$
+
+- $( \mathsf{hg} : g \in N )$
+
+Here $\mathbf{N1}$ denotes `frobeniusZpowersHom`.
+
+The conclusion is
+
+$$
+V . \mathbf{N1} \thinspace n \thinspace g \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lev.frobeniusZpowersHom_mem_of_level
+    {N : Subgroup Ga}
+    {j : ℕ}
+    (hL : V.Lev N j)
+    (n : Multiplicative ℤ)
+    {g : Ga}
+    (hg : g ∈ N) :
+    V.frobeniusZpowersHom n g ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GroupData"]
+    m2["HomologyForm"]
+    m3["GroupForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[NonabelianHondaTate.Defs](Defs.lean) · [NonabelianHondaTate.GroupData](GroupData.lean) · [NonabelianHondaTate.HomologyForm](HomologyForm.lean) · [HondaTateConverse.GroupForm](../../FundamentalGroups/HondaTateConverse/GroupForm.lean)
 
 ## Files here
 
@@ -61,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [NonabelianHondaTate/LevelCardinality](LevelCardinality.lean) → [Chebotarev/Equidistribution](../../GaloisRepresentations/Chebotarev/Equidistribution.lean) |
 | LieTheory | 1 | [NonabelianHondaTate/LevelCardinality](LevelCardinality.lean) → [LarsenAlternative/Main](../../LieTheory/LarsenAlternative/Main.lean) |
 | TraceFormula | 1 | [NonabelianHondaTate/LevelCardinality](LevelCardinality.lean) → [SpectralComparison/Orthogonality](../../TraceFormula/SpectralComparison/Orthogonality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

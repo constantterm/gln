@@ -16,17 +16,48 @@ One exit from this directory is [Equivalence](Equivalence.lean), imported by [Tr
 
 [ProductOfLines/Equivalence](Equivalence.lean) → [StabilityConditions/ChangeOfAxes](../../MainTheorem/Transport/StabilityConditions/ChangeOfAxes.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Equivalence.lean](Equivalence.lean#L59) at line 59
+## Statement of `exists_comap`
 
-~~~lean
-theorem IsProduct.exists_comap [F.Full] [F.Faithful] [G.Full] [G.Faithful] {S : Cond D} {S' : Cond V} {T' : Cond N} {row' : ℤ → N → V}
-~~~
+In this directory, [ProductOfLines.Equivalence](Equivalence.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L189) at line 189
+- $[ F . \mathsf{IsEquivalence} ]$
 
-~~~lean
-theorem mem_essImage {X : 𝔹.Large (Paths 𝒜 R)} (h : ∀ n : ℤ, (embed 𝔸 R).essImage ((row 𝔹 _ (n • 𝔹.h)).obj X)) : (spread R 𝔸 𝔹).essImage X := by
-~~~
+- $( \sigma : \mathsf{Stability} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists \tau : \mathsf{Stability} \thinspace V , \tau . \mathsf{comap} \thinspace F = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comap
+    [F.IsEquivalence]
+    (σ : Stability D) :
+    ∃ τ : Stability V, τ.comap F = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedProduct"]
+    m1["Equivalence"]
+    m2["ChangeOfAxes"]
+    m3["DeformedHeart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ProductOfLines.IteratedProduct](IteratedProduct.lean) · [ProductOfLines.Equivalence](Equivalence.lean) · [StabilityConditions.ChangeOfAxes](../../MainTheorem/Transport/StabilityConditions/ChangeOfAxes.lean) · [SecondLift.DeformedHeart](../../MainTheorem/NearSheaf/SecondLift/DeformedHeart.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 1 | [ProductOfLines/Equivalence](Equivalence.lean) → [StabilityConditions/ChangeOfAxes](../../MainTheorem/Transport/StabilityConditions/ChangeOfAxes.lean) |
 | PresentedModules | 1 | [ProductOfLines/Product](Product.lean) → [ThickComplexes/TwistColimit](../../PresentedModules/ThickComplexes/TwistColimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

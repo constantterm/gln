@@ -16,17 +16,53 @@ One exit from this directory is [EntryFunctions](EntryFunctions.lean), imported 
 
 [MatrixDerivatives/EntryFunctions](EntryFunctions.lean) → [SmoothFunctions/IwasawaGramDeterminant](../../../JacquetFunctionals/SmoothFunctions/IwasawaGramDeterminant.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EntryFunctions.lean](EntryFunctions.lean#L114) at line 114
+## Statement of `D_comm`
 
-~~~lean
-theorem P_co (k b k' b' : Fin n) (x : Mx n 𝕜) : P k' b' (fun y => co k b y) x = if k' = k ∧ b' = b then 1 else 0 := by
-~~~
+In this directory, [MatrixDerivatives.DirectionalDerivative](DirectionalDerivative.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L73) at line 73
+- $( v \thinspace w : E )$
 
-~~~lean
-theorem main : PartialDerivativeRulesOnGroup := by
-~~~
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : x \in U )$
+
+The conclusion is
+
+$$
+D \thinspace v \thinspace ( D \thinspace w \thinspace \Phi ) \thinspace x = D \thinspace w \thinspace ( D \thinspace v \thinspace \Phi ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D_comm
+    (v w : E)
+    {x : E}
+    (hx : x ∈ U) :
+    D v (D w Φ) x = D w (D v Φ) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliZetaIntegrals"]
+    m1["DirectionalDerivative"]
+    m2["RealOrComplex"]
+    m3["EntryFunctions"]
+    m4["ConjugateCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArchimedeanModels.CapelliZetaIntegrals](../../../../ArchimedeanModels/CapelliZetaIntegrals.lean) · [MatrixDerivatives.DirectionalDerivative](DirectionalDerivative.lean) · [Characters.RealOrComplex](../../../ArchimedeanWhittakerIntegrals/Characters/RealOrComplex.lean) · [MatrixDerivatives.EntryFunctions](EntryFunctions.lean) · [MellinRecursion.ConjugateCharacter](../MellinRecursion/ConjugateCharacter.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [MatrixDerivatives/EntryFunctions](EntryFunctions.lean) → [Factorization/MeansNearIdentity](../../../ArchimedeanConverse/Factorization/MeansNearIdentity.lean) |
 | CapelliEigenvalues | 1 | [MatrixDerivatives/EntryFunctions](EntryFunctions.lean) → [CapelliEigenvalues/KernelFubini](../CapelliEigenvalues/KernelFubini.lean) |
 | CapelliOperator | 1 | [MatrixDerivatives/EntryFunctions](EntryFunctions.lean) → [CapelliOperator/SupportLemmas](../CapelliOperator/SupportLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

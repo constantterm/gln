@@ -16,11 +16,56 @@ One exit from this directory is [RankOne](RankOne.lean), imported by [Multivecto
 
 [Expansions/RankOne](RankOne.lean) → [Germs/UnramifiedValues](../UnramifiedValues.lean) → … 16 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [RankOne.lean](RankOne.lean#L40) at line 40
+## Statement of `coeff_ne`
 
-~~~lean
-theorem exists_expands (𝔰 : Source B) (hW : 0 < W.κ) (s) : ∃ c m P, 0 < c ∧ (edge B L S).Far P ∧ ∀ (st : ℕ → Stage B (1 : Ch L) S) S₀ π C, Fam.Approx W st S₀ →
-~~~
+In this directory, [Expansions.RankOne](RankOne.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \pi : Z . \mathsf{Form} \rbrace$
+
+- $( h : \mathsf{IsBasic} \thinspace B \thinspace W \thinspace \pi )$
+
+- $\lbrace v \rbrace$
+
+- $( u : \pi . \mathsf{Unr} \thinspace v )$
+
+The conclusion is
+
+$$
+( \pi . \mathsf{euler} \thinspace ( \pi . \mathsf{pl} \thinspace v ) ) . \mathsf{coeff} \thinspace \pi . N \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_ne
+    {π : Z.Form}
+    (h : IsBasic B W π)
+    {v}
+    (u : π.Unr v) :
+    (π.euler (π.pl v)).coeff π.N ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneForm"]
+    m1["RankOne"]
+    m2["LocalExactness"]
+    m3["InducedUnramified"]
+    m4["UnramifiedValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.OneForm](../../../Families/OneForm.lean) · [Expansions.RankOne](RankOne.lean) · [Assembly.LocalExactness](../../../Assembly/LocalExactness.lean) · [ZetaCocycles.InducedUnramified](../../../../ZetaCocycles/InducedUnramified.lean) · [Germs.UnramifiedValues](../UnramifiedValues.lean)
 
 ## Files here
 
@@ -48,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnramifiedValues.lean | 1 | [Expansions/RankOne](RankOne.lean) → [Germs/UnramifiedValues](../UnramifiedValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

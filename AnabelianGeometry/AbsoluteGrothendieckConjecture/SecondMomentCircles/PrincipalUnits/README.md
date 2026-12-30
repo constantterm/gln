@@ -16,17 +16,55 @@ One exit from this directory is [Axioms](Axioms.lean), imported by [AbsoluteGrot
 
 [PrincipalUnits/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExponentSeparation.lean](ExponentSeparation.lean#L164) at line 164
+## Statement of `u_U2_mul`
 
-~~~lean
-theorem principalUnitSeparation_holds : SeparationProperty p :=
-~~~
+In this directory, [PrincipalUnits.Basic](Basic.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L109) at line 109
+- $\lbrace u \thinspace v : \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem u_U1_thm : U1_Cut p := fun _ hu t => u_U1 hu t
-~~~
+- $( \mathsf{hu} : u \in \mathsf{U2} \thinspace p )$
+
+- $( \mathsf{hv} : v \in \mathsf{U2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+u \cdot v \in \mathsf{U2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u_U2_mul
+    {u v : ℤ_[p]}
+    (hu : u ∈ U2 p)
+    (hv : v ∈ U2 p) :
+    u * v ∈ U2 p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnits"]
+    m1["Basic"]
+    m2["UnipotentModP"]
+    m3["Logarithm"]
+    m4["PowerNorm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.PrincipalUnits](../Statements/PrincipalUnits.lean) · [PrincipalUnits.Basic](Basic.lean) · [PrincipalUnits.UnipotentModP](UnipotentModP.lean) · [PrincipalUnits.Logarithm](Logarithm.lean) · [LatticeSliceGrowth.PowerNorm](../../ProcyclicMoments/LatticeSliceGrowth/PowerNorm.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoxBound | 1 | [PrincipalUnits/ExponentSeparation](ExponentSeparation.lean) → [BoxBound/Unconditional](../BoxBound/Unconditional.lean) |
 | LevelSeparationConsequences.lean | 1 | [PrincipalUnits/Axioms](Axioms.lean) → [SecondMomentCircles/LevelSeparationConsequences](../LevelSeparationConsequences.lean) |
 | ProcyclicMoments | 1 | [PrincipalUnits/Basic](Basic.lean) → [LatticeSliceGrowth/PowerNorm](../../ProcyclicMoments/LatticeSliceGrowth/PowerNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

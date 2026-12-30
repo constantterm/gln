@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Comparison/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `exists_pos_boundedBy`
 
-~~~lean
-theorem fontaine (tate : ∀ (p : ℕ) [Fact p.Prime], AnabelianReciprocityLaw.DeRham.AxSenTate p) (p : ℕ) [Fact p.Prime] :
-~~~
+In this directory, [Comparison.Analytic](Analytic.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fontaine/Main.lean](Fontaine/Main.lean#L119) at line 119
+- $( \mathsf{hf} : \mathsf{IsBounded} \thinspace f )$
 
-~~~lean
-theorem fontaine_of (p : ℕ) [Fact p.Prime] (ring : PeriodRingExists) (map : PeriodMapExists)
-~~~
+The conclusion is
+
+$$
+\exists M \gt 0 , \mathsf{BoundedBy} \thinspace M \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_boundedBy
+    (hf : IsBounded f) :
+    ∃ M > 0, BoundedBy M f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreSteps"]
+    m1["Analytic"]
+    m2["Series"]
+    m3["Finite"]
+    m4["Integral"]
+    m5["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Comparison.FibreSteps](FibreSteps.lean) · [Comparison.Analytic](Analytic.lean) · [Comparison.Series](Series.lean) · [Endomorphisms.Finite](Endomorphisms/Finite.lean) · [Endomorphisms.Integral](Endomorphisms/Integral.lean) · [Fontaine.Frames](Fontaine/Frames.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseCases | 3 | [Comparison/FibreSteps](FibreSteps.lean) → [SlowGrowth/Steps](../BaseCases/SlowGrowth/Steps.lean) |
 | Family | 3 | [Model/Taylor](Model/Taylor.lean) → [Specialise/Taylor](../Family/Varieties/Specialise/Taylor.lean) |
 | Assembly.lean | 1 | [Comparison/Main](Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

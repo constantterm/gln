@@ -16,17 +16,45 @@ One exit from this directory is [ArcCoordinates](ArcCoordinates.lean), imported 
 
 [SpecialSubvarieties/ArcCoordinates](ArcCoordinates.lean) → [Assembly/Main](../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ArcCoordinates.lean](ArcCoordinates.lean#L162) at line 162
+## Statement of `eq_zero_iff_valueAt`
 
-~~~lean
-theorem SiegelZilberPink.WeaklySpecialDomains.T1_of : SiegelZilberPink.L6 → SiegelZilberPink.L7 → SiegelZilberPink.L8 → SiegelZilberPink.T1a → SiegelZilberPink.HolomorphicDiscRank → SiegelZilberPink.T1c…
-~~~
+In this directory, [SpecialSubvarieties.DiscTranscendenceDegree](DiscTranscendenceDegree.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArcSubvariety.lean](ArcSubvariety.lean#L137) at line 137
+- $( a : \mathsf{discAlgebra} \thinspace G )$
 
-~~~lean
-theorem SiegelZilberPink.WeaklySpecialDomains.T2_of : SiegelZilberPink.L2 → SiegelZilberPink.L9 → SiegelZilberPink.SpecialDomainsAdmissible → SiegelZilberPink.A2 → SiegelZilberPink.MOD → SiegelZilberPin…
-~~~
+The conclusion is
+
+$$
+a = 0 \leftrightarrow \forall y , \mathsf{valueAt} \thinspace G \thinspace y \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_iff_valueAt
+    (a : discAlgebra G) :
+    a = 0 ↔ ∀ y, valueAt G y a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AuxiliaryStatements"]
+    m1["DiscTranscendenceDegree"]
+    m2["ModularFormStatements"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Siegel.AuxiliaryStatements](../AuxiliaryStatements.lean) · [SpecialSubvarieties.DiscTranscendenceDegree](DiscTranscendenceDegree.lean) · [Siegel.ModularFormStatements](../ModularFormStatements.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 21 | [SpecialSubvarieties/ArcCoordinates](ArcCoordinates.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

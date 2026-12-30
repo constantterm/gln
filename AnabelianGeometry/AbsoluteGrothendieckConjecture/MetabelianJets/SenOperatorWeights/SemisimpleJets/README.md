@@ -16,17 +16,47 @@ One exit from this directory is [Eigenvectors](Eigenvectors.lean), imported by [
 
 [SemisimpleJets/Eigenvectors](Eigenvectors.lean) → [Assembly/HodgeTateJets](../Assembly/HodgeTateJets.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Eigenvectors.lean](Eigenvectors.lean#L16) at line 16
+## Statement of `torsion_point_coord_ne_zero`
 
-~~~lean
-theorem senEigenspanOfWeightVectors_holds : senEigenspanOfWeightVectors p := by
-~~~
+In this directory, [SemisimpleJets.TorsionPointJets](TorsionPointJets.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L47) at line 47
+- $( i : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem senOperatorAt_sub_smul_mem_of_weight (hS : Sen p M.act M.N M.U M.T) : ∃ K : Subgroup (padicInertiaSubgroup p), IsOpen (K : Set (padicInertiaSubgroup p)) ∧
-~~~
+The conclusion is
+
+$$
+\zeta \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsion_point_coord_ne_zero
+    (i : Fin h) :
+    ζ i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorProducts"]
+    m1["TorsionPointJets"]
+    m2["ScalarModule"]
+    m3["TorsionSubstitution"]
+    m4["Action"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SemisimpleJets.OperatorProducts](OperatorProducts.lean) · [SemisimpleJets.TorsionPointJets](TorsionPointJets.lean) · [FoxCalculus.ScalarModule](../../../OpenGroupSplitting/FoxCalculus/ScalarModule.lean) · [TorsionTranslateSplitting.TorsionSubstitution](../../../SenDataSplitting/TorsionTranslateSplitting/TorsionSubstitution.lean) · [SemisimpleJets.Action](Action.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UniformWeights | 3 | [SemisimpleJets/Action](Action.lean) → [MaximalLeafSemisimplicity/ActionOnJets](../../../UniformWeights/MaximalLeafSemisimplicity/ActionOnJets.lean) |
 | Assembly | 1 | [SemisimpleJets/Eigenvectors](Eigenvectors.lean) → [Assembly/HodgeTateJets](../Assembly/HodgeTateJets.lean) |
 | JetFunctionals | 1 | [SemisimpleJets/Statements](Statements.lean) → [JetFunctionals/GroupLift](../JetFunctionals/GroupLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

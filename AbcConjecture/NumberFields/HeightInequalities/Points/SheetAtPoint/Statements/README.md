@@ -16,17 +16,52 @@ One exit from this directory is [Generic](Generic.lean), imported by [Points/She
 
 [Statements/Generic](Generic.lean) → [SheetAtPoint/EtaleSpecialises](../EtaleSpecialises.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Generic.lean](Generic.lean#L11) at line 11
+## Statement of `absSum_add`
 
-~~~lean
-def GenericVanishes : Prop := ∀ (F γ ι K S : Type) [Field F] [Field K] [Algebra F K] [CommRing S] [Algebra F S]
-~~~
+In a related module on the import path, [SheetAtPoint.NormRelation](../NormRelation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L12) at line 12
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-def JointEtale : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ)
-~~~
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{absSum} \thinspace ( P + Q ) \le \mathsf{absSum} \thinspace P + \mathsf{absSum} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absSum_add
+    {σ : Type}
+    (P Q : MvPolynomial σ ℤ) :
+    absSum (P + Q) ≤ absSum P + absSum Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormsAndSpanning"]
+    m1["NormRelation"]
+    m2["Generic"]
+    m3["FrameStatements"]
+    m4["SheetAtPointStatements"]
+    m5["Components"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Statements.NormsAndSpanning](NormsAndSpanning.lean) · [SheetAtPoint.NormRelation](../NormRelation.lean) · [Statements.Generic](Generic.lean) · [AlgebraicPoints.FrameStatements](../../../../AlgebraicPoints/FrameStatements.lean) · [NormalFields.SheetAtPointStatements](../../../Towers/NormalFields/SheetAtPointStatements.lean) · [Statements.Components](Components.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericVanishes.lean | 1 | [Statements/Generic](Generic.lean) → [SheetAtPoint/GenericVanishes](../GenericVanishes.lean) |
 | JointEtale.lean | 1 | [Statements/Components](Components.lean) → [SheetAtPoint/JointEtale](../JointEtale.lean) |
 | MinimalFactor.lean | 1 | [Statements/Factor](Factor.lean) → [SheetAtPoint/MinimalFactor](../MinimalFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

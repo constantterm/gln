@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Frobenius/Main](Main.lean) → [Congruence/AlgebraicClasses](../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `Cone.le_iff`
 
-~~~lean
-theorem Algebraic.congruence (A : Algebraic 𝒞 f) {div} (a : Constants.Arithmetic N (W.artin embE) div) (h : HasReductions 𝒞 l) (all : Exhausts N div l) :
-~~~
+In this directory, [Frobenius.LightCone](LightCone.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cover/Defs.lean](Cover/Defs.lean#L11) at line 11
+- $\lbrace a \thinspace b : \mathsf{Cone} \thinspace E \rbrace$
 
-~~~lean
-structure Exhausts (N : Cover Θ Z) (div : Place E → L.Div) (l : Filter (Prime W)) : Prop where
-~~~
+The conclusion is
+
+$$
+a \le b \leftrightarrow \mathsf{InForwardCone} \thinspace ( b - a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cone.le_iff
+    {a b : Cone E} :
+    a ≤ b ↔ InForwardCone (b - a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LorentzForms"]
+    m1["LightCone"]
+    m2["LocalAction"]
+    m3["Roof"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HodgeIndex.LorentzForms](../HodgeIndex/LorentzForms.lean) · [Frobenius.LightCone](LightCone.lean) · [Frobenius.LocalAction](LocalAction.lean) · [Lattices.Roof](Lattices/Roof.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 1 | [Frobenius/Main](Main.lean) → [Congruence/AlgebraicClasses](../Congruence/AlgebraicClasses.lean) |
 | Descent | 1 | [Frobenius/LocalAction](LocalAction.lean) → [Representation/ContinuousAction](../Descent/AlgebraicClasses/Representation/ContinuousAction.lean) |
 | Frames | 1 | [Frobenius/Defs](Defs.lean) → [Frames/Classes](../Frames/Classes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

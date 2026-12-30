@@ -16,17 +16,53 @@ One exit from this directory is [RightTranslates](RightTranslates.lean), importe
 
 [LocalPeriods/RightTranslates](RightTranslates.lean) → [LocalComponents/LocalTranslation](../LocalComponents/LocalTranslation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RightTranslates.lean](RightTranslates.lean#L97) at line 97
+## Statement of `archimedeanComponent_mul`
 
-~~~lean
-theorem translateOfKFinite_rightTranslate {Tw : Tower2 k} {n : ℕ} {i : ArtinGalois.PW.Fam Tw} {τ : ArtinGalois.PW.Mem Tw i}
-~~~
+In this directory, [LocalPeriods.RightTranslates](RightTranslates.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.j2_holds : ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.J2 := by
-~~~
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
+
+- $( x \thinspace y : \mathbf{N1} . G \thinspace k \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{cI} \thinspace w \thinspace ( x \cdot y ) = \mathsf{cI} \thinspace w \thinspace x \cdot \mathsf{cI} \thinspace w \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem archimedeanComponent_mul
+    {N : ℕ}
+    (w : InfinitePlace k)
+    (x y : RamanujanSelberg.G k N) :
+    cI w (x * y) = cI w x * cI w y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnfoldedFubini"]
+    m1["RightTranslates"]
+    m2["PeriodInvariance"]
+    m3["LocalTranslation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Periods.UnfoldedFubini](../../Statements/Periods/UnfoldedFubini.lean) · [LocalPeriods.RightTranslates](RightTranslates.lean) · [LocalPeriods.PeriodInvariance](PeriodInvariance.lean) · [LocalComponents.LocalTranslation](../LocalComponents/LocalTranslation.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalComponents | 1 | [LocalPeriods/RightTranslates](RightTranslates.lean) → [LocalComponents/LocalTranslation](../LocalComponents/LocalTranslation.lean) |
 | SolubleLayers | 1 | [LocalPeriods/Main](Main.lean) → [LocalIntegrals/Main](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

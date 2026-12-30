@@ -16,11 +16,48 @@ One exit from this directory is [BaseCase](BaseCase.lean), imported by [LFunctio
 
 [LocalParameters/BaseCase](BaseCase.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseCase.lean](BaseCase.lean#L20) at line 20
+## Statement of `ArtinGalois.StepConductorPieces.localParametersBaseCase_holds`
 
-~~~lean
-theorem ArtinGalois.StepConductorPieces.localParametersBaseCase_holds : ArtinGalois.StepConductorPieces.BaseChangeBaseCase := by
-~~~
+In this directory, [LocalParameters.BaseCase](BaseCase.lean#L20) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `StepConductorPieces`, $\mathbf{N2}$ denotes `BaseChangeBaseCase`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.StepConductorPieces.localParametersBaseCase_holds :
+    ArtinGalois.StepConductorPieces.BaseChangeBaseCase
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOneTowers"]
+    m1["BaseCase"]
+    m2["SolvableCase"]
+    m3["FormOfCharacter"]
+    m4["RamifiedPlacesConclusion"]
+    m5["RamifiedPlacesSupport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.DegreeOneTowers](../BaseChange/DegreeOneTowers.lean) · [LocalParameters.BaseCase](BaseCase.lean) · [BaseChange.SolvableCase](../BaseChange/SolvableCase.lean) · [HeckeCharacters.FormOfCharacter](../../Adeles/HeckeCharacters/FormOfCharacter.lean) · [VerticalStripBounds.RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) · [VerticalStripBounds.RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean)
 
 ## Files here
 
@@ -49,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [LocalParameters/BaseCase](BaseCase.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

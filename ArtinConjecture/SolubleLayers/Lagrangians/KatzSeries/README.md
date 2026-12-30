@@ -16,17 +16,47 @@ One exit from this directory is [Reciprocity](Reciprocity.lean), imported by [Ma
 
 [KatzSeries/Reciprocity](Reciprocity.lean) → [LayerFamilies/Axis](../../Main/LayerFamilies/Axis.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reciprocity.lean](Reciprocity.lean#L52) at line 52
+## Statement of `τ_eq`
 
-~~~lean
-theorem OverLayer.recip {D' : R.Setting p} {Y' : R.Family D'} {f fW} (h : OverLayer Y Y' f fW)
-~~~
+In this directory, [KatzSeries.TorusData](TorusData.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OverLayer.lean](OverLayer.lean#L37) at line 37
+- $( i )$
 
-~~~lean
-theorem OverLayer.exists_recip {B : Base p} {A : Type} [CommRing A] {Y' : R.Family D'} {f} {j : A →+* Y.𝕋W} {e : Y'.𝕋W →+* A}
-~~~
+The conclusion is
+
+$$
+c . X . \tau \thinspace i = . \mathsf{ofAdd} \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem τ_eq
+    (i) :
+    c.X.τ i = .ofAdd (Pi.single i 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondIdentityFromFirst"]
+    m1["TorusData"]
+    m2["TorusCoordinates"]
+    m3["LayersAndTori"]
+    m4["Katz"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lagrangians.SecondIdentityFromFirst](../SecondIdentityFromFirst.lean) · [KatzSeries.TorusData](TorusData.lean) · [Measures.TorusCoordinates](../../Algebra/Measures/TorusCoordinates.lean) · [BoundaryPoints.LayersAndTori](../../BoundaryPoints/LayersAndTori.lean) · [KatzSeries.Katz](Katz.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main | 2 | [KatzSeries/OverLayer](OverLayer.lean) → [LayerFamilies/LyingOver](../../Main/LayerFamilies/LyingOver.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

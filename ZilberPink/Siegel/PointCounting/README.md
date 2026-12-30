@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Shimur
 
 [PointCounting/Statement](Statement.lean) → [Counting/Statements](../../Shimura/Counting/Statements.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `one_apply_eq_zero_or_one`
 
-~~~lean
-def qe {K : ℕ} (ζ : Fin K → ℂ) : Fin K → ℂ :=
-~~~
+In this directory, [PointCounting.IdempotentFiltration](IdempotentFiltration.lean#L195) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaConstants.lean](ThetaConstants.lean#L135) at line 135
+- $( i \thinspace j : n )$
 
-~~~lean
-theorem CountImplication (h0 : ChartCountUniform) (hch : RankOneConesCoverForms) (ha : MonomialSeriesAnalytic) : SiegelZilberPink.ThetaPointCount := by
-~~~
+The conclusion is
+
+$$
+( 1 : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} ) \thinspace i \thinspace j = 0 \lor ( 1 : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} ) \thinspace i \thinspace j = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_apply_eq_zero_or_one
+    (i j : n) :
+    (1 : Matrix n n ℂ) i j = 0 ∨ (1 : Matrix n n ℂ) i j = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IdempotentFiltration"]
+    m2["SymmetricMatrices"]
+    m3["Statements"]
+    m4["ThetaConstants"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PointCounting.Statement](Statement.lean) · [PointCounting.IdempotentFiltration](IdempotentFiltration.lean) · [PointCounting.SymmetricMatrices](SymmetricMatrices.lean) · [Counting.Statements](../../Shimura/Counting/Statements.lean) · [PointCounting.ThetaConstants](ThetaConstants.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PointCounting/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Shimura | 1 | [PointCounting/Statement](Statement.lean) → [Counting/Statements](../../Shimura/Counting/Statements.lean) |
 | UniversalFamily | 1 | [PointCounting/Statement](Statement.lean) → [Hypotheses/Part03](../../UniversalFamily/Hypotheses/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

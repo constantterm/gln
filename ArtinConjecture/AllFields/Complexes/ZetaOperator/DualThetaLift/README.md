@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/ZetaOp
 
 [DualThetaLift/Main](Main.lean) → [ZetaOperator/DualThetaLiftMain](../DualThetaLiftMain.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L164) at line 164
+## Statement of `IntOff.add_iff`
 
-~~~lean
-theorem sweep (h : H.Ok 1) : ∃ u : ℤˣ, ∀ a Γ ζ, AmalgamFibre.IsCycles (R := R) X S 1 a Γ (deg K * n : ℕ) ζ → ∀ la : (Af K)ˣ → R, IsClassFn S la →
-~~~
+In this directory, [DualThetaLift.TrivialModuleCorrespondence](TrivialModuleCorrespondence.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalClass.lean](RationalClass.lean#L25) at line 25
+- $\lbrace x \thinspace y : \mathsf{Mat} \thinspace K \thinspace a \thinspace b \rbrace$
 
-~~~lean
-theorem ratCap_pull (lev : IsLev p S) (nil : IsNilpotent (p : R)) : ∃ u : ℤˣ, ∀ (a j) (z : (AmalgamFibre.cover (R := R) X S 1 a .univ).Ch) (la : (Af K)ˣ → R),
-~~~
+- $( h : \mathsf{IntOff} \thinspace S \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{IntOff} \thinspace S \thinspace ( x + y ) \leftrightarrow \mathsf{IntOff} \thinspace S \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IntOff.add_iff
+    {x y : Mat K a b}
+    (h : IntOff S x) :
+    IntOff S (x + y) ↔ IntOff S y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TrivialModule<br/>Correspondence"]
+    m2["Epsilon"]
+    m3["Pairing"]
+    m4["KernelCoordinates"]
+    m5["AmalgamCorrespondence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DualThetaLift.Basic](Basic.lean) · [DualThetaLift.TrivialModuleCorrespondence](TrivialModuleCorrespondence.lean) · [OrdinaryChains.Epsilon](../../OrdinaryChains/Epsilon.lean) · [DualThetaLift.Pairing](Pairing.lean) · [DualThetaLift.KernelCoordinates](KernelCoordinates.lean) · [DualThetaLift.AmalgamCorrespondence](AmalgamCorrespondence.lean)
 
 ## Subdirectories
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DualThetaLiftMain.lean | 1 | [DualThetaLift/Main](Main.lean) → [ZetaOperator/DualThetaLiftMain](../DualThetaLiftMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

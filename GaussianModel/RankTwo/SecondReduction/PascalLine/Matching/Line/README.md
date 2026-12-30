@@ -16,17 +16,49 @@ One exit from this directory is [DiagonalMultiples](DiagonalMultiples.lean), imp
 
 [Line/DiagonalMultiples](DiagonalMultiples.lean) → [Places/DiagonalIdealPowers](../../../../../Arakelov/Places/DiagonalIdealPowers.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiagonalMultiples.lean](DiagonalMultiples.lean#L168) at line 168
+## Statement of `mem_triangle`
 
-~~~lean
-theorem exists_diagonal [Nonempty κ] [Nonempty κ'] {d α β} {T : ℕ} (r : Q.Ratio d α) (r' : Q'.Ratio d β) (c : T * α < Nat.card κ) (c' : T * β < Nat.card κ') :
-~~~
+In this directory, [Line.DiagonalMultiples](DiagonalMultiples.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+- $\lbrace a \thinspace w \thinspace u \rbrace$
 
-~~~lean
-theorem isLine [Sheaves L] [Places L] (D : PrimeDivisors L RayPrime) (same : ∀ p, D.div p = W.primes.div p) : IsLine W D where
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{triangle} \thinspace a \thinspace w \leftrightarrow a \le u . 1 \land u . 1 + u . 2 \lt w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_triangle
+    {a w u} :
+    u ∈ triangle a w ↔ a ≤ u.1 ∧ u.1 + u.2 < w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Matrices.Main"]
+    m1["DiagonalMultiples"]
+    m2["KroneckerProduct"]
+    m3["PolynomialTerms"]
+    m4["Line.Main"]
+    m5["DiagonalIdealPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Matrices.Main](../../../../Planes/Matrices/Main.lean) · [Line.DiagonalMultiples](DiagonalMultiples.lean) · [Action.KroneckerProduct](../../../../Points/Grid/Action/KroneckerProduct.lean) · [Intrinsic.PolynomialTerms](../../Intrinsic/PolynomialTerms.lean) · [Line.Main](Main.lean) · [Places.DiagonalIdealPowers](../../../../../Arakelov/Places/DiagonalIdealPowers.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 1 | [Line/DiagonalMultiples](DiagonalMultiples.lean) → [Places/DiagonalIdealPowers](../../../../../Arakelov/Places/DiagonalIdealPowers.lean) |
 | Main.lean | 1 | [Line/Main](Main.lean) → [Matching/Main](../Main.lean) |
 | Varieties | 1 | [Line/Main](Main.lean) → [Pascal/Tripods](../../../../../Varieties/Pascal/Tripods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

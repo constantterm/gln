@@ -16,17 +16,47 @@ One exit from this directory is [ConvexHull](ConvexHull.lean), imported by [Foun
 
 [Polygon/ConvexHull](ConvexHull.lean) → [Spectral/Polygon](../Polygon.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvexHull.lean](ConvexHull.lean#L55) at line 55
+## Statement of `exists_angle`
 
-~~~lean
-theorem le_length_of_le_variation {K : Set E2} (hK : Bornology.IsBounded K) {n : ℕ} {e : ℕ → E2} {δ : ℝ}
-~~~
+In this directory, [Polygon.ConvexHull](ConvexHull.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InscribedPath.lean](InscribedPath.lean#L155) at line 155
+- $( f : \mathsf{E2} \to L [ \mathbb{R} ] \thinspace \mathbb{R} )$
 
-~~~lean
-theorem exists_inscribed (y : V → E2) {η : ℝ} (hη : 0 < η) : ∃ (n : ℕ) (p : ℕ → E2), p n = p 0 ∧
-~~~
+The conclusion is
+
+$$
+\exists r \thinspace \theta : \mathbb{R} , 0 \le r \land \forall p , f \thinspace p = r \cdot \mathsf{dirForm} \thinspace \theta \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_angle
+    (f : E2 →L[ℝ] ℝ) :
+    ∃ r θ : ℝ, 0 ≤ r ∧ ∀ p, f p = r * dirForm θ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CircleIntegrals"]
+    m1["ConvexHull"]
+    m2["Polygon"]
+    m3["HalfPerimeter"]
+    m4["Shapes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SupportFunction.CircleIntegrals](../../Tiling/SupportFunction/CircleIntegrals.lean) · [Polygon.ConvexHull](ConvexHull.lean) · [Spectral.Polygon](../Polygon.lean) · [Spectral.HalfPerimeter](../HalfPerimeter.lean) · [SupportFunction.Shapes](../../Tiling/SupportFunction/Shapes.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Polygon.lean | 2 | [Polygon/ConvexHull](ConvexHull.lean) → [Spectral/Polygon](../Polygon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

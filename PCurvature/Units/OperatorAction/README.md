@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Units/Diagonal/M
 
 [OperatorAction/Main](Main.lean) → [Diagonal/Main](../Diagonal/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `pderiv_swap`
 
-~~~lean
-theorem exists_action (D : Nodes p s) (k : ℕ) :
-~~~
+In this directory, [OperatorAction.NormalOrdering](NormalOrdering.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( i \thinspace j : \iota )$
 
-~~~lean
-abbrev Symb (K ι : Type*) [CommRing K] := MvPolynomial (ι ⊕ ι) K
-~~~
+- $( f : \mathsf{MvPolynomial} \thinspace \iota \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{pderiv} \thinspace i \thinspace ( \mathsf{pderiv} \thinspace j \thinspace f ) = \mathsf{pderiv} \thinspace j \thinspace ( \mathsf{pderiv} \thinspace i \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pderiv_swap
+    (i j : ι)
+    (f : MvPolynomial ι K) :
+    pderiv i (pderiv j f) = pderiv j (pderiv i f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NormalOrdering"]
+    m2["LaxMatrixTalalaev"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OperatorAction.Defs](Defs.lean) · [OperatorAction.NormalOrdering](NormalOrdering.lean) · [OperatorAction.LaxMatrixTalalaev](LaxMatrixTalalaev.lean) · [OperatorAction.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LaxMatrix | 2 | [OperatorAction/Defs](Defs.lean) → [LaxMatrix/CompanionMatrix](../LaxMatrix/CompanionMatrix.lean) |
 | Diagonal | 1 | [OperatorAction/Main](Main.lean) → [Diagonal/Main](../Diagonal/Main.lean) |
 | WickMacMahon | 1 | [OperatorAction/Defs](Defs.lean) → [WickMacMahon/NewtonIdentities](../WickMacMahon/NewtonIdentities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

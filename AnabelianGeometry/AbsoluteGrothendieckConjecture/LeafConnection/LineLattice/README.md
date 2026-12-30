@@ -16,17 +16,50 @@ One exit from this directory is [StableLattice](StableLattice.lean), imported by
 
 [LineLattice/StableLattice](StableLattice.lean) → [LeafLattices/TorsionLineLattice](../../ClosedGroupsModuloCusps/LeafLattices/TorsionLineLattice.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableLattice.lean](StableLattice.lean#L126) at line 126
+## Statement of `X_zero_dvd_euler`
 
-~~~lean
-theorem nn_lat : StableLatticeExists p := by
-~~~
+In this directory, [LineLattice.FormalLattice](FormalLattice.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( w : \mathsf{Fin} \thinspace 1 \to \mathbb{Z} )$
 
-~~~lean
-theorem nn_main (_h1 : LineCoordinatesExist p) (_h2 : IndependenceStatement p) (_h3 : CoordinateNormProperties p) : LineLatticeStatement p := nn_N p
-~~~
+- $( g : \mathsf{PS} \thinspace 0 \thinspace \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `WeightedEulerOperator`.
+
+The conclusion is
+
+$$
+\exists g^{\prime} , \mathbf{N1} \thinspace w \thinspace g = X \thinspace 0 \cdot g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem X_zero_dvd_euler
+    (w : Fin 1 → ℤ)
+    (g : PS 0 CC) :
+    ∃ g', WeightedEulerOperator w g = X 0 * g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleExpansion"]
+    m1["FormalLattice"]
+    m2["StableLattice"]
+    m3["TorsionLineLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LineLattice.PoleExpansion](PoleExpansion.lean) · [LineLattice.FormalLattice](FormalLattice.lean) · [LineLattice.StableLattice](StableLattice.lean) · [LeafLattices.TorsionLineLattice](../../ClosedGroupsModuloCusps/LeafLattices/TorsionLineLattice.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 1 | [LineLattice/StableLattice](StableLattice.lean) → [LeafLattices/TorsionLineLattice](../../ClosedGroupsModuloCusps/LeafLattices/TorsionLineLattice.lean) |
 | CoordinatesAndNorms.lean | 1 | [LineLattice/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

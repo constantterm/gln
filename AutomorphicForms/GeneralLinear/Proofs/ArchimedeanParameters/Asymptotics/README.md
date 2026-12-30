@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Asymptotics/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `continuous_of_continuous_uncurry₂`
 
-~~~lean
-theorem main : ArchimedeanParameters.St_cc → ArchimedeanWhittaker.St_lam → ArchimedeanWhittakerIntegrals.St_sc → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → WhittakerAsymptoticLowerBound…
-~~~
+In this directory, [Asymptotics.IntegralFormula](IntegralFormula.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralFormula.lean](IntegralFormula.lean#L44) at line 44
+- $\lbrace Y \thinspace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem form (hsc : St_sc) (hch : ModulusCharacterKernelRules) (μ : Measure 𝕜) (hμ : μ.IsAddHaarMeasure) (m : ℕ) (c : 𝕜) (L : List CharacterEntry)
-~~~
+- $[ \mathbf{N1} \thinspace Y ]$
+
+- $[ \mathbf{N1} \thinspace X ]$
+
+- $( \Phi : Y \to X \to \mathbb{C} )$
+
+- $( h : \mathsf{Continuous} \thinspace ( \mathsf{Function} . \mathsf{uncurry} \thinspace \Phi ) )$
+
+- $( y : Y )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \Phi \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma continuous_of_continuous_uncurry₂
+    {Y X : Type}
+    [TopologicalSpace Y]
+    [TopologicalSpace X]
+    (Φ : Y → X → ℂ)
+    (h : Continuous (Function.uncurry Φ))
+    (y : Y) :
+    Continuous (Φ y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponent"]
+    m1["IntegralFormula"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Asymptotics.Exponent](Exponent.lean) · [Asymptotics.IntegralFormula](IntegralFormula.lean) · [Asymptotics.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Asymptotics/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

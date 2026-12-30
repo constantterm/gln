@@ -16,17 +16,52 @@ One exit from this directory is [DescentTransport](DescentTransport.lean), impor
 
 [AdjointOperator/DescentTransport](DescentTransport.lean) → [InnerNilpotentPart/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DescentTransport.lean](DescentTransport.lean#L48) at line 48
+## Statement of `conjugationStableSpace_of_basicProperties_atEveryPrime`
 
-~~~lean
-theorem depthThreeInnerOfUniform_of_steps_atEveryPrime (hBAS : BasicProperties₂AtEveryPrime p) (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) (hLEV : LevelPropertiesAtEveryPrime p) (hau…
-~~~
+In this directory, [AdjointOperator.StablePair](StablePair.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StablePair.lean](StablePair.lean#L10) at line 10
+$$
+( \mathsf{hBAS} : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace p )
+$$
 
-~~~lean
-theorem conjugationStableSpace_of_basicProperties_atEveryPrime (hBAS : BasicProperties₂AtEveryPrime p) (hTW : ConjugationShiftsByInnerDerivationAtEveryPrime p) : StabilityStepAtEveryPrime p := by
-~~~
+- $( \mathsf{hTW} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `BasicProperties`, $\mathbf{N2}$ denotes `ConjugationShiftsByInnerDerivationAtEveryPrime`, $\mathbf{N3}$ denotes `StabilityStepAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugationStableSpace_of_basicProperties_atEveryPrime
+    (hBAS : BasicProperties₂AtEveryPrime p)
+    (hTW : ConjugationShiftsByInnerDerivationAtEveryPrime p) :
+    StabilityStepAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.AdjointOperator.StablePair"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>InnerNilpotentPart.AdjointOperator.StablePair"]
+    m2["GroupStatements"]
+    m3["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AdjointOperator.StablePair](../../../../AbsoluteGrothendieckConjecture/InnerNilpotentPart/AdjointOperator/StablePair.lean) · [AdjointOperator.StablePair](StablePair.lean) · [InnerNilpotentPart.GroupStatements](../GroupStatements.lean) · [InnerNilpotentPart.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [AdjointOperator/StablePair](StablePair.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | Main.lean | 1 | [AdjointOperator/DescentTransport](DescentTransport.lean) → [InnerNilpotentPart/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

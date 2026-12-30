@@ -16,17 +16,47 @@ One exit from this directory is [Majorant/Flat](Majorant/Flat.lean), imported by
 
 [Majorant/Flat](Majorant/Flat.lean) → [MonomialFiltrations/TorusHypotheses](../../../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Majorant/Flat.lean](Majorant/Flat.lean#L36) at line 36
+## Statement of `Columns.mem`
 
-~~~lean
-theorem isTamed_ball {Q Q' : Type} [Divisors Q'] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) {K : Infinity.Patch.Complexify (base n) 1} (rot : K.rot = GraphBandOrders.acting (base n) i)
-~~~
+In this directory, [Boxes.BezoutCones](BezoutCones.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeFormula.lean](SizeFormula.lean#L122) at line 122
+- $( h : \mathsf{Columns} \thinspace \Gamma \thinspace T \thinspace n \thinspace c \thinspace \kappa \thinspace \nu )$
 
-~~~lean
-theorem size_eq {σ} (e : S.σ ∘ R.along.fst = σ) (p) : R.size p = (C.T.tameBase C.target.square.full).size (σ p) + ∑ i, |R.along.υ i p| :=
-~~~
+The conclusion is
+
+$$
+c \in \Gamma . \mathsf{sec} \thinspace T \thinspace n \land 0 \le \kappa \land 0 \le \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Columns.mem
+    (h : Columns Γ T n c κ ν) :
+    c ∈ Γ.sec T n ∧ 0 ≤ κ ∧ 0 ≤ ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lengths"]
+    m1["BezoutCones"]
+    m2["Poles"]
+    m3["HallInequality"]
+    m4["GaugeSandwich"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.Lengths](Lengths.lean) · [Boxes.BezoutCones](BezoutCones.lean) · [Boxes.Poles](Poles.lean) · [Boxes.HallInequality](HallInequality.lean) · [Boxes.GaugeSandwich](GaugeSandwich.lean)
 
 ## Subdirectories
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Wild | 7 | [Boxes/CellWords](CellWords.lean) → [Base/LinkedModels](../../../Wild/Base/LinkedModels.lean) |
 | LongSheaves | 6 | [Majorant/Flat](Majorant/Flat.lean) → [MonomialFiltrations/TorusHypotheses](../../../LongSheaves/MonomialFiltrations/TorusHypotheses.lean) |
 | Formula | 5 | [Boxes/GrowingFamily](GrowingFamily.lean) → [Formula/CornerLattices](../Formula/CornerLattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

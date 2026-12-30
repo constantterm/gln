@@ -16,17 +16,45 @@ One exit from this directory is [AllLaws](AllLaws.lean), imported by [NumberFiel
 
 [ModuleSystems/AllLaws](AllLaws.lean) → [Window/AtFixedPlace](../../TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllLaws.lean](AllLaws.lean#L22) at line 22
+## Statement of `underlyingSub_le_iff`
 
-~~~lean
-theorem moduleSystem_all_laws : ModuleSystemLawsStatement ∧ ModuleSystemIntoStatement ∧ DirectSumPiecesStatement ∧ GradingProjectionStatement ∧ GenericModularStatement ∧ LayerGroundStatement ∧ LimitLaws…
-~~~
+In this directory, [ModuleSystems.StableMembers](StableMembers.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradingProjection.lean](GradingProjection.lean#L85) at line 85
+- $\lbrace A \thinspace A^{\prime} : ( P \thinspace M \thinspace r ) . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem gradingProjectionStatement_holds : GradingProjectionStatement := fun D => D.laws
-~~~
+The conclusion is
+
+$$
+\mathsf{ep} \thinspace A \le \mathsf{ep} \thinspace A^{\prime} \leftrightarrow A \le A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem underlyingSub_le_iff
+    {A A' : (P M r).Sub ι} :
+    ep A ≤ ep A' ↔ A ≤ A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearMatrices"]
+    m1["StableMembers"]
+    m2["SubquotientLemmas"]
+    m3["LengthModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModuleSystems.NearMatrices](NearMatrices.lean) · [ModuleSystems.StableMembers](StableMembers.lean) · [HadamardValuedLattices.SubquotientLemmas](../../../../AbcConjecture/Foundations/HadamardValuedLattices/SubquotientLemmas.lean) · [ModuleSystems.LengthModule](LengthModule.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialValues | 6 | [ModuleSystems/FixedRepresentatives](FixedRepresentatives.lean) → [PolynomialValues/FamilyClasses](../PolynomialValues/FamilyClasses.lean) |
 | SeriesMatrices | 4 | [ModuleSystems/FoundationStatement](FoundationStatement.lean) → [SeriesMatrices/ReductionHeights](../SeriesMatrices/ReductionHeights.lean) |
 | Levels | 3 | [ModuleSystems/Laws](Laws.lean) → [Levels/SingleMatrix](../Levels/SingleMatrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

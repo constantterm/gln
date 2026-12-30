@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [LeftFractions/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `indep_prod`
 
-~~~lean
-theorem Surface.Var.Setting.hasFractions (R : v.Setting Φ) : R.HasFractions := by
-~~~
+In this directory, [LeftFractions.InclusionCriterion](InclusionCriterion.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entropy/Main.lean](Entropy/Main.lean#L157) at line 157
+- $\lbrace W : \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem RationalField.rawHull_eq {Φ : Type} [Group Φ] [TopologicalSpace Φ] (R : v.RationalField Φ)
-~~~
+- $\lbrace X : \Omega . \mathsf{Sub} \thinspace \kappa \rbrace$
+
+- $\lbrace Y : \Omega . \mathsf{Sub} \thinspace \mu \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Indep} \thinspace W \thinspace ( X . \mathsf{prod} \thinspace Y ) \leftrightarrow \mathsf{Indep} \thinspace W \thinspace X \land \mathsf{Indep} \thinspace W \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem indep_prod
+    {W : Ω.Sub ι}
+    {X : Ω.Sub κ}
+    {Y : Ω.Sub μ} :
+    Indep W (X.prod Y) ↔ Indep W X ∧ Indep W Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["InclusionCriterion"]
+    m2["SiteRelations"]
+    m3["Basic"]
+    m4["Images"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RichFields.Complement](../../../MaassForms/RichFields/Complement.lean) · [LeftFractions.InclusionCriterion](InclusionCriterion.lean) · [RichFields.SiteRelations](../../../MaassForms/RichFields/SiteRelations.lean) · [Inclusions.Basic](../Inclusions/Basic.lean) · [LeftFractions.Images](Images.lean)
 
 ## Subdirectories
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ApproximateRationality.lean | 1 | [LeftFractions/Main](Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) |
 | PolynomialGrowth | 1 | [Entropy/Main](Entropy/Main.lean) → [Smoothing/HolderPowers](../PolynomialGrowth/Smoothing/HolderPowers.lean) |
 | TightSystems | 1 | [Entropy/Main](Entropy/Main.lean) → [TightSystems/LeastDegree](../TightSystems/LeastDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

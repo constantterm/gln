@@ -16,17 +16,53 @@ One exit from this directory is [InertiaClosed](InertiaClosed.lean), imported by
 
 [InertiaKummerVanishing/InertiaClosed](InertiaClosed.lean) → [TestFunctions/LargestPole](../../EtaleCohomology/TestFunctions/LargestPole.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaClosed.lean](InertiaClosed.lean#L79) at line 79
+## Statement of `exists_level_forall_finset_mem`
 
-~~~lean
-theorem eq_one_of_inertAt_top {y : GK K} (hy : InertAt y (⊤ : ValuationSubring (Cl K))) : y = 1 := by
-~~~
+In this directory, [InertiaKummerVanishing.CoefficientLevel](CoefficientLevel.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( \mathsf{hO} : \mathsf{OmAx} \thinspace l \thinspace D )$
 
-~~~lean
-theorem inertiaKummerVanishingSylow_holds : PadicSections.G.InertiaKummerVanishingSylow :=
-~~~
+- $( m^{\prime} : \mathbb{N} )$
+
+- $( F : \mathsf{Finset} \thinspace D . \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\exists M , m^{\prime} \le M \land \forall x \in F , x \in D . \mathsf{Omm} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_level_forall_finset_mem
+    (hO : OmAx l D)
+    (m' : ℕ)
+    (F : Finset D.Om) :
+    ∃ M, m' ≤ M ∧ ∀ x ∈ F, x ∈ D.Omm M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["CoefficientLevel"]
+    m2["OfSylowGenerator"]
+    m3["Statements"]
+    m4["OfParts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [InertiaKummerVanishing.CoefficientLevel](CoefficientLevel.lean) · [InertiaKummerVanishing.OfSylowGenerator](OfSylowGenerator.lean) · [KummerReduction.Statements](../../Assembly/KummerReduction/Statements.lean) · [InertiaKummerVanishing.OfParts](OfParts.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [InertiaKummerVanishing/InertiaClosed](InertiaClosed.lean) → [TestFunctions/LargestPole](../../EtaleCohomology/TestFunctions/LargestPole.lean) |
 | FrobeniusDegree | 1 | [InertiaKummerVanishing/InertiaFixesConstants](InertiaFixesConstants.lean) → [FrobeniusDegree/FrobeniusAtLevels](../FrobeniusDegree/FrobeniusAtLevels.lean) |
 | TameInertia | 1 | [InertiaKummerVanishing/InertiaClosed](InertiaClosed.lean) → [TameInertia/ProcyclicClosure](../TameInertia/ProcyclicClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

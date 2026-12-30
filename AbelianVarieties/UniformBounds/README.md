@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [UniformBounds/Main](Main.lean) → [TeichmullerForms/Main](../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L117) at line 117
+## Statement of `sizes`
 
-~~~lean
-theorem occurs (g : ℕ) : AbelianTheorem.Occurs g fun _ => True :=
-~~~
+In this directory, [UniformBounds.Deduction](Deduction.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeBounds/NumericalBounds.lean](LatticeBounds/NumericalBounds.lean#L129) at line 129
+- $( h : \mathsf{pw} \thinspace 99 \thinspace R \thinspace d \le \mathsf{bound} \thinspace g \thinspace d )$
 
-~~~lean
-theorem AbelianUniformBounds.P.num : AbelianUniformBounds.NumericalBounds₂ :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pw} \thinspace 61 \thinspace R \thinspace d \le \mathsf{bound} \thinspace g \thinspace d \land \mathsf{pw} \thinspace 1 \thinspace R \thinspace ( \mathsf{pw} \thinspace 61 \thinspace R \thinspace d ) \le \mathsf{bound} \thinspace g \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sizes
+    (h : pw 99 R d ≤ bound g d) :
+    pw 61 R d ≤ bound g d ∧ pw 1 R (pw 61 R d) ≤ bound g d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheorem"]
+    m1["Deduction"]
+    m2["VarietiesToLattices"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformBounds.LatticeTheorem](LatticeTheorem.lean) · [UniformBounds.Deduction](Deduction.lean) · [UniformBounds.VarietiesToLattices](VarietiesToLattices.lean) · [UniformBounds.Main](Main.lean)
 
 ## Subdirectories
 
@@ -84,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 7 | [UniformBounds/Main](Main.lean) → [TeichmullerForms/Main](../../AnabelianGeometry/TeichmullerForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [LineBundles/Product](LineBundles/Product.lean),
 
 [LineBundles/Product](LineBundles/Product.lean) → [Weil/Nilpotent](../Weil/Nilpotent.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LineBundles/Product.lean](LineBundles/Product.lean#L63) at line 63
+## Statement of `val_eq_zero`
 
-~~~lean
-theorem chern_mul (g : X.G) (x y : ClassSpace X R) : chern g x * y = chern g (x * y) := by rw [mul_comm, mul_chern, mul_comm]
-~~~
+In this directory, [Classes.GradedModules](GradedModules.lean#L132) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineBundles/Ordinary.lean](LineBundles/Ordinary.lean#L165) at line 165
+- $\lbrace m : E . \mathsf{Part} \thinspace g \rbrace$
 
-~~~lean
-theorem pull_ord [h : f.FiniteTor] (c : X.Coherent M) : pull f (ord R M) = Variety.altSum (ord R) (f.tor M) := by
-~~~
+The conclusion is
+
+$$
+m . \mathsf{val} = 0 \leftrightarrow m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq_zero
+    {m : E.Part g} :
+    m.val = 0 ↔ m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImage"]
+    m1["GradedModules"]
+    m2["Functoriality"]
+    m3["Classes.ModuleProduct"]
+    m4["Product.ModuleProduct"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GradedModule.DirectImage](../../Ramanujan/Variety/GradedModule/DirectImage.lean) · [Classes.GradedModules](GradedModules.lean) · [CechCohomology.Functoriality](../../Ramanujan/Variety/CechCohomology/Functoriality.lean) · [Classes.ModuleProduct](ModuleProduct.lean) · [Product.ModuleProduct](Product/ModuleProduct.lean) · [BaseChange.Defs](BaseChange/Defs.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 12 | [LineBundles/Ordinary](LineBundles/Ordinary.lean) → [Sections/ConstantFamily](../Lifting/Sections/ConstantFamily.lean) |
 | Varieties | 12 | [BaseChange/FiniteCoefficients](BaseChange/FiniteCoefficients.lean) → [Sheaf/Free](../../Varieties/Heart/Sheaf/Free.lean) |
 | GenericFibre | 10 | [BaseChange/Basic](BaseChange/Basic.lean) → [GenericFibre/Restriction](../GenericFibre/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

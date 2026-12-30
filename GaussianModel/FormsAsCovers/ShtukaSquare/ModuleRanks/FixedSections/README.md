@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Robustness/Forma
 
 [FixedSections/Defs](Defs.lean) → [FormalSheaves/Defs](../../../MainTheorem/Robustness/FormalSheaves/Defs.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `Fixed.move_const`
 
-~~~lean
-structure Letter where
-~~~
+In this directory, [FixedSections.RowPresentation](RowPresentation.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactRows.lean](ExactRows.lean#L74) at line 74
+- $( J )$
 
-~~~lean
-theorem terms_of_mem {z : ℕ → F} (h : UltraPower.mk late z ∈ X.𝒜 (real a)) : X.Terms late a fun n => {z n} := fun t ε _ p => by
-~~~
+- $( m : c \in \mathsf{consts} \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{move} \thinspace J \thinspace c \in \mathsf{consts} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fixed.move_const
+    (J)
+    (m : c ∈ consts R) :
+    move J c ∈ consts R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateIsomorphism"]
+    m1["RowPresentation"]
+    m2["ExactFormula"]
+    m3["FittingLemma"]
+    m4["ArbitrarySquare"]
+    m5["ApproximateCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedSections.ApproximateIsomorphism](ApproximateIsomorphism.lean) · [FixedSections.RowPresentation](RowPresentation.lean) · [Different.ExactFormula](../../Different/ExactFormula.lean) · [ModuleRanks.FittingLemma](../FittingLemma.lean) · [FixedSections.ArbitrarySquare](ArbitrarySquare.lean) · [FixedSections.ApproximateCommutation](ApproximateCommutation.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 11 | [FixedSections/Defs](Defs.lean) → [FormalSheaves/Defs](../../../MainTheorem/Robustness/FormalSheaves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

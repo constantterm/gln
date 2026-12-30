@@ -16,17 +16,48 @@ One exit from this directory is [Values](Values.lean), imported by [StrongRank/L
 
 [Twist/Values](Values.lean) → [Labels/CellTests](../../StrongRank/Labels/CellTests.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L109) at line 109
+## Statement of `nef_rows`
 
-~~~lean
-theorem bracket_mod (h' : M.Trails k Y Z' η) (poly : D.IsPoly) (le : X ≤ Y) (flawed : M.KoszulHomologyLE Y X η) {x y : Fin (r + 1) → ι → ℝ}
-~~~
+In this directory, [Twist.WeakModulesAndReads](WeakModulesAndReads.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L43) at line 43
+- $( i )$
 
-~~~lean
-theorem HasValues.unique [HasStandard 𝔸] (h : D.HasValues η V x) (k : D.Reads η V y) (pos : 0 < η) : ∀ᶠ i in D.𝒰, |y i - x i| ≤ (|slack r| + 1) * η := by
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{window} \thinspace ( L \thinspace i ) . \kappa \thinspace ( L \thinspace i ) . h \thinspace K \to a \in ( L \thinspace i ) . A . \mathsf{nef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nef_rows
+    (i)
+    {a} :
+    a ∈ window (L i).κ (L i).h K → a ∈ (L i).A.nef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WeakModulesAndReads"]
+    m2["Values"]
+    m3["PolynomialInTwist"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Twist.Defs](Defs.lean) · [Twist.WeakModulesAndReads](WeakModulesAndReads.lean) · [Twist.Values](Values.lean) · [Twist.PolynomialInTwist](PolynomialInTwist.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cells | 2 | [Twist/PolynomialInTwist](PolynomialInTwist.lean) → [Cells/RoundAgreement](../Cells/RoundAgreement.lean) |
 | RoundTests | 1 | [Twist/Defs](Defs.lean) → [RoundTests/TwoPowerCells](../RoundTests/TwoPowerCells.lean) |
 | StrongRank | 1 | [Twist/Values](Values.lean) → [Labels/CellTests](../../StrongRank/Labels/CellTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

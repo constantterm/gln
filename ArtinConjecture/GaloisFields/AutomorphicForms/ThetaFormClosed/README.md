@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ThetaFormClosed/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `En_apply_eq_entry`
 
-~~~lean
-theorem ArtinGalois.ThetaKernelLeibniz.kerCl_holds : ArtinGalois.ThetaKernelLeibniz.KerCl := by
-~~~
+In this directory, [ThetaFormClosed.FormOnPairs](FormOnPairs.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackSmooth.lean](PullbackSmooth.lean#L23) at line 23
+- $( a \thinspace b : \mathsf{Fin} \thinspace N )$
 
-~~~lean
-theorem pull_smooth (hD : ArtinGalois.OmegaClosedThetaDecay.ThD) (h1a : T1a) (hPS : PullbackHasSum)
-~~~
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{MatrixEntryMap} \thinspace a \thinspace b \thinspace M = M \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem En_apply_eq_entry
+    (a b : Fin N)
+    (M : Matrix (Fin N) (Fin N) ℂ) :
+    MatrixEntryMap a b M = M a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExteriorDerivative"]
+    m1["FormOnPairs"]
+    m2["ConeGeometry"]
+    m3["PullbackSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFormClosed.ExteriorDerivative](ExteriorDerivative.lean) · [ThetaFormClosed.FormOnPairs](FormOnPairs.lean) · [ConeQuotientIntegration.ConeGeometry](../ConeQuotientIntegration/ConeGeometry.lean) · [ThetaFormClosed.PullbackSum](PullbackSum.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaFormClosed/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

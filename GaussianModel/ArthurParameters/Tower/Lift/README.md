@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Lift/Main](Main.lean) → [Tower/NearFibres](../NearFibres.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L139) at line 139
+## Statement of `hom_sat`
 
-~~~lean
-theorem exists_lifts [B.Good π.I] (R : Average.Roots B) (acyclic : Acyclic 𝔏 (1 : ℤ)) (cost : ℕ) : ∃ (β : _) (b : _) (d : _) (std : Spectator.Sheaf 𝔏 → P.Mod → ℝ), ∀ n,
-~~~
+In this directory, [Lift.Naturality](Naturality.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreRegularity.lean](FibreRegularity.lean#L135) at line 135
+- $( m )$
 
-~~~lean
-theorem acyclic_cut {h} (r : 𝒜.mod.Resolvable) (hh : P.Polarises h) (reg : P.RegularSeq 𝒜.B (B.forms.map Form.val)) : Acyclic (cutAlg 𝒜 B.ideal) h := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{hom} \thinspace \tau \thinspace E \thinspace F ) . \mathsf{el} \thinspace ( E . \mathsf{sat} . \mathsf{hom} \thinspace m ) = F . \mathsf{sat} . \mathsf{hom} \thinspace ( \mathsf{natMod} \thinspace \tau \thinspace M \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_sat
+    (m) :
+    (hom τ E F).el (E.sat.hom m) = F.sat.hom (natMod τ M m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiftsFromWeights"]
+    m1["Naturality"]
+    m2["Main"]
+    m3["NearFibres"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Lifting.LiftsFromWeights](../../../Ramanujan/Lifting/LiftsFromWeights.lean) · [Lift.Naturality](Naturality.lean) · [Lift.Main](Main.lean) · [Tower.NearFibres](../NearFibres.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DualPairing.lean | 2 | [Lift/ExternalProductClass](ExternalProductClass.lean) → [Tower/DualPairing](../DualPairing.lean) |
 | NearFibres.lean | 1 | [Lift/Main](Main.lean) → [Tower/NearFibres](../NearFibres.lean) |
 | ProductDescent.lean | 1 | [Lift/FibreRegularity](FibreRegularity.lean) → [Tower/ProductDescent](../ProductDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

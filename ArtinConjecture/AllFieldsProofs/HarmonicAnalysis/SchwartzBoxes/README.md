@@ -16,17 +16,51 @@ One exit from this directory is [Decomposition](Decomposition.lean), imported by
 
 [SchwartzBoxes/Decomposition](Decomposition.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Decomposition.lean](Decomposition.lean#L86) at line 86
+## Statement of `mem_integralOutside_above_iff`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.headBoxes_holds : ArtinAllFieldsProofs.Z.X.HeadBoxes := by
-~~~
+In this directory, [SchwartzBoxes.FourierTransformOneBox](FourierTransformOneBox.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierTransform.lean](FourierTransform.lean#L47) at line 47
+$$
+\lbrace u : \mathsf{SquareMatrix}_{2} \thinspace N \thinspace ( \mathsf{ArtinGalois} . Z . \mathsf{FiniteAdeles}_{8} \thinspace K ) \rbrace
+$$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Z.X.fourierTransformOfBoxes_holds : ArtinAllFieldsProofs.Z.X.FourierTransformOfBoxes := by
-~~~
+Here $\mathbf{N1}$ denotes `integralMatricesOff`.
+
+The conclusion is
+
+$$
+u \in \mathbf{N1} \thinspace ( \mathsf{above} \thinspace K \thinspace P ) \leftrightarrow \mathsf{off} \thinspace P \thinspace u \in \mathsf{lat} \thinspace K \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integralOutside_above_iff
+    {u : SquareMatrix₂ N (ArtinGalois.Z.FiniteAdeles₈ K)} :
+    u ∈ integralMatricesOff (above K P) ↔ off P u ∈ lat K N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["FourierTransformOneBox"]
+    m2["BaseChangeMap"]
+    m3["FourierVariablePoint"]
+    m4["FourierTransform"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KroneckerCocycle.Adele](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Adele.lean) · [SchwartzBoxes.FourierTransformOneBox](FourierTransformOneBox.lean) · [SubfieldCoordinates.BaseChangeMap](../../Adeles/SubfieldCoordinates/BaseChangeMap.lean) · [SubfieldCoordinates.FourierVariablePoint](../../Adeles/SubfieldCoordinates/FourierVariablePoint.lean) · [SchwartzBoxes.FourierTransform](FourierTransform.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [SchwartzBoxes/Decomposition](Decomposition.lean) → [KatzMeasure/Cocycle](../../LFunctions/KatzMeasure/Cocycle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

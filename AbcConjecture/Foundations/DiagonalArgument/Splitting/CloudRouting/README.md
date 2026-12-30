@@ -16,17 +16,56 @@ One exit from this directory is [Cells](Cells.lean), imported by [DiagonalArgume
 
 [CloudRouting/Cells](Cells.lean) → [Splitting/CloudRouting](../CloudRouting.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cells.lean](Cells.lean#L78) at line 78
+## Statement of `exists_layers`
 
-~~~lean
-lemma wires_eq_up_to_router_uses {en : P → Bool → H} {N : ℕ} {n : P → ℕ} {a b c : J → H} {p : J × Bool → H}
-~~~
+In this directory, [CloudRouting.RelayCounting](RelayCounting.lean#L67) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelayCounting.lean](RelayCounting.lean#L84) at line 84
+- $( M : \mathbb{N} )$
 
-~~~lean
-lemma sq_ends (a b : J → H) : ∑ u, nb (fun e : J × Bool => cond e.2 a b e.1 = u) ^ 2 ≤
-~~~
+- $\lbrace h \thinspace \beta : \mathbb{N} \rbrace$
+
+- $( \mathsf{hh} : 0 \lt h )$
+
+- $( h \beta : 0 \lt \beta )$
+
+The conclusion is
+
+$$
+\exists r , M \le h \cdot ( r \cdot \beta ) \land h \cdot ( r \cdot \beta ) \le M + h \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_layers
+    (M : ℕ)
+    {h β : ℕ}
+    (hh : 0 < h)
+    (hβ : 0 < β) :
+    ∃ r, M ≤ h * (r * β) ∧ h * (r * β) ≤ M + h * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["States"]
+    m1["RelayCounting"]
+    m2["CloudRouting"]
+    m3["SplittingLevel"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Splitting.States](../States.lean) · [CloudRouting.RelayCounting](RelayCounting.lean) · [Splitting.CloudRouting](../CloudRouting.lean) · [Diagonalization.SplittingLevel](../../Diagonalization/SplittingLevel.lean) · [Splitting.Defs](../Defs.lean)
 
 ## Files here
 
@@ -53,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CloudRouting.lean | 2 | [CloudRouting/Cells](Cells.lean) → [Splitting/CloudRouting](../CloudRouting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

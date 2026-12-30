@@ -16,17 +16,45 @@ One exit from this directory is [Divisibility](Divisibility.lean), imported by [
 
 [Polynomials/Divisibility](Divisibility.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Divisibility.lean](Divisibility.lean#L38) at line 38
+## Statement of `polynomialToHahn_mul`
 
-~~~lean
-theorem main : St_pdiv := by
-~~~
+In this directory, [Polynomials.Order](Order.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaComparison.lean](GammaComparison.lean#L46) at line 46
+- $( p \thinspace q : \mathbb{C} [ X ] )$
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → St_gc := by
-~~~
+The conclusion is
+
+$$
+\mathsf{io} \thinspace ( p \cdot q ) = \mathsf{io} \thinspace p \cdot \mathsf{io} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem polynomialToHahn_mul
+    (p q : ℂ[X]) :
+    io (p * q) = io p * io q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HahnSeriesShift"]
+    m1["Order"]
+    m2["OrderAtOne"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Polynomials.HahnSeriesShift](HahnSeriesShift.lean) · [Polynomials.Order](Order.lean) · [Polynomials.OrderAtOne](OrderAtOne.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 8 | [Polynomials/Divisibility](Divisibility.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

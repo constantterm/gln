@@ -16,17 +16,58 @@ One exit from this directory is [InvariantsModuloIdeals](InvariantsModuloIdeals.
 
 [LevelCochains/InvariantsModuloIdeals](InvariantsModuloIdeals.lean) → [TaylorWilesLevel/TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantsModuloIdeals.lean](InvariantsModuloIdeals.lean#L1135) at line 1135
+## Statement of `fn_eq_zero`
 
-~~~lean
-theorem k1Kill (hcs : NormFunctor.C.CoSum) (hfix1 : InvariantsAreSubgroupInvariantFunctions aA ρ (IwahoriPowerSubgroupPi Y.w m (l ^ n)) (Y.D.lev (IwahoriPowerSubgroupPi Y.w m (l ^ n))))
-~~~
+In this directory, [LevelCochains.InvariantsModuloIdeals](InvariantsModuloIdeals.lean#L839) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionSpaces.lean](FunctionSpaces.lean#L939) at line 939
+- $\lbrace N : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem hExactM : NormFunctor.C.HExact := by
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace N ]$
+
+- $[ \mathsf{Module} \thinspace S \thinspace N ]$
+
+- $\lbrace f : \mathsf{Fn} \thinspace a^{\prime} \thinspace N \rbrace$
+
+The conclusion is
+
+$$
+f = 0 \leftrightarrow \forall g , f . \mathsf{val} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_eq_zero
+    {N : Type}
+    [AddCommGroup N]
+    [Module S N]
+    {f : Fn a' N} :
+    f = 0 ↔ ∀ g, f.val g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PatchedHeckeAlgebra"]
+    m1["InvariantsModuloIdeals"]
+    m2["NilpotentTwist"]
+    m3["DiagonalPermutation"]
+    m4["ChangeOfRing"]
+    m5["TameSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TaylorWilesLevel.PatchedHeckeAlgebra](../../HeckeAlgebras/TaylorWilesLevel/PatchedHeckeAlgebra.lean) · [LevelCochains.InvariantsModuloIdeals](InvariantsModuloIdeals.lean) · [Patching.NilpotentTwist](../../Algebra/Patching/NilpotentTwist.lean) · [IwahoriHecke.DiagonalPermutation](../../HeckeAlgebras/IwahoriHecke/DiagonalPermutation.lean) · [LevelCochains.ChangeOfRing](ChangeOfRing.lean) · [TaylorWilesLevel.TameSums](../../HeckeAlgebras/TaylorWilesLevel/TameSums.lean)
 
 ## Files here
 
@@ -59,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NormFunctor | 6 | [LevelCochains/FunctionSpaces](FunctionSpaces.lean) → [NormFunctor/CohomologicalTriviality](../NormFunctor/CohomologicalTriviality.lean) |
 | Algebra | 3 | [LevelCochains/FunctionSpaces](FunctionSpaces.lean) → [CompleteLocalRings/FiniteDomains](../../Algebra/CompleteLocalRings/FiniteDomains.lean) |
 | Annihilators | 2 | [LevelCochains/ChangeOfRing](ChangeOfRing.lean) → [Annihilators/GhostMapProducts](../Annihilators/GhostMapProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

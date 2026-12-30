@@ -16,17 +16,52 @@ One exit from this directory is [ProfinitePowers](ProfinitePowers.lean), importe
 
 [NodalDataProfiniteIntegers/ProfinitePowers](ProfinitePowers.lean) → [SurfaceGroups/ProfiniteMaps](../ClosedProfiniteNodal/SurfaceGroups/ProfiniteMaps.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfinitePowers.lean](ProfinitePowers.lean#L121) at line 121
+## Statement of `profinitePow_iff_isLevelwisePow`
 
-~~~lean
-theorem padicPowers_holds₂ : PadicPowers := fun _ _ _ _ _ _ _ y =>
-~~~
+In this directory, [NodalDataProfiniteIntegers.ProfinitePowers](ProfinitePowers.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $\lbrace y \thinspace w : F \rbrace$
 
-~~~lean
-theorem nodalInstance_holds₂ : NodalInstance p := in_instN p (profiniteNodalDatumRealised_holds p)
-~~~
+$$
+\lbrace u : \mathsf{ProfiniteInt}_{2} \rbrace
+$$
+
+The conclusion is
+
+$$
+\mathsf{PwA} \thinspace y \thinspace u \thinspace w \leftrightarrow \mathsf{isLevelwisePow} \thinspace y \thinspace u \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profinitePow_iff_isLevelwisePow
+    {y w : F}
+    {u : ProfiniteInt₂} :
+    PwA y u w ↔ isLevelwisePow y u w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProfinitePowersExistence"]
+    m1["ProfinitePowers"]
+    m2["CyclotomicCharacter"]
+    m3["ProfiniteGroupLemmas"]
+    m4["FlagCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalDataProfiniteIntegers.ProfinitePowersExistence](ProfinitePowersExistence.lean) · [NodalDataProfiniteIntegers.ProfinitePowers](ProfinitePowers.lean) · [NodalDataProfiniteIntegers.CyclotomicCharacter](CyclotomicCharacter.lean) · [Rigidity.ProfiniteGroupLemmas](Rigidity/ProfiniteGroupLemmas.lean) · [KummerCocycles.FlagCocycle](KummerCocycles/FlagCocycle.lean)
 
 ## Subdirectories
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedProfiniteNodal | 75 | [NodalDataProfiniteIntegers/Main](Main.lean) → [ClosedProfiniteNodal/NodalData](../ClosedProfiniteNodal/NodalData.lean) |
 | ReciprocityLaw | 4 | [NodalDataProfiniteIntegers/Main](Main.lean) → [Local/Cusps](../../ReciprocityLaw/Local/Cusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

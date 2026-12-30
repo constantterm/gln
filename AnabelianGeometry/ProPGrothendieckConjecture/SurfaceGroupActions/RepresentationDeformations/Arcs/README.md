@@ -16,17 +16,54 @@ One exit from this directory is [Arcs](Arcs.lean), imported by [RepresentationDe
 
 [Arcs/Arcs](Arcs.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Arcs.lean](Arcs.lean#L38) at line 38
+## Statement of `gc_pick`
 
-~~~lean
-theorem ar (rp : FamiliesDerivationsFromGenerators) (co : GoodPointsDenseInCone) (ld : FamilyLeadingTerms) (ek : PowerSeriesEvaluationSubalgebra) (lk : LinearisedRelationProperties) (hr : RelationHensel…
-~~~
+In this directory, [Arcs.KernelRank](KernelRank.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelRank.lean](KernelRank.lean#L144) at line 144
+- $\lbrace S : \mathsf{Set} \thinspace M \rbrace$
 
-~~~lean
-theorem gc_rank (lk : LinearisedRelationProperties) {α β : Fin g → GL n A} (h : 1 ≤ g) (r : rel α β = 1) (c : ∀ Z, (∀ i, Z * vl α β i = vl α β i * Z) → ∃ s, Z = scalar n s) :
-~~~
+- $( h : N \le \mathsf{Module} . \mathsf{rank} \thinspace A \thinspace ( \mathsf{span} \thinspace A \thinspace S ) )$
+
+Here $\mathbf{N1}$ denotes `LinearIndependent`.
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Fin} \thinspace N \to M , ( \forall j , v \thinspace j \in S ) \land \mathbf{N1} \thinspace A \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gc_pick
+    {S : Set M}
+    (h : N ≤ Module.rank A (span A S)) :
+    ∃ v : Fin N → M, (∀ j, v j ∈ S) ∧ LinearIndependent A v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodThickening"]
+    m1["KernelRank"]
+    m2["StableLevelsDefs"]
+    m3["GoodChart"]
+    m4["DeterminantDerivative"]
+    m5["CyclicMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.GoodThickening](../Assembly/GoodThickening.lean) · [Arcs.KernelRank](KernelRank.lean) · [CupProduct.StableLevelsDefs](../CupProduct/StableLevelsDefs.lean) · [Arcs.GoodChart](GoodChart.lean) · [Deformations.DeterminantDerivative](../Deformations/DeterminantDerivative.lean) · [GenusZero.CyclicMatrices](../../GenusZero/CyclicMatrices.lean)
 
 ## Files here
 
@@ -60,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZero | 2 | [Arcs/KernelRank](KernelRank.lean) → [GenusZero/CyclicMatrices](../../GenusZero/CyclicMatrices.lean) |
 | OnePuncture | 2 | [Arcs/GoodChart](GoodChart.lean) → [Families/Rank](../../OnePuncture/Families/Rank.lean) |
 | Deformations | 1 | [Arcs/KernelRank](KernelRank.lean) → [Deformations/DeterminantDerivative](../Deformations/DeterminantDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

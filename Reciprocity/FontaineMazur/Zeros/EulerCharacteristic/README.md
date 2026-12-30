@@ -16,17 +16,50 @@ One exit from this directory is [BipartiteDeterminant](BipartiteDeterminant.lean
 
 [EulerCharacteristic/BipartiteDeterminant](BipartiteDeterminant.lean) → [Zeros/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BipartiteDeterminant.lean](BipartiteDeterminant.lean#L50) at line 50
+## Statement of `_root_.FontaineMazurTheory.Zeros.exists_bounded`
 
-~~~lean
-theorem traceDet_bipartite (comm : ∀ x y, τ (x * y) = τ (y * x)) (he : e * e' = -(u * v) • q)
-~~~
+In this directory, [EulerCharacteristic.DivisorBounds](DivisorBounds.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L92) at line 92
+- $( \mathsf{off} : \forall D \thinspace x , \mathsf{IsTestDivisor} \thinspace D \to D \thinspace x = 0 \to 0 \le Q \thinspace D \thinspace x )$
 
-~~~lean
-theorem exists_euler : ∃ χ : Euler Q fun i j => (M i j).fn, ∀ s e, χ.rank s e = traceDet (halfTrace Q) M (fixedFactor M s e) s := by
-~~~
+- $( \mathsf{hD} : \mathsf{IsTestDivisor} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists \beta \gt 0 , \mathsf{Bounded} \thinspace Q \thinspace \beta \thinspace \beta \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.FontaineMazurTheory.Zeros.exists_bounded
+    (off : ∀ D x, IsTestDivisor D → D x = 0 → 0 ≤ Q D x)
+    (hD : IsTestDivisor D) :
+    ∃ β > 0, Bounded Q β β D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DivisorBounds"]
+    m2["NearlyNull"]
+    m3["Existence"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EulerCharacteristic.Defs](Defs.lean) · [EulerCharacteristic.DivisorBounds](DivisorBounds.lean) · [EulerCharacteristic.NearlyNull](NearlyNull.lean) · [EulerCharacteristic.Existence](Existence.lean) · [PowersOfCurve.Basic](../PowersOfCurve/Basic.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 3 | [EulerCharacteristic/Convolution](Convolution.lean) → [Lipschitz/Equidistributed](../../Local/Lipschitz/Equidistributed.lean) |
 | Main.lean | 2 | [EulerCharacteristic/BipartiteDeterminant](BipartiteDeterminant.lean) → [Zeros/Main](../Main.lean) |
 | PowersOfCurve | 2 | [EulerCharacteristic/DivisorBounds](DivisorBounds.lean) → [PowersOfCurve/Basic](../PowersOfCurve/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Algebraicity](Algebraicity.lean), imported by [
 
 [VarietiesAutomorphy/Algebraicity](Algebraicity.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Algebraicity.lean](Algebraicity.lean#L14) at line 14
+## Statement of `ac_mem`
 
-~~~lean
-theorem joinVarietiesPotential : JoinVarietiesPotential :=
-~~~
+In this directory, [VarietiesAutomorphy.GradedOperators](GradedOperators.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicityStatement.lean](AlgebraicityStatement.lean#L10) at line 10
+- $( z : Z )$
 
-~~~lean
-def EachDegree (K : Type) [Field K] [NumberField K] (P : ℕ → (Pl K → Multiset ℂ) → Prop) : Prop := ∀ (d c : ℕ) (S : Set (MvPolynomial (Fin (d + c + 1)) (𝓞 K))),
-~~~
+- $( j )$
+
+The conclusion is
+
+$$
+\forall y \in \mathsf{dg} \thinspace P \thinspace j , \mathsf{ac} \thinspace P \thinspace z \thinspace y \in \mathsf{dg} \thinspace P \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_mem
+    (z : Z)
+    (j) :
+    ∀ y ∈ dg P j, ac P z y ∈ dg P j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LefschetzSteps"]
+    m1["GradedOperators"]
+    m2["LefschetzFormula"]
+    m3["ConjugateGraph"]
+    m4["IdempotentPart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[VarietiesAutomorphy.LefschetzSteps](LefschetzSteps.lean) · [VarietiesAutomorphy.GradedOperators](GradedOperators.lean) · [VarietiesAutomorphy.LefschetzFormula](LefschetzFormula.lean) · [VarietiesAutomorphy.ConjugateGraph](ConjugateGraph.lean) · [VarietiesAutomorphy.IdempotentPart](IdempotentPart.lean)
 
 ## Files here
 
@@ -90,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [VarietiesAutomorphy/Algebraicity](Algebraicity.lean) → [ArithmeticRepresentations/VarietyCohomology](../../GaloisRepresentations/ArithmeticRepresentations/VarietyCohomology.lean) |
 | SatoTateVarieties | 2 | [VarietiesAutomorphy/CohomologyParameters](CohomologyParameters.lean) → [SatoTateVarieties/NumberFields](../SatoTateVarieties/NumberFields.lean) |
 | Statements | 2 | [VarietiesAutomorphy/Algebraicity](Algebraicity.lean) → [AllNumberFields/VarietiesFromTransfers](../../Statements/AllNumberFields/VarietiesFromTransfers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

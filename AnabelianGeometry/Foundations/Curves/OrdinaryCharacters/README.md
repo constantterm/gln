@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [OrdinaryCharacters/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `mem_iff_mem_of_sub_mem`
 
-~~~lean
-theorem dpE_of (hRy : NoExactFormProperty) (hRd1 : CurvePairFirstProperty) (hCzJ : CzJ) (hLv0 : TowerLevelProperty) (hEx2 : CurveMapExistence) (hDe2 : DerivationStatementTwo)
-~~~
+In this directory, [OrdinaryCharacters.JacobianStatement](JacobianStatement.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericClass.lean](GenericClass.lean#L26) at line 26
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genericInjOnSection_of (hRd1 : CurvePairFirstProperty) (hRy : NoExactFormProperty) (hKtd : Ktd) (hKtj : Ktj) (hCa0 : CartierOperatorStatement)
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace A ]$
+
+- $( H : \mathsf{AddSubgroup} \thinspace A )$
+
+- $\lbrace a \thinspace b : A \rbrace$
+
+- $( h : a - b \in H )$
+
+The conclusion is
+
+$$
+a \in H \leftrightarrow b \in H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_mem_of_sub_mem
+    {A : Type}
+    [AddCommGroup A]
+    (H : AddSubgroup A)
+    {a b : A}
+    (h : a - b ∈ H) :
+    a ∈ H ↔ b ∈ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassInvariance"]
+    m1["JacobianStatement"]
+    m2["GenericClass"]
+    m3["TorsionCount"]
+    m4["Jacobian"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryCharacters.ClassInvariance](ClassInvariance.lean) · [OrdinaryCharacters.JacobianStatement](JacobianStatement.lean) · [OrdinaryCharacters.GenericClass](GenericClass.lean) · [OrdinaryCharacters.TorsionCount](TorsionCount.lean) · [OrdinaryCharacters.Jacobian](Jacobian.lean)
 
 ## Files here
 
@@ -69,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [OrdinaryCharacters/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

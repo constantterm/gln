@@ -16,17 +16,48 @@ One exit from this directory is [Levi](Levi.lean), imported by [GeneralLinear/Ev
 
 [Restriction/Levi](Levi.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Levi.lean](Levi.lean#L17) at line 17
+## Statement of `main`
 
-~~~lean
-theorem main : St_k1 → LieDerivativeRules → InducedSpaceStability → St_k2 → SmoothNormPolynomialGrowth → SmoothNormTranslationLipschitz → JacquetFunctionals.St_hs → LastColumnRestrictionBounds := by
-~~~
+In this directory, [Restriction.ElementaryMatrixCommutation](ElementaryMatrixCommutation.lean#L105) gives the following theorem. Section variables and instances remain in scope.
 
-From [OpenCellBound.lean](OpenCellBound.lean#L24) at line 24
+Here $\mathbf{N1}$ denotes `St_k1`, $\mathbf{N2}$ denotes `LieDerivativeRules`, $\mathbf{N3}$ denotes `ChainRuleAlongCurve`, $\mathbf{N4}$ denotes `RestrictionOfDerivative`.
 
-~~~lean
-theorem main : St_k1 → LieDerivativeRules → InducedSpaceStability → St_k2 → SmoothNormPolynomialGrowth → RestrictionSmoothNormBound → St_res → RestrictionDecayBound := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2} \to \mathbf{N3} \to \mathbf{N4}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_k1 → LieDerivativeRules → ChainRuleAlongCurve → RestrictionOfDerivative
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateEquivariance"]
+    m1["ElementaryMatrix<br/>Commutation"]
+    m2["Coordinates"]
+    m3["RestrictionRemainder"]
+    m4["LieDerivative"]
+    m5["Equivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BigCell.CoordinateEquivariance](../BigCell/CoordinateEquivariance.lean) · [Restriction.ElementaryMatrixCommutation](ElementaryMatrixCommutation.lean) · [BigCell.Coordinates](../BigCell/Coordinates.lean) · [Estimates.RestrictionRemainder](../Estimates/RestrictionRemainder.lean) · [Restriction.LieDerivative](LieDerivative.lean) · [BlockDecomposition.Equivariance](../../ArchimedeanRankinSelberg/BlockDecomposition/Equivariance.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 2 | [Restriction/UnitaryPoint](UnitaryPoint.lean) → [Kernels/Iwasawa](../../ArchimedeanModels/RealGroups/Kernels/Iwasawa.lean) |
 | ArchimedeanBounds | 1 | [Restriction/LeviVectorFields](LeviVectorFields.lean) → [ArchimedeanBounds/ImprovedDecayLemmas](../../ArchimedeanBounds/ImprovedDecayLemmas.lean) |
 | ArchimedeanParameters | 1 | [Restriction/PolynomialBound](PolynomialBound.lean) → [BigCell/TubeNeighbourhood](../../ArchimedeanParameters/BigCell/TubeNeighbourhood.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

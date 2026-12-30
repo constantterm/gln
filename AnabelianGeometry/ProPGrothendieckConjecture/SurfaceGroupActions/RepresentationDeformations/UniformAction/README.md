@@ -16,17 +16,54 @@ One exit from this directory is [BasePoint](BasePoint.lean), imported by [Monodr
 
 [UniformAction/BasePoint](BasePoint.lean) → [LemmasPart07/Part01](../../../Monodromy/LemmasPart07/Part01.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasePoint.lean](BasePoint.lean#L259) at line 259
+## Statement of `exists_stable_le_of_isOpen`
 
-~~~lean
-theorem limit_tower_property_of_base_point : BasePointGroupDescription → LayerCohomology → InvariantHomomorphismsExtend → SenEigenvectors → SenTheoryOnInertia → WW → NoFixedCyclicClass → SurfaceActionLi…
-~~~
+In this directory, [UniformAction.HomomorphismExtensionTrace](HomomorphismExtensionTrace.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumOfConjugates.lean](SumOfConjugates.lean#L137) at line 137
+- $( V : \mathsf{Subgroup} \thinspace X . Q )$
 
-~~~lean
-theorem mem_span_cyclotomic_eigenhoms (hA : LayerCohomology) {p : ℕ} [Fact p.Prime] {X : Fr p} {ι : Type} [Fintype ι] [DecidableEq ι]
-~~~
+- $( o : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace X . Q ) )$
+
+Here $\mathbf{N1}$ denotes `IsOpenActionStableSubgroup`.
+
+The conclusion is
+
+$$
+\exists O \le V , \mathbf{N1} \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stable_le_of_isOpen
+    (V : Subgroup X.Q)
+    (o : IsOpen (V : Set X.Q)) :
+    ∃ O ≤ V, IsOpenActionStableSubgroup O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupRank"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.UniformAction.HomomorphismExtensionTrace"]
+    m2["WeightOrthogonality"]
+    m3["Main"]
+    m4["OpenImageReduction"]
+    m5["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.UniformAction.HomomorphismExtensionTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UniformWeights.OpenSubgroupRank](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) · [UniformAction.HomomorphismExtensionTrace](HomomorphismExtensionTrace.lean) · [UniformWeights.WeightOrthogonality](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) · [OpenSubgroups.Main](../../../../AbsoluteGrothendieckConjecture/OpenSubgroups/Main.lean) · [Assembly.OpenImageReduction](../Assembly/OpenImageReduction.lean) · [UniformAction.HomomorphismExtensionTrace](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/UniformAction/HomomorphismExtensionTrace.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [UniformAction/SumOfConjugates](SumOfConjugates.lean) → [UniformAction/SumOfConjugates](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/UniformAction/SumOfConjugates.lean) |
 | UnipotentFunctions | 8 | [UniformAction/BasisExpansion](BasisExpansion.lean) → [Steps/Part04](../../UnipotentFunctions/Steps/Part04.lean) |
 | GenusZero | 3 | [UniformAction/SumOfConjugates](SumOfConjugates.lean) → [GenusZero/WeightSpan](../../GenusZero/WeightSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

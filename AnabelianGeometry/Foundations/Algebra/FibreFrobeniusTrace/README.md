@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Frobeni
 
 [FibreFrobeniusTrace/Main](Main.lean) → [FrobeniusModels/FromDigitWordLemma](../../Assembly/FrobeniusModels/FromDigitWordLemma.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L154) at line 154
+## Statement of `hensel_exists_isRoot_sub_mem`
 
-~~~lean
-theorem fibre_points_holds : PadicSections.G.GeoOfTrT.FibPts := by
-~~~
+In this directory, [FibreFrobeniusTrace.Hensel](Hensel.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( f : R [ X ] )$
 
-~~~lean
-def PtsHom : Prop :=
-~~~
+- $( \mathsf{hf} : f . \mathsf{Monic} )$
+
+- $( a_{0} : R )$
+
+- $( \mathsf{h0} : f . \mathsf{eval} \thinspace a_{0} \in I )$
+
+- $( \mathsf{hu} : \mathsf{IsUnit} \thinspace ( f . \mathsf{derivative} . \mathsf{eval} \thinspace a_{0} ) )$
+
+The conclusion is
+
+$$
+\exists a : R , f . \mathsf{IsRoot} \thinspace a \land a - a_{0} \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hensel_exists_isRoot_sub_mem
+    (f : R[X])
+    (hf : f.Monic)
+    (a₀ : R)
+    (h0 : f.eval a₀ ∈ I)
+    (hu : IsUnit (f.derivative.eval a₀)) :
+    ∃ a : R, f.IsRoot a ∧ a - a₀ ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hensel"]
+    m1["FixedPoints"]
+    m2["PointPairs"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FibreFrobeniusTrace.Hensel](Hensel.lean) · [FibreFrobeniusTrace.FixedPoints](FixedPoints.lean) · [FibreFrobeniusTrace.PointPairs](PointPairs.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [FibreFrobeniusTrace/Main](Main.lean) → [FrobeniusModels/FromDigitWordLemma](../../Assembly/FrobeniusModels/FromDigitWordLemma.lean) |
 | Curves | 1 | [FibreFrobeniusTrace/Defs](Defs.lean) → [AffinePoints/Homomorphisms](../../Curves/AffinePoints/Homomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

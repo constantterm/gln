@@ -16,17 +16,49 @@ One exit from this directory is [IntegralHullLattice](IntegralHullLattice.lean),
 
 [Noise/IntegralHullLattice](IntegralHullLattice.lean) → [Limit/FamiliesOfPoints](../Limit/FamiliesOfPoints.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralHullLattice.lean](IntegralHullLattice.lean#L109) at line 109
+## Statement of `mul_one_self`
 
-~~~lean
-theorem Hull.level_le (H : T.Hull) {S : W.Stage} {X : ℝ} (sees : T.Sees S X) {n : ℕ}
-~~~
+In this directory, [Noise.NoiseAlongMultiples](NoiseAlongMultiples.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoiseAlongMultiples.lean](NoiseAlongMultiples.lean#L158) at line 158
+- $( z : B . \mathsf{Digits} \thinspace t )$
 
-~~~lean
-theorem info_coneAdd_digit {ι : Type} [DecidableEq ι] (c : ι → M →ₗ[B.Adic] B.Adic)
-~~~
+The conclusion is
+
+$$
+B . \mathsf{mul} \thinspace 1 \thinspace t \thinspace t \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_one_self
+    (z : B.Digits t) :
+    B.mul 1 t t z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GraphsOverNoises"]
+    m1["NoiseAlongMultiples"]
+    m2["Basic"]
+    m3["Defs"]
+    m4["NoiseBoxTower"]
+    m5["FamiliesOfPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Noise.GraphsOverNoises](GraphsOverNoises.lean) · [Noise.NoiseAlongMultiples](NoiseAlongMultiples.lean) · [Reading.Basic](../../Boxes/Reading/Basic.lean) · [Reading.Defs](../Reading/Defs.lean) · [Noise.NoiseBoxTower](NoiseBoxTower.lean) · [Limit.FamiliesOfPoints](../Limit/FamiliesOfPoints.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Limit | 2 | [Noise/IntegralHullLattice](IntegralHullLattice.lean) → [Limit/FamiliesOfPoints](../Limit/FamiliesOfPoints.lean) |
 | Reading | 2 | [Noise/Main](Main.lean) → [Reading/CompositeForm](../Reading/CompositeForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

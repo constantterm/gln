@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Li
 
 [MinimalHeight/Main](Main.lean) → [LinearSystem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `isLow_act`
 
-~~~lean
-theorem exists_isMultiplicative (neutral : M.IsNeutral) (dims : M.DimsMultiply) (vols : M.VolumesMultiplicative) :
-~~~
+In this directory, [MinimalHeight.Semicontinuous](Semicontinuous.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubquotientTensor.lean](SubquotientTensor.lean#L147) at line 147
+- $( m : \mathsf{Move} )$
 
-~~~lean
-theorem degOn_copies (dims : M.DimsMultiply) (hT' : M.FinDeg T') (hT : M.FinDeg T) (le : T' ≤ T)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLow} \thinspace ( ( M . \mathsf{act} \thinspace m ) . \mathsf{app} \thinspace S ) \thinspace c \leftrightarrow \mathsf{IsLow} \thinspace S \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isLow_act
+    (m : Move) :
+    IsLow ((M.act m).app S) c ↔ IsLow S c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Height"]
+    m1["Semicontinuous"]
+    m2["MinimalHeight.Main"]
+    m3["LinearSystem.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MinimalHeight.Height](Height.lean) · [MinimalHeight.Semicontinuous](Semicontinuous.lean) · [MinimalHeight.Main](Main.lean) · [LinearSystem.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [MinimalHeight/Main](Main.lean) → [LinearSystem/Main](../Main.lean) |
 | Perfect | 1 | [MinimalHeight/SubquotientTensor](SubquotientTensor.lean) → [Perfect/GradedPiece](../Perfect/GradedPiece.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [PlaceBelow](PlaceBelow.lean), imported by [Bira
 
 [TripodFreeFactor/PlaceBelow](PlaceBelow.lean) → [PadicCurves/ClosedConstants](../../../Birational/PadicCurves/ClosedConstants.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceBelow.lean](PlaceBelow.lean#L141) at line 141
+## Statement of `cl_some_eq_none_iff₂`
 
-~~~lean
-theorem tripodPlaces_g : DJg := by
-~~~
+In this directory, [TripodFreeFactor.TwoDiscs](TwoDiscs.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TripodPlaces.lean](TripodPlaces.lean#L46) at line 46
+- $\lbrace c \thinspace a : K \rbrace$
 
-~~~lean
-theorem tripodPlaces_t : DJt := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace O \thinspace \pi \thinspace 0 \thinspace c \thinspace ( \mathsf{some} \thinspace a ) = \mathsf{none} \leftrightarrow a / c \notin O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_some_eq_none_iff₂
+    {c a : K} :
+    cl O π 0 c (some a) = none ↔ a / c ∉ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectionPoints"]
+    m1["TwoDiscs"]
+    m2["Transport"]
+    m3["Directions"]
+    m4["AdmissibleQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Reduction.DirectionPoints](../../../SurfaceGroupActions/NodalCurves/Reduction/DirectionPoints.lean) · [TripodFreeFactor.TwoDiscs](TwoDiscs.lean) · [Reduction.Transport](../../../SurfaceGroupActions/NodalCurves/Reduction/Transport.lean) · [GoodReduction.Directions](../../../SurfaceGroupActions/GoodReduction/Directions.lean) · [TripodFreeFactor.AdmissibleQuotients](AdmissibleQuotients.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TripodFreeFactor/Main](Main.lean) → [Assembly/ThreePoints](../../Assembly/ThreePoints.lean) |
 | LemmasTwo | 1 | [TripodFreeFactor/PlaceBelow](PlaceBelow.lean) → [Lemmas/Part02](../../../LemmasTwo/Part20/Lemmas/Part02.lean) |
 | LinearRepresentations | 1 | [TripodFreeFactor/TripodPlaces](TripodPlaces.lean) → [LinearRepresentations/FreeGroupSurjection](../../LinearRepresentations/FreeGroupSurjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

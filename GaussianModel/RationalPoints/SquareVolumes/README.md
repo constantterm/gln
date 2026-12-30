@@ -16,17 +16,47 @@ One exit from this directory is [UniformWidthBound](UniformWidthBound.lean), imp
 
 [SquareVolumes/UniformWidthBound](UniformWidthBound.lean) → [RationalPoints/Theorems](../Theorems.lean) → [RationalPoints/Main](../Main.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [UniformWidthBound.lean](UniformWidthBound.lean#L67) at line 67
+## Statement of `germ_surjective`
 
-~~~lean
-theorem Sharps.norm_Ω_le (p : ∀ j, Λ.Continuous (P j)) (q : ∀ j, Λ.Continuous (Q j)) (B : σ → τ → ℂ) :
-~~~
+In this directory, [SquareVolumes.Germs](Germs.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAndHeight.lean](RankAndHeight.lean#L108) at line 108
+- $( X : ( \mathsf{Germs} \thinspace l \thinspace L ) . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem Sharps.exists_ht_cut (compact : HasCompactSupport ψ) (p : ∀ j, Λ.Continuous (P j)) (q : ∀ j, Λ.Continuous (Q j)) (m : Model k N) :
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{germ} \thinspace l \thinspace Y = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germ_surjective
+    (X : (Germs l L).Sub ι) :
+    ∃ Y, germ l Y = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scalars.Defs"]
+    m1["Germs"]
+    m2["DeterminantalPolynomial"]
+    m3["ProfileCalculus.Defs"]
+    m4["ExactGermProducts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Scalars.Defs](../Scalars/Defs.lean) · [SquareVolumes.Germs](Germs.lean) · [SquareVolumes.DeterminantalPolynomial](DeterminantalPolynomial.lean) · [ProfileCalculus.Defs](../ProfileCalculus/Defs.lean) · [SquareVolumes.ExactGermProducts](ExactGermProducts.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Duality | 1 | [SquareVolumes/Main](Main.lean) → [Duality/CurveCupProduct](../Duality/CurveCupProduct.lean) |
 | Smearing | 1 | [SquareVolumes/RankAndHeight](RankAndHeight.lean) → [Smearing/SmearedPointClass](../Smearing/SmearedPointClass.lean) |
 | Theorems.lean | 1 | [SquareVolumes/UniformWidthBound](UniformWidthBound.lean) → [RationalPoints/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

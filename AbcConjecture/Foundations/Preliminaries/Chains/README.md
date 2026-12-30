@@ -16,17 +16,50 @@ One exit from this directory is [DistanceDifference](DistanceDifference.lean), i
 
 [Chains/DistanceDifference](DistanceDifference.lean) → [Place/RayIntegralFormula](../../Places/Place/RayIntegralFormula.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DistanceDifference.lean](DistanceDifference.lean#L23) at line 23
+## Statement of `ell_nonneg`
 
-~~~lean
-theorem dist_sq_sub_dist_sq (F H H' : Chain L) : (dist F H' ^ 2 - dist F H ^ 2) / 2 =
-~~~
+In this directory, [Chains.Lattice](Lattice.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice.lean](Lattice.lean#L90) at line 90
+- $( F \thinspace G : \mathsf{Chain} \thinspace L )$
 
-~~~lean
-theorem tendsto_shift_inf (F G : Chain L) : Tendsto (fun s => (F.shift s).inf G) atTop (𝓝 G) := by
-~~~
+- $( r : \mathbb{R} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{ell} \thinspace F \thinspace G \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ell_nonneg
+    (F G : Chain L)
+    (r : ℝ) :
+    0 ≤ ell F G r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainMetric"]
+    m1["Lattice"]
+    m2["Inequalities"]
+    m3["Completeness"]
+    m4["Staircases"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HadamardValuedLattices.ChainMetric](../../HadamardValuedLattices/ChainMetric.lean) · [Chains.Lattice](Lattice.lean) · [ValuedLattices.Inequalities](../ValuedLattices/Inequalities.lean) · [ChainGeodesics.Completeness](../../HadamardValuedLattices/ChainGeodesics/Completeness.lean) · [ChainGeodesics.Staircases](../../HadamardValuedLattices/ChainGeodesics/Staircases.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HadamardValuedLattices | 2 | [Chains/Lattice](Lattice.lean) → [ChainGeodesics/Completeness](../../HadamardValuedLattices/ChainGeodesics/Completeness.lean) |
 | Places | 1 | [Chains/DistanceDifference](DistanceDifference.lean) → [Place/RayIntegralFormula](../../Places/Place/RayIntegralFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

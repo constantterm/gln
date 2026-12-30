@@ -16,17 +16,49 @@ One exit from this directory is [Steps/Part03](Steps/Part03.lean), imported by [
 
 [Steps/Part03](Steps/Part03.lean) → [JordanBlocks/InnerCriterion](../AffineAction/JordanBlocks/InnerCriterion.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Steps/Part03.lean](Steps/Part03.lean#L43) at line 43
+## Statement of `mem_differenceFiltration_succ`
 
-~~~lean
-theorem cg_holds : CompactAutomorphismGroups := by
-~~~
+In this directory, [LogarithmWeights.ExtensionByZero](ExtensionByZero.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps/Part09.lean](Steps/Part09.lean#L67) at line 67
+- $\lbrace n \rbrace$
 
-~~~lean
-theorem nu_of (_ : VirtuallySolubleAction.LogarithmsOnPolynomialFunctions) (cg : CompactAutomorphismGroups) : UnipotentLogsNilpotent := by
-~~~
+The conclusion is
+
+$$
+\varphi \in \mathsf{Fn} \thinspace p \thinspace K \thinspace ( n + 1 ) \leftrightarrow \forall k \in K , \varphi \thinspace \circ k - \varphi \in \mathsf{Fn} \thinspace p \thinspace K \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_differenceFiltration_succ
+    {n} :
+    φ ∈ Fn p K (n + 1) ↔ ∀ k ∈ K, φ ∘ k - φ ∈ Fn p K n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightParts"]
+    m1["ExtensionByZero"]
+    m2["PlaneStatements"]
+    m3["IndexOperator"]
+    m4["LimitsOfSolutions"]
+    m5["LongWordsKillCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogarithmWeights.WeightParts](WeightParts.lean) · [LogarithmWeights.ExtensionByZero](ExtensionByZero.lean) · [InfiniteGeometricImage.PlaneStatements](../PlaneStatements.lean) · [Logarithms.IndexOperator](../../VirtuallySolubleAction/Logarithms/IndexOperator.lean) · [LogarithmWeights.LimitsOfSolutions](LimitsOfSolutions.lean) · [LogarithmWeights.LongWordsKillCocycles](LongWordsKillCocycles.lean)
 
 ## Subdirectories
 
@@ -94,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightsOfLogarithms | 21 | [LogarithmWeights/LogarithmsOnLevel](LogarithmsOnLevel.lean) → [DerivedGroup/FrattiniQuotient](../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean) |
 | Main.lean | 8 | [Assembly/Part02](Assembly/Part02.lean) → [InfiniteGeometricImage/Main](../Main.lean) |
 | Centralizer.lean | 2 | [Assembly/Part02](Assembly/Part02.lean) → [InfiniteGeometricImage/Centralizer](../Centralizer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Class](Class.lean), imported by [GeneralLinear/
 
 [FormOperations/Class](Class.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Class.lean](Class.lean#L10) at line 10
+## Statement of `right_translate_apply`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.PrincipalSeriesWeakEquation₂ → ArchimedeanModels.AnnihilatorOfPrincipalSeriesKillsClass → ArchimedeanModels.KernelOperatorStatement → ArchimedeanModels.St_fkG → A…
-~~~
+In this directory, [FormOperations.ContinuousOrbitVectors](ContinuousOrbitVectors.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugate.lean](Conjugate.lean#L26) at line 26
+- $( y : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → ConjugateVectorFactored := by
-~~~
+- $( w : \mathbf{N1} \thinspace k \thinspace n )$
+
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`, $\mathbf{N2}$ denotes `RightTranslationOperator`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2} \thinspace y \thinspace w \thinspace g = w \thinspace ( g \cdot y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem right_translate_apply
+    (y : G k n)
+    (w : AdelicBoundedContinuous k n)
+    (g : G k n) :
+    RightTranslationOperator₂ y w g = w (g * y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaZeroCount"]
+    m1["ContinuousOrbitVectors"]
+    m2["ZeroCoefficients"]
+    m3["DiagonalElements"]
+    m4["NormTwistExistence"]
+    m5["DeeperModuli"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanParameters.GammaZeroCount](../../../ArchimedeanParameters/GammaZeroCount.lean) · [FormOperations.ContinuousOrbitVectors](ContinuousOrbitVectors.lean) · [MatrixZetaIntegrals.ZeroCoefficients](../../MatrixZetaIntegrals/ZeroCoefficients.lean) · [CuspFormConvolution.DiagonalElements](../../ArchimedeanModels/AutomorphicForms/CuspFormConvolution/DiagonalElements.lean) · [TwistedForms.NormTwistExistence](../../ArchimedeanConverse/TwistedForms/NormTwistExistence.lean) · [FunctionalEquationLevel.DeeperModuli](../../FunctionalEquationLevel/DeeperModuli.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanModels | 1 | [FormOperations/ContinuousOrbitVectors](ContinuousOrbitVectors.lean) → [CuspFormConvolution/DiagonalElements](../../ArchimedeanModels/AutomorphicForms/CuspFormConvolution/DiagonalElements.lean) |
 | FunctionalEquationLevel | 1 | [FormOperations/ContinuousOrbitVectors](ContinuousOrbitVectors.lean) → [FunctionalEquationLevel/DeeperModuli](../../FunctionalEquationLevel/DeeperModuli.lean) |
 | InfinitesimalCharacter | 1 | [FormOperations/Dual](Dual.lean) → [InfinitesimalCharacter/SmoothDual](../InfinitesimalCharacter/SmoothDual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

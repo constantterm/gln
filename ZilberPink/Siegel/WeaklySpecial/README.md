@@ -16,17 +16,52 @@ One exit from this directory is [ComplexStructure](ComplexStructure.lean), impor
 
 [WeaklySpecial/ComplexStructure](ComplexStructure.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ComplexStructure.lean](ComplexStructure.lean#L193) at line 193
+## Statement of `mem_anti_iff`
 
-~~~lean
-theorem L1_holds : L1 := fun _ =>
-~~~
+In this directory, [WeaklySpecial.SpecialDomains](SpecialDomains.lean#L48) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalSubspaces.lean](RationalSubspaces.lean#L272) at line 272
+- $\lbrace \tau : \mathsf{Pt} \thinspace g \rbrace$
 
-~~~lean
-theorem L3_holds : L3 := by
-~~~
+- $\lbrace Y : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+Y \in \mathsf{anti} \thinspace \tau \leftrightarrow \mathsf{cx} \thinspace \tau \cdot Y + Y \cdot \mathsf{cx} \thinspace \tau = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_anti_iff
+    {τ : Pt g}
+    {Y : Mat g ℝ} :
+    Y ∈ anti τ ↔ cx τ * Y + Y * cx τ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexStructure"]
+    m1["SpecialDomains"]
+    m2["RationalSubspaces"]
+    m3["RealSpan"]
+    m4["CMDensity"]
+    m5["CMIsolated"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeaklySpecial.ComplexStructure](ComplexStructure.lean) · [WeaklySpecial.SpecialDomains](SpecialDomains.lean) · [WeaklySpecial.RationalSubspaces](RationalSubspaces.lean) · [WeaklySpecial.RealSpan](RealSpan.lean) · [WeaklySpecial.CMDensity](CMDensity.lean) · [WeaklySpecial.CMIsolated](CMIsolated.lean)
 
 ## Subdirectories
 
@@ -109,5 +144,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AnabelianGeometry | 7 | [WeaklySpecial/LocalFiniteness](LocalFiniteness.lean) → [Hecke/Orbits](../../../AnabelianGeometry/TeichmullerForms/Hecke/Orbits.lean) |
 | SiegelEffective | 6 | [WeaklySpecial/WeightedComparison](WeightedComparison.lean) → [EffectiveSizes/IntegralMatrices](../../SiegelEffective/EffectiveSizes/IntegralMatrices.lean) |
 | Motives | 2 | [WeaklySpecial/ComplexStructure](ComplexStructure.lean) → [CanonicalLifts/GaloisOfVojtaInequality](../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/GaloisOfVojtaInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [VertexCurve](VertexCurve.lean), imported by [Ab
 
 [Gluing/VertexCurve](VertexCurve.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VertexCurve.lean](VertexCurve.lean#L59) at line 59
+## Statement of `isClosedSurfaceGroupExtension_transfer_gluing`
 
-~~~lean
-theorem vertex_curve_holds₃ : Crv_Cut p := by
-~~~
+In this directory, [Gluing.VertexCurve](VertexCurve.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexIsomorphisms.lean](VertexIsomorphisms.lean#L73) at line 73
+- $( \mathsf{hH} : \mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem actionOnUnionOfTowers_of_stabilisers (hIs : NodalCurveGraphOfGroups.ExtensionIsoFromTowers p) (hS : Stab_Cut p) : ActionOnUnionOfTowers p := by
-~~~
+Here $\mathbf{N1}$ denotes `IsClosedSurfaceGroupExtension`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \pi \thinspace \alpha \thinspace \beta \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isClosedSurfaceGroupExtension_transfer_gluing
+    (hH : IsClosedSurfaceGroupExtension p π α β x) :
+    IsClosedSurfaceGroupExtension p π α β x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["Gluing.VertexCurve"]
+    m2["CurveIsomorphisms.<br/>VertexCurve"]
+    m3["VertexIsomorphisms"]
+    m4["NodalData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [Gluing.VertexCurve](VertexCurve.lean) · [CurveIsomorphisms.VertexCurve](../../NodalDataProfiniteIntegers/CurveIsomorphisms/VertexCurve.lean) · [Gluing.VertexIsomorphisms](VertexIsomorphisms.lean) · [ClosedProfiniteNodal.NodalData](../NodalData.lean)
 
 ## Files here
 
@@ -53,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NodalData.lean | 2 | [Gluing/VertexCurve](VertexCurve.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

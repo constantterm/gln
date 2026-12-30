@@ -16,17 +16,71 @@ One exit from this directory is [ExistsTranscendental](ExistsTranscendental.lean
 
 [Transcendence/ExistsTranscendental](ExistsTranscendental.lean) → [DivisorSpecialization/GenericPointAutomorphism](../../Curves/DivisorSpecialization/GenericPointAutomorphism.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistsTranscendental.lean](ExistsTranscendental.lean#L22) at line 22
+## Statement of `k0_alg`
 
-~~~lean
-theorem exists_transc (p : ℕ) (K k Ω : Type) [Field K] [Field k] [Field Ω] [Algebra K k] [Algebra k Ω]
-~~~
+In this directory, [Transcendence.ExistsTranscendental](ExistsTranscendental.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exchange.lean](Exchange.lean#L7) at line 7
+- $( K \thinspace k \thinspace \Omega : \mathsf{Type} )$
 
-~~~lean
-theorem isAlgebraic_adjoin_of_transcendental₂ {k F : Type} [Field k] [Field F] [Algebra k F] (a b : F)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace k ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $[ \mathsf{IsScalarTower} \thinspace K \thinspace k \thinspace \Omega ]$
+
+- $( \mathsf{hk} : \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace K \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace K \thinspace ( \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_alg
+    (K k Ω : Type)
+    [Field K]
+    [Field k]
+    [Field Ω]
+    [Algebra K k]
+    [Algebra k Ω]
+    [Algebra K Ω]
+    [IsScalarTower K k Ω]
+    (hk : Algebra.IsAlgebraic K k) :
+    Algebra.IsAlgebraic K (k0 K k Ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization"]
+    m1["ExistsTranscendental"]
+    m2["GenericPointAutomorphism"]
+    m3["Conjunction"]
+    m4["RationalDivisor<br/>Difference"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CurveWithForm.Specialization](../../Curves/CurveWithForm/Specialization.lean) · [Transcendence.ExistsTranscendental](ExistsTranscendental.lean) · [DivisorSpecialization.GenericPointAutomorphism](../../Curves/DivisorSpecialization/GenericPointAutomorphism.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [DivisorSpecialization.RationalDivisorDifference](../../Curves/DivisorSpecialization/RationalDivisorDifference.lean)
 
 ## Files here
 
@@ -52,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [Transcendence/ExistsTranscendental](ExistsTranscendental.lean) → [DivisorSpecialization/GenericPointAutomorphism](../../Curves/DivisorSpecialization/GenericPointAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

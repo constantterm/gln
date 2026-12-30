@@ -16,17 +16,49 @@ One exit from this directory is [BlockCalculus](BlockCalculus.lean), imported by
 
 [SiegelParabolic/BlockCalculus](BlockCalculus.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockCalculus.lean](BlockCalculus.lean#L793) at line 793
+## Statement of `tor_zero`
 
-~~~lean
-theorem exponent_imageIndexMultiset {V : Type} [Fintype V] {m : ℕ} (v₀ : V) (o : V → Bool) (ho : o v₀ = true) (a : IxU m) :
-~~~
+In this directory, [SiegelParabolic.BlockCalculus](BlockCalculus.lean#L739) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PickExistence.lean](PickExistence.lean#L26) at line 26
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem packageOfSlowGrowth_holds : PackageOfSlowGrowth := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lc} . \mathsf{tor} \thinspace ( 0 : \mathsf{Lc} . V \to \mathsf{Fin} \thinspace N \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tor_zero
+    {N : ℕ} :
+    Lc.tor (0 : Lc.V → Fin N → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalData"]
+    m1["BlockCalculus"]
+    m2["FixedPoints"]
+    m3["UniversalResultant"]
+    m4["OccurrenceIdealTransfer"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SiegelParabolic.GlobalData](../../AutomorphicForms/SiegelParabolic/GlobalData.lean) · [SiegelParabolic.BlockCalculus](BlockCalculus.lean) · [UnitaryGroup.FixedPoints](../../Adeles/UnitaryGroup/FixedPoints.lean) · [CommutativeRings.UniversalResultant](../../Algebra/CommutativeRings/UniversalResultant.lean) · [SiegelParabolic.OccurrenceIdealTransfer](OccurrenceIdealTransfer.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [SiegelParabolic/BlockCalculus](BlockCalculus.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | HomologicalAlgebra | 3 | [SiegelParabolic/BlockCalculus](BlockCalculus.lean) → [NormFunctor/BaseChange](../../HomologicalAlgebra/NormFunctor/BaseChange.lean) |
 | Families | 2 | [SiegelParabolic/PickExistence](PickExistence.lean) → [GenericRoots/ClassicalWeightFiniteness](../../Families/GenericRoots/ClassicalWeightFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

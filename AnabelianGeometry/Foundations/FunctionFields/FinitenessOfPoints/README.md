@@ -16,17 +16,56 @@ One exit from this directory is [PrimeNineteenGeometric](PrimeNineteenGeometric.
 
 [FinitenessOfPoints/PrimeNineteenGeometric](PrimeNineteenGeometric.lean) → [HyperellipticOctic/FunctionFieldData](../../Curves/Curves/HyperellipticOctic/FunctionFieldData.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeNineteenGeometric.lean](PrimeNineteenGeometric.lean#L14) at line 14
+## Statement of `levelSetsFinite_of_homothetyGeThree`
 
-~~~lean
-theorem test_final2 (hT : TransferStatement₂.{u}) (hH : HomothetyOfFixedTorsion) (hR : RigidityOfAbelWronskian) (hW : WronskianPointsFinite)
-~~~
+In this directory, [FinitenessOfPoints.HomothetyRigidity](HomothetyRigidity.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeNineteen.lean](PrimeNineteen.lean#L14) at line 14
+- $( D : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem test_final (hT : TransferStatement₂.{u}) (hH : HomothetyOfFixedTorsion) (hR : RigidityOfAbelWronskian) (hW : WronskianPointsFinite)
-~~~
+- $( \mathsf{hE} : \mathsf{TEquiv} \thinspace D )$
+
+- $( \mathsf{hH} : \mathbf{N2} \thinspace D )$
+
+- $( \mathsf{hR} : \mathbf{N3} \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `JacobianGaloisData`, $\mathbf{N2}$ denotes `HasGaloisHomothetyGeThree`, $\mathbf{N3}$ denotes `HomothetyRigidityGeThree`.
+
+The conclusion is
+
+$$
+\mathsf{TZm} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSetsFinite_of_homothetyGeThree
+    (D : JacobianGaloisData A)
+    (hE : TEquiv D)
+    (hH : HasGaloisHomothetyGeThree D)
+    (hR : HomothetyRigidityGeThree D) :
+    TZm D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointBound"]
+    m1["HomothetyRigidity"]
+    m2["LimitPointCount"]
+    m3["GeneralPrime"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FinitenessOfPoints.PointBound](PointBound.lean) · [FinitenessOfPoints.HomothetyRigidity](HomothetyRigidity.lean) · [FinitenessOfPoints.LimitPointCount](LimitPointCount.lean) · [FinitenessOfPoints.GeneralPrime](GeneralPrime.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [FinitenessOfPoints/PrimeNineteenGeometric](PrimeNineteenGeometric.lean) → [HyperellipticOctic/FunctionFieldData](../../Curves/Curves/HyperellipticOctic/FunctionFieldData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

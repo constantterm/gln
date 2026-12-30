@@ -16,17 +16,49 @@ One exit from this directory is [AbsorbingBits](AbsorbingBits.lean), imported by
 
 [Lists/AbsorbingBits](AbsorbingBits.lean) → [HardFields/AllSizes](../../../../Ramanujan/HardFields/AllSizes.lean) → … 6 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbsorbingBits.lean](AbsorbingBits.lean#L30) at line 30
+## Statement of `close_iff`
 
-~~~lean
-theorem exists_absorb (f : A ⊕ R ≃ P) {y : SubspaceFlag₂ L (P → Bool)} (n : ∀ t, Neutral (y t)) (b : Bounded y) : ∃ z : SubspaceFlag₂ L (A → Bool), (∀ t, Neutral (z t)) ∧ Bounded z ∧
-~~~
+In this directory, [Lists.Gradings](Gradings.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gradings.lean](Gradings.lean#L42) at line 42
+$$
+\lbrace y \thinspace z : \mathsf{SubspaceFlag}_{2} \thinspace L \thinspace \iota \rbrace
+$$
 
-~~~lean
-theorem exists_fits (swaps : (Neutral : Class L).HasSwaps) (r : Tests) {y : SubspaceFlag₂ L (Bits r.n)} (n : ∀ t, Neutral (y t)) (b : Bounded y) (c0 : 0 ≤ c)
-~~~
+The conclusion is
+
+$$
+\mathsf{Close} \thinspace y \thinspace z \thinspace w \leftrightarrow y \le z . \mathsf{shift} \thinspace w \land z \le y . \mathsf{shift} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem close_iff
+    {y z : SubspaceFlag₂ L ι} :
+    Close y z w ↔ y ≤ z.shift w ∧ z ≤ y.shift w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedIdentification"]
+    m1["Gradings"]
+    m2["SingleList"]
+    m3["GradedStar"]
+    m4["AllSizes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lists.GradedIdentification](GradedIdentification.lean) · [Lists.Gradings](Gradings.lean) · [Lists.SingleList](SingleList.lean) · [OrthogonalCopies.GradedStar](../../OrthogonalCopies/GradedStar.lean) · [HardFields.AllSizes](../../../../Ramanujan/HardFields/AllSizes.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ramanujan | 3 | [Lists/AbsorbingBits](AbsorbingBits.lean) → [HardFields/AllSizes](../../../../Ramanujan/HardFields/AllSizes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

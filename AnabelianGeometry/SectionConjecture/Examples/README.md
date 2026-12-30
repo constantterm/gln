@@ -16,17 +16,45 @@ One exit from this directory is [HyperellipticCurve](HyperellipticCurve.lean), i
 
 [Examples/HyperellipticCurve](HyperellipticCurve.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HyperellipticCurve.lean](HyperellipticCurve.lean#L276) at line 276
+## Statement of `cover`
 
-~~~lean
-theorem SectionsAndComplements.witness : ∃ X : Over (Spec (.of ℚ)), SmoothOfRelativeDimension 1 X.hom ∧ IsProper X.hom ∧
-~~~
+In this directory, [Examples.HyperellipticCurve](HyperellipticCurve.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalForms.lean](GlobalForms.lean#L98) at line 98
+- $( p : ( \mathsf{curve} \thinspace K ) . \mathsf{left} )$
 
-~~~lean
-theorem two_le_genus [SmoothOfRelativeDimension 1 X.hom] {G : Generic X F} {ω ω' : Ω[F⁄K]} (H : Reg B G ω) (H' : Reg B G ω')
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{Set} . \mathsf{range} \thinspace ( j_{1} \thinspace K ) \lor p \in \mathsf{Set} . \mathsf{range} \thinspace ( j_{2} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cover
+    (p : (curve K).left) :
+    p ∈ Set.range (j₁ K) ∨ p ∈ Set.range (j₂ K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalForms"]
+    m1["HyperellipticCurve"]
+    m2["HyperellipticRing"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Examples.GlobalForms](GlobalForms.lean) · [Examples.HyperellipticCurve](HyperellipticCurve.lean) · [Examples.HyperellipticRing](HyperellipticRing.lean) · [Results.Main](../../../Results/Main.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 1 | [Examples/HyperellipticCurve](HyperellipticCurve.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

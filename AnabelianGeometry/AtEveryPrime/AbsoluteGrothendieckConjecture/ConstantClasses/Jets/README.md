@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [Jets/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `jetsAtOrigin_holds_atEveryPrime`
 
-~~~lean
-theorem jetsAtOrigin_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : Jets_Cut_atEveryPrime p := by
-~~~
+In this directory, [Jets.Main](Main.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `Jets_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetsAtOrigin_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    Jets_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.Jets.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.Jets.Main"]
+    m3["NoPersistentClass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantClasses.StepStatements](../StepStatements.lean) · [Jets.Main](Main.lean) · [Jets.Main](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/Jets/Main.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [Jets/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

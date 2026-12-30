@@ -16,17 +16,44 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Asse
 
 [ArithmeticCharacters/Evaluation](Evaluation.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L9) at line 9
+## Statement of `ArtinGalois.Fam.HeckeFrobeniusValues.smallJ_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.ArithmeticCharacterExtension.pEv_holds : ArtinGalois.Fam.ArithmeticCharacterExtension.PEv := by
-~~~
+In this directory, [ArithmeticCharacters.SmallPrimes](SmallPrimes.lean#L4) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalCharacter.lean](LocalCharacter.lean#L4) at line 4
+Here $\mathbf{N1}$ denotes `HeckeFrobeniusValues`.
 
-~~~lean
-theorem ArtinGalois.Fam.ArithmeticCharacterExtension.pLoc_holds : ArtinGalois.Fam.ArithmeticCharacterExtension.CharacterWithExponentExists := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1} . \mathsf{SmallJ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.HeckeFrobeniusValues.smallJ_holds :
+    ArtinGalois.Fam.HeckeFrobeniusValues.SmallJ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallValue"]
+    m1["SmallPrimes"]
+    m2["FirstConclusion"]
+    m3["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArithmeticCharacters.SmallValue](SmallValue.lean) · [ArithmeticCharacters.SmallPrimes](SmallPrimes.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AxisFrobenius | 2 | [ArithmeticCharacters/SmallPrimeStatement](SmallPrimeStatement.lean) → [AxisFrobenius/HeckeMain](../AxisFrobenius/HeckeMain.lean) |
 | Statements | 2 | [ArithmeticCharacters/SmallPrimeStatement](SmallPrimeStatement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
 | AxisValues | 1 | [ArithmeticCharacters/Statement](Statement.lean) → [AxisValues/CharacterExtension](../AxisValues/CharacterExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

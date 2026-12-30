@@ -16,11 +16,52 @@ One exit from this directory is [FlagsTransports](FlagsTransports.lean), importe
 
 [Average/FlagsTransports](FlagsTransports.lean) → [CoverLaws/SurfaceToSystem](../../CoverLaws/SurfaceToSystem.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlagsTransports.lean](FlagsTransports.lean#L163) at line 163
+## Statement of `flag_map_apply`
 
-~~~lean
-theorem hoeffding {y z : GaussianFoundations.Flag L} {b b' : ℝ} (h : y ∈ Set.Icc (GaussianFoundations.Flag.const 0) (GaussianFoundations.Flag.const b)) (k : z ∈ Set.Icc (GaussianFoundations.Flag.const 0…
-~~~
+In this directory, [Average.FlagsTransports](FlagsTransports.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( y : \mathbf{N1} . \mathsf{Flag} \thinspace L )$
+
+- $( t : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `GaussianFoundations`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} . \mathsf{Flag} . \mathsf{map} \thinspace y \thinspace f ) \thinspace t = f \thinspace ( y \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_map_apply
+    (y : GaussianFoundations.Flag L)
+    (t : ℝ) :
+    (GaussianFoundations.Flag.map y f) t = f (y t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FlagsTransports"]
+    m2["ReadingSpaces"]
+    m3["SurfaceToSystem"]
+    m4["LatticeCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flags.Main](../../Flags/Main.lean) · [Average.FlagsTransports](FlagsTransports.lean) · [Readings.ReadingSpaces](../Readings/ReadingSpaces.lean) · [CoverLaws.SurfaceToSystem](../../CoverLaws/SurfaceToSystem.lean) · [Sections.LatticeCount](../../Sections/LatticeCount.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CoverLaws | 1 | [Average/FlagsTransports](FlagsTransports.lean) → [CoverLaws/SurfaceToSystem](../../CoverLaws/SurfaceToSystem.lean) |
 | Sections | 1 | [Average/FlagsTransports](FlagsTransports.lean) → [Sections/LatticeCount](../../Sections/LatticeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

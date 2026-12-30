@@ -16,17 +16,47 @@ One exit from this directory is [FixedComponents](FixedComponents.lean), importe
 
 [UniversalDeformation/FixedComponents](FixedComponents.lean) → [VersalDeformation/UniversalRing](../../RankInduction/VersalDeformation/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedComponents.lean](FixedComponents.lean#L167) at line 167
+## Statement of `inf`
 
-~~~lean
-theorem exists_pt (L : Dom E) (c : Cmp F n L) (S : F.Lev) (h : solIdeal c S ≠ ⊤) : Nonempty (RankInduction₂.Rep.Pt (Cond L c S)) := by
-~~~
+In this directory, [UniversalDeformation.Representability](Representability.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Representability.lean](Representability.lean#L90) at line 90
+- $( P \thinspace Q : \mathsf{Pt} \thinspace \Phi )$
 
-~~~lean
-theorem universal (o : Pt Φ) : IsCNL (_ ⧸ ideal Φ) ∧ Φ _ (mkₐ O (ideal Φ)) := by
-~~~
+The conclusion is
+
+$$
+\exists T : \mathsf{Pt} \thinspace \Phi , \mathsf{Surjective} \thinspace T . f \land \forall x , T . f \thinspace x = 0 \to P . f \thinspace x = 0 \land Q . f \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inf
+    (P Q : Pt Φ) :
+    ∃ T : Pt Φ, Surjective T.f ∧ ∀ x, T.f x = 0 → P.f x = 0 ∧ Q.f x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedConditions"]
+    m1["Representability"]
+    m2["FixedComponents"]
+    m3["UltrapowerPolydisc"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Representability.ClosedConditions](../../../AllFields/EveryField/RankInduction/Representability/ClosedConditions.lean) · [UniversalDeformation.Representability](Representability.lean) · [UniversalDeformation.FixedComponents](FixedComponents.lean) · [Complexes.UltrapowerPolydisc](../../../AllFields/EveryField/RankInduction/Complexes/UltrapowerPolydisc.lean) · [VersalDeformation.UniversalRing](../../RankInduction/VersalDeformation/UniversalRing.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [UniversalDeformation/FixedComponents](FixedComponents.lean) → [VersalDeformation/UniversalRing](../../RankInduction/VersalDeformation/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

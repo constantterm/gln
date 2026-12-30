@@ -16,17 +16,49 @@ One exit from this directory is [OperatorExistence/FiniteDimension](OperatorExis
 
 [OperatorExistence/FiniteDimension](OperatorExistence/FiniteDimension.lean) → [UniformWeights/WeightOrthogonality](../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OperatorExistence/FiniteDimension.lean](OperatorExistence/FiniteDimension.lean#L121) at line 121
+## Statement of `mem_preimageSubgroup_iff₃`
 
-~~~lean
-theorem th_fd {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this subtree, [GaloisTransport.HomTransport](GaloisTransport/HomTransport.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L9) at line 9
+- $( x : F )$
 
-~~~lean
-def PolynomialMomentCombination {F : Type} [TopologicalSpace F] (Qs : ℕ → Dist p F) (γ : ℤ[X]) : Dist p F :=
-~~~
+Here $\mathbf{N1}$ denotes `preimageSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \rho \thinspace \tau \thinspace N \leftrightarrow \rho \thinspace \tau \thinspace x \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_preimageSubgroup_iff₃
+    (x : F) :
+    x ∈ preimageSubgroup ρ τ N ↔ ρ τ x ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["HomTransport"]
+    m2["SemilinearTrace"]
+    m3["RankThreeLemmas"]
+    m4["MomentTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisTransport.Integrality](GaloisTransport/Integrality.lean) · [GaloisTransport.HomTransport](GaloisTransport/HomTransport.lean) · [GaloisTransport.SemilinearTrace](GaloisTransport/SemilinearTrace.lean) · [RankOne.RankThreeLemmas](../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) · [GaloisTransport.MomentTransport](GaloisTransport/MomentTransport.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightMultiplicities | 8 | [FreeCover/InterpolatingSeries](FreeCover/InterpolatingSeries.lean) → [GenusBound/GenusBound](../WeightMultiplicities/GenusBound/GenusBound.lean) |
 | UniformWeights | 4 | [OperatorExistence/FiniteDimension](OperatorExistence/FiniteDimension.lean) → [TwistedPolynomialFunctions/PolynomialFunctions](../UniformWeights/TwistedPolynomialFunctions/PolynomialFunctions.lean) |
 | ClosedSurfaceGroups | 3 | [OperatorExistence/FiniteDimension](OperatorExistence/FiniteDimension.lean) → [Existence/WeightOneOccurs](../ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

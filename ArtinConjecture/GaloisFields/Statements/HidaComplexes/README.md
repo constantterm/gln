@@ -16,17 +16,52 @@ One exit from this directory is [SpecializationLeviOperators](SpecializationLevi
 
 [HidaComplexes/SpecializationLeviOperators](SpecializationLeviOperators.lean) → [Main/Defs](../../../SolubleLayers/Main/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpecializationLeviOperators.lean](SpecializationLeviOperators.lean#L9) at line 9
+## Statement of `stable_of_finiteGalois`
 
-~~~lean
-def Cx.Spec2 (W0 : BasicWeightData D) (C : Cx D c (RamifiedHeckeFunction D c W0)) : Prop :=
-~~~
+In a related module on the import path, [GlobalData.SmallerField](../GlobalData/SmallerField.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Specialization.lean](Specialization.lean#L9) at line 9
+- $( \mathsf{L0} : \mathsf{Fld} )$
 
-~~~lean
-def IsOpenLevelIdeal (n : ℕ) (𝔞 : Ideal (LevelWeightDiamondAlgebra D c n)) : Prop :=
-~~~
+- $( \mathsf{hL0} : \mathsf{FinGal} \thinspace \mathsf{L0} )$
+
+The conclusion is
+
+$$
+\forall g : \mathsf{AbsGaloisRat} , \forall x \in \mathsf{L0} , g \thinspace x \in \mathsf{L0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stable_of_finiteGalois
+    (L0 : Fld)
+    (hL0 : FinGal L0) :
+    ∀ g : AbsGaloisRat, ∀ x ∈ L0, g x ∈ L0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Specialization<br/>LeviOperators"]
+    m1["SmallerField"]
+    m2["Specialization"]
+    m3["Defs"]
+    m4["ContinuousModels"]
+    m5["ConjugationAndBaseChange"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[HidaComplexes.SpecializationLeviOperators](SpecializationLeviOperators.lean) · [GlobalData.SmallerField](../GlobalData/SmallerField.lean) · [HidaComplexes.Specialization](Specialization.lean) · [Main.Defs](../../../SolubleLayers/Main/Defs.lean) · [Rigidity.ContinuousModels](../Rigidity/ContinuousModels.lean) · [CentralCharacterAvatars.ConjugationAndBaseChange](../../Families/CentralCharacterAvatars/ConjugationAndBaseChange.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyAssembly | 1 | [HidaComplexes/SpecializationLeviOperators](SpecializationLeviOperators.lean) → [FamilyAssembly/FromHypotheses](../FamilyAssembly/FromHypotheses.lean) |
 | FamilyComplexes | 1 | [HidaComplexes/SpecializationLeviOperators](SpecializationLeviOperators.lean) → [FamilyComplexes/Specialization](../FamilyComplexes/Specialization.lean) |
 | FamilyHypotheses | 1 | [HidaComplexes/BorelSerreBoundary](BorelSerreBoundary.lean) → [FamilyHypotheses/HypothesisReductions](../FamilyHypotheses/HypothesisReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

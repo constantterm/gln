@@ -16,17 +16,49 @@ One exit from this directory is [PrincipalIdealRing](PrincipalIdealRing.lean), i
 
 [LineFunctions/PrincipalIdealRing](PrincipalIdealRing.lean) → [FiniteGeneration/PrincipalIdealRing](../../ClosedGroupsModuloCusps/FiniteGeneration/PrincipalIdealRing.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalIdealRing.lean](PrincipalIdealRing.lean#L18) at line 18
+## Statement of `exists_inV`
 
-~~~lean
-theorem n2_pid (io : ℂ_[p] →+* CC) {h : ℕ} (β : Fin 1 → (Fin h → ℤ_[p]) → CC) (r : Fin 1 → ℝ)
-~~~
+In a related module on the import path, [ClosedDisc.Main](../ClosedDisc/Main.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPoints.lean](TorsionPoints.lean#L119) at line 119
+- $( F : \mathsf{PS} \thinspace 0 \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem exists_eq_X_pow_mul_of_vanishing (S : thickLeafComponentSetting io β r Ξ) {ι : Type} (χ : ι → AddChar (Fin 1 → Fin h → ℤ_[p]) CC)
-~~~
+The conclusion is
+
+$$
+\exists f : \mathsf{PowerSeries} \thinspace \mathsf{CC} , \mathsf{inV} \thinspace 0 \thinspace f = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inV
+    (F : PS 0 CC) :
+    ∃ f : PowerSeries CC, inV 0 f = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedDisc.Main"]
+    m1["LineFunctions.<br/>PrincipalIdealRing"]
+    m2["TateAlgebra.Main"]
+    m3["Products"]
+    m4["FiniteGeneration.<br/>PrincipalIdealRing"]
+    m5["LatticeBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedDisc.Main](../ClosedDisc/Main.lean) · [LineFunctions.PrincipalIdealRing](PrincipalIdealRing.lean) · [TateAlgebra.Main](../../PadicPeriodAnalysis/TateAlgebra/Main.lean) · [ThickLeafFunctions.Products](../../SenOperatorWeights/ThickLeafFunctions/Products.lean) · [FiniteGeneration.PrincipalIdealRing](../../ClosedGroupsModuloCusps/FiniteGeneration/PrincipalIdealRing.lean) · [LineLattice.LatticeBasis](../LineLattice/LatticeBasis.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LineLattice | 2 | [LineFunctions/TorsionPoints](TorsionPoints.lean) → [LineLattice/StableLattice](../LineLattice/StableLattice.lean) |
 | ClosedGroupsModuloCusps | 1 | [LineFunctions/PrincipalIdealRing](PrincipalIdealRing.lean) → [FiniteGeneration/PrincipalIdealRing](../../ClosedGroupsModuloCusps/FiniteGeneration/PrincipalIdealRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

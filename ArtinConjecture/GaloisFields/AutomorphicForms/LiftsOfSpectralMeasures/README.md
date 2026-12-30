@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LiftsOfSpectralMeasures/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `del_spec`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.xSg_holds : ArtinGalois.AutomorphicHeckeAnalysis.SliceMeasureTransport.XSg :=
-~~~
+In this directory, [LiftsOfSpectralMeasures.ShiftOrbits](ShiftOrbits.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Localisation.lean](Localisation.lean#L60) at line 60
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem kSgLoc : ArtinGalois.AutomorphicHeckeAnalysis.LiftLocalisationStrongMultiplicityOne := by
-~~~
+- $( \pi : \mathsf{Fin} \thinspace m \to \mathsf{Form} \thinspace k )$
+
+- $\lbrace a \thinspace b : \mathsf{Fin} \thinspace m \rbrace$
+
+- $\lbrace s : \mathbb{R} \rbrace$
+
+- $( h : \mathsf{Rel} \thinspace \pi \thinspace a \thinspace b \thinspace s )$
+
+The conclusion is
+
+$$
+\mathsf{del} \thinspace \pi \thinspace a \thinspace b = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem del_spec
+    {m : ℕ}
+    (π : Fin m → Form k)
+    {a b : Fin m}
+    {s : ℝ}
+    (h : Rel π a b s) :
+    del π a b = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boundedness"]
+    m1["ShiftOrbits"]
+    m2["BorelLift"]
+    m3["TwistedSatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LiftsOfSpectralMeasures.Boundedness](Boundedness.lean) · [LiftsOfSpectralMeasures.ShiftOrbits](ShiftOrbits.lean) · [LiftsOfSpectralMeasures.BorelLift](BorelLift.lean) · [LiftsOfSpectralMeasures.TwistedSatakeParameters](TwistedSatakeParameters.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LiftsOfSpectralMeasures/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

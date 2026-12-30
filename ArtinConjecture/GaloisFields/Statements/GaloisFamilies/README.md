@@ -16,17 +16,52 @@ One exit from this directory is [CyclicExtension](CyclicExtension.lean), importe
 
 [GaloisFamilies/CyclicExtension](CyclicExtension.lean) → [FixedPrimes/FamilyHypotheses](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyHypotheses.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicExtension.lean](CyclicExtension.lean#L11) at line 11
+## Statement of `gal_iff`
 
-~~~lean
-structure CyclicExtensionSetting (𝓦 : FamilySystem p) where
-~~~
+In a related module on the import path, [GroundFieldChange.CharacterFields](../../Families/GroundFieldChange/CharacterFields.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilySystem.lean](FamilySystem.lean#L17) at line 17
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-structure FamilySystemData (B : Base) where
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilySystemTheorems"]
+    m1["CharacterFields"]
+    m2["CyclicExtensionData"]
+    m3["FamilySystemLemmas"]
+    m4["Statement"]
+    m5["Coordinates"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[GaloisFamilies.FamilySystemTheorems](FamilySystemTheorems.lean) · [GroundFieldChange.CharacterFields](../../Families/GroundFieldChange/CharacterFields.lean) · [GaloisFamilies.CyclicExtensionData](CyclicExtensionData.lean) · [GaloisFamilies.FamilySystemLemmas](FamilySystemLemmas.lean) · [Reciprocity.Statement](../../Assembly/Reciprocity/Statement.lean) · [CoefficientEnlargement.Coordinates](../../Families/CoefficientEnlargement/Coordinates.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 9 | [GaloisFamilies/GaloisSide](GaloisSide.lean) → [KummerExtensions/KernelRotation](../../ClassFieldTheory/KummerExtensions/KernelRotation.lean) |
 | SolubleLayers | 5 | [GaloisFamilies/CyclicExtension](CyclicExtension.lean) → [FixedPrimes/FamilyHypotheses](../../../SolubleLayers/LinearMethod/FixedPrimes/FamilyHypotheses.lean) |
 | Assembly | 3 | [GaloisFamilies/FamilySystem](FamilySystem.lean) → [Reciprocity/Models](../../Assembly/Reciprocity/Models.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

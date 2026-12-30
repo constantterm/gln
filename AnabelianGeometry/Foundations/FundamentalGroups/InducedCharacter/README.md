@@ -16,17 +16,53 @@ One exit from this directory is [KummerMain](KummerMain.lean), imported by [Asse
 
 [InducedCharacter/KummerMain](KummerMain.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerMain.lean](KummerMain.lean#L7) at line 7
+## Statement of `coeff_mem_constants_of_level`
 
-~~~lean
-theorem kummerInducedCharacterAtLevel_holds : PadicSections.G.KummerInducedCharacterAtLevel := KummerStepAtLevel.main
-~~~
+In this directory, [InducedCharacter.RationalFunctions](RationalFunctions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromParts.lean](FromParts.lean#L9) at line 9
+- $\lbrace m \thinspace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem levelZeroClauseViaMackey_of_parts (hC1 : LevelZeroCyclicClassLocallyConstant) (hL : LevelOfIndexPrimeTo) (hK : KummerInducedCharacterAtLevel) : LevelZeroClauseViaMackey :=
-~~~
+- $\lbrace f : \mathsf{Polynomial} \thinspace D . \mathsf{Om} \rbrace$
+
+- $( \mathsf{hf} : \forall i , f . \mathsf{coeff} \thinspace i \in \mathsf{LevelConstants} \thinspace p \thinspace l \thinspace D \thinspace m \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `algebraicConstants`.
+
+The conclusion is
+
+$$
+\forall i , f . \mathsf{coeff} \thinspace i \in \mathbf{N1} \thinspace p \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_mem_constants_of_level
+    {m b : ℕ}
+    {f : Polynomial D.Om}
+    (hf : ∀ i, f.coeff i ∈ LevelConstants p l D m b) :
+    ∀ i, f.coeff i ∈ algebraicConstants p D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantsRingHom"]
+    m1["RationalFunctions"]
+    m2["ClearingDenominators"]
+    m3["KummerStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InducedCharacter.ConstantsRingHom](ConstantsRingHom.lean) · [InducedCharacter.RationalFunctions](RationalFunctions.lean) · [InducedCharacter.ClearingDenominators](ClearingDenominators.lean) · [InducedCharacter.KummerStep](KummerStep.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [InducedCharacter/KummerMain](KummerMain.lean) → [ReconstructionThirdStep/Main](../../Assembly/ReconstructionThirdStep/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [EntireFamily](EntireFamily.lean), imported by [
 
 [LiftingSections/EntireFamily](EntireFamily.lean) → [VectorBundles/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EntireFamily.lean](EntireFamily.lean#L71) at line 71
+## Statement of `far_le`
 
-~~~lean
-theorem exists_germFamily (h₀ : 0 ∉ P) (he : 0 < e) (ι : Type) [Fintype ι] [DecidableEq ι] : ∃ C : ℕ,
-~~~
+In this directory, [LiftingSections.SmoothSplitting](SmoothSplitting.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartitionOfUnity.lean](PartitionOfUnity.lean#L86) at line 86
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem exists_partition {G : Type} [Group G] {M : Cochain P G} (hM : IsRep e M) (he : 0 < e) (L r : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{far} \thinspace z \le 3 \cdot \mathsf{fubini} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far_le
+    (z : ℂ) :
+    far z ≤ 3 * fubini z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representations"]
+    m1["SmoothSplitting"]
+    m2["HolomorphicApproximation"]
+    m3["SmoothSection"]
+    m4["EntireFamily"]
+    m5["PartitionOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LiftingSections.Representations](Representations.lean) · [LiftingSections.SmoothSplitting](SmoothSplitting.lean) · [VectorBundles.HolomorphicApproximation](../HolomorphicApproximation.lean) · [Cusps.SmoothSection](../../Cusps/SmoothSection.lean) · [LiftingSections.EntireFamily](EntireFamily.lean) · [LiftingSections.PartitionOfUnity](PartitionOfUnity.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [LiftingSections/EntireFamily](EntireFamily.lean) → [VectorBundles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [TorsionValues/WeightZero/Cocycles](TorsionValue
 
 [WeightZero/Cocycles](TorsionValues/WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorsionValues/WeightZero/Cocycles.lean](TorsionValues/WeightZero/Cocycles.lean#L10) at line 10
+## Statement of `padicLogLimit_one_atEveryPrime`
 
-~~~lean
-theorem exists_mem_norm_cyclotomicChar_sub_one_eq_atEveryPrime (H : Subgroup (padicInertiaSubgroup p)) (hH : IsOpen (H : Set (padicInertiaSubgroup p))) : ∃ (γ : padicInertiaSubgroup p) (l : ℕ), γ ∈ H ∧ …
-~~~
+In this subtree, [WeightZero.DiscApproximation](TorsionValues/WeightZero/DiscApproximation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionValues/WeightZero/DiscApproximation.lean](TorsionValues/WeightZero/DiscApproximation.lean#L25) at line 25
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem padicLogLimit_smul_atEveryPrime (hp : 2 ≤ p) (σ : padicInertiaSubgroup p) {x : ℂ_[p]} (hx : ‖x - 1‖ ≤ (p : ℝ)⁻¹) :
-~~~
+The conclusion is
+
+$$
+\mathsf{padicLogLimit} \thinspace p \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicLogLimit_one_atEveryPrime
+    (hp : 2 ≤ p) :
+    padicLogLimit p 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["DiscApproximation"]
+    m2["Theorem"]
+    m3["Basic"]
+    m4["CharacterLogarithm"]
+    m5["TranslationProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightZero.Logarithm](TorsionValues/WeightZero/Logarithm.lean) · [WeightZero.DiscApproximation](TorsionValues/WeightZero/DiscApproximation.lean) · [CharacteristicP.Theorem](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/CharacteristicP/Theorem.lean) · [DifferenceQuotients.Basic](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferenceQuotients/Basic.lean) · [PlaneJets.CharacterLogarithm](../../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) · [SenExponential.TranslationProduct](../../AllJets/SenExponential/TranslationProduct.lean)
 
 ## Subdirectories
 
@@ -54,5 +86,3 @@ theorem padicLogLimit_smul_atEveryPrime (hp : 2 ≤ p) (σ : padicInertiaSubgrou
 | DeterminantFactorization | 2 | [Logarithm/Defs](Logarithm/Defs.lean) → [IntegralLogarithm/ValueAtCharacter](../../DeterminantFactorization/IntegralLogarithm/ValueAtCharacter.lean) |
 | CompleteCurvesLocalTheorem | 1 | [WeightZero/DiscApproximation](TorsionValues/WeightZero/DiscApproximation.lean) → [PlaneJets/CharacterLogarithm](../../CompleteCurvesLocalTheorem/PlaneJets/CharacterLogarithm.lean) |
 | GaussFieldsAbelConverse | 1 | [WeightZero/Cocycles](TorsionValues/WeightZero/Cocycles.lean) → [TwistedCohomology/TwistedOperator](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

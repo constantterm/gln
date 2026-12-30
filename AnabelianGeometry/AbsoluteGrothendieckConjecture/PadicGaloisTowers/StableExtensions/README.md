@@ -16,17 +16,58 @@ One exit from this directory is [OpenSubgroups](OpenSubgroups.lean), imported by
 
 [StableExtensions/OpenSubgroups](OpenSubgroups.lean) → [WeightZero/Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroups.lean](OpenSubgroups.lean#L72) at line 72
+## Statement of `unramifiedClosureCompositum_mem`
 
-~~~lean
-theorem openSubgroupContainsFixer_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.PadicGaloisTowers.TateBoundOpenSubgroup.openSubgroupContainsFixer p := by
-~~~
+In this directory, [StableExtensions.OpenSubgroups](OpenSubgroups.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependenceOfCharacters.lean](IndependenceOfCharacters.lean#L34) at line 34
+- $( L_{0} : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace ( \mathsf{PadicAlgCl} \thinspace p ) )$
 
-~~~lean
-theorem characterDualFamily_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.PadicGaloisTowers.TateBoundOpenSubgroup.independenceOfCharactersDualFamily p := by
-~~~
+- $[ \mathbf{N3} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace L_{0} ]$
+
+- $( x : \mathsf{PadicAlgCl} \thinspace p )$
+
+- $( \mathsf{hx} : x \in L_{0} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `FiniteDimensional`, $\mathbf{N4}$ denotes `unramifiedClosureCompositum`.
+
+The conclusion is
+
+$$
+( x : \mathbb{C} \mathbf{N2} [ p ] ) \in \mathbf{N4} \thinspace L_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramifiedClosureCompositum_mem
+    (L₀ : IntermediateField ℚ_[p] (PadicAlgCl p))
+    [FiniteDimensional ℚ_[p] L₀]
+    (x : PadicAlgCl p)
+    (hx : x ∈ L₀) :
+    (x : ℂ_[p]) ∈ unramifiedClosureCompositum L₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OpenSubgroups"]
+    m2["Axioms"]
+    m3["Cocycles"]
+    m4["LevelSubgroups"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RankOneLatticeBound.Statement](../RankOneLatticeBound/Statement.lean) · [StableExtensions.OpenSubgroups](OpenSubgroups.lean) · [StableExtensions.Axioms](Axioms.lean) · [WeightZero.Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) · [CoboundaryVanishing.LevelSubgroups](../../RankOneSenTheory/AbelRelation/CoboundaryVanishing/LevelSubgroups.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankOneSenTheory | 2 | [StableExtensions/OpenSubgroups](OpenSubgroups.lean) → [WeightZero/Cocycles](../../RankOneSenTheory/AbelRelation/TorsionValues/WeightZero/Cocycles.lean) |
 | SenDataFromTilt | 1 | [StableExtensions/OpenSubgroups](OpenSubgroups.lean) → [SolvableQuotient/Main](../../SenDataFromTilt/SolvableQuotient/Main.lean) |
 | TateLatticeBound | 1 | [StableExtensions/Axioms](Axioms.lean) → [TateLatticeBound/Main](../TateLatticeBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [IrreducibleTensor](IrreducibleTensor.lean), imp
 
 [LocalParameters/IrreducibleTensor](IrreducibleTensor.lean) → [LocalComponents/LocalTranslation](../../AutomorphicForms/LocalComponents/LocalTranslation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IrreducibleTensor.lean](IrreducibleTensor.lean#L11) at line 11
+## Statement of `detOn_bot`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.sphericalCuspFormTranslateClaim_holds : ArtinGalois.BaseChangeLemmaOfInputs.SphericalCuspFormTranslateClaim := by
-~~~
+In this directory, [LocalParameters.TensorLFactorTrivial](TensorLFactorTrivial.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isomorphism.lean](Isomorphism.lean#L81) at line 81
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mult_iso {n : ℕ} {U U' : WD x n} (hi : U.Iso U') (μ : x.W →* ℂˣ) :
-~~~
+- $( A : \mathbf{N1} . \mathsf{Mat} \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{detOn} \thinspace A \thinspace \bot = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem detOn_bot
+    {n : ℕ}
+    (A : LocalCorrespondence.Mat n) :
+    LocalCorrespondence.detOn A ⊥ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TensorLFactorTrivial"]
+    m2["IrreducibleTensor"]
+    m3["LocalTranslation"]
+    m4["InductionAndRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [LocalParameters.TensorLFactorTrivial](TensorLFactorTrivial.lean) · [LocalParameters.IrreducibleTensor](IrreducibleTensor.lean) · [LocalComponents.LocalTranslation](../../AutomorphicForms/LocalComponents/LocalTranslation.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConductorBounds | 1 | [LocalParameters/IrreducibleTensor](IrreducibleTensor.lean) → [ConductorBounds/CongruenceElements](../ConductorBounds/CongruenceElements.lean) |
 | ConductorRestriction | 1 | [LocalParameters/WeilGroupCharacters](WeilGroupCharacters.lean) → [ConductorRestriction/CharacterLowerBound](../ConductorRestriction/CharacterLowerBound.lean) |
 | DepthRestriction | 1 | [LocalParameters/ConductorUnique](ConductorUnique.lean) → [DepthRestriction/NormValues](../DepthRestriction/NormValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

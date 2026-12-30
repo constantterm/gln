@@ -16,17 +16,52 @@ One exit from this directory is [Divisibility](Divisibility.lean), imported by [
 
 [NormRelations/Divisibility](Divisibility.lean) → [LocalEigenvalues/PadicPowers](../../../../AllFieldsProofs/GaloisPoints/LocalEigenvalues/PadicPowers.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Divisibility.lean](Divisibility.lean#L237) at line 237
+## Statement of `exists_power`
 
-~~~lean
-theorem twist_inv (η : G →* Aˣ) (h h') : E.twist η h (E.twist η⁻¹ h' Θ) = Θ := by
-~~~
+In this directory, [NormRelations.Divisibility](Divisibility.lean#L221) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $\lbrace d : A \rbrace$
 
-~~~lean
-theorem unique (k : V.IsΘ X ν S Θ') : Θ = Θ' := funext fun t => eq_of_dense <| X.dense.mono fun x hx =>
-~~~
+- $( h : d - 1 \in \mathsf{maximalIdeal} \thinspace A )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists f : \mathsf{AddChar} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace A , f \thinspace 1 = d \land \forall a , f \thinspace a - 1 \in \mathsf{maximalIdeal} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_power
+    {d : A}
+    (h : d - 1 ∈ maximalIdeal A) :
+    ∃ f : AddChar ℤ_[p] A, f 1 = d ∧ ∀ a, f a - 1 ∈ maximalIdeal A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyDivisibility"]
+    m1["Divisibility"]
+    m2["Values"]
+    m3["ClassicalPoint"]
+    m4["PadicPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Overconvergence.FamilyDivisibility](../Overconvergence/FamilyDivisibility.lean) · [NormRelations.Divisibility](Divisibility.lean) · [Overconvergence.Values](../Overconvergence/Values.lean) · [NormRelations.ClassicalPoint](ClassicalPoint.lean) · [LocalEigenvalues.PadicPowers](../../../../AllFieldsProofs/GaloisPoints/LocalEigenvalues/PadicPowers.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedPrimes | 3 | [NormRelations/Main](Main.lean) → [FixedPrimes/LimitFormsBaseChange](../../FixedPrimes/LimitFormsBaseChange.lean) |
 | Multivectors | 3 | [NormRelations/Main](Main.lean) → [ArtinFormalism/Main](../../Multivectors/ArtinFormalism/Main.lean) |
 | Crystalline | 2 | [NormRelations/Main](Main.lean) → [ArtinLeadingForms/LevelRaising](../../Crystalline/Kurihara/ArtinLeadingForms/LevelRaising.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

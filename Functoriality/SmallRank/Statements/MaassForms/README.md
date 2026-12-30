@@ -16,17 +16,54 @@ One exit from this directory is [HypothesisBundles](HypothesisBundles.lean), imp
 
 [MaassForms/HypothesisBundles](HypothesisBundles.lean) → [LarsenPink/TypeAStatement](../../GroupTheory/LarsenPink/TypeAStatement.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesisBundles.lean](HypothesisBundles.lean#L6) at line 6
+## Statement of `e_cen`
 
-~~~lean
-structure Model where
-~~~
+In a related module on the import path, [AdelicDefinitionsGL2.ClassicalMaassForms](../../AutomorphicForms/AdelicDefinitionsGL2/ClassicalMaassForms.lean#L223) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classical.lean](Classical.lean#L12) at line 12
+- $( \mathsf{he} : \mathsf{IsE} \thinspace e )$
 
-~~~lean
-structure IsMaass (Γ : Subgroup SL(2, ℤ)) (lam : ℂ) (f : ℍ → ℂ) : Prop where
-~~~
+$$
+( z : \mathsf{IdeleGroup}_{3} \thinspace K )
+$$
+
+The conclusion is
+
+$$
+\exists z^{\prime} , e \thinspace ( \mathsf{diag} \thinspace z^{\prime} \thinspace z^{\prime} ) = \mathsf{scA} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_cen
+    (he : IsE e)
+    (z : IdeleGroup₃ K) :
+    ∃ z', e (diag z' z') = scA z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classical"]
+    m1["ClassicalMaassForms"]
+    m2["HypothesesAndModel"]
+    m3["ModerateGrowth"]
+    m4["SatoTate"]
+    m5["FieldIsomorphism<br/>Transport"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[MaassForms.Classical](Classical.lean) · [AdelicDefinitionsGL2.ClassicalMaassForms](../../AutomorphicForms/AdelicDefinitionsGL2/ClassicalMaassForms.lean) · [MaassForms.HypothesesAndModel](HypothesesAndModel.lean) · [MaassForms.ModerateGrowth](ModerateGrowth.lean) · [MaassForms.SatoTate](SatoTate.lean) · [CuspidalBasics.FieldIsomorphismTransport](../../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [MaassForms/Classical](Classical.lean) → [ArtinConjecture/AbsoluteGaloisForm](../ArtinConjecture/AbsoluteGaloisForm.lean) |
 | TensorProducts | 2 | [MaassForms/ModerateGrowth](ModerateGrowth.lean) → [Statements/Joint](../../../TensorProducts/Statements/Joint.lean) |
 | Adeles | 1 | [MaassForms/RealPlace](RealPlace.lean) → [ReductionTheory/SymplecticFiniteVolume](../../Adeles/ReductionTheory/SymplecticFiniteVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

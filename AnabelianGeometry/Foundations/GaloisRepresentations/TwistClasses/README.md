@@ -16,17 +16,52 @@ One exit from this directory is [Orthogonality](Orthogonality.lean), imported by
 
 [TwistClasses/Orthogonality](Orthogonality.lean) → [TraceMeans/PairingAsymptotics](../../EtaleCohomology/TraceMeans/PairingAsymptotics.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orthogonality.lean](Orthogonality.lean#L121) at line 121
+## Statement of `dual_system_simple`
 
-~~~lean
-theorem hOrth_of (hp : Pts) (hD : CurveAsChartDictionary) (hM : Mean) (hA : HAv) : OrthogonalityOnCurve := by
-~~~
+In this directory, [TwistClasses.Representatives](Representatives.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Representatives.lean](Representatives.lean#L66) at line 66
+- $( R : \mathsf{Sys} \thinspace C \thinspace l \thinspace S )$
 
-~~~lean
-theorem mergeForAll_holds : MergeForAll := by
-~~~
+- $( h : R . \mathsf{Simple} )$
+
+The conclusion is
+
+$$
+( \mathsf{du} \thinspace R ) . \mathsf{Simple}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_system_simple
+    (R : Sys C l S)
+    (h : R.Simple) :
+    (du R).Simple
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Merging"]
+    m1["Representatives"]
+    m2["TopologicallyUnipotent"]
+    m3["DegreeGenerator"]
+    m4["Part07"]
+    m5["SimpleSystemsOnChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistClasses.Merging](Merging.lean) · [TwistClasses.Representatives](Representatives.lean) · [TameInertia.TopologicallyUnipotent](../TameInertia/TopologicallyUnipotent.lean) · [TraceDivisibility.DegreeGenerator](../../RepresentationTheory/TraceDivisibility/DegreeGenerator.lean) · [UnramifiedCorrespondence.Part07](../../Assembly/UnramifiedCorrespondence/Part07.lean) · [LocalSystems.SimpleSystemsOnChart](../../EtaleCohomology/LocalSystems/SimpleSystemsOnChart.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [TwistClasses/Orthogonality](Orthogonality.lean) → [UnramifiedCorrespondence/Part06](../../Assembly/UnramifiedCorrespondence/Part06.lean) |
 | EtaleCohomology | 2 | [TwistClasses/Orthogonality](Orthogonality.lean) → [TraceMeans/PairingAsymptotics](../../EtaleCohomology/TraceMeans/PairingAsymptotics.lean) |
 | FiniteDeterminantTwist | 1 | [TwistClasses/Representatives](Representatives.lean) → [FiniteDeterminantTwist/Normalization](../FiniteDeterminantTwist/Normalization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

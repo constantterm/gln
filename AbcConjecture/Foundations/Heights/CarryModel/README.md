@@ -16,17 +16,45 @@ One exit from this directory is [FanoInequality](FanoInequality.lean), imported 
 
 [CarryModel/FanoInequality](FanoInequality.lean) → [Lifts/ExistsPeriodic](../../../NumberFields/HeightInequalities/Lifts/ExistsPeriodic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FanoInequality.lean](FanoInequality.lean#L119) at line 119
+## Statement of `mass_top`
 
-~~~lean
-theorem exists_model {Γ : Type} {N q l₁ l₂ : ℕ} [NeZero N] (hq : 2 ≤ q) (hl : l₁ ≠ l₂) (hN : N ≤ q) {E : NameSampleSpace → Γ}
-~~~
+In this directory, [CarryModel.Cone](Cone.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L126) at line 126
+- $( \kappa : \mathbb{R} )$
 
-~~~lean
-theorem zeta_shear {A B : NameSampleSpace → ZMod (p ^ n)} (hu : Unif (pair A B)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace n \thinspace \kappa \thinspace ( \mathsf{top} \thinspace n \thinspace 1 ) = n \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_top
+    (κ : ℝ) :
+    mass n κ (top n 1) = n * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FanoInequality"]
+    m1["Cone"]
+    m2["BlockGradings"]
+    m3["ResidueBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CarryModel.FanoInequality](FanoInequality.lean) · [CarryModel.Cone](Cone.lean) · [JetTheory.BlockGradings](../../JetTheory/BlockGradings.lean) · [Transfer.ResidueBound](../Transfer/ResidueBound.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 1 | [CarryModel/FanoInequality](FanoInequality.lean) → [Lifts/ExistsPeriodic](../../../NumberFields/HeightInequalities/Lifts/ExistsPeriodic.lean) |
 | Transfer | 1 | [CarryModel/Cone](Cone.lean) → [Transfer/ResidueBound](../Transfer/ResidueBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

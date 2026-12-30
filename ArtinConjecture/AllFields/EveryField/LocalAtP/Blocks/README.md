@@ -16,17 +16,44 @@ One exit from this directory is [Induction](Induction.lean), imported by [EveryF
 
 [Blocks/Induction](Induction.lean) → [LocalAtP/BlockInduction](../BlockInduction.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L256) at line 256
+## Statement of `sh_id`
 
-~~~lean
-theorem uniq (bd : ∀ a : O, ‖algebraMap O C a‖ ≤ 1) (χ : DetChar O D) {z : 𝔹 O D →ₐ[O] N.Λ} (ge : genericBlockIdeal O D ≤ RingHom.ker z)
-~~~
+In this directory, [Blocks.Solutions](Solutions.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Solutions.lean](Solutions.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem exists_sol (sp : RealPair.Space D.F (RealPair.Sols S D.F · · z)) (t : ∀ j, (locAt z).t j ≠ 0) (y : Tay E (𝔹 O D) R) (pt : y.pt = z.comp (blockP O D _ 0))
-~~~
+$$
+( \mathsf{sh} \thinspace 0 : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathsf{Fin} \thinspace ( n + 1 ) ) = \mathsf{id}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sh_id :
+    (sh 0 : Fin (n + 1) → Fin (n + 1)) = id
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetLifting"]
+    m1["Solutions"]
+    m2["GenericArcClosure"]
+    m3["GenericBlock"]
+    m4["NearRatio"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.JetLifting](JetLifting.lean) · [Blocks.Solutions](Solutions.lean) · [RealPair.GenericArcClosure](../RealPair/GenericArcClosure.lean) · [RealPair.GenericBlock](../RealPair/GenericBlock.lean) · [LocalAtP.NearRatio](../NearRatio.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockInduction.lean | 1 | [Blocks/Induction](Induction.lean) → [LocalAtP/BlockInduction](../BlockInduction.lean) |
 | NearRatio.lean | 1 | [Blocks/Solutions](Solutions.lean) → [LocalAtP/NearRatio](../NearRatio.lean) |
 | RealPair | 1 | [Blocks/JetLifting](JetLifting.lean) → [RealPair/GenericParallelBlock](../RealPair/GenericParallelBlock.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

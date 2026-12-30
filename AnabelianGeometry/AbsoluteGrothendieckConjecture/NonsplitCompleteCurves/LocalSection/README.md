@@ -16,17 +16,54 @@ One exit from this directory is [CrossedProductMap](CrossedProductMap.lean), imp
 
 [LocalSection/CrossedProductMap](CrossedProductMap.lean) → [CrossedProducts/Existence](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Existence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CrossedProductMap.lean](CrossedProductMap.lean#L32) at line 32
+## Statement of `continuous_galois_subgroup_inclusion`
 
-~~~lean
-theorem lc_cross (π : E →* Γ) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) (hπ : Continuous π)
-~~~
+In this directory, [LocalSection.CrossedProductOfSetSection](CrossedProductOfSetSection.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaWeights.lean](InertiaWeights.lean#L30) at line 30
+- $\lbrace \mathsf{G3} \thinspace \Gamma : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) \rbrace$
 
-~~~lean
-theorem weights_zero_one_of_inertia_section (hp : p ≠ 2) (π : E →* Γ) (G3 : Subgroup (padicAbsGaloisGroup p)) (hG3 : IsOpen (G3 : Set (padicAbsGaloisGroup p)))
-~~~
+- $( \mathsf{h3} : \mathsf{G3} \le \Gamma )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathsf{Subgroup} . \mathsf{inclusion} \thinspace \mathsf{h3} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_galois_subgroup_inclusion
+    {G3 Γ : Subgroup (padicAbsGaloisGroup p)}
+    (h3 : G3 ≤ Γ) :
+    Continuous (Subgroup.inclusion h3)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaHypotheses"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Nonsplit<br/>CompleteCurves.LocalSection.CrossedProductOfSetSection"]
+    m2["CrossedProducts"]
+    m3["CrossedProductMap"]
+    m4["SetSection"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Nonsplit<br/>CompleteCurves.LocalSection.CrossedProductOfSetSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalSection.InertiaHypotheses](InertiaHypotheses.lean) · [LocalSection.CrossedProductOfSetSection](CrossedProductOfSetSection.lean) · [NonsplitCompleteCurves.CrossedProducts](../CrossedProducts.lean) · [LocalSection.CrossedProductMap](CrossedProductMap.lean) · [CrossedProducts.SetSection](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/SetSection.lean) · [LocalSection.CrossedProductOfSetSection](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/LocalSection/CrossedProductOfSetSection.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [LocalSection/InertiaWeights](InertiaWeights.lean) → [LocalSection/InertiaWeights](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NonsplitCompleteCurves/LocalSection/InertiaWeights.lean) |
 | HomologyCharacter | 3 | [LocalSection/CrossedProductMap](CrossedProductMap.lean) → [CrossedProducts/Existence](../../HomologyCharacter/ClosedSurfaceGroups/CrossedProducts/Existence.lean) |
 | LocalTheorem.lean | 1 | [LocalSection/Main](Main.lean) → [NonsplitCompleteCurves/LocalTheorem](../LocalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

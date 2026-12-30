@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [SteinbergForms/L
 
 [LocalIdeals/Defs](Defs.lean) → [Lamination/Defs](../Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L67) at line 67
+## Statement of `mem_iff`
 
-~~~lean
-theorem only_mem_of_fine [OpensMeasurableSpace H] {M : L.Sub} (m : MeasurableSet Z) (h : ∀ᶠ Y in L.fine, Y.set ⊆ Z → L.only Y.set s ∈ M) : L.only Z s ∈ M := by
-~~~
+In this directory, [LocalIdeals.TaylorOneVariable](TaylorOneVariable.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangleEdges.lean](TriangleEdges.lean#L75) at line 75
+- $( e : L . \mathsf{only} . \mathsf{univ} \thinspace s = s )$
 
-~~~lean
-theorem IsForest.exists_grid [Fintype V] [DecidableEq V] {e f : Edge V} (h : IsForest ![e, f]) (L : Cuts K (V → Hs₂) (V → LeafGroup)) (δ ε) {η} (o : 0 < η) (t : Width) :
-~~~
+The conclusion is
+
+$$
+s \in L . \mathsf{vanishTo} \thinspace \theta \thinspace t \leftrightarrow S . \mathsf{along} \thinspace L \thinspace \varphi \thinspace t \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (e : L.only .univ s = s) :
+    s ∈ L.vanishTo θ t ↔ S.along L φ t s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TaylorOneVariable"]
+    m2["TaylorAlongGraph"]
+    m3["PowerOfIdealSum"]
+    m4["MonomialIdeals"]
+    m5["CellKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalIdeals.Defs](Defs.lean) · [LocalIdeals.TaylorOneVariable](TaylorOneVariable.lean) · [Ordinary.TaylorAlongGraph](../../../SteinbergRankThree/Lamination/Ordinary/TaylorAlongGraph.lean) · [LocalIdeals.PowerOfIdealSum](PowerOfIdealSum.lean) · [LocalIdeals.MonomialIdeals](MonomialIdeals.lean) · [Cells.CellKernels](../Cells/CellKernels.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonals | 2 | [LocalIdeals/TriangleEdges](TriangleEdges.lean) → [Diagonals/ThickEdgeKernels](../Diagonals/ThickEdgeKernels.lean) |
 | FactorTheorem | 2 | [LocalIdeals/PowerOfIdealSum](PowerOfIdealSum.lean) → [Tube/DiagonalIdealPower](../../FactorTheorem/Tube/DiagonalIdealPower.lean) |
 | Defs.lean | 1 | [LocalIdeals/Defs](Defs.lean) → [Lamination/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [HyperbolicArea](HyperbolicArea.lean), imported 
 
 [Uniformization/HyperbolicArea](HyperbolicArea.lean) → [SerreUniformity/SupremumAgainstMean](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/SupremumAgainstMean.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HyperbolicArea.lean](HyperbolicArea.lean#L96) at line 96
+## Statement of `exists_comp_eq`
 
-~~~lean
-theorem mul_volume_le_of_norm_lt {M θ : ℝ} (pos : 0 < θ) (lt_one : θ < 1)
-~~~
+In this directory, [Uniformization.Surface](Surface.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HalfPlane.lean](HalfPlane.lean#L439) at line 439
+- $\lbrace g : E \to T \rbrace$
 
-~~~lean
-theorem isGeneratedWithin_deckGroup (hp : (deckGroup p).HasWidthOneCusp) {R : ℝ}
-~~~
+- $( \mathsf{hg} : \mathsf{MDiff} \thinspace g )$
+
+- $( \mathsf{mem} : \forall x , g \thinspace x \in \mathsf{range} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists \varphi : E \to S , \mathsf{MDiff} \thinspace \varphi \land \forall x , f \thinspace ( \varphi \thinspace x ) = g \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_comp_eq
+    {g : E → T}
+    (hg : MDiff g)
+    (mem : ∀ x, g x ∈ range f) :
+    ∃ φ : E → S, MDiff φ ∧ ∀ x, f (φ x) = g x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Univalent"]
+    m1["Surface"]
+    m2["ProperCovering"]
+    m3["HalfPlane"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Uniformization.Univalent](Univalent.lean) · [Uniformization.Surface](Surface.lean) · [Topology.ProperCovering](../../Topology/ProperCovering.lean) · [Uniformization.HalfPlane](HalfPlane.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 1 | [Uniformization/HyperbolicArea](HyperbolicArea.lean) → [SerreUniformity/SupremumAgainstMean](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/SupremumAgainstMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,70 @@ One exit from this directory is [Representatives](Representatives.lean), importe
 
 [DoubleCosets/Representatives](Representatives.lean) → [Count/OperatorExistence](../../RankInduction/AutomorphicCount/Count/OperatorExistence.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Representatives.lean](Representatives.lean#L6) at line 6
+## Statement of `reps_exist`
 
-~~~lean
-theorem reps_exist {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (K : Subgroup G)
-~~~
+In this directory, [DoubleCosets.Representatives](Representatives.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace G : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $[ \mathbf{N2} \thinspace G ]$
+
+- $( K : \mathsf{Subgroup} \thinspace G )$
+
+- $( \mathsf{hKc} : \mathsf{IsCompact} \thinspace ( K : \mathsf{Set} \thinspace G ) )$
+
+- $( \mathsf{hKo} : \mathsf{IsOpen} \thinspace ( K : \mathsf{Set} \thinspace G ) )$
+
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`, $\mathbf{N3}$ denotes `DefiniteUnitaryGroup`.
+
+The conclusion is
+
+$$
+\exists J : \mathsf{Finset} \thinspace G , \mathbf{N3} . \mathsf{IsReps} \thinspace K \thinspace g \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reps_exist
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    [IsTopologicalGroup G]
+    (K : Subgroup G)
+    (hKc : IsCompact (K : Set G))
+    (hKo : IsOpen (K : Set G))
+    (g : G) :
+    ∃ J : Finset G, DefiniteUnitaryGroup.IsReps K g J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Representatives"]
+    m2["OperatorExistence"]
+    m3["IndexBoundAssembly"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnitaryGroupCount.Main](../../../GaloisFields/AutomorphicForms/UnitaryGroupCount/Main.lean) · [DoubleCosets.Representatives](Representatives.lean) · [Count.OperatorExistence](../../RankInduction/AutomorphicCount/Count/OperatorExistence.lean) · [Count.IndexBoundAssembly](../../RankInduction/AutomorphicCount/Count/IndexBoundAssembly.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -45,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DoubleCosets/Representatives](Representatives.lean) → [Count/OperatorExistence](../../RankInduction/AutomorphicCount/Count/OperatorExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

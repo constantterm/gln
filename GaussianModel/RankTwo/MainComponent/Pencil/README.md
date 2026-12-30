@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/MainComp
 
 [Pencil/Main](Main.lean) → [MainComponent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `exists_round`
 
-~~~lean
-theorem Column.large {X : I → Samp K P} {A n} (h : 𝓢.Rect 𝒰 X A 0) (A0 : 0 < A) (n0 : 0 < n) : ∀ᶠ i in 𝒰, n * 𝓢.w (X i).rank ≤ (X i).size := by
-~~~
+In this directory, [Pencil.HallCondition](HallCondition.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HallCondition.lean](HallCondition.lean#L73) at line 73
+- $\lbrace \rho : \mathsf{Axis} \rbrace$
 
-~~~lean
-theorem hall_condition (det : 𝓢.grids.swap.Determined 𝒰 N N.lat Θ d) (eN : 𝓢.Even N.familySample) (hV : 𝓢.Rect 𝒰 V.familySample A 0) (cS : ∀ i, (S i).Countable)
-~~~
+- $( \mathsf{fine} : \rho . \varepsilon \le \eta )$
+
+- $( h : 0 \le d )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , d \le p \cdot \rho . \varepsilon \land p \cdot \rho . \varepsilon \le d + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_round
+    {ρ : Axis}
+    (fine : ρ.ε ≤ η)
+    (h : 0 ≤ d) :
+    ∃ p : ℕ, d ≤ p * ρ.ε ∧ p * ρ.ε ≤ d + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RandomColumn"]
+    m1["HallCondition"]
+    m2["Copies"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Pencil.RandomColumn](RandomColumn.lean) · [Pencil.HallCondition](HallCondition.lean) · [Basic.Copies](../Basic/Copies.lean) · [Pencil.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Pencil/Main](Main.lean) → [MainComponent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

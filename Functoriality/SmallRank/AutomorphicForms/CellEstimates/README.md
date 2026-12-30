@@ -16,17 +16,52 @@ One exit from this directory is [GaussExpansion](GaussExpansion.lean), imported 
 
 [CellEstimates/GaussExpansion](GaussExpansion.lean) → [PoincareSeries/GaussIntegral](../PoincareSeries/GaussIntegral.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussExpansion.lean](GaussExpansion.lean#L1032) at line 1032
+## Statement of `majorant_exists_uncurry`
 
-~~~lean
-theorem stT : StT := by
-~~~
+In this directory, [CellEstimates.Majorant](Majorant.lean#L555) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SUnitCharacters.lean](SUnitCharacters.lean#L536) at line 536
+- $\lbrace \iota \thinspace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem denseRange_emb [IsTotallyReal F] (S : Finset (FinitePrime F)) (n : ℕ) :
-~~~
+- $( g : \iota \to \kappa \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists w : \iota \times \kappa \to \mathbb{R} , \forall L \thinspace y , w \thinspace ( L , y ) = g \thinspace L \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem majorant_exists_uncurry
+    {ι κ : Type}
+    (g : ι → κ → ℝ) :
+    ∃ w : ι × κ → ℝ, ∀ L y, w (L, y) = g L y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussExpansion"]
+    m1["Majorant"]
+    m2["AdelicModel"]
+    m3["Main"]
+    m4["Northcott"]
+    m5["IntegralSumExchange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CellEstimates.GaussExpansion](GaussExpansion.lean) · [CellEstimates.Majorant](Majorant.lean) · [WeilRepresentation.AdelicModel](../WeilRepresentation/AdelicModel.lean) · [CellEstimates.Main](Main.lean) · [UnitaryConverse.Northcott](../../LFunctions/UnitaryConverse/Northcott.lean) · [SymplecticTransfer.IntegralSumExchange](../../Assembly/SymplecticTransfer/IntegralSumExchange.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [CellEstimates/DirichletApproximation](DirichletApproximation.lean) → [SymplecticTransfer/IntegralSumExchange](../../Assembly/SymplecticTransfer/IntegralSumExchange.lean) |
 | Adeles | 3 | [CellEstimates/DirichletApproximation](DirichletApproximation.lean) → [ReductionTheory/ClassGroupAndUnits](../../Adeles/ReductionTheory/ClassGroupAndUnits.lean) |
 | WeilRepresentation | 3 | [CellEstimates/SUnitCharacters](SUnitCharacters.lean) → [WeilRepresentation/PureTensorIntegrals](../WeilRepresentation/PureTensorIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

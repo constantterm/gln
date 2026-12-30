@@ -16,17 +16,47 @@ One exit from this directory is [HolomorphicIntegrals](HolomorphicIntegrals.lean
 
 [HolomorphicSections/HolomorphicIntegrals](HolomorphicIntegrals.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicIntegrals.lean](HolomorphicIntegrals.lean#L12) at line 12
+## Statement of `G_rec`
 
-~~~lean
-theorem main : St_hint := by
-~~~
+In this directory, [HolomorphicSections.ReciprocalGamma](ReciprocalGamma.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdentityTheorem.lean](IdentityTheorem.lean#L12) at line 12
+- $( u : \mathbb{C} )$
 
-~~~lean
-theorem main : LastRowNormIwasawa := by
-~~~
+The conclusion is
+
+$$
+G \thinspace u = u \cdot G \thinspace ( u + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma G_rec
+    (u : ℂ) :
+    G u = u * G (u + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleRootConstantBol"]
+    m1["ReciprocalGamma"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["SwapConstant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.SimpleRootConstantBol](../../../JacquetFunctionals/SimpleRootConstantBol.lean) · [HolomorphicSections.ReciprocalGamma](ReciprocalGamma.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Intertwining.SwapConstant](../Intertwining/SwapConstant.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 1 | [HolomorphicSections/ExponentLists](ExponentLists.lean) → [TriangularIntegrals/ExponentGap](../../ArchimedeanRankinSelberg/TriangularIntegrals/ExponentGap.lean) |
 | Restriction | 1 | [HolomorphicSections/HolomorphicFamilies](HolomorphicFamilies.lean) → [Restriction/LieDerivative](../Restriction/LieDerivative.lean) |
 | ShiftOperators | 1 | [HolomorphicSections/HolomorphicFamilies](HolomorphicFamilies.lean) → [ShiftOperators/OperatorBounds](../ShiftOperators/OperatorBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

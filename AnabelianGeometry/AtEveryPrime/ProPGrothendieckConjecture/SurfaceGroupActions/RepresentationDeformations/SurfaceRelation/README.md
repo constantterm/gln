@@ -16,17 +16,52 @@ One exit from this directory is [RegularRepresentation](RegularRepresentation.le
 
 [SurfaceRelation/RegularRepresentation](RegularRepresentation.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RegularRepresentation.lean](RegularRepresentation.lean#L82) at line 82
+## Statement of `families_from_generators_of_bounds_atEveryPrime`
 
-~~~lean
-theorem families_from_generators_of_bounds_atEveryPrime (an : LogarithmConvergenceBoundsAtEveryPrime) (r1 : R1) : FamiliesDerivationsFromGeneratorsAtEveryPrime :=
-~~~
+In this directory, [SurfaceRelation.RegularRepresentation](RegularRepresentation.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DerivationCriterion.lean](DerivationCriterion.lean#L13) at line 13
+- $( \mathsf{an} : \mathbf{N1} )$
 
-~~~lean
-theorem derivation_with_given_values_atEveryPrime : ForAllIntegralFamiliesAtEveryPrime fun p _ X σ n _ _ ρ => ∀ ξ : X.I → Matrix n n (PS p σ), (∃! D, DeAtEveryPrime ρ D ∧ D ∘ X.z = ξ) ↔
-~~~
+- $( \mathsf{r1} : \mathsf{R1} )$
+
+Here $\mathbf{N1}$ denotes `LogarithmConvergenceBoundsAtEveryPrime`, $\mathbf{N2}$ denotes `FamiliesDerivationsFromGeneratorsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem families_from_generators_of_bounds_atEveryPrime
+    (an : LogarithmConvergenceBoundsAtEveryPrime)
+    (r1 : R1) :
+    FamiliesDerivationsFromGeneratorsAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivationCriterion"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.SurfaceRelation.RegularRepresentation"]
+    m2["FunctionCoefficients"]
+    m3["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.SurfaceRelation.RegularRepresentation"]
+    m4["OpenImagePart01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SurfaceRelation.DerivationCriterion](DerivationCriterion.lean) · [SurfaceRelation.RegularRepresentation](RegularRepresentation.lean) · [PowerSeries.FunctionCoefficients](../PowerSeries/FunctionCoefficients.lean) · [SurfaceRelation.RegularRepresentation](../../../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/SurfaceRelation/RegularRepresentation.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [SurfaceRelation/RegularRepresentation](RegularRepresentation.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

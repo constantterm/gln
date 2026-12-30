@@ -16,17 +16,50 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Statements
 
 [RootNumber/Theorem](Theorem.lean) → [AllNumberFields/FromPotentialAutomorphy](../../Statements/AllNumberFields/FromPotentialAutomorphy.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L28) at line 28
+## Statement of `far`
 
-~~~lean
-theorem joinEqual_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinEqual :=
-~~~
+In this directory, [RootNumber.RationalFunctions](RationalFunctions.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologySignTheorem.lean](CohomologySignTheorem.lean#L4) at line 4
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem GeneralLinearForms.EpsilonFactors₂.joinSign : GeneralLinearForms.EpsilonFactors₂.JoinSign := GeneralLinearForms.EpsilonFactors₂.joinSign_of GeneralLinearForms.Link.V.holds GeneralLinearForms.Lin…
-~~~
+- $( \mathsf{hQ} : Q \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \sigma : \mathbb{R} , \forall s : \mathbb{C} , \sigma \lt s . \mathsf{re} \to Q . \mathsf{eval} \thinspace ( \mathsf{qs} \thinspace v \thinspace s ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem far
+    (v : Pl K)
+    (hQ : Q ≠ 0) :
+    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → Q.eval (qs v s) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["RationalFunctions"]
+    m2["LocalEquationUniqueness"]
+    m3["TwistedEquations"]
+    m4["IwahoriIntegrals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RootNumber.Steps](Steps.lean) · [RootNumber.RationalFunctions](RationalFunctions.lean) · [RootNumber.LocalEquationUniqueness](LocalEquationUniqueness.lean) · [RootNumber.TwistedEquations](TwistedEquations.lean) · [RootNumber.IwahoriIntegrals](IwahoriIntegrals.lean)
 
 ## Files here
 
@@ -88,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 3 | [RootNumber/IwahoriConstants](IwahoriConstants.lean) → [GodementJacquet/Steps](../GodementJacquet/Steps.lean) |
 | Conductor | 2 | [RootNumber/Steps](Steps.lean) → [Conductor/ArchimedeanConstant](../Conductor/ArchimedeanConstant.lean) |
 | RankinSelbergPairs | 1 | [RootNumber/DeepTwists](DeepTwists.lean) → [RankinSelbergPairs/Defs](../RankinSelbergPairs/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

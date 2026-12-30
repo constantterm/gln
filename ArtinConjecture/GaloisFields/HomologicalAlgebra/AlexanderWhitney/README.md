@@ -16,17 +16,57 @@ One exit from this directory is [Cone](Cone.lean), imported by [Topology/ConeHom
 
 [AlexanderWhitney/Cone](Cone.lean) → [ConeHomotopy/DualCapProduct](../../Topology/ConeHomotopy/DualCapProduct.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L110) at line 110
+## Statement of `hull_sub`
 
-~~~lean
-theorem pointwiseHomotopyOfConvex_holds : ArtinGalois.StokesWedgeAlexanderWhitney.PointwiseHomotopyOfConvex := by
-~~~
+In this directory, [AlexanderWhitney.WedgeProduct](WedgeProduct.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L4) at line 4
+- $\lbrace s : \mathsf{Set} \thinspace E \rbrace$
 
-~~~lean
-theorem ArtinGalois.StokesWedgeAlexanderWhitney.alexanderWhitneyConvexOfStokes_holds : ArtinGalois.StokesWedgeAlexanderWhitney.AlexanderWhitneyConvexOfStokes := by
-~~~
+- $( \mathsf{hc} : \mathsf{Convex} \thinspace \mathbb{R} \thinspace s )$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace m \to E \rbrace$
+
+- $( \mathsf{hy} : \forall i , y \thinspace i \in s )$
+
+The conclusion is
+
+$$
+\mathsf{convexHull} \thinspace \mathbb{R} \thinspace ( \mathsf{range} \thinspace y ) \subseteq s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hull_sub
+    {s : Set E}
+    (hc : Convex ℝ s)
+    {m : ℕ}
+    {y : Fin m → E}
+    (hy : ∀ i, y i ∈ s) :
+    convexHull ℝ (range y) ⊆ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneralForms"]
+    m1["WedgeProduct"]
+    m2["WedgeAndStokes"]
+    m3["Telescoping"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StokesOnSimplices.GeneralForms](../../Analysis/StokesOnSimplices/GeneralForms.lean) · [AlexanderWhitney.WedgeProduct](WedgeProduct.lean) · [DeRhamDuality.WedgeAndStokes](../../Statements/DeRhamDuality/WedgeAndStokes.lean) · [AlexanderWhitney.Telescoping](Telescoping.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [AlexanderWhitney/Cone](Cone.lean) → [LocallySymmetricSpaces/PointHomotopy](../../Assembly/LocallySymmetricSpaces/PointHomotopy.lean) |
 | Topology | 2 | [AlexanderWhitney/Cone](Cone.lean) → [ConeHomotopy/DualCapProduct](../../Topology/ConeHomotopy/DualCapProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

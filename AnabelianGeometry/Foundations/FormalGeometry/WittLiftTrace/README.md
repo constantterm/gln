@@ -16,17 +16,49 @@ One exit from this directory is [FrobeniusPermutation](FrobeniusPermutation.lean
 
 [WittLiftTrace/FrobeniusPermutation](FrobeniusPermutation.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusPermutation.lean](FrobeniusPermutation.lean#L12) at line 12
+## Statement of `wordDigitValue_nil`
 
-~~~lean
-theorem frobPerm_holds : PadicSections.G.GeoOfTrS.FrobPerm := by
-~~~
+In this directory, [WittLiftTrace.RepeatedWords](RepeatedWords.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L16) at line 16
+- $( i : I )$
 
-~~~lean
-theorem geooftr_of (hA : WittFunctionFieldModel.GeoOfAx) (hT : GeoOfTrS.TrPts) (hF : GeoOfTrS.FrobPerm)
-~~~
+Here $\mathbf{N1}$ denotes `ModelConstruction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{xw} \thinspace ( [ ] : \mathsf{List} \thinspace ( I \to \mathsf{Fin} \thinspace q ) ) \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordDigitValue_nil
+    (i : I) :
+    ModelConstruction.xw ([] : List (I → Fin q)) i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RepeatedWords"]
+    m2["ResidueSums"]
+    m3["Reduction"]
+    m4["TraceOverPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittLiftTrace.Statements](Statements.lean) · [WittLiftTrace.RepeatedWords](RepeatedWords.lean) · [WittLiftTrace.ResidueSums](ResidueSums.lean) · [WittLiftTrace.Reduction](Reduction.lean) · [WittLiftTrace.TraceOverPoints](TraceOverPoints.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [WittLiftTrace/FrobeniusPermutation](FrobeniusPermutation.lean) → [FrobeniusModels/FromHypotheses](../../Assembly/FrobeniusModels/FromHypotheses.lean) |
 | LocalFields | 3 | [WittLiftTrace/FibreStatements](FibreStatements.lean) → [TeichmullerRoots/Powers](../../LocalFields/TeichmullerRoots/Powers.lean) |
 | TraceFormula | 1 | [WittLiftTrace/EtaleFibreStatements](EtaleFibreStatements.lean) → [FibreTrace/FixedPointTrace](../../TraceFormula/FibreTrace/FixedPointTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

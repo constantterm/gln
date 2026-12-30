@@ -16,17 +16,54 @@ One exit from this directory is [OneFactor](OneFactor.lean), imported by [Assemb
 
 [NewtonHodge/OneFactor](OneFactor.lean) → [Reciprocity/LocalGlobalAtP02](../../Assembly/Reciprocity/LocalGlobalAtP02.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneFactor.lean](OneFactor.lean#L527) at line 527
+## Statement of `borel₂`
 
-~~~lean
-theorem nh0 : NewtonAboveHodge₂ := newtonHodgeImplication_holds locM locF glue slope_holds₂
-~~~
+In this directory, [NewtonHodge.OneFactor](OneFactor.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenbasisMinors.lean](EigenbasisMinors.lean#L47) at line 47
+- $( b : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem minor_phi {N : ℕ} (d : GL (Fin N) (TT p)) (b : Fin N → Qp p)
-~~~
+- $( \mathsf{hb} : b . \mathsf{val} . \mathbf{N1} \thinspace \mathsf{id} )$
+
+Here $\mathbf{N1}$ denotes `BlockTriangular`.
+
+The conclusion is
+
+$$
+\exists x , b = \mathsf{dgG} \thinspace b \thinspace \mathsf{hb} \cdot \mathsf{cjW} \thinspace ( \mathsf{nbG} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem borel₂
+    (b : GL (Fin n) ℂ)
+    (hb : b.val.BlockTriangular id) :
+    ∃ x, b = dgG b hb * cjW (nbG x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["OneFactor"]
+    m2["MemLp"]
+    m3["BaseChangeIdentity"]
+    m4["LocalGlobalAtP02"]
+    m5["ListWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Polarisable.Main](../../../../Functoriality/SmallRank/GaloisRepresentations/Polarisable/Main.lean) · [NewtonHodge.OneFactor](OneFactor.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../../../Functoriality/SmallRank/Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) · [Reciprocity.LocalGlobalAtP02](../../Assembly/Reciprocity/LocalGlobalAtP02.lean) · [CuspidalCohomology.ListWeight](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/CuspidalCohomology/ListWeight.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactWeights | 3 | [NewtonHodge/EigenbasisMinors](EigenbasisMinors.lean) → [ExactWeights/AllPlaces](../ExactWeights/AllPlaces.lean) |
 | ArtinConjecture | 1 | [NewtonHodge/OneFactor](OneFactor.lean) → [CuspidalCohomology/ListWeight](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/CuspidalCohomology/ListWeight.lean) |
 | AutomorphicForms | 1 | [NewtonHodge/OneFactor](OneFactor.lean) → [IwahoriLevel/TwistingCharacter](../../AutomorphicForms/IwahoriLevel/TwistingCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

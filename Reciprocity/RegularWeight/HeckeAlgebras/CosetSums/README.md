@@ -16,17 +16,47 @@ One exit from this directory is [RightCosetRepresentatives](RightCosetRepresenta
 
 [CosetSums/RightCosetRepresentatives](RightCosetRepresentatives.lean) → [SiegelParabolic/KernelMaps](../../AutomorphicForms/SiegelParabolic/KernelMaps.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RightCosetRepresentatives.lean](RightCosetRepresentatives.lean#L804) at line 804
+## Statement of `coeffAdj_eventually_zero`
 
-~~~lean
-theorem kUni_int (R₀ : Subring R) (hs : ∀ a ∈ R₀, star a ∈ R₀) (x y u v : Matrix (Fin r) (Fin r) R)
-~~~
+In this directory, [CosetSums.TranslatesAndDiamonds](TranslatesAndDiamonds.lean#L770) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwahoriBernsteinCommutation.lean](IwahoriBernsteinCommutation.lean#L228) at line 228
+- $( M : \mathsf{Matrix} \thinspace n \thinspace n \thinspace R )$
 
-~~~lean
-theorem gFun_hom_eq_gFun_precomp {Z₁ : Type} [MulAction (hU l S Jt) Z₁] [MulAction (siegel L) Z₁] {b : OpenSiegelOrbit (hU l S Jt) → Z₁}
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{L0} , \forall k \ge \mathsf{L0} , \mathsf{coeffAdj} \thinspace M \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffAdj_eventually_zero
+    (M : Matrix n n R) :
+    ∃ L0, ∀ k ≥ L0, coeffAdj M k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientAnnihilator"]
+    m1["TranslatesAndDiamonds"]
+    m2["RightTranslation<br/>Congruences"]
+    m3["BorderedDeterminant"]
+    m4["DivisibilityFromNorms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WeightedShifting.CoefficientAnnihilator](../../HomologicalAlgebra/WeightedShifting/CoefficientAnnihilator.lean) · [CosetSums.TranslatesAndDiamonds](TranslatesAndDiamonds.lean) · [IwahoriBruhat.RightTranslationCongruences](../IwahoriBruhat/RightTranslationCongruences.lean) · [TraceLimits.BorderedDeterminant](../../GaloisRepresentations/TraceLimits/BorderedDeterminant.lean) · [TraceLimits.DivisibilityFromNorms](../../GaloisRepresentations/TraceLimits/DivisibilityFromNorms.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologicalAlgebra | 2 | [CosetSums/IwahoriBernsteinCommutation](IwahoriBernsteinCommutation.lean) → [CochainTowers/LatticeAndUnipotentPowers](../../HomologicalAlgebra/CochainTowers/LatticeAndUnipotentPowers.lean) |
 | PadicGroups | 2 | [CosetSums/GroupRingQuotient](GroupRingQuotient.lean) → [Parahorics/OpenParahoric](../../PadicGroups/Parahorics/OpenParahoric.lean) |
 | Assembly | 1 | [CosetSums/MultisetOperators](MultisetOperators.lean) → [LocalGlobalCompatibility/AnnihilationFromShifting](../../Assembly/LocalGlobalCompatibility/AnnihilationFromShifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

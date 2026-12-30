@@ -16,17 +16,50 @@ One exit from this directory is [DoubleCovers](DoubleCovers.lean), imported by [
 
 [Torelli/DoubleCovers](DoubleCovers.lean) → [LocalBigMonodromy/Torelli](../Torelli.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DoubleCovers.lean](DoubleCovers.lean#L127) at line 127
+## Statement of `comp_eq_iff`
 
-~~~lean
-theorem eventually_fixesCohomology (tate : AxSenTate p) (le : W ≤ V) (index : W.toSubgroup.relIndex V.toSubgroup = 2)
-~~~
+In this directory, [Torelli.GaloisActionOnHomology](GaloisActionOnHomology.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnHomology.lean](GaloisActionOnHomology.lean#L124) at line 124
+- $( h : \mathsf{IsCharacter} \thinspace M \thinspace \beta )$
 
-~~~lean
-theorem isHodgeTateGerm (tate : AxSenTate p) : IsHodgeTateGerm (galoisHomologyMatrix Y e b) := by
-~~~
+- $( h^{\prime} : \mathsf{IsCharacter} \thinspace M \thinspace \beta^{\prime} )$
+
+The conclusion is
+
+$$
+\beta \thinspace \circ e = \beta^{\prime} \thinspace \circ e \leftrightarrow \forall y \in M , \beta \thinspace y = \beta^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_eq_iff
+    (h : IsCharacter M β)
+    (h' : IsCharacter M β') :
+    β ∘ e = β' ∘ e ↔ ∀ y ∈ M, β y = β' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateWeightZero<br/>Subrepresentations"]
+    m1["GaloisActionOnHomology"]
+    m2["Mochizuki"]
+    m3["HodgeTateDecomposition"]
+    m4["DoubleCovers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Torelli.HodgeTateWeightZeroSubrepresentations](HodgeTateWeightZeroSubrepresentations.lean) · [Torelli.GaloisActionOnHomology](GaloisActionOnHomology.lean) · [Torelli.Mochizuki](Mochizuki.lean) · [LocalBigMonodromy.HodgeTateDecomposition](../HodgeTateDecomposition.lean) · [Torelli.DoubleCovers](DoubleCovers.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Torelli.lean | 1 | [Torelli/DoubleCovers](DoubleCovers.lean) → [LocalBigMonodromy/Torelli](../Torelli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

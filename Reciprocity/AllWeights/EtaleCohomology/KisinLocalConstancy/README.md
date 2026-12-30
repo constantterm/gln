@@ -16,17 +16,49 @@ One exit from this directory is [IntegralCohomologyFunctor](IntegralCohomologyFu
 
 [KisinLocalConstancy/IntegralCohomologyFunctor](IntegralCohomologyFunctor.lean) → [Chow/DegreeZeroCorrespondences](../../../../Results/Clauses/Motives/Chow/DegreeZeroCorrespondences.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralCohomologyFunctor.lean](IntegralCohomologyFunctor.lean#L116) at line 116
+## Statement of `exists_valuationSubring_over`
 
-~~~lean
-theorem exists_iso {g : Y ⟶ X} {f' : Y ⟶ Spec (.of B)} (square : IsPullback g f' f (spectrumMap₂ a)) {φ : B →+* B'} (comp : φ.comp a = a') :
-~~~
+In this directory, [KisinLocalConstancy.ChevalleyExtension](ChevalleyExtension.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Correspondence.lean](Correspondence.lean#L44) at line 44
+- $( V : \mathbf{N1} \thinspace M )$
 
-~~~lean
-theorem exists_corresponds {p ℓ : ℕ} [Fact p.Prime] [Fact ℓ.Prime] (ne : ℓ ≠ p) {F : IntermediateField ℚ_[p] (PadicAlgCl p)}
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists O : \mathbf{N1} \thinspace \Omega , O . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace M \thinspace \Omega ) = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_over
+    (V : ValuationSubring M) :
+    ∃ O : ValuationSubring Ω, O.comap (algebraMap M Ω) = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ChevalleyExtension"]
+    m2["Specialisation"]
+    m3["Main"]
+    m4["FamilyLocalSystem"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [KisinLocalConstancy.ChevalleyExtension](ChevalleyExtension.lean) · [KisinLocalConstancy.Specialisation](Specialisation.lean) · [Conditional.Main](../../../FontaineMazur/Automorphy/Conditional/Main.lean) · [LocalConstancy.FamilyLocalSystem](../../PadicHodgeTheory/LocalConstancy/FamilyLocalSystem.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 9 | [KisinLocalConstancy/IntegralCohomologyFunctor](IntegralCohomologyFunctor.lean) → [PeriodSheaf/DualGysinClasses](../../PadicHodgeTheory/PeriodSheaf/DualGysinClasses.lean) |
 | WeightMonodromy | 3 | [KisinLocalConstancy/IntegralCohomologyFunctor](IntegralCohomologyFunctor.lean) → [WeightMonodromy/FinitenessContinuity](../WeightMonodromy/FinitenessContinuity.lean) |
 | DelignePurity | 2 | [KisinLocalConstancy/IntegralCohomologyFunctor](IntegralCohomologyFunctor.lean) → [DelignePurity/Kunneth](../DelignePurity/Kunneth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

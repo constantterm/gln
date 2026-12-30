@@ -16,17 +16,47 @@ One exit from this directory is [Theta](Theta.lean), imported by [EveryField/Par
 
 [MainConjecture/Theta](Theta.lean) → [ParallelLoci/ChoiceExistence](../ParallelLoci/ChoiceExistence.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theta.lean](Theta.lean#L43) at line 43
+## Statement of `FromEdge.isForm_iff`
 
-~~~lean
-theorem down_eq {Θ} (h : 𝔬.patchedTheta.IsSys 𝔣 θ Θ) {x : MatRep F.G (Fin (n + 1)) R} (hx : ∀ v ∉ S.primes, (eig 𝔣 g).hecke v = (x (frob v)).charpolyRev)
-~~~
+In this directory, [MainConjecture.PositionPart01](PositionPart01.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ring.lean](Ring.lean#L55) at line 55
+- $( k : \mathsf{IsPos} \thinspace t \thinspace j \thinspace f \thinspace r \thinspace c )$
 
-~~~lean
-theorem evalLevel_measureNorm_eq_prod {C I : Type} [CommRing C] [IsDomain C] [Fintype I] (a : A →+* C) {V : OpenSubgroup G} {χ : G →* Cˣ} (hχ) {ξ : I → G →* Cˣ}
-~~~
+The conclusion is
+
+$$
+\mathsf{IsForm} \thinspace t \thinspace j \thinspace f \thinspace r \thinspace d \leftrightarrow \mathsf{Spanned} \thinspace f \thinspace r \thinspace c \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FromEdge.isForm_iff
+    (k : IsPos t j f r c) :
+    IsForm t j f r d ↔ Spanned f r c d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["PositionPart01"]
+    m2["Position"]
+    m3["PointsAndMoments"]
+    m4["LocalForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pole.Rows](Pole/Rows.lean) · [MainConjecture.PositionPart01](PositionPart01.lean) · [MainConjecture.Position](Position.lean) · [Monodromy.PointsAndMoments](../../Monodromy/PointsAndMoments.lean) · [Transfer.LocalForms](Transfer/LocalForms.lean)
 
 ## Subdirectories
 
@@ -139,5 +169,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 48 | [Determinant/Primitive](Determinant/Primitive.lean) → [TrivialZeros/OrdinaryZero](../Automorphy/TrivialZeros/OrdinaryZero.lean) |
 | RankInduction | 47 | [MainConjecture/DualDefs](DualDefs.lean) → [Purity/ZetaAlphabetDefs](../RankInduction/Purity/ZetaAlphabetDefs.lean) |
 | Companions | 24 | [Core/Point](Core/Point.lean) → [Companions/ParallelLocus](../Companions/ParallelLocus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

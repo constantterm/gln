@@ -16,17 +16,45 @@ One exit from this directory is [SourceOrders](SourceOrders.lean), imported by [
 
 [Smoothing/SourceOrders](SourceOrders.lean) → [Projector/SourceDifferentials](../../MainTheorem/Tempered/Projector/SourceDifferentials.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SourceOrders.lean](SourceOrders.lean#L222) at line 222
+## Statement of `Deg.taylor`
 
-~~~lean
-theorem source_order {k : ℕ} {ht : Point (k + 2) → ℝ} {W : κ → Forms (k + 2)} (t : W ∈ tame ht κ) (s : ∀ i, Capelli.Slides (W i))
-~~~
+In this directory, [Smoothing.NewtonOperatorOrders](NewtonOperatorOrders.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L256) at line 256
+- $( b : \mathsf{Deg} \thinspace d \thinspace B )$
 
-~~~lean
-theorem on_graph [NeZero n] (π : SmoothingParameters) (f : Weights n) {b} (z : b ≠ 0) (j) :
-~~~
+The conclusion is
+
+$$
+\exists T , \mathsf{Pol} \thinspace d \thinspace T \land \forall v , \mathsf{move} \thinspace ( - v ) \cdot B \cdot \mathsf{move} \thinspace v = T \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Deg.taylor
+    (b : Deg d B) :
+    ∃ T, Pol d T ∧ ∀ v, move (-v) * B * move v = T v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialOrders"]
+    m1["NewtonOperatorOrders"]
+    m2["SmoothedCoefficients"]
+    m3["PhaseWeights"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Smoothing.DifferentialOrders](DifferentialOrders.lean) · [Smoothing.NewtonOperatorOrders](NewtonOperatorOrders.lean) · [Smoothing.SmoothedCoefficients](SmoothedCoefficients.lean) · [Projector.PhaseWeights](../../MainTheorem/Tempered/Projector/PhaseWeights.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 5 | [Smoothing/SourceOrders](SourceOrders.lean) → [Projector/SourceDifferentials](../../MainTheorem/Tempered/Projector/SourceDifferentials.lean) |
 | CuspFormClass | 2 | [Smoothing/CartanBound](CartanBound.lean) → [HarishChandra/Main](../CuspFormClass/Resonant/HarishChandra/Main.lean) |
 | Polarisation | 2 | [Smoothing/Main](Main.lean) → [Polarisation/NaturalFrameTails](../Polarisation/NaturalFrameTails.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

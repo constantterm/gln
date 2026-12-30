@@ -16,17 +16,48 @@ One exit from this directory is [Lemmas/Part25](Lemmas/Part25.lean), imported by
 
 [Lemmas/Part25](Lemmas/Part25.lean) → [LemmasPart03/Part05](../../Monodromy/LemmasPart03/Part05.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part25.lean](Lemmas/Part25.lean#L15) at line 15
+## Statement of `mem_procyclic_iff_apply_mem`
 
-~~~lean
-theorem irreducibleMotivesGiveCurve_of_proTwoSections (di : CurveAtEachPlace.CurveOrPreservedClass) (cn : ThirdMarkedMotiveStatement) (g1 : G1) (gc : CurveAtEachPlace.GraphOfClosedGroup) (ne : Irreducib…
-~~~
+In this directory, [Part23.Part09](Part09.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part40.lean](Part40.lean#L136) at line 136
+- $( e : E )$
 
-~~~lean
-theorem tt_of : TT := tt_holds
-~~~
+- $( y \thinspace d : Q )$
+
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace y \leftrightarrow \kappa \thinspace e \thinspace d \in \mathsf{Cyc} \thinspace ( \kappa \thinspace e \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_iff_apply_mem
+    (e : E)
+    (y d : Q) :
+    d ∈ Cyc y ↔ κ e d ∈ Cyc (κ e y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part09"]
+    m1["Part23.Part09"]
+    m2["VertexGroupNormalizer"]
+    m3["Part13"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.Part09](../Statements/Part09.lean) · [Part23.Part09](Part09.lean) · [GraphsOfGroups.VertexGroupNormalizer](../../MarkedGroups/GraphsOfGroups/VertexGroupNormalizer.lean) · [Part23.Part13](Part13.lean)
 
 ## Subdirectories
 
@@ -110,5 +141,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 2 | [Part23/Part32](Part32.lean) → [LevelQuotients/TorsionInMarks](../../InfiniteGeometricImage/LevelQuotients/TorsionInMarks.lean) |
 | Monodromy | 2 | [Lemmas/Part25](Lemmas/Part25.lean) → [LemmasPart03/Part05](../../Monodromy/LemmasPart03/Part05.lean) |
 | Part24 | 2 | [Part23/Part10](Part10.lean) → [Part24/Part07](../Part24/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

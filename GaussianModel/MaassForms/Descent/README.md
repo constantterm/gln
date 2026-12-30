@@ -16,17 +16,52 @@ One exit from this directory is [Limit/Rigidity](Limit/Rigidity.lean), imported 
 
 [Limit/Rigidity](Limit/Rigidity.lean) → [Base/SpanningFrames](../../AllRanks/Base/SpanningFrames.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Limit/Rigidity.lean](Limit/Rigidity.lean#L148) at line 148
+## Statement of `van_triangle`
 
-~~~lean
-theorem rigid (f : Surjective π) (m : T ∈ C.frames) (w : 0 < T.width) (j : SitedFieldEmbedding k Ω) (s : Finset I) (p : 0 < δ) : ∃ s', ∃ δ' > 0,
-~~~
+In this directory, [Descent.Vanishing](Vanishing.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameElements/Oscillation.lean](TameElements/Oscillation.lean#L188) at line 188
+- $( h : \mathsf{IsIdeal} \thinspace J )$
 
-~~~lean
-protected theorem tr (g : G) : Equicontinuous v fun n => v.tr g (A n) := (equicontinuous_iff fun n => v.subbundle_translate g (a n)).2 fun ε p => by
-~~~
+- $( K \thinspace B \thinspace A : \Omega . \mathsf{Sub} \thinspace \iota )$
+
+The conclusion is
+
+$$
+\mathsf{van} \thinspace J \thinspace K \thinspace A \le \mathsf{van} \thinspace J \thinspace K \thinspace B + \mathsf{van} \thinspace J \thinspace B \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_triangle
+    (h : IsIdeal J)
+    (K B A : Ω.Sub ι) :
+    van J K A ≤ van J K B + van J B A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent.Basic"]
+    m1["Vanishing"]
+    m2["Places.Basic"]
+    m3["FactorRemoval"]
+    m4["SymmetryInvariance"]
+    m5["Lengths"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.Basic](Basic.lean) · [Descent.Vanishing](Vanishing.lean) · [Places.Basic](../../Foundations/Places/Basic.lean) · [CompleteSystems.FactorRemoval](CompleteSystems/FactorRemoval.lean) · [Descent.SymmetryInvariance](SymmetryInvariance.lean) · [SystemsAndFrames.Lengths](SystemsAndFrames/Lengths.lean)
 
 ## Subdirectories
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Line | 2 | [Descent/AlgebraicFamilies](AlgebraicFamilies.lean) → [Line/Defs](../Line/Defs.lean) |
 | RankTwo | 2 | [Descent/GeneralPosition](GeneralPosition.lean) → [Matching/TripodCloseness](../../RankTwo/SecondReduction/PascalLine/Matching/TripodCloseness.lean) |
 | FormsAsCovers | 1 | [Limit/Rigidity](Limit/Rigidity.lean) → [Equation/Local](../../FormsAsCovers/ShtukaSquare/Equation/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

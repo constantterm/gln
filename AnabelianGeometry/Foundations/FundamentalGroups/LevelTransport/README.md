@@ -16,17 +16,58 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Galo
 
 [LevelTransport/Continuity](Continuity.lean) → [FunctionFieldBaseChange/ConjugateElement](../../GaloisRepresentations/FunctionFieldBaseChange/ConjugateElement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L36) at line 36
+## Statement of `val_lt_one_iff`
 
-~~~lean
-theorem galois_group_transport : PadicSections.G.AlgebraicClosureTransport := by
-~~~
+In this directory, [LevelTransport.InertiaCorrespondence](InertiaCorrespondence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L13) at line 13
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem finiteExtensionIsFunctionField_holds : FiniteExtensionIsFunctionField₂ := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow ( x = 0 \lor x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_lt_one_iff
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ (x = 0 ∨ x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["InertiaCorrespondence"]
+    m2["Main"]
+    m3["LocalFromPullback"]
+    m4["FunctionField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LevelTransport.Reduction](Reduction.lean) · [LevelTransport.InertiaCorrespondence](InertiaCorrespondence.lean) · [LevelTransport.Main](Main.lean) · [FunctionFieldHomomorphisms.LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) · [LevelTransport.FunctionField](FunctionField.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 3 | [LevelTransport/Continuity](Continuity.lean) → [FrobeniusElements/ResiduePowers](../../FieldTheory/FrobeniusElements/ResiduePowers.lean) |
 | Assembly | 2 | [LevelTransport/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) |
 | Curves | 2 | [LevelTransport/Continuity](Continuity.lean) → [ConstantFieldExtension/Main02](../../Curves/ConstantFieldExtension/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [PullPushSum](PullPushSum.lean), imported by [Ab
 
 [Correspondences/PullPushSum](PullPushSum.lean) → [CyclotomicCharacter/KummerTransport](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerTransport.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullPushSum.lean](PullPushSum.lean#L12) at line 12
+## Statement of `exists_over`
 
-~~~lean
-theorem isCorrespondence_sum_push_comp_pull {Ω F F' : Type} [Field Ω] [IsAlgClosed Ω] [Field F] [Field F'] [Algebra Ω F] [Algebra Ω F']
-~~~
+In this directory, [Correspondences.ValuationExtension](ValuationExtension.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorDegree.lean](DivisorDegree.lean#L29) at line 29
+- $( Q : \mathsf{HPlace} \thinspace \Omega \thinspace F )$
 
-~~~lean
-theorem cg_of : CorrespondenceKeepsDegreeZero := by
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists U : \mathbf{N1} \thinspace K , U . \mathsf{comap} \thinspace ( \mathsf{algebraMap} \thinspace F \thinspace K ) = Q . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (Q : HPlace Ω F) :
+    ∃ U : ValuationSubring K, U.comap (algebraMap F K) = Q.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CofiniteUnits"]
+    m1["ValuationExtension"]
+    m2["CompositumField"]
+    m3["OrbitDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Correspondences.CofiniteUnits](CofiniteUnits.lean) · [Correspondences.ValuationExtension](ValuationExtension.lean) · [Correspondences.CompositumField](CompositumField.lean) · [Correspondences.OrbitDivisor](OrbitDivisor.lean)
 
 ## Files here
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisOrbits | 1 | [Correspondences/EffectivePartStatement](EffectivePartStatement.lean) → [GaloisOrbits/Defs](../GaloisOrbits/Defs.lean) |
 | OrbitReduction | 1 | [Correspondences/PullbackUnique](PullbackUnique.lean) → [OrbitReduction/MultiplicitiesFromSingleReduction](../OrbitReduction/MultiplicitiesFromSingleReduction.lean) |
 | ProPGrothendieckConjecture | 1 | [Correspondences/PullPushSum](PullPushSum.lean) → [CyclotomicCharacter/KummerTransport](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

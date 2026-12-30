@@ -16,11 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Sph
 
 [Proof/Defs](Defs.lean) → [SphericalFunctions/Iwasawa](../Iwasawa.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L17) at line 17
+## Statement of `factorSeries_zero`
 
-~~~lean
-def insertPerm (p q : Fin (n + 1)) (σ : Equiv.Perm (Fin n)) : Equiv.Perm (Fin (n + 1)) :=
-~~~
+In a related module on the import path, [SphericalFunctions.CauchySeries](../CauchySeries.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( t : A )$
+
+The conclusion is
+
+$$
+\mathsf{factorSeries} \thinspace t \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factorSeries_zero
+    (t : A) :
+    factorSeries t 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["CauchySeries"]
+    m2["SphericalFunctions.Defs"]
+    m3["WeylIntegration.Defs"]
+    m4["SquareZeroUnits.Defs"]
+    m5["Iwasawa"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Proof.Defs](Defs.lean) · [SphericalFunctions.CauchySeries](../CauchySeries.lean) · [SphericalFunctions.Defs](../Defs.lean) · [WeylIntegration.Defs](../../../Analysis/WeylIntegration/Defs.lean) · [SquareZeroUnits.Defs](../../../Algebra/SquareZeroUnits/Defs.lean) · [SphericalFunctions.Iwasawa](../Iwasawa.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CauchySeries.lean | 1 | [Proof/Defs](Defs.lean) → [SphericalFunctions/CauchySeries](../CauchySeries.lean) |
 | HeckeAlgebra.lean | 1 | [Proof/Defs](Defs.lean) → [SphericalFunctions/HeckeAlgebra](../HeckeAlgebra.lean) |
 | Iwasawa.lean | 1 | [Proof/Defs](Defs.lean) → [SphericalFunctions/Iwasawa](../Iwasawa.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

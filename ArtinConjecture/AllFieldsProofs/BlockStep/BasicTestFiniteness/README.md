@@ -16,17 +16,47 @@ One exit from this directory is [StageFiniteness](StageFiniteness.lean), importe
 
 [BasicTestFiniteness/StageFiniteness](StageFiniteness.lean) → [BlockStep/FiniteDimension](../../../AllFields/EveryField/BlockStep/FiniteDimension.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StageFiniteness.lean](StageFiniteness.lean#L13) at line 13
+## Statement of `cut_cut`
 
-~~~lean
-theorem finite_stage {p n M : ℕ} [Fact p.Prime] {E : ArtinSoluble.ImagQuad p} {F : Fld E} {W : Type} [CommRing W]
-~~~
+In this directory, [BasicTestFiniteness.DevissageModules](DevissageModules.lean#L150) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StagesToProduct.lean](StagesToProduct.lean#L37) at line 37
+- $( a : \mathbf{N1} \thinspace n \thinspace M \thinspace K )$
 
-~~~lean
-theorem rankAt_one_pi_ae {I R Λ' : Type} {Λ : I → Type} [∀ i, CommRing (Λ i)] [CommRing R] [CommRing Λ'] [IsLocalRing Λ']
-~~~
+Here $\mathbf{N1}$ denotes `GroupTimesTorus`.
+
+The conclusion is
+
+$$
+\mathsf{cut} \thinspace S \thinspace B \thinspace ( \mathsf{cut} \thinspace S \thinspace B \thinspace a ) = \mathsf{cut} \thinspace S \thinspace B \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_cut
+    (a : GroupTimesTorus n M K) :
+    cut S B (cut S B a) = cut S B a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialModule"]
+    m1["DevissageModules"]
+    m2["Basic"]
+    m3["TorusQuotientBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BasicTestFiniteness.TrivialModule](TrivialModule.lean) · [BasicTestFiniteness.DevissageModules](DevissageModules.lean) · [FixedField.Basic](../../../AllFields/EveryField/PatchedComplexes/FixedField/Basic.lean) · [BasicTestFiniteness.TorusQuotientBound](TorusQuotientBound.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [BasicTestFiniteness/StageFiniteness](StageFiniteness.lean) → [BlockStep/FiniteDimension](../../../AllFields/EveryField/BlockStep/FiniteDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

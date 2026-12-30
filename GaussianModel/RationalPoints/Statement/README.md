@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Rational
 
 [Statement/Theorems](Theorems.lean) → [Duality/Uniqueness](../Duality/Uniqueness.lean) → [Covers/ExistenceOfData](../../../Results/AllFields/Covers/ExistenceOfData.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L15) at line 15
+## Statement of `mem_scalarComap`
 
-~~~lean
-structure H1 where
-~~~
+In a related module on the import path, [Scalars.Defs](../Scalars/Defs.lean#L134) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L10) at line 10
+- $\lbrace x \rbrace$
 
-~~~lean
-class Ground extends IsAlgClosed k where
-~~~
+The conclusion is
+
+$$
+x \in Y . \mathsf{scalarComap} \thinspace f \leftrightarrow \mathsf{act} \thinspace f \thinspace x \in Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_scalarComap
+    {x} :
+    x ∈ Y.scalarComap f ↔ act f x ∈ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Points"]
+    m1["Defs"]
+    m2["Height"]
+    m3["Independence"]
+    m4["Theorems"]
+    m5["DoublingFormula"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statement.Points](Points.lean) · [Scalars.Defs](../Scalars/Defs.lean) · [Slopes.Height](../../Foundations/Slopes/Height.lean) · [Sites.Independence](../../Foundations/Sites/Independence.lean) · [Statement.Theorems](Theorems.lean) · [Height.DoublingFormula](../Height/DoublingFormula.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scalars | 2 | [Statement/Theorems](Theorems.lean) → [Scalars/SeparablyClosed](../Scalars/SeparablyClosed.lean) |
 | Construction | 1 | [Statement/HardConstants](HardConstants.lean) → [GradedFibre/Defs](../Construction/GradedFibre/Defs.lean) |
 | Duality | 1 | [Statement/Theorems](Theorems.lean) → [Duality/Uniqueness](../Duality/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

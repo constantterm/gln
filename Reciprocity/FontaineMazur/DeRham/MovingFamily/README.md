@@ -16,17 +16,53 @@ One exit from this directory is [Family/Main](Family/Main.lean), imported by [Fo
 
 [Family/Main](Family/Main.lean) → [DeRham/Main](../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family/Main.lean](Family/Main.lean#L74) at line 74
+## Statement of `cell_ne_zero`
 
-~~~lean
-theorem eventually_moves : ∀ᶠ C : ℕ in atTop, ∀ {Ω : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω]
-~~~
+In this directory, [MovingFamily.JetRanks](JetRanks.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Family/Level.lean](Family/Level.lean#L46) at line 46
+- $\lbrace I : \mathsf{Set} \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_lift (p : ℕ) (v : frobenii (Primes.ramified F) (Primes.law F) p) :
-~~~
+- $\lbrace \kappa : K \rbrace$
+
+- $\lbrace x : \mathsf{Pt} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{cell} \thinspace I \thinspace \kappa \thinspace x \ne 0 \leftrightarrow x . u \in I \land x . \mathsf{sheet} = \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cell_ne_zero
+    {I : Set ℝ}
+    {κ : K}
+    {x : Pt K} :
+    cell I κ x ≠ 0 ↔ x.u ∈ I ∧ x.sheet = κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntersectionOfConditions"]
+    m1["JetRanks"]
+    m2["RiemannRoch"]
+    m3["Continuity"]
+    m4["BoundedFibre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Fibres.IntersectionOfConditions](../../Fibres/IntersectionOfConditions.lean) · [MovingFamily.JetRanks](JetRanks.lean) · [Sections.RiemannRoch](../Sections/RiemannRoch.lean) · [Fibres.Continuity](../../Fibres/Continuity.lean) · [MovingFamily.BoundedFibre](BoundedFibre.lean)
 
 ## Subdirectories
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteGeneration | 1 | [Family/Level](Family/Level.lean) → [FiniteGeneration/LatticeWeights](../FiniteGeneration/LatticeWeights.lean) |
 | Integrality | 1 | [Family/Level](Family/Level.lean) → [Integrality/Main](../Integrality/Main.lean) |
 | Main.lean | 1 | [Family/Main](Family/Main.lean) → [DeRham/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

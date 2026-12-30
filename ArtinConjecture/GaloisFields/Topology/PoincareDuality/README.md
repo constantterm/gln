@@ -16,17 +16,53 @@ One exit from this directory is [DualCycles](DualCycles.lean), imported by [Line
 
 [PoincareDuality/DualCycles](DualCycles.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualCycles.lean](DualCycles.lean#L6) at line 6
+## Statement of `sgn_or`
 
-~~~lean
-theorem ArtinGalois.CyclePoincareDualitySplit.pDCycJ_holds : ArtinGalois.CyclePoincareDualitySplit.CyclePoincareDualOfPairing := by
-~~~
+In this directory, [PoincareDuality.IntersectionCount](IntersectionCount.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nondegeneracy.lean](Nondegeneracy.lean#L11) at line 11
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.CyclePoincareDualitySplit.nondeg_holds : ArtinGalois.CyclePoincareDualitySplit.Nondeg :=
-~~~
+- $\lbrace d : \mathbb{N} \rbrace$
+
+- $( l : \mathsf{Fin} \thinspace ( d + 1 ) )$
+
+The conclusion is
+
+$$
+\mathsf{sgn} \thinspace r \thinspace l = 1 \lor \mathsf{sgn} \thinspace r \thinspace l = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sgn_or
+    (r : ℕ)
+    {d : ℕ}
+    (l : Fin (d + 1)) :
+    sgn r l = 1 ∨ sgn r l = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntersectionSign"]
+    m1["IntersectionCount"]
+    m2["ShortRegionScaling"]
+    m3["MemLp"]
+    m4["SmearedPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoincareDuality.IntersectionSign](IntersectionSign.lean) · [PoincareDuality.IntersectionCount](IntersectionCount.lean) · [PoincareDuality.ShortRegionScaling](ShortRegionScaling.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PoincareDuality.SmearedPoints](SmearedPoints.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [PoincareDuality/DualCycles](DualCycles.lean) → [Assembly/Automorphic](../../../SolubleLayers/LinearMethod/Assembly/Automorphic.lean) |
 | Assembly | 1 | [PoincareDuality/PairingStokes](PairingStokes.lean) → [LocallySymmetricSpaces/PairingStokes](../../Assembly/LocallySymmetricSpaces/PairingStokes.lean) |
 | PeriodExactness | 1 | [PoincareDuality/PairingLinearity](PairingLinearity.lean) → [PeriodExactness/StraightSimplexPeriods](../PeriodExactness/StraightSimplexPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

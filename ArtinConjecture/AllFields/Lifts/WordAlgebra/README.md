@@ -16,17 +16,48 @@ One exit from this directory is [Defs](Defs.lean), imported by [Lifts/HeckeEigen
 
 [WordAlgebra/Defs](Defs.lean) → [HeckeEigensystems/Defs](../HeckeEigensystems/Defs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L31) at line 31
+## Statement of `Line.val_iff`
 
-~~~lean
-theorem wd_eq (𝒮) (w : FreeMonoid (Letter T O Γ)) : wd Pa δ 𝒮 w = (Pa.ch δ).word 𝒮 (w.toList.map (·.1)) := by
-~~~
+In this directory, [WordAlgebra.Algebra](Algebra.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraDefs.lean](AlgebraDefs.lean#L16) at line 16
+- $( h : M . \mathsf{Line} \thinspace j \thinspace \varepsilon \thinspace I )$
 
-~~~lean
-structure Mod (R α β : Type) [CommRing R] where
-~~~
+- $( v : \mathsf{Val} \thinspace \varepsilon \thinspace a \thinspace r )$
+
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace \varepsilon \thinspace a \thinspace r^{\prime} \leftrightarrow r - r^{\prime} \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Line.val_iff
+    (h : M.Line j ε I)
+    (v : Val ε a r) :
+    Val ε a r' ↔ r - r' ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselBaseChange"]
+    m1["Algebra"]
+    m2["WordForms"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WordAlgebra.HenselBaseChange](HenselBaseChange.lean) · [WordAlgebra.Algebra](Algebra.lean) · [DirectSummands.WordForms](../DirectSummands/WordForms.lean) · [HeckeEigensystems.Defs](../HeckeEigensystems/Defs.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeEigensystems | 2 | [WordAlgebra/Defs](Defs.lean) → [HeckeEigensystems/Defs](../HeckeEigensystems/Defs.lean) |
 | DirectSummands | 1 | [WordAlgebra/Algebra](Algebra.lean) → [DirectSummands/WordForms](../DirectSummands/WordForms.lean) |
 | TwistRings | 1 | [WordAlgebra/Defs](Defs.lean) → [TwistRings/Defs](../TwistRings/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

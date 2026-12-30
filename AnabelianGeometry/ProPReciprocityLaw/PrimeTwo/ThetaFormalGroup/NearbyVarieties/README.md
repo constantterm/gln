@@ -16,17 +16,47 @@ One exit from this directory is [UnramifiedTateModules](UnramifiedTateModules.le
 
 [NearbyVarieties/UnramifiedTateModules](UnramifiedTateModules.lean) → [ThetaFormalGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnramifiedTateModules.lean](UnramifiedTateModules.lean#L10) at line 10
+## Statement of `torsionPoint_zero`
 
-~~~lean
-theorem tateModulesAreUnramified {ι : ℂ ≃+* ℂ_[2]} (inertia : InertiaActsTrivially ι) :
-~~~
+In this directory, [NearbyVarieties.ThetaForms](ThetaForms.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaNeronOggShafarevich.lean](InertiaNeronOggShafarevich.lean#L41) at line 41
+- $( N )$
 
-~~~lean
-theorem inertiaActsTrivially (coordinates : CoordinatesExist ι) (generators : GeneratorsAreAlgebraic ι)
-~~~
+The conclusion is
+
+$$
+\mathsf{torsionPoint} \thinspace \Omega \thinspace N \thinspace 0 = \mathsf{null} \thinspace \Omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPoint_zero
+    (N) :
+    torsionPoint Ω N 0 = null Ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ThetaForms"]
+    m2["TropicalTheta"]
+    m3["GaussManinTransports"]
+    m4["OddOrderPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ThetaFormalGroup.Basic](../Basic.lean) · [NearbyVarieties.ThetaForms](ThetaForms.lean) · [Reduction.TropicalTheta](../../Reduction/TropicalTheta.lean) · [NearbyVarieties.GaussManinTransports](GaussManinTransports.lean) · [NearbyVarieties.OddOrderPoints](OddOrderPoints.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [NearbyVarieties/Main](Main.lean) → [ThetaFormalGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [TorsionRepresentation](TorsionRepresentation.le
 
 [Galois/TorsionRepresentation](TorsionRepresentation.lean) → [ComplexMultiplication/SemisimplicitySteps](../../../Results/Clauses/EllipticCurves/ComplexMultiplication/SemisimplicitySteps.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorsionRepresentation.lean](TorsionRepresentation.lean#L145) at line 145
+## Statement of `HasNoComplexMultiplication.eq_or_eq_neg_of_forall_eq`
 
-~~~lean
-theorem Modular.ker_det_le_range_of_isIsogeny (hτ : HasNoComplexMultiplication τ)
-~~~
+In this directory, [Galois.Matrix](Matrix.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrix.lean](Matrix.lean#L150) at line 150
+- $( h \tau : \mathbf{N1} \thinspace \tau )$
 
-~~~lean
-theorem HasNoComplexMultiplication.conj (hτ : HasNoComplexMultiplication τ) (hj : σ (jInvariant τ) = jInvariant τ') : HasNoComplexMultiplication τ' := by
-~~~
+- $( \mathsf{eq} : \forall f \in \mathbf{N2} \thinspace N , f \thinspace M \thinspace \tau = f \thinspace M^{\prime} \thinspace \tau )$
+
+Here $\mathbf{N1}$ denotes `HasNoComplexMultiplication`, $\mathbf{N2}$ denotes `arithmeticModularFunctions`.
+
+The conclusion is
+
+$$
+M = M^{\prime} \lor M = - M^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasNoComplexMultiplication.eq_or_eq_neg_of_forall_eq
+    (hτ : HasNoComplexMultiplication τ)
+    (eq : ∀ f ∈ arithmeticModularFunctions N, f M τ = f M' τ) :
+    M = M' ∨ M = -M'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["Matrix"]
+    m2["Hecke"]
+    m3["Congruence"]
+    m4["TorsionRepresentation"]
+    m5["CentralCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Galois.Matrix](Matrix.lean) · [Forms.Hecke](../Forms/Hecke.lean) · [Valuation.Congruence](../../Valuation/Congruence.lean) · [Galois.TorsionRepresentation](TorsionRepresentation.lean) · [Galois.CentralCurve](CentralCurve.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Functions | 1 | [Galois/Matrix](Matrix.lean) → [Functions/Legendre](../Functions/Legendre.lean) |
 | Hecke | 1 | [Galois/Matrix](Matrix.lean) → [Hecke/Height](../Hecke/Height.lean) |
 | Results | 1 | [Galois/TorsionRepresentation](TorsionRepresentation.lean) → [ComplexMultiplication/SemisimplicitySteps](../../../Results/Clauses/EllipticCurves/ComplexMultiplication/SemisimplicitySteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

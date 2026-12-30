@@ -16,17 +16,52 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Defo
 
 [ComponentDimension/BaseChange](BaseChange.lean) → [Components/Dimension](../Components/Dimension.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L210) at line 210
+## Statement of `mem_OE_iff_mem_ints`
 
-~~~lean
-theorem componentDimension_baseChange : ST.componentBaseChangeDimension (p := p) := by
-~~~
+In this directory, [ComponentDimension.CoefficientRing](CoefficientRing.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRing.lean](CoefficientRing.lean#L624) at line 624
+- $( E : \mathsf{PField} \thinspace p )$
 
-~~~lean
-theorem componentDimension_coefficientRing : ST.kisinRingComponentDimLowerBound (p := p) := coefficientRingDimension_of_dimP TotallyRealModularity.H.dimP
-~~~
+- $( x : \mathsf{PadicAlgCl} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} . \mathsf{OE} \thinspace E \leftrightarrow x \in \mathsf{IntegerSubring}_{2} \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_OE_iff_mem_ints
+    (E : PField p)
+    (x : PadicAlgCl p) :
+    x ∈ LocalLiftingRing.OE E ↔ x ∈ IntegerSubring₂ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingsKrasner"]
+    m1["CoefficientRing"]
+    m2["UnramifiedQuotient"]
+    m3["Potentially<br/>CrystallineLift"]
+    m4["Dimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TameInertiaWeights.EmbeddingsKrasner](../../../../Functoriality/SmallRank/PadicHodgeTheory/TameInertiaWeights/EmbeddingsKrasner.lean) · [ComponentDimension.CoefficientRing](CoefficientRing.lean) · [LocalLiftingRings.UnramifiedQuotient](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UnramifiedQuotient.lean) · [SerreConjecture.PotentiallyCrystallineLift](../../../../Functoriality/SmallRank/GaloisRepresentations/SerreConjecture/PotentiallyCrystallineLift.lean) · [Components.Dimension](../Components/Dimension.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Components | 5 | [ComponentDimension/BaseChange](BaseChange.lean) → [Components/Dimension](../Components/Dimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

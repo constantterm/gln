@@ -16,17 +16,48 @@ One exit from this directory is [DExp](DExp.lean), imported by [Operators/Quantu
 
 [CampbellHausdorff/DExp](DExp.lean) → [QuantumControl/ClosedGroup](../../Operators/QuantumControl/ClosedGroup.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DExp.lean](DExp.lean#L257) at line 257
+## Statement of `exists_radius`
 
-~~~lean
-theorem hasDerivAt_exp_comp {Z : 𝕜 → A} {Z' : A} {t : 𝕜}
-~~~
+In this directory, [CampbellHausdorff.Log](Log.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L207) at line 207
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exp_mul_exp_of_commute_lie (x y : A) (hx : ⁅x, ⁅x, y⁆⁆ = 0)
-~~~
+- $( h : a \lt b )$
+
+The conclusion is
+
+$$
+\exists r , 1 \lt r \land r \cdot a \lt b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_radius
+    {a b : ℝ}
+    (h : a < b) :
+    ∃ r, 1 < r ∧ r * a < b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Series"]
+    m1["Log"]
+    m2["NormPowMul"]
+    m3["Core"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CampbellHausdorff.Series](Series.lean) · [CampbellHausdorff.Log](Log.lean) · [Analysis.NormPowMul](../../Analysis/NormPowMul.lean) · [CampbellHausdorff.Core](Core.lean)
 
 ## Subdirectories
 
@@ -68,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Operators | 2 | [CampbellHausdorff/Bounds](Bounds.lean) → [QuantumControl/ClosedGroup](../../Operators/QuantumControl/ClosedGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

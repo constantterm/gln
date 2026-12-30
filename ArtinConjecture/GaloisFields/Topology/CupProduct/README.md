@@ -16,17 +16,50 @@ One exit from this directory is [FundamentalChainIntegral](FundamentalChainInteg
 
 [CupProduct/FundamentalChainIntegral](FundamentalChainIntegral.lean) → [LocallySymmetricSpaces/CupCone](../../Assembly/LocallySymmetricSpaces/CupCone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalChainIntegral.lean](FundamentalChainIntegral.lean#L81) at line 81
+## Statement of `hermitianMatrix_add_eq`
 
-~~~lean
-theorem ArtinGalois.CupProductOnCone.cupFund_holds : ArtinGalois.CupProductOnCone.CupFund := by
-~~~
+In this directory, [CupProduct.ConeFormula](ConeFormula.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeFormula.lean](ConeFormula.lean#L190) at line 190
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CupProductOnCone.cupConeJ_holds : ArtinGalois.CupProductOnCone.CupConeJ := ArtinGaloisProofs.CupConeFormula.cupConeJ_main
-~~~
+- $( x \thinspace y : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( x + y ) = \mathsf{hm} \thinspace x + \mathsf{hm} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma hermitianMatrix_add_eq
+    {n : ℕ}
+    (x y : Fin n → Fin n → ℝ) :
+    hm (x + y) = hm x + hm y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CupProductOnCone"]
+    m1["ConeFormula"]
+    m2["DualFundamental<br/>ChainIntegral"]
+    m3["CupCone"]
+    m4["DualCyclesReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DeRhamDuality.CupProductOnCone](../../Statements/DeRhamDuality/CupProductOnCone.lean) · [CupProduct.ConeFormula](ConeFormula.lean) · [CupProduct.DualFundamentalChainIntegral](DualFundamentalChainIntegral.lean) · [LocallySymmetricSpaces.CupCone](../../Assembly/LocallySymmetricSpaces/CupCone.lean) · [PoincareDuality.DualCyclesReduction](../PoincareDuality/DualCyclesReduction.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeHomology | 2 | [CupProduct/FundamentalChainIntegral](FundamentalChainIntegral.lean) → [RelativeHomology/IntegralFunctional](../RelativeHomology/IntegralFunctional.lean) |
 | Analysis | 1 | [CupProduct/FundamentalChainIntegral](FundamentalChainIntegral.lean) → [EquivariantPartitionOfUnity/RadialRetraction](../../Analysis/EquivariantPartitionOfUnity/RadialRetraction.lean) |
 | PeriodExactness | 1 | [CupProduct/DualConeFormula](DualConeFormula.lean) → [PeriodExactness/StraightSimplexPeriods](../PeriodExactness/StraightSimplexPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

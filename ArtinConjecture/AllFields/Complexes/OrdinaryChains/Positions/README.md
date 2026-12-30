@@ -16,17 +16,49 @@ One exit from this directory is [Ends](Ends.lean), imported by [Complexes/Ordina
 
 [Positions/Ends](Ends.lean) → [OrdinaryChains/Positions](../Positions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ends.lean](Ends.lean#L280) at line 280
+## Statement of `mem_endType`
 
-~~~lean
-theorem allows_cell (h : IsLev p S) (pp : IsProper n 𝓘) {E} (hb : b ∈ E) {F : CoordSubspace K (n + 1)} (c : F ≤ endSub n K b ∨ endSub n K b ≤ F) (w m) :
-~~~
+In this directory, [Positions.Combinatorics](Combinatorics.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Combinatorics.lean](Combinatorics.lean#L197) at line 197
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem Dom.up (d : Dom X S N (X.pos F a) (X.pos G g)) : X.Allows (X.allow S 𝓘) F a → X.Allows (X.allow S (step N 𝓘 .univ)) G g :=
-~~~
+The conclusion is
+
+$$
+n \in \mathsf{endType} \thinspace n \thinspace b \leftrightarrow b = \mathsf{false}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_endType
+    {b} :
+    n ∈ endType n b ↔ b = false
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jumps"]
+    m1["Combinatorics"]
+    m2["Epsilon"]
+    m3["Defs"]
+    m4["Ends"]
+    m5["Group"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Positions.Jumps](Jumps.lean) · [Positions.Combinatorics](Combinatorics.lean) · [OrdinaryChains.Epsilon](../Epsilon.lean) · [OrdinaryChains.Defs](../Defs.lean) · [Positions.Ends](Ends.lean) · [Duality.Group](../../../EveryField/Operators/Duality/Group.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 1 | [Positions/Ends](Ends.lean) → [Boundary/AdelicParabolic](../../Boundary/AdelicParabolic.lean) |
 | Ends | 1 | [Positions/Combinatorics](Combinatorics.lean) → [Ends/PartitionsOfUnity](../Ends/PartitionsOfUnity.lean) |
 | Positions.lean | 1 | [Positions/Ends](Ends.lean) → [OrdinaryChains/Positions](../Positions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

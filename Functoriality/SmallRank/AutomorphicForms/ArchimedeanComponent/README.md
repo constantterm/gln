@@ -16,17 +16,46 @@ One exit from this directory is [CoefficientMaps](CoefficientMaps.lean), importe
 
 [ArchimedeanComponent/CoefficientMaps](CoefficientMaps.lean) → [RankinSelberg/Defs](../../LFunctions/RankinSelberg/Defs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientMaps.lean](CoefficientMaps.lean#L148) at line 148
+## Statement of `iH_eq`
 
-~~~lean
-theorem hom_of_maps {χ} (h : Ch χ) {a : σ.E} (ha : a ≠ 0) {a' : σ'.E} (ha' : a' ≠ 0)
-~~~
+In this directory, [ArchimedeanComponent.WeightZero](WeightZero.lean#L92) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnitaryStructure.lean](UnitaryStructure.lean#L67) at line 67
+The conclusion is
 
-~~~lean
-theorem arch' (T : Tp K n) (j0 : GL (Fin n) 𝕜 →* NumberFieldFlath.ArchimedeanGeneralLinear K n) (p : NumberFieldFlath.ArchimedeanGeneralLinear K n →* GL (Fin n) 𝕜) (cj : Continuous j0)
-~~~
+$$
+\mathsf{iA} \thinspace A = \mathsf{iH} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iH_eq :
+    iA A = iH A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientMaps"]
+    m1["WeightZero"]
+    m2["UnitaryStructure"]
+    m3["Main"]
+    m4["TrivialCoefficients"]
+    m5["ConjugateRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanComponent.CoefficientMaps](CoefficientMaps.lean) · [ArchimedeanComponent.WeightZero](WeightZero.lean) · [ArchimedeanComponent.UnitaryStructure](UnitaryStructure.lean) · [LanglandsClassification.Main](../../RealGroups/LanglandsClassification/Main.lean) · [ComplexGLnCohomology.TrivialCoefficients](../../RealGroups/ComplexGLnCohomology/TrivialCoefficients.lean) · [DivisionAlgebraLattices.ConjugateRepresentation](../../TraceFormula/DivisionAlgebraLattices/ConjugateRepresentation.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 2 | [ArchimedeanComponent/WeightZero](WeightZero.lean) → [ComplexGLnCohomology/TrivialCoefficients](../../RealGroups/ComplexGLnCohomology/TrivialCoefficients.lean) |
 | TraceFormula | 2 | [ArchimedeanComponent/UnitaryStructure](UnitaryStructure.lean) → [MatrixLatticeDatum/CuspidalClosure](../../TraceFormula/MatrixLatticeDatum/CuspidalClosure.lean) |
 | ArtinConjecture | 1 | [ArchimedeanComponent/WeightZero](WeightZero.lean) → [LocalFactors/FactorParameters](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/LocalFactors/FactorParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

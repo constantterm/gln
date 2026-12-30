@@ -16,17 +16,72 @@ One exit from this directory is [Defs](Defs.lean), imported by [FundamentalGroup
 
 [LimitLayers/Defs](Defs.lean) → [RigidLayers/Statements](../RigidLayers/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `frattiniLayerField_zero`
 
-~~~lean
-abbrev FrattiniLayerField (K F E : Type) [Field K] [Field F] [Algebra K F] [Field E] [Algebra F E] (l j : ℕ)
-~~~
+In this directory, [LimitLayers.BaseCase](BaseCase.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralDefs.lean](GeneralDefs.lean#L21) at line 21
+- $( K \thinspace F \thinspace E : \mathsf{Type} )$
 
-~~~lean
-def FramedCurveLimitHypothesesGeneral : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $[ \mathsf{Algebra} \thinspace F \thinspace E ]$
+
+- $( l : \mathbb{N} )$
+
+- $( S : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace K \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `FrattiniLayerField`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace F \thinspace E \thinspace l \thinspace 0 \thinspace S = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frattiniLayerField_zero
+    (K F E : Type)
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    [Field E]
+    [Algebra F E]
+    (l : ℕ)
+    (S : Set (HPlace K F)) :
+    FrattiniLayerField K F E l 0 S = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induction"]
+    m1["BaseCase"]
+    m2["GaloisOverBase"]
+    m3["GeneralInduction"]
+    m4["BaseLayer"]
+    m5["FixedGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitLayers.Induction](Induction.lean) · [LimitLayers.BaseCase](BaseCase.lean) · [TowerGaloisGroup.GaloisOverBase](../TowerGaloisGroup/GaloisOverBase.lean) · [LimitLayers.GeneralInduction](GeneralInduction.lean) · [KummerBounds.BaseLayer](../KummerBounds/BaseLayer.lean) · [LayerDegree.FixedGenerators](../LayerDegree/FixedGenerators.lean)
 
 ## Files here
 
@@ -72,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LayerStabilizers | 4 | [LimitLayers/LayerFunctionField](LayerFunctionField.lean) → [LayerStabilizers/Main](../LayerStabilizers/Main.lean) |
 | LimitQuotientMap | 4 | [LimitLayers/GeneralDefs](GeneralDefs.lean) → [LimitQuotientMap/Existence](../LimitQuotientMap/Existence.lean) |
 | Curves | 3 | [LimitLayers/Defs](Defs.lean) → [FixedFieldModel/LevelData](../../Curves/FixedFieldModel/LevelData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

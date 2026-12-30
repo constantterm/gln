@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Moduli/Germ/Main
 
 [Strip/Main](Main.lean) → [Germ/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `forall_four`
 
-~~~lean
-theorem areSlabs (F : IsFamily N lies e) (pos : 0 < N) {a b} (σ : IsSum (e a a) (e b b) V.s) (w : 0 ≤ V.w) (p : 0 < V.δ) (l : V.w + V.n * V.δ ≤ N) :
-~~~
+In this directory, [Strip.TreeEvents](TreeEvents.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Diagonal.lean](Diagonal.lean#L67) at line 67
+- $\lbrace P : \mathsf{Fin} \thinspace 4 \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem graph_excess {q} (hq : q = id ∨ q = ![0, 1, 1, 0]) :
-~~~
+The conclusion is
+
+$$
+( \forall i , P \thinspace i ) \leftrightarrow P \thinspace 0 \land P \thinspace 1 \land P \thinspace 2 \land P \thinspace 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_four
+    {P : Fin 4 → Prop} :
+    (∀ i, P i) ↔ P 0 ∧ P 1 ∧ P 2 ∧ P 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Volume"]
+    m1["TreeEvents"]
+    m2["Defs"]
+    m3["Plane"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Strip.Volume](Volume.lean) · [Strip.TreeEvents](TreeEvents.lean) · [Germ.Defs](../Defs.lean) · [Strip.Plane](Plane.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Strip/Main](Main.lean) → [Germ/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

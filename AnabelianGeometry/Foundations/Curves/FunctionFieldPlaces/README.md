@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FunctionFieldPlaces/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `deg_nonneg`
 
-~~~lean
-theorem base_holds : Base := by
-~~~
+In this directory, [FunctionFieldPlaces.PrincipalDegreeZero](PrincipalDegreeZero.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDegreeZero.lean](PrincipalDegreeZero.lean#L70) at line 70
+- $\lbrace D : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K \rbrace$
 
-~~~lean
-theorem deg_zero (hF : IsFunField ka K) (a : K) (D : HDiv ka K) (ha : a ≠ 0)
-~~~
+- $( \mathsf{hD} : 0 \le D )$
+
+The conclusion is
+
+$$
+0 \le D . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg
+    {D : HDiv ka K}
+    (hD : 0 ≤ D) :
+    0 ≤ D.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["PrincipalDegreeZero"]
+    m2["DivisorsAndWeil<br/>Differentials"]
+    m3["Finite"]
+    m4["IdeleDivisor"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [FunctionFieldPlaces.PrincipalDegreeZero](PrincipalDegreeZero.lean) · [FunctionFieldIdeles.DivisorsAndWeilDifferentials](../../Adeles/FunctionFieldIdeles/DivisorsAndWeilDifferentials.lean) · [SClassGroup.Finite](../SClassGroup/Finite.lean) · [FunctionFieldPlaces.IdeleDivisor](IdeleDivisor.lean) · [DivisorClassLevel.Lemmas](../DivisorClassLevel/Lemmas.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 8 | [FunctionFieldPlaces/Main](Main.lean) → [GaussSums/Main](../../LFunctions/GaussSums/Main.lean) |
 | TraceFormula | 8 | [FunctionFieldPlaces/Main](Main.lean) → [SpectralSide/SatakeAtPlace](../../TraceFormula/SpectralSide/SatakeAtPlace.lean) |
 | Assembly | 4 | [FunctionFieldPlaces/Main](Main.lean) → [CuspFormsGLn/Part09](../../Assembly/CuspFormsGLn/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

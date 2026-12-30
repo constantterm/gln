@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [PoincareSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L59) at line 59
+## Statement of `IsOneTermFunction.logNormDet_mem_Icc_of_poincareSum_ne_zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → LocalSphericalIntegrals.LocalHaarMeasureProperties → ConverseTheoremPreliminaries.SimpleTypeAutomorphicCuspidal → ConverseTheoremPreliminaries.Slice…
-~~~
+In this directory, [PoincareSeries.OneTermFunctions](OneTermFunctions.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientsToNorms.lean](CoefficientsToNorms.lean#L59) at line 59
+- $( B : \mathbf{N1} )$
 
-~~~lean
-theorem lintegral_norm_le_of_coeff_le {ι : Type} [Fintype ι] {N₀ : ℝ → ℝ≥0∞} {N : ι → ℝ → ℝ≥0∞} {c₀ : ℕ → ℕ → ℝ → ℝ≥0∞} {c : ι → ℕ → ℕ → ℝ → ℝ≥0∞} {ω₀ : ℝ → ℝ≥0∞} {ω : ι → ℝ → ℝ≥0∞}
-~~~
+- $( h : \mathbf{N2} \thinspace D \thinspace L )$
+
+- $( g : G \thinspace k \thinspace m )$
+
+- $( \mathsf{hg} : \mathbf{N3} \thinspace D \thinspace g \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `St_base`, $\mathbf{N2}$ denotes `IsOneTermFunction`, $\mathbf{N3}$ denotes `sumOverUnipotentCosets`, $\mathbf{N4}$ denotes `RankinSelbergDefinitions`.
+
+The conclusion is
+
+$$
+\mathbf{N4} . \mathsf{lnd} \thinspace g \in \mathsf{Set} . \mathsf{Icc} \thinspace ( - L ) \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsOneTermFunction.logNormDet_mem_Icc_of_poincareSum_ne_zero
+    (B : St_base)
+    (h : IsOneTermFunction D L)
+    (g : G k m)
+    (hg : sumOverUnipotentCosets D g ≠ 0) :
+    RankinSelbergDefinitions.lnd g ∈ Set.Icc (-L) L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruenceSubgroup"]
+    m1["OneTermFunctions"]
+    m2["MirabolicInvariance"]
+    m3["Unfolding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PoincareParseval.CongruenceSubgroup](../CongruenceSubgroup.lean) · [PoincareSeries.OneTermFunctions](OneTermFunctions.lean) · [WhittakerSums.MirabolicInvariance](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicInvariance.lean) · [PoincareSeries.Unfolding](Unfolding.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [PoincareSeries/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

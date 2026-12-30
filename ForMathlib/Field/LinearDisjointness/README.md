@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Curve/Extensio
 
 [LinearDisjointness/Basic](Basic.lean) → [Extension/Integral](../../Curve/Extension/Integral.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L272) at line 272
+## Statement of `finrank_span_image`
 
-~~~lean
-theorem exists_ringEquiv_extends (γ : F ≃+* F) (hγ : ∀ t, γ (a t) = a t) :
-~~~
+In this directory, [LinearDisjointness.Basic](Basic.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularExtension.lean](RegularExtension.lean#L33) at line 33
+- $( V : \mathsf{Submodule} \thinspace k \thinspace K )$
 
-~~~lean
-theorem transcendental_iff_linearIndependent_pow {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
-~~~
+The conclusion is
+
+$$
+\mathsf{finrank} \thinspace F \thinspace ( \mathsf{span} \thinspace F \thinspace ( \varphi \thinspace^{\prime \prime} \thinspace V ) ) = \mathsf{finrank} \thinspace k \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_span_image
+    (V : Submodule k K) :
+    finrank F (span F (φ '' V)) = finrank k V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basis"]
+    m1["Basic"]
+    m2["Integral"]
+    m3["DivisorOfZeros"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Transcendence.Basis](../Transcendence/Basis.lean) · [LinearDisjointness.Basic](Basic.lean) · [Extension.Integral](../../Curve/Extension/Integral.lean) · [Jacobians.DivisorOfZeros](../../../AnabelianGeometry/SectionConjecture/Jacobians/DivisorOfZeros.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve | 2 | [LinearDisjointness/Basic](Basic.lean) → [Extension/Integral](../../Curve/Extension/Integral.lean) |
 | Birational | 1 | [LinearDisjointness/RegularExtension](RegularExtension.lean) → [Birational/Growth](../../Birational/Growth.lean) |
 | Transcendence | 1 | [LinearDisjointness/RegularExtension](RegularExtension.lean) → [Transcendence/Basis](../Transcendence/Basis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

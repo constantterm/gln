@@ -16,17 +16,64 @@ One exit from this directory is [Existence](Existence.lean), imported by [ClassF
 
 [Kummer/Existence](Existence.lean) → [Existence/Ramification](../Existence/Ramification.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L112) at line 112
+## Statement of `exists_algebraMap_eq_of_pow_eq_one`
 
-~~~lean
-theorem exists_matchesCofinitely_of_pow_eq_one [IsTotallyComplex K] (n : ℕ) (hn : 0 < n) (ζ : K) (hζ : IsPrimitiveRoot ζ n) (m : Ideal (𝓞 K)) (hm : m ≠ ⊥)
-~~~
+In this directory, [Kummer.Extensions](Extensions.lean#L14) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerResidueSymbol.lean](PowerResidueSymbol.lean#L121) at line 121
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_powerResidue_character (n : ℕ) (hn : 0 < n) (ζ : K) (hζ : IsPrimitiveRoot ζ n) (ι : rootsOfUnity n K →* ℂˣ) (hι : Function.Injective ι) :
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $\lbrace \zeta : K \rbrace$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace n )$
+
+- $\lbrace r : L \rbrace$
+
+- $( \mathsf{hr} : r^{n} = 1 )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists s : K , s^{n} = 1 \land \mathsf{algebraMap} \thinspace K \thinspace L \thinspace s = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_algebraMap_eq_of_pow_eq_one
+    {n : ℕ}
+    (hn : 0 < n)
+    {ζ : K}
+    (hζ : IsPrimitiveRoot ζ n)
+    {r : L}
+    (hr : r ^ n = 1) :
+    ∃ s : K, s ^ n = 1 ∧ algebraMap K L s = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisExtensions"]
+    m1["Extensions"]
+    m2["CongruenceSubgroups"]
+    m3["Basic"]
+    m4["PowerResidueSymbol"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NumberField.GaloisExtensions](../../NumberField/GaloisExtensions.lean) · [Kummer.Extensions](Extensions.lean) · [ClassFieldTheory.CongruenceSubgroups](../CongruenceSubgroups.lean) · [Frobenius.Basic](../Frobenius/Basic.lean) · [Kummer.PowerResidueSymbol](PowerResidueSymbol.lean)
 
 ## Files here
 
@@ -58,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Existence | 1 | [Kummer/Existence](Existence.lean) → [Existence/Ramification](../Existence/Ramification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

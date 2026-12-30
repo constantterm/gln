@@ -16,11 +16,47 @@ One exit from this directory is [Place/Basic](Place/Basic.lean), imported by [Fo
 
 [Place/Basic](Place/Basic.lean) → [Character/Galois](../../Reciprocity/FontaineMazur/Character/Galois.lean) → … 4 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Place/Basic.lean](Place/Basic.lean#L260) at line 260
+## Statement of `mem_ring_iff`
 
-~~~lean
-theorem exists_isFrobenius_apply_ofPadic :
-~~~
+In this subtree, [Place.Basic](Place/Basic.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+a \in v . \mathsf{ring} \leftrightarrow v . \mathsf{abs} \thinspace a \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ring_iff
+    {a : ℂ} :
+    a ∈ v.ring ↔ v.abs a ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dense"]
+    m1["Basic"]
+    m2["Absolute"]
+    m3["AbsoluteValue"]
+    m4["Galois"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Place.Dense](Place/Dense.lean) · [Place.Basic](Place/Basic.lean) · [Height.Absolute](../Height/Absolute.lean) · [Place.AbsoluteValue](../NumberField/Place/AbsoluteValue.lean) · [Character.Galois](../../Reciprocity/FontaineMazur/Character/Galois.lean)
 
 ## Subdirectories
 
@@ -45,5 +81,3 @@ theorem exists_isFrobenius_apply_ofPadic :
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Place/Basic](Place/Basic.lean) → [Character/Galois](../../Reciprocity/FontaineMazur/Character/Galois.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

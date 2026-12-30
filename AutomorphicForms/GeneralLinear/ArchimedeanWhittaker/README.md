@@ -16,17 +16,51 @@ One exit from this directory is [Statement](Statement.lean), imported by [Jacque
 
 [ArchimedeanWhittaker/Statement](Statement.lean) → [Sorting/Unlinked](../Proofs/JacquetFunctionals/Sorting/Unlinked.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `int_cases`
 
-~~~lean
-def St_lam : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜) (n : ℕ) (c : 𝕜), IsSelfDualMeasure μ → c ≠ 0 →
-~~~
+In a related module on the import path, [Sorting.Unlinked](../Proofs/JacquetFunctionals/Sorting/Unlinked.lean#L58) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L45) at line 45
+- $( j : \mathbb{Z} )$
 
-~~~lean
-structure IsLam (c : 𝕜) (l : List CharacterEntry → (GL (Fin n) 𝕜 → ℂ) →ₗ[ℂ] ℂ) : Prop where
-~~~
+Here $\mathbf{N1}$ denotes `IsPositiveNatCast`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( j : \mathbb{C} ) \lor j = 0 \lor \mathbf{N1} \thinspace ( - ( j : \mathbb{C} ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma int_cases
+    (j : ℤ) :
+    IsPositiveNatCast (j : ℂ) ∨ j = 0 ∨ IsPositiveNatCast (-(j : ℂ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Archimedean<br/>Whittaker.Statement"]
+    m1["Unlinked"]
+    m2["Archimedean<br/>Whittaker.Defs"]
+    m3["ArchimedeanRankin<br/>Selberg.Statement"]
+    m4["JacquetFunctionals.Defs"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[ArchimedeanWhittaker.Statement](Statement.lean) · [Sorting.Unlinked](../Proofs/JacquetFunctionals/Sorting/Unlinked.lean) · [ArchimedeanWhittaker.Defs](Defs.lean) · [ArchimedeanRankinSelberg.Statement](../ArchimedeanRankinSelberg/Statement.lean) · [JacquetFunctionals.Defs](../JacquetFunctionals/Defs.lean) · [EveryPlace.Assembly](../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [ArchimedeanWhittaker/Defs](Defs.lean) → [ArchimedeanParameters/Defs](../ArchimedeanParameters/Defs.lean) |
 | ArchimedeanRankinSelberg | 1 | [ArchimedeanWhittaker/Statement](Statement.lean) → [ArchimedeanRankinSelberg/Statement](../ArchimedeanRankinSelberg/Statement.lean) |
 | JacquetFunctionals | 1 | [ArchimedeanWhittaker/Statement](Statement.lean) → [JacquetFunctionals/Defs](../JacquetFunctionals/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

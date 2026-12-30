@@ -16,17 +16,52 @@ One exit from this directory is [CommonExtension](CommonExtension.lean), importe
 
 [Assembly/CommonExtension](CommonExtension.lean) → [BaseExistence/Main](../../../../Motives/AbelianVarieties/BaseExistence/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommonExtension.lean](CommonExtension.lean#L95) at line 95
+## Statement of `exists_of_finally`
 
-~~~lean
-theorem mainTheorems : FrobeniusSystemProperties Θ F where
-~~~
+In this directory, [Assembly.CommonExtension](CommonExtension.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L28) at line 28
+- $\lbrace P \rbrace$
 
-~~~lean
-theorem hasWeights [Thick T] : Weights := by
-~~~
+- $( h : \mathsf{Finally} \thinspace F \thinspace P )$
+
+The conclusion is
+
+$$
+\exists Z \thinspace E , P \thinspace Z \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_finally
+    {P}
+    (h : Finally F P) :
+    ∃ Z E, P Z E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ideals"]
+    m1["CommonExtension"]
+    m2["Tower"]
+    m3["Values.Main"]
+    m4["BaseExistence.Main"]
+    m5["AllResults"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Ideals](Ideals.lean) · [Assembly.CommonExtension](CommonExtension.lean) · [Assembly.Tower](Tower.lean) · [Values.Main](../Values/Main.lean) · [BaseExistence.Main](../../../../Motives/AbelianVarieties/BaseExistence/Main.lean) · [SlidingFunctions.AllResults](../AllResults.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [Assembly/CommonExtension](CommonExtension.lean) → [CompactGroupLifts/ExistenceOfPlaces](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) |
 | LanglandsGroup | 1 | [Assembly/CommonExtension](CommonExtension.lean) → [Motives/FrobeniusConjugates](../../../LanglandsGroup/AutomorphicForms/Motives/FrobeniusConjugates.lean) |
 | Motives | 1 | [Assembly/CommonExtension](CommonExtension.lean) → [BaseExistence/Main](../../../../Motives/AbelianVarieties/BaseExistence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

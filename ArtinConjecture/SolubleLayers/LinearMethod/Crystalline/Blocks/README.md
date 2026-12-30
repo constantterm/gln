@@ -16,17 +16,47 @@ One exit from this directory is [Characters](Characters.lean), imported by [Crys
 
 [Blocks/Characters](Characters.lean) → [CrystallineLifts/DimensionCount](../CrystallineLifts/DimensionCount.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Characters.lean](Characters.lean#L208) at line 208
+## Statement of `mem_img`
 
-~~~lean
-theorem mem_span_h (s b) : ∀ᶠ χ in S.E.near C, χ ∈ S.gen → ∀ w ∈ F.blocks.half s b χ, ∀ x : S.Block b χ,
-~~~
+In this directory, [Blocks.Image](Image.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarTwists.lean](FarTwists.lean#L149) at line 149
+- $( h : \mathsf{Shift} \thinspace k \thinspace \eta^{\prime} \thinspace \eta )$
 
-~~~lean
-theorem far {i j} (h : S.Special i χ₀) (up : j ∈ S.up) (ne : j ≠ i) : ∃ (s : Bool) (z : Roots p C), ∀ ξ, IsOfFinOrder ξ → ∃ᶠ N in atTop,
-~~~
+The conclusion is
+
+$$
+c \in \mathsf{img} \thinspace F \thinspace \eta \thinspace k \leftrightarrow \exists x , F . \mathsf{shift} \thinspace h \thinspace x = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_img
+    (h : Shift k η' η) :
+    c ∈ img F η k ↔ ∃ x, F.shift h x = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VectorBundleRank"]
+    m1["Image"]
+    m2["SectionAlgebra"]
+    m3["Summands"]
+    m4["RegularSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.VectorBundleRank](../../Blocks/VectorBundleRank.lean) · [Blocks.Image](Image.lean) · [Blocks.SectionAlgebra](../../Blocks/SectionAlgebra.lean) · [Blocks.Summands](../../Blocks/Summands.lean) · [Blocks.RegularSections](RegularSections.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Blocks.lean | 2 | [Blocks/FarTwists](FarTwists.lean) → [Crystalline/Blocks](../Blocks.lean) |
 | PositionCondition | 2 | [Blocks/Characters](Characters.lean) → [PositionCondition/Blocks](../PositionCondition/Blocks.lean) |
 | ArtinFormalism | 1 | [Blocks/Characters](Characters.lean) → [ArtinFormalism/LocalBlocks](../ArtinFormalism/LocalBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [Diagon
 
 [Universes/Existence](Existence.lean) → [ShtukaModels/GenericProduct](../../../FormsAsCovers/MainTheorem/Diagonal/ShtukaModels/GenericProduct.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L257) at line 257
+## Statement of `lift_fixes`
 
-~~~lean
-theorem nonempty_universe (K : Type) [Field K] : Nonempty (Universe K) := by
-~~~
+In this directory, [Universes.Existence](Existence.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace g : \mathsf{Sym} \rbrace$
+
+- $( h : \forall i \in I , g \thinspace i = i )$
+
+The conclusion is
+
+$$
+\forall s \in \mathsf{blocks} \thinspace I , \mathsf{lift} \thinspace g \thinspace s = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_fixes
+    {g : Sym}
+    (h : ∀ i ∈ I, g i = i) :
+    ∀ s ∈ blocks I, lift g s = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Scalars"]
+    m1["Existence"]
+    m2["PerfectScalars"]
+    m3["Universes"]
+    m4["GenericProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisGroup.Scalars](../GaloisGroup/Scalars.lean) · [Universes.Existence](Existence.lean) · [Examples.PerfectScalars](../Examples/PerfectScalars.lean) · [Statement.Universes](../../Statement/Universes.lean) · [ShtukaModels.GenericProduct](../../../FormsAsCovers/MainTheorem/Diagonal/ShtukaModels/GenericProduct.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FormsAsCovers | 1 | [Universes/Existence](Existence.lean) → [ShtukaModels/GenericProduct](../../../FormsAsCovers/MainTheorem/Diagonal/ShtukaModels/GenericProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

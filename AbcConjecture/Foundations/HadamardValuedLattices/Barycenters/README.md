@@ -16,17 +16,48 @@ One exit from this directory is [Minimizers](Minimizers.lean), imported by [Foun
 
 [Barycenters/Minimizers](Minimizers.lean) → [HadamardValuedLattices/Projection](../Projection.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minimizers.lean](Minimizers.lean#L92) at line 92
+## Statement of `le_of_forall_frac`
 
-~~~lean
-theorem exists_bary {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x : ι → X) [Nonempty X] : ∃ b : X,
-~~~
+In this directory, [Barycenters.Minimizers](Minimizers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPoints.lean](FixedPoints.lean#L75) at line 75
+- $\lbrace a \thinspace b \thinspace D : \mathbb{R} \rbrace$
 
-~~~lean
-theorem bary_orbit [Nonempty X] [Fintype G] (y : X) :
-~~~
+- $( h : \forall t \in \mathsf{Set} . \mathsf{Ioc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 , a + ( 1 - t ) \cdot D \le b )$
+
+The conclusion is
+
+$$
+a + D \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_forall_frac
+    {a b D : ℝ}
+    (h : ∀ t ∈ Set.Ioc (0:ℝ) 1, a + (1 - t) * D ≤ b) :
+    a + D ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeodesicLemmas"]
+    m1["Minimizers"]
+    m2["FixedPoints"]
+    m3["Projection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean) · [Barycenters.Minimizers](Minimizers.lean) · [Barycenters.FixedPoints](FixedPoints.lean) · [HadamardValuedLattices.Projection](../Projection.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Projection.lean | 1 | [Barycenters/Minimizers](Minimizers.lean) → [HadamardValuedLattices/Projection](../Projection.lean) |
 | ProjectionLemmas.lean | 1 | [Barycenters/FixedPoints](FixedPoints.lean) → [HadamardValuedLattices/ProjectionLemmas](../ProjectionLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

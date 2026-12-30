@@ -16,17 +16,50 @@ One exit from this directory is [Orthogonality](Orthogonality.lean), imported by
 
 [RankinSelberg/Orthogonality](Orthogonality.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Orthogonality.lean](Orthogonality.lean#L74) at line 74
+## Statement of `ps_conj`
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.nOrth_holds : ArtinGalois.ComparisonReductions.OrthogonalityOfLocalGlobal := by
-~~~
+In this directory, [RankinSelberg.Convergence](Convergence.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L57) at line 57
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.ComparisonReductions.rankinSelbergFunEqReduction_holds : ArtinGalois.ComparisonReductions.RankinSelbergFunEqReduction :=
-~~~
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ps} \thinspace ( a . \mathsf{map} \thinspace \mathsf{conj} ) \thinspace m = \mathsf{conj} \thinspace ( \mathsf{ps} \thinspace a \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_conj
+    (a : Multiset ℂ)
+    (m : ℕ) :
+    ps (a.map conj) m = conj (ps a m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Convergence"]
+    m2["Contragredient"]
+    m3["GammaVerticalStrips"]
+    m4["LogarithmicGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspForms.Main](../../../../Functoriality/SmallRank/Assembly/CuspForms/Main.lean) · [RankinSelberg.Convergence](Convergence.lean) · [CompletedLFunctions.Contragredient](../../../../Functoriality/Statements/LFunctions/CompletedLFunctions/Contragredient.lean) · [IntegralTransforms.GammaVerticalStrips](../../../../Functoriality/SmallRank/Analysis/IntegralTransforms/GammaVerticalStrips.lean) · [RankinSelberg.LogarithmicGrowth](LogarithmicGrowth.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [RankinSelberg/LogarithmicGrowth](LogarithmicGrowth.lean) → [LuoRudnickSarnak/RankinSelbergWeights](../../AutomorphicForms/LuoRudnickSarnak/RankinSelbergWeights.lean) |
 | CriticalFunctionalEquation | 1 | [RankinSelberg/ArchimedeanExponents](ArchimedeanExponents.lean) → [CriticalFunctionalEquation/ComplexWeilWeights](../CriticalFunctionalEquation/ComplexWeilWeights.lean) |
 | VerticalStripBounds | 1 | [RankinSelberg/GeneralCase](GeneralCase.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

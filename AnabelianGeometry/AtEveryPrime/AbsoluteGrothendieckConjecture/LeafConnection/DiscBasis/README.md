@@ -16,17 +16,54 @@ One exit from this directory is [AlmostInvariantQuotients](AlmostInvariantQuotie
 
 [DiscBasis/AlmostInvariantQuotients](AlmostInvariantQuotients.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AlmostInvariantQuotients.lean](AlmostInvariantQuotients.lean#L53) at line 53
+## Statement of `B_lev_atEveryPrime`
 
-~~~lean
-theorem leafAlmostInvariantFromLowLevel_holds_atEveryPrime (p : ℕ) [Fact p.Prime] (hI : AlmostInvariantFromLowLevelAtEveryPrime p) (hN : CoordinateNormProperties p) (_ : IsNormProperties p) (_ : Indepen…
-~~~
+In this directory, [DiscBasis.AlmostInvariantQuotients](AlmostInvariantQuotients.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelFractions.lean](LevelFractions.lean#L88) at line 88
+- $( i : \mathsf{Fin} \thinspace ( m + 1 ) )$
 
-~~~lean
-theorem nabla_br_smul_atEveryPrime (W : Z.M0) (a : Fin Z.M.h → ℤ_[p]) (ψ : Fin Z.M.R → LeafSeriesFractionField m Z.G.CC) :
-~~~
+- $( x : \mathsf{Fin} \thinspace Z . B . h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists a , Z . B . \beta \thinspace i \thinspace x = \mathsf{lev} \thinspace Z . j \thinspace Z . \beta \thinspace i \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem B_lev_atEveryPrime
+    (i : Fin (m + 1))
+    (x : Fin Z.B.h → ℤ_[p]) :
+    ∃ a, Z.B.β i x = lev Z.j Z.β i a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>LeafConnection.DiscBasis.AlmostInvariantQuotients"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Leaf<br/>Connection.DiscBasis.AlmostInvariantQuotients"]
+    m2["ClassSeparation"]
+    m3["AlmostInvariant<br/>Statements"]
+    m4["LineBasis"]
+    m5["CoordinatesAndNorms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiscBasis.AlmostInvariantQuotients](../../../../AbsoluteGrothendieckConjecture/LeafConnection/DiscBasis/AlmostInvariantQuotients.lean) · [DiscBasis.AlmostInvariantQuotients](AlmostInvariantQuotients.lean) · [DirectImage.ClassSeparation](../DirectImage/ClassSeparation.lean) · [LeafConnection.AlmostInvariantStatements](../AlmostInvariantStatements.lean) · [DiscBasis.LineBasis](LineBasis.lean) · [LeafConnection.CoordinatesAndNorms](../CoordinatesAndNorms.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 2 | [DiscBasis/LevelFractions](LevelFractions.lean) → [LeafLattices/DiscLatticeBasis](../../ClosedGroupsModuloCusps/LeafLattices/DiscLatticeBasis.lean) |
 | CoordinatesAndNorms.lean | 1 | [DiscBasis/AlmostInvariantQuotients](AlmostInvariantQuotients.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

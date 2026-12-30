@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeadingFormRealization/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `leadingFormRealization_holds_atEveryPrime`
 
-~~~lean
-theorem leadingFormRealization_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : LeadingFormRealizationAtEveryPrime p := by
-~~~
+In this directory, [LeadingFormRealization.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `LeadingFormRealizationAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leadingFormRealization_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    LeadingFormRealizationAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.LeadingFormRealization.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.LeadingFormRealization.Main"]
+    m2["FunctionStatements"]
+    m3["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeadingFormRealization.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/LeadingFormRealization/Main.lean) · [LeadingFormRealization.Main](Main.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -46,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 1 | [LeadingFormRealization/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

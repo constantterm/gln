@@ -16,17 +16,46 @@ One exit from this directory is [Rigidity](Rigidity.lean), imported by [AllRanks
 
 [Limit/Rigidity](Rigidity.lean) → [Base/SpanningFrames](../../../AllRanks/Base/SpanningFrames.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rigidity.lean](Rigidity.lean#L148) at line 148
+## Statement of `isPacking_iff`
 
-~~~lean
-theorem rigid (f : Surjective π) (m : T ∈ C.frames) (w : 0 < T.width) (j : SitedFieldEmbedding k Ω) (s : Finset I) (p : 0 < δ) : ∃ s', ∃ δ' > 0,
-~~~
+In this directory, [Limit.Normalisation](Normalisation.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [Normalisation.lean](Normalisation.lean#L121) at line 121
+The conclusion is
 
-~~~lean
-theorem exists_turn [Finite I] (h : NearIso ⊤ δ ⊤ X ⊤ X') : ∃ Θ, IsPacking Θ ∧ ∀ i, dist (turn Θ (X i)) (X' i) ≤ δ := by
-~~~
+$$
+\mathsf{IsPacking} \thinspace \Theta \leftrightarrow \mathsf{GraphIso} \thinspace \Theta \thinspace \bot \thinspace \top \thinspace \bot \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPacking_iff :
+    IsPacking Θ ↔ GraphIso Θ ⊥ ⊤ ⊥ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubfieldConstants"]
+    m1["Normalisation"]
+    m2["SiteRelations"]
+    m3["IsomorphicFrames"]
+    m4["Rigidity"]
+    m5["Closure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.SubfieldConstants](../../RichFields/SubfieldConstants.lean) · [Limit.Normalisation](Normalisation.lean) · [RichFields.SiteRelations](../../RichFields/SiteRelations.lean) · [Curve.IsomorphicFrames](../../Curve/IsomorphicFrames.lean) · [Limit.Rigidity](Rigidity.lean) · [RationalFrames.Closure](../../../SteinbergRankThree/Surface/RationalFrames/Closure.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [Limit/Rigidity](Rigidity.lean) → [Equation/Local](../../../FormsAsCovers/ShtukaSquare/Equation/Local.lean) |
 | Main.lean | 1 | [Limit/Main](Main.lean) → [Descent/Main](../Main.lean) |
 | SteinbergForms | 1 | [Limit/Normalisation](Normalisation.lean) → [RationalFrames/Closure](../../../SteinbergForms/Variety/RationalFrames/Closure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

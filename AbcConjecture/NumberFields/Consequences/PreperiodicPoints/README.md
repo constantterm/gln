@@ -16,11 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Conseq
 
 [PreperiodicPoints/Statement](Statement.lean) → [PolarisedMaps/AbsoluteSiegelLemma](../PolarisedMaps/AbsoluteSiegelLemma.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L18) at line 18
+## Statement of `inv_mem_away`
 
-~~~lean
-structure RatMap (F : Type) [Field F] (δ : ℕ) where
-~~~
+In a related module on the import path, [StrongLangVojta.Defs](../../Vojta/StrongLangVojta/Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( P . M + 1 ) ) \thinspace \mathbb{Q} )$
+
+The conclusion is
+
+$$
+( \mathsf{aeval} \thinspace P . x \thinspace g )^{-1} \in P . \mathsf{away} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_away
+    (g : MvPolynomial (Fin (P.M + 1)) ℚ) :
+    (aeval P.x g)⁻¹ ∈ P.away g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vojta.Statement"]
+    m1["Defs"]
+    m2["Preperiodic<br/>Points.Statement"]
+    m3["AbsoluteSiegelLemma"]
+    m4["HeightStatement"]
+    m5["Foundations.Statement"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Vojta.Statement](../../Vojta/Statement.lean) · [StrongLangVojta.Defs](../../Vojta/StrongLangVojta/Defs.lean) · [PreperiodicPoints.Statement](Statement.lean) · [PolarisedMaps.AbsoluteSiegelLemma](../PolarisedMaps/AbsoluteSiegelLemma.lean) · [StrongLangVojta.HeightStatement](../../Vojta/StrongLangVojta/HeightStatement.lean) · [Foundations.Statement](../../Foundations/Statement.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PolarisedMaps | 1 | [PreperiodicPoints/Statement](Statement.lean) → [PolarisedMaps/AbsoluteSiegelLemma](../PolarisedMaps/AbsoluteSiegelLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

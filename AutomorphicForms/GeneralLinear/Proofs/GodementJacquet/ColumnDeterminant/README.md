@@ -16,17 +16,54 @@ One exit from this directory is [LeadingCoefficients](LeadingCoefficients.lean),
 
 [ColumnDeterminant/LeadingCoefficients](LeadingCoefficients.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LeadingCoefficients.lean](LeadingCoefficients.lean#L114) at line 114
+## Statement of `fix2`
 
-~~~lean
-theorem main : ColumnDeterminantCoefficients₂ := by
-~~~
+In this directory, [ColumnDeterminant.LeadingCoefficients](LeadingCoefficients.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L28) at line 28
+- $( \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem main : ColumnDeterminantConjInvariant := by
-~~~
+- $\lbrace a \thinspace c : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( \mathsf{hac} : a \ne c )$
+
+- $( h : \forall b , b \ne a \to b \ne c \to \sigma \thinspace b = b )$
+
+The conclusion is
+
+$$
+\sigma = 1 \lor \sigma = \mathsf{Equiv} . \mathsf{swap} \thinspace a \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix2
+    (σ : Equiv.Perm (Fin n))
+    {a c : Fin n}
+    (hac : a ≠ c)
+    (h : ∀ b, b ≠ a → b ≠ c → σ b = b) :
+    σ = 1 ∨ σ = Equiv.swap a c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductCoefficients"]
+    m1["LeadingCoefficients"]
+    m2["SphericalSquareEstimates"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ColumnDeterminant.ProductCoefficients](ProductCoefficients.lean) · [ColumnDeterminant.LeadingCoefficients](LeadingCoefficients.lean) · [GodementJacquet.SphericalSquareEstimates](../../../GodementJacquet/SphericalSquareEstimates.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanBounds | 1 | [ColumnDeterminant/Main](Main.lean) → [ArchimedeanBounds/PolynomialDivision](../../ArchimedeanBounds/PolynomialDivision.lean) |
 | EveryPlace | 1 | [ColumnDeterminant/LeadingCoefficients](LeadingCoefficients.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

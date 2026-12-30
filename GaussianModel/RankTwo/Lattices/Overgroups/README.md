@@ -16,17 +16,45 @@ One exit from this directory is [RationalSlopes](RationalSlopes.lean), imported 
 
 [Overgroups/RationalSlopes](RationalSlopes.lean) → [Lattices/GroupGenerators](../GroupGenerators.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalSlopes.lean](RationalSlopes.lean#L218) at line 218
+## Statement of `exists_conj`
 
-~~~lean
-theorem exists_level (m : h ∈ normaliser) (r : h ∈ rational) : ∃ γ, ∀ i j, ((h * ofInt γ) i j).1 = ((1 : G) i j).1 := by
-~~~
+In this directory, [Overgroups.RationalSlopes](RationalSlopes.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteCovolume.lean](FiniteCovolume.lean#L35) at line 35
+- $( m : h \in \mathsf{adjoint} \thinspace \mathsf{toArch} . \mathsf{range} )$
 
-~~~lean
-theorem finite_cosets (c : IsClosed (Δ : Set G)) (n : (Δ : Set G).Countable) (l : Γ ≤ Δ) : ((↑) '' (Δ : Set G) : Set Lat).Finite := by
-~~~
+The conclusion is
+
+$$
+\exists N \ne 0 , \forall \gamma \in \Gamma m \thinspace N , h^{-1} \cdot \gamma \cdot h \in \Gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conj
+    (m : h ∈ adjoint toArch.range) :
+    ∃ N ≠ 0, ∀ γ ∈ Γm N, h⁻¹ * γ * h ∈ Γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteCovolume"]
+    m1["RationalSlopes"]
+    m2["IrrationalSlope"]
+    m3["GroupGenerators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Overgroups.FiniteCovolume](FiniteCovolume.lean) · [Overgroups.RationalSlopes](RationalSlopes.lean) · [Overgroups.IrrationalSlope](IrrationalSlope.lean) · [Lattices.GroupGenerators](../GroupGenerators.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GroupGenerators.lean | 1 | [Overgroups/RationalSlopes](RationalSlopes.lean) → [Lattices/GroupGenerators](../GroupGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

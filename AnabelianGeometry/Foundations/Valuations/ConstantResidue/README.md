@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Logarithm
 
 [ConstantResidue/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `constantEmbedding_zero`
 
-~~~lean
-theorem degreeForcesProjectiveLinePlace_holds : PadicSections.G.DegreeForcesProjectiveLinePlace := by
-~~~
+In this directory, [ConstantResidue.LinearPolynomialValues](LinearPolynomialValues.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearPolynomialValues.lean](LinearPolynomialValues.lean#L49) at line 49
+- $( \mathsf{e1} : D . \mathsf{Om} \to \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem valuation_sub_one_eq_one_of_lt_one {W : ValuationSubring (RatFuncZModClosure p)} {a : RatFuncZModClosure p} (ha : W.valuation a < 1) :
-~~~
+- $( \mathsf{he} : \mathbf{N2} \thinspace p \thinspace D \thinspace \mathsf{e1} )$
+
+Here $\mathbf{N1}$ denotes `RatFuncZModClosure`, $\mathbf{N2}$ denotes `IsConstantFieldEmbedding`.
+
+The conclusion is
+
+$$
+\mathsf{e1} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantEmbedding_zero
+    (e1 : D.Om → RatFuncZModClosure p)
+    (he : IsConstantFieldEmbedding p D e1) :
+    e1 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NontrivialInertia"]
+    m1["LinearPolynomialValues"]
+    m2["Main"]
+    m3["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConstantResidue.NontrivialInertia](NontrivialInertia.lean) · [ConstantResidue.LinearPolynomialValues](LinearPolynomialValues.lean) · [ConstantResidue.Main](Main.lean) · [LogarithmicForms.Reduction](../../Curves/LogarithmicForms/Reduction.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [ConstantResidue/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

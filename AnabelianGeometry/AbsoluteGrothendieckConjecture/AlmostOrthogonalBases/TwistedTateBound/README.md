@@ -16,17 +16,54 @@ One exit from this directory is [Representation](Representation.lean), imported 
 
 [TwistedTateBound/Representation](Representation.lean) → [PowerSeriesLift/TateBound](../../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Representation.lean](Representation.lean#L227) at line 227
+## Statement of `cyclotomicTwistAction_one`
 
-~~~lean
-theorem tateBoundTwisted_holds (hp3 : 3 ≤ p) {i : ℕ} (hi : 1 ≤ i) : tateBoundTwisted (p := p) i :=
-~~~
+In this directory, [TwistedTateBound.Representation](Representation.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L65) at line 65
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tate_bound_cyclotomic_pow_openSubgroup (hp3 : 3 ≤ p) {i : ℕ} (hi : 1 ≤ i) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+- $( y : \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `cyclotomicTwistAction`, $\mathbf{N3}$ denotes `padicInertiaSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace i \thinspace ( 1 : \mathbf{N3} \thinspace p ) \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicTwistAction_one
+    {i : ℕ}
+    (y : ℂ_[p]) :
+    cyclotomicTwistAction i (1 : padicInertiaSubgroup p) y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroup"]
+    m1["Representation"]
+    m2["MemLp"]
+    m3["EveryLattice"]
+    m4["Main"]
+    m5["TateBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedTateBound.OpenSubgroup](OpenSubgroup.lean) · [TwistedTateBound.Representation](Representation.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TateBound.EveryLattice](../../SingleWeightOne/TateBound/EveryLattice.lean) · [TwistedTateBound.Main](Main.lean) · [PowerSeriesLift.TateBound](../../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 1 | [TwistedTateBound/Representation](Representation.lean) → [TateBound/ConstantField](../../ConstantClasses/TateBound/ConstantField.lean) |
 | LeafConnection | 1 | [TwistedTateBound/Representation](Representation.lean) → [GaussFieldGalois/MovedElements](../../LeafConnection/GaussFieldGalois/MovedElements.lean) |
 | TwistedTateBoundMain.lean | 1 | [TwistedTateBound/Main](Main.lean) → [AlmostOrthogonalBases/TwistedTateBoundMain](../TwistedTateBoundMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

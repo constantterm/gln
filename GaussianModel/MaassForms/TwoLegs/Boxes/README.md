@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [TwoLegs/Theta/
 
 [Boxes/Basic](Basic.lean) → [Theta/Values](../Theta/Values.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L111) at line 111
+## Statement of `exists_unmarked`
 
-~~~lean
-theorem Box.eventually_class {Q : Cl F → Prop} : (∀ᶠ c in fine F, Q c) ↔ ∀ᶠ x : Idele F in Ideles.fine F, Q x := by
-~~~
+In this directory, [Boxes.ChangingMarks](ChangingMarks.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L47) at line 47
+- $( X : \mathsf{Marked} \thinspace F \thinspace L )$
 
-~~~lean
-theorem exists_cube : ∃ r, ∀ z, P.mark z ≠ ⊤ → z ∈ Ideles.cube F r := P.bounded.exists_norm_le.imp fun _ h z n => by
-~~~
+The conclusion is
+
+$$
+\exists a , X \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unmarked
+    (X : Marked F L) :
+    ∃ a, X a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ChangingMarks"]
+    m2["BubblesAreBoxes"]
+    m3["FiniteStackApproximation"]
+    m4["Continuity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Boxes.Basic](Basic.lean) · [Boxes.ChangingMarks](ChangingMarks.lean) · [Boxes.BubblesAreBoxes](BubblesAreBoxes.lean) · [Boxes.FiniteStackApproximation](FiniteStackApproximation.lean) · [Boxes.Continuity](Continuity.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta | 2 | [Boxes/Basic](Basic.lean) → [Theta/Values](../Theta/Values.lean) |
 | AllRanks | 1 | [Boxes/ChangingMarks](ChangingMarks.lean) → [Descent/ShortDirectionSolutions](../../../AllRanks/Descent/ShortDirectionSolutions.lean) |
 | Flow | 1 | [Boxes/FiniteStackApproximation](FiniteStackApproximation.lean) → [Flow/CountInvariance](../Flow/CountInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

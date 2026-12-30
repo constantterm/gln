@@ -16,17 +16,53 @@ One exit from this directory is [Traces](Traces.lean), imported by [Shtukas/Abel
 
 [Vectors/Traces](Traces.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Traces.lean](Traces.lean#L158) at line 158
+## Statement of `mem_plain`
 
-~~~lean
-theorem traces (F : Factors D.frames (M.family _)) (le : M.p₁ D.dim_pos ≤ D.v₁.p)
-~~~
+In this directory, [Vectors.RootFixingSymmetries](RootFixingSymmetries.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L178) at line 178
+- $\lbrace P : \mathbb{Z} [ X ] \rbrace$
 
-~~~lean
-theorem coacts (le : M.p₁ D.dim_pos ≤ D.v₁.p) (hp : I.HasSize (fun i => (D.v (a i)).p) 1) : D.Coacts W a := by
-~~~
+- $( m : P . \mathsf{Monic} )$
+
+- $\lbrace \sigma : \mathsf{GalQ} \rbrace$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{plain} \thinspace P \leftrightarrow \forall a : \mathsf{Qbar} , \mathsf{aeval} \thinspace a \thinspace P = 0 \to \sigma \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_plain
+    {P : ℤ[X]}
+    (m : P.Monic)
+    {σ : GalQ} :
+    σ ∈ plain P ↔ ∀ a : Qbar, aeval a P = 0 → σ a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Factors"]
+    m1["RootFixingSymmetries"]
+    m2["Operators"]
+    m3["Family"]
+    m4["Traces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Vectors.Factors](Factors.lean) · [Vectors.RootFixingSymmetries](RootFixingSymmetries.lean) · [Frames.Operators](../Order/Frames/Operators.lean) · [Curves.Family](../Curves/Family.lean) · [Vectors.Traces](Traces.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Order | 2 | [Vectors/Factors](Factors.lean) → [CanonicalLifts/Factors](../Order/CanonicalLifts/Factors.lean) |
 | FixedLattice | 1 | [Vectors/Defs](Defs.lean) → [FixedLattice/Tensors](../FixedLattice/Tensors.lean) |
 | WeightOneOccurrence.lean | 1 | [Vectors/Traces](Traces.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

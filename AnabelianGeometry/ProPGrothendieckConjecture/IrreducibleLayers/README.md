@@ -16,17 +16,50 @@ One exit from this directory is [IrreducibleLayer/InertiaAtPlace](IrreducibleLay
 
 [IrreducibleLayer/InertiaAtPlace](IrreducibleLayer/InertiaAtPlace.lean) → [SectionOne/Part24](../LemmasTwo/SectionOne/Part24.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IrreducibleLayer/InertiaAtPlace.lean](IrreducibleLayer/InertiaAtPlace.lean#L104) at line 104
+## Statement of `lift_mem_and_map_lift`
 
-~~~lean
-theorem exists_place_inertia_of_point_inertia [IsAlgClosed F] (A : Finset Ω) {t : Ω} (ht : t ∈ A) (n : Transcendental F t) [Algebra.IsAlgebraic F⟮t⟯ Ω] (m : Ideal (integralClosure (Algebra.adjoin F (A :…
-~~~
+In this subtree, [Representations.KernelPowers](InertiaAction/Representations/KernelPowers.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IrreducibleLayer/Statements.lean](IrreducibleLayer/Statements.lean#L17) at line 17
+- $\lbrace e \rbrace$
 
-~~~lean
-def ConjugatesActionBy (s : Ω → Ω) (c : MulAut Q) : Prop := Continuous c ∧ ∀ e, ∃ e', (∀ z, π e' (s z) = s (π e z)) ∧ ∀ y y', j y' = e * j y * e⁻¹ → j (c y') = e' * j (c y) * e'⁻¹
-~~~
+- $( h : \exists x \in U , q \thinspace x = e )$
+
+The conclusion is
+
+$$
+\mathsf{lf} \thinspace q \thinspace U \thinspace e \in U \land q \thinspace ( \mathsf{lf} \thinspace q \thinspace U \thinspace e ) = e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_mem_and_map_lift
+    {e}
+    (h : ∃ x ∈ U, q x = e) :
+    lf q U e ∈ U ∧ q (lf q U e) = e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationByPoint"]
+    m1["KernelPowers"]
+    m2["FixedVectors"]
+    m3["FixedVectorsMain"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.ConjugationByPoint](InertiaAction/Statements/ConjugationByPoint.lean) · [Representations.KernelPowers](InertiaAction/Representations/KernelPowers.lean) · [Representations.FixedVectors](InertiaAction/Representations/FixedVectors.lean) · [Representations.FixedVectorsMain](InertiaAction/Representations/FixedVectorsMain.lean) · [Representations.Part04](InertiaAction/Representations/Part04.lean)
 
 ## Subdirectories
 
@@ -92,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 39 | [IrreducibleLayer/InertiaAtPlace](IrreducibleLayer/InertiaAtPlace.lean) → [SectionOne/Part24](../LemmasTwo/SectionOne/Part24.lean) |
 | Curves | 25 | [CommutingPowers/SurjectiveRationalPart](CommutingPowers/SurjectiveRationalPart.lean) → [Part03/Main](../Curves/Part03/Main.lean) |
 | Monodromy | 21 | [Cohomology/TraceFormGram](SurfaceGroupCase/Cohomology/TraceFormGram.lean) → [LemmasPart01/Part04](../Monodromy/LemmasPart01/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

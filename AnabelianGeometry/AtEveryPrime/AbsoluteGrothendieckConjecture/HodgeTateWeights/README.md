@@ -16,17 +16,49 @@ One exit from this directory is [CurveEigensectionCount](CurveEigensectionCount.
 
 [HodgeTateWeights/CurveEigensectionCount](CurveEigensectionCount.lean) → [ProPCurveGroup/LocalEquivalence](../ProPCurveGroup/LocalEquivalence.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveEigensectionCount.lean](CurveEigensectionCount.lean#L10) at line 10
+## Statement of `exists_isOpen_mem_fixedField₃_atEveryPrime`
 
-~~~lean
-theorem curve_eigensection_count_holds_atEveryPrime : CurveSurfaceGroup.EigensectionCountBoundAtEveryPrime p := coreImpliesCurveStatement_holds_atEveryPrime p (eigensection_count_holds_atEveryPrime p)
-~~~
+In this subtree, [GaloisTheory.FunctionFields](SemilinearTower/GaloisTheory/FunctionFields.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionCount.lean](EigensectionCount.lean#L33) at line 33
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem eigensection_count_holds_atEveryPrime : CoreStatement₂AtEveryPrime p := EigensectionCount.dec_core_atEveryPrime (senMatrixExists_holds₂_atEveryPrime p) (sectionGivesEigensections_holds_atEveryPr…
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isOpen_mem_fixedField₃_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeDegrees"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.GaloisTheory.FunctionFields"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.SemilinearTower.GaloisTheory.FunctionFields"]
+    m3["Places"]
+    m4["GaussChainRule"]
+    m5["GaloisRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTheory.RelativeDegrees](SemilinearTower/GaloisTheory/RelativeDegrees.lean) · [GaloisTheory.FunctionFields](SemilinearTower/GaloisTheory/FunctionFields.lean) · [GaloisTheory.FunctionFields](../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/GaloisTheory/FunctionFields.lean) · [GaloisTheory.Places](SemilinearTower/GaloisTheory/Places.lean) · [GaloisTheory.GaussChainRule](SemilinearTower/GaloisTheory/GaussChainRule.lean) · [OpenCurveQuotient.GaloisRestriction](../UnramifiedTowers/OpenCurveQuotient/GaloisRestriction.lean)
 
 ## Subdirectories
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | UnramifiedTowers | 6 | [SemilinearTower/Statement](SemilinearTower/Statement.lean) → [UnramifiedTowers/Statement](../UnramifiedTowers/Statement.lean) |
 | ProPCurveGroup | 1 | [HodgeTateWeights/CurveEigensectionCount](CurveEigensectionCount.lean) → [ProPCurveGroup/LocalEquivalence](../ProPCurveGroup/LocalEquivalence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

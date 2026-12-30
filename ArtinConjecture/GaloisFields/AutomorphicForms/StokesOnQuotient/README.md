@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Poincar
 
 [StokesOnQuotient/Main](Main.lean) → [PoincareDuality/PairingStokes](../../Topology/PoincareDuality/PairingStokes.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `integrable_sc`
 
-~~~lean
-theorem ArtinGalois.QuotientStokesForms.quotientStokesOfDivergence_holds : ArtinGalois.QuotientStokesForms.QuotientStokesOfDivergence := by
-~~~
+In this directory, [StokesOnQuotient.SlabPairingWeight](SlabPairingWeight.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedStokes.lean](WeightedStokes.lean#L151) at line 151
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem stokes_gen (hDiv : ArtinGalois.QuotientStokesForms.QuotientStokesVanishing) {ρ : ℝ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ)
-~~~
+- $( \mathsf{hr} : 0 \lt r )$
+
+- $( f : X . Z \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{Integrable} \thinspace ( f \thinspace \circ \mathsf{sc} \thinspace X \thinspace r ) \thinspace X . \mu \leftrightarrow \mathsf{Integrable} \thinspace f \thinspace X . \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integrable_sc
+    {r : ℝ}
+    (hr : 0 < r)
+    (f : X.Z → ℂ) :
+    Integrable (f ∘ sc X r) X.μ ↔ Integrable f X.μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeScaling"]
+    m1["SlabPairingWeight"]
+    m2["WeightedPairing"]
+    m3["Reduction"]
+    m4["RayIntegrandReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[StokesOnQuotient.ConeScaling](ConeScaling.lean) · [StokesOnQuotient.SlabPairingWeight](SlabPairingWeight.lean) · [StokesOnQuotient.WeightedPairing](WeightedPairing.lean) · [RayFormIntegral.Reduction](../RayFormIntegral/Reduction.lean) · [RayFormIntegral.RayIntegrandReduction](../RayFormIntegral/RayIntegrandReduction.lean)
 
 ## Files here
 
@@ -79,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RayFormIntegral | 4 | [StokesOnQuotient/SlabPairingWeight](SlabPairingWeight.lean) → [RayFormIntegral/Reduction](../RayFormIntegral/Reduction.lean) |
 | Topology | 3 | [StokesOnQuotient/Main](Main.lean) → [PoincareDuality/PairingStokes](../../Topology/PoincareDuality/PairingStokes.lean) |
 | Assembly | 1 | [StokesOnQuotient/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Irreducibility](Irreducibility.lean), imported 
 
 [RegularAlgebraic/Irreducibility](Irreducibility.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Irreducibility.lean](Irreducibility.lean#L140) at line 140
+## Statement of `intS_of_rank_pos`
 
-~~~lean
-theorem approximantIrreducible_of (h : RegularReciprocity.St.GaloisRepresentationIrreducible) : IwahoriCharpolyStatements.ApproximantIrreducible := by
-~~~
+In this directory, [RegularAlgebraic.CMFields](CMFields.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeValuesRationality.lean](HeckeValuesRationality.lean#L1878) at line 1878
+- $( s : \mathsf{Prop} )$
 
-~~~lean
-theorem iwM (hI : RegularAlgebraicCMIrreducible) : SemistableRefinementFlag := iwahoriSemistableRefinementFlagOfLaws_holds monodromy_and_weilDeligne_laws hI (SemistableCompatibility.P.towY_of_worldLaws …
-~~~
+Here $\mathbf{N1}$ denotes `InteriorClassesShiftFamilies`.
+
+The conclusion is
+
+$$
+\forall n , 0 \lt n \to J . \mathbf{N1} \thinspace s \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intS_of_rank_pos
+    (s : Prop) :
+    ∀ n, 0 < n → J.InteriorClassesShiftFamilies s n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromInteriorCohomology"]
+    m1["CMFields"]
+    m2["PolarisedTwist"]
+    m3["GaloisRepresentation<br/>Existence"]
+    m4["HeckeValuesRationality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RegularAlgebraic.FromInteriorCohomology](FromInteriorCohomology.lean) · [RegularAlgebraic.CMFields](CMFields.lean) · [RegularAlgebraic.PolarisedTwist](PolarisedTwist.lean) · [Reciprocity.GaloisRepresentationExistence](../Reciprocity/GaloisRepresentationExistence.lean) · [RegularAlgebraic.HeckeValuesRationality](HeckeValuesRationality.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 5 | [RegularAlgebraic/Irreducibility](Irreducibility.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

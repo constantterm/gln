@@ -16,17 +16,51 @@ One exit from this directory is [SymplecticEnvelopingAlgebra](SymplecticEnvelopi
 
 [SmoothVectors/SymplecticEnvelopingAlgebra](SymplecticEnvelopingAlgebra.lean) → [Replicas/ChevalleyReplicas](../../Algebra/Replicas/ChevalleyReplicas.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SymplecticEnvelopingAlgebra.lean](SymplecticEnvelopingAlgebra.lean#L1406) at line 1406
+## Statement of `cham_iff_al_nonneg`
 
-~~~lean
-theorem hecht_schmid_leading_exponents : HechtSchmidLeadingExponents := by
-~~~
+In this directory, [SmoothVectors.OneVariableEstimates](OneVariableEstimates.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneVariableEstimates.lean](OneVariableEstimates.lean#L125) at line 125
+- $\lbrace H : \mathsf{Fin} \thinspace n \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem sort_ex (lam : Fin n → ℕ) (p : Equiv.Perm (Fin n)) (e : Fin n → ℤˣ) (i : Fin n)
-~~~
+Here $\mathbf{N1}$ denotes `InPositiveChamber`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace H \leftrightarrow \forall i , 0 \le \mathsf{al} \thinspace i \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cham_iff_al_nonneg
+    {H : Fin n → ℝ} :
+    InPositiveChamber H ↔ ∀ i, 0 ≤ al i H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothRepresentation<br/>Theorems"]
+    m1["OneVariableEstimates"]
+    m2["HarrisTaylorStatement"]
+    m3["Symplectic<br/>EnvelopingAlgebra"]
+    m4["ExponentBound"]
+    m5["Descending<br/>ProductExponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Definitions.SmoothRepresentationTheorems](../../AutomorphicForms/Definitions/SmoothRepresentationTheorems.lean) · [SmoothVectors.OneVariableEstimates](OneVariableEstimates.lean) · [LocalLanglands.HarrisTaylorStatement](../../PadicGroups/LocalLanglands/HarrisTaylorStatement.lean) · [SmoothVectors.SymplecticEnvelopingAlgebra](SymplecticEnvelopingAlgebra.lean) · [UnitaryGeneric.ExponentBound](../../PadicGroups/UnitaryGeneric/ExponentBound.lean) · [LocalRankinSelberg.DescendingProductExponents](../../LFunctions/LocalRankinSelberg/DescendingProductExponents.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [SmoothVectors/OneVariableEstimates](OneVariableEstimates.lean) → [LocalRankinSelberg/DescendingProductExponents](../../LFunctions/LocalRankinSelberg/DescendingProductExponents.lean) |
 | PadicGroups | 1 | [SmoothVectors/OneVariableEstimates](OneVariableEstimates.lean) → [UnitaryGeneric/ExponentBound](../../PadicGroups/UnitaryGeneric/ExponentBound.lean) |
 | UnitaryDiscreteSeries | 1 | [SmoothVectors/OneVariableEstimates](OneVariableEstimates.lean) → [UnitaryDiscreteSeries/SingularValueDecomposition](../UnitaryDiscreteSeries/SingularValueDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

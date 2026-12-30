@@ -16,17 +16,47 @@ One exit from this directory is [BlockFunctor](BlockFunctor.lean), imported by [
 
 [BlockPresentation/BlockFunctor](BlockFunctor.lean) → [ChartFiniteness/EilenbergWattsPresentation](../../PatchedComplexes/ChartFiniteness/EilenbergWattsPresentation.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockFunctor.lean](BlockFunctor.lean#L160) at line 160
+## Statement of `pi_kap`
 
-~~~lean
-theorem pres_at (ok : y.Ok) {M : ℕ} (B : Blk N M D.K) (le : B.V ⊆ wild p _) {J : Subgroup (GA D.K M)}
-~~~
+In this directory, [BlockPresentation.ExactFunctor](ExactFunctor.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactFunctor.lean](ExactFunctor.lean#L219) at line 219
+- $( t )$
 
-~~~lean
-theorem pres_of (𝔽 : Rep.{0} R J ⥤ ModuleCat.{0} R) [𝔽.Additive]
-~~~
+The conclusion is
+
+$$
+\mathsf{piLin} \thinspace \varphi \thinspace h \varphi \thinspace ( \mathsf{kapLin} \thinspace W \thinspace t ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_kap
+    (t) :
+    piLin φ hφ (kapLin W t) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDefs"]
+    m1["ExactFunctor"]
+    m2["BlockFunctor"]
+    m3["EilenbergWatts<br/>Presentation"]
+    m4["RankLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [BlockPresentation.ExactFunctor](ExactFunctor.lean) · [BlockPresentation.BlockFunctor](BlockFunctor.lean) · [ChartFiniteness.EilenbergWattsPresentation](../../PatchedComplexes/ChartFiniteness/EilenbergWattsPresentation.lean) · [ChartFiniteness.RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [BlockPresentation/BlockFunctor](BlockFunctor.lean) → [ChartFiniteness/EilenbergWattsPresentation](../../PatchedComplexes/ChartFiniteness/EilenbergWattsPresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

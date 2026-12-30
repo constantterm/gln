@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [GaussPoints/Ce
 
 [ZeroEstimate/Basic](Basic.lean) → [CellLists/ThinTubes](../ThinTubes.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L21) at line 21
+## Statement of `words_le`
 
-~~~lean
-theorem mul_le_ord {w : B.Arc} {d : ℝ≥0∞} {r : ℝ} (h : ∀ θ > 0, .ofReal θ ≤ d → excMod θ (w.j Y) (w.x A) ≤ e) :
-~~~
+In this directory, [ZeroEstimate.Words](Words.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateIdeals.lean](ConjugateIdeals.lean#L81) at line 81
+- $( l : Y \le N )$
 
-~~~lean
-theorem covers_orbit {σ : Shape F} {N A : F.Sub Unit} {a s e : ℝ} (c : IsCompact (U : Set H)) (d : Dense {A : F.Sub Unit | V.Finite (sys ⊤ A)})
-~~~
+The conclusion is
+
+$$
+\mathsf{words} \thinspace g \thinspace N \thinspace Y \thinspace n \thinspace j \le \mathsf{all} \thinspace g \thinspace N \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem words_le
+    (l : Y ≤ N) :
+    words g N Y n j ≤ all g N n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedTests"]
+    m1["Words"]
+    m2["Defs"]
+    m3["LawOfLargeNumbers"]
+    m4["WordErrorRemoval"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeBases.ReducedTests](../../../../RankTwo/Foundations/LatticeBases/ReducedTests.lean) · [ZeroEstimate.Words](Words.lean) · [GaussPoints.Defs](../../Defs.lean) · [TensorProducts.LawOfLargeNumbers](../../../../RankTwo/Foundations/TensorProducts/LawOfLargeNumbers.lean) · [CellLists.WordErrorRemoval](../WordErrorRemoval.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WordErrorRemoval.lean | 2 | [ZeroEstimate/Basic](Basic.lean) → [CellLists/WordErrorRemoval](../WordErrorRemoval.lean) |
 | ThinTubes.lean | 1 | [ZeroEstimate/Basic](Basic.lean) → [CellLists/ThinTubes](../ThinTubes.lean) |
 | ZeroEstimate.lean | 1 | [ZeroEstimate/ConjugateIdeals](ConjugateIdeals.lean) → [CellLists/ZeroEstimate](../ZeroEstimate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

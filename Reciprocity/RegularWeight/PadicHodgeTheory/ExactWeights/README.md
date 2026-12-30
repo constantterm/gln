@@ -16,17 +16,53 @@ One exit from this directory is [AbstractSeparation](AbstractSeparation.lean), i
 
 [ExactWeights/AbstractSeparation](AbstractSeparation.lean) → [DefiniteUnitary/PolynomialModels](../../AutomorphicForms/DefiniteUnitary/PolynomialModels.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbstractSeparation.lean](AbstractSeparation.lean#L1433) at line 1433
+## Statement of `exists_submultiset_sum_eq_lowestSum`
 
-~~~lean
-theorem pow_dvd_weight_update_sub {x y : X} {τ0 : E} {D m : ℕ} {c : Fin (n + 1) → ℕ} (hD : p ^ m ∣ D)
-~~~
+In this directory, [ExactWeights.AbstractSeparation](AbstractSeparation.lean#L1024) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistinctWeightsLimit.lean](DistinctWeightsLimit.lean#L668) at line 668
+- $( M : \mathsf{Multiset} \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem NonPolarizableAndCovers.torsionLimitImplication_holds : NonPolarizableAndCovers.TorsionLimitImplication := fun A1 A2 T hDS s p _ N d lo hi k _ P r ρ X Y hl hP hp hr hss hlim hρ hirr hXY hX => by
-~~~
+- $( k : \mathbb{N} )$
+
+- $( \mathsf{hk} : k \le M . \mathsf{card} )$
+
+The conclusion is
+
+$$
+\exists A \le M , A . \mathsf{card} = k \land \mathsf{lowS} \thinspace M \thinspace k = A . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_submultiset_sum_eq_lowestSum
+    (M : Multiset ℤ)
+    (k : ℕ)
+    (hk : k ≤ M.card) :
+    ∃ A ≤ M, A.card = k ∧ lowS M k = A.sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AbstractSeparation"]
+    m2["AllPlaces"]
+    m3["Statement"]
+    m4["PolynomialModels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [ExactWeights.AbstractSeparation](AbstractSeparation.lean) · [ExactWeights.AllPlaces](AllPlaces.lean) · [ExactWeights.Statement](Statement.lean) · [DefiniteUnitary.PolynomialModels](../../AutomorphicForms/DefiniteUnitary/PolynomialModels.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [ExactWeights/PolarisedForms](PolarisedForms.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | RefinedPoints | 3 | [ExactWeights/DistinctWeightsLimit](DistinctWeightsLimit.lean) → [RefinedPoints/TorsionLimits](../RefinedPoints/TorsionLimits.lean) |
 | NewtonHodge | 2 | [ExactWeights/AllPlaces](AllPlaces.lean) → [NewtonHodge/OneFactor](../NewtonHodge/OneFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

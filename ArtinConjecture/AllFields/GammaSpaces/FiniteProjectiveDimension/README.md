@@ -16,17 +16,49 @@ One exit from this directory is [Cones](Cones.lean), imported by [GammaSpaces/La
 
 [FiniteProjectiveDimension/Cones](Cones.lean) → [LadderLimits/Basic](../LadderLimits/Basic.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cones.lean](Cones.lean#L43) at line 43
+## Statement of `finPd_of_quasiIso`
 
-~~~lean
-theorem exists_injBound (S : Type) [Finite S] (n : ℕ) : ∃ r : ℕ, ∀ (k : Type) [Field k] [CharP k p] (J : Type) [SmallCategory J],
-~~~
+In this directory, [FiniteProjectiveDimension.Cones](Cones.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Criteria.lean](Criteria.lean#L99) at line 99
+- $( h : \forall i , \mathsf{QuasiIso} \thinspace ( f . \mathsf{app} \thinspace i ) )$
 
-~~~lean
-theorem finPd_iff_borel (g : Γ) (hg : orderOf g = p) (gen : ∀ x, x ∈ Subgroup.zpowers g) (f : P ⟶ Q) {d : ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `ConeFiniteProjDim`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finPd_of_quasiIso
+    (h : ∀ i, QuasiIso (f.app i)) :
+    ConeFiniteProjDim f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Cones"]
+    m2["Basic"]
+    m3["ShiftsAndRoofs"]
+    m4["TwistedChains"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProjectiveDimension.Main](../ProjectiveDimension/Main.lean) · [FiniteProjectiveDimension.Cones](Cones.lean) · [LadderLimits.Basic](../LadderLimits/Basic.lean) · [CyclicTower.ShiftsAndRoofs](../CyclicTower/ShiftsAndRoofs.lean) · [TateEquivalence.TwistedChains](../TateEquivalence/TwistedChains.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectiveDimension | 2 | [FiniteProjectiveDimension/Defs](Defs.lean) → [ProjectiveDimension/Triangles](../ProjectiveDimension/Triangles.lean) |
 | TateEquivalence | 2 | [FiniteProjectiveDimension/Cones](Cones.lean) → [TateEquivalence/TwistedChains](../TateEquivalence/TwistedChains.lean) |
 | CellAttachment | 1 | [FiniteProjectiveDimension/Criteria](Criteria.lean) → [CellAttachment/ExtIsomorphisms](../CellAttachment/ExtIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

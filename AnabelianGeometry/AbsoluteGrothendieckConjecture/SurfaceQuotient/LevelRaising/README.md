@@ -16,17 +16,54 @@ One exit from this directory is [Pushforward](Pushforward.lean), imported by [In
 
 [LevelRaising/Pushforward](Pushforward.lean) → [CharacterVarieties/Part03](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pushforward.lean](Pushforward.lean#L55) at line 55
+## Statement of `up_th_add`
 
-~~~lean
-theorem up_push_th {j h : ℕ} (y : Matrix (Fin j) (Fin h) ℤ_[p]) (z : Fin j → ℤ_[p]) :
-~~~
+In this directory, [LevelRaising.Valuation](Valuation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Valuation.lean](Valuation.lean#L33) at line 33
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem up_th_neg {h : ℕ} (a : Fin h → ℤ_[p]) : th p a * th p (-a) = 1 := by
-~~~
+- $( a \thinspace b : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( a + b ) = \mathsf{th} \thinspace p \thinspace a \cdot \mathsf{th} \thinspace p \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_th_add
+    {h : ℕ}
+    (a b : Fin h → ℤ_[p]) :
+    th p (a + b) = th p a * th p b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Grading"]
+    m1["LevelRaising.Valuation"]
+    m2["GramMatrix.Valuation"]
+    m3["PowerSeriesIdeals"]
+    m4["Main"]
+    m5["FormComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelRaising.Grading](Grading.lean) · [LevelRaising.Valuation](Valuation.lean) · [GramMatrix.Valuation](../GramMatrix/Valuation.lean) · [RankDivisibility.PowerSeriesIdeals](../RankDivisibility/PowerSeriesIdeals.lean) · [LevelRaising.Main](Main.lean) · [LevelRaising.FormComparison](FormComparison.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 4 | [LevelRaising/Pushforward](Pushforward.lean) → [CharacterVarieties/Part03](../../../ProPGrothendieckConjecture/InfiniteGeometricImage/CharacterVarieties/Part03.lean) |
 | Main.lean | 1 | [LevelRaising/Main](Main.lean) → [SurfaceQuotient/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

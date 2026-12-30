@@ -16,17 +16,49 @@ One exit from this directory is [Basis](Basis.lean), imported by [Field/LinearDi
 
 [Transcendence/Basis](Basis.lean) → [LinearDisjointness/Basic](../LinearDisjointness/Basic.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L134) at line 134
+## Statement of `mem_algebraicHull`
 
-~~~lean
-theorem IsTranscendenceBasis.isAlgebraic_apply {L F ι : Type*} [Field L] [Field F] [Algebra L F]
-~~~
+In this directory, [Transcendence.Dimension](Dimension.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicIndependent.lean](AlgebraicIndependent.lean#L130) at line 130
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem AlgebraicIndependent.isAlgebraic_of_isAlgebraic_adjoin_range {E R L σ : Type*} [Field E]
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{algebraicHull} \thinspace K \thinspace s \leftrightarrow \mathsf{IsAlgebraic} \thinspace ( \mathsf{adjoin} \thinspace K \thinspace s ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_algebraicHull
+    {z : Ω} :
+    z ∈ algebraicHull K s ↔ IsAlgebraic (adjoin K s) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basis"]
+    m1["Dimension"]
+    m2["AlgebraicIndependent"]
+    m3["TranscendenceDegree"]
+    m4["RelationDegree"]
+    m5["Specialization"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transcendence.Basis](Basis.lean) · [Transcendence.Dimension](Dimension.lean) · [Transcendence.AlgebraicIndependent](AlgebraicIndependent.lean) · [Etale.TranscendenceDegree](../../CommutativeAlgebra/Etale/TranscendenceDegree.lean) · [Transcendence.RelationDegree](RelationDegree.lean) · [Point.Specialization](../Point/Specialization.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Birational | 1 | [Transcendence/Basis](Basis.lean) → [Birational/Growth](../../Birational/Growth.lean) |
 | Curve | 1 | [Transcendence/Basis](Basis.lean) → [Curve/FunctionField](../../Curve/FunctionField.lean) |
 | Derivation | 1 | [Transcendence/Derivation](Derivation.lean) → [Derivation/Generators](../../Derivation/Generators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

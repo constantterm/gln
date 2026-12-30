@@ -16,17 +16,45 @@ One exit from this directory is [SphericalEmbedding](SphericalEmbedding.lean), i
 
 [BorelCoinvariants/SphericalEmbedding](SphericalEmbedding.lean) → [JacquetEigenspace/Main](../JacquetEigenspace/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalEmbedding.lean](SphericalEmbedding.lean#L111) at line 111
+## Statement of `exists_ff_eq_iff`
 
-~~~lean
-theorem ArtinGalois.PrincipalSeriesJacquet.sphEmb_holds : ArtinGalois.PrincipalSeriesJacquet.SphEmb := by
-~~~
+In this directory, [BorelCoinvariants.AdjacentPlaces](AdjacentPlaces.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BorelFunctional.lean](BorelFunctional.lean#L72) at line 72
+- $( c : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem borel_fun {y : JacquetModuleOfRep σ.π i} {ψ : TorusCoinvariantAlgebra σ i χ →ₐ[ℂ] ℂ} (h : CharacterOccursAt (TorusCoinvariantAlgebra σ i χ) (jacquetToBorelCoinvariants σ i y) ψ) :
-~~~
+The conclusion is
+
+$$
+( \exists j , \mathsf{ff} \thinspace \mathsf{hab} \thinspace j = c ) \leftrightarrow c = a \lor c = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ff_eq_iff
+    (c : Fin n) :
+    (∃ j, ff hab j = c) ↔ c = a ∨ c = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeTransform"]
+    m1["AdjacentPlaces"]
+    m2["OperatorsOnCoinvariants"]
+    m3["ExchangeOfAdjacentPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BorelCoinvariants.SatakeTransform](SatakeTransform.lean) · [BorelCoinvariants.AdjacentPlaces](AdjacentPlaces.lean) · [BorelCoinvariants.OperatorsOnCoinvariants](OperatorsOnCoinvariants.lean) · [BorelCoinvariants.ExchangeOfAdjacentPlaces](ExchangeOfAdjacentPlaces.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JacquetEigenspace | 1 | [BorelCoinvariants/SphericalEmbedding](SphericalEmbedding.lean) → [JacquetEigenspace/Main](../JacquetEigenspace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

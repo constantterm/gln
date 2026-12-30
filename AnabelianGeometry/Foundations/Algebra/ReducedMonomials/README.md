@@ -16,17 +16,46 @@ One exit from this directory is [Nilpotent](Nilpotent.lean), imported by [Curves
 
 [ReducedMonomials/Nilpotent](Nilpotent.lean) → [ThetaSetProper/Main](../../Curves/ThetaSetProper/Main.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nilpotent.lean](Nilpotent.lean#L10) at line 10
+## Statement of `hNil_holds`
 
-~~~lean
-theorem hNil_holds : NilpotentIdealPowerVanishes := by
-~~~
+In this directory, [ReducedMonomials.Nilpotent](Nilpotent.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Dimension.lean](Dimension.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `NilpotentIdealPowerVanishes`.
 
-~~~lean
-theorem finrank_reducedMonomialSpan (p n : ℕ) (c : Fin n → S) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hNil_holds :
+    NilpotentIdealPowerVanishes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["Nilpotent"]
+    m2["Statements"]
+    m3["Main"]
+    m4["Finiteness"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ReducedMonomials.Dimension](Dimension.lean) · [ReducedMonomials.Nilpotent](Nilpotent.lean) · [ThetaSetProper.Statements](../../Curves/ThetaSetProper/Statements.lean) · [ThetaSetProper.Main](../../Curves/ThetaSetProper/Main.lean) · [LogarithmicForms.Finiteness](../../Curves/LogarithmicForms/Finiteness.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [ReducedMonomials/Nilpotent](Nilpotent.lean) → [ThetaSetProper/Main](../../Curves/ThetaSetProper/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [NormResidueDefs](NormResidueDefs.lean), importe
 
 [LevelNorm/NormResidueDefs](NormResidueDefs.lean) → [TraceAtPlace/MultiplicationMatrices](../../Valuations/TraceAtPlace/MultiplicationMatrices.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormResidueDefs.lean](NormResidueDefs.lean#L11) at line 11
+## Statement of `exists_uniform_bound_of_finset`
 
-~~~lean
-noncomputable def residueOrZero₂ {F : Type} [Field F] (O : ValuationSubring F) (x : F) :
-~~~
+In this directory, [LevelNorm.WeakApproximation](WeakApproximation.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Residues.lean](Residues.lean#L48) at line 48
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem uniformizer_ne_zero_of_unramifiedSetting {K K' : Type} [Field K] [Field K'] [Algebra K K']
-~~~
+- $[ \mathsf{DecidableEq} \thinspace \alpha ]$
+
+- $( T : \mathsf{Finset} \thinspace \alpha )$
+
+- $( P : \alpha \to \mathbb{N} \to \mathsf{Prop} )$
+
+- $( h : \forall C \in T , \exists R : \mathbb{N} , \forall r \ge R , P \thinspace C \thinspace r )$
+
+The conclusion is
+
+$$
+\exists R : \mathbb{N} , \forall C \in T , \forall r \ge R , P \thinspace C \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniform_bound_of_finset
+    {α : Type}
+    [DecidableEq α]
+    (T : Finset α)
+    (P : α → ℕ → Prop)
+    (h : ∀ C ∈ T, ∃ R : ℕ, ∀ r ≥ R, P C r) :
+    ∃ R : ℕ, ∀ C ∈ T, ∀ r ≥ R, P C r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiscreteValuationRing"]
+    m1["WeakApproximation"]
+    m2["SeparatingElement"]
+    m3["Approximation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LevelNorm.DiscreteValuationRing](DiscreteValuationRing.lean) · [LevelNorm.WeakApproximation](WeakApproximation.lean) · [LevelNorm.SeparatingElement](SeparatingElement.lean) · [AdaptedBasis.Approximation](../../Valuations/AdaptedBasis/Approximation.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 5 | [LevelNorm/NormResidueDefs](NormResidueDefs.lean) → [TraceAtPlace/MultiplicationMatrices](../../Valuations/TraceAtPlace/MultiplicationMatrices.lean) |
 | ClassFieldTheory | 1 | [LevelNorm/NormResidueDefs](NormResidueDefs.lean) → [NormReciprocity/EmbeddingProduct](../../ClassFieldTheory/NormReciprocity/EmbeddingProduct.lean) |
 | Curves | 1 | [LevelNorm/NormResidueDefs](NormResidueDefs.lean) → [NormDeterminant/Reduction](../../Curves/NormDeterminant/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

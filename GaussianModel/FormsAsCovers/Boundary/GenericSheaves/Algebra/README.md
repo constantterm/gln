@@ -16,11 +16,53 @@ One exit from this directory is [FinitePlaces](FinitePlaces.lean), imported by [
 
 [Algebra/FinitePlaces](FinitePlaces.lean) → [Duality/PlacesExist](../Duality/PlacesExist.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlaces.lean](FinitePlaces.lean#L53) at line 53
+## Statement of `same_univ`
 
-~~~lean
-theorem same_univ (P : Type) [Divisors P] [Nonempty P] :
-~~~
+In this directory, [Algebra.FinitePlaces](FinitePlaces.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( P : \mathsf{Type} )$
+
+- $[ \mathsf{Divisors} \thinspace P ]$
+
+- $[ \mathsf{Nonempty} \thinspace P ]$
+
+The conclusion is
+
+$$
+\mathsf{letI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_univ
+    (P : Type)
+    [Divisors P]
+    [Nonempty P] :
+    letI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["FinitePlaces"]
+    m2["GlobalAtlas.Defs"]
+    m3["FormalSheaves.Defs"]
+    m4["PlacesExist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShtukaGraph.Main](../../../ShtukaGraph/Main.lean) · [Algebra.FinitePlaces](FinitePlaces.lean) · [GlobalAtlas.Defs](../../../SheafTests/GlobalAtlas/Defs.lean) · [FormalSheaves.Defs](../../FormalSheaves/Defs.lean) · [Duality.PlacesExist](../Duality/PlacesExist.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Duality | 1 | [Algebra/FinitePlaces](FinitePlaces.lean) → [Duality/PlacesExist](../Duality/PlacesExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

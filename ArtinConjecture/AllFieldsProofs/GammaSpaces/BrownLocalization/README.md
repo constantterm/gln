@@ -16,17 +16,46 @@ One exit from this directory is [GammaSpacePushout](GammaSpacePushout.lean), imp
 
 [BrownLocalization/GammaSpacePushout](GammaSpacePushout.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaSpacePushout.lean](GammaSpacePushout.lean#L10) at line 10
+## Statement of `exists_good`
 
-~~~lean
-lemma weakEquiv_of_isPushout (p : ℕ) (I : Type) [SmallCategory I] {A B X E : I ⥤ ArtinAllFields.GammaSpaceModel.GSp}
-~~~
+In this directory, [BrownLocalization.EqualityInLocalization](EqualityInLocalization.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EqualityInLocalization.lean](EqualityInLocalization.lean#L329) at line 329
+- $( H : \mathsf{Hyp} \thinspace W )$
 
-~~~lean
-theorem brown (H : Hyp W) {X Y : C} (f g : X ⟶ Y) : W.Q.map f = W.Q.map g ↔
-~~~
+- $( X : C )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{CylinderObject} \thinspace W \thinspace X , \mathsf{Mono} \thinspace ( \mathsf{coprod} . \mathsf{desc} \thinspace c . i \thinspace c . j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_good
+    (H : Hyp W)
+    (X : C) :
+    ∃ c : CylinderObject W X, Mono (coprod.desc c.i c.j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EqualityInLocalization"]
+    m1["GammaSpacePushout"]
+    m2["Fractions"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BrownLocalization.EqualityInLocalization](EqualityInLocalization.lean) · [BrownLocalization.GammaSpacePushout](GammaSpacePushout.lean) · [HomotopyCategory.Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [BrownLocalization/GammaSpacePushout](GammaSpacePushout.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

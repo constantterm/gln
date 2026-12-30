@@ -16,17 +16,64 @@ One exit from this directory is [RestrictionMultiplicity](RestrictionMultiplicit
 
 [WeilParameters/RestrictionMultiplicity](RestrictionMultiplicity.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictionMultiplicity.lean](RestrictionMultiplicity.lean#L223) at line 223
+## Statement of `deg0`
 
-~~~lean
-theorem ArtinGalois.CharacterMultiplicity.resMult_holds : ArtinGalois.CharacterMultiplicity.ResMult := by
-~~~
+In this directory, [WeilParameters.RestrictedKernelOpen](RestrictedKernelOpen.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankEquality.lean](RankEquality.lean#L29) at line 29
+- $\lbrace x \thinspace y : \mathbf{N1} . \mathsf{LF} \rbrace$
 
-~~~lean
-theorem ArtinGalois.CharacterRestrictionTraces.rankEq_holds : ArtinGalois.CharacterRestrictionTraces.RankEq := by
-~~~
+- $( e : \mathbf{N1} . \mathsf{Ext} \thinspace x \thinspace y )$
+
+- $\lbrace w^{\prime} : y . W \rbrace$
+
+- $\lbrace w : x . W \rbrace$
+
+- $( h : e . \mathsf{Im} \thinspace w^{\prime} \thinspace w )$
+
+- $( \mathsf{hw}^{\prime} : \mathbf{N1} . \mathsf{LF} . \mathsf{deg} \thinspace w^{\prime} = 0 )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{LF} . \mathsf{deg} \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg0
+    {x y : LocalCorrespondence.LF}
+    (e : LocalCorrespondence.Ext x y)
+    {w' : y.W}
+    {w : x.W}
+    (h : e.Im w' w)
+    (hw' : LocalCorrespondence.LF.deg w' = 0) :
+    LocalCorrespondence.LF.deg w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilNormUnderExtension"]
+    m1["RestrictedKernelOpen"]
+    m2["LocalCharacters"]
+    m3["CharacterRestriction"]
+    m4["LocalSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[InducedConductors.WeilNormUnderExtension](../InducedConductors/WeilNormUnderExtension.lean) · [WeilParameters.RestrictedKernelOpen](RestrictedKernelOpen.lean) · [BrauerInduction.LocalCharacters](../../Statements/BrauerInduction/LocalCharacters.lean) · [WeilParameters.CharacterRestriction](CharacterRestriction.lean) · [ToralPlaces.LocalSum](../../Families/ToralPlaces/LocalSum.lean)
 
 ## Files here
 
@@ -64,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [WeilParameters/DeepCharacterRestriction](DeepCharacterRestriction.lean) → [VerticalStripBounds/RamifiedPlacesSupport](../../LFunctions/VerticalStripBounds/RamifiedPlacesSupport.lean) |
 | AutomorphicForms | 2 | [WeilParameters/CharacterRestriction](CharacterRestriction.lean) → [LayerMultiplicity/Main](../../AutomorphicForms/LayerMultiplicity/Main.lean) |
 | Families | 1 | [WeilParameters/RestrictedKernelOpen](RestrictedKernelOpen.lean) → [ToralPlaces/LocalSum](../../Families/ToralPlaces/LocalSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

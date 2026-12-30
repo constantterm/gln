@@ -16,11 +16,42 @@ One exit from this directory is [ThreeTermLinearity](ThreeTermLinearity.lean), i
 
 [LinearLemmas/ThreeTermLinearity](ThreeTermLinearity.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThreeTermLinearity.lean](ThreeTermLinearity.lean#L25) at line 25
+## Statement of `lin3_of`
 
-~~~lean
-theorem lin3_of : Lin3 := by
-~~~
+In this directory, [LinearLemmas.ThreeTermLinearity](ThreeTermLinearity.lean#L25) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{Lin3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lin3_of :
+    Lin3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BicanonicalFunctionals"]
+    m1["ThreeTermLinearity"]
+    m2["Part07"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CurvesAndJacobians.BicanonicalFunctionals](../../Statements/CurvesAndJacobians/BicanonicalFunctionals.lean) · [LinearLemmas.ThreeTermLinearity](ThreeTermLinearity.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [CurveModels.Main](../../Assembly/CurveModels/Main.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LinearLemmas/ThreeTermLinearity](ThreeTermLinearity.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

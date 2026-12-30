@@ -16,17 +16,52 @@ One exit from this directory is [ComplexGammaFactor](ComplexGammaFactor.lean), i
 
 [EllipticCurvesOverCMFields/ComplexGammaFactor](ComplexGammaFactor.lean) → [ModularityOverCMFields/FieldExtensionData](../../EllipticCurves/ModularityOverCMFields/FieldExtensionData.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexGammaFactor.lean](ComplexGammaFactor.lean#L797) at line 797
+## Statement of `eq_half_or_neg_half_of_add_eq`
 
-~~~lean
-theorem functional_equation_conductor_holds : IsobaricFunctionalEquationConductor := by
-~~~
+In this directory, [EllipticCurvesOverCMFields.ComplexGammaFactor](ComplexGammaFactor.lean#L414) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicativeLocalFactor.lean](MultiplicativeLocalFactor.lean#L155) at line 155
+- $\lbrace x \thinspace y : \mathbb{C} \rbrace$
 
-~~~lean
-theorem finMOf (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (hs : TotallyRealFunctoriality.SmallExponentRigidity) : FinMOf := by
-~~~
+- $( h : ( \lbrace x \rbrace : \mathsf{Multiset} \thinspace \mathbb{C} ) + \lbrace y \rbrace = \lbrace 1 / 2 , - 1 / 2 \rbrace )$
+
+The conclusion is
+
+$$
+( x = 1 / 2 \lor x = - 1 / 2 ) \land ( y = 1 / 2 \lor y = - 1 / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_half_or_neg_half_of_add_eq
+    {x y : ℂ}
+    (h : ({x} : Multiset ℂ) + {y} = {1 / 2, -1 / 2}) :
+    (x = 1 / 2 ∨ x = -1 / 2) ∧ (y = 1 / 2 ∨ y = -1 / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsotypicModules"]
+    m1["ComplexGammaFactor"]
+    m2["SatakeParameters"]
+    m3["Discriminant"]
+    m4["FieldExtensionData"]
+    m5["PotentialModularity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalComponents.IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) · [EllipticCurvesOverCMFields.ComplexGammaFactor](ComplexGammaFactor.lean) · [MaassRamanujan.SatakeParameters](../../AutomorphicForms/MaassRamanujan/SatakeParameters.lean) · [Conductor.Discriminant](../../EllipticCurves/Conductor/Discriminant.lean) · [ModularityOverCMFields.FieldExtensionData](../../EllipticCurves/ModularityOverCMFields/FieldExtensionData.lean) · [FontaineMazurCM.PotentialModularity](../../GaloisRepresentations/FontaineMazurCM/PotentialModularity.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EllipticCurves | 5 | [EllipticCurvesOverCMFields/ComplexGammaFactor](ComplexGammaFactor.lean) → [ModularityOverCMFields/FieldExtensionData](../../EllipticCurves/ModularityOverCMFields/FieldExtensionData.lean) |
 | GaloisRepresentations | 1 | [EllipticCurvesOverCMFields/ComplexGammaFactor](ComplexGammaFactor.lean) → [FontaineMazurCM/PotentialModularity](../../GaloisRepresentations/FontaineMazurCM/PotentialModularity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

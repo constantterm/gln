@@ -16,17 +16,44 @@ One exit from this directory is [Defs](Defs.lean), imported by [Curves/SClassGro
 
 [SUnits/Defs](Defs.lean) → [SClassGroup/Exponent](../SClassGroup/Exponent.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `sUnitBasisModConstants_proof`
 
-~~~lean
-def IsUnitOffPlaces {ka K' : Type} [Field ka] [Field K'] [Algebra ka K'] (S : Set (ValuationSubring K'))
-~~~
+In this directory, [SUnits.Basis](Basis.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basis.lean](Basis.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `SUnitBasisModConstants`.
 
-~~~lean
-theorem sUnitBasisModConstants_proof : SUnitBasisModConstants := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sUnitBasisModConstants_proof :
+    SUnitBasisModConstants
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderVectorSpan"]
+    m1["Basis"]
+    m2["FromClassGroupExponent"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SUnits.OrderVectorSpan](OrderVectorSpan.lean) · [SUnits.Basis](Basis.lean) · [KummerClasses.FromClassGroupExponent](../../Assembly/KummerClasses/FromClassGroupExponent.lean) · [KummerClasses.Main](../../Assembly/KummerClasses/Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisCohomology | 3 | [SUnits/Defs](Defs.lean) → [UnramifiedKummerTheory/Main](../../GaloisCohomology/UnramifiedKummerTheory/Main.lean) |
 | Assembly | 1 | [SUnits/Basis](Basis.lean) → [KummerClasses/FromClassGroupExponent](../../Assembly/KummerClasses/FromClassGroupExponent.lean) |
 | SClassGroup | 1 | [SUnits/Defs](Defs.lean) → [SClassGroup/Exponent](../SClassGroup/Exponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

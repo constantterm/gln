@@ -16,17 +16,49 @@ One exit from this directory is [FinitenessAndBounds](FinitenessAndBounds.lean),
 
 [GenuineSections/FinitenessAndBounds](FinitenessAndBounds.lean) → [GenericRepresentations/ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitenessAndBounds.lean](FinitenessAndBounds.lean#L172) at line 172
+## Statement of `mem_Aρ`
 
-~~~lean
-theorem continuous_weil_mul_of_sectionOccursIn (hn : 1 ≤ n) (hρ : l.Cusp ρ) {du FR} (h : SectionOccursIn ψ M C l ρ du FR) (ΦR r) :
-~~~
+In this directory, [GenuineSections.FinitenessAndBounds](FinitenessAndBounds.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerDecay.lean](WhittakerDecay.lean#L238) at line 238
+- $\lbrace \Phi \rbrace$
 
-~~~lean
-theorem decay_fin (hΓ : ∀ γ ∈ ΓL F S0 (Fin n), ∀ a, V (γ * a) = V a) {B : ℝ} (hs : FinSmooth V)
-~~~
+The conclusion is
+
+$$
+\Phi \in A \rho \thinspace \rho \leftrightarrow \exists \varphi \in \rho , \mathsf{ex} \thinspace \varphi = \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Aρ
+    {Φ} :
+    Φ ∈ Aρ ρ ↔ ∃ φ ∈ ρ, ex φ = Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["FinitenessAndBounds"]
+    m2["ContragredientInvolution"]
+    m3["DualWhittakerModels"]
+    m4["Main"]
+    m5["ShalikaGenericity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenuineSections.Levels](Levels.lean) · [GenuineSections.FinitenessAndBounds](FinitenessAndBounds.lean) · [Unfolding.ContragredientInvolution](../../LFunctions/Unfolding/ContragredientInvolution.lean) · [GenuineSections.DualWhittakerModels](DualWhittakerModels.lean) · [GenuineSections.Main](Main.lean) · [GenericRepresentations.ShalikaGenericity](../../PadicGroups/GenericRepresentations/ShalikaGenericity.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [GenuineSections/Levels](Levels.lean) → [EisensteinSeries/ConvolutionOperator](../../../Statements/AutomorphicForms/EisensteinSeries/ConvolutionOperator.lean) |
 | FlathGeneralLinear | 2 | [GenuineSections/FinitenessAndBounds](FinitenessAndBounds.lean) → [FlathGeneralLinear/Main](../FlathGeneralLinear/Main.lean) |
 | GlobalIntertwiningOperator | 2 | [GenuineSections/CoverSigns](CoverSigns.lean) → [GlobalIntertwiningOperator/HeightIntegrability](../GlobalIntertwiningOperator/HeightIntegrability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

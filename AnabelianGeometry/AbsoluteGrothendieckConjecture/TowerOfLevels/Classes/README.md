@@ -16,17 +16,47 @@ One exit from this directory is [PairsPermute](PairsPermute.lean), imported by [
 
 [Classes/PairsPermute](PairsPermute.lean) → [Classes/PairsPermute](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/Classes/PairsPermute.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairsPermute.lean](PairsPermute.lean#L35) at line 35
+## Statement of `cl_m0`
 
-~~~lean
-theorem pairsPermuteClasses₂ (hI : In p) : PairsPermuteClasses p := by
-~~~
+In this directory, [Classes.LevelZero02](LevelZero02.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneBound.lean](WeightOneBound.lean#L57) at line 57
+- $( x : \Phi . I \thinspace 0 )$
 
-~~~lean
-theorem norm_weightOne_lift_le (hI : In p) (hD : WeightZeroOneDecomposition p) (l : ℕ) (x' : Φ.I (l + 1)) (a : Φ.J 0)
-~~~
+The conclusion is
+
+$$
+\Phi . m \thinspace 0 \thinspace x = ( \Phi . z \thinspace 0 ) . m \thinspace ( \Phi . \mathsf{x0} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_m0
+    (x : Φ.I 0) :
+    Φ.m 0 x = (Φ.z 0).m (Φ.x0 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic02"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.Classes.LevelZero02"]
+    m2["Clusters02"]
+    m3["OneStep02"]
+    m4["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.Classes.LevelZero02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Classes.Basic02](Basic02.lean) · [Classes.LevelZero02](LevelZero02.lean) · [Classes.Clusters02](Clusters02.lean) · [Classes.OneStep02](OneStep02.lean) · [Classes.LevelZero02](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/Classes/LevelZero02.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results.lean | 2 | [Classes/AncestorLimits](AncestorLimits.lean) → [TowerOfLevels/Results](../Results.lean) |
 | VisiblePoints | 2 | [Classes/ClassesAtPoint](ClassesAtPoint.lean) → [VisiblePoints/Conjugates](../VisiblePoints/Conjugates.lean) |
 | VisibleTransport | 2 | [Classes/ClassesAtPoint02](ClassesAtPoint02.lean) → [VisibleTransport/ConjugatePoints](../VisibleTransport/ConjugatePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

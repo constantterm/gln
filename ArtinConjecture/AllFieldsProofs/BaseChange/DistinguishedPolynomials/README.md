@@ -16,17 +16,54 @@ One exit from this directory is [ConjugatePoint](ConjugatePoint.lean), imported 
 
 [DistinguishedPolynomials/ConjugatePoint](ConjugatePoint.lean) → [Ladder/NuConjugation](../../../AllFields/EisensteinDivisor/Ladder/NuConjugation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugatePoint.lean](ConjugatePoint.lean#L15) at line 15
+## Statement of `psum_mul`
 
-~~~lean
-theorem exists_conjPt (C : S.ConjBy S s) {A : Type} [CommRing A] [Algebra A R] {P : GPt F n R} {x : Pt O (S.Tor (n + 1)) R}
-~~~
+In this directory, [DistinguishedPolynomials.PowerSums](PowerSums.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equality.lean](Equality.lean#L127) at line 127
+- $\lbrace W \thinspace W^{\prime} : R [ X ] \rbrace$
 
-~~~lean
-theorem nu_eq' (P : Th.ComplexesTheorems) (P₂ : Th.BaseChangeTheorems) (hA : PartA Th n) (hF : F.F1) [IsLocalRing R] (hθ : Th.IsKatz θ) (hΞ : IsSelmer Th Ξ)
-~~~
+- $( h : W . \mathsf{Monic} )$
+
+- $( h^{\prime} : W^{\prime} . \mathsf{Monic} )$
+
+- $( j : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{psum} \thinspace j \thinspace ( W \cdot W^{\prime} ) = \mathsf{psum} \thinspace j \thinspace W + \mathsf{psum} \thinspace j \thinspace W^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psum_mul
+    {W W' : R[X]}
+    (h : W.Monic)
+    (h' : W'.Monic)
+    (j : ℕ) :
+    psum j (W * W') = psum j W + psum j W'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PowerSums"]
+    m2["MassDefs"]
+    m3["Level"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DistinguishedPolynomials.PowerSums](PowerSums.lean) · [Ladder.MassDefs](../../../AllFields/EisensteinDivisor/Ladder/MassDefs.lean) · [DistinguishedPolynomials.Level](Level.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [DistinguishedPolynomials/ConjugatePoint](ConjugatePoint.lean) → [Ladder/NuConjugation](../../../AllFields/EisensteinDivisor/Ladder/NuConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [StableSubfield/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L108) at line 108
+## Statement of `exists_transcendental_mem_stableSubfieldFixed_atEveryPrime`
 
-~~~lean
-theorem stable_faithful_subfield_eq_top_atEveryPrime (h : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) (hR : RiemannHurwitzWithPoints) : FaithfulStableSubfieldEqTopAtEveryPrime p := by
-~~~
+In this directory, [StableSubfield.FixedField](FixedField.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspPlaces.lean](CuspPlaces.lean#L35) at line 35
+- $( \mathsf{hE} : T . E = \top )$
 
-~~~lean
-theorem mem_subfield_of_faithful_action_atEveryPrime (T : Pre0AtEveryPrime A) (hE : T.E = ⊤) (L : Subfield T.KK) (h1 : ∀ z ∈ T.M ⊤, z ∈ L)
-~~~
+- $( \mathsf{hst} : \forall d , \forall z \in R , \mathbf{N1} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z \in R )$
+
+- $( \mathsf{hne} : \exists d , \neg \forall z \in R , \mathbf{N1} \thinspace T \thinspace \mathsf{hE} \thinspace d \thinspace z = z )$
+
+Here $\mathbf{N1}$ denotes `lnAAtEveryPrime`, $\mathbf{N2}$ denotes `stableSubfieldFixedAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists y : T . M \thinspace \top , \mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace y \land y \in \mathbf{N2} \thinspace T \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_transcendental_mem_stableSubfieldFixed_atEveryPrime
+    (hE : T.E = ⊤)
+    (hst : ∀ d, ∀ z ∈ R, lnAAtEveryPrime T hE d z ∈ R)
+    (hne : ∃ d, ¬ ∀ z ∈ R, lnAAtEveryPrime T hE d z = z) :
+    ∃ y : T.M ⊤, Transcendental (Qb p) y ∧ y ∈ stableSubfieldFixedAtEveryPrime T R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspPlaces"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.StableSubfield.FixedField"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ProPIsomorphisms.StableSubfield.FixedField"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StableSubfield.CuspPlaces](CuspPlaces.lean) · [StableSubfield.FixedField](FixedField.lean) · [StableSubfield.FixedField](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/StableSubfield/FixedField.lean) · [StableSubfield.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Deductions.lean | 1 | [StableSubfield/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
 | QuotientTower | 1 | [StableSubfield/CuspPlaces](CuspPlaces.lean) → [QuotientTower/Stabilisers](../QuotientTower/Stabilisers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

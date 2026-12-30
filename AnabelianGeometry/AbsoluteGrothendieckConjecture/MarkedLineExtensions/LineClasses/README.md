@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedLineExtens
 
 [LineClasses/Main](Main.lean) → [LineQuotient/IntegralValuations](../LineQuotient/IntegralValuations.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `conjugationByHom_apply`
 
-~~~lean
-theorem lc_lev : Pui_Cut → LevelStatement := levelGenusAndPoints_of_inertia_generated
-~~~
+In this directory, [LineClasses.MarkedLineLevels](MarkedLineLevels.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalFunctionGaloisGroup.lean](RationalFunctionGaloisGroup.lean#L20) at line 20
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem lc_fix_mem (z : Ω) (hz : IsAlgebraic K z) (hf : ∀ τ : Ω ≃ₐ[RatFunc K] Ω, τ z = z) :
-~~~
+- $[ \mathsf{Group} \thinspace E ]$
+
+- $( t \thinspace g : E )$
+
+Here $\mathbf{N1}$ denotes `conjugationByHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace t \thinspace g = t \cdot g \cdot t^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugationByHom_apply
+    {E : Type}
+    [Group E]
+    (t g : E) :
+    conjugationByHom t g = t * g * t⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFunction<br/>GaloisGroup"]
+    m1["MarkedLineLevels"]
+    m2["CuspNormalisers"]
+    m3["TwoCuspCocycle"]
+    m4["AutomorphismRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LineClasses.RationalFunctionGaloisGroup](RationalFunctionGaloisGroup.lean) · [LineClasses.MarkedLineLevels](MarkedLineLevels.lean) · [LineClasses.CuspNormalisers](CuspNormalisers.lean) · [LineClasses.TwoCuspCocycle](TwoCuspCocycle.lean) · [DecompositionGroups.AutomorphismRestriction](../../GenusZeroGluing/DecompositionGroups/AutomorphismRestriction.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerTheory | 1 | [LineClasses/AlgebraicElementsAtPlace](AlgebraicElementsAtPlace.lean) → [KummerTheory/RootsOfUnitsInertia](../KummerTheory/RootsOfUnitsInertia.lean) |
 | LineQuotient | 1 | [LineClasses/Main](Main.lean) → [LineQuotient/IntegralValuations](../LineQuotient/IntegralValuations.lean) |
 | Main.lean | 1 | [LineClasses/Main](Main.lean) → [MarkedLineExtensions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

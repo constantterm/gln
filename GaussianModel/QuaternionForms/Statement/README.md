@@ -16,17 +16,49 @@ One exit from this directory is [Factors](Factors.lean), imported by [FiniteCove
 
 [Statement/Factors](Factors.lean) → [InfinitePlace/Defs](../../FiniteCovers/InfinitePlace/Defs.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Factors.lean](Factors.lean#L9) at line 9
+## Statement of `exists_infDist`
 
-~~~lean
-structure IsUnitaryRep (π : Representation ℂ G V) : Prop where
-~~~
+In a related module on the import path, [Flow.Constructions](../../Foundations/Flow/Constructions.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalGroups.lean](LocalGroups.lean#L23) at line 23
+- $( z : Z )$
 
-~~~lean
-structure Scaling.Covering where
-~~~
+The conclusion is
+
+$$
+\exists s \in S , \mathsf{infDist} \thinspace z \thinspace S = \mathsf{dist} \thinspace z \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_infDist
+    (z : Z) :
+    ∃ s ∈ S, infDist z S = dist z s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["LocalGroups"]
+    m2["Factors"]
+    m3["Discs"]
+    m4["Modularity"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Flow.Constructions](../../Foundations/Flow/Constructions.lean) · [Statement.LocalGroups](LocalGroups.lean) · [Statement.Factors](Factors.lean) · [Statement.Discs](Discs.lean) · [Statement.Modularity](Modularity.lean) · [Statement.Places](Places.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Disc | 3 | [Statement/Discs](Discs.lean) → [Comparison/BorelProfiles](../Disc/Comparison/BorelProfiles.lean) |
 | FiniteCovers | 3 | [Statement/Factors](Factors.lean) → [InfinitePlace/Defs](../../FiniteCovers/InfinitePlace/Defs.lean) |
 | AutomorphicForms | 2 | [Statement/Factors](Factors.lean) → [LocalParameters/Statement](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

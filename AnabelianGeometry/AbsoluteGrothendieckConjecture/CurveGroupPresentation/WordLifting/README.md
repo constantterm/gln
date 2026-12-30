@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WordLifting/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `cosetIndex_mul_right_eq_iff`
 
-~~~lean
-theorem cuspWordLifting_statement : Lift_Cut := by
-~~~
+In this directory, [WordLifting.CosetGraphLifts](CosetGraphLifts.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftedWordValues.lean](LiftedWordValues.lean#L44) at line 44
+- $( \mathsf{hT} : \mathbf{N1} \thinspace U \thinspace \sigma \thinspace \mathsf{pt} )$
 
-~~~lean
-theorem p_nodup (hT : IsCosetTransversal U σ pt) (f x : G) {l : List (ι × Bool)} (hl : l.Nodup) (k : ℕ)
-~~~
+- $( f \thinspace f^{\prime} \thinspace g : G )$
+
+Here $\mathbf{N1}$ denotes `IsCosetTransversal`.
+
+The conclusion is
+
+$$
+\mathsf{pt} \thinspace ( f \cdot g ) = \mathsf{pt} \thinspace ( f^{\prime} \cdot g ) \leftrightarrow \mathsf{pt} \thinspace f = \mathsf{pt} \thinspace f^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetIndex_mul_right_eq_iff
+    (hT : IsCosetTransversal U σ pt)
+    (f f' g : G) :
+    pt (f * g) = pt (f' * g) ↔ pt f = pt f'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CosetGraphLifts"]
+    m2["LiftedWordValues"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CurveGroupPresentation.Defs](../Defs.lean) · [WordLifting.CosetGraphLifts](CosetGraphLifts.lean) · [WordLifting.LiftedWordValues](LiftedWordValues.lean) · [CurveGroupPresentation.Statement](../Statement.lean) · [WordLifting.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VertexKernelTriviality | 2 | [WordLifting/Main](Main.lean) → [Centralisers/OpenSubgroups](../../VertexKernelTriviality/Centralisers/OpenSubgroups.lean) |
 | Foundations | 1 | [WordLifting/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | Theorems.lean | 1 | [WordLifting/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

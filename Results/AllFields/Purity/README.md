@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Purity/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `geometric_dual_iff`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.Purity.result : MainClauses.ArithmeticGeometry.Purity.Result :=
-~~~
+In this directory, [Purity.Basic](Basic.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [ArithmeticCriterion.lean](ArithmeticCriterion.lean#L144) at line 144
+The conclusion is
 
-~~~lean
-theorem st_criterion : St_criterion := fun S P F _ _ ℓ r _ => by
-~~~
+$$
+\mathsf{Geometric} \thinspace ( \mathsf{dual} \thinspace \rho ) \leftrightarrow \mathsf{Geometric} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem geometric_dual_iff :
+    Geometric (dual ρ) ↔ Geometric ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["Basic"]
+    m2["AdicRepresentations"]
+    m3["Main"]
+    m4["Constituents"]
+    m5["UnramifiedPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Purity.Steps](Steps.lean) · [Purity.Basic](Basic.lean) · [CuspFormCorrespondence.AdicRepresentations](../../Clauses/AutomorphicForms/CuspFormCorrespondence/AdicRepresentations.lean) · [HasseWeilTransport.Main](../../Clauses/NumberFields/HasseWeilTransport/Main.lean) · [Purity.Constituents](Constituents.lean) · [Purity.UnramifiedPlaces](UnramifiedPlaces.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Purity/Main](Main.lean) → [Results/Main](../../Main.lean) |
 | OpenVarieties | 1 | [Purity/Statement](Statement.lean) → [OpenVarieties/Statement](../OpenVarieties/Statement.lean) |
 | WeightFiltration | 1 | [Purity/Companions](Companions.lean) → [WeightFiltration/NumberFields](../WeightFiltration/NumberFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

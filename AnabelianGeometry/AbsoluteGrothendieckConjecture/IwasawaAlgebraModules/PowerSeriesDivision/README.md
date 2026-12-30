@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [IwasawaAlgebraMo
 
 [PowerSeriesDivision/Main](Main.lean) → [Lattice/Main](../Lattice/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `div_Qc_add`
 
-~~~lean
-theorem div_main : PowerSeriesDivisionStep p := by
-~~~
+In this directory, [PowerSeriesDivision.Main](Main.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialDecomposition.lean](MonomialDecomposition.lean#L66) at line 66
+- $\lbrace h \thinspace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem div_split {h : ℕ} (N : ℕ) (f : padicIntMvPowerSeries p h) :
-~~~
+- $( c \thinspace d : \mathbf{N1} \thinspace h \thinspace N \to \mathbb{Z} \mathbf{N2} [ p ] )$
+
+- $( i : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `DivisionCoeffIndex`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{divQc} \thinspace p \thinspace ( c + d ) \thinspace i = \mathsf{divQc} \thinspace p \thinspace c \thinspace i + \mathsf{divQc} \thinspace p \thinspace d \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_Qc_add
+    {h N : ℕ}
+    (c d : DivisionCoeffIndex h N → ℤ_[p])
+    (i : Fin h) :
+    divQc p (c + d) i = divQc p c i + divQc p d i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicSeparation"]
+    m1["PowerSeriesDivision.Main"]
+    m2["MonomialDecomposition"]
+    m3["IdealsAndModules"]
+    m4["Lattice.Main"]
+    m5["Span"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PowerSeriesDivision.AdicSeparation](AdicSeparation.lean) · [PowerSeriesDivision.Main](Main.lean) · [PowerSeriesDivision.MonomialDecomposition](MonomialDecomposition.lean) · [IwasawaAlgebraModules.IdealsAndModules](../IdealsAndModules.lean) · [Lattice.Main](../Lattice/Main.lean) · [WeightLinearAlgebra.Span](../../OpenGroupSplitting/WeightLinearAlgebra/Span.lean)
 
 ## Files here
 
@@ -55,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lattice | 1 | [PowerSeriesDivision/Main](Main.lean) → [Lattice/Main](../Lattice/Main.lean) |
 | OpenGroupSplitting | 1 | [PowerSeriesDivision/Main](Main.lean) → [WeightLinearAlgebra/Span](../../OpenGroupSplitting/WeightLinearAlgebra/Span.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

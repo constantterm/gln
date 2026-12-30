@@ -16,17 +16,52 @@ One exit from this directory is [RegularPoint](RegularPoint.lean), imported by [
 
 [HolomorphicIdentity/RegularPoint](RegularPoint.lean) → [Main/Hypotheses](../../Main/Hypotheses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RegularPoint.lean](RegularPoint.lean#L125) at line 125
+## Statement of `r_zero`
 
-~~~lean
-theorem allHasXi (P92 : P.P9_2 p) (P101 : P.PadicPeriodTheoremForCharacter p) (𝒞 : Z.Coeffs B) (hB : B.IsStd) (hF : F.IsStd) : AllHasXi F := by
-~~~
+In this directory, [HolomorphicIdentity.LocalMultivector](LocalMultivector.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedHolomorphicRing.lean](BoundedHolomorphicRing.lean#L187) at line 187
+- $( \mathsf{hT} : \mathsf{IsLevel} \thinspace K \thinspace T )$
 
-~~~lean
-theorem theta_nice {Y : Set (Z.Twist K)} (hY : ∀ χ ∈ Y, F.InComp k τ T a χ) : (fun χ => 𝒞.emb (Θ.val y τ T χ 1)) ∈ nice T F.mix Y := by
-~~~
+- $( \mathsf{pt} : \mathsf{IsPt} \thinspace T \thinspace \chi )$
+
+The conclusion is
+
+$$
+( \forall k , \mathsf{evalAlgebraic} \thinspace T \thinspace \chi \thinspace ( D . r \thinspace k ) = 0 ) \leftrightarrow \mathsf{IsEps} \thinspace \chi \thinspace \mathsf{fr} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r_zero
+    (hT : IsLevel K T)
+    (pt : IsPt T χ) :
+    (∀ k, evalAlgebraic T χ (D.r k) = 0) ↔ IsEps χ fr i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaFunctions"]
+    m1["LocalMultivector"]
+    m2["BoundedExponentials"]
+    m3["Main"]
+    m4["Value"]
+    m5["ConjugatePlaceForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HolomorphicIdentity.IwasawaFunctions](IwasawaFunctions.lean) · [HolomorphicIdentity.LocalMultivector](LocalMultivector.lean) · [HolomorphicIdentity.BoundedExponentials](BoundedExponentials.lean) · [HolomorphicIdentity.Main](Main.lean) · [HolomorphicIdentity.Value](Value.lean) · [HolomorphicIdentity.ConjugatePlaceForms](ConjugatePlaceForms.lean)
 
 ## Subdirectories
 
@@ -83,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CriticalTwists | 2 | [HolomorphicIdentity/BoundedHolomorphicRing](BoundedHolomorphicRing.lean) → [CriticalTwists/InducedCriticalValue](../CriticalTwists/InducedCriticalValue.lean) |
 | AutomorphicForms | 1 | [Shapiro/Embeddings](Shapiro/Embeddings.lean) → [AutomorphicFamilies/LatticeExistence](../../AutomorphicForms/AutomorphicFamilies/LatticeExistence.lean) |
 | Main | 1 | [HolomorphicIdentity/RegularPoint](RegularPoint.lean) → [Main/Hypotheses](../../Main/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [ExtensionOfPlaces](ExtensionOfPlaces.lean), imp
 
 [ConstantExtensions/ExtensionOfPlaces](ExtensionOfPlaces.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExtensionOfPlaces.lean](ExtensionOfPlaces.lean#L185) at line 185
+## Statement of `IsLinearlyDisjointIn.genus_le`
 
-~~~lean
-theorem constExt : ConstExt where
-~~~
+In this directory, [ConstantExtensions.RegularDifferentials](RegularDifferentials.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L202) at line 202
+- $( H : \mathbf{N1} \thinspace k \thinspace L \thinspace k^{\prime} \thinspace T )$
 
-~~~lean
-theorem ex (k F k' : Type) [Field k] [Field F] [Field k'] [Algebra k F] [Algebra k k'] (h : IsCurve k F) :
-~~~
+- $( \mathsf{top} : \mathbf{N2} . \mathsf{adjoin} \thinspace k^{\prime} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace L \thinspace T ) ) = \top )$
+
+Here $\mathbf{N1}$ denotes `IsLinearlyDisjointIn`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\mathsf{genus} \thinspace k \thinspace L \le \mathsf{genus} \thinspace k^{\prime} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsLinearlyDisjointIn.genus_le
+    (H : IsLinearlyDisjointIn k L k' T)
+    (top : IntermediateField.adjoin k' (Set.range (algebraMap L T)) = ⊤) :
+    genus k L ≤ genus k' T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["RegularDifferentials"]
+    m2["ExtensionOfPlaces"]
+    m3["GenusSeparableConstants"]
+    m4["GenusMonotone"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConstantExtensions.TensorProduct](TensorProduct.lean) · [ConstantExtensions.RegularDifferentials](RegularDifferentials.lean) · [ConstantExtensions.ExtensionOfPlaces](ExtensionOfPlaces.lean) · [CompletionReduction.GenusSeparableConstants](../CompletionReduction/GenusSeparableConstants.lean) · [OpenCurves.GenusMonotone](../OpenCurves/GenusMonotone.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompletionReduction | 1 | [ConstantExtensions/RegularDifferentials](RegularDifferentials.lean) → [CompletionReduction/GenusSeparableConstants](../CompletionReduction/GenusSeparableConstants.lean) |
 | ProPReciprocityLaw | 1 | [ConstantExtensions/TensorProduct](TensorProduct.lean) → [Converse/BaseChange](../../ProPReciprocityLaw/Descent/Converse/BaseChange.lean) |
 | Statement | 1 | [ConstantExtensions/ExtensionOfPlaces](ExtensionOfPlaces.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

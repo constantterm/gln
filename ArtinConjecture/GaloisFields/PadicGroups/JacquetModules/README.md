@@ -16,17 +16,52 @@ One exit from this directory is [Admissibility](Admissibility.lean), imported by
 
 [JacquetModules/Admissibility](Admissibility.lean) → [OrdinaryPart/AllData](../../HeckeAlgebras/OrdinaryPart/AllData.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Admissibility.lean](Admissibility.lean#L70) at line 70
+## Statement of `mem_lev`
 
-~~~lean
-theorem ArtinGalois.ParahoricJacquetModule.jacAdm_holds : ArtinGalois.ParahoricJacquetModule.JacAdm :=
-~~~
+In this directory, [JacquetModules.LeviDoubleCosets](LeviDoubleCosets.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockWeight.lean](BlockWeight.lean#L61) at line 61
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem mem_L {i : ℕ} {g : GL (Fin n) (Fv x.F x.v)} (h : g ∈ (D x n).L (wt n i)) :
-~~~
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace x . K \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Lev} \thinspace x \thinspace n \thinspace i \leftrightarrow \mathsf{IsLev} \thinspace i \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lev
+    {i : ℕ}
+    {g : GL (Fin n) x.K} :
+    g ∈ Lev x n i ↔ IsLev i g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalHeckeOperators"]
+    m1["LeviDoubleCosets"]
+    m2["ShintaniFormula"]
+    m3["ShimuraVariety"]
+    m4["CommutingOperators"]
+    m5["SphericalHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [JacquetModules.LeviDoubleCosets](LeviDoubleCosets.lean) · [SphericalRepresentations.ShintaniFormula](../../../../Functoriality/SmallRank/HeckeAlgebras/SphericalRepresentations/ShintaniFormula.lean) · [UnitaryShimura.ShimuraVariety](../../../../Functoriality/SmallRank/Statements/UnitaryShimura/ShimuraVariety.lean) · [JacquetModules.CommutingOperators](CommutingOperators.lean) · [HalfIntegralShift.SphericalHeckeAlgebra](../../AutomorphicForms/HalfIntegralShift/SphericalHeckeAlgebra.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [JacquetModules/Admissibility](Admissibility.lean) → [AuxiliaryPlaces/LocalIdentification](../../Families/AuxiliaryPlaces/LocalIdentification.lean) |
 | HeckeAlgebras | 3 | [JacquetModules/Admissibility](Admissibility.lean) → [OrdinaryPart/AllData](../../HeckeAlgebras/OrdinaryPart/AllData.lean) |
 | AutomorphicForms | 2 | [JacquetModules/BlockWeight](BlockWeight.lean) → [SpectralKernel/DualFixedVectorsPairing](../../AutomorphicForms/SpectralKernel/DualFixedVectorsPairing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

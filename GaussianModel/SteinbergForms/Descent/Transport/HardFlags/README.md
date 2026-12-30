@@ -16,17 +16,50 @@ One exit from this directory is [DisjointMeans](DisjointMeans.lean), imported by
 
 [HardFlags/DisjointMeans](DisjointMeans.lean) → [Mixing/StagePieces](../Mixing/StagePieces.lean) → … 20 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DisjointMeans.lean](DisjointMeans.lean#L91) at line 91
+## Statement of `mem_op_graph`
 
-~~~lean
-theorem exists_means (sep : HardSubspace₂.Separating (⊤ : Class L)) (ι : Type) [Finite ι] {η : ℝ} (pos : 0 < η) :
-~~~
+In this directory, [HardFlags.OperatorMeans](OperatorMeans.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OperatorMeans.lean](OperatorMeans.lean#L155) at line 155
+- $\lbrace x : \mathsf{Op} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_conjugating (sep : HardSubspace₂.Separating (⊤ : Class L)) (J : Type) [Finite J] {η : ℝ} (pos : 0 < η) :
-~~~
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in x . \mathsf{graph} \leftrightarrow x \thinspace ( v \thinspace ( . \mathsf{inl} \thinspace ( ) ) ) = v \thinspace ( . \mathsf{inr} \thinspace ( ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_op_graph
+    {x : Op L}
+    {v} :
+    v ∈ x.graph ↔ x (v (.inl ())) = v (.inr ())
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparatingFlags"]
+    m1["OperatorMeans"]
+    m2["Cancellation"]
+    m3["ExactIsomorphism"]
+    m4["DisjointMeans"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HardFlags.SeparatingFlags](SeparatingFlags.lean) · [HardFlags.OperatorMeans](OperatorMeans.lean) · [RichFields.Cancellation](../../../../MaassForms/RichFields/Cancellation.lean) · [RichFields.ExactIsomorphism](../../../../MaassForms/RichFields/ExactIsomorphism.lean) · [HardFlags.DisjointMeans](DisjointMeans.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mixing | 1 | [HardFlags/DisjointMeans](DisjointMeans.lean) → [Mixing/StagePieces](../Mixing/StagePieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

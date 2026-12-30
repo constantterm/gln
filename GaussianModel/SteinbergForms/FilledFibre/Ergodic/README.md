@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Canonical/LimitC
 
 [Ergodic/Defs](Defs.lean) → [LimitComparison/Defs](../../Canonical/LimitComparison/Defs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L15) at line 15
+## Statement of `lenIn_mem`
 
-~~~lean
-structure Walk where
-~~~
+In this directory, [Ergodic.RandomWalkMean](RandomWalkMean.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralGapMixing.lean](SpectralGapMixing.lean#L195) at line 195
+- $( a : \mathsf{Bop} \thinspace K )$
 
-~~~lean
-theorem exists_mix (gap : Gap d ι) {π : X → G} (cont : Continuous (ι ∘ π)) (one : π 1 = 1) (comm : ∀ x g, Commute ((ι (π x))⁻¹ * x) (ι g)) (e : 0 < ε) :
-~~~
+- $( l : s \le t )$
+
+The conclusion is
+
+$$
+\mathsf{lenIn} \thinspace s \thinspace t \thinspace a \in \mathsf{Icc} \thinspace 0 \thinspace ( t - s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lenIn_mem
+    (a : Bop K)
+    (l : s ≤ t) :
+    lenIn s t a ∈ Icc 0 (t - s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RandomWalkMean"]
+    m2["JointLaws"]
+    m3["DominatedConvergence"]
+    m4["Main"]
+    m5["DeepListPositions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ergodic.Defs](Defs.lean) · [Ergodic.RandomWalkMean](RandomWalkMean.lean) · [Ergodic.JointLaws](JointLaws.lean) · [Weights.DominatedConvergence](../../../RankTwo/Foundations/Weights/DominatedConvergence.lean) · [Ergodic.Main](Main.lean) · [Points.DeepListPositions](../../HodgeMetric/Points/DeepListPositions.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericFibre | 1 | [Ergodic/Main](Main.lean) → [GenericFibre/FilledFibres](../GenericFibre/FilledFibres.lean) |
 | Irreducible | 1 | [Ergodic/RandomWalkMean](RandomWalkMean.lean) → [Irreducible/Main](../Irreducible/Main.lean) |
 | Ultralimit | 1 | [Ergodic/Defs](Defs.lean) → [Ultralimit/FilledFibre](../Ultralimit/FilledFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

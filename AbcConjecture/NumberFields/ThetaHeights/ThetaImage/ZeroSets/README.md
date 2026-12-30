@@ -16,17 +16,45 @@ One exit from this directory is [DenseOffDiscriminant](DenseOffDiscriminant.lean
 
 [ZeroSets/DenseOffDiscriminant](DenseOffDiscriminant.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenseOffDiscriminant.lean](DenseOffDiscriminant.lean#L247) at line 247
+## Statement of `evalPair_C`
 
-~~~lean
-public theorem zeroLocusClosureOffDisc_holds : ZeroLocusClosureOffDisc := by
-~~~
+In this directory, [ZeroSets.GraphPresentationExists](GraphPresentationExists.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphPresentationExists.lean](GraphPresentationExists.lean#L257) at line 257
+- $( r : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C} )$
 
-~~~lean
-public theorem graphPresentationExists_holds : GraphPresentationExists := by
-~~~
+The conclusion is
+
+$$
+\mathsf{evalPair} \thinspace ( \mathsf{Polynomial} . C \thinspace r ) \thinspace s \thinspace y = \mathsf{eval} \thinspace s \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalPair_C
+    (r : MvPolynomial (Fin d) ℂ) :
+    evalPair (Polynomial.C r) s y = eval s r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GraphPresentationExists"]
+    m2["Statements.Main"]
+    m3["Presentations.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ZeroSets.Statement](Statement.lean) · [ZeroSets.GraphPresentationExists](GraphPresentationExists.lean) · [Statements.Main](../Statements/Main.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaBicone | 5 | [ZeroSets/DenseOffDiscriminant](DenseOffDiscriminant.lean) → [GraphPresentation/ImmersionRankBound](../../ThetaBicone/GraphPresentation/ImmersionRankBound.lean) |
 | FaltingsThetaComparison | 2 | [ZeroSets/GraphPresentationExists](GraphPresentationExists.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
 | ThetaCone | 1 | [ZeroSets/Statement](Statement.lean) → [ThetaCone/Statement](../ThetaCone/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

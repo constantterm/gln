@@ -16,17 +16,45 @@ One exit from this directory is [GenericSections](GenericSections.lean), importe
 
 [Rounding/GenericSections](GenericSections.lean) → [Forms/ToricMonomials](../../Canonical/Forms/ToricMonomials.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericSections.lean](GenericSections.lean#L149) at line 149
+## Statement of `le_join`
 
-~~~lean
-theorem Rich.perfect : 𝒮.bundles.Perfect where
-~~~
+In this directory, [Rounding.InfiniteComplexes](InfiniteComplexes.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivative.lean](Derivative.lean#L246) at line 246
+- $( p \thinspace q : \mathsf{Part} \thinspace F )$
 
-~~~lean
-theorem Dim.small_dim_iteratedDerivative (h : K.Dim n) {γ : List ℝ≥0} {M : ℝ≥0} (l : ∀ a ∈ γ, a ≤ M) (b : K.Small F (c + γ.length * (reach n + 1)) m) :
-~~~
+The conclusion is
+
+$$
+p \le p . \mathsf{join} \thinspace q \land q \le p . \mathsf{join} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_join
+    (p q : Part F) :
+    p ≤ p.join q ∧ q ≤ p.join q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChineseRemainder"]
+    m1["InfiniteComplexes"]
+    m2["CastelnuovoMumford"]
+    m3["NearlyFreeCokernels"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Rounding.ChineseRemainder](ChineseRemainder.lean) · [Rounding.InfiniteComplexes](InfiniteComplexes.lean) · [Rounding.CastelnuovoMumford](CastelnuovoMumford.lean) · [Langton.NearlyFreeCokernels](../../Canonical/Langton/NearlyFreeCokernels.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Canonical | 11 | [Rounding/GenericSections](GenericSections.lean) → [Forms/ToricMonomials](../../Canonical/Forms/ToricMonomials.lean) |
 | SmallGap | 2 | [Rounding/Main](Main.lean) → [SmallGap/SplitQuotientRounding](../SmallGap/SplitQuotientRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

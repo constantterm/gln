@@ -16,17 +16,47 @@ One exit from this directory is [Section13/Part03](Section13/Part03.lean), impor
 
 [Section13/Part03](Section13/Part03.lean) → [Lemmas/Part26](../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Section13/Part03.lean](Section13/Part03.lean#L151) at line 151
+## Statement of `mem_translate_iff_inv_action_mem`
 
-~~~lean
-theorem ellipticAuxiliaryLemma_holds : M.EllipticAuxiliaryLemma := by
-~~~
+In this subtree, [Section23.Part20](Section23/Part20.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Section13/Part27.lean](Section13/Part27.lean#L30) at line 30
+- $\lbrace d \thinspace V \thinspace a \rbrace$
 
-~~~lean
-theorem metabelianQuotients_of : W.W1 → M.LimitCurveAuxiliaryStatement → M.LeadInFunctionFields → M.EllipticLayerLemma → M.EllipticCircleLemma → M.EllipticDiscLemma → M.EllipticLeadLemma → T.B.LeadingTe…
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{mv} \thinspace T \thinspace d \thinspace V \leftrightarrow T . \mathsf{af} \thinspace d^{-1} \thinspace a \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_translate_iff_inv_action_mem
+    {d V a} :
+    a ∈ mv T d V ↔ T.af d⁻¹ a ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["Part20"]
+    m2["Part22"]
+    m3["TowerGaloisTheory"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasTwentyOne.Part06](Part06.lean) · [Section23.Part20](Section23/Part20.lean) · [Section23.Part22](Section23/Part22.lean) · [FunctionFieldTowers.TowerGaloisTheory](../../FunctionFieldTowers/TowerGaloisTheory.lean) · [Part06.Part07](../Part06/Part07.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwentyThree | 13 | [Section13/Part31](Section13/Part31.lean) → [LemmasTwentyThree/Lemmas](../LemmasTwentyThree/Lemmas.lean) |
 | LemmasTwo | 2 | [Section13/Part03](Section13/Part03.lean) → [Lemmas/Part26](../../LemmasTwo/Part26/Part11/Lemmas/Part26.lean) |
 | InfiniteGeometricImage | 1 | [Section13/Part03](Section13/Part03.lean) → [Lemmas/Part03](../../InfiniteGeometricImage/SenTheory/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

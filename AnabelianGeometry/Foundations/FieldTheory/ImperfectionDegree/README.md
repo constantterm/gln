@@ -16,17 +16,45 @@ One exit from this directory is [FiniteExtensionBound](FiniteExtensionBound.lean
 
 [ImperfectionDegree/FiniteExtensionBound](FiniteExtensionBound.lean) → [Derivations/UniformizerPBasis](../Derivations/UniformizerPBasis.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteExtensionBound.lean](FiniteExtensionBound.lean#L11) at line 11
+## Statement of `imperfectionDegree_lemma1`
 
-~~~lean
-theorem rk_le (K : Subfield E) (b : E) (hbK : b ∈ K)
-~~~
+In this directory, [ImperfectionDegree.Part01](Part01.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generator.lean](Generator.lean#L29) at line 29
+- $( K : \mathsf{Subfield} \thinspace E )$
 
-~~~lean
-theorem top (b : E) (hb : ∀ a : E, a ^ p ≠ b) [FiniteDimensional (Pw (E := E) p) E]
-~~~
+The conclusion is
+
+$$
+\mathsf{Kp} \thinspace p \thinspace K \le \mathsf{Pw} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem imperfectionDegree_lemma1
+    (K : Subfield E) :
+    Kp p K ≤ Pw p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Generator"]
+    m2["FiniteExtensionBound"]
+    m3["UniformizerPBasis"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+```
+
+[ImperfectionDegree.Part01](Part01.lean) · [ImperfectionDegree.Generator](Generator.lean) · [ImperfectionDegree.FiniteExtensionBound](FiniteExtensionBound.lean) · [Derivations.UniformizerPBasis](../Derivations/UniformizerPBasis.lean)
 
 ## Files here
 
@@ -45,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Derivations | 2 | [ImperfectionDegree/FiniteExtensionBound](FiniteExtensionBound.lean) → [Derivations/UniformizerPBasis](../Derivations/UniformizerPBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

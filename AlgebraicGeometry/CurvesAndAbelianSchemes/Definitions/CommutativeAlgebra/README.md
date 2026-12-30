@@ -16,17 +16,50 @@ One exit from this directory is [PatchingSystem](PatchingSystem.lean), imported 
 
 [CommutativeAlgebra/PatchingSystem](PatchingSystem.lean) → [RegularRings/UniqueFactorization](../../Theorems/Algebra/RegularRings/UniqueFactorization.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PatchingSystem.lean](PatchingSystem.lean#L17) at line 17
+## Statement of `exists_ringKrullDim_eq_natCast`
 
-~~~lean
-class IsAdicTopology (R : Type*) [CommRing R] [IsLocalRing R]
-~~~
+In this directory, [CommutativeAlgebra.RegularLocalRingQuotient](RegularLocalRingQuotient.lean#L147) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialRegularAscent.lean](PolynomialRegularAscent.lean#L264) at line 264
+- $[ \mathbf{N1} \thinspace R ]$
 
-~~~lean
-theorem isRegularRing_polynomial_int :
-~~~
+- $[ \mathsf{IsLocalRing} \thinspace R ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\exists d : \mathbb{N} , \mathsf{ringKrullDim} \thinspace R = ( d : \mathsf{WithBot} \thinspace \mathbb{N} \infty )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ringKrullDim_eq_natCast
+    [IsNoetherianRing R]
+    [IsLocalRing R] :
+    ∃ d : ℕ, ringKrullDim R = (d : WithBot ℕ∞)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRingQuotient"]
+    m1["RegularFlatLocalAscent"]
+    m2["RegularLocalRingDomain"]
+    m3["OfRegularStalks"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[CommutativeAlgebra.RegularLocalRingQuotient](RegularLocalRingQuotient.lean) · [CommutativeAlgebra.RegularFlatLocalAscent](RegularFlatLocalAscent.lean) · [CommutativeAlgebra.RegularLocalRingDomain](RegularLocalRingDomain.lean) · [SmoothRelativeDimension.OfRegularStalks](../../Theorems/Schemes/SmoothRelativeDimension/OfRegularStalks.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 38 | [CommutativeAlgebra/PatchingSystem](PatchingSystem.lean) → [RegularRings/UniqueFactorization](../../Theorems/Algebra/RegularRings/UniqueFactorization.lean) |
 | ArtinConjecture | 2 | [CommutativeAlgebra/PatchingSystem](PatchingSystem.lean) → [FixedPointDerivations/Syzygies](../../../../ArtinConjecture/GaloisFields/Algebra/FixedPointDerivations/Syzygies.lean) |
 | DedekindDomain | 1 | [CommutativeAlgebra/LocalizationBaseChange](LocalizationBaseChange.lean) → [DedekindDomain/IntegralClosure](../DedekindDomain/IntegralClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

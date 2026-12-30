@@ -16,17 +16,45 @@ One exit from this directory is [Point](Point.lean), imported by [EveryField/Ran
 
 [Twists/Point](Point.lean) → [RankInduction/TwistInvariance](../TwistInvariance.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Point.lean](Point.lean#L169) at line 169
+## Statement of `poly_map`
 
-~~~lean
-theorem Adm.family (a : Adm f) (dp : S.IsDeep) (hb : b + 2 * D.b ≤ n) {J : Ideal (𝕋 (OO W) D.K n)} (hp : (p : 𝕋 (OO W) D.K n) ∉ J)
-~~~
+In this directory, [Twists.HeckeData](HeckeData.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDerivatives.lean](LogDerivatives.lean#L51) at line 51
+- $( a : \mathsf{Fin} \thinspace ( n + 1 ) \to R )$
 
-~~~lean
-theorem der_mem (U : IsUnobstructed₃ 𝔶 S) {ψ} (h : ψ ∈ S.homs O) (h0 : ∀ v ∈ DistinguishedWildPrimes D, ∀ g ∈ Dec v.1, ψ g = 0) (hd : d ∈ Tan (.id O _) ∅)
-~~~
+The conclusion is
+
+$$
+( \mathsf{poly} \thinspace a ) . \mathsf{map} \thinspace f = \mathsf{poly} \thinspace ( f \thinspace \circ a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poly_map
+    (a : Fin (n + 1) → R) :
+    (poly a).map f = poly (f ∘ a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexDefs"]
+    m1["HeckeData"]
+    m2["Representability"]
+    m3["Frame"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RankInduction.ComplexDefs](../ComplexDefs.lean) · [Twists.HeckeData](HeckeData.lean) · [RankInduction.Representability](../Representability.lean) · [Twists.Frame](Frame.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 1 | [Twists/Point](Point.lean) → [Sheet/Branch](../../BlockStep/Sheet/Branch.lean) |
 | Exchange | 1 | [Twists/Frame](Frame.lean) → [Join/OrderingAction](../Exchange/Join/OrderingAction.lean) |
 | Purity | 1 | [Twists/Frame](Frame.lean) → [Families/PolynomialHeckeRing](../Purity/Families/PolynomialHeckeRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

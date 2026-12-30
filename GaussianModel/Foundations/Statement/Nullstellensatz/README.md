@@ -16,17 +16,49 @@ One exit from this directory is [Types](Types.lean), imported by [GaussianModel/
 
 [Nullstellensatz/Types](Types.lean) → [LanglandsGroup/Statement](../../../LanglandsGroup/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Types.lean](Types.lean#L9) at line 9
+## Statement of `exists_ofFin`
 
-~~~lean
-structure Extension (K : Lin) [Sited K] where
-~~~
+In a related module on the import path, [Spins.Basic](../../Nullstellensatz/Spins/Basic.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EliminationOfImaginaries.lean](EliminationOfImaginaries.lean#L16) at line 16
+- $( h : \forall n \ge m , \pi \thinspace n = n )$
 
-~~~lean
-structure IsCompactInvariant (τ : TypeOverField K V) (D : TypeOverField K (SumIndex V V) → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists k : \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace m ) , \mathsf{ofFin} \thinspace k = \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofFin
+    (h : ∀ n ≥ m, π n = n) :
+    ∃ k : Perm (Fin m), ofFin k = π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanField"]
+    m1["Basic"]
+    m2["Constants"]
+    m3["Main"]
+    m4["DeFinetti"]
+    m5["GaloisSymmetry"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Nullstellensatz.MeanField](MeanField.lean) · [Spins.Basic](../../Nullstellensatz/Spins/Basic.lean) · [Nullstellensatz.Constants](Constants.lean) · [Flag.Main](../../Flag/Main.lean) · [Nullstellensatz.DeFinetti](DeFinetti.lean) · [Nullstellensatz.GaloisSymmetry](GaloisSymmetry.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MaassForms | 3 | [Nullstellensatz/Hensel](Hensel.lean) → [Conjugates/Basic](../../../MaassForms/RemoteFields/Conjugates/Basic.lean) |
 | SteinbergForms | 3 | [Nullstellensatz/Hensel](Hensel.lean) → [Classes/Defs](../../../SteinbergForms/Descent/Classes/Defs.lean) |
 | Moduli | 2 | [Nullstellensatz/Types](Types.lean) → [Regular/Defs](../../Moduli/Regular/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

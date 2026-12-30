@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussFields/Kumm
 
 [DiscriminantBounds/Main](Main.lean) → [KummerTower/EulerBound](../KummerTower/EulerBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L106) at line 106
+## Statement of `mem_spectralValuationSubring_iff`
 
-~~~lean
-theorem eulerBoundSpectralNorm_thm : eulerBoundSpectralNorm := by
-~~~
+In this directory, [DiscriminantBounds.Main](Main.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Derivations.lean](Derivations.lean#L96) at line 96
+- $\lbrace y : L \rbrace$
 
-~~~lean
-theorem dlogExtensionBound_thm : dlogExtensionBound := by
-~~~
+Here $\mathbf{N1}$ denotes `spectralValuationSubring`.
+
+The conclusion is
+
+$$
+y \in \mathbf{N1} \thinspace K \thinspace L \leftrightarrow \mathsf{spectralNorm} \thinspace K \thinspace L \thinspace y \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_spectralValuationSubring_iff
+    {y : L} :
+    y ∈ spectralValuationSubring K L ↔ spectralNorm K L y ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalPolynomialBound"]
+    m1["Main"]
+    m2["Derivations"]
+    m3["EulerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DiscriminantBounds.MinimalPolynomialBound](MinimalPolynomialBound.lean) · [DiscriminantBounds.Main](Main.lean) · [DiscriminantBounds.Derivations](Derivations.lean) · [KummerTower.EulerBound](../KummerTower/EulerBound.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HyodoTheorem | 1 | [DiscriminantBounds/Derivations](Derivations.lean) → [LogDerivative/DerivationBound](../HyodoTheorem/LogDerivative/DerivationBound.lean) |
 | KummerTower | 1 | [DiscriminantBounds/Main](Main.lean) → [KummerTower/EulerBound](../KummerTower/EulerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

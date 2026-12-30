@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicCount
 
 [UnitaryWeakApproximation/Main](Main.lean) → [Count/ModularEigenform](../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `rationalPointsDenseAtP_holds`
 
-~~~lean
-theorem unitary_weakApproximation : WaP := weakApproximation_of_nbhd_splitting_dense nbhdContainsPadicBall_holds adelicSplittingAtP_holds rationalPointsDenseAtP_holds
-~~~
+In this directory, [UnitaryWeakApproximation.Density](Density.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `RationalPointsDenseAtP`.
 
-~~~lean
-def WaP : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (n : ℕ) (p : ℕ) [Fact p.Prime],
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalPointsDenseAtP_holds :
+    RationalPointsDenseAtP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Density"]
+    m2["WeakApproximation.Main"]
+    m3["UnitaryWeak<br/>Approximation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitaryWeakApproximation.Defs](Defs.lean) · [UnitaryWeakApproximation.Density](Density.lean) · [WeakApproximation.Main](../WeakApproximation/Main.lean) · [UnitaryWeakApproximation.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeakApproximation | 2 | [UnitaryWeakApproximation/Defs](Defs.lean) → [WeakApproximation/Frame](../WeakApproximation/Frame.lean) |
 | RankInduction | 1 | [UnitaryWeakApproximation/Main](Main.lean) → [Count/ModularEigenform](../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) |
 | UnitarySplitting | 1 | [UnitaryWeakApproximation/Defs](Defs.lean) → [UnitarySplitting/Idempotent](../UnitarySplitting/Idempotent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

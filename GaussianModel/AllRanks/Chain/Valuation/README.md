@@ -16,17 +16,44 @@ One exit from this directory is [GreenFunctionDeterminesBall](GreenFunctionDeter
 
 [Valuation/GreenFunctionDeterminesBall](GreenFunctionDeterminesBall.lean) → [Field/InfinitePlace](../Field/InfinitePlace.lean) → … 9 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GreenFunctionDeterminesBall.lean](GreenFunctionDeterminesBall.lean#L95) at line 95
+## Statement of `mem_times_iff_measure`
 
-~~~lean
-theorem _root_.Grand.Chain.IsSmoothedChain.measure_eq_of_G : b.measure = b'.measure :=
-~~~
+In this directory, [Valuation.Basic](Basic.lean#L67) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L50) at line 50
+The conclusion is
 
-~~~lean
-protected theorem total : c.total N = c'.total N := by ext; simp only [Chain.total, h.times N.mod, h.ball N]
-~~~
+$$
+t \in c . \mathsf{times} \thinspace M \leftrightarrow c . \mathsf{measure} \thinspace M \thinspace t \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_times_iff_measure :
+    t ∈ c.times M ↔ c.measure M t ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Sharp"]
+    m3["Shtukas"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Chain.Defs](../Defs.lean) · [Valuation.Basic](Basic.lean) · [Valuation.Sharp](Sharp.lean) · [Defs.Shtukas](../../Defs/Shtukas.lean) · [Valuation.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Field | 2 | [Valuation/GreenFunctionDeterminesBall](GreenFunctionDeterminesBall.lean) → [Field/InfinitePlace](../Field/InfinitePlace.lean) |
 | Values | 1 | [Valuation/Main](Main.lean) → [Rank/PlanarChains](../../Values/Rank/PlanarChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EllipticCurves/H
 
 [SatoTate/Main](Main.lean) → [HasseWeil/IntegralJInvariant](../../EllipticCurves/HasseWeil/IntegralJInvariant.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `nn`
 
-~~~lean
-theorem checks : WeylCharacterFormula ∧ LittlewoodRichardsonUnique ∧ WeylOrthonormality ∧ UpperDensityUnivOne := ⟨sanChar, littlewoodRichardsonUnique_holds, sanWeyl, sanDens⟩
-~~~
+In this directory, [SatoTate.GL3Pieri](GL3Pieri.lean#L1297) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TemperedSystem.lean](TemperedSystem.lean#L1419) at line 1419
+- $( j : \mathsf{Fin} \thinspace 6 )$
 
-~~~lean
-theorem exclusive (h : SysEx) (b : Basic) : Exclusive := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{eP} \thinspace 2 \thinspace 1 \thinspace j \land 0 \le \mathsf{eQ} \thinspace 2 \thinspace 1 \thinspace j \land 0 \le \mathsf{eR} \thinspace 2 \thinspace 1 \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nn
+    (j : Fin 6) :
+    0 ≤ eP 2 1 j ∧ 0 ≤ eQ 2 1 j ∧ 0 ≤ eR 2 1 j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TemperedSystem"]
+    m1["GL3Pieri"]
+    m2["ExactLifts"]
+    m3["SymmetricPowers"]
+    m4["DecompositionClauses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SatoTate.TemperedSystem](TemperedSystem.lean) · [SatoTate.GL3Pieri](GL3Pieri.lean) · [SatoTate.ExactLifts](ExactLifts.lean) · [SatoTate.SymmetricPowers](SymmetricPowers.lean) · [Patching.DecompositionClauses](../../GaloisRepresentations/Patching/DecompositionClauses.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [SatoTate/Main](Main.lean) → [HasseWeil/IntegralJInvariant](../../EllipticCurves/HasseWeil/IntegralJInvariant.lean) |
 | LFunctions | 3 | [SatoTate/TemperedSystemExistence](TemperedSystemExistence.lean) → [Asai/TemperedProducts](../../LFunctions/Asai/TemperedProducts.lean) |
 | Assembly | 2 | [SatoTate/Main](Main.lean) → [Ramanujan/Main](../../Assembly/Ramanujan/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

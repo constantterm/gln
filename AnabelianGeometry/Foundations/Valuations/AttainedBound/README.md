@@ -16,17 +16,56 @@ One exit from this directory is [DependentFormBasic](DependentFormBasic.lean), i
 
 [AttainedBound/DependentFormBasic](DependentFormBasic.lean) → [Specialization/MaximalIdeals](../Specialization/MaximalIdeals.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DependentFormBasic.lean](DependentFormBasic.lean#L25) at line 25
+## Statement of `sub_mem_gaussIntegralFunctions`
 
-~~~lean
-theorem GrdNineADropBasic_res_algClosed {K : Type} [Field K] [IsAlgClosed K] (O : ValuationSubring K) : IsAlgClosed (IsLocalRing.ResidueField O) := by
-~~~
+In this directory, [AttainedBound.DimensionInduction](DimensionInduction.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialCriterion.lean](PolynomialCriterion.lean#L14) at line 14
+- $\lbrace O : \mathbf{N1} \thinspace k_{1} \rbrace$
 
-~~~lean
-theorem grdNineAFormsPoly_of (hE : ExistsRingOverGaussValuation) : PolynomialMemGaussRingIff := by
-~~~
+- $\lbrace z \thinspace x \thinspace y : L \rbrace$
+
+- $( \mathsf{hx} : x \in \mathbf{N2} \thinspace O \thinspace z )$
+
+- $( \mathsf{hy} : y \in \mathbf{N2} \thinspace O \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `gaussIntegralFunctions`.
+
+The conclusion is
+
+$$
+x - y \in \mathbf{N2} \thinspace O \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_gaussIntegralFunctions
+    {O : ValuationSubring k₁}
+    {z x y : L}
+    (hx : x ∈ gaussIntegralFunctions O z)
+    (hy : y ∈ gaussIntegralFunctions O z) :
+    x - y ∈ gaussIntegralFunctions O z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DimensionInduction"]
+    m2["Reduction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AttainedBound.Statement](Statement.lean) · [AttainedBound.DimensionInduction](DimensionInduction.lean) · [AttainedBound.Reduction](Reduction.lean) · [AttainedBound.Main](Main.lean)
 
 ## Files here
 
@@ -84,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidueExtension | 3 | [AttainedBound/DependentFormBasic](DependentFormBasic.lean) → [ResidueExtension/Unramified](../ResidueExtension/Unramified.lean) |
 | LayerStabilizer | 1 | [AttainedBound/DependentFormBasic](DependentFormBasic.lean) → [LayerStabilizer/TrivialDecomposition](../LayerStabilizer/TrivialDecomposition.lean) |
 | NumberFields | 1 | [AttainedBound/DependentFormBasic](DependentFormBasic.lean) → [FrobeniusPlaces/GoodPlace](../../NumberFields/FrobeniusPlaces/GoodPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

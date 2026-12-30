@@ -16,17 +16,47 @@ One exit from this directory is [PicardTorsion/Main](PicardTorsion/Main.lean), i
 
 [PicardTorsion/Main](PicardTorsion/Main.lean) → [WeilBound/Main](../Curves/WeilBound/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PicardTorsion/Main.lean](PicardTorsion/Main.lean#L9) at line 9
+## Statement of `fix_iff`
 
-~~~lean
-theorem traceFormulaModPrimePower_holds : PadicSections.G.FrobeniusTraceFormula.TraceFormulaModPrimePower :=
-~~~
+In this subtree, [UniversalCocycle.CentralizerCount](UniversalCocycle/CentralizerCount.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleTrace/Corestriction.lean](CocycleTrace/Corestriction.lean#L301) at line 301
+- $( q \thinspace c : Q )$
 
-~~~lean
-theorem cor (hT : IsUnramifiedNormalTower p H H₁ Z f F n) [Fintype (GeometricCosets p H H₁)] : ∃ C : GeometricCocycles₂ p H₁ Z f →ₗ[PadicAlgClosure₃ l] GeometricCocycles₂ p H Z f, ∀ z (g : GeometricGalo…
-~~~
+The conclusion is
+
+$$
+a \thinspace ( q \cdot c ) = c \leftrightarrow c^{-1} \cdot a \thinspace q = a \thinspace c^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fix_iff
+    (q c : Q) :
+    a (q * c) = c ↔ c⁻¹ * a q = a c⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CentralizerCount"]
+    m2["PermutationTrace"]
+    m3["FreeProLTrace"]
+    m4["TraceDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UniversalCocycle.Statements](UniversalCocycle/Statements.lean) · [UniversalCocycle.CentralizerCount](UniversalCocycle/CentralizerCount.lean) · [UniversalCocycle.PermutationTrace](UniversalCocycle/PermutationTrace.lean) · [FiniteLevels.FreeProLTrace](FiniteLevels/FreeProLTrace.lean) · [UniversalCocycle.TraceDecomposition](UniversalCocycle/TraceDecomposition.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ theorem cor (hT : IsUnramifiedNormalTower p H H₁ Z f F n) [Fintype (GeometricC
 | LFunctions | 25 | [CocycleTrace/Corestriction](CocycleTrace/Corestriction.lean) → [ProductFormula/RootsAtPlace](../LFunctions/ProductFormula/RootsAtPlace.lean) |
 | FundamentalGroups | 24 | [CurveTraceFormula/Statement](CurveTraceFormula/Statement.lean) → [FrobeniusCocycles/TraceFormula](../FundamentalGroups/FrobeniusCocycles/TraceFormula.lean) |
 | GaloisRepresentations | 20 | [CocycleTrace/Conditional](CocycleTrace/Conditional.lean) → [Purity/MainTheorems](../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

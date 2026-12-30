@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialLimit](PolynomialLimit.lean), importe
 
 [Archimedean/PolynomialLimit](PolynomialLimit.lean) → [Line/FinitePlaces](../../FormsAtInfinity/CuspFormClass/Line/FinitePlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialLimit.lean](PolynomialLimit.lean#L89) at line 89
+## Statement of `by₂_cross`
 
-~~~lean
-theorem Translates.cycle_eq (π : Translates Y z W D e m g) (thom : IsThom Y k z ξ η Θ) {i} {Λ' : Type} [PseudoMetricSpace Λ'] {ρ : Patch Y k Λ'} {w μ c}
-~~~
+In this directory, [Archimedean.ClassAtPoint](ClassAtPoint.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( a \thinspace b : \mathsf{Idx} \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem exists_near (tube : IsTube Y z W D e m g ξ η α β) (thom : IsThom Y k z ξ η Θ) (h : IsBand Y z W) (C : ℕ) (K : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{by}_{2} \thinspace ( \mathsf{cross} \thinspace a \thinspace b ) \thinspace w = \mathsf{by}_{1} \thinspace a \thinspace ( \mathsf{by}_{1} \thinspace b \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem by₂_cross
+    (a b : Idx n → ℂ) :
+    by₂ (cross a b) w = by₁ a (by₁ b w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GreenForms"]
+    m1["ClassAtPoint"]
+    m2["BaseFunctions"]
+    m3["LocalToSheaf"]
+    m4["DivisorPolynomial"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Norm.GreenForms](../../FormsAtInfinity/Norm/GreenForms.lean) · [Archimedean.ClassAtPoint](ClassAtPoint.lean) · [Archimedean.BaseFunctions](BaseFunctions.lean) · [Archimedean.LocalToSheaf](LocalToSheaf.lean) · [ThomForm.DivisorPolynomial](../../FormsAtInfinity/ThomForm/DivisorPolynomial.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 1 | [Archimedean/Defs](Defs.lean) → [ExactTests/Defs](../../MainTheorem/ExactTests/Defs.lean) |
 | ProductWithLine | 1 | [Archimedean/Hilbert](Hilbert.lean) → [ProductWithLine/CentralChargeLift](../ProductWithLine/CentralChargeLift.lean) |
 | Thick | 1 | [Archimedean/Defs](Defs.lean) → [Thick/Main](../Thick/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

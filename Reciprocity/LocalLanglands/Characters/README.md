@@ -16,17 +16,52 @@ One exit from this directory is [HeckeTwists](HeckeTwists.lean), imported by [Ga
 
 [Characters/HeckeTwists](HeckeTwists.lean) → [Artin/Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) → [Artin/Main](../../../Results/Clauses/GaloisRepresentations/Artin/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeTwists.lean](HeckeTwists.lean#L65) at line 65
+## Statement of `quasi`
 
-~~~lean
-theorem unit_isobaricOfHecke {χ : Hecke k} (h : UH χ) : AutomorphicTensorProduct.Unit (isobaricOfHecke χ) := fun π m => by
-~~~
+In this directory, [Characters.QuasiCharacters](QuasiCharacters.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( \omega : \mathsf{Chr} \thinspace x )$
 
-~~~lean
-theorem LocalLanglandsTheory.s_chars : LocalLanglandsTheory.St_chars := fun K =>
-~~~
+- $( h : \mathsf{Continuous} \thinspace \omega )$
+
+The conclusion is
+
+$$
+\exists ( \xi : \mathsf{Chr} \thinspace x ) \thinspace ( z : \mathbb{C} ) , \mathsf{Continuous} \thinspace \xi \land \mathsf{IsOfFinOrder} \thinspace \xi \land \omega = \xi \cdot \mathsf{nu} \thinspace x \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quasi
+    (ω : Chr x)
+    (h : Continuous ω) :
+    ∃ (ξ : Chr x) (z : ℂ), Continuous ξ ∧ IsOfFinOrder ξ ∧ ω = ξ * nu x z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Interface"]
+    m1["QuasiCharacters"]
+    m2["HodgeTateCharacters"]
+    m3["IsobaricSums"]
+    m4["HeckeTwists"]
+    m5["GrunwaldWang"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Interface](../Compatibility/Interface.lean) · [Characters.QuasiCharacters](QuasiCharacters.lean) · [AlgebraicCharacters.HodgeTateCharacters](../../../Functoriality/SmallRank/ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) · [LocalComponents.IsobaricSums](../../../Functoriality/SmallRank/AutomorphicForms/LocalComponents/IsobaricSums.lean) · [Characters.HeckeTwists](HeckeTwists.lean) · [Characters.GrunwaldWang](GrunwaldWang.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 3 | [Characters/HeckeTwists](HeckeTwists.lean) → [Artin/Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) |
 | Compatibility | 2 | [Characters/Main](Main.lean) → [Compatibility/FromPrerequisites](../Compatibility/FromPrerequisites.lean) |
 | Induction | 1 | [Characters/ArtinReciprocity](ArtinReciprocity.lean) → [Induction/BrauerInduction](../Induction/BrauerInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

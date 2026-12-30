@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraic/ThetaF
 
 [Slice/Main](Main.lean) → [ThetaForms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `card_jet_le_card`
 
-~~~lean
-theorem exists_slices : ∃ C > (0 : ℝ), ∀ (L : Cuts K Hs G) (M₀ : Lam.Label K AffineLeaf Aff AffineTransversal) {S : Set Site} {Z₀ Z₁ : Set G}, S.Countable →
-~~~
+In this directory, [Slice.JetReadings](JetReadings.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sum.lean](Sum.lean#L69) at line 69
+- $( i )$
 
-~~~lean
-theorem exists_slice {M : Lam.Label K AffineLeaf Aff AffineTransversal} (h : Shrunk L M.toCuts S Z₀ E) (X : ∀ r : F, Store L.toJets M.toJets E r) (z : MeasurableSet Z₁)
-~~~
+The conclusion is
+
+$$
+\mathsf{card} \thinspace ( \mathsf{Jet} \thinspace P \thinspace ( \sigma . N \thinspace i ) ) \le \mathsf{card} \thinspace ( J . \mathsf{Idx} \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_jet_le_card
+    (i) :
+    card (Jet P (σ.N i)) ≤ card (J.Idx i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["JetReadings"]
+    m2["TaylorPolynomials"]
+    m3["Bipolar"]
+    m4["CoordinateSubspaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Functions.Main](../../../../Lamination/Functions/Main.lean) · [Slice.JetReadings](JetReadings.lean) · [Ordinary.TaylorPolynomials](../../../../Lamination/Ordinary/TaylorPolynomials.lean) · [TameFamilies.Bipolar](../../../../Labels/TameFamilies/Bipolar.lean) · [Slice.CoordinateSubspaces](CoordinateSubspaces.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Slice/Main](Main.lean) → [ThetaForms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

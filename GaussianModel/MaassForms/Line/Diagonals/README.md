@@ -16,17 +16,45 @@ One exit from this directory is [Crossings](Crossings.lean), imported by [Line/D
 
 [Diagonals/Crossings](Crossings.lean) → [Diagonals/Crossings](../../../SteinbergRankThree/Line/Diagonals/Crossings.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Crossings.lean](Crossings.lean#L138) at line 138
+## Statement of `isBox_extend`
 
-~~~lean
-theorem sharedCrossings {C : Curve k F.Affine (Plane ℓ)} (h : IsLevel ℓ σ r) (c : ∀ T, AtLevel F 𝒜 r T → F.lift T ∈ C.frames) {x : Plane ℓ} {g : F.Affine}
-~~~
+In this directory, [Diagonals.Groups](Groups.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineIsCurve.lean](LineIsCurve.lean#L142) at line 142
+- $\lbrace A \thinspace B \rbrace$
 
-~~~lean
-theorem IsLine.full (l : IsLine F 𝒜 m C) : IsLine F 𝒜 m C.full := ⟨l.level, l.full_frames ▸ (isLine_line F 𝒜 l.level).frame⟩
-~~~
+The conclusion is
+
+$$
+\mathsf{IsBox} \thinspace ( \mathsf{extend} \thinspace 1 \thinspace \alpha ) \thinspace A \thinspace B \leftrightarrow \mathsf{IsBox} \thinspace \alpha \thinspace ( F . \mathsf{toDiv} \thinspace A ) \thinspace ( F . \mathsf{toDiv} \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBox_extend
+    {A B} :
+    IsBox (extend 1 α) A B ↔ IsBox α (F.toDiv A) (F.toDiv B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Groups"]
+    m2["AffineGroup"]
+    m3["ProfilePolynomial"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Curve.Frames](../../Curve/Frames.lean) · [Diagonals.Groups](Groups.lean) · [Sites.AffineGroup](../Sites/AffineGroup.lean) · [Diagonals.ProfilePolynomial](ProfilePolynomial.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergRankThree | 5 | [Diagonals/Crossings](Crossings.lean) → [Diagonals/Crossings](../../../SteinbergRankThree/Line/Diagonals/Crossings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PowerSeriesQuotients](PowerSeriesQuotients.lean
 
 [FreeProPGroups/PowerSeriesQuotients](PowerSeriesQuotients.lean) → [MagnusExpansion/MagnusSeries](../../DepthTwo/MagnusExpansion/MagnusSeries.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerSeriesQuotients.lean](PowerSeriesQuotients.lean#L78) at line 78
+## Statement of `binomialPower_zero`
 
-~~~lean
-theorem exists_series_of_compatible_maximalIdeal_pow_classes (x : ∀ k, truncatedSeriesRing p d k)
-~~~
+In this directory, [FreeProPGroups.HomCoordinates](HomCoordinates.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeBases.lean](FreeBases.lean#L49) at line 49
+- $( j : \mathsf{Fin} \thinspace d )$
 
-~~~lean
-theorem free_basis_exists_homs (p : ℕ) [Fact p.Prime] : freeBasisHoms p := by
-~~~
+Here $\mathbf{N1}$ denotes `onePlusXPadicPow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace j \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialPower_zero
+    (j : Fin d) :
+    onePlusXPadicPow p j 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniversalCrossedHom"]
+    m1["HomCoordinates"]
+    m2["ActionMatrices"]
+    m3["ActionMatrixDefs"]
+    m4["CentraliserOfPowers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FreeProPGroups.UniversalCrossedHom](UniversalCrossedHom.lean) · [FreeProPGroups.HomCoordinates](HomCoordinates.lean) · [FreeProPGroups.ActionMatrices](ActionMatrices.lean) · [FoxCalculus.ActionMatrixDefs](../../OpenGroupSplitting/FoxCalculus/ActionMatrixDefs.lean) · [ClosedGroupPair.CentraliserOfPowers](../../ClosedSurfaceGroups/ClosedGroupPair/CentraliserOfPowers.lean)
 
 ## Files here
 
@@ -78,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 4 | [FreeProPGroups/HomCoordinates](HomCoordinates.lean) → [ClosedGroupPair/CentraliserOfPowers](../../ClosedSurfaceGroups/ClosedGroupPair/CentraliserOfPowers.lean) |
 | DeterminantFactorization | 4 | [FreeProPGroups/FreeBases](FreeBases.lean) → [WeightDecompositionBounds/Saturation](../../DeterminantFactorization/WeightDecompositionBounds/Saturation.lean) |
 | IwasawaAlgebraModules | 4 | [FreeProPGroups/BinomialSeries](BinomialSeries.lean) → [BinomialSeries/Main](../../IwasawaAlgebraModules/BinomialSeries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

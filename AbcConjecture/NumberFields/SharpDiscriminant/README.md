@@ -16,17 +16,48 @@ One exit from this directory is [StateDescent/PolynomialSize](StateDescent/Polyn
 
 [StateDescent/PolynomialSize](StateDescent/PolynomialSize.lean) → [VojtaInequality/GaussMapBound](../HeightInequalities/Effective/VojtaInequality/GaussMapBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StateDescent/PolynomialSize.lean](StateDescent/PolynomialSize.lean#L130) at line 130
+## Statement of `pderiv_eq_zero_iff`
 
-~~~lean
-theorem smallCalculus : SmallCalculus := by
-~~~
+In this subtree, [StateDescent.ExchangeRelations](StateDescent/ExchangeRelations.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StateDescent/ChainRule.lean](StateDescent/ChainRule.lean#L9) at line 9
+- $( o : \sigma )$
 
-~~~lean
-theorem chainRule : ChainRule := by
-~~~
+- $( p : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{pderiv} \thinspace o \thinspace p = 0 \leftrightarrow \forall m \in p . \mathsf{support} , m \thinspace o = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pderiv_eq_zero_iff
+    (o : σ)
+    (p : MvPolynomial σ ℤ) :
+    pderiv o p = 0 ↔ ∀ m ∈ p.support, m o = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisClosureModel"]
+    m1["ExchangeRelations"]
+    m2["CramerTangentVector"]
+    m3["TangentQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StateDescent.GaloisClosureModel](StateDescent/GaloisClosureModel.lean) · [StateDescent.ExchangeRelations](StateDescent/ExchangeRelations.lean) · [PolynomialBounds.CramerTangentVector](../HeightInequalities/Effective/PolynomialBounds/CramerTangentVector.lean) · [Descent.TangentQuotients](../HeightInequalities/Towers/Descent/TangentQuotients.lean)
 
 ## Subdirectories
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TorusDescent | 6 | [ProductFormula/CommonDenominator](ProductFormula/CommonDenominator.lean) → [TorusDescent/Pivots](../TorusDescent/Pivots.lean) |
 | BinaryForm | 2 | [ExplicitBounds/WittHenselJets](ExplicitBounds/WittHenselJets.lean) → [AlgebraAtPrime/WittDegree](../BinaryForm/AlgebraAtPrime/WittDegree.lean) |
 | EllipticHeight | 1 | [SharpDiscriminant/Statement](Statement.lean) → [EllipticHeight/Defs](../EllipticHeight/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

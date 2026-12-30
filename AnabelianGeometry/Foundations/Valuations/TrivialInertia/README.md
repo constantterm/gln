@@ -16,17 +16,51 @@ One exit from this directory is [DecompositionEqInertia](DecompositionEqInertia.
 
 [TrivialInertia/DecompositionEqInertia](DecompositionEqInertia.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionEqInertia.lean](DecompositionEqInertia.lean#L29) at line 29
+## Statement of `grdOne2K1_of`
 
-~~~lean
-theorem decomposition_eq_inertia_of_no_reduction : DecompositionEqInertiaOffReductions := by
-~~~
+In this directory, [TrivialInertia.OverReduction](OverReduction.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicDependence.lean](AlgebraicDependence.lean#L12) at line 12
+- $( \mathsf{hDep} : \mathbf{N1} )$
 
-~~~lean
-theorem grdOneK1Dep_holds : FunctionFieldTwoElementsDependent := by
-~~~
+Here $\mathbf{N1}$ denotes `FunctionFieldTwoElementsDependent`, $\mathbf{N2}$ denotes `InertiaTrivialOverReduction`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grdOne2K1_of
+    (hDep : FunctionFieldTwoElementsDependent) :
+    InertiaTrivialOverReduction
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantValue"]
+    m1["OverReduction"]
+    m2["Defs"]
+    m3["Eigenvector"]
+    m4["Main"]
+    m5["TrivialInertia"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TrivialInertia.ConstantValue](ConstantValue.lean) · [TrivialInertia.OverReduction](OverReduction.lean) · [TrivialInertia.Defs](Defs.lean) · [TrivialInertia.Eigenvector](Eigenvector.lean) · [TrivialInertia.Main](Main.lean) · [ResidueExtension.TrivialInertia](../ResidueExtension/TrivialInertia.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ResidueExtension | 2 | [TrivialInertia/AlgebraicDependence](AlgebraicDependence.lean) → [ResidueExtension/TrivialInertia](../ResidueExtension/TrivialInertia.lean) |
 | Assembly | 1 | [TrivialInertia/DecompositionEqInertia](DecompositionEqInertia.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | ResiduePlaceStabilizer | 1 | [TrivialInertia/Main](Main.lean) → [ResiduePlaceStabilizer/FaithfulAssembly](../ResiduePlaceStabilizer/FaithfulAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

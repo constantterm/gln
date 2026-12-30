@@ -16,17 +16,55 @@ One exit from this directory is [Carriers](Carriers.lean), imported by [Assembly
 
 [IndexMap/Carriers](Carriers.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Carriers.lean](Carriers.lean#L146) at line 146
+## Statement of `blockAction_mul`
 
-~~~lean
-theorem sdsStmt_of (hH : NodeJetsHurwitzStatement) (hN : NodeJetsExist) (hD : DecompositionGroupKeepsClass) (hS : InvariantSheetMapsStatement) (hJ : JetProperty) (hR : PartsDef34) : IndexMapProposition …
-~~~
+In this directory, [IndexMap.BoundedSums](BoundedSums.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L24) at line 24
+- $( h \thinspace h^{\prime} \thinspace j )$
 
-~~~lean
-theorem mapStmt_of (S : IndexMapProposition) (M₃ : IndexMapStatement) (J : JetProperty) (T : BasicLawsStatement) (U : MovesAndCarriersStatement) (G : PartsDef34) (Mo : CarrierOrthogonalityProperty) (O :…
-~~~
+- $( u : \mathsf{IsUnit} \thinspace ( h \thinspace j ) )$
+
+- $( u^{\prime} : \mathsf{IsUnit} \thinspace ( h^{\prime} \thinspace j ) )$
+
+The conclusion is
+
+$$
+\mathsf{bA} \thinspace v \thinspace S \thinspace ( h \cdot h^{\prime} ) \thinspace j = \mathsf{bA} \thinspace v \thinspace S \thinspace h^{\prime} \thinspace j \cdot \mathsf{bA} \thinspace v \thinspace S \thinspace h \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockAction_mul
+    (h h' j)
+    (u : IsUnit (h j))
+    (u' : IsUnit (h' j)) :
+    bA v S (h * h') j = bA v S h' j * bA v S h j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorTransport"]
+    m1["BoundedSums"]
+    m2["FramesAndShears"]
+    m3["DividedPowerSeries"]
+    m4["ColumnAtoms"]
+    m5["TameBounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LegendreDisc.TensorTransport](../../EllipticCurves/LegendreDisc/TensorTransport.lean) · [IndexMap.BoundedSums](BoundedSums.lean) · [MonomialMoves.FramesAndShears](../../LinearAlgebra/MonomialMoves/FramesAndShears.lean) · [MonomialMoves.DividedPowerSeries](../../LinearAlgebra/MonomialMoves/DividedPowerSeries.lean) · [IndexMap.ColumnAtoms](ColumnAtoms.lean) · [IndexMap.TameBounds](TameBounds.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [IndexMap/Carriers](Carriers.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
 | LongMap | 2 | [IndexMap/ColumnAtoms](ColumnAtoms.lean) → [LongMap/EndCase](../LongMap/EndCase.lean) |
 | Families | 1 | [IndexMap/BoundedSums](BoundedSums.lean) → [BranchTransfer/BranchJets](../../Families/BranchTransfer/BranchJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

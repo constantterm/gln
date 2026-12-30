@@ -16,17 +16,58 @@ One exit from this directory is [Cramer](Cramer.lean), imported by [Elimination/
 
 [Determinant/Cramer](Cramer.lean) → [Ideal/Cramer](../../Elimination/Ideal/Cramer.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cramer.lean](Cramer.lean#L67) at line 67
+## Statement of `exists_forall_mem_of_span_eq_top`
 
-~~~lean
-theorem exists_mulVec_adjugate_eq_zero [Nontrivial R] : ∃ p, (A.completion p).det ≠ 0 ∧
-~~~
+In this directory, [Determinant.MaximalDeterminantBasis](MaximalDeterminantBasis.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bounds.lean](Bounds.lean#L89) at line 89
+- $[ \mathsf{Finite} \thinspace \iota ]$
 
-~~~lean
-theorem det_mem_pow_of_sub_mul_mem {ρ : Type*} [Fintype ρ] {I : Ideal R} {T : Matrix κ κ R}
-~~~
+- $( e : \mathsf{Basis} \thinspace \iota \thinspace K \thinspace V )$
+
+- $\lbrace s : \mathsf{Set} \thinspace V \rbrace$
+
+- $( \mathsf{spans} : \mathsf{span} \thinspace K \thinspace s = \top )$
+
+The conclusion is
+
+$$
+\exists b : \mathsf{Basis} \thinspace \iota \thinspace K \thinspace V , \forall i , b \thinspace i \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_forall_mem_of_span_eq_top
+    [Finite ι]
+    (e : Basis ι K V)
+    {s : Set V}
+    (spans : span K s = ⊤) :
+    ∃ b : Basis ι K V, ∀ i, b i ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant.Bounds"]
+    m1["MaximalDeterminantBasis"]
+    m2["Pivoting"]
+    m3["Basic"]
+    m4["Cramer"]
+    m5["Specialization.Bounds"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Determinant.Bounds](Bounds.lean) · [Determinant.MaximalDeterminantBasis](MaximalDeterminantBasis.lean) · [Determinant.Pivoting](Pivoting.lean) · [Rank.Basic](../Rank/Basic.lean) · [Determinant.Cramer](Cramer.lean) · [Specialization.Bounds](../../Elimination/Specialization/Bounds.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [Determinant/Bounds](Bounds.lean) → [JetElimination/Eliminant](../../../GaussianModel/AbcAndZeta/WittVanishing/JetElimination/Eliminant.lean) |
 | NumberField | 2 | [Determinant/Bounds](Bounds.lean) → [House/Bounds](../../NumberField/House/Bounds.lean) |
 | SmallEntries | 2 | [Determinant/Bounds](Bounds.lean) → [SmallEntries/Matrix](../SmallEntries/Matrix.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

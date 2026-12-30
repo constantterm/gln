@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FunctionField/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `ex_prime`
 
-~~~lean
-theorem fd_fld : Free_Cut → Fld_Cut := by
-~~~
+In this directory, [FunctionField.ValuationSubring](ValuationSubring.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationSubring.lean](ValuationSubring.lean#L43) at line 43
+- $( V : \mathbf{N1} \thinspace L )$
 
-~~~lean
-theorem ex_prime (V : ValuationSubring L) (hR : ∀ f : R, algebraMap R L f ∈ V) :
-~~~
+- $( \mathsf{hR} : \forall f : R , \mathsf{algebraMap} \thinspace R \thinspace L \thinspace f \in V )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists p : \mathsf{Ideal} \thinspace R , p . \mathsf{IsPrime} \land \forall f : R , f \in p \leftrightarrow V . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace R \thinspace L \thinspace f ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_prime
+    (V : ValuationSubring L)
+    (hR : ∀ f : R, algebraMap R L f ∈ V) :
+    ∃ p : Ideal R, p.IsPrime ∧ ∀ f : R, f ∈ p ↔ V.valuation (algebraMap R L f) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldStatement"]
+    m1["ValuationSubring"]
+    m2["FunctionField.Main"]
+    m3["RegularRepresentation"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RiemannExistence.FieldStatement](../FieldStatement.lean) · [FunctionField.ValuationSubring](ValuationSubring.lean) · [FunctionField.Main](Main.lean) · [FunctionRing.RegularRepresentation](../FunctionRing/RegularRepresentation.lean) · [RiemannExistence.Main](../Main.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FunctionField/Main](Main.lean) → [RiemannExistence/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

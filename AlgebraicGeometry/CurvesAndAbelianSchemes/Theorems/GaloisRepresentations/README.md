@@ -16,17 +16,47 @@ One exit from this directory is [TateModule/BasisAndProjectionSurjectiveTorsion]
 
 [TateModule/BasisAndProjectionSurjectiveTorsion](TateModule/BasisAndProjectionSurjectiveTorsion.lean) → [PELModuli/NoetherianSpectrum](../../../../Functoriality/SmallRank/ModuliSpaces/PELModuli/NoetherianSpectrum.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateModule/BasisAndProjectionSurjectiveTorsion.lean](TateModule/BasisAndProjectionSurjectiveTorsion.lean#L60) at line 60
+## Statement of `repRingHom_apply`
 
-~~~lean
-theorem TateModule.nonempty_basis_and_forall_exists_proj_eq_of_natCard_torsionBy_eq_pow
-~~~
+In this subtree, [TateModule.CharacteristicPolynomial](TateModule/CharacteristicPolynomial.lean#L361) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateModule/UnipotentOfQuasiUnipotentTorsion.lean](TateModule/UnipotentOfQuasiUnipotentTorsion.lean#L469) at line 469
+- $( f : \mathsf{Module} . \mathsf{End} \thinspace \mathbb{Z} \thinspace M )$
 
-~~~lean
-theorem TateModule.sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
-~~~
+The conclusion is
+
+$$
+\mathsf{repRingHom} \thinspace p \thinspace M \thinspace f = \mathsf{TateModule} . \mathsf{rep} \thinspace p \thinspace M \thinspace ( \mathsf{Module} . \mathsf{End} \thinspace \mathbb{Z} \thinspace M ) \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repRingHom_apply
+    (f : Module.End ℤ M) :
+    repRingHom p M f = TateModule.rep p M (Module.End ℤ M) f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCardinality<br/>Determinant"]
+    m1["CharacteristicPolynomial"]
+    m2["MemLp"]
+    m3["OpenCommand"]
+    m4["FiniteField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TateModule.KernelCardinalityDeterminant](TateModule/KernelCardinalityDeterminant.lean) · [TateModule.CharacteristicPolynomial](TateModule/CharacteristicPolynomial.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [AbelianSurfaces.FiniteField](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSurfaces/FiniteField.lean)
 
 ## Subdirectories
 
@@ -52,5 +82,3 @@ theorem TateModule.sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Functoriality | 8 | [TateModule/BasisAndProjectionSurjectiveTorsion](TateModule/BasisAndProjectionSurjectiveTorsion.lean) → [PELModuli/NoetherianSpectrum](../../../../Functoriality/SmallRank/ModuliSpaces/PELModuli/NoetherianSpectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

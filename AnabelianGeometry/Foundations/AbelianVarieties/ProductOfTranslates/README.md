@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [ProductOfTranslates/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `apply_zp_ne_zero_and_add_ne_zero`
 
-~~~lean
-theorem z1_holds : Z1 := z1_of (s0b_of (thetaFunctionFirstStatement_of_quadraticProductRelation quadraticProductRelation_holds c0_of))
-~~~
+In this directory, [ProductOfTranslates.ThreeFactors](ThreeFactors.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionsAvoidZeros.lean](SectionsAvoidZeros.lean#L44) at line 44
+- $( \mathsf{hA} : \mathbf{N1} \thinspace f )$
 
-~~~lean
-theorem section_avoids_zeros (hS0b : S0b) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (hT : T.IsThetaVariety p k h)
-~~~
+- $( e : M )$
+
+Here $\mathbf{N1}$ denotes `TranslatesAvoidZeros`.
+
+The conclusion is
+
+$$
+f \thinspace ( \mathsf{zp} \thinspace \mathsf{hA} \thinspace e ) \ne 0 \land f \thinspace ( \mathsf{zp} \thinspace \mathsf{hA} \thinspace e + e ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_zp_ne_zero_and_add_ne_zero
+    (hA : TranslatesAvoidZeros f)
+    (e : M) :
+    f (zp hA e) ≠ 0 ∧ f (zp hA e + e) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AvoidingZeros"]
+    m1["ThreeFactors"]
+    m2["Main"]
+    m3["ReductionToThreeFactors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProductOfTranslates.AvoidingZeros](AvoidingZeros.lean) · [ProductOfTranslates.ThreeFactors](ThreeFactors.lean) · [ProductOfTranslates.Main](Main.lean) · [ProductOfTranslates.ReductionToThreeFactors](ReductionToThreeFactors.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelImages | 3 | [ProductOfTranslates/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

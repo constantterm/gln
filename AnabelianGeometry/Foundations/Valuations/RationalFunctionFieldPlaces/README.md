@@ -16,17 +16,51 @@ One exit from this directory is [LiftingTheExponent](LiftingTheExponent.lean), i
 
 [RationalFunctionFieldPlaces/LiftingTheExponent](LiftingTheExponent.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftingTheExponent.lean](LiftingTheExponent.lean#L57) at line 57
+## Statement of `mem_kF_iff_mem_kA`
 
-~~~lean
-theorem modEq_of {l q b d d' : ℕ} (hl : l.Prime) (hq : 1 < q) (b1 : 1 ≤ b)
-~~~
+In this directory, [RationalFunctionFieldPlaces.Constants](Constants.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L13) at line 13
+- $\lbrace x : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-def ExistsFiniteFieldExactPower : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `RatFuncZModClosure`.
+
+The conclusion is
+
+$$
+x \in \mathsf{kF} \thinspace p \leftrightarrow x \in \mathsf{kA} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kF_iff_mem_kA
+    {x : RatFuncZModClosure p} :
+    x ∈ kF p ↔ x ∈ kA p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootResidue"]
+    m1["Constants"]
+    m2["Frobenius<br/>PeriodicSubfield"]
+    m3["ArithmeticStepStatement"]
+    m4["Statements"]
+    m5["ConjugatePlaces"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RationalFunctionFieldPlaces.RootResidue](RootResidue.lean) · [RationalFunctionFieldPlaces.Constants](Constants.lean) · [PlacesOfLine.FrobeniusPeriodicSubfield](../PlacesOfLine/FrobeniusPeriodicSubfield.lean) · [PlacesOfLine.ArithmeticStepStatement](../PlacesOfLine/ArithmeticStepStatement.lean) · [RationalFunctionFieldPlaces.Statements](Statements.lean) · [RationalFunctionFieldPlaces.ConjugatePlaces](ConjugatePlaces.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 8 | [RationalFunctionFieldPlaces/Statements](Statements.lean) → [FiniteConstantFields/FieldChoice](../../FieldTheory/FiniteConstantFields/FieldChoice.lean) |
 | Curves | 7 | [RationalFunctionFieldPlaces/LiftingTheExponent](LiftingTheExponent.lean) → [ChebotarevOnLine/Main](../../Curves/ChebotarevOnLine/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

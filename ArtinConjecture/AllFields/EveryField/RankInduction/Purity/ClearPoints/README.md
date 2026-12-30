@@ -16,17 +16,50 @@ One exit from this directory is [WildCharacters](WildCharacters.lean), imported 
 
 [ClearPoints/WildCharacters](WildCharacters.lean) → [Purity/Small](../Small.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WildCharacters.lean](WildCharacters.lean#L116) at line 116
+## Statement of `exists_deep`
 
-~~~lean
-theorem diag_summand (l : c + k ≤ n) {P} (h : (Cond.diag { blk D (c + b) with zero := .univ, modp := P }).all O n S ≤ 𝔰) :
-~~~
+In this directory, [ClearPoints.FamilyCharacter](FamilyCharacter.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InitialPoint.lean](InitialPoint.lean#L65) at line 65
+- $( \mathsf{l1} : S . \mathsf{L1} )$
 
-~~~lean
-theorem seedAt_summand {𝔰 : Ideal (𝒰 O D.K n)} (hS : S.Large) (l : c + k ≤ n) {κ η κ' η'} (h : Sh.IsSeedAt S ⟨(uS O D.K n).t, (uS O D.K n).x, κ, η⟩ 𝔰)
-~~~
+- $( e : D . K . \varepsilon \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+\exists a \in \mathsf{deep} \thinspace S , S . \mathsf{art} \thinspace a = S . \mathsf{toCl} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deep
+    (l1 : S.L1)
+    (e : D.K.ε g = 1) :
+    ∃ a ∈ deep S, S.art a = S.toCl g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Levels"]
+    m1["FamilyCharacter"]
+    m2["SummandsAndTwists"]
+    m3["GeometryDefs"]
+    m4["Boundary"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.Levels](../../Levels.lean) · [ClearPoints.FamilyCharacter](FamilyCharacter.lean) · [RankInduction.SummandsAndTwists](../../SummandsAndTwists.lean) · [Purity.GeometryDefs](../GeometryDefs.lean) · [Purity.Boundary](../Boundary.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericDiagonalPoint.lean | 2 | [ClearPoints/DiagonalTwists](DiagonalTwists.lean) → [Purity/GenericDiagonalPoint](../GenericDiagonalPoint.lean) |
 | PatchedComplexes | 2 | [ClearPoints/InitialPoint](InitialPoint.lean) → [AutomorphicLocus/Standard](../../../PatchedComplexes/AutomorphicLocus/Standard.lean) |
 | Small.lean | 2 | [ClearPoints/InitialPoint](InitialPoint.lean) → [Purity/Small](../Small.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [SourceGroup/Main](Main.lean) → [InertiaGroups/InertiaClosed](../../InertiaGroups/InertiaClosed.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `isAlgebraic_algebraicClosure_iff`
 
-~~~lean
-theorem normalized_graph_source_group_of_lemmas (hQ : CharactersCocyclesFromValues ∧ FreeLineConnected ∧ RestrictionCompositionFormRules ∧ ExistsUnramifiedContinuousMap ∧ GaloisActionAndLayers) (ubp : U…
-~~~
+In this directory, [SourceGroup.Conjugation](Conjugation.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugation.lean](Conjugation.lean#L121) at line 121
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem conj_conjNormal_eq_conjNormal {M : IntermediateField (algebraicClosure K Ω) Ω} (ψ : ProPGrothendieck.Ge M ≃* ProPGrothendieck.Ge L) (e : ∀ u x, (ψ u).1 x = u.1 x) [((ProPGrothendieck.Ge L).map φ…
-~~~
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace ( \mathbf{N1} \thinspace K \thinspace \Omega ) \thinspace x \leftrightarrow \mathsf{IsAlgebraic} \thinspace K \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_algebraicClosure_iff
+    {x : Ω} :
+    IsAlgebraic (algebraicClosure K Ω) x ↔ IsAlgebraic K x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGrothendieck<br/>Conjecture.Main"]
+    m1["Conjugation"]
+    m2["ConditionalStatements"]
+    m3["CurveStructure"]
+    m4["SourceGroup.Main"]
+    m5["CompleteCurves<br/>Bijective.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPGrothendieckConjecture.Main](../../../Main.lean) · [SourceGroup.Conjugation](Conjugation.lean) · [Reductions.ConditionalStatements](../../Reductions/ConditionalStatements.lean) · [CurveStructures.CurveStructure](../../../SurfaceGroupActions/CurveStructures/CurveStructure.lean) · [SourceGroup.Main](Main.lean) · [CompleteCurvesBijective.Main](../../MetabelianUnipotent/CompleteCurvesBijective/Main.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GeometricAutomorphisms | 1 | [SourceGroup/Main](Main.lean) → [GeometricAutomorphisms/InnerActionNearIdentity](../../GeometricAutomorphisms/InnerActionNearIdentity.lean) |
 | InertiaGroups | 1 | [SourceGroup/Main](Main.lean) → [InertiaGroups/InertiaClosed](../../InertiaGroups/InertiaClosed.lean) |
 | MetabelianUnipotent | 1 | [SourceGroup/Conjugation](Conjugation.lean) → [CompleteCurvesBijective/Main](../../MetabelianUnipotent/CompleteCurvesBijective/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

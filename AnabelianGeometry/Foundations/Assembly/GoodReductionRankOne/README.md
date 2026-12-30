@@ -16,17 +16,51 @@ One exit from this directory is [Part06](Part06.lean), imported by [Curves/GoodR
 
 [GoodReductionRankOne/Part06](Part06.lean) → [GoodReduction/GaussRingStatements](../../Curves/GoodReduction/GaussRingStatements.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L49) at line 49
+## Statement of `rankOneGoodReduction_of_layerResidueUnramified`
 
-~~~lean
-theorem towerGoodReduction_of_layerResidueUnramified (hPl : LayerResidueUnramifiedOffPlaces) : TowerGoodReductionWithCounts :=
-~~~
+In this directory, [GoodReductionRankOne.Part06](Part06.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part09.lean](Part09.lean#L13) at line 13
+- $( \mathsf{hPl} : \mathbf{N1} )$
 
-~~~lean
-theorem of_unrI (hI : ReductionFixedPlacesCountEqAtCusp) : TowerGoodReductionWithCounts :=
-~~~
+Here $\mathbf{N1}$ denotes `LayerResidueUnramifiedOffPlaces`, $\mathbf{N2}$ denotes `RankOneGoodReductionOfPicTorsion`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankOneGoodReduction_of_layerResidueUnramified
+    (hPl : LayerResidueUnramifiedOffPlaces) :
+    RankOneGoodReductionOfPicTorsion
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part06"]
+    m2["AllClosedFields"]
+    m3["CountableClosedFields"]
+    m4["Part07"]
+    m5["GaussRingStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionRankOne.Part05](Part05.lean) · [GoodReductionRankOne.Part06](Part06.lean) · [PicardTorsion.AllClosedFields](../../Curves/PicardTorsion/AllClosedFields.lean) · [PicardTorsion.CountableClosedFields](../../Curves/PicardTorsion/CountableClosedFields.lean) · [GoodReductionRankOne.Part07](Part07.lean) · [GoodReduction.GaussRingStatements](../../Curves/GoodReduction/GaussRingStatements.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [GoodReductionRankOne/Part06](Part06.lean) → [GoodReduction/GaussRingStatements](../../Curves/GoodReduction/GaussRingStatements.lean) |
 | Valuations | 2 | [GoodReductionRankOne/Part06](Part06.lean) → [ResiduePlaceStabilizer/Action](../../Valuations/ResiduePlaceStabilizer/Action.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

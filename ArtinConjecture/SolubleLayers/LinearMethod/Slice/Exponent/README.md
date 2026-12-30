@@ -16,17 +16,47 @@ One exit from this directory is [AbelianLayer](AbelianLayer.lean), imported by [
 
 [Exponent/AbelianLayer](AbelianLayer.lean) → [Slice/Exponent](../Exponent.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AbelianLayer.lean](AbelianLayer.lean#L93) at line 93
+## Statement of `quadraticCharacter_eq_one_or_mul_sigma`
 
-~~~lean
-theorem exists_exp {n : ℕ} [NeZero n] {τ : L.Gal} {y : L.Gal →* χ.V.Oˣ}
-~~~
+In this directory, [Exponent.Characters](Characters.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters.lean](Characters.lean#L143) at line 143
+- $( g )$
 
-~~~lean
-theorem dual [Roots O] (ab : L.Abelian) (f : Fix M N) (f' : Fix M' N') (le : N' ≤ N) (k : M ≤ D.Kω) :
-~~~
+The conclusion is
+
+$$
+\mathsf{omG} \thinspace O \thinspace L \thinspace g = 1 \lor \mathsf{omG} \thinspace O \thinspace L \thinspace ( g \cdot \mathsf{sg} \thinspace L ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quadraticCharacter_eq_one_or_mul_sigma
+    (g) :
+    omG O L g = 1 ∨ omG O L (g * sg L) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Characters"]
+    m2["AuxiliaryCharacter"]
+    m3["Zeros"]
+    m4["SeparationArc"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slice.Defs](../Defs.lean) · [Exponent.Characters](Characters.lean) · [AbelianLayers.AuxiliaryCharacter](../../../TwistPolynomials/CanonicalMatrices/AbelianLayers/AuxiliaryCharacter.lean) · [Exponent.Zeros](Zeros.lean) · [Slice.SeparationArc](../SeparationArc.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Exponent.lean | 1 | [Exponent/AbelianLayer](AbelianLayer.lean) → [Slice/Exponent](../Exponent.lean) |
 | SeparationArc.lean | 1 | [Exponent/Characters](Characters.lean) → [Slice/SeparationArc](../SeparationArc.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

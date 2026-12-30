@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SpectralHeckeAction/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `ne_zero_of_mem_polyAnnulus`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.fibreHeckeEigenvalues_holds : ArtinGalois.AutomorphicHeckeAnalysis.FibreFamily.FibreHeckeEigenvalues := by
-~~~
+In this directory, [SpectralHeckeAction.Annulus](Annulus.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Eigenfunctions.lean](Eigenfunctions.lean#L29) at line 29
+- $\lbrace R : \mathbb{R} \rbrace$
 
-~~~lean
-theorem hecke_ae_eq_truncatedHeckeEigenvalue_mul (hSp2 : BilinearSpectralMeasure) (hU : Unimod) (Z : Fix k r) (hr : 0 < r) {Sg : Finset (RamanujanSelberg.Pl k)} {n : ℕ}
-~~~
+- $( \mathsf{hR} : 0 \lt R )$
+
+- $\lbrace t : \mathsf{Fin} \thinspace r \to \mathbb{C} \rbrace$
+
+- $( h : t \in \mathsf{PolyAnnulus} \thinspace r \thinspace R )$
+
+- $( i : \mathsf{Fin} \thinspace r )$
+
+The conclusion is
+
+$$
+t \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_of_mem_polyAnnulus
+    {R : ℝ}
+    (hR : 0 < R)
+    {t : Fin r → ℂ}
+    (h : t ∈ PolyAnnulus r R)
+    (i : Fin r) :
+    t i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIntersections"]
+    m1["Annulus"]
+    m2["Elementary<br/>SymmetricInverse"]
+    m3["FunctionalCalculus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SpectralHeckeAction.FiniteIntersections](FiniteIntersections.lean) · [SpectralHeckeAction.Annulus](Annulus.lean) · [SpectralMeasure.ElementarySymmetricInverse](../SpectralMeasure/ElementarySymmetricInverse.lean) · [SpectralHeckeAction.FunctionalCalculus](FunctionalCalculus.lean)
 
 ## Files here
 
@@ -59,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SpectralHeckeAction/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [CoverOfIntegers](CoverOfIntegers.lean), importe
 
 [Covers/CoverOfIntegers](CoverOfIntegers.lean) → [BaseExistence/TowerFrobenius](../../../../Motives/AbelianVarieties/BaseExistence/TowerFrobenius.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoverOfIntegers.lean](CoverOfIntegers.lean#L124) at line 124
+## Statement of `Cover.exists_mem_class_dist_lt`
 
-~~~lean
-theorem exists_res (k : N.field ≤ O.N.field) : ∃ ρ : O.part.S →ₜ* Z, Function.Surjective ρ ∧ (∀ u, N.posn (ρ u) = O.posn u) ∧
-~~~
+In this directory, [Covers.Heights](Heights.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius.lean](Frobenius.lean#L82) at line 82
+- $( m : N . \mathsf{field} \thinspace B )$
 
-~~~lean
-theorem Cover.AreClasses.exists_part [HasCopies L] {N : Cover Θ Z} {Fr} (F : N.AreClasses Fr) (O : Θ.Over) (lie : Z.Lie) :
-~~~
+- $( e : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists A , ( N . \mathsf{field} \thinspace A \land \mathsf{Bdl} \thinspace A ) \land \mathsf{dist} \thinspace B \thinspace A \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Cover.exists_mem_class_dist_lt
+    (m : N.field B)
+    (e : 0 < ε) :
+    ∃ A, (N.field A ∧ Bdl A) ∧ dist B A < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverOfIntegers"]
+    m1["Heights"]
+    m2["ExactCovers"]
+    m3["ExtremeSlopes"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Covers.CoverOfIntegers](CoverOfIntegers.lean) · [Covers.Heights](Heights.lean) · [GaloisExtensions.ExactCovers](../../../Foundations/Integers/GaloisExtensions/ExactCovers.lean) · [Counting.ExtremeSlopes](../../../MaassForms/Variety/Axiomatic/Counting/ExtremeSlopes.lean) · [Pointwise.Main](../../Square/ModerateSize/Pointwise/Main.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 1 | [Covers/CoverOfIntegers](CoverOfIntegers.lean) → [BaseExistence/TowerFrobenius](../../../../Motives/AbelianVarieties/BaseExistence/TowerFrobenius.lean) |
 | SecondReduction | 1 | [Covers/CoverOfIntegers](CoverOfIntegers.lean) → [TangentLine/Defs](../../SecondReduction/PascalLine/TangentLine/Defs.lean) |
 | SignComparison | 1 | [Covers/CoverOfIntegers](CoverOfIntegers.lean) → [Places/Covers](../../SignComparison/Places/Covers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

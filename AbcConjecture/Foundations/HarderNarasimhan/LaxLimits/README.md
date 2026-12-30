@@ -16,17 +16,44 @@ One exit from this directory is [Ultraproducts](Ultraproducts.lean), imported by
 
 [LaxLimits/Ultraproducts](Ultraproducts.lean) → [HarderNarasimhan/FiberTransfer](../FiberTransfer.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultraproducts.lean](Ultraproducts.lean#L67) at line 67
+## Statement of `res_unit_top`
 
-~~~lean
-theorem exists_approx {C : ℝ} (hC : ∀ i, (M i).mass ≤ C) {x : OnePoint K → ∀ i, (M i).F} (hx : ∀ v ∈ N, UniformlySquareIntegrableFamily 𝒰 (x v))
-~~~
+In this directory, [LaxLimits.RestrictionMaps](RestrictionMaps.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L99) at line 99
+The conclusion is
 
-~~~lean
-theorem exists_sum_dist_clip_lt {ε : ℝ} (hε : 0 < ε) : ∃ A : ℝ≥0, ∑ v ∈ N, dist (z v) ((z v).clip A) < ε := by
-~~~
+$$
+\mathsf{res} \thinspace A \thinspace B \thinspace h \thinspace \mathsf{Unit} \thinspace \top = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_unit_top :
+    res A B h Unit ⊤ = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaxMaps"]
+    m1["RestrictionMaps"]
+    m2["Associativity"]
+    m3["StepwiseInequalities"]
+    m4["Subquotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LaxLimits.LaxMaps](LaxMaps.lean) · [LaxLimits.RestrictionMaps](RestrictionMaps.lean) · [Filtrations.Associativity](../../Preliminaries/Filtrations/Associativity.lean) · [Filtrations.StepwiseInequalities](../../Preliminaries/Filtrations/StepwiseInequalities.lean) · [LaxLimits.Subquotients](Subquotients.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiberTransfer.lean | 1 | [LaxLimits/Ultraproducts](Ultraproducts.lean) → [HarderNarasimhan/FiberTransfer](../FiberTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

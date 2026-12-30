@@ -16,17 +16,59 @@ One exit from this directory is [IntegralityCriterion](IntegralityCriterion.lean
 
 [SupremumNorm/IntegralityCriterion](IntegralityCriterion.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralityCriterion.lean](IntegralityCriterion.lean#L51) at line 51
+## Statement of `valuation_lt_one_iff_inv_notMem₇`
 
-~~~lean
-theorem supNormIntegralityCriterion_holds (h0 : M0) : SupNormIntegralityCriterion := by
-~~~
+In this directory, [SupremumNorm.GaussRingExtension](GaussRingExtension.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientBound.lean](CoefficientBound.lean#L92) at line 92
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem supremumNorm_attained_one_holds : SupNormEqNewtonBound := supremumNorm_attained_one_of_coefficientBound specializedCharpolyRootsAreValues_holds
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $\lbrace z : K \rbrace$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₇
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    {z : K}
+    (hz : z ≠ 0) :
+    A.valuation z < 1 ↔ z⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralRoots"]
+    m1["GaussRingExtension"]
+    m2["MaximalIdealComparison"]
+    m3["CharpolyRoots"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SupremumNorm.IntegralRoots](IntegralRoots.lean) · [SupremumNorm.GaussRingExtension](GaussRingExtension.lean) · [SupremumNorm.MaximalIdealComparison](MaximalIdealComparison.lean) · [SupremumNorm.CharpolyRoots](CharpolyRoots.lean)
 
 ## Files here
 
@@ -70,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussProlongation | 2 | [SupremumNorm/FiniteOverTranscendental](FiniteOverTranscendental.lean) → [GaussProlongation/Finiteness](../GaussProlongation/Finiteness.lean) |
 | Assembly | 1 | [SupremumNorm/IntegralityCriterion](IntegralityCriterion.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
 | GaussPointsOfDiscs | 1 | [SupremumNorm/FiniteOverTranscendental](FiniteOverTranscendental.lean) → [GaussPointsOfDiscs/ExponentUnique](../GaussPointsOfDiscs/ExponentUnique.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

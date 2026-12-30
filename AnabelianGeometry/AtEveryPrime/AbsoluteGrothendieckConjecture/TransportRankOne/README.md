@@ -16,17 +16,57 @@ One exit from this directory is [PartStatements](PartStatements.lean), imported 
 
 [TransportRankOne/PartStatements](PartStatements.lean) → [CrossedProducts/Notation](../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartStatements.lean](PartStatements.lean#L14) at line 14
+## Statement of `exists_mem_ab_eq₄_atEveryPrime`
 
-~~~lean
-def DataAtEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (act : OpenInertiaAction p M.h) (c : Fin (M.d + 1) → (padicRationalSpace p M.h →+ ℂ_[p]))
-~~~
+In this subtree, [Cofinality.WeightOneKernel](Cofinality/WeightOneKernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unconditional.lean](Unconditional.lean#L27) at line 27
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem levelEtaRankOne_holds₄_atEveryPrime : LevelEtaRankOneAtEveryPrime p :=
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₄_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.Cofinality.WeightOneKernel"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.Cofinality.WeightOneKernel"]
+    m3["CrossedHomomorphism"]
+    m4["QuotientCharacters"]
+    m5["WeightZero"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusZero.GaussPointClasses](../GenusZero/GaussPointClasses.lean) · [Cofinality.WeightOneKernel](Cofinality/WeightOneKernel.lean) · [Cofinality.WeightOneKernel](../../../AbsoluteGrothendieckConjecture/TransportRankOne/Cofinality/WeightOneKernel.lean) · [FoxKernel.CrossedHomomorphism](Cofinality/FoxKernel/CrossedHomomorphism.lean) · [FoxKernel.QuotientCharacters](Cofinality/FoxKernel/QuotientCharacters.lean) · [FoxKernel.WeightZero](Cofinality/FoxKernel/WeightZero.lean)
 
 ## Subdirectories
 
@@ -79,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 1 | [TransportRankOne/Unconditional](Unconditional.lean) → [GenusBound/Hypotheses](../GenusBound/Hypotheses.lean) |
 | HomologyCharacter | 1 | [Cofinality/HeisenbergPart01](Cofinality/HeisenbergPart01.lean) → [AbelRelation/InvariantCharacter](../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/InvariantCharacter.lean) |
 | LocalTheoremGenusZero.lean | 1 | [TransportRankOne/Main](Main.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremGenusZero](../LocalTheoremGenusZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

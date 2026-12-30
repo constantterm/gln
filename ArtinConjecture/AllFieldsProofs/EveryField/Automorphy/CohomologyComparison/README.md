@@ -16,17 +16,60 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [CohomologyComparison/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L11) at line 11
+## Statement of `dualKillsP_sep`
 
-~~~lean
-def KillsInhomogeneousHomology {k G V : Type} [CommRing k] [Group G] [AddCommGroup V] [Module k V] (ρ : Representation k G V)
-~~~
+In this directory, [CohomologyComparison.ChainCochainPairing](ChainCochainPairing.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelStatements.lean](LevelStatements.lean#L9) at line 9
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-def dualTwistLevel {p N : ℕ} {E : CharactersWithLocalConditions.Fld} [NumberField E] (X : Side p E) (T : Set (Pl E)) (J : Subgroup (GA E N)) :
-~~~
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $[ \mathsf{Module} \thinspace k \thinspace M ]$
+
+- $( B : \mathsf{Submodule} \thinspace k \thinspace M )$
+
+- $( y : M )$
+
+- $( \mathsf{hy} : y \notin B )$
+
+The conclusion is
+
+$$
+\exists f : \mathsf{Module} . \mathsf{Dual} \thinspace k \thinspace M , ( \forall z \in B , f \thinspace z = 0 ) \land f \thinspace y \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dualKillsP_sep
+    {M : Type}
+    [AddCommGroup M]
+    [Module k M]
+    (B : Submodule k M)
+    (y : M)
+    (hy : y ∉ B) :
+    ∃ f : Module.Dual k M, (∀ z ∈ B, f z = 0) ∧ f y ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ChainCochainPairing"]
+    m2["Main"]
+    m3["AutomorphicPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CohomologyComparison.Statements](Statements.lean) · [CohomologyComparison.ChainCochainPairing](ChainCochainPairing.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean) · [Automorphy.AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean)
 
 ## Files here
 
@@ -63,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Devissage | 5 | [CohomologyComparison/Statements](Statements.lean) → [Devissage/BarResolutionKilling](../Devissage/BarResolutionKilling.lean) |
 | DualTwist | 3 | [CohomologyComparison/LevelStatements](LevelStatements.lean) → [DualTwist/Main](../DualTwist/Main.lean) |
 | Averaging | 1 | [CohomologyComparison/LevelStatements](LevelStatements.lean) → [Averaging/Statements](../Averaging/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

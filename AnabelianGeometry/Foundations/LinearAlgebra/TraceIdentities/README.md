@@ -16,17 +16,54 @@ One exit from this directory is [IsotypicProjection](IsotypicProjection.lean), i
 
 [TraceIdentities/IsotypicProjection](IsotypicProjection.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsotypicProjection.lean](IsotypicProjection.lean#L47) at line 47
+## Statement of `oneAlgReflect`
 
-~~~lean
-theorem proj_holds : CharacterProjectionTrace := by
-~~~
+In this directory, [TraceIdentities.CharpolyFromTraces](CharpolyFromTraces.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharpolyFromTraces.lean](CharpolyFromTraces.lean#L100) at line 100
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem alg_holds : NewtonPowerSumRecurrence := by
-~~~
+- $[ \mathsf{Semiring} \thinspace R ]$
+
+- $( N : \mathbb{N} )$
+
+- $( f : R [ X ] )$
+
+The conclusion is
+
+$$
+\mathsf{reflect} \thinspace N \thinspace ( \mathsf{reflect} \thinspace N \thinspace f ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneAlgReflect
+    {R : Type}
+    [Semiring R]
+    (N : ℕ)
+    (f : R[X]) :
+    reflect N (reflect N f) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonIdentities"]
+    m1["CharpolyFromTraces"]
+    m2["TraceStatements"]
+    m3["FromTraceKummerResidue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TraceIdentities.NewtonIdentities](NewtonIdentities.lean) · [TraceIdentities.CharpolyFromTraces](CharpolyFromTraces.lean) · [DivisibilityModPrime.TraceStatements](../../LFunctions/DivisibilityModPrime/TraceStatements.lean) · [ModEllCongruence.FromTraceKummerResidue](../../LFunctions/ModEllCongruence/FromTraceKummerResidue.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [TraceIdentities/IsotypicProjection](IsotypicProjection.lean) → [DivisibilityModPrime/Main](../../LFunctions/DivisibilityModPrime/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

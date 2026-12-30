@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Descent/Shadow
 
 [Complexes/Basic](Basic.lean) → [Shadows/CoinSubspaceClasses](../Shadows/CoinSubspaceClasses.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L269) at line 269
+## Statement of `QuasiIsoClass.exists_eq`
 
-~~~lean
-theorem isQuasi_inr (z : ∀ n j, A.h n j = 0) : f.inr.IsQuasi := isQuasi_iff.2 fun n j => by rw [f.isQuasi_rotate.h_eq, h_shift, z]
-~~~
+In this directory, [Complexes.Classes](Classes.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L162) at line 162
+- $( X : \mathsf{QuasiIsoClass} \thinspace P )$
 
-~~~lean
-theorem d_sign {M : Type} [AddCommGroup M] (x : T.κ → M) (b) : T.d.app (fun a => T.sign a • x a) b = -(T.sign b • T.d.app x b) := by
-~~~
+The conclusion is
+
+$$
+\exists E : \mathsf{Cx} \thinspace \Omega \thinspace J , E . \mathsf{In} \thinspace P \land \mathsf{cl} \thinspace P \thinspace E = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem QuasiIsoClass.exists_eq
+    (X : QuasiIsoClass P) :
+    ∃ E : Cx Ω J, E.In P ∧ cl P E = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Classes"]
+    m2["Defs"]
+    m3["EulerCharacteristic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Complexes.Basic](Basic.lean) · [Complexes.Classes](Classes.lean) · [StabilityConditions.Defs](../../../SteinbergRankThree/Picard/Slices/StabilityConditions/Defs.lean) · [Complexes.EulerCharacteristic](EulerCharacteristic.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shadows | 2 | [Complexes/Basic](Basic.lean) → [Shadows/CoinSubspaceClasses](../Shadows/CoinSubspaceClasses.lean) |
 | DeFinetti | 1 | [Complexes/Basic](Basic.lean) → [DeFinetti/Defs](../DeFinetti/Defs.lean) |
 | Transport | 1 | [Complexes/EulerCharacteristic](EulerCharacteristic.lean) → [Towers/StrictMaps](../Transport/Towers/StrictMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

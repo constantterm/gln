@@ -16,17 +16,47 @@ One exit from this directory is [Realisation/ReadingsChargedBits](Realisation/Re
 
 [Realisation/ReadingsChargedBits](Realisation/ReadingsChargedBits.lean) → [Models/MatrixModel](../../../LanglandsGroup/Models/MatrixModel.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Realisation/ReadingsChargedBits.lean](Realisation/ReadingsChargedBits.lean#L8) at line 8
+## Statement of `Sec.bounded`
 
-~~~lean
-theorem hasCharges (L : Lin) [World L] [h : HasReadings L] : Theta.Marks.HasCharges L (∫ x, x ^ 4 ∂ProbabilityTheory.gaussianReal 0 1) := fun β _ site inj => by
-~~~
+In this subtree, [ThetaFunctions.Liouville](ThetaFunctions/Liouville.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist/Main.lean](Twist/Main.lean#L155) at line 155
+- $( h : f \in \mathsf{Sec} \thinspace \tau \thinspace d \thinspace c )$
 
-~~~lean
-theorem exact : D.toTwist.Exact := fun _ _ _ I _ _ _ _ _ _ _ _ L X => by
-~~~
+The conclusion is
+
+$$
+\exists C , \forall y , \mathsf{secNorm} \thinspace \tau \thinspace d \thinspace c \thinspace f \thinspace y \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sec.bounded
+    (h : f ∈ Sec τ d c) :
+    ∃ C, ∀ y, secNorm τ d c f y ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireFunctions"]
+    m1["Liouville"]
+    m2["JacobiProduct"]
+    m3["EntireFunctionProducts"]
+    m4["OddTheta"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFunctions.EntireFunctions](ThetaFunctions/EntireFunctions.lean) · [ThetaFunctions.Liouville](ThetaFunctions/Liouville.lean) · [ThetaFunctions.JacobiProduct](ThetaFunctions/JacobiProduct.lean) · [SectionCounts.EntireFunctionProducts](FlatSheaves/SectionCounts/EntireFunctionProducts.lean) · [ThetaFunctions.OddTheta](ThetaFunctions/OddTheta.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LanglandsGroup | 3 | [Realisation/ReadingsChargedBits](Realisation/ReadingsChargedBits.lean) → [Models/MatrixModel](../../../LanglandsGroup/Models/MatrixModel.lean) |
 | Congruence | 2 | [Isogeny/Main](Main.lean) → [Congruence/SteinbergForms](../../Congruence/SteinbergForms.lean) |
 | Product | 1 | [LeadingTerm/TwistedLatticeDimensions](LeadingTerm/TwistedLatticeDimensions.lean) → [Signs/PencilDegree](../Product/Signs/PencilDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

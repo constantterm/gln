@@ -16,17 +16,44 @@ One exit from this directory is [Main02](Main02.lean), imported by [PadicHodgeTh
 
 [PotentialDiagonalisability/Main02](Main02.lean) → [PeriodRings/OperatorLaws](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/OperatorLaws.lean) → [PeriodRings/Main](../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L77) at line 77
+## Statement of `iP_mem_M0_of_mem_Acris0`
 
-~~~lean
-theorem exists_place : ∃ (j : Qb →+* Ql p) (P : Ideal Zb), P.IsMaximal ∧ (p : Zb) ∈ P ∧ Ind j P :=
-~~~
+In this directory, [PotentialDiagonalisability.BreuilKisinCrystallineLattices](BreuilKisinCrystallineLattices.lean#L232) gives the following theorem. Section variables and instances remain in scope.
 
-From [DworkArgument.lean](DworkArgument.lean#L2027) at line 2027
+The conclusion is
 
-~~~lean
-theorem localPotDiagonalizableBounded_of_Pts_Mov_Start_End (hF : T.TiltProperties p) (hD : T.DRs p) (hN : T.Nat p) (s1 : T.TorusDegeneration) (s2 : T.SpecialFibreChainLemma) (s3 : T.PermutationConvexHull)
-~~~
+$$
+\forall y \in \mathsf{Acris0} \thinspace p , \mathsf{iP} \thinspace p \thinspace A \thinspace y \in \mathsf{M0} \thinspace p \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iP_mem_M0_of_mem_Acris0 :
+    ∀ y ∈ Acris0 p, iP p A y ∈ M0 p A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BreuilKisin<br/>CrystallineLattices"]
+    m2["SpecialFibre"]
+    m3["Statements"]
+    m4["SenFinitenessStatements"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.Defs](../AdmissibleRepresentations/Defs.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](BreuilKisinCrystallineLattices.lean) · [PotentialDiagonalisability.SpecialFibre](SpecialFibre.lean) · [TameInertiaWeights.Statements](../TameInertiaWeights/Statements.lean) · [DeRhamClasses.SenFinitenessStatements](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/DeRhamClasses/SenFinitenessStatements.lean)
 
 ## Files here
 
@@ -75,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 22 | [PotentialDiagonalisability/LocalToGlobal](LocalToGlobal.lean) → [Automorphy/GaloisModel](../../GaloisRepresentations/Automorphy/GaloisModel.lean) |
 | PeriodRings | 6 | [PotentialDiagonalisability/Statements](Statements.lean) → [PeriodRings/AinfWithCoefficients](../PeriodRings/AinfWithCoefficients.lean) |
 | AdmissibleRepresentations | 4 | [PotentialDiagonalisability/LocalToGlobal](LocalToGlobal.lean) → [AdmissibleRepresentations/OrdinaryLifts](../AdmissibleRepresentations/OrdinaryLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Places/Ideal/Bas
 
 [Kakutani/Defs](Defs.lean) → [Ideal/Basic](../Ideal/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L7) at line 7
+## Statement of `le_part`
 
-~~~lean
-class Cone (D : Type) extends AddCommMonoid D, Lattice D where
-~~~
+In this directory, [Kakutani.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L228) at line 228
+- $( \mathsf{hs} : \mathsf{MeasurableSet} \thinspace s )$
 
-~~~lean
-theorem _root_.GaussianFoundations.Places.nonempty_spectrum (D : Type) [Cone D] : Nonempty (Spectrum D) := .intro {
-~~~
+The conclusion is
+
+$$
+K \le \mathsf{part} \thinspace J \thinspace s \leftrightarrow K \le J \land \mathsf{Within} \thinspace K \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_part
+    (hs : MeasurableSet s) :
+    K ≤ part J s ↔ K ≤ J ∧ Within K s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrafilterSpace"]
+    m1["Main"]
+    m2["IdealsToPlaces"]
+    m3["LatticeOrder"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kakutani.UltrafilterSpace](UltrafilterSpace.lean) · [Kakutani.Main](Main.lean) · [Ideal.IdealsToPlaces](../Ideal/IdealsToPlaces.lean) · [Ideal.LatticeOrder](../Ideal/LatticeOrder.lean)
 
 ## Files here
 
@@ -45,5 +73,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ideal | 2 | [Kakutani/Defs](Defs.lean) → [Ideal/Basic](../Ideal/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

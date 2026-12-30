@@ -16,17 +16,45 @@ One exit from this directory is [TraceLaw](TraceLaw.lean), imported by [Eisenste
 
 [FirstOrderTraces/TraceLaw](TraceLaw.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TraceLaw.lean](TraceLaw.lean#L117) at line 117
+## Statement of `proj_one_iff`
 
-~~~lean
-theorem law_core (hn : 0 < n) (x : ConeRepresentation n Γ Ω) (hu : ∀ g, IsUnit (x g))
-~~~
+In this directory, [FirstOrderTraces.Character](Character.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Character.lean](Character.lean#L273) at line 273
+- $( a : \mathsf{Cone} \thinspace n \thinspace ( 0 : \Omega ) )$
 
-~~~lean
-theorem exists_character (x : ConeRepresentation n Γ Ω) (hu : ∀ g, IsUnit (x g))
-~~~
+The conclusion is
+
+$$
+\mathsf{Proj} \thinspace a \leftrightarrow \mathsf{rho} \thinspace a = 0 \land \mathsf{nn} \thinspace a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_one_iff
+    (a : Cone n (0 : Ω)) :
+    Proj a ↔ rho a = 0 ∧ nn a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relations"]
+    m1["Character"]
+    m2["TraceLaw"]
+    m3["Lift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FirstOrderTraces.Relations](Relations.lean) · [FirstOrderTraces.Character](Character.lean) · [FirstOrderTraces.TraceLaw](TraceLaw.lean) · [Ladder.Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [FirstOrderTraces/TraceLaw](TraceLaw.lean) → [Ladder/Lift](../../../AllFields/EisensteinDivisor/Ladder/Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Operators](Operators.lean), imported by [Pieces
 
 [Ultraproducts/Operators](Operators.lean) → [AlgebraicClosure/UltraproductOperators](../../MainTheorem/PiecesTheorem/AlgebraicClosure/UltraproductOperators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L224) at line 224
+## Statement of `tilt`
 
-~~~lean
-theorem GradingLim.nearIso [Fintype ι] {Q Q' : (FieldUltraproduct 𝒰 K).Sub Unit} {G : Grading ∅ Q} {G' : Grading ∅ Q'} (F : GradingLim G) (F' : GradingLim G')
-~~~
+In this directory, [Ultraproducts.Transport](Transport.lean#L60) gives the following theorem. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L86) at line 86
+The conclusion is
 
-~~~lean
-theorem exists_rational_tilt_eq_and_twins [RamanujanBound.IsHard (FieldUltraproduct 𝒰 k)] (closed : ∀ n, SeparablyClosed (k n)) (t : Tendsto γ 𝒰 (𝓝 0)) (p : ∀ n, 0 < γ n)
-~~~
+$$
+M^{\prime} . \mathsf{tilt} \thinspace j \thinspace ( \mathsf{perm} \thinspace g \thinspace X ) = M . \mathsf{tilt} \thinspace j \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilt :
+    M'.tilt j (perm g X) = M.tilt j X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Transport"]
+    m2["Main"]
+    m3["Operators"]
+    m4["InvariantSubspaces"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankModules.Defs](../Defs.lean) · [Ultraproducts.Transport](Transport.lean) · [Ultraproducts.Main](Main.lean) · [Ultraproducts.Operators](Operators.lean) · [RationalFiltrations.InvariantSubspaces](../RationalFiltrations/InvariantSubspaces.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 2 | [Ultraproducts/Operators](Operators.lean) → [AlgebraicClosure/UltraproductOperators](../../MainTheorem/PiecesTheorem/AlgebraicClosure/UltraproductOperators.lean) |
 | RationalFiltrations | 2 | [Ultraproducts/Limit](Limit.lean) → [RationalFiltrations/BoundedDepth](../RationalFiltrations/BoundedDepth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

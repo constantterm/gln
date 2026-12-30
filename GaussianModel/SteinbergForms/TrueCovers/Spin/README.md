@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/T
 
 [Spin/Main](Main.lean) → [TrueCovers/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L181) at line 181
+## Statement of `coefficient_of_charSpan`
 
-~~~lean
-theorem hasCovers [RankAtMost] : HasCovers where
-~~~
+In this directory, [Spin.ClassFunctionRank](ClassFunctionRank.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusDensity.lean](FrobeniusDensity.lean#L42) at line 42
+- $( h : \varphi \in \mathsf{charSpan} \thinspace G )$
 
-~~~lean
-theorem eq_of_frobenius (h : IsCoefficient φ) (k : IsCoefficient ψ) (e : ∀ᶠ v in cofinite, (pnorm v).Prime → ∀ u, Λ.IsFrob v u → φ u = ψ u) (g) : φ g = ψ g := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCoefficient} \thinspace \varphi \land \forall g \thinspace k , \varphi \thinspace ( g \cdot k ) = \varphi \thinspace ( k \cdot g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficient_of_charSpan
+    (h : φ ∈ charSpan G) :
+    IsCoefficient φ ∧ ∀ g k, φ (g * k) = φ (k * g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalPoles"]
+    m1["ClassFunctionRank"]
+    m2["Clifford"]
+    m3["Representations"]
+    m4["FrobeniusDensity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spin.LocalPoles](LocalPoles.lean) · [Spin.ClassFunctionRank](ClassFunctionRank.lean) · [Packets.Clifford](../../../Foundations/SlidingFunctions/Packets/Clifford.lean) · [SatoTate.Representations](../../../Foundations/SlidingFunctions/SatoTate/Representations.lean) · [Spin.FrobeniusDensity](FrobeniusDensity.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Definite | 1 | [Spin/FrobeniusDensity](FrobeniusDensity.lean) → [FarClasses/Frobenius](../../Definite/FarClasses/Frobenius.lean) |
 | RamifiedCharacter | 1 | [Spin/TrivialZeros](TrivialZeros.lean) → [RamifiedCharacter/TestFunction](../RamifiedCharacter/TestFunction.lean) |
 | Theorems.lean | 1 | [Spin/Main](Main.lean) → [TrueCovers/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

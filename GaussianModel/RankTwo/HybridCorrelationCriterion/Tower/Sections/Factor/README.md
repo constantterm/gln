@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Sections/E
 
 [Factor/Main](Main.lean) → [Sections/Existence](../Existence.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `colength_mul`
 
-~~~lean
-theorem exists_nonempty (small : O.Small (rung B 0 1)) (jets : Label.HasJets O B.members) {c : ℕ} (c0 : 0 < c) : ∃ e > 11, ∃ a ≥ e * 2, ∀ b ≥ a, ∃ C > 0, ∀ᶠ k : ℕ in atTop,
-~~~
+In this directory, [Factor.Basic](Basic.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NestedSections.lean](NestedSections.lean#L68) at line 68
+- $( X : \mathsf{SubsystemClass} \thinspace ( \mathsf{Fun} \thinspace L . k ) )$
 
-~~~lean
-theorem nonempty [Finite α] {g : K.Hom L} {lam} {X : (fam K u).Pad} {T : MovingFatPoint₂ O B₀ u} (small : O.Small (rung B 0 1)) (mem : B₀.members = B.members)
-~~~
+- $( g : 0 \lt \mathsf{rk} \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{colength} \thinspace ( X \cdot \mathsf{SubsystemClass} . \mathsf{full} \thinspace ( \mathsf{sys} \thinspace G \thinspace \bot ) ) = \mathsf{colength} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem colength_mul
+    (X : SubsystemClass (Fun L.k))
+    (g : 0 < rk G) :
+    colength (X * SubsystemClass.full (sys G ⊥)) = colength X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Tower.Sections.<br/>Factor.CommonSystem"]
+    m4["Existence.Sections.<br/>Factor.CommonSystem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Factor.Defs](Defs.lean) · [Factor.Basic](Basic.lean) · [Nagata.Main](../../../../Multipliers/Nagata/Main.lean) · [Factor.CommonSystem](CommonSystem.lean) · [Factor.CommonSystem](../../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Factor/CommonSystem.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionCount.lean | 1 | [Factor/Defs](Defs.lean) → [Sections/ConditionCount](../ConditionCount.lean) |
 | Existence.lean | 1 | [Factor/Main](Main.lean) → [Sections/Existence](../Existence.lean) |
 | Mass | 1 | [Factor/Defs](Defs.lean) → [Mass/HammingDimensions](../Mass/HammingDimensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

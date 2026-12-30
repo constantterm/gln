@@ -16,17 +16,50 @@ One exit from this directory is [TeichmullerScaling](TeichmullerScaling.lean), i
 
 [Frames/TeichmullerScaling](TeichmullerScaling.lean) → [JetContinuation/Transport](../Transport.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TeichmullerScaling.lean](TeichmullerScaling.lean#L45) at line 45
+## Statement of `elemInt_map`
 
-~~~lean
-theorem movesScalingOf : MovesScalingOf := by
-~~~
+In this directory, [Frames.StandardShear](StandardShear.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowOperations.lean](RowOperations.lean#L32) at line 32
+- $( \alpha \thinspace \gamma : \sigma )$
 
-~~~lean
-theorem rowMoveOf : RowMoveOf := by
-~~~
+- $( c : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+( \mathsf{elemInt} \thinspace \alpha \thinspace \gamma \thinspace c ) . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathsf{Witt} \thinspace p ) = \mathsf{elem} \thinspace \alpha \thinspace \gamma \thinspace ( c : \mathsf{Witt} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elemInt_map
+    (α γ : σ)
+    (c : ℤ) :
+    (elemInt α γ c).map (Int.cast : ℤ → Witt p) = elem α γ (c : Witt p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LawsStatement"]
+    m1["StandardShear"]
+    m2["WittDigits"]
+    m3["FormBases"]
+    m4["FrameLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.LawsStatement](LawsStatement.lean) · [Frames.StandardShear](StandardShear.lean) · [JetContinuation.WittDigits](../WittDigits.lean) · [JetTiling.FormBases](../../../../Foundations/Heights/JetTiling/FormBases.lean) · [JetContinuation.FrameLaws](../FrameLaws.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrameLaws.lean | 12 | [Frames/AdditivityHomogeneity](AdditivityHomogeneity.lean) → [JetContinuation/FrameLaws](../FrameLaws.lean) |
 | Transport.lean | 6 | [Frames/CongruentMatrices](CongruentMatrices.lean) → [JetContinuation/Transport](../Transport.lean) |
 | ModulusOfContinuity.lean | 4 | [Frames/LeafModulus](LeafModulus.lean) → [JetContinuation/ModulusOfContinuity](../ModulusOfContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

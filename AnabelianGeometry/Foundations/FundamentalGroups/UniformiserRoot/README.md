@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [UniformiserRoot/Main](Main.lean) → [CanonicalGenerators/UniqueRoot](../CanonicalGenerators/UniqueRoot.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `deg_single`
 
-~~~lean
-theorem exists_root_of_parameter_up_to_unit : existsRootOfParameterUpToUnit := by
-~~~
+In this directory, [UniformiserRoot.TwoPlaces](TwoPlaces.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L36) at line 36
+- $( \mathsf{hB} : \mathsf{twBase} \thinspace k \thinspace L \thinspace A \thinspace l )$
 
-~~~lean
-theorem one (hT : twTowHyp k L A l S) (hg1 : ∀ g : ℤ, IsGenus k L g → 1 ≤ g) (b : ℕ)
-~~~
+- $( V : \mathsf{HPlace} \thinspace k \thinspace L )$
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace V \thinspace ( 1 : \mathbb{Z} ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_single
+    (hB : twBase k L A l)
+    (V : HPlace k L) :
+    HDiv.deg (Finsupp.single V (1 : ℤ)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisibleDivisor"]
+    m1["TwoPlaces"]
+    m2["MemLp"]
+    m3["OrdinaryCover"]
+    m4["TwoPlacesLayer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UniformiserRoot.DivisibleDivisor](DivisibleDivisor.lean) · [UniformiserRoot.TwoPlaces](TwoPlaces.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PicardTorsion.OrdinaryCover](../../Curves/Curves/PicardTorsion/OrdinaryCover.lean) · [UniformiserRoot.TwoPlacesLayer](TwoPlacesLayer.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CanonicalGenerators | 1 | [UniformiserRoot/Main](Main.lean) → [CanonicalGenerators/UniqueRoot](../CanonicalGenerators/UniqueRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

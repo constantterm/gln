@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Existence/Produc
 
 [Grid/Main](Main.lean) → [ProductBalls/CoprimeIdeal](../CoprimeIdeal.lean) → … 16 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `whole_cube₃`
 
-~~~lean
-theorem coprime₃ (x : IsIdeal (A.scaled u n) X) {ξ} (e : (NS.cls (A.scaled u n) fun i => (X i).whole) = ξ) (o : ∀ j ∉ s, ∀ i, NS.degree (j, i) ξ = 0)
-~~~
+In this directory, [Grid.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Product.lean](Product.lean#L14) at line 14
+- $( i )$
 
-~~~lean
-theorem exists_nodes₃ (h : O.Small B) (ne : s.Nonempty) (pos : ∀ i, 0 < u i) (top : Tendsto u 𝒩 atTop) : ∃ C : ℕ, ∀ q > 0,
-~~~
+The conclusion is
+
+$$
+( \mathsf{cube}_{3} \thinspace O \thinspace u \thinspace s \thinspace B \thinspace i ) . \mathsf{whole} = ( O . \mathsf{ham} \thinspace s \thinspace B \thinspace ( u \thinspace i ) ) . \mathsf{whole}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whole_cube₃
+    (i) :
+    (cube₃ O u s B i).whole = (O.ham s B (u i)).whole
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Product"]
+    m1["ProductBalls.Grid.Main"]
+    m2["Balls.Grid.Main"]
+    m3["BallMass"]
+    m4["CoprimeIdeal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Grid.Product](Product.lean) · [Grid.Main](Main.lean) · [Grid.Main](../../../../../../../RankTwo/HybridCorrelationCriterion/Tower/Balls/Grid/Main.lean) · [ProductBalls.BallMass](../BallMass.lean) · [ProductBalls.CoprimeIdeal](../CoprimeIdeal.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoprimeIdeal.lean | 1 | [Grid/Main](Main.lean) → [ProductBalls/CoprimeIdeal](../CoprimeIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

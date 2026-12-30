@@ -16,17 +16,45 @@ One exit from this directory is [StatementComparison](StatementComparison.lean),
 
 [WeilGroup/StatementComparison](StatementComparison.lean) → [WeilForm/ConjugateCharacters](../../../../../Results/AllFields/WeilForm/ConjugateCharacters.lean) → [WeilForm/Main](../../../../../Results/AllFields/WeilForm/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [StatementComparison.lean](StatementComparison.lean#L137) at line 137
+## Statement of `mem_H`
 
-~~~lean
-theorem satake_char (l : CuspidalRepLevelProperties K) (χ : IdeleClass K →ₜ* Circle) (π : CuspidalRep K) (v ϖ a) (h : IsCharacter χ π) (u : Unif v ϖ) :
-~~~
+In this directory, [WeilGroup.LocalMaps](LocalMaps.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Theorem.lean](Theorem.lean#L187) at line 187
+- $\lbrace z : M . Z \rbrace$
 
-~~~lean
-theorem group [Footing] (W : CommonWitness) (K : Type) [Field K] [NumberField K] (g : Good K) : Group Good W.L K := by
-~~~
+The conclusion is
+
+$$
+\theta \thinspace z \in F . H \thinspace i \leftrightarrow y^{-1} \cdot z \cdot y \in M . H \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_H
+    {z : M.Z} :
+    θ z ∈ F.H i ↔ y⁻¹ * z * y ∈ M.H E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneLifts"]
+    m1["LocalMaps"]
+    m2["LanglandsQuotient"]
+    m3["WeilFormLifts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeilGroup.RankOneLifts](RankOneLifts.lean) · [WeilGroup.LocalMaps](LocalMaps.lean) · [WeilGroup.LanglandsQuotient](LanglandsQuotient.lean) · [WeilGroup.WeilFormLifts](WeilFormLifts.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 3 | [WeilGroup/StatementComparison](StatementComparison.lean) → [WeilForm/ConjugateCharacters](../../../../../Results/AllFields/WeilForm/ConjugateCharacters.lean) |
 | Complements | 2 | [WeilGroup/Theorem](Theorem.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

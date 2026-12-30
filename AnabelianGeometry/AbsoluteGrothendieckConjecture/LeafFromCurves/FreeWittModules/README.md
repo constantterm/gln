@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FreeWittModules/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `thO_onto`
 
-~~~lean
-theorem tiltModulesFree_holds (p : ℕ) [Fact p.Prime] : TiltModulesFree p := by
-~~~
+In this directory, [FreeWittModules.ThetaMaps](ThetaMaps.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelGenerators.lean](KernelGenerators.lean#L63) at line 63
+- $( T : \mathsf{Tilt} \thinspace p \thinspace K \thinspace E )$
 
-~~~lean
-theorem isUnit_inc_thetaKernelGenerator (T : Tilt p K E) (j : ℕ) : IsUnit (inc p E (thetaKernelGenerator₂ T j)) := by
-~~~
+- $( n : \mathbb{N} )$
+
+- $( y : \mathbf{N1} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ultrametricClosedUnitBallSubring`, $\mathbf{N2}$ denotes `WittVectorUnitBall`, $\mathbf{N3}$ denotes `thetaFrobeniusPowIntegral`.
+
+The conclusion is
+
+$$
+\exists x : \mathbf{N2} \thinspace p \thinspace E , \mathbf{N3} \thinspace T \thinspace n \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thO_onto
+    (T : Tilt p K E)
+    (n : ℕ)
+    (y : ultrametricClosedUnitBallSubring K) :
+    ∃ x : WittVectorUnitBall p E, thetaFrobeniusPowIntegral T n x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittVectorMaps"]
+    m1["ThetaMaps"]
+    m2["KernelGenerators"]
+    m3["WittThetaOf<br/>TeichmullerSums"]
+    m4["TeichmullerExpansion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FreeWittModules.WittVectorMaps](WittVectorMaps.lean) · [FreeWittModules.ThetaMaps](ThetaMaps.lean) · [FreeWittModules.KernelGenerators](KernelGenerators.lean) · [ArtinHasseDecomposition.WittThetaOfTeichmullerSums](../ArtinHasseDecomposition/WittThetaOfTeichmullerSums.lean) · [ArtinHasse.TeichmullerExpansion](../ArtinHasse/TeichmullerExpansion.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinHasseDecomposition | 1 | [FreeWittModules/KernelGenerators](KernelGenerators.lean) → [ArtinHasseDecomposition/WittThetaOfTeichmullerSums](../ArtinHasseDecomposition/WittThetaOfTeichmullerSums.lean) |
 | FrameLattice | 1 | [FreeWittModules/WittVectorMaps](WittVectorMaps.lean) → [FrameLattice/LatticesAreFree](../FrameLattice/LatticesAreFree.lean) |
 | Main.lean | 1 | [FreeWittModules/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

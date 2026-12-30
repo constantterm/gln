@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [ZeroEstimate/Hei
 
 [Poles/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `gauss_le_one`
 
-~~~lean
-theorem wronskian_mem (ι : Type) [Fintype ι] [DecidableEq ι] (δ : ℕ) :
-~~~
+In this directory, [Poles.GaussValuation](GaussValuation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeVolume.lean](LatticeVolume.lean#L59) at line 59
+- $\lbrace f : K [ X ] \rbrace$
 
-~~~lean
-theorem det_le_of_lattice (hG : ∀ a b, (G a b).natDegree ≤ δ) (one : 1 ≤ gauss O G.det) (L : (Fin N × ι) × ι → Module.End K (ι → K[X]))
-~~~
+The conclusion is
+
+$$
+\mathsf{gauss} \thinspace O \thinspace f \le 1 \leftrightarrow \forall k , f . \mathsf{coeff} \thinspace k \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauss_le_one
+    {f : K[X]} :
+    gauss O f ≤ 1 ↔ ∀ k, f.coeff k ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussValuation"]
+    m1["LatticeVolume"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Poles.GaussValuation](GaussValuation.lean) · [Poles.LatticeVolume](LatticeVolume.lean) · [Poles.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Heights | 1 | [Poles/Main](Main.lean) → [Heights/IndependenceBoundKey](../Heights/IndependenceBoundKey.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

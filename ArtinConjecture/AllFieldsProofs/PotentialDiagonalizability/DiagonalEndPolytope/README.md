@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PotentialDiagona
 
 [DiagonalEndPolytope/Main](Main.lean) → [DiagonalEnds/UnbrokenChains](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnbrokenChains.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L167) at line 167
+## Statement of `tight_empty`
 
-~~~lean
-theorem main (X : DistinguishedElementData 𝒦 E) (st : Fin N → SgK 𝒦 E × ℕ) (z z' : (X.sf n st).Tp X.S)
-~~~
+In this directory, [DiagonalEndPolytope.TightSets](TightSets.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TightSets.lean](TightSets.lean#L143) at line 143
+- $( \Lambda \thinspace r : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
 
-~~~lean
-theorem unit_of_cancel {R : Type} [CommRing R] [IsDomain R] {N : ℕ} (d : Fin N → R) (act : Fin N → Prop)
-~~~
+Here $\mathbf{N1}$ denotes `PhiModuleTheory`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . P . \mathsf{Tight} \thinspace \Lambda \thinspace r \thinspace \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tight_empty
+    (Λ r : Fin n → ℤ) :
+    PhiModuleTheory.P.Tight Λ r ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitMoves"]
+    m1["TightSets"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Polytope.UnitMoves](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/Polytope/UnitMoves.lean) · [DiagonalEndPolytope.TightSets](TightSets.lean) · [Unbroken.Defs](../../RankInduction/PotentialDiagonalizability/Unbroken/Defs.lean) · [DiagonalEndPolytope.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DiagonalEndPolytope/Main](Main.lean) → [DiagonalEnds/UnbrokenChains](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnbrokenChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

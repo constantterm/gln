@@ -16,17 +16,49 @@ One exit from this directory is [CuspFormsGL1](CuspFormsGL1.lean), imported by [
 
 [ConverseTheorem/CuspFormsGL1](CuspFormsGL1.lean) → [LocalFactorComparison/Part06](../../LFunctions/LocalFactorComparison/Part06.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspFormsGL1.lean](CuspFormsGL1.lean#L120) at line 120
+## Statement of `den`
 
-~~~lean
-theorem cusp_one_chS_of_isOfFinOrder (hB : FunctionFieldLFunctionRoots.FunctionFieldBasicProperties ka K) (sq : Om) {pi : P ka K → Kˣ} (hp : ∀ V, B.IsUnif V (pi V : K)) {N : B.HDiv ka K} (hN : 0 ≤ N) {χ…
-~~~
+In this directory, [ConverseTheorem.CongruenceColumns](CongruenceColumns.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientFunctionalEquation.lean](CoefficientFunctionalEquation.lean#L139) at line 139
+- $( x : I \to K )$
 
-~~~lean
-theorem coeff_functional_equation_of_value [Infinite Om] (B B' : Multiset Om) (c q : Om) (a : ℤ) (h : ∀ T, T ≠ 0 → InverseLocalEulerFactorValue B T = c * T ^ a * InverseLocalEulerFactorValue B' (q * T)⁻…
-~~~
+The conclusion is
+
+$$
+\exists b : K , b \ne 0 \land \forall i , x \thinspace i \cdot b \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den
+    (x : I → K) :
+    ∃ b : K, b ≠ 0 ∧ ∀ i, x i * b ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GoodLocalData"]
+    m1["CongruenceColumns"]
+    m2["TwistedCuspForm"]
+    m3["CentralCharacter"]
+    m4["Approximation"]
+    m5["CentralInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConverseTheorem.GoodLocalData](GoodLocalData.lean) · [ConverseTheorem.CongruenceColumns](CongruenceColumns.lean) · [Twists.TwistedCuspForm](../Twists/TwistedCuspForm.lean) · [ConverseTheorem.CentralCharacter](CentralCharacter.lean) · [ConverseTheorem.Approximation](Approximation.lean) · [ConverseTheorem.CentralInvariance](CentralInvariance.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 9 | [ConverseTheorem/CauchyIdentity](CauchyIdentity.lean) → [UnramifiedCorrespondence/Part02](../../Assembly/UnramifiedCorrespondence/Part02.lean) |
 | LFunctions | 3 | [ConverseTheorem/CoefficientFunctionalEquation](CoefficientFunctionalEquation.lean) → [LocalGammaFactor/InvertedRoots](../../LFunctions/LocalGammaFactor/InvertedRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

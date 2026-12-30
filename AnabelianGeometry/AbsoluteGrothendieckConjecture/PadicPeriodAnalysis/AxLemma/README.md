@@ -16,17 +16,45 @@ One exit from this directory is [Induction](Induction.lean), imported by [DeRham
 
 [AxLemma/Induction](Induction.lean) → [TateCyclotomicTower/AxLemma](../../../ReciprocityLaw/DeRham/TateCyclotomicTower/AxLemma.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induction.lean](Induction.lean#L12) at line 12
+## Statement of `axLemma_spectralNorm_neg`
 
-~~~lean
-theorem ax_exists_spectralNorm_sub_algebraMap_le_of_conj_le {p : ℕ} (hp : p.Prime) (hpF : ‖(p : F)‖ = (p : ℝ)⁻¹) (n : ℕ) :
-~~~
+In this directory, [AxLemma.AlgebraicallyClosedCase](AlgebraicallyClosedCase.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BinomialNorms.lean](BinomialNorms.lean#L85) at line 85
+- $( a : L )$
 
-~~~lean
-theorem exists_norm_choose_eq_one_or_prime_pow {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F]
-~~~
+The conclusion is
+
+$$
+\mathsf{spectralNorm} \thinspace F \thinspace L \thinspace ( - a ) = \mathsf{spectralNorm} \thinspace F \thinspace L \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axLemma_spectralNorm_neg
+    (a : L) :
+    spectralNorm F L (-a) = spectralNorm F L a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialNorms"]
+    m1["AlgebraicallyClosedCase"]
+    m2["Estimates"]
+    m3["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AxLemma.BinomialNorms](BinomialNorms.lean) · [AxLemma.AlgebraicallyClosedCase](AlgebraicallyClosedCase.lean) · [AxLemma.Estimates](Estimates.lean) · [AxLemma.Induction](Induction.lean)
 
 ## Files here
 
@@ -52,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantClasses | 1 | [AxLemma/Main](Main.lean) → [AxLemma/Main](../../ConstantClasses/AxLemma/Main.lean) |
 | GaussFields | 1 | [AxLemma/Main](Main.lean) → [AxLemma/AlgebraicElements](../../GaussFields/HyodoTheorem/AxLemma/AlgebraicElements.lean) |
 | HomologyCharacter | 1 | [AxLemma/Main](Main.lean) → [AxSenTate/AxLemma](../../HomologyCharacter/AxSenTate/AxLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

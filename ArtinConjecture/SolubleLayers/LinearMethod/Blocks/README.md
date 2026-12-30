@@ -16,17 +16,47 @@ One exit from this directory is [DegreesDigitsReciprocityWeil](DegreesDigitsReci
 
 [Blocks/DegreesDigitsReciprocityWeil](DegreesDigitsReciprocityWeil.lean) → [MainConjecture/Integers](../../../AllFields/EveryField/MainConjecture/Integers.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreesDigitsReciprocityWeil.lean](DegreesDigitsReciprocityWeil.lean#L136) at line 136
+## Statement of `cls_eq_zero`
 
-~~~lean
-theorem exists_deg : ∃ w : weil K, deg w.1 = Module.finrank ℚ_[p] K := (surj (.mk0 (p : K) (NeZero.ne _))).imp fun w h => by
-~~~
+In this directory, [Blocks.WeilCohomology](WeilCohomology.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SenTheory/Circle.lean](SenTheory/Circle.lean#L108) at line 108
+- $( h : c \in \mathsf{Z1} \thinspace \rho )$
 
-~~~lean
-theorem Fibre.isWt (B : Fibre R F σ) (δ : Kˣ →ₜ* Rˣ) : B.fib.IsWt (onI δ) (wt δ σ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace \rho \thinspace c = 0 \leftrightarrow \exists x , \mathsf{cob} \thinspace \rho \thinspace x = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_eq_zero
+    (h : c ∈ Z1 ρ) :
+    cls ρ c = 0 ↔ ∃ x, cob ρ x = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodRings"]
+    m1["WeilCohomology"]
+    m2["Defs"]
+    m3["AnnulusMaps"]
+    m4["EulerCharacteristic<br/>TateDuality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Blocks.PeriodRings](PeriodRings.lean) · [Blocks.WeilCohomology](WeilCohomology.lean) · [Blocks.Defs](Defs.lean) · [Blocks.AnnulusMaps](AnnulusMaps.lean) · [Rank.EulerCharacteristicTateDuality](Rank/EulerCharacteristicTateDuality.lean)
 
 ## Subdirectories
 
@@ -120,5 +150,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 26 | [Blocks/HolomorphicPolynomials](HolomorphicPolynomials.lean) → [Boundary/AnalyticCoordinates](../Multivectors/Boundary/AnalyticCoordinates.lean) |
 | Characters | 25 | [Blocks/Statement](Statement.lean) → [Characters/HalvesDefs](../Characters/HalvesDefs.lean) |
 | Crystalline | 25 | [Blocks/Shapiro](Shapiro.lean) → [Descent/LocalRestriction](../Crystalline/Descent/LocalRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

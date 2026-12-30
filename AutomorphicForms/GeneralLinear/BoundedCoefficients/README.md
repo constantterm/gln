@@ -16,17 +16,52 @@ One exit from this directory is [OneFinitePlace](OneFinitePlace.lean), imported 
 
 [BoundedCoefficients/OneFinitePlace](OneFinitePlace.lean) → [BoundedCoefficients/RecursionGrowth](../Proofs/BoundedCoefficients/RecursionGrowth.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OneFinitePlace.lean](OneFinitePlace.lean#L14) at line 14
+## Statement of `exists_nd_mul_le_of_isCompact`
 
-~~~lean
-structure MajorantWithLpBound (d : ℕ) (Ξ : GL (Fin (m + 1)) K → ℝ) : Prop where
-~~~
+In a related module on the import path, [BoundedCoefficients.XiMajorant](../Proofs/BoundedCoefficients/XiMajorant.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigenvalueToEigenform.lean](EigenvalueToEigenform.lean#L10) at line 10
+- $( \Omega : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace K ) )$
 
-~~~lean
-def UEigenvalueOnEigenform : Prop := ∀ (k : Type) [Field k] [NumberField k] (f : Form k) (v : Pl k) (i : ℕ) (c : ℂ), IsUOperatorEigenfunction v i f.φ c → ∃ g : Form k, g.n = f.n ∧ Eigen g ∧ IsUOperatorE…
-~~~
+- $( h \Omega : \mathsf{IsCompact} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{R} , 0 \lt a \land \forall z \in \Omega , \forall g , \mathsf{nd} \thinspace ( z \cdot g ) \le a \cdot \mathsf{nd} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nd_mul_le_of_isCompact
+    (Ω : Set (GL (Fin (m + 1)) K))
+    (hΩ : IsCompact Ω) :
+    ∃ a : ℝ, 0 < a ∧ ∀ z ∈ Ω, ∀ g, nd (z * g) ≤ a * nd g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneFinitePlace"]
+    m1["XiMajorant"]
+    m2["Statement"]
+    m3["BoundsEveryFinitePlace"]
+    m4["EigenvalueToEigenform"]
+    m5["RecursionGrowth"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[BoundedCoefficients.OneFinitePlace](OneFinitePlace.lean) · [BoundedCoefficients.XiMajorant](../Proofs/BoundedCoefficients/XiMajorant.lean) · [TemperedEverywhere.Statement](../TemperedEverywhere/Statement.lean) · [Background.BoundsEveryFinitePlace](../Background/BoundsEveryFinitePlace.lean) · [BoundedCoefficients.EigenvalueToEigenform](EigenvalueToEigenform.lean) · [BoundedCoefficients.RecursionGrowth](../Proofs/BoundedCoefficients/RecursionGrowth.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 9 | [BoundedCoefficients/EigenvalueToEigenform](EigenvalueToEigenform.lean) → [BoundedCoefficients/Main](../Proofs/BoundedCoefficients/Main.lean) |
 | TemperedCorollaries | 2 | [BoundedCoefficients/OneFinitePlace](OneFinitePlace.lean) → [TemperedCorollaries/ClassicalMaassForms](../TemperedCorollaries/ClassicalMaassForms.lean) |
 | LiftsWithoutProducts | 1 | [BoundedCoefficients/OneFinitePlace](OneFinitePlace.lean) → [LiftsWithoutProducts/Statement](../LiftsWithoutProducts/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

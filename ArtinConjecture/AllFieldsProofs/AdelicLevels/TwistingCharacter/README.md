@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [RankIn
 
 [TwistingCharacter/Existence](Existence.lean) → [AutomorphicCount/TwistCharacter](../../RankInduction/AutomorphicCount/TwistCharacter.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L182) at line 182
+## Statement of `emb_eq_iff`
 
-~~~lean
-theorem exists_chi (hk : IsGround C k) (hw : 2 * (p ^ 2 - 1) ∣ w) (hp : p < C.N) (hL : Linked C k w ι f r)
-~~~
+In this directory, [TwistingCharacter.AlgebraicHeckeCharacter](AlgebraicHeckeCharacter.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaTriviality.lean](InertiaTriviality.lean#L117) at line 117
+- $\lbrace g \thinspace h : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem psi_seven (hL : Linked C k w ι f r) {g : 𝔾 p} (hg : g ∈ C.B.LimitFieldOfE) (hs : C.sgn g ≠ 1) {s : PadicHodge.Γ p}
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace k \thinspace g = \mathsf{emb} \thinspace k \thinspace h \leftrightarrow \forall x \in k , g \thinspace x = h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_eq_iff
+    {g h : GQ} :
+    emb k g = emb k h ↔ ∀ x ∈ k, g x = h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateSelf<br/>DualDeterminant"]
+    m1["AlgebraicHeckeCharacter"]
+    m2["WeightDivisibility"]
+    m3["DeterminantWeight"]
+    m4["Existence"]
+    m5["FiniteOrderCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistingCharacter.ConjugateSelfDualDeterminant](ConjugateSelfDualDeterminant.lean) · [TwistingCharacter.AlgebraicHeckeCharacter](AlgebraicHeckeCharacter.lean) · [TwistingCharacter.WeightDivisibility](WeightDivisibility.lean) · [TwistingCharacter.DeterminantWeight](DeterminantWeight.lean) · [TwistingCharacter.Existence](Existence.lean) · [TwistingCharacter.FiniteOrderCharacter](FiniteOrderCharacter.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [TwistingCharacter/Existence](Existence.lean) → [AutomorphicCount/TwistCharacter](../../RankInduction/AutomorphicCount/TwistCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

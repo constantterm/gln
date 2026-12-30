@@ -16,17 +16,49 @@ One exit from this directory is [MatrixNorm](MatrixNorm.lean), imported by [Galo
 
 [SymplecticMatrices/MatrixNorm](MatrixNorm.lean) → [TorsionRepresentations/LongOrbits](../../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MatrixNorm.lean](MatrixNorm.lean#L338) at line 338
+## Statement of `eq_zero_of_nm_eq_zero`
 
-~~~lean
-theorem tr_tr (a b : Fin (g + g) → ℝ) (F) : tr a (tr b F) = ee (RealAlternatingForm b a / 2) • tr (a + b) F := by
-~~~
+In this directory, [SymplecticMatrices.MatrixNorm](MatrixNorm.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormStandardForm.lean](NormStandardForm.lean#L54) at line 54
+- $\lbrace X : \mathsf{Matrix} \thinspace a \thinspace b \thinspace S \rbrace$
 
-~~~lean
-theorem matrixNorm_mul_symplecticForm (M : Mat S (g + g)) : nm (M * StandardAlternatingMatrix₂ S g) = nm M := by
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace X = 0 \leftrightarrow X = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_nm_eq_zero
+    {X : Matrix a b S} :
+    nm X = 0 ↔ X = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormStandardForm"]
+    m1["MatrixNorm"]
+    m2["ThetaPairingDefs"]
+    m3["DerivationBaseChange"]
+    m4["LongOrbits"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymplecticMatrices.NormStandardForm](NormStandardForm.lean) · [SymplecticMatrices.MatrixNorm](MatrixNorm.lean) · [ThetaSeries.ThetaPairingDefs](../../AbelianVarieties/ThetaSeries/ThetaPairingDefs.lean) · [HodgeTensors.DerivationBaseChange](../../Motives/HodgeTensors/DerivationBaseChange.lean) · [TorsionRepresentations.LongOrbits](../../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) · [SymplecticFrames.Basic](../../RealGroups/SymplecticFrames/Basic.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [SymplecticMatrices/MatrixNorm](MatrixNorm.lean) → [TorsionRepresentations/LongOrbits](../../GaloisRepresentations/TorsionRepresentations/LongOrbits.lean) |
 | Lattices | 2 | [SymplecticMatrices/MatrixNorm](MatrixNorm.lean) → [IntegralFrames/MinkowskiShortFrame](../../Lattices/IntegralFrames/MinkowskiShortFrame.lean) |
 | LieTheory | 2 | [SymplecticMatrices/MatrixNorm](MatrixNorm.lean) → [MatrixSubalgebras/CentralPart](../../LieTheory/MatrixSubalgebras/CentralPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [VolumeLimit](VolumeLimit.lean), imported by [Ra
 
 [Pairing/VolumeLimit](VolumeLimit.lean) → [SignComparison/Defs](../../SignComparison/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VolumeLimit.lean](VolumeLimit.lean#L36) at line 36
+## Statement of `Approaches.proj`
 
-~~~lean
-theorem le_dot_of_hull (x : T.V.family.Extremal X θ) (a : T.Approaches A ν) (a' : T.Approaches A' ν') (f : T.V.family.Box F c) (w : T.V.family.Rational W)
-~~~
+In this directory, [Pairing.VolumeLimit](VolumeLimit.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Volume.lean](Volume.lean#L112) at line 112
+- $( h : T . \mathsf{Approaches} \thinspace A \thinspace \nu )$
 
-~~~lean
-theorem IsModel.extremal (x : M.IsModel 1 X) (h : M.HasSpread θ) : (family S f).Extremal X θ := by
-~~~
+The conclusion is
+
+$$
+T . \mathsf{proj} \thinspace ( T . V . \mathsf{family} . \mathsf{cls} \thinspace A ) = \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Approaches.proj
+    (h : T.Approaches A ν) :
+    T.proj (T.V.family.cls A) = ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtremalProduct"]
+    m1["VolumeLimit"]
+    m2["Projection"]
+    m3["ClassConvergence"]
+    m4["Main"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pairing.ExtremalProduct](ExtremalProduct.lean) · [Pairing.VolumeLimit](VolumeLimit.lean) · [Classes.Projection](../Classes/Projection.lean) · [Limit.ClassConvergence](../../TameSystems/Limit/ClassConvergence.lean) · [Pairing.Main](Main.lean) · [SignComparison.Defs](../../SignComparison/Defs.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sides | 2 | [Pairing/Defs](Defs.lean) → [Rectangles/ConstantSides](../Sides/Rectangles/ConstantSides.lean) |
 | Congruence | 1 | [Pairing/FarFibreMultiplicities](FarFibreMultiplicities.lean) → [MultiplicitySpread/Main](../../Congruence/FibreToQuadrics/MultiplicitySpread/Main.lean) |
 | Defs.lean | 1 | [Pairing/FarFibreMultiplicities](FarFibreMultiplicities.lean) → [Descent/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

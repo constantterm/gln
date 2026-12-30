@@ -16,17 +16,54 @@ One exit from this directory is [Composition](Composition.lean), imported by [To
 
 [SenTransport/Composition](Composition.lean) → [Translation/CommutesWithPushforward](../../TransportRankOne/TorsionTranslates/Translation/CommutesWithPushforward.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L46) at line 46
+## Statement of `constantCoeff_transportSubstSeries`
 
-~~~lean
-theorem actA_eq (act : OpenInertiaAction p a) (τ : padicInertiaSubgroup p) (f : padicComplexPowerSeries p a) :
-~~~
+In this directory, [SenTransport.Substitution](Substitution.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( M : \mathsf{Fin} \thinspace h \to \mathsf{Fin} \thinspace h^{\prime} \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem senCommutes_of_derivationBaseChangeCompat (hE : DerivationBaseChangeCompat p) : SenCommutesTwistedEquivariantMap p := by
-~~~
+- $( i : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `transportSubstSeries`.
+
+The conclusion is
+
+$$
+\mathsf{constantCoeff} \thinspace ( \mathbf{N2} \thinspace M \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_transportSubstSeries
+    (M : Fin h → Fin h' → ℤ_[p])
+    (i : Fin h) :
+    constantCoeff (transportSubstSeries M i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SenBaseChangeStatements"]
+    m1["SenTransport.<br/>Substitution"]
+    m2["TateBound"]
+    m3["FoxCalculus.Substitution"]
+    m4["Composition"]
+    m5["Restriction<br/>PolydiscFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenGroupSplitting.SenBaseChangeStatements](../SenBaseChangeStatements.lean) · [SenTransport.Substitution](Substitution.lean) · [KummerCocycle.TateBound](../../SenDataFromTilt/KummerCocycle/TateBound.lean) · [FoxCalculus.Substitution](../FoxCalculus/Substitution.lean) · [SenTransport.Composition](Composition.lean) · [HeisenbergCoverOperators.RestrictionPolydiscFunctions](../../TransportRankOne/HeisenbergCoverOperators/RestrictionPolydiscFunctions.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SenTransport/Main](Main.lean) → [Assembly/DeterminantOperator](../Assembly/DeterminantOperator.lean) |
 | AtEveryPrime | 1 | [SenTransport/Main](Main.lean) → [SenTransport/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/OpenGroupSplitting/SenTransport/Main.lean) |
 | ClosedSurfaceGroups | 1 | [SenTransport/ConjugateAction](ConjugateAction.lean) → [Transport/SemilinearMatrices](../../ClosedSurfaceGroups/Transport/SemilinearMatrices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/Lift/Mai
 
 [BoundedDegreeSystems/Main](Main.lean) → [Lift/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `colen_eq`
 
-~~~lean
-theorem hasKits (F : 𝓛.Fits 𝓢) (B : 𝓛.HasBases) : Lift.HasBoundedDegreeFamilies 𝓛 :=
-~~~
+In this subtree, [ExactFrames.Basic](ExactFrames/Basic.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $( \kappa \thinspace X )$
 
-~~~lean
-inductive IsBasic (ℓ r : ℝ) (m n : ℕ) (O : ℕ → Sys (Fun E) × ℝ) (u : MainLog) : Amb 𝓛.K 𝓛.Q.P → Prop
-~~~
+The conclusion is
+
+$$
+N^{\prime} . \mathsf{colen} \thinspace \kappa \thinspace ( \mathsf{move} \thinspace g \thinspace X ) = N . \mathsf{colen} \thinspace \kappa \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem colen_eq
+    (κ X) :
+    N'.colen κ (move g X) = N.colen κ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["LipschitzBounds"]
+    m3["BalancedLatticeSections"]
+    m4["ValueIndependence"]
+    m5["TermDimensions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactFrames.Defs](ExactFrames/Defs.lean) · [ExactFrames.Basic](ExactFrames/Basic.lean) · [ExactFrames.LipschitzBounds](ExactFrames/LipschitzBounds.lean) · [Frames.BalancedLatticeSections](../../Heights/Frames/BalancedLatticeSections.lean) · [Transfer.ValueIndependence](Transfer/ValueIndependence.lean) · [ExactFrames.TermDimensions](ExactFrames/TermDimensions.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundedHeight | 1 | [BoundedDegreeSystems/Defs](Defs.lean) → [BoundedHeight/Defs](../BoundedHeight/Defs.lean) |
 | Main.lean | 1 | [BoundedDegreeSystems/Main](Main.lean) → [Lift/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

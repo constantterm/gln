@@ -16,17 +16,56 @@ One exit from this directory is [DegreeOfPlaces](DegreeOfPlaces.lean), imported 
 
 [LPolynomialDegree/DegreeOfPlaces](DegreeOfPlaces.lean) → [ProjectiveLine/LinearPrimes](../../Curves/ProjectiveLine/LinearPrimes.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOfPlaces.lean](DegreeOfPlaces.lean#L46) at line 46
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₆`
 
-~~~lean
-theorem lineLPolynomialDegreeLeTwo_of (hg : RamifiedSUnitLPolynomialBound) (hl : ProjectiveLineFourPlaces) : SUnitExceptionalSet.LineLPolynomialDegreeLeTwo := by
-~~~
+In this directory, [LPolynomialDegree.NormFixedByFrobenius](NormFixedByFrobenius.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceOrbits.lean](PlaceOrbits.lean#L17) at line 17
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def Off (ι : K →+* F) (S : Set (ValuationSubring K)) : Type :=
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( V : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₆
+    {F : Type}
+    [Field F]
+    (V : ValuationSubring F)
+    (x : F) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceOrbits"]
+    m1["NormFixedByFrobenius"]
+    m2["Integrality"]
+    m3["FiniteLevelConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LPolynomialDegree.PlaceOrbits](PlaceOrbits.lean) · [LPolynomialDegree.NormFixedByFrobenius](NormFixedByFrobenius.lean) · [LPolynomialDegree.Integrality](Integrality.lean) · [RestrictionToInertia.FiniteLevelConjugation](../../GaloisCohomology/RestrictionToInertia/FiniteLevelConjugation.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [LPolynomialDegree/DegreeOfPlaces](DegreeOfPlaces.lean) → [ProjectiveLine/LinearPrimes](../../Curves/ProjectiveLine/LinearPrimes.lean) |
 | CharacterSums | 1 | [LPolynomialDegree/PlaceOrbits](PlaceOrbits.lean) → [CharacterSums/ExactRoots](../CharacterSums/ExactRoots.lean) |
 | DivisibilityModPrime | 1 | [LPolynomialDegree/DegreeOfPlaces](DegreeOfPlaces.lean) → [DivisibilityModPrime/Defs](../DivisibilityModPrime/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

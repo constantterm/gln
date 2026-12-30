@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FamilySlices/Main](Main.lean) → [Assembly/Main](../GaloisRepresentations/Assembly/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_coef`
 
-~~~lean
-theorem Slices.comp_eq (s : M.Slices) : s.cut₀.f.comp M.eW.symm.toRingHom = s.e.toRingHom.comp s.Sl.s :=
-~~~
+In this directory, [FamilySlices.Density](Density.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeLaws.lean](HeckeLaws.lean#L66) at line 66
+- $( c : \mathsf{Coef} \thinspace J )$
 
-~~~lean
-theorem heckeLaws {D : Setting p} {Y : R.Family D.toR} {A : R.Slice D.toR} (C : Cut Y A) (hY : R.Hecke Y)
-~~~
+- $( N : \mathbb{N} )$
+
+- $[ \mathsf{NeZero} \thinspace N ]$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists c^{\prime} : \mathsf{Coef} \thinspace J , c . \mathsf{Ep} \le c^{\prime} . \mathsf{Ep} \land \exists \zeta : c^{\prime} . O , \mathbf{N1} \thinspace \zeta \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coef
+    (c : Coef J)
+    (N : ℕ)
+    [NeZero N] :
+    ∃ c' : Coef J, c.Ep ≤ c'.Ep ∧ ∃ ζ : c'.O, IsPrimitiveRoot ζ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Density"]
+    m2["Defs"]
+    m3["Existence"]
+    m4["SliceLimitForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[IwasawaAlgebra.Main](../../Algebra/IwasawaAlgebra/Main.lean) · [FamilySlices.Density](Density.lean) · [Main.Defs](../../Main/Defs.lean) · [FamilySlices.Existence](Existence.lean) · [PatchedFamilies.SliceLimitForms](../PatchedFamilies/SliceLimitForms.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 2 | [FamilySlices/Main](Main.lean) → [Bundles/SliceHypotheses](../Bundles/SliceHypotheses.lean) |
 | Families | 1 | [FamilySlices/Defs](Defs.lean) → [Galois/SelmerDeterminants](../Families/Galois/SelmerDeterminants.lean) |
 | PatchedFamilies | 1 | [FamilySlices/Density](Density.lean) → [PatchedFamilies/SliceLimitForms](../PatchedFamilies/SliceLimitForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

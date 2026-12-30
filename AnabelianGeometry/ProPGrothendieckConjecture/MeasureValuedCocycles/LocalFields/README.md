@@ -16,17 +16,69 @@ One exit from this directory is [PrimeOfEmbedding](PrimeOfEmbedding.lean), impor
 
 [LocalFields/PrimeOfEmbedding](PrimeOfEmbedding.lean) → [UnrestrictedRamification/HeckeInertia](../../../ReciprocityLaw/UnrestrictedRamification/HeckeInertia.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeOfEmbedding.lean](PrimeOfEmbedding.lean#L165) at line 165
+## Statement of `exists_mul_eq_mul_not_mem_prime_dedekind`
 
-~~~lean
-theorem prime_of_embedding (l : ℕ) [Fact l.Prime] : PrimeOfPadicEmbedding l := fun k _ _ =>
-~~~
+In this directory, [LocalFields.PrimeOfEmbedding](PrimeOfEmbedding.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreProduct.lean](FibreProduct.lean#L79) at line 79
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem number_field_arithmetic_extension (l : ℕ) [Fact l.Prime] : NumberFieldArithmeticExtension l := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+- $( p : \mathsf{Ideal} \thinspace R )$
+
+- $[ p . \mathsf{IsPrime} ]$
+
+- $( \mathsf{hp} : p \ne \bot )$
+
+- $( x \thinspace y : R )$
+
+Here $\mathbf{N1}$ denotes `IsDedekindDomain`.
+
+The conclusion is
+
+$$
+\exists a \thinspace s : R , s \notin p \land ( x \cdot a = y \cdot s \lor y \cdot a = x \cdot s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_mul_not_mem_prime_dedekind
+    {R : Type}
+    [CommRing R]
+    [IsDedekindDomain R]
+    (p : Ideal R)
+    [p.IsPrime]
+    (hp : p ≠ ⊥)
+    (x y : R) :
+    ∃ a s : R, s ∉ p ∧ (x * a = y * s ∨ y * a = x * s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PrimeOfEmbedding"]
+    m2["GaloisInertia"]
+    m3["OnePlaceOverPrime"]
+    m4["HeckeInertia"]
+    m5["EmbeddingExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalFields.PrimeOfEmbedding](PrimeOfEmbedding.lean) · [Places.GaloisInertia](../Places/GaloisInertia.lean) · [Statements.OnePlaceOverPrime](../Statements/OnePlaceOverPrime.lean) · [UnrestrictedRamification.HeckeInertia](../../../ReciprocityLaw/UnrestrictedRamification/HeckeInertia.lean) · [IrreducibleLayer.EmbeddingExtension](../../IrreducibleLayers/IrreducibleLayer/EmbeddingExtension.lean)
 
 ## Files here
 
@@ -62,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 2 | [LocalFields/PrimeOfEmbedding](PrimeOfEmbedding.lean) → [IrreducibleLayer/EmbeddingExtension](../../IrreducibleLayers/IrreducibleLayer/EmbeddingExtension.lean) |
 | KummerCharacters | 1 | [LocalFields/Part01](Part01.lean) → [KummerCharacters/GeometricKummerMoments](../../KummerCharacters/GeometricKummerMoments.lean) |
 | ReciprocityLaw | 1 | [LocalFields/PrimeOfEmbedding](PrimeOfEmbedding.lean) → [UnrestrictedRamification/HeckeInertia](../../../ReciprocityLaw/UnrestrictedRamification/HeckeInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

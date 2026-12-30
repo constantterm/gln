@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [LeadingDigits/Main](Main.lean) → [Digits/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `excess_le`
 
-~~~lean
-theorem Digits.nonempty_lead [Fact (1 < ℓ)] (R : Digits L ℓ) : Nonempty (Lead R) := ⟨Projection.printed R⟩
-~~~
+In this directory, [LeadingDigits.NearestFlag](NearestFlag.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Circle.lean](Circle.lean#L32) at line 32
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem unif_lead_ne (K : Control ℓ I) (Q : ℕ) [NeZero Q] (F : Finitary x) (d : DependsOn x (↑K.digits)ᶜ) (e : ∀ ω, dist (z ω) (x ω + K.offset ω) ≤ ε) :
-~~~
+The conclusion is
+
+$$
+\mathsf{excess} \thinspace c \thinspace 0 \thinspace t \le \mathsf{excess} \thinspace y \thinspace F \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_le
+    (t : ℝ) :
+    excess c 0 t ≤ excess y F t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order"]
+    m1["Digits.Leading<br/>Digits.NearestFlag"]
+    m2["Automorphisms"]
+    m3["Offset"]
+    m4["Entropy.Leading<br/>Digits.NearestFlag"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeadingDigits.Order](Order.lean) · [LeadingDigits.NearestFlag](NearestFlag.lean) · [Reductions.Automorphisms](../../../Motives/Reductions/Automorphisms.lean) · [LeadingDigits.Offset](Offset.lean) · [LeadingDigits.NearestFlag](../../../../FiniteCovers/Entropy/LeadingDigits/NearestFlag.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 3 | [LeadingDigits/Circle](Circle.lean) → [LeadingDigits/RandomOffsetCarry](../../../../FiniteCovers/Entropy/LeadingDigits/RandomOffsetCarry.lean) |
 | Main.lean | 1 | [LeadingDigits/Main](Main.lean) → [Digits/Main](../Main.lean) |
 | SteinbergRankThree | 1 | [LeadingDigits/Order](Order.lean) → [Product/KempfShadow](../../../../SteinbergRankThree/Descent/Walls/Product/KempfShadow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

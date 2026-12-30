@@ -16,17 +16,45 @@ One exit from this directory is [EtaBound](EtaBound.lean), imported by [ClosedSu
 
 [PointsAndTransports/EtaBound](EtaBound.lean) → [Classes/LocalTheorem](../../../HomologyCharacter/ClosedSurfaceGroups/Classes/LocalTheorem.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EtaBound.lean](EtaBound.lean#L144) at line 144
+## Statement of `classPoint_beta_add_atEveryPrime`
 
-~~~lean
-theorem etaComponentsExtensionBound_of_derivations_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensi…
-~~~
+In this directory, [PointsAndTransports.ClassCocycle](ClassCocycle.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L33) at line 33
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem ex_of_atEveryPrime (h1 : CleanPairModuleExistsAtEveryPrime p) (h3 : Rk_Cut_atEveryPrime p) (h4 : Dim_Cut_atEveryPrime p)
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classPoint_beta_add_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.FreeModules.PointsAndTransports.ClassCocycle"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurface<br/>Groups.FreeModules.PointsAndTransports.ClassCocycle"]
+    m2["MarkedGroups"]
+    m3["EtaBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PointsAndTransports.ClassCocycle](../../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/FreeModules/PointsAndTransports/ClassCocycle.lean) · [PointsAndTransports.ClassCocycle](ClassCocycle.lean) · [FreeModules.MarkedGroups](../MarkedGroups.lean) · [PointsAndTransports.EtaBound](EtaBound.lean)
 
 ## Files here
 
@@ -80,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Clusters | 2 | [PointsAndTransports/StepClusters](StepClusters.lean) → [Clusters/Count](../../Clusters/Count.lean) |
 | ConstantClasses | 2 | [PointsAndTransports/PointMapFoxDerivatives](PointMapFoxDerivatives.lean) → [ConstantClasses/BaseExistence](../ConstantClasses/BaseExistence.lean) |
 | CuspSections | 2 | [PointsAndTransports/FoxMatrixSurjective](FoxMatrixSurjective.lean) → [CuspSections/CuspCocycles](../../CuspSections/CuspCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

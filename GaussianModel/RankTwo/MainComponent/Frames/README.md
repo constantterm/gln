@@ -16,17 +16,57 @@ One exit from this directory is [FarSurface](FarSurface.lean), imported by [Fibr
 
 [Frames/FarSurface](FarSurface.lean) → [Types/FramesAtTubePoints](../../Congruence/FibreToQuadrics/Types/FramesAtTubePoints.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FarSurface.lean](FarSurface.lean#L70) at line 70
+## Statement of `exists_values_plain`
 
-~~~lean
-theorem typical_fits [IsRich L] [ValuedLimits] [HasCopies L] {Θ : Integers.Theta L} [Levels.Reciprocal Θ Y.toRules] [Levels.SmallExcess Y.toRules]
-~~~
+In this directory, [Frames.Pieces](Pieces.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L231) at line 231
+- $[ \mathsf{HasLim} \thinspace A ]$
 
-~~~lean
-theorem isFrame (F : 𝓢.Fits Q) (d : Degrees 𝒰 a b m j k) (a0 : 0 < a := by positivity) (b0 : 0 < b := by positivity) :
-~~~
+$$
+( e : \mathsf{sampledSystem}_{2} \thinspace \top \thinspace A = Q . \mathsf{plain} \thinspace s )
+$$
+
+- $( w )$
+
+The conclusion is
+
+$$
+\exists X , \mathsf{sys} \thinspace \top \thinspace X = S . \mathsf{prod} \thinspace s \land Q . \mathsf{Values} \thinspace w \thinspace ( \mathsf{fnOver} \thinspace S \thinspace f \thinspace X ) \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_values_plain
+    [HasLim A]
+    (e : sampledSystem₂ ⊤ A = Q.plain s)
+    (w) :
+    ∃ X, sys ⊤ X = S.prod s ∧ Q.Values w (fnOver S f X) A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Pieces"]
+    m2["NearKernels"]
+    m3["GreatestMinimiser"]
+    m4["Main"]
+    m5["PieceDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.Defs](Defs.lean) · [Frames.Pieces](Pieces.lean) · [Frames.NearKernels](NearKernels.lean) · [Jets.GreatestMinimiser](../../Multipliers/Jets/GreatestMinimiser.lean) · [Frames.Main](Main.lean) · [Frames.PieceDegree](PieceDegree.lean)
 
 ## Subdirectories
 
@@ -74,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 5 | [Frames/FarSurface](FarSurface.lean) → [Frames/Main](../../Leaf/ColumnBlocks/Frames/Main.lean) |
 | SignComparison | 2 | [Frames/FarSurface](FarSurface.lean) → [Twist/Defs](../../SignComparison/Twist/Defs.lean) |
 | Lift | 1 | [Frames/Main](Main.lean) → [ExactFrames/Main](../../Lift/BoundedDegreeSystems/ExactFrames/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

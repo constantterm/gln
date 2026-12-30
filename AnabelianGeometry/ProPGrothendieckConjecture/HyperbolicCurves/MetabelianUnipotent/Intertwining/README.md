@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [Intertwining/Main](Main.lean) → [Assembly/Part04](../../Assembly/Part04.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `coeff_zero_exp_sub_one_and_ne_zero`
 
-~~~lean
-theorem m4_of (cd : ProPGrothendieck.HyperbolicCurves.SubdiscAnalyticVanishing) (bd : ProPGrothendieck.HyperbolicCurves.NonscalarActionConsequence) (r9 : ProPGrothendieck.HyperbolicCurves.R9) (j1 : ProP…
-~~~
+In this directory, [Intertwining.FormalCocycles](FormalCocycles.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutators.lean](Commutators.lean#L70) at line 70
+- $( \mathsf{x0} : l \thinspace ( x \thinspace i ) \ne 0 )$
 
-~~~lean
-theorem y6_holds : Y6 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace 0 \thinspace ( \mathsf{ex} \thinspace ( l \thinspace ( x \thinspace i ) ) - 1 ) = 0 \land \mathsf{ex} \thinspace ( l \thinspace ( x \thinspace i ) ) - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_zero_exp_sub_one_and_ne_zero
+    (x0 : l (x i) ≠ 0) :
+    coeff 0 (ex (l (x i)) - 1) = 0 ∧ ex (l (x i)) - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalizedRows"]
+    m1["FormalCocycles"]
+    m2["ThreePoints"]
+    m3["LineGerms"]
+    m4["Nonvanishing"]
+    m5["CoordinatesExist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Propositions.NormalizedRows](../Propositions/NormalizedRows.lean) · [Intertwining.FormalCocycles](FormalCocycles.lean) · [Assembly.ThreePoints](../../Assembly/ThreePoints.lean) · [Intertwining.LineGerms](LineGerms.lean) · [Intertwining.Nonvanishing](Nonvanishing.lean) · [OpenCurves.CoordinatesExist](../OpenCurves/CoordinatesExist.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvariantSurjection | 7 | [Intertwining/Commutators](Commutators.lean) → [InvariantSurjection/IntertwinerLine](../InvariantSurjection/IntertwinerLine.lean) |
 | Assembly | 4 | [Intertwining/Main](Main.lean) → [Assembly/Part04](../../Assembly/Part04.lean) |
 | OpenCurves | 4 | [Intertwining/Nonvanishing](Nonvanishing.lean) → [OpenCurves/IrreducibilityClosed](../OpenCurves/IrreducibilityClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

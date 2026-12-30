@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CoefficientExtension/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `algebraMap_integers_apply`
 
-~~~lean
-theorem ArtinGalois.BMid.n_large_holds : ArtinGalois.BMid.N_large := ArtinGaloisProofs.B3large.nLarge
-~~~
+In this directory, [CoefficientExtension.TensorProduct](TensorProduct.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Transport.lean](Transport.lean#L31) at line 31
+- $( o : \mathsf{OE} \thinspace E )$
 
-~~~lean
-theorem transport {d1 : I1} {d2 : I2 d1} {d3 : I3 p d1 d2} {d4 : I4 d3} {d5 : I5 d4} {d6 : I6 d5}
-~~~
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace ( \mathsf{OE} \thinspace E ) \thinspace ( \mathsf{OE} \thinspace E^{\prime} ) \thinspace o = \mathbf{N1} . \mathsf{inc} \thinspace \mathsf{hEE} . \mathsf{out} \thinspace o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_integers_apply
+    (o : OE E) :
+    algebraMap (OE E) (OE E') o = LocalLiftingRing.inc hEE.out o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["TensorProduct"]
+    m2["TameRelation"]
+    m3["UniversalProperty"]
+    m4["PrimeQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CoefficientExtension.TensorProduct](TensorProduct.lean) · [LocalLiftingRings.TameRelation](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/TameRelation.lean) · [LocalLiftingRings.UniversalProperty](../../../../Functoriality/SmallRank/GaloisRepresentations/LocalLiftingRings/UniversalProperty.lean) · [CoefficientExtension.PrimeQuotient](PrimeQuotient.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [CoefficientExtension/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [InertPlace](InertPlace.lean), imported by [Padi
 
 [HeckeJacquet/InertPlace](InertPlace.lean) → [SphericalCriterion/GeneralLinearTransfer](../SphericalCriterion/GeneralLinearTransfer.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertPlace.lean](InertPlace.lean#L367) at line 367
+## Statement of `eq_indexSwap_comm`
 
-~~~lean
-theorem kind_st {J : Subgroup (LocalInvolutionMatrixUnits n v)} {t : LocalInvolutionMatrixUnits n v} (h : Kind J t) : Kind J (star t)⁻¹ := by
-~~~
+In this directory, [HeckeJacquet.InertPlace](InertPlace.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryCosetCount.lean](UnitaryCosetCount.lean#L300) at line 300
+- $( a \thinspace b : \mathbf{N1} \thinspace n )$
 
-~~~lean
-theorem jq' : InertHeckeMultiplicativity → InertDoubleCosetStatement := by
-~~~
+Here $\mathbf{N1}$ denotes `OddUnitaryIndex`.
+
+The conclusion is
+
+$$
+a = \mathsf{sw} \thinspace n \thinspace b \leftrightarrow b = \mathsf{sw} \thinspace n \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_indexSwap_comm
+    (a b : OddUnitaryIndex n) :
+    a = sw n b ↔ b = sw n a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriFactorisation"]
+    m1["InertPlace"]
+    m2["TwistedHeckeOperators"]
+    m3["Multiplicativity"]
+    m4["TorusElements"]
+    m5["GeneralLinearTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HeckeJacquet.IwahoriFactorisation](IwahoriFactorisation.lean) · [HeckeJacquet.InertPlace](InertPlace.lean) · [EigenspaceSeparation.TwistedHeckeOperators](../../TraceFormula/EigenspaceSeparation/TwistedHeckeOperators.lean) · [HeckeJacquet.Multiplicativity](Multiplicativity.lean) · [HeckeJacquet.TorusElements](TorusElements.lean) · [SphericalCriterion.GeneralLinearTransfer](../SphericalCriterion/GeneralLinearTransfer.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [HeckeJacquet/UnitaryCosetCount](UnitaryCosetCount.lean) → [UnitaryDescent/SmallLevels](../../TraceFormula/UnitaryDescent/SmallLevels.lean) |
 | ArtinConjecture | 1 | [HeckeJacquet/GeneralLinearEigenvector](GeneralLinearEigenvector.lean) → [Descent/Upward](../../../../ArtinConjecture/AllFields/EveryField/MainConjecture/Descent/Upward.lean) |
 | SphericalCriterion | 1 | [HeckeJacquet/InertPlace](InertPlace.lean) → [SphericalCriterion/GeneralLinearTransfer](../SphericalCriterion/GeneralLinearTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

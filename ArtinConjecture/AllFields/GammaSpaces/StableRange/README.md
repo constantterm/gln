@@ -16,17 +16,48 @@ One exit from this directory is [HomologyTheory](HomologyTheory.lean), imported 
 
 [StableRange/HomologyTheory](HomologyTheory.lean) → [Delooping/StableRange](../Delooping/StableRange.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomologyTheory.lean](HomologyTheory.lean#L41) at line 41
+## Statement of `exact₂`
 
-~~~lean
-theorem exists_theory : ∃ S : StableTheory p, S.H = E.H := by
-~~~
+In this directory, [StableRange.PuppeMayerVietoris](PuppeMayerVietoris.lean#L61) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L223) at line 223
+- $( y \thinspace z )$
 
-~~~lean
-lemma reduced_T {X : GSp} (h : Reduced X) : Reduced (T.obj X) := fun n => (h n).map
-~~~
+- $( h : F . \mathsf{map} \thinspace u \thinspace y = F . \mathsf{map} \thinspace v \thinspace z )$
+
+The conclusion is
+
+$$
+\exists x , F . \mathsf{map} \thinspace f \thinspace x = y \land F . \mathsf{map} \thinspace g \thinspace x = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exact₂
+    (y z)
+    (h : F.map u y = F.map v z) :
+    ∃ x, F.map f x = y ∧ F.map g x = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["PuppeMayerVietoris"]
+    m2["SequentialColimits"]
+    m3["HomologyTheory"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StableRange.Cone](Cone.lean) · [StableRange.PuppeMayerVietoris](PuppeMayerVietoris.lean) · [StableRange.SequentialColimits](SequentialColimits.lean) · [StableRange.HomologyTheory](HomologyTheory.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Delooping | 2 | [StableRange/HomologyTheory](HomologyTheory.lean) → [Delooping/StableRange](../Delooping/StableRange.lean) |
 | Straightening | 1 | [StableRange/Cone](Cone.lean) → [Straightening/TwistedChains](../Straightening/TwistedChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

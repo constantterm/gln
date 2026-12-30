@@ -16,17 +16,49 @@ One exit from this directory is [HeckeSystem](HeckeSystem.lean), imported by [Ho
 
 [UnitaryU22/HeckeSystem](HeckeSystem.lean) → [DegreeShifting/HeckeActionStatements](../../../../Reciprocity/RegularWeight/HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeSystem.lean](HeckeSystem.lean#L987) at line 987
+## Statement of `fsPos_le`
 
-~~~lean
-theorem valued_diag_eq_one_of_mem_cyclicIwahori {g : GL (Fin 4) (Fv w)} (h : g ∈ CyclicIwahori w) (a : Fin 4) : Valued.v (g.val a a) = 1 := by
-~~~
+In this directory, [UnitaryU22.HeckeSystem](HeckeSystem.lean#L912) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L1383) at line 1383
+- $( a : \mathsf{Fin} \thinspace 4 )$
 
-~~~lean
-theorem projectiveLine_eq_of_vector_eq_smul (ℓ ℓ' : ProjectiveLinePGL E) (c : E) (hc : c ≠ 0) (h : projectiveLineVector ℓ = c • projectiveLineVector ℓ') : ℓ = ℓ' := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{fsPos} \thinspace a \land \mathsf{fsPos} \thinspace a \le 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fsPos_le
+    (a : Fin 4) :
+    0 ≤ fsPos a ∧ fsPos a ≤ 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HeckeSystem"]
+    m2["ParahoricOrders"]
+    m3["HeckePolynomials"]
+    m4["MiddleDegreeStatement"]
+    m5["MiddleDegreeCuspForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryU22.Defs](Defs.lean) · [UnitaryU22.HeckeSystem](HeckeSystem.lean) · [ParahoricTypes.ParahoricOrders](../../PadicGroups/ParahoricTypes/ParahoricOrders.lean) · [UnitaryShimura.HeckePolynomials](../../Statements/UnitaryShimura/HeckePolynomials.lean) · [UnitaryU22.MiddleDegreeStatement](MiddleDegreeStatement.lean) · [UnitaryU22.MiddleDegreeCuspForm](MiddleDegreeCuspForm.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 8 | [UnitaryU22/Defs](Defs.lean) → [Induction/FlagsLatticesDefs](../../../../ArtinConjecture/AllFields/Assembly/Induction/FlagsLatticesDefs.lean) |
 | ClassFieldTheory | 5 | [UnitaryU22/CyclotomicCharacterReduction](CyclotomicCharacterReduction.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | Assembly | 4 | [UnitaryU22/Defs](Defs.lean) → [VanishingBelowMiddleDegree/DoubleCosetFunctions](../../Assembly/VanishingBelowMiddleDegree/DoubleCosetFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

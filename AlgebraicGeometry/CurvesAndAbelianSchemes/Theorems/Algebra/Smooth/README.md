@@ -16,17 +16,47 @@ One exit from this directory is [DiscreteValuationLocalization](DiscreteValuatio
 
 [Smooth/DiscreteValuationLocalization](DiscreteValuationLocalization.lean) → [SmoothRelativeDimension/ClosedPointStalkDiscreteValuation](../../Schemes/SmoothRelativeDimension/ClosedPointStalkDiscreteValuation.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DiscreteValuationLocalization.lean](DiscreteValuationLocalization.lean#L143) at line 143
+## Statement of `rel_inl`
 
-~~~lean
-theorem Algebra.IsStandardSmoothOfRelativeDimension.isDiscreteValuationRing_localization_atPrime
-~~~
+In this directory, [Smooth.LocalPresentationKaehlerBasis](LocalPresentationKaehlerBasis.lean#L252) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalLocalization.lean](NormalLocalization.lean#L75) at line 75
+- $( a : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-~~~
+The conclusion is
+
+$$
+\mathsf{rel} \thinspace h \thinspace ( \mathsf{Sum} . \mathsf{inl} \thinspace a ) = \mathsf{emb} \thinspace ( h \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rel_inl
+    (a : Fin m) :
+    rel h (Sum.inl a) = emb (h a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["LocalPresentation<br/>KaehlerBasis"]
+    m2["Smoothness<br/>DefectDilatation"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["SmoothnessDefectDecrease"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Smooth.LocalPresentationKaehlerBasis](LocalPresentationKaehlerBasis.lean) · [NeronModels.SmoothnessDefectDilatation](../../AbelianVarieties/NeronModels/SmoothnessDefectDilatation.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [NeronModels.SmoothnessDefectDecrease](../../AbelianVarieties/NeronModels/SmoothnessDefectDecrease.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Smooth/DiscreteValuationLocalization](DiscreteValuationLocalization.lean) → [SmoothCurves/InfinitelyManyClosedPoints](../../Curves/SmoothCurves/InfinitelyManyClosedPoints.lean) |
 | Functoriality | 1 | [Smooth/NormalLocalization](NormalLocalization.lean) → [ComplexUniformisation/Ampleness](../../../../../Functoriality/SmallRank/ModuliSpaces/ComplexUniformisation/Ampleness.lean) |
 | Proofs | 1 | [Smooth/DiscreteValuationLocalization](DiscreteValuationLocalization.lean) → [AlgebraicCurves/ClosedPoints](../../../Proofs/AlgebraicCurves/ClosedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

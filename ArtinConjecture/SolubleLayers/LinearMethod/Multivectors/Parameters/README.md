@@ -16,17 +16,53 @@ One exit from this directory is [OneField](OneField.lean), imported by [Crystall
 
 [Parameters/OneField](OneField.lean) → [Jets/SatakeParameters](../../Crystalline/Jets/SatakeParameters.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OneField.lean](OneField.lean#L68) at line 68
+## Statement of `conj_mem_iff`
 
-~~~lean
-theorem isPar_unr : IsPar B π e fun i => unr K (α i) where
-~~~
+In this directory, [Parameters.BaseChangeEulerRoots](BaseChangeEulerRoots.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChangeEulerRoots.lean](BaseChangeEulerRoots.lean#L81) at line 81
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem cen_conj {a : 𝔾 p} (hL) {a' : ℕ → GQ} (e : a⁻¹ * ofSeq p a' ∈ L₁) (r : ∀ᶠ m in NatHyperfilter, (π₁ m).IsConj (a' m) (π m)) :
-~~~
+- $( h : g \in G )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+g \cdot x \cdot g^{-1} \in G \leftrightarrow x \in G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_iff
+    {g}
+    (h : g ∈ G)
+    (x) :
+    g * x * g⁻¹ ∈ G ↔ x ∈ G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneField"]
+    m1["BaseChangeEulerRoots"]
+    m2["BaseChange"]
+    m3["ToralForms"]
+    m4["BaseChangeRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Parameters.OneField](OneField.lean) · [Parameters.BaseChangeEulerRoots](BaseChangeEulerRoots.lean) · [Parameters.BaseChange](BaseChange.lean) · [PatchedFamilies.ToralForms](../../PatchedFamilies/ToralForms.lean) · [Multivectors.BaseChangeRoots](../../../Complements/LinearMethod/Multivectors/BaseChangeRoots.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 3 | [Parameters/BaseChangeEulerRoots](BaseChangeEulerRoots.lean) → [Multivectors/BaseChangeRoots](../../../Complements/LinearMethod/Multivectors/BaseChangeRoots.lean) |
 | Germ | 3 | [Parameters/BaseChangeEulerRoots](BaseChangeEulerRoots.lean) → [Germ/CentralCharacter](../Germ/CentralCharacter.lean) |
 | Families | 1 | [Parameters/BaseChangeEulerRoots](BaseChangeEulerRoots.lean) → [BaseChange/OneForm](../../Families/BaseChange/OneForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

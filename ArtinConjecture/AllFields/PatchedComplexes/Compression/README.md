@@ -16,17 +16,49 @@ One exit from this directory is [SummandFrame](SummandFrame.lean), imported by [
 
 [Compression/SummandFrame](SummandFrame.lean) → [PatchedComplexes/TotalComplexRank](../../EveryField/PatchedComplexes/TotalComplexRank.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SummandFrame.lean](SummandFrame.lean#L143) at line 143
+## Statement of `exactAt_iff`
 
-~~~lean
-theorem isPolar (sp : IsSplit (Φ.incl false) Φ.proj) (pol : z.IsPolar p u g b) : (1 : m.frame.FrameOperator).IsPolar p u g b := by
-~~~
+In this directory, [Compression.BoundedAbove](BoundedAbove.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoefficients.lean](ChangeOfCoefficients.lean#L155) at line 155
+- $( i )$
 
-~~~lean
-theorem FrameOperator.IsPolar.coeff {b} (h : f.IsPolar p u g b) : (f.coeff C).IsPolar p (φ ∘ u) g b :=
-~~~
+The conclusion is
+
+$$
+E . \mathsf{ExactAt} \thinspace i \leftrightarrow \mathsf{cyc} \thinspace E \thinspace \bot \thinspace i \le \mathsf{boundary}_{2} \thinspace E \thinspace \bot \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exactAt_iff
+    (i) :
+    E.ExactAt i ↔ cyc E ⊥ i ≤ boundary₂ E ⊥ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarMaps"]
+    m1["BoundedAbove"]
+    m2["Defs"]
+    m3["ColonIdeals"]
+    m4["BaseChange"]
+    m5["AtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compression.PolarMaps](PolarMaps.lean) · [Compression.BoundedAbove](BoundedAbove.lean) · [Cyclicity.Defs](../Cyclicity/Defs.lean) · [OneModule.ColonIdeals](../OneModule/ColonIdeals.lean) · [ResolutionQuotient.BaseChange](../../../AllFieldsProofs/EveryField/ResolutionQuotient/BaseChange.lean) · [Cyclicity.AtPoint](../Cyclicity/AtPoint.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reflection | 4 | [Compression/ChangeOfCoefficients](ChangeOfCoefficients.lean) → [Reflection/SemilinearFamily](../Reflection/SemilinearFamily.lean) |
 | AllFieldsProofs | 2 | [Compression/BoundedAbove](BoundedAbove.lean) → [ResolutionQuotient/BaseChange](../../../AllFieldsProofs/EveryField/ResolutionQuotient/BaseChange.lean) |
 | Cyclicity | 1 | [Compression/BoundedAbove](BoundedAbove.lean) → [Cyclicity/AtPoint](../Cyclicity/AtPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

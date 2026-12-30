@@ -16,17 +16,45 @@ One exit from this directory is [Families](Families.lean), imported by [Teichmul
 
 [AbelPrym/Families](Families.lean) → [Hecke/AbelPrym](../AbelPrym.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Families.lean](Families.lean#L133) at line 133
+## Statement of `exists_mul_eq`
 
-~~~lean
-theorem exists_discs {ι : Type} [Fintype ι] {Λ : Subgroup G} (hΛ : Λ ≠ ⊤) {c : ℕ} {v : ι → Series G n A}
-~~~
+In this directory, [AbelPrym.Rings](Rings.lean#L259) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Charts.lean](Charts.lean#L148) at line 148
+- $( \mathsf{hf} : f \in W . \mathsf{fractions} )$
 
-~~~lean
-theorem exists_isDisc [CompleteSpace E] (hP : ρ i₀ ξ ∈ P.ring) : ∃ (a : X → ι → ℂ) (p : _) (Z : _),
-~~~
+The conclusion is
+
+$$
+\exists a \thinspace s : \mathsf{piece} \thinspace W \thinspace e , \mathsf{IsUnit} \thinspace s . 1 \land f \cdot s = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq
+    (hf : f ∈ W.fractions) :
+    ∃ a s : piece W e, IsUnit s.1 ∧ f * s = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Affine"]
+    m1["Rings"]
+    m2["NodalFibre"]
+    m3["Families"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbelPrym.Affine](Affine.lean) · [AbelPrym.Rings](Rings.lean) · [Moduli.NodalFibre](../../Moduli/NodalFibre.lean) · [AbelPrym.Families](Families.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelPrym.lean | 1 | [AbelPrym/Families](Families.lean) → [Hecke/AbelPrym](../AbelPrym.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

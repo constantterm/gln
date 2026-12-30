@@ -16,17 +16,51 @@ One exit from this directory is [FiniteOrderPointRing](FiniteOrderPointRing.lean
 
 [CoefficientRings/FiniteOrderPointRing](FiniteOrderPointRing.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderPointRing.lean](FiniteOrderPointRing.lean#L10) at line 10
+## Statement of `residueMap_eq_rho`
 
-~~~lean
-theorem _root_.ArtinGalois.Fam.aIntS_holds : ArtinGalois.Fam.AIntS := by
-~~~
+In this directory, [CoefficientRings.GroupRingAugmentation](GroupRingAugmentation.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelZeroImageRing.lean](LevelZeroImageRing.lean#L124) at line 124
+- $( y : \mathsf{MonoidAlgebra} \thinspace ( \mathbf{N1} \thinspace D \thinspace c ) \thinspace ( \mathbf{N2} \thinspace D \thinspace n ) )$
 
-~~~lean
-theorem _root_.ArtinGalois.Fam.aInt0c_holds : ArtinGalois.Fam.AInt0c := by
-~~~
+Here $\mathbf{N1}$ denotes `WeightIwasawaAlgebra`, $\mathbf{N2}$ denotes `DiamondGroupModPow`, $\mathbf{N3}$ denotes `levelAlgebraAugmentation`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace D \thinspace c \thinspace n \thinspace y = \mathsf{rho} \thinspace D \thinspace c \thinspace n \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueMap_eq_rho
+    (y : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)) :
+    levelAlgebraAugmentation D c n y = rho D c n y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisibilityByNorm"]
+    m1["GroupRingAugmentation"]
+    m2["GroupRingCompleteness"]
+    m3["UniversalProperty"]
+    m4["Openness"]
+    m5["AugmentationIdeal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoefficientRings.DivisibilityByNorm](DivisibilityByNorm.lean) · [CoefficientRings.GroupRingAugmentation](GroupRingAugmentation.lean) · [CoefficientRings.GroupRingCompleteness](GroupRingCompleteness.lean) · [IwasawaAlgebra.UniversalProperty](../../../SolubleLayers/Algebra/IwasawaAlgebra/UniversalProperty.lean) · [CoefficientRings.Openness](Openness.lean) · [ModelReduction.AugmentationIdeal](../ModelReduction/AugmentationIdeal.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DihedralFamily | 1 | [CoefficientRings/DivisibilityByNorm](DivisibilityByNorm.lean) → [DihedralFamily/NonabelianDescent](../DihedralFamily/NonabelianDescent.lean) |
 | FamilyThroughPoint | 1 | [CoefficientRings/DivisibilityByNorm](DivisibilityByNorm.lean) → [FamilyThroughPoint/FiniteOrderCharacters](../FamilyThroughPoint/FiniteOrderCharacters.lean) |
 | GaloisRepresentations | 1 | [CoefficientRings/DivisibilityByNorm](DivisibilityByNorm.lean) → [DihedralInduction/InertiaAtSmallPlaces](../../GaloisRepresentations/DihedralInduction/InertiaAtSmallPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

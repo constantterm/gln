@@ -16,17 +16,64 @@ One exit from this directory is [Statements](Statements.lean), imported by [Curv
 
 [FrobeniusRankSpecialisation/Statements](Statements.lean) → [FixedPlaces/PlacesAboveStatements](../../Curves/FixedPlaces/PlacesAboveStatements.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `regularOffPlace_and_hasPoleOrderAt_of_poleEx`
 
-~~~lean
-noncomputable def evalPolyAtPlaceValues (M : FilteredFunctionFieldFamily) {r Mn : ℕ} (Y : Fin Mn → M.AA) (Fq : MvPolynomial (Fin r × Fin Mn) M.DX)
-~~~
+In this directory, [FrobeniusRankSpecialisation.ConstantFunctions](ConstantFunctions.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatrixRankBaseChange.lean](MatrixRankBaseChange.lean#L7) at line 7
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
 
-~~~lean
-theorem rank_map_field {K L ι : Type*} [Field K] [Field L] [Fintype ι] [DecidableEq ι] (φ : K →+* L)
-~~~
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace L )$
+
+- $\lbrace c : \mathsf{HPlace} \thinspace k \thinspace L \rbrace$
+
+- $\lbrace j : \mathbb{N} \rbrace$
+
+- $\lbrace f : L \rbrace$
+
+- $( h : \mathsf{PoleEx} \thinspace c \thinspace j \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `regularOffPlace`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace c \land f \ne 0 \land \mathsf{HasPoleOrderAt} \thinspace c \thinspace f \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem regularOffPlace_and_hasPoleOrderAt_of_poleEx
+    [IsAlgClosed k]
+    (hF : IsFunField k L)
+    {c : HPlace k L}
+    {j : ℕ}
+    {f : L}
+    (h : PoleEx c j f) :
+    f ∈ regularOffPlace c ∧ f ≠ 0 ∧ HasPoleOrderAt c f j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ConstantFunctions"]
+    m2["OrderReduction"]
+    m3["GenericFibreCount"]
+    m4["SingleCurve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusRankSpecialisation.Statements](Statements.lean) · [FrobeniusRankSpecialisation.ConstantFunctions](ConstantFunctions.lean) · [PoleOrders.OrderReduction](../../Curves/PoleOrders/OrderReduction.lean) · [SeparatingFunctionFibres.GenericFibreCount](../../Curves/SeparatingFunctionFibres/GenericFibreCount.lean) · [FrobeniusRankSpecialisation.SingleCurve](SingleCurve.lean)
 
 ## Files here
 
@@ -61,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 2 | [FrobeniusRankSpecialisation/Statements](Statements.lean) → [FixedPlaces/PlacesAboveStatements](../../Curves/FixedPlaces/PlacesAboveStatements.lean) |
 | TraceFormula | 1 | [FrobeniusRankSpecialisation/MatrixRankBaseChange](MatrixRankBaseChange.lean) → [HeckeRelations/Rotation](../../TraceFormula/HeckeRelations/Rotation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

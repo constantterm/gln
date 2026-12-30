@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [AlmostInvariantSmall/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `restrictScaledAtY_one`
 
-~~~lean
-theorem almostInvariantSmall_holds (p : ℕ) [Fact p.Prime] : AlmostInvariantFunctionsSmall p := by
-~~~
+In this directory, [AlmostInvariantSmall.Specialisation](Specialisation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormGap.lean](NormGap.lean#L83) at line 83
+- $( \mathsf{cs} \thinspace \mathsf{y0} : K )$
 
-~~~lean
-theorem exists_norm_gap_above_expConvergenceRadius : ∃ X0 : ℝ, expConvergenceRadius p < X0 ∧ ∀ n a, ¬ D.InLevelSublattice n a → X0 ≤ D.r n * ‖D.β a‖ := by
-~~~
+Here $\mathbf{N1}$ denotes `restrictScaledAtY`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{cs} \thinspace \mathsf{y0} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem restrictScaledAtY_one
+    (cs y0 : K) :
+    restrictScaledAtY cs y0 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubfield<br/>Coefficients"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.AlmostInvariantSmall.Specialisation"]
+    m2["GenericPoint"]
+    m3["All"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.AlmostInvariantSmall.Specialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlmostInvariantSmall.ClosedSubfieldCoefficients](ClosedSubfieldCoefficients.lean) · [AlmostInvariantSmall.Specialisation](Specialisation.lean) · [AlmostInvariantSmall.GenericPoint](GenericPoint.lean) · [ConstantClasses.All](../All.lean) · [AlmostInvariantSmall.Main](Main.lean) · [AlmostInvariantSmall.Specialisation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/AlmostInvariantSmall/Specialisation.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 3 | [AlmostInvariantSmall/Main](Main.lean) → [AlmostInvariantSmall/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/AlmostInvariantSmall/Main.lean) |
 | Nonpersistence | 1 | [AlmostInvariantSmall/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

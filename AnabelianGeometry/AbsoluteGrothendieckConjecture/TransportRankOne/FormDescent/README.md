@@ -16,17 +16,57 @@ One exit from this directory is [Descent](Descent.lean), imported by [AbsoluteGr
 
 [FormDescent/Descent](Descent.lean) → [TransportRankOne/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L10) at line 10
+## Statement of `h2_form_sub`
 
-~~~lean
-theorem h2_Desc (hEx : GenusZeroDataExist p) : weightFormsDescend p := by
-~~~
+In this directory, [FormDescent.PullbackOfForm](PullbackOfForm.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensectionsInKernel.lean](EigensectionsInKernel.lean#L10) at line 10
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eigensectionMemKerOnTranslate_holds (hEx : GenusZeroDataExist p) (hFun : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (hCL : ClassesOfPoint p)
-~~~
+- $( c : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace c \thinspace ( a - b ) = \mathsf{form} \thinspace c \thinspace a - \mathsf{form} \thinspace c \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h2_form_sub
+    {h : ℕ}
+    (c : Fin h → ℂ_[p])
+    (a b : Fin h → ℤ_[p]) :
+    form c (a - b) = form c a - form c b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossCoefficients"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.FormDescent.PullbackOfForm"]
+    m2["IndependenceFromDescent"]
+    m3["WeightForms"]
+    m4["IntertwiningActions"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.FormDescent.PullbackOfForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChange.CrossCoefficients](../../OpenGroupSplitting/BaseChange/CrossCoefficients.lean) · [FormDescent.PullbackOfForm](PullbackOfForm.lean) · [HeisenbergCoverOperators.IndependenceFromDescent](../HeisenbergCoverOperators/IndependenceFromDescent.lean) · [BaseChange.WeightForms](../../OpenGroupSplitting/BaseChange/WeightForms.lean) · [FormDescent.IntertwiningActions](IntertwiningActions.lean) · [FormDescent.PullbackOfForm](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/FormDescent/PullbackOfForm.lean)
 
 ## Files here
 
@@ -62,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 6 | [FormDescent/Descent](Descent.lean) → [FormDescent/Descent](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TransportRankOne/FormDescent/Descent.lean) |
 | Main.lean | 2 | [FormDescent/Descent](Descent.lean) → [TransportRankOne/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

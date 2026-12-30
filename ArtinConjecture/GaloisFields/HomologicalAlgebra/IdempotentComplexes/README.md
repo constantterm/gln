@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Ordinar
 
 [IdempotentComplexes/Main](Main.lean) → [OrdinaryComparison/LevelZeroGluing](../../Families/OrdinaryComparison/LevelZeroGluing.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `mem_bd_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.core_holds : ArtinGalois.Fam.Core := ArtinGaloisProofs.IdempotentComplexCone.core_main
-~~~
+In this directory, [IdempotentComplexes.Boundaries](Boundaries.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boundaries.lean](Boundaries.lean#L146) at line 146
+- $( x : \mathsf{Fin} \thinspace ( \mathsf{rankAtPoint} \thinspace 0 ) \to R )$
 
-~~~lean
-theorem mem_bd_succ (n : ℕ) (x : Fin (rankAtPoint (n + 1)) → R) : x ∈ Bd dY (n + 1) ↔ ∃ v, dY n *ᵥ v = x := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{Bd} \thinspace \mathsf{dY} \thinspace 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bd_zero
+    (x : Fin (rankAtPoint 0) → R) :
+    x ∈ Bd dY 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomotopyInverse"]
+    m1["Boundaries"]
+    m2["HomotopyInverseMatrices"]
+    m3["HomotopyEndomorphismRing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[IdempotentComplexes.HomotopyInverse](HomotopyInverse.lean) · [IdempotentComplexes.Boundaries](Boundaries.lean) · [IdempotentComplexes.HomotopyInverseMatrices](HomotopyInverseMatrices.lean) · [FiniteModel.HomotopyEndomorphismRing](../../Families/FiniteModel/HomotopyEndomorphismRing.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 4 | [IdempotentComplexes/Main](Main.lean) → [OrdinaryComparison/LevelZeroGluing](../../Families/OrdinaryComparison/LevelZeroGluing.lean) |
 | SolubleLayers | 1 | [IdempotentComplexes/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

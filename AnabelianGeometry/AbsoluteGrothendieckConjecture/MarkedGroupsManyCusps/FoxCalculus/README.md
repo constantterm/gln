@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [FoxCalculus/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `foxCharacter_cusp_eq_one`
 
-~~~lean
-theorem existsFoxData_holds : ExistsFoxData p := existsFoxData_of_surfaceGeneratorsFreeBasis p (AbsoluteGrothendieck.MagnusFoxCusps.ExistsTypeProjector.surface_generators_free_basis p)
-~~~
+In this directory, [FoxCalculus.CuspVariablesZero](CuspVariablesZero.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationEigenvector.lean](RelationEigenvector.lean#L86) at line 86
+- $( c : \mathsf{Fin} \thinspace m )$
 
-~~~lean
-theorem foxMatrix_mulVec_relation_eigenvector (hAct : isJointlyContinuousAction p H0 V ρ) (hMk : Marked p ρ x) (hM : MarkSys p α β x)
-~~~
+The conclusion is
+
+$$
+f \theta k \thinspace p \thinspace \mathsf{hg} \thinspace ( \mathsf{bs} \thinspace \alpha \thinspace \beta \thinspace x \thinspace ( \mathsf{cu} \thinspace g \thinspace c ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem foxCharacter_cusp_eq_one
+    (c : Fin m) :
+    fθk p hg (bs α β x (cu g c)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspEvaluationHom"]
+    m1["CuspVariablesZero"]
+    m2["PadicPowerDerivative"]
+    m3["CuspColumns"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FoxCalculus.CuspEvaluationHom](CuspEvaluationHom.lean) · [FoxCalculus.CuspVariablesZero](CuspVariablesZero.lean) · [FoxCalculus.PadicPowerDerivative](PadicPowerDerivative.lean) · [FoxCalculus.CuspColumns](CuspColumns.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [FoxCalculus/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | AtEveryPrime | 1 | [FoxCalculus/Main](Main.lean) → [FoxCalculus/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/FoxCalculus/Main.lean) |
 | InnerNilpotentPart | 1 | [FoxCalculus/RelationEigenvector](RelationEigenvector.lean) → [RankBound/FoxDataExistence](../../InnerNilpotentPart/RankBound/FoxDataExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

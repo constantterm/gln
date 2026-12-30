@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [SmoothCurveN
 
 [TowerForms/Part02](Part02.lean) → [Assembly/TowerEmbedding](../Assembly/TowerEmbedding.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L816) at line 816
+## Statement of `_root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.mem_conjBarePretower_D_iff`
 
-~~~lean
-theorem key1 (h : TowerFormsPoints.In p) : KeyBranchesThroughOneClass p :=
-~~~
+In this directory, [TowerForms.Part01](Part01.lean#L328) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L198) at line 198
+- $( d : X . F )$
 
-~~~lean
-theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.act_form_ratio (hGal : CrossedProductTowers.GaloisTheoryStatement p) (hOm : AbsoluteGrothendieck.SmoothCurveNoNode.ConnectingDifferentialPropertie…
-~~~
+Here $\mathbf{N1}$ denotes `conjBarePretower`.
+
+The conclusion is
+
+$$
+d \in ( \mathbf{N1} \thinspace T . \mathsf{toPre0} \thinspace f ) . D \leftrightarrow ( \mathsf{omK} \thinspace A \thinspace f ) . \mathsf{symm} \thinspace d \in T . D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.mem_conjBarePretower_D_iff
+    (d : X.F) :
+    d ∈ (conjBarePretower T.toPre0 f).D ↔ (omK A f).symm d ∈ T.D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part01"]
+    m2["Defs"]
+    m3["Main"]
+    m4["Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TowerForms.Part01](Part01.lean) · [SmoothCurveNoNode.Defs](../Defs.lean) · [GaloisTheoryOfTower.Main](../../TowersAndLogarithmicForms/GaloisTheoryOfTower/Main.lean) · [TowerForms.Part02](Part02.lean) · [TowerForms.Part03](Part03.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [TowerForms/Part02](Part02.lean) → [TowerForms/Part02](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SmoothCurveNoNode/TowerForms/Part02.lean) |
 | Assembly | 2 | [TowerForms/Part02](Part02.lean) → [Assembly/TowerEmbedding](../Assembly/TowerEmbedding.lean) |
 | IndependentForms | 1 | [TowerForms/Part02](Part02.lean) → [IndependentForms/Main](../IndependentForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [StrongMultiplicityOne](StrongMultiplicityOne.le
 
 [WeakBaseChange/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [Descent/CyclicDescent](../../../AllFields/EveryField/Automorphy/Descent/CyclicDescent.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StrongMultiplicityOne.lean](StrongMultiplicityOne.lean#L4) at line 4
+## Statement of `gal_le`
 
-~~~lean
-theorem ArtinGalois.BEnd.strongMultiplicityOne_holds : ArtinGalois.BEnd.StrongMultiplicityOneUnitarySums₂ := by
-~~~
+In this directory, [WeakBaseChange.PlacesAndDegrees](PlacesAndDegrees.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclicBaseChange.lean](CyclicBaseChange.lean#L25) at line 25
+- $\lbrace k \thinspace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.BEnd.inCycBC_holds : ArtinGalois.BEnd.InCycBC := by
-~~~
+- $( \mathsf{hk} : k \le K )$
+
+The conclusion is
+
+$$
+\mathsf{Gal} \thinspace K \le \mathsf{Gal} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_le
+    {k K : Fld}
+    (hk : k ≤ K) :
+    Gal K ≤ Gal k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitarySumParameters"]
+    m1["PlacesAndDegrees"]
+    m2["SmallerField"]
+    m3["CuspFormClasses"]
+    m4["GoodPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeakBaseChange.UnitarySumParameters](UnitarySumParameters.lean) · [WeakBaseChange.PlacesAndDegrees](PlacesAndDegrees.lean) · [GlobalData.SmallerField](../../Statements/GlobalData/SmallerField.lean) · [CyclicDescent.CuspFormClasses](../CyclicDescent/CuspFormClasses.lean) · [WeakBaseChange.GoodPlace](GoodPlace.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [WeakBaseChange/CyclicAutomorphicInduction](CyclicAutomorphicInduction.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | Families | 2 | [WeakBaseChange/GoodPlace](GoodPlace.lean) → [FrobeniusRoots/Tempered](../../Families/FrobeniusRoots/Tempered.lean) |
 | Assembly | 1 | [WeakBaseChange/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [HidaFamilies/FromHypotheses](../../Assembly/HidaFamilies/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

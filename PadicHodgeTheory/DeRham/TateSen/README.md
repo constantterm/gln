@@ -16,17 +16,49 @@ One exit from this directory is [IntervalConditions](IntervalConditions.lean), i
 
 [TateSen/IntervalConditions](IntervalConditions.lean) → [HodgeTateWeights/SenFontaineTheory](../../../Reciprocity/AllWeights/PadicHodgeTheory/HodgeTateWeights/SenFontaineTheory.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntervalConditions.lean](IntervalConditions.lean#L179) at line 179
+## Statement of `Lam_le_succ`
 
-~~~lean
-theorem exists_overconvergent (cont : Continuous ρ) : ∃ (n : ℕ) (Y Q : Matrix d d (ExtendedRobbaInterval p)), Q * Y = 1 ∧
-~~~
+In this directory, [TateSen.IntegralOverconvergence](IntegralOverconvergence.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntervalLevels.lean](IntervalLevels.lean#L209) at line 209
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_solve {γ : PadicAbsoluteGaloisGroup₃ p} {k N i : ℕ} (hγ : ‖cyclotomicCharSubOne γ‖ = 𝐪 ^ k) (two : 2 ≤ k) (le : k + 1 ≤ N)
-~~~
+The conclusion is
+
+$$
+\mathsf{Lam} \thinspace p \thinspace ( n + 1 ) \le \mathsf{Lam} \thinspace p \thinspace ( n + 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lam_le_succ
+    (n : ℕ) :
+    Lam p (n + 1) ≤ Lam p (n + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntervalConditions"]
+    m1["IntegralOverconvergence"]
+    m2["IntegralConditions"]
+    m3["IntegralRing"]
+    m4["FrobeniusTransport"]
+    m5["BasisExpansion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateSen.IntervalConditions](IntervalConditions.lean) · [TateSen.IntegralOverconvergence](IntegralOverconvergence.lean) · [TateSen.IntegralConditions](IntegralConditions.lean) · [Invariants.IntegralRing](../Invariants/IntegralRing.lean) · [LocallyAnalytic.FrobeniusTransport](../LocallyAnalytic/FrobeniusTransport.lean) · [LocallyAnalytic.BasisExpansion](../LocallyAnalytic/BasisExpansion.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Invariants | 2 | [TateSen/Matrices](Matrices.lean) → [Invariants/Hilbert90](../Invariants/Hilbert90.lean) |
 | Reciprocity | 2 | [TateSen/IntervalConditions](IntervalConditions.lean) → [HodgeTateWeights/SenFontaineTheory](../../../Reciprocity/AllWeights/PadicHodgeTheory/HodgeTateWeights/SenFontaineTheory.lean) |
 | PeriodRings | 1 | [TateSen/IntervalConditions](IntervalConditions.lean) → [PeriodRings/WeightsNontrivial](../PeriodRings/WeightsNontrivial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

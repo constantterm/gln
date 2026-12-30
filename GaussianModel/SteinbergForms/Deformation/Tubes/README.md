@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Deformation/Sect
 
 [Tubes/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `mem_img`
 
-~~~lean
-theorem Tubes.exists_deformation (E : Tubes block q φ log Lifts) (u : IsUnit (jacobian log)) (R : ℕ) (H : ℝ) :
-~~~
+In this directory, [Tubes.Configurations](Configurations.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialCount.lean](MonomialCount.lean#L91) at line 91
+- $\lbrace y \rbrace$
 
-~~~lean
-theorem tendsto_card_low_div {a : ℝ} (p : 0 < a) (c : ℝ) : Tendsto (fun t => ((low w (a * t + c)).card / (low w t).card : ℝ)) atTop (𝓝 (a ^ card ι)) := by
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{img} \thinspace \rho \thinspace X \leftrightarrow \exists x \in X , ( x , y ) \in \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_img
+    {y} :
+    y ∈ img ρ X ↔ ∃ x ∈ X, (x, y) ∈ ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthBounds"]
+    m1["Configurations"]
+    m2["ConfigurationSequences"]
+    m3["Comparison"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Tubes.LengthBounds](LengthBounds.lean) · [Tubes.Configurations](Configurations.lean) · [Tubes.ConfigurationSequences](ConfigurationSequences.lean) · [Tubes.Comparison](Comparison.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sections | 3 | [Tubes/Main](Main.lean) → [Sections/Main](../Sections/Main.lean) |
 | Definite | 1 | [Tubes/Main](Main.lean) → [Deformation/TubeComparison](../../Definite/WangSpecialCase/Deformation/TubeComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

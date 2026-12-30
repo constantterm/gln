@@ -16,17 +16,45 @@ One exit from this directory is [GenericPoints/SpecialPoints](GenericPoints/Spec
 
 [GenericPoints/SpecialPoints](GenericPoints/SpecialPoints.lean) → [LanglandsGroupIsogeny/WeilTotallyComplexCharacters](../../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LanglandsGroupIsogeny/WeilTotallyComplexCharacters.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericPoints/SpecialPoints.lean](GenericPoints/SpecialPoints.lean#L67) at line 67
+## Statement of `exists_cellFits`
 
-~~~lean
-theorem Weil.exists_real_moves (x : Special) (s) :
-~~~
+In this subtree, [CellClass.Main](CellClass/Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $( C : \mathbb{R} )$
 
-~~~lean
-theorem Flow.Pointed.exists_packings {Φ : A.Flow} (h : Φ.Pointed) : ∃ (I : Type) (𝒰 : Ultrafilter I) (B : A.Over),
-~~~
+The conclusion is
+
+$$
+\exists T , v . \mathsf{CellFits} \thinspace T \thinspace x \thinspace \zeta \thinspace 1 \land C \le T . \mathsf{width}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cellFits
+    (C : ℝ) :
+    ∃ T, v.CellFits T x ζ 1 ∧ C ≤ T.width
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyNet"]
+    m1["Main"]
+    m2["Orthogonal"]
+    m3["CellClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CellClass.CauchyNet](CellClass/CauchyNet.lean) · [CellClass.Main](CellClass/Main.lean) · [CellClass.Orthogonal](CellClass/Orthogonal.lean) · [NearlyConstantJets.CellClasses](../../Tower/Boxes/NearlyConstantJets/CellClasses.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Packings/Main](Main.lean) → [RuledSurface/Main](../Main.lean) |
 | RealFlow.lean | 1 | [GenericPoints/SpecialPoints](GenericPoints/SpecialPoints.lean) → [RuledSurface/RealFlow](../RealFlow.lean) |
 | Tower | 1 | [CellClass/Main](CellClass/Main.lean) → [NearlyConstantJets/CellClasses](../../Tower/Boxes/NearlyConstantJets/CellClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

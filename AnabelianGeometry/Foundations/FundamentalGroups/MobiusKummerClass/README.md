@@ -16,17 +16,56 @@ One exit from this directory is [PlacesAboveFinite](PlacesAboveFinite.lean), imp
 
 [MobiusKummerClass/PlacesAboveFinite](PlacesAboveFinite.lean) → [FrobeniusTwists/PlacesInExtension](../../Curves/FrobeniusTwists/PlacesInExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesAboveFinite.lean](PlacesAboveFinite.lean#L50) at line 50
+## Statement of `val_lt_one_iff`
 
-~~~lean
-theorem finite_places_above : PadicSections.G.ValuationRingsAboveFinsetFinite := by
-~~~
+In this directory, [MobiusKummerClass.Lemmas](Lemmas.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def CompatibleConstantMapExists : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( w : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_lt_one_iff
+    {K : Type}
+    [Field K]
+    (w : ValuationSubring K)
+    (x : K) :
+    w.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Lemmas"]
+    m2["InertiaTransport"]
+    m3["CyclicExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MobiusKummerClass.Statements](Statements.lean) · [MobiusKummerClass.Lemmas](Lemmas.lean) · [MobiusKummerClass.InertiaTransport](InertiaTransport.lean) · [LinearFactorRoots.CyclicExtension](../../FieldTheory/LinearFactorRoots/CyclicExtension.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [MobiusKummerClass/PlacesAboveFinite](PlacesAboveFinite.lean) → [FrobeniusTwists/PlacesInExtension](../../Curves/FrobeniusTwists/PlacesInExtension.lean) |
 | FrattiniOpenness | 1 | [MobiusKummerClass/PlacesAboveFinite](PlacesAboveFinite.lean) → [FrattiniOpenness/FixedField](../FrattiniOpenness/FixedField.lean) |
 | GaloisRepresentations | 1 | [MobiusKummerClass/PlacesAboveFinite](PlacesAboveFinite.lean) → [UnitRootPart/VirtualFormOpenSubgroup](../../GaloisRepresentations/UnitRootPart/VirtualFormOpenSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [PartialFractions](PartialFractions.lean), impor
 
 [Substitution/PartialFractions](PartialFractions.lean) → [Spectral/Substitution](../Substitution.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PartialFractions.lean](PartialFractions.lean#L82) at line 82
+## Statement of `nonneg`
 
-~~~lean
-theorem PFun.Near.approx_of_coprime_congruences {ι : Type} (S : Finset ι) {q : ι → ℕ} (hq : ∀ i ∈ S, 0 < q i)
-~~~
+In this directory, [Substitution.Approximants](Approximants.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L72) at line 72
+- $( H : F . \mathsf{Near} \thinspace x \thinspace y \thinspace \theta \thinspace \delta \thinspace h \thinspace s )$
 
-~~~lean
-theorem of_approxMod1 {S : (∀ v, U v) → ℚ} {acc : ℝ} {J : ℕ} (hS : ApproxMod1 θ acc J S x)
-~~~
+The conclusion is
+
+$$
+0 \le s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nonneg
+    (H : F.Near x y θ δ h s) :
+    0 ≤ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacedFunctional"]
+    m1["Approximants"]
+    m2["PartialFractions"]
+    m3["Powers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Spectral.PlacedFunctional](../PlacedFunctional.lean) · [Substitution.Approximants](Approximants.lean) · [Substitution.PartialFractions](PartialFractions.lean) · [Substitution.Powers](Powers.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Substitution.lean | 2 | [Substitution/PartialFractions](PartialFractions.lean) → [Spectral/Substitution](../Substitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

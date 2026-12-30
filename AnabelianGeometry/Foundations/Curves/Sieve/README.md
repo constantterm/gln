@@ -16,11 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [LFunctions/Gau
 
 [Sieve/Basic](Basic.lean) → [GaussSums/InverseProduct](../../LFunctions/GaussSums/InverseProduct.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L83) at line 83
+## Statement of `divisor_deg_add₇`
 
-~~~lean
-theorem finsetDivisor_apply (T : Finset (B.HPlace ka K)) (V : B.HPlace ka K) :
-~~~
+In this directory, [Sieve.Basic](Basic.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( D \thinspace E : B . \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K )$
+
+The conclusion is
+
+$$
+( D + E ) . \mathsf{deg} = D . \mathsf{deg} + E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₇
+    (D E : B.HDiv ka K) :
+    (D + E).deg = D.deg + E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentExpansion"]
+    m1["Basic"]
+    m2["Statement"]
+    m3["InverseProduct"]
+    m4["FunctionExistence"]
+    m5["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [Sieve.Basic](Basic.lean) · [WhittakerSums.Statement](../../AutomorphicForms/WhittakerSums/Statement.lean) · [GaussSums.InverseProduct](../../LFunctions/GaussSums/InverseProduct.lean) · [Divisors.FunctionExistence](../Divisors/FunctionExistence.lean) · [ZeroDivisorDegree.LowerBound](../ZeroDivisorDegree/LowerBound.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 1 | [Sieve/Basic](Basic.lean) → [GaussSums/InverseProduct](../../LFunctions/GaussSums/InverseProduct.lean) |
 | TraceFormula | 1 | [Sieve/Basic](Basic.lean) → [ModuleCounting/DegreeOfRationalElements](../../TraceFormula/ModuleCounting/DegreeOfRationalElements.lean) |
 | ZeroDivisorDegree | 1 | [Sieve/Basic](Basic.lean) → [ZeroDivisorDegree/LowerBound](../ZeroDivisorDegree/LowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

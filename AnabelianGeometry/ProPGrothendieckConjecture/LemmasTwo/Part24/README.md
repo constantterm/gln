@@ -16,17 +16,46 @@ One exit from this directory is [Part05](Part05.lean), imported by [LemmasTwo/Pa
 
 [Part24/Part05](Part05.lean) → [Part24/Part05](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part24/Part05.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L26) at line 26
+## Statement of `zC_injective₃`
 
-~~~lean
-theorem eventually_eq_cyclotomicChar_pow_of_closed {E : Type} [Group E] [TopologicalSpace E] [Pf E] {j : Y.Q →* E} {κ : E →* MulAut Y.Q} {r : E →* padicAbsGaloisGroup p} (ax : IsFiniteIndexLocalAction j…
-~~~
+In this directory, [Part24.Part05](Part05.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L123) at line 123
+The conclusion is
 
-~~~lean
-theorem xa_of (ar : MeasureValuedCocycles.CyclotomicArithmeticCondition) : EtaNormClaim := by
-~~~
+$$
+\mathsf{Injective} \thinspace ( \mathsf{zC} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zC_injective₃ :
+    Injective (zC p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part10"]
+    m1["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.LemmasTwo.Part24.Part05"]
+    m2["ExactCase"]
+    m3["MaximalCyclicOrbits"]
+    m4["AtEveryPrime.ProPGrothendieck<br/>Conjecture.LemmasTwo.Part24.Part05"]
+    m5["Cyclotomic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Part10](../Statements/Part10.lean) · [Part24.Part05](Part05.lean) · [InertiaAndFiniteOrbits.ExactCase](../../MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) · [InertiaAndFiniteOrbits.MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) · [Part24.Part05](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part24/Part05.lean) · [Weights.Cyclotomic](../../../ProPReciprocityLaw/Eigenforms/Weights/Cyclotomic.lean)
 
 ## Subdirectories
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [Part24/Part03](Part03.lean) → [Part24/Part03](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part24/Part03.lean) |
 | Part23 | 2 | [Lemmas/Part01](Lemmas/Part01.lean) → [Part23/Part14](../Part23/Part14.lean) |
 | ProPReciprocityLaw | 2 | [Part24/Part05](Part05.lean) → [Weights/Cyclotomic](../../../ProPReciprocityLaw/Eigenforms/Weights/Cyclotomic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

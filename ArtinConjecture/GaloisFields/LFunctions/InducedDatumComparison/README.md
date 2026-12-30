@@ -16,17 +16,48 @@ One exit from this directory is [TwistExistence](TwistExistence.lean), imported 
 
 [InducedDatumComparison/TwistExistence](TwistExistence.lean) → [LocalTheory/TwistExistence](../../Assembly/LocalTheory/TwistExistence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistExistence.lean](TwistExistence.lean#L232) at line 232
+## Statement of `Z_swap`
 
-~~~lean
-theorem sig_step (k k' L K : Fld) [NumberField k] [IsCMField k] [NumberField K] [NumberField L]
-~~~
+In this directory, [InducedDatumComparison.LandauConvergence](LandauConvergence.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $\lbrace a \thinspace b : \mathsf{Dat} \thinspace F \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.inducedEqOfPairZeroReduction_holds : ArtinGalois.EN.InducedEqOfPairZeroReduction := by
-~~~
+- $( z : \mathbb{C} )$
+
+The conclusion is
+
+$$
+Z \thinspace b \thinspace a \thinspace z = \mathsf{conj} \thinspace ( Z \thinspace a \thinspace b \thinspace ( \mathsf{conj} \thinspace z ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Z_swap
+    {a b : Dat F}
+    (z : ℂ) :
+    Z b a z = conj (Z a b (conj z))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["LandauConvergence"]
+    m2["ProjectionFormula"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [InducedDatumComparison.LandauConvergence](LandauConvergence.lean) · [InductionAdjunction.ProjectionFormula](../InductionAdjunction/ProjectionFormula.lean) · [InducedDatumComparison.Main](Main.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [InducedDatumComparison/UnramifiedTwists](UnramifiedTwists.lean) → [GlobalIdentification/SatakeEquality](../../AutomorphicForms/GlobalIdentification/SatakeEquality.lean) |
 | HeckeAlgebras | 1 | [InducedDatumComparison/NormCharacters](NormCharacters.lean) → [SmallOperators/CharacterTwists](../../HeckeAlgebras/SmallOperators/CharacterTwists.lean) |
 | StripBounds | 1 | [InducedDatumComparison/SummableOffBadPlaces](SummableOffBadPlaces.lean) → [StripBounds/SeriesBound](../StripBounds/SeriesBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

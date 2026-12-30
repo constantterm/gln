@@ -16,17 +16,53 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [Existence/Construction](Construction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L81) at line 81
+## Statement of `shiftList_congr`
 
-~~~lean
-theorem main : InducedSpaceStability → SmoothNormPolynomialGrowth → ExponentListShiftRules → St_ext → JacquetFunctionalDecay → LoweringOperatorIterate → FirstRowIntegralConvergence → St_stab → ExistsExt…
-~~~
+In this directory, [Existence.Holomorphy](Holomorphy.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuationUnique.lean](ContinuationUnique.lean#L47) at line 47
+- $( X \thinspace Y : \mathsf{List} \thinspace \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : SmoothNormPolynomialGrowth → ExponentListShiftRules → St_flat → ArchimedeanRankinSelberg.JacquetIntegralConvergenceBound → JacquetFunctionalUniqueness₂ := by
-~~~
+- $( h : \forall i \lt n , X . \mathsf{getD} \thinspace i \thinspace 0 = Y . \mathsf{getD} \thinspace i \thinspace 0 )$
+
+- $( z : \mathsf{Fin} \thinspace n \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{auxiliaryItem}_{4} \thinspace X \thinspace z = \mathsf{auxiliaryItem}_{4} \thinspace Y \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma shiftList_congr
+    (X Y : List CharacterEntry)
+    (h : ∀ i < n, X.getD i 0 = Y.getD i 0)
+    (z : Fin n → ℂ) :
+    auxiliaryItem₄ X z = auxiliaryItem₄ Y z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductiveStep"]
+    m1["Holomorphy"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["SmoothExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JacquetFunctionals.InductiveStep](../../../JacquetFunctionals/InductiveStep.lean) · [Existence.Holomorphy](Holomorphy.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Preliminaries.SmoothExtension](../Preliminaries/SmoothExtension.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 8 | [Existence/Construction](Construction.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | UnipotentCoordinates | 1 | [Existence/IntegralFormula](IntegralFormula.lean) → [UnipotentCoordinates/Lemmas](../UnipotentCoordinates/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

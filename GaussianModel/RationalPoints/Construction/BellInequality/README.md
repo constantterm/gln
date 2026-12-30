@@ -16,17 +16,47 @@ One exit from this directory is [GradedSheaves/Grading/Main](GradedSheaves/Gradi
 
 [Grading/Main](GradedSheaves/Grading/Main.lean) → [Construction/Main](../Main.lean) → [RationalPoints/Main](../../Main.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GradedSheaves/Grading/Main.lean](GradedSheaves/Grading/Main.lean#L40) at line 40
+## Statement of `notMem_rest`
 
-~~~lean
-theorem Link.exists_graded {R₀ : W₀.Marked k 𝒰} {R : W.Marked k 𝒰} {x v e} (D : Link R₀ R x v e) (framed : D.Framed 𝒰) {y₀ : FlatSheafReading Unit R₀.sheaf}
-~~~
+In this directory, [BellInequality.CellRanks](CellRanks.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedSheaves/Labels/Main.lean](GradedSheaves/Labels/Main.lean#L40) at line 40
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem Splits.framed : h.degeneration.Framed (hyperfilter ℕ) :=
-~~~
+The conclusion is
+
+$$
+g \notin C . \mathsf{rest} \leftrightarrow \exists r \in C . \mathsf{names} , g \in C . \mathsf{cell} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem notMem_rest
+    {g} :
+    g ∉ C.rest ↔ ∃ r ∈ C.names, g ∈ C.cell r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CellRanks"]
+    m2["NegligiblePieces"]
+    m3["Degeneration"]
+    m4["OneSheaf"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BellInequality.Defs](Defs.lean) · [BellInequality.CellRanks](CellRanks.lean) · [BellInequality.NegligiblePieces](NegligiblePieces.lean) · [Stages.Degeneration](../Transport/Stages/Degeneration.lean) · [BellInequality.OneSheaf](OneSheaf.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Grading/Main](GradedSheaves/Grading/Main.lean) → [Construction/Main](../Main.lean) |
 | Transport | 2 | [GradedSheaves/FactorTests](GradedSheaves/FactorTests.lean) → [Transport/Testability](../Transport/Testability.lean) |
 | Isotropic | 1 | [GradedSheaves/Defs](GradedSheaves/Defs.lean) → [Powers/BellProperty](../../Isotropic/Powers/BellProperty.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

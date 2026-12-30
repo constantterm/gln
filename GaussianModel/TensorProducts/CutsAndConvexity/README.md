@@ -16,17 +16,52 @@ One exit from this directory is [Rules](Rules.lean), imported by [Cycles/Tube/Ex
 
 [CutsAndConvexity/Rules](Rules.lean) → [Tube/ExactCut](../Cycles/Tube/ExactCut.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `le_ageOf_iff`
 
-~~~lean
-structure Close (N : ℕ) (ε : ℝ) (u v : Fin n → 𝔸) : Prop where
-~~~
+In this directory, [CutsAndConvexity.Points](Points.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedFrames.lean](BoundedFrames.lean#L131) at line 131
+- $( z : u \ne 0 )$
 
-~~~lean
-theorem IsStop.comp (h : IsStop R c Q x) (e : κ → ι) : IsStop (fun k => R (e k)) (fun k => c (e k)) (fun k => Q (e k)) fun k => x (e k) :=
-~~~
+- $( l : t \lt x )$
+
+The conclusion is
+
+$$
+x - t \le \mathsf{ageOf} \thinspace c \thinspace x \thinspace u \leftrightarrow u \in \mathsf{points} \thinspace c \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ageOf_iff
+    (z : u ≠ 0)
+    (l : t < x) :
+    x - t ≤ ageOf c x u ↔ u ∈ points c t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Points"]
+    m2["LatticePackingSums"]
+    m3["LatticeParameters"]
+    m4["BoundedFrames"]
+    m5["RoughFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CutsAndConvexity.Defs](Defs.lean) · [CutsAndConvexity.Points](Points.lean) · [Analysis.LatticePackingSums](../../AllRanks/EntryTimes/Analysis/LatticePackingSums.lean) · [Tubes.LatticeParameters](../../FormsAsCovers/SheafTests/Tubes/LatticeParameters.lean) · [CutsAndConvexity.BoundedFrames](BoundedFrames.lean) · [CutsAndConvexity.RoughFunctions](RoughFunctions.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hodge | 2 | [CutsAndConvexity/Rules](Rules.lean) → [Hodge/Datum](../Hodge/Datum.lean) |
 | Base | 1 | [CutsAndConvexity/Rules](Rules.lean) → [Base/RankOneVertical](../Base/RankOneVertical.lean) |
 | Volume | 1 | [CutsAndConvexity/Points](Points.lean) → [Volume/Tube](../Volume/Tube.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Gaussian](Gaussian.lean), imported by [Ground/P
 
 [WeightLaw/Gaussian](Gaussian.lean) → [Pairing/StepHeight](../../Pairing/StepHeight.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Gaussian.lean](Gaussian.lean#L278) at line 278
+## Statement of `law_eq_law_iff`
 
-~~~lean
-theorem isGaussian_copySum {ι : Type*} [Countable ι] {s : Finset ι} {x : ι → RealFiltration G.Sub}
-~~~
+In this directory, [WeightLaw.Basic](Basic.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fubini.lean](Fubini.lean#L174) at line 174
+- $( y : \mathsf{RealFiltration} \thinspace L^{\prime} )$
 
-~~~lean
-theorem charFun_law_copySum (s : Finset ι) (x : ι → RealFiltration G.Sub) (θ : ℝ) :
-~~~
+The conclusion is
+
+$$
+x . \mathsf{law} = y . \mathsf{law} \leftrightarrow \forall a , \mathsf{val} \thinspace ( x . \mathsf{step} \thinspace a ) = \mathsf{val} \thinspace ( y . \mathsf{step} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem law_eq_law_iff
+    (y : RealFiltration L') :
+    x.law = y.law ↔ ∀ a, val (x.step a) = val (y.step a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Map"]
+    m1["Basic"]
+    m2["Staircase"]
+    m3["JointLaws"]
+    m4["Energy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RealFiltration.Map](../../../../../ForMathlib/ValuedLattice/RealFiltration/Map.lean) · [WeightLaw.Basic](Basic.lean) · [WeightLaw.Staircase](Staircase.lean) · [WeightLaw.JointLaws](JointLaws.lean) · [FirstVariation.Energy](../../../Fibres/FirstVariation/Energy.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 2 | [WeightLaw/Gaussian](Gaussian.lean) → [Pairing/StepHeight](../../Pairing/StepHeight.lean) |
 | Fibres | 1 | [WeightLaw/Basic](Basic.lean) → [FirstVariation/Energy](../../../Fibres/FirstVariation/Energy.lean) |
 | Gaussian | 1 | [WeightLaw/CentralLimit](CentralLimit.lean) → [Ground/StepHeights](../../../Gaussian/Ground/StepHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

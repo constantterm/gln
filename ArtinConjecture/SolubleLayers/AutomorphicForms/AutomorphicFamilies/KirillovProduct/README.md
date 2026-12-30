@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [KirillovProduct/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L35) at line 35
+## Statement of `exists_cen`
 
-~~~lean
-theorem rieszLocalDistributionExistsSplit_holds : ArtinGalois.AutomorphicHeckeAnalysis.RieszLocalDistributionExistence.RieszLocalDistributionExistsSplit := by
-~~~
+In this directory, [KirillovProduct.Global](Global.lean#L49) gives the following theorem. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L118) at line 118
+The conclusion is
 
-~~~lean
-theorem bv (t : Q.x.G (m + 1)) : ∃ a : ℂ, ∀ σ : LocalCorrespondence.Irr Q.x (m + 1), Ok (v := Q.x.v) (σ.Wh Q.D.ψ) → σ.Generic → ∃ W ∈ σ.Wh Q.D.ψ,
-~~~
+$$
+\exists \omega : \mathbb{R} \to \mathsf{Circle} , \forall \varphi \in \pi . 1 , \forall \tau \thinspace g , \varphi \thinspace ( \mathsf{scA} \thinspace ( \mathsf{aI} \thinspace \tau ) \cdot g ) = \omega \thinspace \tau \cdot \varphi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cen :
+    ∃ ω : ℝ → Circle, ∀ φ ∈ π.1, ∀ τ g, φ (scA (aI τ) * g) = ω τ * φ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Global"]
+    m2["RankinSelberg.Main"]
+    m3["Whittaker"]
+    m4["KirillovProduct.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KirillovProduct.Defs](Defs.lean) · [KirillovProduct.Global](Global.lean) · [RankinSelberg.Main](../../../../../Functoriality/SmallRank/LFunctions/RankinSelberg/Main.lean) · [Periods.Whittaker](../../RankinSelberg/Periods/Whittaker.lean) · [KirillovProduct.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankinSelberg | 6 | [KirillovProduct/Local](Local.lean) → [Unramified/PeriodLinearity](../../RankinSelberg/Unramified/PeriodLinearity.lean) |
 | LinearMethod | 1 | [KirillovProduct/Main](Main.lean) → [Assembly/Part01](../../../LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

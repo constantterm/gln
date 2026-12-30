@@ -16,17 +16,47 @@ One exit from this directory is [InverseGammaBound](InverseGammaBound.lean), imp
 
 [GammaFactors/InverseGammaBound](InverseGammaBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InverseGammaBound.lean](InverseGammaBound.lean#L93) at line 93
+## Statement of `Q1`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanWhittakerIntegrals.InvGammaStripBound := by
-~~~
+In this directory, [GammaFactors.Reflection](Reflection.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientBound.lean](QuotientBound.lean#L11) at line 11
+- $( p : \mathbb{C} )$
 
-~~~lean
-theorem main : GammaQuotientPolynomialGrowth := by
-~~~
+The conclusion is
+
+$$
+\mathsf{gL} \thinspace 1 \thinspace p \cdot \mathsf{gR} \thinspace 0 \thinspace p = \mathsf{cos} \thinspace ( \pi \cdot p / 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Q1
+    (p : ℂ) :
+    gL 1 p * gR 0 p = cos (π * p / 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MellinTransforms"]
+    m1["Reflection"]
+    m2["Assembly"]
+    m3["Entirety"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanWhittakerIntegrals.MellinTransforms](../../../ArchimedeanWhittakerIntegrals/MellinTransforms.lean) · [GammaFactors.Reflection](Reflection.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [MellinTransform.Entirety](../MellinTransform/Entirety.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 5 | [GammaFactors/InverseGammaBound](InverseGammaBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | NumberFields | 2 | [GammaFactors/PolynomialFactorisation](PolynomialFactorisation.lean) → [ParameterConductorBound/ContinuationSizes](../../../NumberFields/LFunctions/ParameterConductorBound/ContinuationSizes.lean) |
 | ArchimedeanConverse | 1 | [GammaFactors/GammaRatioEstimate](GammaRatioEstimate.lean) → [EntireFunctions/Orders](../../ArchimedeanConverse/EntireFunctions/Orders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

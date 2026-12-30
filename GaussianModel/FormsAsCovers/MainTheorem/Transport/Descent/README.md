@@ -16,17 +16,48 @@ One exit from this directory is [FixedFibre](FixedFibre.lean), imported by [Main
 
 [Descent/FixedFibre](FixedFibre.lean) → [Transport/SheafDescent](../SheafDescent.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FixedFibre.lean](FixedFibre.lean#L56) at line 56
+## Statement of `slopes`
 
-~~~lean
-theorem fibred_point (turns : σ.Turns σ.toSlicing ((pencil R L).T 1).obj (π / 12)) (kept : IsKept σ (pencil R L) T) (thick : T N) (b0 : 0 ≤ b)
-~~~
+In this directory, [Descent.TwistedImages](TwistedImages.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericFibres.lean](GenericFibres.lean#L205) at line 205
+- $( v : P . \mathsf{vert} \thinspace \sigma \thinspace N \lt \gamma )$
 
-~~~lean
-theorem fibred (thick : T N) (g0 : ∀ E, 0 ≤ g E) (b : σ.above (-(2 * π / 3)) M) (v : 144 * n * P.vert σ N < γ) : Fibred σ P M N τ g n B γ := by
-~~~
+- $( y : \mathbb{N} )$
+
+The conclusion is
+
+$$
+- ( 3 \cdot \gamma ) \le \rho^{\prime} \thinspace y \land - ( 144 \cdot \gamma ) \le \iota^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slopes
+    (v : P.vert σ N < γ)
+    (y : ℕ) :
+    -(3 * γ) ≤ ρ' y ∧ -(144 * γ) ≤ ι' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeTests"]
+    m1["TwistedImages"]
+    m2["Main"]
+    m3["GenericFibres"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Descent.ConeTests](ConeTests.lean) · [Descent.TwistedImages](TwistedImages.lean) · [Descent.Main](Main.lean) · [Descent.GenericFibres](GenericFibres.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 1 | [Descent/FixedFibre](FixedFibre.lean) → [Boundary/ImagesCokernels](../../Boundary/ImagesCokernels.lean) |
 | Robustness | 1 | [Descent/FixedFibre](FixedFibre.lean) → [Hodge/SlightDivisors](../../Robustness/Hodge/SlightDivisors.lean) |
 | SheafDescent.lean | 1 | [Descent/FixedFibre](FixedFibre.lean) → [Transport/SheafDescent](../SheafDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [H1LowerBound/Main](Main.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `h1_pos`
 
-~~~lean
-theorem ArtinGalois.TateEulerIntegralRep.h1CardLowerBoundAllPrimes_holds : ArtinGalois.TateEulerIntegralRep.H1CardLowerBoundAllPrimes := by
-~~~
+In this directory, [H1LowerBound.Finiteness](Finiteness.lean#L149) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Count.lean](Count.lean#L74) at line 74
+- $( \mathsf{hF} : \mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{FinEuler} \thinspace p )$
 
-~~~lean
-theorem count (hF : ArtinGalois.TateEulerCharacteristic.FinEuler p) (hI : IntRep p H R)
-~~~
+- $( \mathsf{hI} : \mathsf{IntRep} \thinspace p \thinspace H \thinspace R )$
+
+- $( k : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `TateEulerCharacteristic`.
+
+The conclusion is
+
+$$
+0 \lt \mathsf{h1} \thinspace p \thinspace k \thinspace H \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h1_pos
+    (hF : ArtinGalois.TateEulerCharacteristic.FinEuler p)
+    (hI : IntRep p H R)
+    (k : ℕ) :
+    0 < h1 p k H R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralRepresentation"]
+    m1["Finiteness"]
+    m2["ApproximateCoboundary"]
+    m3["CocycleReduction"]
+    m4["InvariantsGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalEulerCharacteristic.IntegralRepresentation](../../Statements/LocalEulerCharacteristic/IntegralRepresentation.lean) · [H1LowerBound.Finiteness](Finiteness.lean) · [H1LowerBound.ApproximateCoboundary](ApproximateCoboundary.lean) · [H1LowerBound.CocycleReduction](CocycleReduction.lean) · [LocalEulerCharacteristic.InvariantsGrowth](../LocalEulerCharacteristic/InvariantsGrowth.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CrystallineLifting | 1 | [H1LowerBound/Main](Main.lean) → [TriangularCrystalline/Tate](../../CrystallineLifting/TriangularCrystalline/Tate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

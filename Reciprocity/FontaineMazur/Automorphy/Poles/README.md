@@ -16,17 +16,49 @@ One exit from this directory is [Induced](Induced.lean), imported by [GaloisRepr
 
 [Poles/Induced](Induced.lean) → [CompatibleSystems/ArtinFormalism](../../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/ArtinFormalism.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Induced.lean](Induced.lean#L116) at line 116
+## Statement of `mem_above`
 
-~~~lean
-theorem exists_avoid (hp : p.Prime) (hN : ¬p ∣ N) (c : Place K → ι → ℂ) (Z : Finset ℂ) (s : ℂ)
-~~~
+In this directory, [Poles.Places](Places.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L72) at line 72
+- $( h : 0 \lt N )$
 
-~~~lean
-theorem exists_smallSums (aux : HasAuxiliaryForms K) (ha : IsUnitary a) (irr : IsIrreducible a) {θ : ℝ} (hθ : 0 < θ)
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{above} \thinspace K \thinspace N \leftrightarrow \mathsf{Divides} \thinspace v \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_above
+    (h : 0 < N) :
+    v ∈ above K N ↔ Divides v N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["Places"]
+    m2["Defs"]
+    m3["Euler"]
+    m4["MeasurablePairing"]
+    m5["Ideals"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [Poles.Places](Places.lean) · [Automorphy.Defs](../Defs.lean) · [Poles.Euler](Euler.lean) · [Eisenstein.MeasurablePairing](../Eisenstein/MeasurablePairing.lean) · [MeanSquare.Ideals](../MeanSquare/Ideals.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [Poles/Induced](Induced.lean) → [Descent/Transfer](../Descent/Transfer.lean) |
 | Eisenstein | 1 | [Poles/Places](Places.lean) → [Eisenstein/MeasurablePairing](../Eisenstein/MeasurablePairing.lean) |
 | HasseWeil | 1 | [Poles/Induced](Induced.lean) → [EulerFactors/Parameter](../HasseWeil/EulerFactors/Parameter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

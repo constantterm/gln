@@ -16,17 +16,56 @@ One exit from this directory is [StableSubspace](StableSubspace.lean), imported 
 
 [CliffordTheory/StableSubspace](StableSubspace.lean) → [RankOne/Determinant](../../GaloisRepresentations/RankOne/Determinant.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableSubspace.lean](StableSubspace.lean#L56) at line 56
+## Statement of `nilpotentNoncentralAbelianNormal_comm_aux`
 
-~~~lean
-theorem fd_of {R : LadicGaloisSystem l B} {M : ℕ} (hM : 1 ≤ M) (h : ∀ g, (R.ρ g).val.det ^ M = 1) : R.HasFiniteDeterminant :=
-~~~
+In this directory, [CliffordTheory.NilpotentAbelianNormal](NilpotentAbelianNormal.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricLimit.lean](GeometricLimit.lean#L94) at line 94
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cen (hF : Deg ka F 1) (R : LadicGaloisSystem l A) (hs : R.Simple) (hf : R.HasFiniteDeterminant) : ∃ n, 1 ≤ n ∧ ∃ (la : PadicAlgCl l) (M : ℕ), 1 ≤ M ∧ la ^ M = 1 ∧
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( S : \mathsf{Set} \thinspace G )$
+
+- $( \mathsf{hS} : \forall a \in S , \forall b \in S , a \cdot b = b \cdot a )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{Subgroup} . \mathsf{closure} \thinspace S , \forall b \in \mathsf{Subgroup} . \mathsf{closure} \thinspace S , a \cdot b = b \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nilpotentNoncentralAbelianNormal_comm_aux
+    {G : Type}
+    [Group G]
+    (S : Set G)
+    (hS : ∀ a ∈ S, ∀ b ∈ S, a * b = b * a) :
+    ∀ a ∈ Subgroup.closure S, ∀ b ∈ Subgroup.closure S, a * b = b * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["NilpotentAbelianNormal"]
+    m2["FromBrauerClifford"]
+    m3["CliffordTheorem"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CliffordTheory.Statements](Statements.lean) · [CliffordTheory.NilpotentAbelianNormal](NilpotentAbelianNormal.lean) · [GreenLifting.FromBrauerClifford](../GreenLifting/FromBrauerClifford.lean) · [CliffordTheory.CliffordTheorem](CliffordTheorem.lean) · [GreenLifting.Main](../GreenLifting/Main.lean)
 
 ## Files here
 
@@ -74,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [CliffordTheory/LisseSystems](LisseSystems.lean) → [UnramifiedCorrespondence/HigherDimensional](../../Assembly/UnramifiedCorrespondence/HigherDimensional.lean) |
 | GaloisRepresentations | 3 | [CliffordTheory/GeometricLimit](GeometricLimit.lean) → [RankOne/Determinant](../../GaloisRepresentations/RankOne/Determinant.lean) |
 | Imprimitivity | 2 | [CliffordTheory/ImprimitivityStatement](ImprimitivityStatement.lean) → [Imprimitivity/Main](../Imprimitivity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

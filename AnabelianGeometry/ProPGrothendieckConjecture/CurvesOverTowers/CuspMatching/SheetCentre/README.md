@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [PadicSeriesOnShe
 
 [SheetCentre/Main](Main.lean) → [GaloisActionOnZeros/NormalSubgroupFixingZero](../../PadicSeriesOnSheets/GaloisActionOnZeros/NormalSubgroupFixingZero.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `MemLp.and`
 
-~~~lean
-theorem sheetCentre_of : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetWeierstrassFactorization ∧ L1 ∧ L2 → LocalExpansionComparison → PointValueNonzeroOnFaithfulPart := by
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L123) at line 123
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_valuation_eq_zpow_pos_of_tendsto_zero (sw : SheetWeierstrassFactorization) (p2 : p ≠ 2) (s : D.IsDiscSheet₂ t V ρ b) (f : B.Finite) (b0 : 0 ∈ B) {y : X.Ω} (m : ∀ s ∈ D.J, s y = y) (y0 : y…
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Places"]
+    m2["FixedPlaces"]
+    m3["HyperplaneOfForms"]
+    m4["Main"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SheetCentre.Places](Places.lean) · [WeightCriterion.FixedPlaces](../../../SurfaceGroupActions/WeightCriterion/FixedPlaces.lean) · [BasePoints.HyperplaneOfForms](../../../HyperbolicCurves/FieldMaps/BasePoints/HyperplaneOfForms.lean) · [SheetCentre.Main](Main.lean) · [SheetValues.Part02](../../PadicSeriesOnSheets/SheetValues/Part02.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSeriesOnSheets | 2 | [SheetCentre/Main](Main.lean) → [GaloisActionOnZeros/NormalSubgroupFixingZero](../../PadicSeriesOnSheets/GaloisActionOnZeros/NormalSubgroupFixingZero.lean) |
 | MainTheorems | 1 | [SheetCentre/Main](Main.lean) → [MainTheorems/Main](../../MainTheorems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

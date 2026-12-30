@@ -16,17 +16,52 @@ One exit from this directory is [DeRhamTypes](DeRhamTypes.lean), imported by [De
 
 [BaseRepresentation/DeRhamTypes](DeRhamTypes.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeRhamTypes.lean](DeRhamTypes.lean#L195) at line 195
+## Statement of `mem_h0`
 
-~~~lean
-theorem rho_spec {n : ℕ} {H : Subgroup (PadicHodge.Γ p)} {V : LRep p n} (hV : IsRepL H V)
-~~~
+In this directory, [BaseRepresentation.DeRhamTypes](DeRhamTypes.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicQuadraticField.lean](CyclotomicQuadraticField.lean#L264) at line 264
+- $( C : \mathsf{Const} \thinspace p )$
 
-~~~lean
-theorem k0_eq : ArtinAllFieldsProofs.CrystallinePath.K0 p = ArtinAllFieldsProofs.CrystallinePath.UnramifiedQuadraticBase C := by
-~~~
+- $( \delta : \mathsf{PadicHodge} . \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+\delta \in \mathsf{H0} \thinspace p \leftrightarrow \delta \thinspace ( C . B . j \thinspace C . B . \mathsf{root} ) = C . B . j \thinspace C . B . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_h0
+    (C : Const p)
+    (δ : PadicHodge.Γ p) :
+    δ ∈ H0 p ↔ δ (C.B.j C.B.root) = C.B.j C.B.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicQuadraticField"]
+    m1["DeRhamTypes"]
+    m2["FramedBlocks"]
+    m3["TorsionLimits"]
+    m4["UniversalRing"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseRepresentation.CyclotomicQuadraticField](CyclotomicQuadraticField.lean) · [BaseRepresentation.DeRhamTypes](DeRhamTypes.lean) · [WeightChange.FramedBlocks](../../../../Reciprocity/RegularWeight/Families/WeightChange/FramedBlocks.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) · [ExactPoleOrder.Defs](../ExactPoleOrder/Defs.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DeformationComponents | 1 | [BaseRepresentation/DeRhamTypes](DeRhamTypes.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
 | ExactPoleOrder | 1 | [BaseRepresentation/DeRhamTypes](DeRhamTypes.lean) → [ExactPoleOrder/Defs](../ExactPoleOrder/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

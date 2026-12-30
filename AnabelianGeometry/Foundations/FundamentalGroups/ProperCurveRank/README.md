@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [ProperCurveRank/Main](Main.lean) → [GenericTower/Eigenvalues](../GenericTower/Eigenvalues.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `unramified_tower_lifting_and_rank_of_kummer`
 
-~~~lean
-theorem unramified_tower_lifting_and_rank_of_kummer (hK : TowerKummerTheory) : UnramifiedTowerLiftingAndRank := by
-~~~
+In this directory, [ProperCurveRank.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HurwitzChain.lean](HurwitzChain.lean#L21) at line 21
+- $( \mathsf{hK} : \mathbf{N1} )$
 
-~~~lean
-theorem unramifiedLayerHurwitz_of_isOpen (hK : TowerKummerTheory) (hT : KummerCoverHurwitzFormula) (S : Set (HPlace k L))
-~~~
+Here $\mathbf{N1}$ denotes `TowerKummerTheory`, $\mathbf{N2}$ denotes `UnramifiedTowerLiftingAndRank`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramified_tower_lifting_and_rank_of_kummer
+    (hK : TowerKummerTheory) :
+    UnramifiedTowerLiftingAndRank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterLifting"]
+    m1["ProperCurveRank.Main"]
+    m2["GeneratorRank"]
+    m3["RankPropertyRestriction"]
+    m4["Eigenvalues"]
+    m5["MarkedGroups.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProperCurveRank.CharacterLifting](CharacterLifting.lean) · [ProperCurveRank.Main](Main.lean) · [ProperCurveRank.GeneratorRank](GeneratorRank.lean) · [MarkedGroups.RankPropertyRestriction](../MarkedGroups/RankPropertyRestriction.lean) · [GenericTower.Eigenvalues](../GenericTower/Eigenvalues.lean) · [MarkedGroups.Main](../MarkedGroups/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericTower | 1 | [ProperCurveRank/Main](Main.lean) → [GenericTower/Eigenvalues](../GenericTower/Eigenvalues.lean) |
 | MarkedGroups | 1 | [ProperCurveRank/Main](Main.lean) → [MarkedGroups/Main](../MarkedGroups/Main.lean) |
 | SpecializationInjective | 1 | [ProperCurveRank/HurwitzChain](HurwitzChain.lean) → [SpecializationInjective/CharacterBound](../SpecializationInjective/CharacterBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

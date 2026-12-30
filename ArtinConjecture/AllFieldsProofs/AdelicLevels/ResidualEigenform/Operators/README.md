@@ -16,17 +16,48 @@ One exit from this directory is [FiniteClasses](FiniteClasses.lean), imported by
 
 [Operators/FiniteClasses](FiniteClasses.lean) → [Count/ModularEigenform](../../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteClasses.lean](FiniteClasses.lean#L110) at line 110
+## Statement of `conjPlace_ne_of_ne_conjPlace`
 
-~~~lean
-theorem rationalPointsActFreely_of_torsionFree (Z : Fr k n (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)) [FiniteDimensional k (UnitaryBaseChange.MatrixAlgebraWithInvolution₂ n k)] (w₁ : Pl k) (h…
-~~~
+In this directory, [Operators.Commutation](Commutation.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Iwasawa.lean](Iwasawa.lean#L48) at line 48
+- $\lbrace w \thinspace v : \mathsf{Pl} \thinspace k \rbrace$
 
-~~~lean
-theorem hasIwasawaDecomposition_conjTransposeFrame (hD : SplitPlaceDecomposition) (unr : UnitaryLift.Unr k) (so : SimpleTraceFormula.Soft k (2 * n + 1)) (hn : 1 ≤ n) (p : ℕ) (W₀ P : Finset (Pl k))
-~~~
+- $( h : w \ne \mathsf{cP} \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{cP} \thinspace w \ne v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjPlace_ne_of_ne_conjPlace
+    {w v : Pl k}
+    (h : w ≠ cP v) :
+    cP w ≠ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Commutation"]
+    m2["Main"]
+    m3["TopOperatorCommutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Operators.Basic](Basic.lean) · [Operators.Commutation](Commutation.lean) · [UnitaryGroup.Main](../../../../GaloisFields/HeckeAlgebras/UnitaryGroup/Main.lean) · [Operators.TopOperatorCommutation](TopOperatorCommutation.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 3 | [Operators/FiniteClasses](FiniteClasses.lean) → [Count/ModularEigenform](../../../RankInduction/AutomorphicCount/Count/ModularEigenform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

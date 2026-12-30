@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Selmer
 
 [Obstruction/Main](Main.lean) → [Selmer/Statements](../Statements.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L41) at line 41
+## Statement of `Good.prod`
 
-~~~lean
-theorem smul_obstruction (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hB : IsDual ρ ρ' B)
-~~~
+In this directory, [Obstruction.FiniteModules](FiniteModules.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenbergWiles.lean](GreenbergWiles.lean#L79) at line 79
+- $( a : \mathsf{Good} \thinspace n \thinspace S \thinspace \rho )$
 
-~~~lean
-theorem exists_lift [Finite Λ] [Finite C] {τ : Representation ℤ K.toSubgroup W} {τ' : Representation ℤ K.toSubgroup (W →+ A)}
-~~~
+- $( b : \mathsf{Good} \thinspace n \thinspace S \thinspace \xi )$
+
+The conclusion is
+
+$$
+\exists \tau : \mathsf{Representation} \thinspace \mathbb{Z} \thinspace K . \mathsf{toSubgroup} \thinspace ( M \times I ) , \mathsf{Good} \thinspace n \thinspace S \thinspace \tau \land \forall g \thinspace x , \tau \thinspace g \thinspace x = ( \rho \thinspace g \thinspace x . 1 , \xi \thinspace g \thinspace x . 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.prod
+    (a : Good n S ρ)
+    (b : Good n S ξ) :
+    ∃ τ : Representation ℤ K.toSubgroup (M × I), Good n S τ ∧ ∀ g x, τ g x = (ρ g x.1, ξ g x.2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFields"]
+    m1["FiniteModules"]
+    m2["Main"]
+    m3["Statements"]
+    m4["FramedLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Duality.LimitFields](../../../SolubleLayers/SelmerGroups/Duality/LimitFields.lean) · [Obstruction.FiniteModules](FiniteModules.lean) · [Obstruction.Main](Main.lean) · [Selmer.Statements](../Statements.lean) · [GaloisPoints.FramedLifting](../../GaloisPoints/FramedLifting.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 1 | [Obstruction/Main](Main.lean) → [Smoothness/FiniteModules](../../EveryField/LocalAtP/ParallelSolutions/Smoothness/FiniteModules.lean) |
 | Lifts | 1 | [Obstruction/Main](Main.lean) → [Duality/Obstruction](../../Lifts/LiftingRing/Duality/Obstruction.lean) |
 | Statements.lean | 1 | [Obstruction/Main](Main.lean) → [Selmer/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [HomomorphismLift](HomomorphismLift.lean), impor
 
 [GenusZeroStructure/HomomorphismLift](HomomorphismLift.lean) → [VertexGroupAction/ConstantExponent](../../ProPTrees/VertexGroupAction/ConstantExponent.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomomorphismLift.lean](HomomorphismLift.lean#L214) at line 214
+## Statement of `z0_conj`
 
-~~~lean
-theorem z0_lift (hM : MarkSys p α β x) {χ : F → ZMod p} (hχ : χ ∈ locallyConstantHomsZMod p F) :
-~~~
+In this directory, [GenusZeroStructure.HomomorphismLift](HomomorphismLift.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusZeroStructure.lean](GenusZeroStructure.lean#L13) at line 13
+- $\lbrace l : F \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem z0_main : GenusZeroSupportStructure p :=
-~~~
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace \top \thinspace l )$
+
+- $( t \thinspace y : F )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+l \thinspace ( t \cdot y \cdot t^{-1} ) = l \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z0_conj
+    {l : F → ℤ_[p]}
+    (hl : IsHom p ⊤ l)
+    (t y : F) :
+    l (t * y * t⁻¹) = l y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms<br/>FromGenerators"]
+    m1["HomomorphismLift"]
+    m2["IntermediateStatements"]
+    m3["Main"]
+    m4["FillingCusps"]
+    m5["OrthogonalFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupportOnEigenvectors.HomomorphismsFromGenerators](../../SecondMomentCircles/SupportOnEigenvectors/HomomorphismsFromGenerators.lean) · [GenusZeroStructure.HomomorphismLift](HomomorphismLift.lean) · [GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [GenusZeroStructure.FillingCusps](FillingCusps.lean) · [GenusZeroStructure.OrthogonalFamily](OrthogonalFamily.lean)
 
 ## Files here
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [GenusZeroStructure/HomomorphismLift](HomomorphismLift.lean) → [Determinant/CuspCoordinates](../../DeterminantFactorization/Determinant/CuspCoordinates.lean) |
 | GenusZeroMain.lean | 1 | [GenusZeroStructure/GenusZeroStructure](GenusZeroStructure.lean) → [GenusZeroAndOpenSubgroups/GenusZeroMain](../GenusZeroMain.lean) |
 | ProPTrees | 1 | [GenusZeroStructure/HomomorphismLift](HomomorphismLift.lean) → [VertexGroupAction/ConstantExponent](../../ProPTrees/VertexGroupAction/ConstantExponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

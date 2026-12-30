@@ -16,17 +16,53 @@ One exit from this directory is [BasicOpenLocalization](BasicOpenLocalization.le
 
 [QuasiCoherent/BasicOpenLocalization](BasicOpenLocalization.lean) → [CoherentSheaves/LocallyTrivialQuasicoherent](../CoherentSheaves/LocallyTrivialQuasicoherent.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicOpenLocalization.lean](BasicOpenLocalization.lean#L531) at line 531
+## Statement of `ψ_ψinv`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial
-~~~
+In this directory, [QuasiCoherent.BasicOpenLocalization](BasicOpenLocalization.lean#L402) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TildeOfLocallyTrivial.lean](TildeOfLocallyTrivial.lean#L145) at line 145
+- $\lbrace W : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.isIso_fromTildeGamma_of_locallyTrivial
-~~~
+- $( \mathsf{hWV} : W \le V )$
+
+- $( a : \Gamma ( X , W ) )$
+
+The conclusion is
+
+$$
+\psi \thinspace M \thinspace V \thinspace e \thinspace \mathsf{hWV} \thinspace ( \psi \mathsf{inv} \thinspace M \thinspace V \thinspace e \thinspace \mathsf{hWV} \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ψ_ψinv
+    {W : X.Opens}
+    (hWV : W ≤ V)
+    (a : Γ(X, W)) :
+    ψ M V e hWV (ψinv M V e hWV a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["BasicOpenLocalization"]
+    m2["TildeOfLocallyTrivial"]
+    m3["TildePushforward<br/>LocallyTrivial"]
+    m4["LocallyTrivial<br/>Quasicoherent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [QuasiCoherent.BasicOpenLocalization](BasicOpenLocalization.lean) · [QuasiCoherent.TildeOfLocallyTrivial](TildeOfLocallyTrivial.lean) · [QuasiCoherent.TildePushforwardLocallyTrivial](TildePushforwardLocallyTrivial.lean) · [CoherentSheaves.LocallyTrivialQuasicoherent](../CoherentSheaves/LocallyTrivialQuasicoherent.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LineBundles | 2 | [QuasiCoherent/BasicOpenLocalization](BasicOpenLocalization.lean) → [LineBundles/FiniteAffineSections](../LineBundles/FiniteAffineSections.lean) |
 | TwoAffineOpenCover | 2 | [QuasiCoherent/TildeOfLocallyTrivial](TildeOfLocallyTrivial.lean) → [TwoAffineOpenCover/InvertibleIsoOfSections](../TwoAffineOpenCover/InvertibleIsoOfSections.lean) |
 | AbelianVarieties | 1 | [QuasiCoherent/BasicOpenLocalization](BasicOpenLocalization.lean) → [EndomorphismDegree/JacobianEulerCoefficientVanishingInfiniteKernel](../../AbelianVarieties/EndomorphismDegree/JacobianEulerCoefficientVanishingInfiniteKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

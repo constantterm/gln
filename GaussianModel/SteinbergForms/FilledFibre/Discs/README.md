@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Rest
 
 [Discs/Main](Main.lean) → [Restriction/Main](../Restriction/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `exists_left_inverse`
 
-~~~lean
-theorem Staged.alike {ρ : X.Restriction Y} {𝒴} (staged : ρ.Staged 𝒴) : ρ.Alike 𝒴 := by
-~~~
+In this directory, [Discs.MatrixCounts](MatrixCounts.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L49) at line 49
+- $( p : \mathsf{IsProj} \thinspace e )$
 
-~~~lean
-theorem Region.Staged.length_eq {Y : Fibre (m + 1) K'} {f i} (int : Y.Integral 0 f) (o : Off Y.sites f)
-~~~
+- $( h : a \cdot e = a )$
+
+- $( t )$
+
+The conclusion is
+
+$$
+\exists b , \mathsf{Deep} \thinspace ( - t ) \thinspace b \land ( e - b \cdot a ) . \mathsf{rank} \le e . \mathsf{rank} - a . \mathsf{count} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_left_inverse
+    (p : IsProj e)
+    (h : a * e = a)
+    (t) :
+    ∃ b, Deep (-t) b ∧ (e - b * a).rank ≤ e.rank - a.count t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasurableExtension"]
+    m1["MatrixCounts"]
+    m2["MatrixAsOperator"]
+    m3["FractionConstruction"]
+    m4["FrameComparison"]
+    m5["HolomorphicGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Products.MeasurableExtension](../../../SteinbergRankThree/Lamination/Products/MeasurableExtension.lean) · [Discs.MatrixCounts](MatrixCounts.lean) · [Forms.MatrixAsOperator](../Forms/MatrixAsOperator.lean) · [FractionOperators.FractionConstruction](../FractionOperators/FractionConstruction.lean) · [Discs.FrameComparison](FrameComparison.lean) · [BaseFunctions.HolomorphicGraph](../AnnulusChow/BaseFunctions/HolomorphicGraph.lean)
 
 ## Subdirectories
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Restriction | 3 | [Discs/Main](Main.lean) → [Restriction/Main](../Restriction/Main.lean) |
 | AnnulusChow | 2 | [Discs/MatrixCounts](MatrixCounts.lean) → [BaseFunctions/HolomorphicGraph](../AnnulusChow/BaseFunctions/HolomorphicGraph.lean) |
 | HodgeMetric | 1 | [Discs/MatrixCounts](MatrixCounts.lean) → [Lengths/Lattices](../../HodgeMetric/Lengths/Lattices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

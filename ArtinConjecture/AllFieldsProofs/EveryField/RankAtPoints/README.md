@@ -16,11 +16,50 @@ One exit from this directory is [Minors](Minors.lean), imported by [EveryField/C
 
 [RankAtPoints/Minors](Minors.lean) → [Companions/Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Minors.lean](Minors.lean#L127) at line 127
+## Statement of `val_add`
 
-~~~lean
-theorem regular_map [IsLocalRing A] {k : Type} [Field k] [Group G] [TopologicalSpace G] {f : Λ →+* A}
-~~~
+In this directory, [RankAtPoints.Minors](Minors.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( c : \mathsf{Form} \thinspace G \thinspace \iota \thinspace A )$
+
+- $( z \thinspace w : G \to \iota \to A )$
+
+The conclusion is
+
+$$
+c . \mathsf{val} \thinspace ( z + w ) = c . \mathsf{val} \thinspace z + c . \mathsf{val} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_add
+    (c : Form G ι A)
+    (z w : G → ι → A) :
+    c.val (z + w) = c.val z + c.val w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositionDefs"]
+    m1["Minors"]
+    m2["Lemmas"]
+    m3["TrivialZero"]
+    m4["InnerPoint"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MainConjecture.PositionDefs](../../../AllFields/EveryField/MainConjecture/PositionDefs.lean) · [RankAtPoints.Minors](Minors.lean) · [Companions.Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) · [Companions.TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean) · [ParallelLocusPoints.InnerPoint](../../../AllFields/EveryField/Companions/ParallelLocusPoints/InnerPoint.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RankAtPoints/Minors](Minors.lean) → [Companions/Lemmas](../../../AllFields/EveryField/Companions/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [RootsOfUnityInTower](RootsOfUnityInTower.lean),
 
 [CyclotomicTower/RootsOfUnityInTower](RootsOfUnityInTower.lean) → [LinkSpecialisation/Main](../../Families/LinkSpecialisation/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnityInTower.lean](RootsOfUnityInTower.lean#L5) at line 5
+## Statement of `nfLe`
 
-~~~lean
-def MuIn : Prop := ArtinGalois.BNodes.ForAllGlobalDataTen fun p _ _ _ _ _ _ _ _ _ d9 d10 => ∀ n : ℕ, cyc (p ^ n) ≤ d9.K ⊔ d10.Ω
-~~~
+In a related module on the import path, [Rigidity.PointExistence](../Rigidity/PointExistence.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace A \thinspace B : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Fld} \rbrace$
+
+- $[ \mathsf{NumberField} \thinspace B ]$
+
+- $( h : A \le B )$
+
+The conclusion is
+
+$$
+\mathsf{NumberField} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nfLe
+    {A B : DworkFamily.St.Fld}
+    [NumberField B]
+    (h : A ≤ B) :
+    NumberField A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Cyclotomic<br/>Tower.RootsOfUnityInTower"]
+    m1["PointExistence"]
+    m2["Basic"]
+    m3["Main"]
+    m4["NumberFields.Cyclotomic<br/>Tower.RootsOfUnityInTower"]
+    m5["CrystallineLiftingRings"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[CyclotomicTower.RootsOfUnityInTower](RootsOfUnityInTower.lean) · [Rigidity.PointExistence](../Rigidity/PointExistence.lean) · [GlobalData.Basic](../GlobalData/Basic.lean) · [LinkSpecialisation.Main](../../Families/LinkSpecialisation/Main.lean) · [CyclotomicTower.RootsOfUnityInTower](../../NumberFields/CyclotomicTower/RootsOfUnityInTower.lean) · [GaloisDeformations.CrystallineLiftingRings](../GaloisDeformations/CrystallineLiftingRings.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [CyclotomicTower/RootsOfUnityInTower](RootsOfUnityInTower.lean) → [LinkSpecialisation/Main](../../Families/LinkSpecialisation/Main.lean) |
 | NumberFields | 1 | [CyclotomicTower/RootsOfUnityInTower](RootsOfUnityInTower.lean) → [CyclotomicTower/RootsOfUnityInTower](../../NumberFields/CyclotomicTower/RootsOfUnityInTower.lean) |
 | Rigidity | 1 | [CyclotomicTower/RootsOfUnityInTower](RootsOfUnityInTower.lean) → [Rigidity/PointExistence](../Rigidity/PointExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [JetModuleSystems
 
 [GhostLifts/Main](Main.lean) → [JetHull/Main](../JetHull/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_polynomialOfCoeffs_eq`
 
-~~~lean
-theorem ghostStatement_holds (hT : BasicLawsStatement) (hK : OneLevelLawsStatement) (hZ : JetSumStatement) (hF : JetLimitLawsStatement) (hC : JetWindowStatement) (hV : JetWindowLiftStatement) (hM : JetP…
-~~~
+In this directory, [GhostLifts.TaylorFrobenius](TaylorFrobenius.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopBand.lean](TopBand.lean#L171) at line 171
+- $\lbrace F : K [ X ] \rbrace$
 
-~~~lean
-theorem topBand_aux_fourth (hM : JetProductMassStatement) {P} (d : P ∈ 𝓛) (b₁ : 2 * P.1 ^ 2 ≤ β) {x y : ℝ} (b₂ : 2 * y ≤ P.1) (h7 l E) (c₁ : JetTheory.Unif E)
-~~~
+- $( h : F \in \mathsf{degreeLT} \thinspace K \thinspace ( ( \nu + 1 ) \cdot m ) )$
+
+The conclusion is
+
+$$
+\exists u : \mathsf{Fin} \thinspace ( \nu + 1 ) \times \mathsf{Fin} \thinspace m \to K , \mathsf{pl} \thinspace u = F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polynomialOfCoeffs_eq
+    {F : K[X]}
+    (h : F ∈ degreeLT K ((ν + 1) * m)) :
+    ∃ u : Fin (ν + 1) × Fin m → K, pl u = F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TaylorFrobenius"]
+    m2["DistanceReduction"]
+    m3["EstimateAtPrime"]
+    m4["Mean"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ShortVariables.Statement](../ShortVariables/Statement.lean) · [GhostLifts.TaylorFrobenius](TaylorFrobenius.lean) · [GhostLifts.DistanceReduction](DistanceReduction.lean) · [GhostLifts.EstimateAtPrime](EstimateAtPrime.lean) · [ShortVariables.Mean](../ShortVariables/Mean.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetHull | 1 | [GhostLifts/Main](Main.lean) → [JetHull/Main](../JetHull/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

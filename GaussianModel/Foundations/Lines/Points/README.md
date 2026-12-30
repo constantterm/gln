@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Lines/ConcreteLi
 
 [Points/Main](Main.lean) → [ConcreteLines/Field](../ConcreteLines/Field.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Terms.lean](Terms.lean#L83) at line 83
+## Statement of `_root_.GaussianFoundations.Lines.Points.exists_column`
 
-~~~lean
-theorem Point.exists_isQuotient (a : A.Point) (hc : 0 ≤ c) (h : Y ≤ a.step k c) (j) (ne : (r, k) ≠ j := by legs) :
-~~~
+In this directory, [Points.Basic](Basic.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subfield.lean](Subfield.lean#L75) at line 75
+- $( k \thinspace l \thinspace n : \mathsf{Fin} \thinspace 8 )$
 
-~~~lean
-theorem exists_subfield (A : Line L r) [Infinite A.Point] {P : L → Prop} (hP : IsGround P)
-~~~
+The conclusion is
+
+$$
+\exists m , m \ne k \land m \ne l \land m \ne n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianFoundations.Lines.Points.exists_column
+    (k l n : Fin 8) :
+    ∃ m, m ≠ k ∧ m ≠ l ∧ m ≠ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxRule"]
+    m1["Basic"]
+    m2["BasedLine"]
+    m3["Isomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Points.BoxRule](BoxRule.lean) · [Points.Basic](Basic.lean) · [Points.BasedLine](BasedLine.lean) · [Points.Isomorphisms](Isomorphisms.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConcreteLines | 1 | [Points/Main](Main.lean) → [ConcreteLines/Field](../ConcreteLines/Field.lean) |
 | Frobenius | 1 | [Points/Main](Main.lean) → [Frobenius/Lift](../Frobenius/Lift.lean) |
 | Isomorphisms | 1 | [Points/Main](Main.lean) → [Isomorphisms/Graphs](../Isomorphisms/Graphs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

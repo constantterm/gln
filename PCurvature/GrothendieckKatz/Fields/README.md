@@ -16,17 +16,54 @@ One exit from this directory is [AnyPoint](AnyPoint.lean), imported by [PCurvatu
 
 [Fields/AnyPoint](AnyPoint.lean) → [GrothendieckKatz/Top](../Top.lean) → [GrothendieckKatz/Final](../Final.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AnyPoint.lean](AnyPoint.lean#L189) at line 189
+## Statement of `exists_regular_point`
 
-~~~lean
-theorem CoordinateForm.onLine (hG : CoordinateForm) : GrothendieckOnLine := by
-~~~
+In this directory, [Fields.RationalFunctions](RationalFunctions.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Forms.lean](Forms.lean#L180) at line 180
+- $[ \mathsf{Infinite} \thinspace k ]$
 
-~~~lean
-theorem CoordinateForm.functionField (hG : CoordinateForm) : FunctionField := by
-~~~
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Finite} \thinspace \kappa ]$
+
+- $( f : \kappa \to \mathsf{RatFunc} \thinspace k )$
+
+The conclusion is
+
+$$
+\exists c , \forall i , ( f \thinspace i ) . \mathsf{denom} . \mathsf{eval} \thinspace c \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_regular_point
+    [Infinite k]
+    {κ : Type}
+    [Finite κ]
+    (f : κ → RatFunc k) :
+    ∃ c, ∀ i, (f i).denom.eval c ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cauchy"]
+    m1["RationalFunctions"]
+    m2["Laurent"]
+    m3["Curves"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Line.Cauchy](../Line/Cauchy.lean) · [Fields.RationalFunctions](RationalFunctions.lean) · [Line.Laurent](../Line/Laurent.lean) · [Fields.Curves](Curves.lean)
 
 ## Subdirectories
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Top.lean | 3 | [Fields/AnyPoint](AnyPoint.lean) → [GrothendieckKatz/Top](../Top.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

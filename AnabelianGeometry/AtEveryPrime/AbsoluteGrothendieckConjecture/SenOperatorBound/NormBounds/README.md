@@ -16,11 +16,50 @@ One exit from this directory is [EntryBound](EntryBound.lean), imported by [Abso
 
 [NormBounds/EntryBound](EntryBound.lean) → [SenOperatorBound/Bound](../Bound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EntryBound.lean](EntryBound.lean#L11) at line 11
+## Statement of `boundFromParts_holds_atEveryPrime`
 
-~~~lean
-theorem boundFromParts_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : BoundFromParts₂AtEveryPrime p := by
-~~~
+In this directory, [NormBounds.EntryBound](EntryBound.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+The conclusion is
+
+$$
+\mathsf{BoundFromParts}_{2} \mathsf{AtEveryPrime} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem boundFromParts_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    BoundFromParts₂AtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorBound.NormBounds.EntryBound"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.NormBounds.EntryBound"]
+    m2["Part01"]
+    m3["Defs"]
+    m4["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormBounds.EntryBound](../../../../AbsoluteGrothendieckConjecture/SenOperatorBound/NormBounds/EntryBound.lean) · [NormBounds.EntryBound](EntryBound.lean) · [FreeBasis.Part01](../../MarkedGroupsManyCusps/MagnusSeriesIdentities/FreeBasis/Part01.lean) · [SenOperatorBound.Defs](../Defs.lean) · [SenOperatorBound.Bound](../Bound.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bound.lean | 1 | [NormBounds/EntryBound](EntryBound.lean) → [SenOperatorBound/Bound](../Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

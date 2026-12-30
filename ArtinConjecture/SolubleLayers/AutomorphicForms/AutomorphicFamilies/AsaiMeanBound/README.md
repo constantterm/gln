@@ -16,17 +16,47 @@ One exit from this directory is [BoundedMean](BoundedMean.lean), imported by [Au
 
 [AsaiMeanBound/BoundedMean](BoundedMean.lean) → [AutomorphicFamilies/AsaiMeanBound](../AsaiMeanBound.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedMean.lean](BoundedMean.lean#L105) at line 105
+## Statement of `side_split`
 
-~~~lean
-theorem value_le (hη : ∃ C, ∀ᶠ x in atTop, ∑' v : B.V, tt (exp (-x)) (lq v) * eta v ≤ C) {E C : ℝ} (h42 : AsaiGrowthBound W W.N E) (C0 : 0 < C) :
-~~~
+In this directory, [AsaiMeanBound.EulerProduct](EulerProduct.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SumsOverPlaces.lean](SumsOverPlaces.lean#L72) at line 72
+- $\lbrace p : B . P \rbrace$
 
-~~~lean
-theorem eta_le : ∃ C, ∀ᶠ x in atTop, ∑' v : (base T).V, tt (exp (-x)) (lq v) * (if (base T).split v then 1 else -1) ≤ C := by
-~~~
+The conclusion is
+
+$$
+\mathsf{side} \thinspace p = \mathsf{true} \to B . \mathsf{split} \thinspace ( \mathsf{pl} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_split
+    {p : B.P} :
+    side p = true → B.split (pl p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RandomEulerProduct"]
+    m1["EulerProduct"]
+    m2["InductionStep"]
+    m3["BoundedMean"]
+    m4["SumsOverPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[AsaiMeanBound.RandomEulerProduct](RandomEulerProduct.lean) · [AsaiMeanBound.EulerProduct](EulerProduct.lean) · [RelativeTraceFormula.InductionStep](../../../../GaloisFields/TraceFormula/RelativeTraceFormula/InductionStep.lean) · [AsaiMeanBound.BoundedMean](BoundedMean.lean) · [AsaiMeanBound.SumsOverPlaces](SumsOverPlaces.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AsaiMeanBound.lean | 2 | [AsaiMeanBound/BoundedMean](BoundedMean.lean) → [AutomorphicFamilies/AsaiMeanBound](../AsaiMeanBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

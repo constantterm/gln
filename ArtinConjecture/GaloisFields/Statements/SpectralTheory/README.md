@@ -16,11 +16,49 @@ One exit from this directory is [SpectralComparison](SpectralComparison.lean), i
 
 [SpectralTheory/SpectralComparison](SpectralComparison.lean) → [RankinSelberg/ArtinConductor](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ArtinConductor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SpectralComparison.lean](SpectralComparison.lean#L14) at line 14
+## Statement of `ar_apply_eq_toC`
 
-~~~lean
-def IsArtinConductorExponent : Prop := AllL fun _ ε _ => ∀ (x : LocalCorrespondence.LF) (n : ℕ) (V : WD x n), WeilDeligneDictionary.IsCond V (weilDeligneArtinConductor ε V) ∧ WeilDeligneDictionary.cond …
-~~~
+In a related module on the import path, [SpectralTheory.BumpFunctions](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/BumpFunctions.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( w \thinspace i \thinspace j )$
+
+The conclusion is
+
+$$
+\mathsf{ar} \thinspace g \thinspace w \thinspace i \thinspace j = \mathsf{toC} \thinspace w \thinspace ( \mathsf{inf} \thinspace g \thinspace i \thinspace j \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ar_apply_eq_toC
+    (w i j) :
+    ar g w i j = toC w (inf g i j w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpectralComparison"]
+    m1["BumpFunctions"]
+    m2["Conductors"]
+    m3["ParameterComparison"]
+    m4["DeligneLocalConstants"]
+    m5["ArtinConductor"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[SpectralTheory.SpectralComparison](SpectralComparison.lean) · [SpectralTheory.BumpFunctions](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/BumpFunctions.lean) · [LocalLanglands.Conductors](../../../../Functoriality/Statements/Statements/LocalLanglands/Conductors.lean) · [BaseChange.ParameterComparison](../BaseChange/ParameterComparison.lean) · [Hypotheses.DeligneLocalConstants](../Hypotheses/DeligneLocalConstants.lean) · [RankinSelberg.ArtinConductor](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ArtinConductor.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 4 | [SpectralTheory/SpectralComparison](SpectralComparison.lean) → [ConditionalForms/Part01](../ConditionalForms/Part01.lean) |
 | HeckeAlgebras | 4 | [SpectralTheory/SpectralComparison](SpectralComparison.lean) → [SpectralSupport/Vanishing](../../HeckeAlgebras/SpectralSupport/Vanishing.lean) |
 | SpectralDecomposition | 3 | [SpectralTheory/SpectralComparison](SpectralComparison.lean) → [SpectralDecomposition/EigenfunctionModule](../SpectralDecomposition/EigenfunctionModule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

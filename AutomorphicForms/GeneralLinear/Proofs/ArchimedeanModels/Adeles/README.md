@@ -16,17 +16,46 @@ One exit from this directory is [InfinitePart/MatrixProductDecomposition](Infini
 
 [InfinitePart/MatrixProductDecomposition](InfinitePart/MatrixProductDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InfinitePart/MatrixProductDecomposition.lean](InfinitePart/MatrixProductDecomposition.lean#L90) at line 90
+## Statement of `main`
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → ArchimedeanProductFourierTransform := by
-~~~
+In this subtree, [InfinitePart.MatrixProductDecomposition](InfinitePart/MatrixProductDecomposition.lean#L90) gives the following theorem. Section variables and instances remain in scope.
 
-From [InfinitePart/ProductEmbedding.lean](InfinitePart/ProductEmbedding.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `St_psi`, $\mathbf{N2}$ denotes `ArchimedeanProductFourierTransform`.
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_cmp → DistinctPlacesCommute → ElementAtInfinityEqProductOfParts := by
-~~~
+The conclusion is
+
+$$
+\mathsf{AdelicAnalysis} . \mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    AdelicAnalysis.St_psi → ArchimedeanProductFourierTransform
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalGodementJacquet"]
+    m1["MatrixProduct<br/>Decomposition"]
+    m2["Assembly"]
+    m3["SchwartzContinuity"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.GlobalGodementJacquet](../../../ArchimedeanModels/GlobalGodementJacquet.lean) · [InfinitePart.MatrixProductDecomposition](InfinitePart/MatrixProductDecomposition.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [MatrixFourierTransform.SchwartzContinuity](../HarmonicAnalysis/MatrixFourierTransform/SchwartzContinuity.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Subdirectories
 
@@ -49,5 +78,3 @@ theorem main : GeneralLinearForms.AdelicAnalysis.St_cmp → DistinctPlacesCommut
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [InfinitePart/MatrixProductDecomposition](InfinitePart/MatrixProductDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

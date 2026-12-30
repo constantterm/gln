@@ -16,17 +16,47 @@ One exit from this directory is [EntireFunctions](EntireFunctions.lean), importe
 
 [ArchimedeanGammaFactor/EntireFunctions](EntireFunctions.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [EntireFunctions.lean](EntireFunctions.lean#L11) at line 11
+## Statement of `q_pos`
 
-~~~lean
-theorem main : GeneralLinearForms.ArchimedeanModels.DualLaplaceIntegralsEntire := by
-~~~
+In this directory, [ArchimedeanGammaFactor.EulerProductBound](EulerProductBound.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProductBound.lean](EulerProductBound.lean#L31) at line 31
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : RankinSelbergIntegrals.St_log → TwistedEulerProductConvergence := by
-~~~
+The conclusion is
+
+$$
+0 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_pos
+    (v : Pl k) :
+    0 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalGodementJacquet"]
+    m1["EulerProductBound"]
+    m2["Assembly"]
+    m3["SchwartzContinuity"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanModels.GlobalGodementJacquet](../../../../ArchimedeanModels/GlobalGodementJacquet.lean) · [ArchimedeanGammaFactor.EulerProductBound](EulerProductBound.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [MatrixFourierTransform.SchwartzContinuity](../../HarmonicAnalysis/MatrixFourierTransform/SchwartzContinuity.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RealGroups | 3 | [ArchimedeanGammaFactor/BumpFunction](BumpFunction.lean) → [AdelicComparison/KernelFiniteDifferences](../../RealGroups/AdelicComparison/KernelFiniteDifferences.lean) |
 | ArchimedeanConverse | 1 | [ArchimedeanGammaFactor/BumpFunction](BumpFunction.lean) → [Approximation/PureTensors](../../../ArchimedeanConverse/Approximation/PureTensors.lean) |
 | DeterminantOperators | 1 | [ArchimedeanGammaFactor/BumpFunction](BumpFunction.lean) → [DeterminantOperators/ZetaIntegralWeight](../../../DeterminantOperators/ZetaIntegralWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

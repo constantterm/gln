@@ -16,17 +16,66 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [GrothendieckTeichmuller/Main](Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L187) at line 187
+## Statement of `lp_eq`
 
-~~~lean
-theorem iso : Iso := Final.all.2.2
-~~~
+In this directory, [GrothendieckTeichmuller.Isomorphism](Isomorphism.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Combination.lean](Combination.lean#L39) at line 39
+- $\lbrace P : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem final_of (l : BaseFacts) (dr : TeichmullerClauseA) (db : GrothendieckTeichmullerFact1) (ra : R.WeierstrassCoordinateProperties) (rb : R.ModularLambdaProperties) (rc : R.PillowcaseMapIsQuotient) …
-~~~
+- $[ \mathsf{Group} \thinspace P ]$
+
+- $[ \mathbf{N1} \thinspace P ]$
+
+- $[ \mathbf{N2} \thinspace P ]$
+
+- $( g : P )$
+
+$$
+( m : \mathsf{ProfiniteInt}_{3} )
+$$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsProfiniteGroup`.
+
+The conclusion is
+
+$$
+\mathsf{lp} \thinspace g \thinspace m = \mathsf{zp} \thinspace g \thinspace ( m \cdot m \cdot o )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lp_eq
+    {P : Type}
+    [Group P]
+    [TopologicalSpace P]
+    [IsProfiniteGroup P]
+    (g : P)
+    (m : ProfiniteInt₃) :
+    lp g m = zp g (m * m * o)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Marking.Statement"]
+    m1["Isomorphism"]
+    m2["Profinite<br/>Completion.Statement"]
+    m3["MemLp"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Marking.Statement](../../FundamentalGroups/Marking/Statement.lean) · [GrothendieckTeichmuller.Isomorphism](Isomorphism.lean) · [ProfiniteCompletion.Statement](../../ProfiniteGroups/ProfiniteCompletion/Statement.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GrothendieckTeichmuller.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProfiniteGroups | 1 | [GrothendieckTeichmuller/Combination](Combination.lean) → [Injectivity/Main](../../ProfiniteGroups/Injectivity/Main.lean) |
 | TeichmullerForms | 1 | [GrothendieckTeichmuller/Main](Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

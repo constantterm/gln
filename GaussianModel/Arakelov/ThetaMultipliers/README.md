@@ -16,17 +16,47 @@ One exit from this directory is [HereditaryMultipliers](HereditaryMultipliers.le
 
 [ThetaMultipliers/HereditaryMultipliers](HereditaryMultipliers.lean) → [InfinitePlaces/StabiliserAction](../InfinitePlaces/StabiliserAction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HereditaryMultipliers.lean](HereditaryMultipliers.lean#L13) at line 13
+## Statement of `dd`
 
-~~~lean
-theorem multipliers [Ground] : Multipliers Setting.R := inferInstance
-~~~
+In this directory, [ThetaMultipliers.ApproximateExactness](ApproximateExactness.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KanExtension/NarrowPresentations.lean](KanExtension/NarrowPresentations.lean#L162) at line 162
+- $( p \thinspace a \thinspace m )$
 
-~~~lean
-theorem Into.presents_of_koszul (φ : 𝒞 →ᵍ 𝒜) {y : σ → C} (m : ∀ j, y j ∈ 𝒞.deg u) (k : ∀ U, d U = e - #Uᶜ • u) (h : 𝒜.self.KoszulExact (φ <| y ·) d) :
-~~~
+The conclusion is
+
+$$
+d \thinspace K \thinspace x \thinspace c \thinspace T \thinspace p \thinspace a \thinspace ( d \thinspace K \thinspace x \thinspace c \thinspace T \thinspace ( p + 1 ) \thinspace a \thinspace m ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dd
+    (p a m) :
+    d K x c T p a (d K x c T (p + 1) a m) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ApproximateExactness"]
+    m2["Defs"]
+    m3["KoszulEstimates"]
+    m4["MultiplierProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaMultipliers.Main](Main.lean) · [ThetaMultipliers.ApproximateExactness](ApproximateExactness.lean) · [KanExtension.Defs](KanExtension/Defs.lean) · [GradedModules.KoszulEstimates](../GradedModules/KoszulEstimates.lean) · [GradedModules.MultiplierProduct](../GradedModules/MultiplierProduct.lean)
 
 ## Subdirectories
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GradedModules | 1 | [ThetaMultipliers/ApproximateExactness](ApproximateExactness.lean) → [GradedModules/MultiplierProduct](../GradedModules/MultiplierProduct.lean) |
 | InfinitePlaces | 1 | [ThetaMultipliers/HereditaryMultipliers](HereditaryMultipliers.lean) → [InfinitePlaces/StabiliserAction](../InfinitePlaces/StabiliserAction.lean) |
 | RootRings | 1 | [KanExtension/NarrowPresentations](KanExtension/NarrowPresentations.lean) → [RootRings/RegularRing](../RootRings/RegularRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

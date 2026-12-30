@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/FiniteOr
 
 [Generators/Main](Main.lean) → [FiniteOrderOperators/Main](../FiniteOrderOperators/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `relatorPrefix_mul_cusp_eq_one_atEveryPrime`
 
-~~~lean
-theorem generatorsExist_holds_atEveryPrime : GenericOrGeneratorStatementAtEveryPrime p := by
-~~~
+In this directory, [Generators.PrescribedDifferences](PrescribedDifferences.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelBound.lean](LevelBound.lean#L14) at line 14
+- $\lbrace c : \mathbf{N1} \thinspace p \thinspace B \rbrace$
 
-~~~lean
-theorem functionNormBound_allJets_holds_atEveryPrime : DepthThreeToAllJets.FunctionNormBoundAtEveryPrime p := by
-~~~
+- $( \mathsf{hc} : c . n = 1 )$
+
+- $( i : \mathsf{Fin} \thinspace c . n )$
+
+Here $\mathbf{N1}$ denotes `CapAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{pf} \thinspace ( \mathsf{taAtEveryPrime} \thinspace c ) \thinspace ( \mathsf{tbAtEveryPrime} \thinspace c ) \thinspace c . g \cdot c . x \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relatorPrefix_mul_cusp_eq_one_atEveryPrime
+    {c : CapAtEveryPrime p B}
+    (hc : c.n = 1)
+    (i : Fin c.n) :
+    pf (taAtEveryPrime c) (tbAtEveryPrime c) c.g * c.x i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutatorGeneration"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.Generators.PrescribedDifferences"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.Generators.PrescribedDifferences"]
+    m3["CuspQuadraticFunctions"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Generators.CommutatorGeneration](CommutatorGeneration.lean) · [Generators.PrescribedDifferences](PrescribedDifferences.lean) · [Generators.PrescribedDifferences](../../../../AbsoluteGrothendieckConjecture/AllJets/Generators/PrescribedDifferences.lean) · [SurfaceGroups.CuspQuadraticFunctions](../../InnerNilpotentPart/SurfaceGroups/CuspQuadraticFunctions.lean) · [Generators.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelOperators | 1 | [Generators/LevelBound](LevelBound.lean) → [LevelOperators/OperatorsFromBound](../LevelOperators/OperatorsFromBound.lean) |
 | LevelVanishing | 1 | [Generators/LevelBound](LevelBound.lean) → [LevelVanishing/Main](../LevelVanishing/Main.lean) |
 | TorsionPointJets | 1 | [Generators/Main](Main.lean) → [TorsionPointJets/DirectionCoordinates](../TorsionPointJets/DirectionCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

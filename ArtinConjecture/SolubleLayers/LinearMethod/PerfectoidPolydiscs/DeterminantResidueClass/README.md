@@ -16,17 +16,50 @@ One exit from this directory is [CriticalVector](CriticalVector.lean), imported 
 
 [DeterminantResidueClass/CriticalVector](CriticalVector.lean) → [PerfectoidPolydiscs/ClassicalVector](../ClassicalVector.lean) → … 21 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CriticalVector.lean](CriticalVector.lean#L111) at line 111
+## Statement of `mem_retainedExponents`
 
-~~~lean
-theorem exists_vec : ∃ δ κ, IsClass (blocks fun _ : Fin F.a => genericDet p N) δ κ ∧ ∀ s Φ g t, IsCc Φ → Fine F s Φ g t → ∀ (k : Emb p K → ℕ) u v,
-~~~
+In this directory, [DeterminantResidueClass.LaurentSum](LaurentSum.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangularPart.lean](TriangularPart.lean#L9) at line 9
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_tri {δ : ℝ} {κ} (hκ : IsClass (blocks fun _ : Fin F.a => genericDet p N) δ κ) : ∃ c₀ : ℂ_[p], ∀ s, ∃ c ≠ 0,
-~~~
+- $\lbrace n : \mathbb{Z} \rbrace$
+
+Here $\mathbf{N1}$ denotes `retainedExponents`.
+
+The conclusion is
+
+$$
+n \in \mathbf{N1} \thinspace r \leftrightarrow ( n \lt 0 \to 1 / 2 \lt r ) \land ( 0 \lt n \to r \lt 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_retainedExponents
+    {r : ℝ}
+    {n : ℤ} :
+    n ∈ retainedExponents r ↔ (n < 0 → 1 / 2 < r) ∧ (0 < n → r < 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LaurentSeries"]
+    m1["LaurentSum"]
+    m2["TaylorExpansion"]
+    m3["KoszulComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeterminantResidueClass.LaurentSeries](LaurentSeries.lean) · [DeterminantResidueClass.LaurentSum](LaurentSum.lean) · [AnalyticGerms.TaylorExpansion](../AnalyticGerms/TaylorExpansion.lean) · [DeterminantResidueClass.KoszulComplex](KoszulComplex.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalVector.lean | 2 | [DeterminantResidueClass/CriticalVector](CriticalVector.lean) → [PerfectoidPolydiscs/ClassicalVector](../ClassicalVector.lean) |
 | TopClass | 1 | [TriangularMatrices/NewtonDominantTerm](TriangularMatrices/NewtonDominantTerm.lean) → [TopClass/AffineAction](../TopClass/AffineAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

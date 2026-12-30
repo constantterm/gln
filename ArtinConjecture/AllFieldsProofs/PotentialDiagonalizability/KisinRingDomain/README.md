@@ -16,11 +16,53 @@ One exit from this directory is [GeometricComponent](GeometricComponent.lean), i
 
 [KisinRingDomain/GeometricComponent](GeometricComponent.lean) → [KisinComponent/FamilyOverDomain](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyOverDomain.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricComponent.lean](GeometricComponent.lean#L96) at line 96
+## Statement of `finite_residueField_completeNoetherianLocal`
 
-~~~lean
-theorem exists_dom {Ec : LocalLiftingRing.Cf p} [FiniteDimensional ℚ_[p] Ec] (R : LocalLiftingRing.CompleteNoetherianLocalAlgebra Ec) (I : Ideal R.R)
-~~~
+In this directory, [KisinRingDomain.GeometricComponent](GeometricComponent.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \mathsf{Ec} : \mathbf{N1} . \mathsf{Cf} \thinspace p \rbrace$
+
+- $[ \mathbf{N2} \thinspace \mathbb{Q} \mathbf{N3} [ p ] \thinspace \mathsf{Ec} ]$
+
+- $( R : \mathbf{N1} . \mathbf{N4} \thinspace \mathsf{Ec} )$
+
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`, $\mathbf{N2}$ denotes `FiniteDimensional`, $\mathbf{N3}$ denotes `_`, $\mathbf{N4}$ denotes `CompleteNoetherianLocalAlgebra`.
+
+The conclusion is
+
+$$
+\mathsf{Finite} \thinspace ( \mathsf{ResidueField} \thinspace R . R )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_residueField_completeNoetherianLocal
+    {Ec : LocalLiftingRing.Cf p}
+    [FiniteDimensional ℚ_[p] Ec]
+    (R : LocalLiftingRing.CompleteNoetherianLocalAlgebra Ec) :
+    Finite (ResidueField R.R)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["GeometricComponent"]
+    m2["CrystallineLiftingRings"]
+    m3["FamilyOverDomain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [KisinRingDomain.GeometricComponent](GeometricComponent.lean) · [GaloisDeformations.CrystallineLiftingRings](../../../GaloisFields/Statements/GaloisDeformations/CrystallineLiftingRings.lean) · [KisinComponent.FamilyOverDomain](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyOverDomain.lean)
 
 ## Files here
 
@@ -46,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [KisinRingDomain/GeometricComponent](GeometricComponent.lean) → [KisinComponent/FamilyOverDomain](../../RankInduction/PotentialDiagonalizability/KisinComponent/FamilyOverDomain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

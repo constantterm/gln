@@ -16,17 +16,56 @@ One exit from this directory is [CommutatorMembership](CommutatorMembership.lean
 
 [MagnusMap/CommutatorMembership](CommutatorMembership.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutatorMembership.lean](CommutatorMembership.lean#L44) at line 44
+## Statement of `one_le_split_and_split_lt_length`
 
-~~~lean
-theorem std_commutator_mem_holds : StandardCommutatorMemLowerCentral := by
-~~~
+In this directory, [MagnusMap.StandardCommutators](StandardCommutators.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TruncatedMagnusMap.lean](TruncatedMagnusMap.lean#L14) at line 14
+- $\lbrace Y : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem truncated_magnus_holds : GenusZeroPrimeToP.MagnusMapOnLowerCentral := by
-~~~
+- $[ \mathsf{LinearOrder} \thinspace Y ]$
+
+- $( w : \mathsf{List} \thinspace Y )$
+
+- $( h : 2 \le w . \mathsf{length} )$
+
+Here $\mathbf{N1}$ denotes `LyndonWordBrackets`.
+
+The conclusion is
+
+$$
+1 \le \mathbf{N1} . \mathsf{split} \thinspace w \land \mathbf{N1} . \mathsf{split} \thinspace w \lt w . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_split_and_split_lt_length
+    {Y : Type}
+    [LinearOrder Y]
+    (w : List Y)
+    (h : 2 ≤ w.length) :
+    1 ≤ LyndonWordBrackets.split w ∧ LyndonWordBrackets.split w < w.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFreeStatement"]
+    m1["StandardCommutators"]
+    m2["DegreePiece"]
+    m3["TruncatedMagnusMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LowerCentralSeries.TorsionFreeStatement](../../ProfiniteGroups/LowerCentralSeries/TorsionFreeStatement.lean) · [MagnusMap.StandardCommutators](StandardCommutators.lean) · [TruncatedFreeAlgebra.DegreePiece](../TruncatedFreeAlgebra/DegreePiece.lean) · [MagnusMap.TruncatedMagnusMap](TruncatedMagnusMap.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [MagnusMap/CommutatorMembership](CommutatorMembership.lean) → [MarkedElements/DualCharactersStatement](../../FundamentalGroups/MarkedElements/DualCharactersStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

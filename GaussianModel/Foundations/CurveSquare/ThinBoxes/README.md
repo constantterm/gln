@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [ThinBoxes/Main](Main.lean) → [Integers/Theorems](../../Integers/Theorems.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `rise_mono`
 
-~~~lean
-theorem box_eq_zero_lipschitz : c.Lipschitz → ∃ C > 0, ∀ a b : ℝ, 0 ≤ a → a < 1 → C * b ≤ (1 - a) ^ 2 → GraphBoxes.ℓ c 1 a b = 0 := by
-~~~
+In this directory, [ThinBoxes.LetterSubstitution](LetterSubstitution.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BumpVanishing.lean](BumpVanishing.lean#L78) at line 78
+- $( h : F \le F^{\prime} )$
 
-~~~lean
-theorem Λ_eq_zero {φ : Z → ℝ} (p : IsProfile φ) (ht : c.S.t₁ < t) (h1 : t + ρ ≤ 1) (hθ : 0 < θ) (r0 : 0 ≤ ε + C / θ)
-~~~
+- $( h^{\prime} : G^{\prime} \le G )$
+
+The conclusion is
+
+$$
+\mathsf{rise} \thinspace F \thinspace G \thinspace v \thinspace a \le \mathsf{rise} \thinspace F^{\prime} \thinspace G^{\prime} \thinspace v \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rise_mono
+    (h : F ≤ F')
+    (h' : G' ≤ G) :
+    rise F G v a ≤ rise F' G' v a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Excess"]
+    m1["LetterSubstitution"]
+    m2["Basic"]
+    m3["Convergence"]
+    m4["ConstantLetters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Graphs.Excess](../../Graphs/Excess.lean) · [ThinBoxes.LetterSubstitution](LetterSubstitution.lean) · [Places.Basic](../../Places/Basic.lean) · [RegularDivisors.Convergence](../../MovingDivisors/RegularDivisors/Convergence.lean) · [ThinBoxes.ConstantLetters](ConstantLetters.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curve | 1 | [ThinBoxes/Main](Main.lean) → [Curve/Square](../Curve/Square.lean) |
 | Integers | 1 | [ThinBoxes/Main](Main.lean) → [Integers/Theorems](../../Integers/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

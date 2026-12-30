@@ -16,17 +16,45 @@ One exit from this directory is [Ratios](Ratios.lean), imported by [Degeneration
 
 [Charts/Ratios](Ratios.lean) → [FormalChart/ThickeningEmbedding](../../../../ArthurParameters/Degeneration/FormalChart/ThickeningEmbedding.lean) → … 5 modules … → [Results/Beyond](../../../../../Results/Beyond.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ratios.lean](Ratios.lean#L226) at line 226
+## Statement of `isUnit_ratios`
 
-~~~lean
-theorem onChart_frac (ha : a ∈ X.deg (n • s.deg)) : f.onChart s (s.frac n a) = (f.form s).frac n (f.ring a) :=
-~~~
+In this directory, [Charts.Ratios](Ratios.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Primes.lean](Primes.lean#L160) at line 160
+- $\lbrace z : X . \mathsf{ratios} \thinspace B \rbrace$
 
-~~~lean
-theorem chartRes_bijective (h : ∃ m, s.val ∣ t.val ^ m) (h' : ∃ m, t.val ∣ s.val ^ m) : Function.Bijective (s.chartRes h) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace z \leftrightarrow \mathsf{IsUnit} \thinspace z . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_ratios
+    {z : X.ratios B} :
+    IsUnit z ↔ IsUnit z.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Ratios"]
+    m2["Primes"]
+    m3["ThickeningEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Smooth.Defs](../Defs.lean) · [Charts.Ratios](Ratios.lean) · [Charts.Primes](Primes.lean) · [FormalChart.ThickeningEmbedding](../../../../ArthurParameters/Degeneration/FormalChart/ThickeningEmbedding.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cycles | 2 | [Charts/JacobianCriterion](JacobianCriterion.lean) → [BlowUp/Defs](../../../Cycles/BlowUp/Defs.lean) |
 | LaurentChart.lean | 2 | [Charts/JacobianCriterion](JacobianCriterion.lean) → [Smooth/LaurentChart](../LaurentChart.lean) |
 | ArthurParameters | 1 | [Charts/Ratios](Ratios.lean) → [FormalChart/ThickeningEmbedding](../../../../ArthurParameters/Degeneration/FormalChart/ThickeningEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

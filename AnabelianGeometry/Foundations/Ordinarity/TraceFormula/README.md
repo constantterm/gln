@@ -16,17 +16,59 @@ One exit from this directory is [CartierProperties](CartierProperties.lean), imp
 
 [TraceFormula/CartierProperties](CartierProperties.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CartierProperties.lean](CartierProperties.lean#L11) at line 11
+## Statement of `deg_sub_hDiv`
 
-~~~lean
-theorem cartierFacts_holds (q : ℕ) : CartierFacts.{u} q := by
-~~~
+In this directory, [TraceFormula.Assembly](Assembly.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromCharacterProperties.lean](FromCharacterProperties.lean#L46) at line 46
+- $\lbrace k \thinspace F : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem eigenclassTraceFormula_of_characterProperties (q : ℕ) (hCart : CartierFacts.{u} q) (hRR : RiemannRochForForms.{u} q) (hFin : FrobeniusPowFixedPlacesFinite.{u} q)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+- $( D \thinspace E : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+The conclusion is
+
+$$
+( D - E ) . \mathsf{deg} = D . \mathsf{deg} - E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_sub_hDiv
+    {k F : Type u}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (D E : HDiv k F) :
+    (D - E).deg = D.deg - E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorStatements"]
+    m1["Assembly"]
+    m2["FamilyForm"]
+    m3["Statements"]
+    m4["AssemblyWithUniformizers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TraceFormula.OperatorStatements](OperatorStatements.lean) · [TraceFormula.Assembly](Assembly.lean) · [OrdinaryCover.FamilyForm](../OrdinaryCover/FamilyForm.lean) · [Characters.Statements](../Characters/Statements.lean) · [TraceFormula.AssemblyWithUniformizers](AssemblyWithUniformizers.lean)
 
 ## Files here
 
@@ -69,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryCover | 2 | [TraceFormula/CartierProperties](CartierProperties.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) |
 | RiemannRoch | 2 | [TraceFormula/Statements](Statements.lean) → [RiemannRoch/SeparatingPlaces](../RiemannRoch/SeparatingPlaces.lean) |
 | Frobenius | 1 | [TraceFormula/Statements](Statements.lean) → [Frobenius/IterateFixedPlaces](../Frobenius/IterateFixedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

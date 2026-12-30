@@ -16,17 +16,54 @@ One exit from this directory is [ReciprocityLaws](ReciprocityLaws.lean), importe
 
 [LocalArtinMap/ReciprocityLaws](ReciprocityLaws.lean) → [LocalLanglandsComparison/CuspidalComponents](../../PadicGroups/LocalLanglandsComparison/CuspidalComponents.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReciprocityLaws.lean](ReciprocityLaws.lean#L118) at line 118
+## Statement of `system_eq`
 
-~~~lean
-theorem s_laws [Footing] : St_laws := by
-~~~
+In this directory, [LocalArtinMap.ReciprocityLaws](ReciprocityLaws.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacterFactors.lean](HeckeCharacterFactors.lean#L91) at line 91
+- $\lbrace e : \mathbb{C} \rbrace$
 
-~~~lean
-theorem lr_eq (L : Laws R) (h : PlaceOf t v) (χ : IC K →ₜ* Circle) : lr (system (eta χ)) v = if ∃ e, IsUnramifiedWithValueAt (eta χ) v e then system (eta χ) v else 0 := by
-~~~
+- $( h : \mathbf{N1} \thinspace \chi \thinspace v \thinspace e )$
+
+Here $\mathbf{N1}$ denotes `IsUnramifiedWithValueAt`.
+
+The conclusion is
+
+$$
+\mathsf{system} \thinspace \chi \thinspace v = \lbrace e \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem system_eq
+    {e : ℂ}
+    (h : IsUnramifiedWithValueAt χ v e) :
+    system χ v = {e}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Footing"]
+    m1["ReciprocityLaws"]
+    m2["GoodFieldRules"]
+    m3["WeilCharactersFactor"]
+    m4["TwistsAndDuals"]
+    m5["CuspidalComponents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Parts.Footing](../../Parts/Footing.lean) · [LocalArtinMap.ReciprocityLaws](ReciprocityLaws.lean) · [DeligneLanglandsConstants.GoodFieldRules](../../LFunctions/DeligneLanglandsConstants/GoodFieldRules.lean) · [LocalArtinMap.WeilCharactersFactor](WeilCharactersFactor.lean) · [LocalArtinMap.TwistsAndDuals](TwistsAndDuals.lean) · [LocalLanglandsComparison.CuspidalComponents](../../PadicGroups/LocalLanglandsComparison/CuspidalComponents.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 10 | [LocalArtinMap/GrunwaldWang](GrunwaldWang.lean) → [DeligneLanglandsConstants/TateGaussSums](../../LFunctions/DeligneLanglandsConstants/TateGaussSums.lean) |
 | PadicGroups | 9 | [LocalArtinMap/HeckeCharacterFactors](HeckeCharacterFactors.lean) → [LocalLanglandsComparison/ArtinMap](../../PadicGroups/LocalLanglandsComparison/ArtinMap.lean) |
 | LocalFields | 1 | [LocalArtinMap/WeilCharactersFactor](WeilCharactersFactor.lean) → [Completions/IdeleNorm](../../LocalFields/Completions/IdeleNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

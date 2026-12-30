@@ -16,17 +16,47 @@ One exit from this directory is [Results](Results.lean), imported by [Quaternion
 
 [Row/Results](Results.lean) → [ValuedField/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RowLaw.lean](RowLaw.lean#L122) at line 122
+## Statement of `exists_fraction_right`
 
-~~~lean
-theorem exists_within_of_divides (n : a ≠ 0) (h : ∀ g : 𝔖, a ∣ᵥ g • a) : ∃ s, Within s s a := by
-~~~
+In this directory, [Row.RowLaw](RowLaw.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericMaps.lean](GenericMaps.lean#L112) at line 112
+- $( a : E )$
 
-~~~lean
-theorem exists_row_family (S : Finset ι) (a : ι → E) : ∃ x : ι → E, (∀ i, x i ∈ consts E) ∧ ∀ j ∈ S, ∑ i ∈ S, a i * x i ∣ᵥ a j := by
-~~~
+The conclusion is
+
+$$
+\exists d , \mathsf{IsUnit} \thinspace d \land 0 \le v \thinspace d \land 0 \le v \thinspace ( a \cdot d ) \land \mathsf{len} \thinspace d = \mathsf{pole} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fraction_right
+    (a : E) :
+    ∃ d, IsUnit d ∧ 0 ≤ v d ∧ 0 ≤ v (a * d) ∧ len d = pole a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericMaps"]
+    m1["RowLaw"]
+    m2["Results"]
+    m3["Main"]
+    m4["PrimitiveRows"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Row.GenericMaps](GenericMaps.lean) · [Row.RowLaw](RowLaw.lean) · [Law.Results](../Law/Results.lean) · [Row.Main](Main.lean) · [ReductionRules.PrimitiveRows](../../../FormsAsCovers/ShtukaSquare/ThickPoint/ReductionRules/PrimitiveRows.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Length | 2 | [Row/Results](Results.lean) → [Rank/Main](../../Length/Rank/Main.lean) |
 | Depth | 1 | [Row/Results](Results.lean) → [Depth/Ratio](../Depth/Ratio.lean) |
 | FormsAsCovers | 1 | [Row/RowLaw](RowLaw.lean) → [ReductionRules/PrimitiveRows](../../../FormsAsCovers/ShtukaSquare/ThickPoint/ReductionRules/PrimitiveRows.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

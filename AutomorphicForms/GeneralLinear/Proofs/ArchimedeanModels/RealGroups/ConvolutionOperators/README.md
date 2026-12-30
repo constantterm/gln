@@ -16,17 +16,48 @@ One exit from this directory is [AdjointKernel](AdjointKernel.lean), imported by
 
 [ConvolutionOperators/AdjointKernel](AdjointKernel.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AdjointKernel.lean](AdjointKernel.lean#L61) at line 61
+## Statement of `ex_e`
 
-~~~lean
-theorem main : GroupIntegralInversionInvariant → AdjointOfDifferentiableKernel := by
-~~~
+In this directory, [ConvolutionOperators.IntegralFormula](IntegralFormula.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutation.lean](Commutation.lean#L8) at line 8
+- $( \iota : \mathsf{Type} )$
 
-~~~lean
-theorem main : DistinctPlacesCommute := by
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+The conclusion is
+
+$$
+\exists ( N : \mathbb{N} ) \thinspace ( e : \mathsf{Fin} \thinspace N \simeq \iota ) , \mathsf{List} . \mathsf{ofFn} \thinspace e = ( \mathsf{Finset} . \mathsf{univ} : \mathsf{Finset} \thinspace \iota ) . \mathsf{toList}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_e
+    (ι : Type)
+    [Fintype ι] :
+    ∃ (N : ℕ) (e : Fin N ≃ ι), List.ofFn e = (Finset.univ : Finset ι).toList
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitContinuity"]
+    m1["IntegralFormula"]
+    m2["OrbitBound"]
+    m3["Pointwise"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ConvolutionOperators.OrbitContinuity](OrbitContinuity.lean) · [ConvolutionOperators.IntegralFormula](IntegralFormula.lean) · [ApproximateIdentity.OrbitBound](../../HarmonicAnalysis/ApproximateIdentity/OrbitBound.lean) · [ApproximateIdentity.Pointwise](../../HarmonicAnalysis/ApproximateIdentity/Pointwise.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SmoothVectorIntegrals | 2 | [ConvolutionOperators/CompositeAdjoint](CompositeAdjoint.lean) → [SmoothVectorIntegrals/WeightedMeasure](../SmoothVectorIntegrals/WeightedMeasure.lean) |
 | Admissibility | 1 | [ConvolutionOperators/CommutationFinitePlaces](CommutationFinitePlaces.lean) → [Admissibility/Averaging](../Admissibility/Averaging.lean) |
 | HarmonicAnalysis | 1 | [ConvolutionOperators/IntegralFormula](IntegralFormula.lean) → [ApproximateIdentity/OrbitBound](../../HarmonicAnalysis/ApproximateIdentity/OrbitBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

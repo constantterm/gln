@@ -16,17 +16,47 @@ One exit from this directory is [BlockDecomposition](BlockDecomposition.lean), i
 
 [IwasawaBounds/BlockDecomposition](BlockDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BlockDecomposition.lean](BlockDecomposition.lean#L30) at line 30
+## Statement of `TorusHeightSetup.dec`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.LowerTriangularMinorBound → ArchimedeanWhittakerIntegrals.BlockLowerTriangularMinors → ArchimedeanWhittakerIntegrals.St_cc → ArchimedeanWhittakerIntegrals.Iw…
-~~~
+In this directory, [IwasawaBounds.RowScaling](RowScaling.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GramDeterminants.lean](GramDeterminants.lean#L88) at line 88
+- $( S : \mathbf{N1} \thinspace m \thinspace X \thinspace y \thinspace o \thinspace x \thinspace \tau \thinspace \rho )$
 
-~~~lean
-theorem main : St_gram → IwasawaTorusProductFormula := by
-~~~
+Here $\mathbf{N1}$ denotes `TorusHeightSetup`.
+
+The conclusion is
+
+$$
+( \mathsf{dg} \thinspace x )^{-1} \cdot X = ( ( \mathsf{dg} \thinspace x )^{-1} \cdot y \cdot \mathsf{dg} \thinspace x ) \cdot \mathsf{dg} \thinspace ( x^{-1} \cdot \tau ) \cdot o
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TorusHeightSetup.dec
+    (S : TorusHeightSetup m X y o x τ ρ) :
+    (dg x)⁻¹ * X = ((dg x)⁻¹ * y * dg x) * dg (x⁻¹ * τ) * o
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowerLeftBlock"]
+    m1["RowScaling"]
+    m2["BlockDecomposition"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[IwasawaBounds.LowerLeftBlock](LowerLeftBlock.lean) · [IwasawaBounds.RowScaling](RowScaling.lean) · [IwasawaBounds.BlockDecomposition](BlockDecomposition.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [IwasawaBounds/BlockDecomposition](BlockDecomposition.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

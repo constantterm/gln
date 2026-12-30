@@ -16,17 +16,54 @@ One exit from this directory is [BoundedDegreePoints](BoundedDegreePoints.lean),
 
 [Models/BoundedDegreePoints](BoundedDegreePoints.lean) → [BoundedDegreePoints/OpenStabiliser](../../Curves/BoundedDegreePoints/OpenStabiliser.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedDegreePoints.lean](BoundedDegreePoints.lean#L10) at line 10
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₂₇`
 
-~~~lean
-def ModelGenusCountEquation : Prop := ∃ (p t : ℕ) (g : ℤ) (g' : Fin M.n → ℤ), p.Prime ∧ IsGenus Ω F g ∧ (∀ i, IsGenus κ (M.Fb i) (g' i)) ∧
-~~~
+In a related module on the import path, [UltrafilterLimits.ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationRings.lean](ValuationRings.lean#L8) at line 8
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-def FiniteFunctionsForValuationRings : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (t h : F), IsFunField Ω F → Tra…
-~~~
+- $( a : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₂₇
+    (A : ValuationSubring F)
+    (a : F) :
+    A.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDegreePoints"]
+    m1["ValuesUnderAction"]
+    m2["ValuationRings"]
+    m3["OpenStabiliser"]
+    m4["Part14"]
+    m5["Part15"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Models.BoundedDegreePoints](BoundedDegreePoints.lean) · [UltrafilterLimits.ValuesUnderAction](../../Curves/UltrafilterLimits/ValuesUnderAction.lean) · [Models.ValuationRings](ValuationRings.lean) · [BoundedDegreePoints.OpenStabiliser](../../Curves/BoundedDegreePoints/OpenStabiliser.lean) · [CurveModels.Part14](../../Assembly/CurveModels/Part14.lean) · [CurveModels.Part15](../../Assembly/CurveModels/Part15.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [Models/BoundedDegreePoints](BoundedDegreePoints.lean) → [CurveModels/Part14](../../Assembly/CurveModels/Part14.lean) |
 | Valuations | 3 | [Models/OrdersOnModels](OrdersOnModels.lean) → [Defectless/Statement](../../Valuations/Defectless/Statement.lean) |
 | Combinatorics | 1 | [Models/OrdersOnModels](OrdersOnModels.lean) → [BipartiteGraphFlows/Main](../../Combinatorics/BipartiteGraphFlows/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [MaximumPrinciple](MaximumPrinciple.lean), impor
 
 [Integrality/MaximumPrinciple](MaximumPrinciple.lean) → [VolumeForm/OverconvergentUnit](../OverconvergentUnit.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MaximumPrinciple.lean](MaximumPrinciple.lean#L176) at line 176
+## Statement of `Hyp.expands`
 
-~~~lean
-theorem Hyp.approx (H : Hyp c u) : ∃ l : Filter (UnitsGroupRing K), l.NeBot ∧ ∀ (R : Type) [NormedCommRing R] [Algebra (Unr p) R] [Coef p R] (δ), IsGal δ →
-~~~
+In this directory, [Integrality.MaximumPrinciple](MaximumPrinciple.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultiplicativeSplitting.lean](MultiplicativeSplitting.lean#L152) at line 152
+- $( H : \mathsf{Hyp} \thinspace c \thinspace u )$
 
-~~~lean
-theorem Has.map (h : Z.Has δ η t) (f : R →+* S) (hf : Continuous f) {δ' ξ t'} (k : Z.Has δ' ξ t') (e : ∀ x, f (η x) = ξ x) (et : f t = t') (x) :
-~~~
+- $( \mathsf{hm} : m \ne 0 )$
+
+The conclusion is
+
+$$
+\exists P , \mathsf{Expands} \thinspace Z \thinspace c \thinspace m \thinspace P \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Hyp.expands
+    (H : Hyp c u)
+    (hm : m ≠ 0) :
+    ∃ P, Expands Z c m P u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Annulus"]
+    m1["MaximumPrinciple"]
+    m2["MultiplicativeSplitting"]
+    m3["CircleDiscRings"]
+    m4["OverconvergentUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Integrality.Annulus](Annulus.lean) · [Integrality.MaximumPrinciple](MaximumPrinciple.lean) · [Integrality.MultiplicativeSplitting](MultiplicativeSplitting.lean) · [VolumeForm.CircleDiscRings](../CircleDiscRings.lean) · [VolumeForm.OverconvergentUnit](../OverconvergentUnit.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | OverconvergentUnit.lean | 1 | [Integrality/MaximumPrinciple](MaximumPrinciple.lean) → [VolumeForm/OverconvergentUnit](../OverconvergentUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

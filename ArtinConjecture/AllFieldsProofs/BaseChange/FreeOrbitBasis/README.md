@@ -16,11 +16,55 @@ One exit from this directory is [Basis](Basis.lean), imported by [LefschetzCongr
 
 [FreeOrbitBasis/Basis](Basis.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basis.lean](Basis.lean#L75) at line 75
+## Statement of `TwistedCoefficientModule.lift_of`
 
-~~~lean
-theorem exists_free_reps (A : Type) [CommGroup A] (S : Type) [MulAction A S] :
-~~~
+In a related module on the import path, [Lefschetz.Defs](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/Defs.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( f : S \to M )$
+
+- $( \mathsf{hf} )$
+
+- $( s : S )$
+
+Here $\mathbf{N1}$ denotes `TwistedCoefficientModule`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{lift} \thinspace \chi \thinspace f \thinspace \mathsf{hf} \thinspace ( \mathbf{N1} . \mathsf{of} \thinspace \chi \thinspace s ) = f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TwistedCoefficientModule.lift_of
+    (f : S → M)
+    (hf)
+    (s : S) :
+    TwistedCoefficientModule.lift χ f hf (TwistedCoefficientModule.of χ s) = f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basis"]
+    m2["SmithTheorem"]
+    m3["Statements"]
+    m4["FreeComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m0 --> m4
+```
+
+[Lefschetz.Defs](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/Defs.lean) · [FreeOrbitBasis.Basis](Basis.lean) · [Lefschetz.SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) · [TraceTheorem.Statements](../../../AllFields/BaseChange/LefschetzCongruence/TraceTheorem/Statements.lean) · [Lefschetz.FreeComplexes](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/FreeComplexes.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [FreeOrbitBasis/Basis](Basis.lean) → [Lefschetz/SmithTheorem](../../../AllFields/BaseChange/LefschetzCongruence/Lefschetz/SmithTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [CyclotomicFrobenius](CyclotomicFrobenius.lean),
 
 [Reciprocity/CyclotomicFrobenius](CyclotomicFrobenius.lean) → [UnrestrictedRamification/HeckeInertia](../../../ReciprocityLaw/UnrestrictedRamification/HeckeInertia.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicFrobenius.lean](CyclotomicFrobenius.lean#L61) at line 61
+## Statement of `range_galoisRestrictScalars`
 
-~~~lean
-theorem cyclotomic_frobenius_of_frobenius_elements : FrobeniusElementProperties → TotallyComplexAbelianGroupLemma := by
-~~~
+In this directory, [Reciprocity.RestrictionOfScalars](RestrictionOfScalars.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RestrictionOfScalars.lean](RestrictionOfScalars.lean#L98) at line 98
+- $( E : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem range_galoisRestrictScalars (E : IntermediateField K Ω) : (rs E).range = E.fixingSubgroup := by
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+( \mathsf{rs} \thinspace E ) . \mathsf{range} = E . \mathsf{fixingSubgroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_galoisRestrictScalars
+    (E : IntermediateField K Ω) :
+    (rs E).range = E.fixingSubgroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisInertia"]
+    m1["RestrictionOfScalars"]
+    m2["FrobeniusElements"]
+    m3["CyclotomicFrobenius"]
+    m4["AuxiliaryCharacter"]
+    m5["CyclicCase"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Places.GaloisInertia](../Places/GaloisInertia.lean) · [Reciprocity.RestrictionOfScalars](RestrictionOfScalars.lean) · [Statements.FrobeniusElements](../Statements/FrobeniusElements.lean) · [Reciprocity.CyclotomicFrobenius](CyclotomicFrobenius.lean) · [Reciprocity.AuxiliaryCharacter](AuxiliaryCharacter.lean) · [Reciprocity.CyclicCase](CyclicCase.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCharacters | 5 | [Reciprocity/CyclotomicFrobenius](CyclotomicFrobenius.lean) → [RayCharacters/Part15](../../KummerCharacters/RayCharacters/Part15.lean) |
 | ZetaEstimates | 4 | [Reciprocity/FrobeniusExistence](FrobeniusExistence.lean) → [ZetaEstimates/SplitPrimes](../ZetaEstimates/SplitPrimes.lean) |
 | NumberFieldCase | 2 | [Reciprocity/CyclotomicFrobenius](CyclotomicFrobenius.lean) → [CharactersAndWeights/ConjugationByAutomorphism](../../NumberFieldCase/CharactersAndWeights/ConjugationByAutomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

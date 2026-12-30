@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ManySolutions/Th
 
 [Liouville/Main](Main.lean) → [ThickBoxes/IntegerSites](../IntegerSites.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `Agree.red_graph`
 
-~~~lean
-theorem le_passing (𝔇 : Deep W 𝒱 K) (f : F →+* Cl) {𝕜 : Coef} (mem : ∀ x, f x ∈ 𝕜) (A : S → ∀ i, Matrix (κ i) (ι i) (𝓞 F))
-~~~
+In this directory, [Liouville.Inequality](Inequality.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantSequences.lean](ConstantSequences.lean#L85) at line 85
+- $( h : \mathsf{Agree} \thinspace V \thinspace f \thinspace g )$
 
-~~~lean
-theorem rk_le_portion [Complete K] {S : Type} [Finite S] {a : S → ∀ i, Matrix (J i) (J i) (𝓞 F)} (h : ∀ s, Small (a s)) {Y : S → L.Sub Unit}
-~~~
+- $( p : \mathsf{PosDiv} \thinspace V )$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace V \thinspace f . \mathsf{graph} = \mathsf{red} \thinspace V \thinspace g . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Agree.red_graph
+    (h : Agree V f g)
+    (p : PosDiv V) :
+    red V f.graph = red V g.graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sheaves.Main"]
+    m1["Inequality"]
+    m2["Reduction.Main"]
+    m3["BoundedMatrices"]
+    m4["IntegralMatrices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Sheaves.Main](../../../../../Foundations/Sheaves/Main.lean) · [Liouville.Inequality](Inequality.lean) · [Reduction.Main](../../../../../Foundations/Sheaves/Reduction/Main.lean) · [AdicConstants.BoundedMatrices](../../../../../MaassForms/AdicConstants/BoundedMatrices.lean) · [Liouville.IntegralMatrices](IntegralMatrices.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IntegerSites.lean | 1 | [Liouville/Main](Main.lean) → [ThickBoxes/IntegerSites](../IntegerSites.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

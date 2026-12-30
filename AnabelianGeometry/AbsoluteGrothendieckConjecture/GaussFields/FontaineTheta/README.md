@@ -16,17 +16,50 @@ One exit from this directory is [RootOfUnityNorms](RootOfUnityNorms.lean), impor
 
 [FontaineTheta/RootOfUnityNorms](RootOfUnityNorms.lean) → [Towers/CyclotomicNorms](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/CyclotomicNorms.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootOfUnityNorms.lean](RootOfUnityNorms.lean#L48) at line 48
+## Statement of `af1_untilt_eq_zero`
 
-~~~lean
-theorem norm_root_primitiveRoot_sub_one_pow {ζ₁ ζ₂ : K} (hζ : IsPrimitiveRoot ζ₁ p) (h2 : ζ₂ ^ p = ζ₁)
-~~~
+In this directory, [FontaineTheta.Untilts](Untilts.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RingOfIntegersStatement.lean](RingOfIntegersStatement.lean#L9) at line 9
+- $\lbrace x : \mathsf{PreTilt} \thinspace ( \mathbf{N1} \thinspace K ) \thinspace p \rbrace$
 
-~~~lean
-def tiltPthRoot {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [Fact ¬IsUnit (p : R)]
-~~~
+- $( \mathsf{hx} : x . \mathsf{untilt} = 0 )$
+
+Here $\mathbf{N1}$ denotes `ultrametricClosedUnitBallSubring`.
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem af1_untilt_eq_zero
+    {x : PreTilt (ultrametricClosedUnitBallSubring K) p}
+    (hx : x.untilt = 0) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RingOfIntegersStatement"]
+    m1["Untilts"]
+    m2["RootOfUnityNorms"]
+    m3["CyclotomicNorms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FontaineTheta.RingOfIntegersStatement](RingOfIntegersStatement.lean) · [FontaineTheta.Untilts](Untilts.lean) · [FontaineTheta.RootOfUnityNorms](RootOfUnityNorms.lean) · [Towers.CyclotomicNorms](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/CyclotomicNorms.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateRankTwoLattice | 1 | [FontaineTheta/KernelGenerator](KernelGenerator.lean) → [FontaineTheta/Statements](../../HodgeTateRankTwoLattice/FontaineTheta/Statements.lean) |
 | HyodoTheorem | 1 | [FontaineTheta/SquareQuotientGaloisAction](SquareQuotientGaloisAction.lean) → [LogDerivative/Main](../HyodoTheorem/LogDerivative/Main.lean) |
 | ProPGrothendieckConjecture | 1 | [FontaineTheta/RootOfUnityNorms](RootOfUnityNorms.lean) → [Towers/CyclotomicNorms](../../../ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/Towers/CyclotomicNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

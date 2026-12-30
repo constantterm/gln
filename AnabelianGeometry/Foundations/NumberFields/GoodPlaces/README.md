@@ -16,17 +16,59 @@ One exit from this directory is [FrobeniusExists](FrobeniusExists.lean), importe
 
 [GoodPlaces/FrobeniusExists](FrobeniusExists.lean) → [GenusOneFiniteness/OpenSubgroupGalois](../../FundamentalGroups/GenusOneFiniteness/OpenSubgroupGalois.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusExists.lean](FrobeniusExists.lean#L12) at line 12
+## Statement of `fixed_mem`
 
-~~~lean
-theorem numberFieldFrobeniusExists_holds : NumberFieldFrobeniusExists := by
-~~~
+In this directory, [GoodPlaces.Cofinite](Cofinite.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueFieldAlgebraic.lean](ResidueFieldAlgebraic.lean#L45) at line 45
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem residueFieldAlgebraicOverPrime_holds : ResidueFieldAlgebraicOverPrime := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $( c : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+- $( h : \forall g : \mathsf{HE} . \mathsf{GK} \thinspace K , g \thinspace c = c )$
+
+The conclusion is
+
+$$
+\exists k : K , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) \thinspace k = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_mem
+    {K : Type}
+    [Field K]
+    [CharZero K]
+    (c : HE.Cl K)
+    (h : ∀ g : HE.GK K, g c = c) :
+    ∃ k : K, algebraMap K (HE.Cl K) k = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitAlmostEverywhere"]
+    m1["Cofinite"]
+    m2["Defs"]
+    m3["ResidueAlgebraic"]
+    m4["InstanceFrom<br/>Specialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GoodPlaces.UnitAlmostEverywhere](UnitAlmostEverywhere.lean) · [GoodPlaces.Cofinite](Cofinite.lean) · [GenusZero.Defs](../../FundamentalGroups/GenusZero/Defs.lean) · [DecompositionGroup.ResidueAlgebraic](../../Valuations/DecompositionGroup/ResidueAlgebraic.lean) · [GenusZero.InstanceFromSpecialisation](../../FundamentalGroups/GenusZero/InstanceFromSpecialisation.lean)
 
 ## Files here
 
@@ -60,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 7 | [GoodPlaces/FrobeniusExists](FrobeniusExists.lean) → [GenusOneFiniteness/OpenSubgroupGalois](../../FundamentalGroups/GenusOneFiniteness/OpenSubgroupGalois.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

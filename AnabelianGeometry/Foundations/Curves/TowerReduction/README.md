@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [TowerReduction/Main](Main.lean) → [TripodFamily/RootsOfUnityResidue](../../GaloisRepresentations/TripodFamily/RootsOfUnityResidue.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `ncard_range`
 
-~~~lean
-theorem towerOverGoodReduction_holds : GoodReductionAlmostAll.TowerOverGoodReduction :=
-~~~
+In this directory, [TowerReduction.MarkedPlaces](MarkedPlaces.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L11) at line 11
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem towerPlacesReduce_holds : TowerReductionParts.TowerPlacesReduce := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( S : \mathsf{Fin} \thinspace n \to \mathsf{HPlace} \thinspace K \thinspace F )$
+
+- $( h : \mathsf{Function} . \mathsf{Injective} \thinspace S )$
+
+The conclusion is
+
+$$
+( \mathsf{Set} . \mathsf{range} \thinspace S ) . \mathsf{ncard} = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ncard_range
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    {n : ℕ}
+    (S : Fin n → HPlace K F)
+    (h : Function.Injective S) :
+    (Set.range S).ncard = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MarkedPlaces"]
+    m2["PoleDegree"]
+    m3["FrobeniusConjugation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerReduction.Statements](Statements.lean) · [TowerReduction.MarkedPlaces](MarkedPlaces.lean) · [RiemannRoch.PoleDegree](../Curves/RiemannRoch/PoleDegree.lean) · [OpenSubgroup.FrobeniusConjugation](../../FundamentalGroups/OpenSubgroup/FrobeniusConjugation.lean) · [TowerReduction.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [TowerReduction/Main](Main.lean) → [TripodFamily/RootsOfUnityResidue](../../GaloisRepresentations/TripodFamily/RootsOfUnityResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

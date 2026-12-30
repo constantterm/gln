@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [TripodFamily/Statement](Statement.lean) → [Places/Basic](../../Statements/Places/Basic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `group_le_of_field_le`
 
-~~~lean
-noncomputable def BinomialProductPolynomial (p a c : ℕ) : Polynomial (ZMod p) :=
-~~~
+In this directory, [TripodFamily.Restriction](Restriction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Restriction.lean](Restriction.lean#L39) at line 39
+- $\lbrace Y \thinspace Z : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-theorem trace_eq_of_common_cover (hFz1 : FrobeniusElementsExist₃) {p l : ℕ} [Fact p.Prime] [Fact l.Prime] (hpl : p ≠ l) {ka K : Type} [Field ka] [Finite ka]
-~~~
+- $( h : Y . F \le Z . F )$
+
+The conclusion is
+
+$$
+Z . G \le Y . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem group_le_of_field_le
+    {Y Z : Cv K}
+    (h : Y.F ≤ Z.F) :
+    Z.G ≤ Y.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Restriction"]
+    m2["Determinant"]
+    m3["Basic"]
+    m4["EmbeddingLaws"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Places.Part02](../../Statements/Places/Part02.lean) · [TripodFamily.Restriction](Restriction.lean) · [Tripod.Determinant](../../Statements/Tripod/Determinant.lean) · [Places.Basic](../../Statements/Places/Basic.lean) · [KummerTheory.EmbeddingLaws](../../Statements/KummerTheory/EmbeddingLaws.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 5 | [TripodFamily/Statement](Statement.lean) → [Places/Basic](../../Statements/Places/Basic.lean) |
 | FundamentalGroups | 1 | [TripodFamily/RootsOfUnityResidue](RootsOfUnityResidue.lean) → [TowerKernel/PrimePowerOrder](../../FundamentalGroups/TowerKernel/PrimePowerOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

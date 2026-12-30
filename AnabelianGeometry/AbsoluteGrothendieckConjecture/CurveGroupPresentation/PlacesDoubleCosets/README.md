@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PlacesDoubleCosets/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `singlePoleFunction_last`
 
-~~~lean
-theorem placesDoubleCosets_statement : Dbl_Cut := by
-~~~
+In this directory, [PlacesDoubleCosets.PolesOnLine](PolesOnLine.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationRingsOverPoints.lean](ValuationRingsOverPoints.lean#L71) at line 71
+- $( y : \mathsf{Fin} \thinspace m \to k )$
 
-~~~lean
-theorem exists_valuationSubring_stabiliser_eq_procyclic {y : Fin m → k} {ζ : ℕ+ → Ω} {ν : Fin (m + 1) → Geo k Ω} (hζ : PuncturedLineGroup.Sys ζ) (h : PuncturedLineGroup.AreCanonicalGenerators k y ζ ν)
-~~~
+Here $\mathbf{N1}$ denotes `singlePoleFunction`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace m ) = \mathsf{RatFunc} . X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem singlePoleFunction_last
+    (y : Fin m → k) :
+    singlePoleFunction y (Fin.last m) = RatFunc.X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["PolesOnLine"]
+    m2["InertiaGeneratedAtPoints"]
+    m3["ValuationRingsOverPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveGroupPresentation.Statement](../Statement.lean) · [PlacesDoubleCosets.PolesOnLine](PolesOnLine.lean) · [LineInertia.InertiaGeneratedAtPoints](../../MarkedLineExtensions/LineInertia/InertiaGeneratedAtPoints.lean) · [PlacesDoubleCosets.ValuationRingsOverPoints](ValuationRingsOverPoints.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Foundations | 1 | [PlacesDoubleCosets/Main](Main.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | Theorems.lean | 1 | [PlacesDoubleCosets/Main](Main.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

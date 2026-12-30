@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LocalRestriction/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `pr_eq_of_mem_Gam`
 
-~~~lean
-theorem localRestrictionTheorem_holds (l : ℕ) [Fact l.Prime] : LocalRestrictionTheorem l := by
-~~~
+In this directory, [LocalRestriction.CentreFreeSection](CentreFreeSection.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HodgeTateCondition.lean](HodgeTateCondition.lean#L11) at line 11
+- $\lbrace e \thinspace e^{\prime} : E \rbrace$
 
-~~~lean
-theorem hodgeTate_extension_of_action (l : ℕ) [Fact l.Prime] {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-~~~
+- $\lbrace \tau : \mathbf{N1} \thinspace l \rbrace$
+
+- $( h : ( e , \tau ) \in \mathsf{Gam} \thinspace \mathsf{pr} \thinspace l \thinspace \iota )$
+
+- $( h^{\prime} : ( e^{\prime} , \tau ) \in \mathsf{Gam} \thinspace \mathsf{pr} \thinspace l \thinspace \iota )$
+
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace e = \mathsf{pr} \thinspace e^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_eq_of_mem_Gam
+    {e e' : E}
+    {τ : padicAbsGaloisGroup l}
+    (h : (e, τ) ∈ Gam pr l ι)
+    (h' : (e', τ) ∈ Gam pr l ι) :
+    pr e = pr e'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionRestriction"]
+    m1["CentreFreeSection"]
+    m2["SameOuterAction"]
+    m3["HodgeTateCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalRestriction.ExtensionRestriction](ExtensionRestriction.lean) · [LocalRestriction.CentreFreeSection](CentreFreeSection.lean) · [MarkedExtensions.SameOuterAction](../../GenusZeroGluing/MarkedExtensions/SameOuterAction.lean) · [LocalRestriction.HodgeTateCondition](HodgeTateCondition.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MarkedExtensionRigidity | 1 | [LocalRestriction/HodgeTateCondition](HodgeTateCondition.lean) → [MarkedExtensionRigidity/ProjectiveLineInstance](../MarkedExtensionRigidity/ProjectiveLineInstance.lean) |
 | Theorems.lean | 1 | [LocalRestriction/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

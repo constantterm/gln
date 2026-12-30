@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DepthClusters/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `mem_depthClass`
 
-~~~lean
-theorem depthSystemClusterDecomposition_holds : DepthSystemClusterDecomposition := by
-~~~
+In this directory, [DepthClusters.DepthClasses](DepthClasses.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaminarFamilies.lean](LaminarFamilies.lean#L6) at line 6
+- $\lbrace h : \mathsf{Fin} \thinspace m \to \mathsf{Fin} \thinspace m \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_isLaminarWeightedFamily {e m : ℕ} {ι : Type} [Fintype ι] (col : ι → Fin e) (I : ι → Finset (Fin m))
-~~~
+- $\lbrace \tau : \mathbb{R} \rbrace$
+
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace m \rbrace$
+
+The conclusion is
+
+$$
+j \in \mathsf{depthClass} \thinspace h \thinspace \tau \thinspace i \leftrightarrow ( i = j \lor \tau \le h \thinspace i \thinspace j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_depthClass
+    {h : Fin m → Fin m → ℝ}
+    {τ : ℝ}
+    {i j : Fin m} :
+    j ∈ depthClass h τ i ↔ (i = j ∨ τ ≤ h i j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["DepthClasses"]
+    m2["DepthClusters.Main"]
+    m3["DepthTheorems"]
+    m4["IntegralLogarithm.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DepthsAndLogarithms.IntermediateStatements](../IntermediateStatements.lean) · [DepthClusters.DepthClasses](DepthClasses.lean) · [DepthClusters.Main](Main.lean) · [DepthsAndLogarithms.DepthTheorems](../DepthTheorems.lean) · [IntegralLogarithm.Main](../IntegralLogarithm/Main.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DepthTheorems.lean | 1 | [DepthClusters/Main](Main.lean) → [DepthsAndLogarithms/DepthTheorems](../DepthTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

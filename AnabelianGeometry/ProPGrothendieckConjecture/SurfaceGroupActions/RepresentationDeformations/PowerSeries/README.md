@@ -16,17 +16,55 @@ One exit from this directory is [FunctionCoefficients](FunctionCoefficients.lean
 
 [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [Eigenfunctions/ZeroWeight](../Eigenfunctions/ZeroWeight.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FunctionCoefficients.lean](FunctionCoefficients.lean#L173) at line 173
+## Statement of `EvOp.mem`
 
-~~~lean
-theorem rep_and_derivation_mem_evM (rp : FamiliesDerivationsFromGenerators) [Finite σ] [Nonempty n] {ρ : X.Q →* Matrix n n (PS p σ)} (f : IsIntegralResiduallyTrivial ρ) : ⇑ρ ∈ evM X σ n (evS X) ∧ ∀ D, D…
-~~~
+In this directory, [PowerSeries.FunctionCoefficients](FunctionCoefficients.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L201) at line 201
+- $\lbrace T : X . F \to X . F \rbrace$
 
-~~~lean
-lemma eventually_rel_action_inv {R : X.Q → X.Q → Prop} (hR : ∀ q, ∀ᶠ x in nhds (q, q), R x.1 x.2) : ∀ᶠ e in nhds (1 : X.E), ∀ q, R q (X.κ e⁻¹ q) := by
-~~~
+- $( h : \mathsf{EvOp} \thinspace T )$
+
+- $\lbrace f \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{evS} \thinspace X \to T \thinspace f \in \mathsf{evS} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem EvOp.mem
+    {T : X.F → X.F}
+    (h : EvOp T)
+    {f} :
+    f ∈ evS X → T f ∈ evS X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesLinearity"]
+    m1["AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.PowerSeries.FunctionCoefficients"]
+    m2["StableLevelsDefs"]
+    m3["ZeroWeight"]
+    m4["AtEveryPrime.ProPGrothendieckConjecture.SurfaceGroupActions.<br/>RepresentationDeformations.PowerSeries.FunctionCoefficients"]
+    m5["LogarithmBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralFamilies.SeriesLinearity](../IntegralFamilies/SeriesLinearity.lean) · [PowerSeries.FunctionCoefficients](FunctionCoefficients.lean) · [CupProduct.StableLevelsDefs](../CupProduct/StableLevelsDefs.lean) · [Eigenfunctions.ZeroWeight](../Eigenfunctions/ZeroWeight.lean) · [PowerSeries.FunctionCoefficients](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/PowerSeries/FunctionCoefficients.lean) · [Analytic.LogarithmBound](../Analytic/LogarithmBound.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [PowerSeries/PartialCoefficients](PartialCoefficients.lean) → [Assembly/OpenImagePart01](../Assembly/OpenImagePart01.lean) |
 | Deformations | 3 | [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [Deformations/FreeAlgebraNaturality](../Deformations/FreeAlgebraNaturality.lean) |
 | Formality | 3 | [PowerSeries/FunctionCoefficients](FunctionCoefficients.lean) → [Formality/MatrixActionOnHomomorphisms](../Formality/MatrixActionOnHomomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Unimodularity](Unimodularity.lean), imported by
 
 [AdelicMeasures/Unimodularity](Unimodularity.lean) → [MassFormula/VanishingComponents](../MassFormula/VanishingComponents.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Unimodularity.lean](Unimodularity.lean#L6) at line 6
+## Statement of `finOf_apply`
 
-~~~lean
-def Unimod : Prop := ∀ (k : Type) [Field k] [NumberField k] (r : ℕ) (Z : Fix k r),
-~~~
+In a related module on the import path, [Fubini.FiniteComponents](../../Adeles/Fubini/FiniteComponents.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilFormulaCutoff.lean](WeilFormulaCutoff.lean#L11) at line 11
+- $( T : \mathsf{Finset} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace K ) )$
 
-~~~lean
-def WeilCut : Prop := ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
-~~~
+- $( y : \forall w : T , w . 1 . \mathsf{adicCompletion} \thinspace K )$
+
+- $( w : T )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{finOf} \thinspace T \thinspace y \thinspace w . 1 = y \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finOf_apply
+    (T : Finset (RamanujanSelberg.Pl K))
+    (y : ∀ w : T, w.1.adicCompletion K)
+    (w : T) :
+    finOf T y w.1 = y w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicFubini"]
+    m1["FiniteComponents"]
+    m2["WeilFormulaCutoff"]
+    m3["CapelliHypotheses"]
+    m4["BoundedLocalFactor"]
+    m5["MassChain"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[AdelicMeasures.AdelicFubini](AdelicFubini.lean) · [Fubini.FiniteComponents](../../Adeles/Fubini/FiniteComponents.lean) · [AdelicMeasures.WeilFormulaCutoff](WeilFormulaCutoff.lean) · [GammaFactors.CapelliHypotheses](../GammaFactors/CapelliHypotheses.lean) · [LocalKernels.BoundedLocalFactor](../LocalKernels/BoundedLocalFactor.lean) · [MassFormula.MassChain](../MassFormula/MassChain.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TestFunctions | 3 | [AdelicMeasures/Unimodularity](Unimodularity.lean) → [TestFunctions/SystemPieces](../TestFunctions/SystemPieces.lean) |
 | MassFormula | 2 | [AdelicMeasures/Unimodularity](Unimodularity.lean) → [MassFormula/VanishingComponents](../MassFormula/VanishingComponents.lean) |
 | Slices | 2 | [AdelicMeasures/Unimodularity](Unimodularity.lean) → [Slices/LocalSlicePieces](../Slices/LocalSlicePieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

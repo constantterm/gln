@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [ScalarAction/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `below`
 
-~~~lean
-theorem ArtinGalois.Fam.summandCharacterAndVanishing_holds : ArtinGalois.Fam.SummandCharacterAndVanishing := by
-~~~
+In this directory, [ScalarAction.ScalarValue](ScalarValue.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nakayama.lean](Nakayama.lean#L6) at line 6
+- $( \mathsf{hE} : C . \mathbf{N1} \thinspace \sigma \thinspace r \thinspace \rho \thinspace y \thinspace e \thinspace \mathsf{Ep} )$
 
-~~~lean
-theorem ArtinGalois.Fam.heckeChainMapsSpanEnd_holds : ArtinGalois.Fam.HeckeChainMapsSpanEnd := by
-~~~
+- $( \mathsf{hD} : C . \mathbf{N2} \thinspace \sigma \thinspace r \thinspace \rho \thinspace \mathsf{Ep} \thinspace \mathsf{rD} \thinspace \mathsf{dD} \thinspace f \thinspace g )$
+
+- $( \mathsf{hS} : C . \mathsf{Simple} \thinspace D . \beta \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `IsIdempotentChainMapData`, $\mathbf{N2}$ denotes `IsMinimalModelOfSummand`.
+
+The conclusion is
+
+$$
+\forall i \lt D . \beta , \mathsf{rD} \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem below
+    (hE : C.IsIdempotentChainMapData σ r ρ y e Ep)
+    (hD : C.IsMinimalModelOfSummand σ r ρ Ep rD dD f g)
+    (hS : C.Simple D.β y) :
+    ∀ i < D.β, rD i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvectors"]
+    m1["ScalarValue"]
+    m2["Main"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ScalarAction.Eigenvectors](Eigenvectors.lean) · [ScalarAction.ScalarValue](ScalarValue.lean) · [ScalarAction.Main](Main.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 8 | [ScalarAction/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

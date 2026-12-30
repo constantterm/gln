@@ -16,11 +16,52 @@ One exit from this directory is [LocalizedModuleGluing](LocalizedModuleGluing.le
 
 [Localization/LocalizedModuleGluing](LocalizedModuleGluing.lean) → [Differentials/TopDifferentialsAffineSections](../../Schemes/Differentials/TopDifferentialsAffineSections.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalizedModuleGluing.lean](LocalizedModuleGluing.lean#L136) at line 136
+## Statement of `le_left`
 
-~~~lean
-theorem IsLocalizedModule.existsUnique_forall_eq_of_span_range_eq_top
-~~~
+In a related module on the import path, [Differentials.TopDifferentialsAffineSections](../../Schemes/Differentials/TopDifferentialsAffineSections.lean#L460) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace W : X . \mathsf{Opens} \rbrace$
+
+- $( a \thinspace b : \Gamma ( X , W ) )$
+
+The conclusion is
+
+$$
+X . \mathsf{basicOpen} \thinspace ( a \cdot b ) \le X . \mathsf{basicOpen} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma le_left
+    {W : X.Opens}
+    (a b : Γ(X, W)) :
+    X.basicOpen (a * b) ≤ X.basicOpen a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalizedModuleGluing"]
+    m1["TopDifferentials<br/>AffineSections"]
+    m2["OpenCommand"]
+    m3["KaehlerAffineSections"]
+    m4["KaehlerModule"]
+    m5["TranslationExtension<br/>MinimalModel"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[Localization.LocalizedModuleGluing](LocalizedModuleGluing.lean) · [Differentials.TopDifferentialsAffineSections](../../Schemes/Differentials/TopDifferentialsAffineSections.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Differentials.KaehlerAffineSections](../../Schemes/Differentials/KaehlerAffineSections.lean) · [SheavesOfModules.KaehlerModule](../../../Definitions/SheavesOfModules/KaehlerModule.lean) · [NeronModels.TranslationExtensionMinimalModel](../../AbelianVarieties/NeronModels/TranslationExtensionMinimalModel.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Schemes | 2 | [Localization/LocalizedModuleGluing](LocalizedModuleGluing.lean) → [Differentials/TopDifferentialsAffineSections](../../Schemes/Differentials/TopDifferentialsAffineSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

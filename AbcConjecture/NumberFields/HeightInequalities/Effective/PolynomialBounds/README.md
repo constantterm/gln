@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialSizes](PolynomialSizes.lean), importe
 
 [PolynomialBounds/PolynomialSizes](PolynomialSizes.lean) → [AlgebraicPoints/IsolatedPointHeight](../../../AlgebraicPoints/IsolatedPointHeight.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialSizes.lean](PolynomialSizes.lean#L344) at line 344
+## Statement of `l1Norm_add_le`
 
-~~~lean
-theorem boundedLaws_alt : BoundedLaws := by
-~~~
+In this directory, [PolynomialBounds.PolynomialSizes](PolynomialSizes.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CramerTangentVector.lean](CramerTangentVector.lean#L191) at line 191
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem tangentQuotOf : TangentQuotOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{l1Norm} \thinspace ( P + Q ) \le \mathsf{l1Norm} \thinspace P + \mathsf{l1Norm} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l1Norm_add_le
+    (P Q : MvPolynomial σ ℤ) :
+    l1Norm (P + Q) ≤ l1Norm P + l1Norm Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialSize"]
+    m1["PolynomialSizes"]
+    m2["IsolatedPointHeight"]
+    m3["IntoTorus"]
+    m4["MinimalFactor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Polynomials.PolynomialSize](../../../Vojta/Effective/Polynomials/PolynomialSize.lean) · [PolynomialBounds.PolynomialSizes](PolynomialSizes.lean) · [AlgebraicPoints.IsolatedPointHeight](../../../AlgebraicPoints/IsolatedPointHeight.lean) · [AlgebraicPoints.IntoTorus](../../../AlgebraicPoints/IntoTorus.lean) · [SheetAtPoint.MinimalFactor](../../Points/SheetAtPoint/MinimalFactor.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicPoints | 2 | [PolynomialBounds/PolynomialSizes](PolynomialSizes.lean) → [AlgebraicPoints/IntoTorus](../../../AlgebraicPoints/IntoTorus.lean) |
 | GenericPoint | 2 | [PolynomialBounds/PolynomialSizes](PolynomialSizes.lean) → [GenericPoint/EtaleRelations](../GenericPoint/EtaleRelations.lean) |
 | Points | 1 | [PolynomialBounds/PolynomialSizes](PolynomialSizes.lean) → [SheetAtPoint/MinimalFactor](../../Points/SheetAtPoint/MinimalFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

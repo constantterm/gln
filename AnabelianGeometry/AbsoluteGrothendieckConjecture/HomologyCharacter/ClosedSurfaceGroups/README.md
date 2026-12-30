@@ -16,17 +16,51 @@ One exit from this directory is [SplitTowers/Points](SplitTowers/Points.lean), i
 
 [SplitTowers/Points](SplitTowers/Points.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitTowers/Points.lean](SplitTowers/Points.lean#L845) at line 845
+## Statement of `mem_conjSubgroup_iff_crossed`
 
-~~~lean
-theorem points_exist_of_gaussField_existence (hE : GenusZeroDataExist p) : Pnt_Cut p := points_exist_of_nonempty_gaussField p (hE.2.1 1)
-~~~
+In this subtree, [CrossedTowers.Conjugation](CrossedTowers/Conjugation.lean#L606) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompleteCurves/UnramifiedSection.lean](CompleteCurves/UnramifiedSection.lean#L62) at line 62
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem exists_tower_lift_of_section (T : Pre0 A) {V : Subgroup X.F} [FiniteDimensional (RatFunc (Qb p)) (T.M V)]
-~~~
+Here $\mathbf{N1}$ denotes `GaloisCrossedProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubgroup_iff_crossed
+    (x : GaloisCrossedProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompleteCurves.Main"]
+    m1["Conjugation"]
+    m2["Openness"]
+    m3["Basic"]
+    m4["CrossedProducts.Main"]
+    m5["Generators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurves.Main](CompleteCurves/Main.lean) · [CrossedTowers.Conjugation](CrossedTowers/Conjugation.lean) · [SplitTowers.Openness](SplitTowers/Openness.lean) · [CrossedProducts.Basic](CrossedProducts/Basic.lean) · [CrossedProducts.Main](CrossedProducts/Main.lean) · [CrossedTowers.Generators](CrossedTowers/Generators.lean)
 
 ## Subdirectories
 
@@ -68,5 +102,3 @@ theorem exists_tower_lift_of_section (T : Pre0 A) {V : Subgroup X.F} [FiniteDime
 | AtEveryPrime | 159 | [CompleteCurves/LocalTheoremFromWeights](CompleteCurves/LocalTheoremFromWeights.lean) → [CompleteCurves/LocalTheoremFromWeights](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/LocalTheoremFromWeights.lean) |
 | InertiaLocalTheorem | 7 | [CompleteCurves/LocalTheoremFromWeights](CompleteCurves/LocalTheoremFromWeights.lean) → [InertiaLocalTheorem/SectionOverOpenSubgroup](../InertiaLocalTheorem/SectionOverOpenSubgroup.lean) |
 | ProPGrothendieckConjecture | 5 | [CompleteCurves/UnramifiedSection](CompleteCurves/UnramifiedSection.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

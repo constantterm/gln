@@ -16,17 +16,45 @@ One exit from this directory is [Poles](Poles.lean), imported by [Laurent/GaussL
 
 [TwoVariables/Poles](Poles.lean) → [GaussLemma/ValuationBound](../GaussLemma/ValuationBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Poles.lean](Poles.lean#L167) at line 167
+## Statement of `swap_mem_val₂_iff`
 
-~~~lean
-theorem Meromorphic.expand (h : Y.Meromorphic) (n) : (Y.image (expand n)).Meromorphic := by simpa
-~~~
+In this directory, [TwoVariables.VariableExchange](VariableExchange.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Taylor.lean](Taylor.lean#L165) at line 165
+- $( h : X \in \mathsf{plane} \thinspace F )$
 
-~~~lean
-theorem groupLaw_comp_taylor : groupLaw.comp taylor = (map taylor).comp (taylor (F := F)) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Ser} . \mathsf{swap} \thinspace X \in \mathsf{Val}_{2} \thinspace a \thinspace b \leftrightarrow X \in \mathsf{Val}_{2} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swap_mem_val₂_iff
+    (h : X ∈ plane F) :
+    Ser.swap X ∈ Val₂ a b ↔ X ∈ Val₂ b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["VariableExchange"]
+    m2["Taylor"]
+    m3["Composition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwoVariables.Evaluation](Evaluation.lean) · [TwoVariables.VariableExchange](VariableExchange.lean) · [TwoVariables.Taylor](Taylor.lean) · [TwoVariables.Composition](Composition.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Dirichlet | 2 | [TwoVariables/Composition](Composition.lean) → [Dirichlet/Defs](../Dirichlet/Defs.lean) |
 | GaussLemma | 2 | [TwoVariables/Poles](Poles.lean) → [GaussLemma/ProductsOfCopies](../GaussLemma/ProductsOfCopies.lean) |
 | Residue | 1 | [TwoVariables/Shear](Shear.lean) → [Residue/Unramified](../Residue/Unramified.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

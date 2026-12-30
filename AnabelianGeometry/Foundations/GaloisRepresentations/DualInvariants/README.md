@@ -16,17 +16,49 @@ One exit from this directory is [Reduction](Reduction.lean), imported by [LFunct
 
 [DualInvariants/Reduction](Reduction.lean) → [PoleChebotarev/Main](../../LFunctions/PoleChebotarev/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Reduction.lean](Reduction.lean#L60) at line 60
+## Statement of `dualInvariantsVanish_of`
 
-~~~lean
-theorem dualInvariantsVanishOpen_W0pow {l : ℕ} [Fact l.Prime] {C E : Type} [Field C] [Field E] [Algebra ℚ_[l] E]
-~~~
+In this directory, [DualInvariants.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatricesNearOne.lean](MatricesNearOne.lean#L78) at line 78
+- $( \mathsf{hcore} : \mathbf{N1} )$
 
-~~~lean
-theorem traceSqEqFourOfPowFixedRowVector_holds : TraceSqEqFourOfPowFixedRowVector := by
-~~~
+Here $\mathbf{N1}$ denotes `TraceSqEqFourOfPowFixedRowVector`, $\mathbf{N2}$ denotes `DualInvariantsVanish`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dualInvariantsVanish_of
+    (hcore : TraceSqEqFourOfPowFixedRowVector) :
+    DualInvariantsVanish
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeterminantAndTrace"]
+    m1["Main"]
+    m2["FromThreeSteps"]
+    m3["ContinuityConstants"]
+    m4["FromTowerAndCount"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DualInvariants.DeterminantAndTrace](DeterminantAndTrace.lean) · [DualInvariants.Main](Main.lean) · [LefschetzRationality.FromThreeSteps](../../LFunctions/LefschetzRationality/FromThreeSteps.lean) · [PoleChebotarev.ContinuityConstants](../../LFunctions/PoleChebotarev/ContinuityConstants.lean) · [LefschetzRationality.FromTowerAndCount](../../LFunctions/LefschetzRationality/FromTowerAndCount.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 5 | [DualInvariants/MatricesNearOne](MatricesNearOne.lean) → [PoleChebotarev/Main](../../LFunctions/PoleChebotarev/Main.lean) |
 | InertiaKernel | 2 | [DualInvariants/RootsOfUnityNearOne](RootsOfUnityNearOne.lean) → [InertiaKernel/TrivialOnInertia](../InertiaKernel/TrivialOnInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

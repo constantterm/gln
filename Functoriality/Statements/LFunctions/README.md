@@ -16,17 +16,49 @@ One exit from this directory is [CompletedLFunctions/Contragredient](CompletedLF
 
 [CompletedLFunctions/Contragredient](CompletedLFunctions/Contragredient.lean) → [ReciprocityModels/CuspForms](../../../Results/Clauses/NumberFields/ReciprocityModels/CuspForms.lean) → [ReciprocityModels/Main](../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CompletedLFunctions/Contragredient.lean](CompletedLFunctions/Contragredient.lean#L669) at line 669
+## Statement of `exists_mem_xC`
 
-~~~lean
-theorem hTwo (n : ArchimedeanLanglandsParameter.NormRep) (d : AdmissibleModelClauses) (x : TransferCuspidality.CuspidalityInputs) (s : TransferCuspidality.SymCrit) (c : TransferCuspidality.SymChr) (l : …
-~~~
+In this subtree, [CompletedLFunctions.RealGammaFactors](CompletedLFunctions/RealGammaFactors.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinLFunctions/GaloisFamilyUnique.lean](ArtinLFunctions/GaloisFamilyUnique.lean#L121) at line 121
+- $( a : \mathbb{Z} \times \mathbb{C} )$
 
-~~~lean
-theorem artinAdmissibleReduction_holds : ArtinAdmissibleReduction := by
-~~~
+The conclusion is
+
+$$
+\exists u , u \in \mathsf{xC} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_xC
+    (a : ℤ × ℂ) :
+    ∃ u, u ∈ xC a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RealGammaFactors"]
+    m2["PartialSums"]
+    m3["SeparatingWeights"]
+    m4["Contragredient"]
+    m5["FiniteFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Main](../../SmallRank/RealGroups/LanglandsClassification/Main.lean) · [CompletedLFunctions.RealGammaFactors](CompletedLFunctions/RealGammaFactors.lean) · [UnitaryExponents.PartialSums](../../SmallRank/RealGroups/UnitaryExponents/PartialSums.lean) · [RankinSelberg.SeparatingWeights](../../SmallRank/LFunctions/RankinSelberg/SeparatingWeights.lean) · [CompletedLFunctions.Contragredient](CompletedLFunctions/Contragredient.lean) · [CompletedLFunctions.FiniteFactors](CompletedLFunctions/FiniteFactors.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem artinAdmissibleReduction_holds : ArtinAdmissibleReduction := by
 | ArtinConjecture | 12 | [CompletedLFunctions/ArchimedeanComparison](CompletedLFunctions/ArchimedeanComparison.lean) → [ConverseNiceness/FactorComparison](../../../ArtinConjecture/GaloisFields/LFunctions/ConverseNiceness/FactorComparison.lean) |
 | Results | 6 | [ArtinLFunctions/DirichletCharacter](ArtinLFunctions/DirichletCharacter.lean) → [ReciprocityModels/Hypotheses](../../../Results/Clauses/NumberFields/ReciprocityModels/Hypotheses.lean) |
 | GaloisRepresentations | 2 | [JacquetShalika/Classification](JacquetShalika/Classification.lean) → [ArtinFamilies/InductionMatching](../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

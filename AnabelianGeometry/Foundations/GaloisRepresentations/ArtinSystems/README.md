@@ -16,17 +16,69 @@ One exit from this directory is [GeometricSubgroupClosed](GeometricSubgroupClose
 
 [ArtinSystems/GeometricSubgroupClosed](GeometricSubgroupClosed.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricSubgroupClosed.lean](GeometricSubgroupClosed.lean#L37) at line 37
+## Statement of `commutator_le_geometricSubgroup`
 
-~~~lean
-theorem geometricSubgroupProfinite_holds : GeometricSubgroupProfinite := by
-~~~
+In this directory, [ArtinSystems.GeometricSubgroupClosed](GeometricSubgroupClosed.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusPowers.lean](FrobeniusPowers.lean#L10) at line 10
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem kSet_symm {L : Type} [Field L] (p : ℕ) (g : GK L) {x : Cl L}
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( \mathsf{kb} \thinspace L : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace \mathsf{kb} ]$
+
+- $[ \mathsf{CharP} \thinspace \mathsf{kb} \thinspace p ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace \mathsf{kb} \thinspace L ]$
+
+Here $\mathbf{N1}$ denotes `GeometricGaloisSubgroup`.
+
+The conclusion is
+
+$$
+\mathsf{commutator} \thinspace ( \mathsf{GK} \thinspace L ) \le \mathbf{N1}_{5} \thinspace L \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem commutator_le_geometricSubgroup
+    (p : ℕ)
+    (hp : p.Prime)
+    (kb L : Type)
+    [Field kb]
+    [CharP kb p]
+    [Field L]
+    [Algebra kb L] :
+    commutator (GK L) ≤ GeometricGaloisSubgroup₅ L p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusPowers"]
+    m1["GeometricSubgroupClosed"]
+    m2["AutomorphismGroupCompact"]
+    m3["AutomorphismsCommute"]
+    m4["Part03"]
+    m5["TwistedGroupRingMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinSystems.FrobeniusPowers](FrobeniusPowers.lean) · [ArtinSystems.GeometricSubgroupClosed](GeometricSubgroupClosed.lean) · [LevelZeroDatum.AutomorphismGroupCompact](../../FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean) · [FrobeniusDensity.AutomorphismsCommute](../../FieldTheory/FrobeniusDensity/AutomorphismsCommute.lean) · [InvariantCharacters.Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) · [GroupRingDeterminant.TwistedGroupRingMap](../../LFunctions/GroupRingDeterminant/TwistedGroupRingMap.lean)
 
 ## Files here
 
@@ -65,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [ArtinSystems/RelationFamily](RelationFamily.lean) → [ConverseTheorem/Statement](../../Curves/ConverseTheorem/Statement.lean) |
 | FundamentalGroups | 2 | [ArtinSystems/GeometricSubgroupClosed](GeometricSubgroupClosed.lean) → [InvariantCharacters/Part03](../../FundamentalGroups/InvariantCharacters/Part03.lean) |
 | LFunctions | 1 | [ArtinSystems/GeometricSubgroupClosed](GeometricSubgroupClosed.lean) → [GroupRingDeterminant/TwistedGroupRingMap](../../LFunctions/GroupRingDeterminant/TwistedGroupRingMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [LocalFactorInductivity](LocalFactorInductivity.
 
 [SolubleConverseTheorem/LocalFactorInductivity](LocalFactorInductivity.lean) → [Transfer/FinitePlaces](../../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFactorInductivity.lean](LocalFactorInductivity.lean#L101) at line 101
+## Statement of `nr_le_one`
 
-~~~lean
-theorem SolubleTowers.Cv.localFactorInductivity_holds : SolubleTowers.Cv.LocalFactorInductivity := fun F K _ _ h =>
-~~~
+In this directory, [SolubleConverseTheorem.Statement](Statement.lean#L292) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L644) at line 644
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem small (U : LocalLanglandsCorrespondence.UnitaryCuspidalParameters) (Z : SupercuspidalCorrespondenceExists) (hS : SyA) (hD : DeepEx) (h : F ≤ K) {m : ℕ} {Θ : PrimeIndexedFunctionSystem} (S : IsCh…
-~~~
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `AdelicSymplecticBasics`.
+
+The conclusion is
+
+$$
+\mathsf{nr} \thinspace v \thinspace x \le 1 \leftrightarrow v . \mathsf{valuation} \thinspace K \thinspace x \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma nr_le_one
+    (v : AdelicSymplecticBasics.Pl K)
+    (x : K) :
+    nr v x ≤ 1 ↔ v.valuation K x ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Statement"]
+    m2["FirstInequality"]
+    m3["ExactParameters"]
+    m4["LocalFactorInductivity"]
+    m5["HeckeCharacter<br/>Construction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SolubleConverseTheorem.Statement](Statement.lean) · [Reciprocity.FirstInequality](../../ClassFieldTheory/Reciprocity/FirstInequality.lean) · [LocalLanglands.ExactParameters](../../PadicGroups/LocalLanglands/ExactParameters.lean) · [SolubleConverseTheorem.LocalFactorInductivity](LocalFactorInductivity.lean) · [SolubleConverseTheorem.HeckeCharacterConstruction](HeckeCharacterConstruction.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [SolubleConverseTheorem/SmallParameters](SmallParameters.lean) → [BaseChange/IsobaricMembers](../../../../Reciprocity/RegularWeight/AutomorphicForms/BaseChange/IsobaricMembers.lean) |
 | TensorProducts | 4 | [SolubleConverseTheorem/ParameterFamilies](ParameterFamilies.lean) → [Niceness/TensorDatum](../../../TensorProducts/Niceness/TensorDatum.lean) |
 | Results | 2 | [SolubleConverseTheorem/LocalFactorInductivity](LocalFactorInductivity.lean) → [Transfer/FinitePlaces](../../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

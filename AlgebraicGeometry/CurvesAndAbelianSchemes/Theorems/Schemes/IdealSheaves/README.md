@@ -16,17 +16,47 @@ One exit from this directory is [ComapAffineIdeal](ComapAffineIdeal.lean), impor
 
 [IdealSheaves/ComapAffineIdeal](ComapAffineIdeal.lean) → [ZeroScheme/CoefficientIdeal](../ZeroScheme/CoefficientIdeal.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComapAffineIdeal.lean](ComapAffineIdeal.lean#L159) at line 159
+## Statement of `range_subschemeι_vanishingIdeal`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_le
-~~~
+In this directory, [IdealSheaves.ReducedInducedSubscheme](ReducedInducedSubscheme.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModuleInclusionRange.lean](ModuleInclusionRange.lean#L70) at line 70
+- $( Z : \mathsf{Closeds} \thinspace X )$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.IdealSheafData.range_moduleIota_app_and_injective
-~~~
+The conclusion is
+
+$$
+\mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{vanishingIdeal} \thinspace Z ) . \mathsf{subscheme} \iota = ( Z : \mathsf{Set} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem range_subschemeι_vanishingIdeal
+    (Z : Closeds X) :
+    Set.range (vanishingIdeal Z).subschemeι = (Z : Set X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ReducedInducedSubscheme"]
+    m2["JacobianEqOn<br/>PrimePowerTorsion"]
+    m3["JacobianReduced<br/>ClosedSubgroup"]
+    m4["JacobianSmoothIdentity<br/>ComponentPerfectField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [IdealSheaves.ReducedInducedSubscheme](ReducedInducedSubscheme.lean) · [Rigidity.JacobianEqOnPrimePowerTorsion](../../AbelianVarieties/Rigidity/JacobianEqOnPrimePowerTorsion.lean) · [AlgebraicGroupStructure.JacobianReducedClosedSubgroup](../AlgebraicGroupStructure/JacobianReducedClosedSubgroup.lean) · [AlgebraicGroupStructure.JacobianSmoothIdentityComponentPerfectField](../AlgebraicGroupStructure/JacobianSmoothIdentityComponentPerfectField.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicGroupStructure | 6 | [IdealSheaves/ReducedInducedSubscheme](ReducedInducedSubscheme.lean) → [AlgebraicGroupStructure/JacobianReducedClosedSubgroup](../AlgebraicGroupStructure/JacobianReducedClosedSubgroup.lean) |
 | InvertibleIdealSheaves | 5 | [IdealSheaves/ModuleInclusionRange](ModuleInclusionRange.lean) → [InvertibleIdealSheaves/CanonicalSectionZeroScheme](../InvertibleIdealSheaves/CanonicalSectionZeroScheme.lean) |
 | ProjectiveSpace | 3 | [IdealSheaves/ComapAffineIdeal](ComapAffineIdeal.lean) → [ProjectiveSpace/IdealSheafBaseChange](../ProjectiveSpace/IdealSheafBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

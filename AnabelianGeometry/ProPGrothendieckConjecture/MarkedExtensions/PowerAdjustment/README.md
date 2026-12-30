@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [PowerAdjustment/Main](Main.lean) → [MarkedExtensions/Main](../Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L136) at line 136
+## Statement of `n0_holds`
 
-~~~lean
-theorem n0_of (uf : MovingCuspBasicProperties) : N0 := (fun _ => n0_holds) uf
-~~~
+In this directory, [PowerAdjustment.Main](Main.lean#L131) gives the following theorem. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L55) at line 55
+The conclusion is
 
-~~~lean
-theorem n0_core (A : FilledCuspSurfaceGroup p g n P F) (J : P → C(F, ℤ_[p]) →ₗ[ℤ_[p]] ℤ_[p]) (j1 : ∀ x y, A.φ x = 1 → A.φ y = 1 → ∀ f, J (x * y) f = J x f + J y f)
-~~~
+$$
+\mathsf{N0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n0_holds :
+    N0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["PowerAdjustment.Main"]
+    m2["MarkedExtensions.Main"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PowerAdjustment.Lemmas](Lemmas.lean) · [PowerAdjustment.Main](Main.lean) · [MarkedExtensions.Main](../Main.lean) · [Assembly.Part04](../../IrreducibleLayers/InertiaAction/Assembly/Part04.lean)
 
 ## Files here
 
@@ -52,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PowerAdjustment/Main](Main.lean) → [MarkedExtensions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [MackeyDecomposition](MackeyDecomposition.lean),
 
 [EpsilonFactors/MackeyDecomposition](MackeyDecomposition.lean) → [Parameters/StrongMultiplicityOne](../../../Statements/AutomorphicForms/Parameters/StrongMultiplicityOne.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MackeyDecomposition.lean](MackeyDecomposition.lean#L1603) at line 1603
+## Statement of `mem_placesOver_iff_placeBelow_eq`
 
-~~~lean
-theorem del511 (hc' : CFT) (hD : DeligneEpsilonExistsUnique₂) (hF : T.HeckeFunctionalEquation₃) (hS : T.LogEulerTermsSummable) (hB : T.Brauer0) : Del511 := by
-~~~
+In this directory, [EpsilonFactors.MackeyDecomposition](MackeyDecomposition.lean#L1211) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1697) at line 1697
+- $( h : k \le L )$
 
-~~~lean
-lemma tate_transport {x' : Pt} (F : x.K ≃+* x'.K) (hF : Continuous F) (hF' : Continuous F.symm)
-~~~
+- $\lbrace v \thinspace w \rbrace$
+
+The conclusion is
+
+$$
+w \in \mathsf{placesOver}_{5} \thinspace h \thinspace v \leftrightarrow \mathsf{bl} \thinspace k \thinspace w = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_placesOver_iff_placeBelow_eq
+    (h : k ≤ L)
+    {v w} :
+    w ∈ placesOver₅ h v ↔ bl k w = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LambdaProduct"]
+    m1["MackeyDecomposition"]
+    m2["RelationTheorem"]
+    m3["Conductors"]
+    m4["DeligneTheorems"]
+    m5["AuxiliaryCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EpsilonFactors.LambdaProduct](LambdaProduct.lean) · [EpsilonFactors.MackeyDecomposition](MackeyDecomposition.lean) · [EpsilonFactors.RelationTheorem](RelationTheorem.lean) · [AlgebraicCharacters.Conductors](../../ClassFieldTheory/AlgebraicCharacters/Conductors.lean) · [EpsilonFactors.DeligneTheorems](DeligneTheorems.lean) · [EpsilonFactors.AuxiliaryCharacter](AuxiliaryCharacter.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 12 | [EpsilonFactors/MackeyDecomposition](MackeyDecomposition.lean) → [Parameters/StrongMultiplicityOne](../../../Statements/AutomorphicForms/Parameters/StrongMultiplicityOne.lean) |
 | EllipticCurves | 11 | [EpsilonFactors/DeligneTheorems](DeligneTheorems.lean) → [Conductor/StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) |
 | GaloisRepresentations | 11 | [EpsilonFactors/LambdaProduct](LambdaProduct.lean) → [WeilDeligne/Main](../../GaloisRepresentations/WeilDeligne/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

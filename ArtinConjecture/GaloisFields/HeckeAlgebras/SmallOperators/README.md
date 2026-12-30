@@ -16,17 +16,51 @@ One exit from this directory is [SeparationFromSums](SeparationFromSums.lean), i
 
 [SmallOperators/SeparationFromSums](SeparationFromSums.lean) → [SpectralTheory/IsobaricSigmaCompact](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/IsobaricSigmaCompact.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparationFromSums.lean](SeparationFromSums.lean#L153) at line 153
+## Statement of `bd_ex`
 
-~~~lean
-theorem far_coverFamily (hL2 : L2) (hU : FarUnionLaurentTorus) (hCC : HeckeLaurentNormComparisonCostNonzero) {V : Set (RamanujanSelberg.Pl K)} {Z : Set (Pt K)} {x : Pt K}
-~~~
+In this directory, [SmallOperators.LaurentPolynomials](LaurentPolynomials.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterTwists.lean](CharacterTwists.lean#L120) at line 120
+$$
+( p : \mathbf{N1}_{2} \thinspace d )
+$$
 
-~~~lean
-theorem twist_ex (f : RamanujanSelberg.Form K) (t : ℝ) : ∃ φ : RamanujanSelberg.G K f.n → ℂ, RamanujanSelberg.IsCuspForm φ ∧
-~~~
+Here $\mathbf{N1}$ denotes `MvLaurentPolynomial`.
+
+The conclusion is
+
+$$
+\exists L : \mathbb{N} , 1 \le L \land \mathsf{Bd} \thinspace p \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_ex
+    (p : MvLaurentPolynomial₂ d) :
+    ∃ L : ℕ, 1 ≤ L ∧ Bd p L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonzeroParameter<br/>Statements"]
+    m1["LaurentPolynomials"]
+    m2["SeparationFromFamily"]
+    m3["CountabilityStatements"]
+    m4["SeparationFromSums"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SmallOperators.NonzeroParameterStatements](NonzeroParameterStatements.lean) · [SmallOperators.LaurentPolynomials](LaurentPolynomials.lean) · [SmallOperators.SeparationFromFamily](SeparationFromFamily.lean) · [SmallOperators.CountabilityStatements](CountabilityStatements.lean) · [SmallOperators.SeparationFromSums](SeparationFromSums.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 5 | [SmallOperators/CharacterTwists](CharacterTwists.lean) → [IsobaricSums/TwistExistence](../../AutomorphicForms/IsobaricSums/TwistExistence.lean) |
 | SolubleLayers | 1 | [SmallOperators/SeparationFromSums](SeparationFromSums.lean) → [SpectralTheory/IsobaricSigmaCompact](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/IsobaricSigmaCompact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

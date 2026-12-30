@@ -16,17 +16,66 @@ One exit from this directory is [Artin](Artin.lean), imported by [Crystalline/Ro
 
 [Kurihara/Artin](Artin.lean) → [RootTower/Fields](../RootTower/Fields.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Artin.lean](Artin.lean#L15) at line 15
+## Statement of `IsBC.artin`
 
-~~~lean
-theorem IsBC.artin (h : Z.IsBC Z') (st : R.IsStep D D') (E : L.geo.Step L'.geo) {K K'} (k : Z.IsKurihara₂ L K) (k' : Z'.IsKurihara₂ L' K') :
-~~~
+In this directory, [Kurihara.Artin](Artin.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinLeadingTerm.lean](ArtinLeadingTerm.lean#L14) at line 14
+- $( h : Z . \mathsf{IsBC} \thinspace Z^{\prime} )$
 
-~~~lean
-theorem lead_swap [Fam.IsIso D.B] [Fam.IsIso D'.B] (hV : Z.V.Laws) (hV' : Z'.V.Laws) (st : R.IsStep D D') (E : L.geo.Step L'.geo) {χ}
-~~~
+- $( \mathsf{st} : R . \mathsf{IsStep} \thinspace D \thinspace D^{\prime} )$
+
+- $( E : L . \mathsf{geo} . \mathsf{Step} \thinspace L^{\prime} . \mathsf{geo} )$
+
+- $\lbrace K \thinspace K^{\prime} \rbrace$
+
+$$
+( k : Z . \mathsf{IsKurihara}_{2} \thinspace L \thinspace K )
+$$
+
+$$
+( k^{\prime} : Z^{\prime} . \mathsf{IsKurihara}_{2} \thinspace L^{\prime} \thinspace K^{\prime} )
+$$
+
+The conclusion is
+
+$$
+E . \mathsf{Artin} \thinspace K \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBC.artin
+    (h : Z.IsBC Z')
+    (st : R.IsStep D D')
+    (E : L.geo.Step L'.geo)
+    {K K'}
+    (k : Z.IsKurihara₂ L K)
+    (k' : Z'.IsKurihara₂ L' K') :
+    E.Artin K K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinLeadingTerm"]
+    m1["Complements.LinearMethod.<br/>Crystalline.Kurihara.Artin"]
+    m2["Jet"]
+    m3["SolubleLayers.LinearMethod.<br/>Crystalline.Kurihara.Artin"]
+    m4["Fields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Kurihara.ArtinLeadingTerm](ArtinLeadingTerm.lean) · [Kurihara.Artin](Artin.lean) · [Artin.Jet](../Artin/Jet.lean) · [Kurihara.Artin](../../../../LinearMethod/Crystalline/Kurihara/Artin.lean) · [RootTower.Fields](../RootTower/Fields.lean)
 
 ## Subdirectories
 
@@ -60,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RootTower | 1 | [Kurihara/Artin](Artin.lean) → [RootTower/Fields](../RootTower/Fields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

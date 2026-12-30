@@ -16,17 +16,60 @@ One exit from this directory is [ExponentialIntegral](ExponentialIntegral.lean),
 
 [Holomorphy/ExponentialIntegral](ExponentialIntegral.lean) → [RankinSelbergHolomorphy/BaseCase](../../EigenvectorFromZeros/RankinSelbergHolomorphy/BaseCase.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentialIntegral.lean](ExponentialIntegral.lean#L36) at line 36
+## Statement of `rationalInvariant_of_unipotentInvariant`
 
-~~~lean
-theorem hol {X : Type} [MeasurableSpace X] (μ : Measure X) (F : X → ℂ) (l : X → ℝ) (T : ℝ)
-~~~
+In a related module on the import path, [EulerFactorisation.Integrability](../EulerFactorisation/Integrability.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnfoldedIntegral.lean](UnfoldedIntegral.lean#L80) at line 80
+- $( \mathsf{hmat} : \mathbf{N1} )$
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → ReductionTheory.St_unf → ReductionTheory.St_int → ReductionTheory.St_int0 → MirabolicExpansion.St_chain → MellinIntegralSlabBound → UnfoldingAlongTow…
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( f : G \thinspace k \thinspace m \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \mathbf{N2} \thinspace 0 \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `St_mat`, $\mathbf{N2}$ denotes `IsInvariantUnipotentTrivialColumns`, $\mathbf{N3}$ denotes `IsInvariantRationalUnipotentFromRow`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rationalInvariant_of_unipotentInvariant
+    (hmat : St_mat)
+    {m : ℕ}
+    (f : G k m → ℝ)
+    (hf : IsInvariantUnipotentTrivialColumns 0 f) :
+    IsInvariantRationalUnipotentFromRow 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialIntegral"]
+    m1["Integrability"]
+    m2["BaseCase"]
+    m3["MellinTransform"]
+    m4["Holomorphy"]
+    m5["TestVectorFamilies"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Holomorphy.ExponentialIntegral](ExponentialIntegral.lean) · [EulerFactorisation.Integrability](../EulerFactorisation/Integrability.lean) · [RankinSelbergHolomorphy.BaseCase](../../EigenvectorFromZeros/RankinSelbergHolomorphy/BaseCase.lean) · [ComplexAnalysis.MellinTransform](../../ConverseTheoremPreliminaries/ComplexAnalysis/MellinTransform.lean) · [MellinTransform.Holomorphy](../../ArchimedeanModels/RealGroups/MellinTransform/Holomorphy.lean) · [RankinSelbergIntegrals.TestVectorFamilies](../../../RankinSelbergIntegrals/TestVectorFamilies.lean)
 
 ## Files here
 
@@ -56,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 1 | [Holomorphy/ExponentialIntegral](ExponentialIntegral.lean) → [RankinSelbergHolomorphy/BaseCase](../../EigenvectorFromZeros/RankinSelbergHolomorphy/BaseCase.lean) |
 | EulerFactorisation | 1 | [Holomorphy/ExponentialIntegral](ExponentialIntegral.lean) → [EulerFactorisation/Integrability](../EulerFactorisation/Integrability.lean) |
 | InducedSystems | 1 | [Holomorphy/UnfoldedIntegral](UnfoldedIntegral.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [SparseSubsystems](SparseSubsystems.lean), impor
 
 [Cover/SparseSubsystems](SparseSubsystems.lean) → [GenericJets/TermSections](../../Flat/GenericJets/TermSections.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SparseSubsystems.lean](SparseSubsystems.lean#L71) at line 71
+## Statement of `exists_countable`
 
-~~~lean
-theorem Sparse.mul [Complete Ω] {N P Q : Ω.Sub Unit} {S : Set Site} (h : Sparse k N A s ε) (s0 : 0 ≤ s) (r : k.Rich) (kp : k P) (kq : k Q)
-~~~
+In a related module on the import path, [Shadow.Defs](../../../../Foundations/Nullstellensatz/Shadow/Defs.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L33) at line 33
+- $( o : \forall t , \mathsf{On} \thinspace U \thinspace ( C \thinspace t ) )$
 
-~~~lean
-theorem hull_le_of_sparse (u : ℕ → ℕ) {N : ℕ → (Fun F.k).Sub Unit} {R A : ℕ → (Fun K.k).Sub Unit} {M} :
-~~~
+The conclusion is
+
+$$
+\exists S \subseteq U , S . \mathsf{Countable} \land \forall t , \mathsf{On} \thinspace S \thinspace ( C \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (o : ∀ t, On U (C t)) :
+    ∃ S ⊆ U, S.Countable ∧ ∀ t, On S (C t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shadow.Defs"]
+    m1["SparseSubsystems"]
+    m2["Rational<br/>Approximation.Defs"]
+    m3["Lemmas"]
+    m4["TermSections"]
+    m5["Lattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Shadow.Defs](../../../../Foundations/Nullstellensatz/Shadow/Defs.lean) · [Cover.SparseSubsystems](SparseSubsystems.lean) · [RationalApproximation.Defs](../Defs.lean) · [Cover.Lemmas](Lemmas.lean) · [GenericJets.TermSections](../../Flat/GenericJets/TermSections.lean) · [Shadow.Lattice](../../../../Foundations/Nullstellensatz/Shadow/Lattice.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Flat | 2 | [Cover/SparseSubsystems](SparseSubsystems.lean) → [GenericJets/TermSections](../../Flat/GenericJets/TermSections.lean) |
 | Pieces | 1 | [Cover/Lemmas](Lemmas.lean) → [Pieces/PieceSections](../Pieces/PieceSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

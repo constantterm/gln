@@ -16,17 +16,48 @@ One exit from this directory is [Sheets](Sheets.lean), imported by [Family/Varie
 
 [Smoothness/Sheets](Sheets.lean) → [Varieties/Basic](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Basic.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sheets.lean](Sheets.lean#L9) at line 9
+## Statement of `Sit.onto`
 
-~~~lean
-theorem shtRow_of (hP : ParRow) : ShtRow := by
-~~~
+In this directory, [Smoothness.OntoDenseUnramified](OntoDenseUnramified.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L155) at line 155
+- $( h : \mathsf{Sit} \thinspace D \thinspace \Phi \thinspace T )$
 
-~~~lean
-theorem smZRow_of (hK : Stk) (hD : DerRow) (hR : RelRow) : SiegelFamiliesDef5 := (sm_rows hK hD hR).2
-~~~
+- $( \eta )$
+
+The conclusion is
+
+$$
+\exists x \in \mathsf{closure} \thinspace ( \Phi \thinspace^{\prime \prime} \thinspace D ) , T \thinspace x = \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sit.onto
+    (h : Sit D Φ T)
+    (η) :
+    ∃ x ∈ closure (Φ '' D), T x = η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ImageOfImmersion"]
+    m1["OntoDenseUnramified"]
+    m2["FormsGradientsRanks"]
+    m3["Sheets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Smoothness.ImageOfImmersion](ImageOfImmersion.lean) · [Smoothness.OntoDenseUnramified](OntoDenseUnramified.lean) · [Smoothness.FormsGradientsRanks](FormsGradientsRanks.lean) · [Smoothness.Sheets](Sheets.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Smoothness/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | One.lean | 1 | [Smoothness/Sheets](Sheets.lean) → [SiegelFamilies/One](../One.lean) |
 | Rescaling | 1 | [Smoothness/SystemOfParameters](SystemOfParameters.lean) → [Rescaling/LinearParameters](../Rescaling/LinearParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [CuspForms/Statement](CuspForms/Statement.lean),
 
 [CuspForms/Statement](CuspForms/Statement.lean) → [Compatibility/Interface](../../../Reciprocity/LocalLanglands/Compatibility/Interface.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Functoriality/ArtinAutomorphy.lean](Functoriality/ArtinAutomorphy.lean#L1352) at line 1352
+## Statement of `isobaricDual_singleton_iff`
 
-~~~lean
-theorem artinAutomorphy_holds (I : In) : AutomorphicRepresentationsGL.C5 :=
-~~~
+In this subtree, [BaseChangeAndInduction.Global](BaseChangeAndInduction/Global.lean#L532) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms/SatakeForm.lean](CuspForms/SatakeForm.lean#L13) at line 13
+- $( a \thinspace b : \mathsf{CF} \thinspace k )$
 
-~~~lean
-abbrev IsobaricMultiset (K : Type) [Field K] [NumberField K] := Multiset (UC K × ℝ)
-~~~
+The conclusion is
+
+$$
+\mathsf{dualI} \thinspace \lbrace a \rbrace = \lbrace b \rbrace \leftrightarrow D \thinspace a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isobaricDual_singleton_iff
+    (a b : CF k) :
+    dualI {a} = {b} ↔ D a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeCharacter"]
+    m1["Global"]
+    m2["NormLift"]
+    m3["Basic"]
+    m4["ConverseTheorem"]
+    m5["Unitarity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArtinMap.HeckeCharacter](../ClassFieldTheory/ArtinMap/HeckeCharacter.lean) · [BaseChangeAndInduction.Global](BaseChangeAndInduction/Global.lean) · [BaseChangeGL1.NormLift](../AutomorphicForms/BaseChangeGL1/NormLift.lean) · [TensorProduct.Basic](../AutomorphicForms/TensorProduct/Basic.lean) · [BaseChangeAndInduction.ConverseTheorem](BaseChangeAndInduction/ConverseTheorem.lean) · [BaseChangeAndInduction.Unitarity](BaseChangeAndInduction/Unitarity.lean)
 
 ## Subdirectories
 
@@ -89,5 +121,3 @@ abbrev IsobaricMultiset (K : Type) [Field K] [NumberField K] := Multiset (UC K �
 | GaloisRepresentations | 158 | [GaloisRepresentations/HeckePolynomialRationality](GaloisRepresentations/HeckePolynomialRationality.lean) → [Polarisable/Main](../GaloisRepresentations/Polarisable/Main.lean) |
 | TraceFormula | 103 | [TraceFormula/TwistedTraceFormula](TraceFormula/TwistedTraceFormula.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) |
 | ModuliSpaces | 75 | [UnitaryShimuraVariety/ShimuraDatum](UnitaryShimuraVariety/ShimuraDatum.lean) → [IntegralModels/SplitPlaces](../ModuliSpaces/IntegralModels/SplitPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

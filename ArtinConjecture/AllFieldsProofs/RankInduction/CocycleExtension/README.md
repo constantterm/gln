@@ -16,11 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [CocycleExtension/Basic](Basic.lean) → [LinkingOverField/DualSelmer](../LinkingOverField/DualSelmer.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L42) at line 42
+## Statement of `inertiaOff_anti`
 
-~~~lean
-theorem isRep_adjoint_hMod (h : IsBase A 𝔶) (C : Cut n) {S : D.K.Lev} (hs : sols O n S ≤ 𝔶) (T : D.K.Lev) (hST : S ≤ T) :
-~~~
+In a related module on the import path, [Representations.Basic](../../../SolubleLayers/SelmerGroups/Representations/Basic.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : S \subseteq T )$
+
+The conclusion is
+
+$$
+\mathsf{inertiaOff} \thinspace K \thinspace T \subseteq \mathsf{inertiaOff} \thinspace K \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaOff_anti
+    (h : S ⊆ T) :
+    inertiaOff K T ⊆ inertiaOff K S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representations.Basic"]
+    m1["CocycleExtension.Basic"]
+    m2["Representability"]
+    m3["TatePairingDefs"]
+    m4["DualSelmer"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Representations.Basic](../../../SolubleLayers/SelmerGroups/Representations/Basic.lean) · [CocycleExtension.Basic](Basic.lean) · [RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [Duality.TatePairingDefs](../../../SolubleLayers/SelmerGroups/Duality/TatePairingDefs.lean) · [LinkingOverField.DualSelmer](../LinkingOverField/DualSelmer.lean) · [LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean)
 
 ## Files here
 
@@ -48,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinkingOverField | 1 | [CocycleExtension/Basic](Basic.lean) → [LinkingOverField/DualSelmer](../LinkingOverField/DualSelmer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

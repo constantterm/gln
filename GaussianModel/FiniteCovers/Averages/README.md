@@ -16,17 +16,45 @@ One exit from this directory is [Values/AmbientInstances](Values/AmbientInstance
 
 [Values/AmbientInstances](Values/AmbientInstances.lean) → [Superrigidity/Main](../Rigidity/Superrigidity/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [VariationalPrinciple.lean](VariationalPrinciple.lean#L35) at line 35
+## Statement of `pick_cases`
 
-~~~lean
-theorem unique (e : ∀ y : L.SubspaceFlag, y.height ≠ ∞ → g y = g' y) : Y = Y' :=
-~~~
+In this directory, [Averages.Thresholds](Thresholds.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values/Main.lean](Values/Main.lean#L32) at line 32
+- $( r \thinspace \zeta )$
 
-~~~lean
-theorem hasLieCurves (h : ∀ (Z' : Flow) [Linear Z'] (q : Onto Z Z'), ∃ ι, HasNoDiffusionPart (S.curve q (Linear.lie Z')).energy ι) : HasLieCurves S.T :=
-~~~
+The conclusion is
+
+$$
+\mathsf{pick} \thinspace W \thinspace m \thinspace r \thinspace \zeta = 0 \lor \exists i \in W . \mathsf{index} , W . \kappa \thinspace i \thinspace \zeta \ne 0 \land \mathsf{pick} \thinspace W \thinspace m \thinspace r \thinspace \zeta = m \thinspace i \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pick_cases
+    (r ζ) :
+    pick W m r ζ = 0 ∨ ∃ i ∈ W.index, W.κ i ζ ≠ 0 ∧ pick W m r ζ = m i ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Calculus"]
+    m1["Thresholds"]
+    m2["Defs"]
+    m3["OrdinaryMarkings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Averages.Calculus](Calculus.lean) · [Averages.Thresholds](Thresholds.lean) · [Values.Defs](Values/Defs.lean) · [Averages.OrdinaryMarkings](OrdinaryMarkings.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rigidity | 5 | [Values/AmbientInstances](Values/AmbientInstances.lean) → [Superrigidity/Main](../Rigidity/Superrigidity/Main.lean) |
 | Algebraicity | 3 | [Averages/VariationalPrinciple](VariationalPrinciple.lean) → [NeutralBundle/DegreeConcavity](../Algebraicity/NeutralBundle/DegreeConcavity.lean) |
 | Converse | 3 | [Values/Congruences](Values/Congruences.lean) → [Cells/Congruences](../Converse/GlobalFlags/Cells/Congruences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

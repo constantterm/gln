@@ -16,17 +16,51 @@ One exit from this directory is [Part04](Part04.lean), imported by [Assembly/Cus
 
 [HoweVectors/Part04](Part04.lean) → [CuspFormsGLn/Part03](../../Assembly/CuspFormsGLn/Part03.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L161) at line 161
+## Statement of `mir_iff_mem_mirabolicSubgroup`
 
-~~~lean
-theorem howeVector_lemma_of_whittakerUniqueness : G1 → WhittakerFunctionUniqueness₂ → Four → CuspFormTwistsAndAdjoints → FormDeterminedByMirabolicWhittaker → Lo.HoweSubgroupProperties → Lo.IwL → ScL := by
-~~~
+In this directory, [HoweVectors.Part04](Part04.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L206) at line 206
+- $\lbrace x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( k + 1 ) ) \thinspace K \rbrace$
 
-~~~lean
-theorem howe_implication_holds : HoweOf := by
-~~~
+Here $\mathbf{N1}$ denotes `IsMirabolicMatrix`, $\mathbf{N2}$ denotes `MirabolicSubgroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \leftrightarrow x \in \mathbf{N2} \thinspace k \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mir_iff_mem_mirabolicSubgroup
+    {x : GL (Fin (k + 1)) K} :
+    IsMirabolicMatrix x ↔ x ∈ MirabolicSubgroup k K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Part04"]
+    m2["HoweMean"]
+    m3["HoweVectors.Part03"]
+    m4["Assembly.Cusp<br/>FormsGLn.Part03"]
+    m5["AutomorphicForms.<br/>CuspFormsGLn.Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[HoweVectors.Main](Main.lean) · [HoweVectors.Part04](Part04.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [HoweVectors.Part03](Part03.lean) · [CuspFormsGLn.Part03](../../Assembly/CuspFormsGLn/Part03.lean) · [CuspFormsGLn.Part03](../CuspFormsGLn/Part03.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspFormsGLn | 3 | [HoweVectors/Main](Main.lean) → [CuspFormsGLn/Part09](../CuspFormsGLn/Part09.lean) |
 | LFunctions | 2 | [HoweVectors/Main](Main.lean) → [LocalGammaFactor/ChangeOfCharacter](../../LFunctions/LocalGammaFactor/ChangeOfCharacter.lean) |
 | Whittaker | 1 | [HoweVectors/Part04](Part04.lean) → [Whittaker/Part02](../Whittaker/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

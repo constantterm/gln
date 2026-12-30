@@ -16,17 +16,54 @@ One exit from this directory is [TotallyRealModularity](TotallyRealModularity.le
 
 [EllipticCurves/TotallyRealModularity](TotallyRealModularity.lean) → [EndTheorems/Part03](../EndTheorems/Part03.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyRealModularity.lean](TotallyRealModularity.lean#L10) at line 10
+## Statement of `prim`
 
-~~~lean
-theorem modularity_fontaineMazur_and_compatibleSystems :
-~~~
+In a related module on the import path, [ResiduallyIrreducible.Adequacy](../../GaloisRepresentations/ResiduallyIrreducible/Adequacy.lean#L542) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorems.lean](MainTheorems.lean#L8) at line 8
+- $( X : \mathsf{Fld} )$
 
-~~~lean
-theorem modularity_main_theorems : (Main ∧ HasseWeilTotallyReal ∧ SatoTateNonCMTotallyReal ∧ SerreCMCriterion ∧ RealJModularityCMField ∧ ReciprocalGenusTwoModularity) ∧
-~~~
+- $[ \mathbf{N1} \thinspace \mathbb{Q} \thinspace X ]$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists \theta \in X , \forall g : G , g \thinspace \theta = \theta \to g \in \mathsf{Gal} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prim
+    (X : Fld)
+    [FiniteDimensional ℚ X] :
+    ∃ θ ∈ X, ∀ g : G, g θ = θ → g ∈ Gal X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adequacy"]
+    m1["TotallyRealModularity"]
+    m2["LevelEqualsConductor"]
+    m3["StatementComparison"]
+    m4["FunctionalEquation"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[ResiduallyIrreducible.Adequacy](../../GaloisRepresentations/ResiduallyIrreducible/Adequacy.lean) · [EllipticCurves.TotallyRealModularity](TotallyRealModularity.lean) · [Conductor.LevelEqualsConductor](../../EllipticCurves/Conductor/LevelEqualsConductor.lean) · [Conductor.StatementComparison](../../EllipticCurves/Conductor/StatementComparison.lean) · [Conductor.FunctionalEquation](../../EllipticCurves/Conductor/FunctionalEquation.lean) · [EndTheorems.Part03](../EndTheorems/Part03.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EndTheorems | 2 | [EllipticCurves/TotallyRealModularity](TotallyRealModularity.lean) → [EndTheorems/Part03](../EndTheorems/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

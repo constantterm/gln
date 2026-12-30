@@ -16,17 +16,52 @@ One exit from this directory is [EntireFamily](EntireFamily.lean), imported by [
 
 [InductiveStep/EntireFamily](EntireFamily.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EntireFamily.lean](EntireFamily.lean#L97) at line 97
+## Statement of `Gamma_complex_ne_zero_of_re_pos`
 
-~~~lean
-theorem main : WeightedIntegralOfEntireFamilyNonzero := by
-~~~
+In this directory, [InductiveStep.ModulusPower](ModulusPower.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralIdentity.lean](IntegralIdentity.lean#L10) at line 10
+- $( w : \mathbb{C} )$
 
-~~~lean
-theorem main : St_row → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → IntegralIdentityForExtraEntry := by
-~~~
+- $( h : 0 \lt w . \mathsf{re} )$
+
+The conclusion is
+
+$$
+\mathsf{Gamma} \mathbb{C} \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Gamma_complex_ne_zero_of_re_pos
+    (w : ℂ)
+    (h : 0 < w.re) :
+    Gammaℂ w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinant"]
+    m1["ModulusPower"]
+    m2["InductiveIdentity"]
+    m3["Fubini"]
+    m4["KernelContinuity"]
+    m5["SchwartzIntegrability"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LastRowIntegration.Determinant](../LastRowIntegration/Determinant.lean) · [InductiveStep.ModulusPower](ModulusPower.lean) · [ArchimedeanParameters.InductiveIdentity](../../../ArchimedeanParameters/InductiveIdentity.lean) · [RankinSelbergBase.Fubini](../RankinSelbergBase/Fubini.lean) · [InductiveStep.KernelContinuity](KernelContinuity.lean) · [OrderOfZero.SchwartzIntegrability](../OrderOfZero/SchwartzIntegrability.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 5 | [InductiveStep/EntireFamily](EntireFamily.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | OrderOfZero | 2 | [InductiveStep/LowerRankIntegrability](LowerRankIntegrability.lean) → [OrderOfZero/SchwartzIntegrability](../OrderOfZero/SchwartzIntegrability.lean) |
 | ArchimedeanRankinSelberg | 1 | [InductiveStep/IntegrandInvariance](IntegrandInvariance.lean) → [TriangularIntegrals/LeftWhittakerBound](../../ArchimedeanRankinSelberg/TriangularIntegrals/LeftWhittakerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

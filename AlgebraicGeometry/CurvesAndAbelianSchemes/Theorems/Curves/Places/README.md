@@ -16,17 +16,54 @@ One exit from this directory is [RationalIffDegreeOne](RationalIffDegreeOne.lean
 
 [Places/RationalIffDegreeOne](RationalIffDegreeOne.lean) → [TateModule/KernelBound](../../../../../Functoriality/SmallRank/EllipticCurves/TateModule/KernelBound.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalIffDegreeOne.lean](RationalIffDegreeOne.lean#L29) at line 29
+## Statement of `mem_iff_ord_nonneg`
 
-~~~lean
-theorem AlgebraicCurve.Place.isRational_iff_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) : v.IsRational ↔ v.deg = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra…
-~~~
+In this directory, [Places.DegreePositive](DegreePositive.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationSubringAdicValuation.lean](ValuationSubringAdicValuation.lean#L7) at line 7
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem FermatLemmas.Dup.AlgebraicCurve.Place.mem_iff_adicValuation_le_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} :
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `toValuationSubring`.
+
+The conclusion is
+
+$$
+f \in v . \mathbf{N1} \leftrightarrow 0 \le v . \mathsf{ord} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_ord_nonneg
+    {f : F}
+    (hf : f ≠ 0) :
+    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["DegreePositive"]
+    m2["DivisorClassGroup"]
+    m3["IsCurveOver"]
+    m4["ZerosOfCombinations"]
+    m5["AffineOpen<br/>ContainingFiniteSet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [Places.DegreePositive](DegreePositive.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [MoretBailly.ZerosOfCombinations](../../../../../Functoriality/SmallRank/Curves/MoretBailly/ZerosOfCombinations.lean) · [SmoothCurves.AffineOpenContainingFiniteSet](../SmoothCurves/AffineOpenContainingFiniteSet.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleSheaf | 2 | [Places/ValuationSubringAdicValuation](ValuationSubringAdicValuation.lean) → [InvertibleSheaf/DivisorPresentation](../InvertibleSheaf/DivisorPresentation.lean) |
 | CechCohomology | 1 | [Places/ValuationSubringAdicValuation](ValuationSubringAdicValuation.lean) → [CechCohomology/StructureSheafComparison](../CechCohomology/StructureSheafComparison.lean) |
 | FunctionFields | 1 | [Places/RationalIffDegreeOne](RationalIffDegreeOne.lean) → [FunctionFields/ConstantsOfRationalPlace](../FunctionFields/ConstantsOfRationalPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

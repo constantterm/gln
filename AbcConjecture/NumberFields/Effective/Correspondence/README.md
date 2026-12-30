@@ -16,17 +16,50 @@ One exit from this directory is [ExplicitBound](ExplicitBound.lean), imported by
 
 [Correspondence/ExplicitBound](ExplicitBound.lean) → [Scale/Shape](../Scale/Shape.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExplicitBound.lean](ExplicitBound.lean#L13) at line 13
+## Statement of `dictionaryNatBound_zero`
 
-~~~lean
-theorem dictionary_at_dictionaryUniformBound : AbcNumberFields.E.DicAt dictionaryUniformBound :=
-~~~
+In this directory, [Correspondence.ConstantsArithmetic](ConstantsArithmetic.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constants.lean](Constants.lean#L7) at line 7
+- $( b \thinspace n \thinspace k : \mathbb{N} )$
 
-~~~lean
-def cV (b : ℕ) : ℝ := (2 * (b : ℝ)) ^ b
-~~~
+- $( h : b \cdot n \cdot k = 0 )$
+
+Here $\mathbf{N1}$ denotes `dictionaryNatBound`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace b \thinspace n \thinspace k = 100
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dictionaryNatBound_zero
+    (b n k : ℕ)
+    (h : b * n * k = 0) :
+    dictionaryNatBound b n k = 100
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MainStatement"]
+    m1["ConstantsArithmetic"]
+    m2["ExplicitBound"]
+    m3["CorrespondenceConstants"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Correspondence.MainStatement](MainStatement.lean) · [Correspondence.ConstantsArithmetic](ConstantsArithmetic.lean) · [Correspondence.ExplicitBound](ExplicitBound.lean) · [Correspondence.CorrespondenceConstants](../../AllDegrees/Words/Correspondence/CorrespondenceConstants.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Correspondence/ExplicitBound](ExplicitBound.lean) → [Effective/Main](../Main.lean) |
 | Plan | 1 | [Correspondence/Constants](Constants.lean) → [Plan/Final](../../Plan/Final.lean) |
 | Scale | 1 | [Correspondence/ExplicitBound](ExplicitBound.lean) → [Scale/Shape](../Scale/Shape.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

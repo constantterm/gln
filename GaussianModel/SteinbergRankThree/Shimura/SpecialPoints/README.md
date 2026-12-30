@@ -16,17 +16,49 @@ One exit from this directory is [PairAction](PairAction.lean), imported by [Pack
 
 [SpecialPoints/PairAction](PairAction.lean) → [GenericPoints/SpecialPoints](../../Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PairAction.lean](PairAction.lean#L58) at line 58
+## Statement of `Inert.exists_special`
 
-~~~lean
-theorem exists_moves (m : φ ∈ W.pairs) (f : φ.1 ∈ (W.artin x.emb).group) (g : Gt) : ∃ y', W.Moves φ (g • x.point) y' := by
-~~~
+In this directory, [SpecialPoints.FixedPoints](FixedPoints.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingPairs.lean](MatchingPairs.lean#L77) at line 77
+- $( h : \mathsf{Inert} \thinspace \delta )$
 
-~~~lean
-theorem iSup_group : ⨆ x : Special, (W.artin x.emb).group = (W.artin embE).group := by
-~~~
+The conclusion is
+
+$$
+\exists x : \mathsf{Special} , \delta \in x . \mathsf{pt} . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Inert.exists_special
+    (h : Inert δ) :
+    ∃ x : Special, δ ∈ x.pt.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Field"]
+    m1["FixedPoints"]
+    m2["LevelsAndLattice"]
+    m3["LocalPlaces"]
+    m4["UniquePrime"]
+    m5["ExactModel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SpecialPoints.Field](Field.lean) · [SpecialPoints.FixedPoints](FixedPoints.lean) · [ArithmeticGroup.LevelsAndLattice](../../ArithmeticGroup/LevelsAndLattice.lean) · [ArithmeticGroup.LocalPlaces](../../ArithmeticGroup/LocalPlaces.lean) · [SpecialPoints.UniquePrime](UniquePrime.lean) · [Frames.ExactModel](../../Frames/ExactModel.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coordinates | 2 | [SpecialPoints/Defs](Defs.lean) → [SpecialPoints/RationalCoordinates](../../Coordinates/SpecialPoints/RationalCoordinates.lean) |
 | Descent | 2 | [SpecialPoints/PairAction](PairAction.lean) → [GenericPoints/SpecialPoints](../../Descent/RuledSurface/Packings/GenericPoints/SpecialPoints.lean) |
 | GaussPoints | 2 | [SpecialPoints/Ordinary](Ordinary.lean) → [Primes/Main](../../GaussPoints/Place/Primes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

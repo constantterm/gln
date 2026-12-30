@@ -16,17 +16,49 @@ One exit from this directory is [FiniteBranchPoints](FiniteBranchPoints.lean), i
 
 [OpenImageFamilies/FiniteBranchPoints](FiniteBranchPoints.lean) → [AffineModels/TameInertia](../../MarkedExtensions/AffineModels/TameInertia.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteBranchPoints.lean](FiniteBranchPoints.lean#L119) at line 119
+## Statement of `valuation_lt_one_iff_zero_or_inv_not_mem`
 
-~~~lean
-theorem finite_branch_points_up_to_action (hL : ProfiniteSurfaceGroupLocal.Lin k af) (hi : Function.Injective af) {B : Finset k} (M : CoordinatisedFunctionField k) (i : M.F →ₐ[k] L) (hM : ∀ z, (∀ d, af …
-~~~
+In this directory, [OpenImageFamilies.ResidueFieldAction](ResidueFieldAction.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfiniteExtensionGroup.lean](ProfiniteExtensionGroup.lean#L63) at line 63
+- $\lbrace f : L \rbrace$
 
-~~~lean
-theorem modelGroup_of_ev : PlaceValuesAndConjugacy → ProPGrothendieck.SurfaceActionWeightCriterion.ModelGroup := by
-~~~
+The conclusion is
+
+$$
+R . \mathsf{valuation} \thinspace f \lt 1 \leftrightarrow f = 0 \lor f^{-1} \notin R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_zero_or_inv_not_mem
+    {f : L} :
+    R.valuation f < 1 ↔ f = 0 ∨ f⁻¹ ∉ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFunctions"]
+    m1["ResidueFieldAction"]
+    m2["GaussPoint"]
+    m3["Main"]
+    m4["KummerCharacters"]
+    m5["RestrictedGroup"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Basic.BoundedFunctions](../SenTheory/Basic/BoundedFunctions.lean) · [OpenImageFamilies.ResidueFieldAction](ResidueFieldAction.lean) · [Statements.GaussPoint](../Statements/GaussPoint.lean) · [OpenImageFamilies.Main](Main.lean) · [KummerCovering.KummerCharacters](../../FourPuncturedLine/KummerCovering/KummerCharacters.lean) · [OneFibre.RestrictedGroup](../OneFibre/RestrictedGroup.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OneFibre | 9 | [OpenImageFamilies/Main](Main.lean) → [Steps/Part02](../OneFibre/Steps/Part02.lean) |
 | MarkedExtensions | 8 | [OpenImageFamilies/CoverExtension](CoverExtension.lean) → [AffineModels/Part01](../../MarkedExtensions/AffineModels/Part01.lean) |
 | Curves | 6 | [OpenImageFamilies/Main](Main.lean) → [Part05/Part06](../../Curves/Part01/Part05/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Words
 
 [Characters/Main](Main.lean) → [Words/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `frobIter_intCast`
 
-~~~lean
-theorem charactersExist : CharactersExist :=
-~~~
+In this directory, [Characters.DistributionLift](DistributionLift.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Distributions.lean](Distributions.lean#L7) at line 7
+- $\lbrace S : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fatAtPoints (h1 : LevelAtPoints) (h2 : CharacterAtInt) (h3 : CharacterConst) : DistributionsWithCharacters := by
-~~~
+- $[ \mathsf{CommRing} \thinspace S ]$
+
+- $( i : \mathbb{N} )$
+
+- $( z : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{frobIter} \thinspace p \thinspace i \thinspace ( z : \mathsf{WittVector} \thinspace p \thinspace S ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobIter_intCast
+    {S : Type}
+    [CommRing S]
+    (i : ℕ)
+    (z : ℤ) :
+    frobIter p i (z : WittVector p S) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DistributionLift"]
+    m2["Characters.Main"]
+    m3["Words.Main"]
+    m4["ArtinHasseFactor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Characters.Statement](Statement.lean) · [Characters.DistributionLift](DistributionLift.lean) · [Characters.Main](Main.lean) · [Words.Main](../Main.lean) · [Characters.ArtinHasseFactor](ArtinHasseFactor.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Characters/Main](Main.lean) → [Words/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

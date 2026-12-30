@@ -16,17 +16,50 @@ One exit from this directory is [RankBounds](RankBounds.lean), imported by [Lami
 
 [UpperBounds/RankBounds](RankBounds.lean) → [Lists/FrameRank](../FrameRank.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankBounds.lean](RankBounds.lean#L53) at line 53
+## Statement of `mem_ord`
 
-~~~lean
-theorem rk_le (F : Framing K) : rk F.source.space ≤ cellUnit F.label.toCuts * 𝔾.vol (rate • F.w) := by
-~~~
+In this directory, [UpperBounds.FundamentalDomainReduction](FundamentalDomainReduction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StarInequality.lean](StarInequality.lean#L17) at line 17
+- $\lbrace i : \sigma \rbrace$
 
-~~~lean
-theorem eventually_star_le : ∀ᶠ V in (𝓝 (1 : 𝔾)).smallSets, ∀ᶠ b : ℝ in atTop, ∀ (ι : Type) [Fintype ι] (T L) (α : ι → Cell 𝔾),
-~~~
+- $\lbrace d \rbrace$
+
+The conclusion is
+
+$$
+d \in \mathsf{ord} \thinspace o \thinspace t \thinspace i \leftrightarrow d . \mathsf{split} \thinspace o = 0 \land \forall b \ne o , d . \mathsf{split} \thinspace b \in \mathsf{staircaseJets} \thinspace m \thinspace ( t \thinspace b ) \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ord
+    {i : σ}
+    {d} :
+    d ∈ ord o t i ↔ d.split o = 0 ∧ ∀ b ≠ o, d.split b ∈ staircaseJets m (t b) i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StarSpanningSets"]
+    m1["Fundamental<br/>DomainReduction"]
+    m2["Lemmas"]
+    m3["SmallRegion"]
+    m4["StarDimension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UpperBounds.StarSpanningSets](StarSpanningSets.lean) · [UpperBounds.FundamentalDomainReduction](FundamentalDomainReduction.lean) · [PoincareSeries.Lemmas](../../../../SteinbergRankThree/Lamination/PoincareSeries/Lemmas.lean) · [UpperBound.SmallRegion](../../../../SteinbergRankThree/Lamination/FrameRank/UpperBound/SmallRegion.lean) · [UpperBounds.StarDimension](StarDimension.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 3 | [UpperBounds/RankBounds](RankBounds.lean) → [Wronskians/DecayingTerm](../../../Frames/Wronskians/DecayingTerm.lean) |
 | EventualInequalities.lean | 1 | [UpperBounds/StarInequality](StarInequality.lean) → [Lists/EventualInequalities](../EventualInequalities.lean) |
 | FrameRank.lean | 1 | [UpperBounds/RankBounds](RankBounds.lean) → [Lists/FrameRank](../FrameRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Varieties](Varieties.lean), imported by [Result
 
 [Independence/Varieties](Varieties.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Varieties.lean](Varieties.lean#L102) at line 102
+## Statement of `exists_stationary`
 
-~~~lean
-theorem independenceOnVarieties : IndependenceOnVarieties := by
-~~~
+In this directory, [Independence.Descent](Descent.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fields.lean](Fields.lean#L215) at line 215
+- $( \mathsf{hM} : M . \mathsf{FG} )$
 
-~~~lean
-theorem lieAlgebraIsSubspace : LieAlgebraIsSubspace := by
-~~~
+- $\lbrace K : \mathbb{N} \to \mathsf{Submodule} \thinspace R \thinspace Q \rbrace$
+
+- $( \mathsf{hK} : \mathsf{Monotone} \thinspace K )$
+
+The conclusion is
+
+$$
+\exists m , \forall j \ge m , \forall y \in M , y \in K \thinspace j \to y \in K \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stationary
+    (hM : M.FG)
+    {K : ℕ → Submodule R Q}
+    (hK : Monotone K) :
+    ∃ m, ∀ j ≥ m, ∀ y ∈ M, y ∈ K j → y ∈ K m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Descent"]
+    m2["Fields"]
+    m3["Forms"]
+    m4["Varieties"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Basic.Defs](../Basic/Defs.lean) · [Independence.Descent](Descent.lean) · [Independence.Fields](Fields.lean) · [Fields.Forms](../Fields/Forms.lean) · [Independence.Varieties](Varieties.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Results | 1 | [Independence/Varieties](Varieties.lean) → [Results/Main](../../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

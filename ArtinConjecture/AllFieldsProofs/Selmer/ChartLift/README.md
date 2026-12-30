@@ -16,11 +16,48 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [Selmer/Obstr
 
 [ChartLift/Lemmas](Lemmas.lean) → [ObstructionCocycle/CorrectedLift](../ObstructionCocycle/CorrectedLift.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L108) at line 108
+## Statement of `iota_iota`
 
-~~~lean
-theorem uSol_chart (L : Dom E) (c : Cmp F n L) (hc : ∀ v, IsLift (c v)) (S : F.Lev) [ArtinSoluble.CA.IsCNL (U c S)]
-~~~
+In this directory, [ChartLift.Lemmas](Lemmas.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hsq} : \forall a \thinspace b , \iota \thinspace a \cdot \iota \thinspace b = 0 )$
+
+- $( N \thinspace N^{\prime} : \mathsf{Mat} \thinspace n \thinspace Q )$
+
+The conclusion is
+
+$$
+\iota . \mathsf{mapMatrix} \thinspace N \cdot \iota . \mathsf{mapMatrix} \thinspace N^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_iota
+    (hsq : ∀ a b, ι a * ι b = 0)
+    (N N' : Mat n Q) :
+    ι.mapMatrix N * ι.mapMatrix N' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SetTheoreticLift"]
+    m1["Lemmas"]
+    m2["CorrectedLift"]
+    m3["DefectOfLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ObstructionCocycle.SetTheoreticLift](../ObstructionCocycle/SetTheoreticLift.lean) · [ChartLift.Lemmas](Lemmas.lean) · [ObstructionCocycle.CorrectedLift](../ObstructionCocycle/CorrectedLift.lean) · [LiftingObstruction.DefectOfLift](../LiftingObstruction/DefectOfLift.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ObstructionCocycle | 1 | [ChartLift/Lemmas](Lemmas.lean) → [ObstructionCocycle/CorrectedLift](../ObstructionCocycle/CorrectedLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

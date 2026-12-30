@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/GoodRed
 
 [ReductionGenusBound/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `grdOne2D2Comb_mu_insert`
 
-~~~lean
-theorem GrdOne2D2_holds : GoodReductionGenusSumLe := grdOne2D2_of GrdNineB_holds GrdNineC_holds
-~~~
+In this directory, [ReductionGenusBound.ConnectedClasses](ConnectedClasses.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerFunctionField.lean](LayerFunctionField.lean#L12) at line 12
+- $( S : \mathsf{Finset} \thinspace \alpha )$
 
-~~~lean
-theorem grdOne2D2Fun_holds : FiniteExtensionIsFunctionField := by
-~~~
+- $( a : \alpha )$
+
+Here $\mathbf{N1}$ denotes `grdOne2D2Comb_mu`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace r \thinspace S \le \mathbf{N1} \thinspace r \thinspace ( \mathsf{insert} \thinspace a \thinspace S )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grdOne2D2Comb_mu_insert
+    (S : Finset α)
+    (a : α) :
+    grdOne2D2Comb_mu r S ≤ grdOne2D2Comb_mu r (insert a S)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ConnectedClasses"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["LayerFunctionField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ReductionGenusBound.Defs](Defs.lean) · [ReductionGenusBound.ConnectedClasses](ConnectedClasses.lean) · [ReductionGenusBound.Assembly](Assembly.lean) · [ReductionGenusBound.Main](Main.lean) · [ReductionGenusBound.LayerFunctionField](LayerFunctionField.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 3 | [ReductionGenusBound/Main](Main.lean) → [GoodRingUnion/Main](../../Valuations/GoodRingUnion/Main.lean) |
 | Assembly | 1 | [ReductionGenusBound/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | PositiveGenusReductions | 1 | [ReductionGenusBound/LayerFunctionField](LayerFunctionField.lean) → [PositiveGenusReductions/GaloisCorrespondence](../PositiveGenusReductions/GaloisCorrespondence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

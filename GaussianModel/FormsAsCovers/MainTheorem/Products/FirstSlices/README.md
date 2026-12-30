@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [MainTh
 
 [FirstSlices/Statement](Statement.lean) → [Products/Statement](../Statement.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L21) at line 21
+## Statement of `sub_mem_monomials`
 
-~~~lean
-structure FirstSliceChain (E₀ : Stage F) (W : Finset Point) (g : Point) (T : Finset ℚ≥0) (k : ℕ) (ω γ : ℝ) where
-~~~
+In this directory, [FirstSlices.LeadingTerms](LeadingTerms.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralCoordinates.lean](GeneralCoordinates.lean#L36) at line 36
+- $( a : \alpha \in \mathsf{mons} \thinspace e \thinspace m )$
 
-~~~lean
-theorem exists_normal [Countable κ] (amp : IsAmple (Y.all.rich H) h) {M N : Y.Mod H} (reg : Model.Over.IsRegular M) (lat : ∀ a, IsLat Y.C (N.obj a))
-~~~
+- $( b : \beta \in \mathsf{mons} \thinspace e \thinspace j )$
+
+- $( l : \beta \le \alpha )$
+
+The conclusion is
+
+$$
+j \le m \land \alpha - \beta \in \mathsf{mons} \thinspace e \thinspace ( m - j )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_mem_monomials
+    (a : α ∈ mons e m)
+    (b : β ∈ mons e j)
+    (l : β ≤ α) :
+    j ≤ m ∧ α - β ∈ mons e (m - j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gauge"]
+    m1["LeadingTerms"]
+    m2["GradedDensity"]
+    m3["KoszulRankOnRay"]
+    m4["GaugeConstruction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Length.Gauge](../../../../QuaternionForms/Length/Gauge.lean) · [FirstSlices.LeadingTerms](LeadingTerms.lean) · [FirstSlices.GradedDensity](GradedDensity.lean) · [FirstSlices.KoszulRankOnRay](KoszulRankOnRay.lean) · [Length.GaugeConstruction](../../../../QuaternionForms/Length/GaugeConstruction.lean)
 
 ## Files here
 
@@ -92,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearSheaf | 3 | [FirstSlices/Statement](Statement.lean) → [Frame/SecondFactor](../../NearSheaf/Frame/SecondFactor.lean) |
 | DefinableSubspaces | 1 | [FirstSlices/GeneralCoordinates](GeneralCoordinates.lean) → [DefinableSubspaces/SmallTwistBound](../DefinableSubspaces/SmallTwistBound.lean) |
 | FarBound | 1 | [FirstSlices/RegularityPropagation](RegularityPropagation.lean) → [Lift/WideWindow](../../FarBound/Lift/WideWindow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

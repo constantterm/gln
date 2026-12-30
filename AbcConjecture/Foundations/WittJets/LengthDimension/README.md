@@ -16,17 +16,48 @@ One exit from this directory is [LatticeMaps](LatticeMaps.lean), imported by [Nu
 
 [LengthDimension/LatticeMaps](LatticeMaps.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeMaps.lean](LatticeMaps.lean#L97) at line 97
+## Statement of `reg_subset`
 
-~~~lean
-theorem rel_near (inf : ∀ S S', O ≤ S' → f (S ⊓ S') = f S ⊓ f S')
-~~~
+In this directory, [LengthDimension.VolumesLatticePoints](VolumesLatticePoints.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockMonomialAction.lean](BlockMonomialAction.lean#L21) at line 21
+- $( \tau : B \to \mathbb{R} )$
 
-~~~lean
-theorem finite_boundedDegreeExponent (p : ℕ) [Fact p.Prime] (N : ℝ) : Finite (BoundedDegreeExponent p dep N) :=
-~~~
+- $( c \thinspace N : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{Reg} \thinspace \tau \thinspace c \thinspace N , \forall \beta , 0 \le x \thinspace \beta \land x \thinspace \beta \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reg_subset
+    (τ : B → ℝ)
+    (c N : ℝ) :
+    ∀ x ∈ Reg τ c N, ∀ β, 0 ≤ x β ∧ x β ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["VolumesLatticePoints"]
+    m2["CornerNormalLaw"]
+    m3["ConjugateTranslation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LengthDimension.Defs](Defs.lean) · [LengthDimension.VolumesLatticePoints](VolumesLatticePoints.lean) · [LengthDimension.CornerNormalLaw](CornerNormalLaw.lean) · [LengthDimension.ConjugateTranslation](ConjugateTranslation.lean)
 
 ## Subdirectories
 
@@ -90,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 10 | [LengthDimension/LatticeMaps](LatticeMaps.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) |
 | LengthDimension.lean | 3 | [LengthDimension/BlockWords](BlockWords.lean) → [WittJets/LengthDimension](../LengthDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

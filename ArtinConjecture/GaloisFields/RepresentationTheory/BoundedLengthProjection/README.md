@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [BoundedLengthProjection/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L234) at line 234
+## Statement of `iota_apply`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.core8_holds : ArtinGalois.MeanValueTheory.BalanceCoreReduction := fun hB hK => ArtinGaloisProofs.A6Core8.core hB hK
-~~~
+In this directory, [BoundedLengthProjection.TensorProjector](TensorProjector.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedLengthFunctions.lean](BoundedLengthFunctions.lean#L164) at line 164
+- $( t : I )$
 
-~~~lean
-theorem isClass_projection (hG : Graded q Eg M nq) {u P : (∀ v, G v) → ℂ} (hu : Continuous u) (hcl : IsClass u)
-~~~
+- $( k : E \thinspace d )$
+
+The conclusion is
+
+$$
+\mathsf{iota} \thinspace t \thinspace k = \mathsf{tens} \thinspace k \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace t \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_apply
+    (t : I)
+    (k : E d) :
+    iota t k = tens k (Pi.single t 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Balance"]
+    m1["TensorProjector"]
+    m2["Main"]
+    m3["ReductionToHighRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MeanValueTheory.Balance](../../Statements/MeanValueTheory/Balance.lean) · [BoundedLengthProjection.TensorProjector](TensorProjector.lean) · [BoundedLengthProjection.Main](Main.lean) · [MeanValueAssembly.ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [BoundedLengthProjection/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

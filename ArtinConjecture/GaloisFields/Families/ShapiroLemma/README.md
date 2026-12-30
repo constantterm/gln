@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Natural
 
 [ShapiroLemma/Main](Main.lean) → [NaturalModel/ImageRing](../NaturalModel/ImageRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `mem_arithmetic_stabilizer_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.shapiroStabiliserDecomposition_holds : ArtinGalois.Fam.ShapiroStabiliserDecomposition := by
-~~~
+In this directory, [ShapiroLemma.CoinducedRestriction](CoinducedRestriction.lean#L15) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BiproductDecomposition.lean](BiproductDecomposition.lean#L27) at line 27
+$$
+( g : \mathsf{FiniteAdelicGL}_{11} \thinspace D )
+$$
 
-~~~lean
-lemma total_pi_iota : ∑ i, piMap ρ g i ≫ iotaMap ρ g hcov hdis i = 𝟙 _ :=
-~~~
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace D . N ) \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `arithmeticStabiliser`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace D \thinspace U \thinspace g \leftrightarrow g^{-1} \cdot \mathsf{iK} \thinspace D \thinspace x \cdot g \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_arithmetic_stabilizer_iff
+    (g : FiniteAdelicGL₁₁ D)
+    (x : GL (Fin D.N) D.K) :
+    x ∈ arithmeticStabiliser D U g ↔ g⁻¹ * iK D x * g ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabilisersShapiro"]
+    m1["CoinducedRestriction"]
+    m2["BiproductDecomposition"]
+    m3["FrobeniusReciprocity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CochainOperators.StabilisersShapiro](../../Statements/CochainOperators/StabilisersShapiro.lean) · [ShapiroLemma.CoinducedRestriction](CoinducedRestriction.lean) · [ShapiroLemma.BiproductDecomposition](BiproductDecomposition.lean) · [CochainModel.FrobeniusReciprocity](../CochainModel/FrobeniusReciprocity.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CochainModel | 1 | [ShapiroLemma/CoinducedRestriction](CoinducedRestriction.lean) → [CochainModel/FrobeniusReciprocity](../CochainModel/FrobeniusReciprocity.lean) |
 | CohomologyComparison | 1 | [ShapiroLemma/Main](Main.lean) → [CohomologyComparison/Part02](../CohomologyComparison/Part02.lean) |
 | LocalModels | 1 | [ShapiroLemma/Main](Main.lean) → [LocalModels/MinimalComplexVanishing](../LocalModels/MinimalComplexVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

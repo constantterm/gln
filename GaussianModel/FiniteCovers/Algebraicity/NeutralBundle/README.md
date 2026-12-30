@@ -16,17 +16,47 @@ One exit from this directory is [SquareLaws](SquareLaws.lean), imported by [Fini
 
 [NeutralBundle/SquareLaws](SquareLaws.lean) → [Algebraicity/Main](../Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SquareLaws.lean](SquareLaws.lean#L13) at line 13
+## Statement of `IsEmb.exists_emb`
 
-~~~lean
-theorem Square.exists_surface (Q : Square K) : ∃ (_ : Terms W K) (Q : Surface K), Q.Scaling ∧ Q.Seesaw :=
-~~~
+In this directory, [NeutralBundle.EmbeddingsProducts](EmbeddingsProducts.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L174) at line 174
+- $( h : \mathsf{IsEmb} \thinspace \varphi )$
 
-~~~lean
-theorem le_av_apply (h : IsMarking K.Split C) (n : extendedHeight Y ≠ ∞)
-~~~
+The conclusion is
+
+$$
+\exists e : \mathsf{Emb} \thinspace W \thinspace W , \forall X , \varphi \thinspace X = e \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsEmb.exists_emb
+    (h : IsEmb φ) :
+    ∃ e : Emb W W, ∀ X, φ X = e X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms"]
+    m1["EmbeddingsProducts"]
+    m2["Covariances"]
+    m3["Reductions"]
+    m4["Covariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reductions.Automorphisms](../../../Foundations/Motives/Reductions/Automorphisms.lean) · [NeutralBundle.EmbeddingsProducts](EmbeddingsProducts.lean) · [ChargedBits.Covariances](../../../Foundations/ChargedBits/Covariances.lean) · [NeutralBundle.Reductions](Reductions.lean) · [Layers.Covariance](../../../../Motives/AbelianVarieties/Model/Layers/Covariance.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverLaws | 1 | [NeutralBundle/Basic](Basic.lean) → [CoverLaws/Subsystem](../CoverLaws/Subsystem.lean) |
 | Main.lean | 1 | [NeutralBundle/SquareLaws](SquareLaws.lean) → [Algebraicity/Main](../Main.lean) |
 | SeesawBundles | 1 | [NeutralBundle/Basic](Basic.lean) → [SeesawBundles/LevelIntegrals](../SeesawBundles/LevelIntegrals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

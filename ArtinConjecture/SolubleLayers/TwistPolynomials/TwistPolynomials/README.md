@@ -16,17 +16,45 @@ One exit from this directory is [GaloisInvariance](GaloisInvariance.lean), impor
 
 [TwistPolynomials/GaloisInvariance](GaloisInvariance.lean) → [Slice/AnticyclotomicRestriction](../../LinearMethod/Slice/AnticyclotomicRestriction.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisInvariance.lean](GaloisInvariance.lean#L242) at line 242
+## Statement of `point_congr`
 
-~~~lean
-theorem exists_inv (hL : IsFld D L) (hχ : C.IsChar L χ) (nd : C.Nondeg L χ) (hT : IsLevel L T) (hR : D.R ⊆ T)
-~~~
+In this directory, [TwistPolynomials.Coefficients](Coefficients.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerFactors.lean](EulerFactors.lean#L183) at line 183
+- $( e : \forall g \in L , \chi \thinspace g = \chi^{\prime} \thinspace g )$
 
-~~~lean
-theorem _root_.ArtinSoluble.G.Calc.through {b S f} (h : C.IsPoint L b S χ f) (hL : Reached D L) (nd : C.Nondeg L χ) (d : Distinct L w)
-~~~
+The conclusion is
+
+$$
+C . \mathsf{IsPoint} \thinspace L \thinspace b \thinspace S \thinspace \chi \thinspace f \leftrightarrow C . \mathsf{IsPoint} \thinspace L \thinspace b \thinspace S \thinspace \chi^{\prime} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_congr
+    (e : ∀ g ∈ L, χ g = χ' g) :
+    C.IsPoint L b S χ f ↔ C.IsPoint L b S χ' f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerFactors"]
+    m1["Coefficients"]
+    m2["MemLp"]
+    m3["GaloisInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwistPolynomials.EulerFactors](EulerFactors.lean) · [TwistPolynomials.Coefficients](Coefficients.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TwistPolynomials.GaloisInvariance](GaloisInvariance.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruences.lean | 1 | [TwistPolynomials/GaloisInvariance](GaloisInvariance.lean) → [TwistPolynomials/Congruences](../Congruences.lean) |
 | GroundField | 1 | [TwistPolynomials/EulerFactors](EulerFactors.lean) → [GroundField/Twists](../GroundField/Twists.lean) |
 | LinearMethod | 1 | [TwistPolynomials/GaloisInvariance](GaloisInvariance.lean) → [Slice/AnticyclotomicRestriction](../../LinearMethod/Slice/AnticyclotomicRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

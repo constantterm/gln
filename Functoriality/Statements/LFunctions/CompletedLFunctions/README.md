@@ -16,17 +16,49 @@ One exit from this directory is [Contragredient](Contragredient.lean), imported 
 
 [CompletedLFunctions/Contragredient](Contragredient.lean) → [ReciprocityModels/CuspForms](../../../../Results/Clauses/NumberFields/ReciprocityModels/CuspForms.lean) → [ReciprocityModels/Main](../../../../Results/Clauses/NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Contragredient.lean](Contragredient.lean#L669) at line 669
+## Statement of `exists_mem_xC`
 
-~~~lean
-theorem hTwo (n : ArchimedeanLanglandsParameter.NormRep) (d : AdmissibleModelClauses) (x : TransferCuspidality.CuspidalityInputs) (s : TransferCuspidality.SymCrit) (c : TransferCuspidality.SymChr) (l : …
-~~~
+In this directory, [CompletedLFunctions.RealGammaFactors](RealGammaFactors.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RealGammaFactors.lean](RealGammaFactors.lean#L252) at line 252
+- $( a : \mathbb{Z} \times \mathbb{C} )$
 
-~~~lean
-theorem infiniteLFactorGammaRealProduct_holds : InfiniteLFactorGammaRealProduct := by
-~~~
+The conclusion is
+
+$$
+\exists u , u \in \mathsf{xC} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_xC
+    (a : ℤ × ℂ) :
+    ∃ u, u ∈ xC a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["RealGammaFactors"]
+    m2["PartialSums"]
+    m3["SeparatingWeights"]
+    m4["Contragredient"]
+    m5["FiniteFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LanglandsClassification.Main](../../../SmallRank/RealGroups/LanglandsClassification/Main.lean) · [CompletedLFunctions.RealGammaFactors](RealGammaFactors.lean) · [UnitaryExponents.PartialSums](../../../SmallRank/RealGroups/UnitaryExponents/PartialSums.lean) · [RankinSelberg.SeparatingWeights](../../../SmallRank/LFunctions/RankinSelberg/SeparatingWeights.lean) · [CompletedLFunctions.Contragredient](Contragredient.lean) · [CompletedLFunctions.FiniteFactors](FiniteFactors.lean)
 
 ## Files here
 
@@ -91,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [CompletedLFunctions/Contragredient](Contragredient.lean) → [AdjointLift/FrobeniusEigenvalues](../../AutomorphicForms/AdjointLift/FrobeniusEigenvalues.lean) |
 | ArtinConjecture | 9 | [CompletedLFunctions/ArchimedeanComparison](ArchimedeanComparison.lean) → [ConverseNiceness/FactorComparison](../../../../ArtinConjecture/GaloisFields/LFunctions/ConverseNiceness/FactorComparison.lean) |
 | InducedParameters | 5 | [CompletedLFunctions/AdjointFactorisation](AdjointFactorisation.lean) → [InducedParameters/Conductors](../InducedParameters/Conductors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

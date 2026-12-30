@@ -16,17 +16,49 @@ One exit from this directory is [Cone](Cone.lean), imported by [Foundations/Hada
 
 [FiltrationGeometry/Cone](Cone.lean) → [HadamardValuedLattices/FiltrationOperations](../FiltrationOperations.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L96) at line 96
+## Statement of `filtrationInner_const_zero`
 
-~~~lean
-theorem dist_half_sum (x y : Fil L) : dist x (scale (1 / 2) (sum x y)) = 1 / 2 * dist x y := by
-~~~
+In this directory, [FiltrationGeometry.Cone](Cone.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closed.lean](Closed.lean#L39) at line 39
+- $( x : \mathsf{Fil} \thinspace L )$
 
-~~~lean
-theorem isClosed_le : IsClosed {p : Fil L × Fil L | p.1 ≤ p.2} := by
-~~~
+Here $\mathbf{N1}$ denotes `filtrationInner`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace x \thinspace ( \mathsf{const} \thinspace 0 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem filtrationInner_const_zero
+    (x : Fil L) :
+    filtrationInner x (const 0) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiltrationMetric"]
+    m1["Cone"]
+    m2["GeodesicLemmas"]
+    m3["FiltrationOperations"]
+    m4["FiltrationCone"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HadamardValuedLattices.FiltrationMetric](../FiltrationMetric.lean) · [FiltrationGeometry.Cone](Cone.lean) · [HadamardValuedLattices.GeodesicLemmas](../GeodesicLemmas.lean) · [HadamardValuedLattices.FiltrationOperations](../FiltrationOperations.lean) · [HadamardValuedLattices.FiltrationCone](../FiltrationCone.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiltrationCone.lean | 1 | [FiltrationGeometry/Cone](Cone.lean) → [HadamardValuedLattices/FiltrationCone](../FiltrationCone.lean) |
 | NumberFields | 1 | [FiltrationGeometry/StepIdentities](StepIdentities.lean) → [SymmetryLemma/Moves](../../../NumberFields/Effective/SymmetryLemma/Moves.lean) |
 | WittJets | 1 | [FiltrationGeometry/StepIdentities](StepIdentities.lean) → [FiltrationInterval/FiltrationCut](../../WittJets/LiouvillePoints/FiltrationInterval/FiltrationCut.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

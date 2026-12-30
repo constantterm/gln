@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ExactProducts/Ba
 
 [Selection/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `Repair.exists_good_le`
 
-~~~lean
-theorem exists_rigid (repair : Repair K) (X₀ : Family K) (good : X₀.Good) :
-~~~
+In this directory, [Selection.Main](Main.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactFamilies.lean](CompactFamilies.lean#L119) at line 119
+- $( \mathsf{repair} : \mathsf{Repair} \thinspace K )$
 
-~~~lean
-theorem Good.mix (hX : X.Good) (hY : Y.Good) : (X.mix Y ha hb hab).Good := fun P _ _ _ _ _ u p =>
-~~~
+- $\lbrace X_{0} : \mathsf{Family} \thinspace K \rbrace$
+
+- $( \mathsf{tame} : X_{0} . \mathsf{Tame} )$
+
+The conclusion is
+
+$$
+\exists Y : \mathsf{Family} \thinspace K , Y . \mathsf{Good} \land Y . \mathsf{coord} \le X_{0} . \mathsf{coord}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Repair.exists_good_le
+    (repair : Repair K)
+    {X₀ : Family K}
+    (tame : X₀.Tame) :
+    ∃ Y : Family K, Y.Good ∧ Y.coord ≤ X₀.coord
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactFamilies"]
+    m1["Selection.Main"]
+    m2["CompactVectors"]
+    m3["Basic.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Selection.CompactFamilies](CompactFamilies.lean) · [Selection.Main](Main.lean) · [Selection.CompactVectors](CompactVectors.lean) · [Basic.Main](../Basic/Main.lean)
 
 ## Files here
 
@@ -58,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Twists | 2 | [Selection/CompactFamilies](CompactFamilies.lean) → [Twists/Main](../Twists/Main.lean) |
 | Basic | 1 | [Selection/Main](Main.lean) → [Basic/Main](../Basic/Main.lean) |
 | Pieces | 1 | [Selection/ConvexDegreeLimits](ConvexDegreeLimits.lean) → [Pieces/Parts](../Pieces/Parts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

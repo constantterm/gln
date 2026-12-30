@@ -16,17 +16,55 @@ One exit from this directory is [Shear](Shear.lean), imported by [SiegelEffectiv
 
 [Scale/Shear](Shear.lean) → [EffectiveHeightBound/Part03](../../../SiegelEffective/EffectiveHeightBound/Part03.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shear.lean](Shear.lean#L157) at line 157
+## Statement of `rk_le`
 
-~~~lean
-theorem sc1 (h1 : P1) (hS : ShearLeadingCoefficient) (h0 : H0) (h4 : H4) : ScaleShearInduction := by
-~~~
+In this directory, [Scale.Basic](Basic.lean#L187) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L213) at line 213
+- $( E : \mathbf{N1} \thinspace K \thinspace L )$
 
-~~~lean
-theorem fd_adjoin [Algebra.IsAlgebraic K L] {ι : Type} [Finite ι] (x : ι → L) :
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : \mathsf{SpanRankLe} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L ) ) \thinspace ( E : \mathsf{Set} \thinspace L ) \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace K \thinspace E \land \mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace E \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_le
+    (E : IntermediateField K L)
+    {n : ℕ}
+    (h : SpanRankLe (Set.range (algebraMap K L)) (E : Set L) n) :
+    FiniteDimensional K E ∧ Module.finrank K E ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["Shear"]
+    m3["Part03"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AuxiliaryFunction.Statement](../Statement.lean) · [Scale.Basic](Basic.lean) · [Scale.Shear](Shear.lean) · [EffectiveHeightBound.Part03](../../../SiegelEffective/EffectiveHeightBound/Part03.lean) · [HeightBound.Defs](../../HeightBound/Defs.lean)
 
 ## Files here
 
@@ -53,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Scale/Shear](Shear.lean) → [AuxiliaryFunction/Main](../Main.lean) |
 | SiegelEffective | 1 | [Scale/Shear](Shear.lean) → [EffectiveHeightBound/Part03](../../../SiegelEffective/EffectiveHeightBound/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

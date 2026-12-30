@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Ellipt
 
 [EulerPoincarePairs/Statement](Statement.lean) → [TotallyRealModularity/GoodModelTransport](../../EllipticCurves/TotallyRealModularity/GoodModelTransport.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L1832) at line 1832
+## Statement of `bound`
 
-~~~lean
-theorem exists_cartan_decomposition_of_det_pos (g : RealGL2) (h : 0 < g.val.det) : ∃ a b : ℝ,
-~~~
+In this directory, [EulerPoincarePairs.Statement](Statement.lean#L1059) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EllipticOrbitalIntegrals.lean](EllipticOrbitalIntegrals.lean#L1337) at line 1337
+- $\lbrace k : \mathbb{R} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ellipticOrbitalIntegrals_of_abelTransformEquality (hS : RealGL2BasicProperties) (hQ : SimpleTraceFormula.QuotientIntegralExistence) (hA : AbelTransformEquality) : EllipticOrbitalIntegrals₂ := by
-~~~
+- $( \mathsf{hs} : \mathbf{N1} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `HasCompactSupport`.
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall x , C \lt x \to k \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma bound
+    {k : ℝ → ℂ}
+    (hs : HasCompactSupport k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x, C < x → k x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGeneralLinearGroup"]
+    m1["Statement"]
+    m2["EllipticOrbitalIntegrals"]
+    m3["PolarCoordinates"]
+    m4["LoweringOperator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SimpleTraceFormula.AdelicGeneralLinearGroup](../../Statements/SimpleTraceFormula/AdelicGeneralLinearGroup.lean) · [EulerPoincarePairs.Statement](Statement.lean) · [EulerPoincarePairs.EllipticOrbitalIntegrals](EllipticOrbitalIntegrals.lean) · [EulerPoincarePairs.PolarCoordinates](PolarCoordinates.lean) · [EulerPoincarePairs.LoweringOperator](LoweringOperator.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [EulerPoincarePairs/AbelTransform](AbelTransform.lean) → [JacquetLanglands/LocalTheorems](../../AutomorphicForms/JacquetLanglands/LocalTheorems.lean) |
 | JacquetLanglandsGeometric | 3 | [EulerPoincarePairs/Statement](Statement.lean) → [JacquetLanglandsGeometric/Statement](../JacquetLanglandsGeometric/Statement.lean) |
 | EllipticCurves | 1 | [EulerPoincarePairs/Statement](Statement.lean) → [TotallyRealModularity/GoodModelTransport](../../EllipticCurves/TotallyRealModularity/GoodModelTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ResidueFormula](ResidueFormula.lean), imported 
 
 [PolarParts/ResidueFormula](ResidueFormula.lean) → [Fractions/Contraction](../Fractions/Contraction.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueFormula.lean](ResidueFormula.lean#L123) at line 123
+## Statement of `term_le_term_ord`
 
-~~~lean
-theorem Mul.exists_iota (m : Mul L G G') (hL : L.IsShift U) (hG : G.IsShift U)
-~~~
+In this directory, [PolarParts.Laurent](Laurent.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L113) at line 113
+- $( h : g \in D . \mathsf{hol} )$
 
-~~~lean
-theorem inv_eq_invAt [DecidableEq ι] {P : ι → X → ℂ_[p]} (hP : ∀ i, P i ∈ D.hol) (a : Pole p ι)
-~~~
+The conclusion is
+
+$$
+\forall b , \mathsf{tm} \thinspace D \thinspace \rho \thinspace g \thinspace b \le \mathsf{tm} \thinspace D \thinspace \rho \thinspace g \thinspace ( D . \mathsf{ord} \thinspace \rho \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem term_le_term_ord
+    (h : g ∈ D.hol) :
+    ∀ b, tm D ρ g b ≤ tm D ρ g (D.ord ρ g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Laurent"]
+    m2["Lemmas"]
+    m3["TransformationLaw"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PolarParts.Defs](Defs.lean) · [PolarParts.Laurent](Laurent.lean) · [Compatibility.Lemmas](../../../../../ForMathlib/Compatibility/Lemmas.lean) · [Symbols.TransformationLaw](../Symbols/TransformationLaw.lean) · [PolarParts.Basic](Basic.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fractions | 1 | [PolarParts/ResidueFormula](ResidueFormula.lean) → [Fractions/Contraction](../Fractions/Contraction.lean) |
 | Radical | 1 | [PolarParts/Defs](Defs.lean) → [Radical/MonomialTimesUnit](../Radical/MonomialTimesUnit.lean) |
 | Residues | 1 | [PolarParts/Basic](Basic.lean) → [Residues/Torus](../Residues/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

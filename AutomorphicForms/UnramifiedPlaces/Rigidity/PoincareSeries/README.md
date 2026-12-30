@@ -16,17 +16,53 @@ One exit from this directory is [Component](Component.lean), imported by [Rigidi
 
 [PoincareSeries/Component](Component.lean) → [Assembly/Main](../Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Component.lean](Component.lean#L162) at line 162
+## Statement of `ind_iff`
 
-~~~lean
-theorem s_component (H : St_local) (Hh : HilbertPeterssonConvolutionStatement) (Hc : St_class) (Hd : St_dec) (Hp : St_proj) (Hn : St_normal) : St_component := by
-~~~
+In this directory, [PoincareSeries.TestFunction](TestFunction.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TestFunction.lean](TestFunction.lean#L201) at line 201
+- $\lbrace U : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace v \thinspace n ) \rbrace$
 
-~~~lean
-theorem s_seed (L : St_local) (Hh : HilbertPeterssonConvolutionStatement) (Hc : St_class) (Kir : St_kirillov) : St_seed := by
-~~~
+- $\lbrace x \thinspace y : \mathbf{N1} \thinspace v \thinspace n \rbrace$
+
+- $( h : \mathsf{ind} \thinspace U \thinspace x = \mathsf{ind} \thinspace U \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `AdicGeneralLinear`.
+
+The conclusion is
+
+$$
+x \in U \leftrightarrow y \in U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_iff
+    {U : Set (AdicGeneralLinear v n)}
+    {x y : AdicGeneralLinear v n}
+    (h : ind U x = ind U y) :
+    x ∈ U ↔ y ∈ U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCellKirillov"]
+    m1["TestFunction"]
+    m2["Rigidity.Assembly.Main"]
+    m3["PotentialAutomorphy.<br/>Assembly.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PoincareSeries.OpenCellKirillov](OpenCellKirillov.lean) · [PoincareSeries.TestFunction](TestFunction.lean) · [Assembly.Main](../Assembly/Main.lean) · [Assembly.Main](../../PotentialAutomorphy/Assembly/Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [PoincareSeries/Component](Component.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

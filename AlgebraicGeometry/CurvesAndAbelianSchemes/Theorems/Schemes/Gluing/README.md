@@ -16,17 +16,45 @@ One exit from this directory is [GluingOverAffineOpens](GluingOverAffineOpens.le
 
 [Gluing/GluingOverAffineOpens](GluingOverAffineOpens.lean) → [ComplexUniformization/CountablyManyConjugates](../../../../../Functoriality/SmallRank/AbelianVarieties/ComplexUniformization/CountablyManyConjugates.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GluingOverAffineOpens.lean](GluingOverAffineOpens.lean#L72) at line 72
+## Statement of `exists_not_mem`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.exists_hom_isPullback_opensInclusion_of_forall_affineOpens_isPullback
-~~~
+In this directory, [Gluing.SectionFromBasicOpens](SectionFromBasicOpens.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrthogonalIdempotents.lean](OrthogonalIdempotents.lean#L77) at line 77
+- $( x : \mathsf{PrimeSpectrum} \thinspace S )$
 
-~~~lean
-theorem AlgebraicGeometry.existsUnique_specMap_algebraMap_away_comp_eq_of_sum_eq_one_of_orthogonal
-~~~
+The conclusion is
+
+$$
+\exists i , r \thinspace i \notin x . \mathsf{asIdeal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_not_mem
+    (x : PrimeSpectrum S) :
+    ∃ i, r i ∉ x.asIdeal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["SectionFromBasicOpens"]
+    m2["PolarisedAbelianScheme"]
+    m3["ZariskiGluingRigidified"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Gluing.SectionFromBasicOpens](SectionFromBasicOpens.lean) · [AbelianSchemes.PolarisedAbelianScheme](../../../Definitions/AbelianSchemes/PolarisedAbelianScheme.lean) · [PolarisedDescent.ZariskiGluingRigidified](../../AbelianVarieties/PolarisedDescent/ZariskiGluingRigidified.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalFunctions | 1 | [Gluing/ZariskiRelativeGluingFinite](ZariskiRelativeGluingFinite.lean) → [FormalFunctions/ArtinReesGlobalSections](../FormalFunctions/ArtinReesGlobalSections.lean) |
 | FormalGeometry | 1 | [Gluing/ZariskiRelativeGluingFinite](ZariskiRelativeGluingFinite.lean) → [FormalFunctions/CoherentCoboundaries](../../FormalGeometry/FormalFunctions/CoherentCoboundaries.lean) |
 | Functoriality | 1 | [Gluing/GluingOverAffineOpens](GluingOverAffineOpens.lean) → [ComplexUniformization/CountablyManyConjugates](../../../../../Functoriality/SmallRank/AbelianVarieties/ComplexUniformization/CountablyManyConjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

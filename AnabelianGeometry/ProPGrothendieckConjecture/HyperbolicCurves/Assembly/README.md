@@ -16,17 +16,48 @@ One exit from this directory is [Part04](Part04.lean), imported by [MetabelianUn
 
 [Assembly/Part04](Part04.lean) → [InvariantSurjection/DerivedGroupClosure](../MetabelianUnipotent/InvariantSurjection/DerivedGroupClosure.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L9) at line 9
+## Statement of `towerMapsGeometric_and`
 
-~~~lean
-theorem isomorphismGeometricOnHomology_and : IsomorphismGeometricOnHomology ∧ UnipotentCompletionExamples := ⟨j_uni.1, j_uni.2.1⟩
-~~~
+In this directory, [Assembly.Tower](Tower.lean#L45) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `TowerMapsGeometric`.
 
-~~~lean
-theorem isomorphismGeometricOnHomology_and_of (f9 : F9) (m4 : M4) (g3 : G3) (g6 : G6) : IsomorphismGeometricOnHomology ∧ UnipotentCompletionExamples ∧ (J3 → SurjectionGeometricOnForms) :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathsf{S6} \land \mathsf{MS2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerMapsGeometric_and :
+    TowerMapsGeometric ∧ S6 ∧ MS2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreePoints"]
+    m1["Tower"]
+    m2["BigOrKernelPreserving"]
+    m3["BigSets"]
+    m4["Part05"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.ThreePoints](ThreePoints.lean) · [Assembly.Tower](Tower.lean) · [BigImage.BigOrKernelPreserving](../BigImage/BigOrKernelPreserving.lean) · [BigImage.BigSets](../BigImage/BigSets.lean) · [Assembly.Part05](Part05.lean) · [Zeros.Part02](../../CurvesOverTowers/CuspMatching/Zeros/Part02.lean)
 
 ## Subdirectories
 
@@ -76,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurvesOverTowers | 7 | [Assembly/Part01](Part01.lean) → [Zeros/Part02](../../CurvesOverTowers/CuspMatching/Zeros/Part02.lean) |
 | LinearRepresentations | 4 | [Assembly/Part02](Part02.lean) → [LinearRepresentations/ScalarConjugation](../LinearRepresentations/ScalarConjugation.lean) |
 | Punctures | 4 | [Assembly/Part01](Part01.lean) → [Punctures/SpanningPointCocycles](../Punctures/SpanningPointCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

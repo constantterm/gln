@@ -16,17 +16,40 @@ One exit from this directory is [Duality](Duality.lean), imported by [WittJets/E
 
 [ConditionalIndependence/Duality](Duality.lean) → [ExactJets/ConditionalIndependence](../ConditionalIndependence.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Duality.lean](Duality.lean#L34) at line 34
+## Statement of `baer_zmod`
 
-~~~lean
-theorem exists_form {M : Type} [AddCommGroup M] [Module (ZMod q) M] {N N' : Submodule (ZMod q) M}
-~~~
+In this directory, [ConditionalIndependence.Duality](Duality.lean#L22) gives the following theorem. Section variables and instances remain in scope.
 
-From [UniformImages.lean](UniformImages.lean#L24) at line 24
+The conclusion is
 
-~~~lean
-theorem condIndep_hom (hT : Unif T) (f : A →+ Γ) (f' : A →+ Δ) (e : A →+ Θ) (hker : e.ker = f.ker ⊔ f'.ker) :
-~~~
+$$
+\mathsf{Module} . \mathsf{Baer} \thinspace ( \mathsf{ZMod} \thinspace q ) \thinspace ( \mathsf{ZMod} \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem baer_zmod :
+    Module.Baer (ZMod q) (ZMod q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Duality"]
+    m1["ConditionalIndependence"]
+    m2["BlockRenaming"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ConditionalIndependence.Duality](Duality.lean) · [ExactJets.ConditionalIndependence](../ConditionalIndependence.lean) · [Words.BlockRenaming](../Words/BlockRenaming.lean)
 
 ## Files here
 
@@ -52,5 +75,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalIndependence.lean | 2 | [ConditionalIndependence/Duality](Duality.lean) → [ExactJets/ConditionalIndependence](../ConditionalIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

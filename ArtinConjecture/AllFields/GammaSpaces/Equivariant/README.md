@@ -16,17 +16,47 @@ One exit from this directory is [Trace](Trace.lean), imported by [AllFields/Asse
 
 [Equivariant/Trace](Trace.lean) → [Assembly/PatchedChains](../../Assembly/PatchedChains.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Trace.lean](Trace.lean#L83) at line 83
+## Statement of `traceOperator`
 
-~~~lean
-theorem traceOperator (h2 : p ≠ 2) : TraceOperator p κ :=
-~~~
+In this directory, [Equivariant.Trace](Trace.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeCells.lean](FreeCells.lean#L32) at line 32
+- $( \mathsf{h2} : p \ne 2 )$
 
-~~~lean
-theorem Approx.exists_model (hp : p ≠ 2) {Y : UnitsActionSSetDiagram κ (SingleObj Γ)} {X : KSp κ (SingleObj Γ)} (hY : Tr.FinDim (space Y))
-~~~
+The conclusion is
+
+$$
+\mathsf{TraceOperator} \thinspace p \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceOperator
+    (h2 : p ≠ 2) :
+    TraceOperator p κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Trace"]
+    m2["StableRange"]
+    m3["Degree"]
+    m4["PatchedChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TraceTheorem.Statements](../../BaseChange/LefschetzCongruence/TraceTheorem/Statements.lean) · [Equivariant.Trace](Trace.lean) · [Delooping.StableRange](../Delooping/StableRange.lean) · [Duality.Degree](../Duality/Degree.lean) · [Assembly.PatchedChains](../../Assembly/PatchedChains.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Equivariant/Trace](Trace.lean) → [Assembly/PatchedChains](../../Assembly/PatchedChains.lean) |
 | Straightening | 1 | [Equivariant/RepresentationSphereDefs](RepresentationSphereDefs.lean) → [Straightening/RotatingSphere](../Straightening/RotatingSphere.lean) |
 | TateEquivalence | 1 | [Equivariant/RepresentationSphere](RepresentationSphere.lean) → [TateEquivalence/Cospan](../TateEquivalence/Cospan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

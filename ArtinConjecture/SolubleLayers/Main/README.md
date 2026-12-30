@@ -16,17 +16,48 @@ One exit from this directory is [Layers/GaloisTheory](Layers/GaloisTheory.lean),
 
 [Layers/GaloisTheory](Layers/GaloisTheory.lean) → [ClassesOfFields/Main](../../../Functoriality/ClassesOfFields/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Layers/GaloisTheory.lean](Layers/GaloisTheory.lean#L46) at line 46
+## Statement of `mem_gal`
 
-~~~lean
-theorem IsLayer.exists_complex (h : IsLayer F) :
-~~~
+In this subtree, [Layers.AbsoluteGaloisGroup](Layers/AbsoluteGaloisGroup.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LayerFamilies/Places.lean](LayerFamilies/Places.lean#L125) at line 125
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem off_iff (l : DatumLiesOver G.D G'.D) (v : ℕ → QPlace) : (Off G'.D fun n => pl _ (v n)) ↔ Off G.D fun n => pl _ (v n) := by
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AbsoluteGaloisGroup"]
+    m2["StatementComparison"]
+    m3["GaloisTheory"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Layers.Defs](Layers/Defs.lean) · [Layers.AbsoluteGaloisGroup](Layers/AbsoluteGaloisGroup.lean) · [SolubleTransfers.StatementComparison](../../../Functoriality/SmallRank/Assembly/SolubleTransfers/StatementComparison.lean) · [Layers.GaloisTheory](Layers/GaloisTheory.lean)
 
 ## Subdirectories
 
@@ -79,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [Main/AxisData](AxisData.lean) → [AutomorphicFamilies/DataProperties](../AutomorphicForms/AutomorphicFamilies/DataProperties.lean) |
 | AllFields | 4 | [LayerFamilies/Places](LayerFamilies/Places.lean) → [Automorphy/Fields](../../AllFields/EveryField/Automorphy/Fields.lean) |
 | Complements | 4 | [Main/Hypotheses](Hypotheses.lean) → [Main/FamilyHypotheses](../Complements/Main/FamilyHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

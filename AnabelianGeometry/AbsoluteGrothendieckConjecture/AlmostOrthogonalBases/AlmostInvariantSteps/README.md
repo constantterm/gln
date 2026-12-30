@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [AbsoluteGrot
 
 [AlmostInvariantSteps/Part01](Part01.lean) → [AlmostOrthogonalBases/AlmostInvariantBoundUniform](../AlmostInvariantBoundUniform.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L12) at line 12
+## Statement of `coboundary_bound_shift_invariant`
 
-~~~lean
-theorem finiteTorsionClassesMod_holds : finiteTorsionClassesMod := by
-~~~
+In this directory, [AlmostInvariantSteps.Part04](Part04.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `coboundaryBoundShiftInvariant`.
 
-~~~lean
-theorem coboundaryBoundSingle_holds : coboundaryBoundSingle := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coboundary_bound_shift_invariant :
+    coboundaryBoundShiftInvariant
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnGroupAlgebra"]
+    m1["Part04"]
+    m2["NormalFormUniqueness"]
+    m3["ComponentLemmas"]
+    m4["AlmostInvariant<br/>BoundUniform"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Example.ActionOnGroupAlgebra](../../LeafBundles/Example/ActionOnGroupAlgebra.lean) · [AlmostInvariantSteps.Part04](Part04.lean) · [ComponentDecomposition.NormalFormUniqueness](../../PadicPeriodAnalysis/ComponentDecomposition/NormalFormUniqueness.lean) · [Invariants.ComponentLemmas](../../PadicPeriodAnalysis/Invariants/ComponentLemmas.lean) · [AlmostOrthogonalBases.AlmostInvariantBoundUniform](../AlmostInvariantBoundUniform.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlmostInvariantBoundUniform.lean | 4 | [AlmostInvariantSteps/Part01](Part01.lean) → [AlmostOrthogonalBases/AlmostInvariantBoundUniform](../AlmostInvariantBoundUniform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

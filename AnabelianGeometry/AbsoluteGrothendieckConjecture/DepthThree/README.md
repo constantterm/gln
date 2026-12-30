@@ -16,17 +16,50 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [DepthThree/Statement](Statement.lean) → [SenOperatorSurfaceGroup/Statement](../SenOperatorSurfaceGroup/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `wordFallingFactorial_ne_zero`
 
-~~~lean
-def surfaceRelatorClosure {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V] {g : ℕ}
-~~~
+In this subtree, [HigherOrderDivision.DerivationOnProducts](HigherOrderDivision/DerivationOnProducts.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HigherOrderDivision/Main.lean](HigherOrderDivision/Main.lean#L125) at line 125
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem higherOrderTorsionDivision_holds : higherOrderTorsionDivision p := by
-~~~
+- $( \alpha : \mathsf{Fin} \thinspace h \to \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `wordFallingFactorial`, $\mathbf{N2}$ denotes `letterMultiplicity`.
+
+The conclusion is
+
+$$
+\forall w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace h ) , \mathbf{N1} \thinspace \alpha \thinspace w \ne 0 \leftrightarrow \mathbf{N2} \thinspace w \le \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordFallingFactorial_ne_zero
+    {h : ℕ}
+    (α : Fin h → ℕ) :
+    ∀ w : List (Fin h), wordFallingFactorial α w ≠ 0 ↔ letterMultiplicity w ≤ α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Division"]
+    m1["DerivationOnProducts"]
+    m2["Main"]
+    m3["WeightedBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HigherOrderDivision.Division](HigherOrderDivision/Division.lean) · [HigherOrderDivision.DerivationOnProducts](HigherOrderDivision/DerivationOnProducts.lean) · [HigherOrderDivision.Main](HigherOrderDivision/Main.lean) · [GrowthAndVanishing.WeightedBounds](../TransportRankOne/GrowthAndVanishing/WeightedBounds.lean)
 
 ## Subdirectories
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 1 | [DepthThree/Statement](Statement.lean) → [WeightOneNotAlone/HeisenbergFunctions](../HomologyCharacter/WeightOneNotAlone/HeisenbergFunctions.lean) |
 | SenOperatorSurfaceGroup | 1 | [DepthThree/Statement](Statement.lean) → [SenOperatorSurfaceGroup/Statement](../SenOperatorSurfaceGroup/Statement.lean) |
 | TransportRankOne | 1 | [HigherOrderDivision/Main](HigherOrderDivision/Main.lean) → [GrowthAndVanishing/WeightedBounds](../TransportRankOne/GrowthAndVanishing/WeightedBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

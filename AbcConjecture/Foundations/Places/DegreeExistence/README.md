@@ -16,17 +16,52 @@ One exit from this directory is [InvariantDegree](InvariantDegree.lean), importe
 
 [DegreeExistence/InvariantDegree](InvariantDegree.lean) → [ComplexReduction/DegreeExists](../../../../AbelianVarieties/PadicPeriodBound/HeightLimitLattices/ComplexReduction/DegreeExists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantDegree.lean](InvariantDegree.lean#L14) at line 14
+## Statement of `prepared_iff`
 
-~~~lean
-theorem nonempty_degree (A : Arith) : Nonempty (Degree A) := by
-~~~
+In this directory, [DegreeExistence.Preparation](Preparation.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantDegree/Elements.lean](InvariantDegree/Elements.lean#L252) at line 252
+- $\lbrace S : A . M . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem tau_smul {q : ℕ} (hq : 1 ≤ q) {t : Matrix κ ι ℤ} (ht : Function.Injective t.mulVec) {S : A.M.Sub ι}
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+A . \mathsf{Prepared} \thinspace S \thinspace B \leftrightarrow A . \mathsf{IsPreparable} \thinspace S \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prepared_iff
+    {S : A.M.Sub ι}
+    {B : ℝ} :
+    A.Prepared S B ↔ A.IsPreparable S B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nesting"]
+    m1["Preparation"]
+    m2["Words"]
+    m3["Cycle"]
+    m4["Elements"]
+    m5["Copies"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeExistence.Nesting](Nesting.lean) · [DegreeExistence.Preparation](Preparation.lean) · [Preparation.Words](Preparation/Words.lean) · [DegreeExistence.Cycle](Cycle.lean) · [InvariantDegree.Elements](InvariantDegree/Elements.lean) · [Cycle.Copies](Cycle/Copies.lean)
 
 ## Subdirectories
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiberBounds | 1 | [Preparation/Elements](Preparation/Elements.lean) → [AbcPointBound/RealPlace](../FiberBounds/AbcPointBound/RealPlace.lean) |
 | FiltrationHeights | 1 | [Preparation/Elements](Preparation/Elements.lean) → [FiltrationHeights/Local](../FiltrationHeights/Local.lean) |
 | Places.lean | 1 | [DegreeExistence/InvariantDegree](InvariantDegree.lean) → [Foundations/Places](../../Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

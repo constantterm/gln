@@ -16,17 +16,49 @@ One exit from this directory is [Part08](Part08.lean), imported by [AbsoluteGenu
 
 [CurveModels/Part08](Part08.lean) → [CyclotomicCharacter/Steps](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Steps.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part08.lean](Part08.lean#L13) at line 13
+## Statement of `exists_polarBasis_coeff_eq_zero_of_le`
 
-~~~lean
-structure Tm where
-~~~
+In a related module on the import path, [SeriesSplitting.Density](../../RigidGeometry/SeriesSplitting/Density.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoint.lean](GenericPoint.lean#L9) at line 9
+- $( p : \mathsf{PolarIndex} \thinspace r )$
 
-~~~lean
-def IsGenericLegendrePoint {K L : Type} [Field K] [Field L] [Algebra K L] (a : K) (u : PtL a L) : Prop := IsFunField K L ∧ ∃ x y, HasAffineCoordinates₂ u x y ∧ IntermediateField.adjoin K {x, y} = ⊤
-~~~
+The conclusion is
+
+$$
+\exists N : \mathbb{Z} , \forall j , \forall n \le N , D . a \thinspace p \thinspace j \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polarBasis_coeff_eq_zero_of_le
+    (p : PolarIndex r) :
+    ∃ N : ℤ, ∀ j, ∀ n ≤ N, D.a p j n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalDecomposition"]
+    m1["Density"]
+    m2["HeightTwoPeriods"]
+    m3["TopologicalNakayama"]
+    m4["Newton"]
+    m5["SubringEvaluation"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[CurveModels.OrthogonalDecomposition](OrthogonalDecomposition.lean) · [SeriesSplitting.Density](../../RigidGeometry/SeriesSplitting/Density.lean) · [CurveModels.HeightTwoPeriods](HeightTwoPeriods.lean) · [ChordModules.TopologicalNakayama](../../EllipticCurves/ChordModules/TopologicalNakayama.lean) · [LegendreLift.Newton](../../EllipticCurves/LegendreLift/Newton.lean) · [LaurentSeries.SubringEvaluation](../../RigidGeometry/LaurentSeries/SubringEvaluation.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 41 | [CurveModels/OrthogonalDecomposition](OrthogonalDecomposition.lean) → [LaurentSeries/CoefficientSubring](../../RigidGeometry/LaurentSeries/CoefficientSubring.lean) |
 | Assembly | 30 | [CurveModels/GenericPoint](GenericPoint.lean) → [CurveModels/Part10](../../Assembly/CurveModels/Part10.lean) |
 | GaloisRepresentations | 12 | [CurveModels/Part08](Part08.lean) → [EquivariantCorrespondence/CommonExtension](../../GaloisRepresentations/EquivariantCorrespondence/CommonExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

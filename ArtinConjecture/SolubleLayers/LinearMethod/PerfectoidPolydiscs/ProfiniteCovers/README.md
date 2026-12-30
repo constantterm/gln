@@ -16,17 +16,45 @@ One exit from this directory is [PerfectoidCover](PerfectoidCover.lean), importe
 
 [ProfiniteCovers/PerfectoidCover](PerfectoidCover.lean) → [PerfectoidPolydiscs/Trace](../Trace.lean) → … 24 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PerfectoidCover.lean](PerfectoidCover.lean#L108) at line 108
+## Statement of `sums_unique`
 
-~~~lean
-theorem parts (P : ∀ x ∈ Z, IsPerf x) (G : Subgroup Γ) : Parts G (sf Z' r) p := by
-~~~
+In this directory, [ProfiniteCovers.ProperQuotient](ProperQuotient.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CochainComparison.lean](CochainComparison.lean#L54) at line 54
+- $( m : ( a , t ) \in \mathsf{sums} \thinspace F \thinspace G \thinspace x )$
 
-~~~lean
-theorem res_bij (hZ : IsSpace Z) (r0 : 0 ≤ r) (k : ℤ) : (small r).Bij (sf Z r).cx (res Z) Z k univ k := by
-~~~
+The conclusion is
+
+$$
+( a , b ) \in \mathsf{sums} \thinspace F \thinspace G \thinspace x \leftrightarrow t - b \in F . N \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sums_unique
+    (m : (a, t) ∈ sums F G x) :
+    (a, b) ∈ sums F G x ↔ t - b ∈ F.N x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantPrimitives"]
+    m1["ProperQuotient"]
+    m2["PerfectoidCover"]
+    m3["Trace"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ProfiniteCovers.InvariantPrimitives](InvariantPrimitives.lean) · [ProfiniteCovers.ProperQuotient](ProperQuotient.lean) · [ProfiniteCovers.PerfectoidCover](PerfectoidCover.lean) · [PerfectoidPolydiscs.Trace](../Trace.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Trace.lean | 1 | [ProfiniteCovers/PerfectoidCover](PerfectoidCover.lean) → [PerfectoidPolydiscs/Trace](../Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

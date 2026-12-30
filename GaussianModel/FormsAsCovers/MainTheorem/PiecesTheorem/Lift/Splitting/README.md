@@ -16,17 +16,45 @@ One exit from this directory is [Polytope](Polytope.lean), imported by [Lift/Int
 
 [Splitting/Polytope](Polytope.lean) → [Interior/RoundPart](../Interior/RoundPart.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Polytope.lean](Polytope.lean#L9) at line 9
+## Statement of `onto_unit`
 
-~~~lean
-theorem exists_polytope (h : IsShtukas X c) (ins : X.NearlyContainsPolytopes) (Θ : Thetas n) : ∃ ρ : (P → ℝ) → ℝ, (∀ D, IsConvex D → 0 < ρ D) ∧ ∀ᶠ j in atTop, ∀ D, IsConvex D → ∀ η > (0 : ℝ), ∃ k R B,
-~~~
+In this directory, [Splitting.PolytopeRows](PolytopeRows.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subquotients.lean](Subquotients.lean#L149) at line 149
+- $( l : \mathsf{IsLinear} \thinspace u )$
 
-~~~lean
-theorem gauge_change {R : Type} [Ring R] [BigLength R] {k θ : ℝ} (eq : κ.U = injective Y H) (nef : h ∈ (Y.all.rich H).nef) (dom : Dom (Y.all.rich H) (k • h) g) (one : 1 ≤ k)
-~~~
+The conclusion is
+
+$$
+\mathsf{Onto} \thinspace U \thinspace w \thinspace ( a + u ) \thinspace \delta \leftrightarrow \mathsf{Onto} \thinspace U \thinspace w \thinspace a \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onto_unit
+    (l : IsLinear u) :
+    Onto U w (a + u) δ ↔ Onto U w a δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyRegularInterior"]
+    m1["PolytopeRows"]
+    m2["PolytopeToPolarisation"]
+    m3["SectionAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Splitting.NearlyRegularInterior](NearlyRegularInterior.lean) · [Splitting.PolytopeRows](PolytopeRows.lean) · [ThinSheafRoofs.PolytopeToPolarisation](../../../Transport/ThinSheafRoofs/PolytopeToPolarisation.lean) · [Interior.SectionAction](../Interior/SectionAction.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Interior | 2 | [Splitting/Polytope](Polytope.lean) → [Interior/RoundPart](../Interior/RoundPart.lean) |
 | Rounding | 2 | [Splitting/NearlyRegularInterior](NearlyRegularInterior.lean) → [Rounding/RayToBall](../Rounding/RayToBall.lean) |
 | Fibres | 1 | [Splitting/Subquotients](Subquotients.lean) → [Subquotient/GenericDefect](../../../Fibres/Refinement/Subquotient/GenericDefect.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

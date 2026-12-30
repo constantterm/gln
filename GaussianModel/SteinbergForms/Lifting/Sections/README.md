@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Lifting/Function
 
 [Sections/Main](Main.lean) → [Functionals/Main](../Functionals/Main.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `IsShort.scalar`
 
-~~~lean
-theorem exists_sections (n q : ℕ) [NeZero n] [NeZero q] : ∃ W K c, 0 < K ∧
-~~~
+In this directory, [Sections.Devissage](Devissage.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassVanishing.lean](ClassVanishing.lean#L51) at line 51
+- $( c : \mathsf{IsShort} \thinspace j \thinspace p )$
 
-~~~lean
-theorem exists_null (n q : ℕ) [NeZero n] [NeZero q] : ∃ W ≥ 2 * n, ∀ {H} {large : W + n < H} {Y : Scheme n} (γ : Y.Cut q) {D : Type u} [Category.{v} D]
-~~~
+- $( f : S . \mathsf{Fits} \thinspace K . \mathsf{obj} \thinspace Q . \mathsf{obj} )$
+
+- $( h : E . \mathsf{scalar} \thinspace e = 0 )$
+
+The conclusion is
+
+$$
+K . \mathsf{scalar} \thinspace e = 0 \land Q . \mathsf{scalar} \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsShort.scalar
+    (c : IsShort j p)
+    (f : S.Fits K.obj Q.obj)
+    (h : E.scalar e = 0) :
+    K.scalar e = 0 ∧ Q.scalar e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SaturatedQuotients"]
+    m1["Devissage"]
+    m2["GluingFunctionals"]
+    m3["GeneratedPartFunctor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Sections.SaturatedQuotients](SaturatedQuotients.lean) · [Sections.Devissage](Devissage.lean) · [Sections.GluingFunctionals](GluingFunctionals.lean) · [Sections.GeneratedPartFunctor](GeneratedPartFunctor.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Canonical | 1 | [Sections/Main](Main.lean) → [FarFunctional/SectionLifting](../../Canonical/LimitFibre/FarFunctional/SectionLifting.lean) |
 | Functionals | 1 | [Sections/Main](Main.lean) → [Functionals/Main](../Functionals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

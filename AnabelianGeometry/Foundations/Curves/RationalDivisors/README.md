@@ -16,17 +16,48 @@ One exit from this directory is [Difference](Difference.lean), imported by [Asse
 
 [RationalDivisors/Difference](Difference.lean) → [Implications/Part04](../../Assembly/Implications/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Difference.lean](Difference.lean#L9) at line 9
+## Statement of `mem_iff`
 
-~~~lean
-theorem rationalDivisorDifference_holds : Rb := by
-~~~
+In this directory, [RationalDivisors.BasePointFreeQuotient](BasePointFreeQuotient.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subgroup.lean](Subgroup.lean#L6) at line 6
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem placeDivisorFifthStatement_of (hRb : Rb) : PlaceDivisorFifthStatement := rationalDivisors_subgroup_of_auxiliary hRb
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["BasePointFreeQuotient"]
+    m2["FunctionFieldStatement"]
+    m3["Difference"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [RationalDivisors.BasePointFreeQuotient](BasePointFreeQuotient.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [RationalDivisors.Difference](Difference.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [RationalDivisors/Subgroup](Subgroup.lean) → [GeneratingCurves/Lemmas](../../AbelianVarieties/GeneratingCurves/Lemmas.lean) |
 | FormChainPoints | 3 | [RationalDivisors/Defs](Defs.lean) → [FormChainPoints/LogarithmicDifferential](../FormChainPoints/LogarithmicDifferential.lean) |
 | CartierDescent | 2 | [RationalDivisors/Difference](Difference.lean) → [CartierDescent/Main](../CartierDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

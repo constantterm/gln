@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitLeftTranslation/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `componentProjection_add`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yLeftCol_holds : ArtinGalois.EllipticWhittakerLocal.YLeftCol := by
-~~~
+In this directory, [NonsplitLeftTranslation.LowerBlockEntries](LowerBlockEntries.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfCoordinates.lean](ChangeOfCoordinates.lean#L219) at line 219
+- $( x \thinspace y : Q . x . K )$
 
-~~~lean
-theorem leftCol_main (hl : j + r = n + L) (hL0 : 0 < L) (h2r : 2 * r < n) (hrj : r < j) (hjn : j < n)
-~~~
+The conclusion is
+
+$$
+\mathsf{pR} \thinspace Q \thinspace ( x + y ) = \mathsf{pR} \thinspace Q \thinspace x + \mathsf{pR} \thinspace Q \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem componentProjection_add
+    (x y : Q.x.K) :
+    pR Q (x + y) = pR Q x + pR Q y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VanishingProducts"]
+    m1["LowerBlockEntries"]
+    m2["RealPartVanishing"]
+    m3["CorrectedPointOnSection"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NonsplitLeftTranslation.VanishingProducts](VanishingProducts.lean) · [NonsplitLeftTranslation.LowerBlockEntries](LowerBlockEntries.lean) · [NonsplitLeftTranslation.RealPartVanishing](RealPartVanishing.lean) · [NonsplitLeftTranslation.CorrectedPointOnSection](CorrectedPointOnSection.lean)
 
 ## Files here
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitLeftTranslation/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

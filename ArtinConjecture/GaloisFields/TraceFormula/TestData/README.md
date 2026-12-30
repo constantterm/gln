@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TestData/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `ext_add`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.KsU.testD3_holds : ArtinGalois.AutomorphicHeckeAnalysis.KsU.TestD3 := by
-~~~
+In this directory, [TestData.MeasurePreserving](MeasurePreserving.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L76) at line 76
+- $\lbrace N \thinspace r : \mathbb{N} \rbrace$
 
-~~~lean
-theorem splitLevel_of_invariant {G : Glob F k} (Q : QS G) (m r' : ℕ) (hr : r' + 1 ≤ m + 1)
-~~~
+- $( b \thinspace b^{\prime} : \mathsf{QL} . \mathsf{OffBlockIndex} \thinspace N \thinspace r \to K )$
+
+- $( k \thinspace j : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{ext} \thinspace ( b + b^{\prime} ) \thinspace k \thinspace j = \mathsf{ext} \thinspace b \thinspace k \thinspace j + \mathsf{ext} \thinspace b^{\prime} \thinspace k \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_add
+    {N r : ℕ}
+    (b b' : QL.OffBlockIndex N r → K)
+    (k j : Fin N) :
+    ext (b + b') k j = ext b k j + ext b' k j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagonalConjugation"]
+    m1["MeasurePreserving"]
+    m2["SplitInvariance"]
+    m3["Level"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TestData.DiagonalConjugation](DiagonalConjugation.lean) · [TestData.MeasurePreserving](MeasurePreserving.lean) · [TestData.SplitInvariance](SplitInvariance.lean) · [TestData.Level](Level.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TestData/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Operators](Operators.lean), imported by [Automo
 
 [NewformZetaIntegrals/Operators](Operators.lean) → [Newforms/Main](../../AutomorphicForms/Newforms/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Operators.lean](Operators.lean#L121) at line 121
+## Statement of `vol`
 
-~~~lean
-theorem s_ops (base : St_base) : St_ops := fun k _ _ _ m F v L => by
-~~~
+In this directory, [NewformZetaIntegrals.Operators](Operators.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L92) at line 92
+- $( l )$
 
-~~~lean
-theorem s_deg (hb : St_base) (ho : St_ops) (hs : St_simple) (hf : NewformFunctionalEquationForAll₂) : St_deg := by
-~~~
+The conclusion is
+
+$$
+\exists r \gt ( 0 : \mathbb{R} ) , L . \mathsf{vol} \thinspace l = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vol
+    (l) :
+    ∃ r > (0 : ℝ), L.vol l = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixZetaIntegrals"]
+    m1["Operators"]
+    m2["Main"]
+    m3["SimpleSubspaces"]
+    m4["ColumnCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NewformZetaIntegrals.MatrixZetaIntegrals](MatrixZetaIntegrals.lean) · [NewformZetaIntegrals.Operators](Operators.lean) · [Newforms.Main](../../AutomorphicForms/Newforms/Main.lean) · [Newforms.SimpleSubspaces](../../AutomorphicForms/Newforms/SimpleSubspaces.lean) · [Newforms.ColumnCharacters](../../AutomorphicForms/Newforms/ColumnCharacters.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 12 | [NewformZetaIntegrals/Degree](Degree.lean) → [Newforms/Main](../../AutomorphicForms/Newforms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Alternatives](Alternatives.lean), imported by [
 
 [NodalTheorems/Alternatives](Alternatives.lean) → [HomologyCharacter/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Alternatives.lean](Alternatives.lean#L49) at line 49
+## Statement of `closedNodalTheorem_of_h2ConditionFromCircles`
 
-~~~lean
-theorem ex_h2e (hT : CompleteCurveLocalTheoremFromWeights p) : GlobalChiOnH2FromWeights p := by
-~~~
+In this directory, [NodalTheorems.FromWeightsAndCircles](FromWeightsAndCircles.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromWeightsAndCircles.lean](FromWeightsAndCircles.lean#L26) at line 26
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem equivalenceWithoutWeights_of_local_theorem (hI : InertiaChiOnH2Iff p) (hT : CompleteCurveLocalTheoremFromWeights p) : EquivalenceWithoutWeights p := by
-~~~
+Here $\mathbf{N1}$ denotes `H2ConditionFromCircles`, $\mathbf{N2}$ denotes `ClosedNodalTheoremFromCircles`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedNodalTheorem_of_h2ConditionFromCircles
+    (h : H2ConditionFromCircles p) :
+    ClosedNodalTheoremFromCircles p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WithoutSecond<br/>HomologyCondition"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>HomologyCharacter.NodalTheorems.FromWeightsAndCircles"]
+    m2["CircleWithSection"]
+    m3["Alternatives"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.NodalTheorems.FromWeightsAndCircles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[NodalTheorems.WithoutSecondHomologyCondition](WithoutSecondHomologyCondition.lean) · [NodalTheorems.FromWeightsAndCircles](FromWeightsAndCircles.lean) · [SecondHomologyWeight.CircleWithSection](../SecondHomologyWeight/CircleWithSection.lean) · [NodalTheorems.Alternatives](Alternatives.lean) · [NodalTheorems.FromWeightsAndCircles](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/NodalTheorems/FromWeightsAndCircles.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [NodalTheorems/Alternatives](Alternatives.lean) → [NodalTheorems/Alternatives](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HomologyCharacter/NodalTheorems/Alternatives.lean) |
 | Main.lean | 1 | [NodalTheorems/Alternatives](Alternatives.lean) → [HomologyCharacter/Main](../Main.lean) |
 | WeakMarkings | 1 | [NodalTheorems/InertiaSecondHomologyCharacter](InertiaSecondHomologyCharacter.lean) → [VertexStabilisers/SecondHomologyCharacter](../../WeakMarkings/VertexStabilisers/SecondHomologyCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

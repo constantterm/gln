@@ -16,17 +16,49 @@ One exit from this directory is [AdelicTestFunctions](AdelicTestFunctions.lean),
 
 [Column/AdelicTestFunctions](AdelicTestFunctions.lean) → [CuspForms/Main](../CuspForms/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AdelicTestFunctions.lean](AdelicTestFunctions.lean#L147) at line 147
+## Statement of `gauge_tate_le`
 
-~~~lean
-theorem exists_lift {Φ : Mat (frank n) j (Fld n) → ℂ} (m : N ≠ 0) (s : ∀ Y, Φ Y ≠ 0 → ∀ i c, N * Y i c ∈ integral (Fld n))
-~~~
+In this directory, [Column.AdelicTestFunctions](AdelicTestFunctions.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fourier.lean](Fourier.lean#L79) at line 79
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem poisson_turn (Ψ : Test (Fin n × Fin j) E) (γ : GA j (Fld n)) : ∑' t : Matrix (Fin n) (Fin j) ℚ, Ψ.mat (t.map (algebraMap ℚ 𝔸) *ᶠ γ.1) =
-~~~
+The conclusion is
+
+$$
+\exists l , \exists C \gt 0 , \forall \Psi : \mathsf{Test} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace j ) \thinspace \mathbb{C} , ( \mathsf{tate} \thinspace \Psi ) . \mathsf{gauge} \thinspace k \le C \cdot \Psi . \mathsf{gauge} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gauge_tate_le
+    (k : ℕ) :
+    ∃ l, ∃ C > 0, ∀ Ψ : Test (Fin n × Fin j) ℂ, (tate Ψ).gauge k ≤ C * Ψ.gauge l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fourier"]
+    m1["Column.Adelic<br/>TestFunctions"]
+    m2["LocalComponents"]
+    m3["Measure"]
+    m4["Main"]
+    m5["Zeta.AdelicTestFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Column.Fourier](Fourier.lean) · [Column.AdelicTestFunctions](AdelicTestFunctions.lean) · [RestrictionOfScalars.LocalComponents](../RestrictionOfScalars/LocalComponents.lean) · [RestrictionOfScalars.Measure](../RestrictionOfScalars/Measure.lean) · [CuspForms.Main](../CuspForms/Main.lean) · [Zeta.AdelicTestFunctions](../Zeta/AdelicTestFunctions.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta | 3 | [Column/AdelicTestFunctions](AdelicTestFunctions.lean) → [Zeta/AdelicTestFunctions](../Zeta/AdelicTestFunctions.lean) |
 | Chart | 1 | [Column/FourierTransform](FourierTransform.lean) → [Chart/Admissible](../Chart/Admissible.lean) |
 | CuspForms | 1 | [Column/AdelicTestFunctions](AdelicTestFunctions.lean) → [CuspForms/Main](../CuspForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

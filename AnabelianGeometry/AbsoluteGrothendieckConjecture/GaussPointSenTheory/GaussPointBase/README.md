@@ -16,17 +16,51 @@ One exit from this directory is [Base](Base.lean), imported by [GaussFieldsAbelC
 
 [GaussPointBase/Base](Base.lean) → [TwistedCohomology/TwistedEquation](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedEquation.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Base.lean](Base.lean#L794) at line 794
+## Statement of `imageToGaussFieldRange_spec`
 
-~~~lean
-theorem gaussBaseOfModel_W4Norm (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-~~~
+In this directory, [GaussPointBase.Base](Base.lean#L216) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueField.lean](ResidueField.lean#L12) at line 12
+- $( k : \mathbf{N1} \thinspace P )$
 
-~~~lean
-theorem exists_completedMaxUnramified_norm_sub_lt_one (z : ℂ_[p]) (hz : ‖z‖ ≤ 1) : ∃ b ∈ completedMaxUnramified p, ‖z - b‖ < 1 := by
-~~~
+Here $\mathbf{N1}$ denotes `embeddedBaseField`, $\mathbf{N2}$ denotes `imageToGaussFieldRange`.
+
+The conclusion is
+
+$$
+P . \mathsf{Cl} . \mathsf{iH} \thinspace ( \mathbf{N2} \thinspace P \thinspace k ) = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem imageToGaussFieldRange_spec
+    (k : embeddedBaseField P) :
+    P.Cl.iH (imageToGaussFieldRange P k) = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Base"]
+    m2["ResidueField"]
+    m3["MemLp"]
+    m4["Main"]
+    m5["TwistedEquation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussPointBase.Defs](Defs.lean) · [GaussPointBase.Base](Base.lean) · [GaussPointBase.ResidueField](ResidueField.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GaussPointBase.Main](Main.lean) · [TwistedCohomology.TwistedEquation](../../GaussFieldsAbelConverse/TwistedCohomology/TwistedEquation.lean)
 
 ## Subdirectories
 
@@ -75,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 3 | [GaussPointBase/ResidueField](ResidueField.lean) → [GaussPointBase/GaloisAction](../../OpenGroupSplitting/GaussPointBase/GaloisAction.lean) |
 | SenTheoryFullRank | 3 | [Base/Bounds](Base/Bounds.lean) → [RamifiedBase/RadiusChoice](../../SenTheoryFullRank/GaussPoints/RamifiedBase/RadiusChoice.lean) |
 | SenDataSplitting | 1 | [GaussPointBase/Base](Base.lean) → [GaussFieldBase/Part01](../../SenDataSplitting/GaussFieldBase/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [TowerOfLevels/St
 
 [Equivariance/Main](Main.lean) → [StabilizerIndex/ConjugationWeight](../StabilizerIndex/ConjugationWeight.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `cj_cj_inv₄_atEveryPrime`
 
-~~~lean
-theorem weightZeroFormsKillEta_of_orbitCount_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hcnt : OrbitCountBoundAtEveryPrime p) (hqw : TowerStabiliserGroupAtEveryPrim…
-~~~
+In this directory, [Equivariance.PeriodEquivariance](PeriodEquivariance.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodEquivariance.lean](PeriodEquivariance.lean#L63) at line 63
+$$
+( e : \mathbf{N1}_{2} \mathsf{AtEveryPrime} \thinspace A )
+$$
 
-~~~lean
-theorem eta_cocycle_equivariant_atEveryPrime (hI : InAtEveryPrime p) (hq : Φ.IsLiftSection T τ q) {V : Subgroup X.F} {h : ℕ} {b : Fin h → V} {π : X.F → Fin h → ℤ_[p]}
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cjAtEveryPrime} \thinspace e \thinspace ( \mathsf{cjAtEveryPrime} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj_cj_inv₄_atEveryPrime
+    (e : ArithSemidirectProduct₂AtEveryPrime A)
+    (v : X.F) :
+    cjAtEveryPrime e (cjAtEveryPrime e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrices"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Equivariance.PeriodEquivariance"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Equivariance.PeriodEquivariance"]
+    m3["CocycleSubgroup"]
+    m4["Main"]
+    m5["FormBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormBoundLevels.BlockMatrices](../NormBoundLevels/BlockMatrices.lean) · [Equivariance.PeriodEquivariance](PeriodEquivariance.lean) · [Equivariance.PeriodEquivariance](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/Equivariance/PeriodEquivariance.lean) · [TowerPoints.CocycleSubgroup](../TowerPoints/CocycleSubgroup.lean) · [Equivariance.Main](Main.lean) · [StabilizerIndex.FormBound](../StabilizerIndex/FormBound.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassPeriods | 1 | [Equivariance/Main](Main.lean) → [ClassPeriods/Main](../ClassPeriods/Main.lean) |
 | DiagonalCoordinateBound | 1 | [Equivariance/PeriodEquivariance](PeriodEquivariance.lean) → [DiagonalCoordinateBound/Main](../DiagonalCoordinateBound/Main.lean) |
 | FiniteCentres | 1 | [Equivariance/Main](Main.lean) → [FiniteCentres/ConjugationInvariance](../FiniteCentres/ConjugationInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

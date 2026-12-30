@@ -16,17 +16,47 @@ One exit from this directory is [Ring](Ring.lean), imported by [QuaternionForms/
 
 [Foundations/Ring](Ring.lean) → [Rings/IndependentCopies](../Rings/IndependentCopies.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ring.lean](Ring.lean#L144) at line 144
+## Statement of `lies_coe`
 
-~~~lean
-@[simp] theorem NHom.toAct_apart [Nominal γ] {φ : A →ᵣ B} : φ.toAct ⫫ z := .of_fixed fun _ => φ.smul_toAct
-~~~
+In this directory, [Foundations.ValuedField](ValuedField.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedField.lean](ValuedField.lean#L292) at line 292
+- $\lbrace S \rbrace$
 
-~~~lean
-@[simp] theorem Pt.comap_pt (φ : R →ᵣ R') (x : R' →ᵣ 𝒪 E) : x.pt.comap φ = (x.comp φ).pt := rfl
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace ( c : E ) \leftrightarrow \mathsf{Lies} \thinspace S \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_coe
+    {S} :
+    Lies S (c : E) ↔ Lies S c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["ValuedField"]
+    m2["Length.Defs"]
+    m3["Galois.Defs"]
+    m4["Subfield.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Foundations.Ring](Ring.lean) · [Foundations.ValuedField](ValuedField.lean) · [Length.Defs](../Length/Defs.lean) · [Galois.Defs](../Galois/Defs.lean) · [Subfield.Defs](../Specialisation/Subfield/Defs.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spectral | 2 | [Foundations/ValuedField](ValuedField.lean) → [Points/Defs](../Spectral/Points/Defs.lean) |
 | ValuedField | 2 | [Foundations/ValuedField](ValuedField.lean) → [ValuedField/Defs](../ValuedField/Defs.lean) |
 | FormsAsCovers | 1 | [Foundations/Ring](Ring.lean) → [OrderedWords/Defs](../../FormsAsCovers/MainTheorem/FarBound/OrderedWords/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

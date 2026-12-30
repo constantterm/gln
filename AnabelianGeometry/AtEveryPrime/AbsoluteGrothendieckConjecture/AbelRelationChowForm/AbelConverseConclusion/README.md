@@ -16,17 +16,67 @@ One exit from this directory is [ConclusionAtPoint](ConclusionAtPoint.lean), imp
 
 [AbelConverseConclusion/ConclusionAtPoint](ConclusionAtPoint.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConclusionAtPoint.lean](ConclusionAtPoint.lean#L13) at line 13
+## Statement of `lr_E_ne_atEveryPrime`
 
-~~~lean
-theorem visiblePointsOnCurve_of_level_of_reps_atEveryPrime (hC : InCAtEveryPrime p) {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (z : PtAtEveryPrime M) (hL : z.Level) (hA : AbPAtEveryPrime z)
-~~~
+In this directory, [AbelConverseConclusion.EtaAtVector](EtaAtVector.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem abelConverse_conclusion_of_abelConverseData_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (XX : Finset z.G.CC) (hXX : z.Reps XX)
-~~~
+- $\lbrace X : \mathbf{N2} \thinspace p \rbrace$
+
+- $\lbrace M : \mathbf{N3} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( x : z . G . \mathsf{CC} )$
+
+- $( \mathsf{hx} : z . \mathsf{Cl} \thinspace x )$
+
+- $( \mathsf{he} : z . \mathsf{eta} \thinspace x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `InCAtEveryPrime`, $\mathbf{N2}$ denotes `CtxAtEveryPrime`, $\mathbf{N3}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . E \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lr_E_ne_atEveryPrime
+    (hC : InCAtEveryPrime p)
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (x : z.G.CC)
+    (hx : z.Cl x)
+    (he : z.eta x ≠ 0) :
+    z.E x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsDetectVectors"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.AbelConverseConclusion.EtaAtVector"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.AbelConverseConclusion.EtaAtVector"]
+    m3["Representative<br/>Independence"]
+    m4["ConclusionAtPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AbelConverseConclusion.FormsDetectVectors](FormsDetectVectors.lean) · [AbelConverseConclusion.EtaAtVector](EtaAtVector.lean) · [AbelConverseConclusion.EtaAtVector](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/AbelConverseConclusion/EtaAtVector.lean) · [AbelConverseData.RepresentativeIndependence](../AbelConverseData/RepresentativeIndependence.lean) · [AbelConverseConclusion.ConclusionAtPoint](ConclusionAtPoint.lean)
 
 ## Files here
 
@@ -59,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 2 | [AbelConverseConclusion/ConclusionAtPoint](ConclusionAtPoint.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

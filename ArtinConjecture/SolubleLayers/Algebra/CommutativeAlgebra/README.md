@@ -16,17 +16,42 @@ One exit from this directory is [AdicCompleteness](AdicCompleteness.lean), impor
 
 [CommutativeAlgebra/AdicCompleteness](AdicCompleteness.lean) → [CompleteLocalRings/Completeness](../CompleteLocalRings/Completeness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdicCompleteness.lean](AdicCompleteness.lean#L190) at line 190
+## Statement of `spanOn_le_iff`
 
-~~~lean
-theorem isAdicComplete_comap_constantCoeff (I : Ideal R) [IsAdicComplete I R] :
-~~~
+In this directory, [CommutativeAlgebra.RegularSequences](RegularSequences.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [RegularSequences.lean](RegularSequences.lean#L272) at line 272
+The conclusion is
 
-~~~lean
-theorem hasBigCM_of_almost (f : R →+* B) {c : B} (hc : c ∉ ((maximalIdeal R).map f).radical) {x : ι → R}
-~~~
+$$
+\mathsf{SubfamilySpan} \thinspace x \thinspace s \le J \leftrightarrow \forall i \in s , x \thinspace i \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spanOn_le_iff :
+    SubfamilySpan x s ≤ J ↔ ∀ i ∈ s, x i ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dimension"]
+    m1["RegularSequences"]
+    m2["FrobeniusLiftSlice"]
+    m3["BigCohenMacaulay"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CohenMacaulay.Dimension](../CohenMacaulay/Dimension.lean) · [CommutativeAlgebra.RegularSequences](RegularSequences.lean) · [CohenMacaulay.FrobeniusLiftSlice](../CohenMacaulay/FrobeniusLiftSlice.lean) · [CohenMacaulay.BigCohenMacaulay](../CohenMacaulay/BigCohenMacaulay.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 4 | [CommutativeAlgebra/AdicCompleteness](AdicCompleteness.lean) → [CompletedUltrapower/FiniteOrderCharacters](../../../GaloisFields/Families/CompletedUltrapower/FiniteOrderCharacters.lean) |
 | AllFieldsProofs | 1 | [CommutativeAlgebra/AdicCompleteness](AdicCompleteness.lean) → [Components/Algebraicity](../../../AllFieldsProofs/DeformationComponents/Components/Algebraicity.lean) |
 | BoundaryPoints | 1 | [CommutativeAlgebra/AdicCompleteness](AdicCompleteness.lean) → [BoundaryRing/Points](../../BoundaryPoints/BoundaryRing/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

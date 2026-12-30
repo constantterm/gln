@@ -16,17 +16,51 @@ One exit from this directory is [Composition](Composition.lean), imported by [Ri
 
 [FiniteEtale/Composition](Composition.lean) → [Assembly/ReductionToGenericLine](../Assembly/ReductionToGenericLine.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L173) at line 173
+## Statement of `comp_mem_intFun_of_res`
 
-~~~lean
-theorem compositionOfConverse_proof : CompositionOfConverse := by
-~~~
+In this directory, [FiniteEtale.Localisation](Localisation.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Localisation.lean](Localisation.lean#L345) at line 345
+- $( \mathsf{hres} : \forall y^{\prime} , p \thinspace ( j \thinspace y^{\prime} ) = \mathsf{Pts} . \mathsf{res} \thinspace ( p^{\prime} \thinspace y^{\prime} ) )$
 
-~~~lean
-theorem loc_proof : LOC := by
-~~~
+- $( f : C ( Y , \mathbb{C} ) )$
+
+- $( \mathsf{hf} : f \in \mathsf{IntFun} \thinspace p )$
+
+The conclusion is
+
+$$
+f . \mathsf{comp} \thinspace j \in \mathsf{IntFun} \thinspace p^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_mem_intFun_of_res
+    (hres : ∀ y', p (j y') = Pts.res (p' y'))
+    (f : C(Y, ℂ))
+    (hf : f ∈ IntFun p) :
+    f.comp j ∈ IntFun p'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Localisation"]
+    m2["ReductionToGenericLine"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteEtale.Statement](Statement.lean) · [FiniteEtale.Localisation](Localisation.lean) · [Assembly.ReductionToGenericLine](../Assembly/ReductionToGenericLine.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 7 | [FiniteEtale/Composition](Composition.lean) → [Assembly/ReductionToGenericLine](../Assembly/ReductionToGenericLine.lean) |
 | IntermediateStatements.lean | 1 | [FiniteEtale/FiniteCover](FiniteCover.lean) → [RiemannExistence/IntermediateStatements](../IntermediateStatements.lean) |
 | PrimitiveElementStatements.lean | 1 | [FiniteEtale/Statement](Statement.lean) → [RiemannExistence/PrimitiveElementStatements](../PrimitiveElementStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

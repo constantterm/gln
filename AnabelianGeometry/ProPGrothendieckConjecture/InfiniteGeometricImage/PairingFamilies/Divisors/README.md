@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [Divisors/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `g2_t`
 
-~~~lean
-theorem g2_of (kp : PrimitivesFromValuesAndPairing) (ks : SaturatedFamilies₂) (k0 : K0) (e4 : E4) (df : ExistsDualClass) (on : PrimitiveForms) : G2 := by
-~~~
+In this directory, [Divisors.Lemmas](Lemmas.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualClass.lean](DualClass.lean#L42) at line 42
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem g2_df (h : IsIntersectionPairingFamily I) (o : IsOpen (U : Set Y.Q)) (y : U) (z : ∀ V : Subgroup Y.Q, IsOpen (V : Set Y.Q) → ∀ g, (∀ f ∈ F, f * g ∉ V) → ∀ f ∈ F, I V y (g⁻¹ * f * g) = 0)
-~~~
+Here $\mathbf{N1}$ denotes `divisorLinearMap`.
+
+The conclusion is
+
+$$
+c \in \mathsf{LinearMap} . \mathsf{ker} \thinspace ( \mathbf{N1} \thinspace F \thinspace y \thinspace \chi ) \leftrightarrow \forall f \in F , ( \chi \thinspace y - 1 ) \cdot c \thinspace f = ( \chi \thinspace f - 1 ) \cdot c \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem g2_t
+    {c} :
+    c ∈ LinearMap.ker (divisorLinearMap F y χ) ↔ ∀ f ∈ F, (χ y - 1) * c f = (χ f - 1) * c y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroDivisor"]
+    m1["Lemmas"]
+    m2["PairingCommuting"]
+    m3["AbelianStep"]
+    m4["IntegralSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Divisors.ZeroDivisor](ZeroDivisor.lean) · [Divisors.Lemmas](Lemmas.lean) · [UniversalNorms.PairingCommuting](../../UniversalNorms/PairingCommuting.lean) · [Pairs.AbelianStep](../../../VirtuallySolubleAction/BoundedFunctions/Pairs/AbelianStep.lean) · [Divisors.IntegralSeries](IntegralSeries.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Steps | 2 | [Divisors/DualClass](DualClass.lean) → [Steps/Part01](../Steps/Part01.lean) |
 | Boundary | 1 | [Divisors/Main](Main.lean) → [Boundary/DualClassPairing](../Boundary/DualClassPairing.lean) |
 | FixedPoints.lean | 1 | [Divisors/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../FixedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

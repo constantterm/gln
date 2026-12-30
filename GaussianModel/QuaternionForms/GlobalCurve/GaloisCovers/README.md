@@ -16,17 +16,52 @@ One exit from this directory is [InfiniteProducts](InfiniteProducts.lean), impor
 
 [GaloisCovers/InfiniteProducts](InfiniteProducts.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfiniteProducts.lean](InfiniteProducts.lean#L33) at line 33
+## Statement of `exists_unit`
 
-~~~lean
-theorem exchanges_constants (Λ : Lin) [World Λ] [HasCopies Λ] : Exchanges (constants Λ) .univ := by
-~~~
+In this directory, [GaloisCovers.InfiniteProducts](InfiniteProducts.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $\lbrace G \rbrace$
 
-~~~lean
-structure OpsIn.Presents (φ : OpsIn L Λ) (F : SubField Λ) : Prop where
-~~~
+- $( h : \mathsf{Carries} \thinspace G \thinspace X \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists \theta : \mathsf{Op} \thinspace \Lambda , \mathsf{IsUnit} \thinspace \theta \land G = \theta . \mathsf{graph}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit
+    {G}
+    (h : Carries G X Y) :
+    ∃ θ : Op Λ, IsUnit θ ∧ G = θ.graph
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["GaloisCovers.<br/>InfiniteProducts"]
+    m2["OperatorCorrespondence.<br/>InfiniteProducts"]
+    m3["IndependentCopies"]
+    m4["OperatorField"]
+    m5["Field"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Integers.Main](../../../Foundations/Integers/Main.lean) · [GaloisCovers.InfiniteProducts](InfiniteProducts.lean) · [OperatorCorrespondence.InfiniteProducts](../../../Foundations/Laurent/OperatorCorrespondence/InfiniteProducts.lean) · [Rings.IndependentCopies](../../Rings/IndependentCopies.lean) · [GaloisCovers.OperatorField](OperatorField.lean) · [Pascal.Field](../../../Varieties/Pascal/Field.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 2 | [GaloisCovers/InfiniteProducts](InfiniteProducts.lean) → [Pascal/Field](../../../Varieties/Pascal/Field.lean) |
 | AllRanks | 1 | [GaloisCovers/InfiniteProducts](InfiniteProducts.lean) → [ShtukaLowerBound/LegHeights](../../../AllRanks/ShtukaLowerBound/LegHeights.lean) |
 | AutomorphicForms | 1 | [GaloisCovers/Covers](Covers.lean) → [CompactGroupLifts/ExistenceOfPlaces](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/ExistenceOfPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

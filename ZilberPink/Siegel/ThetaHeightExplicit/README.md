@@ -16,17 +16,49 @@ One exit from this directory is [JacobiReduction](JacobiReduction.lean), importe
 
 [ThetaHeightExplicit/JacobiReduction](JacobiReduction.lean) → [UniformBounds/RelativeMain](../../../AbelianVarieties/UniformBounds/RelativeMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [JacobiReduction.lean](JacobiReduction.lean#L98) at line 98
+## Statement of `thetaBaseLevel_pos`
 
-~~~lean
-theorem jacobi_reduction_holds : SiegelReductionExplicit := fun _ => ⟨exists_isJacobiReduced_act, fun _ => reduced_of_isJacobiReduced⟩
-~~~
+In this directory, [ThetaHeightExplicit.Defs](Defs.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L56) at line 56
+- $( g \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem thetaBaseLevel_pos (g n : ℕ) : 0 < thetaBaseLevel g n := by
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{thetaBaseLevel} \thinspace g \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thetaBaseLevel_pos
+    (g n : ℕ) :
+    0 < thetaBaseLevel g n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaHeight<br/>Comparison.Defs"]
+    m1["ThetaHeightExplicit.Defs"]
+    m2["HeightBound.Defs"]
+    m3["JacobiReduction"]
+    m4["Height"]
+    m5["NullRelations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaHeightComparison.Defs](../ThetaHeightComparison/Defs.lean) · [ThetaHeightExplicit.Defs](Defs.lean) · [HeightBound.Defs](../HeightBound/Defs.lean) · [ThetaHeightExplicit.JacobiReduction](JacobiReduction.lean) · [ThetaHeightExplicit.Height](Height.lean) · [ThetaHeightExplicit.NullRelations](NullRelations.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SiegelEffective | 3 | [ThetaHeightExplicit/Defs](Defs.lean) → [SiegelEffective/IntermediateStatements](../../SiegelEffective/IntermediateStatements.lean) |
 | AbelianVarieties | 1 | [ThetaHeightExplicit/JacobiReduction](JacobiReduction.lean) → [UniformBounds/RelativeMain](../../../AbelianVarieties/UniformBounds/RelativeMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

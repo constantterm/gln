@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DifferentiableBasis/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `inertiaCyclotomicCharVal_ne_one_iff`
 
-~~~lean
-theorem Claim_of_parts (hp3 : 3 ≤ p) {Cb : Type} [NontriviallyNormedField Cb]
-~~~
+In this directory, [DifferentiableBasis.DerivativeFromBasis](DerivativeFromBasis.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frame/Main.lean](Frame/Main.lean#L79) at line 79
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem existsDifferentiableBasis_of_frame (hF0 : existsIntegralFixedBasis p) (hLin : decompletionProductFamily p) (hFr : frameColumnsInvertible p)
-~~~
+Here $\mathbf{N1}$ denotes `baseGaloisGroup`, $\mathbf{N2}$ denotes `inertiaCyclotomicCharVal`, $\mathbf{N3}$ denotes `inertiaCyclotomicChar`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace \sigma \ne 1 \leftrightarrow \mathbf{N3} \thinspace p \thinspace \sigma \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaCyclotomicCharVal_ne_one_iff
+    (σ : baseGaloisGroup p) :
+    inertiaCyclotomicCharVal p σ ≠ 1 ↔ inertiaCyclotomicChar p σ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnMatrices"]
+    m1["DifferentiableBasis.<br/>DerivativeFromBasis"]
+    m2["Main"]
+    m3["SenMatrix.<br/>DerivativeFromBasis"]
+    m4["Projection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DifferentiableBasis.ColumnMatrices](ColumnMatrices.lean) · [DifferentiableBasis.DerivativeFromBasis](DerivativeFromBasis.lean) · [DifferentiableBasis.Main](Main.lean) · [SenMatrix.DerivativeFromBasis](../../HodgeTateWeightsFreeProP/SenMatrix/DerivativeFromBasis.lean) · [TateBound.Projection](../../SingleWeightOne/TateBound/Projection.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DepthTwo | 4 | [MatrixPower/Main](MatrixPower/Main.lean) → [MagnusExpansion/LogarithmStableSubspace](../../DepthTwo/MagnusExpansion/LogarithmStableSubspace.lean) |
 | HodgeTateWeightsFreeProP | 3 | [DifferentiableBasis/GramBasis](GramBasis.lean) → [SenMatrix/TorsionPointEvaluation](../../HodgeTateWeightsFreeProP/SenMatrix/TorsionPointEvaluation.lean) |
 | Theorems.lean | 3 | [Frame/Main](Frame/Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [SelectingPolynomial](SelectingPolynomial.lean),
 
 [ThinPolynomials/SelectingPolynomial](SelectingPolynomial.lean) → [Compressions/PureFirstLeg](../PureFirstLeg.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SelectingPolynomial.lean](SelectingPolynomial.lean#L46) at line 46
+## Statement of `unit_iff`
 
-~~~lean
-theorem exists_picks₂ (L : IsHighLevel X (2 * D.b) 0 S) (s : Site X 0 S (X.B.P 0 (2 * D.b) 0 S))
-~~~
+In this directory, [ThinPolynomials.TwoFlagJets](TwoFlagJets.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompressionIndependence.lean](CompressionIndependence.lean#L98) at line 98
+- $( x : \mathsf{Tay} \thinspace E \thinspace B \thinspace R )$
 
-~~~lean
-theorem form_le (l : X.PlainLocus n b S ≤ overK 𝔭) {a : X.OperatorForm n S} (h : X.IsForm b m 𝔭 g a) {j} (le : j ≤ m) : X.IsForm b j 𝔭 g a := by
-~~~
+- $\lbrace r \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x . f \thinspace r ) \leftrightarrow x . \mathsf{pt} \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (x : Tay E B R)
+    {r} :
+    IsUnit (x.f r) ↔ x.pt r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SummandMaps"]
+    m1["TwoFlagJets"]
+    m2["Main"]
+    m3["TwoFlagLocus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Faces.SummandMaps](../Faces/SummandMaps.lean) · [ThinPolynomials.TwoFlagJets](TwoFlagJets.lean) · [TwoFlags.Main](../TwoFlags/Main.lean) · [ThinPolynomials.TwoFlagLocus](TwoFlagLocus.lean)
 
 ## Subdirectories
 
@@ -92,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatRibbon.lean | 1 | [ThinPolynomials/HartogsPoints](HartogsPoints.lean) → [Compressions/FlatRibbon](../FlatRibbon.lean) |
 | PureFirstLeg.lean | 1 | [ThinPolynomials/SelectingPolynomial](SelectingPolynomial.lean) → [Compressions/PureFirstLeg](../PureFirstLeg.lean) |
 | ThinPolynomialHartogs.lean | 1 | [ThinPolynomials/CompressionIndependence](CompressionIndependence.lean) → [Compressions/ThinPolynomialHartogs](../ThinPolynomialHartogs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

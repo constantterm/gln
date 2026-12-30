@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Part02/Lemmas/
 
 [Part13/Basic](Basic.lean) → [Lemmas/Part28](../Part02/Lemmas/Part28.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L69) at line 69
+## Statement of `exists_ringAut_extending_along_embedding`
 
-~~~lean
-theorem leafData_restrict_open_subgroup (sm : H.InertiaFieldSmooth) (g : LiesOverDiscBoundary p w y) (o' : IsOpen (O' : Set X.P)) (k : ∀ a : O', ∃ m, e ⟨a, m⟩ = e' a) (h : IsLeadApproximation X.T w X.D …
-~~~
+In this subtree, [Lemmas.Part04](Lemmas/Part04.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L80) at line 80
+- $( \tau : \mathsf{RingAut} \thinspace T . \mathsf{KK} )$
 
-~~~lean
-theorem fr_of (st : B.ST) (sm : H.InertiaFieldSmooth) (_ : T1.G.PP) (tg : InertiaProPTameLayersGood) (su : H.SU) (jg : T1.G.CommonLatticeForCells) (is : DivisionMakesLatticeIsotropic) : FrameStatement :…
-~~~
+The conclusion is
+
+$$
+\exists \gamma : \mathsf{RingAut} \thinspace \Omega , \forall a , \gamma \thinspace ( \varepsilon \thinspace a ) = \varepsilon \thinspace ( \tau \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ringAut_extending_along_embedding
+    (τ : RingAut T.KK) :
+    ∃ γ : RingAut Ω, ∀ a, γ (ε a) = ε (τ a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPQuotient"]
+    m1["Part04"]
+    m2["Part14"]
+    m3["Part12"]
+    m4["Part02"]
+    m5["Combination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurvesBelowTowers.MaximalProPQuotient](../../../CurvesBelowTowers/MaximalProPQuotient.lean) · [Lemmas.Part04](Lemmas/Part04.lean) · [Part01.Part14](../../../Curves/Part01/Part01/Part14.lean) · [Reduction.Part12](../Reduction/Part12.lean) · [Main.Part02](../Main/Part02.lean) · [Part05.Combination](../Part05/Combination.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part02 | 3 | [Part13/Basic](Basic.lean) → [Lemmas/Part28](../Part02/Lemmas/Part28.lean) |
 | Part07 | 3 | [Part13/Basic](Basic.lean) → [Lemmas/Part02](../Part07/Lemmas/Part02.lean) |
 | Part24 | 2 | [AuxiliaryLemmas/Part02](AuxiliaryLemmas/Part02.lean) → [FirstLemmas/Part10](../Part24/FirstLemmas/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

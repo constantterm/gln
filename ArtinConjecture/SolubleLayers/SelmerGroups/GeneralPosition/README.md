@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [SelmerGroups/Sel
 
 [GeneralPosition/Main](Main.lean) → [SelmerBundles/GeneralPosition](../SelmerBundles/GeneralPosition.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `line_one`
 
-~~~lean
-theorem main (hT : IsLevel K T) (hH : IsDeepCoset T H 1) (ρ : I → MatRep K.toSubgroup Unit κ)
-~~~
+In this directory, [GeneralPosition.Main](Main.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [CrossProduct.lean](CrossProduct.lean#L77) at line 77
+The conclusion is
 
-~~~lean
-theorem exists_cross (hL : ρ.Lined A E S Z Q 1) (reg' : ∀ v ∈ S \ Z, localInv (ρ.tate A).lin v = ⊥)
-~~~
+$$
+\mathsf{IsLineMat} \thinspace 1 \thinspace 1 \thinspace ( 1 : \mathsf{Unit} \to \kappa ) \thinspace 0 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line_one :
+    IsLineMat 1 1 (1 : Unit → κ) 0 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrossProduct"]
+    m1["Main"]
+    m2["GeneralPosition"]
+    m3["LinesDual"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GeneralPosition.CrossProduct](CrossProduct.lean) · [GeneralPosition.Main](Main.lean) · [SelmerBundles.GeneralPosition](../SelmerBundles/GeneralPosition.lean) · [GaloisForms.LinesDual](../../CharacterMainConjecture/GaloisForms/LinesDual.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SelmerBundles | 1 | [GeneralPosition/Main](Main.lean) → [SelmerBundles/GeneralPosition](../SelmerBundles/GeneralPosition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

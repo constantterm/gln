@@ -16,17 +16,44 @@ One exit from this directory is [LimitsExist](LimitsExist.lean), imported by [Fo
 
 [Ground/LimitsExist](LimitsExist.lean) → [Gaussian/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitsExist.lean](LimitsExist.lean#L49) at line 49
+## Statement of `isGaussian_of_mem`
 
-~~~lean
-theorem exists_realises (R : Receives G.toBundle V X) : ∃ (Λ' : DepthSpace) (G' : Ground Λ') (φ : DepthHom Λ Λ'),
-~~~
+In this directory, [Ground.LimitConeFiltrations](LimitConeFiltrations.lean#L85) gives the following theorem. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L102) at line 102
+The conclusion is
 
-~~~lean
-theorem eventually_gaussian_Ico_le (ne : v ≠ 0) {t c : ℝ} (lt : gaussianPDFReal 0 v t < c) :
-~~~
+$$
+\forall x \in R . \mathsf{cone} , x . \mathsf{IsGaussian}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isGaussian_of_mem :
+    ∀ x ∈ R.cone, x.IsGaussian
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["LimitConeFiltrations"]
+    m2["Places"]
+    m3["StepHeight"]
+    m4["LimitsExist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lattice.Depth](../../Ground/Lattice/Depth.lean) · [Ground.LimitConeFiltrations](LimitConeFiltrations.lean) · [Model.Places](../../Model/Places.lean) · [Pairing.StepHeight](../../Ground/Pairing/StepHeight.lean) · [Ground.LimitsExist](LimitsExist.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ground | 1 | [Ground/Laws](Laws.lean) → [WeightLaw/CentralLimit](../../Ground/Product/WeightLaw/CentralLimit.lean) |
 | Main.lean | 1 | [Ground/LimitsExist](LimitsExist.lean) → [Gaussian/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

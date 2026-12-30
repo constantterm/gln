@@ -16,17 +16,50 @@ One exit from this directory is [TightSubspaces](TightSubspaces.lean), imported 
 
 [StableDimension/TightSubspaces](TightSubspaces.lean) → [TwoRootBound/NegligibleRelations](../../IntersectionNumbers/TwoRootBound/NegligibleRelations.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TightSubspaces.lean](TightSubspaces.lean#L222) at line 222
+## Statement of `rawWith_mono`
 
-~~~lean
-theorem Tight.pi {N A M : α → ℕ → Ω.Sub ι} (p : ∀ n, 0 < κ n) (q : ∀ᶠ n in 𝓕.𝒰, 0 < (ω * κ) n) (h : ∀ a, 𝓕.Tight κ ω (N a) (A a) (M a))
-~~~
+In this directory, [StableDimension.TupleHulls](TupleHulls.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FillingLemma.lean](FillingLemma.lean#L95) at line 95
+- $( l : 0 \le \Lambda )$
 
-~~~lean
-theorem Incl.equivalent (i : 𝓕.Incl B Z) (b : 𝓕.Over B) (z : 𝓕.Over Z)
-~~~
+- $( n : N^{\prime} \le N )$
+
+The conclusion is
+
+$$
+\mathsf{rawWith} \thinspace k \thinspace \Lambda \thinspace N^{\prime} \thinspace A \thinspace M \le \mathsf{rawWith} \thinspace k \thinspace \Lambda \thinspace N \thinspace A \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rawWith_mono
+    (l : 0 ≤ Λ)
+    (n : N' ≤ N) :
+    rawWith k Λ N' A M ≤ rawWith k Λ N A M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TupleHulls"]
+    m2["Relations"]
+    m3["StableHull"]
+    m4["SubquotientDimension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[StableDimension.Defs](Defs.lean) · [StableDimension.TupleHulls](TupleHulls.lean) · [Sections.Relations](../../../../GaussPoints/Multiplicity/Eigenvalues/Sections/Relations.lean) · [StableDimension.StableHull](StableHull.lean) · [RiemannRoch.SubquotientDimension](../../IntersectionNumbers/RiemannRoch/SubquotientDimension.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleBundles | 1 | [StableDimension/FillingLemma](FillingLemma.lean) → [InvertibleBundles/Main](../InvertibleBundles/Main.lean) |
 | KoszulComplex.lean | 1 | [StableDimension/Annihilation](Annihilation.lean) → [Flat/KoszulComplex](../KoszulComplex.lean) |
 | LeafSequenceProducts.lean | 1 | [StableDimension/Defs](Defs.lean) → [Flat/LeafSequenceProducts](../LeafSequenceProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

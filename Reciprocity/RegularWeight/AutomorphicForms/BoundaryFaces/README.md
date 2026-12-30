@@ -16,17 +16,49 @@ One exit from this directory is [InductionCases](InductionCases.lean), imported 
 
 [BoundaryFaces/InductionCases](InductionCases.lean) → [NonPolarizable/RegularityAndLimit](../NonPolarizable/RegularityAndLimit.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionCases.lean](InductionCases.lean#L929) at line 929
+## Statement of `rep_ex`
 
-~~~lean
-theorem normCg_holds : NormCharacterStatements.NormCg := by
-~~~
+In this directory, [BoundaryFaces.OrbitDecomposition](OrbitDecomposition.lean#L170) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalIwasawa.lean](GlobalIwasawa.lean#L1412) at line 1412
+- $( c : \mathsf{Quotient} \thinspace ( \mathsf{orbRel} \thinspace \iota \thinspace e \thinspace K ) )$
 
-~~~lean
-theorem nl_apply_inl_inr (w : Pl E) (Y : Matrix (Fin Rank.r) (Fin Rank.r) E) (i j : Fin Rank.r) :
-~~~
+The conclusion is
+
+$$
+\exists x \in R , \mathsf{cl} \thinspace \iota \thinspace e \thinspace K \thinspace x = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_ex
+    (c : Quotient (orbRel ι e K)) :
+    ∃ x ∈ R, cl ι e K x = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeActionStatements"]
+    m1["OrbitDecomposition"]
+    m2["PairMorphismsTransfer"]
+    m3["DimensionShifting<br/>Filtration"]
+    m4["FlagStabiliser<br/>Annihilation"]
+    m5["FlagStabiliserStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DegreeShifting.HeckeActionStatements](../../HomologicalAlgebra/DegreeShifting/HeckeActionStatements.lean) · [BoundaryFaces.OrbitDecomposition](OrbitDecomposition.lean) · [ArithmeticGroupCohomology.PairMorphismsTransfer](../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/PairMorphismsTransfer.lean) · [WeightedShifting.DimensionShiftingFiltration](../../HomologicalAlgebra/WeightedShifting/DimensionShiftingFiltration.lean) · [BoundaryFaces.FlagStabiliserAnnihilation](FlagStabiliserAnnihilation.lean) · [BoundaryFaces.FlagStabiliserStatements](FlagStabiliserStatements.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 4 | [BoundaryFaces/GlobalIwasawa](GlobalIwasawa.lean) → [IwahoriFaces/CellFiltration](../../HeckeAlgebras/IwahoriFaces/CellFiltration.lean) |
 | IwahoriLevel | 4 | [BoundaryFaces/GeneralLinearFaces](GeneralLinearFaces.lean) → [IwahoriLevel/TensorDecomposition](../IwahoriLevel/TensorDecomposition.lean) |
 | SiegelParabolic | 4 | [BoundaryFaces/GlobalIwasawa](GlobalIwasawa.lean) → [SiegelParabolic/AdelicIwasawa](../SiegelParabolic/AdelicIwasawa.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

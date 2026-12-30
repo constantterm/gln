@@ -16,17 +16,47 @@ One exit from this directory is [InvariantDerivations](InvariantDerivations.lean
 
 [FixedPrimes/InvariantDerivations](InvariantDerivations.lean) → [FlaggedLoci/TangentVectors](../../../AllFields/EveryField/RankInduction/FlaggedLoci/TangentVectors.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantDerivations.lean](InvariantDerivations.lean#L79) at line 79
+## Statement of `toF_of_eq_one_iff`
 
-~~~lean
-theorem Edge.exists_derivation [IsLocalRing Λ] (E : Edge p G) (a : G →* Multiplicative Λ) :
-~~~
+In this directory, [FixedPrimes.ArcAlgebra](ArcAlgebra.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainTheorem.lean](MainTheorem.lean#L28) at line 28
+- $\lbrace h : H \rbrace$
 
-~~~lean
-theorem piT_spec (E : ArtinGalois.ReciprocityTheoremAssembly.Ext D D') (hC : C.Cuts D'.F) (hp : ∀ v ∈ pPlaces p, C.Split v) :
-~~~
+The conclusion is
+
+$$
+d . \mathsf{toF} \thinspace \Lambda \thinspace ( \mathsf{of} \thinspace \Lambda \thinspace h ) = 1 \leftrightarrow h = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toF_of_eq_one_iff
+    {h : H} :
+    d.toF Λ (of Λ h) = 1 ↔ h = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ArcAlgebra"]
+    m2["BoundaryRingTheorems"]
+    m3["ArcFromCharacters"]
+    m4["LevelRaising"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompleteLocalRings.Defs](../../Algebra/CompleteLocalRings/Defs.lean) · [FixedPrimes.ArcAlgebra](ArcAlgebra.lean) · [LinearMethod.BoundaryRingTheorems](../BoundaryRingTheorems.lean) · [FixedPrimes.ArcFromCharacters](ArcFromCharacters.lean) · [ArtinLeadingForms.LevelRaising](../Crystalline/Kurihara/ArtinLeadingForms/LevelRaising.lean)
 
 ## Subdirectories
 
@@ -109,5 +139,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 4 | [FixedPrimes/ThetaDefs](ThetaDefs.lean) → [Crystalline/MultivectorDefs](../Crystalline/MultivectorDefs.lean) |
 | Assembly | 3 | [FixedPrimes/FamilyExistence](FamilyExistence.lean) → [Assembly/FamiliesToModel](../Assembly/FamiliesToModel.lean) |
 | Slice | 2 | [FixedPrimes/ArtinFormalismGroupRing](ArtinFormalismGroupRing.lean) → [Slice/TowerLaws](../Slice/TowerLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Arakelov/Eigensp
 
 [Lattices/Defs](Defs.lean) → [Eigenspaces/FrameExchange](../Eigenspaces/FrameExchange.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L70) at line 70
+## Statement of `mem_vectors`
 
-~~~lean
-@[simp] theorem lies_val {S} : Lies S (val x) ↔ Lies S x :=
-~~~
+In this directory, [Lattices.Subbundles](Subbundles.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralMatrices.lean](IntegralMatrices.lean#L79) at line 79
+- $\lbrace u \rbrace$
 
-~~~lean
-theorem exists_mor_int {m : Legs τ ℤ} {T} (h : m ∈ Legs.sized Admissible T) :
-~~~
+The conclusion is
+
+$$
+u \in \mathsf{vectors} \thinspace X \leftrightarrow \forall w , \mathsf{ev} \thinspace w \thinspace u \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vectors
+    {u} :
+    u ∈ vectors X ↔ ∀ w, ev w u ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Subbundles"]
+    m2["GenericConstantMaps"]
+    m3["RanksAndHeights"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lattices.Defs](Defs.lean) · [Lattices.Subbundles](Subbundles.lean) · [Isotropic.GenericConstantMaps](../../RationalPoints/Isotropic/GenericConstantMaps.lean) · [Lattices.RanksAndHeights](RanksAndHeights.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Currents | 1 | [Volume/MonomialBasis](Volume/MonomialBasis.lean) → [CycleModels/SheafRanks](../Currents/CycleModels/SheafRanks.lean) |
 | Eigenspaces | 1 | [Lattices/Defs](Defs.lean) → [Eigenspaces/FrameExchange](../Eigenspaces/FrameExchange.lean) |
 | InfinitePlaces | 1 | [Lattices/IntegralMatrices](IntegralMatrices.lean) → [InfinitePlaces/LocalValuedField](../InfinitePlaces/LocalValuedField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

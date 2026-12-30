@@ -16,11 +16,47 @@ One exit from this directory is [TameFieldsSpan](TameFieldsSpan.lean), imported 
 
 [TameFieldsSpan/TameFieldsSpan](TameFieldsSpan.lean) → [GaloisPoints/TameGenerators](../../../AllFields/GaloisPoints/TameGenerators.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameFieldsSpan.lean](TameFieldsSpan.lean#L506) at line 506
+## Statement of `ker_pt0`
 
-~~~lean
-theorem span_tame {z : Point (Y n b S)} (h : Clean n b S) (f : IsFree ∅ z) (hd : ∀ v, Wild v → z.pt.Distinct v) {d}
-~~~
+In this directory, [TameFieldsSpan.TameFieldsSpan](TameFieldsSpan.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathsf{Point} \thinspace ( Y \thinspace n \thinspace b \thinspace S ) )$
+
+The conclusion is
+
+$$
+( \mathsf{pt0} \thinspace z ) . \mathsf{ker} = z . \mathsf{ker}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_pt0
+    (z : Point (Y n b S)) :
+    (pt0 z).ker = z.ker
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalityAndFlatness"]
+    m1["TameFieldsSpan"]
+    m2["TameGenerators"]
+    m3["Main"]
+    m4["TameFields"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisPoints.NormalityAndFlatness](../../../AllFields/GaloisPoints/NormalityAndFlatness.lean) · [TameFieldsSpan.TameFieldsSpan](TameFieldsSpan.lean) · [GaloisPoints.TameGenerators](../../../AllFields/GaloisPoints/TameGenerators.lean) · [Gluing.Main](../../../AllFields/EisensteinDivisor/Continuation/Gluing/Main.lean) · [GramDeterminants.TameFields](../../../AllFields/EisensteinDivisor/Ladder/GramDeterminants/TameFields.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TameFieldsSpan/TameFieldsSpan](TameFieldsSpan.lean) → [GaloisPoints/TameGenerators](../../../AllFields/GaloisPoints/TameGenerators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

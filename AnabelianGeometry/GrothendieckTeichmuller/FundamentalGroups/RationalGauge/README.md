@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Assemb
 
 [RationalGauge/Statement](Statement.lean) → [GrothendieckTeichmuller/Combination](../../Assembly/GrothendieckTeichmuller/Combination.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L80) at line 80
+## Statement of `exists_rat_strict_upper_bound_of_finite`
 
-~~~lean
-theorem rationalGauge_of_clauses (b : Base) (pu : GaugePushforward) (ge : StructureGaugeEquivalence) (zl : RankOrderedLabelCondition) (rp : EquivariantTuples.RootsDescendAlongEmbedding) (pa : Equivarian…
-~~~
+In this directory, [RationalGauge.Part07](Part07.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L7) at line 7
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem rg_of_lib (l : BaseFacts) : R.UniformizationStatementF := rationalGauge_of_baseFacts l EquivariantTuples.fundamentalGroupAction_ninth_holds EquivariantTuples.fundamentalGroupAction_sixth_holds
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $( q : \iota \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{Q} , \forall i , q \thinspace i \lt C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rat_strict_upper_bound_of_finite
+    {ι : Type}
+    [Finite ι]
+    (q : ι → ℚ) :
+    ∃ C : ℚ, ∀ i, q i < C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part07"]
+    m2["Part04"]
+    m3["Part05"]
+    m4["Combination"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RationalGauge.Statement](Statement.lean) · [RationalGauge.Part07](Part07.lean) · [RationalGauge.Part04](Part04.lean) · [RationalGauge.Part05](Part05.lean) · [GrothendieckTeichmuller.Combination](../../Assembly/GrothendieckTeichmuller/Combination.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [RationalGauge/Statement](Statement.lean) → [GrothendieckTeichmuller/Combination](../../Assembly/GrothendieckTeichmuller/Combination.lean) |
 | RationalDeckGroup | 1 | [RationalGauge/Part05](Part05.lean) → [RationalDeckGroup/Main](../RationalDeckGroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

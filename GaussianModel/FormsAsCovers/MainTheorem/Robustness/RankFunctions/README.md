@@ -16,17 +16,49 @@ One exit from this directory is [Relations](Relations.lean), imported by [Square
 
 [RankFunctions/Relations](Relations.lean) → [FineSheaves/WildCokernelBound](../../FarBound/Wild/Square/FineSheaves/WildCokernelBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Relations.lean](Relations.lean#L155) at line 155
+## Statement of `mem_fwd`
 
-~~~lean
-theorem rel_le (_ : HasLengths E) (_ : HasLengths F) (g : ample H a) (single : R'.image ⊥ a ≤ B.cl (Z'.image ⊥) a) : letI T := ((prod R R').pull ((A.sum B).cl (graph Z Z'))).1 a
-~~~
+In this directory, [RankFunctions.Relations](Relations.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L102) at line 102
+- $\lbrace w \rbrace$
 
-~~~lean
-theorem hasRanks (d : ℕ) [NeZero d] : ∀ᶠ N in atTop, HasRanks d N := (exists_ranks d 0).mono fun _ main _ _ _ _ _ 𝒰 _ 𝕋 _ am κ _ big small =>
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{fwd} \thinspace Z \thinspace S \leftrightarrow \exists v \in S , ( v , w ) \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fwd
+    {w} :
+    w ∈ fwd Z S ↔ ∃ v ∈ S, (v, w) ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubmoduleClosure"]
+    m1["Relations"]
+    m2["SubquotientRank"]
+    m3["RankEnvelope"]
+    m4["GeneratedSpace"]
+    m5["KoszulHomology"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankFunctions.SubmoduleClosure](SubmoduleClosure.lean) · [RankFunctions.Relations](Relations.lean) · [RankFunctions.SubquotientRank](SubquotientRank.lean) · [RankFunctions.RankEnvelope](RankEnvelope.lean) · [RankFunctions.GeneratedSpace](GeneratedSpace.lean) · [RankFunctions.KoszulHomology](KoszulHomology.lean)
 
 ## Files here
 
@@ -92,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankComparison | 7 | [RankFunctions/FieldTestObjects](FieldTestObjects.lean) → [RankComparison/Defs](../RankComparison/Defs.lean) |
 | FarBound | 6 | [RankFunctions/Main](Main.lean) → [FineSheaves/ComplexThickness](../../FarBound/Wild/Square/FineSheaves/ComplexThickness.lean) |
 | Diagonal | 5 | [RankFunctions/Defs](Defs.lean) → [CoveredQuotients/Defs](../../Diagonal/CoveredQuotients/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

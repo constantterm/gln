@@ -16,17 +16,45 @@ One exit from this directory is [FarTestsCommute](FarTestsCommute.lean), importe
 
 [CrossingNumbers/FarTestsCommute](FarTestsCommute.lean) → [CrossingNumbers/Node](../../NearClass/CrossingNumbers/Node.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FarTestsCommute.lean](FarTestsCommute.lean#L89) at line 89
+## Statement of `le_next`
 
-~~~lean
-theorem crossing {ξ : ι → P → ℝ} {C : ℝ} (b : A.Admits S D c) (b' : A.Admits S' (D ⊓ z) c') (cv : Y.ConvexOn {p | 0 < (D ⊓ z) p} (-(D ⊓ z)))
-~~~
+In this directory, [CrossingNumbers.SublatticeChain](SublatticeChain.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedCycles.lean](WeightedCycles.lean#L58) at line 58
+- $( l : t \le \alpha \thinspace x )$
 
-~~~lean
-theorem cycle_null (flat : X B ∈ Y.null B) : π.cycle w G ∈ Y.null B := by
-~~~
+The conclusion is
+
+$$
+t \le \beta \leftrightarrow \exists v \notin L . \mathsf{sub} \thinspace x , t \le \mathsf{age} \thinspace c \thinspace ( e \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_next
+    (l : t ≤ α x) :
+    t ≤ β ↔ ∃ v ∉ L.sub x, t ≤ age c (e v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmithLocalSublattices"]
+    m1["SublatticeChain"]
+    m2["NestedLattices"]
+    m3["ChainFormula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CrossingNumbers.SmithLocalSublattices](SmithLocalSublattices.lean) · [CrossingNumbers.SublatticeChain](SublatticeChain.lean) · [Tubes.NestedLattices](../Tubes/NestedLattices.lean) · [CrossingNumbers.ChainFormula](ChainFormula.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 2 | [CrossingNumbers/FarTestsCommute](FarTestsCommute.lean) → [FinitePlaceVanishing/SumOverCharts](../../Boundary/FinitePlaceVanishing/SumOverCharts.lean) |
 | CuspForms | 2 | [CrossingNumbers/SublatticeFrames](SublatticeFrames.lean) → [CuspForms/SublatticeValues](../CuspForms/SublatticeValues.lean) |
 | TotalSpace | 2 | [CrossingNumbers/InfiniteMassComplexes](InfiniteMassComplexes.lean) → [TotalSpace/TorsionSplitting](../TotalSpace/TorsionSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

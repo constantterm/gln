@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Separation/Tubes
 
 [Rigidity/Main](Main.lean) → [Tubes/RealGroupScalars](../Tubes/RealGroupScalars.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `mem_of_bounded`
 
-~~~lean
-theorem Rigid.holds : Rigid := fun ι _ => rigid ι
-~~~
+In this directory, [Rigidity.BoundedMatrices](BoundedMatrices.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableLine.lean](StableLine.lean#L75) at line 75
+- $( S : \mathsf{Submonoid} \thinspace \mathsf{SL} ( 3 , \mathbb{R} ) )$
 
-~~~lean
-theorem stable (p : 0 < δ) (d : δ ≤ 1) {f : ℕ → SL(3, ℝ)} (zero : f 0 = 1) (succ : ∀ n, ∃ e, Close (δ / 32) (e • ·) ∧ f (n + 1) = e * a * f n) :
-~~~
+- $( h : \forall g , \mathsf{Bounded} \thinspace 2 \thinspace g \to g \in S )$
+
+- $( g )$
+
+The conclusion is
+
+$$
+g \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_bounded
+    (S : Submonoid SL(3, ℝ))
+    (h : ∀ g, Bounded 2 g → g ∈ S)
+    (g) :
+    g ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BoundedMatrices"]
+    m2["StableLine"]
+    m3["ProjectiveGeometry"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Rigidity.Defs](Defs.lean) · [Rigidity.BoundedMatrices](BoundedMatrices.lean) · [Rigidity.StableLine](StableLine.lean) · [Rigidity.ProjectiveGeometry](ProjectiveGeometry.lean)
 
 ## Files here
 
@@ -48,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tubes | 1 | [Rigidity/Main](Main.lean) → [Tubes/RealGroupScalars](../Tubes/RealGroupScalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

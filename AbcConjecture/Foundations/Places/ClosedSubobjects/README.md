@@ -16,17 +16,47 @@ One exit from this directory is [Pure/IndexFunction](Pure/IndexFunction.lean), i
 
 [Pure/IndexFunction](Pure/IndexFunction.lean) → [SlabBounds/Spans](../SlabBounds/Spans.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pure/IndexFunction.lean](Pure/IndexFunction.lean#L177) at line 177
+## Statement of `mem_L_iff`
 
-~~~lean
-theorem rel_uniformizerPow_of_pure (h : T.Pure S) {t : ℝ} (ht : 0 ≤ t) :
-~~~
+In this directory, [ClosedSubobjects.Truncations](Truncations.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pure.lean](Pure.lean#L144) at line 144
+- $( \mathsf{hS} : S \in T . C \thinspace \iota )$
 
-~~~lean
-theorem isLUB_of_isCSup {A : ℝ → T.Sub ι} (hA : ∀ b, T.Pure (A b)) (anti : Antitone A)
-~~~
+The conclusion is
+
+$$
+S \in T . L \thinspace \iota \leftrightarrow T . \mathsf{rel} \thinspace ( T . o . \mathsf{pow} \thinspace \iota ) \thinspace S \ne \infty
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_L_iff
+    (hS : S ∈ T.C ι) :
+    S ∈ T.L ι ↔ T.rel (T.o.pow ι) S ≠ ∞
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Truncations"]
+    m2["InfimaAndSuprema"]
+    m3["Pure"]
+    m4["IndexFunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedSubobjects.Defs](Defs.lean) · [ClosedSubobjects.Truncations](Truncations.lean) · [TruncationLimits.InfimaAndSuprema](../TruncationLimits/InfimaAndSuprema.lean) · [ClosedSubobjects.Pure](Pure.lean) · [Pure.IndexFunction](Pure/IndexFunction.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WittJets | 2 | [ClosedSubobjects/Pure](Pure.lean) → [RelativeLengths/RelativeLength](../../WittJets/LiouvillePoints/RelativeLengths/RelativeLength.lean) |
 | ClosedSubobjects.lean | 1 | [ClosedSubobjects/Pure](Pure.lean) → [Places/ClosedSubobjects](../ClosedSubobjects.lean) |
 | TruncationLimits | 1 | [ClosedSubobjects/Defs](Defs.lean) → [TruncationLimits/Basic](../TruncationLimits/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

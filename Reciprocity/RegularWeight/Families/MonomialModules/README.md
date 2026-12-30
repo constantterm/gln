@@ -16,17 +16,55 @@ One exit from this directory is [NakayamaAtPrime](NakayamaAtPrime.lean), importe
 
 [MonomialModules/NakayamaAtPrime](NakayamaAtPrime.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NakayamaAtPrime.lean](NakayamaAtPrime.lean#L564) at line 564
+## Statement of `exists_nat_bound_of_finite`
 
-~~~lean
-theorem doubleCoset_mul_mem₂ {E : PadicCoeffField p} {H : Subgroup (Γ p)} {m : ℕ} {V : Γ p → GL (Fin m) (OE E)}
-~~~
+In this directory, [MonomialModules.AntitoneExponents](AntitoneExponents.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AntitoneExponents.lean](AntitoneExponents.lean#L159) at line 159
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem centralActsByCoefficients_holds : Classicality.T.CentralActsByCoefficients := by
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $( z : \iota \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists c : \mathbb{N} , \forall i , - ( c : \mathbb{Z} ) \le z \thinspace i \land z \thinspace i \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_bound_of_finite
+    {ι : Type}
+    [Finite ι]
+    (z : ι → ℤ) :
+    ∃ c : ℕ, ∀ i, -(c : ℤ) ≤ z i ∧ z i ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDatum"]
+    m1["AntitoneExponents"]
+    m2["CentralElements"]
+    m3["TwistedDatum"]
+    m4["Untwisting"]
+    m5["WeightStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Iwahori.LocalDatum](../../PadicGroups/Iwahori/LocalDatum.lean) · [MonomialModules.AntitoneExponents](AntitoneExponents.lean) · [Classicality.CentralElements](../Classicality/CentralElements.lean) · [SiegelStratum.TwistedDatum](../SiegelStratum/TwistedDatum.lean) · [MonomialModules.Untwisting](Untwisting.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 2 | [MonomialModules/PointExistenceStatements](PointExistenceStatements.lean) → [PatchedPoints/CompletionEndomorphism](../../HeckeAlgebras/PatchedPoints/CompletionEndomorphism.lean) |
 | AutomorphicForms | 1 | [MonomialModules/NakayamaAtPrime](NakayamaAtPrime.lean) → [IwahoriCompatibility/ProductGroupAlgebras](../../AutomorphicForms/IwahoriCompatibility/ProductGroupAlgebras.lean) |
 | CoefficientBaseChange | 1 | [MonomialModules/RegularSequenceOfPoint](RegularSequenceOfPoint.lean) → [CoefficientBaseChange/GenericClassicalPolynomial](../CoefficientBaseChange/GenericClassicalPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

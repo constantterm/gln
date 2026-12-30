@@ -16,17 +16,47 @@ One exit from this directory is [GeometricIsomorphism](GeometricIsomorphism.lean
 
 [Assembly/GeometricIsomorphism](GeometricIsomorphism.lean) → [Assembly/Main](../../SmoothCurveNoNode/Assembly/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeometricIsomorphism.lean](GeometricIsomorphism.lean#L69) at line 69
+## Statement of `mem_cyc_conj_iff_conj_mem₂`
 
-~~~lean
-theorem groupIsoFromFieldIso_of_cuspTowerTransport (h : In p) (hN : CuspTowerTransport p) (hC : CurveStatement p) (hP : Plc_Cut p) (hQ : CuspSectionOpenSubgroup p) :
-~~~
+In this directory, [Assembly.GeometricIsomorphism](GeometricIsomorphism.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isomorphism.lean](Isomorphism.lean#L61) at line 61
+- $( x \thinspace t \thinspace y : F )$
 
-~~~lean
-theorem curveIsoIffGroupIso_of_groupIsoFromFieldIso (h : In p) (hZ : Zen_Cut p) (hQ : CuspSectionOpenSubgroup p) (hU : Fun_Cut p) (hI : GroupIsoFromFieldIso p) :
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Cyc} \thinspace ( t \cdot x \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot y \cdot t \in \mathsf{Cyc} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff_conj_mem₂
+    (x t y : F) :
+    y ∈ Cyc (t * x * t⁻¹) ↔ t⁻¹ * y * t ∈ Cyc x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsomorphismExtension"]
+    m1["GeometricIsomorphism"]
+    m2["Isomorphism"]
+    m3["OpenSubgroup"]
+    m4["Conjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Assembly.IsomorphismExtension](IsomorphismExtension.lean) · [Assembly.GeometricIsomorphism](GeometricIsomorphism.lean) · [Assembly.Isomorphism](Isomorphism.lean) · [Assembly.OpenSubgroup](OpenSubgroup.lean) · [Assembly.Conjugation](Conjugation.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupIsomorphisms | 3 | [Assembly/Isomorphism](Isomorphism.lean) → [CompleteCurves/ContinuousSection](../../CurveGroupIsomorphisms/CompleteCurves/ContinuousSection.lean) |
 | MarkedLineExtensions | 2 | [Assembly/Isomorphism](Isomorphism.lean) → [AbelianCover/CommonKernel](../../MarkedLineExtensions/AbelianCover/CommonKernel.lean) |
 | CurveTower | 1 | [Assembly/TowerComparison](TowerComparison.lean) → [CurveTower/TowerFromActions](../CurveTower/TowerFromActions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

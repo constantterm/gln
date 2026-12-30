@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Continu
 
 [BoundaryVector/Main](Main.lean) → [Continuation/BoundaryVector](../Continuation/BoundaryVector.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L208) at line 208
+## Statement of `algHom_add`
 
-~~~lean
-theorem main : ∀ᶠ y in S.far 𝔈 ℂ_[p], y.1.η = 1 → (∀ σ ∈ cmType K P.s, P.big ≤ integerWeights y.1.χ σ) → ∀ b, idOrInverseTranspose P.o b ∈ iwahoriSubgroup₈ K N → ∀ α β γ w f g,
-~~~
+In this directory, [BoundaryVector.Monomials](Monomials.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Monomials.lean](Monomials.lean#L184) at line 184
+- $( D \thinspace D^{\prime} : \mathsf{Emb} \thinspace p \thinspace K \to \mathbb{Z} )$
 
-~~~lean
-theorem mem_span [HasQuad K] (hp : 2 < p) {w : ℕ} (dvd : (p : ℤ) ^ 2 - 1 ∣ (w : ℤ)) : ∃ (D : Emb p K → ℤ) (t : ℕ), (∀ σ ∉ cmType K !P.s, N + D σ ≤ P.big) ∧
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+\mathsf{algHom} \thinspace ( D + D^{\prime} ) \thinspace z = \mathsf{algHom} \thinspace D \thinspace z \cdot \mathsf{algHom} \thinspace D^{\prime} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algHom_add
+    (D D' : Emb p K → ℤ)
+    (z) :
+    algHom (D + D') z = algHom D z * algHom D' z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Monomials"]
+    m2["Fubini"]
+    m3["HeckeMonoid"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThreeCircles.Main](../ThreeCircles/Main.lean) · [BoundaryVector.Monomials](Monomials.lean) · [BoundaryVector.Fubini](Fubini.lean) · [TrivialZeros.HeckeMonoid](../TrivialZeros/HeckeMonoid.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TrivialZeros | 2 | [BoundaryVector/Monomials](Monomials.lean) → [TrivialZeros/HeckeMonoid](../TrivialZeros/HeckeMonoid.lean) |
 | Continuation | 1 | [BoundaryVector/Main](Main.lean) → [Continuation/BoundaryVector](../Continuation/BoundaryVector.lean) |
 | TensorDistribution | 1 | [BoundaryVector/Fubini](Fubini.lean) → [TensorDistribution/Polynomial](../TensorDistribution/Polynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

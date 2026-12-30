@@ -16,17 +16,71 @@ One exit from this directory is [Profinite](Profinite.lean), imported by [Fundam
 
 [TowerGaloisGroup/Profinite](Profinite.lean) → [FiniteGeneration/Tower](../FiniteGeneration/Tower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Profinite.lean](Profinite.lean#L19) at line 19
+## Statement of `proLTower_mono_places`
 
-~~~lean
-theorem compact_totallyDisconnected_towerGroup (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-~~~
+In this directory, [TowerGaloisGroup.GaloisOverBase](GaloisOverBase.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L54) at line 54
+- $( k \thinspace L \thinspace A : \mathsf{Type} )$
 
-~~~lean
-theorem galois_towerGroup_isProL : GaloisTowerGroupIsProL := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace L ]$
+
+- $[ \mathsf{Field} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace L \thinspace A ]$
+
+- $( l : \mathbb{N} )$
+
+- $( S \thinspace S^{\prime} : \mathsf{Set} \thinspace ( \mathsf{HPlace} \thinspace k \thinspace L ) )$
+
+- $( h : S \subseteq S^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S \le \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proLTower_mono_places
+    (k L A : Type)
+    [Field k]
+    [Field L]
+    [Algebra k L]
+    [Field A]
+    [Algebra L A]
+    (l : ℕ)
+    (S S' : Set (HPlace k L))
+    (h : S ⊆ S') :
+    twT k L A l S ≤ twT k L A l S'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GaloisOverBase"]
+    m2["Monotone"]
+    m3["RelativeTransitivity"]
+    m4["Transitivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenericTower.Basic](../GenericTower/Basic.lean) · [TowerGaloisGroup.GaloisOverBase](GaloisOverBase.lean) · [TowerGaloisGroup.Monotone](Monotone.lean) · [TowerGaloisGroup.RelativeTransitivity](RelativeTransitivity.lean) · [TowerGaloisGroup.Transitivity](Transitivity.lean)
 
 ## Files here
 
@@ -69,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspGroups | 9 | [TowerGaloisGroup/Main](Main.lean) → [CuspGroups/Compactness](../CuspGroups/Compactness.lean) |
 | CuspidalInertia | 8 | [TowerGaloisGroup/GaloisOverBase](GaloisOverBase.lean) → [CuspidalInertia/Conjugation](../CuspidalInertia/Conjugation.lean) |
 | FieldTheory | 8 | [TowerGaloisGroup/Profinite](Profinite.lean) → [KummerLayers/LayerFunctionField](../../FieldTheory/KummerLayers/LayerFunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

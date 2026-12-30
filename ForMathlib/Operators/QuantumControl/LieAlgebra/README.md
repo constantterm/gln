@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [Operators/Quantu
 
 [LieAlgebra/Defs](Defs.lean) → [QuantumControl/VonNeumann](../VonNeumann.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `exists_map_eq_exp`
 
-~~~lean
-def lieAlgebraOf (G : Submonoid A) : Set A := {X | ∀ t : ℝ, exp (t • X) ∈ G}
-~~~
+In a related module on the import path, [Proof.LieAlgebra](../../../Lie/CompactGroups/Structure/Proof/LieAlgebra.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{closed} : \mathsf{IsClosed} \thinspace ( H : \mathsf{Set} \thinspace G ) )$
+
+- $( \mathsf{hX} : X \in \mathsf{lieAlgebra} \thinspace \sigma \thinspace H )$
+
+The conclusion is
+
+$$
+\exists g \in H , \sigma \thinspace g = \mathsf{exp} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_map_eq_exp
+    (closed : IsClosed (H : Set G))
+    (hX : X ∈ lieAlgebra σ H) :
+    ∃ g ∈ H, σ g = exp X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Proof.Defs"]
+    m1["LieAlgebra"]
+    m2["LieAlgebra.Defs"]
+    m3["VonNeumann"]
+    m4["QuantumControl.Defs"]
+    m5["Structure"]
+    m0 --> m1
+    m2 --> m0
+    m2 --> m3
+    m2 --> m4
+    m5 --> m1
+```
+
+[Proof.Defs](../../../Lie/CompactGroups/Structure/Proof/Defs.lean) · [Proof.LieAlgebra](../../../Lie/CompactGroups/Structure/Proof/LieAlgebra.lean) · [LieAlgebra.Defs](Defs.lean) · [QuantumControl.VonNeumann](../VonNeumann.lean) · [QuantumControl.Defs](../Defs.lean) · [Proof.Structure](../../../Lie/CompactGroups/Proof/Structure.lean)
 
 ## Files here
 
@@ -39,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [LieAlgebra/Defs](Defs.lean) → [QuantumControl/Defs](../Defs.lean) |
 | Lie | 1 | [LieAlgebra/Defs](Defs.lean) → [Proof/Defs](../../../Lie/CompactGroups/Structure/Proof/Defs.lean) |
 | VonNeumann.lean | 1 | [LieAlgebra/Defs](Defs.lean) → [QuantumControl/VonNeumann](../VonNeumann.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

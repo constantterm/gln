@@ -16,17 +16,48 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Degenera
 
 [Stack/Pullback](Pullback.lean) → [Orbifold/FiniteCover](../Orbifold/FiniteCover.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L86) at line 86
+## Statement of `exists_pt_open`
 
-~~~lean
-theorem pull_comp [Algebra.FiniteType k Y.A] [IsNoetherianRing W.A] [D.Smooth] (g : E.Hom D) : (f.comp g).pull t = g.pull (f.pull t) := by
-~~~
+In this directory, [Stack.Restriction](Restriction.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L63) at line 63
+- $\lbrace x : X . \mathsf{Point} \rbrace$
 
-~~~lean
-theorem isSmoothAt {k : Type} [Field k] [Algebra k A] [Algebra k B] (h : SmoothAt q φ) (lin : ∀ c, φ (algebraMap k B c) = algebraMap k A c)
-~~~
+- $( n : x \notin X . \mathsf{zeros} \thinspace J )$
+
+The conclusion is
+
+$$
+\exists y , ( X . \mathsf{openMap} \thinspace J \thinspace \mathsf{fg} \thinspace h ) . \mathsf{pt} \thinspace y = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pt_open
+    {x : X.Point}
+    (n : x ∉ X.zeros J) :
+    ∃ y, (X.openMap J fg h).pt y = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pullback"]
+    m1["Restriction"]
+    m2["VarietyConstructions"]
+    m3["Covering"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Stack.Pullback](Pullback.lean) · [Stack.Restriction](Restriction.lean) · [GradedModule.VarietyConstructions](../../../Ramanujan/Variety/GradedModule/VarietyConstructions.lean) · [Gluing.Covering](../Gluing/Covering.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProjectiveBundle | 2 | [Stack/Pullback](Pullback.lean) → [ProjectiveBundle/SemistablePart](../ProjectiveBundle/SemistablePart.lean) |
 | Specialisation | 2 | [Stack/Pullback](Pullback.lean) → [Specialisation/HomotopyInvariance](../Specialisation/HomotopyInvariance.lean) |
 | HyperplaneSection | 1 | [Stack/TwistSupport](TwistSupport.lean) → [HyperplaneSection/ImageDimension](../HyperplaneSection/ImageDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

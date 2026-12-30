@@ -16,17 +16,47 @@ One exit from this directory is [LocalStructure](LocalStructure.lean), imported 
 
 [Hurwitz/LocalStructure](LocalStructure.lean) → [Moduli/ChartExistence](../ChartExistence.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalStructure.lean](LocalStructure.lean#L120) at line 120
+## Statement of `proj_proj`
 
-~~~lean
-theorem hasChart : HasChart g W t := by
-~~~
+In this directory, [Hurwitz.Scheme](Scheme.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scheme.lean](Scheme.lean#L257) at line 257
+- $( f : \mathsf{Series} \thinspace G \thinspace n \thinspace R )$
 
-~~~lean
-theorem exists_isUniversal [CharZero k] : ∃ (H : Type) (_ : CommRing H) (_ : Algebra k H) (W : Cover G n H),
-~~~
+The conclusion is
+
+$$
+\mathsf{proj} \thinspace W_{0} \thinspace ( \mathsf{proj} \thinspace W_{0} \thinspace f ) = \mathsf{proj} \thinspace W_{0} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_proj
+    (f : Series G n R) :
+    proj W₀ (proj W₀ f) = proj W₀ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Universal"]
+    m1["Scheme"]
+    m2["ChartExistence"]
+    m3["ChartTangent"]
+    m4["LocalStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Hurwitz.Universal](Universal.lean) · [Hurwitz.Scheme](Scheme.lean) · [Moduli.ChartExistence](../ChartExistence.lean) · [Moduli.ChartTangent](../ChartTangent.lean) · [Hurwitz.LocalStructure](LocalStructure.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChartExistence.lean | 2 | [Hurwitz/LocalStructure](LocalStructure.lean) → [Moduli/ChartExistence](../ChartExistence.lean) |
 | Slices | 2 | [Hurwitz/Universal](Universal.lean) → [Slices/Lifts](../Slices/Lifts.lean) |
 | Kobayashi | 1 | [Hurwitz/Branch](Branch.lean) → [Kobayashi/BersNorm](../Kobayashi/BersNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

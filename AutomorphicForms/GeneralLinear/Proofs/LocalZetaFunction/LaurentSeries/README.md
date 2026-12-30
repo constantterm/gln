@@ -16,17 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [GeneralLinear/
 
 [LaurentSeries/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L35) at line 35
+## Statement of `main`
 
-~~~lean
-theorem main : LaurentSeriesPoleClearing := by
-~~~
+In this directory, [LaurentSeries.Evaluation](Evaluation.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L36) at line 36
+Here $\mathbf{N1}$ denotes `CommutingJointEigenvector`.
 
-~~~lean
-theorem main : CommutingJointEigenvector := fun V _ _ _ _ ι T h => aux _ V ι T rfl h
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    CommutingJointEigenvector
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedZetaOperators"]
+    m1["Evaluation"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalZetaFunction.TruncatedZetaOperators](../../../LocalZetaFunction/TruncatedZetaOperators.lean) · [LaurentSeries.Evaluation](Evaluation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [LaurentSeries/Basic](Basic.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | InvariantPairing | 1 | [LaurentSeries/SymmetricFunctions](SymmetricFunctions.lean) → [InvariantPairing/Unitarity](../InvariantPairing/Unitarity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

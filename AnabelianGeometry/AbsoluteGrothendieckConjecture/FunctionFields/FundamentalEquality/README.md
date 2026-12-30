@@ -16,17 +16,47 @@ One exit from this directory is [PullbackDegree](PullbackDegree.lean), imported 
 
 [FundamentalEquality/PullbackDegree](PullbackDegree.lean) → [FunctionFields/FundamentalEquality](../FundamentalEquality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PullbackDegree.lean](PullbackDegree.lean#L106) at line 106
+## Statement of `exists_function_pole_only_at_place`
 
-~~~lean
-theorem finsum_pullback_eq_finrank_mul_finsum (π : Place k F' → Place k F) (hπ : ∀ V' : Place k F', V'.1.comap (algebraMap F F') = (π V').1)
-~~~
+In this directory, [FundamentalEquality.PullbackDegree](PullbackDegree.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceBelow.lean](PlaceBelow.lean#L65) at line 65
+- $( V : \mathsf{Place} \thinspace k \thinspace F )$
 
-~~~lean
-theorem ord_algebraMap_eq_ord_uniformizer_mul_ord {V' : Place k F'} {V : Place k F} (h : V'.1.comap (algebraMap F F') = V.1) {t : F}
-~~~
+The conclusion is
+
+$$
+\exists f : F , \mathsf{ord} \thinspace V \thinspace f \lt 0 \land \forall W : \mathsf{Place} \thinspace k \thinspace F , W \ne V \to 0 \le \mathsf{ord} \thinspace W \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_function_pole_only_at_place
+    (V : Place k F) :
+    ∃ f : F, ord V f < 0 ∧ ∀ W : Place k F, W ≠ V → 0 ≤ ord W f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceBelow"]
+    m1["PullbackDegree"]
+    m2["PrincipalDivisors"]
+    m3["FundamentalEquality"]
+    m4["Formula"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[FundamentalEquality.PlaceBelow](PlaceBelow.lean) · [FundamentalEquality.PullbackDegree](PullbackDegree.lean) · [FunctionFields.PrincipalDivisors](../PrincipalDivisors.lean) · [FunctionFields.FundamentalEquality](../FundamentalEquality.lean) · [RiemannHurwitz.Formula](../RiemannHurwitz/Formula.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalEquality.lean | 1 | [FundamentalEquality/PullbackDegree](PullbackDegree.lean) → [FunctionFields/FundamentalEquality](../FundamentalEquality.lean) |
 | RiemannHurwitz | 1 | [FundamentalEquality/PullbackDegree](PullbackDegree.lean) → [RiemannHurwitz/Formula](../RiemannHurwitz/Formula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

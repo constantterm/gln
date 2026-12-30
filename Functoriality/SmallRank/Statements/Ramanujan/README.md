@@ -16,17 +16,52 @@ One exit from this directory is [SatoTate](SatoTate.lean), imported by [Automorp
 
 [Ramanujan/SatoTate](SatoTate.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatoTate.lean](SatoTate.lean#L7) at line 7
+## Statement of `ri`
 
-~~~lean
-def PrimeIdeal : Prop := ∀ (F : Type) [Field F] [NumberField F],
-~~~
+In a related module on the import path, [TotallyRealModularity.GoodModelTransport](../../EllipticCurves/TotallyRealModularity/GoodModelTransport.lean#L1330) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricExteriorSquareAsai.lean](SymmetricExteriorSquareAsai.lean#L7) at line 7
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-def pairs (op : ℂ → ℂ → ℂ) (a b : Multiset ℂ) : Multiset ℂ := a.bind fun x => b.map (op x)
-~~~
+- $( h : ( x : \mathbb{C} ) + y \cdot I = 0 )$
+
+The conclusion is
+
+$$
+x = 0 \land y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ri
+    (x y : ℝ)
+    (h : (x : ℂ) + y * I = 0) :
+    x = 0 ∧ y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatoTate"]
+    m1["GoodModelTransport"]
+    m2["Temperedness"]
+    m3["ExactLifts"]
+    m4["SolubleAndSelfTwist"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Ramanujan.SatoTate](SatoTate.lean) · [TotallyRealModularity.GoodModelTransport](../../EllipticCurves/TotallyRealModularity/GoodModelTransport.lean) · [Ramanujan.Temperedness](Temperedness.lean) · [Ramanujan.ExactLifts](ExactLifts.lean) · [Ramanujan.SolubleAndSelfTwist](SolubleAndSelfTwist.lean) · [Ramanujan.Main](../../AutomorphicForms/Ramanujan/Main.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [Ramanujan/SatoTate](SatoTate.lean) → [CompletedLFunctions/AdjointLift](../../../Statements/Statements/CompletedLFunctions/AdjointLift.lean) |
 | ArtinConjecture | 2 | [Ramanujan/InfinitePlaceBound](InfinitePlaceBound.lean) → [CuspForms/RankinSelbergHypotheses](../../../../ArtinConjecture/GaloisFields/Statements/CuspForms/RankinSelbergHypotheses.lean) |
 | Assembly | 1 | [Ramanujan/OneTemperedPlace](OneTemperedPlace.lean) → [Ramanujan/Main](../../Assembly/Ramanujan/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

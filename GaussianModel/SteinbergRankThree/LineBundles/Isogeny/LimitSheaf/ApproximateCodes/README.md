@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Isogeny/LimitShe
 
 [ApproximateCodes/Main](Main.lean) → [LimitSheaf/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `same_iff`
 
-~~~lean
-theorem HasNearlyFlatSheaves.exists_sheaf (h : HasNearlyFlatSheaves R τ (fun V _ _ => EmbedsInFiniteFree R V) e) (ρ : Realises K R) :
-~~~
+In this directory, [ApproximateCodes.Torus](Torus.lean#L23) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConvergentFamily.lean](ConvergentFamily.lean#L91) at line 91
+The conclusion is
 
-~~~lean
-theorem exists_converges (h : HasNearlyFlatSheaves R τ (fun V _ _ => EmbedsInFiniteFree R V) e) :
-~~~
+$$
+\mathsf{Same} \thinspace \tau \thinspace x \thinspace x^{\prime} \leftrightarrow \mathsf{pt} \thinspace \tau \thinspace x^{\prime} = \mathsf{pt} \thinspace \tau \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_iff :
+    Same τ x x' ↔ pt τ x' = pt τ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Torus"]
+    m2["FolnerSets"]
+    m3["TranslateSum"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ApproximateCodes.Defs](Defs.lean) · [ApproximateCodes.Torus](Torus.lean) · [ApproximateCodes.FolnerSets](FolnerSets.lean) · [ApproximateCodes.TranslateSum](TranslateSum.lean)
 
 ## Subdirectories
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ApproximateCodes/Main](Main.lean) → [LimitSheaf/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

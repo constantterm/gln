@@ -16,17 +16,51 @@ One exit from this directory is [DeterminantTrace](DeterminantTrace.lean), impor
 
 [HermitianForms/DeterminantTrace](DeterminantTrace.lean) → [RelativeWhitneyForms/PushedVertices](../../Analysis/RelativeWhitneyForms/PushedVertices.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantTrace.lean](DeterminantTrace.lean#L134) at line 134
+## Statement of `qf_nonneg_of_posSemidef`
 
-~~~lean
-theorem det_trace {N : ℕ} {A B : Matrix (Fin N) (Fin N) ℂ} (hA : A.PosDef) (hB : B.PosDef) {c : ℝ} (hc : 0 < c)
-~~~
+In this directory, [HermitianForms.DeterminantTrace](DeterminantTrace.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LoewnerOrder.lean](LoewnerOrder.lean#L48) at line 48
+- $\lbrace A : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem det_mono {n : Type} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ} (hA : A.PosDef)
-~~~
+- $( \mathsf{hA} : A . \mathsf{PosSemidef} )$
+
+- $( z : n \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{qf} \thinspace A \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qf_nonneg_of_posSemidef
+    {A : Matrix n n ℂ}
+    (hA : A.PosSemidef)
+    (z : n → ℂ) :
+    0 ≤ qf A z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LoewnerOrder"]
+    m1["DeterminantTrace"]
+    m2["Lemmas"]
+    m3["PushedVertices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HermitianForms.LoewnerOrder](LoewnerOrder.lean) · [HermitianForms.DeterminantTrace](DeterminantTrace.lean) · [Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [RelativeWhitneyForms.PushedVertices](../../Analysis/RelativeWhitneyForms/PushedVertices.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Topology | 2 | [HermitianForms/LoewnerOrder](LoewnerOrder.lean) → [FanTriangulation/ComparableLengths](../../Topology/FanTriangulation/ComparableLengths.lean) |
 | Analysis | 1 | [HermitianForms/DeterminantTrace](DeterminantTrace.lean) → [RelativeWhitneyForms/PushedVertices](../../Analysis/RelativeWhitneyForms/PushedVertices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [CharacterBounds](CharacterBounds.lean), importe
 
 [CellBounds/CharacterBounds](CharacterBounds.lean) → [LocalZetaIntegrals/WhittakerClass](../../ArchimedeanConverse/LocalZetaIntegrals/WhittakerClass.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacterBounds.lean](CharacterBounds.lean#L91) at line 91
+## Statement of `lc_l`
 
-~~~lean
-theorem norm_archimedeanChar_le_exp {t : 𝕜ˣ} {c : ℝ} (h1 : ‖t.val‖ ≤ c) (h2 : ‖t.val‖⁻¹ ≤ c) (e : CharacterEntry) : ‖ch e t‖ ≤ Real.exp (‖e.2‖ * (dd 𝕜 * Real.log c)) := by
-~~~
+In this directory, [CellBounds.OneParameterSubgroups](OneParameterSubgroups.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneParameterSubgroups.lean](OneParameterSubgroups.lean#L121) at line 121
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem V4 (y x : Fin n → 𝕜) (u : ℝ) : E4 y u * (sg (n + 1) * ur x) = sg (n + 1) * ur (u • y + x) := by
-~~~
+- $( z : \alpha )$
+
+- $( f : \mathsf{Fin} \thinspace n \to \alpha )$
+
+The conclusion is
+
+$$
+\mathsf{lc} \thinspace z \thinspace f \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace n ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_l
+    {α : Type}
+    (z : α)
+    (f : Fin n → α) :
+    lc z f (Fin.last n) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterDerivative"]
+    m1["OneParameterSubgroups"]
+    m2["Main"]
+    m3["DirectionalDerivatives"]
+    m4["StripHolomorphy"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CellBounds.CharacterDerivative](CharacterDerivative.lean) · [CellBounds.OneParameterSubgroups](OneParameterSubgroups.lean) · [MatrixDerivatives.Main](../../ArchimedeanModels/RealGroups/MatrixDerivatives/Main.lean) · [CellBounds.DirectionalDerivatives](DirectionalDerivatives.lean) · [UniformBounds.StripHolomorphy](../../ArchimedeanRankinSelberg/UniformBounds/StripHolomorphy.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 1 | [CellBounds/CharacterBounds](CharacterBounds.lean) → [LocalZetaIntegrals/WhittakerClass](../../ArchimedeanConverse/LocalZetaIntegrals/WhittakerClass.lean) |
 | ArchimedeanModels | 1 | [CellBounds/CharacterBounds](CharacterBounds.lean) → [SmoothTopology/DeterminantPowerBound](../../ArchimedeanModels/RealGroups/SmoothTopology/DeterminantPowerBound.lean) |
 | Intertwining | 1 | [CellBounds/BaseCase](BaseCase.lean) → [Intertwining/AnnulusCutoffDerivative](../Intertwining/AnnulusCutoffDerivative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

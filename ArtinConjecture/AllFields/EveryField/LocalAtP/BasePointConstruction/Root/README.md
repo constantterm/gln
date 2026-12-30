@@ -16,17 +16,48 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Base
 
 [Root/Evaluation](Evaluation.lean) → [Points/Existence](../Points/Existence.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L112) at line 112
+## Statement of `exists_slice_ne`
 
-~~~lean
-theorem root_ev (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+In this directory, [Root.SubstitutionInjective](SubstitutionInjective.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Class.lean](Class.lean#L371) at line 371
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \tau \thinspace R \rbrace$
 
-~~~lean
-theorem root_cls (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+- $( \mathsf{hf} : f \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \beta , ( \forall j \notin T , \beta \thinspace j = 0 ) \land \mathsf{slice} \thinspace T \thinspace \beta \thinspace f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_slice_ne
+    {f : MvPowerSeries τ R}
+    (hf : f ≠ 0) :
+    ∃ β, (∀ j ∉ T, β j = 0) ∧ slice T β f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplier"]
+    m1["SubstitutionInjective"]
+    m2["Substitution"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Root.Multiplier](Multiplier.lean) · [Root.SubstitutionInjective](SubstitutionInjective.lean) · [Root.Substitution](Substitution.lean) · [Points.Existence](../Points/Existence.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points | 5 | [Root/Class](Class.lean) → [Points/Existence](../Points/Existence.lean) |
 | Deformation | 2 | [Root/Basic](Basic.lean) → [Deformation/Part02](../Deformation/Part02.lean) |
 | Induction | 1 | [Root/Part01](Part01.lean) → [Induction/ThirdDefs](../Induction/ThirdDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

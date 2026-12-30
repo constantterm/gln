@@ -16,17 +16,56 @@ One exit from this directory is [Existence](Existence.lean), imported by [PrimeT
 
 [AlgebraicCentres/Existence](Existence.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L58) at line 58
+## Statement of `mem_bounded_congr`
 
-~~~lean
-theorem centresExist_of (ι : ℂ ≃+* ℂ_[2]) (discs : SmallDiscsExist ι) : CentresExist ι := by
-~~~
+In this directory, [AlgebraicCentres.TaylorSums](TaylorSums.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorSums.lean](TaylorSums.lean#L132) at line 132
+- $( \mathsf{hF} : \Phi . \mathsf{Fam} \thinspace l )$
 
-~~~lean
-theorem sumMatrix_deRham (hF : Φ.Fam l) (hP : Pre Φ) (hw : w ∈ Φ.T) (ρ0 : ρ ≠ 0) (hη : ‖η‖ < 1)
-~~~
+- $( \mathsf{hw} : w \in \Phi . T )$
+
+- $( h : F \in \mathsf{bounded} \thinspace \mathsf{io} \thinspace \Phi \thinspace w \thinspace \rho )$
+
+- $( e : \forall v \in \Phi . T , F \thinspace v = G \thinspace v )$
+
+The conclusion is
+
+$$
+G \in \mathsf{bounded} \thinspace \mathsf{io} \thinspace \Phi \thinspace w \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bounded_congr
+    (hF : Φ.Fam l)
+    (hw : w ∈ Φ.T)
+    (h : F ∈ bounded io Φ w ρ)
+    (e : ∀ v ∈ Φ.T, F v = G v) :
+    G ∈ bounded io Φ w ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Path"]
+    m1["TaylorSums"]
+    m2["Existence"]
+    m3["Centre"]
+    m4["SmallDiscFrom<br/>DyadicFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Centre.Path](../../../Family/Varieties/Centre/Path.lean) · [AlgebraicCentres.TaylorSums](TaylorSums.lean) · [AlgebraicCentres.Existence](Existence.lean) · [Varieties.Centre](../../../Family/Varieties/Centre.lean) · [PeriodBound.SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean)
 
 ## Files here
 
@@ -53,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallDiscFromDyadicFamilies.lean | 1 | [AlgebraicCentres/Existence](Existence.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../SmallDiscFromDyadicFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

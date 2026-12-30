@@ -16,17 +16,51 @@ One exit from this directory is [ExtendedWeightDatum](ExtendedWeightDatum.lean),
 
 [WeylModules/ExtendedWeightDatum](ExtendedWeightDatum.lean) → [Nebentypus/PositiveLevel](../../Families/Nebentypus/PositiveLevel.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendedWeightDatum.lean](ExtendedWeightDatum.lean#L83) at line 83
+## Statement of `app_eq_iff`
 
-~~~lean
-theorem pinnedWeightFamily_spec (W0 : BasicWeightData D) (χ : Arith D) : IsBuiltFromBasicWeight W0 χ (pinnedWeightFamily W0 χ) := by
-~~~
+In this directory, [WeylModules.TensorWithLowestVector](TensorWithLowestVector.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitSpanIrreducible.lean](OrbitSpanIrreducible.lean#L82) at line 82
+- $( d : \mathsf{Fin} \thinspace \mathsf{m0} \to \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem eq_bot_or_eq_glOrbitSpan_of_stable (hc : ∀ x, c (c x) = x) (hp : Pos c) (W1 : WeylData L n a) (A2 : TensorLowestWeightVector L n) (ha : A2.a = a)
-~~~
+- $( l : \mathsf{Fin} \thinspace n )$
+
+- $( K : \mathsf{Fin} \thinspace ( \mathsf{m0} + m ) \to \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+K = \mathsf{app} \thinspace m \thinspace d \thinspace l \leftrightarrow \mathsf{LastEntriesEq} \thinspace l \thinspace K \land \mathsf{hd} \thinspace K = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma app_eq_iff
+    (d : Fin m0 → Fin n)
+    (l : Fin n)
+    (K : Fin (m0 + m) → Fin n) :
+    K = app m d l ↔ LastEntriesEq l K ∧ hd K = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalLowestVector"]
+    m1["TensorWithLowestVector"]
+    m2["QuotientFibres"]
+    m3["OrbitSpan"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeylModules.RationalLowestVector](RationalLowestVector.lean) · [WeylModules.TensorWithLowestVector](TensorWithLowestVector.lean) · [HidaControl.QuotientFibres](../../Families/HidaControl/QuotientFibres.lean) · [WeylModules.OrbitSpan](OrbitSpan.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [WeylModules/ExtendedWeightDatum](ExtendedWeightDatum.lean) → [Nebentypus/PositiveLevel](../../Families/Nebentypus/PositiveLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

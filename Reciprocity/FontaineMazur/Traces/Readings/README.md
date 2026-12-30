@@ -16,17 +16,45 @@ One exit from this directory is [Sample](Sample.lean), imported by [DeRham/Finit
 
 [Readings/Sample](Sample.lean) → [FiniteGeneration/LatticeQuotient](../../DeRham/FiniteGeneration/LatticeQuotient.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sample.lean](Sample.lean#L171) at line 171
+## Statement of `copy_eq_one`
 
-~~~lean
-theorem sum_smul_leftAut {ι : Type} {s : Finset ι} {a : ι → ℤ_[R.ℓ]} {g : ι → R.Γ}
-~~~
+In this directory, [Readings.Order](Order.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Order.lean](Order.lean#L187) at line 187
+- $\lbrace g : R . \Gamma \rbrace$
 
-~~~lean
-theorem sum_dual_mul_trMod (n : ℕ) (i j : R.Index) :
-~~~
+The conclusion is
+
+$$
+R . \mathsf{copy} \thinspace g = 1 \leftrightarrow g \in R . \mathsf{level} \thinspace R . \mathsf{copyLevel}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem copy_eq_one
+    {g : R.Γ} :
+    R.copy g = 1 ↔ g ∈ R.level R.copyLevel
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representation"]
+    m1["Order"]
+    m2["Sample"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Traces.Representation](../Representation.lean) · [Readings.Order](Order.lean) · [Readings.Sample](Sample.lean) · [Integrality.Defs](../../DeRham/Integrality/Defs.lean)
 
 ## Files here
 
@@ -71,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Grading.lean | 1 | [Readings/ReadingsAndNoises](ReadingsAndNoises.lean) → [Traces/Grading](../Grading.lean) |
 | Growth | 1 | [Readings/Boxes](Boxes.lean) → [Growth/IntegerBoxes](../Growth/IntegerBoxes.lean) |
 | Size | 1 | [Readings/SmallCarries](SmallCarries.lean) → [Size/BoxConsequences](../Size/BoxConsequences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

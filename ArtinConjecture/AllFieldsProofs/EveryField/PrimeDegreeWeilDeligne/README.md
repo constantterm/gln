@@ -16,17 +16,46 @@ One exit from this directory is [Limit](Limit.lean), imported by [RankInduction/
 
 [PrimeDegreeWeilDeligne/Limit](Limit.lean) → [AutomorphicCount/KernelElement](../../RankInduction/AutomorphicCount/KernelElement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Limit.lean](Limit.lean#L30) at line 30
+## Statement of `rank_nat`
 
-~~~lean
-theorem wd_limit {N : ℕ} (hN : N.Prime) (h2 : 2 < p) (hpN : p < N) {H : Subgroup (PadicHodge.Γ p)} {V : PadicHodge.LRep p N}
-~~~
+In this directory, [PrimeDegreeWeilDeligne.KernelElement](KernelElement.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WildInertiaKernel.lean](WildInertiaKernel.lean#L142) at line 142
+- $\lbrace E : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K \rbrace$
 
-~~~lean
-theorem wd_element {N : ℕ} (hN : N.Prime) (h2 : 2 < p) (hpN : p < N) {H : Subgroup (PadicHodge.Γ p)} {V : PadicHodge.LRep p N}
-~~~
+- $( \mathsf{hE} : E \cdot E = E )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{N} , E . \mathsf{trace} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_nat
+    {E : Matrix (Fin N) (Fin N) K}
+    (hE : E * E = E) :
+    ∃ r : ℕ, E.trace = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelElement"]
+    m1["WildInertiaKernel"]
+    m2["Limit"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PrimeDegreeWeilDeligne.KernelElement](KernelElement.lean) · [PrimeDegreeWeilDeligne.WildInertiaKernel](WildInertiaKernel.lean) · [PrimeDegreeWeilDeligne.Limit](Limit.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [PrimeDegreeWeilDeligne/Limit](Limit.lean) → [AutomorphicCount/KernelElement](../../RankInduction/AutomorphicCount/KernelElement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

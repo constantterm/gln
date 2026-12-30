@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Blocks/VolumeFor
 
 [Iwasawa/Main](Main.lean) → [VolumeForm/IwasawaVolume](../IwasawaVolume.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L74) at line 74
+## Statement of `psi_taut`
 
-~~~lean
-lemma vol_fox_dotProduct_eq {a : Emb p K → _} {v} (z : ∀ i, rl χ ⬝ᵥ a i = 0) (d : ∀ t, Δ t (bd χ) a = rl χ ⬝ᵥ t * v) :
-~~~
+In this directory, [Iwasawa.NaturalComplex](NaturalComplex.lean#L62) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NaturalComplex.lean](NaturalComplex.lean#L116) at line 116
+- $( g )$
 
-~~~lean
-lemma sols (X : Type) [AddCommGroup X] [Module R X] (o : ∀ᶠ r : R in 𝓝 0, ∀ x : X, r • x = 0) : Sols X (fun g => (χ g).1) (rl χ) (foxDerivative₂ χ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace \chi \thinspace ( \mathsf{taut} \thinspace K \thinspace g ) = \chi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma psi_taut
+    (g) :
+    psi χ (taut K g) = χ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicPresentation"]
+    m1["NaturalComplex"]
+    m2["LimitPresentation"]
+    m3["WeilGroup"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Iwasawa.AdicPresentation](AdicPresentation.lean) · [Iwasawa.NaturalComplex](NaturalComplex.lean) · [Iwasawa.LimitPresentation](LimitPresentation.lean) · [Blocks.WeilGroup](../../WeilGroup.lean) · [Iwasawa.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | IwasawaVolume.lean | 1 | [Iwasawa/Main](Main.lean) → [VolumeForm/IwasawaVolume](../IwasawaVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TateAlgebrasOverFamily/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `dead_succ_iff`
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₈ (p : ℕ) (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [TateAlgebrasOverFamily.FaceDerivation](FaceDerivation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscMaps.lean](DiscMaps.lean#L121) at line 121
+- $( a : \mathsf{Fin} \thinspace m \to \mathbb{N} \infty )$
 
-~~~lean
-theorem exists_action_tateDiscMap_eq (hSb : OneVariableSubstitution CC m) (hIn : OneVariableSeriesInclusion CC m) (z : Ix m) (hz : z.a = ⊤) (σ : S.G) (t : T1 CC) :
-~~~
+- $( i : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{dead} \thinspace a \thinspace i . \mathsf{succ} \leftrightarrow a \thinspace i = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dead_succ_iff
+    (a : Fin m → ℕ∞)
+    (i : Fin m) :
+    dead a i.succ ↔ a i = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generators"]
+    m1["FaceDerivation"]
+    m2["EdgeMaps"]
+    m3["DenominatorUnit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TateAlgebrasOverFamily.Generators](Generators.lean) · [TateAlgebrasOverFamily.FaceDerivation](FaceDerivation.lean) · [TateAlgebrasOverFamily.EdgeMaps](EdgeMaps.lean) · [TateAlgebrasOverFamily.DenominatorUnit](DenominatorUnit.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductConnection.lean | 1 | [TateAlgebrasOverFamily/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

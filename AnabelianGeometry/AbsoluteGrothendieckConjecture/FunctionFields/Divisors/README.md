@@ -16,17 +16,50 @@ One exit from this directory is [DimensionBound](DimensionBound.lean), imported 
 
 [Divisors/DimensionBound](DimensionBound.lean) → [FunctionFields/Divisors](../Divisors.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DimensionBound.lean](DimensionBound.lean#L150) at line 150
+## Statement of `exists_const_of_ord_nonneg`
 
-~~~lean
-theorem finrank_span_LL_le_deg_add_one {D : Dv k F} (h : -1 ≤ deg D) :
-~~~
+In this directory, [Divisors.RegularFunctionsConstant](RegularFunctionsConstant.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeakApproximation.lean](WeakApproximation.lean#L74) at line 74
+- $\lbrace f : F \rbrace$
 
-~~~lean
-theorem weak_approximation_ord (S : Finset (Place k F)) (a : Place k F → F) (n : Place k F → ℤ) :
-~~~
+- $( h : \forall V : \mathsf{Place} \thinspace k \thinspace F , 0 \le \mathsf{ord} \thinspace V \thinspace f )$
+
+The conclusion is
+
+$$
+\exists c : k , f = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_const_of_ord_nonneg
+    {f : F}
+    (h : ∀ V : Place k F, 0 ≤ ord V f) :
+    ∃ c : k, f = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteSupport"]
+    m1["RegularFunctionsConstant"]
+    m2["FiniteDimension"]
+    m3["DimensionBound"]
+    m4["WeakApproximation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Divisors.FiniteSupport](FiniteSupport.lean) · [Divisors.RegularFunctionsConstant](RegularFunctionsConstant.lean) · [Divisors.FiniteDimension](FiniteDimension.lean) · [Divisors.DimensionBound](DimensionBound.lean) · [Divisors.WeakApproximation](WeakApproximation.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Divisors.lean | 2 | [Divisors/DimensionBound](DimensionBound.lean) → [FunctionFields/Divisors](../Divisors.lean) |
 | TowersToLine | 2 | [Divisors/FiniteSupport](FiniteSupport.lean) → [DerivationsRegularForms/ChainRule](../../TowersToLine/DerivationsRegularForms/ChainRule.lean) |
 | ProPGrothendieckConjecture | 1 | [Divisors/FiniteSupport](FiniteSupport.lean) → [Inertia/Presentation](../../../ProPGrothendieckConjecture/SurfaceGroupActions/PadicSimpson/Inertia/Presentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

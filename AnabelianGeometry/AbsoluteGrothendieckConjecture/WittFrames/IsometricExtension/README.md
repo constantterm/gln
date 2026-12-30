@@ -16,17 +16,50 @@ One exit from this directory is [Extension](Extension.lean), imported by [Absolu
 
 [IsometricExtension/Extension](Extension.lean) → [WittFrames/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L40) at line 40
+## Statement of `le_quotientsSubring`
 
-~~~lean
-theorem ex_of (hU : Uniqueness₂) : ExtensionStatement := by
-~~~
+In this directory, [IsometricExtension.IsometricSubrings](IsometricSubrings.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingPoint.lean](MatchingPoint.lean#L8) at line 8
+- $( H : \mathsf{Subring} \thinspace ( E_{1} \times K ) )$
 
-~~~lean
-theorem point [IsUltrametricDist E₁] [IsUltrametricDist K] (D : Subfield E₁) (ψ : D →+* K)
-~~~
+- $( \mathsf{hH} : \mathbf{N1} \thinspace H )$
+
+Here $\mathbf{N1}$ denotes `IsIsometricSubring`, $\mathbf{N2}$ denotes `quotientsSubring`.
+
+The conclusion is
+
+$$
+H \le \mathbf{N2} \thinspace H \thinspace \mathsf{hH}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_quotientsSubring
+    (H : Subring (E₁ × K))
+    (hH : IsIsometricSubring H) :
+    H ≤ quotientsSubring H hH
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["IsometricSubrings"]
+    m2["AlgebraicallyClosed"]
+    m3["MatchingPoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WittFrames.IntermediateStatements](../IntermediateStatements.lean) · [IsometricExtension.IsometricSubrings](IsometricSubrings.lean) · [IsometricExtension.AlgebraicallyClosed](AlgebraicallyClosed.lean) · [IsometricExtension.MatchingPoint](MatchingPoint.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [IsometricExtension/Extension](Extension.lean) → [WittFrames/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

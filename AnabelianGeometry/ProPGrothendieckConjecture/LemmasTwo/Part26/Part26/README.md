@@ -16,17 +16,53 @@ One exit from this directory is [Part06](Part06.lean), imported by [Part26/Main/
 
 [Part26/Part06](Part06.lean) → [Main/Part02](../Main/Part02.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L71) at line 71
+## Statement of `abv_residue_eq_iff_sub_lt_one`
 
-~~~lean
-theorem towerLayersStatement_holds : TowerLayersStatement := fun p _ X O L e => by
-~~~
+In this directory, [Part26.Part08](Part08.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L7) at line 7
+- $\lbrace x \thinspace y : M \rbrace$
 
-~~~lean
-theorem df_holds : DecompositionFieldImmediate := by
-~~~
+- $( a : v \thinspace x \le 1 )$
+
+- $( b : v \thinspace y \le 1 )$
+
+The conclusion is
+
+$$
+\mathsf{thr} \thinspace \mathsf{hv} \thinspace x = \mathsf{thr} \thinspace \mathsf{hv} \thinspace y \leftrightarrow v \thinspace ( x - y ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abv_residue_eq_iff_sub_lt_one
+    {x y : M}
+    (a : v x ≤ 1)
+    (b : v y ≤ 1) :
+    thr hv x = thr hv y ↔ v (x - y) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Part08"]
+    m2["Part27"]
+    m3["Part09"]
+    m4["Part10"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Part26.Part08](Part08.lean) · [Reduction.Part27](../Reduction/Part27.lean) · [Part26.Part09](Part09.lean) · [SecondLemmas.Part10](../Part24/SecondLemmas/Part10.lean)
 
 ## Files here
 
@@ -77,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part13 | 5 | [Part26/Part06](Part06.lean) → [Part13/Basic](../Part13/Basic.lean) |
 | Main | 4 | [Part26/Part01](Part01.lean) → [Main/Part02](../Main/Part02.lean) |
 | Part11 | 3 | [Part26/Part01](Part01.lean) → [Lemmas/Part03](../Part11/Lemmas/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

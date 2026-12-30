@@ -16,17 +16,61 @@ One exit from this directory is [MatchingCuspForm](MatchingCuspForm.lean), impor
 
 [StrongArtin/MatchingCuspForm](MatchingCuspForm.lean) → [AllFields/StrongArtin](../../AllFields/StrongArtin.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MatchingCuspForm.lean](MatchingCuspForm.lean#L88) at line 88
+## Statement of `mem_goodFunctionDifferences_of_good`
 
-~~~lean
-theorem strongArtinOverClass_of_solubleArtinMatching (old : IcosahedralArtin.A.BaseChangeInputs) (new : New 𝒜) (virt : SolubleTowers.VirtualIrreducibleCuspidal) (vag : SolubleTowers.VAg) (artS : Soluble…
-~~~
+In this directory, [StrongArtin.MatchingCuspForm](MatchingCuspForm.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dedekind.lean](Dedekind.lean#L137) at line 137
+- $( \theta : G \to \mathbb{C} )$
 
-~~~lean
-theorem g2_of {Ad : ∀ (K : Type) [Field K], Prop} (h : AutomorphicRepresentation.ArtinForCyclicA5Sections Ad) : AutomorphicRepresentation.DedekindForCyclicA5Sections Ad :=
-~~~
+- $( X : \mathsf{Isob} \thinspace F )$
+
+- $( h : \mathsf{Gd} \thinspace \theta \thinspace X )$
+
+- $( f : \mathsf{Gal} \thinspace F \to \mathbb{C} )$
+
+- $( \mathsf{hf} : \forall g : \mathsf{Gal} \thinspace F , f \thinspace g = \theta \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `GoodFunctionDifferences`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_goodFunctionDifferences_of_good
+    (θ : G → ℂ)
+    (X : Isob F)
+    (h : Gd θ X)
+    (f : Gal F → ℂ)
+    (hf : ∀ g : Gal F, f g = θ g) :
+    f ∈ GoodFunctionDifferences F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MatchingCuspForm"]
+    m2["Generators"]
+    m3["Infinitesimal<br/>CharacterZero"]
+    m4["StrongArtin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StrongArtin.Statement](Statement.lean) · [StrongArtin.MatchingCuspForm](MatchingCuspForm.lean) · [CharacterRing.Generators](../../Icosahedral/CharacterRing/Generators.lean) · [Icosahedral.InfinitesimalCharacterZero](../../Icosahedral/InfinitesimalCharacterZero.lean) · [AllFields.StrongArtin](../../AllFields/StrongArtin.lean)
 
 ## Files here
 
@@ -55,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [StrongArtin/MatchingCuspForm](MatchingCuspForm.lean) → [AllFields/StrongArtin](../../AllFields/StrongArtin.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

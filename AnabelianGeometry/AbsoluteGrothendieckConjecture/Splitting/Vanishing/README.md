@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Vanishing/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `natDegree_subOnePowRemainder_lt`
 
-~~~lean
-theorem order_one_function_vanishing_of_hypothesis (hGb : GroupBasisCoefficientBound p) : Van_Cut p := by
-~~~
+In this directory, [Vanishing.PowerRemainders](PowerRemainders.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderBound.lean](OrderBound.lean#L83) at line 83
+- $( k \thinspace j : \mathbb{N} )$
 
-~~~lean
-theorem values_at_torsion_points_bounded_nat {N : Matrix (Fin h) (Fin h) ℂ_[p]} {c : Fin h → Fin h → ℂ_[p]} {w : Fin h → ℕ}
-~~~
+Here $\mathbf{N1}$ denotes `subOnePowRemainder`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace p \thinspace k \thinspace j ) . \mathsf{natDegree} \lt p^{k}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_subOnePowRemainder_lt
+    (k j : ℕ) :
+    (subOnePowRemainder p k j).natDegree < p ^ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["PowerRemainders"]
+    m2["Remainder<br/>CoefficientBound"]
+    m3["StableQuotient"]
+    m4["CharacterBasisValues"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Splitting.Statements](../Statements.lean) · [Vanishing.PowerRemainders](PowerRemainders.lean) · [Vanishing.RemainderCoefficientBound](RemainderCoefficientBound.lean) · [Tower.StableQuotient](../Tower/StableQuotient.lean) · [Vanishing.CharacterBasisValues](CharacterBasisValues.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransferStatements.lean | 1 | [Vanishing/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

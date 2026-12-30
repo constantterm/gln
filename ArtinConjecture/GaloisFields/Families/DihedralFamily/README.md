@@ -16,17 +16,49 @@ One exit from this directory is [ConclusionAtPoints](ConclusionAtPoints.lean), i
 
 [DihedralFamily/ConclusionAtPoints](ConclusionAtPoints.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConclusionAtPoints.lean](ConclusionAtPoints.lean#L147) at line 147
+## Statement of `gal_K2`
 
-~~~lean
-theorem ArtinGalois.Fam.HeckePolysInterpolate.n_join2_holds : ArtinGalois.Fam.HeckePolysInterpolate.DihedralFamilyExistenceReduction₂ := ArtinGaloisProofs.DescendedFormAssembly.dihedralFamilyExistenceRe…
-~~~
+In this directory, [DihedralFamily.QuadraticDatum](QuadraticDatum.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem ArtinGalois.Fam.n_F10_4_holds : ArtinGalois.Fam.AxisCharacterImplication := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace ( \mathsf{K2} \thinspace A ) \leftrightarrow g \in \mathsf{Gal} \thinspace D . K \land A . \omega \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_K2
+    (g : AbsGaloisRat) :
+    g ∈ Gal (K2 A) ↔ g ∈ Gal D.K ∧ A.ω g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["QuadraticDatum"]
+    m2["QuadraticSteps"]
+    m3["LocalDegree"]
+    m4["QuadraticField"]
+    m5["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DihedralFamily.Statement](Statement.lean) · [DihedralFamily.QuadraticDatum](QuadraticDatum.lean) · [TotallyRealBaseChange.QuadraticSteps](../../../../Functoriality/SmallRank/AutomorphicForms/TotallyRealBaseChange/QuadraticSteps.lean) · [Completions.LocalDegree](../../LocalFields/Completions/LocalDegree.lean) · [DihedralFamily.QuadraticField](QuadraticField.lean) · [ArithmeticPoints.Frobenius](../ArithmeticPoints/Frobenius.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [DihedralFamily/ConclusionAtPoints](ConclusionAtPoints.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | AxisConstruction | 2 | [DihedralFamily/NonabelianDescent](NonabelianDescent.lean) → [AxisConstruction/FrobeniusPolynomial](../AxisConstruction/FrobeniusPolynomial.lean) |
 | SolubleLayers | 2 | [DihedralFamily/ConclusionAtPoints](ConclusionAtPoints.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

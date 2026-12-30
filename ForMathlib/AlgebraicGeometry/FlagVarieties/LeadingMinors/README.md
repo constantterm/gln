@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [NumberTheory/Sph
 
 [LeadingMinors/Defs](Defs.lean) → [SphericalFunctions/Defs](../../../NumberTheory/SphericalFunctions/Defs.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `map_add_le_max`
 
-~~~lean
-structure IsUnitriangular (v : Matrix n n R) : Prop where
-~~~
+In a related module on the import path, [Buildings.Defs](../../../NumberTheory/Buildings/Defs.lean#L160) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{UltraNorm} \thinspace K \thinspace V )$
+
+- $( v \thinspace w : V )$
+
+The conclusion is
+
+$$
+x \thinspace ( v + w ) \le \mathsf{max} \thinspace ( x \thinspace v ) \thinspace ( x \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_add_le_max
+    (x : UltraNorm K V)
+    (v w : V) :
+    x (v + w) ≤ max (x v) (x w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complements"]
+    m1["Buildings.Defs"]
+    m2["LeadingMinors.Defs"]
+    m3["SphericalFunctions.Defs"]
+    m4["Isomorphism.Defs"]
+    m5["SplitGroups.Defs"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m4 --> m1
+    m1 --> m5
+```
+
+[ForMathlib.Complements](../../../Complements.lean) · [Buildings.Defs](../../../NumberTheory/Buildings/Defs.lean) · [LeadingMinors.Defs](Defs.lean) · [SphericalFunctions.Defs](../../../NumberTheory/SphericalFunctions/Defs.lean) · [Isomorphism.Defs](../../../AlgebraicTopology/SimpleHomotopy/Isomorphism/Defs.lean) · [SplitGroups.Defs](../../../NumberTheory/SplitGroups/Defs.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NumberTheory | 1 | [LeadingMinors/Defs](Defs.lean) → [SphericalFunctions/Defs](../../../NumberTheory/SphericalFunctions/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

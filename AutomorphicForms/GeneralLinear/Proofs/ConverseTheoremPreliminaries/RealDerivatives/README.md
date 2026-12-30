@@ -16,17 +16,50 @@ One exit from this directory is [GrowthBound](GrowthBound.lean), imported by [Ge
 
 [RealDerivatives/GrowthBound](GrowthBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GrowthBound.lean](GrowthBound.lean#L92) at line 92
+## Statement of `wd_zero`
 
-~~~lean
-theorem main : St_r1 → St_r2 → InducedDerivativeBounds := by
-~~~
+In this directory, [RealDerivatives.GrowthLemmas](GrowthLemmas.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricListsUnique.lean](SymmetricListsUnique.lean#L10) at line 10
+- $( \mathsf{h1} : \mathbf{N1} )$
 
-~~~lean
-theorem main : ShiftedImagesDivisorLemma → DivisorSupportSeparatedPoints → SymmetricRealParameterUniqueness := by
-~~~
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) )$
+
+Here $\mathbf{N1}$ denotes `St_r1`.
+
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_zero
+    (h1 : St_r1)
+    (w : List (Fin n × Fin n)) :
+    wd w (0 : GL (Fin n) ℝ → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerGauges"]
+    m1["GrowthLemmas"]
+    m2["GrowthBound"]
+    m3["CapelliConvolution"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConverseTheoremPreliminaries.WhittakerGauges](../../../ConverseTheoremPreliminaries/WhittakerGauges.lean) · [RealDerivatives.GrowthLemmas](GrowthLemmas.lean) · [RealDerivatives.GrowthBound](GrowthBound.lean) · [Smoothing.CapelliConvolution](../../GodementJacquet/Smoothing/CapelliConvolution.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GodementJacquet | 7 | [RealDerivatives/InducedFunctions](InducedFunctions.lean) → [CapelliTwists/LieAlgebraAction](../../GodementJacquet/CapelliTwists/LieAlgebraAction.lean) |
 | EveryPlace | 3 | [RealDerivatives/GrowthBound](GrowthBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

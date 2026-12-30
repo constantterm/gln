@@ -16,17 +16,46 @@ One exit from this directory is [SegmentParameters](SegmentParameters.lean), imp
 
 [TotallyRealFunctoriality/SegmentParameters](SegmentParameters.lean) → [Eigenforms/LocalTemperedness](../../../../Results/Clauses/AutomorphicForms/Eigenforms/LocalTemperedness.lean) → [Eigenforms/Main](../../../../Results/Clauses/AutomorphicForms/Eigenforms/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SegmentParameters.lean](SegmentParameters.lean#L94) at line 94
+## Statement of `snd_eq_zero_of_mem_psi`
 
-~~~lean
-theorem smf (hIn : AutomorphicTensorProduct.In) : SmallExponentRigidity := fun S => by
-~~~
+In this directory, [TotallyRealFunctoriality.ArtinLocalParameters](ArtinLocalParameters.lean#L59) gives the following lemma. Section variables and instances remain in scope.
 
-From [IsobaricSums.lean](IsobaricSums.lean#L48) at line 48
+The conclusion is
 
-~~~lean
-theorem dict : IsobaricUnitaryDecomposition := fun S k _ U => by
-~~~
+$$
+\forall a \in \mathsf{psi} \thinspace \rho \thinspace x , a . 2 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma snd_eq_zero_of_mem_psi :
+    ∀ a ∈ psi ρ x, a.2 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSupports"]
+    m1["ArtinLocalParameters"]
+    m2["ParameterOperations"]
+    m3["ArtinAutomorphy"]
+    m4["MonomialOrbits"]
+    m5["BrauerDegreeZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyRealFunctoriality.TensorSupports](TensorSupports.lean) · [TotallyRealFunctoriality.ArtinLocalParameters](ArtinLocalParameters.lean) · [RankOne.ParameterOperations](../../GaloisRepresentations/RankOne/ParameterOperations.lean) · [Functoriality.ArtinAutomorphy](../../Statements/Functoriality/ArtinAutomorphy.lean) · [SolubleArtin.MonomialOrbits](../../GaloisRepresentations/SolubleArtin/MonomialOrbits.lean) · [CompletedLFunctions.BrauerDegreeZero](../../../Statements/LFunctions/CompletedLFunctions/BrauerDegreeZero.lean)
 
 ## Files here
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 8 | [TotallyRealFunctoriality/ArtinLocalParameters](ArtinLocalParameters.lean) → [CMFields/Functoriality](../../Assembly/CMFields/Functoriality.lean) |
 | CyclicBaseChange | 7 | [TotallyRealFunctoriality/SegmentParameters](SegmentParameters.lean) → [CyclicBaseChange/Main02](../CyclicBaseChange/Main02.lean) |
 | Ramanujan | 7 | [TotallyRealFunctoriality/SegmentParameters](SegmentParameters.lean) → [Ramanujan/Statement](../Ramanujan/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

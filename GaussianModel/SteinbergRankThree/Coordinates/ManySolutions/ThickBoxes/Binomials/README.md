@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ManySolutions/Th
 
 [Binomials/Main](Main.lean) → [ThickBoxes/Main](../Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L83) at line 83
+## Statement of `coeff_whole`
 
-~~~lean
-theorem plain_le_thick (𝒢 : Grid R S) (f : R →+* Cl) {𝕜 : Coef} (mem : ∀ x, f x ∈ 𝕜) (hρ : f 𝒢.ρ ≠ 0) (z : Hs) (hz : ∀ j, z.vec j ∈ 𝕜) (b : Fin 3 → D)
-~~~
+In this directory, [Binomials.LinearChange](LinearChange.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearChange.lean](LinearChange.lean#L100) at line 100
+- $( u : \mathsf{Box} \thinspace d )$
 
-~~~lean
-theorem thick_mulVec {σ : Maass.Scale} {α : Type} (z) (v : Fin 3 → Fin 3 → Cl) (T m w) (A : α → Addr → ℝ) (a) (i : σ) (y e r) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{whole} \thinspace x \thinspace \rho ) . \mathsf{coeff} \thinspace ( \mathsf{expo} \thinspace u ) = \mathsf{lift} \thinspace x \thinspace \rho \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_whole
+    (u : Box d) :
+    (whole x ρ).coeff (expo u) = lift x ρ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NewtonExpansion"]
+    m1["LinearChange"]
+    m2["Defs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Binomials.NewtonExpansion](NewtonExpansion.lean) · [Binomials.LinearChange](LinearChange.lean) · [ThickBoxes.Defs](../Defs.lean) · [Binomials.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Binomials/Main](Main.lean) → [ThickBoxes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

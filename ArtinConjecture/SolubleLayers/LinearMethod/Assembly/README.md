@@ -16,17 +16,66 @@ One exit from this directory is [Families](Families.lean), imported by [LinearMe
 
 [Assembly/Families](Families.lean) → [Assembly/Families](../../Complements/LinearMethod/Assembly/Families.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FamiliesToModel.lean](FamiliesToModel.lean#L23) at line 23
+## Statement of `model_at`
 
-~~~lean
-theorem hecke (hF : FamilyTheorems) (M : G.Model Bz) : R.Hecke M.Y := ArtinGalois.ModelHeckePolynomial.f_R_hecke_h_holds ArtinGalois.Fam.heckePolynomialGaloisInvariant_holds hF.up.spec hF M
-~~~
+In this directory, [Assembly.FamiliesToModel](FamiliesToModel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalParameter.lean](InfinitesimalParameter.lean#L8) at line 8
+- $( \mathsf{famF} : \mathsf{ArtinGalois} . \mathsf{ZZ} . \mathsf{FamF} )$
 
-~~~lean
-theorem L.Nodes.infPar : ArtinGalois.TopN2.InfPar' := ArtinGalois.TopN2.nInfPar_holds X.d8.X2_holds
-~~~
+- $( \mathsf{ins} : \mathsf{ArtinGalois} . \mathsf{Fam} . \mathbf{N1} )$
+
+- $( \mathsf{hF} : \mathsf{FamilyTheorems} )$
+
+- $( \mathsf{hB} : \mathsf{Bz} . \mathsf{Fits} )$
+
+- $\lbrace S : R . \mathsf{Setting} \thinspace J . p \rbrace$
+
+- $( \mathsf{hS} : G . \mathsf{Fits} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicInputs`.
+
+The conclusion is
+
+$$
+\exists M : G . \mathsf{Model} \thinspace \mathsf{Bz} , M . S = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem model_at
+    (famF : ArtinGalois.ZZ.FamF)
+    (ins : ArtinGalois.Fam.AutomorphicInputs)
+    (hF : FamilyTheorems)
+    (hB : Bz.Fits)
+    {S : R.Setting J.p}
+    (hS : G.Fits S) :
+    ∃ M : G.Model Bz, M.S = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyExistence"]
+    m1["FamiliesToModel"]
+    m2["FamilyModel"]
+    m3["AuxiliaryFamily<br/>Model.HeckeModel"]
+    m4["Assembly.HeckeModel"]
+    m5["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FixedPrimes.FamilyExistence](../FixedPrimes/FamilyExistence.lean) · [Assembly.FamiliesToModel](FamiliesToModel.lean) · [AuxiliaryFamilyModel.FamilyModel](../../../GaloisFields/Families/AuxiliaryFamilyModel/FamilyModel.lean) · [AuxiliaryFamilyModel.HeckeModel](../../../GaloisFields/Families/AuxiliaryFamilyModel/HeckeModel.lean) · [Assembly.HeckeModel](../../Complements/LinearMethod/Assembly/HeckeModel.lean) · [Assembly.Model](../../Complements/LinearMethod/Assembly/Model.lean)
 
 ## Files here
 
@@ -73,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complements | 18 | [Assembly/Families](Families.lean) → [Assembly/Families](../../Complements/LinearMethod/Assembly/Families.lean) |
 | AutomorphicForms | 1 | [Assembly/InfinitesimalParameter](InfinitesimalParameter.lean) → [AutomorphicFamilies/HeckeFamilyForms](../../AutomorphicForms/AutomorphicFamilies/HeckeFamilyForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

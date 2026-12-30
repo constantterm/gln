@@ -16,17 +16,56 @@ One exit from this directory is [IwahoriFixedVectors](IwahoriFixedVectors.lean),
 
 [GammaFactorSteps/IwahoriFixedVectors](IwahoriFixedVectors.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IwahoriFixedVectors.lean](IwahoriFixedVectors.lean#L43) at line 43
+## Statement of `q_gt`
 
-~~~lean
-theorem main : IwahoriForms.St_fix → ShiftedMultiplicityDifferences := by
-~~~
+In this directory, [GammaFactorSteps.Part04](Part04.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L18) at line 18
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : GodementJacquet.AdicCompletionProperMeasure → LocalZetaFunction.LevelIffLocalLevel → IwahoriForms.ExistsTwistedOrder → TwistedOrderGivesRationalSeries → SeriesScalarsTransferByRelations →…
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $( v : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+1 \lt q \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    {k : Type}
+    [Field k]
+    [NumberField k]
+    (v : Pl k) :
+    1 < q v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedExponentRemoval"]
+    m1["Part04"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["OperatorScalars"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GammaMultiplicativity.RamifiedExponentRemoval](../../../GammaMultiplicativity/RamifiedExponentRemoval.lean) · [GammaFactorSteps.Part04](Part04.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Twists.OperatorScalars](../Twists/OperatorScalars.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [GammaFactorSteps/IwahoriFixedVectors](IwahoriFixedVectors.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [RegularLocalRings](RegularLocalRings.lean), imp
 
 [RigidSpaces/RegularLocalRings](RegularLocalRings.lean) → [MainConjecture/LValues](../EveryField/MainConjecture/LValues.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RegularLocalRings.lean](RegularLocalRings.lean#L146) at line 146
+## Statement of `Val.iff`
 
-~~~lean
-theorem flat [IsRegularLocalRing A] [IsNoetherianRing B] [IsLocalRing B] [IsCM B]
-~~~
+In this directory, [RigidSpaces.OperatorQuotient](OperatorQuotient.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Stalk.lean](Stalk.lean#L171) at line 171
+- $( h : \mathsf{Val} \thinspace x \thinspace z \thinspace j \thinspace f \thinspace r )$
 
-~~~lean
-theorem PEtale.primeClosureDim_eq (h : PEtale p f) {P : Ideal A} [P.IsPrime] (hp : (p : A) ∈ P) {Q : Ideal B} [Q.IsPrime]
-~~~
+The conclusion is
+
+$$
+\mathsf{Val} \thinspace x \thinspace z \thinspace j \thinspace f \thinspace r^{\prime} \leftrightarrow r - r^{\prime} \in \mathsf{ideal} \thinspace x \thinspace z \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Val.iff
+    (h : Val x z j f r) :
+    Val x z j f r' ↔ r - r' ∈ ideal x z j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfCoefficients"]
+    m1["OperatorQuotient"]
+    m2["Cohomology"]
+    m3["Summand"]
+    m4["ValuesOfPowers"]
+    m5["BaseChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidSpaces.ChangeOfCoefficients](ChangeOfCoefficients.lean) · [RigidSpaces.OperatorQuotient](OperatorQuotient.lean) · [OperatorQuotient.Cohomology](OperatorQuotient/Cohomology.lean) · [RigidSpaces.Summand](Summand.lean) · [Riesz.ValuesOfPowers](Riesz/ValuesOfPowers.lean) · [Summand.BaseChange](Summand/BaseChange.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PatchedComplexes | 43 | [RigidSpaces/OperatorDefs](OperatorDefs.lean) → [Patching/Hypotheses](../PatchedComplexes/Patching/Hypotheses.lean) |
 | EisensteinDivisor | 18 | [RigidSpaces/Defs](Defs.lean) → [Theorems/SheetDefs](../EisensteinDivisor/Continuation/Theorems/SheetDefs.lean) |
 | BaseChange | 9 | [RigidSpaces/Stalk](Stalk.lean) → [FormalExpansion/Points](../BaseChange/FormalExpansion/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

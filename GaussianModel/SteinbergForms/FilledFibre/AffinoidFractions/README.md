@@ -16,17 +16,45 @@ One exit from this directory is [FlatWeightUnits](FlatWeightUnits.lean), importe
 
 [AffinoidFractions/FlatWeightUnits](FlatWeightUnits.lean) → [AnnulusChow/IntegralForm](../AnnulusChow/IntegralForm.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FlatWeightUnits.lean](FlatWeightUnits.lean#L103) at line 103
+## Statement of `exists_apart`
 
-~~~lean
-theorem Region.exists_unit_of_flatWeight (X : Region L) (c : S.Countable) (h : X.Z.Complete b) (home : X.Z.O = b.home) (miss : ∀ r, β r ≠ 0 → X.A.Misses r) :
-~~~
+In this directory, [AffinoidFractions.IncreasingWeights](IncreasingWeights.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L257) at line 257
+- $( s : \mathsf{Finset} \thinspace \mathsf{Rim} )$
 
-~~~lean
-theorem _root_.SteinbergForms.Filling.Stokes.nonempty_annulusStageData (two : 2 ≤ m) (L : Setting K (m + 1) Γ G) (A) : Nonempty (AnnulusStageData L A) :=
-~~~
+The conclusion is
+
+$$
+\exists V \subseteq s , ( V : \mathsf{Set} \thinspace \mathsf{Rim} ) . \mathsf{Pairwise} \thinspace \mathsf{Rim} . \mathsf{Apart} \land \forall c \in s , \exists b \in V , \neg c . \mathsf{Apart} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apart
+    (s : Finset Rim) :
+    ∃ V ⊆ s, (V : Set Rim).Pairwise Rim.Apart ∧ ∀ c ∈ s, ∃ b ∈ V, ¬c.Apart b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafFractions"]
+    m1["IncreasingWeights"]
+    m2["ProductDifferences"]
+    m3["FrameLowerBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AffinoidFractions.LeafFractions](LeafFractions.lean) · [AffinoidFractions.IncreasingWeights](IncreasingWeights.lean) · [AffinoidFractions.ProductDifferences](ProductDifferences.lean) · [Chow.FrameLowerBound](../Chow/FrameLowerBound.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chow | 3 | [AffinoidFractions/LowerBound](LowerBound.lean) → [Chow/OneStage](../Chow/OneStage.lean) |
 | AnnulusChow | 1 | [AffinoidFractions/FlatWeightUnits](FlatWeightUnits.lean) → [AnnulusChow/IntegralForm](../AnnulusChow/IntegralForm.lean) |
 | ChowGenericFibre | 1 | [AffinoidFractions/Main](Main.lean) → [ChowGenericFibre/SolutionToFraction](../ChowGenericFibre/SolutionToFraction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

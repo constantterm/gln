@@ -16,17 +16,55 @@ One exit from this directory is [Central](Central.lean), imported by [AbelianVar
 
 [Parts/Central](Central.lean) → [Assembly/AllClauses](../Assembly/AllClauses.lean) → … 3 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Central.lean](Central.lean#L62) at line 62
+## Statement of `esymm_card`
 
-~~~lean
-theorem hecke_character (π : WeightForm K) : ∃ ω : (AdeleRing (𝓞 K) K)ˣ →* ℂ,
-~~~
+In a related module on the import path, [InfinitePlaces.CentralCharacter](../InfinitePlaces/CentralCharacter.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Traces.lean](Traces.lean#L30) at line 30
+- $\lbrace a : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem power_traces (hW : Weil) (h₁ : St_coordinates) (h₂ : St_lattice) (h₃ : St_induced) (h₄ : St_centre_field) (h₅ : St_eigenspaces)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( h : a . \mathsf{card} = n )$
+
+The conclusion is
+
+$$
+a . \mathsf{esymm} \thinspace n = a . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem esymm_card
+    {a : Multiset ℂ}
+    {n : ℕ}
+    (h : a.card = n) :
+    a.esymm n = a.prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacter"]
+    m1["Central"]
+    m2["Statement"]
+    m3["AllClauses"]
+    m4["InfinitePlaces"]
+    m5["LieColumn<br/>DeterminantTrace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[InfinitePlaces.CentralCharacter](../InfinitePlaces/CentralCharacter.lean) · [Parts.Central](Central.lean) · [Statements.Statement](../Statements/Statement.lean) · [Assembly.AllClauses](../Assembly/AllClauses.lean) · [Statements.InfinitePlaces](../Statements/InfinitePlaces.lean) · [InfinitePlaces.LieColumnDeterminantTrace](../InfinitePlaces/LieColumnDeterminantTrace.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [Parts/Central](Central.lean) → [Assembly/AllClauses](../Assembly/AllClauses.lean) |
 | Endomorphisms | 1 | [Parts/Traces](Traces.lean) → [Endomorphisms/DegreeNorm](../Endomorphisms/DegreeNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

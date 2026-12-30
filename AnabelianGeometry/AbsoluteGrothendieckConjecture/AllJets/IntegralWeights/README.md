@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [IntegralWeights/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `wp_inj`
 
-~~~lean
-theorem freeJetWeightsIntegral_holds : FreeJetWeightsIntegral p := by
-~~~
+In this directory, [IntegralWeights.JetFunctionals](JetFunctionals.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetFunctionals.lean](JetFunctionals.lean#L80) at line 80
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem wp_T {T : Module.End ℂ_[p] (c.F → ℂ_[p])} (hT : IsSen p (ac p c.ρ) T) {n j : ℕ}
-~~~
+- $( h \pi : \mathsf{Coord} \thinspace p \thinspace ( M . d + 1 + M . e ) \thinspace n \thinspace j \thinspace \pi )$
+
+- $( l : \mathsf{Fin} \thinspace M . R \times \mathsf{Fin} \thinspace m \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( h : \forall y \in M . V , \mathbf{N2} \thinspace M \thinspace \pi \thinspace l \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `wp_f`.
+
+The conclusion is
+
+$$
+l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wp_inj
+    {n j : ℕ}
+    (hπ : Coord p (M.d + 1 + M.e) n j π)
+    (l : Fin M.R × Fin m → ℂ_[p])
+    (h : ∀ y ∈ M.V, wp_f M π l y = 0) :
+    l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleStatements"]
+    m1["JetFunctionals"]
+    m2["ClosedGroupHomomorphisms"]
+    m3["Polynomial<br/>Differences.Main"]
+    m4["IntegralWeights.Main"]
+    m5["DirectionCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AllJets.ModuleStatements](../ModuleStatements.lean) · [IntegralWeights.JetFunctionals](JetFunctionals.lean) · [CuspidalHomomorphisms.ClosedGroupHomomorphisms](../../FirstOrderJets/CuspidalHomomorphisms/ClosedGroupHomomorphisms.lean) · [PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [IntegralWeights.Main](Main.lean) · [TorsionPointJets.DirectionCoordinates](../TorsionPointJets/DirectionCoordinates.lean)
 
 ## Files here
 
@@ -59,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [IntegralWeights/Main](Main.lean) → [IntegralWeights/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/IntegralWeights/Main.lean) |
 | TorsionPointJets | 2 | [IntegralWeights/JetFunctionals](JetFunctionals.lean) → [TorsionPointJets/DirectionCoordinates](../TorsionPointJets/DirectionCoordinates.lean) |
 | AuxiliaryTheorems.lean | 1 | [IntegralWeights/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

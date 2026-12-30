@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [SelmerDualityCount/Main](Main.lean) → [Linking/SelmerLifting](../Linking/SelmerLifting.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `loc_cobd`
 
-~~~lean
-theorem lift_of_dual' (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v)
-~~~
+In this directory, [SelmerDualityCount.Basic](Basic.lean#L171) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L200) at line 200
+- $( \rho : \mathsf{MatRep} \thinspace K . \mathsf{toSubgroup} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem mem_dualSelmerCondition {ρ : MatRep K.toSubgroup ι κ} (hρ : ρ.IsRep A S) (L : Submodule κ (∀ i, ρ.localOneCocycles A (v i)))
-~~~
+- $( w : \mathsf{Place} \thinspace p )$
+
+- $( c : \iota \to \kappa )$
+
+The conclusion is
+
+$$
+\mathsf{loc} \thinspace w \thinspace ( \mathsf{cobd} \thinspace \rho . \mathsf{lin} \thinspace c ) = \mathsf{cobd} \thinspace ( \rho . \mathsf{loc} \thinspace w ) . \mathsf{lin} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_cobd
+    (ρ : MatRep K.toSubgroup ι κ)
+    (w : Place p)
+    (c : ι → κ) :
+    loc w (cobd ρ.lin c) = cobd (ρ.loc w).lin c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoitouTate"]
+    m1["Basic"]
+    m2["Main"]
+    m3["SelmerLifting"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Duality.PoitouTate](../../../SolubleLayers/SelmerGroups/Duality/PoitouTate.lean) · [SelmerDualityCount.Basic](Basic.lean) · [SelmerDualityCount.Main](Main.lean) · [Linking.SelmerLifting](../Linking/SelmerLifting.lean) · [Selmer.Statements](../../../AllFields/Selmer/Statements.lean)
 
 ## Files here
 
@@ -52,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [SelmerDualityCount/Main](Main.lean) → [Linking/SelmerLifting](../Linking/SelmerLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

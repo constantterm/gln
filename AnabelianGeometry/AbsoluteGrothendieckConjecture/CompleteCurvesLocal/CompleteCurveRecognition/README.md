@@ -16,17 +16,54 @@ One exit from this directory is [TheoremsFromClasses](TheoremsFromClasses.lean),
 
 [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TheoremsFromClasses.lean](TheoremsFromClasses.lean#L135) at line 135
+## Statement of `as_fg`
 
-~~~lean
-theorem as_iff (hL : LocalTheoremAnySection p) (hC : LocalTheoremConverse p) : LocalTheoremEquivalence p := by
-~~~
+In this directory, [CompleteCurveRecognition.TheoremsFromClasses](TheoremsFromClasses.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerOfCompleteCurve.lean](TowerOfCompleteCurve.lean#L10) at line 10
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
 
-~~~lean
-theorem as_last (hG : CrossedProductTowers.GaloisTheoryStatement p) (hGen : QuotientBoundByGenus p) : FullTowerIsCurveTower p := by
-~~~
+- $( \mathsf{h2} : \mathsf{SurfSys} \thinspace p \thinspace \top \thinspace g \thinspace a \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `topologicalClosure`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace F , ( \mathsf{Subgroup} . \mathsf{closure} \thinspace ( S : \mathsf{Set} \thinspace F ) ) . \mathbf{N1} = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_fg
+    (hP : ProP p F)
+    (h2 : SurfSys p ⊤ g a b) :
+    ∃ S : Finset F, (Subgroup.closure (S : Set F)).topologicalClosure = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TheoremsFromClasses"]
+    m2["SurfaceSystem"]
+    m3["GaloisElements"]
+    m4["Theorems"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurvesLocal.Statement](../Statement.lean) · [CompleteCurveRecognition.TheoremsFromClasses](TheoremsFromClasses.lean) · [CrossedHomomorphisms.SurfaceSystem](../../TraceDistribution/CrossedHomomorphisms/SurfaceSystem.lean) · [SurfaceGroupTowers.GaloisElements](../SurfaceGroupTowers/GaloisElements.lean) · [CompleteCurvesLocal.Theorems](../Theorems.lean) · [CurveTower.Main](../CurveTower/Main.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 2 | [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CompleteCurves/Conclusion](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Conclusion.lean) |
 | NonsplitCompleteCurves | 2 | [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [LocalSection/InertiaHypotheses](../../NonsplitCompleteCurves/LocalSection/InertiaHypotheses.lean) |
 | CurveTower | 1 | [CompleteCurveRecognition/TheoremsFromClasses](TheoremsFromClasses.lean) → [CurveTower/Main](../CurveTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

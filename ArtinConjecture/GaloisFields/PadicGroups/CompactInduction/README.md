@@ -16,17 +16,53 @@ One exit from this directory is [EllipticIsInduced](EllipticIsInduced.lean), imp
 
 [CompactInduction/EllipticIsInduced](EllipticIsInduced.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EllipticIsInduced.lean](EllipticIsInduced.lean#L171) at line 171
+## Statement of `cls_mul_right`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.elliptic_isCompactlyInduced_holds : ArtinGalois.EllipticWhittakerLocal.E1c := by
-~~~
+In this directory, [CompactInduction.SupportOnClass](SupportOnClass.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContragredientIrreducible.lean](ContragredientIrreducible.lean#L10) at line 10
+- $\lbrace i \thinspace i^{\prime} : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem d4IrrD_holds : ArtinGalois.EllipticWhittakerLocal.D4IrrD := by
-~~~
+- $\lbrace g \thinspace h : x . G \thinspace n \rbrace$
+
+- $( \mathsf{hh} : \mathsf{InCls} \thinspace i^{\prime} \thinspace h )$
+
+The conclusion is
+
+$$
+\mathsf{InCls} \thinspace ( i + i^{\prime} ) \thinspace ( g \cdot h ) \leftrightarrow \mathsf{InCls} \thinspace i \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_mul_right
+    {i i' : ℤ}
+    {g h : x.G n}
+    (hh : InCls i' h) :
+    InCls (i + i') (g * h) ↔ InCls i g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedSpace"]
+    m1["SupportOnClass"]
+    m2["SupportClass"]
+    m3["LocalField"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompactInduction.InducedSpace](InducedSpace.lean) · [CompactInduction.SupportOnClass](SupportOnClass.lean) · [CompactInduction.SupportClass](SupportClass.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [Assembly.Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean)
 
 ## Files here
 
@@ -100,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 8 | [CompactInduction/CentralCharacter](CentralCharacter.lean) → [CentralCharacterLaws/InertPlace](../../AutomorphicForms/CentralCharacterLaws/InertPlace.lean) |
 | FormalDegree | 8 | [CompactInduction/SchurOrthogonality](SchurOrthogonality.lean) → [FormalDegree/Main](../FormalDegree/Main.lean) |
 | LFunctions | 5 | [CompactInduction/EllipticSupercuspidal](EllipticSupercuspidal.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

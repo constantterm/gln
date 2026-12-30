@@ -16,17 +16,48 @@ One exit from this directory is [CutIndependence](CutIndependence.lean), importe
 
 [PreKernelBoxes/CutIndependence](CutIndependence.lean) → [ValuesOnCycles/Equivariance](../../../AllFields/EveryField/Operators/ValuesOnCycles/Equivariance.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CutIndependence.lean](CutIndependence.lean#L187) at line 187
+## Statement of `finite_values`
 
-~~~lean
-theorem ker_box (t : List (MatrixSiteVertex k K N)) {Y : Set (Mat K N N)} (hY : ArtinAllFields.Kron.IsTest (dom p 𝔰.j K N) Y)
-~~~
+In this directory, [PreKernelBoxes.IntegralAdditivity](IntegralAdditivity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitUniqueness.lean](LimitUniqueness.lean#L91) at line 91
+- $\lbrace f : Y \to W \rbrace$
 
-~~~lean
-theorem formalSum_coboundary {Λ M ι I : Type} [CommRing Λ] [IsLocalRing Λ] [AddCommGroup M] [Module Λ M]
-~~~
+- $( \mathsf{hf} : \mathsf{ArtinSoluble} . L . \mathsf{Loc} . \mathsf{IsCc} \thinspace f )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace W , \forall y , f \thinspace y \ne 0 \to f \thinspace y \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finite_values
+    {f : Y → W}
+    (hf : ArtinSoluble.L.Loc.IsCc f) :
+    ∃ s : Finset W, ∀ y, f y ≠ 0 → f y ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixCocycleDefs"]
+    m1["IntegralAdditivity"]
+    m2["Measure"]
+    m3["BoxValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Operators.MatrixCocycleDefs](../../../AllFields/EveryField/Operators/MatrixCocycleDefs.lean) · [PreKernelBoxes.IntegralAdditivity](IntegralAdditivity.lean) · [Operators.Measure](../../../AllFields/EveryField/Operators/Measure.lean) · [PreKernelBoxes.BoxValue](BoxValue.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 2 | [PreKernelBoxes/CutIndependence](CutIndependence.lean) → [ValuesOnCycles/Equivariance](../../../AllFields/EveryField/Operators/ValuesOnCycles/Equivariance.lean) |
 | PreKernel | 1 | [PreKernelBoxes/LimitUniqueness](LimitUniqueness.lean) → [PreKernel/Uniqueness](../PreKernel/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

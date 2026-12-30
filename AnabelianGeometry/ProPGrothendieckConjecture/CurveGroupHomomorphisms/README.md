@@ -16,17 +16,57 @@ One exit from this directory is [FiniteConstants](FiniteConstants.lean), importe
 
 [CurveGroupHomomorphisms/FiniteConstants](FiniteConstants.lean) → [Layers/CurvesOfType](../../ReciprocityLaw/Layers/CurvesOfType.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiniteConstants.lean](FiniteConstants.lean#L90) at line 90
+## Statement of `quo_mem`
 
-~~~lean
-theorem curveWithDoubleCoverExists_holds : CurveWithDoubleCoverExists := by
-~~~
+In this directory, [CurveGroupHomomorphisms.QuotientTower](QuotientTower.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantsQuadraticExtension.lean](ConstantsQuadraticExtension.lean#L55) at line 55
+$$
+( h : \forall f \thinspace c , \mathsf{af} \thinspace f \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace \mathsf{KK} \thinspace c ) = \mathsf{algebraMap} \thinspace k \thinspace \mathsf{KK} \thinspace c )
+$$
 
-~~~lean
-theorem relfinrank_adjoin_insert_sqrt_eq_two (t : Set Ω) {y : Ω} (h2 : y ^ 2 ∈ adjoin F t) (h1 : y ∉ adjoin F t) :
-~~~
+- $( V : \mathsf{Subgroup} \thinspace G )$
+
+- $( z : \mathsf{KK} )$
+
+The conclusion is
+
+$$
+z \in \mathsf{fx} \thinspace k \thinspace \mathsf{af} \thinspace V \leftrightarrow \forall d \in V , \mathsf{af} \thinspace d \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quo_mem
+    (h : ∀ f c, af f (algebraMap k KK c) = algebraMap k KK c)
+    (V : Subgroup G)
+    (z : KK) :
+    z ∈ fx k af V ↔ ∀ d ∈ V, af d z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["QuotientTower"]
+    m2["PlaceOrbits"]
+    m3["TowerGaloisTheory"]
+    m4["Part01"]
+    m5["LevelCompletedGroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveGroupHomomorphisms.Statements](Statements.lean) · [CurveGroupHomomorphisms.QuotientTower](QuotientTower.lean) · [CompactGroupGalois.PlaceOrbits](../../AbsoluteGrothendieckConjecture/ProfiniteSurfaceGroup/CompactGroupGalois/PlaceOrbits.lean) · [FunctionFieldTowers.TowerGaloisTheory](../FunctionFieldTowers/TowerGaloisTheory.lean) · [Assembly.Part01](Assembly/Part01.lean) · [CurveGroupHomomorphisms.LevelCompletedGroup](LevelCompletedGroup.lean)
 
 ## Subdirectories
 
@@ -96,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperbolicCurves | 13 | [CurveGroupHomomorphisms/ConstantsQuadraticExtension](ConstantsQuadraticExtension.lean) → [TripodFreeFactor/PlaceBelow](../HyperbolicCurves/PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) |
 | CurvesBelowTowers | 8 | [CurveGroupHomomorphisms/Defs](Defs.lean) → [CurvesBelowTowers/Lemmas](../CurvesBelowTowers/Lemmas.lean) |
 | LemmasTwo | 8 | [CurveGroupHomomorphisms/Lifting](Lifting.lean) → [SectionOne/Part39](../LemmasTwo/SectionOne/Part39.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

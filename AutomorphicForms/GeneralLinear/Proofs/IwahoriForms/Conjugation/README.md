@@ -16,17 +16,46 @@ One exit from this directory is [ConjugateCharacters](ConjugateCharacters.lean),
 
 [Conjugation/ConjugateCharacters](ConjugateCharacters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateCharacters.lean](ConjugateCharacters.lean#L34) at line 34
+## Statement of `main`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [Conjugation.ConjugateClass](ConjugateClass.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConjugateClass.lean](ConjugateClass.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `SatakeUniqueness`, $\mathbf{N2}$ denotes `SatakeParametersUnique`, $\mathbf{N3}$ denotes `ConjugateIsCuspForm`, $\mathbf{N4}$ denotes `ConjugateSatakeParameters`, $\mathbf{N5}$ denotes `ConjugationMapsClassToClass`.
 
-~~~lean
-theorem main : SatakeUniqueness.SatakeParametersUnique₂ → ConjugateIsCuspForm → ConjugateSatakeParameters → ConjugationMapsClassToClass := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}_{2} \to \mathbf{N3} \to \mathbf{N4} \to \mathbf{N5}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    SatakeUniqueness.SatakeParametersUnique₂ → ConjugateIsCuspForm → ConjugateSatakeParameters → ConjugationMapsClassToClass
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalarTranslation"]
+    m1["ConjugateClass"]
+    m2["Estimates"]
+    m3["Statement"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriForms.ScalarTranslation](../../../IwahoriForms/ScalarTranslation.lean) · [Conjugation.ConjugateClass](ConjugateClass.lean) · [JacquetShalikaBound.Estimates](../../../JacquetShalikaBound/Estimates.lean) · [SatakeUniqueness.Statement](../../../SatakeUniqueness/Statement.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [Conjugation/ConjugateCharacters](ConjugateCharacters.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

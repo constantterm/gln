@@ -16,17 +16,45 @@ One exit from this directory is [FormulaCopies](FormulaCopies.lean), imported by
 
 [SubspaceLattice/FormulaCopies](FormulaCopies.lean) → [Terms/PowerTransitivity](../../PiecesTheorem/Terms/PowerTransitivity.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FormulaCopies.lean](FormulaCopies.lean#L204) at line 204
+## Statement of `exists_add`
 
-~~~lean
-theorem excess_map_corner_eq (h : c.Tracks g I I') (t : c.Tracks g J J') (k : c.IsCorner π) : Stage.exc g (π.map I') J' = Stage.exc g I J := by
-~~~
+In this directory, [SubspaceLattice.AtomFamilies](AtomFamilies.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerFamilies.lean](PowerFamilies.lean#L143) at line 143
+- $( k )$
 
-~~~lean
-theorem Sub.inner_mono (m' : Mult ι) : Monotone (Sub.inner (E := E) (m := m) m') := fun _ _ h n a => iInf_mono fun _ => Submodule.comap_mono (h n a)
-~~~
+The conclusion is
+
+$$
+\exists r : \mathsf{Point} , r . \mathsf{Pos} \land r + U . e \thinspace k = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add
+    (k) :
+    ∃ r : Point, r.Pos ∧ r + U.e k = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SkodaMonomials"]
+    m1["AtomFamilies"]
+    m2["SubspaceTransfer"]
+    m3["MatrixSequence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SubspaceLattice.SkodaMonomials](SkodaMonomials.lean) · [SubspaceLattice.AtomFamilies](AtomFamilies.lean) · [SubspaceLattice.SubspaceTransfer](SubspaceTransfer.lean) · [Spans.MatrixSequence](../Spans/MatrixSequence.lean)
 
 ## Files here
 
@@ -86,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 8 | [SubspaceLattice/FormulaCopies](FormulaCopies.lean) → [Terms/PowerTransitivity](../../PiecesTheorem/Terms/PowerTransitivity.lean) |
 | DefinableSubspaces | 7 | [SubspaceLattice/SkodaMonomials](SkodaMonomials.lean) → [DefinableSubspaces/PencilConcavity](../DefinableSubspaces/PencilConcavity.lean) |
 | FibreFiltration | 5 | [SubspaceLattice/ApproximateComplements](ApproximateComplements.lean) → [FibreFiltration/Defs](../FibreFiltration/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

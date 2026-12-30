@@ -16,17 +16,53 @@ One exit from this directory is [Point](Point.lean), imported by [EveryField/Com
 
 [Core/Point](Point.lean) → [Companions/ParallelLocus](../../Companions/ParallelLocus.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Point.lean](Point.lean#L188) at line 188
+## Statement of `Near.unit`
 
-~~~lean
-theorem main [IsDomain R] [CharZero R]
-~~~
+In this directory, [Core.Tuples](Tuples.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MemberSystems.lean](MemberSystems.lean#L65) at line 65
+- $( h : \mathsf{Near} \thinspace y \thinspace c \thinspace x \thinspace a )$
 
-~~~lean
-theorem selmerMod_map (su : Surjective ((residue R').comp f)) (h : SelmerMod B t j X S₀ x θ (maximalIdeal R)) :
-~~~
+- $( \mathsf{pos} : 1 \le c )$
+
+- $( i )$
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( x \thinspace i ) \leftrightarrow \mathsf{IsUnit} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Near.unit
+    (h : Near y c x a)
+    (pos : 1 ≤ c)
+    (i) :
+    IsUnit (x i) ↔ IsUnit a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Gluing"]
+    m1["Tuples"]
+    m2["MemLp"]
+    m3["PlacesAboveP"]
+    m4["Point"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Core.Gluing](Gluing.lean) · [Core.Tuples](Tuples.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [ZetaCocycles.PlacesAboveP](../../../../SolubleLayers/ZetaCocycles/PlacesAboveP.lean) · [Core.Point](Point.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Companions | 1 | [Core/Point](Point.lean) → [Companions/ParallelLocus](../../Companions/ParallelLocus.lean) |
 | Core.lean | 1 | [Core/Point](Point.lean) → [MainConjecture/Core](../Core.lean) |
 | Finiteness | 1 | [Core/MemberSystems](MemberSystems.lean) → [Finiteness/Selmer](../Finiteness/Selmer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [Assembly/G
 
 [GaussianField/Theorem](Theorem.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L15) at line 15
+## Statement of `IsCuspidalSystemOfRank.lr`
 
-~~~lean
-theorem gauss (tw : St_twisted) (gr : St_growth) : St_moves ∧ (HalfIntegralAtInfinity ℚ ∧ HalfIntegralAtInfinity GaussianRationalField) ∧ Descent.Core :=
-~~~
+In this directory, [GaussianField.EulerProducts](EulerProducts.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFactors.lean](LocalFactors.lean#L108) at line 108
+- $( h : \mathbf{N1} \thinspace S \thinspace n \thinspace \alpha )$
 
-~~~lean
-theorem sep_at [IsGalois ℚ K] {α β : Sys K} {v : Pl K} (h0 : 0 ∉ α v + β v)
-~~~
+Here $\mathbf{N1}$ denotes `IsCuspidalSystemOfRank`.
+
+The conclusion is
+
+$$
+\forall v \notin S , \mathsf{lr} \thinspace \alpha \thinspace v = \alpha \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCuspidalSystemOfRank.lr
+    (h : IsCuspidalSystemOfRank S n α) :
+    ∀ v ∉ S, lr α v = α v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["EulerProducts"]
+    m2["Main"]
+    m3["CompletionZeros"]
+    m4["GrowthCondition"]
+    m5["LocalFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianField.Steps](Steps.lean) · [GaussianField.EulerProducts](EulerProducts.lean) · [AllRanks.Main](../../../../../GaussianModel/AllRanks/Main.lean) · [RiemannHypothesis.CompletionZeros](../../LFunctions/RiemannHypothesis/CompletionZeros.lean) · [GaussianField.GrowthCondition](GrowthCondition.lean) · [GaussianField.LocalFactors](LocalFactors.lean)
 
 ## Files here
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [GaussianField/GrowthCondition](GrowthCondition.lean) → [ConductorGrowth/Theorem](../../LFunctions/ConductorGrowth/Theorem.lean) |
 | Assembly | 1 | [GaussianField/Theorem](Theorem.lean) → [GaussianField/Unconditional](../../Assembly/GaussianField/Unconditional.lean) |
 | UnderRamanujan | 1 | [GaussianField/Descent](Descent.lean) → [UnderRamanujan/RationalAutomorphy](../UnderRamanujan/RationalAutomorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

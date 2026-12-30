@@ -16,17 +16,56 @@ One exit from this directory is [Comparison](Comparison.lean), imported by [Gene
 
 [BandIdentity/Comparison](Comparison.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Comparison.lean](Comparison.lean#L11) at line 11
+## Statement of `col_zero`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → ReductionTheory.St_right → ReductionTheory.St_trans → GodementJacquet.BandVolumeFinite → St_hpR → St_Acv → HeckeTranslatePureFormPairing → LaplaceTransformBands → R…
-~~~
+In this directory, [BandIdentity.LogDeterminant](LogDeterminant.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → ConverseTheoremPreliminaries.St_spec → ConverseTheoremPreliminaries.SimpleTypeAutomorphicCuspidal → GodementJacquet.BandVolumeFinite → SphericalBandIntegrablePairin…
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+( \mathsf{col} \thinspace l \thinspace ( 0 : \mathsf{Fin} \thinspace l \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem col_zero
+    {R : Type}
+    [CommRing R]
+    {n : ℕ}
+    (l : ℕ) :
+    (col l (0 : Fin l → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesConvergence"]
+    m1["LogDeterminant"]
+    m2["Volume"]
+    m3["FiniteSeries"]
+    m4["CosetValues"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[EigenvectorFromZeros.SeriesConvergence](../../../EigenvectorFromZeros/SeriesConvergence.lean) · [BandIdentity.LogDeterminant](LogDeterminant.lean) · [BandIdentity.Volume](Volume.lean) · [BandIdentity.FiniteSeries](FiniteSeries.lean) · [SatakeParameters.CosetValues](../../LocalZetaFunction/SatakeParameters/CosetValues.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 4 | [BandIdentity/DominatedSeries](DominatedSeries.lean) → [SphericalFunction/ScalarUnits](../../ArchimedeanConverse/SphericalFunction/ScalarUnits.lean) |
 | BandPairing | 2 | [BandIdentity/LogDeterminant](LogDeterminant.lean) → [BandPairing/EigenformPairing](../BandPairing/EigenformPairing.lean) |
 | Decay | 2 | [BandIdentity/SeriesOnBand](SeriesOnBand.lean) → [Decay/DiagonalElements](../Decay/DiagonalElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

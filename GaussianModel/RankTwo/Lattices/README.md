@@ -16,17 +16,49 @@ One exit from this directory is [NumberFieldDatum](NumberFieldDatum.lean), impor
 
 [Lattices/NumberFieldDatum](NumberFieldDatum.lean) → [Existence/Defs](../BaseField/Existence/Defs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NumberFieldDatum.lean](NumberFieldDatum.lean#L7) at line 7
+## Statement of `mem_even`
 
-~~~lean
-structure Datum where
-~~~
+In this directory, [Lattices.IntegralMatrices](IntegralMatrices.lean#L93) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanRing.lean](ArchimedeanRing.lean#L86) at line 86
+- $\lbrace \gamma \rbrace$
 
-~~~lean
-@[fun_prop] theorem continuous_exp : Continuous (ArchOf.exp (F := F)) := continuous_iff.2 fun v => (continuous_apply v).cexp
-~~~
+The conclusion is
+
+$$
+\gamma \in \mathsf{even} \leftrightarrow \exists \delta \thinspace m , \mathsf{of} \thinspace \delta \thinspace m = \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_even
+    {γ} :
+    γ ∈ even ↔ ∃ δ m, of δ m = γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adele"]
+    m1["IntegralMatrices"]
+    m2["AdelicSL2"]
+    m3["IdentityComponent"]
+    m4["RationalMatrices"]
+    m5["SlopeAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattices.Adele](Adele.lean) · [Lattices.IntegralMatrices](IntegralMatrices.lean) · [Lattices.AdelicSL2](AdelicSL2.lean) · [Lattices.IdentityComponent](IdentityComponent.lean) · [Eigenforms.RationalMatrices](../Automorphic/Eigenforms/RationalMatrices.lean) · [LeafDensity.SlopeAction](../SecondReduction/LeafDensity/SlopeAction.lean)
 
 ## Subdirectories
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Planes | 16 | [Lattices/Mertens](Mertens.lean) → [BoundedLines/BoundedLegPrimes](../Planes/BoundedLines/BoundedLegPrimes.lean) |
 | Congruence | 11 | [Lattices/Hecke](Hecke.lean) → [FibreToQuadrics/FarSide](../Congruence/FibreToQuadrics/FarSide.lean) |
 | BaseField | 6 | [Lattices/NumberFieldDatum](NumberFieldDatum.lean) → [Existence/Defs](../BaseField/Existence/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

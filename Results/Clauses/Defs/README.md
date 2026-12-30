@@ -16,17 +16,48 @@ One exit from this directory is [Lefschetz](Lefschetz.lean), imported by [Result
 
 [Defs/Lefschetz](Lefschetz.lean) → [Results/All](../../All.lean)
 
-From [Lefschetz.lean](Lefschetz.lean#L7) at line 7
+## Statement of `periodRings`
 
-~~~lean
-structure IsTestRight (f : ℝ → ℂ) : Prop where
-~~~
+In a related module on the import path, [Results.Definitions](../../Definitions.lean#L65) gives the following theorem. Section variables and instances remain in scope.
 
-From [Shtuka.lean](Shtuka.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `ArithmeticGeometry`.
 
-~~~lean
-structure IsProfile {W : Type} [TopologicalSpace W] [MeasurableSpace W] (μ : Measure W) (φ : W → ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{MainClauses} . \mathbf{N1} . \mathsf{Ring} . \mathsf{Rings} \land \mathsf{MainClauses} . \mathbf{N1} . \mathsf{Ring} . \mathsf{Functors}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem periodRings :
+    MainClauses.ArithmeticGeometry.Ring.Rings ∧ MainClauses.ArithmeticGeometry.Ring.Functors
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Definitions"]
+    m1["All"]
+    m2["Lefschetz"]
+    m3["Asymmetric<br/>Curves.Statement"]
+    m4["Example.Statement"]
+    m5["Forms.Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[Results.Definitions](../../Definitions.lean) · [Results.All](../../All.lean) · [Defs.Lefschetz](Lefschetz.lean) · [AsymmetricCurves.Statement](../../../AnabelianGeometry/CoveringTowers/Exact/AsymmetricCurves/Statement.lean) · [Example.Statement](../../../AnabelianGeometry/CoveringTowers/Exact/Example/Statement.lean) · [Forms.Statement](../../../AnabelianGeometry/CoveringTowers/Exact/Forms/Statement.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | All.lean | 3 | [Defs/Lefschetz](Lefschetz.lean) → [Results/All](../../All.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

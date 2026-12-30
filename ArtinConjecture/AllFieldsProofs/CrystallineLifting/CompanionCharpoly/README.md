@@ -16,17 +16,50 @@ One exit from this directory is [CompanionMatrix](CompanionMatrix.lean), importe
 
 [CompanionCharpoly/CompanionMatrix](CompanionMatrix.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompanionMatrix.lean](CompanionMatrix.lean#L10) at line 10
+## Statement of `pow_inv_zpow`
 
-~~~lean
-theorem comp_charpoly {n : ℕ} (a d : Fin (n + 1) → K) (hd : ∀ i, d i ≠ 0) :
-~~~
+In this directory, [CompanionCharpoly.CyclotomicTwist](CyclotomicTwist.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicTwist.lean](CyclotomicTwist.lean#L23) at line 23
+- $( f : \mathbb{N} )$
 
-~~~lean
-theorem frobeniusMatrix_cyclotomicTwist {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {V : LRep p n} (k : ℤ) {f : ℕ}
-~~~
+- $( k : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+( ( ( p : \mathsf{Qp} \thinspace p )^{f} )^{-1} )^{k} = ( p : \mathsf{Qp} \thinspace p )^{( - ( ( f : \mathbb{Z} ) \cdot k ) )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_inv_zpow
+    (f : ℕ)
+    (k : ℤ) :
+    (((p : Qp p) ^ f)⁻¹) ^ k = (p : Qp p) ^ (-((f : ℤ) * k))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["CyclotomicTwist"]
+    m2["BreuilKisin<br/>CrystallineLattices"]
+    m3["Statement"]
+    m4["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [CompanionCharpoly.CyclotomicTwist](CyclotomicTwist.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [CrystallineFrobenius.Statement](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineFrobenius/Statement.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [CompanionCharpoly/CompanionMatrix](CompanionMatrix.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [FlatOffDiscriminant](FlatOffDiscriminant.lean),
 
 [NumberedRoots/FlatOffDiscriminant](FlatOffDiscriminant.lean) → [Propagation/Standard](../../MainConjecture/Propagation/Standard.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlatOffDiscriminant.lean](FlatOffDiscriminant.lean#L71) at line 71
+## Statement of `ps_dec`
 
-~~~lean
-theorem flat (dp : S.IsDeep) {O : Type} [CommRing O] [IsCoef p O] (δ : ArtinAllFields.Pt O (S.Tor (n + 1)) (OO ν.Λ)) (hδ : ∀ i a, δ (of O (S.emb i a)) = Fr.const _ (ν.y.δ i a).1) :
-~~~
+In this directory, [NumberedRoots.Algebra](Algebra.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StageComplex.lean](StageComplex.lean#L114) at line 114
+- $( f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace W )$
 
-~~~lean
-theorem exists_homotopyEquivalence_ord_ocx (un : IsUnit (f (Sh.lim _ ν.y.st.disc))) :
-~~~
+The conclusion is
+
+$$
+\exists c , \forall I : \mathsf{Ideal} \thinspace ( \mathsf{MvPowerSeries} \thinspace \sigma \thinspace W ) , ( \forall k , . X \thinspace k \in I ) \to f - . C \thinspace c \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ps_dec
+    (f : MvPowerSeries σ W) :
+    ∃ c, ∀ I : Ideal (MvPowerSeries σ W), (∀ k, .X k ∈ I) → f - .C c ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularLocalRings"]
+    m1["Algebra"]
+    m2["FramePolydisc"]
+    m3["Stalk"]
+    m4["Numbering"]
+    m5["PolydiscFlat"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RigidSpaces.RegularLocalRings](../../../RigidSpaces/RegularLocalRings.lean) · [NumberedRoots.Algebra](Algebra.lean) · [Complexes.FramePolydisc](../Complexes/FramePolydisc.lean) · [RigidSpaces.Stalk](../../../RigidSpaces/Stalk.lean) · [NumberedRoots.Numbering](Numbering.lean) · [NumberedRoots.PolydiscFlat](PolydiscFlat.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockStep | 2 | [NumberedRoots/StageComplex](StageComplex.lean) → [SimpleZeros/NormVanishing](../../BlockStep/SimpleZeros/NormVanishing.lean) |
 | Compressions | 2 | [NumberedRoots/Numbering](Numbering.lean) → [Theta/ConePoints](../../Compressions/LinkedModules/RigidFaces/Theta/ConePoints.lean) |
 | MainConjecture | 2 | [NumberedRoots/FlatOffDiscriminant](FlatOffDiscriminant.lean) → [Propagation/Standard](../../MainConjecture/Propagation/Standard.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

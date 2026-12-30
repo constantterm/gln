@@ -16,17 +16,45 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Ze
 
 [PowersOfCurve/RiemannRoch](RiemannRoch.lean) → [Koszul/ConfigurationComplex](../Koszul/ConfigurationComplex.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L225) at line 225
+## Statement of `le_space_zero`
 
-~~~lean
-theorem Curves.val_space (hE : Edges Q β E) (χ : Euler Q E) (h : Ample Q β 0 0 s P 0) :
-~~~
+In this directory, [PowersOfCurve.RiemannRoch](RiemannRoch.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L183) at line 183
+- $\lbrace X : G . \mathsf{Sub} \rbrace$
 
-~~~lean
-theorem Curves.sections_jets_le (hE : Edges Q β E) (χ : Euler Q E) (h : Ample Q β A B s P D) (hj : j ∈ s) (he : #s * B < e)
-~~~
+The conclusion is
+
+$$
+X \le C . \mathsf{space} \thinspace E \thinspace s \thinspace 0 \thinspace 0 \leftrightarrow \forall i \in s , \forall l \in s , X \le C . \mathsf{link} \thinspace i \thinspace l \thinspace ( E \thinspace i \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_space_zero
+    {X : G.Sub} :
+    X ≤ C.space E s 0 0 ↔ ∀ i ∈ s, ∀ l ∈ s, X ≤ C.link i l (E i l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets"]
+    m1["RiemannRoch"]
+    m2["Tensor"]
+    m3["ConfigurationComplex"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowersOfCurve.Jets](Jets.lean) · [PowersOfCurve.RiemannRoch](RiemannRoch.lean) · [Slope.Tensor](../../Ground/Slope/Tensor.lean) · [Koszul.ConfigurationComplex](../Koszul/ConfigurationComplex.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Koszul | 1 | [PowersOfCurve/RiemannRoch](RiemannRoch.lean) → [Koszul/ConfigurationComplex](../Koszul/ConfigurationComplex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

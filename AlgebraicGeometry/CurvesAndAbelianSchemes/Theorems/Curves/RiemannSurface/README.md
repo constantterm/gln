@@ -16,17 +16,49 @@ One exit from this directory is [FiniteLocalParameterCover](FiniteLocalParameter
 
 [RiemannSurface/FiniteLocalParameterCover](FiniteLocalParameterCover.lean) → [ComplexUniformization/JacobianSequentialCompactness](../../AbelianVarieties/ComplexUniformization/JacobianSequentialCompactness.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteLocalParameterCover.lean](FiniteLocalParameterCover.lean#L868) at line 868
+## Statement of `val_le_one_iff`
 
-~~~lean
-theorem AlgebraicCurve.Place.exists_finset_forall_exists_localParam_eq_complex
-~~~
+In this directory, [RiemannSurface.LocalParameter](LocalParameter.lean#L1358) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalParameter.lean](LocalParameter.lean#L1667) at line 1667
+- $( f : F )$
 
-~~~lean
-theorem AlgebraicCurve.Place.exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex
-~~~
+The conclusion is
+
+$$
+D . \mathsf{val} \thinspace \mathsf{hz} \thinspace f \le 1 \leftrightarrow 0 \le D . n \thinspace z \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_le_one_iff
+    (f : F) :
+    D.val hz f ≤ 1 ↔ 0 ≤ D.n z f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["LocalParameter"]
+    m2["IsCurveOver"]
+    m3["OpenCommand"]
+    m4["ChartedSpace"]
+    m5["JacobianSequential<br/>Compactness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [RiemannSurface.LocalParameter](LocalParameter.lean) · [AlgebraicCurve.IsCurveOver](../../../Definitions/AlgebraicCurve/IsCurveOver.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [RiemannSurface.ChartedSpace](ChartedSpace.lean) · [ComplexUniformization.JacobianSequentialCompactness](../../AbelianVarieties/ComplexUniformization/JacobianSequentialCompactness.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 3 | [RiemannSurface/FiniteLocalParameterCover](FiniteLocalParameterCover.lean) → [ComplexUniformization/JacobianSequentialCompactness](../../AbelianVarieties/ComplexUniformization/JacobianSequentialCompactness.lean) |
 | CurveModel | 1 | [RiemannSurface/OpenPreimageEmptyOrCofinite](OpenPreimageEmptyOrCofinite.lean) → [CurveModel/MorphismOfHolomorphicMap](../CurveModel/MorphismOfHolomorphicMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

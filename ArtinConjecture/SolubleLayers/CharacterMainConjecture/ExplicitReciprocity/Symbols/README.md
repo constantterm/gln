@@ -16,17 +16,50 @@ One exit from this directory is [TransformationLaw](TransformationLaw.lean), imp
 
 [Symbols/TransformationLaw](TransformationLaw.lean) → [Families/Hartogs](../Families/Hartogs.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TransformationLaw.lean](TransformationLaw.lean#L73) at line 73
+## Statement of `exists_exponent_eq_add_of_le`
 
-~~~lean
-theorem IsAdic.pull_tmul (h : D.IsAdic E φ) (h' : D'.IsAdic E' φ') (α : M p ι) (β : M p κ) :
-~~~
+In this directory, [Symbols.BanachSpace](BanachSpace.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WiebeDescent.lean](WiebeDescent.lean#L92) at line 92
+- $\lbrace a \thinspace b : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem descend {B K : Type} [Finite B] [Fintype K] (m : K → B → R) (y : B → R) (r : R) (hr : r.1 ≠ 0)
-~~~
+- $( h : a \le b )$
+
+Here $\mathbf{N1}$ denotes `PInvertedNaturals`.
+
+The conclusion is
+
+$$
+\exists c , b = c + a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exponent_eq_add_of_le
+    {a b : PInvertedNaturals p}
+    (h : a ≤ b) :
+    ∃ c, b = c + a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polydiscs.Defs"]
+    m1["BanachSpace"]
+    m2["ModuleStructure"]
+    m3["StandardCover.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Polydiscs.Defs](../Polydiscs/Defs.lean) · [Symbols.BanachSpace](BanachSpace.lean) · [Symbols.ModuleStructure](ModuleStructure.lean) · [StandardCover.Defs](../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/StandardCover/Defs.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Division | 1 | [Symbols/TransformationLaw](TransformationLaw.lean) → [Division/Remainder](../Division/Remainder.lean) |
 | Families | 1 | [Symbols/TransformationLaw](TransformationLaw.lean) → [Families/Hartogs](../Families/Hartogs.lean) |
 | LinearMethod | 1 | [Symbols/TransformationLaw](TransformationLaw.lean) → [LocalModel/ActionPolydisc](../../../LinearMethod/LocalModel/ActionPolydisc.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

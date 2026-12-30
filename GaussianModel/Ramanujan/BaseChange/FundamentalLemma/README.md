@@ -16,17 +16,47 @@ One exit from this directory is [StepFunctions](StepFunctions.lean), imported by
 
 [FundamentalLemma/StepFunctions](StepFunctions.lean) → [SteinbergConverseBounds/SecondSupremumPart02](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/SecondSupremumPart02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepFunctions.lean](StepFunctions.lean#L149) at line 149
+## Statement of `rise_eq_zero`
 
-~~~lean
-theorem Step.sharp (h : Step f) (ne : t ≠ 0) (z : ∀ p, ‖t‖ < ‖p‖ → hat ψ f p = 0) (l : ∀ a, f a ≠ 0 → ‖t * a‖ ≤ 1) (m : ‖t * a‖ ≤ 1) :
-~~~
+In this directory, [FundamentalLemma.LatticeMobiusInversion](LatticeMobiusInversion.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( e : \mathsf{HasDegree} \thinspace d \thinspace h )$
 
-~~~lean
-theorem orbital_hecke (s : SelfDual ψ) (l : ‖c‖ ≤ 1) (u : ‖1 + 4 * c‖ = 1) (ne : ∀ i, t i ≠ 0)
-~~~
+The conclusion is
+
+$$
+( \forall B \in \mathsf{above} \thinspace d \thinspace A , f \thinspace B = 0 ) \to \mathsf{rise} \thinspace h \thinspace f \thinspace A = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rise_eq_zero
+    (e : HasDegree d h) :
+    (∀ B ∈ above d A, f B = 0) → rise h f A = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperators"]
+    m1["LatticeMobiusInversion"]
+    m2["CyclicLatticeQuotients"]
+    m3["DualLattice"]
+    m4["OrbitalIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.HeckeOperators](../HeckeOperators.lean) · [FundamentalLemma.LatticeMobiusInversion](LatticeMobiusInversion.lean) · [Primitive.CyclicLatticeQuotients](../../Primitive/CyclicLatticeQuotients.lean) · [Primitive.DualLattice](../../Primitive/DualLattice.lean) · [FundamentalLemma.OrbitalIntegrals](OrbitalIntegrals.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KuznetsovComparison | 2 | [FundamentalLemma/Main](Main.lean) → [KuznetsovComparison/ChangeOfAlgebra](../KuznetsovComparison/ChangeOfAlgebra.lean) |
 | AutomorphicForms | 1 | [FundamentalLemma/StepFunctions](StepFunctions.lean) → [SteinbergConverseBounds/SecondSupremumPart02](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergConverseBounds/SecondSupremumPart02.lean) |
 | QuadraticField | 1 | [FundamentalLemma/Defs](Defs.lean) → [QuadraticField/InertPrime](../QuadraticField/InertPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Picard/Nets/Inte
 
 [Koszul/Main](Main.lean) → [Nets/IntegralOperators](../IntegralOperators.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `times_mem_sections`
 
-~~~lean
-theorem koszul {j : Cocycle σ P Γ} (keeps : j.Keeps ρ) : (∀ S, f S ∈ L.T (j * μ.cocycle (v + #S * w)) (ρ * μ.weight (v + #S * w))) →
-~~~
+In this directory, [Koszul.Action](Action.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Action.lean](Action.lean#L66) at line 66
+- $( m : s \in L . \mathsf{sections} \thinspace j )$
 
-~~~lean
-theorem times_mem_T (k : IsWeight (ρ * ν.weight w)) : s ∈ L.T (j * ν.cocycle w) (ρ * ν.weight w) → L.times f s ∈ L.T (j * μ.cocycle w) (ρ * μ.weight w) :=
-~~~
+The conclusion is
+
+$$
+L . \mathsf{times} \thinspace f \thinspace s \in L . \mathsf{sections} \thinspace j^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem times_mem_sections
+    (m : s ∈ L.sections j) :
+    L.times f s ∈ L.sections j'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multiplication"]
+    m1["Action"]
+    m2["Main"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Koszul.Multiplication](Multiplication.lean) · [Koszul.Action](Action.lean) · [Koszul.Main](Main.lean) · [Factors.Basic](../Stars/Factors/Basic.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralOperators.lean | 1 | [Koszul/Main](Main.lean) → [Nets/IntegralOperators](../IntegralOperators.lean) |
 | Limit | 1 | [Koszul/Main](Main.lean) → [Limit/ThinLayers](../Limit/ThinLayers.lean) |
 | Sections | 1 | [Koszul/SingleLeaf](SingleLeaf.lean) → [Sections/LocalGeneration](../Sections/LocalGeneration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SplitPlaceSequence](SplitPlaceSequence.lean), i
 
 [UnitaryComparison/SplitPlaceSequence](SplitPlaceSequence.lean) → [ConjugateSelfDual/FrobeniusElements](../../GaloisRepresentations/ConjugateSelfDual/FrobeniusElements.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitPlaceSequence.lean](SplitPlaceSequence.lean#L121) at line 121
+## Statement of `rinv`
 
-~~~lean
-theorem tSeq (hS : SphericalVectorMultiplicityOne) : SplitPlaceSequenceHolds := by
-~~~
+In this directory, [UnitaryComparison.Statement](Statement.lean#L185) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L605) at line 605
+- $\lbrace y : X \rbrace$
 
-~~~lean
-theorem tTest : TestFunctionPropertiesHold := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sf _ _ =>
-~~~
+- $( \mathsf{hy} : \forall u \in U , \rho \thinspace u \thinspace y = y )$
+
+The conclusion is
+
+$$
+\forall x , \forall u \in U , \rho \thinspace ( x \cdot u ) \thinspace y = \rho \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rinv
+    {y : X}
+    (hy : ∀ u ∈ U, ρ u y = y) :
+    ∀ x, ∀ u ∈ U, ρ (x * u) y = ρ x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Statement"]
+    m2["HighestWeightVectors"]
+    m3["KernelTraces"]
+    m4["SplitPlaceSequence"]
+    m5["CuspidalDecay"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryComparison.Defs](Defs.lean) · [UnitaryComparison.Statement](Statement.lean) · [UnitaryComparison.HighestWeightVectors](HighestWeightVectors.lean) · [UnitaryComparison.KernelTraces](KernelTraces.lean) · [UnitaryComparison.SplitPlaceSequence](SplitPlaceSequence.lean) · [UnitaryComparison.CuspidalDecay](CuspidalDecay.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 4 | [UnitaryComparison/FiniteLevels](FiniteLevels.lean) → [LocalLanglandsRankOne/OneDimensionalAlgebra](../../PadicGroups/LocalLanglandsRankOne/OneDimensionalAlgebra.lean) |
 | Statements | 4 | [UnitaryComparison/Defs](Defs.lean) → [UnitaryShimura/HeckePolynomials](../../Statements/UnitaryShimura/HeckePolynomials.lean) |
 | LFunctions | 3 | [UnitaryComparison/SplitPlaceSequence](SplitPlaceSequence.lean) → [UnitaryConverse/TrivialDatum](../../LFunctions/UnitaryConverse/TrivialDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

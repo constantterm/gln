@@ -16,17 +16,46 @@ One exit from this directory is [Examples](Examples.lean), imported by [AllField
 
 [Ramification/Examples](Examples.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Examples.lean](Examples.lean#L123) at line 123
+## Statement of `statement_iff_withIndices`
 
-~~~lean
-theorem cyclotomic_example : ∃ (K : Type) (_ : Field K) (_ : NumberField K)
-~~~
+In this directory, [Ramification.RamificationIndices](RamificationIndices.lean#L117) gives the following theorem. Section variables and instances remain in scope.
 
-From [RamificationIndices.lean](RamificationIndices.lean#L145) at line 145
+Here $\mathbf{N1}$ denotes `WeightZeroImpliesFiniteImage`.
 
-~~~lean
-theorem unramified_fontaine_mazur_padic (h : WeightZeroImpliesFiniteImage)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \leftrightarrow \mathsf{WithIndices}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem statement_iff_withIndices :
+    WeightZeroImpliesFiniteImage ↔ WithIndices
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Inertia"]
+    m1["RamificationIndices"]
+    m2["Frobenius"]
+    m3["EulerFactors.Examples"]
+    m4["Ramification.Examples"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ramification.Inertia](Inertia.lean) · [Ramification.RamificationIndices](RamificationIndices.lean) · [EulerFactors.Frobenius](../EulerFactors/Frobenius.lean) · [EulerFactors.Examples](../EulerFactors/Examples.lean) · [Ramification.Examples](Examples.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EulerFactors | 2 | [Ramification/Examples](Examples.lean) → [EulerFactors/Examples](../EulerFactors/Examples.lean) |
 | Results | 1 | [Ramification/Examples](Examples.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

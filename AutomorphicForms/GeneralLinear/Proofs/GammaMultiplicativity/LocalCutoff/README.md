@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LocalCutoff/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `sup_one`
 
-~~~lean
-theorem main : St_w0 → IndicatorMeanNeZero → ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_dif → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → ReductionTheory.St_mat …
-~~~
+In this directory, [LocalCutoff.Superdiagonal](Superdiagonal.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantNearOne.lean](DeterminantNearOne.lean#L36) at line 36
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem det_near (Bs : AdeleComponentProperties k) (X : Matrix (Fin n) (Fin n) (v.adicCompletion k)) {r : ℝ} (r0 : 0 ≤ r) (r1 : r ≤ 1) (h : ∀ a b, ‖(X - 1) a b‖ ≤ r) : ‖X.det - 1‖ ≤ r := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( p \thinspace n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{sup} \thinspace p \thinspace ( 1 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sup_one
+    {R : Type}
+    [CommRing R]
+    (p n : ℕ) :
+    sup p (1 : GL (Fin n) R) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDecomposition"]
+    m1["Superdiagonal"]
+    m2["LogDeterminant"]
+    m3["Support"]
+    m4["CongruenceConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LocalCutoff.BlockDecomposition](BlockDecomposition.lean) · [LocalCutoff.Superdiagonal](Superdiagonal.lean) · [BandIdentity.LogDeterminant](../../EigenvectorFromZeros/BandIdentity/LogDeterminant.lean) · [LocalCutoff.Support](Support.lean) · [Translates.CongruenceConjugation](../Translates/CongruenceConjugation.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelCuts | 1 | [LocalCutoff/DeterminantNearOne](DeterminantNearOne.lean) → [LevelCuts/AdditiveCharacterIntegers](../../LevelCuts/AdditiveCharacterIntegers.lean) |
 | LevelFunctionalEquation | 1 | [LocalCutoff/DeterminantNearOne](DeterminantNearOne.lean) → [LevelFunctionalEquation/TwistCoefficients](../../LevelFunctionalEquation/TwistCoefficients.lean) |
 | LocalZetaFunction | 1 | [LocalCutoff/DeterminantNearOne](DeterminantNearOne.lean) → [RayIntegrals/DomainDecomposition](../../LocalZetaFunction/RayIntegrals/DomainDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

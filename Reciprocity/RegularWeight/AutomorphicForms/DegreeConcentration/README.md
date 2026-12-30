@@ -16,17 +16,49 @@ One exit from this directory is [SplitComponents](SplitComponents.lean), importe
 
 [DegreeConcentration/SplitComponents](SplitComponents.lean) → [QuasiSplitUnitary/AdelicEmbedding](../QuasiSplitUnitary/AdelicEmbedding.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SplitComponents.lean](SplitComponents.lean#L199) at line 199
+## Statement of `lift_sub`
 
-~~~lean
-theorem mem_inert {J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w))} {S : Finset (Pl E)} (hJ : ∀ t ∉ S, J t = SymplecticTransfer.IntegralGLSubgroup t (Fin (2 * Rank.r)))
-~~~
+In this directory, [DegreeConcentration.SplitComponents](SplitComponents.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EigensystemUniqueness.lean](EigensystemUniqueness.lean#L278) at line 278
+- $( a \thinspace b : \mathsf{MonoidAlgebra} \thinspace \mathbb{C} \thinspace ( \mathsf{UUa} \thinspace E ) )$
 
-~~~lean
-theorem shrunkLevelAction_holds : CharZeroLiftStatements.ShrunkLevelAction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{lift} \thinspace u \thinspace ( a - b ) = \mathsf{lift} \thinspace u \thinspace a - \mathsf{lift} \thinspace u \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lift_sub
+    (a b : MonoidAlgebra ℂ (UUa E)) :
+    lift u (a - b) = lift u a - lift u b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Supercuspidality"]
+    m1["SplitComponents"]
+    m2["SplitPairComponents"]
+    m3["EigensystemUniqueness"]
+    m4["AdelicEmbedding"]
+    m5["IwahoriLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalTypes.Supercuspidality](../../PadicGroups/SupercuspidalTypes/Supercuspidality.lean) · [DegreeConcentration.SplitComponents](SplitComponents.lean) · [CohomologyU22.SplitPairComponents](../../../../Functoriality/SmallRank/AutomorphicForms/CohomologyU22/SplitPairComponents.lean) · [DegreeConcentration.EigensystemUniqueness](EigensystemUniqueness.lean) · [QuasiSplitUnitary.AdelicEmbedding](../QuasiSplitUnitary/AdelicEmbedding.lean) · [BoundaryAnnihilator.IwahoriLevel](../BoundaryAnnihilator/IwahoriLevel.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacteristicZeroLift | 4 | [DegreeConcentration/EigensystemUniqueness](EigensystemUniqueness.lean) → [CharacteristicZeroLift/Main](../CharacteristicZeroLift/Main.lean) |
 | BoundaryCohomology | 3 | [DegreeConcentration/SplitComponents](SplitComponents.lean) → [BoundaryCohomology/InteriorWeights](../BoundaryCohomology/InteriorWeights.lean) |
 | Eigensystems | 2 | [DegreeConcentration/EigensystemUniqueness](EigensystemUniqueness.lean) → [Eigensystems/OperatorSupport](../Eigensystems/OperatorSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

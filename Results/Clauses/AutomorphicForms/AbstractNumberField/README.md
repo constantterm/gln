@@ -16,17 +16,61 @@ One exit from this directory is [BaseChangeInduction](BaseChangeInduction.lean),
 
 [AbstractNumberField/BaseChangeInduction](BaseChangeInduction.lean) → [ReciprocityModels/ArtinRepresentations](../../NumberFields/ReciprocityModels/ArtinRepresentations.lean) → [ReciprocityModels/Main](../../NumberFields/ReciprocityModels/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [BaseChangeInduction.lean](BaseChangeInduction.lean#L92) at line 92
+## Statement of `ind_of`
 
-~~~lean
-theorem s_transfer : St_transfer := fun H P => by
-~~~
+In this directory, [AbstractNumberField.BaseChangeInduction](BaseChangeInduction.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L30) at line 30
+- $\lbrace \varphi : \mathsf{Fam} \thinspace F \thinspace l \rbrace$
 
-~~~lean
-structure OneRepresentation (h : 0 < n) (π : Cusp k (Fin n)) (ρ : Rep F n) : Prop where
-~~~
+- $\lbrace \psi : \mathsf{Fam} \thinspace K \thinspace n \rbrace$
+
+- $( a : \mathsf{Has} \thinspace s \thinspace \varphi \thinspace A )$
+
+- $( b : \mathsf{Has} \thinspace \sigma \thinspace \psi \thinspace B )$
+
+- $( r : \mathsf{IsInduction} \thinspace h \thinspace B \thinspace A )$
+
+The conclusion is
+
+$$
+\psi . \mathsf{Ind} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_of
+    {φ : Fam F l}
+    {ψ : Fam K n}
+    (a : Has s φ A)
+    (b : Has σ ψ B)
+    (r : IsInduction h B A) :
+    ψ.Ind φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["BaseChangeInduction"]
+    m2["FinitePlaces"]
+    m3["Steps"]
+    m4["ArtinRepresentations"]
+    m5["HodgeTateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.Existence](../Transfer/Existence.lean) · [AbstractNumberField.BaseChangeInduction](BaseChangeInduction.lean) · [Transfer.FinitePlaces](../Transfer/FinitePlaces.lean) · [ReciprocityModels.Steps](../../NumberFields/ReciprocityModels/Steps.lean) · [ReciprocityModels.ArtinRepresentations](../../NumberFields/ReciprocityModels/ArtinRepresentations.lean) · [WeilDeligne.HodgeTateWeights](../../../AllFields/WeilDeligne/HodgeTateWeights.lean)
 
 ## Files here
 
@@ -57,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 6 | [AbstractNumberField/BaseChangeInduction](BaseChangeInduction.lean) → [WeilDeligne/HodgeTateWeights](../../../AllFields/WeilDeligne/HodgeTateWeights.lean) |
 | NumberFields | 4 | [AbstractNumberField/BaseChangeInduction](BaseChangeInduction.lean) → [ReciprocityModels/AdicReciprocity](../../NumberFields/ReciprocityModels/AdicReciprocity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Spherical](Spherical.lean), imported by [Arthur
 
 [Satake/Spherical](Spherical.lean) → [TraceBound/Main](../TraceBound/Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spherical.lean](Spherical.lean#L28) at line 28
+## Statement of `exists_div`
 
-~~~lean
-theorem Cuts.trace_inv {V : DualRep C m} {P l} {D : List C.Node} {x : Mat D D} (cuts : Cuts l x V P) (h : G.InSpectrum v g) :
-~~~
+In this directory, [Satake.EquivariantCohomology](EquivariantCohomology.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( a : \mathsf{Frac} \thinspace \iota )$
 
-~~~lean
-theorem exists_tuned [Nonempty ι] : ∃ (m : Type) (_ : Fintype m) (_ : DecidableEq m) (V : DualRep C m) (σ : Equiv.Perm m),
-~~~
+The conclusion is
+
+$$
+\exists n \thinspace d , d \ne 0 \land a = \mathsf{frac} \thinspace n / \mathsf{frac} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_div
+    (a : Frac ι) :
+    ∃ n d, d ≠ 0 ∧ a = frac n / frac d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineWeylGroup"]
+    m1["EquivariantCohomology"]
+    m2["WordLattice"]
+    m3["PrimeRoots"]
+    m4["Multiplicity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChevalleyGroup.AffineWeylGroup](../ChevalleyGroup/AffineWeylGroup.lean) · [Satake.EquivariantCohomology](EquivariantCohomology.lean) · [Satake.WordLattice](WordLattice.lean) · [Satake.PrimeRoots](PrimeRoots.lean) · [BottSamelson.Multiplicity](../BottSamelson/Multiplicity.lean)
 
 ## Files here
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceBound | 6 | [Satake/Main](Main.lean) → [TraceBound/Main](../TraceBound/Main.lean) |
 | Trace | 5 | [Satake/Composition](Composition.lean) → [Trace/GalleryMaps](../Trace/GalleryMaps.lean) |
 | BottSamelson | 2 | [Satake/DivisorDuality](DivisorDuality.lean) → [BottSamelson/CoordinateSubspaceClasses](../BottSamelson/CoordinateSubspaceClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

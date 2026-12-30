@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [EulerCycles/In
 
 [Eigenvalues/Basic](Basic.lean) → [Interpolation/TameWildComponents](../../../../AllFields/EveryField/Operators/EulerCycles/Interpolation/TameWildComponents.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L152) at line 152
+## Statement of `mem_bd`
 
-~~~lean
-theorem isVec_t (hΦ : ∀ v, IsCc (Φ v)) (h : IsCor (X.level 𝒱 hU ϰ) (X.level 𝒱 hU ϰ) (X.cor 𝒱 ϰ Φ)) :
-~~~
+In this directory, [Eigenvalues.DirichletSeries](DirichletSeries.lean#L185) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Trace.lean](Trace.lean#L127) at line 127
+- $\lbrace L : \mathsf{Level} \thinspace K \thinspace N \thinspace R \thinspace \delta \rbrace$
 
-~~~lean
-theorem norm_iso {A B : Type} [NormedField A] [NormedField B] {e : A ≃+* B} (h : IsHomeomorph e) (x) : (‖e x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧ (‖e x‖ = 1 ↔ ‖x‖ = 1) := by
-~~~
+- $\lbrace a \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{bd} \thinspace L \leftrightarrow \mathsf{Exact} \thinspace L . \mathsf{IsCo} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_bd
+    {L : Level K N R δ}
+    {a} :
+    a ∈ bd L ↔ Exact L.IsCo a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["DirichletSeries"]
+    m2["PeriodFactor"]
+    m3["EulerLFunction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Eigenvalues.Basic](Basic.lean) · [Eigenvalues.DirichletSeries](DirichletSeries.lean) · [Eigenvalues.PeriodFactor](PeriodFactor.lean) · [Eigenvalues.EulerLFunction](EulerLFunction.lean) · [Eigenvalues.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenvalues.lean | 2 | [Eigenvalues/EulerLFunction](EulerLFunction.lean) → [ZetaOperator/Eigenvalues](../Eigenvalues.lean) |
 | Families | 2 | [Eigenvalues/SmallLevel](SmallLevel.lean) → [Summands/CoefficientLattice](../../Families/Summands/CoefficientLattice.lean) |
 | SingleForm | 1 | [Eigenvalues/Basic](Basic.lean) → [SingleForm/BoundaryVector](../SingleForm/BoundaryVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

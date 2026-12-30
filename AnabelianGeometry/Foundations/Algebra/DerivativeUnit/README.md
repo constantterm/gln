@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Dw
 
 [DerivativeUnit/Main](Main.lean) → [DworkTrace/Main](../../RigidGeometry/DworkTrace/Main.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `derivativeUnit_holds`
 
-~~~lean
-theorem derivativeUnit_holds : TeichmullerLiftProperties.DerUnit := by
-~~~
+In this directory, [DerivativeUnit.Main](Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [ReductionMap.lean](ReductionMap.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `TeichmullerLiftProperties`.
 
-~~~lean
-theorem exists_eq_mul_of_awayReduceAevalHom_eq_zero (πk : R →+* k) (yL : L) (hy : Transcendental k yL) (E : R[X]) (hE : E.Monic)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{DerUnit}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivativeUnit_holds :
+    TeichmullerLiftProperties.DerUnit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["DerivativeUnit.Main"]
+    m2["ReductionMap"]
+    m3["UnitCriterion"]
+    m4["DworkTrace.Main"]
+    m5["AllLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DerivativeUnit.LinearIndependence](LinearIndependence.lean) · [DerivativeUnit.Main](Main.lean) · [DerivativeUnit.ReductionMap](ReductionMap.lean) · [DerivativeUnit.UnitCriterion](UnitCriterion.lean) · [DworkTrace.Main](../../RigidGeometry/DworkTrace/Main.lean) · [FrobeniusModels.AllLevels](../../Assembly/FrobeniusModels/AllLevels.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [DerivativeUnit/Main](Main.lean) → [FrobeniusModels/AllLevels](../../Assembly/FrobeniusModels/AllLevels.lean) |
 | FormalGeometry | 1 | [DerivativeUnit/Main](Main.lean) → [WittLiftAxioms/Main](../../FormalGeometry/WittLiftAxioms/Main.lean) |
 | RigidGeometry | 1 | [DerivativeUnit/Main](Main.lean) → [DworkTrace/Main](../../RigidGeometry/DworkTrace/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

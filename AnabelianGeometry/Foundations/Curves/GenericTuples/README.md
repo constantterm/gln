@@ -16,17 +16,76 @@ One exit from this directory is [GenericDimension](GenericDimension.lean), impor
 
 [GenericTuples/GenericDimension](GenericDimension.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericDimension.lean](GenericDimension.lean#L12) at line 12
+## Statement of `exists_eq_of_tupleDivisor_pos`
 
-~~~lean
-theorem genericDimension_of (hXt : PlaceDivisorEleventhStatement) (hJ8 : J8) (hJR : CurveWithFormFifthStatement) (hJ8L : J8L) (hAv : PlaceDivisorSixthStatement) (hPv : PlaceDivisorSecondStatement) : J6c…
-~~~
+In this directory, [GenericTuples.PointMultiplicity](PointMultiplicity.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L21) at line 21
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genericTuples_of (hGn : PlaceDivisorTowerClause) (hPv : PlaceDivisorSecondStatement) (hAc : PlaceDivisorThirdStatement) (hGv : GenericValuesStatement) (hPc : GaloisActionFirstClause) (hAv : Plac…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+$$
+( P : \mathsf{Fin} \thinspace C . g \to C . \mathsf{CurvePlace}_{2} )
+$$
+
+$$
+( W : C . \mathsf{CurvePlace}_{2} )
+$$
+
+$$
+( h : 0 \lt C . \mathbf{N1}_{2} \thinspace P \thinspace W )
+$$
+
+Here $\mathbf{N1}$ denotes `PlaceSumDivisor`.
+
+The conclusion is
+
+$$
+\exists i , P \thinspace i = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_of_tupleDivisor_pos
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    (P : Fin C.g → C.CurvePlace₂)
+    (W : C.CurvePlace₂)
+    (h : 0 < C.PlaceSumDivisor₂ P W) :
+    ∃ i, P i = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndependentValues"]
+    m1["PointMultiplicity"]
+    m2["GenericClassOfTuple"]
+    m3["TupleOfGenericClass"]
+    m4["GenericRepresentative"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GenericTuples.IndependentValues](IndependentValues.lean) · [GenericTuples.PointMultiplicity](PointMultiplicity.lean) · [GenericTuples.GenericClassOfTuple](GenericClassOfTuple.lean) · [GenericTuples.TupleOfGenericClass](TupleOfGenericClass.lean) · [ClassRepresentatives.GenericRepresentative](../ClassRepresentatives/GenericRepresentative.lean)
 
 ## Files here
 
@@ -75,5 +134,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [GenericTuples/AlgebraicSubfield](AlgebraicSubfield.lean) → [LinearDisjointness/DualFunctional](../../FieldTheory/LinearDisjointness/DualFunctional.lean) |
 | MovingMultiples | 2 | [GenericTuples/AlgebraicCompositum](AlgebraicCompositum.lean) → [MovingMultiples/Part01](../MovingMultiples/Part01.lean) |
 | PlaceSpecialization | 2 | [GenericTuples/FiniteTranscendence](FiniteTranscendence.lean) → [PlaceSpecialization/GenericPointConjugacy](../PlaceSpecialization/GenericPointConjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Statements](Statements.lean), imported by [Towe
 
 [Persistence/Statements](Statements.lean) → [Persistence/Statements](../../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Persistence/Statements.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L395) at line 395
+## Statement of `semidirect_conj_conj_inv`
 
-~~~lean
-theorem ancestor_map_of_comm_parent {i m l : ℕ} {T : ∀ l, Φ.I l → Φ.I l}
-~~~
+In this directory, [Persistence.WeightZeroForms](WeightZeroForms.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightZeroForms.lean](WeightZeroForms.lean#L242) at line 242
+- $( e : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem weightZeroFormsKillEta_of_towerStabiliserGroup₂ (hI : In p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) (hqw : TowerStabiliserGroup p) : Pp.WeightZeroFormsKillEta₃ p := by
-~~~
+- $( v : X . F )$
+
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace e \thinspace ( \mathsf{cj} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem semidirect_conj_conj_inv
+    (e : ArithSemidirectProduct A)
+    (v : X.F) :
+    cj e (cj e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["WeightZeroForms"]
+    m2["Notation"]
+    m3["DetectingSubgroup"]
+    m4["Persistence.Main"]
+    m5["Tower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Persistence.Statements](Statements.lean) · [Persistence.WeightZeroForms](WeightZeroForms.lean) · [Statements.Notation](../Statements/Notation.lean) · [Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [Persistence.Main](Main.lean) · [Tower.Main](../Tower/Main.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 2 | [Persistence/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) |
 | Stabilisers | 1 | [Persistence/WeightZeroForms](WeightZeroForms.lean) → [Stabilisers/ConjugationWeight](../Stabilisers/ConjugationWeight.lean) |
 | TowerClasses | 1 | [Persistence/WeightZeroForms](WeightZeroForms.lean) → [TowerClasses/EtaLowerBound](../TowerClasses/EtaLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

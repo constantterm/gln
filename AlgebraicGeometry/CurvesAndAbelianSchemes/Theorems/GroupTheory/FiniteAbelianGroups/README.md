@@ -16,11 +16,48 @@ One exit from this directory is [BicharacterNondegenerate](BicharacterNondegener
 
 [FiniteAbelianGroups/BicharacterNondegenerate](BicharacterNondegenerate.lean) → [ThetaGroup/SchrodingerFrameOfLevelLifts](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfLevelLifts.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BicharacterNondegenerate.lean](BicharacterNondegenerate.lean#L224) at line 224
+## Statement of `val_ψ`
 
-~~~lean
-theorem ZMod.card_addMonoidHom_pi_and_bicharacter_nondegenerate
-~~~
+In this directory, [FiniteAbelianGroups.BicharacterNondegenerate](BicharacterNondegenerate.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( i : \mathsf{Fin} \thinspace g )$
+
+- $( x : \mathsf{ZMod} \thinspace ( \delta \thinspace i ) )$
+
+The conclusion is
+
+$$
+( \psi \thinspace \delta \thinspace h \delta d \thinspace i \thinspace x ) . \mathsf{val} = x . \mathsf{val} \cdot ( d / \delta \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_ψ
+    (i : Fin g)
+    (x : ZMod (δ i)) :
+    (ψ δ hδd i x).val = x.val * (d / δ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["BicharacterNondegenerate"]
+    m2["TateCohomology"]
+    m3["SchrodingerFrame<br/>OfLevelLifts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FiniteAbelianGroups.BicharacterNondegenerate](BicharacterNondegenerate.lean) · [Algebra.TateCohomology](../../../Definitions/Algebra/TateCohomology.lean) · [ThetaGroup.SchrodingerFrameOfLevelLifts](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfLevelLifts.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [FiniteAbelianGroups/BicharacterNondegenerate](BicharacterNondegenerate.lean) → [ThetaGroup/SchrodingerFrameOfLevelLifts](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfLevelLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

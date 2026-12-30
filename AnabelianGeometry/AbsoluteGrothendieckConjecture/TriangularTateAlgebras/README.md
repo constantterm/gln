@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TriangularTateAlgebras/Main](Main.lean) → [LeafFromCurves/Main](../LeafFromCurves/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `hasIntegralCoeffs_iff_gaussNorm_le_one`
 
-~~~lean
-theorem residueDiscPlaces_holds : DiscStatement p := residueDiscPlaces_of_stepProperties (stepProperties_holds₄ p) (iterated_mul_p_vanishes_mod_maximal p)
-~~~
+In this directory, [TriangularTateAlgebras.GaussNormReduction](GaussNormReduction.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussNormReduction.lean](GaussNormReduction.lean#L119) at line 119
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K \rbrace$
 
-~~~lean
-theorem tri_iff {g : ℕ} {F : Fin g → MvPowerSeries (Fin g ⊕ Fin g) K}
-~~~
+- $( \mathsf{hf} : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `IsInUnitTateAlgebra`, $\mathbf{N2}$ denotes `HasIntegralCoeffs`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{3} \thinspace f \leftrightarrow \mathsf{gn} \thinspace f \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasIntegralCoeffs_iff_gaussNorm_le_one
+    {f : MvPowerSeries σ K}
+    (hf : IsInUnitTateAlgebra f) :
+    HasIntegralCoeffs₃ f ↔ gn f ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["GaussNormReduction"]
+    m2["PrincipalUnits"]
+    m3["ReductionSubstitution"]
+    m4["MultiplicationIterates"]
+    m5["GaussNormEstimates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TriangularTateAlgebras.IntermediateStatements](IntermediateStatements.lean) · [TriangularTateAlgebras.GaussNormReduction](GaussNormReduction.lean) · [TateAlgebra.PrincipalUnits](TateAlgebra/PrincipalUnits.lean) · [TateAlgebra.ReductionSubstitution](TateAlgebra/ReductionSubstitution.lean) · [LatticeChain.MultiplicationIterates](LatticeChain/MultiplicationIterates.lean) · [Coordinates.GaussNormEstimates](Coordinates/GaussNormEstimates.lean)
 
 ## Subdirectories
 
@@ -70,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafFromCurves | 5 | [TriangularTateAlgebras/Main](Main.lean) → [LeafFromCurves/Main](../LeafFromCurves/Main.lean) |
 | LeafConnection | 4 | [TriangularTateAlgebras/CoordinatesAndLaws](CoordinatesAndLaws.lean) → [CoordinateNorm/Substitution](../LeafConnection/CoordinateNorm/Substitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

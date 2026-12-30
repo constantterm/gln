@@ -16,17 +16,51 @@ One exit from this directory is [Constants](Constants.lean), imported by [Statem
 
 [ThetaStatements/Constants](Constants.lean) → [CurveModels/GenericPoint](../../Statements/CurveModels/GenericPoint.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L14) at line 14
+## Statement of `k0_le`
 
-~~~lean
-def cK (c : K) : F := algebraMap k F (algebraMap K k c)
-~~~
+In a related module on the import path, [Homomorphisms.ImagePointsFixed](../Homomorphisms/ImagePointsFixed.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuotientHomomorphisms.lean](QuotientHomomorphisms.lean#L17) at line 17
+- $( E : \mathbf{N1} \thinspace k \thinspace \Omega )$
 
-~~~lean
-abbrev ThetaQuotientGroup (T : ThetaVarietyData K Ω) : Type := T.M ⧸ T.Λ
-~~~
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall c \in \mathsf{k0} \thinspace K \thinspace k \thinspace \Omega , c \in E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem k0_le
+    (E : IntermediateField k Ω) :
+    ∀ c ∈ k0 K k Ω, c ∈ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientHomomorphisms"]
+    m1["ImagePointsFixed"]
+    m2["DegreeZeroClasses"]
+    m3["Statements"]
+    m4["PlaceDivisors"]
+    m5["LevelImages"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ThetaStatements.QuotientHomomorphisms](QuotientHomomorphisms.lean) · [Homomorphisms.ImagePointsFixed](../Homomorphisms/ImagePointsFixed.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [CurveWithForm.PlaceDivisors](../../Curves/CurveWithForm/PlaceDivisors.lean) · [ThetaStatements.LevelImages](LevelImages.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 9 | [ThetaStatements/Constants](Constants.lean) → [CurveModels/GenericPoint](../../Statements/CurveModels/GenericPoint.lean) |
 | HomRank | 8 | [ThetaStatements/Part05](Part05.lean) → [HomRank/Main](../HomRank/Main.lean) |
 | MaximalIsotropicSubspaces | 4 | [ThetaStatements/LevelImages](LevelImages.lean) → [MaximalIsotropicSubspaces/Main](../MaximalIsotropicSubspaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

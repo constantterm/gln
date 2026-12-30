@@ -16,17 +16,49 @@ One exit from this directory is [IsomorphismClasses](IsomorphismClasses.lean), i
 
 [WeilDeligne/IsomorphismClasses](IsomorphismClasses.lean) → [LocalLanglandsCorollaries/Main](../../PadicGroups/LocalLanglandsCorollaries/Main.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IsomorphismClasses.lean](IsomorphismClasses.lean#L121) at line 121
+## Statement of `exists_part`
 
-~~~lean
-theorem c_classes (hp : PlaceOf t v) (P : St_parts t) : St_classes t := by
-~~~
+In this directory, [WeilDeligne.IsomorphismClasses](IsomorphismClasses.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterFactors.lean](ParameterFactors.lean#L97) at line 97
+- $( h : \forall k , \mathsf{NoMonodromy} \thinspace ( \sigma \thinspace k ) \land \exists d , \mathsf{IsParameter} \thinspace d \thinspace ( \sigma \thinspace k ) )$
 
-~~~lean
-theorem c_factors [Footing] (H : Ctx L R a ε par) : St_factors v t ε := by
-~~~
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( D : \mathsf{WeilDeligne} \thinspace n \thinspace t ) , \mathsf{part} \thinspace D = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_part
+    (h : ∀ k, NoMonodromy (σ k) ∧ ∃ d, IsParameter d (σ k)) :
+    ∃ (n : ℕ) (D : WeilDeligne n t), part D = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedTraces"]
+    m1["IsomorphismClasses"]
+    m2["Steps"]
+    m3["Main"]
+    m4["NilpotentTraces"]
+    m5["SemisimpleOperations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilDeligne.PrescribedTraces](PrescribedTraces.lean) · [WeilDeligne.IsomorphismClasses](IsomorphismClasses.lean) · [LocalLanglandsCorollaries.Steps](../../PadicGroups/LocalLanglandsCorollaries/Steps.lean) · [LocalLanglandsCorollaries.Main](../../PadicGroups/LocalLanglandsCorollaries/Main.lean) · [LocalLanglandsCorollaries.NilpotentTraces](../../PadicGroups/LocalLanglandsCorollaries/NilpotentTraces.lean) · [LocalLanglandsCorollaries.SemisimpleOperations](../../PadicGroups/LocalLanglandsCorollaries/SemisimpleOperations.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGroups | 11 | [WeilDeligne/ArtinExponent](ArtinExponent.lean) → [LocalLanglandsCorollaries/Main](../../PadicGroups/LocalLanglandsCorollaries/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

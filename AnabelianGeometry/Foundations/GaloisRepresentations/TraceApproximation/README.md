@@ -16,17 +16,55 @@ One exit from this directory is [IntegralNorm](IntegralNorm.lean), imported by [
 
 [TraceApproximation/IntegralNorm](IntegralNorm.lean) → [Duality/FiniteImageExtension](../../LFunctions/Duality/FiniteImageExtension.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralNorm.lean](IntegralNorm.lean#L42) at line 42
+## Statement of `entriesNormLt_neg`
 
-~~~lean
-theorem norm_algHom_le_pow_of_inPowMulIntegralClosure {l : ℕ} [Fact l.Prime] {E : Type} [Field E] [Algebra ℚ_[l] E]
-~~~
+In this directory, [TraceApproximation.MatrixNorm](MatrixNorm.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem traceClassFunctionApproximation_holds : TraceClassFunctionApproximation := by
-~~~
+- $\lbrace X : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathbf{N1} \thinspace l ) \rbrace$
+
+- $( \mathsf{hX} : \mathsf{entriesNormLt} \thinspace r \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `EllAdicAlgClosure`.
+
+The conclusion is
+
+$$
+\mathsf{entriesNormLt} \thinspace r \thinspace ( - X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entriesNormLt_neg
+    {r : ℝ}
+    {X : Matrix (Fin 2) (Fin 2) (EllAdicAlgClosure l)}
+    (hX : entriesNormLt r X) :
+    entriesNormLt r (-X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MatrixNorm"]
+    m2["MatrixPowers"]
+    m3["CongruenceSubgroup"]
+    m4["NormalisedTrace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryPlaces.Statements](../OrdinaryPlaces/Statements.lean) · [TraceApproximation.MatrixNorm](MatrixNorm.lean) · [TraceApproximation.MatrixPowers](MatrixPowers.lean) · [TraceApproximation.CongruenceSubgroup](CongruenceSubgroup.lean) · [TraceApproximation.NormalisedTrace](NormalisedTrace.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 5 | [TraceApproximation/IntegralNorm](IntegralNorm.lean) → [Duality/FiniteImageExtension](../../LFunctions/Duality/FiniteImageExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

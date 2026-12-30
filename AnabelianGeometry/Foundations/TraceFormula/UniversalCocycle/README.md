@@ -16,17 +16,47 @@ One exit from this directory is [BoundaryRange](BoundaryRange.lean), imported by
 
 [UniversalCocycle/BoundaryRange](BoundaryRange.lean) → [FiniteLevels/FreeProLTrace](../FiniteLevels/FreeProLTrace.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundaryRange.lean](BoundaryRange.lean#L14) at line 14
+## Statement of `fix_iff`
 
-~~~lean
-theorem augmentationOnUniversalCocycle_holds : PadicSections.G.SemidirectIntRepresentation.AugmentationOnUniversalCocycle := by
-~~~
+In this directory, [UniversalCocycle.CentralizerCount](CentralizerCount.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleTrace.lean](CocycleTrace.lean#L8) at line 8
+- $( q \thinspace c : Q )$
 
-~~~lean
-theorem universalCocycleTrace_holds : PadicSections.G.SemidirectIntRepresentation.StF := by
-~~~
+The conclusion is
+
+$$
+a \thinspace ( q \cdot c ) = c \leftrightarrow c^{-1} \cdot a \thinspace q = a \thinspace c^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma fix_iff
+    (q c : Q) :
+    a (q * c) = c ↔ c⁻¹ * a q = a c⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["CentralizerCount"]
+    m2["PermutationTrace"]
+    m3["FreeProLTrace"]
+    m4["TraceDecomposition"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UniversalCocycle.Statements](Statements.lean) · [UniversalCocycle.CentralizerCount](CentralizerCount.lean) · [UniversalCocycle.PermutationTrace](PermutationTrace.lean) · [FiniteLevels.FreeProLTrace](../FiniteLevels/FreeProLTrace.lean) · [UniversalCocycle.TraceDecomposition](TraceDecomposition.lean)
 
 ## Files here
 
@@ -79,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FiniteLevels | 8 | [UniversalCocycle/BoundaryRange](BoundaryRange.lean) → [FiniteLevels/FreeProLTrace](../FiniteLevels/FreeProLTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

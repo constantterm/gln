@@ -16,11 +16,58 @@ One exit from this directory is [InfinitesimalCharacterUniqueness](Infinitesimal
 
 [ClozelConjugation/InfinitesimalCharacterUniqueness](InfinitesimalCharacterUniqueness.lean) → [Classicality/CuspForm](../../../AllFields/Lifts/Classicality/CuspForm.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InfinitesimalCharacterUniqueness.lean](InfinitesimalCharacterUniqueness.lean#L78) at line 78
+## Statement of `IsPoly.iff`
 
-~~~lean
-theorem inf_uniq {τ : K →+* ℂ} {φ : RamanujanSelberg.G K n → ℂ} {l l' : Multiset ℂ} (H : RamanujanSelberg.HasInfinitesimalCharacter τ φ l) (H' : RamanujanSelberg.HasInfinitesimalCharacter τ φ l')
-~~~
+In a related module on the import path, [Classicality.CuspForm](../../../AllFields/Lifts/Classicality/CuspForm.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace e \thinspace e^{\prime} : \mathsf{Fin} \thinspace ( n + 1 ) \to \mathbb{C} \rbrace$
+
+- $\lbrace Q \thinspace Q^{\prime} \rbrace$
+
+- $( h : \mathsf{IsPoly} \thinspace v \thinspace e \thinspace Q )$
+
+- $( h^{\prime} : \mathsf{IsPoly} \thinspace v \thinspace e^{\prime} \thinspace Q^{\prime} )$
+
+The conclusion is
+
+$$
+Q = Q^{\prime} \leftrightarrow \forall i , e \thinspace i = e^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma IsPoly.iff
+    {e e' : Fin (n + 1) → ℂ}
+    {Q Q'}
+    (h : IsPoly v e Q)
+    (h' : IsPoly v e' Q') :
+    Q = Q' ↔ ∀ i, e i = e' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Infinitesimal<br/>CharacterUniqueness"]
+    m1["CuspForm"]
+    m2["Archimedean"]
+    m3["CuspidalTwists"]
+    m4["Clozel"]
+    m5["ParameterInduction"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[ClozelConjugation.InfinitesimalCharacterUniqueness](InfinitesimalCharacterUniqueness.lean) · [Classicality.CuspForm](../../../AllFields/Lifts/Classicality/CuspForm.lean) · [ModelComparison.Archimedean](../../../../Functoriality/Statements/AutomorphicForms/ModelComparison/Archimedean.lean) · [IsobaricSums.CuspidalTwists](../../../../Functoriality/Statements/AutomorphicForms/IsobaricSums/CuspidalTwists.lean) · [ClozelRationality.Clozel](../../../SolubleLayers/AutomorphicForms/ClozelRationality/Clozel.lean) · [TotallyComplexCohomology.ParameterInduction](../../../GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean)
 
 ## Files here
 
@@ -47,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [ClozelConjugation/InfinitesimalCharacterUniqueness](InfinitesimalCharacterUniqueness.lean) → [Classicality/CuspForm](../../../AllFields/Lifts/Classicality/CuspForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [Line/Main](Main.lean) → [ConstantClasses/Main](../../ConstantClasses/Main.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `gn_cusp_minor_le_atEveryPrime`
 
-~~~lean
-theorem lineBoundsAtOrigin_of_almostOrthonormalBasis_atEveryPrime (p : ℕ) [Fact p.Prime] : Gfx_Cut → TateAlgebraModuleAlmostOrthonormalBasisLattice → originAndTorsionPointBoundsAtEveryPrime p := by
-~~~
+In this directory, [Line.TorsionPointBound](TorsionPointBound.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointBound.lean](TorsionPointBound.lean#L22) at line 22
+- $( D : \mathbf{N1} \thinspace p \thinspace h \thinspace R )$
 
-~~~lean
-theorem line_bound_at_torsion_point_atEveryPrime (D : PDcAtEveryPrime p h R) {n : ℕ} {Ξ : Finset (Fin h → ℤ_[p])} (hΞ : D.IsLevelTransversal n Ξ)
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace u : \mathsf{Fin} \thinspace R \to \mathbf{N2} \thinspace D . K \rbrace$
+
+- $\lbrace b : \mathbb{R} \rbrace$
+
+- $( \mathsf{hu} : \forall r , D . A \thinspace n \thinspace \top \thinspace ( u \thinspace r ) \land D . \mathsf{gn} \thinspace n \thinspace ( u \thinspace r ) \le b )$
+
+- $( k \thinspace r : \mathsf{Fin} \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `PDcAtEveryPrime`, $\mathbf{N2}$ denotes `IteratedPowerSeries`.
+
+The conclusion is
+
+$$
+D . \mathsf{gn} \thinspace n \thinspace ( D . \mathsf{cu} \thinspace k \cdot u \thinspace r - u \thinspace k \cdot D . \mathsf{cu} \thinspace r ) \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gn_cusp_minor_le_atEveryPrime
+    (D : PDcAtEveryPrime p h R)
+    {n : ℕ}
+    {u : Fin R → IteratedPowerSeries D.K}
+    {b : ℝ}
+    (hu : ∀ r, D.A n ⊤ (u r) ∧ D.gn n (u r) ≤ b)
+    (k r : Fin R) :
+    D.gn n (D.cu k * u r - u k * D.cu r) ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorJets"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Line.TorsionPointBound"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Line.TorsionPointBound"]
+    m3["TorsionPointValues"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Line.MinorJets](MinorJets.lean) · [Line.TorsionPointBound](TorsionPointBound.lean) · [Line.TorsionPointBound](../../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/Line/TorsionPointBound.lean) · [OneCuspVector.TorsionPointValues](../TorsionPointValues.lean) · [Line.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConstantClasses | 1 | [Line/Main](Main.lean) → [ConstantClasses/Main](../../ConstantClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

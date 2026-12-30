@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Tower/Boxes/Main
 
 [Ideal/Main](Main.lean) → [Boxes/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L150) at line 150
+## Statement of `cls_le_of_rank`
 
-~~~lean
-theorem Packings.exists_ideal (i) (g : 0 < γ) (e : 0 < ε) (n : 0 < η) : ∃ T ∈ B.v.frames, T.width = 1 + γ ∧ ∃ C ≤ T.space, B.v.const C ∧
-~~~
+In this directory, [Ideal.ChainInequality](ChainInequality.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rescaling.lean](Rescaling.lean#L29) at line 29
+- $( x : V . \mathsf{Finite} \thinspace ( \mathsf{sys} \thinspace J \thinspace A ) )$
 
-~~~lean
-theorem Scales.eventually_quotientsGe (h : Φ.Scales ν) (g : 0 < γ) (n : Nef (ν - γ • B.H)) (p : 0 < w) (e : 0 < ε) :
-~~~
+- $( i : V . \mathsf{const} \thinspace I )$
+
+- $( l : I \le J )$
+
+- $( r : \mathsf{exc} \thinspace J \thinspace A \le \mathsf{exc} \thinspace I \thinspace A )$
+
+The conclusion is
+
+$$
+V . \mathsf{cls} \thinspace ( \mathsf{sys} \thinspace I \thinspace A ) \le V . \mathsf{cls} \thinspace ( \mathsf{sys} \thinspace J \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_le_of_rank
+    (x : V.Finite (sys J A))
+    (i : V.const I)
+    (l : I ≤ J)
+    (r : exc J A ≤ exc I A) :
+    V.cls (sys I A) ≤ V.cls (sys J A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixtures"]
+    m1["ChainInequality"]
+    m2["VanishingOnCells"]
+    m3["Main"]
+    m4["VarietyTheory"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FixedSystems.Mixtures](../../../../HodgeIndex/FixedSystems/Mixtures.lean) · [Ideal.ChainInequality](ChainInequality.lean) · [Ideal.VanishingOnCells](VanishingOnCells.lean) · [Ideal.Main](Main.lean) · [HodgeIndex.VarietyTheory](../../../../HodgeIndex/VarietyTheory.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Ideal/Main](Main.lean) → [Boxes/Main](../Main.lean) |
 | ProductGrowth | 1 | [Ideal/Main](Main.lean) → [ProductGrowth/LineBundle](../ProductGrowth/LineBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

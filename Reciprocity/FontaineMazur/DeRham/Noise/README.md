@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [MovingFamily/Fam
 
 [Noise/Main](Main.lean) → [Family/TruncatedNoises](../MovingFamily/Family/TruncatedNoises.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_seed_add`
 
-~~~lean
-theorem exists_near_bounded_of_hasTate (hk : 0 < k) (C₁ C₂ : ℝ) : ∃ C > (0 : ℝ), ∀ {Λ : DepthSpace} {G : Ground Λ} [Registers G]
-~~~
+In this directory, [Noise.Lift](Lift.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L259) at line 259
+- $( \xi : \iota \to V )$
 
-~~~lean
-theorem OnVar.controls {y : Point G A} (h : OnVar y) : Controls G.points y := fun {B} _ _ e keep => Point.ext <| by
-~~~
+- $( e \thinspace e^{\prime} : \iota \to \mathsf{ZMod} \thinspace M )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{seed} \thinspace \xi \thinspace ( e + e^{\prime} ) = \mathsf{seed} \thinspace \xi \thinspace e + \mathsf{seed} \thinspace \xi \thinspace e^{\prime} + \mathsf{carry} \thinspace M \thinspace \xi \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_seed_add
+    (ξ : ι → V)
+    (e e' : ι → ZMod M) :
+    ∃ c, seed ξ (e + e') = seed ξ e + seed ξ e' + carry M ξ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lift"]
+    m2["Reading.Projection"]
+    m3["Noise.Projection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Noise.Defs](Defs.lean) · [Noise.Lift](Lift.lean) · [Reading.Projection](../../Boxes/Reading/Projection.lean) · [Noise.Projection](Projection.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisionFields | 2 | [Noise/CostProperties](CostProperties.lean) → [DivisionFields/Main](../DivisionFields/Main.lean) |
 | FiniteGeneration | 2 | [Noise/Main](Main.lean) → [FiniteGeneration/ReadingsOfSmallCost](../FiniteGeneration/ReadingsOfSmallCost.lean) |
 | MovingFamily | 1 | [Noise/Main](Main.lean) → [Family/TruncatedNoises](../MovingFamily/Family/TruncatedNoises.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

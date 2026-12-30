@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Cone/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `mA_eq_mB_mul_mC`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → ReductionTheory.St_mat → AdelicAnalysis.St_cmp → St_cone := by
-~~~
+In this directory, [Cone.Determinants](Determinants.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinants.lean](Determinants.lean#L86) at line 86
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem one_eq (m : ℕ) : 1 = (∏ i : I n m, t i.1) * (mC κ m).det := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mA} \thinspace y \thinspace m = \mathsf{mB} \thinspace y^{\prime} \thinspace t \thinspace m \cdot \mathsf{mC} \thinspace \kappa \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mA_eq_mB_mul_mC
+    (m : ℕ) :
+    mA y m = mB y' t m * mC κ m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Determinants"]
+    m1["Main"]
+    m2["Assembly"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Cone.Determinants](Determinants.lean) · [Cone.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -52,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Cone/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Slopes](Slopes.lean), imported by [TameSystems/
 
 [Sheaves/Slopes](Slopes.lean) → [GaussianFlags/SemistableChains](../../../../RankTwo/TameSystems/GaussianFlags/SemistableChains.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Slopes.lean](Slopes.lean#L46) at line 46
+## Statement of `ht_le`
 
-~~~lean
-theorem sum (b' : Gentle t B') (c : Gentle t C) (c' : Gentle t C') (l : 0 ≤ t) (p : B' ≤ B) (q : C' ≤ C) (o₁ : On S B) (o₂ : On S B') (o₃ : On Sᶜ C)
-~~~
+In this directory, [Sheaves.Slopes](Slopes.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassRelations.lean](ClassRelations.lean#L166) at line 166
+- $( c : \mathsf{Bdl} \thinspace C )$
 
-~~~lean
-theorem tensor (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u' W' Z η) (l : Y ≤ W) (l' : Z ≤ W') (o : Lies S W Y) (o' : Lies Sᶜ W' Z)
-~~~
+The conclusion is
+
+$$
+\mathsf{ht} \thinspace B \le \mathsf{ht} \thinspace C + t \cdot \mathsf{dist} \thinspace B \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_le
+    (c : Bdl C) :
+    ht B ≤ ht C + t * dist B C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtremeSlopes"]
+    m1["Slopes"]
+    m2["Product"]
+    m3["EqualDegrees"]
+    m4["SemistableChains"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Counting.ExtremeSlopes](../Counting/ExtremeSlopes.lean) · [Sheaves.Slopes](Slopes.lean) · [Hull.Product](../../Hull/Product.lean) · [Sheaves.EqualDegrees](EqualDegrees.lean) · [GaussianFlags.SemistableChains](../../../../RankTwo/TameSystems/GaussianFlags/SemistableChains.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankTwo | 5 | [Sheaves/Slopes](Slopes.lean) → [GaussianFlags/SemistableChains](../../../../RankTwo/TameSystems/GaussianFlags/SemistableChains.lean) |
 | SteinbergRankThree | 2 | [Sheaves/ClassRelations](ClassRelations.lean) → [GenericJets/Normalisation](../../../../SteinbergRankThree/Descent/Flat/GenericJets/Normalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

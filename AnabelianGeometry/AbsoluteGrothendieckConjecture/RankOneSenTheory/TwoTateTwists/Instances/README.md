@@ -16,17 +16,47 @@ One exit from this directory is [CoboundaryData](CoboundaryData.lean), imported 
 
 [Instances/CoboundaryData](CoboundaryData.lean) → [CocycleTwist/ExponentialTwist](../../../SenOperatorWeights/CocycleTwist/ExponentialTwist.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoboundaryData.lean](CoboundaryData.lean#L377) at line 377
+## Statement of `twistEuler_one`
 
-~~~lean
-theorem coboundary_data_y : coboundaryDataY := by
-~~~
+In this directory, [Instances.DiagonalAction](DiagonalAction.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerMapIsometry.lean](PowerMapIsometry.lean#L309) at line 309
+- $( w : \mathbb{Z} )$
 
-~~~lean
-theorem gaussNorm_subst_onePlusXPowSubOne_eq (hp3 : 3 ≤ p) {m n : ℕ} (h : m ≤ n) {f : MvPowerSeries (Fin 1) ℂ_[p]}
-~~~
+The conclusion is
+
+$$
+\mathsf{twistEuler} \thinspace p \thinspace w \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistEuler_one
+    (w : ℤ) :
+    twistEuler p w 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialSeries"]
+    m1["DiagonalAction"]
+    m2["Main"]
+    m3["Action"]
+    m4["CoboundaryData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MultiplicativeLeafOperator.BinomialSeries](../../../SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean) · [Instances.DiagonalAction](DiagonalAction.lean) · [LeafBundle.Main](../../../SenModuleBundle/LeafBundle/Main.lean) · [GammaModules.Action](../../../SenOperatorRankOne/GammaModules/Action.lean) · [Instances.CoboundaryData](CoboundaryData.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelRelation | 1 | [Instances/CoboundaryData](CoboundaryData.lean) → [Examples/Cocycles](../../AbelRelation/Examples/Cocycles.lean) |
 | SenOperatorWeights | 1 | [Instances/CoboundaryData](CoboundaryData.lean) → [CocycleTwist/ExponentialTwist](../../../SenOperatorWeights/CocycleTwist/ExponentialTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

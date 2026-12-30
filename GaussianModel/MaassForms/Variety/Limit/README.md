@@ -16,17 +16,58 @@ One exit from this directory is [VolumeSemicontinuity](VolumeSemicontinuity.lean
 
 [Limit/VolumeSemicontinuity](VolumeSemicontinuity.lean) → [Limit/UniformlyTameTerms](../../../RankTwo/TameSystems/Limit/UniformlyTameTerms.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VolumeSemicontinuity.lean](VolumeSemicontinuity.lean#L26) at line 26
+## Statement of `Test.mono`
 
-~~~lean
-theorem vol_diagonal {X : ℕ → ∀ n, Sys (Ω n)} {u : ℕ → I → ℕ} {a : ι → ℝ} (h : ∀ᶠ m in atTop, (𝓕.scale (u m)).Rational (X m) ∧
-~~~
+In this directory, [Limit.VolumeUpperBound](VolumeUpperBound.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VolumeUpperBound.lean](VolumeUpperBound.lean#L129) at line 129
+- $( h : \mathsf{Test} \thinspace V \thinspace u \thinspace X \thinspace \eta \thinspace \Lambda \thinspace b \thinspace \delta \thinspace T \thinspace \kappa )$
 
-~~~lean
-theorem exists_conditions_imp_vol_cls_le (C v : ℝ) : ∃ P : ℕ → ∀ (Ω : Lin) [Tensor Ω], Variety Ω ι → ℝ → Sys Ω → Prop,
-~~~
+- $( \mathsf{u0} : 0 \lt u )$
+
+- $( \mathsf{k0} : 0 \lt \kappa )$
+
+- $( l : \delta \le \delta^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Test} \thinspace V \thinspace u \thinspace X \thinspace \eta \thinspace \Lambda \thinspace b \thinspace \delta^{\prime} \thinspace T \thinspace \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Test.mono
+    (h : Test V u X η Λ b δ T κ)
+    (u0 : 0 < u)
+    (k0 : 0 < κ)
+    (l : δ ≤ δ') :
+    Test V u X η Λ b δ' T κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Block"]
+    m1["VolumeUpperBound"]
+    m2["Basic"]
+    m3["Main"]
+    m4["VolumeSemicontinuity"]
+    m5["Powers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Degree.Block](../Degree/Block.lean) · [Limit.VolumeUpperBound](VolumeUpperBound.lean) · [Hull.Basic](../Hull/Basic.lean) · [IntersectionForm.Main](../IntersectionForm/Main.lean) · [Limit.VolumeSemicontinuity](VolumeSemicontinuity.lean) · [Limits.Powers](../Axiomatic/Limits/Powers.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Limit/VolumeSemicontinuity](VolumeSemicontinuity.lean) → [Variety/Main](../Main.lean) |
 | Axiomatic | 1 | [Limit/VolumeUpperBound](VolumeUpperBound.lean) → [Limits/Powers](../Axiomatic/Limits/Powers.lean) |
 | RiemannRoch | 1 | [Limit/VolumeSemicontinuity](VolumeSemicontinuity.lean) → [RiemannRoch/SurfaceIntersections](../RiemannRoch/SurfaceIntersections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

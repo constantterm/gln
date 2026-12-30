@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [TranscendentalPowers/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `tr_holds`
 
-~~~lean
-theorem tr_member : ∃ y : ℕ → ℂ, 1 < 3 ∧ ({Complex.I} : Set ℂ).Finite ∧
-~~~
+In this directory, [TranscendentalPowers.Main](Main.lean#L24) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `RootsInFinitelyGeneratedField`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_holds :
+    RootsInFinitelyGeneratedField
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaSteps"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Part07"]
+    m4["DescentSteps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AbsoluteGenusZero.InertiaSteps](../InertiaSteps.lean) · [TranscendentalPowers.Main](Main.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [SectionOne.Part07](../../LemmasTwo/SectionOne/Part07.lean) · [AbsoluteGenusZero.DescentSteps](../DescentSteps.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [TranscendentalPowers/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

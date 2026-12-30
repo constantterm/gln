@@ -16,17 +16,47 @@ One exit from this directory is [CauchyUnits](CauchyUnits.lean), imported by [Sq
 
 [SheetRelations/CauchyUnits](CauchyUnits.lean) → [RankReadings/GoodTests](../GoodTests.lean) → … 9 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [CauchyUnits.lean](CauchyUnits.lean#L61) at line 61
+## Statement of `exists_tilt`
 
-~~~lean
-theorem cauchy (lim : Tendsto (g · |>.1) 𝒱 (𝓝 g₁.1)) {V} (big : D.slow.IsBig V) (κ : ℚ) (t : ℝ) : ∀ᶠ m₀ in 𝒱, ∀ᶠ k in atTop, ∀ᶠ m in 𝒱, ∀ j ≥ k,
-~~~
+In this directory, [SheetRelations.ApproximateSectionRelations](ApproximateSectionRelations.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InscribedOutlines.lean](InscribedOutlines.lean#L52) at line 52
+- $( \kappa \thinspace k \thinspace g )$
 
-~~~lean
-theorem double_inscribed {h : T.HasSquare} {A B} (a : h.Above A B) (inscribes : A.model.NearlyContainsPolytopes) (even : IsEven (W := h.counted) h.fibres B)
-~~~
+The conclusion is
+
+$$
+\exists \psi : D . \mathsf{outline} . E , D . \mathsf{order} \thinspace \psi = D . \mathsf{tilt} \thinspace \kappa \thinspace k \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tilt
+    (κ k g) :
+    ∃ ψ : D.outline.E, D.order ψ = D.tilt κ k g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplementarySections"]
+    m1["SheetRelations.Approximate<br/>SectionRelations"]
+    m2["VaryingPolytope"]
+    m3["ThetaUnits.Approximate<br/>SectionRelations"]
+    m4["CauchyUnits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheetRelations.ComplementarySections](ComplementarySections.lean) · [SheetRelations.ApproximateSectionRelations](ApproximateSectionRelations.lean) · [SheetRelations.VaryingPolytope](VaryingPolytope.lean) · [ThetaUnits.ApproximateSectionRelations](../../../../../Robustness/SideComparison/ThetaUnits/ApproximateSectionRelations.lean) · [SheetRelations.CauchyUnits](CauchyUnits.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scalars.lean | 1 | [SheetRelations/Defs](Defs.lean) → [RankReadings/Scalars](../Scalars.lean) |
 | SecondCover | 1 | [SheetRelations/Defs](Defs.lean) → [SecondCover/RayTranslate](../SecondCover/RayTranslate.lean) |
 | UltrafilterSheets.lean | 1 | [SheetRelations/Main](Main.lean) → [RankReadings/UltrafilterSheets](../UltrafilterSheets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [Modularity/Main](Main.lean) → [Modularity/Main](../../AbelianVarieties/Modularity/Main.lean) → [AbstractNumberField/Main](../../AbelianVarieties/AbstractNumberField/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `two_spec`
 
-~~~lean
-theorem result : Result :=
-~~~
+In this directory, [Modularity.RationalNewform](RationalNewform.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L27) at line 27
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-structure IsLFunction : Prop where
-~~~
+The conclusion is
+
+$$
+( \mathsf{two} \thinspace t \thinspace d ) . \mathsf{sum} = t \land ( \mathsf{two} \thinspace t \thinspace d ) . \mathsf{prod} = d \land ( \mathsf{two} \thinspace t \thinspace d ) . \mathsf{card} = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_spec
+    (t d : ℂ) :
+    (two t d).sum = t ∧ (two t d).prod = d ∧ (two t d).card = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["RationalNewform"]
+    m2["Assembly"]
+    m3["NonunitaryBaseChange"]
+    m4["OverRationals"]
+    m5["EquidistributedClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modularity.Steps](Steps.lean) · [Modularity.RationalNewform](RationalNewform.lean) · [Newforms.Assembly](../../AutomorphicForms/Newforms/Assembly.lean) · [TowerBaseChange.NonunitaryBaseChange](../../../../Functoriality/SmallRank/AutomorphicForms/TowerBaseChange/NonunitaryBaseChange.lean) · [Modularity.OverRationals](OverRationals.lean) · [NewformSatoTate.EquidistributedClasses](../../AutomorphicForms/NewformSatoTate/EquidistributedClasses.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [Modularity/Main](Main.lean) → [Growth/Families](../../LFunctions/Growth/Families.lean) |
 | AnabelianGeometry | 1 | [Modularity/IrreducibilityLemmas](IrreducibilityLemmas.lean) → [LFunctions/HasseWeil](../../../../AnabelianGeometry/ReciprocityLaw/LFunctions/HasseWeil.lean) |
 | AutomorphicForms | 1 | [Modularity/RationalNewform](RationalNewform.lean) → [NewformSatoTate/EquidistributedClasses](../../AutomorphicForms/NewformSatoTate/EquidistributedClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

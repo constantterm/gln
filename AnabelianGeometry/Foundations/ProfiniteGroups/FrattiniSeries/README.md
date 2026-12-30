@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [FundamentalGro
 
 [FrattiniSeries/Basic](Basic.lean) → [MultiplicityOne/Defs](../../FundamentalGroups/MultiplicityOne/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L131) at line 131
+## Statement of `frame_extSz`
 
-~~~lean
-theorem frame_extSz (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop) (U : Ultrafilter ℕ) :
-~~~
+In this directory, [FrattiniSeries.Basic](Basic.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbstractSeries.lean](AbstractSeries.lean#L34) at line 34
+- $( \mathsf{IsoL} : ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to ( \mathbb{N} \to \mathbf{N1} \thinspace F ) \to \mathsf{Prop} )$
 
-~~~lean
-theorem frattiniSeriesOfAbstractGroup_bot (l : ℕ) (hl : l.Prime) : ∀ (a : ℕ) (G : Type) [Group G] [Finite G],
-~~~
+- $( U : \mathsf{Ultrafilter} \thinspace \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `MarkedFamilyMember`.
+
+The conclusion is
+
+$$
+\forall o \thinspace x , ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{Ext} \thinspace o \thinspace x \to ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace x = ( \mathsf{frame} \thinspace F \thinspace \mathsf{IsoL} \thinspace U ) . \mathsf{sz} \thinspace o + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frame_extSz
+    (IsoL : (ℕ → MarkedFamilyMember F) → (ℕ → MarkedFamilyMember F) → Prop)
+    (U : Ultrafilter ℕ) :
+    ∀ o x, (frame F IsoL U).Ext o x → (frame F IsoL U).sz x = (frame F IsoL U).sz o + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["FrattiniSeries.Basic"]
+    m2["GenericTower.Basic"]
+    m3["AbstractFrame"]
+    m4["TopologicalComparison"]
+    m5["FixedLayers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [FrattiniSeries.Basic](Basic.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [FiniteClasses.AbstractFrame](../../Assembly/FiniteClasses/AbstractFrame.lean) · [FrattiniSeries.TopologicalComparison](TopologicalComparison.lean) · [FrattiniSeries.FixedLayers](FixedLayers.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [FrattiniSeries/Basic](Basic.lean) → [FiniteClasses/Family](../../Assembly/FiniteClasses/Family.lean) |
 | ModuliSpaces | 2 | [FrattiniSeries/Basic](Basic.lean) → [TowerGroups/Unipotence](../../ModuliSpaces/TowerGroups/Unipotence.lean) |
 | Compactness | 1 | [FrattiniSeries/Basic](Basic.lean) → [Compactness/FramesAndMarkings](../Compactness/FramesAndMarkings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

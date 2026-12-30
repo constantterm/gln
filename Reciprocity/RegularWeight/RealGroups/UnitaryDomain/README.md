@@ -16,17 +16,51 @@ One exit from this directory is [BorelElements](BorelElements.lean), imported by
 
 [UnitaryDomain/BorelElements](BorelElements.lean) → [OrdinaryLocusCover/Main](../../Schemes/OrdinaryLocusCover/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BorelElements.lean](BorelElements.lean#L612) at line 612
+## Statement of `neg_std_iff`
 
-~~~lean
-theorem phiBd : PhiBd (F := F) := by
-~~~
+In this directory, [UnitaryDomain.FrameCoordinates](FrameCoordinates.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrameCoordinates.lean](FrameCoordinates.lean#L713) at line 713
+- $( \zeta : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem sectionsAreForms_of_holomorphic (hp : PiHol) : SectionsAreForms := by
-~~~
+Here $\mathbf{N1}$ denotes `PlacewiseMatrix`.
+
+The conclusion is
+
+$$
+\mathsf{IsNeg} \thinspace ( \mathsf{standardFrame} \thinspace \zeta ) \leftrightarrow \mathsf{InDom} \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neg_std_iff
+    (ζ : PlacewiseMatrix F) :
+    IsNeg (standardFrame ζ) ↔ InDom ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Holomorphic<br/>Uniformisation"]
+    m1["FrameCoordinates"]
+    m2["Ampleness"]
+    m3["HolomorphicIntegrals"]
+    m4["AxisLineCharts"]
+    m5["MarkingRealMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryDomain.HolomorphicUniformisation](HolomorphicUniformisation.lean) · [UnitaryDomain.FrameCoordinates](FrameCoordinates.lean) · [ComplexUniformisation.Ampleness](../../../../Functoriality/SmallRank/ModuliSpaces/ComplexUniformisation/Ampleness.lean) · [PeriodMap.HolomorphicIntegrals](../../../../Functoriality/SmallRank/ModuliSpaces/PeriodMap/HolomorphicIntegrals.lean) · [UnitaryDomain.AxisLineCharts](AxisLineCharts.lean) · [Uniformisation.MarkingRealMap](../../ModuliSpaces/Uniformisation/MarkingRealMap.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [UnitaryDomain/BorelElements](BorelElements.lean) → [UnitaryCusps/AdelicToComplexMatrices](../../AutomorphicForms/UnitaryCusps/AdelicToComplexMatrices.lean) |
 | Schemes | 3 | [UnitaryDomain/AxisLineCharts](AxisLineCharts.lean) → [OrdinaryLocusCover/Main](../../Schemes/OrdinaryLocusCover/Main.lean) |
 | Analysis | 1 | [UnitaryDomain/AxisLineCharts](AxisLineCharts.lean) → [HermitianMatrices/BoundedHolomorphicLimits](../../Analysis/HermitianMatrices/BoundedHolomorphicLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

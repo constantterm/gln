@@ -16,11 +16,49 @@ One exit from this directory is [Continuation](Continuation.lean), imported by [
 
 [StandardLFunctions/Continuation](Continuation.lean) → [Continuation/Part01](../Proofs/StandardEntire/Continuation/Part01.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Continuation.lean](Continuation.lean#L14) at line 14
+## Statement of `tensor_singleton_one₄`
 
-~~~lean
-def FourierCoefficientDecay : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (m n : ℕ) (h : m < n) (X : Dat k k) η (w₀ : AdelicBoundedContinuous k n) M₁ (t' : Fin n → (Ad k)ˣ…
-~~~
+In a related module on the import path, [StandardEntire.Entire](../Proofs/StandardEntire/Entire.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace a \thinspace \lbrace 1 \rbrace = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_singleton_one₄
+    (a : Multiset ℂ) :
+    ten a {1} = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuation"]
+    m1["Entire"]
+    m2["EntireFunctionLemmas"]
+    m3["PairGroupings.Statement"]
+    m4["UniformDecay.Statement"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[StandardLFunctions.Continuation](Continuation.lean) · [StandardEntire.Entire](../Proofs/StandardEntire/Entire.lean) · [GammaMultiplicativity.EntireFunctionLemmas](../GammaMultiplicativity/EntireFunctionLemmas.lean) · [PairGroupings.Statement](../PairGroupings/Statement.lean) · [UniformDecay.Statement](../UniformDecay/Statement.lean) · [Continuation.Part01](../Proofs/StandardEntire/Continuation/Part01.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 9 | [StandardLFunctions/Continuation](Continuation.lean) → [Continuation/Part01](../Proofs/StandardEntire/Continuation/Part01.lean) |
 | StandardFunctionalEquation | 1 | [StandardLFunctions/Continuation](Continuation.lean) → [StandardFunctionalEquation/Statement](../StandardFunctionalEquation/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

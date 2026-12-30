@@ -16,17 +16,50 @@ One exit from this directory is [BundleProducts](BundleProducts.lean), imported 
 
 [Volumes/BundleProducts](BundleProducts.lean) → [IntersectionNumbers/Volumes](../Volumes.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BundleProducts.lean](BundleProducts.lean#L60) at line 60
+## Statement of `shifted_shifted`
 
-~~~lean
-theorem pow : ∀ j : ℕ, Grows (fun u => B u ^ j) ((j : ℝ) • ξ)
-~~~
+In this directory, [Volumes.Translates](Translates.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translates.lean](Translates.lean#L65) at line 65
+- $( x : X . \mathsf{Over} \thinspace v . \mathsf{const} \thinspace v . \mathsf{field} )$
 
-~~~lean
-theorem eventually_full_shifted :
-~~~
+- $( g \thinspace h : G )$
+
+The conclusion is
+
+$$
+v . \mathsf{shifted} \thinspace h \thinspace ( v . \mathsf{shifted} \thinspace g \thinspace X ) = v . \mathsf{shifted} \thinspace ( g \cdot h ) \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shifted_shifted
+    (x : X.Over v.const v.field)
+    (g h : G) :
+    v.shifted h (v.shifted g X) = v.shifted (g * h) X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["Volumes.Translates"]
+    m2["Volumes"]
+    m3["Jets.Translates"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Translates.Classes](../../../../Descent/Flat/Jets/Translates/Classes.lean) · [Volumes.Translates](Translates.lean) · [IntersectionNumbers.Volumes](../Volumes.lean) · [Jets.Translates](../../../../Descent/Flat/Jets/Translates.lean) · [IntersectionNumbers.Statement](../Statement.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Volumes.lean | 2 | [Volumes/BundleProducts](BundleProducts.lean) → [IntersectionNumbers/Volumes](../Volumes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

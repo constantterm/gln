@@ -16,17 +16,49 @@ One exit from this directory is [SatakeAtPlace](SatakeAtPlace.lean), imported by
 
 [SpectralSide/SatakeAtPlace](SatakeAtPlace.lean) → [Chebotarev/Average](../../GaloisRepresentations/Chebotarev/Average.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SatakeAtPlace.lean](SatakeAtPlace.lean#L136) at line 136
+## Statement of `comapValuationSubring_eq_top_iff`
 
-~~~lean
-theorem exists_frobenius_satake_eq_charpoly_roots {l : ℕ} [Fact l.Prime] (h : IsAdmissibleCurveCoordinates C ka S) (R : Sys C l S) (hc : R.c = 1) {s : ValuationSubring (Cl K)} {V : P ka K} (hV : below s…
-~~~
+In this directory, [SpectralSide.GaloisRestriction](GaloisRestriction.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistVanishing.lean](TwistVanishing.lean#L98) at line 98
+- $( s : \mathbf{N1} \thinspace ( \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem trace_sum_eq_zero_of_not_dvd [CharZero Om] [IsAlgClosed Om] (hT : TwistsShareCoefficient) (X : Ce ka K) (hX : X.IsValidConstantExtension) (hk : 1 ≤ k) (D : WeightData ka K Om k) (N' : B.HDiv X.k…
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `ComapValuationSubring`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace e \thinspace s = \top \leftrightarrow s = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comapValuationSubring_eq_top_iff
+    (s : ValuationSubring (Cl K)) :
+    ComapValuationSubring e s = ⊤ ↔ s = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeAtPlace"]
+    m1["GaloisRestriction"]
+    m2["IdeleDivisor"]
+    m3["WeakApproximation"]
+    m4["RankOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SpectralSide.SatakeAtPlace](SatakeAtPlace.lean) · [SpectralSide.GaloisRestriction](GaloisRestriction.lean) · [FunctionFieldPlaces.IdeleDivisor](../../Curves/FunctionFieldPlaces/IdeleDivisor.lean) · [FunctionFieldPlaces.WeakApproximation](../../Curves/FunctionFieldPlaces/WeakApproximation.lean) · [SpectralSide.RankOne](RankOne.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpectralComparison | 4 | [SpectralSide/SatakeAtPlace](SatakeAtPlace.lean) → [SpectralComparison/TwistAwayFromPlaces](../SpectralComparison/TwistAwayFromPlaces.lean) |
 | AutomorphicForms | 1 | [SpectralSide/TwistVanishing](TwistVanishing.lean) → [HoweVectors/HoweMean](../../AutomorphicForms/HoweVectors/HoweMean.lean) |
 | ConstantFieldExtension | 1 | [SpectralSide/SatakeAtPlace](SatakeAtPlace.lean) → [ConstantFieldExtension/PlaceDegreeDivides](../ConstantFieldExtension/PlaceDegreeDivides.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

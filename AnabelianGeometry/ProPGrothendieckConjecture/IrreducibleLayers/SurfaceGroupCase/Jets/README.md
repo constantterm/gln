@@ -16,17 +16,44 @@ One exit from this directory is [PolynomialDegree](PolynomialDegree.lean), impor
 
 [Jets/PolynomialDegree](PolynomialDegree.lean) → [LemmasPart07/Part02](../../../Monodromy/LemmasPart07/Part02.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialDegree.lean](PolynomialDegree.lean#L52) at line 52
+## Statement of `mem_weightFiltration_iff₃`
 
-~~~lean
-theorem abelianTowerOverLayer_holds : AbelianTowerOverLayer := by
-~~~
+In this directory, [Jets.WeightFiltration](WeightFiltration.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [DualBasis.lean](DualBasis.lean#L158) at line 158
+The conclusion is
 
-~~~lean
-theorem bd_holds : NilpotentOperatorBounded := by
-~~~
+$$
+f \in \mathsf{nbF} \thinspace w \thinspace n \leftrightarrow \forall d , \mathsf{weight} \thinspace w \thinspace d \lt n \to \mathsf{coeff} \thinspace d \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_weightFiltration_iff₃ :
+    f ∈ nbF w n ↔ ∀ d, weight w d < n → coeff d f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CohomologyStatements"]
+    m1["WeightFiltration"]
+    m2["Main"]
+    m3["FaithfulFrameMain"]
+    m4["Transvection"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[IrreducibleLayers.CohomologyStatements](../../CohomologyStatements.lean) · [Jets.WeightFiltration](WeightFiltration.lean) · [Main.Main](../Main/Main.lean) · [Automorphisms.FaithfulFrameMain](../../Automorphisms/FaithfulFrameMain.lean) · [FrattiniDescent.Transvection](../../FrattiniDescent/Transvection.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaAction | 7 | [Jets/PolynomialDegree](PolynomialDegree.lean) → [AdditiveFunctions/Bound](../../InertiaAction/AdditiveFunctions/Bound.lean) |
 | VirtuallySolubleAction | 7 | [Jets/PolynomialDegree](PolynomialDegree.lean) → [UniversalCharacter/DeckGroupFaithful](../../../VirtuallySolubleAction/UniversalCharacter/DeckGroupFaithful.lean) |
 | Main | 6 | [Jets/AdditiveFunctions](AdditiveFunctions.lean) → [Main/Main](../Main/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

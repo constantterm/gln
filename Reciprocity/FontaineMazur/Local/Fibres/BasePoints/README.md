@@ -16,17 +16,47 @@ One exit from this directory is [DegreeSum](DegreeSum.lean), imported by [Local/
 
 [BasePoints/DegreeSum](DegreeSum.lean) → [Fibres/BasePoints](../BasePoints.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeSum.lean](DegreeSum.lean#L150) at line 150
+## Statement of `exists_lip`
 
-~~~lean
-theorem exists_loss_le {N : ℝ → ℝ} {n X μ : ℝ} {B : Set (Pt K)} (hd : 0 < d) (M1 : 1 ≤ M) (hz : z.HasSize n)
-~~~
+In this directory, [BasePoints.DegreeSum](DegreeSum.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowFrequency.lean](LowFrequency.lean#L141) at line 141
+- $( h : g . \mathsf{IsDivisor} \thinspace D )$
 
-~~~lean
-theorem exists_low (hM : 𝒞.BoundedBy M) (hz : z.HasSize M) (hd : 0 < d) : ∃ θ > 0, ∀ k ∈ Icc 1 d, ∃ N,
-~~~
+The conclusion is
+
+$$
+\exists A , 0 \le A \land \mathsf{IsLip} \thinspace g \thinspace A \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lip
+    (h : g.IsDivisor D) :
+    ∃ A, 0 ≤ A ∧ IsLip g A D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelChoice"]
+    m1["DegreeSum"]
+    m2["LowFrequency"]
+    m3["FinePaths"]
+    m4["BasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BasePoints.LevelChoice](LevelChoice.lean) · [BasePoints.DegreeSum](DegreeSum.lean) · [BasePoints.LowFrequency](LowFrequency.lean) · [Fibres.FinePaths](../FinePaths.lean) · [Fibres.BasePoints](../BasePoints.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BasePoints.lean | 1 | [BasePoints/DegreeSum](DegreeSum.lean) → [Fibres/BasePoints](../BasePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

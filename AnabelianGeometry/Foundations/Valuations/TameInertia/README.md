@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Valuat
 
 [TameInertia/Statement](Statement.lean) → [DecompositionGroups/Statement](../DecompositionGroups/Statement.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₁₄`
 
-~~~lean
-def TameLocalGroupStructure : Prop := ForallGlobalFunctionField fun p _ _ _ K _ _ => ∀ (F : IntermediateField K (HE.Cl K)) (w : ValuationSubring (HE.Cl K)) (t : HE.Cl K) (m : ℕ), FiniteDimensional K F →…
-~~~
+In this directory, [TameInertia.KummerRatio](KummerRatio.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusExponent.lean](FrobeniusExponent.lean#L79) at line 79
+- $( A : \mathbf{N1} \thinspace C )$
 
-~~~lean
-theorem powLimit_lim (g₀ h : HE.GK K) (a : ℕ) (ha : 1 ≤ a) (Hg : ∀ x ∈ HE.kSet (K := K) p, g₀ x = x ^ p ^ a)
-~~~
+- $( x : C )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \in A \land x^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₁₄
+    (A : ValuationSubring C)
+    (x : C)
+    (hx : x ≠ 0) :
+    A.valuation x = 1 ↔ x ∈ A ∧ x⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianStatements"]
+    m1["KummerRatio"]
+    m2["CharacterPullback"]
+    m3["TopTermFormula"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TameInertia.AbelianStatements](AbelianStatements.lean) · [TameInertia.KummerRatio](KummerRatio.lean) · [Correspondences.CharacterPullback](../../FundamentalGroups/Correspondences/CharacterPullback.lean) · [GroupRingDeterminant.TopTermFormula](../../LFunctions/GroupRingDeterminant/TopTermFormula.lean)
 
 ## Files here
 
@@ -99,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TameGenerator | 6 | [TameInertia/Uniformizer](Uniformizer.lean) → [TameGenerator/FromConjugacy](../TameGenerator/FromConjugacy.lean) |
 | WildInertia | 4 | [TameInertia/AutomorphismPeriods](AutomorphismPeriods.lean) → [WildInertia/Subgroup](../WildInertia/Subgroup.lean) |
 | Assembly | 3 | [TameInertia/Commutation](Commutation.lean) → [FunctionFieldHomomorphisms/InertiaCentraliser](../../Assembly/FunctionFieldHomomorphisms/InertiaCentraliser.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

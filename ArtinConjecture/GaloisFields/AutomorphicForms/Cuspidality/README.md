@@ -16,17 +16,52 @@ One exit from this directory is [TotallyComplexField](TotallyComplexField.lean),
 
 [Cuspidality/TotallyComplexField](TotallyComplexField.lean) → [BaseChange/ParametersAllPlaces](../../Assembly/BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyComplexField.lean](TotallyComplexField.lean#L42) at line 42
+## Statement of `gam_cases`
 
-~~~lean
-theorem ArtinGalois.ArchimedeanStandardDatum.cuspN_holds : ArtinGalois.ArchimedeanStandardDatum.CuspidalityStatementTotallyComplex := ArtinGaloisProofs.CuspConditionTotallyComplex.cuspN
-~~~
+In this directory, [Cuspidality.LatticeHeights](LatticeHeights.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspParabolics.lean](CuspParabolics.lean#L75) at line 75
+- $\lbrace \gamma : \mathsf{GiN} \thinspace E \thinspace n \times \mathsf{GfN} \thinspace E \thinspace n \rbrace$
 
-~~~lean
-theorem czPar (d : LatticeDatumChoices₃ E n) (hG : AutomorphicCohomology.GraysonHeightProperties) (h1 : DegreeInvariance) (h2 : DegreeSupermodularNorthcott) (hL : LocallySymmetricDeRham.MatrixLieAlgebra…
-~~~
+- $( h \gamma : \gamma \in \mathsf{latticeImage} \thinspace d . g )$
+
+The conclusion is
+
+$$
+\exists ( \eta : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) \thinspace E ) \thinspace ( m : \mathbb{Z} ) , \gamma = \mathsf{eH} \thinspace E \thinspace n \thinspace ( \mathsf{gE} \thinspace \eta \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gam_cases
+    {γ : GiN E n × GfN E n}
+    (hγ : γ ∈ latticeImage d.g) :
+    ∃ (η : GL (Fin (n + 1)) E) (m : ℤ), γ = eH E n (gE η m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalCohomology"]
+    m1["LatticeHeights"]
+    m2["CuspHeights"]
+    m3["ReductionTheory"]
+    m4["CuspDecay"]
+    m5["CuspParabolics"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyComplexFields.CuspidalCohomology](../../Statements/TotallyComplexFields/CuspidalCohomology.lean) · [Cuspidality.LatticeHeights](LatticeHeights.lean) · [GeneralLinearCohomology.CuspHeights](../../../../Reciprocity/RegularWeight/AutomorphicForms/GeneralLinearCohomology/CuspHeights.lean) · [Cuspidality.ReductionTheory](ReductionTheory.lean) · [Cuspidality.CuspDecay](CuspDecay.lean) · [Cuspidality.CuspParabolics](CuspParabolics.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorDecomposition | 2 | [Cuspidality/TotallyComplexField](TotallyComplexField.lean) → [TensorDecomposition/HypothesesHold](../TensorDecomposition/HypothesesHold.lean) |
 | AllFieldsProofs | 1 | [Cuspidality/TotallyComplexField](TotallyComplexField.lean) → [BettiBound/SphericalModelTransfer](../../../AllFieldsProofs/AutomorphicForms/BettiBound/SphericalModelTransfer.lean) |
 | CentralContraction | 1 | [Cuspidality/CuspParabolics](CuspParabolics.lean) → [CentralContraction/CentralDirection](../CentralContraction/CentralDirection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

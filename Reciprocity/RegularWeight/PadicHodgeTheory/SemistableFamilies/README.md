@@ -16,17 +16,49 @@ One exit from this directory is [PeriodMatrixLaws](PeriodMatrixLaws.lean), impor
 
 [SemistableFamilies/PeriodMatrixLaws](PeriodMatrixLaws.lean) → [LocalComponents/CentralCharacterUnits](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/LocalComponents/CentralCharacterUnits.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodMatrixLaws.lean](PeriodMatrixLaws.lean#L566) at line 566
+## Statement of `localCyclotomicCharacter_mul`
 
-~~~lean
-theorem realN_of_weilDeligneLaws {p : ℕ} [Fact p.Prime] (hE : T.NilpotentExpLaws p) (_hC : T.LogCocycleLaws p) (hI : T.PeriodInvariants₂ p) (h1 : T.RealN1 p)
-~~~
+In this directory, [SemistableFamilies.TraceForm](TraceForm.lean#L370) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodRingInjectivity.lean](PeriodRingInjectivity.lean#L18) at line 18
+- $( a \thinspace b : \Gamma \thinspace p )$
 
-~~~lean
-theorem periodRing_inclusion_injective {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (h : E ≤ E') :
-~~~
+The conclusion is
+
+$$
+\mathsf{epsL} \thinspace ( a \cdot b ) = \mathsf{epsL} \thinspace a \cdot \mathsf{epsL} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localCyclotomicCharacter_mul
+    (a b : Γ p) :
+    epsL (a * b) = epsL a * epsL b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodMatrixLaws"]
+    m1["TraceForm"]
+    m2["AdmissibleSublattices"]
+    m3["Points"]
+    m4["SymmetricPowerPurity"]
+    m5["IsomorphismInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistableFamilies.PeriodMatrixLaws](PeriodMatrixLaws.lean) · [SemistableFamilies.TraceForm](TraceForm.lean) · [SemistableFamilies.AdmissibleSublattices](AdmissibleSublattices.lean) · [BreuilKisinModules.Points](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Points.lean) · [SemistableFamilies.SymmetricPowerPurity](SymmetricPowerPurity.lean) · [SemistableFamilies.IsomorphismInvariance](IsomorphismInvariance.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 5 | [SemistableFamilies/PeriodMatrixLaws](PeriodMatrixLaws.lean) → [ParahoricLevel/FrobeniusFlagRoots](../../HeckeAlgebras/ParahoricLevel/FrobeniusFlagRoots.lean) |
 | WeightChangeAtP | 5 | [SemistableFamilies/PeriodMatrixLaws](PeriodMatrixLaws.lean) → [WeightChangeAtP/BlockDiagonalBasis](../WeightChangeAtP/BlockDiagonalBasis.lean) |
 | EllipticCurves | 4 | [SemistableFamilies/PeriodMatrixLaws](PeriodMatrixLaws.lean) → [MonodromyOverP/Statements](../../EllipticCurves/MonodromyOverP/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [AuxiliaryFields/ImaginaryQuadraticCompositum](A
 
 [AuxiliaryFields/ImaginaryQuadraticCompositum](AuxiliaryFields/ImaginaryQuadraticCompositum.lean) → [IwahoriCongruence/PolarisedCase](../GaloisRepresentations/IwahoriCongruence/PolarisedCase.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AuxiliaryFields/ImaginaryQuadraticCompositum.lean](AuxiliaryFields/ImaginaryQuadraticCompositum.lean#L228) at line 228
+## Statement of `sub_one_le_triangular_and_neg_le`
 
-~~~lean
-theorem supercuspidalBaseChange_of_lattice_big : EichlerShimuraIwahori.SolubleBaseChangeStatements.SolubleBaseChangeApproximant → EichlerShimuraIwahori.SolubleBaseChangeStatements.LatticeSymmetricPairin…
-~~~
+In this subtree, [AuxiliaryFields.PadicComplexIsomorphism](AuxiliaryFields/PadicComplexIsomorphism.lean#L1917) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryFields/PadicComplexIsomorphism.lean](AuxiliaryFields/PadicComplexIsomorphism.lean#L2369) at line 2369
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem thetaSeriesFirstOrder_holds (p : ℕ) [Fact p.Prime] : ThetaSeriesFirstOrder p := fun k =>
-~~~
+The conclusion is
+
+$$
+n - 1 \le n \cdot ( n - 1 ) / 2 \land - n \le n \cdot ( n - 1 ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_one_le_triangular_and_neg_le
+    (n : ℤ) :
+    n - 1 ≤ n * (n - 1) / 2 ∧ -n ≤ n * (n - 1) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["PadicComplexIsomorphism"]
+    m2["FontaineLaffaille<br/>Statements"]
+    m3["SymmetricPairing"]
+    m4["Main"]
+    m5["StrongIrreducibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [AuxiliaryFields.PadicComplexIsomorphism](AuxiliaryFields/PadicComplexIsomorphism.lean) · [LiftingRings.FontaineLaffailleStatements](../../../Functoriality/SmallRank/GaloisRepresentations/LiftingRings/FontaineLaffailleStatements.lean) · [Polarisations.SymmetricPairing](../GaloisRepresentations/Polarisations/SymmetricPairing.lean) · [MonodromyOverP.Main](../EllipticCurves/MonodromyOverP/Main.lean) · [CrystallinePotentialAutomorphy.StrongIrreducibility](../GaloisRepresentations/CrystallinePotentialAutomorphy/StrongIrreducibility.lean)
 
 ## Subdirectories
 
@@ -56,5 +88,3 @@ theorem thetaSeriesFirstOrder_holds (p : ℕ) [Fact p.Prime] : ThetaSeriesFirstO
 | AutomorphicForms | 1 | [AuxiliaryFields/SolubleChainField](AuxiliaryFields/SolubleChainField.lean) → [IwahoriOperators/LocalHeckeOperators](../AutomorphicForms/IwahoriOperators/LocalHeckeOperators.lean) |
 | EllipticCurves | 1 | [AuxiliaryFields/PadicComplexIsomorphism](AuxiliaryFields/PadicComplexIsomorphism.lean) → [MonodromyOverP/Main](../EllipticCurves/MonodromyOverP/Main.lean) |
 | LinearAlgebra | 1 | [AuxiliaryFields/PadicComplexIsomorphism](AuxiliaryFields/PadicComplexIsomorphism.lean) → [JordanTypes/ShapeCharacter](../LinearAlgebra/JordanTypes/ShapeCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

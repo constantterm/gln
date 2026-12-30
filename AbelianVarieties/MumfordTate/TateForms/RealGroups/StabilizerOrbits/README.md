@@ -16,17 +16,53 @@ One exit from this directory is [LieAlgebraBasis](LieAlgebraBasis.lean), importe
 
 [StabilizerOrbits/LieAlgebraBasis](LieAlgebraBasis.lean) → [SiegelHodgeLocus/Grading](../../ModuliSpaces/SiegelHodgeLocus/Grading.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LieAlgebraBasis.lean](LieAlgebraBasis.lean#L342) at line 342
+## Statement of `exists_tensorEval_eq_of_mem_stabilizer`
 
-~~~lean
-theorem exists_rational_basis_stabilizerLie (W : Submodule ℚ (Ten ℚ J (g + g))) :
-~~~
+In this directory, [StabilizerOrbits.LieAlgebraBasis](LieAlgebraBasis.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ManyRationalPoints.lean](ManyRationalPoints.lean#L17) at line 17
+- $( \mathsf{hT} : T \in \mathsf{stabG} \thinspace W )$
 
-~~~lean
-theorem exists_many (hF : Facts g) (hg : 0 < g) {W : Submodule ℚ (Ten ℚ J (g + g))} {T : Type}
-~~~
+- $\lbrace w : \mathsf{Ten} \thinspace S \thinspace J \thinspace ( g + g ) \rbrace$
+
+- $( \mathsf{hw} : w \in W )$
+
+The conclusion is
+
+$$
+\exists u \in W , \mathsf{ev} \thinspace u \thinspace T = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tensorEval_eq_of_mem_stabilizer
+    (hT : T ∈ stabG W)
+    {w : Ten S J (g + g)}
+    (hw : w ∈ W) :
+    ∃ u ∈ W, ev u T = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixNorm"]
+    m1["LieAlgebraBasis"]
+    m2["Grading"]
+    m3["StableLines"]
+    m4["TateLineIsHodge"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymplecticMatrices.MatrixNorm](../../LinearAlgebra/SymplecticMatrices/MatrixNorm.lean) · [StabilizerOrbits.LieAlgebraBasis](LieAlgebraBasis.lean) · [SiegelHodgeLocus.Grading](../../ModuliSpaces/SiegelHodgeLocus/Grading.lean) · [MumfordTateGroup.StableLines](../../GaloisRepresentations/MumfordTateGroup/StableLines.lean) · [MumfordTateGroup.TateLineIsHodge](../../GaloisRepresentations/MumfordTateGroup/TateLineIsHodge.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [StabilizerOrbits/LieAlgebraBasis](LieAlgebraBasis.lean) → [MumfordTateGroup/StableLines](../../GaloisRepresentations/MumfordTateGroup/StableLines.lean) |
 | LinearAlgebra | 3 | [StabilizerOrbits/LieAlgebraBasis](LieAlgebraBasis.lean) → [TensorForms/SubspaceAsLine](../../LinearAlgebra/TensorForms/SubspaceAsLine.lean) |
 | Motives | 1 | [StabilizerOrbits/ManyRationalPoints](ManyRationalPoints.lean) → [TateHodgeTensors/StabilizerStable](../../Motives/TateHodgeTensors/StabilizerStable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

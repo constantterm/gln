@@ -16,17 +16,61 @@ One exit from this directory is [Part03](Part03.lean), imported by [Assembly/Gro
 
 [GaloisAction/Part03](Part03.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L19) at line 19
+## Statement of `gal_join`
 
-~~~lean
-theorem all_of (hRE : NonPolarizableAndCovers.RiemannExistenceTheorem) (hB : Base)
-~~~
+In this directory, [GaloisAction.Assembly](Assembly.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L112) at line 112
+- $( b : \mathsf{Base} )$
 
-~~~lean
-theorem gal_join (b : Base) (ta : T.PathGroupTopologyFacts) (bp : T.Bump) (fp : T.FrP) (fv : T.FrV) :
-~~~
+- $( \mathsf{ta} : T . \mathbf{N1} )$
+
+- $( \mathsf{bp} : T . \mathsf{Bump} )$
+
+- $( \mathsf{fp} : T . \mathsf{FrP} )$
+
+- $( \mathsf{fv} : T . \mathsf{FrV} )$
+
+Here $\mathbf{N1}$ denotes `PathGroupTopologyFacts`, $\mathbf{N2}$ denotes `GaloisActionStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \land \mathsf{JoinStep} \land \mathsf{BelyiStep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_join
+    (b : Base)
+    (ta : T.PathGroupTopologyFacts)
+    (bp : T.Bump)
+    (fp : T.FrP)
+    (fv : T.FrV) :
+    GaloisActionStatement ∧ JoinStep ∧ BelyiStep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Assembly"]
+    m2["Part04"]
+    m3["KummerPart17"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaloisAction.Part03](Part03.lean) · [GaloisAction.Assembly](Assembly.lean) · [GaloisAction.Part04](Part04.lean) · [AlgebraicClosure.KummerPart17](../../FieldTheory/AlgebraicClosure/KummerPart17.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -62,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 33 | [GaloisAction/Algebra](Algebra.lean) → [AlgebraicClosure/KummerPart17](../../FieldTheory/AlgebraicClosure/KummerPart17.lean) |
 | Assembly | 3 | [GaloisAction/Assembly](Assembly.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
 | FundamentalGroups | 1 | [GaloisAction/Algebra](Algebra.lean) → [Marking/Statement](../../FundamentalGroups/Marking/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

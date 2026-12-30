@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [DeepDilation/Main](Main.lean) → [AuxiliaryField/Dilation](../../DeformationComponents/AuxiliaryField/Dilation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `coe_toInts₂`
 
-~~~lean
-theorem main : ST.splittingComponentDeepDilation (p := p) := by
-~~~
+In this directory, [DeepDilation.Dilation](Dilation.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dilation.lean](Dilation.lean#L164) at line 164
+- $\lbrace E : \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem mem_uniformizer_mul_maximalIdeal_of_prime_dvd {E : PField p} {ϖ : IntegerSubring₂ E} (hϖ : ‖ϖ.1‖ < 1) (h3 : ϖ ^ 3 ∣ (p : IntegerSubring₂ E)) {B : Dom E} {x : B}
-~~~
+- $( o : \mathbf{N1} . \mathsf{OE} \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `LocalLiftingRing`.
+
+The conclusion is
+
+$$
+( \mathsf{toI} \thinspace E \thinspace o ) . 1 = o . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_toInts₂
+    {E : PField p}
+    (o : LocalLiftingRing.OE E) :
+    (toI E o).1 = o.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Disc"]
+    m1["Dilation"]
+    m2["Defs"]
+    m3["FramedDeformations.Main"]
+    m4["DeepDilation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DomainFamilies.Disc](../../../AllFields/EveryField/Automorphy/DomainFamilies/Disc.lean) · [DeepDilation.Dilation](Dilation.lean) · [Statements.Defs](../../DeformationComponents/Statements/Defs.lean) · [FramedDeformations.Main](../../../../Reciprocity/RegularWeight/GaloisRepresentations/FramedDeformations/Main.lean) · [DeepDilation.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [DeepDilation/Main](Main.lean) → [AuxiliaryField/Dilation](../../DeformationComponents/AuxiliaryField/Dilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

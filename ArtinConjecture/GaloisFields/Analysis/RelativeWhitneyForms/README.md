@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Poincar
 
 [RelativeWhitneyForms/Main](Main.lean) → [PoincareDuality/Nondegeneracy](../../Topology/PoincareDuality/Nondegeneracy.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `coefficientRep_one`
 
-~~~lean
-theorem ArtinGalois.Z4CPO.whitneyFormRelativeCocycle_holds : ArtinGalois.Z4CPO.WhitneyFormRelativeCocycle := by
-~~~
+In this directory, [RelativeWhitneyForms.FormOfCochain](FormOfCochain.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HomologousCaps.lean](HomologousCaps.lean#L182) at line 182
+- $( \mathsf{dual} : \mathsf{Bool} )$
 
-~~~lean
-theorem Dat.homEq (hS : X.Std) (hε : 0 < ε) (hε1 : ε < 1) (ht : 0 ≤ t) {n q : ℕ}
-~~~
+The conclusion is
+
+$$
+X . \rho \thinspace \mathsf{dual} \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coefficientRep_one
+    (dual : Bool) :
+    X.ρ dual 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartitionExistence"]
+    m1["FormOfCochain"]
+    m2["CompactTruncation"]
+    m3["CapSurjectivity"]
+    m4["SimplexIntegrals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RelativeWhitneyForms.PartitionExistence](PartitionExistence.lean) · [RelativeWhitneyForms.FormOfCochain](FormOfCochain.lean) · [MahlerCriterion.CompactTruncation](../../Lattices/MahlerCriterion/CompactTruncation.lean) · [LocallySymmetricSpaces.CapSurjectivity](../../Statements/LocallySymmetricSpaces/CapSurjectivity.lean) · [RelativeWhitneyForms.SimplexIntegrals](SimplexIntegrals.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Topology | 2 | [RelativeWhitneyForms/Main](Main.lean) → [PoincareDuality/Nondegeneracy](../../Topology/PoincareDuality/Nondegeneracy.lean) |
 | SolubleLayers | 1 | [RelativeWhitneyForms/HomologousCaps](HomologousCaps.lean) → [RelativeCycles/CycleVanishing](../../../SolubleLayers/LinearMethod/RelativeCycles/CycleVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,63 @@ One exit from this directory is [IntegrationRelations](IntegrationRelations.lean
 
 [PolarMeasure/IntegrationRelations](IntegrationRelations.lean) → [BlockStep/Statement](../../../AllFields/EveryField/BlockStep/Statement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegrationRelations.lean](IntegrationRelations.lean#L165) at line 165
+## Statement of `pow_p_sub_one`
 
-~~~lean
-theorem integ_relation_of_const_relation (P : Step C 𝔯 n M) (f : 𝔯.Λ →+* O) [IsLocalHom f] (clear : P.Clear f) (x : 𝔯.Λ →+* L)
-~~~
+In this directory, [PolarMeasure.FiniteDifferences](FiniteDifferences.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polar.lean](Polar.lean#L12) at line 12
+- $\lbrace \Lambda : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_polar_lift (C : Ctx F W) (𝔯 : Rings p W) {χ : F.G →* 𝔯.Λˣ} (small : ∀ g, ¬ IsUnit ((χ g : 𝔯.Λ) - 1))
-~~~
+- $[ \mathsf{CommRing} \thinspace \Lambda ]$
+
+- $[ \mathsf{IsLocalRing} \thinspace \Lambda ]$
+
+- $( \mathsf{hp} : ( p : \Lambda ) \in \mathsf{maximalIdeal} \thinspace \Lambda )$
+
+- $\lbrace y : \Lambda \rbrace$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hy} : y - 1 \in \mathsf{maximalIdeal} \thinspace \Lambda^{( m + 1 )} )$
+
+The conclusion is
+
+$$
+y^{p} - 1 \in \mathsf{maximalIdeal} \thinspace \Lambda^{( m + 2 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_p_sub_one
+    {Λ : Type}
+    [CommRing Λ]
+    [IsLocalRing Λ]
+    (hp : (p : Λ) ∈ maximalIdeal Λ)
+    {y : Λ}
+    {m : ℕ}
+    (hy : y - 1 ∈ maximalIdeal Λ ^ (m + 1)) :
+    y ^ p - 1 ∈ maximalIdeal Λ ^ (m + 2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words.Polar"]
+    m1["FiniteDifferences"]
+    m2["XiMeasureDefs"]
+    m3["PolarMeasure.Polar"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Words.Polar](../../../AllFields/PatchedComplexes/Words/Polar.lean) · [PolarMeasure.FiniteDifferences](FiniteDifferences.lean) · [BlockStep.XiMeasureDefs](../../../AllFields/EveryField/BlockStep/XiMeasureDefs.lean) · [PolarMeasure.Polar](Polar.lean)
 
 ## Files here
 
@@ -54,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PolarMeasure/IntegrationRelations](IntegrationRelations.lean) → [BlockStep/Statement](../../../AllFields/EveryField/BlockStep/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

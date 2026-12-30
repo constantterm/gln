@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Assem
 
 [KrasnerGlobalization/Main](Main.lean) → [Assembly/SolubleTotallyRealField](../../../AllFields/EveryField/Assembly/SolubleTotallyRealField.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `iota_fst`
 
-~~~lean
-theorem ArtinGalois.LocalGlobalisation.krasnerOfLocalLanglands_holds : ArtinGalois.LocalGlobalisation.KrasnerOfLocalLanglands := by
-~~~
+In this directory, [KrasnerGlobalization.WeilGroupMap](WeilGroupMap.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberFieldModel.lean](NumberFieldModel.lean#L10) at line 10
+- $( w^{\prime} : y . W )$
 
-~~~lean
-theorem field_of (F : DworkFamily.St.Fld) [NumberField F] (v : RamanujanSelberg.Pl F) (a0 : (lf v).Kb) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{iota} \thinspace \mathsf{hL} \thinspace e \thinspace w^{\prime} ) . 1 . 1 = \mathsf{conj} \thinspace e \thinspace w^{\prime} . 1 . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_fst
+    (w' : y.W) :
+    (iota hL e w').1.1 = conj e w'.1.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["WeilGroupMap"]
+    m2["UniquePlace"]
+    m3["ExtendCharacter"]
+    m4["AbelianQuotients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[KrasnerGlobalization.Conjugation](Conjugation.lean) · [KrasnerGlobalization.WeilGroupMap](WeilGroupMap.lean) · [KrasnerGlobalization.UniquePlace](UniquePlace.lean) · [DeepRamification.ExtendCharacter](../../../SolubleLayers/AutomorphicForms/RankinSelberg/DeepRamification/ExtendCharacter.lean) · [WeilGroupOpenSubgroups.AbelianQuotients](../WeilGroupOpenSubgroups/AbelianQuotients.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilGroupOpenSubgroups | 2 | [KrasnerGlobalization/WeilGroupMap](WeilGroupMap.lean) → [WeilGroupOpenSubgroups/AbelianQuotients](../WeilGroupOpenSubgroups/AbelianQuotients.lean) |
 | Assembly | 1 | [KrasnerGlobalization/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | Families | 1 | [KrasnerGlobalization/WeilGroupDegrees](WeilGroupDegrees.lean) → [RamifiedDescent/InertiaSurjection](../../Families/RamifiedDescent/InertiaSurjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

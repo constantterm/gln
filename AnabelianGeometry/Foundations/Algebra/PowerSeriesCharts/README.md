@@ -16,17 +16,51 @@ One exit from this directory is [Generators](Generators.lean), imported by [Numb
 
 [PowerSeriesCharts/Generators](Generators.lean) → [OpenSubgroups/PointConditions](../../NumberFields/OpenSubgroups/PointConditions.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L14) at line 14
+## Statement of `rankTwoSurfaceWords_of_divisible`
 
-~~~lean
-abbrev MarkedGeneratorIndex (a d s : ℕ) : Type := Fin a ⊕ Fin d ⊕ (Fin s × Bool)
-~~~
+In a related module on the import path, [MagnusExpansion.RankTwoDivisibleStatement](../../MagnusExpansion/RankTwoDivisibleStatement.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartVariables.lean](ChartVariables.lean#L14) at line 14
+- $( h : \mathbf{N1} )$
 
-~~~lean
-abbrev ChartVariableIndex (a d s : ℕ) : Type := (Fin a × Fin 3) ⊕ Fin d ⊕ (Fin s × Bool) ⊕ (Fin d ⊕ Fin s)
-~~~
+Here $\mathbf{N1}$ denotes `RankTwoSurfaceWordsDivisible`, $\mathbf{N2}$ denotes `RankTwoSurfaceWords`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rankTwoSurfaceWords_of_divisible
+    (h : RankTwoSurfaceWordsDivisible) :
+    RankTwoSurfaceWords
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPPresentation"]
+    m1["RankTwoDivisible<br/>Statement"]
+    m2["Generators"]
+    m3["ChartVariables"]
+    m4["PointConditions"]
+    m5["Defs"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m2 --> m4
+    m5 --> m1
+```
+
+[FilteredGroupCocycles.ProPPresentation](../../FilteredGroupCocycles/ProPPresentation.lean) · [MagnusExpansion.RankTwoDivisibleStatement](../../MagnusExpansion/RankTwoDivisibleStatement.lean) · [PowerSeriesCharts.Generators](Generators.lean) · [PowerSeriesCharts.ChartVariables](ChartVariables.lean) · [OpenSubgroups.PointConditions](../../NumberFields/OpenSubgroups/PointConditions.lean) · [FilteredGroupCocycles.Defs](../../FilteredGroupCocycles/Defs.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [PowerSeriesCharts/ChartVariables](ChartVariables.lean) → [ProModularity/MatrixProducts](../../AutomorphicForms/ProModularity/MatrixProducts.lean) |
 | ClassFieldTheory | 1 | [PowerSeriesCharts/FractionFieldCoefficients](FractionFieldCoefficients.lean) → [PrimeExponent/VariablePrime](../../ClassFieldTheory/PrimeExponent/VariablePrime.lean) |
 | NumberFields | 1 | [PowerSeriesCharts/Generators](Generators.lean) → [OpenSubgroups/PointConditions](../../NumberFields/OpenSubgroups/PointConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

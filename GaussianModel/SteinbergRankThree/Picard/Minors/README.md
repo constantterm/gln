@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Minors/Main](Main.lean) → [Picard/MultiplicityBound](../MultiplicityBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `slots_eq_some`
 
-~~~lean
-theorem exists_relation (cont : Continuous ψ) (compact : HasCompactSupport ψ) (symm : ∀ u, ψ u⁻¹ = ψ u) (n : t ≠ 0) :
-~~~
+In this directory, [Minors.CupProduct](CupProduct.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $\lbrace j \thinspace i \thinspace t \rbrace$
 
-~~~lean
-structure Piece where
-~~~
+The conclusion is
+
+$$
+\mathsf{slots} \thinspace r \thinspace j = \mathsf{some} \thinspace ( i , t ) \leftrightarrow j . 1 = 2 \cdot i + t + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slots_eq_some
+    {j i t} :
+    slots r j = some (i, t) ↔ j.1 = 2 * i + t + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleNumber"]
+    m1["CupProduct"]
+    m2["DiagonalTranslates"]
+    m3["CohomologyGrowth.Main"]
+    m4["Minors.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Minors.CocycleNumber](CocycleNumber.lean) · [Minors.CupProduct](CupProduct.lean) · [Minors.DiagonalTranslates](DiagonalTranslates.lean) · [CohomologyGrowth.Main](CohomologyGrowth/Main.lean) · [Minors.Main](Main.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntersectionNumbers.lean | 1 | [Minors/Defs](Defs.lean) → [Picard/IntersectionNumbers](../IntersectionNumbers.lean) |
 | MultiplicityBound.lean | 1 | [Minors/Main](Main.lean) → [Picard/MultiplicityBound](../MultiplicityBound.lean) |
 | Nets | 1 | [Minors/Defs](Defs.lean) → [Relations/GlobalSections](../Nets/Relations/GlobalSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

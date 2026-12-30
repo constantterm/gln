@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AnnulusFactorization/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `bi_inter`
 
-~~~lean
-theorem bi_ann (hF : FactorisationProperty) (hS : AdditiveSplittingAnnulus) (hT : Tail_Cut) : BirkhoffFactorisationAnnulus := by
-~~~
+In this directory, [AnnulusFactorization.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r \thinspace R : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\mathsf{ball} \thinspace ( 0 : \mathbb{C} ) \thinspace R \cap \mathsf{Out} \thinspace r = \mathsf{OpenAnnulus}_{2} \thinspace r \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bi_inter
+    (r R : ℝ) :
+    ball (0 : ℂ) R ∩ Out r = OpenAnnulus₂ r R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExponentialBounds"]
+    m1["Annulus<br/>Factorization.Main"]
+    m2["Theorems"]
+    m3["Strips"]
+    m4["RiemannExistence.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CartanLemma.ExponentialBounds](../CartanLemma/ExponentialBounds.lean) · [AnnulusFactorization.Main](Main.lean) · [HolomorphicSplitting.Theorems](../Theorems.lean) · [CartanLemma.Strips](../CartanLemma/Strips.lean) · [RiemannExistence.Main](../../RiemannExistence/Main.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [AnnulusFactorization/Main](Main.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

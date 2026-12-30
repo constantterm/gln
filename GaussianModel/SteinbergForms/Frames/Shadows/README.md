@@ -16,17 +16,47 @@ One exit from this directory is [Margins](Margins.lean), imported by [Model/Rati
 
 [Shadows/Margins](Margins.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Margins.lean](Margins.lean#L33) at line 33
+## Statement of `mul_excess_shade_le₂`
 
-~~~lean
-theorem plateau_lower (d : 0 ≤ δ) : ∀ᶠ f : Profile G in SteinbergRankThree.plateau G 1, (1 - 4 * G.m * δ) * (cube f).area ≤ ((cube f).lower δ).area := by
-~~~
+In this directory, [Shadows.JetShadow](JetShadow.lean#L116) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Plateau.lean](Plateau.lean#L39) at line 39
+- $( \tau \thinspace Y )$
 
-~~~lean
-theorem Variety.plateau_isCell {Ω : Lin} [Tensor Ω] [Complete Ω] {P : Type} [MulAction G P] (S : Variety Ω G P) (p : t.Pos) :
-~~~
+The conclusion is
+
+$$
+\tau \cdot \mathsf{exc} \thinspace Y \thinspace ( v . \mathsf{shade} \thinspace E \thinspace \tau \thinspace A ) \le v . \mathsf{acts} \thinspace E \thinspace Y \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_excess_shade_le₂
+    (τ Y) :
+    τ * exc Y (v.shade E τ A) ≤ v.acts E Y A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Actions"]
+    m1["JetShadow"]
+    m2["ConstantsCommute"]
+    m3["CellDependence"]
+    m4["Stacks"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Shadows.Actions](Actions.lean) · [Shadows.JetShadow](JetShadow.lean) · [Shadows.ConstantsCommute](ConstantsCommute.lean) · [Shadows.CellDependence](CellDependence.lean) · [Shadows.Stacks](Stacks.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThickPoints | 3 | [Shadows/Basic](Basic.lean) → [ThickPoints/Isotropy](../ThickPoints/Isotropy.lean) |
 | Wronskians | 2 | [Shadows/Plateau](Plateau.lean) → [Wronskians/OpenSubgroups](../Wronskians/OpenSubgroups.lean) |
 | Defs.lean | 1 | [Shadows/Defs](Defs.lean) → [Frames/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

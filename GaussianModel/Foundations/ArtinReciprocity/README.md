@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Heck
 
 [ArtinReciprocity/Main](Main.lean) → [Hecke/Main](../Hecke/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ne_zero`
 
-~~~lean
-theorem exists_ray_isFrob : ∃ (r : ℕ) (art : Ideal (𝓞 F) → Gal(K/F)), Ray r art ∧ IsFrob r art := by
-~~~
+In this directory, [ArtinReciprocity.CongruenceSubgroup](CongruenceSubgroup.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletRayClassCharacters.lean](DirichletRayClassCharacters.lean#L79) at line 79
+- $( \mathsf{hr} : 1 \lt r )$
 
-~~~lean
-theorem Ray.exists_prime {B : Type*} [CommMonoid B] {ψ : Ideal (𝓞 F) → B} (h : Ray r ψ) {𝔞 : Ideal (𝓞 F)} (k : Away r 𝔞) (N : ℕ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Small} \thinspace r \thinspace 1 \thinspace ( x - 1 ) \to x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero
+    (hr : 1 < r) :
+    Small r 1 (x - 1) → x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HerbrandQuotient"]
+    m1["CongruenceSubgroup"]
+    m2["NumbersWithLogarithms"]
+    m3["FirstInequality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArtinReciprocity.HerbrandQuotient](HerbrandQuotient.lean) · [ArtinReciprocity.CongruenceSubgroup](CongruenceSubgroup.lean) · [ArtinReciprocity.NumbersWithLogarithms](NumbersWithLogarithms.lean) · [ArtinReciprocity.FirstInequality](FirstInequality.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ArtinReciprocity/Main](Main.lean) → [CyclicBaseChange/ArtinHeckeCharacter](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CyclicBaseChange/ArtinHeckeCharacter.lean) |
 | FiniteCovers | 2 | [ArtinReciprocity/DirichletRayClassCharacters](DirichletRayClassCharacters.lean) → [AllPrimes/Compare](../../FiniteCovers/CuspForms/AllPrimes/Compare.lean) |
 | Hecke | 2 | [ArtinReciprocity/Main](Main.lean) → [Hecke/Main](../Hecke/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

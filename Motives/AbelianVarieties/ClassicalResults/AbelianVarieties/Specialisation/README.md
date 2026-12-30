@@ -16,17 +16,52 @@ One exit from this directory is [SpreadingOutLemmas](SpreadingOutLemmas.lean), i
 
 [Specialisation/SpreadingOutLemmas](SpreadingOutLemmas.lean) → [FaltingsTheorems/IsogenyNumberField](../FaltingsTheorems/IsogenyNumberField.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SpreadingOutLemmas.lean](SpreadingOutLemmas.lean#L125) at line 125
+## Statement of `mem_fix`
 
-~~~lean
-theorem pt_w {Y : AV ℂ} (x : Y.Pt) : x.left ≫ Y.X.hom = 𝟙 (Spec (.of ℂ)) := (Over.w x).trans (Spec.map_id _)
-~~~
+In this directory, [Specialisation.SpreadingOutLemmas](SpreadingOutLemmas.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteIndexSubgroups.lean](FiniteIndexSubgroups.lean#L14) at line 14
+- $\lbrace c : \mathsf{Set} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem stLarge : StLarge := by
-~~~
+- $\lbrace \sigma : \mathsf{RingAut} \thinspace \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+\sigma \in \mathsf{fix} \thinspace c \leftrightarrow \forall x \in c , \sigma \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    {c : Set ℂ}
+    {σ : RingAut ℂ} :
+    σ ∈ fix c ↔ ∀ x ∈ c, σ x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubalgebraStagesLimit"]
+    m1["SpreadingOutLemmas"]
+    m2["DescendFinitely<br/>ManyMorphisms"]
+    m3["SchemeStatements"]
+    m4["FunctionField<br/>OfDefinition"]
+    m5["MorphismField<br/>OfDefinition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Morphisms.SubalgebraStagesLimit](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/Morphisms/SubalgebraStagesLimit.lean) · [Specialisation.SpreadingOutLemmas](SpreadingOutLemmas.lean) · [NoetherianApproximation.DescendFinitelyManyMorphisms](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/NoetherianApproximation/DescendFinitelyManyMorphisms.lean) · [HalfTwist.SchemeStatements](../../Motives/HalfTwist/SchemeStatements.lean) · [Specialisation.FunctionFieldOfDefinition](FunctionFieldOfDefinition.lean) · [Specialisation.MorphismFieldOfDefinition](MorphismFieldOfDefinition.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Motives | 8 | [Specialisation/Automorphisms](Automorphisms.lean) → [HalfTwist/Main](../../Motives/HalfTwist/Main.lean) |
 | FaltingsTheorems | 1 | [Specialisation/SpreadingOutLemmas](SpreadingOutLemmas.lean) → [FaltingsTheorems/IsogenyNumberField](../FaltingsTheorems/IsogenyNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

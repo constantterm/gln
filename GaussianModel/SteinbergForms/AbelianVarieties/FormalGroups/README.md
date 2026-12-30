@@ -16,17 +16,46 @@ One exit from this directory is [FormalMaps](FormalMaps.lean), imported by [Legs
 
 [FormalGroups/FormalMaps](FormalMaps.lean) → [Points/FlagIdeals](../../Legs/Points/FlagIdeals.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormalMaps.lean](FormalMaps.lean#L239) at line 239
+## Statement of `Faithful.exists_reg`
 
-~~~lean
-theorem map_inv {z : Germ ι ι R} (u : IsUnit (jacobian z)) (j : R →+* S) : z.inv.map j = (z.map j).inv := by
-~~~
+In this directory, [FormalGroups.Depth](Depth.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShimuraTaniyama.lean](ShimuraTaniyama.lean#L157) at line 157
+- $( h : \mathsf{Faithful} \thinspace I \thinspace J )$
 
-~~~lean
-theorem Host.curves {c : (M →+* Qbar) → ℕ → Qbar} (t : ∀ i, α.Top φ P (α.type i) (c (α.type i))) (n : ∀ i, c (α.type i) ∈ numbers ℕ) :
-~~~
+- $( k : \mathsf{Faithful} \thinspace I \thinspace K )$
+
+The conclusion is
+
+$$
+\exists x \in I , \mathsf{Reg} \thinspace x \thinspace J \land \mathsf{Reg} \thinspace x \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Faithful.exists_reg
+    (h : Faithful I J)
+    (k : Faithful I K) :
+    ∃ x ∈ I, Reg x J ∧ Reg x K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depth"]
+    m1["Flatness"]
+    m2["SpecialFibres"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FormalGroups.Depth](Depth.lean) · [FormalGroups.Flatness](Flatness.lean) · [Points.SpecialFibres](../Points/SpecialFibres.lean)
 
 ## Files here
 
@@ -85,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 4 | [FormalGroups/FormalMaps](FormalMaps.lean) → [ThetaSections/BoundedSeries](../../Local/ThetaSections/BoundedSeries.lean) |
 | SpecialFibre | 4 | [FormalGroups/Defs](Defs.lean) → [SpecialFibre/WeilNumber](../SpecialFibre/WeilNumber.lean) |
 | Points | 2 | [FormalGroups/Flatness](Flatness.lean) → [Points/SpecialFibres](../Points/SpecialFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

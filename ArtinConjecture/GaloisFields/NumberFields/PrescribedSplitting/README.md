@@ -16,17 +16,54 @@ One exit from this directory is [RealCyclotomicField](RealCyclotomicField.lean),
 
 [PrescribedSplitting/RealCyclotomicField](RealCyclotomicField.lean) → [Assembly/VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealCyclotomicField.lean](RealCyclotomicField.lean#L53) at line 53
+## Statement of `star_root`
 
-~~~lean
-theorem tr {x : AlgebraicClosure ℚ} {m : ℕ} (hm : 0 < m) (hx : x ^ m = 1) :
-~~~
+In this directory, [PrescribedSplitting.RealCyclotomicField](RealCyclotomicField.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace \eta : \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EL.prescribed_splitting_fields_holds : ArtinGalois.EL.PrescribedLocalFields := by
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : 0 \lt m )$
+
+- $( h : \eta^{m} = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{star} \thinspace ( \eta + \eta^{( m - 1 )} ) = \eta + \eta^{( m - 1 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem star_root
+    {η : ℂ}
+    {m : ℕ}
+    (hm : 0 < m)
+    (h : η ^ m = 1) :
+    star (η + η ^ (m - 1)) = η + η ^ (m - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealCyclotomicField"]
+    m1["RootsOfUnityTraces"]
+    m2["VaryingPrime"]
+    m3["SplitPrimes"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[PrescribedSplitting.RealCyclotomicField](RealCyclotomicField.lean) · [PrescribedSplitting.RootsOfUnityTraces](RootsOfUnityTraces.lean) · [Assembly.VaryingPrime](../../../AllFields/EveryField/Assembly/VaryingPrime.lean) · [SolvableLayers.SplitPrimes](../SolvableLayers/SplitPrimes.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PrescribedSplitting/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | ClassFieldTheory | 1 | [PrescribedSplitting/Main](Main.lean) → [AuxiliaryCharacters/Main](../../ClassFieldTheory/AuxiliaryCharacters/Main.lean) |
 | SolubleLayers | 1 | [PrescribedSplitting/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

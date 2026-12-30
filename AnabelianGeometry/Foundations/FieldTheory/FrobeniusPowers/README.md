@@ -16,17 +16,56 @@ One exit from this directory is [FiniteFieldAutomorphism](FiniteFieldAutomorphis
 
 [FrobeniusPowers/FiniteFieldAutomorphism](FiniteFieldAutomorphism.lean) → [DecompositionAction/EndomorphismExponents](../../Families/DecompositionAction/EndomorphismExponents.lean) → … 28 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFieldAutomorphism.lean](FiniteFieldAutomorphism.lean#L13) at line 13
+## Statement of `pow_frobenius_mul_eq_self`
 
-~~~lean
-theorem exists_eq_frobenius_pow_on_fixed [Fact p.Prime] [CharP C p] [IsAlgClosed C] (σ : C →+* C) {d m : ℕ}
-~~~
+In this directory, [FrobeniusPowers.FixedPoints](FixedPoints.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPoints.lean](FixedPoints.lean#L52) at line 52
+- $\lbrace y : C \rbrace$
 
-~~~lean
-theorem mod_eq_of_frobenius_pow_eq_on_fixed [Fact p.Prime] [CharP C p] [IsAlgClosed C] {s a b : ℕ} (hs : 1 ≤ s)
-~~~
+- $\lbrace s : \mathbb{N} \rbrace$
+
+- $( h : y^{( p^{s} )} = y )$
+
+- $( q : \mathbb{N} )$
+
+The conclusion is
+
+$$
+y^{( p^{( s \cdot q )} )} = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_frobenius_mul_eq_self
+    {y : C}
+    {s : ℕ}
+    (h : y ^ (p ^ s) = y)
+    (q : ℕ) :
+    y ^ (p ^ (s * q)) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteField<br/>EmbeddingPowers"]
+    m1["FixedPoints"]
+    m2["FiniteFieldAutomorphism"]
+    m3["EndomorphismExponents"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusConjugacy.FiniteFieldEmbeddingPowers](../../FrobeniusConjugacy/FiniteFieldEmbeddingPowers.lean) · [FrobeniusPowers.FixedPoints](FixedPoints.lean) · [FrobeniusPowers.FiniteFieldAutomorphism](FiniteFieldAutomorphism.lean) · [DecompositionAction.EndomorphismExponents](../../Families/DecompositionAction/EndomorphismExponents.lean) · [FrobeniusCorrespondenceConjugation.Main](../../FundamentalGroups/FrobeniusCorrespondenceConjugation/Main.lean)
 
 ## Files here
 
@@ -52,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [FrobeniusPowers/FiniteFieldAutomorphism](FiniteFieldAutomorphism.lean) → [DecompositionAction/EndomorphismExponents](../../Families/DecompositionAction/EndomorphismExponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

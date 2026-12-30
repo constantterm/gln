@@ -16,17 +16,55 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [EveryFie
 
 [PreKernelLift/Assembly](Assembly.lean) → [Operators/BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L95) at line 95
+## Statement of `mem_wild_mul`
 
-~~~lean
-theorem cutProp (𝔰 : Stage Q K F) (a b : ℕ) : CutProp 𝔰 a b := by
-~~~
+In this directory, [PreKernelLift.PlacesAboveP](PlacesAboveP.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxDecomposition.lean](BoxDecomposition.lean#L627) at line 627
+- $\lbrace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem cut_plain (𝔰 : Stage Q K F) {N : ℕ} {Y : Set (Mat K N N)} (hY : Kron.IsTest (dom p 𝔰.j K N) Y) {ι' : Type}
-~~~
+- $\lbrace w : \mathsf{Pl} \thinspace K \rbrace$
+
+- $( h : w \in \mathsf{wild} \thinspace ( p \cdot j ) \thinspace K )$
+
+The conclusion is
+
+$$
+w \in \mathsf{wild} \thinspace p \thinspace K \lor w \in \mathsf{wild} \thinspace j \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wild_mul
+    {j : ℕ}
+    {w : Pl K}
+    (h : w ∈ wild (p * j) K) :
+    w ∈ wild p K ∨ w ∈ wild j K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["PlacesAboveP"]
+    m2["MatrixCocycleDefs"]
+    m3["BoxCycleVanishing"]
+    m4["CompletionIntegers"]
+    m5["BoxValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PreKernelLift.Support](Support.lean) · [PreKernelLift.PlacesAboveP](PlacesAboveP.lean) · [Operators.MatrixCocycleDefs](../../../AllFields/EveryField/Operators/MatrixCocycleDefs.lean) · [PreKernelLift.BoxCycleVanishing](BoxCycleVanishing.lean) · [PreKernelLift.CompletionIntegers](CompletionIntegers.lean) · [PreKernelBoxes.BoxValue](../PreKernelBoxes/BoxValue.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 3 | [PreKernelLift/Assembly](Assembly.lean) → [Operators/BoundaryTwistKernel](../../../AllFields/EveryField/Operators/BoundaryTwistKernel.lean) |
 | PreKernelBoxes | 2 | [PreKernelLift/BoxDecomposition](BoxDecomposition.lean) → [PreKernelBoxes/CutIndependence](../PreKernelBoxes/CutIndependence.lean) |
 | PreKernel | 1 | [PreKernelLift/BoxDecomposition](BoxDecomposition.lean) → [PreKernel/Uniqueness](../PreKernel/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

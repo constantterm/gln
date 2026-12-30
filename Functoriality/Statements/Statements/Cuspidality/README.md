@@ -16,17 +16,49 @@ One exit from this directory is [PrimeBaseChange](PrimeBaseChange.lean), importe
 
 [Cuspidality/PrimeBaseChange](PrimeBaseChange.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeBaseChange.lean](PrimeBaseChange.lean#L6) at line 6
+## Statement of `diffPos`
 
-~~~lean
-def SubfieldAdmissible : Prop := Ext fun F L _ _ _ _ _ => IsTotallyReal L ∨ IsCMField L → SolubleTowers.Admissible F
-~~~
+In a related module on the import path, [BaseChangeCuspidality.GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean#L430) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationsAndFamilies.lean](RepresentationsAndFamilies.lean#L10) at line 10
+- $( z : R )$
 
-~~~lean
-structure SatakeFamilyBasicsOver (F : Type) [Field F] [NumberField F] : Prop where
-~~~
+The conclusion is
+
+$$
+\exists p \in B . \mathsf{Pos} , \exists q \in B . \mathsf{Pos} , z = p - q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diffPos
+    (z : R) :
+    ∃ p ∈ B.Pos, ∃ q ∈ B.Pos, z = p - q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasedRings"]
+    m1["GaloisConjugate"]
+    m2["Defs"]
+    m3["AdjointPolynomial"]
+    m4["IcosahedralPair"]
+    m5["Main"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Cuspidality.BasedRings](BasedRings.lean) · [BaseChangeCuspidality.GaloisConjugate](../../AutomorphicForms/BaseChangeCuspidality/GaloisConjugate.lean) · [Cuspidality.Defs](../../AutomorphicForms/Cuspidality/Defs.lean) · [BasedRings.AdjointPolynomial](../../Algebra/BasedRings/AdjointPolynomial.lean) · [BasedRings.IcosahedralPair](../../Algebra/BasedRings/IcosahedralPair.lean) · [CuspForms.Main](../../../SmallRank/Assembly/CuspForms/Main.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 8 | [Cuspidality/ArtinMackeyStatements](ArtinMackeyStatements.lean) → [ArtinFamilies/InductionMatching](../../GaloisRepresentations/ArtinFamilies/InductionMatching.lean) |
 | RepresentationTheory | 4 | [Cuspidality/ArtinMackeyStatements](ArtinMackeyStatements.lean) → [FiniteGroups/InducedRepresentations](../../RepresentationTheory/FiniteGroups/InducedRepresentations.lean) |
 | LFunctions | 3 | [Cuspidality/FamilyStatements](FamilyStatements.lean) → [JacquetShalika/Classification](../../LFunctions/JacquetShalika/Classification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

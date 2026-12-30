@@ -16,17 +16,46 @@ One exit from this directory is [Displacement/Basic](Displacement/Basic.lean), i
 
 [Displacement/Basic](Displacement/Basic.lean) → [HardSubspaces/Subspace](../../LanglandsGroup/HardSubspaces/Subspace.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Displacement/Basic.lean](Displacement/Basic.lean#L109) at line 109
+## Statement of `relImage_le_iff`
 
-~~~lean
-theorem displacement_tables {S : Set Site} {P : Fin R → Set Site} {T : Fin R → Partition Ω α} {Θ : Fin R → Graph Ω}
-~~~
+In this directory, [AnchoredMultipliers.Charts](Charts.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [Displacement/Main.lean](Displacement/Main.lean#L98) at line 98
+The conclusion is
 
-~~~lean
-theorem smallDisplacement : SmallDisplacement := by
-~~~
+$$
+\Phi . \mathsf{relImage} \thinspace X \le \Phi . \mathsf{relImage} \thinspace Y \leftrightarrow X \le Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relImage_le_iff :
+    Φ.relImage X ≤ Φ.relImage Y ↔ X ≤ Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Heights"]
+    m1["Charts"]
+    m2["SiteRelations"]
+    m3["Basic"]
+    m4["Defs"]
+    m5["OperatorSums"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AnchoredMultipliers.Heights](Heights.lean) · [AnchoredMultipliers.Charts](Charts.lean) · [RichFields.SiteRelations](../RichFields/SiteRelations.lean) · [Displacement.Basic](Displacement/Basic.lean) · [Sheaves.Defs](Sheaves/Defs.lean) · [AnchoredMultipliers.OperatorSums](OperatorSums.lean)
 
 ## Subdirectories
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 2 | [Smoothing/AuxiliarySubspace](Smoothing/AuxiliarySubspace.lean) → [Smoothing/ConstantAutomorphisms](../Congruence/Smoothing/ConstantAutomorphisms.lean) |
 | AllRanks | 1 | [Smoothing/AuxiliarySubspace](Smoothing/AuxiliarySubspace.lean) → [FirstLeg/CrossRatios](../../AllRanks/Theta/FirstLeg/CrossRatios.lean) |
 | SteinbergRankThree | 1 | [Sheaves/Subsystems](Sheaves/Subsystems.lean) → [Relations/KernelApproximation](../../SteinbergRankThree/Descent/Flat/Jets/Relations/KernelApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

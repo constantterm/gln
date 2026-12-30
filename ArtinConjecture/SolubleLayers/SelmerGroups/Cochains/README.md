@@ -16,17 +16,49 @@ One exit from this directory is [Continuity](Continuity.lean), imported by [Ever
 
 [Cochains/Continuity](Continuity.lean) → [Automorphy/DomainFamiliesDefs](../../../AllFields/EveryField/Automorphy/DomainFamiliesDefs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Continuity.lean](Continuity.lean#L244) at line 244
+## Statement of `_root_.ArtinSoluble.isCont_int_iff`
 
-~~~lean
-theorem Cont.orbit (a : ρ.Cont A) {M : Type} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower A R M]
-~~~
+In this directory, [Cochains.Continuity](Continuity.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousCocycles.lean](ContinuousCocycles.lean#L116) at line 116
+- $[ \mathsf{CompactSpace} \thinspace T ]$
 
-~~~lean
-theorem mem_localInv {z : Ω} {x : X} : x ∈ localInv π z ↔ ∀ g : G, g • z = z → π g x = x := Iff.rfl
-~~~
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\mathsf{IsCont} \thinspace \mathbb{Z} \thinspace h \leftrightarrow \mathbf{N1} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ArtinSoluble.isCont_int_iff
+    [CompactSpace T] :
+    IsCont ℤ h ↔ IsLocallyConstant h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixRepresentation"]
+    m1["Continuity"]
+    m2["DomainFamiliesDefs"]
+    m3["JetLifting"]
+    m4["Places"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Representations.MatrixRepresentation](../Representations/MatrixRepresentation.lean) · [Cochains.Continuity](Continuity.lean) · [Automorphy.DomainFamiliesDefs](../../../AllFields/EveryField/Automorphy/DomainFamiliesDefs.lean) · [ParallelSolutions.JetLifting](../../../AllFields/EveryField/LocalAtP/ParallelSolutions/JetLifting.lean) · [Limit.Places](../../../AllFields/EveryField/MainConjecture/Limit/Places.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 7 | [Cochains/Continuity](Continuity.lean) → [BasicData/Representation](../../FittingIdeals/BasicData/Representation.lean) |
 | Representations | 3 | [Cochains/Continuity](Continuity.lean) → [Representations/Basic](../Representations/Basic.lean) |
 | Models | 2 | [Cochains/Continuity](Continuity.lean) → [Models/Limits](../Models/Limits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

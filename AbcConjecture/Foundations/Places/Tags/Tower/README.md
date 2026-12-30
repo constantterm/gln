@@ -16,17 +16,45 @@ One exit from this directory is [ClosedSubobjects](ClosedSubobjects.lean), impor
 
 [Tower/ClosedSubobjects](ClosedSubobjects.lean) → [Tags/Tower](../Tower.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedSubobjects.lean](ClosedSubobjects.lean#L156) at line 156
+## Statement of `emb_le_iff`
 
-~~~lean
-theorem exists_limit (S : ℕ → r.N.toPP.Sub ι) (hS : ∀ n, S n ∈ imL r h ι)
-~~~
+In this directory, [Tower.ConstantTowers](ConstantTowers.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isomorphism.lean](Isomorphism.lean#L84) at line 84
+- $( \mathsf{hB} : \mathsf{Tail} \thinspace B )$
 
-~~~lean
-theorem gen {T : Type} {U : T → N.toPP.Sub Unit} {U' : T → N'.toPP.Sub Unit} (hU : ∀ a, e.FiniteVolumeCorrespondence (U a) (U' a))
-~~~
+The conclusion is
+
+$$
+\mathsf{emb} \thinspace r \thinspace A \le \mathsf{emb} \thinspace r \thinspace B \leftrightarrow A \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_le_iff
+    (hB : Tail B) :
+    emb r A ≤ emb r B ↔ A ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpanCalculus"]
+    m1["ConstantTowers"]
+    m2["Length"]
+    m3["ClosedSubobjects"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tower.SpanCalculus](SpanCalculus.lean) · [Tower.ConstantTowers](ConstantTowers.lean) · [Tower.Length](Length.lean) · [Tower.ClosedSubobjects](ClosedSubobjects.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower.lean | 2 | [Tower/ClosedSubobjects](ClosedSubobjects.lean) → [Tags/Tower](../Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

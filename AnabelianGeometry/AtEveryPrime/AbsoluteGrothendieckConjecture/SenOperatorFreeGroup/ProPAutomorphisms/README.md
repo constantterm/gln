@@ -16,17 +16,44 @@ One exit from this directory is [Family](Family.lean), imported by [AbsoluteGrot
 
 [ProPAutomorphisms/Family](Family.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L10) at line 10
+## Statement of `pro_main_atEveryPrime`
 
-~~~lean
-theorem fam_main_atEveryPrime (hMatchingFunctoriality : AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.NonEigenvectorNeighborhoodBound p) : AbsoluteGrothendieck.SenOperatorFreeProP.Famil…
-~~~
+In this directory, [ProPAutomorphisms.Continuity](Continuity.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `SenOperatorFreeProP`, $\mathbf{N3}$ denotes `ActionContinuousProPAtEveryPrime`.
 
-~~~lean
-theorem pro_main_atEveryPrime : AbsoluteGrothendieck.SenOperatorFreeProP.ActionContinuousProPAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pro_main_atEveryPrime :
+    AbsoluteGrothendieck.SenOperatorFreeProP.ActionContinuousProPAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorFreeGroup.ProPAutomorphisms.Continuity"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorFreeGroup.ProPAutomorphisms.Continuity"]
+    m2["IntermediateStatements"]
+    m3["Family"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProPAutomorphisms.Continuity](../../../../AbsoluteGrothendieckConjecture/SenOperatorFreeGroup/ProPAutomorphisms/Continuity.lean) · [ProPAutomorphisms.Continuity](Continuity.lean) · [SenOperatorFreeGroup.IntermediateStatements](../IntermediateStatements.lean) · [ProPAutomorphisms.Family](Family.lean)
 
 ## Files here
 
@@ -53,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [ProPAutomorphisms/Family](Family.lean) → [SenOperatorFreeGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

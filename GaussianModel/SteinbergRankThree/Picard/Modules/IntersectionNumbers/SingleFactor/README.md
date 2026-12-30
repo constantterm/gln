@@ -16,17 +16,47 @@ One exit from this directory is [FrameModuleSurjection](FrameModuleSurjection.le
 
 [SingleFactor/FrameModuleSurjection](FrameModuleSurjection.lean) → [IntersectionNumbers/SingleFactor](../SingleFactor.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FrameModuleSurjection.lean](FrameModuleSurjection.lean#L87) at line 87
+## Statement of `square_comm`
 
-~~~lean
-theorem Flat.Rooted.le_single (i : 𝓕.Inverse L L') (e : Y = Z * (L * L')) (y : 𝓕.Mild Z) (z : 0 ≤ ρ) (full : ρ ^ 2 ≤ 𝓕.hull Z (ρ ^ 2)) :
-~~~
+In this directory, [SingleFactor.MinkowskiSymmetry](MinkowskiSymmetry.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinkowskiSymmetry.lean](MinkowskiSymmetry.lean#L47) at line 47
+- $( q \thinspace a \thinspace b )$
 
-~~~lean
-theorem eventually_pinched (d q W) (e : 0 < ε) : ∀ᶠ δ in 𝓝 0, ∀ F, IsNearMinkowskiBound d q W δ F →
-~~~
+The conclusion is
+
+$$
+\mathsf{square} \thinspace q \thinspace a \thinspace b = \mathsf{square} \thinspace q \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem square_comm
+    (q a b) :
+    square q a b = square q b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SharpLowerBound"]
+    m1["MinkowskiSymmetry"]
+    m2["SingleFactor"]
+    m3["RiemannRoch02"]
+    m4["BundleProductRoots"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[IntersectionNumbers.SharpLowerBound](../SharpLowerBound.lean) · [SingleFactor.MinkowskiSymmetry](MinkowskiSymmetry.lean) · [IntersectionNumbers.SingleFactor](../SingleFactor.lean) · [IntersectionNumbers.RiemannRoch02](../RiemannRoch02.lean) · [Modules.BundleProductRoots](../../BundleProductRoots.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SingleFactor.lean | 2 | [SingleFactor/FrameModuleSurjection](FrameModuleSurjection.lean) → [IntersectionNumbers/SingleFactor](../SingleFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

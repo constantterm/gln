@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientNaturality](CoefficientNaturality.le
 
 [NaturalModel/CoefficientNaturality](CoefficientNaturality.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientNaturality.lean](CoefficientNaturality.lean#L116) at line 116
+## Statement of `exists_rkS_eq_zero_of_lt`
 
-~~~lean
-theorem ArtinGalois.Fam.naturalModelLevelsFunctorial_holds : ArtinGalois.Fam.NaturalModelLevelsFunctorial := by
-~~~
+In this directory, [NaturalModel.ProductHomotopies](ProductHomotopies.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageRing.lean](ImageRing.lean#L36) at line 36
+- $( h : \forall i , \exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rk} \thinspace i \thinspace k = 0 )$
 
-~~~lean
-theorem ArtinGalois.Fam.naturalFiniteModelOfParts_holds : ArtinGalois.Fam.NaturalFiniteModelOfParts := by
-~~~
+The conclusion is
+
+$$
+\exists \mathsf{m0} , \forall k , \mathsf{m0} \lt k \to \mathsf{rkS} \thinspace \mathsf{rk} \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_rkS_eq_zero_of_lt
+    (h : ∀ i, ∃ m0, ∀ k, m0 < k → rk i k = 0) :
+    ∃ m0, ∀ k, m0 < k → rkS rk k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["ProductHomotopies"]
+    m2["GroupCohomology<br/>Naturality"]
+    m3["Naturality"]
+    m4["CoefficientNaturality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FiniteModel.Shapiro](../../Statements/FiniteModel/Shapiro.lean) · [NaturalModel.ProductHomotopies](ProductHomotopies.lean) · [NaturalModel.GroupCohomologyNaturality](GroupCohomologyNaturality.lean) · [NaturalModels.Naturality](../NaturalModels/Naturality.lean) · [NaturalModel.CoefficientNaturality](CoefficientNaturality.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelReduction | 3 | [NaturalModel/CohomologyIsomorphism](CohomologyIsomorphism.lean) → [ModelReduction/LeviOperators](../ModelReduction/LeviOperators.lean) |
 | NaturalModels | 3 | [NaturalModel/CoefficientNaturality](CoefficientNaturality.lean) → [NaturalModels/Naturality](../NaturalModels/Naturality.lean) |
 | LevelZeroModel | 2 | [NaturalModel/GroupCohomologyNaturality](GroupCohomologyNaturality.lean) → [LevelZeroModel/NaturalCoefficients](../LevelZeroModel/NaturalCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

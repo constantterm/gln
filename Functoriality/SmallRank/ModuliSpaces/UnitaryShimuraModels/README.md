@@ -16,17 +16,52 @@ One exit from this directory is [ValuativeReduction](ValuativeReduction.lean), i
 
 [UnitaryShimuraModels/ValuativeReduction](ValuativeReduction.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuativeReduction.lean](ValuativeReduction.lean#L1549) at line 1549
+## Statement of `tr_surj`
 
-~~~lean
-theorem redCalc_of_modelUniquenessDescent (hob : ModuliObjectBaseChange) (hsh : ShEx) (hlv : LevelStructureCalculus) (hent : Entry) (hrc : RelCalc) (hdb : ModelUniquenessDescent)
-~~~
+In this directory, [UnitaryShimuraModels.FiniteAlgebras](FiniteAlgebras.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteAlgebras.lean](FiniteAlgebras.lean#L1990) at line 1990
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem torsionPointsFinite_holds : TorsionPointsFinite := by
-~~~
+- $( u : \mathsf{Tr} \thinspace \kappa \thinspace M )$
+
+The conclusion is
+
+$$
+\exists P : \kappa [ X ] , \mathsf{aeval} \thinspace ( \mathsf{rt} \thinspace \kappa \thinspace M ) \thinspace P = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_surj
+    {M : ℕ}
+    (u : Tr κ M) :
+    ∃ P : κ[X], aeval (rt κ M) P = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["FiniteAlgebras"]
+    m2["Correspondences"]
+    m3["LocalData"]
+    m4["Main"]
+    m5["HeckeMapsAndModels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.BaseChange](../../AbelianVarieties/AbelianSchemes/BaseChange.lean) · [UnitaryShimuraModels.FiniteAlgebras](FiniteAlgebras.lean) · [IntegralModels.Correspondences](../IntegralModels/Correspondences.lean) · [PELModuli.LocalData](../PELModuli/LocalData.lean) · [TwistedShimuraVariety.Main](../TwistedShimuraVariety/Main.lean) · [UnitaryShimuraVariety.HeckeMapsAndModels](../../Assembly/UnitaryShimuraVariety/HeckeMapsAndModels.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 9 | [UnitaryShimuraModels/AdmissibleGeometricPoints](AdmissibleGeometricPoints.lean) → [UnitaryShimuraVariety/DiscreteValuationCompletion](../../Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean) |
 | HeckeCorrespondences | 9 | [UnitaryShimuraModels/AdmissibleGeometricPoints](AdmissibleGeometricPoints.lean) → [HeckeCorrespondences/FlatClosure](../HeckeCorrespondences/FlatClosure.lean) |
 | TwistedShimuraVariety | 6 | [UnitaryShimuraModels/DrinfeldHomomorphism](DrinfeldHomomorphism.lean) → [TwistedShimuraVariety/Main](../TwistedShimuraVariety/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

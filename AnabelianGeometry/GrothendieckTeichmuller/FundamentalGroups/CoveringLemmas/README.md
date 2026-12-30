@@ -16,17 +16,45 @@ One exit from this directory is [Basic](Basic.lean), imported by [Assembly/Groth
 
 [CoveringLemmas/Basic](Basic.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L6) at line 6
+## Statement of `lx_ofReal_lt_iff`
 
-~~~lean
-structure BaseFacts : Prop where
-~~~
+In this directory, [CoveringLemmas.LemmasPart10](LemmasPart10.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LemmasPart01.lean](LemmasPart01.lean#L5) at line 5
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem covering_first_lemma_of_fibration (hFib : Fib) (hEx : FibreSequence) (slc_holds : ConfigurationSlice) (coveringThirdLemma : TcH) :
-~~~
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace ( x : \mathbb{C} ) \lt \mathsf{lx} \thinspace ( y : \mathbb{C} ) \leftrightarrow x \lt y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lx_ofReal_lt_iff
+    (x y : ℝ) :
+    lx (x : ℂ) < lx (y : ℂ) ↔ x < y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["LemmasPart10"]
+    m2["Part10"]
+    m3["LemmasPart08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfiniteCompletion.Part03](../../ProfiniteGroups/ProfiniteCompletion/Part03.lean) · [CoveringLemmas.LemmasPart10](LemmasPart10.lean) · [CompletionLemmas.Part10](../../ProfiniteGroups/CompletionLemmas/Part10.lean) · [CoveringLemmas.LemmasPart08](LemmasPart08.lean)
 
 ## Files here
 
@@ -96,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Topology | 3 | [CoveringLemmas/FreePart02](FreePart02.lean) → [ConfigurationSpaces/Part06](../../Topology/ConfigurationSpaces/Part06.lean) |
 | EllipticCurves | 2 | [CoveringLemmas/Basic](Basic.lean) → [Uniformization/Cut](../../EllipticCurves/Uniformization/Cut.lean) |
 | RationalLemmas | 2 | [CoveringLemmas/Basic](Basic.lean) → [RationalLemmas/Part01](../RationalLemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

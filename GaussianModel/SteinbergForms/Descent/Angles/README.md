@@ -16,17 +16,50 @@ One exit from this directory is [ConservativeWeights](ConservativeWeights.lean),
 
 [Angles/ConservativeWeights](ConservativeWeights.lean) → [Transport/StabilityConditions](../Transport/StabilityConditions.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConservativeWeights.lean](ConservativeWeights.lean#L164) at line 164
+## Statement of `add`
 
-~~~lean
-theorem conservative_of_faces (s : w.IsStable) {k : I} (H : ∀ i, IsConservativeStable K (w.face k i)) {σ : Angles C} (c : σ.HasCuts) (m : ∀ i, Moves σ (K.σ (w.face k i)) a b)
-~~~
+In this directory, [Angles.BogomolovInequality](BogomolovInequality.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormLimits.lean](FormLimits.lean#L179) at line 179
+- $\lbrace A \thinspace E \thinspace Q \rbrace$
 
-~~~lean
-theorem Weak.mass_extra_le (H : Weak G) (p : ∀ k ∈ J, 0 < (τ k).im ∧ 0 ≤ a k) (q : 0 < γ) (d : Disjoint G.coins (insert k J)) (n : k ∉ J) {S} (nS : k ∉ S) {E}
-~~~
+- $( T : \mathsf{Tri} \thinspace A \thinspace E \thinspace Q )$
+
+The conclusion is
+
+$$
+b \thinspace E = b \thinspace A + b \thinspace Q \land a \thinspace E = a \thinspace A + a \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem add
+    {A E Q}
+    (T : Tri A E Q) :
+    b E = b A + b Q ∧ a E = a A + a Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NarrowObjects"]
+    m1["BogomolovInequality"]
+    m2["Pencil"]
+    m3["Gaps"]
+    m4["GoodForms"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Angles.NarrowObjects](NarrowObjects.lean) · [Angles.BogomolovInequality](BogomolovInequality.lean) · [Angles.Pencil](Pencil.lean) · [Angles.Gaps](Gaps.lean) · [Angles.GoodForms](GoodForms.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shadows | 3 | [Angles/FormLimits](FormLimits.lean) → [Shadows/SectionCone](../Shadows/SectionCone.lean) |
 | Samples | 2 | [Angles/Main](Main.lean) → [Samples/TailsAndCentralRanks](../Samples/TailsAndCentralRanks.lean) |
 | Transport | 1 | [Angles/ConservativeWeights](ConservativeWeights.lean) → [Transport/StabilityConditions](../Transport/StabilityConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [IdealCounting](IdealCounting.lean), imported by
 
 [DegreeOnePrimes/IdealCounting](IdealCounting.lean) → [AbelianFamily/ArithmeticLemmas](../../Assembly/AbelianFamily/ArithmeticLemmas.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IdealCounting.lean](IdealCounting.lean#L311) at line 311
+## Statement of `count`
 
-~~~lean
-theorem idealData (K : Type) [Field K] [NumberField K] : ∃ (a Λ : ℕ → ℝ) (ρ : ℝ), 0 < ρ ∧ (∀ n, 0 ≤ a n) ∧ (∀ n, 0 ≤ Λ n) ∧
-~~~
+In this directory, [DegreeOnePrimes.ChebyshevBound](ChebyshevBound.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MertensEstimate.lean](MertensEstimate.lean#L205) at line 205
+- $( X : \mathbb{N} )$
 
-~~~lean
-theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 0 ≤ a n) (hΛ : ∀ n, 0 ≤ Λ n)
-~~~
+- $( P : \mathsf{Finset} \thinspace \mathsf{Nat} . \mathsf{Primes} )$
+
+- $( h : \forall q \in P , X \le q . 1 \land q . 1 \le 2 \cdot X )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{log} \thinspace X \cdot P . \mathsf{card} \le 4 \cdot X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem count
+    (X : ℕ)
+    (P : Finset Nat.Primes)
+    (h : ∀ q ∈ P, X ≤ q.1 ∧ q.1 ≤ 2 * X) :
+    Real.log X * P.card ≤ 4 * X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ChebyshevBound"]
+    m2["Part09"]
+    m3["TaylorMap"]
+    m4["HullPositivity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Coordinates.Defs](../../Families/Coordinates/Defs.lean) · [DegreeOnePrimes.ChebyshevBound](ChebyshevBound.lean) · [Parts.Part09](../../../../PadicPeriodBound/TranscendenceDegreeOne/Parts/Part09.lean) · [Coordinates.TaylorMap](../../Families/Coordinates/TaylorMap.lean) · [EqualityCaseOverField.HullPositivity](../../../../PadicPeriodBound/TranscendenceDegreeOne/Heights/EqualityCaseOverField/HullPositivity.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [DegreeOnePrimes/IdealCounting](IdealCounting.lean) → [AbelianFamily/ArithmeticLemmas](../../Assembly/AbelianFamily/ArithmeticLemmas.lean) |
 | PadicPeriodBound | 1 | [DegreeOnePrimes/ChebyshevBound](ChebyshevBound.lean) → [Parts/Part09](../../../../PadicPeriodBound/TranscendenceDegreeOne/Parts/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

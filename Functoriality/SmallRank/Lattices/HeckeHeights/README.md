@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [HeckeHeights/Statement](Statement.lean) → [SymplecticTransfer/GeneralLinearDefs](../../Statements/SymplecticTransfer/GeneralLinearDefs.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L14) at line 14
+## Statement of `relIndex_eq_one_iff_le`
 
-~~~lean
-noncomputable def deg (ι : V →+ 𝔼) (M : Submodule O V) : ℝ :=
-~~~
+In this directory, [HeckeHeights.LatticeHeightDescent](LatticeHeightDescent.lean#L19) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L337) at line 337
+- $\lbrace A \thinspace B : \mathsf{Submodule} \thinspace O \thinspace V \rbrace$
 
-~~~lean
-theorem vanishingAtShiftedPoint_holds : VanishingAtShiftedPoint := vanishingAtShiftedPoint_holds₂
-~~~
+The conclusion is
+
+$$
+\mathsf{ri} \thinspace A \thinspace B = 1 \leftrightarrow B \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma relIndex_eq_one_iff_le
+    {A B : Submodule O V} :
+    ri A B = 1 ↔ B ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConcaveHull"]
+    m1["LatticeHeightDescent"]
+    m2["Main"]
+    m3["DedekindIndices"]
+    m4["GramDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HeckeHeights.ConcaveHull](ConcaveHull.lean) · [HeckeHeights.LatticeHeightDescent](LatticeHeightDescent.lean) · [HeckeHeights.Main](Main.lean) · [HeckeHeights.DedekindIndices](DedekindIndices.lean) · [HeckeHeights.GramDegree](GramDegree.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 4 | [HeckeHeights/Statement](Statement.lean) → [ConstantTerms/PolesStatement](../../AutomorphicForms/ConstantTerms/PolesStatement.lean) |
 | Assembly | 3 | [HeckeHeights/Main](Main.lean) → [SymplecticTransfer/IntegralSumExchange](../../Assembly/SymplecticTransfer/IntegralSumExchange.lean) |
 | Statements | 1 | [HeckeHeights/Statement](Statement.lean) → [SymplecticTransfer/GeneralLinearDefs](../../Statements/SymplecticTransfer/GeneralLinearDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

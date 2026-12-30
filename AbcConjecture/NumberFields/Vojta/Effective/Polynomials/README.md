@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialSize](PolynomialSize.lean), imported 
 
 [Polynomials/PolynomialSize](PolynomialSize.lean) → [AlgebraicPoints/FunctionFieldFrames](../../../AlgebraicPoints/FunctionFieldFrames.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialSize.lean](PolynomialSize.lean#L382) at line 382
+## Statement of `coeffNorm_neg`
 
-~~~lean
-theorem boundedLaws : BoundedLaws := by
-~~~
+In this directory, [Polynomials.PolynomialSize](PolynomialSize.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedPartialDerivatives.lean](IteratedPartialDerivatives.lean#L343) at line 343
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem etaleAt_sumInl {γ κ F : Type} [Fintype γ] [Fintype κ] [Field F] {U : Finset γ}
-~~~
+The conclusion is
+
+$$
+\mathsf{coeffNorm} \thinspace ( - P ) = \mathsf{coeffNorm} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeffNorm_neg
+    (P : MvPolynomial σ ℤ) :
+    coeffNorm (-P) = coeffNorm P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bound"]
+    m1["PolynomialSize"]
+    m2["FunctionFieldFrames"]
+    m3["PolynomialSizes"]
+    m4["GenericTransfer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Effective.Bound](../Bound.lean) · [Polynomials.PolynomialSize](PolynomialSize.lean) · [AlgebraicPoints.FunctionFieldFrames](../../../AlgebraicPoints/FunctionFieldFrames.lean) · [PolynomialBounds.PolynomialSizes](../../../HeightInequalities/Effective/PolynomialBounds/PolynomialSizes.lean) · [Chevalley.GenericTransfer](../../../HeightInequalities/Towers/NormalFields/Chevalley/GenericTransfer.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeightInequalities | 3 | [Polynomials/PolynomialSize](PolynomialSize.lean) → [PolynomialBounds/PolynomialSizes](../../../HeightInequalities/Effective/PolynomialBounds/PolynomialSizes.lean) |
 | TripleExponential | 3 | [Polynomials/PolynomialSize](PolynomialSize.lean) → [RationalPoints/FunctionFieldPoint](../../TripleExponential/RationalPoints/FunctionFieldPoint.lean) |
 | RelativeDiscriminant | 2 | [Polynomials/PolynomialSize](PolynomialSize.lean) → [RelativeDiscriminant/Assembly](../../../RelativeDiscriminant/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

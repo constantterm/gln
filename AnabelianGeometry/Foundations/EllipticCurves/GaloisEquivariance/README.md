@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [GaloisEquivariance/Main](Main.lean) → [CurveModels/Part22](../../Assembly/CurveModels/Part22.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `rho_pos_and_lt_one`
 
-~~~lean
-theorem galois_equivariance_of (hM1 : M1) (hM3 : M3) : RationalPointMapEquivariant := by
-~~~
+In this directory, [GaloisEquivariance.ClassesAndPoints](ClassesAndPoints.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L27) at line 27
+- $( P : \mathbf{N1} \thinspace k \thinspace \rho \thinspace f \thinspace R )$
 
-~~~lean
-theorem comp_equivariant_of_smul_eq_sum {K V W : Type} [Field K] [CharZero K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
-~~~
+Here $\mathbf{N1}$ denotes `HeightTwoPeriodRing`.
+
+The conclusion is
+
+$$
+0 \lt \rho \land \rho \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_pos_and_lt_one
+    (P : HeightTwoPeriodRing k ρ f R) :
+    0 < ρ ∧ ρ < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateLifts"]
+    m1["ClassesAndPoints"]
+    m2["Main"]
+    m3["Part22"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisEquivariance.ConjugateLifts](ConjugateLifts.lean) · [GaloisEquivariance.ClassesAndPoints](ClassesAndPoints.lean) · [GaloisEquivariance.Main](Main.lean) · [CurveModels.Part22](../../Assembly/CurveModels/Part22.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GaloisEquivariance/Main](Main.lean) → [CurveModels/Part22](../../Assembly/CurveModels/Part22.lean) |
 | DualBases | 1 | [GaloisEquivariance/Statement](Statement.lean) → [DualBases/Reduction](../DualBases/Reduction.lean) |
 | LocalFields | 1 | [GaloisEquivariance/Statement](Statement.lean) → [FrobeniusElement/Existence](../../LocalFields/FrobeniusElement/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Heart/Basic](Heart/Basic.lean), imported by [Ma
 
 [Heart/Basic](Heart/Basic.lean) → [Model/Defs](../MainTheorem/Model/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Heart/Basic.lean](Heart/Basic.lean#L101) at line 101
+## Statement of `exists_countable`
 
-~~~lean
-theorem finer (i) : ∃ n : ℕ, (A.axes p).x i ^ n ∈ Ideal.span (.range 𝔸.x) := A.irrelevant c p _ (A.coords_mem p i)
-~~~
+In this directory, [PresentedModules.SmallCategory](SmallCategory.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickComplexes/ThicknessComparison.lean](ThickComplexes/ThicknessComparison.lean#L103) at line 103
+- $( M : \mathsf{ModuleCat} . \lbrace 0 \rbrace \thinspace R )$
 
-~~~lean
-theorem along_large {H} {X : ((large ℕ T).axes H).Mod R} (k : (ofLarge T H).IsThickComplex X) {γ : Space.under H} (p : 0 ≤ γ.1) :
-~~~
+The conclusion is
+
+$$
+\exists v : \mathbb{N} \to M , \mathsf{elen} \thinspace M \le \mathsf{moduleLength} \thinspace R \thinspace ( \mathsf{Submodule} . \mathsf{span} \thinspace R \thinspace ( . \mathsf{range} \thinspace v ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (M : ModuleCat.{0} R) :
+    ∃ v : ℕ → M, elen M ≤ moduleLength R (Submodule.span R (.range v))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SmallCategory"]
+    m2["NullModules"]
+    m3["RowModule"]
+    m4["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LargeCoefficients.Main](../../Ramanujan/LengthCategory/LargeCoefficients/Main.lean) · [PresentedModules.SmallCategory](SmallCategory.lean) · [Band.NullModules](../GenericFibre/Band/NullModules.lean) · [StabilityConditions.RowModule](../MainTheorem/Transport/StabilityConditions/RowModule.lean) · [Functor.Basic](../MainTheorem/PiecesTheorem/Lift/Functor/Basic.lean)
 
 ## Subdirectories
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 22 | [Heart/Basic](Heart/Basic.lean) → [Model/Defs](../MainTheorem/Model/Defs.lean) |
 | QuantitativeTransport | 5 | [Heart/TwistClass](Heart/TwistClass.lean) → [QuantitativeTransport/Defs](../QuantitativeTransport/Defs.lean) |
 | FormsAtInfinity | 2 | [ThickComplexes/Cuts](ThickComplexes/Cuts.lean) → [FinitePlaces/StableClasses](../FormsAtInfinity/CuspFormClass/FinitePlaces/StableClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

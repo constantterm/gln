@@ -16,17 +16,45 @@ One exit from this directory is [TypicalCurves](TypicalCurves.lean), imported by
 
 [ExactContact/TypicalCurves](TypicalCurves.lean) → [JetTransfer/Ground](../Ground.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TypicalCurves.lean](TypicalCurves.lean#L144) at line 144
+## Statement of `le_meetRed`
 
-~~~lean
-theorem exists_extension_isTypical : ∃ (Λ' : DepthSpace) (G' : Ground Λ') (φ : DepthHom Λ Λ'), G.IsIteratedLimit G' φ ∧
-~~~
+In this directory, [ExactContact.SheetContact](SheetContact.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Clusters.lean](Clusters.lean#L100) at line 100
+- $\lbrace Y : B . \mathsf{Lat} \rbrace$
 
-~~~lean
-theorem exists_coordinate {ℓ : ℕ} (ne : ℓ ≠ 0) : ∃ z : 𝓞 F, (Function.Injective fun γ : Gal(F/ℚ) => γ • z) ∧
-~~~
+The conclusion is
+
+$$
+Y \le \mathsf{meetRed} \thinspace \delta \thinspace U \leftrightarrow \forall i , Y \le ( U \thinspace i ) . \mathsf{red} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_meetRed
+    {Y : B.Lat} :
+    Y ≤ meetRed δ U ↔ ∀ i, Y ≤ (U i).red δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SheetContact"]
+    m2["NullDivisorReduction"]
+    m3["Amplification"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Curve.Defs](../Curve/Defs.lean) · [ExactContact.SheetContact](SheetContact.lean) · [ExactContact.NullDivisorReduction](NullDivisorReduction.lean) · [ExactContact.Amplification](Amplification.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 2 | [ExactContact/Different](Different.lean) → [DivisionFields/Discriminants](../../DeRham/DivisionFields/Discriminants.lean) |
 | Curve | 1 | [ExactContact/LowFrequencyConditions](LowFrequencyConditions.lean) → [Curve/Family](../Curve/Family.lean) |
 | Ground.lean | 1 | [ExactContact/TypicalCurves](TypicalCurves.lean) → [JetTransfer/Ground](../Ground.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

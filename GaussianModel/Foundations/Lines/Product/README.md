@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Lines/Tangent/Ne
 
 [Product/Main](Main.lean) → [Tangent/NewtonPolygonEdge](../Tangent/NewtonPolygonEdge.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Curve.lean](Curve.lean#L112) at line 112
+## Statement of `exists_third`
 
-~~~lean
-theorem exists_curve [A.Closed] [A'.Closed] {F : Type} [Field F] [Fintype F] (hr : r ≠ r') (h : k ≠ l) (hq : 47 ≤ Fintype.card F)
-~~~
+In this directory, [Product.Basic](Basic.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L9) at line 9
+- $( j \thinspace k : \mathsf{Fin} \thinspace 8 )$
 
-~~~lean
-theorem exists_powers [A'.Closed] (h : k ≠ l) (z : A.Point) (hε : 0 < ε) (hY : Lies {(r, k), (r', l)} Y)
-~~~
+The conclusion is
+
+$$
+\exists m , m \ne j \land m \ne k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_third
+    (j k : Fin 8) :
+    ∃ m, m ≠ j ∧ m ≠ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graph.Main"]
+    m1["Basic"]
+    m2["Points.Main"]
+    m3["Line"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Graph.Main](../Graph/Main.lean) · [Product.Basic](Basic.lean) · [Points.Main](../Points/Main.lean) · [Product.Line](Line.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Frobenius | 2 | [Product/Main](Main.lean) → [Frobenius/Main](../Frobenius/Main.lean) |
 | Tangent | 1 | [Product/Main](Main.lean) → [Tangent/NewtonPolygonEdge](../Tangent/NewtonPolygonEdge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

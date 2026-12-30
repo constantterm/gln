@@ -16,17 +16,55 @@ One exit from this directory is [CoprimeIntegerUnits](CoprimeIntegerUnits.lean),
 
 [VanishingTransfer/CoprimeIntegerUnits](CoprimeIntegerUnits.lean) → [Homogeneous/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CoprimeIntegerUnits.lean](CoprimeIntegerUnits.lean#L6) at line 6
+## Statement of `one_mem_dLe_of_nonneg`
 
-~~~lean
-theorem castUnit : CastUnit := by
-~~~
+In this directory, [VanishingTransfer.HomogenisedMembership](HomogenisedMembership.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dehomogenisation.lean](Dehomogenisation.lean#L19) at line 19
+- $\lbrace \omega : L \to \mathbb{R} \rbrace$
 
-~~~lean
-theorem evalHomOne : EvalHomOne := by
-~~~
+- $\lbrace x : \mathbb{R} \rbrace$
+
+- $( \mathsf{hx} : 0 \le x )$
+
+Here $\mathbf{N1}$ denotes `weightedDegreeLE`.
+
+The conclusion is
+
+$$
+( 1 : O \thinspace K \thinspace \mathsf{dep} ) \in \mathbf{N1} \thinspace p \thinspace \mathsf{dep} \thinspace K \thinspace \omega \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_dLe_of_nonneg
+    {ω : L → ℝ}
+    {x : ℝ}
+    (hx : 0 ≤ x) :
+    (1 : O K dep) ∈ weightedDegreeLE p dep K ω x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MembershipStatement"]
+    m1["HomogenisedMembership"]
+    m2["SubmoduleDegrees"]
+    m3["KillTransfer"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VanishingTransfer.MembershipStatement](MembershipStatement.lean) · [VanishingTransfer.HomogenisedMembership](HomogenisedMembership.lean) · [Calculus.SubmoduleDegrees](../../../../Calculus/SubmoduleDegrees.lean) · [Homogenization.KillTransfer](../../../../Effective/Homogenization/KillTransfer.lean) · [Homogeneous.Main](../Main.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 14 | [VanishingTransfer/CoprimeIntegerUnits](CoprimeIntegerUnits.lean) → [Homogeneous/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

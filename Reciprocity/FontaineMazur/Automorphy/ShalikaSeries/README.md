@@ -16,17 +16,47 @@ One exit from this directory is [RestrictedWhittakerNorm](RestrictedWhittakerNor
 
 [ShalikaSeries/RestrictedWhittakerNorm](RestrictedWhittakerNorm.lean) → [MeanSquare/Main](../MeanSquare/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RestrictedWhittakerNorm.lean](RestrictedWhittakerNorm.lean#L33) at line 33
+## Statement of `radical_zero`
 
-~~~lean
-theorem exists_lintegral_seed_le : ∃ c : ℕ, ∀ᶠ N : ℕ in atTop, ∀ m, ∀ w : G K n → ℂ, IsSeed N m w →
-~~~
+In this directory, [ShalikaSeries.Unipotent](Unipotent.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unipotent.lean](Unipotent.lean#L209) at line 209
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem isClosed_unipotent [T2Space R] : IsClosed (unipotent n R : Set (GL (Fin n) R)) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{radical} \thinspace k \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Fin} \thinspace n \to R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radical_zero
+    (k : ℕ) :
+    radical k (0 : Fin n → Fin n → R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["Unipotent"]
+    m2["Nilmanifold"]
+    m3["AdelicModels"]
+    m4["LoweringOperator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Automorphy.Adeles](../Adeles.lean) · [ShalikaSeries.Unipotent](Unipotent.lean) · [ShalikaSeries.Nilmanifold](Nilmanifold.lean) · [CuspForms.AdelicModels](../CuspForms/AdelicModels.lean) · [Hecke.LoweringOperator](../Hecke/LoweringOperator.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eisenstein | 3 | [ShalikaSeries/ConstantTerms](ConstantTerms.lean) → [Eisenstein/SectionSupport](../Eisenstein/SectionSupport.lean) |
 | CuspForms | 2 | [ShalikaSeries/Torus](Torus.lean) → [CuspForms/AdelicModels](../CuspForms/AdelicModels.lean) |
 | Hecke | 2 | [ShalikaSeries/HaarMeasure](HaarMeasure.lean) → [Hecke/Orthonormality](../Hecke/Orthonormality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

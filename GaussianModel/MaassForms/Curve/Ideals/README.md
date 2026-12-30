@@ -16,17 +16,56 @@ One exit from this directory is [Jets](Jets.lean), imported by [MaassForms/Curve
 
 [Ideals/Jets](Jets.lean) → [Curve/Ideals](../Ideals.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L151) at line 151
+## Statement of `exists_lower_le`
 
-~~~lean
-theorem excess_box_le [Tensor Ω] [Complete Ω] [IsRich Ω] {C : Curve Ω G P} {T T' : Frame Ω G P} (m : T ∈ C.frames) (m' : T' ∈ C.frames)
-~~~
+In this directory, [Ideals.Vanishing](Vanishing.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Values.lean](Values.lean#L145) at line 145
+- $\lbrace s : \mathsf{Set} \thinspace ( \mathsf{Divisor} \thinspace G \thinspace P ) \rbrace$
 
-~~~lean
-theorem distAt_tr (g : G) (d : v.Div E) (X Y : Ω.Sub ι) : distAt (W.div E) (v.tr g X) (v.tr g Y) = distAt (W.div (g • E)) X Y := by
-~~~
+- $( z : 0 \in s )$
+
+- $( c : \mathsf{SupClosed} \thinspace s )$
+
+- $( h : \forall x , \exists B \in s , A \thinspace x \lt B \thinspace x + \delta )$
+
+The conclusion is
+
+$$
+\exists B \in s , A . \mathsf{lower} \thinspace \delta \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lower_le
+    {s : Set (Divisor G P)}
+    (z : 0 ∈ s)
+    (c : SupClosed s)
+    (h : ∀ x, ∃ B ∈ s, A x < B x + δ) :
+    ∃ B ∈ s, A.lower δ ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lengths"]
+    m1["Vanishing"]
+    m2["Jets"]
+    m3["Ideals"]
+    m4["Values"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Ideals.Lengths](Lengths.lean) · [Ideals.Vanishing](Vanishing.lean) · [Ideals.Jets](Jets.lean) · [Curve.Ideals](../Ideals.lean) · [Ideals.Values](Values.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ideals.lean | 2 | [Ideals/Jets](Jets.lean) → [Curve/Ideals](../Ideals.lean) |
 | AllRanks | 1 | [Ideals/Lengths](Lengths.lean) → [Units/Product](../../../AllRanks/Units/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

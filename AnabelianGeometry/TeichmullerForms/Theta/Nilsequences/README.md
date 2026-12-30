@@ -16,17 +16,53 @@ One exit from this directory is [Defs](Defs.lean), imported by [Theta/Holomorphi
 
 [Nilsequences/Defs](Defs.lean) → [Holomorphic/Defs](../Holomorphic/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L13) at line 13
+## Statement of `exists_decays`
 
-~~~lean
-structure Sample (Γ : Type*) where
-~~~
+In this directory, [Nilsequences.ThetaConstants](ThetaConstants.lean#L289) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConvexHull.lean](ConvexHull.lean#L81) at line 81
+- $\lbrace K : \mathsf{Set} \thinspace ( \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem integral_mem_of_convex [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] {s : Set (Γ → ℂ)}
-~~~
+- $( \mathsf{hK} : \mathsf{IsCompact} \thinspace K )$
+
+- $( \mathsf{hKH} : K \subseteq \mathsf{upperHalfSpace} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists C , \forall \tau \in K , \mathsf{Decays} \thinspace C \thinspace ( \mathsf{periodGaussian} \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_decays
+    {K : Set (Matrix n n ℂ)}
+    (hK : IsCompact K)
+    (hKH : K ⊆ upperHalfSpace n) :
+    ∃ C, ∀ τ ∈ K, Decays C (periodGaussian τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mixtures"]
+    m1["ThetaConstants"]
+    m2["Defs"]
+    m3["Main"]
+    m4["RealForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Nilsequences.Mixtures](Mixtures.lean) · [Nilsequences.ThetaConstants](ThetaConstants.lean) · [Siegel.Defs](../../Siegel/Defs.lean) · [Nilsequences.Main](Main.lean) · [Holomorphic.RealForm](../Holomorphic/RealForm.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Defs.lean | 1 | [Nilsequences/Defs](Defs.lean) → [Theta/Defs](../Defs.lean) |
 | Leaves | 1 | [Nilsequences/Means](Means.lean) → [Leaves/InvariantMean](../Leaves/InvariantMean.lean) |
 | States | 1 | [Nilsequences/Main](Main.lean) → [States/Main](../States/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

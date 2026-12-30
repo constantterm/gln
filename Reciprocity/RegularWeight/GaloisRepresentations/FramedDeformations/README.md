@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [CrystallineLifti
 
 [FramedDeformations/Main](Main.lean) → [DeepDilation/Dilation](../../../../ArtinConjecture/AllFieldsProofs/CrystallineLifting/DeepDilation/Dilation.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L383) at line 383
+## Statement of `dual_eq`
 
-~~~lean
-theorem FramedDeformation.globalPatchedRing_holds : FramedDeformation.T.GaloisPointLifting := FramedDeformation.GlobalPatchedRing.of_lvl FramedDeformation.FramingLevelStatements.ptGLvl_holds
-~~~
+In this directory, [FramedDeformations.SelmerCoordinates](SelmerCoordinates.lean#L566) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TangentSpaces.lean](TangentSpaces.lean#L1380) at line 1380
+- $( \mathsf{hd} : \mathsf{Dual} \thinspace \Lambda \thinspace A \thinspace j \thinspace p \thinspace \varepsilon )$
 
-~~~lean
-theorem existsPatchedRing_holds (hG : ExistsUniversalFramedLift) : ExistsPatchedRing := by
-~~~
+- $( a : A . R )$
+
+The conclusion is
+
+$$
+\exists c^{\prime} , a = j \thinspace ( p \thinspace a ) + j \thinspace c^{\prime} \cdot \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_eq
+    (hd : Dual Λ A j p ε)
+    (a : A.R) :
+    ∃ c', a = j (p a) + j c' * ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieAlgebraBasis"]
+    m1["SelmerCoordinates"]
+    m2["Representability"]
+    m3["SquareZeroExtension"]
+    m4["Main"]
+    m5["ChartFixedPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FramedDeformations.LieAlgebraBasis](LieAlgebraBasis.lean) · [FramedDeformations.SelmerCoordinates](SelmerCoordinates.lean) · [FramedDeformations.Representability](Representability.lean) · [FramedDeformations.SquareZeroExtension](SquareZeroExtension.lean) · [FramedDeformations.Main](Main.lean) · [GaloisDeformations.ChartFixedPoint](../../Families/GaloisDeformations/ChartFixedPoint.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeformationPaths | 3 | [FramedDeformations/SquareZeroExtension](SquareZeroExtension.lean) → [DeformationPaths/GramAndRootLemmas](../DeformationPaths/GramAndRootLemmas.lean) |
 | PatchingBase | 3 | [FramedDeformations/Main](Main.lean) → [PatchingBase/LevelsAndOperators](../PatchingBase/LevelsAndOperators.lean) |
 | Statements | 3 | [FramedDeformations/TangentSpaces](TangentSpaces.lean) → [WeightChange/AutomorphicDatumExistence](../../Statements/WeightChange/AutomorphicDatumExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

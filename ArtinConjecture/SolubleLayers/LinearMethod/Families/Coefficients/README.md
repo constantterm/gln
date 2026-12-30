@@ -16,17 +16,46 @@ One exit from this directory is [Rings](Rings.lean), imported by [Families/Overc
 
 [Coefficients/Rings](Rings.lean) → [Overconvergence/ClassicalPoints](../Overconvergence/ClassicalPoints.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Rings.lean](Rings.lean#L88) at line 88
+## Statement of `half_mem`
 
-~~~lean
-@[simp] theorem coe_inclusionUltralimitRing (h : C ≤ C') (a : C.WW) : (inclusionUltralimitRing h a).1 = a.1 := Subring.coe_inclusion _ _
-~~~
+In this directory, [Coefficients.CentralTwist](CentralTwist.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [Maps.lean](Maps.lean#L26) at line 26
+The conclusion is
 
-~~~lean
-theorem isHom_map (h : L₁ ≤ L) (k : S ⊆ T) : (edge B L₁ T).IsHom (edge B L S) (Cl.map (K := L.toSubgroup) h k) := isHom_conj B 1 _ _
-~~~
+$$
+\forall g , ( \mathsf{half} \thinspace D \thinspace \Lambda \thinspace h \thinspace S \thinspace g : \Lambda ) - 1 \in \mathsf{maximalIdeal} \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_mem :
+    ∀ g, (half D Λ h S g : Λ) - 1 ∈ maximalIdeal Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coefficients.Maps"]
+    m1["CentralTwist"]
+    m2["BoundaryRing.Maps"]
+    m3["RegularPairs"]
+    m4["SelmerDeterminants"]
+    m5["ShearedSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Coefficients.Maps](Maps.lean) · [Coefficients.CentralTwist](CentralTwist.lean) · [BoundaryRing.Maps](../../BoundaryRing/Maps.lean) · [CharacterMainConjecture.RegularPairs](../../../CharacterMainConjecture/RegularPairs.lean) · [Galois.SelmerDeterminants](../Galois/SelmerDeterminants.lean) · [Systems.ShearedSystems](../../GaloisRepresentations/Systems/ShearedSystems.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 2 | [Coefficients/Maps](Maps.lean) → [Comparison/Levels](../Comparison/Levels.lean) |
 | Galois | 2 | [Coefficients/CentralTwist](CentralTwist.lean) → [Galois/SelmerDeterminants](../Galois/SelmerDeterminants.lean) |
 | NormRelations | 2 | [Coefficients/Maps](Maps.lean) → [NormRelations/Main](../NormRelations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

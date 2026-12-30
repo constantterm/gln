@@ -16,17 +16,60 @@ One exit from this directory is [LowerBound](LowerBound.lean), imported by [Gene
 
 [JacquetModules/LowerBound](LowerBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LowerBound.lean](LowerBound.lean#L63) at line 63
+## Statement of `low`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → SymmetricFunctions.LocalIwasawaDecomposition₃ → ConverseTheoremPreliminaries.St_f1 → UnipotentRadicalInvarianceExtends := by
-~~~
+In this directory, [JacquetModules.LowerBound](LowerBound.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerEstimate.lean](WhittakerEstimate.lean#L58) at line 58
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_psi → SymmetricFunctions.LocalIwasawaDecomposition₃ → ConverseTheoremPreliminaries.St_f1 → WhittakerDiagonalLocalInvariance := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+- $( c \thinspace b : \mathsf{Fin} \thinspace n )$
+
+- $( h : b \lt c )$
+
+The conclusion is
+
+$$
+y^{-1} . \mathsf{val} \thinspace c \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem low
+    {R : Type}
+    [CommRing R]
+    (y : GL (Fin n) R)
+    (hy : Uni y)
+    (c b : Fin n)
+    (h : b < c) :
+    y⁻¹.val c b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugation"]
+    m1["LowerBound"]
+    m2["LocalLevel"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JacquetModules.Conjugation](Conjugation.lean) · [JacquetModules.LowerBound](LowerBound.lean) · [TestMeasure.LocalLevel](../TestMeasure/LocalLevel.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -57,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [JacquetModules/LowerBound](LowerBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

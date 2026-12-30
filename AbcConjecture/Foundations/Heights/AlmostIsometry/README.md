@@ -16,17 +16,60 @@ One exit from this directory is [Estimate](Estimate.lean), imported by [WittJets
 
 [AlmostIsometry/Estimate](Estimate.lean) → [LiouvillePoints/Locality](../../WittJets/LiouvillePoints/Locality.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Estimate.lean](Estimate.lean#L139) at line 139
+## Statement of `ζ_mem`
 
-~~~lean
-theorem cancel_copies (h𝔭 : 𝔭.IsAdmissiblePlace R) (hc : W.SClean 𝔭 𝔖) (hX : R.HasSize X zX) (hL : R.HasSize L zL)
-~~~
+In this directory, [AlmostIsometry.Estimate](Estimate.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variables.lean](Variables.lean#L154) at line 154
+- $\lbrace Z : \sigma \to \mathsf{IntVariableSeq} \rbrace$
 
-~~~lean
-theorem below_quot (Q : ℕ → ℕ) {X X₂ : IntVariableSeq} {z} (h : R.HasSize X z) (h₂ : R.HasSize X₂ z) {N : ℕ → ℝ}
-~~~
+- $( h : \mathsf{Fam} \thinspace R \thinspace Z )$
+
+$$
+( t : \mathbb{R}_{\ge 0} )
+$$
+
+- $( \alpha : \sigma )$
+
+The conclusion is
+
+$$
+W . \zeta \thinspace t \thinspace ( Z \thinspace \alpha ) \in \mathsf{Set} . \mathsf{range} \thinspace ( W . K \thinspace Z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ζ_mem
+    {Z : σ → IntVariableSeq}
+    (h : Fam R Z)
+    (t : ℝ≥0)
+    (α : σ) :
+    W.ζ t (Z α) ∈ Set.range (W.K Z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Estimate"]
+    m2["LimitSpace.Locality"]
+    m3["LiouvillePoints.Locality"]
+    m4["CongruentVariables"]
+    m5["NearbyPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlmostIsometry.Variables](Variables.lean) · [AlmostIsometry.Estimate](Estimate.lean) · [LimitSpace.Locality](../LimitSpace/Locality.lean) · [LiouvillePoints.Locality](../../WittJets/LiouvillePoints/Locality.lean) · [LimitSpace.CongruentVariables](../LimitSpace/CongruentVariables.lean) · [CongruentVariables.NearbyPoints](../../WittJets/LiouvillePoints/CongruentVariables/NearbyPoints.lean)
 
 ## Files here
 
@@ -53,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | WittJets | 3 | [AlmostIsometry/Estimate](Estimate.lean) → [LiouvillePoints/Locality](../../WittJets/LiouvillePoints/Locality.lean) |
 | LimitSpace | 1 | [AlmostIsometry/Estimate](Estimate.lean) → [LimitSpace/CongruentVariables](../LimitSpace/CongruentVariables.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

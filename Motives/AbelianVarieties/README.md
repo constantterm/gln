@@ -16,17 +16,54 @@ One exit from this directory is [ClassicalResults/Assembly/MainTheorems/Main](Cl
 
 [MainTheorems/Main](ClassicalResults/Assembly/MainTheorems/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ClassicalResults/Assembly/MainTheorems/Main.lean](ClassicalResults/Assembly/MainTheorems/Main.lean#L13) at line 13
+## Statement of `mem_logWindow`
 
-~~~lean
-theorem theorem1_of_transfers (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields := theorem1_of_transfers₂ t known₂
-~~~
+In this directory, [AbelianVarieties.Primes](Primes.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalResults/GaloisRepresentations/WeightOneSystems/Main.lean](ClassicalResults/GaloisRepresentations/WeightOneSystems/Main.lean#L16) at line 16
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem result : MainClauses.ArithmeticGeometry.Words ∧ Result ∧ (Faltings → EveryPlace ∧ (TheoremB 2 → ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], FontaineMazurWeightsZeroOne k)) :=
-~~~
+- $\lbrace s : \mathsf{Set} \thinspace \mathbb{R} \rbrace$
+
+- $( \mathsf{hs} : \mathsf{BddAbove} \thinspace s )$
+
+- $\lbrace p : \mathsf{Nat} . \mathsf{Primes} \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{logWindow} \thinspace x \thinspace s \leftrightarrow \mathsf{logPrime} \thinspace p - x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_logWindow
+    {x : ℝ}
+    {s : Set ℝ}
+    (hs : BddAbove s)
+    {p : Nat.Primes} :
+    p ∈ logWindow x s ↔ logPrime p - x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Primes"]
+    m1["PrimeIntervalSum"]
+    m2["SquareLattice"]
+    m3["CompactMetricGroups"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[AbelianVarieties.Primes](Primes.lean) · [Galois.PrimeIntervalSum](Shtukas/Galois/PrimeIntervalSum.lean) · [ArithmeticSquare.SquareLattice](ArithmeticSquare/SquareLattice.lean) · [AbelianVarieties.CompactMetricGroups](CompactMetricGroups.lean)
 
 ## Subdirectories
 
@@ -81,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnabelianGeometry | 14 | [HilbertIrreducibility/OneParameter](HilbertIrreducibility/OneParameter.lean) → [Example/Conclusion](../../AnabelianGeometry/CoveringTowers/Example/Conclusion.lean) |
 | Results | 13 | [MainTheorems/Main](ClassicalResults/Assembly/MainTheorems/Main.lean) → [Results/Main](../../Results/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

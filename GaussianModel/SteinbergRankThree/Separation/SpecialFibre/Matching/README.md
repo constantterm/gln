@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Matching/Main](Main.lean) → [Separation/Main](../../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `eq_zero`
 
-~~~lean
-theorem Coords.commutes : 𝒞.Commutes good := Matching.Laws.commutes ⟨h, W, T⟩ ch
-~~~
+In this directory, [Matching.MatchedPairs](MatchedPairs.lean#L120) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusCommutes.lean](FrobeniusCommutes.lean#L18) at line 18
+- $[ F . \mathsf{NeBot} ]$
 
-~~~lean
-theorem Laws.commutes (H : Laws 𝒞 good) (ch : 𝒞.Charts (Fin 2)) : 𝒞.Commutes good := by
-~~~
+- $( h : \mathsf{Matched} \thinspace F \thinspace u \thinspace u^{\prime} )$
+
+- $\lbrace x \rbrace$
+
+- $( a : \forall \omega , u \thinspace \omega = 0 )$
+
+- $( b : \forall \omega , u^{\prime} \thinspace \omega = x )$
+
+The conclusion is
+
+$$
+x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero
+    [F.NeBot]
+    (h : Matched F u u')
+    {x}
+    (a : ∀ ω, u ω = 0)
+    (b : ∀ ω, u' ω = x) :
+    x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairTests"]
+    m1["MatchedPairs"]
+    m2["RationalMultipliers"]
+    m3["ApproximateMatching"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Matching.PairTests](PairTests.lean) · [Matching.MatchedPairs](MatchedPairs.lean) · [Basic.RationalMultipliers](../Basic/RationalMultipliers.lean) · [Matching.ApproximateMatching](ApproximateMatching.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Matching/Main](Main.lean) → [Separation/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

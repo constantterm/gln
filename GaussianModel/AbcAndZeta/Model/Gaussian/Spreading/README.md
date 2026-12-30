@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Gaussian/Product
 
 [Spreading/Main](Main.lean) → [ProductFormula/LocalFunctional](../ProductFormula/LocalFunctional.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `partitionAt_spread`
 
-~~~lean
-theorem exists_spreadSizeLE : ∃ Λ : NonemptyCompacts Plane, F.ghzRateOn Λ = 𝒱.massCoeff ∧
-~~~
+In this directory, [Spreading.Basic](Basic.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Triangle.lean](Triangle.lean#L163) at line 163
+- $\lbrace p : \mathsf{Plane} \rbrace$
 
-~~~lean
-theorem eventually_exists_lt_size_spread (b a) (m : Matrix κ ι O) :
-~~~
+- $\lbrace s \thinspace t : \Theta \rbrace$
+
+The conclusion is
+
+$$
+( \kappa . \mathsf{spread} \thinspace k ) . \mathsf{partitionAt} \thinspace p \thinspace s \thinspace t \leftrightarrow \forall q , p - q \in k \thinspace q \to \kappa \thinspace q \thinspace s \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partitionAt_spread
+    {p : Plane}
+    {s t : Θ} :
+    (κ.spread k).partitionAt p s t ↔ ∀ q, p - q ∈ k q → κ q s t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sums"]
+    m1["Basic"]
+    m2["Liouville"]
+    m3["Triangle"]
+    m4["TightSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Layout.Sums](../Layout/Sums.lean) · [Spreading.Basic](Basic.lean) · [Geodesic.Liouville](../../Geodesic/Liouville.lean) · [Spreading.Triangle](Triangle.lean) · [Spreading.TightSets](TightSets.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductFormula | 2 | [Spreading/Main](Main.lean) → [ProductFormula/LocalFunctional](../ProductFormula/LocalFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

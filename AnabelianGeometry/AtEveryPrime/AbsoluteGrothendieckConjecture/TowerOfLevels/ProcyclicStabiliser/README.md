@@ -16,17 +16,46 @@ One exit from this directory is [ExtensionByZero](ExtensionByZero.lean), importe
 
 [ProcyclicStabiliser/ExtensionByZero](ExtensionByZero.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionByZero.lean](ExtensionByZero.lean#L16) at line 16
+## Statement of `level_subgroup_add_le_atEveryPrime`
 
-~~~lean
-theorem extension_by_zero_relation_atEveryPrime [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (hii : WeightOneFixedVectorAtEveryPrime p)
-~~~
+In a related module on the import path, [ChainCounting.CongruentCosets](../ChainCounting/CongruentCosets.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-theorem limitSubgroupInProcyclic_holds₃_atEveryPrime (hI : InAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hF : ApproximantFamilyExistsAtEveryPrime p) (hB0 : AncestorLimitsBaseLevelAtEvery…
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level_subgroup_add_le_atEveryPrime :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CongruentCosets"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ProcyclicStabiliser.IndexLowerBound"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ProcyclicStabiliser.IndexLowerBound"]
+    m3["LevelMatrices.Main"]
+    m4["ProcyclicStabiliser.Main"]
+    m5["Statement02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[ChainCounting.CongruentCosets](../ChainCounting/CongruentCosets.lean) · [ProcyclicStabiliser.IndexLowerBound](IndexLowerBound.lean) · [ProcyclicStabiliser.IndexLowerBound](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/ProcyclicStabiliser/IndexLowerBound.lean) · [LevelMatrices.Main](../LevelMatrices/Main.lean) · [ProcyclicStabiliser.Main](Main.lean) · [TowerOfLevels.Statement02](../Statement02.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [ProcyclicStabiliser/ExtensionByZero](ExtensionByZero.lean) → [Definitions/Notation](../../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | CompleteCurvesLocalTheorem | 1 | [ProcyclicStabiliser/ExtensionByZero](ExtensionByZero.lean) → [Statements/Notation](../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TowerOfLevels/Statements/Notation.lean) |
 | Main02.lean | 1 | [ProcyclicStabiliser/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

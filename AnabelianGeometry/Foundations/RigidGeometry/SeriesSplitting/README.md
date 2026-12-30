@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [SeriesSplitting/Main](Main.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_polarBasis_coeff_eq_zero_of_le`
 
-~~~lean
-theorem L3_of (hL1 : L1) : L3 := by
-~~~
+In this directory, [SeriesSplitting.Density](Density.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L186) at line 186
+- $( p : \mathsf{PolarIndex} \thinspace r )$
 
-~~~lean
-theorem L2_of (hL1 : L1) : L2 := fun _ _ _ _ _ _ _ D L ι hι => ⟨LaurentSeriesSplitting₂ D L ι hι hL1, rfl, rfl⟩
-~~~
+The conclusion is
+
+$$
+\exists N : \mathbb{Z} , \forall j , \forall n \le N , D . a \thinspace p \thinspace j \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polarBasis_coeff_eq_zero_of_le
+    (p : PolarIndex r) :
+    ∃ N : ℤ, ∀ j, ∀ n ≤ N, D.a p j n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Uniqueness"]
+    m1["Density"]
+    m2["OrthogonalDecomposition"]
+    m3["SubringEvaluation"]
+    m4["Residue"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SeriesSplitting.Uniqueness](Uniqueness.lean) · [SeriesSplitting.Density](Density.lean) · [CurveModels.OrthogonalDecomposition](../../Statements/CurveModels/OrthogonalDecomposition.lean) · [LaurentSeries.SubringEvaluation](../LaurentSeries/SubringEvaluation.lean) · [SeriesSplitting.Residue](Residue.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 3 | [SeriesSplitting/Existence](Existence.lean) → [CoverConstruction/Main](../../PadicHodgeTheory/CoverConstruction/Main.lean) |
 | Assembly | 2 | [SeriesSplitting/Existence](Existence.lean) → [CurveModels/Part01](../../Assembly/CurveModels/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

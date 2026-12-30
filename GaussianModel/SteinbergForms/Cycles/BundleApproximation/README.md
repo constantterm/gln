@@ -16,17 +16,53 @@ One exit from this directory is [PathSumLimits](PathSumLimits.lean), imported by
 
 [BundleApproximation/PathSumLimits](PathSumLimits.lean) → [Cycles/FlatTermDecomposition](../FlatTermDecomposition.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PathSumLimits.lean](PathSumLimits.lean#L97) at line 97
+## Statement of `_root_.SteinbergForms.Cycle.elim_mem`
 
-~~~lean
-theorem Complex.dist_bounds_cone {Y : Complex Ω G P ι n} {B : Complex Ω G P ι n'} {f} (e : B.toStop = Y.toStop) (b : B.Valid F U) (a) :
-~~~
+In this directory, [BundleApproximation.Cone](Cone.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PathResolution.lean](PathResolution.lean#L123) at line 123
+- $\lbrace X : \Omega . \mathsf{Sub} \thinspace n \rbrace$
 
-~~~lean
-theorem along (free : PathsAreFlat ι F) (w : A.IsSlim F v) (q : IsPath F v U l) {R : Set Site} (u : U.Countable) (r : R.Countable)
-~~~
+- $\lbrace Z : \Omega . \mathsf{Sub} \thinspace n^{\prime} \rbrace$
+
+- $\lbrace x \thinspace z \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Sum} . \mathsf{elim} \thinspace x \thinspace z \in X . \mathsf{prod} \thinspace Z \leftrightarrow x \in X \land z \in Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.SteinbergForms.Cycle.elim_mem
+    {X : Ω.Sub n}
+    {Z : Ω.Sub n'}
+    {x z} :
+    Sum.elim x z ∈ X.prod Z ↔ x ∈ X ∧ z ∈ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Paths"]
+    m1["Cone"]
+    m2["ExactnessAlongPaths"]
+    m3["CubeHomology"]
+    m4["LineBundleSections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Cycles.Paths](../Paths.lean) · [BundleApproximation.Cone](Cone.lean) · [BundleApproximation.ExactnessAlongPaths](ExactnessAlongPaths.lean) · [SmallGap.CubeHomology](../SmallGap/CubeHomology.lean) · [SmallGap.LineBundleSections](../SmallGap/LineBundleSections.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatTermDecomposition.lean | 1 | [BundleApproximation/PathSumLimits](PathSumLimits.lean) → [Cycles/FlatTermDecomposition](../FlatTermDecomposition.lean) |
 | Koszul.lean | 1 | [BundleApproximation/PathResolution](PathResolution.lean) → [Cycles/Koszul](../Koszul.lean) |
 | RelationLimits | 1 | [BundleApproximation/Main](Main.lean) → [RelationLimits/ExactToApproximate](../RelationLimits/ExactToApproximate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

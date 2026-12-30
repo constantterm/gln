@@ -16,17 +16,54 @@ One exit from this directory is [Defs](Defs.lean), imported by [Theta/Holomorphi
 
 [TheoremOfTheCube/Defs](Defs.lean) → [Holomorphic/Main](../Holomorphic/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `isFraction_of_mem_tensor`
 
-~~~lean
-structure IsLagrangian {n : Type} [Fintype n] (δ : ℚ_[p]) (ι : U →ₗ[ℚ_[p]] n ⊕ n → ℚ_[p]) : Prop where
-~~~
+In this directory, [TheoremOfTheCube.SeparationOfVariables](SeparationOfVariables.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Field.lean](Field.lean#L138) at line 138
+- $\lbrace A : \mathsf{Subalgebra} \thinspace \mathsf{Qbar} \thinspace ( U \to \mathsf{Qbar} ) \rbrace$
 
-~~~lean
-theorem IsGerm.mem (h : IsGerm F f) (hf : f ∈ functions L) : F ∈ L := let ⟨_, h₁, h₂⟩ := hf.2; h₂.unique h ▸ h₁
-~~~
+- $\lbrace B : \mathsf{Subalgebra} \thinspace \mathsf{Qbar} \thinspace ( V \to \mathsf{Qbar} ) \rbrace$
+
+- $( \mathsf{hA} : \forall f \in A , \mathsf{IsFraction} \thinspace p \thinspace f )$
+
+- $( \mathsf{hB} : \forall f \in B , \mathsf{IsFraction} \thinspace p \thinspace f )$
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{tensor} \thinspace A \thinspace B , \mathsf{IsFraction} \thinspace p \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFraction_of_mem_tensor
+    {A : Subalgebra Qbar (U → Qbar)}
+    {B : Subalgebra Qbar (V → Qbar)}
+    (hA : ∀ f ∈ A, IsFraction p f)
+    (hB : ∀ f ∈ B, IsFraction p f) :
+    ∀ f ∈ tensor A B, IsFraction p f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroOneLaw"]
+    m1["SeparationOfVariables"]
+    m2["Curvature"]
+    m3["Inequality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HankelRank.ZeroOneLaw](../HankelRank/ZeroOneLaw.lean) · [TheoremOfTheCube.SeparationOfVariables](SeparationOfVariables.lean) · [TheoremOfTheCube.Curvature](Curvature.lean) · [ZhangInequality.Inequality](../ZhangInequality/Inequality.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Holomorphic | 1 | [TheoremOfTheCube/Defs](Defs.lean) → [Holomorphic/Main](../Holomorphic/Main.lean) |
 | Leaves | 1 | [TheoremOfTheCube/Defs](Defs.lean) → [Leaves/Coordinates](../Leaves/Coordinates.lean) |
 | Volume | 1 | [TheoremOfTheCube/Field](Field.lean) → [Volume/KummerTower](../Volume/KummerTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CoefficientTransport/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L86) at line 86
+## Statement of `cochainPostcomp_apply₂`
 
-~~~lean
-theorem ArtinGalois.Fam.cTransc_holds : ArtinGalois.Fam.CTransc := by
-~~~
+In this directory, [CoefficientTransport.GroupCohomologyNaturality](GroupCohomologyNaturality.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupCohomologyNaturality.lean](GroupCohomologyNaturality.lean#L128) at line 128
+- $( n : \mathbb{N} )$
 
-~~~lean
-lemma E_nat (n : ℕ) (φ₁ : A₁ ⟶ A₁) (φ₂ : A₂ ⟶ A₂) (hφ : ∀ a, φ₂.hom (f a) = f (φ₁.hom a))
-~~~
+- $( c : ( \mathsf{Fin} \thinspace n \to G ) \to A_{1} )$
+
+- $( g : \mathsf{Fin} \thinspace n \to G )$
+
+Here $\mathbf{N1}$ denotes `cochainPostcomp`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \tau \thinspace f \thinspace n \thinspace c \thinspace g = f \thinspace ( c \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cochainPostcomp_apply₂
+    (n : ℕ)
+    (c : (Fin n → G) → A₁)
+    (g : Fin n → G) :
+    cochainPostcomp τ f n c g = f (c g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupCohomology<br/>Naturality"]
+    m1["Main"]
+    m2["Families"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CoefficientTransport.GroupCohomologyNaturality](GroupCohomologyNaturality.lean) · [CoefficientTransport.Main](Main.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [CoefficientTransport/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

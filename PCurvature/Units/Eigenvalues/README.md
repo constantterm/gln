@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Units
 
 [Eigenvalues/Main](Main.lean) → [Units/Main](../Main.lean) → [PCurvature/Main](../../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `mem_roots`
 
-~~~lean
-theorem ratio_mem (geo : ∀ i j, GeoSeries ((Φ.Y i j).map incl)) (inv : GeoSeries (Φ.Y⁻¹.det.map incl))
-~~~
+In this directory, [Eigenvalues.Main](Main.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualBasis.lean](DualBasis.lean#L78) at line 78
+- $\lbrace A : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem Free.exists_sum (h : Free e) {q : ℂ_[p][X]} (hq : Unital q) {α : ℂ_[p]} (h1 : ‖α‖ ≤ 1) (hu : ‖q.eval α‖ = 1) {ε δ : ℝ}
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+a \in A . \mathsf{charpoly} . \mathsf{roots} \leftrightarrow a \in \mathsf{spectrum} \thinspace \mathbb{C} \mathbf{N1} [ p ] \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_roots
+    {A : Matrix ι ι ℂ_[p]} :
+    a ∈ A.charpoly.roots ↔ a ∈ spectrum ℂ_[p] A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualBasis"]
+    m1["Eigenvalues.Main"]
+    m2["OverconvergentOrbit"]
+    m3["TensorSpectrum"]
+    m4["Units.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Eigenvalues.DualBasis](DualBasis.lean) · [Eigenvalues.Main](Main.lean) · [Eigenvalues.OverconvergentOrbit](OverconvergentOrbit.lean) · [Kronecker.TensorSpectrum](../../Frobenius/Kronecker/TensorSpectrum.lean) · [Units.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Eigenvalues/Main](Main.lean) → [Units/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

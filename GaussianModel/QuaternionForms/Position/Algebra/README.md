@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [QuaternionForms/
 
 [Algebra/Main](Main.lean) → [Cone/ComplexPlace](../../Cone/ComplexPlace.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L150) at line 150
+## Statement of `shape_conj`
 
-~~~lean
-theorem complex [VComplete F'] {S' : Scaling F' D'} (Δ' : Disc S') {ψ : F' →ᵥ F} {π : ScaledHom D D'} (q : S.IsQuot S' ψ.int π)
-~~~
+In this directory, [Algebra.LinearGradients](LinearGradients.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwoVariableElements.lean](TwoVariableElements.lean#L126) at line 126
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem element_eq_smul_integral_conj (o : Δ.Obeys Z) (r : Z.Rigid) (k : Cutoff χ) (e : conf y m = Γ.pt) : ∃ ray, Γ.Chart Z ray ∧ ∀ g (f : S3 → ℝ) q, Continuous f →
-~~~
+- $( h : \mathsf{RotatesRayTo} \thinspace o \thinspace o^{\prime} \thinspace g )$
+
+The conclusion is
+
+$$
+\mathsf{shape} \thinspace D \thinspace o^{\prime} = ( \mathsf{shape} \thinspace D \thinspace o ) . \mathsf{conj} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shape_conj
+    {g}
+    (h : RotatesRayTo o o' g) :
+    shape D o' = (shape D o).conj g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Charts"]
+    m1["LinearGradients"]
+    m2["TwoVariableElements"]
+    m3["Algebra.Main"]
+    m4["Position.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Position.Charts](../Charts.lean) · [Algebra.LinearGradients](LinearGradients.lean) · [Algebra.TwoVariableElements](TwoVariableElements.lean) · [Algebra.Main](Main.lean) · [Position.Main](../Main.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cone | 1 | [Algebra/Main](Main.lean) → [Cone/ComplexPlace](../../Cone/ComplexPlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

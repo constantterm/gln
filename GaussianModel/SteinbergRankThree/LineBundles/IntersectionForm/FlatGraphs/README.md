@@ -16,17 +16,49 @@ One exit from this directory is [NefTwist](NefTwist.lean), imported by [Minors/D
 
 [FlatGraphs/NefTwist](NefTwist.lean) → [Diagonal/LogarithmicMetric](../../../Picard/Minors/Diagonal/LogarithmicMetric.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NefTwist.lean](NefTwist.lean#L136) at line 136
+## Statement of `graphTube_mono`
 
-~~~lean
-theorem exists_power {a b : Map P Δ H Hs Γ G} {p : Polarisation P Δ} (x : a.TameCanon p) (y : b.TameCanon p) : ∃ ν ∈ powers H p,
-~~~
+In this directory, [FlatGraphs.Basic](Basic.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L213) at line 213
+- $( h : S \subseteq T )$
 
-~~~lean
-theorem graphCut_eq_zero (s : S ⊆ support ψ) (m : (g, z) ∈ graphTube a b (support ψ \ S)) : graphCut a b S g z = 0 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{graphTube} \thinspace a \thinspace b \thinspace S \subseteq \mathsf{graphTube} \thinspace a \thinspace b \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphTube_mono
+    (h : S ⊆ T) :
+    graphTube a b S ⊆ graphTube a b T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["VerticalTwist"]
+    m3["Weights"]
+    m4["NefTwist"]
+    m5["TorsionFreeQuotient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FlatGraphs.Defs](Defs.lean) · [FlatGraphs.Basic](Basic.lean) · [FlatGraphs.VerticalTwist](VerticalTwist.lean) · [Diagonals.Weights](../../../Lamination/Diagonals/Weights.lean) · [FlatGraphs.NefTwist](NefTwist.lean) · [FlatGraphs.TorsionFreeQuotient](TorsionFreeQuotient.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Product | 3 | [FlatGraphs/Basic](Basic.lean) → [TestIdeals/UntwistedLattices](../../Product/TestIdeals/UntwistedLattices.lean) |
 | Forests | 1 | [FlatGraphs/Main](Main.lean) → [Forests/Defs](../Forests/Defs.lean) |
 | Quotient | 1 | [FlatGraphs/Main](Main.lean) → [Quotient/LatticeSums](../Quotient/LatticeSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

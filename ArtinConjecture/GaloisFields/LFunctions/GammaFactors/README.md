@@ -16,17 +16,49 @@ One exit from this directory is [UnramifiedTwist](UnramifiedTwist.lean), importe
 
 [GammaFactors/UnramifiedTwist](UnramifiedTwist.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedTwist.lean](UnramifiedTwist.lean#L47) at line 47
+## Statement of `deg_inv`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor.gamUnr2_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedGammaFactor.GamUnr2 := ArtinGaloisProofs.UnramifiedTwistGammaFactor.main
-~~~
+In this directory, [GammaFactors.UnramifiedParameter](UnramifiedParameter.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisedFactors.lean](NormalisedFactors.lean#L103) at line 103
+- $( w : x . W )$
 
-~~~lean
-theorem eps_gam (D : Ms x) {N m : ℕ} (hmN : m ≤ N) (hm : 0 < m) (τ : Irr x N) (σ : Irr x m)
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace w^{-1} = - \mathsf{deg} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_inv
+    (w : x.W) :
+    deg w⁻¹ = -deg w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisSide"]
+    m1["UnramifiedParameter"]
+    m2["TensorDual"]
+    m3["InverseLFactorPolynomial"]
+    m4["NormalisedFactors"]
+    m5["SplitInertValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EpsilonFactors.GaloisSide](../EpsilonFactors/GaloisSide.lean) · [GammaFactors.UnramifiedParameter](UnramifiedParameter.lean) · [FunctionalEquation.TensorDual](../FunctionalEquation/TensorDual.lean) · [LocalConstants.InverseLFactorPolynomial](../LocalConstants/InverseLFactorPolynomial.lean) · [GammaFactors.NormalisedFactors](NormalisedFactors.lean) · [EpsilonProducts.SplitInertValues](../EpsilonProducts/SplitInertValues.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EpsilonFactors | 2 | [GammaFactors/NormalisedFactors](NormalisedFactors.lean) → [EpsilonFactors/SumOfTwists](../EpsilonFactors/SumOfTwists.lean) |
 | EpsilonProducts | 1 | [GammaFactors/UnramifiedParameter](UnramifiedParameter.lean) → [EpsilonProducts/SplitInertValues](../EpsilonProducts/SplitInertValues.lean) |
 | SupercuspidalPlaces | 1 | [GammaFactors/NormalisedFactors](NormalisedFactors.lean) → [SupercuspidalPlaces/GammaEqualsEpsilon](../SupercuspidalPlaces/GammaEqualsEpsilon.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

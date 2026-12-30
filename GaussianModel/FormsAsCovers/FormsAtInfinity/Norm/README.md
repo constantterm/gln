@@ -16,17 +16,48 @@ One exit from this directory is [Length](Length.lean), imported by [NearClass/Ar
 
 [Norm/Length](Length.lean) → [Archimedean/BaseFunctions](../../NearClass/Archimedean/BaseFunctions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Length.lean](Length.lean#L225) at line 225
+## Statement of `exists_derL`
 
-~~~lean
-theorem Small.same (s : A.Small y m u c) (e : Same A.Γ x y) (leaf : IsLeafForm u) (fixed : ∀ γ ∈ A.Γ, FixedBy γ.1 u)
-~~~
+In this directory, [Norm.ShortCovectorProduct](ShortCovectorProduct.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalPolynomialNorm.lean](LocalPolynomialNorm.lean#L259) at line 259
+- $( h : a \in \mathsf{horizontal} \thinspace x )$
 
-~~~lean
-theorem Flat.cls_eq (f : F.Flat l (u - v)) (h : u ∈ F.Tame) (k : v ∈ F.Tame) : F.cls l (X u) = F.cls l (X v) := by
-~~~
+- $( r : \mathsf{conj} \thinspace ( \mathsf{dil} \thinspace x \thinspace \mathsf{false} \thinspace a ) = \mathsf{dil} \thinspace x \thinspace \mathsf{false} \thinspace a )$
+
+The conclusion is
+
+$$
+\exists f , \mathsf{derivLinearMap} \thinspace x \thinspace \mathsf{false} \thinspace f = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_derL
+    (h : a ∈ horizontal x)
+    (r : conj (dil x false a) = dil x false a) :
+    ∃ f, derivLinearMap x false f = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferentialsHyperplane"]
+    m1["ShortCovectorProduct"]
+    m2["FibreAtInfinity"]
+    m3["InvariantCutoff"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Norm.DifferentialsHyperplane](DifferentialsHyperplane.lean) · [Norm.ShortCovectorProduct](ShortCovectorProduct.lean) · [Norm.FibreAtInfinity](FibreAtInfinity.lean) · [Norm.InvariantCutoff](InvariantCutoff.lean)
 
 ## Subdirectories
 
@@ -84,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 3 | [Norm/RapidlyDecreasingForms](RapidlyDecreasingForms.lean) → [Polarisation/Atlas](../Polarisation/Atlas.lean) |
 | ThomForm | 3 | [Norm/RapidlyDecreasingForms](RapidlyDecreasingForms.lean) → [ThomForm/CompactSupportLimits](../ThomForm/CompactSupportLimits.lean) |
 | CuspFormClass | 2 | [ThickComplexes/CutPreservesThickness](ThickComplexes/CutPreservesThickness.lean) → [FinitePlaces/CutsInClass](../CuspFormClass/FinitePlaces/CutsInClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

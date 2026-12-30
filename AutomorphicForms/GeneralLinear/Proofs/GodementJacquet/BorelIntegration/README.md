@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GodementJacquet/
 
 [BorelIntegration/Main](Main.lean) → [InvariantIntegral/TriangularElements](../InvariantIntegral/TriangularElements.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `tri_add`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → St_lin → MatrixIwasawaMeasureFormula → BorelIwasawaIntegration := by
-~~~
+In this directory, [BorelIntegration.RightMultiplication](RightMultiplication.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support.lean](Support.lean#L47) at line 47
+- $( x \thinspace y : \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-theorem lam_ae (hL : Lc μ Kp Ts) :
-~~~
+The conclusion is
+
+$$
+\mathsf{tri} \thinspace ( x + y ) = \mathsf{tri} \thinspace x + \mathsf{tri} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tri_add
+    (x y : Tri n → K) :
+    tri (x + y) = tri x + tri y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalMeasures"]
+    m1["RightMultiplication"]
+    m2["RightMultiplication<br/>Determinant"]
+    m3["FinitePlace"]
+    m4["MeasurePreserving"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GodementJacquet.LocalMeasures](../../../GodementJacquet/LocalMeasures.lean) · [BorelIntegration.RightMultiplication](RightMultiplication.lean) · [BorelIntegration.RightMultiplicationDeterminant](RightMultiplicationDeterminant.lean) · [LocalTestFunctions.FinitePlace](../LocalTestFunctions/FinitePlace.lean) · [BorelIntegration.MeasurePreserving](MeasurePreserving.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InvariantIntegral | 1 | [BorelIntegration/Main](Main.lean) → [InvariantIntegral/TriangularElements](../InvariantIntegral/TriangularElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

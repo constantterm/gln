@@ -16,17 +16,52 @@ One exit from this directory is [Commutation](Commutation.lean), imported by [Li
 
 [StandardTests/Commutation](Commutation.lean) → [ZetaOperator/StandardTests](../StandardTests.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Commutation.lean](Commutation.lean#L183) at line 183
+## Statement of `MemDoubleCoset₃.iff`
 
-~~~lean
-theorem gelfand (y) (x : AdelicMatrix K N) : ∑ g ∈ orb y, A.fn ϰ ((finitePlaceInclusion₂ w g.out⁻¹).val * x) = ∑ g ∈ orb y⁻¹, A.fn ϰ (x * (finitePlaceInclusion₂ w g.out).val) := by
-~~~
+In this directory, [StandardTests.GelfandTrick](GelfandTrick.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GelfandTrick.lean](GelfandTrick.lean#L300) at line 300
+- $\lbrace b \rbrace$
 
-~~~lean
-theorem smoothing_kill (hq : IsUnit (Ideal.absNorm w.asIdeal : R)) {r : Fin N → 𝕜} (r0 : r ≠ 0) :
-~~~
+$$
+( h : \mathsf{MemDoubleCoset}_{3} \thinspace U \thinspace a \thinspace b )
+$$
+
+The conclusion is
+
+$$
+\mathsf{MemDoubleCoset}_{3} \thinspace U \thinspace a \thinspace y \leftrightarrow \mathsf{MemDoubleCoset}_{3} \thinspace U \thinspace b \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemDoubleCoset₃.iff
+    {b}
+    (h : MemDoubleCoset₃ U a b) :
+    MemDoubleCoset₃ U a y ↔ MemDoubleCoset₃ U b y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Adeles"]
+    m1["GelfandTrick"]
+    m2["Tamagawa"]
+    m3["Equivariance"]
+    m4["ApproximateEquivariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ZetaOperator.Adeles](../Adeles.lean) · [StandardTests.GelfandTrick](GelfandTrick.lean) · [ZetaOperator.Tamagawa](../Tamagawa.lean) · [StandardTests.Equivariance](Equivariance.lean) · [Kernels.ApproximateEquivariance](../../Multivectors/Kernels/ApproximateEquivariance.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Multivectors | 3 | [StandardTests/GelfandTrick](GelfandTrick.lean) → [Kernels/ApproximateEquivariance](../../Multivectors/Kernels/ApproximateEquivariance.lean) |
 | StandardTests.lean | 1 | [StandardTests/Commutation](Commutation.lean) → [ZetaOperator/StandardTests](../StandardTests.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

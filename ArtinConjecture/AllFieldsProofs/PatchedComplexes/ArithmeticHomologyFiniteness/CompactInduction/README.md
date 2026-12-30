@@ -16,17 +16,58 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Ever
 
 [CompactInduction/Finiteness](Finiteness.lean) → [PatchedComplexes/ResidualFiniteness](../../../../AllFields/EveryField/PatchedComplexes/ResidualFiniteness.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L16) at line 16
+## Statement of `tr_zero`
 
-~~~lean
-theorem finite_homology_chains_compactInduction {A : Set (Pos K)} (hA : A = ∅ ∨ A = .univ) {R : Type} [CommRing R] [IsNoetherianRing R] {S} (lev : IsLev p S)
-~~~
+In this directory, [CompactInduction.SplitSequences](SplitSequences.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HidaParabolicFiniteness.lean](HidaParabolicFiniteness.lean#L18) at line 18
+- $( X : \mathsf{Side} \thinspace p \thinspace K )$
 
-~~~lean
-theorem finite_par_of'
-~~~
+- $\lbrace W : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{AddCommGroup} \thinspace W ]$
+
+- $( \gamma : \mathbf{N1} \thinspace K \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearOver`.
+
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace X \thinspace \gamma \thinspace ( 0 : \mathsf{GA} \thinspace K \thinspace N \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (X : Side p K)
+    {W : Type}
+    [AddCommGroup W]
+    (γ : GeneralLinearOver K N) :
+    tr X γ (0 : GA K N → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainsInduction"]
+    m1["SplitSequences"]
+    m2["InducedModules"]
+    m3["ChainsExact"]
+    m4["ThickModule<br/>FiniteHomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedComplexes.ChainsInduction](../../../../AllFields/EveryField/PatchedComplexes/ChainsInduction.lean) · [CompactInduction.SplitSequences](SplitSequences.lean) · [PatchedComplexes.InducedModules](../../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [PatchedComplexes.ChainsExact](../../../../AllFields/EveryField/PatchedComplexes/ChainsExact.lean) · [Complexes.ThickModuleFiniteHomology](../Complexes/ThickModuleFiniteHomology.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FullSupport | 3 | [CompactInduction/Defs](Defs.lean) → [FullSupport/Finiteness](../FullSupport/Finiteness.lean) |
 | EmptySupport | 2 | [CompactInduction/Defs](Defs.lean) → [EmptySupport/Finiteness](../EmptySupport/Finiteness.lean) |
 | Complexes | 1 | [CompactInduction/SplitSequences](SplitSequences.lean) → [Complexes/ThickModuleFiniteHomology](../Complexes/ThickModuleFiniteHomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

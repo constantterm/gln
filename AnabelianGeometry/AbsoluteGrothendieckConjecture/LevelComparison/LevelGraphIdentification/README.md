@@ -16,17 +16,45 @@ One exit from this directory is [ImageGraphConstruction](ImageGraphConstruction.
 
 [LevelGraphIdentification/ImageGraphConstruction](ImageGraphConstruction.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ImageGraphConstruction.lean](ImageGraphConstruction.lean#L10) at line 10
+## Statement of `id_cc`
 
-~~~lean
-theorem image_graph_construction (hLv : LevelTrees p) (h1 : OneCaseStatement p) (hK : LevelKernelGroupsProperty p) (hT : TwistedConjugationAction p) (hD : InvertedEdgeVanishes p) (hF : Fld_Cut p)
-~~~
+In this directory, [LevelGraphIdentification.CoprimePowers](CoprimePowers.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $\lbrace a \thinspace b : F \rbrace$
 
-~~~lean
-theorem id_main (hLv : LevelTrees p) (h1 : OneCaseStatement p) (hD : InvertedEdgeVanishes p) (hE : Eq_Cut p) (hB : Bld_Cut p)
-~~~
+The conclusion is
+
+$$
+\mathsf{ConjCyc} \thinspace a \thinspace b \leftrightarrow \exists t : F , \mathsf{Cyc} \thinspace b = \mathsf{cj} \thinspace t \thinspace ( \mathsf{Cyc} \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem id_cc
+    {a b : F} :
+    ConjCyc a b ↔ ∃ t : F, Cyc b = cj t (Cyc a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspGroupsModKernel"]
+    m1["CoprimePowers"]
+    m2["Conjugation"]
+    m3["LevelPairs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Malnormality.CuspGroupsModKernel](../../ProfiniteSurfaceGroup/Malnormality/CuspGroupsModKernel.lean) · [LevelGraphIdentification.CoprimePowers](CoprimePowers.lean) · [Subgroups.Conjugation](../Subgroups/Conjugation.lean) · [LevelGraphIdentification.LevelPairs](LevelPairs.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 9 | [LevelGraphIdentification/ImageGraphConstruction](ImageGraphConstruction.lean) → [LevelIdentification/Construction](../../ClosedSurfaceLevels/LevelIdentification/Construction.lean) |
 | TowerComparison | 3 | [LevelGraphIdentification/LevelPairs](LevelPairs.lean) → [TowerComparison/KernelComparison](../TowerComparison/KernelComparison.lean) |
 | Main.lean | 2 | [LevelGraphIdentification/ImageGraphConstruction](ImageGraphConstruction.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [InvertibleOfRankOne](InvertibleOfRankOne.lean),
 
 [Modules/InvertibleOfRankOne](InvertibleOfRankOne.lean) → [RegularRings/UniqueFactorization](../RegularRings/UniqueFactorization.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InvertibleOfRankOne.lean](InvertibleOfRankOne.lean#L137) at line 137
+## Statement of `exists_ge_ge`
 
-~~~lean
-theorem Module.Invertible.of_projective_of_forall_finrank_eq_one
-~~~
+In this directory, [Modules.DirectLimitIsomorphismDescent](DirectLimitIsomorphismDescent.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOfExact.lean](FiniteOfExact.lean#L25) at line 25
+- $( i \thinspace j : \iota )$
 
-~~~lean
-theorem Module.Finite.of_ker_le_range_of_isNoetherianRing {R : Type*} [CommRing R] [IsNoetherianRing R] {M N₁ N₂ : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N₁] [Module R N₁] [AddCommGroup N₂] …
-~~~
+The conclusion is
+
+$$
+\exists k , i \le k \land j \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ge_ge
+    (i j : ι) :
+    ∃ k, i ≤ k ∧ j ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DirectLimit<br/>IsomorphismDescent"]
+    m2["PicardPresheaf<br/>LimitSurjective"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["PicardZero<br/>LimitSurjective"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Modules.DirectLimitIsomorphismDescent](DirectLimitIsomorphismDescent.lean) · [RelativePicard.PicardPresheafLimitSurjective](../../Curves/RelativePicard/PicardPresheafLimitSurjective.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [RelativePicard.PicardZeroLimitSurjective](../../Curves/RelativePicard/PicardZeroLimitSurjective.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 4 | [Modules/DualBasisBaseChange](DualBasisBaseChange.lean) → [CechCohomology/JacobianVanishingViaMultiplicationPullback](../../AbelianVarieties/CechCohomology/JacobianVanishingViaMultiplicationPullback.lean) |
 | Schemes | 4 | [Modules/FiniteOfExact](FiniteOfExact.lean) → [CechFiniteness/ShortExactMiddle](../../Schemes/CechFiniteness/ShortExactMiddle.lean) |
 | RegularRings | 1 | [Modules/InvertibleOfRankOne](InvertibleOfRankOne.lean) → [RegularRings/UniqueFactorization](../RegularRings/UniqueFactorization.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

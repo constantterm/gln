@@ -16,17 +16,47 @@ One exit from this directory is [ArchimedeanFactor/Main](ArchimedeanFactor/Main.
 
 [ArchimedeanFactor/Main](ArchimedeanFactor/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArchimedeanFactor/Main.lean](ArchimedeanFactor/Main.lean#L26) at line 26
+## Statement of `uni_zero`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_psi → AdelicAnalysis.St_mu → AdelicAnalysis.St_avg → R…
-~~~
+In this subtree, [Unfolding.ColumnTranslation](Unfolding/ColumnTranslation.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArchimedeanKernel/Convolution.lean](ArchimedeanKernel/Convolution.lean#L43) at line 43
+- $\lbrace n \thinspace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.St_cos → AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → ReductionTheo…
-~~~
+The conclusion is
+
+$$
+( \mathsf{uni} \thinspace ( 0 : \mathsf{Blk} \thinspace n \thinspace j \to R ) : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uni_zero
+    {n j : ℕ} :
+    (uni (0 : Blk n j → R) : GL (Fin n) R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrationOrder"]
+    m1["ColumnTranslation"]
+    m2["Unfolding"]
+    m3["UnipotentInvariance"]
+    m4["RationalUnipotentSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Unfolding.IntegrationOrder](Unfolding/IntegrationOrder.lean) · [Unfolding.ColumnTranslation](Unfolding/ColumnTranslation.lean) · [EisensteinSums.Unfolding](../../EisensteinSums/Unfolding.lean) · [BigCell.UnipotentInvariance](BigCell/UnipotentInvariance.lean) · [Unfolding.RationalUnipotentSum](Unfolding/RationalUnipotentSum.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ theorem main : NumberFieldPlaces.St_q1 → SymmetricFunctions.St_cos → AdelicA
 | LocalZetaFunction | 14 | [BigCell/BlockCriterion](BigCell/BlockCriterion.lean) → [InducedSections/BigCell](../LocalZetaFunction/InducedSections/BigCell.lean) |
 | EigenvectorFromZeros | 8 | [FourierCoefficients/Continuity](FourierCoefficients/Continuity.lean) → [Preliminaries/Closure](../EigenvectorFromZeros/Preliminaries/Closure.lean) |
 | GammaMultiplicativity | 7 | [TranslateSums/CoefficientGrowth](TranslateSums/CoefficientGrowth.lean) → [TestFunctions/Kernel](../GammaMultiplicativity/TestFunctions/Kernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

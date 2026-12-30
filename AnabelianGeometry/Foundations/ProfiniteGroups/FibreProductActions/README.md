@@ -16,17 +16,59 @@ One exit from this directory is [MatchedActionsStatement](MatchedActionsStatemen
 
 [FibreProductActions/MatchedActionsStatement](MatchedActionsStatement.lean) → [GenusZero/GroupReduction](../../FundamentalGroups/GenusZero/GroupReduction.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatchedActionsStatement.lean](MatchedActionsStatement.lean#L14) at line 14
+## Statement of `mem_Ga_one`
 
-~~~lean
-def IsInnerContinuousAut {D : Type} [Group D] [TopologicalSpace D] (de : D ≃ₜ* D) : Prop :=
-~~~
+In this directory, [FibreProductActions.InnerAction](InnerAction.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L36) at line 36
+- $\lbrace D : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem fibreProductDensity_holds : PowerProductsDenseInFibreProduct := by
-~~~
+- $[ \mathsf{Group} \thinspace D ]$
+
+- $[ \mathbf{N1} \thinspace D ]$
+
+- $[ \mathbf{N2} \thinspace D ]$
+
+- $( y : D )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`, $\mathbf{N3}$ denotes `ClosedLowerCentralTerm`.
+
+The conclusion is
+
+$$
+y \in \mathsf{NrLE} . \mathbf{N3} \thinspace D \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Ga_one
+    {D : Type}
+    [Group D]
+    [TopologicalSpace D]
+    [IsTopologicalGroup D]
+    (y : D) :
+    y ∈ NrLE.ClosedLowerCentralTerm D 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersInOpenSubgroup"]
+    m1["InnerAction"]
+    m2["InnerFromDensity"]
+    m3["FromFrobeniusDensity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FibreProductActions.PowersInOpenSubgroup](PowersInOpenSubgroup.lean) · [FibreProductActions.InnerAction](InnerAction.lean) · [FibreProductActions.InnerFromDensity](InnerFromDensity.lean) · [GenusZero.FromFrobeniusDensity](../../FundamentalGroups/GenusZero/FromFrobeniusDensity.lean)
 
 ## Files here
 
@@ -61,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 4 | [FibreProductActions/MatchedActionsStatement](MatchedActionsStatement.lean) → [GenusZero/GroupReduction](../../FundamentalGroups/GenusZero/GroupReduction.lean) |
 | AutomorphismFiltration | 2 | [FibreProductActions/MatchedActionsStatement](MatchedActionsStatement.lean) → [AutomorphismFiltration/Statements](../AutomorphismFiltration/Statements.lean) |
 | Parts | 1 | [FibreProductActions/MatchedActionsStatement](MatchedActionsStatement.lean) → [Parts/Part09](../../Parts/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

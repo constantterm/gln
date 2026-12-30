@@ -16,17 +16,44 @@ One exit from this directory is [Family](Family.lean), imported by [LocalAtP/Ant
 
 [Sum/Family](Family.lean) → [AnticyclotomicBase/Growth](../../AnticyclotomicBase/Growth.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L17) at line 17
+## Statement of `uQ_map_plainLocalToUniversal`
 
-~~~lean
-theorem sum_fam (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+In this directory, [Sum.UniqueComponent](UniqueComponent.lean#L160) gives the following theorem. Section variables and instances remain in scope.
 
-From [Class.lean](Class.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `plainLocalToUniversal`.
 
-~~~lean
-theorem exists_cocycle_conj_local_eq (s : Seeds D) (l : D.IsLevel A.set s.S)
-~~~
+The conclusion is
+
+$$
+( \mathsf{uQ} \thinspace O \thinspace D \thinspace J \thinspace n ) . \mathsf{map} \thinspace ( \mathbf{N1} \thinspace O \thinspace D \thinspace J \thinspace n ) = ( \mathsf{uP} \thinspace O \thinspace D \thinspace J \thinspace n ) . \mathsf{toLoc}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uQ_map_plainLocalToUniversal :
+    (uQ O D J n).map (plainLocalToUniversal O D J n) = (uP O D J n).toLoc
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParallelLoci"]
+    m1["UniqueComponent"]
+    m2["SmoothMaps"]
+    m3["Family"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ParallelSolutions.ParallelLoci](../../ParallelSolutions/ParallelLoci.lean) · [Sum.UniqueComponent](UniqueComponent.lean) · [RankInduction.SmoothMaps](../../../RankInduction/SmoothMaps.lean) · [Sum.Family](Family.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnticyclotomicBase | 1 | [Sum/Family](Family.lean) → [AnticyclotomicBase/Growth](../../AnticyclotomicBase/Growth.lean) |
 | Induction | 1 | [Sum/Class](Class.lean) → [Induction/ThirdDefs](../Induction/ThirdDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

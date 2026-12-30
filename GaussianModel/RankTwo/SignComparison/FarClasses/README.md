@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/SignComp
 
 [FarClasses/Main](Main.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `price_exists_takes_of_forall_two_pow`
 
-~~~lean
-theorem frequently_hasFar (X : Stage) (diagonals : Descent.HasDiagonals X.S) (φ : Lattices.Form) :
-~~~
+In this directory, [FarClasses.MixedMinimisers](MixedMinimisers.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FarModules.lean](FarModules.lean#L115) at line 115
+- $( \mathsf{pu} : 0 \lt u )$
 
-~~~lean
-theorem _root_.RankTwoForms.Heights.Ground.AtPrime.Ready.hasSharp (h : 𝒜.Ready) (same : ∀ p, Θ.primes.div p = W.primes.div p) :
-~~~
+- $( p : 0 \lt \eta )$
+
+$$
+( h : \forall n : \mathbb{N} , \exists J \le \Gamma , \exists \delta , M . \mathsf{Takes} \thinspace J \thinspace A \thinspace \delta \land d + u \cdot 2^{n} \cdot ( \delta - \eta ) \le \mathsf{rk} \thinspace J )
+$$
+
+The conclusion is
+
+$$
+\exists J \le \Gamma , M . \mathsf{Takes} \thinspace J \thinspace A \thinspace ( 6 \cdot \eta ) \land d - u \cdot \eta \le \mathsf{rk} \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem price_exists_takes_of_forall_two_pow
+    (pu : 0 < u)
+    (p : 0 < η)
+    (h : ∀ n : ℕ, ∃ J ≤ Γ, ∃ δ, M.Takes J A δ ∧ d + u * 2 ^ n * (δ - η) ≤ rk J) :
+    ∃ J ≤ Γ, M.Takes J A (6 * η) ∧ d - u * η ≤ rk J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["MixedMinimisers"]
+    m2["LimitSolutions"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Modules.Basic](../../Descent/Modules/Basic.lean) · [FarClasses.MixedMinimisers](MixedMinimisers.lean) · [FarClasses.LimitSolutions](LimitSolutions.lean) · [FarClasses.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NoOppositeForm.lean | 1 | [FarClasses/Main](Main.lean) → [SignComparison/NoOppositeForm](../NoOppositeForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

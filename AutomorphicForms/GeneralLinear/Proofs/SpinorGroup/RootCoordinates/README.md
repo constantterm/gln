@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [RootCoordinates/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mem_indicesFrom`
 
-~~~lean
-theorem main : GeneralLinearForms.SpinorGroup.St_rel → GeneralLinearForms.SpinorGroup.St_row → GeneralLinearForms.SpinorGroup.AllLeviEmbeddingProperties → GeneralLinearForms.SpinorGroup.AllWeylElementPr…
-~~~
+In this directory, [RootCoordinates.UpperRightBlock](UpperRightBlock.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeylConjugation.lean](WeylConjugation.lean#L102) at line 102
+- $\lbrace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem blk_eq (hrow : St_row) (hmt : AllLeviEmbeddingProperties) (hwi : AllWeylElementProperties) (hnn : St_nn) (i : ℕ) (x : Blk n i → R) :
-~~~
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+j \in \mathsf{IndicesFrom} \thinspace n \thinspace i \leftrightarrow i \le j . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_indicesFrom
+    {i : ℕ}
+    (j : Fin n) :
+    j ∈ IndicesFrom n i ↔ i ≤ j.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionLaws"]
+    m1["UpperRightBlock"]
+    m2["WeylConjugation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RootCoordinates.ActionLaws](ActionLaws.lean) · [RootCoordinates.UpperRightBlock](UpperRightBlock.lean) · [RootCoordinates.WeylConjugation](WeylConjugation.lean) · [RootCoordinates.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [RootCoordinates/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

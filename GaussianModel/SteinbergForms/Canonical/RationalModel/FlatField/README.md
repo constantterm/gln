@@ -16,17 +16,42 @@ One exit from this directory is [GridSubfield](GridSubfield.lean), imported by [
 
 [FlatField/GridSubfield](GridSubfield.lean) → [Vectors/MiddleFibre](../../../Crossing/Vectors/MiddleFibre.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GridSubfield.lean](GridSubfield.lean#L55) at line 55
+## Statement of `exists_maximal`
 
-~~~lean
-theorem IsLimit.isLimit {C : SubField K} {V D} (h : Model.IsLimit C V D) {ι : Type} [Finite ι] {A : V.K.Sub ι} (a : D A) : Lifting.Field.IsLimit C.incl V A :=
-~~~
+In this directory, [FlatField.Main](Main.lean#L158) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L190) at line 190
+The conclusion is
 
-~~~lean
-theorem kernel_mem (g : Maximal (Good j) C) (σ : SitedFieldEmbedding Ω K) (l : F.const ≤ C.preimage σ) (m : T ∈ F.frames) (x : P) (ψ) : C (σ (T.K x ψ)) := by
-~~~
+$$
+\exists D , C \le D \land \mathsf{Maximal} \thinspace ( \mathsf{Good} \thinspace j ) \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_maximal :
+    ∃ D, C ≤ D ∧ Maximal (Good j) D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Folner"]
+    m1["Main"]
+    m2["FlatValuedField"]
+    m3["GridSubfield"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlatField.Folner](Folner.lean) · [FlatField.Main](Main.lean) · [AbsoluteField.FlatValuedField](../../../Lifting/AbsoluteField/FlatValuedField.lean) · [FlatField.GridSubfield](GridSubfield.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Crossing | 1 | [FlatField/GridSubfield](GridSubfield.lean) → [Vectors/MiddleFibre](../../../Crossing/Vectors/MiddleFibre.lean) |
 | Paths.lean | 1 | [FlatField/GridSubfield](GridSubfield.lean) → [RationalModel/Paths](../Paths.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

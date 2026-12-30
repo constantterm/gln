@@ -16,17 +16,51 @@ One exit from this directory is [RationalFunctions](RationalFunctions.lean), imp
 
 [ModerateSize/RationalFunctions](RationalFunctions.lean) → [Stepanov/Main](../../Arithmetic/Stepanov/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalFunctions.lean](RationalFunctions.lean#L44) at line 44
+## Statement of `volOf_add_le`
 
-~~~lean
-theorem laws (le : Θ.field ≤ P) (tt : Tendsto t l atTop) : Q.RationalLaws P l t where
-~~~
+In this directory, [ModerateSize.PolynomialBounds](PolynomialBounds.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing/Defs.lean](Gluing/Defs.lean#L8) at line 8
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-class Gluing : Prop where
-~~~
+- $( p : 0 \le a )$
+
+- $( q : 0 \le b )$
+
+The conclusion is
+
+$$
+\mathsf{volOf} \thinspace ( a + b ) \le \mathsf{volOf} \thinspace a + \mathsf{boxDim} \cdot b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem volOf_add_le
+    {a b : ℝ}
+    (p : 0 ≤ a)
+    (q : 0 ≤ b) :
+    volOf (a + b) ≤ volOf a + boxDim * b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PolynomialBounds"]
+    m2["Tilings"]
+    m3["FarImageRates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Square.Defs](../Defs.lean) · [ModerateSize.PolynomialBounds](PolynomialBounds.lean) · [Square.Tilings](../Tilings.lean) · [ModerateSize.FarImageRates](FarImageRates.lean)
 
 ## Subdirectories
 
@@ -80,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 3 | [Gluing/Defs](Gluing/Defs.lean) → [Series/GluedTranslates](../../Lift/NearModule/Series/GluedTranslates.lean) |
 | Reciprocity | 2 | [ModerateSize/JetDecomposition](JetDecomposition.lean) → [Reciprocity/TaylorSeries](../Reciprocity/TaylorSeries.lean) |
 | Main.lean | 1 | [ModerateSize/Main](Main.lean) → [Square/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

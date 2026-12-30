@@ -16,17 +16,51 @@ One exit from this directory is [IntegralMatrixIdentity](IntegralMatrixIdentity.
 
 [TateBound/IntegralMatrixIdentity](IntegralMatrixIdentity.lean) → [TwistedTateBound/Representation](../../AlmostOrthogonalBases/TwistedTateBound/Representation.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IntegralMatrixIdentity.lean](IntegralMatrixIdentity.lean#L13) at line 13
+## Statement of `integralMatrixIndicatorIdentity_of_two_le_atEveryPrime`
 
-~~~lean
-theorem integralMatrixIndicatorIdentity_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : integralMatrixIndicatorIdentity p := by
-~~~
+In this directory, [TateBound.IntegralMatrixIdentity](IntegralMatrixIdentity.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialRepresentation.lean](TrivialRepresentation.lean#L10) at line 10
+- $( \mathsf{hp3} : 2 \le p )$
 
-~~~lean
-theorem tateBoundTrivialRep_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : tateBoundTrivialRep p := by
-~~~
+Here $\mathbf{N1}$ denotes `integralMatrixIndicatorIdentity`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralMatrixIndicatorIdentity_of_two_le_atEveryPrime
+    (hp3 : 2 ≤ p) :
+    integralMatrixIndicatorIdentity p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedFrameVectors"]
+    m1["IntegralMatrixIdentity"]
+    m2["Theorems"]
+    m3["CyclotomicRadii"]
+    m4["Representation"]
+    m5["DerivationKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateBound.FixedFrameVectors](FixedFrameVectors.lean) · [TateBound.IntegralMatrixIdentity](IntegralMatrixIdentity.lean) · [SenDataFromTilt.Theorems](../../SenDataFromTilt/Theorems.lean) · [FormalGroupOperator.CyclotomicRadii](../../SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) · [TwistedTateBound.Representation](../../AlmostOrthogonalBases/TwistedTateBound/Representation.lean) · [Pullback.DerivationKernel](../../OpenGroupSplitting/SenOperator/Pullback/DerivationKernel.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenGroupSplitting | 2 | [TateBound/IntegralMatrixIdentity](IntegralMatrixIdentity.lean) → [Pullback/DerivationKernel](../../OpenGroupSplitting/SenOperator/Pullback/DerivationKernel.lean) |
 | AlmostOrthogonalBases | 1 | [TateBound/IntegralMatrixIdentity](IntegralMatrixIdentity.lean) → [TwistedTateBound/Representation](../../AlmostOrthogonalBases/TwistedTateBound/Representation.lean) |
 | DepthTwo | 1 | [TateBound/Frames](Frames.lean) → [MagnusExpansion/SenConverseStatement](../../DepthTwo/MagnusExpansion/SenConverseStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

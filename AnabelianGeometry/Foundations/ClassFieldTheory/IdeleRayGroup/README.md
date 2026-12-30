@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CuspFor
 
 [IdeleRayGroup/Main](Main.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L135) at line 135
+## Statement of `valuation_algebraMap_const_eq_one₁₃`
 
-~~~lean
-theorem ray_class_group_holds : T3 → ExistsAuxiliaryCommGroup := fun _ => rayClassGroup_closed
-~~~
+In this directory, [IdeleRayGroup.InfinitelyManyPlaces](InfinitelyManyPlaces.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subgroup.lean](Subgroup.lean#L71) at line 71
+- $( v : B . \mathsf{HPlace} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem exists_congruent_one_of_mem_raySubgroup {pi : B.HPlace ka K → Kˣ} {x0 : B.HPlace ka K} {N : B.HDiv ka K} {x : Ide ka K}
-~~~
+- $\lbrace c : \mathsf{ka} \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+v . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \mathsf{ka} \thinspace K \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_const_eq_one₁₃
+    (v : B.HPlace ka K)
+    {c : ka}
+    (hc : c ≠ 0) :
+    v.1.valuation (algebraMap ka K c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorsAndWeil<br/>Differentials"]
+    m1["InfinitelyManyPlaces"]
+    m2["CongruenceSubgroups"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FunctionFieldIdeles.DivisorsAndWeilDifferentials](../../Adeles/FunctionFieldIdeles/DivisorsAndWeilDifferentials.lean) · [IdeleRayGroup.InfinitelyManyPlaces](InfinitelyManyPlaces.lean) · [GaussSums.CongruenceSubgroups](../../LFunctions/GaussSums/CongruenceSubgroups.lean) · [IdeleRayGroup.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [IdeleRayGroup/Main](Main.lean) → [CuspFormsGLn/Part07](../../Assembly/CuspFormsGLn/Part07.lean) |
 | AutomorphicForms | 2 | [IdeleRayGroup/Main](Main.lean) → [ConverseTheorem/RayClassCharacters](../../AutomorphicForms/ConverseTheorem/RayClassCharacters.lean) |
 | LFunctions | 1 | [IdeleRayGroup/Main](Main.lean) → [LocalFactorComparison/Part06](../../LFunctions/LocalFactorComparison/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

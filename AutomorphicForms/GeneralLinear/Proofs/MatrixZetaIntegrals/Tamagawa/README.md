@@ -16,17 +16,50 @@ One exit from this directory is [UnramifiedSum](UnramifiedSum.lean), imported by
 
 [Tamagawa/UnramifiedSum](UnramifiedSum.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [UnramifiedSum.lean](UnramifiedSum.lean#L10) at line 10
+## Statement of `det_uni`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.AdelicAnalysis.St_cmp → GeneralLinearForms.ReductionTheory.St_mat → GeneralLinearForms.SymmetricFunctions.St_cos → GeneralL…
-~~~
+In this directory, [Tamagawa.IntegralMatrices](IntegralMatrices.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AveragedSum.lean](AveragedSum.lean#L22) at line 22
+- $\lbrace y : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{kv} \thinspace v ) \rbrace$
 
-~~~lean
-theorem avg_sum (h1 : NumberFieldPlaces.St_q1) (hc : AdelicAnalysis.St_cmp) (hiwa : SymmetricFunctions.LocalIwasawaDecomposition₃) (hm : LocalSphericalIntegrals.LocalHaarMeasureProperties) (hherm : Matr…
-~~~
+- $( \mathsf{hy} : \mathsf{Uni} \thinspace y )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{det} \thinspace y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_uni
+    {y : GL (Fin n) (kv v)}
+    (hy : Uni y) :
+    GeneralLinearGroup.det y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IntegralMatrices"]
+    m2["Fubini"]
+    m3["BorelValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MatrixZetaIntegrals.Statement](../../../MatrixZetaIntegrals/Statement.lean) · [Tamagawa.IntegralMatrices](IntegralMatrices.lean) · [GindikinKarpelevich.Fubini](../../LocalSphericalIntegrals/GindikinKarpelevich/Fubini.lean) · [Tamagawa.BorelValues](BorelValues.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 1 | [Tamagawa/UnramifiedSum](UnramifiedSum.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | SphericalZetaIntegral | 1 | [Tamagawa/AveragedSum](AveragedSum.lean) → [Tamagawa/IntegralCosets](../../SphericalZetaIntegral/Tamagawa/IntegralCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

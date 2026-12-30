@@ -16,17 +16,44 @@ One exit from this directory is [Semicircle](Semicircle.lean), imported by [Elli
 
 [RankTwo/Semicircle](Semicircle.lean) → [SatoTate/Main](../../EllipticCurves/SatoTate/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Semicircle.lean](Semicircle.lean#L6) at line 6
+## Statement of `hasNaturalDensity_iff`
 
-~~~lean
-theorem semicircleLawInRankTwo : SemicircleLawInRankTwo := by
-~~~
+In this directory, [RankTwo.Intervals](Intervals.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [ChebyshevTraces.lean](ChebyshevTraces.lean#L153) at line 153
+Here $\mathbf{N1}$ denotes `HasNaturalDensity`.
 
-~~~lean
-theorem exists_mean (h : HasTraces w ι μ t) (ne : n ≠ 0) : ∃ m : ℕ, HasRealMean (fun 𝔭 => (Chebyshev.U ℝ n).eval (t 𝔭 / 2)) m ∧
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace c \leftrightarrow \mathsf{HasRealMean} \thinspace ( S . \mathsf{indicator} \thinspace 1 ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasNaturalDensity_iff :
+    HasNaturalDensity S c ↔ HasRealMean (S.indicator 1) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mean"]
+    m1["Intervals"]
+    m2["StatementRankTwo"]
+    m3["ChebyshevTraces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SatoTate.Mean](../Mean.lean) · [RankTwo.Intervals](Intervals.lean) · [SatoTate.StatementRankTwo](../StatementRankTwo.lean) · [RankTwo.ChebyshevTraces](ChebyshevTraces.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 1 | [RankTwo/Semicircle](Semicircle.lean) → [SatoTate/Main](../../EllipticCurves/SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

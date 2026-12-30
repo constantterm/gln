@@ -16,11 +16,44 @@ One exit from this directory is [Part01](Part01.lean), imported by [ModuliSpaces
 
 [PuncturedLine/Part01](Part01.lean) → [LimitsOfCurves/BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `frattiniSeriesIsOpen_holds`
 
-~~~lean
-theorem frattiniSeriesIsOpen_holds : FrattiniOpenness.FrattiniSeriesIsOpen := BackAndForth.op_holds PicardCountableClosedField.picAny
-~~~
+In this directory, [PuncturedLine.Part01](Part01.lean#L8) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FrattiniOpenness`, $\mathbf{N2}$ denotes `FrattiniSeriesIsOpen`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frattiniSeriesIsOpen_holds :
+    FrattiniOpenness.FrattiniSeriesIsOpen
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountableClosedFields"]
+    m1["Part01"]
+    m2["BackAndForth"]
+    m3["BoundedOrderGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PicardTorsion.CountableClosedFields](../../Curves/PicardTorsion/CountableClosedFields.lean) · [PuncturedLine.Part01](Part01.lean) · [FiniteClasses.BackAndForth](../FiniteClasses/BackAndForth.lean) · [LimitsOfCurves.BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModuliSpaces | 1 | [PuncturedLine/Part01](Part01.lean) → [LimitsOfCurves/BoundedOrderGroups](../../ModuliSpaces/LimitsOfCurves/BoundedOrderGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

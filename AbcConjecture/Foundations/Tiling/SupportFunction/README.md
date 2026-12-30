@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Foundations/Tili
 
 [SupportFunction/Defs](Defs.lean) → [Tiling/Plane](../Plane.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L11) at line 11
+## Statement of `supp_convexHull`
 
-~~~lean
-def dirForm (θ : ℝ) (p : E2) : ℝ := p 0 * Real.cos θ + p 1 * Real.sin θ
-~~~
+In this directory, [SupportFunction.Basic](Basic.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Shapes.lean](Shapes.lean#L156) at line 156
+- $( \mathsf{hK} : \mathsf{IsBounded} \thinspace K )$
 
-~~~lean
-theorem supp_le_radius_mul [Nonempty V'] {k : V' → E2} {δ s : ℝ} (hk : ∀ i, k i 0 ≤ 0 ∧ ‖k i‖ ≤ δ) (h0 : 0 ≤ θ)
-~~~
+The conclusion is
+
+$$
+\mathsf{supp} \thinspace ( \mathsf{convexHull} \thinspace \mathbb{R} \thinspace K ) = \mathsf{supp} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_convexHull
+    (hK : IsBounded K) :
+    supp (convexHull ℝ K) = supp K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["CircleIntegrals"]
+    m3["Shapes"]
+    m4["Plane"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SupportFunction.Defs](Defs.lean) · [SupportFunction.Basic](Basic.lean) · [SupportFunction.CircleIntegrals](CircleIntegrals.lean) · [SupportFunction.Shapes](Shapes.lean) · [Tiling.Plane](../Plane.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Plane.lean | 2 | [SupportFunction/Defs](Defs.lean) → [Tiling/Plane](../Plane.lean) |
 | Spectral | 2 | [SupportFunction/CircleIntegrals](CircleIntegrals.lean) → [Polygon/ConvexHull](../../Spectral/Polygon/ConvexHull.lean) |
 | PatternTensors | 1 | [SupportFunction/Shapes](Shapes.lean) → [PatternTensors/Left](../PatternTensors/Left.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

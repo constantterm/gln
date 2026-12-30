@@ -16,17 +16,62 @@ One exit from this directory is [FrobeniusDescent](FrobeniusDescent.lean), impor
 
 [KummerDescent/FrobeniusDescent](FrobeniusDescent.lean) → [CrystallinePoints/ReductionIsSolution](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/ReductionIsSolution.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusDescent.lean](FrobeniusDescent.lean#L135) at line 135
+## Statement of `iteratedFrobeniusProd_mem`
 
-~~~lean
-theorem descent (X : ArtinAllFieldsProofs.PotentialDiagonalisability.DistinguishedElementData 𝒦 E) (ψ0 : SpecialFibreComponents E) (hun : BreuilKisin.Un 𝒦 X.u) {J : Type} [Finite J]
-~~~
+In this directory, [KummerDescent.FrobeniusDescent](FrobeniusDescent.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrality.lean](Integrality.lean#L45) at line 45
+- $\lbrace J : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem int_pow (u : Fl p) (hu : u ≠ 0) (hu1 : nF u < 1) (Y : Matrix (Fin n) (Fin n) (OE E ⊗[ℤ_[p]] WittVectorsOfTilt p)) :
-~~~
+- $( \mathsf{prev} : J \to J )$
+
+- $( A : J \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fl} \thinspace p ) )$
+
+- $( T : \mathsf{Subring} \thinspace ( \mathsf{Fl} \thinspace p ) )$
+
+- $( \mathsf{hA} : \forall j \thinspace a \thinspace b , A \thinspace j \thinspace a \thinspace b \in T )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall j \thinspace a \thinspace b , \mathsf{itC} \thinspace \mathsf{prev} \thinspace A \thinspace k \thinspace j \thinspace a \thinspace b \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iteratedFrobeniusProd_mem
+    {J : Type}
+    (prev : J → J)
+    (A : J → Matrix (Fin n) (Fin n) (Fl p))
+    (T : Subring (Fl p))
+    (hA : ∀ j a b, A j a b ∈ T)
+    (k : ℕ) :
+    ∀ j a b, itC prev A k j a b ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerInvariance"]
+    m1["FrobeniusDescent"]
+    m2["ReductionIsSolution"]
+    m3["Integrality"]
+    m4["PointOfMatrix"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KummerDescent.KummerInvariance](KummerInvariance.lean) · [KummerDescent.FrobeniusDescent](FrobeniusDescent.lean) · [CrystallinePoints.ReductionIsSolution](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/ReductionIsSolution.lean) · [KummerDescent.Integrality](Integrality.lean) · [CrystallinePoints.PointOfMatrix](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/PointOfMatrix.lean)
 
 ## Files here
 
@@ -54,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [KummerDescent/FrobeniusDescent](FrobeniusDescent.lean) → [CrystallinePoints/ReductionIsSolution](../../RankInduction/PotentialDiagonalizability/CrystallinePoints/ReductionIsSolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

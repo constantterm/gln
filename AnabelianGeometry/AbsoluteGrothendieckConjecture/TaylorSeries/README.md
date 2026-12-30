@@ -16,17 +16,54 @@ One exit from this directory is [TorsionSubstitution](TorsionSubstitution.lean),
 
 [TaylorSeries/TorsionSubstitution](TorsionSubstitution.lean) → [Logarithm/Values](../RankOneSenTheory/AbelRelation/Logarithm/Values.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorsionSubstitution.lean](TorsionSubstitution.lean#L129) at line 129
+## Statement of `log_T_X`
 
-~~~lean
-theorem P4_proof : freeRankOneTaylorStatementB p := fun _ act _ _ _ n z hz σ hσ =>
-~~~
+In this directory, [TaylorSeries.LogDerivatives](LogDerivatives.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L90) at line 90
+- $( z : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem sub_psi_const {h : ℕ} (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h))
-~~~
+- $( m : \mathsf{Fin} \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{taylorShift} \thinspace p \thinspace z \thinspace ( X \thinspace m ) = C \thinspace ( z \thinspace m ) + X \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_T_X
+    (z : Fin h → ℂ_[p])
+    (m : Fin h) :
+    taylorShift p z (X m) = C (z m) + X m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LogDerivatives"]
+    m2["Cocycle"]
+    m3["MultiplicativeLeafAction"]
+    m4["LogBinomialSeries"]
+    m5["IntegralCoefficients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeRankOneModule.Statements](../HodgeTateRankTwoLattice/FreeRankOneModule/Statements.lean) · [TaylorSeries.LogDerivatives](LogDerivatives.lean) · [KummerModule.Cocycle](../SenOperatorRankOne/KummerModule/Cocycle.lean) · [Assembly.MultiplicativeLeafAction](../SingleWeightOne/Assembly/MultiplicativeLeafAction.lean) · [TaylorSeries.LogBinomialSeries](LogBinomialSeries.lean) · [Shapiro.IntegralCoefficients](../RankOneSenTheory/AbelRelation/Shapiro/IntegralCoefficients.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportRankOne | 3 | [TaylorSeries/RingHom](RingHom.lean) → [Translation/TaylorSeries](../TransportRankOne/TorsionTranslates/Translation/TaylorSeries.lean) |
 | DepthTwo | 1 | [TaylorSeries/LogBinomialSeries](LogBinomialSeries.lean) → [CuspRelations/LogarithmOfProduct](../DepthTwo/CuspRelations/LogarithmOfProduct.lean) |
 | IwasawaAlgebraModules | 1 | [TaylorSeries/TorsionSubstitution](TorsionSubstitution.lean) → [Jets/Main](../IwasawaAlgebraModules/Jets/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Cone](Cone.lean), imported by [ThetaRing/Vanish
 
 [Growth/Cone](Cone.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cone.lean](Cone.lean#L116) at line 116
+## Statement of `algebraMap_rat_apply`
 
-~~~lean
-theorem exists_norm_le_thetaNull_pow (h : ExactReduction) (g : ℕ) : ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → 0 < M → 4 ∣ M →
-~~~
+In this directory, [Growth.Moment](Moment.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dominant.lean](Dominant.lean#L60) at line 60
+- $( r : \mathbb{Q} )$
 
-~~~lean
-theorem exists_le_norm_thetaConstant (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ (M₀ : ℕ) (c₀ : ℝ), 0 < c₀ ∧
-~~~
+- $( x : \mathsf{baseOpen} \thinspace g )$
+
+The conclusion is
+
+$$
+( \mathsf{algebraMap} \thinspace \mathbb{Q} \thinspace ( \mathsf{BaseRing} \thinspace g ) \thinspace r ) . 1 \thinspace x = ( r : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_rat_apply
+    (r : ℚ)
+    (x : baseOpen g) :
+    (algebraMap ℚ (BaseRing g) r).1 x = (r : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moments"]
+    m1["Moment"]
+    m2["UpperBounds"]
+    m3["Cone"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaRing.Moments](../Moments.lean) · [Growth.Moment](Moment.lean) · [ThetaSeries.UpperBounds](../../ThetaSeries/UpperBounds.lean) · [Growth.Cone](Cone.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Vanishing | 2 | [Growth/Cone](Cone.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) |
 | Fiber | 1 | [Growth/Cone](Cone.lean) → [Fiber/Bound](../Fiber/Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

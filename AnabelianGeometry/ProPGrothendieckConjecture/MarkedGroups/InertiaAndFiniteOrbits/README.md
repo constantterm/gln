@@ -16,17 +16,45 @@ One exit from this directory is [ExactCase](ExactCase.lean), imported by [Eigenf
 
 [InertiaAndFiniteOrbits/ExactCase](ExactCase.lean) → [SmoothCase/LocalLaw](../../../ProPReciprocityLaw/Eigenforms/SmoothCase/LocalLaw.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactCase.lean](ExactCase.lean#L80) at line 80
+## Statement of `lp_op`
 
-~~~lean
-theorem h1_holds : H1 := by
-~~~
+In this directory, [InertiaAndFiniteOrbits.LevelEdges](LevelEdges.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalCyclicOrbits.lean](MaximalCyclicOrbits.lean#L83) at line 83
+- $( u : Q )$
 
-~~~lean
-theorem l0_of (h1 : H1) : L0 := by
-~~~
+The conclusion is
+
+$$
+\varphi \thinspace u \in \mathsf{Op} \thinspace p \thinspace N^{\prime} \leftrightarrow u \in \mathsf{Op} \thinspace p \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lp_op
+    (u : Q) :
+    φ u ∈ Op p N' ↔ u ∈ Op p N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupPresentation"]
+    m1["LevelEdges"]
+    m2["Part02"]
+    m3["Vertices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InertiaAndFiniteOrbits.OpenSubgroupPresentation](OpenSubgroupPresentation.lean) · [InertiaAndFiniteOrbits.LevelEdges](LevelEdges.lean) · [Curves.Part02](../../SurfaceGroupActions/OnePuncture/Curves/Part02.lean) · [NodalGraph.Vertices](../NodalGraph/Vertices.lean)
 
 ## Files here
 
@@ -87,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [InertiaAndFiniteOrbits/ExactCase](ExactCase.lean) → [InertiaAndFiniteOrbits/ExactCase](../../../AtEveryPrime/ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) |
 | ReciprocityLaw | 5 | [InertiaAndFiniteOrbits/ArithmeticGroup](ArithmeticGroup.lean) → [SurfaceGroupCuts/LocalPeriodic](../../../ReciprocityLaw/SurfaceGroupCuts/LocalPeriodic.lean) |
 | NodalGraph | 4 | [InertiaAndFiniteOrbits/ConjugatorNearOne](ConjugatorNearOne.lean) → [NodalGraph/Lemmas](../NodalGraph/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

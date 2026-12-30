@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [EveryField/MainC
 
 [RankOneChains/Defs](Defs.lean) → [MainConjecture/ThetaDefs](../../../EveryField/MainConjecture/ThetaDefs.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L29) at line 29
+## Statement of `cl_d`
 
-~~~lean
-structure IsPolar (p : ℕ) (S : Set (Pl K)) (la : (Af K)ˣ → R) : Prop where
-~~~
+In this directory, [RankOneChains.Coordinates](Coordinates.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Operators.lean](Operators.lean#L327) at line 327
+- $( \eta )$
 
-~~~lean
-theorem massAt_zeta (κ : X.KroneckerData R) (ch : (p : R) = 0) (pic : ∃ m, ¬ p ∣ m ∧ ∀ x : (Af K)ˣ, ∃ a, IsSUnit S (x ^ m * princ a)) (po : IsPolar p S la) :
-~~~
+The conclusion is
+
+$$
+\forall x , \mathsf{eval} \thinspace R \thinspace X \thinspace S \thinspace ( \mathsf{cl} \thinspace \mathsf{fr} \thinspace t \thinspace \eta ) \thinspace ( d \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_d
+    (η) :
+    ∀ x, eval R X S (cl fr t η) (d x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operators"]
+    m1["Coordinates"]
+    m2["Units"]
+    m3["Splitting"]
+    m4["RankOneChains.TopClass"]
+    m5["BocksteinCap.TopClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOneChains.Operators](Operators.lean) · [RankOneChains.Coordinates](Coordinates.lean) · [RankOneChains.Units](Units.lean) · [RankOneChains.Splitting](Splitting.lean) · [RankOneChains.TopClass](TopClass.lean) · [BocksteinCap.TopClass](../BocksteinCap/TopClass.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaLift | 3 | [RankOneChains/Operators](Operators.lean) → [RankOneTorus/Main](../ThetaLift/RankOneTorus/Main.lean) |
 | AllFieldsProofs | 2 | [RankOneChains/WangSequence](WangSequence.lean) → [RankOneKoszul/SUnitCoordinates](../../../../AllFieldsProofs/RankOne/RankOneKoszul/SUnitCoordinates.lean) |
 | RankOneMeasure.lean | 2 | [RankOneChains/GroupRingBaseChange](GroupRingBaseChange.lean) → [ZetaOperator/RankOneMeasure](../RankOneMeasure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BasicOpenPreimageAffine](BasicOpenPreimageAffin
 
 [SectionRing/BasicOpenPreimageAffine](BasicOpenPreimageAffine.lean) → [Descent/FaithfullyFlatEffectiveDescent](../Descent/FaithfullyFlatEffectiveDescent.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicOpenPreimageAffine.lean](BasicOpenPreimageAffine.lean#L195) at line 195
+## Statement of `mem_frU`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [SectionRing.Existence](Existence.lean#L526) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dehomogenization.lean](Dehomogenization.lean#L168) at line 168
+- $( x : X )$
 
-~~~lean
-theorem AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_ringHom_smul_map_pow_eq
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{frU} \thinspace L \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_frU
+    (x : X) :
+    x ∈ frU L x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["Existence"]
+    m2["OpenCommand"]
+    m3["MonoidalLocalization"]
+    m4["CocycleCondition"]
+    m5["FaithfullyFlat<br/>EffectiveDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [SectionRing.Existence](Existence.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [SheafOfModules.MonoidalLocalization](../../../Definitions/SheafOfModules/MonoidalLocalization.lean) · [SectionRing.CocycleCondition](CocycleCondition.lean) · [Descent.FaithfullyFlatEffectiveDescent](../Descent/FaithfullyFlatEffectiveDescent.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Descent | 12 | [SectionRing/BaseChangeIncludeLeft](BaseChangeIncludeLeft.lean) → [Descent/FaithfullyFlatEffectiveDescent](../Descent/FaithfullyFlatEffectiveDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

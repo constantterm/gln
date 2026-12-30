@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [SiegelEffective/
 
 [Relations/Defs](Defs.lean) → [UniformBounds/ConeIdealTree](../../SiegelEffective/UniformBounds/ConeIdealTree.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L235) at line 235
+## Statement of `vars_pderiv_subset`
 
-~~~lean
-theorem differentialDeformationProperty_of : TangentVectorIsDerivationValue → DeformationProperty → DifferentialDeformationProperty := by
-~~~
+In this directory, [Relations.Defs](Defs.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relation.lean](Relation.lean#L173) at line 173
+- $\lbrace G : \mathsf{MvPolynomial} \thinspace \iota \thinspace k \rbrace$
 
-~~~lean
-theorem lift_holds : LiftingStatement₂ := by
-~~~
+- $( j : \iota )$
+
+The conclusion is
+
+$$
+( \mathsf{pderiv} \thinspace j \thinspace G ) . \mathsf{vars} \subseteq G . \mathsf{vars}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vars_pderiv_subset
+    {G : MvPolynomial ι k}
+    (j : ι) :
+    (pderiv j G).vars ⊆ G.vars
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPoint"]
+    m1["Defs"]
+    m2["RanksUltrapowers<br/>LatticesArcs"]
+    m3["Extension"]
+    m4["LevelBound"]
+    m5["ConeIdealTree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Relations.GenericPoint](GenericPoint.lean) · [Relations.Defs](Defs.lean) · [ModularTori.RanksUltrapowersLatticesArcs](../../ModularTori/RanksUltrapowersLatticesArcs.lean) · [Tori.Extension](../../Tori/Extension.lean) · [Relations.LevelBound](LevelBound.lean) · [UniformBounds.ConeIdealTree](../../SiegelEffective/UniformBounds/ConeIdealTree.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Differential | 3 | [Relations/Defs](Defs.lean) → [Differential/Lemmas](../Differential/Lemmas.lean) |
 | Assembly | 2 | [Relations/LowCase](LowCase.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | Geometric | 1 | [Relations/LevelBound](LevelBound.lean) → [Geometric/WeakZilberPink](../Geometric/WeakZilberPink.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

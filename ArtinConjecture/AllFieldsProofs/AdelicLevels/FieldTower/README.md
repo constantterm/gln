@@ -16,11 +16,49 @@ One exit from this directory is [Weight](Weight.lean), imported by [AutomorphicC
 
 [FieldTower/Weight](Weight.lean) → [Count/Tower](../../RankInduction/AutomorphicCount/Count/Tower.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Weight.lean](Weight.lean#L209) at line 209
+## Statement of `conjPlace_conjPlace₈`
 
-~~~lean
-theorem ex_l {a : UnitaryBaseChange.EmbeddingWeights k b} (h : UnitaryBaseChange.ClozelConjugateForm.IsDominantConjugateSelfDualWeight (E := k) a) : ∃ l : UnitaryBaseChange.AlgebraicWeight (UnitaryBaseC…
-~~~
+In this directory, [FieldTower.Weight](Weight.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( v : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{UnitaryLift} . \mathsf{cP} \thinspace ( \mathsf{UnitaryLift} . \mathsf{cP} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjPlace_conjPlace₈
+    (v : RamanujanSelberg.Pl k) :
+    UnitaryLift.cP (UnitaryLift.cP v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Weight"]
+    m2["Tower"]
+    m3["Places"]
+    m4["TowerCount"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Count.Defs](../../RankInduction/AutomorphicCount/Count/Defs.lean) · [FieldTower.Weight](Weight.lean) · [Count.Tower](../../RankInduction/AutomorphicCount/Count/Tower.lean) · [Count.Places](../../RankInduction/AutomorphicCount/Count/Places.lean) · [Count.TowerCount](../../RankInduction/AutomorphicCount/Count/TowerCount.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [FieldTower/Weight](Weight.lean) → [Count/Tower](../../RankInduction/AutomorphicCount/Count/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

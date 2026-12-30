@@ -16,17 +16,50 @@ One exit from this directory is [Lattice](Lattice.lean), imported by [Eisenstein
 
 [LocalCohomology/Lattice](Lattice.lean) → [Evaluation/Stalk](../Evaluation/Stalk.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Lattice.lean](Lattice.lean#L147) at line 147
+## Statement of `all_append`
 
-~~~lean
-theorem exists_charts (hL : X.IsLevel L) (x : n → k) : ∃ T : Finset {c : Chart X.ι L // c.tube.Nonempty ∧ 𝐞 x ∉ c.gen},
-~~~
+In this directory, [LocalCohomology.LocalToGlobal](LocalToGlobal.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Global.lean](Global.lean#L90) at line 90
+- $( \mathsf{hs} : \forall x \in s , x \in P )$
 
-~~~lean
-theorem loc_rat_exact (hr : r + 1 < d) {c : Cx X n N} (hc : c ∈ cochains X N (fun s => rat (stalk X N y s)) (r + 1)) (h : dC c = 0) :
-~~~
+- $( \mathsf{ht} : \forall x \in t , x \in P )$
+
+The conclusion is
+
+$$
+\forall x \in s + + t , x \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_append
+    (hs : ∀ x ∈ s, x ∈ P)
+    (ht : ∀ x ∈ t, x ∈ P) :
+    ∀ x ∈ s ++ t, x ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiagramChase"]
+    m1["LocalToGlobal"]
+    m2["Sections"]
+    m3["Residue"]
+    m4["Finite"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalCohomology.DiagramChase](DiagramChase.lean) · [LocalCohomology.LocalToGlobal](LocalToGlobal.lean) · [LocalCohomology.Sections](Sections.lean) · [LocalCohomology.Residue](Residue.lean) · [LocalCohomology.Finite](Finite.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CocycleValues | 4 | [LocalCohomology/Global](Global.lean) → [CocycleValues/Cocycle](../CocycleValues/Cocycle.lean) |
 | Evaluation | 2 | [LocalCohomology/Lattice](Lattice.lean) → [Evaluation/Stalk](../Evaluation/Stalk.lean) |
 | Exactness.lean | 1 | [LocalCohomology/Global](Global.lean) → [EisensteinKronecker/Exactness](../Exactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

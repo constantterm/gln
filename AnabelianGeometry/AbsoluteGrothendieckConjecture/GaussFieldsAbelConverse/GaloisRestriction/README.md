@@ -16,17 +16,51 @@ One exit from this directory is [ArithmeticFormsBasic](ArithmeticFormsBasic.lean
 
 [GaloisRestriction/ArithmeticFormsBasic](ArithmeticFormsBasic.lean) → [CuspGroups/PadicPowers](../../TowersToLine/CuspGroups/PadicPowers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArithmeticFormsBasic.lean](ArithmeticFormsBasic.lean#L60) at line 60
+## Statement of `re_H0_le`
 
-~~~lean
-theorem re_H_closed [CompleteSpace CC] (A : GaussFieldArithmeticForm S) : IsClosed (A.H : Set CC) := by
-~~~
+In this directory, [GaloisRestriction.ArithmeticFormsBasic](ArithmeticFormsBasic.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Kernel.lean](Kernel.lean#L73) at line 73
+- $( A : \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem re_ker (hK : HiggsFieldZeroKillsInertia) (hR : RestrictionStatement) (hD : DescentTheorem) : EigenvectorSumsEqKernel := by
-~~~
+Here $\mathbf{N1}$ denotes `GaussFieldArithmeticForm`.
+
+The conclusion is
+
+$$
+A . \mathsf{H0} \le A . H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem re_H0_le
+    (A : GaussFieldArithmeticForm S) :
+    A.H0 ≤ A.H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSubfields"]
+    m1["ArithmeticFormsBasic"]
+    m2["Statement"]
+    m3["Restriction"]
+    m4["PadicPowers"]
+    m5["CyclotomicCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogDerivative.ClosedSubfields](../../GaussFields/HyodoTheorem/LogDerivative/ClosedSubfields.lean) · [GaloisRestriction.ArithmeticFormsBasic](ArithmeticFormsBasic.lean) · [GaussFieldsAbelConverse.Statement](../Statement.lean) · [GaloisRestriction.Restriction](Restriction.lean) · [CuspGroups.PadicPowers](../../TowersToLine/CuspGroups/PadicPowers.lean) · [HodgeTateDescent.CyclotomicCharacter](../../PuncturedLine/HodgeTateDescent/CyclotomicCharacter.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelRelationChowForm | 2 | [GaloisRestriction/ArithmeticFormsBasic](ArithmeticFormsBasic.lean) → [GenusZeroLemmas/ContinuousHomLinear](../../AbelRelationChowForm/GenusZeroLemmas/ContinuousHomLinear.lean) |
 | Main.lean | 2 | [GaloisRestriction/FixedField](FixedField.lean) → [GaussFieldsAbelConverse/Main](../Main.lean) |
 | TheoremsRestated.lean | 2 | [GaloisRestriction/FixedField](FixedField.lean) → [GaussFieldsAbelConverse/TheoremsRestated](../TheoremsRestated.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

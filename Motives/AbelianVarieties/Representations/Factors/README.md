@@ -16,11 +16,45 @@ One exit from this directory is [Semisimple](Semisimple.lean), imported by [Abel
 
 [Factors/Semisimple](Semisimple.lean) → [TateModules/SemisimpleRepresentations](../../Shtukas/Abelian/TateModules/SemisimpleRepresentations.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Semisimple.lean](Semisimple.lean#L83) at line 83
+## Statement of `eigs_prod`
 
-~~~lean
-theorem eigs_subset {f : ρ.IntertwiningMap τ} (inj : Injective f) (g : G) : eigs (ρ g) ⊆ eigs (τ g) := fun z h => by
-~~~
+In this directory, [Factors.Semisimple](Semisimple.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+\mathsf{eigs} \thinspace ( \rho . \mathsf{prod} \thinspace \tau \thinspace g ) = \mathsf{eigs} \thinspace ( \rho \thinspace g ) + \mathsf{eigs} \thinspace ( \tau \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eigs_prod
+    (g : G) :
+    eigs (ρ.prod τ g) = eigs (ρ g) + eigs (τ g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representation.<br/>Semisimple"]
+    m1["Factors.Semisimple"]
+    m2["BaseChange"]
+    m3["Semisimple<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Representation.Semisimple](../../Weights/Representation/Semisimple.lean) · [Factors.Semisimple](Semisimple.lean) · [SatoTate.BaseChange](../../Weights/SatoTate/BaseChange.lean) · [TateModules.SemisimpleRepresentations](../../Shtukas/Abelian/TateModules/SemisimpleRepresentations.lean)
 
 ## Files here
 
@@ -45,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shtukas | 1 | [Factors/Semisimple](Semisimple.lean) → [TateModules/SemisimpleRepresentations](../../Shtukas/Abelian/TateModules/SemisimpleRepresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [PadicComplex/Main](PadicComplex/Main.lean), imp
 
 [PadicComplex/Main](PadicComplex/Main.lean) → [CurveModels/Main](../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PadicComplex/Main.lean](PadicComplex/Main.lean#L7) at line 7
+## Statement of `mem_cyclotomicSubalgebra_iff`
 
-~~~lean
-theorem G0_holds : G0 := by
-~~~
+In this subtree, [CyclotomicIntegers.NormOneUnits](CyclotomicIntegers/NormOneUnits.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicTower/Main.lean](CyclotomicTower/Main.lean#L12) at line 12
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem G1_holds : G1 := by
-~~~
+- $\lbrace x : \mathsf{PadicAlgCl} \thinspace l \rbrace$
+
+Here $\mathbf{N1}$ denotes `PadicCyclotomicIntegers`.
+
+The conclusion is
+
+$$
+x \in \mathsf{ONa} \thinspace l \thinspace N \leftrightarrow x \in \mathbf{N1} \thinspace l \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyclotomicSubalgebra_iff
+    {N : ℕ}
+    {x : PadicAlgCl l} :
+    x ∈ ONa l N ↔ x ∈ PadicCyclotomicIntegers l N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integrality"]
+    m1["NormOneUnits"]
+    m2["LocalRing"]
+    m3["PrimitiveRootGenerator"]
+    m4["RootOfUnitySubOne"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CyclotomicIntegers.Integrality](CyclotomicIntegers/Integrality.lean) · [CyclotomicIntegers.NormOneUnits](CyclotomicIntegers/NormOneUnits.lean) · [CyclotomicIntegers.LocalRing](CyclotomicIntegers/LocalRing.lean) · [CyclotomicIntegers.PrimitiveRootGenerator](CyclotomicIntegers/PrimitiveRootGenerator.lean) · [CyclotomicIntegers.RootOfUnitySubOne](CyclotomicIntegers/RootOfUnitySubOne.lean)
 
 ## Subdirectories
 
@@ -77,5 +112,3 @@ theorem G1_holds : G1 := by
 | LFunctions | 14 | [LAdicLogarithm/Main](LAdicLogarithm/Main.lean) → [RootNumber/Reduction](../LFunctions/RootNumber/Reduction.lean) |
 | Algebra | 11 | [SlopeDecomposition/Main](SlopeDecomposition/Main.lean) → [SymmetricFunctions/Slope](../Algebra/SymmetricFunctions/Slope.lean) |
 | GaloisRepresentations | 8 | [FrobeniusLift/RootOfUnityConjugate](FrobeniusLift/RootOfUnityConjugate.lean) → [WeilGroupCommutator/FrobeniusOnRootsOfUnity](../GaloisRepresentations/WeilGroupCommutator/FrobeniusOnRootsOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

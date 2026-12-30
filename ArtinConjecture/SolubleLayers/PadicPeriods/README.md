@@ -16,17 +16,46 @@ One exit from this directory is [Boundary/IsometryExtension](Boundary/IsometryEx
 
 [Boundary/IsometryExtension](Boundary/IsometryExtension.lean) → [ParallelLoci/CompleteExtension](../../AllFields/EveryField/ParallelLoci/CompleteExtension.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Boundary/IsometryExtension.lean](Boundary/IsometryExtension.lean#L74) at line 74
+## Statement of `ofMatrix_iff`
 
-~~~lean
-theorem exists_closure (K : Type) [NormedField K] [IsUltrametricDist K] [CharZero K] (n : ∃ x : K, x ≠ 0 ∧ ‖x‖ ≠ 1) :
-~~~
+In this directory, [PadicPeriods.FrobeniusInvariantPeriods](FrobeniusInvariantPeriods.lean#L88) gives the following theorem. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L214) at line 214
+The conclusion is
 
-~~~lean
-theorem exists_char_padicLog_eq_sum (a : σ → Qp p) :
-~~~
+$$
+\mathsf{HasBePeriod} \thinspace H \thinspace ( \mathsf{ofMatrix} \thinspace r ) \leftrightarrow \mathsf{Per} \thinspace H \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofMatrix_iff :
+    HasBePeriod H (ofMatrix r) ↔ Per H r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CrystallineInclusion"]
+    m1["Frobenius<br/>InvariantPeriods"]
+    m2["MatrixRepresentation"]
+    m3["FrobeniusInvariants"]
+    m4["UnramifiedTwist"]
+    m5["FrobeniusRoot"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PadicPeriods.CrystallineInclusion](CrystallineInclusion.lean) · [PadicPeriods.FrobeniusInvariantPeriods](FrobeniusInvariantPeriods.lean) · [Representations.MatrixRepresentation](../SelmerGroups/Representations/MatrixRepresentation.lean) · [PeriodRings.FrobeniusInvariants](PeriodRings/FrobeniusInvariants.lean) · [PadicPeriods.UnramifiedTwist](UnramifiedTwist.lean) · [CharacterPole.FrobeniusRoot](../../AllFieldsProofs/CrystallineLifting/CharacterPole/FrobeniusRoot.lean)
 
 ## Subdirectories
 
@@ -95,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 19 | [PadicPeriods/BoundaryField](BoundaryField.lean) → [ZetaTower/ZetaOperator](../../GaloisFields/Statements/ZetaTower/ZetaOperator.lean) |
 | LinearMethod | 18 | [PadicPeriods/Logarithm](Logarithm.lean) → [LinearMethod/LocalLemmas](../LinearMethod/LocalLemmas.lean) |
 | BoundaryPoints | 15 | [PadicPeriods/Criterion](Criterion.lean) → [BoundaryPoints/Setting](../BoundaryPoints/Setting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

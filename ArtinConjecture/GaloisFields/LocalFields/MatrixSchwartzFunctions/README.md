@@ -16,11 +16,54 @@ One exit from this directory is [CongruenceBoxesRank](CongruenceBoxesRank.lean),
 
 [MatrixSchwartzFunctions/CongruenceBoxesRank](CongruenceBoxesRank.lean) → [CongruentFormsLowerBound/ConductorMonotone](../../AutomorphicForms/CongruentFormsLowerBound/ConductorMonotone.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceBoxesRank.lean](CongruenceBoxesRank.lean#L198) at line 198
+## Statement of `E_bot`
 
-~~~lean
-theorem V.rank_succ {r k : ℕ} {l : Matrix (Fin n) (Fin n) x.K} (h : V r k l) (hc : ¬ LowerRightBlockDivisible r k l) :
-~~~
+In this directory, [MatrixSchwartzFunctions.CongruenceBoxesRank](CongruenceBoxesRank.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace r : \mathbb{N} \rbrace$
+
+- $\lbrace i : \mathsf{Fin} \thinspace n \rbrace$
+
+- $( \mathsf{hi} : r \le i . \mathsf{val} )$
+
+- $( j : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+E \thinspace x \thinspace n \thinspace r \thinspace i \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_bot
+    {r : ℕ}
+    {i : Fin n}
+    (hi : r ≤ i.val)
+    (j : Fin n) :
+    E x n r i j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completions"]
+    m1["CongruenceBoxesRank"]
+    m2["EquivariantMap"]
+    m3["ConductorMonotone"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArtinMap.Completions](../../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/Completions.lean) · [MatrixSchwartzFunctions.CongruenceBoxesRank](CongruenceBoxesRank.lean) · [MatrixSchwartzFunctions.EquivariantMap](../../Statements/MatrixSchwartzFunctions/EquivariantMap.lean) · [CongruentFormsLowerBound.ConductorMonotone](../../AutomorphicForms/CongruentFormsLowerBound/ConductorMonotone.lean)
 
 ## Files here
 
@@ -46,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [MatrixSchwartzFunctions/CongruenceBoxesRank](CongruenceBoxesRank.lean) → [CongruentFormsLowerBound/ConductorMonotone](../../AutomorphicForms/CongruentFormsLowerBound/ConductorMonotone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

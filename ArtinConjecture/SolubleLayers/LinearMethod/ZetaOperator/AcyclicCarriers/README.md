@@ -16,17 +16,45 @@ One exit from this directory is [Homotopy](Homotopy.lean), imported by [LinearMe
 
 [AcyclicCarriers/Homotopy](Homotopy.lean) → [ZetaOperator/HyperplanesGeneralPosition](../HyperplanesGeneralPosition.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Homotopy.lean](Homotopy.lean#L53) at line 53
+## Statement of `mapDomain_chain_single`
 
-~~~lean
-theorem homotopy {G : List I → AddSubgroup M} {C : List I → AddSubgroup N} {Z : AddSubgroup N} {X : Set I} {sg : List I → M → N} {d : N →+ N}
-~~~
+In this directory, [AcyclicCarriers.Acyclicity](Acyclicity.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Acyclicity.lean](Acyclicity.lean#L82) at line 82
+- $( f )$
 
-~~~lean
-theorem acyclic (mo : Monotone P) (h : z ∈ Ch 𝔠 U 𝒲 P) (c : bd z ∈ inX X) : z ∈ away 𝔠.c (Bd 𝔠 U X 𝒲 P) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{md} \thinspace f \thinspace ( \mathsf{single} \thinspace t \thinspace \varphi ) = \mathsf{single} \thinspace ( f \thinspace t ) \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapDomain_chain_single
+    (f) :
+    md f (single t φ) = single (f t) φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Partition"]
+    m1["Acyclicity"]
+    m2["Coboundary"]
+    m3["Hyperplanes<br/>GeneralPosition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AcyclicCarriers.Partition](Partition.lean) · [AcyclicCarriers.Acyclicity](Acyclicity.lean) · [KroneckerCocycle.Coboundary](../../../ZetaCocycles/KroneckerCocycle/Coboundary.lean) · [ZetaOperator.HyperplanesGeneralPosition](../HyperplanesGeneralPosition.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HyperplanesGeneralPosition.lean | 2 | [AcyclicCarriers/Acyclicity](Acyclicity.lean) → [ZetaOperator/HyperplanesGeneralPosition](../HyperplanesGeneralPosition.lean) |
 | AllFields | 1 | [AcyclicCarriers/Homotopy](Homotopy.lean) → [Linear/Germs](../../../../AllFields/Complexes/KroneckerClass/Linear/Germs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

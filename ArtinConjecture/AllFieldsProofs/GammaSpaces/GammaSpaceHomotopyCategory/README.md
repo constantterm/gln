@@ -16,17 +16,49 @@ One exit from this directory is [LeftFractions](LeftFractions.lean), imported by
 
 [GammaSpaceHomotopyCategory/LeftFractions](LeftFractions.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeftFractions.lean](LeftFractions.lean#L64) at line 64
+## Statement of `flat_flatResolution`
 
-~~~lean
-theorem exists_monic_roof
-~~~
+In a related module on the import path, [StableHomology.Properties](../../../AllFields/GammaSpaces/StableHomology/Properties.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalChainMaps.lean](SphericalChainMaps.lean#L18) at line 18
+- $( X : \mathsf{GSp} )$
 
-~~~lean
-theorem spherical_iff_of
-~~~
+The conclusion is
+
+$$
+\mathsf{GSp} . \mathsf{Flat} \thinspace ( \mathsf{flatResolution} . \mathsf{obj} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flat_flatResolution
+    (X : GSp) :
+    GSp.Flat (flatResolution.obj X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["LeftFractions"]
+    m2["WeakPushout"]
+    m3["Fractions"]
+    m4["Basic"]
+    m5["Steenrod"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[StableHomology.Properties](../../../AllFields/GammaSpaces/StableHomology/Properties.lean) · [GammaSpaceHomotopyCategory.LeftFractions](LeftFractions.lean) · [GammaSpaceHomotopyCategory.WeakPushout](WeakPushout.lean) · [HomotopyCategory.Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) · [StableHomology.Basic](../../../AllFields/GammaSpaces/StableHomology/Basic.lean) · [StableHomology.Steenrod](../../../AllFields/GammaSpaces/StableHomology/Steenrod.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [GammaSpaceHomotopyCategory/LeftFractions](LeftFractions.lean) → [HomotopyCategory/Fractions](../../../AllFields/GammaSpaces/HomotopyCategory/Fractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

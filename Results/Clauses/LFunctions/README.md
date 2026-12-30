@@ -16,17 +16,49 @@ One exit from this directory is [DualFunctionalEquation/Main](DualFunctionalEqua
 
 [DualFunctionalEquation/Main](DualFunctionalEquation/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [DualFunctionalEquation/Main.lean](DualFunctionalEquation/Main.lean#L12) at line 12
+## Statement of `R_zero`
 
-~~~lean
-theorem pureWeilDeligne : PureWeilDeligne := DualFunctionalEquation.pureWeilDeligne_of pureMotives ReciprocityAllWeights.WeightMonodromy₂.weightMonodromy
-~~~
+In this subtree, [RankinSelberg.RiemannHypothesis](RankinSelberg/RiemannHypothesis.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrandRiemannHypothesis/Main.lean](GrandRiemannHypothesis/Main.lean#L12) at line 12
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.grand_riemann_hypothesis_holds : MainClauses.ArithmeticGeometry.Grand :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Two} . R \thinspace T \thinspace ( 1 + t \cdot I ) = 0 \leftrightarrow t \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_zero
+    (t : ℝ) :
+    Two.R T (1 + t * I) = 0 ↔ t ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameters"]
+    m1["RiemannHypothesis"]
+    m2["Statement"]
+    m3["LocalGlobal"]
+    m4["Main"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.ArchimedeanParameters](RankinSelberg/ArchimedeanParameters.lean) · [RankinSelberg.RiemannHypothesis](RankinSelberg/RiemannHypothesis.lean) · [RankinSelberg.Statement](RankinSelberg/Statement.lean) · [Compatibility.LocalGlobal](../../../Reciprocity/LocalLanglands/Compatibility/LocalGlobal.lean) · [RankinSelberg.Main](RankinSelberg/Main.lean) · [GrandRiemannHypothesis.Assembly](GrandRiemannHypothesis/Assembly.lean)
 
 ## Subdirectories
 
@@ -64,5 +96,3 @@ theorem MainClauses.ArithmeticGeometry.grand_riemann_hypothesis_holds : MainClau
 | GaloisRepresentations | 31 | [DualFunctionalEquation/Main](DualFunctionalEquation/Main.lean) → [LGroup/Main](../GaloisRepresentations/LGroup/Main.lean) |
 | Motives | 11 | [DualFunctionalEquation/Main](DualFunctionalEquation/Main.lean) → [Projectors/Main](../Motives/Projectors/Main.lean) |
 | EtaleCohomology | 10 | [DualFunctionalEquation/Main](DualFunctionalEquation/Main.lean) → [SmoothProper/RationalCompatibleSystems](../EtaleCohomology/SmoothProper/RationalCompatibleSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

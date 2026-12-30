@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FarBound/Torsion
 
 [Line/Main](Main.lean) → [TorsionSheavesShort/SequenceAndBoundaryBounds](../../FarBound/TorsionSheavesShort/SequenceAndBoundaryBounds.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L160) at line 160
+## Statement of `forall_pairVal`
 
-~~~lean
-theorem coord_mem (c : ℝ) : Y.coord c ∈ Y.all.sec (c • Prod.snd) := by
-~~~
+In this directory, [Line.Chart](Chart.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VariableExchange.lean](VariableExchange.lean#L55) at line 55
+- $\lbrace p : \mathsf{Val} \thinspace ( E \times \mathbb{Q} ) \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem exists_extend (T : Rational K F E') (Δ : Change K F K T.G) (j : R.G →ₒ G) (t : AddChar E' G) (fix : ∀ (g : 𝔖) q, g • t q = t q) (free : Independent j t) :
-~~~
+The conclusion is
+
+$$
+( \forall G , p \thinspace G ) \leftrightarrow \forall G \thinspace \upsilon , p \thinspace ( \mathsf{pairVal} \thinspace G \thinspace \upsilon )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_pairVal
+    {p : Val (E × ℚ) → Prop} :
+    (∀ G, p G) ↔ ∀ G υ, p (pairVal G υ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graded"]
+    m1["Chart"]
+    m2["RiemannSums"]
+    m3["Fraction"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Line.Graded](Graded.lean) · [Line.Chart](Chart.lean) · [Line.RiemannSums](RiemannSums.lean) · [TotalSpace.Fraction](../../../FibrePowers/TotalSpace/Fraction.lean) · [Line.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Diagonal | 4 | [Line/Main](Main.lean) → [ShtukaModels/ChartMaps](../../Diagonal/ShtukaModels/ChartMaps.lean) |
 | Transport | 3 | [Line/Main](Main.lean) → [FreeAction/ProductWithLine](../../Transport/FreeAction/ProductWithLine.lean) |
 | Boundary | 2 | [Line/Main](Main.lean) → [NarrowDenominators/Exhaustion](../../Boundary/NarrowDenominators/Exhaustion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

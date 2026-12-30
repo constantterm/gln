@@ -16,17 +16,42 @@ One exit from this directory is [PrimeBelow](PrimeBelow.lean), imported by [Abso
 
 [ResidueCongruences/PrimeBelow](PrimeBelow.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeBelow.lean](PrimeBelow.lean#L48) at line 48
+## Statement of `absNorm_asIdeal_ne_zero`
 
-~~~lean
-theorem residueCongruence_primeBelow_holds : DegreeOnePrimeBelowResidue := by
-~~~
+In this directory, [ResidueCongruences.FermatLittle](FermatLittle.lean#L59) gives the following lemma. Section variables and instances remain in scope.
 
-From [ProductCongruenceMain.lean](ProductCongruenceMain.lean#L6) at line 6
+The conclusion is
 
-~~~lean
-theorem residue_productCongruence_holds : ClassProductResidue := by
-~~~
+$$
+\mathsf{Ideal} . \mathsf{absNorm} \thinspace R . \mathsf{asIdeal} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma absNorm_asIdeal_ne_zero :
+    Ideal.absNorm R.asIdeal ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["FermatLittle"]
+    m2["PrimeBelow"]
+    m3["ProductCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KummerClasses.IntermediateStatements](../IntermediateStatements.lean) · [ResidueCongruences.FermatLittle](FermatLittle.lean) · [ResidueCongruences.PrimeBelow](PrimeBelow.lean) · [ResidueCongruences.ProductCongruence](ProductCongruence.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [ResidueCongruences/PrimeBelow](PrimeBelow.lean) → [KummerClasses/Main](../Main.lean) |
 | FrobeniusDensity | 1 | [ResidueCongruences/PrimeBelow](PrimeBelow.lean) → [FrobeniusDensity/Norm](../FrobeniusDensity/Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [TowerOfLevels/Fi
 
 [FiniteCentres/Main](Main.lean) → [FiniteCentres/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FiniteCentres/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L43) at line 43
+## Statement of `conj_mem_level_of_mem_base`
 
-~~~lean
-theorem finiteRamifiedCentres_of_formBound (hI : In p) (hyy : LimitPointProperties p) (hB : curvePointFormBound p) : finiteRamifiedCentres p := by
-~~~
+In this directory, [FiniteCentres.InvariantLift02](InvariantLift02.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedCentre.lean](FixedCentre.lean#L127) at line 127
+- $( S : \mathsf{Sc} \thinspace A )$
 
-~~~lean
-theorem matrix_fixes_centre (hI : In p) (hT : Φ.IsGeneratedByLevelFunctions₂ T f) (hτ : Φ.IsOverPadicClosure τ) (e : T.E) (he : (e : ArithSemidirectProduct₂ A).right = 1)
-~~~
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall g \in S . V \thinspace 0 , \forall v \in S . V \thinspace l , g \cdot v \cdot g^{-1} \in S . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_level_of_mem_base
+    (S : Sc A)
+    (l : ℕ) :
+    ∀ g ∈ S.V 0, ∀ v ∈ S.V l, g * v * g⁻¹ ∈ S.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance02"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FiniteCentres.InvariantLift02"]
+    m2["TwistRestriction"]
+    m3["Main"]
+    m4["DetectingForms"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FiniteCentres.InvariantLift02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteCentres.ConjugationInvariance02](ConjugationInvariance02.lean) · [FiniteCentres.InvariantLift02](InvariantLift02.lean) · [VertexGaloisAction.TwistRestriction](../../ClosedSurfaceGroups/VertexGaloisAction/TwistRestriction.lean) · [CoordinateLowerBound.Main](../CoordinateLowerBound/Main.lean) · [FiniteCentres.DetectingForms](DetectingForms.lean) · [FiniteCentres.InvariantLift02](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FiniteCentres/InvariantLift02.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 14 | [FiniteCentres/Main](Main.lean) → [FiniteCentres/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/FiniteCentres/Main.lean) |
 | Main02.lean | 1 | [FiniteCentres/Main02](Main02.lean) → [TowerOfLevels/Main02](../Main02.lean) |
 | Results.lean | 1 | [FiniteCentres/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

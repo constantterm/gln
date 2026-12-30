@@ -16,17 +16,52 @@ One exit from this directory is [DiagonalCurves/PlacesAndInertia](DiagonalCurves
 
 [DiagonalCurves/PlacesAndInertia](DiagonalCurves/PlacesAndInertia.lean) → [LocalGlobalCompatibility/MultiplicativeLocalFactor](../EllipticCurves/LocalGlobalCompatibility/MultiplicativeLocalFactor.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DiagonalCurves/PlacesAndInertia.lean](DiagonalCurves/PlacesAndInertia.lean#L895) at line 895
+## Statement of `exists_ne`
 
-~~~lean
-theorem projectionDatum : DiagonalCurves.T.PowerResidueIsRayClassChar := by
-~~~
+In this subtree, [MoretBailly.Defs](MoretBailly/Defs.lean#L627) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalCurves/CharacterCounting.lean](DiagonalCurves/CharacterCounting.lean#L1825) at line 1825
+- $\lbrace D : \mathsf{Divisor} \thinspace k \thinspace L \rbrace$
 
-~~~lean
-theorem stk : T.StickelbergerTeichmuller := by
-~~~
+- $( h : \mathsf{ell} \thinspace D \ne 0 )$
+
+The conclusion is
+
+$$
+\exists f \in \mathsf{LSpace} \thinspace D , f \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    {D : Divisor k L}
+    (h : ell D ≠ 0) :
+    ∃ f ∈ LSpace D, f ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["Defs"]
+    m2["IsCurveOver"]
+    m3["CurveOfPerfectField"]
+    m4["ZerosOfCombinations"]
+    m5["ResidueFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.AdelicIndex](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/AdelicIndex.lean) · [MoretBailly.Defs](MoretBailly/Defs.lean) · [AlgebraicCurve.IsCurveOver](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AlgebraicCurve/IsCurveOver.lean) · [FunctionFields.CurveOfPerfectField](../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Curves/FunctionFields/CurveOfPerfectField.lean) · [MoretBailly.ZerosOfCombinations](MoretBailly/ZerosOfCombinations.lean) · [MoretBailly.ResidueFields](MoretBailly/ResidueFields.lean)
 
 ## Subdirectories
 
@@ -58,5 +93,3 @@ theorem stk : T.StickelbergerTeichmuller := by
 | Reciprocity | 5 | [DiagonalCurves/PlacesAndInertia](DiagonalCurves/PlacesAndInertia.lean) → [NonPolarizable/LevelsAndLattices](../../../Reciprocity/RegularWeight/AutomorphicForms/NonPolarizable/LevelsAndLattices.lean) |
 | Assembly | 3 | [DiagonalCurves/Main](DiagonalCurves/Main.lean) → [EndTheorems/Part01](../Assembly/EndTheorems/Part01.lean) |
 | ClassFieldTheory | 2 | [DiagonalCurves/PlacesAndInertia](DiagonalCurves/PlacesAndInertia.lean) → [HeckeCharacters/CharacterLifting](../ClassFieldTheory/HeckeCharacters/CharacterLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

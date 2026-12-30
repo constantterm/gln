@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/LeftFract
 
 [Entropy/Main](Main.lean) → [LeftFractions/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L157) at line 157
+## Statement of `rawHull_top_mul_le`
 
-~~~lean
-theorem RationalField.rawHull_eq {Φ : Type} [Group Φ] [TopologicalSpace Φ] (R : v.RationalField Φ)
-~~~
+In this directory, [Entropy.DirectEntropy](DirectEntropy.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratingSections.lean](GeneratingSections.lean#L76) at line 76
+- $( m : k \thinspace M . \mathsf{source} )$
 
-~~~lean
-theorem Fills.traps (h : Fills k F S L K Y B ε) (o : On Sᶜ A) (d : dist A B ≤ ε) (p : 0 < η) (e : 2 * ε ≤ η ^ 2) (m : ℕ) :
-~~~
+- $( p : 0 \le \Lambda )$
+
+- $( e : \mathsf{exc} \thinspace B \thinspace A \le \varepsilon )$
+
+The conclusion is
+
+$$
+( \mathsf{sys} \thinspace \top \thinspace A \cdot M ) . \mathsf{raw} \thinspace k \thinspace \Lambda \le ( \mathsf{sys} \thinspace \top \thinspace B \cdot M ) . \mathsf{raw} \thinspace k \thinspace \Lambda + M . \mathsf{raw} \thinspace k \thinspace ( \Lambda \cdot \varepsilon )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rawHull_top_mul_le
+    (m : k M.source)
+    (p : 0 ≤ Λ)
+    (e : exc B A ≤ ε) :
+    (sys ⊤ A * M).raw k Λ ≤ (sys ⊤ B * M).raw k Λ + M.raw k (Λ * ε)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SiteRelations"]
+    m1["DirectEntropy"]
+    m2["CoveringsInclusions"]
+    m3["GeneratingSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.SiteRelations](../../../../MaassForms/RichFields/SiteRelations.lean) · [Entropy.DirectEntropy](DirectEntropy.lean) · [Hull.CoveringsInclusions](../../../../MaassForms/Variety/Hull/CoveringsInclusions.lean) · [Entropy.GeneratingSections](GeneratingSections.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Entropy/Main](Main.lean) → [LeftFractions/Main](../Main.lean) |
 | PolynomialGrowth | 1 | [Entropy/Main](Main.lean) → [Smoothing/HolderPowers](../../PolynomialGrowth/Smoothing/HolderPowers.lean) |
 | TightSystems | 1 | [Entropy/Main](Main.lean) → [TightSystems/LeastDegree](../../TightSystems/LeastDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

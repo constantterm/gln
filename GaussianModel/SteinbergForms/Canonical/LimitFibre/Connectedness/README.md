@@ -16,17 +16,53 @@ One exit from this directory is [NonSplitting](NonSplitting.lean), imported by [
 
 [Connectedness/NonSplitting](NonSplitting.lean) → [Lech/Kernels](../../Purity/Lech/Kernels.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NonSplitting.lean](NonSplitting.lean#L94) at line 94
+## Statement of `height_entry`
 
-~~~lean
-theorem length_lt (h : ∀ i, (𝒴.Y i).Joined (Z i) E κ (M i)) (pκ : 0 < κ) (mass : 0 < L.gauss.mean.prob {x | L.side Z x}) {u : Bool → _}
-~~~
+In this directory, [Connectedness.SeparatingCoordinate](SeparatingCoordinate.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L148) at line 148
+- $\lbrace i \thinspace k \thinspace C \rbrace$
 
-~~~lean
-theorem exists_joined (big : (10 * n) ^ 6 ≤ ℓ) (L : Embeds Γ) (w : G × SL(n, ℚ_[ℓ])) : ∃ B ∈ 𝓝 w, OfLabels Γ {j} (· ∈ B) ∧ ∃ E, ∃ κ > 0, Nearby j Γ fun Y M =>
-~~~
+- $( h : ( \mathsf{gap} \thinspace z \thinspace i \thinspace k ) . \mathsf{height} \le C )$
+
+- $( o : 1 \le C )$
+
+The conclusion is
+
+$$
+( z . \mathsf{entry} \thinspace i \thinspace k ) . \mathsf{height} \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem height_entry
+    {i k C}
+    (h : (gap z i k).height ≤ C)
+    (o : 1 ≤ C) :
+    (z.entry i k).height ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPositions"]
+    m1["SeparatingCoordinate"]
+    m2["VertexLine"]
+    m3["VanishingForm"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Graph.GaussPositions](../Graph/GaussPositions.lean) · [Connectedness.SeparatingCoordinate](SeparatingCoordinate.lean) · [Connectedness.VertexLine](VertexLine.lean) · [Connectedness.VanishingForm](VanishingForm.lean) · [Atoms.Defs](../../Atoms/Defs.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitComparison | 1 | [Connectedness/Main](Main.lean) → [LimitComparison/PositionSets](../../LimitComparison/PositionSets.lean) |
 | Purity | 1 | [Connectedness/NonSplitting](NonSplitting.lean) → [Lech/Kernels](../../Purity/Lech/Kernels.lean) |
 | Toric | 1 | [Connectedness/NonSplitting](NonSplitting.lean) → [Toric/SeparatingForms](../Toric/SeparatingForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ClozelConjugation](ClozelConjugation.lean), imp
 
 [RankTwo/ClozelConjugation](ClozelConjugation.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ClozelConjugation.lean](ClozelConjugation.lean#L22) at line 22
+## Statement of `exists_roots`
 
-~~~lean
-theorem conjugates : LocalLanglandsTheory.ConjugatesUnderAutComplex.Result :=
-~~~
+In this subtree, [LevelOneMaassForms.Main](Automorphic/LevelOneMaassForms/Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupplementaryTheorems.lean](SupplementaryTheorems.lean#L25) at line 25
+- $( t : \mathbb{C} )$
 
-~~~lean
-theorem admissibleFields : ReciprocityAllWeights.AdmissibleFields₃.LanglandsReciprocityTotallyRealCM ∧ ReciprocityAllWeights.AdmissibleFields₃.LanglandsReciprocityAdmissibleFields :=
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , \alpha + \beta = t \land \alpha \cdot \beta = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_roots
+    (t : ℂ) :
+    ∃ α β, α + β = t ∧ α * β = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddEigenform"]
+    m1["LevelOneMaassForms.Main"]
+    m2["HeckeOperator"]
+    m3["LSeries.Main"]
+    m4["RankTwo.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PlaneLattices.OddEigenform](Automorphic/LevelOneMaassForms/PlaneLattices/OddEigenform.lean) · [LevelOneMaassForms.Main](Automorphic/LevelOneMaassForms/Main.lean) · [LevelOneMaassForms.HeckeOperator](Automorphic/LevelOneMaassForms/HeckeOperator.lean) · [LSeries.Main](../MaassForms/Automorphic/LSeries/Main.lean) · [RankTwo.Main](Main.lean)
 
 ## Subdirectories
 
@@ -95,5 +125,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 25 | [Covers/Characters](Automorphic/Covers/Characters.lean) → [LocalParameters/InertiaGroupMean](../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/InertiaGroupMean.lean) |
 | Results | 25 | [RankTwo/ClozelConjugation](ClozelConjugation.lean) → [Results/Main](../../Results/Main.lean) |
 | FiniteCovers | 24 | [EigenformExistence/Main](Automorphic/EigenformExistence/Main.lean) → [CuspForms/InfinitesimalCharacter](../FiniteCovers/CuspForms/InfinitesimalCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

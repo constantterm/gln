@@ -16,17 +16,48 @@ One exit from this directory is [Existence](Existence.lean), imported by [Absolu
 
 [AbelConverseData/Existence](Existence.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L12) at line 12
+## Statement of `pt_beta_add_atEveryPrime`
 
-~~~lean
-theorem levelsExist_of_visiblePointsOnCurve_atEveryPrime (hC : InCAtEveryPrime p) (hG : GaussFieldCocycleHypothesesAtEveryPrime p) (hR1 : LevelEtaRankOneAtEveryPrime p) (hDU : DerivationAgreementNormBou…
-~~~
+In this directory, [AbelConverseData.RepresentativeIndependence](RepresentativeIndependence.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
 
-~~~lean
-def visiblePointsOnCurveAtEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) (z : PtAtEveryPrime M) : Prop :=
-~~~
+- $( a \thinspace b : M . B )$
+
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_beta_add_atEveryPrime
+    (z : PtAtEveryPrime M)
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.AbelConverseData.RepresentativeIndependence"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.AbelConverseData.RepresentativeIndependence"]
+    m3["EtaAtVector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusZero.Statements](../../GenusZero/Statements.lean) · [AbelConverseData.RepresentativeIndependence](RepresentativeIndependence.lean) · [AbelConverseData.RepresentativeIndependence](../../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/AbelConverseData/RepresentativeIndependence.lean) · [AbelConverseConclusion.EtaAtVector](../AbelConverseConclusion/EtaAtVector.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelConverseConclusion | 3 | [AbelConverseData/Defs](Defs.lean) → [AbelConverseConclusion/ConclusionAtPoint](../AbelConverseConclusion/ConclusionAtPoint.lean) |
 | Reductions.lean | 1 | [AbelConverseData/Existence](Existence.lean) → [AbelRelationChowForm/Reductions](../Reductions.lean) |
 | TowerOfLevels | 1 | [AbelConverseData/DataAtLevel](DataAtLevel.lean) → [AbelConverse/LevelData](../../TowerOfLevels/AbelConverse/LevelData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

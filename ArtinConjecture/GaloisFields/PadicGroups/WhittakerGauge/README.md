@@ -16,17 +16,47 @@ One exit from this directory is [Level](Level.lean), imported by [AutomorphicFor
 
 [WhittakerGauge/Level](Level.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L50) at line 50
+## Statement of `deg_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.whittakerGaugeClaim_holds : ArtinGalois.EllipticWhittakerLocal.WhittakerGaugeClaim := by
-~~~
+In this directory, [WhittakerGauge.UnitaryTwist](UnitaryTwist.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactTranslation.lean](CompactTranslation.lean#L122) at line 122
+- $( w \thinspace w^{\prime} : x . W )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.uniformGaugeTranslateClaim_holds : ArtinGalois.EllipticWhittakerLocal.UniformGaugeTranslateClaim := by
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( w \cdot w^{\prime} ) = \mathsf{deg} \thinspace w + \mathsf{deg} \thinspace w^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_mul
+    (w w' : x.W) :
+    deg (w * w') = deg w + deg w'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnnihilatingPolynomial"]
+    m1["UnitaryTwist"]
+    m2["ParameterExponents"]
+    m3["JacquetExponentBound"]
+    m4["Recurrences"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WhittakerGauge.AnnihilatingPolynomial](AnnihilatingPolynomial.lean) · [WhittakerGauge.UnitaryTwist](UnitaryTwist.lean) · [WhittakerGauge.ParameterExponents](ParameterExponents.lean) · [WhittakerGauge.JacquetExponentBound](JacquetExponentBound.lean) · [WhittakerGauge.Recurrences](Recurrences.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 8 | [WhittakerGauge/CentralCharacterBound](CentralCharacterBound.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
 | LFunctions | 5 | [WhittakerGauge/Level](Level.lean) → [RankinSelbergSmoothing/InverseTranspose](../../LFunctions/RankinSelbergSmoothing/InverseTranspose.lean) |
 | TraceFormula | 1 | [WhittakerGauge/CompactTranslation](CompactTranslation.lean) → [SplitAbsoluteBound/RealBounds](../../TraceFormula/SplitAbsoluteBound/RealBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

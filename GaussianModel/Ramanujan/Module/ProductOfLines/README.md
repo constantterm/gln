@@ -16,17 +16,48 @@ One exit from this directory is [Beilinson/Defs](Beilinson/Defs.lean), imported 
 
 [Beilinson/Defs](Beilinson/Defs.lean) → [Descent/GhostMap](../../Descent/GhostMap.lean) → … 9 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L87) at line 87
+## Statement of `mem_box`
 
-~~~lean
-theorem exists_point (r : ℕ) (c : ℤ) (v : ℝ) {ε : ℝ} (h : 0 < ε) :
-~~~
+In this directory, [ProductOfLines.Basic](Basic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Beilinson/Koszul.lean](Beilinson/Koszul.lean#L127) at line 127
+- $\lbrace c : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem Box.isZero (h : ∀ a ∈ box r c, ∀ n, X.hl a n = 0) : IsZero X :=
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace r \to \mathbb{Z} \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{box} \thinspace r \thinspace c \leftrightarrow \forall i , a \thinspace i = c \lor a \thinspace i = c + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_box
+    {c : ℤ}
+    {a : Fin r → ℤ} :
+    a ∈ box r c ↔ ∀ i, a i = c ∨ a i = c + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveSpace"]
+    m1["Basic"]
+    m2["Koszul"]
+    m3["Functionals"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Module.ProjectiveSpace](../ProjectiveSpace.lean) · [ProductOfLines.Basic](Basic.lean) · [Beilinson.Koszul](Beilinson/Koszul.lean) · [Symmetric.Functionals](../Symmetric/Functionals.lean)
 
 ## Subdirectories
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Symmetric | 2 | [Beilinson/Koszul](Beilinson/Koszul.lean) → [Symmetric/DerivedRightAdjoint](../Symmetric/DerivedRightAdjoint.lean) |
 | Descent | 1 | [Beilinson/Defs](Beilinson/Defs.lean) → [Descent/GhostMap](../../Descent/GhostMap.lean) |
 | Scale.lean | 1 | [ProductOfLines/Defs](Defs.lean) → [Module/Scale](../Scale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

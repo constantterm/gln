@@ -16,17 +16,49 @@ One exit from this directory is [ProbeConstruction](ProbeConstruction.lean), imp
 
 [Points/ProbeConstruction](ProbeConstruction.lean) → [FixedPrimes/InertPivot](../../LinearMethod/FixedPrimes/InertPivot.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProbeConstruction.lean](ProbeConstruction.lean#L60) at line 60
+## Statement of `mem_ptKer_bot`
 
-~~~lean
-theorem exists_over {u : 𝔾 p} (hu : u ∈ D.K1) (hε : eps p u = 1) (hξ : ∀ j, j ≠ 0 → D.ξ j u / D.ξ (-j) u ≠ 1)
-~~~
+In this directory, [Points.Basic](Basic.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L35) at line 35
+- $\lbrace a : D . W \times D . \Gamma \rbrace$
 
-~~~lean
-@[simp] theorem pushO_algebraMap (a : Iwasawa X.Λ G) :
-~~~
+The conclusion is
+
+$$
+a \in D . \mathsf{ptKer} \thinspace ( \bot : D . \mathsf{Pt} \thinspace X ) \leftrightarrow a = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ptKer_bot
+    {a : D.W × D.Γ} :
+    a ∈ D.ptKer (⊥ : D.Pt X) ↔ a = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Points.Basic"]
+    m2["Representations.Basic"]
+    m3["BasicData"]
+    m4["ProbeConstruction"]
+    m5["HarmlessPrimes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.Defs](Defs.lean) · [Points.Basic](Basic.lean) · [Representations.Basic](../../SelmerGroups/Representations/Basic.lean) · [FittingIdeals.BasicData](../BasicData.lean) · [Points.ProbeConstruction](ProbeConstruction.lean) · [Points.HarmlessPrimes](HarmlessPrimes.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Points.lean | 2 | [Points/Codimension](Codimension.lean) → [FittingIdeals/Points](../Points.lean) |
 | Exponent | 1 | [Points/GrunwaldWang](GrunwaldWang.lean) → [Exponent/EquivariantFunctions](../Exponent/EquivariantFunctions.lean) |
 | Lagrangian | 1 | [Points/Defs](Defs.lean) → [Lagrangian/Defs](../Lagrangian/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

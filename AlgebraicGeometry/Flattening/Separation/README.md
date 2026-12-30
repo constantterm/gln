@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AlgebraicGeometr
 
 [Separation/Main](Main.lean) → [Flattening/NagataMain](../NagataMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `mem_pointIdeal_iff_not_mem_basicOpen`
 
-~~~lean
-theorem rowSep (hC : RowComap.{u}) (hZ : RowCentre.{u}) (hM : RowModify.{u}) (hG : RowGraph.{u})
-~~~
+In this directory, [Separation.PrincipalIdeal](PrincipalIdeal.lean#L72) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalIdeal.lean](PrincipalIdeal.lean#L110) at line 110
+- $\lbrace W : T . \mathsf{Opens} \rbrace$
 
-~~~lean
-lemma fin (j : T ⟶ P) [IsOpenImmersion j] {G : T.Opens} (hG : IsCompact (G : Set T)) {ι : Type u} (t : Finset ι)
-~~~
+- $\lbrace z : T \rbrace$
+
+- $( \mathsf{hz} : z \in W )$
+
+- $\lbrace r : \Gamma ( T , W ) \rbrace$
+
+The conclusion is
+
+$$
+r \in \mathsf{pr} \thinspace \mathsf{hz} \leftrightarrow z \notin T . \mathsf{basicOpen} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_pointIdeal_iff_not_mem_basicOpen
+    {W : T.Opens}
+    {z : T}
+    (hz : z ∈ W)
+    {r : Γ(T, W)} :
+    r ∈ pr hz ↔ z ∉ T.basicOpen r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NagataStatements"]
+    m1["PrincipalIdeal"]
+    m2["Main"]
+    m3["AffineBlowup"]
+    m4["NagataMain"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Flattening.NagataStatements](../NagataStatements.lean) · [Separation.PrincipalIdeal](PrincipalIdeal.lean) · [Separation.Main](Main.lean) · [Flattening.AffineBlowup](../AffineBlowup.lean) · [Flattening.NagataMain](../NagataMain.lean)
 
 ## Files here
 
@@ -52,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | NagataMain.lean | 1 | [Separation/Main](Main.lean) → [Flattening/NagataMain](../NagataMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrimitiveElements/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `existsPrimitiveLevel_holds₂`
 
-~~~lean
-theorem existsPrimitiveLevel_holds₂ (p : ℕ) [Fact p.Prime] : PrimitivityStatement p := by
-~~~
+In this directory, [PrimitiveElements.Main](Main.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateProducts.lean](CoordinateProducts.lean#L114) at line 114
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem M_mu {F : Type} [Group F] [TopologicalSpace F] {b : Fin R → (⊤ : Subgroup F)}
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `PrimitivityStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem existsPrimitiveLevel_holds₂
+    (p : ℕ)
+    [Fact p.Prime] :
+    PrimitivityStatement p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateProducts"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.PrimitiveElements.Main"]
+    m2["DerivativeStructure"]
+    m3["DepthFour"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorBound.PrimitiveElements.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrimitiveElements.CoordinateProducts](CoordinateProducts.lean) · [PrimitiveElements.Main](Main.lean) · [SenOperatorBound.DerivativeStructure](../DerivativeStructure.lean) · [SenOperatorBound.DepthFour](../DepthFour.lean) · [PrimitiveElements.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorBound/PrimitiveElements/Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [PrimitiveElements/Main](Main.lean) → [PrimitiveElements/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorBound/PrimitiveElements/Main.lean) |
 | DepthFour.lean | 1 | [PrimitiveElements/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
 | Symmetry | 1 | [PrimitiveElements/CoordinateProducts](CoordinateProducts.lean) → [Symmetry/CubicFunction](../Symmetry/CubicFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [InvolutionsAndEmbeddings](InvolutionsAndEmbeddi
 
 [SerreFactors/InvolutionsAndEmbeddings](InvolutionsAndEmbeddings.lean) → [Artin/Main](../../GaloisRepresentations/Artin/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [InvolutionsAndEmbeddings.lean](InvolutionsAndEmbeddings.lean#L86) at line 86
+## Statement of `half`
 
-~~~lean
-theorem deligne : MainClauses.ArithmeticGeometry.LocalConstantsAreDeligne := by
-~~~
+In this directory, [SerreFactors.UnitaryTwist](UnitaryTwist.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolesStatement.lean](PolesStatement.lean#L12) at line 12
+- $( w : \mathbb{Z} )$
 
-~~~lean
-def IsTateMultiplicity (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)) (w : ℤ) (m : ℕ) : Prop :=
-~~~
+The conclusion is
+
+$$
+( ( ( w : \mathbb{R} ) / 2 : \mathbb{R} ) : \mathbb{C} ) = ( w : \mathbb{C} ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half
+    (w : ℤ) :
+    (((w : ℝ) / 2 : ℝ) : ℂ) = (w : ℂ) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["UnitaryTwist"]
+    m2["InfinitePlaces"]
+    m3["Reciprocity.Main"]
+    m4["SerreFactors.Main"]
+    m5["Poles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SerreFactors.Steps](Steps.lean) · [SerreFactors.UnitaryTwist](UnitaryTwist.lean) · [SerreFactors.InfinitePlaces](InfinitePlaces.lean) · [Reciprocity.Main](../../../../Functoriality/SmallRank/ClassFieldTheory/Reciprocity/Main.lean) · [SerreFactors.Main](Main.lean) · [SerreFactors.Poles](Poles.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [SerreFactors/Main](Main.lean) → [WeightOneSystems/HodgeTateTrichotomy](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/HodgeTateTrichotomy.lean) |
 | Varieties | 5 | [SerreFactors/PolesConductorMain](PolesConductorMain.lean) → [Varieties/Main](../Varieties/Main.lean) |
 | EtaleCohomology | 4 | [SerreFactors/InvolutionsAndEmbeddings](InvolutionsAndEmbeddings.lean) → [Automorphy/CommonIsobaricSum](../../EtaleCohomology/Automorphy/CommonIsobaricSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

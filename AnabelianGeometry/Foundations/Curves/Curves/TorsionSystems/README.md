@@ -16,17 +16,52 @@ One exit from this directory is [ActionPowers](ActionPowers.lean), imported by [
 
 [TorsionSystems/ActionPowers](ActionPowers.lean) → [TameCoverForms/Rationality](../../TameCoverForms/Rationality.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ActionPowers.lean](ActionPowers.lean#L156) at line 156
+## Statement of `divisorPushPow_zero`
 
-~~~lean
-theorem part_push (β : ConstantPreservingAut₃ D.kq D.C.Fb) (h : ∀ x, β.σ (D.σq.σ x) = D.σq.σ (β.σ x))
-~~~
+In this directory, [TorsionSystems.ActionPowers](ActionPowers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionDefs.lean](ReductionDefs.lean#L13) at line 13
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
 
-~~~lean
-def DivisorPushPow {k F : Type} [Field k] [Field F] [Algebra k F] (s : ConstantPreservingAut₃ k F) (i : ℕ) :
-~~~
+- $( x : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\mathsf{DivisorPushPow} \thinspace s \thinspace 0 \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisorPushPow_zero
+    (s : ConstantPreservingAut₃ k F)
+    (x : HDiv k F) :
+    DivisorPushPow s 0 x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionDefs"]
+    m1["ActionPowers"]
+    m2["Automorphisms<br/>PreserveDegree"]
+    m3["Rationality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TorsionSystems.ReductionDefs](ReductionDefs.lean) · [TorsionSystems.ActionPowers](ActionPowers.lean) · [DivisorClasses.AutomorphismsPreserveDegree](../../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [TameCoverForms.Rationality](../../TameCoverForms/Rationality.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TameCoverForms | 1 | [TorsionSystems/ActionPowers](ActionPowers.lean) → [TameCoverForms/Rationality](../../TameCoverForms/Rationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

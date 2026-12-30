@@ -16,17 +16,58 @@ One exit from this directory is [EigenclassHypothesis](EigenclassHypothesis.lean
 
 [RelativeHomology/EigenclassHypothesis](EigenclassHypothesis.lean) → [RelativeChains/Assembly](../../Topology/RelativeChains/Assembly.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenclassHypothesis.lean](EigenclassHypothesis.lean#L4) at line 4
+## Statement of `short_below`
 
-~~~lean
-def IndependenceOfFanRays : Prop := ArtinGalois.TFan.PFanRays → ArtinGalois.OneLevelIndependence.Indep ∧ ArtinGalois.TwistedCoverLabel.TwistedLabellingIndependence ∧ ArtinGalois.LabelledCapChange.Labell…
-~~~
+In a related module on the import path, [RelativeChains.TwistedComparisonShortVertices](../../Topology/RelativeChains/TwistedComparisonShortVertices.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WithoutConnectedness.lean](WithoutConnectedness.lean#L44) at line 44
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-structure InvariantTypedFan (X : Setup K N) (o : Fin (Fintype.card X.ι) ≃ X.ι) (ε : ℝ) (T : Set (Fin (Fintype.card X.ι) → X.Z)) : Prop where
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+- $\lbrace z : X . Z \rbrace$
+
+- $( h : X . \mathsf{Short} \thinspace B \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c_{1} , c_{1} \lt B \land X . \mathsf{Short} \thinspace c_{1} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem short_below
+    (X : Setup K N)
+    {B : ℝ}
+    {z : X.Z}
+    (h : X.Short B z) :
+    ∃ c₁, c₁ < B ∧ X.Short c₁ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WithoutConnectedness"]
+    m1["TwistedComparison<br/>ShortVertices"]
+    m2["SimplicialApproximation"]
+    m3["Subdivision"]
+    m4["OrderedSubdivision"]
+    m5["EigenclassHypothesis"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[RelativeHomology.WithoutConnectedness](WithoutConnectedness.lean) · [RelativeChains.TwistedComparisonShortVertices](../../Topology/RelativeChains/TwistedComparisonShortVertices.lean) · [RelativeHomology.SimplicialApproximation](SimplicialApproximation.lean) · [RelativeHomology.Subdivision](Subdivision.lean) · [Triangulation.OrderedSubdivision](../Triangulation/OrderedSubdivision.lean) · [RelativeHomology.EigenclassHypothesis](EigenclassHypothesis.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ChainIndependence | 1 | [RelativeHomology/VanishingCycle](VanishingCycle.lean) → [ChainIndependence/SmallRemainder](../ChainIndependence/SmallRemainder.lean) |
 | HomologicalAlgebra | 1 | [RelativeHomology/WithoutConnectedness](WithoutConnectedness.lean) → [SortingHomotopy/Main](../../HomologicalAlgebra/SortingHomotopy/Main.lean) |
 | Lattices | 1 | [RelativeHomology/TopDegree](TopDegree.lean) → [BumpFunction/Main](../../Lattices/BumpFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

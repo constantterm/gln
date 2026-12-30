@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CostFunction/Tes
 
 [Boxes/Main](Main.lean) → [TestFunctions/LevelCells](../TestFunctions/LevelCells.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mul_le`
 
-~~~lean
-theorem exists_box : ∀ᶠ x : ℝ in atTop, ∀ (R ε : ℝ) (F : Z → L.SubspaceFlag), T.reach * Real.log x ≤ R → ε ∈ Ioc 0 (1 / 2) → x⁻¹ ≤ ε ^ 100 → Fine R x F →
-~~~
+In this directory, [Boxes.RemoteTestProfile](RemoteTestProfile.lean#L74) gives the following theorem. Section variables and instances remain in scope.
 
-From [FlagFromSteps.lean](FlagFromSteps.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem exists_rounds {b : ℕ} (p : 0 < b) (h : ∀ t, d2 (A t) ((ind (y t)).shift (-1)) ≤ η) :
-~~~
+$$
+12 \cdot ( B . w \cdot \delta ) \le \varepsilon \land \delta \le B . w \cdot \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_le :
+    12 * (B.w * δ) ≤ ε ∧ δ ≤ B.w * δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor"]
+    m1["RemoteTestProfile"]
+    m2["Height"]
+    m3["TestProfileErrors"]
+    m4["SubspaceSpreading"]
+    m5["SmallWidthPolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Divisor](Divisor.lean) · [Boxes.RemoteTestProfile](RemoteTestProfile.lean) · [Boxes.Height](Height.lean) · [Boxes.TestProfileErrors](TestProfileErrors.lean) · [Boxes.SubspaceSpreading](SubspaceSpreading.lean) · [GenericPrime.SmallWidthPolynomials](../../GenericPrime/GenericPrime/SmallWidthPolynomials.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPrime | 4 | [Boxes/FlagFromSteps](FlagFromSteps.lean) → [GenericPrime/BoxSteps](../../GenericPrime/GenericPrime/BoxSteps.lean) |
 | Markings | 1 | [Boxes/Main](Main.lean) → [Markings/MarkingBox](../Markings/MarkingBox.lean) |
 | TestFunctions | 1 | [Boxes/Main](Main.lean) → [TestFunctions/LevelCells](../TestFunctions/LevelCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

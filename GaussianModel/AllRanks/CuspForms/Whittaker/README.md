@@ -16,17 +16,49 @@ One exit from this directory is [Iwasawa](Iwasawa.lean), imported by [LFunctions
 
 [Whittaker/Iwasawa](Iwasawa.lean) → [CircleMethodConverse/Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/Steps.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iwasawa.lean](Iwasawa.lean#L168) at line 168
+## Statement of `mem_block_last`
 
-~~~lean
-theorem summable_shell {N : ℕ} {ε : ℝ} (ne : N ≠ 0) (a : 0 < ε) :
-~~~
+In this directory, [Whittaker.BlockSubgroups](BlockSubgroups.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanSquare.lean](MeanSquare.lean#L216) at line 216
+- $\lbrace g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace R \rbrace$
 
-~~~lean
-theorem lintegral_square (cusp : IsCusp f) (c : IsCompact C) : ∃ B ≠ ⊤, ∀ a,
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{block} \thinspace ( m + 1 ) \thinspace R \thinspace m \leftrightarrow \exists y , \mathsf{up} \thinspace y = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_block_last
+    {g : GL (Fin (m + 1)) R} :
+    g ∈ block (m + 1) R m ↔ ∃ y, up y = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parabolic"]
+    m1["BlockSubgroups"]
+    m2["WhittakerLatticeSupport"]
+    m3["Iwasawa"]
+    m4["ColumnExpansion"]
+    m5["PluckerCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantTerm.Parabolic](../../../Ramanujan/BaseChange/ConstantTerm/Parabolic.lean) · [Whittaker.BlockSubgroups](BlockSubgroups.lean) · [Generic.WhittakerLatticeSupport](../../../Ramanujan/Automorphic/Generic/WhittakerLatticeSupport.lean) · [Whittaker.Iwasawa](Iwasawa.lean) · [Whittaker.ColumnExpansion](ColumnExpansion.lean) · [Whittaker.PluckerCoordinates](../../../FormsAsCovers/Boundary/Whittaker/PluckerCoordinates.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Zeta | 2 | [Whittaker/Iwasawa](Iwasawa.lean) → [EulerProduct/NearIdentity](../../Zeta/EulerProduct/NearIdentity.lean) |
 | AutomorphicForms | 1 | [Whittaker/Iwasawa](Iwasawa.lean) → [CircleMethodConverse/Steps](../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/CircleMethodConverse/Steps.lean) |
 | TensorProducts | 1 | [Whittaker/Iwasawa](Iwasawa.lean) → [CuspForms/Whittaker](../../../TensorProducts/CuspForms/Whittaker.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

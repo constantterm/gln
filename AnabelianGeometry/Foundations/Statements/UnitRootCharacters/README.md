@@ -16,17 +16,55 @@ One exit from this directory is [ValuationReduction](ValuationReduction.lean), i
 
 [UnitRootCharacters/ValuationReduction](ValuationReduction.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuationReduction.lean](ValuationReduction.lean#L13) at line 13
+## Statement of `sc_le`
 
-~~~lean
-def Q1v : Prop := ForAllDualData fun p b _ K k L _ _ _ _ _ _ _ _ T c D => ∀ Y₀ (N₂ : ℕ), T.z ∉ Y₀ → ∃ (κ F : Type) (_ : Field κ) (_ : IsAlgClosed κ) (_ : Field F) (_ : Algebra k κ) (_ : Algebra κ F) (_ …
-~~~
+In a related module on the import path, [LocalExpansions.EvaluationRingHom](../../Curves/LocalExpansions/EvaluationRingHom.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusExtension.lean](FrobeniusExtension.lean#L12) at line 12
+- $\lbrace a : \mathbb{Q} \rbrace$
 
-~~~lean
-def FEx : Prop := ForAllGeometricCurves fun ka K k L _ _ _ _ _ _ _ _ c g _ => ∀ (κ : Type) [Field κ] [IsAlgClosed κ] [Algebra k κ], ∃ (F : Type) (_ : Field F) (_ : Algebra κ F) (_ : Algebra L F) (φ : F …
-~~~
+- $( \mathsf{ha} : 0 \lt a )$
+
+- $( x \thinspace y : \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{sc} \thinspace a \thinspace x \le \mathsf{sc} \thinspace a \thinspace y \leftrightarrow x \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sc_le
+    {a : ℚ}
+    (ha : 0 < a)
+    (x y : ℚ) :
+    sc a x ≤ sc a y ↔ x ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedDegreeIdentity"]
+    m1["EvaluationRingHom"]
+    m2["AffineHyperplaneProduct"]
+    m3["GeometricCurve"]
+    m4["Reciprocity"]
+    m5["FrobeniusRoot"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m1 --> m5
+```
+
+[UnitRootCharacters.ShiftedDegreeIdentity](ShiftedDegreeIdentity.lean) · [LocalExpansions.EvaluationRingHom](../../Curves/LocalExpansions/EvaluationRingHom.lean) · [UnitRootCharacters.AffineHyperplaneProduct](AffineHyperplaneProduct.lean) · [UnitRootCharacters.GeometricCurve](GeometricCurve.lean) · [UnitRootCharacters.Reciprocity](Reciprocity.lean) · [LocalExpansions.FrobeniusRoot](../../Curves/LocalExpansions/FrobeniusRoot.lean)
 
 ## Files here
 
@@ -80,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [UnitRootCharacters/OrderAtPlace](OrderAtPlace.lean) → [PoissonSummation/DivisorConductor](../../LFunctions/PoissonSummation/DivisorConductor.lean) |
 | Assembly | 3 | [UnitRootCharacters/FrobeniusExtension](FrobeniusExtension.lean) → [Hypotheses/Bundle](../../Assembly/Hypotheses/Bundle.lean) |
 | Adeles | 2 | [UnitRootCharacters/AutomorphicFunction](AutomorphicFunction.lean) → [RayClassFiniteness/UnitIdeles](../../Adeles/RayClassFiniteness/UnitIdeles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

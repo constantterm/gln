@@ -16,17 +16,48 @@ One exit from this directory is [RealTranslation](RealTranslation.lean), importe
 
 [FibreMap/RealTranslation](RealTranslation.lean) → [Fibres/WidthPullback](../../Crossing/Fibres/WidthPullback.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RealTranslation.lean](RealTranslation.lean#L27) at line 27
+## Statement of `exists_ample`
 
-~~~lean
-theorem Functions.Framed.moves [Datum] [SteinbergRankThree.Datum] {𝓕 : Functions 𝔾c Φ E Fn} (𝓜 : 𝓕.Framed) (c : Local.Choice) :
-~~~
+In this directory, [FibreMap.LimitsInMeasure](LimitsInMeasure.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddingPoints.lean](EmbeddingPoints.lean#L82) at line 82
+- $( Y : \mathsf{Fibre} \thinspace n \thinspace K )$
 
-~~~lean
-theorem tendsto_value {z} (h : fixed Y z ∈ good Y 𝔪 j) (p l) : Cover.Points.Under (around Y z ⊓ 𝓟 (good Y 𝔪 j)) (value Y 𝔪 j (fixed Y z) p l) (value Y 𝔪 j · p l) := fun θ z => by
-~~~
+- $( D : \mathsf{Filling} . \mathsf{Divisor} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists E : \mathsf{Filling} . \mathsf{Divisor} \thinspace n , D \le E \land E . \mathsf{Ample}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ample
+    (Y : Fibre n K)
+    (D : Filling.Divisor n) :
+    ∃ E : Filling.Divisor n, D ≤ E ∧ E.Ample
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OuterMeasure"]
+    m1["LimitsInMeasure"]
+    m2["Remez"]
+    m3["Continuation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FibreMap.OuterMeasure](OuterMeasure.lean) · [FibreMap.LimitsInMeasure](LimitsInMeasure.lean) · [FibreMap.Remez](Remez.lean) · [FibreMap.Continuation](Continuation.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 2 | [FibreMap/RealTranslation](RealTranslation.lean) → [Fibres/WidthPullback](../../Crossing/Fibres/WidthPullback.lean) |
 | Local | 2 | [FibreMap/Covering](Covering.lean) → [SlowVariation/Main](../../Local/SlowVariation/Main.lean) |
 | HodgeMetric | 1 | [FibreMap/Defs](Defs.lean) → [MapToModel/Main](../../HodgeMetric/MapToModel/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

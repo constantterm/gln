@@ -16,17 +16,50 @@ One exit from this directory is [PairCompatibility](PairCompatibility.lean), imp
 
 [FoxTheta/PairCompatibility](PairCompatibility.lean) → [EigensectionValues/LatticeMatricesAgree](../../VisiblePoints/EigensectionValues/LatticeMatricesAgree.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PairCompatibility.lean](PairCompatibility.lean#L35) at line 35
+## Statement of `theta_main_atEveryPrime`
 
-~~~lean
-theorem th_pair_atEveryPrime (hV : M.IsModPowerKernel k M'.V) (hπ : ∀ v ∈ M'.V, M.ab v = π (M'.ab v)) {π0 : M'.B →ₗ[ℤ_[p]] M.B}
-~~~
+In this directory, [FoxTheta.ThetaTheorem](ThetaTheorem.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingReduction.lean](SplittingReduction.lean#L68) at line 68
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem split_of_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hC : ClassesOfPointAtEveryPrime p) (hΨ : th_Psi_atEveryPrime p) : FoxSplittingSublatticeAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `FoxBasisSublatticeOfInputsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem theta_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    FoxBasisSublatticeOfInputsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.FoxTheta.ThetaTheorem"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TorsionTranslateInvariance.FoxTheta.ThetaTheorem"]
+    m2["SublatticeBasisStatement"]
+    m3["ClassesOnSublattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FoxTheta.ThetaTheorem](../../../../AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/FoxTheta/ThetaTheorem.lean) · [FoxTheta.ThetaTheorem](ThetaTheorem.lean) · [FoxCalculus.SublatticeBasisStatement](../FoxCalculus/SublatticeBasisStatement.lean) · [TorsionTranslateInvariance.ClassesOnSublattice](../ClassesOnSublattice.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | VisiblePoints | 4 | [FoxTheta/PairCompatibility](PairCompatibility.lean) → [EigensectionValues/LatticeMatricesAgree](../../VisiblePoints/EigensectionValues/LatticeMatricesAgree.lean) |
 | ClassesOnSublattice.lean | 2 | [FoxTheta/SplittingTheorem](SplittingTheorem.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

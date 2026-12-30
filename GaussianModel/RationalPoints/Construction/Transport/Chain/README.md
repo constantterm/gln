@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Construction/Tra
 
 [Chain/Defs](Defs.lean) → [Transport/ChainSections](../ChainSections.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L28) at line 28
+## Statement of `slope_mem`
 
-~~~lean
-theorem general_place {P : (J → M k) → Prop} (h : ∀ᶠ p in general _, P p) : ∀ᶠ p in general _, ∀ ω : Torus k, (∀ j, ω j ∈ tors k) → P (place A p ω) := by
-~~~
+In this directory, [Chain.TorusChain](TorusChain.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L82) at line 82
+- $( j )$
 
-~~~lean
-theorem exists_surface (pos : 0 < θ) (pos' : 0 < w) (small : 0 < ε) : ∃ δ : ℕ → ℝ, 0 ≤ δ ∧
-~~~
+The conclusion is
+
+$$
+X . \mathsf{slope} \thinspace j \in \mathsf{intForms} \thinspace ( \mathsf{Fin} \thinspace 2 \to \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slope_mem
+    (j) :
+    X.slope j ∈ intForms (Fin 2 → ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TorusChain"]
+    m2["ChernFormTwist"]
+    m3["Main"]
+    m4["DiscriminantPartition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chain.Defs](Defs.lean) · [Chain.TorusChain](TorusChain.lean) · [Chain.ChernFormTwist](ChernFormTwist.lean) · [Quotient.Main](../../Family/Quotient/Main.lean) · [Chain.DiscriminantPartition](DiscriminantPartition.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChainSections.lean | 1 | [Chain/Defs](Defs.lean) → [Transport/ChainSections](../ChainSections.lean) |
 | Stages | 1 | [Chain/Main](Main.lean) → [Stages/StageMember](../Stages/StageMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

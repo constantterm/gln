@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [Statement/Main](Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `SectionsAndComplements.sectionConjecture`
 
-~~~lean
-theorem SectionsAndComplements.sectionConjecture : SectionsAndComplements.SectionConjecture :=
-~~~
+In this directory, [Statement.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [Schemes.lean](Schemes.lean#L66) at line 66
+Here $\mathbf{N1}$ denotes `SectionsAndComplements`, $\mathbf{N2}$ denotes `SectionConjecture`.
 
-~~~lean
-structure Section (ξ : GeomPoint X) where
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SectionsAndComplements.sectionConjecture :
+    SectionsAndComplements.SectionConjecture
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicSection.Main"]
+    m1["Statement.Main"]
+    m2["MochizukiHomTheorem"]
+    m3["RiemannExistence<br/>FunctionFields"]
+    m4["Results.Main"]
+    m5["OpenCurves.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PadicSection.Main](../../PadicSection/Main.lean) · [Statement.Main](Main.lean) · [Layers.MochizukiHomTheorem](../../ReciprocityLaw/Layers/MochizukiHomTheorem.lean) · [Layers.RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean) · [Results.Main](../../../Results/Main.lean) · [OpenCurves.Main](../OpenCurves/Main.lean)
 
 ## Files here
 
@@ -65,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 3 | [Statement/FunctionFields](FunctionFields.lean) → [PadicSection/Statement](../../PadicSection/Statement.lean) |
 | Specialisation | 3 | [Statement/ConstantReduction](ConstantReduction.lean) → [Specialisation/Reductions](../Specialisation/Reductions.lean) |
 | AlmostAllPlaces | 2 | [Statement/FromHypotheses](FromHypotheses.lean) → [AlmostAllPlaces/Main](../AlmostAllPlaces/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Completion](Completion.lean), imported by [Cove
 
 [NullDivisors/Completion](Completion.lean) → [DegreeLowering/Main](../../Cover/DegreeLowering/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Completion.lean](Completion.lean#L177) at line 177
+## Statement of `IsTest.exists_tents_above`
 
-~~~lean
-theorem exists_balanced_near_block (a : ℝ) (hε : 0 < ε) : ∃ ν, IsBalancedDivisor ν ∧ deg ν = log 2 ∧
-~~~
+In this directory, [NullDivisors.Completion](Completion.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveNullDivisor.lean](PositiveNullDivisor.lean#L121) at line 121
+- $( \mathsf{hg} : \mathsf{IsTest} \thinspace g )$
 
-~~~lean
-theorem exists_one_le_bell (R : ℝ) : ∃ C > 0, ∀ u, |u| ≤ R → 1 ≤ C * bell u := by
-~~~
+The conclusion is
+
+$$
+\exists k , \mathsf{IsTest} \thinspace k \land 0 \le k \land g \le \mathsf{conv} \thinspace k \thinspace \mathsf{tent}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTest.exists_tents_above
+    (hg : IsTest g) :
+    ∃ k, IsTest k ∧ 0 ≤ k ∧ g ≤ conv k tent
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MoebiusInversion"]
+    m1["Completion"]
+    m2["StepDivisors"]
+    m3["Main"]
+    m4["BaseDivisors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NullDivisors.MoebiusInversion](MoebiusInversion.lean) · [NullDivisors.Completion](Completion.lean) · [NullDivisors.StepDivisors](StepDivisors.lean) · [DegreeLowering.Main](../../Cover/DegreeLowering/Main.lean) · [WeakCurve.BaseDivisors](../../Cover/WeakCurve/BaseDivisors.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fibres | 3 | [NullDivisors/Cutoff](Cutoff.lean) → [Curve/Divisors](../../Fibres/Curve/Divisors.lean) |
 | NullDivisors.lean | 3 | [NullDivisors/Cutoff](Cutoff.lean) → [WeilPairing/NullDivisors](../NullDivisors.lean) |
 | Heights | 2 | [NullDivisors/Completion](Completion.lean) → [Heights/WeilFormBound](../../Heights/WeilFormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

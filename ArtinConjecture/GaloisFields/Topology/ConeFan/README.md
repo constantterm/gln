@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Topology/Relativ
 
 [ConeFan/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `hermitianMatrix_zero`
 
-~~~lean
-theorem ArtinGalois.OpenConeFanExistence.cFanJ2_holds : ArtinGalois.OpenConeFanExistence.CFanJ2 := by
-~~~
+In this directory, [ConeFan.StabilizerAction](StabilizerAction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProperActionOnRays.lean](ProperActionOnRays.lean#L101) at line 101
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.OpenConeFanExistence.stabRaysProper_holds : ArtinGalois.OpenConeFanExistence.StabRaysProper := by
-~~~
+The conclusion is
+
+$$
+\mathsf{hm} \thinspace ( 0 : \mathsf{Fin} \thinspace N \to \mathsf{Fin} \thinspace N \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hermitianMatrix_zero
+    {N : ℕ} :
+    hm (0 : Fin N → Fin N → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeFan"]
+    m1["StabilizerAction"]
+    m2["OpenCone"]
+    m3["ProperActionOnRays"]
+    m4["FineCones"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Triangulation.ConeFan](../../Statements/Triangulation/ConeFan.lean) · [ConeFan.StabilizerAction](StabilizerAction.lean) · [ConeFan.OpenCone](OpenCone.lean) · [ConeFan.ProperActionOnRays](ProperActionOnRays.lean) · [RelativeCycles.FineCones](../../../SolubleLayers/LinearMethod/RelativeCycles/FineCones.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 2 | [ConeFan/Main](Main.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | RelativeHomology | 2 | [ConeFan/Main](Main.lean) → [RelativeHomology/TriangulationMonotone](../RelativeHomology/TriangulationMonotone.lean) |
 | SimplicialFans | 2 | [ConeFan/ProperActionOnRays](ProperActionOnRays.lean) → [SimplicialFans/TypedFanExistence](../SimplicialFans/TypedFanExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

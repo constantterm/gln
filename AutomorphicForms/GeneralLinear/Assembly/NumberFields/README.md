@@ -16,17 +16,67 @@ One exit from this directory is [Cardinality](Cardinality.lean), imported by [As
 
 [NumberFields/Cardinality](Cardinality.lean) → [Theorems/AllNumberFields](../Theorems/AllNumberFields.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cardinality.lean](Cardinality.lean#L23) at line 23
+## Statement of `rem_card`
 
-~~~lean
-theorem s_rem : St_rem := by
-~~~
+In this directory, [NumberFields.Cardinality](Cardinality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem s_endAll : St_endAll := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $( D : \mathbf{N1} \thinspace K )$
+
+- $( c : \mathsf{Sys} \thinspace K )$
+
+- $( e \thinspace e^{\prime} : \mathsf{Pl} \thinspace K \to \mathbb{C} )$
+
+- $( v : \mathsf{Pl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `DegreeOnePlaceRules`.
+
+The conclusion is
+
+$$
+( \mathsf{sX} \thinspace c \thinspace e \thinspace v ) . \mathsf{card} = ( \mathsf{sX} \thinspace c \thinspace e^{\prime} \thinspace v ) . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rem_card
+    {K : Type}
+    [Field K]
+    [NumberField K]
+    (D : DegreeOnePlaceRules K)
+    (c : Sys K)
+    (e e' : Pl K → ℂ)
+    (v : Pl K) :
+    (sX c e v).card = (sX c e' v).card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["Cardinality"]
+    m2["Statements.All<br/>NumberFields"]
+    m3["InducedMeans"]
+    m4["Theorems.AllNumberFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lifts.Descent](../Lifts/Descent.lean) · [NumberFields.Cardinality](Cardinality.lean) · [Statements.AllNumberFields](../Statements/AllNumberFields.lean) · [Towers.InducedMeans](../Towers/InducedMeans.lean) · [Theorems.AllNumberFields](../Theorems/AllNumberFields.lean)
 
 ## Files here
 
@@ -65,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 11 | [NumberFields/Cardinality](Cardinality.lean) → [Theorems/AllNumberFields](../Theorems/AllNumberFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

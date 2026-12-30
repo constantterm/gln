@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [PadicGroups/Jacq
 
 [StrongMultiplicityOne/Main](Main.lean) → [JacquetExponents/Converse](../../PadicGroups/JacquetExponents/Converse.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L95) at line 95
+## Statement of `Y0_ne_zero_iff`
 
-~~~lean
-theorem strongMultiplicityOne_of_isobaric₃ (W : WeilGroupTheorems) (P : LocalGLRepresentationTheorems) (J : JacquetShalikaIsobaricClassification) : StrongMultiplicityOne₃ := strongMultiplicityOne_of_loc…
-~~~
+In this directory, [StrongMultiplicityOne.SymplecticMatrixDatum](SymplecticMatrixDatum.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalVectors.lean](SphericalVectors.lean#L7) at line 7
+- $( a \thinspace b )$
 
-~~~lean
-theorem tSph : SphericalVectorMultiplicityOne := fun _ k _ n w ρ g => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Y0} \thinspace n \thinspace a \thinspace b \ne 0 \leftrightarrow ( \rho \thinspace n \thinspace a : \mathbb{N} ) = \rho \thinspace n \thinspace b + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Y0_ne_zero_iff
+    (a b) :
+    Y0 n a b ≠ 0 ↔ (ρ n a : ℕ) = ρ n b + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanGroup"]
+    m1["SymplecticMatrixDatum"]
+    m2["BesselSupport"]
+    m3["WhittakerFunctional"]
+    m4["Main"]
+    m5["FlathHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[StrongMultiplicityOne.ArchimedeanGroup](ArchimedeanGroup.lean) · [StrongMultiplicityOne.SymplecticMatrixDatum](SymplecticMatrixDatum.lean) · [GelfandKazhdan.BesselSupport](../../PadicGroups/GelfandKazhdan/BesselSupport.lean) · [FlathSymplectic.WhittakerFunctional](../FlathSymplectic/WhittakerFunctional.lean) · [StrongMultiplicityOne.Main](Main.lean) · [UnitaryWhittaker.FlathHypotheses](../UnitaryWhittaker/FlathHypotheses.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 4 | [StrongMultiplicityOne/UnitaryReduction](UnitaryReduction.lean) → [CentralCharacter/ScalarSubquotient](../../../Statements/AutomorphicForms/CentralCharacter/ScalarSubquotient.lean) |
 | LFunctions | 3 | [StrongMultiplicityOne/Main](Main.lean) → [RankinSelberg/Defs](../../LFunctions/RankinSelberg/Defs.lean) |
 | SmoothCuspForms | 3 | [StrongMultiplicityOne/AdelicData](AdelicData.lean) → [SmoothCuspForms/RadialAverage](../SmoothCuspForms/RadialAverage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

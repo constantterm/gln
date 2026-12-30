@@ -16,17 +16,53 @@ One exit from this directory is [CuspidalLift](CuspidalLift.lean), imported by [
 
 [FamilyMembers/CuspidalLift](CuspidalLift.lean) → [Matching/AllMembers](../../Families/Matching/AllMembers.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalLift.lean](CuspidalLift.lean#L85) at line 85
+## Statement of `member_of`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.yLift_holds : ArtinGalois.AutomorphicHeckeAnalysis.SpectralMassPieces.LiftOfConductors := by
-~~~
+In this directory, [FamilyMembers.CuspidalLift](CuspidalLift.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatakeRoots.lean](SatakeRoots.lean#L87) at line 87
+- $( \mathsf{Tw} : \mathsf{Tower2} \thinspace k )$
 
-~~~lean
-theorem roots_of_sat (tr : ArtinGalois.AutomorphicAnalyticInputs.Tree) (np : ArtinGalois.BaseChangeIntermediate.NearPar) (f : RamanujanSelberg.Form k) (hs : ArtinGalois.Aut.Sph f.φ)
-~~~
+- $( i : \mathsf{Fam} \thinspace \mathsf{Tw} )$
+
+- $( \tau : \mathsf{Mem} \thinspace \mathsf{Tw} \thinspace i )$
+
+The conclusion is
+
+$$
+\exists f , \mathsf{Tw} . \mathsf{Member} \thinspace i . 1 \thinspace \tau . 1 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem member_of
+    (Tw : Tower2 k)
+    (i : Fam Tw)
+    (τ : Mem Tw i) :
+    ∃ f, Tw.Member i.1 τ.1 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SatakeRoots"]
+    m1["CuspidalLift"]
+    m2["MemLp"]
+    m3["Main"]
+    m4["AllMembers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FamilyMembers.SatakeRoots](SatakeRoots.lean) · [FamilyMembers.CuspidalLift](CuspidalLift.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SatakePowerSums.Main](../../LFunctions/SatakePowerSums/Main.lean) · [Matching.AllMembers](../../Families/Matching/AllMembers.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [FamilyMembers/CuspidalLift](CuspidalLift.lean) → [Matching/AllMembers](../../Families/Matching/AllMembers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [NewVector/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `pi_mul'`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.newVec_holds : ArtinGalois.AutomorphyLiftingGlobalData.NewVec := by
-~~~
+In this directory, [NewVector.MirabolicDecomposition](MirabolicDecomposition.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MirabolicDecomposition.lean](MirabolicDecomposition.lean#L120) at line 120
+- $( \pi : \mathsf{Representation} \thinspace \mathbb{C} \thinspace G \thinspace V )$
 
-~~~lean
-theorem decomp {n e : ℕ} (he : 0 < e) {g : GL (Fin n) (AdelicSymplecticBasics.Fv F v)} (hg : g ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin n))
-~~~
+- $( a \thinspace b : G )$
+
+- $( z : V )$
+
+The conclusion is
+
+$$
+\pi \thinspace a \thinspace ( \pi \thinspace b \thinspace z ) = \pi \thinspace ( a \cdot b ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pi_mul'
+    (π : Representation ℂ G V)
+    (a b : G)
+    (z : V) :
+    π a (π b z) = π (a * b) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["MirabolicDecomposition"]
+    m2["LocalConverseTheorem"]
+    m3["CompactAveraging"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Asai.Statement](../../../../Functoriality/SmallRank/LFunctions/Asai/Statement.lean) · [NewVector.MirabolicDecomposition](MirabolicDecomposition.lean) · [LocalRankinSelberg.LocalConverseTheorem](../../../../Functoriality/SmallRank/LFunctions/LocalRankinSelberg/LocalConverseTheorem.lean) · [CuspFormVectors.CompactAveraging](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/CompactAveraging.lean) · [NewVector.Main](Main.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NewVector/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

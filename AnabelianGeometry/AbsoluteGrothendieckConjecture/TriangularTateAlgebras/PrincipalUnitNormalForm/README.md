@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrincipalUnitNormalForm/Main](Main.lean) → [TriangularTateAlgebras/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `chosenPthRoot_pow`
 
-~~~lean
-theorem a_A : PrincipalUnitNormalForm p := by
-~~~
+In this directory, [PrincipalUnitNormalForm.CoefficientRoots](CoefficientRoots.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalForm.lean](NormalForm.lean#L54) at line 54
+- $( x : K )$
 
-~~~lean
-theorem a_normal (hp0 : 0 < ‖(p : K)‖) {ps q w : TA K (Fin g)}
-~~~
+The conclusion is
+
+$$
+\mathsf{chosenPthRoot} \thinspace p \thinspace x^{p} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chosenPthRoot_pow
+    (x : K) :
+    chosenPthRoot p x ^ p = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BinomialNorms"]
+    m1["CoefficientRoots"]
+    m2["DivisibleExponentPart"]
+    m3["PthRoot"]
+    m4["DivisionStep"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PrincipalUnitNormalForm.BinomialNorms](BinomialNorms.lean) · [PrincipalUnitNormalForm.CoefficientRoots](CoefficientRoots.lean) · [PrincipalUnitNormalForm.DivisibleExponentPart](DivisibleExponentPart.lean) · [PrincipalUnitNormalForm.PthRoot](PthRoot.lean) · [PrincipalUnitNormalForm.DivisionStep](DivisionStep.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [PrincipalUnitNormalForm/Main](Main.lean) → [TriangularTateAlgebras/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

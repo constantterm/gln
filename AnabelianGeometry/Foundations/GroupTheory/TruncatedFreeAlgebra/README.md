@@ -16,17 +16,50 @@ One exit from this directory is [DegreePiece](DegreePiece.lean), imported by [Gr
 
 [TruncatedFreeAlgebra/DegreePiece](DegreePiece.lean) → [MagnusMap/StandardCommutators](../MagnusMap/StandardCommutators.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreePiece.lean](DegreePiece.lean#L125) at line 125
+## Statement of `exists_eq_of_of_wordLength_eq_one`
 
-~~~lean
-theorem commutator_mem_unitFiltration_add {m p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q)
-~~~
+In this directory, [TruncatedFreeAlgebra.Commutators](Commutators.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutators.lean](Commutators.lean#L139) at line 139
+- $\lbrace w : \mathsf{FreeMonoid} \thinspace X \rbrace$
 
-~~~lean
-theorem linearCoeffMonoidHom_eq (m : ℕ) (hm : 2 ≤ m) (g : X)
-~~~
+- $( h : \mathbf{N1} \thinspace w = 1 )$
+
+Here $\mathbf{N1}$ denotes `freeMonoidWordLength`.
+
+The conclusion is
+
+$$
+\exists g , w = \mathsf{FreeMonoid} . \mathsf{of} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_of_of_wordLength_eq_one
+    {w : FreeMonoid X}
+    (h : freeMonoidWordLength w = 1) :
+    ∃ g, w = FreeMonoid.of g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitSubgroups"]
+    m1["Commutators"]
+    m2["DegreePiece"]
+    m3["StandardCommutators"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TruncatedFreeAlgebra.UnitSubgroups](UnitSubgroups.lean) · [TruncatedFreeAlgebra.Commutators](Commutators.lean) · [TruncatedFreeAlgebra.DegreePiece](DegreePiece.lean) · [MagnusMap.StandardCommutators](../MagnusMap/StandardCommutators.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MagnusMap | 1 | [TruncatedFreeAlgebra/DegreePiece](DegreePiece.lean) → [MagnusMap/StandardCommutators](../MagnusMap/StandardCommutators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

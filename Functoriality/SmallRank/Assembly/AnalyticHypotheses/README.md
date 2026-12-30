@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [Repres
 
 [AnalyticHypotheses/Statement](Statement.lean) → [UnitaryRepresentations/HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `normDetPow_add₂`
 
-~~~lean
-def Smoother (Γ : Subgroup H) (𝒩 : Set (Subgroup H)) (μ : Measure H) (D : Set H) : Prop :=
-~~~
+In this directory, [AnalyticHypotheses.FourierJacobiUniqueness](FourierJacobiUniqueness.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FourierJacobiUniqueness.lean](FourierJacobiUniqueness.lean#L321) at line 321
+- $( s \thinspace t : \mathbb{C} )$
 
-~~~lean
-theorem bundles (hn : 1 ≤ n) (whR : InputsAB ψ m → WhittakerUniquenessSemilocal ψ m σ0) (A : FunctorialLiftHypotheses ψ m σ0 ℒ l) (hε : IsEps C M ε) :
-~~~
+- $( a : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fv} \thinspace F \thinspace v ) )$
+
+The conclusion is
+
+$$
+\mathsf{nd} \thinspace ( s + t ) \thinspace a = \mathsf{nd} \thinspace s \thinspace a \cdot \mathsf{nd} \thinspace t \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normDetPow_add₂
+    (s t : ℂ)
+    (a : GL (Fin n) (Fv F v)) :
+    nd (s + t) a = nd s a * nd t a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Admissibility"]
+    m1["FourierJacobiUniqueness"]
+    m2["Main"]
+    m3["GenericSupport"]
+    m4["QuadraticExtensions"]
+    m5["GammaFactors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetModules.Admissibility](../../PadicGroups/JacquetModules/Admissibility.lean) · [AnalyticHypotheses.FourierJacobiUniqueness](FourierJacobiUniqueness.lean) · [FourierExpansion.Main](../../AutomorphicForms/FourierExpansion/Main.lean) · [JacquetModules.GenericSupport](../../PadicGroups/JacquetModules/GenericSupport.lean) · [GeneralLinearGroups.QuadraticExtensions](../../AutomorphicForms/GeneralLinearGroups/QuadraticExtensions.lean) · [GlobalComparison.GammaFactors](../GlobalComparison/GammaFactors.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [AnalyticHypotheses/Statement](Statement.lean) → [ReductionTheory/GeneralLinearFiniteVolume](../../Adeles/ReductionTheory/GeneralLinearFiniteVolume.lean) |
 | GlobalComparison | 1 | [AnalyticHypotheses/FourierJacobiUniqueness](FourierJacobiUniqueness.lean) → [GlobalComparison/GammaFactors](../GlobalComparison/GammaFactors.lean) |
 | RealGroups | 1 | [AnalyticHypotheses/Statement](Statement.lean) → [SmoothVectors/Hypotheses](../../RealGroups/SmoothVectors/Hypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [GlobalStatement](GlobalStatement.lean), importe
 
 [GL2BaseChangeTori/GlobalStatement](GlobalStatement.lean) → [Icosahedral/TotallyComplexTemperedness](../../../Icosahedral/TotallyComplexTemperedness.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalStatement.lean](GlobalStatement.lean#L713) at line 713
+## Statement of `I_and`
 
-~~~lean
-theorem vT1 (fe : FrEx) (wf : TorusSumEqVoronoiSum) (ne : NEx) (sw : SchwartzTwoVariableClosure) : IrreducibleTorusStatement := by
-~~~
+In this directory, [GL2BaseChangeTori.Splitting](Splitting.lean#L609) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdelicFramePairing.lean](AdelicFramePairing.lean#L1464) at line 1464
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-theorem theta (I : AutomorphicTensorProduct.In) : Theta := TorusFrameConstruction.theta0
-~~~
+The conclusion is
+
+$$
+I \thinspace ( p \land q ) = I \thinspace p \cdot I \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem I_and
+    (p q : Prop) :
+    I (p ∧ q) = I p * I q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PartialFourierTransforms"]
+    m1["Splitting"]
+    m2["LocalTorusAction"]
+    m3["SplittingStatement"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GL2BaseChangeTori.PartialFourierTransforms](PartialFourierTransforms.lean) · [GL2BaseChangeTori.Splitting](Splitting.lean) · [GL2BaseChangeTori.LocalTorusAction](LocalTorusAction.lean) · [GL2BaseChangeTori.SplittingStatement](SplittingStatement.lean) · [GL2BaseChangeTori.Main](Main.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [GL2BaseChangeTori/AdelicFramePairing](AdelicFramePairing.lean) → [Periods/FixedPoints](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/Periods/FixedPoints.lean) |
 | GL2BaseChangeAutomorphy | 1 | [GL2BaseChangeTori/Main](Main.lean) → [GL2BaseChangeAutomorphy/Main](../GL2BaseChangeAutomorphy/Main.lean) |
 | Icosahedral | 1 | [GL2BaseChangeTori/GlobalStatement](GlobalStatement.lean) → [Icosahedral/TotallyComplexTemperedness](../../../Icosahedral/TotallyComplexTemperedness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

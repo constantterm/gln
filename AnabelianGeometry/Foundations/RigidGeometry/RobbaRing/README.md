@@ -16,17 +16,66 @@ One exit from this directory is [FrobeniusConnectionModules](FrobeniusConnection
 
 [RobbaRing/FrobeniusConnectionModules](FrobeniusConnectionModules.lean) → [Correspondences/FrobeniusAtZeros](../../Statements/Correspondences/FrobeniusAtZeros.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusConnectionModules.lean](FrobeniusConnectionModules.lean#L12) at line 12
+## Statement of `mem_tower_of_mem_adjoinOverConstants`
 
-~~~lean
-structure FrobeniusConnection (A : FrobeniusPsiRing) where
-~~~
+In a related module on the import path, [ConstantExtension.Subfield](../../Curves/ConstantExtension/Subfield.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GL2Factorization.lean](GL2Factorization.lean#L15) at line 15
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def A4 : Prop := ∀ A : FrobeniusPsiRing, A.IsAdmissibleFrobeniusRing → ∀ R : Subring A.Γ, A.π ∈ R → (∀ x, ∃ r ∈ R, A.π ∣ x - r ∨ A.π ∣ x * r - 1) → ∀ P : A.M, P.det ≠ 0 →
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( p : \mathbb{N} )$
+
+- $( X : \mathsf{Cv} \thinspace K )$
+
+- $\lbrace x : \mathsf{HE} . \mathsf{Cl} \thinspace K \rbrace$
+
+- $( \mathsf{hx} : x \in \mathbf{N1} \thinspace p \thinspace X \thinspace \varnothing )$
+
+Here $\mathbf{N1}$ denotes `AdjoinOverConstants`, $\mathbf{N2}$ denotes `ConstantFieldCompositum`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2}_{4} \thinspace p \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tower_of_mem_adjoinOverConstants
+    {K : Type}
+    [Field K]
+    (p : ℕ)
+    (X : Cv K)
+    {x : HE.Cl K}
+    (hx : x ∈ AdjoinOverConstants p X ∅) :
+    x ∈ ConstantFieldCompositum₄ p X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalCharacters"]
+    m1["Subfield"]
+    m2["GL2Factorization"]
+    m3["Frobenius<br/>ConnectionModules"]
+    m4["HypothesisInstances"]
+    m5["FrobeniusAtZeros"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[KummerTheory.LocalCharacters](../../Statements/KummerTheory/LocalCharacters.lean) · [ConstantExtension.Subfield](../../Curves/ConstantExtension/Subfield.lean) · [RobbaRing.GL2Factorization](GL2Factorization.lean) · [RobbaRing.FrobeniusConnectionModules](FrobeniusConnectionModules.lean) · [Tripod.HypothesisInstances](../../Statements/Tripod/HypothesisInstances.lean) · [Correspondences.FrobeniusAtZeros](../../Statements/Correspondences/FrobeniusAtZeros.lean)
 
 ## Files here
 
@@ -52,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 2 | [RobbaRing/FrobeniusConnectionModules](FrobeniusConnectionModules.lean) → [Correspondences/FrobeniusAtZeros](../../Statements/Correspondences/FrobeniusAtZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

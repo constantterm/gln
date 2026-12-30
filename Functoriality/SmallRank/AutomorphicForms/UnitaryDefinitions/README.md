@@ -16,17 +16,55 @@ One exit from this directory is [Rationality](Rationality.lean), imported by [Ga
 
 [UnitaryDefinitions/Rationality](Rationality.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rationality.lean](Rationality.lean#L10) at line 10
+## Statement of `heckeTestFunction_eq_one_of_forall_ne`
 
-~~~lean
-def DefiniteFormHeckeRationality : Prop := AllK fun k _ _ => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y, UnitaryLift.Unr k → IsIrreducibleSubrepresentation D.M Y → IsSphericalAt…
-~~~
+In this directory, [UnitaryDefinitions.SpectralExpansions](SpectralExpansions.lean#L256) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePlace.lean](ConjugatePlace.lean#L954) at line 954
+- $( l : \mathsf{List} \thinspace ( \mathsf{Pl} \thinspace E \times \mathbb{N} ) )$
 
-~~~lean
-theorem y_not {v₀ : Pl E} (hv : AutomorphyLiftingStatement.conjPlace E v₀ ≠ v₀) {p h : ℕ} (hp : p.Prime) (pv : (p : 𝓞 E) ∈ v₀.asIdeal) (hh : 0 < h)
-~~~
+- $( w : \mathsf{Pl} \thinspace E )$
+
+- $( h : \forall p \in l , p . 1 \ne w )$
+
+The conclusion is
+
+$$
+( \mathsf{tf} \thinspace l \thinspace w : \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace w \to \mathbb{C} ) = \mathsf{one} \thinspace w \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem heckeTestFunction_eq_one_of_forall_ne
+    (l : List (Pl E × ℕ))
+    (w : Pl E)
+    (h : ∀ p ∈ l, p.1 ≠ w) :
+    (tf l w : GLv (Fin N) w → ℂ) = one w N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Resultant"]
+    m1["SpectralExpansions"]
+    m2["SpectralComparison"]
+    m3["DoubleCosetSums"]
+    m4["AscentDescent"]
+    m5["InfinityType"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParabolicDescent.Resultant](../../TraceFormula/ParabolicDescent/Resultant.lean) · [UnitaryDefinitions.SpectralExpansions](SpectralExpansions.lean) · [LatticeDatum.SpectralComparison](../LatticeDatum/SpectralComparison.lean) · [SphericalOperators.DoubleCosetSums](../../HeckeAlgebras/SphericalOperators/DoubleCosetSums.lean) · [UnitaryDefinitions.AscentDescent](AscentDescent.lean) · [CMHeckeCharacters.InfinityType](../../ClassFieldTheory/CMHeckeCharacters/InfinityType.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 10 | [UnitaryDefinitions/GeometricSums](GeometricSums.lean) → [UnitaryClasses/SignPatterns](../../TraceFormula/UnitaryClasses/SignPatterns.lean) |
 | UnitaryEndoscopy | 7 | [UnitaryDefinitions/AscentDescent](AscentDescent.lean) → [UnitaryEndoscopy/DefiniteKappaSums](../UnitaryEndoscopy/DefiniteKappaSums.lean) |
 | ArtinConjecture | 5 | [UnitaryDefinitions/SpectralExpansions](SpectralExpansions.lean) → [TotallyComplexCohomology/ParameterInduction](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/TotallyComplexCohomology/ParameterInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

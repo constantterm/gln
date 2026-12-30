@@ -16,17 +16,47 @@ One exit from this directory is [Action](Action.lean), imported by [Foundations/
 
 [LinearForms/Action](Action.lean) → [JetTheory/DigitsAndCarries](../DigitsAndCarries.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Action.lean](Action.lean#L74) at line 74
+## Statement of `name_inj₃`
 
-~~~lean
-theorem renaming_of_forms (hq : 2 ≤ q) {π : Equiv.Perm NameSampleSpace} {g : (ℕ →₀ ZMod q) → ℕ →₀ ZMod q}
-~~~
+In this directory, [LinearForms.Action](Action.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParabolicRowReduction.lean](ParabolicRowReduction.lean#L147) at line 147
+- $\lbrace l \thinspace l^{\prime} : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Moves.induction (hP : Moves s P) (h1 : P 1) (hg : IsUnit g) (hs : ∀ l ∈ s, ∀ l' ∉ s, ¬IsUnit (g l l')) :
-~~~
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace q \thinspace l = \mathsf{nm} \thinspace q \thinspace l^{\prime} \leftrightarrow l = l^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem name_inj₃
+    {l l' : ℕ} :
+    nm q l = nm q l' ↔ l = l'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Variables"]
+    m1["Action"]
+    m2["DigitsAndCarries"]
+    m3["BandUniqueness"]
+    m4["Renamings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[JetTheory.Variables](../Variables.lean) · [LinearForms.Action](Action.lean) · [JetTheory.DigitsAndCarries](../DigitsAndCarries.lean) · [JetTheory.BandUniqueness](../BandUniqueness.lean) · [IndependentCopies.Renamings](../IndependentCopies/Renamings.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DigitsAndCarries.lean | 3 | [LinearForms/Action](Action.lean) → [JetTheory/DigitsAndCarries](../DigitsAndCarries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

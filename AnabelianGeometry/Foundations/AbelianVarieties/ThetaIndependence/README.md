@@ -16,17 +16,47 @@ One exit from this directory is [ThetaShift](ThetaShift.lean), imported by [Curv
 
 [ThetaIndependence/ThetaShift](ThetaShift.lean) → [DiagonalCentre/KummerFunctionNumerator](../../Curves/DiagonalCentre/KummerFunctionNumerator.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaShift.lean](ThetaShift.lean#L36) at line 36
+## Statement of `chi_ne`
 
-~~~lean
-theorem phi_shift {p : ℕ} {k : Type} [Field k] [Algebra K k] [Algebra k Ω] [IsScalarTower K k Ω]
-~~~
+In this directory, [ThetaIndependence.ThetaShift](ThetaShift.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPairingCharacters.lean](TorsionPairingCharacters.lean#L38) at line 38
+- $( y \thinspace X : T . M )$
 
-~~~lean
-theorem char_sum (m : ℕ) (b : T.TorsionQuotient m → T.M)
-~~~
+The conclusion is
+
+$$
+T . \chi x \thinspace y \thinspace X \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_ne
+    (y X : T.M) :
+    T.χx y X ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ThetaShift"]
+    m2["KummerFunctionNumerator"]
+    m3["Conjunction"]
+    m4["KummerValueFixed"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [ThetaIndependence.ThetaShift](ThetaShift.lean) · [DiagonalCentre.KummerFunctionNumerator](../../Curves/DiagonalCentre/KummerFunctionNumerator.lean) · [Hypotheses.Conjunction](../../Assembly/Hypotheses/Conjunction.lean) · [KummerPairing.KummerValueFixed](../KummerPairing/KummerValueFixed.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [ThetaIndependence/ThetaShift](ThetaShift.lean) → [DiagonalCentre/KummerFunctionNumerator](../../Curves/DiagonalCentre/KummerFunctionNumerator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

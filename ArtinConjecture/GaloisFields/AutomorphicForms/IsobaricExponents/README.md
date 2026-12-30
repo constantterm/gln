@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [IsobaricExponents/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `cut_two`
 
-~~~lean
-theorem ArtinGalois.EN.localParameterPropositionReduction_holds : ArtinGalois.EN.LocalParameterPropositionReduction := by
-~~~
+In this directory, [IsobaricExponents.Nonnegativity](Nonnegativity.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonnegativity.lean](Nonnegativity.lean#L87) at line 87
+- $( T : \mathsf{Finset} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace F ) )$
 
-~~~lean
-theorem exps_nonneg (hA : Adj) (hO : Orth) (hL : LuoRudnickSarnakExponentBound) (T : RamanujanSelberg.RealIsobaricSum F) (hT : ∀ i, Sph (T.f i).φ)
-~~~
+- $( a \thinspace b : \mathsf{Dat} \thinspace F )$
+
+- $( z : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+Z \thinspace ( \mathsf{cut} \thinspace T \thinspace a ) \thinspace b \thinspace z = Z \thinspace ( \mathsf{cut} \thinspace T \thinspace a ) \thinspace ( \mathsf{cut} \thinspace T \thinspace b ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_two
+    (T : Finset (RamanujanSelberg.Pl F))
+    (a b : Dat F)
+    (z : ℂ) :
+    Z (cut T a) b z = Z (cut T a) (cut T b) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionAdjunction.Main"]
+    m1["Nonnegativity"]
+    m2["Steps"]
+    m3["IsobaricExponents.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InductionAdjunction.Main](../../LFunctions/InductionAdjunction/Main.lean) · [IsobaricExponents.Nonnegativity](Nonnegativity.lean) · [BaseChange.Steps](../../Statements/BaseChange/Steps.lean) · [IsobaricExponents.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [IsobaricExponents/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | Assembly | 1 | [IsobaricExponents/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | BaseChangeGL2 | 1 | [IsobaricExponents/Main](Main.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../BaseChangeGL2/InertiaInvariantsOfSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

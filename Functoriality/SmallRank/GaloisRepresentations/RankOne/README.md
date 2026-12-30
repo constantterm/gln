@@ -16,17 +16,52 @@ One exit from this directory is [ParameterOperations](ParameterOperations.lean),
 
 [RankOne/ParameterOperations](ParameterOperations.lean) → [Conjugates/Henniart](../../../../Reciprocity/LocalLanglands/Conjugates/Henniart.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ParameterOperations.lean](ParameterOperations.lean#L71) at line 71
+## Statement of `phi_surj`
 
-~~~lean
-theorem transpose_semisimple {E I : Type} [Field E] {A : I → Mat n E}
-~~~
+In this directory, [RankOne.AdicHeckeCharacters](AdicHeckeCharacters.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LiftingTheorems.lean](LiftingTheorems.lean#L791) at line 791
+- $( \mathsf{hc} : \mathsf{CFT} )$
 
-~~~lean
-theorem potDiagAutomorphyLiftingRank_one (S : SupercuspidalCorrespondenceExists) (H : PolarizedGaloisRepRankOne) : PotDiagAutomorphyLiftingRank 1 := fun d F k l _ ι R rb μ μb =>
-~~~
+- $( g : \mathsf{Gal} \thinspace k )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{globalArtinMap}_{2} \thinspace k \thinspace a = \mathsf{toAb} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_surj
+    (hc : CFT)
+    (g : Gal k) :
+    ∃ a, globalArtinMap₂ k a = toAb g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families"]
+    m1["AdicHeckeCharacters"]
+    m2["Main"]
+    m3["IdelicExistence"]
+    m4["LocalGlobalCompatibility"]
+    m5["QuadraticHeckeCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Families](Families.lean) · [RankOne.AdicHeckeCharacters](AdicHeckeCharacters.lean) · [Reciprocity.Main](../../ClassFieldTheory/Reciprocity/Main.lean) · [AlgebraicCharacters.IdelicExistence](../../ClassFieldTheory/AlgebraicCharacters/IdelicExistence.lean) · [RankOne.LocalGlobalCompatibility](LocalGlobalCompatibility.lean) · [TotallyRealModularity.QuadraticHeckeCharacter](../../EllipticCurves/TotallyRealModularity/QuadraticHeckeCharacter.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 11 | [RankOne/LiftingTheorems](LiftingTheorems.lean) → [BaseChangeAndInduction/ConverseTheorem](../../Statements/BaseChangeAndInduction/ConverseTheorem.lean) |
 | AutomorphicForms | 8 | [RankOne/LiftingTheorems](LiftingTheorems.lean) → [SolubleTransfers/HeckeCharacterAction](../../AutomorphicForms/SolubleTransfers/HeckeCharacterAction.lean) |
 | EllipticCurves | 8 | [RankOne/DeterminantNormalisations](DeterminantNormalisations.lean) → [LocalGlobalCompatibility/ConstantTraceCosets](../../EllipticCurves/LocalGlobalCompatibility/ConstantTraceCosets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

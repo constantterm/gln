@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [OneVariable/Main](Main.lean) → [Assembly/ReductionToGenericLine](../ReductionToGenericLine.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `card_fib_const`
 
-~~~lean
-theorem one_variable_case_holds : P8P := by
-~~~
+In this directory, [OneVariable.TraceTransfer](TraceTransfer.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L22) at line 22
+- $( \mathsf{hc} : \mathsf{Cov} \thinspace S \thinspace Y \thinspace p )$
 
-~~~lean
-theorem exists_function_on_cover_polynomial_growth {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S} (hc : Cov S Y p)
-~~~
+- $( x \thinspace x^{\prime} : \mathsf{Base} \thinspace S )$
+
+The conclusion is
+
+$$
+( \mathsf{hc} . \mathsf{fib} \thinspace x^{\prime} ) . \mathsf{toFinset} . \mathsf{card} = ( \mathsf{hc} . \mathsf{fib} \thinspace x ) . \mathsf{toFinset} . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_fib_const
+    (hc : Cov S Y p)
+    (x x' : Base S) :
+    (hc.fib x').toFinset.card = (hc.fib x).toFinset.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegrationByParts"]
+    m1["TraceTransfer"]
+    m2["Construction"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OneVariable.IntegrationByParts](IntegrationByParts.lean) · [OneVariable.TraceTransfer](TraceTransfer.lean) · [OneVariable.Construction](Construction.lean) · [OneVariable.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ReductionToGenericLine.lean | 1 | [OneVariable/Main](Main.lean) → [Assembly/ReductionToGenericLine](../ReductionToGenericLine.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

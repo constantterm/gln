@@ -16,17 +16,46 @@ One exit from this directory is [Tower](Tower.lean), imported by [CrossedProduct
 
 [Statements/Tower](Tower.lean) → [Towers/TowerFromParts](../Towers/TowerFromParts.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L12) at line 12
+## Statement of `levelSubgroup_add_le₂`
 
-~~~lean
-structure In : Prop where
-~~~
+In a related module on the import path, [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [VisiblePoints.lean](VisiblePoints.lean#L23) at line 23
+The conclusion is
 
-~~~lean
-structure In : Prop where
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₂ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["CongruentCosets"]
+    m2["TowerDefs"]
+    m3["Part02"]
+    m4["TowerFromParts"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Tower](Tower.lean) · [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean) · [Statements.TowerDefs](TowerDefs.lean) · [Notation.Part02](../Notation/Part02.lean) · [Towers.TowerFromParts](../Towers/TowerFromParts.lean) · [LevelTower.Statement](../../../HomologyCharacter/ClosedSurfaceGroups/LevelTower/Statement.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 4 | [Statements/Tower](Tower.lean) → [LevelTower/Statement](../../../HomologyCharacter/ClosedSurfaceGroups/LevelTower/Statement.lean) |
 | Stabilisers | 4 | [Statements/Tower](Tower.lean) → [Stabilisers/FormNormBound](../Stabilisers/FormNormBound.lean) |
 | Steps | 4 | [Statements/Tower](Tower.lean) → [Steps/DetectingSubgroup](../Steps/DetectingSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

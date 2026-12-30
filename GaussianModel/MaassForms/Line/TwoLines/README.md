@@ -16,11 +16,46 @@ One exit from this directory is [NoCommonFunction](NoCommonFunction.lean), impor
 
 [TwoLines/NoCommonFunction](NoCommonFunction.lean) → [TwoLines/NoCommonFunction](../../../SteinbergRankThree/Line/TwoLines/NoCommonFunction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NoCommonFunction.lean](NoCommonFunction.lean#L60) at line 60
+## Statement of `marksOn_union`
 
-~~~lean
-theorem Mixes.constant {σ : Scale} {E : Type} [NontriviallyNormedField E] [IsUltrametricDist E] [CharZero E] {F : Quadratic ℓ E} {𝒜 : Adic σ E k}
-~~~
+In a related module on the import path, [Values.Count](../Values/Count.lean#L30) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{MarksOn} \thinspace R \thinspace ( M \cup N ) \leftrightarrow \mathsf{MarksOn} \thinspace R \thinspace M \land \mathsf{MarksOn} \thinspace R \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem marksOn_union :
+    MarksOn R (M ∪ N) ↔ MarksOn R M ∧ MarksOn R N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Count"]
+    m1["MaassForms.Line.Two<br/>Lines.NoCommonFunction"]
+    m2["Main"]
+    m3["Constancy"]
+    m4["SteinbergRankThree.Line.<br/>TwoLines.NoCommonFunction"]
+    m5["Extension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Values.Count](../Values/Count.lean) · [TwoLines.NoCommonFunction](NoCommonFunction.lean) · [Frames.Main](../Frames/Main.lean) · [Interpolation.Constancy](../Interpolation/Constancy.lean) · [TwoLines.NoCommonFunction](../../../SteinbergRankThree/Line/TwoLines/NoCommonFunction.lean) · [Curve.Extension](../../Curve/Extension.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SteinbergRankThree | 1 | [TwoLines/NoCommonFunction](NoCommonFunction.lean) → [TwoLines/NoCommonFunction](../../../SteinbergRankThree/Line/TwoLines/NoCommonFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

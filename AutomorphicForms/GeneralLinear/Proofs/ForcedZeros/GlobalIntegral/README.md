@@ -16,17 +16,52 @@ One exit from this directory is [Choice](Choice.lean), imported by [GeneralLinea
 
 [GlobalIntegral/Choice](Choice.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Choice.lean](Choice.lean#L10) at line 10
+## Statement of `ht`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_up → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → SmoothVectors₃.SmoothVectorFamilyExistence → SmoothVectors₃.St_kf → RankinSelbergIntegra…
-~~~
+In this directory, [GlobalIntegral.AutomorphicVectors](AutomorphicVectors.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gauge.lean](Gauge.lean#L95) at line 95
+- $( \mathsf{hd} : d . \mathsf{Ok} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_up → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → SmoothVectors₃.AllRightTranslationProperties → RankinSelberg…
-~~~
+- $( i : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+d . t^{\prime} \thinspace ( \mathsf{Fin} . \mathsf{castLE} \thinspace d . h \thinspace i ) = d . X . \iota u \thinspace ( d . t \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht
+    (hd : d.Ok)
+    (i : Fin m) :
+    d.t' (Fin.castLE d.h i) = d.X.ιu (d.t i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankinSelberg<br/>GivenVectors"]
+    m1["AutomorphicVectors"]
+    m2["Support"]
+    m3["UnequalRankLemmas"]
+    m4["Choice"]
+    m5["LowerRank"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ForcedZeros.RankinSelbergGivenVectors](../../../ForcedZeros/RankinSelbergGivenVectors.lean) · [GlobalIntegral.AutomorphicVectors](AutomorphicVectors.lean) · [TestFunctions.Support](../../RankinSelbergIntegrals/TestFunctions/Support.lean) · [TestFunctions.UnequalRankLemmas](../../RankinSelbergIntegrals/TestFunctions/UnequalRankLemmas.lean) · [GlobalIntegral.Choice](Choice.lean) · [GlobalIntegral.LowerRank](LowerRank.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BlockFactorization | 1 | [GlobalIntegral/Factorization](Factorization.lean) → [BlockFactorization/MirabolicDecomposition](../BlockFactorization/MirabolicDecomposition.lean) |
 | Smoothing.lean | 1 | [GlobalIntegral/VectorLevel](VectorLevel.lean) → [ForcedZeros/Smoothing](../Smoothing.lean) |
 | VectorPreparation.lean | 1 | [GlobalIntegral/Factorization](Factorization.lean) → [ForcedZeros/VectorPreparation](../VectorPreparation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

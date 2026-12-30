@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [LangTheorem/Main](Main.lean) → [Shtukas/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L180) at line 180
+## Statement of `mem_nearPart`
 
-~~~lean
-theorem theoremE : LangTheoremOverIntegers W := by
-~~~
+In this directory, [LangTheorem.Basis](Basis.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L23) at line 23
+- $\lbrace y \rbrace$
 
-~~~lean
-structure Spans (T : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{nearPart} \thinspace \varphi \thinspace Y \thinspace g \thinspace n \thinspace T \leftrightarrow y \in \varphi . \mathsf{ball} \thinspace Y \thinspace T \land \varphi . \mathsf{proj} \thinspace n \thinspace ( \varphi . \mathsf{act} \thinspace g \thinspace y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_nearPart
+    {y} :
+    y ∈ nearPart φ Y g n T ↔ y ∈ φ.ball Y T ∧ φ.proj n (φ.act g y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vectors"]
+    m1["Basis"]
+    m2["LangTheorem.Main"]
+    m3["Shtukas.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LangTheorem.Vectors](Vectors.lean) · [LangTheorem.Basis](Basis.lean) · [LangTheorem.Main](Main.lean) · [Shtukas.Main](../Main.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FixedLattice | 1 | [LangTheorem/Defs](Defs.lean) → [FixedLattice/Defs](../FixedLattice/Defs.lean) |
 | Main.lean | 1 | [LangTheorem/Main](Main.lean) → [Shtukas/Main](../Main.lean) |
 | Statement | 1 | [LangTheorem/Defs](Defs.lean) → [Statement/LangTheorem](../Statement/LangTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

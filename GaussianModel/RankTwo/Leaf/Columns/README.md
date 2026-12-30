@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [FibreToQuadrics/
 
 [Columns/Main](Main.lean) → [Types/Main](../../Congruence/FibreToQuadrics/Types/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L200) at line 200
+## Statement of `exp_of_le`
 
-~~~lean
-theorem Sized.mean_exp {Y v} {L L' : K.Mod Unit} (y : T.Sized Y v fun _ => B) (d) (l : Lies Y.sitesᶜ L) (l' : Lies Y.sitesᶜ L') (w : L ≋ L') (r : ℝ) :
-~~~
+In this directory, [Columns.KernelSystems](KernelSystems.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NeighbourMixing.lean](NeighbourMixing.lean#L19) at line 19
+- $( l : L \le M )$
 
-~~~lean
-theorem eventually_mixed (e : 0 < ε) : ∀ᶠ p : RayPrime in cofinite, ∀ (𝒰 : Ultrafilter ℝ) (φ : Lattices.Lat → ℝ), (𝒰 : Filter ℝ) ≤ atTop → Measurable φ →
-~~~
+- $( g )$
+
+The conclusion is
+
+$$
+\mathsf{tubeExp} \thinspace P \thinspace A \thinspace L \thinspace M \thinspace g = \mathsf{tubeLen} \thinspace P \thinspace A \thinspace M \thinspace L \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_of_le
+    (l : L ≤ M)
+    (g) :
+    tubeExp P A L M g = tubeLen P A M L g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laplacian"]
+    m1["KernelSystems"]
+    m2["PointLengths"]
+    m3["RandomTubePoint"]
+    m4["GreenMean"]
+    m5["EventualRowBlocks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Columns.Laplacian](Laplacian.lean) · [Columns.KernelSystems](KernelSystems.lean) · [Columns.PointLengths](PointLengths.lean) · [Tube.RandomTubePoint](../Tube/RandomTubePoint.lean) · [Columns.GreenMean](GreenMean.lean) · [Block.EventualRowBlocks](../../Congruence/Rows/Block/EventualRowBlocks.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ColumnBlocks | 7 | [Columns/BlockChangeOfBasis](BlockChangeOfBasis.lean) → [ColumnBlocks/TubeLattices](../ColumnBlocks/TubeLattices.lean) |
 | Congruence | 6 | [Columns/Main](Main.lean) → [Types/Main](../../Congruence/FibreToQuadrics/Types/Main.lean) |
 | SecondReduction | 2 | [Columns/Defs](Defs.lean) → [SecondReduction/Defs](../../SecondReduction/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

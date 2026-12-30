@@ -16,17 +16,47 @@ One exit from this directory is [PointwiseOperators](PointwiseOperators.lean), i
 
 [GeneralisedEigenfunctions/PointwiseOperators](PointwiseOperators.lean) → [TwistedSpectralSide/SpectralLocalisation](../TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointwiseOperators.lean](PointwiseOperators.lean#L762) at line 762
+## Statement of `gu_mul_left_of_mem`
 
-~~~lean
-theorem pow_exp (B₀ B₁ : ℝ) {κ : ℝ} (hκ : 0 < κ) (h1 : 0 ≤ B₁) (m : ℕ) : ∃ M : ℝ, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → y ≤ B₀ + B₁ * x →
-~~~
+In this directory, [GeneralisedEigenfunctions.PeriodicExtension](PeriodicExtension.lean#L342) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L308) at line 308
+- $( u : H \to \mathsf{EuclideanSpace} \thinspace \mathbb{C} \thinspace ( \mathsf{Fin} \thinspace r ) )$
 
-~~~lean
-theorem plT (hμ : μ.IsHaarMeasure) (hB : Ker (UnitaryBaseChange.Wt.generalLinearCoefficientSystem (l.hw i)) B)
-~~~
+The conclusion is
+
+$$
+\forall \gamma \in \Gamma , \forall a , \mathsf{gu} \thinspace \Gamma \thinspace D \thinspace w \thinspace u \thinspace ( \gamma \cdot a ) = \mathsf{gu} \thinspace \Gamma \thinspace D \thinspace w \thinspace u \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gu_mul_left_of_mem
+    (u : H → EuclideanSpace ℂ (Fin r)) :
+    ∀ γ ∈ Γ, ∀ a, gu Γ D w u (γ * a) = gu Γ D w u a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PeriodicExtension"]
+    m1["WeightedKernels"]
+    m2["Involution"]
+    m3["Reduction"]
+    m4["TraceIdentity"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[GeneralisedEigenfunctions.PeriodicExtension](PeriodicExtension.lean) · [GeneralisedEigenfunctions.WeightedKernels](WeightedKernels.lean) · [GlobalCochains.Involution](../GlobalCochains/Involution.lean) · [GeneralisedEigenfunctions.Reduction](Reduction.lean) · [GlobalCochains.TraceIdentity](../GlobalCochains/TraceIdentity.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [GeneralisedEigenfunctions/PointwiseOperators](PointwiseOperators.lean) → [ComplexPlace/ExteriorContraction](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/ExteriorContraction.lean) |
 | Adeles | 1 | [GeneralisedEigenfunctions/PointwiseOperators](PointwiseOperators.lean) → [WeightedCovolume/HeightMoments](../../Adeles/WeightedCovolume/HeightMoments.lean) |
 | GlobalCochains | 1 | [GeneralisedEigenfunctions/PeriodicExtension](PeriodicExtension.lean) → [GlobalCochains/Involution](../GlobalCochains/Involution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [Basic](Basic.lean), imported by [Foundations/Ex
 
 [KoszulPair/Basic](Basic.lean) → [Examples/Magnus](../ResiduesAndForms/Foundations/Examples/Magnus.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L44) at line 44
+## Statement of `coprimeWeaklyRegularFree_holds`
 
-~~~lean
-theorem regularSequenceSatisfiable_holds : AbsoluteGrothendieck.regularSequenceSatisfiable := by
-~~~
+In this directory, [KoszulPair.Basic](Basic.lean#L37) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `coprimeWeaklyRegularFree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coprimeWeaklyRegularFree_holds :
+    AbsoluteGrothendieck.coprimeWeaklyRegularFree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraLatticeStatements"]
+    m1["Basic"]
+    m2["Magnus"]
+    m3["TatePolynomials"]
+    m4["Statements"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AbsoluteGrothendieckConjecture.AlgebraLatticeStatements](../AlgebraLatticeStatements.lean) · [KoszulPair.Basic](Basic.lean) · [Examples.Magnus](../ResiduesAndForms/Foundations/Examples/Magnus.lean) · [LatticeLemma.TatePolynomials](../PadicPeriodAnalysis/LatticeLemma/TatePolynomials.lean) · [Foundations.Statements](../ResiduesAndForms/Foundations/Statements.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ResiduesAndForms | 1 | [KoszulPair/Basic](Basic.lean) → [Examples/Magnus](../ResiduesAndForms/Foundations/Examples/Magnus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

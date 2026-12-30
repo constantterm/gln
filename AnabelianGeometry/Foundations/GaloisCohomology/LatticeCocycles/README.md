@@ -16,17 +16,46 @@ One exit from this directory is [StableLattice](StableLattice.lean), imported by
 
 [LatticeCocycles/StableLattice](StableLattice.lean) → [FrobeniusTrace/Part01](../../TraceFormula/FrobeniusTrace/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableLattice.lean](StableLattice.lean#L15) at line 15
+## Statement of `cocycleComparisonOnto_holds`
 
-~~~lean
-theorem existsStableLattice_holds : PadicSections.G.AffineCurveCorrespondences.ExistsStableLattice := by
-~~~
+In this directory, [LatticeCocycles.Surjectivity](Surjectivity.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [StableLatticeStatement.lean](StableLatticeStatement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `AffineCurveCorrespondences`, $\mathbf{N2}$ denotes `CocycleComparisonOnto`.
 
-~~~lean
-def ExistsStableLattice : Prop := ∀ (l : ℕ) [Fact l.Prime] (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
-~~~
+The conclusion is
+
+$$
+G . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cocycleComparisonOnto_holds :
+    G.AffineCurveCorrespondences.CocycleComparisonOnto
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricCocycle"]
+    m1["Surjectivity"]
+    m2["Main"]
+    m3["AdicModules"]
+    m4["ComparisonStatement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeCocycles.GeometricCocycle](GeometricCocycle.lean) · [LatticeCocycles.Surjectivity](Surjectivity.lean) · [ContinuousCocycles.Main](../ContinuousCocycles/Main.lean) · [FreeProLCocycles.AdicModules](../FreeProLCocycles/AdicModules.lean) · [FrobeniusTrace.ComparisonStatement](../../TraceFormula/FrobeniusTrace/ComparisonStatement.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 3 | [LatticeCocycles/StableLattice](StableLattice.lean) → [FrobeniusTrace/Part01](../../TraceFormula/FrobeniusTrace/Part01.lean) |
 | EtaleCohomology | 1 | [LatticeCocycles/StableLatticeStatement](StableLatticeStatement.lean) → [LefschetzTrace/GeometricElements](../../EtaleCohomology/LefschetzTrace/GeometricElements.lean) |
 | GaloisRepresentations | 1 | [LatticeCocycles/StableLattice](StableLattice.lean) → [VirtualRepresentations/StableLattice](../../GaloisRepresentations/VirtualRepresentations/StableLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

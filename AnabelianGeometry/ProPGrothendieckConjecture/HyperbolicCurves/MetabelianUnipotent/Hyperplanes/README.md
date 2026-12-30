@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [Hyperplanes/Main](Main.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `homForm_basis_eq_zero_iff`
 
-~~~lean
-theorem scalarOnFormsGeneral_of_existsOtherParameter (kt : ProPGrothendieck.HyperbolicCurves.NonhyperellipticGenusSixCondition) (d2p : ProPGrothendieck.HyperbolicCurves.D2') (g3 : ProPGrothendieck.Hyper…
-~~~
+In this directory, [Hyperplanes.ScalarOnForms](ScalarOnForms.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOne.lean](DegreeOne.lean#L140) at line 140
+- $( a )$
 
-~~~lean
-theorem formKernel_preserved_degree_one (w : ∀ l, A.HasWeight₂ ⊤ 1 l → A.bz 1 (ξ l) = 0) (hk : A.PreservesOrthogonalVanishing x ξ) {l} (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) (o : A.bz 1 …
-~~~
+The conclusion is
+
+$$
+A . \mathsf{bz} \thinspace 1 \thinspace ( E \thinspace a ) = 0 \leftrightarrow \forall i , a \thinspace ( . \mathsf{inr} \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homForm_basis_eq_zero_iff
+    (a) :
+    A.bz 1 (E a) = 0 ↔ ∀ i, a (.inr i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRepresentations"]
+    m1["ScalarOnForms"]
+    m2["TwistedCanonical"]
+    m3["ThreePoints"]
+    m4["DegreeOne"]
+    m5["Degrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Propositions.SmallRepresentations](../Propositions/SmallRepresentations.lean) · [Hyperplanes.ScalarOnForms](ScalarOnForms.lean) · [Forms.TwistedCanonical](../Forms/TwistedCanonical.lean) · [Assembly.ThreePoints](../../Assembly/ThreePoints.lean) · [Hyperplanes.DegreeOne](DegreeOne.lean) · [Hyperplanes.Degrees](Degrees.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Hyperplanes/Main](Main.lean) → [Assembly/Part05](../../Assembly/Part05.lean) |
 | OpenCurves | 1 | [Hyperplanes/DegreeOne](DegreeOne.lean) → [OpenCurves/LineLemmas](../OpenCurves/LineLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

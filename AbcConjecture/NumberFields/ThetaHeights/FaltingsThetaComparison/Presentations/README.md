@@ -16,17 +16,53 @@ One exit from this directory is [InjectiveEven](InjectiveEven.lean), imported by
 
 [Presentations/InjectiveEven](InjectiveEven.lean) → [ThetaMap/InjectiveLevelTwo](../../ThetaMap/InjectiveLevelTwo.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InjectiveEven.lean](InjectiveEven.lean#L10) at line 10
+## Statement of `det_borderedMatrix`
 
-~~~lean
-def ThetaMapInjectiveTwo : Prop :=
-~~~
+In this directory, [Presentations.JacobianSingleValued](JacobianSingleValued.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugate.lean](Conjugate.lean#L17) at line 17
+- $( a : \mathbb{C} )$
 
-~~~lean
-def levelCyclotomicField (M : ℕ) : Subfield ℂ :=
-~~~
+- $( v : \mathsf{Fin} \thinspace g \to \mathbb{C} )$
+
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{borderedMatrix} \thinspace a \thinspace v \thinspace A ) . \mathsf{det} = A . \mathsf{det} \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma det_borderedMatrix
+    (a : ℂ)
+    (v : Fin g → ℂ)
+    (A : Matrix (Fin g) (Fin g) ℂ) :
+    (borderedMatrix a v A).det = A.det * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareMultiplier"]
+    m1["JacobianSingleValued"]
+    m2["Analytic"]
+    m3["ThetaQuasiPeriodic"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Presentations.SquareMultiplier](SquareMultiplier.lean) · [Presentations.JacobianSingleValued](JacobianSingleValued.lean) · [ArchimedeanNorm.Analytic](../ArchimedeanNorm/Analytic.lean) · [SmoothThetaFamily.ThetaQuasiPeriodic](../../SmoothThetaFamily/ThetaQuasiPeriodic.lean) · [Presentations.Main](Main.lean)
 
 ## Files here
 
@@ -92,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EffectiveFaltingsHeight | 3 | [Presentations/ProportionalThetaConstants](ProportionalThetaConstants.lean) → [Levels/Conjugate](../../EffectiveFaltingsHeight/Levels/Conjugate.lean) |
 | ConjugateBiconeZero.lean | 1 | [Presentations/Conjugate](Conjugate.lean) → [FaltingsThetaComparison/ConjugateBiconeZero](../ConjugateBiconeZero.lean) |
 | ConjugateFibrePoint.lean | 1 | [Presentations/Conjugate](Conjugate.lean) → [FaltingsThetaComparison/ConjugateFibrePoint](../ConjugateFibrePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Galo
 
 [Chart/Main](Main.lean) → [GaloisCovers/Theorems](../GaloisCovers/Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `exists_factor`
 
-~~~lean
-theorem Rules.nonempty_chart (R : Rules α κ) (radon : ∀ {C}, IsCompact C → 1 ∉ C → κ C < ⊤) (nontrivial : κ {1}ᶜ ≠ 0) (h : IsClasses C) :
-~~~
+In this directory, [Chart.ParameterExpansion](ParameterExpansion.lean#L173) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFunctional.lean](LinearFunctional.lean#L77) at line 77
+- $( k : S . \mathsf{Hom} \thinspace \Psi )$
 
-~~~lean
-theorem exists_dense (h : 1 ≤ Rk X Y) : ∃ π : M →ₗ[kᵐᵒᵖ] k, Y ≤ π.ker ∧ Rk ⊤ (X.map π) = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists r , \forall v \in S . M , \Psi \thinspace v = r \cdot \Phi \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_factor
+    (k : S.Hom Ψ) :
+    ∃ r, ∀ v ∈ S.M, Ψ v = r * Φ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Parameter"]
+    m1["ParameterExpansion"]
+    m2["TameLimits"]
+    m3["EntireAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Chart.Parameter](Parameter.lean) · [Chart.ParameterExpansion](ParameterExpansion.lean) · [Chart.TameLimits](TameLimits.lean) · [Chart.EntireAction](EntireAction.lean)
 
 ## Subdirectories
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormsAsCovers | 3 | [Chart/LinearFunctional](LinearFunctional.lean) → [Model/Hull](../../../FormsAsCovers/MainTheorem/Model/Hull.lean) |
 | GaloisCovers | 1 | [Chart/Main](Main.lean) → [GaloisCovers/Theorems](../GaloisCovers/Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

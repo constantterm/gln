@@ -16,17 +16,60 @@ One exit from this directory is [Bounded](Bounded.lean), imported by [Gaussian/D
 
 [Convex/Bounded](Bounded.lean) → [Degree/Convexity](../../GaussianModel/AbcAndZeta/Model/Gaussian/Degree/Convexity.lean) → … 9 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Bounded.lean](Bounded.lean#L7) at line 7
+## Statement of `Seminorm.exists_nearly_straight_paths`
 
-~~~lean
-theorem ConvexOn.apply_add_eq_of_le_on_line (hf : ConvexOn ℝ Set.univ f) {v : E} {M c : ℝ}
-~~~
+In this directory, [Convex.SecondOrder](SecondOrder.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondOrder.lean](SecondOrder.lean#L76) at line 76
+- $( \nu : \mathsf{Seminorm} \thinspace \mathbb{R} \thinspace ( \mathbb{R} \times \mathbb{R} ) )$
 
-~~~lean
-theorem Seminorm.exists_nearly_straight_paths (ν : Seminorm ℝ (ℝ × ℝ)) (v : ℝ × ℝ)
-~~~
+- $( v : \mathbb{R} \times \mathbb{R} )$
+
+- $\lbrace X : \mathsf{Set} \thinspace ( \mathbb{R} \times \mathbb{R} ) \rbrace$
+
+- $( \mathsf{hX} : X . \mathsf{Finite} )$
+
+- $\lbrace \eta : \mathbb{R} \rbrace$
+
+- $( \mathsf{pos} : 0 \lt \eta )$
+
+The conclusion is
+
+$$
+\exists e \thinspace e^{\prime} , \forall x \in X , \nu \thinspace ( x - e ) + \nu \thinspace v + \nu \thinspace ( e^{\prime} - ( x + v ) ) \le \nu \thinspace ( e^{\prime} - e ) + \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Seminorm.exists_nearly_straight_paths
+    (ν : Seminorm ℝ (ℝ × ℝ))
+    (v : ℝ × ℝ)
+    {X : Set (ℝ × ℝ)}
+    (hX : X.Finite)
+    {η : ℝ}
+    (pos : 0 < η) :
+    ∃ e e', ∀ x ∈ X, ν (x - e) + ν v + ν (e' - (x + v)) ≤ ν (e' - e) + η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["SecondOrder"]
+    m2["Segments"]
+    m3["Minimal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [Convex.SecondOrder](SecondOrder.lean) · [ValuedPoints.Segments](../../GaussianModel/AbcAndZeta/Model/Geodesic/ValuedPoints/Segments.lean) · [NormedPlane.Minimal](../../GaussianModel/AbcAndZeta/Model/Geodesic/NormedPlane/Minimal.lean)
 
 ## Files here
 
@@ -52,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianModel | 5 | [Convex/Bounded](Bounded.lean) → [Degree/Convexity](../../GaussianModel/AbcAndZeta/Model/Gaussian/Degree/Convexity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

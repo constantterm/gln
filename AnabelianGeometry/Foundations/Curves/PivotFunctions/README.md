@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Di
 
 [PivotFunctions/Main](Main.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `disc_on`
 
-~~~lean
-theorem pivotIsLeadingPivot_holds (h0 : L0) (h1 : M1) (h2 : M2) (h3 : M3) (hCe : DiscOrdersSumDegree) : PivotIsLeadingPivot :=
-~~~
+In this directory, [PivotFunctions.CongruentToOne](CongruentToOne.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleClearing.lean](PoleClearing.lean#L12) at line 12
+- $( X : \mathbf{N1} \thinspace M \thinspace k \thinspace \tau \thinspace r )$
 
-~~~lean
-theorem clearPolesInDiscs_isAwayFromConstantTerms (h0 : L0) (h1 : M1) (h2 : M2) : ClearPolesInDiscs := by
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+Here $\mathbf{N1}$ denotes `DiscExpansionDatum`.
+
+The conclusion is
+
+$$
+\exists j , ( X . w \thinspace j ) . 1 = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem disc_on
+    (X : DiscExpansionDatum M k τ r)
+    (i : Fin M.n) :
+    ∃ j, (X.w j).1 = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientBound"]
+    m1["CongruentToOne"]
+    m2["Reduction"]
+    m3["BasicProperties"]
+    m4["PoleClearing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PivotFunctions.CoefficientBound](CoefficientBound.lean) · [PivotFunctions.CongruentToOne](CongruentToOne.lean) · [PivotFunctions.Reduction](Reduction.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [PivotFunctions.PoleClearing](PoleClearing.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RigidGeometry | 1 | [PivotFunctions/Main](Main.lean) → [DiscExpansion/Main](../../RigidGeometry/DiscExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

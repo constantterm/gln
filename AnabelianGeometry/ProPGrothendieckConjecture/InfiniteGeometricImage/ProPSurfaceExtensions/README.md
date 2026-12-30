@@ -16,17 +16,56 @@ One exit from this directory is [OpenCentralizer](OpenCentralizer.lean), importe
 
 [ProPSurfaceExtensions/OpenCentralizer](OpenCentralizer.lean) → [Steps/Part10](../FiniteOrbits/Steps/Part10.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenCentralizer.lean](OpenCentralizer.lean#L59) at line 59
+## Statement of `dmA.dv`
 
-~~~lean
-theorem eq_one_of_isOpen_centralizer (i : Function.Injective j) (n : j.range.Normal) (f : centralizer (j.range : Set B) = ⊥) {e : B} (h : IsOpen (centralizer {e} : Set B)) : e = 1 := by
-~~~
+In this directory, [ProPSurfaceExtensions.Main](Main.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( h : \mathsf{dmA} \thinspace V \thinspace l )$
 
-~~~lean
-def H2 (p : ℕ) (F : Type) [Group F] [TopologicalSpace F] : Prop := ∀ c : F → F → ZMod p, Z2 1 c → ∃ u, IsCoboundaryOn ⊤ 1 c u
-~~~
+- $\lbrace g \thinspace y \rbrace$
+
+- $( a : g \in V )$
+
+- $( b : y \in V )$
+
+The conclusion is
+
+$$
+l \thinspace ( g \cdot y^{-1} ) = l \thinspace g - l \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dmA.dv
+    (h : dmA V l)
+    {g y}
+    (a : g ∈ V)
+    (b : y ∈ V) :
+    l (g * y⁻¹) = l g - l y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCentralizer"]
+    m1["Main"]
+    m2["MemLp"]
+    m3["NormVanishing"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProPSurfaceExtensions.OpenCentralizer](OpenCentralizer.lean) · [ProPSurfaceExtensions.Main](Main.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [FreeProPQuotients.NormVanishing](../FreeProPQuotients/NormVanishing.lean) · [ProPSurfaceExtensions.Assembly](Assembly.lean)
 
 ## Subdirectories
 
@@ -77,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineAction | 3 | [ProPSurfaceExtensions/Assembly](Assembly.lean) → [UniversalNorms/Nondegeneracy](../AffineAction/UniversalNorms/Nondegeneracy.lean) |
 | UnramifiedExtensions | 3 | [ProPSurfaceExtensions/OpenCentralizer](OpenCentralizer.lean) → [Steps/Part12](../UnramifiedExtensions/Steps/Part12.lean) |
 | FiniteOrbits | 2 | [ProPSurfaceExtensions/OpenCentralizer](OpenCentralizer.lean) → [Steps/Part10](../FiniteOrbits/Steps/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [ChartAtPlace](ChartAtPlace.lean), imported by [
 
 [RelativeDiscriminant/ChartAtPlace](ChartAtPlace.lean) → [AlgebraicPoints/FrameDeterminantBound](../AlgebraicPoints/FrameDeterminantBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ChartAtPlace.lean](ChartAtPlace.lean#L161) at line 161
+## Statement of `le_and_mul_lt_of_polyDominating`
 
-~~~lean
-theorem finite_legal (s' W : ℕ) : {κ : Chart σ s s' r | κ.Legal W}.Finite :=
-~~~
+In this directory, [RelativeDiscriminant.ZeroDimensionalHeight](ZeroDimensionalHeight.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L46) at line 46
+- $\lbrace b : \mathbb{N} \rbrace$
 
-~~~lean
-theorem abcRelative : AbcRelative := relative.2
-~~~
+- $\lbrace G : \mathbb{N} \to \mathbb{N} \rbrace$
+
+- $( \mathsf{hG} : \mathbf{N1} \thinspace b \thinspace G )$
+
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IsMonotoneDominating`.
+
+The conclusion is
+
+$$
+n \le G \thinspace n \land b \cdot ( n + 1 ) \lt G \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_and_mul_lt_of_polyDominating
+    {b : ℕ}
+    {G : ℕ → ℕ}
+    (hG : IsMonotoneDominating b G)
+    (n : ℕ) :
+    n ≤ G n ∧ b * (n + 1) < G n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["ZeroDimensionalHeight"]
+    m2["PolynomialSize"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RelativeDiscriminant.Descent](Descent.lean) · [RelativeDiscriminant.ZeroDimensionalHeight](ZeroDimensionalHeight.lean) · [Polynomials.PolynomialSize](../Vojta/Effective/Polynomials/PolynomialSize.lean) · [RelativeDiscriminant.Main](Main.lean)
 
 ## Subdirectories
 
@@ -101,5 +140,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeightInequalities | 9 | [RelativeDiscriminant/Symbols](Symbols.lean) → [Relative/ArcRoots](../HeightInequalities/Relative/ArcRoots.lean) |
 | AlgebraicPoints | 3 | [RelativeDiscriminant/ChartAtPlace](ChartAtPlace.lean) → [AlgebraicPoints/FrameDeterminantBound](../AlgebraicPoints/FrameDeterminantBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

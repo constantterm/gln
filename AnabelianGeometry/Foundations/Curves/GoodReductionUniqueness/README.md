@@ -16,17 +16,57 @@ One exit from this directory is [ReductionOfPlaces](ReductionOfPlaces.lean), imp
 
 [GoodReductionUniqueness/ReductionOfPlaces](ReductionOfPlaces.lean) → [TowerReductionResidue/ReducedPlaceSet](../../FundamentalGroups/TowerReductionResidue/ReducedPlaceSet.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionOfPlaces.lean](ReductionOfPlaces.lean#L102) at line 102
+## Statement of `isClosedEquicharValuedField_iff_closedRankOne`
 
-~~~lean
-theorem redAt_iff_of_red_eq {A F L : Type} [Field A] [Field F] [Algebra A F] [Field L]
-~~~
+In a related module on the import path, [GoodReduction.ClosedRankOne](../GoodReduction/ClosedRankOne.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Decomposition.lean](Decomposition.lean#L36) at line 36
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem goodRed_common_decomposition {k A F L : Type} [Field k] [Field A] [Algebra k A] [Field F] [Algebra A F]
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $\lbrace O : \mathbf{N1} \thinspace E \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `IsClosedEquicharRankOneValuedField`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace E \thinspace O \leftrightarrow \mathsf{ClosedRk1G} \thinspace E \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isClosedEquicharValuedField_iff_closedRankOne
+    {E : Type}
+    [Field E]
+    {O : ValuationSubring E} :
+    IsClosedEquicharRankOneValuedField E O ↔ ClosedRk1G E O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedRankOne"]
+    m1["BaseDatum"]
+    m2["ReductionOfPlaces"]
+    m3["Decomposition"]
+    m4["PlaceReductionStatements"]
+    m5["ReducedPlaceSet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[GoodReduction.ClosedRankOne](../GoodReduction/ClosedRankOne.lean) · [TowerReduction.BaseDatum](../../FundamentalGroups/TowerReduction/BaseDatum.lean) · [GoodReductionUniqueness.ReductionOfPlaces](ReductionOfPlaces.lean) · [GoodReductionUniqueness.Decomposition](Decomposition.lean) · [GoodReduction.PlaceReductionStatements](../../CurvesGoodReduction/GoodReduction/PlaceReductionStatements.lean) · [TowerReductionResidue.ReducedPlaceSet](../../FundamentalGroups/TowerReductionResidue/ReducedPlaceSet.lean)
 
 ## Files here
 
@@ -54,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [GoodReductionUniqueness/ReductionOfPlaces](ReductionOfPlaces.lean) → [TowerReduction/BaseDatum](../../FundamentalGroups/TowerReduction/BaseDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

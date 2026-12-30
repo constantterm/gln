@@ -16,17 +16,47 @@ One exit from this directory is [Statements/ProfiniteGroups](Statements/Profinit
 
 [Statements/ProfiniteGroups](Statements/ProfiniteGroups.lean) → [Layers/FundamentalGroupComparison](../../ReciprocityLaw/Layers/FundamentalGroupComparison.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statements/ProfiniteGroups.lean](Statements/ProfiniteGroups.lean#L6) at line 6
+## Statement of `galoisSign_ker`
 
-~~~lean
-class Pf (P : Type) [Group P] [TopologicalSpace P] : Prop extends IsTopologicalGroup P, CompactSpace P, TotallyDisconnectedSpace P
-~~~
+In this subtree, [PadicLogarithm.Part04](PadicLogarithm/Part04.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measures/PadicContinuity.lean](Measures/PadicContinuity.lean#L77) at line 77
+- $( \sigma : \mathsf{MulAut} \thinspace P )$
 
-~~~lean
-theorem continuous_of_isLocallyConstant_toZModPow₂ {X : Type*} [TopologicalSpace X] (f : X → ℤ_[p]) (h : ∀ k, IsLocallyConstant fun x => PadicInt.toZModPow k (f x)) :
-~~~
+The conclusion is
+
+$$
+A . \mathsf{ex} \thinspace ( \sigma \thinspace A . \mathsf{cm} ) = 1 \land A . \mathsf{ey} \thinspace ( \sigma \thinspace A . \mathsf{cm} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisSign_ker
+    (σ : MulAut P) :
+    A.ex (σ A.cm) = 1 ∧ A.ey (σ A.cm) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicContinuity"]
+    m1["Part04"]
+    m2["Statements.<br/>PadicLogarithm"]
+    m3["Part05"]
+    m4["Assembly.PadicLogarithm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Measures.PadicContinuity](Measures/PadicContinuity.lean) · [PadicLogarithm.Part04](PadicLogarithm/Part04.lean) · [Statements.PadicLogarithm](Statements/PadicLogarithm.lean) · [Cocycles.Part05](Cocycles/Part05.lean) · [Assembly.PadicLogarithm](Assembly/PadicLogarithm.lean)
 
 ## Subdirectories
 
@@ -64,5 +94,3 @@ theorem continuous_of_isLocallyConstant_toZModPow₂ {X : Type*} [TopologicalSpa
 | RestrictedRamification | 19 | [Measures/PadicContinuity](Measures/PadicContinuity.lean) → [KummerCharacters/RankOneCharacters](../RestrictedRamification/KummerCharacters/RankOneCharacters.lean) |
 | FourPuncturedLine | 8 | [MeasureProducts/Part01](MeasureProducts/Part01.lean) → [FourPuncturedLine/KummerRoots](../FourPuncturedLine/KummerRoots.lean) |
 | InfiniteGeometricImage | 8 | [Assembly/PadicLogarithm](Assembly/PadicLogarithm.lean) → [CharacterVarieties/LogarithmOfProduct](../InfiniteGeometricImage/CharacterVarieties/LogarithmOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

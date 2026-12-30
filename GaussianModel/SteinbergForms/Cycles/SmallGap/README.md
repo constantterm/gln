@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Cycles/BundleApp
 
 [SmallGap/Main](Main.lean) → [BundleApproximation/Main](../BundleApproximation/Main.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L209) at line 209
+## Statement of `mem_ker`
 
-~~~lean
-theorem exists_serves [IsRich Ω] [S.Smooth] {𝒰} (X : F.Power 𝒰) (free : (𝒰 : Filter ℕ) ≤ atTop) :
-~~~
+In this directory, [SmallGap.LineBundleSections](LineBundleSections.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowFrameExactness.lean](NarrowFrameExactness.lean#L271) at line 271
+- $\lbrace N : \mathsf{Lin} \rbrace$
 
-~~~lean
-theorem Complex.Valid.isExact_of_narrow (y : Y.Valid F U) (u : U.Countable) (q : IsPath F v ∅ p) (sub : sitesOf p ⊆ U)
-~~~
+- $\lbrace f : N . \mathsf{Map} \thinspace a \thinspace b \rbrace$
+
+- $\lbrace v \rbrace$
+
+The conclusion is
+
+$$
+v \in f . \mathsf{ker} \leftrightarrow f \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ker
+    {N : Lin}
+    {f : N.Map a b}
+    {v} :
+    v ∈ f.ker ↔ f v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorMatrices"]
+    m1["LineBundleSections"]
+    m2["Cone"]
+    m3["FormAxioms"]
+    m4["TwistedSplitQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LineBundles.OperatorMatrices](../LineBundles/OperatorMatrices.lean) · [SmallGap.LineBundleSections](LineBundleSections.lean) · [BundleApproximation.Cone](../BundleApproximation/Cone.lean) · [Rounding.FormAxioms](../Rounding/FormAxioms.lean) · [SmallGap.TwistedSplitQuotients](TwistedSplitQuotients.lean)
 
 ## Files here
 
@@ -74,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BundleApproximation | 2 | [SmallGap/Main](Main.lean) → [BundleApproximation/Main](../BundleApproximation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

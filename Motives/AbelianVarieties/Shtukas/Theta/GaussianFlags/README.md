@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Theta/Ma
 
 [GaussianFlags/Main](Main.lean) → [Theta/Main](../Main.lean) → … 5 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `hasLaw_iff`
 
-~~~lean
-instance steps [HeightAverageLaws] (W : HeightedPlaceSystem) : Steps W where
-~~~
+In this directory, [GaussianFlags.Basic](Basic.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [CoefficientBox.lean](CoefficientBox.lean#L132) at line 132
+The conclusion is
 
-~~~lean
-theorem actEquiv_congr {i} {B B' : GL ι ℤ_[ℓ]} (h : padicMatrixToZModPow (Y.n i) B.val = padicMatrixToZModPow (Y.n i) B'.val) :
-~~~
+$$
+\mathsf{HasLaw} \thinspace W \thinspace y \thinspace \sigma \leftrightarrow \mathsf{Gaussian} \thinspace y \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasLaw_iff :
+    HasLaw W y σ ↔ Gaussian y σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianSequences"]
+    m1["Basic"]
+    m2["CoefficientBox"]
+    m3["Average"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussianFlags.GaussianSequences](GaussianSequences.lean) · [GaussianFlags.Basic](Basic.lean) · [GaussianFlags.CoefficientBox](CoefficientBox.lean) · [GaussianFlags.Average](Average.lean)
 
 ## Files here
 
@@ -60,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [GaussianFlags/Main](Main.lean) → [Theta/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Norm](Norm.lean), imported by [AllJets/Generato
 
 [InductionSteps/Norm](Norm.lean) → [Generators/LevelBound](../../AllJets/Generators/LevelBound.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Norm.lean](Norm.lean#L12) at line 12
+## Statement of `st_M_comm`
 
-~~~lean
-theorem st_nrm (hNU : CompletedGroupAlgebraCoordinates p) : FunctionNormBound p := by
-~~~
+In this directory, [InductionSteps.LevelSubgroup](LevelSubgroup.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L7) at line 7
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem augmentationQuotientBound_holds (p : ℕ) [Fact p.Prime] : AugmentationQuotientBound p := by
-~~~
+- $( k : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `st_M`.
+
+The conclusion is
+
+$$
+\forall u \in V , \forall v \in V , u \cdot v \cdot u^{-1} \cdot v^{-1} \in \mathbf{N1} \thinspace p \thinspace V \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_M_comm
+    (V : Subgroup F)
+    (k : ℕ) :
+    ∀ u ∈ V, ∀ v ∈ V, u * v * u⁻¹ * v⁻¹ ∈ st_M p V k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateSpan"]
+    m1["LevelSubgroup"]
+    m2["DivisibilitySubgroup"]
+    m3["Polynomial<br/>DifferenceStatements"]
+    m4["Norm"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MagnusExpansion.CoordinateSpan](../../SenOperatorBound/MagnusExpansion/CoordinateSpan.lean) · [InductionSteps.LevelSubgroup](LevelSubgroup.lean) · [NormBounds.DivisibilitySubgroup](../../SenOperatorOnFunctions/NormBounds/DivisibilitySubgroup.lean) · [FirstOrderJets.PolynomialDifferenceStatements](../PolynomialDifferenceStatements.lean) · [InductionSteps.Norm](Norm.lean) · [AllJets.Defs](../../AllJets/Defs.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllJets | 3 | [InductionSteps/Norm](Norm.lean) → [Generators/LevelBound](../../AllJets/Generators/LevelBound.lean) |
 | AtEveryPrime | 2 | [InductionSteps/Bound](Bound.lean) → [InductionSteps/Bound](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/FirstOrderJets/InductionSteps/Bound.lean) |
 | InnerNilpotentPart | 1 | [InductionSteps/Bound](Bound.lean) → [Transfer/NormBound](../../InnerNilpotentPart/Transfer/NormBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

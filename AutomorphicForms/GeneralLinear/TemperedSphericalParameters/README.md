@@ -16,11 +16,58 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [TemperedSphericalParameters/Statement](Statement.lean) → [TemperedSphericalParameters/SphericalTemperedness](../Proofs/TemperedSphericalParameters/SphericalTemperedness.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L12) at line 12
+## Statement of `zero`
 
-~~~lean
-def St_int : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (ν : Measure (GL (Fin n) 𝕜)) (c : GL (Fin n) 𝕜 → ℂ) (σ R : ℝ), IsBiInvariantHaarMeasure ν → Continuous c → 0 < σ → (∀ z x, ‖c (blockScalarDiagonal n …
-~~~
+In a related module on the import path, [TemperedSphericalParameters.SphericalTemperedness](../Proofs/TemperedSphericalParameters/SphericalTemperedness.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( l \thinspace l^{\prime} : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h : \forall z \in l , 0 \le z . \mathsf{re} )$
+
+- $( h^{\prime} : \forall z \in l^{\prime} , 0 \le z . \mathsf{re} )$
+
+- $( e : ( l + l^{\prime} ) . \mathsf{sum} . \mathsf{re} = 0 )$
+
+The conclusion is
+
+$$
+\forall z \in l , z . \mathsf{re} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero
+    (l l' : Multiset ℂ)
+    (h : ∀ z ∈ l, 0 ≤ z.re)
+    (h' : ∀ z ∈ l', 0 ≤ z.re)
+    (e : (l + l').sum.re = 0) :
+    ∀ z ∈ l, z.re = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TemperedSpherical<br/>Parameters.Statement"]
+    m1["SphericalTemperedness"]
+    m2["ExactTransfers.Statement"]
+    m3["ArchimedeanLocal"]
+    m4["SphericalTempered<br/>Parameters"]
+    m5["ClassVectors"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TemperedSphericalParameters.Statement](Statement.lean) · [TemperedSphericalParameters.SphericalTemperedness](../Proofs/TemperedSphericalParameters/SphericalTemperedness.lean) · [ExactTransfers.Statement](../ExactTransfers/Statement.lean) · [SphericalVectors.ArchimedeanLocal](../SphericalVectors/ArchimedeanLocal.lean) · [Background.SphericalTemperedParameters](../Background/SphericalTemperedParameters.lean) · [Global.ClassVectors](../Proofs/TemperedSphericalParameters/Global/ClassVectors.lean)
 
 ## Files here
 
@@ -48,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 5 | [TemperedSphericalParameters/Statement](Statement.lean) → [TemperedSphericalParameters/SphericalTemperedness](../Proofs/TemperedSphericalParameters/SphericalTemperedness.lean) |
 | EveryPlace | 1 | [TemperedSphericalParameters/Statement](Statement.lean) → [EveryPlace/UnramifiedToEveryPlaceReduction](../EveryPlace/UnramifiedToEveryPlaceReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

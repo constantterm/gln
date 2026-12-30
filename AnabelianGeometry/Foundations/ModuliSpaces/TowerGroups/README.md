@@ -16,17 +16,50 @@ One exit from this directory is [ConstantField](ConstantField.lean), imported by
 
 [TowerGroups/ConstantField](ConstantField.lean) → [CocycleTrace/Corestriction](../../TraceFormula/CocycleTrace/Corestriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantField.lean](ConstantField.lean#L12) at line 12
+## Statement of `valuation_lt_one_iff_eq_zero_or_mem_inv_notMem`
 
-~~~lean
-theorem openSubgroupActsOnConstants_holds : OpenSubgroupActsOnConstants := by
-~~~
+In this directory, [TowerGroups.ConstantSubfield](ConstantSubfield.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantSubfield.lean](ConstantSubfield.lean#L168) at line 168
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem mem_constants_of_mem_constantField [Fact p.Prime] [CharP (HE.Cl K) p] {x : HE.Cl K} (hx : x ∈ kF (K := K) p) :
-~~~
+- $( x : \mathsf{HE} . \mathsf{Cl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor ( x \in w \land x^{-1} \notin w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_mem_inv_notMem
+    (w : ValuationSubring (HE.Cl K))
+    (x : HE.Cl K) :
+    w.valuation x < 1 ↔ x = 0 ∨ (x ∈ w ∧ x⁻¹ ∉ w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairStatements"]
+    m1["ConstantSubfield"]
+    m2["GeometricSubgroup"]
+    m3["LargestPole"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerGroups.PairStatements](PairStatements.lean) · [TowerGroups.ConstantSubfield](ConstantSubfield.lean) · [ConstantCusps.GeometricSubgroup](../../FundamentalGroups/ConstantCusps/GeometricSubgroup.lean) · [TestFunctions.LargestPole](../../EtaleCohomology/TestFunctions/LargestPole.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitsOfCurves | 2 | [TowerGroups/LevelQuotient](LevelQuotient.lean) → [LimitsOfCurves/FamilyMembers](../LimitsOfCurves/FamilyMembers.lean) |
 | AdditionalMarkings | 1 | [TowerGroups/LevelQuotient](LevelQuotient.lean) → [AdditionalMarkings/Statements](../AdditionalMarkings/Statements.lean) |
 | EtaleCohomology | 1 | [TowerGroups/ConstantSubfield](ConstantSubfield.lean) → [TestFunctions/LargestPole](../../EtaleCohomology/TestFunctions/LargestPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

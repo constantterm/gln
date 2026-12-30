@@ -16,17 +16,55 @@ One exit from this directory is [ModelLemmas](ModelLemmas.lean), imported by [Un
 
 [PrincipalTorus/ModelLemmas](ModelLemmas.lean) → [Markings/EighthPower](../../UniformBounds/Markings/EighthPower.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ModelLemmas.lean](ModelLemmas.lean#L16) at line 16
+## Statement of `vec_four_eq_mul_vq`
 
-~~~lean
-theorem PrincipalTorusUnderPower.law (z : PrincipalTorusUnderPower X π W φ l) :
-~~~
+In this directory, [PrincipalTorus.Periods](Periods.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EighthPower.lean](EighthPower.lean#L132) at line 132
+- $( h : \mathbf{N1} \thinspace e \thinspace \Omega \thinspace c \thinspace \varepsilon \thinspace \theta )$
 
-~~~lean
-theorem zariski_analytic_of_isExp_of_ker_iff_mem_La (h : QuotientThetaModel A X π) {W : Matrix n n ℂ} (w : InSiegelHalfSpace₂ W) {ψ : RationalVectorPair (Fin g) →ₗ[ℚ] RationalVectorPair n}
-~~~
+- $( a : \mathbf{N2} \thinspace ( \mathsf{Fin} \thinspace g ) )$
+
+- $( b : \mathsf{ThetaIndex} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace 4 )$
+
+Here $\mathbf{N1}$ denotes `ComplexPlaceModel`, $\mathbf{N2}$ denotes `RationalVectorPair`, $\mathbf{N3}$ denotes `AnalyticThetaSeries`, $\mathbf{N4}$ denotes `thetaCoordinate`.
+
+The conclusion is
+
+$$
+\mathbf{N3} . K . \mathsf{vec} \thinspace 4 \thinspace \Omega \thinspace ( \mathsf{re} \thinspace a ) \thinspace b = c \cdot e \thinspace ( \mathbf{N4}_{2} \thinspace 4 \thinspace \varepsilon \thinspace \theta \thinspace a \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_four_eq_mul_vq
+    (h : ComplexPlaceModel e Ω c ε θ)
+    (a : RationalVectorPair (Fin g))
+    (b : ThetaIndex (Fin g) 4) :
+    AnalyticThetaSeries.K.vec 4 Ω (re a) b = c * e (thetaCoordinate₂ 4 ε θ a b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraizationOfTorus"]
+    m1["Periods"]
+    m2["Law"]
+    m3["GroupStructure"]
+    m4["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrincipalTorus.AlgebraizationOfTorus](AlgebraizationOfTorus.lean) · [PrincipalTorus.Periods](Periods.lean) · [Polarisation.Law](../Polarisation/Law.lean) · [Algebraization.GroupStructure](../Algebraization/GroupStructure.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [PrincipalTorus/Defs](Defs.lean) → [Assembly/All](../Assembly/All.lean) |
 | UniformBounds | 3 | [PrincipalTorus/EighthPower](EighthPower.lean) → [Markings/EighthPower](../../UniformBounds/Markings/EighthPower.lean) |
 | EffectiveTheta | 2 | [PrincipalTorus/ModelOnTorus](ModelOnTorus.lean) → [Forms/PeriodFrames](../../EffectiveTheta/Forms/PeriodFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

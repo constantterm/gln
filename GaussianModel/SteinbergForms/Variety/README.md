@@ -16,17 +16,49 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Stei
 
 [Variety/BaseChange](BaseChange.lean) → [Model/ConstantExtension](../Model/ConstantExtension.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L77) at line 77
+## Statement of `aut_mem_app`
 
-~~~lean
-theorem Framed.exists_extends [IsRich Fn] [IsRich E'] (𝓜 : 𝓕.Framed) (L : 𝓕.Larger Φ' E') :
-~~~
+In this directory, [Variety.Cell](Cell.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entropy.lean](Entropy.lean#L122) at line 122
+- $\lbrace u \thinspace a \rbrace$
 
-~~~lean
-theorem noEntropy (a : v.field A) : SteinbergRankThree.NoEntropy v.const A where
-~~~
+The conclusion is
+
+$$
+( \tau . \mathsf{aut} \thinspace u , \tau . \mathsf{scale} \cdot a ) \in \tau . \mathsf{app} \thinspace \psi \leftrightarrow ( u , a ) \in \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aut_mem_app
+    {u a} :
+    (τ.aut u, τ.scale * a) ∈ τ.app ψ ↔ (u, a) ∈ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroundFields"]
+    m1["Cell"]
+    m2["Cell.Tiles"]
+    m3["Frames"]
+    m4["Main"]
+    m5["FlatLines.Tiles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.GroundFields](GroundFields.lean) · [Variety.Cell](Cell.lean) · [Cell.Tiles](Cell/Tiles.lean) · [Variety.Frames](Frames.lean) · [Tube.Main](../FactorTheorem/Tube/Main.lean) · [FlatLines.Tiles](../Canonical/Purity/FlatLines/Tiles.lean)
 
 ## Subdirectories
 
@@ -98,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 25 | [Variety/NearlyRational](NearlyRational.lean) → [Frames/Main](../Frames/Main.lean) |
 | FactorTheorem | 16 | [Variety/Flat](Flat.lean) → [FactorTheorem/Main](../FactorTheorem/Main.lean) |
 | Model | 16 | [Variety/BaseChange](BaseChange.lean) → [Model/ConstantExtension](../Model/ConstantExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

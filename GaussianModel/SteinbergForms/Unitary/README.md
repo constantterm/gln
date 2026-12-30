@@ -16,17 +16,45 @@ One exit from this directory is [Building/Hecke](Building/Hecke.lean), imported 
 
 [Building/Hecke](Building/Hecke.lean) → [Definite/Defs](../Definite/Defs.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Building/Hecke.lean](Building/Hecke.lean#L120) at line 120
+## Statement of `mem_walls`
 
-~~~lean
-theorem isHecke [FiniteDimensional ℝ N] {j : J} (inner : ∀ x ≠ 0, ∃ B, IsInner (fun k => h.op (j, k)) B ∧ B x x ≠ 0)
-~~~
+In this directory, [Unitary.CliffordGarlandKoszulDlog](CliffordGarlandKoszulDlog.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Building/ChambersOnWall.lean](Building/ChambersOnWall.lean#L175) at line 175
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem exists_lastRow (k : Fin n) : ∃ x : SL(n, ℚ_[ℓ]), lastRow ᵥ* x.1 = Pi.single k 1 := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{walls} \thinspace q \thinspace e \thinspace c \thinspace d \thinspace S \leftrightarrow \forall k \notin S , e \thinspace k \thinspace x + \mathsf{normal} \thinspace q \thinspace c \thinspace d \thinspace k \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_walls
+    {S} :
+    x ∈ walls q e c d S ↔ ∀ k ∉ S, e k x + normal q c d k x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CliffordGarland<br/>KoszulDlog"]
+    m2["Cech"]
+    m3["Acyclic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BalancedForms.Main](BalancedForms/Main.lean) · [Unitary.CliffordGarlandKoszulDlog](CliffordGarlandKoszulDlog.lean) · [Unitary.Cech](Cech.lean) · [ClassCount.Acyclic](../Definite/ClassCount/Acyclic.lean)
 
 ## Subdirectories
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Definite | 7 | [Building/Hecke](Building/Hecke.lean) → [Definite/Defs](../Definite/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

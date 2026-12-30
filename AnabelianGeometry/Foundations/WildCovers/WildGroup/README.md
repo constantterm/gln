@@ -16,17 +16,55 @@ One exit from this directory is [Eigenspaces](Eigenspaces.lean), imported by [Fu
 
 [WildGroup/Eigenspaces](Eigenspaces.lean) → [KummerCover/DeckStatements](../../FunctionFields/KummerCover/DeckStatements.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Eigenspaces.lean](Eigenspaces.lean#L11) at line 11
+## Statement of `card_exponentSupport_le`
 
-~~~lean
-noncomputable def DeckEigenspace {p : ℕ} [Fact p.Prime] {g : ℕ}
-~~~
+In this directory, [WildGroup.CharacterProducts](CharacterProducts.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveLevel.lean](CurveLevel.lean#L62) at line 62
+- $( n : \mathsf{Fin} \thinspace d \to \mathbb{Z} )$
 
-~~~lean
-theorem wildData_of_wildCurveConditions (hLS : PadicLogConvergesAdditive) (hLE : IsometryCommutesWithPadicLog) (hLB : PadicLogBoundedOnDiscretelyValuedField)
-~~~
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace d ) )$
+
+- $( h : \forall x , x \notin s \to n \thinspace x = 0 )$
+
+Here $\mathbf{N1}$ denotes `ExponentSupport`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace n ) . \mathsf{card} \le s . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_exponentSupport_le
+    (n : Fin d → ℤ)
+    (s : Finset (Fin d))
+    (h : ∀ x, x ∉ s → n x = 0) :
+    (ExponentSupport n).card ≤ s.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["CharacterProducts"]
+    m2["LinesMain"]
+    m3["LinesAssembly"]
+    m4["Statement"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WildGroup.Characters](Characters.lean) · [WildGroup.CharacterProducts](CharacterProducts.lean) · [WildGroup.LinesMain](LinesMain.lean) · [WildGroup.LinesAssembly](LinesAssembly.lean) · [WildGroup.Statement](Statement.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frame | 2 | [WildGroup/KummerPowers](KummerPowers.lean) → [Frame/MiddleStatement](../Frame/MiddleStatement.lean) |
 | Chart | 1 | [WildGroup/CurveLevel](CurveLevel.lean) → [Chart/Assembly](../Chart/Assembly.lean) |
 | FunctionFields | 1 | [WildGroup/Eigenspaces](Eigenspaces.lean) → [KummerCover/DeckStatements](../../FunctionFields/KummerCover/DeckStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

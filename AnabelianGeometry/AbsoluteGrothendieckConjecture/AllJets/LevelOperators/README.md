@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LevelOperators/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `apply_conj_of_mem_QQ`
 
-~~~lean
-theorem twoOperatorsOfFiniteOrder_of_weightFacts (p : ℕ) [Fact p.Prime] (hTO : SenOperatorWeightFacts p) : TwoOperatorsStep p := fun _ c _ hS _ hl _ hV =>
-~~~
+In this directory, [LevelOperators.LevelFunctionals](LevelFunctionals.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelStability.lean](LevelStability.lean#L88) at line 88
+- $\lbrace h : V \to \mathbb{C} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem mem_level_one_of_mem_level_two (hC : Ctx p ρ) (hV : IsOpenNormalOverN V) (hM : IsOpenNormalOverN (st_M p V k)) {j : ℕ} {f : F → ℂ_[p]}
-~~~
+- $( \mathsf{hh} : h \in \mathsf{BidegreeSpan} \thinspace p \thinspace \rho \thinspace V \thinspace D )$
+
+- $( w \thinspace v : V )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+h \thinspace ( w \cdot v \cdot w^{-1} ) = h \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_conj_of_mem_QQ
+    {h : V → ℂ_[p]}
+    (hh : h ∈ BidegreeSpan p ρ V D)
+    (w v : V) :
+    h (w * v * w⁻¹) = h v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubicForm"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.LevelOperators.LevelFunctionals"]
+    m2["Derivative"]
+    m3["BidegreeInvariance"]
+    m4["LevelStability"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.LevelOperators.LevelFunctionals"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Semisimplicity.CubicForm](../Semisimplicity/CubicForm.lean) · [LevelOperators.LevelFunctionals](LevelFunctionals.lean) · [KummerModule.Derivative](../../SenOperatorRankOne/KummerModule/Derivative.lean) · [Conjugation.BidegreeInvariance](../Conjugation/BidegreeInvariance.lean) · [LevelOperators.LevelStability](LevelStability.lean) · [LevelOperators.LevelFunctionals](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/LevelOperators/LevelFunctionals.lean)
 
 ## Files here
 
@@ -61,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 5 | [LevelOperators/Main](Main.lean) → [LevelOperators/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/LevelOperators/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [LevelOperators/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | LevelVanishing | 1 | [LevelOperators/LevelStability](LevelStability.lean) → [LevelVanishing/Main](../LevelVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

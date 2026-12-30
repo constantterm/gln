@@ -16,17 +16,51 @@ One exit from this directory is [Geometric](Geometric.lean), imported by [Automo
 
 [CMFields/Geometric](Geometric.lean) → [NumberFields/Main](../NumberFields/Main.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Geometric.lean](Geometric.lean#L15) at line 15
+## Statement of `exists_ramified`
 
-~~~lean
-theorem exists_isArithmetic_twist (i : Ω ≃ₐ[F] AlgebraicClosure F) (cont : Continuous ρ) (pos : 0 < r)
-~~~
+In this directory, [CMFields.HeckeCharacters](HeckeCharacters.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AttachedRepresentations.lean](AttachedRepresentations.lean#L27) at line 27
+- $( \eta : \mathbf{N1} . \mathsf{Hecke} \thinspace E )$
 
-~~~lean
-theorem isComplete [Borrowed] [Correspondence] [Modularity] (σ : PadicAlgCl ℓ →+* ℂ) : IsComplete σ cuspidal :=
-~~~
+Here $\mathbf{N1}$ denotes `AutomorphicRepresentationsGL`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace ( \mathsf{Place} \thinspace E ) , \forall v , v \notin S \leftrightarrow \eta . \mathsf{Unr} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ramified
+    (η : AutomorphicRepresentationsGL.Hecke E) :
+    ∃ S : Finset (Place E), ∀ v, v ∉ S ↔ η.Unr v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HeckeCharacters"]
+    m2["BadPrimes"]
+    m3["HeckeCharacterAction"]
+    m4["Twist"]
+    m5["WeilNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CMFields.Defs](Defs.lean) · [CMFields.HeckeCharacters](HeckeCharacters.lean) · [HasseWeil.BadPrimes](../HasseWeil/BadPrimes.lean) · [SolubleTransfers.HeckeCharacterAction](../../../../Functoriality/SmallRank/AutomorphicForms/SolubleTransfers/HeckeCharacterAction.lean) · [CMFields.Twist](Twist.lean) · [InfinitePlaces.WeilNumbers](InfinitePlaces/WeilNumbers.lean)
 
 ## Subdirectories
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 15 | [FinitePlaces/AwayFromEll](FinitePlaces/AwayFromEll.lean) → [WeilDeligne/GrothendieckMonodromy](../../../../Results/AllFields/WeilDeligne/GrothendieckMonodromy.lean) |
 | NumberFields | 10 | [CMFields/Geometric](Geometric.lean) → [NumberFields/Main](../NumberFields/Main.lean) |
 | Weights | 2 | [CMFields/AttachedRepresentations](AttachedRepresentations.lean) → [Weights/Main](../Weights/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

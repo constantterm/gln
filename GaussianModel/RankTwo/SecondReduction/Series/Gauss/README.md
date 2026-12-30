@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [SecondReduction/
 
 [Gauss/Main](Main.lean) → [TwoPrimes/Places](../../TwoPrimes/Places.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L152) at line 152
+## Statement of `act_each_ball`
 
-~~~lean
-theorem commuting (s : S.Countable) (d : Disjoint P.frame.sites S) {β ϖ}
-~~~
+In this directory, [Gauss.SharedOperators](SharedOperators.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericIntegers.lean](GenericIntegers.lean#L66) at line 66
+- $\lbrace s \thinspace t \rbrace$
 
-~~~lean
-theorem Joint.generic_inv {Q} (J : Joint Q P.low) (f : J.both.sites.Finite) {E} (e : IsPart E) :
-~~~
+- $( h : f . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace s ) = \mathsf{ball} \thinspace t )$
+
+The conclusion is
+
+$$
+( \mathsf{each} \thinspace \kappa \thinspace f ) . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace s ) = \mathsf{ball} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_each_ball
+    {s t}
+    (h : f.act (ball s) = ball t) :
+    (each κ f).act (ball s) = ball t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SharedOperators"]
+    m2["ReducedTests"]
+    m3["SharedEmbeddings"]
+    m4["Matrices"]
+    m5["SubmodulesOverSubfield"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gauss.Defs](Defs.lean) · [Gauss.SharedOperators](SharedOperators.lean) · [LatticeBases.ReducedTests](../../../Foundations/LatticeBases/ReducedTests.lean) · [Gauss.SharedEmbeddings](SharedEmbeddings.lean) · [Gauss.Matrices](Matrices.lean) · [Sheaves.SubmodulesOverSubfield](../Sheaves/SubmodulesOverSubfield.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [Gauss/Staircase](Staircase.lean) → [LargePrime/BoundedPencils](../../Frames/LargePrime/BoundedPencils.lean) |
 | Jensen | 1 | [Gauss/ExplicitKernels](ExplicitKernels.lean) → [LargePrime/Main](../../Jensen/LargePrime/Main.lean) |
 | Sheaves | 1 | [Gauss/SharedOperators](SharedOperators.lean) → [Sheaves/SubmodulesOverSubfield](../Sheaves/SubmodulesOverSubfield.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

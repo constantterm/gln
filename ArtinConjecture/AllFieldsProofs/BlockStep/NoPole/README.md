@@ -16,17 +16,48 @@ One exit from this directory is [Divisor](Divisor.lean), imported by [EveryField
 
 [NoPole/Divisor](Divisor.lean) → [BlockStep/NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divisor.lean](Divisor.lean#L140) at line 140
+## Statement of `exists_good_above`
 
-~~~lean
-theorem divisor (H : Hyp S ρ χ g Z c μ e) {T : F.Lev} (good : IsGood S T ρ χ)
-~~~
+In this directory, [NoPole.GoodModulus](GoodModulus.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AtZero.lean](AtZero.lean#L608) at line 608
+- $( s : \mathsf{Finset} \thinspace F . \mathsf{Lev} )$
 
-~~~lean
-theorem at_zero (H : Hyp S ρ χ g Z c μ e) {T : F.Lev} (good : IsGood S T ρ χ) (sup : ∀ w ∈ e.support, ∀ ν ∈ w, ν.T ≤ T)
-~~~
+- $( \mathsf{hs} : \forall T \in s , \mathsf{IsGood} \thinspace S \thinspace T \thinspace \rho \thinspace \chi )$
+
+The conclusion is
+
+$$
+\exists T_{0} : F . \mathsf{Lev} , \mathsf{IsGood} \thinspace S \thinspace T_{0} \thinspace \rho \thinspace \chi \land \forall T \in s , T \le T_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good_above
+    (s : Finset F.Lev)
+    (hs : ∀ T ∈ s, IsGood S T ρ χ) :
+    ∃ T₀ : F.Lev, IsGood S T₀ ρ χ ∧ ∀ T ∈ s, T ≤ T₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GoodModulus"]
+    m2["NoPole"]
+    m3["CharacteristicPFibre"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NoPole.Defs](Defs.lean) · [NoPole.GoodModulus](GoodModulus.lean) · [BlockStep.NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) · [FormalDisc.CharacteristicPFibre](../../../AllFields/EveryField/BlockStep/FormalDisc/CharacteristicPFibre.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [NoPole/AtZero](AtZero.lean) → [BlockStep/NoPole](../../../AllFields/EveryField/BlockStep/NoPole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

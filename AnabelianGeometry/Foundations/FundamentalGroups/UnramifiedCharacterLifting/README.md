@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [UnramifiedCharacterLifting/Main](Main.lean) → [GenericTower/CuspLemma](../GenericTower/CuspLemma.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `unramified_char_lifting_of_kummer`
 
-~~~lean
-theorem unramified_char_lifting : UnramifiedCharLifting₂ := unramified_char_lifting_of_kummer (towerKummerTheory_of_layerTowerEqTower twLayer)
-~~~
+In this directory, [UnramifiedCharacterLifting.FromKummer](FromKummer.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromKummer.lean](FromKummer.lean#L20) at line 20
+- $( \mathsf{hK} : \mathbf{N1} )$
 
-~~~lean
-theorem unramified_char_lifting_of_kummer (hK : TowerKummerTheory) : UnramifiedCharLifting₂ := by
-~~~
+Here $\mathbf{N1}$ denotes `TowerKummerTheory`, $\mathbf{N2}$ denotes `UnramifiedCharLifting`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unramified_char_lifting_of_kummer
+    (hK : TowerKummerTheory) :
+    UnramifiedCharLifting₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorDivisibility"]
+    m1["FromKummer"]
+    m2["KummerCharacterReduction"]
+    m3["UnramifiedCriterion"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnramifiedCharacterLifting.DivisorDivisibility](DivisorDivisibility.lean) · [UnramifiedCharacterLifting.FromKummer](FromKummer.lean) · [UnramifiedCharacterLifting.KummerCharacterReduction](KummerCharacterReduction.lean) · [UnramifiedCharacterLifting.UnramifiedCriterion](UnramifiedCriterion.lean) · [UnramifiedCharacterLifting.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericTower | 1 | [UnramifiedCharacterLifting/Main](Main.lean) → [GenericTower/CuspLemma](../GenericTower/CuspLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

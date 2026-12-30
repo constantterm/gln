@@ -16,17 +16,51 @@ One exit from this directory is [Isogeny](Isogeny.lean), imported by [EllipticCu
 
 [Hecke/Isogeny](Isogeny.lean) → [SatoTate/IntegralJInvariant](../../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/IntegralJInvariant.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Isogeny.lean](Isogeny.lean#L299) at line 299
+## Statement of `exists_reduce_eq`
 
-~~~lean
-theorem GeneratesIsogenies.sum_heckeReps_le_sum_multiples (hX : GeneratesIsogenies X τ τ') (M : ℕ)
-~~~
+In this directory, [Hecke.IntegerMatrix](IntegerMatrix.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegerMatrix.lean](IntegerMatrix.lean#L202) at line 202
+- $[ \mathsf{NeZero} \thinspace N ]$
 
-~~~lean
-theorem sum_heckeReps_mul {β : Type*} [AddCommMonoid β] (hm : 0 < m) {Φ : MatInt → β}
-~~~
+- $\lbrace M : \mathsf{MatMod} \thinspace N \rbrace$
+
+- $( \mathsf{hM} : M . \mathsf{det} = 1 )$
+
+The conclusion is
+
+$$
+\exists g : \mathsf{SL} ( 2 , \mathbb{Z} ) , \mathsf{reduce} \thinspace N \thinspace g = M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_reduce_eq
+    [NeZero N]
+    {M : MatMod N}
+    (hM : M.det = 1) :
+    ∃ g : SL(2, ℤ), reduce N g = M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart03"]
+    m1["IntegerMatrix"]
+    m2["Isogeny"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.LemmasPart03](../../Compatibility02/LemmasPart03.lean) · [Hecke.IntegerMatrix](IntegerMatrix.lean) · [Hecke.Isogeny](Isogeny.lean) · [Functions.Basic](../Functions/Basic.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [Hecke/Isogeny](Isogeny.lean) → [AbelProblem/Weight](../../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/AbelProblem/Weight.lean) |
 | Galois | 1 | [Hecke/Height](Height.lean) → [Galois/JInvariantPoles](../Galois/JInvariantPoles.lean) |
 | Reciprocity | 1 | [Hecke/Isogeny](Isogeny.lean) → [SatoTate/IntegralJInvariant](../../../Reciprocity/FontaineMazur/EllipticCurves/SatoTate/IntegralJInvariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

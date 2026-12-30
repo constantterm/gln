@@ -16,17 +16,49 @@ One exit from this directory is [DensityTheorem](DensityTheorem.lean), imported 
 
 [RankinSelberg/DensityTheorem](DensityTheorem.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DensityTheorem.lean](DensityTheorem.lean#L483) at line 483
+## Statement of `exists_realWhittakerRadial_ne_zero`
 
-~~~lean
-theorem ms0 : CrudeArchimedeanBound := UnitaryExponents.ms0
-~~~
+In this directory, [RankinSelberg.EqualRankStatements](EqualRankStatements.lean#L964) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L16) at line 16
+- $( \nu : \mathbb{C} )$
 
-~~~lean
-theorem all : JacquetShalikaBound₂ ∧ Part ∧ Ent ∧ GlobalFunctionalEquation₂ ∧ GodementJacquetGammaFactor ∧ ArchMultiplicativityGLnGL2 ∧ Pole ∧ Pole' ∧ Avg ∧ Dens ∧ ArchimedeanComponentProperty ∧ CrudeAr…
-~~~
+The conclusion is
+
+$$
+\exists y , 0 \lt y \land \mathsf{gR} \thinspace \nu \thinspace y \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_realWhittakerRadial_ne_zero
+    (ν : ℂ) :
+    ∃ y, 0 < y ∧ gR ν y ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecayStatements"]
+    m1["EqualRankStatements"]
+    m2["Factorisation"]
+    m3["LanglandsKernel<br/>Derivative"]
+    m4["GammaVerticalStrips"]
+    m5["AdditiveEulerProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelberg.DecayStatements](DecayStatements.lean) · [RankinSelberg.EqualRankStatements](EqualRankStatements.lean) · [WhittakerFunctions.Factorisation](../../AutomorphicForms/WhittakerFunctions/Factorisation.lean) · [BesselFunctions.LanglandsKernelDerivative](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Analysis/BesselFunctions/LanglandsKernelDerivative.lean) · [IntegralTransforms.GammaVerticalStrips](../../Analysis/IntegralTransforms/GammaVerticalStrips.lean) · [EulerProducts.AdditiveEulerProduct](../EulerProducts/AdditiveEulerProduct.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 26 | [RankinSelberg/Defs](Defs.lean) → [EpsilonFactors/StandardCharacterFactors](../../../Statements/LFunctions/EpsilonFactors/StandardCharacterFactors.lean) |
 | RealGroups | 19 | [RankinSelberg/Statements](Statements.lean) → [UnitaryExponents/PartialSums](../../RealGroups/UnitaryExponents/PartialSums.lean) |
 | EulerProducts | 13 | [RankinSelberg/DecayStatements](DecayStatements.lean) → [EulerProducts/AdditiveEulerProduct](../EulerProducts/AdditiveEulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

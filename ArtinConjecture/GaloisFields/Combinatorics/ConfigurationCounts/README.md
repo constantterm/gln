@@ -16,17 +16,47 @@ One exit from this directory is [BlockGrouping](BlockGrouping.lean), imported by
 
 [ConfigurationCounts/BlockGrouping](BlockGrouping.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockGrouping.lean](BlockGrouping.lean#L65) at line 65
+## Statement of `lone_toggle_iff`
 
-~~~lean
-theorem ArtinGalois.GroupPermutationAssembly.gAsm_holds : ArtinGalois.GroupPermutationAssembly.GroupOfUnnestingPerm := by
-~~~
+In this directory, [ConfigurationCounts.SignReversingBound](SignReversingBound.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SignReversingBound.lean](SignReversingBound.lean#L226) at line 226
+- $( \mathsf{hl} : \mathsf{IsLoneIndex} \thinspace d \thinspace l )$
 
-~~~lean
-theorem comb_holds : ArtinGalois.MeanValueTheory.Comb := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsLoneIndex} \thinspace ( \mathsf{toggleLeg} \thinspace d \thinspace l ) \thinspace l^{\prime} \leftrightarrow \mathsf{IsLoneIndex} \thinspace d \thinspace l^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lone_toggle_iff
+    (hl : IsLoneIndex d l) :
+    IsLoneIndex (toggleLeg d l) l' ↔ IsLoneIndex d l'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["SignReversingBound"]
+    m2["ReductionToHighRank"]
+    m3["Main"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [ConfigurationCounts.SignReversingBound](SignReversingBound.lean) · [MeanValueAssembly.ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) · [MeanValueAssembly.Main](../../LFunctions/MeanValueAssembly/Main.lean) · [ExponentialSeries.Monomials](../../LFunctions/ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 2 | [ConfigurationCounts/BlockGrouping](BlockGrouping.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

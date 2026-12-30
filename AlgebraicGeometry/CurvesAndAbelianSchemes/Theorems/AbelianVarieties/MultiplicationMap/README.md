@@ -16,17 +16,49 @@ One exit from this directory is [JacobianEtaleOfUnit](JacobianEtaleOfUnit.lean),
 
 [MultiplicationMap/JacobianEtaleOfUnit](JacobianEtaleOfUnit.lean) → [AbelianVarieties/MultiplicationCochains](../../../../../Results/AllFields/AbelianVarieties/MultiplicationCochains.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianEtaleOfUnit.lean](JacobianEtaleOfUnit.lean#L297) at line 297
+## Statement of `trivLift_apply`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
-~~~
+In this directory, [MultiplicationMap.JacobianUnramifiedOfUnit](JacobianUnramifiedOfUnit.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianUnramifiedOfUnit.lean](JacobianUnramifiedOfUnit.lean#L777) at line 777
+- $( x : B )$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-~~~
+The conclusion is
+
+$$
+\mathsf{trivialLift} \thinspace \varepsilon_{0} \thinspace x = \mathsf{algebraMap} \thinspace R \thinspace R^{\prime} \thinspace ( \varepsilon_{0} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem trivLift_apply
+    (x : B) :
+    trivialLift ε₀ x = algebraMap R R' (ε₀ x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianUnramified<br/>SquareZeroCriterion"]
+    m1["JacobianUnramifiedOfUnit"]
+    m2["OpenCommand"]
+    m3["RelativeGroupLawKernel"]
+    m4["JacobianEtaleOfUnit"]
+    m5["JacobianMultiplication<br/>DegreeInvertible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MultiplicationMap.JacobianUnramifiedSquareZeroCriterion](JacobianUnramifiedSquareZeroCriterion.lean) · [MultiplicationMap.JacobianUnramifiedOfUnit](JacobianUnramifiedOfUnit.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [GoodReductionJacobian.RelativeGroupLawKernel](../../../Definitions/GoodReductionJacobian/RelativeGroupLawKernel.lean) · [MultiplicationMap.JacobianEtaleOfUnit](JacobianEtaleOfUnit.lean) · [EndomorphismDegree.JacobianMultiplicationDegreeInvertible](../EndomorphismDegree/JacobianMultiplicationDegreeInvertible.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 5 | [MultiplicationMap/JacobianDivisibilityOfPoints](JacobianDivisibilityOfPoints.lean) → [CanonicalLifts/CubeRootLineBundle](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/CubeRootLineBundle.lean) |
 | Torsion | 5 | [MultiplicationMap/JacobianBaseChange02](JacobianBaseChange02.lean) → [Torsion/JacobianTorsionFiniteEtaleSubscheme](../Torsion/JacobianTorsionFiniteEtaleSubscheme.lean) |
 | RiemannForm | 4 | [MultiplicationMap/JacobianFiniteFlatOfUnit](JacobianFiniteFlatOfUnit.lean) → [RiemannForm/LevelPairingKernel](../RiemannForm/LevelPairingKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

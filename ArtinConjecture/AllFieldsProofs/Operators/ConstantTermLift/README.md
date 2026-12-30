@@ -16,11 +16,47 @@ One exit from this directory is [BigCell](BigCell.lean), imported by [Operators/
 
 [ConstantTermLift/BigCell](BigCell.lean) → [ConstantTermRatio/TestFunction](../../../AllFields/EveryField/Operators/ConstantTermRatio/TestFunction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BigCell.lean](BigCell.lean#L272) at line 272
+## Statement of `mem_radSub`
 
-~~~lean
-theorem isCc_bigFn [FiniteDimensional ℚ_[p] K] {B : Type} [AddCommGroup B] (f : GL (Fin a) K × GL (Fin b) K → B) (h : IsCc f) : IsCc (bigFn f) := by
-~~~
+In this directory, [ConstantTermLift.BigCell](BigCell.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace a ) \thinspace ( \mathsf{Fin} \thinspace b ) \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{radSub} \thinspace K \thinspace a \thinspace b \leftrightarrow x \in \mathsf{radInt} \thinspace K \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_radSub
+    {x : Matrix (Fin a) (Fin b) K} :
+    x ∈ radSub K a b ↔ x ∈ radInt K a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDefs"]
+    m1["BigCell"]
+    m2["TestFunction"]
+    m3["TermRules"]
+    m4["WittLinearity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Operators.LocalDefs](../../../AllFields/EveryField/Operators/LocalDefs.lean) · [ConstantTermLift.BigCell](BigCell.lean) · [ConstantTermRatio.TestFunction](../../../AllFields/EveryField/Operators/ConstantTermRatio/TestFunction.lean) · [ConstantTermRatio.TermRules](../../../AllFields/EveryField/Operators/ConstantTermRatio/TermRules.lean) · [ConstantTermRatio.WittLinearity](../../../AllFields/EveryField/Operators/ConstantTermRatio/WittLinearity.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [ConstantTermLift/BigCell](BigCell.lean) → [ConstantTermRatio/TermRules](../../../AllFields/EveryField/Operators/ConstantTermRatio/TermRules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

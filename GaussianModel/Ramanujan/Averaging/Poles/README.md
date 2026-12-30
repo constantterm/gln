@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/Averag
 
 [Poles/Main](Main.lean) → [Averaging/CornerPoleBound](../CornerPoleBound.lean) → … 7 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L65) at line 65
+## Statement of `exists_coord`
 
-~~~lean
-theorem Roots.exists_poleBound (R : Roots B) (smooth : P.SmoothAlong I) (ha : IsGeneric k a)
-~~~
+In this directory, [Poles.CoordinateGraph](CoordinateGraph.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( w : ( P . \mathsf{prod} \thinspace ( \mathsf{space} \thinspace k \thinspace ( \mathsf{Fin} \thinspace n ) ) ) . \mathsf{Point} )$
 
-~~~lean
-structure Mod.SmallPoles (N : X.Mod) (h : X.G) (σ : X.A) (m : ℕ) (ε : ℝ) (D C : ℕ) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists j , ( \mathsf{coord} \thinspace P \thinspace j ) . \mathsf{val} \notin w . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_coord
+    (w : (P.prod (space k (Fin n))).Point) :
+    ∃ j, (coord P j).val ∉ w.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionPoles"]
+    m1["CoordinateGraph"]
+    m2["GraphEquations"]
+    m3["FramedModules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Poles.FunctionPoles](FunctionPoles.lean) · [Poles.CoordinateGraph](CoordinateGraph.lean) · [DescentVariety.GraphEquations](../DescentVariety/GraphEquations.lean) · [Poles.FramedModules](FramedModules.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArthurParameters | 1 | [Poles/Main](Main.lean) → [Matching/LocalSplitting](../../../ArthurParameters/Tower/Matching/LocalSplitting.lean) |
 | CornerPoleBound.lean | 1 | [Poles/Main](Main.lean) → [Averaging/CornerPoleBound](../CornerPoleBound.lean) |
 | Descent | 1 | [Poles/Defs](Defs.lean) → [Descent/BoundedPoles](../../Descent/BoundedPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

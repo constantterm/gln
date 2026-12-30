@@ -16,17 +16,49 @@ One exit from this directory is [DeepPrimes](DeepPrimes.lean), imported by [Solu
 
 [Lines/DeepPrimes](DeepPrimes.lean) → [CharacterMainConjecture/SelmerDeterminant](../../CharacterMainConjecture/SelmerDeterminant.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepPrimes.lean](DeepPrimes.lean#L75) at line 75
+## Statement of `inK_coe`
 
-~~~lean
-theorem lower (a : IsContCocycle A π (inertiaOff K T) k) (hπ : ∀ g ∈ inertiaOff K.toSubgroup S, ∀ x, π g x = x)
-~~~
+In this directory, [Lines.Defs](Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisNumbers.lean](GaloisNumbers.lean#L242) at line 242
+- $( g : K )$
 
-~~~lean
-theorem form_ne_zero_iff [IsDomain R] (h : ρ.Lined A E S Z Q ℓ) (hr : ∀ z ∈ Z, localInv ρ.lin z = ⊥) (x y : ι → R) :
-~~~
+The conclusion is
+
+$$
+\mathsf{inK} \thinspace K \thinspace g = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inK_coe
+    (g : K) :
+    inK K g = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixLines"]
+    m1["Lines.Defs"]
+    m2["Representations.Defs"]
+    m3["GaloisMatrix"]
+    m4["DeepPrimes"]
+    m5["GreenShapiro"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lines.MatrixLines](MatrixLines.lean) · [Lines.Defs](Defs.lean) · [Representations.Defs](../Representations/Defs.lean) · [LinearAlgebra.GaloisMatrix](../../Algebra/LinearAlgebra/GaloisMatrix.lean) · [Lines.DeepPrimes](DeepPrimes.lean) · [Lines.GreenShapiro](GreenShapiro.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 6 | [Lines/Defs](Defs.lean) → [GaloisForms/Defs](../../LinearMethod/GaloisRepresentations/GaloisForms/Defs.lean) |
 | Bundles | 4 | [Lines/GreenSkewSymmetry](GreenSkewSymmetry.lean) → [Bundles/TwoPoints](../Bundles/TwoPoints.lean) |
 | AllFields | 3 | [Lines/Defs](Defs.lean) → [Selmer/Statements](../../../AllFields/Selmer/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

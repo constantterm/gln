@@ -16,17 +16,44 @@ One exit from this directory is [LocalClassFieldTheory](LocalClassFieldTheory.le
 
 [Galois/LocalClassFieldTheory](LocalClassFieldTheory.lean) → [GlobalRankOne/ReciprocityComparison](../../../LinearMethod/Characters/GlobalRankOne/ReciprocityComparison.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalClassFieldTheory.lean](LocalClassFieldTheory.lean#L67) at line 67
+## Statement of `E_eq_one`
 
-~~~lean
-theorem hasWts_iff {χ : Char p 𝒢} {μ : Γ p → (Qp p)ˣ} (h : ∀ g : K.fixingSubgroup, μ g = χ (A.gal g)) {k : Emb p K → ℤ} :
-~~~
+In this directory, [Galois.KummerCocyclesLattice](KummerCocyclesLattice.lean#L72) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-structure IsCocycle (χ : Γ p → Qp p) (h : Γ p → ℂ_[p]) : Prop where
-~~~
+$$
+E \thinspace z \thinspace n \thinspace a = 1 \leftrightarrow \mathsf{toZModPow} \thinspace n \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_eq_one :
+    E z n a = 1 ↔ toZModPow n a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["KummerCocyclesLattice"]
+    m2["Basic"]
+    m3["Main"]
+    m4["KummerPeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PadicPeriods.Logarithm](../../../PadicPeriods/Logarithm.lean) · [Galois.KummerCocyclesLattice](KummerCocyclesLattice.lean) · [StationaryPhase.Basic](../../../PadicPeriods/StationaryPhase/Basic.lean) · [LocalFields.Main](../LocalFields/Main.lean) · [Galois.KummerPeriod](KummerPeriod.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 4 | [Galois/LocalClassFieldTheory](LocalClassFieldTheory.lean) → [GlobalRankOne/ReciprocityComparison](../../../LinearMethod/Characters/GlobalRankOne/ReciprocityComparison.lean) |
 | LubinTate | 4 | [Galois/LocalClassFieldTheory](LocalClassFieldTheory.lean) → [LubinTate/UniformForm](../LubinTate/UniformForm.lean) |
 | Unit | 3 | [Galois/Demushkin](Demushkin.lean) → [Unit/Main](../Unit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

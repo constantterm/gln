@@ -16,17 +16,50 @@ One exit from this directory is [ZerosAndPoles](ZerosAndPoles.lean), imported by
 
 [ConverseTheorem/ZerosAndPoles](ZerosAndPoles.lean) → [PolarDivisors/PullbackExistence](../PolarDivisors/PullbackExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZerosAndPoles.lean](ZerosAndPoles.lean#L182) at line 182
+## Statement of `poles`
 
-~~~lean
-theorem inL_mvPolynomial_eval {R : Type} [CommSemiring R] (φ : R →+* K)
-~~~
+In this directory, [ConverseTheorem.ZerosAndPoles](ZerosAndPoles.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L175) at line 175
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem capUFg_holds : SUnitsFinitelyGenerated := by
-~~~
+- $( x : K )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K , 0 \le P \land \mathsf{InL} \thinspace P \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poles
+    (hF : IsFunField ka K)
+    (x : K) :
+    ∃ P : HDiv ka K, 0 ≤ P ∧ InL P x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZeroBound"]
+    m1["ZerosAndPoles"]
+    m2["PullbackExistence"]
+    m3["PowerResidues"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FrobeniusDifferenceZeros.ZeroBound](../FrobeniusDifferenceZeros/ZeroBound.lean) · [ConverseTheorem.ZerosAndPoles](ZerosAndPoles.lean) · [PolarDivisors.PullbackExistence](../PolarDivisors/PullbackExistence.lean) · [WeilReciprocity.PowerResidues](../../ClassFieldTheory/WeilReciprocity/PowerResidues.lean) · [CoverEigenforms.Part04](../CoverEigenforms/Part04.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LogarithmicDerivative | 2 | [ConverseTheorem/Part01](Part01.lean) → [LogarithmicDerivative/MittagLefflerDescent](../LogarithmicDerivative/MittagLefflerDescent.lean) |
 | PolarDivisors | 2 | [ConverseTheorem/Part01](Part01.lean) → [PolarDivisors/PullbackExistence](../PolarDivisors/PullbackExistence.lean) |
 | PullbackOfPlaces | 2 | [ConverseTheorem/Part01](Part01.lean) → [PullbackOfPlaces/ReductionOfValues](../PullbackOfPlaces/ReductionOfValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

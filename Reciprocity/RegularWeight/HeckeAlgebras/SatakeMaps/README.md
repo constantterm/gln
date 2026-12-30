@@ -16,17 +16,49 @@ One exit from this directory is [LocalHeckeOperators](LocalHeckeOperators.lean),
 
 [SatakeMaps/LocalHeckeOperators](LocalHeckeOperators.lean) → [Eigensystems/DoubleCosetPushforward](../../AutomorphicForms/Eigensystems/DoubleCosetPushforward.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalHeckeOperators.lean](LocalHeckeOperators.lean#L1030) at line 1030
+## Statement of `latticeBasis_mem_ideal`
 
-~~~lean
-theorem satUg_holds (hG : SatakeGeneratorStatements.SatakeSiegelGenerator) : GlobalSatakeSiegel := GlobalSatakeAssembly.satUg_of UnitaryLevelLeviImage.ugK hG
-~~~
+In this directory, [SatakeMaps.DoubleSumReindexing](DoubleSumReindexing.lean#L370) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScaledMultisetPolynomials.lean](ScaledMultisetPolynomials.lean#L1188) at line 1188
+- $( i : \mathsf{Fin} \thinspace ( \mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace K ) )$
 
-~~~lean
-theorem deepLevelUnipotentCoordinateHom_of_yc (hYC : UnipotentCoordinateStatements.LatticeCoordinatesAdditive) : DeepLevelUnipotentCoordinateHom :=
-~~~
+The conclusion is
+
+$$
+\exists r \in \mathsf{Lam} \thinspace p \thinspace m , ( r : K ) = \mathsf{bq} \thinspace p \thinspace m \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeBasis_mem_ideal
+    (i : Fin (Module.finrank ℚ K)) :
+    ∃ r ∈ Lam p m, (r : K) = bq p m i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DoubleSumReindexing"]
+    m2["Defs"]
+    m3["ScaledMultiset<br/>Polynomials"]
+    m4["GaloisDoubledMultiset"]
+    m5["CellFiltration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Statements](../../../../ForMathlib/Compatibility/Statements.lean) · [SatakeMaps.DoubleSumReindexing](DoubleSumReindexing.lean) · [ArithmeticGroupCohomology.Defs](../../../../Functoriality/SmallRank/HomologicalAlgebra/ArithmeticGroupCohomology/Defs.lean) · [SatakeMaps.ScaledMultisetPolynomials](ScaledMultisetPolynomials.lean) · [SatakeMaps.GaloisDoubledMultiset](GaloisDoubledMultiset.lean) · [IwahoriFaces.CellFiltration](../IwahoriFaces/CellFiltration.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 7 | [SatakeMaps/GaloisDoubledMultiset](GaloisDoubledMultiset.lean) → [TraceLimits/LeviLimit](../../GaloisRepresentations/TraceLimits/LeviLimit.lean) |
 | IwahoriFaces | 7 | [SatakeMaps/DoubleSumReindexing](DoubleSumReindexing.lean) → [IwahoriFaces/CellFiltration](../IwahoriFaces/CellFiltration.lean) |
 | PadicGroups | 3 | [SatakeMaps/SiegelCosetCounts](SiegelCosetCounts.lean) → [JacquetModules/CommutingActions](../../PadicGroups/JacquetModules/CommutingActions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

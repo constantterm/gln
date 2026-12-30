@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Ob
 
 [ArtinianLifting/Main](Main.lean) → [ObstructionVanishing/LiftOfKilledObstruction](../ObstructionVanishing/LiftOfKilledObstruction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `mem_primes`
 
-~~~lean
-theorem lift_of_killed' {R₀ : Type} [CommRing R₀] [IsCNL R₀] [Finite (ResidueField R₀)] (φ : R₀ →+* 𝒰 O D.K n ⧸ 𝔶) [IsLocalHom φ] (X : D.K.G →* MatrixVectorAlgebra n R₀) (l₀ : R₀)
-~~~
+In this directory, [ArtinianLifting.InvariantSetLift](InvariantSetLift.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantSetLift.lean](InvariantSetLift.lean#L137) at line 137
+- $( S : D . K . \mathsf{Lev} )$
 
-~~~lean
-theorem p_mem (C : Type) [CommRing C] [Algebra O C] [IsCNL C] (g : 𝒰 O D.K n →ₐ[O] C) [IsLocalHom g] :
-~~~
+The conclusion is
+
+$$
+\forall w \in S . \mathsf{set} , D . K . \mathsf{prime} \thinspace w \in S . \mathsf{primes}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_primes
+    (S : D.K.Lev) :
+    ∀ w ∈ S.set, D.K.prime w ∈ S.primes
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Kernel"]
+    m1["InvariantSetLift"]
+    m2["SetLift"]
+    m3["ArtinianLifting.Main"]
+    m4["TwistedSolution.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArtinianLifting.Kernel](Kernel.lean) · [ArtinianLifting.InvariantSetLift](InvariantSetLift.lean) · [ArtinianLifting.SetLift](SetLift.lean) · [ArtinianLifting.Main](Main.lean) · [TwistedSolution.Main](../TwistedSolution/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterLinearization | 1 | [ArtinianLifting/DescendedObstruction](DescendedObstruction.lean) → [CharacterLinearization/Algebra](../CharacterLinearization/Algebra.lean) |
 | KernelReduction | 1 | [ArtinianLifting/Kernel](Kernel.lean) → [KernelReduction/Basic](../KernelReduction/Basic.lean) |
 | ObstructionVanishing | 1 | [ArtinianLifting/Main](Main.lean) → [ObstructionVanishing/LiftOfKilledObstruction](../ObstructionVanishing/LiftOfKilledObstruction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

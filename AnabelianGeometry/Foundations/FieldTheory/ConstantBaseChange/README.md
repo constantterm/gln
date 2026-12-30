@@ -16,17 +16,59 @@ One exit from this directory is [FiniteFieldCard](FiniteFieldCard.lean), importe
 
 [ConstantBaseChange/FiniteFieldCard](FiniteFieldCard.lean) → [FunctionFieldBasics/UniqueZero](../FunctionFieldBasics/UniqueZero.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteFieldCard.lean](FiniteFieldCard.lean#L55) at line 55
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₂₀`
 
-~~~lean
-theorem exists_natCard_eq_char_pow {k : Type} [Field k] [Finite k] (p : ℕ) [CharP k p] :
-~~~
+In this directory, [ConstantBaseChange.RootApproximation](RootApproximation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-def placesOverSet₂ {K' : Type} [Field K'] {K2 K3 : IntermediateField K' (Cl K')} (hle : K2 ≤ K3)
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( v : \mathbf{N1} \thinspace M )$
+
+- $( x : M )$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+v . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \in v \land x^{-1} \in v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₂₀
+    {M : Type}
+    [Field M]
+    (v : ValuationSubring M)
+    (x : M)
+    (hx : x ≠ 0) :
+    v.valuation x = 1 ↔ x ∈ v ∧ x⁻¹ ∈ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["RootApproximation"]
+    m2["FiniteFieldCard"]
+    m3["NonzeroRoots"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConstantBaseChange.Part01](Part01.lean) · [ConstantBaseChange.RootApproximation](RootApproximation.lean) · [ConstantBaseChange.FiniteFieldCard](FiniteFieldCard.lean) · [ConstantBaseChange.NonzeroRoots](NonzeroRoots.lean)
 
 ## Files here
 
@@ -70,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [ConstantBaseChange/FromGaloisClosure](FromGaloisClosure.lean) → [ConstantBaseChange/FromResidueFields](../../Assembly/ConstantBaseChange/FromResidueFields.lean) |
 | FunctionFieldBasics | 2 | [ConstantBaseChange/FiniteFieldCard](FiniteFieldCard.lean) → [FunctionFieldBasics/UniqueZero](../FunctionFieldBasics/UniqueZero.lean) |
 | ConstantExtension | 1 | [ConstantBaseChange/Statement](Statement.lean) → [ConstantExtension/Defs](../ConstantExtension/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

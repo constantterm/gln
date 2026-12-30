@@ -16,17 +16,49 @@ One exit from this directory is [NilpotentExpLog](NilpotentExpLog.lean), importe
 
 [WeilGroup/NilpotentExpLog](NilpotentExpLog.lean) → [WeilDeligne/HodgeTateWeights](../../../../Results/AllFields/WeilDeligne/HodgeTateWeights.lean) → [WeilDeligne/Main](../../../../Results/AllFields/WeilDeligne/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NilpotentExpLog.lean](NilpotentExpLog.lean#L391) at line 391
+## Statement of `matrixNorm_eq_zero`
 
-~~~lean
-lemma exists_normal_field_matrixNorm_sub_one_lt {r : G → Mat n (Ql l)} (r1 : r 1 = 1) (hc : ContinuousOn r H) {c : ℝ} (c0 : 0 < c)
-~~~
+In this directory, [WeilGroup.NilpotentExpLog](NilpotentExpLog.lean#L116) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfField.lean](ChangeOfField.lean#L290) at line 290
+- $\lbrace A : \mathsf{Mat} \thinspace n \thinspace E \rbrace$
 
-~~~lean
-lemma inv_step (hC : Chebotarev) (hG : GlobRec) (hH : T.Hecke) (hR : T.Rec) (hW : T.Weil)
-~~~
+The conclusion is
+
+$$
+\mathsf{sn} \thinspace A = 0 \leftrightarrow A = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma matrixNorm_eq_zero
+    {A : Mat n E} :
+    sn A = 0 ↔ A = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WildInertia"]
+    m1["NilpotentExpLog"]
+    m2["Steinberg"]
+    m3["Defs"]
+    m4["RegularNilpotent"]
+    m5["HodgeTateWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilGroup.WildInertia](WildInertia.lean) · [WeilGroup.NilpotentExpLog](NilpotentExpLog.lean) · [TensorProductLifting.Steinberg](../../GaloisRepresentations/TensorProductLifting/Steinberg.lean) · [WeilDeligne.Defs](../../GaloisRepresentations/WeilDeligne/Defs.lean) · [WeilGroup.RegularNilpotent](RegularNilpotent.lean) · [WeilDeligne.HodgeTateWeights](../../../../Results/AllFields/WeilDeligne/HodgeTateWeights.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 11 | [WeilGroup/DecompositionGroupRepresentations](DecompositionGroupRepresentations.lean) → [AuxiliaryData/ResidueExtensionExistence](../../../../ArtinConjecture/GaloisFields/NumberFields/AuxiliaryData/ResidueExtensionExistence.lean) |
 | AutomorphicForms | 11 | [WeilGroup/ChangeOfField](ChangeOfField.lean) → [DefiniteUnitaryGroups/AutomorphicHypotheses](../../AutomorphicForms/DefiniteUnitaryGroups/AutomorphicHypotheses.lean) |
 | ClassFieldTheory | 9 | [WeilGroup/ChangeOfField](ChangeOfField.lean) → [AlgebraicCharacters/HodgeTateCharacters](../../ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

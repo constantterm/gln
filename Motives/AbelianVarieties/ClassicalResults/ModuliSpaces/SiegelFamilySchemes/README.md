@@ -16,17 +16,50 @@ One exit from this directory is [ComplexFibres](ComplexFibres.lean), imported by
 
 [SiegelFamilySchemes/ComplexFibres](ComplexFibres.lean) → [FaltingsTheorems/IsogenyNumberField](../../AbelianVarieties/FaltingsTheorems/IsogenyNumberField.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ComplexFibres.lean](ComplexFibres.lean#L64) at line 64
+## Statement of `ev_comp`
 
-~~~lean
-theorem sFrames (hW : VersalFamilyInputs) (hT : AppellHumbert₂.ThetaLift) (hI : UniformisationEmbeddingImmersion) : SFrames := by
-~~~
+In this directory, [SiegelFamilySchemes.TorsionScheme](TorsionScheme.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Immersion.lean](Immersion.lean#L182) at line 182
+- $( L : \mathsf{Link} \thinspace \Phi )$
 
-~~~lean
-theorem uniformisationEmbeddingImmersion_of_inputs (hW : VersalFamilyInputs) : UniformisationEmbeddingImmersion := by
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+( \mathsf{ev} \thinspace z ) . \mathsf{comp} \thinspace ( \mathsf{toBase} \thinspace U ) = L . \varphi \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_comp
+    (L : Link Φ)
+    (z) :
+    (ev z).comp (toBase U) = L.φ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TorsionScheme"]
+    m2["Unramified<br/>CoordinatesTorsion"]
+    m3["JacobianTorsion<br/>FiniteEtaleSubscheme"]
+    m4["SmoothIrreducible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SiegelFamilySchemes.Defs](Defs.lean) · [SiegelFamilySchemes.TorsionScheme](TorsionScheme.lean) · [SiegelFamilySchemes.UnramifiedCoordinatesTorsion](UnramifiedCoordinatesTorsion.lean) · [Torsion.JacobianTorsionFiniteEtaleSubscheme](../../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/Torsion/JacobianTorsionFiniteEtaleSubscheme.lean) · [SiegelFamily.SmoothIrreducible](../SiegelFamily/SmoothIrreducible.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelFamily | 10 | [SiegelFamilySchemes/AbelianSchemesOpen](AbelianSchemesOpen.lean) → [SiegelFamily/SmoothIrreducible](../SiegelFamily/SmoothIrreducible.lean) |
 | Heights | 7 | [SiegelFamilySchemes/Defs](Defs.lean) → [CanonicalThetaHeight/Defs](../../Heights/CanonicalThetaHeight/Defs.lean) |
 | AbelianVarieties | 5 | [SiegelFamilySchemes/ComplexFibres](ComplexFibres.lean) → [FaltingsTheorems/IsogenyNumberField](../../AbelianVarieties/FaltingsTheorems/IsogenyNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

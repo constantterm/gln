@@ -16,17 +16,50 @@ One exit from this directory is [Defs](Defs.lean), imported by [CurvesGoodReduct
 
 [MaximalProPExtension/Defs](Defs.lean) → [Tower/Defs](../../../CurvesGoodReduction/Tower/Defs.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L79) at line 79
+## Statement of `stab_le`
 
-~~~lean
-structure SmoothCurveCharZeroSetting (E : Type) [Field E] [Algebra F E] (p g : ℕ) {f : Om[X]} (C : KCurve Om F f) : Prop where
-~~~
+In this directory, [MaximalProPExtension.NormalSubgroup](NormalSubgroup.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionStatements.lean](SectionStatements.lean#L15) at line 15
+- $\lbrace W : \mathbf{N1} \thinspace E \rbrace$
 
-~~~lean
-def ConstantsDecompositionGroup (O : ValuationSubring Om) : Set (Om ≃ₐ[L] Om) := {γ | ∀ c, γ c ∈ O ↔ c ∈ O}
-~~~
+- $( \mathsf{hW} : W \in \mathsf{S3Over} \thinspace \mathsf{Om} \thinspace F \thinspace E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{S3Stab} \thinspace F \thinspace E \thinspace W \le \mathsf{S3N} \thinspace \mathsf{Om} \thinspace F \thinspace E \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab_le
+    {W : ValuationSubring E}
+    (hW : W ∈ S3Over Om F E) :
+    S3Stab F E W ≤ S3N Om F E p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["NormalSubgroup"]
+    m2["FixedField"]
+    m3["SimpleTransitivity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MaximalProPExtension.Defs](Defs.lean) · [MaximalProPExtension.NormalSubgroup](NormalSubgroup.lean) · [MaximalProPExtension.FixedField](FixedField.lean) · [MaximalProPExtension.SimpleTransitivity](SimpleTransitivity.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Specialization | 4 | [MaximalProPExtension/SectionStatements](SectionStatements.lean) → [Specialization/Statements](../Specialization/Statements.lean) |
 | ConjugationAction | 3 | [MaximalProPExtension/SectionStatements](SectionStatements.lean) → [ConjugationAction/InvolutionOnCharacters](../ConjugationAction/InvolutionOnCharacters.lean) |
 | FundamentalGroups | 2 | [MaximalProPExtension/PlacesAbove](PlacesAbove.lean) → [GroupOfPairs/CuspsAndInertia](../../../FundamentalGroups/GroupOfPairs/CuspsAndInertia.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

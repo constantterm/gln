@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SystemExistence/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `exists_above`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sx.testSystem_exists : ArtinGalois.AutomorphicHeckeAnalysis.Sx.SystemExistenceOfNormalisation := ArtinGaloisProofs.TestSystemExistence.assembleZ
-~~~
+In this directory, [SystemExistence.ProductOverPlaces](ProductOverPlaces.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L93) at line 93
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem assembleZ : ArtinGalois.AutomorphicHeckeAnalysis.Sx.SystemExistenceOfNormalisation := by
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists v : ( \mathsf{places} \thinspace k ) . V , w \in \mathsf{above} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_above
+    (w : RamanujanSelberg.Pl k) :
+    ∃ v : (places k).V, w ∈ above v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlaces"]
+    m1["ProductOverPlaces"]
+    m2["LocalTestFunctions"]
+    m3["ComponentOfProduct"]
+    m4["Translation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SatakePowerSums.ConjugatePlaces](../../LFunctions/SatakePowerSums/ConjugatePlaces.lean) · [SystemExistence.ProductOverPlaces](ProductOverPlaces.lean) · [TestFunctions.LocalTestFunctions](../../Statements/TestFunctions/LocalTestFunctions.lean) · [SystemExistence.ComponentOfProduct](ComponentOfProduct.lean) · [SystemExistence.Translation](Translation.lean)
 
 ## Files here
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [SystemExistence/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [BalancedNetworks](BalancedNetworks.lean), impor
 
 [Plane/BalancedNetworks](BalancedNetworks.lean) → [CatZero/CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BalancedNetworks.lean](BalancedNetworks.lean#L56) at line 56
+## Statement of `NormCondition.add`
 
-~~~lean
-lemma quadrilateral_ineq (x y v u) : D x v ^ 2 + D y u ^ 2 ≤ D x y ^ 2 + D v y ^ 2 + D v u ^ 2 + D x u ^ 2 := by
-~~~
+In this directory, [Plane.TreeOrNormedPlane](TreeOrNormedPlane.lean#L11) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Euclidean.lean](Euclidean.lean#L230) at line 230
+- $( h : \mathsf{NormCondition} \thinspace S \thinspace N )$
 
-~~~lean
-theorem para (u v) : N (u + v) ^ 2 + N (u - v) ^ 2 = 2 * N u ^ 2 + 2 * N v ^ 2 := by
-~~~
+- $( u \thinspace v )$
+
+The conclusion is
+
+$$
+N \thinspace ( u + v ) \le N \thinspace u + N \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma NormCondition.add
+    (h : NormCondition S N)
+    (u v) :
+    N (u + v) ≤ N u + N v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convexity"]
+    m1["TreeOrNormedPlane"]
+    m2["Saturation"]
+    m3["Euclidean"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Plane.Convexity](Convexity.lean) · [Plane.TreeOrNormedPlane](TreeOrNormedPlane.lean) · [SpectralMetrics.Saturation](../SpectralMetrics/Saturation.lean) · [Plane.Euclidean](Euclidean.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CatZero | 1 | [Plane/BalancedNetworks](BalancedNetworks.lean) → [CatZero/CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) |
 | FiniteFieldNets | 1 | [Plane/BalancedNetworks](BalancedNetworks.lean) → [FiniteFieldNets/BitVariables](../FiniteFieldNets/BitVariables.lean) |
 | Foundations | 1 | [Plane/BalancedNetworks](BalancedNetworks.lean) → [Extension/SpectralPoint](../../../Foundations/Spectral/Extension/SpectralPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

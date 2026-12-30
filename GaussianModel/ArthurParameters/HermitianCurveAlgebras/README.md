@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [HermitianCurveAlgebras/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) → … 3 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_order`
 
-~~~lean
-theorem main (k : Type) [Field k] [IsAlgClosed k] (p : ℕ) [hp : Fact p.Prime] [CharP k p] : Exists k :=
-~~~
+In this subtree, [ProductModel.CurveFunctions](RoundBall/ProductModel/CurveFunctions.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L20) at line 20
+- $( n : f \ne 0 )$
 
-~~~lean
-structure Bundle where
-~~~
+The conclusion is
+
+$$
+\exists j , f \notin C . F \thinspace j \land f \in C . F \thinspace ( j + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_order
+    (n : f ≠ 0) :
+    ∃ j, f ∉ C.F j ∧ f ∈ C.F (j + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graph"]
+    m1["CurveFunctions"]
+    m2["Infinity"]
+    m3["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProductModel.Graph](RoundBall/ProductModel/Graph.lean) · [ProductModel.CurveFunctions](RoundBall/ProductModel/CurveFunctions.lean) · [ProductModel.Infinity](RoundBall/ProductModel/Infinity.lean) · [ProductModel.Product](RoundBall/ProductModel/Product.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Tower | 5 | [HermitianCurveAlgebras/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

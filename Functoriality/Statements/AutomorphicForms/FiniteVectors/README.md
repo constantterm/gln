@@ -16,17 +16,52 @@ One exit from this directory is [StableMain](StableMain.lean), imported by [Auto
 
 [FiniteVectors/StableMain](StableMain.lean) → [ModelComparison/Archimedean](../ModelComparison/Archimedean.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableMain.lean](StableMain.lean#L3) at line 3
+## Statement of `mem_fin`
 
-~~~lean
-theorem u1 : U1 := fun _ _ _ _ _ π => ⟨FiniteVectorStability.coe_fin π, FiniteVectorStability.isAdelicLieCompactSubmodule_finiteVectors π, FiniteVectorStability.fin_ne π,
-~~~
+In this directory, [FiniteVectors.Stable](Stable.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Irreducible.lean](Irreducible.lean#L4) at line 4
+- $\lbrace \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) \rbrace$
 
-~~~lean
-theorem u4 : U4 := fun h1 K _ _ n hn π => by
-~~~
+- $\lbrace \varphi : \mathsf{Fa} \thinspace K \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+\varphi \in \mathsf{fin} \thinspace \pi \leftrightarrow \varphi \in \pi . \mathsf{fin}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fin
+    {π : Cusp K (Fin n)}
+    {φ : Fa K n} :
+    φ ∈ fin π ↔ φ ∈ π.fin
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualConjugateTwist"]
+    m1["Stable"]
+    m2["Main"]
+    m3["KFiniteVectors"]
+    m4["StableMain"]
+    m5["SmoothFiniteFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.DualConjugateTwist](../../../SmallRank/AutomorphicForms/CuspidalBasics/DualConjugateTwist.lean) · [FiniteVectors.Stable](Stable.lean) · [FlathNumberField.Main](../../../SmallRank/AutomorphicForms/FlathNumberField/Main.lean) · [Capelli.KFiniteVectors](../../../SmallRank/RealGroups/Capelli/KFiniteVectors.lean) · [FiniteVectors.StableMain](StableMain.lean) · [InducedModules.SmoothFiniteFunctions](../InducedModules/SmoothFiniteFunctions.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModelComparison | 6 | [FiniteVectors/CuspModule](CuspModule.lean) → [ModelComparison/Archimedean](../ModelComparison/Archimedean.lean) |
 | RealGroups | 5 | [FiniteVectors/InvariantPairing](InvariantPairing.lean) → [InvariantForm/DeterminantDerivative](../../RealGroups/InvariantForm/DeterminantDerivative.lean) |
 | AutomorphicRepresentations | 3 | [FiniteVectors/CuspModule](CuspModule.lean) → [AutomorphicRepresentations/StableModules](../../AutomorphicRepresentations/StableModules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

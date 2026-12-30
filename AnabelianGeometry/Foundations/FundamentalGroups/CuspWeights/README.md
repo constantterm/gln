@@ -16,17 +16,52 @@ One exit from this directory is [InertiaClosed](InertiaClosed.lean), imported by
 
 [CuspWeights/InertiaClosed](InertiaClosed.lean) → [Derivations/SeparableExtension](../../FieldTheory/Derivations/SeparableExtension.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaClosed.lean](InertiaClosed.lean#L36) at line 36
+## Statement of `iso`
 
-~~~lean
-theorem inertClosed (v : ValuationSubring (HE.Cl K)) : IsClosed {i : HE.GK K | HE.InertAt i v} := by
-~~~
+In a related module on the import path, [Derivations.InertiaLift](../../FieldTheory/Derivations/InertiaLift.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightTwo.lean](WeightTwo.lean#L18) at line 18
+- $( h : \forall a , g \thinspace a \in s \leftrightarrow a \in s )$
 
-~~~lean
-theorem cusp_weight_of_weightAtLeastTwoForField (hW : WeightAtLeastTwoForField (K := K) p l) (X Y : Cv K) (hX : FiniteDimensional K X.F)
-~~~
+- $( x : \mathsf{Cl} \thinspace K )$
+
+The conclusion is
+
+$$
+s . \mathsf{valuation} \thinspace ( g \thinspace x ) = s . \mathsf{valuation} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iso
+    (h : ∀ a, g a ∈ s ↔ a ∈ s)
+    (x : Cl K) :
+    s.valuation (g x) = s.valuation x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaClosed"]
+    m1["InertiaLift"]
+    m2["WeightTwo"]
+    m3["SeparableExtension"]
+    m4["Structure"]
+    m5["IntegralDerivations"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[CuspWeights.InertiaClosed](InertiaClosed.lean) · [Derivations.InertiaLift](../../FieldTheory/Derivations/InertiaLift.lean) · [CuspWeights.WeightTwo](WeightTwo.lean) · [Derivations.SeparableExtension](../../FieldTheory/Derivations/SeparableExtension.lean) · [TameInertia.Structure](../../GaloisRepresentations/TameInertia/Structure.lean) · [RamificationBound.IntegralDerivations](../../Valuations/RamificationBound/IntegralDerivations.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FieldTheory | 2 | [CuspWeights/InertiaClosed](InertiaClosed.lean) → [Derivations/InertiaLift](../../FieldTheory/Derivations/InertiaLift.lean) |
 | GaloisRepresentations | 1 | [CuspWeights/InertiaClosed](InertiaClosed.lean) → [TameInertia/Structure](../../GaloisRepresentations/TameInertia/Structure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

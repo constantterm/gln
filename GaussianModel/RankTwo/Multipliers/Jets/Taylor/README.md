@@ -16,17 +16,49 @@ One exit from this directory is [Slopes](Slopes.lean), imported by [Multipliers/
 
 [Taylor/Slopes](Slopes.lean) → [Jets/LineBundleJets](../LineBundleJets.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Slopes.lean](Slopes.lean#L146) at line 146
+## Statement of `Taylor.exists_kernel`
 
-~~~lean
-theorem slopes (e : K.S.Fixed E) (o : K.S.V.family.Over fun n => sys (J.source n) (A n)) (b : ∀ᶠ n in hyperfilter ℕ, J.unit n ≤ C * exc (J.source n) (A n))
-~~~
+In this directory, [Taylor.Basic](Basic.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TriangleInequality.lean](TriangleInequality.lean#L25) at line 25
+- $( s )$
 
-~~~lean
-theorem error_ker (h : O.Small B) (z : Centre K L) (m : s ≤ B.members) (p : 0 ≤ β') (l : β' + B.radius ≤ β) (o : K.S.V.family.Over fun n => sys (J.source n) (A n))
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{sys} \thinspace \top \thinspace Y = O . \mathsf{prod} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Taylor.exists_kernel
+    (s) :
+    ∃ Y, sys ⊤ Y = O.prod s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Centre"]
+    m3["KernelGenerators"]
+    m4["HammingFactors"]
+    m5["FrobeniusTwist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Taylor.Defs](Defs.lean) · [Taylor.Basic](Basic.lean) · [Balls.Centre](../../Balls/Centre.lean) · [Taylor.KernelGenerators](KernelGenerators.lean) · [Taylor.HammingFactors](HammingFactors.lean) · [Block.FrobeniusTwist](../../Tails/Block/FrobeniusTwist.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 8 | [Taylor/Slopes](Slopes.lean) → [Jets/LineBundleJets](../../../../SteinbergRankThree/Descent/Tower/Construction/Jets/LineBundleJets.lean) |
 | Tails | 4 | [Taylor/KernelGenerators](KernelGenerators.lean) → [Block/Main](../../Tails/Block/Main.lean) |
 | LineBundleJets.lean | 2 | [Taylor/Slopes](Slopes.lean) → [Jets/LineBundleJets](../LineBundleJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

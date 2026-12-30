@@ -16,17 +16,47 @@ One exit from this directory is [CellIdempotents](CellIdempotents.lean), importe
 
 [BlockProducts/CellIdempotents](CellIdempotents.lean) → [BlockOperators/JointFamily](../../../../NumberFields/AllDegrees/Words/BlockOperators/JointFamily.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CellIdempotents.lean](CellIdempotents.lean#L61) at line 61
+## Statement of `e_eq_cfn_indicator`
 
-~~~lean
-theorem e_lvl {N : B → Lvl Ω} (up : ∀ β a, X.C.cell {ω | a ≤ (ω β).1} = (N β).up.step a)
-~~~
+In this directory, [BlockProducts.CellIdempotents](CellIdempotents.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialFamilies.lean](PolynomialFamilies.lean#L87) at line 87
+- $( \mathsf{hE} : \mathsf{MeasurableSet} \thinspace E )$
 
-~~~lean
-theorem _root_.AbcFoundations.WittJets.Graded.mem_pol {M : FiniteLengthSystem.{0} (PrimeFieldClosure₂ p)} {β : B} {N : Lvl M} {D : ℕ}
-~~~
+The conclusion is
+
+$$
+X . e \thinspace E = \mathsf{cfn} \thinspace X . C \thinspace ( E . \mathsf{indicator} \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_eq_cfn_indicator
+    (hE : MeasurableSet E) :
+    X.e E = cfn X.C (E.indicator 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockOperators"]
+    m1["CellIdempotents"]
+    m2["Subquotient"]
+    m3["JointFamily"]
+    m4["JointProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BlockProducts.BlockOperators](BlockOperators.lean) · [BlockProducts.CellIdempotents](CellIdempotents.lean) · [LengthDimension.Subquotient](../Subquotient.lean) · [BlockOperators.JointFamily](../../../../NumberFields/AllDegrees/Words/BlockOperators/JointFamily.lean) · [LengthDimension.JointProduct](../JointProduct.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 3 | [BlockProducts/CellIdempotents](CellIdempotents.lean) → [BlockOperators/JointFamily](../../../../NumberFields/AllDegrees/Words/BlockOperators/JointFamily.lean) |
 | JointProduct.lean | 2 | [BlockProducts/CellIdempotents](CellIdempotents.lean) → [LengthDimension/JointProduct](../JointProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

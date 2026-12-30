@@ -16,17 +16,55 @@ One exit from this directory is [QuasiPeriodicity](QuasiPeriodicity.lean), impor
 
 [ThetaGrowth/QuasiPeriodicity](QuasiPeriodicity.lean) → [ThetaQuotients/DerivativeSpan](../../AbelianVarieties/ThetaQuotients/DerivativeSpan.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuasiPeriodicity.lean](QuasiPeriodicity.lean#L237) at line 237
+## Statement of `mem_analyticOnBallSubring_iff`
 
-~~~lean
-theorem psi_shift (h : Φ.Fam l) (i s) : ∃ (v : (Fin n → ℂ) → Fin g → ℂ) (κ : Fn n), AnalyticOnNhd ℂ v Φ.T ∧ AnalyticOnNhd ℂ κ Φ.T ∧
-~~~
+In this directory, [ThetaGrowth.Characters](Characters.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Osgood.lean](Osgood.lean#L280) at line 280
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem osgood_analyticOnNhd_of_differentiableOn {E F : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $\lbrace f : \mathsf{Fn} \thinspace n \rbrace$
+
+Here $\mathbf{N1}$ denotes `analyticOnBallSubring`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N1} \thinspace n \thinspace r \leftrightarrow \mathsf{AnalyticOnNhd} \thinspace \mathbb{C} \thinspace f \thinspace ( \mathsf{ball} \thinspace 0 \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_analyticOnBallSubring_iff
+    {n : ℕ}
+    {r : ℝ}
+    {f : Fn n} :
+    f ∈ analyticOnBallSubring n r ↔ AnalyticOnNhd ℂ f (ball 0 r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticGrowth"]
+    m1["Characters"]
+    m2["Recursion"]
+    m3["Tail"]
+    m4["ThetaGrowth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaGrowth.QuadraticGrowth](QuadraticGrowth.lean) · [ThetaGrowth.Characters](Characters.lean) · [TaylorSeries.Recursion](../TaylorSeries/Recursion.lean) · [TaylorSeries.Tail](../TaylorSeries/Tail.lean) · [AbelianFamily.ThetaGrowth](../../Assembly/AbelianFamily/ThetaGrowth.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [ThetaGrowth/QuasiPeriodicity](QuasiPeriodicity.lean) → [ThetaQuotients/DerivativeSpan](../../AbelianVarieties/ThetaQuotients/DerivativeSpan.lean) |
 | PadicPeriodBound | 2 | [ThetaGrowth/Osgood](Osgood.lean) → [ThetaEmbedding/Torus](../../../../PadicPeriodBound/SiegelFamilies/ThetaEmbedding/Torus.lean) |
 | Algebra | 1 | [ThetaGrowth/CauchyEstimate](CauchyEstimate.lean) → [GenericModule/DifferentialPairingProduct](../../Algebra/GenericModule/DifferentialPairingProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

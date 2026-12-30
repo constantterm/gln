@@ -16,17 +16,49 @@ One exit from this directory is [ShimuraDatum](ShimuraDatum.lean), imported by [
 
 [UnitaryShimuraVariety/ShimuraDatum](ShimuraDatum.lean) → [IntegralModels/SplitPlaces](../../ModuliSpaces/IntegralModels/SplitPlaces.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShimuraDatum.lean](ShimuraDatum.lean#L1446) at line 1446
+## Statement of `mem_J`
 
-~~~lean
-theorem genSmooth_holds (hMW : InfinitelyManySplitPlaces) (hSE : ShEx) (hSP : ShProj) (hOB : ModuliObjectBaseChange) (hCx : ExistsLocalSetting) (hSS : ShSmooth)
-~~~
+In this directory, [UnitaryShimuraVariety.AbelianSchemes](AbelianSchemes.lean#L203) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HasseInvariant.lean](HasseInvariant.lean#L32) at line 32
+- $\lbrace x : \mathsf{Ex} \thinspace S \thinspace M \rbrace$
 
-~~~lean
-structure HodgeBundleData {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (ω : Coc S.X) : Type 1 where
-~~~
+The conclusion is
+
+$$
+x \in J \thinspace S \thinspace M \leftrightarrow x . a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_J
+    {x : Ex S M} :
+    x ∈ J S M ↔ x.a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JacobianGeometrically<br/>IntegralOverField"]
+    m1["AbelianSchemes"]
+    m2["JacobianPullback"]
+    m3["RiemannForm"]
+    m4["BaseChange"]
+    m5["DiscreteValuation<br/>Completion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.JacobianGeometricallyIntegralOverField](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/AbelianSchemes/JacobianGeometricallyIntegralOverField.lean) · [UnitaryShimuraVariety.AbelianSchemes](AbelianSchemes.lean) · [AbelianSchemes.JacobianPullback](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/AbelianVarieties/AbelianSchemes/JacobianPullback.lean) · [AbelianSchemes.RiemannForm](../../../../AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/AbelianSchemes/RiemannForm.lean) · [AbelianSchemes.BaseChange](../../AbelianVarieties/AbelianSchemes/BaseChange.lean) · [UnitaryShimuraVariety.DiscreteValuationCompletion](../../Assembly/UnitaryShimuraVariety/DiscreteValuationCompletion.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 17 | [UnitaryShimuraVariety/AbelianSchemes](AbelianSchemes.lean) → [AbelianSchemes/BaseChange](../../AbelianVarieties/AbelianSchemes/BaseChange.lean) |
 | Assembly | 5 | [UnitaryShimuraVariety/ShimuraDatum](ShimuraDatum.lean) → [UnitaryShimuraVariety/CanonicalLifts](../../Assembly/UnitaryShimuraVariety/CanonicalLifts.lean) |
 | Adeles | 2 | [UnitaryShimuraVariety/ComplexAnalysis](ComplexAnalysis.lean) → [UnitarySimilitudes/PrincipalLevels](../../Adeles/UnitarySimilitudes/PrincipalLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

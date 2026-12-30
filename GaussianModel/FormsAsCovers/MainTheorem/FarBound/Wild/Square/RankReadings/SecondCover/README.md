@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Square/RankReadi
 
 [SecondCover/Main](Main.lean) → [RankReadings/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L118) at line 118
+## Statement of `origin_unit`
 
-~~~lean
-theorem exists_sides (slack : ℝ) (N₁ r : ℕ) {R : ℕ} (R0 : 0 < R) : ∀ᶠ K : ℕ in atTop, ∃ Λ > (0 : ℝ≥0), ∃ s : ℝ≥0, ∀ m > (0 : ℝ), ∀ a > (0 : ℝ), ∀ᶠ w : ℝ in 𝓝[>] 0, ∀ᶠ δ : ℝ≥0 in 𝓝[>] 0,
-~~~
+In this directory, [SecondCover.RayTranslate](RayTranslate.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InteriorRank.lean](InteriorRank.lean#L155) at line 155
+- $( t )$
 
-~~~lean
-theorem exists_shown (N₁ r : ℕ) {R : ℕ} (R0 : 0 < R) : ∃ N₀ > 0, ∀ᶠ K : ℕ in atTop, ∃ (Λ' L : ℝ) (s : ℝ≥0), ∀ᶠ Λ : ℝ≥0 in atTop, ∀ {N far k c T 𝓣 ε H κ} {E : Middle.Scene 𝔠 X N far}
-~~~
+The conclusion is
+
+$$
+D . \mathsf{origin} \thinspace t \in X . \mathsf{self} . \mathsf{secs} \thinspace 0 \land D . \mathsf{origin} \thinspace t \cdot D . \mathsf{origin} \thinspace ( - t ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem origin_unit
+    (t) :
+    D.origin t ∈ X.self.secs 0 ∧ D.origin t * D.origin (-t) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestHypotheses"]
+    m1["RayTranslate"]
+    m2["TestStabilisation"]
+    m3["Defs"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SecondCover.TestHypotheses](TestHypotheses.lean) · [SecondCover.RayTranslate](RayTranslate.lean) · [RankReadings.TestStabilisation](../TestStabilisation.lean) · [SheetRelations.Defs](../SheetRelations/Defs.lean) · [SecondCover.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SecondCover/Main](Main.lean) → [RankReadings/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

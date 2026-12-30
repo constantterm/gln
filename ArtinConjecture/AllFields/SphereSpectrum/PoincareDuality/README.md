@@ -16,17 +16,45 @@ One exit from this directory is [HermitianTwist](HermitianTwist.lean), imported 
 
 [PoincareDuality/HermitianTwist](HermitianTwist.lean) → [ZetaOperator/Main](../ZetaOperator/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianTwist.lean](HermitianTwist.lean#L11) at line 11
+## Statement of `simplex_null`
 
-~~~lean
-theorem isSphere_hermTw (p N : ℕ) [Fact p.Prime] [StableData p] [Stable p] (K : Type) {G : Type} [Field K] [NumberField K] [NumberField.IsTotallyComplex K] [Group G]
-~~~
+In this directory, [PoincareDuality.Cells](Cells.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L98) at line 98
+- $\lbrace x \thinspace \tau \thinspace a \rbrace$
 
-~~~lean
-theorem IsSpace.finite {ℓ : V → Y → 𝒜} {v} (h : IsSpace D w r α (ℓ v)) {good f} (hf : (tits K N).IsFam (dimX K N - 1) α good f)
-~~~
+The conclusion is
+
+$$
+a \in ( \mathsf{simplex} \thinspace p \thinspace P \thinspace J ) . \mathsf{null} \thinspace x \thinspace \tau \leftrightarrow a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem simplex_null
+    {x τ a} :
+    a ∈ (simplex p P J).null x τ ↔ a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyDefs"]
+    m1["Cells"]
+    m2["PontryaginThom"]
+    m3["Cech"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SphericalMaps.FamilyDefs](../SphericalMaps/FamilyDefs.lean) · [PoincareDuality.Cells](Cells.lean) · [PoincareDuality.PontryaginThom](PontryaginThom.lean) · [PoincareDuality.Cech](Cech.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ZetaOperator | 3 | [PoincareDuality/HermitianTwist](HermitianTwist.lean) → [ZetaOperator/Main](../ZetaOperator/Main.lean) |
 | BrauerQuotient | 2 | [PoincareDuality/FundamentalCycleDegree](FundamentalCycleDegree.lean) → [FundamentalFamily/LowDegreeExactness](../BrauerQuotient/FundamentalFamily/LowDegreeExactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

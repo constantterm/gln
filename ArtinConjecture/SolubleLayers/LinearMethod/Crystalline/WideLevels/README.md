@@ -16,17 +16,49 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [WideLevels/Construction](Construction.lean) → [Crystalline/WideLevelSite](../WideLevelSite.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L99) at line 99
+## Statement of `exists_good`
 
-~~~lean
-theorem special (o : ArtinSoluble.Aux.Onto D.K ℤ_[p] (pPlaces p ∪ q₀ R) T) (v : D.B.PrimesAboveP D.K) (l : Y.G →ₜ* Multiplicative ℤ_[p]) (t : ∀ (u : D.B.PrimesAboveP D.K) g, l (Y.tor (D.B.loc D.K u.emb …
-~~~
+In this directory, [WideLevels.AuxiliaryPrimes](AuxiliaryPrimes.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetRepresentation.lean](JetRepresentation.lean#L73) at line 73
+- $( D : \mathsf{Setting} \thinspace p )$
 
-~~~lean
-theorem line (R : Root p C A) {M : Matrix (ZMod p) (ZMod p) R.Λ} (e : M.charpoly = (R.ρ R.γ).charpoly) :
-~~~
+The conclusion is
+
+$$
+\exists x : D . \mathsf{GK} , \mathsf{eps} \thinspace p \thinspace x = 1 \land D . \mathsf{to} \Gamma \thinspace x \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_good
+    (D : Setting p) :
+    ∃ x : D.GK, eps p x = 1 ∧ D.toΓ x ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tori"]
+    m1["WideLevels.<br/>AuxiliaryPrimes"]
+    m2["Weights"]
+    m3["SelmerGroups.<br/>AuxiliaryPrimes"]
+    m4["Construction"]
+    m5["Chart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WideLevels.Tori](Tori.lean) · [WideLevels.AuxiliaryPrimes](AuxiliaryPrimes.lean) · [WideLevels.Weights](Weights.lean) · [SelmerGroups.AuxiliaryPrimes](../../../SelmerGroups/AuxiliaryPrimes.lean) · [WideLevels.Construction](Construction.lean) · [ArtinLeadingForms.Chart](../Kurihara/ArtinLeadingForms/Chart.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kurihara | 2 | [WideLevels/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [ArtinLeadingForms/Chart](../Kurihara/ArtinLeadingForms/Chart.lean) |
 | AllFieldsProofs | 1 | [WideLevels/JetRepresentation](JetRepresentation.lean) → [DeterminantAtPoint/CyclotomicCharacter](../../../../AllFieldsProofs/CrystallineLifting/DeterminantAtPoint/CyclotomicCharacter.lean) |
 | WideLevelSite.lean | 1 | [WideLevels/Construction](Construction.lean) → [Crystalline/WideLevelSite](../WideLevelSite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

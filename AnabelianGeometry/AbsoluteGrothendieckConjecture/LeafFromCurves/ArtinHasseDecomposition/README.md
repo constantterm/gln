@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ArtinHasseDecomposition/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `b5_L_lead`
 
-~~~lean
-theorem artinHasseCoeffIntegrality_holds (p : ℕ) [hp : Fact p.Prime] : ConsequenceOfArtinHasseIntegrality p := by
-~~~
+In this directory, [ArtinHasseDecomposition.LogSeries](LogSeries.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GhostCoefficients.lean](GhostCoefficients.lean#L33) at line 33
+- $( y : K )$
 
-~~~lean
-theorem b5_at [CharZero K] (y : ℕ → K) (c : PowerSeries K) (n : ℕ) (hn : 1 ≤ n) (hc : ∀ m < n, coeff m c = 0)
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \mathsf{hm} : m \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `b5_L`.
+
+The conclusion is
+
+$$
+\mathsf{coeff} \thinspace m \thinspace ( \mathbf{N1} \thinspace p \thinspace y \thinspace m ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b5_L_lead
+    (y : K)
+    {m : ℕ}
+    (hm : m ≠ 0) :
+    coeff m (b5_L p y m) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalExponential"]
+    m1["LogSeries"]
+    m2["Decomposition"]
+    m3["Coefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArtinHasse.FormalExponential](../ArtinHasse/FormalExponential.lean) · [ArtinHasseDecomposition.LogSeries](LogSeries.lean) · [ArtinHasseDecomposition.Decomposition](Decomposition.lean) · [ArtinHasseDecomposition.Coefficients](Coefficients.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ArtinHasseDecomposition/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

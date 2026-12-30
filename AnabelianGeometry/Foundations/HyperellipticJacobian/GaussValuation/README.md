@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Hyperelli
 
 [GaussValuation/Main](Main.lean) → [HyperellipticReduction/Main](../../Curves/Curves/HyperellipticReduction/Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `reductionToAdjoinRoot_X_sq_sub_C`
 
-~~~lean
-theorem existsGaussValuationRing_holds : ExistsGaussValuationRing.{u} := by
-~~~
+In this directory, [GaussValuation.ReductionMap](ReductionMap.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticIrreducible.lean](QuadraticIrreducible.lean#L18) at line 18
+- $( \mathsf{fO} : O [ X ] )$
 
-~~~lean
-theorem adjoinRoot_mk_linear_ne_zero {K : Type*} [Field K] (a : K) (u v : K) (huv : u ≠ 0 ∨ v ≠ 0) :
-~~~
+Here $\mathbf{N1}$ denotes `ReductionToAdjoinRoot`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace O \thinspace \mathsf{fO} \thinspace ( X^{2} - C \thinspace \mathsf{fO} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reductionToAdjoinRoot_X_sq_sub_C
+    (fO : O[X]) :
+    ReductionToAdjoinRoot O fO (X ^ 2 - C fO) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionMap"]
+    m1["GaussValuation.Main"]
+    m2["Hyperelliptic<br/>Reduction.Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[GaussValuation.ReductionMap](ReductionMap.lean) · [GaussValuation.Main](Main.lean) · [HyperellipticReduction.Main](../../Curves/Curves/HyperellipticReduction/Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 1 | [GaussValuation/Main](Main.lean) → [HyperellipticReduction/Main](../../Curves/Curves/HyperellipticReduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

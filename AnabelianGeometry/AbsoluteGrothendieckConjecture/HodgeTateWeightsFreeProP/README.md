@@ -16,17 +16,54 @@ One exit from this directory is [Weights/TateVanishing](Weights/TateVanishing.le
 
 [Weights/TateVanishing](Weights/TateVanishing.lean) → [UniformWeights/WeightOrthogonality](../ClosedSurfaceWeights/UniformWeights/WeightOrthogonality.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Weights/TateVanishing.lean](Weights/TateVanishing.lean#L31) at line 31
+## Statement of `exists_cyclotomicChar_ne_one_of_isOpen`
 
-~~~lean
-theorem tate_eq_zero_of_smul_eq_cyclotomicCharPow_mul (hD0 : AbsoluteGrothendieck.SenDataFromTilt.J.diffQuotientLimitZero p) (H : Subgroup (padicInertiaSubgroup p))
-~~~
+In this subtree, [RankOne.RankThreeLemmas](RankOne/RankThreeLemmas.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights/WeightsWellDefined.lean](Weights/WeightsWellDefined.lean#L62) at line 62
+- $( G : \mathsf{Subgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem weightSum_unique : weightSumUniqueness p := by
-~~~
+- $( \mathsf{hG} : \mathsf{IsOpen} \thinspace ( G : \mathsf{Set} \thinspace ( \mathbf{N1} \thinspace p ) ) )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `inertiaCyclotomicCharVal`.
+
+The conclusion is
+
+$$
+\exists \sigma \in G , \mathbf{N2} \thinspace p \thinspace \sigma \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cyclotomicChar_ne_one_of_isOpen
+    (G : Subgroup (padicInertiaSubgroup p))
+    (hG : IsOpen (G : Set (padicInertiaSubgroup p))) :
+    ∃ σ ∈ G, inertiaCyclotomicCharVal p σ ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RankThreeLemmas"]
+    m2["CoboundaryVanishing"]
+    m3["Cyclotomic<br/>CharacterSurjective"]
+    m4["LogCyclotomicCharacter"]
+    m5["FactorMultiplicative"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankOne.Statement](RankOne/Statement.lean) · [RankOne.RankThreeLemmas](RankOne/RankThreeLemmas.lean) · [AbelRelation.CoboundaryVanishing](../RankOneSenTheory/AbelRelation/CoboundaryVanishing.lean) · [CyclotomicTower.CyclotomicCharacterSurjective](../PadicGaloisTowers/CyclotomicTower/CyclotomicCharacterSurjective.lean) · [RankOne.LogCyclotomicCharacter](RankOne/LogCyclotomicCharacter.lean) · [RankOne.FactorMultiplicative](RankOne/FactorMultiplicative.lean)
 
 ## Subdirectories
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 19 | [RankOne/LogCyclotomicCharacter](RankOne/LogCyclotomicCharacter.lean) → [SenWeights/WeightExistence](../DeterminantFactorization/SenWeights/WeightExistence.lean) |
 | OpenGroupSplitting | 12 | [FreeProPGroups/HomCoordinates](FreeProPGroups/HomCoordinates.lean) → [FoxCalculus/ActionMatrixDefs](../OpenGroupSplitting/FoxCalculus/ActionMatrixDefs.lean) |
 | ClosedSurfaceGroups | 11 | [Weights/WeightsWellDefined](Weights/WeightsWellDefined.lean) → [Assembly/MayerVietoris](../ClosedSurfaceGroups/Assembly/MayerVietoris.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Complexe
 
 [RestrictionOfScalars/Pullback](Pullback.lean) → [KroneckerClass/RestrictionOfScalars](../RestrictionOfScalars.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L146) at line 146
+## Statement of `mem_resSub`
 
-~~~lean
-theorem res_sumVertex (v) : restrictScalarsVertex b (sumVertex e v) = sumVertex (resEq d e) (restrictScalarsVertex b v.1, restrictScalarsVertex b v.2) := by
-~~~
+In this directory, [RestrictionOfScalars.AdelicCoordinates](AdelicCoordinates.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAbovePrime.lean](PlacesAbovePrime.lean#L155) at line 155
+- $\lbrace F : \mathsf{Submodule} \thinspace K \thinspace ( J \to K ) \rbrace$
 
-~~~lean
-theorem eps_lt (q : IsQuad X χ) {ζ : K} (h : IsPrimitiveRoot ζ p) (a : Kˣ) : ‖(χ (Units.map (Algebra.norm E) a) : ℂ_[p]) - 1‖ < 1 := by
-~~~
+- $\lbrace l \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{co} \thinspace b \thinspace l \in \mathsf{resSub} \thinspace b \thinspace F \leftrightarrow l \in F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_resSub
+    {F : Submodule K (J → K)}
+    {l} :
+    co b l ∈ resSub b F ↔ l ∈ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAdeles"]
+    m1["RestrictionOfScalars.<br/>AdelicCoordinates"]
+    m2["Pullback"]
+    m3["KroneckerKernel.<br/>AdelicCoordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RestrictionOfScalars.FiniteAdeles](FiniteAdeles.lean) · [RestrictionOfScalars.AdelicCoordinates](AdelicCoordinates.lean) · [RestrictionOfScalars.Pullback](Pullback.lean) · [KroneckerKernel.AdelicCoordinates](../../../SphereSpectrum/BrauerQuotient/KroneckerKernel/AdelicCoordinates.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OrdinaryChains | 2 | [RestrictionOfScalars/Pullback](Pullback.lean) → [Conjugation/KernelClass](../../OrdinaryChains/Conjugation/KernelClass.lean) |
 | RestrictionOfScalars.lean | 2 | [RestrictionOfScalars/PlacesAbovePrime](PlacesAbovePrime.lean) → [KroneckerClass/RestrictionOfScalars](../RestrictionOfScalars.lean) |
 | SphereSpectrum | 2 | [RestrictionOfScalars/Pullback](Pullback.lean) → [EquivariantOperator/KroneckerKernel](../../../SphereSpectrum/EquivariantOperator/KroneckerKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

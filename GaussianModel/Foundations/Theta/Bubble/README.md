@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Thet
 
 [Bubble/Main](Main.lean) → [Theta/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L104) at line 104
+## Statement of `index_inj`
 
-~~~lean
-theorem exists_bubbles [Lines 𝓜] [Reductions L] : ∃ C, Bubbles 𝓜 C := by
-~~~
+In this directory, [Bubble.CauchyMatrix](CauchyMatrix.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L151) at line 151
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace m \times \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem defects_le (hl : l ≤ m) (le : h ≤ h') : defects X p θ ((h' * m * s * Real.log (pnorm p)) • 𝓜.div p) ρ m α l ≤
-~~~
+The conclusion is
+
+$$
+\mathsf{index} \thinspace i = \mathsf{index} \thinspace j \leftrightarrow i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_inj
+    {i j : Fin m × Fin N} :
+    index i = index j ↔ i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockMatrixSize"]
+    m1["CauchyMatrix"]
+    m2["Multipole"]
+    m3["Layer"]
+    m4["Cauchy"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Bubble.BlockMatrixSize](BlockMatrixSize.lean) · [Bubble.CauchyMatrix](CauchyMatrix.lean) · [Bubble.Multipole](Multipole.lean) · [Bubble.Layer](Layer.lean) · [LocalSolutions.Cauchy](../../../LanglandsGroup/Models/Scale/Theta/LocalSolutions/Cauchy.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankTwo | 2 | [Bubble/BlockMatrixSize](BlockMatrixSize.lean) → [Planes/Directions](../../../RankTwo/Planes/Directions.lean) |
 | Main.lean | 1 | [Bubble/Main](Main.lean) → [Theta/Main](../Main.lean) |
 | PCurvature | 1 | [Bubble/DirectSums](DirectSums.lean) → [Bubble/Multipole](../../../../PCurvature/Hull/Unit/Line/Copy/Bubble/Multipole.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

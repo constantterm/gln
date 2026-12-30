@@ -16,17 +16,50 @@ One exit from this directory is [IntersectionOfConditions](IntersectionOfConditi
 
 [Fibres/IntersectionOfConditions](IntersectionOfConditions.lean) → [Cancellation/Main](../DeRham/FiniteGeneration/Cancellation/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntersectionOfConditions.lean](IntersectionOfConditions.lean#L95) at line 95
+## Statement of `not_mem_bad_of_mem_between`
 
-~~~lean
-theorem exists_slopesGE {U : W.Sub} {a c e : ℝ} (h : SlopesLE Sub.deg ⊥ U a) (pos : 0 < c)
-~~~
+In this directory, [Fibres.GridApproximation](GridApproximation.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $( \mathsf{good} : \forall p \in \mathsf{bad} , \mathsf{log} \thinspace p \lt x_{0} )$
 
-~~~lean
-theorem hasFibres_of_hasCurve (C : ℝ) : ∃ C' : ℕ, ∀ {Λ : DepthSpace} {K : Type} [Fintype K] [Group K] [SheetGroup K]
-~~~
+- $( \mathsf{hx} : x_{0} \le x )$
+
+The conclusion is
+
+$$
+\forall p \in \mathsf{between} \thinspace ( \mathsf{exp} \thinspace x ) \thinspace ( \mathsf{exp} \thinspace u ) , p \notin \mathsf{bad}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_bad_of_mem_between
+    (good : ∀ p ∈ bad, log p < x₀)
+    (hx : x₀ ≤ x) :
+    ∀ p ∈ between (exp x) (exp u), p ∉ bad
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AvoidingDivisor"]
+    m1["GridApproximation"]
+    m2["Continuity"]
+    m3["StepMarkings"]
+    m4["Normalisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Fibres.AvoidingDivisor](AvoidingDivisor.lean) · [Fibres.GridApproximation](GridApproximation.lean) · [Fibres.Continuity](Continuity.lean) · [Fibres.StepMarkings](StepMarkings.lean) · [FirstVariation.Normalisation](FirstVariation/Normalisation.lean)
 
 ## Subdirectories
 
@@ -85,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boxes | 4 | [FirstVariation/Main](FirstVariation/Main.lean) → [Ground/Main](../Boxes/Ground/Main.lean) |
 | MonodromyGroup | 2 | [Fibres/Continuity](Continuity.lean) → [Barycentre/Rational](../MonodromyGroup/Barycentre/Rational.lean) |
 | CurvesAndFibres.lean | 1 | [Fibres/Main](Main.lean) → [FontaineMazur/CurvesAndFibres](../CurvesAndFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

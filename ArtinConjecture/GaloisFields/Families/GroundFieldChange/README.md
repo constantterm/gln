@@ -16,17 +16,48 @@ One exit from this directory is [TwoGroundFields](TwoGroundFields.lean), importe
 
 [GroundFieldChange/TwoGroundFields](TwoGroundFields.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwoGroundFields.lean](TwoGroundFields.lean#L116) at line 116
+## Statement of `gal_iff`
 
-~~~lean
-theorem n_K_top_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_top := by
-~~~
+In this directory, [GroundFieldChange.CharacterFields](CharacterFields.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseChange.lean](BaseChange.lean#L24) at line 24
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.baseChange_exists_holds : ArtinGalois.ReciprocityTheoremAssembly.FamilyBaseChangeExistsUniqueAll :=
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_iff
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Induction"]
+    m1["CharacterFields"]
+    m2["FamilySystemTheorems"]
+    m3["ResidueDegrees"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SolubleDescent.Induction](../SolubleDescent/Induction.lean) · [GroundFieldChange.CharacterFields](CharacterFields.lean) · [GaloisFamilies.FamilySystemTheorems](../../Statements/GaloisFamilies/FamilySystemTheorems.lean) · [GroundFieldChange.ResidueDegrees](ResidueDegrees.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChangePeriods | 1 | [GroundFieldChange/BaseChangeData](BaseChangeData.lean) → [BaseChangePeriods/PrimeUnderTamePlace](../BaseChangePeriods/PrimeUnderTamePlace.lean) |
 | CyclicDescent | 1 | [GroundFieldChange/TwoGroundFields](TwoGroundFields.lean) → [CyclicDescent/PlaceTranslation](../CyclicDescent/PlaceTranslation.lean) |
 | PointLifting | 1 | [GroundFieldChange/BaseChangeUniqueness](BaseChangeUniqueness.lean) → [PointLifting/BaseChangeCommutes](../PointLifting/BaseChangeCommutes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,52 @@ One exit from this directory is [OneVariable](OneVariable.lean), imported by [Wi
 
 [Combinations/OneVariable](OneVariable.lean) → [ExactJets/Combinations](../Combinations.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OneVariable.lean](OneVariable.lean#L152) at line 152
+## Statement of `line_zero`
 
-~~~lean
-theorem near_line (hγ : IsWindowProfile p γ) (hE : Unif E) (a : Fin n → ℝ≥0) :
-~~~
+In this directory, [Combinations.OneVariable](OneVariable.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( \gamma : \mathbb{R} \to \mathbb{R}_{\ge 0} )
+$$
+
+- $( E : \mathbf{N1} \to \mathsf{ZMod} \thinspace ( p^{n} ) )$
+
+Here $\mathbf{N1}$ denotes `NameSampleSpace`.
+
+The conclusion is
+
+$$
+S . \mathsf{line} \thinspace \gamma \thinspace n \thinspace 0 \thinspace E = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem line_zero
+    (γ : ℝ → ℝ≥0)
+    (E : NameSampleSpace → ZMod (p ^ n)) :
+    S.line γ n 0 E = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Regrouping"]
+    m1["OneVariable"]
+    m2["Cone"]
+    m3["Combinations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConeSums.Regrouping](../../../Preliminaries/ConeSums/Regrouping.lean) · [Combinations.OneVariable](OneVariable.lean) · [ExactJets.Cone](../Cone.lean) · [ExactJets.Combinations](../Combinations.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Combinations.lean | 1 | [Combinations/OneVariable](OneVariable.lean) → [ExactJets/Combinations](../Combinations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

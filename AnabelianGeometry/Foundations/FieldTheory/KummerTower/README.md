@@ -16,17 +16,61 @@ One exit from this directory is [SeparableFixedField](SeparableFixedField.lean),
 
 [KummerTower/SeparableFixedField](SeparableFixedField.lean) → [OpenSubgroupField/FixedField](../../FundamentalGroups/OpenSubgroupField/FixedField.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparableFixedField.lean](SeparableFixedField.lean#L40) at line 40
+## Statement of `index_fixingSubgroup_eq_finrank`
 
-~~~lean
-theorem separableFixedField_le [IsAlgClosed A] [Algebra.IsAlgebraic L A]
-~~~
+In this directory, [KummerTower.GaloisCorrespondence](GaloisCorrespondence.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFields.lean](FixedFields.lean#L19) at line 19
+- $[ \mathsf{IsAlgClosed} \thinspace A ]$
 
-~~~lean
-theorem mem_of_isSeparable_of_fixed_by_fixingSubgroup {L A : Type} [Field L] [Field A] [Algebra L A] [IsAlgClosed A]
-~~~
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace L \thinspace A ]$
+
+- $( E : \mathbf{N1} \thinspace L \thinspace A )$
+
+- $[ \mathbf{N2} \thinspace L \thinspace E ]$
+
+- $[ \mathsf{IsGalois} \thinspace L \thinspace E ]$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+E . \mathsf{fixingSubgroup} . \mathsf{index} = \mathsf{Module} . \mathsf{finrank} \thinspace L \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_fixingSubgroup_eq_finrank
+    [IsAlgClosed A]
+    [Algebra.IsAlgebraic L A]
+    (E : IntermediateField L A)
+    [FiniteDimensional L E]
+    [IsGalois L E] :
+    E.fixingSubgroup.index = Module.finrank L E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparableFixedField"]
+    m1["GaloisCorrespondence"]
+    m2["MemLp"]
+    m3["KernelField"]
+    m4["OpenSubgroupStabilizer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KummerTower.SeparableFixedField](SeparableFixedField.lean) · [KummerTower.GaloisCorrespondence](GaloisCorrespondence.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [PPartDescent.KernelField](../../ClassFieldTheory/PPartDescent/KernelField.lean) · [FixedRootCount.OpenSubgroupStabilizer](../../FundamentalGroups/FixedRootCount/OpenSubgroupStabilizer.lean)
 
 ## Files here
 
@@ -64,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [KummerTower/SeparableFixedField](SeparableFixedField.lean) → [OpenSubgroupField/FixedField](../../FundamentalGroups/OpenSubgroupField/FixedField.lean) |
 | ClassFieldTheory | 2 | [KummerTower/GaloisCorrespondence](GaloisCorrespondence.lean) → [PPartDescent/KernelField](../../ClassFieldTheory/PPartDescent/KernelField.lean) |
 | GaloisRepresentations | 1 | [KummerTower/Hilbert90](Hilbert90.lean) → [KummerCharacters/Kummer](../../GaloisRepresentations/KummerCharacters/Kummer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

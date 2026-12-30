@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ArthurParameters
 
 [Soergel/Main](Main.lean) → [Ramified/HeckeRepresentation](../HeckeRepresentation.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `forall_cons`
 
-~~~lean
-theorem IsKazhdanLusztigElement.descent (h : IsKazhdanLusztigElement c w) {s : C.Node} (down : ¬(w⁻¹ • s.aff).Pos) :
-~~~
+In this directory, [Soergel.Adjoint](Adjoint.lean#L153) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Character.lean](Character.lean#L247) at line 247
+- $\lbrace P : \mathsf{Sub} \thinspace ( s : : u ) \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem IsKazhdanLusztigElement.coeff_classOf (h : IsKazhdanLusztigElement c w) : coeff y n (classOf c) = χ y _ (std w).e n := by
-~~~
+The conclusion is
+
+$$
+( \forall x , P \thinspace x ) \leftrightarrow \forall b \thinspace x , P \thinspace ( . \mathsf{cons} \thinspace ( b , x ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_cons
+    {P : Sub (s :: u) → Prop} :
+    (∀ x, P x) ↔ ∀ b x, P (.cons (b, x))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Adjoint"]
+    m2["Stalk"]
+    m3["OrdinaryCohomology"]
+    m4["DegreeBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Soergel.Defs](Defs.lean) · [Soergel.Adjoint](Adjoint.lean) · [Satake.Stalk](../../Satake/Stalk.lean) · [Soergel.OrdinaryCohomology](OrdinaryCohomology.lean) · [Soergel.DegreeBound](DegreeBound.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeckeRepresentation.lean | 1 | [Soergel/Main](Main.lean) → [Ramified/HeckeRepresentation](../HeckeRepresentation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/EndTheo
 
 [TotallyRealJInvariant/Main](Main.lean) → [EndTheorems/Part02](../../Assembly/EndTheorems/Part02.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L679) at line 679
+## Statement of `cm`
 
-~~~lean
-theorem rationalEllipticCurveModularityAnyField₂ : RationalEllipticCurveModularityAnyField := rationalEllipticCurveModularity_of_totallyRealJ realJAny
-~~~
+In this directory, [TotallyRealJInvariant.Approximation](Approximation.lean#L139) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximation.lean](Approximation.lean#L207) at line 207
+- $( x \thinspace y : \mathsf{Zb} )$
 
-~~~lean
-theorem solubleTotallyRealApproximation_holds : SolubleTotallyRealApproximation := by
-~~~
+The conclusion is
+
+$$
+( ( x \cdot y : \mathsf{Zb} ) : \mathsf{Qb} ) = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma cm
+    (x y : Zb) :
+    ((x * y : Zb) : Qb) = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Approximation"]
+    m2["GroupRingCancellation"]
+    m3["TwistAndSplitting"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TotallyRealJInvariant.Statement](Statement.lean) · [TotallyRealJInvariant.Approximation](Approximation.lean) · [SolubleTransfers.GroupRingCancellation](../../AutomorphicForms/SolubleTransfers/GroupRingCancellation.lean) · [TotallyRealModularity.TwistAndSplitting](../TotallyRealModularity/TwistAndSplitting.lean) · [TotallyRealJInvariant.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [TotallyRealJInvariant/Main](Main.lean) → [EndTheorems/Part02](../../Assembly/EndTheorems/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

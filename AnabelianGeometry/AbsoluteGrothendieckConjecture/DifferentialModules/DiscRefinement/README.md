@@ -16,17 +16,64 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DiscRefinement/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `exists_mem_Gr_ne_zero`
 
-~~~lean
-theorem loop_main (h : ∀ (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [DiscRefinement.CardinalityBound](CardinalityBound.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionStep.lean](InductionStep.lean#L13) at line 13
+- $( \mathsf{hG} : \mathbf{N1} \thinspace \mathsf{CC} \thinspace \mu 0 \thinspace r )$
 
-~~~lean
-theorem loop_step [IsUltrametricDist CC] [IsAlgClosed CC] (hG : GradedOrGrowthStatement CC μ0 r) (hA : ActionOnCurveDatum CC μ0 r)
-~~~
+- $( y : \mathsf{Point} \thinspace \mathsf{CC} \thinspace \mu 0 \thinspace r )$
+
+- $( x : \mathsf{CC} )$
+
+- $( \mathsf{lam} : \mathbb{R} )$
+
+- $( \mathsf{h1} : \mu 0 \le \mathsf{lam} )$
+
+$$
+( h : y . \mathsf{GrowthSpace}_{2} \thinspace x \thinspace \mathsf{lam} \ne \lbrace 0 \rbrace )
+$$
+
+Here $\mathbf{N1}$ denotes `GradedOrGrowthStatement`.
+
+The conclusion is
+
+$$
+\exists w \in y . \mathsf{GrowthSpace}_{2} \thinspace x \thinspace \mathsf{lam} , w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_Gr_ne_zero
+    (hG : GradedOrGrowthStatement CC μ0 r)
+    (y : Point CC μ0 r)
+    (x : CC)
+    (lam : ℝ)
+    (h1 : μ0 ≤ lam)
+    (h : y.GrowthSpace₂ x lam ≠ {0}) :
+    ∃ w ∈ y.GrowthSpace₂ x lam, w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CardinalityBound"]
+    m2["Splitting"]
+    m3["NonzeroGrowthDiscs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DiscRefinement.Basic](Basic.lean) · [DiscRefinement.CardinalityBound](CardinalityBound.lean) · [DiscRefinement.Splitting](Splitting.lean) · [DiscRefinement.NonzeroGrowthDiscs](NonzeroGrowthDiscs.lean)
 
 ## Files here
 
@@ -57,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [DiscRefinement/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

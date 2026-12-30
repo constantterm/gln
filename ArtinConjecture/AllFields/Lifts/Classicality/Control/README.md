@@ -16,17 +16,48 @@ One exit from this directory is [Hecke](Hecke.lean), imported by [Automorphy/Dua
 
 [Control/Hecke](Hecke.lean) → [DualTwist/HeckeOperators](../../../../AllFieldsProofs/EveryField/Automorphy/DualTwist/HeckeOperators.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hecke.lean](Hecke.lean#L134) at line 134
+## Statement of `exists_ofFn`
 
-~~~lean
-theorem exists_stands (le : ∀ w, P w → w ∈ c.S) : ∃ op : MvPolynomial ({v // v ∉ c.S} × Fin N) O →ₗ[O] MonoidAlgebra O (GLa K N), ∀ T, Stands c P ι a T (op T) := by
-~~~
+In this directory, [Control.CongruenceSubgroupHomology](CongruenceSubgroupHomology.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Embeddings.lean](Embeddings.lean#L63) at line 63
+- $\lbrace t : \mathsf{List} \thinspace G \rbrace$
 
-~~~lean
-theorem exists_ring (j : O →ₐ[ℤ_[p]] Ql p) : ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R) (_ : IsDiscreteValuationRing R) (_ : Algebra ℤ_[p] R)
-~~~
+- $( l : t . \mathsf{length} = n )$
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Fin} \thinspace n \to G , . \mathsf{ofFn} \thinspace v = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofFn
+    {t : List G}
+    (l : t.length = n) :
+    ∃ v : Fin n → G, .ofFn v = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NeatLatticeStabilisers"]
+    m1["Congruence<br/>SubgroupHomology"]
+    m2["Arithmetic<br/>GroupFiniteness"]
+    m3["BlockTriangular<br/>ClassNumber"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Epsilon.NeatLatticeStabilisers](../../../Complexes/OrdinaryChains/Epsilon/NeatLatticeStabilisers.lean) · [Control.CongruenceSubgroupHomology](CongruenceSubgroupHomology.lean) · [Control.ArithmeticGroupFiniteness](ArithmeticGroupFiniteness.lean) · [DoubleCosets.BlockTriangularClassNumber](../../../../AllFieldsProofs/PatchedComplexes/ArithmeticHomologyFiniteness/DoubleCosets/BlockTriangularClassNumber.lean)
 
 ## Subdirectories
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 4 | [Control/Embeddings](Embeddings.lean) → [CuspForms/ClassicalWeight](../../../EveryField/PatchedComplexes/CuspForms/ClassicalWeight.lean) |
 | TameLevel | 3 | [Control/Main](Main.lean) → [Control/Hecke](../../TameLevel/Control/Hecke.lean) |
 | AllFieldsProofs | 2 | [Control/Hecke](Hecke.lean) → [DualTwist/HeckeOperators](../../../../AllFieldsProofs/EveryField/Automorphy/DualTwist/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

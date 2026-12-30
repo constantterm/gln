@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Harnack/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L196) at line 196
+## Statement of `isDisc_enlarge`
 
-~~~lean
-theorem harnackInequality : HarnackInequality := by
-~~~
+In this directory, [Harnack.Discs](Discs.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Thick.lean](Thick.lean#L77) at line 77
+- $( h : D \le D^{\prime} )$
 
-~~~lean
-theorem thickPartConnected : ThickPartConnected := by
-~~~
+The conclusion is
+
+$$
+( W . \mathsf{enlarge} \thinspace h ) . \mathsf{IsDisc} \thinspace z \thinspace R \thinspace s \leftrightarrow W . \mathsf{IsDisc} \thinspace z \thinspace R \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isDisc_enlarge
+    (h : D ≤ D') :
+    (W.enlarge h).IsDisc z R s ↔ W.IsDisc z R s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Analytic"]
+    m1["Discs"]
+    m2["Plane"]
+    m3["Thick"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Index.Analytic](../Analytic.lean) · [Harnack.Discs](Discs.lean) · [Harnack.Plane](Plane.lean) · [Harnack.Thick](Thick.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Harnack/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

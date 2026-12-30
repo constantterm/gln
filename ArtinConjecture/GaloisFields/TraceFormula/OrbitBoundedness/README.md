@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [OrbitBoundedness/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `sX_mul_Tm_eq_one`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xOrbBdd2_holds : ArtinGalois.EllipticWhittakerLocal.XOrbBdd2 := by
-~~~
+In this directory, [OrbitBoundedness.SecondBlockInverse](SecondBlockInverse.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SecondBlock.lean](SecondBlock.lean#L4) at line 4
+- $( n \thinspace r : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.xOrbBddY2_holds : ArtinGalois.EllipticWhittakerLocal.XOrbBddY2 := ArtinGaloisProofs.OrbitMatrixBounds.main
-~~~
+- $( X : \mathsf{Fin} \thinspace ( n - r ) \to \mathsf{Fin} \thinspace r \to Q . y . K )$
+
+The conclusion is
+
+$$
+Q . \mathsf{sX} \thinspace n \thinspace r \thinspace X \cdot \mathsf{Tm} \thinspace Q \thinspace n \thinspace r \thinspace X = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sX_mul_Tm_eq_one
+    (n r : ℕ)
+    (X : Fin (n - r) → Fin r → Q.y.K) :
+    Q.sX n r X * Tm Q n r X = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitBound"]
+    m1["SecondBlockInverse"]
+    m2["TestFunctionBound"]
+    m3["SecondBlockRows"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitOrbitalIntegrals.OrbitBound](../SplitOrbitalIntegrals/OrbitBound.lean) · [OrbitBoundedness.SecondBlockInverse](SecondBlockInverse.lean) · [SplitOrbitalConvergence.TestFunctionBound](../SplitOrbitalConvergence/TestFunctionBound.lean) · [OrbitBoundedness.SecondBlockRows](SecondBlockRows.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [OrbitBoundedness/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

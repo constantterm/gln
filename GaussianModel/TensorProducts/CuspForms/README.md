@@ -16,17 +16,52 @@ One exit from this directory is [SmoothVector](SmoothVector.lean), imported by [
 
 [CuspForms/SmoothVector](SmoothVector.lean) → [UnramifiedPlaces/FromAlmostAllPrimes](../../../AutomorphicForms/UnramifiedPlaces/FromAlmostAllPrimes.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SmoothVector.lean](SmoothVector.lean#L105) at line 105
+## Statement of `exists_upper`
 
-~~~lean
-theorem rapid (k : ℕ) : ∃ C, ∀ h, Cusp.high h ^ k * ‖F h‖ ≤ C := (v.decays k).imp fun _ l h => by simpa [old, Cusp.high] using l (toGL h⁻¹)
-~~~
+In this directory, [CuspForms.Whittaker](Whittaker.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $\lbrace u \rbrace$
 
-~~~lean
-structure IsVector (N : ℕ) (α : Place ℚ → Fin n → ℂ) (F : GL (Fin n) 𝔸 → ℂ) : Prop where
-~~~
+- $( m : u \in \mathsf{unipotents} \thinspace n \thinspace K )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{upper} \thinspace y = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_upper
+    {u}
+    (m : u ∈ unipotents n K) :
+    ∃ y, upper y = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Whittaker"]
+    m2["Iwasawa"]
+    m3["WhittakerRepresentation"]
+    m4["PoincareSeries"]
+    m5["WhittakerDecay"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspForms.Defs](Defs.lean) · [CuspForms.Whittaker](Whittaker.lean) · [Whittaker.Iwasawa](../../AllRanks/CuspForms/Whittaker/Iwasawa.lean) · [PoincareSeries.WhittakerRepresentation](../../Ramanujan/BaseChange/PoincareSeries/WhittakerRepresentation.lean) · [CuspForms.PoincareSeries](PoincareSeries.lean) · [CuspForms.WhittakerDecay](WhittakerDecay.lean)
 
 ## Subdirectories
 
@@ -81,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 1 | [CuspForms/SmoothVector](SmoothVector.lean) → [UnramifiedPlaces/FromAlmostAllPrimes](../../../AutomorphicForms/UnramifiedPlaces/FromAlmostAllPrimes.lean) |
 | Cycles | 1 | [CuspForms/MildlySmooth](MildlySmooth.lean) → [Cycles/PoincareSeries](../Cycles/PoincareSeries.lean) |
 | Volume | 1 | [CuspForms/Defs](Defs.lean) → [Volume/Defs](../Volume/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

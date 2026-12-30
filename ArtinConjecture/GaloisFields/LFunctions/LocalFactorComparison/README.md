@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [LocalFactorComparison/Main](Main.lean) → [ConductorBounds/StepBound](../../../SolubleLayers/AutomorphicForms/ConductorBounds/StepBound.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `zero_of_vertical`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.localFactorComparison_holds : ArtinGalois.ConditionalReductions.GammaQuotientOfHeckeApproximation := ArtinGaloisProofs.LocalFactorComparisonTwist.localFactorCom…
-~~~
+In this directory, [LocalFactorComparison.NonzeroEntireFunctions](NonzeroEntireFunctions.lean#L70) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsomorphismInvariance.lean](IsomorphismInvariance.lean#L135) at line 135
+- $\lbrace f : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-lemma iso_eps {V U : WD x n} (h : V.Iso U) (ε : EpsilonFactorFunction) (Φ : x.W) (ψ : AddChar x.K Circle) (s : ℂ) :
-~~~
+- $( \mathsf{hf} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace f )$
+
+- $( \mathsf{s0} : \mathbb{C} )$
+
+- $( h : \forall \tau : \mathbb{R} , f \thinspace ( \mathsf{s0} + \tau \cdot I ) = 0 )$
+
+The conclusion is
+
+$$
+\forall s , f \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma zero_of_vertical
+    {f : ℂ → ℂ}
+    (hf : Differentiable ℂ f)
+    (s0 : ℂ)
+    (h : ∀ τ : ℝ, f (s0 + τ * I) = 0) :
+    ∀ s, f s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GammaFactors"]
+    m1["NonzeroEntireFunctions"]
+    m2["FrobeniusEigenvalues"]
+    m3["VerticalShift"]
+    m4["Archimedean<br/>EpsilonNonzero"]
+    m5["InertiaInvariants"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalParameters.GammaFactors](../../Families/LocalParameters/GammaFactors.lean) · [LocalFactorComparison.NonzeroEntireFunctions](NonzeroEntireFunctions.lean) · [SmallParameters.FrobeniusEigenvalues](../../GaloisRepresentations/SmallParameters/FrobeniusEigenvalues.lean) · [LocalFactorComparison.VerticalShift](VerticalShift.lean) · [LocalFactorComparison.ArchimedeanEpsilonNonzero](ArchimedeanEpsilonNonzero.lean) · [FrobeniusRoots.InertiaInvariants](../../GaloisRepresentations/FrobeniusRoots/InertiaInvariants.lean)
 
 ## Files here
 
@@ -77,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [LocalFactorComparison/DualIsomorphism](DualIsomorphism.lean) → [OrdinaryPart/OrdinaryParameter](../../Families/OrdinaryPart/OrdinaryParameter.lean) |
 | GaloisRepresentations | 1 | [LocalFactorComparison/NonzeroEntireFunctions](NonzeroEntireFunctions.lean) → [FrobeniusRoots/InertiaInvariants](../../GaloisRepresentations/FrobeniusRoots/InertiaInvariants.lean) |
 | VerticalStripBounds | 1 | [LocalFactorComparison/Main](Main.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../VerticalStripBounds/RamifiedPlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

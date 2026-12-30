@@ -16,17 +16,50 @@ One exit from this directory is [SurfaceGroups](SurfaceGroups.lean), imported by
 
 [FundamentalGroups/SurfaceGroups](SurfaceGroups.lean) → [OpenCurves/Limit](../OpenCurves/Limit.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SurfaceGroups.lean](SurfaceGroups.lean#L121) at line 121
+## Statement of `FiniteRamification₄.mem_range`
 
-~~~lean
-theorem continuous_autCongr [Algebra.IsIntegral F L] (e : L ≃ₐ[F] L') : Continuous e.autCongr :=
-~~~
+In this directory, [FundamentalGroups.FiniteRamification](FiniteRamification.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspsAndCentre.lean](CuspsAndCentre.lean#L247) at line 247
+- $\lbrace x : L \rbrace$
 
-~~~lean
-theorem nonabelian_centreFree_cusps_of_riemannExistence (re : RiemannExistenceStatement) (hQ : Q) (hU : U) (ce : ConstExt) (rr : RiemannRochStatement) (ba : Basics) : M where
-~~~
+- $( \mathsf{hx} : \mathsf{IsAlgebraic} \thinspace k \thinspace x )$
+
+The conclusion is
+
+$$
+\exists a , \iota \thinspace a = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FiniteRamification₄.mem_range
+    {x : L}
+    (hx : IsAlgebraic k x) :
+    ∃ a, ι a = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalGroups"]
+    m1["FiniteRamification"]
+    m2["SectionFixesOnePlace"]
+    m3["Composition"]
+    m4["RiemannExistence<br/>FunctionFields"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.FundamentalGroups](../Statement/FundamentalGroups.lean) · [FundamentalGroups.FiniteRamification](FiniteRamification.lean) · [FundamentalGroups.SectionFixesOnePlace](SectionFixesOnePlace.lean) · [Statement.Composition](../Statement/Composition.lean) · [Layers.RiemannExistenceFunctionFields](../../ReciprocityLaw/Layers/RiemannExistenceFunctionFields.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement | 5 | [FundamentalGroups/ChangeOfConstants](ChangeOfConstants.lean) → [Statement/Composition](../Statement/Composition.lean) |
 | OpenCurves | 4 | [FundamentalGroups/CuspsAndCentre](CuspsAndCentre.lean) → [OpenCurves/HyperbolicCover](../OpenCurves/HyperbolicCover.lean) |
 | AlmostAllPlaces | 2 | [FundamentalGroups/LocalPoints](LocalPoints.lean) → [AlmostAllPlaces/LocalPointsAndRamification](../AlmostAllPlaces/LocalPointsAndRamification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

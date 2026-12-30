@@ -16,17 +16,48 @@ One exit from this directory is [BothFactors](BothFactors.lean), imported by [Ma
 
 [FactorSteps/BothFactors](BothFactors.lean) → [MainTheorem/TorsionBound](../../../../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [BothFactors.lean](BothFactors.lean#L140) at line 140
+## Statement of `exists_root`
 
-~~~lean
-theorem HasSteps.hasBlurs (steps : HasSteps G) (five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => Short.HasFive w) : ∀ᶠ C : Choices G in Main.choices G, ∀ᶠ A in atlases C.toScene,
-~~~
+In this directory, [FactorSteps.HodgeConcave](HodgeConcave.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L21) at line 21
+- $( r : \mathsf{Root} )$
 
-~~~lean
-def IsFinite (d : ℕ) {I : Type} {H : (convex P).Convex} (S : Robustness.Scale I H) (Z : Deg H) : Prop := ∀ (X' : Summit.Model P d) [NeZero d] ⦃u : Deg H⦄ ⦃ν : I → ℝ⦄ ⦃c : ℝ⦄,
-~~~
+- $( c : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists \theta \in \mathsf{Ioc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 , c \cdot r . f \thinspace \theta \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_root
+    (r : Root)
+    (c : ℝ) :
+    ∃ θ ∈ Ioc (0 : ℝ) 1, c * r.f θ ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Splitting"]
+    m1["HodgeConcave"]
+    m2["ModulusBound"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FactorSteps.Splitting](Splitting.lean) · [FactorSteps.HodgeConcave](HodgeConcave.lean) · [FactorSteps.ModulusBound](ModulusBound.lean) · [FactorSteps.Defs](Defs.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FineSheaves | 1 | [FactorSteps/ModulusBound](ModulusBound.lean) → [FineSheaves/DeepModuleScaling](../FineSheaves/DeepModuleScaling.lean) |
 | MainTheorem | 1 | [FactorSteps/BothFactors](BothFactors.lean) → [MainTheorem/TorsionBound](../../../../MainTheorem/TorsionBound.lean) |
 | Robustness | 1 | [FactorSteps/StableDegrees](StableDegrees.lean) → [GoodTest/RobustnessTheorem](../../../../Robustness/GoodTest/RobustnessTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

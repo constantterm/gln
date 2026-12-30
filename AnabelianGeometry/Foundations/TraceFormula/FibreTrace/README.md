@@ -16,17 +16,40 @@ One exit from this directory is [FixedPointTrace](FixedPointTrace.lean), importe
 
 [FibreTrace/FixedPointTrace](FixedPointTrace.lean) → [FibreFrobeniusTrace/FibreSum](../../Algebra/FibreFrobeniusTrace/FibreSum.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedPointTrace.lean](FixedPointTrace.lean#L13) at line 13
+## Statement of `aeval_self`
 
-~~~lean
-theorem fixedPointFibreTrace_holds : PadicSections.G.GeoOfTrU.TrFib2 := by
-~~~
+In this directory, [FibreTrace.Idempotents](Idempotents.lean#L25) gives the following lemma. Section variables and instances remain in scope.
 
-From [FixedPointFactorization.lean](FixedPointFactorization.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-lemma frob_factor2 (hu : IsUnit (aeval (AdjoinRoot.root G) (derivative G))) (p f e : ℕ)
-~~~
+$$
+\mathsf{aeval} \thinspace ( \mathsf{AdjoinRoot} . \mathsf{root} \thinspace G ) \thinspace G = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma aeval_self :
+    aeval (AdjoinRoot.root G) G = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Idempotents"]
+    m1["FrobeniusFixesPoints"]
+    m2["ResidueFieldProduct"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FibreTrace.Idempotents](Idempotents.lean) · [FibreTrace.FrobeniusFixesPoints](FrobeniusFixesPoints.lean) · [FibreTrace.ResidueFieldProduct](ResidueFieldProduct.lean)
 
 ## Files here
 
@@ -61,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebra | 2 | [FibreTrace/FixedPointTrace](FixedPointTrace.lean) → [FibreFrobeniusTrace/FibreSum](../../Algebra/FibreFrobeniusTrace/FibreSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

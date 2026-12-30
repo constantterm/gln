@@ -16,17 +16,48 @@ One exit from this directory is [Jacobian](Jacobian.lean), imported by [NumberFi
 
 [StateSystem/Jacobian](Jacobian.lean) → [RelativeDiscriminant/StateSystem](../StateSystem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jacobian.lean](Jacobian.lean#L114) at line 114
+## Statement of `l1Norm_sub_le`
 
-~~~lean
-theorem aeval_jacobian_ne_zero (c : 𝓛.γ → k) (hS : IsState 𝓛 c a) :
-~~~
+In this directory, [StateSystem.Size](Size.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Size.lean](Size.lean#L103) at line 103
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_bounded_value {e : ℕ} (he : 0 < e) (hξ : ∀ i, Bounded e (ξ i)) (l : Coords 𝓛 a ξ) :
-~~~
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{l1Norm} \thinspace ( P - Q ) \le \mathsf{l1Norm} \thinspace P + \mathsf{l1Norm} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l1Norm_sub_le
+    {σ : Type}
+    (P Q : MvPolynomial σ ℤ) :
+    l1Norm (P - Q) ≤ l1Norm P + l1Norm Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Size"]
+    m2["PolynomialSize"]
+    m3["StateSystem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StateSystem.Defs](Defs.lean) · [StateSystem.Size](Size.lean) · [StateDescent.PolynomialSize](../../SharpDiscriminant/StateDescent/PolynomialSize.lean) · [RelativeDiscriminant.StateSystem](../StateSystem.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StateSystem.lean | 2 | [StateSystem/Jacobian](Jacobian.lean) → [RelativeDiscriminant/StateSystem](../StateSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

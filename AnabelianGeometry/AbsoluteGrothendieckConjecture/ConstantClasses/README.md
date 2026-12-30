@@ -16,17 +16,50 @@ One exit from this directory is [StepStatements](StepStatements.lean), imported 
 
 [ConstantClasses/StepStatements](StepStatements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [StepStatements.lean](StepStatements.lean#L108) at line 108
+## Statement of `mem_antidiagonal_iff_add_eq`
 
-~~~lean
-structure Src {X : Ctx p} {M : Mod X} (z : Pt M) where
-~~~
+In this subtree, [LineRestriction.Diagonal](LineRestriction/Diagonal.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nonpersistence/NoPersistentClass.lean](Nonpersistence/NoPersistentClass.lean#L48) at line 48
+- $\lbrace q : \mathbb{N} \times \mathbb{N} \rbrace$
 
-~~~lean
-theorem noConstantClassOfStep_holds : NoConstantClassOfStep p := fun H hS => Top.familyContainsLevel_of_multiplicityDrops H.2.2.2.2.2.2.2.2.2.1 (multiplicityDropsOfStep_holds p H hS)
-~~~
+- $\lbrace k : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+q \in \mathsf{antidiagonal} \thinspace k \leftrightarrow q . 1 + q . 2 = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_antidiagonal_iff_add_eq
+    {q : ℕ × ℕ}
+    {k : ℕ} :
+    q ∈ antidiagonal k ↔ q.1 + q.2 = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["All"]
+    m1["Diagonal"]
+    m2["LineSubstitution"]
+    m3["Substitution"]
+    m4["LineGaussNorm"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConstantClasses.All](All.lean) · [LineRestriction.Diagonal](LineRestriction/Diagonal.lean) · [LineRestriction.LineSubstitution](LineRestriction/LineSubstitution.lean) · [LeafRestriction.Substitution](LeafRestriction/Substitution.lean) · [LineRestriction.LineGaussNorm](LineRestriction/LineGaussNorm.lean)
 
 ## Subdirectories
 
@@ -95,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 41 | [Nonpersistence/EigensectionMultiplication](Nonpersistence/EigensectionMultiplication.lean) → [ConstantClasses/KernelDimension](../ClosedSurfaceGroups/ConstantClasses/KernelDimension.lean) |
 | ClosedGroupsModuloCusps | 5 | [LeafRestriction/Substitution](LeafRestriction/Substitution.lean) → [DegeneratePlaneSplitting/IteratedSeries](../ClosedGroupsModuloCusps/DegeneratePlaneSplitting/IteratedSeries.lean) |
 | TowerBranchPoint | 3 | [ConstantClasses/StepStatements](StepStatements.lean) → [TowerBranchPoint/Defs](../TowerBranchPoint/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

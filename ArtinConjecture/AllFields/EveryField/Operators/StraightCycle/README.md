@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Opera
 
 [StraightCycle/Main](Main.lean) → [Operators/GaussianIntegral](../GaussianIntegral.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L158) at line 158
+## Statement of `cumulativeSum_lt_iff`
 
-~~~lean
-theorem straight_eq : ∃ e : ℤˣ, ∀ (δ : D → I → k) (G : CurvedCycle.Data L σ δ), ∀ c > 0, G.curveThetaIntegral c o = e • G.straight 1 :=
-~~~
+In this directory, [StraightCycle.WeylChambers](WeylChambers.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaForm.lean](ThetaForm.lean#L78) at line 78
+- $( h : \forall x , 0 \lt t \thinspace x )$
 
-~~~lean
-theorem summable_thetaTerm₂ {H} (hH : IsForm σ ⊥ H) (hϕ : IsThetaAdmissible 1 {(⊥ : Submodule k _)} ϕ) (A) : Summable (tm σ ϕ P R o H A) := by
-~~~
+- $( x \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{cumulativeSum} \thinspace \pi \thinspace t \thinspace x \lt \mathsf{cumulativeSum} \thinspace \pi \thinspace t \thinspace y \leftrightarrow \pi \thinspace x \lt \pi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cumulativeSum_lt_iff
+    (h : ∀ x, 0 < t x)
+    (x y) :
+    cumulativeSum π t x < cumulativeSum π t y ↔ π x < π y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Stokes"]
+    m1["WeylChambers"]
+    m2["ThetaForm"]
+    m3["Main"]
+    m4["ThetaCocycle"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ThetaCocycle.Stokes](../../../../SolubleLayers/LinearMethod/ZetaOperator/ThetaCocycle/Stokes.lean) · [StraightCycle.WeylChambers](WeylChambers.lean) · [StraightCycle.ThetaForm](ThetaForm.lean) · [StraightCycle.Main](Main.lean) · [ZetaOperator.ThetaCocycle](../../../../SolubleLayers/LinearMethod/ZetaOperator/ThetaCocycle.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussianIntegral.lean | 1 | [StraightCycle/Main](Main.lean) → [Operators/GaussianIntegral](../GaussianIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

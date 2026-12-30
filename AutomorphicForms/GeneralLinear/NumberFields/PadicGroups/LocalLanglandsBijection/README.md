@@ -16,17 +16,49 @@ One exit from this directory is [SlopeDecomposition](SlopeDecomposition.lean), i
 
 [LocalLanglandsBijection/SlopeDecomposition](SlopeDecomposition.lean) → [LocalLanglandsComparison/SymmetricPowerTerm](../LocalLanglandsComparison/SymmetricPowerTerm.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SlopeDecomposition.lean](SlopeDecomposition.lean#L146) at line 146
+## Statement of `irred_twist_iff`
 
-~~~lean
-theorem s_slopes {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} {p : Nat.Primes} {t : K →+* PadicAlgCl p} (hp : PlaceOf t v) : St_slopes t := by
-~~~
+In this directory, [LocalLanglandsBijection.DegreeAndFrobenius](DegreeAndFrobenius.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeAndFrobenius.lean](DegreeAndFrobenius.lean#L102) at line 102
+- $( y : \mathbb{R} )$
 
-~~~lean
-theorem primeDegreeK_pos (v : Pl K) : 0 < primeDegreeK v := Well.deg_pos v
-~~~
+The conclusion is
+
+$$
+\mathsf{Irred} \thinspace ( \mathsf{nu} \thinspace ( y \cdot I ) \cdot \varphi ) \leftrightarrow \mathsf{Irred} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem irred_twist_iff
+    (y : ℝ) :
+    Irred (nu (y * I) * φ) ↔ Irred φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["DegreeAndFrobenius"]
+    m2["ResidueDegrees"]
+    m3["InertiaGroupMean"]
+    m4["SlopeDecomposition"]
+    m5["CharacterSummands"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglandsBijection.Steps](Steps.lean) · [LocalLanglandsBijection.DegreeAndFrobenius](DegreeAndFrobenius.lean) · [RankinSelbergPairs.ResidueDegrees](../../LFunctions/RankinSelbergPairs/ResidueDegrees.lean) · [LocalParameters.InertiaGroupMean](../../AutomorphicForms/LocalParameters/InertiaGroupMean.lean) · [LocalLanglandsBijection.SlopeDecomposition](SlopeDecomposition.lean) · [LocalLanglandsBijection.CharacterSummands](CharacterSummands.lean)
 
 ## Files here
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 3 | [LocalLanglandsBijection/Theorem](Theorem.lean) → [DeligneLanglandsConstants/Main](../../LFunctions/DeligneLanglandsConstants/Main.lean) |
 | LocalLanglandsComparison | 3 | [LocalLanglandsBijection/SlopeDecomposition](SlopeDecomposition.lean) → [LocalLanglandsComparison/SymmetricPowerTerm](../LocalLanglandsComparison/SymmetricPowerTerm.lean) |
 | CuspidalSupport | 2 | [LocalLanglandsBijection/SlopeDecomposition](SlopeDecomposition.lean) → [CuspidalSupport/LocalComponents](../CuspidalSupport/LocalComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

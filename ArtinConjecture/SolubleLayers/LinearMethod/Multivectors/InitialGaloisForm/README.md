@@ -16,17 +16,49 @@ One exit from this directory is [FamilyComparison](FamilyComparison.lean), impor
 
 [InitialGaloisForm/FamilyComparison](FamilyComparison.lean) → [Crystalline/HeckeFamily](../../Crystalline/HeckeFamily.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedComparison/Main.lean](InducedComparison/Main.lean#L69) at line 69
+## Statement of `span_top_iff`
 
-~~~lean
-theorem exists_form (i : Λ →+* A) [IsLocalHom i] (η : Cl (RotationKernelField D).toSubgroup T.S →* Aˣ) (hη : ∀ g, (η g : A) - 1 ∈ maximalIdeal A)
-~~~
+In this directory, [InitialGaloisForm.Determinant](Determinant.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeadingForm.lean](LeadingForm.lean#L134) at line 134
+- $\lbrace g : \alpha \to C \rbrace$
 
-~~~lean
-theorem Form.lead {L : R.Level D} {Q : n → Marked p} (lines : L.geo.AreLines Q) (cov : L.Covers Q T) {χ} (clean : χ ∈ L.clean)
-~~~
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{span} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace g ) = \top \leftrightarrow \exists i , g \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_top_iff
+    {g : α → C} :
+    Ideal.span (Set.range g) = ⊤ ↔ ∃ i, g i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Determinant"]
+    m2["VectorBundleRank"]
+    m3["Summands"]
+    m4["EvenTransport"]
+    m5["CommutatorCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blocks.Sections](../../Blocks/Sections.lean) · [InitialGaloisForm.Determinant](Determinant.lean) · [Blocks.VectorBundleRank](../../Blocks/VectorBundleRank.lean) · [Blocks.Summands](../../Blocks/Summands.lean) · [InducedComparison.EvenTransport](InducedComparison/EvenTransport.lean) · [InitialGaloisForm.CommutatorCoordinates](CommutatorCoordinates.lean)
 
 ## Subdirectories
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complements | 2 | [InitialGaloisForm/FamilyComparison](FamilyComparison.lean) → [InitialForms/BaseLayer](../../../Complements/LinearMethod/Multivectors/InitialForms/BaseLayer.lean) |
 | Construction | 2 | [InitialGaloisForm/LeadingForm](LeadingForm.lean) → [Construction/InitialPoint](../Construction/InitialPoint.lean) |
 | Crystalline | 1 | [InitialGaloisForm/FamilyComparison](FamilyComparison.lean) → [Crystalline/HeckeFamily](../../Crystalline/HeckeFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

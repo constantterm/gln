@@ -16,17 +16,52 @@ One exit from this directory is [ExponentialMoments](ExponentialMoments.lean), i
 
 [Counting/ExponentialMoments](ExponentialMoments.lean) → [CoverLaws/GaussianTails](../../CoverLaws/GaussianTails.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentialMoments.lean](ExponentialMoments.lean#L242) at line 242
+## Statement of `moved_symm`
 
-~~~lean
-theorem Gaussian.dist_squeeze {V : ℝ} {y : GaussianFoundations.Flag L} (g : Gaussian V y) (hT : 0 ≤ T) :
-~~~
+In this directory, [Counting.DitheredReadings](DitheredReadings.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DitheredReadings.lean](DitheredReadings.lean#L101) at line 101
+- $( g : \mathsf{Perm} \thinspace \Omega )$
 
-~~~lean
-theorem IsMean.moved_translation (h : IsMean μ Ψ) (hS : S.Exact) (D : ∀ a, Dither (q a) B η k (K a))
-~~~
+- $( y : S . \mathsf{Flag} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\mathsf{moved} \thinspace S \thinspace g . \mathsf{symm} \thinspace y = \mathsf{moved} \thinspace S \thinspace g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moved_symm
+    (g : Perm Ω)
+    (y : S.Flag Ω) :
+    moved S g.symm y = moved S g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mean"]
+    m1["DitheredReadings"]
+    m2["Entropy"]
+    m3["Fixed"]
+    m4["CellCounting"]
+    m5["AlgebraicSystems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Counting.Mean](Mean.lean) · [Counting.DitheredReadings](DitheredReadings.lean) · [Chart.Entropy](../Chart/Entropy.lean) · [Counting.Fixed](Fixed.lean) · [Counting.CellCounting](CellCounting.lean) · [AbelianVarieties.AlgebraicSystems](../../../../../Motives/AbelianVarieties/AlgebraicSystems.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoverLaws | 1 | [Counting/ExponentialMoments](ExponentialMoments.lean) → [CoverLaws/GaussianTails](../../CoverLaws/GaussianTails.lean) |
 | Motives | 1 | [Counting/DitheredReadings](DitheredReadings.lean) → [AbelianVarieties/AlgebraicSystems](../../../../../Motives/AbelianVarieties/AlgebraicSystems.lean) |
 | Noise | 1 | [Counting/DitheredReadings](DitheredReadings.lean) → [Noise/Shear](../../Noise/Shear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

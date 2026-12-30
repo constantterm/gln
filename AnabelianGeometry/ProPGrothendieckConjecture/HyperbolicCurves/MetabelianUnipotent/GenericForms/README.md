@@ -16,17 +16,55 @@ One exit from this directory is [FinitelyManyClasses](FinitelyManyClasses.lean),
 
 [GenericForms/FinitelyManyClasses](FinitelyManyClasses.lean) → [Assembly/Part05](../../Assembly/Part05.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitelyManyClasses.lean](FinitelyManyClasses.lean#L122) at line 122
+## Statement of `res_and_cyclotomic_mul_of_geometric`
 
-~~~lean
-theorem primitivesFromValuesAndPairing_holds : DiscClassesNotFinitelyGenerated := by
-~~~
+In this directory, [GenericForms.MovingZeros](MovingZeros.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetsAndDerivations.lean](JetsAndDerivations.lean#L152) at line 152
+- $\lbrace g : X . \mathsf{Au} \rbrace$
 
-~~~lean
-theorem genericZerosParallelPair_holds : GenericZerosParallelPair := by
-~~~
+- $( m : g \in A . J )$
+
+- $( s : X . \mathsf{Au} )$
+
+The conclusion is
+
+$$
+X . \mathsf{res} \thinspace ( g \cdot s ) = X . \mathsf{res} \thinspace s \land X . \chi \thinspace ( g \cdot s ) = X . \chi \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_and_cyclotomic_mul_of_geometric
+    {g : X.Au}
+    (m : g ∈ A.J)
+    (s : X.Au) :
+    X.res (g * s) = X.res s ∧ X.χ (g * s) = X.χ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointClass"]
+    m1["GenericForms.MovingZeros"]
+    m2["RelationsForceDependence"]
+    m3["SimpleZeros"]
+    m4["Pullback"]
+    m5["WeightOneClasses.<br/>MovingZeros"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericForms.PointClass](PointClass.lean) · [GenericForms.MovingZeros](MovingZeros.lean) · [GenericForms.RelationsForceDependence](RelationsForceDependence.lean) · [GenericForms.SimpleZeros](SimpleZeros.lean) · [GenericForms.Pullback](Pullback.lean) · [WeightOneClasses.MovingZeros](../InvariantSurjection/WeightOneClasses/MovingZeros.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TangentLines | 3 | [GenericForms/FinitelyManyClasses](FinitelyManyClasses.lean) → [TangentLines/TwistedAction](../TangentLines/TwistedAction.lean) |
 | OpenCurves | 1 | [GenericForms/PullbackUpToFactor](PullbackUpToFactor.lean) → [OpenCurves/PullbackOfForms](../OpenCurves/PullbackOfForms.lean) |
 | Parts | 1 | [GenericForms/ClassImageUpToCocycle](ClassImageUpToCocycle.lean) → [Parts/Part01](../Parts/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

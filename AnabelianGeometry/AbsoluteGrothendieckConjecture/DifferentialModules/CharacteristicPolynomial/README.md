@@ -16,17 +16,53 @@ One exit from this directory is [Symmetries](Symmetries.lean), imported by [Abso
 
 [CharacteristicPolynomial/Symmetries](Symmetries.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Symmetries.lean](Symmetries.lean#L6) at line 6
+## Statement of `zero_Gr`
 
-~~~lean
-theorem weightSetSymmetric_of_gradedSenMatrix (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [CharacteristicPolynomial.MovedGrowthSpaces](MovedGrowthSpaces.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovedGrowthSpaces.lean](MovedGrowthSpaces.lean#L14) at line 14
+- $( y : \mathsf{Point} \thinspace \mathsf{CC} \thinspace \mu 0 \thinspace r )$
 
-~~~lean
-theorem charpoly_symmetry_image_basis (g : Sym y σ v) (hσ : ∀ c, ‖σ c‖ = ‖c‖) (hv : ‖v‖ = 1) (x l : CC) (lam : ℝ) (hl0 : l ≠ 0)
-~~~
+- $( x : \mathsf{CC} )$
+
+- $( \mathsf{lam} : \mathbb{R} )$
+
+The conclusion is
+
+$$
+( 0 : \mathsf{Fin} \thinspace r \to y . \Psi ) \in y . \mathsf{GrowthSpace}_{2} \thinspace x \thinspace \mathsf{lam}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_Gr
+    (y : Point CC μ0 r)
+    (x : CC)
+    (lam : ℝ) :
+    (0 : Fin r → y.Ψ) ∈ y.GrowthSpace₂ x lam
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["MovedGrowthSpaces"]
+    m2["SemilinearMap"]
+    m3["ShiftFormula"]
+    m4["Symmetries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CharacteristicPolynomial.Main](Main.lean) · [CharacteristicPolynomial.MovedGrowthSpaces](MovedGrowthSpaces.lean) · [CharacteristicPolynomial.SemilinearMap](SemilinearMap.lean) · [CharacteristicPolynomial.ShiftFormula](ShiftFormula.lean) · [CharacteristicPolynomial.Symmetries](Symmetries.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [CharacteristicPolynomial/Symmetries](Symmetries.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

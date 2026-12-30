@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Unramif
 
 [Norms/Main](Main.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `idem`
 
-~~~lean
-theorem nrm_holds : Nrm := by
-~~~
+In this directory, [Norms.HilbertNinety](HilbertNinety.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertNinety.lean](HilbertNinety.lean#L91) at line 91
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_isUnit_mul_apply_eq_of_norm_eq_one {E A : Type} [Field E] [CommRing A] [Algebra E A] [Finite A] [Finite E] (th : A →+* A) (s : E →+* E) {n : ℕ}
-~~~
+- $[ \mathsf{Monoid} \thinspace M ]$
+
+- $[ \mathsf{Finite} \thinspace M ]$
+
+- $( x : M )$
+
+The conclusion is
+
+$$
+\exists t , x^{( t + 1 )} \cdot x^{( t + 1 )} = x^{( t + 1 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem idem
+    {M : Type}
+    [Monoid M]
+    [Finite M]
+    (x : M) :
+    ∃ t, x ^ (t + 1) * x ^ (t + 1) = x ^ (t + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalNorms"]
+    m1["HilbertNinety"]
+    m2["Main"]
+    m3["CountingStatements"]
+    m4["Rationality"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FunctionFieldLanglands.LocalNorms](../../Statements/FunctionFieldLanglands/LocalNorms.lean) · [Norms.HilbertNinety](HilbertNinety.lean) · [Norms.Main](Main.lean) · [UnramifiedCorrespondence.CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) · [LocalZeta.Rationality](../../LFunctions/LocalZeta/Rationality.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Norms/Main](Main.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) |
 | TraceFormula | 1 | [Norms/Main](Main.lean) → [TwistedConjugacy/Part02](../../TraceFormula/TwistedConjugacy/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

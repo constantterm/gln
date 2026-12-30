@@ -16,17 +16,47 @@ One exit from this directory is [Generators](Generators.lean), imported by [Line
 
 [FittingBounds/Generators](Generators.lean) → [GaloisRepresentations/Freeness](../Freeness.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L77) at line 77
+## Statement of `rk_pos`
 
-~~~lean
-theorem exists_factor (e : ι ≃ κ ⊕ ν) {z x : κ → ι ⊕ ι → C} (h : ∀ i, z i ∈ Submodule.span C (.range x)) :
-~~~
+In this directory, [FittingBounds.UniversalCharacter](UniversalCharacter.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L57) at line 57
+- $( D : R . \mathsf{Setting} \thinspace p )$
 
-~~~lean
-theorem exists_allowed {Al} (hA : Cube.Allowed D Al) (hQ : L.Splits Q) (hU : ∀ g : D.GK, ↑g ∈ L.U → toCl _ S g ∈ U)
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{rk} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_pos
+    (D : R.Setting p) :
+    0 < rk D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplittingDefs"]
+    m1["UniversalCharacter"]
+    m2["BlockMinors"]
+    m3["Defs"]
+    m4["Freeness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Selmer.SplittingDefs](../Selmer/SplittingDefs.lean) · [FittingBounds.UniversalCharacter](UniversalCharacter.lean) · [Divisibility.BlockMinors](../../../FittingIdeals/Divisibility/BlockMinors.lean) · [SelmerLift.Defs](../SelmerLift/Defs.lean) · [GaloisRepresentations.Freeness](../Freeness.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Freeness.lean | 2 | [FittingBounds/Generators](Generators.lean) → [GaloisRepresentations/Freeness](../Freeness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

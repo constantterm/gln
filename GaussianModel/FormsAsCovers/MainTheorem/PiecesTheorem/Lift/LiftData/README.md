@@ -16,17 +16,45 @@ One exit from this directory is [TermData](TermData.lean), imported by [MainTheo
 
 [LiftData/TermData](TermData.lean) → [MainTheorem/CommonData](../../../MainTheorem/CommonData.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TermData.lean](TermData.lean#L55) at line 55
+## Statement of `Sited.nonzero`
 
-~~~lean
-theorem Job.Data.exists_setting (T : J.Data z count apart inf κ θ γ D α b n Φ) (eq : J.g = g + e ∧ e .slow = 0) (r : Presented ((E.pow ν').pow ν)) (same : J.N₀ = relations r s t) {j : ℕ}
-~~~
+In this directory, [LiftData.DominatingSteps](DominatingSteps.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChosenTests.lean](ChosenTests.lean#L29) at line 29
+- $( Z : \mathsf{Sited} \thinspace I \thinspace \pi \thinspace D_{1} \thinspace D_{2} \thinspace z_{1} \thinspace z_{2} \thinspace \beta \thinspace x )$
 
-~~~lean
-theorem exists_turned (s : ℝ) (a : Fin 2 → signs) : ∃ (B : Option (Fin 2) → ℝ) (D : Fin 2 → C.T.P → ℝ), (∀ i, 0 < B i) ∧ (∀ i, IsConvex (D i)) ∧ ∀ᶠ H in Fibres.polars C.Top,
-~~~
+The conclusion is
+
+$$
+I . q_{0} \ne 0 \land I . k \ne 0 \land I . T \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sited.nonzero
+    (Z : Sited I π D₁ D₂ z₁ z₂ β x) :
+    I.q₀ ≠ 0 ∧ I.k ≠ 0 ∧ I.T ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepsAndTwists"]
+    m1["DominatingSteps"]
+    m2["Points"]
+    m3["LiftEstimates"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftData.StepsAndTwists](StepsAndTwists.lean) · [LiftData.DominatingSteps](DominatingSteps.lean) · [GeometricRank.Points](../../StrongRank/GeometricRank/Points.lean) · [MainTheorem.LiftEstimates](../../../MainTheorem/LiftEstimates.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | StrongRank | 3 | [LiftData/TermData](TermData.lean) → [GeometricRank/Existence](../../StrongRank/GeometricRank/Existence.lean) |
 | Comparison | 1 | [LiftData/Faces](Faces.lean) → [FaceValues/TwoCorners](../../Comparison/FaceValues/TwoCorners.lean) |
 | Terms | 1 | [LiftData/FactorDivisors](FactorDivisors.lean) → [Terms/CommonChoices](../../Terms/CommonChoices.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

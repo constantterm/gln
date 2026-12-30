@@ -16,17 +16,49 @@ One exit from this directory is [LatticeNorms](LatticeNorms.lean), imported by [
 
 [LatticeTranslates/LatticeNorms](LatticeNorms.lean) → [RegularityAlongPolarisation/RegularLattices](../../FarBound/LongSheaves/RegularityAlongPolarisation/RegularLattices.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeNorms.lean](LatticeNorms.lean#L75) at line 75
+## Statement of `ball_mono`
 
-~~~lean
-theorem hasDeepNorm {I κ : Type} {l : Filter I} {H q : I → (convex P).Convex} {t : ∀ i, Deg (H i) →₀ ℝ} {m : ∀ i, SameDegrees (H i) (q i) id} (full : ∀ i, IsFull X (t i) (m i))
-~~~
+In this directory, [LatticeTranslates.GeneratedLattice](GeneratedLattice.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedTest.lean](ShiftedTest.lean#L109) at line 109
+- $( l : u \le v )$
 
-~~~lean
-theorem exists_calm_shifted (K M : ℕ) : ∃ C : ℕ, 0 < C ∧ ∀ {P : Type} [Divisors P] {X : Model P d} {H}, X.IsBig H → IsLarge H → ∀ c ≥ (2 * d : ℝ), ∀ δ ∈ Set.Ioc (0 : ℝ) 1, ∀ m, ∃ ε > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{ball} \thinspace X \thinspace h \thinspace u \subseteq \mathsf{ball} \thinspace X \thinspace h \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ball_mono
+    (l : u ≤ v) :
+    ball X h u ⊆ ball X h v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonLatticeRounding"]
+    m1["GeneratedLattice"]
+    m2["TermwiseAgreement"]
+    m3["SiuSection"]
+    m4["NoCommonZero"]
+    m5["LatticeHull"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LatticeTranslates.CommonLatticeRounding](CommonLatticeRounding.lean) · [LatticeTranslates.GeneratedLattice](GeneratedLattice.lean) · [LatticeTests.TermwiseAgreement](../LatticeTests/TermwiseAgreement.lean) · [Diagonal.SiuSection](../SiuSection.lean) · [LatticeTranslates.NoCommonZero](NoCommonZero.lean) · [Sheaves.LatticeHull](../Sheaves/LatticeHull.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 4 | [LatticeTranslates/LatticeNorms](LatticeNorms.lean) → [Thickening/PolynomialTests](../../FarBound/Local/Subquotient/Thickening/PolynomialTests.lean) |
 | Sheaves | 3 | [LatticeTranslates/ShiftedTest](ShiftedTest.lean) → [Sheaves/RegularLatticeScales](../Sheaves/RegularLatticeScales.lean) |
 | UnipotentUntwist.lean | 1 | [LatticeTranslates/LatticeCoordinateChange](LatticeCoordinateChange.lean) → [Diagonal/UnipotentUntwist](../UnipotentUntwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

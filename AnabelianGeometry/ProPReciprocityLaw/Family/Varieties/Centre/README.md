@@ -16,17 +16,46 @@ One exit from this directory is [Path](Path.lean), imported by [Family/Varieties
 
 [Centre/Path](Path.lean) → [Varieties/Centre](../Centre.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Path.lean](Path.lean#L159) at line 159
+## Statement of `base_mem`
 
-~~~lean
-theorem exists_point {ι : ℂ ≃+* ℂ_[p]} (hΓ : IsBranchRing ι.toRingHom Γ) (hF : Φ.Fam l) {I : Set ℂ}
-~~~
+In this directory, [Centre.Path](Path.lean#L77) gives the following theorem. Section variables and instances remain in scope.
 
-From [Branches.lean](Branches.lean#L161) at line 161
+The conclusion is
 
-~~~lean
-theorem exists_forall_algebraic {I : Set ℂ} {c : ℂ} (h : IsAlgebraic (Algebra.adjoin ℤ I) c) :
-~~~
+$$
+w \in \Phi . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem base_mem :
+    w ∈ Φ.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Branches"]
+    m1["Path"]
+    m2["SecondOrderJets"]
+    m3["PadicEigenvectors"]
+    m4["Centre"]
+    m5["TaylorSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Centre.Branches](Branches.lean) · [Centre.Path](Path.lean) · [Isogenies.SecondOrderJets](../../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Isogenies/SecondOrderJets.lean) · [ComplexMultiplication.PadicEigenvectors](../../../../../AbelianVarieties/MumfordTate/TateForms/GaloisRepresentations/ComplexMultiplication/PadicEigenvectors.lean) · [Varieties.Centre](../Centre.lean) · [AlgebraicCentres.TaylorSums](../../../PrimeTwo/PeriodBound/AlgebraicCentres/TaylorSums.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Centre.lean | 1 | [Centre/Path](Path.lean) → [Varieties/Centre](../Centre.lean) |
 | PrimeTwo | 1 | [Centre/Path](Path.lean) → [AlgebraicCentres/TaylorSums](../../../PrimeTwo/PeriodBound/AlgebraicCentres/TaylorSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

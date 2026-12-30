@@ -16,17 +16,50 @@ One exit from this directory is [WeightCondition](WeightCondition.lean), importe
 
 [MaximalProPQuotient/WeightCondition](WeightCondition.lean) → [ProPQuotientInvariants/Genus](../../ClosedSurfaceLevels/ProPQuotientInvariants/Genus.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightCondition.lean](WeightCondition.lean#L56) at line 56
+## Statement of `mem_normaliser_iff_conj_mem`
 
-~~~lean
-theorem WE_of_proP_quotient {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-~~~
+In this directory, [MaximalProPQuotient.KernelGroup](KernelGroup.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPResidual.lean](ProPResidual.lean#L47) at line 47
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem map_mem_procyclic_conj_cusp (hU : IsOpen (U : Set F)) (hq : Continuous q) (hI : Img x q cb tb y) (b : Fin n1) (u : U)
-~~~
+- $\lbrace s : F \rbrace$
+
+The conclusion is
+
+$$
+s \in \mathsf{nz} \thinspace X \leftrightarrow \forall a \in X , s \cdot a \cdot s^{-1} \in X \land s^{-1} \cdot a \cdot s \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_normaliser_iff_conj_mem
+    {X : Subgroup F}
+    {s : F} :
+    s ∈ nz X ↔ ∀ a ∈ X, s * a * s⁻¹ ∈ X ∧ s⁻¹ * a * s ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabiliserProcyclic"]
+    m1["KernelGroup"]
+    m2["MaximalProcyclic<br/>Subgroups"]
+    m3["Main"]
+    m4["Kernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MaximalProPQuotient.PlaceStabiliserProcyclic](PlaceStabiliserProcyclic.lean) · [MaximalProPQuotient.KernelGroup](KernelGroup.lean) · [Double.MaximalProcyclicSubgroups](../../ProPTrees/Double/MaximalProcyclicSubgroups.lean) · [LevelComparison.Main](../Main.lean) · [ProPExtension.Kernel](../../ClosedSurfaceLevels/ProPExtension/Kernel.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceLevels | 8 | [MaximalProPQuotient/WeightCondition](WeightCondition.lean) → [ProPQuotientInvariants/Genus](../../ClosedSurfaceLevels/ProPQuotientInvariants/Genus.lean) |
 | Main.lean | 2 | [MaximalProPQuotient/KernelGroup](KernelGroup.lean) → [LevelComparison/Main](../Main.lean) |
 | NodalDataProfiniteIntegers | 1 | [MaximalProPQuotient/Theorem](Theorem.lean) → [WeightCondition/SubgroupLevel](../../NodalDataProfiniteIntegers/WeightCondition/SubgroupLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

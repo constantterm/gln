@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [ProLSurjection/Main](Main.lean) → [SpecializationIsomorphism/Injective](../SpecializationIsomorphism/Injective.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L53) at line 53
+## Statement of `overPt_iff_eq_pointToPlace`
 
-~~~lean
-theorem of_P4 (hP4 : kummerCharactersOfPuncturedLine) : deckSurjectionBijective :=
-~~~
+In this directory, [ProLSurjection.Hyperbolicity](Hyperbolicity.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hyperbolicity.lean](Hyperbolicity.lean#L88) at line 88
+- $( x : \mathsf{Option} \thinspace k )$
 
-~~~lean
-theorem towerHypothesis_cuspPlaces_of_ptNorm {n : ℕ} (hn : 3 ≤ n) (a : Fin n → Option k) (ha : PtNorm a) :
-~~~
+- $( o : \mathsf{Option} \thinspace ( \mathbf{N1} \thinspace k [ X ] ) )$
+
+Here $\mathbf{N1}$ denotes `HeightOneSpectrum`.
+
+The conclusion is
+
+$$
+\mathsf{OverPt} \thinspace x \thinspace ( \mathsf{pl} \thinspace o ) \leftrightarrow o = \mathsf{pointToPlace} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem overPt_iff_eq_pointToPlace
+    (x : Option k)
+    (o : Option (HeightOneSpectrum k[X])) :
+    OverPt x (pl o) ↔ o = pointToPlace x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusZero"]
+    m1["Hyperbolicity"]
+    m2["GaussRingReduction"]
+    m3["ProjectiveLine.Main"]
+    m4["ProLSurjection.Main"]
+    m5["CuspsOfLine"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedCurves.GenusZero](../../Statements/MarkedCurves/GenusZero.lean) · [ProLSurjection.Hyperbolicity](Hyperbolicity.lean) · [ResidueDiscs.GaussRingReduction](../../Curves/RigidGeometry/ResidueDiscs/GaussRingReduction.lean) · [ProjectiveLine.Main](../../Curves/ProjectiveLine/Main.lean) · [ProLSurjection.Main](Main.lean) · [GroupOfPairs.CuspsOfLine](../GroupOfPairs/CuspsOfLine.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerCharacters | 2 | [ProLSurjection/Hyperbolicity](Hyperbolicity.lean) → [KummerCharacters/Surjective](../KummerCharacters/Surjective.lean) |
 | CompositeValuation | 1 | [ProLSurjection/Hyperbolicity](Hyperbolicity.lean) → [CompositeValuation/RootsOfUnityResidues](../CompositeValuation/RootsOfUnityResidues.lean) |
 | ConstantCusps | 1 | [ProLSurjection/Hyperbolicity](Hyperbolicity.lean) → [ConstantCusps/ThreeCusps](../ConstantCusps/ThreeCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

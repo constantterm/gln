@@ -16,17 +16,49 @@ One exit from this directory is [Local](Local.lean), imported by [Effective/Lift
 
 [Splitting/Local](Local.lean) → [LiftsAtScale/LocalStep](../LocalStep.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Local.lean](Local.lean#L84) at line 84
+## Statement of `Site.inc_mean`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.eventually_hiN_mul_dist_clip_le_atScale : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ {L : Type} [RkLat L] (x : Fil L) (a : ℝ≥0), HasSubGaussianMoments x → (a : ℝ) ≤…
-~~~
+In a related module on the import path, [Lifts.Averaging](../../../../Foundations/JetTheory/Lifts/Averaging.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Translation.lean](Translation.lean#L25) at line 25
+- $( x : S . W . M . F )$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.ev_splits : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ {K : Type} [Field K] [Infinite K] (W : LeveledPartitionPartyModel K) [W.IsDense]
-~~~
+The conclusion is
+
+$$
+( S . \mathsf{inc} \thinspace x ) . \mathsf{mean} = x . \mathsf{mean} \land \mathsf{nrm} \thinspace ( S . \mathsf{inc} \thinspace x ) = \mathsf{nrm} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Site.inc_mean
+    (x : S.W.M.F) :
+    (S.inc x).mean = x.mean ∧ nrm (S.inc x) = nrm x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averaging"]
+    m1["Local"]
+    m2["NumericalBounds"]
+    m3["Translation"]
+    m4["LocalStep"]
+    m5["LengthPreservingMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Lifts.Averaging](../../../../Foundations/JetTheory/Lifts/Averaging.lean) · [Splitting.Local](Local.lean) · [Splitting.NumericalBounds](NumericalBounds.lean) · [Splitting.Translation](Translation.lean) · [LiftsAtScale.LocalStep](../LocalStep.lean) · [DefinableSubmodules.LengthPreservingMaps](../../../../Foundations/Preliminaries/DefinableSubmodules/LengthPreservingMaps.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalStep.lean | 1 | [Splitting/Local](Local.lean) → [LiftsAtScale/LocalStep](../LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

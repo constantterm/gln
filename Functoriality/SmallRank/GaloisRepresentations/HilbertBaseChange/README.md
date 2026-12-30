@@ -16,17 +16,49 @@ One exit from this directory is [UltrametricIntegers](UltrametricIntegers.lean),
 
 [HilbertBaseChange/UltrametricIntegers](UltrametricIntegers.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UltrametricIntegers.lean](UltrametricIntegers.lean#L1989) at line 1989
+## Statement of `exists_eq_mul_doubleCosetRep_mul`
 
-~~~lean
-theorem span (hP : QuaternionJacquetLanglands.UnitaryFormsSpannedByQuaternionic) (hR : QuaternionJacquetLanglands.RestrictionToUnitaryGroup) :
-~~~
+In this directory, [HilbertBaseChange.UltrametricIntegers](UltrametricIntegers.lean#L681) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximumPrinciple.lean](MaximumPrinciple.lean#L1868) at line 1868
+- $( x : \Gamma )$
 
-~~~lean
-theorem levelRaising_of_satakeRatio (hG : SatakeRatioForcesDetOneInvariance) : LRz := HilbertGaloisRepresentation.IsRamificationPair.levelRaising_modPrimePower hG
-~~~
+The conclusion is
+
+$$
+\exists \delta \in \Delta , \exists u \in U_{1} , x = \delta \cdot \mathsf{rp} \thinspace \Delta \thinspace U_{1} \thinspace x \cdot u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_doubleCosetRep_mul
+    (x : Γ) :
+    ∃ δ ∈ Δ, ∃ u ∈ U₁, x = δ * rp Δ U₁ x * u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["UltrametricIntegers"]
+    m2["GeneralLinearGroup"]
+    m3["Main"]
+    m4["Crystallinity"]
+    m5["LinearlyDisjointNorms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [HilbertBaseChange.UltrametricIntegers](UltrametricIntegers.lean) · [Characters.GeneralLinearGroup](../../PadicGroups/Characters/GeneralLinearGroup.lean) · [AdmissibleRepresentations.Main](../../PadicHodgeTheory/AdmissibleRepresentations/Main.lean) · [HilbertBaseChange.Crystallinity](Crystallinity.lean) · [HilbertBaseChange.LinearlyDisjointNorms](LinearlyDisjointNorms.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [HilbertBaseChange/UltrametricIntegers](UltrametricIntegers.lean) → [CrystallineBox/SemisimpleLimit](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/CrystallineBox/SemisimpleLimit.lean) |
 | HilbertModularForms | 3 | [HilbertBaseChange/UltrametricIntegers](UltrametricIntegers.lean) → [HilbertModularForms/Contragredient](../HilbertModularForms/Contragredient.lean) |
 | TraceFormula | 3 | [HilbertBaseChange/UltrametricIntegers](UltrametricIntegers.lean) → [QuaternionComparison/QuadraticEmbeddings](../../TraceFormula/QuaternionComparison/QuadraticEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

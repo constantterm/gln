@@ -16,17 +16,52 @@ One exit from this directory is [LocalDataOverP](LocalDataOverP.lean), imported 
 
 [RefinementsAtP/LocalDataOverP](LocalDataOverP.lean) → [SemistableBase/Main](../../PadicHodgeTheory/SemistableBase/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalDataOverP.lean](LocalDataOverP.lean#L497) at line 497
+## Statement of `exists_mem_kernelFlag_succ_not_mem`
 
-~~~lean
-theorem matchB : T.MatchB := SemistableCompatibility.matchB_of NonPolarizableAndCovers.cuspFormPointExists_holds NonPolarizableAndCovers.iwLoc localGlobalIwahoriDefinite_holds
-~~~
+In this directory, [RefinementsAtP.LimitPeriods](LimitPeriods.lean#L498) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligneFrobenius.lean](WeilDeligneFrobenius.lean#L123) at line 123
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem SemistableCompatibility.localGlobalIwahoriDefinite_of_limF_theta : NonPolarizableAndCovers.GaloisWeightInterpolation → NonPolarizableAndCovers.SphericalPointProperty → NonPolarizableAndCovers.Po…
-~~~
+- $( \mathsf{hk} : k \lt m )$
+
+The conclusion is
+
+$$
+\exists v \in \mathsf{kernelFlag} \thinspace x \thinspace ( k + 1 ) , v \notin \mathsf{kernelFlag} \thinspace x \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_kernelFlag_succ_not_mem
+    (k : ℕ)
+    (hk : k < m) :
+    ∃ v ∈ kernelFlag x (k + 1), v ∉ kernelFlag x k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusInvariants"]
+    m1["LimitPeriods"]
+    m2["NilpotentUpperTriangular"]
+    m3["MemLp"]
+    m4["LocalDataOverP"]
+    m5["LimitFlags"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RefinementsAtP.FrobeniusInvariants](FrobeniusInvariants.lean) · [RefinementsAtP.LimitPeriods](LimitPeriods.lean) · [RefinementsAtP.NilpotentUpperTriangular](NilpotentUpperTriangular.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RefinementsAtP.LocalDataOverP](LocalDataOverP.lean) · [RefinementsAtP.LimitFlags](LimitFlags.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 6 | [RefinementsAtP/ExtensionContainingConjugates](ExtensionContainingConjugates.lean) → [GaloisDeformations/RefinedLimitFlag](../../Families/GaloisDeformations/RefinedLimitFlag.lean) |
 | Statements | 3 | [RefinementsAtP/LocalDataOverP](LocalDataOverP.lean) → [WeightChange/GaloisPointData](../../Statements/WeightChange/GaloisPointData.lean) |
 | ArtinConjecture | 2 | [RefinementsAtP/FrobeniusFlags](FrobeniusFlags.lean) → [UnbrokenRestriction/Slope](../../../../ArtinConjecture/AllFieldsProofs/PotentialDiagonalizability/UnbrokenRestriction/Slope.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

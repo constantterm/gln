@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FamilyCount/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `integers_isUnit_iff`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.aFamCount_holds : ArtinGalois.BaseChangeLemmaOfInputs.AFamCount :=
-~~~
+In this directory, [FamilyCount.TwistedRepresentation](TwistedRepresentation.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalence.lean](Equivalence.lean#L69) at line 69
+- $\lbrace y : x . v . \mathbf{N1} \thinspace x . F \rbrace$
 
-~~~lean
-theorem familyRelationsAreEquivalences_of_centralCharacter (descentField1 : ArtinGalois.AutomorphicHeckeAnalysis.MembersShareCentralCharacter) : ArtinGalois.AutomorphicHeckeAnalysis.FamilyRelationsAreEq…
-~~~
+Here $\mathbf{N1}$ denotes `adicCompletionIntegers`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace y \leftrightarrow \mathsf{Valued} . v \thinspace ( y : x . K ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integers_isUnit_iff
+    {y : x.v.adicCompletionIntegers x.F} :
+    IsUnit y ↔ Valued.v (y : x.K) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reduction"]
+    m1["TwistedRepresentation"]
+    m2["LocalCount"]
+    m3["CongruenceEigenvector"]
+    m4["MatrixNearOne"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FamilyCount.Reduction](Reduction.lean) · [FamilyCount.TwistedRepresentation](TwistedRepresentation.lean) · [FamilyCount.LocalCount](LocalCount.lean) · [FamilyCount.CongruenceEigenvector](CongruenceEigenvector.lean) · [FamilyCount.MatrixNearOne](MatrixNearOne.lean)
 
 ## Files here
 
@@ -95,5 +127,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 4 | [FamilyCount/ComponentsIsomorphic](ComponentsIsomorphic.lean) → [EpsilonFactors/FamilyPoint](../../LFunctions/EpsilonFactors/FamilyPoint.lean) |
 | LocalComponents | 3 | [FamilyCount/UnramifiedCharacter](UnramifiedCharacter.lean) → [LocalComponents/TwistedDual](../LocalComponents/TwistedDual.lean) |
 | SolubleLayers | 2 | [FamilyCount/CentralCharacterUnique](CentralCharacterUnique.lean) → [EpsilonFactors/CentralCharacterAtInfinity](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/CentralCharacterAtInfinity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

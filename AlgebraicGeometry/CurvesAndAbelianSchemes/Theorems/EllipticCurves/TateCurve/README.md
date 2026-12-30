@@ -16,17 +16,44 @@ One exit from this directory is [WeierstrassGaloisPointsEquivSignTwist](Weierstr
 
 [TateCurve/WeierstrassGaloisPointsEquivSignTwist](WeierstrassGaloisPointsEquivSignTwist.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeierstrassGaloisPointsEquivSignTwist.lean](WeierstrassGaloisPointsEquivSignTwist.lean#L11) at line 11
+## Statement of `TateCurve.lineCoeff_eq_zero`
 
-~~~lean
-theorem WeierstrassCurve.exists_addEquiv_point_tateCurve_signTwist_of_variableChange_galois_signBehavior
-~~~
+In this directory, [TateCurve.LineCoefficientsVanish](LineCoefficientsVanish.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeierstrassTateParameterExists.lean](WeierstrassTateParameterExists.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem WeierstrassCurve.exists_tateParameter_of_prime_dvd_discr (W : WeierstrassCurve ℤ) (ℓ : ℕ) [Fact ℓ.Prime]
-~~~
+$$
+\forall N \thinspace k : \mathbb{N} , 1 \le k \to k \le N \to \mathsf{lineCoeff} \thinspace N \thinspace k = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem TateCurve.lineCoeff_eq_zero :
+    ∀ N k : ℕ, 1 ≤ k → k ≤ N → lineCoeff N k = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["TateCurve.Line<br/>CoefficientsVanish"]
+    m2["WeierstrassDefect<br/>Coefficients"]
+    m3["TateCurveEquation.<br/>LineCoefficientsVanish"]
+    m4["DefectCoefficientsVanish"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TateCurve.LineCoefficientsVanish](LineCoefficientsVanish.lean) · [TateCurve.WeierstrassDefectCoefficients](../../../Definitions/TateCurve/WeierstrassDefectCoefficients.lean) · [TateCurveEquation.LineCoefficientsVanish](../../../Proofs/TateCurveEquation/LineCoefficientsVanish.lean) · [TateCurveEquation.DefectCoefficientsVanish](../../../Proofs/TateCurveEquation/DefectCoefficientsVanish.lean)
 
 ## Files here
 
@@ -85,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 87 | [TateCurve/NormC6](NormC6.lean) → [TateUniformization/WeierstrassVariableChangeGaloisSign](../../../Proofs/TateUniformization/WeierstrassVariableChangeGaloisSign.lean) |
 | Definitions | 9 | [TateCurve/XCoordinateQExpansion](XCoordinateQExpansion.lean) → [TateCurve/SymmetricAdditionDistinctPoints](../../../Definitions/TateCurve/SymmetricAdditionDistinctPoints.lean) |
 | Reciprocity | 8 | [TateCurve/WeierstrassGaloisPointsEquivSignTwist](WeierstrassGaloisPointsEquivSignTwist.lean) → [Conclusions/EllipticCurves](../../../../../Reciprocity/FontaineMazur/Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

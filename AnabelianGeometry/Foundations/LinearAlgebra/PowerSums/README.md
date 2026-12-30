@@ -16,17 +16,44 @@ One exit from this directory is [CoefficientVanishing](CoefficientVanishing.lean
 
 [PowerSums/CoefficientVanishing](CoefficientVanishing.lean) → [LocalSystems/Roots](../../EtaleCohomology/LocalSystems/Roots.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientVanishing.lean](CoefficientVanishing.lean#L35) at line 35
+## Statement of `e1_holds`
 
-~~~lean
-theorem e1_holds : E1 := by
-~~~
+In this directory, [PowerSums.CoefficientVanishing](CoefficientVanishing.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [TopTerm.lean](TopTerm.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem e3_holds : E3 := by
-~~~
+$$
+\mathsf{E1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e1_holds :
+    E1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompactGroupWithDegree"]
+    m1["CoefficientVanishing"]
+    m2["Conjugates"]
+    m3["Roots"]
+    m4["MainTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitRoot.CompactGroupWithDegree](../../Statements/UnitRoot/CompactGroupWithDegree.lean) · [PowerSums.CoefficientVanishing](CoefficientVanishing.lean) · [PowerSums.Conjugates](Conjugates.lean) · [LocalSystems.Roots](../../EtaleCohomology/LocalSystems/Roots.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [PowerSums/CoefficientVanishing](CoefficientVanishing.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | EtaleCohomology | 1 | [PowerSums/CoefficientVanishing](CoefficientVanishing.lean) → [LocalSystems/Roots](../../EtaleCohomology/LocalSystems/Roots.lean) |
 | TraceFormula | 1 | [PowerSums/CoefficientVanishing](CoefficientVanishing.lean) → [SatakeMatching/NonProportionality](../../TraceFormula/SatakeMatching/NonProportionality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

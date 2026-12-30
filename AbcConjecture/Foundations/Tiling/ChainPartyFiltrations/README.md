@@ -16,17 +16,47 @@ One exit from this directory is [Renaming](Renaming.lean), imported by [Foundati
 
 [ChainPartyFiltrations/Renaming](Renaming.lean) → [Tiling/ModelAtZeroLaws](../ModelAtZeroLaws.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Renaming.lean](Renaming.lean#L15) at line 15
+## Statement of `mass_eq_one`
 
-~~~lean
-theorem rel_steps_move {r : HeightedRankFunction (LeveledPartitionParty Bit) (LeveledPartitionParty Bit)} (h : Level0 r) (ρ : LengthRealization r) {ι σ : Type} [Fintype ι]
-~~~
+In this directory, [ChainPartyFiltrations.Steps](Steps.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L70) at line 70
+- $( j : J )$
 
-~~~lean
-theorem inner_eq_gram {x y : W.N.F} (hx : ∀ b, x.step b = W.read Unit (ρ.cut ⟨r₀, 0⟩ (pc j) 0 b))
-~~~
+The conclusion is
+
+$$
+W . N . \mathsf{mass} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_eq_one
+    (j : J) :
+    W.N.mass = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quadrant"]
+    m1["Steps"]
+    m2["FiltrationOfLaw"]
+    m3["RaysInFrame"]
+    m4["ModelAtZeroLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Probability.Quadrant](../../Preliminaries/Probability/Quadrant.lean) · [ChainPartyFiltrations.Steps](Steps.lean) · [LevelFunctions.FiltrationOfLaw](../../HadamardValuedLattices/LevelFunctions/FiltrationOfLaw.lean) · [Tiling.RaysInFrame](../RaysInFrame.lean) · [Tiling.ModelAtZeroLaws](../ModelAtZeroLaws.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModelAtZeroLaws.lean | 2 | [ChainPartyFiltrations/Renaming](Renaming.lean) → [Tiling/ModelAtZeroLaws](../ModelAtZeroLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

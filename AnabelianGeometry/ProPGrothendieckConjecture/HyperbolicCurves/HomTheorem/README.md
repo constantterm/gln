@@ -16,17 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [HomTheorem/Statement](Statement.lean) → [Part03/Main](../../Curves/Part03/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L36) at line 36
+## Statement of `th_mul`
 
-~~~lean
-theorem th_head : NonabelianMapGeometricIff ∧ ProPGroupMapExamples ∧ MM :=
-~~~
+In this directory, [HomTheorem.InducedMaps](InducedMaps.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedMaps.lean](InducedMaps.lean#L62) at line 62
+- $( s : \mathsf{Function} . \mathsf{Surjective} \thinspace k )$
 
-~~~lean
-theorem th_geo [Algebra.IsAlgebraic M X'.Ω] {π : X'.Au → Q} (i : InducesGroupMap (X'.PointwiseFixingSubgroup M) π .refl k) (φ : Q →* R) (θ : X'.Ω ≃ₐ[Qb p] X'.Ω) :
-~~~
+- $( v : \mathbf{N1} \thinspace k \thinspace V \thinspace k^{\prime} \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `IsCompletedLevel`.
+
+The conclusion is
+
+$$
+\forall a \in V , \forall b \in V , q \thinspace ( a \cdot b ) = q \thinspace a \cdot q \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_mul
+    (s : Function.Surjective k)
+    (v : IsCompletedLevel k V k' q) :
+    ∀ a ∈ V, ∀ b ∈ V, q (a * b) = q a * q b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallAdditiveMap"]
+    m1["InducedMaps"]
+    m2["KummerRigidity"]
+    m3["UnramifiedMap"]
+    m4["Main"]
+    m5["PointsAndLines"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbsoluteGenusZero.SmallAdditiveMap](../../AbsoluteGenusZero/SmallAdditiveMap.lean) · [HomTheorem.InducedMaps](InducedMaps.lean) · [TripodMaps.KummerRigidity](../TripodMaps/KummerRigidity.lean) · [Reductions.UnramifiedMap](../Reductions/UnramifiedMap.lean) · [HomTheorem.Main](Main.lean) · [Forms.PointsAndLines](../AffineCurves/Forms/PointsAndLines.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurves | 1 | [HomTheorem/InducedMaps](InducedMaps.lean) → [Forms/PointsAndLines](../AffineCurves/Forms/PointsAndLines.lean) |
 | Assembly | 1 | [HomTheorem/Statement](Statement.lean) → [Assembly/Part02](../Assembly/Part02.lean) |
 | Punctures | 1 | [HomTheorem/Statement](Statement.lean) → [Punctures/WeightZeroConsequence](../Punctures/WeightZeroConsequence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

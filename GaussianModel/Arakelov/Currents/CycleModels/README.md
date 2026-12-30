@@ -16,17 +16,45 @@ One exit from this directory is [SubvarietyNeighbourhood](SubvarietyNeighbourhoo
 
 [CycleModels/SubvarietyNeighbourhood](SubvarietyNeighbourhood.lean) → [Hodge/CurrentsAtInfinity](../../Hodge/CurrentsAtInfinity.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubvarietyNeighbourhood.lean](SubvarietyNeighbourhood.lean#L67) at line 67
+## Statement of `exists_denominator`
 
-~~~lean
-theorem supports [Z.Homog I] (a₀ : ℕ) : ∃ s : Finset ℕ, (∀ k ∈ s, a₀ ≤ k) ∧ ∀ a ∈ closed S, a ∈ charge S 0 →
-~~~
+In this directory, [CycleModels.LatticeTensorProducts](LatticeTensorProducts.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+- $( c : \kappa \to E )$
 
-~~~lean
-theorem on_eq (W : Obj) [h : W.HasMovingFactors] : 𝔓.on W = 𝔓.has W.var := dite_eq_left h
-~~~
+The conclusion is
+
+$$
+\exists d : E , \mathsf{IsUnit} \thinspace d \land \forall k , 0 \le v \thinspace ( c \thinspace k \cdot d )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator
+    (c : κ → E) :
+    ∃ d : E, IsUnit d ∧ ∀ k, 0 ≤ v (c k * d)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeVolumes"]
+    m1["LatticeTensorProducts"]
+    m2["LatticeOnFrame"]
+    m3["PointEvaluationSample"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CycleModels.LatticeVolumes](LatticeVolumes.lean) · [CycleModels.LatticeTensorProducts](LatticeTensorProducts.lean) · [SpectralParts.LatticeOnFrame](../../../QuaternionForms/Complements/Fields/SpectralParts/LatticeOnFrame.lean) · [CycleModels.PointEvaluationSample](PointEvaluationSample.lean)
 
 ## Files here
 
@@ -92,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fubini.lean | 1 | [CycleModels/SpherePreservingMaps](SpherePreservingMaps.lean) → [Currents/Fubini](../Fubini.lean) |
 | Hodge | 1 | [CycleModels/SubvarietyNeighbourhood](SubvarietyNeighbourhood.lean) → [Hodge/CurrentsAtInfinity](../../Hodge/CurrentsAtInfinity.lean) |
 | SphereIsometries.lean | 1 | [CycleModels/MeanVolumes](MeanVolumes.lean) → [Currents/SphereIsometries](../SphereIsometries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

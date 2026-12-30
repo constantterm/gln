@@ -16,17 +16,50 @@ One exit from this directory is [DivisionAlgebra](DivisionAlgebra.lean), importe
 
 [LabelledFunctions/DivisionAlgebra](DivisionAlgebra.lean) → [GenericFibre/LatticeInverseTranspose](../../FilledFibre/GenericFibre/LatticeInverseTranspose.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisionAlgebra.lean](DivisionAlgebra.lean#L92) at line 92
+## Statement of `exists_exponent_sub_mem`
 
-~~~lean
-theorem exists_setting {W : Set P.G} (o : IsOpen W) (e : W.Nonempty) (c : IsCompact (closure W)) :
-~~~
+In this directory, [LabelledFunctions.FundamentalDomainLabels](FundamentalDomainLabels.lean#L204) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Data.lean](Data.lean#L96) at line 96
+- $( o : \mathsf{IsOpen} \thinspace ( \Lambda : \mathsf{Set} \thinspace ( \mathsf{LabelExponent} \thinspace n ) ) )$
 
-~~~lean
-@[simp] theorem mem_below {𝕜 : Coef} {Y ρ} {f : Pt n → Cl} : f ∈ below 𝕜 Y ρ ↔ ∀ z ∈ Y, ‖f z‖₊ ≤ ρ z := .rfl
-~~~
+- $( c )$
+
+The conclusion is
+
+$$
+\exists a , L . \mathsf{proj} \thinspace a = 1 \land L . \mathsf{expo} \thinspace a - c \in \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_exponent_sub_mem
+    (o : IsOpen (Λ : Set (LabelExponent n)))
+    (c) :
+    ∃ a, L.proj a = 1 ∧ L.expo a - c ∈ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Data"]
+    m1["FundamentalDomainLabels"]
+    m2["TestExtension"]
+    m3["DivisionAlgebra"]
+    m4["Functions"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LabelledFunctions.Data](Data.lean) · [LabelledFunctions.FundamentalDomainLabels](FundamentalDomainLabels.lean) · [LabelledFunctions.TestExtension](TestExtension.lean) · [LabelledFunctions.DivisionAlgebra](DivisionAlgebra.lean) · [LabelledFunctions.Functions](Functions.lean)
 
 ## Files here
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hartogs | 1 | [LabelledFunctions/Defs](Defs.lean) → [Hartogs/Defs](../Hartogs/Defs.lean) |
 | Montel | 1 | [LabelledFunctions/BipolarTheorem](BipolarTheorem.lean) → [Montel/StableReadings](../Montel/StableReadings.lean) |
 | PotentialTheory | 1 | [LabelledFunctions/Defs](Defs.lean) → [PotentialTheory/MaximumForSections](../PotentialTheory/MaximumForSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

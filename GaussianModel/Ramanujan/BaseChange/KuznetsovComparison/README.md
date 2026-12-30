@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/BaseCh
 
 [KuznetsovComparison/Main](Main.lean) → [BaseChange/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `of_wide_ne`
 
-~~~lean
-theorem slowKuznetsov [NeZero n] (t : ∀ (L : Type) [Field L] [NumberField L] (w : Place L), ¬w.asIdeal.absNorm.Prime → Tempered n w) :
-~~~
+In this directory, [KuznetsovComparison.LocalTransfer](LocalTransfer.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdeleTruncation.lean](AdeleTruncation.lean#L103) at line 103
+- $( h : \mathsf{wide} \thinspace f \thinspace X \ne 0 )$
 
-~~~lean
-theorem compact_spread (k : HasCompactSupport f) : HasCompactSupport fun g => f (spread S g) :=
-~~~
+The conclusion is
+
+$$
+\exists g , f \thinspace g \ne 0 \land ( \mathsf{long} \cdot g ) . 1 = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_wide_ne
+    (h : wide f X ≠ 0) :
+    ∃ g, f g ≠ 0 ∧ (long * g).1 = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellContinuity"]
+    m1["LocalTransfer"]
+    m2["LocalHaarMeasure"]
+    m3["Defs"]
+    m4["UnimodularForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KuznetsovComparison.CellContinuity](CellContinuity.lean) · [KuznetsovComparison.LocalTransfer](LocalTransfer.lean) · [BaseChange.LocalHaarMeasure](../LocalHaarMeasure.lean) · [FundamentalLemma.Defs](../FundamentalLemma/Defs.lean) · [KuznetsovComparison.UnimodularForms](UnimodularForms.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalLemma | 1 | [KuznetsovComparison/OpenCell](OpenCell.lean) → [FundamentalLemma/FirstRow](../FundamentalLemma/FirstRow.lean) |
 | Main.lean | 1 | [KuznetsovComparison/Main](Main.lean) → [BaseChange/Main](../Main.lean) |
 | SteinbergForms | 1 | [KuznetsovComparison/AdeleTruncation](AdeleTruncation.lean) → [StandardLFunction/AdelicMatrixComponents](../../../SteinbergForms/TrueCovers/StandardLFunction/AdelicMatrixComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [ArtinAsReciprocity](ArtinAsReciprocity.lean), i
 
 [LocalArtinMap/ArtinAsReciprocity](ArtinAsReciprocity.lean) → [Assembly/ArtinMap](../../../AllFields/Assembly/ArtinMap.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ArtinAsReciprocity.lean](ArtinAsReciprocity.lean#L5) at line 5
+## Statement of `modelExtensionCompat_holds`
 
-~~~lean
-theorem ArtinAllFieldsProofs.SatoTateObjects.artinReciprocityReduction_holds : ArtinAllFieldsProofs.SatoTateObjects.ArtinReciprocityReduction := by
-~~~
+In this directory, [LocalArtinMap.LocalExistence](LocalExistence.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalExistence.lean](LocalExistence.lean#L42) at line 42
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `ModelExtensionCompat`.
 
-~~~lean
-theorem ArtinAllFieldsProofs.SatoTateObjects.localExistenceTheorem_holds : ArtinAllFieldsProofs.SatoTateObjects.LocalExistenceTheorem := ArtinAllFieldsLemmas.LocalNormGroupExistence.main
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem modelExtensionCompat_holds :
+    LocalCorrespondence.ModelExtensionCompat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UniquenessStatements"]
+    m1["LocalExistence"]
+    m2["FiniteExtensions"]
+    m3["InductionAndRestriction"]
+    m4["ArtinMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalArtinMap.UniquenessStatements](UniquenessStatements.lean) · [LocalArtinMap.LocalExistence](LocalExistence.lean) · [LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean) · [Assembly.ArtinMap](../../../AllFields/Assembly/ArtinMap.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [LocalArtinMap/ArtinAsReciprocity](ArtinAsReciprocity.lean) → [Assembly/ArtinMap](../../../AllFields/Assembly/ArtinMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

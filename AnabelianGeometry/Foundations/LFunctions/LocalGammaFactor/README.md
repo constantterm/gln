@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [LocalGammaFactor/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `mem_conjugateSubgroup`
 
-~~~lean
-theorem localGammaFactor_holds : GaussSumGammaFactorIdentity := by
-~~~
+In this directory, [LocalGammaFactor.AdditiveCharacters](AdditiveCharacters.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisSide.lean](GaloisSide.lean#L22) at line 22
+- $\lbrace u \thinspace g : G \rbrace$
 
-~~~lean
-theorem galois_side_local_factor_eq_prod_mul (hT : LFunctionRationality) (hU : LFunctionDuality) (h4 : R1u) {C : CoordinateChart K} [Fact C.p.Prime] {S : ValuationSubringSet K} (j₀ : Qb →+* PadicAlgClos…
-~~~
+- $\lbrace J : \mathsf{Subgroup} \thinspace G \rbrace$
+
+Here $\mathbf{N1}$ denotes `ConjugateSubgroup`.
+
+The conclusion is
+
+$$
+g \in \mathbf{N1} \thinspace u \thinspace J \leftrightarrow u \cdot g \cdot u^{-1} \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugateSubgroup
+    {u g : G}
+    {J : Subgroup G} :
+    g ∈ ConjugateSubgroup u J ↔ u * g * u⁻¹ ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["AdditiveCharacters"]
+    m2["CommonSeries"]
+    m3["LocalTransform"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HoweVectors.Part04](../../AutomorphicForms/HoweVectors/Part04.lean) · [LocalGammaFactor.AdditiveCharacters](AdditiveCharacters.lean) · [CharacterTwists.CommonSeries](../CharacterTwists/CommonSeries.lean) · [LocalGammaFactor.LocalTransform](LocalTransform.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [LocalGammaFactor/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

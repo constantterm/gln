@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [CharacterExtension/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L264) at line 264
+## Statement of `az`
 
-~~~lean
-theorem loopsPreserveNoProperSubspace_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclus…
-~~~
+In this directory, [CharacterExtension.ProperSubspace](ProperSubspace.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PathsPreserveCocycles.lean](PathsPreserveCocycles.lean#L144) at line 144
+- $( g : G )$
 
-~~~lean
-theorem genericPathSpace_maps_cocycles_coboundaries {N : Set (V → V)} (hN : ∀ k ∈ N, Continuous k ∧ (∀ u v, k (u * v) = k u * k v) ∧ ∀ φ : Pt p V, Continuous φ → ∀ y, φ (k y) = φ y) [IsTopologicalGroup …
-~~~
+- $\lbrace x : E \rbrace$
+
+The conclusion is
+
+$$
+a \thinspace g \thinspace x = 0 \leftrightarrow x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem az
+    (g : G)
+    {x : E} :
+    a g x = 0 ↔ x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedSimple"]
+    m1["ProperSubspace"]
+    m2["CyclotomicIntegers"]
+    m3["PathsPreserveCocycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.GradedSimple](../../Statements/GradedSimple.lean) · [CharacterExtension.ProperSubspace](ProperSubspace.lean) · [CharacterExtension.CyclotomicIntegers](../../../IrreducibleLayers/FrattiniDescent/CharacterExtension/CyclotomicIntegers.lean) · [CharacterExtension.PathsPreserveCocycles](PathsPreserveCocycles.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CharacterExtension/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

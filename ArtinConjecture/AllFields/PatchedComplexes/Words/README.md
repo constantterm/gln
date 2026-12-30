@@ -16,17 +16,53 @@ One exit from this directory is [Shift](Shift.lean), imported by [Purity/RankOne
 
 [Words/Shift](Shift.lean) → [RankOneLetters/KatzMeasure](../../EveryField/RankInduction/Purity/RankOneLetters/KatzMeasure.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shift.lean](Shift.lean#L123) at line 123
+## Statement of `integ_sub`
 
-~~~lean
-theorem conv_push (ν) : conv (mapCoeff _ (push O φ).toRingHom ν) (push O φ ∘ l) = push O φ ∘ conv ν l := funext fun g => by
-~~~
+In this directory, [Words.Section](Section.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Supports.lean](Supports.lean#L86) at line 86
+- $( h : \mathsf{IsLetter} \thinspace l )$
 
-~~~lean
-theorem off_of_split {f : K ⟶ X} {g : X ⟶ Y} (sp : IsSplit f g) (e : ∀ a, x a ≫ g = g ≫ y a) {k : ℕ} (H : Homotopy (c ^ k • 𝟙 K) 0) : Off c x y := by
-~~~
+- $( h^{\prime} : \mathsf{IsLetter} \thinspace l^{\prime} )$
+
+- $( \mu : \mathsf{Iwasawa} \thinspace \Lambda \thinspace G )$
+
+The conclusion is
+
+$$
+\mathsf{integ} \thinspace \mu \thinspace ( l - l^{\prime} ) = \mathsf{integ} \thinspace \mu \thinspace l - \mathsf{integ} \thinspace \mu \thinspace l^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integ_sub
+    (h : IsLetter l)
+    (h' : IsLetter l')
+    (μ : Iwasawa Λ G) :
+    integ μ (l - l') = integ μ l - integ μ l'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearForms"]
+    m1["Section"]
+    m2["Polar"]
+    m3["LimitMap"]
+    m4["Shift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Measures.LinearForms](../Measures/LinearForms.lean) · [Words.Section](Section.lean) · [Words.Polar](Polar.lean) · [Patching.LimitMap](../Patching/LimitMap.lean) · [Words.Shift](Shift.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Measures | 3 | [Words/LargeLevels](LargeLevels.lean) → [Measures/Word](../Measures/Word.lean) |
 | MovedPoints | 2 | [Words/Polar](Polar.lean) → [MovedPoints/Stalk](../MovedPoints/Stalk.lean) |
 | Reflection | 2 | [Words/Riesz](Riesz.lean) → [Reflection/TranspositionMaps](../Reflection/TranspositionMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

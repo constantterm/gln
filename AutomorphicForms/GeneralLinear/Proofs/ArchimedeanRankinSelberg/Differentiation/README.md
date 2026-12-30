@@ -16,17 +16,44 @@ One exit from this directory is [Flow](Flow.lean), imported by [GeneralLinear/Ev
 
 [Differentiation/Flow](Flow.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Flow.lean](Flow.lean#L43) at line 43
+## Statement of `main`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → PrincipalSeriesLowerTriangularValues := by
-~~~
+In this directory, [Differentiation.Flow](Flow.lean#L43) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnderTheIntegral.lean](UnderTheIntegral.lean#L61) at line 61
+Here $\mathbf{N1}$ denotes `ArchimedeanWhittakerIntegrals`, $\mathbf{N2}$ denotes `ModulusCharacterKernelRules`, $\mathbf{N3}$ denotes `PrincipalSeriesLowerTriangularValues`.
 
-~~~lean
-theorem main : JacquetFunctionals.St_k1 → JacquetFunctionals.LieDerivativeRules → LieDerivativeUnderIntegral := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} \to \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → PrincipalSeriesLowerTriangularValues
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unfolding"]
+    m1["Flow"]
+    m2["Determinant"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanRankinSelberg.Unfolding](../../../ArchimedeanRankinSelberg/Unfolding.lean) · [Differentiation.Flow](Flow.lean) · [LastRowIntegration.Determinant](../../ArchimedeanParameters/LastRowIntegration/Determinant.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [Differentiation/Flow](Flow.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

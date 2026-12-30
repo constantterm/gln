@@ -16,17 +16,45 @@ One exit from this directory is [MeanOverPlaces](MeanOverPlaces.lean), imported 
 
 [ValuedLimits/MeanOverPlaces](MeanOverPlaces.lean) → [Pascal/OperatorValues](../../../Varieties/Pascal/OperatorValues.lean) → … 7 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeanOverPlaces.lean](MeanOverPlaces.lean#L94) at line 94
+## Statement of `IsTest.bounded`
 
-~~~lean
-theorem integral_dist_le {θ'} (l : θ' ≤ θ) : ∫ v, (testAt V v).dist θ' X Y ∂m ≤ distAt (θ • V) X Y :=
-~~~
+In this directory, [ValuedLimits.TestConditions](TestConditions.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionDistance.lean](ReductionDistance.lean#L173) at line 173
+- $( h : \mathsf{IsTest} \thinspace f )$
 
-~~~lean
-theorem testAt_dist_eq_redAt : (testAt V v).dist θ X Y = dist (redAt v (ord V v * θ) X) (redAt v (ord V v * θ) Y) := by
-~~~
+The conclusion is
+
+$$
+\exists s , \mathsf{IsCompact} \thinspace s \land \forall B , f \thinspace B \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTest.bounded
+    (h : IsTest f) :
+    ∃ s, IsCompact s ∧ ∀ B, f B ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TestConditions"]
+    m2["Saturation"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ValuedLimits.Basic](Basic.lean) · [ValuedLimits.TestConditions](TestConditions.lean) · [ValuedLimits.Saturation](Saturation.lean) · [Adic.Defs](../../../SteinbergRankThree/Adic/Defs.lean)
 
 ## Files here
 
@@ -95,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 33 | [ValuedLimits/Saturation](Saturation.lean) → [Adic/Defs](../../../SteinbergRankThree/Adic/Defs.lean) |
 | SteinbergForms | 29 | [ValuedLimits/Ultrapower](Ultrapower.lean) → [ConstantLabels/Transport](../../../SteinbergForms/ConstantLabels/Transport.lean) |
 | Congruence | 8 | [ValuedLimits/Main](Main.lean) → [Limit/Main](../../Congruence/FibreToQuadrics/Types/Limit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

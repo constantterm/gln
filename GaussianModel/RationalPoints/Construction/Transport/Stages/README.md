@@ -16,17 +16,49 @@ One exit from this directory is [Degeneration](Degeneration.lean), imported by [
 
 [Stages/Degeneration](Degeneration.lean) → [Labels/Main](../../BellInequality/GradedSheaves/Labels/Main.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Degeneration.lean](Degeneration.lean#L91) at line 91
+## Statement of `rk_packed`
 
-~~~lean
-theorem fills (m) : Flat.Fills (fun j : {j : h.scene.J n // j.1 = m} => (h.scene.stages n j.1).lo ⊓ (S.seat n m).whole.hi)
-~~~
+In this directory, [Stages.StageMember](StageMember.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Flatness.lean](Flatness.lean#L44) at line 44
+- $( o : \mathsf{On} \thinspace \mathsf{sites} \thinspace N )$
 
-~~~lean
-theorem isFlat : S.stages.IsFlat (hyperfilter ℕ) 1 :=
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( s . \mathsf{packed} \thinspace N ) = \mathsf{rk} \thinspace N / s . \mathsf{bulk}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_packed
+    (o : On sites N) :
+    rk (s.packed N) = rk N / s.bulk
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSumPacking"]
+    m1["StageMember"]
+    m2["GeneralFibres"]
+    m3["Tensor"]
+    m4["PackedChain"]
+    m5["FlatSheafStages"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Stages.DirectSumPacking](DirectSumPacking.lean) · [Stages.StageMember](StageMember.lean) · [Stages.GeneralFibres](GeneralFibres.lean) · [Scalars.Tensor](../../../Scalars/Tensor.lean) · [Stages.PackedChain](PackedChain.lean) · [Transport.FlatSheafStages](../FlatSheafStages.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlatSheafStages.lean | 2 | [Stages/ChainSplitting](ChainSplitting.lean) → [Transport/FlatSheafStages](../FlatSheafStages.lean) |
 | GradingComparison.lean | 2 | [Stages/Degeneration](Degeneration.lean) → [Transport/GradingComparison](../GradingComparison.lean) |
 | ReadingHeights.lean | 1 | [Stages/Main](Main.lean) → [Transport/ReadingHeights](../ReadingHeights.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

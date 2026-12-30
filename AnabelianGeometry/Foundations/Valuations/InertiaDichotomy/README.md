@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Logarithm
 
 [InertiaDichotomy/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `top_one`
 
-~~~lean
-theorem inertiaPartnerDichotomy_holds : PadicSections.G.InertiaPartnerDichotomy :=
-~~~
+In this directory, [InertiaDichotomy.TameRelation](TameRelation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameRelation.lean](TameRelation.lean#L82) at line 82
+- $\lbrace C : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem not_root (p r n : ℕ) [Fact r.Prime] (hp : p.Prime) (hn : 1 ≤ n) :
-~~~
+- $[ \mathsf{Field} \thinspace C ]$
+
+- $( g : \mathsf{GK} \thinspace C )$
+
+- $( h : \mathsf{InertAt} \thinspace g \thinspace \top )$
+
+The conclusion is
+
+$$
+g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_one
+    {C : Type}
+    [Field C]
+    (g : GK C)
+    (h : InertAt g ⊤) :
+    g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActiveCaseStatement"]
+    m1["TameRelation"]
+    m2["InactiveCaseLemmas"]
+    m3["InertiaPart"]
+    m4["InertiaOverBase"]
+    m5["FrobeniusOfEveryDegree"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaDichotomy.ActiveCaseStatement](ActiveCaseStatement.lean) · [InertiaDichotomy.TameRelation](TameRelation.lean) · [InertiaDichotomy.InactiveCaseLemmas](InactiveCaseLemmas.lean) · [InertiaDichotomy.InertiaPart](InertiaPart.lean) · [LevelTransport.InertiaOverBase](../../FundamentalGroups/LevelTransport/InertiaOverBase.lean) · [FrobeniusDegree.FrobeniusOfEveryDegree](../FrobeniusDegree/FrobeniusOfEveryDegree.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [InertiaDichotomy/TameRelation](TameRelation.lean) → [LevelTransport/InertiaOverBase](../../FundamentalGroups/LevelTransport/InertiaOverBase.lean) |
 | Curves | 1 | [InertiaDichotomy/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
 | InertiaKummerVanishing | 1 | [InertiaDichotomy/InactiveCaseLemmas](InactiveCaseLemmas.lean) → [InertiaKummerVanishing/ActiveCase](../InertiaKummerVanishing/ActiveCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

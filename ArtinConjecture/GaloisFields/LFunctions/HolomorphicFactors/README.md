@@ -16,17 +16,52 @@ One exit from this directory is [EntireFactors](EntireFactors.lean), imported by
 
 [HolomorphicFactors/EntireFactors](EntireFactors.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EntireFactors.lean](EntireFactors.lean#L147) at line 147
+## Statement of `norm_pos_of_places_ax`
 
-~~~lean
-theorem gFlatN_holds : GFlatN := fun hH => ArtinGaloisProofs.FactorsWithoutClearing.gFlat hH.1.1
-~~~
+In this directory, [HolomorphicFactors.UniformDataBound](UniformDataBound.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Mean.lean](Mean.lean#L287) at line 287
+- $( \mathsf{hax} : B . \mathsf{toPlaces} . \mathbf{N1} )$
 
-~~~lean
-theorem gMeanN_holds : GMeanN := fun hH =>
-~~~
+- $( p : B . P )$
+
+Here $\mathbf{N1}$ denotes `HasBoundedNormMultiplicity`.
+
+The conclusion is
+
+$$
+0 \lt \mathsf{nm} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem norm_pos_of_places_ax
+    (hax : B.toPlaces.HasBoundedNormMultiplicity)
+    (p : B.P) :
+    0 < nm p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HolomorphyStrip"]
+    m1["UniformDataBound"]
+    m2["Mean"]
+    m3["ReductionToHighRank"]
+    m4["ProductBounds"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueStatements.HolomorphyStrip](../MeanValueStatements/HolomorphyStrip.lean) · [HolomorphicFactors.UniformDataBound](UniformDataBound.lean) · [HolomorphicFactors.Mean](Mean.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [JointContinuation.ProductBounds](../JointContinuation/ProductBounds.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 2 | [HolomorphicFactors/EntireFactors](EntireFactors.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

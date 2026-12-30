@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Repre
 
 [BettiHodgeNumbers/Main](Main.lean) → [Representations/Steps](../../Statements/Representations/Steps.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `sq_zero`
 
-~~~lean
-theorem joinVarietiesHodge : JoinVarietiesHodge := BettiHodgeNumbers.betti.2
-~~~
+In this directory, [BettiHodgeNumbers.DisjointUnionOfCones](DisjointUnionOfCones.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L24) at line 24
+The conclusion is
 
-~~~lean
-theorem s_end : St_end := by
-~~~
+$$
+\mathsf{sq} \thinspace ( 0 : \iota \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_zero :
+    sq (0 : ι → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsOnCones"]
+    m1["DisjointUnionOfCones"]
+    m2["Main"]
+    m3["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BettiHodgeNumbers.FormsOnCones](FormsOnCones.lean) · [BettiHodgeNumbers.DisjointUnionOfCones](DisjointUnionOfCones.lean) · [BettiHodgeNumbers.Main](Main.lean) · [Representations.Steps](../../Statements/Representations/Steps.lean)
 
 ## Files here
 
@@ -75,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [BettiHodgeNumbers/Main](Main.lean) → [Representations/Steps](../../Statements/Representations/Steps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

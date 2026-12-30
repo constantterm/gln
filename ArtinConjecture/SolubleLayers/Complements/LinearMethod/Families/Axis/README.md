@@ -16,17 +16,44 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [LinearMeth
 
 [Axis/Algebra](Algebra.lean) → [Families/ThetaLimits](../ThetaLimits.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L37) at line 37
+## Statement of `IsAxis.prim`
 
-~~~lean
-theorem IsAxis.prim : Prim D V X := fun S 𝓛 lv le ps d => by
-~~~
+In this directory, [Axis.Algebra](Algebra.lean#L37) gives the following theorem. Section variables and instances remain in scope.
 
-From [Induced.lean](Induced.lean#L41) at line 41
+The conclusion is
 
-~~~lean
-theorem axis_pt [IsIso M.setting.B] (f : Iwasawa M.Y.O M.S.W →+* PadicHodge.Qp J.p) (hO : ∀ o, f (algebraMap _ _ o) = (M.eO o).1) {n : ℕ}
-~~~
+$$
+\mathsf{Prim} \thinspace D \thinspace V \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsAxis.prim :
+    Prim D V X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm"]
+    m1["Algebra"]
+    m2["ThetaExistence"]
+    m3["Comparison"]
+    m4["ThetaLimits"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Families.Norm](../Norm.lean) · [Axis.Algebra](Algebra.lean) · [Families.ThetaExistence](../ThetaExistence.lean) · [Families.Comparison](../Comparison.lean) · [Families.ThetaLimits](../ThetaLimits.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 3 | [Axis/ArchimedeanTypes](ArchimedeanTypes.lean) → [Assembly/Archimedean](../../Assembly/Archimedean.lean) |
 | ThetaLimits.lean | 2 | [Axis/Algebra](Algebra.lean) → [Families/ThetaLimits](../ThetaLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

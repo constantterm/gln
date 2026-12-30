@@ -16,17 +16,51 @@ One exit from this directory is [Families/LocalValues/NearModulesEnv](Families/L
 
 [LocalValues/NearModulesEnv](Families/LocalValues/NearModulesEnv.lean) → [Nearby/Main](../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Nearby/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Families/LocalValues/NearModulesEnv.lean](Families/LocalValues/NearModulesEnv.lean#L156) at line 156
+## Statement of `lex1`
 
-~~~lean
-theorem FamilyByValues.Has.smul {θ : Matrix ι σ S} {x} (h : F.Has θ x) (f : S) : F.Has (f • θ) x := fun _ _ _ ψ => by
-~~~
+In this subtree, [Branches.MultipleOfOrder](Families/Branches/MultipleOfOrder.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Families/SmallJets/Reduction.lean](Families/SmallJets/Reduction.lean#L124) at line 124
+$$
+\lbrace a \thinspace a^{\prime} : \mathsf{ExponentBox}_{5} \thinspace t \rbrace
+$$
 
-~~~lean
-theorem auxiliary_statement_holds₇ : AtomsStatement := fun k n p _ _ _ _ _ _ _ _ K V _ _ _ c io r o w h nm hu X S => by
-~~~
+The conclusion is
+
+$$
+\mathsf{lex} \thinspace a \le \mathsf{lex} \thinspace a^{\prime} \leftrightarrow ( a \thinspace i : \mathbb{N} ) \le a^{\prime} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lex1
+    {a a' : ExponentBox₅ t} :
+    lex a ≤ lex a' ↔ (a i : ℕ) ≤ a' i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalesAndPlaces"]
+    m1["MultipleOfOrder"]
+    m2["Statement"]
+    m3["SumOfCopies"]
+    m4["Reduction"]
+    m5["RemainingCentres"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Register.ScalesAndPlaces](Algebra/Register/ScalesAndPlaces.lean) · [Branches.MultipleOfOrder](Families/Branches/MultipleOfOrder.lean) · [Branches.Statement](Families/Branches/Statement.lean) · [Branches.SumOfCopies](Families/Branches/SumOfCopies.lean) · [SmallJets.Reduction](Families/SmallJets/Reduction.lean) · [Branches.RemainingCentres](Families/Branches/RemainingCentres.lean)
 
 ## Subdirectories
 
@@ -69,5 +103,3 @@ theorem auxiliary_statement_holds₇ : AtomsStatement := fun k n p _ _ _ _ _ _ _
 | --- | ---: | --- |
 | AnabelianGeometry | 26 | [PeriodBound/BaseOverTranscendentalPoint](Assembly/PeriodBound/BaseOverTranscendentalPoint.lean) → [Rank/Main](../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Rank/Main.lean) |
 | SiegelFamilies | 6 | [LegendreDisc/TensorTransport](EllipticCurves/LegendreDisc/TensorTransport.lean) → [Discs/Classes](../SiegelFamilies/Discs/Classes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

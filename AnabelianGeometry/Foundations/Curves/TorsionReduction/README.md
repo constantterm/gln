@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TorsionReduction/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `place_valuation_algebraMap_le_one₇`
 
-~~~lean
-theorem jacobianTwelfthClause_of_placeDivisorStatements (hJ8 : J8) (hJ8L : J8L) (hJR : CurveWithFormFifthStatement) (hJ5 : J5) (hPc : GaloisActionFirstClause) (hAc : PlaceDivisorThirdStatement) (hCr : P…
-~~~
+In this directory, [TorsionReduction.Units](Units.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L27) at line 27
+- $( V : B . \mathsf{HPlace} \thinspace \Omega \thinspace F )$
 
-~~~lean
-theorem jacobianTwelfthClause_of_reductionTrivial (hH : TorsionKernelOfReductionTrivial) (hJ8 : J8) (hJ8L : J8L) (hJR : CurveWithFormFifthStatement) (hJc : PlaceDivisorTwelfthStatement)
-~~~
+- $( a : \Omega )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_algebraMap_le_one₇
+    (V : B.HPlace Ω F)
+    (a : Ω) :
+    V.1.valuation (algebraMap Ω F a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["Units"]
+    m2["PlaceValue"]
+    m3["FibreUniformizer"]
+    m4["FibreRegularity"]
+    m5["IntegralLattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [TorsionReduction.Units](Units.lean) · [PlaceReduction.PlaceValue](../PlaceReduction/PlaceValue.lean) · [TorsionReduction.FibreUniformizer](FibreUniformizer.lean) · [TorsionReduction.FibreRegularity](FibreRegularity.lean) · [TorsionReduction.IntegralLattice](IntegralLattice.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [TorsionReduction/Main](Main.lean) → [Implications/Part01](../../Assembly/Implications/Part01.lean) |
 | ClassRepresentatives | 2 | [TorsionReduction/Reduction](Reduction.lean) → [ClassRepresentatives/EffectiveRationality](../ClassRepresentatives/EffectiveRationality.lean) |
 | Frames | 1 | [TorsionReduction/Units](Units.lean) → [Frames/UnitCoefficients](../Frames/UnitCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

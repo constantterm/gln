@@ -16,17 +16,50 @@ One exit from this directory is [GL2](GL2.lean), imported by [AutomorphicForms/E
 
 [Spectrum/GL2](GL2.lean) → [Examples/SatakeParametersRankTwo](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/SatakeParametersRankTwo.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GL2.lean](GL2.lean#L75) at line 75
+## Statement of `exists_esym`
 
-~~~lean
-theorem exists_eigenform (h : IsCuspForm φ) (s : HasSatake v φ α) : ∃ f : Eigenform E, ¬v.asIdeal ∣ f.level ∧ f.α v = α 0 ∧ f.β v = α 1 := by
-~~~
+In this directory, [Spectrum.CommonEigenvector](CommonEigenvector.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L34) at line 34
+- $\lbrace e : \mathbb{N} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_central {φ : GA n E → ℂ} {α} (h : IsCuspForm φ) (s : HasSatake v φ α) :
-~~~
+- $( h : e \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists \alpha : \mathsf{Fin} \thinspace n \to \mathbb{C} , \forall j \le n , \mathsf{esym} \thinspace \alpha \thinspace j = e \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_esym
+    {e : ℕ → ℂ}
+    (h : e 0 = 1) :
+    ∃ α : Fin n → ℂ, ∀ j ≤ n, esym α j = e j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteEigenspace"]
+    m1["CommonEigenvector"]
+    m2["Main"]
+    m3["Existence"]
+    m4["Tempered"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Spectrum.FiniteEigenspace](FiniteEigenspace.lean) · [Spectrum.CommonEigenvector](CommonEigenvector.lean) · [Spectrum.Main](Main.lean) · [Spectrum.Existence](Existence.lean) · [SpectralTheory.Tempered](../../BaseChange/SpectralTheory/Tempered.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 4 | [Spectrum/Main](Main.lean) → [SpectralTheory/Main](../../BaseChange/SpectralTheory/Main.lean) |
 | AutomorphicForms | 2 | [Spectrum/GL2](GL2.lean) → [Examples/SatakeParametersRankTwo](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/SatakeParametersRankTwo.lean) |
 | Main.lean | 2 | [Spectrum/Existence](Existence.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

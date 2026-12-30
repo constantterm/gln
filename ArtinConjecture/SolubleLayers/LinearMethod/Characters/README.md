@@ -16,17 +16,49 @@ One exit from this directory is [GlobalRankOne/ReciprocityComparison](GlobalRank
 
 [GlobalRankOne/ReciprocityComparison](GlobalRankOne/ReciprocityComparison.lean) → [Companions/SumsOfCharacters](../../../AllFields/EveryField/Companions/SumsOfCharacters.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalRankOne/ReciprocityComparison.lean](GlobalRankOne/ReciprocityComparison.lean#L116) at line 116
+## Statement of `half_inv`
 
-~~~lean
-theorem exists_root {F : IntermediateField ℚ Qb} (e : F.fixingSubgroup = C.Mix.fixedGrp K) : ∃ ζ : F, IsPrimitiveRoot ζ p := by
-~~~
+In this directory, [Characters.TypesAndFrames](TypesAndFrames.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypesAndFrames.lean](TypesAndFrames.lean#L215) at line 215
+- $\lbrace g : \mathsf{GQ} \rbrace$
 
-~~~lean
-theorem isXi_iff (h : P.IsFrame t fr e) : fr.IsXi (fun g => F (g ∘ e)) ↔ P.IsStrictGaloisForm 1 F := by
-~~~
+The conclusion is
+
+$$
+g^{-1} \in \mathsf{half} \thinspace B \thinspace \mathsf{true} \leftrightarrow g \in \mathsf{half} \thinspace B \thinspace \mathsf{true}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_inv
+    {g : GQ} :
+    g⁻¹ ∈ half B true ↔ g ∈ half B true
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["TypesAndFrames"]
+    m2["LimitFieldLemmas"]
+    m3["Cochains"]
+    m4["ReciprocityComparison"]
+    m5["GaloisDataExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.Defs](Defs.lean) · [Characters.TypesAndFrames](TypesAndFrames.lean) · [LinearMethod.LimitFieldLemmas](../LimitFieldLemmas.lean) · [Zeta.Cochains](../../CharacterMainConjecture/Zeta/Cochains.lean) · [GlobalRankOne.ReciprocityComparison](GlobalRankOne/ReciprocityComparison.lean) · [Characters.GaloisDataExistence](GaloisDataExistence.lean)
 
 ## Subdirectories
 
@@ -111,5 +143,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 8 | [Characters/BoundaryScales](BoundaryScales.lean) → [BalancedPairs/Basic](../Multivectors/BalancedPairs/Basic.lean) |
 | Complements | 3 | [Characters/MainConjecture](MainConjecture.lean) → [Characters/MainConjecture](../../Complements/LinearMethod/Characters/MainConjecture.lean) |
 | Crystalline | 3 | [PeriodRings/PolarPart](PeriodRings/PolarPart.lean) → [CrystallineLifts/PolarParts](../Crystalline/CrystallineLifts/PolarParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

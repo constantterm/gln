@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Adjoint/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_localMeasureAction_eq_of_mem_span`
 
-~~~lean
-theorem main : ReductionTheory.ReductionTheoryDef3 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LocalZetaFunction.IwahoriExponentsProperty → IwahoriForms.FunctionalInTranslateSpan → RieszRepresenta…
-~~~
+In this directory, [Adjoint.LinearFunctional](LinearFunctional.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFunctional.lean](LinearFunctional.lean#L94) at line 94
+- $( \mathsf{hc} : \mathsf{AdelicAnalysis} . \mathbf{N1} )$
 
-~~~lean
-theorem ell_key (A : AdjointnessHypotheses v) (hpk : PrincipalSeriesPairingInvariant) {f : Form k} {α : List ℂ} (h0 : (0 : ℂ) ∉ α) {ξ : G k f.n → ℂ} {F₀ E : GL (Fin f.n) (v.adicCompletion k) → ℂ}
-~~~
+- $\lbrace \xi \thinspace u : G \thinspace k \thinspace n \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hu} : u \in \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \xi )$
+
+Here $\mathbf{N1}$ denotes `St_cmp`.
+
+The conclusion is
+
+$$
+\exists m , \mathsf{aJ} \thinspace v \thinspace m \thinspace \xi = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_localMeasureAction_eq_of_mem_span
+    (hc : AdelicAnalysis.St_cmp)
+    {ξ u : G k n → ℂ}
+    (hu : u ∈ spn {v} ξ) :
+    ∃ m, aJ v m ξ = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairingAdjointness"]
+    m1["LinearFunctional"]
+    m2["EigenRelationSpan"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Adjoint.PairingAdjointness](PairingAdjointness.lean) · [Adjoint.LinearFunctional](LinearFunctional.lean) · [GammaFactor.EigenRelationSpan](../../LocalZetaFunction/GammaFactor/EigenRelationSpan.lean) · [Adjoint.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Adjoint/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

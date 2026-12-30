@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [ResiduesAndForms
 
 [QuadraticExample/Main](Main.lean) → [Foundations/Statements](../Statements.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L257) at line 257
+## Statement of `generic_quadratic_coeff_ne_zero`
 
-~~~lean
-theorem irrationalVisiblePointsWitness_thm : existsIrrationalVisiblePoints := by
-~~~
+In this directory, [QuadraticExample.Main](Main.lean#L92) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( i : \mathsf{Fin} \thinspace ( 2 + 1 ) )$
 
-~~~lean
-def existsIrrationalVisiblePoints : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{extensionVar} \thinspace K \thinspace 2 \thinspace \mathsf{HH} \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generic_quadratic_coeff_ne_zero
+    (i : Fin (2 + 1)) :
+    extensionVar K 2 HH i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["Closedness"]
+    m3["Irrationality"]
+    m4["Moments"]
+    m5["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuadraticExample.Statement](Statement.lean) · [QuadraticExample.Main](Main.lean) · [QuadraticExample.Closedness](Closedness.lean) · [QuadraticExample.Irrationality](Irrationality.lean) · [QuadraticExample.Moments](Moments.lean) · [Foundations.Statements](../Statements.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements.lean | 3 | [QuadraticExample/Main](Main.lean) → [Foundations/Statements](../Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

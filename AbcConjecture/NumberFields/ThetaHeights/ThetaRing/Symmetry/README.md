@@ -16,17 +16,49 @@ One exit from this directory is [Composition](Composition.lean), imported by [Th
 
 [Symmetry/Composition](Composition.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Composition.lean](Composition.lean#L104) at line 104
+## Statement of `levelRoot_ne_zero`
 
-~~~lean
-theorem ThetaSymmetry.norm_thetaNull_map {M : ℕ} (Γ : ThetaSymmetry g M) (x : baseOpen g) :
-~~~
+In this directory, [Symmetry.Composition](Composition.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orbit.lean](Orbit.lean#L90) at line 90
+- $( M : \mathbb{N} )$
 
-~~~lean
-theorem exists_finset_pullback_eq {M : ℕ} {F : BaseRing g} (hF : F ∈ modularRing g M) :
-~~~
+The conclusion is
+
+$$
+\mathsf{levelRoot} \thinspace M \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelRoot_ne_zero
+    (M : ℕ) :
+    levelRoot M ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Forms"]
+    m1["Composition"]
+    m2["ReductionAndIntegrality"]
+    m3["AlmostMaximalTranslate"]
+    m4["Cone"]
+    m5["SiegelLemmaRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaRing.Forms](../Forms.lean) · [Symmetry.Composition](Composition.lean) · [ThetaForms.ReductionAndIntegrality](../../ThetaForms/ReductionAndIntegrality.lean) · [Vanishing.AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) · [Growth.Cone](../Growth/Cone.lean) · [ThetaRelations.SiegelLemmaRelation](../../ThetaRelations/SiegelLemmaRelation.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Growth | 2 | [Symmetry/Composition](Composition.lean) → [Growth/Cone](../Growth/Cone.lean) |
 | Fiber | 1 | [Symmetry/SameType](SameType.lean) → [Fiber/Proper](../Fiber/Proper.lean) |
 | Vanishing | 1 | [Symmetry/Composition](Composition.lean) → [Vanishing/AlmostMaximalTranslate](../Vanishing/AlmostMaximalTranslate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

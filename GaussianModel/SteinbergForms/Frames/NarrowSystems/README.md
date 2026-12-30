@@ -16,17 +16,64 @@ One exit from this directory is [LayerFiltration](LayerFiltration.lean), importe
 
 [NarrowSystems/LayerFiltration](LayerFiltration.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LayerFiltration.lean](LayerFiltration.lean#L147) at line 147
+## Statement of `excess_jets_translate_of_const`
 
-~~~lean
-theorem le_excess_inf_jets_of_thin_frame (m₀ : T₀ ∈ v.frames) (m : T ∈ v.frames) (e : S.Fits T₀ ψ) (f₀ : S.Fits T₀ φ) (f : S.Fits T φ) (z : φ ≠ 0)
-~~~
+In this directory, [NarrowSystems.LayerFiltration](LayerFiltration.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $( m : T_{0} \in v . \mathsf{frames} )$
 
-~~~lean
-theorem Corrects.thin_between (k : v.Corrects) (u : S.nhd ∈ 𝓝ˢ Ψ.supp) (z : Ψ ≠ 0) (p : 0 < ε) (l : ε ≤ 20⁻¹) (pw : w.Pos)
-~~~
+- $( f : S . \mathsf{Fits} \thinspace T_{0} \thinspace \gamma )$
+
+- $\lbrace u \rbrace$
+
+- $( f^{\prime} : S . \mathsf{Fits} \thinspace T_{0} \thinspace ( \gamma . \mathsf{about} \thinspace u ) )$
+
+- $( k : v . \mathsf{const} \thinspace g )$
+
+- $( z : v . \mathsf{dom} \thinspace T_{0} \thinspace Z )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace g \thinspace ( v . \mathsf{jets} \thinspace T_{0} \thinspace ( \gamma . \mathsf{about} \thinspace u ) \thinspace Z ) = \mathsf{exc} \thinspace g \thinspace ( v . \mathsf{jets} \thinspace T_{0} \thinspace \gamma \thinspace Z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_jets_translate_of_const
+    (m : T₀ ∈ v.frames)
+    (f : S.Fits T₀ γ)
+    {u}
+    (f' : S.Fits T₀ (γ.about u))
+    (k : v.const g)
+    (z : v.dom T₀ Z) :
+    exc g (v.jets T₀ (γ.about u) Z) = exc g (v.jets T₀ γ Z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HullIntegralCost"]
+    m1["LayerFiltration"]
+    m2["Basic"]
+    m3["UpperBound"]
+    m4["NearlyConstant<br/>Coordinates"]
+    m5["Powers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Entropy.HullIntegralCost](../JetSystems/Entropy/HullIntegralCost.lean) · [NarrowSystems.LayerFiltration](LayerFiltration.lean) · [JetBundle.Basic](../JetSystems/JetBundle/Basic.lean) · [NarrowSystems.UpperBound](UpperBound.lean) · [RationalFrames.NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) · [Equations.Powers](../ThickPoints/Equations/Powers.lean)
 
 ## Files here
 
@@ -56,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JetSystems | 1 | [NarrowSystems/Main](Main.lean) → [JetSystems/Main](../JetSystems/Main.lean) |
 | Model | 1 | [NarrowSystems/LayerFiltration](LayerFiltration.lean) → [RationalFrames/NearlyConstantCoordinates](../../Model/RationalFrames/NearlyConstantCoordinates.lean) |
 | ThickPoints | 1 | [NarrowSystems/LayerFiltration](LayerFiltration.lean) → [Equations/Powers](../ThickPoints/Equations/Powers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

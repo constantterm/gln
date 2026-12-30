@@ -16,17 +16,44 @@ One exit from this directory is [Dependence](Dependence.lean), imported by [Sieg
 
 [AlgebraicFunctions/Dependence](Dependence.lean) → [Assembly/Main](../../Assembly/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dependence.lean](Dependence.lean#L17) at line 17
+## Statement of `n0_holds`
 
-~~~lean
-theorem F2_holds : F2 := by
-~~~
+In this directory, [AlgebraicFunctions.Ring](Ring.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Ring.lean](Ring.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem n0_holds : N0 := by
-~~~
+$$
+\mathsf{N0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem n0_holds :
+    N0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Ring"]
+    m2["Assembly.Main"]
+    m3["OptimalSubvarieties.Main"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statements.Part03](../Statements/Part03.lean) · [AlgebraicFunctions.Ring](Ring.lean) · [Assembly.Main](../../Assembly/Main.lean) · [OptimalSubvarieties.Main](../../../SiegelEffective/OptimalSubvarieties/Main.lean) · [Statements.Part04](../Statements/Part04.lean)
 
 ## Files here
 
@@ -52,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [AlgebraicFunctions/Dependence](Dependence.lean) → [Assembly/Main](../../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

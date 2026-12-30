@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GenusZeroWeights/Main](Main.lean) → [GenusZeroAndOpenSubgroups/GenusZeroAssembly](../GenusZeroAssembly.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L236) at line 236
+## Statement of `fin0_list`
 
-~~~lean
-theorem fin0_main : FiniteStructureReduction p := by
-~~~
+In this directory, [GenusZeroWeights.ProcyclicFamilies](ProcyclicFamilies.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProcyclicFamilies.lean](ProcyclicFamilies.lean#L134) at line 134
+- $\lbrace l : F \to \mathbb{Z} \mathbf{N1} [ p ] \rbrace$
 
-~~~lean
-theorem fin0_inj (hM : MarkSys p α β x)
-~~~
+- $( \mathsf{hl} : \mathsf{IsHom} \thinspace p \thinspace \top \thinspace l )$
+
+- $( L : \mathsf{List} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+l \thinspace L . \mathsf{prod} = ( L . \mathsf{map} \thinspace l ) . \mathsf{sum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin0_list
+    {l : F → ℤ_[p]}
+    (hl : IsHom p ⊤ l)
+    (L : List F) :
+    l L.prod = (L.map l).sum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ProcyclicFamilies"]
+    m2["PuncturedSurface<br/>Weights.Main"]
+    m3["GenusZeroWeights.Main"]
+    m4["HomomorphismLifting"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZeroAndOpenSubgroups.IntermediateStatements](../IntermediateStatements.lean) · [GenusZeroWeights.ProcyclicFamilies](ProcyclicFamilies.lean) · [PuncturedSurfaceWeights.Main](../../PuncturedSurfaceWeights/Main.lean) · [GenusZeroWeights.Main](Main.lean) · [CuspsOfOpenSubgroups.HomomorphismLifting](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/HomomorphismLifting.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [GenusZeroWeights/Main](Main.lean) → [GenusZeroWeights/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/GenusZeroWeights/Main.lean) |
 | GenusZeroAssembly.lean | 1 | [GenusZeroWeights/Main](Main.lean) → [GenusZeroAndOpenSubgroups/GenusZeroAssembly](../GenusZeroAssembly.lean) |
 | TowersAndLogarithmicForms | 1 | [GenusZeroWeights/ProcyclicFamilies](ProcyclicFamilies.lean) → [CuspsOfOpenSubgroups/HomomorphismLifting](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/HomomorphismLifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

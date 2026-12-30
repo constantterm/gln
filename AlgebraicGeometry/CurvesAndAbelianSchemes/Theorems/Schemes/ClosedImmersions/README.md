@@ -16,17 +16,64 @@ One exit from this directory is [FactorOfGeometricPoints](FactorOfGeometricPoint
 
 [ClosedImmersions/FactorOfGeometricPoints](FactorOfGeometricPoints.lean) → [UnitaryShimuraHecke/HeckeMaps](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraHecke/HeckeMaps.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FactorOfGeometricPoints.lean](FactorOfGeometricPoints.lean#L145) at line 145
+## Statement of `formallyUnramified_of_forall_isMaximal`
 
-~~~lean
-theorem AlgebraicGeometry.IsClosedImmersion.existsUnique_comp_eq_of_forall_geometricPoint_exists_comp_eq_of_flat
-~~~
+In this directory, [ClosedImmersions.DualNumberCriterion](DualNumberCriterion.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorThroughStalkQuotient.lean](FactorThroughStalkQuotient.lean#L99) at line 99
+- $\lbrace R \thinspace A : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.IsClosedImmersion.exists_comp_eq_specMap_comp_fromSpecStalk_iff_ker_stalkMap_le
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $[ \mathsf{Algebra} \thinspace R \thinspace A ]$
+
+- $[ \mathsf{EssFiniteType} \thinspace R \thinspace A ]$
+
+- $( h : \forall ( n : \mathsf{Ideal} \thinspace A ) \thinspace [ n . \mathsf{IsMaximal} ] , \mathsf{IsUnramifiedAt} \thinspace R \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `FormallyUnramified`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace R \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formallyUnramified_of_forall_isMaximal
+    {R A : Type u}
+    [CommRing R]
+    [CommRing A]
+    [Algebra R A]
+    [EssFiniteType R A]
+    (h : ∀ (n : Ideal A) [n.IsMaximal], IsUnramifiedAt R n) :
+    FormallyUnramified R A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["DualNumberCriterion"]
+    m2["ClosedImmersion<br/>BySections"]
+    m3["CurveOf<br/>AlgebraicallyClosed"]
+    m4["IsogenyRelation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ClosedImmersions.DualNumberCriterion](DualNumberCriterion.lean) · [ProjectiveEmbedding.ClosedImmersionBySections](../../AbelianVarieties/ProjectiveEmbedding/ClosedImmersionBySections.lean) · [FunctionFields.CurveOfAlgebraicallyClosed](../../Curves/FunctionFields/CurveOfAlgebraicallyClosed.lean) · [AbelianSchemes.IsogenyRelation](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/IsogenyRelation.lean)
 
 ## Files here
 
@@ -59,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 8 | [ClosedImmersions/FactorThroughStalkQuotient](FactorThroughStalkQuotient.lean) → [LineBundleCohomology/CechFreeComplexSeesaw](../../AbelianVarieties/LineBundleCohomology/CechFreeComplexSeesaw.lean) |
 | Functoriality | 3 | [ClosedImmersions/FactorOfGeometricPoints](FactorOfGeometricPoints.lean) → [UnitaryShimuraHecke/HeckeMaps](../../../../../Functoriality/SmallRank/ModuliSpaces/UnitaryShimuraHecke/HeckeMaps.lean) |
 | Reciprocity | 1 | [ClosedImmersions/FactorOfGeometricPoints](FactorOfGeometricPoints.lean) → [HeckeMaps/GaloisAction](../../../../../Reciprocity/RegularWeight/ModuliSpaces/HeckeMaps/GaloisAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

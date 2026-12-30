@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [TensorRank/Main](Main.lean) → [ChartFiniteness/BlockTensorRank](../../PatchedComplexes/ChartFiniteness/BlockTensorRank.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `reindexInverse_reidx`
 
-~~~lean
-theorem tensor_rank (ok : y.Ok) (h𝒜 : 𝒜 = ⊥ ∨ 𝒜 = ⊤) {M : ℕ} (B : Blk N M D.K) (le : B.V ⊆ wild p _)
-~~~
+In this directory, [TensorRank.GroupRingRank](GroupRingRank.lean#L218) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupRingRank.lean](GroupRingRank.lean#L443) at line 443
+- $( r \thinspace \mathsf{gg} : \mathbb{N} )$
 
-~~~lean
-theorem rankAt_of_pres₃ {C : Type*} [Category C] (Φ₁ : Rep.{0} A Jg ⥤ C) (Φ₂ : C ⥤ ArtinAllFields.OperatorCalculus.Cx A)
-~~~
+- $( v : \mathsf{Fin} \thinspace \mathsf{gg} \to \mathsf{Fin} \thinspace r \to A )$
+
+The conclusion is
+
+$$
+\mathsf{reindexInverse} \thinspace A \thinspace r \thinspace \mathsf{gg} \thinspace ( \mathsf{reidx} \thinspace A \thinspace r \thinspace \mathsf{gg} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reindexInverse_reidx
+    (r gg : ℕ)
+    (v : Fin gg → Fin r → A) :
+    reindexInverse A r gg (reidx A r gg v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDefs"]
+    m1["GroupRingRank"]
+    m2["Main"]
+    m3["BlockTensorRank"]
+    m4["RankLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ChartFiniteness.BlockDefs](../../PatchedComplexes/ChartFiniteness/BlockDefs.lean) · [TensorRank.GroupRingRank](GroupRingRank.lean) · [TensorRank.Main](Main.lean) · [ChartFiniteness.BlockTensorRank](../../PatchedComplexes/ChartFiniteness/BlockTensorRank.lean) · [ChartFiniteness.RankLifting](../../PatchedComplexes/ChartFiniteness/RankLifting.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [TensorRank/Main](Main.lean) → [ChartFiniteness/BlockTensorRank](../../PatchedComplexes/ChartFiniteness/BlockTensorRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

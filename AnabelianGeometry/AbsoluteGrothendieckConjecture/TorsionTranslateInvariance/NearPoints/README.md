@@ -16,17 +16,47 @@ One exit from this directory is [ClassClusters](ClassClusters.lean), imported by
 
 [NearPoints/ClassClusters](ClassClusters.lean) → [InductiveStep/TranslateGradedMatrix](../../ClosedGroupsModuloCusps/InductiveStep/TranslateGradedMatrix.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassClusters.lean](ClassClusters.lean#L108) at line 108
+## Statement of `coeff_one_expSeries_scaled`
 
-~~~lean
-theorem near_iff_eqv_of_class (hC : ClassesOfPoint p) (hμ : 0 ≤ μ) (hs : z.Sep s.k μ)
-~~~
+In this directory, [NearPoints.RankBaseChange](RankBaseChange.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBaseChange.lean](RankBaseChange.lean#L157) at line 157
+- $( y : \mathsf{CC} )$
 
-~~~lean
-theorem st_rank_map {CC' : Type} [Field CC'] (φ : CC →+* CC') (S : Set (Fin R → CC)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{PowerSeries} . \mathsf{coeff} \thinspace 1 \thinspace ( \mathsf{es} \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_one_expSeries_scaled
+    (y : CC) :
+    PowerSeries.coeff 1 (es y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["RankBaseChange"]
+    m2["ClassClusters"]
+    m3["GradedMatrixComparison"]
+    m4["MatrixRanks"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TorsionTranslateInvariance.Statement](../Statement.lean) · [NearPoints.RankBaseChange](RankBaseChange.lean) · [NearPoints.ClassClusters](ClassClusters.lean) · [InductiveStep.GradedMatrixComparison](../../ClosedGroupsModuloCusps/InductiveStep/GradedMatrixComparison.lean) · [Clusters.MatrixRanks](../../ClosedSurfaceGroups/Clusters/MatrixRanks.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 3 | [NearPoints/ClassClusters](ClassClusters.lean) → [InductiveStep/TranslateGradedMatrix](../../ClosedGroupsModuloCusps/InductiveStep/TranslateGradedMatrix.lean) |
 | ClosedSurfaceGroups | 1 | [NearPoints/RankBaseChange](RankBaseChange.lean) → [Clusters/MatrixRanks](../../ClosedSurfaceGroups/Clusters/MatrixRanks.lean) |
 | FoxTheta | 1 | [NearPoints/RankBaseChange](RankBaseChange.lean) → [FoxTheta/FoxExpansion](../FoxTheta/FoxExpansion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Induced](Induced.lean), imported by [PadicHodge
 
 [PlacesOverEll/Induced](Induced.lean) → [PeriodRings/MonodromyTheorem](../../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean) → [PeriodRings/Main](../../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/Main.lean) → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Induced.lean](Induced.lean#L108) at line 108
+## Statement of `exists_deg_neg`
 
-~~~lean
-theorem trace_projector (y : G ⧸ H) : (projector k n y).trace = Fintype.card n := by
-~~~
+In this directory, [PlacesOverEll.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conjugacy.lean](Conjugacy.lean#L24) at line 24
+- $( x : \mathbf{N1} . \mathsf{Pt} )$
 
-~~~lean
-theorem exists_isPeriodsOf (h : IsFontaine x M V) : ∃ e A, IsPeriodsOf M V e A := by
-~~~
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`.
+
+The conclusion is
+
+$$
+\exists g : x . W , \mathbf{N1} . \mathsf{deg} \thinspace x . k \thinspace x . P \thinspace g \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_deg_neg
+    (x : WeilDeligneTheory.Pt) :
+    ∃ g : x.W, WeilDeligneTheory.deg x.k x.P g < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["PlacesOverEll.Main"]
+    m2["Block"]
+    m3["Pure"]
+    m4["FinitePlaces"]
+    m5["WeightMonodromy.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesOverEll.Existence](Existence.lean) · [PlacesOverEll.Main](Main.lean) · [PlacesOverEll.Block](Block.lean) · [FinitePlaces.Pure](../FinitePlaces/Pure.lean) · [NumberFields.FinitePlaces](../../NumberFields/FinitePlaces.lean) · [WeightMonodromy.Main](../../../../AllWeights/GaloisRepresentations/WeightMonodromy/Main.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 2 | [PlacesOverEll/Induced](Induced.lean) → [PeriodRings/MonodromyTheorem](../../../../../Results/Clauses/PadicHodgeTheory/PeriodRings/MonodromyTheorem.lean) |
 | NumberFields | 1 | [PlacesOverEll/Main](Main.lean) → [NumberFields/FinitePlaces](../../NumberFields/FinitePlaces.lean) |
 | Statement.lean | 1 | [PlacesOverEll/Statement](Statement.lean) → [CMFields/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

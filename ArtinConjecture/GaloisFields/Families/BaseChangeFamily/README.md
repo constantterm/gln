@@ -16,17 +16,59 @@ One exit from this directory is [CuspidalOpen](CuspidalOpen.lean), imported by [
 
 [BaseChangeFamily/CuspidalOpen](CuspidalOpen.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalOpen.lean](CuspidalOpen.lean#L4) at line 4
+## Statement of `exists_ofRoots`
 
-~~~lean
-theorem ArtinGalois.ZV.baseChangeOpenOfInputs_holds : ArtinGalois.ZV.BaseChangeOpenOfInputs := by
-~~~
+In this directory, [BaseChangeFamily.PolynomialLimits](PolynomialLimits.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L7) at line 7
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ZV.baseChangeFamilyStatement_holds : ArtinGalois.ZV.BaseChangeFamilyStatement := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+- $\lbrace P : k [ X ] \rbrace$
+
+- $( h : P . \mathsf{coeff} \thinspace 0 = 1 )$
+
+The conclusion is
+
+$$
+\exists r , P = \mathsf{ofRoots} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofRoots
+    {k : Type}
+    [Field k]
+    [IsAlgClosed k]
+    {P : k[X]}
+    (h : P.coeff 0 = 1) :
+    ∃ r, P = ofRoots r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["PolynomialLimits"]
+    m2["Transfer"]
+    m3["BaseChangeFamilies"]
+    m4["ReachedField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaCocycles.BaseChange](../../../SolubleLayers/ZetaCocycles/BaseChange.lean) · [BaseChangeFamily.PolynomialLimits](PolynomialLimits.lean) · [ZetaCocycles.Transfer](../../../SolubleLayers/ZetaCocycles/Transfer.lean) · [HidaSlices.BaseChangeFamilies](../../Statements/HidaSlices/BaseChangeFamilies.lean) · [BaseChangeFamily.ReachedField](ReachedField.lean)
 
 ## Files here
 
@@ -58,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [BaseChangeFamily/CuspidalApproximants](CuspidalApproximants.lean) → [HidaFamilies/ClassicalPoint](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/HidaFamilies/ClassicalPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

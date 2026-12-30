@@ -16,17 +16,46 @@ One exit from this directory is [MatrixRingMap](MatrixRingMap.lean), imported by
 
 [EquivariantMapCount/MatrixRingMap](MatrixRingMap.lean) → [CyclotomicCharacter/InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MatrixRingMap.lean](MatrixRingMap.lean#L64) at line 64
+## Statement of `one`
 
-~~~lean
-theorem push_pow (ζ t : ConstantPreservingAut₃ Ω F) (n : ℕ) (h : t.σ = ζ.σ ^ n) : mq T (Pic.push t) = mq T (Pic.push ζ) ^ n := by
-~~~
+In this directory, [EquivariantMapCount.MatrixRingMap](MatrixRingMap.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [DataStatements.lean](DataStatements.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-def ExistsIntegralAnnihilatingPolynomial : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ F B : Type) [NormedCommRing R] [Field Ω] [Field κ] [Field F] [Algebra Ω F] [Nor…
-~~~
+$$
+\mathsf{mq} \thinspace T \thinspace ( \mathsf{AddMonoidHom} . \mathsf{id} \thinspace ( \mathsf{Pic} \thinspace \Omega \thinspace F ) ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one :
+    mq T (AddMonoidHom.id (Pic Ω F)) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["MatrixRingMap"]
+    m2["AutomorphismMatrix"]
+    m3["Part02"]
+    m4["InducedEndomorphism"]
+    m5["Part08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EquivariantMapCount.Statements](Statements.lean) · [EquivariantMapCount.MatrixRingMap](MatrixRingMap.lean) · [PicardTorsion.AutomorphismMatrix](../../Curves/PicardTorsion/AutomorphismMatrix.lean) · [EquivariantMapCount.Part02](Part02.lean) · [CyclotomicCharacter.InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) · [SectionTwo.Part08](../../../ProPGrothendieckConjecture/LemmasOne/SectionTwo/Part08.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeSpan | 3 | [EquivariantMapCount/DataStatements](DataStatements.lean) → [LatticeSpan/Main](../LatticeSpan/Main.lean) |
 | LatticeTransfer | 3 | [EquivariantMapCount/RankBound](RankBound.lean) → [LatticeTransfer/PullbackInSpan](../LatticeTransfer/PullbackInSpan.lean) |
 | Commutant | 2 | [EquivariantMapCount/RankBound](RankBound.lean) → [Commutant/Reduction](../Commutant/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

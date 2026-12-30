@@ -16,17 +16,52 @@ One exit from this directory is [Part01](Part01.lean), imported by [GeneralLinea
 
 [Continuation/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `mem_ov_self_iff`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_dif → AdelicAnalysis.St_char → AdelicAnalysis.TrivialExtensionDatumExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → RankinSelbergInt…
-~~~
+In a related module on the import path, [WeightedTestVectors.TrivialExtension](../../WeightedTestVectors/TrivialExtension.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L62) at line 62
+- $( S : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem main : TwistsAndConjugates.UniformiserAndDetCompatibility → AdelicAnalysis.St_dif → AdelicAnalysis.TrivialExtensionDatumExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExp…
-~~~
+- $( w : \mathsf{Pl} \thinspace k )$
+
+The conclusion is
+
+$$
+w \in \mathsf{placesOver}_{9} \thinspace k \thinspace S \leftrightarrow w \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ov_self_iff
+    (S : Set (Pl k))
+    (w : Pl k) :
+    w ∈ placesOver₉ k S ↔ w ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialExtension"]
+    m1["Part01"]
+    m2["Continuation"]
+    m3["Assembly"]
+    m4["Statement"]
+    m5["TwistLocalFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[WeightedTestVectors.TrivialExtension](../../WeightedTestVectors/TrivialExtension.lean) · [Continuation.Part01](Part01.lean) · [StandardLFunctions.Continuation](../../../StandardLFunctions/Continuation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [WeightedTestVectors.Statement](../../../WeightedTestVectors/Statement.lean) · [TwistBounds.TwistLocalFactors](../../RankinSelbergIntegrals/TwistBounds/TwistLocalFactors.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [Continuation/Part01](Part01.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

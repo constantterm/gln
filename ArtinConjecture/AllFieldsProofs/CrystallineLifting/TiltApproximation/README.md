@@ -16,11 +16,52 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [TiltApproximation/Approximation](Approximation.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L9) at line 9
+## Statement of `lemma3P_of`
 
-~~~lean
-theorem exists_approx (𝒦 : PField p) (h : KPlain 𝒦) (κ m : ℕ) :
-~~~
+In a related module on the import path, [AuxiliaryFields.FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{h1} : \mathsf{Lemma3} \thinspace p )$
+
+- $( \mathsf{h2} : \mathsf{NApproxPlain} \thinspace p )$
+
+The conclusion is
+
+$$
+\mathsf{Lemma3P} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lemma3P_of
+    (h1 : Lemma3 p)
+    (h2 : NApproxPlain p) :
+    Lemma3P p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["AuxiliaryFields.<br/>FrobeniusOccurrence"]
+    m2["Potential<br/>DiagonalisabilityDefs"]
+    m3["FieldLemmas"]
+    m4["Statements.<br/>FrobeniusOccurrence"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[TiltApproximation.Approximation](Approximation.lean) · [AuxiliaryFields.FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) · [Automorphy.PotentialDiagonalisabilityDefs](../../../AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) · [Automorphy.FieldLemmas](../../../AllFields/EveryField/Automorphy/FieldLemmas.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) · [ConjugateRestriction.Main](../ConjugateRestriction/Main.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [TiltApproximation/Approximation](Approximation.lean) → [AuxiliaryFields/FrobeniusOccurrence](../../DeformationComponents/AuxiliaryFields/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

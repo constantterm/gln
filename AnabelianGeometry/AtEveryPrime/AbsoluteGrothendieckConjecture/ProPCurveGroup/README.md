@@ -16,17 +16,49 @@ One exit from this directory is [LocalEquivalence](LocalEquivalence.lean), impor
 
 [ProPCurveGroup/LocalEquivalence](LocalEquivalence.lean) → [ProPIsomorphisms/Main](../ProPIsomorphisms/Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalEquivalence.lean](LocalEquivalence.lean#L12) at line 12
+## Statement of `curveGroupMarkedType_of_coreStatement₂_atEveryPrime`
 
-~~~lean
-theorem localTheoremConverse_holds₄_atEveryPrime : CurveGroupLocalTheoremConverseAtEveryPrime p := localTheoremConverse_of_coreStatement_atEveryPrime p (CurveHodgeTateWeights.curve_eigensection_count_ho…
-~~~
+In this directory, [ProPCurveGroup.Main](Main.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( h : \mathbf{N1} \thinspace p )$
 
-~~~lean
-def WeightsZeroOrOneAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-~~~
+Here $\mathbf{N1}$ denotes `EigensectionCountBoundAtEveryPrime`, $\mathbf{N2}$ denotes `CurveGroupMarkedTypeAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveGroupMarkedType_of_coreStatement₂_atEveryPrime
+    (h : EigensectionCountBoundAtEveryPrime p) :
+    CurveGroupMarkedTypeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Converse"]
+    m1["Main"]
+    m2["Quotients"]
+    m3["ZeroOrOne"]
+    m4["LocalEquivalence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Converse](Assembly/Converse.lean) · [ProPCurveGroup.Main](Main.lean) · [Weights.Quotients](Weights/Quotients.lean) · [Weights.ZeroOrOne](Weights/ZeroOrOne.lean) · [ProPCurveGroup.LocalEquivalence](LocalEquivalence.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeights | 1 | [ProPCurveGroup/Defs](Defs.lean) → [HodgeTateWeights/Statement](../HodgeTateWeights/Statement.lean) |
 | NonsplitCompleteCurves | 1 | [ProPCurveGroup/LocalEquivalence](LocalEquivalence.lean) → [Converse/CyclotomicCharacterOnForm](../NonsplitCompleteCurves/Converse/CyclotomicCharacterOnForm.lean) |
 | ProfiniteSurfaceGroupLocalTheorem | 1 | [ProPCurveGroup/LocalEquivalence](LocalEquivalence.lean) → [Converse/SemilinearActionOnForm](../ProfiniteSurfaceGroupLocalTheorem/Converse/SemilinearActionOnForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

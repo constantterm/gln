@@ -16,17 +16,45 @@ One exit from this directory is [SenTheorem](SenTheorem.lean), imported by [AllF
 
 [PeriodRings/SenTheorem](SenTheorem.lean) → [SenTheory/SenTheorem](../../Results/AllFields/SenTheory/SenTheorem.lean) → [SenTheory/Main](../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [SenTheorem.lean](SenTheorem.lean#L97) at line 97
+## Statement of `absValue_le_one_iff_isIntegral`
 
-~~~lean
-theorem sen {d : ℕ} (j : ℚ_[p] →+* CompletedAlgebraicClosure O K) (hj : ∀ x, ‖x‖ ≤ 1 → ‖j x‖ ≤ 1)
-~~~
+In this directory, [PeriodRings.AbsoluteValue](AbsoluteValue.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodRingProperties.lean](PeriodRingProperties.lean#L211) at line 211
+- $\lbrace x : \Omega \rbrace$
 
-~~~lean
-theorem exists_plus : ∃ (A : Type) (_ : CommRing A) (_ : TopologicalSpace A)
-~~~
+The conclusion is
+
+$$
+\mathsf{av} \thinspace O \thinspace K \thinspace x \le 1 \leftrightarrow \mathsf{IsIntegral} \thinspace O \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absValue_le_one_iff_isIntegral
+    {x : Ω} :
+    av O K x ≤ 1 ↔ IsIntegral O x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FontaineTheta"]
+    m1["AbsoluteValue"]
+    m2["Algebraic<br/>ClosureEmbedding"]
+    m3["AxTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PeriodRings.FontaineTheta](FontaineTheta.lean) · [PeriodRings.AbsoluteValue](AbsoluteValue.lean) · [PeriodRings.AlgebraicClosureEmbedding](AlgebraicClosureEmbedding.lean) · [PeriodRings.AxTheorem](AxTheorem.lean)
 
 ## Files here
 
@@ -103,5 +131,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 12 | [PeriodRings/AlgebraicClosureEmbedding](AlgebraicClosureEmbedding.lean) → [DeRham/PeriodRing](../../Reciprocity/FontaineMazur/Comparison/DeRham/PeriodRing.lean) |
 | Results | 1 | [PeriodRings/SenTheorem](SenTheorem.lean) → [SenTheory/SenTheorem](../../Results/AllFields/SenTheory/SenTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

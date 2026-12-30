@@ -16,17 +16,52 @@ One exit from this directory is [LocalGroups](LocalGroups.lean), imported by [Ch
 
 [Local/LocalGroups](LocalGroups.lean) → [SpreadingOut/Chart](../../CharacterMainConjecture/SpreadingOut/Chart.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalGroups.lean](LocalGroups.lean#L118) at line 118
+## Statement of `surj`
 
-~~~lean
-theorem exists_localHom {M : Type} [AddCommGroup M] [TopologicalSpace M] {l : Γ p → M} (h : P.IsHom (L.H g) l) :
-~~~
+In this directory, [Local.LocalGroups](LocalGroups.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrunwaldWangLayers.lean](GrunwaldWangLayers.lean#L76) at line 76
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem exists_tower (L : D.TotallyRealLayer) {μ} (h : P.IsChar (L.H 1) μ) {m : ℕ} (ord : ∀ s ∈ L.H 1, μ s ^ p ^ m = 1) :
-~~~
+- $( \mathsf{hx} : x \in w . D )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{loc} \thinspace s = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surj
+    {x}
+    (hx : x ∈ w.D) :
+    ∃ s, loc s = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalRank"]
+    m1["LocalGroups"]
+    m2["PlacesAboveP"]
+    m3["Setting"]
+    m4["GrunwaldWangLayers"]
+    m5["CriticalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BasicData.LocalRank](../../FittingIdeals/BasicData/LocalRank.lean) · [Local.LocalGroups](LocalGroups.lean) · [ZetaCocycles.PlacesAboveP](../../ZetaCocycles/PlacesAboveP.lean) · [BoundaryPoints.Setting](../Setting.lean) · [Local.GrunwaldWangLayers](GrunwaldWangLayers.lean) · [Local.CriticalPoint](CriticalPoint.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaCocycles | 2 | [Local/CriticalPoint](CriticalPoint.lean) → [BoundaryPointsComparison/Tori](../../ZetaCocycles/BoundaryPointsComparison/Tori.lean) |
 | ArtinFormalism | 1 | [Local/LocalGroups](LocalGroups.lean) → [ArtinFormalism/Layer](../ArtinFormalism/Layer.lean) |
 | BoundaryRing | 1 | [Local/LocalGroups](LocalGroups.lean) → [BoundaryRing/Limits](../BoundaryRing/Limits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

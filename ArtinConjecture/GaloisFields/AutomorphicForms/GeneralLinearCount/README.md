@@ -16,17 +16,51 @@ One exit from this directory is [ConstituentBound](ConstituentBound.lean), impor
 
 [GeneralLinearCount/ConstituentBound](ConstituentBound.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstituentBound.lean](ConstituentBound.lean#L27) at line 27
+## Statement of `toIntegers_coe`
 
-~~~lean
-theorem ArtinGalois.GL.h_group_holds : ArtinGalois.GL.H_group := by
-~~~
+In this directory, [GeneralLinearCount.CongruenceCharacter](CongruenceCharacter.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( x : \mathbf{N1} \thinspace w )$
 
-~~~lean
-theorem ArtinGalois.GL.h_gl_holds : ArtinGalois.GL.H_gl := fun hS hX hG hD => ArtinGaloisProofs.ConjugatePlaceMultiplicity.reduce hS ArtinGalois.GL.theta_holds hX hG hD
-~~~
+Here $\mathbf{N1}$ denotes `CompletedIntegers`, $\mathbf{N2}$ denotes `AdelicSymplecticBasics`.
+
+The conclusion is
+
+$$
+\mathsf{toO} \thinspace ( x : \mathbf{N2} . \mathsf{Fv} \thinspace k \thinspace w ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toIntegers_coe
+    (x : CompletedIntegers w) :
+    toO (x : AdelicSymplecticBasics.Fv k w) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugatePlace<br/>Multiplicity"]
+    m1["CongruenceCharacter"]
+    m2["LocalField"]
+    m3["Topology"]
+    m4["Main"]
+    m5["NonemptyTowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralLinearCount.ConjugatePlaceMultiplicity](ConjugatePlaceMultiplicity.lean) · [GeneralLinearCount.CongruenceCharacter](CongruenceCharacter.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [AdelicGroups.Topology](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/Topology.lean) · [GeneralLinearCount.Main](Main.lean) · [RankinSelberg.NonemptyTowers](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowers.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [GeneralLinearCount/Main](Main.lean) → [Count/TowerCount](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/TowerCount.lean) |
 | SolubleLayers | 3 | [GeneralLinearCount/CongruenceCharacter](CongruenceCharacter.lean) → [RankinSelberg/NonemptyTowers](../../../SolubleLayers/AutomorphicForms/RankinSelberg/NonemptyTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

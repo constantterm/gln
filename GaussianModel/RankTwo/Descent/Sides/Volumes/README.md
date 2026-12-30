@@ -16,17 +16,42 @@ One exit from this directory is [TailEmbeddings](TailEmbeddings.lean), imported 
 
 [Volumes/TailEmbeddings](TailEmbeddings.lean) → [Pairing/Main](../../Pairing/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TailEmbeddings.lean](TailEmbeddings.lean#L28) at line 28
+## Statement of `le_deg`
 
-~~~lean
-theorem exists_embeds (c0 : ∀ i, 0 < c i) (sum : 2 * c 0 + 3 * s.1 = z ∧ 2 * c 1 + 3 * s.2 = z) (e : 0 < ε) : letI T := S.surf.map f
-~~~
+In this directory, [Volumes.SystemSequences](SystemSequences.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [FullSystems/Main.lean](FullSystems/Main.lean#L8) at line 8
+The conclusion is
 
-~~~lean
-theorem Rational.even_of_full (x : 𝓕.Rational X) (a0 : ∀ i, 0 < a i) (deg : ∀ i, 𝓕.deg X i ≤ a i) (full : ∏ i, a i ≤ 𝓕.hull X (∏ i, a i)) : 𝓕.Even X a := by
-~~~
+$$
+\mathsf{mean} \thinspace Q \thinspace c \thinspace \alpha \le ( \mathsf{family} \thinspace S \thinspace f ) . \mathsf{deg} \thinspace X \thinspace 0 \land \mathsf{mean} \thinspace Q \thinspace c \thinspace \beta \le ( \mathsf{family} \thinspace S \thinspace f ) . \mathsf{deg} \thinspace X \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_deg :
+    mean Q c α ≤ (family S f).deg X 0 ∧ mean Q c β ≤ (family S f).deg X 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["SystemSequences"]
+    m2["TailEmbeddings"]
+    m3["Gram"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Volumes.Bounds](Bounds.lean) · [Volumes.SystemSequences](SystemSequences.lean) · [Volumes.TailEmbeddings](TailEmbeddings.lean) · [Volumes.Gram](Gram.lean)
 
 ## Subdirectories
 
@@ -73,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 1 | [Volumes/TailEmbeddings](TailEmbeddings.lean) → [Pairing/Main](../../Pairing/Main.lean) |
 | SignComparison | 1 | [Volumes/TailEmbeddings](TailEmbeddings.lean) → [Volume/LineBundleProductBound](../../../SignComparison/Twist/Volume/LineBundleProductBound.lean) |
 | SteinbergRankThree | 1 | [FullSystems/Main](FullSystems/Main.lean) → [FullSystems/Basic](../../../../SteinbergRankThree/Descent/RationalApproximation/FullSystems/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

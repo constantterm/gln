@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [ProPGrothend
 
 [Lemmas/Part01](Part01.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L17) at line 17
+## Statement of `auxiliaryStatement_holds₃`
 
-~~~lean
-theorem auxiliaryStatement_holds₃ : SimpleOfSimpleForPthPowerGrading := by
-~~~
+In this directory, [Lemmas.Part01](Part01.lean#L17) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L23) at line 23
+Here $\mathbf{N1}$ denotes `SimpleOfSimpleForPthPowerGrading`.
 
-~~~lean
-theorem x8_of (gs : SimpleOfSimpleForPthPowerGrading) : X8 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem auxiliaryStatement_holds₃ :
+    SimpleOfSimpleForPthPowerGrading
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedSimple"]
+    m1["Part01"]
+    m2["Main"]
+    m3["TraceForm"]
+    m4["GroupSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.GradedSimple](../../Statements/GradedSimple.lean) · [Lemmas.Part01](Part01.lean) · [VirtuallySolubleAction.Main](../../Main.lean) · [Constituents.TraceForm](../../BoundedFunctions/Constituents/TraceForm.lean) · [Logarithms.GroupSpan](../../Logarithms/GroupSpan.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Logarithms | 1 | [Lemmas/Part01](Part01.lean) → [Logarithms/GroupSpan](../../Logarithms/GroupSpan.lean) |
 | Splitting | 1 | [Lemmas/Part02](Part02.lean) → [Splitting/Part02](../Splitting/Part02.lean) |
 | Steps | 1 | [Lemmas/Part01](Part01.lean) → [Steps/SingleStep](../Steps/SingleStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

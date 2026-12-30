@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [FundamentalGroup
 
 [InertiaSeparation/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `ptTwSep_tr_stab`
 
-~~~lean
-theorem inertiaGroupsSeparated_of_character_datum (hD : TwDatumC) : InertiaGroupsSeparated := by
-~~~
+In this directory, [InertiaSeparation.Translates](Translates.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialIntersection.lean](TrivialIntersection.lean#L16) at line 16
+$$
+\lbrace s : \mathbf{N1}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S \rbrace
+$$
 
-~~~lean
-theorem ptTwSep_coreC (hb : twBase k L A l) (hSS : S ⊆ S') (hle : twT k L A l S ≤ twT k L A l S')
-~~~
+- $\lbrace X : \mathsf{towerPlace} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S \rbrace$
+
+- $( \mathsf{hs} : s \in \mathsf{twStab} \thinspace X )$
+
+Here $\mathbf{N1}$ denotes `towerGaloisGroup`, $\mathbf{N2}$ denotes `towerPlaceTranslate`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace s \thinspace X = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptTwSep_tr_stab
+    {s : towerGaloisGroup₂ k L A l S}
+    {X : towerPlace k L A l S}
+    (hs : s ∈ twStab X) :
+    towerPlaceTranslate s X = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesUnder"]
+    m1["Translates"]
+    m2["Decomposition"]
+    m3["TrivialIntersection"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InertiaSeparation.PlacesUnder](PlacesUnder.lean) · [InertiaSeparation.Translates](Translates.lean) · [InertiaSeparation.Decomposition](Decomposition.lean) · [InertiaSeparation.TrivialIntersection](TrivialIntersection.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GenericTower | 1 | [InertiaSeparation/Main](Main.lean) → [GenericTower/Reduction](../GenericTower/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

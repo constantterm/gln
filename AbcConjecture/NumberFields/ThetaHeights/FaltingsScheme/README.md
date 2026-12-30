@@ -16,17 +16,56 @@ One exit from this directory is [Defs](Defs.lean), imported by [ThetaHeights/Fal
 
 [FaltingsScheme/Defs](Defs.lean) → [FaltingsThetaComparison/ThetaStatements](../FaltingsThetaComparison/ThetaStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `le_coe_of_coe_mul_le`
 
-~~~lean
-structure AbelianVariety (F : Type) [Field F] where
-~~~
+In this directory, [FaltingsScheme.Main](Main.lean#L16) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L109) at line 109
+- $\lbrace n \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem faltingsSchemeTop_of_leaves (hθ : TopFaltings) (h₁ : ThetaLevelField)
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $\lbrace x : \mathsf{EReal} \rbrace$
+
+- $( h : ( n : \mathsf{EReal} ) \cdot x \le ( ( n \cdot y : \mathbb{R} ) : \mathsf{EReal} ) )$
+
+The conclusion is
+
+$$
+x \le ( y : \mathsf{EReal} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma le_coe_of_coe_mul_le
+    {n y : ℝ}
+    (hn : 0 < n)
+    {x : EReal}
+    (h : (n : EReal) * x ≤ ((n * y : ℝ) : EReal)) :
+    x ≤ (y : EReal)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireMultiplier"]
+    m1["Main"]
+    m2["LevelThetaKernel"]
+    m3["PeriodicPolarFactor"]
+    m4["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FaltingsScheme.EntireMultiplier](EntireMultiplier.lean) · [FaltingsScheme.Main](Main.lean) · [FaltingsScheme.LevelThetaKernel](LevelThetaKernel.lean) · [FaltingsScheme.PeriodicPolarFactor](PeriodicPolarFactor.lean) · [EffectiveFaltingsHeight.Statements](../EffectiveFaltingsHeight/Statements.lean)
 
 ## Files here
 
@@ -70,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FaltingsThetaComparison | 2 | [FaltingsScheme/Defs](Defs.lean) → [FaltingsThetaComparison/ThetaStatements](../FaltingsThetaComparison/ThetaStatements.lean) |
 | EffectiveFaltingsHeight | 1 | [FaltingsScheme/Main](Main.lean) → [EffectiveFaltingsHeight/Statements](../EffectiveFaltingsHeight/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

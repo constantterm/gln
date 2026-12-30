@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [CrossedProducts/
 
 [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L58) at line 58
+## Statement of `to_anti`
 
-~~~lean
-theorem towerFieldIsUnionOfCurveFields_holds₅ (hI : In p) : TowerFieldIsUnionOfCurveFields p :=
-~~~
+In this directory, [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean#L181) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionIndex.lean](DecompositionIndex.lean#L385) at line 385
+- $\lbrace l \thinspace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tw_index (hYY : LimitPointProperties p) (hNL : LevelMatricesCocycle p) (hCnt : OrbitCountBound p) (hG : G0 X) {Φ : Fam A}
-~~~
+- $( h : l \le m )$
+
+The conclusion is
+
+$$
+\Phi . V \thinspace m \le \Phi . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_anti
+    {l m : ℕ}
+    (h : l ≤ m) :
+    Φ.V m ≤ Φ.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteSpanOfInvariants"]
+    m2["Statements"]
+    m3["Part02"]
+    m4["Existence"]
+    m5["FixedField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [Tower.FiniteSpanOfInvariants](FiniteSpanOfInvariants.lean) · [Classes.Statements](../Classes/Statements.lean) · [Notation.Part02](../Notation/Part02.lean) · [Tower.Existence](Existence.lean) · [LevelTower.FixedField](../../../HomologyCharacter/ClosedSurfaceGroups/LevelTower/FixedField.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 1 | [Tower/NormalisedPoint](NormalisedPoint.lean) → [LimitForm/ApproximantHyperplanes](../LimitForm/ApproximantHyperplanes.lean) |
 | Persistence | 1 | [Tower/DecompositionIndex](DecompositionIndex.lean) → [Persistence/WeightZeroForms](../Persistence/WeightZeroForms.lean) |
 | TowerClasses | 1 | [Tower/Main](Main.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

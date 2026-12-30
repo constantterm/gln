@@ -16,17 +16,54 @@ One exit from this directory is [Part01](Part01.lean), imported by [NumberFields
 
 [Plan/Part01](Part01.lean) → [AllDegrees/Calculus](../AllDegrees/Calculus.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L93) at line 93
+## Statement of `abc_eff_of`
 
-~~~lean
-theorem uniformOne_of (h : AbcVojtaHyperbolicity.UniformEff) : AbcVojtaHyperbolicity.UniformOne :=
-~~~
+In this directory, [Plan.Final](Final.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Final.lean](Final.lean#L27) at line 27
+- $( \mathsf{hN} : \mathsf{NatOf} )$
 
-~~~lean
-theorem plan_lemma1 (cD : Computable EffectiveCorrespondence.dictionaryUniformBound) (cB : CompCalcF) (cO : Computable integralCoordDegreeBound) (cF : Computable₂ F.fieldStageConst)
-~~~
+- $( n : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AbcVojtaHyperbolicity`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{NatAt} \thinspace ( 1 / ( n + 1 ) ) \thinspace ( \mathsf{K0} \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abc_eff_of
+    (hN : NatOf)
+    (n : ℕ) :
+    AbcVojtaHyperbolicity.NatAt (1 / (n + 1)) (K0 n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Final"]
+    m2["Defs"]
+    m3["Statements"]
+    m4["TowerBound"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Plan.Part01](Part01.lean) · [Plan.Final](Final.lean) · [Certificate.Defs](../Effective/Certificate/Defs.lean) · [FieldSide.Statements](../FieldSide/Statements.lean) · [Effective.TowerBound](../Effective/TowerBound.lean) · [Certificate.Main](../Effective/Certificate/Main.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Effective | 10 | [Plan/Part01](Part01.lean) → [RulesAtOnePrime/LengthDefs](../Effective/RulesAtOnePrime/LengthDefs.lean) |
 | AllDegrees | 1 | [Plan/Part01](Part01.lean) → [AllDegrees/Calculus](../AllDegrees/Calculus.lean) |
 | TowerBound | 1 | [Plan/Part01](Part01.lean) → [TowerBound/Statements](../TowerBound/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

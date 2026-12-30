@@ -16,17 +16,42 @@ One exit from this directory is [ExactQuotient](ExactQuotient.lean), imported by
 
 [Laplacian/ExactQuotient](ExactQuotient.lean) → [Values/OnePlace](../Values/OnePlace.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExactQuotient.lean](ExactQuotient.lean#L110) at line 110
+## Statement of `bounded_iff`
 
-~~~lean
-theorem tendsto_quotient {T : Maass.Frame F.K (FarGroup n) F.P} {ψ ψ' β : Profile (FarGroup n)} (m : T ∈ F.var.frames) (p l) (w : T.width = 2)
-~~~
+In this directory, [Laplacian.CompactifiedGroup](CompactifiedGroup.lean#L94) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+The conclusion is
 
-~~~lean
-theorem laplacian_Δ : F.laplacian.Δ = (setting F).Δ := rfl
-~~~
+$$
+\Omega . \mathsf{Bounded} \thinspace B \leftrightarrow \Omega . \mathsf{inf} \notin \mathsf{closure} \thinspace ( \Omega . \mathsf{pt} \thinspace^{\prime \prime} \thinspace B )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bounded_iff :
+    Ω.Bounded B ↔ Ω.inf ∉ closure (Ω.pt '' B)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Laplacian.<br/>CompactifiedGroup"]
+    m1["Defs"]
+    m2["TranslationMeans"]
+    m3["Points.CompactifiedGroup"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[Laplacian.CompactifiedGroup](CompactifiedGroup.lean) · [Laplacian.Defs](Defs.lean) · [Laplacian.TranslationMeans](TranslationMeans.lean) · [Points.CompactifiedGroup](../Weight/Points/CompactifiedGroup.lean)
 
 ## Subdirectories
 
@@ -79,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 2 | [Laplacian/Main](Main.lean) → [Curves/Defs](../../FormsAsCovers/ShtukaSquare/Curves/Defs.lean) |
 | Values | 1 | [Laplacian/ExactQuotient](ExactQuotient.lean) → [Values/OnePlace](../Values/OnePlace.lean) |
 | Weight | 1 | [Laplacian/CompactifiedGroup](CompactifiedGroup.lean) → [Points/CompactifiedGroup](../Weight/Points/CompactifiedGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

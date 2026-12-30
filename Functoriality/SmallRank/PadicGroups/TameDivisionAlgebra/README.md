@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Ranki
 
 [TameDivisionAlgebra/Main](Main.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L665) at line 665
+## Statement of `mem_comm`
 
-~~~lean
-theorem split (f : Fin c → L) (j : ℕ) (hx : ‖∑ i, ι (f i) * y ^ (i : ℕ)‖ ≤ ρ ^ j) :
-~~~
+In this directory, [TameDivisionAlgebra.UnitFiltration](UnitFiltration.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedNormTwist.lean](ReducedNormTwist.lean#L56) at line 56
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem tame_of (hD : TameDivisionAlgebraExists) (J : SimpleTraceFormula.LocalJacquetLanglandsTransfer) : TameGL := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( a \thinspace b : G )$
+
+The conclusion is
+
+$$
+a \cdot b \cdot a^{-1} \cdot b^{-1} \in \mathsf{commutator} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_comm
+    {G : Type}
+    [Group G]
+    (a b : G) :
+    a * b * a⁻¹ * b⁻¹ ∈ commutator G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CliffordTheory"]
+    m1["UnitFiltration"]
+    m2["ResidueFieldAction"]
+    m3["Main"]
+    m4["Norm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TameDivisionAlgebra.CliffordTheory](CliffordTheory.lean) · [TameDivisionAlgebra.UnitFiltration](UnitFiltration.lean) · [TameDivisionAlgebra.ResidueFieldAction](ResidueFieldAction.lean) · [TameDivisionAlgebra.Main](Main.lean) · [DivisionAlgebraUnits.Norm](../DivisionAlgebraUnits/Norm.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [TameDivisionAlgebra/Main](Main.lean) → [NonSolubleDescent/FiniteFieldGeneratorConjugates](../../AutomorphicForms/NonSolubleDescent/FiniteFieldGeneratorConjugates.lean) |
 | DepthZeroTypes | 2 | [TameDivisionAlgebra/ReducedNormTwist](ReducedNormTwist.lean) → [DepthZeroTypes/CharacterOrder](../DepthZeroTypes/CharacterOrder.lean) |
 | DivisionAlgebraUnits | 1 | [TameDivisionAlgebra/UnitFiltration](UnitFiltration.lean) → [DivisionAlgebraUnits/Norm](../DivisionAlgebraUnits/Norm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

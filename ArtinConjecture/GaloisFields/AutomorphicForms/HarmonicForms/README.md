@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [HarmonicForms/Main](Main.lean) → [SignLemma/Main](../SignLemma/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `R_eq_zero`
 
-~~~lean
-theorem harmAll_holds : HarmAll := by
-~~~
+In this directory, [HarmonicForms.TranslationDifferential](TranslationDifferential.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonAdditive.lean](ComparisonAdditive.lean#L101) at line 101
+- $\lbrace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.classAdditiveOfRepresentative_holds : ArtinGalois.HarmonicFormComparison.ClassAdditiveOfRepresentative := by
-~~~
+- $( v : \mathsf{Om} \thinspace D \thinspace j \thinspace \rho i \thinspace U \thinspace k )$
+
+The conclusion is
+
+$$
+R \thinspace j \thinspace \rho i \thinspace U \thinspace g \thinspace k \thinspace v = 0 \leftrightarrow v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_eq_zero
+    {k : ℕ}
+    (v : Om D j ρi U k) :
+    R j ρi U g k v = 0 ↔ v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeStability"]
+    m1["TranslationDifferential"]
+    m2["OrbitShift"]
+    m3["HeckeEquivariant"]
+    m4["ImageAllLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CochainModel.HeckeStability](../CochainModel/HeckeStability.lean) · [HarmonicForms.TranslationDifferential](TranslationDifferential.lean) · [HeckeChainMap.OrbitShift](../HeckeChainMap/OrbitShift.lean) · [LevelConjugation.HeckeEquivariant](../LevelConjugation/HeckeEquivariant.lean) · [HarmonicForms.ImageAllLevels](ImageAllLevels.lean)
 
 ## Files here
 
@@ -83,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [HarmonicForms/ArchimedeanAutomorphism](ArchimedeanAutomorphism.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | AllFieldsProofs | 2 | [HarmonicForms/CochainInnerProduct](CochainInnerProduct.lean) → [HarmonicEigenclasses/HeckeAdjointScalars](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/HeckeAdjointScalars.lean) |
 | RepresentativeIndependence | 1 | [HarmonicForms/ComparisonAdditive](ComparisonAdditive.lean) → [RepresentativeIndependence/Main](../RepresentativeIndependence/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

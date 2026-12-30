@@ -16,11 +16,57 @@ One exit from this directory is [TotallyRealLocalConditions](TotallyRealLocalCon
 
 [SolubleExtensions/TotallyRealLocalConditions](TotallyRealLocalConditions.lean) → [AuxiliaryCurves/CurveExistence](../../EllipticCurves/AuxiliaryCurves/CurveExistence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotallyRealLocalConditions.lean](TotallyRealLocalConditions.lean#L75) at line 75
+## Statement of `val_one`
 
-~~~lean
-theorem exists_soluble_four_local_conditions (h21 : WeilDeligneTheory.SolvableExtPrescribedCompletions) (hF : TR F) (fX : FiniteDimensional ℚ X) (gX : GalOver F X)
-~~~
+In a related module on the import path, [AuxiliaryCurves.CurveExistence](../../EllipticCurves/AuxiliaryCurves/CurveExistence.lean#L80) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( O : \mathbf{N1} \thinspace \mathsf{Qb} )$
+
+- $\lbrace c : \mathsf{Qb} \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+O . \mathsf{valuation} \thinspace c = 1 \leftrightarrow c \in O \land c^{-1} \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma val_one
+    (O : ValuationSubring Qb)
+    {c : Qb}
+    (hc : c ≠ 0) :
+    O.valuation c = 1 ↔ c ∈ O ∧ c⁻¹ ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotallyReal<br/>LocalConditions"]
+    m1["CurveExistence"]
+    m2["SolubleExtension"]
+    m3["ChangeOfField"]
+    m4["ResidueDegrees"]
+    m5["FrobeniusOverSubfield"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[SolubleExtensions.TotallyRealLocalConditions](TotallyRealLocalConditions.lean) · [AuxiliaryCurves.CurveExistence](../../EllipticCurves/AuxiliaryCurves/CurveExistence.lean) · [LocalGlobalCompatibility.SolubleExtension](../../EllipticCurves/LocalGlobalCompatibility/SolubleExtension.lean) · [WeilGroup.ChangeOfField](../../LocalFields/WeilGroup/ChangeOfField.lean) · [FontaineMazurCM.ResidueDegrees](../../GaloisRepresentations/FontaineMazurCM/ResidueDegrees.lean) · [LocalGlobalCompatibility.FrobeniusOverSubfield](../../EllipticCurves/LocalGlobalCompatibility/FrobeniusOverSubfield.lean)
 
 ## Files here
 
@@ -47,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EllipticCurves | 2 | [SolubleExtensions/TotallyRealLocalConditions](TotallyRealLocalConditions.lean) → [AuxiliaryCurves/CurveExistence](../../EllipticCurves/AuxiliaryCurves/CurveExistence.lean) |
 | GaloisRepresentations | 1 | [SolubleExtensions/TotallyRealLocalConditions](TotallyRealLocalConditions.lean) → [FontaineMazurCM/ResidueDegrees](../../GaloisRepresentations/FontaineMazurCM/ResidueDegrees.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

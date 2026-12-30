@@ -16,17 +16,44 @@ One exit from this directory is [FiniteFieldEmbeddingPowers](FiniteFieldEmbeddin
 
 [FrobeniusConjugacy/FiniteFieldEmbeddingPowers](FiniteFieldEmbeddingPowers.lean) → [FrobeniusCorrespondenceConjugation/Main](../FundamentalGroups/FrobeniusCorrespondenceConjugation/Main.lean) → … 19 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FiniteFieldEmbeddingPowers.lean](FiniteFieldEmbeddingPowers.lean#L40) at line 40
+## Statement of `ConjugationAuxiliaryProofs.compactConjugateLimit_holds`
 
-~~~lean
-theorem ConjugationAuxiliaryProofs.finiteFieldEmbeddingsFrobenius_holds : PadicSections.G.LevelZeroConjugationFacts.FiniteFieldEmbeddingsFrobenius := by
-~~~
+In this directory, [FrobeniusConjugacy.TopologicalCore](TopologicalCore.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [FrobeniusOnConstants.lean](FrobeniusOnConstants.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `LevelZeroConjugationFacts`, $\mathbf{N2}$ denotes `CompactConjugateLimit`.
 
-~~~lean
-theorem ConjugationAuxiliaryProofs.frobeniusOnConstantsExists_holds : PadicSections.G.LevelZeroConjugationFacts.FrobeniusOnConstantsExists :=
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . G . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ConjugationAuxiliaryProofs.compactConjugateLimit_holds :
+    PadicSections.G.LevelZeroConjugationFacts.CompactConjugateLimit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusConjugacy"]
+    m1["TopologicalCore"]
+    m2["FrobeniusCorrespondence<br/>Conjugation.Main"]
+    m3["FrobeniusCorrespondence<br/>Levels.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Foundations.FrobeniusConjugacy](../FrobeniusConjugacy.lean) · [FrobeniusConjugacy.TopologicalCore](TopologicalCore.lean) · [FrobeniusCorrespondenceConjugation.Main](../FundamentalGroups/FrobeniusCorrespondenceConjugation/Main.lean) · [FrobeniusCorrespondenceLevels.Main](../FundamentalGroups/FrobeniusCorrespondenceLevels/Main.lean)
 
 ## Files here
 
@@ -56,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 6 | [FrobeniusConjugacy/FiniteFieldEmbeddingPowers](FiniteFieldEmbeddingPowers.lean) → [FrobeniusCorrespondenceConjugation/Main](../FundamentalGroups/FrobeniusCorrespondenceConjugation/Main.lean) |
 | Curves | 1 | [FrobeniusConjugacy/FiniteFieldEmbeddingPowers](FiniteFieldEmbeddingPowers.lean) → [CorrespondenceSurjective/Reduction](../Curves/CorrespondenceSurjective/Reduction.lean) |
 | FieldTheory | 1 | [FrobeniusConjugacy/FiniteFieldEmbeddingPowers](FiniteFieldEmbeddingPowers.lean) → [FrobeniusPowers/FixedPoints](../FieldTheory/FrobeniusPowers/FixedPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

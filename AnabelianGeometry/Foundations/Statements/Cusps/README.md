@@ -16,17 +16,52 @@ One exit from this directory is [Coinvariants](Coinvariants.lean), imported by [
 
 [Cusps/Coinvariants](Coinvariants.lean) → [Places/Basic](../Places/Basic.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coinvariants.lean](Coinvariants.lean#L13) at line 13
+## Statement of `group_le_of_field_le`
 
-~~~lean
-def ForallPsiSemilinearData (P : ∀ (R : Type) [CommRing R] (p f : ℕ) (Y : Finset R) [NeZero (p ^ f)] (_ : PsiSemilinearData.Dat (A0 R Y) (p ^ f)), Prop) : Prop := ∀ (R : Type) [CommRing R] (p f κ : ℕ)
-~~~
+In a related module on the import path, [TripodFamily.Restriction](../../GaloisRepresentations/TripodFamily/Restriction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalRescaling.lean](DiagonalRescaling.lean#L4) at line 4
+- $\lbrace Y \thinspace Z : \mathsf{Cv} \thinspace K \rbrace$
 
-~~~lean
-def DiagonalRescalingModIdealPowers : Prop :=
-~~~
+- $( h : Y . F \le Z . F )$
+
+The conclusion is
+
+$$
+Z . G \le Y . G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem group_le_of_field_le
+    {Y Z : Cv K}
+    (h : Y.F ≤ Z.F) :
+    Z.G ≤ Y.G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["Determinant"]
+    m2["Coinvariants"]
+    m3["DiagonalRescaling"]
+    m4["SmallImage"]
+    m5["LocalizedPolynomialRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[TripodFamily.Restriction](../../GaloisRepresentations/TripodFamily/Restriction.lean) · [Tripod.Determinant](../Tripod/Determinant.lean) · [Cusps.Coinvariants](Coinvariants.lean) · [Cusps.DiagonalRescaling](DiagonalRescaling.lean) · [Tripod.SmallImage](../Tripod/SmallImage.lean) · [FrobeniusModels.LocalizedPolynomialRing](../../Algebra/FrobeniusModels/LocalizedPolynomialRing.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Places | 1 | [Cusps/Coinvariants](Coinvariants.lean) → [Places/Basic](../Places/Basic.lean) |
 | Tripod | 1 | [Cusps/Coinvariants](Coinvariants.lean) → [Tripod/Determinant](../Tripod/Determinant.lean) |
 | UnitRootCharacters | 1 | [Cusps/Coinvariants](Coinvariants.lean) → [UnitRootCharacters/KummerCover](../UnitRootCharacters/KummerCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

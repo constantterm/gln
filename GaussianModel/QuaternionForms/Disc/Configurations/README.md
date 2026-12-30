@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [Configurations/Theorems](Theorems.lean) → [Cover/KernelTransport](../../Cover/KernelTransport.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `depth_eq_top_iff`
 
-~~~lean
-theorem continuousOn_comap (x : ι → Point c) (φ : (ι → D) → R →ᵣ R) (h : ∀ σ i a, φ σ (x i a) = S.move (σ i) (x i) a)
-~~~
+In this directory, [Configurations.Points](Points.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Points.lean](Points.lean#L144) at line 144
+- $\lbrace x : \mathsf{Point} \thinspace e \rbrace$
 
-~~~lean
-theorem depth_eq_top_iff {x : Point e} : x.depth = ∞ ↔ x = h.origin e := by
-~~~
+The conclusion is
+
+$$
+x . \mathsf{depth} = \infty \leftrightarrow x = h . \mathsf{origin} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_eq_top_iff
+    {x : Point e} :
+    x.depth = ∞ ↔ x = h.origin e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Disc.Defs"]
+    m1["Points"]
+    m2["Main"]
+    m3["Theorems"]
+    m4["Position.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Disc.Defs](../Defs.lean) · [Configurations.Points](Points.lean) · [Configurations.Main](Main.lean) · [Configurations.Theorems](Theorems.lean) · [Position.Defs](../../Position/Defs.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve | 1 | [Configurations/Theorems](Theorems.lean) → [Curve/Variety](../Curve/Variety.lean) |
 | Kernel | 1 | [Configurations/Theorems](Theorems.lean) → [Kernel/OneVariable](../Kernel/OneVariable.lean) |
 | PowerSeries | 1 | [Configurations/Theorems](Theorems.lean) → [Measure/Lattice](../PowerSeries/Measure/Lattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

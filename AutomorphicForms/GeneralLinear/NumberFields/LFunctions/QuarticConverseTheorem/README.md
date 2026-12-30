@@ -16,17 +16,55 @@ One exit from this directory is [WeilMeasure](WeilMeasure.lean), imported by [LF
 
 [QuarticConverseTheorem/WeilMeasure](WeilMeasure.lean) → [Conductor/SwanIntegrand](../Conductor/SwanIntegrand.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeilMeasure.lean](WeilMeasure.lean#L109) at line 109
+## Statement of `deg_eq_zero_of_mem_localRamificationGroup`
 
-~~~lean
-theorem log_pos : 0 < Real.log (p : ℕ) := Real.log_pos (by exact_mod_cast p.2.one_lt)
-~~~
+In this directory, [QuarticConverseTheorem.WeilMeasure](WeilMeasure.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimeConductor.lean](PrimeConductor.lean#L84) at line 84
+- $\lbrace s : \mathbb{R} \rbrace$
 
-~~~lean
-theorem conductorRulesAllPrimes_holds : ConductorRulesAllPrimes := fun p => by
-~~~
+- $\lbrace x : \mathbf{N1} \thinspace p \rbrace$
+
+- $( h : x \in \mathbf{N2} \thinspace p \thinspace s )$
+
+Here $\mathbf{N1}$ denotes `LocalWeilGroupProdSphere`, $\mathbf{N2}$ denotes `LocalRamificationGroup`.
+
+The conclusion is
+
+$$
+\mathsf{WeilGroup} . \mathsf{deg} \thinspace x . 1 = 0 \land x . 2 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_eq_zero_of_mem_localRamificationGroup
+    {s : ℝ}
+    {x : LocalWeilGroupProdSphere p}
+    (h : x ∈ LocalRamificationGroup p s) :
+    WeilGroup.deg x.1 = 0 ∧ x.2 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExplicitFormulaSteps"]
+    m1["WeilMeasure"]
+    m2["SlicesAtOnePrime"]
+    m3["PrimeConductor"]
+    m4["SwanIntegrand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[QuarticConverseTheorem.ExplicitFormulaSteps](ExplicitFormulaSteps.lean) · [QuarticConverseTheorem.WeilMeasure](WeilMeasure.lean) · [CompactGroupLifts.SlicesAtOnePrime](../../AutomorphicForms/CompactGroupLifts/SlicesAtOnePrime.lean) · [QuarticConverseTheorem.PrimeConductor](PrimeConductor.lean) · [Conductor.SwanIntegrand](../Conductor/SwanIntegrand.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 2 | [QuarticConverseTheorem/QuadraticRestriction](QuadraticRestriction.lean) → [RationalField/QuadraticDecompositionLaw](../../AutomorphicForms/RationalField/QuadraticDecompositionLaw.lean) |
 | Conductor | 2 | [QuarticConverseTheorem/PrimeConductor](PrimeConductor.lean) → [Conductor/WeilMeasureMass](../Conductor/WeilMeasureMass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

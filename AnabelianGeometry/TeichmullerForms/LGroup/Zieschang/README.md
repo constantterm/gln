@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [TeichmullerForms
 
 [Zieschang/Main](Main.lean) → [LGroup/Birman](../Birman.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `bar_inj`
 
-~~~lean
-theorem conj_mem_crossings (hf : f ∈ PureAut g (n + 1)) (hp : p ∈ crossings g n) :
-~~~
+In this directory, [Zieschang.Polygon](Polygon.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StandardPolygon.lean](StandardPolygon.lean#L105) at line 105
+- $\lbrace y \thinspace z : \Lambda \rbrace$
 
-~~~lean
-theorem isPush_iff {x : Letter g n} {f : MulAut (SurfaceGroup g (n + 1))} :
-~~~
+The conclusion is
+
+$$
+\mathsf{bar} \thinspace y = \mathsf{bar} \thinspace z \leftrightarrow y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bar_inj
+    {y z : Λ} :
+    bar y = bar z ↔ y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polygon"]
+    m1["Reduction"]
+    m2["StandardPolygon"]
+    m3["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[Zieschang.Polygon](Polygon.lean) · [Zieschang.Reduction](Reduction.lean) · [Zieschang.StandardPolygon](StandardPolygon.lean) · [Zieschang.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Birman.lean | 1 | [Zieschang/Main](Main.lean) → [LGroup/Birman](../Birman.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

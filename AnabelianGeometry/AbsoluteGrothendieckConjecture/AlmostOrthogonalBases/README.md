@@ -16,17 +16,55 @@ One exit from this directory is [TwistedTateBound/Representation](TwistedTateBou
 
 [TwistedTateBound/Representation](TwistedTateBound/Representation.lean) → [PowerSeriesLift/TateBound](../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TwistedTateBound/Representation.lean](TwistedTateBound/Representation.lean#L227) at line 227
+## Statement of `zero_le_vectorSpectralNorm₂`
 
-~~~lean
-theorem tateBoundTwisted_holds (hp3 : 3 ≤ p) {i : ℕ} (hi : 1 ≤ i) : tateBoundTwisted (p := p) i :=
-~~~
+In this directory, [AlmostOrthogonalBases.FamilyIteration](FamilyIteration.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedTateBound/OpenSubgroup.lean](TwistedTateBound/OpenSubgroup.lean#L65) at line 65
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem tate_bound_cyclotomic_pow_openSubgroup (hp3 : 3 ≤ p) {i : ℕ} (hi : 1 ≤ i) (U : Subgroup (padicInertiaSubgroup p))
-~~~
+- $\lbrace q : \mathbb{N} \rbrace$
+
+- $( u : \mathsf{Fin} \thinspace q \to S . \mathsf{Ainf} )$
+
+Here $\mathbf{N1}$ denotes `vectorSpectralNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace S \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_le_vectorSpectralNorm₂
+    (S : W4Base p Cp G)
+    {q : ℕ}
+    (u : Fin q → S.Ainf) :
+    0 ≤ vectorSpectralNorm S u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Iteration"]
+    m1["FamilyIteration"]
+    m2["CharacterTwist"]
+    m3["SupNorm"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlmostOrthogonalFamily.Iteration](AlmostOrthogonalFamily/Iteration.lean) · [AlmostOrthogonalBases.FamilyIteration](FamilyIteration.lean) · [FixedLevel.CharacterTwist](../PadicPeriodAnalysis/ComponentDecomposition/FixedLevel/CharacterTwist.lean) · [Invariants.SupNorm](../PadicPeriodAnalysis/Invariants/SupNorm.lean) · [AlmostOrthogonalFamily.Main](AlmostOrthogonalFamily/Main.lean)
 
 ## Subdirectories
 
@@ -92,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [TwistedTateBound/OpenSubgroup](TwistedTateBound/OpenSubgroup.lean) → [TwistedTateBound/OpenSubgroup](../../AtEveryPrime/AbsoluteGrothendieckConjecture/AlmostOrthogonalBases/TwistedTateBound/OpenSubgroup.lean) |
 | RankOneSenTheory | 2 | [TwistedTateBound/Representation](TwistedTateBound/Representation.lean) → [PowerSeriesLift/TateBound](../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/TateBound.lean) |
 | LeafConnection | 1 | [TwistedTateBound/Representation](TwistedTateBound/Representation.lean) → [GaussFieldGalois/MovedElements](../LeafConnection/GaussFieldGalois/MovedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [IteratedInterlacing](IteratedInterlacing.lean),
 
 [InterlacingWeights/IteratedInterlacing](IteratedInterlacing.lean) → [LiouvillePoints/Locality](../Locality.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IteratedInterlacing.lean](IteratedInterlacing.lean#L141) at line 141
+## Statement of `lev_orderClassWeight_of_lt`
 
-~~~lean
-theorem config_pair_swap {X Y : IntVariableSeq} {x y} (hX : R.HasSize X x) (hY : R.HasSize Y y)
-~~~
+In this directory, [InterlacingWeights.Weights](Weights.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Weights.lean](Weights.lean#L42) at line 42
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem sum_orderClassWeight_sub_sing_le (i : ℕ) : ∑ j : Fin n, ∑ j' : Fin n,
-~~~
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $( h : ( o : \mathbb{N} ) \lt l )$
+
+Here $\mathbf{N1}$ denotes `orderClassWeight`.
+
+The conclusion is
+
+$$
+\mathsf{lev} \thinspace ( \mathbf{N1} \thinspace o \thinspace i ) \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lev_orderClassWeight_of_lt
+    (i : ℕ)
+    {l : ℕ}
+    (h : (o : ℕ) < l) :
+    lev (orderClassWeight o i) l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderClasses"]
+    m1["Weights"]
+    m2["Locality"]
+    m3["DepthOneCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LiouvillePoints.OrderClasses](../OrderClasses.lean) · [InterlacingWeights.Weights](Weights.lean) · [LiouvillePoints.Locality](../Locality.lean) · [Words.DepthOneCongruence](../../../../NumberFields/RootDiscriminantBound/Words/DepthOneCongruence.lean)
 
 ## Files here
 
@@ -53,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Locality.lean | 2 | [InterlacingWeights/IteratedInterlacing](IteratedInterlacing.lean) → [LiouvillePoints/Locality](../Locality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

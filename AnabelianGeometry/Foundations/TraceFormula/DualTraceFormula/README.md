@@ -16,17 +16,72 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/UnitR
 
 [DualTraceFormula/Main](Main.lean) → [UnitRootZeta/Main](../../LFunctions/UnitRootZeta/Main.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `one_le_grdOrb_self`
 
-~~~lean
-theorem detEqZeta_holds : DualTraceFormula :=
-~~~
+In this directory, [DualTraceFormula.OrbitInduction](OrbitInduction.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $\lbrace k \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-def DualTraceFormulaSetting (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F] (p a : ℕ)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace F ]$
+
+$$
+( s : \mathbf{N1}_{3} \thinspace k \thinspace F )
+$$
+
+- $( P : \mathsf{HPlace} \thinspace k \thinspace F )$
+
+- $( n : \mathbb{N} )$
+
+- $( \mathsf{hn} : 1 \le n )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{grdOrb} \thinspace s \thinspace P \thinspace n \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_grdOrb_self
+    {k F : Type}
+    [Field k]
+    [Field F]
+    [Algebra k F]
+    (s : ConstantPreservingAut₃ k F)
+    (P : HPlace k F)
+    (n : ℕ)
+    (hn : 1 ≤ n) :
+    1 ≤ grdOrb s P n P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OrbitInduction"]
+    m2["Reduction"]
+    m3["DivisorWeight"]
+    m4["OrbitSplitting"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DualTraceFormula.Defs](Defs.lean) · [DualTraceFormula.OrbitInduction](OrbitInduction.lean) · [DualTraceFormula.Reduction](Reduction.lean) · [InvariantDivisorZeta.DivisorWeight](../../LFunctions/InvariantDivisorZeta/DivisorWeight.lean) · [InvariantDivisorZeta.OrbitSplitting](../../LFunctions/InvariantDivisorZeta/OrbitSplitting.lean)
 
 ## Files here
 
@@ -62,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 6 | [DualTraceFormula/Main](Main.lean) → [UnitRootZeta/Main](../../LFunctions/UnitRootZeta/Main.lean) |
 | OrbitDeterminant | 4 | [DualTraceFormula/Defs](Defs.lean) → [OrbitDeterminant/ValuesAtPlaces](../OrbitDeterminant/ValuesAtPlaces.lean) |
 | TrivialDeterminant | 1 | [DualTraceFormula/Defs](Defs.lean) → [TrivialDeterminant/Statements](../TrivialDeterminant/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

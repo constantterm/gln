@@ -16,17 +16,47 @@ One exit from this directory is [LiftUniqueness](LiftUniqueness.lean), imported 
 
 [DoubleDifferences/LiftUniqueness](LiftUniqueness.lean) → [CyclotomicCharacter/InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftUniqueness.lean](LiftUniqueness.lean#L21) at line 21
+## Statement of `finrank_degreeLT_eq`
 
-~~~lean
-theorem eq_of_sequence_lift (X : ModelInDiscsAtInfinity M τ S.C) {y : ℕ → Pic Ω F} {z z' : S.Z} (h : X.PicardSequenceMapsTo y z) (h' : X.PicardSequenceMapsTo y z') : z = z' :=
-~~~
+In this directory, [DoubleDifferences.CyclicSubspaceRank](CyclicSubspaceRank.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeSpanVanishing.lean](LatticeSpanVanishing.lean#L14) at line 14
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem latticeSpanLevelZeroVanishing_holds (hU4 : U4) (hK1 : K1) (hY0 : Y0) (hU0 : U0) : LatticeSpanLevelZeroVanishing := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace K \thinspace ( \mathsf{degreeLT} \thinspace K \thinspace n ) = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_degreeLT_eq
+    (n : ℕ) :
+    Module.finrank K (degreeLT K n) = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IrreducibilityStatement"]
+    m1["CyclicSubspaceRank"]
+    m2["Irreducibility"]
+    m3["Main"]
+    m4["Span"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DoubleDifferences.IrreducibilityStatement](IrreducibilityStatement.lean) · [DoubleDifferences.CyclicSubspaceRank](CyclicSubspaceRank.lean) · [DoubleDifferences.Irreducibility](Irreducibility.lean) · [PeriodVanishing.Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) · [DoubleDifferences.Span](Span.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LatticeTransfer | 1 | [DoubleDifferences/Defs](Defs.lean) → [LatticeTransfer/PointMembership](../LatticeTransfer/PointMembership.lean) |
 | ProPGrothendieckConjecture | 1 | [DoubleDifferences/LiftUniqueness](LiftUniqueness.lean) → [CyclotomicCharacter/InducedEndomorphism](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/InducedEndomorphism.lean) |
 | RigidGeometry | 1 | [DoubleDifferences/LiftUniqueness](LiftUniqueness.lean) → [PicardGaloisEquivariance/Part01](../../RigidGeometry/PicardGaloisEquivariance/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

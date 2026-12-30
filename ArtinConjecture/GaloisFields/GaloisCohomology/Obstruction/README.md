@@ -16,17 +16,48 @@ One exit from this directory is [CocycleExistence](CocycleExistence.lean), impor
 
 [Obstruction/CocycleExistence](CocycleExistence.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CocycleExistence.lean](CocycleExistence.lean#L143) at line 143
+## Statement of `mem_gal`
 
-~~~lean
-theorem obstructionCocycleExists_holds₂ : ObstructionCocycleExists := by
-~~~
+In this directory, [Obstruction.CocycleExistence](CocycleExistence.lean#L33) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L104) at line 104
+- $\lbrace N : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem liftsDifferByCocycle_holds₂ : LiftsDifferByCocycle := by
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace N \leftrightarrow \forall x \in N , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal
+    {N : Fld}
+    {g : G} :
+    g ∈ Gal N ↔ ∀ x ∈ N, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SquareZeroExtensions"]
+    m1["CocycleExistence"]
+    m2["Part02"]
+    m3["SignTwist"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Obstruction.SquareZeroExtensions](SquareZeroExtensions.lean) · [Obstruction.CocycleExistence](CocycleExistence.lean) · [AutomorphyLifting.Part02](../../Assembly/AutomorphyLifting/Part02.lean) · [LevelCocycles.SignTwist](../LevelCocycles/SignTwist.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [Obstruction/CocycleExistence](CocycleExistence.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) |
 | LevelCocycles | 1 | [Obstruction/CocycleExistence](CocycleExistence.lean) → [LevelCocycles/SignTwist](../LevelCocycles/SignTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

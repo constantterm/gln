@@ -16,17 +16,61 @@ One exit from this directory is [FixingTwoVertices](FixingTwoVertices.lean), imp
 
 [GraphContraction/FixingTwoVertices](FixingTwoVertices.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixingTwoVertices.lean](FixingTwoVertices.lean#L13) at line 13
+## Statement of `mem_cj_iff_inv_mul_mul_mem`
 
-~~~lean
-theorem le_edgeGroup_of_fixes_two_vertices : Fix_Cut p := by
-~~~
+In this directory, [GraphContraction.FixingTwoVertices](FixingTwoVertices.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EdgeGroupsMaximal.lean](EdgeGroupsMaximal.lean#L17) at line 17
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem edge_classes_of_presentation (hp : p ≠ 2) (hP : ProP p F) (hS : G.Str p x) (hC : G.Conn p) (hR : G.Pres p) : G.Cls x := by
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $\lbrace f : F \rbrace$
+
+- $\lbrace X : \mathsf{Subgroup} \thinspace F \rbrace$
+
+- $\lbrace a : F \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{cj} \thinspace f \thinspace X \leftrightarrow f^{-1} \cdot a \cdot f \in X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cj_iff_inv_mul_mul_mem
+    {F : Type}
+    [Group F]
+    {f : F}
+    {X : Subgroup F}
+    {a : F} :
+    a ∈ cj f X ↔ f⁻¹ * a * f ∈ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rigidity"]
+    m1["FixingTwoVertices"]
+    m2["GroupStatements"]
+    m3["LargerVertexGroups"]
+    m4["Main"]
+    m5["TwoFixedVertices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProPTree.Rigidity](../../NodalCurves/ProPTree/Rigidity.lean) · [GraphContraction.FixingTwoVertices](FixingTwoVertices.lean) · [LevelComparison.GroupStatements](../GroupStatements.lean) · [GraphContraction.LargerVertexGroups](LargerVertexGroups.lean) · [LevelComparison.Main](../Main.lean) · [GraphContraction.TwoFixedVertices](../../ClosedSurfaceLevels/GraphContraction/TwoFixedVertices.lean)
 
 ## Files here
 
@@ -63,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceLevels | 6 | [GraphContraction/EdgeGroupsMaximal](EdgeGroupsMaximal.lean) → [GraphContraction/BivalentVertices](../../ClosedSurfaceLevels/GraphContraction/BivalentVertices.lean) |
 | Main.lean | 3 | [GraphContraction/BivalentContraction](BivalentContraction.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

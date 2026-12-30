@@ -16,17 +16,46 @@ One exit from this directory is [CanonicalGeneratorsModels](CanonicalGeneratorsM
 
 [SurfaceGroupStructure/CanonicalGeneratorsModels](CanonicalGeneratorsModels.lean) → [Local/Descent](../../../ReciprocityLaw/Local/Descent.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalGeneratorsModels.lean](CanonicalGeneratorsModels.lean#L80) at line 80
+## Statement of `as_card`
 
-~~~lean
-theorem as_mod (p : ℕ) [Fact p.Prime] : Mod_Cut p := by
-~~~
+In this directory, [SurfaceGroupStructure.ArithmeticGroup](ArithmeticGroup.lean#L38) gives the following theorem. Section variables and instances remain in scope.
 
-From [BasesAndQuotients.lean](BasesAndQuotients.lean#L82) at line 82
+The conclusion is
 
-~~~lean
-theorem as_cap : QuotientByCuspInertia := by
-~~~
+$$
+\mathsf{Cardinal} . \mathsf{mk} \thinspace ( \mathsf{Qb} \thinspace p ) \le \mathsf{Cardinal} . \mathsf{continuum}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_card :
+    Cardinal.mk (Qb p) ≤ Cardinal.continuum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ArithmeticGroup"]
+    m2["Cardinality"]
+    m3["Chain"]
+    m4["RootsOfUnityMarking"]
+    m5["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveGroupPresentation.Statement](../Statement.lean) · [SurfaceGroupStructure.ArithmeticGroup](ArithmeticGroup.lean) · [Assembly.Cardinality](../../FundamentalGroupGenerators/Assembly/Cardinality.lean) · [TowerChain.Chain](../../ProfiniteSurfaceGroup/TowerChain/Chain.lean) · [SurfaceGroupStructure.RootsOfUnityMarking](RootsOfUnityMarking.lean) · [CurveGroupPresentation.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 5 | [SurfaceGroupStructure/BasesAndQuotients](BasesAndQuotients.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | NodalDataProfiniteIntegers | 3 | [SurfaceGroupStructure/BasesAndQuotients](BasesAndQuotients.lean) → [SurfaceSystems/FundamentalGroupSignature](../../NodalDataProfiniteIntegers/SurfaceSystems/FundamentalGroupSignature.lean) |
 | ReciprocityLaw | 3 | [SurfaceGroupStructure/CanonicalGeneratorsModels](CanonicalGeneratorsModels.lean) → [Local/Descent](../../../ReciprocityLaw/Local/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

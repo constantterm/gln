@@ -16,17 +16,45 @@ One exit from this directory is [Clutching](Clutching.lean), imported by [Lefsch
 
 [BottPeriodicity/Clutching](Clutching.lean) → [KTheory/BottPeriodicity](../KTheory/BottPeriodicity.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Clutching.lean](Clutching.lean#L201) at line 201
+## Statement of `surj`
 
-~~~lean
-theorem bijective : Function.Bijective fun x : K X × K X => pull .fst x.1 + beta x.2 := by
-~~~
+In this directory, [BottPeriodicity.Clutching](Clutching.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LoopIndex.lean](LoopIndex.lean#L123) at line 123
+- $( \xi : K \thinspace ( X \times \mathsf{S2} ) )$
 
-~~~lean
-theorem kc_eq_of_homotopy [T2Space X] {e f : X → Matrix n n ℂ} (he : IsIdempotentFamily e) (hf : IsIdempotentFamily f) (u : (I × X) × Circle → Matrix n n ℂ) (hu : Loop u)
-~~~
+The conclusion is
+
+$$
+\exists x \thinspace y , \mathsf{pull} . \mathsf{fst} \thinspace x + \mathsf{beta} \thinspace y = \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surj
+    (ξ : K (X × S2)) :
+    ∃ x y, pull .fst x + beta y = ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LoopIndex"]
+    m1["Clutching"]
+    m2["BottPeriodicity"]
+    m3["CohomologyTheory"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BottPeriodicity.LoopIndex](LoopIndex.lean) · [BottPeriodicity.Clutching](Clutching.lean) · [KTheory.BottPeriodicity](../KTheory/BottPeriodicity.lean) · [KTheory.CohomologyTheory](../KTheory/CohomologyTheory.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | KTheory | 1 | [BottPeriodicity/Clutching](Clutching.lean) → [KTheory/BottPeriodicity](../KTheory/BottPeriodicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

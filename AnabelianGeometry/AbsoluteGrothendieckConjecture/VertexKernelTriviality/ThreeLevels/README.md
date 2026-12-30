@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ThreeLevels/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `bd_op_mono`
 
-~~~lean
-theorem bd_cmp (a : T.Ax p x g) (h1 : ∀ N : OpenSubgroup F, ((sysOf a).X N).IsAdmissibleLevelGraph p x g)
-~~~
+In this directory, [ThreeLevels.ProPResiduals](ProPResiduals.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPResiduals.lean](ProPResiduals.lean#L53) at line 53
+- $\lbrace \mathsf{N2} \thinspace \mathsf{N1} : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem bd_im_im {T : SubgroupTreeData F} {n : ℕ} {x : Fin n → F} {g : ℕ} {N3 N2 N1 : Subgroup F} (a3 : T.Ax1 p x g N3)
-~~~
+- $( h : \mathsf{N2} \le \mathsf{N1} )$
+
+Here $\mathbf{N1}$ denotes `LevelTreeComparison`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Op} \thinspace p \thinspace \mathsf{N2} \le \mathbf{N1} . \mathsf{Op} \thinspace p \thinspace \mathsf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bd_op_mono
+    {N2 N1 : Subgroup F}
+    (h : N2 ≤ N1) :
+    LevelTreeComparison.Op p N2 ≤ LevelTreeComparison.Op p N1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelGraphLemmas"]
+    m1["ProPResiduals"]
+    m2["CharacterLifting"]
+    m3["ConjugateSubgroups"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VertexKernelTriviality.LevelGraphLemmas](../LevelGraphLemmas.lean) · [ThreeLevels.ProPResiduals](ProPResiduals.lean) · [Centralisers.CharacterLifting](../Centralisers/CharacterLifting.lean) · [MarkedExtensionTwoLevels.ConjugateSubgroups](../MarkedExtensionTwoLevels/ConjugateSubgroups.lean) · [ThreeLevels.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Chains | 1 | [ThreeLevels/Main](Main.lean) → [Chains/ExtensionToKernel](../Chains/ExtensionToKernel.lean) |
 | Main.lean | 1 | [ThreeLevels/Main](Main.lean) → [VertexKernelTriviality/Main](../Main.lean) |
 | SubgroupGraphs | 1 | [ThreeLevels/Main](Main.lean) → [SubgroupGraphs/AutomorphismImages](../SubgroupGraphs/AutomorphismImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

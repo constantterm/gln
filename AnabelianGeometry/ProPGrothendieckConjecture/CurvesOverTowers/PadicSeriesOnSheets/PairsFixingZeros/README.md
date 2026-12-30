@@ -16,17 +16,55 @@ One exit from this directory is [PerturbedSheet](PerturbedSheet.lean), imported 
 
 [PairsFixingZeros/PerturbedSheet](PerturbedSheet.lean) → [Lemmas/Part30](../../../LemmasTwo/Part20/Part02/Lemmas/Part30.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PerturbedSheet.lean](PerturbedSheet.lean#L129) at line 129
+## Statement of `fst_mem_iff_snd_mem_of_smallGraph`
 
-~~~lean
-theorem surjective_add_sum_smul_of_norm_le (sj : e.Surjective) (he : A.IsPadicClass p e) {a : Fin m → ℤ_[p]} (hz : A.IsPadicClass p (e + ∑ i, a i • E i)) (sa : ∀ i, ‖a i‖ ≤ (p : ℝ)⁻¹) : (e + ∑ i, a i • …
-~~~
+In this directory, [PairsFixingZeros.Part01](Part01.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L60) at line 60
+- $( w : A . \mathbf{N1} \thinspace A^{\prime} \thinspace n \thinspace R )$
 
-~~~lean
-theorem pairsFixingZeros_of_smallGraphMatchedValues (sm : SmallGroupProperties) (sv : SmallGraphTransport) (bv : SmallTowerSecondLemma) (ra : OnePartnerResidues) (pv : SmallGraphMatchedValues) : Residue…
-~~~
+- $\lbrace s \thinspace s^{\prime} \rbrace$
+
+- $( m : ( s , s^{\prime} ) \in R )$
+
+Here $\mathbf{N1}$ denotes `IsSmallIsomorphismGraph`.
+
+The conclusion is
+
+$$
+s \in A . J \leftrightarrow s^{\prime} \in A^{\prime} . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_mem_iff_snd_mem_of_smallGraph
+    (w : A.IsSmallIsomorphismGraph A' n R)
+    {s s'}
+    (m : (s, s') ∈ R) :
+    s ∈ A.J ↔ s' ∈ A'.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part01"]
+    m1["PairsFixingZeros.Part01"]
+    m2["Main"]
+    m3["BoundedCharacters"]
+    m4["Construction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.Part01](../../Statements/Part01.lean) · [PairsFixingZeros.Part01](Part01.lean) · [MainTheorems.Main](../../MainTheorems/Main.lean) · [MainTheorems.BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) · [Vertex.Construction](../../GraphsAndZeros/Vertex/Construction.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [PairsFixingZeros/Main](Main.lean) → [Lemmas/Part32](../../../LemmasTwo/Part20/Part02/Lemmas/Part32.lean) |
 | MainTheorems | 2 | [PairsFixingZeros/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
 | GraphsAndZeros | 1 | [PairsFixingZeros/Part01](Part01.lean) → [Vertex/Construction](../../GraphsAndZeros/Vertex/Construction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

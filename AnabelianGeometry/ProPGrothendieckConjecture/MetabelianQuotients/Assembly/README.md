@@ -16,17 +16,65 @@ One exit from this directory is [Part02](Part02.lean), imported by [ProPGrothend
 
 [Assembly/Part02](Part02.lean) → [MetabelianQuotients/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `ne_zero_of_two_le_finrank_span`
 
-~~~lean
-theorem m2_holds₂ : M2 := m2_of sourceTargetTowersExist_holds cofinal_open_subgroups_property twoClosedFieldsFirstProperty_holds towerGroupProPFinitelyGenerated_holds compactGroupSixthProperty_holds tw_…
-~~~
+In this directory, [Assembly.Part05](Part05.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L18) at line 18
+- $\lbrace k \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem m3_of (hk : SourceTargetTowersExist) (ex : closedFieldGroupThirdProperty) (eu : closedFieldGroupFirstProperty) (mf : towerGroupProPFinitelyGenerated) : M3 := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace M ]$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( g : \mathsf{Fin} \thinspace m \to M )$
+
+- $( h : 2 \le \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{Submodule} . \mathsf{span} \thinspace k \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace g ) ) )$
+
+The conclusion is
+
+$$
+g \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_zero_of_two_le_finrank_span
+    {k M : Type}
+    [Field k]
+    [Field M]
+    [Algebra k M]
+    {m : ℕ}
+    (g : Fin m → M)
+    (h : 2 ≤ Module.finrank k (Submodule.span k (Set.range g))) :
+    g ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicHomsOnQuotient"]
+    m1["Part05"]
+    m2["Part01"]
+    m3["Part02"]
+    m4["RepresentationOverModel"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MetabelianQuotients.PadicHomsOnQuotient](../PadicHomsOnQuotient.lean) · [Assembly.Part05](Part05.lean) · [Assembly.Part01](Part01.lean) · [Assembly.Part02](Part02.lean) · [MetabelianQuotients.RepresentationOverModel](../RepresentationOverModel.lean)
 
 ## Files here
 
@@ -59,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Assembly/Part02](Part02.lean) → [MetabelianQuotients/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

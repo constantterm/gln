@@ -16,17 +16,49 @@ One exit from this directory is [HeckePolynomialCriterion](HeckePolynomialCriter
 
 [Oldforms/HeckePolynomialCriterion](HeckePolynomialCriterion.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckePolynomialCriterion.lean](HeckePolynomialCriterion.lean#L96) at line 96
+## Statement of `hN`
 
-~~~lean
-theorem ArtinGalois.Fam.oldformPropertyOfStrongMultOne_holds : ArtinGalois.Fam.OldformPropertyOfStrongMultOne :=
-~~~
+In this directory, [Oldforms.HeckePolynomialBlocks](HeckePolynomialBlocks.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalUnramifiedParameters.lean](DiagonalUnramifiedParameters.lean#L184) at line 184
+- $( D : \mathsf{Datum} \thinspace B )$
 
-~~~lean
-theorem diag_dual {V V' : WD x n} {z : Fin n → ℂˣ} (h : Diag V z) (hV : WD.IsDual V V') :
-~~~
+The conclusion is
+
+$$
+D . N = B . b + 1 + B . b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hN
+    (D : Datum B) :
+    D.N = B.b + 1 + B.b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompletelySplitPlaces"]
+    m1["HeckePolynomialBlocks"]
+    m2["DiagonalUnramified<br/>Parameters"]
+    m3["ResiduesOfMultiset"]
+    m4["HeckePolynomialCriterion"]
+    m5["FixedClassicalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Oldforms.CompletelySplitPlaces](CompletelySplitPlaces.lean) · [Oldforms.HeckePolynomialBlocks](HeckePolynomialBlocks.lean) · [Oldforms.DiagonalUnramifiedParameters](DiagonalUnramifiedParameters.lean) · [Oldforms.ResiduesOfMultiset](ResiduesOfMultiset.lean) · [Oldforms.HeckePolynomialCriterion](HeckePolynomialCriterion.lean) · [CyclicAction.FixedClassicalPoint](../CyclicAction/FixedClassicalPoint.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [Oldforms/HeckePolynomialCriterion](HeckePolynomialCriterion.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | CyclicAction | 1 | [Oldforms/HeckePolynomialBlocks](HeckePolynomialBlocks.lean) → [CyclicAction/FixedClassicalPoint](../CyclicAction/FixedClassicalPoint.lean) |
 | GaloisRepresentations | 1 | [Oldforms/DiagonalUnramifiedParameters](DiagonalUnramifiedParameters.lean) → [LocalInduction/UnramifiedSplitting](../../GaloisRepresentations/LocalInduction/UnramifiedSplitting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [RankinSelberg/Sp
 
 [CountabilityOfCuspForms/Main](Main.lean) → [SpectralTheory/IsobaricSigmaCompact](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/IsobaricSigmaCompact.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `exists_triv`
 
-~~~lean
-theorem ArtinGalois.SmallHeckeFormCount.countFormsN_holds : ArtinGalois.SmallHeckeFormCount.CountFormsN := by
-~~~
+In this directory, [CountabilityOfCuspForms.Main](Main.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TrivialOnLattice.lean](TrivialOnLattice.lean#L56) at line 56
+- $( \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem unitary_of (K : Type) [Field K] [NumberField K] (n : ℕ) {c : ℝ} (hc : 0 < c)
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $( u : \pi . \mathsf{Unitary} )$
+
+- $( c : \mathbb{R} )$
+
+Here $\mathbf{N1}$ denotes `SimpleTraceFormula`.
+
+The conclusion is
+
+$$
+\exists t : \mathbb{R} , \mathbf{N1} . \mathsf{Triv} \thinspace c \thinspace ( \pi . \mathsf{twAbs} \thinspace ( t \cdot \mathsf{Complex} . I ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_triv
+    (π : Cusp K (Fin n))
+    (hn : 0 < n)
+    (u : π.Unitary)
+    (c : ℝ) :
+    ∃ t : ℝ, SimpleTraceFormula.Triv c (π.twAbs (t * Complex.I))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TrivialOnLattice"]
+    m1["Main"]
+    m2["IsobaricSigmaCompact"]
+    m3["TwistedSatakeParameters"]
+    m4["CountableForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CountabilityOfCuspForms.TrivialOnLattice](TrivialOnLattice.lean) · [CountabilityOfCuspForms.Main](Main.lean) · [SpectralTheory.IsobaricSigmaCompact](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/IsobaricSigmaCompact.lean) · [LiftsOfSpectralMeasures.TwistedSatakeParameters](../LiftsOfSpectralMeasures/TwistedSatakeParameters.lean) · [SpectralMeasure.CountableForms](../../TraceFormula/SpectralMeasure/CountableForms.lean)
 
 ## Files here
 
@@ -55,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 2 | [CountabilityOfCuspForms/Main](Main.lean) → [SpectralMeasure/CountableForms](../../TraceFormula/SpectralMeasure/CountableForms.lean) |
 | LiftsOfSpectralMeasures | 1 | [CountabilityOfCuspForms/Main](Main.lean) → [LiftsOfSpectralMeasures/TwistedSatakeParameters](../LiftsOfSpectralMeasures/TwistedSatakeParameters.lean) |
 | SolubleLayers | 1 | [CountabilityOfCuspForms/Main](Main.lean) → [SpectralTheory/IsobaricSigmaCompact](../../../SolubleLayers/AutomorphicForms/RankinSelberg/SpectralTheory/IsobaricSigmaCompact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

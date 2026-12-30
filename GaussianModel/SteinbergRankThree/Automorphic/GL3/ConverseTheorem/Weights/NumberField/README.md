@@ -16,11 +16,50 @@ One exit from this directory is [Places](Places.lean), imported by [FormsAsCover
 
 [NumberField/Places](Places.lean) → [Correspondence/Irreducible](../../../../../../FormsAsCovers/Correspondence/Irreducible.lean) → … 4 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L167) at line 167
+## Statement of `exists_below`
 
-~~~lean
-theorem densityOne_of_eventually {ι : Type} {N : ι → ℕ} {P : ι → Prop} [Infinite ι] (hN : Tendsto N cofinite atTop)
-~~~
+In this directory, [NumberField.Places](Places.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\exists v : \mathsf{Place} \thinspace K , \mathsf{below} \thinspace v = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_below
+    {p : ℕ}
+    (hp : p.Prime) :
+    ∃ v : Place K, below v = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Places"]
+    m2["Irreducible"]
+    m3["PrimePowers"]
+    m4["QuadraticInduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Weights.Statement](../Statement.lean) · [NumberField.Places](Places.lean) · [Correspondence.Irreducible](../../../../../../FormsAsCovers/Correspondence/Irreducible.lean) · [ConverseTheorem.PrimePowers](../../PrimePowers.lean) · [ExplicitFormula.QuadraticInduction](../../ExplicitFormula/QuadraticInduction.lean)
 
 ## Files here
 
@@ -48,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 1 | [NumberField/Places](Places.lean) → [Correspondence/Irreducible](../../../../../../FormsAsCovers/Correspondence/Irreducible.lean) |
 | Motives | 1 | [NumberField/Places](Places.lean) → [NumberField/Places](../../../../../../../Motives/AbelianVarieties/Weights/NumberField/Places.lean) |
 | PrimePowers.lean | 1 | [NumberField/Places](Places.lean) → [ConverseTheorem/PrimePowers](../../PrimePowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

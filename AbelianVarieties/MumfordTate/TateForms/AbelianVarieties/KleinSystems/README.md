@@ -16,17 +16,52 @@ One exit from this directory is [Jets](Jets.lean), imported by [SiegelFamilies/I
 
 [KleinSystems/Jets](Jets.lean) → [Isogenies/SecondOrderJets](../../../../PadicPeriodBound/SiegelFamilies/Isogenies/SecondOrderJets.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L244) at line 244
+## Statement of `partialDeriv_comm₂`
 
-~~~lean
-theorem Klein.exists_jets [NumberField K] (Θ : Klein K n g ι Rel) :
-~~~
+In this directory, [KleinSystems.Jets](Jets.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicRelations.lean](AlgebraicRelations.lean#L111) at line 111
+- $( \mathsf{hf} : \mathbf{N1} \thinspace f )$
 
-~~~lean
-theorem Klein.relation_map (Θ : Klein K n g ι Rel) (σ : ℂ ≃+* ℂ) (hσ : ∀ z ∈ K, σ z = z)
-~~~
+- $( k \thinspace l \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `AnalyticEverywhere`.
+
+The conclusion is
+
+$$
+\mathsf{pd} \thinspace k \thinspace ( \mathsf{pd} \thinspace l \thinspace f ) \thinspace z = \mathsf{pd} \thinspace l \thinspace ( \mathsf{pd} \thinspace k \thinspace f ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialDeriv_comm₂
+    (hf : AnalyticEverywhere f)
+    (k l z) :
+    pd k (pd l f) z = pd l (pd k f) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasePoint"]
+    m1["Jets"]
+    m2["SecondOrderJets"]
+    m3["MeromorphicSums"]
+    m4["FieldOfDefinition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[KleinSystems.BasePoint](BasePoint.lean) · [KleinSystems.Jets](Jets.lean) · [Isogenies.SecondOrderJets](../../../../PadicPeriodBound/SiegelFamilies/Isogenies/SecondOrderJets.lean) · [ThetaFrames.MeromorphicSums](../ThetaFrames/MeromorphicSums.lean) · [Derivations.FieldOfDefinition](../../../../PadicPeriodBound/SiegelFamilies/Derivations/FieldOfDefinition.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [KleinSystems/Jets](Jets.lean) → [TateForms/Rational](../../GaloisRepresentations/TateForms/Rational.lean) |
 | ThetaFrames | 2 | [KleinSystems/Jets](Jets.lean) → [ThetaFrames/MeromorphicSums](../ThetaFrames/MeromorphicSums.lean) |
 | PadicHodgeTheory | 1 | [KleinSystems/ThetaSystemExistence](ThetaSystemExistence.lean) → [HodgeTate/Defs](../../PadicHodgeTheory/HodgeTate/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

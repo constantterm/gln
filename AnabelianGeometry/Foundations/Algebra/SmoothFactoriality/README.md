@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [SmoothFactoriality/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mkQ_eq_zero`
 
-~~~lean
-theorem smooth_factoriality_holds : HeightOnePrimesLocallyPrincipal := by
-~~~
+In this directory, [SmoothFactoriality.Nakayama](Nakayama.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HypersurfaceHeightOne.lean](HypersurfaceHeightOne.lean#L40) at line 40
+- $( P^{\prime} : \mathsf{Ideal} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( d + 1 ) ) \thinspace k ) )$
 
-~~~lean
-theorem hypersurface_height_one_prime_principal [Infinite k] (T : Type) [CommRing T] [IsDomain T] [IsLocalRing T]
-~~~
+- $( a : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace ( d + 1 ) ) \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{mkQ} \thinspace P^{\prime} \thinspace a = 0 \leftrightarrow a \in P^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mkQ_eq_zero
+    (P' : Ideal (MvPolynomial (Fin (d + 1)) k))
+    (a : MvPolynomial (Fin (d + 1)) k) :
+    mkQ P' a = 0 ↔ a ∈ P'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomogeneousElement"]
+    m1["Nakayama"]
+    m2["VariableIdeal"]
+    m3["PrincipalPrime"]
+    m4["Flatness"]
+    m5["GenericDirection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SmoothFactoriality.HomogeneousElement](HomogeneousElement.lean) · [SmoothFactoriality.Nakayama](Nakayama.lean) · [SmoothFactoriality.VariableIdeal](VariableIdeal.lean) · [SmoothFactoriality.PrincipalPrime](PrincipalPrime.lean) · [SmoothFactoriality.Flatness](Flatness.lean) · [SmoothFactoriality.GenericDirection](GenericDirection.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [SmoothFactoriality/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
 | Assembly | 1 | [SmoothFactoriality/Main](Main.lean) → [UnramifiedCorrespondence/ChebotarevOnCurves](../../Assembly/UnramifiedCorrespondence/ChebotarevOnCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

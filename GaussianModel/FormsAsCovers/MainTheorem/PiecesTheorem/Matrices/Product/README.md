@@ -16,17 +16,46 @@ One exit from this directory is [DiffuseExistence](DiffuseExistence.lean), impor
 
 [Product/DiffuseExistence](DiffuseExistence.lean) → [Lengths/BandGroundField](../../Lengths/BandGroundField.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiffuseExistence.lean](DiffuseExistence.lean#L36) at line 36
+## Statement of `SplitsAt.mem_ring`
 
-~~~lean
-theorem exists_diffuse (j : C →ₒ B.E) (range : B.consts = j.toRingHom.range) (box : ℕ → B.ring →+* F) (smul : ∀ m (g : Laurent.Sym) x y, y.1 = g • x.1 → box m y = spare g • box m x)
-~~~
+In this directory, [Product.LocalRing](LocalRing.lean#L178) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalRing.lean](LocalRing.lean#L195) at line 195
+The conclusion is
 
-~~~lean
-theorem IsLocal.keeps_space {a} (h : B.IsLocal a) (e : x * a = y * x) (m) : Keeps (c.loc m a) (c.space x m) := img_le_iff.2 <| Cell.space_le.2 fun b z => by
-~~~
+$$
+x \in s . \mathsf{ring} \leftrightarrow B . \mathsf{IsLocal} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem SplitsAt.mem_ring :
+    x ∈ s.ring ↔ B.IsLocal x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtensionToFunctions"]
+    m1["LocalRing"]
+    m2["CellUltrapower"]
+    m3["DiffuseCover"]
+    m4["OddSubmodule"]
+    m5["TestsOfLimits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Product.ExtensionToFunctions](ExtensionToFunctions.lean) · [Product.LocalRing](LocalRing.lean) · [PiecesTheorem.CellUltrapower](../../CellUltrapower.lean) · [Product.DiffuseCover](DiffuseCover.lean) · [Functor.OddSubmodule](../../Lift/Functor/OddSubmodule.lean) · [PiecesTheorem.TestsOfLimits](../../TestsOfLimits.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 3 | [Product/LocalRing](LocalRing.lean) → [Functor/OddSubmodule](../../Lift/Functor/OddSubmodule.lean) |
 | Robustness | 3 | [Product/ScalarRelations](ScalarRelations.lean) → [Base/MonomialRank](../../../Robustness/QuotientComparison/TestFunctional/Base/MonomialRank.lean) |
 | ConcreteModel | 1 | [Product/WeakModule](WeakModule.lean) → [ConcreteModel/ConjugateConstants](../ConcreteModel/ConjugateConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

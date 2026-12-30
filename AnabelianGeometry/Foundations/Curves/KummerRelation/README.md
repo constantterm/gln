@@ -16,17 +16,54 @@ One exit from this directory is [SingleFieldStatements](SingleFieldStatements.le
 
 [KummerRelation/SingleFieldStatements](SingleFieldStatements.lean) → [CartierOperator/Statements](../CartierOperator/Statements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SingleFieldStatements.lean](SingleFieldStatements.lean#L13) at line 13
+## Statement of `exists_mul_eq_one_add_mul_of_coprime`
 
-~~~lean
-def CartierInjectivityCriterion : Prop :=
-~~~
+In this directory, [KummerRelation.TwistedRelation](TwistedRelation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExactConstantsStatements.lean](ExactConstantsStatements.lean#L12) at line 12
+- $( n \thinspace u : \mathbb{N} )$
 
-~~~lean
-def LayersAreFunctionFieldsAnyConstants : Prop :=
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $( \mathsf{hu} : u \ne 0 )$
+
+- $( h : \mathsf{Nat} . \mathsf{Coprime} \thinspace u \thinspace n )$
+
+The conclusion is
+
+$$
+\exists w \thinspace k : \mathbb{N} , w \cdot u = 1 + n \cdot k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul_eq_one_add_mul_of_coprime
+    (n u : ℕ)
+    (hn : 0 < n)
+    (hu : u ≠ 0)
+    (h : Nat.Coprime u n) :
+    ∃ w k : ℕ, w * u = 1 + n * k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactConstantsStatements"]
+    m1["TwistedRelation"]
+    m2["PowersAndInverses"]
+    m3["TwistedRelation<br/>Properties"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerRelation.ExactConstantsStatements](ExactConstantsStatements.lean) · [KummerRelation.TwistedRelation](TwistedRelation.lean) · [KummerRelation.PowersAndInverses](PowersAndInverses.lean) · [KummerRelation.TwistedRelationProperties](TwistedRelationProperties.lean)
 
 ## Files here
 
@@ -77,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [KummerRelation/PrincipalDivisors](PrincipalDivisors.lean) → [LogarithmicDifferentialPTorsion/ThetaNonvanishing](../../AbelianVarieties/LogarithmicDifferentialPTorsion/ThetaNonvanishing.lean) |
 | CartierOperator | 1 | [KummerRelation/SingleFieldStatements](SingleFieldStatements.lean) → [CartierOperator/Statements](../CartierOperator/Statements.lean) |
 | KummerCoverData | 1 | [KummerRelation/ExactConstantsStatements](ExactConstantsStatements.lean) → [KummerCoverData/Statement](../KummerCoverData/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

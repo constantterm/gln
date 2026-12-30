@@ -16,17 +16,49 @@ One exit from this directory is [BasisMatrix](BasisMatrix.lean), imported by [Ga
 
 [StableLattice/BasisMatrix](BasisMatrix.lean) → [LatticeCocycles/StableLattice](../../GaloisCohomology/LatticeCocycles/StableLattice.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasisMatrix.lean](BasisMatrix.lean#L76) at line 76
+## Statement of `unit_iff`
 
-~~~lean
-theorem conj_ex (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) {Λ : Submodule (integralClosure ℤ_[l] E) (m → integralClosure ℤ_[l] E)}
-~~~
+In a related module on the import path, [GeometricTower.IntegerRing](../../LFunctions/GeometricTower/IntegerRing.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColumnSpan.lean](ColumnSpan.lean#L92) at line 92
+- $( o : \mathsf{OO} )$
 
-~~~lean
-theorem ev_mem (j : E →ₐ[ℚ_[l]] EllAdicAlgClosure l) (W : G →* Matrix.GeneralLinearGroup m (EllAdicAlgClosure l)) (N : ℕ) (i : m) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace o \leftrightarrow \mathsf{NN} \thinspace ( o : E ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (o : OO) :
+    IsUnit o ↔ NN (o : E) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerRing"]
+    m1["IntegerEmbedding"]
+    m2["NormOfPrime"]
+    m3["ColumnSpan"]
+    m4["BasisMatrix"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[GeometricTower.IntegerRing](../../LFunctions/GeometricTower/IntegerRing.lean) · [StableLattice.IntegerEmbedding](IntegerEmbedding.lean) · [DeterminantSquareRoot.NormOfPrime](../../GaloisRepresentations/DeterminantSquareRoot/NormOfPrime.lean) · [StableLattice.ColumnSpan](ColumnSpan.lean) · [StableLattice.BasisMatrix](BasisMatrix.lean) · [GeometricTower.Defs](../../LFunctions/GeometricTower/Defs.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisCohomology | 3 | [StableLattice/BasisMatrix](BasisMatrix.lean) → [LatticeCocycles/StableLattice](../../GaloisCohomology/LatticeCocycles/StableLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

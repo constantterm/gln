@@ -16,17 +16,46 @@ One exit from this directory is [AllFieldsStatement](AllFieldsStatement.lean), i
 
 [Parts/AllFieldsStatement](AllFieldsStatement.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllFieldsStatement.lean](AllFieldsStatement.lean#L9) at line 9
+## Statement of `seamedBare`
 
-~~~lean
-def JoinAll : Prop :=
-~~~
+In this directory, [Parts.TransfersTheorem](TransfersTheorem.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [AllFieldsConditional.lean](AllFieldsConditional.lean#L68) at line 68
+Here $\mathbf{N1}$ denotes `ConsequencesOfTransfers`.
 
-~~~lean
-theorem joinAll_of (H : FormsAsCovers.Summit.Tempered.KnownAtInfinity → FormsAsCovers.Statement.Gaussian ∧ FormsAsCovers.Statement.Rational) : JoinAll := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seamedBare :
+    ConsequencesOfTransfers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllFieldsConditional"]
+    m1["TransfersTheorem"]
+    m2["TransfersStatement"]
+    m3["WeakTransfers"]
+    m4["FromGeometry"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Parts.AllFieldsConditional](AllFieldsConditional.lean) · [Parts.TransfersTheorem](TransfersTheorem.lean) · [Parts.TransfersStatement](TransfersStatement.lean) · [BridgeTransfers.WeakTransfers](../../../BridgeTransfers/WeakTransfers.lean) · [AllNumberFields.FromGeometry](../AllNumberFields/FromGeometry.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conjunction | 2 | [Parts/AllFieldsConditional](AllFieldsConditional.lean) → [Conjunction/FivePartsTheorem](../Conjunction/FivePartsTheorem.lean) |
 | Corollaries | 1 | [Parts/AllFieldsStatement](AllFieldsStatement.lean) → [Corollaries/Statement](../Corollaries/Statement.lean) |
 | LFunctions | 1 | [Parts/AllFieldsConditional](AllFieldsConditional.lean) → [CompletedRiemannHypothesis/Main](../../LFunctions/CompletedRiemannHypothesis/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

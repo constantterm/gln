@@ -16,17 +16,48 @@ One exit from this directory is [IndexSummands](IndexSummands.lean), imported by
 
 [Constants/IndexSummands](IndexSummands.lean) → [GrowingRank/Defs](../../GrowingRank/Defs.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndexSummands.lean](IndexSummands.lean#L133) at line 133
+## Statement of `exists_parts`
 
-~~~lean
-theorem exists_prod (p : Slot α) (q : Slot β) :
-~~~
+In this directory, [Constants.IndexSummands](IndexSummands.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L112) at line 112
+- $( p : \mathsf{Slot} \thinspace \alpha )$
 
-~~~lean
-theorem exists_hasConstants (dims : M.DimsMultiply) (mul : M.IsMultiplicative) :
-~~~
+- $( q : \mathsf{Slot} \thinspace \beta )$
+
+The conclusion is
+
+$$
+\exists K \thinspace r \thinspace s , ( \mathsf{std} \thinspace K ) . \mathsf{part} \thinspace r = p \land ( \mathsf{std} \thinspace K ) . \mathsf{part} \thinspace s = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_parts
+    (p : Slot α)
+    (q : Slot β) :
+    ∃ K r s, (std K).part r = p ∧ (std K).part s = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalPermutations"]
+    m1["IndexSummands"]
+    m2["Module"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LinearSystem.LocalPermutations](../LocalPermutations.lean) · [Constants.IndexSummands](IndexSummands.lean) · [Constants.Module](Module.lean) · [GrowingRank.Defs](../../GrowingRank/Defs.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GrowingRank | 2 | [Constants/IndexSummands](IndexSummands.lean) → [GrowingRank/Defs](../../GrowingRank/Defs.lean) |
 | Main.lean | 1 | [Constants/Main](Main.lean) → [LinearSystem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

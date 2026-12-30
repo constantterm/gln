@@ -16,17 +16,47 @@ One exit from this directory is [HighestWeight](HighestWeight.lean), imported by
 
 [WeylModuleDual/HighestWeight](HighestWeight.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighestWeight.lean](HighestWeight.lean#L29) at line 29
+## Statement of `weylModuleCoordMap_mem`
 
-~~~lean
-theorem ArtinGalois.CoefficientLatticeShape.weylDualHighestWeight_holds : ArtinGalois.CoefficientLatticeShape.WeylDualHighestWeight := by
-~~~
+In this directory, [WeylModuleDual.AbsolutelyIrreducible](AbsolutelyIrreducible.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OuterTwist.lean](OuterTwist.lean#L115) at line 115
+- $( u : \mathsf{Fin} \thinspace ( \mathsf{dW} \thinspace W ) \to K )$
 
-~~~lean
-theorem isHW_neg_xiTheta_of_rev [IsAlgClosed K] (w : Fin n → ℤ) (hw : ∀ i, w i = -a i) (ha : ∀ i, a (Fin.rev i) = -a i) :
-~~~
+Here $\mathbf{N1}$ denotes `weylModuleCoordMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace W \thinspace u \in W . S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weylModuleCoordMap_mem
+    (u : Fin (dW W) → K) :
+    weylModuleCoordMap W u ∈ W.S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LowestWeightVector"]
+    m1["AbsolutelyIrreducible"]
+    m2["DualWeightVector"]
+    m3["OuterTwist"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeylModuleDual.LowestWeightVector](LowestWeightVector.lean) · [WeylModuleDual.AbsolutelyIrreducible](AbsolutelyIrreducible.lean) · [WeylModuleDual.DualWeightVector](DualWeightVector.lean) · [WeylModuleDual.OuterTwist](OuterTwist.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [WeylModuleDual/HighestWeight](HighestWeight.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

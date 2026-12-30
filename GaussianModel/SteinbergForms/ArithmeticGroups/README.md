@@ -16,17 +16,45 @@ One exit from this directory is [HasseNorm/Main](HasseNorm/Main.lean), imported 
 
 [HasseNorm/Main](HasseNorm/Main.lean) → [TwistedNorms/HasseNormTheorem](../../../AutomorphicForms/GeneralLinear/NumberFields/TraceFormula/TwistedNorms/HasseNormTheorem.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HasseNorm/Main.lean](HasseNorm/Main.lean#L46) at line 46
+## Statement of `mem_places_iff_exists_index`
 
-~~~lean
-theorem isNorm_away : IsNorm K (Away S) b ↔ ∀ v ∉ S, IsNormAt K v b := by
-~~~
+In this directory, [ArithmeticGroups.CyclicAlgebras](CyclicAlgebras.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocompactLattice.lean](CocompactLattice.lean#L34) at line 34
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem Full.cocompact_units : ∃ C : Set (Full B)ˣ, IsCompact C ∧ ∀ h, modulus h = 1 → ∃ δ, Alg.unitOf FullAdeleRing δ * h ∈ C := by
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{lams} \leftrightarrow \exists i , \mathsf{lam} \thinspace i = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_places_iff_exists_index
+    {v} :
+    v ∈ lams ↔ ∃ i, lam i = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Datum"]
+    m1["CyclicAlgebras"]
+    m2["ReducedNorm"]
+    m3["LevelPrimes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArithmeticGroup.Datum](../../SteinbergRankThree/ArithmeticGroup/Datum.lean) · [ArithmeticGroups.CyclicAlgebras](CyclicAlgebras.lean) · [ArithmeticGroups.ReducedNorm](ReducedNorm.lean) · [Model.LevelPrimes](../Model/LevelPrimes.lean)
 
 ## Subdirectories
 
@@ -102,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crossing | 9 | [ArithmeticGroups/CocompactLattice](CocompactLattice.lean) → [Eigenform/MeanProduct](../Crossing/Eigenform/MeanProduct.lean) |
 | Deformation | 9 | [ArithmeticGroups/LocalComparison](LocalComparison.lean) → [Sections/NearAdele](../Deformation/Sections/NearAdele.lean) |
 | AbelianVarieties | 8 | [ArithmeticGroups/Defs](Defs.lean) → [Points/Defs](../AbelianVarieties/Points/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

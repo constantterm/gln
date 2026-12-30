@@ -16,11 +16,50 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AutomorphicC
 
 [CrystallineAtPlaces/Lemmas](Lemmas.lean) → [Count/SevenPlacesCrystalline](../../RankInduction/AutomorphicCount/Count/SevenPlacesCrystalline.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L79) at line 79
+## Statement of `coe_conj`
 
-~~~lean
-theorem notMem_S [IsCMField k] (le : ∀ g ∈ LimitField.ofField p k, C.sgn g = 1) (real : C.sgn (complexConjugation p) = 1)
-~~~
+In this directory, [CrystallineAtPlaces.Lemmas](Lemmas.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( a : k )$
+
+The conclusion is
+
+$$
+( ( \mathsf{IsCMField} . \mathsf{complexConj} \thinspace k \thinspace a : k ) : \mathsf{Qb} ) = \mathsf{Qb} . \mathsf{conj} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_conj
+    [IsCMField k]
+    (a : k) :
+    ((IsCMField.complexConj k a : k) : Qb) = Qb.conj a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["Lemmas"]
+    m2["GaloisCentralCharacter"]
+    m3["ClassicalStatements"]
+    m4["SevenPlacesCrystalline"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [CrystallineAtPlaces.Lemmas](Lemmas.lean) · [ZetaOperator.GaloisCentralCharacter](../../../SolubleLayers/LinearMethod/ZetaOperator/GaloisCentralCharacter.lean) · [Chebotarev.ClassicalStatements](../../../SolubleLayers/AutomorphicForms/Chebotarev/ClassicalStatements.lean) · [Count.SevenPlacesCrystalline](../../RankInduction/AutomorphicCount/Count/SevenPlacesCrystalline.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [CrystallineAtPlaces/Lemmas](Lemmas.lean) → [Count/SevenPlacesCrystalline](../../RankInduction/AutomorphicCount/Count/SevenPlacesCrystalline.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

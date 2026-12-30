@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankModules/Kosz
 
 [FlatSubspaces/Main](Main.lean) → [Koszul/SmallAlgebra](../../RankModules/Koszul/SmallAlgebra.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L103) at line 103
+## Statement of `IsStack.rk_eq`
 
-~~~lean
-theorem HasPrecompactConjugates.rk_le (h : HasPrecompactConjugates j Y) (rich : Rich k) (closed : SeparablyClosed k) (flat : FlatExt j) (o : On S Y) (o' : On Sᶜ X)
-~~~
+In this directory, [FlatSubspaces.FlatFlags](FlatFlags.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $( h : \mathsf{IsStack} \thinspace W \thinspace y \thinspace Y )$
 
-~~~lean
-def HasPrecompactConjugates {k L : Lin} [Sited k] [Sited L] (j : SitedFieldEmbedding k L) (Y : L.Sub Unit) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace Y = y . \mathsf{mean}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsStack.rk_eq
+    (h : IsStack W y Y) :
+    rk Y = y.mean
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RichSubfields"]
+    m1["FlatFlags"]
+    m2["MeanField.Main"]
+    m3["FlatSubspaces.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RichFields.RichSubfields](../../../MaassForms/RichFields/RichSubfields.lean) · [FlatSubspaces.FlatFlags](FlatFlags.lean) · [MeanField.Main](../../../Foundations/Nullstellensatz/MeanField/Main.lean) · [FlatSubspaces.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IdempotentRanks | 2 | [FlatSubspaces/Main](Main.lean) → [IdempotentRanks/ClosedField](../IdempotentRanks/ClosedField.lean) |
 | RankModules | 1 | [FlatSubspaces/Main](Main.lean) → [Koszul/SmallAlgebra](../../RankModules/Koszul/SmallAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [EulerPolynomials](EulerPolynomials.lean), impor
 
 [WeakLifts/EulerPolynomials](EulerPolynomials.lean) → [Transfer/FinitePlaces](../../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerPolynomials.lean](EulerPolynomials.lean#L46) at line 46
+## Statement of `nthRoots_ne`
 
-~~~lean
-theorem eulerPolynomial_eq_finprod_iff_satake_eq_nthRoots {h : k ≤ k'} {A : Isob k} {A' : Isob k'} {v : AutomorphicTensorProduct.Pl k} (hS : ∀ a ∈ satI A v, a ≠ 0)
-~~~
+In this directory, [WeakLifts.EulerPolynomials](EulerPolynomials.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDegreeSum.lean](ResidueDegreeSum.lean#L50) at line 50
+- $\lbrace f : \mathbb{N} \rbrace$
 
-~~~lean
-theorem wOps (gl : Glob) : WeakLiftFormalProperties := wOps' gl fdSum
-~~~
+- $( \mathsf{f0} : 0 \lt f )$
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+\forall b \in \mathsf{nthRoots} \thinspace f \thinspace a , b \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nthRoots_ne
+    {f : ℕ}
+    (f0 : 0 < f)
+    {a : ℂ}
+    (ha : a ≠ 0) :
+    ∀ b ∈ nthRoots f a, b ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormalProperties"]
+    m1["EulerPolynomials"]
+    m2["LocalFactorsOfPairs"]
+    m3["SatakeParameters"]
+    m4["FinitePlaces"]
+    m5["Biquadratic<br/>EulerPolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeakLifts.FormalProperties](FormalProperties.lean) · [WeakLifts.EulerPolynomials](EulerPolynomials.lean) · [EulerProductComparison.LocalFactorsOfPairs](../../LFunctions/EulerProductComparison/LocalFactorsOfPairs.lean) · [WeakLifts.SatakeParameters](SatakeParameters.lean) · [Transfer.FinitePlaces](../../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) · [QuadraticInduction.BiquadraticEulerPolynomials](../QuadraticInduction/BiquadraticEulerPolynomials.lean)
 
 ## Files here
 
@@ -60,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 5 | [WeakLifts/SatakeParameters](SatakeParameters.lean) → [Satake/Integrality](../../../../Reciprocity/RegularWeight/HeckeAlgebras/Satake/Integrality.lean) |
 | ArtinConjecture | 4 | [WeakLifts/SatakeParameters](SatakeParameters.lean) → [IsobaricEigensystems/RegularAlgebraicForm](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/IsobaricEigensystems/RegularAlgebraicForm.lean) |
 | AutomorphicInduction | 3 | [WeakLifts/ResidueDegreeSum](ResidueDegreeSum.lean) → [AutomorphicInduction/GammaFactorsOfLifts](../AutomorphicInduction/GammaFactorsOfLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

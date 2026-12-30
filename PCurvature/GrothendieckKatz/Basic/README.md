@@ -16,17 +16,47 @@ One exit from this directory is [Matrix](Matrix.lean), imported by [Grothendieck
 
 [Basic/Matrix](Matrix.lean) → [Independence/Fields](../Independence/Fields.lean) → [Independence/Varieties](../Independence/Varieties.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Matrix.lean](Matrix.lean#L56) at line 56
+## Statement of `zeroModP_iff`
 
-~~~lean
-theorem Connection.pCurvaturesIn_iff (𝔥 : Set (Matrix (Fin n) (Fin n) A)) :
-~~~
+In this directory, [Basic.ModP](ModP.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L22) at line 22
+- $\lbrace c : \mathbb{N} \to L \rbrace$
 
-~~~lean
-theorem tensorPowerLie_mulVec (m : ℕ) (N : Matrix ι ι S) (w : (Fin m → ι) → S) (s : Fin m → ι) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ZeroModP} \thinspace c \leftrightarrow ( \mathsf{zeroModP} \thinspace L ) . \mathsf{mkQ} \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zeroModP_iff
+    {c : ℕ → L} :
+    ZeroModP c ↔ (zeroModP L).mkQ c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivations"]
+    m1["ModP"]
+    m2["StatementFields"]
+    m3["Defs"]
+    m4["Connection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Basic.Derivations](Derivations.lean) · [Basic.ModP](ModP.lean) · [GrothendieckKatz.StatementFields](../StatementFields.lean) · [Basic.Defs](Defs.lean) · [Fields.Connection](../Fields/Connection.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Fields | 4 | [Basic/Defs](Defs.lean) → [Fields/Forms](../Fields/Forms.lean) |
 | Model | 3 | [Basic/Defs](Defs.lean) → [Model/Exists](../Model/Exists.lean) |
 | Independence | 2 | [Basic/Matrix](Matrix.lean) → [Independence/Fields](../Independence/Fields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

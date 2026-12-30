@@ -16,17 +16,49 @@ One exit from this directory is [Complexes/TestsCommute](Complexes/TestsCommute.
 
 [Complexes/TestsCommute](Complexes/TestsCommute.lean) → [Line/Nonvanishing](../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Complexes/TestsCommute.lean](Complexes/TestsCommute.lean#L95) at line 95
+## Statement of `exists_piece`
 
-~~~lean
-theorem comm (π' : Patch Y k' Λ') (d : B ∈ Y.Div) : ∀ᶠ T in Y.rich, ∀ w w' χ t t' s s', π.IsFar T w B χ t → π'.IsFar T w' B χ t' →
-~~~
+In this directory, [SheafTests.Main](Main.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L191) at line 191
+- $( p )$
 
-~~~lean
-theorem vanishes (b : B ∈ Y.Div) (d : D ∈ Y.Div) (hc : 0 ≤ c) (l : ∀ p, 0 < D p → 0 < π.e p → w (π.label p) ≠ 0 → D p ≤ c * π.main p) :
-~~~
+The conclusion is
+
+$$
+\exists i \thinspace j , \pi . \mathsf{piece} \thinspace i \thinspace j \thinspace p = \pi . e \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_piece
+    (p) :
+    ∃ i j, π.piece i j p = π.e p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GluingLabels"]
+    m1["Main"]
+    m2["ThetaVanishing"]
+    m3["TestsCommute"]
+    m4["WeightedCycles"]
+    m5["DeepTube"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SheafTests.GluingLabels](GluingLabels.lean) · [SheafTests.Main](Main.lean) · [SheafTests.ThetaVanishing](ThetaVanishing.lean) · [Complexes.TestsCommute](Complexes/TestsCommute.lean) · [CrossingNumbers.WeightedCycles](CrossingNumbers/WeightedCycles.lean) · [CrossingNumbers.DeepTube](CrossingNumbers/DeepTube.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 32 | [Tubes/MirrorCoordinates](Tubes/MirrorCoordinates.lean) → [GoodPrimes/BoundedLatticeDuration](../Boundary/GoodPrimes/BoundedLatticeDuration.lean) |
 | FormsAtInfinity | 27 | [Complexes/TestsCommute](Complexes/TestsCommute.lean) → [Line/Nonvanishing](../FormsAtInfinity/CuspFormClass/Line/Nonvanishing.lean) |
 | TensorProducts | 17 | [FlatCoordinates/AdelicFrames](FlatCoordinates/AdelicFrames.lean) → [ToricInequalities/ClosedCondition](../../TensorProducts/FibreProduct/ToricInequalities/ClosedCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

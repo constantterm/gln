@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [EllipticCurves/S
 
 [SatoTate/Main](Main.lean) → [SatoTate/Assembly](../../../../Results/Clauses/EllipticCurves/SatoTate/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `hasDensity_iff`
 
-~~~lean
-theorem satoTateForEllipticCurves : SatoTateForEllipticCurves := by
-~~~
+In this directory, [SatoTate.NormalisedTraces](NormalisedTraces.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [NormalisedTraces.lean](NormalisedTraces.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem IsTateRep.hasNormalisedTraces {ℓ : ℕ} [Fact ℓ.Prime] {ρ : Gal(AlgebraicClosure K/K) →* Matrix (Fin 2) (Fin 2) ℤ_[ℓ]}
-~~~
+$$
+\mathsf{HasDensity} \thinspace S \thinspace c \leftrightarrow \mathsf{SatoTate} . \mathsf{HasNaturalMean} \thinspace ( S . \mathsf{indicator} \thinspace 1 ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasDensity_iff :
+    HasDensity S c ↔ SatoTate.HasNaturalMean (S.indicator 1) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["NormalisedTraces"]
+    m2["Mean"]
+    m3["Purity"]
+    m4["Main"]
+    m5["Portmanteau"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTate.Statement](Statement.lean) · [SatoTate.NormalisedTraces](NormalisedTraces.lean) · [SatoTate.Mean](../../SatoTate/Mean.lean) · [EllipticCurves.Purity](../Purity.lean) · [SatoTate.Main](Main.lean) · [SatoTate.Portmanteau](../../../../Results/Clauses/EllipticCurves/SatoTate/Portmanteau.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 8 | [SatoTate/Main](Main.lean) → [SatoTate/Assembly](../../../../Results/Clauses/EllipticCurves/SatoTate/Assembly.lean) |
 | Automorphy | 2 | [SatoTate/IntegralJInvariant](IntegralJInvariant.lean) → [EllipticTwists/Moment](../../Automorphy/EllipticTwists/Moment.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

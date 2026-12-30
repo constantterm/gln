@@ -16,17 +16,47 @@ One exit from this directory is [AdelicToMaass](AdelicToMaass.lean), imported by
 
 [LaplaceEigenvalues/AdelicToMaass](AdelicToMaass.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicToMaass.lean](AdelicToMaass.lean#L10) at line 10
+## Statement of `wd_zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → InvariantFunctionNonzeroAtPositiveDet → CongruenceSubgroupConjugateIntoLevel → ClassicalFunctionInvariance → ClassicalFunctionCuspidality → Symmetri…
-~~~
+In this directory, [LaplaceEigenvalues.CasimirTranslation](CasimirTranslation.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adelisation.lean](Adelisation.lean#L10) at line 10
+- $( w : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace n \times \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → TwistsAndSmoothing.IntegerLevelIdeleExists → ClassicalMaassForms.ClassicalCuspFunctionProperties → ClassicalMaassForms.St_ext → AdelicExtensionLapla…
-~~~
+The conclusion is
+
+$$
+\mathsf{wd} \thinspace w \thinspace ( 0 : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wd_zero
+    (w : List (Fin n × Fin n)) :
+    wd w (0 : GL (Fin n) ℝ → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CasimirOperator"]
+    m1["CasimirTranslation"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["SumOfSquares"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LaplaceEigenvalues.CasimirOperator](../../LaplaceEigenvalues/CasimirOperator.lean) · [LaplaceEigenvalues.CasimirTranslation](CasimirTranslation.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [LaplaceEigenvalues.SumOfSquares](SumOfSquares.lean)
 
 ## Files here
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 26 | [LaplaceEigenvalues/AdelicToMaass](AdelicToMaass.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
 | ClassicalHecke | 1 | [LaplaceEigenvalues/ClassicalInvariance](ClassicalInvariance.lean) → [ClassicalHecke/RowCondition](../ClassicalHecke/RowCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

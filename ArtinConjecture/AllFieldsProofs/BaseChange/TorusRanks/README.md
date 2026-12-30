@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [BaseChange/Tow
 
 [TorusRanks/Basic](Basic.lean) → [Towers/Torus](../../../AllFields/BaseChange/Towers/Torus.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L212) at line 212
+## Statement of `van_layer`
 
-~~~lean
-theorem ranks' : splitRank (S.above l.le) ψ' = p ^ n * splitRank S ψ ∧ inertRank (S.above l.le) ψ' = inertRank S ψ := by
-~~~
+In this directory, [TorusRanks.Basic](Basic.lean#L168) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace w : \mathsf{Place} \thinspace p \rbrace$
+
+- $( \mathsf{hw} : w \in S )$
+
+The conclusion is
+
+$$
+\mathsf{Van} \thinspace \psi^{\prime} \thinspace w \leftrightarrow \mathsf{Van} \thinspace \psi \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_layer
+    {w : Place p}
+    (hw : w ∈ S) :
+    Van ψ' w ↔ Van ψ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Basic"]
+    m2["InitialPointDefs"]
+    m3["Torus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Monodromy.Lemmas](../../../AllFields/Monodromy/Lemmas.lean) · [TorusRanks.Basic](Basic.lean) · [Main.InitialPointDefs](../../../AllFields/BaseChange/Main/InitialPointDefs.lean) · [Towers.Torus](../../../AllFields/BaseChange/Towers/Torus.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TorusRanks/Basic](Basic.lean) → [Towers/Torus](../../../AllFields/BaseChange/Towers/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

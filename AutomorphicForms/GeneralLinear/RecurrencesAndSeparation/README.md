@@ -16,17 +16,49 @@ One exit from this directory is [WhittakerCutoff](WhittakerCutoff.lean), importe
 
 [RecurrencesAndSeparation/WhittakerCutoff](WhittakerCutoff.lean) → [InverseTranspose/SatakeParameters](../Proofs/GammaMultiplicativity/InverseTranspose/SatakeParameters.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WhittakerCutoff.lean](WhittakerCutoff.lean#L12) at line 12
+## Statement of `unit_tri`
 
-~~~lean
-def LevelSchwartzBruhatIntegral : Prop := ∀ (k : Type) [Field k] [NumberField k] (v : Pl k) (μ : Measure (v.adicCompletion k)) [μ.IsAddHaarMeasure] (n : ℕ) (t : (v.adicCompletion k)), 0 < n → t ≠ 0 → ‖t…
-~~~
+In a related module on the import path, [UnipotentIntegral.TriangularCoordinates](../Proofs/RecurrencesAndSeparation/UnipotentIntegral/TriangularCoordinates.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesInTowers.lean](PlacesInTowers.lean#L9) at line 9
+- $( b : \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-def gU {F K M : Type} [Field F] [Field K] [NumberField K] [Field M] [NumberField M] [Algebra F K] [Algebra F M] (g : K →ₐ[F] M) (u : Pl M) : Pl K :=
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{tri} \thinspace b ) \leftrightarrow \forall i , b \thinspace ( \mathsf{dgT} \thinspace i ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_tri
+    (b : Tri n → K) :
+    IsUnit (tri b) ↔ ∀ i, b (dgT i) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCutoff"]
+    m1["TriangularCoordinates"]
+    m2["LocalZetaIntegral"]
+    m3["MirabolicFourier<br/>Coefficients"]
+    m4["SatakeParameters"]
+    m5["Gauge"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[RecurrencesAndSeparation.WhittakerCutoff](WhittakerCutoff.lean) · [UnipotentIntegral.TriangularCoordinates](../Proofs/RecurrencesAndSeparation/UnipotentIntegral/TriangularCoordinates.lean) · [RecurrencesAndSeparation.LocalZetaIntegral](LocalZetaIntegral.lean) · [EisensteinSums.MirabolicFourierCoefficients](../EisensteinSums/MirabolicFourierCoefficients.lean) · [InverseTranspose.SatakeParameters](../Proofs/GammaMultiplicativity/InverseTranspose/SatakeParameters.lean) · [WhittakerSupport.Gauge](../Proofs/EigenvectorFromZeros/WhittakerSupport/Gauge.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [RecurrencesAndSeparation/PlacesInTowers](PlacesInTowers.lean) → [Statement/TowersConclusion](../Assembly/Statement/TowersConclusion.lean) |
 | EisensteinSums | 1 | [RecurrencesAndSeparation/PlacesInTowers](PlacesInTowers.lean) → [EisensteinSums/CompositumGaloisClosure](../EisensteinSums/CompositumGaloisClosure.lean) |
 | IwahoriForms | 1 | [RecurrencesAndSeparation/LocalZetaIntegral](LocalZetaIntegral.lean) → [IwahoriForms/IwahoriHeckeOperators](../IwahoriForms/IwahoriHeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

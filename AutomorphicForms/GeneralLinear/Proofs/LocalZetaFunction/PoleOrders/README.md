@@ -16,17 +16,56 @@ One exit from this directory is [OrderIdentity](OrderIdentity.lean), imported by
 
 [PoleOrders/OrderIdentity](OrderIdentity.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrderIdentity.lean](OrderIdentity.lean#L35) at line 35
+## Statement of `exists_uniform_bound_finset`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → WhittakerRays.LevelVectorsFiniteDimensional → WhittakerRays.St_half → LocalZetaFunction.St_gs1 → LocalZetaFunction.EigenvaluesScalarOnCla…
-~~~
+In this directory, [PoleOrders.Sesquilinearity](Sesquilinearity.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L23) at line 23
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → NumberFieldPlaces.St_q1 → GodementJacquet.AdicCompletionProperMeasure → EigenformClassNonempty → LocalZetaFunction.St_gs1 → LocalZetaFunction.EigenvaluesScalarOnCl…
-~~~
+- $( F : \mathsf{Finset} \thinspace \alpha )$
+
+- $( p : \alpha \to \mathbb{Z} \to \mathsf{Prop} )$
+
+- $( h : \forall w \in F , \exists e_{1} : \mathbb{Z} , \forall e \gt e_{1} , p \thinspace w \thinspace e )$
+
+The conclusion is
+
+$$
+\exists B : \mathbb{Z} , \forall w \in F , \forall e \gt B , p \thinspace w \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_uniform_bound_finset
+    {α : Type}
+    (F : Finset α)
+    (p : α → ℤ → Prop)
+    (h : ∀ w ∈ F, ∃ e₁ : ℤ, ∀ e > e₁, p w e) :
+    ∃ B : ℤ, ∀ w ∈ F, ∀ e > B, p w e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polarization"]
+    m1["Sesquilinearity"]
+    m2["Part06"]
+    m3["Part07"]
+    m4["Expansion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PoleOrders.Polarization](Polarization.lean) · [PoleOrders.Sesquilinearity](Sesquilinearity.lean) · [PoleOrders.Part06](Part06.lean) · [PoleOrders.Part07](Part07.lean) · [Polarisation.Expansion](../../LocalLevelBound/Polarisation/Expansion.lean)
 
 ## Files here
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LaurentSeries | 1 | [PoleOrders/EulerFactor](EulerFactor.lean) → [LaurentSeries/Basic](../LaurentSeries/Basic.lean) |
 | Levels | 1 | [PoleOrders/Sesquilinearity](Sesquilinearity.lean) → [Levels/MeanOnSpan](../Levels/MeanOnSpan.lean) |
 | LocalIntegrals | 1 | [PoleOrders/Sesquilinearity](Sesquilinearity.lean) → [LocalIntegrals/FunctionalsAsEvaluations](../LocalIntegrals/FunctionalsAsEvaluations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [BadPrimePeriodAvoidance](BadPrimePeriodAvoidanc
 
 [Cover/BadPrimePeriodAvoidance](BadPrimePeriodAvoidance.lean) → [FarTests/TwoPositions](../../Fibres/FarTests/TwoPositions.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BadPrimePeriodAvoidance.lean](BadPrimePeriodAvoidance.lean#L54) at line 54
+## Statement of `IsFlatDivisorConstantCost.nonneg`
 
-~~~lean
-theorem IsSmallOff.not_persists (h : IsSmallOff b) : ¬Persists b := by
-~~~
+In this directory, [Cover.FlatDivisor](FlatDivisor.lean#L69) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L110) at line 110
+Here $\mathbf{N1}$ denotes `IsFlatDivisorConstantCost`.
 
-~~~lean
-theorem HasNodes.res_le {θ : Y → ℝ} (nodes : HasNodes G θ) (cont : Continuous θ) (h : IsFamily pr) (rank : 2 ≤ frank n) (tame : IsTame N φ) (cusp : IsCuspForm φ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace T \thinspace \mathsf{fast} \thinspace B \thinspace C \to 0 \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsFlatDivisorConstantCost.nonneg :
+    IsFlatDivisorConstantCost T fast B C → 0 ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreDegree"]
+    m1["FlatDivisor"]
+    m2["NodeClass"]
+    m3["Lattice"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Period.FibreDegree](../../../Period/FibreDegree.lean) · [Cover.FlatDivisor](FlatDivisor.lean) · [Nodes.NodeClass](../../../NearClass/Nodes/NodeClass.lean) · [Cover.Lattice](Lattice.lean)
 
 ## Files here
 
@@ -67,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Moments | 5 | [Cover/Main](Main.lean) → [Moments/SecondMoment](../Moments/SecondMoment.lean) |
 | Fibres | 2 | [Cover/BadPrimePeriodAvoidance](BadPrimePeriodAvoidance.lean) → [FarTests/TwoPositions](../../Fibres/FarTests/TwoPositions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

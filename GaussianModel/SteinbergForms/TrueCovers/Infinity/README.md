@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergForms/T
 
 [Infinity/Main](Main.lean) → [TrueCovers/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `hasExponents_iff`
 
-~~~lean
-theorem galois {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] {Θ : GaussianFoundations.Integers.Theta L} (e : LanglandsGroupTheory.Equipped L) (h : Ad…
-~~~
+In this directory, [Infinity.CayleyOnFactor](CayleyOnFactor.lean#L80) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaloisRepresentations.lean](GaloisRepresentations.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-theorem HasGamma.galois {F : Type} [Field F] [NumberField F] {n a : ℕ} {α : Ideles.Place F → Fin n → ℂ} {ν} (h : HasGamma α ν)
-~~~
+$$
+\mathsf{HasExponents} \thinspace c . \mathsf{emb} \thinspace \varphi \thinspace e \leftrightarrow \forall g , \mathsf{IsGerm} \thinspace ( \mathsf{around} \thinspace c . \mathsf{emb} \thinspace \varphi \thinspace g ) \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasExponents_iff :
+    HasExponents c.emb φ e ↔ ∀ g, IsGerm (around c.emb φ g) e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliEquation"]
+    m1["CayleyOnFactor"]
+    m2["ComplexFactors"]
+    m3["RealGammaFactor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Infinity.CapelliEquation](CapelliEquation.lean) · [Infinity.CayleyOnFactor](CayleyOnFactor.lean) · [Infinity.ComplexFactors](ComplexFactors.lean) · [StandardLFunction.RealGammaFactor](../StandardLFunction/RealGammaFactor.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StandardLFunction | 2 | [Infinity/GaloisRepresentations](GaloisRepresentations.lean) → [StandardLFunction/GaloisRepresentations](../StandardLFunction/GaloisRepresentations.lean) |
 | Main.lean | 1 | [Infinity/Main](Main.lean) → [TrueCovers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

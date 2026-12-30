@@ -16,17 +16,47 @@ One exit from this directory is [EchelonForm](EchelonForm.lean), imported by [Ge
 
 [Matrices/EchelonForm](EchelonForm.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EchelonForm.lean](EchelonForm.lean#L43) at line 43
+## Statement of `mem_LT`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.UltrametricEchelonForm := by
-~~~
+In this directory, [Matrices.TriangularSubgroups](TriangularSubgroups.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IwasawaAtInfinity.lean](IwasawaAtInfinity.lean#L10) at line 10
+- $\lbrace b : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
 
-~~~lean
-theorem main : St_base → ArchimedeanIwasawaBounds := by
-~~~
+The conclusion is
+
+$$
+b \in ( \mathsf{LT} : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K ) ) \leftrightarrow \forall a \thinspace c : \mathsf{Fin} \thinspace n , a \lt c \to b . \mathsf{val} \thinspace a \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LT
+    {b : GL (Fin n) K} :
+    b ∈ (LT : Subgroup (GL (Fin n) K)) ↔ ∀ a c : Fin n, a < c → b.val a c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerGauges"]
+    m1["TriangularSubgroups"]
+    m2["LocalWhittakerFunction"]
+    m3["MaximalCompact"]
+    m4["LongElementConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.WhittakerGauges](../../../ConverseTheoremPreliminaries/WhittakerGauges.lean) · [Matrices.TriangularSubgroups](TriangularSubgroups.lean) · [SupercuspidalType.LocalWhittakerFunction](../SupercuspidalType/LocalWhittakerFunction.lean) · [CongruenceGroups.MaximalCompact](../CongruenceGroups/MaximalCompact.lean) · [Matrices.LongElementConjugation](LongElementConjugation.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GodementJacquet | 5 | [Matrices/InverseTransposeOne](InverseTransposeOne.lean) → [LocalEmbeddings/FinitePlace](../../GodementJacquet/LocalEmbeddings/FinitePlace.lean) |
 | ArchimedeanModels | 3 | [Matrices/LongWeylElement](LongWeylElement.lean) → [WhittakerCutoff/NormLeftMultiplication](../../ArchimedeanModels/RealGroups/WhittakerCutoff/NormLeftMultiplication.lean) |
 | ArchimedeanParameters | 3 | [Matrices/LongWeylElement](LongWeylElement.lean) → [FormOperations/Dual](../../ArchimedeanParameters/FormOperations/Dual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

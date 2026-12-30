@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PointBlocks/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `pr_liftToMarked`
 
-~~~lean
-theorem point_statement_of_classHypotheses (p : ℕ) [Fact p.Prime] : Pt_Of p := fun h => pt4_of (W71.etaExistsUnique_holds₂ p) h.cl (section_block_of_classHypotheses h)
-~~~
+In this directory, [PointBlocks.FormsKillingCusps](FormsKillingCusps.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HiggsEquation.lean](HiggsEquation.lean#L104) at line 104
+- $( y : X . F )$
 
-~~~lean
-theorem dd_higgs_component_eq_zero (hdd : ∀ v ∈ M.up.V, dd z.β M.δ (fun r => onZ z.G.io z.β (M.D v r)) = es (z.β (M.ab (X.pr v))) - 1)
-~~~
+The conclusion is
+
+$$
+X . \mathsf{pr} \thinspace ( \mathsf{liftToMarked} \thinspace X \thinspace y ) = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pr_liftToMarked
+    (y : X.F) :
+    X.pr (liftToMarked X y) = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionToEquation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.PointBlocks.FormsKillingCusps"]
+    m2["HiggsComponents"]
+    m3["SolutionAndEigensection"]
+    m4["WeightedForms"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.PointBlocks.FormsKillingCusps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointBlocks.ActionToEquation](ActionToEquation.lean) · [PointBlocks.FormsKillingCusps](FormsKillingCusps.lean) · [PointBlocks.HiggsComponents](HiggsComponents.lean) · [PointBlocks.SolutionAndEigensection](SolutionAndEigensection.lean) · [PointBlocks.WeightedForms](WeightedForms.lean) · [PointBlocks.FormsKillingCusps](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/PointBlocks/FormsKillingCusps.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 11 | [PointBlocks/Main](Main.lean) → [PointBlocks/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/PointBlocks/Main.lean) |
 | ProPGrothendieckConjecture | 1 | [PointBlocks/Main](Main.lean) → [AbelianCocycle/Solution](../../../ProPGrothendieckConjecture/MetabelianQuotients/AbelianCocycle/Solution.lean) |
 | Results.lean | 1 | [PointBlocks/Main](Main.lean) → [ClosedSurfaceGroups/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

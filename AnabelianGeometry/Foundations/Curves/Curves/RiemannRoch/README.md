@@ -16,17 +16,52 @@ One exit from this directory is [Main02](Main02.lean), imported by [Degeneration
 
 [RiemannRoch/Main02](Main02.lean) → [CoversOfLine/ResidueRiemannHurwitz](../../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueRiemannHurwitz.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L48) at line 48
+## Statement of `exists_ne_zero_mem_of_finrank_pos`
 
-~~~lean
-theorem riemannRochForFormsAlgClosed_holds : Y.RiemannRochSerreDualityFormsAlgClosed.{0} := holomorphic_forms_of_riemannRoch CBaseT_base riemannRoch_form_divisor
-~~~
+In this directory, [RiemannRoch.NonspecialDivisor](NonspecialDivisor.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicallyClosed.lean](AlgebraicallyClosed.lean#L10) at line 10
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem riemannRoch_algClosed : V.RiemannRochAlgClosed.{0} := riemannRoch_by_repartitions
-~~~
+- $( h : 0 \lt \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace D ) )$
+
+The conclusion is
+
+$$
+\exists b : F , b \ne 0 \land \mathsf{InL} \thinspace D \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_mem_of_finrank_pos
+    (D : HDiv k F)
+    (h : 0 < Module.finrank k (LSp D)) :
+    ∃ b : F, b ≠ 0 ∧ InL D b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeDegree"]
+    m1["NonspecialDivisor"]
+    m2["Defs"]
+    m3["BasicProperties"]
+    m4["Basic"]
+    m5["PoleBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RiemannRoch.LargeDegree](LargeDegree.lean) · [RiemannRoch.NonspecialDivisor](NonspecialDivisor.lean) · [RiemannRoch.Defs](Defs.lean) · [Curves.BasicProperties](../../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DivisorNormalForm.Basic](../../DivisorNormalForm/Basic.lean) · [DivisorSpecialisation.PoleBound](../../DivisorSpecialisation/PoleBound.lean)
 
 ## Files here
 
@@ -79,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReducedDivisors | 6 | [RiemannRoch/AlgebraicallyClosed](AlgebraicallyClosed.lean) → [ReducedDivisors/SimplePoles](../../ReducedDivisors/SimplePoles.lean) |
 | ClassFieldTheory | 5 | [RiemannRoch/MovingLemma](MovingLemma.lean) → [ReciprocityTame/Units](../../../ClassFieldTheory/ReciprocityTame/Units.lean) |
 | JetDeterminant | 5 | [RiemannRoch/PoleDegree](PoleDegree.lean) → [JetDeterminant/EffectiveDivisorsFinite](../../JetDeterminant/EffectiveDivisorsFinite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

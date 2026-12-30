@@ -16,11 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [Gamm
 
 [TraceTheorem/Statements](Statements.lean) → [Equivariant/Trace](../../../GammaSpaces/Equivariant/Trace.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L8) at line 8
+## Statement of `Tower.act_gen`
 
-~~~lean
-def TraceOperator : Prop :=
-~~~
+In a related module on the import path, [Lefschetz.FiniteTower](../Lefschetz/FiniteTower.lean#L154) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( T : \mathsf{Tower} \thinspace p \thinspace \kappa \thinspace n \thinspace \sigma )$
+
+- $( k : \mathbb{N} )$
+
+- $( t : \Lambda )$
+
+The conclusion is
+
+$$
+T . \mathsf{act} \thinspace k \thinspace ( \sigma \thinspace t ) \cdot T . \mathsf{gen} \thinspace k = T . \mathsf{gen} \thinspace k \cdot T . \mathsf{act} \thinspace k \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tower.act_gen
+    (T : Tower p κ n σ)
+    (k : ℕ)
+    (t : Λ) :
+    T.act k (σ t) * T.gen k = T.gen k * T.act k t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FiniteTower"]
+    m2["HomologyTheories.Defs"]
+    m3["Lefschetz.Defs"]
+    m4["Trace"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[TraceTheorem.Statements](Statements.lean) · [Lefschetz.FiniteTower](../Lefschetz/FiniteTower.lean) · [HomologyTheories.Defs](../HomologyTheories/Defs.lean) · [Lefschetz.Defs](../Lefschetz/Defs.lean) · [Equivariant.Trace](../../../GammaSpaces/Equivariant/Trace.lean) · [Lefschetz.Main](../Lefschetz/Main.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lefschetz | 2 | [TraceTheorem/Statements](Statements.lean) → [Lefschetz/Main](../Lefschetz/Main.lean) |
 | GammaSpaces | 1 | [TraceTheorem/Statements](Statements.lean) → [Equivariant/Trace](../../../GammaSpaces/Equivariant/Trace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

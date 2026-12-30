@@ -16,11 +16,46 @@ One exit from this directory is [TwistedAction](TwistedAction.lean), imported by
 
 [Sections/TwistedAction](TwistedAction.lean) → [ClosedSurfaceGroups/InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TwistedAction.lean](TwistedAction.lean#L12) at line 12
+## Statement of `hypothesesPassToTwist_holds_atEveryPrime`
 
-~~~lean
-theorem hypothesesPassToTwist_holds_atEveryPrime : HypothesesPassToTwistAtEveryPrime p := by
-~~~
+In this directory, [Sections.TwistedAction](TwistedAction.lean#L12) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `HypothesesPassToTwistAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hypothesesPassToTwist_holds_atEveryPrime :
+    HypothesesPassToTwistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.CuspSections.Sections.TwistedAction"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>CuspSections.Sections.TwistedAction"]
+    m2["IntermediateStatements"]
+    m3["InertiaReduction"]
+    m4["Implications"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sections.TwistedAction](../../../../AbsoluteGrothendieckConjecture/CuspSections/Sections/TwistedAction.lean) · [Sections.TwistedAction](TwistedAction.lean) · [CuspSections.IntermediateStatements](../IntermediateStatements.lean) · [ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) · [Assembly.Implications](../Assembly/Implications.lean)
 
 ## Files here
 
@@ -47,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Sections/TwistedAction](TwistedAction.lean) → [Assembly/Implications](../Assembly/Implications.lean) |
 | ClosedSurfaceGroups | 1 | [Sections/TwistedAction](TwistedAction.lean) → [ClosedSurfaceGroups/InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

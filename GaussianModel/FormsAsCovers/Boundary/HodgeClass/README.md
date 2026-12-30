@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Hodge
 
 [HodgeClass/Main](Main.lean) → [Hodge/ProductRanks](../../MainTheorem/Robustness/Hodge/ProductRanks.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `mass_le_rk`
 
-~~~lean
-theorem exists_bound (r n₀ : ℕ) [NeZero r] : ∃ (K L : ℕ) (C : ℝ), ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B]
-~~~
+In this directory, [HodgeClass.SliceImage](SliceImage.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceImage.lean](SliceImage.lean#L74) at line 74
+- $( h : \sigma . \mathsf{Between} \thinspace ( \theta - \pi / 3 ) \thinspace ( \theta + \pi / 3 ) \thinspace X )$
 
-~~~lean
-theorem abs_le_ranks (mass : ∀ X, σ.mass X ≤ τ.mass (U.obj X)) {t : D → ℝ} (add : TriAdditive t) {N Δ : ℝ} (p : 0 ≤ N) (q : 0 ≤ Δ)
-~~~
+The conclusion is
+
+$$
+\sigma . \mathsf{mass} \thinspace X / 2 \le \sigma . \mathsf{rk} \thinspace \theta \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_le_rk
+    (h : σ.Between (θ - π / 3) (θ + π / 3) X) :
+    σ.mass X / 2 ≤ σ.rk θ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CompositionRank"]
+    m1["SliceImage"]
+    m2["Main"]
+    m3["ProductRanks"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[HodgeClass.CompositionRank](CompositionRank.lean) · [HodgeClass.SliceImage](SliceImage.lean) · [HodgeClass.Main](Main.lean) · [Hodge.ProductRanks](../../MainTheorem/Robustness/Hodge/ProductRanks.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 1 | [HodgeClass/Main](Main.lean) → [Hodge/ProductRanks](../../MainTheorem/Robustness/Hodge/ProductRanks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

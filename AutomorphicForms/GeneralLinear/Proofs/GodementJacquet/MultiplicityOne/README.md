@@ -16,17 +16,45 @@ One exit from this directory is [Orthogonality](Orthogonality.lean), imported by
 
 [MultiplicityOne/Orthogonality](Orthogonality.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Orthogonality.lean](Orthogonality.lean#L56) at line 56
+## Statement of `es0`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.SliceMeasureIntegration → ConverseTheoremPreliminaries.ConvolutionPairingAdjoint → ConverseTheoremPreliminaries.HeckeOp…
-~~~
+In this directory, [MultiplicityOne.Orthogonality](Orthogonality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SameParameters.lean](SameParameters.lean#L10) at line 10
+- $( s : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : RankinSelbergIntegrals.St_ok0 → IsobaricUniqueness.St_uniq → St_same := by
-~~~
+The conclusion is
+
+$$
+s . \mathsf{esymm} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem es0
+    (s : Multiset ℂ) :
+    s.esymm 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Elementary<br/>SymmetricFunctions"]
+    m1["Orthogonality"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MultiplicityOne.ElementarySymmetricFunctions](ElementarySymmetricFunctions.lean) · [MultiplicityOne.Orthogonality](Orthogonality.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 3 | [MultiplicityOne/Orthogonality](Orthogonality.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanParameters | 1 | [MultiplicityOne/RankOne](RankOne.lean) → [LocalParameter/RankOne](../../ArchimedeanParameters/LocalParameter/RankOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

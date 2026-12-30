@@ -16,17 +16,45 @@ One exit from this directory is [Assembly/GrothendieckTeichmuller/Main](Assembly
 
 [GrothendieckTeichmuller/Main](Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Assembly/GrothendieckTeichmuller/Main.lean](Assembly/GrothendieckTeichmuller/Main.lean#L187) at line 187
+## Statement of `lx_ofReal_lt_iff`
 
-~~~lean
-theorem iso : Iso := Final.all.2.2
-~~~
+In this subtree, [CoveringLemmas.LemmasPart10](FundamentalGroups/CoveringLemmas/LemmasPart10.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfiniteGroups/ProfiniteCompletion/Defs.lean](ProfiniteGroups/ProfiniteCompletion/Defs.lean#L37) at line 37
+- $( x \thinspace y : \mathbb{R} )$
 
-~~~lean
-theorem Hat.dense : DenseRange (Hat.of : G → Hat G) := ProfiniteCompletion.denseRange (GrpCat.of G)
-~~~
+The conclusion is
+
+$$
+\mathsf{lx} \thinspace ( x : \mathbb{C} ) \lt \mathsf{lx} \thinspace ( y : \mathbb{C} ) \leftrightarrow x \lt y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lx_ofReal_lt_iff
+    (x y : ℝ) :
+    lx (x : ℂ) < lx (y : ℂ) ↔ x < y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["LemmasPart10"]
+    m2["Part10"]
+    m3["LemmasPart08"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProfiniteCompletion.Part03](ProfiniteGroups/ProfiniteCompletion/Part03.lean) · [CoveringLemmas.LemmasPart10](FundamentalGroups/CoveringLemmas/LemmasPart10.lean) · [CompletionLemmas.Part10](ProfiniteGroups/CompletionLemmas/Part10.lean) · [CoveringLemmas.LemmasPart08](FundamentalGroups/CoveringLemmas/LemmasPart08.lean)
 
 ## Subdirectories
 
@@ -58,5 +86,3 @@ theorem Hat.dense : DenseRange (Hat.of : G → Hat G) := ProfiniteCompletion.den
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TeichmullerForms | 2 | [GrothendieckTeichmuller/Main](Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../TeichmullerForms/Ihara/IharaIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

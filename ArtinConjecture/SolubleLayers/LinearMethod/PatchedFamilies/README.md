@@ -16,17 +16,44 @@ One exit from this directory is [PatchedRing](PatchedRing.lean), imported by [Au
 
 [PatchedFamilies/PatchedRing](PatchedRing.lean) → [AutomorphicFamilies/TowerOfLevels](../../AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PatchedRing.lean](PatchedRing.lean#L78) at line 78
+## Statement of `mem_H`
 
-~~~lean
-theorem notMem_placeSet_of_under {S v w} (h : Z.IsFinitePlaceSet D.K.fixingSubgroup S) (n : v ∉ S) (u : Under D.K v w) : w ∉ ArtinGalois.Z.auxiliaryObject₂ D.K S := fun ⟨v', m, u'⟩ => by
-~~~
+In this directory, [PatchedFamilies.AxisDistinct](AxisDistinct.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [PatchedForm.lean](PatchedForm.lean#L97) at line 97
+The conclusion is
 
-~~~lean
-theorem orders (c : ArtinGalois.Fam.Coef J) (h : IsOfFinOrder χ.μ) : ∀ᶠ n : ℕ in NatHyperfilter, χ.μ ^ J.p ^ n = 1 ∧ χ.δ ^ J.p ^ n = 1 := by
-~~~
+$$
+g \in \mathsf{grpM} \thinspace G \leftrightarrow g \in \mathsf{Gal} \thinspace G . A . M \land \mathsf{chE} \thinspace \Delta . \mathsf{d2} \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_H :
+    g ∈ grpM G ↔ g ∈ Gal G.A.M ∧ chE Δ.d2 g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxisCharacters"]
+    m1["AxisDistinct"]
+    m2["SatakeVertices"]
+    m3["LayerLemmas"]
+    m4["EulerAxis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PatchedFamilies.AxisCharacters](AxisCharacters.lean) · [PatchedFamilies.AxisDistinct](AxisDistinct.lean) · [Jets.SatakeVertices](../Crystalline/Jets/SatakeVertices.lean) · [LayerFamilies.LayerLemmas](../../Main/LayerFamilies/LayerLemmas.lean) · [PatchedFamilies.EulerAxis](EulerAxis.lean)
 
 ## Subdirectories
 
@@ -94,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Multivectors | 3 | [PatchedFamilies/AuxiliaryFamilyLimits](AuxiliaryFamilyLimits.lean) → [Germ/FamilyStatements](../Multivectors/Germ/FamilyStatements.lean) |
 | AutomorphicForms | 2 | [PatchedFamilies/PatchedRing](PatchedRing.lean) → [AutomorphicFamilies/TowerOfLevels](../../AutomorphicForms/AutomorphicFamilies/TowerOfLevels.lean) |
 | Families | 2 | [PatchedFamilies/AuxiliaryFamily](AuxiliaryFamily.lean) → [Hypotheses/Interpolation](../Families/Hypotheses/Interpolation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,71 @@ One exit from this directory is [FromCompleteField](FromCompleteField.lean), imp
 
 [Descent/FromCompleteField](FromCompleteField.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromCompleteField.lean](FromCompleteField.lean#L52) at line 52
+## Statement of `exists_finset_orbit_card_le_index_mul`
 
-~~~lean
-theorem descentTheorem_of_complete_field (hV : JacobianDivisibleCharZero) (hD : TorsionCardCharZero)
-~~~
+In this directory, [Descent.BoundedOrbits](BoundedOrbits.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedOrbits.lean](BoundedOrbits.lean#L75) at line 75
+- $\lbrace \Delta \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem descent_lim (h1 : ∀ δ : Δ, Semi (X := X) (Y := X) (τ δ) (ρ δ))
-~~~
+- $[ \mathsf{Group} \thinspace \Delta ]$
+
+- $( \tau : \Delta \to K \to K )$
+
+$$
+( h \tau : \forall ( \delta \thinspace \varepsilon : \Delta ) \thinspace ( c : K ) , \tau \thinspace ( \delta \cdot \varepsilon ) \thinspace c = \tau \thinspace \delta \thinspace ( \tau \thinspace \varepsilon \thinspace c ) )
+$$
+
+- $( \Delta^{\prime} : \mathsf{Subgroup} \thinspace \Delta )$
+
+- $[ \Delta^{\prime} . \mathsf{FiniteIndex} ]$
+
+- $( c : K )$
+
+- $( T : \mathsf{Finset} \thinspace K )$
+
+- $( h : \forall \delta \in \Delta^{\prime} , \tau \thinspace \delta \thinspace c \in T )$
+
+The conclusion is
+
+$$
+\exists T^{\prime} : \mathsf{Finset} \thinspace K , T^{\prime} . \mathsf{card} \le \Delta^{\prime} . \mathsf{index} \cdot T . \mathsf{card} \land \forall \delta : \Delta , \tau \thinspace \delta \thinspace c \in T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_orbit_card_le_index_mul
+    {Δ K : Type}
+    [Group Δ]
+    (τ : Δ → K → K)
+    (hτ : ∀ (δ ε : Δ) (c : K), τ (δ * ε) c = τ δ (τ ε c))
+    (Δ' : Subgroup Δ)
+    [Δ'.FiniteIndex]
+    (c : K)
+    (T : Finset K)
+    (h : ∀ δ ∈ Δ', τ δ c ∈ T) :
+    ∃ T' : Finset K, T'.card ≤ Δ'.index * T.card ∧ ∀ δ : Δ, τ δ c ∈ T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionClasses"]
+    m1["BoundedOrbits"]
+    m2["UltrafilterLimitOfPlaces"]
+    m3["FromCompleteField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantExtension.TorsionClasses](../../KummerClasses/ConstantExtension/TorsionClasses.lean) · [Descent.BoundedOrbits](BoundedOrbits.lean) · [MattuckTheorem.UltrafilterLimitOfPlaces](../UltrafilterLimitOfPlaces.lean) · [Descent.FromCompleteField](FromCompleteField.lean)
 
 ## Files here
 
@@ -56,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromDivisibility.lean | 1 | [Descent/FromCompleteField](FromCompleteField.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

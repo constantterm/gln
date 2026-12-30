@@ -16,17 +16,49 @@ One exit from this directory is [SmallTwistBound](SmallTwistBound.lean), importe
 
 [DefinableSubspaces/SmallTwistBound](SmallTwistBound.lean) → [Products/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SmallTwistBound.lean](SmallTwistBound.lean#L144) at line 144
+## Statement of `exists_vol_le`
 
-~~~lean
-theorem exists_eventually_isSlim {K : ℝ} (z : 0 < K) : ∃ C > 0, ∀ ε > 0, ∀ᶠ θ in 𝓝 (0 : ℝ), ∀ (g : Point) (k : ℕ), g.Pos → (∀ i, (g + Dir.slow.by (k * g .slow)) i ≤ K) →
-~~~
+In this directory, [DefinableSubspaces.FrameVolumes](FrameVolumes.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpanImageApproximation.lean](SpanImageApproximation.lean#L125) at line 125
+- $( h : \forall i , e \thinspace i = 0 \to g \thinspace i = 0 )$
 
-~~~lean
-theorem _root_.FormsAsCovers.Summit.Products.Lat.hasCovers (full : F.IsFull) (K : Rounding F.first) (K' : Rounding F.second) : HasCovers K K' := fun E g I h s η pos => by
-~~~
+The conclusion is
+
+$$
+\exists C \gt 0 , \forall n , X . \mathsf{vol} \thinspace ( F . \mathsf{deg} \thinspace g \thinspace n ) \le C \cdot X . \mathsf{vol} \thinspace ( F . \mathsf{deg} \thinspace e \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_vol_le
+    (h : ∀ i, e i = 0 → g i = 0) :
+    ∃ C > 0, ∀ n, X.vol (F.deg g n) ≤ C * X.vol (F.deg e n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallTwistBound"]
+    m1["FrameVolumes"]
+    m2["SumWithFreeSheaf"]
+    m3["ExcessVolume"]
+    m4["CorrespondenceSequence"]
+    m5["PieceTests"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DefinableSubspaces.SmallTwistBound](SmallTwistBound.lean) · [DefinableSubspaces.FrameVolumes](FrameVolumes.lean) · [DefinableSubspaces.SumWithFreeSheaf](SumWithFreeSheaf.lean) · [Polytopes.ExcessVolume](../../Robustness/Polytopes/ExcessVolume.lean) · [DefinableSubspaces.CorrespondenceSequence](CorrespondenceSequence.lean) · [MainTheorem.PieceTests](../../MainTheorem/PieceTests.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [DefinableSubspaces/SmallTwistBound](SmallTwistBound.lean) → [Products/Main](../Main.lean) |
 | MainTheorem | 1 | [DefinableSubspaces/FrameVolumes](FrameVolumes.lean) → [MainTheorem/PieceTests](../../MainTheorem/PieceTests.lean) |
 | NearSheaf | 1 | [DefinableSubspaces/FrameVolumes](FrameVolumes.lean) → [Frame/FrameSizes](../../NearSheaf/Frame/FrameSizes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

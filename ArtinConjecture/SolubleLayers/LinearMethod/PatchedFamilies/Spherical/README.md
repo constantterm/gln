@@ -16,17 +16,45 @@ One exit from this directory is [FamilyStatements](FamilyStatements.lean), impor
 
 [Spherical/FamilyStatements](FamilyStatements.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../Assembly/AuxiliaryHeckeAlgebra.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EulerPolynomials.lean](EulerPolynomials.lean#L33) at line 33
+## Statement of `mul_right_mem_doubleCoset_iff`
 
-~~~lean
-theorem unr_of_max {n χ} (f : ArtinGalois.Fam.IsForm n χ φ) (sp : ArtinGalois.Aut.Sph φ) (hw : D.LiesAbovePlaceSet₂ (↑D.S0 \ D.P) w) (max : ¬ D.nn ≤ (w.under (𝓞 D.F)).asIdeal) : UnrAt w φ := by
-~~~
+In this directory, [Spherical.IntegralTraces](IntegralTraces.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( m : k \in K )$
 
-~~~lean
-theorem IsHeckeInterpolated.cancel {z : Ap 𝓕 → ℕ → Ql B.p} (o : c.O) (ne : o ≠ 0) (h : IsHeckeInterpolated fun j n => o * z j n) : ∀ᶠ k in atTop, IsHeckeInterpolated fun j n => (B.p : Ql B.p) ^ k * z j …
-~~~
+The conclusion is
+
+$$
+g \cdot k \in \mathsf{dc} \thinspace K \thinspace t \leftrightarrow g \in \mathsf{dc} \thinspace K \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_right_mem_doubleCoset_iff
+    (m : k ∈ K) :
+    g * k ∈ dc K t ↔ g ∈ dc K t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralTraces"]
+    m1["DoubleCosets"]
+    m2["NormalisedTrace"]
+    m3["Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[Spherical.IntegralTraces](IntegralTraces.lean) · [Spherical.DoubleCosets](DoubleCosets.lean) · [Spherical.NormalisedTrace](NormalisedTrace.lean) · [Spherical.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EulerSpherical.lean | 1 | [Spherical/EulerPolynomials](EulerPolynomials.lean) → [PatchedFamilies/EulerSpherical](../EulerSpherical.lean) |
 | Multivectors | 1 | [Spherical/EulerPolynomials](EulerPolynomials.lean) → [Germ/FamilyStatements](../../Multivectors/Germ/FamilyStatements.lean) |
 | OrdinaryEigenvalue.lean | 1 | [Spherical/FamilyStatements](FamilyStatements.lean) → [PatchedFamilies/OrdinaryEigenvalue](../OrdinaryEigenvalue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Units/Diagonal/M
 
 [Residue/Main](Main.lean) → [Diagonal/Main](../Diagonal/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `entry_mem`
 
-~~~lean
-theorem residue {w : ι → ℕ} (hw : ∀ ν, 0 < w ν) {u : ι → K} (hu : ∀ ν, u ν ≠ 0)
-~~~
+In this directory, [Residue.DiagonalEntries](DiagonalEntries.lean#L89) gives the following theorem. Section variables and instances remain in scope.
 
-From [DiagonalEntries.lean](DiagonalEntries.lean#L120) at line 120
+The conclusion is
 
-~~~lean
-theorem key : ∃ C : ℕ, ∀ (m : ι → ℕ) (n : ℕ) (g : MvPolynomial ι K), Low w (2 * wz w (m ·) + n - 1) g →
-~~~
+$$
+\exists C : \mathbb{N} , \forall ( n : \mathbb{N} ) \thinspace \delta , - \mathsf{wz} \thinspace w \thinspace \delta \lt n \to \mathsf{entry} \thinspace u \thinspace \rho \thinspace \delta \in \mathsf{pol} \thinspace K \thinspace \iota \thinspace ( C \cdot n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem entry_mem :
+    ∃ C : ℕ, ∀ (n : ℕ) δ, -wz w δ < n → entry u ρ δ ∈ pol K ι (C * n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialFunctions"]
+    m1["DiagonalEntries"]
+    m2["Wiebe"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residue.PolynomialFunctions](PolynomialFunctions.lean) · [Residue.DiagonalEntries](DiagonalEntries.lean) · [Residue.Wiebe](Wiebe.lean) · [Residue.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Diagonal | 1 | [Residue/Main](Main.lean) → [Diagonal/Main](../Diagonal/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

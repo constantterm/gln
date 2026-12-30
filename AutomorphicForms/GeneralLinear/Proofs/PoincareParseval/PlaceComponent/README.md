@@ -16,17 +16,47 @@ One exit from this directory is [FinitePlace](FinitePlace.lean), imported by [Ge
 
 [PlaceComponent/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlace.lean](FinitePlace.lean#L19) at line 19
+## Statement of `ρoff`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → PoincareParseval.FinitePlaceFactorExists := by
-~~~
+In this directory, [PlaceComponent.Quotient](Quotient.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitePlace.lean](InfinitePlace.lean#L52) at line 52
+- $( h : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → DeterminantOperators.ArchimedeanPlaceCoordinates → DeterminantOperators.EmbeddingRingMapSection → DeterminantOperators.ArchimedeanTraceOfSection → PoincareParseval…
-~~~
+The conclusion is
+
+$$
+\rho G \thinspace P \thinspace ( P . \mathsf{off} \thinspace h ) = \rho G \thinspace P \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ρoff
+    (h : G k n) :
+    ρG P (P.off h) = ρG P h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Quotient"]
+    m2["Main"]
+    m3["InfinitePlace"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PoincareParseval.Statement](../../../PoincareParseval/Statement.lean) · [PlaceComponent.Quotient](Quotient.lean) · [PlaceComponent.Main](Main.lean) · [PlaceComponent.InfinitePlace](InfinitePlace.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 3 | [PlaceComponent/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

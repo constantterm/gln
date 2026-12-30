@@ -16,17 +16,49 @@ One exit from this directory is [KummerRigidity](KummerRigidity.lean), imported 
 
 [TripodMaps/KummerRigidity](KummerRigidity.lean) → [OpenCurves/HomomorphismsDetectCusps](../MetabelianUnipotent/OpenCurves/HomomorphismsDetectCusps.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerRigidity.lean](KummerRigidity.lean#L77) at line 77
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₁₁`
 
-~~~lean
-theorem map_pow_eq_self_and_ne_two (gt : g t = t) : g' t ^ N = t ∧ N ≠ 2 := by
-~~~
+In this directory, [TripodMaps.ProPCoverings](ProPCoverings.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L61) at line 61
+- $( z : y \ne 0 )$
 
-~~~lean
-theorem proPGroupMapExamples_holds : ProPGroupMapExamples := by
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace y = 1 \leftrightarrow y \in V \land y^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₁₁
+    (z : y ≠ 0) :
+    V.valuation y = 1 ↔ y ∈ V ∧ y⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["ProPCoverings"]
+    m2["Evaluation"]
+    m3["ProPGroup"]
+    m4["KummerRigidity"]
+    m5["Units"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.RootsOfUnity](../../SurfaceGroupActions/SenTheory/Towers/RootsOfUnity.lean) · [TripodMaps.ProPCoverings](ProPCoverings.lean) · [Basic.Evaluation](../../SurfaceGroupActions/SenTheory/Basic/Evaluation.lean) · [Statements.ProPGroup](../Statements/ProPGroup.lean) · [TripodMaps.KummerRigidity](KummerRigidity.lean) · [ConjugationGraph.Units](../NormalizedGraphs/ConjugationGraph/Units.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AffineCurves | 2 | [TripodMaps/KummerRigidity](KummerRigidity.lean) → [Kummer/InertiaOnRoots](../AffineCurves/Kummer/InertiaOnRoots.lean) |
 | HomTheorem | 2 | [TripodMaps/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
 | NormalizedGraphs | 1 | [TripodMaps/ProPCoverings](ProPCoverings.lean) → [ConjugationGraph/Units](../NormalizedGraphs/ConjugationGraph/Units.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

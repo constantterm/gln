@@ -16,17 +16,55 @@ One exit from this directory is [Existence](Existence.lean), imported by [Assemb
 
 [MorphismConstruction/Existence](Existence.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L56) at line 56
+## Statement of `chartRatio_mul`
 
-~~~lean
-theorem mapWithGenericValue_of_hypotheses (hPs : ThetaFunctionFourthStatement) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) (hAc : PlaceDivisorThirdStatement) (hXt : PlaceDivisorEl…
-~~~
+In this directory, [MorphismConstruction.ChartData](ChartData.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPointValue.lean](GenericPointValue.lean#L59) at line 59
+- $\lbrace j \thinspace \mathsf{j0} \thinspace \mathsf{j1} : \mathsf{Fin} \thinspace N \rbrace$
 
-~~~lean
-theorem morphism_construction_of_genericValue (hE : MapWithGenericValue) (hH : MapInducesJacobianMap) (hXt : PlaceDivisorEleventhStatement) (hJR : CurveWithFormFifthStatement) : AlgebraicBaseChangeAuxil…
-~~~
+- $( \mathsf{h0y} : \psi \thinspace \mathsf{j0} \thinspace y \ne 0 )$
+
+- $( \mathsf{h1y} : \psi \thinspace \mathsf{j1} \thinspace y \ne 0 )$
+
+The conclusion is
+
+$$
+f \thinspace j \thinspace \mathsf{j1} = f \thinspace j \thinspace \mathsf{j0} \cdot f \thinspace \mathsf{j0} \thinspace \mathsf{j1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chartRatio_mul
+    {j j0 j1 : Fin N}
+    (h0y : ψ j0 y ≠ 0)
+    (h1y : ψ j1 y ≠ 0) :
+    f j j1 = f j j0 * f j0 j1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPointValue"]
+    m1["ChartData"]
+    m2["ValueCriterion"]
+    m3["Specialization"]
+    m4["LatticeShiftNonvanishing"]
+    m5["FunctionField<br/>Automorphism"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MorphismConstruction.GenericPointValue](GenericPointValue.lean) · [MorphismConstruction.ChartData](ChartData.lean) · [PlaceSpecialization.ValueCriterion](../../Curves/PlaceSpecialization/ValueCriterion.lean) · [GenericTuples.Specialization](../../Curves/GenericTuples/Specialization.lean) · [MorphismConstruction.LatticeShiftNonvanishing](LatticeShiftNonvanishing.lean) · [NoInvolution.FunctionFieldAutomorphism](../../Curves/NoInvolution/FunctionFieldAutomorphism.lean)
 
 ## Files here
 
@@ -59,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 5 | [MorphismConstruction/Existence](Existence.lean) → [DivisorSpecialization/RationalDivisorDifference](../../Curves/DivisorSpecialization/RationalDivisorDifference.lean) |
 | AdjointMaps | 1 | [MorphismConstruction/GenericPointValue](GenericPointValue.lean) → [AdjointMaps/HomAfterMorphism](../AdjointMaps/HomAfterMorphism.lean) |
 | Assembly | 1 | [MorphismConstruction/Existence](Existence.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

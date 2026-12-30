@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [PicardReduction/Main](Main.lean) → [CurveModels/Part15](../../Assembly/CurveModels/Part15.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L307) at line 307
+## Statement of `multidegree_neg`
 
-~~~lean
-theorem OnB_of (hND : NoDefect₂) (h2 : M2) (hCn : ModelConstantsStatement) (h3 : M3) (h4 : M4) (h7 : M7) : PadicSections.G.LocalCurveModels.X.OnB := by
-~~~
+In this directory, [PicardReduction.MultidegreeZero](MultidegreeZero.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfConstantsAutomorphisms.lean](ChangeOfConstantsAutomorphisms.lean#L66) at line 66
+- $( E : \mathsf{HDiv} \thinspace \Omega \thinspace F )$
 
-~~~lean
-theorem residue_eq_of_valuation_sub_lt_one₂ {A : Type} [Field A] (w : ValuationSubring A) {a b : A} (ha : a ∈ w)
-~~~
+- $( i : \mathsf{Fin} \thinspace M . n )$
+
+The conclusion is
+
+$$
+M . \mathsf{dg} \thinspace ( - E ) \thinspace i = - M . \mathsf{dg} \thinspace E \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multidegree_neg
+    (E : HDiv Ω F)
+    (i : Fin M.n) :
+    M.dg (-E) i = - M.dg E i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDegreePoints"]
+    m1["MultidegreeZero"]
+    m2["FinitePoles"]
+    m3["DegreeOfReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Models.BoundedDegreePoints](../../Statements/Models/BoundedDegreePoints.lean) · [PicardReduction.MultidegreeZero](MultidegreeZero.lean) · [PointsOverFiniteFields.FinitePoles](../PointsOverFiniteFields/FinitePoles.lean) · [PicardReduction.DegreeOfReduction](DegreeOfReduction.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DicksonQuotientCurve | 3 | [PicardReduction/ChangeOfConstantsAutomorphisms](ChangeOfConstantsAutomorphisms.lean) → [DicksonQuotientCurve/Reduction](../DicksonQuotientCurve/Reduction.lean) |
 | CharTwoGoodReduction | 2 | [PicardReduction/ChangeOfConstantsAutomorphisms](ChangeOfConstantsAutomorphisms.lean) → [CharTwoGoodReduction/AtRationalPoint](../CharTwoGoodReduction/AtRationalPoint.lean) |
 | Assembly | 1 | [PicardReduction/Main](Main.lean) → [CurveModels/Part15](../../Assembly/CurveModels/Part15.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

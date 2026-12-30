@@ -16,17 +16,48 @@ One exit from this directory is [DegreeZeroStatement](DegreeZeroStatement.lean),
 
 [JetDeterminant/DegreeZeroStatement](DegreeZeroStatement.lean) → [DivisorPullback/Degree02](../DivisorPullback/Degree02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeZeroStatement.lean](DegreeZeroStatement.lean#L11) at line 11
+## Statement of `valuation_algebraMap_const_le_one_base`
 
-~~~lean
-def DivisorPullbackDegreeZero : Prop :=
-~~~
+In this directory, [JetDeterminant.SmallDeterminant](SmallDeterminant.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( w : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem vDet : JetDeterminantClassFiniteness := vDet_of vBelowMap vPullEx residueMatrixKernelVector_holds effectiveDivisorsOnFinsetOfDegreeFinite_holds
-~~~
+- $( b : k )$
+
+The conclusion is
+
+$$
+w . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace F \thinspace b ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_algebraMap_const_le_one_base
+    (w : HPlace k F)
+    (b : k) :
+    w.1.valuation (algebraMap k F b) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SmallDeterminant"]
+    m2["DeterminantValuation"]
+    m3["BoundsAtPlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetDeterminant.Statements](Statements.lean) · [JetDeterminant.SmallDeterminant](SmallDeterminant.lean) · [JetDeterminant.DeterminantValuation](DeterminantValuation.lean) · [JetDeterminant.BoundsAtPlace](BoundsAtPlace.lean)
 
 ## Files here
 
@@ -79,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MovingPoint | 9 | [JetDeterminant/Main](Main.lean) → [MovingPoint/FromGenericStep](../MovingPoint/FromGenericStep.lean) |
 | DivisorPullback | 3 | [JetDeterminant/DegreeZeroStatement](DegreeZeroStatement.lean) → [DivisorPullback/Degree02](../DivisorPullback/Degree02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

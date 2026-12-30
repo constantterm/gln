@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [TorsionClasses/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `valuation_constant_eq_one₅`
 
-~~~lean
-theorem torsionClasses_of_weilBound (hN1 : N1) (hW1 : W1) (h1 : M1) (h2 : M2) (hCn : ModelConstantsStatement) : D2 :=
-~~~
+In this directory, [TorsionClasses.OneUnitReduction](OneUnitReduction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Generation.lean](Generation.lean#L108) at line 108
+- $( V : \mathsf{HPlace} \thinspace K \thinspace F )$
 
-~~~lean
-theorem torsionClassesCoprimeVanishing_holds (hN1 : N1) : TorsionClassesCoprimeVanishing := by
-~~~
+- $\lbrace c : K \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace F \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_constant_eq_one₅
+    (V : HPlace K F)
+    {c : K}
+    (hc : c ≠ 0) :
+    V.1.valuation (algebraMap K F c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRadiusTorsionFree"]
+    m1["OneUnitReduction"]
+    m2["DiscPointInjective"]
+    m3["Part01"]
+    m4["PowersAvoidFiniteSet"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionClasses.SmallRadiusTorsionFree](SmallRadiusTorsionFree.lean) · [TorsionClasses.OneUnitReduction](OneUnitReduction.lean) · [TorsionClasses.DiscPointInjective](DiscPointInjective.lean) · [RiemannRoch.Part01](../../Curves/RiemannRoch/Part01.lean) · [TorsionClasses.PowersAvoidFiniteSet](PowersAvoidFiniteSet.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RadiusOneClasses | 2 | [TorsionClasses/Generation](Generation.lean) → [RadiusOneClasses/ImageStatement](../RadiusOneClasses/ImageStatement.lean) |
 | Assembly | 1 | [TorsionClasses/Main](Main.lean) → [CurveModels/Part04](../../Assembly/CurveModels/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

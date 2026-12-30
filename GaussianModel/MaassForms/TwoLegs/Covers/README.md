@@ -16,17 +16,55 @@ One exit from this directory is [PlacesOverPrimes](PlacesOverPrimes.lean), impor
 
 [Covers/PlacesOverPrimes](PlacesOverPrimes.lean) → [PrimeLabels/Defs](../../../LanglandsGroup/PrimeLabels/Defs.lean) → [FormsAsCovers/Statement](../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesOverPrimes.lean](PlacesOverPrimes.lean#L192) at line 192
+## Statement of `exists_cover_ge`
 
-~~~lean
-theorem Factors.exists_selects (h : Factors D div) {Q : PrimePlace L → Prop} (q : ∀ᶠ x in likely D, Q x) : ∀ᶠ p in cofinite, ∀ 𝔭 ∈ primesAbove F p,
-~~~
+In this directory, [Covers.LargeCovers](LargeCovers.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L24) at line 24
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-structure Factors (D : PrimeDivisors L Nat.Primes) (div : Place F → L.Div) : Prop where
-~~~
+- $[ \mathsf{Countable} \thinspace \alpha ]$
+
+- $( M : \alpha \to \Sigma \thinspace Z , \mathsf{Cover} \thinspace \Theta \thinspace Z )$
+
+The conclusion is
+
+$$
+\exists N : \Sigma \thinspace Z , \mathsf{Cover} \thinspace \Theta \thinspace Z , \forall a , ( M \thinspace a ) . 2 . \mathsf{field} \le N . 2 . \mathsf{field}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cover_ge
+    {α : Type}
+    [Countable α]
+    (M : α → Σ Z, Cover Θ Z) :
+    ∃ N : Σ Z, Cover Θ Z, ∀ a, (M a).2.field ≤ N.2.field
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Covers.Defs"]
+    m1["LargeCovers"]
+    m2["Integers.Main"]
+    m3["RayClass.Defs"]
+    m4["Theta.Main"]
+    m5["LieQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.Defs](Defs.lean) · [Covers.LargeCovers](LargeCovers.lean) · [Integers.Main](../../../Foundations/Integers/Main.lean) · [RayClass.Defs](../../../RankTwo/BaseField/RayClass/Defs.lean) · [Theta.Main](../Theta/Main.lean) · [Group.LieQuotients](../../../LanglandsGroup/Group/LieQuotients.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frobenius | 3 | [Covers/Defs](Defs.lean) → [Frobenius/IdeleClassCharacters](../Frobenius/IdeleClassCharacters.lean) |
 | LanglandsGroup | 3 | [Covers/PlacesOverPrimes](PlacesOverPrimes.lean) → [PrimeLabels/Defs](../../../LanglandsGroup/PrimeLabels/Defs.lean) |
 | RankTwo | 3 | [Covers/LargeCovers](LargeCovers.lean) → [RayClass/Defs](../../../RankTwo/BaseField/RayClass/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

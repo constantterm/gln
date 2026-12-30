@@ -16,17 +16,49 @@ One exit from this directory is [Annihilation](Annihilation.lean), imported by [
 
 [HeckeOperators/Annihilation](Annihilation.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Annihilation.lean](Annihilation.lean#L10) at line 10
+## Statement of `exists_transposeInv_unipotent_eq_row`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → HeckeSumsFiniteRepresentatives → HeckeSumPairingEigenvalue → IsobaricHeckePolynomialOnePlace := by
-~~~
+In this directory, [HeckeOperators.CentralElement](CentralElement.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Commutation.lean](Commutation.lean#L27) at line 27
+- $( X : \mathsf{Blk} \thinspace ( m + 1 ) \thinspace m \to R )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → HeckePolynomialsAreTranslateSums → St_opc := by
-~~~
+Here $\mathbf{N1}$ denotes `transposeInverse`.
+
+The conclusion is
+
+$$
+\exists y : \mathsf{Fin} \thinspace m \to R , \mathbf{N1}_{3} \thinspace ( \mathsf{uni} \thinspace X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace R ) = \mathsf{row} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_transposeInv_unipotent_eq_row
+    (X : Blk (m + 1) m → R) :
+    ∃ y : Fin m → R, transposeInverse₃ (uni X : GL (Fin (m + 1)) R) = row y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowBounds"]
+    m1["CentralElement"]
+    m2["TorusReduction"]
+    m3["Closure"]
+    m4["PolynomialOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Gluing.RowBounds](../Gluing/RowBounds.lean) · [HeckeOperators.CentralElement](CentralElement.lean) · [LocalEigenvector.TorusReduction](../LocalEigenvector/TorusReduction.lean) · [Preliminaries.Closure](../Preliminaries/Closure.lean) · [HeckeOperators.PolynomialOperator](PolynomialOperator.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactTransfers | 1 | [HeckeOperators/FixedVectors](FixedVectors.lean) → [ExactTransfers/Representatives](../../ExactTransfers/Representatives.lean) |
 | UnramifiedPlaces | 1 | [HeckeOperators/LocalAdditiveCharacter](LocalAdditiveCharacter.lean) → [HeckeOperators/ShintaniRecursion](../../../../UnramifiedPlaces/Rigidity/HeckeOperators/ShintaniRecursion.lean) |
 | WhittakerGrowth | 1 | [HeckeOperators/LocalAdditiveCharacter](LocalAdditiveCharacter.lean) → [WhittakerGrowth/LocalSum](../WhittakerGrowth/LocalSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

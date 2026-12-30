@@ -16,17 +16,48 @@ One exit from this directory is [Part02](Part02.lean), imported by [Covers/Lifti
 
 [Assembly/Part02](Part02.lean) → [Lifting/Main](../../../../../PadicSection/Covers/Lifting/Main.lean) → … 4 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L25) at line 25
+## Statement of `logarithmicFormsIndependent_holds`
 
-~~~lean
-theorem a1_mem' {q : ℕ} (h : q.Prime) (o : q ≠ 2) : ¬ A1 fun p g _ _ _ _ _ _ _ => p = q → g < 2 := a1_mem reductionDivisorsAndGenus_holds h o
-~~~
+In this directory, [Assembly.Part02](Part02.lean#L24) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L24) at line 24
+Here $\mathbf{N1}$ denotes `LogarithmicFormsIndependent`.
 
-~~~lean
-theorem f1_holds : F1 := f1_of hs_holds functionFieldAuxiliaryStatement_holds nonspecialPointsExist_holds
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logarithmicFormsIndependent_holds :
+    LogarithmicFormsIndependent
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Membership"]
+    m1["Assembly.Part02"]
+    m2["FirstLemmas.Part02"]
+    m3["KummerCovering"]
+    m4["Part03"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Membership](Membership.lean) · [Assembly.Part02](Part02.lean) · [FirstLemmas.Part02](../FirstLemmas/Part02.lean) · [Coverings.KummerCovering](../Coverings/KummerCovering.lean) · [Assembly.Part03](Part03.lean) · [Lifting.Main](../../../../../PadicSection/Covers/Lifting/Main.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicSection | 4 | [Assembly/Part02](Part02.lean) → [Lifting/Main](../../../../../PadicSection/Covers/Lifting/Main.lean) |
 | Part03 | 1 | [Assembly/Part03](Part03.lean) → [Part03/Preliminaries](../../Part03/Preliminaries.lean) |
 | Part26 | 1 | [Assembly/Part02](Part02.lean) → [Part26/PreliminariesPart02](../../Part26/PreliminariesPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

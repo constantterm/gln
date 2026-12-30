@@ -16,17 +16,53 @@ One exit from this directory is [OrderMultiplicative](OrderMultiplicative.lean),
 
 [TameAffineLine/OrderMultiplicative](OrderMultiplicative.lean) → [CoversOfLine/ResidueRiemannHurwitz](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueRiemannHurwitz.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderMultiplicative.lean](OrderMultiplicative.lean#L25) at line 25
+## Statement of `ratFunc_mem_iff_natDegree_num_le_denom`
 
-~~~lean
-theorem ord_algebraMap_eq_ramificationIndex_mul (hUK : ∀ V : HPlace k K, ∃ t, IsUnif V t)
-~~~
+In this directory, [TameAffineLine.InfinitePlace](InfinitePlace.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisStatements.lean](GaloisStatements.lean#L11) at line 11
+- $( v : \mathbf{N1} \thinspace ( \mathsf{RatFunc} \thinspace F ) )$
 
-~~~lean
-def KrullClosedSubgroupSeparation : Prop :=
-~~~
+- $( \mathsf{hX} : 1 \lt v . \mathsf{valuation} \thinspace \mathsf{RatFunc} . X )$
+
+- $( f : \mathsf{RatFunc} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+f \in v \leftrightarrow f = 0 \lor f . \mathsf{num} . \mathsf{natDegree} \le f . \mathsf{denom} . \mathsf{natDegree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ratFunc_mem_iff_natDegree_num_le_denom
+    (v : ValuationSubring (RatFunc F))
+    (hX : 1 < v.valuation RatFunc.X)
+    (f : RatFunc F) :
+    f ∈ v ↔ f = 0 ∨ f.num.natDegree ≤ f.denom.natDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisStatements"]
+    m1["InfinitePlace"]
+    m2["AllPrimes"]
+    m3["OfGoodReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TameAffineLine.GaloisStatements](GaloisStatements.lean) · [TameAffineLine.InfinitePlace](InfinitePlace.lean) · [ArtinSchreier.AllPrimes](../../Families/ArtinSchreier/AllPrimes.lean) · [ArtinSchreierFamily.OfGoodReduction](../../Curves/ArtinSchreierFamily/OfGoodReduction.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 3 | [TameAffineLine/GaloisStatements](GaloisStatements.lean) → [FundamentalIdentity/Statement](../../Valuations/FundamentalIdentity/Statement.lean) |
 | KummerCharacters | 1 | [TameAffineLine/RationalPlaces](RationalPlaces.lean) → [KummerCharacters/InertiaGeneratorLemmas](../KummerCharacters/InertiaGeneratorLemmas.lean) |
 | ReciprocityLaw | 1 | [TameAffineLine/OrderMultiplicative](OrderMultiplicative.lean) → [CoversOfLine/ResidueRiemannHurwitz](../../../ReciprocityLaw/Degeneration/CoversOfLine/ResidueRiemannHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

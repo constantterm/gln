@@ -16,17 +16,42 @@ One exit from this directory is [CurveOfBase](CurveOfBase.lean), imported by [Po
 
 [Covers/CurveOfBase](CurveOfBase.lean) → [Cover/RestrictionTheorem](../Shtukas/Positivity/Cover/RestrictionTheorem.lean) → … 3 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [CurveOfBase.lean](CurveOfBase.lean#L24) at line 24
+## Statement of `le_iff_step`
 
-~~~lean
-theorem fit_curve_of_base (B : AbelianMotives.Base) : Fit B.zones B.R.curve B.E.galois := by
-~~~
+In this subtree, [Flags.Steps](Flags/Steps.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [Curve/Basic.lean](Curve/Basic.lean#L180) at line 180
+The conclusion is
 
-~~~lean
-theorem ae_unit (ne : p ≠ q) : ∀ᵐ v ∂above c q, ∀ ξ h w B, InPeriod q ξ h B → w ∈ Icc (h * Real.log q) 1 →
-~~~
+$$
+y \le z \leftrightarrow \forall t , \mathsf{step} \thinspace y \thinspace t \le \mathsf{step} \thinspace z \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff_step :
+    y ≤ z ↔ ∀ t, step y t ≤ step z t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flags"]
+    m1["Steps"]
+    m2["NeutralValueFlag"]
+    m3["Asymptotic<br/>Multiplicativity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianVarieties.Flags](../Flags.lean) · [Flags.Steps](Flags/Steps.lean) · [Scaling.NeutralValueFlag](../Shtukas/Scaling/NeutralValueFlag.lean) · [State.AsymptoticMultiplicativity](../Shtukas/State/AsymptoticMultiplicativity.lean)
 
 ## Subdirectories
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Shtukas | 18 | [Covers/CurveOfBase](CurveOfBase.lean) → [Cover/RestrictionTheorem](../Shtukas/Positivity/Cover/RestrictionTheorem.lean) |
 | Model | 4 | [Curve/CrossingSplitting](Curve/CrossingSplitting.lean) → [Tables/Local](../Model/Tables/Local.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

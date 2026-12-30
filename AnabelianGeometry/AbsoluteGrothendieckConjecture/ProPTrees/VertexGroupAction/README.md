@@ -16,17 +16,59 @@ One exit from this directory is [ConstantExponent](ConstantExponent.lean), impor
 
 [VertexGroupAction/ConstantExponent](ConstantExponent.lean) → [NodalCurves/PadicPowers](../../NodalCurves/PadicPowers.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantExponent.lean](ConstantExponent.lean#L109) at line 109
+## Statement of `mulAut_mem_iff_of_inv_mul_mem`
 
-~~~lean
-theorem edgeGroupsCyclotomicAction_holds : EdgeGroupsCyclotomicAction p := edgeGroupsCyclotomicAction_of_existsNormalisingSection p (sec_main p) (vertexCuspsPreserved_holds p)
-~~~
+In this directory, [VertexGroupAction.ConjugatorsNearOne](ConjugatorsNearOne.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatorsNearOne.lean](ConjugatorsNearOne.lean#L123) at line 123
+- $\lbrace N \thinspace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem cyclotomicActionWeightOne_holds : CyclotomicActionWeightOne₂ p := by
-~~~
+- $( \mathsf{hNV} : N \le V )$
+
+- $( T : \mathsf{MulAut} \thinspace F )$
+
+- $( h : \forall z , z^{-1} \cdot T \thinspace z \in N )$
+
+- $( u : F )$
+
+The conclusion is
+
+$$
+T \thinspace u \in V \leftrightarrow u \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mulAut_mem_iff_of_inv_mul_mem
+    {N V : Subgroup F}
+    (hNV : N ≤ V)
+    (T : MulAut F)
+    (h : ∀ z, z⁻¹ * T z ∈ N)
+    (u : F) :
+    T u ∈ V ↔ u ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProcyclic<br/>Subgroups"]
+    m1["ConjugatorsNearOne"]
+    m2["NormalisingSection"]
+    m3["Nodes"]
+    m4["InertiaReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Double.MaximalProcyclicSubgroups](../Double/MaximalProcyclicSubgroups.lean) · [VertexGroupAction.ConjugatorsNearOne](ConjugatorsNearOne.lean) · [VertexGroupAction.NormalisingSection](NormalisingSection.lean) · [VertexCurves.Nodes](../../NodalCurves/VertexCurves/Nodes.lean) · [ClosedSurfaceGroups.InertiaReduction](../../ClosedSurfaceGroups/InertiaReduction.lean)
 
 ## Files here
 
@@ -62,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [VertexGroupAction/ConstantExponent](ConstantExponent.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | NodalSurfaceGroups | 2 | [VertexGroupAction/CuspClassExponent](CuspClassExponent.lean) → [Functoriality/HomomorphismExtension](../../NodalSurfaceGroups/Functoriality/HomomorphismExtension.lean) |
 | UniformWeights | 2 | [VertexGroupAction/RetractSubgroups](RetractSubgroups.lean) → [EigenformRestriction/EigenformLift](../../UniformWeights/EigenformRestriction/EigenformLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

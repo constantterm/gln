@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Siegel/ThetaHeig
 
 [Torus/Main](Main.lean) → [ThetaHeightComparison/ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `exists_mem_of_isTransversal`
 
-~~~lean
-theorem thetaPresentationsOut_of_imageCutOut_of_coefficients (hCut : ThetaImageCutOutTwo)
-~~~
+In this directory, [Torus.ConjugatePoint](ConjugatePoint.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $\lbrace T : \mathsf{Finset} \thinspace ( \mathsf{Characteristic} \thinspace g \thinspace M ) \rbrace$
 
-~~~lean
-def ThetaImageCutOutTwo : Prop :=
-~~~
+- $( \mathsf{hT} : \mathbf{N1} \thinspace M \thinspace T )$
+
+Here $\mathbf{N1}$ denotes `IsQuarterTransversal`.
+
+The conclusion is
+
+$$
+\exists c , c \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_mem_of_isTransversal
+    {T : Finset (Characteristic g M)}
+    (hT : IsQuarterTransversal M T) :
+    ∃ c, c ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ConjugatePoint"]
+    m2["Main"]
+    m3["ProjectiveNormality"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Torus.Statement](Statement.lean) · [Torus.ConjugatePoint](ConjugatePoint.lean) · [Torus.Main](Main.lean) · [ThetaHeightComparison.ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) · [Torus.ThetaPresentations](ThetaPresentations.lean)
 
 ## Files here
 
@@ -74,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EffectiveFaltingsHeight | 1 | [Torus/Statement](Statement.lean) → [Levels/Conjugate](../EffectiveFaltingsHeight/Levels/Conjugate.lean) |
 | ZilberPink | 1 | [Torus/Main](Main.lean) → [ThetaHeightComparison/ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Parabolic/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `inE`
 
-~~~lean
-theorem main : St_rel → St_row → AllLeviEmbeddingProperties → AllWeylElementProperties → St_nn → St_act → AllParabolicSubgroupProperties := by
-~~~
+In this directory, [Parabolic.LinearCombinations](LinearCombinations.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MembershipCriterion.lean](MembershipCriterion.lean#L105) at line 105
+- $( \mathsf{hr} : \mathsf{Rel} \thinspace R \thinspace n )$
 
-~~~lean
-theorem par (hU : St_row) (hr : Rel R n) (hm : LeviEmbeddingProperties R n) (hn : UnipotentElementProperties R n d) (g : SpinorGL R n) (hg : g ∈ SpinorNormaliser R n d)
-~~~
+- $( A : \mathsf{SpinorMatrix} \thinspace R \thinspace n )$
+
+- $( \mathsf{hA} : \mathsf{InV} \thinspace d \thinspace A )$
+
+- $( \mathsf{h0} : \forall b , A \thinspace ( \mathsf{oo} \thinspace n ) \thinspace b = 0 )$
+
+The conclusion is
+
+$$
+\exists x , A = \mathsf{lc} \thinspace ( \mathsf{eM} \thinspace R ) \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inE
+    (hr : Rel R n)
+    (A : SpinorMatrix R n)
+    (hA : InV d A)
+    (h0 : ∀ b, A (oo n) b = 0) :
+    ∃ x, A = lc (eM R) x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LinearCombinations"]
+    m2["Elements"]
+    m3["Injectivity"]
+    m4["CliffordRelations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SpinorGroup.Statement](../../../SpinorGroup/Statement.lean) · [Parabolic.LinearCombinations](LinearCombinations.lean) · [Parabolic.Elements](Elements.lean) · [Parabolic.Injectivity](Injectivity.lean) · [SpinorGroup.CliffordRelations](../CliffordRelations.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Parabolic/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

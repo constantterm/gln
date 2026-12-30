@@ -16,17 +16,54 @@ One exit from this directory is [AutomorphismPowers](AutomorphismPowers.lean), i
 
 [Existence/AutomorphismPowers](AutomorphismPowers.lean) → [FrobeniusEigenvectors/FrobeniusPeriods](../../FundamentalGroups/FrobeniusEigenvectors/FrobeniusPeriods.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AutomorphismPowers.lean](AutomorphismPowers.lean#L99) at line 99
+## Statement of `pic0ClassOfDegZero_eq_zero_iff`
 
-~~~lean
-theorem piP_pow {q : ℕ} (m : FrobeniusModel q k F) (b : ℕ) (hb : 0 < b) (x : PicardZero k F) :
-~~~
+In this directory, [Existence.AutomorphismPowers](AutomorphismPowers.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MainFiniteField.lean](MainFiniteField.lean#L30) at line 30
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem eigenclassExistence_of_hypothesesFbar {q : ℕ} (h : EigenclassExistenceHypothesesFbar q) : EigenclassExistence.{0} q := by
-~~~
+- $( \mathsf{hD} : D . \mathsf{deg} = 0 )$
+
+Here $\mathbf{N1}$ denotes `Pic0ClassOfDegZero`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace D \thinspace \mathsf{hD} = 0 \leftrightarrow D \in \mathsf{Prin} \thinspace k \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pic0ClassOfDegZero_eq_zero_iff
+    (D : HDiv k F)
+    (hD : D.deg = 0) :
+    Pic0ClassOfDegZero D hD = 0 ↔ D ∈ Prin k F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphisms<br/>PreserveDegree"]
+    m1["AutomorphismPowers"]
+    m2["PlacesDegreeOne"]
+    m3["GaloisAction"]
+    m4["PlaceDifferences"]
+    m5["FrobeniusPeriods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DivisorClasses.AutomorphismsPreserveDegree](../../FinitenessOfRationalPoints/DivisorClasses/AutomorphismsPreserveDegree.lean) · [Existence.AutomorphismPowers](AutomorphismPowers.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean) · [DivisorClasses.GaloisAction](../../FinitenessOfRationalPoints/DivisorClasses/GaloisAction.lean) · [Existence.PlaceDifferences](PlaceDifferences.lean) · [FrobeniusEigenvectors.FrobeniusPeriods](../../FundamentalGroups/FrobeniusEigenvectors/FrobeniusPeriods.lean)
 
 ## Files here
 
@@ -82,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [Existence/PlaceDifferences](PlaceDifferences.lean) → [LogarithmicForms/NonspecialDivisorExistence](../../Curves/LogarithmicForms/NonspecialDivisorExistence.lean) |
 | FixedPlaces | 1 | [Existence/Statements](Statements.lean) → [FixedPlaces/Existence](../FixedPlaces/Existence.lean) |
 | FundamentalGroups | 1 | [Existence/AutomorphismPowers](AutomorphismPowers.lean) → [FrobeniusEigenvectors/FrobeniusPeriods](../../FundamentalGroups/FrobeniusEigenvectors/FrobeniusPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

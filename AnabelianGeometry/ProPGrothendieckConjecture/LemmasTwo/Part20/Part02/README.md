@@ -16,17 +16,50 @@ One exit from this directory is [Lemmas/Part05](Lemmas/Part05.lean), imported by
 
 [Lemmas/Part05](Lemmas/Part05.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas/Part05.lean](Lemmas/Part05.lean#L5) at line 5
+## Statement of `exists_openSubgroup_cutting_out`
 
-~~~lean
-theorem dp_of (dq : DPq) (dc : DPc) : SecondGraphReductionStatement := dp_join marked_level_lemma_two_holds dq dc
-~~~
+In this subtree, [Lemmas.Part13](Lemmas/Part13.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part08.lean](Lemmas/Part08.lean#L8) at line 8
+- $( D : \mathsf{Subgroup} \thinspace Q )$
 
-~~~lean
-theorem marked_level_lemma_one_holds : DPc := by
-~~~
+- $( M : \mathsf{OpenSubgroup} \thinspace D )$
+
+The conclusion is
+
+$$
+\exists U : \mathsf{OpenSubgroup} \thinspace Q , \forall z : D , z . 1 \in U \leftrightarrow z \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_openSubgroup_cutting_out
+    (D : Subgroup Q)
+    (M : OpenSubgroup D) :
+    ∃ U : OpenSubgroup Q, ∀ z : D, z.1 ∈ U ↔ z ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroup"]
+    m1["Part13"]
+    m2["Statement"]
+    m3["Part14"]
+    m4["Part15"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Statements.SurfaceGroup](../../../SurfaceGroupActions/Statements/SurfaceGroup.lean) · [Lemmas.Part13](Lemmas/Part13.lean) · [PuncturedSurfaceWeights.Statement](../../../../AbsoluteGrothendieckConjecture/PuncturedSurfaceWeights/Statement.lean) · [Lemmas.Part14](Lemmas/Part14.lean) · [Lemmas.Part15](Lemmas/Part15.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 6 | [Lemmas/Part05](Lemmas/Part05.lean) → [Nodes/Curves](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) |
 | Part01 | 2 | [Lemmas/Part34](Lemmas/Part34.lean) → [Lemmas/Part11](../Part01/Lemmas/Part11.lean) |
 | Preliminaries.lean | 1 | [Part02/Assembly](Assembly.lean) → [Part20/Preliminaries](../Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [NormUpToConstant](NormUpToConstant.lean), impor
 
 [NormMap/NormUpToConstant](NormUpToConstant.lean) → [BaseChange/Main](../../Assembly/BaseChange/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NormUpToConstant.lean](NormUpToConstant.lean#L25) at line 25
+## Statement of `placeBelow_eq_iff₂`
 
-~~~lean
-theorem normUpToConstant_of_premises : E0 → HilbertNinetyModulo → BaseChangeNormSecondClaim := by
-~~~
+In this directory, [NormMap.DivisorNorm](DivisorNorm.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L103) at line 103
+- $( \mathsf{hX} : X . \mathbf{N1} )$
 
-~~~lean
-theorem baseChangeNormThirdClaim_of_hasseNormPrinciple : E0 → N1 → BaseChangeNormThirdClaim := by
-~~~
+- $\lbrace V \thinspace x \rbrace$
+
+Here $\mathbf{N1}$ denotes `IsValidConstantExtension`.
+
+The conclusion is
+
+$$
+\mathsf{PlaceBelow}_{3} \thinspace \mathsf{hX} \thinspace V = x \leftrightarrow \mathsf{liesOverPlace}_{4} \thinspace X \thinspace x \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeBelow_eq_iff₂
+    (hX : X.IsValidConstantExtension)
+    {V x} :
+    PlaceBelow₃ hX V = x ↔ liesOverPlace₄ X x V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["DivisorNorm"]
+    m2["Basic"]
+    m3["Part02"]
+    m4["NormUpToConstant"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [NormMap.DivisorNorm](DivisorNorm.lean) · [ConstantExtension.Basic](../../Curves/ConstantExtension/Basic.lean) · [BaseChange.Part02](../../Statements/BaseChange/Part02.lean) · [NormMap.NormUpToConstant](NormUpToConstant.lean) · [NormMap.Part01](Part01.lean)
 
 ## Files here
 
@@ -65,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 12 | [NormMap/HasseNormPrinciple](HasseNormPrinciple.lean) → [BaseChange/Main](../../Assembly/BaseChange/Main.lean) |
 | Curves | 1 | [NormMap/CompanionMatrix](CompanionMatrix.lean) → [ConstantExtension/LatticeDescent](../../Curves/ConstantExtension/LatticeDescent.lean) |
 | GeometricSide | 1 | [NormMap/CompanionMatrix](CompanionMatrix.lean) → [GeometricSide/NormClassComparison](../GeometricSide/NormClassComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

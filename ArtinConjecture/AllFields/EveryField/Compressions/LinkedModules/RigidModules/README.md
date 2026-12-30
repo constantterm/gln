@@ -16,17 +16,49 @@ One exit from this directory is [Specialization](Specialization.lean), imported 
 
 [RigidModules/Specialization](Specialization.lean) → [LinkedModules/IntervalInduction](../IntervalInduction.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Specialization.lean](Specialization.lean#L97) at line 97
+## Statement of `all_mono`
 
-~~~lean
-theorem step (y : IsBase A 𝔶) (e : C.k' = 0) (b) : ∀ᶠ S in high A, ∀ (𝔞 : LevelAlphabet 𝔱 S) (ℓ 𝔰 𝔷 d), Ready 𝔱 A 𝔶 S → Ready 𝔱 A (summand 𝔶 C.c C.k) S →
-~~~
+In this directory, [RigidModules.ConeGenericPoint](ConeGenericPoint.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConeGenericPoint.lean](ConeGenericPoint.lean#L67) at line 67
+- $( z : \forall j \lt n , j \in Z \to j \in Z^{\prime} )$
 
-~~~lean
-theorem end_unique (y : IsBase A 𝔶) (e : C.k' = 0) (b) : ∀ᶠ S in high A, D.IsLevel A.set S → S.Large → IsUnobstructed₃ 𝔶 S →
-~~~
+The conclusion is
+
+$$
+( \mathsf{zer} \thinspace D \thinspace b \thinspace Z ) . \mathsf{all} \thinspace O \thinspace n \thinspace S \le ( \mathsf{zer} \thinspace D \thinspace b \thinspace Z^{\prime} ) . \mathsf{all} \thinspace O \thinspace n \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_mono
+    (z : ∀ j < n, j ∈ Z → j ∈ Z') :
+    (zer D b Z).all O n S ≤ (zer D b Z').all O n S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Small"]
+    m1["ConeGenericPoint"]
+    m2["Ends"]
+    m3["Specialization"]
+    m4["GoingDown"]
+    m5["KatzMeasure"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Purity.Small](../../../RankInduction/Purity/Small.lean) · [RigidModules.ConeGenericPoint](ConeGenericPoint.lean) · [Purity.Ends](../../../RankInduction/Purity/Ends.lean) · [RigidModules.Specialization](Specialization.lean) · [RigidFaces.GoingDown](../RigidFaces/GoingDown.lean) · [RigidFaces.KatzMeasure](../RigidFaces/KatzMeasure.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RigidFaces | 3 | [RigidModules/ConeGenericPoint](ConeGenericPoint.lean) → [RigidFaces/GoingDown](../RigidFaces/GoingDown.lean) |
 | IntervalInduction.lean | 1 | [RigidModules/Specialization](Specialization.lean) → [LinkedModules/IntervalInduction](../IntervalInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

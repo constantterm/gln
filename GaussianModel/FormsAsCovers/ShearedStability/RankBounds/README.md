@@ -16,17 +16,45 @@ One exit from this directory is [RankUpperBound](RankUpperBound.lean), imported 
 
 [RankBounds/RankUpperBound](RankUpperBound.lean) → [Descent/FunctorOnHeart](../../GenericFibre/Descent/FunctorOnHeart.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankUpperBound.lean](RankUpperBound.lean#L67) at line 67
+## Statement of `floor_lo`
 
-~~~lean
-theorem of_comp_cone {u : X ⟶ B} (h : RankLE σ (u ≫ g) a) (k : σ.mass (cone g) ≤ b) : RankLE σ u (a + b) :=
-~~~
+In this directory, [RankBounds.SubobjectBounds](SubobjectBounds.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubobjectBounds.lean](SubobjectBounds.lean#L142) at line 142
+- $( \mathsf{add} : \mathsf{TriAdditive} \thinspace \delta )$
 
-~~~lean
-theorem Steep.tilt (h : Steep σ δ β) (l : |s| ≤ β / 2) : Steep σ (fun E => δ E - s * rank σ E) (β / 2) := fun E e => by
-~~~
+The conclusion is
+
+$$
+\mathsf{Floor} \thinspace \sigma \thinspace \delta \thinspace b \thinspace ( \sigma . \mathsf{lo} \thinspace ( \pi / 2 ) \thinspace E ) \leftrightarrow \mathsf{Floor} \thinspace \sigma \thinspace \delta \thinspace b \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem floor_lo
+    (add : TriAdditive δ) :
+    Floor σ δ b (σ.lo (π / 2) E) ↔ Floor σ δ b E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deformation"]
+    m1["SubobjectBounds"]
+    m2["SlopeConstants"]
+    m3["FunctorOnHeart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ShearedStability.Deformation](../Deformation.lean) · [RankBounds.SubobjectBounds](SubobjectBounds.lean) · [RankBounds.SlopeConstants](SlopeConstants.lean) · [Descent.FunctorOnHeart](../../GenericFibre/Descent/FunctorOnHeart.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenericFibre | 2 | [RankBounds/RankUpperBound](RankUpperBound.lean) → [Descent/FunctorOnHeart](../../GenericFibre/Descent/FunctorOnHeart.lean) |
 | GoodSheaves | 1 | [RankBounds/TwistedQuotients](TwistedQuotients.lean) → [GoodSheaves/SectionSpan](../GoodSheaves/SectionSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

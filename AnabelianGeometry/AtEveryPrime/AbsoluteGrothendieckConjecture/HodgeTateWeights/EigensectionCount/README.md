@@ -16,17 +16,47 @@ One exit from this directory is [Count](Count.lean), imported by [AbsoluteGrothe
 
 [EigensectionCount/Count](Count.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Count.lean](Count.lean#L13) at line 13
+## Statement of `dec_mem_atEveryPrime`
 
-~~~lean
-theorem dec_core_atEveryPrime (hO : SenMatrixExistsAtEveryPrime p) (hP : SectionGivesEigensectionsAtEveryPrime p) (hS : KernelSolutionsBound) (hE : End_Cut_atEveryPrime p)
-~~~
+In this directory, [EigensectionCount.PointEigensections](PointEigensections.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointEigensections.lean](PointEigensections.lean#L73) at line 73
+- $( a )$
 
-~~~lean
-theorem dec_pt0_atEveryPrime (hJ : CharacterVectorIsSenEigenvectorAtEveryPrime p) : SectionGivesEigensectionsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+M . \beta \thinspace G \thinspace a \in G . \mathsf{FF}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dec_mem_atEveryPrime
+    (a) :
+    M.β G a ∈ G.FF
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedCoboundary<br/>Solution"]
+    m1["PointEigensections"]
+    m2["GaussFieldsAndJets"]
+    m3["Statement"]
+    m4["Count"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EigensectionCount.TwistedCoboundarySolution](TwistedCoboundarySolution.lean) · [EigensectionCount.PointEigensections](PointEigensections.lean) · [SenDataSplitting.GaussFieldsAndJets](../../SenDataSplitting/GaussFieldsAndJets.lean) · [HodgeTateWeights.Statement](../Statement.lean) · [EigensectionCount.Count](Count.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EigensectionCount.lean | 1 | [EigensectionCount/Count](Count.lean) → [HodgeTateWeights/EigensectionCount](../EigensectionCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

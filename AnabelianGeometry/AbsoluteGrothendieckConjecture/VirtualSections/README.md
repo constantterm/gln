@@ -16,17 +16,53 @@ One exit from this directory is [ProfiniteCharacters](ProfiniteCharacters.lean),
 
 [VirtualSections/ProfiniteCharacters](ProfiniteCharacters.lean) → [LegendreCurvesDensity/ResidueFields](../LegendreCurvesDensity/ResidueFields.lean) → … 13 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfiniteCharacters.lean](ProfiniteCharacters.lean#L92) at line 92
+## Statement of `profinite_exists_open_normal_subset`
 
-~~~lean
-theorem virtualCharacter_mul {θ η : P → ℂ} (h : VCh θ) (h' : VCh η) : VCh (θ * η) := by
-~~~
+In this directory, [VirtualSections.ProfiniteCharacters](ProfiniteCharacters.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $[ \mathsf{Pf} \thinspace P ]$
 
-~~~lean
-class Pf (P : Type) [Group P] [TopologicalSpace P] : Prop extends IsTopologicalGroup P, CompactSpace P,
-~~~
+- $\lbrace W : \mathsf{Set} \thinspace P \rbrace$
+
+- $( h : W \in \mathsf{nhds} \thinspace ( 1 : P ) )$
+
+The conclusion is
+
+$$
+\exists N : \mathsf{Subgroup} \thinspace P , N . \mathsf{Normal} \land \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace P ) \land ( N : \mathsf{Set} \thinspace P ) \subseteq W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem profinite_exists_open_normal_subset
+    [Pf P]
+    {W : Set P}
+    (h : W ∈ nhds (1 : P)) :
+    ∃ N : Subgroup P, N.Normal ∧ IsOpen (N : Set P) ∧ (N : Set P) ⊆ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ProfiniteCharacters"]
+    m2["CupProductRepresentation"]
+    m3["InducedCharacter"]
+    m4["ResidueFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VirtualSections.Defs](Defs.lean) · [VirtualSections.ProfiniteCharacters](ProfiniteCharacters.lean) · [InducedRepresentations.CupProductRepresentation](../LocalPoints/InducedRepresentations/CupProductRepresentation.lean) · [InducedRepresentations.InducedCharacter](../LocalPoints/InducedRepresentations/InducedCharacter.lean) · [LegendreCurvesDensity.ResidueFields](../LegendreCurvesDensity/ResidueFields.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LegendreCurvesDensity | 3 | [VirtualSections/ProfiniteCharacters](ProfiniteCharacters.lean) → [LegendreCurvesDensity/ResidueFields](../LegendreCurvesDensity/ResidueFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

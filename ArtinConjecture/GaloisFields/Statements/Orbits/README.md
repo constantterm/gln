@@ -16,17 +16,64 @@ One exit from this directory is [UnipotentDecomposition](UnipotentDecomposition.
 
 [Orbits/UnipotentDecomposition](UnipotentDecomposition.lean) → [UnipotentDecomposition/ConjugateFundamentalDomain](../../Adeles/UnipotentDecomposition/ConjugateFundamentalDomain.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnipotentDecomposition.lean](UnipotentDecomposition.lean#L11) at line 11
+## Statement of `act_mul'`
 
-~~~lean
-def IsUnipotentSliceElement (N r : ℕ) (y : Matrix (Fin N) (Fin N) k) : Prop :=
-~~~
+In this directory, [Orbits.NoncontributingOrbit](NoncontributingOrbit.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoncontributingOrbit.lean](NoncontributingOrbit.lean#L36) at line 36
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem act_dia_mul {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k) {N : ℕ} (t : (RamanujanSelberg.Ad k)ˣ) (X u : RamanujanSelberg.G k N) :
-~~~
+- $[ \mathsf{NumberField} \thinspace k ]$
+
+- $[ \mathsf{IsCMField} \thinspace k ]$
+
+- $( g : \mathsf{GlobalChoices} \thinspace k )$
+
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( X \thinspace a \thinspace b : \mathbf{N1} . G \thinspace k \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+g . \mathsf{act} \thinspace ( g . \mathsf{act} \thinspace X \thinspace a ) \thinspace b = g . \mathsf{act} \thinspace X \thinspace ( a \cdot b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mul'
+    {k : Fld}
+    [NumberField k]
+    [IsCMField k]
+    (g : GlobalChoices k)
+    {N : ℕ}
+    (X a b : RamanujanSelberg.G k N) :
+    g.act (g.act X a) b = g.act X (a * b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeckeOperatorsL2"]
+    m1["NoncontributingOrbit"]
+    m2["Orbits.Vanishing"]
+    m3["StabilizerUnimodular"]
+    m4["HidaFamilies.Vanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SpectralDecomposition.HeckeOperatorsL2](../SpectralDecomposition/HeckeOperatorsL2.lean) · [Orbits.NoncontributingOrbit](NoncontributingOrbit.lean) · [Orbits.Vanishing](Vanishing.lean) · [Orbits.StabilizerUnimodular](StabilizerUnimodular.lean) · [HidaFamilies.Vanishing](../../Assembly/HidaFamilies/Vanishing.lean)
 
 ## Files here
 
@@ -71,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConditionalForms | 3 | [Orbits/ConjugationMeasure](ConjugationMeasure.lean) → [ConditionalForms/Part26](../ConditionalForms/Part26.lean) |
 | Assembly | 2 | [Orbits/NoncontributingOrbit](NoncontributingOrbit.lean) → [HidaFamilies/Vanishing](../../Assembly/HidaFamilies/Vanishing.lean) |
 | MeasureTheory | 2 | [Orbits/ConjugationMeasure](ConjugationMeasure.lean) → [HaarCoordinates/DiagonalConjugation](../../MeasureTheory/HaarCoordinates/DiagonalConjugation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

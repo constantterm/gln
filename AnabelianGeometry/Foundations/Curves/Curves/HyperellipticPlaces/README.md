@@ -16,17 +16,52 @@ One exit from this directory is [Statements](Statements.lean), imported by [Fund
 
 [HyperellipticPlaces/Statements](Statements.lean) → [ConjugationAction/InvolutionOnCharacters](../../FundamentalGroups/ConjugationAction/InvolutionOnCharacters.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L13) at line 13
+## Statement of `frac`
 
-~~~lean
-def PlaceAtSomeChartPoint : Prop := ∀ (K F : Type u) [Field K] [IsAlgClosed K] [Field F] [Algebra K F] (f : K[X]) (g : ℕ)
-~~~
+In this directory, [HyperellipticPlaces.Algebraicity](Algebraicity.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstChart.lean](FirstChart.lean#L69) at line 69
+- $\lbrace s \thinspace a : F \rbrace$
 
-~~~lean
-theorem chart1 [IsAlgClosed K] {f : K[X]} (C : KCurve K F f) (V : PadicSections.B.HPlace K F)
-~~~
+- $( \mathsf{ha} : a \in \mathbf{N1} . \mathsf{adjoin} \thinspace K \thinspace ( \lbrace s \rbrace : \mathsf{Set} \thinspace F ) )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists P \thinspace R : K [ X ] , R \ne 0 \land a \cdot \mathsf{aeval} \thinspace s \thinspace R = \mathsf{aeval} \thinspace s \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frac
+    {s a : F}
+    (ha : a ∈ IntermediateField.adjoin K ({s} : Set F)) :
+    ∃ P R : K[X], R ≠ 0 ∧ a * aeval s R = aeval s P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuadraticRepresentation"]
+    m1["Algebraicity"]
+    m2["PointOfPlace"]
+    m3["Main"]
+    m4["FirstChart"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HyperellipticPlaces.QuadraticRepresentation](QuadraticRepresentation.lean) · [HyperellipticPlaces.Algebraicity](Algebraicity.lean) · [HyperellipticPlaces.PointOfPlace](PointOfPlace.lean) · [HyperellipticDivisors.Main](../HyperellipticDivisors/Main.lean) · [HyperellipticPlaces.FirstChart](FirstChart.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HyperellipticDivisors | 3 | [HyperellipticPlaces/PlaceAtPointExists](PlaceAtPointExists.lean) → [HyperellipticDivisors/Main](../HyperellipticDivisors/Main.lean) |
 | FundamentalGroups | 2 | [HyperellipticPlaces/Statements](Statements.lean) → [ConjugationAction/InvolutionOnCharacters](../../FundamentalGroups/ConjugationAction/InvolutionOnCharacters.lean) |
 | HyperellipticConstantFunctions | 2 | [HyperellipticPlaces/Statements](Statements.lean) → [HyperellipticConstantFunctions/NoPoles](../HyperellipticConstantFunctions/NoPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

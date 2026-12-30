@@ -16,17 +16,55 @@ One exit from this directory is [StandardAlgebra](StandardAlgebra.lean), importe
 
 [UnitaryGeometricSide/StandardAlgebra](StandardAlgebra.lean) → [TwistedAssembly/Main](../TwistedAssembly/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StandardAlgebra.lean](StandardAlgebra.lean#L11) at line 11
+## Statement of `out_conj`
 
-~~~lean
-theorem standardAlgebra_proper_and_finite : UnitaryBaseChange.EllipticOrbitsProperAt (A0 E n) ∧ UnitaryBaseChange.FinAt (A0 E n) :=
-~~~
+In this directory, [UnitaryGeometricSide.MinimalPolynomialFiniteness](MinimalPolynomialFiniteness.lean#L1121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedOrbitalIntegrals.lean](TwistedOrbitalIntegrals.lean#L513) at line 513
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem geo : Geo := by
-~~~
+- $[ \mathsf{Group} \thinspace X ]$
+
+- $( b : X )$
+
+The conclusion is
+
+$$
+\exists c , ( \mathsf{ConjClasses} . \mathsf{mk} \thinspace b ) . \mathsf{out} = c^{-1} \cdot b \cdot c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem out_conj
+    {X : Type}
+    [Group X]
+    (b : X) :
+    ∃ c, (ConjClasses.mk b).out = c⁻¹ * b * c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanCharacter"]
+    m1["MinimalPolynomial<br/>Finiteness"]
+    m2["CharacteristicPolynomial"]
+    m3["Defs"]
+    m4["TwistedOrbitalIntegrals"]
+    m5["TwistedUnfolding"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryGeometricSide.ArchimedeanCharacter](ArchimedeanCharacter.lean) · [UnitaryGeometricSide.MinimalPolynomialFiniteness](MinimalPolynomialFiniteness.lean) · [UnitaryGeometricSide.CharacteristicPolynomial](CharacteristicPolynomial.lean) · [EulerPoincareKernels.Defs](../../RealGroups/EulerPoincareKernels/Defs.lean) · [UnitaryGeometricSide.TwistedOrbitalIntegrals](TwistedOrbitalIntegrals.lean) · [UnitaryGeometricSide.TwistedUnfolding](TwistedUnfolding.lean)
 
 ## Files here
 
@@ -67,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitarySpectralSide | 3 | [UnitaryGeometricSide/MinimalPolynomialFiniteness](MinimalPolynomialFiniteness.lean) → [UnitarySpectralSide/InvariantDistribution](../UnitarySpectralSide/InvariantDistribution.lean) |
 | UnitaryTori | 3 | [UnitaryGeometricSide/CharacteristicPolynomial](CharacteristicPolynomial.lean) → [UnitaryTori/FinitelyManyPolynomials](../UnitaryTori/FinitelyManyPolynomials.lean) |
 | ConjugationProperness | 2 | [UnitaryGeometricSide/CharacteristicPolynomial](CharacteristicPolynomial.lean) → [ConjugationProperness/DefiniteCase](../ConjugationProperness/DefiniteCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

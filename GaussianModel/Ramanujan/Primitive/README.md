@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/GramIn
 
 [Primitive/Main](Main.lean) → [GramIntersectionMatrix/Main](../GramIntersectionMatrix/Main.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L204) at line 204
+## Statement of `dual_mem_down`
 
-~~~lean
-theorem primitive (pos : 0 < 𝔖.m) {α : Fin (𝔖.m + 1) → ℂ} {f : Lat 𝔖.F.O 𝔖.F.K (𝔖.m + 1) → M} (eigen : Lat.IsEigen α f)
-~~~
+In this directory, [Primitive.DualLattice](DualLattice.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitSums.lean](OrbitSums.lean#L65) at line 65
+- $\lbrace j : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sum_eq (h : IsReps Γ P R) (h' : IsReps Γ P R') (F : X → M) (hF : ∀ (γ : Γ) x, P x → F (γ • x) = F x) :
-~~~
+The conclusion is
+
+$$
+B . \mathsf{dual} \in \mathsf{down} \thinspace j \thinspace A . \mathsf{dual} \leftrightarrow B \in \mathsf{up} \thinspace j \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dual_mem_down
+    {j : ℕ} :
+    B.dual ∈ down j A.dual ↔ B ∈ up j A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hecke"]
+    m1["DualLattice"]
+    m2["TamagawaSeries"]
+    m3["LatticeMobiusInversion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Primitive.Hecke](Hecke.lean) · [Primitive.DualLattice](DualLattice.lean) · [Primitive.TamagawaSeries](TamagawaSeries.lean) · [FundamentalLemma.LatticeMobiusInversion](../BaseChange/FundamentalLemma/LatticeMobiusInversion.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 2 | [Primitive/CyclicLatticeQuotients](CyclicLatticeQuotients.lean) → [FundamentalLemma/LatticeMobiusInversion](../BaseChange/FundamentalLemma/LatticeMobiusInversion.lean) |
 | FormsAsCovers | 1 | [Primitive/TamagawaSeries](TamagawaSeries.lean) → [CrossingNumbers/VonMangoldtPowerSums](../../FormsAsCovers/SheafTests/CrossingNumbers/VonMangoldtPowerSums.lean) |
 | Lattice | 1 | [Primitive/ResidueLattices](ResidueLattices.lean) → [Lattice/UnramifiedExtension](../Lattice/UnramifiedExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

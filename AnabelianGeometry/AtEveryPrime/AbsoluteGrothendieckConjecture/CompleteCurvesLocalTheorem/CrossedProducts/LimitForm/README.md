@@ -16,17 +16,49 @@ One exit from this directory is [ApproximantHyperplanes](ApproximantHyperplanes.
 
 [LimitForm/ApproximantHyperplanes](ApproximantHyperplanes.lean) → [Tower/Main](../Tower/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ApproximantHyperplanes.lean](ApproximantHyperplanes.lean#L281) at line 281
+## Statement of `crossedTowerClassLimits_map_iff_atEveryPrime`
 
-~~~lean
-theorem limitPointProperties_of_hypotheses_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : AncestorLimitsBaseLeve…
-~~~
+In this directory, [LimitForm.ConjugatePoints](ConjugatePoints.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L295) at line 295
+- $( x : z . G . \mathsf{CC} )$
 
-~~~lean
-theorem conjugate_mem_limitPoints₂_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+The conclusion is
+
+$$
+\mathsf{z1} . \mathsf{Cl} \thinspace ( t . \mathsf{map} \thinspace x ) \leftrightarrow z . \mathsf{Cl} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem crossedTowerClassLimits_map_iff_atEveryPrime
+    (x : z.G.CC) :
+    z1.Cl (t.map x) ↔ z.Cl x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DetectingSubgroup"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.CrossedProducts.LimitForm.ConjugatePoints"]
+    m2["UltrafilterLimits"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.CrossedProducts.LimitForm.ConjugatePoints"]
+    m4["Existence"]
+    m5["NoBasePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean) · [LimitForm.ConjugatePoints](ConjugatePoints.lean) · [TowerClasses.UltrafilterLimits](../TowerClasses/UltrafilterLimits.lean) · [LimitForm.ConjugatePoints](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/CrossedProducts/LimitForm/ConjugatePoints.lean) · [LimitForm.Existence](Existence.lean) · [LimitForm.NoBasePoints](NoBasePoints.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 2 | [LimitForm/ApproximantHyperplanes](ApproximantHyperplanes.lean) → [Tower/Main](../Tower/Main.lean) |
 | HomologyCharacter | 1 | [LimitForm/ConjugatePoints](ConjugatePoints.lean) → [LimitForm/ConjugatePoints](../../../HomologyCharacter/ClosedSurfaceGroups/LimitForm/ConjugatePoints.lean) |
 | TowerClasses | 1 | [LimitForm/ConjugatePoints](ConjugatePoints.lean) → [TowerClasses/TransportChains](../TowerClasses/TransportChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

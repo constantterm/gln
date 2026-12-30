@@ -16,17 +16,49 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Curv
 
 [OuterActions/Finiteness](Finiteness.lean) → [Shafarevich/Statement](../../Curves/Shafarevich/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L19) at line 19
+## Statement of `rho_one_iff`
 
-~~~lean
-def IsContinuousOuterAutGroup (l : ℕ) (ev : A →* MulAut F) (pr : A →* O) : Prop :=
-~~~
+In a related module on the import path, [GenusOneFiniteness.OpenSubgroupGalois](../GenusOneFiniteness/OpenSubgroupGalois.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L9) at line 9
+- $( x : H . \mathsf{comap} \thinspace \pi )$
 
-~~~lean
-def IsSmallForBoundedIndex {G : Type} [Group G] [TopologicalSpace G] (In : Set G) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace H \thinspace \mathsf{hO} \thinspace j \thinspace \pi \thinspace x = 1 \leftrightarrow \pi \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_one_iff
+    (x : H.comap π) :
+    rho H hO j π x = 1 ↔ π x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatchingDefs"]
+    m1["OpenSubgroupGalois"]
+    m2["Finiteness"]
+    m3["TraceFormula"]
+    m4["BoundedFunctionsLattice"]
+    m5["ProPPresentation"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[GenusOneFiniteness.MatchingDefs](../GenusOneFiniteness/MatchingDefs.lean) · [GenusOneFiniteness.OpenSubgroupGalois](../GenusOneFiniteness/OpenSubgroupGalois.lean) · [OuterActions.Finiteness](Finiteness.lean) · [FrobeniusCocycles.TraceFormula](../FrobeniusCocycles/TraceFormula.lean) · [TorsionCharacterFunctions.BoundedFunctionsLattice](../../Analysis/TorsionCharacterFunctions/BoundedFunctionsLattice.lean) · [FilteredGroupCocycles.ProPPresentation](../../FilteredGroupCocycles/ProPPresentation.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SurfaceGroupRigidity | 4 | [OuterActions/Rigidity](Rigidity.lean) → [SurfaceGroupRigidity/NonInnerCorner](../SurfaceGroupRigidity/NonInnerCorner.lean) |
 | Curves | 2 | [OuterActions/Finiteness](Finiteness.lean) → [Shafarevich/Statement](../../Curves/Shafarevich/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

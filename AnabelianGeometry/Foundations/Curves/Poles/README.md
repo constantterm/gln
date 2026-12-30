@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Ultrapr
 
 [Poles/Main](Main.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `poleDiv_apply₂`
 
-~~~lean
-theorem function_field_place_pole_facts (g : ℤ) : HypPlaces g ∧ HypOnePole g ∧ HypPoleBound g ∧ HypPoleCount g ∧
-~~~
+In this directory, [Poles.PoleCount](PoleCount.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L56) at line 56
+- $( E : \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem onePole_hypothesis_holds (g : ℤ) : HypOnePole g := by
-~~~
+- $( V : \mathsf{HPlace} \thinspace K \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{poleDiv} \thinspace E \thinspace V = \mathsf{max} \thinspace 0 \thinspace ( - ( E \thinspace V ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem poleDiv_apply₂
+    (E : HDiv K F)
+    (V : HPlace K F) :
+    poleDiv E V = max 0 (-(E V))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["PoleCount"]
+    m2["PoleDivisorDegree"]
+    m3["RiemannRochSpaces"]
+    m4["Part01"]
+    m5["Combination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [Poles.PoleCount](PoleCount.lean) · [FunctionDegree.PoleDivisorDegree](../FunctionDegree/PoleDivisorDegree.lean) · [KernelOfReduction.RiemannRochSpaces](../../CurvesGoodReduction/KernelOfReduction/RiemannRochSpaces.lean) · [Poles.Part01](Part01.lean) · [Poles.Combination](Combination.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [Poles/Main](Main.lean) → [Ultralimit/Places](../../FieldTheory/Ultralimit/Places.lean) |
 | FunctionsOfBoundedDegree | 1 | [Poles/Part02](Part02.lean) → [FunctionsOfBoundedDegree/GenusZero](../FunctionsOfBoundedDegree/GenusZero.lean) |
 | PointsOverFiniteFields | 1 | [Poles/Part01](Part01.lean) → [PointsOverFiniteFields/FinitePoles](../PointsOverFiniteFields/FinitePoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [MostPlaces](MostPlaces.lean), imported by [Asse
 
 [IntegralForm/MostPlaces](MostPlaces.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MostPlaces.lean](MostPlaces.lean#L121) at line 121
+## Statement of `van_iff`
 
-~~~lean
-theorem _root_.TranscendenceDegreeOne.E.integral_form_at_most_places_of (hO : JetsAtNodesStatement) (hB : NodeBranchesStatement) : BranchTransferSecondStatement := fun k A dg 𝒮 𝒮₁ => ((hO k A dg 𝒮 𝒮₁).a…
-~~~
+In this directory, [IntegralForm.IdempotentsOverSeries](IdempotentsOverSeries.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformChart.lean](UniformChart.lean#L122) at line 122
+- $\lbrace F : \mathsf{PS} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem uniform_branch_chart_of (G : NodeJetsMainStatement) : BranchChartStatement := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ c _ _ _ _ _ _ _ _ _ _ _ _ _ => CF.clozel_harris_taylor G c.b…
-~~~
+Here $\mathbf{N1}$ denotes `TruncationIdeal`.
+
+The conclusion is
+
+$$
+\mathsf{Van} \thinspace M \thinspace F \leftrightarrow F \in \mathbf{N1}_{4} \thinspace n \thinspace M \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem van_iff
+    {F : PS n R} :
+    Van M F ↔ F ∈ TruncationIdeal₄ n M R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HurwitzSeries"]
+    m1["IdempotentsOverSeries"]
+    m2["AdaptedBasis"]
+    m3["Existence"]
+    m4["BranchJets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[NodeJets.HurwitzSeries](../../FormalGeometry/NodeJets/HurwitzSeries.lean) · [IntegralForm.IdempotentsOverSeries](IdempotentsOverSeries.lean) · [IntegralForm.AdaptedBasis](AdaptedBasis.lean) · [IntegralForm.Existence](Existence.lean) · [BranchTransfer.BranchJets](../BranchTransfer/BranchJets.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [IntegralForm/MostPlaces](MostPlaces.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

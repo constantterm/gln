@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LeafConnection/A
 
 [GridBound/Main](Main.lean) → [AlmostInvariantOrder/Main](../AlmostInvariantOrder/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `r2_last_atEveryPrime`
 
-~~~lean
-theorem r2_last_atEveryPrime (hPr : LogarithmicDerivativeProjectionBoundAtEveryPrime p) (hTP : ConstantIndependentOfOpenSubgroupAtEveryPrime p) : AlmostInvariantLowLevelBoundAtEveryPrime p := by
-~~~
+In this directory, [GridBound.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hPr} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hTP} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `LogarithmicDerivativeProjectionBoundAtEveryPrime`, $\mathbf{N2}$ denotes `ConstantIndependentOfOpenSubgroupAtEveryPrime`, $\mathbf{N3}$ denotes `AlmostInvariantLowLevelBoundAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r2_last_atEveryPrime
+    (hPr : LogarithmicDerivativeProjectionBoundAtEveryPrime p)
+    (hTP : ConstantIndependentOfOpenSubgroupAtEveryPrime p) :
+    AlmostInvariantLowLevelBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.GridBound.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.LeafConnection.GridBound.Main"]
+    m2["AlmostInvariant<br/>Statements"]
+    m3["Statement"]
+    m4["AlmostInvariant<br/>Order.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GridBound.Main](../../../../AbsoluteGrothendieckConjecture/LeafConnection/GridBound/Main.lean) · [GridBound.Main](Main.lean) · [LeafConnection.AlmostInvariantStatements](../AlmostInvariantStatements.lean) · [AlmostInvariantOrder.Statement](../AlmostInvariantOrder/Statement.lean) · [AlmostInvariantOrder.Main](../AlmostInvariantOrder/Main.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlmostInvariantOrder | 1 | [GridBound/Main](Main.lean) → [AlmostInvariantOrder/Main](../AlmostInvariantOrder/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

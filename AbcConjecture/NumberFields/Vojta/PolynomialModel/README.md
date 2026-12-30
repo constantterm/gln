@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Effect
 
 [PolynomialModel/Statement](Statement.lean) → [GenericPoint/Statement](../Effective/GenericPoint/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L102) at line 102
+## Statement of `clears_C`
 
-~~~lean
-theorem fieldFrameBoundOfModelBound_of (finite : FiniteOverBasis) (generator : MonicGenerator) (free : FreeCoordinates)
-~~~
+In this directory, [PolynomialModel.CoverSpecialisation](CoverSpecialisation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverSpecialisation.lean](CoverSpecialisation.lean#L65) at line 65
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem coverSpecialises : CoverSpecialises := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Clears} \thinspace \mathsf{dl} \thinspace \mathsf{el} \thinspace ( C \thinspace n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem clears_C
+    (n : ℤ) :
+    Clears dl el (C n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Polynomial<br/>Model.Statement"]
+    m1["CoverSpecialisation"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["GenericPoint.Statement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PolynomialModel.Statement](Statement.lean) · [PolynomialModel.CoverSpecialisation](CoverSpecialisation.lean) · [RelativeDiscriminant.Assembly](../../RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](../../RelativeDiscriminant/Main.lean) · [GenericPoint.Statement](../Effective/GenericPoint/Statement.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeFreeVojta | 1 | [PolynomialModel/Statement](Statement.lean) → [DegreeFreeVojta/Sections](../../DegreeFreeVojta/Sections.lean) |
 | Effective | 1 | [PolynomialModel/Statement](Statement.lean) → [GenericPoint/Statement](../Effective/GenericPoint/Statement.lean) |
 | TripleExponential | 1 | [PolynomialModel/Statement](Statement.lean) → [TripleExponential/Fibre](../TripleExponential/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

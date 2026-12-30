@@ -16,17 +16,53 @@ One exit from this directory is [Concatenation](Concatenation.lean), imported by
 
 [LocalPath/Concatenation](Concatenation.lean) → [Families/Main](../../../../AllFieldsProofs/DeformationComponents/Families/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Concatenation.lean](Concatenation.lean#L64) at line 64
+## Statement of `Right.gl`
 
-~~~lean
-theorem cor_of (hg : ST.cor_good (p := p)) (hc : ST.cor_control (p := p)) (h5 : ST.lemma5b (p := p)) (hp : ST.prodFam (p := p)) :
-~~~
+In this directory, [LocalPath.FixedSmithForm](FixedSmithForm.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolvableFamily.lean](SolvableFamily.lean#L11) at line 11
+- $\lbrace M \thinspace Q : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \rbrace$
 
-~~~lean
-theorem ptDatFam (B : Base p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : OE E) (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E)
-~~~
+- $\lbrace v \rbrace$
+
+- $( h : \mathsf{Right} \thinspace M \thinspace v \thinspace Q )$
+
+The conclusion is
+
+$$
+\exists H \thinspace H^{\prime} : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R , M = H . \mathsf{val} \cdot \mathsf{diagonal} \thinspace v \cdot H^{\prime} . \mathsf{val} \land H^{\prime} . \mathsf{val} = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Right.gl
+    {M Q : Matrix (Fin n) (Fin n) R}
+    {v}
+    (h : Right M v Q) :
+    ∃ H H' : GL (Fin n) R, M = H.val * diagonal v * H'.val ∧ H'.val = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DworkArgument"]
+    m1["FixedSmithForm"]
+    m2["SmithForm"]
+    m3["SolvableFamily"]
+    m4["Main02"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PotentialDiagonalisability.DworkArgument](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/DworkArgument.lean) · [LocalPath.FixedSmithForm](FixedSmithForm.lean) · [LocalPath.SmithForm](SmithForm.lean) · [LocalPath.SolvableFamily](SolvableFamily.lean) · [PotentialDiagonalisability.Main02](../../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [LocalPath/Concatenation](Concatenation.lean) → [Corollary/Main](../../../../AllFieldsProofs/DeformationComponents/Corollary/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

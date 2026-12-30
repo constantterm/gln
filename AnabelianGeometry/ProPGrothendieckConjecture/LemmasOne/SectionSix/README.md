@@ -16,17 +16,49 @@ One exit from this directory is [Part05](Part05.lean), imported by [LemmasOne/Se
 
 [SectionSix/Part05](Part05.lean) → [SectionNine/Part07](../SectionNine/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L54) at line 54
+## Statement of `projection_log_eq_log`
 
-~~~lean
-theorem r_sep (nl : TorsionRankAndQuaternionAction) (up : PullbacksCommuteWithFrobenius) (p0 : P0) (bl : ∃ n u u' N, IsRationalDualBasisFamily (n := n) M k τ a u u' N) {j₀} (h : j₀ ∈ InducedHomLattice X…
-~~~
+In this directory, [SectionSix.Part05](Part05.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L29) at line 29
+- $( z )$
 
-~~~lean
-theorem r2_of (bf : ObstructionBilinear) (nl : TorsionRankAndQuaternionAction) (up : PullbacksCommuteWithFrobenius) (p0 : P0) : R2 := by
-~~~
+The conclusion is
+
+$$
+S . C . h \thinspace ( \mathsf{lg0} \thinspace S \thinspace z ) = \mathsf{lg0} \thinspace S \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projection_log_eq_log
+    (z) :
+    S.C.h (lg0 S z) = lg0 S z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part05"]
+    m2["Lemmas"]
+    m3["Part03"]
+    m4["Part01"]
+    m5["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionSix.Part04](Part04.lean) · [SectionSix.Part05](Part05.lean) · [CyclotomicCharacter.Lemmas](../../AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) · [SectionOne.Part03](../SectionOne/Part03.lean) · [SectionSix.Part01](Part01.lean) · [SectionNine.Part07](../SectionNine/Part07.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SectionNine | 2 | [SectionSix/Part05](Part05.lean) → [SectionNine/Part07](../SectionNine/Part07.lean) |
 | SectionFour | 1 | [SectionSix/Part05](Part05.lean) → [SectionFour/Part02](../SectionFour/Part02.lean) |
 | SectionTwo | 1 | [SectionSix/Part01](Part01.lean) → [SectionTwo/Part04](../SectionTwo/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

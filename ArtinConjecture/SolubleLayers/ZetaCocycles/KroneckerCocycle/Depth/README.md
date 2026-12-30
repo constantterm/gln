@@ -16,17 +16,47 @@ One exit from this directory is [TorsionLineBundles](TorsionLineBundles.lean), i
 
 [Depth/TorsionLineBundles](TorsionLineBundles.lean) → [KroneckerCocycle/Acyclic](../Acyclic.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorsionLineBundles.lean](TorsionLineBundles.lean#L251) at line 251
+## Statement of `loc_mono`
 
-~~~lean
-theorem exactAt_chart (hL : X.IsLevel L) (c₀ : Chart X.ι L) (c : I → Chart X.ι L) (s : Finset (n → k))
-~~~
+In this directory, [Depth.CechExactness](CechExactness.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AffineAcyclicity.lean](AffineAcyclicity.lean#L121) at line 121
+- $( h : s \subseteq t )$
 
-~~~lean
-theorem exactAt_aff {U₀} {U : I → Set (J → ℂ)} (h₀ : IsAff L U₀) (h : ∀ i, IsAff L (U i)) (s : Finset (J → ℂ))
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{loc} \thinspace f \thinspace S \thinspace s \to v \in \mathsf{loc} \thinspace f \thinspace S \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem loc_mono
+    (h : s ⊆ t) :
+    v ∈ loc f S s → v ∈ loc f S t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coboundary"]
+    m1["CechExactness"]
+    m2["RegularSequences"]
+    m3["Tits"]
+    m4["AffineAcyclicity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KroneckerCocycle.Coboundary](../Coboundary.lean) · [Depth.CechExactness](CechExactness.lean) · [Depth.RegularSequences](RegularSequences.lean) · [CompactSupportClasses.Tits](../../../AutomorphicForms/CompactSupportClasses/Tits.lean) · [Depth.AffineAcyclicity](AffineAcyclicity.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Acyclic.lean | 1 | [Depth/TorsionLineBundles](TorsionLineBundles.lean) → [KroneckerCocycle/Acyclic](../Acyclic.lean) |
 | ResidueDiscCovers | 1 | [Depth/TorsionLineBundles](TorsionLineBundles.lean) → [Uniformisation/Eigenfunctions](../ResidueDiscCovers/Uniformisation/Eigenfunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

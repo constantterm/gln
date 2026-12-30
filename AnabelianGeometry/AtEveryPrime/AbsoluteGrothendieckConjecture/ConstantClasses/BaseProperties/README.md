@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [BaseProperties/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `latticeAction_eq_one_of_mem_delta₂_atEveryPrime`
 
-~~~lean
-theorem baseProperties_of_tateBound_atEveryPrime (p : ℕ) [Fact p.Prime] : Axg_Cut → TateBoundNoTwistedInvariants₃AtEveryPrime p → ConstantClassBasePropertiesAtEveryPrime p := by
-~~~
+In this directory, [BaseProperties.Main](Main.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFormNorms.lean](LinearFormNorms.lean#L62) at line 62
+- $\lbrace \sigma : s . \Gamma \rbrace$
 
-~~~lean
-theorem eq_zero_of_beta_eq_zero₃_atEveryPrime (a : M.B) (ha : s.β a = 0) : a = 0 := by
-~~~
+- $( h \sigma : \sigma \in s . S . \mathsf{De} )$
+
+The conclusion is
+
+$$
+s . \mathsf{actB} \thinspace \sigma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeAction_eq_one_of_mem_delta₂_atEveryPrime
+    {σ : s.Γ}
+    (hσ : σ ∈ s.S.De) :
+    s.actB σ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFormNorms"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BaseProperties.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.BaseProperties.Main"]
+    m3["BasisMultiplicities<br/>Action"]
+    m4["NoPersistentClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseProperties.LinearFormNorms](LinearFormNorms.lean) · [BaseProperties.Main](Main.lean) · [BaseProperties.Main](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/BaseProperties/Main.lean) · [EigensectionClasses.BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [BaseProperties/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

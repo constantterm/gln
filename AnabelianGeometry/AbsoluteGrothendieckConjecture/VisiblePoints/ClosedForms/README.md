@@ -16,17 +16,52 @@ One exit from this directory is [EndomorphismKillingEta](EndomorphismKillingEta.
 
 [ClosedForms/EndomorphismKillingEta](EndomorphismKillingEta.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EndomorphismKillingEta.lean](EndomorphismKillingEta.lean#L29) at line 29
+## Statement of `subfield_derivation_div`
 
-~~~lean
-theorem commutingEndomorphismReduction_holds (p : ℕ) [Fact p.Prime] : CommutingEndomorphismReduction p := by
-~~~
+In this directory, [ClosedForms.SubfieldDerivations](SubfieldDerivations.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaClosed.lean](EtaClosed.lean#L80) at line 80
+- $( w \thinspace e : \mathsf{CC} )$
 
-~~~lean
-theorem closedFormSeparationReduction_holds (p : ℕ) [Fact p.Prime] : ClosedFormSeparationReduction p := fun hEx hH hC _ _ z =>
-~~~
+- $( \mathsf{hw} : w \in L )$
+
+- $( \mathsf{he} : e \in L )$
+
+- $( \mathsf{e0} : e \ne 0 )$
+
+The conclusion is
+
+$$
+d \thinspace ( w / e ) = ( d \thinspace w - w / e \cdot d \thinspace e ) / e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subfield_derivation_div
+    (w e : CC)
+    (hw : w ∈ L)
+    (he : e ∈ L)
+    (e0 : e ≠ 0) :
+    d (w / e) = (d w - w / e * d e) / e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubfieldDerivations"]
+    m1["IsometryFixesPoint"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ClosedForms.SubfieldDerivations](SubfieldDerivations.lean) · [ClosedForms.IsometryFixesPoint](IsometryFixesPoint.lean) · [VisiblePoints.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 4 | [ClosedForms/EndomorphismKillingEta](EndomorphismKillingEta.lean) → [ClosedForms/EndomorphismKillingEta](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/ClosedForms/EndomorphismKillingEta.lean) |
 | Main.lean | 2 | [ClosedForms/EtaClosed](EtaClosed.lean) → [VisiblePoints/Main](../Main.lean) |
 | StepsAndIndependence.lean | 1 | [ClosedForms/EndomorphismKillingEta](EndomorphismKillingEta.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

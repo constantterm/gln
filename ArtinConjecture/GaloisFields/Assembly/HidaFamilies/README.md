@@ -16,17 +16,48 @@ One exit from this directory is [HypothesisFreePart](HypothesisFreePart.lean), i
 
 [HidaFamilies/HypothesisFreePart](HypothesisFreePart.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HypothesisFreePart.lean](HypothesisFreePart.lean#L139) at line 139
+## Statement of `axisWeightMapOfAutomorphicInputs_holds`
 
-~~~lean
-theorem basicConclusionOfAutomorphicInputs_holds : BasicConclusionOfAutomorphicInputs := by
-~~~
+In this directory, [HidaFamilies.HypothesisFreePart](HypothesisFreePart.lean#L123) gives the following theorem. Section variables and instances remain in scope.
 
-From [SecondHypothesesPart01.lean](SecondHypothesesPart01.lean#L16) at line 16
+Here $\mathbf{N1}$ denotes `AxisWeightMapOfAutomorphicInputs`.
 
-~~~lean
-theorem c_120_holds : ArtinGalois.Fam.SecondHypotheses.C_120 := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem axisWeightMapOfAutomorphicInputs_holds :
+    AxisWeightMapOfAutomorphicInputs
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HypothesisFreeStatement"]
+    m1["HypothesisFreePart"]
+    m2["SphericalCuspidal"]
+    m3["SphericalVector"]
+    m4["FromHypotheses"]
+    m5["Families"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HidaFamilies.HypothesisFreeStatement](HypothesisFreeStatement.lean) · [HidaFamilies.HypothesisFreePart](HypothesisFreePart.lean) · [CuspFormSpan.SphericalCuspidal](../../AutomorphicForms/CuspFormSpan/SphericalCuspidal.lean) · [CuspFormSpan.SphericalVector](../../AutomorphicForms/CuspFormSpan/SphericalVector.lean) · [HidaFamilies.FromHypotheses](FromHypotheses.lean) · [Assembly.Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean)
 
 ## Files here
 
@@ -77,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 27 | [HidaFamilies/FirstConclusionLocal](FirstConclusionLocal.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

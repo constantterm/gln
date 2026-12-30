@@ -16,17 +16,48 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Ordi
 
 [Automorphisms/Finiteness](Finiteness.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L10) at line 10
+## Statement of `divisor_deg_single_eq_mul`
 
-~~~lean
-theorem finite_aut_of_torsion_places_algebraic (q : ℕ) (hB : CurveBasicProperties.{0}) (hRR : RiemannRochAlgClosed.{0}) (hT : DegreeZeroDivisorTorsion.{0} q)
-~~~
+In this directory, [Automorphisms.InvariantPlaceSet](InvariantPlaceSet.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalClassInvariant.lean](CanonicalClassInvariant.lean#L72) at line 72
+- $( P : \mathsf{HPlace} \thinspace k \thinspace F )$
 
-~~~lean
-theorem autInvariantCanonicalClass_of_riemannRoch (hB : CurveBasicProperties.{u}) (hRR : RiemannRochAlgClosed.{u}) : AutInvariantCanonicalClass.{u} := by
-~~~
+- $( n : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace P \thinspace n ) = n \cdot P . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_single_eq_mul
+    (P : HPlace k F)
+    (n : ℤ) :
+    HDiv.deg (Finsupp.single P n) = n * P.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantPlace<br/>SetStatements"]
+    m1["InvariantPlaceSet"]
+    m2["InvariantPlace<br/>SetFiniteField"]
+    m3["FixedPlacesBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Automorphisms.InvariantPlaceSetStatements](InvariantPlaceSetStatements.lean) · [Automorphisms.InvariantPlaceSet](InvariantPlaceSet.lean) · [Automorphisms.InvariantPlaceSetFiniteField](InvariantPlaceSetFiniteField.lean) · [Automorphisms.FixedPlacesBound](FixedPlacesBound.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceLemmas | 2 | [Automorphisms/CanonicalClassInvariant](CanonicalClassInvariant.lean) → [TraceLemmas/TraceFirstPower](../TraceLemmas/TraceFirstPower.lean) |
 | LFunctions | 1 | [Automorphisms/CanonicalClassInvariant](CanonicalClassInvariant.lean) → [CharacterSumVanishing/PeriodicPointValues](../../LFunctions/CharacterSumVanishing/PeriodicPointValues.lean) |
 | OrdinaryCover | 1 | [Automorphisms/Finiteness](Finiteness.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

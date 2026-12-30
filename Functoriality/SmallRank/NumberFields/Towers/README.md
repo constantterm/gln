@@ -16,17 +16,49 @@ One exit from this directory is [CMFields](CMFields.lean), imported by [GaloisRe
 
 [Towers/CMFields](CMFields.lean) → [AttachedRepresentations/Main](../../GaloisRepresentations/AttachedRepresentations/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CMFields.lean](CMFields.lean#L1641) at line 1641
+## Statement of `chi_one_iff`
 
-~~~lean
-lemma ht_tile {n c e' : ℕ} (on : Odd n) (oc : Odd c) {w : Fin c → ℤ} (hw : ∀ j, w j = e' + j - hf c)
-~~~
+In this directory, [Towers.OddDegreeAbelian](OddDegreeAbelian.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticSteps.lean](QuadraticSteps.lean#L580) at line 580
+- $\lbrace g : G \rbrace$
 
-~~~lean
-theorem K.gal2 (hAt : K.At) (hUp : K.Up) (hBc : K.BaseChangeSupercuspidalSplit) (hGt : K.InertialTypeCompatibility) (hTy : K.TypeIrreducibleModEll) (hFl : K.Fl)
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace q \thinspace g = 1 \leftrightarrow g \in \mathsf{Gal} \thinspace ( \mathsf{cyc} \thinspace q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_one_iff
+    {g : G} :
+    chi q g = 1 ↔ g ∈ Gal (cyc q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cyclotomic<br/>TotallyRamified"]
+    m1["OddDegreeAbelian"]
+    m2["AbstractDatum"]
+    m3["Statement"]
+    m4["AutomorphyLifting.<br/>LiftingTheorems"]
+    m5["LiftingEveryRank.<br/>LiftingTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Towers.CyclotomicTotallyRamified](CyclotomicTotallyRamified.lean) · [Towers.OddDegreeAbelian](OddDegreeAbelian.lean) · [DefiniteUnitaryGroups.AbstractDatum](../../AutomorphicForms/DefiniteUnitaryGroups/AbstractDatum.lean) · [HarrisTrick.Statement](../../GaloisRepresentations/HarrisTrick/Statement.lean) · [AutomorphyLifting.LiftingTheorems](../../GaloisRepresentations/AutomorphyLifting/LiftingTheorems.lean) · [LiftingEveryRank.LiftingTheorems](../../GaloisRepresentations/LiftingEveryRank/LiftingTheorems.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 18 | [Towers/CMFields](CMFields.lean) → [BrauerDescent/FrobeniusData](../../AutomorphicForms/BrauerDescent/FrobeniusData.lean) |
 | EllipticCurves | 15 | [Towers/CMFields](CMFields.lean) → [LocalGlobalCompatibility/FrobeniusRoots](../../EllipticCurves/LocalGlobalCompatibility/FrobeniusRoots.lean) |
 | PadicGroups | 7 | [Towers/CMFields](CMFields.lean) → [DepthZeroTypes/ConjugateUnramifiedTwist](../../PadicGroups/DepthZeroTypes/ConjugateUnramifiedTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

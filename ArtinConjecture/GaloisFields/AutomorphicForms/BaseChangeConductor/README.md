@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Verti
 
 [BaseChangeConductor/Main](Main.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `one_le_q`
 
-~~~lean
-theorem ArtinGalois.FamilyConductorBounds.bCCondBdF_holds : ArtinGalois.FamilyConductorBounds.BCCondBdF := by
-~~~
+In this directory, [BaseChangeConductor.ConductorBound](ConductorBound.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConductorBound.lean](ConductorBound.lean#L37) at line 37
+- $( x : \mathbf{N1} . \mathsf{LF} )$
 
-~~~lean
-theorem main (hW : ArtinGalois.FamilyConductorBounds.CondWF) (hF : ArtinGalois.FamilyConductorBounds.FixCondF) : ArtinGalois.FamilyConductorBounds.BCCondBd := by
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+( 1 : \mathbb{R} ) \le x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_q
+    (x : LocalCorrespondence.LF) :
+    (1 : ℝ) ≤ x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankBound"]
+    m1["ConductorBound"]
+    m2["MemLp"]
+    m3["FamilyConductorBound"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChangeConductor.RankBound](RankBound.lean) · [BaseChangeConductor.ConductorBound](ConductorBound.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [RankinSelberg.FamilyConductorBound](../../Statements/RankinSelberg/FamilyConductorBound.lean) · [BaseChangeConductor.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [BaseChangeConductor/Main](Main.lean) → [VerticalStripBounds/FinitePlacesConclusion](../../LFunctions/VerticalStripBounds/FinitePlacesConclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

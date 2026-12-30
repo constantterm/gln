@@ -16,17 +16,45 @@ One exit from this directory is [FirstAxisModP](FirstAxisModP.lean), imported by
 
 [PowerSeries/FirstAxisModP](FirstAxisModP.lean) → [Logarithms/MatrixPowerTangent](../../VirtuallySolubleAction/Logarithms/MatrixPowerTangent.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstAxisModP.lean](FirstAxisModP.lean#L100) at line 100
+## Statement of `mu_dual₂`
 
-~~~lean
-theorem c2_holds : C2 := by
-~~~
+In this directory, [PowerSeries.EvaluationPoints](EvaluationPoints.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvaluationPoints.lean](EvaluationPoints.lean#L40) at line 40
+- $( i )$
 
-~~~lean
-theorem pt_mono {ev : MvPowerSeries I ℤ_[p] →+* ℂ_[p]} {m n : ℕ} (l : m ≤ n) (h : IsPointOfLevel₂ m ev) : IsPointOfLevel₂ n ev :=
-~~~
+The conclusion is
+
+$$
+\mathsf{mu} \thinspace a \thinspace ( \mathsf{du} \thinspace i ) = a \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mu_dual₂
+    (i) :
+    mu a (du i) = a i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["EvaluationPoints"]
+    m2["Main"]
+    m3["FirstAxisModP"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PowerSeriesLayers.Statements](../Statements.lean) · [PowerSeries.EvaluationPoints](EvaluationPoints.lean) · [FrattiniDescent.Main](../../IrreducibleLayers/FrattiniDescent/Main.lean) · [PowerSeries.FirstAxisModP](FirstAxisModP.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VirtuallySolubleAction | 1 | [PowerSeries/FirstAxisModP](FirstAxisModP.lean) → [Logarithms/MatrixPowerTangent](../../VirtuallySolubleAction/Logarithms/MatrixPowerTangent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

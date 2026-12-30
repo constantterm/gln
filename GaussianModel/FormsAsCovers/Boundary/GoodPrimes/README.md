@@ -16,17 +16,46 @@ One exit from this directory is [BoundedLatticeDuration](BoundedLatticeDuration.
 
 [GoodPrimes/BoundedLatticeDuration](BoundedLatticeDuration.lean) → [Boundary/BoundaryDecomposition](../../MainTheorem/Boundary/BoundaryDecomposition.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedLatticeDuration.lean](BoundedLatticeDuration.lean#L170) at line 170
+## Statement of `exists_gauged_majorant`
 
-~~~lean
-theorem isBase {P : Type} {c : P → Chain n} {τ : P → ℝ → ℝ} {𝒱 : PointedCone ℝ (P → ℝ)} (f : ∀ p, (c p).IsFixed) (trop : ∀ p, Tropical (c p) (τ p))
-~~~
+In this directory, [GoodPrimes.ShortestVectorDivisor](ShortestVectorDivisor.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L162) at line 162
+The conclusion is
 
-~~~lean
-theorem eventually_thick (d : ∃ H, Dominates H h) {b : ℝ} (hb : 1 < b) : ∀ᶠ T in Y.rich, ∀ {F : Type u} [AddCommGroup F] [Module ℝ F] (ν : Norms P F) e t,
-~~~
+$$
+\exists k , \exists C \gt 0 , \forall p , \mathsf{Gauged} \thinspace ( c \thinspace p ) \thinspace k \thinspace ( C \cdot \mathsf{majorant} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gauged_majorant :
+    ∃ k, ∃ C > 0, ∀ p, Gauged (c p) k (C * majorant p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ShortestVectorDivisor"]
+    m2["TailBound"]
+    m3["DivisorNorms"]
+    m4["Main"]
+    m5["BoundedHorocycles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodPrimes.Defs](Defs.lean) · [GoodPrimes.ShortestVectorDivisor](ShortestVectorDivisor.lean) · [GoodPrimes.TailBound](TailBound.lean) · [Limit.DivisorNorms](../../../AllRanks/Limit/DivisorNorms.lean) · [GoodPrimes.Main](Main.lean) · [GoodPrimes.BoundedHorocycles](BoundedHorocycles.lean)
 
 ## Files here
 
@@ -73,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalLimit | 2 | [GoodPrimes/BoundedLatticeDuration](BoundedLatticeDuration.lean) → [FormalLimit/HalvesOverlap](../FormalLimit/HalvesOverlap.lean) |
 | FinitePlaceVanishing | 1 | [GoodPrimes/FiniteTubes](FiniteTubes.lean) → [FinitePlaceVanishing/Tube](../FinitePlaceVanishing/Tube.lean) |
 | GenericSheaves | 1 | [GoodPrimes/WholeBoundary](WholeBoundary.lean) → [GenericSheaves/Defs](../GenericSheaves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

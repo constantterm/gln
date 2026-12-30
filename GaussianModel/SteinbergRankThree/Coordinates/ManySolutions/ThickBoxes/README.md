@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Coordinates/Many
 
 [ThickBoxes/Main](Main.lean) → [ManySolutions/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `house_sub`
 
-~~~lean
-theorem exists_thick (𝔇 : Deep W 𝒱 K) : ∃ (z₀ : Hs) (r : ℕ), ∀ {V : Set Addr} {𝒞 : Set G} (H : ℝ) {w : ℝ} (b : Fin 3 → D),
-~~~
+In this directory, [ThickBoxes.SmallIntegers](SmallIntegers.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegerSites.lean](IntegerSites.lean#L19) at line 19
+- $( x \thinspace y : F )$
 
-~~~lean
-theorem exists_plain (𝔇 : Deep W 𝒱 K) (f : F →+* Cl) (H : ℕ) {v : ℝ} (hv : 0 < v) : ∃ ε > 0, ∀ c > (0 : ℝ), ∀ T > 0, ∃ n : ℕ, ∀ᶠ h : ℕ in atTop,
-~~~
+The conclusion is
+
+$$
+\mathsf{house} \thinspace ( x - y ) \le \mathsf{house} \thinspace x + \mathsf{house} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem house_sub
+    (x y : F) :
+    house (x - y) ≤ house x + house y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoxRadius"]
+    m1["SmallIntegers"]
+    m2["PrimeSums"]
+    m3["IntegerSites"]
+    m4["SpecialSites"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ideles.BoxRadius](../../../../Foundations/Ideles/BoxRadius.lean) · [ThickBoxes.SmallIntegers](SmallIntegers.lean) · [Lattices.PrimeSums](../../../../RankTwo/Lattices/PrimeSums.lean) · [ThickBoxes.IntegerSites](IntegerSites.lean) · [ThickBoxes.SpecialSites](SpecialSites.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [ThickBoxes/Main](Main.lean) → [ManySolutions/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

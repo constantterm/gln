@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientSubringLemmas](CoefficientSubringLem
 
 [DiscIdempotents/CoefficientSubringLemmas](CoefficientSubringLemmas.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientSubringLemmas.lean](CoefficientSubringLemmas.lean#L80) at line 80
+## Statement of `proj_eq_zero_iff_rationalDiscIdempotent_mul`
 
-~~~lean
-theorem SyP_3e_of (h2 : SectionModuleEquations) : NonzeroKernelTransfer := by
-~~~
+In this directory, [DiscIdempotents.Projection](Projection.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientSubring.lean](CoefficientSubring.lean#L82) at line 82
+$$
+( x : \mathbf{N1}_{2} \thinspace S )
+$$
 
-~~~lean
-theorem combination_mem_seriesOverDiscSeriesRing (q : ℕ) (v : PoleGeneratorIndex S'.D q → RationalSeriesSubring₂ S) : SeriesGeneratorCombination X' W q (fun p => (v p).1) ∈ SeriesOverDiscSeriesRing W :=
-~~~
+Here $\mathbf{N1}$ denotes `RationalSeriesSubring`, $\mathbf{N2}$ denotes `RationalDiscIdempotent`.
+
+The conclusion is
+
+$$
+\pi \thinspace x = 0 \leftrightarrow \mathbf{N2} \thinspace S \thinspace j \cdot x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_eq_zero_iff_rationalDiscIdempotent_mul
+    (x : RationalSeriesSubring₂ S) :
+    π x = 0 ↔ RationalDiscIdempotent S j * x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Projection"]
+    m2["CoefficientSubring"]
+    m3["CoefficientSubringLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DiscIdempotents.Basic](Basic.lean) · [DiscIdempotents.Projection](Projection.lean) · [DiscIdempotents.CoefficientSubring](CoefficientSubring.lean) · [DiscIdempotents.CoefficientSubringLemmas](CoefficientSubringLemmas.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearSystem | 1 | [DiscIdempotents/CoefficientSubringLemmas](CoefficientSubringLemmas.lean) → [LinearSystem/Main](../LinearSystem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

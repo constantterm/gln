@@ -16,17 +16,57 @@ One exit from this directory is [CommonRecurrence](CommonRecurrence.lean), impor
 
 [Recurrences/CommonRecurrence](CommonRecurrence.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommonRecurrence.lean](CommonRecurrence.lean#L9) at line 9
+## Statement of `fourierCoefficient_zero₂`
 
-~~~lean
-theorem main : RecurrencesAndSeparation.St_rec → RecurrencesAndSeparation.St_min → RecurrencesAndSeparation.St_ext → RecurrencesAndSeparation.CommonRecurrenceRoots := by
-~~~
+In this directory, [Recurrences.Rationality](Rationality.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L10) at line 10
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_avg → AdelicAnalysis.St_psi → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_char → AdelicAnalysis.St_cusp …
-~~~
+- $( c : k )$
+
+- $( j : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{coF} \thinspace c \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fourierCoefficient_zero₂
+    [AdeleTopologyProperties k]
+    (c : k)
+    (j : ℕ) :
+    coF c (0 : G k n → ℂ) j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalRecurrence"]
+    m1["Rationality"]
+    m2["OpenStabilisers"]
+    m3["RaySeriesClosure"]
+    m4["FormsOfClass"]
+    m5["SphereVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Recurrences.MinimalRecurrence](MinimalRecurrence.lean) · [Recurrences.Rationality](Rationality.lean) · [LocalGroups.OpenStabilisers](../LocalGroups/OpenStabilisers.lean) · [TorusIntegral.RaySeriesClosure](../TorusIntegral/RaySeriesClosure.lean) · [WhittakerFunctions.FormsOfClass](../WhittakerFunctions/FormsOfClass.lean) · [ZetaIntegral.SphereVolume](../ZetaIntegral/SphereVolume.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaIntegral | 2 | [Recurrences/Existence](Existence.lean) → [ZetaIntegral/Whittaker](../ZetaIntegral/Whittaker.lean) |
 | BoundedCoefficients | 1 | [Recurrences/LinearIdentities](LinearIdentities.lean) → [BoundedCoefficients/UnitaryTwist](../../BoundedCoefficients/UnitaryTwist.lean) |
 | ClassAdmissibility | 1 | [Recurrences/Existence](Existence.lean) → [ClassAdmissibility/ClosureUnderAction](../../ClassAdmissibility/ClosureUnderAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.le
 
 [Cyclotomic/FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.lean) → [ThetaGroup/SchrodingerFrameOfRootedSymmetric](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfRootedSymmetric.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteEtaleAdjoinRoot.lean](FiniteEtaleAdjoinRoot.lean#L97) at line 97
+## Statement of `sepPair_f`
 
-~~~lean
-theorem AdjoinRoot.finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
-~~~
+In this directory, [Cyclotomic.FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.lean#L24) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneSubRootPowUnit.lean](OneSubRootPowUnit.lean#L103) at line 103
+- $( f : R [ X ] )$
 
-~~~lean
-theorem AdjoinRoot.isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
-~~~
+- $( \mathsf{hf} : f . \mathsf{Monic} )$
+
+- $( \mathsf{hsep} : f . \mathsf{Separable} )$
+
+The conclusion is
+
+$$
+( \mathsf{sepPair} \thinspace f \thinspace \mathsf{hf} \thinspace \mathsf{hsep} ) . f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sepPair_f
+    (f : R[X])
+    (hf : f.Monic)
+    (hsep : f.Separable) :
+    (sepPair f hf hsep).f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteEtaleAdjoinRoot"]
+    m2["SchrodingerFrame<br/>OfRootedSymmetric"]
+    m3["FineModuliPrimitive<br/>RootDescent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Cyclotomic.FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.lean) · [ThetaGroup.SchrodingerFrameOfRootedSymmetric](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfRootedSymmetric.lean) · [PolarisedAbelianSchemes.FineModuliPrimitiveRootDescent](../../ModuliSpaces/PolarisedAbelianSchemes/FineModuliPrimitiveRootDescent.lean)
 
 ## Files here
 
@@ -53,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [Cyclotomic/FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.lean) → [ThetaGroup/SchrodingerFrameOfRootedSymmetric](../../AbelianVarieties/ThetaGroup/SchrodingerFrameOfRootedSymmetric.lean) |
 | ModuliSpaces | 2 | [Cyclotomic/FiniteEtaleAdjoinRoot](FiniteEtaleAdjoinRoot.lean) → [PolarisedAbelianSchemes/FineModuliPrimitiveRootDescent](../../ModuliSpaces/PolarisedAbelianSchemes/FineModuliPrimitiveRootDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

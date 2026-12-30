@@ -16,17 +16,50 @@ One exit from this directory is [Iwasawa](Iwasawa.lean), imported by [Adeles/Red
 
 [GeneralLinear/Iwasawa](Iwasawa.lean) → [ReductionTheory/Part02](../../Adeles/ReductionTheory/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Iwasawa.lean](Iwasawa.lean#L137) at line 137
+## Statement of `dv`
 
-~~~lean
-theorem iwasawa_holds : IwasawaCartanDecomposition := by
-~~~
+In this directory, [GeneralLinear.Iwasawa](Iwasawa.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HoweVectors.lean](HoweVectors.lean#L66) at line 66
+- $\lbrace x \thinspace y : K \rbrace$
 
-~~~lean
-theorem howe_vectors_holds : HoweSubgroupProperties := by
-~~~
+- $( h : O . \mathsf{valuation} \thinspace x \le O . \mathsf{valuation} \thinspace y )$
+
+The conclusion is
+
+$$
+- x / y \in O \land x + y \cdot ( - x / y ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dv
+    {x y : K}
+    (h : O.valuation x ≤ O.valuation y) :
+    -x / y ∈ O ∧ x + y * (-x / y) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ElementaryMatrices"]
+    m1["Iwasawa"]
+    m2["Part02"]
+    m3["Part04"]
+    m4["ElementaryDivisors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GeneralLinear.ElementaryMatrices](ElementaryMatrices.lean) · [GeneralLinear.Iwasawa](Iwasawa.lean) · [ReductionTheory.Part02](../../Adeles/ReductionTheory/Part02.lean) · [UnramifiedCorrespondence.Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) · [AdelicFourier.ElementaryDivisors](../../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [GeneralLinear/Iwasawa](Iwasawa.lean) → [ReductionTheory/Part02](../../Adeles/ReductionTheory/Part02.lean) |
 | AutomorphicForms | 1 | [GeneralLinear/Iwasawa](Iwasawa.lean) → [CuspFormsGLn/Part02](../../AutomorphicForms/CuspFormsGLn/Part02.lean) |
 | HarmonicAnalysis | 1 | [GeneralLinear/Iwasawa](Iwasawa.lean) → [AdelicFourier/ElementaryDivisors](../../HarmonicAnalysis/AdelicFourier/ElementaryDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

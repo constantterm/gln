@@ -16,17 +16,51 @@ One exit from this directory is [IsogenyOnPoints](IsogenyOnPoints.lean), importe
 
 [HeckeMaps/IsogenyOnPoints](IsogenyOnPoints.lean) → [UnitaryGroup/TraceDual](../../Adeles/UnitaryGroup/TraceDual.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IsogenyOnPoints.lean](IsogenyOnPoints.lean#L1756) at line 1756
+## Statement of `int_iff`
 
-~~~lean
-theorem twC (h₁ : SG.ShEx) (h₂ : SG.ShField) : ComplexFibreIsModel := by
-~~~
+In this directory, [HeckeMaps.DedekindStatement](DedekindStatement.lean#L460) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DedekindStatement.lean](DedekindStatement.lean#L549) at line 549
+- $( y : \mathsf{VLf} \thinspace u )$
 
-~~~lean
-theorem localCorrectionProd_mem (K : Subgroup D.G) (γ : D.G) (h : ∀ a, (lw a).inc ((lw a).cw γ)⁻¹ ∈ K) : localCorrectionProd lw comm γ ∈ K :=
-~~~
+Here $\mathbf{N1}$ denotes `IsIntegralLocalVector`.
+
+The conclusion is
+
+$$
+\mathsf{lw} . \iota_{1} \thinspace y \in D . \Lambda \leftrightarrow \mathbf{N1} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_iff
+    (y : VLf u) :
+    lw.ι₁ y ∈ D.Λ ↔ IsIntegralLocalVector y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DedekindStatement"]
+    m2["ProjectiveLineGluing"]
+    m3["ReductionSystems"]
+    m4["IsogenyOnPoints"]
+    m5["GaloisAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.Defs](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) · [HeckeMaps.DedekindStatement](DedekindStatement.lean) · [ProjectiveSpace.ProjectiveLineGluing](../../../../Functoriality/SmallRank/Schemes/ProjectiveSpace/ProjectiveLineGluing.lean) · [LocalTheory.ReductionSystems](../../AbelianVarieties/LocalTheory/ReductionSystems.lean) · [HeckeMaps.IsogenyOnPoints](IsogenyOnPoints.lean) · [HeckeMaps.GaloisAction](GaloisAction.lean)
 
 ## Files here
 
@@ -67,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 2 | [HeckeMaps/DedekindStatement](DedekindStatement.lean) → [LocalTheory/IsogenyTransport](../../AbelianVarieties/LocalTheory/IsogenyTransport.lean) |
 | ParahoricCells | 2 | [HeckeMaps/Specialisation](Specialisation.lean) → [ParahoricCells/GenericFibreDense](../ParahoricCells/GenericFibreDense.lean) |
 | Adeles | 1 | [HeckeMaps/IsogenyOnPoints](IsogenyOnPoints.lean) → [UnitaryGroup/TraceDual](../../Adeles/UnitaryGroup/TraceDual.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

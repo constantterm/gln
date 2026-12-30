@@ -16,17 +16,53 @@ One exit from this directory is [BranchCycleArgument](BranchCycleArgument.lean),
 
 [Restriction/BranchCycleArgument](BranchCycleArgument.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BranchCycleArgument.lean](BranchCycleArgument.lean#L67) at line 67
+## Statement of `exists_geometric_conj_places_at_infinity`
 
-~~~lean
-theorem branch_cycle_argument : BranchCycleArgument₂ := by
-~~~
+In this directory, [Restriction.Places](Places.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CanonicalGenerators.lean](CanonicalGenerators.lean#L9) at line 9
+- $\lbrace O \thinspace O^{\prime} : \mathbf{N1} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem generators_prod_one_canonical : Nu_Cut := by
-~~~
+- $( h : \mathsf{AtI} \thinspace K \thinspace O )$
+
+- $( h^{\prime} : \mathsf{AtI} \thinspace K \thinspace O^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{Geo} \thinspace K \thinspace \Omega , \forall z : \Omega , z \in O \leftrightarrow g \thinspace z \in O^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_geometric_conj_places_at_infinity
+    {O O' : ValuationSubring Ω}
+    (h : AtI K O)
+    (h' : AtI K O') :
+    ∃ g ∈ Geo K Ω, ∀ z : Ω, z ∈ O ↔ g z ∈ O'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerCharacters"]
+    m1["Places"]
+    m2["Surjectivity"]
+    m3["FixedField"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Restriction.KummerCharacters](KummerCharacters.lean) · [Restriction.Places](Places.lean) · [Restriction.Surjectivity](Surjectivity.lean) · [Restriction.FixedField](FixedField.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Foundations | 2 | [Restriction/CanonicalGenerators](CanonicalGenerators.lean) → [PicardTorsionCharZero/FunctionsWithDivisibleOrders](../../../Foundations/Curves/Curves/PicardTorsionCharZero/FunctionsWithDivisibleOrders.lean) |
 | CanonicalGenerators | 1 | [Restriction/KummerCharacters](KummerCharacters.lean) → [CanonicalGenerators/TupleLimit](../CanonicalGenerators/TupleLimit.lean) |
 | CurveGroupPresentation | 1 | [Restriction/KummerCharacters](KummerCharacters.lean) → [CoverRootsOfUnity/KummerCharacters](../../CurveGroupPresentation/CoverRootsOfUnity/KummerCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

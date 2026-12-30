@@ -16,17 +16,51 @@ One exit from this directory is [Tower](Tower.lean), imported by [PuncturedCurve
 
 [OpenSubgroupRigidity/Tower](Tower.lean) → [TripodFreeFactor/PlaceBelow](../../PuncturedCurves/TripodFreeFactor/PlaceBelow.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Tower.lean](Tower.lean#L47) at line 47
+## Statement of `isAlgebraic_algebraicClosure_iff_base`
 
-~~~lean
-theorem fixes_tower_of_trivial_on_open_subgroup (ub : UB') (p2 : p ≠ 2) (ι : Nonempty (AlgebraicClosure K →+* PadicAlgCl p)) (f : L.FG) (d : Algebra.trdeg K L = 1) (c : C.Finite)
-~~~
+In this directory, [OpenSubgroupRigidity.Tower](Tower.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L62) at line 62
+- $( x : \Omega )$
 
-~~~lean
-theorem trivialCentraliserInfiniteImageUp_of (gs : SubPadicGaloisFieldClass) (ubp : UB') : TrivialCentraliserInfiniteImageUp := by
-~~~
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace ( \mathbf{N1} \thinspace K \thinspace \Omega ) \thinspace x \leftrightarrow \mathsf{IsAlgebraic} \thinspace K \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_algebraicClosure_iff_base
+    (x : Ω) :
+    IsAlgebraic (algebraicClosure K Ω) x ↔ IsAlgebraic K x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargestQuotientMain"]
+    m1["Tower"]
+    m2["FieldClass"]
+    m3["LevelMaps"]
+    m4["Main"]
+    m5["PlaceBelow"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProSigmaHomConjecture.LargestQuotientMain](../../../ProSigmaHomConjecture/LargestQuotientMain.lean) · [OpenSubgroupRigidity.Tower](Tower.lean) · [Reductions.FieldClass](../../Reductions/FieldClass.lean) · [ProSigmaHomConjecture.LevelMaps](../../../ProSigmaHomConjecture/LevelMaps.lean) · [OpenSubgroupRigidity.Main](Main.lean) · [TripodFreeFactor.PlaceBelow](../../PuncturedCurves/TripodFreeFactor/PlaceBelow.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BigImage | 1 | [OpenSubgroupRigidity/Main](Main.lean) → [GaloisTowers/ClosureEmbedding](../../BigImage/GaloisTowers/ClosureEmbedding.lean) |
 | Birational | 1 | [OpenSubgroupRigidity/Tower](Tower.lean) → [GeometricGroup/OpenSubgroupCurve](../../../Birational/GeometricGroup/OpenSubgroupCurve.lean) |
 | FieldMaps | 1 | [OpenSubgroupRigidity/Tower](Tower.lean) → [FieldMaps/SubPadicClosure](../../FieldMaps/SubPadicClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

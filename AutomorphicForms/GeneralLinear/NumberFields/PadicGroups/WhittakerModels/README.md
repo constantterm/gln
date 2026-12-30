@@ -16,17 +16,47 @@ One exit from this directory is [LocalConverseTheorem](LocalConverseTheorem.lean
 
 [WhittakerModels/LocalConverseTheorem](LocalConverseTheorem.lean) → [LocalLanglandsCorrespondence/Uniqueness](../LocalLanglandsCorrespondence/Uniqueness.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalConverseTheorem.lean](LocalConverseTheorem.lean#L123) at line 123
+## Statement of `exists_one`
 
-~~~lean
-theorem s_converse [Footing] {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} {p : Nat.Primes} {t : K →+* PadicAlgCl p} {L : Pairs.Place v} {R : Famil…
-~~~
+In this directory, [WhittakerModels.Spaces](Spaces.lean#L158) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspFormFamily.lean](CuspFormFamily.lean#L73) at line 73
+- $( A : \mathsf{Space} \thinspace L \thinspace n )$
 
-~~~lean
-theorem s_cusp [Footing] {K : Type} [Field K] [NumberField K] [RankinSelbergDefinitions.AdeleTopologyProperties K] {v : Pl K} {p : Nat.Primes} {t : K →+* PadicAlgCl p} {L : Pairs.Place v} {R : Family} (…
-~~~
+The conclusion is
+
+$$
+\exists w \in A . W , w \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_one
+    (A : Space L n) :
+    ∃ w ∈ A.W, w 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaIntegrals"]
+    m1["Spaces"]
+    m2["InvariantInnerProduct"]
+    m3["LimitSpace"]
+    m4["DegreeBounds"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerModels.ZetaIntegrals](ZetaIntegrals.lean) · [WhittakerModels.Spaces](Spaces.lean) · [WhittakerModels.InvariantInnerProduct](InvariantInnerProduct.lean) · [WhittakerModels.LimitSpace](LimitSpace.lean) · [WhittakerModels.DegreeBounds](DegreeBounds.lean)
 
 ## Files here
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspidalSupport | 2 | [WhittakerModels/LocalComponentModel](LocalComponentModel.lean) → [CuspidalSupport/LocalComponents](../CuspidalSupport/LocalComponents.lean) |
 | LFunctions | 1 | [WhittakerModels/BoundedParameterLimits](BoundedParameterLimits.lean) → [DeligneLanglandsConstants/ParameterDeterminesConstant](../../LFunctions/DeligneLanglandsConstants/ParameterDeterminesConstant.lean) |
 | LocalLanglandsCorrespondence | 1 | [WhittakerModels/LocalConverseTheorem](LocalConverseTheorem.lean) → [LocalLanglandsCorrespondence/Uniqueness](../LocalLanglandsCorrespondence/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

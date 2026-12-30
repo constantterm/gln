@@ -16,17 +16,48 @@ One exit from this directory is [GoodPlaces](GoodPlaces.lean), imported by [Gene
 
 [BoundedCoefficients/GoodPlaces](GoodPlaces.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GoodPlaces.lean](GoodPlaces.lean#L13) at line 13
+## Statement of `exists_nd_mul_le_of_isCompact`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → MirabolicExpansion.CoefficientFourierRelation → GammaMultiplicativity.LocalWhittakerFactorHasLevel → GammaMultiplicativity.GlobalIntegralFactorisati…
-~~~
+In this directory, [BoundedCoefficients.XiMajorant](XiMajorant.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFunctionalEquation.lean](LocalFunctionalEquation.lean#L11) at line 11
+- $( \Omega : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace ( m + 1 ) ) \thinspace K ) )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_dif → GammaMultiplicativity.ExistsHeckeSumOfTranslates → GammaMultiplicativity.WhittakerFactori…
-~~~
+- $( h \Omega : \mathsf{IsCompact} \thinspace \Omega )$
+
+The conclusion is
+
+$$
+\exists a : \mathbb{R} , 0 \lt a \land \forall z \in \Omega , \forall g , \mathsf{nd} \thinspace ( z \cdot g ) \le a \cdot \mathsf{nd} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nd_mul_le_of_isCompact
+    (Ω : Set (GL (Fin (m + 1)) K))
+    (hΩ : IsCompact Ω) :
+    ∃ a : ℝ, 0 < a ∧ ∀ z ∈ Ω, ∀ g, nd (z * g) ≤ a * nd g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OneFinitePlace"]
+    m1["XiMajorant"]
+    m2["Existence"]
+    m3["XiFunctionBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BoundedCoefficients.OneFinitePlace](../../BoundedCoefficients/OneFinitePlace.lean) · [BoundedCoefficients.XiMajorant](XiMajorant.lean) · [HarishChandraFunction.Existence](../HarishChandraFunction/Existence.lean) · [BoundedCoefficients.XiFunctionBound](XiFunctionBound.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 9 | [BoundedCoefficients/GoodPlaces](GoodPlaces.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

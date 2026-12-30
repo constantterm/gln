@@ -16,17 +16,49 @@ One exit from this directory is [PreimageMarking](PreimageMarking.lean), importe
 
 [CuspSections/PreimageMarking](PreimageMarking.lean) → [CuspClasses/IwasawaCuspVectorsKey](../../ClosedGroupsModuloCusps/CuspClasses/IwasawaCuspVectorsKey.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PreimageMarking.lean](PreimageMarking.lean#L14) at line 14
+## Statement of `onZ_groupLike_eq_es_atEveryPrime`
 
-~~~lean
-theorem card_cusps_eq_index_mul_atEveryPrime (hp : 2 ≤ p) (hP : ProP p F) {g0 n0 : ℕ} {α0 β0 : Fin g0 → F} {x : Fin n0 → F}
-~~~
+In this directory, [CuspSections.SectionsAtPoint](SectionsAtPoint.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionsAtPoint.lean](SectionsAtPoint.lean#L84) at line 84
+- $( a : M . B )$
 
-~~~lean
-theorem exists_independentEigensectionFamily_cusps_atEveryPrime (hM : MarkSys p α β y) (hC : CuspsOf X.x M.V y) :
-~~~
+The conclusion is
+
+$$
+\mathsf{onZ} \thinspace z . G . \mathsf{io} \thinspace z . \beta \thinspace ( \mathsf{th} \thinspace p \thinspace a ) = \mathsf{es} \thinspace ( z . \beta \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onZ_groupLike_eq_es_atEveryPrime
+    (a : M.B) :
+    onZ z.G.io z.β (th p a) = es (z.β a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspCocycles"]
+    m1["SectionsAtPoint"]
+    m2["CuspVectors"]
+    m3["TwistsAndAdditivity"]
+    m4["ModuleCusps"]
+    m5["CuspSectionFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspSections.CuspCocycles](CuspCocycles.lean) · [CuspSections.SectionsAtPoint](SectionsAtPoint.lean) · [CuspSections.CuspVectors](CuspVectors.lean) · [SenDataSplitting.TwistsAndAdditivity](../../SenDataSplitting/TwistsAndAdditivity.lean) · [CuspSections.ModuleCusps](ModuleCusps.lean) · [CuspClasses.CuspSectionFamily](../CuspClasses/CuspSectionFamily.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspClasses | 1 | [CuspSections/SectionsAtPoint](SectionsAtPoint.lean) → [CuspClasses/CuspSectionFamily](../CuspClasses/CuspSectionFamily.lean) |
 | FromExistence.lean | 1 | [CuspSections/PointClasses](PointClasses.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | SublatticeModule | 1 | [CuspSections/CuspVectorSpan](CuspVectorSpan.lean) → [SublatticeModule/Main](../SublatticeModule/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

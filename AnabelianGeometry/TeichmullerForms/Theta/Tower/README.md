@@ -16,17 +16,45 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [Tower/Coefficients](Coefficients.lean) → [Theta/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L49) at line 49
+## Statement of `forms_mul_le`
 
-~~~lean
-theorem exists_coefficients {R : Type} [CommRing R] [Algebra Qbar R] (hn : 0 < n) (hI : IndependentPowers d δ n)
-~~~
+In this directory, [Tower.Forms](Forms.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L110) at line 110
+- $( j \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem Generates.eventually_eq_zero [Finite I] {f : I → F} (hf : Generates A l f)
-~~~
+The conclusion is
+
+$$
+\mathsf{forms} \thinspace A \thinspace j \cdot \mathsf{forms} \thinspace A \thinspace k \le \mathsf{forms} \thinspace A \thinspace ( j + k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forms_mul_le
+    (j k : ℕ) :
+    forms A j * forms A k ≤ forms A (j + k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Sections"]
+    m1["Forms"]
+    m2["Defs"]
+    m3["Moments"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Siegel.Sections](../../Siegel/Sections.lean) · [Tower.Forms](Forms.lean) · [LagrangianHalf.Defs](../LagrangianHalf/Defs.lean) · [Tower.Moments](Moments.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 2 | [Tower/Coefficients](Coefficients.lean) → [Theta/Main](../Main.lean) |
 | Leaves | 1 | [Tower/DensityZeroMixtures](DensityZeroMixtures.lean) → [Leaves/Coordinates](../Leaves/Coordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part04](Part04.lean), imported by [Part03/Lemma
 
 [Section02/Part04](Part04.lean) → [Lemmas/Part07](../../../LemmasTwo/Part20/Part03/Lemmas/Part07.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part04.lean](Part04.lean#L14) at line 14
+## Statement of `map_mem_localRing_map`
 
-~~~lean
-theorem cm_of : ProPGrothendieck.CurveTowers.W.MembersOfGenusPredPrime := by
-~~~
+In this directory, [Section02.Part11](Part11.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part11.lean](Part11.lean#L98) at line 98
+- $( h : \forall a , \varepsilon \thinspace a \in W^{\prime} \leftrightarrow a \in W )$
 
-~~~lean
-theorem exists_places_for_surfaceWord (G : HyperbolicCurves.IsProPCurveGroup p C h) {g₀ n₀ : ℕ} {S₀ : CuspidalExtension.ProPSurfaceGroup p g₀ n₀ Q} {V₀} (m₀ : brM h S₀ V₀) (b₀ : 2 < 2 * g₀ + n₀) {γ r : …
-~~~
+- $( m : a \in \mathsf{ModelLocalRing} \thinspace L \thinspace x \thinspace W )$
+
+The conclusion is
+
+$$
+\varepsilon \thinspace a \in \mathsf{ModelLocalRing} \thinspace ( L . \mathsf{map} \thinspace \varepsilon ) \thinspace ( \varepsilon \thinspace x ) \thinspace W^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_mem_localRing_map
+    (h : ∀ a, ε a ∈ W' ↔ a ∈ W)
+    (m : a ∈ ModelLocalRing L x W) :
+    ε a ∈ ModelLocalRing (L.map ε) (ε x) W'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Section02.Part11"]
+    m2["Part01.Part11"]
+    m3["Part12"]
+    m4["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasTwentyThree.Part01](../Part01.lean) · [Section02.Part11](Part11.lean) · [Part01.Part11](../../Part01/Part01/Part11.lean) · [Section02.Part12](Part12.lean) · [Lemmas.Part07](../../../LemmasTwo/Part20/Part03/Lemmas/Part07.lean)
 
 ## Subdirectories
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 3 | [Section02/Assembly](Assembly.lean) → [Part06/Part01](../../Part06/Part01.lean) |
 | LemmasTwo | 2 | [Section02/Part04](Part04.lean) → [Lemmas/Part07](../../../LemmasTwo/Part20/Part03/Lemmas/Part07.lean) |
 | Part24 | 2 | [Section02/Part03](Part03.lean) → [Part01/Part02](../../Part24/Part01/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

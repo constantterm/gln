@@ -16,17 +16,48 @@ One exit from this directory is [Part24](Part24.lean), imported by [Part26/Reduc
 
 [Part24/Part24](Part24.lean) → [Reduction/Part09](../../../LemmasTwo/Part26/Reduction/Part09.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part24.lean](Part24.lean#L28) at line 28
+## Statement of `valuation_lt_one_iff_inv_notMem₃`
 
-~~~lean
-theorem exists_section_pow_mem_productSumsSubgroup (s1 : S1) (hp : p.Prime) (hk : ∀ c : Y.k, ∃ n ≠ 0, c ^ p ^ n = c) {G : Set Y.E} (fG : G.Finite) {y' z' : Y.E} (yG : y' ∈ G) (zG : z' ∈ G) (tr : Transce…
-~~~
+In this directory, [Part24.Part19](Part19.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part30.lean](Part30.lean#L8) at line 8
+- $\lbrace y : X . E \rbrace$
 
-~~~lean
-theorem residueFreeLeads_of_lemmas (p1 : P1) (p2 : P2) (x1 : X1) (x2 : X2) (x3 : X3) (x5 : X5) (x6 : X6) (x8 : X8) (x9 : X9) : ResidueFreeLeads := by
-~~~
+- $( \mathsf{y0} : y \ne 0 )$
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y^{-1} \notin W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_notMem₃
+    {y : X.E}
+    (y0 : y ≠ 0) :
+    W.valuation y < 1 ↔ y⁻¹ ∉ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part18"]
+    m1["Part19"]
+    m2["Part20"]
+    m3["Part16"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Part24.Part18](Part18.lean) · [Part24.Part19](Part19.lean) · [Part24.Part20](Part20.lean) · [Part24.Part16](Part16.lean)
 
 ## Files here
 
@@ -90,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwentyTwo | 2 | [Part24/Part03](Part03.lean) → [Section15/Part01](../../LemmasTwentyTwo/Section15/Part01.lean) |
 | LemmasTwo | 1 | [Part24/Part24](Part24.lean) → [Reduction/Part09](../../../LemmasTwo/Part26/Reduction/Part09.lean) |
 | Part09.lean | 1 | [Part24/Part09](Part09.lean) → [LemmasTwentyThree/Part09](../Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

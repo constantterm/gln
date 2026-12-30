@@ -16,17 +16,50 @@ One exit from this directory is [Strong](Strong.lean), imported by [SteinbergFor
 
 [Approximation/Strong](Strong.lean) → [ArithmeticGroups/Approximations](../Approximations.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Strong.lean](Strong.lean#L102) at line 102
+## Statement of `rest_incl_mul`
 
-~~~lean
-theorem exists_compact_of_denseRange {Λ A B : Type*} [Group Λ] [Group A] [Group B] [TopologicalSpace A] [TopologicalSpace B] [IsTopologicalGroup A]
-~~~
+In this directory, [Approximation.KneserFactor](KneserFactor.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KneserFactor.lean](KneserFactor.lean#L88) at line 88
+- $( F : \mathsf{DirectFactor} \thinspace A \thinspace B )$
 
-~~~lean
-theorem incl_mem_of_incl_mem {L Λ : Type*} [NontriviallyNormedField L] [Group Λ] (F : DirectFactor A SL(n, K)) (F' : DirectFactor A SL(n, L))
-~~~
+- $( t \thinspace x )$
+
+The conclusion is
+
+$$
+F . \mathsf{rest} \thinspace ( F . \mathsf{incl} \thinspace t \cdot x ) = F . \mathsf{rest} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rest_incl_mul
+    (F : DirectFactor A B)
+    (t x) :
+    F.rest (F.incl t * x) = F.rest x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialLinear"]
+    m1["KneserFactor"]
+    m2["Strong"]
+    m3["Main"]
+    m4["Mixing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ArithmeticGroups.SpecialLinear](../SpecialLinear.lean) · [Approximation.KneserFactor](KneserFactor.lean) · [Approximation.Strong](Strong.lean) · [HoweMoore.Main](../HoweMoore/Main.lean) · [Orbits.Mixing](../Orbits/Mixing.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximations.lean | 1 | [Approximation/Strong](Strong.lean) → [ArithmeticGroups/Approximations](../Approximations.lean) |
 | HoweMoore | 1 | [Approximation/KneserFactor](KneserFactor.lean) → [HoweMoore/Main](../HoweMoore/Main.lean) |
 | Orbits | 1 | [Approximation/KneserFactor](KneserFactor.lean) → [Orbits/Mixing](../Orbits/Mixing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

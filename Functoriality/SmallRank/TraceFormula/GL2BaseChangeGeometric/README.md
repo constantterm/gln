@@ -16,17 +16,49 @@ One exit from this directory is [ProductFunctions](ProductFunctions.lean), impor
 
 [GL2BaseChangeGeometric/ProductFunctions](ProductFunctions.lean) → [GL2BaseChangeMonomial/SmoothVectors](../GL2BaseChangeMonomial/SmoothVectors.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductFunctions.lean](ProductFunctions.lean#L1415) at line 1415
+## Statement of `borderedMatrix_inj`
 
-~~~lean
-theorem extR_of_extF (hL : SchwartzBruhatCalculus) (hF : TopLevelFamilyCondition) : TopLevelReductionExtension := by
-~~~
+In this directory, [GL2BaseChangeGeometric.Statement](Statement.lean#L247) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1336) at line 1336
+- $( h : \mathsf{bm} \thinspace M \thinspace x \thinspace y \thinspace t = \mathsf{bm} \thinspace M^{\prime} \thinspace x^{\prime} \thinspace y^{\prime} \thinspace t^{\prime} )$
 
-~~~lean
-theorem eqG (hS : SchwartzBruhatCalculus) (hU : OrbitSumAbsolutelyConvergent) (hI : SumTAbsolutelyConvergent) (hT : TIb) : EqG := by
-~~~
+The conclusion is
+
+$$
+M = M^{\prime} \land x = x^{\prime} \land y = y^{\prime} \land t = t^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem borderedMatrix_inj
+    (h : bm M x y t = bm M' x' y' t') :
+    M = M' ∧ x = x' ∧ y = y' ∧ t = t'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinimalVectorMajorants"]
+    m1["GL2BaseChange<br/>Geometric.Statement"]
+    m2["FundamentalDomains"]
+    m3["GL2BaseChange.Statement"]
+    m4["ProductFunctions"]
+    m5["Differentiation<br/>UnderIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaSums.MinimalVectorMajorants](../../Adeles/ThetaSums/MinimalVectorMajorants.lean) · [GL2BaseChangeGeometric.Statement](Statement.lean) · [QuotientMeasures.FundamentalDomains](../../MeasureTheory/QuotientMeasures/FundamentalDomains.lean) · [GL2BaseChange.Statement](../../AutomorphicForms/GL2BaseChange/Statement.lean) · [GL2BaseChangeGeometric.ProductFunctions](ProductFunctions.lean) · [GL2BaseChangeGeometric.DifferentiationUnderIntegral](DifferentiationUnderIntegral.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 11 | [GL2BaseChangeGeometric/ArchimedeanTestFunctions](ArchimedeanTestFunctions.lean) → [GL2BaseChangeTori/Main](../../AutomorphicForms/GL2BaseChangeTori/Main.lean) |
 | GL2BaseChangeMonomial | 2 | [GL2BaseChangeGeometric/ProductFunctions](ProductFunctions.lean) → [GL2BaseChangeMonomial/SmoothVectors](../GL2BaseChangeMonomial/SmoothVectors.lean) |
 | Assembly | 1 | [GL2BaseChangeGeometric/DifferentiationUnderIntegral](DifferentiationUnderIntegral.lean) → [Ramanujan/GL2BaseChange](../../Assembly/Ramanujan/GL2BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Acyclicity](Acyclicity.lean), imported by [Homo
 
 [LatticeChainComplex/Acyclicity](Acyclicity.lean) → [HomologicalDimension/Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Acyclicity.lean](Acyclicity.lean#L224) at line 224
+## Statement of `listBoundary_single_one`
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.latAcycJoin_holds : ArtinAllFieldsProofs.Dim.LatAcycJoin := by
-~~~
+In this directory, [LatticeChainComplex.PrismHomotopyAbove](PrismHomotopyAbove.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L96) at line 96
+- $( l : \mathsf{List} \thinspace V )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.latJoin_holds : ArtinAllFieldsProofs.Dim.LatJoin := by
-~~~
+The conclusion is
+
+$$
+\mathsf{dd} \thinspace ( \mathsf{Finsupp} . \mathsf{single} \thinspace l \thinspace 1 ) = \mathsf{d0} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem listBoundary_single_one
+    (l : List V) :
+    dd (Finsupp.single l 1) = d0 l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderedChains"]
+    m1["PrismHomotopyAbove"]
+    m2["Main"]
+    m3["HomologicalDimension"]
+    m4["BoundarySquareZero"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LatticeChainComplex.OrderedChains](OrderedChains.lean) · [LatticeChainComplex.PrismHomotopyAbove](PrismHomotopyAbove.lean) · [HomologicalDimension.Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) · [Chains.HomologicalDimension](../../../AllFields/Chains/HomologicalDimension.lean) · [LatticeChainComplex.BoundarySquareZero](BoundarySquareZero.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologicalAlgebra | 9 | [LatticeChainComplex/Acyclicity](Acyclicity.lean) → [HomologicalDimension/Main](../../HomologicalAlgebra/HomologicalDimension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

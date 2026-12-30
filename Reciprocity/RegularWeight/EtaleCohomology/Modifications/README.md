@@ -16,17 +16,49 @@ One exit from this directory is [ModificationProperties](ModificationProperties.
 
 [Modifications/ModificationProperties](ModificationProperties.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ModificationProperties.lean](ModificationProperties.lean#L834) at line 834
+## Statement of `piE`
 
-~~~lean
-theorem dense_range_genericFibre_of_etale (A : IntegralModel₂ O K) {U : SmallScheme₂} (u : U ⟶ A.M) [Etale u] :
-~~~
+In this directory, [Modifications.RelativeModifications](RelativeModifications.lean#L373) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelativeModifications.lean](RelativeModifications.lean#L1002) at line 1002
+- $( \nu : \mathsf{TraitValuation} \thinspace O )$
 
-~~~lean
-theorem glue_div {Z : SmallScheme₂} (f : Z ⟶ Sp O) [Flat f] {ι : Type} (U : ι → Z.Opens) (Y : Z.Opens) (hU : ∀ i, U i ≤ Y)
-~~~
+The conclusion is
+
+$$
+\exists \pi : O , \pi \ne 0 \land \neg \mathsf{IsUnit} \thinspace \pi \land \nu . v \thinspace \pi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem piE
+    (ν : TraitValuation O) :
+    ∃ π : O, π ≠ 0 ∧ ¬ IsUnit π ∧ ν.v π = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HenselianLifting"]
+    m1["RelativeModifications"]
+    m2["ConstantSheaf"]
+    m3["TensorProduct"]
+    m4["AffineCharts"]
+    m5["BlowUpClosure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modifications.HenselianLifting](HenselianLifting.lean) · [Modifications.RelativeModifications](RelativeModifications.lean) · [Sections.ConstantSheaf](../../../../Functoriality/SmallRank/EtaleCohomology/Sections/ConstantSheaf.lean) · [CupProduct.TensorProduct](../../../../Functoriality/SmallRank/EtaleCohomology/CupProduct/TensorProduct.lean) · [Modifications.AffineCharts](AffineCharts.lean) · [Modifications.BlowUpClosure](BlowUpClosure.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EichlerShimura | 2 | [Modifications/ModificationProperties](ModificationProperties.lean) → [EichlerShimura/Modifications](../EichlerShimura/Modifications.lean) |
 | Specialisation | 2 | [Modifications/RelativeModifications](RelativeModifications.lean) → [Specialisation/SpecialFibreCorrespondence](../Specialisation/SpecialFibreCorrespondence.lean) |
 | Families | 1 | [Modifications/ModificationProperties](ModificationProperties.lean) → [PatchedFunctors/OperatorActionUniqueness](../../Families/PatchedFunctors/OperatorActionUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [GrothendieckWeilDeligne](GrothendieckWeilDelign
 
 [IwahoriSemistable/GrothendieckWeilDeligne](GrothendieckWeilDeligne.lean) → [WeightMonodromy/ArithmeticRepresentations](../../../../Results/Clauses/GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean) → [WeightMonodromy/Main](../../../../Results/Clauses/GaloisRepresentations/WeightMonodromy/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GrothendieckWeilDeligne.lean](GrothendieckWeilDeligne.lean#L83) at line 83
+## Statement of `eq_one_iff`
 
-~~~lean
-theorem exists_roots_eq {g : Gal(CharactersWithLocalConditions.Qb/F)} (frob : ∀ x : 𝓞 CharactersWithLocalConditions.Qb, g • x - x ^ Ideal.absNorm v.asIdeal ∈ 𝔓) :
-~~~
+In this directory, [IwahoriSemistable.GrothendieckWeilDeligne](GrothendieckWeilDeligne.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( a : \mathbf{N1} . \mathbf{N2} \thinspace M \thinspace W )$
 
-~~~lean
-theorem semistablePlaces_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : SemistablePlaces := fun h F _ i ℓ _ σ r ρ P pos g k => by
-~~~
+- $( g : x . W )$
+
+- $( \mathsf{mem} : g . \mathsf{val} \in \mathbf{N1} . \mathbf{N3} \thinspace x . k \thinspace x . P )$
+
+Here $\mathbf{N1}$ denotes `WeilDeligneTheory`, $\mathbf{N2}$ denotes `AlgebraicWeilDeligne`, $\mathbf{N3}$ denotes `LocalInertiaGroup`.
+
+The conclusion is
+
+$$
+W . \rho \thinspace g = 1 \leftrightarrow \mathsf{IsNilpotent} \thinspace ( M \thinspace g - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_iff
+    (a : WeilDeligneTheory.AlgebraicWeilDeligne M W)
+    (g : x.W)
+    (mem : g.val ∈ WeilDeligneTheory.LocalInertiaGroup x.k x.P) :
+    W.ρ g = 1 ↔ IsNilpotent (M g - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentMatrices"]
+    m1["GrothendieckWeilDeligne"]
+    m2["SolubleDescent"]
+    m3["WeilDelignePurity"]
+    m4["UnipotentAwayFromEll"]
+    m5["Arithmetic<br/>Representations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriSemistable.UnipotentMatrices](UnipotentMatrices.lean) · [IwahoriSemistable.GrothendieckWeilDeligne](GrothendieckWeilDeligne.lean) · [Automorphy.SolubleDescent](../../../../Functoriality/SmallRank/GaloisRepresentations/Automorphy/SolubleDescent.lean) · [Basics.WeilDelignePurity](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/WeilDelignePurity.lean) · [IwahoriSemistable.UnipotentAwayFromEll](UnipotentAwayFromEll.lean) · [WeightMonodromy.ArithmeticRepresentations](../../../../Results/Clauses/GaloisRepresentations/WeightMonodromy/ArithmeticRepresentations.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 3 | [IwahoriSemistable/Main](Main.lean) → [WeightOneSystems/WeilDeligneReading](../../../../Motives/AbelianVarieties/ClassicalResults/GaloisRepresentations/WeightOneSystems/WeilDeligneReading.lean) |
 | Assembly | 1 | [IwahoriSemistable/SemistablePlaces](SemistablePlaces.lean) → [MainTheorems/AllTheoremsAndComplements](../../Assembly/MainTheorems/AllTheoremsAndComplements.lean) |
 | GaussianModel | 1 | [IwahoriSemistable/SemistablePlaces](SemistablePlaces.lean) → [RankTwo/CombinedTheorems](../../../../GaussianModel/RankTwo/CombinedTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

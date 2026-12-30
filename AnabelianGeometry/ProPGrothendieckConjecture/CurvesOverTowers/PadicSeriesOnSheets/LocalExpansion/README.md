@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Part02/Lemmas/Pa
 
 [LocalExpansion/Main](Main.lean) → [Lemmas/Part27](../../../LemmasTwo/Part20/Part02/Lemmas/Part27.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L144) at line 144
+## Statement of `ev_sub_const`
 
-~~~lean
-theorem localExpansionLemma_of_valuesAtPointsOverPoint (_ : ValuesAtPointsOverPoint₂) : LF := localExpansionLemma_holds
-~~~
+In this directory, [LocalExpansion.SplittingOverDisc](SplittingOverDisc.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplittingOverDisc.lean](SplittingOverDisc.lean#L95) at line 95
+- $( v : \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace W )$
 
-~~~lean
-theorem exists_disc_covering_splits (p2 : p ≠ 2) (h : A.IsDiscSheet₂ t V ρ b) (c : V ∉ A.C) (k : A.IsCoveringWithSameCusps A₁) {z : ℂ_[p]} (n : ‖z‖ ≤ ‖ρ‖) (s : ι → X.Au) (j : ∀ q, s q ∈ A.J) :
-~~~
+- $( m : t \in W )$
+
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+X . \mathsf{ev} \thinspace W \thinspace ( t - X . c \thinspace a ) = X . \mathsf{ev} \thinspace W \thinspace t - a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_sub_const
+    (v : IsPlaceTrivialOnConstants ℚ_[p] W)
+    (m : t ∈ W) :
+    X.ev W (t - X.c a) = X.ev W t - a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SplittingOverDisc"]
+    m2["Part01"]
+    m3["MainTheorems.Main"]
+    m4["LocalExpansion.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalExpansion.SplittingOverDisc](SplittingOverDisc.lean) · [Statements.Part01](../../Statements/Part01.lean) · [MainTheorems.Main](../../MainTheorems/Main.lean) · [LocalExpansion.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [LocalExpansion/Main](Main.lean) → [Lemmas/Part27](../../../LemmasTwo/Part20/Part02/Lemmas/Part27.lean) |
 | AllIsomorphisms | 1 | [LocalExpansion/Main](Main.lean) → [AllIsomorphisms/FixedSubgroup](../../AllIsomorphisms/FixedSubgroup.lean) |
 | MainTheorems | 1 | [LocalExpansion/Main](Main.lean) → [MainTheorems/BoundedCharacters](../../MainTheorems/BoundedCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

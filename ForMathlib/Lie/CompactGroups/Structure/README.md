@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Local/Tr
 
 [Structure/Theorems](Theorems.lean) → [Transport/Lie](../../../../Reciprocity/FontaineMazur/Local/Transport/Lie.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L248) at line 248
+## Statement of `exists_mem_isMaximalTorus`
 
-~~~lean
-theorem exists_finite_conj_of_center_eq_bot : ∃ s : Set (LieSubalgebra ℝ (Matrix n n ℝ)), s.Finite ∧
-~~~
+In this directory, [Structure.Theorems](Theorems.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( g : G )$
 
-~~~lean
-def IsTorus (T : Subgroup G) : Prop := ∃ k : ℕ, Nonempty (T ≃ₜ* (Fin k → Circle))
-~~~
+The conclusion is
+
+$$
+\exists T , \mathsf{IsMaximalTorus} \thinspace T \land g \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_isMaximalTorus
+    (g : G) :
+    ∃ T, IsMaximalTorus T ∧ g ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Centerless"]
+    m1["Structure.Theorems"]
+    m2["Conjugacy"]
+    m3["CompactGroups.Theorems"]
+    m4["Lie"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proof.Centerless](Proof/Centerless.lean) · [Structure.Theorems](Theorems.lean) · [Proof.Conjugacy](Proof/Conjugacy.lean) · [CompactGroups.Theorems](../Theorems.lean) · [Transport.Lie](../../../../Reciprocity/FontaineMazur/Local/Transport/Lie.lean)
 
 ## Subdirectories
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [Structure/Theorems](Theorems.lean) → [Transport/Lie](../../../../Reciprocity/FontaineMazur/Local/Transport/Lie.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

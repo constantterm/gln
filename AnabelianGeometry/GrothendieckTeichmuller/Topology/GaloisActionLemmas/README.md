@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Statements/G
 
 [GaloisActionLemmas/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L5) at line 5
+## Statement of `exists_injective_range_eq_of_finite`
 
-~~~lean
-theorem galoisActionImplication_holds : galoisActionStatement1 := by
-~~~
+In this directory, [GaloisActionLemmas.Part03](Part03.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L48) at line 48
+- $( S : \mathsf{Set} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem cuspImplication_holds : galoisTopologyStatement10 := by
-~~~
+- $( \mathsf{hS} : S . \mathsf{Finite} )$
+
+The conclusion is
+
+$$
+\exists ( n : \mathbb{N} ) \thinspace ( a : \mathsf{Fin} \thinspace n \to \mathbb{C} ) , \mathsf{Function} . \mathsf{Injective} \thinspace a \land \mathsf{Set} . \mathsf{range} \thinspace a = S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_injective_range_eq_of_finite
+    (S : Set ℂ)
+    (hS : S.Finite) :
+    ∃ (n : ℕ) (a : Fin n → ℂ), Function.Injective a ∧ Set.range a = S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisAction.Part03"]
+    m1["GaloisAction<br/>Lemmas.Part03"]
+    m2["Assembly"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisAction.Part03](../../Statements/GaloisAction/Part03.lean) · [GaloisActionLemmas.Part03](Part03.lean) · [GaloisAction.Assembly](../../Statements/GaloisAction/Assembly.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -88,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 25 | [GaloisActionLemmas/Part01](Part01.lean) → [GaloisAction/Assembly](../../Statements/GaloisAction/Assembly.lean) |
 | FieldTheory | 1 | [GaloisActionLemmas/Part09](Part09.lean) → [AlgebraicClosure/Part02](../../FieldTheory/AlgebraicClosure/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

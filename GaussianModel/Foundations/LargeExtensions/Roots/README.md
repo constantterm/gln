@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [Roots/Main](Main.lean) → [Integers/Main](../../Integers/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L93) at line 93
+## Statement of `emb_base`
 
-~~~lean
-theorem exists_extension_roots_neutral : ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (τ : PartialFieldEmb N L'), φ.Keeps ∧ (Neutral : Class L').HasSwaps ∧
-~~~
+In this directory, [Roots.Descent](Descent.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicallyClosed.lean](AlgebraicallyClosed.lean#L89) at line 89
+- $( X : L . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem fixed_of_mem [Theory] [T2Space G] (s : (Neutral : Class L).HasSwaps) {X : L.Sub ι} (m : N (j X)) (g) : E g (j X) = j X := by
-~~~
+The conclusion is
+
+$$
+\exists f , d . \mathsf{emb} \thinspace ( j \thinspace X ) = \mathsf{perm} \thinspace f \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem emb_base
+    (X : L.Sub ι) :
+    ∃ f, d.emb (j X) = perm f X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImageTensorRules"]
+    m1["Descent"]
+    m2["Extensions"]
+    m3["TensorSlopes02"]
+    m4["DirectImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Roots.DirectImageTensorRules](DirectImageTensorRules.lean) · [Roots.Descent](Descent.lean) · [Limit.Extensions](../../Limit/Extensions.lean) · [Slopes.TensorSlopes02](../../Slopes/TensorSlopes02.lean) · [Roots.DirectImage](DirectImage.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [Roots/Main](Main.lean) → [SmallHeight/Roots](../../../FiniteCovers/ApproximateModules/SmallHeight/Roots.lean) |
 | FormsAsCovers | 2 | [Roots/AlgebraicallyClosed](AlgebraicallyClosed.lean) → [SmallHeights/ScaleFields](../../../FormsAsCovers/SheavesAsTuples/SmallHeights/ScaleFields.lean) |
 | RationalPoints | 1 | [Roots/Main](Main.lean) → [Scalars/SeparablyClosed](../../../RationalPoints/Scalars/SeparablyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

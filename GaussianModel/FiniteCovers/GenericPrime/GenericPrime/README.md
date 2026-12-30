@@ -16,17 +16,50 @@ One exit from this directory is [WindowWeight](WindowWeight.lean), imported by [
 
 [GenericPrime/WindowWeight](WindowWeight.lean) → [TwistedFlags/Main](../TwistedFlags/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WindowWeight.lean](WindowWeight.lean#L47) at line 47
+## Statement of `light_of_const`
 
-~~~lean
-theorem eventually_large : ∀ᶠ ξ in atTop, ∀ q ∈ around ξ 1, T.Large q := by
-~~~
+In this directory, [GenericPrime.SmallWidthPolynomials](SmallWidthPolynomials.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $\lbrace X \rbrace$
 
-~~~lean
-theorem exists_top_box : ∃ κ : ℕ, ∀ A : ℕ, ∀ ε > 0, ∃ c : ℝ, ∀ᶠ x : ℝ in atTop, ∀ (ξ R : ℝ) (Box F), κ * log x ≤ ξ → 2 * ξ ≤ R →
-~~~
+- $( c : P . \mathsf{ConstW} \thinspace X )$
+
+The conclusion is
+
+$$
+P . \mathsf{IsSubspaceOfW} \thinspace X \land \mathsf{Bdl} \thinspace X \land \mathsf{ht} \thinspace X \le 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem light_of_const
+    {X}
+    (c : P.ConstW X) :
+    P.IsSubspaceOfW X ∧ Bdl X ∧ ht X ≤ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallCells"]
+    m1["SmallWidthPolynomials"]
+    m2["SmallNumbers"]
+    m3["SubspaceHeights"]
+    m4["ProbePolynomials"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenericPrime.SmallCells](SmallCells.lean) · [GenericPrime.SmallWidthPolynomials](SmallWidthPolynomials.lean) · [GenericPrime.SmallNumbers](SmallNumbers.lean) · [GenericPrime.SubspaceHeights](SubspaceHeights.lean) · [GenericPrime.ProbePolynomials](ProbePolynomials.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Marks | 2 | [GenericPrime/WindowWeight](WindowWeight.lean) → [Marks/LevelChoice](../Marks/LevelChoice.lean) |
 | TwistedTests | 2 | [GenericPrime/WindowWeight](WindowWeight.lean) → [TwistedTests/LevelChoice](../TwistedTests/LevelChoice.lean) |
 | TwistedFlags | 1 | [GenericPrime/WindowWeight](WindowWeight.lean) → [TwistedFlags/Main](../TwistedFlags/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

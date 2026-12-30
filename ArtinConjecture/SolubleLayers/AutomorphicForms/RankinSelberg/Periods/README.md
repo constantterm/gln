@@ -16,17 +16,48 @@ One exit from this directory is [FixedPoints](FixedPoints.lean), imported by [Au
 
 [Periods/FixedPoints](FixedPoints.lean) → [RankinSelberg/FiniteCovolume](../FiniteCovolume.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FixedPoints.lean](FixedPoints.lean#L142) at line 142
+## Statement of `fixed`
 
-~~~lean
-theorem slabPeriod_eq_const_mul_integral [NeZero n] {d : UnfoldingMeasureData g n} (hd : d.IsAdmissibleMeasureData) (μ : Measure (G1 (maximalRealSubfield k) (Fin n))) [μ.IsHaarMeasure] {D}
-~~~
+In this directory, [Periods.FixedPoints](FixedPoints.lean#L116) gives the following theorem. Section variables and instances remain in scope.
 
-From [KirillovConvergence.lean](KirillovConvergence.lean#L133) at line 133
+Here $\mathbf{N1}$ denotes `IsClosedEmbedding`.
 
-~~~lean
-theorem sharp {k : CharactersWithLocalConditions.Fld} [NumberField k] {π : Cusp k (Fin (n + 1))} (u : π.Unitary) (a : kˣ) (w : Pl k) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace E . A \land \forall y , g . c \thinspace y = y \leftrightarrow \exists x , E . A \thinspace x = \mathsf{psi} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed :
+    IsClosedEmbedding E.A ∧ ∀ y, g.c y = y ↔ ∃ x, E.A x = psi y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FixedPoints"]
+    m2["ConjugationBasic"]
+    m3["WhittakerCoefficients"]
+    m4["SlabMeasure"]
+    m5["FiniteCovolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Periods.Statement](Statement.lean) · [Periods.FixedPoints](FixedPoints.lean) · [MirabolicIntegrals.ConjugationBasic](../../../../../Functoriality/SmallRank/LFunctions/MirabolicIntegrals/ConjugationBasic.lean) · [PeterssonNorm.WhittakerCoefficients](../PeterssonNorm/WhittakerCoefficients.lean) · [Periods.SlabMeasure](SlabMeasure.lean) · [RankinSelberg.FiniteCovolume](../FiniteCovolume.lean)
 
 ## Files here
 
@@ -75,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalIntegrals | 2 | [Periods/FixedPoints](FixedPoints.lean) → [LocalIntegrals/UnfoldingInStages](../LocalIntegrals/UnfoldingInStages.lean) |
 | FiniteCovolume.lean | 1 | [Periods/FixedPoints](FixedPoints.lean) → [RankinSelberg/FiniteCovolume](../FiniteCovolume.lean) |
 | FlickerPeriod.lean | 1 | [Periods/PeriodOnMemberSpace](PeriodOnMemberSpace.lean) → [RankinSelberg/FlickerPeriod](../FlickerPeriod.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

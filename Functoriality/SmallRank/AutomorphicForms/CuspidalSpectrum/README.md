@@ -16,17 +16,51 @@ One exit from this directory is [SiegelSets](SiegelSets.lean), imported by [Auto
 
 [CuspidalSpectrum/SiegelSets](SiegelSets.lean) → [TensorProduct/UnitaryIsobaricSums](../TensorProduct/UnitaryIsobaricSums.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelSets.lean](SiegelSets.lean#L318) at line 318
+## Statement of `to_triv`
 
-~~~lean
-theorem smoothedCuspFormsBounded_of_adelicGroupProperties : AdelicGroupProperties → SmoothedCuspFormsBounded₂ := by
-~~~
+In this directory, [CuspidalSpectrum.QuotientComparison](QuotientComparison.lean#L225) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L146) at line 146
+- $( h : \mathsf{CuspRep} \thinspace ( \mathsf{Gam} \thinspace K \thinspace n \thinspace c ) \thinspace ( \mathbf{N1} \thinspace K \thinspace n ) \thinspace \mu \thinspace D \thinspace V )$
 
-~~~lean
-theorem cuspidalSpectrumComparison_of_adelicGroupProperties (hS : AdelicGroupProperties) (hM : SmoothedCuspFormsBounded₂) : CuspidalModelComparison := fun K _ _ n c _ _ μ _ D hD hn hc => by
-~~~
+Here $\mathbf{N1}$ denotes `AdelicUnipotentRadicals`.
+
+The conclusion is
+
+$$
+\exists \pi : \mathsf{Cusp} \thinspace K \thinspace ( \mathsf{Fin} \thinspace n ) , \pi . 1 = V \land \mathsf{Triv} \thinspace c \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem to_triv
+    (h : CuspRep (Gam K n c) (AdelicUnipotentRadicals K n) μ D V) :
+    ∃ π : Cusp K (Fin n), π.1 = V ∧ Triv c π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["QuotientComparison"]
+    m2["HilbertStatement"]
+    m3["SemilocalStatements"]
+    m4["CuspidalSpectrum.Main"]
+    m5["GeometricComparison.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalSpectrum.Lemmas](Lemmas.lean) · [CuspidalSpectrum.QuotientComparison](QuotientComparison.lean) · [UnitaryRepresentations.HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [UnitaryConverse.SemilocalStatements](../../LFunctions/UnitaryConverse/SemilocalStatements.lean) · [CuspidalSpectrum.Main](Main.lean) · [GeometricComparison.Main](../../TraceFormula/GeometricComparison/Main.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HarmonicAnalysis | 4 | [CuspidalSpectrum/RapidDecay](RapidDecay.lean) → [Regularity/MeanValueInequality](../../HarmonicAnalysis/Regularity/MeanValueInequality.lean) |
 | ArtinConjecture | 3 | [CuspidalSpectrum/QuotientComparison](QuotientComparison.lean) → [HarmonicCochains/EntriesTwistedCuspSpace](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/HarmonicCochains/EntriesTwistedCuspSpace.lean) |
 | Adeles | 2 | [CuspidalSpectrum/QuotientComparison](QuotientComparison.lean) → [WeightedCovolume/NormOneProjection](../../Adeles/WeightedCovolume/NormOneProjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

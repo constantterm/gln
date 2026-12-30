@@ -16,17 +16,45 @@ One exit from this directory is [LeftStabiliser](LeftStabiliser.lean), imported 
 
 [SchwartzFactorization/LeftStabiliser](LeftStabiliser.lean) → [GodementJacquetLocal/HaarMeasureIndex](../GodementJacquetLocal/HaarMeasureIndex.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LeftStabiliser.lean](LeftStabiliser.lean#L44) at line 44
+## Statement of `q_gt`
 
-~~~lean
-theorem stab_nhds {x : LF} {n : ℕ} {φ : Fn x n} (hφ : φ ∈ MatrixSchwartzSpace x n) :
-~~~
+In this directory, [SchwartzFactorization.LaurentUniqueness](LaurentUniqueness.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralVectorEquivariant.lean](IntegralVectorEquivariant.lean#L77) at line 77
+- $( x : \mathsf{LF} )$
 
-~~~lean
-theorem integralVector_equivariant {L : LL} {x : LF} {n : ℕ} {μ : Measure (x.G n)} {Φ : x.W} {σ τ : Irr x n}
-~~~
+The conclusion is
+
+$$
+1 \lt x . q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem q_gt
+    (x : LF) :
+    1 < x.q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LaurentUniqueness"]
+    m2["TensorMapEquivariant"]
+    m3["IntegralVector<br/>Equivariant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SchwartzFactorization.Defs](Defs.lean) · [SchwartzFactorization.LaurentUniqueness](LaurentUniqueness.lean) · [SchwartzFactorization.TensorMapEquivariant](TensorMapEquivariant.lean) · [SchwartzFactorization.IntegralVectorEquivariant](IntegralVectorEquivariant.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GodementJacquetLocal | 1 | [SchwartzFactorization/LeftStabiliser](LeftStabiliser.lean) → [GodementJacquetLocal/HaarMeasureIndex](../GodementJacquetLocal/HaarMeasureIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

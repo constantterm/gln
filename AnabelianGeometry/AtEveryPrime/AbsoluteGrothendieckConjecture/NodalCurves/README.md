@@ -16,17 +16,66 @@ One exit from this directory is [InducedIsomorphisms/FlagAction](InducedIsomorph
 
 [InducedIsomorphisms/FlagAction](InducedIsomorphisms/FlagAction.lean) → [NodalData/Stabilisers](../NodalSurfaceGroups/NodalData/Stabilisers.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedIsomorphisms/FlagAction.lean](InducedIsomorphisms/FlagAction.lean#L22) at line 22
+## Statement of `double_vertex_group_not_le_procyclic_atEveryPrime`
 
-~~~lean
-theorem flagAction_target_unique_atEveryPrime (hp : 2 ≤ p) (hP : ProP p π.ker) (hS : G.Str p x) (hR : G.Rig) {e : E} {b b' b'' : GraphFlag k n}
-~~~
+In this subtree, [DoubleFunctoriality.DoubleVertexGroups](DoubleFunctoriality/DoubleVertexGroups.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedIsomorphisms/Hypotheses.lean](InducedIsomorphisms/Hypotheses.lean#L8) at line 8
+- $( \mathsf{hD} : \mathsf{Dbl} \thinspace p \thinspace x \thinspace A \thinspace B \thinspace i \thinspace i^{\prime} \thinspace r \thinspace t \thinspace \mathsf{c0} )$
 
-~~~lean
-theorem induced_isomorphism_inputs_hold_atEveryPrime : InAtEveryPrime p := ⟨CrossedProductExtension.localTheoremOneCusp_holds₂_atEveryPrime p, ProPCurveIsomorphisms.groupIsoFromFieldIsoPosCusps_holds_at…
-~~~
+- $( \mathsf{hp} : 2 \le p )$
+
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace F )$
+
+- $( \mathsf{hS} : G . \mathsf{Str} \thinspace p \thinspace x )$
+
+- $( v : \mathsf{Fin} \thinspace ( G . r + 1 + ( G . r + 1 ) ) )$
+
+- $( w : D )$
+
+Here $\mathbf{N1}$ denotes `doubleVertexGroup`.
+
+The conclusion is
+
+$$
+\neg \forall d \in \mathbf{N1} \thinspace G \thinspace i \thinspace i^{\prime} \thinspace v , d \in \mathsf{Cyc} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem double_vertex_group_not_le_procyclic_atEveryPrime
+    (hD : Dbl p x A B i i' r t c0)
+    (hp : 2 ≤ p)
+    (hP : ProP p F)
+    (hS : G.Str p x)
+    (v : Fin (G.r + 1 + (G.r + 1)))
+    (w : D) :
+    ¬ ∀ d ∈ doubleVertexGroup G i i' v, d ∈ Cyc w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisersFlags"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Nodal<br/>Curves.DoubleFunctoriality.DoubleVertexGroups"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalCurves.DoubleFunctoriality.DoubleVertexGroups"]
+    m3["VertexGroupConjugates"]
+    m4["InnerAutomorphisms"]
+    m5["VertexGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedIsomorphisms.NormalisersFlags](InducedIsomorphisms/NormalisersFlags.lean) · [DoubleFunctoriality.DoubleVertexGroups](DoubleFunctoriality/DoubleVertexGroups.lean) · [DoubleFunctoriality.DoubleVertexGroups](../../../AbsoluteGrothendieckConjecture/NodalCurves/DoubleFunctoriality/DoubleVertexGroups.lean) · [DoubleFunctoriality.VertexGroupConjugates](DoubleFunctoriality/VertexGroupConjugates.lean) · [InducedIsomorphisms.InnerAutomorphisms](InducedIsomorphisms/InnerAutomorphisms.lean) · [Functoriality.VertexGroups](../NodalSurfaceGroups/Functoriality/VertexGroups.lean)
 
 ## Subdirectories
 
@@ -74,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupIsomorphisms | 1 | [NodalCurves/TreeAndVertexCurves](TreeAndVertexCurves.lean) → [CuspPreservation/CuspsAndType](../CurveGroupIsomorphisms/CuspPreservation/CuspsAndType.lean) |
 | HomologyCharacter | 1 | [NodalCurves/TreeAndVertexCurves](TreeAndVertexCurves.lean) → [CompleteCurves/Injectivity](../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/Injectivity.lean) |
 | LocalTheoremMarkedExtensions.lean | 1 | [NodalCurves/TreeAndVertexCurves](TreeAndVertexCurves.lean) → [AbsoluteGrothendieckConjecture/LocalTheoremMarkedExtensions](../LocalTheoremMarkedExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [Shift](Shift.lean), imported by [Tiling/RayChar
 
 [ModularFrames/Shift](Shift.lean) → [RayCharts/Chart](../RayCharts/Chart.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shift.lean](Shift.lean#L132) at line 132
+## Statement of `triangle`
 
-~~~lean
-theorem rel_low_up (c : ℝ) (a : ι → Tag C) (b : κ → Tag R) :
-~~~
+In this directory, [ModularFrames.LatticeRelativeLength](LatticeRelativeLength.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeFrames.lean](LatticeFrames.lean#L264) at line 264
+- $( A \thinspace B \thinspace C : L )$
 
-~~~lean
-theorem split (ξ e : E) (c β : ℝ) (hB : IsLow F.K B) :
-~~~
+The conclusion is
+
+$$
+M . \mathsf{rel} \thinspace A \thinspace C \le M . \mathsf{rel} \thinspace A \thinspace B + M . \mathsf{rel} \thinspace B \thinspace C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triangle
+    (A B C : L) :
+    M.rel A C ≤ M.rel A B + M.rel B C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeRelativeLength"]
+    m1["ChainMeets"]
+    m2["LatticeFrames"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ModularFrames.LatticeRelativeLength](LatticeRelativeLength.lean) · [ModularFrames.ChainMeets](ChainMeets.lean) · [ModularFrames.LatticeFrames](LatticeFrames.lean)
 
 ## Files here
 
@@ -58,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RayCharts | 1 | [ModularFrames/Shift](Shift.lean) → [RayCharts/Chart](../RayCharts/Chart.lean) |
 | ThetaPoints.lean | 1 | [ModularFrames/Shift](Shift.lean) → [Tiling/ThetaPoints](../ThetaPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

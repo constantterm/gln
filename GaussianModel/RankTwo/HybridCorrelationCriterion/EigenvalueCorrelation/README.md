@@ -16,17 +16,50 @@ One exit from this directory is [HardSubspaces](HardSubspaces.lean), imported by
 
 [EigenvalueCorrelation/HardSubspaces](HardSubspaces.lean) → [SmallField/HardSeparating](../../../SteinbergRankThree/ConstantExtension/SmallField/HardSeparating.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HardSubspaces.lean](HardSubspaces.lean#L125) at line 125
+## Statement of `exists_hom_closed`
 
-~~~lean
-theorem Strong.map {K F : Lin} [Tensor K] [Tensor F] (h : Strong K) (e : SitedFieldEmbedding K F) : Strong F := fun n => have ⟨𝓗, h⟩ := h n; ⟨𝓗.map e, h⟩
-~~~
+In this directory, [EigenvalueCorrelation.UltraproductReductions](UltraproductReductions.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Correlation.lean](Correlation.lean#L11) at line 11
+- $( \sigma : K . \mathsf{Hom} \thinspace A )$
 
-~~~lean
-theorem correlates [Orthogonal] [Projections] (X : RankTwoForms.Stage) (hard : Strong (Integers.constants X.L).lin) (near : X.Near) (far : X.Far) {φ : Lattices.Form}
-~~~
+- $( \mathsf{closed} : \mathsf{IsClosure} \thinspace ( \top : \mathsf{SubField} \thinspace A . k ) \thinspace \top )$
+
+The conclusion is
+
+$$
+\exists \tau : E . \mathsf{Hom} \thinspace A , \tau . \mathsf{comp} \thinspace i = \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hom_closed
+    (σ : K.Hom A)
+    (closed : IsClosure (⊤ : SubField A.k) ⊤) :
+    ∃ τ : E.Hom A, τ.comp i = σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductsAtSmallerDepth"]
+    m1["UltraproductReductions"]
+    m2["ClosedFields"]
+    m3["ResidueField"]
+    m4["UltrafilterIteration"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[EigenvalueCorrelation.ProductsAtSmallerDepth](ProductsAtSmallerDepth.lean) · [EigenvalueCorrelation.UltraproductReductions](UltraproductReductions.lean) · [Closure.ClosedFields](../../Arithmetic/Closure/ClosedFields.lean) · [EigenvalueCorrelation.ResidueField](ResidueField.lean) · [AlgebraicClasses.UltrafilterIteration](../../SignComparison/AlgebraicClasses/UltrafilterIteration.lean)
 
 ## Subdirectories
 
@@ -79,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [EigenvalueCorrelation/HardSubspaces](HardSubspaces.lean) → [SmallField/HardSeparating](../../../SteinbergRankThree/ConstantExtension/SmallField/HardSeparating.lean) |
 | BaseField | 1 | [EigenvalueCorrelation/HardSubspaces](HardSubspaces.lean) → [Existence/Main](../../BaseField/Existence/Main.lean) |
 | Geometry.lean | 1 | [EigenvalueCorrelation/Correlation](Correlation.lean) → [RankTwo/Geometry](../../Geometry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

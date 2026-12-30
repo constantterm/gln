@@ -16,17 +16,45 @@ One exit from this directory is [Entropy](Entropy.lean), imported by [FontaineMa
 
 [Family/Entropy](Entropy.lean) → [Registers/EntropyCone](../../../../Reciprocity/FontaineMazur/Registers/EntropyCone.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Entropy.lean](Entropy.lean#L193) at line 193
+## Statement of `le_trans`
 
-~~~lean
-theorem dist_info_le_of_factorsThrough {V : SampleSpace → γ} (hZ : IsLocal Z) (hZ' : IsLocal Z')
-~~~
+In this directory, [Family.Order](Order.lean#L246) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OppositeInformationPoint.lean](OppositeInformationPoint.lean#L102) at line 102
+- $( h : x \le y )$
 
-~~~lean
-theorem IsOppositeInfo.inner_info_coneAdd_nonneg (h : IsOppositeInfo (pair Z A) o)
-~~~
+The conclusion is
+
+$$
+y \le z \to x \le z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_trans
+    (h : x ≤ y) :
+    y ≤ z → x ≤ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Order"]
+    m2["SubtractInformation"]
+    m3["CoordinateSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Family.Basic](Basic.lean) · [Family.Order](Order.lean) · [Family.SubtractInformation](SubtractInformation.lean) · [Family.CoordinateSums](CoordinateSums.lean)
 
 ## Files here
 
@@ -68,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearlyUniform | 2 | [Family/Lattice](Lattice.lean) → [NearlyUniform/Extension](../NearlyUniform/Extension.lean) |
 | Reciprocity | 2 | [Family/Entropy](Entropy.lean) → [Registers/EntropyCone](../../../../Reciprocity/FontaineMazur/Registers/EntropyCone.lean) |
 | SpectralMeasure | 2 | [Family/Steps](Steps.lean) → [SpectralMeasure/Defs](../SpectralMeasure/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

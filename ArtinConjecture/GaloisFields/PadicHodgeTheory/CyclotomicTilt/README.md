@@ -16,17 +16,45 @@ One exit from this directory is [Injectivity](Injectivity.lean), imported by [Au
 
 [CyclotomicTilt/Injectivity](Injectivity.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Injectivity.lean](Injectivity.lean#L59) at line 59
+## Statement of `ev_X`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.gammaSubOneInjectiveAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.GammaSubOneInjectiveAllPrimes := by
-~~~
+In this directory, [CyclotomicTilt.ComplementSubspace](ComplementSubspace.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrderRaising.lean](OrderRaising.lean#L4) at line 4
+- $( z : \mathsf{Fl} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.gammaSubOneRaisesOrderAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.GammaSubOneRaisesOrderAllPrimes := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace z \thinspace X = \mathsf{piT} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_X
+    (z : Fl p) :
+    ev z X = piT z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterPowerValuation"]
+    m1["ComplementSubspace"]
+    m2["PolynomialOrthogonality"]
+    m3["TwistedActionIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CyclotomicTilt.CharacterPowerValuation](CharacterPowerValuation.lean) · [CyclotomicTilt.ComplementSubspace](ComplementSubspace.lean) · [CyclotomicTilt.PolynomialOrthogonality](PolynomialOrthogonality.lean) · [CyclotomicDescent.TwistedActionIdentity](../CyclotomicDescent/TwistedActionIdentity.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [CyclotomicTilt/Injectivity](Injectivity.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
 | CyclotomicDescent | 2 | [CyclotomicTilt/ComplementStable](ComplementStable.lean) → [CyclotomicDescent/Stability](../CyclotomicDescent/Stability.lean) |
 | Algebra | 1 | [CyclotomicTilt/CharacterNorm](CharacterNorm.lean) → [AdicCompletion/CoefficientRing](../../Algebra/AdicCompletion/CoefficientRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

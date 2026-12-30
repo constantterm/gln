@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [ZetaFamilies/Statement](Statement.lean) → [FamilyAssembly/Main](../../Statements/FamilyAssembly/Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L5) at line 5
+## Statement of `t_mem`
 
-~~~lean
-def ZetaFamiliesTheoremOfInputs : Prop := ∀ [CanP], Up → AutomorphicInputs → CoefficientRingProperties → WeightRingProperties → FinOrderCharsZariskiDense → FamilyThroughAnchorTheorems → UltrapowerFamily…
-~~~
+In a related module on the import path, [LocalComponents.InducedApproximants](../../../SolubleLayers/AutomorphicForms/LocalComponents/InducedApproximants.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $\lbrace g \rbrace$
 
-~~~lean
-def HasCompatibleBases (B : Base) (Z : ArtinSoluble.Z.Base B.p) (E : ArtinSoluble.ImagQuad B.p) : Prop :=
-~~~
+- $( h : g \in \mathsf{Gal} \thinspace D . K )$
+
+- $( a \thinspace b )$
+
+The conclusion is
+
+$$
+( A . t \thinspace a )^{-1} \cdot g \cdot A . t \thinspace b \in \mathsf{Gal} \thinspace D . K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t_mem
+    {g}
+    (h : g ∈ Gal D.K)
+    (a b) :
+    (A.t a)⁻¹ * g * A.t b ∈ Gal D.K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaFamilies.Statement"]
+    m1["InducedApproximants"]
+    m2["Defs"]
+    m3["CyclicInduction.<br/>Statement"]
+    m4["Main"]
+    m5["Induced"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m5 --> m1
+```
+
+[ZetaFamilies.Statement](Statement.lean) · [LocalComponents.InducedApproximants](../../../SolubleLayers/AutomorphicForms/LocalComponents/InducedApproximants.lean) · [ZetaFamilies.Defs](Defs.lean) · [CyclicInduction.Statement](../../AutomorphicForms/CyclicInduction/Statement.lean) · [FamilyAssembly.Main](../../Statements/FamilyAssembly/Main.lean) · [Representations.Induced](../../../SolubleLayers/SelmerGroups/Representations/Induced.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ZetaFamilies/Statement](Statement.lean) → [LocalComponents/InducedApproximants](../../../SolubleLayers/AutomorphicForms/LocalComponents/InducedApproximants.lean) |
 | Statements | 1 | [ZetaFamilies/Statement](Statement.lean) → [FamilyAssembly/Main](../../Statements/FamilyAssembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

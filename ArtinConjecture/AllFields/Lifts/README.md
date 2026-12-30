@@ -16,17 +16,47 @@ One exit from this directory is [WordSequenceDefs](WordSequenceDefs.lean), impor
 
 [Lifts/WordSequenceDefs](WordSequenceDefs.lean) → [PatchedLimit/Stages](../SphereSpectrum/PatchedLimit/Stages.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WordSequenceDefs.lean](WordSequenceDefs.lean#L56) at line 56
+## Statement of `eq_iff_elementCoord_eq`
 
-~~~lean
-theorem H1.mono {Pa : Patched E O} {I : ∀ k, Ideal (Stalk p κ (TorOf le S N k))} (h : H1 n Pa I) {n'} (l : n' ≤ n) : H1 n' Pa I := by
-~~~
+In this subtree, [LocalLifts.ProPSubgroup](LiftingRing/LocalLifts/ProPSubgroup.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Classicality/Control/Hecke.lean](Classicality/Control/Hecke.lean#L134) at line 134
+- $\lbrace g \thinspace h : \mathsf{El} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem exists_stands (le : ∀ w, P w → w ∈ c.S) : ∃ op : MvPolynomial ({v // v ∉ c.S} × Fin N) O →ₗ[O] MonoidAlgebra O (GLa K N), ∀ T, Stands c P ι a T (op T) := by
-~~~
+The conclusion is
+
+$$
+g = h \leftrightarrow \forall i , \mathsf{cd} \thinspace g \thinspace i = \mathsf{cd} \thinspace h \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_iff_elementCoord_eq
+    {g h : El n R} :
+    g = h ↔ ∀ i, cd g i = cd h i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representability"]
+    m1["ProPSubgroup"]
+    m2["PadicPowers"]
+    m3["MemLp"]
+    m4["LocalHomomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LiftingRing.Representability](LiftingRing/Representability.lean) · [LocalLifts.ProPSubgroup](LiftingRing/LocalLifts/ProPSubgroup.lean) · [LocalLifts.PadicPowers](LiftingRing/LocalLifts/PadicPowers.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [LocalLifts.LocalHomomorphisms](LiftingRing/LocalLifts/LocalHomomorphisms.lean)
 
 ## Subdirectories
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 14 | [Control/Embeddings](Classicality/Control/Embeddings.lean) → [CuspForms/ClassicalWeight](../EveryField/PatchedComplexes/CuspForms/ClassicalWeight.lean) |
 | SphereSpectrum | 6 | [Lifts/WordSequenceDefs](WordSequenceDefs.lean) → [PatchedLimit/LevelColimit](../SphereSpectrum/PatchedLimit/LevelColimit.lean) |
 | AllFieldsProofs | 4 | [Control/Hecke](Classicality/Control/Hecke.lean) → [DualTwist/HeckeOperators](../../AllFieldsProofs/EveryField/Automorphy/DualTwist/HeckeOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

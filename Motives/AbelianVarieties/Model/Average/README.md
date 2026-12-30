@@ -16,17 +16,47 @@ One exit from this directory is [Size](Size.lean), imported by [Shtukas/Model/Ca
 
 [Average/Size](Size.lean) → [Model/CategoryWithReadings](../../Shtukas/Model/CategoryWithReadings.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Size.lean](Size.lean#L29) at line 29
+## Statement of `excess_ind`
 
-~~~lean
-theorem size_average_bound (S : Sites D) {n : ℕ} {P : ℕ → L.Sub Unit} (h : Marks D m) (h' : Marks D m') (k : Marks D b)
-~~~
+In this directory, [Average.SmallHeightComplementary](SmallHeightComplementary.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L26) at line 26
+- $( A : \alpha )$
 
-~~~lean
-theorem av_eq_average₂ (h : Marks D m) {T : Finset Nat.Primes} (z : ∀ ω : PrimePlace L, ω.1 ∉ T → m ω = 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{excess} \thinspace ( \mathsf{ind} \thinspace A ) \thinspace 0 \thinspace 0 = \mathsf{rk} \thinspace A \land \mathsf{excess} \thinspace ( \mathsf{ind} \thinspace A ) \thinspace 0 \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_ind
+    (A : α) :
+    excess (ind A) 0 0 = rk A ∧ excess (ind A) 0 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Averages.Main"]
+    m1["SmallHeightComplementary"]
+    m2["SmallHeightSections"]
+    m3["Fan.Main"]
+    m4["Table"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Averages.Main](../../../../GaussianModel/Foundations/Motives/Averages/Main.lean) · [Average.SmallHeightComplementary](SmallHeightComplementary.lean) · [Average.SmallHeightSections](SmallHeightSections.lean) · [Fan.Main](../../../../GaussianModel/FiniteCovers/Algebraicity/Fan/Main.lean) · [Model.Table](../Table.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shtukas | 3 | [Average/Size](Size.lean) → [Model/CategoryWithReadings](../../Shtukas/Model/CategoryWithReadings.lean) |
 | Table.lean | 1 | [Average/SmallHeightSections](SmallHeightSections.lean) → [Model/Table](../Table.lean) |
 | Tensor.lean | 1 | [Average/SmallHeightSections](SmallHeightSections.lean) → [Model/Tensor](../Tensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

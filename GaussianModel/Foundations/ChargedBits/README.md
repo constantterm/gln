@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [ChargedBits/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `mem_fixed`
 
-~~~lean
-theorem exists_charges (S : Steps L) (hS : S.Y = fun ξ t => ρ.fixed (O.e ξ t)) :
-~~~
+In this directory, [ChargedBits.Main](Main.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace x \rbrace$
 
-~~~lean
-structure IsGate (I : Set β) (γ : Perm (β → Bool)) : Prop where
-~~~
+The conclusion is
+
+$$
+x \in \rho . \mathsf{fixed} \thinspace a \leftrightarrow \rho . \mathsf{op} \thinspace a \thinspace ( x \thinspace ( ) ) = x \thinspace ( )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fixed
+    {x} :
+    x ∈ ρ.fixed a ↔ ρ.op a (x ()) = x ()
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorRelations"]
+    m1["Main"]
+    m2["RiemannHypothesis"]
+    m3["GatesAndCharges"]
+    m4["Conditioning"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChargedBits.OperatorRelations](OperatorRelations.lean) · [ChargedBits.Main](Main.lean) · [Assembly.RiemannHypothesis](../Assembly/RiemannHypothesis.lean) · [Assembly.GatesAndCharges](../Assembly/GatesAndCharges.lean) · [Splitting.Conditioning](../Motives/Readings/Splitting/Conditioning.lean)
 
 ## Files here
 
@@ -82,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cube | 3 | [ChargedBits/InitialAction](InitialAction.lean) → [InfinitelyManySites/FiniteStage](../Cube/InfinitelyManySites/FiniteStage.lean) |
 | Assembly | 2 | [ChargedBits/Main](Main.lean) → [Assembly/GatesAndCharges](../Assembly/GatesAndCharges.lean) |
 | Theta | 2 | [ChargedBits/Defs](Defs.lean) → [Marks/Gates](../Theta/Marks/Gates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

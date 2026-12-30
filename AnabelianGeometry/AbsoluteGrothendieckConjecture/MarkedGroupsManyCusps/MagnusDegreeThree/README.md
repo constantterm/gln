@@ -16,17 +16,53 @@ One exit from this directory is [DegreeThreeEquations](DegreeThreeEquations.lean
 
 [MagnusDegreeThree/DegreeThreeEquations](DegreeThreeEquations.lean) → [Logarithm/BinomialPowers](../../CuspSections/Logarithm/BinomialPowers.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeThreeEquations.lean](DegreeThreeEquations.lean#L180) at line 180
+## Statement of `reducedMagnus_one`
 
-~~~lean
-theorem exists_degree_three_equations (hH0 : IsOpen (H0 : Set (padicInertiaSubgroup p))) (hμ : isMagnusSeries p gen μ)
-~~~
+In this directory, [MagnusDegreeThree.InverseCuspGenerator](InverseCuspGenerator.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseCuspGenerator.lean](InverseCuspGenerator.lean#L125) at line 125
+$$
+( h \mu : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace ( \mathsf{bs} \thinspace \alpha \thinspace \beta \thinspace x ) \thinspace \mu )
+$$
 
-~~~lean
-theorem map_last_inv_eq_einv_chi (hH : MarkedGroupHypotheses p H0 V ρ α β x e) (σ : H0) :
-~~~
+Here $\mathbf{N1}$ denotes `magnusCoordHandleWords`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \mu \thinspace 1 = \mathsf{wordSeriesOne}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reducedMagnus_one
+    (hμ : IsMagnusSeries₂ p (bs α β x) μ) :
+    magnusCoordHandleWords p μ 1 = wordSeriesOne
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InverseCuspGenerator"]
+    m2["FreeBasis"]
+    m3["BlockStructure"]
+    m4["MagnusAction"]
+    m5["LetterCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MagnusDegreeThree.Defs](Defs.lean) · [MagnusDegreeThree.InverseCuspGenerator](InverseCuspGenerator.lean) · [ProjectorKernelDimension.FreeBasis](../ProjectorKernelDimension/FreeBasis.lean) · [MagnusDegreeThree.BlockStructure](BlockStructure.lean) · [MagnusDegreeThree.MagnusAction](MagnusAction.lean) · [Assembly.LetterCoefficient](../../CuspSections/Assembly/LetterCoefficient.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [MagnusDegreeThree/Main](Main.lean) → [MagnusDegreeThree/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusDegreeThree/Main.lean) |
 | CuspSections | 2 | [MagnusDegreeThree/DegreeThreeEquations](DegreeThreeEquations.lean) → [Logarithm/BinomialPowers](../../CuspSections/Logarithm/BinomialPowers.lean) |
 | Assembly | 1 | [MagnusDegreeThree/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

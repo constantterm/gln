@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [GaussPointBase/Main](Main.lean) → [PlaneSplitting/Main](../../ConstantClasses/PlaneSplitting/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `gaussAffineCoord_ne_zero`
 
-~~~lean
-theorem existsBaseOverOpenImage_holds : existsBaseOverOpenImage := by
-~~~
+In this directory, [GaussPointBase.StableFields](StableFields.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormHypotheses.lean](NormHypotheses.lean#L78) at line 78
+- $( i : \mathsf{Fin} \thinspace ( d + 0 ) )$
 
-~~~lean
-theorem imageFieldGaussBase_norm_hypotheses (hB : coordinateNormBounds c up) (hN : (imageFieldGaussBase P hHT Q t N hm).sDom)
-~~~
+Here $\mathbf{N1}$ denotes `gaussAffineCoord`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace P \thinspace i \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussAffineCoord_ne_zero
+    (i : Fin (d + 0)) :
+    gaussAffineCoord P i ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frame"]
+    m1["StableFields"]
+    m2["Construction"]
+    m3["NormHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaussPointBase.Frame](Frame.lean) · [GaussPointBase.StableFields](StableFields.lean) · [GaussPointBase.Construction](Construction.lean) · [GaussPointBase.NormHypotheses](NormHypotheses.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GaussPointBase/Main](Main.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) |
 | AtEveryPrime | 1 | [GaussPointBase/Main](Main.lean) → [GaussPointBase/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/OpenGroupSplitting/GaussPointBase/Main.lean) |
 | ConstantClasses | 1 | [GaussPointBase/Main](Main.lean) → [PlaneSplitting/Main](../../ConstantClasses/PlaneSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

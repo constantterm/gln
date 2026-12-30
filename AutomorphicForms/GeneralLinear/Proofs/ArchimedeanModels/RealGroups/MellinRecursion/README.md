@@ -16,17 +16,49 @@ One exit from this directory is [DiagonalVectorField](DiagonalVectorField.lean),
 
 [MellinRecursion/DiagonalVectorField](DiagonalVectorField.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [DiagonalVectorField.lean](DiagonalVectorField.lean#L58) at line 58
+## Statement of `conjParameter_conjParameter₆`
 
-~~~lean
-theorem main : UpperBlockRestrictionSmooth := by
-~~~
+In this directory, [MellinRecursion.ConjugateCharacter](ConjugateCharacter.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstRowVectorField.lean](FirstRowVectorField.lean#L39) at line 39
+- $( \xi : \mathsf{CharacterEntry} )$
 
-~~~lean
-theorem main : FirstRowFieldsOnWhittakerFunction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace ( \mathsf{cj} \thinspace \xi ) = \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjParameter_conjParameter₆
+    (ξ : CharacterEntry) :
+    cj (cj ξ) = ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WordEvaluation"]
+    m1["ConjugateCharacter"]
+    m2["DirectionalDerivative"]
+    m3["StableSpace"]
+    m4["SupportLemmas"]
+    m5["ShiftRelation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MellinRecursion.WordEvaluation](WordEvaluation.lean) · [MellinRecursion.ConjugateCharacter](ConjugateCharacter.lean) · [MatrixDerivatives.DirectionalDerivative](../MatrixDerivatives/DirectionalDerivative.lean) · [MellinRecursion.StableSpace](StableSpace.lean) · [CapelliOperator.SupportLemmas](../CapelliOperator/SupportLemmas.lean) · [PeelingInduction.ShiftRelation](../PeelingInduction/ShiftRelation.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [MellinRecursion/DiagonalVectorField](DiagonalVectorField.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | CapelliOperator | 2 | [MellinRecursion/ConjugateCharacter](ConjugateCharacter.lean) → [CapelliOperator/SupportLemmas](../CapelliOperator/SupportLemmas.lean) |
 | PeelingInduction | 1 | [MellinRecursion/ConjugateCharacter](ConjugateCharacter.lean) → [PeelingInduction/ShiftRelation](../PeelingInduction/ShiftRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [CountableFamily](CountableFamily.lean), importe
 
 [AlgebraicClosure/CountableFamily](CountableFamily.lean) → [Tower/BaseIsCover](../Comparison/Tower/BaseIsCover.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CountableFamily.lean](CountableFamily.lean#L118) at line 118
+## Statement of `forall_sqSizes`
 
-~~~lean
-theorem exists_stock {X} (m : X ∈ legProductSystems F) (o : X.Over F.sqConsts ⊤) :
-~~~
+In this directory, [AlgebraicClosure.TwoHeights](TwoHeights.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltraproductOperators.lean](UltraproductOperators.lean#L86) at line 86
+- $\lbrace p : \mathsf{Height} \thinspace F . \mathsf{sqConsts} \thinspace \top \to \mathsf{Prop} \rbrace$
 
-~~~lean
-@[simp] theorem toUltra_ultraproductOpHom (a : I → Op Ω) : toUltra 𝒰 (ultraproductOpHom 𝒰 a) = UltraPower.mk 𝒰 a := (exists_toUltra 𝒰 Ω).choose_spec a
-~~~
+Here $\mathbf{N1}$ denotes `squareConstsHeight`.
+
+The conclusion is
+
+$$
+( \forall h \in F . \mathsf{sqSizes} , p \thinspace h ) \leftrightarrow \forall b , p \thinspace ( \mathbf{N1} \thinspace F \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem forall_sqSizes
+    {p : Height F.sqConsts ⊤ → Prop} :
+    (∀ h ∈ F.sqSizes, p h) ↔ ∀ b, p (squareConstsHeight F b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveOverCurve"]
+    m1["TwoHeights"]
+    m2["CurveHeight"]
+    m3["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicClosure.CurveOverCurve](CurveOverCurve.lean) · [AlgebraicClosure.TwoHeights](TwoHeights.lean) · [AlgebraicClosure.CurveHeight](CurveHeight.lean) · [AlgebraicClosure.Sections](Sections.lean)
 
 ## Subdirectories
 
@@ -86,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 2 | [AlgebraicClosure/CountableFamily](CountableFamily.lean) → [Tower/BaseIsCover](../Comparison/Tower/BaseIsCover.lean) |
 | Diagonal | 1 | [AlgebraicClosure/UltraproductOperators](UltraproductOperators.lean) → [ShtukaModels/ShtukaTotalSpace](../../Diagonal/ShtukaModels/ShtukaTotalSpace.lean) |
 | Lengths | 1 | [AlgebraicClosure/OneLeg](OneLeg.lean) → [Lengths/BandRing](../Lengths/BandRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

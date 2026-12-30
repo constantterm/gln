@@ -16,17 +16,50 @@ One exit from this directory is [ComparisonVariant](ComparisonVariant.lean), imp
 
 [PairingSeries/ComparisonVariant](ComparisonVariant.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComparisonVariant.lean](ComparisonVariant.lean#L6) at line 6
+## Statement of `card_bd`
 
-~~~lean
-theorem ArtinGalois.PW.bridge102J3_holds : ArtinGalois.PW.Bridge102J3 := by
-~~~
+In this directory, [PairingSeries.RootBound](RootBound.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuations.lean](Continuations.lean#L9) at line 9
+- $( f : \mathbf{N1} . \mathsf{Form} \thinspace k )$
 
-~~~lean
-theorem pairingContinuationsAgree_holds : ArtinGalois.PW.PairingContinuationsAgree := by
-~~~
+- $( \mathsf{hf} : \mathsf{ArtinGalois} . \mathsf{Aut} . \mathsf{Sph} \thinspace f . \varphi )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , \forall w , ( \mathsf{Multiset} . \mathsf{card} \thinspace ( \mathsf{roots} \thinspace f \thinspace w ) : \mathbb{R} ) \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_bd
+    (f : RamanujanSelberg.Form k)
+    (hf : ArtinGalois.Aut.Sph f.φ) :
+    ∃ C : ℝ, ∀ w, (Multiset.card (roots f w) : ℝ) ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormBound"]
+    m1["RootBound"]
+    m2["Normalisation"]
+    m3["Twist"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PairingSeries.FormBound](FormBound.lean) · [PairingSeries.RootBound](RootBound.lean) · [RankinSelbergPairing.Normalisation](../RankinSelbergPairing/Normalisation.lean) · [PairingSeries.Twist](Twist.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VerticalStripBounds | 5 | [PairingSeries/ComparisonVariant](ComparisonVariant.lean) → [VerticalStripBounds/SideConditions](../VerticalStripBounds/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

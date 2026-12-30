@@ -16,17 +16,46 @@ One exit from this directory is [Part02](Part02.lean), imported by [CurvesOverTo
 
 [Zeros/Part02](Part02.lean) → [CuspMatching/CompactAutomorphismGroup](../CompactAutomorphismGroup.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L26) at line 26
+## Statement of `keptPowerLinesTrivial_holds`
 
-~~~lean
-theorem keptPowerLinesTrivialSubnormal_of_bigLayersCofinal (bg : BigLayersCofinal) (op : OpenPartsConjugateCharacters) (wg : FinitelyManyWalls₂) (zt : KeptPowerLinesTrivial) : KeptPowerLinesTrivialSubno…
-~~~
+In this directory, [Zeros.Part01](Part01.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `KeptPowerLinesTrivial`.
 
-~~~lean
-theorem keptPowerLinesTrivial_holds : KeptPowerLinesTrivial := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keptPowerLinesTrivial_holds :
+    KeptPowerLinesTrivial
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly.Part01"]
+    m1["Zeros.Part01"]
+    m2["Tower"]
+    m3["PointValues"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.Part01](../../../HyperbolicCurves/Assembly/Part01.lean) · [Zeros.Part01](Part01.lean) · [Assembly.Tower](../../../HyperbolicCurves/Assembly/Tower.lean) · [Statements.PointValues](../../Statements/PointValues.lean) · [MainTheorems.Reduction](../../MainTheorems/Reduction.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorems | 2 | [Zeros/Part01](Part01.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | CompactAutomorphismGroup.lean | 1 | [Zeros/Part02](Part02.lean) → [CuspMatching/CompactAutomorphismGroup](../CompactAutomorphismGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [NonSemisimple/Main](Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `part_onto`
 
-~~~lean
-theorem result : Result := fun a ε rec L F _ _ =>
-~~~
+In this directory, [NonSemisimple.GradedTraces](GradedTraces.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L24) at line 24
+- $( i : \mathsf{Fin} \thinspace s )$
 
-~~~lean
-def cut (j : ℕ) (φ : WeilDeligneTheory.Par x) : WeilDeligneTheory.Par x := φ.bind fun a => (Multiset.range (a.1.2 + 1 - j)).map fun i : ℕ => ((a.1.1, 0), a.2 + (a.1.2 : ℝ) / 2 - i)
-~~~
+- $( u : \mathsf{Fin} \thinspace ( d \thinspace i ) \to E )$
+
+The conclusion is
+
+$$
+\exists v \in \mathsf{flag} \thinspace e \thinspace ( i + 1 ) , \mathsf{part} \thinspace e \thinspace i \thinspace v = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem part_onto
+    (i : Fin s)
+    (u : Fin (d i) → E) :
+    ∃ v ∈ flag e (i + 1), part e i v = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GradedTraces"]
+    m2["PrimitiveTraces"]
+    m3["MultisetCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NonSemisimple.Statement](Statement.lean) · [NonSemisimple.GradedTraces](GradedTraces.lean) · [WeilDeligne.PrimitiveTraces](../../../Functoriality/SmallRank/GaloisRepresentations/WeilDeligne/PrimitiveTraces.lean) · [NonSemisimple.MultisetCharacters](MultisetCharacters.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Constituents | 5 | [NonSemisimple/IwahoriFixedVectors](IwahoriFixedVectors.lean) → [Constituents/AutomorphicRealisation](../Constituents/AutomorphicRealisation.lean) |
 | Main.lean | 1 | [NonSemisimple/Main](Main.lean) → [Results/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

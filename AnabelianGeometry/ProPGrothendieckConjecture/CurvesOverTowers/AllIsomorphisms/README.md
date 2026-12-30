@@ -16,17 +16,50 @@ One exit from this directory is [CyclotomicClass](CyclotomicClass.lean), importe
 
 [AllIsomorphisms/CyclotomicClass](CyclotomicClass.lean) → [LemmasPart14/Part07](../../LemmasTwo/SectionTwo/LemmasPart14/Part07.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicClass.lean](CyclotomicClass.lean#L86) at line 86
+## Statement of `exists_place_not_mem_C`
 
-~~~lean
-theorem padicCharacterExistence_holds : PadicCharacterExistence := by
-~~~
+In this subtree, [Kernel.Contradiction](Kernel/Contradiction.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvarianceNearIdentity.lean](InvarianceNearIdentity.lean#L61) at line 61
+- $( \mathsf{p2} : p \ne 2 )$
 
-~~~lean
-theorem pointsGiveOneSection_of_boundedOrbitCompactness (zw : FixedClassesHaveNoForm) (cp : BoundedOrbitCompactness) (il : LocalInvarianceWithoutForm) (rc : SumsOverFibres) (ry : OnePoleHighOrderZero) (…
-~~~
+- $( A : \mathsf{CurveWithCusps} \thinspace Z )$
+
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists V , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace V \land V \notin A . C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_place_not_mem_C
+    (p2 : p ≠ 2)
+    (A : CurveWithCusps Z) :
+    ∃ V, IsPlaceTrivialOnConstants ℚ_[p] V ∧ V ∉ A.C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteIndex"]
+    m1["Contradiction"]
+    m2["Main"]
+    m3["AllIsomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kernel.FiniteIndex](Kernel/FiniteIndex.lean) · [Kernel.Contradiction](Kernel/Contradiction.lean) · [Kernel.Main](Kernel/Main.lean) · [MainTheorems.AllIsomorphisms](../MainTheorems/AllIsomorphisms.lean)
 
 ## Subdirectories
 
@@ -72,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 13 | [AllIsomorphisms/BoundedDegreeCompactness](BoundedDegreeCompactness.lean) → [MainTheorems/AllIsomorphisms](../MainTheorems/AllIsomorphisms.lean) |
 | GraphsAndZeros | 1 | [Lemmas/Part01](Lemmas/Part01.lean) → [ZeroLocus/DisjointSheets](../GraphsAndZeros/ZeroLocus/DisjointSheets.lean) |
 | LemmasTwo | 1 | [AllIsomorphisms/CyclotomicClass](CyclotomicClass.lean) → [LemmasPart14/Part07](../../LemmasTwo/SectionTwo/LemmasPart14/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

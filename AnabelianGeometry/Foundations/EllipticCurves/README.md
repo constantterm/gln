@@ -16,17 +16,49 @@ One exit from this directory is [DivisorPushforward/LegendreEquation](DivisorPus
 
 [DivisorPushforward/LegendreEquation](DivisorPushforward/LegendreEquation.lean) → [PicardFrobeniusEigenpart/InfinitelyManyValues](../Curves/PicardFrobeniusEigenpart/InfinitelyManyValues.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DivisorPushforward/LegendreEquation.lean](DivisorPushforward/LegendreEquation.lean#L96) at line 96
+## Statement of `hasNoPolarPart_iff_polar_eq_zero`
 
-~~~lean
-theorem legendre_equation_of_nonsingular₂ {M : Type} [Field M] {b x y : M} (h : (LegendreAffineCurve b).Nonsingular x y) : y ^ 2 = x * (x - 1) * (x - b) :=
-~~~
+In this subtree, [ChordFunctionClass.Monomial](ChordFunctionClass/Monomial.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LegendreCurve/PlacesPointsBijection.lean](LegendreCurve/PlacesPointsBijection.lean#L42) at line 42
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem valueAtPlace_bijective_of_generic [IsAlgClosed K] (hSP : ArtinSchreierPicard.SmoothPlanePointProposition) {a : K} (ha : IsLegendreParameter a) {u : PtL a L} (hG : PadicSections.G.LocalCurveModel…
-~~~
+The conclusion is
+
+$$
+\mathsf{HasNoPolarPart} \thinspace L \thinspace x \leftrightarrow \mathsf{po} \thinspace ( L . \mathsf{co} \thinspace x ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasNoPolarPart_iff_polar_eq_zero
+    {x : K} :
+    HasNoPolarPart L x ↔ po (L.co x) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Monomial"]
+    m2["UnitAndRootStatements"]
+    m3["Factorisation"]
+    m4["PullbackMap"]
+    m5["ChordUnit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ChordFunctionClass.Part01](ChordFunctionClass/Part01.lean) · [ChordFunctionClass.Monomial](ChordFunctionClass/Monomial.lean) · [ChordFunction.UnitAndRootStatements](ChordFunction/UnitAndRootStatements.lean) · [ChordFunction.Factorisation](ChordFunction/Factorisation.lean) · [LegendreLift.PullbackMap](LegendreLift/PullbackMap.lean) · [PointsNearOrigin.ChordUnit](PointsNearOrigin/ChordUnit.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ theorem valueAtPlace_bijective_of_generic [IsAlgClosed K] (hSP : ArtinSchreierPi
 | Assembly | 33 | [ApproximateAddition/Main](ApproximateAddition/Main.lean) → [CurveModels/Part03](../Assembly/CurveModels/Part03.lean) |
 | ProPGrothendieckConjecture | 16 | [LegendreLift/LiftExistence](LegendreLift/LiftExistence.lean) → [SectionOne/Part09](../../ProPGrothendieckConjecture/LemmasOne/SectionOne/Part09.lean) |
 | PadicHodgeTheory | 14 | [PointsNearOrigin/ClassToPoint](PointsNearOrigin/ClassToPoint.lean) → [CoverOverTilt/LargePoints](../PadicHodgeTheory/CoverOverTilt/LargePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

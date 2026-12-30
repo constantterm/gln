@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Square/Inductive
 
 [GeometricData/Main](Main.lean) → [InductiveStep/BothFactors](../InductiveStep/BothFactors.lean) → … 8 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `Suits.model_eq`
 
-~~~lean
-theorem exists_bases (full : T.IsFull) (gen : Powers.HasGenerators S.F.consts) {Γ : Set (Special n)} (count : Γ.Countable) :
-~~~
+In this directory, [GeometricData.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SquareData.lean](SquareData.lean#L104) at line 104
+- $\lbrace P : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem eventually_double (gen : Powers.HasGenerators S.F.consts) (C) :
-~~~
+- $\lbrace d \rbrace$
+
+- $[ \mathsf{Meets} \thinspace d \thinspace P ]$
+
+- $\lbrace W : \mathsf{Counted} \thinspace P \rbrace$
+
+- $( A \thinspace B : W . \mathsf{Atlas} )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Suits} \thinspace A . \mathsf{places} \thinspace B , s . \mathsf{places} . \mathsf{model} = B . \mathsf{model}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Suits.model_eq
+    {P : Type}
+    {d}
+    [Meets d P]
+    {W : Counted P}
+    (A B : W.Atlas) :
+    ∃ s : Suits A.places B, s.places.model = B.model
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalSpaceData"]
+    m1["Main"]
+    m2["InscribedOutlines"]
+    m3["BothFactors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GeometricData.TotalSpaceData](TotalSpaceData.lean) · [GeometricData.Main](Main.lean) · [SheetRelations.InscribedOutlines](../RankReadings/SheetRelations/InscribedOutlines.lean) · [InductiveStep.BothFactors](../InductiveStep/BothFactors.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InductiveStep | 2 | [GeometricData/Main](Main.lean) → [InductiveStep/BothFactors](../InductiveStep/BothFactors.lean) |
 | RankReadings | 1 | [GeometricData/SquareData](SquareData.lean) → [SheetRelations/InscribedOutlines](../RankReadings/SheetRelations/InscribedOutlines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

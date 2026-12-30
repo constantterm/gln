@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [AbelianCharacters/Main](Main.lean) → [AutomorphicFamilies/WeilTraceSum](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `R_eq_one`
 
-~~~lean
-theorem ArtinGalois.AbelianExtensionCharacters.nStepChars_holds : ArtinGalois.AbelianExtensionCharacters.NStepChars := by
-~~~
+In this directory, [AbelianCharacters.GaloisCharacters](GaloisCharacters.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularRepresentation.lean](RegularRepresentation.lean#L80) at line 80
+- $( g : F . \mathsf{fixingSubgroup} )$
 
-~~~lean
-theorem sum_artin {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r) (hC : Comp)…
-~~~
+The conclusion is
+
+$$
+R \thinspace \mathsf{hal} \thinspace g = 1 \leftrightarrow ( g : \mathsf{AbsGaloisRat} ) \in \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem R_eq_one
+    (g : F.fixingSubgroup) :
+    R hal g = 1 ↔ (g : AbsGaloisRat) ∈ DworkFamily.St.Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalAlgebra"]
+    m1["GaloisCharacters"]
+    m2["RegularRepresentation"]
+    m3["PrimeOfEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AbelianCharacters.LocalAlgebra](LocalAlgebra.lean) · [AbelianCharacters.GaloisCharacters](GaloisCharacters.lean) · [AbelianCharacters.RegularRepresentation](RegularRepresentation.lean) · [DecompositionGroups.PrimeOfEmbedding](../../NumberFields/DecompositionGroups/PrimeOfEmbedding.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinGlobalization | 1 | [AbelianCharacters/RegularRepresentation](RegularRepresentation.lean) → [ArtinGlobalization/VirtualDifferences](../ArtinGlobalization/VirtualDifferences.lean) |
 | Assembly | 1 | [AbelianCharacters/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | NumberFields | 1 | [AbelianCharacters/GaloisCharacters](GaloisCharacters.lean) → [DecompositionGroups/PrimeOfEmbedding](../../NumberFields/DecompositionGroups/PrimeOfEmbedding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

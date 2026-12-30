@@ -16,17 +16,49 @@ One exit from this directory is [NoNode/Statement](NoNode/Statement.lean), impor
 
 [NoNode/Statement](NoNode/Statement.lean) → [Converse/ProPGroupOfCurve](../ProfiniteSurfaceGroupLocalTheorem/Converse/ProPGroupOfCurve.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NoNode/Statement.lean](NoNode/Statement.lean#L12) at line 12
+## Statement of `mem_conjActingSubgroup_iff`
 
-~~~lean
-structure FinitelyRamifiedPretower {X : Base p} (A : Arith X) extends Pre0 A where
-~~~
+In this subtree, [NoNode.Forms](NoNode/Forms.lean#L265) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoNode/Forms.lean](NoNode/Forms.lean#L1080) at line 1080
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem closedSurfaceTowers_Conj1 : ConjugationStatement p := OM.conj_main (p := p) (gaussFieldIsometricEmbeddings_holds₂ p) (etaEmbeddingNaturality_holds p)
-~~~
+Here $\mathbf{N1}$ denotes `ArithSemidirectProduct`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingSubgroup_iff
+    (x : ArithSemidirectProduct A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceStabilizers"]
+    m1["Forms"]
+    m2["HyperplanePointClass"]
+    m3["RamifiedTowerPoints"]
+    m4["FormsPointsClasses"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[NoNode.PlaceStabilizers](NoNode/PlaceStabilizers.lean) · [NoNode.Forms](NoNode/Forms.lean) · [NoNode.HyperplanePointClass](NoNode/HyperplanePointClass.lean) · [NoNode.RamifiedTowerPoints](NoNode/RamifiedTowerPoints.lean) · [NoNode.FormsPointsClasses](NoNode/FormsPointsClasses.lean)
 
 ## Subdirectories
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 25 | [PuncturedCurveTower/UnramifiedSection](PuncturedCurveTower/UnramifiedSection.lean) → [CompleteCurves/UnramifiedSection](../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/UnramifiedSection.lean) |
 | NonsplitCompleteCurves | 8 | [CompleteCurveRecognition/TheoremsFromClasses](CompleteCurveRecognition/TheoremsFromClasses.lean) → [LocalSection/InertiaHypotheses](../NonsplitCompleteCurves/LocalSection/InertiaHypotheses.lean) |
 | CompleteCurvesLocalTheorem | 7 | [CompleteCurvesLocal/WeightFreeStatement](WeightFreeStatement.lean) → [CompleteCurvesLocalTheorem/Statement](../CompleteCurvesLocalTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

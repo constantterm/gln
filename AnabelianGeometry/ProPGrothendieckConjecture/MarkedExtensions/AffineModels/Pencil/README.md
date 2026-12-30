@@ -16,17 +16,46 @@ One exit from this directory is [DenseImage](DenseImage.lean), imported by [Mark
 
 [Pencil/DenseImage](DenseImage.lean) → [AffineModels/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenseImage.lean](DenseImage.lean#L47) at line 47
+## Statement of `assembly_statement_holds`
 
-~~~lean
-theorem assembly_statement_holds : ProPGrothendieck.MarkedExtensions₂.M.PencilAndTower := by
-~~~
+In this directory, [Pencil.DenseImage](DenseImage.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [Coordinates.lean](Coordinates.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `ProPGrothendieck`, $\mathbf{N2}$ denotes `MarkedExtensions`.
 
-~~~lean
-theorem exists_pencil_coordinates (p : ℕ) [Fact p.Prime] (X : ClosedCurveField p) (hp : p ≠ 2) (t : X.Ω) (g : ℕ) (ht : Transcendental (Qb p) t) (hg : 2 ≤ g) : ∃ (Y : ClosedProPSurfaceGroup p) (Z : Ac Y)…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}_{2} . M . \mathsf{PencilAndTower}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem assembly_statement_holds :
+    ProPGrothendieck.MarkedExtensions₂.M.PencilAndTower
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["DenseImage"]
+    m2["DenseActionStatements"]
+    m3["ZariskiClosure"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Pencil.Coordinates](Coordinates.lean) · [Pencil.DenseImage](DenseImage.lean) · [MarkedExtensions.DenseActionStatements](../../DenseActionStatements.lean) · [ZariskiDensity.ZariskiClosure](../../../SurfaceGroupActions/ZariskiDensity/ZariskiClosure.lean) · [AffineModels.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Pencil/DenseImage](DenseImage.lean) → [AffineModels/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

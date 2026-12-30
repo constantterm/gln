@@ -16,17 +16,51 @@ One exit from this directory is [UniquePlace](UniquePlace.lean), imported by [Cu
 
 [ConstantPoints/UniquePlace](UniquePlace.lean) → [ConstantExtension/OpenStabilizer](../ConstantExtension/OpenStabilizer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniquePlace.lean](UniquePlace.lean#L74) at line 74
+## Statement of `place_valuation_const_eq_one₄`
 
-~~~lean
-theorem funField_place_over_unique : FunFieldPlaceOverUnique := by
-~~~
+In this directory, [ConstantPoints.UnitsAtPlace](UnitsAtPlace.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPlaceUnique.lean](GenericPlaceUnique.lean#L12) at line 12
+- $( P : \mathsf{HPlace} \thinspace A \thinspace F )$
 
-~~~lean
-theorem generic_place_unique : GenericPlaceUnique := by
-~~~
+- $\lbrace c : A \rbrace$
+
+- $( \mathsf{hc} : c \ne 0 )$
+
+The conclusion is
+
+$$
+P . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace A \thinspace F \thinspace c ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_const_eq_one₄
+    (P : HPlace A F)
+    {c : A}
+    (hc : c ≠ 0) :
+    P.1.valuation (algebraMap A F c) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterSpan"]
+    m1["UnitsAtPlace"]
+    m2["AdjustmentLemmas"]
+    m3["FactorisationInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ConstantPoints.ParameterSpan](ParameterSpan.lean) · [ConstantPoints.UnitsAtPlace](UnitsAtPlace.lean) · [TowerReduction.AdjustmentLemmas](../../FundamentalGroups/TowerReduction/AdjustmentLemmas.lean) · [ConstantPoints.FactorisationInduction](FactorisationInduction.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConstantPoints/GenericPlaceUnique](GenericPlaceUnique.lean) → [OuterActionFactoring/Part05](../../Assembly/OuterActionFactoring/Part05.lean) |
 | ConstantExtension | 1 | [ConstantPoints/UniquePlace](UniquePlace.lean) → [ConstantExtension/OpenStabilizer](../ConstantExtension/OpenStabilizer.lean) |
 | Valuations | 1 | [ConstantPoints/GenericPlaceUnique](GenericPlaceUnique.lean) → [ResidueDiscs/GoodReduction](../../Valuations/ResidueDiscs/GoodReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

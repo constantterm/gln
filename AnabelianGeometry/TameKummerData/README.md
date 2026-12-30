@@ -16,17 +16,50 @@ One exit from this directory is [MarkedActionsRankTwo](MarkedActionsRankTwo.lean
 
 [TameKummerData/MarkedActionsRankTwo](MarkedActionsRankTwo.lean) → [MetabelianRigidity/Statement](../AbsoluteGrothendieckConjecture/JacobiSumWeights/MetabelianRigidity/Statement.lean) → … 7 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MarkedActionsRankTwo.lean](MarkedActionsRankTwo.lean#L22) at line 22
+## Statement of `mem_words_iff_length_le`
 
-~~~lean
-structure finiteIndexCocycle (chi : G →* ℤ_[p]ˣ) where
-~~~
+In this subtree, [MagnusAlgebra.SubstitutionCoefficients](MagnusAlgebra/SubstitutionCoefficients.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedActions/MetabelianRelation.lean](MarkedActions/MetabelianRelation.lean#L13) at line 13
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-def eqModSecondDerivedSubgroup (D : G5Data (MvPowerSeries (Fin 2) ℤ_[p])) (g g' : NoncommPadicPowerSeries p (Fin 2)) : Prop :=
-~~~
+- $\lbrace u : \mathsf{List} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+u \in \mathsf{tsW} \thinspace \iota \thinspace N \leftrightarrow u . \mathsf{length} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_words_iff_length_le
+    {N : ℕ}
+    {u : List ι} :
+    u ∈ tsW ι N ↔ u.length ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MagnusCongruences"]
+    m1["SubstitutionCoefficients"]
+    m2["SubstitutionComposition"]
+    m3["MagnusMetabelianQuotient"]
+    m4["Substitution"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MagnusAlgebra.MagnusCongruences](MagnusAlgebra/MagnusCongruences.lean) · [MagnusAlgebra.SubstitutionCoefficients](MagnusAlgebra/SubstitutionCoefficients.lean) · [MagnusAlgebra.SubstitutionComposition](MagnusAlgebra/SubstitutionComposition.lean) · [MarkedActions.MagnusMetabelianQuotient](MarkedActions/MagnusMetabelianQuotient.lean) · [MagnusAlgebra.Substitution](MagnusAlgebra/Substitution.lean)
 
 ## Subdirectories
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbsoluteGrothendieckConjecture | 3 | [MarkedActions/MetabelianRelation](MarkedActions/MetabelianRelation.lean) → [MetabelianRigidity/Statement](../AbsoluteGrothendieckConjecture/JacobiSumWeights/MetabelianRigidity/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

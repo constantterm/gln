@@ -16,17 +16,52 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Cu
 
 [PadicLimit/RiemannRoch](RiemannRoch.lean) → [ReducedDivisors/SimplePoles](../../Curves/ReducedDivisors/SimplePoles.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L106) at line 106
+## Statement of `mem_riemannRochSpace_iff_inL₈`
 
-~~~lean
-theorem canonical_riemann_roch_non_hyperelliptic : CanonicalRiemannRochNonHyperelliptic := by
-~~~
+In this directory, [PadicLimit.RiemannRoch](RiemannRoch.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonPrincipalDifference.lean](NonPrincipalDifference.lean#L72) at line 72
+- $\lbrace D : \mathsf{HDiv} \thinspace K \thinspace F \rbrace$
 
-~~~lean
-theorem not_principal_place_sub_place_of_one_le_genus (hF : IsFunField K F) (g : ℕ) (hg : IsGenus K F (g : ℤ)) (hg1 : 1 ≤ g)
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₈
+    {D : HDiv K F}
+    {f : F} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingDivisors"]
+    m1["RiemannRoch"]
+    m2["Main02"]
+    m3["BasicProperties"]
+    m4["SimplePoles"]
+    m5["GeneralFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PadicLimit.MovingDivisors](MovingDivisors.lean) · [PadicLimit.RiemannRoch](RiemannRoch.lean) · [RiemannRoch.Main02](../../Curves/Curves/RiemannRoch/Main02.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [ReducedDivisors.SimplePoles](../../Curves/ReducedDivisors/SimplePoles.lean) · [DifferentialForms.GeneralFunction](../../Curves/DifferentialForms/GeneralFunction.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 4 | [PadicLimit/NonPrincipalDifference](NonPrincipalDifference.lean) → [ReducedDivisors/SimplePoles](../../Curves/ReducedDivisors/SimplePoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

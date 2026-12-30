@@ -16,17 +16,50 @@ One exit from this directory is [SmallCorank](SmallCorank.lean), imported by [Fi
 
 [MatrixTests/SmallCorank](SmallCorank.lean) → [Chow/TensorPowers](../../FilledFibre/Chow/TensorPowers.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SmallCorank.lean](SmallCorank.lean#L149) at line 149
+## Statement of `exists_full`
 
-~~~lean
-theorem test_le_of_approxKernel_imp (h : ∀ j, IsInt (a j)) (h' : ∀ j, IsInt (b j)) (p : 0 < θ) (q : 0 ≤ D)
-~~~
+In this directory, [MatrixTests.LimitConfigurations](LimitConfigurations.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L51) at line 51
+- $\lbrace u : \mathbb{N} \to \mathsf{Site} \rbrace$
 
-~~~lean
-theorem exists_fits [h : HasChart κ] [Countable J] (Y : J → K.Sub Unit) {T : Set Site} (c : T.Countable) : ∃ R : Chart κ, Fits R Y ∧ Disjoint T R.sites := by
-~~~
+- $( i : u . \mathsf{Injective} )$
+
+The conclusion is
+
+$$
+\exists R : \mathsf{Chart} \thinspace \kappa , \mathsf{Full} \thinspace K \thinspace R \land \uparrow R . \mathsf{sites} \subseteq \mathsf{Set} . \mathsf{range} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_full
+    {u : ℕ → Site}
+    (i : u.Injective) :
+    ∃ R : Chart κ, Full K R ∧ ↑R.sites ⊆ Set.range u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProducts"]
+    m1["LimitConfigurations"]
+    m2["TestProperties"]
+    m3["LatticeLengthComparison"]
+    m4["IdentityTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MatrixTests.TensorProducts](TensorProducts.lean) · [MatrixTests.LimitConfigurations](LimitConfigurations.lean) · [MatrixTests.TestProperties](TestProperties.lean) · [Chow.LatticeLengthComparison](../../FilledFibre/Chow/LatticeLengthComparison.lean) · [ZeroEstimates.IdentityTheorem](../../Sheets/ZeroEstimates/IdentityTheorem.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThetaSections | 3 | [MatrixTests/TestProperties](TestProperties.lean) → [ThetaSections/TaylorLogarithmKernels](../ThetaSections/TaylorLogarithmKernels.lean) |
 | FilledFibre | 2 | [MatrixTests/SmallCorank](SmallCorank.lean) → [Chow/TensorPowers](../../FilledFibre/Chow/TensorPowers.lean) |
 | Canonical | 1 | [MatrixTests/LimitConfigurations](LimitConfigurations.lean) → [GaussPointTypes/AnalyticApproximation](../../Canonical/GaussPointTypes/AnalyticApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

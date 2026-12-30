@@ -16,17 +16,52 @@ One exit from this directory is [Rulings](Rulings.lean), imported by [Descent/Cl
 
 [ClassCalculus/Rulings](Rulings.lean) → [Classes/Order](../../Descent/Classes/Order.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rulings.lean](Rulings.lean#L10) at line 10
+## Statement of `subsheaf_perm`
 
-~~~lean
-theorem nef_rulings {a : Fin 2 → ℝ} (p : 0 ≤ a) : Nef ((a, 0) : S.SystemClass₂) := by
-~~~
+In this directory, [ClassCalculus.NefClasses](NefClasses.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SubsheafClassRules.lean](SubsheafClassRules.lean#L196) at line 196
+- $( g )$
 
-~~~lean
-theorem poles_inf_of_indep (a : S.V.Subsheaf A) (b : S.V.Subsheaf B) (i : Indep A B) : S.poles (A ⊓ B) ≼ rk B • S.poles A + rk A • S.poles B :=
-~~~
+- $\lbrace Y : ( \mathsf{Fun} \thinspace k ) . \mathsf{Sub} \thinspace \iota \rbrace$
+
+The conclusion is
+
+$$
+S . V . \mathsf{Subsheaf} \thinspace ( \mathsf{perm} \thinspace g \thinspace Y ) \leftrightarrow S . V . \mathsf{Subsheaf} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem subsheaf_perm
+    (g)
+    {Y : (Fun k).Sub ι} :
+    S.V.Subsheaf (perm g Y) ↔ S.V.Subsheaf Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TiltedHeights"]
+    m1["NefClasses"]
+    m2["IntersectionForm"]
+    m3["ChernClassIndependence"]
+    m4["DegreeMonotonicity"]
+    m5["Projection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClassCalculus.TiltedHeights](TiltedHeights.lean) · [ClassCalculus.NefClasses](NefClasses.lean) · [ClassCalculus.IntersectionForm](IntersectionForm.lean) · [ClassCalculus.ChernClassIndependence](ChernClassIndependence.lean) · [ClassCalculus.DegreeMonotonicity](DegreeMonotonicity.lean) · [Classes.Projection](../../Descent/Classes/Projection.lean)
 
 ## Files here
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 11 | [ClassCalculus/Limits](Limits.lean) → [Holder/Main](../../../SteinbergRankThree/Descent/Tower/Holder/Main.lean) |
 | Algebraicity | 6 | [ClassCalculus/Main](Main.lean) → [Gauss/StableLoads](../../Algebraicity/Gauss/StableLoads.lean) |
 | HybridCorrelationCriterion | 6 | [ClassCalculus/Limits](Limits.lean) → [LosTheorem/SubsheafTerms](../../HybridCorrelationCriterion/EigenvalueCorrelation/LosTheorem/SubsheafTerms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

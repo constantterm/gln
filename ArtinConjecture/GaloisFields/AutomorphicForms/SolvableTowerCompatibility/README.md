@@ -16,17 +16,45 @@ One exit from this directory is [TensorFactor](TensorFactor.lean), imported by [
 
 [SolvableTowerCompatibility/TensorFactor](TensorFactor.lean) → [Assembly/SolubleTotallyRealField](../../../AllFields/EveryField/Assembly/SolubleTotallyRealField.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorFactor.lean](TensorFactor.lean#L59) at line 59
+## Statement of `res_res`
 
-~~~lean
-theorem core (hR : ArtinGalois.FamilyRanksAndTraces.Ranks) : ArtinGalois.AbelianUnramifiedComparison.AbelianComparisonReduction := by
-~~~
+In this directory, [SolvableTowerCompatibility.PrimeDegreeStep](PrimeDegreeStep.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $( d : \mathsf{Dat} \thinspace A )$
 
-~~~lean
-theorem ArtinGalois.AbelianUnramifiedComparison.abelianComparisonReduction_holds : ArtinGalois.AbelianUnramifiedComparison.AbelianComparisonReduction := fun hLoc hM =>
-~~~
+The conclusion is
+
+$$
+\mathsf{res} \thinspace C \thinspace ( \mathsf{res} \thinspace B \thinspace d ) = \mathsf{res} \thinspace C \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_res
+    (d : Dat A) :
+    res C (res B d) = res C d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianRestriction"]
+    m1["PrimeDegreeStep"]
+    m2["SolvableCase"]
+    m3["SolvableTotallyReal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SolvableTowerCompatibility.AbelianRestriction](AbelianRestriction.lean) · [SolvableTowerCompatibility.PrimeDegreeStep](PrimeDegreeStep.lean) · [BaseChange.SolvableCase](../../Assembly/BaseChange/SolvableCase.lean) · [SolvableTowerCompatibility.SolvableTotallyReal](SolvableTotallyReal.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [SolvableTowerCompatibility/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | BaseChangeGL2 | 1 | [SolvableTowerCompatibility/SumOfFamilies](SumOfFamilies.lean) → [BaseChangeGL2/InertiaInvariantsOfSums](../BaseChangeGL2/InertiaInvariantsOfSums.lean) |
 | SolubleLayers | 1 | [SolvableTowerCompatibility/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

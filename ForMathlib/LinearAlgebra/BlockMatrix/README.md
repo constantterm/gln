@@ -16,17 +16,50 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [LinearAl
 
 [BlockMatrix/Diagonal](Diagonal.lean) → [PositiveForm/Determinant](../PositiveForm/Determinant.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L37) at line 37
+## Statement of `posDef_reindex_iff`
 
-~~~lean
-theorem blockDiagonal_mulVec_apply [Semiring R] (A : ι → Matrix κ κ R) (x : κ × ι → R) (a : κ)
-~~~
+In this directory, [BlockMatrix.Diagonal](Diagonal.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorPower.lean](TensorPower.lean#L44) at line 44
+- $\lbrace A : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{R} \rbrace$
 
-~~~lean
-theorem tensorPower_mulVec_maximalMinor (g : Matrix b a R) (A : Matrix κ a R) :
-~~~
+- $( e : \iota \simeq \kappa )$
+
+The conclusion is
+
+$$
+( \mathsf{reindex} \thinspace e \thinspace e \thinspace A ) . \mathsf{PosDef} \leftrightarrow A . \mathsf{PosDef}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posDef_reindex_iff
+    {A : Matrix ι ι ℝ}
+    (e : ι ≃ κ) :
+    (reindex e e A).PosDef ↔ A.PosDef
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Diagonal"]
+    m2["Determinant"]
+    m3["TypicalCurves"]
+    m4["GaussianSum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [BlockMatrix.Diagonal](Diagonal.lean) · [PositiveForm.Determinant](../PositiveForm/Determinant.lean) · [ExactContact.TypicalCurves](../../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [Fourier.GaussianSum](../../Analysis/Fourier/GaussianSum.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PositiveForm | 1 | [BlockMatrix/Diagonal](Diagonal.lean) → [PositiveForm/Determinant](../PositiveForm/Determinant.lean) |
 | Spectrum | 1 | [BlockMatrix/TensorPower](TensorPower.lean) → [Spectrum/MinimalDegree](../Spectrum/MinimalDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [MostPlaces](MostPlaces.lean), imported by [JetM
 
 [PrimePowerLengths/MostPlaces](MostPlaces.lean) → [ModuleSystems/AllLaws](../ModuleSystems/AllLaws.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MostPlaces.lean](MostPlaces.lean#L247) at line 247
+## Statement of `lm`
 
-~~~lean
-theorem most_top {b : Base} {F : Fld} {H : ℕ → ℝ} (h : Tendsto (fun j => H j * Module.finrank ℚ (F.L j)) b.U (𝓝 0)) : Most b F H = ⊤ := by
-~~~
+In this directory, [PrimePowerLengths.Subquotients](Subquotients.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeightComparison.lean](HeightComparison.lean#L196) at line 196
+- $( D : \mathsf{Qd} \thinspace N \thinspace r \thinspace \rho )$
 
-~~~lean
-theorem height_comparison_holds : FirstFoundationStatement := fun _ _ _ _ W m _ =>
-~~~
+- $( t : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace O^{\prime} )$
+
+The conclusion is
+
+$$
+\exists \theta : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace O , \theta . \mathsf{map} \thinspace \rho = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lm
+    (D : Qd N r ρ)
+    (t : Matrix κ ι O') :
+    ∃ θ : Matrix κ ι O, θ.map ρ = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeLengthBasic"]
+    m1["Subquotients"]
+    m2["NearMatrices"]
+    m3["ColengthAdditivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.RelativeLengthBasic](../../../../AbcConjecture/Foundations/Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [PrimePowerLengths.Subquotients](Subquotients.lean) · [ModuleSystems.NearMatrices](../ModuleSystems/NearMatrices.lean) · [PrimePowerLengths.ColengthAdditivity](ColengthAdditivity.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ModuleSystems | 4 | [PrimePowerLengths/HeightComparison](HeightComparison.lean) → [ModuleSystems/AllLaws](../ModuleSystems/AllLaws.lean) |
 | TranscendenceDegreeOne | 2 | [PrimePowerLengths/MostPlaces](MostPlaces.lean) → [SmallIndexReductions/GradedParts](../../TranscendenceDegreeOne/Heights/SmallIndexReductions/GradedParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

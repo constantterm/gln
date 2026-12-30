@@ -16,11 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TwistedUniformWeights/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L97) at line 97
+## Statement of `isotypicWeightMultiplicity_of_lefschetzTraceEqTwo`
 
-~~~lean
-theorem isotypicWeightMultiplicity_of_lefschetzTraceEqTwo (hU0 : U0core p) (hT : GaloisSenOperatorTraceEqOne p) (hLf : LefschetzTraceEqTwo p) : IsotypicWeightMultiplicity p := by
-~~~
+In this directory, [TwistedUniformWeights.Main](Main.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hU0} : \mathsf{U0core} \thinspace p )$
+
+- $( \mathsf{hT} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hLf} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `GaloisSenOperatorTraceEqOne`, $\mathbf{N2}$ denotes `LefschetzTraceEqTwo`, $\mathbf{N3}$ denotes `IsotypicWeightMultiplicity`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isotypicWeightMultiplicity_of_lefschetzTraceEqTwo
+    (hU0 : U0core p)
+    (hT : GaloisSenOperatorTraceEqOne p)
+    (hLf : LefschetzTraceEqTwo p) :
+    IsotypicWeightMultiplicity p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceStatements"]
+    m1["TwistedUniform<br/>Weights.Main"]
+    m2["CharacterTwist"]
+    m3["SenOperator<br/>SurfaceGroup.Main"]
+    m4["ClosedSurface<br/>Weights.Main"]
+    m5["CappedTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSurfaceWeights.TraceStatements](../TraceStatements.lean) · [TwistedUniformWeights.Main](Main.lean) · [NonzeroUniformWeights.CharacterTwist](../NonzeroUniformWeights/CharacterTwist.lean) · [SenOperatorSurfaceGroup.Main](../../SenOperatorSurfaceGroup/Main.lean) · [ClosedSurfaceWeights.Main](../Main.lean) · [CappedUniformWeights.CappedTrace](../../UniformWeights/CappedUniformWeights/CappedTrace.lean)
 
 ## Files here
 
@@ -50,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [TwistedUniformWeights/Main](Main.lean) → [TwistedUniformWeights/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/TwistedUniformWeights/Main.lean) |
 | Main.lean | 1 | [TwistedUniformWeights/Main](Main.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
 | UniformWeights | 1 | [TwistedUniformWeights/Main](Main.lean) → [CappedUniformWeights/CappedTrace](../../UniformWeights/CappedUniformWeights/CappedTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

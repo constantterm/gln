@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Units/Eigenvalue
 
 [Automata/Main](Main.lean) → [Eigenvalues/Main](../Eigenvalues/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L126) at line 126
+## Statement of `exists_word`
 
-~~~lean
-theorem Automatic.adder (a b c : σ) : Automatic fun N : σ → ℕ => if N a + N b = N c then (1 : ℂ_[p]) else 0 := by
-~~~
+In this directory, [Automata.Words](Words.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Words.lean](Words.lean#L103) at line 103
+- $[ \mathsf{Fintype} \thinspace \sigma ]$
 
-~~~lean
-theorem Integral.states (hM : M.Integral) (F : M.I → (σ → ℕ) → ℂ_[p]) (h0 : ∃ C, ∀ i, ‖F i 0‖ ≤ C)
-~~~
+- $( N : \sigma \to \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{List} \thinspace ( \sigma \to \mathsf{Fin} \thinspace p ) , \mathsf{val} \thinspace w = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_word
+    [Fintype σ]
+    (N : σ → ℕ) :
+    ∃ w : List (σ → Fin p), val w = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteMatrices"]
+    m1["Words"]
+    m2["Defs"]
+    m3["Automata.Main"]
+    m4["Digits"]
+    m5["Fredholm.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automata.InfiniteMatrices](InfiniteMatrices.lean) · [Automata.Words](Words.lean) · [Units.Defs](../Defs.lean) · [Automata.Main](Main.lean) · [Borel.Digits](../Borel/Digits.lean) · [Fredholm.Main](../Fredholm/Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Borel | 1 | [Automata/Words](Words.lean) → [Borel/Digits](../Borel/Digits.lean) |
 | Eigenvalues | 1 | [Automata/Main](Main.lean) → [Eigenvalues/Main](../Eigenvalues/Main.lean) |
 | GeometricArrays | 1 | [Automata/Main](Main.lean) → [GeometricArrays/ClosureProperties](../GeometricArrays/ClosureProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

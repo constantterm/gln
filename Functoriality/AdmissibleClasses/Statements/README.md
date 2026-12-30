@@ -16,17 +16,55 @@ One exit from this directory is [FieldClass](FieldClass.lean), imported by [Func
 
 [Statements/FieldClass](FieldClass.lean) → [ClassesOfFields/Statement](../../ClassesOfFields/Statement.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FieldClass.lean](FieldClass.lean#L32) at line 32
+## Statement of `IsSolubleBelowCyclicA5Tower.five`
 
-~~~lean
-theorem joint2_eq : Par.FunctorialityAndRigidityOverClass (fun K _ => SolubleTowers.Admissible K) = FunctorialityWithTensorRigidity := rfl
-~~~
+In this directory, [Statements.SolubleBelowTower](SolubleBelowTower.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingA5.lean](AlternatingA5.lean#L4) at line 4
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsA5Extension (F L : Type) [Field F] [Field L] [Algebra F L] : Prop :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( h : \mathbf{N1} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsSolubleBelowCyclicA5Tower`, $\mathbf{N2}$ denotes `IsCyclicA5Admissible`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSolubleBelowCyclicA5Tower.five
+    {K : Type}
+    [Field K]
+    (h : IsSolubleBelowCyclicA5Tower K) :
+    IsCyclicA5Admissible K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldClass"]
+    m1["SolubleBelowTower"]
+    m2["Main"]
+    m3["Statement"]
+    m4["ArtinDedekind"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Statements.FieldClass](FieldClass.lean) · [Statements.SolubleBelowTower](SolubleBelowTower.lean) · [Statements.Main](Main.lean) · [ClassesOfFields.Statement](../../ClassesOfFields/Statement.lean) · [Statements.ArtinDedekind](ArtinDedekind.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExactLifts | 1 | [Statements/AlternatingA5](AlternatingA5.lean) → [ExactLifts/AdmissibleFields](../ExactLifts/AdmissibleFields.lean) |
 | IteratedClass | 1 | [Statements/BaseChangeGL2](BaseChangeGL2.lean) → [IteratedClass/TemperedSmallRank](../IteratedClass/TemperedSmallRank.lean) |
 | MainClauses | 1 | [Statements/FieldClass](FieldClass.lean) → [MainClauses/Clauses](../MainClauses/Clauses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

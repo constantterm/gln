@@ -16,17 +16,50 @@ One exit from this directory is [Avoidance](Avoidance.lean), imported by [Elimin
 
 [Subspace/Avoidance](Avoidance.lean) → [Specialization/TranscendenceBasis](../../Elimination/Specialization/TranscendenceBasis.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Avoidance.lean](Avoidance.lean#L87) at line 87
+## Statement of `exists_succ_le_of_monotone`
 
-~~~lean
-theorem Set.Finite.exists_dual_injOn_intCast {V : Type*} [AddCommGroup V] [Module ℚ V] {S : Set V}
-~~~
+In this directory, [Subspace.Chain](Chain.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EchelonBasis.lean](EchelonBasis.lean#L113) at line 113
+- $\lbrace F : \mathbb{N} \to \mathsf{Submodule} \thinspace K \thinspace V \rbrace$
 
-~~~lean
-theorem le_card [Fintype ι] : m ≤ Fintype.card ι := by
-~~~
+- $( \mathsf{mono} : \mathsf{Monotone} \thinspace F )$
+
+The conclusion is
+
+$$
+\exists j \le \mathsf{finrank} \thinspace K \thinspace V , F \thinspace ( j + 1 ) \le F \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_succ_le_of_monotone
+    {F : ℕ → Submodule K V}
+    (mono : Monotone F) :
+    ∃ j ≤ finrank K V, F (j + 1) ≤ F j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["Chain"]
+    m2["Powers"]
+    m3["SameSmallRelations"]
+    m4["TypicalCurves"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Subspace.Chain](Chain.lean) · [Submodule.Powers](../../CommutativeAlgebra/Submodule/Powers.lean) · [Elimination.SameSmallRelations](../../Elimination/SameSmallRelations.lean) · [ExactContact.TypicalCurves](../../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutativeAlgebra | 1 | [Subspace/Chain](Chain.lean) → [Submodule/Powers](../../CommutativeAlgebra/Submodule/Powers.lean) |
 | GaussianModel | 1 | [Subspace/Avoidance](Avoidance.lean) → [JetElimination/Line](../../../GaussianModel/AbcAndZeta/WittVanishing/JetElimination/Line.lean) |
 | GeometryOfNumbers | 1 | [Subspace/Avoidance](Avoidance.lean) → [GeometryOfNumbers/SmallKernel](../../GeometryOfNumbers/SmallKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

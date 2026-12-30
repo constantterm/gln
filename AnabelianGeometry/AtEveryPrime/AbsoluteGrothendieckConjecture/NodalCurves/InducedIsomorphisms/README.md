@@ -16,17 +16,66 @@ One exit from this directory is [FlagAction](FlagAction.lean), imported by [Noda
 
 [InducedIsomorphisms/FlagAction](FlagAction.lean) → [NodalData/Stabilisers](../../NodalSurfaceGroups/NodalData/Stabilisers.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlagAction.lean](FlagAction.lean#L22) at line 22
+## Statement of `flag_eq_of_flagAction_one_atEveryPrime`
 
-~~~lean
-theorem flagAction_target_unique_atEveryPrime (hp : 2 ≤ p) (hP : ProP p π.ker) (hS : G.Str p x) (hR : G.Rig) {e : E} {b b' b'' : GraphFlag k n}
-~~~
+In this directory, [InducedIsomorphisms.FlagAction](FlagAction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypotheses.lean](Hypotheses.lean#L8) at line 8
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem induced_isomorphism_inputs_hold_atEveryPrime : InAtEveryPrime p := ⟨CrossedProductExtension.localTheoremOneCusp_holds₂_atEveryPrime p, ProPCurveIsomorphisms.groupIsoFromFieldIsoPosCusps_holds_at…
-~~~
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace \pi . \mathsf{ker} )$
+
+- $( \mathsf{hS} : G . \mathsf{Str} \thinspace p \thinspace x )$
+
+- $( \mathsf{hR} : G . \mathsf{Rig} )$
+
+- $\lbrace b \thinspace b^{\prime} : \mathsf{GraphFlag} \thinspace k \thinspace n \rbrace$
+
+- $( h : \mathbf{N1} \thinspace G \thinspace 1 \thinspace b \thinspace b^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `as_C`.
+
+The conclusion is
+
+$$
+b = b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flag_eq_of_flagAction_one_atEveryPrime
+    (hp : 2 ≤ p)
+    (hP : ProP p π.ker)
+    (hS : G.Str p x)
+    (hR : G.Rig)
+    {b b' : GraphFlag k n}
+    (h : as_C G 1 b b') :
+    b = b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisersFlags"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NodalCurves.InducedIsomorphisms.FlagAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalCurves.InducedIsomorphisms.FlagAction"]
+    m3["InducedIsomorphisms.<br/>Stabilisers"]
+    m4["NodalData.Stabilisers"]
+    m5["FlagStabilisers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InducedIsomorphisms.NormalisersFlags](NormalisersFlags.lean) · [InducedIsomorphisms.FlagAction](FlagAction.lean) · [InducedIsomorphisms.FlagAction](../../../../AbsoluteGrothendieckConjecture/NodalCurves/InducedIsomorphisms/FlagAction.lean) · [InducedIsomorphisms.Stabilisers](Stabilisers.lean) · [NodalData.Stabilisers](../../NodalSurfaceGroups/NodalData/Stabilisers.lean) · [VertexStabilisers.FlagStabilisers](../../WeakMarkings/VertexStabilisers/FlagStabilisers.lean)
 
 ## Files here
 
@@ -65,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TreeAndVertexCurves.lean | 2 | [InducedIsomorphisms/Hypotheses](Hypotheses.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
 | GraphBijection | 1 | [InducedIsomorphisms/NormalisersFlags](NormalisersFlags.lean) → [GraphBijection/CorrespondingFlag](../GraphBijection/CorrespondingFlag.lean) |
 | VertexCurves | 1 | [InducedIsomorphisms/VertexCurve](VertexCurve.lean) → [VertexCurves/Curves](../VertexCurves/Curves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

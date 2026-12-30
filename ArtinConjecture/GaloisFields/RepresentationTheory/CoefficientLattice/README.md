@@ -16,17 +16,49 @@ One exit from this directory is [HighestWeightUnique](HighestWeightUnique.lean),
 
 [CoefficientLattice/HighestWeightUnique](HighestWeightUnique.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HighestWeightUnique.lean](HighestWeightUnique.lean#L6) at line 6
+## Statement of `tT_mem`
 
-~~~lean
-theorem ArtinGalois.CoefficientLatticeShape.hWUniq_holds : ArtinGalois.CoefficientLatticeShape.HighestWeightUniquePadic := by
-~~~
+In this directory, [CoefficientLattice.TensorBasis](TensorBasis.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeBasis.lean](LatticeBasis.lean#L10) at line 10
+- $( \tau : \mathsf{Fac} \thinspace D \to \mathsf{Fin} \thinspace d )$
 
-~~~lean
-theorem ArtinGalois.CoefficientLatticeShape.tensorLatticeShapeOfFactors_holds : ArtinGalois.CoefficientLatticeShape.TensorLatticeShapeOfFactors := ArtinGaloisProofs.CoefficientLatticeEmbeddingPlaces.ten…
-~~~
+Here $\mathbf{N1}$ denotes `WeylModuleTensorSpan`.
+
+The conclusion is
+
+$$
+\mathsf{tT} \thinspace \beta 0 \thinspace \tau \in \mathbf{N1} \thinspace ( \mathsf{WFb} \thinspace \mathsf{W0} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tT_mem
+    (τ : Fac D → Fin d) :
+    tT β0 τ ∈ WeylModuleTensorSpan (WFb W0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["TensorBasis"]
+    m2["BasisComparison"]
+    m3["FamilyLattice"]
+    m4["LatticeBasis"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[CoefficientLattices.Assembly](../../Lattices/CoefficientLattices/Assembly.lean) · [CoefficientLattice.TensorBasis](TensorBasis.lean) · [CoefficientLattice.BasisComparison](BasisComparison.lean) · [ZetaTower.FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) · [CoefficientLattice.LatticeBasis](LatticeBasis.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [CoefficientLattice/HighestWeightUnique](HighestWeightUnique.lean) → [ZetaTower/FamilyLattice](../../Assembly/ZetaTower/FamilyLattice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

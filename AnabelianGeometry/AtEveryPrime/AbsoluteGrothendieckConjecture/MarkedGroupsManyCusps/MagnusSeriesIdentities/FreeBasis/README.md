@@ -16,11 +16,64 @@ One exit from this directory is [Part01](Part01.lean), imported by [HomologyChar
 
 [FreeBasis/Part01](Part01.lean) → [WeightOneNotAlone/Main](../../../HomologyCharacter/WeightOneNotAlone/Main.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L8) at line 8
+## Statement of `mem_of_isClosed_of_mul_generators_atEveryPrime`
 
-~~~lean
-theorem magnusIdentityOne_freeBasis_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ExistsMagnusSeriesAnyBasisAtEveryPrime p := by
-~~~
+In a related module on the import path, [SurfaceGroups.FreeGroup](../../../InnerNilpotentPart/SurfaceGroups/FreeGroup.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hc} : c . n = 1 )$
+
+- $( K : \mathsf{Set} \thinspace c . F )$
+
+- $( \mathsf{hK} : \mathsf{IsClosed} \thinspace K )$
+
+- $( \mathsf{h1} : ( 1 : c . F ) \in K )$
+
+- $( h : \forall v \in K , \forall i , v \cdot c . \alpha \thinspace i \in K \land v \cdot c . \beta \thinspace i \in K )$
+
+- $( v : c . F )$
+
+The conclusion is
+
+$$
+v \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isClosed_of_mul_generators_atEveryPrime
+    (hc : c.n = 1)
+    (K : Set c.F)
+    (hK : IsClosed K)
+    (h1 : (1 : c.F) ∈ K)
+    (h : ∀ v ∈ K, ∀ i, v * c.α i ∈ K ∧ v * c.β i ∈ K)
+    (v : c.F) :
+    v ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusSeriesIdentities.FreeBasis.Part01"]
+    m1["FreeGroup"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Marked<br/>GroupsManyCusps.MagnusSeriesIdentities.FreeBasis.Part01"]
+    m3["FreeBasisStatements"]
+    m4["Main"]
+    m5["EntryBound"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FreeBasis.Part01](Part01.lean) · [SurfaceGroups.FreeGroup](../../../InnerNilpotentPart/SurfaceGroups/FreeGroup.lean) · [FreeBasis.Part01](../../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusSeriesIdentities/FreeBasis/Part01.lean) · [Assembly.FreeBasisStatements](../../Assembly/FreeBasisStatements.lean) · [WeightOneNotAlone.Main](../../../HomologyCharacter/WeightOneNotAlone/Main.lean) · [NormBounds.EntryBound](../../../SenOperatorBound/NormBounds/EntryBound.lean)
 
 ## Files here
 
@@ -50,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorOnFunctions | 2 | [FreeBasis/Part01](Part01.lean) → [DifferenceEquations/SolutionOnSubgroup](../../../SenOperatorOnFunctions/DifferenceEquations/SolutionOnSubgroup.lean) |
 | DeterminantFactorization | 1 | [FreeBasis/Part01](Part01.lean) → [WeightDecompositionBounds/Saturation](../../../DeterminantFactorization/WeightDecompositionBounds/Saturation.lean) |
 | HomologyCharacter | 1 | [FreeBasis/Part01](Part01.lean) → [WeightOneNotAlone/Main](../../../HomologyCharacter/WeightOneNotAlone/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

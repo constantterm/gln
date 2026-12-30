@@ -16,17 +16,49 @@ One exit from this directory is [CanonicalGeneratorExistence](CanonicalGenerator
 
 [GaloisTheory/CanonicalGeneratorExistence](CanonicalGeneratorExistence.lean) → [PointSeparation/Main](../../PointSeparation/Main.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CanonicalGeneratorExistence.lean](CanonicalGeneratorExistence.lean#L35) at line 35
+## Statement of `exists_isOpen_mem_fixedField₃_atEveryPrime`
 
-~~~lean
-theorem exists_generator_place_stabiliser_atEveryPrime (hV : IsOpen (V : Set X.F)) (O : Place (Qb p) T.KK) :
-~~~
+In this directory, [GaloisTheory.FunctionFields](FunctionFields.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Places.lean](Places.lean#L60) at line 60
+- $( z : T . \mathsf{KK} )$
 
-~~~lean
-theorem places_same_trace_iff_conjugate_atEveryPrime (hV : IsOpen (V : Set X.F)) (O O' : Place (Qb p) T.KK) :
-~~~
+The conclusion is
+
+$$
+\exists V^{\prime} : \mathsf{Subgroup} \thinspace X . F , \mathsf{IsOpen} \thinspace ( V^{\prime} : \mathsf{Set} \thinspace X . F ) \land z \in T . M \thinspace V^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_isOpen_mem_fixedField₃_atEveryPrime
+    (z : T.KK) :
+    ∃ V' : Subgroup X.F, IsOpen (V' : Set X.F) ∧ z ∈ T.M V'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeDegrees"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.GaloisTheory.FunctionFields"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Hodge<br/>TateWeights.SemilinearTower.GaloisTheory.FunctionFields"]
+    m3["Places"]
+    m4["GaussChainRule"]
+    m5["GaloisRestriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisTheory.RelativeDegrees](RelativeDegrees.lean) · [GaloisTheory.FunctionFields](FunctionFields.lean) · [GaloisTheory.FunctionFields](../../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/GaloisTheory/FunctionFields.lean) · [GaloisTheory.Places](Places.lean) · [GaloisTheory.GaussChainRule](GaussChainRule.lean) · [OpenCurveQuotient.GaloisRestriction](../../../UnramifiedTowers/OpenCurveQuotient/GaloisRestriction.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerOrders | 1 | [GaloisTheory/Places](Places.lean) → [KummerOrders/Main](../KummerOrders/Main.lean) |
 | Main.lean | 1 | [GaloisTheory/GaussPoints](GaussPoints.lean) → [SemilinearTower/Main](../Main.lean) |
 | UnramifiedTowers | 1 | [GaloisTheory/FunctionFields](FunctionFields.lean) → [OpenCurveQuotient/GaloisRestriction](../../../UnramifiedTowers/OpenCurveQuotient/GaloisRestriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [ConditionalMeans/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `generic_le`
 
-~~~lean
-theorem coh_le [Space T c M] {x} {ξ a : ℕ → ℝ} {φ : M.TypeIndex → Z → ℝ} {A'} (int : M.IsIntegral x)
-~~~
+In this directory, [ConditionalMeans.GenericPoints](GenericPoints.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L115) at line 115
+The conclusion is
 
-~~~lean
-theorem Tower.exists_hasMean {ψ : ℕ → Z → ℝ} (r : Tendsto ξ atTop atTop) (m : ∀ i, Measurable (ψ i))
-~~~
+$$
+\mathsf{generic} \thinspace Z \le \mathsf{comap} \thinspace Z . \mathsf{pos} \thinspace \mathsf{atTop}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generic_le :
+    generic Z ≤ comap Z.pos atTop
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConditionalMeans.Basic"]
+    m1["GenericPoints"]
+    m2["Variation"]
+    m3["Averages.Basic"]
+    m4["Responses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConditionalMeans.Basic](Basic.lean) · [ConditionalMeans.GenericPoints](GenericPoints.lean) · [ConditionalMeans.Variation](Variation.lean) · [Averages.Basic](../Averages/Basic.lean) · [ConditionalMeans.Responses](Responses.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ConditionalMeans/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
 | FiniteCovers | 1 | [ConditionalMeans/TestFunctions](TestFunctions.lean) → [YoungMeasures/LimitLaws](../../../FiniteCovers/Rigidity/YoungMeasures/LimitLaws.lean) |
 | Purity | 1 | [ConditionalMeans/Defs](Defs.lean) → [Purity/Cancellation](../Purity/Cancellation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

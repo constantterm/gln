@@ -16,17 +16,47 @@ One exit from this directory is [TestCondition](TestCondition.lean), imported by
 
 [Edge/TestCondition](TestCondition.lean) → [MainTheorem/CommonData](../../../MainTheorem/CommonData.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TestCondition.lean](TestCondition.lean#L38) at line 38
+## Statement of `cls_zero`
 
-~~~lean
-theorem eventually_long (d K : ℕ) [NeZero d] : ∀ᶠ n : ℕ in atTop, ∀ [NeZero n]
-~~~
+In this directory, [Edge.GridRegularity](GridRegularity.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineTestCondition.lean](LineTestCondition.lean#L15) at line 15
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem eventually_gauged (d : ℕ) [NeZero d] : ∀ᶠ J : ℕ in atTop, ∀ᶠ K : ℕ in atTop, ∀ (k a : ℝ) (l₁ : ℝ → ℝ), ∀ y ∈ Set.Ioc (0 : ℝ) 1, ∀ L₀ > (0 : ℝ), ∀ γ ∈ Set.Ioc (0 : ℝ) 1, ∃ L,
-~~~
+The conclusion is
+
+$$
+\mathsf{cls} \thinspace X \thinspace Y \thinspace a \thinspace z = 0 \leftrightarrow z . 1 \in X . \mathsf{row} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_zero
+    {z} :
+    cls X Y a z = 0 ↔ z.1 ∈ X.row a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayToGrid"]
+    m1["GridRegularity"]
+    m2["BlindProductSequences"]
+    m3["Main"]
+    m4["NegligibleDivisor"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Edge.RayToGrid](RayToGrid.lean) · [Edge.GridRegularity](GridRegularity.lean) · [Edge.BlindProductSequences](BlindProductSequences.lean) · [Edge.Main](Main.lean) · [Edge.NegligibleDivisor](NegligibleDivisor.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 3 | [Edge/TestCondition](TestCondition.lean) → [Conclusion/PieceLift](../../Lift/Conclusion/PieceLift.lean) |
 | MainTheorem | 1 | [Edge/TestCondition](TestCondition.lean) → [MainTheorem/CommonData](../../../MainTheorem/CommonData.lean) |
 | Robustness | 1 | [Edge/LineTestCondition](LineTestCondition.lean) → [Assembly/TermFunctionals](../../../Robustness/QuotientComparison/Assembly/TermFunctionals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

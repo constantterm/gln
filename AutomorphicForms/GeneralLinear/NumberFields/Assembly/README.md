@@ -16,17 +16,49 @@ One exit from this directory is [Frames/BaseChangeFrame](Frames/BaseChangeFrame.
 
 [Frames/BaseChangeFrame](Frames/BaseChangeFrame.lean) → [Eigenforms/Inputs](../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames/BaseChangeFrame.lean](Frames/BaseChangeFrame.lean#L90) at line 90
+## Statement of `isCuspK_iff`
 
-~~~lean
-theorem nonempty_frame2 {Q : AutomorphicGLn.Statement.RationalCuspForms} {F : AutomorphicGLn.Statement.AllForms} (hK : AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F) (hR : Realised Q)
-~~~
+In this subtree, [Frames.BaseChangeFrame](Frames/BaseChangeFrame.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussianField/Unconditional.lean](GaussianField/Unconditional.lean#L8) at line 8
+- $\lbrace \varphi : G \thinspace E \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem end_core : Descent.Core := (gauss TwistedTrace.twisted s_growth).2.2
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCuspK} \thinspace \varphi \leftrightarrow \mathsf{RamanujanBound} . \mathsf{Statement} . \mathsf{IsCuspForm} \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isCuspK_iff
+    {φ : G E n → ℂ} :
+    IsCuspK φ ↔ RamanujanBound.Statement.IsCuspForm φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalFrame"]
+    m1["BaseChangeFrame"]
+    m2["Towers"]
+    m3["Irreducible"]
+    m4["ExtendedFrame"]
+    m5["Inputs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.RationalFrame](Frames/RationalFrame.lean) · [Frames.BaseChangeFrame](Frames/BaseChangeFrame.lean) · [Statement.Towers](../../Assembly/Statement/Towers.lean) · [Correspondence.Irreducible](../../../../GaussianModel/FormsAsCovers/Correspondence/Irreducible.lean) · [Frames.ExtendedFrame](Frames/ExtendedFrame.lean) · [Eigenforms.Inputs](../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean)
 
 ## Subdirectories
 
@@ -58,5 +90,3 @@ theorem end_core : Descent.Core := (gauss TwistedTrace.twisted s_growth).2.2
 | Statements | 2 | [Frames/ExtendedFrame](Frames/ExtendedFrame.lean) → [Conjunction/ConditionalTheorem](../Statements/Conjunction/ConditionalTheorem.lean) |
 | GaloisRepresentations | 1 | [Frames/RationalFrame](Frames/RationalFrame.lean) → [ArtinType/UnitaryParameter](../GaloisRepresentations/ArtinType/UnitaryParameter.lean) |
 | LFunctions | 1 | [GaussianField/Unconditional](GaussianField/Unconditional.lean) → [DeligneLanglandsConstants/GoodFieldRules](../LFunctions/DeligneLanglandsConstants/GoodFieldRules.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

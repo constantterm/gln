@@ -16,17 +16,54 @@ One exit from this directory is [Statement](Statement.lean), imported by [Valuat
 
 [PlaceCorrespondence/Statement](Statement.lean) → [FrobeniusDegree/Statement](../../Valuations/FrobeniusDegree/Statement.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L131) at line 131
+## Statement of `fixesValuationSubring_iff`
 
-~~~lean
-theorem blockH_of_leaves
-~~~
+In a related module on the import path, [FunctionFieldGaloisGroup.Statements](../../FieldTheory/FunctionFieldGaloisGroup/Statements.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $\lbrace g : \mathbf{N1} \thinspace E \thinspace A \rbrace$
 
-~~~lean
-theorem blockH_of_leaves_n4
-~~~
+- $\lbrace W : \mathbf{N2} \thinspace A \rbrace$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `ValuationSubring`, $\mathbf{N3}$ denotes `FixesValuationSubring`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace g \thinspace W \leftrightarrow \forall a : A , g \thinspace a \in W \leftrightarrow a \in W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixesValuationSubring_iff
+    {g : GaloisClosureAutGroup E A}
+    {W : ValuationSubring A} :
+    FixesValuationSubring g W ↔ ∀ a : A, g a ∈ W ↔ a ∈ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FunctionFields"]
+    m2["Statement"]
+    m3["Main"]
+    m4["CompatibleSystem"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[FunctionFieldGaloisGroup.Statements](../../FieldTheory/FunctionFieldGaloisGroup/Statements.lean) · [PlaceCorrespondence.FunctionFields](FunctionFields.lean) · [PlaceCorrespondence.Statement](Statement.lean) · [PlaceCorrespondence.Main](Main.lean) · [KummerCharacters.CompatibleSystem](../../FundamentalGroups/KummerCharacters/CompatibleSystem.lean) · [FunctionFieldGaloisGroup.Defs](../../FieldTheory/FunctionFieldGaloisGroup/Defs.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 2 | [PlaceCorrespondence/Main](Main.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
 | FieldTheory | 1 | [PlaceCorrespondence/Main](Main.lean) → [RationalFunctionField/SylowRestrictScalars](../../FieldTheory/RationalFunctionField/SylowRestrictScalars.lean) |
 | FundamentalGroups | 1 | [PlaceCorrespondence/FunctionFields](FunctionFields.lean) → [KummerCharacters/CompatibleSystem](../../FundamentalGroups/KummerCharacters/CompatibleSystem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

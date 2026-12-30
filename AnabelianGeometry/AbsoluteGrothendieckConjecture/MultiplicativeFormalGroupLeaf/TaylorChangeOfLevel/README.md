@@ -16,11 +16,44 @@ One exit from this directory is [ChangeOfLevel](ChangeOfLevel.lean), imported by
 
 [TaylorChangeOfLevel/ChangeOfLevel](ChangeOfLevel.lean) → [LeafWitness/MinimalHypotheses](../LeafWitness/MinimalHypotheses.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfLevel.lean](ChangeOfLevel.lean#L101) at line 101
+## Statement of `algebraMap_eq_constToAinf`
 
-~~~lean
-theorem levelTaylorMap_change_of_level (m n : ℕ) (hmn : m ≤ n) (x : (rankOneBase P).A m ⊤) :
-~~~
+In this directory, [TaylorChangeOfLevel.ChangeOfLevel](ChangeOfLevel.lean#L18) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace \mathsf{Cp} \thinspace ( \mathsf{rankOneBase} \thinspace P ) . \mathsf{Ainf} = \mathsf{constToAinf} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_eq_constToAinf :
+    algebraMap Cp (rankOneBase P).Ainf = constToAinf P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["ChangeOfLevel"]
+    m2["Frobenius"]
+    m3["LeafTaylorMap"]
+    m4["MinimalHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Example.Evaluation](../../LeafBundles/Example/Evaluation.lean) · [TaylorChangeOfLevel.ChangeOfLevel](ChangeOfLevel.lean) · [RestrictionMaps.Frobenius](../RestrictionMaps/Frobenius.lean) · [RankOneTaylorMaps.LeafTaylorMap](../RankOneTaylorMaps/LeafTaylorMap.lean) · [LeafWitness.MinimalHypotheses](../LeafWitness/MinimalHypotheses.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LeafWitness | 1 | [TaylorChangeOfLevel/ChangeOfLevel](ChangeOfLevel.lean) → [LeafWitness/MinimalHypotheses](../LeafWitness/MinimalHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

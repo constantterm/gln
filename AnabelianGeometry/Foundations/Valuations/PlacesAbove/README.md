@@ -16,17 +16,62 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Fiel
 
 [PlacesAbove/Finiteness](Finiteness.lean) → [ConstantExtensions/FinitelyManyPlacesOver](../../FieldTheory/ConstantExtensions/FinitelyManyPlacesOver.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L12) at line 12
+## Statement of `valuation_mul_lt_one_of_mem_of_lt`
 
-~~~lean
-theorem finiteValuationsAbove_proof : FiniteValuationsAbove := by
-~~~
+In this directory, [PlacesAbove.PrincipalUnits](PrincipalUnits.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L57) at line 57
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_root_valuation_sub_lt_one₂ {M : Type} [Field M] (w : ValuationSubring M) (R : Polynomial M)
-~~~
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $( w : \mathbf{N1} \thinspace M )$
+
+- $\lbrace a \thinspace b : M \rbrace$
+
+- $( \mathsf{ha} : a \in w )$
+
+- $( \mathsf{hb} : w . \mathsf{valuation} \thinspace b \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace ( a \cdot b ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_mul_lt_one_of_mem_of_lt
+    {M : Type}
+    [Field M]
+    (w : ValuationSubring M)
+    {a b : M}
+    (ha : a ∈ w)
+    (hb : w.valuation b < 1) :
+    w.valuation (a * b) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalUnits"]
+    m1["Finiteness"]
+    m2["SeparatingElement"]
+    m3["IndicatorElement"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[PlacesAbove.PrincipalUnits](PrincipalUnits.lean) · [PlacesAbove.Finiteness](Finiteness.lean) · [PlacesAbove.SeparatingElement](SeparatingElement.lean) · [PlacesAbove.IndicatorElement](IndicatorElement.lean)
 
 ## Files here
 
@@ -52,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusPlaces | 1 | [PlacesAbove/Finiteness](Finiteness.lean) → [FrobeniusPlaces/UniquenessAtGoodPlaces](../FrobeniusPlaces/UniquenessAtGoodPlaces.lean) |
 | GaloisRepresentations | 1 | [PlacesAbove/Statement](Statement.lean) → [EigenvalueDifference/FiniteZeros](../../GaloisRepresentations/EigenvalueDifference/FiniteZeros.lean) |
 | ResidueExtension | 1 | [PlacesAbove/Finiteness](Finiteness.lean) → [ResidueExtension/ValueFiniteness](../ResidueExtension/ValueFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

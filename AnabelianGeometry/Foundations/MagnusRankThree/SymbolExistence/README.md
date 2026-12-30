@@ -16,17 +16,45 @@ One exit from this directory is [Coefficients](Coefficients.lean), imported by [
 
 [SymbolExistence/Coefficients](Coefficients.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Coefficients.lean](Coefficients.lean#L11) at line 11
+## Statement of `coe_nu`
 
-~~~lean
-theorem stepSymbolCoeff_holds : StepSymbolCoeff := by
-~~~
+In this directory, [SymbolExistence.NormalWordOfMultiset](NormalWordOfMultiset.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisibility.lean](Divisibility.lean#L35) at line 35
+- $( \mu : \mathsf{Multiset} \thinspace ( \mathsf{SL} \thinspace g ) )$
 
-~~~lean
-theorem stepAbelianizationDvd_holds : StepAbelianizationDvd := by
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{nu} \thinspace \mathsf{hg} \thinspace \mu : \mathsf{List} \thinspace ( \mathsf{SL} \thinspace g ) ) : \mathsf{Multiset} \thinspace ( \mathsf{SL} \thinspace g ) ) = \mu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_nu
+    (μ : Multiset (SL g)) :
+    ((nu hg μ : List (SL g)) : Multiset (SL g)) = μ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["NormalWordOfMultiset"]
+    m2["RankThreeDefs"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SymbolExistence.NormalWordOfMultiset](NormalWordOfMultiset.lean) · [MagnusExpansion.RankThreeDefs](../../MagnusExpansion/RankThreeDefs.lean) · [SymbolExistence.Main](Main.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MagnusExpansion | 4 | [SymbolExistence/Coefficients](Coefficients.lean) → [MagnusExpansion/RankThreeSurface](../../MagnusExpansion/RankThreeSurface.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

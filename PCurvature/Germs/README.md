@@ -16,17 +16,47 @@ One exit from this directory is [Liouville](Liouville.lean), imported by [PCurva
 
 [Germs/Liouville](Liouville.lean) → [TameSystems/Main](../TameSystems/Main.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Liouville.lean](Liouville.lean#L43) at line 43
+## Statement of `zero_mem`
 
-~~~lean
-theorem exists_polynomial {f : Chart P → ℂ → ℂ} (hf : ∀ i, DifferentiableOn ℂ (f i) i.set) (h : ∀ i j : Chart P, ∀ z ∈ i.set ∩ j.set, f i z = f j z)
-~~~
+In this directory, [Germs.Operations](Operations.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TaylorSeries.lean](TaylorSeries.lean#L107) at line 107
+- $( h : \forall z \notin P , 0 \le w \thinspace z )$
 
-~~~lean
-theorem hasse_series (j : ℕ) (f : ℂ → ℂ) : hasse j (series f) = series fun z => (j ! : ℂ)⁻¹ * iteratedDeriv j f z := by
-~~~
+The conclusion is
+
+$$
+0 \in \mathsf{germs} \thinspace M \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero_mem
+    (h : ∀ z ∉ P, 0 ≤ w z) :
+    0 ∈ germs M w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Liouville"]
+    m1["Operations"]
+    m2["CauchyDerivatives"]
+    m3["Surjectivity"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Germs.Liouville](Liouville.lean) · [Germs.Operations](Operations.lean) · [Germs.CauchyDerivatives](CauchyDerivatives.lean) · [Periods.Surjectivity](../Monodromy/Periods/Surjectivity.lean) · [TameSystems.Main](../TameSystems/Main.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannHilbert | 2 | [Germs/Main](Main.lean) → [RiemannHilbert/SystemFromCocycle](../RiemannHilbert/SystemFromCocycle.lean) |
 | CircleEstimates | 1 | [Germs/TaylorSeries](TaylorSeries.lean) → [CircleEstimates/Main](../CircleEstimates/Main.lean) |
 | TameSystems | 1 | [Germs/Liouville](Liouville.lean) → [TameSystems/Main](../TameSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

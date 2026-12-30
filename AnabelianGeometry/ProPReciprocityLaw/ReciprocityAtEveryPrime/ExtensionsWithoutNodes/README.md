@@ -16,17 +16,52 @@ One exit from this directory is [CurveFromOuterModel](CurveFromOuterModel.lean),
 
 [ExtensionsWithoutNodes/CurveFromOuterModel](CurveFromOuterModel.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CurveFromOuterModel.lean](CurveFromOuterModel.lean#L119) at line 119
+## Statement of `curveOfNoNode_of_outerModelOfNoNode`
 
-~~~lean
-theorem curveOfNoNode_of_outerModelOfNoNode [Fact p.Prime] (model : OuterModelOfNoNode p) : CurveOfNoNode p := by
-~~~
+In this directory, [ExtensionsWithoutNodes.CurveFromOuterModel](CurveFromOuterModel.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OuterModelFromLocalLaw.lean](OuterModelFromLocalLaw.lean#L57) at line 57
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
 
-~~~lean
-theorem outerModelOfNoNode (law : Dyadic.Weights.LocalLaw p) (framed : Dyadic.Weights.WeilIsFramed p) :
-~~~
+- $( \mathsf{model} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `OuterModelOfNoNode`.
+
+The conclusion is
+
+$$
+\mathsf{CurveOfNoNode} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveOfNoNode_of_outerModelOfNoNode
+    [Fact p.Prime]
+    (model : OuterModelOfNoNode p) :
+    CurveOfNoNode p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OuterModelStatements"]
+    m1["CurveFromOuterModel"]
+    m2["LocalCurve"]
+    m3["BaseChange"]
+    m4["ProPReciprocity<br/>AtEveryPrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExtensionsWithoutNodes.OuterModelStatements](OuterModelStatements.lean) · [ExtensionsWithoutNodes.CurveFromOuterModel](CurveFromOuterModel.lean) · [Descent.LocalCurve](../../Descent/LocalCurve.lean) · [Converse.BaseChange](../../Descent/Converse/BaseChange.lean) · [ReciprocityAtEveryPrime.ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityAtEveryPrime.lean | 2 | [ExtensionsWithoutNodes/CurveFromOuterModel](CurveFromOuterModel.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [CMChainDegree](CMChainDegree.lean), imported by
 
 [CMFields/CMChainDegree](CMChainDegree.lean) → [RankinSelberg/CentralCharacter](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CMChainDegree.lean](CMChainDegree.lean#L439) at line 439
+## Statement of `psi_fun`
 
-~~~lean
-theorem hecke_poly_coeff_one_eq_neg (o : UnitaryTraceFormula.LocalOrbitalIntegralBasics) (hh : UnitaryTraceFormula.HeckePreservesSpherical) (lo : UnitaryTraceFormula.LocalTraceProperties) {π : Automorph…
-~~~
+In this directory, [CMFields.CMChainDegree](CMChainDegree.lean#L267) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeDecompositionPlaces.lean](LargeDecompositionPlaces.lean#L214) at line 214
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem stablePlaceSetExists_holds : ArithmeticGroupCohomology.StablePlaceSetExists := fun l F _ _ w₀ n hl H h₀ hn => LargeDecompositionPlaces.large_decomposition_condition_all l F w₀ n hl H h₀ hn
-~~~
+Here $\mathbf{N1}$ denotes `TameTaylorWilesSystems`, $\mathbf{N2}$ denotes `DerivedPatching`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{psi} \thinspace w \thinspace ( 1 : \mathbf{N1} . \mathsf{Fv} \thinspace w \to \mathbb{C} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_fun
+    (w : TameTaylorWilesSystems.Pl F) :
+    DerivedPatching.psi w (1 : TameTaylorWilesSystems.Fv w → ℂ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CMChainDegree"]
+    m2["Lemmas"]
+    m3["EigenformCharacter"]
+    m4["CentralCharacter"]
+    m5["ReducibleTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [CMFields.CMChainDegree](CMChainDegree.lean) · [RankOne.Lemmas](../../AutomorphicForms/RankOne/Lemmas.lean) · [SupercuspidalCongruences.EigenformCharacter](../../AutomorphicForms/SupercuspidalCongruences/EigenformCharacter.lean) · [RankinSelberg.CentralCharacter](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/CentralCharacter.lean) · [CMFieldCuspForms.ReducibleTrace](../../GaloisRepresentations/CMFieldCuspForms/ReducibleTrace.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [CMFields/CMChainDegree](CMChainDegree.lean) → [CMFieldCuspForms/ReducibleTrace](../../GaloisRepresentations/CMFieldCuspForms/ReducibleTrace.lean) |
 | AutomorphicForms | 3 | [CMFields/CMChainDegree](CMChainDegree.lean) → [UnitaryU22/MiddleDegreeCuspForm](../../AutomorphicForms/UnitaryU22/MiddleDegreeCuspForm.lean) |
 | ClassFieldTheory | 3 | [CMFields/LargeDecompositionPlaces](LargeDecompositionPlaces.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

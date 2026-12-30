@@ -16,17 +16,51 @@ One exit from this directory is [TaylorTraceConstruction](TaylorTraceConstructio
 
 [WeightedPoints/TaylorTraceConstruction](TaylorTraceConstruction.lean) → [TorsionLimits/BlockSumApproximation](../TorsionLimits/BlockSumApproximation.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TaylorTraceConstruction.lean](TaylorTraceConstruction.lean#L546) at line 546
+## Statement of `tY_mem_cenY_or_eq_zero`
 
-~~~lean
-theorem charpoly_eq2 (hN : NewtonPowerSumsCharpolyWithLoss) {m a₀ K K' : ℕ} (F : Fld) (ρ ρθ : G → Matrix (Fin m) (Fin m) (FramedDeformation.Trc E' K))
-~~~
+In this directory, [WeightedPoints.Statement](Statement.lean#L912) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaAction.lean](InertiaAction.lean#L237) at line 237
+- $( v : \mathsf{Pl} \thinspace L )$
 
-~~~lean
-theorem pFin_holds : PFin :=
-~~~
+Here $\mathbf{N1}$ denotes `centralHeckeMonoid`.
+
+The conclusion is
+
+$$
+\mathsf{tY} \thinspace Y \thinspace v \thinspace m \in \mathbf{N1} \thinspace Y \lor \mathsf{tY} \thinspace Y \thinspace v \thinspace m = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tY_mem_cenY_or_eq_zero
+    (v : Pl L) :
+    tY Y v m ∈ centralHeckeMonoid Y ∨ tY Y v m = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Statement"]
+    m2["Places"]
+    m3["Topology"]
+    m4["InertiaAction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [WeightedPoints.Statement](Statement.lean) · [UnitaryGroups.Places](../../../../Functoriality/SmallRank/GaloisRepresentations/UnitaryGroups/Places.lean) · [QuasiSplitUnitaryGroups.Topology](../../../../Functoriality/SmallRank/PadicGroups/QuasiSplitUnitaryGroups/Topology.lean) · [WeightedPoints.InertiaAction](InertiaAction.lean) · [WeightedPoints.Main](Main.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllWeights | 3 | [WeightedPoints/Statement](Statement.lean) → [AllWeights/HeckePolynomialReduction](../AllWeights/HeckePolynomialReduction.lean) |
 | Algebra | 2 | [WeightedPoints/TaylorTraceConstruction](TaylorTraceConstruction.lean) → [Ultraproducts/LosLimit](../../Algebra/Ultraproducts/LosLimit.lean) |
 | TorsionLimits | 2 | [WeightedPoints/TaylorTraceConstruction](TaylorTraceConstruction.lean) → [TorsionLimits/BlockSumApproximation](../TorsionLimits/BlockSumApproximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

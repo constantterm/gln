@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Fi
 
 [AllPrimes/Main](Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `exists_roots`
 
-~~~lean
-theorem sixSizes (h : ArtinRepresentations) : SixSizes := fun F _ _ f a => (h F f a).elim fun _ h => sizes h.1 h.2
-~~~
+In this directory, [AllPrimes.ProjectiveLineFixedPoints](ProjectiveLineFixedPoints.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProducts.lean](EulerProducts.lean#L77) at line 77
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-theorem eq_zero_of_single (h : a ∈ regular F) (o : ∀ w ≠ v, ∀ k, a (w, k) = 0) (e : (fun k => a (v, k)) ∈ waves) (k) : a (v, k) = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , t = \alpha + \beta \land d = \alpha \cdot \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_roots
+    (t d : ℂ) :
+    ∃ α β, t = α + β ∧ d = α * β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedPrimes"]
+    m1["ProjectiveLine<br/>FixedPoints"]
+    m2["Compare"]
+    m3["Main"]
+    m4["ComparisonStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.UnramifiedPrimes](../../Statement/UnramifiedPrimes.lean) · [AllPrimes.ProjectiveLineFixedPoints](ProjectiveLineFixedPoints.lean) · [AllPrimes.Compare](Compare.lean) · [AllPrimes.Main](Main.lean) · [Eigenforms.ComparisonStatement](../../../../Results/Clauses/AutomorphicForms/Eigenforms/ComparisonStatement.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheoremPart03.lean | 1 | [AllPrimes/Main](Main.lean) → [FiniteCovers/MainTheoremPart03](../../MainTheoremPart03.lean) |
 | SteinbergForms | 1 | [AllPrimes/EulerProducts](EulerProducts.lean) → [StandardLFunction/UnitaryEulerProduct](../../../SteinbergForms/Automorphic/StandardLFunction/UnitaryEulerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

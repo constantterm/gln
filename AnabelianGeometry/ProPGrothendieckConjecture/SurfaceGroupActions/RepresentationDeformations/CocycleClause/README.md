@@ -16,17 +16,53 @@ One exit from this directory is [SimilitudeLifting](SimilitudeLifting.lean), imp
 
 [CocycleClause/SimilitudeLifting](SimilitudeLifting.lean) → [SurfaceGroups/BilinearCommutator](../SurfaceGroups/BilinearCommutator.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimilitudeLifting.lean](SimilitudeLifting.lean#L107) at line 107
+## Statement of `c2_const`
 
-~~~lean
-theorem co_of (a : C1) (b : C2) (c : C3) : GoodPointsDenseInCone := fun p _ X n _ _ i Y h y η e =>
-~~~
+In this directory, [CocycleClause.Main](Main.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Antisymmetry.lean](Antisymmetry.lean#L76) at line 76
+- $[ \mathsf{Zero} \thinspace C ]$
 
-~~~lean
-theorem c3_main (gr : WordGrading) (n1 : N1) (sz : NeighbourhoodOrbitsDense) (sp : HandleSymplecticLieAlgebra) : C3 := by
-~~~
+- $( f : n \to C )$
+
+- $( h : \forall i \thinspace j , i \ne j \to f \thinspace i = f \thinspace j )$
+
+The conclusion is
+
+$$
+\exists s , \forall i , f \thinspace i = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem c2_const
+    [Zero C]
+    (f : n → C)
+    (h : ∀ i j, i ≠ j → f i = f j) :
+    ∃ s, ∀ i, f i = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualNumberTraceIdentity"]
+    m1["Main"]
+    m2["OpenImagePart01"]
+    m3["Part01"]
+    m4["ExponentIndependence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CocycleClause.DualNumberTraceIdentity](DualNumberTraceIdentity.lean) · [CocycleClause.Main](Main.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean) · [Assembly.Part01](../Assembly/Part01.lean) · [GeneralPosition.ExponentIndependence](../../GenusOneOnePuncture/GeneralPosition/ExponentIndependence.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Formality | 4 | [CocycleClause/SimilitudeLifting](SimilitudeLifting.lean) → [Formality/MatrixActionOnHomomorphisms](../Formality/MatrixActionOnHomomorphisms.lean) |
 | SurfaceGroups | 4 | [CocycleClause/SimilitudeLifting](SimilitudeLifting.lean) → [SurfaceGroups/BilinearCommutator](../SurfaceGroups/BilinearCommutator.lean) |
 | GenusOneOnePuncture | 3 | [CocycleClause/Antisymmetry](Antisymmetry.lean) → [GeneralPosition/FirstOrderVanishingLemmas](../../GenusOneOnePuncture/GeneralPosition/FirstOrderVanishingLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [Place/Values/D
 
 [PointTypes/Basic](Basic.lean) → [Values/Defs](../Place/Values/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L98) at line 98
+## Statement of `type_mem`
 
-~~~lean
-@[simp] theorem Arc.type_centre_down {z : B.Pt} (w : z.fibre.Arc) (A Y) : w.down.centre.type (A, Y) = w.centre.type (A, z.j Y) := rfl
-~~~
+In this directory, [PointTypes.Basic](Basic.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( t )$
 
-~~~lean
-@[simp] theorem Rat.type_toPt (y : B.Rat) : y.toPt.type = y.type := rfl
-~~~
+The conclusion is
+
+$$
+z . \mathsf{type} \thinspace t \in \mathsf{Set} . \mathsf{Icc} \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem type_mem
+    (t) :
+    z.type t ∈ Set.Icc 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointTypes.Defs"]
+    m1["Basic"]
+    m2["UltraproductSubfields"]
+    m3["Values.Defs"]
+    m4["FrobeniusValuation"]
+    m5["Orders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointTypes.Defs](Defs.lean) · [PointTypes.Basic](Basic.lean) · [RichFields.UltraproductSubfields](../../../MaassForms/RichFields/UltraproductSubfields.lean) · [Values.Defs](../Place/Values/Defs.lean) · [Place.FrobeniusValuation](../Place/FrobeniusValuation.lean) · [OrderCalculus.Orders](../OrderCalculus/Orders.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CellLists | 2 | [PointTypes/Defs](Defs.lean) → [CellLists/Defs](../CellLists/Defs.lean) |
 | Frobenius | 2 | [PointTypes/Defs](Defs.lean) → [Radius/GeneratingSubspaces](../../Frobenius/Radius/GeneratingSubspaces.lean) |
 | Multiplicity | 1 | [PointTypes/Basic](Basic.lean) → [Multiplicity/ArcCompactness](../Multiplicity/ArcCompactness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

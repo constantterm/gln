@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Ultr
 
 [Graded/Main](Main.lean) → [Ultralimit/FilledFibre](../../FilledFibre/Ultralimit/FilledFibre.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L130) at line 130
+## Statement of `mem_tile`
 
-~~~lean
-theorem concave (A : Apartment v l) (r r' D) (c c' : ℝ) {t : ℝ} (h : t ∈ Set.Icc 0 1) : twist c ((v r).lattice D) ⊓ twist c' ((v r').lattice D) ≤
-~~~
+In this directory, [Graded.Main](Main.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrthogonalSlopes.lean](OrthogonalSlopes.lean#L181) at line 181
+- $\lbrace d \thinspace e \rbrace$
 
-~~~lean
-theorem concave (r r') (c c' : ℝ) (m : t ∈ Set.Icc 0 1) :
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace 2 \to \mathsf{Fin} \thinspace m \to \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+a \in \mathsf{tile} \thinspace d \thinspace e \leftrightarrow \forall k \thinspace i , e \thinspace k \thinspace i \le \mathsf{expo} \thinspace ( d \thinspace k ) \thinspace ( a \thinspace k ) \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_tile
+    {d e}
+    {a : Fin 2 → Fin m → ℝ} :
+    a ∈ tile d e ↔ ∀ k i, e k i ≤ expo (d k) (a k) i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthogonalSlopes"]
+    m1["Main"]
+    m2["GradedGenerators"]
+    m3["FilledFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Graded.OrthogonalSlopes](OrthogonalSlopes.lean) · [Graded.Main](Main.lean) · [Forms.GradedGenerators](../../FilledFibre/Forms/GradedGenerators.lean) · [Ultralimit.FilledFibre](../../FilledFibre/Ultralimit/FilledFibre.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FilledFibre | 1 | [Graded/Main](Main.lean) → [Ultralimit/FilledFibre](../../FilledFibre/Ultralimit/FilledFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

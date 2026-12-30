@@ -16,17 +16,52 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [Statements/IntermediateStatements](IntermediateStatements.lean) → [PadicAlgebra/BinomialEstimate](../PadicAlgebra/BinomialEstimate.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L11) at line 11
+## Statement of `index_ne_zero_of_isOpen₂`
 
-~~~lean
-def Pin (φ : MulAut F) (E : ℤ_[p] → ℤ_[p]) (m : ℤ_[p]) (Q : Dist p F) : Prop :=
-~~~
+In a related module on the import path, [WeightEndomorphism.Assembly](../WeightEndomorphism/Assembly.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Endomorphisms.lean](Endomorphisms.lean#L8) at line 8
+- $( N : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-def D1_Cut : Prop :=
-~~~
+- $( \mathsf{hN} : \mathsf{IsOpen} \thinspace ( N : \mathsf{Set} \thinspace F ) )$
+
+The conclusion is
+
+$$
+N . \mathsf{index} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_ne_zero_of_isOpen₂
+    (N : Subgroup F)
+    (hN : IsOpen (N : Set F)) :
+    N.index ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Endomorphisms"]
+    m1["Assembly"]
+    m2["IntermediateStatements"]
+    m3["LargerPowers"]
+    m4["Defs"]
+    m5["TraceBoundAssembly"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[Statements.Endomorphisms](Endomorphisms.lean) · [WeightEndomorphism.Assembly](../WeightEndomorphism/Assembly.lean) · [Statements.IntermediateStatements](IntermediateStatements.lean) · [WeightEndomorphism.LargerPowers](../WeightEndomorphism/LargerPowers.lean) · [CrossedHomomorphisms.Defs](../CrossedHomomorphisms/Defs.lean) · [CrossedHomomorphisms.TraceBoundAssembly](../CrossedHomomorphisms/TraceBoundAssembly.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicAlgebra | 2 | [Statements/IntermediateStatements](IntermediateStatements.lean) → [PadicAlgebra/BinomialEstimate](../PadicAlgebra/BinomialEstimate.lean) |
 | Existence | 1 | [Statements/Endomorphisms](Endomorphisms.lean) → [Existence/Statements](../Existence/Statements.lean) |
 | Invariance | 1 | [Statements/Endomorphisms](Endomorphisms.lean) → [Invariance/Statements](../Invariance/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

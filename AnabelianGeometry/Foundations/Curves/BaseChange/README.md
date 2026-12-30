@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [BaseChange/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `mem_range_algebraMap_of_isAlgebraic_of_isAlgClosed₂`
 
-~~~lean
-theorem functionFieldBaseChange_holds : FunctionFieldBaseChange₂ := fEx0_of_parts curveBaseChange_existence_holds curveBaseChange_places_holds curveBaseChange_third_part_holds
-~~~
+In this directory, [BaseChange.SubfieldFinitelyGenerated](SubfieldFinitelyGenerated.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+- $\lbrace K \thinspace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem curveBaseChange_third_part_holds : BaseChangeGenusInvariant := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace M ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace M ]$
+
+- $( a : M )$
+
+- $( h : \mathsf{IsAlgebraic} \thinspace K \thinspace a )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_of_isAlgebraic_of_isAlgClosed₂
+    {K M : Type}
+    [Field K]
+    [IsAlgClosed K]
+    [Field M]
+    [Algebra K M]
+    (a : M)
+    (h : IsAlgebraic K a) :
+    a ∈ Set.range (algebraMap K M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubfieldCompositum"]
+    m1["SubfieldFinitely<br/>Generated"]
+    m2["SubfieldFunctionField"]
+    m3["PlaceOfSubfield"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BaseChange.SubfieldCompositum](SubfieldCompositum.lean) · [BaseChange.SubfieldFinitelyGenerated](SubfieldFinitelyGenerated.lean) · [BaseChange.SubfieldFunctionField](SubfieldFunctionField.lean) · [GenericPoints.PlaceOfSubfield](../GenericPoints/PlaceOfSubfield.lean)
 
 ## Files here
 
@@ -67,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [BaseChange/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | PicardDivisibility | 2 | [BaseChange/Places](Places.lean) → [PicardDivisibility/Descent](../PicardDivisibility/Descent.lean) |
 | DivisorClassLevel | 1 | [BaseChange/Part01](Part01.lean) → [DivisorClassLevel/EffectiveDivisors](../DivisorClassLevel/EffectiveDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

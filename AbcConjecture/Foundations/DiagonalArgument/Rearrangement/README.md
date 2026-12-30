@@ -16,17 +16,47 @@ One exit from this directory is [ClosStages](ClosStages.lean), imported by [Diag
 
 [Rearrangement/ClosStages](ClosStages.lean) → [Boxes/ThickPairConditions](../Boxes/ThickPairConditions.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosStages.lean](ClosStages.lean#L41) at line 41
+## Statement of `ld_eq_self_or_eq_mate`
 
-~~~lean
-theorem clos_across_copies_reduction (T N : ℕ) (J Kt Kv : Type) [Fintype J] [Fintype Kt] [Fintype Kv] (hT : 10 ^ 8 ≤ T)
-~~~
+In this subtree, [ClosStages.StageConditions](ClosStages/StageConditions.lean#L100) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Placement.lean](Placement.lean#L48) at line 48
+- $( i : J )$
 
-~~~lean
-theorem gather {T' l T : ℕ} (ε : Bits T' × Bits l ≃+ Bits T) (Q : Type) [Fintype Q] (S : Bits l → Prop) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ld} \thinspace c \thinspace i = i \lor \mathsf{ld} \thinspace c \thinspace i = \mathsf{mt} \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ld_eq_self_or_eq_mate
+    (i : J) :
+    ld c i = i ∨ ld c i = mt c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cycles"]
+    m1["StageConditions"]
+    m2["ControlNets"]
+    m3["ClosStages"]
+    m4["InsideInstance"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Boxes.Cycles](../Boxes/Cycles.lean) · [ClosStages.StageConditions](ClosStages/StageConditions.lean) · [ClosStages.ControlNets](ClosStages/ControlNets.lean) · [Rearrangement.ClosStages](ClosStages.lean) · [ClosStages.InsideInstance](ClosStages/InsideInstance.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Boxes | 4 | [Rearrangement/ClosStages](ClosStages.lean) → [Boxes/ThickPairConditions](../Boxes/ThickPairConditions.lean) |
 | Diagonalization | 1 | [Rearrangement/Placement](Placement.lean) → [Diagonalization/Defs](../Diagonalization/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

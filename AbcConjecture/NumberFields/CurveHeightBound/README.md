@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [NumberFields/All
 
 [CurveHeightBound/Main](Main.lean) → [AllDegrees/CurveHeights](../AllDegrees/CurveHeights.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `two_mul_mul_kP_le_kD`
 
-~~~lean
-theorem curveHeightBound_effective : HypD.CurveEff :=
-~~~
+In this directory, [CurveHeightBound.Assembly](Assembly.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( a \thinspace N \thinspace d : \mathbb{N} )$
 
-~~~lean
-structure Form (a N : ℕ) (G : (BinaryFormRing F)[X]) : Prop where
-~~~
+The conclusion is
+
+$$
+2 \cdot d \cdot \mathsf{kP} \thinspace a \thinspace N \le \mathsf{kD} \thinspace a \thinspace N \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_mul_mul_kP_le_kD
+    (a N d : ℕ) :
+    2 * d * kP a N ≤ kD a N d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Assembly"]
+    m2["ExplicitBounds"]
+    m3["AlternativeStatement"]
+    m4["ComputableStatement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CurveHeightBound.IntermediateStatements](IntermediateStatements.lean) · [CurveHeightBound.Assembly](Assembly.lean) · [UniformInequality.ExplicitBounds](../UniformInequality/ExplicitBounds.lean) · [CurveHeightBound.AlternativeStatement](AlternativeStatement.lean) · [CurveHeightBound.ComputableStatement](ComputableStatement.lean)
 
 ## Subdirectories
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllDegrees | 1 | [CurveHeightBound/Main](Main.lean) → [AllDegrees/CurveHeights](../AllDegrees/CurveHeights.lean) |
 | LinearHeightBound | 1 | [CurveHeightBound/Statement](Statement.lean) → [LinearHeightBound/Statement](../LinearHeightBound/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

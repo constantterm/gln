@@ -16,17 +16,47 @@ One exit from this directory is [RationalPoints](RationalPoints.lean), imported 
 
 [TripleExponential/RationalPoints](RationalPoints.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalPoints.lean](RationalPoints.lean#L14) at line 14
+## Statement of `deg_nonneg_one`
 
-~~~lean
-def VojtaRatWith (E : ℕ → ℕ) (q : ∀ P : Pair, (Fin P.n → Fin (P.M + 1)) → Prop) : Prop :=
-~~~
+In this subtree, [SectionFormula.MonomialFamily](SectionFormula/MonomialFamily.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets/GrowthFunctions.lean](Jets/GrowthFunctions.lean#L78) at line 78
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem polyDominatingIterateLaws_holds : PolyDominatingIterateLaws := fun a =>
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{deg} \thinspace p \thinspace ( 1 : \iota \to \mathbb{R} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg_one
+    (a : Mon dep) :
+    0 ≤ deg p (1 : ι → ℝ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionFormula"]
+    m1["MonomialFamily"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["SectionFormulaAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.SectionFormula](SectionFormula.lean) · [SectionFormula.MonomialFamily](SectionFormula/MonomialFamily.lean) · [RelativeDiscriminant.Assembly](../../RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](../../RelativeDiscriminant/Main.lean) · [TripleExponential.SectionFormulaAssembly](SectionFormulaAssembly.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeDiscriminant | 23 | [Jets/Main](Jets/Main.lean) → [RelativeDiscriminant/Assembly](../../RelativeDiscriminant/Assembly.lean) |
 | AlgebraicPoints | 11 | [Jets/GrowthFunctions](Jets/GrowthFunctions.lean) → [AlgebraicPoints/Assembly](../../AlgebraicPoints/Assembly.lean) |
 | TorusDescent | 2 | [TripleExponential/TorusNormalFields](TorusNormalFields.lean) → [TorusDescent/PlaceClasses](../../TorusDescent/PlaceClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

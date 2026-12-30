@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [SiegelEffective/
 
 [ClassicalForms/Main](Main.lean) → [Assembly/EffectiveBound](../Assembly/EffectiveBound.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `act_one`
 
-~~~lean
-theorem effective (good : EffectiveGoodLevel) (e : SiegelEffective.Effective) : Effective := effective_of fx SiegelZilberPinkAssembly.zilberPink good e
-~~~
+In this directory, [ClassicalForms.Corollaries](Corollaries.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Corollaries.lean](Corollaries.lean#L250) at line 250
+- $( \tau : \mathsf{Pt} \thinspace g )$
 
-~~~lean
-theorem galois_of (x : SiegelBackgroundResults) (hq : ∀ g M, 0 < M → ∀ T, T ∈ QuarterTransversals g M ↔ SiegelHeightBound.Qtr T) (good : EffectiveGoodLevel) (lems : EffectiveProjectorSizeBound) (est : E…
-~~~
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( 1 : \mathsf{Mat} \thinspace g \thinspace \mathbb{Z} ) \thinspace \tau = \tau
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_one
+    (τ : Pt g) :
+    act (1 : Mat g ℤ) τ = τ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Corollaries"]
+    m2["Monotonicity"]
+    m3["NumberDegreeComplexity"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassicalForms.Statement](Statement.lean) · [ClassicalForms.Corollaries](Corollaries.lean) · [SiegelEffective.Monotonicity](../Monotonicity.lean) · [OptimalSubvarieties.NumberDegreeComplexity](../OptimalSubvarieties/NumberDegreeComplexity.lean) · [ClassicalForms.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ClassicalForms/Main](Main.lean) → [Assembly/EffectiveBound](../Assembly/EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

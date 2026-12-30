@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Compressions/Rig
 
 [NilpotentThetaLift/Main](Main.lean) → [Rigidity/ThetaLift](../ThetaLift.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L533) at line 533
+## Statement of `eps_class_eq`
 
-~~~lean
-theorem exists_levi_nilpotent {e F₁} (l : (one X S O).IsLift (R := R) (· * ·) e F₁) : ∃ (F : _) (E : H.low.Ch ⊗[R] (line X S χ).Ch →ₗ[R] (base χ H).Ch),
-~~~
+In this directory, [NilpotentThetaLift.Orientation](Orientation.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orientation.lean](Orientation.lean#L458) at line 458
+- $( a : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem exists_isRadicalTrace_nilpotent : ∃ fr : GeneralLinearOver K (n + 1) → RVx n X b, (∀ (γ : par (endSub n K b)) g, fr (γ.1 * g) = mvR X S b γ (fr g)) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{eps} \thinspace p \thinspace X . P \thinspace R \thinspace ( X . \mathsf{cls} \thinspace a ) = \mathsf{ee} \thinspace R \thinspace X \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps_class_eq
+    (a : GA K N) :
+    eps p X.P R (X.cls a) = ee R X a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FaceKernel.Main"]
+    m1["Orientation"]
+    m2["NilpotentThetaLift.Main"]
+    m3["FaceKernelTrace"]
+    m4["ThetaLift"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FaceKernel.Main](../../../../Complexes/ZetaOperator/ThetaLift/FaceKernel/Main.lean) · [NilpotentThetaLift.Orientation](Orientation.lean) · [NilpotentThetaLift.Main](Main.lean) · [ThetaLift.FaceKernelTrace](../../../../Complexes/ZetaOperator/ThetaLift/FaceKernelTrace.lean) · [Rigidity.ThetaLift](../ThetaLift.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaLift.lean | 1 | [NilpotentThetaLift/Main](Main.lean) → [Rigidity/ThetaLift](../ThetaLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [EigenSectionExistence/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `χx_symm`
 
-~~~lean
-theorem f1_of (hC0 : C0) (hS0c : S0c) (hS0d : S0d) (hS2 : S2) (hS3 : S3) (hDv : Dv) (hCn : ThetaFunctionFifthStatement) :
-~~~
+In this directory, [EigenSectionExistence.TranslationLaw](TranslationLaw.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslationPreservesSections.lean](TranslationPreservesSections.lean#L88) at line 88
+- $\lbrace y \thinspace y^{\prime} : T . M \rbrace$
 
-~~~lean
-theorem sec_Tw (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (hS0c : S0c) (hS0d : S0d)
-~~~
+- $( \mathsf{hy} : y \in T . \Lambda )$
+
+- $( \mathsf{hy}^{\prime} : y^{\prime} \in T . \Lambda )$
+
+The conclusion is
+
+$$
+T . \chi x \thinspace y \thinspace y^{\prime} = T . \chi x \thinspace y^{\prime} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem χx_symm
+    {y y' : T.M}
+    (hy : y ∈ T.Λ)
+    (hy' : y' ∈ T.Λ) :
+    T.χx y y' = T.χx y' y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["TranslationLaw"]
+    m2["EigenspaceProjection"]
+    m3["ThetaNormalForm"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EigenSectionExistence.Statements](Statements.lean) · [EigenSectionExistence.TranslationLaw](TranslationLaw.lean) · [EigenSectionExistence.EigenspaceProjection](EigenspaceProjection.lean) · [EigenSectionExistence.ThetaNormalForm](ThetaNormalForm.lean) · [EigenSectionExistence.Assembly](Assembly.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [EigenSectionExistence/TranslationPreservesSections](TranslationPreservesSections.lean) → [DiagonalCentre/KummerFunctionNumerator](../../Curves/DiagonalCentre/KummerFunctionNumerator.lean) |
 | LevelImages | 1 | [EigenSectionExistence/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

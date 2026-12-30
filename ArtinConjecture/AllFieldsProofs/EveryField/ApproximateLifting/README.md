@@ -16,17 +16,50 @@ One exit from this directory is [BaseChangePersistence](BaseChangePersistence.le
 
 [ApproximateLifting/BaseChangePersistence](BaseChangePersistence.lean) → [Automorphy/ApproximateFamilies](../../../AllFields/EveryField/Automorphy/ApproximateFamilies.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BaseChangePersistence.lean](BaseChangePersistence.lean#L45) at line 45
+## Statement of `red_eq_zero`
 
-~~~lean
-theorem isIrreducibleBaseSolution_and_indep_baseChange {D D' : Setting p} {T T' : Finset ℕ} {n j : ℕ} {ι : Type} (G : Guards D T T') (a : Further D T T' D') (hj : 2 ≤ j)
-~~~
+In this directory, [ApproximateLifting.Polarisation](Polarisation.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FamilyLifting.lean](FamilyLifting.lean#L60) at line 60
+- $\lbrace J : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem family_step {D : Setting p} {T T' : Finset ℕ} {n m : ℕ} {ι : Type} [Finite ι] (G : Guards D T T') (hN : ¬ p ∣ n + 1) (hm : 2 ≤ m)
-~~~
+- $\lbrace a : \mathsf{Mat} \thinspace m \thinspace R \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{red} \thinspace J \thinspace a = 0 \leftrightarrow \forall i \thinspace k , a \thinspace i \thinspace k \in J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero
+    {J : Ideal R}
+    {a : Mat m R} :
+    red J a = 0 ↔ ∀ i k, a i k ∈ J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealTowers"]
+    m1["Polarisation"]
+    m2["SuccessiveLifting"]
+    m3["InitialPoints"]
+    m4["FamilyLifting"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Automorphy.RealTowers](../../../AllFields/EveryField/Automorphy/RealTowers.lean) · [ApproximateLifting.Polarisation](Polarisation.lean) · [ApproximateLifting.SuccessiveLifting](SuccessiveLifting.lean) · [AnticyclotomicBase.InitialPoints](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/InitialPoints.lean) · [ApproximateLifting.FamilyLifting](FamilyLifting.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [ApproximateLifting/BaseChangePersistence](BaseChangePersistence.lean) → [Automorphy/ApproximateFamilies](../../../AllFields/EveryField/Automorphy/ApproximateFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

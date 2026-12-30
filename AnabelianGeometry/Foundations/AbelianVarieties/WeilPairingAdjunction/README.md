@@ -16,17 +16,56 @@ One exit from this directory is [Adjunction](Adjunction.lean), imported by [Asse
 
 [WeilPairingAdjunction/Adjunction](Adjunction.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Adjunction.lean](Adjunction.lean#L19) at line 19
+## Statement of `mem_torsion_of_mem_lattice`
 
-~~~lean
-theorem adE_of (hMdJ : MdJ) (hGv : GenericValuesStatement) (hJG : ZarhinThetaJacobians.JacobianPointsPassToProducts) (hZo : ZeroLocusGaloisAction.TorsionSingleGaloisOrbit) (hZm : FixedAdjoinField.AbelJa…
-~~~
+In this directory, [WeilPairingAdjunction.LatticeInvariance](LatticeInvariance.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasedMorphism.lean](BasedMorphism.lean#L19) at line 19
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem basedTranslateIsMorphism_of_thetaVarieties (hPv : ThetaVarieties.PlaceDivisorSecondStatement) (hC0 : ThetaVarieties.C0) : BasedTranslateIsMorphism := by
-~~~
+- $( n : \mathbb{N} )$
+
+- $( X : T . M )$
+
+- $( \mathsf{hX} : X \in T . \Lambda )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `TorsionPreimageSubgroup`.
+
+The conclusion is
+
+$$
+X \in T . \mathbf{N2} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_torsion_of_mem_lattice
+    (T : ThetaVarietyData K Ω)
+    (n : ℕ)
+    (X : T.M)
+    (hX : X ∈ T.Λ) :
+    X ∈ T.TorsionPreimageSubgroup n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["LatticeInvariance"]
+    m2["Part05"]
+    m3["Adjunction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ThetaFunctions.Statements](../ThetaFunctions/Statements.lean) · [WeilPairingAdjunction.LatticeInvariance](LatticeInvariance.lean) · [CurvesAndJacobians.Part05](../../Statements/CurvesAndJacobians/Part05.lean) · [WeilPairingAdjunction.Adjunction](Adjunction.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [WeilPairingAdjunction/Adjunction](Adjunction.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | AdjointMaps | 1 | [WeilPairingAdjunction/Statement](Statement.lean) → [AdjointMaps/OnTorsion](../AdjointMaps/OnTorsion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [PoleCounts](PoleCounts.lean), imported by [Galo
 
 [BaseChange/PoleCounts](PoleCounts.lean) → [LocalGlobal/WeilDeligneTwists](../../GaloisRepresentations/LocalGlobal/WeilDeligneTwists.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleCounts.lean](PoleCounts.lean#L95) at line 95
+## Statement of `dpos`
 
-~~~lean
-theorem conjugate_law_holds (B : Basic) : W0.LCj := w0_cj' B RamanujanSelberg.tr
-~~~
+In this directory, [BaseChange.EulerPolynomials](EulerPolynomials.lean#L198) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L1041) at line 1041
+- $( B : \mathsf{Basic} )$
 
-~~~lean
-theorem uniqA (B : Basic) (D : RamanujanSelberg.DnF) (I : AutomorphicTensorProduct.In) (E : BaseChangeAndInduction.LocalExponentBounds) : StrongMultiplicityOneForAttached := by
-~~~
+The conclusion is
+
+$$
+\forall P : \mathsf{Ideal} \thinspace \mathsf{Zb} , P . \mathsf{IsMaximal} \to 0 \lt \mathsf{resDeg} \thinspace k \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dpos
+    (B : Basic) :
+    ∀ P : Ideal Zb, P.IsMaximal → 0 < resDeg k P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["EulerPolynomials"]
+    m2["EulerFactors"]
+    m3["MaassForms"]
+    m4["TotallyRealCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BaseChange.Defs](Defs.lean) · [BaseChange.EulerPolynomials](EulerPolynomials.lean) · [AutomorphicInduction.EulerFactors](../../../../Functoriality/SmallRank/AutomorphicForms/AutomorphicInduction/EulerFactors.lean) · [TensorProduct.MaassForms](../../../../Functoriality/SmallRank/AutomorphicForms/TensorProduct/MaassForms.lean) · [Reciprocity.TotallyRealCharacters](../../Assembly/Reciprocity/TotallyRealCharacters.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 5 | [BaseChange/Defs](Defs.lean) → [ExactWeights/Statement](../../PadicHodgeTheory/ExactWeights/Statement.lean) |
 | IwahoriTower | 4 | [BaseChange/Defs](Defs.lean) → [IwahoriTower/DeterminantTwist](../IwahoriTower/DeterminantTwist.lean) |
 | NonPolarizable | 3 | [BaseChange/QuadraticCuspidal](QuadraticCuspidal.lean) → [NonPolarizable/RegularityAndLimit](../NonPolarizable/RegularityAndLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

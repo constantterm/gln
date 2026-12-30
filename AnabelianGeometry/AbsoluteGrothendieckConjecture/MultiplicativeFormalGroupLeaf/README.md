@@ -16,17 +16,47 @@ One exit from this directory is [GaloisActionOnCp/UnramifiedExtension](GaloisAct
 
 [GaloisActionOnCp/UnramifiedExtension](GaloisActionOnCp/UnramifiedExtension.lean) → [SurfaceGroupActions/TraceOneStatements](../../ProPGrothendieckConjecture/SurfaceGroupActions/TraceOneStatements.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisActionOnCp/UnramifiedExtension.lean](GaloisActionOnCp/UnramifiedExtension.lean#L82) at line 82
+## Statement of `single_fin_one_inj`
 
-~~~lean
-theorem inertiaCyclotomicChar_triv (σ : padicInertiaSubgroup p) (hσ : ∀ x : ℂ_[p], σ • x = x) : inertiaCyclotomicChar p σ = 1 :=
-~~~
+In this subtree, [ClosedDiscs.ActionContinuity](ClosedDiscs/ActionContinuity.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisActionOnCp/Continuity.lean](GaloisActionOnCp/Continuity.lean#L63) at line 63
+- $( m \thinspace n : \mathbb{N} )$
 
-~~~lean
-theorem padicAbsGalois_subgroup_smul_algebraMap (h : H) (q : ℚ_[p]) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{single} \thinspace ( 0 : \mathsf{Fin} \thinspace 1 ) \thinspace m = \mathsf{single} \thinspace 0 \thinspace n ) \leftrightarrow m = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem single_fin_one_inj
+    (m n : ℕ) :
+    (single (0 : Fin 1) m = single 0 n) ↔ m = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionIsometry"]
+    m1["ActionContinuity"]
+    m2["TwoClasses"]
+    m3["GaussNorms"]
+    m4["VectorNorms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClosedDiscs.ActionIsometry](ClosedDiscs/ActionIsometry.lean) · [ClosedDiscs.ActionContinuity](ClosedDiscs/ActionContinuity.lean) · [AnalyticConditions.TwoClasses](AnalyticConditions/TwoClasses.lean) · [TwistedRankOneModule.GaussNorms](../HodgeTateRankTwoLattice/TwistedRankOneModule/GaussNorms.lean) · [DifferenceQuotients.VectorNorms](../SenOperatorRankOne/DifferenceQuotients/VectorNorms.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ theorem padicAbsGalois_subgroup_smul_algebraMap (h : H) (q : ℚ_[p]) :
 | SingleWeightOne | 14 | [BinomialComposition/Composition](BinomialComposition/Composition.lean) → [MultiplicativeLeafOperator/BinomialSeries](../SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean) |
 | SenDataFromTilt | 10 | [ResidueField/FiniteResidues](ResidueField/FiniteResidues.lean) → [CyclotomicKernelFixedField/FixedElements](../SenDataFromTilt/CyclotomicKernelFixedField/FixedElements.lean) |
 | ProPGrothendieckConjecture | 7 | [GaloisActionOnCp/Continuity](GaloisActionOnCp/Continuity.lean) → [Statements/FrattiniTrivialAction](../../ProPGrothendieckConjecture/SurfaceGroupActions/Statements/FrattiniTrivialAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

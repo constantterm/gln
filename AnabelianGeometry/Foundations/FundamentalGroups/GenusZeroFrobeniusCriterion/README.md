@@ -16,17 +16,59 @@ One exit from this directory is [TripodExampleStatement](TripodExampleStatement.
 
 [GenusZeroFrobeniusCriterion/TripodExampleStatement](TripodExampleStatement.lean) → [GenusZeroFiniteness/Defs](../GenusZeroFiniteness/Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TripodExampleStatement.lean](TripodExampleStatement.lean#L11) at line 11
+## Statement of `normalised_three_points_unique`
 
-~~~lean
-def GenusZeroFrobeniusCriterion.a3 (K : Type) [Field K] : Fin 3 → Option (HE.Cl K) := ![some 0, some 1, none]
-~~~
+In this directory, [GenusZeroFrobeniusCriterion.ThreePointUniqueness](ThreePointUniqueness.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorollaryStatements.lean](CorollaryStatements.lean#L12) at line 12
+- $\lbrace k : \mathsf{Type} \rbrace$
 
-~~~lean
-def GenusZeroFrobeniusCriterion.Out {K : Type} [Field K] {n : ℕ} (hn : 3 ≤ n) {E : Type} [Group E] [TopologicalSpace E]
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( b \thinspace b^{\prime} : \mathsf{Fin} \thinspace 3 \to \mathsf{Option} \thinspace k )$
+
+- $( \mathsf{hb} : \mathsf{HR} . \mathsf{PtNorm} \thinspace b )$
+
+- $( \mathsf{hb}^{\prime} : \mathsf{HR} . \mathsf{PtNorm} \thinspace b^{\prime} )$
+
+The conclusion is
+
+$$
+b^{\prime} = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalised_three_points_unique
+    {k : Type}
+    [Field k]
+    (b b' : Fin 3 → Option k)
+    (hb : HR.PtNorm b)
+    (hb' : HR.PtNorm b') :
+    b' = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorollaryStatements"]
+    m1["ThreePointUniqueness"]
+    m2["Main"]
+    m3["TripodExampleStatement"]
+    m4["LocalCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GenusZeroFrobeniusCriterion.CorollaryStatements](CorollaryStatements.lean) · [GenusZeroFrobeniusCriterion.ThreePointUniqueness](ThreePointUniqueness.lean) · [GenusZeroFrobeniusCriterion.Main](Main.lean) · [GenusZeroFrobeniusCriterion.TripodExampleStatement](TripodExampleStatement.lean) · [GenusZeroFrobeniusCriterion.LocalCriterion](LocalCriterion.lean)
 
 ## Files here
 
@@ -73,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneFiniteness | 2 | [GenusZeroFrobeniusCriterion/ResidueNormPower](ResidueNormPower.lean) → [GenusOneFiniteness/OpenSubgroupGalois](../GenusOneFiniteness/OpenSubgroupGalois.lean) |
 | GenusZero | 1 | [GenusZeroFrobeniusCriterion/CorollaryStatements](CorollaryStatements.lean) → [GenusZero/FrobeniusData](../GenusZero/FrobeniusData.lean) |
 | TripodGroup | 1 | [GenusZeroFrobeniusCriterion/TripodExample](TripodExample.lean) → [TripodGroup/FrobeniusOnCusps](../TripodGroup/FrobeniusOnCusps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

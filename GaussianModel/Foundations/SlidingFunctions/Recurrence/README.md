@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [Recurrence/Main](Main.lean) → [Assembly/CommonExtension](../Assembly/CommonExtension.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `shift_real`
 
-~~~lean
-theorem Ground.recurrence_theorem {Θ : GaussianFoundations.Integers.Theta L} {F : Frobenii Θ.primes} (G : Ground Θ F) (E₁ : Extension Θ F Z) (c : Lead R) (B : Frame M)
-~~~
+In this directory, [Recurrence.Shifts](Shifts.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( \xi )$
 
-~~~lean
-structure Coefs.RecurrenceHypothesis (r : ℕ) (β : ℝ) (Q : ℕ → ℤ[X]) : Prop extends M.Pure r β Q where
-~~~
+The conclusion is
+
+$$
+\mathsf{shift} \thinspace T \thinspace M \thinspace a \thinspace ( Z . \mathsf{real} \thinspace \xi ) = \mathsf{shift} \thinspace T \thinspace M \thinspace a \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shift_real
+    (ξ) :
+    shift T M a (Z.real ξ) = shift T M a 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Traces"]
+    m1["Shifts"]
+    m2["ApproximateReturns"]
+    m3["ReturnsAndTraces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Recurrence.Traces](Traces.lean) · [Recurrence.Shifts](Shifts.lean) · [Recurrence.ApproximateReturns](ApproximateReturns.lean) · [Recurrence.ReturnsAndTraces](ReturnsAndTraces.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Recurrence/Main](Main.lean) → [Assembly/CommonExtension](../Assembly/CommonExtension.lean) |
 | Purity | 1 | [Recurrence/Defs](Defs.lean) → [Purity/Defs](../Purity/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Linearity](Linearity.lean), imported by [SenOpe
 
 [Operator/Linearity](Linearity.lean) → [NormBounds/IntertwiningOperator](../../../SenOperatorBound/NormBounds/IntertwiningOperator.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Linearity.lean](Linearity.lean#L182) at line 182
+## Statement of `seqToPowerSeries_map_zero`
 
-~~~lean
-theorem eq_of_seqToPowerSeries_eq {c : ℂ_[p]} (hc : c ≠ 0) {v w : Fin R × ℕ → ℂ_[p]}
-~~~
+In this directory, [Operator.Linearity](Linearity.lean#L163) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( c : \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-def multFormalGroupCoord (p : ℕ) [Fact p.Prime] : (rankOneBaseCp p).PS := (MvPowerSeries.X 0 : MvPowerSeries (Fin 1) ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `seqToPowerSeries`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace c \thinspace ( 0 : \mathsf{Fin} \thinspace R \times \mathbb{N} \to \mathbb{C} \mathbf{N1} [ p ] ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem seqToPowerSeries_map_zero
+    (c : ℂ_[p]) :
+    seqToPowerSeries p c (0 : Fin R × ℕ → ℂ_[p]) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Linearity"]
+    m2["VectorNorms"]
+    m3["MatrixAlgebra"]
+    m4["BoundedDerivative"]
+    m5["IntertwiningOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Operator.Statement](Statement.lean) · [Operator.Linearity](Linearity.lean) · [DifferenceQuotients.VectorNorms](../../../SenOperatorRankOne/DifferenceQuotients/VectorNorms.lean) · [BoundedMatrices.MatrixAlgebra](../../../PadicPeriodAnalysis/BoundedMatrices/MatrixAlgebra.lean) · [Operator.BoundedDerivative](BoundedDerivative.lean) · [NormBounds.IntertwiningOperator](../../../SenOperatorBound/NormBounds/IntertwiningOperator.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeightsFreeProP | 1 | [Operator/Linearity](Linearity.lean) → [SenMatrix/EvaluationLinear](../../../HodgeTateWeightsFreeProP/SenMatrix/EvaluationLinear.lean) |
 | Leibniz | 1 | [Operator/Statement](Statement.lean) → [Leibniz/DerivationBound](../Leibniz/DerivationBound.lean) |
 | OperatorConditional.lean | 1 | [Operator/Main](Main.lean) → [FormalGroupOperator/OperatorConditional](../OperatorConditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Determinant](Determinant.lean), imported by [As
 
 [ArithmeticPoints/Determinant](Determinant.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Determinant.lean](Determinant.lean#L10) at line 10
+## Statement of `r_pos`
 
-~~~lean
-theorem ArtinGalois.Fam.HeckePointsOverArithmetic.pDet_holds : ArtinGalois.Fam.HeckePointsOverArithmetic.HeckeRootProductIsDeterminant := by
-~~~
+In this directory, [ArithmeticPoints.TwistedSum](TwistedSum.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Frobenius.lean](Frobenius.lean#L18) at line 18
+- $( S : \mathbf{N1} . \mathbf{N2} \thinspace K )$
 
-~~~lean
-theorem ArtinGalois.Fam.HeckePointsOverArithmetic.pFrob_holds : ArtinGalois.Fam.HeckePointsOverArithmetic.FrobeniusInQuadraticExtension := by
-~~~
+- $( h : 0 \lt S . \mathsf{rank} )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `RealIsobaricSum`.
+
+The conclusion is
+
+$$
+0 \lt S . r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r_pos
+    (S : RamanujanSelberg.RealIsobaricSum K)
+    (h : 0 < S.rank) :
+    0 < S.r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TwistedSum"]
+    m2["PowerPolynomials"]
+    m3["QuadraticDatum"]
+    m4["SingleMember"]
+    m5["CuspidalSystem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ArithmeticPoints.Statement](Statement.lean) · [ArithmeticPoints.TwistedSum](TwistedSum.lean) · [DihedralDescent.PowerPolynomials](../../AutomorphicForms/DihedralDescent/PowerPolynomials.lean) · [DihedralFamily.QuadraticDatum](../DihedralFamily/QuadraticDatum.lean) · [ArithmeticPoints.SingleMember](SingleMember.lean) · [CyclicTwist.CuspidalSystem](../CyclicTwist/CuspidalSystem.lean)
 
 ## Files here
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicTwist | 2 | [ArithmeticPoints/TwistedSum](TwistedSum.lean) → [CyclicTwist/CuspidalSystem](../CyclicTwist/CuspidalSystem.lean) |
 | Parts | 1 | [ArithmeticPoints/SquareRoots](SquareRoots.lean) → [Parts/Rootsj](../../Parts/Rootsj.lean) |
 | Statements | 1 | [ArithmeticPoints/Statement](Statement.lean) → [FamilyAssembly/FirstHypotheses](../../Statements/FamilyAssembly/FirstHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Preliminaries](Preliminaries.lean), imported by
 
 [GroupLemmas/Preliminaries](Preliminaries.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Preliminaries.lean](Preliminaries.lean#L5) at line 5
+## Statement of `LastPointFixedBase.ex`
 
-~~~lean
-structure PureBraidPremises : Prop where
-~~~
+In this directory, [GroupLemmas.Part07](Part07.lean#L188) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Outer.lean](Outer.lean#L17) at line 17
+- $\lbrace A : \mathsf{Set} \thinspace I \rbrace$
 
-~~~lean
-theorem PointPushingKernel.out (h1 : P1.All) (h2 : FreeProfiniteGroupLemmas.All) : Out := by
-~~~
+- $( \mathsf{hA} : \mathsf{Itv} \thinspace o \thinspace A )$
+
+- $( \mathsf{hne} : A . \mathsf{Nonempty} )$
+
+Here $\mathbf{N1}$ denotes `LastPointFixedBase`.
+
+The conclusion is
+
+$$
+\exists b \thinspace c , b \lt c \land c \le n + 1 \land A = \mathbf{N1} . S \thinspace e \thinspace b \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LastPointFixedBase.ex
+    {A : Set I}
+    (hA : Itv o A)
+    (hne : A.Nonempty) :
+    ∃ b c, b < c ∧ c ≤ n + 1 ∧ A = LastPointFixedBase.S e b c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Preliminaries"]
+    m1["Part07"]
+    m2["Order"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GroupLemmas.Preliminaries](Preliminaries.lean) · [GroupLemmas.Part07](Part07.lean) · [GroupLemmas.Order](Order.lean) · [GroupLemmas.Main](Main.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [GroupLemmas/Main](Main.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

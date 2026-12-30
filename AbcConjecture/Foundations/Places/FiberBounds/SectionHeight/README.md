@@ -16,17 +16,52 @@ One exit from this directory is [Jets](Jets.lean), imported by [Laws/CurveFibres
 
 [SectionHeight/Jets](Jets.lean) → [CurveFibres/Defs](../../../../NumberFields/AllDegrees/Laws/CurveFibres/Defs.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Jets.lean](Jets.lean#L139) at line 139
+## Statement of `defect_nonneg`
 
-~~~lean
-theorem degTw_lam (d : Degree A) (ν : Twist A) : d.degTw ν (lam E.z E.R) = ∑ v, -d.Dnu ν (E.z v) := by
-~~~
+In this directory, [SectionHeight.Excess](Excess.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Graph.lean](Graph.lean#L95) at line 95
+- $( h : E . \mathsf{IsRed} \thinspace P \thinspace E^{\prime} )$
 
-~~~lean
-theorem le_degTw_comap (hΛ : A.Word Λ) {N : ℝ} (hN : 1 ≤ N) (ht : NormLe (intCastMatrix₂ ℚ t) N) (s : Finset Nat.Primes)
-~~~
+- $( e : \mathbb{N} )$
+
+The conclusion is
+
+$$
+0 \le \mathsf{defect} \thinspace E \thinspace E^{\prime} \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem defect_nonneg
+    (h : E.IsRed P E')
+    (e : ℕ) :
+    0 ≤ defect E E' e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["Excess"]
+    m2["RelativeLengthBasic"]
+    m3["Local"]
+    m4["SectionHeight"]
+    m5["ReductionLaws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SectionHeight.Bounds](Bounds.lean) · [SectionHeight.Excess](Excess.lean) · [DefinableSubmodules.RelativeLengthBasic](../../../Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [FiltrationHeights.Local](../../FiltrationHeights/Local.lean) · [FiberBounds.SectionHeight](../SectionHeight.lean) · [NumericalConstants.ReductionLaws](../../../../NumberFields/Effective/NumericalConstants/ReductionLaws.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodeFibers | 3 | [SectionHeight/Jets](Jets.lean) → [NodeFibers/Sum](../NodeFibers/Sum.lean) |
 | NumberFields | 3 | [SectionHeight/Excess](Excess.lean) → [NumericalConstants/ReductionLaws](../../../../NumberFields/Effective/NumericalConstants/ReductionLaws.lean) |
 | SectionHeight.lean | 1 | [SectionHeight/Excess](Excess.lean) → [FiberBounds/SectionHeight](../SectionHeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [WideRingSubstitution](WideRingSubstitution.lean
 
 [RankDescent/WideRingSubstitution](WideRingSubstitution.lean) → [GeometricRank/GroundFieldSubstitution](../GeometricRank/GroundFieldSubstitution.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WideRingSubstitution.lean](WideRingSubstitution.lean#L97) at line 97
+## Statement of `IsReady.plain`
 
-~~~lean
-theorem exists_wheel (𝕋 : Summit.Near.EvenSiteBaseChange Y.power) : ∃ T : ShiftRepresentation 𝕋.base.flat, Nonempty (Wheel T) :=
-~~~
+In this directory, [RankDescent.ProductCover](ProductCover.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlmostRegularity.lean](AlmostRegularity.lean#L119) at line 119
+- $\lbrace D \thinspace K \thinspace B \rbrace$
 
-~~~lean
-theorem exists_koszulLength_times_le (k r : ℕ) : ∃ n : ℕ, ∀ {P : Type} [Divisors P] {d} {X : Summit.Model P d} {Y : X.Over} {H H'} {h : Deg H} {p : Deg H'} {N K : ℕ} {ε η m} (s : SmallSlopeLinePolarisat…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsReady} \thinspace M \thinspace h \thinspace D \thinspace K \thinspace \eta \thinspace m \thinspace B \to \forall a , \mathsf{IsOver} \thinspace M \thinspace a \land \mathsf{tame} \thinspace M \thinspace a = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsReady.plain
+    {D K B} :
+    IsReady M h D K η m B → ∀ a, IsOver M a ∧ tame M a = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostRegularity"]
+    m1["ProductCover"]
+    m2["RankFromLine"]
+    m3["Restriction"]
+    m4["CoveredModuleConversion"]
+    m5["FromTupleRows"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankDescent.AlmostRegularity](AlmostRegularity.lean) · [RankDescent.ProductCover](ProductCover.lean) · [RankDescent.RankFromLine](RankFromLine.lean) · [WeakModule.Restriction](../../../Model/WeakModule/Restriction.lean) · [RankDescent.CoveredModuleConversion](CoveredModuleConversion.lean) · [Conversion.FromTupleRows](../../../Robustness/QuotientComparison/Conversion/FromTupleRows.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Rays | 4 | [RankDescent/Main](Main.lean) → [Rays/RankFunctionExistence](../Rays/RankFunctionExistence.lean) |
 | RankAgreement | 1 | [RankDescent/GroundSectionAction](GroundSectionAction.lean) → [RankAgreement/TwoModelBrackets](../RankAgreement/TwoModelBrackets.lean) |
 | RayComparison | 1 | [RankDescent/AlmostRegularity](AlmostRegularity.lean) → [RayComparison/LongArcDefects](../RayComparison/LongArcDefects.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/DicksonQu
 
 [DoubleCovers/Main](Main.lean) → [DicksonQuotientCurve/InertiaFixesTrace](../DicksonQuotientCurve/InertiaFixesTrace.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `pullH_mem_principal`
 
-~~~lean
-theorem quadraticCoverPushPull_holds : QuadraticCoverPushPull := by
-~~~
+In this directory, [DoubleCovers.DivisorPullPush](DivisorPullPush.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L92) at line 92
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace C \rbrace$
 
-~~~lean
-theorem deg_pull (h2 : Module.finrank C Y = 2) (D : HDiv k C) :
-~~~
+- $( \mathsf{hD} : D \in \mathsf{Prin} \thinspace k \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `divisorPullbackHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{hC} \thinspace \mathsf{hY} \thinspace D \in \mathsf{Prin} \thinspace k \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pullH_mem_principal
+    {D : HDiv k C}
+    (hD : D ∈ Prin k C) :
+    divisorPullbackHom hC hY D ∈ Prin k Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibers"]
+    m1["DivisorPullPush"]
+    m2["Equivariance"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[DoubleCovers.Fibers](Fibers.lean) · [DoubleCovers.DivisorPullPush](DivisorPullPush.lean) · [DoubleCovers.Equivariance](Equivariance.lean) · [DoubleCovers.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DicksonQuotientCurve | 1 | [DoubleCovers/Main](Main.lean) → [DicksonQuotientCurve/InertiaFixesTrace](../DicksonQuotientCurve/InertiaFixesTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

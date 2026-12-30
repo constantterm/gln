@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DirectionInvariance/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `inertia_fixes_padicIntToComplexPadic`
 
-~~~lean
-theorem directionFixedByOpenGroup_of_senOperatorWeightFacts (hTS : SemisimplePartExists) (hTO : SenOperatorWeightFacts p) (hUN : AuxiliaryLinearStatement p) : DirectionFixedByOpenGroup p := by
-~~~
+In this directory, [DirectionInvariance.DerivativeCommutes](DerivativeCommutes.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolynomialAction.lean](PolynomialAction.lean#L69) at line 69
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem action_mem_abelianisationKernel [IsTopologicalGroup F] (σ : H0) (hc : Continuous (ρ σ)) (hK : ∀ u : F, ρ σ u ∈ V ↔ u ∈ V)
-~~~
+- $( x : \mathbb{Z} \mathbf{N2} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `inertiaInvRingHom`, $\mathbf{N4}$ denotes `padicIntToComplexPadic`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace \sigma \thinspace ( \mathbf{N4} \thinspace p \thinspace x ) = \mathbf{N4} \thinspace p \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertia_fixes_padicIntToComplexPadic
+    (σ : padicInertiaSubgroup p)
+    (x : ℤ_[p]) :
+    inertiaInvRingHom σ (padicIntToComplexPadic p x) = padicIntToComplexPadic p x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.DirectionInvariance.DerivativeCommutes"]
+    m2["Defs"]
+    m3["MagnusExpansion.<br/>DerivativeCommutes"]
+    m4["PolynomialAction"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>AllJets.DirectionInvariance.DerivativeCommutes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PolynomialDifferences.Main](../../FirstOrderJets/PolynomialDifferences/Main.lean) · [DirectionInvariance.DerivativeCommutes](DerivativeCommutes.lean) · [AllJets.Defs](../Defs.lean) · [MagnusExpansion.DerivativeCommutes](../../DepthTwo/MagnusExpansion/DerivativeCommutes.lean) · [DirectionInvariance.PolynomialAction](PolynomialAction.lean) · [DirectionInvariance.DerivativeCommutes](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/DirectionInvariance/DerivativeCommutes.lean)
 
 ## Files here
 
@@ -58,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [DirectionInvariance/Main](Main.lean) → [DirectionInvariance/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/DirectionInvariance/Main.lean) |
 | AuxiliaryTheorems.lean | 1 | [DirectionInvariance/Main](Main.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
 | TorsionPointJets | 1 | [DirectionInvariance/PolynomialAction](PolynomialAction.lean) → [TorsionPointJets/ExponentialDirection](../TorsionPointJets/ExponentialDirection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

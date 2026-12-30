@@ -16,17 +16,47 @@ One exit from this directory is [LadderTheorem](LadderTheorem.lean), imported by
 
 [Ladders/LadderTheorem](LadderTheorem.lean) → [PatchedLimit/Main](../../PatchedLimit/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LadderTheorem.lean](LadderTheorem.lean#L33) at line 33
+## Statement of `rev_eq_zero`
 
-~~~lean
-theorem ladderLaw (t w) (_ : @Stable p (dataOf t w)) (D : @ChainData p (dataOf t w))
-~~~
+In this directory, [Ladders.BorelHomology](BorelHomology.lean#L93) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Links.lean](Links.lean#L90) at line 90
+- $( n \thinspace x )$
 
-~~~lean
-theorem LadderDiagram.hasHomology (L : LadderDiagram p n (ℕ × ℕ) S κ) {k} {E : Cx m _} {E'}
-~~~
+The conclusion is
+
+$$
+\mathsf{rev} \thinspace h \thinspace n \thinspace x = 0 \leftrightarrow \forall i \le n , x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rev_eq_zero
+    (n x) :
+    rev h n x = 0 ↔ ∀ i ≤ n, x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Criteria"]
+    m1["BorelHomology"]
+    m2["FreeDiagrams"]
+    m3["TateDefs"]
+    m4["Links"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteProjectiveDimension.Criteria](../../../GammaSpaces/FiniteProjectiveDimension/Criteria.lean) · [Ladders.BorelHomology](BorelHomology.lean) · [SphericalLifts.FreeDiagrams](../../../GammaSpaces/SphericalLifts/FreeDiagrams.lean) · [Patching.TateDefs](../TateDefs.lean) · [Ladders.Links](Links.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedLimit | 1 | [Ladders/LadderTheorem](LadderTheorem.lean) → [PatchedLimit/Main](../../PatchedLimit/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

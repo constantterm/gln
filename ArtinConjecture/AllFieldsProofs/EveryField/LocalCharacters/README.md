@@ -16,11 +16,52 @@ One exit from this directory is [GrunwaldWang](GrunwaldWang.lean), imported by [
 
 [LocalCharacters/GrunwaldWang](GrunwaldWang.lean) → [ApproximateLifting/FirstOrderClasses](../ApproximateLifting/FirstOrderClasses.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GrunwaldWang.lean](GrunwaldWang.lean#L19) at line 19
+## Statement of `IsFrob.isDeep_iff`
 
-~~~lean
-theorem exists_ramified_local_char {p : ℕ} [Fact p.Prime] (v : QPlace) (hv : v.char ≠ p)
-~~~
+In a related module on the import path, [LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hw} : w \notin \mathsf{pPlaces} \thinspace p )$
+
+- $( h : w . \mathsf{IsFrob} \thinspace K \thinspace \varphi )$
+
+The conclusion is
+
+$$
+w . \mathsf{IsDeep} \thinspace K \leftrightarrow \mathsf{eps} \thinspace p \thinspace \varphi = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsFrob.isDeep_iff
+    (hw : w ∉ pPlaces p)
+    (h : w.IsFrob K φ) :
+    w.IsDeep K ↔ eps p φ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFields.Main"]
+    m1["GrunwaldWang"]
+    m2["GrunwaldWang.Main"]
+    m3["FirstOrderClasses"]
+    m4["Global"]
+    m5["UnramifiedCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m5 --> m0
+```
+
+[LimitFields.Main](../../../SolubleLayers/SelmerGroups/LimitFields/Main.lean) · [LocalCharacters.GrunwaldWang](GrunwaldWang.lean) · [GrunwaldWang.Main](../GrunwaldWang/Main.lean) · [ApproximateLifting.FirstOrderClasses](../ApproximateLifting/FirstOrderClasses.lean) · [Chebotarev.Global](../../../SolubleLayers/SelmerGroups/Chebotarev/Global.lean) · [Chebotarev.UnramifiedCharacter](../../../SolubleLayers/SelmerGroups/Chebotarev/UnramifiedCharacter.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ApproximateLifting | 1 | [LocalCharacters/GrunwaldWang](GrunwaldWang.lean) → [ApproximateLifting/FirstOrderClasses](../ApproximateLifting/FirstOrderClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

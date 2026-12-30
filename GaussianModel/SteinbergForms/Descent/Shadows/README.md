@@ -16,17 +16,50 @@ One exit from this directory is [CoinSubspaceClasses](CoinSubspaceClasses.lean),
 
 [Shadows/CoinSubspaceClasses](CoinSubspaceClasses.lean) → [Classes/Finitary](../Classes/Finitary.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoinSubspaceClasses.lean](CoinSubspaceClasses.lean#L203) at line 203
+## Statement of `exists_sup`
 
-~~~lean
-theorem size_nonneg [Fintype I] (G) : 0 ≤ C.size G := Finset.sum_nonneg fun S _ => div_nonneg (G.size_nonneg S) (C.unit_pos S).le
-~~~
+In this directory, [Shadows.Lattice](Lattice.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorrectTests.lean](CorrectTests.lean#L190) at line 190
+- $( c : \mathsf{IsShadow} \thinspace r \thinspace s \thinspace L \thinspace U \thinspace C \thinspace u )$
 
-~~~lean
-theorem integral_act : ∫ θ, |(C.drop T.coins).rank w' θ (T.act G) - C.rank (w.real.mul w' T.coins) θ G| ≤ π * (ε * (∑ S, (w' S).1) * C.size G) :=
-~~~
+- $( l : t \le u )$
+
+The conclusion is
+
+$$
+\exists D , C \le D \land \mathsf{IsShadow} \thinspace r \thinspace s \thinspace L \thinspace U \thinspace D \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sup
+    (c : IsShadow r s L U C u)
+    (l : t ≤ u) :
+    ∃ D, C ≤ D ∧ IsShadow r s L U D t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lattice"]
+    m1["GradedSubmodules"]
+    m2["RankLimits"]
+    m3["MinimalGrowthKey"]
+    m4["BoundedSequences"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Shadows.Lattice](Lattice.lean) · [Shadows.GradedSubmodules](GradedSubmodules.lean) · [Shadows.RankLimits](RankLimits.lean) · [Shadows.MinimalGrowthKey](MinimalGrowthKey.lean) · [Shadows.BoundedSequences](BoundedSequences.lean)
 
 ## Subdirectories
 
@@ -95,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Transport | 2 | [Shadows/Defs](Defs.lean) → [Transport/StabilityConditions](../Transport/StabilityConditions.lean) |
 | Classes | 1 | [Shadows/CoinSubspaceClasses](CoinSubspaceClasses.lean) → [Classes/Finitary](../Classes/Finitary.lean) |
 | Samples | 1 | [Shadows/Defs](Defs.lean) → [Samples/ConditionFamily](../Samples/ConditionFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [UnitEquationFiniteness](UnitEquationFiniteness.
 
 [MasonInequality/UnitEquationFiniteness](UnitEquationFiniteness.lean) → [FunctionsOfBoundedDegree/UnitsFiniteness](../FunctionsOfBoundedDegree/UnitsFiniteness.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnitEquationFiniteness.lean](UnitEquationFiniteness.lean#L30) at line 30
+## Statement of `exists_eq_algebraMap_of_valuation_le_one`
 
-~~~lean
-theorem unitEquationFinitenessOfMason_holds : UnitEquationFinitenessOfMason := by
-~~~
+In this directory, [MasonInequality.FinitenessLemmas](FinitenessLemmas.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L14) at line 14
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace k \thinspace F )$
 
-~~~lean
-def IsSUnitAtPlaces {k F : Type} [Field k] [Field F] [Algebra k F] (S : Finset (HPlace k F)) (z : F) : Prop :=
-~~~
+- $\lbrace y : F \rbrace$
+
+- $( \mathsf{hy} : \forall V : \mathsf{HPlace} \thinspace k \thinspace F , V . 1 . \mathsf{valuation} \thinspace y \le 1 )$
+
+The conclusion is
+
+$$
+\exists c : k , y = \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_algebraMap_of_valuation_le_one
+    (hF : IsFunField k F)
+    {y : F}
+    (hy : ∀ V : HPlace k F, V.1.valuation y ≤ 1) :
+    ∃ c : k, y = algebraMap k F c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitenessStatement"]
+    m1["FinitenessLemmas"]
+    m2["BasicProperties"]
+    m3["BasisOrders"]
+    m4["UnitEquationFiniteness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MasonInequality.FinitenessStatement](FinitenessStatement.lean) · [MasonInequality.FinitenessLemmas](FinitenessLemmas.lean) · [Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [DefinableFunctions.BasisOrders](../../Families/DefinableFunctions/BasisOrders.lean) · [MasonInequality.UnitEquationFiniteness](UnitEquationFiniteness.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [MasonInequality/Statement](Statement.lean) → [PointsFromCrossedMaps/PointsStatement](../../FundamentalGroups/PointsFromCrossedMaps/PointsStatement.lean) |
 | FunctionsOfBoundedDegree | 1 | [MasonInequality/UnitEquationFiniteness](UnitEquationFiniteness.lean) → [FunctionsOfBoundedDegree/UnitsFiniteness](../FunctionsOfBoundedDegree/UnitsFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

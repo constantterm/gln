@@ -16,17 +16,50 @@ One exit from this directory is [Dichotomy](Dichotomy.lean), imported by [Automo
 
 [SatoTate/Dichotomy](Dichotomy.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dichotomy.lean](Dichotomy.lean#L147) at line 147
+## Statement of `ex_out`
 
-~~~lean
-theorem end3 : WeylCharacterImplication := SatoTateDichotomy.end3
-~~~
+In this directory, [SatoTate.OnePlace](OnePlace.lean#L1509) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OnePlace.lean](OnePlace.lean#L1808) at line 1808
+- $( A : \mathsf{Set} \thinspace \mathbb{R} )$
 
-~~~lean
-theorem theorem2 : OnePlaceCriterion₂ := onePlaceCriterion_of_finite_of_real RamanujanSelberg.main ex_out theorem2Fin theorem2Real
-~~~
+- $( h : A . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists x , x \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex_out
+    (A : Set ℝ)
+    (h : A.Countable) :
+    ∃ x, x ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["OnePlace"]
+    m2["Main"]
+    m3["GradedRingOfWords"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SatoTate.OnePlace](OnePlace.lean) · [SatoTate.Main](../../AutomorphicForms/SatoTate/Main.lean) · [BasedRings.GradedRingOfWords](../../RepresentationTheory/BasedRings/GradedRingOfWords.lean) · [EndTheorems.Part01](../EndTheorems/Part01.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [SatoTate/Dichotomy](Dichotomy.lean) → [SatoTate/Main](../../AutomorphicForms/SatoTate/Main.lean) |
 | EndTheorems | 1 | [SatoTate/OnePlace](OnePlace.lean) → [EndTheorems/Part01](../EndTheorems/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

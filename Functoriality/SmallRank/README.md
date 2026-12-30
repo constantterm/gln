@@ -16,17 +16,49 @@ One exit from this directory is [Assembly/CuspForms/Main](Assembly/CuspForms/Mai
 
 [CuspForms/Main](Assembly/CuspForms/Main.lean) → [Conclusions/Automorphy](../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Assembly/CuspForms/Main.lean](Assembly/CuspForms/Main.lean#L279) at line 279
+## Statement of `mem_ΓL`
 
-~~~lean
-theorem main : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-~~~
+In this subtree, [FlathNumberField.AdeleRing](AutomorphicForms/FlathNumberField/AdeleRing.lean#L683) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisRepresentations/Polarisable/Main.lean](GaloisRepresentations/Polarisable/Main.lean#L809) at line 809
+- $\lbrace g : \mathsf{GG} \thinspace F \thinspace n \rbrace$
 
-~~~lean
-theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM ∧ Rational ∧ UnitaryFundamentalLemma ∧ UnitOrbitalIntegra…
-~~~
+The conclusion is
+
+$$
+g \in \Gamma 1 \thinspace F \thinspace ( \mathsf{Fin} \thinspace n ) \leftrightarrow \exists \gamma , \mathsf{rG} \thinspace \gamma = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_ΓL
+    {g : GG F n} :
+    g ∈ Γ1 F (Fin n) ↔ ∃ γ, rG γ = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["AdeleRing"]
+    m2["IwasawaDecomposition"]
+    m3["Abstract"]
+    m4["FunctionsAnd<br/>Representations"]
+    m5["EigenvectorExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [FlathNumberField.AdeleRing](AutomorphicForms/FlathNumberField/AdeleRing.lean) · [ReductionTheory.IwasawaDecomposition](Adeles/ReductionTheory/IwasawaDecomposition.lean) · [CuspFormDecay.Abstract](AutomorphicForms/CuspFormDecay/Abstract.lean) · [CuspForms.FunctionsAndRepresentations](Assembly/CuspForms/FunctionsAndRepresentations.lean) · [AdelicDefinitionsGL2.EigenvectorExistence](AutomorphicForms/AdelicDefinitionsGL2/EigenvectorExistence.lean)
 
 ## Subdirectories
 
@@ -91,5 +123,3 @@ theorem main : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTo
 | Statements | 935 | [AdelicGroups/LocalField](Adeles/AdelicGroups/LocalField.lean) → [Transport/Completions](../Statements/LocalFields/Transport/Completions.lean) |
 | Results | 246 | [CuspForms/DefinitionComparison](Assembly/CuspForms/DefinitionComparison.lean) → [ArchimedeanComponents/Main](../../Results/AllFields/ArchimedeanComponents/Main.lean) |
 | TensorProducts | 145 | [Definitions/ArchimedeanPlaces](AutomorphicForms/Definitions/ArchimedeanPlaces.lean) → [Statements/Joint](../TensorProducts/Statements/Joint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [Places](Places.lean), imported by [Curves/Const
 
 [ConstantPlaces/Places](Places.lean) → [ConstantExtension/OpenStabilizer](../ConstantExtension/OpenStabilizer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L122) at line 122
+## Statement of `push_valuation_lt_one_iff_of_fixed`
 
-~~~lean
-theorem frobenius_exists_symm_pow_ne_self (hK : IsFunField k K) {Q : ℕ} {s : ConstantPreservingAut₃ k K} (hT : IsFrobeniusSemilinearFiniteOrbits Q s) :
-~~~
+In this directory, [ConstantPlaces.Places](Places.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+$$
+\lbrace s : \mathbf{N1}_{3} \thinspace \mathsf{Om} \thinspace F \rbrace
+$$
 
-~~~lean
-theorem con_holds_of_div (hDiv : Pic0DivisiblePrimeToChar.{0}) : ConstantsStatement := by
-~~~
+- $( W : \mathsf{HPlace} \thinspace \mathsf{Om} \thinspace F )$
+
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : s . \sigma \thinspace x = x )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+( \mathsf{HPlace} . \mathsf{push} \thinspace s \thinspace W ) . 1 . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow W . 1 . \mathsf{valuation} \thinspace x \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_valuation_lt_one_iff_of_fixed
+    {s : ConstantPreservingAut₃ Om F}
+    (W : HPlace Om F)
+    {x : F}
+    (hx : s.σ x = x) :
+    (HPlace.push s W).1.valuation x < 1 ↔ W.1.valuation x < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceBelow"]
+    m1["Places"]
+    m2["FunctionField"]
+    m3["UniquePlace"]
+    m4["DivisorsAndValues"]
+    m5["OpenStabilizer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReductionLifting.PlaceBelow](../ReductionLifting/PlaceBelow.lean) · [ConstantPlaces.Places](Places.lean) · [ConstantReduction.FunctionField](../ConstantReduction/FunctionField.lean) · [ConstantPoints.UniquePlace](../ConstantPoints/UniquePlace.lean) · [ConstantPlaces.DivisorsAndValues](DivisorsAndValues.lean) · [ConstantExtension.OpenStabilizer](../ConstantExtension/OpenStabilizer.lean)
 
 ## Files here
 
@@ -60,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Valuations | 2 | [ConstantPlaces/Places](Places.lean) → [ResidueDiscs/DiscMembership](../../Valuations/ResidueDiscs/DiscMembership.lean) |
 | ConstantExtension | 1 | [ConstantPlaces/Places](Places.lean) → [ConstantExtension/OpenStabilizer](../ConstantExtension/OpenStabilizer.lean) |
 | TraceFormula | 1 | [ConstantPlaces/Main](Main.lean) → [PicardTorsion/ReductionPart01](../../TraceFormula/PicardTorsion/ReductionPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

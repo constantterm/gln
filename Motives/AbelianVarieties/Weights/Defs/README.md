@@ -16,17 +16,54 @@ One exit from this directory is [PrimeSum](PrimeSum.lean), imported by [AbelianV
 
 [Defs/PrimeSum](PrimeSum.lean) → [Comparison/SumOverPlaces](../../Comparison/SumOverPlaces.lean) → … 6 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeSum.lean](PrimeSum.lean#L6) at line 6
+## Statement of `mem_upTo`
 
-~~~lean
-def PrimeSumTheorem (ℓ : ℕ) [Fact ℓ.Prime] : Prop :=
-~~~
+In a related module on the import path, [SatoTate.Main](../SatoTate/Main.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassFunction.lean](ClassFunction.lean#L18) at line 18
+- $( x : \mathbb{N} )$
 
-~~~lean
-theorem cycPow_apply (k : ℕ) (σ : AbsoluteGaloisGroupOfRationals) : cycPow ℓ k σ = χ ℓ σ ^ k := rfl
-~~~
+- $( v : \mathsf{Place} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `ResidueFieldSize`.
+
+The conclusion is
+
+$$
+v \in \mathsf{upTo} \thinspace K \thinspace x \leftrightarrow \mathbf{N1} \thinspace v \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_upTo
+    (x : ℕ)
+    (v : Place K) :
+    v ∈ upTo K x ↔ ResidueFieldSize v ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimeSum"]
+    m1["SatoTate.Main"]
+    m2["Statement"]
+    m3["Comparison.SumOverPlaces"]
+    m4["NumberField.<br/>SumOverPlaces"]
+    m5["NumberField.Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Defs.PrimeSum](PrimeSum.lean) · [SatoTate.Main](../SatoTate/Main.lean) · [Weights.Statement](../../../Weights/Statement.lean) · [Comparison.SumOverPlaces](../../Comparison/SumOverPlaces.lean) · [NumberField.SumOverPlaces](../NumberField/SumOverPlaces.lean) · [NumberField.Main](../NumberField/Main.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Comparison | 1 | [Defs/PrimeSum](PrimeSum.lean) → [Comparison/SumOverPlaces](../../Comparison/SumOverPlaces.lean) |
 | Galois | 1 | [Defs/ClassFunction](ClassFunction.lean) → [Galois/CyclotomicCharacter](../Galois/CyclotomicCharacter.lean) |
 | SatoTate | 1 | [Defs/PrimeSum](PrimeSum.lean) → [SatoTate/Main](../SatoTate/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

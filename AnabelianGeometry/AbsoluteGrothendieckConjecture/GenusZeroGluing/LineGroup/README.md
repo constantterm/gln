@@ -16,17 +16,55 @@ One exit from this directory is [ProfiniteQuotients](ProfiniteQuotients.lean), i
 
 [LineGroup/ProfiniteQuotients](ProfiniteQuotients.lean) → [FundamentalGroup/Existence](../../PuncturedLine/FundamentalGroup/Existence.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProfiniteQuotients.lean](ProfiniteQuotients.lean#L47) at line 47
+## Statement of `ge_ι_surj`
 
-~~~lean
-theorem ge_fac {G F₀ F : Type} [Group G] [TopologicalSpace G] [CompactSpace G] [Group F₀] [TopologicalSpace F₀]
-~~~
+In this directory, [LineGroup.ClosureEmbeddingSurjective](ClosureEmbeddingSurjective.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosureEmbeddingSurjective.lean](ClosureEmbeddingSurjective.lean#L39) at line 39
+- $( h \iota : \mathbf{N1} \thinspace k \thinspace \iota )$
 
-~~~lean
-theorem ge_res_geo (hι : IsEmbeddingOverBase k ι) {γ : Ω ≃ₐ[RatFunc k] Ω}
-~~~
+- $\lbrace z : \Omega \rbrace$
+
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace k \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `IsEmbeddingOverBase`.
+
+The conclusion is
+
+$$
+\exists w : \mathsf{Kb} \thinspace k , \iota \thinspace w = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge_ι_surj
+    (hι : IsEmbeddingOverBase k ι)
+    {z : Ω}
+    (hz : IsAlgebraic k z) :
+    ∃ w : Kb k, ι w = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelNormalClosed"]
+    m1["ClosureEmbedding<br/>Surjective"]
+    m2["AutomorphismRestriction"]
+    m3["Existence"]
+    m4["LineOverField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LineGroup.KernelNormalClosed](KernelNormalClosed.lean) · [LineGroup.ClosureEmbeddingSurjective](ClosureEmbeddingSurjective.lean) · [DecompositionGroups.AutomorphismRestriction](../DecompositionGroups/AutomorphismRestriction.lean) · [LineGroup.Existence](Existence.lean) · [FundamentalGroup.LineOverField](../../PuncturedLine/FundamentalGroup/LineOverField.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PuncturedLine | 2 | [LineGroup/ProfiniteQuotients](ProfiniteQuotients.lean) → [FundamentalGroup/Existence](../../PuncturedLine/FundamentalGroup/Existence.lean) |
 | MarkedExtensions | 1 | [LineGroup/InertiaOutside](InertiaOutside.lean) → [MarkedExtensions/LineGroupFree](../MarkedExtensions/LineGroupFree.lean) |
 | ThricePuncturedLine | 1 | [LineGroup/MaximalRankQuotient](MaximalRankQuotient.lean) → [MarkedExtensionRigidity/LocalGlobalComparison](../../ThricePuncturedLine/MarkedExtensionRigidity/LocalGlobalComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

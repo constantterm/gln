@@ -16,17 +16,52 @@ One exit from this directory is [Balancing/MultipleChoice](Balancing/MultipleCho
 
 [Balancing/MultipleChoice](Balancing/MultipleChoice.lean) → [Stages/LiftedRelations](../../HeightInequalities/AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Balancing/MultipleChoice.lean](Balancing/MultipleChoice.lean#L93) at line 93
+## Statement of `eta_pos_and_le_one_div_forty`
 
-~~~lean
-theorem balancedPick (h₁ : BalancedMultiple) (h₂ : BalancedLaws) : BalancedPick := by
-~~~
+In this subtree, [Field.Weights](Homogeneous/Field/Weights.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Balancing/Main.lean](Balancing/Main.lean#L26) at line 26
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem calcOneOf_of_balancedElement (hE : BalancedElement) (hT : ThresholdLaws) : CalcOneOf :=
-~~~
+- $( \mathsf{hk} : 1 \le k )$
+
+Here $\mathbf{N1}$ denotes `homogenisationEta`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace k \land \mathbf{N1} \thinspace k \le 1 / 40
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_pos_and_le_one_div_forty
+    (k : ℕ)
+    (hk : 1 ≤ k) :
+    0 < homogenisationEta k ∧ homogenisationEta k ≤ 1 / 40
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Weights"]
+    m2["Field.Main"]
+    m3["Homogeneous.Main"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Field.Statement](Homogeneous/Field/Statement.lean) · [Field.Weights](Homogeneous/Field/Weights.lean) · [Field.Main](Homogeneous/Field/Main.lean) · [Homogeneous.Main](Homogeneous/Main.lean) · [Field.Assembly](Homogeneous/Field/Assembly.lean)
 
 ## Subdirectories
 
@@ -54,5 +89,3 @@ theorem calcOneOf_of_balancedElement (hE : BalancedElement) (hT : ThresholdLaws)
 | --- | ---: | --- |
 | TwoParameters | 2 | [Balancing/Main](Balancing/Main.lean) → [TwoParameters/BalancedPlaces](../TwoParameters/BalancedPlaces.lean) |
 | HeightInequalities | 1 | [Balancing/MultipleChoice](Balancing/MultipleChoice.lean) → [Stages/LiftedRelations](../../HeightInequalities/AlgebraicPoints/ProductFormula/Stages/LiftedRelations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

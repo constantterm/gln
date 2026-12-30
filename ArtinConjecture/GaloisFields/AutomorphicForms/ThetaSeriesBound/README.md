@@ -16,17 +16,49 @@ One exit from this directory is [RightTranslateDerivatives](RightTranslateDeriva
 
 [ThetaSeriesBound/RightTranslateDerivatives](RightTranslateDerivatives.lean) → [LocalIntegrals/UnfoldingInStages](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/UnfoldingInStages.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RightTranslateDerivatives.lean](RightTranslateDerivatives.lean#L63) at line 63
+## Statement of `isFiniteAdelic_iff_map_eq_one`
 
-~~~lean
-theorem der_right {t : RamanujanSelberg.G k N} (ht : ∀ (w : InfinitePlace k) (h : GL (Fin N) ℂ), (complexPlaceInclusion₂ w h : RamanujanSelberg.G k N) * t = t * complexPlaceInclusion₂ w h)
-~~~
+In this directory, [ThetaSeriesBound.InfinitePart](InfinitePart.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesDerivatives.lean](SeriesDerivatives.lean#L115) at line 115
+- $( x : \mathbf{N1} . G \thinspace k \thinspace N )$
 
-~~~lean
-theorem der_tsum_diff
-~~~
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `HasTrivialInfiniteComponents`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace x \leftrightarrow x . \mathsf{val} . \mathsf{map} \thinspace ( \mathsf{pInf} \thinspace k ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFiniteAdelic_iff_map_eq_one
+    (x : RamanujanSelberg.G k N) :
+    HasTrivialInfiniteComponents x ↔ x.val.map (pInf k) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Automorphy"]
+    m1["InfinitePart"]
+    m2["ArchimedeanDecay"]
+    m3["LocalConstancy"]
+    m4["FiniteInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThetaSeriesBound.Automorphy](Automorphy.lean) · [ThetaSeriesBound.InfinitePart](InfinitePart.lean) · [ThetaConvergence.ArchimedeanDecay](../ThetaConvergence/ArchimedeanDecay.lean) · [ThetaConvergence.LocalConstancy](../ThetaConvergence/LocalConstancy.lean) · [ThetaSeriesBound.FiniteInvariance](FiniteInvariance.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [ThetaSeriesBound/RightTranslateDerivatives](RightTranslateDerivatives.lean) → [LocalIntegrals/UnfoldingInStages](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/UnfoldingInStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

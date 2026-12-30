@@ -16,17 +16,49 @@ One exit from this directory is [Noetherian](Noetherian.lean), imported by [Abel
 
 [AdicCompletion/Noetherian](Noetherian.lean) → [NeronModels/JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Noetherian.lean](Noetherian.lean#L142) at line 142
+## Statement of `ev_C`
 
-~~~lean
-theorem AdicCompletion.isNoetherianRing_of_isNoetherianRing {R : Type u} [CommRing R]
-~~~
+In this directory, [AdicCompletion.Noetherian](Noetherian.lean#L23) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalAtMaximalIdeal.lean](LocalAtMaximalIdeal.lean#L69) at line 69
+- $( r : R )$
 
-~~~lean
-theorem AdicCompletion.isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-~~~
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace f \thinspace ( C \thinspace r ) = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ev_C
+    (r : R) :
+    ev f (C r) = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["Noetherian"]
+    m2["Declarations"]
+    m3["PowerSeriesNoetherian"]
+    m4["LocalAtMaximalIdeal"]
+    m5["JacobianAbelianSchemeOf<br/>ProperIdentityComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [AdicCompletion.Noetherian](Noetherian.lean) · [Compatibility.Declarations](../../../../../ForMathlib/Compatibility/Declarations.lean) · [CommutativeRings.PowerSeriesNoetherian](../CommutativeRings/PowerSeriesNoetherian.lean) · [AdicCompletion.LocalAtMaximalIdeal](LocalAtMaximalIdeal.lean) · [NeronModels.JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 3 | [AdicCompletion/Noetherian](Noetherian.lean) → [NeronModels/JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean) |
 | ArtinConjecture | 2 | [AdicCompletion/Noetherian](Noetherian.lean) → [CompletedLocalRings/Functoriality](../../../../../ArtinConjecture/GaloisFields/Algebra/CompletedLocalRings/Functoriality.lean) |
 | Schemes | 2 | [AdicCompletion/Noetherian](Noetherian.lean) → [GlobalSections/ProperFlatNoetherianLocal](../../Schemes/GlobalSections/ProperFlatNoetherianLocal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

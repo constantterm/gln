@@ -16,17 +16,45 @@ One exit from this directory is [Statement](Statement.lean), imported by [TowerO
 
 [AbelRelationChowForm/Statement](Statement.lean) → [Definitions/Notation](../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L26) at line 26
+## Statement of `point_beta_map_add₂_atEveryPrime`
 
-~~~lean
-structure InCAtEveryPrime : Prop where
-~~~
+In this subtree, [LinearFormsSpecialization.ClassGroupCocycle](LinearFormsSpecialization/ClassGroupCocycle.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( a \thinspace b : M . B )$
 
-~~~lean
-theorem gaussFieldCocycleHypotheses_holds_atEveryPrime : GaussFieldCocycleHypothesesAtEveryPrime p := ⟨GaussFieldAbelConverse.integralGeneratorDifferentBound_holds, GaussFieldAbelConverse.limitOfKummerM…
-~~~
+The conclusion is
+
+$$
+z . \beta \thinspace ( a + b ) = z . \beta \thinspace a + z . \beta \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem point_beta_map_add₂_atEveryPrime
+    (a b : M.B) :
+    z.β (a + b) = z.β a + z.β b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussPointClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.AbelRelation<br/>ChowForm.LinearFormsSpecialization.ClassGroupCocycle"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Abel<br/>RelationChowForm.LinearFormsSpecialization.ClassGroupCocycle"]
+    m3["IndexInduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusZero.GaussPointClasses](../GenusZero/GaussPointClasses.lean) · [LinearFormsSpecialization.ClassGroupCocycle](LinearFormsSpecialization/ClassGroupCocycle.lean) · [LinearFormsSpecialization.ClassGroupCocycle](../../../AbsoluteGrothendieckConjecture/AbelRelationChowForm/LinearFormsSpecialization/ClassGroupCocycle.lean) · [DerivationBoundReduction.IndexInduction](DerivationBoundReduction/IndexInduction.lean)
 
 ## Subdirectories
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 3 | [AbelRelationChowForm/Statement](Statement.lean) → [Definitions/Notation](../ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) |
 | GenusZero | 1 | [AbelRelationChowForm/Statement](Statement.lean) → [GenusZero/Main](../GenusZero/Main.lean) |
 | HomologyCharacter | 1 | [AbelRelationChowForm/Main](Main.lean) → [AbelRelation/Tower](../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

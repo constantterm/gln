@@ -16,17 +16,52 @@ One exit from this directory is [CartierKernel](CartierKernel.lean), imported by
 
 [LogarithmicForms/CartierKernel](CartierKernel.lean) → [PRank/PicardPTorsionDlog](../../PRank/PicardPTorsionDlog.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CartierKernel.lean](CartierKernel.lean#L12) at line 12
+## Statement of `mem_H0`
 
-~~~lean
-theorem dlogKernelPrincipal_holds : DlogKernelPrincipal := by
-~~~
+In this directory, [LogarithmicForms.BoundedPoles](BoundedPoles.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithmic.lean](Logarithmic.lean#L12) at line 12
+- $( E : \mathsf{HDiv} \thinspace K \thinspace F )$
 
-~~~lean
-theorem cartierFixedIsDlog_holds : CartierFixedIsDlog := by
-~~~
+- $( \omega : \mathbf{N1} \thinspace K \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `KaehlerDifferential`, $\mathbf{N2}$ denotes `BoundedPoleForms`.
+
+The conclusion is
+
+$$
+\omega \in \mathbf{N2} \thinspace K \thinspace F \thinspace E \leftrightarrow \mathsf{FormIn} \thinspace E \thinspace \omega
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_H0
+    (E : HDiv K F)
+    (ω : KaehlerDifferential K F) :
+    ω ∈ BoundedPoleForms K F E ↔ FormIn E ω
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsCartierOperator"]
+    m1["BoundedPoles"]
+    m2["Automorphism"]
+    m3["ActionOnForms"]
+    m4["AutomorphismOnForms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryCover.FormsCartierOperator](../../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [LogarithmicForms.BoundedPoles](BoundedPoles.lean) · [CyclicCover.Automorphism](../../CyclicCover/Automorphism.lean) · [CyclicCover.ActionOnForms](../../CyclicCover/ActionOnForms.lean) · [CartierOperator.AutomorphismOnForms](../../CartierOperator/AutomorphismOnForms.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CartierOperator | 2 | [LogarithmicForms/AutomorphismAction](AutomorphismAction.lean) → [CartierOperator/AutomorphismOnForms](../../CartierOperator/AutomorphismOnForms.lean) |
 | LinearAlgebra | 2 | [LogarithmicForms/FrobeniusFixedPoints](FrobeniusFixedPoints.lean) → [FrobeniusSemilinear/FixedVectorCount](../../../LinearAlgebra/FrobeniusSemilinear/FixedVectorCount.lean) |
 | DifferentialForms | 1 | [LogarithmicForms/BoundedPoles](BoundedPoles.lean) → [DifferentialForms/Perturbation](../../DifferentialForms/Perturbation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

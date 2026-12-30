@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Isogeny/TateCurv
 
 [ThetaFunctions/Defs](Defs.lean) → [TateCurve/ComplexPoints](../TateCurve/ComplexPoints.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `Sec.bounded`
 
-~~~lean
-def period : ℤ × ℤ →+ ℂ := .mk' (fun p => p.1 + p.2 * (τ : ℂ)) fun _ _ => by simp; ring
-~~~
+In this directory, [ThetaFunctions.Liouville](Liouville.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRoch.lean](RiemannRoch.lean#L161) at line 161
+- $( h : f \in \mathsf{Sec} \thinspace \tau \thinspace d \thinspace c )$
 
-~~~lean
-theorem Sec.koszul_onto (hf : f ∈ Sec τ d c) (hg : g ∈ Sec τ d' c') (h : ∀ y, f y ≠ 0 ∨ g y ≠ 0) (he : 0 < e ∨ e = 0 ∧ b ∉ periods τ)
-~~~
+The conclusion is
+
+$$
+\exists C , \forall y , \mathsf{secNorm} \thinspace \tau \thinspace d \thinspace c \thinspace f \thinspace y \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sec.bounded
+    (h : f ∈ Sec τ d c) :
+    ∃ C, ∀ y, secNorm τ d c f y ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireFunctions"]
+    m1["Liouville"]
+    m2["JacobiProduct"]
+    m3["EntireFunctionProducts"]
+    m4["OddTheta"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFunctions.EntireFunctions](EntireFunctions.lean) · [ThetaFunctions.Liouville](Liouville.lean) · [ThetaFunctions.JacobiProduct](JacobiProduct.lean) · [SectionCounts.EntireFunctionProducts](../FlatSheaves/SectionCounts/EntireFunctionProducts.lean) · [ThetaFunctions.OddTheta](OddTheta.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Sheaves | 8 | [ThetaFunctions/CurvePower](CurvePower.lean) → [Sheaves/Defs](../Sheaves/Defs.lean) |
 | LimitSheaf | 6 | [ThetaFunctions/CurvePower](CurvePower.lean) → [LimitSheaf/Defs](../LimitSheaf/Defs.lean) |
 | TateCurve | 1 | [ThetaFunctions/Defs](Defs.lean) → [TateCurve/ComplexPoints](../TateCurve/ComplexPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [HarmonicEigenvectors/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `multiset_eq_of_card_eq_of_esymm_eq`
 
-~~~lean
-theorem ArtinGalois.HarmonicCochainModel.eigX3_holds : ArtinGalois.HarmonicCochainModel.HeckeEigenHarmonicCochainMem := by
-~~~
+In this directory, [HarmonicEigenvectors.StrongMultiplicityOne](StrongMultiplicityOne.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Constituent.lean](Constituent.lean#L63) at line 63
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem in_part (u : GeneralLinearDatum₂ l) {L : Level ℂ (GLa E (n + 1))} {S : Finset (Pl E)} (hL : ArtinGalois.RCt.IsLevelOutsideGL L S)
-~~~
+- $\lbrace s \thinspace t : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $( \mathsf{hs} : \mathsf{Multiset} . \mathsf{card} \thinspace s = N )$
+
+- $( \mathsf{ht} : \mathsf{Multiset} . \mathsf{card} \thinspace t = N )$
+
+- $( h : \forall k \in \mathsf{Finset} . \mathsf{Icc} \thinspace 1 \thinspace N , s . \mathsf{esymm} \thinspace k = t . \mathsf{esymm} \thinspace k )$
+
+The conclusion is
+
+$$
+s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multiset_eq_of_card_eq_of_esymm_eq
+    {N : ℕ}
+    {s t : Multiset ℂ}
+    (hs : Multiset.card s = N)
+    (ht : Multiset.card t = N)
+    (h : ∀ k ∈ Finset.Icc 1 N, s.esymm k = t.esymm k) :
+    s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArchimedeanParameters"]
+    m1["StrongMultiplicityOne"]
+    m2["Constituent"]
+    m3["SatakeParametersUnitary"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Weights.ArchimedeanParameters](../Weights/ArchimedeanParameters.lean) · [HarmonicEigenvectors.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [HarmonicEigenvectors.Constituent](Constituent.lean) · [HarmonicCochains.SatakeParametersUnitary](../HarmonicCochains/SatakeParametersUnitary.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 1 | [HarmonicEigenvectors/Constituent](Constituent.lean) → [HarmonicEigenclasses/HarmonicEigenvector](../../../AllFieldsProofs/AutomorphicForms/HarmonicEigenclasses/HarmonicEigenvector.lean) |
 | HarmonicCochains | 1 | [HarmonicEigenvectors/StrongMultiplicityOne](StrongMultiplicityOne.lean) → [HarmonicCochains/SatakeParametersUnitary](../HarmonicCochains/SatakeParametersUnitary.lean) |
 | SignLemma | 1 | [HarmonicEigenvectors/Main](Main.lean) → [SignLemma/FromHypotheses](../SignLemma/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

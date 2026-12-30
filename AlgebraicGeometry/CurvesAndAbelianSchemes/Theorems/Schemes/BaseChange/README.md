@@ -16,17 +16,49 @@ One exit from this directory is [AffineSectionsTensor](AffineSectionsTensor.lean
 
 [BaseChange/AffineSectionsTensor](AffineSectionsTensor.lean) → [LineBundles/JacobianExtensionOverDiscreteValuationRing](../../AbelianVarieties/LineBundles/JacobianExtensionOverDiscreteValuationRing.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffineSectionsTensor.lean](AffineSectionsTensor.lean#L333) at line 333
+## Statement of `sigma_tmul_one`
 
-~~~lean
-theorem AlgebraicGeometry.exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
-~~~
+In this directory, [BaseChange.AffineSectionsTensor](AffineSectionsTensor.lean#L111) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StalkOfPullback.lean](StalkOfPullback.lean#L776) at line 776
+- $( s : \Gamma ( X , U ) )$
 
-~~~lean
-theorem AlgebraicGeometry.exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
-~~~
+The conclusion is
+
+$$
+\mathsf{letI}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sigma_tmul_one
+    (s : Γ(X, U)) :
+    letI
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["AffineSectionsTensor"]
+    m2["TwoAffineOpenCover"]
+    m3["JacobianExtensionOver<br/>DiscreteValuationRing"]
+    m4["OpenCoverDirectLimit"]
+    m5["SectionDescent<br/>DirectLimit"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [BaseChange.AffineSectionsTensor](AffineSectionsTensor.lean) · [CechCohomology.TwoAffineOpenCover](../../../Definitions/CechCohomology/TwoAffineOpenCover.lean) · [LineBundles.JacobianExtensionOverDiscreteValuationRing](../../AbelianVarieties/LineBundles/JacobianExtensionOverDiscreteValuationRing.lean) · [Limits.OpenCoverDirectLimit](../Limits/OpenCoverDirectLimit.lean) · [Limits.SectionDescentDirectLimit](../Limits/SectionDescentDirectLimit.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Limits | 3 | [BaseChange/AffineSectionsTensor](AffineSectionsTensor.lean) → [Limits/OpenCoverDirectLimit](../Limits/OpenCoverDirectLimit.lean) |
 | AbelianVarieties | 2 | [BaseChange/AffineSectionsTensor](AffineSectionsTensor.lean) → [LineBundles/JacobianExtensionOverDiscreteValuationRing](../../AbelianVarieties/LineBundles/JacobianExtensionOverDiscreteValuationRing.lean) |
 | Descent | 1 | [BaseChange/AffineSectionsTensor](AffineSectionsTensor.lean) → [Descent/IsomorphismDirectLimit](../Descent/IsomorphismDirectLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

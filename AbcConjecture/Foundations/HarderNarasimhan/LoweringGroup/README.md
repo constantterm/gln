@@ -16,17 +16,45 @@ One exit from this directory is [DividedPowers](DividedPowers.lean), imported by
 
 [LoweringGroup/DividedPowers](DividedPowers.lean) → [GradedStructure/SL2Action](../../JetTheory/GradedStructure/SL2Action.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DividedPowers.lean](DividedPowers.lean#L135) at line 135
+## Statement of `π_π'_π`
 
-~~~lean
-theorem exists_half (G : IntGrading M) {P : ℤ → M.Sub Unit} (anti : Antitone P) (c : ∀ i, IsCompl (P i) (G.lt i))
-~~~
+In this directory, [LoweringGroup.TransferUnit](TransferUnit.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TransferUnit.lean](TransferUnit.lean#L105) at line 105
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem transfer_inv_up (hw : ∀ i, w * G'.π i = G.π i * G'.π i) {a b : ℤ} (hab : b < a) :
-~~~
+The conclusion is
+
+$$
+G . \pi \thinspace i \cdot G^{\prime} . \pi \thinspace i \cdot G . \pi \thinspace i = G . \pi \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem π_π'_π
+    (i : ℤ) :
+    G.π i * G'.π i * G.π i = G.π i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegerGradings"]
+    m1["TransferUnit"]
+    m2["DividedPowers"]
+    m3["PowerSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GradedStructure.IntegerGradings](../../JetTheory/GradedStructure/IntegerGradings.lean) · [LoweringGroup.TransferUnit](TransferUnit.lean) · [LoweringGroup.DividedPowers](DividedPowers.lean) · [GradedSeries.PowerSeries](../../WittJets/LevelOperators/GradedSeries/PowerSeries.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | JetTheory | 1 | [LoweringGroup/DividedPowers](DividedPowers.lean) → [GradedStructure/SL2Action](../../JetTheory/GradedStructure/SL2Action.lean) |
 | WittJets | 1 | [LoweringGroup/TransferUnit](TransferUnit.lean) → [GradedSeries/PowerSeries](../../WittJets/LevelOperators/GradedSeries/PowerSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TowerColimit/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `co_main`
 
-~~~lean
-theorem co_main (hO : Orb_Cut) : TowerChainUnion p := by
-~~~
+In this directory, [TowerColimit.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FieldChainUnion.lean](FieldChainUnion.lean#L70) at line 70
+- $( \mathsf{hO} : \mathbf{N1} )$
 
-~~~lean
-theorem co_val {k : Type} [Field k] {KK : ℕ → Type} [∀ i : ℕ, Field (KK i)] [∀ i : ℕ, Algebra k (KK i)]
-~~~
+Here $\mathbf{N1}$ denotes `Orb_Cut`, $\mathbf{N2}$ denotes `TowerChainUnion`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_main
+    (hO : Orb_Cut) :
+    TowerChainUnion p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldChainUnion"]
+    m1["TowerColimit.Main"]
+    m2["IntermediateTheorems"]
+    m3["ProfiniteSurface<br/>Group.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TowerColimit.FieldChainUnion](FieldChainUnion.lean) · [TowerColimit.Main](Main.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../IntermediateTheorems.lean) · [ProfiniteSurfaceGroup.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntermediateTheorems.lean | 1 | [TowerColimit/Main](Main.lean) → [ProfiniteSurfaceGroup/IntermediateTheorems](../IntermediateTheorems.lean) |
 | NodalTheorem | 1 | [TowerColimit/FieldChainUnion](FieldChainUnion.lean) → [ChainLimit/DecreasingChains](../../NodalTheorem/ChainLimit/DecreasingChains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

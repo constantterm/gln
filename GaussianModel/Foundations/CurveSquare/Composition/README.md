@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Curv
 
 [Composition/Main](Main.lean) → [CurveSquare/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L149) at line 149
+## Statement of `exists_near`
 
-~~~lean
-theorem fin_conv : C.Fin (conv φ φ') ∧ C.E (conv φ φ') ≤ C.E φ * C.E φ' := by
-~~~
+In this directory, [Composition.Chain](Chain.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L53) at line 53
+- $( w : \mathsf{Within} \thinspace \rho \thinspace \varphi )$
 
-~~~lean
-theorem comass_conv : comass (conv φ ψ) = comass φ * comass ψ := integral_mul_conv o p Z.continuous_exp Z.exp_mul
-~~~
+- $( o : \mathsf{IsOpenProfile} \thinspace \varphi )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall a \thinspace b , \mathsf{dist} \thinspace a \thinspace b \le \delta \to \rho \thinspace a \le \varphi \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_near
+    (w : Within ρ φ)
+    (o : IsOpenProfile φ) :
+    ∃ δ > 0, ∀ a b, dist a b ≤ δ → ρ a ≤ φ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convolution"]
+    m1["Chain"]
+    m2["UpperBound"]
+    m3["Jets"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Composition.Convolution](Convolution.lean) · [Composition.Chain](Chain.lean) · [Composition.UpperBound](UpperBound.lean) · [CurveSquare.Jets](../Jets.lean) · [Composition.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteCovers | 1 | [Composition/Convolution](Convolution.lean) → [Cells/ProfileDecomposition](../../../FiniteCovers/Converse/GlobalFlags/Cells/ProfileDecomposition.lean) |
 | Main.lean | 1 | [Composition/Main](Main.lean) → [CurveSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

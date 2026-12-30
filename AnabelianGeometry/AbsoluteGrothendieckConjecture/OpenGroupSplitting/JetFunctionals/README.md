@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [AllJets/Integral
 
 [JetFunctionals/Main](Main.lean) → [IntegralWeights/JetFunctionals](../../AllJets/IntegralWeights/JetFunctionals.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `mul_inv_rightCosetRepresentative_mem`
 
-~~~lean
-theorem jetFunctionalsSpannedByWeights_holds : JetFunctionalsSpannedByWeights p := by
-~~~
+In this directory, [JetFunctionals.DivisibilitySubgroup](DivisibilitySubgroup.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Naturality.lean](Naturality.lean#L14) at line 14
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem derivativeNaturality_holds₃ : SenDerivativeProperty p := by
-~~~
+- $( y : F )$
+
+Here $\mathbf{N1}$ denotes `rightCosetRepresentative`.
+
+The conclusion is
+
+$$
+y \cdot ( \mathbf{N1} \thinspace V \thinspace y )^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_inv_rightCosetRepresentative_mem
+    (V : Subgroup F)
+    (y : F) :
+    y * (rightCosetRepresentative V y)⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HodgeTateStatements"]
+    m1["DivisibilitySubgroup"]
+    m2["Kernel"]
+    m3["ExtendedCrossedMap"]
+    m4["MetabelianJets.SenOperator<br/>Weights.JetFunctionals.Main"]
+    m5["AbsoluteGrothendieckConjecture.Sen<br/>OperatorWeights.JetFunctionals.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[OpenGroupSplitting.HodgeTateStatements](../HodgeTateStatements.lean) · [JetFunctionals.DivisibilitySubgroup](DivisibilitySubgroup.lean) · [Units.Kernel](../../IwasawaAlgebraModules/Units/Kernel.lean) · [JetFunctionals.ExtendedCrossedMap](ExtendedCrossedMap.lean) · [JetFunctionals.Main](../../MetabelianJets/SenOperatorWeights/JetFunctionals/Main.lean) · [JetFunctionals.Main](../../SenOperatorWeights/JetFunctionals/Main.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [JetFunctionals/Main](Main.lean) → [Assembly/Splitting](../Assembly/Splitting.lean) |
 | ClosedSurfaceGroups | 1 | [JetFunctionals/Main](Main.lean) → [OneCuspCover/WeightFunctionals](../../ClosedSurfaceGroups/OneCuspCover/WeightFunctionals.lean) |
 | MetabelianJets | 1 | [JetFunctionals/DivisibilitySubgroup](DivisibilitySubgroup.lean) → [JetFunctionals/Main](../../MetabelianJets/SenOperatorWeights/JetFunctionals/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

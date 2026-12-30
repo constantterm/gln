@@ -16,17 +16,42 @@ One exit from this directory is [FixedDigitsCost](FixedDigitsCost.lean), importe
 
 [Contact/FixedDigitsCost](FixedDigitsCost.lean) → [Heights/Contact](../Contact.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedDigitsCost.lean](FixedDigitsCost.lean#L224) at line 224
+## Statement of `mem_period`
 
-~~~lean
-theorem cost_penalisedHeight_add_contact (hT : T ≠ 0) (hw : 2 ≤ w) (ratio : hi ≤ 2 ^ w * lo) {S : Finset ℕ}
-~~~
+In this directory, [Contact.ContactIntegralBits](ContactIntegralBits.lean#L27) gives the following theorem. Section variables and instances remain in scope.
 
-From [Pairing.lean](Pairing.lean#L121) at line 121
+The conclusion is
 
-~~~lean
-theorem le_pairing_contact {t' : ℝ} (sep : Q.p * t ≤ t') (hA : ∀ μ, A μ ≤ n) (hB : ∀ μ, B μ ≤ n)
-~~~
+$$
+\mu \in \mathsf{period} \thinspace p \thinspace t \thinspace i \leftrightarrow t \lt \mu \land \mathsf{periodIndex} \thinspace p \thinspace t \thinspace \mu = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_period :
+    μ ∈ period p t i ↔ t < μ ∧ periodIndex p t μ = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ContactIntegralBits"]
+    m2["TameFunctions"]
+    m3["Pairing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Heights.Basic](../Basic.lean) · [Contact.ContactIntegralBits](ContactIntegralBits.lean) · [Heights.TameFunctions](../TameFunctions.lean) · [Contact.Pairing](Pairing.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Contact.lean | 1 | [Contact/FixedDigitsCost](FixedDigitsCost.lean) → [Heights/Contact](../Contact.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

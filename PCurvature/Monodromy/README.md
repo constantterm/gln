@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Condi
 
 [Monodromy/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) → [PCurvature/Main](../Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `exp_le`
 
-~~~lean
-theorem algebraic (K : TheoremK) {S : Sys ℂ r} (flat : S.Flat) (irred : S.Irred) (tame : S.Tame) : S.AlgebraicMonodromy := by
-~~~
+In this directory, [Monodromy.ExponentialApproximation](ExponentialApproximation.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalBoxes.lean](UniversalBoxes.lean#L132) at line 132
+- $( h : a \le b )$
 
-~~~lean
-theorem thin {rel : Set (MvPolynomial (Entry O.P r) F)}
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( a \cdot N ) \le \mathsf{exp} \thinspace ( b \cdot N )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_le
+    (h : a ≤ b) :
+    exp (a * N) ≤ exp (b * N)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ExponentialApproximation"]
+    m2["Pullback"]
+    m3["SeriesProducts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Use.Main](../Hull/Use/Main.lean) · [Monodromy.ExponentialApproximation](ExponentialApproximation.lean) · [Monodromy.Pullback](Pullback.lean) · [Monodromy.SeriesProducts](SeriesProducts.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Conditional.lean | 1 | [Monodromy/Main](Main.lean) → [PCurvature/Conditional](../Conditional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [JointContinuation/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `rg_subset_rg_univ`
 
-~~~lean
-theorem splitN_holds : SplitN := by
-~~~
+In this directory, [JointContinuation.ProductBounds](ProductBounds.lean#L12) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightedDecay.lean](WeightedDecay.lean#L162) at line 162
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-lemma dec_J (hQ : BarInvolutionNormFacts B.toPlaces) (hbo : BaseHypotheses B c.R) (hA4 : W.A4 c) (i : W.Fam) (cf : List (Ptc B)) (y' : ℝ)
-~~~
+- $\lbrace A : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace h ) \rbrace$
+
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
+
+- $( \mathsf{hab} : a \le b )$
+
+Here $\mathbf{N1}$ denotes `StripLineRegion`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \thinspace a \thinspace b \subseteq \mathbf{N1} \thinspace \mathsf{Finset} . \mathsf{univ} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rg_subset_rg_univ
+    {h : ℕ}
+    {A : Finset (Fin h)}
+    {a b : ℝ}
+    (hab : a ≤ b) :
+    StripLineRegion A a b ⊆ StripLineRegion Finset.univ a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ProductBounds"]
+    m2["HolomorphyStrip"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [JointContinuation.ProductBounds](ProductBounds.lean) · [MeanValueStatements.HolomorphyStrip](../MeanValueStatements/HolomorphyStrip.lean) · [JointContinuation.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 1 | [JointContinuation/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

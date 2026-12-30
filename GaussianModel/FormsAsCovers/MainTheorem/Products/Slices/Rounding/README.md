@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Prod
 
 [Rounding/Main](Main.lean) → [Products/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `images_empty`
 
-~~~lean
-theorem exists_seconds {d : ℕ} [NeZero d] (c : Bounds d) {θ : ℚ≥0} (one : 1 ≤ θ) (m N : ℕ) : ∃ g : Point, g .slow = 1 ∧
-~~~
+In this directory, [Rounding.RoundedMinimisers](RoundedMinimisers.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $( f : \kappa \to E . \mathsf{Endo} \thinspace e )$
 
-~~~lean
-structure IsEnd {W : Stage F} (Δ : Deform F) (𝒟 : Family W) (g : Point) (q : ℕ) (Λ l : ℝ) (T I : W.Part) (γ : ℝ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{images} \thinspace K \thinspace f \thinspace \varnothing \thinspace I = ( K . \mathsf{family} \thinspace E ) . \mathsf{bot}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem images_empty
+    (f : κ → E.Endo e) :
+    images K f ∅ I = (K.family E).bot
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularRounding"]
+    m1["RoundedMinimisers"]
+    m2["MinimiserPowers"]
+    m3["StrictQuotient"]
+    m4["ChainSpans"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rounding.RegularRounding](RegularRounding.lean) · [Rounding.RoundedMinimisers](RoundedMinimisers.lean) · [Rounding.MinimiserPowers](MinimiserPowers.lean) · [Rounding.StrictQuotient](StrictQuotient.lean) · [Rounding.ChainSpans](ChainSpans.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Rounding/Main](Main.lean) → [Products/Main](../../Main.lean) |
 | NarrowInterval | 1 | [Rounding/NarrowingStatement](NarrowingStatement.lean) → [NarrowInterval/Main](../NarrowInterval/Main.lean) |
 | SecondSlices | 1 | [Rounding/Defs](Defs.lean) → [SecondSlices/SliceSum](../SecondSlices/SliceSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

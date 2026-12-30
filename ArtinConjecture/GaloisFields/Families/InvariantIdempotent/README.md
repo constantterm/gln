@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [InvariantIdempotent/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `mem_totalCycles_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.idempotentOfGaloisAction_holds : ArtinGalois.Fam.IdempotentOfGaloisAction := by
-~~~
+In this directory, [InvariantIdempotent.ActionOnCycles](ActionOnCycles.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EtaleSummand.lean](EtaleSummand.lean#L33) at line 33
+- $\lbrace w : \forall i , \mathsf{Fin} \thinspace ( n \thinspace i ) \to K \rbrace$
 
-~~~lean
-theorem main (hLG : GaloisActsOnHeckeAlgebra) (hP : PatternMatrixRingHom) (hL : CoprimeFactorizationEtaleLift) {C : Cx D c H}
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{TotalCycles} \thinspace Z \leftrightarrow \forall i , w \thinspace i \in Z \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_totalCycles_iff
+    {w : ∀ i, Fin (n i) → K} :
+    w ∈ TotalCycles Z ↔ ∀ i, w i ∈ Z i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommutativeFamily"]
+    m1["ActionOnCycles"]
+    m2["CommonDenominator"]
+    m3["ConjugateElements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[InvariantIdempotent.CommutativeFamily](CommutativeFamily.lean) · [InvariantIdempotent.ActionOnCycles](ActionOnCycles.lean) · [InvariantIdempotent.CommonDenominator](CommonDenominator.lean) · [InvariantIdempotent.ConjugateElements](ConjugateElements.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [InvariantIdempotent/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

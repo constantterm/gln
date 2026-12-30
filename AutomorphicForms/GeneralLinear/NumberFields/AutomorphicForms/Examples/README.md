@@ -16,17 +16,47 @@ One exit from this directory is [RankTwoLemmas](RankTwoLemmas.lean), imported by
 
 [Examples/RankTwoLemmas](RankTwoLemmas.lean) → [AdelicFamilies/HeckeOperators](../../../../../Results/AllFields/AdelicFamilies/HeckeOperators.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankTwoLemmas.lean](RankTwoLemmas.lean#L21) at line 21
+## Statement of `exists_two`
 
-~~~lean
-theorem s_two : St_two := fun t d => ⟨by obtain ⟨α, β, -, -, h⟩ := exists_two t d; exact ⟨α, β, h⟩, fun α β =>
-~~~
+In this directory, [Examples.RankTwoLemmas](RankTwoLemmas.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EllipticTheorem.lean](EllipticTheorem.lean#L20) at line 20
+- $( t \thinspace d : \mathbb{C} )$
 
-~~~lean
-theorem elliptic (t : AdelicTransferComparison.Transfers) : Elliptic := elliptic_of (MainTheorems₃.all t).1 (MainTheorems₃.all t).2
-~~~
+The conclusion is
+
+$$
+\exists \alpha \thinspace \beta , \alpha + \beta = t \land \alpha \cdot \beta = d \land \mathsf{two} \thinspace t \thinspace d = \lbrace \alpha , \beta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_two
+    (t d : ℂ) :
+    ∃ α β, α + β = t ∧ α * β = d ∧ two t d = {α, β}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["RankTwoLemmas"]
+    m2["ConstantFunction"]
+    m3["DiscriminantForm"]
+    m4["PrimePowerHeckeOperators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Examples.Steps](Steps.lean) · [Examples.RankTwoLemmas](RankTwoLemmas.lean) · [Examples.ConstantFunction](ConstantFunction.lean) · [Examples.DiscriminantForm](DiscriminantForm.lean) · [Examples.PrimePowerHeckeOperators](PrimePowerHeckeOperators.lean)
 
 ## Files here
 
@@ -89,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 3 | [Examples/EllipticTheorem](EllipticTheorem.lean) → [Eigenforms/Inputs](../../../../../Results/Clauses/AutomorphicForms/Eigenforms/Inputs.lean) |
 | Statements | 3 | [Examples/EigenformGL2](EigenformGL2.lean) → [SatoTate/RankTwoEigenform](../../Statements/SatoTate/RankTwoEigenform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

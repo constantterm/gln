@@ -16,17 +16,53 @@ One exit from this directory is [ExistenceEveryGenus](ExistenceEveryGenus.lean),
 
 [Examples/ExistenceEveryGenus](ExistenceEveryGenus.lean) → [Existence/NodalExtensions](../../ClosedProfiniteNodal/Existence/NodalExtensions.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExistenceEveryGenus.lean](ExistenceEveryGenus.lean#L24) at line 24
+## Statement of `nodeGivesCircleWithSection_of_hypotheses`
 
-~~~lean
-theorem closedNodalExtensionsExist_of_datum (hEx : NodalExtensionExistsOfDatum p) (hC : NodeGivesCircleWithSection p) : ClosedNodalExtensionsExist p := by
-~~~
+In this directory, [Examples.CircleWithSection](CircleWithSection.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CircleWithSection.lean](CircleWithSection.lean#L50) at line 50
+- $( \mathsf{hN} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem nodeGivesCircleWithSection_of_hypotheses (hN : NodalTheoremClosed p) (hS : Stab_Cut p) (hK : KummerCocycleProperties p) : NodeGivesCircleWithSection p := by
-~~~
+- $( \mathsf{hS} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hK} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `NodalTheoremClosed`, $\mathbf{N2}$ denotes `Stab_Cut`, $\mathbf{N3}$ denotes `KummerCocycleProperties`, $\mathbf{N4}$ denotes `NodeGivesCircleWithSection`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodeGivesCircleWithSection_of_hypotheses
+    (hN : NodalTheoremClosed p)
+    (hS : Stab_Cut p)
+    (hK : KummerCocycleProperties p) :
+    NodeGivesCircleWithSection p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPExtension"]
+    m1["CircleWithSection"]
+    m2["Notation"]
+    m3["ConverseFixedGraph"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KummerTheory.MaximalProPExtension](../../ProPCurveGroup/KummerTheory/MaximalProPExtension.lean) · [Examples.CircleWithSection](CircleWithSection.lean) · [ClosedProPNodal.Notation](../Notation.lean) · [ClosedProPNodal.ConverseFixedGraph](../ConverseFixedGraph.lean)
 
 ## Files here
 
@@ -56,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConverseFixedGraph.lean | 2 | [Examples/CircleWithSection](CircleWithSection.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) |
 | ClosedProfiniteNodal | 1 | [Examples/ExistenceEveryGenus](ExistenceEveryGenus.lean) → [Existence/NodalExtensions](../../ClosedProfiniteNodal/Existence/NodalExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

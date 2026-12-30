@@ -16,17 +16,49 @@ One exit from this directory is [OneIndex](OneIndex.lean), imported by [Laws/Twi
 
 [FiltrationInterval/OneIndex](OneIndex.lean) → [TwistedDegree/TwistLevelInterval](../../../../NumberFields/AllDegrees/Laws/TwistedDegree/TwistLevelInterval.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OneIndex.lean](OneIndex.lean#L115) at line 115
+## Statement of `midLev_mem`
 
-~~~lean
-theorem exists_best_step (fin : S.A.Fin' y) (h : HarderNarasimhan.IsIntegerLabel y ρ) (hk : 0 < k) :
-~~~
+In this directory, [FiltrationInterval.FiltrationCut](FiltrationCut.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiltrationCut.lean](FiltrationCut.lean#L152) at line 152
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem dist_clip_le {r : ℝ≥0} (h : v.Within r) (u : Fil L) : dist u (u.clip r) ≤ 2 * dist u v := by
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{midLev} \thinspace a \thinspace k \thinspace t \land \mathsf{midLev} \thinspace a \thinspace k \thinspace t \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem midLev_mem
+    (t : ℝ) :
+    0 ≤ midLev a k t ∧ midLev a k t ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepIdentities"]
+    m1["FiltrationCut"]
+    m2["LiouvillePoints.Defs"]
+    m3["HalfLevels"]
+    m4["OneIndex"]
+    m5["Exact.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiltrationGeometry.StepIdentities](../../../HadamardValuedLattices/FiltrationGeometry/StepIdentities.lean) · [FiltrationInterval.FiltrationCut](FiltrationCut.lean) · [LiouvillePoints.Defs](../Defs.lean) · [TensorTripod.HalfLevels](../../../HarderNarasimhan/TensorTripod/HalfLevels.lean) · [FiltrationInterval.OneIndex](OneIndex.lean) · [Exact.Defs](../../../../NumberFields/Effective/Exact/Defs.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NumberFields | 4 | [FiltrationInterval/OneIndex](OneIndex.lean) → [TwistedDegree/TwistLevelInterval](../../../../NumberFields/AllDegrees/Laws/TwistedDegree/TwistLevelInterval.lean) |
 | TightSteps.lean | 1 | [FiltrationInterval/LargestDegreeStep](LargestDegreeStep.lean) → [LiouvillePoints/TightSteps](../TightSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

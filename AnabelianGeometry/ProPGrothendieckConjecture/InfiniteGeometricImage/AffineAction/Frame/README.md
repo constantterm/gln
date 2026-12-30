@@ -16,17 +16,44 @@ One exit from this directory is [LineScaling](LineScaling.lean), imported by [In
 
 [Frame/LineScaling](LineScaling.lean) → [GraphsOfSurfaceGroups/MultiplierTheorem](../../GraphsOfSurfaceGroups/MultiplierTheorem.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LineScaling.lean](LineScaling.lean#L53) at line 53
+## Statement of `fr_e0`
 
-~~~lean
-theorem hasMultiplier_line_generator_one : HasMultiplier₂ (τ (ofAdd 1)) 1 := by
-~~~
+In this directory, [Frame.Matrix](Matrix.lean#L82) gives the following theorem. Section variables and instances remain in scope.
 
-From [Matrix.lean](Matrix.lean#L83) at line 83
+The conclusion is
 
-~~~lean
-theorem fr_rel (hs : Continuous s) (cr : IsOpenCharacteristicSubgroup O) (b : IsDualBasisOfForms O l x) {A} (a : laL p (frP l x (τ (ofAdd 1))) A) : (∀ z : ℤ_[p], laL p (frP l x (τ (ofAdd z))) ((z : ℚ_[p…
-~~~
+$$
+\exists c , s \cdot \tau \thinspace ( \mathsf{ofAdd} \thinspace 1 ) \cdot s^{-1} = \mathsf{conj} \thinspace c \cdot \tau \thinspace ( \mathsf{ofAdd} \thinspace q . 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_e0 :
+    ∃ c, s * τ (ofAdd 1) * s⁻¹ = conj c * τ (ofAdd q.1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitLogarithm"]
+    m1["Matrix"]
+    m2["LineScaling"]
+    m3["ConjugatingElement"]
+    m4["BracketOfLogarithms"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Frame.UnitLogarithm](UnitLogarithm.lean) · [Frame.Matrix](Matrix.lean) · [Frame.LineScaling](LineScaling.lean) · [TowerModule.ConjugatingElement](../Towers/TowerModule/ConjugatingElement.lean) · [Logarithms.BracketOfLogarithms](../Unipotent/Logarithms/BracketOfLogarithms.lean)
 
 ## Files here
 
@@ -63,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphsOfSurfaceGroups | 2 | [Frame/LineScaling](LineScaling.lean) → [GraphsOfSurfaceGroups/MultiplierTheorem](../../GraphsOfSurfaceGroups/MultiplierTheorem.lean) |
 | Preliminaries.lean | 1 | [Frame/Main](Main.lean) → [AffineAction/Preliminaries](../Preliminaries.lean) |
 | Unipotent | 1 | [Frame/Matrix](Matrix.lean) → [Logarithms/BracketOfLogarithms](../Unipotent/Logarithms/BracketOfLogarithms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

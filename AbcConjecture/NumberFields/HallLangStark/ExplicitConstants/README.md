@@ -16,17 +16,48 @@ One exit from this directory is [BoundedExceptionalForm/BoundedProducts](Bounded
 
 [BoundedExceptionalForm/BoundedProducts](BoundedExceptionalForm/BoundedProducts.lean) → [Systems/PolynomialSize](../../HeightInequalities/Towers/NormalFields/Systems/PolynomialSize.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedExceptionalForm/BoundedProducts.lean](BoundedExceptionalForm/BoundedProducts.lean#L39) at line 39
+## Statement of `coeffNorm_add_le`
 
-~~~lean
-theorem boundedProdOf : CoeffNormMul → BoundedProd := by
-~~~
+In this subtree, [BoundedExceptionalForm.CoefficientNormProduct](BoundedExceptionalForm/CoefficientNormProduct.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedExceptionalForm/CoefficientNormProduct.lean](BoundedExceptionalForm/CoefficientNormProduct.lean#L54) at line 54
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem coeffNormMul : CoeffNormMul := by
-~~~
+- $( P \thinspace Q : \mathsf{MvPolynomial} \thinspace \sigma \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{coeffNorm} \thinspace ( P + Q ) \le \mathsf{coeffNorm} \thinspace P + \mathsf{coeffNorm} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma coeffNorm_add_le
+    {σ : Type}
+    (P Q : MvPolynomial σ ℤ) :
+    coeffNorm (P + Q) ≤ coeffNorm P + coeffNorm Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientNorm"]
+    m1["CoefficientNormProduct"]
+    m2["PolynomialSize"]
+    m3["RootEquations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Statements.CoefficientNorm](BoundedExceptionalForm/Statements/CoefficientNorm.lean) · [BoundedExceptionalForm.CoefficientNormProduct](BoundedExceptionalForm/CoefficientNormProduct.lean) · [Systems.PolynomialSize](../../HeightInequalities/Towers/NormalFields/Systems/PolynomialSize.lean) · [Systems.RootEquations](../../HeightInequalities/Towers/NormalFields/Systems/RootEquations.lean)
 
 ## Subdirectories
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HeightInequalities | 4 | [BoundedExceptionalForm/BoundedProducts](BoundedExceptionalForm/BoundedProducts.lean) → [Systems/PolynomialSize](../../HeightInequalities/Towers/NormalFields/Systems/PolynomialSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Frames/Main](Frames/Main.lean), imported by [Fi
 
 [Frames/Main](Frames/Main.lean) → [Types/Main](../../Congruence/FibreToQuadrics/Types/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames/Main.lean](Frames/Main.lean#L122) at line 122
+## Statement of `exists_stable`
 
-~~~lean
-theorem _root_.RankTwoForms.Points.Far.IsGood.hasColumnBlocks_of_fits {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} {F : Far W}
-~~~
+In this directory, [ColumnBlocks.OuterVanishingChain](OuterVanishingChain.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $( f : \mathbb{N} \to \mathbb{R} )$
 
-~~~lean
-theorem exists_cell (n₁ : ℝ) (n : 0 < n₂) (u : Splits U) (d : 0 < D) (e : 0 < η) : ∃ C s, (𝒯.primes n₁ n₂).IsColumn C U η ∧ C.degree = D / n₂ ∧
-~~~
+- $( p : 0 \lt B )$
+
+- $( h : f \thinspace a - f \thinspace ( a + B \cdot m ) \le B \cdot c )$
+
+The conclusion is
+
+$$
+\exists i \ge a , i + m \le a + B \cdot m \land f \thinspace i - f \thinspace ( i + m ) \le c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stable
+    (f : ℕ → ℝ)
+    (p : 0 < B)
+    (h : f a - f (a + B * m) ≤ B * c) :
+    ∃ i ≥ a, i + m ≤ a + B * m ∧ f i - f (i + m) ≤ c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HighPowerGeneration"]
+    m1["OuterVanishingChain"]
+    m2["MonomialSection"]
+    m3["Minimiser"]
+    m4["Flags"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ColumnBlocks.HighPowerGeneration](HighPowerGeneration.lean) · [ColumnBlocks.OuterVanishingChain](OuterVanishingChain.lean) · [ColumnBlocks.MonomialSection](MonomialSection.lean) · [LangtonValuedLattices.Minimiser](../../Foundations/LangtonValuedLattices/Minimiser.lean) · [ColumnBlocks.Flags](Flags.lean)
 
 ## Subdirectories
 
@@ -78,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Congruence | 2 | [Frames/Main](Frames/Main.lean) → [Types/Main](../../Congruence/FibreToQuadrics/Types/Main.lean) |
 | SignComparison | 1 | [Frames/BezoutBound](Frames/BezoutBound.lean) → [Scaling/StableHullBlocks](../../SignComparison/Twist/Scaling/StableHullBlocks.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

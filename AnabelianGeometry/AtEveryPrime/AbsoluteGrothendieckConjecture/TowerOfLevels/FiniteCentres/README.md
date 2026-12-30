@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [WeakMarkings/Cro
 
 [FiniteCentres/Main](Main.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `conj_mem_level_of_mem_base_atEveryPrime`
 
-~~~lean
-theorem finiteRamifiedCentres_of_formBound_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hB : curvePointFormBoundAtEveryPrime p) : finiteRamifiedCentresAtEveryPrime p …
-~~~
+In this directory, [FiniteCentres.InvariantLift02](InvariantLift02.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main02.lean](Main02.lean#L45) at line 45
+- $( S : \mathsf{ScAtEveryPrime} \thinspace A )$
 
-~~~lean
-theorem finite_centres_of_nontrivial_stabiliser_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hB : levelCurveFormBoundAtEveryPrime p) : ramifiedPlaceCentresFiniteAtEve…
-~~~
+- $( l : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall g \in S . V \thinspace 0 , \forall v \in S . V \thinspace l , g \cdot v \cdot g^{-1} \in S . V \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_level_of_mem_base_atEveryPrime
+    (S : ScAtEveryPrime A)
+    (l : ℕ) :
+    ∀ g ∈ S.V 0, ∀ v ∈ S.V l, g * v * g⁻¹ ∈ S.V l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance02"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FiniteCentres.InvariantLift02"]
+    m2["Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.FiniteCentres.InvariantLift02"]
+    m4["DetectingForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteCentres.ConjugationInvariance02](ConjugationInvariance02.lean) · [FiniteCentres.InvariantLift02](InvariantLift02.lean) · [CoordinateLowerBound.Main](../CoordinateLowerBound/Main.lean) · [FiniteCentres.InvariantLift02](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/FiniteCentres/InvariantLift02.lean) · [FiniteCentres.DetectingForms](DetectingForms.lean)
 
 ## Files here
 
@@ -71,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitLocalTheorem | 1 | [FiniteCentres/Main](Main.lean) → [NonsplitLocalTheorem/Notation](../../NonsplitLocalTheorem/Notation.lean) |
 | Results.lean | 1 | [FiniteCentres/Main](Main.lean) → [TowerOfLevels/Results](../Results.lean) |
 | WeakMarkings | 1 | [FiniteCentres/Main](Main.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

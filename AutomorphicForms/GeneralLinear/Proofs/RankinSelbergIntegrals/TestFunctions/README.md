@@ -16,17 +16,50 @@ One exit from this directory is [CoefficientBound](CoefficientBound.lean), impor
 
 [TestFunctions/CoefficientBound](CoefficientBound.lean) → [StandardEntire/Decay](../../StandardEntire/Decay.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoefficientBound.lean](CoefficientBound.lean#L87) at line 87
+## Statement of `val_add_one_eq_iff_eq_La`
 
-~~~lean
-theorem co_le [AdeleTopologyProperties k] (ha : St_avg) (hm : MatApi (Ad k) n) {c : k} (hc : CoefficientOperatorProperties k n c) (φ : G k n → ℂ) (B : ℝ) :
-~~~
+In this directory, [TestFunctions.UnitsLocalMatrix](UnitsLocalMatrix.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SupportDiagonal.lean](SupportDiagonal.lean#L60) at line 60
+- $( \mathsf{hm} : 0 \lt m )$
 
-~~~lean
-theorem embed_diag_mul_tail_eq_diag (hm : St_mat) (X : Ext k k') (h : m ≤ n) (t : Fin m → (Ad k)ˣ) (t' : Fin n → (Ad k')ˣ)
-~~~
+- $( a : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+a . \mathsf{val} + 1 = m \leftrightarrow a = \mathsf{LastIndex}_{5} \thinspace \mathsf{hm}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_add_one_eq_iff_eq_La
+    (hm : 0 < m)
+    (a : Fin m) :
+    a.val + 1 = m ↔ a = LastIndex₅ hm
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TestVectorFamilies"]
+    m1["UnitsLocalMatrix"]
+    m2["UnitsLevel"]
+    m3["Units"]
+    m4["UnipotentInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RankinSelbergIntegrals.TestVectorFamilies](../../../RankinSelbergIntegrals/TestVectorFamilies.lean) · [TestFunctions.UnitsLocalMatrix](UnitsLocalMatrix.lean) · [TestFunctions.UnitsLevel](UnitsLevel.lean) · [TestFunctions.Units](Units.lean) · [EulerFactorisation.UnipotentInvariance](../EulerFactorisation/UnipotentInvariance.lean)
 
 ## Files here
 
@@ -86,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 8 | [TestFunctions/GaugeLastFactor](GaugeLastFactor.lean) → [WhittakerTestVector/Growth](../../ArchimedeanParameters/WhittakerTestVector/Growth.lean) |
 | UniformDecay | 3 | [TestFunctions/EqualRankLemmas](EqualRankLemmas.lean) → [UniformDecay/Families](../../UniformDecay/Families.lean) |
 | GammaMultiplicativity | 2 | [TestFunctions/GaugeComparison](GaugeComparison.lean) → [GaugeBounds/Monotonicity](../../GammaMultiplicativity/GaugeBounds/Monotonicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

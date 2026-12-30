@@ -16,17 +16,56 @@ One exit from this directory is [UniversalPoint](UniversalPoint.lean), imported 
 
 [JetCoordinates/UniversalPoint](UniversalPoint.lean) → [SectionFormula/JetCoordinates](../JetCoordinates.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [UniversalPoint.lean](UniversalPoint.lean#L225) at line 225
+## Statement of `reduced_add`
 
-~~~lean
-theorem ev_map {p : ℕ} [Fact p.Prime] {ι S S' : Type} [CommRing S] [Algebra (Kb p) S] [CommRing S']
-~~~
+In this directory, [JetCoordinates.JetSpans](JetSpans.lean#L191) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetSpans.lean](JetSpans.lean#L252) at line 252
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-theorem reduced_of_jetSpan [Fact p.Prime] {g : ℕ} (ω : Fin N → O K (fun _ : Fin s => n))
-~~~
+- $\lbrace z \thinspace z^{\prime} : S \rbrace$
+
+- $( \mathsf{hz} : z \in \mathsf{reduced} \thinspace K \thinspace n \thinspace T \thinspace \theta \thinspace N \thinspace r )$
+
+- $( \mathsf{hz}^{\prime} : z^{\prime} \in \mathsf{reduced} \thinspace K \thinspace n \thinspace T \thinspace \theta \thinspace N \thinspace r )$
+
+The conclusion is
+
+$$
+z + z^{\prime} \in \mathsf{reduced} \thinspace K \thinspace n \thinspace T \thinspace \theta \thinspace N \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduced_add
+    {r : ℝ}
+    {z z' : S}
+    (hz : z ∈ reduced K n T θ N r)
+    (hz' : z' ∈ reduced K n T θ N r) :
+    z + z' ∈ reduced K n T θ N r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cover.JetSpans"]
+    m1["JetCoordinates.JetSpans"]
+    m2["SectionFormula"]
+    m3["ClearDenominator"]
+    m4["UniversalPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Cover.JetSpans](../../../Cover/JetSpans.lean) · [JetCoordinates.JetSpans](JetSpans.lean) · [TripleExponential.SectionFormula](../../SectionFormula.lean) · [Cover.ClearDenominator](../../../Cover/ClearDenominator.lean) · [JetCoordinates.UniversalPoint](UniversalPoint.lean)
 
 ## Files here
 
@@ -54,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | JetCoordinates.lean | 1 | [JetCoordinates/UniversalPoint](UniversalPoint.lean) → [SectionFormula/JetCoordinates](../JetCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

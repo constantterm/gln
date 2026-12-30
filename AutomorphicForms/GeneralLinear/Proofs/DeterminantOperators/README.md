@@ -16,17 +16,53 @@ One exit from this directory is [IteratedTraceExponential](IteratedTraceExponent
 
 [DeterminantOperators/IteratedTraceExponential](IteratedTraceExponential.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IteratedTraceExponential.lean](IteratedTraceExponential.lean#L48) at line 48
+## Statement of `P_supp`
 
-~~~lean
-theorem main : PartialDerivativeFourier → PartialDerivativeSmoothCommute → EmbeddingRingMapSection → DeterminantOperatorFourier := by
-~~~
+In this directory, [DeterminantOperators.Part03](Part03.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L11) at line 11
+- $( b : E \to \mathbb{C} )$
 
-~~~lean
-theorem main : DetArchimedeanInclusion := by
-~~~
+- $( v \thinspace w : E )$
+
+- $( d : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{tsupport} \thinspace ( P \thinspace v \thinspace w \thinspace d \thinspace b ) \subseteq \mathsf{tsupport} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem P_supp
+    (b : E → ℂ)
+    (v w : E)
+    (d : ℂ) :
+    tsupport (P v w d b) ⊆ tsupport b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeLemmas"]
+    m1["Part03"]
+    m2["Assembly"]
+    m3["Trace"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DeterminantOperators.DerivativeLemmas](../../DeterminantOperators/DerivativeLemmas.lean) · [DeterminantOperators.Part03](Part03.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [DeterminantOperators.Trace](Trace.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CayleyRelation | 2 | [DeterminantOperators/Part05](Part05.lean) → [CayleyRelation/PlaceProjection](../CayleyRelation/PlaceProjection.lean) |
 | PoincareParseval | 2 | [DeterminantOperators/Continuity](Continuity.lean) → [PlaceComponent/InfinitePlace](../PoincareParseval/PlaceComponent/InfinitePlace.lean) |
 | ExactTransfers | 1 | [DeterminantOperators/InfinitesimalCharacterCardinality](InfinitesimalCharacterCardinality.lean) → [ExactTransfers/SatakeParameterBound](../ExactTransfers/SatakeParameterBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

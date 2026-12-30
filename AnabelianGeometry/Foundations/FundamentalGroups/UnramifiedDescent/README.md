@@ -16,17 +16,44 @@ One exit from this directory is [Image](Image.lean), imported by [Curves/Torsion
 
 [UnramifiedDescent/Image](Image.lean) → [TorsionFaithful/Main](../../Curves/TorsionFaithful/Main.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Image.lean](Image.lean#L9) at line 9
+## Statement of `hcProL_le_proL`
 
-~~~lean
-theorem descentImage_holds : UnramifiedSubextensionImage := by
-~~~
+In this directory, [UnramifiedDescent.MaximalProLGalois](MaximalProLGalois.lean#L13) gives the following theorem. Section variables and instances remain in scope.
 
-From [MaximalProLGalois.lean](MaximalProLGalois.lean#L40) at line 40
+The conclusion is
 
-~~~lean
-theorem isGalois_proL : IsGalois (ConstantFieldCompositum₃ ka K) (proL ka K l) := by
-~~~
+$$
+\mathsf{hcProL} \thinspace \mathsf{ka} \thinspace K \thinspace l \thinspace S \le \mathsf{proL} \thinspace \mathsf{ka} \thinspace K \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hcProL_le_proL :
+    hcProL ka K l S ≤ proL ka K l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MaximalProLGalois"]
+    m2["FixedField"]
+    m3["FrobeniusLift"]
+    m4["RestrictScalars<br/>Continuous"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaloisDescent.Defs](../../FieldTheory/GaloisDescent/Defs.lean) · [UnramifiedDescent.MaximalProLGalois](MaximalProLGalois.lean) · [UnramifiedDescent.FixedField](FixedField.lean) · [GaloisDescent.FrobeniusLift](../../FieldTheory/GaloisDescent/FrobeniusLift.lean) · [AbsoluteProL.RestrictScalarsContinuous](../AbsoluteProL/RestrictScalarsContinuous.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProL | 1 | [UnramifiedDescent/MaximalProLGalois](MaximalProLGalois.lean) → [AbsoluteProL/RestrictScalarsContinuous](../AbsoluteProL/RestrictScalarsContinuous.lean) |
 | Curves | 1 | [UnramifiedDescent/Image](Image.lean) → [TorsionFaithful/Main](../../Curves/TorsionFaithful/Main.lean) |
 | GeometricPlaceMatching | 1 | [UnramifiedDescent/MaximalProLGalois](MaximalProLGalois.lean) → [GeometricPlaceMatching/Equivariance](../GeometricPlaceMatching/Equivariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

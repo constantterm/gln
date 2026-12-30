@@ -16,17 +16,55 @@ One exit from this directory is [ExpansionOneStep](ExpansionOneStep.lean), impor
 
 [FourierCoefficients/ExpansionOneStep](ExpansionOneStep.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExpansionOneStep.lean](ExpansionOneStep.lean#L11) at line 11
+## Statement of `mem_unipotentSubgroup_iff`
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → AdelicAnalysis.St_avg → AdelicAnalysis.St_four → ReductionTheory.St_mat → ReductionTheory.St_rep → MirabolicExpansion.St_co1 → MirabolicCoefficientProperties → St_…
-~~~
+In this directory, [FourierCoefficients.UnipotentCosets](UnipotentCosets.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpansionSum.lean](ExpansionSum.lean#L11) at line 11
+- $( \mathsf{hm} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_psi → ReductionTheory.St_mat → ReductionTheory.St_rep → MirabolicExpansion.St_co1 → MirabolicCoefficientProperties → St_exp1 → UnipotentCosetRowBijection → MirabolicFour…
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace m ) \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `ReductionTheory`, $\mathbf{N2}$ denotes `St_mat`.
+
+The conclusion is
+
+$$
+g \in \mathsf{NN} \thinspace k \thinspace m \leftrightarrow \mathsf{Uni} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unipotentSubgroup_iff
+    (hm : ReductionTheory.St_mat)
+    {m : ℕ}
+    (g : GL (Fin m) k) :
+    g ∈ NN k m ↔ Uni g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MirabolicFourier<br/>Coefficients"]
+    m1["UnipotentCosets"]
+    m2["Assembly"]
+    m3["ExpansionOneStep"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[EisensteinSums.MirabolicFourierCoefficients](../../../EisensteinSums/MirabolicFourierCoefficients.lean) · [FourierCoefficients.UnipotentCosets](UnipotentCosets.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [FourierCoefficients.ExpansionOneStep](ExpansionOneStep.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EigenvectorFromZeros | 3 | [FourierCoefficients/Continuity](Continuity.lean) → [Preliminaries/Closure](../../EigenvectorFromZeros/Preliminaries/Closure.lean) |
 | GammaMultiplicativity | 1 | [FourierCoefficients/Continuity](Continuity.lean) → [DualCoefficients/SignChange](../../GammaMultiplicativity/DualCoefficients/SignChange.lean) |
 | LocalZetaFunction | 1 | [FourierCoefficients/Continuity](Continuity.lean) → [MultiplicityOne/KernelContinuity](../../LocalZetaFunction/MultiplicityOne/KernelContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

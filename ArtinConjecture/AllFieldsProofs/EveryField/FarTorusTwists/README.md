@@ -16,11 +16,44 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Com
 
 [FarTorusTwists/Basic](Basic.lean) → [Companions/HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L193) at line 193
+## Statement of `cmType_ne_univ`
 
-~~~lean
-theorem eqOn_of_far {f g : Chars 𝒯.G C → A} (a : HolOn (𝒯.hyp t C m) f) (b : HolOn (𝒯.hyp t C m) g)
-~~~
+In this directory, [FarTorusTwists.Basic](Basic.lean#L184) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{cmType} \thinspace K \thinspace t \ne . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_ne_univ :
+    cmType K t ≠ .univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTorus"]
+    m1["Basic"]
+    m2["AnalyticCoordinates"]
+    m3["IdentityPrinciple"]
+    m4["HyperplaneJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Companions.LocalTorus](../../../AllFields/EveryField/Companions/LocalTorus.lean) · [FarTorusTwists.Basic](Basic.lean) · [Boundary.AnalyticCoordinates](../../../SolubleLayers/LinearMethod/Multivectors/Boundary/AnalyticCoordinates.lean) · [Continuation.IdentityPrinciple](../../../AllFields/EveryField/Analysis/Continuation/IdentityPrinciple.lean) · [Companions.HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [FarTorusTwists/Basic](Basic.lean) → [Companions/HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

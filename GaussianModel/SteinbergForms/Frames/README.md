@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Model/RationalFr
 
 [Frames/Main](Main.lean) → [RationalFrames/Main](../Model/RationalFrames/Main.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `push_sys`
 
-~~~lean
-theorem nearFrames (R : ρ.v.RationalField Φ) (const : ∀ X : E.Sub Unit, R.const (ρ.emb (𝓕.const X))) (field : ∀ X : Fn.Sub Unit, R.field (ρ.emb X))
-~~~
+In this directory, [Frames.RationalSystems](RationalSystems.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowSystems/LayerFiltration.lean](NarrowSystems/LayerFiltration.lean#L147) at line 147
+- $( N \thinspace A : K . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem le_excess_inf_jets_of_thin_frame (m₀ : T₀ ∈ v.frames) (m : T ∈ v.frames) (e : S.Fits T₀ ψ) (f₀ : S.Fits T₀ φ) (f : S.Fits T φ) (z : φ ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{push} \thinspace j \thinspace ( \mathsf{sys} \thinspace N \thinspace A ) = \mathsf{sys} \thinspace ( j \thinspace N ) \thinspace ( j \thinspace A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem push_sys
+    (N A : K.Sub Unit) :
+    push j (sys N A) = sys (j N) (j A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["RationalSystems"]
+    m2["SystemWidth"]
+    m3["LeftFractions"]
+    m4["PowerOrders"]
+    m5["PolynomialWidth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Frames.Defs](Defs.lean) · [Frames.RationalSystems](RationalSystems.lean) · [Width.SystemWidth](Width/SystemWidth.lean) · [Frames.LeftFractions](LeftFractions.lean) · [Equations.PowerOrders](ThickPoints/Equations/PowerOrders.lean) · [RationalTowers.PolynomialWidth](RationalTowers/PolynomialWidth.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 21 | [Frames/Main](Main.lean) → [RationalFrames/Main](../Model/RationalFrames/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

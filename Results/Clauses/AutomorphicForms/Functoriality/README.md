@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [Functoriality/Main](Main.lean) → [ArtinFormalism/Main](../../GaloisRepresentations/ArtinFormalism/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `central_compact`
 
-~~~lean
-theorem exactLifts : Words ∧ ExactLifts :=
-~~~
+In this directory, [Functoriality.CompactForm](CompactForm.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PropertiesMain.lean](PropertiesMain.lean#L10) at line 10
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.exactLiftsMore : Words ∧ OperationsAndLiftsProperties :=
-~~~
+The conclusion is
+
+$$
+\exists a : \mathsf{LGroup} \thinspace k \thinspace E \thinspace n , \mathsf{compact} \thinspace a = \mathsf{central} \thinspace x \thinspace ( t \cdot I )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem central_compact
+    (t : ℝ) :
+    ∃ a : LGroup k E n, compact a = central x (t * I)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CompactForm"]
+    m2["LinearAlgebraSteps"]
+    m3["FrobeniusElements"]
+    m4["Holomorphic<br/>Representations"]
+    m5["SymmetricExteriorSquares"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Functoriality.Statement](Statement.lean) · [Functoriality.CompactForm](CompactForm.lean) · [Functoriality.LinearAlgebraSteps](LinearAlgebraSteps.lean) · [WeilGroups.FrobeniusElements](../../../../Reciprocity/LocalLanglands/WeilGroups/FrobeniusElements.lean) · [Functoriality.HolomorphicRepresentations](HolomorphicRepresentations.lean) · [LGroup.SymmetricExteriorSquares](../../GaloisRepresentations/LGroup/SymmetricExteriorSquares.lean)
 
 ## Files here
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 66 | [Functoriality/Main](Main.lean) → [WeilForm/Main](../../../AllFields/WeilForm/Main.lean) |
 | GaloisRepresentations | 27 | [Functoriality/Main](Main.lean) → [ArtinFormalism/Main](../../GaloisRepresentations/ArtinFormalism/Main.lean) |
 | TwistedDescent | 2 | [Functoriality/Main](Main.lean) → [TwistedDescent/Main](../TwistedDescent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

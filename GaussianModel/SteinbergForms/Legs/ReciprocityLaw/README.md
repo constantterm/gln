@@ -16,17 +16,55 @@ One exit from this directory is [LimitsAtCMPoints](LimitsAtCMPoints.lean), impor
 
 [ReciprocityLaw/LimitsAtCMPoints](LimitsAtCMPoints.lean) → [FarPoints/TestsAtCMPoints](../FarPoints/TestsAtCMPoints.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LimitsAtCMPoints.lean](LimitsAtCMPoints.lean#L135) at line 135
+## Statement of `limit_mul`
 
-~~~lean
-theorem exists_limit_eq {Q : Prime → Prop} {e e' : Prime → Cl K} (q : ∀ P σ, P.IsFrob σ → turn σ j = i ∨ turn σ i = j → Q P)
-~~~
+In this directory, [ReciprocityLaw.LimitsAtCMPoints](LimitsAtCMPoints.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CongruenceMonotonicity.lean](CongruenceMonotonicity.lean#L91) at line 91
+- $( y )$
 
-~~~lean
-theorem eventually_count_le (B : α → (LegField C.N).Sub Unit) (e : 0 < ε) : ∀ᶠ z in remote C.Z, ∀ {I : Type} {x x'} {R : Prime → I → Prop}, Precedes O.W x x' R →
-~~~
+- $\lbrace x \rbrace$
+
+- $( m : x \in ( C . W . \mathsf{artin} \thinspace i ) . \mathsf{rel} )$
+
+The conclusion is
+
+$$
+\mathsf{limit} \thinspace ( C . W . \mathsf{artin} \thinspace i ) \thinspace f \thinspace ( y \cdot x ) = \mathsf{limit} \thinspace ( C . W . \mathsf{artin} \thinspace i ) \thinspace f \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limit_mul
+    (y)
+    {x}
+    (m : x ∈ (C.W.artin i).rel) :
+    limit (C.W.artin i) f (y * x) = limit (C.W.artin i) f y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFlow"]
+    m1["LimitsAtCMPoints"]
+    m2["HighLegLimit"]
+    m3["TwistedPlaces"]
+    m4["TestsAtCMPoints"]
+    m5["CodeLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shimura.FrobeniusFlow](../../../SteinbergRankThree/Shimura/FrobeniusFlow.lean) · [ReciprocityLaw.LimitsAtCMPoints](LimitsAtCMPoints.lean) · [Square.HighLegLimit](../../../MaassForms/TwoLegs/Square/HighLegLimit.lean) · [Places.TwistedPlaces](../Places/TwistedPlaces.lean) · [FarPoints.TestsAtCMPoints](../FarPoints/TestsAtCMPoints.lean) · [Values.CodeLimit](../Values/CodeLimit.lean)
 
 ## Files here
 
@@ -58,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarPoints | 2 | [ReciprocityLaw/CongruenceMonotonicity](CongruenceMonotonicity.lean) → [FarPoints/TestsAtCMPoints](../FarPoints/TestsAtCMPoints.lean) |
 | Values | 2 | [ReciprocityLaw/LimitsAtCMPoints](LimitsAtCMPoints.lean) → [Values/CodeLimit](../Values/CodeLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

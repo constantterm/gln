@@ -16,17 +16,49 @@ One exit from this directory is [Classes/Order](Classes/Order.lean), imported by
 
 [Classes/Order](Classes/Order.lean) → [Projections/Main](../HybridCorrelationCriterion/Degenerations/Projections/Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Classes/Order.lean](Classes/Order.lean#L164) at line 164
+## Statement of `isTrue_iff`
 
-~~~lean
-theorem isTrue_iff {D : S.Prim} : IsTrue (h.prim D) ↔ IsTrue D := by simp [IsTrue, ← h.nef_iff, cl]
-~~~
+In this subtree, [Classes.Order](Classes/Order.lean#L164) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L20) at line 20
+- $\lbrace D : S . \mathsf{Prim} \rbrace$
 
-~~~lean
-theorem DegreeOneModuleWithFarModel.Bounds.le_dot {W : DegreeOneModuleWithFarModel F v} {α} (b : W.Bounds α) : 2 * v ≤ dot α α := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTrue} \thinspace ( h . \mathsf{prim} \thinspace D ) \leftrightarrow \mathsf{IsTrue} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTrue_iff
+    {D : S.Prim} :
+    IsTrue (h.prim D) ↔ IsTrue D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeSemicontinuity"]
+    m1["Order"]
+    m2["Roofs"]
+    m3["Rulings"]
+    m4["Specialisation"]
+    m5["OppositeVolume"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.DegreeSemicontinuity](Classes/DegreeSemicontinuity.lean) · [Classes.Order](Classes/Order.lean) · [Classes.Roofs](Classes/Roofs.lean) · [ClassCalculus.Rulings](../BaseChange/ClassCalculus/Rulings.lean) · [Classes.Specialisation](Classes/Specialisation.lean) · [Classes.OppositeVolume](Classes/OppositeVolume.lean)
 
 ## Subdirectories
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 13 | [Modules/FibreDimension](Modules/FibreDimension.lean) → [Limit/Main](../Congruence/FibreToQuadrics/Types/Limit/Main.lean) |
 | SecondReduction | 9 | [Classes/Order](Classes/Order.lean) → [OppositeClasses/ExactSequences](../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/OppositeClasses/ExactSequences.lean) |
 | FatPointMass | 7 | [AuxiliarySystems/DegreeAdditivity](DirectImage/AuxiliarySystems/DegreeAdditivity.lean) → [FatDiagonals/Base](../FatPointMass/FatDiagonals/Base.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

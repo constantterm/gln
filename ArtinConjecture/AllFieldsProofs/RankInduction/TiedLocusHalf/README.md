@@ -16,17 +16,45 @@ One exit from this directory is [TangentExtension](TangentExtension.lean), impor
 
 [TiedLocusHalf/TangentExtension](TangentExtension.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TangentExtension.lean](TangentExtension.lean#L403) at line 403
+## Statement of `exists_pos`
 
-~~~lean
-theorem half_locus (U : IsUnobstructed₃ 𝔶 S) (U₁ : IsUnobstructed₃ (RankInduction₂.summand 𝔶 (st k s) k) S) (hl : Linked O k s S 𝔶) (h : b + 2 * D.b ≤ k)
-~~~
+In this directory, [TiedLocusHalf.Gluing](Gluing.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L357) at line 357
+- $( i : \mathsf{Fin} \thinspace ( k + k + 1 + 1 ) )$
 
-~~~lean
-theorem glue_ideal (tie : 𝔠.tie ⊆ T) (modp : ¬ 𝔠.modp) (cut : ∀ v, 𝔠.cut v ⊆ {k})
-~~~
+The conclusion is
+
+$$
+\exists s \thinspace a , i = \mathsf{pos} \thinspace s \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos
+    (i : Fin (k + k + 1 + 1)) :
+    ∃ s a, i = pos s a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinkedSums"]
+    m1["Gluing"]
+    m2["TangentExtension"]
+    m3["GenericSummands"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[RankInduction.LinkedSums](../../../AllFields/EveryField/RankInduction/LinkedSums.lean) · [TiedLocusHalf.Gluing](Gluing.lean) · [TiedLocusHalf.TangentExtension](TangentExtension.lean) · [RankInduction.GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [TiedLocusHalf/TangentExtension](TangentExtension.lean) → [RankInduction/GenericSummands](../../../AllFields/EveryField/RankInduction/GenericSummands.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

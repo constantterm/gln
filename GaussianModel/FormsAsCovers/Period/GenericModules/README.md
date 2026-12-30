@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [FormsAsCovers/Pe
 
 [GenericModules/Main](Main.lean) → [Period/Uniform](../Uniform.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `exists_space`
 
-~~~lean
-theorem narrow (c : Continuous f) (σ : Z) (pos : 0 < ε) : ∃ δ > 0, ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {A : Type} (B : Box Ω Z A),
-~~~
+In this directory, [GenericModules.Uniqueness](Uniqueness.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Curve.lean](Curve.lean#L121) at line 121
+- $\lbrace a \thinspace b : \mathbb{R} \rbrace$
 
-~~~lean
-theorem fast_injective {σ z : Z} (h : ∀ a, b.fast σ a = b.fast z a) : σ = z := by_contra fun n => by
-~~~
+- $( p : 0 \le a )$
+
+- $( l : a \le b )$
+
+The conclusion is
+
+$$
+\exists W , B . \mathsf{IsSpace} \thinspace W \land \mathsf{rk} \thinspace W \cdot b = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_space
+    {a b : ℝ}
+    (p : 0 ≤ a)
+    (l : a ≤ b) :
+    ∃ W, B.IsSpace W ∧ rk W * b = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graded"]
+    m1["Uniqueness"]
+    m2["Length"]
+    m3["Filtrations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GenericModules.Graded](Graded.lean) · [GenericModules.Uniqueness](Uniqueness.lean) · [GenericModules.Length](Length.lean) · [GenericModules.Filtrations](Filtrations.lean)
 
 ## Files here
 
@@ -65,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 1 | [GenericModules/Curve](Curve.lean) → [Base/VanishingJets](../../MainTheorem/PiecesTheorem/Base/VanishingJets.lean) |
 | Uniform.lean | 1 | [GenericModules/Main](Main.lean) → [Period/Uniform](../Uniform.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

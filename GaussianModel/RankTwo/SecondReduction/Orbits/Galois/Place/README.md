@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Orbits/Galois/Ex
 
 [Place/Main](Main.lean) → [Galois/ExtensionOfValuations](../ExtensionOfValuations.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `exists_add_eq`
 
-~~~lean
-theorem exists_polys (Φ : Frame W (.N τ)) :
-~~~
+In this directory, [Place.RankPreservation](RankPreservation.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ElementaryDivisors.lean](ElementaryDivisors.lean#L110) at line 110
+- $\lbrace f : K . \mathsf{Map} \thinspace \kappa \thinspace \kappa \rbrace$
 
-~~~lean
-theorem act_ball (l : ∀ᶠ i in τ.𝒰, ∀ u u', placeAbs o (a i u u') ≤ ((p : ℕ) : ℝ) ^ (-(t * τ.N i))) {g : K.Map Unit Unit}
-~~~
+- $( l : f . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace 0 ) \le \mathsf{ball} \thinspace 1 )$
+
+- $( x )$
+
+The conclusion is
+
+$$
+\exists w , w + f \thinspace w = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_eq
+    {f : K.Map κ κ}
+    (l : f.act (ball 0) ≤ ball 1)
+    (x) :
+    ∃ w, w + f w = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rank"]
+    m1["RankPreservation"]
+    m2["Operators"]
+    m3["HermiteInterpolation"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Matrices.Rank](../../../../Planes/Matrices/Rank.lean) · [Place.RankPreservation](RankPreservation.lean) · [LatticeBases.Operators](../../../../Foundations/LatticeBases/Operators.lean) · [Jensen.HermiteInterpolation](../../../Jensen/HermiteInterpolation.lean) · [Place.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExtensionOfValuations.lean | 1 | [Place/Main](Main.lean) → [Galois/ExtensionOfValuations](../ExtensionOfValuations.lean) |
 | Jensen | 1 | [Place/Main](Main.lean) → [LargePrime/FramesAtPlace](../../../Jensen/LargePrime/FramesAtPlace.lean) |
 | Series | 1 | [Place/ElementaryDivisors](ElementaryDivisors.lean) → [SmoothedDilation/CyclicVariable](../../../Series/CountableCopies/SmoothedDilation/CyclicVariable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

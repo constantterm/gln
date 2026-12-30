@@ -16,17 +16,50 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Cu
 
 [WeilDifferentials/RiemannRoch](RiemannRoch.lean) → [RiemannRoch/AlgebraicallyClosed](../RiemannRoch/AlgebraicallyClosed.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L44) at line 44
+## Statement of `laurent_coeff_neg_eq_zero_of_order_eq_zero`
 
-~~~lean
-theorem riemannRoch_by_repartitions : V.RiemannRochAlgClosed.{0} := riemannRoch_of_base_facts V.CBaseT_base
-~~~
+In this directory, [WeilDifferentials.ChangeOfUniformizer](ChangeOfUniformizer.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannRochForm.lean](RiemannRochForm.lean#L15) at line 15
+- $\lbrace a : \mathsf{LaurentSeries} \thinspace k \rbrace$
 
-~~~lean
-theorem riemannRoch_with_form_divisor : PadicSections.V.CanonicalRiemannRochOfResidues := riemannRoch_form_of_weilDifferential weilDifferentialDimension_holds weilDifferentialSerreDuality_holds residueS…
-~~~
+- $( h : a . \mathsf{order} = 0 )$
+
+The conclusion is
+
+$$
+\forall n : \mathbb{Z} , n \lt 0 \to a . \mathsf{coeff} \thinspace n = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem laurent_coeff_neg_eq_zero_of_order_eq_zero
+    {a : LaurentSeries k}
+    (h : a.order = 0) :
+    ∀ n : ℤ, n < 0 → a.coeff n = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueStatements"]
+    m1["ChangeOfUniformizer"]
+    m2["RiemannRochForm"]
+    m3["RiemannRochForm<br/>FromStatements"]
+    m4["CanonicalClass"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[WeilDifferentials.ResidueStatements](ResidueStatements.lean) · [WeilDifferentials.ChangeOfUniformizer](ChangeOfUniformizer.lean) · [WeilDifferentials.RiemannRochForm](RiemannRochForm.lean) · [WeilDifferentials.RiemannRochFormFromStatements](RiemannRochFormFromStatements.lean) · [RiemannRoch.CanonicalClass](../RiemannRoch/CanonicalClass.lean)
 
 ## Files here
 
@@ -80,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [WeilDifferentials/DegreeBound](DegreeBound.lean) → [CuspFormsGLn/Part08](../../../AutomorphicForms/CuspFormsGLn/Part08.lean) |
 | AutomorphismsTrivialOnTorsion | 2 | [WeilDifferentials/RiemannRoch](RiemannRoch.lean) → [AutomorphismsTrivialOnTorsion/CanonicalClassFixed](../../AutomorphismsTrivialOnTorsion/CanonicalClassFixed.lean) |
 | LFunctions | 2 | [WeilDifferentials/RiemannRoch](RiemannRoch.lean) → [CharacterSumVanishing/RiemannRoch](../../../LFunctions/CharacterSumVanishing/RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

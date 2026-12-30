@@ -16,17 +16,55 @@ One exit from this directory is [CuspidalAdmissibility](CuspidalAdmissibility.le
 
 [SiegelEisenstein/CuspidalAdmissibility](CuspidalAdmissibility.lean) → [AutomorphicRepresentations/BorelJacquetModules](../../../Statements/Statements/AutomorphicRepresentations/BorelJacquetModules.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspidalAdmissibility.lean](CuspidalAdmissibility.lean#L423) at line 423
+## Statement of `cut_mono`
 
-~~~lean
-theorem kFinite_cuspForm_bounded (π : Cusp K (Fin n)) (descentField1 : Cen π.1 0) (T : Submodule ℂ (AutomorphicRepresentationsGL.StandardMaximalCompactAdelic K n → ℂ)) [FiniteDimensional ℂ T]
-~~~
+In this directory, [SiegelEisenstein.ParabolicDoubleCosets](ParabolicDoubleCosets.lean#L447) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalCompactSubgroups.lean](MaximalCompactSubgroups.lean#L1312) at line 1312
+- $\lbrace l : \mathsf{Fin} \thinspace n \to \mathbb{Z} \rbrace$
 
-~~~lean
-theorem tBasic : TBasic := by
-~~~
+- $\lbrace c \rbrace$
+
+- $( h : \mathsf{Cut} \thinspace l \thinspace c )$
+
+The conclusion is
+
+$$
+\forall a \thinspace b , l \thinspace a \le l \thinspace b \to \mathsf{m0} \thinspace c \thinspace a \le \mathsf{m0} \thinspace c \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_mono
+    {l : Fin n → ℤ}
+    {c}
+    (h : Cut l c) :
+    ∀ a b, l a ≤ l b → m0 c a ≤ m0 c b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldIsomorphism<br/>Transport"]
+    m1["ParabolicDoubleCosets"]
+    m2["AdeleRing"]
+    m3["DualConjugateTwist"]
+    m4["ConjugateDual<br/>Representation"]
+    m5["BruhatRationalCosets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.FieldIsomorphismTransport](../CuspidalBasics/FieldIsomorphismTransport.lean) · [SiegelEisenstein.ParabolicDoubleCosets](ParabolicDoubleCosets.lean) · [FlathNumberField.AdeleRing](../FlathNumberField/AdeleRing.lean) · [CuspidalBasics.DualConjugateTwist](../CuspidalBasics/DualConjugateTwist.lean) · [SiegelEisenstein.ConjugateDualRepresentation](ConjugateDualRepresentation.lean) · [SiegelEisenstein.BruhatRationalCosets](BruhatRationalCosets.lean)
 
 ## Files here
 
@@ -71,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 5 | [SiegelEisenstein/CuspidalAdmissibility](CuspidalAdmissibility.lean) → [AutomorphicRepresentations/BorelJacquetModules](../../../Statements/Statements/AutomorphicRepresentations/BorelJacquetModules.lean) |
 | UnitaryWhittaker | 3 | [SiegelEisenstein/Defs](Defs.lean) → [UnitaryWhittaker/FlathStatements](../UnitaryWhittaker/FlathStatements.lean) |
 | Assembly | 1 | [SiegelEisenstein/Main](Main.lean) → [UnitaryBaseChange/ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,67 @@ One exit from this directory is [ConstantRank](ConstantRank.lean), imported by [
 
 [Atlas/ConstantRank](ConstantRank.lean) → [GradedThetaFamily/PoleOrder](../GradedThetaFamily/PoleOrder.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantRank.lean](ConstantRank.lean#L230) at line 230
+## Statement of `monomialOf_mem_piece`
 
-~~~lean
-theorem exists_forall_linearIndependent_form {B' : Type} [CommRing B'] [Algebra ℚ B'] [IsNoetherianRing B']
-~~~
+In this directory, [Atlas.Defs](Defs.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projective.lean](Projective.lean#L126) at line 126
+- $( B : \mathsf{Type} )$
 
-~~~lean
-theorem projective_piece_of_vanish [IsNoetherianRing B] [Fintype ι] [LinearOrder ι] {y : ι → K}
-~~~
+- $[ \mathsf{CommRing} \thinspace B ]$
+
+- $[ \mathsf{Algebra} \thinspace B \thinspace K ]$
+
+- $\lbrace \iota : \mathsf{Type} \rbrace$
+
+- $( y : \iota \to K )$
+
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $( \beta : \mathsf{Fin} \thinspace m \to \iota )$
+
+The conclusion is
+
+$$
+\mathsf{monomialOf} \thinspace y \thinspace \beta \in \mathsf{piece} \thinspace B \thinspace y \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialOf_mem_piece
+    (B : Type)
+    [CommRing B]
+    [Algebra B K]
+    {ι : Type}
+    (y : ι → K)
+    {m : ℕ}
+    (β : Fin m → ι) :
+    monomialOf y β ∈ piece B y m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VectorFields"]
+    m1["Defs"]
+    m2["SerreVanishing"]
+    m3["Atlas"]
+    m4["ConstantRank"]
+    m5["SplittingForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Projective.VectorFields](../../Preliminaries/Projective/VectorFields.lean) · [Atlas.Defs](Defs.lean) · [Cech.SerreVanishing](../Cech/SerreVanishing.lean) · [JetSections.Atlas](../JetSections/Atlas.lean) · [Atlas.ConstantRank](ConstantRank.lean) · [Atlas.SplittingForms](SplittingForms.lean)
 
 ## Files here
 
@@ -57,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedThetaFamily | 3 | [Atlas/ConstantRank](ConstantRank.lean) → [GradedThetaFamily/PoleOrder](../GradedThetaFamily/PoleOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

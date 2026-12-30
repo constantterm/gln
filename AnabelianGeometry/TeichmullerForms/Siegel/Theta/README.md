@@ -16,17 +16,47 @@ One exit from this directory is [Means](Means.lean), imported by [TeichmullerFor
 
 [Theta/Means](Means.lean) → [Siegel/Immersion](../Immersion.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Means.lean](Means.lean#L104) at line 104
+## Statement of `e_eq_one_iff`
 
-~~~lean
-theorem tsum_sq_le {f : (n ⊕ n → ℚ_[p]) → ℝ} {a : α → ℝ} {C : ℝ}
-~~~
+In this directory, [Theta.SymplecticForm](SymplecticForm.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convergence.lean](Convergence.lean#L202) at line 202
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem exists_tendsto : ∃ γ : α → Matrix (n ⊕ n) (n ⊕ n) ℤ, (∀ᶠ k in l, IsSimilitude 1 (γ k)) ∧
-~~~
+The conclusion is
+
+$$
+e \thinspace z = 1 \leftrightarrow \exists k : \mathbb{Z} , z = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_eq_one_iff
+    {z : ℂ} :
+    e z = 1 ↔ ∃ k : ℤ, z = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["SymplecticForm"]
+    m2["Gaussian"]
+    m3["StrongApproximation"]
+    m4["Profinite"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Siegel.Defs](../Defs.lean) · [Theta.SymplecticForm](SymplecticForm.lean) · [Theta.Gaussian](Gaussian.lean) · [Siegel.StrongApproximation](../StrongApproximation.lean) · [Galois.Profinite](../Galois/Profinite.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Prym | 3 | [Theta/Analytic](Analytic.lean) → [Prym/ThetaBranches](../../Prym/ThetaBranches.lean) |
 | Hecke | 2 | [Theta/Gaussian](Gaussian.lean) → [Hecke/ThetaAnalytic](../../Hecke/ThetaAnalytic.lean) |
 | Transfer | 2 | [Theta/Metric](Metric.lean) → [Analytic/Leaves](../../Transfer/Analytic/Leaves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

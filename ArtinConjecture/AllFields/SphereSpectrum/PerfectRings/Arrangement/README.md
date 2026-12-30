@@ -16,17 +16,47 @@ One exit from this directory is [Cech](Cech.lean), imported by [SphereSpectrum/P
 
 [Arrangement/Cech](Cech.lean) → [PerfectRings/ArrangementExcision](../ArrangementExcision.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cech.lean](Cech.lean#L208) at line 208
+## Statement of `vs_cons_eq_insert`
 
-~~~lean
-theorem exists_basis [FiniteDimensional E V] (sp : Submodule.span E (.range u) = ⊤) :
-~~~
+In this directory, [Arrangement.Cech](Cech.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PartialFractions.lean](PartialFractions.lean#L255) at line 255
+- $( x \thinspace s )$
 
-~~~lean
-theorem top_le {n} (b : Basis (Fin n) E V) : ⟪𝒜.ArrangementSubalgebra (.range b)⟫ ≤ ⟪𝒜.R (.range b)⟫ ⊔ lower 𝒜.ArrangementSubalgebra b := by
-~~~
+The conclusion is
+
+$$
+\mathsf{vs} \thinspace u \thinspace ( x : : s ) = \mathsf{insert} \thinspace ( u \thinspace x ) \thinspace ( \mathsf{vs} \thinspace u \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vs_cons_eq_insert
+    (x s) :
+    vs u (x :: s) = insert (u x) (vs u s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coboundary"]
+    m1["Cech"]
+    m2["ArrangementExcision"]
+    m3["Lemmas"]
+    m4["Tits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KroneckerCocycle.Coboundary](../../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/Coboundary.lean) · [Arrangement.Cech](Cech.lean) · [PerfectRings.ArrangementExcision](../ArrangementExcision.lean) · [PerfectRings.Lemmas](../Lemmas.lean) · [CompactSupportClasses.Tits](../../../../SolubleLayers/AutomorphicForms/CompactSupportClasses/Tits.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArrangementExcision.lean | 2 | [Arrangement/Cech](Cech.lean) → [PerfectRings/ArrangementExcision](../ArrangementExcision.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

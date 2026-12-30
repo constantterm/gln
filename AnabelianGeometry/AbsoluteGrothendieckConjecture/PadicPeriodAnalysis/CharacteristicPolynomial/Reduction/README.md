@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Charac
 
 [Reduction/Statement](Statement.lean) → [Coefficients/NagataSubstitution](../Coefficients/NagataSubstitution.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `residueClassModSmall_one`
 
-~~~lean
-def unitBallValuationSubring (C' : Type*) [NontriviallyNormedField C'] [IsUltrametricDist C'] : ValuationSubring C' where
-~~~
+In this directory, [Reduction.Coefficients](Coefficients.lean#L44) gives the following theorem. Section variables and instances remain in scope.
 
-From [GaussNormOne.lean](GaussNormOne.lean#L51) at line 51
+Here $\mathbf{N1}$ denotes `residueClassModSmall`.
 
-~~~lean
-theorem liftedSeriesReductionPolynomial_thm : liftedSeriesReductionPolynomial := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \varepsilon \thinspace ( 1 : C^{\prime} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueClassModSmall_one :
+    residueClassModSmall ε (1 : C') = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNormOne"]
+    m1["Coefficients"]
+    m2["PowerBounded"]
+    m3["Main"]
+    m4["ValuationRing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Reduction.GaussNormOne](GaussNormOne.lean) · [Reduction.Coefficients](Coefficients.lean) · [Reduction.PowerBounded](PowerBounded.lean) · [Coefficients.Main](../Coefficients/Main.lean) · [Reduction.ValuationRing](ValuationRing.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Coefficients | 4 | [Reduction/Statement](Statement.lean) → [Coefficients/NagataSubstitution](../Coefficients/NagataSubstitution.lean) |
 | Derivation | 1 | [Reduction/Statement](Statement.lean) → [Derivation/GaussFieldDerivation](../Derivation/GaussFieldDerivation.lean) |
 | LatticeDescent | 1 | [Reduction/Statement](Statement.lean) → [LatticeDescent/Assembly](../LatticeDescent/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

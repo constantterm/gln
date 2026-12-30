@@ -16,17 +16,58 @@ One exit from this directory is [Hyperplanes](Hyperplanes.lean), imported by [Cl
 
 [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Hyperplanes.lean](Hyperplanes.lean#L959) at line 959
+## Statement of `limitPointProperties_of_ancestorLimitsBaseLevel₄_atEveryPrime`
 
-~~~lean
-theorem limitPointProperties_of_ancestorLimitsBaseLevel₄_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : Ancestor…
-~~~
+In this directory, [LimitForm.Hyperplanes](Hyperplanes.lean#L959) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L881) at line 881
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem conjugate_mem_limitPoints₃_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l δ : ℕ) (Ch : BigradedPolynomial p ((Φ.M l).d + 1)) (hF : SplitsOnHyperplanes p (Φ.C 0) δ Ch)
-~~~
+- $( \mathsf{hDec} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hNL} : \mathbf{N2} \thinspace p )$
+
+- $( \mathsf{hB0} : \mathbf{N3} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `WeightZeroOneDecompositionAtEveryPrime`, $\mathbf{N2}$ denotes `LevelMatricesCocycleAtEveryPrime`, $\mathbf{N3}$ denotes `AncestorLimitsBaseLevelAtEveryPrime`, $\mathbf{N4}$ denotes `LimitPointPropertiesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitPointProperties_of_ancestorLimitsBaseLevel₄_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (hDec : WeightZeroOneDecompositionAtEveryPrime p)
+    (hNL : LevelMatricesCocycleAtEveryPrime p)
+    (hB0 : AncestorLimitsBaseLevelAtEveryPrime p) :
+    LimitPointPropertiesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.LimitForm.Hyperplanes"]
+    m2["NoBasePoints"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.ClosedSurfaceGroups.LimitForm.Hyperplanes"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LimitForm.Existence](Existence.lean) · [LimitForm.Hyperplanes](Hyperplanes.lean) · [LimitForm.NoBasePoints](NoBasePoints.lean) · [LimitForm.Hyperplanes](../../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/ClosedSurfaceGroups/LimitForm/Hyperplanes.lean) · [LevelTower.Main](../LevelTower/Main.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LevelTower | 4 | [LimitForm/Hyperplanes](Hyperplanes.lean) → [LevelTower/Main](../LevelTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

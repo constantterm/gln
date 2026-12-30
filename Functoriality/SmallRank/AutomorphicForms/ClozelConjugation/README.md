@@ -16,17 +16,52 @@ One exit from this directory is [FixedFieldOfComplex](FixedFieldOfComplex.lean),
 
 [ClozelConjugation/FixedFieldOfComplex](FixedFieldOfComplex.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedFieldOfComplex.lean](FixedFieldOfComplex.lean#L880) at line 880
+## Statement of `mem_conjSubmodule₂`
 
-~~~lean
-theorem rcj : ConjugateAlgebraicRep := by
-~~~
+In this directory, [ClozelConjugation.FixedFieldOfComplex](FixedFieldOfComplex.lean#L193) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BigCell.lean](BigCell.lean#L351) at line 351
+- $\lbrace N : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace M . Y \rbrace$
 
-~~~lean
-theorem iso_of_same_highestWeight {a : Fin n → ℤ} {ξ : GL (Fin n) ℂ →* Mat d ℂ} {ξ' : GL (Fin n) ℂ →* Mat d' ℂ}
-~~~
+- $\lbrace y \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{cjS} \thinspace b \thinspace \mathsf{b1} \thinspace N \leftrightarrow b . \mathsf{symm} \thinspace y \in N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjSubmodule₂
+    {N : Submodule ℂ M.Y}
+    {y} :
+    y ∈ cjS b b1 N ↔ b.symm y ∈ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedWeights"]
+    m1["FixedFieldOfComplex"]
+    m2["HeckeSumIntegral"]
+    m3["HeckeData"]
+    m4["ConjugateSelfDualWeight"]
+    m5["LocalConsequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClozelConjugation.TwistedWeights](TwistedWeights.lean) · [ClozelConjugation.FixedFieldOfComplex](FixedFieldOfComplex.lean) · [HeckePolynomials.HeckeSumIntegral](../../HeckeAlgebras/HeckePolynomials/HeckeSumIntegral.lean) · [DefiniteUnitaryGroups.HeckeData](../DefiniteUnitaryGroups/HeckeData.lean) · [ClozelConjugation.ConjugateSelfDualWeight](ConjugateSelfDualWeight.lean) · [ClozelConjugation.LocalConsequences](LocalConsequences.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [ClozelConjugation/ConjugateSelfDualWeight](ConjugateSelfDualWeight.lean) → [FunctionalEquations/Main](../../../../Reciprocity/FontaineMazur/Automorphy/FunctionalEquations/Main.lean) |
 | PadicGroups | 2 | [ClozelConjugation/BigCell](BigCell.lean) → [SupercuspidalCongruences/PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean) |
 | Assembly | 1 | [ClozelConjugation/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

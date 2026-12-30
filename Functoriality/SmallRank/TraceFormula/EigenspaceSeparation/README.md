@@ -16,17 +16,49 @@ One exit from this directory is [BlockTraces](BlockTraces.lean), imported by [Au
 
 [EigenspaceSeparation/BlockTraces](BlockTraces.lean) → [CocompactLattices/SingleCosetForms](../../AutomorphicForms/CocompactLattices/SingleCosetForms.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BlockTraces.lean](BlockTraces.lean#L1105) at line 1105
+## Statement of `ext_mul`
 
-~~~lean
-theorem side [FiniteDimensional ℂ X] (h : Fam X Tf) (θ : κ → κ) (hθ : ∀ k, θ (θ k) = k) (I A : Module.End ℂ V)
-~~~
+In this directory, [EigenspaceSeparation.BlockTraces](BlockTraces.lean#L796) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries.lean](PrincipalSeries.lean#L119) at line 119
+- $( \mu \thinspace \nu : \mathsf{Fin} \thinspace n \to \mathbb{Z} )$
 
-~~~lean
-theorem finite_ascent_of_projector (hP : ExistsTypeProjector) (hNZ : IwahoriTraceNonvanishing) (sco : SimpleTraceFormula.SupercuspidalCoefficients) (tri : SimpleTraceFormula.IwahoriDoubleCosetTrace) (co…
-~~~
+The conclusion is
+
+$$
+\mathsf{ext} \thinspace \chi \thinspace ( \mu + \nu ) = \mathsf{ext} \thinspace \chi \thinspace \mu \cdot \mathsf{ext} \thinspace \chi \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ext_mul
+    (μ ν : Fin n → ℤ) :
+    ext χ (μ + ν) = ext χ μ * ext χ ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractFlath"]
+    m1["BlockTraces"]
+    m2["InertHeckeOperators"]
+    m3["ConvolutionOperators"]
+    m4["GeneralisedEigenspaces"]
+    m5["SingleCosetForms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryRepresentations.AbstractFlath](../../RepresentationTheory/UnitaryRepresentations/AbstractFlath.lean) · [EigenspaceSeparation.BlockTraces](BlockTraces.lean) · [UnitaryBaseChange.InertHeckeOperators](../UnitaryBaseChange/InertHeckeOperators.lean) · [Characters.ConvolutionOperators](../../PadicGroups/Characters/ConvolutionOperators.lean) · [EigenspaceSeparation.GeneralisedEigenspaces](GeneralisedEigenspaces.lean) · [CocompactLattices.SingleCosetForms](../../AutomorphicForms/CocompactLattices/SingleCosetForms.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 3 | [EigenspaceSeparation/BlockTraces](BlockTraces.lean) → [RankinSelberg/DeepTypeCuspForms](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/DeepTypeCuspForms.lean) |
 | Assembly | 2 | [EigenspaceSeparation/FiniteAscent](FiniteAscent.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
 | UnitarySpectralSide | 2 | [EigenspaceSeparation/BlockTraces](BlockTraces.lean) → [UnitarySpectralSide/LocalOperators](../UnitarySpectralSide/LocalOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Centraliser](Centraliser.lean), imported by [Ge
 
 [LeadingTerms/Centraliser](Centraliser.lean) → [Assembly/FirstReduction](../Assembly/FirstReduction.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centraliser.lean](Centraliser.lean#L66) at line 66
+## Statement of `exists_form_at_one_ne_zero`
 
-~~~lean
-theorem independentFormsCriterion_of_leadingTermCalculus : LeadingTermCalculus → IndependentFormsCriterion := by
-~~~
+In this directory, [LeadingTerms.FormNonzero](FormNonzero.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstNonvanishing.lean](FirstNonvanishing.lean#L91) at line 91
+- $( \mathsf{n1} : \mathsf{N1} )$
 
-~~~lean
-theorem le_N1 : LeadingTermCalculus → N0 → N1 := by
-~~~
+The conclusion is
+
+$$
+\exists w \in L . W , L . \alpha \thinspace 1 \thinspace w \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_form_at_one_ne_zero
+    (n1 : N1) :
+    ∃ w ∈ L.W, L.α 1 w ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeadingCoefficient"]
+    m1["FormNonzero"]
+    m2["Divisibility"]
+    m3["EulerOperatorSolutions"]
+    m4["FirstReduction"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeadingTerms.LeadingCoefficient](LeadingCoefficient.lean) · [LeadingTerms.FormNonzero](FormNonzero.lean) · [PowerSeries.Divisibility](../PowerSeries/Divisibility.lean) · [PowerSeries.EulerOperatorSolutions](../PowerSeries/EulerOperatorSolutions.lean) · [Assembly.FirstReduction](../Assembly/FirstReduction.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 14 | [LeadingTerms/Centraliser](Centraliser.lean) → [Assembly/FirstReduction](../Assembly/FirstReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

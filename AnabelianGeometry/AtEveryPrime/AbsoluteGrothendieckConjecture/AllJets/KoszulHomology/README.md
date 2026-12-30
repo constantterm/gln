@@ -16,17 +16,52 @@ One exit from this directory is [KernelToModule](KernelToModule.lean), imported 
 
 [KoszulHomology/KernelToModule](KernelToModule.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [KernelToModule.lean](KernelToModule.lean#L12) at line 12
+## Statement of `closedFamiliesAreBoundaries_holds₂_atEveryPrime`
 
-~~~lean
-theorem kernel_to_module_of_closedFamiliesAreBoundaries_atEveryPrime (p : ℕ) [Fact p.Prime] (hG : GenericOrGeneratorStatementAtEveryPrime p) (hT : SenOperatorWeightFactsAtEveryPrime p) (hK : KoszulClose…
-~~~
+In this directory, [KoszulHomology.Main](Main.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem closedFamiliesAreBoundaries_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : KoszulClosedFamiliesAreBoundariesAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `KoszulClosedFamiliesAreBoundariesAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem closedFamiliesAreBoundaries_holds₂_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    KoszulClosedFamiliesAreBoundariesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorDifferences"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.KoszulHomology.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.KoszulHomology.Main"]
+    m3["FunctionStatements"]
+    m4["AuxiliaryTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KoszulHomology.GeneratorDifferences](GeneratorDifferences.lean) · [KoszulHomology.Main](Main.lean) · [KoszulHomology.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/KoszulHomology/Main.lean) · [AllJets.FunctionStatements](../FunctionStatements.lean) · [AllJets.AuxiliaryTheorems](../AuxiliaryTheorems.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AuxiliaryTheorems.lean | 2 | [KoszulHomology/KernelToModule](KernelToModule.lean) → [AllJets/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

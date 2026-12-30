@@ -16,17 +16,52 @@ One exit from this directory is [Retractions](Retractions.lean), imported by [Li
 
 [Restriction/Retractions](Retractions.lean) → [HeckeEigensystems/RamifiedClasses](../../HeckeEigensystems/RamifiedClasses.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Retractions.lean](Retractions.lean#L180) at line 180
+## Statement of `deep_down`
 
-~~~lean
-theorem exists_twist (H : Above b S b' S') (m : w ∈ b.null) : ∃ c : Twist b b' H.le w, ∀ g ∈ inertiaOff F'.G S'.set, c.m g = 0 := by
-~~~
+In this directory, [Restriction.Retractions](Retractions.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagsAndCharts.lean](FlagsAndCharts.lean#L167) at line 167
+- $( l : F^{\prime} \le F )$
 
-~~~lean
-theorem spans_open (h : (pt z).Spans) (H : OpenSubgroup F.G) :
-~~~
+- $( u : F^{\prime} . \mathsf{Prime} )$
+
+The conclusion is
+
+$$
+\mathsf{Deep} \thinspace ( F . \mathsf{prime} \thinspace u . \mathsf{place} ) \leftrightarrow \mathsf{Deep} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deep_down
+    (l : F' ≤ F)
+    (u : F'.Prime) :
+    Deep (F.prime u.place) ↔ Deep u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LargeLevels"]
+    m1["Retractions"]
+    m2["DeepPrimeGenerators"]
+    m3["CarryCocycle"]
+    m4["RamifiedClasses"]
+    m5["ClassGroupFrobenius"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisPoints.LargeLevels](../../../GaloisPoints/LargeLevels.lean) · [Restriction.Retractions](Retractions.lean) · [GaloisPoints.DeepPrimeGenerators](../../../GaloisPoints/DeepPrimeGenerators.lean) · [LiftingRing.CarryCocycle](../CarryCocycle.lean) · [HeckeEigensystems.RamifiedClasses](../../HeckeEigensystems/RamifiedClasses.lean) · [TwistRings.ClassGroupFrobenius](../../TwistRings/ClassGroupFrobenius.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeEigensystems | 1 | [Restriction/Retractions](Retractions.lean) → [HeckeEigensystems/RamifiedClasses](../../HeckeEigensystems/RamifiedClasses.lean) |
 | LocalLifts | 1 | [Restriction/FlagsAndCharts](FlagsAndCharts.lean) → [LocalLifts/Main](../LocalLifts/Main.lean) |
 | TwistRings | 1 | [Restriction/Retractions](Retractions.lean) → [TwistRings/ClassGroupFrobenius](../../TwistRings/ClassGroupFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

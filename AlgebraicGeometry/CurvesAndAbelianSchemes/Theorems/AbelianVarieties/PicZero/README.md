@@ -16,17 +16,64 @@ One exit from this directory is [TensorUnit](TensorUnit.lean), imported by [Abel
 
 [PicZero/TensorUnit](TensorUnit.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TensorUnit.lean](TensorUnit.lean#L29) at line 29
+## Statement of `solution`
 
-~~~lean
-theorem AlgebraicGeometry.Polarisation.inPicZero_tensorUnit
-~~~
+In this directory, [PicZero.TranslateSurjective](TranslateSurjective.lean#L1117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionNontrivialOnSubvariety.lean](TorsionNontrivialOnSubvariety.lean#L302) at line 302
+- $\lbrace X : \mathsf{Scheme} . \lbrace u \rbrace \rbrace$
 
-~~~lean
+- $( S : \mathsf{Set} \thinspace X )$
+
+- $( \mathsf{hS} : S . \mathsf{Finite} )$
+
+- $( \mathsf{hcl} : \forall s \in S , \mathsf{IsClosed} \thinspace ( \lbrace s \rbrace : \mathsf{Set} \thinspace X ) )$
+
+- $( x : X )$
+
+- $( \mathsf{hx} : x \notin S )$
+
+The conclusion is
+
+$$
+\exists V : X . \mathsf{Opens} , \mathsf{IsAffineOpen} \thinspace V \land x \in V \land \mathsf{Disjoint} \thinspace ( V : \mathsf{Set} \thinspace X ) \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
 theorem solution
-~~~
+    {X : Scheme.{u}}
+    (S : Set X)
+    (hS : S.Finite)
+    (hcl : ∀ s ∈ S, IsClosed ({s} : Set X))
+    (x : X)
+    (hx : x ∉ S) :
+    ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ Disjoint (V : Set X) S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dual"]
+    m1["TranslateSurjective"]
+    m2["Tensor"]
+    m3["TranslateTensorDual"]
+    m4["SymmetricTwist"]
+    m5["TensorPowerVanishing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicZero.Dual](Dual.lean) · [PicZero.TranslateSurjective](TranslateSurjective.lean) · [PicZero.Tensor](Tensor.lean) · [PicZero.TranslateTensorDual](TranslateTensorDual.lean) · [PicZero.SymmetricTwist](SymmetricTwist.lean) · [Polarisation.TensorPowerVanishing](../Polarisation/TensorPowerVanishing.lean)
 
 ## Files here
 
@@ -69,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Motives | 4 | [PicZero/TensorUnit](TensorUnit.lean) → [CanonicalLifts/PolarisationTypeSpecialisation](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/CanonicalLifts/PolarisationTypeSpecialisation.lean) |
 | Functoriality | 2 | [PicZero/IffMumfordBundleTrivial](IffMumfordBundleTrivial.lean) → [AbelianSchemes/Rigidity](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Rigidity.lean) |
 | RiemannForm | 2 | [PicZero/IffMumfordBundleTrivial](IffMumfordBundleTrivial.lean) → [RiemannForm/MultiplicationPullbackTranslationInvariant](../RiemannForm/MultiplicationPullbackTranslationInvariant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

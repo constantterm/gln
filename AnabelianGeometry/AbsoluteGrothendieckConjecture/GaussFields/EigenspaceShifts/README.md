@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Absolu
 
 [EigenspaceShifts/Statement](Statement.lean) → [TransportRankOne/PartStatements](../../TransportRankOne/PartStatements.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L11) at line 11
+## Statement of `shiftsEvalEigenspaces_one`
 
-~~~lean
-def evalEigenspace {CC N : Type*} [Field CC] [AddCommGroup N] [Module CC N] {d0 : ℕ}
-~~~
+In this directory, [EigenspaceShifts.Eigenspaces](Eigenspaces.lean#L32) gives the following theorem. Section variables and instances remain in scope.
 
-From [AbstractFormProof.lean](AbstractFormProof.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `shiftsEvalEigenspaces`.
 
-~~~lean
-theorem abstractEigenspaceShift_thm : abstractEigenspaceShift := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{na} \thinspace \mathsf{ev} \thinspace 1 \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shiftsEvalEigenspaces_one :
+    shiftsEvalEigenspaces na ev 1 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Eigenspaces"]
+    m2["AlgebraicLemmas"]
+    m3["AbstractFormProof"]
+    m4["PartStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[EigenspaceShifts.Statement](Statement.lean) · [EigenspaceShifts.Eigenspaces](Eigenspaces.lean) · [EigenspaceShifts.AlgebraicLemmas](AlgebraicLemmas.lean) · [EigenspaceShifts.AbstractFormProof](AbstractFormProof.lean) · [TransportRankOne.PartStatements](../../TransportRankOne/PartStatements.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TransportRankOne | 3 | [EigenspaceShifts/Statement](Statement.lean) → [TransportRankOne/PartStatements](../../TransportRankOne/PartStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

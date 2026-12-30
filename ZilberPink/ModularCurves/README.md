@@ -16,17 +16,49 @@ One exit from this directory is [JInvariant/Lemmas](JInvariant/Lemmas.lean), imp
 
 [JInvariant/Lemmas](JInvariant/Lemmas.lean) → [Reduction/Arcs](../Modular/Reduction/Arcs.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [JInvariant/Lemmas.lean](JInvariant/Lemmas.lean#L644) at line 644
+## Statement of `fn_germ`
 
-~~~lean
-theorem J5_holds : J5 := ⟨J5a_holds, J5b_holds, J5c_holds, J5d_holds⟩
-~~~
+In this subtree, [LocalBranches.Statements](LocalBranches/Statements.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JInvariant/Surjectivity.lean](JInvariant/Surjectivity.lean#L221) at line 221
+- $( f : O )$
 
-~~~lean
-theorem J2_holds : ZilberPinkModularCurves.P.J2 := JInvariantExpansion.j2
-~~~
+The conclusion is
+
+$$
+( ( \mathsf{fn} \thinspace f : \mathbb{C} \to \mathbb{C} ) : \mathsf{G0} ) = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_germ
+    (f : O) :
+    ((fn f : ℂ → ℂ) : G0) = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularCurves.Defs"]
+    m1["Statements"]
+    m2["AbelianVarieties.<br/>IsogenyEstimate.Defs"]
+    m3["IsogenyEstimate.<br/>IsogenyEstimate.Defs"]
+    m4["Germs"]
+    m5["Surjectivity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ModularCurves.Defs](Defs.lean) · [LocalBranches.Statements](LocalBranches/Statements.lean) · [IsogenyEstimate.Defs](../../AbelianVarieties/IsogenyEstimate/Defs.lean) · [IsogenyEstimate.Defs](../../AbelianVarieties/IsogenyEstimate/IsogenyEstimate/Defs.lean) · [LocalBranches.Germs](LocalBranches/Germs.lean) · [JInvariant.Surjectivity](JInvariant/Surjectivity.lean)
 
 ## Subdirectories
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularEffective | 6 | [GeneralField/CoreImplication](GeneralField/CoreImplication.lean) → [Complexity/DegreeBound](../ModularEffective/Complexity/DegreeBound.lean) |
 | ModularTori | 3 | [GaloisOrbits/ModularRelationTransport](GaloisOrbits/ModularRelationTransport.lean) → [ModularTori/ModularPolynomials](../ModularTori/ModularPolynomials.lean) |
 | EllipticPowers | 1 | [ModularCurves/Statement](Statement.lean) → [EllipticPowers/Statement](../EllipticPowers/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

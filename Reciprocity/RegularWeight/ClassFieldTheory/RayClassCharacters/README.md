@@ -16,17 +16,49 @@ One exit from this directory is [Statements](Statements.lean), imported by [Galo
 
 [RayClassCharacters/Statements](Statements.lean) → [TorsionLimits/LocalKummerFiniteness](../../GaloisRepresentations/TorsionLimits/LocalKummerFiniteness.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L334) at line 334
+## Statement of `mk_eq`
 
-~~~lean
-theorem iwahoriHeckeIdentityData_of_identity (h : T.IwahoriHeckeIdentity) (L : Fld) [NumberField L] (v : Pl L) (N : ℕ) :
-~~~
+In this directory, [RayClassCharacters.RayRelation](RayRelation.lean#L525) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalElements.lean](PrincipalElements.lean#L521) at line 521
+- $\lbrace y \thinspace w : ( \mathsf{lev} \thinspace L \thinspace v \thinspace N ) . \mathsf{hecke} \rbrace$
 
-~~~lean
-theorem dense (hC : GaloisRepresentationStatements.ChebotarevSplitPlaces₂) : GaloisRepresentationStatements.Dense := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace y = \mathsf{mk} \thinspace w \leftrightarrow ( y : \mathsf{MonoidAlgebra} \thinspace \mathbb{Q} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace v ) ) - w \in ( \mathsf{lev} \thinspace L \thinspace v \thinspace N ) . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq
+    {y w : (lev L v N).hecke} :
+    mk y = mk w ↔ (y : MonoidAlgebra ℚ (GLv (Fin N) v)) - w ∈ (lev L v N).ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["RayRelation"]
+    m2["SphericalAtGoodPlaces"]
+    m3["EigenvalueMultisets"]
+    m4["ScalarMatrices"]
+    m5["FrobeniusSequences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RayClassCharacters.Statements](Statements.lean) · [RayClassCharacters.RayRelation](RayRelation.lean) · [CongruenceInterpolation.SphericalAtGoodPlaces](../../../../Functoriality/SmallRank/HeckeAlgebras/CongruenceInterpolation/SphericalAtGoodPlaces.lean) · [TorsionLimits.EigenvalueMultisets](../../GaloisRepresentations/TorsionLimits/EigenvalueMultisets.lean) · [RayClassCharacters.ScalarMatrices](ScalarMatrices.lean) · [TorsionLimits.FrobeniusSequences](../../GaloisRepresentations/TorsionLimits/FrobeniusSequences.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 13 | [RayClassCharacters/Statements](Statements.lean) → [InducedModules/LevelChangedAtSplitPlaces](../../HeckeAlgebras/InducedModules/LevelChangedAtSplitPlaces.lean) |
 | Families | 10 | [RayClassCharacters/DeepLevel](DeepLevel.lean) → [UnitTorsion/DiagonalTorusAction](../../Families/UnitTorsion/DiagonalTorusAction.lean) |
 | Assembly | 6 | [RayClassCharacters/DeepLevel](DeepLevel.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

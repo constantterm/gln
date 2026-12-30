@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [IndexDividesRank/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L57) at line 57
+## Statement of `scaledEvaluationHom_mem_closedFunctionRing`
 
-~~~lean
-theorem ranksWithAlgebraicConstants_of_hilbertFunction (bf : BoundedFunctionRingProperties) (hf : RankEqHilbertFunctionDifference) : RanksWithAlgebraicConstants := by
-~~~
+In this directory, [IndexDividesRank.RestrictionKernel](RestrictionKernel.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedBasis.lean](AdaptedBasis.lean#L50) at line 50
+- $( z )$
 
-~~~lean
-theorem exists_characterBasis_adapted_to_map {x' : I' → W} {χ' : W →* MvPowerSeries I' ℤ_[p]} (u' : IsUniversalCharacterBasis x' χ') (k : V →* W) (c : Continuous k) {e : ℕ} (h : ∀ w, w ^ p ^ e ∈ k.range) :
-~~~
+Here $\mathbf{N1}$ denotes `scaledEvaluationHom`, $\mathbf{N2}$ denotes `closedFunctionRing`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \thinspace V \thinspace z \in \mathbf{N2} \thinspace A \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem scaledEvaluationHom_mem_closedFunctionRing
+    (z) :
+    scaledEvaluationHom A V z ∈ closedFunctionRing A V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteMapPoints"]
+    m1["RestrictionKernel"]
+    m2["ValueSpan"]
+    m3["Induction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniversalCharacter.FiniteMapPoints](../../UniversalCharacter/FiniteMapPoints.lean) · [IndexDividesRank.RestrictionKernel](RestrictionKernel.lean) · [UniversalCharacter.ValueSpan](../../UniversalCharacter/ValueSpan.lean) · [IndexDividesRank.Induction](Induction.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 1 | [IndexDividesRank/Main](Main.lean) → [InfiniteGeometricImage/FixedPoints](../../../InfiniteGeometricImage/FixedPoints.lean) |
 | Main.lean | 1 | [IndexDividesRank/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
 | TriangularCocycles | 1 | [IndexDividesRank/Main](Main.lean) → [TriangularCocycles/Main](../../TriangularCocycles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

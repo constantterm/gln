@@ -16,17 +16,47 @@ One exit from this directory is [Results](Results.lean), imported by [Quaternion
 
 [TheoremOfTheSquare/Results](Results.lean) → [WeilGroup/Main](../WeilGroup/Main.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `side_C`
 
-~~~lean
-theorem PreDisc.Plain.square {Δ : Disc S} (h : Δ.Plain) : ∀ n : ℕ, ∃ C : ℝ, ∀ s₀ : ℝ, ∃ n₀ : ℕ, ∀ H A J W : Subgroup D, IsOpen (H : Set D) → H ≤ A →
-~~~
+In this subtree, [PowerSeries.Parallelogram](PowerSeries/Parallelogram.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( e \thinspace a )$
 
-~~~lean
-structure SquareData (R : ℝ → Subgroup D) (n n₀ : ℕ) (s₀ : ℝ) (H A J : Subgroup D) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{side} \thinspace T \thinspace e \thinspace ( C \thinspace a ) = \mathsf{val} \thinspace T \thinspace e . \mathsf{snd} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_C
+    (e a) :
+    side T e (C a) = val T e.snd a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularSequence"]
+    m1["Parallelogram"]
+    m2["GreenMeasure.Theorems"]
+    m3["Kernel.Theorems"]
+    m4["Monic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PowerSeries.RegularSequence](PowerSeries/RegularSequence.lean) · [PowerSeries.Parallelogram](PowerSeries/Parallelogram.lean) · [GreenMeasure.Theorems](../Disc/GreenMeasure/Theorems.lean) · [Kernel.Theorems](../Disc/Kernel/Theorems.lean) · [PowerSeries.Monic](PowerSeries/Monic.lean)
 
 ## Subdirectories
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | WeilGroup | 1 | [TheoremOfTheSquare/Results](Results.lean) → [WeilGroup/Main](../WeilGroup/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [HeightOnProducts](HeightOnProducts.lean), impor
 
 [FunctionFieldHeight/HeightOnProducts](HeightOnProducts.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeightOnProducts.lean](HeightOnProducts.lean#L21) at line 21
+## Statement of `mem_range_algebraMap_of_isAlgebraic_of_isAlgClosed₃`
 
-~~~lean
-theorem heightAdditiveOnProducts_of (hC0 : C0) (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hSp0 : RingHomExtendsToSpecialization) (hDv : Dv)
-~~~
+In this directory, [FunctionFieldHeight.FieldOfDefinition](FieldOfDefinition.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace k \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ht_of (hC0 : C0) (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hSp0 : RingHomExtendsToSpecialization) (hDv : Dv)
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace k \thinspace \Omega ]$
+
+- $[ \mathsf{IsAlgClosed} \thinspace k ]$
+
+The conclusion is
+
+$$
+\forall a : \Omega , \mathsf{IsAlgebraic} \thinspace k \thinspace a \to a \in \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace \Omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_algebraMap_of_isAlgebraic_of_isAlgClosed₃
+    {k Ω : Type}
+    [Field k]
+    [Field Ω]
+    [Algebra k Ω]
+    [IsAlgClosed k] :
+    ∀ a : Ω, IsAlgebraic k a → a ∈ Set.range (algebraMap k Ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["FieldOfDefinition"]
+    m2["BezoutCount"]
+    m3["AutomorphismDegree"]
+    m4["HeightZero"]
+    m5["Divisibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFieldHeight.Statements](Statements.lean) · [FunctionFieldHeight.FieldOfDefinition](FieldOfDefinition.lean) · [FunctionFields.BezoutCount](../FunctionFields/BezoutCount.lean) · [FunctionFields.AutomorphismDegree](../FunctionFields/AutomorphismDegree.lean) · [FunctionFieldHeight.HeightZero](HeightZero.lean) · [FunctionFieldHeight.Divisibility](Divisibility.lean)
 
 ## Files here
 
@@ -75,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 4 | [FunctionFieldHeight/HeightOnProducts](HeightOnProducts.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | AbelianVarieties | 3 | [FunctionFieldHeight/Divisibility](Divisibility.lean) → [QuotientPigeonhole/GaloisFixedShift](../../AbelianVarieties/QuotientPigeonhole/GaloisFixedShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

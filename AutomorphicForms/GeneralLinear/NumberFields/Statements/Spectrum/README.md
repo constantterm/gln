@@ -16,17 +16,47 @@ One exit from this directory is [CuspidalSpectrum](CuspidalSpectrum.lean), impor
 
 [Spectrum/CuspidalSpectrum](CuspidalSpectrum.lean) → [Complements/Theorem](../Complements/Theorem.lean) → [Newforms/Main](../../../../../Results/Clauses/AutomorphicForms/Newforms/Main.lean) → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspidalSpectrum.lean](CuspidalSpectrum.lean#L56) at line 56
+## Statement of `sys_iff`
 
-~~~lean
-theorem onGood [Footing] (K : Type) [Field K] [NumberField K] (g : Good K) : OnGood Good K :=
-~~~
+In this directory, [Spectrum.LeastEigenvalue](LeastEigenvalue.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeastEigenvalue.lean](LeastEigenvalue.lean#L164) at line 164
+- $\lbrace m \thinspace l \thinspace x \rbrace$
 
-~~~lean
-theorem free [Footing] : Free := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSystem} \thinspace m \thinspace l \thinspace x \leftrightarrow \mathsf{Least} . \mathsf{IsSystem} \thinspace m \thinspace l \thinspace ( \mathsf{old} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sys_iff
+    {m l x} :
+    IsSystem m l x ↔ Least.IsSystem m l (old x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinTypeForms"]
+    m1["LeastEigenvalue"]
+    m2["Footing"]
+    m3["NewformCorrespondence"]
+    m4["Theorem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spectrum.ArtinTypeForms](ArtinTypeForms.lean) · [Spectrum.LeastEigenvalue](LeastEigenvalue.lean) · [Parts.Footing](../../Parts/Footing.lean) · [ClassicalForms.NewformCorrespondence](../ClassicalForms/NewformCorrespondence.lean) · [Complements.Theorem](../Complements/Theorem.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Complements | 4 | [Spectrum/CuspidalSpectrum](CuspidalSpectrum.lean) → [Complements/Theorem](../Complements/Theorem.lean) |
 | Results | 4 | [Spectrum/CuspidalSpectrum](CuspidalSpectrum.lean) → [ClassicalForms/LieTotalLaplacian](../../../../../Results/AllFields/ClassicalForms/LieTotalLaplacian.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

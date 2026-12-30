@@ -16,17 +16,49 @@ One exit from this directory is [ExchangeOfIntegrals](ExchangeOfIntegrals.lean),
 
 [WhittakerCutoff/ExchangeOfIntegrals](ExchangeOfIntegrals.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ExchangeOfIntegrals.lean](ExchangeOfIntegrals.lean#L15) at line 15
+## Statement of `bn_wl_mul`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.St_P3 → ArchimedeanWhittakerIntegrals.St_dec → ArchimedeanModels.FunctionalCoefficientsSmooth → A…
-~~~
+In a related module on the import path, [GaugeFunctions.DualApproximation](../../../ArchimedeanConverse/GaugeFunctions/DualApproximation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelConstruction.lean](KernelConstruction.lean#L68) at line 68
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{R} )$
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.St_hg → ArchimedeanRankinSelberg.ExistsUnitaryProbabilityMeasure → ArchimedeanParameters.CutoffKe…
-~~~
+The conclusion is
+
+$$
+\mathsf{bn} \thinspace ( \mathsf{wl} \thinspace n \cdot x ) = \mathsf{bn} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bn_wl_mul
+    (x : GL (Fin n) ℝ) :
+    bn (wl n * x) = bn x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormLeftMultiplication"]
+    m1["DualApproximation"]
+    m2["GroupIntegralHolomorphic"]
+    m3["IwasawaDecomposition"]
+    m4["GeneralLinearGroup"]
+    m5["ReductionToGL1"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[WhittakerCutoff.NormLeftMultiplication](NormLeftMultiplication.lean) · [GaugeFunctions.DualApproximation](../../../ArchimedeanConverse/GaugeFunctions/DualApproximation.lean) · [WhittakerCutoff.GroupIntegralHolomorphic](GroupIntegralHolomorphic.lean) · [ArchimedeanRankinSelberg.IwasawaDecomposition](../../../../ArchimedeanRankinSelberg/IwasawaDecomposition.lean) · [HaarMeasure.GeneralLinearGroup](../../../ArchimedeanWhittakerIntegrals/HaarMeasure/GeneralLinearGroup.lean) · [WhittakerCutoff.ReductionToGL1](ReductionToGL1.lean)
 
 ## Files here
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanRankinSelberg | 3 | [WhittakerCutoff/AnalyticContinuation](AnalyticContinuation.lean) → [WeakFunctionalEquation/LeftHolomorphy](../../../ArchimedeanRankinSelberg/WeakFunctionalEquation/LeftHolomorphy.lean) |
 | EveryPlace | 3 | [WhittakerCutoff/ExchangeOfIntegrals](ExchangeOfIntegrals.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
 | LFunctions | 3 | [WhittakerCutoff/EntireIntegrals](EntireIntegrals.lean) → [ArchimedeanGodementJacquet/KernelPart01](../../LFunctions/ArchimedeanGodementJacquet/KernelPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

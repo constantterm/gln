@@ -16,17 +16,52 @@ One exit from this directory is [KodairaSpencerVanishing](KodairaSpencerVanishin
 
 [TameCoverForms/KodairaSpencerVanishing](KodairaSpencerVanishing.lean) → [CoverEigenforms/Main](../CoverEigenforms/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KodairaSpencerVanishing.lean](KodairaSpencerVanishing.lean#L22) at line 22
+## Statement of `genericPlaceOverFrobeniusTwist_of`
 
-~~~lean
-theorem covZ2_of_kd1_kd2_ksE_mp0 (hKd1 : CoverDifferentialsSecondProperty) (hKd2 : CoverDifferentialsThirdProperty) (hKsE : KsE) (hMp0 : FunctionFieldMapProperties) : TameCoverKodairaSpencerZeroEach := by
-~~~
+In this directory, [TameCoverForms.GenericPointTwist](GenericPointTwist.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPointTwist.lean](GenericPointTwist.lean#L20) at line 20
+- $( \mathsf{hTwP} : \mathsf{TwP} )$
 
-~~~lean
-theorem genericPlaceOverFrobeniusTwist_of (hTwP : TwP) (hMp0 : FunctionFieldMapProperties) : GenericPlaceOverFrobeniusTwist := by
-~~~
+- $( \mathsf{hMp0} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `FunctionFieldMapProperties`, $\mathbf{N2}$ denotes `GenericPlaceOverFrobeniusTwist`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem genericPlaceOverFrobeniusTwist_of
+    (hTwP : TwP)
+    (hMp0 : FunctionFieldMapProperties) :
+    GenericPlaceOverFrobeniusTwist
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GenericPointTwist"]
+    m2["UniversalDomain.Main"]
+    m3["Part01"]
+    m4["CoverEigenforms.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TameCoverForms.Statement](Statement.lean) · [TameCoverForms.GenericPointTwist](GenericPointTwist.lean) · [UniversalDomain.Main](../../FieldTheory/UniversalDomain/Main.lean) · [ThetaPullback.Part01](../../AbelianVarieties/ThetaPullback/Part01.lean) · [CoverEigenforms.Main](../CoverEigenforms/Main.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoverEigenforms | 4 | [TameCoverForms/GenericPointTwist](GenericPointTwist.lean) → [CoverEigenforms/Main](../CoverEigenforms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

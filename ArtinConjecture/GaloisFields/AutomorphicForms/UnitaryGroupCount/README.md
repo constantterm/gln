@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnitaryGroupCount/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `mem_padicFormsSubmodule`
 
-~~~lean
-theorem ArtinGalois.DC.n_dc2_holds : ArtinGalois.DC.DefiniteCountOfAbstractCount := by
-~~~
+In this directory, [UnitaryGroupCount.IntegralEigenvalues](IntegralEigenvalues.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DecompositionAndSpan.lean](DecompositionAndSpan.lean#L36) at line 36
+- $( f : G \to \kappa \to \mathsf{Ql} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.DC.spanC_holds : ArtinGalois.DC.TypedFormsSpannedByConstituents := by
-~~~
+Here $\mathbf{N1}$ denotes `PadicFormsOfLevel`.
+
+The conclusion is
+
+$$
+f \in \mathsf{PFs} \thinspace j \thinspace \Delta \thinspace U^{\prime} \thinspace \tau \thinspace V \thinspace \chi \leftrightarrow f \in \mathbf{N1} \thinspace j \thinspace \Delta \thinspace U^{\prime} \thinspace \tau \thinspace V \thinspace \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_padicFormsSubmodule
+    (f : G → κ → Ql p) :
+    f ∈ PFs j Δ U' τ V χ ↔ f ∈ PadicFormsOfLevel j Δ U' τ V χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PadicForms"]
+    m1["IntegralEigenvalues"]
+    m2["RightEquivariance"]
+    m3["TransportDefs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UnitaryGroupCount.PadicForms](PadicForms.lean) · [UnitaryGroupCount.IntegralEigenvalues](IntegralEigenvalues.lean) · [UnitaryGroupCount.RightEquivariance](RightEquivariance.lean) · [Count.TransportDefs](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/TransportDefs.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 10 | [UnitaryGroupCount/PadicCount](PadicCount.lean) → [Count/IndexBoundAssembly](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Count/IndexBoundAssembly.lean) |
 | SolubleLayers | 2 | [UnitaryGroupCount/DecompositionAndSpan](DecompositionAndSpan.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Inte
 
 [BoxFunction/Main](Main.lean) → [Integers/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L62) at line 62
+## Statement of `K_eq`
 
-~~~lean
-theorem boxIntegral_eq [GraphBoxes R.curve] [GraphBoxes R.base] (ψ φ' φ : Flow.line → ℝ) (h : IsProfile ψ) (p' : IsProfile φ') (p : IsProfile φ) :
-~~~
+In this directory, [BoxFunction.Main](Main.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L6) at line 6
+- $\lbrace \varphi \rbrace$
 
-~~~lean
-class SameBoxes : Prop where
-~~~
+- $( p : \mathsf{IsProfile} \thinspace \varphi )$
+
+- $( k )$
+
+The conclusion is
+
+$$
+R . \mathsf{curve} . K \thinspace k \thinspace ( \varphi \thinspace \circ Z . \mathsf{toLine} ) = R . \mathsf{base} . K \thinspace k \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem K_eq
+    {φ}
+    (p : IsProfile φ)
+    (k) :
+    R.curve.K k (φ ∘ Z.toLine) = R.base.K k φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BoxFunction.Main"]
+    m2["Integral"]
+    m3["PurePlaces"]
+    m4["Integers.Main"]
+    m5["Curve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoxFunction.Defs](Defs.lean) · [BoxFunction.Main](Main.lean) · [BoxFunction.Integral](Integral.lean) · [BoxFunction.PurePlaces](PurePlaces.lean) · [Integers.Main](../Main.lean) · [NormalClosure.Curve](../../../RankTwo/Square/NormalClosure/Curve.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [BoxFunction/Main](Main.lean) → [Integers/Main](../Main.lean) |
 | RankTwo | 1 | [BoxFunction/Main](Main.lean) → [NormalClosure/Curve](../../../RankTwo/Square/NormalClosure/Curve.lean) |
 | Theorems.lean | 1 | [BoxFunction/Defs](Defs.lean) → [Integers/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

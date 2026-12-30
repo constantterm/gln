@@ -16,17 +16,47 @@ One exit from this directory is [ProjectivityCriteria](ProjectivityCriteria.lean
 
 [Points/ProjectivityCriteria](ProjectivityCriteria.lean) → [Variety/Constructions](../Constructions.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProjectivityCriteria.lean](ProjectivityCriteria.lean#L136) at line 136
+## Statement of `Point.forall_stalk`
 
-~~~lean
-theorem projective [Finite ι] [X.Projective] [f.Linear] : Y.Projective := by
-~~~
+In this directory, [Points.LocalExactness](LocalExactness.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeDegrees.lean](LargeDegrees.lean#L184) at line 184
+- $\lbrace p : x . \mathsf{Stalk} \thinspace M \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem Ample.polarises (hh : X.Ample h) (t : X.torsion X.A ≤ X.irr.radical) : X.Polarises h := by
-~~~
+The conclusion is
+
+$$
+( \forall m , p \thinspace m ) \leftrightarrow \forall m \thinspace s , p \thinspace ( . \mathsf{mk} \thinspace m \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Point.forall_stalk
+    {p : x.Stalk M → Prop} :
+    (∀ m, p m) ↔ ∀ m s, p (.mk m s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Support"]
+    m1["LocalExactness"]
+    m2["AssociatedPoints"]
+    m3["LocalExactnessForms"]
+    m4["TensorExactness"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Points.Support](Support.lean) · [Points.LocalExactness](LocalExactness.lean) · [Points.AssociatedPoints](AssociatedPoints.lean) · [Points.LocalExactnessForms](LocalExactnessForms.lean) · [Points.TensorExactness](TensorExactness.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Laminations | 11 | [Points/LocalExactnessForms](LocalExactnessForms.lean) → [Operators/Resolutions](../../Laminations/Operators/Resolutions.lean) |
 | ArthurParameters | 8 | [Points/LargeDegrees](LargeDegrees.lean) → [Lefschetz/Veronese](../../../ArthurParameters/ShtukaModuli/Lefschetz/Veronese.lean) |
 | FormalSchemes | 7 | [Points/ProjectivityCriteria](ProjectivityCriteria.lean) → [ProjectiveModel/SectionRing](../../FormalSchemes/ProjectiveModel/SectionRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

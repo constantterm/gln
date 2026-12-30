@@ -16,17 +16,49 @@ One exit from this directory is [Factor](Factor.lean), imported by [Foundations/
 
 [Curve/Factor](Factor.lean) → [CurveSquare/Main](../Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Factor.lean](Factor.lean#L156) at line 156
+## Statement of `exists_thin`
 
-~~~lean
-theorem Factor.copy_spec (F : Factor c.square) (g) : F.Copy (F.copy g) g :=
-~~~
+In this directory, [Curve.DistantTranslates](DistantTranslates.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RegularSections.lean](RegularSections.lean#L165) at line 165
+- $( p : 0 \lt \delta )$
 
-~~~lean
-theorem perm_Γ {g : Equiv.Perm Site} (h : ∀ s ∈ f.sites, g s = s) (A) : perm g (f.Γ A) = f.Γ (perm g A) := by
-~~~
+The conclusion is
+
+$$
+\exists \alpha : Z \to \mathbb{R} , \mathsf{Thin} \thinspace \delta \thinspace 1 \thinspace \alpha \land 0 \lt \mathsf{mass} \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_thin
+    (p : 0 < δ) :
+    ∃ α : Z → ℝ, Thin δ 1 α ∧ 0 < mass α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceDrift"]
+    m1["DistantTranslates"]
+    m2["Profile"]
+    m3["ImposingZeros"]
+    m4["Square"]
+    m5["Flatness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Graphs.SubspaceDrift](../../Graphs/SubspaceDrift.lean) · [Curve.DistantTranslates](DistantTranslates.lean) · [CurveSquare.Profile](../Profile.lean) · [Smoothing.ImposingZeros](../Smoothing/ImposingZeros.lean) · [Curve.Square](Square.lean) · [Points.Flatness](../../../SteinbergRankThree/ConstantExtension/Points/Flatness.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Curve/Factor](Factor.lean) → [CurveSquare/Main](../Main.lean) |
 | Motives | 1 | [Curve/RegularSections](RegularSections.lean) → [Crossings/Excess](../../Motives/Crossings/Excess.lean) |
 | SteinbergForms | 1 | [Curve/DistantTranslates](DistantTranslates.lean) → [Curve/Frames](../../../SteinbergForms/Descent/Transport/Curve/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

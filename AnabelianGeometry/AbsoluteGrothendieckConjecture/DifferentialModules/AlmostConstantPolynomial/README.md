@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [AlmostConstantPolynomial/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `con_top_a`
 
-~~~lean
-theorem con_main (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [AlmostConstantPolynomial.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantDegree.lean](ConstantDegree.lean#L61) at line 61
+- $( z : \mathsf{Ix} \thinspace m )$
 
-~~~lean
-theorem norm_shifted_coeff_le_mul_pow (C : discScaleHypotheses μ0 r Γ x l lam e)
-~~~
+- $( i : \mathsf{Fin} \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `con_top`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace z \thinspace i ) . a \thinspace i = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem con_top_a
+    (z : Ix m)
+    (i : Fin m) :
+    (con_top z i).a i = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Basic"]
+    m2["Edge"]
+    m3["ConstantDegree"]
+    m4["LinearIndependence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DifferentialModules.Statement](../Statement.lean) · [AlmostConstantPolynomial.Basic](Basic.lean) · [AlmostConstantPolynomial.Edge](Edge.lean) · [AlmostConstantPolynomial.ConstantDegree](ConstantDegree.lean) · [GrowthDecomposition.LinearIndependence](../GrowthDecomposition/LinearIndependence.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ActionsAlongEdges | 1 | [AlmostConstantPolynomial/ConstantDegree](ConstantDegree.lean) → [ActionsAlongEdges/Main](../ActionsAlongEdges/Main.lean) |
 | PointFamily.lean | 1 | [AlmostConstantPolynomial/Main](Main.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

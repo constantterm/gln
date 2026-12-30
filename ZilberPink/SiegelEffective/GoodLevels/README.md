@@ -16,17 +16,48 @@ One exit from this directory is [LevelMultiples](LevelMultiples.lean), imported 
 
 [GoodLevels/LevelMultiples](LevelMultiples.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LevelMultiples.lean](LevelMultiples.lean#L39) at line 39
+## Statement of `eqn_le`
 
-~~~lean
-theorem good_of (l1 : L1) (l2 : L2) (j2 : AxSchanuelOnArc.J2) (a1d : AxSchanuelOnArc.A1d) (t3 : AxSchanuelOnArc.T3) (conn : AxSchanuelOnArc.ThetaConnectionExists) (asu : AxSchanuelOnArc.AxSchanuelUnifor…
-~~~
+In this directory, [GoodLevels.LevelBounds](LevelBounds.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelBounds.lean](LevelBounds.lean#L152) at line 152
+- $( \mathsf{hR} : \mathsf{Big} \thinspace R )$
 
-~~~lean
-theorem low_le (hR : Big R) (hg : g ≤ R) (hM : M ≤ R) : powerTower 3 (g + 8) ≤ E 1 R ∧ M ^ (2 * g) ≤ E 1 R := by
-~~~
+- $( \mathsf{hg} : g \le R )$
+
+The conclusion is
+
+$$
+\mathsf{siegelLevel} \thinspace g \le E \thinspace 1 \thinspace R \land \mathsf{equationBound} \thinspace g \thinspace ( \mathsf{siegelLevel} \thinspace g ) \le E \thinspace 1 \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqn_le
+    (hR : Big R)
+    (hg : g ≤ R) :
+    siegelLevel g ≤ E 1 R ∧ equationBound g (siegelLevel g) ≤ E 1 R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScaleArithmetic"]
+    m1["LevelBounds"]
+    m2["Main"]
+    m3["LevelMultiples"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SiegelEffective.ScaleArithmetic](../ScaleArithmetic.lean) · [GoodLevels.LevelBounds](LevelBounds.lean) · [ThetaHeightExplicit.Main](../../Siegel/ThetaHeightExplicit/Main.lean) · [GoodLevels.LevelMultiples](LevelMultiples.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EffectiveBound.lean | 1 | [GoodLevels/LevelMultiples](LevelMultiples.lean) → [SiegelEffective/EffectiveBound](../EffectiveBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

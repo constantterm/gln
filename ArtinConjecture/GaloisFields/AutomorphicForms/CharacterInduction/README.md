@@ -16,17 +16,53 @@ One exit from this directory is [RankOneForms](RankOneForms.lean), imported by [
 
 [CharacterInduction/RankOneForms](RankOneForms.lean) → [AbelianCharacters/DistinctCharacters](../../GaloisRepresentations/AbelianCharacters/DistinctCharacters.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankOneForms.lean](RankOneForms.lean#L71) at line 71
+## Statement of `near_iff`
 
-~~~lean
-theorem temperedAE_of_ae_ind_character (hk : HeckeCharacterRankOneForm) (hD : WeakTransferIffDataEq) (g : RamanujanSelberg.Form K) (hg : Sph g.φ) (hn : g.n = 1) (π : RamanujanSelberg.Form F) (hπ : Sph π.φ)
-~~~
+In this directory, [CharacterInduction.WeakLimitOfSums](WeakLimitOfSums.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L56) at line 56
+- $\lbrace f \thinspace g : \mathbf{N1} . \mathsf{Form} \thinspace F \rbrace$
 
-~~~lean
-theorem ArtinGalois.EN.nCharInd_holds : ArtinGalois.EN.NCharInd := by
-~~~
+- $( h : \mathsf{Near} \thinspace f \thinspace g )$
+
+- $( \pi : \mathbf{N1} . \mathsf{Form} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{Near} \thinspace \pi \thinspace f \leftrightarrow \mathsf{Near} \thinspace \pi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_iff
+    {f g : RamanujanSelberg.Form F}
+    (h : Near f g)
+    (π : RamanujanSelberg.Form F) :
+    Near π f ↔ Near π g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteNormData"]
+    m1["WeakLimitOfSums"]
+    m2["RankOneForms"]
+    m3["DistinctCharacters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CharacterInduction.FiniteNormData](FiniteNormData.lean) · [CharacterInduction.WeakLimitOfSums](WeakLimitOfSums.lean) · [CharacterInduction.RankOneForms](RankOneForms.lean) · [AbelianCharacters.DistinctCharacters](../../GaloisRepresentations/AbelianCharacters/DistinctCharacters.lean)
 
 ## Files here
 
@@ -61,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CharacterInduction/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | ClassFieldTheory | 1 | [CharacterInduction/RankOneForms](RankOneForms.lean) → [AuxiliaryCharacters/DegreeOnePlaces](../../ClassFieldTheory/AuxiliaryCharacters/DegreeOnePlaces.lean) |
 | ScalarProducts | 1 | [CharacterInduction/RankOneForms](RankOneForms.lean) → [ScalarProducts/Adjointness](../ScalarProducts/Adjointness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

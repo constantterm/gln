@@ -16,11 +16,52 @@ One exit from this directory is [LimitsOfZeros](LimitsOfZeros.lean), imported by
 
 [SimpleZeros/LimitsOfZeros](LimitsOfZeros.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LimitsOfZeros.lean](LimitsOfZeros.lean#L74) at line 74
+## Statement of `limitsOfZeros_holds_atEveryPrime`
 
-~~~lean
-theorem limitsOfZeros_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Lim_Cut_atEveryPrime p := by
-~~~
+In this directory, [SimpleZeros.LimitsOfZeros](LimitsOfZeros.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : \mathbb{N} )$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `UnramifiedTowerOpen`, $\mathbf{N3}$ denotes `Lim_Cut_atEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem limitsOfZeros_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    AbsoluteGrothendieck.UnramifiedTowerOpen.Lim_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.SimpleZeros.LimitsOfZeros"]
+    m2["FreeQuotientStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.SimpleZeros.LimitsOfZeros"]
+    m4["Openness"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [SimpleZeros.LimitsOfZeros](LimitsOfZeros.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [SimpleZeros.LimitsOfZeros](../../../../AbsoluteGrothendieckConjecture/UnramifiedTowers/SimpleZeros/LimitsOfZeros.lean) · [UnramifiedTowers.Openness](../Openness.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 1 | [SimpleZeros/LimitsOfZeros](LimitsOfZeros.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

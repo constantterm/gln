@@ -16,11 +16,44 @@ One exit from this directory is [QuaternionicMultiplicationTangentVectors](Quate
 
 [CerednikDrinfeld/QuaternionicMultiplicationTangentVectors](QuaternionicMultiplicationTangentVectors.lean) → [Torsion/JacobianDualNumberTorsionPoint](../Torsion/JacobianDualNumberTorsionPoint.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuaternionicMultiplicationTangentVectors.lean](QuaternionicMultiplicationTangentVectors.lean#L639) at line 639
+## Statement of `tangentZero_eq_basePoint`
 
-~~~lean
-theorem CerednikDrinfeld.QM.exists_injective_range_iff_isTangentVector
-~~~
+In this directory, [CerednikDrinfeld.QuaternionicMultiplicationTangentVectors](QuaternionicMultiplicationTangentVectors.lean#L369) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{tangentZero} \thinspace k = \mathsf{SquareZero} . \mathsf{basePoint} \thinspace k \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tangentZero_eq_basePoint :
+    tangentZero k = SquareZero.basePoint k k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["QuaternionicMultiplication<br/>TangentVectors"]
+    m2["FakeEllipticModuli"]
+    m3["SquareZeroDeformation"]
+    m4["JacobianDual<br/>NumberTorsionPoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CerednikDrinfeld.QuaternionicMultiplicationTangentVectors](QuaternionicMultiplicationTangentVectors.lean) · [CerednikDrinfeld.FakeEllipticModuli](../../../Definitions/CerednikDrinfeld/FakeEllipticModuli.lean) · [Deformations.SquareZeroDeformation](../../../Definitions/Deformations/SquareZeroDeformation.lean) · [Torsion.JacobianDualNumberTorsionPoint](../Torsion/JacobianDualNumberTorsionPoint.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Torsion | 1 | [CerednikDrinfeld/QuaternionicMultiplicationTangentVectors](QuaternionicMultiplicationTangentVectors.lean) → [Torsion/JacobianDualNumberTorsionPoint](../Torsion/JacobianDualNumberTorsionPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

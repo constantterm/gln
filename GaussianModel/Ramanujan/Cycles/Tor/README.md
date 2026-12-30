@@ -16,17 +16,52 @@ One exit from this directory is [Pullback](Pullback.lean), imported by [Degenera
 
 [Tor/Pullback](Pullback.lean) → [Stack/Pullback](../../../ArthurParameters/Degeneration/Stack/Pullback.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Pullback.lean](Pullback.lean#L143) at line 143
+## Statement of `toH_eq_zero`
 
-~~~lean
-theorem pull_of_eq_zero (h : V.IsCoherentSupportedIn (C.dom ρ c)) (n : ∀ y, f.pt y ∉ X.supp V) : f.pull (C.of ρ c V) = 0 :=
-~~~
+In this directory, [Tor.Defs](Defs.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L45) at line 45
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem toH_eq_zero {n : ℕ} {z : K.cycles n} : K.toH n z = 0 ↔ ∃ m, K.d n m = z :=
-~~~
+- $\lbrace z : K . \mathsf{cycles} \thinspace n \rbrace$
+
+The conclusion is
+
+$$
+K . \mathsf{toH} \thinspace n \thinspace z = 0 \leftrightarrow \exists m , K . d \thinspace n \thinspace m = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toH_eq_zero
+    {n : ℕ}
+    {z : K.cycles n} :
+    K.toH n z = 0 ↔ ∃ m, K.d n m = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Syzygy"]
+    m1["Tor.Defs"]
+    m2["FlatOn"]
+    m3["Pullback"]
+    m4["EulerCharacteristic"]
+    m5["Lifting.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Tor.Syzygy](Syzygy.lean) · [Tor.Defs](Defs.lean) · [Smooth.FlatOn](../../Variety/Smooth/FlatOn.lean) · [Points.Pullback](../../Variety/Points/Pullback.lean) · [Tor.EulerCharacteristic](EulerCharacteristic.lean) · [Lifting.Defs](../../Lifting/Defs.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GramIntersectionMatrix | 3 | [Tor/Acyclic](Acyclic.lean) → [Excess/FlatResolutions](../../GramIntersectionMatrix/Excess/FlatResolutions.lean) |
 | ArthurParameters | 2 | [Tor/Pullback](Pullback.lean) → [Stack/Pullback](../../../ArthurParameters/Degeneration/Stack/Pullback.lean) |
 | Pairing | 2 | [Tor/SubschemeProduct](SubschemeProduct.lean) → [OnFibre/Main](../../Pairing/OnFibre/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

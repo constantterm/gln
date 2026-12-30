@@ -16,17 +16,44 @@ One exit from this directory is [SubspaceTails](SubspaceTails.lean), imported by
 
 [Norm/SubspaceTails](SubspaceTails.lean) → [Slopes/HeightCompatibility](../../BaseChange/Slopes/HeightCompatibility.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SubspaceTails.lean](SubspaceTails.lean#L173) at line 173
+## Statement of `squaresLe_iff`
 
-~~~lean
-theorem skew_incl (r : k.Rich) (i : Sys.Incl k ε X Y) (x : X.Over k F) (y : Y.Over k F) (p : 0 ≤ u) (q : 0 ≤ v) :
-~~~
+In this directory, [Norm.RiemannSums](RiemannSums.lean#L110) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+The conclusion is
 
-~~~lean
-structure Spread (w : ℝ) : Prop where
-~~~
+$$
+\mathsf{SquaresLe} \thinspace f \thinspace q \leftrightarrow \mathsf{Above} \thinspace f \thinspace 0 \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem squaresLe_iff :
+    SquaresLe f q ↔ Above f 0 q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Family"]
+    m1["RiemannSums"]
+    m2["Defs"]
+    m3["SecondMoment"]
+    m4["SlopeBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Degree.Family](../../../MaassForms/Variety/Degree/Family.lean) · [Norm.RiemannSums](RiemannSums.lean) · [TameSystems.Defs](../Defs.lean) · [Norm.SecondMoment](SecondMoment.lean) · [Sheaf.SlopeBounds](../Sheaf/SlopeBounds.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BaseChange | 2 | [Norm/SubspaceTails](SubspaceTails.lean) → [Slopes/HeightCompatibility](../../BaseChange/Slopes/HeightCompatibility.lean) |
 | Perturbation | 2 | [Norm/Main](Main.lean) → [Perturbation/ClassSemicontinuity](../Perturbation/ClassSemicontinuity.lean) |
 | SteinbergRankThree | 2 | [Norm/Main](Main.lean) → [SectionDescent/Descent](../../../SteinbergRankThree/Descent/Tower/Construction/SectionDescent/Descent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

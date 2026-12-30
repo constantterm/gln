@@ -16,17 +16,49 @@ One exit from this directory is [Cofactors](Cofactors.lean), imported by [Genera
 
 [PoincareParseval/Cofactors](Cofactors.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cofactors.lean](Cofactors.lean#L42) at line 42
+## Statement of `mem_openLevelSubgroup_iff`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → PoincareParseval.St_cof := by
-~~~
+In this directory, [PoincareParseval.OpenSubgroupCharacter](OpenSubgroupCharacter.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cutoff.lean](Cutoff.lean#L10) at line 10
+- $( x : G \thinspace k \thinspace m )$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → PoincareParseval.St_cut := by
-~~~
+Here $\mathbf{N1}$ denotes `OpenLevelSubgroup`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace J_{0} \thinspace J_{1} \leftrightarrow \mathsf{gv} \thinspace u_{0} \thinspace x \in J_{0} \land \mathsf{gv} \thinspace u_{1} \thinspace x \in J_{1} \land \forall v \ne u_{0} , \mathsf{gv} \thinspace v \thinspace x \in \mathsf{KO} \thinspace v \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_openLevelSubgroup_iff
+    (x : G k m) :
+    x ∈ OpenLevelSubgroup J₀ J₁ ↔ gv u₀ x ∈ J₀ ∧ gv u₁ x ∈ J₁ ∧ ∀ v ≠ u₀, gv v x ∈ KO v m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["OpenSubgroupCharacter"]
+    m2["LocalEmbedding"]
+    m3["DeepIwahoriSubgroup"]
+    m4["TypeFunction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PoincareParseval.Statement](../../PoincareParseval/Statement.lean) · [PoincareParseval.OpenSubgroupCharacter](OpenSubgroupCharacter.lean) · [SupercuspidalType.LocalEmbedding](../ConverseTheoremPreliminaries/SupercuspidalType/LocalEmbedding.lean) · [InnerProducts.DeepIwahoriSubgroup](../IwahoriForms/InnerProducts/DeepIwahoriSubgroup.lean) · [PoincareParseval.TypeFunction](TypeFunction.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 15 | [PoincareParseval/Cofactors](Cofactors.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

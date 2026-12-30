@@ -16,17 +16,60 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [MovingMultiples/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `nInf_apply_inf`
 
-~~~lean
-theorem placeDivisorFourteenthStatement_of (hJc : PlaceDivisorTwelfthStatement) (hJ5 : J5) (hJ6 : J6) (hPv : PlaceDivisorSecondStatement) (hJ12 : JacobianTwelfthClause) (hAc : PlaceDivisorThirdStatement…
-~~~
+In this directory, [MovingMultiples.PoleAtInfinity](PoleAtInfinity.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericDeterminant.lean](GenericDeterminant.lean#L19) at line 19
+- $\lbrace K \thinspace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem genericValueMatrix_invertible (hGv : GenericValuesStatement) : GenericValueMatrixInvertible := by
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace \Omega ]$
+
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
+
+- $( N : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+C . \mathsf{nInf} \thinspace N \thinspace C . \mathsf{inf} = N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nInf_apply_inf
+    {K Ω : Type}
+    [Field K]
+    [Field Ω]
+    [Algebra K Ω]
+    (C : Cv K Ω)
+    (N : ℤ) :
+    C.nInf N C.inf = N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValueOfSum"]
+    m1["PoleAtInfinity"]
+    m2["GenericDeterminant"]
+    m3["DeterminantCriterion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MovingMultiples.ValueOfSum](ValueOfSum.lean) · [MovingMultiples.PoleAtInfinity](PoleAtInfinity.lean) · [MovingMultiples.GenericDeterminant](GenericDeterminant.lean) · [MovingMultiples.DeterminantCriterion](DeterminantCriterion.lean)
 
 ## Files here
 
@@ -71,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AbelianVarieties | 4 | [MovingMultiples/TranscendenceBound](TranscendenceBound.lean) → [MultiplicationDegree/GenericPoint](../../AbelianVarieties/MultiplicationDegree/GenericPoint.lean) |
 | Assembly | 2 | [MovingMultiples/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

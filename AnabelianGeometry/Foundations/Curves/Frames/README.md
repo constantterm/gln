@@ -16,17 +16,53 @@ One exit from this directory is [ChangeOfFrame](ChangeOfFrame.lean), imported by
 
 [Frames/ChangeOfFrame](ChangeOfFrame.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChangeOfFrame.lean](ChangeOfFrame.lean#L24) at line 24
+## Statement of `lt_swap_iff`
 
-~~~lean
-theorem curveWithFormFirstStatement_of (hJh : PlaceDivisorSeventhStatement) (hQb : Qb) (hUq : PlaceDivisorEighthStatement) : CurveWithFormFirstStatement := by
-~~~
+In this directory, [Frames.Signs](Signs.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisEquivariance.lean](GaloisEquivariance.lean#L11) at line 11
+- $( \Phi : C . \mathsf{Frm} )$
 
-~~~lean
-theorem frameGaloisEquivariance_of (hJh : PlaceDivisorSeventhStatement) (hQb : Qb) (hUq : PlaceDivisorEighthStatement) (hAc : PlaceDivisorThirdStatement) : J4 := by
-~~~
+$$
+\lbrace V \thinspace W : C . \mathsf{CurvePlace}_{2} \rbrace
+$$
+
+- $( h : W \ne V )$
+
+The conclusion is
+
+$$
+\Phi . \mathsf{lt} \thinspace V \thinspace W \leftrightarrow \neg \Phi . \mathsf{lt} \thinspace W \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_swap_iff
+    (Φ : C.Frm)
+    {V W : C.CurvePlace₂}
+    (h : W ≠ V) :
+    Φ.lt V W ↔ ¬ Φ.lt W V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlaceDivisors"]
+    m1["Signs"]
+    m2["ChangeOfFrame"]
+    m3["Pullback"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [Frames.Signs](Signs.lean) · [Frames.ChangeOfFrame](ChangeOfFrame.lean) · [Frames.Pullback](Pullback.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [Frames/ChangeOfFrame](ChangeOfFrame.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
 | ThetaQuasiPeriodicity | 2 | [Frames/UnitCoefficients](UnitCoefficients.lean) → [ThetaQuasiPeriodicity/ConstantRatio](../ThetaQuasiPeriodicity/ConstantRatio.lean) |
 | AbelianVarieties | 1 | [Frames/GaloisEquivariance](GaloisEquivariance.lean) → [InducedJacobianMap/DegreeInvariance](../../AbelianVarieties/InducedJacobianMap/DegreeInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

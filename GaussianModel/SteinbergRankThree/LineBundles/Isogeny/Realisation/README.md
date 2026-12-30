@@ -16,17 +16,49 @@ One exit from this directory is [ReadingsChargedBits](ReadingsChargedBits.lean),
 
 [Realisation/ReadingsChargedBits](ReadingsChargedBits.lean) → [Models/MatrixModel](../../../../LanglandsGroup/Models/MatrixModel.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReadingsChargedBits.lean](ReadingsChargedBits.lean#L8) at line 8
+## Statement of `matrixRank_nonpos_iff_eq_zero`
 
-~~~lean
-theorem hasCharges (L : Lin) [World L] [h : HasReadings L] : Theta.Marks.HasCharges L (∫ x, x ^ 4 ∂ProbabilityTheory.gaussianReal 0 1) := fun β _ site inj => by
-~~~
+In this directory, [Realisation.OperatorMatrixRank](OperatorMatrixRank.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConditioningEmbedding.lean](ConditioningEmbedding.lean#L122) at line 122
+- $\lbrace M : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace ( \mathsf{Op} \thinspace L ) \rbrace$
 
-~~~lean
-theorem hasReadings_of_carry [h : HasReadings L] (C : First.Carry L L') : HasReadings L' := hasReadings fun ℓ _ I _ _ => by
-~~~
+The conclusion is
+
+$$
+\mathsf{marking}_{2} \thinspace M \le 0 \leftrightarrow M = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem matrixRank_nonpos_iff_eq_zero
+    {M : Matrix α β (Op L)} :
+    marking₂ M ≤ 0 ↔ M = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["OperatorMatrixRank"]
+    m2["Completeness"]
+    m3["EigenvalueRanks"]
+    m4["ConditioningEmbedding"]
+    m5["CopiesAlongMaps"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperatorCorrespondence.Homomorphisms](../../../../Foundations/Laurent/OperatorCorrespondence/Homomorphisms.lean) · [Realisation.OperatorMatrixRank](OperatorMatrixRank.lean) · [Ultralimits.Completeness](../../../../Foundations/Ultralimits/Completeness.lean) · [Eigenvalues.EigenvalueRanks](../../../../RankTwo/SecondReduction/Eigenvalues/EigenvalueRanks.lean) · [Realisation.ConditioningEmbedding](ConditioningEmbedding.lean) · [Realisation.CopiesAlongMaps](CopiesAlongMaps.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeadingTerm | 2 | [Realisation/CopiesAlongMaps](CopiesAlongMaps.lean) → [LeadingTerm/Homogeneous](../LeadingTerm/Homogeneous.lean) |
 | Twist | 2 | [Realisation/CopiesAlongMaps](CopiesAlongMaps.lean) → [Twist/StandardIsogenyData](../Twist/StandardIsogenyData.lean) |
 | Main.lean | 1 | [Realisation/Main](Main.lean) → [Isogeny/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

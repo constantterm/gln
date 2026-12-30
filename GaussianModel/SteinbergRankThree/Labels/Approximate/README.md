@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [Approximate/Main](Main.lean) → [Labels/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `exists_element`
 
-~~~lean
-theorem eventually_label [τ : Transversal Γ H] (s : Finset Γ) (𝒵) (h : Separated P K Γ H) (w : IsWindow Z₀) (pos : 0 < n) :
-~~~
+In this directory, [Approximate.LeafField](LeafField.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Copies.lean](Copies.lean#L32) at line 32
+- $( Y : ( \mathsf{field} \thinspace P \thinspace K ) . \mathsf{lin} . \mathsf{Sub} \thinspace \kappa )$
 
-~~~lean
-theorem nearTame_move {ε} {c : P → K.Map Unit Unit} (h : NearTame n ε R S c) (l : g '' S ⊆ T) :
-~~~
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists A , \mathsf{IsSlow} \thinspace A \land \mathsf{dist} \thinspace ( \mathsf{element} \thinspace A ) \thinspace Y \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_element
+    (Y : (field P K).lin.Sub κ)
+    (p : 0 < ε) :
+    ∃ A, IsSlow A ∧ dist (element A) Y < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetAction"]
+    m1["LeafField"]
+    m2["Main"]
+    m3["Defs"]
+    m4["Operators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Approximate.JetAction](JetAction.lean) · [Approximate.LeafField](LeafField.lean) · [Formulas.Main](../Formulas/Main.lean) · [NormalBasis.Defs](../NormalBasis/Defs.lean) · [Approximate.Operators](Operators.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Approximate/Main](Main.lean) → [Labels/Main](../Main.lean) |
 | RescaledLimit | 1 | [Approximate/Defs](Defs.lean) → [RescaledLimit/OperatorLimits](../RescaledLimit/OperatorLimits.lean) |
 | TameFamilies | 1 | [Approximate/Defs](Defs.lean) → [TameFamilies/Basic](../TameFamilies/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

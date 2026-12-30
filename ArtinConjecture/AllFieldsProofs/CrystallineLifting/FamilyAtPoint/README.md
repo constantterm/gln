@@ -16,17 +16,73 @@ One exit from this directory is [Point](Point.lean), imported by [DeformationCom
 
 [FamilyAtPoint/Point](Point.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Point.lean](Point.lean#L63) at line 63
+## Statement of `isUnit_det`
 
-~~~lean
-theorem mL_at_point_eq_toL (hx : ∀ s : 𝒦.fixingSubgroup, ((T (PadicHodge.res j s.1)).map x).map (PadicHodge.OE E').val = pt ρ b s)
-~~~
+In this directory, [FamilyAtPoint.Point](Point.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RefinedPoint.lean](RefinedPoint.lean#L10) at line 10
+- $\lbrace E : \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem refined_of_isUnit_at_point {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {m g f : ℕ} {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {k : Fld}
-~~~
+- $\lbrace B : \mathsf{Dom} \thinspace E \rbrace$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace G : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $[ \mathbf{N1} \thinspace G ]$
+
+- $\lbrace \rho : G \to \mathsf{Mat} \thinspace n \thinspace B . R \rbrace$
+
+- $( h : \mathsf{IsLift} \thinspace \rho )$
+
+- $( s : G )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`.
+
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \rho \thinspace s ) . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_det
+    {E : PField p}
+    {B : Dom E}
+    {n : ℕ}
+    {G : Type}
+    [Group G]
+    [TopologicalSpace G]
+    {ρ : G → Mat n B.R}
+    (h : IsLift ρ)
+    (s : G) :
+    IsUnit (ρ s).det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RefinedPoint"]
+    m1["Point"]
+    m2["Statements"]
+    m3["TorsionLimits"]
+    m4["UniversalRing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FamilyAtPoint.RefinedPoint](RefinedPoint.lean) · [FamilyAtPoint.Point](Point.lean) · [Families.Statements](../../DeformationComponents/Families/Statements.lean) · [RefinedPoints.TorsionLimits](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/RefinedPoints/TorsionLimits.lean) · [Statements.UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean)
 
 ## Files here
 
@@ -53,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [FamilyAtPoint/Point](Point.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

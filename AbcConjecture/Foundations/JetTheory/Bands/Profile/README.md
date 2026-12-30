@@ -16,11 +16,48 @@ One exit from this directory is [Ceiling](Ceiling.lean), imported by [JetTheory/
 
 [Profile/Ceiling](Ceiling.lean) → [Bands/Profile](../Profile.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ceiling.lean](Ceiling.lean#L104) at line 104
+## Statement of `ceilAt_mem`
 
-~~~lean
-theorem two_mul_defectNeg_le : 2 * γ.omM.1 μ ≤ ((p : ℝ≥0) + 2) * γ.ceil.1 μ :=
-~~~
+In this directory, [Profile.Ceiling](Ceiling.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{ht} : 0 \lt t )$
+
+- $( h \mu : 0 \lt \mu )$
+
+The conclusion is
+
+$$
+t \le \mathsf{ceilAt} \thinspace p \thinspace t \thinspace \mu \land \mathsf{ceilAt} \thinspace p \thinspace t \thinspace \mu \lt p \cdot t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ceilAt_mem
+    (ht : 0 < t)
+    (hμ : 0 < μ) :
+    t ≤ ceilAt p t μ ∧ ceilAt p t μ < p * t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BandSystem"]
+    m1["Ceiling"]
+    m2["GeometricOrbitInterval"]
+    m3["Profile"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Bands.BandSystem](../BandSystem.lean) · [Profile.Ceiling](Ceiling.lean) · [Real.GeometricOrbitInterval](../../../Preliminaries/Real/GeometricOrbitInterval.lean) · [Bands.Profile](../Profile.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Profile.lean | 1 | [Profile/Ceiling](Ceiling.lean) → [Bands/Profile](../Profile.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

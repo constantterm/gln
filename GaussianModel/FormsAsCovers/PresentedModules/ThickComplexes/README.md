@@ -16,17 +16,45 @@ One exit from this directory is [ThicknessComparison](ThicknessComparison.lean),
 
 [ThickComplexes/ThicknessComparison](ThicknessComparison.lean) → [Model/ThickAlongDivisor](../../MainTheorem/Model/ThickAlongDivisor.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThicknessComparison.lean](ThicknessComparison.lean#L103) at line 103
+## Statement of `isThick_short`
 
-~~~lean
-theorem along_large {H} {X : ((large ℕ T).axes H).Mod R} (k : (ofLarge T H).IsThickComplex X) {γ : Space.under H} (p : 0 ≤ γ.1) :
-~~~
+In this directory, [ThickComplexes.Length](Length.lean#L145) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cuts.lean](Cuts.lean#L169) at line 169
+- $( e : \mathsf{Short} \thinspace X \thinspace Y \thinspace Z )$
 
-~~~lean
-theorem Narrow.IsThickComplex.cut (h : N.IsThickComplex Y) (k : IsUsual s σ) (t : IsExt X Y Z) (lo : σ.below (θ + π / 3) X) (hi : σ.above θ Z) :
-~~~
+The conclusion is
+
+$$
+N . \mathsf{IsThick} \thinspace Y \leftrightarrow N . \mathsf{IsThick} \thinspace X \land N . \mathsf{IsThick} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isThick_short
+    (e : Short X Y Z) :
+    N.IsThick Y ↔ N.IsThick X ∧ N.IsThick Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Length"]
+    m2["Complex"]
+    m3["ThickPart"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThickComplexes.Defs](Defs.lean) · [ThickComplexes.Length](Length.lean) · [ThickComplexes.Complex](Complex.lean) · [ThickComplexes.ThickPart](ThickPart.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 11 | [ThickComplexes/ThicknessComparison](ThicknessComparison.lean) → [Model/ThickAlongDivisor](../../MainTheorem/Model/ThickAlongDivisor.lean) |
 | FormsAtInfinity | 2 | [ThickComplexes/Cuts](Cuts.lean) → [FinitePlaces/StableClasses](../../FormsAtInfinity/CuspFormClass/FinitePlaces/StableClasses.lean) |
 | QuantitativeTransport | 2 | [ThickComplexes/Cuts](Cuts.lean) → [OrdinaryComplexes/MatrixSectionCone](../../QuantitativeTransport/OrdinaryComplexes/MatrixSectionCone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

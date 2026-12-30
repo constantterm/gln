@@ -16,17 +16,42 @@ One exit from this directory is [FinitePlace](FinitePlace.lean), imported by [Ge
 
 [LocalTestFunctions/FinitePlace](FinitePlace.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FinitePlace.lean](FinitePlace.lean#L87) at line 87
+## Statement of `T2_mul`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_base → GeneralLinearForms.ConverseTheoremPreliminaries.St_sim → GeneralLinearForms.GodementJacquet.AdicCompletionProperMeasure := by
-~~~
+In this directory, [LocalTestFunctions.PolynomialGaussianTranslates](PolynomialGaussianTranslates.lean#L53) gives the following theorem. Section variables and instances remain in scope.
 
-From [LocalFieldComplements.lean](LocalFieldComplements.lean#L76) at line 76
+The conclusion is
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_lcR → St_lc2 := fun _ hw hR =>
-~~~
+$$
+\forall f \in \mathsf{T2} \thinspace n , \forall g \in \mathsf{T2} \thinspace n , f \cdot g \in \mathsf{T2} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T2_mul :
+    ∀ f ∈ T2 n, ∀ g ∈ T2 n, f * g ∈ T2 n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianIntegrability"]
+    m1["Polynomial<br/>GaussianTranslates"]
+    m2["BlockIntegral"]
+    m3["RestrictionToOrthogonal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LocalTestFunctions.GaussianIntegrability](GaussianIntegrability.lean) · [LocalTestFunctions.PolynomialGaussianTranslates](PolynomialGaussianTranslates.lean) · [LocalTestFunctions.BlockIntegral](BlockIntegral.lean) · [RealPrincipalSeries.RestrictionToOrthogonal](../RealPrincipalSeries/RestrictionToOrthogonal.lean)
 
 ## Files here
 
@@ -72,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [LocalTestFunctions/UniformlyLocallyConstant](UniformlyLocallyConstant.lean) → [FourierTransform/CharactersOnBalls](../../LocalZetaFunction/FourierTransform/CharactersOnBalls.lean) |
 | LocalEmbeddings | 1 | [LocalTestFunctions/UniformlyLocallyConstant](UniformlyLocallyConstant.lean) → [LocalEmbeddings/FinitePlace](../LocalEmbeddings/FinitePlace.lean) |
 | RealPrincipalSeries | 1 | [LocalTestFunctions/PolynomialGaussianTranslates](PolynomialGaussianTranslates.lean) → [RealPrincipalSeries/RestrictionToOrthogonal](../RealPrincipalSeries/RestrictionToOrthogonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

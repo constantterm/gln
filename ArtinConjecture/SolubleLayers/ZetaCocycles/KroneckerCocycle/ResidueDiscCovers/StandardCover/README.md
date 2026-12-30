@@ -16,17 +16,47 @@ One exit from this directory is [MeasureOfForm](MeasureOfForm.lean), imported by
 
 [StandardCover/MeasureOfForm](MeasureOfForm.lean) → [ResidueDiscCovers/StandardCover](../StandardCover.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MeasureOfForm.lean](MeasureOfForm.lean#L52) at line 52
+## Statement of `fits`
 
-~~~lean
-theorem exists_dist (X : CMTypeData k p) {l : J → Leg k X.ι} (h : Lists (fun j => (l j).toFld) X.conn) (ε : Fin (dim k n) ≃ Σ a : n × J, Fin (l a.2).d)
-~~~
+In this directory, [StandardCover.MixedPlaces](MixedPlaces.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MixedPlaces.lean](MixedPlaces.lean#L112) at line 112
+- $( \mathsf{cs} \thinspace u \thinspace r \thinspace s )$
 
-~~~lean
-theorem exists_mixed {X : CMTypeData k p} (T : FlipDat X B f) (L : P.Cover B f κ) (z : P.Roots p) :
-~~~
+The conclusion is
+
+$$
+T . \tau \thinspace u \thinspace s \in ( T . \mathsf{cm} \thinspace \mathsf{cs} \thinspace r ) . \Phi \leftrightarrow ( u \leftrightarrow V . e \thinspace s \ne V . e \thinspace r )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fits
+    (cs u r s) :
+    T.τ u s ∈ (T.cm cs r).Φ ↔ (u ↔ V.e s ≠ V.e r)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MixedPlaceFactors"]
+    m1["MixedPlaces"]
+    m2["WittVectors"]
+    m3["Statement"]
+    m4["StandardCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[StandardCover.MixedPlaceFactors](MixedPlaceFactors.lean) · [StandardCover.MixedPlaces](MixedPlaces.lean) · [StandardCover.WittVectors](WittVectors.lean) · [KroneckerCocycle.Statement](../../Statement.lean) · [ResidueDiscCovers.StandardCover](../StandardCover.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StandardCover.lean | 4 | [StandardCover/MeasureOfForm](MeasureOfForm.lean) → [ResidueDiscCovers/StandardCover](../StandardCover.lean) |
 | AllFieldsProofs | 1 | [StandardCover/Completions](Completions.lean) → [SelfDualVolume/CompletionEmbeddings](../../../../../AllFieldsProofs/Lattices/SelfDualVolume/CompletionEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

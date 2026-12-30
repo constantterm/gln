@@ -16,17 +16,45 @@ One exit from this directory is [AdditiveCharacter](AdditiveCharacter.lean), imp
 
 [Fourier/AdditiveCharacter](AdditiveCharacter.lean) → [IwahoriVectors/Ramified](../../GammaMultiplicativity/IwahoriVectors/Ramified.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L67) at line 67
+## Statement of `characterProjection_eq_iff`
 
-~~~lean
-theorem main : St_bas → St_sa → St_psi := by
-~~~
+In this directory, [Fourier.AbstractSeries](AbstractSeries.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Different.lean](Different.lean#L99) at line 99
+- $\lbrace x \thinspace y : V \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → St_bas → St_sa → St_psi → St_dif := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \chi \thinspace x = \mathsf{pr} \thinspace \chi \thinspace y \leftrightarrow \forall \xi , \chi \thinspace \xi \thinspace x = \chi \thinspace \xi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem characterProjection_eq_iff
+    {x y : V} :
+    pr χ x = pr χ y ↔ ∀ ξ, χ ξ x = χ ξ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AbstractSeries"]
+    m2["PeriodicCharacters"]
+    m3["CompactSubgroupExtension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdelicAnalysis.Statement](../../../AdelicAnalysis/Statement.lean) · [Fourier.AbstractSeries](AbstractSeries.lean) · [Fourier.PeriodicCharacters](PeriodicCharacters.lean) · [CharacterExtension.CompactSubgroupExtension](../../CharacterExtension/CompactSubgroupExtension.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 2 | [Fourier/AdditiveCharacter](AdditiveCharacter.lean) → [IwahoriVectors/Ramified](../../GammaMultiplicativity/IwahoriVectors/Ramified.lean) |
 | CharacterExtension | 1 | [Fourier/AbstractSeries](AbstractSeries.lean) → [CharacterExtension/CompactSubgroupExtension](../../CharacterExtension/CompactSubgroupExtension.lean) |
 | ConverseTheoremPreliminaries | 1 | [Fourier/AdditiveCharacter](AdditiveCharacter.lean) → [Matrices/SuperdiagonalMap](../../ConverseTheoremPreliminaries/Matrices/SuperdiagonalMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

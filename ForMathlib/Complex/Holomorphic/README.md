@@ -16,17 +16,53 @@ One exit from this directory is [Cauchy](Cauchy.lean), imported by [Polynomial/N
 
 [Holomorphic/Cauchy](Cauchy.lean) → [Norm/Growth](../../Polynomial/Norm/Growth.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Cauchy.lean](Cauchy.lean#L23) at line 23
+## Statement of `exists_im_pos_qParam_eq`
 
-~~~lean
-theorem norm_fderiv_le_of_forall_mem_ball_norm_le (hr : 0 < r)
-~~~
+In this directory, [Holomorphic.QParameter](QParameter.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDerivBound.lean](LogDerivBound.lean#L81) at line 81
+- $( \mathsf{pos} : 0 \lt h )$
 
-~~~lean
-theorem norm_iteratedDeriv_logDeriv_le {g : ℂ → ℂ} {c : ℂ} {r R C : ℝ} (hC : 1 < C)
-~~~
+- $( \mathsf{mem} : q \in \mathsf{ball} \thinspace 0 \thinspace 1 )$
+
+- $( \mathsf{ne} : q \ne 0 )$
+
+The conclusion is
+
+$$
+\exists u , 0 \lt u . \mathsf{im} \land \mathsf{qParam} \thinspace h \thinspace u = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_im_pos_qParam_eq
+    (pos : 0 < h)
+    (mem : q ∈ ball 0 1)
+    (ne : q ≠ 0) :
+    ∃ u, 0 < u.im ∧ qParam h u = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["QParameter"]
+    m2["HalfPlane"]
+    m3["TypicalCurves"]
+    m4["HyperbolicArea"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Compatibility02.Lemmas](../../Compatibility02/Lemmas.lean) · [Holomorphic.QParameter](QParameter.lean) · [Uniformization.HalfPlane](../Uniformization/HalfPlane.lean) · [ExactContact.TypicalCurves](../../../Reciprocity/FontaineMazur/JetTransfer/ExactContact/TypicalCurves.lean) · [Uniformization.HyperbolicArea](../Uniformization/HyperbolicArea.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunction | 1 | [Holomorphic/LogDerivBound](LogDerivBound.lean) → [Dedekind/Zeros](../../LFunction/Dedekind/Zeros.lean) |
 | LaurentSeries | 1 | [Holomorphic/Extension](Extension.lean) → [LaurentSeries/Convergent](../../LaurentSeries/Convergent.lean) |
 | Modular | 1 | [Holomorphic/Extension](Extension.lean) → [Expansions/Holomorphic](../../Modular/Expansions/Holomorphic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

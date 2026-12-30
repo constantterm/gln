@@ -16,17 +16,45 @@ One exit from this directory is [SimpleZeroParameters](SimpleZeroParameters.lean
 
 [Fraction/SimpleZeroParameters](SimpleZeroParameters.lean) → [KroneckerCocycle/GeneralisedFraction](../GeneralisedFraction.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimpleZeroParameters.lean](SimpleZeroParameters.lean#L295) at line 295
+## Statement of `mon_add`
 
-~~~lean
-theorem exists_std (hZ : X.IsFin Z) (hS : IsCompact S') (le : S' ⊆ Z) {N : Set (n → Af k)} (hN : N ∈ 𝓝 0) :
-~~~
+In this directory, [Fraction.ResidueSymbol](ResidueSymbol.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalPolarParts.lean](GlobalPolarParts.lean#L129) at line 129
+- $( k \thinspace l : J \to \mathbb{N} )$
 
-~~~lean
-theorem exists_polar (a : J → natAlg (tors L) U) (ra : ∀ j, IsReg L U (a j)) (s : Finset (J → ℂ)) (hs : ∀ x ∈ s, x ∈ U)
-~~~
+The conclusion is
+
+$$
+\mathsf{mon} \thinspace a \thinspace ( k + l ) = \mathsf{mon} \thinspace a \thinspace k \cdot \mathsf{mon} \thinspace a \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_add
+    (k l : J → ℕ) :
+    mon a (k + l) = mon a k * mon a l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Wiebe"]
+    m1["ResidueSymbol"]
+    m2["AnalyticGerms"]
+    m3["PairingLocal"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Division.Wiebe](../../../CharacterMainConjecture/ExplicitReciprocity/Division/Wiebe.lean) · [Fraction.ResidueSymbol](ResidueSymbol.lean) · [Fraction.AnalyticGerms](AnalyticGerms.lean) · [ResidueDiscCovers.PairingLocal](../ResidueDiscCovers/PairingLocal.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicClass | 1 | [Fraction/ZetaPolynomials](ZetaPolynomials.lean) → [AlgebraicClass/LeadingCoefficients](../AlgebraicClass/LeadingCoefficients.lean) |
 | CharacterMainConjecture | 1 | [Fraction/AnalyticGerms](AnalyticGerms.lean) → [LocalCohomology/Residue](../../../CharacterMainConjecture/Zeta/EisensteinKronecker/LocalCohomology/Residue.lean) |
 | DolbeaultComparison | 1 | [Fraction/ZetaPolynomials](ZetaPolynomials.lean) → [DolbeaultComparison/Atlas](../DolbeaultComparison/Atlas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

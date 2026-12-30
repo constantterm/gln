@@ -16,17 +16,49 @@ One exit from this directory is [BoundedFunctions](BoundedFunctions.lean), impor
 
 [Basic/BoundedFunctions](BoundedFunctions.lean) → [Towers/RootsOfUnity](../Towers/RootsOfUnity.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoundedFunctions.lean](BoundedFunctions.lean#L174) at line 174
+## Statement of `inv_mem_and_ev_inv_eq_zero_of_notMem`
 
-~~~lean
-theorem Bd_apply_of_mem_G {s : X.Au} (hs : s ∈ c.G) (h : c.Bd f M) : c.Bd (s f) M := fun V m => by
-~~~
+In this directory, [Basic.BoundedFunctions](BoundedFunctions.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evaluation.lean](Evaluation.lean#L111) at line 111
+- $( h : f \notin V )$
 
-~~~lean
-theorem ev_holds₂ : PlaceValuesAndConjugacy := fun _ _ _ _ => ⟨fun _ v => ⟨⟨placeValueRingHom v, fun f => ⟨rfl, valuation_sub_placeValue_lt_one v f.2⟩⟩, placeValue_const v, fun s => ⟨Pl_smul_valuationSu…
-~~~
+The conclusion is
+
+$$
+f^{-1} \in V \land X . \mathsf{ev} \thinspace V \thinspace f^{-1} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_mem_and_ev_inv_eq_zero_of_notMem
+    (h : f ∉ V) :
+    f⁻¹ ∈ V ∧ X.ev V f⁻¹ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["BoundedFunctions"]
+    m2["ResidueValues"]
+    m3["LinearFactor<br/>Specialisation"]
+    m4["Representatives"]
+    m5["RootsOfUnity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [Basic.BoundedFunctions](BoundedFunctions.lean) · [MarkedLine.ResidueValues](../../../MarkedLine/ResidueValues.lean) · [Basic.LinearFactorSpecialisation](LinearFactorSpecialisation.lean) · [Basic.Representatives](Representatives.lean) · [Towers.RootsOfUnity](../Towers/RootsOfUnity.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlmostPurity | 20 | [Basic/Representatives](Representatives.lean) → [AlmostPurity/TraceOne](../AlmostPurity/TraceOne.lean) |
 | WeightCriterion | 19 | [Basic/BoundedFunctions](BoundedFunctions.lean) → [WeightCriterion/ConstantsProjection](../../WeightCriterion/ConstantsProjection.lean) |
 | Charts | 13 | [Basic/BoundedFunctions](BoundedFunctions.lean) → [Charts/Covering](../Charts/Covering.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

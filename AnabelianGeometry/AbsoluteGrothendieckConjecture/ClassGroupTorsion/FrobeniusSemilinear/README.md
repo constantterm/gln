@@ -16,17 +16,50 @@ One exit from this directory is [EffectiveDivisorCount](EffectiveDivisorCount.le
 
 [FrobeniusSemilinear/EffectiveDivisorCount](EffectiveDivisorCount.lean) → [Excision/Chevalley](../../../PadicSection/Excision/Chevalley.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EffectiveDivisorCount.lean](EffectiveDivisorCount.lean#L27) at line 27
+## Statement of `ringEquiv_pow_succ_apply₃`
 
-~~~lean
-theorem pt_cnt (l : ℕ) [Fact l.Prime] {F : Type} [Field F] [Algebra (RatFunc (Fb l)) F]
-~~~
+In this directory, [FrobeniusSemilinear.InvariantSpan](InvariantSpan.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantSpan.lean](InvariantSpan.lean#L67) at line 67
+- $( i : \mathbb{N} )$
 
-~~~lean
-theorem span_invariant_eq_of_stable (hQ : 1 < Q) (hσ : ∀ c : L, σ (algebraMap L F c) = algebraMap L F (c ^ Q))
-~~~
+- $( y : F )$
+
+The conclusion is
+
+$$
+( \sigma^{( i + 1 )} ) \thinspace y = \sigma \thinspace ( ( \sigma^{i} ) \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringEquiv_pow_succ_apply₃
+    (i : ℕ)
+    (y : F) :
+    (σ ^ (i + 1)) y = σ ((σ ^ i) y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["InvariantSpan"]
+    m2["InvariantVectorCount"]
+    m3["FixedPeriodicPlaces"]
+    m4["Invariant"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassGroupTorsion.IntermediateStatements](../IntermediateStatements.lean) · [FrobeniusSemilinear.InvariantSpan](InvariantSpan.lean) · [FrobeniusSemilinear.InvariantVectorCount](InvariantVectorCount.lean) · [FrobeniusPlaces.FixedPeriodicPlaces](../FrobeniusPlaces/FixedPeriodicPlaces.lean) · [FrobeniusFixedClasses.Invariant](../../PicardTorsionPairing/FrobeniusFixedClasses/Invariant.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteFieldRank | 1 | [FrobeniusSemilinear/EffectiveDivisorCount](EffectiveDivisorCount.lean) → [FiniteFieldRank/FixedPlaceBound](../FiniteFieldRank/FixedPlaceBound.lean) |
 | FrobeniusPlaces | 1 | [FrobeniusSemilinear/InvariantSpan](InvariantSpan.lean) → [FrobeniusPlaces/FixedPeriodicPlaces](../FrobeniusPlaces/FixedPeriodicPlaces.lean) |
 | PadicSection | 1 | [FrobeniusSemilinear/EffectiveDivisorCount](EffectiveDivisorCount.lean) → [Excision/Chevalley](../../../PadicSection/Excision/Chevalley.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

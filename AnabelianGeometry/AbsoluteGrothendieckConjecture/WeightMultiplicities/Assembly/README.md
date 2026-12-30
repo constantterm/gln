@@ -16,17 +16,55 @@ One exit from this directory is [WeightZero](WeightZero.lean), imported by [Abso
 
 [Assembly/WeightZero](WeightZero.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeightZero.lean](WeightZero.lean#L90) at line 90
+## Statement of `exists_senOperator_of_isOpen`
 
-~~~lean
-theorem analyticVanishingPositiveMeasure_of_genusBound (hW : UniformMultiplicitiesBoundWeights p) (hA : HypothesesPassToLargeGenus p) (hB : GenusBoundedByWeights p) : ZerosStatement p := by
-~~~
+In this directory, [Assembly.WeightZero](WeightZero.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reachability.lean](Reachability.lean#L35) at line 35
+- $( \mathsf{hG} : \mathsf{GalHypS} \thinspace p \thinspace \mathsf{H0} \thinspace F \thinspace \rho )$
 
-~~~lean
-theorem tree_vertices_reachable : Reach_Cut p := by
-~~~
+- $( V : \mathsf{Subgroup} \thinspace F )$
+
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace F ) )$
+
+The conclusion is
+
+$$
+\exists \mathsf{Th} , \mathsf{ThSpec} \thinspace p \thinspace \rho \thinspace V \thinspace \mathsf{Th}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_senOperator_of_isOpen
+    (hG : GalHypS p H0 F ρ)
+    (V : Subgroup F)
+    (hV : IsOpen (V : Set F)) :
+    ∃ Th, ThSpec p ρ V Th
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Restriction"]
+    m1["Assembly.WeightZero"]
+    m2["InertiaProjectivity.Main"]
+    m3["ClosedSurface<br/>Weights.Main"]
+    m4["WeightMultiplicities.<br/>WeightZero"]
+    m5["Abelianisation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Restriction](Restriction.lean) · [Assembly.WeightZero](WeightZero.lean) · [InertiaProjectivity.Main](../../InertiaProjectivity/Main.lean) · [ClosedSurfaceWeights.Main](../../ClosedSurfaceWeights/Main.lean) · [WeightMultiplicities.WeightZero](../WeightZero.lean) · [Abelianisation.Main](../../MetabelianJets/SenOperatorWeights/Abelianisation/Main.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 2 | [Assembly/Reachability](Reachability.lean) → [Assembly/MayerVietoris](../../ClosedSurfaceGroups/Assembly/MayerVietoris.lean) |
 | WeightZero.lean | 2 | [Assembly/FreeGroupCharacters](FreeGroupCharacters.lean) → [WeightMultiplicities/WeightZero](../WeightZero.lean) |
 | AtEveryPrime | 1 | [Assembly/WeightZero](WeightZero.lean) → [Assembly/WeightZero](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeightMultiplicities/Assembly/WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

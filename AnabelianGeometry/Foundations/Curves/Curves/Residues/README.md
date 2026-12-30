@@ -16,17 +16,48 @@ One exit from this directory is [LaurentExpansion](LaurentExpansion.lean), impor
 
 [Residues/LaurentExpansion](LaurentExpansion.lean) → [RiemannRoch/Main02](../RiemannRoch/Main02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LaurentExpansion.lean](LaurentExpansion.lean#L41) at line 41
+## Statement of `exists_ne_zero_mem_riemannRochSpace_of_finrank_pos`
 
-~~~lean
-theorem laurent_expansion_of_base_facts : LaurentExpansionOfBaseFacts := fun _ => ⟨laurentExpansion_at_places, laurentExpansion_auxiliary_holds⟩
-~~~
+In this directory, [Residues.FunctionWithVanishing](FunctionWithVanishing.lean#L28) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L37) at line 37
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem residue_maps_of_expansion : ResidueMapOfLaurentExpansion := by
-~~~
+- $( h : 0 \lt \mathsf{Module} . \mathsf{finrank} \thinspace k \thinspace ( \mathsf{LSp} \thinspace D ) )$
+
+The conclusion is
+
+$$
+\exists b : F , b \ne 0 \land \mathsf{InL} \thinspace D \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_ne_zero_mem_riemannRochSpace_of_finrank_pos
+    (D : HDiv k F)
+    (h : 0 < Module.finrank k (LSp D)) :
+    ∃ b : F, b ≠ 0 ∧ InL D b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["FunctionWithVanishing"]
+    m2["ResidueTheoremByTrace"]
+    m3["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CurveStatements.BasicProperties](../../../CurvesGoodReduction/CurveStatements/BasicProperties.lean) · [Residues.FunctionWithVanishing](FunctionWithVanishing.lean) · [CurveStatements.ResidueTheoremByTrace](../../../CurvesGoodReduction/CurveStatements/ResidueTheoremByTrace.lean) · [RiemannRoch.Main02](../RiemannRoch/Main02.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RigidGeometry | 2 | [Residues/Existence](Existence.lean) → [RegularOffDiscs/Residues](../../../RigidGeometry/RegularOffDiscs/Residues.lean) |
 | DifferentialForms | 1 | [Residues/LaurentExpansion](LaurentExpansion.lean) → [DifferentialForms/ExactFormRegular](../../DifferentialForms/ExactFormRegular.lean) |
 | Divisors | 1 | [Residues/LaurentExpansion](LaurentExpansion.lean) → [Divisors/DegreeSubSingle](../../Divisors/DegreeSubSingle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

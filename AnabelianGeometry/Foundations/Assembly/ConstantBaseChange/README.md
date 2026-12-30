@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/KummerR
 
 [ConstantBaseChange/Main](Main.lean) → [KummerReduction/FromHypotheses](../KummerReduction/FromHypotheses.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `etaleBaseChangeTopIso_of`
 
-~~~lean
-theorem constantBaseChange_holds : GaloisSideBaseChange := of_qr compositumRationalPlaces_proof
-~~~
+In this directory, [ConstantBaseChange.FromChoice](FromChoice.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromChoice.lean](FromChoice.lean#L23) at line 23
+- $( \mathsf{hP} : \mathsf{BCPick} )$
 
-~~~lean
-theorem etaleBaseChangeTopIso_of (hP : BCPick) : GaloisSideBaseChange := baseChange_of_extension_of_choice kummerSourceExtension_proof hP
-~~~
+Here $\mathbf{N1}$ denotes `GaloisSideBaseChange`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etaleBaseChangeTopIso_of
+    (hP : BCPick) :
+    GaloisSideBaseChange
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantBaseChange.Main"]
+    m1["FromChoice"]
+    m2["SparseExponent<br/>Families.Main"]
+    m3["Main04"]
+    m4["FromResidueFields"]
+    m5["FromClassGroupExponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantBaseChange.Main](../../FieldTheory/ConstantBaseChange/Main.lean) · [ConstantBaseChange.FromChoice](FromChoice.lean) · [SparseExponentFamilies.Main](../../Algebra/SparseExponentFamilies/Main.lean) · [ConstantExtension.Main04](../../Curves/ConstantExtension/Main04.lean) · [ConstantBaseChange.FromResidueFields](FromResidueFields.lean) · [KummerClasses.FromClassGroupExponent](../KummerClasses/FromClassGroupExponent.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [ConstantBaseChange/ChoiceAssembly](ChoiceAssembly.lean) → [ConstantBaseChange/FromGaloisClosure](../../FieldTheory/ConstantBaseChange/FromGaloisClosure.lean) |
 | KummerClasses | 1 | [ConstantBaseChange/FromChoice](FromChoice.lean) → [KummerClasses/FromClassGroupExponent](../KummerClasses/FromClassGroupExponent.lean) |
 | KummerReduction | 1 | [ConstantBaseChange/Main](Main.lean) → [KummerReduction/FromHypotheses](../KummerReduction/FromHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

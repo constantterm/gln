@@ -16,17 +16,50 @@ One exit from this directory is [PrimesAndOrbits](PrimesAndOrbits.lean), importe
 
 [UnramifiedCharacters/PrimesAndOrbits](PrimesAndOrbits.lean) → [ProModularity/LinearForm](../../AutomorphicForms/ProModularity/LinearForm.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimesAndOrbits.lean](PrimesAndOrbits.lean#L12) at line 12
+## Statement of `residue_eq_iff_valuation_sub_lt_one₄`
 
-~~~lean
-def UniformSubgroupFamilyExistsVariant : Prop := ∀ (W : Subgroup (HE.GK ℚ)) (S : Finset AlgebraicClosurePlace), TwoAdicTraceWeights.IsOpenContainingConjugations W → IsOrbitRepresentativeSet W S → ∃ C, ∀ n,
-~~~
+In this directory, [UnramifiedCharacters.FrobeniusAtPlace](FrobeniusAtPlace.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertPlace.lean](InertPlace.lean#L12) at line 12
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) )$
 
-~~~lean
-def InertPlaceCochainProperty : Prop := ∀ (W : Type) [Group W] (π z : W → Z2) (ι : W) (b e : W → Z2),
-~~~
+- $( x \thinspace y : u )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{IsLocalRing} . \mathsf{residue} \thinspace u \thinspace x = \mathsf{IsLocalRing} . \mathsf{residue} \thinspace u \thinspace y \leftrightarrow u . \mathsf{valuation} \thinspace ( ( x : \mathsf{HE} . \mathsf{Cl} \thinspace \mathbb{Q} ) - y ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_iff_valuation_sub_lt_one₄
+    (u : ValuationSubring (HE.Cl ℚ))
+    (x y : u) :
+    IsLocalRing.residue u x = IsLocalRing.residue u y ↔ u.valuation ((x : HE.Cl ℚ) - y) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerCongruence"]
+    m1["FrobeniusAtPlace"]
+    m2["SameValuationRing"]
+    m3["FrobeniusExists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedCharacters.PowerCongruence](PowerCongruence.lean) · [UnramifiedCharacters.FrobeniusAtPlace](FrobeniusAtPlace.lean) · [ConjugatePlaces.SameValuationRing](../../Valuations/ConjugatePlaces/SameValuationRing.lean) · [UnramifiedCharacters.FrobeniusExists](FrobeniusExists.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [UnramifiedCharacters/PrimesAndOrbits](PrimesAndOrbits.lean) → [PrimeExponent/SplitPlaces](../../ClassFieldTheory/PrimeExponent/SplitPlaces.lean) |
 | GaloisCohomology | 1 | [UnramifiedCharacters/PrimesAndOrbits](PrimesAndOrbits.lean) → [ModTwoClasses/KummerCharacter](../../GaloisCohomology/ModTwoClasses/KummerCharacter.lean) |
 | PadicEmbeddings | 1 | [UnramifiedCharacters/FrobeniusExists](FrobeniusExists.lean) → [PadicEmbeddings/RationalIntegers](../PadicEmbeddings/RationalIntegers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

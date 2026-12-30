@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/SpecialFi
 
 [ArtinSchreierGenus/Main](Main.lean) → [SpecialFibrePoles/Finiteness](../SpecialFibrePoles/Finiteness.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem artinSchreier_gCore_holds : ArtinSchreierGenusGeTwo := by
-~~~
+In this directory, [ArtinSchreierGenus.RiemannRochMembership](RiemannRochMembership.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusFormula.lean](GenusFormula.lean#L75) at line 75
+- $( W : \mathsf{HPlace} \thinspace k \thinspace L )$
 
-~~~lean
-theorem artinSchreier_degree_genus : ArtinSchreierDegreeGenus := by
-~~~
+- $\lbrace x : L \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+W . 1 . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    (W : HPlace k L)
+    {x : L}
+    (hx : x ≠ 0) :
+    W.1.valuation x < 1 ↔ x⁻¹ ∉ W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["RiemannRochMembership"]
+    m2["FunctionFieldStatement"]
+    m3["DegreeOnePlace"]
+    m4["Invariant<br/>RiemannRochSpace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [ArtinSchreierGenus.RiemannRochMembership](RiemannRochMembership.lean) · [MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [ArtinSchreierGenus.DegreeOnePlace](DegreeOnePlace.lean) · [ArtinSchreierGenus.InvariantRiemannRochSpace](InvariantRiemannRochSpace.lean)
 
 ## Files here
 
@@ -80,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinSchreierFamily | 1 | [ArtinSchreierGenus/GenusFormula](GenusFormula.lean) → [ArtinSchreierFamily/OfRamification](../ArtinSchreierFamily/OfRamification.lean) |
 | DicksonQuotientCurve | 1 | [ArtinSchreierGenus/GenusFormula](GenusFormula.lean) → [DicksonQuotientCurve/Genus](../DicksonQuotientCurve/Genus.lean) |
 | SpecialFibrePoles | 1 | [ArtinSchreierGenus/Main](Main.lean) → [SpecialFibrePoles/Finiteness](../SpecialFibrePoles/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

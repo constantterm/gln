@@ -16,17 +16,44 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [StageComplexes/Statements](Statements.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L7) at line 7
+## Statement of `dgHomotopyOnComplex_holds`
 
-~~~lean
-def toEnd {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] [ArtinAllFields.Ch.DifferentialGrading M] (h : ArtinAllFields.Ch.IsDifferentialGraded R M) (f : M →ₗ[R] M) :
-~~~
+In this directory, [StageComplexes.DifferentialGradedModule](DifferentialGradedModule.lean#L58) gives the following theorem. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L47) at line 47
+Here $\mathbf{N1}$ denotes `DGHomotopyOnComplex`.
 
-~~~lean
-theorem s2Bridge_holds : S2Bridge := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dgHomotopyOnComplex_holds :
+    DGHomotopyOnComplex
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["DifferentialGradedModule"]
+    m2["Main"]
+    m3["AutomorphicPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[StageComplexes.Statements](Statements.lean) · [StageComplexes.DifferentialGradedModule](DifferentialGradedModule.lean) · [Automorphy.Main](../../../Assembly/Automorphy/Main.lean) · [Automorphy.AutomorphicPoints](../../../../AllFields/EveryField/Automorphy/AutomorphicPoints.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 5 | [StageComplexes/Comparison](Comparison.lean) → [Automorphy/Main](../../../Assembly/Automorphy/Main.lean) |
 | HomologicalAlgebra | 1 | [StageComplexes/Statements](Statements.lean) → [CharacteristicZeroChains/CompactInductionCoefficients](../../../HomologicalAlgebra/CharacteristicZeroChains/CompactInductionCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

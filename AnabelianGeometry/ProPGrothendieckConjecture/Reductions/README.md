@@ -16,17 +16,52 @@ One exit from this directory is [Part06/Lemmas](Part06/Lemmas.lean), imported by
 
 [Part06/Lemmas](Part06/Lemmas.lean) → [Part23/Part19](../LemmasTwo/Part23/Part19.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part06/Lemmas.lean](Part06/Lemmas.lean#L33) at line 33
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_not_mem₃`
 
-~~~lean
-theorem fillingKeepsWeights_holds (p : ℕ) [Fact p.Prime] : FillingKeepsWeights p := by
-~~~
+In this directory, [Reductions.Part01](Part01.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L122) at line 122
+- $\lbrace V : \mathbf{N1} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem zc_conj₂ {γ : AuxiliaryObject₇ x y} (h : CentralizesGeometricGroup γ) (g : AuxiliaryObject₇ x y) : CentralizesGeometricGroup (g * γ * g⁻¹) := fun u m => by
-~~~
+- $\lbrace z : \Omega \rbrace$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z = 0 \lor z^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_not_mem₃
+    {V : ValuationSubring Ω}
+    {z : Ω} :
+    V.valuation z < 1 ↔ z = 0 ∨ z⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part01"]
+    m2["QuotientsThroughProP"]
+    m3["InertiaLifting"]
+    m4["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Part02](Statements/Part02.lean) · [Reductions.Part01](Part01.lean) · [CurvesBelowTowers.QuotientsThroughProP](../CurvesBelowTowers/QuotientsThroughProP.lean) · [AlmostPurity.InertiaLifting](../SurfaceGroupActions/SenTheory/AlmostPurity/InertiaLifting.lean) · [ThirdLemmas.Part05](../LemmasTwo/Part26/Part08/ThirdLemmas/Part05.lean)
 
 ## Subdirectories
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LemmasTwo | 3 | [Part06/Lemmas](Part06/Lemmas.lean) → [Part23/Part19](../LemmasTwo/Part23/Part19.lean) |
 | InfiniteGeometricImage | 1 | [Part03/Lemmas](Part03/Lemmas.lean) → [GraphsOfSurfaceGroups/TameQuotientPart02](../InfiniteGeometricImage/GraphsOfSurfaceGroups/TameQuotientPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [CountingPlaces](CountingPlaces.lean), imported 
 
 [PointsAndPlaces/CountingPlaces](CountingPlaces.lean) → [FunctionFields/PointsAndPlaces](../PointsAndPlaces.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CountingPlaces.lean](CountingPlaces.lean#L65) at line 65
+## Statement of `not_over_iff_forall_mem`
 
-~~~lean
-theorem pt_core (hι : IsConstExt k k' ι) (φ0 : F →ₐ[k] k') :
-~~~
+In this directory, [PointsAndPlaces.PlacesOverPlaces](PlacesOverPlaces.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceOfEmbedding.lean](PlaceOfEmbedding.lean#L161) at line 161
+- $( h \iota : \mathsf{IsConstExt} \thinspace k \thinspace k^{\prime} \thinspace \iota )$
 
-~~~lean
-theorem pt_exists (hι : IsConstExt k k' ι) (φ : F →ₐ[k] k') : ∃ V' : Place k' F', IsVal ι V' φ := by
-~~~
+- $( V^{\prime} : \mathsf{Place} \thinspace k^{\prime} \thinspace F^{\prime} )$
+
+The conclusion is
+
+$$
+( \forall V : \mathsf{Place} \thinspace k \thinspace F , \neg \mathsf{Over} \thinspace \iota \thinspace V^{\prime} \thinspace V ) \leftrightarrow \forall a : F , \iota \thinspace a \in V^{\prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_over_iff_forall_mem
+    (hι : IsConstExt k k' ι)
+    (V' : Place k' F') :
+    (∀ V : Place k F, ¬ Over ι V' V) ↔ ∀ a : F, ι a ∈ V'.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivative<br/>ConstantExtension"]
+    m1["PlacesOverPlaces"]
+    m2["PlaceOfEmbedding"]
+    m3["CountingPlaces"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PointsAndPlaces.DerivativeConstantExtension](DerivativeConstantExtension.lean) · [PointsAndPlaces.PlacesOverPlaces](PlacesOverPlaces.lean) · [PointsAndPlaces.PlaceOfEmbedding](PlaceOfEmbedding.lean) · [PointsAndPlaces.CountingPlaces](CountingPlaces.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PointsAndPlaces.lean | 1 | [PointsAndPlaces/CountingPlaces](CountingPlaces.lean) → [FunctionFields/PointsAndPlaces](../PointsAndPlaces.lean) |
 | ProPCurveGroup | 1 | [PointsAndPlaces/CountingPlaces](CountingPlaces.lean) → [Assembly/BranchPoints](../../ProPCurveGroup/Assembly/BranchPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

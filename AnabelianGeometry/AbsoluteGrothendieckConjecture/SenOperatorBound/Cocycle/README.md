@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Cocycle/Main](Main.lean) → [SenOperatorBound/Bound](../Bound.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `co_A_lt`
 
-~~~lean
-theorem wordMatrixIntegralCocycle_holds (p : ℕ) [Fact p.Prime] : WordMatrixIntegralCocycle p := by
-~~~
+In this directory, [Cocycle.Differences](Differences.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TiltComparison.lean](TiltComparison.lean#L24) at line 24
+- $( \mathsf{h0} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem wordDerivativeNormBound_holds₂ (p : ℕ) [Fact p.Prime] : WordDerivativeNormBound p := by
-~~~
+$$
+( \mathsf{hM} : \mathsf{IsMagnusSeries}_{2} \thinspace p \thinspace b \thinspace \mu )
+$$
+
+- $( t : \mathsf{MulAut} \thinspace F )$
+
+- $( w \thinspace w^{\prime} : \mathsf{List} \thinspace ( \mathsf{Fin} \thinspace R ) )$
+
+- $( \mathsf{hl} : w . \mathsf{length} \lt w^{\prime} . \mathsf{length} )$
+
+Here $\mathbf{N1}$ denotes `MagnusCoordinateDifferences`.
+
+The conclusion is
+
+$$
+\mathsf{AA} \thinspace p \thinspace b \thinspace \mu \thinspace t \thinspace w \thinspace w^{\prime} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_A_lt
+    (h0 : MagnusCoordinateDifferences p)
+    (hM : IsMagnusSeries₂ p b μ)
+    (t : MulAut F)
+    (w w' : List (Fin R))
+    (hl : w.length < w'.length) :
+    AA p b μ t w w' = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Differences"]
+    m2["Multiplicativity"]
+    m3["GroupAlgebraCoordinates"]
+    m4["GaloisStability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperatorBound.Defs](../Defs.lean) · [Cocycle.Differences](Differences.lean) · [Cocycle.Multiplicativity](Multiplicativity.lean) · [MagnusExpansion.GroupAlgebraCoordinates](../../SenOperatorOnFunctions/MagnusExpansion/GroupAlgebraCoordinates.lean) · [ModuleJets.GaloisStability](../../ClosedSurfaceGroups/ModuleJets/GaloisStability.lean)
 
 ## Files here
 
@@ -64,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [Cocycle/Differences](Differences.lean) → [ModuleJets/GaloisStability](../../ClosedSurfaceGroups/ModuleJets/GaloisStability.lean) |
 | FirstOrderJets | 1 | [Cocycle/Differences](Differences.lean) → [PolynomialDifferences/MagnusCoordinates](../../FirstOrderJets/PolynomialDifferences/MagnusCoordinates.lean) |
 | SenOperatorOnFunctions | 1 | [Cocycle/Differences](Differences.lean) → [MagnusExpansion/GroupAlgebraCoordinates](../../SenOperatorOnFunctions/MagnusExpansion/GroupAlgebraCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

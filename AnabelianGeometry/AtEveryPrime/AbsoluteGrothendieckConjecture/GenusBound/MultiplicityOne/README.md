@@ -16,17 +16,69 @@ One exit from this directory is [Preliminaries/Part01](Preliminaries/Part01.lean
 
 [Preliminaries/Part01](Preliminaries/Part01.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Preliminaries/Part01.lean](Preliminaries/Part01.lean#L15) at line 15
+## Statement of `eta_eq_zero_of_coordinates_eq_zero_atEveryPrime`
 
-~~~lean
-theorem hyperplaneClassEigensectionValues_of_valuesAtZero₂_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) (hY : W80.EigensectionValuesAtZeroAtEveryPrime p) : HyperplaneClassEigensectionValuesAtEve…
-~~~
+In this directory, [MultiplicityOne.WeightOneCoordinates](WeightOneCoordinates.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Preliminaries/Part02.lean](Preliminaries/Part02.lean#L14) at line 14
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem cuspClassesMultiplicityOne_of_hypotheses_atEveryPrime (h : TowerFormsPoints.InAtEveryPrime p) : CuspClassesMultiplicityOneAtEveryPrime p := by
-~~~
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
+
+- $\lbrace M : \mathbf{N2} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $\lbrace x : z . G . \mathsf{CC} \rbrace$
+
+- $( \mathsf{hx} : z . \mathsf{Cl} \thinspace x )$
+
+- $( \mathsf{he} : \forall j \thinspace k , z . E \thinspace x \thinspace j \thinspace k = 0 )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+z . \mathsf{eta} \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_eq_zero_of_coordinates_eq_zero_atEveryPrime
+    (h : InAtEveryPrime p)
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    {x : z.G.CC}
+    (hx : z.Cl x)
+    (he : ∀ j k, z.E x j k = 0) :
+    z.eta x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.MultiplicityOne.WeightOneCoordinates"]
+    m2["Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.MultiplicityOne.WeightOneCoordinates"]
+    m4["GenusUpperBound"]
+    m5["PointsNearCusp"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenusBound.Statement](../Statement.lean) · [MultiplicityOne.WeightOneCoordinates](WeightOneCoordinates.lean) · [TowersToLine.Main](../../TowersToLine/Main.lean) · [MultiplicityOne.WeightOneCoordinates](../../../../AbsoluteGrothendieckConjecture/GenusBound/MultiplicityOne/WeightOneCoordinates.lean) · [MultiplicityOne.GenusUpperBound](GenusUpperBound.lean) · [MultiplicityOne.PointsNearCusp](PointsNearCusp.lean)
 
 ## Subdirectories
 
@@ -70,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hypotheses.lean | 2 | [Preliminaries/Part01](Preliminaries/Part01.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
 | Main.lean | 2 | [MultiplicityOne/GenusUpperBound](GenusUpperBound.lean) → [GenusBound/Main](../Main.lean) |
 | WeightOneInjectivity | 2 | [Preliminaries/Part01](Preliminaries/Part01.lean) → [WeightOneInjectivity/Main](../WeightOneInjectivity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

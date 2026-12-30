@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Shadows/Grading/
 
 [SmallSubspaces/Main](Main.lean) → [Grading/Reductions](../Grading/Reductions.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_spins`
 
-~~~lean
-theorem Closure.small (h : Closure Ω) (Z : Flow) (n : ℕ) (C γ : ℝ) {ε : ℝ} (pos : 0 < ε) : ∃ δ > 0,
-~~~
+In this directory, [SmallSubspaces.ApproximateModule](ApproximateModule.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProbeSequence.lean](ProbeSequence.lean#L74) at line 74
+- $\lbrace A : \mathsf{Set} \thinspace \mathsf{Site} \rbrace$
 
-~~~lean
-theorem exists_le [Integers.Large L] (o : ∀ i, (D.P i).Over Ω) (h : Closure Ω) {H : ℕ → L.Sheaf Unit} {X : ℕ → ℕ → L.Sub Unit} (m : D.Made Ω H)
-~~~
+- $( c : A . \mathsf{Countable} )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{Spins} , A \subseteq P . \mathsf{sites} \thinspace \lbrace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spins
+    {A : Set Site}
+    (c : A.Countable) :
+    ∃ P : Spins, A ⊆ P.sites {0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BestApproximation"]
+    m1["ApproximateModule"]
+    m2["HiddenFlag"]
+    m3["OperatorField"]
+    m4["LimitHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmallSubspaces.BestApproximation](BestApproximation.lean) · [SmallSubspaces.ApproximateModule](ApproximateModule.lean) · [SmallSubspaces.HiddenFlag](HiddenFlag.lean) · [OperatorCorrespondence.OperatorField](../../../Foundations/Laurent/OperatorCorrespondence/OperatorField.lean) · [SmallSubspaces.LimitHypotheses](LimitHypotheses.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Grading | 1 | [SmallSubspaces/Main](Main.lean) → [Grading/Reductions](../Grading/Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

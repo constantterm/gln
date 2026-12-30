@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafAutomorphism/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `twistedConj_acts_on_leaves`
 
-~~~lean
-theorem twistedConj_acts_on_leaves (p : ℕ) [Fact p.Prime] : TwistedConjugationOfCommutation p :=
-~~~
+In this directory, [LeafAutomorphism.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedRestriction.lean](TwistedRestriction.lean#L22) at line 22
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem leafRestriction_pushforward_eq_seriesTwist [CharZero CC] (io : ℂ_[p] →+* CC) (β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `TwistedConjugationOfCommutation`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twistedConj_acts_on_leaves
+    (p : ℕ)
+    [Fact p.Prime] :
+    TwistedConjugationOfCommutation p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemilinearAutomorphism"]
+    m1["Main"]
+    m2["LeafRestriction"]
+    m3["SenOperatorTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LeafAutomorphism.SemilinearAutomorphism](SemilinearAutomorphism.lean) · [LeafAutomorphism.Main](Main.lean) · [ThickLeafFunctions.LeafRestriction](../../../SenOperatorWeights/ThickLeafFunctions/LeafRestriction.lean) · [MetabelianJets.SenOperatorTheorems](../../SenOperatorTheorems.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CosetComponents | 1 | [LeafAutomorphism/TwistedRestriction](TwistedRestriction.lean) → [CosetComponents/Restriction](../CosetComponents/Restriction.lean) |
 | SenOperatorTheorems.lean | 1 | [LeafAutomorphism/Main](Main.lean) → [MetabelianJets/SenOperatorTheorems](../../SenOperatorTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

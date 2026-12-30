@@ -16,17 +16,48 @@ One exit from this directory is [DegreeSupermodular](DegreeSupermodular.lean), i
 
 [TwistedDegree/DegreeSupermodular](DegreeSupermodular.lean) → [Laws/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DegreeSupermodular.lean](DegreeSupermodular.lean#L128) at line 128
+## Statement of `castMatrix_shear`
 
-~~~lean
-theorem degreeSupLe : DegreeSupLe := by
-~~~
+In this directory, [TwistedDegree.DegreeSupermodular](DegreeSupermodular.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexSummable.lean](IndexSummable.lean#L28) at line 28
+- $( R : \mathsf{Type} )$
 
-~~~lean
-theorem supDefSummable : SupDefSummable := by
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+The conclusion is
+
+$$
+\mathsf{intCastMatrix}_{2} \thinspace R \thinspace \mathsf{shear} = \mathsf{fromBlocks} \thinspace 1 \thinspace 1 \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem castMatrix_shear
+    (R : Type)
+    [CommRing R] :
+    intCastMatrix₂ R shear = fromBlocks 1 1 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["DegreeSupermodular"]
+    m2["TwistedDegree.Main"]
+    m3["Laws.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwistedDegree.Statement](Statement.lean) · [TwistedDegree.DegreeSupermodular](DegreeSupermodular.lean) · [TwistedDegree.Main](Main.lean) · [Laws.Main](../Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [TwistedDegree/DegreeSupermodular](DegreeSupermodular.lean) → [Laws/Main](../Main.lean) |
 | Collision | 3 | [TwistedDegree/BusemannSupermodular](BusemannSupermodular.lean) → [Collision/Main](../Collision/Main.lean) |
 | SumsAndMeets | 1 | [TwistedDegree/Statement](Statement.lean) → [SumsAndMeets/SumMeetStatement](../SumsAndMeets/SumMeetStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

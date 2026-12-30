@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [EigensectionFreeness/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `fr_mem_atEveryPrime`
 
-~~~lean
-theorem fr_main_atEveryPrime (p : ℕ) [Fact p.Prime] : Free_Cut_atEveryPrime p := by
-~~~
+In this directory, [EigensectionFreeness.LevelEigensections](LevelEigensections.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GlobalEigensections.lean](GlobalEigensections.lean#L13) at line 13
+- $( D : \mathsf{PBAtEveryPrime} \thinspace p \thinspace h )$
 
-~~~lean
-theorem fr_hol_atEveryPrime {T : Matrix (Fin R) (Fin R) (PowerSeries D.K)} {xs ws} (hB : EigBasis p D.β T xs ws) {n : ℕ} {y : D.K}
-~~~
+- $( n : \mathbb{N} )$
+
+- $( f : \mathbf{N1} \thinspace D . K )$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `frAAtEveryPrime`.
+
+The conclusion is
+
+$$
+f \in \mathbf{N2} \thinspace D \thinspace n \leftrightarrow D . A \thinspace n \thinspace \top \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_mem_atEveryPrime
+    (D : PBAtEveryPrime p h)
+    (n : ℕ)
+    (f : IteratedPowerSeries D.K) :
+    f ∈ frAAtEveryPrime D n ↔ D.A n ⊤ f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.EigensectionFreeness.LevelEigensections"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Constant<br/>Classes.EigensectionFreeness.LevelEigensections"]
+    m2["ActionInvolution"]
+    m3["GramEntries"]
+    m4["Basis"]
+    m5["DivisionByPrime"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[EigensectionFreeness.LevelEigensections](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/EigensectionFreeness/LevelEigensections.lean) · [EigensectionFreeness.LevelEigensections](LevelEigensections.lean) · [LevelRings.ActionInvolution](../LevelRings/ActionInvolution.lean) · [EigensectionFreeness.GramEntries](GramEntries.lean) · [EigensectionFreeness.Basis](Basis.lean) · [EigensectionFreeness.DivisionByPrime](DivisionByPrime.lean)
 
 ## Files here
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocalTheorem | 12 | [EigensectionFreeness/GlobalEigensections](GlobalEigensections.lean) → [ConstantClasses/WedgeLinearTerm](../../CompleteCurvesLocalTheorem/ConstantClasses/WedgeLinearTerm.lean) |
 | ClosedSurfaceGroups | 11 | [EigensectionFreeness/Surjectivity](Surjectivity.lean) → [OneCuspVector/FirstOrderVanishing](../../ClosedSurfaceGroups/OneCuspVector/FirstOrderVanishing.lean) |
 | Nonpersistence | 1 | [EigensectionFreeness/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

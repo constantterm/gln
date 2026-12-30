@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [BlocksAndHolonomy/Main](Main.lean) → [ThickLeaves/Main](../ThickLeaves/Main.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `exists_holonomyConclusionAt`
 
-~~~lean
-theorem noNegativeWeightWithLift_of_splitting_of_baseExtension (hE : T0.ThickLeafModulesExist p) (hL : T0.EigenbasisWeightCount p) (hT : T0.TwistedConjugationAction p) (hSh : T0.SeparatedSubgroupShrinki…
-~~~
+In this directory, [BlocksAndHolonomy.HolonomyDefs](HolonomyDefs.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockDefs.lean](BlockDefs.lean#L21) at line 21
+- $( h : \mathbf{N1} )$
 
-~~~lean
-structure Rg (β : Fin 2 → (Fin h → ℤ_[p]) → CC) (r : Fin 2 → ℝ) (b : ℕ) where
-~~~
+- $( h^{\prime} : \mathbf{N2} )$
+
+- $( m : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `ClassOrbitHolonomy`, $\mathbf{N2}$ denotes `InvariantBlockHolonomy`, $\mathbf{N3}$ denotes `HolonomyConclusionAt`.
+
+The conclusion is
+
+$$
+\exists K , 1 \le K \land \mathbf{N3} \thinspace m \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_holonomyConclusionAt
+    (h : ClassOrbitHolonomy)
+    (h' : InvariantBlockHolonomy)
+    (m : ℕ) :
+    ∃ K, 1 ≤ K ∧ HolonomyConclusionAt m K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockDefs"]
+    m1["HolonomyDefs"]
+    m2["TowerDefs"]
+    m3["Main"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BlocksAndHolonomy.BlockDefs](BlockDefs.lean) · [BlocksAndHolonomy.HolonomyDefs](HolonomyDefs.lean) · [BlocksAndHolonomy.TowerDefs](TowerDefs.lean) · [HolonomyArgument.Main](HolonomyArgument/Main.lean) · [HolonomyAtLevel.Level](HolonomyAtLevel/Level.lean)
 
 ## Subdirectories
 
@@ -86,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MetabelianJets | 3 | [BlocksAndHolonomy/Main](Main.lean) → [MetabelianJets/HolonomyTheorem](../MetabelianJets/HolonomyTheorem.lean) |
 | ThickLeaves | 1 | [BlocksAndHolonomy/Main](Main.lean) → [ThickLeaves/Main](../ThickLeaves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

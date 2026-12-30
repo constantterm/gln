@@ -16,17 +16,44 @@ One exit from this directory is [Criterion](Criterion.lean), imported by [Automo
 
 [Periods/Criterion](Criterion.lean) → [TrivialZeros/Periods](../Periods.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Criterion.lean](Criterion.lean#L146) at line 146
+## Statement of `site_dec`
 
-~~~lean
-theorem exists_directions_hasPeriod (six : 6 ≤ Module.finrank ℚ_[p] K) (ε : Chars 𝒯.G C) (hε : ∀ u, ε (𝒯.S.π u) = algebraMap _ C (Blk.mono 1 u * absK u)) : ∃ dirs : Finset (Companions₂.Dir 𝒯 t),
-~~~
+In this directory, [Periods.ParallelJet](ParallelJet.lean#L113) gives the following theorem. Section variables and instances remain in scope.
 
-From [ParallelJet.lean](ParallelJet.lean#L136) at line 136
+The conclusion is
 
-~~~lean
-theorem exists_data {x : Tay N.E _ R} (pt : x.pt = P.a) (sol : plainSolutionIdeal O 0 D.F S ≤ x.ker) (i : Fin (2 * D.b + 1)) :
-~~~
+$$
+\exists g , D . B . \mathsf{place} \thinspace g = u . 1 . 1 . \mathsf{place} \land \forall s , ( \sigma . e \thinspace s ) . 1 . 1 = D . B . \mathsf{dec} \thinspace g \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem site_dec :
+    ∃ g, D.B.place g = u.1.1.place ∧ ∀ s, (σ.e s).1.1 = D.B.dec g s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateField"]
+    m1["ParallelJet"]
+    m2["Defs"]
+    m3["Basic"]
+    m4["Periods"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Periods.ConjugateField](ConjugateField.lean) · [Periods.ParallelJet](ParallelJet.lean) · [TrivialZeros.Defs](../Defs.lean) · [ParallelSolutions.Basic](../../../LocalAtP/ParallelSolutions/Basic.lean) · [TrivialZeros.Periods](../Periods.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Periods.lean | 2 | [Periods/Criterion](Criterion.lean) → [TrivialZeros/Periods](../Periods.lean) |
 | GreenLemma | 1 | [Periods/DenseTwists](DenseTwists.lean) → [GreenLemma/Runge](../GreenLemma/Runge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

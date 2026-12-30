@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/Limit/
 
 [Window/Main](Main.lean) → [Limit/RegularRepresentations](../Complexes/Limit/RegularRepresentations.lean) → … 15 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L40) at line 40
+## Statement of `_root_.GaussianCohomology.Test.regular_congr`
 
-~~~lean
-theorem cl_def {ρ : B →ₐ[k] S} {t : S} (h : ∀ b, Commute t (ρ b)) : W.cl ρ t = W.clMod (.ideal ρ t h) := by simp [cl, h]
-~~~
+In this directory, [Window.Test](Test.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ray/Defs.lean](Ray/Defs.lean#L77) at line 77
+- $( \mathsf{hf} : V_{1} . \mathsf{IsHom} \thinspace V_{2} \thinspace f )$
 
-~~~lean
-@[elab_as_elim] theorem induction {P : Alg S n → Prop} (b) (e : ∀ i, P ((univ S n).e i)) (x : ∀ p, P ((univ S n).x p)) (add : ∀ a b, P a → P b → P (a + b))
-~~~
+- $( b : \mathsf{Bijective} \thinspace f )$
+
+The conclusion is
+
+$$
+d . \mathsf{Regular} \thinspace V_{1} \leftrightarrow d . \mathsf{Regular} \thinspace V_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GaussianCohomology.Test.regular_congr
+    (hf : V₁.IsHom V₂ f)
+    (b : Bijective f) :
+    d.Regular V₁ ↔ d.Regular V₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Module"]
+    m1["Test"]
+    m2["Flat"]
+    m3["Graded"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Window.Module](Module.lean) · [Window.Test](Test.lean) · [Window.Flat](Flat.lean) · [Restriction.Graded](../State/Restriction/Graded.lean)
 
 ## Subdirectories
 
@@ -86,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 2 | [Window/Main](Main.lean) → [Limit/RegularRepresentations](../Complexes/Limit/RegularRepresentations.lean) |
 | CommutingProjectors | 1 | [Window/Main](Main.lean) → [CommutingProjectors/DisjointSites](../CommutingProjectors/DisjointSites.lean) |
 | Field | 1 | [Window/Main](Main.lean) → [Field/Continuity](../Field/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Functio
 
 [LangTheorem/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `fixAdj`
 
-~~~lean
-theorem langKummerRelationScalingFixed_holds : LangKummerRelationScalingFixed :=
-~~~
+In this directory, [LangTheorem.Constants](Constants.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L35) at line 35
+- $( S : \mathsf{Set} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem kummerRelationScalingFixed_of_parts (hLift : FrobeniusPowerExtends₂) (hConst : AdjoinConstantsFiniteField)
-~~~
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( \mathsf{hg} : \forall x \in S , g \thinspace x = x )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall y \in \mathbf{N1} . \mathsf{adjoin} \thinspace K \thinspace S , g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixAdj
+    (S : Set (HE.Cl K))
+    (g : HE.GK K)
+    (hg : ∀ x ∈ S, g x = x) :
+    ∀ y ∈ IntermediateField.adjoin K S, g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Constants"]
+    m2["FiniteConstants.Main"]
+    m3["LangTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LangTheorem.Statements](Statements.lean) · [LangTheorem.Constants](Constants.lean) · [FiniteConstants.Main](../../FieldTheory/FiniteConstants/Main.lean) · [LangTheorem.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LangTheorem/Main](Main.lean) → [FunctionFieldHomomorphisms/LocalFromPullback](../../Assembly/FunctionFieldHomomorphisms/LocalFromPullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

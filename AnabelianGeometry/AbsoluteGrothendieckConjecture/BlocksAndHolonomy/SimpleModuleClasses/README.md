@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SimpleModuleClasses/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `der_map_zero`
 
-~~~lean
-theorem subquotientTransport_holds₂ : SubquotientTransport := by
-~~~
+In this directory, [SimpleModuleClasses.Determinant](Determinant.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L80) at line 80
+- $( h : \mathsf{Der} \thinspace E )$
 
-~~~lean
-theorem twistsAndConjugatesExist_holds₂ : TwistsAndConjugatesExist := fun _ _ _ _ h => ⟨classTwist, classConjugate, acts_classTwist_classConjugate, exists_der_eq_mul_of_classTwist_eq h⟩
-~~~
+The conclusion is
+
+$$
+E \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem der_map_zero
+    (h : Der E) :
+    E 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twist"]
+    m1["Determinant"]
+    m2["SimpleModuleClasses.Main"]
+    m3["BlocksAndHolonomy.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SimpleModuleClasses.Twist](Twist.lean) · [SimpleModuleClasses.Determinant](Determinant.lean) · [SimpleModuleClasses.Main](Main.lean) · [BlocksAndHolonomy.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [SimpleModuleClasses/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
 | SimpleFactors | 1 | [SimpleModuleClasses/Main](Main.lean) → [SimpleFactors/MinimalStableStep](../SimpleFactors/MinimalStableStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [CrossRatioAction/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L151) at line 151
+## Statement of `xa_alg`
 
-~~~lean
-theorem xa_of (ly : LayersGenusZero) (mb : RationalGeneratorsMoebiusRelated) : FieldMapsMoveCrossRatios := by
-~~~
+In this directory, [CrossRatioAction.Main](Main.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x : F \rbrace$
+
+- $( h : \mathsf{IsAlgebraic} \thinspace k \thinspace x )$
+
+The conclusion is
+
+$$
+\exists c , \mathsf{algebraMap} \thinspace k \thinspace F \thinspace c = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xa_alg
+    {x : F}
+    (h : IsAlgebraic k x) :
+    ∃ c, algebraMap k F c = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentSteps"]
+    m1["Main"]
+    m2["CrossRatioCovering"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AbsoluteGenusZero.DescentSteps](../DescentSteps.lean) · [CrossRatioAction.Main](Main.lean) · [AbsoluteGenusZero.CrossRatioCovering](../CrossRatioCovering.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [CrossRatioAction/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

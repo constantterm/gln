@@ -16,17 +16,52 @@ One exit from this directory is [UnramifiedSection](UnramifiedSection.lean), imp
 
 [PuncturedCurveTower/UnramifiedSection](UnramifiedSection.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedSection.lean](UnramifiedSection.lean#L74) at line 74
+## Statement of `deckAction_apply_one`
 
-~~~lean
-theorem exists_ringHom_factor_of_range_le {K K' Ω : Type} [Field K] [Field K'] [Field Ω] (ι : K →+* Ω) (κ : K' →+* Ω)
-~~~
+In this directory, [PuncturedCurveTower.TowerEmbedding](TowerEmbedding.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullTower.lean](FullTower.lean#L8) at line 8
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem exists_fullTower_in_algebraicClosure (X : Ctx p) (A : Arith X) (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M]
-~~~
+- $( z : T . \mathsf{KK} )$
+
+The conclusion is
+
+$$
+T . a \thinspace 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deckAction_apply_one
+    (T : Pre0 A)
+    (z : T.KK) :
+    T.a 1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupAction"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocal.PuncturedCurveTower.TowerEmbedding"]
+    m2["Statement"]
+    m3["UnramifiedSection"]
+    m4["CompleteCurves.<br/>TowerEmbedding"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocal.PuncturedCurveTower.TowerEmbedding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.GroupAction](../../ProPCurveGroup/Assembly/GroupAction.lean) · [PuncturedCurveTower.TowerEmbedding](TowerEmbedding.lean) · [CompleteCurvesLocal.Statement](../Statement.lean) · [PuncturedCurveTower.UnramifiedSection](UnramifiedSection.lean) · [CompleteCurves.TowerEmbedding](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/TowerEmbedding.lean) · [PuncturedCurveTower.TowerEmbedding](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/CompleteCurvesLocal/PuncturedCurveTower/TowerEmbedding.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 3 | [PuncturedCurveTower/UnramifiedSection](UnramifiedSection.lean) → [CompleteCurves/UnramifiedSection](../../HomologyCharacter/ClosedSurfaceGroups/CompleteCurves/UnramifiedSection.lean) |
 | ProPGrothendieckConjecture | 3 | [PuncturedCurveTower/UnramifiedSection](UnramifiedSection.lean) → [DifferentialForms/Injectivity](../../../ProPGrothendieckConjecture/DifferentialForms/Injectivity.lean) |
 | Theorems.lean | 1 | [PuncturedCurveTower/Main](Main.lean) → [CompleteCurvesLocal/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

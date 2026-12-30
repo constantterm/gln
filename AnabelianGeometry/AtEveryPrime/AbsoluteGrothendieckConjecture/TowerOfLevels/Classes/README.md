@@ -16,17 +16,49 @@ One exit from this directory is [PairsPermute](PairsPermute.lean), imported by [
 
 [Classes/PairsPermute](PairsPermute.lean) → [CrossedProducts/Notation](../../WeakMarkings/CrossedProducts/Notation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PairsPermute.lean](PairsPermute.lean#L37) at line 37
+## Statement of `cl_m0_atEveryPrime`
 
-~~~lean
-theorem pairsPermuteClasses₂AtEveryPrime (hI : InAtEveryPrime p) : PairsPermuteClassesAtEveryPrime p := by
-~~~
+In this directory, [Classes.LevelZero02](LevelZero02.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightOneBound.lean](WeightOneBound.lean#L54) at line 54
+- $( x : \Phi . I \thinspace 0 )$
 
-~~~lean
-theorem norm_weightOne_lift_le_atEveryPrime (hI : InAtEveryPrime p) (hD : WeightZeroOneDecompositionAtEveryPrime p) (l : ℕ) (x' : Φ.I (l + 1)) (a : Φ.J 0)
-~~~
+The conclusion is
+
+$$
+\Phi . m \thinspace 0 \thinspace x = ( \Phi . z \thinspace 0 ) . m \thinspace ( \Phi . \mathsf{x0} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_m0_atEveryPrime
+    (x : Φ.I 0) :
+    Φ.m 0 x = (Φ.z 0).m (Φ.x0 x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic02"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.Classes.LevelZero02"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.Classes.LevelZero02"]
+    m3["Clusters02"]
+    m4["OneStep02"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Basic02](Basic02.lean) · [Classes.LevelZero02](LevelZero02.lean) · [Classes.LevelZero02](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/Classes/LevelZero02.lean) · [Classes.Clusters02](Clusters02.lean) · [Classes.OneStep02](OneStep02.lean) · [CoordinateLowerBound.Main](../CoordinateLowerBound/Main.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results.lean | 2 | [Classes/AncestorLimits](AncestorLimits.lean) → [TowerOfLevels/Results](../Results.lean) |
 | VisiblePoints | 2 | [Classes/LevelZero](LevelZero.lean) → [VisiblePoints/Conjugates](../VisiblePoints/Conjugates.lean) |
 | VisibleTransport | 2 | [Classes/ClassesAtPoint02](ClassesAtPoint02.lean) → [VisibleTransport/NoBasePoints](../VisibleTransport/NoBasePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Points](Points.lean), imported by [PiecesTheore
 
 [Cover/Points](Points.lean) → [AlgebraicClosure/CountableFamily](../../MainTheorem/PiecesTheorem/AlgebraicClosure/CountableFamily.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L112) at line 112
+## Statement of `consts_iff`
 
-~~~lean
-theorem toPow_legs {X : F.lin.Sub ι} (m : legField L n (F.incl X)) :
-~~~
+In this directory, [Cover.Defs](Defs.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Units.lean](Units.lean#L136) at line 136
+- $\lbrace X : F . \mathsf{lin} . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem small (f : Follows φ h v 0) (sc : φ.Scales h) (a : ℕ) : ∀ᶠ i in late, Count.Sizes.tilt {h} (φ.box (pairSys k (v i)) 0 a) (2 ^ a) ≤ 1 := by
-~~~
+The conclusion is
+
+$$
+F . \mathsf{consts} \thinspace X \leftrightarrow \mathsf{Neutral} \thinspace ( F . \mathsf{incl} \thinspace X )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem consts_iff
+    {X : F.lin.Sub ι} :
+    F.consts X ↔ Neutral (F.incl X)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FarPoints"]
+    m1["Defs"]
+    m2["Main"]
+    m3["Limit"]
+    m4["Heights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShtukaField.FarPoints](../../../AllRanks/ShtukaField/FarPoints.lean) · [Cover.Defs](Defs.lean) · [Codes.Main](../../../AllRanks/AmbientModel/Codes/Main.lean) · [Heights.Limit](../../../AllRanks/Heights/Limit.lean) · [Cover.Heights](Heights.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Shtuka | 3 | [Cover/Points](Points.lean) → [Shtuka/Points](../Shtuka/Points.lean) |
 | Bands | 2 | [Cover/Square](Square.lean) → [Bands/Units](../Bands/Units.lean) |
 | NearClass | 2 | [Cover/Factor](Factor.lean) → [Diagonal/Cover](../../NearClass/Diagonal/Cover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

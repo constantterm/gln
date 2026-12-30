@@ -16,11 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphy/Local
 
 [CharacterUniqueness/Main](Main.lean) → [LocalPath/Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `exists_weil_emb`
 
-~~~lean
-theorem char_ext {R : Type} [Monoid R] [TopologicalSpace R] [T2Space R] {a d : 𝒦.fixingSubgroup →* R} (ca : Continuous a)
-~~~
+In a related module on the import path, [Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \sigma : \mathsf{Emb} \thinspace p \thinspace K )$
+
+The conclusion is
+
+$$
+\exists w : \mathsf{Weil} \thinspace p , \forall x : K , \mathsf{gal} \thinspace w \thinspace x = \sigma \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_weil_emb
+    (σ : Emb p K) :
+    ∃ w : Weil p, ∀ x : K, gal w x = σ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilReciprocity"]
+    m1["Main"]
+    m2["DomainFamilies"]
+    m3["Concatenation"]
+    m4["Diagonal"]
+    m5["DegreesDigits<br/>ReciprocityWeil"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[Blocks.WeilReciprocity](../../../SolubleLayers/LinearMethod/Blocks/WeilReciprocity.lean) · [CharacterUniqueness.Main](Main.lean) · [Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [LocalPath.Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) · [Families.Diagonal](../../DeformationComponents/Families/Diagonal.lean) · [Blocks.DegreesDigitsReciprocityWeil](../../../SolubleLayers/LinearMethod/Blocks/DegreesDigitsReciprocityWeil.lean)
 
 ## Files here
 
@@ -47,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 1 | [CharacterUniqueness/Main](Main.lean) → [LocalPath/Concatenation](../../../AllFields/EveryField/Automorphy/LocalPath/Concatenation.lean) |
 | DeformationComponents | 1 | [CharacterUniqueness/Main](Main.lean) → [Families/Diagonal](../../DeformationComponents/Families/Diagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

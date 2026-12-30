@@ -16,17 +16,52 @@ One exit from this directory is [CubePullbackFormula](CubePullbackFormula.lean),
 
 [InvertibleSheaf/CubePullbackFormula](CubePullbackFormula.lean) → [LineBundles/JacobianExistenceOfFiniteBySections](../LineBundles/JacobianExistenceOfFiniteBySections.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CubePullbackFormula.lean](CubePullbackFormula.lean#L986) at line 986
+## Statement of `cls_mul_cls_dual`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso
-~~~
+In this directory, [InvertibleSheaf.CubePullbackFormula](CubePullbackFormula.lean#L758) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubePullbackFormulaMonoidal.lean](CubePullbackFormulaMonoidal.lean#L332) at line 332
+- $\lbrace A : T . \mathsf{Modules} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.nonempty_pullback_mul_mul_tensor_iso_monoidalV2
-~~~
+- $( \mathsf{hA} : \mathsf{Scheme} . \mathsf{Modules} . \mathsf{IsInvertible} \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{toSkeleton} \thinspace A \cdot \mathsf{toSkeleton} \thinspace ( \mathsf{Scheme} . \mathsf{Modules} . \mathsf{dual} \thinspace A ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cls_mul_cls_dual
+    {A : T.Modules}
+    (hA : Scheme.Modules.IsInvertible A) :
+    toSkeleton A * toSkeleton (Scheme.Modules.dual A) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativePicardZero"]
+    m1["CubePullbackFormula"]
+    m2["Functor"]
+    m3["Monoidal"]
+    m4["JacobianExistence<br/>OfFiniteBySections"]
+    m5["JacobianMultiplication<br/>DegreeInvertible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [InvertibleSheaf.CubePullbackFormula](CubePullbackFormula.lean) · [RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [SheafOfModules.Monoidal](../../../Definitions/SheafOfModules/Monoidal.lean) · [LineBundles.JacobianExistenceOfFiniteBySections](../LineBundles/JacobianExistenceOfFiniteBySections.lean) · [EndomorphismDegree.JacobianMultiplicationDegreeInvertible](../EndomorphismDegree/JacobianMultiplicationDegreeInvertible.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Polarisation | 2 | [InvertibleSheaf/CubePullbackFormulaMonoidal](CubePullbackFormulaMonoidal.lean) → [Polarisation/SymmetricMultiplicationPullback](../Polarisation/SymmetricMultiplicationPullback.lean) |
 | Functoriality | 1 | [InvertibleSheaf/FiniteSectionsBaseChange](FiniteSectionsBaseChange.lean) → [UnitaryShimuraVariety/AbelianSchemes](../../../../../Functoriality/SmallRank/Statements/UnitaryShimuraVariety/AbelianSchemes.lean) |
 | MumfordBundle | 1 | [InvertibleSheaf/CubePullbackFormulaMonoidal](CubePullbackFormulaMonoidal.lean) → [MumfordBundle/SliceMultiplicative](../MumfordBundle/SliceMultiplicative.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

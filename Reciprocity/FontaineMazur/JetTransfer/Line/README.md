@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Je
 
 [Line/Main](Main.lean) → [JetTransfer/Ground](../Ground.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `sectionWeightDefect_nonneg`
 
-~~~lean
-theorem exists_hasAllLines : ∃ (Λ : DepthSpace) (G : Ground Λ) (V : Places Λ) (_ : Registers G) (M : Models),
-~~~
+In this directory, [Line.Sections](Sections.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitOfGrounds.lean](LimitOfGrounds.lean#L86) at line 86
+- $( \mathsf{hz} : z . \mathbf{N1} \thinspace R )$
 
-~~~lean
-theorem HasBounds.limit {𝔩 : HeightOneSpectrum (𝓞 F)} (lim : D.Lim (fun i => c.factor i • V i 𝔩) (V' 𝔩))
-~~~
+- $( \mathsf{hx} : x \in \mathsf{Subbundle} . \mathsf{finiteDegree} \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `HasIntegerJumps`.
+
+The conclusion is
+
+$$
+0 \le \mathsf{lag} \thinspace s \thinspace z \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sectionWeightDefect_nonneg
+    (hz : z.HasIntegerJumps R)
+    (hx : x ∈ Subbundle.finiteDegree M) :
+    0 ≤ lag s z x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["Sections"]
+    m2["Reduction"]
+    m3["LimitsOfFamilies"]
+    m4["Bounds"]
+    m5["FiltrationStep"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Sections.RiemannRoch](../../../../GaussianModel/AbcAndZeta/Foundations/Sections/RiemannRoch.lean) · [Line.Sections](Sections.lean) · [ParabolicBundle.Reduction](../../../../GaussianModel/AbcAndZeta/ModuloPrime/ParabolicBundle/Reduction.lean) · [Line.LimitsOfFamilies](LimitsOfFamilies.lean) · [Line.Bounds](Bounds.lean) · [Line.FiltrationStep](FiltrationStep.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ground.lean | 1 | [Line/Main](Main.lean) → [JetTransfer/Ground](../Ground.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

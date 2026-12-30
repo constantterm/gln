@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Multipliers/Idea
 
 [Tails/Main](Main.lean) → [IdealMultipliers/Descent](../IdealMultipliers/Descent.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L20) at line 20
+## Statement of `_root_.RankTwoForms.Tails.on_emb`
 
-~~~lean
-theorem Origin.eventually_hasTails {δ : ℝ} (d : 0 < δ) :
-~~~
+In this directory, [Tails.MatrixInequality](MatrixInequality.lean#L118) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RigidSum.lean](RigidSum.lean#L53) at line 53
+- $( x : F \thinspace X )$
 
-~~~lean
-theorem deg_le (k : 1 ≤ K) (b : ∀ x, 1 ≤ x → ∀ X, Within 𝓕 𝓛 f (fun _ => x) X → 𝓕.deg (φ.jets X) i ≤ 𝓕.deg (φ.jets 1) i + K * x ^ 2) (x1 : 1 ≤ x)
-~~~
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( e \thinspace X ) \leftrightarrow \mathsf{On} \thinspace S \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.RankTwoForms.Tails.on_emb
+    (x : F X) :
+    On S (e X) ↔ On S X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExtremalSubmodules"]
+    m1["MatrixInequality"]
+    m2["Map"]
+    m3["JetProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tails.ExtremalSubmodules](ExtremalSubmodules.lean) · [Tails.MatrixInequality](MatrixInequality.lean) · [Hull.Map](../../../MaassForms/Variety/Hull/Map.lean) · [Tails.JetProduct](JetProduct.lean)
 
 ## Subdirectories
 
@@ -77,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatPointMass | 4 | [Tails/NearlyGenericPoints](NearlyGenericPoints.lean) → [FatDiagonals/GenericQuotient](../../FatPointMass/FatDiagonals/GenericQuotient.lean) |
 | IdealMultipliers | 1 | [Tails/Main](Main.lean) → [IdealMultipliers/Descent](../IdealMultipliers/Descent.lean) |
 | SharedClass | 1 | [Tails/Main](Main.lean) → [SharedClass/PowerJets](../SharedClass/PowerJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

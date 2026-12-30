@@ -16,17 +16,56 @@ One exit from this directory is [Square](Square.lean), imported by [Exact/Span/T
 
 [Chai/Square](Square.lean) → [Span/Torus](../Span/Torus.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Square.lean](Square.lean#L174) at line 174
+## Statement of `exists_of_sub_one_mem`
 
-~~~lean
-theorem exists_groupRing_mem (h : IsDiagonallyStable b I) (hp : (p : Iwasawa p (T × T)) ∈ I)
-~~~
+In this directory, [Chai.Subtorus](Subtorus.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Subtorus.lean](Subtorus.lean#L90) at line 90
+- $( \mathsf{hI} : \neg I \le . \mathsf{span} \thinspace \lbrace ( p : \mathsf{Iwasawa} \thinspace p \thinspace T ) \rbrace )$
 
-~~~lean
-theorem exists_groupRing_mem (hI : ¬I ≤ .span {(p : Iwasawa p T)}) :
-~~~
+- $\lbrace P : \mathsf{Ideal} \thinspace ( \mathsf{Iwasawa} \thinspace p \thinspace T ) \rbrace$
+
+- $[ P . \mathsf{IsPrime} ]$
+
+- $( \mathsf{hP} : I \le P )$
+
+The conclusion is
+
+$$
+\exists u \ne 1 , \mathsf{of} \thinspace p \thinspace u - 1 \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_sub_one_mem
+    (hI : ¬I ≤ .span {(p : Iwasawa p T)})
+    {P : Ideal (Iwasawa p T)}
+    [P.IsPrime]
+    (hP : I ≤ P) :
+    ∃ u ≠ 1, of p u - 1 ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Logarithm"]
+    m1["Subtorus"]
+    m2["Multipliers"]
+    m3["Rigidity"]
+    m4["Square"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Chai.Logarithm](Logarithm.lean) · [Chai.Subtorus](Subtorus.lean) · [Chai.Multipliers](Multipliers.lean) · [Iwasawa.Rigidity](../../Iwasawa/Rigidity.lean) · [Chai.Square](Square.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Image | 1 | [Chai/Square](Square.lean) → [Image/Subring](../Image/Subring.lean) |
 | Span | 1 | [Chai/Square](Square.lean) → [Span/Torus](../Span/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

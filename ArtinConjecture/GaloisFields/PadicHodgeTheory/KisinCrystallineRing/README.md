@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [KisinCrystallineRing/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L88) at line 88
+## Statement of `padicRestrictScalarsMatrix_mul`
 
-~~~lean
-theorem ArtinGalois.Loc.kisinCrystallineLiftingRings_holds : ArtinGalois.Loc.KisinCrystallineLiftingRings := fun _ _ _ k P h E hA fd L =>
-~~~
+In this directory, [KisinCrystallineRing.RestrictionOfScalars](RestrictionOfScalars.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteImage.lean](FiniteImage.lean#L98) at line 98
+- $( X \thinspace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace C )$
 
-~~~lean
-theorem fin_img (fd : FiniteDimensional ℚ_[p] E) {R : CompleteNoetherianLocalAlgebra E} (F : R.R →+* A)
-~~~
+The conclusion is
+
+$$
+\mathsf{rM} \thinspace e \thinspace ( X \cdot Y ) = \mathsf{rM} \thinspace e \thinspace X \cdot \mathsf{rM} \thinspace e \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicRestrictScalarsMatrix_mul
+    (X Y : Matrix (Fin n) (Fin n) C) :
+    rM e (X * Y) = rM e X * rM e Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BreuilKisinModules.Main"]
+    m1["RestrictionOfScalars"]
+    m2["Spanning"]
+    m3["KisinCrystalline<br/>Ring.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BreuilKisinModules.Main](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/Main.lean) · [KisinCrystallineRing.RestrictionOfScalars](RestrictionOfScalars.lean) · [AinfModules.Spanning](../../../../Functoriality/SmallRank/PadicHodgeTheory/AinfModules/Spanning.lean) · [KisinCrystallineRing.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 3 | [KisinCrystallineRing/TensorBasis](TensorBasis.lean) → [GermRepresentation/CrystallineScalarChange](../../Families/GermRepresentation/CrystallineScalarChange.lean) |
 | GaloisRepresentations | 2 | [KisinCrystallineRing/FiniteImage](FiniteImage.lean) → [IntegralModels/FiniteQuotient](../../GaloisRepresentations/IntegralModels/FiniteQuotient.lean) |
 | Assembly | 1 | [KisinCrystallineRing/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

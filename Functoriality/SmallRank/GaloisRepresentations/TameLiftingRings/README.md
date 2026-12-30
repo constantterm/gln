@@ -16,17 +16,49 @@ One exit from this directory is [CoefficientExtension](CoefficientExtension.lean
 
 [TameLiftingRings/CoefficientExtension](CoefficientExtension.lean) → [LiftingRings/MultisetTilings](../LiftingRings/MultisetTilings.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientExtension.lean](CoefficientExtension.lean#L818) at line 818
+## Statement of `mem_variablesIdeal_iff_constantCoeff`
 
-~~~lean
-theorem TameTaylorWilesSystems.T.iA : TameTaylorWilesSystems.T.ParahoricIharaAvoidance := TameTaylorWilesSystems.TameRingJordanTypes.iA
-~~~
+In this directory, [TameLiftingRings.LocalGaloisGroupStructure](LocalGaloisGroupStructure.lean#L507) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TypeDimension.lean](TypeDimension.lean#L1660) at line 1660
+- $\lbrace g : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace O \rbrace$
 
-~~~lean
-lemma P2 (A : CompleteNoetherianLocalAlgebra E) {ρ : Rep n A.R} (hρ : IsLift E (loc k P) ρb (maximalIdeal A.R) ρ) :
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{xx} \thinspace \sigma \thinspace O \leftrightarrow \mathsf{constantCoeff} \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_variablesIdeal_iff_constantCoeff
+    {g : MvPowerSeries σ O} :
+    g ∈ xx σ O ↔ constantCoeff g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticCurves"]
+    m1["LocalGalois<br/>GroupStructure"]
+    m2["WildInertia"]
+    m3["LocalStatements"]
+    m4["TypeDimension"]
+    m5["KhareWintenberger"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLiftingRings.AnalyticCurves](../LocalLiftingRings/AnalyticCurves.lean) · [TameLiftingRings.LocalGaloisGroupStructure](LocalGaloisGroupStructure.lean) · [WeilGroup.WildInertia](../../LocalFields/WeilGroup/WildInertia.lean) · [LiftingRings.LocalStatements](../LiftingRings/LocalStatements.lean) · [TameLiftingRings.TypeDimension](TypeDimension.lean) · [TensorProductLifting.KhareWintenberger](../TensorProductLifting/KhareWintenberger.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [TameLiftingRings/FlatnessAndPoints](FlatnessAndPoints.lean) → [AutomorphicSystems/UnlinkedSupports](../../HeckeAlgebras/AutomorphicSystems/UnlinkedSupports.lean) |
 | LiftingAnyWeight | 3 | [TameLiftingRings/CoefficientExtension](CoefficientExtension.lean) → [LiftingAnyWeight/UnipotentComponent](../LiftingAnyWeight/UnipotentComponent.lean) |
 | LiftingRings | 3 | [TameLiftingRings/CoefficientExtension](CoefficientExtension.lean) → [LiftingRings/MultisetTilings](../LiftingRings/MultisetTilings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

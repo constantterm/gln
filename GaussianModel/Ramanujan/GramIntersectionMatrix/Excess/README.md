@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ramanujan/GramIn
 
 [Excess/Main](Main.lean) → [GramIntersectionMatrix/IntersectionNumber](../IntersectionNumber.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L80) at line 80
+## Statement of `smap_iota_mul`
 
-~~~lean
-theorem euler_tor (d : V.G) :
-~~~
+In this directory, [Excess.Contractions](Contractions.lean#L142) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Zeros.lean](Zeros.lean#L49) at line 49
+- $( m \thinspace x )$
 
-~~~lean
-theorem Variety.BundleOfRank.eulerClass_eq_ncard [IsAlgClosed k] [X.Projective] [X.Integral] {E : X.Mod}
-~~~
+The conclusion is
+
+$$
+\mathsf{smap} \thinspace u \thinspace ( \iota \thinspace R \thinspace m \cdot x ) = \iota \thinspace S \thinspace ( u \thinspace m ) \cdot \mathsf{smap} \thinspace u \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smap_iota_mul
+    (m x) :
+    smap u (ι R m * x) = ι S (u m) * smap u x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Contractions"]
+    m1["KoszulHomology"]
+    m2["ExteriorPowers"]
+    m3["LineQuotient"]
+    m4["KoszulCycles"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[Excess.Contractions](Contractions.lean) · [Excess.KoszulHomology](KoszulHomology.lean) · [Excess.ExteriorPowers](ExteriorPowers.lean) · [Excess.LineQuotient](LineQuotient.lean) · [Excess.KoszulCycles](KoszulCycles.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cocycle | 1 | [Excess/Zeros](Zeros.lean) → [Cocycle/TopChernNumber](../Cocycle/TopChernNumber.lean) |
 | Cohomology | 1 | [Excess/Main](Main.lean) → [Variety/DiagonalSelfIntersection](../../../Cohomology/Variety/DiagonalSelfIntersection.lean) |
 | IntersectionNumber.lean | 1 | [Excess/Main](Main.lean) → [GramIntersectionMatrix/IntersectionNumber](../IntersectionNumber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

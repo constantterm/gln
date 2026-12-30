@@ -16,17 +16,54 @@ One exit from this directory is [LangTheorem](LangTheorem.lean), imported by [Sh
 
 [Statement/LangTheorem](LangTheorem.lean) → [LangTheorem/Main](../LangTheorem/Main.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LangTheorem.lean](LangTheorem.lean#L6) at line 6
+## Statement of `isInertiaAt_rat`
 
-~~~lean
-def LangTheoremOverIntegers [NoisesExist] (W : HeightedPlaceSystem) : Prop :=
-~~~
+In a related module on the import path, [NumberField.GaloisGroup](../../Weights/NumberField/GaloisGroup.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationHasShtuka.lean](RepresentationHasShtuka.lean#L15) at line 15
+- $( v : \mathsf{Place} \thinspace \mathbb{Q} )$
 
-~~~lean
-structure GoodPrime (p : ℕ) : Prop where
-~~~
+- $( \sigma : \mathbf{N1} \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `NumberFieldGaloisGroup`.
+
+The conclusion is
+
+$$
+\mathsf{IsInertiaAt} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsInertia} \thinspace ( \mathsf{below} \thinspace v ) \thinspace \sigma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isInertiaAt_rat
+    (v : Place ℚ)
+    (σ : NumberFieldGaloisGroup ℚ) :
+    IsInertiaAt v σ ↔ IsInertia (below v) σ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisGroup"]
+    m1["Statement.<br/>RepresentationHasShtuka"]
+    m2["Defs"]
+    m3["Shtuka.Representation<br/>HasShtuka"]
+    m4["Places"]
+    m5["Frobenius"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[NumberField.GaloisGroup](../../Weights/NumberField/GaloisGroup.lean) · [Statement.RepresentationHasShtuka](RepresentationHasShtuka.lean) · [Fibre.Defs](../Fibre/Defs.lean) · [Shtuka.RepresentationHasShtuka](../Shtuka/RepresentationHasShtuka.lean) · [NumberField.Places](../../Weights/NumberField/Places.lean) · [Galois.Frobenius](../Galois/Frobenius.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LangTheorem | 1 | [Statement/LangTheorem](LangTheorem.lean) → [LangTheorem/Main](../LangTheorem/Main.lean) |
 | Shtuka | 1 | [Statement/RepresentationHasShtuka](RepresentationHasShtuka.lean) → [Shtuka/RepresentationHasShtuka](../Shtuka/RepresentationHasShtuka.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

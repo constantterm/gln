@@ -16,11 +16,57 @@ One exit from this directory is [Statement](Statement.lean), imported by [Repres
 
 [BorelWeil/Statement](Statement.lean) → [IntegralHighestWeight/Statement](../IntegralHighestWeight/Statement.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L8) at line 8
+## Statement of `RatPol.at_rat`
 
-~~~lean
-def BorelWeilPolynomials.ent (τ : Fin m → F →+* ℂ) {d : Fin m → ℕ} (ξ : ∀ i, GL (Fin N) ℂ →* WeilDeligneTheory.Mat (d i) ℂ) (x : GL (Fin N) F)
-~~~
+In a related module on the import path, [IntegralHighestWeight.RationalPolynomials](../IntegralHighestWeight/RationalPolynomials.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{C} \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hf} : \mathsf{RatPol} \thinspace f )$
+
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace \mathbb{Q} )$
+
+Here $\mathbf{N1}$ denotes `rationalToComplexGL`.
+
+The conclusion is
+
+$$
+\exists q : \mathbb{Q} , f \thinspace ( \mathbf{N1} \thinspace h ) = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem RatPol.at_rat
+    {f : GL (Fin N) ℂ → ℂ}
+    (hf : RatPol f)
+    (h : GL (Fin N) ℚ) :
+    ∃ q : ℚ, f (rationalToComplexGL h) = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelWeil.Statement"]
+    m1["RationalPolynomials"]
+    m2["WeightsAndLevels"]
+    m3["IntegralHighest<br/>Weight.Statement"]
+    m4["BorelWeil"]
+    m5["HighestWeight"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m1 --> m5
+```
+
+[BorelWeil.Statement](Statement.lean) · [IntegralHighestWeight.RationalPolynomials](../IntegralHighestWeight/RationalPolynomials.lean) · [TotallyComplexFields.WeightsAndLevels](../../../GaloisFields/Statements/TotallyComplexFields/WeightsAndLevels.lean) · [IntegralHighestWeight.Statement](../IntegralHighestWeight/Statement.lean) · [Control.BorelWeil](../../../AllFields/Lifts/Classicality/Control/BorelWeil.lean) · [AlgebraicCoefficients.HighestWeight](../../../AllFields/EveryField/PatchedComplexes/CuspForms/AlgebraicCoefficients/HighestWeight.lean)
 
 ## Files here
 
@@ -46,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntegralHighestWeight | 2 | [BorelWeil/Statement](Statement.lean) → [IntegralHighestWeight/RationalPolynomials](../IntegralHighestWeight/RationalPolynomials.lean) |
 | AllFields | 1 | [BorelWeil/Statement](Statement.lean) → [Control/BorelWeil](../../../AllFields/Lifts/Classicality/Control/BorelWeil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Laws](Laws.lean), imported by [TranscendenceDeg
 
 [UniformVariables/Laws](Laws.lean) → [Parts/Part02](../../TranscendenceDegreeOne/Parts/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Laws.lean](Laws.lean#L54) at line 54
+## Statement of `probability_mono_of_imp`
 
-~~~lean
-theorem uniform_variable_laws : MonomialMatrixLimitStatement := by
-~~~
+In this directory, [UniformVariables.NearUniformAgreement](NearUniformAgreement.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Calculus.lean](Calculus.lean#L169) at line 169
+- $\lbrace p \thinspace q : \Omega \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem det_int {Ω : Type} {Y : Setoid Ω} {f : Ω → ℤ} {c : ℕ} (h : ∀ ω ω', Y ω ω' → |f ω' - f ω| ≤ c) :
-~~~
+- $( h : \forall \omega , p \thinspace \omega \to q \thinspace \omega )$
+
+The conclusion is
+
+$$
+\mathsf{FiniteEntropy}_{2} . \mathsf{pr} \thinspace p \le \mathsf{FiniteEntropy}_{2} . \mathsf{pr} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem probability_mono_of_imp
+    {p q : Ω → Prop}
+    (h : ∀ ω, p ω → q ω) :
+    FiniteEntropy₂.pr p ≤ FiniteEntropy₂.pr q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatsAndTails"]
+    m1["NearUniformAgreement"]
+    m2["Laws"]
+    m3["DistancesToSteps"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[UniformVariables.FlatsAndTails](FlatsAndTails.lean) · [UniformVariables.NearUniformAgreement](NearUniformAgreement.lean) · [UniformVariables.Laws](Laws.lean) · [UniformVariables.DistancesToSteps](DistancesToSteps.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GradedLattices | 3 | [UniformVariables/DistancesToSteps](DistancesToSteps.lean) → [GradedLattices/WeightedIndependentSums](../../GradedLattices/WeightedIndependentSums.lean) |
 | Parts | 1 | [UniformVariables/DistancesToSteps](DistancesToSteps.lean) → [Parts/Part03](../Parts/Part03.lean) |
 | TranscendenceDegreeOne | 1 | [UniformVariables/Laws](Laws.lean) → [Parts/Part02](../../TranscendenceDegreeOne/Parts/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

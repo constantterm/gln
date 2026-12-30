@@ -16,17 +16,55 @@ One exit from this directory is [Extension](Extension.lean), imported by [Genera
 
 [Eigenfunctionals/Extension](Extension.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L10) at line 10
+## Statement of `stab`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q3 → SatakeUniqueness.SatakeParametersUnique₂ → AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_cu…
-~~~
+In this directory, [Eigenfunctionals.RightAction](RightAction.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointEigenvector.lean](JointEigenvector.lean#L14) at line 14
+- $( C : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : LocalZetaFunction.ClassClosedUnderSpan → ClassAdmissibility.ClassInnerProductProperties → JointEigenvalueAnisotropicForm → FixedVectorsFiniteDimensional → IwahoriEndomorphismsCommute → Ex…
-~~~
+- $( \psi_{0} : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+- $( h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( v . \mathsf{adicCompletion} \thinspace k ) )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`, $\mathbf{N2}$ denotes `LocalRightTranslation`.
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \psi_{0} , \mathbf{N2}_{3} \thinspace v \thinspace h \thinspace x \in \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \psi_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem stab
+    (C : AdelicGLComponentProperties k n)
+    (ψ₀ : G k n → ℂ)
+    (h : GL (Fin n) (v.adicCompletion k)) :
+    ∀ x ∈ spn {v} ψ₀, LocalRightTranslation₃ v h x ∈ spn {v} ψ₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwahoriConjugation"]
+    m1["RightAction"]
+    m2["InnerProductFunctional"]
+    m3["RamifiedEmbedding"]
+    m4["UnramifiedEmbedding"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Eigenfunctionals.IwahoriConjugation](IwahoriConjugation.lean) · [Eigenfunctionals.RightAction](RightAction.lean) · [Eigenfunctionals.InnerProductFunctional](InnerProductFunctional.lean) · [PrincipalSeriesEmbedding.RamifiedEmbedding](../PrincipalSeriesEmbedding/RamifiedEmbedding.lean) · [PrincipalSeriesEmbedding.UnramifiedEmbedding](../PrincipalSeriesEmbedding/UnramifiedEmbedding.lean)
 
 ## Files here
 
@@ -70,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaMultiplicativity | 1 | [Eigenfunctionals/RightAction](RightAction.lean) → [IwahoriVectors/Factorisation](../../GammaMultiplicativity/IwahoriVectors/Factorisation.lean) |
 | InnerProducts | 1 | [Eigenfunctionals/RightAction](RightAction.lean) → [InnerProducts/DiagonalCharacterKey](../InnerProducts/DiagonalCharacterKey.lean) |
 | PrincipalSeriesZeta | 1 | [Eigenfunctionals/DominantDiagonal](DominantDiagonal.lean) → [PrincipalSeriesZeta/SupportInvariance](../PrincipalSeriesZeta/SupportInvariance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

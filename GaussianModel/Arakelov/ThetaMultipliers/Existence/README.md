@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Arakelov/ThetaMu
 
 [Existence/Main](Main.lean) → [ThetaMultipliers/HereditaryMultipliers](../HereditaryMultipliers.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `Linear.exists_tate`
 
-~~~lean
-theorem exists_point (n) : ∃ Θ : Tate R 0, Θ.Generates ∧ Θ.IsHereditary 3 n := by
-~~~
+In this directory, [Existence.TwoSidedResolutions](TwoSidedResolutions.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrapowerSolutions.lean](UltrapowerSolutions.lean#L58) at line 58
+- $( \Theta : \mathsf{Linear} \thinspace R \thinspace r )$
 
-~~~lean
-theorem exists_solution [HasCopies L] {J : Type} [Fintype ι] [Countable J] (a b : J → ι → Op (constants L).lin) (c : J → Op (constants L).lin)
-~~~
+- $( t : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists \Xi : \mathsf{Tate} \thinspace R \thinspace r , \Xi . 1 = \Theta \land t \le \Xi . t \land \Xi . \mathsf{Generates}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Linear.exists_tate
+    (Θ : Linear R r)
+    (t : ℤ) :
+    ∃ Ξ : Tate R r, Ξ.1 = Θ ∧ t ≤ Ξ.t ∧ Ξ.Generates
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelationModule"]
+    m1["TwoSidedResolutions"]
+    m2["CountableConstants"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KanExtension.RelationModule](../KanExtension/RelationModule.lean) · [Existence.TwoSidedResolutions](TwoSidedResolutions.lean) · [Vanishing.CountableConstants](../Vanishing/CountableConstants.lean) · [Existence.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HereditaryMultipliers.lean | 2 | [Existence/Main](Main.lean) → [ThetaMultipliers/HereditaryMultipliers](../HereditaryMultipliers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

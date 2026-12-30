@@ -16,17 +16,43 @@ One exit from this directory is [DualGraph](DualGraph.lean), imported by [Teichm
 
 [VanishingCycles/DualGraph](DualGraph.lean) → [Prym/VanishingCycles](../VanishingCycles.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualGraph.lean](DualGraph.lean#L77) at line 77
+## Statement of `IsSide.exists_branch`
 
-~~~lean
-theorem exists_isStableCover [RiemannExistence] (A : Type) [CommGroup A] [Finite A] (hc : X.IsConnected)
-~~~
+In this directory, [VanishingCycles.Graphs](Graphs.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L125) at line 125
+- $( h : \Gamma . \mathsf{IsSide} \thinspace G \thinspace S )$
 
-~~~lean
-theorem stabilizer_le_ker [Finite A] [FaithfulSMul H F] [∀ w : Place k F, IsCyclic (stabilizer H w)] {χ : H →* A}
-~~~
+The conclusion is
+
+$$
+\exists b , \Gamma . \mathsf{Leaves} \thinspace S \thinspace b \land \forall a , \Gamma . \mathsf{Leaves} \thinspace S \thinspace a \to a \in \mathsf{orbit} \thinspace G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSide.exists_branch
+    (h : Γ.IsSide G S) :
+    ∃ b, Γ.Leaves S b ∧ ∀ a, Γ.Leaves S a → a ∈ orbit G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Graphs"]
+    m1["Homology"]
+    m2["DualGraph"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[VanishingCycles.Graphs](Graphs.lean) · [VanishingCycles.Homology](Homology.lean) · [VanishingCycles.DualGraph](DualGraph.lean)
 
 ## Files here
 
@@ -56,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VanishingCycles.lean | 1 | [VanishingCycles/DualGraph](DualGraph.lean) → [Prym/VanishingCycles](../VanishingCycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

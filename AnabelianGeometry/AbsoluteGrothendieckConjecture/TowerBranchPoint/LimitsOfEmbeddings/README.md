@@ -16,17 +16,55 @@ One exit from this directory is [PlaceCaseReduction](PlaceCaseReduction.lean), i
 
 [LimitsOfEmbeddings/PlaceCaseReduction](PlaceCaseReduction.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceCaseReduction.lean](PlaceCaseReduction.lean#L23) at line 23
+## Statement of `fixedField_antitone₃`
 
-~~~lean
-theorem zeros_limit_of_placeCase (h : In p) (hpl : placeCase p) : ThirdPartStatement p := by
-~~~
+In this directory, [LimitsOfEmbeddings.EmbeddingLimit](EmbeddingLimit.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoordinateLimit.lean](CoordinateLimit.lean#L16) at line 16
+- $( T : \mathsf{Pre0} \thinspace A )$
 
-~~~lean
-theorem exists_isPt_tendsto_coordinates (h : In p) (T : Pre A) {z : Pt M} {z' : Pt M'} (s : Step z z') {g : Fin (M'.d + 1) → T.KK}
-~~~
+- $\lbrace U \thinspace W : \mathsf{Subgroup} \thinspace X . F \rbrace$
+
+- $( \mathsf{hWU} : W \le U )$
+
+The conclusion is
+
+$$
+T . M \thinspace U \le T . M \thinspace W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedField_antitone₃
+    (T : Pre0 A)
+    {U W : Subgroup X.F}
+    (hWU : W ≤ U) :
+    T.M U ≤ T.M W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearIndependence"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.LimitsOfEmbeddings.EmbeddingLimit"]
+    m2["UltraproductLinearity"]
+    m3["Pigeonhole"]
+    m4["CoordinateLimit"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Tower<br/>BranchPoint.LimitsOfEmbeddings.EmbeddingLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitsOfEmbeddings.LinearIndependence](LinearIndependence.lean) · [LimitsOfEmbeddings.EmbeddingLimit](EmbeddingLimit.lean) · [LimitsOfEmbeddings.UltraproductLinearity](UltraproductLinearity.lean) · [CuspClasses.Pigeonhole](../../TowersToLine/CuspClasses/Pigeonhole.lean) · [LimitsOfEmbeddings.CoordinateLimit](CoordinateLimit.lean) · [LimitsOfEmbeddings.EmbeddingLimit](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/LimitsOfEmbeddings/EmbeddingLimit.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedTowers | 3 | [LimitsOfEmbeddings/LimitHomomorphism](LimitHomomorphism.lean) → [SimpleZeros/DifferenceQuotients](../../UnramifiedTowers/SimpleZeros/DifferenceQuotients.lean) |
 | BranchPointFromStatements.lean | 1 | [LimitsOfEmbeddings/PlaceCaseReduction](PlaceCaseReduction.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | CuspClasses | 1 | [LimitsOfEmbeddings/DerivationLeibnizRule](DerivationLeibnizRule.lean) → [CuspClasses/ZeroExistenceChainRule](../CuspClasses/ZeroExistenceChainRule.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

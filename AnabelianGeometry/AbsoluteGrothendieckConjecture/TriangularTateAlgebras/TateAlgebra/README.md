@@ -16,17 +16,50 @@ One exit from this directory is [PrincipalUnits](PrincipalUnits.lean), imported 
 
 [TateAlgebra/PrincipalUnits](PrincipalUnits.lean) → [TriangularTateAlgebras/GaussNormReduction](../GaussNormReduction.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalUnits.lean](PrincipalUnits.lean#L18) at line 18
+## Statement of `integralSeries_iff_unitGaussNorm_le_one`
 
-~~~lean
-theorem exists_restricted_inv_of_unitGaussNorm_sub_one_lt [CompleteSpace K] {u : MvPowerSeries σ K} (hu : IsInUnitTateAlgebra u) (h1 : gn (u - 1) < 1) :
-~~~
+In this directory, [TateAlgebra.Basic](Basic.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionSubstitution.lean](ReductionSubstitution.lean#L46) at line 46
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace K \rbrace$
 
-~~~lean
-theorem isReduction_subst [Fintype σ] {a : σ → MvPowerSeries τ K} {A : σ → MvPolynomial τ r.k}
-~~~
+- $( \mathsf{hf} : \mathbf{N1} \thinspace f )$
+
+Here $\mathbf{N1}$ denotes `IsInUnitTateAlgebra`, $\mathbf{N2}$ denotes `HasIntegralCoeffs`.
+
+The conclusion is
+
+$$
+\mathbf{N2}_{3} \thinspace f \leftrightarrow \mathsf{gn} \thinspace f \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem integralSeries_iff_unitGaussNorm_le_one
+    {f : MvPowerSeries σ K}
+    (hf : IsInUnitTateAlgebra f) :
+    HasIntegralCoeffs₃ f ↔ gn f ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolyradiusGaussNorm"]
+    m1["Basic"]
+    m2["GaussNormMultiplicative"]
+    m3["Reduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TateAlgebra.PolyradiusGaussNorm](PolyradiusGaussNorm.lean) · [TateAlgebra.Basic](Basic.lean) · [TateAlgebra.GaussNormMultiplicative](GaussNormMultiplicative.lean) · [TateAlgebra.Reduction](Reduction.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussNormReduction.lean | 4 | [TateAlgebra/PrincipalUnits](PrincipalUnits.lean) → [TriangularTateAlgebras/GaussNormReduction](../GaussNormReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

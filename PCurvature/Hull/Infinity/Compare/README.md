@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Hull/Infinity/Ma
 
 [Compare/Main](Main.lean) → [Infinity/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `moderate`
 
-~~~lean
-theorem near_of_deep (h : Deep e (.mk φ) s θ (Φ.op U V fun i => (A i).map e) (Φ.op U W fun i => (T i).map e) X) (l : t < s) (l' : 4 * θ < θ') :
-~~~
+In this directory, [Compare.Ranks](Ranks.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Ranks.lean](Ranks.lean#L143) at line 143
+- $( h : \mathsf{Stands} \thinspace e \thinspace \varphi \thinspace \Phi \thinspace U \thinspace V \thinspace a \thinspace x )$
 
-~~~lean
-theorem Stands.thin (h : Stands e φ Φ U V a x) (le : ∀ᶠ k in atTop, meanRk e (.mk φ) t (x k) ≤ θ) (l : s < t) (l' : θ < θ') : Thin Q s θ' a := by
-~~~
+The conclusion is
+
+$$
+\exists s \le 0 , \mathsf{Tiny} \thinspace s \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moderate
+    (h : Stands e φ Φ U V a x) :
+    ∃ s ≤ 0, Tiny s a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Split"]
+    m1["Ranks"]
+    m2["Spans"]
+    m3["Mean"]
+    m4["Main"]
+    m5["Numbers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compare.Split](Split.lean) · [Compare.Ranks](Ranks.lean) · [Steps.Spans](../../Steps/Spans.lean) · [Complex.Mean](../../Complex/Mean.lean) · [Compare.Main](Main.lean) · [Infinity.Numbers](../Numbers.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Compare/Main](Main.lean) → [Infinity/Main](../Main.lean) |
 | Numbers.lean | 1 | [Compare/Ranks](Ranks.lean) → [Infinity/Numbers](../Numbers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

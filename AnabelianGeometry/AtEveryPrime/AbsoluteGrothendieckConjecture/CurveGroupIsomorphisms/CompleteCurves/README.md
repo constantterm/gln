@@ -16,17 +16,52 @@ One exit from this directory is [FieldAction](FieldAction.lean), imported by [Ab
 
 [CompleteCurves/FieldAction](FieldAction.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FieldAction.lean](FieldAction.lean#L12) at line 12
+## Statement of `z0_op_atEveryPrime`
 
-~~~lean
-theorem z0_desc_atEveryPrime {c : Prop} (hI : IsomOverOpenSubgroupFromFieldsAtEveryPrime p c) : GroupActionDescentToFieldAtEveryPrime p c := by
-~~~
+In this directory, [CompleteCurves.TowerTransport](TowerTransport.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupIsomorphisms.lean](GroupIsomorphisms.lean#L36) at line 36
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem z0_isom_atEveryPrime (h : AbsoluteGrothendieck.ClosedSurfaceTowers.N.InAtEveryPrime p) : IsomTheoremCompleteCurvesAtEveryPrime p := by
-~~~
+- $( h : T . E = \top )$
+
+Here $\mathbf{N1}$ denotes `PreAtEveryPrime`.
+
+The conclusion is
+
+$$
+T . \mathsf{HasOpenGroup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem z0_op_atEveryPrime
+    (T : PreAtEveryPrime A)
+    (h : T.E = ⊤) :
+    T.HasOpenGroup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowerRigidity"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Curve<br/>GroupIsomorphisms.CompleteCurves.TowerTransport"]
+    m2["TowerUniqueness"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CurveGroupIsomorphisms.CompleteCurves.TowerTransport"]
+    m4["GroupIsomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CompleteCurves.TowerRigidity](TowerRigidity.lean) · [CompleteCurves.TowerTransport](TowerTransport.lean) · [CompleteCurves.TowerUniqueness](TowerUniqueness.lean) · [CompleteCurves.TowerTransport](../../../../AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/CompleteCurves/TowerTransport.lean) · [CompleteCurves.GroupIsomorphisms](GroupIsomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [CompleteCurves/FieldAction](FieldAction.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

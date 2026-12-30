@@ -16,17 +16,45 @@ One exit from this directory is [ArchimedeanCoordinates](ArchimedeanCoordinates.
 
 [StarAlgebraForms/ArchimedeanCoordinates](ArchimedeanCoordinates.lean) → [PoincareLemma/ScalarForms](../ScalarForms.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArchimedeanCoordinates.lean](ArchimedeanCoordinates.lean#L138) at line 138
+## Statement of `cmType_conjEmbedding_iff`
 
-~~~lean
-theorem cone (g : (ArchimedeanMatrixAlgebra₄ D j)ˣ) : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ k : (ArchimedeanMatrixAlgebra₄ D j)ˣ, k.1 * star k.1 = t • (g.1 * star g.1) + (1 - t) • 1 := by
-~~~
+In this directory, [StarAlgebraForms.ArchimedeanCoordinates](ArchimedeanCoordinates.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Cone.lean](Cone.lean#L136) at line 136
+- $( \iota )$
 
-~~~lean
-theorem Basic.exact (cone : ∀ g : Aˣ, ∀ t ∈ Icc (0 : ℝ) 1, ∃ k : Aˣ, k.1 * star k.1 = t • (g.1 * star g.1) + (1 - t) • 1)
-~~~
+The conclusion is
+
+$$
+\mathsf{Phi} \thinspace D \thinspace j \thinspace ( \mathsf{cj} \thinspace D \thinspace \iota ) \leftrightarrow \neg \mathsf{Phi} \thinspace D \thinspace j \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_conjEmbedding_iff
+    (ι) :
+    Phi D j (cj D ι) ↔ ¬ Phi D j ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["ArchimedeanCoordinates"]
+    m2["DeRhamResolution"]
+    m3["ScalarForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StarAlgebraForms.Cone](Cone.lean) · [StarAlgebraForms.ArchimedeanCoordinates](ArchimedeanCoordinates.lean) · [CochainModel.DeRhamResolution](../../../../GaloisFields/Statements/CochainModel/DeRhamResolution.lean) · [PoincareLemma.ScalarForms](../ScalarForms.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ScalarForms.lean | 1 | [StarAlgebraForms/ArchimedeanCoordinates](ArchimedeanCoordinates.lean) → [PoincareLemma/ScalarForms](../ScalarForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

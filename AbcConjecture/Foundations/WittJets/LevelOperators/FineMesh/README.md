@@ -16,17 +16,50 @@ One exit from this directory is [Lucas](Lucas.lean), imported by [WittJets/Level
 
 [FineMesh/Lucas](Lucas.lean) → [LevelOperators/FineFunctions](../FineFunctions.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lucas.lean](Lucas.lean#L94) at line 94
+## Statement of `digitFunctions_mul`
 
-~~~lean
-theorem measurable_red_digitFunctions (hp : 1 < p) (D : ℕ) :
-~~~
+In this directory, [FineMesh.Lucas](Lucas.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedSpan.lean](ClosedSpan.lean#L116) at line 116
+- $( \mathsf{hp} : p \ne 0 )$
 
-~~~lean
-theorem periodic_red {β : Type} {p D : ℕ} {f : ℝ → β} (hf : Function.Periodic f (1 / (p : ℝ) ^ D)) (a : ℝ) :
-~~~
+- $( D : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{digitFunctions} \thinspace K \thinspace p \thinspace D , \forall f^{\prime} \in \mathsf{digitFunctions} \thinspace K \thinspace p \thinspace D , f \cdot f^{\prime} \in \mathsf{digitFunctions} \thinspace K \thinspace p \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem digitFunctions_mul
+    (hp : p ≠ 0)
+    (D : ℕ) :
+    ∀ f ∈ digitFunctions K p D, ∀ f' ∈ digitFunctions K p D, f * f' ∈ digitFunctions K p D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedSpan"]
+    m1["Lucas"]
+    m2["Defs"]
+    m3["LucasTheorem"]
+    m4["FineFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FineMesh.ClosedSpan](ClosedSpan.lean) · [FineMesh.Lucas](Lucas.lean) · [GradedStructure.Defs](../../../JetTheory/GradedStructure/Defs.lean) · [TripodContact.LucasTheorem](../../../HarderNarasimhan/TripodContact/LucasTheorem.lean) · [LevelOperators.FineFunctions](../FineFunctions.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FineFunctions.lean | 1 | [FineMesh/Lucas](Lucas.lean) → [LevelOperators/FineFunctions](../FineFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

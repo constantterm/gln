@@ -16,17 +16,42 @@ One exit from this directory is [CharacterOrder](CharacterOrder.lean), imported 
 
 [WithLevel/CharacterOrder](CharacterOrder.lean) → [FunctionFieldReciprocity/Ramification](../../ClassFieldTheory/FunctionFieldReciprocity/Ramification.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOrder.lean](CharacterOrder.lean#L15) at line 15
+## Statement of `etOrd_holds`
 
-~~~lean
-theorem etOrd_holds : EtOrd := by
-~~~
+In this directory, [WithLevel.CharacterOrder](CharacterOrder.lean#L15) gives the following theorem. Section variables and instances remain in scope.
 
-From [InertiaAverages.lean](InertiaAverages.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-def frobeniusValuationSubringOver {ka K : Type} [Field ka] [Field K] [Algebra ka K] (x : B.HPlace ka K) :
-~~~
+$$
+\mathsf{EtOrd}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etOrd_holds :
+    EtOrd
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedTraces"]
+    m1["CharacterOrder"]
+    m2["Density"]
+    m3["Ramification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WithLevel.InducedTraces](InducedTraces.lean) · [WithLevel.CharacterOrder](CharacterOrder.lean) · [FrobeniusElements.Density](../../ClassFieldTheory/FrobeniusElements/Density.lean) · [FunctionFieldReciprocity.Ramification](../../ClassFieldTheory/FunctionFieldReciprocity/Ramification.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 1 | [WithLevel/LocalRelation](LocalRelation.lean) → [MultiplicativeMaps/Defs](../../Algebra/MultiplicativeMaps/Defs.lean) |
 | Unipotence | 1 | [WithLevel/Conclusion](Conclusion.lean) → [Unipotence/Defs](../Unipotence/Defs.lean) |
 | Valuations | 1 | [WithLevel/Statement](Statement.lean) → [TameInertia/Statement02](../../Valuations/TameInertia/Statement02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

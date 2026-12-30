@@ -16,17 +16,53 @@ One exit from this directory is [NumericalBounds](NumericalBounds.lean), importe
 
 [LatticeBounds/NumericalBounds](NumericalBounds.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [NumericalBounds.lean](NumericalBounds.lean#L129) at line 129
+## Statement of `mem_up`
 
-~~~lean
-theorem AbelianUniformBounds.P.num : AbelianUniformBounds.NumericalBounds₂ :=
-~~~
+In this directory, [LatticeBounds.Part01](Part01.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L256) at line 256
+- $\lbrace A : \mathsf{Matrix} \thinspace \kappa \thinspace \iota \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem AbelianUniformBounds.P.prj (adj : AbelianUniformBounds.AdjointClosureOfEndomorphisms) (num : AbelianUniformBounds.NumericalBounds₂) : AbelianUniformBounds.HomProjectionBound := by
-~~~
+- $\lbrace Q : \mathsf{LieSubalgebra} \thinspace \mathbb{Q} \thinspace ( \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbb{Q} ) \rbrace$
+
+- $\lbrace x : \mathsf{Matrix} \thinspace \kappa \thinspace \kappa \thinspace \mathbb{Q} \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{up} \thinspace A \thinspace Q \leftrightarrow \exists y \in Q , x \cdot A = A \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_up
+    {A : Matrix κ ι ℚ}
+    {Q : LieSubalgebra ℚ (Matrix ι ι ℚ)}
+    {x : Matrix κ κ ℚ} :
+    x ∈ up A Q ↔ ∃ y ∈ Q, x * A = A * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMarkingStatements"]
+    m1["Part01"]
+    m2["UniformBounds.Main"]
+    m3["Adjoint"]
+    m4["TeichmullerForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UniformBounds.LatticeMarkingStatements](../LatticeMarkingStatements.lean) · [LatticeBounds.Part01](Part01.lean) · [UniformBounds.Main](../Main.lean) · [Endomorphisms.Adjoint](../Endomorphisms/Adjoint.lean) · [TeichmullerForms.Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativeMain.lean | 5 | [LatticeBounds/IntegerMatrixBox](IntegerMatrixBox.lean) → [UniformBounds/RelativeMain](../RelativeMain.lean) |
 | AnabelianGeometry | 1 | [LatticeBounds/NumericalBounds](NumericalBounds.lean) → [Galois/TateModule](../../../AnabelianGeometry/TeichmullerForms/Siegel/Galois/TateModule.lean) |
 | AndrePinkZannier | 1 | [LatticeBounds/Projection](Projection.lean) → [AndrePinkZannier/Isf](../AndrePinkZannier/Isf.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

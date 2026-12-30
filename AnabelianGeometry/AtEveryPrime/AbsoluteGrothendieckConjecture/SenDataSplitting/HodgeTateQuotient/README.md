@@ -16,17 +16,51 @@ One exit from this directory is [QuotientHodgeTateData](QuotientHodgeTateData.le
 
 [HodgeTateQuotient/QuotientHodgeTateData](QuotientHodgeTateData.lean) → [TorsionTranslateSplitting/Conclusion](../TorsionTranslateSplitting/Conclusion.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [QuotientHodgeTateData.lean](QuotientHodgeTateData.lean#L10) at line 10
+## Statement of `exists_ne_zero_mem_Hw_top_one_atEveryPrime`
 
-~~~lean
-theorem hodgeTateQuotientExists_of_two_le_atEveryPrime (hp3 : 2 ≤ p) : AbsoluteGrothendieck.W71.TorsionTranslateSplitting.hodgeTateQuotientExists p := by
-~~~
+In a related module on the import path, [Existence.WeightOneOccurs](../../ClosedSurfaceGroups/Existence/WeightOneOccurs.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatorBasis.lean](AnnihilatorBasis.lean#L12) at line 12
+- $( B : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_weight_basis_annihilator_atEveryPrime (hp : 2 ≤ p) (hHT : openActionHodgeTateData p d e act c up) {d0 : ℕ} (ι : Fin (d0 + 1) ↪ Fin (d + 1))
-~~~
+Here $\mathbf{N1}$ denotes `BaseAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists \varphi \in \mathsf{HomsOfWeight}_{2} \thinspace p \thinspace B . \rho \thinspace \top \thinspace 1 , \varphi \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_zero_mem_Hw_top_one_atEveryPrime
+    (B : BaseAtEveryPrime p) :
+    ∃ φ ∈ HomsOfWeight₂ p B.ρ ⊤ 1, φ ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateVanishing"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m2["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataSplitting.HodgeTateQuotient.WeightFormFamily"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataSplitting.HodgeTateQuotient.WeightFormFamily"]
+    m4["AnnihilatorBasis"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceGroups.Existence.WeightOneOccurs"]
+    m0 --> m1
+    m0 --> m2
+    m3 --> m2
+    m2 --> m4
+    m5 --> m1
+```
+
+[WeightOneOccurrence.TateVanishing](../../OpenGroupSplitting/WeightOneOccurrence/TateVanishing.lean) · [Existence.WeightOneOccurs](../../ClosedSurfaceGroups/Existence/WeightOneOccurs.lean) · [HodgeTateQuotient.WeightFormFamily](WeightFormFamily.lean) · [HodgeTateQuotient.WeightFormFamily](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/HodgeTateQuotient/WeightFormFamily.lean) · [HodgeTateQuotient.AnnihilatorBasis](AnnihilatorBasis.lean) · [Existence.WeightOneOccurs](../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/Existence/WeightOneOccurs.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TorsionTranslateSplitting | 1 | [HodgeTateQuotient/QuotientHodgeTateData](QuotientHodgeTateData.lean) → [TorsionTranslateSplitting/Conclusion](../TorsionTranslateSplitting/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

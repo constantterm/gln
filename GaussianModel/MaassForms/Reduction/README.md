@@ -16,17 +16,45 @@ One exit from this directory is [ValuationRanks/PairRanks](ValuationRanks/PairRa
 
 [ValuationRanks/PairRanks](ValuationRanks/PairRanks.lean) → [Compare/Main](../../../PCurvature/Hull/Infinity/Compare/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ValuationRanks/PairRanks.lean](ValuationRanks/PairRanks.lean#L105) at line 105
+## Statement of `graphIso_rk`
 
-~~~lean
-theorem isClosed_general (f : Mat ι κ) : IsClosed {A | ϖ.General f A} := by
-~~~
+In this subtree, [Valuation.ResidueLifting](Valuation/ResidueLifting.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationRanks/SmithForm.lean](ValuationRanks/SmithForm.lean#L149) at line 149
+- $( h : \mathsf{GraphIso} \thinspace R \thinspace A^{\prime} \thinspace A \thinspace B^{\prime} \thinspace B )$
 
-~~~lean
-theorem Powers.exists_smith_indep (ϖ : Powers v) (h : OverConsts P) {a : L.Map ι κ} (m : P.HasMap a) {X : L.Sub μ} (i : Indep a.graph X) (s) :
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace R = \mathsf{rk} \thinspace A + \mathsf{rk} \thinspace B^{\prime} \land \mathsf{rk} \thinspace R = \mathsf{rk} \thinspace B + \mathsf{rk} \thinspace A^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem graphIso_rk
+    (h : GraphIso R A' A B' B) :
+    rk R = rk A + rk B' ∧ rk R = rk B + rk A'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ResidueLifting"]
+    m2["SubfieldConstants"]
+    m3["ResidueField"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Reduction.Defs](Defs.lean) · [Valuation.ResidueLifting](Valuation/ResidueLifting.lean) · [RichFields.SubfieldConstants](../RichFields/SubfieldConstants.lean) · [Valuation.ResidueField](Valuation/ResidueField.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 4 | [ValuationRanks/PairRanks](ValuationRanks/PairRanks.lean) → [Places/Classification](../../Arakelov/Places/Classification.lean) |
 | SteinbergRankThree | 3 | [Primes/LargePrimes](Primes/LargePrimes.lean) → [DecompositionGroups/EulerArtinReciprocity](../../SteinbergRankThree/Shimura/DecompositionGroups/EulerArtinReciprocity.lean) |
 | TwoLegs | 3 | [Primes/PointExtension](Primes/PointExtension.lean) → [FixedLeg/ConstantOnOrbits](../TwoLegs/FixedLeg/ConstantOnOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

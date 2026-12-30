@@ -16,17 +16,50 @@ One exit from this directory is [CausalBounds](CausalBounds.lean), imported by [
 
 [ClosedArrays/CausalBounds](CausalBounds.lean) → [Tiling/ClosedArrays](../ClosedArrays.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CausalBounds.lean](CausalBounds.lean#L97) at line 97
+## Statement of `mass_succ_le`
 
-~~~lean
-theorem causal_of_rows (hord : Function.Injective ord) (t : V)
-~~~
+In this directory, [ClosedArrays.CausalBounds](CausalBounds.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Entries.lean](Entries.lean#L70) at line 70
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem sum_lanes {R ν : ℕ} (f : ∀ v, (Fin ν → Z v) → ℝ) :
-~~~
+- $( x : \forall v , \mathsf{Zi} \thinspace v \times \mathsf{Wo} \thinspace v )$
+
+The conclusion is
+
+$$
+\mathsf{mass} \thinspace T \thinspace \mathsf{ord} \thinspace ( k + 1 ) \thinspace x \le \mathsf{mass} \thinspace T \thinspace \mathsf{ord} \thinspace k \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mass_succ_le
+    (k : ℕ)
+    (x : ∀ v, Zi v × Wo v) :
+    mass T ord (k + 1) x ≤ mass T ord k x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CausalBounds"]
+    m1["Mixed"]
+    m2["ClosedArrays"]
+    m3["ThickLiouville"]
+    m4["Entries"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[ClosedArrays.CausalBounds](CausalBounds.lean) · [ClosedArrays.Mixed](Mixed.lean) · [Tiling.ClosedArrays](../ClosedArrays.lean) · [Tiling.ThickLiouville](../ThickLiouville.lean) · [ClosedArrays.Entries](Entries.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClosedArrays.lean | 3 | [ClosedArrays/CausalBounds](CausalBounds.lean) → [Tiling/ClosedArrays](../ClosedArrays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

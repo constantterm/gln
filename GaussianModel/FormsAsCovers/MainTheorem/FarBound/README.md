@@ -16,17 +16,47 @@ One exit from this directory is [TorsionSheavesShort/SequenceAndBoundaryBounds](
 
 [TorsionSheavesShort/SequenceAndBoundaryBounds](TorsionSheavesShort/SequenceAndBoundaryBounds.lean) → [MainTheorem/TorsionBound](../MainTheorem/TorsionBound.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionSheavesShort/SequenceAndBoundaryBounds.lean](TorsionSheavesShort/SequenceAndBoundaryBounds.lean#L43) at line 43
+## Statement of `Made.finite`
 
-~~~lean
-theorem five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => HasFive w := (hasTorsion G).mp eventuallyOnAllWings_hasFive
-~~~
+In this subtree, [JointIndependence.OrderedCopies](Wild/JointIndependence/OrderedCopies.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Wild/Square/FactorSteps/BothFactors.lean](Wild/Square/FactorSteps/BothFactors.lean#L140) at line 140
+- $( h : \mathsf{Made} \thinspace S \thinspace U )$
 
-~~~lean
-theorem HasSteps.hasBlurs (steps : HasSteps G) (five : EventuallyOnAllWings G fun _ _ _ _ _ _ w => Short.HasFive w) : ∀ᶠ C : Choices G in Main.choices G, ∀ᶠ A in atlases C.toScene,
-~~~
+The conclusion is
+
+$$
+\exists s : \mathsf{Finset} \thinspace H , \uparrow s \subseteq S \land \mathsf{Made} \thinspace s \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Made.finite
+    (h : Made S U) :
+    ∃ s : Finset H, ↑s ⊆ S ∧ Made s U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTerms"]
+    m1["OrderedCopies"]
+    m2["LargeQuotientRanks"]
+    m3["Main"]
+    m4["HallDomination"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[OrderedWords.LatticeTerms](OrderedWords/LatticeTerms.lean) · [JointIndependence.OrderedCopies](Wild/JointIndependence/OrderedCopies.lean) · [JointIndependence.LargeQuotientRanks](Wild/JointIndependence/LargeQuotientRanks.lean) · [Words.Main](Words/Main.lean) · [JointIndependence.HallDomination](Wild/JointIndependence/HallDomination.lean)
 
 ## Subdirectories
 
@@ -66,5 +96,3 @@ theorem HasSteps.hasBlurs (steps : HasSteps G) (five : EventuallyOnAllWings G fu
 | Diagonal | 11 | [Thickening/PolynomialTests](Local/Subquotient/Thickening/PolynomialTests.lean) → [Diagonal/NearlyFiniteTests](../Diagonal/NearlyFiniteTests.lean) |
 | Fibres | 6 | [Base/LegPencils](Wild/Base/LegPencils.lean) → [Subquotient/BaseChains](../Fibres/Refinement/Subquotient/BaseChains.lean) |
 | MainTheorem | 4 | [SheafSequences/StripBound](LongSheaves/SheafSequences/StripBound.lean) → [MainTheorem/TorsionBound](../MainTheorem/TorsionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

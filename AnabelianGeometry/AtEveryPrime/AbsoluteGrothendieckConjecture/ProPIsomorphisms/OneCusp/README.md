@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OneCusp/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `oneCusp_conclusion_holds_atEveryPrime`
 
-~~~lean
-theorem oneCusp_conclusion_holds_atEveryPrime (h0 : InAtEveryPrime p) (hZ : Zen_Cut_atEveryPrime p) : OneCuspConclusionAtEveryPrime p := by
-~~~
+In this directory, [OneCusp.Main](Main.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneratorUnitPower.lean](GeneratorUnitPower.lean#L10) at line 10
+- $( \mathsf{h0} : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem exists_unit_pow_eq_canonicalCuspGenerator_atEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (hG : GaloisTheoryStatementAtEveryPrime p) (T : PreAtEveryPrime A) (hF : T.Full) (hn : X.…
-~~~
+- $( \mathsf{hZ} : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `Zen_Cut_atEveryPrime`, $\mathbf{N2}$ denotes `OneCuspConclusionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneCusp_conclusion_holds_atEveryPrime
+    (h0 : InAtEveryPrime p)
+    (hZ : Zen_Cut_atEveryPrime p) :
+    OneCuspConclusionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeneratorUnitPower"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.OneCusp.Main"]
+    m2["TowersToLine.Main"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPIsomorphisms.OneCusp.Main"]
+    m4["Deductions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OneCusp.GeneratorUnitPower](GeneratorUnitPower.lean) · [OneCusp.Main](Main.lean) · [TowersToLine.Main](../../TowersToLine/Main.lean) · [OneCusp.Main](../../../../AbsoluteGrothendieckConjecture/ProPIsomorphisms/OneCusp/Main.lean) · [ProPIsomorphisms.Deductions](../Deductions.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Deductions.lean | 1 | [OneCusp/Main](Main.lean) → [ProPIsomorphisms/Deductions](../Deductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

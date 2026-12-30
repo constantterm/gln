@@ -16,17 +16,50 @@ One exit from this directory is [JacobiAndGaussSums](JacobiAndGaussSums.lean), i
 
 [DworkFamilyAllRanks/JacobiAndGaussSums](JacobiAndGaussSums.lean) → [FontaineMazurAllRanks/CyclotomicTower](../../GaloisRepresentations/FontaineMazurAllRanks/CyclotomicTower.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JacobiAndGaussSums.lean](JacobiAndGaussSums.lean#L1184) at line 1184
+## Statement of `int_lift`
 
-~~~lean
-lemma sum_fin : ∑ k : Fin N, lab N n u ((k.val : ℕ) : ZMod N) = 0 := by
-~~~
+In this directory, [DworkFamilyAllRanks.JacobiAndGaussSums](JacobiAndGaussSums.lean#L608) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveHypersurfaces.lean](ProjectiveHypersurfaces.lean#L1214) at line 1214
+- $\lbrace r : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem fix {K : Type} [Field K] (hS : ScalesCoordinates₂ i α ξ) [Mono i] (j : Fin (M + 1)) (h1 : ∀ k, k ≠ j → ξ k = 1)
-~~~
+- $( h : \mathsf{IsIntegral} \thinspace \mathsf{Zb} \thinspace r )$
+
+The conclusion is
+
+$$
+\exists z : \mathsf{Zb} , \mathsf{algebraMap} \thinspace \mathsf{Zb} \thinspace \mathsf{Qb} \thinspace z = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_lift
+    {r : Qb}
+    (h : IsIntegral Zb r) :
+    ∃ z : Zb, algebraMap Zb Qb z = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterSums"]
+    m1["JacobiAndGaussSums"]
+    m2["Fibres"]
+    m3["GenericFibre"]
+    m4["Specialisation<br/>WithLattices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DworkMonodromy.CharacterSums](../../GaloisRepresentations/DworkMonodromy/CharacterSums.lean) · [DworkFamilyAllRanks.JacobiAndGaussSums](JacobiAndGaussSums.lean) · [DworkFamilyAllRanks.Fibres](Fibres.lean) · [DworkFamilyAllRanks.GenericFibre](GenericFibre.lean) · [DworkFamilyAllRanks.SpecialisationWithLattices](SpecialisationWithLattices.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [DworkFamilyAllRanks/JacobiAndGaussSums](JacobiAndGaussSums.lean) → [FontaineMazurAllRanks/CyclotomicTower](../../GaloisRepresentations/FontaineMazurAllRanks/CyclotomicTower.lean) |
 | PicardLefschetz | 6 | [DworkFamilyAllRanks/ProjectiveHypersurfaces](ProjectiveHypersurfaces.lean) → [PicardLefschetz/QuadricCharts](../PicardLefschetz/QuadricCharts.lean) |
 | Reciprocity | 5 | [DworkFamilyAllRanks/Main](Main.lean) → [Monodromy/PicardLefschetzUnipotence](../../../../Reciprocity/RegularWeight/Families/Monodromy/PicardLefschetzUnipotence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

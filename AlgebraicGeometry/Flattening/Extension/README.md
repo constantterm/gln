@@ -16,17 +16,51 @@ One exit from this directory is [Part02](Part02.lean), imported by [AlgebraicGeo
 
 [Extension/Part02](Part02.lean) → [Flattening/NagataMain](../NagataMain.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L30) at line 30
+## Statement of `shrink`
 
-~~~lean
-theorem rowExt2 (hE : RowExt.{u}) : RowExt2.{u} := by
-~~~
+In this directory, [Extension.Part01](Part01.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L126) at line 126
+- $\lbrace x : S \rbrace$
 
-~~~lean
-theorem rowExt : RowExt.{u} := by
-~~~
+- $\lbrace W : S . \mathsf{Opens} \rbrace$
+
+- $( h : x \in W )$
+
+The conclusion is
+
+$$
+\exists V : S . \mathsf{affineOpens} , x \in V . 1 \land V . 1 \le W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shrink
+    {x : S}
+    {W : S.Opens}
+    (h : x ∈ W) :
+    ∃ V : S.affineOpens, x ∈ V.1 ∧ V.1 ≤ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlowupStatements"]
+    m1["Part01"]
+    m2["Main"]
+    m3["Centre"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Flattening.BlowupStatements](../BlowupStatements.lean) · [Extension.Part01](Part01.lean) · [Flattening.Main](../Main.lean) · [Flattening.Centre](../Centre.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Centre.lean | 1 | [Extension/Part01](Part01.lean) → [Flattening/Centre](../Centre.lean) |
 | Main.lean | 1 | [Extension/Part01](Part01.lean) → [Flattening/Main](../Main.lean) |
 | NagataMain.lean | 1 | [Extension/Part02](Part02.lean) → [Flattening/NagataMain](../NagataMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [GenericValues](GenericValues.lean), imported by
 
 [IntersectionNumbers/GenericValues](GenericValues.lean) → [Contraction/Seminorms](../Seminorms.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericValues.lean](GenericValues.lean#L234) at line 234
+## Statement of `spot_turn`
 
-~~~lean
-theorem meet_ofWord (mov : ∀ k, S.moving k) (even : g.Even) : ∀ᶠ a in atTop, ∀ (v : List ℕ) (b : ℕ), (∀ d ∈ b :: v, a ≤ d) → ∀ marks : Set S.Mark, ∀ ε > 0,
-~~~
+In this directory, [IntersectionNumbers.FiniteConditions](FiniteConditions.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickDiagonal.lean](ThickDiagonal.lean#L146) at line 146
+- $( \sigma )$
 
-~~~lean
-theorem isCycle_spots : γ.IsCycle (ofMarks F (.range (spot (S := S)))) := by
-~~~
+- $( p : S . \mathsf{Spot} )$
+
+The conclusion is
+
+$$
+\exists q , ( \mathsf{spot} \thinspace p ) . \mathsf{turn} \thinspace ( \mathsf{Sum} . \mathsf{elim} \thinspace \sigma \thinspace \sigma ) = \mathsf{spot} \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spot_turn
+    (σ)
+    (p : S.Spot) :
+    ∃ q, (spot p).turn (Sum.elim σ σ) = spot q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OmegaSelfAdjoint"]
+    m1["FiniteConditions"]
+    m2["FinitelyManyPoints"]
+    m3["SoundSheaves"]
+    m4["SolutionLength"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntersectionNumbers.OmegaSelfAdjoint](OmegaSelfAdjoint.lean) · [IntersectionNumbers.FiniteConditions](FiniteConditions.lean) · [Jets.FinitelyManyPoints](../../Jets/FinitelyManyPoints.lean) · [FormalJets.SoundSheaves](../../Fibre/FormalJets/SoundSheaves.lean) · [IntersectionNumbers.SolutionLength](SolutionLength.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeepModules.lean | 2 | [IntersectionNumbers/GenericValues](GenericValues.lean) → [Contraction/DeepModules](../DeepModules.lean) |
 | Seminorms.lean | 1 | [IntersectionNumbers/GenericValues](GenericValues.lean) → [Contraction/Seminorms](../Seminorms.lean) |
 | TestVanishing.lean | 1 | [IntersectionNumbers/ThickDiagonal](ThickDiagonal.lean) → [Contraction/TestVanishing](../TestVanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

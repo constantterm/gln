@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SliceApproximation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `complexComponent_mul_eq`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sv.xInH2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceInClosureOfContinuity := ArtinGaloisProofs.SlicePoincareMembership.main
-~~~
+In this directory, [SliceApproximation.CutoffFunctions](CutoffFunctions.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromMajorant.lean](FromMajorant.lean#L21) at line 21
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
 
-~~~lean
-theorem main : ArtinGalois.AutomorphicHeckeAnalysis.Sv.SliceInClosureOfContinuity := by
-~~~
+- $( a \thinspace b : \mathbf{N1} . G \thinspace k \thinspace r )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{cI} \thinspace w \thinspace ( a \cdot b ) = \mathsf{cI} \thinspace w \thinspace a \cdot \mathsf{cI} \thinspace w \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem complexComponent_mul_eq
+    (w : InfinitePlace k)
+    (a b : RamanujanSelberg.G k r) :
+    cI w (a * b) = cI w a * cI w b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedFiniteAdeles"]
+    m1["CutoffFunctions"]
+    m2["FromMajorant"]
+    m3["FactorisedWhittaker"]
+    m4["Components"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SliceApproximation.BoundedFiniteAdeles](BoundedFiniteAdeles.lean) · [SliceApproximation.CutoffFunctions](CutoffFunctions.lean) · [SliceApproximation.FromMajorant](FromMajorant.lean) · [LocalComponents.FactorisedWhittaker](../LocalComponents/FactorisedWhittaker.lean) · [TranslationKernel.Components](../../TraceFormula/TranslationKernel/Components.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [SliceApproximation/FromMajorant](FromMajorant.lean) → [EpsilonFactors/PoincareSeries](../../../SolubleLayers/AutomorphicForms/EpsilonFactors/PoincareSeries.lean) |
 | LocalComponents | 1 | [SliceApproximation/CutoffFunctions](CutoffFunctions.lean) → [LocalComponents/FactorisedWhittaker](../LocalComponents/FactorisedWhittaker.lean) |
 | TraceFormula | 1 | [SliceApproximation/CutoffFunctions](CutoffFunctions.lean) → [TranslationKernel/Components](../../TraceFormula/TranslationKernel/Components.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

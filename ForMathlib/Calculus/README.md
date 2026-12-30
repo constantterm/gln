@@ -16,17 +16,43 @@ One exit from this directory is [ExpConjugation](ExpConjugation.lean), imported 
 
 [Calculus/ExpConjugation](ExpConjugation.lean) → [CampbellHausdorff/DExp](../Algebra/CampbellHausdorff/DExp.lean) → … 8 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [ExpConjugation.lean](ExpConjugation.lean#L49) at line 49
+## Statement of `exp_mul_exp_neg_eq_one`
 
-~~~lean
-theorem exp_mul_exp_neg_eq_one (a : A) : NormedSpace.exp a * NormedSpace.exp (-a) = 1 := by
-~~~
+In this directory, [Calculus.ExpConjugation](ExpConjugation.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExpProducts/Defs.lean](ExpProducts/Defs.lean#L9) at line 9
+- $( a : A )$
 
-~~~lean
-def reachable (F : Set A) : Submonoid A :=
-~~~
+The conclusion is
+
+$$
+\mathsf{NormedSpace} . \mathsf{exp} \thinspace a \cdot \mathsf{NormedSpace} . \mathsf{exp} \thinspace ( - a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exp_mul_exp_neg_eq_one
+    (a : A) :
+    NormedSpace.exp a * NormedSpace.exp (-a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExpConjugation"]
+    m1["DExp"]
+    m2["ClosedGroup"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Calculus.ExpConjugation](ExpConjugation.lean) · [CampbellHausdorff.DExp](../Algebra/CampbellHausdorff/DExp.lean) · [QuantumControl.ClosedGroup](../Operators/QuantumControl/ClosedGroup.lean)
 
 ## Subdirectories
 
@@ -65,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lie | 1 | [Calculus/MatrixExpContinuous](MatrixExpContinuous.lean) → [Proof/LieAlgebra](../Lie/CompactGroups/Structure/Proof/LieAlgebra.lean) |
 | NumberTheory | 1 | [Calculus/Zeta](Zeta.lean) → [ZeroFreeRegion/Zeta](../NumberTheory/ZeroFreeRegion/Zeta.lean) |
 | Operators | 1 | [ExpProducts/Defs](ExpProducts/Defs.lean) → [QuantumControl/Defs](../Operators/QuantumControl/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

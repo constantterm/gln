@@ -16,17 +16,53 @@ One exit from this directory is [Tangent/Main](Tangent/Main.lean), imported by [
 
 [Tangent/Main](Tangent/Main.lean) → [BlockTangentBound/Main](../BlockTangentBound/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tangent/Main.lean](Tangent/Main.lean#L15) at line 15
+## Statement of `conormal`
 
-~~~lean
-theorem tanGoal (O : Type) [CommRing O] [IsScal p O] : TanGoal (F := F) (n := n) O := by
-~~~
+In this directory, [ErasingExistence.JacobianCriterion](JacobianCriterion.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricConditions.lean](SymmetricConditions.lean#L83) at line 83
+$$
+( \mathsf{tan} : \mathsf{finrank} \thinspace ( \mathsf{FractionRing} \thinspace D ) \thinspace ( \mathsf{Submodule} . \mathsf{span} \thinspace ( \mathsf{FractionRing} \thinspace D ) \thinspace ( \mathsf{tanVecs} \thinspace \psi \thinspace K ) ) + c \le a )
+$$
 
-~~~lean
-theorem smooth_erase_glue (HS : SymGoal (F := F) (n := n) O) (H : ExistHalfGoalSym (F := F) (n := n) O) (𝔠 : Cond F)
-~~~
+- $( l : \mathsf{PS} \thinspace a \thinspace A \to D )$
+
+- $( \mathsf{hl} : \mathsf{Fn} \thinspace \psi \thinspace K \thinspace l )$
+
+The conclusion is
+
+$$
+\exists u \ne 0 , \exists d , \mathsf{Der} \thinspace \psi \thinspace d \land ( \forall x , d \thinspace ( C \thinspace x ) = 0 ) \land \forall x , x \in K \to d \thinspace x = u \cdot l \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conormal
+    (tan : finrank (FractionRing D) (Submodule.span (FractionRing D) (tanVecs ψ K)) + c ≤ a)
+    (l : PS a A → D)
+    (hl : Fn ψ K l) :
+    ∃ u ≠ 0, ∃ d, Der ψ d ∧ (∀ x, d (C x) = 0) ∧ ∀ x, x ∈ K → d x = u * l x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["ErasingExistence.<br/>JacobianCriterion"]
+    m2["Smoothness.<br/>JacobianCriterion"]
+    m3["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.Lemmas](../../../../ForMathlib/Compatibility/Lemmas.lean) · [ErasingExistence.JacobianCriterion](JacobianCriterion.lean) · [Smoothness.JacobianCriterion](../../../AllFields/EveryField/RankInduction/Smoothness/JacobianCriterion.lean) · [Tangent.Statement](Tangent/Statement.lean)
 
 ## Subdirectories
 
@@ -71,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquationCountObstructions | 2 | [ErasingExistence/Surjectivity](Surjectivity.lean) → [EquationCountObstructions/Main](../EquationCountObstructions/Main.lean) |
 | LocalBlockLemma | 2 | [ErasingExistence/Main](Main.lean) → [LocalBlockLemma/FromCountAndTangent](../LocalBlockLemma/FromCountAndTangent.lean) |
 | BlockTangentBound | 1 | [Tangent/Main](Tangent/Main.lean) → [BlockTangentBound/Main](../BlockTangentBound/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

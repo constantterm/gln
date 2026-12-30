@@ -16,17 +16,50 @@ One exit from this directory is [Expansion](Expansion.lean), imported by [Conver
 
 [FrobeniusIdentity/Expansion](Expansion.lean) → [NarrowPolynomials/Main](../NarrowPolynomials/Main.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Expansion.lean](Expansion.lean#L128) at line 128
+## Statement of `mem_kills`
 
-~~~lean
-theorem norm_Fr_sub_le (hB : 1 ≤ B) (hδ : 0 ≤ δ) (H : ∀ c ⊆ s, c.Nonempty →
-~~~
+In this directory, [FrobeniusIdentity.Characters](Characters.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace \mathsf{pos} : 0 \lt \rho \rbrace$
 
-~~~lean
-theorem frobenius_stable {g : ℝ → ℂ} {K : ℕ} {C B ε : ℝ} (hK : 0 < K) (meas : Measurable g)
-~~~
+- $\lbrace a : \mathbf{N1} \rbrace$
+
+Here $\mathbf{N1}$ denotes `TranslationCombination`.
+
+The conclusion is
+
+$$
+a \in \mathsf{kills} \thinspace \mathsf{pos} \thinspace g \leftrightarrow \mathsf{act} \thinspace a \thinspace g \in \mathsf{slow} \thinspace \rho
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_kills
+    {pos : 0 < ρ}
+    {a : TranslationCombination} :
+    a ∈ kills pos g ↔ act a g ∈ slow ρ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalRecurrences"]
+    m1["Characters"]
+    m2["Exponential"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusIdentity.LocalRecurrences](LocalRecurrences.lean) · [FrobeniusIdentity.Characters](Characters.lean) · [Purity.Exponential](../../../../../Foundations/SlidingFunctions/Purity/Exponential.lean) · [FrobeniusIdentity.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphyOnAverage | 2 | [FrobeniusIdentity/Expansion](Expansion.lean) → [AutomorphyOnAverage/Coefficients](../AutomorphyOnAverage/Coefficients.lean) |
 | NarrowPolynomials | 1 | [FrobeniusIdentity/Expansion](Expansion.lean) → [NarrowPolynomials/Main](../NarrowPolynomials/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

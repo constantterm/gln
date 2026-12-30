@@ -16,17 +16,50 @@ One exit from this directory is [Cells](Cells.lean), imported by [Foundations/Di
 
 [Diagonalization/Cells](Cells.lean) → [DiagonalArgument/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cells.lean](Cells.lean#L65) at line 65
+## Statement of `level`
 
-~~~lean
-lemma cells (h : Par k k4 P) (L : Level k.a k.e k.K k.n₀) (X : ThickAcrossCopies k4.x k4.C k4.C₂) (Y : Thin k4.e' k4.x k4.C k4.C₃)
-~~~
+In this directory, [Diagonalization.SplittingLevel](SplittingLevel.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parameters.lean](Parameters.lean#L22) at line 22
+- $( h_{1} : \mathbf{N1} )$
 
-~~~lean
-theorem par_exists (k : Cst) (h1 : 1 ≤ k.a) (h2 : 1 ≤ k.e) (h3 : 1 ≤ k.K) : ∃ e', 8 ≤ e' ∧ ∀ k4 : CstBox, k4.e' = e' →
-~~~
+- $( h_{2} : \mathbf{N2} )$
+
+Here $\mathbf{N1}$ denotes `RatedCrossingExpansion`, $\mathbf{N2}$ denotes `RatedCayleyRouting`.
+
+The conclusion is
+
+$$
+\exists a \thinspace e \thinspace K \thinspace n_{0} , 1 \le a \land 1 \le e \land 1 \le K \land \mathsf{Level} \thinspace a \thinspace e \thinspace K \thinspace n_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem level
+    (h₁ : RatedCrossingExpansion)
+    (h₂ : RatedCayleyRouting) :
+    ∃ a e K n₀, 1 ≤ a ∧ 1 ≤ e ∧ 1 ≤ K ∧ Level a e K n₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CloudRouting"]
+    m1["SplittingLevel"]
+    m2["PieceSystems"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Splitting.CloudRouting](../Splitting/CloudRouting.lean) · [Diagonalization.SplittingLevel](SplittingLevel.lean) · [Windows.PieceSystems](../Windows/PieceSystems.lean) · [Parameters.Defs](Parameters/Defs.lean)
 
 ## Subdirectories
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Diagonalization/Cells](Cells.lean) → [DiagonalArgument/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

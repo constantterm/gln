@@ -16,17 +16,49 @@ One exit from this directory is [ProcyclicSubgroups](ProcyclicSubgroups.lean), i
 
 [CappedGroup/ProcyclicSubgroups](ProcyclicSubgroups.lean) → [PlaceStabilisers/DecompositionImage](../../ProPIsomorphisms/PlaceStabilisers/DecompositionImage.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProcyclicSubgroups.lean](ProcyclicSubgroups.lean#L76) at line 76
+## Statement of `gm_mem_S`
 
-~~~lean
-theorem mul_comm_of_mem_procyclic₄ [T2Space F] (e : Multiplicative ℤ_[p] →* F) (he : Continuous e) (x : F)
-~~~
+In this directory, [CappedGroup.Kernel](Kernel.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L39) at line 39
+- $( b : \mathsf{Fin} \thinspace ( D . m + 1 ) )$
 
-~~~lean
-theorem cap_main (hEx : GenusZeroDataExist p) (hCus : Cus_Cut p) : QuotientByCuspInertia p := by
-~~~
+Here $\mathbf{N1}$ denotes `gm_S`.
+
+The conclusion is
+
+$$
+b \in D . \mathbf{N1} \leftrightarrow b = \mathsf{Fin} . \mathsf{last} \thinspace D . m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gm_mem_S
+    (b : Fin (D.m + 1)) :
+    b ∈ D.gm_S ↔ b = Fin.last D.m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedGroup"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.CappedGroup.Kernel"]
+    m2["CuspElements"]
+    m3["GaloisAction"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersAndLogarithmicForms.CappedGroup.Kernel"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CappedGroup.MarkedGroup](MarkedGroup.lean) · [CappedGroup.Kernel](Kernel.lean) · [CappedGroup.CuspElements](CuspElements.lean) · [CappedGroup.GaloisAction](GaloisAction.lean) · [CappedGroup.Kernel](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CappedGroup/Kernel.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspStabilizers | 1 | [CappedGroup/SmallOpenSubgroup](SmallOpenSubgroup.lean) → [CuspStabilizers/NormalSubgroup](../CuspStabilizers/NormalSubgroup.lean) |
 | Main.lean | 1 | [CappedGroup/Main](Main.lean) → [TowersAndLogarithmicForms/Main](../Main.lean) |
 | PuncturedLine | 1 | [CappedGroup/SemilinearEigenfunctions](SemilinearEigenfunctions.lean) → [EigenspaceDuality/AdditiveMaps](../../PuncturedLine/EigenspaceDuality/AdditiveMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

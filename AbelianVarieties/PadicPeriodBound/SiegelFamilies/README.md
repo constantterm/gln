@@ -16,17 +16,50 @@ One exit from this directory is [Discs/FrameCocycle](Discs/FrameCocycle.lean), i
 
 [Discs/FrameCocycle](Discs/FrameCocycle.lean) → [Varieties/Frames](../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Frames.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Discs/FrameCocycle.lean](Discs/FrameCocycle.lean#L162) at line 162
+## Statement of `mem_coeffSubring_iff`
 
-~~~lean
-theorem padic_period_map_transport_cocycle (hw : w ∈ Φ.T) (hg : Φ.Good io w) {γ δ : Mx g ℤ_[l]} (t : Tr Φ io z s γ) (u : Tr Φ io s w δ) :
-~~~
+In this subtree, [Rescaling.GaussSmallDiscPolynomials](Rescaling/GaussSmallDiscPolynomials.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isogenies/IsogenyGerm.lean](Isogenies/IsogenyGerm.lean#L89) at line 89
+- $\lbrace S : \mathsf{Subring} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem germ (hS : Std Φ Z 0) (hw : w ∈ Φ.T) (hw' : w' ∈ Φ.T) (h : Φ.Good io w) (h' : Φ.Good io w') {φ : Mx g ℤ} {μ : ℕ} (μ0 : μ ≠ 0)
-~~~
+- $\lbrace Q : \mathsf{MP} \thinspace \sigma \thinspace \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+Q \in \mathsf{PW} \thinspace \sigma \thinspace S \leftrightarrow \forall d , Q . \mathsf{coeff} \thinspace d \in S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_coeffSubring_iff
+    {S : Subring ℂ}
+    {Q : MP σ ℂ} :
+    Q ∈ PW σ S ↔ ∀ d, Q.coeff d ∈ S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIntegrality"]
+    m1["GaussSmallDisc<br/>Polynomials"]
+    m2["IntegralModel"]
+    m3["AlgebraicOrigin"]
+    m4["IntegralityAtTwo"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Rescaling.LocalIntegrality](Rescaling/LocalIntegrality.lean) · [Rescaling.GaussSmallDiscPolynomials](Rescaling/GaussSmallDiscPolynomials.lean) · [Rescaling.IntegralModel](Rescaling/IntegralModel.lean) · [Rescaling.AlgebraicOrigin](../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/AlgebraicOrigin.lean) · [Rescaling.IntegralityAtTwo](../../../AnabelianGeometry/ProPReciprocityLaw/PrimeTwo/PeriodBound/Rescaling/IntegralityAtTwo.lean)
 
 ## Subdirectories
 
@@ -81,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AnabelianGeometry | 74 | [Discs/Classes](Discs/Classes.lean) → [BaseCases/Main](../../../AnabelianGeometry/ProPReciprocityLaw/BaseCases/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

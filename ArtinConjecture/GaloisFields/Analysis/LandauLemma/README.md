@@ -16,17 +16,48 @@ One exit from this directory is [LogarithmicDerivative](LogarithmicDerivative.le
 
 [LandauLemma/LogarithmicDerivative](LogarithmicDerivative.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmicDerivative.lean](LogarithmicDerivative.lean#L66) at line 66
+## Statement of `ArtinGalois.LandauGramTools.landauLogDerivative_holds`
 
-~~~lean
-theorem ArtinGalois.LandauGramTools.landauLogDerivative_holds : ArtinGalois.LandauGramTools.LandauLogDerivative := by
-~~~
+In this directory, [LandauLemma.LogarithmicDerivative](LogarithmicDerivative.lean#L66) gives the following theorem. Section variables and instances remain in scope.
 
-From [NonvanishingBound.lean](NonvanishingBound.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `LandauGramTools`, $\mathbf{N2}$ denotes `LandauLogDerivative`.
 
-~~~lean
-theorem logDeriv_bound {g : ℂ → ℂ} {c : ℂ} {R A : ℝ} (hR : 0 < R) (hA : 0 < A)
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.LandauGramTools.landauLogDerivative_holds :
+    ArtinGalois.LandauGramTools.LandauLogDerivative
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingBound"]
+    m1["LogarithmicDerivative"]
+    m2["ZeroFactorisation"]
+    m3["RankinSelberg<br/>Bounds.LandauLemma"]
+    m4["SideConditions"]
+    m5["AsaiMeanBound.<br/>LandauLemma"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LandauLemma.NonvanishingBound](NonvanishingBound.lean) · [LandauLemma.LogarithmicDerivative](LogarithmicDerivative.lean) · [LandauLemma.ZeroFactorisation](ZeroFactorisation.lean) · [RankinSelbergBounds.LandauLemma](../../LFunctions/RankinSelbergBounds/LandauLemma.lean) · [VerticalStripBounds.SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) · [AsaiMeanBound.LandauLemma](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound/LandauLemma.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 1 | [LandauLemma/LogarithmicDerivative](LogarithmicDerivative.lean) → [VerticalStripBounds/SideConditions](../../LFunctions/VerticalStripBounds/SideConditions.lean) |
 | SolubleLayers | 1 | [LandauLemma/LogarithmicDerivative](LogarithmicDerivative.lean) → [AsaiMeanBound/LandauLemma](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound/LandauLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

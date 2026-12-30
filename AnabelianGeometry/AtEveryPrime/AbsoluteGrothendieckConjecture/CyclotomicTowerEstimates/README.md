@@ -16,17 +16,57 @@ One exit from this directory is [LiftingTheExponent](LiftingTheExponent.lean), i
 
 [CyclotomicTowerEstimates/LiftingTheExponent](LiftingTheExponent.lean) → [CyclotomicTowerBound/PadicNormLemmas](../PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LiftingTheExponent.lean](LiftingTheExponent.lean#L34) at line 34
+## Statement of `isBoundedCyclotomicCoboundary_zero`
 
-~~~lean
-theorem lifting_the_exponent_norm_pow_prime_pow_sub_one₂ (a : ℤ_[p]) (ha : ‖a - 1‖ ≤ ((p : ℝ) ^ 2)⁻¹) (v : ℕ) :
-~~~
+In this directory, [CyclotomicTowerEstimates.TateSenDecomposition](TateSenDecomposition.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateSenDecomposition.lean](TateSenDecomposition.lean#L239) at line 239
+- $( \gamma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem norm_cyclotomicCharValue_pow_prime_pow_sub_one₂ (γ : baseGaloisGroup p) (m v : ℕ) (hm : 2 ≤ m) (hγ : ‖cyclotomicCharValue p γ - 1‖ = (p : ℝ) ^ (-(m : ℤ))) : ‖cyclotomicCharValue p (γ ^ (p ^ v)) …
-~~~
+- $\lbrace B : \mathbb{R} \rbrace$
+
+- $( h : 0 \le B )$
+
+Here $\mathbf{N1}$ denotes `baseGaloisGroup`, $\mathbf{N2}$ denotes `IsBoundedCyclotomicCoboundary`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \gamma \thinspace B \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isBoundedCyclotomicCoboundary_zero
+    (γ : baseGaloisGroup p)
+    {B : ℝ}
+    (h : 0 ≤ B) :
+    IsBoundedCyclotomicCoboundary γ B 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalizedTraces.Main"]
+    m1["TateSenDecomposition"]
+    m2["PadicNormLemmas"]
+    m3["PowerSeriesInvariance"]
+    m4["Frame.Main"]
+    m5["MatrixNearOne"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NormalizedTraces.Main](../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [CyclotomicTowerEstimates.TateSenDecomposition](TateSenDecomposition.lean) · [CyclotomicTowerBound.PadicNormLemmas](../PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) · [Frame.PowerSeriesInvariance](../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/Frame/PowerSeriesInvariance.lean) · [Frame.Main](../SenDataFromTilt/DifferentiableBasis/Frame/Main.lean) · [Decompletion.MatrixNearOne](../SenDataFromTilt/DifferentiableBasis/Decompletion/MatrixNearOne.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGaloisTowers | 1 | [CyclotomicTowerEstimates/LiftingTheExponent](LiftingTheExponent.lean) → [CyclotomicTowerBound/PadicNormLemmas](../PadicGaloisTowers/CyclotomicTowerBound/PadicNormLemmas.lean) |
 | SenOperatorRankOne | 1 | [CyclotomicTowerEstimates/LiftingTheExponent](LiftingTheExponent.lean) → [GammaModules/DensePowers](../SenOperatorRankOne/GammaModules/DensePowers.lean) |
 | SingleWeightOne | 1 | [CyclotomicTowerEstimates/LiftingTheExponent](LiftingTheExponent.lean) → [TateBound/BoundedMatrixPowers](../SingleWeightOne/TateBound/BoundedMatrixPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

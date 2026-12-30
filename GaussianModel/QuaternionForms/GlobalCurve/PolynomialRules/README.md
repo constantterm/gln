@@ -16,17 +16,45 @@ One exit from this directory is [Kernels](Kernels.lean), imported by [Cover/Jets
 
 [PolynomialRules/Kernels](Kernels.lean) → [Jets/Main](../Cover/Jets/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernels.lean](Kernels.lean#L86) at line 86
+## Statement of `mem_dom`
 
-~~~lean
-theorem Vanishes.eq_zero {φ} (h : T.Vanishes (toField φ)) : φ = 0 := by
-~~~
+In this directory, [PolynomialRules.Values](Values.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Crossing.lean](Crossing.lean#L17) at line 17
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem Rules.crossing (R : Rules α κ) {B₀ B₁ C₀ C₁ : Profile Z} : B₀ ⋐ B₁ → C₀ ⋐ C₁ → Disjoint (tsupport B₁) (tsupport C₁) →
-~~~
+The conclusion is
+
+$$
+\varphi \in T . \mathsf{dom} \thinspace a \leftrightarrow \exists \psi , T . \mathsf{Takes} \thinspace a \thinspace \varphi \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_dom
+    {a} :
+    φ ∈ T.dom a ↔ ∃ ψ, T.Takes a φ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generators"]
+    m1["Values"]
+    m2["Theorems"]
+    m3["FreeSheafCover"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PolynomialRules.Generators](Generators.lean) · [PolynomialRules.Values](Values.lean) · [PolynomialRules.Theorems](Theorems.lean) · [NearlyRegular.FreeSheafCover](../../../FormsAsCovers/MainTheorem/Products/NearlyRegular/FreeSheafCover.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 6 | [PolynomialRules/Entire](Entire.lean) → [Triangle/Main](../Cover/Triangle/Main.lean) |
 | Chart | 4 | [PolynomialRules/Crossing](Crossing.lean) → [CrossingBounds/Main](../Chart/CrossingBounds/Main.lean) |
 | FormsAsCovers | 1 | [PolynomialRules/Values](Values.lean) → [NearlyRegular/FreeSheafCover](../../../FormsAsCovers/MainTheorem/Products/NearlyRegular/FreeSheafCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

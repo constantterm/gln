@@ -16,17 +16,52 @@ One exit from this directory is [AmpleDegreeAxes](AmpleDegreeAxes.lean), importe
 
 [Modules/AmpleDegreeAxes](AmpleDegreeAxes.lean) → [ThinSheafRoofs/NarrowPolytopes](../ThinSheafRoofs/NarrowPolytopes.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AmpleDegreeAxes.lean](AmpleDegreeAxes.lean#L191) at line 191
+## Statement of `IsWide.row`
 
-~~~lean
-theorem IsAmple.same (k : IsAmple A 𝔸'.h) (no : 𝔸.NoZero (.range 𝔸'.x)) : Same 𝔸 𝔸' := have := Same.refl (𝔸 := 𝔸); ⟨no, fun i => k.pow_mem A.mem (𝔸'.mem i)⟩
-~~~
+In this directory, [Modules.SpannedComplex](SpannedComplex.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HilbertPolynomial.lean](HilbertPolynomial.lean#L21) at line 21
+- $( w : \mathsf{IsWide} \thinspace A \thinspace a \thinspace b \thinspace X )$
 
-~~~lean
-theorem polyFun_ext_range [DecidableEq G] [Module ℝ G] {B S : Type} [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ} {𝔸 : Axes 𝒜 r}
-~~~
+- $( d : \mathsf{Dom} \thinspace A \thinspace ( b - a ) \thinspace ( c - a ) )$
+
+The conclusion is
+
+$$
+X . \mathsf{hl} \thinspace c \thinspace 0 \ne \infty \land \forall j \ne 0 , X . \mathsf{hl} \thinspace c \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsWide.row
+    (w : IsWide A a b X)
+    (d : Dom A (b - a) (c - a)) :
+    X.hl c 0 ≠ ∞ ∧ ∀ j ≠ 0, X.hl c j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmpleDegreeAxes"]
+    m1["SpannedComplex"]
+    m2["Truncation"]
+    m3["CutAtAngle"]
+    m4["JointInjectivity"]
+    m5["RowFunctor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modules.AmpleDegreeAxes](AmpleDegreeAxes.lean) · [Modules.SpannedComplex](SpannedComplex.lean) · [Roof.Truncation](../../../QuantitativeTransport/Roof/Truncation.lean) · [Modules.CutAtAngle](CutAtAngle.lean) · [Modules.JointInjectivity](JointInjectivity.lean) · [Ranks.RowFunctor](../../Robustness/Ranks/RowFunctor.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FarBound | 5 | [Modules/HilbertPolynomial](HilbertPolynomial.lean) → [TorsionSheavesShort/SizeOneMultiples](../../FarBound/TorsionSheavesShort/SizeOneMultiples.lean) |
 | ThinSheafRoofs | 5 | [Modules/AmpleDegreeAxes](AmpleDegreeAxes.lean) → [ThinSheafRoofs/NarrowPolytopes](../ThinSheafRoofs/NarrowPolytopes.lean) |
 | Boundary | 2 | [Modules/ThickComplexes](ThickComplexes.lean) → [NarrowDenominators/DenominatorBound](../../Boundary/NarrowDenominators/DenominatorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,55 @@ One exit from this directory is [Basic](Basic.lean), imported by [AbsoluteGrothe
 
 [ConstantExtension/Basic](Basic.lean) → [MattuckTheorem/ConstantFieldExtension](../../MattuckTheorem/ConstantFieldExtension.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L52) at line 52
+## Statement of `intermediateField_eq_top_of_isConstExt`
 
-~~~lean
-theorem span_image_WW_zero_of_isConstExt (hι : IsConstExt k k' ι) :
-~~~
+In this directory, [ConstantExtension.Basic](Basic.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h \iota : \mathsf{IsConstExt} \thinspace k \thinspace k^{\prime} \thinspace \iota )$
+
+- $( M : \mathbf{N1} \thinspace k^{\prime} \thinspace F^{\prime} )$
+
+- $( \mathsf{hM} : \forall f : F , \iota \thinspace f \in M )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+M = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem intermediateField_eq_top_of_isConstExt
+    (hι : IsConstExt k k' ι)
+    (M : IntermediateField k' F')
+    (hM : ∀ f : F, ι f ∈ M) :
+    M = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFields.<br/>ConstantFieldExtension"]
+    m1["Basic"]
+    m2["MattuckTheorem.<br/>ConstantFieldExtension"]
+    m3["ConstantExtension"]
+    m4["FromDivisibility"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFields.ConstantFieldExtension](../../FunctionFields/ConstantFieldExtension.lean) · [ConstantExtension.Basic](Basic.lean) · [MattuckTheorem.ConstantFieldExtension](../../MattuckTheorem/ConstantFieldExtension.lean) · [Curves.ConstantExtension](../../../ProPGrothendieckConjecture/CuspidalExtensions/Curves/ConstantExtension.lean) · [MattuckTheorem.FromDivisibility](../../MattuckTheorem/FromDivisibility.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MattuckTheorem | 1 | [ConstantExtension/Basic](Basic.lean) → [MattuckTheorem/ConstantFieldExtension](../../MattuckTheorem/ConstantFieldExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

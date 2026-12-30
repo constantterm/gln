@@ -16,17 +16,52 @@ One exit from this directory is [ProductInductionLaws](ProductInductionLaws.lean
 
 [BlockWeights/ProductInductionLaws](ProductInductionLaws.lean) → [RankTwoBlocks/TraceDifference](../../GaloisRepresentations/RankTwoBlocks/TraceDifference.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ProductInductionLaws.lean](ProductInductionLaws.lean#L1197) at line 1197
+## Statement of `exP`
 
-~~~lean
-theorem core (hL : InertiaDiamondAtSplitPlace) : InertiaDiamondAtConjugatePrime := by
-~~~
+In this directory, [BlockWeights.ProductInductionLaws](ProductInductionLaws.lean#L948) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GluingWeights.lean](GluingWeights.lean#L173) at line 173
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem all_three : CMTypeCharacterWeights ∧ AbsCongP ∧ WeightsOverPGlue := ⟨CMTypeCharacterWeights.x_holds, AbsCongP.x_holds, WeightsOverPGlue.x_holds⟩
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land ( p : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exP
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ p : ℕ, p.Prime ∧ (p : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ProductInductionLaws"]
+    m2["UnramifiedCrystalline"]
+    m3["FrobeniusEigenvalues"]
+    m4["PullbackRepresentations"]
+    m5["BlockSums"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [BlockWeights.ProductInductionLaws](ProductInductionLaws.lean) · [AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [Basics.FrobeniusEigenvalues](../../../../Functoriality/SmallRank/GaloisRepresentations/Basics/FrobeniusEigenvalues.lean) · [BlockWeights.PullbackRepresentations](PullbackRepresentations.lean) · [BlockWeights.BlockSums](BlockSums.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [BlockWeights/ProductInductionLaws](ProductInductionLaws.lean) → [TaylorWilesLevel/DiamondOperators](../../HeckeAlgebras/TaylorWilesLevel/DiamondOperators.lean) |
 | NumberFields | 1 | [BlockWeights/ProductInductionLaws](ProductInductionLaws.lean) → [CyclicTowers/InertStepIwahoriBaseChange](../../NumberFields/CyclicTowers/InertStepIwahoriBaseChange.lean) |
 | PotentiallyCrystalline | 1 | [BlockWeights/PullbackRepresentations](PullbackRepresentations.lean) → [PotentiallyCrystalline/BlockSums](../PotentiallyCrystalline/BlockSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

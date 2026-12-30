@@ -16,17 +16,61 @@ One exit from this directory is [Stability](Stability.lean), imported by [Fundam
 
 [TowerKernel/Stability](Stability.lean) → [ProLTower/Main](../ProLTower/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Stability.lean](Stability.lean#L20) at line 20
+## Statement of `inertia_fixes_tower_of_good`
 
-~~~lean
-theorem pStab_holds : TowerStable := by
-~~~
+In this directory, [TowerKernel.PrimePowerOrder](PrimePowerOrder.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem pKer_holds : ConstantCompositumTower.TowerRestrictionKernel₃ := towerRestrictionKernel_of_admissibleLayerUnramified admissibleLayerUnramified_holds
-~~~
+- $( \mathsf{hw} : \mathsf{Gd} \thinspace X . F \thinspace X . S \thinspace w )$
+
+- $( i : \mathsf{HE} . \mathsf{GK} \thinspace K )$
+
+- $( \mathsf{hiX} : i \in X . G )$
+
+- $( \mathsf{hi} : \mathsf{HE} . \mathsf{InertAt} \thinspace i \thinspace w )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\forall t \in \mathsf{ProLTowerField} \thinspace p \thinspace l \thinspace X , i \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertia_fixes_tower_of_good
+    (w : ValuationSubring (HE.Cl K))
+    (hw : Gd X.F X.S w)
+    (i : HE.GK K)
+    (hiX : i ∈ X.G)
+    (hi : HE.InertAt i w) :
+    ∀ t ∈ ProLTowerField p l X, i t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdmissibleFixing"]
+    m1["PrimePowerOrder"]
+    m2["InertiaFixesConstants"]
+    m3["ResidueFieldIsomorphism"]
+    m4["FirstInclusion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerKernel.AdmissibleFixing](AdmissibleFixing.lean) · [TowerKernel.PrimePowerOrder](PrimePowerOrder.lean) · [PlacesAboveCount.InertiaFixesConstants](../../Valuations/PlacesAboveCount/InertiaFixesConstants.lean) · [GoodReduction.ResidueFieldIsomorphism](../../Curves/GoodReduction/ResidueFieldIsomorphism.lean) · [TowerKernel.FirstInclusion](FirstInclusion.lean)
 
 ## Files here
 
@@ -66,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProLTower | 3 | [TowerKernel/Main](Main.lean) → [ProLTower/Main](../ProLTower/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

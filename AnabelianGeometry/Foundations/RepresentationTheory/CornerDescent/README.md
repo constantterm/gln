@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/WordOpe
 
 [CornerDescent/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `jointEndomorphismFamily_mul_assoc`
 
-~~~lean
-theorem BBack2_holds : BBack2 := by
-~~~
+In this directory, [CornerDescent.WordApproximation](WordApproximation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceIdentity.lean](TraceIdentity.lean#L17) at line 17
+$$
+( A \thinspace B \thinspace C : \mathbf{N1} \thinspace X \thinspace \mathsf{om} \thinspace \mathsf{Md} \thinspace \mathsf{Mu} \thinspace \mathsf{Mt} \thinspace \mathsf{Mv} \thinspace G \thinspace \mathsf{PP} )
+$$
 
-~~~lean
-theorem trivialCharacter_tr {j : Fin X.J} (ch : G → LetterTuple X → (WittRingOfSource X om)ˣ) (la : PP → LetterTuple X → (WittRingOfSource X om)ˣ)
-~~~
+Here $\mathbf{N1}$ denotes `JointEndomorphismFamily`.
+
+The conclusion is
+
+$$
+( A . \mathsf{mul} \thinspace B ) . \mathsf{mul} \thinspace C = A . \mathsf{mul} \thinspace ( B . \mathsf{mul} \thinspace C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jointEndomorphismFamily_mul_assoc
+    (A B C : JointEndomorphismFamily X om Md Mu Mt Mv G PP) :
+    (A.mul B).mul C = A.mul (B.mul C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ContinuousStatement"]
+    m1["WordApproximation"]
+    m2["CornerInverse"]
+    m3["TraceIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CornerMonoid.ContinuousStatement](../CornerMonoid/ContinuousStatement.lean) · [CornerDescent.WordApproximation](WordApproximation.lean) · [CornerDescent.CornerInverse](CornerInverse.lean) · [CornerDescent.TraceIdentity](TraceIdentity.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CornerDescent/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

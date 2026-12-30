@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [QuaternionActionOnCover/Main](Main.lean) → [CurveModels/Part08](../../Assembly/CurveModels/Part08.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `rootApproximant_zero`
 
-~~~lean
-theorem quaternion_action_on_cover_holds (hM0 : M0) (hN1 : N1) (hN4 : N4) (hW2 : W2) (hT0 : T0) (hG0 : G0) (hL0 : L0) (hL2 : L2) :
-~~~
+In this directory, [QuaternionActionOnCover.SuccessiveApproximation](SuccessiveApproximation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuaternionRelations.lean](QuaternionRelations.lean#L63) at line 63
+- $( x : B )$
 
-~~~lean
-theorem quaternion_relations_on_cover : ∃ m n : ℤ, m ≠ 0 ∧ n ≠ 0 ∧ Y.I 0 * Y.I 0 = (m : Module.End ℚ_[l] E.toSv.Z) ∧
-~~~
+Here $\mathbf{N1}$ denotes `RootApproximant`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l \thinspace s \thinspace 0 \thinspace x = s \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootApproximant_zero
+    (x : B) :
+    RootApproximant l s 0 x = s x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IteratedRoot"]
+    m1["SuccessiveApproximation"]
+    m2["IsometricExtension"]
+    m3["FiniteFieldRoots"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[QuaternionActionOnCover.IteratedRoot](IteratedRoot.lean) · [QuaternionActionOnCover.SuccessiveApproximation](SuccessiveApproximation.lean) · [QuaternionActionOnCover.IsometricExtension](IsometricExtension.lean) · [QuaternionActionOnCover.FiniteFieldRoots](FiniteFieldRoots.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TiltLegendreCurve | 2 | [QuaternionActionOnCover/ActionOnPoints](ActionOnPoints.lean) → [TiltLegendreCurve/PointActionInjective](../TiltLegendreCurve/PointActionInjective.lean) |
 | Assembly | 1 | [QuaternionActionOnCover/Main](Main.lean) → [CurveModels/Part08](../../Assembly/CurveModels/Part08.lean) |
 | ProPGrothendieckConjecture | 1 | [QuaternionActionOnCover/QuaternionRelations](QuaternionRelations.lean) → [SectionThree/Part07](../../../ProPGrothendieckConjecture/LemmasOne/SectionThree/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

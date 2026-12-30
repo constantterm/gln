@@ -16,11 +16,69 @@ One exit from this directory is [Statement](Statement.lean), imported by [Statem
 
 [FuchsianUniformization/Statement](Statement.lean) → [CanonicalModel/Basic](../Statements/CanonicalModel/Basic.lean) → … 16 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L6) at line 6
+## Statement of `ne_top`
 
-~~~lean
-structure MeromorphicFunctionField₂ (M : Type) [Field M] [Algebra ℂ M] where
-~~~
+In a related module on the import path, [PadicEmbeddings.ValuationFromEmbedding](../NumberFields/PadicEmbeddings/ValuationFromEmbedding.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace F : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{CharZero} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( p : \mathbb{N} )$
+
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $( h : A . \mathsf{valuation} \thinspace ( p : F ) \lt 1 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A \ne \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_top
+    {F : Type}
+    [Field F]
+    [CharZero F]
+    (A : ValuationSubring F)
+    (p : ℕ)
+    (hp : p.Prime)
+    (h : A.valuation (p : F) < 1) :
+    A ≠ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ValuationFromEmbedding"]
+    m2["Statement"]
+    m3["Reciprocity"]
+    m4["RationalIntegers"]
+    m5["UnitBall"]
+    m0 --> m1
+    m2 --> m0
+    m2 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[CanonicalModel.Basic](../Statements/CanonicalModel/Basic.lean) · [PadicEmbeddings.ValuationFromEmbedding](../NumberFields/PadicEmbeddings/ValuationFromEmbedding.lean) · [FuchsianUniformization.Statement](Statement.lean) · [CanonicalModel.Reciprocity](../Statements/CanonicalModel/Reciprocity.lean) · [PadicEmbeddings.RationalIntegers](../NumberFields/PadicEmbeddings/RationalIntegers.lean) · [PadicEmbeddings.UnitBall](../NumberFields/PadicEmbeddings/UnitBall.lean)
 
 ## Files here
 
@@ -37,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 2 | [FuchsianUniformization/Statement](Statement.lean) → [CanonicalModel/Basic](../Statements/CanonicalModel/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

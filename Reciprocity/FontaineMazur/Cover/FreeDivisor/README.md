@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [FreeDivisor/Main](Main.lean) → [Cover/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `divide_entries`
 
-~~~lean
-theorem HasFreeBumps.smallAreFree (h : HasFreeBumps G V) : SmallAreFree G V := fun R => by
-~~~
+In this directory, [FreeDivisor.MatrixCoefficients](MatrixCoefficients.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L99) at line 99
+- $( \kappa \thinspace \kappa^{\prime} : K )$
 
-~~~lean
-theorem exists_freeBy_coefficient (h : HasFreeBumps G V) (hR : 0 ≤ R) : ∃ C, ∀ ℓ : Entries K →L[ℝ] ℝ, ‖ℓ‖ ≤ 1 →
-~~~
+The conclusion is
+
+$$
+\mathsf{divide} \thinspace \kappa \thinspace ( \mathsf{entries} \thinspace \kappa^{\prime} ) = \mathsf{entries} \thinspace ( \kappa^{-1} \cdot \kappa^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divide_entries
+    (κ κ' : K) :
+    divide κ (entries κ') = entries (κ⁻¹ * κ')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisor.Defs"]
+    m1["MatrixCoefficients"]
+    m2["Convolution"]
+    m3["WeakCurve.Defs"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Divisor.Defs](../Divisor/Defs.lean) · [FreeDivisor.MatrixCoefficients](MatrixCoefficients.lean) · [FreeDivisor.Convolution](Convolution.lean) · [WeakCurve.Defs](../WeakCurve/Defs.lean) · [FreeDivisor.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [FreeDivisor/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

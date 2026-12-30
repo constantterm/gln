@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [GaloisActionOnSections/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `chi_neg`
 
-~~~lean
-theorem s4_of (hC0 : C0) (hS0c : S0c) (hS0d : S0d) (hS3 : S3) (hDv : Dv) : S4 := by
-~~~
+In this directory, [GaloisActionOnSections.RationalTorsionLifts](RationalTorsionLifts.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Evenness.lean](Evenness.lean#L48) at line 48
+- $( T : \mathbf{N1} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem q_even {p h : ℕ} (hp : p.Prime) {T : ThetaVarietyData K Ω} (hT : T.IsThetaVariety p k h) (σ : Ω ≃ₐ[K] Ω)
-~~~
+- $\lbrace w : T . M \rbrace$
+
+- $( \mathsf{hw} : w \in T . \Lambda )$
+
+- $( X : T . M )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+T . \chi x \thinspace ( - w ) \thinspace X = ( T . \chi x \thinspace w \thinspace X )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_neg
+    (T : ThetaVarietyData K Ω)
+    {w : T.M}
+    (hw : w ∈ T.Λ)
+    (X : T.M) :
+    T.χx (-w) X = (T.χx w X)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalRatios"]
+    m1["RationalTorsionLifts"]
+    m2["Main"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GaloisActionOnSections.RationalRatios](RationalRatios.lean) · [GaloisActionOnSections.RationalTorsionLifts](RationalTorsionLifts.lean) · [GaloisActionOnSections.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedGaloisAction | 3 | [GaloisActionOnSections/Evenness](Evenness.lean) → [TwistedGaloisAction/Orbit](../TwistedGaloisAction/Orbit.lean) |
 | Assembly | 2 | [GaloisActionOnSections/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | LevelImages | 2 | [GaloisActionOnSections/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

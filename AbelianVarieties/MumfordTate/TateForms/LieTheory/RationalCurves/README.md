@@ -16,17 +16,48 @@ One exit from this directory is [TorusSemisimple](TorusSemisimple.lean), importe
 
 [RationalCurves/TorusSemisimple](TorusSemisimple.lean) → [StabiliserChart/RationalCurve](../StabiliserChart/RationalCurve.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorusSemisimple.lean](TorusSemisimple.lean#L11) at line 11
+## Statement of `exists_curve_semisimple`
 
-~~~lean
-theorem exists_curve_semisimple {Y : Matrix (Fin n) (Fin n) ℚ} (h : Squarefree (minpoly ℚ Y)) :
-~~~
+In this directory, [RationalCurves.TorusSemisimple](TorusSemisimple.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorusGaloisDescent.lean](TorusGaloisDescent.lean#L32) at line 32
+- $\lbrace Y : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem exists_isCurve_of_aeval_prod_X_sub_C_eq_zero [DecidableEq L] [FiniteDimensional ℚ L] [IsGalois ℚ L] (S : Finset L)
-~~~
+- $( h : \mathsf{Squarefree} \thinspace ( \mathsf{minpoly} \thinspace \mathbb{Q} \thinspace Y ) )$
+
+The conclusion is
+
+$$
+\exists P \thinspace q \thinspace c , c \ne 0 \land \mathsf{IsCurve} \thinspace Y \thinspace P \thinspace q \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_curve_semisimple
+    {Y : Matrix (Fin n) (Fin n) ℚ}
+    (h : Squarefree (minpoly ℚ Y)) :
+    ∃ P q c, c ≠ 0 ∧ IsCurve Y P q c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JordanDecomposition"]
+    m1["TorusSemisimple"]
+    m2["TorusGaloisDescent"]
+    m3["RationalCurve"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RationalCurves.JordanDecomposition](JordanDecomposition.lean) · [RationalCurves.TorusSemisimple](TorusSemisimple.lean) · [RationalCurves.TorusGaloisDescent](TorusGaloisDescent.lean) · [StabiliserChart.RationalCurve](../StabiliserChart/RationalCurve.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StabiliserChart | 1 | [RationalCurves/TorusSemisimple](TorusSemisimple.lean) → [StabiliserChart/RationalCurve](../StabiliserChart/RationalCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

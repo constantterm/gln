@@ -16,17 +16,50 @@ One exit from this directory is [Entries](Entries.lean), imported by [AbsoluteGr
 
 [GramMatrix/Entries](Entries.lean) → [AlmostOrthogonalBases/GramMatrixMain](../GramMatrixMain.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Entries.lean](Entries.lean#L104) at line 104
+## Statement of `monoZeroHom_apply`
 
-~~~lean
-theorem norm_coeff_le_gram_row_norm (hW : W4Norm S) (n : ℕ) {m Q Q' : ℕ} {C c : ℝ} (hc : 0 < c)
-~~~
+In this directory, [GramMatrix.Units](Units.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L47) at line 47
+- $( S : \mathsf{W4Base} \thinspace p \thinspace \mathsf{Cp} \thinspace G )$
 
-~~~lean
-theorem bilinear_expansion_eq_sum_gram {m Q Q' : ℕ} (w : Fin m → Fin Q → S.Ainf) (w' : Fin m → Fin Q' → S.Ainf)
-~~~
+- $( f : S . \mathsf{PS} )$
+
+The conclusion is
+
+$$
+\mathsf{monoZeroHom} \thinspace S \thinspace f = S . \mathsf{mono} \thinspace 0 \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoZeroHom_apply
+    (S : W4Base p Cp G)
+    (f : S.PS) :
+    monoZeroHom S f = S.mono 0 f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComponentLemmas"]
+    m1["Units"]
+    m2["CharacterTwist"]
+    m3["SmallExponentSubgroup"]
+    m4["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Invariants.ComponentLemmas](../../PadicPeriodAnalysis/Invariants/ComponentLemmas.lean) · [GramMatrix.Units](Units.lean) · [FixedLevel.CharacterTwist](../../PadicPeriodAnalysis/ComponentDecomposition/FixedLevel/CharacterTwist.lean) · [Invariants.SmallExponentSubgroup](../../PadicPeriodAnalysis/Invariants/SmallExponentSubgroup.lean) · [GramMatrix.Bound](Bound.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GramMatrixMain.lean | 1 | [GramMatrix/Entries](Entries.lean) → [AlmostOrthogonalBases/GramMatrixMain](../GramMatrixMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

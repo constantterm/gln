@@ -16,17 +16,55 @@ One exit from this directory is [Statements](Statements.lean), imported by [LFun
 
 [KummerReduction/Statements](Statements.lean) → [LPolynomialDivisibility/ExceptionalSet](../../LFunctions/LPolynomialDivisibility/ExceptionalSet.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L177) at line 177
+## Statement of `top`
 
-~~~lean
-theorem top (hZ : KummerSourceDichotomy) (hY : ReductionHypothesisOfKummer) (hA : Alg) : FiniteFieldElementStatement := by
-~~~
+In this directory, [KummerReduction.Statements](Statements.lean#L177) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L60) at line 60
+- $( \mathsf{hZ} : \mathbf{N1} )$
 
-~~~lean
-theorem top' (hZ : KummerSourceDichotomy) (hB : GaloisSideBaseChange) (hY : ReductionHypothesisOfKummer) (hO : AdditiveTeichmullerMapExists) (hM : ModelsWithoutBaseChange) (hT : TgtEx)
-~~~
+- $( \mathsf{hY} : \mathbf{N2} )$
+
+- $( \mathsf{hA} : \mathsf{Alg} )$
+
+Here $\mathbf{N1}$ denotes `KummerSourceDichotomy`, $\mathbf{N2}$ denotes `ReductionHypothesisOfKummer`, $\mathbf{N3}$ denotes `FiniteFieldElementStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top
+    (hZ : KummerSourceDichotomy)
+    (hY : ReductionHypothesisOfKummer)
+    (hA : Alg) :
+    FiniteFieldElementStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["Statements"]
+    m2["Reduction"]
+    m3["Algebraicity"]
+    m4["ExceptionalSet"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [KummerReduction.Statements](Statements.lean) · [KummerReduction.Reduction](Reduction.lean) · [KummerReduction.Algebraicity](Algebraicity.lean) · [LPolynomialDivisibility.ExceptionalSet](../../LFunctions/LPolynomialDivisibility/ExceptionalSet.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Algebra | 4 | [KummerReduction/Algebraicity](Algebraicity.lean) → [PolynomialModel/Defs](../../Algebra/PolynomialModel/Defs.lean) |
 | FundamentalGroups | 4 | [KummerReduction/Reduction](Reduction.lean) → [AffineTowerLinear/Defs](../../FundamentalGroups/AffineTowerLinear/Defs.lean) |
 | Curves | 3 | [KummerReduction/Statements](Statements.lean) → [ConstantExtension/Defs02](../../Curves/ConstantExtension/Defs02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

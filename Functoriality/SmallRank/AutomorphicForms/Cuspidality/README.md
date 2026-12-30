@@ -16,11 +16,61 @@ One exit from this directory is [SupercuspidalComponent](SupercuspidalComponent.
 
 [Cuspidality/SupercuspidalComponent](SupercuspidalComponent.lean) → [EulerPoincarePairs/LoweringOperator](../../TraceFormula/EulerPoincarePairs/LoweringOperator.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SupercuspidalComponent.lean](SupercuspidalComponent.lean#L355) at line 355
+## Statement of `hF_le`
 
-~~~lean
-theorem ker {α : RP K.K → GL (Fin N) ℝ → ℂ} (h : ∀ w, SmoothG (α w) ∧ HasCompactSupport (α w)) :
-~~~
+In this directory, [Cuspidality.SupercuspidalComponent](SupercuspidalComponent.lean#L254) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace L : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $[ \mathsf{NumberField} \thinspace L ]$
+
+$$
+\lbrace S : \mathsf{Set} \thinspace ( \mathsf{GL} \thinspace \iota \thinspace ( \mathsf{FiniteAdeles}_{4} \thinspace L ) ) \rbrace
+$$
+
+- $( \mathsf{hS} : \mathsf{IsCompact} \thinspace S )$
+
+The conclusion is
+
+$$
+\exists b , \forall g \in S , \mathsf{hF} \thinspace g \le b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hF_le
+    {L : Type}
+    [Field L]
+    [NumberField L]
+    {S : Set (GL ι (FiniteAdeles₄ L))}
+    (hS : IsCompact S) :
+    ∃ b, ∀ g ∈ S, hF g ≤ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdeleRing"]
+    m1["SupercuspidalComponent"]
+    m2["HilbertStatement"]
+    m3["HilbertSpace"]
+    m4["LoweringOperator"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FlathNumberField.AdeleRing](../FlathNumberField/AdeleRing.lean) · [Cuspidality.SupercuspidalComponent](SupercuspidalComponent.lean) · [UnitaryRepresentations.HilbertStatement](../../RepresentationTheory/UnitaryRepresentations/HilbertStatement.lean) · [FlathNumberField.HilbertSpace](../FlathNumberField/HilbertSpace.lean) · [EulerPoincarePairs.LoweringOperator](../../TraceFormula/EulerPoincarePairs/LoweringOperator.lean)
 
 ## Files here
 
@@ -48,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TraceFormula | 1 | [Cuspidality/SupercuspidalComponent](SupercuspidalComponent.lean) → [EulerPoincarePairs/LoweringOperator](../../TraceFormula/EulerPoincarePairs/LoweringOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

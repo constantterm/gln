@@ -16,17 +16,45 @@ One exit from this directory is [Strainer](Strainer.lean), imported by [Foundati
 
 [Plane/Strainer](Strainer.lean) → [Spectral/Plane](../Plane.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Strainer.lean](Strainer.lean#L139) at line 139
+## Statement of `d_geo_zero`
 
-~~~lean
-theorem exists_bary (p : E2) (hp : ‖p‖ ≤ 1) : ∃ l : Fin 3 → ℝ, (∀ i, 0 ≤ l i) ∧ ∑ i, l i = 1 ∧
-~~~
+In this directory, [Plane.TangentInequalities](TangentInequalities.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Tripod.lean](Tripod.lean#L80) at line 80
+- $( a \thinspace b \thinspace q : P )$
 
-~~~lean
-theorem plane_of_angle (h : ¬NoAngle G) {O : ThresholdClass} (hG : G.Mod O) : PlaneMod O := by
-~~~
+The conclusion is
+
+$$
+G . d \thinspace q \thinspace ( G . \mathsf{geo} \thinspace a \thinspace b \thinspace 0 ) = G . d \thinspace q \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem d_geo_zero
+    (a b q : P) :
+    G.d q (G.geo a b 0) = G.d q a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Blowup"]
+    m1["TangentInequalities"]
+    m2["Tripod"]
+    m3["Strainer"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Spectral.Blowup](../Blowup.lean) · [Plane.TangentInequalities](TangentInequalities.lean) · [Plane.Tripod](Tripod.lean) · [Plane.Strainer](Strainer.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Plane.lean | 2 | [Plane/Strainer](Strainer.lean) → [Spectral/Plane](../Plane.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

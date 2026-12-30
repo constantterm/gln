@@ -16,17 +16,51 @@ One exit from this directory is [FunctionalIntegral](FunctionalIntegral.lean), i
 
 [InducedSections/FunctionalIntegral](FunctionalIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FunctionalIntegral.lean](FunctionalIntegral.lean#L10) at line 10
+## Statement of `getD_ofFn_eq`
 
-~~~lean
-theorem main : JacquetFunctionals.St_k1 → JacquetFunctionals.InducedSpaceStability → JacquetFunctionals.St_k2 → JacquetFunctionals.SmoothNormPolynomialGrowth → JacquetFunctionals.SmoothNormTranslationLi…
-~~~
+In this directory, [InducedSections.SphericalSection](SphericalSection.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeviRestriction.lean](LeviRestriction.lean#L47) at line 47
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : JacquetFunctionals.St_k1 → ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → PrincipalSeriesConsTransformation := by
-~~~
+- $( \varphi : \mathsf{Fin} \thinspace n \to \mathsf{CharacterEntry} )$
+
+- $( i : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+( \mathsf{List} . \mathsf{ofFn} \thinspace \varphi ) . \mathsf{getD} \thinspace i . \mathsf{val} \thinspace 0 = \varphi \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem getD_ofFn_eq
+    {n : ℕ}
+    (φ : Fin n → CharacterEntry)
+    (i : Fin n) :
+    (List.ofFn φ).getD i.val 0 = φ i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorusBoundsConcatenation"]
+    m1["SphericalSection"]
+    m2["ScalarMultiples"]
+    m3["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanRankinSelberg.TorusBoundsConcatenation](../../../ArchimedeanRankinSelberg/TorusBoundsConcatenation.lean) · [InducedSections.SphericalSection](SphericalSection.lean) · [FunctionalEquation.ScalarMultiples](../FunctionalEquation/ScalarMultiples.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | JacquetFunctionals | 2 | [InducedSections/DerivativeEmbedding](DerivativeEmbedding.lean) → [Estimates/FiniteNormFunctions](../../JacquetFunctionals/Estimates/FiniteNormFunctions.lean) |
 | ArchimedeanParameters | 1 | [InducedSections/SmoothFunctions](SmoothFunctions.lean) → [TemperedLift/BoundedRankOne](../../ArchimedeanParameters/TemperedLift/BoundedRankOne.lean) |
 | Differentiation | 1 | [InducedSections/SmoothFunctions](SmoothFunctions.lean) → [Differentiation/InverseSmooth](../Differentiation/InverseSmooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

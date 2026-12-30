@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [SenOperatorOnFun
 
 [DifferenceEquations/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `int_ext_mem`
 
-~~~lean
-theorem int_of (hMAG : MagnusExpansion p) (hQF : BidegreeSpaceBasicProperties p) : FreeOnDifferentials p := by
-~~~
+In this directory, [DifferenceEquations.ExtensionByZero](ExtensionByZero.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MagnusUltrametricBound.lean](MagnusUltrametricBound.lean#L58) at line 58
+- $( V : \mathsf{Subgroup} \thinspace F )$
 
-~~~lean
-theorem int_bound (h0 : V → ℂ_[p]) (u : Fin R → V → ℂ_[p]) (hc : Continuous h0) (h1 : h0 1 = 0)
-~~~
+- $( g : V \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+- $( v : V )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `int_ext`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace V \thinspace g \thinspace ( v : F ) = g \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_ext_mem
+    (V : Subgroup F)
+    (g : V → ℂ_[p])
+    (v : V) :
+    int_ext p V g (v : F) = g v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleRule"]
+    m1["ExtensionByZero"]
+    m2["Main"]
+    m3["Extension"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DifferenceEquations.CocycleRule](CocycleRule.lean) · [DifferenceEquations.ExtensionByZero](ExtensionByZero.lean) · [DifferenceEquations.Main](Main.lean) · [Integration.Extension](../../FirstOrderJets/PolynomialDifferences/Integration/Extension.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [DifferenceEquations/Main](Main.lean) → [DifferenceEquations/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/DifferenceEquations/Main.lean) |
 | Assembly | 1 | [DifferenceEquations/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | ClosedSurfaceGroups | 1 | [DifferenceEquations/Main](Main.lean) → [ModuleJets/FoxDifferences](../../ClosedSurfaceGroups/ModuleJets/FoxDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

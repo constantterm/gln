@@ -16,17 +16,48 @@ One exit from this directory is [Part01](Part01.lean), imported by [Monodromy/Le
 
 [LemmasPart07/Part01](Part01.lean) → [LemmasPart07/Part01](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart07/Part01.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L9) at line 9
+## Statement of `th_holds`
 
-~~~lean
-theorem t3b_of (kw : B.NormOfCharacter) (hs : B.HS) (sp : WeightsGiveSimpleParts) (e8 : E8) : E.B.T3 := by
-~~~
+In this directory, [LemmasPart07.Part02](Part02.lean#L101) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L101) at line 101
+Here $\mathbf{N1}$ denotes `WeightZeroOneKillingOperator`.
 
-~~~lean
-theorem th_holds : WeightZeroOneKillingOperator := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_holds :
+    WeightZeroOneKillingOperator
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart07.Part02"]
+    m2["Main"]
+    m3["DualBasis"]
+    m4["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart07.Part02"]
+    m5["Monodromy.Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart07.Statement](Statement.lean) · [LemmasPart07.Part02](Part02.lean) · [OuterAutomorphisms.Main](../../InfiniteGeometricImage/OuterAutomorphisms/Main.lean) · [Jets.DualBasis](../../IrreducibleLayers/SurfaceGroupCase/Jets/DualBasis.lean) · [LemmasPart07.Part02](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart07/Part02.lean) · [Monodromy.Part02](../Part02.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 3 | [LemmasPart07/Part01](Part01.lean) → [LemmasPart07/Part01](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart07/Part01.lean) |
 | Part02.lean | 2 | [LemmasPart07/Part01](Part01.lean) → [Monodromy/Part02](../Part02.lean) |
 | LemmasPart04 | 1 | [LemmasPart07/Statement](Statement.lean) → [LemmasPart04/Part01](../LemmasPart04/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

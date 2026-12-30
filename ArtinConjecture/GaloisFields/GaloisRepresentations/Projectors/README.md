@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [Projectors/Main](Main.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L249) at line 249
+## Statement of `exists_refl`
 
-~~~lean
-theorem ArtinGalois.Lift.projFacts_holds : ArtinGalois.Lift.ProjFacts := by
-~~~
+In this directory, [Projectors.Main](Main.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IdempotentTrace.lean](IdempotentTrace.lean#L201) at line 201
+- $\lbrace \delta \thinspace s : \mathsf{Qb} \rbrace$
 
-~~~lean
-theorem trace_proj [IsLocalRing A] {b : ℕ} (hn : n = 2 * b + 1) {e : Matrix (Fin n) (Fin n) A}
-~~~
+- $\lbrace F : \mathsf{Fld} \rbrace$
+
+- $( \mathsf{ok} : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
+
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_refl
+    {δ s : Qb}
+    {F : Fld}
+    (ok : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdempotentTrace"]
+    m1["Main"]
+    m2["TwistedGroupLifts"]
+    m3["Part02"]
+    m4["ContinuityAtOne"]
+    m5["LimitExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Projectors.IdempotentTrace](IdempotentTrace.lean) · [Projectors.Main](Main.lean) · [GaloisDeformations.TwistedGroupLifts](../../Statements/GaloisDeformations/TwistedGroupLifts.lean) · [AutomorphyLifting.Part02](../../Assembly/AutomorphyLifting/Part02.lean) · [AdaptedIntegralModel.ContinuityAtOne](../AdaptedIntegralModel/ContinuityAtOne.lean) · [PolarisedLifts.LimitExtension](../PolarisedLifts/LimitExtension.lean)
 
 ## Files here
 
@@ -56,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [Projectors/Main](Main.lean) → [AutomorphyLifting/Part02](../../Assembly/AutomorphyLifting/Part02.lean) |
 | PadicHodgeTheory | 1 | [Projectors/Main](Main.lean) → [CrystallineDuality/InverseTranspose](../../PadicHodgeTheory/CrystallineDuality/InverseTranspose.lean) |
 | PolarisedLifts | 1 | [Projectors/Main](Main.lean) → [PolarisedLifts/LimitExtension](../PolarisedLifts/LimitExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

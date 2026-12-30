@@ -16,17 +16,47 @@ One exit from this directory is [ParabolicCoordinates](ParabolicCoordinates.lean
 
 [Topology/ParabolicCoordinates](ParabolicCoordinates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ParabolicCoordinates.lean](ParabolicCoordinates.lean#L100) at line 100
+## Statement of `nb0`
 
-~~~lean
-theorem main : St_rel → AllLeviEmbeddingProperties → AllWeylElementProperties → St_nn → AllParabolicSubgroupProperties → St_cont := by
-~~~
+In this directory, [Topology.ParabolicCoordinates](ParabolicCoordinates.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedNormaliser.lean](ClosedNormaliser.lean#L221) at line 221
+- $( \mathsf{hnn} : \mathbf{N1} )$
 
-~~~lean
-theorem isClosed_spinorGroup [T2Space R] (hrel : St_rel) : IsClosed (SpinorNormaliser R n d : Set (SpinorGL R n)) := by
-~~~
+Here $\mathbf{N1}$ denotes `St_nn`.
+
+The conclusion is
+
+$$
+\mathsf{nb} \thinspace ( 0 : \mathsf{RadicalRoot} \thinspace d \thinspace n \to R ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nb0
+    (hnn : St_nn) :
+    nb (0 : RadicalRoot d n → R) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedNormaliser"]
+    m1["ParabolicCoordinates"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Topology.ClosedNormaliser](ClosedNormaliser.lean) · [Topology.ParabolicCoordinates](ParabolicCoordinates.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -52,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Topology/ParabolicCoordinates](ParabolicCoordinates.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Integral](Integral.lean), imported by [SectionC
 
 [Extension/Integral](Integral.lean) → [Jacobians/DivisorOfZeros](../../../AnabelianGeometry/SectionConjecture/Jacobians/DivisorOfZeros.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Integral.lean](Integral.lean#L185) at line 185
+## Statement of `isAlgebraic_iff_valuation_le_one`
 
-~~~lean
-theorem exists_place_ring_le_valuationSubring (O : ValuationSubring K)
-~~~
+In this directory, [Extension.Integral](Integral.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace f : K \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace k \thinspace f \leftrightarrow \forall P : \mathsf{Place} \thinspace k \thinspace K , P . 1 \thinspace f \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_iff_valuation_le_one
+    {f : K} :
+    IsAlgebraic k f ↔ ∀ P : Place k K, P.1 f ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Place"]
+    m1["Integral"]
+    m2["LinearDisjointness.Basic"]
+    m3["Valuation.Basic"]
+    m4["DivisorOfZeros"]
+    m5["IntegralExtension.Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curve.Place](../Place.lean) · [Extension.Integral](Integral.lean) · [LinearDisjointness.Basic](../../Field/LinearDisjointness/Basic.lean) · [Valuation.Basic](../../Valuation/Basic.lean) · [Jacobians.DivisorOfZeros](../../../AnabelianGeometry/SectionConjecture/Jacobians/DivisorOfZeros.lean) · [IntegralExtension.Basic](../../CommutativeAlgebra/IntegralExtension/Basic.lean)
 
 ## Files here
 
@@ -50,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CommutativeAlgebra | 1 | [Extension/Integral](Integral.lean) → [IntegralExtension/Basic](../../CommutativeAlgebra/IntegralExtension/Basic.lean) |
 | Reduction | 1 | [Extension/Integral](Integral.lean) → [Reduction/Basic](../Reduction/Basic.lean) |
 | Valuation | 1 | [Extension/Integral](Integral.lean) → [Extension/Finite](../../Valuation/Extension/Finite.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

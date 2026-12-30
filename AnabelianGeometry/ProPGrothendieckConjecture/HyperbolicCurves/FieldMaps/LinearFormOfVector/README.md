@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [LinearFormOfVector/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `wf_del`
 
-~~~lean
-theorem wf_of (hY : ProPGrothendieck.HyperbolicCurves.CharacterDiscOfFreeGroup ∧ ProPGrothendieck.HyperbolicCurves.ProperRingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.ProperSmallGrowthVanishing ∧…
-~~~
+In this directory, [LinearFormOfVector.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CocycleVanishing.lean](CocycleVanishing.lean#L104) at line 104
+- $( H : \mathbf{N1} \thinspace p \thinspace O \thinspace x \thinspace i )$
 
-~~~lean
-theorem wf_kill [CompactSpace Q] [T2Space Q] (H : analyticCocycleFamilyData p O x i) (en : EnumeratesComplementOfPair₂ i e) (o : IsOpen (O : Set Q)) (i0 : O.index ≠ 0) (ir : O.index < r) {N : Set (MulAu…
-~~~
+- $\lbrace N : \mathsf{Set} \thinspace ( \mathsf{MulAut} \thinspace Q ) \rbrace$
+
+- $( \mathsf{tv} : \forall n \in N , \mathbf{N2} \thinspace p \thinspace O \thinspace n )$
+
+$$
+\lbrace \zeta : \mathsf{CharacterSpace}_{2} \thinspace p \thinspace O \rbrace
+$$
+
+- $( \mathsf{so} : \mathbf{N3} \thinspace O \thinspace x \thinspace i \thinspace e \thinspace N \thinspace \zeta )$
+
+Here $\mathbf{N1}$ denotes `analyticCocycleFamilyData`, $\mathbf{N2}$ denotes `IsTrivialOnHoms`, $\mathbf{N3}$ denotes `MatricesSpanTop`.
+
+The conclusion is
+
+$$
+\exists \delta \in \mathsf{L0} \thinspace p \thinspace O \thinspace x , \delta \thinspace \zeta \ne 0 \land \forall \psi , \delta \thinspace \psi \ne 0 \to \mathbf{N3} \thinspace O \thinspace x \thinspace i \thinspace e \thinspace N \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wf_del
+    (H : analyticCocycleFamilyData p O x i)
+    {N : Set (MulAut Q)}
+    (tv : ∀ n ∈ N, IsTrivialOnHoms p O n)
+    {ζ : CharacterSpace₂ p O}
+    (so : MatricesSpanTop O x i e N ζ) :
+    ∃ δ ∈ L0 p O x, δ ζ ≠ 0 ∧ ∀ ψ, δ ψ ≠ 0 → MatricesSpanTop O x i e N ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CocycleVanishing"]
+    m1["Main"]
+    m2["Part01"]
+    m3["Characters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LinearFormOfVector.CocycleVanishing](CocycleVanishing.lean) · [LinearFormOfVector.Main](Main.lean) · [Assembly.Part01](../../Assembly/Part01.lean) · [Nodes.Characters](../../../../ProPReciprocityLaw/Eigenforms/Nodes/Characters.lean)
 
 ## Files here
 
@@ -54,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [LinearFormOfVector/Main](Main.lean) → [Assembly/Part01](../../Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

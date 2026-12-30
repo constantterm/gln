@@ -16,17 +16,57 @@ One exit from this directory is [Cover](Cover.lean), imported by [Transport/Mixi
 
 [Curve/Cover](Cover.lean) → [Mixing/Main](../Mixing/Main.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L87) at line 87
+## Statement of `tiles_K`
 
-~~~lean
-theorem exists_absorbs (X : K.Sub ι) (pos : 0 < ε) : ∃ B, (ofCover N).Tiles B ∧ (ofCover N).Framed B ∧ Indep X (𝓔.old B) ∧ Absorbs 𝓔.const (𝓔.old B) ε X := by
-~~~
+In this directory, [Curve.Square](Square.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Square.lean](Square.lean#L151) at line 151
+- $( F : \mathsf{Factor} \thinspace C )$
 
-~~~lean
-theorem exists_pad (s : Finset (L.Sub Unit)) (h : ∀ A ∈ s, C.Alg A ∧ Bdl A) {S : Set Site} (c : S.Countable) (pos : 0 < ε) :
-~~~
+- $( p : \mathsf{IsProfile} \thinspace \varphi )$
+
+- $\lbrace u \thinspace n : \mathbb{N} \rbrace$
+
+- $( e : F . \mathsf{width} = u )$
+
+- $( m : n \cdot \mathsf{mass} \thinspace \varphi = 1 )$
+
+The conclusion is
+
+$$
+( \mathsf{ofSquare} \thinspace C ) . \mathsf{Tiles} \thinspace ( F . K \thinspace \varphi ) \land 1 - \mathsf{rk} \thinspace ( F . K \thinspace \varphi ) = \mathsf{mass} \thinspace \varphi / F . \mathsf{width}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tiles_K
+    (F : Factor C)
+    (p : IsProfile φ)
+    {u n : ℕ}
+    (e : F.width = u)
+    (m : n * mass φ = 1) :
+    (ofSquare C).Tiles (F.K φ) ∧ 1 - rk (F.K φ) = mass φ / F.width
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["Square"]
+    m2["Cover"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Curve.Frames](Frames.lean) · [Curve.Square](Square.lean) · [Curve.Cover](Cover.lean) · [Mixing.Main](../Mixing/Main.lean)
 
 ## Files here
 
@@ -56,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Mixing | 1 | [Curve/Cover](Cover.lean) → [Mixing/Main](../Mixing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [PrimeDegreeStep](PrimeDegreeStep.lean), importe
 
 [GenusMonotone/PrimeDegreeStep](PrimeDegreeStep.lean) → [ProLTower/Hyperbolicity](../../FundamentalGroups/ProLTower/Hyperbolicity.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeDegreeStep.lean](PrimeDegreeStep.lean#L21) at line 21
+## Statement of `valuation_lt_one_iff_mem_and_imp_inv_notMem`
 
-~~~lean
-theorem genus_le_of_galois_prime_degree {κ F E : Type} [Field κ] [IsAlgClosed κ] [Field F] [Field E] [Algebra κ F]
-~~~
+In this directory, [GenusMonotone.AlgebraicResidues](AlgebraicResidues.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionBelow.lean](ReductionBelow.lean#L61) at line 61
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem reduction_descends_to_sublayer : ReductionRestrictsToReduction := by
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( A : \mathbf{N1} \thinspace F )$
+
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in A \land ( x \ne 0 \to x^{-1} \notin A )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_imp_inv_notMem
+    {F : Type}
+    [Field F]
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ x ∈ A ∧ (x ≠ 0 → x⁻¹ ∉ A)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LayerDefs"]
+    m1["AlgebraicResidues"]
+    m2["ReductionBelow"]
+    m3["ConjugateValuationRings"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GoodReductionRankOne.LayerDefs](../GoodReductionRankOne/LayerDefs.lean) · [GenusMonotone.AlgebraicResidues](AlgebraicResidues.lean) · [GenusMonotone.ReductionBelow](ReductionBelow.lean) · [ResidueExtension.ConjugateValuationRings](../../Valuations/ResidueExtension/ConjugateValuationRings.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [GenusMonotone/ReductionBelow](ReductionBelow.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
 | FundamentalGroups | 1 | [GenusMonotone/PrimeDegreeStep](PrimeDegreeStep.lean) → [ProLTower/Hyperbolicity](../../FundamentalGroups/ProLTower/Hyperbolicity.lean) |
 | GoodReductionRankOne | 1 | [GenusMonotone/ReductionBelow](ReductionBelow.lean) → [GoodReductionRankOne/GoodRingBelow](../GoodReductionRankOne/GoodRingBelow.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

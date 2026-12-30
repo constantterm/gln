@@ -16,17 +16,45 @@ One exit from this directory is [WeakInduction](WeakInduction.lean), imported by
 
 [ExactLifts/WeakInduction](WeakInduction.lean) → [ClassesOfFields/TransfersToModels](../../ClassesOfFields/TransfersToModels.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeakInduction.lean](WeakInduction.lean#L53) at line 53
+## Statement of `conjParameter_conjParameter₄`
 
-~~~lean
-theorem system_eq_induced_at_chosenPrime (WS : SolubleTowers.N.WsA) (S : SolubleTowers.N.SyA) (h : k ≤ E) {A : Isob k} {B : Isob E} (v : AutomorphicTensorProduct.Pl k) (e : CharacterInduction.AIv h B A …
-~~~
+In this directory, [ExactLifts.AdmissibleFields](AdmissibleFields.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L90) at line 90
+- $( X : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem automorphicInduction_of_class_of_base (f : A5F) (cp : CuspFormPrescribedLocalTypes) (st : SimpleTypeTransport) (t3 : T3) (b0 : BaseChangeZeroReduction) (bd : BaseChangeDescent) (be : ExactBaseCh…
-~~~
+The conclusion is
+
+$$
+\mathsf{cjC} \thinspace ( \mathsf{cjC} \thinspace X ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjParameter_conjParameter₄
+    (X : Multiset (ℤ × ℂ)) :
+    cjC (cjC X) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChangeStatement"]
+    m1["AdmissibleFields"]
+    m2["AlternatingA5"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ExactLifts.BaseChangeStatement](BaseChangeStatement.lean) · [ExactLifts.AdmissibleFields](AdmissibleFields.lean) · [Statements.AlternatingA5](../Statements/AlternatingA5.lean) · [ExactLayer.Defs](../ExactLayer/Defs.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IteratedClass | 2 | [ExactLifts/Statement](Statement.lean) → [IteratedClass/ClassProperties](../IteratedClass/ClassProperties.lean) |
 | ClassesOfFields | 1 | [ExactLifts/WeakInduction](WeakInduction.lean) → [ClassesOfFields/TransfersToModels](../../ClassesOfFields/TransfersToModels.lean) |
 | ExactLayer | 1 | [ExactLifts/AdmissibleFields](AdmissibleFields.lean) → [ExactLayer/Defs](../ExactLayer/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

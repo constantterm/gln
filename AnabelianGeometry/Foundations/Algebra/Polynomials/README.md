@@ -16,11 +16,52 @@ One exit from this directory is [BihomogeneousZeroSetUnion](BihomogeneousZeroSet
 
 [Polynomials/BihomogeneousZeroSetUnion](BihomogeneousZeroSetUnion.lean) → [MovingDivisor/PolynomialReduction](../../Curves/MovingDivisor/PolynomialReduction.lean) → … 27 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BihomogeneousZeroSetUnion.lean](BihomogeneousZeroSetUnion.lean#L44) at line 44
+## Statement of `coeff_one_mem_place`
 
-~~~lean
-theorem bihomogeneous_zeroSet_union {k : Type} [Field k] {r r' : ℕ} (P₁ P₂ : Set (MvPolynomial (Fin r ⊕ Fin r') k))
-~~~
+In a related module on the import path, [MovingDivisor.PolynomialReduction](../../Curves/MovingDivisor/PolynomialReduction.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( P : \mathsf{HPlace} \thinspace k \thinspace K_{1} )$
+
+- $\lbrace \sigma : \mathsf{Type} \rbrace$
+
+The conclusion is
+
+$$
+\forall d , ( 1 : \mathsf{MvPolynomial} \thinspace \sigma \thinspace K_{1} ) . \mathsf{coeff} \thinspace d \in P . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_one_mem_place
+    (P : HPlace k K₁)
+    {σ : Type} :
+    ∀ d, (1 : MvPolynomial σ K₁).coeff d ∈ P.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bihomogeneous<br/>ZeroSetUnion"]
+    m1["PolynomialReduction"]
+    m2["Statement"]
+    m3["BadLocusEquationsKey"]
+    m4["MemLp"]
+    m5["PlacesDegreeOne"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m4 --> m1
+    m5 --> m1
+```
+
+[Polynomials.BihomogeneousZeroSetUnion](BihomogeneousZeroSetUnion.lean) · [MovingDivisor.PolynomialReduction](../../Curves/MovingDivisor/PolynomialReduction.lean) · [ExactForms.Statement](../../Curves/ExactForms/Statement.lean) · [GoodTriples.BadLocusEquationsKey](../../Curves/GoodTriples/BadLocusEquationsKey.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Curves.PlacesDegreeOne](../../CurvesGoodReduction/Curves/PlacesDegreeOne.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Curves | 2 | [Polynomials/BihomogeneousZeroSetUnion](BihomogeneousZeroSetUnion.lean) → [MovingDivisor/PolynomialReduction](../../Curves/MovingDivisor/PolynomialReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Strips](Strips.lean), imported by [AbsoluteGrot
 
 [CartanLemma/Strips](Strips.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Strips.lean](Strips.lean#L86) at line 86
+## Statement of `banachExp_neg_mul_and_mul_neg`
 
-~~~lean
-theorem cartanLemma_of_splitting_approximation (hF : FactorisationProperty) (hS : AdditiveSplittingStrips) (hA : EntireApproximationStrip) : CartanOrCartierStatement := by
-~~~
+In this directory, [CartanLemma.ExponentialBounds](ExponentialBounds.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialBounds.lean](ExponentialBounds.lean#L38) at line 38
+- $( x : E )$
 
-~~~lean
-theorem exists_lipschitz_bound_banachExp (R : ℝ) : ∃ L : ℝ, 0 ≤ L ∧ ∀ x y : E, ‖x‖ ≤ R → ‖y - x‖ < 1 → ‖exp y - exp x‖ ≤ L * ‖y - x‖ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{exp} \thinspace ( - x ) \cdot \mathsf{exp} \thinspace x = 1 \land \mathsf{exp} \thinspace x \cdot \mathsf{exp} \thinspace ( - x ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem banachExp_neg_mul_and_mul_neg
+    (x : E) :
+    exp (-x) * exp x = 1 ∧ exp x * exp (-x) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["ExponentialBounds"]
+    m2["Strips"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HolomorphicSplitting.IntermediateStatements](../IntermediateStatements.lean) · [CartanLemma.ExponentialBounds](ExponentialBounds.lean) · [CartanLemma.Strips](Strips.lean) · [AnnulusFactorization.Main](../AnnulusFactorization/Main.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AnnulusFactorization | 1 | [CartanLemma/ExponentialBounds](ExponentialBounds.lean) → [AnnulusFactorization/Main](../AnnulusFactorization/Main.lean) |
 | Theorems.lean | 1 | [CartanLemma/Strips](Strips.lean) → [HolomorphicSplitting/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

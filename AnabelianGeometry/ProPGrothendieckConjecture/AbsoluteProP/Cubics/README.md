@@ -16,17 +16,47 @@ One exit from this directory is [CommutatorSeriesDescent](CommutatorSeriesDescen
 
 [Cubics/CommutatorSeriesDescent](CommutatorSeriesDescent.lean) → [AbsoluteProP/CubicMain](../CubicMain.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CommutatorSeriesDescent.lean](CommutatorSeriesDescent.lean#L44) at line 44
+## Statement of `cb_monic_and_natDegree`
 
-~~~lean
-theorem sz_holds : PrimeToPCocycles := by
-~~~
+In this directory, [Cubics.RootContinuity](RootContinuity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateRootsOfUnity.lean](ConjugateRootsOfUnity.lean#L167) at line 167
+- $( c : F \times F \times F )$
 
-~~~lean
-theorem q2_of (l1 : L1) (l2 : L2) (l3 : L3) : Q2 := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{cb} \thinspace c ) . \mathsf{Monic} \land ( \mathsf{cb} \thinspace c ) . \mathsf{natDegree} = 3
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cb_monic_and_natDegree
+    (c : F × F × F) :
+    (cb c).Monic ∧ (cb c).natDegree = 3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["RootContinuity"]
+    m2["CubicSteps"]
+    m3["CosetEmbeddings"]
+    m4["CubicMain"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Cubics.RootContinuity](RootContinuity.lean) · [AbsoluteProP.CubicSteps](../CubicSteps.lean) · [Families.CosetEmbeddings](../Families/CosetEmbeddings.lean) · [AbsoluteProP.CubicMain](../CubicMain.lean)
 
 ## Files here
 
@@ -78,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CubicMain.lean | 16 | [Cubics/CommutatorSeriesDescent](CommutatorSeriesDescent.lean) → [AbsoluteProP/CubicMain](../CubicMain.lean) |
 | Main.lean | 2 | [Cubics/GenericCurve](GenericCurve.lean) → [AbsoluteProP/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

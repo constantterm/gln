@@ -16,17 +16,53 @@ One exit from this directory is [PrimeIdentity](PrimeIdentity.lean), imported by
 
 [EffectiveDescent/PrimeIdentity](PrimeIdentity.lean) → [ProductFormula/RootJets](../../Vojta/TripleExponential/ProductFormula/RootJets.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeIdentity.lean](PrimeIdentity.lean#L407) at line 407
+## Statement of `algConst_le`
 
-~~~lean
-theorem primeCls_at (hSL : SpanLaws) (hCI : ClearInverse) (hLag : Lagrange) (hTB : TraceBound) (hW : WittRoots) (δ n : ℕ) :
-~~~
+In this directory, [EffectiveDescent.PrimeIdentity](PrimeIdentity.lean#L404) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L12) at line 12
+- $\lbrace \delta \thinspace n \thinspace g : \mathbb{N} \rbrace$
 
-~~~lean
-def PrimeClsAt (δ n cA : ℕ) : Prop :=
-~~~
+- $( h \delta : \delta \le g )$
+
+- $( \mathsf{hn} : n \le g )$
+
+The conclusion is
+
+$$
+\mathsf{algConst} \thinspace \delta \thinspace n \le \mathsf{algConst} \thinspace g \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algConst_le
+    {δ n g : ℕ}
+    (hδ : δ ≤ g)
+    (hn : n ≤ g) :
+    algConst δ n ≤ algConst g g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["EffectiveDescent.<br/>PrimeIdentity"]
+    m2["DescentToRationals.<br/>PrimeIdentity"]
+    m3["SplitPointIdentity"]
+    m4["RootJets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EffectiveDescent.Statements](Statements.lean) · [EffectiveDescent.PrimeIdentity](PrimeIdentity.lean) · [DescentToRationals.PrimeIdentity](../DescentToRationals/PrimeIdentity.lean) · [DescentToRationals.SplitPointIdentity](../DescentToRationals/SplitPointIdentity.lean) · [ProductFormula.RootJets](../../Vojta/TripleExponential/ProductFormula/RootJets.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Vojta | 1 | [EffectiveDescent/PrimeIdentity](PrimeIdentity.lean) → [ProductFormula/RootJets](../../Vojta/TripleExponential/ProductFormula/RootJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

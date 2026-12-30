@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/TameG
 
 [KummerAutomorphism/Main](Main.lean) → [TameGenerator/FromConjugacy](../TameGenerator/FromConjugacy.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `primeToCofinalChain_pos`
 
-~~~lean
-theorem exists_kummer_automorphism (p : ℕ) (ka E A : Type) [Field ka] [Field E] [Field A] [Algebra E A]
-~~~
+In this directory, [KummerAutomorphism.CofinalChain](CofinalChain.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscreteParameter.lean](DiscreteParameter.lean#L8) at line 8
+- $( p \thinspace k : \mathbb{N} )$
 
-~~~lean
-theorem exists_algEquiv_kummer_isPrimitiveRoot [Algebra.IsAlgebraic F A] (W : ValuationSubring A) {p : ℕ} (hp : p.Prime)
-~~~
+Here $\mathbf{N1}$ denotes `PrimeToCofinalChain`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace p \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem primeToCofinalChain_pos
+    (p k : ℕ) :
+    0 < PrimeToCofinalChain p k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CofinalChain"]
+    m1["CompatibleRoots"]
+    m2["Construction"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KummerAutomorphism.CofinalChain](CofinalChain.lean) · [KummerAutomorphism.CompatibleRoots](CompatibleRoots.lean) · [KummerAutomorphism.Construction](Construction.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TameGenerator | 1 | [KummerAutomorphism/Main](Main.lean) → [TameGenerator/FromConjugacy](../TameGenerator/FromConjugacy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

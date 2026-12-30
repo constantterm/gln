@@ -16,17 +16,50 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [Preorder/Construction](Construction.lean) → [Spectral/Preorder](../Preorder.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L104) at line 104
+## Statement of `l1_tensorPow_le`
 
-~~~lean
-theorem TensorLeModOne.approx (h : TensorLeModOne O S T) : ∃ r : ℝ, 0 ≤ r ∧ ∀ η : ℝ, 0 < η → ∃ n₀ ∈ O.mem, ∀ C : ℝ, 1 ≤ C → ∀ n : ℕ,
-~~~
+In this directory, [Preorder.Construction](Construction.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedDenominator.lean](BoundedDenominator.lean#L124) at line 124
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem IsIntegerRestriction.exists_sum [Nonempty V] {A : Type} [Fintype A] [DecidableEq A]
-~~~
+- $( T : ( \forall v , Y \thinspace v ) \to \mathbb{Q} )$
+
+The conclusion is
+
+$$
+\mathsf{l1} \thinspace ( \mathsf{pw} \thinspace n \thinspace T ) \le \mathsf{Real} . \mathsf{exp} \thinspace ( \mathsf{l1} \thinspace T \cdot n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l1_tensorPow_le
+    (n : ℕ)
+    (T : (∀ v, Y v) → ℚ) :
+    l1 (pw n T) ≤ Real.exp (l1 T * n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["Construction"]
+    m2["Onset"]
+    m3["Sign"]
+    m4["Preorder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Preorder.Digits](Digits.lean) · [Preorder.Construction](Construction.lean) · [Preorder.Onset](Onset.lean) · [Preorder.Sign](Sign.lean) · [Spectral.Preorder](../Preorder.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Preorder.lean | 1 | [Preorder/Construction](Construction.lean) → [Spectral/Preorder](../Preorder.lean) |
 | RingIdentity | 1 | [Preorder/WeightedApproximation](WeightedApproximation.lean) → [RingIdentity/Terms](../RingIdentity/Terms.lean) |
 | WireImages | 1 | [Preorder/BoundedDenominator](BoundedDenominator.lean) → [WireImages/WireSystems](../WireImages/WireSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

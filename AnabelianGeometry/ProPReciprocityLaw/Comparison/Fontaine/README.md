@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Fontaine/Main](Main.lean) → [Comparison/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L119) at line 119
+## Statement of `not_commute`
 
-~~~lean
-theorem fontaine_of (p : ℕ) [Fact p.Prime] (ring : PeriodRingExists) (map : PeriodMapExists)
-~~~
+In this directory, [Fontaine.Full](Full.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Frames.lean](Frames.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem exists_transport (model : ModelExists p) (horizontal : Horizontal p)
-~~~
+$$
+\neg \forall \sigma \in H , \forall \sigma^{\prime} \in H , \mathsf{Commute} \thinspace ( \rho \thinspace \sigma ) \thinspace ( \rho \thinspace \sigma^{\prime} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_commute :
+    ¬∀ σ ∈ H, ∀ σ' ∈ H, Commute (ρ σ) (ρ σ')
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["Full"]
+    m2["Parts"]
+    m3["Links"]
+    m4["Inflation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Count.Germs](../../Count/Germs.lean) · [Fontaine.Full](Full.lean) · [Fontaine.Parts](Parts.lean) · [Fontaine.Links](Links.lean) · [AbelianSummands.Inflation](../../Eigenforms/AbelianSummands/Inflation.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PrimeTwo | 7 | [Fontaine/Frames](Frames.lean) → [CrystallineComparison/PeriodsOfFullParts](../../PrimeTwo/CrystallineComparison/PeriodsOfFullParts.lean) |
 | Eigenforms | 3 | [Fontaine/Links](Links.lean) → [AbelianSummands/CrystallineComparison](../../Eigenforms/AbelianSummands/CrystallineComparison.lean) |
 | Main.lean | 1 | [Fontaine/Main](Main.lean) → [Comparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

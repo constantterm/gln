@@ -16,17 +16,52 @@ One exit from this directory is [SumsInFreeVariables](SumsInFreeVariables.lean),
 
 [BaseChange/SumsInFreeVariables](SumsInFreeVariables.lean) → [ConstantExtension/PolarDivisor](../../Curves/ConstantExtension/PolarDivisor.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SumsInFreeVariables.lean](SumsInFreeVariables.lean#L10) at line 10
+## Statement of `kr_comp_eq_map_kr`
 
-~~~lean
-def R0 (σ : Type) (h : ℕ → (σ → Cl K) → HR.Qb) : Prop := ∃ L : List (Term C 1 σ), ∀ n, 1 ≤ n → ∀ x : σ → Cl K, (∀ i, Fx C n (x i)) → h n x = (L.map fun T => T.val n x).sum
-~~~
+In a related module on the import path, [HeckeKernels.Products](../../HeckeAlgebras/HeckeKernels/Products.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closure.lean](Closure.lean#L5) at line 5
+- $( l )$
 
-~~~lean
-def RationalPointSumClosure : Prop := ∀ (ka K : Type) [Field ka] [Field K] [Algebra ka K] (C : CoordinateChart K) [Fact C.p.Prime] (S S' : ValuationSubringSet K) (e : ℕ), IsAdmissibleCurveCoordinates C …
-~~~
+- $( \Phi : \mathsf{Fam} \thinspace \mathsf{ka} \thinspace K \thinspace k \to \mathsf{Om} )$
+
+The conclusion is
+
+$$
+\forall u , \mathsf{kr} \thinspace l \thinspace ( j \thinspace \circ \Phi ) \thinspace u = j \thinspace ( \mathsf{kr} \thinspace l \thinspace \Phi \thinspace u )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kr_comp_eq_map_kr
+    (l)
+    (Φ : Fam ka K k → Om) :
+    ∀ u, kr l (j ∘ Φ) u = j (kr l Φ u)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SumsInFreeVariables"]
+    m1["Products"]
+    m2["DualLatticeRiemannRoch"]
+    m3["ArtinHasseSeries"]
+    m4["Closure"]
+    m5["Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[BaseChange.SumsInFreeVariables](SumsInFreeVariables.lean) · [HeckeKernels.Products](../../HeckeAlgebras/HeckeKernels/Products.lean) · [BaseChange.DualLatticeRiemannRoch](DualLatticeRiemannRoch.lean) · [UnramifiedCorrespondence.ArtinHasseSeries](../UnramifiedCorrespondence/ArtinHasseSeries.lean) · [BaseChange.Closure](Closure.lean) · [BaseChange.Part01](Part01.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [BaseChange/NormAndCharacters](NormAndCharacters.lean) → [CuspidalTypes/ResidueClasses](../../AutomorphicForms/CuspidalTypes/ResidueClasses.lean) |
 | HeckeAlgebras | 3 | [BaseChange/IndependenceOfExtension](IndependenceOfExtension.lean) → [HeckeKernels/Transfer](../../HeckeAlgebras/HeckeKernels/Transfer.lean) |
 | Combinatorics | 2 | [BaseChange/OrbitSums](OrbitSums.lean) → [SubmoduleMobius/HyperplaneRecursion](../../Combinatorics/SubmoduleMobius/HyperplaneRecursion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

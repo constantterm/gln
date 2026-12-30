@@ -16,17 +16,50 @@ One exit from this directory is [OpenStabiliser](OpenStabiliser.lean), imported 
 
 [BoundedDegreePoints/OpenStabiliser](OpenStabiliser.lean) → [CyclotomicCharacter/KummerRoots](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerRoots.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenStabiliser.lean](OpenStabiliser.lean#L75) at line 75
+## Statement of `two_in`
 
-~~~lean
-theorem ac_mono (b : ConstantFieldWithResidueMap l Ω κ) {k : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} (h : Ac b.j k τ) (k' : FinitePadicSubfield l) (hk : k.1 ≤ k'.1) :
-~~~
+In this directory, [BoundedDegreePoints.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+- $\lbrace S : \mathsf{Set} \thinspace \mathbb{N} \rbrace$
 
-~~~lean
-theorem To_of (hUL : BoundedDegreePointsHaveLimits) (hLz : LocalElementsAreFractions) (hSq : PadicSections.G.LocalCurveModels.GaussModelSubfieldStatementA) (hOnB : OnB) : BoundedDegreeModelStatementB := by
-~~~
+- $( \mathsf{hS} : S \in ( \mathsf{hyperfilter} \thinspace \mathbb{N} : \mathsf{Filter} \thinspace \mathbb{N} ) )$
+
+The conclusion is
+
+$$
+\exists n_{1} \in S , \exists n_{2} \in S , n_{1} \lt n_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_in
+    {S : Set ℕ}
+    (hS : S ∈ (hyperfilter ℕ : Filter ℕ)) :
+    ∃ n₁ ∈ S, ∃ n₂ ∈ S, n₁ < n₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantDivisors"]
+    m1["Main"]
+    m2["UniquePointOverDisc"]
+    m3["DivisorSum"]
+    m4["Part21"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[BoundedDegreePoints.InvariantDivisors](InvariantDivisors.lean) · [BoundedDegreePoints.Main](Main.lean) · [SpecialFibrePoles.UniquePointOverDisc](../SpecialFibrePoles/UniquePointOverDisc.lean) · [TraceAlongCover.DivisorSum](../../EllipticCurves/TraceAlongCover/DivisorSum.lean) · [CurveModels.Part21](../../Assembly/CurveModels/Part21.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [BoundedDegreePoints/Main](Main.lean) → [CurveModels/Part21](../../Assembly/CurveModels/Part21.lean) |
 | ProPGrothendieckConjecture | 1 | [BoundedDegreePoints/OpenStabiliser](OpenStabiliser.lean) → [CyclotomicCharacter/KummerRoots](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/KummerRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [GL3/ConverseTheorem/Statement/Main](GL3/Convers
 
 [Statement/Main](GL3/ConverseTheorem/Statement/Main.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [GL3/ConverseTheorem/Statement/Main.lean](GL3/ConverseTheorem/Statement/Main.lean#L6) at line 6
+## Statement of `sum_le`
 
-~~~lean
-def Forms.SatisfiesClassicalTheorems {k : Type} [Field k] [NumberField k] (F : Forms k) : Prop :=
-~~~
+In this directory, [Automorphic.PrimeMeans](PrimeMeans.lean#L207) gives the following theorem. Section variables and instances remain in scope.
 
-From [GL3/ConverseTheorem/Statement/LFunctionHypotheses.lean](GL3/ConverseTheorem/Statement/LFunctionHypotheses.lean#L15) at line 15
+The conclusion is
 
-~~~lean
-structure IsRankinSelberg (σ τ : F.Form) (θ : ℝ) (β : Place k → Multiset ℂ) (L : ℂ → ℂ) : Prop where
-~~~
+$$
+\exists C \gt 0 , \forall x \ge 1 , \mathsf{mertensSum} \thinspace g \thinspace x \le C \cdot \mathsf{Real} . \mathsf{log} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sum_le :
+    ∃ C > 0, ∀ x ≥ 1, mertensSum g x ≤ C * Real.log x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PrimeMeans"]
+    m2["DegreeOnePrimes"]
+    m3["PrimeSums"]
+    m4["MeanSquareConcentration"]
+    m5["RootsFromCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Automorphic.Defs](Defs.lean) · [Automorphic.PrimeMeans](PrimeMeans.lean) · [Ideals.DegreeOnePrimes](../../RankTwo/Automorphic/Ideals/DegreeOnePrimes.lean) · [Lattices.PrimeSums](../../RankTwo/Lattices/PrimeSums.lean) · [CompactImage.MeanSquareConcentration](CompactImage/MeanSquareConcentration.lean) · [Automorphic.RootsFromCover](RootsFromCover.lean)
 
 ## Subdirectories
 
@@ -82,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 10 | [CompactImage/Equidistribution](CompactImage/Equidistribution.lean) → [Automorphic/VirtualCharacter](../../SteinbergForms/Automorphic/VirtualCharacter.lean) |
 | AutomorphicForms | 6 | [ZeroRepulsion/ZeroDetectingPairing](GL3/ConverseTheorem/ZeroRepulsion/ZeroDetectingPairing.lean) → [GaussianField/FejerKernel](../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GaussianField/FejerKernel.lean) |
 | Congruence | 4 | [Motives/Congruence](GL3/Motives/Congruence.lean) → [Congruence/AlgebraicClasses](../Congruence/AlgebraicClasses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

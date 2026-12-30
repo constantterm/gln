@@ -16,17 +16,50 @@ One exit from this directory is [Field](Field.lean), imported by [Nullstellensat
 
 [Constants/Field](Field.lean) → [Gates/FixedFields](../../Nullstellensatz/Gates/FixedFields.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Field.lean](Field.lean#L154) at line 154
+## Statement of `mem_of_on`
 
-~~~lean
-theorem mem_span_proj (h : IsStarProjection p) {v} : v ∈ span p ↔ p *ᵥ v = v := ⟨fun m => by obtain ⟨y, rfl⟩ := mem_span.1 m; simp [h.1.eq], fun e => ⟨v, e⟩⟩
-~~~
+In this directory, [Constants.Field](Field.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PackingsAndExchanges.lean](PackingsAndExchanges.lean#L49) at line 49
+- $\lbrace S \rbrace$
 
-~~~lean
-theorem rich_top₂ : (⊤ : SubField (k N)).Rich where
-~~~
+- $( h : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsStarProjection`.
+
+The conclusion is
+
+$$
+\mathsf{On} \thinspace S \thinspace ( \mathsf{cls} \thinspace p ) \to \forall i \thinspace j , p \thinspace i \thinspace j \in \mathsf{alg} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_on
+    {S}
+    (h : IsStarProjection p) :
+    On S (cls p) → ∀ i j, p i j ∈ alg S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Quotient"]
+    m1["Field"]
+    m2["Image"]
+    m3["FixedFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ultralimits.Quotient](../../Ultralimits/Quotient.lean) · [Constants.Field](Field.lean) · [VonNeumannAlgebra.Image](../VonNeumannAlgebra/Image.lean) · [Gates.FixedFields](../../Nullstellensatz/Gates/FixedFields.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nullstellensatz | 2 | [Constants/Field](Field.lean) → [Gates/FixedFields](../../Nullstellensatz/Gates/FixedFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

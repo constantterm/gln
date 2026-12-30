@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ThetaFormEquivariance/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `act_zero`
 
-~~~lean
-theorem ArtinGalois.QuotientStokesForms.omJ_holds : ArtinGalois.QuotientStokesForms.OmJ := ArtinGaloisProofs.AlternatingMapIntegrals.omJ
-~~~
+In this directory, [ThetaFormEquivariance.RationalEquivariance](RationalEquivariance.lean#L40) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ScalingInvariance.lean](ScalingInvariance.lean#L112) at line 112
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
 
-~~~lean
-theorem omEq' : KernelIntegralEquivariant₂ := by
-~~~
+The conclusion is
+
+$$
+X . \mathsf{act} \thinspace g \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma act_zero
+    (g : GL (Fin N) K) :
+    X.act g 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointwiseSum"]
+    m1["RationalEquivariance"]
+    m2["Density"]
+    m3["ScalingInvariance"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaFormEquivariance.PointwiseSum](PointwiseSum.lean) · [ThetaFormEquivariance.RationalEquivariance](RationalEquivariance.lean) · [ThetaFormEquivariance.Density](Density.lean) · [ThetaFormEquivariance.ScalingInvariance](ScalingInvariance.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaFormEquivariance/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

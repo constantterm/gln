@@ -16,17 +16,42 @@ One exit from this directory is [ExactRoofExistence](ExactRoofExistence.lean), i
 
 [RiemannTheorem/ExactRoofExistence](ExactRoofExistence.lean) → [BaseChange/NefAdjoint](../../Descent/BaseChange/NefAdjoint.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactRoofExistence.lean](ExactRoofExistence.lean#L96) at line 96
+## Statement of `exists_stage`
 
-~~~lean
-theorem Variety.exists_isRoof_pow_riemann (x : V.Finite X) (z : V.Finite Z) (le : V.cls X ≤ V.cls Z) (h : V.Finite H) (big : 0 < V.cls H ⬝ V.cls H) (e : 0 < ε) :
-~~~
+In this directory, [RiemannTheorem.ExactRoofExistence](ExactRoofExistence.lean#L61) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L77) at line 77
+The conclusion is
 
-~~~lean
-theorem frequently_mapsInto (x : V.Finite X) (z : V.Finite Z) (big : 0 < V.cls X ⬝ V.cls X) (t : Timelike (V.cls Z - V.cls X)) (e : 0 < ε) :
-~~~
+$$
+\exists n : \mathbb{N} , 0 \lt n \land \exists \rho , \exists E \le n \cdot \varepsilon , \mathsf{Stage} \thinspace V \thinspace X \thinspace Z \thinspace n \thinspace \rho \thinspace E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_stage :
+    ∃ n : ℕ, 0 < n ∧ ∃ ρ, ∃ E ≤ n * ε, Stage V X Z n ρ E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassSubtraction"]
+    m1["ExactRoofExistence"]
+    m2["Main"]
+    m3["NefAdjoint"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannTheorem.ClassSubtraction](ClassSubtraction.lean) · [RiemannTheorem.ExactRoofExistence](ExactRoofExistence.lean) · [RiemannTheorem.Main](Main.lean) · [BaseChange.NefAdjoint](../../Descent/BaseChange/NefAdjoint.lean)
 
 ## Files here
 
@@ -66,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 2 | [RiemannTheorem/ExactRoofExistence](ExactRoofExistence.lean) → [BaseChange/NefAdjoint](../../Descent/BaseChange/NefAdjoint.lean) |
 | Untwisting | 2 | [RiemannTheorem/ClassSubtraction](ClassSubtraction.lean) → [Untwisting/Degree](../Untwisting/Degree.lean) |
 | VarietyTheory.lean | 1 | [RiemannTheorem/Main](Main.lean) → [HodgeIndex/VarietyTheory](../VarietyTheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

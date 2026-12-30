@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [DecompositionGroupSurjectivity/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `on_res`
 
-~~~lean
-theorem on_main (l : ℕ) [Fact l.Prime] (hU : on_Uni l) : DecompositionGroupSurjects l := by
-~~~
+In this directory, [DecompositionGroupSurjectivity.InertiaLift](InertiaLift.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndexPrimeInertia.lean](IndexPrimeInertia.lean#L52) at line 52
+- $\lbrace O : \mathbf{N1} \thinspace ( \mathsf{Kb} \thinspace \mathbb{Q} ) \rbrace$
 
-~~~lean
-theorem on_K (l : ℕ) [hl : Fact l.Prime] : ∃ (K : IntermediateField ℚ (Kb ℚ)) (_ : NumberField K),
-~~~
+- $( a \thinspace b : O )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace O \thinspace a = \mathsf{residue} \thinspace O \thinspace b \leftrightarrow ( a : \mathsf{Kb} \thinspace \mathbb{Q} ) - b \in O . \mathsf{nonunits}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_res
+    {O : ValuationSubring (Kb ℚ)}
+    (a b : O) :
+    residue O a = residue O b ↔ (a : Kb ℚ) - b ∈ O.nonunits
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamifiedPrimes"]
+    m1["InertiaLift"]
+    m2["ResidueSurjectivity"]
+    m3["IndexPrimeInertia"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DecompositionGroupSurjectivity.RamifiedPrimes](RamifiedPrimes.lean) · [DecompositionGroupSurjectivity.InertiaLift](InertiaLift.lean) · [DecompositionGroups.ResidueSurjectivity](../DecompositionGroups/ResidueSurjectivity.lean) · [DecompositionGroupSurjectivity.IndexPrimeInertia](IndexPrimeInertia.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MarkedExtensionRigidity | 1 | [DecompositionGroupSurjectivity/IndexPrimeInertia](IndexPrimeInertia.lean) → [MarkedExtensionRigidity/ConjugatePlaces](../MarkedExtensionRigidity/ConjugatePlaces.lean) |
 | Theorems.lean | 1 | [DecompositionGroupSurjectivity/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

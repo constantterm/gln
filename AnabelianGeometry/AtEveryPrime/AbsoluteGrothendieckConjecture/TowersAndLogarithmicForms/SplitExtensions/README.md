@@ -16,17 +16,66 @@ One exit from this directory is [Splitting](Splitting.lean), imported by [Towers
 
 [SplitExtensions/Splitting](Splitting.lean) → [Reduction/Main](../Reduction/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Splitting.lean](Splitting.lean#L58) at line 58
+## Statement of `conj_cusp_ne_one_atEveryPrime`
 
-~~~lean
-theorem genusZero_twist_normalizes_cusp_atEveryPrime (hp : 2 ≤ p) : AbsoluteGrothendieck.CrossedProductTowers.GenusZeroTwistNormalizesCusp p := genusZero_twist_normalizes_cusp_of_splits_atEveryPrime hp …
-~~~
+In this directory, [SplitExtensions.NormalizingElements](NormalizingElements.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Twist.lean](Twist.lean#L10) at line 10
+- $( \mathsf{hp} : 2 \le p )$
 
-~~~lean
-theorem genusZero_twist_normalizes_cusp_of_splits_atEveryPrime (hp : 2 ≤ p) (hS : AbsoluteGrothendieck.CrossedProductTowers.MarkedExtensionSplits₂ p) : AbsoluteGrothendieck.CrossedProductTowers.GenusZer…
-~~~
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace \mathsf{pr} . \mathsf{ker} )$
+
+- $\lbrace \alpha \thinspace \beta : \mathsf{Fin} \thinspace 0 \to \mathsf{pr} . \mathsf{ker} \rbrace$
+
+- $( \mathsf{hM} : \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace x )$
+
+- $( d : \mathsf{Fin} \thinspace n )$
+
+- $\lbrace \gamma : E \rbrace$
+
+- $\lbrace z : \mathsf{pr} . \mathsf{ker} \rbrace$
+
+- $( h : \gamma \cdot ( x \thinspace d : E ) \cdot \gamma^{-1} = z )$
+
+The conclusion is
+
+$$
+z \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_cusp_ne_one_atEveryPrime
+    (hp : 2 ≤ p)
+    (hP : ProP p pr.ker)
+    {α β : Fin 0 → pr.ker}
+    (hM : MarkSys p α β x)
+    (d : Fin n)
+    {γ : E}
+    {z : pr.ker}
+    (h : γ * (x d : E) * γ⁻¹ = z) :
+    z ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Normalizers"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAnd<br/>LogarithmicForms.SplitExtensions.NormalizingElements"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Towers<br/>AndLogarithmicForms.SplitExtensions.NormalizingElements"]
+    m3["Section"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SplitExtensions.Normalizers](Normalizers.lean) · [SplitExtensions.NormalizingElements](NormalizingElements.lean) · [SplitExtensions.NormalizingElements](../../../../AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/SplitExtensions/NormalizingElements.lean) · [SplitExtensions.Section](Section.lean)
 
 ## Files here
 
@@ -56,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reduction | 1 | [SplitExtensions/Splitting](Splitting.lean) → [Reduction/Main](../Reduction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

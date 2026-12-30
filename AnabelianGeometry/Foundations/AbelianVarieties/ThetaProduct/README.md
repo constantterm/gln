@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ThetaFu
 
 [ThetaProduct/Main](Main.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `div_eq3`
 
-~~~lean
-theorem thetaProductStatement_of_fourth (hPs : ThetaFunctionFourthStatement) (hS0a : S0a) (hS0b : S0b) : ThetaProductStatement :=
-~~~
+In this directory, [ThetaProduct.SlicesOfSections](SlicesOfSections.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstSliceRegular.lean](FirstSliceRegular.lean#L41) at line 41
+- $( a \thinspace b \thinspace c : \Omega )$
 
-~~~lean
-theorem regular_slice_div_thetaProd (hS0a : S0a) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (T T' : ThetaVarietyData K Ω) (hT : T.IsThetaVariety p k h)
-~~~
+- $( \mathsf{hb} : b \ne 0 )$
+
+The conclusion is
+
+$$
+a / c = a / b \cdot ( b / c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_eq3
+    (a b c : Ω)
+    (hb : b ≠ 0) :
+    a / c = a / b * (b / c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["SlicesOfSections"]
+    m2["SectionSpanBound"]
+    m3["EquivariantSpan"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaProduct.Part04](Part04.lean) · [ThetaProduct.SlicesOfSections](SlicesOfSections.lean) · [ThetaProduct.SectionSpanBound](SectionSpanBound.lean) · [ThetaProduct.EquivariantSpan](EquivariantSpan.lean)
 
 ## Files here
 
@@ -85,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 1 | [ThetaProduct/Separability](Separability.lean) → [PBasisExpansion/Separability](../../FieldTheory/PBasisExpansion/Separability.lean) |
 | GenericPowerRoots | 1 | [ThetaProduct/ConjugateGenericPoints](ConjugateGenericPoints.lean) → [GenericPowerRoots/RootExistence](../GenericPowerRoots/RootExistence.lean) |
 | MorphismMultiples | 1 | [ThetaProduct/ConjugateGenericPoints](ConjugateGenericPoints.lean) → [MorphismMultiples/GenericPoint](../MorphismMultiples/GenericPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

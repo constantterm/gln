@@ -16,17 +16,52 @@ One exit from this directory is [Converse](Converse.lean), imported by [Absolute
 
 [Assembly/Converse](Converse.lean) → [ProPCurveGroup/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Converse.lean](Converse.lean#L53) at line 53
+## Statement of `curveGroupMarkedType_of_coreStatement_atEveryPrime`
 
-~~~lean
-theorem as_conv_atEveryPrime (hI : In p) (hB : as_B_atEveryPrime p) (hC : EigensectionCountBoundAtEveryPrime p) : CurveGroupLocalTheoremConverseAtEveryPrime p := by
-~~~
+In this directory, [Assembly.MarkingGenus](MarkingGenus.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupWeights.lean](OpenSubgroupWeights.lean#L16) at line 16
+- $( \mathsf{hB} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem open_subgroup_weights_le_one_atEveryPrime (hB : as_B_atEveryPrime p) (hC : EigensectionCountBoundAtEveryPrime p) (hp : 2 ≤ p) {G1 : Subgroup (padicAbsGaloisGroup p)} {H0 : Subgroup (padicInertia…
-~~~
+- $( \mathsf{hC} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `as_B_atEveryPrime`, $\mathbf{N2}$ denotes `EigensectionCountBoundAtEveryPrime`, $\mathbf{N3}$ denotes `CurveGroupMarkedTypeAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem curveGroupMarkedType_of_coreStatement_atEveryPrime
+    (hB : as_B_atEveryPrime p)
+    (hC : EigensectionCountBoundAtEveryPrime p) :
+    CurveGroupMarkedTypeAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspsAndCapping"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ProPCurveGroup.Assembly.MarkingGenus"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ProPCurveGroup.Assembly.MarkingGenus"]
+    m3["Defs"]
+    m4["OpenSubgroupWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Assembly.CuspsAndCapping](CuspsAndCapping.lean) · [Assembly.MarkingGenus](MarkingGenus.lean) · [Assembly.MarkingGenus](../../../../AbsoluteGrothendieckConjecture/ProPCurveGroup/Assembly/MarkingGenus.lean) · [ProPCurveGroup.Defs](../Defs.lean) · [Assembly.OpenSubgroupWeights](OpenSubgroupWeights.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Assembly/Converse](Converse.lean) → [ProPCurveGroup/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

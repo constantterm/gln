@@ -16,17 +16,51 @@ One exit from this directory is [ComplexConjugation](ComplexConjugation.lean), i
 
 [AdditiveCharacter/ComplexConjugation](ComplexConjugation.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexConjugation.lean](ComplexConjugation.lean#L52) at line 52
+## Statement of `infiniteAdeleInclusion_add`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sy.adelicConjugationOfUnimodular_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sy.AdelicConjugationOfUnimodular := by
-~~~
+In this directory, [AdditiveCharacter.ComplexComponent](ComplexComponent.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Normalisation.lean](Normalisation.lean#L50) at line 50
+- $( x \thinspace y : \mathbf{N1} \thinspace k )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sx.zPsi_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sx.CharacterNormalisationOfConjugation := by
-~~~
+Here $\mathbf{N1}$ denotes `InfiniteAdeleRing`.
+
+The conclusion is
+
+$$
+\mathsf{inI} \thinspace ( x + y ) = \mathsf{inI} \thinspace x + \mathsf{inI} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem infiniteAdeleInclusion_add
+    (x y : InfiniteAdeleRing k) :
+    inI (x + y) = inI x + inI y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["ComplexComponent"]
+    m2["GaussIntegral"]
+    m3["Involution"]
+    m4["CentralExponent"]
+    m5["SmoothPeriodStatement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [AdditiveCharacter.ComplexComponent](ComplexComponent.lean) · [PoincareSeries.GaussIntegral](../../../../Functoriality/SmallRank/AutomorphicForms/PoincareSeries/GaussIntegral.lean) · [Conjugation.Involution](../Conjugation/Involution.lean) · [FlickerPeriods.CentralExponent](../../AutomorphicForms/FlickerPeriods/CentralExponent.lean) · [FlickerPeriods.SmoothPeriodStatement](../../AutomorphicForms/FlickerPeriods/SmoothPeriodStatement.lean)
 
 ## Files here
 
@@ -74,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [AdditiveCharacter/Nondegenerate](Nondegenerate.lean) → [WhittakerCoefficients/ColumnIntegralsVanish](../../AutomorphicForms/WhittakerCoefficients/ColumnIntegralsVanish.lean) |
 | HeckeAlgebras | 1 | [AdditiveCharacter/Nondegenerate](Nondegenerate.lean) → [SelectedVectors/GenericComponents](../../HeckeAlgebras/SelectedVectors/GenericComponents.lean) |
 | LocalPeriodLift | 1 | [AdditiveCharacter/ConjugatePlace](ConjugatePlace.lean) → [LocalPeriodLift/InfinitePart](../LocalPeriodLift/InfinitePart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [OrderReflection](OrderReflection.lean), importe
 
 [TermModel/OrderReflection](OrderReflection.lean) → [HadamardValuedLattices/Strictification](../Strictification.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrderReflection.lean](OrderReflection.lean#L84) at line 84
+## Statement of `interp_le_iff`
 
-~~~lean
-theorem exists_strictification (M : PP.{u} R) (c : M.Congr) : ∃ (N : PP.{u} R) (φ : M.Hom N),
-~~~
+In this directory, [TermModel.OrderReflection](OrderReflection.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conservativity.lean](Conservativity.lean#L158) at line 158
+- $\lbrace A \thinspace B : M . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem Holds.reflect {g : Task M} (hg : g.n = 0) (hA : IsFormulaOn M (range g.wit) A) (h : Holds c A) : Entails₂ c g.form A := by
-~~~
+The conclusion is
+
+$$
+\mathsf{interp} \thinspace c \thinspace A \le \mathsf{interp} \thinspace c \thinspace B \leftrightarrow c . \mathsf{le} \thinspace A \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem interp_le_iff
+    {A B : M.Sub ι} :
+    interp c A ≤ interp c B ↔ c.le A B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conservativity"]
+    m1["OrderReflection"]
+    m2["Quotient"]
+    m3["Strictification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TermModel.Conservativity](Conservativity.lean) · [TermModel.OrderReflection](OrderReflection.lean) · [TermModel.Quotient](Quotient.lean) · [HadamardValuedLattices.Strictification](../Strictification.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Strictification.lean | 1 | [TermModel/OrderReflection](OrderReflection.lean) → [HadamardValuedLattices/Strictification](../Strictification.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

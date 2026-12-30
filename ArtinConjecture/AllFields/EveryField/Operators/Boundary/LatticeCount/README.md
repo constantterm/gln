@@ -16,17 +16,49 @@ One exit from this directory is [Class](Class.lean), imported by [Operators/Boun
 
 [LatticeCount/Class](Class.lean) → [Boundary/LatticeCount](../LatticeCount.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Class.lean](Class.lean#L33) at line 33
+## Statement of `exists_parabolicCell_eq`
 
-~~~lean
-theorem exists_class {f : LeviFamily n n' K} (hf : IsLFund X f) {t} (ht : IsTorus (n := n) (n' := n') (K := K) t) : ∃ u : ℤ_[p]ˣ,
-~~~
+In this directory, [LatticeCount.Block](Block.lean#L126) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L177) at line 177
+- $( a : \mathbf{N1} \thinspace n \thinspace n^{\prime} \thinspace X \thinspace b )$
 
-~~~lean
-theorem Data.htpy (hf : IsLFund X f) (u : R)
-~~~
+Here $\mathbf{N1}$ denotes `BlockAdelicParabolic`.
+
+The conclusion is
+
+$$
+\exists w \thinspace m , \mathsf{pc} \thinspace X \thinspace b \thinspace w \thinspace m = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_parabolicCell_eq
+    (a : BlockAdelicParabolic n n' X b) :
+    ∃ w m, pc X b w m = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Epsilon"]
+    m1["LatticeCount.Block"]
+    m2["Defs"]
+    m3["OpenFace.Block"]
+    m4["SolenoidTracePeriod"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OrdinaryChains.Epsilon](../../../../Complexes/OrdinaryChains/Epsilon.lean) · [LatticeCount.Block](Block.lean) · [Boundary.Defs](../Defs.lean) · [OpenFace.Block](../../../PatchedComplexes/OpenFace/Block.lean) · [LatticeCount.SolenoidTracePeriod](SolenoidTracePeriod.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LatticeCount.lean | 2 | [LatticeCount/Class](Class.lean) → [Boundary/LatticeCount](../LatticeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

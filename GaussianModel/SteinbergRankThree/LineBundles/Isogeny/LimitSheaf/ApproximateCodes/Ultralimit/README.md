@@ -16,17 +16,56 @@ One exit from this directory is [PlaneSections](PlaneSections.lean), imported by
 
 [Ultralimit/PlaneSections](PlaneSections.lean) → [ApproximateCodes/Ultralimit](../Ultralimit.lean) → … 10 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [PlaneSections.lean](PlaneSections.lean#L59) at line 59
+## Statement of `exists_section`
 
-~~~lean
-theorem exists_plane (k : Compatible q.f q.s q.f' q.t) (zs : q.s ≠ 0) (zt : q.t ≠ 0) (c c' : ℂ) (w : W) :
-~~~
+In this directory, [Ultralimit.FlatLines](FlatLines.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatLines.lean](FlatLines.lean#L84) at line 84
+- $( c )$
 
-~~~lean
-theorem isFlat (f : Bool) : Layers.IsFlat (τ f) (Λ.Γ f s) where
-~~~
+- $\lbrace u : \mathsf{Fin} \thinspace d \to \mathbb{C} \rbrace$
+
+- $( \mathsf{ap} : \mathsf{Apart} \thinspace ( \tau \thinspace f ) \thinspace u )$
+
+- $( v : \mathsf{Fin} \thinspace d \to W )$
+
+The conclusion is
+
+$$
+\exists \varphi \in \Lambda . \Gamma \thinspace f \thinspace s \thinspace d \thinspace c , \varphi \thinspace \circ u = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_section
+    (c)
+    {u : Fin d → ℂ}
+    (ap : Apart (τ f) u)
+    (v : Fin d → W) :
+    ∃ φ ∈ Λ.Γ f s d c, φ ∘ u = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModuleLimit"]
+    m1["FlatLines"]
+    m2["FlatLine"]
+    m3["Defs"]
+    m4["PlaneSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Ultralimit.ModuleLimit](ModuleLimit.lean) · [Ultralimit.FlatLines](FlatLines.lean) · [FlatSheaves.FlatLine](../../../FlatSheaves/FlatLine.lean) · [ApproximateCodes.Defs](../Defs.lean) · [Ultralimit.PlaneSections](PlaneSections.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Ultralimit.lean | 1 | [Ultralimit/PlaneSections](PlaneSections.lean) → [ApproximateCodes/Ultralimit](../Ultralimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

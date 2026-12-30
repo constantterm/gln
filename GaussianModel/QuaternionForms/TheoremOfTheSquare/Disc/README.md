@@ -16,17 +16,45 @@ One exit from this directory is [Cosets](Cosets.lean), imported by [QuaternionFo
 
 [Disc/Cosets](Cosets.lean) → [TheoremOfTheSquare/Main](../Main.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cosets.lean](Cosets.lean#L134) at line 134
+## Statement of `Fine.pos`
 
-~~~lean
-theorem lower_eq (b : OneBreak (Local.up Δ.ram J) H s) (m : x ∈ J) (n : x ∉ H) : lower Δ.ram H x = .ofReal s := by
-~~~
+In this directory, [Disc.PowersOfEquations](PowersOfEquations.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Profiles.lean](Profiles.lean#L113) at line 113
+- $( h : \mathsf{Fine} \thinspace \kappa \thinspace B )$
 
-~~~lean
-theorem square_system (n S₀ : ℕ) : ∃ n₀ : ℕ, ∀ {F D G G' : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
-~~~
+The conclusion is
+
+$$
+0 \lt \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Fine.pos
+    (h : Fine κ B) :
+    0 < κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Monic"]
+    m1["PowersOfEquations"]
+    m2["Profiles"]
+    m3["Cosets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PowerSeries.Monic](../PowerSeries/Monic.lean) · [Disc.PowersOfEquations](PowersOfEquations.lean) · [Disc.Profiles](Profiles.lean) · [Disc.Cosets](Cosets.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Disc/Cosets](Cosets.lean) → [TheoremOfTheSquare/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

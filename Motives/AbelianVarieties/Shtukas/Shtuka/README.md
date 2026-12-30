@@ -16,17 +16,49 @@ One exit from this directory is [GaloisLevels](GaloisLevels.lean), imported by [
 
 [Shtuka/GaloisLevels](GaloisLevels.lean) → [Positivity/BoundedSpan](../Positivity/BoundedSpan.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisLevels.lean](GaloisLevels.lean#L444) at line 444
+## Statement of `mem_cls`
 
-~~~lean
-theorem weight_d (pos : 0 < ∫ v, V.raw A x v) (v : AlgebraicPrime) : (V.weight A x).d v = V.raw A x v / ∫ u, V.raw A x u :=
-~~~
+In this directory, [Shtuka.GaloisLevels](GaloisLevels.lean#L307) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L305) at line 305
+- $( \mathsf{hg} : g \in V . G )$
 
-~~~lean
-theorem isLattice_Z [StateTheory] : φ.IsLattice (Z W V s) ↔ φ.IsLattice (tensor W V s fun _ => W.β R) := by
-~~~
+The conclusion is
+
+$$
+\sigma \in V . \mathsf{cls} \thinspace e \thinspace g \leftrightarrow g^{-1} \cdot \sigma \in V . \mathsf{ker} \thinspace ( e + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cls
+    (hg : g ∈ V.G) :
+    σ ∈ V.cls e g ↔ g⁻¹ * σ ∈ V.ker (e + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representation<br/>VirtualLattice"]
+    m1["GaloisLevels"]
+    m2["Defs"]
+    m3["Adic"]
+    m4["Frames"]
+    m5["LocalStructure"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Shtuka.RepresentationVirtualLattice](RepresentationVirtualLattice.lean) · [Shtuka.GaloisLevels](GaloisLevels.lean) · [Scaling.Defs](../Scaling/Defs.lean) · [Basic.Adic](../Basic/Adic.lean) · [Shtuka.Frames](Frames.lean) · [Shtuka.LocalStructure](LocalStructure.lean)
 
 ## Files here
 
@@ -92,5 +124,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LangTheorem | 3 | [Shtuka/Defs](Defs.lean) → [LangTheorem/Main](../LangTheorem/Main.lean) |
 | FixedLattice | 2 | [Shtuka/GaloisLevels](GaloisLevels.lean) → [FixedLattice/FrobeniusWeightBound](../FixedLattice/FrobeniusWeightBound.lean) |
 | Galois | 1 | [Shtuka/RepresentationVirtualLattice](RepresentationVirtualLattice.lean) → [Galois/SmallIntegerTraces](../Galois/SmallIntegerTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

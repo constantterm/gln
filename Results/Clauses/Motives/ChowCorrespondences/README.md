@@ -16,17 +16,47 @@ One exit from this directory is [GradedComposition](GradedComposition.lean), imp
 
 [ChowCorrespondences/GradedComposition](GradedComposition.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [GradedComposition.lean](GradedComposition.lean#L155) at line 155
+## Statement of `top`
 
-~~~lean
-theorem st_composeM (cup : Cup) (sheets : SheetsOfFiniteMap) (_hyper : St_hyper) (prime : St_prime) (_natural : St_natural) (duality : St_duality)
-~~~
+In this directory, [ChowCorrespondences.KeyFormula](KeyFormula.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GradedCompositionOverBase.lean](GradedCompositionOverBase.lean#L8) at line 8
+- $( d : \mathbb{N} )$
 
-~~~lean
-theorem roofs_of (sheets : SheetsOfFiniteMap) (compose : GradedCorrespondenceComposition) (descent : GradedCorrespondenceDescent) : Roofs :=
-~~~
+The conclusion is
+
+$$
+( ( 2 \cdot d : \mathbb{N} ) : \mathbb{Z} ) = 2 \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top
+    (d : ℕ) :
+    ((2 * d : ℕ) : ℤ) = 2 * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Integral<br/>CohomologyFunctor"]
+    m1["KeyFormula"]
+    m2["ChowKey"]
+    m3["ChowUnconditionalSteps"]
+    m4["CupProductPairing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KisinLocalConstancy.IntegralCohomologyFunctor](../../../../Reciprocity/AllWeights/EtaleCohomology/KisinLocalConstancy/IntegralCohomologyFunctor.lean) · [ChowCorrespondences.KeyFormula](KeyFormula.lean) · [Parts.ChowKey](../../Parts/ChowKey.lean) · [Correspondences.ChowUnconditionalSteps](../Correspondences/ChowUnconditionalSteps.lean) · [ProperCorrespondences.CupProductPairing](../../../AllFields/ProperCorrespondences/CupProductPairing.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CorrespondenceRing | 3 | [ChowCorrespondences/Composition](Composition.lean) → [CorrespondenceRing/ChowMain](../CorrespondenceRing/ChowMain.lean) |
 | HomologicalMotives | 3 | [ChowCorrespondences/GradedComposition](GradedComposition.lean) → [HomologicalMotives/ChowMain](../HomologicalMotives/ChowMain.lean) |
 | Correspondences | 2 | [ChowCorrespondences/KeyFormula](KeyFormula.lean) → [Correspondences/ChowUnconditionalSteps](../Correspondences/ChowUnconditionalSteps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

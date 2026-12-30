@@ -16,17 +16,52 @@ One exit from this directory is [InitialPoint](InitialPoint.lean), imported by [
 
 [Construction/InitialPoint](InitialPoint.lean) → [Crystalline/HeckeFamily](../../Crystalline/HeckeFamily.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InitialPoint.lean](InitialPoint.lean#L71) at line 71
+## Statement of `Deep.HasMu.exists_root`
 
-~~~lean
-theorem _root_.ArtinSoluble.L.Crys.Root.Zeta.seed (h : Z.IsTrue) : Z.Seed := by
-~~~
+In this directory, [Construction.ProductFormula](ProductFormula.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultivectorDefs.lean](MultivectorDefs.lean#L61) at line 61
+- $( h \mu : \mathsf{Deep} . \mathsf{HasMu} \thinspace L . \mathsf{toSubgroup} )$
 
-~~~lean
-structure IsAnalytic : Prop where
-~~~
+- $( g )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\exists \zeta : B . \mathsf{fld} \thinspace L \thinspace g , \mathbf{N1} \thinspace \zeta \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Deep.HasMu.exists_root
+    (hμ : Deep.HasMu L.toSubgroup)
+    (g) :
+    ∃ ζ : B.fld L g, IsPrimitiveRoot ζ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalModels"]
+    m1["ProductFormula"]
+    m2["DeepPrimesOneField"]
+    m3["Basic"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Construction.LocalModels](LocalModels.lean) · [Construction.ProductFormula](ProductFormula.lean) · [Measures.DeepPrimesOneField](../Measures/DeepPrimesOneField.lean) · [BalancedPairs.Basic](../BalancedPairs/Basic.lean) · [Construction.Existence](Existence.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinFormalism | 3 | [Construction/MultivectorDefs](MultivectorDefs.lean) → [ArtinFormalism/RatioDefs](../ArtinFormalism/RatioDefs.lean) |
 | Germ | 3 | [Construction/Statement](Statement.lean) → [Germ/Defs](../Germ/Defs.lean) |
 | BalancedPairs | 2 | [Construction/LocalDefs](LocalDefs.lean) → [BalancedPairs/Basic](../BalancedPairs/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

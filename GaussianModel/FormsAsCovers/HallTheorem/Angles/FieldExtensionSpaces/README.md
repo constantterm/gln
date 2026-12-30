@@ -16,11 +16,60 @@ One exit from this directory is [TrivialFactors](TrivialFactors.lean), imported 
 
 [FieldExtensionSpaces/TrivialFactors](TrivialFactors.lean) → [CorankLimits/Pencil](../../../../Cohomology/GenericBundles/CorankLimits/Pencil.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TrivialFactors.lean](TrivialFactors.lean#L85) at line 85
+## Statement of `exists_spectators`
 
-~~~lean
-theorem exists_spectators (K : Type) [Field K] {R : Type} [OpField R] [Algebra K R] (φ : OpHom F R) :
-~~~
+In this directory, [FieldExtensionSpaces.TrivialFactors](TrivialFactors.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( K : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{OpField} \thinspace R ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace R ]$
+
+- $( \varphi : \mathsf{OpHom} \thinspace F \thinspace R )$
+
+The conclusion is
+
+$$
+\exists T : \mathsf{LenFunctor} \thinspace K \thinspace ( \mathsf{Space} \thinspace K \thinspace R ) \thinspace ( \mathsf{Space} \thinspace K \thinspace R ) \thinspace 1 , \mathsf{HasSpectators} \thinspace F \thinspace T . \mathsf{toFunctor}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_spectators
+    (K : Type)
+    [Field K]
+    {R : Type}
+    [OpField R]
+    [Algebra K R]
+    (φ : OpHom F R) :
+    ∃ T : LenFunctor K (Space K R) (Space K R) 1, HasSpectators F T.toFunctor
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LengthCategories"]
+    m1["TrivialFactors"]
+    m2["Angles.Pencil"]
+    m3["CorankLimits.Pencil"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Field.LengthCategories](../../../../Ramanujan/Field/LengthCategories.lean) · [FieldExtensionSpaces.TrivialFactors](TrivialFactors.lean) · [Angles.Pencil](../Pencil.lean) · [CorankLimits.Pencil](../../../../Cohomology/GenericBundles/CorankLimits/Pencil.lean)
 
 ## Files here
 
@@ -46,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cohomology | 1 | [FieldExtensionSpaces/TrivialFactors](TrivialFactors.lean) → [CorankLimits/Pencil](../../../../Cohomology/GenericBundles/CorankLimits/Pencil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

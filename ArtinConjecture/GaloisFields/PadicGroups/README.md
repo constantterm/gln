@@ -16,17 +16,49 @@ One exit from this directory is [TorusSupport/Main](TorusSupport/Main.lean), imp
 
 [TorusSupport/Main](TorusSupport/Main.lean) → [Assembly/Part02](../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TorusSupport/Main.lean](TorusSupport/Main.lean#L10) at line 10
+## Statement of `sq_nn`
 
-~~~lean
-theorem ArtinGalois.Fam.suppTor_holds : ArtinGalois.Fam.SuppTor := by
-~~~
+In this subtree, [SupercuspidalTestFunctions.IntegralsModuloCentre](SupercuspidalTestFunctions/IntegralsModuloCentre.lean#L148) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalSeries/Quotient.lean](PrincipalSeries/Quotient.lean#L91) at line 91
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem quoPS_holds : ArtinGalois.Fam.QuotientOfPrincipalSeries := by
-~~~
+The conclusion is
+
+$$
+\exists r : \mathbb{R} , 0 \le r \land z \cdot \mathsf{conj} \thinspace z = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_nn
+    (z : ℂ) :
+    ∃ r : ℝ, 0 ≤ r ∧ z * conj z = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Periods"]
+    m1["IntegralsModuloCentre"]
+    m2["HaarIntegral"]
+    m3["PairingKirillovForms"]
+    m4["CentralPeriod"]
+    m5["FiniteSumKernel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalTestFunctions.Periods](SupercuspidalTestFunctions/Periods.lean) · [SupercuspidalTestFunctions.IntegralsModuloCentre](SupercuspidalTestFunctions/IntegralsModuloCentre.lean) · [SupercuspidalTestFunctions.HaarIntegral](SupercuspidalTestFunctions/HaarIntegral.lean) · [SupercuspidalTestFunctions.PairingKirillovForms](SupercuspidalTestFunctions/PairingKirillovForms.lean) · [SchurOrthogonality.CentralPeriod](SchurOrthogonality/CentralPeriod.lean) · [SplitFlickerIntegrals.FiniteSumKernel](../LFunctions/SplitFlickerIntegrals/FiniteSumKernel.lean)
 
 ## Subdirectories
 
@@ -114,5 +146,3 @@ theorem quoPS_holds : ArtinGalois.Fam.QuotientOfPrincipalSeries := by
 | TraceFormula | 63 | [Contragredient/IsomorphismInvariance](Contragredient/IsomorphismInvariance.lean) → [SplitTestFunctions/RieszRepresentation](../TraceFormula/SplitTestFunctions/RieszRepresentation.lean) |
 | AutomorphicForms | 30 | [CompactInduction/CentralCharacter](CompactInduction/CentralCharacter.lean) → [CentralCharacterLaws/InertPlace](../AutomorphicForms/CentralCharacterLaws/InertPlace.lean) |
 | HeckeAlgebras | 21 | [JacquetEigenspace/DimensionIrreducible](JacquetEigenspace/DimensionIrreducible.lean) → [SelectedVectors/EigenspaceSupport](../HeckeAlgebras/SelectedVectors/EigenspaceSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

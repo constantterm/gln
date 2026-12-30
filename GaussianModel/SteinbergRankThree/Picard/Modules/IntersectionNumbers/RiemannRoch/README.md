@@ -16,17 +16,43 @@ One exit from this directory is [ExactLeaves](ExactLeaves.lean), imported by [Mo
 
 [RiemannRoch/ExactLeaves](ExactLeaves.lean) → [IntersectionNumbers/RiemannRoch](../RiemannRoch.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ExactLeaves.lean](ExactLeaves.lean#L175) at line 175
+## Statement of `swap_mem`
 
-~~~lean
-theorem isCount (u : 𝓕.𝒰 = hyperfilter ℕ) (thin : IsThin S φ) (i : 𝓕.Inverse L L') (undo : Undoes 𝓕 φ L L')
-~~~
+In this directory, [RiemannRoch.ThirdDifferences](ThirdDifferences.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableRank.lean](StableRank.lean#L82) at line 82
+- $( m : e \in \mathsf{steps} )$
 
-~~~lean
-theorem IsStem.exists_measures_leafSequenceProduct (c : Cells S φ γ) (e : 𝓕.𝒰 = hyperfilter ℕ) (z : ∀ n, (Z n).Countable) (sub : ∀ n, (R n).sites ⊆ Z n) {B : Fin J → LeafSequence 𝓕 𝓛}
-~~~
+The conclusion is
+
+$$
+e . \mathsf{swap} \in \mathsf{steps} \land e + e . \mathsf{swap} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem swap_mem
+    (m : e ∈ steps) :
+    e.swap ∈ steps ∧ e + e.swap = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThirdDifferences"]
+    m1["RegularSequences"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[RiemannRoch.ThirdDifferences](ThirdDifferences.lean) · [RiemannRoch.RegularSequences](RegularSequences.lean) · [RiemannRoch.Main](Main.lean)
 
 ## Files here
 
@@ -64,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RiemannRoch.lean | 3 | [RiemannRoch/ExactLeaves](ExactLeaves.lean) → [IntersectionNumbers/RiemannRoch](../RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

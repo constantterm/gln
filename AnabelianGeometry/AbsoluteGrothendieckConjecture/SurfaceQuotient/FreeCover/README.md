@@ -16,17 +16,47 @@ One exit from this directory is [FreeLift](FreeLift.lean), imported by [SurfaceQ
 
 [FreeCover/FreeLift](FreeLift.lean) → [Conclusion/Main](../Conclusion/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FreeLift.lean](FreeLift.lean#L24) at line 24
+## Statement of `freeGroupHeisenbergHom_u`
 
-~~~lean
-theorem exists_continuous_hom_lift_of_freeSystem {Φ : Type} [Group Φ] [TopologicalSpace Φ] {n : ℕ} (xb : Fin n → (⊤ : Subgroup Φ))
-~~~
+In this directory, [FreeCover.CoboundaryConstruction](CoboundaryConstruction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coboundary.lean](Coboundary.lean#L20) at line 20
+- $( v : \mathsf{FreeGroup} \thinspace \kappa )$
 
-~~~lean
-theorem exists_coboundary_eq_mul_of_free_proP {Φ : Type} [Group Φ] [TopologicalSpace Φ] [IsTopologicalGroup Φ] [CompactSpace Φ] [T2Space Φ]
-~~~
+Here $\mathbf{N1}$ denotes `freeGroupHeisenbergHom`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace p \thinspace s \thinspace l \thinspace l^{\prime} \thinspace v ) . u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem freeGroupHeisenbergHom_u
+    (v : FreeGroup κ) :
+    (freeGroupHeisenbergHom p s l l' v).u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreePresentation"]
+    m1["CoboundaryConstruction"]
+    m2["Coboundary"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FreeCover.FreePresentation](FreePresentation.lean) · [FreeCover.CoboundaryConstruction](CoboundaryConstruction.lean) · [FreeCover.Coboundary](Coboundary.lean) · [RelatorObstruction.Main](../RelatorObstruction/Main.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusion | 2 | [FreeCover/Coboundary](Coboundary.lean) → [Conclusion/Main](../Conclusion/Main.lean) |
 | RelatorObstruction | 2 | [FreeCover/Coboundary](Coboundary.lean) → [RelatorObstruction/Main](../RelatorObstruction/Main.lean) |
 | OneRelator | 1 | [FreeCover/FreeLift](FreeLift.lean) → [OneRelator/Main](../OneRelator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

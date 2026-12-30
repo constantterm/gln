@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [CompactSymplecticTorus/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `rv_val_eq_zero_iff`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.torusSp_holds : ArtinGalois.MeanValueTheory.SymplecticTorusConjugacy := by
-~~~
+In this directory, [CompactSymplecticTorus.QuaternionicStructure](QuaternionicStructure.lean#L22) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymplecticBasis.lean](SymplecticBasis.lean#L76) at line 76
+- $( i : \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) )$
 
-~~~lean
-lemma fam_form (a b : Fin (2 * n + 1)) :
-~~~
+The conclusion is
+
+$$
+( \mathsf{rv} \thinspace i ) . \mathsf{val} = 0 \leftrightarrow i . \mathsf{val} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma rv_val_eq_zero_iff
+    (i : Fin (2 * n + 1)) :
+    (rv i).val = 0 ↔ i.val = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EigenvectorPairs"]
+    m1["QuaternionicStructure"]
+    m2["AbstractAxioms"]
+    m3["SymplecticBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompactSymplecticTorus.EigenvectorPairs](EigenvectorPairs.lean) · [CompactSymplecticTorus.QuaternionicStructure](QuaternionicStructure.lean) · [MeanValueTheory.AbstractAxioms](../../Statements/MeanValueTheory/AbstractAxioms.lean) · [CompactSymplecticTorus.SymplecticBasis](SymplecticBasis.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [CompactSymplecticTorus/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../../LFunctions/MeanValueAssembly/ReductionToHighRank.lean) |
 | PadicGroups | 1 | [CompactSymplecticTorus/Main](Main.lean) → [LocalPeriods/SymplecticDeterminant](../../PadicGroups/LocalPeriods/SymplecticDeterminant.lean) |
 | WeylIntegrationSymplectic | 1 | [CompactSymplecticTorus/Main](Main.lean) → [WeylIntegrationSymplectic/ConstantClassFunction](../WeylIntegrationSymplectic/ConstantClassFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

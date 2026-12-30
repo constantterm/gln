@@ -16,17 +16,49 @@ One exit from this directory is [Covers](Covers.lean), imported by [AutomorphicF
 
 [Statement/Covers](Covers.lean) → [SteinbergParameters/Statement](../../../../AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/SteinbergParameters/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Covers.lean](Covers.lean#L8) at line 8
+## Statement of `word_zero`
 
-~~~lean
-def IsIrreducibleCover {F : Type} [Field F] [NumberField F] (α : HeightOneSpectrum (𝓞 F) → Multiset ℂ) : Prop :=
-~~~
+In a related module on the import path, [Infinity.CayleyOperator](../Infinity/CayleyOperator.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exponents.lean](Exponents.lean#L26) at line 26
+- $( a \thinspace b : \mathsf{Fin} \thinspace 0 \to \mathsf{Fin} \thinspace n )$
 
-~~~lean
-structure HasExponents (e : Fin n → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+\mathsf{word} \thinspace a \thinspace b \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem word_zero
+    (a b : Fin 0 → Fin n) :
+    word a b f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Exponents"]
+    m1["CayleyOperator"]
+    m2["AlgebraicCuspForms"]
+    m3["Rational"]
+    m4["Statement"]
+    m5["CapelliEquation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m1 --> m5
+```
+
+[Statement.Exponents](Exponents.lean) · [Infinity.CayleyOperator](../Infinity/CayleyOperator.lean) · [Statement.AlgebraicCuspForms](../../../FiniteCovers/Statement/AlgebraicCuspForms.lean) · [Statement.Rational](../../Statement/Rational.lean) · [TrueCovers.Statement](../Statement.lean) · [Infinity.CapelliEquation](../Infinity/CapelliEquation.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Infinity | 1 | [Statement/Exponents](Exponents.lean) → [Infinity/CayleyOperator](../Infinity/CayleyOperator.lean) |
 | Main.lean | 1 | [Statement/Covers](Covers.lean) → [TrueCovers/Main](../Main.lean) |
 | Statement.lean | 1 | [Statement/Exponents](Exponents.lean) → [TrueCovers/Statement](../Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [PlacesExist](PlacesExist.lean), imported by [Cu
 
 [TowerReductionResidue/PlacesExist](PlacesExist.lean) → [GenericPlaceEvaluation/FrobeniusEmbedding](../../Curves/GenericPlaceEvaluation/FrobeniusEmbedding.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlacesExist.lean](PlacesExist.lean#L14) at line 14
+## Statement of `valuation_le_iff_eq_zero_or_div_mem`
 
-~~~lean
-theorem constant_and_generic_places_exist : ConstantGenericPlacesExist := by
-~~~
+In this directory, [TowerReductionResidue.UnramifiedTransport](UnramifiedTransport.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueMapFactorisation.lean](ResidueMapFactorisation.lean#L35) at line 35
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_hom_residueField_comp_res {X Y K : Type} [Field X] [Field Y] [Field K] (C : ValuationSubring X)
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( W : \mathbf{N1} \thinspace E )$
+
+- $( x \thinspace y : E )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \le W . \mathsf{valuation} \thinspace y \leftrightarrow x = 0 \lor ( y \ne 0 \land x / y \in W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_le_iff_eq_zero_or_div_mem
+    {E : Type}
+    [Field E]
+    (W : ValuationSubring E)
+    (x y : E) :
+    W.valuation x ≤ W.valuation y ↔ x = 0 ∨ (y ≠ 0 ∧ x / y ∈ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UnramifiedTransport"]
+    m2["ValuationSubringLemmas"]
+    m3["ReducedLayerImage"]
+    m4["ResidueSurjective"]
+    m5["ResidueDescent"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GoodReduction.Defs](../../Curves/GoodReduction/Defs.lean) · [TowerReductionResidue.UnramifiedTransport](UnramifiedTransport.lean) · [TowerReduction.ValuationSubringLemmas](../TowerReduction/ValuationSubringLemmas.lean) · [TowerReductionResidue.ReducedLayerImage](ReducedLayerImage.lean) · [TowerReductionResidue.ResidueSurjective](ResidueSurjective.lean) · [TowerSpecialization.ResidueDescent](../TowerSpecialization/ResidueDescent.lean)
 
 ## Files here
 
@@ -65,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 5 | [TowerReductionResidue/PlacesExist](PlacesExist.lean) → [GenericPlaceEvaluation/FrobeniusEmbedding](../../Curves/GenericPlaceEvaluation/FrobeniusEmbedding.lean) |
 | TowerReduction | 2 | [TowerReductionResidue/Main](Main.lean) → [TowerReduction/Main](../TowerReduction/Main.lean) |
 | TowerSpecialization | 2 | [TowerReductionResidue/ResidueMapFactorisation](ResidueMapFactorisation.lean) → [TowerSpecialization/ResidueDescent](../TowerSpecialization/ResidueDescent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

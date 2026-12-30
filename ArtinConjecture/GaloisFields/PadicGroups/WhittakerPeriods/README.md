@@ -16,17 +16,49 @@ One exit from this directory is [DeepPlaceData](DeepPlaceData.lean), imported by
 
 [WhittakerPeriods/DeepPlaceData](DeepPlaceData.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeepPlaceData.lean](DeepPlaceData.lean#L213) at line 213
+## Statement of `D1_mul`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.d9DeepAsm4_holds : ArtinGalois.EllipticWhittakerLocal.D9DeepAsm4 := by
-~~~
+In this directory, [WhittakerPeriods.MirabolicSupport](MirabolicSupport.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepPlaceMain.lean](DeepPlaceMain.lean#L11) at line 11
+- $( h \thinspace h^{\prime} : Q . x . G \thinspace m )$
 
-~~~lean
-theorem deepTestFunctionUniformOfData_holds : ArtinGalois.EllipticWhittakerLocal.DeepTestFunctionUniformOfData := by
-~~~
+The conclusion is
+
+$$
+\mathsf{D1} \thinspace Q \thinspace ( h \cdot h^{\prime} ) = \mathsf{D1} \thinspace Q \thinspace h \cdot \mathsf{D1} \thinspace Q \thinspace h^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem D1_mul
+    (h h' : Q.x.G m) :
+    D1 Q (h * h') = D1 Q h * D1 Q h'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmoothIrreducible"]
+    m1["MirabolicSupport"]
+    m2["WhittakerPairing"]
+    m3["IntegralMatrices"]
+    m4["PeriodBound"]
+    m5["UnitShell"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CompactInduction.SmoothIrreducible](../CompactInduction/SmoothIrreducible.lean) · [WhittakerPeriods.MirabolicSupport](MirabolicSupport.lean) · [CompactInduction.WhittakerPairing](../CompactInduction/WhittakerPairing.lean) · [WhittakerSupport.IntegralMatrices](../WhittakerSupport/IntegralMatrices.lean) · [WhittakerPeriods.PeriodBound](PeriodBound.lean) · [SplitTestFunctions.UnitShell](../../TraceFormula/SplitTestFunctions/UnitShell.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompactInduction | 2 | [WhittakerPeriods/ConjugatedTransvections](ConjugatedTransvections.lean) → [CompactInduction/WhittakerPiece](../CompactInduction/WhittakerPiece.lean) |
 | FormalDegree | 2 | [WhittakerPeriods/Main](Main.lean) → [FormalDegree/SchurConstantSize](../FormalDegree/SchurConstantSize.lean) |
 | AutomorphicForms | 1 | [WhittakerPeriods/Main](Main.lean) → [LocalComponents/Distinction](../../AutomorphicForms/LocalComponents/Distinction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

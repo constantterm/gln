@@ -16,17 +16,52 @@ One exit from this directory is [JacobianDescentOfPolarizedAutomorphism](Jacobia
 
 [Automorphisms/JacobianDescentOfPolarizedAutomorphism](JacobianDescentOfPolarizedAutomorphism.lean) → [PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed](../PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianDescentOfPolarizedAutomorphism.lean](JacobianDescentOfPolarizedAutomorphism.lean#L157) at line 157
+## Statement of `npow_add`
 
-~~~lean
-theorem solution
-~~~
+In this directory, [Automorphisms.JacobianPolarizedAutomorphismFiniteOrder](JacobianPolarizedAutomorphismFiniteOrder.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianPolarizedAutomorphismFiniteOrder.lean](JacobianPolarizedAutomorphismFiniteOrder.lean#L119) at line 119
+- $( \beta : \mathsf{SchemeHomOver} \thinspace f \thinspace f )$
 
-~~~lean
-theorem solution
-~~~
+- $( a \thinspace b : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `schemeHomOverNpow`, $\mathbf{N2}$ denotes `NeronModelInfra`, $\mathbf{N3}$ denotes `schemeHomOverComp`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \beta \thinspace ( a + b ) = \mathbf{N2} . \mathbf{N3} \thinspace ( \mathbf{N1} \thinspace \beta \thinspace a ) \thinspace ( \mathbf{N1} \thinspace \beta \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem npow_add
+    (β : SchemeHomOver f f)
+    (a b : ℕ) :
+    schemeHomOverNpow β (a + b) = NeronModelInfra.schemeHomOverComp (schemeHomOverNpow β a) (schemeHomOverNpow β b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["JacobianPolarized<br/>AutomorphismFiniteOrder"]
+    m2["EndomorphismDegree"]
+    m3["PolarisationPicZero"]
+    m4["AutomorphismFinite<br/>OrderAlgClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Automorphisms.JacobianPolarizedAutomorphismFiniteOrder](JacobianPolarizedAutomorphismFiniteOrder.lean) · [AbelianSchemes.EndomorphismDegree](../../../Definitions/AbelianSchemes/EndomorphismDegree.lean) · [AbelianSchemes.PolarisationPicZero](../../../Definitions/AbelianSchemes/PolarisationPicZero.lean) · [PolarisedAbelianScheme.AutomorphismFiniteOrderAlgClosed](../PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PolarisedAbelianScheme | 2 | [Automorphisms/JacobianDescentOfPolarizedAutomorphism](JacobianDescentOfPolarizedAutomorphism.lean) → [PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed](../PolarisedAbelianScheme/AutomorphismFiniteOrderAlgClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

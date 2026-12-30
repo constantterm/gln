@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Unit/Code/Theta]
 
 [Line/Main](Main.lean) → [Code/Theta](../Code/Theta.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `divided_mul`
 
-~~~lean
-theorem exists_responses [AnyUnit] {L : Lin} [World L] (W : AllFields AnyUnit.scale L) :
-~~~
+In this directory, [Line.Divided](Divided.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Thin.lean](Thin.lean#L45) at line 45
+- $( n )$
 
-~~~lean
-theorem bubbles : Thin.Bubbles (responses 𝓦 one s) (2 * Module.finrank ℚ K + 10) := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{divided} \thinspace d ) . N \thinspace n \cdot ( N \thinspace n ) . \mathsf{gcd} \thinspace d = N \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divided_mul
+    (n) :
+    (divided d).N n * (N n).gcd d = N n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AllNumberFields"]
+    m1["Divided"]
+    m2["Large"]
+    m3["Thin"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LargeMatrices.AllNumberFields](../../../../GaussianModel/MaassForms/AdicConstants/LargeMatrices/AllNumberFields.lean) · [Line.Divided](Divided.lean) · [World.Large](../World/Large.lean) · [Line.Thin](Thin.lean)
 
 ## Subdirectories
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Code | 1 | [Line/Main](Main.lean) → [Code/Theta](../Code/Theta.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

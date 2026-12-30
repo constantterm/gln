@@ -16,17 +16,52 @@ One exit from this directory is [Hermite](Hermite.lean), imported by [GaloisRepr
 
 [SUnits/Hermite](Hermite.lean) → [WeilDeligne/Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Hermite.lean](Hermite.lean#L298) at line 298
+## Statement of `v_inv`
 
-~~~lean
-theorem hermite : AutomorphyLiftingStatement.Hermite := by
-~~~
+In this directory, [SUnits.Chevalley](Chevalley.lean#L215) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chevalley.lean](Chevalley.lean#L257) at line 257
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem chevalley (hC : Chebotarev) : Chevalley := by
-~~~
+- $( h : v \thinspace ( x - 1 ) \lt 1 )$
+
+The conclusion is
+
+$$
+v \thinspace ( x^{-1} - 1 ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma v_inv
+    {x : K}
+    (h : v (x - 1) < 1) :
+    v (x⁻¹ - 1) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChevalleyStatement"]
+    m1["Chevalley"]
+    m2["InductiveStep"]
+    m3["Statement"]
+    m4["HodgeTateCharacters"]
+    m5["Chebotarev"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SUnits.ChevalleyStatement](ChevalleyStatement.lean) · [SUnits.Chevalley](Chevalley.lean) · [CharactersWithLocalConditions.InductiveStep](../CharactersWithLocalConditions/InductiveStep.lean) · [WeilDeligne.Statement](../../GaloisRepresentations/WeilDeligne/Statement.lean) · [AlgebraicCharacters.HodgeTateCharacters](../../ClassFieldTheory/AlgebraicCharacters/HodgeTateCharacters.lean) · [Reciprocity.Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 5 | [SUnits/Hermite](Hermite.lean) → [TorsionLimits/LocalKummerFiniteness](../../../../Reciprocity/RegularWeight/GaloisRepresentations/TorsionLimits/LocalKummerFiniteness.lean) |
 | EllipticCurves | 4 | [SUnits/Hermite](Hermite.lean) → [GaloisImage/Main](../../EllipticCurves/GaloisImage/Main.lean) |
 | ArtinConjecture | 2 | [SUnits/Hermite](Hermite.lean) → [KroneckerCocycle/StandardTypes](../../../../ArtinConjecture/SolubleLayers/ZetaCocycles/KroneckerCocycle/StandardTypes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

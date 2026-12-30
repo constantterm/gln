@@ -16,17 +16,53 @@ One exit from this directory is [Extensions](Extensions.lean), imported by [Fini
 
 [ModelConstruction/Extensions](Extensions.lean) → [Entropy/Existence](../Existence.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extensions.lean](Extensions.lean#L10) at line 10
+## Statement of `fibres_eq_iff`
 
-~~~lean
-def Gauss.map (G : Gauss C) (φ : Ext L L') (h : ∀ (ι : Type) [Finite ι] (X : L.Sub ι), C X → C' (φ X)) : Gauss C' :=
-~~~
+In this directory, [ModelConstruction.Limit](Limit.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L68) at line 68
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem _root_.FiniteCoverTheory.Entropy.exists_gauss_allConstants₂ [HasCopies L] [HasReadings L] (u : Reg × ℕ ↪ Site) : ∃ G : Gauss (allConstants₂ L), G.site = u := by
-~~~
+- $( k : \Omega \to \alpha )$
+
+- $( x \thinspace y )$
+
+The conclusion is
+
+$$
+\mathsf{fibres} \thinspace k \thinspace x = \mathsf{fibres} \thinspace k \thinspace y \leftrightarrow k \thinspace x = k \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fibres_eq_iff
+    {Ω : Type}
+    (k : Ω → α)
+    (x y) :
+    fibres k x = fibres k y ↔ k x = k y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateModel"]
+    m1["Limit"]
+    m2["ThinMarks"]
+    m3["Gluing"]
+    m4["Existence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModelConstruction.ApproximateModel](ApproximateModel.lean) · [ModelConstruction.Limit](Limit.lean) · [Boxes.ThinMarks](../../../Foundations/Motives/Boxes/ThinMarks.lean) · [Readings.Gluing](../../../Foundations/Motives/Readings/Gluing.lean) · [Entropy.Existence](../Existence.lean)
 
 ## Files here
 
@@ -59,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Existence.lean | 2 | [ModelConstruction/Extensions](Extensions.lean) → [Entropy/Existence](../Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

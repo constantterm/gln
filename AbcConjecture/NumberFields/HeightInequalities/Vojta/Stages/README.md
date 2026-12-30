@@ -16,17 +16,42 @@ One exit from this directory is [DenominatorZerothComponent](DenominatorZerothCo
 
 [Stages/DenominatorZerothComponent](DenominatorZerothComponent.lean) → [Stages/StagesAtConstants](../../AlgebraicPoints/ProductFormula/Stages/StagesAtConstants.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DenominatorZerothComponent.lean](DenominatorZerothComponent.lean#L34) at line 34
+## Statement of `formOfRelation`
 
-~~~lean
-theorem denBarNeZero : DenBarNeZero := by
-~~~
+In this directory, [Stages.FormOfRelation](FormOfRelation.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [EvaluationSpecialisation.lean](EvaluationSpecialisation.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem evalSpecialize : EvalSpecialize := by
-~~~
+$$
+\mathsf{FormOfRelation}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem formOfRelation :
+    FormOfRelation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmaStatements"]
+    m1["FormOfRelation"]
+    m2["Stages.StagesAtConstants"]
+    m3["RelativeDiscriminant.<br/>StagesAtConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Stages.LemmaStatements](LemmaStatements.lean) · [Stages.FormOfRelation](FormOfRelation.lean) · [Stages.StagesAtConstants](../../AlgebraicPoints/ProductFormula/Stages/StagesAtConstants.lean) · [RelativeDiscriminant.StagesAtConstants](../../../RelativeDiscriminant/StagesAtConstants.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicPoints | 4 | [Stages/DenominatorZerothComponent](DenominatorZerothComponent.lean) → [Stages/StagesAtConstants](../../AlgebraicPoints/ProductFormula/Stages/StagesAtConstants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

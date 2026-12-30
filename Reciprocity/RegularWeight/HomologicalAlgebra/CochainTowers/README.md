@@ -16,17 +16,52 @@ One exit from this directory is [Statements](Statements.lean), imported by [Clas
 
 [CochainTowers/Statements](Statements.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L151) at line 151
+## Statement of `ind_lift`
 
-~~~lean
-theorem IwahoriLevelFunctor.nrm_apply (X : ModuleCat.{0} A) (v) : L.nrm X v = ∑ w, L.s w X v := by simp [IwahoriLevelFunctor.nrm]
-~~~
+In this directory, [CochainTowers.Devissage](Devissage.lean#L479) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChainMapsAndCones.lean](ChainMapsAndCones.lean#L619) at line 619
+- $( f : \mathsf{IndS} \thinspace P \thinspace F^{\prime} \thinspace M )$
 
-~~~lean
-theorem bound_of_ideal_pow_kills (hC : T.Coef) (hK : T.Calc) (𝒳 : PrimeToPFunctor A Γ U R) (P : HeckeMonoidDatum Γ 𝒢 σ) (𝒜 ℬ : IntegralDuality.InvariantDownwardFamily Γ Y) (D : ℕ)
-~~~
+- $( h : \forall g , \exists x , t \thinspace x = f . 1 \thinspace g )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{IndS} \thinspace P \thinspace F \thinspace M , \forall g , t \thinspace ( c . 1 \thinspace g ) = f . 1 \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_lift
+    (f : IndS P F' M)
+    (h : ∀ g, ∃ x, t x = f.1 g) :
+    ∃ c : IndS P F M, ∀ g, t (c.1 g) = f.1 g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChainMapsAndCones"]
+    m1["Devissage"]
+    m2["CoefficientBaseChange"]
+    m3["FunctionSpaces"]
+    m4["QuasiIsomorphism<br/>BaseChange"]
+    m5["ScalarComposite"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CochainTowers.ChainMapsAndCones](ChainMapsAndCones.lean) · [CochainTowers.Devissage](Devissage.lean) · [CochainTowers.CoefficientBaseChange](CoefficientBaseChange.lean) · [SiegelParabolic.FunctionSpaces](../../AutomorphicForms/SiegelParabolic/FunctionSpaces.lean) · [CochainTowers.QuasiIsomorphismBaseChange](QuasiIsomorphismBaseChange.lean) · [CochainTowers.ScalarComposite](ScalarComposite.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [CochainTowers/Statements](Statements.lean) → [TorsionLimits/ResiduesSeparateBlocks](../../GaloisRepresentations/TorsionLimits/ResiduesSeparateBlocks.lean) |
 | HeckeAlgebras | 5 | [CochainTowers/ChainMapsAndCones](ChainMapsAndCones.lean) → [Refinements/InducedFunctionInclusion](../../HeckeAlgebras/Refinements/InducedFunctionInclusion.lean) |
 | ClassFieldTheory | 3 | [CochainTowers/Statements](Statements.lean) → [RayClassCharacters/Statements](../../ClassFieldTheory/RayClassCharacters/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

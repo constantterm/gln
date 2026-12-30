@@ -16,17 +16,48 @@ One exit from this directory is [AlmostUnramified](AlmostUnramified.lean), impor
 
 [Reduction/AlmostUnramified](AlmostUnramified.lean) → [PrincipalTorus/ModelOnTorus](../PrincipalTorus/ModelOnTorus.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlmostUnramified.lean](AlmostUnramified.lean#L5) at line 5
+## Statement of `moves_iff`
 
-~~~lean
-theorem almostUnramified : AlmostUnramified := by
-~~~
+In this directory, [Reduction.ActionOnPoints](ActionOnPoints.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AbelianVarietyDefs.lean](AbelianVarietyDefs.lean#L7) at line 7
+- $( \psi : \mathsf{Fix} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace i ) )$
 
-~~~lean
-structure AbVar (F : Type) [Field F] where
-~~~
+- $\lbrace P \thinspace Q : A . \mathsf{Pts} \thinspace i \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Moves} \thinspace \psi . 1 \thinspace P \thinspace Q \leftrightarrow \mathsf{act} \thinspace A \thinspace \psi \thinspace P = Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moves_iff
+    (ψ : Fix (Set.range i))
+    {P Q : A.Pts i} :
+    Moves ψ.1 P Q ↔ act A ψ P = Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianVarietyDefs"]
+    m1["ActionOnPoints"]
+    m2["IntegralChart"]
+    m3["All"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reduction.AbelianVarietyDefs](AbelianVarietyDefs.lean) · [Reduction.ActionOnPoints](ActionOnPoints.lean) · [Reduction.IntegralChart](IntegralChart.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EmbeddedTorus | 2 | [Reduction/AbelianVarietyDefs](AbelianVarietyDefs.lean) → [EmbeddedTorus/TorsionAction](../EmbeddedTorus/TorsionAction.lean) |
 | Exponential | 2 | [Reduction/ValuativeLift](ValuativeLift.lean) → [Exponential/Differentials](../Exponential/Differentials.lean) |
 | GeometricPoints | 2 | [Reduction/AbelianVarietyDefs](AbelianVarietyDefs.lean) → [GeometricPoints/Defs](../GeometricPoints/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CyclotomicTower/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `G1_E_mono`
 
-~~~lean
-theorem G1_holds : G1 := by
-~~~
+In this directory, [CyclotomicTower.RootsOfUnity](RootsOfUnity.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrimitiveRootNorm.lean](PrimitiveRootNorm.lean#L54) at line 54
+- $\lbrace l : \mathbb{N} \rbrace$
 
-~~~lean
-theorem G1_A_norm {l : ℕ} [Fact l.Prime] (N : ℕ) {z : ℂ_[l]} (hz : IsPrimitiveRoot z (l ^ (N + 1))) :
-~~~
+- $[ \mathsf{Fact} \thinspace l . \mathsf{Prime} ]$
+
+- $\lbrace m \thinspace n : \mathbb{N} \rbrace$
+
+- $( h : m \le n )$
+
+Here $\mathbf{N1}$ denotes `PadicCyclotomicLayer`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace l \thinspace m \le \mathbf{N1} \thinspace l \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem G1_E_mono
+    {l : ℕ}
+    [Fact l.Prime]
+    {m n : ℕ}
+    (h : m ≤ n) :
+    PadicCyclotomicLayer l m ≤ PadicCyclotomicLayer l n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Embeddings"]
+    m1["RootsOfUnity"]
+    m2["Lemmas"]
+    m3["AutomorphismOfUnit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclotomicTower.Embeddings](Embeddings.lean) · [CyclotomicTower.RootsOfUnity](RootsOfUnity.lean) · [CyclotomicTower.Lemmas](Lemmas.lean) · [CyclotomicTower.AutomorphismOfUnit](AutomorphismOfUnit.lean)
 
 ## Files here
 
@@ -66,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 2 | [CyclotomicTower/Uniformizer](Uniformizer.lean) → [CoverVanishing/InertiaInvariants](../../PadicHodgeTheory/CoverVanishing/InertiaInvariants.lean) |
 | Assembly | 1 | [CyclotomicTower/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
 | Valuations | 1 | [CyclotomicTower/Uniformizer](Uniformizer.lean) → [GaussPointsOfDiscs/NormOfProduct](../../Valuations/GaussPointsOfDiscs/NormOfProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

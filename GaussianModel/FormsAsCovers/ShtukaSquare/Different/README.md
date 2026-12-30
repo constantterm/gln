@@ -16,17 +16,45 @@ One exit from this directory is [Cells](Cells.lean), imported by [FormsAsCovers/
 
 [Different/Cells](Cells.lean) → [ShtukaSquare/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cells.lean](Cells.lean#L62) at line 62
+## Statement of `mem_conjugate`
 
-~~~lean
-theorem isSmall (pure : S.IsPure) (z : a ≠ 0) (large : ∀ p, IsLarge (ι p)) (sep : S.HasSeparation 𝔾 a 1 β) (steps : ∀ p i, label (ι p) (step i) ∈ 𝔾)
-~~~
+In this directory, [Different.SpecialLinearGroup](SpecialLinearGroup.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $\lbrace g \thinspace h : G \rbrace$
 
-~~~lean
-def Meets (θ C δ : ℝ) (B B' : Set (Label n)) : Prop :=
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{conjugate} \thinspace g \thinspace A \leftrightarrow g^{-1} \cdot h \cdot g \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjugate
+    {g h : G} :
+    h ∈ conjugate g A ↔ g⁻¹ * h * g ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Different.Main"]
+    m1["SpecialLinearGroup"]
+    m2["Cells"]
+    m3["ShtukaSquare.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Different.Main](Main.lean) · [Different.SpecialLinearGroup](SpecialLinearGroup.lean) · [Different.Cells](Cells.lean) · [ShtukaSquare.Main](../Main.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equation | 1 | [Different/Defs](Defs.lean) → [Equation/Separation](../Equation/Separation.lean) |
 | Main.lean | 1 | [Different/Cells](Cells.lean) → [ShtukaSquare/Main](../Main.lean) |
 | Smooth | 1 | [Different/Defs](Defs.lean) → [Smooth/LabelledRing](../Smooth/LabelledRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

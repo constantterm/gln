@@ -16,17 +16,50 @@ One exit from this directory is [MonomialMatrices](MonomialMatrices.lean), impor
 
 [IwahoriBruhat/MonomialMatrices](MonomialMatrices.lean) → [SiegelParabolic/UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialMatrices.lean](MonomialMatrices.lean#L406) at line 406
+## Statement of `posB_cases`
 
-~~~lean
-theorem FiniteProductRepresentatives.global_sum_identity_of_local {V : Type} [AddCommGroup V] (bk : ∀ i, P i →* G i) (K1 : ∀ i, Subgroup (G i)) (N : ∀ i, Set (G i))
-~~~
+In this directory, [IwahoriBruhat.AdelicSatakeComponents](AdelicSatakeComponents.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrbitDecomposition.lean](OrbitDecomposition.lean#L591) at line 591
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem uUext : UnitaryBlockComponents.UnitaryAdelicExt := by
-~~~
+- $( i : \mathsf{Fin} \thinspace ( 2 \cdot m ) )$
+
+The conclusion is
+
+$$
+( \exists a , i = \mathsf{posB} \thinspace m \thinspace \mathsf{false} \thinspace a ) \lor \exists a , i = \mathsf{posB} \thinspace m \thinspace \mathsf{true} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem posB_cases
+    {m : ℕ}
+    (i : Fin (2 * m)) :
+    (∃ a, i = posB m false a) ∨ ∃ a, i = posB m true a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightTranslation<br/>Congruences"]
+    m1["AdelicSatakeComponents"]
+    m2["LevelIdeal"]
+    m3["CharacterTwist"]
+    m4["UnipotentKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IwahoriBruhat.RightTranslationCongruences](RightTranslationCongruences.lean) · [IwahoriBruhat.AdelicSatakeComponents](AdelicSatakeComponents.lean) · [TaylorWilesLevel.LevelIdeal](../TaylorWilesLevel/LevelIdeal.lean) · [UnitaryLevels.CharacterTwist](../../AutomorphicForms/UnitaryLevels/CharacterTwist.lean) · [SiegelParabolic.UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean)
 
 ## Files here
 
@@ -68,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 13 | [IwahoriBruhat/AdelicSatakeComponents](AdelicSatakeComponents.lean) → [SiegelParabolic/UnipotentKernel](../../AutomorphicForms/SiegelParabolic/UnipotentKernel.lean) |
 | CosetSums | 1 | [IwahoriBruhat/Idealizer](Idealizer.lean) → [CosetSums/FiniteGeneration](../CosetSums/FiniteGeneration.lean) |
 | TaylorWilesLevel | 1 | [IwahoriBruhat/RightTranslationCongruences](RightTranslationCongruences.lean) → [TaylorWilesLevel/UProductsTraceRelation](../TaylorWilesLevel/UProductsTraceRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Statement](Statement.lean), imported by [Assemb
 
 [Marking/Statement](Statement.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L38) at line 38
+## Statement of `eval_of_commute_fx`
 
-~~~lean
-theorem main'_of (k : MarkingsDifferByInner) (s : M6) (h : Main) : Main' := fun j => by
-~~~
+In this directory, [Marking.Part04](Part04.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L14) at line 14
+- $( C : \mathbf{N1} . \mathsf{Cen} )$
 
-~~~lean
-theorem mk_m6 : M6 := by
-~~~
+- $\lbrace u : \mathsf{F2} \rbrace$
+
+- $( h : \mathsf{Commute} \thinspace u \thinspace \mathsf{fx} )$
+
+Here $\mathbf{N1}$ denotes `ProfiniteBraidAction`.
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace \mathsf{fx} \thinspace 1 \thinspace u = u \land \mathsf{ev} \thinspace 1 \thinspace \mathsf{fy} \thinspace u = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_of_commute_fx
+    (C : ProfiniteBraidAction.Cen)
+    {u : F2}
+    (h : Commute u fx) :
+    ev fx 1 u = u ∧ ev 1 fy u = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Part04"]
+    m2["Uniqueness"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+```
+
+[Marking.Statement](Statement.lean) · [Marking.Part04](Part04.lean) · [Marking.Uniqueness](Uniqueness.lean) · [GrothendieckTeichmuller.Main](../../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 6 | [Marking/Part06](Part06.lean) → [GrothendieckTeichmuller/Main](../../Assembly/GrothendieckTeichmuller/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

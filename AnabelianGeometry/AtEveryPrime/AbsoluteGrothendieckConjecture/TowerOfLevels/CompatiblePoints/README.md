@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [CompatiblePoints/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L90) at line 90
+## Statement of `tt_TT_atEveryPrime`
 
-~~~lean
-theorem tt_TT_atEveryPrime (hI : InAtEveryPrime p) (hB0 : AncestorLimitsBaseLevelAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) : VisibleClassSumOnChainsAtEveryPrime p := by
-~~~
+In this directory, [CompatiblePoints.Main](Main.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvisibleClassSum.lean](InvisibleClassSum.lean#L81) at line 81
+- $( \mathsf{hI} : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem tt_inv_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l : ℕ) (P : Φ.I l → Prop) (h1 : ∀ x, P x → tt_g_atEveryPrime Φ a l x ∧ ¬ Φ.IsEventuallyVisiblePoint l x a)
-~~~
+- $( \mathsf{hB0} : \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hyy} : \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `AncestorLimitsBaseLevelAtEveryPrime`, $\mathbf{N2}$ denotes `LimitPointPropertiesAtEveryPrime`, $\mathbf{N3}$ denotes `VisibleClassSumOnChainsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tt_TT_atEveryPrime
+    (hI : InAtEveryPrime p)
+    (hB0 : AncestorLimitsBaseLevelAtEveryPrime p)
+    (hyy : LimitPointPropertiesAtEveryPrime p) :
+    VisibleClassSumOnChainsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvisibleClassSum"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.CompatiblePoints.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.CompatiblePoints.Main"]
+    m3["Main02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompatiblePoints.InvisibleClassSum](InvisibleClassSum.lean) · [CompatiblePoints.Main](Main.lean) · [CompatiblePoints.Main](../../../../AbsoluteGrothendieckConjecture/TowerOfLevels/CompatiblePoints/Main.lean) · [TowerOfLevels.Main02](../Main02.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChowForms | 1 | [CompatiblePoints/InvisibleClassSum](InvisibleClassSum.lean) → [ChowForms/Convergence](../ChowForms/Convergence.lean) |
 | Main02.lean | 1 | [CompatiblePoints/Main](Main.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

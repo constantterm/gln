@@ -16,17 +16,49 @@ One exit from this directory is [Primitive](Primitive.lean), imported by [Automo
 
 [Determinant/Primitive](Primitive.lean) → [TrivialZeros/OrdinaryZero](../../Automorphy/TrivialZeros/OrdinaryZero.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Primitive.lean](Primitive.lean#L76) at line 76
+## Statement of `isUnit_inc`
 
-~~~lean
-theorem primitive_one (h : Small S (1 : MatRep F.G Unit R)) {Q} (l : X ⊔ Q ≤ S) (hX : ∀ w ∈ X, w.IsFixed) : ∃ T, IsVisibleExtension X.set Q.set S T ∧ S ≤ T ∧
-~~~
+In this directory, [Determinant.Edge](Edge.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Edge.lean](Edge.lean#L166) at line 166
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem atEdge {x : MatRep F.G ι R} (h : Small S x) (v : B.PrimesAboveP F.K) {π : v.K.fixingSubgroup →* G} (hπ : Continuous π) : AtEdge (inc R G) (universalTwist fixingCyclotomicCharacter π (cpt x v)) :…
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{inc} \thinspace R \thinspace G \thinspace a ) \leftrightarrow \mathsf{red} \thinspace R \thinspace G \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_inc
+    {a} :
+    IsUnit (inc R G a) ↔ red R G a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ring"]
+    m1["Edge"]
+    m2["LimitFieldLemmas"]
+    m3["MeasureSystemDefs"]
+    m4["Forms"]
+    m5["XiElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MainConjecture.Ring](../Ring.lean) · [Determinant.Edge](Edge.lean) · [LinearMethod.LimitFieldLemmas](../../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [MainConjecture.MeasureSystemDefs](../MeasureSystemDefs.lean) · [Determinant.Forms](Forms.lean) · [Limit.XiElement](../Limit/XiElement.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Propagation | 3 | [Determinant/Primitive](Primitive.lean) → [Edge/Map](../Propagation/Edge/Map.lean) |
 | Limit | 2 | [Determinant/Edge](Edge.lean) → [Limit/XiElement](../Limit/XiElement.lean) |
 | Operators | 2 | [Determinant/Edge](Edge.lean) → [TateIntegral/LocalUnit](../../Operators/RankOneMainConjecture/TateIntegral/LocalUnit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

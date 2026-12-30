@@ -16,17 +16,50 @@ One exit from this directory is [MainTheorems](MainTheorems.lean), imported by [
 
 [HilbertianFields/MainTheorems](MainTheorems.lean) → [HilbertIrreducibility/DenseSpecialisations](../ProPReciprocityLaw/PrimeTwo/TranscendenceDegreeCount/HilbertIrreducibility/DenseSpecialisations.lean) → [PrimeTwo/Main](../ProPReciprocityLaw/PrimeTwo/Main.lean) → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [MainTheorems.lean](MainTheorems.lean#L22) at line 22
+## Statement of `exists_denominator_mem_subring`
 
-~~~lean
-theorem hilbertian_examples_and_counterexamples : HilbertianFields.HilbertianExamplesAndCounterexamples := HilbertianAssembly.hilbertianExamplesAndCounterexamples_holds
-~~~
+In this subtree, [Proofs.RootSpanCommonDenominator](Proofs/RootSpanCommonDenominator.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly.lean](Assembly.lean#L194) at line 194
+- $( \mathsf{hR} : \forall z : K , \exists a \in R , \exists b \in R , z = a / b )$
 
-~~~lean
-theorem hilbertianExamplesAndCounterexamples_holds : HilbertianFields.HilbertianExamplesAndCounterexamples := HilbertianFields.HilbertianProofs.hilbertianExamplesAndCounterexamples_of_tied_of_henselian …
-~~~
+- $( z : K )$
+
+The conclusion is
+
+$$
+\exists d \in R , d \ne 0 \land d \cdot z \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_denominator_mem_subring
+    (hR : ∀ z : K, ∃ a ∈ R, ∃ b ∈ R, z = a / b)
+    (z : K) :
+    ∃ d ∈ R, d ≠ 0 ∧ d * z ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteValueStatements"]
+    m1["RootSpanCommon<br/>Denominator"]
+    m2["Assembly"]
+    m3["RootlessEquivalence<br/>Statement"]
+    m4["MainTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HilbertianFields.AbsoluteValueStatements](AbsoluteValueStatements.lean) · [Proofs.RootSpanCommonDenominator](Proofs/RootSpanCommonDenominator.lean) · [HilbertianFields.Assembly](Assembly.lean) · [HilbertianFields.RootlessEquivalenceStatement](RootlessEquivalenceStatement.lean) · [HilbertianFields.MainTheorems](MainTheorems.lean)
 
 ## Subdirectories
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityLaw | 1 | [HilbertianFields/MainTheorems](MainTheorems.lean) → [HilbertIrreducibility/DenseSpecialisations](../ProPReciprocityLaw/PrimeTwo/TranscendenceDegreeCount/HilbertIrreducibility/DenseSpecialisations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [Freeness/Main](Main.lean) → [ConstantClasses/Main](../../ConstantClasses/Main.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `hor_iff_mem_eigensections_atEveryPrime`
 
-~~~lean
-theorem oneCuspVector_freeness_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : horizontalCyclesFreeAtEveryPrime p := by
-~~~
+In this directory, [Freeness.Eigensections](Eigensections.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Nondegeneracy.lean](Nondegeneracy.lean#L58) at line 58
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_coords_representing_by_bP_atEveryPrime {n : ℕ} {e : Fin D.m → Fin R → IteratedPowerSeries D.K} {M : Fin R → Fin R → IteratedPowerSeries D.K} {E : ℝ} (hE : 0 ≤ E)
-~~~
+- $\lbrace w : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace D . K \rbrace$
+
+Here $\mathbf{N1}$ denotes `IteratedPowerSeries`, $\mathbf{N2}$ denotes `IsHorizontalCycle`, $\mathbf{N3}$ denotes `eigensectionSubmoduleAtEveryPrime`.
+
+The conclusion is
+
+$$
+D . \mathbf{N2} \thinspace n \thinspace \top \thinspace w \leftrightarrow w \in \mathbf{N3} \thinspace D \thinspace n \thinspace D . x \thinspace \mathsf{True}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hor_iff_mem_eigensections_atEveryPrime
+    {n : ℕ}
+    {w : Fin R → IteratedPowerSeries D.K} :
+    D.IsHorizontalCycle n ⊤ w ↔ w ∈ eigensectionSubmoduleAtEveryPrime D n D.x True
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Freeness.Eigensections"]
+    m2["LevelEigensections"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceGroups.OneCuspVector.Freeness.Eigensections"]
+    m4["Determinant"]
+    m5["GramEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneCuspVector.Defs](../Defs.lean) · [Freeness.Eigensections](Eigensections.lean) · [EigensectionFreeness.LevelEigensections](../../../ConstantClasses/EigensectionFreeness/LevelEigensections.lean) · [Freeness.Eigensections](../../../../../AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/OneCuspVector/Freeness/Eigensections.lean) · [Freeness.Determinant](Determinant.lean) · [Freeness.GramEntries](GramEntries.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConstantClasses | 1 | [Freeness/Main](Main.lean) → [ConstantClasses/Main](../../ConstantClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

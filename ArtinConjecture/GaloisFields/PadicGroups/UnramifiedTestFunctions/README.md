@@ -16,17 +16,49 @@ One exit from this directory is [InertPlace](InertPlace.lean), imported by [Line
 
 [UnramifiedTestFunctions/InertPlace](InertPlace.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertPlace.lean](InertPlace.lean#L5) at line 5
+## Statement of `galois`
 
-~~~lean
-theorem inertUnramifiedWhittakerAllFields_holds : InertUnramifiedWhittakerAllFields := by
-~~~
+In this directory, [UnramifiedTestFunctions.InertLocalField](InertLocalField.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPlace.lean](SplitPlace.lean#L5) at line 5
+- $( G : \mathsf{Glob} \thinspace F \thinspace k )$
 
-~~~lean
-theorem splitUnramifiedWhittakerAllFields_holds : SplitUnramifiedWhittakerAllFields := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsGalois} \thinspace F \thinspace k \land \mathsf{Module} . \mathsf{finrank} \thinspace F \thinspace k = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois
+    (G : Glob F k) :
+    IsGalois F k ∧ Module.finrank F k = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteExtensions"]
+    m1["InertLocalField"]
+    m2["Models"]
+    m3["Extensions"]
+    m4["InertWhittakerFunction"]
+    m5["UnitriangularEntries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalLanglands.FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) · [UnramifiedTestFunctions.InertLocalField](InertLocalField.lean) · [LocalLanglands.Models](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Models.lean) · [Completions.Extensions](../../../../Functoriality/SmallRank/LocalFields/Completions/Extensions.lean) · [UnramifiedTestFunctions.InertWhittakerFunction](InertWhittakerFunction.lean) · [UnramifiedTestFunctions.UnitriangularEntries](UnitriangularEntries.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 8 | [UnramifiedTestFunctions/InertLocalField](InertLocalField.lean) → [Unramified/PeriodLinearity](../../../SolubleLayers/AutomorphicForms/RankinSelberg/Unramified/PeriodLinearity.lean) |
 | OrbitalIntegralUnfolding | 4 | [UnramifiedTestFunctions/InertLocalField](InertLocalField.lean) → [OrbitalIntegralUnfolding/TestFunctions](../OrbitalIntegralUnfolding/TestFunctions.lean) |
 | Adeles | 1 | [UnramifiedTestFunctions/InertLocalField](InertLocalField.lean) → [AdditiveCharacter/Unramified02](../../Adeles/AdditiveCharacter/Unramified02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

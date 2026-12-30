@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Je
 
 [Pencil/Main](Main.lean) → [JetTransfer/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `val_sub`
 
-~~~lean
-theorem hasValuation (pos : 0 < 𝔩.ord (c : F)) :
-~~~
+In this directory, [Pencil.Bezout](Bezout.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L163) at line 163
+- $( c )$
 
-~~~lean
-theorem B_zero (pos : 0 < κ) : B W ℓ κ (.some 0) = B W ℓ 1 (.some 0) := by
-~~~
+- $( \mathsf{nonneg} : 0 \le a )$
+
+- $( \mathsf{room} : a \le n )$
+
+The conclusion is
+
+$$
+\mathsf{val} \thinspace ( L . \mathsf{sub} \thinspace c \thinspace a ) = 1 - a / n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_sub
+    (c)
+    (nonneg : 0 ≤ a)
+    (room : a ≤ n) :
+    val (L.sub c a) = 1 - a / n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialLine.Defs"]
+    m1["Bezout"]
+    m2["JetTransfer.Defs"]
+    m3["Family"]
+    m4["ContactOnLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PolynomialLine.Defs](../../GrowingRank/PolynomialLine/Defs.lean) · [Pencil.Bezout](Bezout.lean) · [JetTransfer.Defs](../Defs.lean) · [Pencil.Family](Family.lean) · [Loss.ContactOnLine](../../DeRham/Loss/ContactOnLine.lean)
 
 ## Files here
 
@@ -65,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curve | 1 | [Pencil/Basic](Basic.lean) → [Curve/Main](../Curve/Main.lean) |
 | DeRham | 1 | [Pencil/Bezout](Bezout.lean) → [Loss/ContactOnLine](../../DeRham/Loss/ContactOnLine.lean) |
 | Main.lean | 1 | [Pencil/Main](Main.lean) → [JetTransfer/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

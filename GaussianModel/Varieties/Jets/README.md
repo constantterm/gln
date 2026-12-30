@@ -16,17 +16,47 @@ One exit from this directory is [Taylor](Taylor.lean), imported by [Hodge/Differ
 
 [Jets/Taylor](Taylor.lean) → [DifferentialForms/InducedMaps](../../Arakelov/Hodge/DifferentialForms/InducedMaps.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Taylor.lean](Taylor.lean#L276) at line 276
+## Statement of `exists_add_unit`
 
-~~~lean
-theorem exists_conormal (i p q) : ∃ n : ℕ, (𝔵 ((e.system i).val (χ i).axis) * 𝔶 (den e χ i)) ^ n * e.minor i p q ∈
-~~~
+In this directory, [Jets.Regularity](Regularity.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduced.lean](Reduced.lean#L61) at line 61
+- $( g )$
 
-~~~lean
-theorem aeval_ideal {i f} (h : f ∈ (S.factor i).ideal) : aeval (e.system i).val f = 0 :=
-~~~
+The conclusion is
+
+$$
+\exists v \thinspace w , g + e . \mathsf{unit} \thinspace v = e . \mathsf{unit} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_unit
+    (g) :
+    ∃ v w, g + e.unit v = e.unit w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Regularity"]
+    m2["LeftResolution"]
+    m3["Taylor"]
+    m4["ShortExact"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Jets.Defs](Defs.lean) · [Jets.Regularity](Regularity.lean) · [Koszul.LeftResolution](../../Ramanujan/Variety/Koszul/LeftResolution.lean) · [Jets.Taylor](Taylor.lean) · [Jets.ShortExact](ShortExact.lean)
 
 ## Files here
 
@@ -93,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Arakelov | 9 | [Jets/Taylor](Taylor.lean) → [DifferentialForms/InducedMaps](../../Arakelov/Hodge/DifferentialForms/InducedMaps.lean) |
 | Contraction | 6 | [Jets/Main](Main.lean) → [Contraction/Sections](../Contraction/Sections.lean) |
 | Descent | 5 | [Jets/Main](Main.lean) → [Descent/ThickDiagonals](../Descent/ThickDiagonals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

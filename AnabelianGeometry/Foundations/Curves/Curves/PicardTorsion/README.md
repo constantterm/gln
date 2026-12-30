@@ -16,17 +16,57 @@ One exit from this directory is [OrdinaryCover](OrdinaryCover.lean), imported by
 
 [PicardTorsion/OrdinaryCover](OrdinaryCover.lean) → [FrobeniusEigenvectors/PicardTorsion](../../../FundamentalGroups/FrobeniusEigenvectors/PicardTorsion.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrdinaryCover.lean](OrdinaryCover.lean#L13) at line 13
+## Statement of `ClTorB_char`
 
-~~~lean
-theorem ClOrdOneB (q : ℕ) (_hR : PadicSections.V.RiemannRochCanonicalFiniteClosure) (_hH : PadicSections.V.HolomorphicFormsDimFiniteClosure₂) : PadicSections.O.OrdinaryCoverSingleForm.{0} q :=
-~~~
+In this directory, [PicardTorsion.FiniteFieldClosure](FiniteFieldClosure.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Finiteness.lean](Finiteness.lean#L25) at line 25
+- $( k : \mathsf{Type} )$
 
-~~~lean
-theorem picDivisible_of_divisible_finiteFieldClosure (hFb : PicZeroDivisibleFiniteFieldClosure) : PadicSections.V.Pic0DivisibleCharZeroOrAlgOverFinite := by
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( \mathsf{hk} : \mathsf{PadicSections} . V . \mathbf{N1} \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `IsAlgebraicOverFiniteField`.
+
+The conclusion is
+
+$$
+\exists p : \mathbb{N} , p . \mathsf{Prime} \land \mathsf{CharP} \thinspace k \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ClTorB_char
+    (k : Type)
+    [Field k]
+    (hk : PadicSections.V.IsAlgebraicOverFiniteField k) :
+    ∃ p : ℕ, p.Prime ∧ CharP k p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacteristicZero"]
+    m1["FiniteFieldClosure"]
+    m2["ClassGroupPTorsion"]
+    m3["TorsionAutomorphisms"]
+    m4["Finiteness"]
+    m5["Model"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PicardTorsion.CharacteristicZero](CharacteristicZero.lean) · [PicardTorsion.FiniteFieldClosure](FiniteFieldClosure.lean) · [AbsoluteGrothendieckConjecture.ClassGroupPTorsion](../../../../AbsoluteGrothendieckConjecture/ClassGroupPTorsion.lean) · [CurveStatements.TorsionAutomorphisms](../../../CurvesGoodReduction/CurveStatements/TorsionAutomorphisms.lean) · [PicardTorsion.Finiteness](Finiteness.lean) · [PicardTorsionFiniteField.Model](../PicardTorsionFiniteField/Model.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsionFiniteField | 3 | [PicardTorsion/Finiteness](Finiteness.lean) → [PicardTorsionFiniteField/DivisibilityFinitenessCount](../PicardTorsionFiniteField/DivisibilityFinitenessCount.lean) |
 | Assembly | 2 | [PicardTorsion/Finiteness](Finiteness.lean) → [CurveModels/Main](../../../Assembly/CurveModels/Main.lean) |
 | PicardTorsionCharZero | 2 | [PicardTorsion/Finiteness](Finiteness.lean) → [PicardTorsionCharZero/Main](../PicardTorsionCharZero/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

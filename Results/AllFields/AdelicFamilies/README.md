@@ -16,17 +16,49 @@ One exit from this directory is [CentralCharacter](CentralCharacter.lean), impor
 
 [AdelicFamilies/CentralCharacter](CentralCharacter.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [CentralCharacter.lean](CentralCharacter.lean#L70) at line 70
+## Statement of `pos_mul`
 
-~~~lean
-theorem adelisation_of_steps (b : St_basic) (s : St_slices) (g : St_geometry) (r : St_group) (d : St_dihedral) (_c : St_cosets) : AdelisationStatement := fun F _ _ I χ k μ f₀ L₀ ne => by
-~~~
+In this directory, [AdelicFamilies.Values](Values.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsToFamilies.lean](FormsToFamilies.lean#L84) at line 84
+- $\lbrace g \thinspace h : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace ( \mathbf{N1} \thinspace F ) \rbrace$
 
-~~~lean
-theorem s_cosets (b : St_basic) (s : St_slices) (g : St_geometry) (r : St_group) (d : St_dihedral) : St_cosets := fun F _ _ =>
-~~~
+Here $\mathbf{N1}$ denotes `InfiniteAdeleSpace`.
+
+The conclusion is
+
+$$
+\mathsf{Positive} \thinspace ( g \cdot h ) \leftrightarrow \forall w , ( 0 \lt \mathsf{sg} \thinspace g \thinspace w \leftrightarrow 0 \lt \mathsf{sg} \thinspace h \thinspace w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_mul
+    {g h : GL (Fin 2) (InfiniteAdeleSpace F)} :
+    Positive (g * h) ↔ ∀ w, (0 < sg g w ↔ 0 < sg h w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralIdeles"]
+    m1["Values"]
+    m2["FormsToFamilies"]
+    m3["AdelicLift"]
+    m4["OperatorsUV"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[AdelicFamilies.CentralIdeles](CentralIdeles.lean) · [AdelicFamilies.Values](Values.lean) · [AdelicFamilies.FormsToFamilies](FormsToFamilies.lean) · [AdelicFamilies.AdelicLift](AdelicLift.lean) · [AdelicFamilies.OperatorsUV](OperatorsUV.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalForms | 3 | [AdelicFamilies/CentralCharacter](CentralCharacter.lean) → [ClassicalForms/Main](../ClassicalForms/Main.lean) |
 | EigenvalueQuarter | 3 | [AdelicFamilies/HeckeOperators](HeckeOperators.lean) → [EigenvalueQuarter/LevelConductor](../EigenvalueQuarter/LevelConductor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

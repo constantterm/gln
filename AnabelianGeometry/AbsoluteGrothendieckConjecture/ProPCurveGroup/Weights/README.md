@@ -16,17 +16,50 @@ One exit from this directory is [ZeroOrOne](ZeroOrOne.lean), imported by [Absolu
 
 [Weights/ZeroOrOne](ZeroOrOne.lean) → [ProPCurveGroup/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZeroOrOne.lean](ZeroOrOne.lean#L13) at line 13
+## Statement of `wt_cup_k1`
 
-~~~lean
-theorem weights_zero_or_one : WeightsZeroOrOne p := by
-~~~
+In this directory, [Weights.CupProductLemmas](CupProductLemmas.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerAutomorphisms.lean](InnerAutomorphisms.lean#L6) at line 6
+- $( \kappa : F \to \mathsf{ZMod} \thinspace p )$
 
-~~~lean
-theorem innerAutomorphisms_holds : Inn_Cut := by
-~~~
+- $( h : \forall u \thinspace v : F , \kappa \thinspace ( u \cdot v ) = \kappa \thinspace u + \kappa \thinspace v )$
+
+The conclusion is
+
+$$
+\kappa \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_cup_k1
+    (κ : F → ZMod p)
+    (h : ∀ u v : F, κ (u * v) = κ u + κ v) :
+    κ 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CupProductLemmas"]
+    m2["CupProductNondegenerate"]
+    m3["IntermediateStatements"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ProPCurveGroup.Statement](../Statement.lean) · [Weights.CupProductLemmas](CupProductLemmas.lean) · [Weights.CupProductNondegenerate](CupProductNondegenerate.lean) · [ProPCurveGroup.IntermediateStatements](../IntermediateStatements.lean) · [ProPCurveGroup.Main](../Main.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalDataConverse | 1 | [Weights/EigenCombination](EigenCombination.lean) → [HodgeTateWeights/MarkedGroupHomomorphisms](../../NodalDataConverse/HodgeTateWeights/MarkedGroupHomomorphisms.lean) |
 | ProPGrothendieckConjecture | 1 | [Weights/ZeroOrOne](ZeroOrOne.lean) → [FreeGroupTowers/DeepLevelWeights](../../../ProPGrothendieckConjecture/FreeGroupTowers/DeepLevelWeights.lean) |
 | ProPIsomorphisms | 1 | [Weights/InnerAutomorphisms](InnerAutomorphisms.lean) → [ProPIsomorphisms/HypothesesFromConverse](../../ProPIsomorphisms/HypothesesFromConverse.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [WellDefinedValue](WellDefinedValue.lean), impor
 
 [FrobeniusElements/WellDefinedValue](WellDefinedValue.lean) → [ArtinInduction/Main](../../LFunctions/ArtinInduction/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WellDefinedValue.lean](WellDefinedValue.lean#L44) at line 44
+## Statement of `not_isUnit_iff_valuation_lt_one₂`
 
-~~~lean
-theorem artinReciprocityCharacters_of_reciprocity (hId : BId) (hRD : GaloisCharacterReciprocity) : ArtinReciprocityCharacters :=
-~~~
+In this directory, [FrobeniusElements.ValuationRingLemmas](ValuationRingLemmas.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Density.lean](Density.lean#L18) at line 18
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cFDenL_holds : FrobeniusMeetsEveryCoset := by
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( V : \mathbf{N1} \thinspace \Omega )$
+
+- $( x : V )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\neg \mathsf{IsUnit} \thinspace x \leftrightarrow V . \mathsf{valuation} \thinspace ( x : \Omega ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_isUnit_iff_valuation_lt_one₂
+    {Ω : Type}
+    [Field Ω]
+    (V : ValuationSubring Ω)
+    (x : V) :
+    ¬ IsUnit x ↔ V.valuation (x : Ω) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CharacterInjectivity"]
+    m1["ValuationRingLemmas"]
+    m2["Uniformizer<br/>AlmostEverywhere"]
+    m3["Main"]
+    m4["UniquenessUnramified"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrobeniusElements.CharacterInjectivity](CharacterInjectivity.lean) · [FrobeniusElements.ValuationRingLemmas](ValuationRingLemmas.lean) · [Differentials.UniformizerAlmostEverywhere](../../Curves/Curves/Differentials/UniformizerAlmostEverywhere.lean) · [FunctionFieldPlaces.Main](../../Curves/FunctionFieldPlaces/Main.lean) · [FrobeniusElements.UniquenessUnramified](UniquenessUnramified.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExistenceTheorem | 2 | [FrobeniusElements/Density](Density.lean) → [ExistenceTheorem/FromReciprocity](../ExistenceTheorem/FromReciprocity.lean) |
 | GaloisRepresentations | 2 | [FrobeniusElements/Density](Density.lean) → [SlopeDecomposition/DegreeCharacter](../../GaloisRepresentations/SlopeDecomposition/DegreeCharacter.lean) |
 | ArtinSchreierCharacter | 1 | [FrobeniusElements/WellDefinedValue](WellDefinedValue.lean) → [ArtinSchreierCharacter/Frobenius](../ArtinSchreierCharacter/Frobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

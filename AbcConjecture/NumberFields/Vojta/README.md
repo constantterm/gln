@@ -16,17 +16,47 @@ One exit from this directory is [GaussMap/BlockEulerRelation](GaussMap/BlockEule
 
 [GaussMap/BlockEulerRelation](GaussMap/BlockEulerRelation.lean) → [ThetaHeight/GaussMapHeight](../../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaussMap/BlockEulerRelation.lean](GaussMap/BlockEulerRelation.lean#L26) at line 26
+## Statement of `deg_nonneg_one`
 
-~~~lean
-theorem blocksWithoutFree : BlocksWithoutFree := by
-~~~
+In this subtree, [SectionFormula.MonomialFamily](TripleExponential/SectionFormula/MonomialFamily.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Effective/FrameInequality/Statement.lean](Effective/FrameInequality/Statement.lean#L13) at line 13
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-def QuotFramesWith : Prop :=
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{deg} \thinspace p \thinspace ( 1 : \iota \to \mathbb{R} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg_one
+    (a : Mon dep) :
+    0 ≤ deg p (1 : ι → ℝ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionFormula"]
+    m1["MonomialFamily"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["SectionFormulaAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.SectionFormula](TripleExponential/SectionFormula.lean) · [SectionFormula.MonomialFamily](TripleExponential/SectionFormula/MonomialFamily.lean) · [RelativeDiscriminant.Assembly](../RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](../RelativeDiscriminant/Main.lean) · [TripleExponential.SectionFormulaAssembly](TripleExponential/SectionFormulaAssembly.lean)
 
 ## Subdirectories
 
@@ -81,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AlgebraicPoints | 26 | [Bertini/DerivationExtensionality](Bertini/DerivationExtensionality.lean) → [AlgebraicPoints/Assembly](../AlgebraicPoints/Assembly.lean) |
 | AllDegrees | 11 | [Effective/Statement](Effective/Statement.lean) → [ExplicitBounds/Statement](../AllDegrees/Vojta/ExplicitBounds/Statement.lean) |
 | DegreeFreeVojta | 7 | [Cover/Main](Cover/Main.lean) → [DegreeFreeVojta/CoverGenericIdentity](../DegreeFreeVojta/CoverGenericIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

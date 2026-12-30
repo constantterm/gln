@@ -16,11 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Modu
 
 [HeightUniqueness/Main](Main.lean) → [Moduli/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `grows`
 
-~~~lean
-theorem oneCurve [Sheaves L'] [Places L'] (c : SmoothCurve L) (c' : SmoothCurve L') : OneCurve c c' := by
-~~~
+In this directory, [HeightUniqueness.Main](Main.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( a : c . \mathsf{Alg} \thinspace B )$
+
+- $( b : \mathsf{Bdl} \thinspace ( \tau \thinspace B ) )$
+
+The conclusion is
+
+$$
+\exists C , \forall z , \mathsf{Bdl} \thinspace ( \tau \thinspace ( c . \mathsf{tr} \thinspace z \thinspace B ) ) \land \mathsf{ht} \thinspace ( \tau \thinspace ( c . \mathsf{tr} \thinspace z \thinspace B ) ) \le C \cdot \mathsf{line} . \mathsf{exp} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem grows
+    (a : c.Alg B)
+    (b : Bdl (τ B)) :
+    ∃ C, ∀ z, Bdl (τ (c.tr z B)) ∧ ht (τ (c.tr z B)) ≤ C * line.exp z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rigidity.Main"]
+    m1["HeightUniqueness.Main"]
+    m2["Height.Main"]
+    m3["Subcurve.Main"]
+    m4["Moduli.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rigidity.Main](../../CodesAndCurves/Rigidity/Main.lean) · [HeightUniqueness.Main](Main.lean) · [Height.Main](../Height/Main.lean) · [Subcurve.Main](../Subcurve/Main.lean) · [Moduli.Main](../Main.lean)
 
 ## Files here
 
@@ -48,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [HeightUniqueness/Main](Main.lean) → [Moduli/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

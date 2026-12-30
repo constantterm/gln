@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [BlockStrata/Unip
 
 [Radical/Main](Main.lean) → [Unipotent/Main](../Unipotent/Main.lean) → … 16 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L17) at line 17
+## Statement of `mem_lvl`
 
-~~~lean
-theorem unip_rad' (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {J J₀ : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J)
-~~~
+In this directory, [Radical.Dilation](Dilation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L44) at line 44
+- $\lbrace T : \mathsf{Set} \thinspace ( \mathsf{Pl} \thinspace K ) \rbrace$
 
-~~~lean
-structure Adm (X : Side p K) (S : Set (Pl K)) (B : Blk N M K) (A₁ : Set (Pos K)) (k : ℕ) (𝔣 : Set (CoordSubspace K N))
-~~~
+- $\lbrace m : \mathbb{N} \rbrace$
+
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace M \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{lvl} \thinspace T \thinspace m \leftrightarrow \mathsf{part} \thinspace T \thinspace g = g \land g \in \mathsf{cong} \thinspace m \thinspace K \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lvl
+    {T : Set (Pl K)}
+    {m : ℕ}
+    {g : GA K M} :
+    g ∈ lvl T m ↔ part T g = g ∧ g ∈ cong m K M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Dilation"]
+    m2["UnipotentTrivial"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Parabolic.Defs](../Parabolic/Defs.lean) · [Radical.Dilation](Dilation.lean) · [Radical.UnipotentTrivial](UnipotentTrivial.lean) · [Radical.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Induction | 4 | [Radical/Defs](Defs.lean) → [Induction/Defs](../Induction/Defs.lean) |
 | Degree | 2 | [Radical/Defs](Defs.lean) → [Degree/Devissage](../Degree/Devissage.lean) |
 | Unipotent | 1 | [Radical/Main](Main.lean) → [Unipotent/Main](../Unipotent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

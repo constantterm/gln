@@ -16,17 +16,54 @@ One exit from this directory is [CurveModels/Part08](CurveModels/Part08.lean), i
 
 [CurveModels/Part08](CurveModels/Part08.lean) → [CyclotomicCharacter/Steps](../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Steps.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CurveModels/Part08.lean](CurveModels/Part08.lean#L13) at line 13
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-structure Tm where
-~~~
+In this subtree, [MarkedCurves.GenusZero](MarkedCurves/GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CurveModels/GenericPoint.lean](CurveModels/GenericPoint.lean#L9) at line 9
+- $( p : \mathbb{N} )$
 
-~~~lean
-def IsGenericLegendrePoint {K L : Type} [Field K] [Field L] [Algebra K L] (a : K) (u : PtL a L) : Prop := IsFunField K L ∧ ∃ x y, HasAffineCoordinates₂ u x y ∧ IntermediateField.adjoin K {x, y} = ⊤
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["GenusZero"]
+    m2["Basic"]
+    m3["GenusByGenus"]
+    m4["Main"]
+    m5["GenusZeroReduction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](ProLReconstruction/AbsoluteGaloisGroup.lean) · [MarkedCurves.GenusZero](MarkedCurves/GenusZero.lean) · [GenericTower.Basic](../FundamentalGroups/GenericTower/Basic.lean) · [MarkedCurves.GenusByGenus](MarkedCurves/GenusByGenus.lean) · [Tripod.Main](Tripod/Main.lean) · [MarkedCurves.GenusZeroReduction](MarkedCurves/GenusZeroReduction.lean)
 
 ## Subdirectories
 
@@ -104,5 +141,3 @@ def IsGenericLegendrePoint {K L : Type} [Field K] [Field L] [Algebra K L] (a : K
 | AbelianVarieties | 100 | [CurvesAndJacobians/AlgebraicBaseChange](CurvesAndJacobians/AlgebraicBaseChange.lean) → [WeilPairingAdjunction/Main](../AbelianVarieties/WeilPairingAdjunction/Main.lean) |
 | Assembly | 98 | [ProLReconstruction/AbsoluteGaloisGroup](ProLReconstruction/AbsoluteGaloisGroup.lean) → [KummerReduction/Statements](../Assembly/KummerReduction/Statements.lean) |
 | GaloisRepresentations | 88 | [CurveModels/Part08](CurveModels/Part08.lean) → [EquivariantCorrespondence/CommonExtension](../GaloisRepresentations/EquivariantCorrespondence/CommonExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

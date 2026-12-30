@@ -16,17 +16,44 @@ One exit from this directory is [Statement](Statement.lean), imported by [GaussF
 
 [ScalarCommutators/Statement](Statement.lean) → [LogDerivativeLimits/Statement](../LogDerivativeLimits/Statement.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L5) at line 5
+## Statement of `orderedMonomialCocycleFormula_holds`
 
-~~~lean
-def kummerHilbert90Cochain : Prop :=
-~~~
+In this directory, [ScalarCommutators.OrderedMonomials](OrderedMonomials.lean#L109) gives the following theorem. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L180) at line 180
+Here $\mathbf{N1}$ denotes `orderedMonomialCocycleFormula`.
 
-~~~lean
-theorem Desc_thm : stableSubspaceGaloisDescent := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderedMonomialCocycleFormula_holds :
+    orderedMonomialCocycleFormula
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerHilbert90"]
+    m1["OrderedMonomials"]
+    m2["OrderedMonomials<br/>Statement"]
+    m3["AlgebraicLemmas"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ScalarCommutators.KummerHilbert90](KummerHilbert90.lean) · [ScalarCommutators.OrderedMonomials](OrderedMonomials.lean) · [ScalarCommutators.OrderedMonomialsStatement](OrderedMonomialsStatement.lean) · [EigenspaceShifts.AlgebraicLemmas](../EigenspaceShifts/AlgebraicLemmas.lean)
 
 ## Files here
 
@@ -51,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EigenspaceShifts | 2 | [ScalarCommutators/Descent](Descent.lean) → [EigenspaceShifts/AlgebraicLemmas](../EigenspaceShifts/AlgebraicLemmas.lean) |
 | LogDerivativeLimits | 2 | [ScalarCommutators/Statement](Statement.lean) → [LogDerivativeLimits/Statement](../LogDerivativeLimits/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

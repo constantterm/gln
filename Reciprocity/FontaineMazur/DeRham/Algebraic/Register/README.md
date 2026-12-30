@@ -16,17 +16,49 @@ One exit from this directory is [PolynomialBoxes](PolynomialBoxes.lean), importe
 
 [Register/PolynomialBoxes](PolynomialBoxes.lean) → [Poles/KroneckerSubstitution](../Poles/KroneckerSubstitution.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PolynomialBoxes.lean](PolynomialBoxes.lean#L177) at line 177
+## Statement of `exists_of_mem_part`
 
-~~~lean
-theorem mul_mem_part {R : Rep} {ω : ℕ} (s : Stage R d ω) {t x y} (hy : s.order.Holds y h h)
-~~~
+In this directory, [Register.PolynomialBoxes](PolynomialBoxes.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L247) at line 247
+- $( \mathsf{hx} : x \in \mathsf{part} \thinspace O \thinspace t \thinspace D \thinspace w )$
 
-~~~lean
-theorem smul_eq {x y} (near : (R.ℓ : ℤ_[R.ℓ]) ^ r.n ∣ a - b) (fraction : s.IsFraction b h)
-~~~
+The conclusion is
+
+$$
+\exists v : O . \iota \to \mathsf{Poly} \thinspace d , ( \forall i , v \thinspace i \in \mathsf{box} \thinspace d \thinspace D \thinspace w ) \land O . \mathsf{order} . \mathsf{val} \thinspace v = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_of_mem_part
+    (hx : x ∈ part O t D w) :
+    ∃ v : O.ι → Poly d, (∀ i, v i ∈ box d D w) ∧ O.order.val v = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Multipliers"]
+    m1["PolynomialBoxes"]
+    m2["MemLp"]
+    m3["SmallTraceModel.Defs"]
+    m4["Register.Defs"]
+    m5["KroneckerSubstitution"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Register.Multipliers](Multipliers.lean) · [Register.PolynomialBoxes](PolynomialBoxes.lean) · [Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SmallTraceModel.Defs](../SmallTraceModel/Defs.lean) · [Register.Defs](Defs.lean) · [Poles.KroneckerSubstitution](../Poles/KroneckerSubstitution.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Poles | 2 | [Register/Defs](Defs.lean) → [Poles/BoxDenominators](../Poles/BoxDenominators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

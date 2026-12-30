@@ -16,17 +16,46 @@ One exit from this directory is [FreeBasis](FreeBasis.lean), imported by [CuspSe
 
 [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [Assembly/LetterCoefficient](../../CuspSections/Assembly/LetterCoefficient.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FreeBasis.lean](FreeBasis.lean#L10) at line 10
+## Statement of `proj_main_atEveryPrime`
 
-~~~lean
-theorem surface_generators_free_basis_atEveryPrime : AbsoluteGrothendieck.MagnusFoxCusps.Top.SurfaceGeneratorsFreeBasisAtEveryPrime p := by
-~~~
+In this directory, [ProjectorKernelDimension.Main](Main.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `ProjectorIdempotentKernelBoundAtEveryPrime`.
 
-~~~lean
-theorem proj_main_atEveryPrime : ProjectorIdempotentKernelBoundAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_main_atEveryPrime :
+    ProjectorIdempotentKernelBoundAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeBasis"]
+    m1["Main"]
+    m2["Idempotent"]
+    m3["KernelDimension"]
+    m4["ProvedStatements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProjectorKernelDimension.FreeBasis](FreeBasis.lean) · [ProjectorKernelDimension.Main](Main.lean) · [ProjectorKernelDimension.Idempotent](Idempotent.lean) · [ProjectorKernelDimension.KernelDimension](KernelDimension.lean) · [Assembly.ProvedStatements](../Assembly/ProvedStatements.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ProjectorKernelDimension/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | FoxCalculus | 1 | [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [FoxCalculus/Main](../FoxCalculus/Main.lean) |
 | MagnusDegreeThree | 1 | [ProjectorKernelDimension/FreeBasis](FreeBasis.lean) → [MagnusDegreeThree/MagnusAction](../MagnusDegreeThree/MagnusAction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

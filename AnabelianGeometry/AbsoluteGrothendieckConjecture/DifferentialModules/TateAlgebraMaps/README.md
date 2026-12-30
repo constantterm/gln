@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TateAlgebraMaps/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L89) at line 89
+## Statement of `tateGaussNorm_add_le`
 
-~~~lean
-theorem phi_main (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] (m : ℕ) : TateAlgebraMapsExist CC m := by
-~~~
+In this directory, [TateAlgebraMaps.Units](Units.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaussPointIsometry.lean](GaussPointIsometry.lean#L71) at line 71
+- $( s \thinspace t : \mathsf{T1} \thinspace K )$
 
-~~~lean
-theorem phi_iso (h : Over i ‖ϱ‖ S ρ S' ρ') (h0 : ϱ ≠ 0) (hφ : IsPhi x x' i ϱ φ) (hi : ¬ S' i)
-~~~
+The conclusion is
+
+$$
+\mathsf{nT} \thinspace ( s + t ) \le \mathsf{max} \thinspace ( \mathsf{nT} \thinspace s ) \thinspace ( \mathsf{nT} \thinspace t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tateGaussNorm_add_le
+    (s t : T1 K) :
+    nT (s + t) ≤ max (nT s) (nT t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Evaluation"]
+    m1["Units"]
+    m2["TateCompleteness"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TateAlgebraMaps.Evaluation](Evaluation.lean) · [TateAlgebraMaps.Units](Units.lean) · [GaussField.TateCompleteness](../../PadicPeriodAnalysis/CharacteristicPolynomial/GaussField/TateCompleteness.lean) · [TateAlgebraMaps.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProductConnection.lean | 1 | [TateAlgebraMaps/Main](Main.lean) → [DifferentialModules/ProductConnection](../ProductConnection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

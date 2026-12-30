@@ -16,17 +16,54 @@ One exit from this directory is [DisjointFieldsByMeans](DisjointFieldsByMeans.le
 
 [CubicFields/DisjointFieldsByMeans](DisjointFieldsByMeans.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DisjointFieldsByMeans.lean](DisjointFieldsByMeans.lean#L74) at line 74
+## Statement of `Free.ne`
 
-~~~lean
-theorem s_fields : St_fields := fun _ _ => by
-~~~
+In this directory, [CubicFields.EisensteinCubics](EisensteinCubics.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DisjointFields.lean](DisjointFields.lean#L241) at line 241
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem conj_b (a c : ℕ) : ((a : ℂ) ^ 2 - 2) * (starRingEnd ℂ) ((c : ℂ) ^ 2 - 2) = ((a : ℂ) ^ 2 - 2) * ((c : ℂ) ^ 2 - 2) := by simp [map_ofNat]
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $\lbrace n : \mathbb{Z} \rbrace$
+
+- $( h : \mathsf{Free} \thinspace F \thinspace n )$
+
+The conclusion is
+
+$$
+n \ne 0 \land n - 1 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Free.ne
+    {F : Type}
+    [Field F]
+    {n : ℤ}
+    (h : Free F n) :
+    n ≠ 0 ∧ n - 1 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOnePlaces"]
+    m1["EisensteinCubics"]
+    m2["DisjointFields"]
+    m3["DisjointFieldsByMeans"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CubicFields.DegreeOnePlaces](DegreeOnePlaces.lean) · [CubicFields.EisensteinCubics](EisensteinCubics.lean) · [CubicFields.DisjointFields](DisjointFields.lean) · [CubicFields.DisjointFieldsByMeans](DisjointFieldsByMeans.lean)
 
 ## Files here
 
@@ -55,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CubicFields/DisjointFieldsByMeans](DisjointFieldsByMeans.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

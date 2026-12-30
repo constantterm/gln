@@ -16,17 +16,49 @@ One exit from this directory is [Completions/LocalDegree](Completions/LocalDegre
 
 [Completions/LocalDegree](Completions/LocalDegree.lean) → [AutomorphicFamilies/WeilTraceSum](../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Completions/LocalDegree.lean](Completions/LocalDegree.lean#L43) at line 43
+## Statement of `nrm_add`
 
-~~~lean
-theorem ArtinGalois.AbelianUnramifiedComparison.nDeg_holds : ArtinGalois.AbelianUnramifiedComparison.DegreeOfLocalLanglands := by
-~~~
+In this subtree, [InducedConductors.TwistsSumsInductions](InducedConductors/TwistsSumsInductions.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KrasnerGlobalization/Main.lean](KrasnerGlobalization/Main.lean#L22) at line 22
+- $( a \thinspace b : \mathbb{C} )$
 
-~~~lean
-theorem ArtinGalois.LocalGlobalisation.krasnerOfLocalLanglands_holds : ArtinGalois.LocalGlobalisation.KrasnerOfLocalLanglands := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{nrm} \thinspace ( a + b ) : x . W \to \mathbb{C} ) = \mathsf{nrm} \thinspace a \cdot \mathsf{nrm} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_add
+    (a b : ℂ) :
+    (nrm (a + b) : x.W → ℂ) = nrm a * nrm b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalDegree"]
+    m1["TwistsSumsInductions"]
+    m2["InductionUniqueness"]
+    m3["DegreeOneTowers"]
+    m4["EpsilonOfSums"]
+    m5["EpsilonRatio"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Completions.LocalDegree](Completions/LocalDegree.lean) · [InducedConductors.TwistsSumsInductions](InducedConductors/TwistsSumsInductions.lean) · [LocalGlobal.InductionUniqueness](../../../Functoriality/Statements/Assembly/LocalGlobal/InductionUniqueness.lean) · [BaseChange.DegreeOneTowers](../Assembly/BaseChange/DegreeOneTowers.lean) · [InducedConductors.EpsilonOfSums](InducedConductors/EpsilonOfSums.lean) · [RankOneDeterminant.EpsilonRatio](../GaloisRepresentations/RankOneDeterminant/EpsilonRatio.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ theorem ArtinGalois.LocalGlobalisation.krasnerOfLocalLanglands_holds : ArtinGalo
 | SolubleLayers | 27 | [Completions/LocalDegree](Completions/LocalDegree.lean) → [AutomorphicFamilies/WeilTraceSum](../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/WeilTraceSum.lean) |
 | LFunctions | 22 | [CharacterExtension/Conductor](CharacterExtension/Conductor.lean) → [VerticalStripBounds/RamifiedPlacesConclusion](../LFunctions/VerticalStripBounds/RamifiedPlacesConclusion.lean) |
 | AutomorphicForms | 21 | [Completions/LocalDegree](Completions/LocalDegree.lean) → [InducedCharacter/DegreeOneExtensions](../AutomorphicForms/InducedCharacter/DegreeOneExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

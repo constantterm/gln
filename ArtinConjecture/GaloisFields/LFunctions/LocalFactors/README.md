@@ -16,17 +16,49 @@ One exit from this directory is [EpsilonTransport](EpsilonTransport.lean), impor
 
 [LocalFactors/EpsilonTransport](EpsilonTransport.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EpsilonTransport.lean](EpsilonTransport.lean#L5) at line 5
+## Statement of `nrm_add'`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.EpsilonTwistInputs.epsilonConjTransport_holds : ArtinGalois.AutomorphicHeckeAnalysis.EpsilonTwistInputs.EpsilonConjTransport := by
-~~~
+In this directory, [LocalFactors.UnramifiedProduct](UnramifiedProduct.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertRankinSelbergValue.lean](InertRankinSelbergValue.lean#L115) at line 115
+- $( c \thinspace s : \mathbb{C} )$
 
-~~~lean
-theorem localRankinSelbergValueProduct_holds : ArtinGalois.AutomorphicHeckeAnalysis.UnramifiedKirillovNorm.LocalRankinSelbergValueProduct := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{nrm} \thinspace c : x . W \to \mathbb{C} ) \cdot \mathsf{nrm} \thinspace s = \mathsf{nrm} \thinspace ( c + s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nrm_add'
+    (c s : ℂ) :
+    (nrm c : x.W → ℂ) * nrm s = nrm (c + s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedTraces"]
+    m1["UnramifiedProduct"]
+    m2["FamilyFactors"]
+    m3["InverseLFactorPolynomial"]
+    m4["EpsilonUnramifiedFactor"]
+    m5["EpsilonOfSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OperationsPreservation.InducedTraces](../../GaloisRepresentations/OperationsPreservation/InducedTraces.lean) · [LocalFactors.UnramifiedProduct](UnramifiedProduct.lean) · [FactorComparison.FamilyFactors](../FactorComparison/FamilyFactors.lean) · [LocalConstants.InverseLFactorPolynomial](../LocalConstants/InverseLFactorPolynomial.lean) · [FamilyFunctionalEquation.EpsilonUnramifiedFactor](../FamilyFunctionalEquation/EpsilonUnramifiedFactor.lean) · [ConductorOnSupport.EpsilonOfSum](../../AutomorphicForms/ConductorOnSupport/EpsilonOfSum.lean)
 
 ## Files here
 
@@ -73,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [LocalFactors/UnramifiedProduct](UnramifiedProduct.lean) → [ConductorBounds/ConductorAdditivity](../../GaloisRepresentations/ConductorBounds/ConductorAdditivity.lean) |
 | ConjugateDual | 1 | [LocalFactors/IsomorphismInvariance](IsomorphismInvariance.lean) → [ConjugateDual/WeilDeligneDeterminant](../ConjugateDual/WeilDeligneDeterminant.lean) |
 | EpsilonFactors | 1 | [LocalFactors/ParameterExistence](ParameterExistence.lean) → [EpsilonFactors/ContinuityAllPlaces](../EpsilonFactors/ContinuityAllPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [PowerQuotients](PowerQuotients.lean), imported 
 
 [Quotient/PowerQuotients](PowerQuotients.lean) → [Nagata/SmallVolume](../../Multipliers/Nagata/SmallVolume.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerQuotients.lean](PowerQuotients.lean#L78) at line 78
+## Statement of `quotientConst_pos`
 
-~~~lean
-theorem NormLe.cls_le_quotient (x : 𝓕.NormLe N b) (m : 𝓕.Over M) (q : 𝓕.Rational Q) (s : 0 < σ)
-~~~
+In this directory, [Quotient.PowerQuotients](PowerQuotients.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [TaylorFormula.lean](TaylorFormula.lean#L66) at line 66
+The conclusion is
 
-~~~lean
-theorem le_of_cuts {f : ℕ → ℝ} (bound : ∀ (r : ℕ) Λ, 0 ≤ Λ → 𝓕.hullIn (X * V ^ r) κ Λ < D * 4 ^ r)
-~~~
+$$
+0 \lt \mathsf{quotientConst}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quotientConst_pos :
+    0 < quotientConst
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorFormula"]
+    m1["PowerQuotients"]
+    m2["Main"]
+    m3["FrameIndependence"]
+    m4["SmallVolume"]
+    m5["Quotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Quotient.TaylorFormula](TaylorFormula.lean) · [Quotient.PowerQuotients](PowerQuotients.lean) · [Norm.Main](../Norm/Main.lean) · [GeneralSubspaces.FrameIndependence](../GeneralSubspaces/FrameIndependence.lean) · [Nagata.SmallVolume](../../Multipliers/Nagata/SmallVolume.lean) · [Ideals.Quotients](../../HybridCorrelationCriterion/Tower/Ideals/Quotients.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Perturbation | 1 | [Quotient/PowerQuotients](PowerQuotients.lean) → [Perturbation/Main](../Perturbation/Main.lean) |
 | RiemannRoch | 1 | [Quotient/PowerQuotients](PowerQuotients.lean) → [RiemannRoch/ErrorRate](../RiemannRoch/ErrorRate.lean) |
 | SteinbergRankThree | 1 | [Quotient/TaylorFormula](TaylorFormula.lean) → [FullSystems/ExactCuts](../../../SteinbergRankThree/Descent/RationalApproximation/FullSystems/ExactCuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

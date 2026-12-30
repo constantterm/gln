@@ -16,17 +16,52 @@ One exit from this directory is [Diagonal](Diagonal.lean), imported by [AbelianV
 
 [Torsion/Diagonal](Diagonal.lean) → [UniformBounds/Main](../Main.lean) → [TeichmullerForms/Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Diagonal.lean](Diagonal.lean#L96) at line 96
+## Statement of `reduceMod_mul_square`
 
-~~~lean
-theorem AbelianUniformBounds.P.tor : AbelianUniformBounds.LatticeTorsionBound := by
-~~~
+In this directory, [Torsion.Diagonal](Diagonal.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPoints.lean](FixedPoints.lean#L92) at line 92
+- $( n : \mathbb{N} + )$
 
-~~~lean
-theorem AbelianUniformBounds.P.torsionFixedPointOfPrimeGroup_of_words (hW : AbelianUniformBounds.Words) : AbelianUniformBounds.TorsionFixedPointOfPrimeGroup := by
-~~~
+- $( a \thinspace b : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `ProfiniteIntegerRing`.
+
+The conclusion is
+
+$$
+\mathsf{rd} \thinspace n \thinspace ( a \cdot b ) = \mathsf{rd} \thinspace n \thinspace a \cdot \mathsf{rd} \thinspace n \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduceMod_mul_square
+    (n : ℕ+)
+    (a b : Matrix ι ι ProfiniteIntegerRing) :
+    rd n (a * b) = rd n a * rd n b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeMarkingStatements"]
+    m1["Diagonal"]
+    m2["UniformBounds.Main"]
+    m3["Adjoint"]
+    m4["TeichmullerForms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[UniformBounds.LatticeMarkingStatements](../LatticeMarkingStatements.lean) · [Torsion.Diagonal](Diagonal.lean) · [UniformBounds.Main](../Main.lean) · [Endomorphisms.Adjoint](../Endomorphisms/Adjoint.lean) · [TeichmullerForms.Main](../../../AnabelianGeometry/TeichmullerForms/Main.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 7 | [Torsion/Diagonal](Diagonal.lean) → [UniformBounds/Main](../Main.lean) |
 | Periods | 1 | [Torsion/InvariantPairing](InvariantPairing.lean) → [Periods/Basis](../Periods/Basis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [AdelicKernel](AdelicKernel.lean), imported by [
 
 [Kernels/AdelicKernel](AdelicKernel.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [AdelicKernel.lean](AdelicKernel.lean#L11) at line 11
+## Statement of `main`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ArchimedeanModels.LevelKernelWithSmallSupportExists := fun b k _ _ m M U hU => by
-~~~
+In this directory, [Kernels.AdjointKernel](AdjointKernel.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [AdjointKernel.lean](AdjointKernel.lean#L9) at line 9
+Here $\mathbf{N1}$ denotes `GroupIntegralInversionInvariant`, $\mathbf{N2}$ denotes `AdjointKernelIntegrable`.
 
-~~~lean
-theorem main : GroupIntegralInversionInvariant → AdjointKernelIntegrable := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    GroupIntegralInversionInvariant → AdjointKernelIntegrable
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelsOnClasses"]
+    m1["AdjointKernel"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ArchimedeanModels.KernelsOnClasses](../../../../ArchimedeanModels/KernelsOnClasses.lean) · [Kernels.AdjointKernel](AdjointKernel.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 6 | [Kernels/AdelicKernel](AdelicKernel.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ReductionBasis/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `LtL_red_zero`
 
-~~~lean
-theorem weightedOrthonormalBasis_of_noDefect (hND : PadicSections.G.LocalCurveModels.NoDefect₂) : PadicSections.G.LocalCurveModels.X.WeightedOrthonormalBasis := by
-~~~
+In this directory, [ReductionBasis.WeightedLifts](WeightedLifts.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Denominators.lean](Denominators.lean#L36) at line 36
+- $\lbrace i : \mathsf{Fin} \thinspace M . n \rbrace$
 
-~~~lean
-theorem red_combination_of_unit_denominator (i : Fin M.n) {ι : Type} [Fintype ι] (w : ι → F) (hw : ∀ p, w p ∈ M.V i)
-~~~
+- $\lbrace x : F \rbrace$
+
+- $( \mathsf{hx} : ( M . V \thinspace i ) . \mathsf{valuation} \thinspace x \lt 1 )$
+
+The conclusion is
+
+$$
+x \in M . V \thinspace i \land M . \mathsf{red} \thinspace i \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem LtL_red_zero
+    {i : Fin M.n}
+    {x : F}
+    (hx : (M.V i).valuation x < 1) :
+    x ∈ M.V i ∧ M.red i x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalInequality"]
+    m1["WeightedLifts"]
+    m2["MinpolyCoefficients"]
+    m3["Denominators"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Defectless.FundamentalInequality](../../Valuations/Defectless/FundamentalInequality.lean) · [ReductionBasis.WeightedLifts](WeightedLifts.lean) · [GaussProlongation.MinpolyCoefficients](../../Valuations/GaussProlongation/MinpolyCoefficients.lean) · [ReductionBasis.Denominators](Denominators.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ReductionBasis/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
 | GenusOfReduction | 1 | [ReductionBasis/Main](Main.lean) → [GenusOfReduction/ReducedFunctions](../GenusOfReduction/ReducedFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

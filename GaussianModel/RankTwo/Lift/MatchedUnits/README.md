@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Lift/TwistedBloc
 
 [MatchedUnits/Main](Main.lean) → [TwistedBlock/Main](../TwistedBlock/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `source_le`
 
-~~~lean
-theorem Kit.hasMatched : 𝒦.HasMatched := by
-~~~
+In this directory, [MatchedUnits.GaussPointSolutions](GaussPointSolutions.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EquationUnit.lean](EquationUnit.lean#L196) at line 196
+- $( n : N . \mathsf{Valid} )$
 
-~~~lean
-theorem divisor : 𝒦.Divisor ν.Θ e (u.amb * G.Q) (u.S ∪ G.Q.sites ∪ u.T) u.g :=
-~~~
+- $( d : \mathsf{Disjoint} \thinspace N . \mathsf{sites} \thinspace Q . \mathsf{sites} )$
+
+The conclusion is
+
+$$
+( N \cdot Q ) . \mathsf{source} \le ( N \cdot V ) . \mathsf{source}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem source_le
+    (n : N.Valid)
+    (d : Disjoint N.sites Q.sites) :
+    (N * Q).source ≤ (N * V).source
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameGeneration"]
+    m1["GaussPointSolutions"]
+    m2["MatrixSolutions"]
+    m3["TwistedBlockConstruction"]
+    m4["EquationUnit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[MatchedUnits.FrameGeneration](FrameGeneration.lean) · [MatchedUnits.GaussPointSolutions](GaussPointSolutions.lean) · [Basic.MatrixSolutions](../Basic/MatrixSolutions.lean) · [Lift.TwistedBlockConstruction](../TwistedBlockConstruction.lean) · [MatchedUnits.EquationUnit](EquationUnit.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TwistedBlock | 3 | [MatchedUnits/Main](Main.lean) → [TwistedBlock/Main](../TwistedBlock/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

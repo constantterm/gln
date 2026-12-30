@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Galois
 
 [GreenbergWiles/Statement](Statement.lean) → [PolarisedDeformations/Defs](../../GaloisRepresentations/PolarisedDeformations/Defs.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L32) at line 32
+## Statement of `cosetRep_eq_or_eq_mul`
 
-~~~lean
-structure Setup (l : ℕ) (F : Fld) (k M M' : Type) [Field k] [AddCommGroup M] [Module k M]
-~~~
+In this directory, [GreenbergWiles.Main](Main.lean#L298) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L1157) at line 1157
+- $( \gamma : \Gamma )$
 
-~~~lean
-theorem obstruction_bound_odd : LiftingObstructions := ob algOb' build' formAll objEx existsBoundaryModule_holds₂ equivariantHomEqDualInvariants_holds greenberg_wiles_inequality
-~~~
+The conclusion is
+
+$$
+\mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma \lor \mathsf{uu} \thinspace \gamma_{0} \thinspace \gamma = \gamma_{0} \cdot \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cosetRep_eq_or_eq_mul
+    (γ : Γ) :
+    uu γ₀ γ = γ ∨ uu γ₀ γ = γ₀ * γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArithmeticModules"]
+    m1["Main"]
+    m2["ArtinImages"]
+    m3["CoinducedModule"]
+    m4["CMField"]
+    m5["FromGaloisCohomology"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GreenbergWiles.ArithmeticModules](ArithmeticModules.lean) · [GreenbergWiles.Main](Main.lean) · [GreenbergWiles.ArtinImages](ArtinImages.lean) · [GreenbergWiles.CoinducedModule](CoinducedModule.lean) · [GreenbergWiles.CMField](CMField.lean) · [Patching.FromGaloisCohomology](../../GaloisRepresentations/Patching/FromGaloisCohomology.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [GreenbergWiles/Main](Main.lean) → [Patching/FromGaloisCohomology](../../GaloisRepresentations/Patching/FromGaloisCohomology.lean) |
 | ArtinConjecture | 1 | [GreenbergWiles/UnramifiedPlaces](UnramifiedPlaces.lean) → [Stages/LocalSymbol](../../../../ArtinConjecture/AllFields/Complexes/OrdinaryChains/Stages/LocalSymbol.lean) |
 | Statements | 1 | [GreenbergWiles/ArithmeticModules](ArithmeticModules.lean) → [FontaineMazur/Main](../../Statements/FontaineMazur/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

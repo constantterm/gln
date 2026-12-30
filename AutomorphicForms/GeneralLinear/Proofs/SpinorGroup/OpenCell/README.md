@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [OpenCell/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `pair_of_card`
 
-~~~lean
-theorem main : St_rel → AllLeviEmbeddingProperties → AllWeylElementProperties → St_nn → AllParabolicSubgroupProperties → St_cell := by
-~~~
+In this directory, [OpenCell.RowVanishing](RowVanishing.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowVanishing.lean](RowVanishing.lean#L72) at line 72
+- $( C : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
 
-~~~lean
-theorem key (hrel : GeneralLinearForms.SpinorGroup.Rel K n) (g : SpinorGL K n) (hg : g ∈ SpinorNormaliser K n d)
-~~~
+- $( h : C . \mathsf{card} = 2 )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b , a \lt b \land C = \lbrace a , b \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_of_card
+    (C : Finset (Fin n))
+    (h : C.card = 2) :
+    ∃ a b, a < b ∧ C = {a, b}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortRoots"]
+    m1["RowVanishing"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OpenCell.ShortRoots](ShortRoots.lean) · [OpenCell.RowVanishing](RowVanishing.lean) · [OpenCell.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [OpenCell/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

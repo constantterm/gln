@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [Fontai
 
 [FarGround/Existence](Existence.lean) → [Zeros/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L100) at line 100
+## Statement of `exists_bound`
 
-~~~lean
-theorem exists_curves (h : G.HasCurve V Q) (ι : Type) [Countable ι] :
-~~~
+In this directory, [FarGround.Basic](Basic.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $( h : \mathsf{IsTest} \thinspace D )$
 
-~~~lean
-structure IsSlight (D : Pt K → ℝ) : Prop extends IsTestDivisor D where
-~~~
+The conclusion is
+
+$$
+\exists C , \forall x , 0 \lt D \thinspace x \to x . \mathsf{freq} \le C \land \forall t \in \mathsf{Icc} \thinspace ( 0 : \mathbb{R} ) \thinspace 1 , - ( t \cdot Q \thinspace D \thinspace x ) \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (h : IsTest D) :
+    ∃ C, ∀ x, 0 < D x → x.freq ≤ C ∧ ∀ t ∈ Icc (0 : ℝ) 1, -(t * Q D x) ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Approximation"]
+    m3["Chart"]
+    m4["Values"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FarGround.Defs](Defs.lean) · [FarGround.Basic](Basic.lean) · [Divisor.Approximation](../../Cover/Divisor/Approximation.lean) · [Lattice.Chart](../../Ground/Lattice/Chart.lean) · [FarGround.Values](Values.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Koszul | 1 | [FarGround/Defs](Defs.lean) → [Koszul/Sections](../Koszul/Sections.lean) |
 | Main.lean | 1 | [FarGround/Existence](Existence.lean) → [Zeros/Main](../Main.lean) |
 | PowersOfCurve | 1 | [FarGround/Defs](Defs.lean) → [PowersOfCurve/Slabs](../PowersOfCurve/Slabs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

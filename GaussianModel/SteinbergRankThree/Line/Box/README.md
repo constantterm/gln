@@ -16,17 +16,46 @@ One exit from this directory is [Defs](Defs.lean), imported by [Line/Theta/Exact
 
 [Box/Defs](Defs.lean) → [Theta/ExactValues](../Theta/ExactValues.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L9) at line 9
+## Statement of `exists_cube`
 
-~~~lean
-class Boxes : Prop where
-~~~
+In a related module on the import path, [Boxes.Defs](../../../MaassForms/TwoLegs/Boxes/Defs.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [FlowCode.lean](FlowCode.lean#L52) at line 52
+The conclusion is
 
-~~~lean
-theorem isCode_value (h : Factors D fun 𝔭 => 𝓦.div (some 𝔭)) (z : X 0 = ⊤) (o : ∀ b, On u.sitesᶜ (X b)) :
-~~~
+$$
+\exists r , \forall z , P . \mathsf{mark} \thinspace z \ne \top \to z \in \mathsf{Ideles} . \mathsf{cube} \thinspace F \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cube :
+    ∃ r, ∀ z, P.mark z ≠ ⊤ → z ∈ Ideles.cube F r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Boxes.Defs"]
+    m1["Box.Defs"]
+    m2["ArtinMap"]
+    m3["Congruence"]
+    m4["FlowCode"]
+    m5["ExactValues"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Boxes.Defs](../../../MaassForms/TwoLegs/Boxes/Defs.lean) · [Box.Defs](Defs.lean) · [WeilGroup.ArtinMap](../../Shimura/WeilGroup/ArtinMap.lean) · [Box.Congruence](Congruence.lean) · [Box.FlowCode](FlowCode.lean) · [Theta.ExactValues](../Theta/ExactValues.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Legs | 1 | [Box/Defs](Defs.lean) → [Legs/Defs](../Legs/Defs.lean) |
 | SmallSubfields | 1 | [Box/Main](Main.lean) → [SmallSubfields/FaithfulFields](../SmallSubfields/FaithfulFields.lean) |
 | Theta | 1 | [Box/Defs](Defs.lean) → [Theta/ExactValues](../Theta/ExactValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

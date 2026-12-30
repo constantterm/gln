@@ -16,17 +16,56 @@ One exit from this directory is [ClassicalWeightFiniteness](ClassicalWeightFinit
 
 [GenericRoots/ClassicalWeightFiniteness](ClassicalWeightFiniteness.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassicalWeightFiniteness.lean](ClassicalWeightFiniteness.lean#L308) at line 308
+## Statement of `pos_min`
 
-~~~lean
-theorem readyExOf_holds : ChangeOfWeight.T.ReadyExOf := readyEx_of
-~~~
+In this directory, [GenericRoots.RootPerturbation](RootPerturbation.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistanceFromPowers.lean](DistanceFromPowers.lean#L397) at line 397
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem glue : ChangeOfWeight.WeightDescent₂.T.NeedGGlue := by
-~~~
+- $[ \mathsf{Finite} \thinspace \iota ]$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall i , 0 \lt f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \varepsilon \gt ( 0 : \mathbb{R} ) , \forall i , \varepsilon \le f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pos_min
+    {ι : Type}
+    [Finite ι]
+    (f : ι → ℝ)
+    (hf : ∀ i, 0 < f i) :
+    ∃ ε > (0 : ℝ), ∀ i, ε ≤ f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingNearDiagonal"]
+    m1["RootPerturbation"]
+    m2["WeightStatements"]
+    m3["Main"]
+    m4["ParahoricLifting"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.NonvanishingNearDiagonal](../../GaloisRepresentations/GaloisPoints/NonvanishingNearDiagonal.lean) · [GenericRoots.RootPerturbation](RootPerturbation.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) · [Reciprocity.Main](../../Assembly/Reciprocity/Main.lean) · [Reciprocity.ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean)
 
 ## Files here
 
@@ -60,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 7 | [GenericRoots/ClassicalWeightFiniteness](ClassicalWeightFiniteness.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | HeckeAlgebras | 1 | [GenericRoots/ClassicalWeightFiniteness](ClassicalWeightFiniteness.lean) → [ParahoricLevel/BaseStatements](../../HeckeAlgebras/ParahoricLevel/BaseStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

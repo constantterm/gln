@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Main/Layers/Asse
 
 [VirtualSums/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `ind_ind`
 
-~~~lean
-theorem ArtinGalois.EN.virtualSumReduction_holds : ArtinGalois.EN.VirtualSumReduction := by
-~~~
+In this directory, [VirtualSums.InductionTransitivity](InductionTransitivity.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PositiveSign.lean](PositiveSign.lean#L122) at line 122
+- $( b : \mathsf{Dat} \thinspace M )$
 
-~~~lean
-theorem ArtinGalois.LocalConstantInductionReductions.cuspidalAEReduction_holds : ArtinGalois.LocalConstantInductionReductions.CuspidalAEReduction := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace F \thinspace ( \mathsf{ind} \thinspace K \thinspace b ) = \mathsf{ind} \thinspace F \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_ind
+    (b : Dat M) :
+    ind F (ind K b) = ind F b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakTransfers"]
+    m1["InductionTransitivity"]
+    m2["Propositions"]
+    m3["MonomialRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SatakeData.WeakTransfers](../../HeckeAlgebras/SatakeData/WeakTransfers.lean) · [VirtualSums.InductionTransitivity](InductionTransitivity.lean) · [LocalConstants.Propositions](../../Statements/LocalConstants/Propositions.lean) · [VirtualSums.MonomialRepresentations](MonomialRepresentations.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [VirtualSums/Main](Main.lean) → [InductionBaseChange/Main](../../Assembly/InductionBaseChange/Main.lean) |
 | SolubleLayers | 2 | [VirtualSums/Main](Main.lean) → [Layers/Assembly](../../../SolubleLayers/Main/Layers/Assembly.lean) |
 | GaloisRepresentations | 1 | [VirtualSums/MonomialRepresentations](MonomialRepresentations.lean) → [ArtinMonomial/FamilyData](../../GaloisRepresentations/ArtinMonomial/FamilyData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

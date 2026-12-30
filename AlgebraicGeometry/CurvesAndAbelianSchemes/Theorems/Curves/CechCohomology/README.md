@@ -16,17 +16,57 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Cu
 
 [CechCohomology/RiemannRoch](RiemannRoch.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L303) at line 303
+## Statement of `germLinear_apply`
 
-~~~lean
-theorem cechRiemannRoch_of_genusReached {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
-~~~
+In this directory, [CechCohomology.StructureSheafComparison](StructureSheafComparison.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StructureSheafComparison.lean](StructureSheafComparison.lean#L261) at line 261
+- $( U : C . \mathsf{Opens} )$
 
-~~~lean
-theorem AlgebraicCurve.nonempty_linearEquiv_cechH0_and_cechH1 {K : Type u} [Field K] {C : Scheme.{u}} (𝒱 : C.TwoAffineOpenCover) (c : C ⟶ Spec (CommRingCat.of K))
-~~~
+- $[ \mathsf{Nonempty} \thinspace U ]$
+
+- $( s : \Gamma ( C , U ) )$
+
+Here $\mathbf{N1}$ denotes `germToFunctionField`.
+
+The conclusion is
+
+$$
+\mathsf{germLinear} \thinspace c \thinspace U \thinspace s = ( C . \mathbf{N1} \thinspace U ) . \mathsf{hom} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem germLinear_apply
+    (U : C.Opens)
+    [Nonempty U]
+    (s : Γ(C, U)) :
+    germLinear c U s = (C.germToFunctionField U).hom s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorClassGroup"]
+    m1["StructureSheafComparison"]
+    m2["Repartitions"]
+    m3["OpenCommand"]
+    m4["CechDifferentialRank<br/>AlgebraicallyClosed"]
+    m5["SectionsFromEuler<br/>Characteristic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [CechCohomology.StructureSheafComparison](StructureSheafComparison.lean) · [AlgebraicCurve.Repartitions](../../../Definitions/AlgebraicCurve/Repartitions.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [TwoAffineOpenCover.CechDifferentialRankAlgebraicallyClosed](../../Schemes/TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed.lean) · [InvertibleSheaf.SectionsFromEulerCharacteristic](../InvertibleSheaf/SectionsFromEulerCharacteristic.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RelativePicard | 5 | [CechCohomology/DivisorSheafComparison](DivisorSheafComparison.lean) → [RelativePicard/ChartVanishingH1](../RelativePicard/ChartVanishingH1.lean) |
 | InvertibleSheaf | 3 | [CechCohomology/InvertibleSheafComparison](InvertibleSheafComparison.lean) → [InvertibleSheaf/SectionsFromEulerCharacteristic](../InvertibleSheaf/SectionsFromEulerCharacteristic.lean) |
 | Schemes | 2 | [CechCohomology/RiemannRoch](RiemannRoch.lean) → [TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed](../../Schemes/TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

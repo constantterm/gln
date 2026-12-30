@@ -16,17 +16,47 @@ One exit from this directory is [TiltAlgebraicallyClosed](TiltAlgebraicallyClose
 
 [MonoidRing/TiltAlgebraicallyClosed](TiltAlgebraicallyClosed.lean) → [FarguesFontaine/Untilt](../Untilt.lean) → … 25 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TiltAlgebraicallyClosed.lean](TiltAlgebraicallyClosed.lean#L95) at line 95
+## Statement of `HasTermwiseBound.nice`
 
-~~~lean
-theorem closed [CompleteSpace T] [IsAlgClosed Ω] : IsAlgClosed T := by
-~~~
+In this directory, [MonoidRing.GaussSeminormsDigitSums](GaussSeminormsDigitSums.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PeriodRing.lean](PeriodRing.lean#L105) at line 105
+- $( h : \mathbf{N1} \thinspace U \thinspace \rho \thinspace x \thinspace a )$
 
-~~~lean
-theorem exists_per (r : O K →+* T) : ∃ P : Per U r, ∀ (Ω : Type) [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] (σ : K →+* Ω) (m : T →* Ω) (t : ℝ),
-~~~
+Here $\mathbf{N1}$ denotes `HasTermwiseBound`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace a \land \forall t , 0 \le a \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem HasTermwiseBound.nice
+    (h : HasTermwiseBound U ρ x a) :
+    Continuous a ∧ ∀ t, 0 ≤ a t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["GaussSeminormsDigitSums"]
+    m2["MemLp"]
+    m3["PeriodRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MonoidRing.Digits](Digits.lean) · [MonoidRing.GaussSeminormsDigitSums](GaussSeminormsDigitSums.lean) · [Compatibility.MemLp](../../../../../../ForMathlib/Compatibility/MemLp.lean) · [MonoidRing.PeriodRing](PeriodRing.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodRing.lean | 1 | [MonoidRing/PeriodRing](PeriodRing.lean) → [FarguesFontaine/PeriodRing](../PeriodRing.lean) |
 | Untilt.lean | 1 | [MonoidRing/TiltAlgebraicallyClosed](TiltAlgebraicallyClosed.lean) → [FarguesFontaine/Untilt](../Untilt.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

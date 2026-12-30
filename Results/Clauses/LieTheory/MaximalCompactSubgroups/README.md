@@ -16,17 +16,47 @@ One exit from this directory is [ZariskiClosure](ZariskiClosure.lean), imported 
 
 [MaximalCompactSubgroups/ZariskiClosure](ZariskiClosure.lean) → [LawsOfLifts/Degrees](../../../AllFields/LawsOfLifts/Degrees.lean) → [LawsOfLifts/Main](../../../AllFields/LawsOfLifts/Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [ZariskiClosure.lean](ZariskiClosure.lean#L196) at line 196
+## Statement of `mem_conj`
 
-~~~lean
-theorem zariskiClosureProperties_holds : St_Zar where
-~~~
+In this directory, [MaximalCompactSubgroups.DiagonalBlocks](DiagonalBlocks.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L21) at line 21
+- $\lbrace K : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace n \thinspace \mathbb{C} ) \rbrace$
 
-~~~lean
-theorem zariskiClosure_subset_of_subset {D E : Set (GL n ℂ)} (h : D ⊆ zariskiClosureGL E) : zariskiClosureGL D ⊆ zariskiClosureGL E := fun _ hg f hf => hg f fun _ hx => h hx f hf
-~~~
+The conclusion is
+
+$$
+h \in \mathsf{conj} \thinspace g \thinspace K \leftrightarrow \exists k \in K , g \cdot k \cdot g^{-1} = h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conj
+    {K : Subgroup (GL n ℂ)} :
+    h ∈ conj g K ↔ ∃ k ∈ K, g * k * g⁻¹ = h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["DiagonalBlocks"]
+    m2["MixedRepresentations"]
+    m3["AlgebraicSubgroup"]
+    m4["ZariskiClosure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MaximalCompactSubgroups.Defs](Defs.lean) · [MaximalCompactSubgroups.DiagonalBlocks](DiagonalBlocks.lean) · [SatoTateLaw.MixedRepresentations](../../GaloisRepresentations/SatoTateLaw/MixedRepresentations.lean) · [SatoTateGroups.AlgebraicSubgroup](../../GaloisRepresentations/SatoTateGroups/AlgebraicSubgroup.lean) · [MaximalCompactSubgroups.ZariskiClosure](ZariskiClosure.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 29 | [MaximalCompactSubgroups/BurnsideBlocks](BurnsideBlocks.lean) → [Functoriality/AlgebraicSemisimplicity](../../AutomorphicForms/Functoriality/AlgebraicSemisimplicity.lean) |
 | AllFields | 2 | [MaximalCompactSubgroups/ZariskiClosure](ZariskiClosure.lean) → [LawsOfLifts/Degrees](../../../AllFields/LawsOfLifts/Degrees.lean) |
 | EllipticCurves | 1 | [MaximalCompactSubgroups/HaarMean](HaarMean.lean) → [SatoTate/CompactSubgroupsSL2](../../EllipticCurves/SatoTate/CompactSubgroupsSL2.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

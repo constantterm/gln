@@ -16,17 +16,47 @@ One exit from this directory is [ThetaGroup](ThetaGroup.lean), imported by [Abel
 
 [ThetaGroups/ThetaGroup](ThetaGroup.lean) → [RiemannForm/LevelPairingBilinear](../../Theorems/AbelianVarieties/RiemannForm/LevelPairingBilinear.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaGroup.lean](ThetaGroup.lean#L231) at line 231
+## Statement of `pair_neg_right`
 
-~~~lean
-@[simp] theorem pt_levelLift (𝓛 : A.Modules) (n : ℕ) (P : L.AlgPoints hc k)
-~~~
+In this directory, [ThetaGroups.LevelGroup](LevelGroup.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdaptedFrame.lean](AdaptedFrame.lean#L17) at line 17
+- $( k \thinspace h : \mathbf{N1} \thinspace \delta )$
 
-~~~lean
-def IsThetaAdapted (δ : Fin g → ℕ) [∀ i, NeZero (δ i)] (e : Fin (N + 1) ≃ ((i : Fin g) → ZMod (δ i)))
-~~~
+Here $\mathbf{N1}$ denotes `LevelGroupAuxType`.
+
+The conclusion is
+
+$$
+\mathsf{pair} \thinspace \delta \thinspace d \thinspace k \thinspace ( - h ) = - \mathsf{pair} \thinspace \delta \thinspace d \thinspace k \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pair_neg_right
+    (k h : LevelGroupAuxType δ) :
+    pair δ d k (-h) = -pair δ d k h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelGroup"]
+    m1["ReframeExists"]
+    m2["ThetaModuliOfFramed"]
+    m3["IsoOfReframe"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[ThetaGroups.LevelGroup](LevelGroup.lean) · [FramedPolarised.ReframeExists](../../Theorems/AbelianVarieties/FramedPolarised/ReframeExists.lean) · [PolarisedAbelianSchemes.ThetaModuliOfFramed](../../Theorems/ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliOfFramed.lean) · [FramedPolarised.IsoOfReframe](../../Theorems/AbelianVarieties/FramedPolarised/IsoOfReframe.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Theorems | 83 | [ThetaGroups/ThetaGroup](ThetaGroup.lean) → [RiemannForm/LevelPairingBilinear](../../Theorems/AbelianVarieties/RiemannForm/LevelPairingBilinear.lean) |
 | Functoriality | 1 | [ThetaGroups/AdaptedFrame](AdaptedFrame.lean) → [AbelianSchemes/Defs](../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

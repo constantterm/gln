@@ -16,17 +16,55 @@ One exit from this directory is [Part03](Part03.lean), imported by [Curves/Part0
 
 [Section20/Part03](Part03.lean) → [Part06/Part03](../../Part06/Part03.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L8) at line 8
+## Statement of `v2_g`
 
-~~~lean
-theorem cm_holds : CurveMembersStatement := cm_of v1_holds v2_holds v3_holds v4_holds
-~~~
+In this directory, [Section20.Part10](Part10.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L35) at line 35
+- $( N : \mathsf{Subfield} \thinspace ( \mathsf{Qb} \thinspace p ) )$
 
-~~~lean
-theorem exists_logDeriv_sub_inv_lt_one {γ : unitBallValuationSubring₂ p} (m : w ∈ L) (e : w ^ 2 = aeval x (vf p γ.1)) : ∃ u ∈ L, v (D u / u - w⁻¹) < 1 := by
-~~~
+- $( h : \forall i , ( f . \mathsf{coeff} \thinspace i ) . 1 \in N )$
+
+- $( x : F )$
+
+The conclusion is
+
+$$
+\exists g : N [ X ] , \mathsf{aeval} \thinspace x \thinspace f = \mathsf{aeval} \thinspace x \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v2_g
+    (N : Subfield (Qb p))
+    (h : ∀ i, (f.coeff i).1 ∈ N)
+    (x : F) :
+    ∃ g : N[X], aeval x f = aeval x g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Section20.Part02"]
+    m1["Part10"]
+    m2["Part08"]
+    m3["Part09"]
+    m4["Lemmas.Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Section20.Part02](Part02.lean) · [Section20.Part10](Part10.lean) · [Part07.Part08](../../Part07/Part08.lean) · [Section20.Part09](Part09.lean) · [Lemmas.Part02](../../../LemmasTwo/Part26/Lemmas/Part02.lean) · [Part04.Part03](../../Part24/Part04/Part03.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 2 | [Section20/Part03](Part03.lean) → [Lemmas/Part07](../../../LemmasTwo/Part20/Part03/Lemmas/Part07.lean) |
 | Part06 | 2 | [Section20/Part03](Part03.lean) → [Part06/Part03](../../Part06/Part03.lean) |
 | Section01 | 1 | [Section20/Part06](Part06.lean) → [Section01/Part06](../Section01/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

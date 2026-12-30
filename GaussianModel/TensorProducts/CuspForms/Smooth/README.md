@@ -16,17 +16,56 @@ One exit from this directory is [BoundedHeightLattices](BoundedHeightLattices.le
 
 [Smooth/BoundedHeightLattices](BoundedHeightLattices.lean) → [CuspForms/SmoothVector](../SmoothVector.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedHeightLattices.lean](BoundedHeightLattices.lean#L29) at line 29
+## Statement of `exists_open`
 
-~~~lean
-theorem exists_small [NeZero n] : ∃ B ≥ 0, ∀ h : GL (Fin n) 𝔸, ∃ g k γ, IsSmall (Real.exp |position h| * (B * high h)) g ∧ h = Grand.Chain.join g k * ratGL γ := by
-~~~
+In this directory, [Smooth.GermDerivativeBounds](GermDerivativeBounds.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L108) at line 108
+- $\lbrace f : U \to V \rbrace$
 
-~~~lean
-theorem exists_smooth (c : IsForm S α φ) (ne : φ g ≠ 0) :
-~~~
+- $\lbrace x \rbrace$
+
+- $( d : \mathsf{ContDiffAt} \thinspace \mathbb{R} \thinspace \infty \thinspace f \thinspace x )$
+
+- $( k : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists s , \mathsf{IsOpen} \thinspace s \land x \in s \land \mathsf{ContDiffOn} \thinspace \mathbb{R} \thinspace k \thinspace f \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_open
+    {f : U → V}
+    {x}
+    (d : ContDiffAt ℝ ∞ f x)
+    (k : ℕ) :
+    ∃ s, IsOpen s ∧ x ∈ s ∧ ContDiffOn ℝ k f s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Germs"]
+    m1["GermDerivativeBounds"]
+    m2["MildlySmooth"]
+    m3["PoincareSeries"]
+    m4["Convolution"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Smooth.Germs](Germs.lean) · [Smooth.GermDerivativeBounds](GermDerivativeBounds.lean) · [CuspForms.MildlySmooth](../MildlySmooth.lean) · [Cycles.PoincareSeries](../../Cycles/PoincareSeries.lean) · [Smooth.Convolution](Convolution.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SmoothVector.lean | 2 | [Smooth/BoundedHeightLattices](BoundedHeightLattices.lean) → [CuspForms/SmoothVector](../SmoothVector.lean) |
 | MildlySmooth.lean | 1 | [Smooth/GermDerivativeBounds](GermDerivativeBounds.lean) → [CuspForms/MildlySmooth](../MildlySmooth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

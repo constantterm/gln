@@ -16,17 +16,50 @@ One exit from this directory is [HolomorphicIntegral](HolomorphicIntegral.lean),
 
 [EisensteinSeries/HolomorphicIntegral](HolomorphicIntegral.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HolomorphicIntegral.lean](HolomorphicIntegral.lean#L17) at line 17
+## Statement of `dbl_add`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.St_gi → JacquetFunctionals.St_hint → ModerateGrowthAlongRealPlace → GodementJacquet.St_ht → EntireKernelIntegralOfFamily := by
-~~~
+In this directory, [EisensteinSeries.Induction](Induction.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction.lean](Induction.lean#L117) at line 117
+- $( \kappa : \mathsf{Pl} \thinspace k \to \mathbb{C} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → ConverseTheoremPreliminaries.ParameterListTensorRules → CuspFormArchimedeanListsExist → OddCharacterTwistStability → AutomorphicForSumOfParameters → AuxiliaryAut…
-~~~
+- $( a \thinspace b : \mathsf{Sys} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{dbl} \thinspace \kappa \thinspace ( a + b ) = \mathsf{dbl} \thinspace \kappa \thinspace a + \mathsf{dbl} \thinspace \kappa \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dbl_add
+    (κ : Pl k → ℂ)
+    (a b : Sys k) :
+    dbl κ (a + b) = dbl κ a + dbl κ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterSums"]
+    m1["Induction"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ArchimedeanConverse.ParameterSums](../../../ArchimedeanConverse/ParameterSums.lean) · [EisensteinSeries.Induction](Induction.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EisensteinSeries.Main](Main.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -75,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Factorization | 1 | [EisensteinSeries/GaugeLemmas](GaugeLemmas.lean) → [Factorization/Part01](../Factorization/Part01.lean) |
 | GaugeClass | 1 | [EisensteinSeries/TranslationStability](TranslationStability.lean) → [GaugeClass/WhittakerCoefficient](../GaugeClass/WhittakerCoefficient.lean) |
 | TwistedForms | 1 | [EisensteinSeries/DeterminantTwist](DeterminantTwist.lean) → [TwistedForms/NormTwist](../TwistedForms/NormTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

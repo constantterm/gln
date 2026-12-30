@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [TraceLimitMap/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `monoidAlgebra_mapDomain_id`
 
-~~~lean
-theorem existsLimitMapExtension_holds : ExistsLimitMapExtension := by
-~~~
+In this directory, [TraceLimitMap.LevelwiseLimit](LevelwiseLimit.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassicalPoints.lean](ClassicalPoints.lean#L219) at line 219
+- $\lbrace R \thinspace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem lam_at [CanP] (hS : WeightRingProperties) (h0 : UltrapowerFamilyRingProperties) {𝔊 : Loci D c} {φ0 : RamanujanSelberg.G D.K D.N → ℂ} (𝓕 : FamilyThroughAnchor 𝔊 φ0) :
-~~~
+- $[ \mathsf{Semiring} \thinspace R ]$
+
+- $[ \mathsf{Monoid} \thinspace A ]$
+
+- $( x : \mathsf{MonoidAlgebra} \thinspace R \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{MonoidAlgebra} . \mathsf{mapDomain} \thinspace \mathsf{id} \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monoidAlgebra_mapDomain_id
+    {R A : Type}
+    [Semiring R]
+    [Monoid A]
+    (x : MonoidAlgebra R A) :
+    MonoidAlgebra.mapDomain id x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupRingLimits"]
+    m1["LevelwiseLimit"]
+    m2["OpenSubgroups"]
+    m3["TraceStatements"]
+    m4["LimitMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TraceLimitMap.GroupRingLimits](GroupRingLimits.lean) · [TraceLimitMap.LevelwiseLimit](LevelwiseLimit.lean) · [TraceLimitMap.OpenSubgroups](OpenSubgroups.lean) · [GenericTrace.TraceStatements](../GenericTrace/TraceStatements.lean) · [TraceLimitMap.LimitMap](LimitMap.lean)
 
 ## Files here
 
@@ -58,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [TraceLimitMap/Main](Main.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) |
 | SolubleLayers | 1 | [TraceLimitMap/Main](Main.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

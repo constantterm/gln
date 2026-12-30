@@ -16,17 +16,52 @@ One exit from this directory is [IdeleOrders](IdeleOrders.lean), imported by [Pr
 
 [IsobaricUniqueness/IdeleOrders](IdeleOrders.lean) → [IsobaricUniqueness/MaximalExponentMatching](../Proofs/IsobaricUniqueness/MaximalExponentMatching.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdeleOrders.lean](IdeleOrders.lean#L10) at line 10
+## Statement of `normPower_mul_normPower`
 
-~~~lean
-def St_ord : Prop := ∀ (k : Type) [Field k] [NumberField k], ∃ ord : Pl k → (Ad k)ˣ → ℤ,
-~~~
+In a related module on the import path, [EulerProducts.Shift](../Proofs/RankinSelbergIntegrals/EulerProducts/Shift.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IsobaricSums.lean](IsobaricSums.lean#L13) at line 13
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-def IsSum (Θ : CuspFormTheory) (S : Finset (Pl k)) (m : Multiset (ℝ × Sys k)) : Prop := ∀ x ∈ m, Θ.Cusp S x.2 ∧ ∀ v ∈ S, x.2 v = 0
-~~~
+- $( s \thinspace t : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace t \cdot \mathsf{qs} \thinspace v \thinspace s = \mathsf{qs} \thinspace v \thinspace ( s + t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normPower_mul_normPower
+    (v : Pl k)
+    (s t : ℂ) :
+    qs v t * qs v s = qs v (s + t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleOrders"]
+    m1["Shift"]
+    m2["IsobaricSums"]
+    m3["MaximalExponentMatching"]
+    m4["EqualRankLemmas"]
+    m5["ConjugatePlaces"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[IsobaricUniqueness.IdeleOrders](IdeleOrders.lean) · [EulerProducts.Shift](../Proofs/RankinSelbergIntegrals/EulerProducts/Shift.lean) · [IsobaricUniqueness.IsobaricSums](IsobaricSums.lean) · [IsobaricUniqueness.MaximalExponentMatching](../Proofs/IsobaricUniqueness/MaximalExponentMatching.lean) · [TestFunctions.EqualRankLemmas](../Proofs/RankinSelbergIntegrals/TestFunctions/EqualRankLemmas.lean) · [SeparatingHeckeCharacters.ConjugatePlaces](../SeparatingHeckeCharacters/ConjugatePlaces.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InducedSystems | 1 | [IsobaricUniqueness/IdeleOrders](IdeleOrders.lean) → [InducedSystems/Defs](../InducedSystems/Defs.lean) |
 | SatakeSystems | 1 | [IsobaricUniqueness/IdeleOrders](IdeleOrders.lean) → [SatakeSystems/AnalyticProperties](../SatakeSystems/AnalyticProperties.lean) |
 | SeparatingHeckeCharacters | 1 | [IsobaricUniqueness/IdeleOrders](IdeleOrders.lean) → [SeparatingHeckeCharacters/ConjugatePlaces](../SeparatingHeckeCharacters/ConjugatePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

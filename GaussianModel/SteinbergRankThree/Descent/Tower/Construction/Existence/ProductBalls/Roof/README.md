@@ -16,17 +16,55 @@ One exit from this directory is [Rescaling](Rescaling.lean), imported by [Existe
 
 [Roof/Rescaling](Rescaling.lean) → [ProductBalls/Orthogonal](../Orthogonal.lean) → … 15 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [Rescaling.lean](Rescaling.lean#L49) at line 49
+## Statement of `hamming_pow_le₂`
 
-~~~lean
-theorem vol_up₃ (ξ : NS (A.scaled u n)) : ∀ᶠ k in 𝒮, ∀ a b c : ℝ,
-~~~
+In this directory, [Roof.Rescaling](Rescaling.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+$$
+( O : \mathsf{Origins}_{3} \thinspace A )
+$$
 
-~~~lean
-theorem Small.exists_isRoof (h : O.Small B) (ne : s.Nonempty) (pos : ∀ i, 0 < u i) (top : Tendsto u (hyperfilter ℕ) atTop) (p : 0 < l)
-~~~
+- $( s : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace n ) )$
+
+- $( B \thinspace m \thinspace k )$
+
+The conclusion is
+
+$$
+O . \mathsf{ham} \thinspace s \thinspace B \thinspace m^{k} \le O . \mathsf{ham} \thinspace s \thinspace B \thinspace ( m \cdot k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hamming_pow_le₂
+    (O : Origins₃ A)
+    (s : Finset (Fin n))
+    (B m k) :
+    O.ham s B m ^ k ≤ O.ham s B (m * k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassLimit"]
+    m1["Rescaling"]
+    m2["BallRescaling"]
+    m3["Main"]
+    m4["Orthogonal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProductBalls.ClassLimit](../ClassLimit.lean) · [Roof.Rescaling](Rescaling.lean) · [Roof.BallRescaling](../../../../../../../RankTwo/HybridCorrelationCriterion/Tower/Balls/Roof/BallRescaling.lean) · [Roof.Main](Main.lean) · [ProductBalls.Orthogonal](../Orthogonal.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NagataThicknessOne.lean | 1 | [Roof/Main](Main.lean) → [ProductBalls/NagataThicknessOne](../NagataThicknessOne.lean) |
 | Orthogonal.lean | 1 | [Roof/Rescaling](Rescaling.lean) → [ProductBalls/Orthogonal](../Orthogonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

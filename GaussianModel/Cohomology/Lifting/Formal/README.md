@@ -16,17 +16,49 @@ One exit from this directory is [Flat](Flat.lean), imported by [Lifting/Sections
 
 [Formal/Flat](Flat.lean) → [Sections/ConstantFamily](../Sections/ConstantFamily.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Flat.lean](Flat.lean#L144) at line 144
+## Statement of `chi_self`
 
-~~~lean
-theorem chi_self (j a) : chi (twist a (c.pres j).rep.cl) = ν j (twist a 1) := eq_of_ray (g := X.pol) (h := X.pol) _ _ <| by
-~~~
+In this directory, [Formal.Flat](Flat.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Exact.lean](Exact.lean#L132) at line 132
+- $( j \thinspace a )$
 
-~~~lean
-theorem exists_norm_le_of_frees (X : Variety k) [X.Projective] (n : ℕ → ℕ) (g : ℕ → X.G) : ∃ C : ℝ, ∀ (R : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] (G : ℕ → X.Rep R),
-~~~
+The conclusion is
+
+$$
+\mathsf{chi} \thinspace ( \mathsf{twist} \thinspace a \thinspace ( c . \mathsf{pres} \thinspace j ) . \mathsf{rep} . \mathsf{cl} ) = \nu \thinspace j \thinspace ( \mathsf{twist} \thinspace a \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_self
+    (j a) :
+    chi (twist a (c.pres j).rep.cl) = ν j (twist a 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cokernel"]
+    m1["Flat"]
+    m2["Exact"]
+    m3["Product.Main"]
+    m4["Formal.Main"]
+    m5["ConstantFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Formal.Cokernel](Cokernel.lean) · [Formal.Flat](Flat.lean) · [Formal.Exact](Exact.lean) · [Product.Main](../../Classes/Product/Main.lean) · [Formal.Main](Main.lean) · [Sections.ConstantFamily](../Sections/ConstantFamily.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericExactness.lean | 1 | [Formal/Exact](Exact.lean) → [Lifting/GenericExactness](../GenericExactness.lean) |
 | Sections | 1 | [Formal/Flat](Flat.lean) → [Sections/ConstantFamily](../Sections/ConstantFamily.lean) |
 | SingleLift.lean | 1 | [Formal/Main](Main.lean) → [Lifting/SingleLift](../SingleLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

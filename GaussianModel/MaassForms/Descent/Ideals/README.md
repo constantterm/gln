@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [MaassForms/Desce
 
 [Ideals/Main](Main.lean) → [Descent/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L140) at line 140
+## Statement of `exists_le_dist`
 
-~~~lean
-theorem setIntegral_profile (e : G ≃ₜ* G) {t : ℝ} (p : 0 < t) (ψ : Profile G) (s : Set G) :
-~~~
+In this directory, [Ideals.PlaceDetermination](PlaceDetermination.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactParts.lean](CompactParts.lean#L80) at line 80
+- $( n : \neg v . \mathsf{const} \thinspace X )$
 
-~~~lean
-theorem setIntegral_above (ψ : Profile G) (c : IsCompact K) : ∫ p in V.above K, V.ord ψ p = ∫ g in V.e ⁻¹' (V.pt ⁻¹' (V.pt '' K)), ψ g := by
-~~~
+The conclusion is
+
+$$
+\exists c \gt 0 , \forall Y , \mathsf{Neutral} \thinspace Y \to c \le \mathsf{dist} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_dist
+    (n : ¬v.const X) :
+    ∃ c > 0, ∀ Y, Neutral Y → c ≤ dist X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderComparison"]
+    m1["PlaceDetermination"]
+    m2["Points"]
+    m3["CompactSets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideals.OrderComparison](OrderComparison.lean) · [Ideals.PlaceDetermination](PlaceDetermination.lean) · [Ideals.Points](Points.lean) · [Ideals.CompactSets](CompactSets.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Ideals/Main](Main.lean) → [Descent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

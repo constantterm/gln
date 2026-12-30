@@ -16,17 +16,49 @@ One exit from this directory is [Divisor](Divisor.lean), imported by [Varieties/
 
 [MarkedSpace/Divisor](Divisor.lean) → [Tate/DefectContinuity](../Tate/DefectContinuity.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Divisor.lean](Divisor.lean#L151) at line 151
+## Statement of `proj_eq`
 
-~~~lean
-theorem eq_zero_of_monomial {E f} (h : f * S.monomial u E = 0) : f = 0 := by
-~~~
+In this directory, [MarkedSpace.Pairing](Pairing.lean#L133) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisionBySection.lean](DivisionBySection.lean#L129) at line 129
+- $( a \thinspace b : F )$
 
-~~~lean
-theorem Blocks.Divides.sol_shift {S : Blocks} {R α : Type} [OpField R] [Algebra Qbar R] [Fintype α] {b} (d : S.Divides b) (W : Problem S R α) (a : ℕ)
-~~~
+The conclusion is
+
+$$
+\exists c \thinspace d , \mathsf{proj} \thinspace a \thinspace b = 1 - a \cdot c - b \cdot d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_eq
+    (a b : F) :
+    ∃ c d, proj a b = 1 - a * c - b * d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Pairing"]
+    m2["Rank.Ultraproduct"]
+    m3["Field.Ultraproduct"]
+    m4["SumOfCopies"]
+    m5["HallMarriage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[MarkedSpace.Basic](Basic.lean) · [MarkedSpace.Pairing](Pairing.lean) · [Rank.Ultraproduct](../../Cohomology/Rank/Ultraproduct.lean) · [Field.Ultraproduct](../../Cohomology/Field/Ultraproduct.lean) · [MarkedSpace.SumOfCopies](SumOfCopies.lean) · [MarkedSpace.HallMarriage](HallMarriage.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heart | 3 | [MarkedSpace/Basic](Basic.lean) → [StabilityCondition/EqualRanks](../Heart/StabilityCondition/EqualRanks.lean) |
 | Relation | 3 | [MarkedSpace/DivisionBySection](DivisionBySection.lean) → [Relation/Defs](../Relation/Defs.lean) |
 | CycleClasses | 2 | [MarkedSpace/RationalSections](RationalSections.lean) → [CycleClasses/BaseChange](../CycleClasses/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

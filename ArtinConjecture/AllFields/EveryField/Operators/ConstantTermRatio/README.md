@@ -16,17 +16,47 @@ One exit from this directory is [GeneralSite](GeneralSite.lean), imported by [Ev
 
 [ConstantTermRatio/GeneralSite](GeneralSite.lean) → [Operators/MeasureConstantTerm](../MeasureConstantTerm.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GeneralSite.lean](GeneralSite.lean#L22) at line 22
+## Statement of `tM_triv_eq_tv`
 
-~~~lean
-theorem exists_kappa [Algebra (Witt p) Λ] [Agree p Λ] {k : Type} [Field k] [NumberField k] (Q : ArtinSoluble.L.Op.Quad p k 𝔈) : ∃ κ, IsKappa F s a b S Λ κ := by
-~~~
+In this directory, [ConstantTermRatio.ClassicalVectors](ClassicalVectors.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmoothSetDistribution.lean](SmoothSetDistribution.lean#L74) at line 74
+- $( u \thinspace v )$
 
-~~~lean
-theorem exists_dist (sm : ∀ d : T, ∀ᶠ z in 𝓝 (1 : Z), z • d = d)
-~~~
+The conclusion is
+
+$$
+F . \mathsf{tM} \thinspace s \thinspace ( \mathsf{triv} \thinspace N ) \thinspace \chi \thinspace \Phi \thinspace u \thinspace v = \mathsf{tv} \thinspace F \thinspace s \thinspace \chi \thinspace \Phi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tM_triv_eq_tv
+    (u v) :
+    F.tM s (triv N) χ Φ u v = tv F s χ Φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["ClassicalVectors"]
+    m2["WittCoefficients"]
+    m3["Transposition"]
+    m4["FarValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantTermRatio.Defs](Defs.lean) · [ConstantTermRatio.ClassicalVectors](ClassicalVectors.lean) · [LocalMeasure.WittCoefficients](../LocalMeasure/WittCoefficients.lean) · [LocalMeasure.Transposition](../LocalMeasure/Transposition.lean) · [ConstantTermRatio.FarValues](FarValues.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InvariantMeasures | 4 | [ConstantTermRatio/SmoothSetDistribution](SmoothSetDistribution.lean) → [InvariantMeasures/FarValues](../InvariantMeasures/FarValues.lean) |
 | MeasureConstantTerm.lean | 1 | [ConstantTermRatio/GeneralSite](GeneralSite.lean) → [Operators/MeasureConstantTerm](../MeasureConstantTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

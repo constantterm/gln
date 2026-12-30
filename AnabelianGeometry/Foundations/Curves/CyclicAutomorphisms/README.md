@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [CyclicAutomorphisms/Main](Main.lean) → [CurveModels/Part09](../../Assembly/CurveModels/Part09.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `keep_c`
 
-~~~lean
-theorem MC_of (hMP : ArtinSchreierPicard.CyclotomicMinimalPolynomial) : SourceDataMember := by
-~~~
+In this directory, [CyclicAutomorphisms.FiniteOrder](FiniteOrder.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantCoordinate.lean](InvariantCoordinate.lean#L14) at line 14
+$$
+( s : \mathbf{N1}_{3} \thinspace \Omega \thinspace F )
+$$
 
-~~~lean
-theorem exists_transcendental_fixed {k₀ : FinitePadicSubfield l} {j : Ω →+* ℂ_[l]} {τ : Au l → ConstantPreservingAut₃ Ω F} (hAc : Ac j k₀ τ) {y ξ : Ω} {z w : F} {ζ : ConstantPreservingAut₃ Ω F}
-~~~
+- $( c : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ConstantPreservingAut`.
+
+The conclusion is
+
+$$
+\exists c^{\prime} , s . \sigma \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c ) = \mathsf{algebraMap} \thinspace \Omega \thinspace F \thinspace c^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem keep_c
+    (s : ConstantPreservingAut₃ Ω F)
+    (c : Ω) :
+    ∃ c', s.σ (algebraMap Ω F c) = algebraMap Ω F c'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extensionality"]
+    m1["FiniteOrder"]
+    m2["DihedralRelations"]
+    m3["ConjugationRelation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclicAutomorphisms.Extensionality](Extensionality.lean) · [CyclicAutomorphisms.FiniteOrder](FiniteOrder.lean) · [CyclicAutomorphisms.DihedralRelations](DihedralRelations.lean) · [CyclicAutomorphisms.ConjugationRelation](ConjugationRelation.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CyclicAutomorphisms/Main](Main.lean) → [CurveModels/Part09](../../Assembly/CurveModels/Part09.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

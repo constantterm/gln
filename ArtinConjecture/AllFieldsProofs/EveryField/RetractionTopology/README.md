@@ -16,11 +16,47 @@ One exit from this directory is [Compactness](Compactness.lean), imported by [Ev
 
 [RetractionTopology/Compactness](Compactness.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Compactness.lean](Compactness.lean#L80) at line 80
+## Statement of `deepLE_refl`
 
-~~~lean
-theorem compactSpace_tame_retraction_d_eq (A D : Set (Place p)) (e : F.G → Multiplicative ℤ_[p]) :
-~~~
+In this directory, [RetractionTopology.Compactness](Compactness.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( S : F . \mathsf{Lev} )$
+
+The conclusion is
+
+$$
+S . \mathsf{DeepLE} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deepLE_refl
+    (S : F.Lev) :
+    S.DeepLE S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GlobalTwistDefs"]
+    m1["Compactness"]
+    m2["Retractions"]
+    m3["Defs"]
+    m4["TrivialZero"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Companions.GlobalTwistDefs](../../../AllFields/EveryField/Companions/GlobalTwistDefs.lean) · [RetractionTopology.Compactness](Compactness.lean) · [Companions.Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) · [TrivialZeros.Defs](../../../AllFields/EveryField/Automorphy/TrivialZeros/Defs.lean) · [Companions.TrivialZero](../../../AllFields/EveryField/Companions/TrivialZero.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RetractionTopology/Compactness](Compactness.lean) → [Companions/Retractions](../../../AllFields/EveryField/Companions/Retractions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

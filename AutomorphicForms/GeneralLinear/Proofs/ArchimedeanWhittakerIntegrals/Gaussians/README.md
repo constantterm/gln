@@ -16,17 +16,45 @@ One exit from this directory is [FourierTransform](FourierTransform.lean), impor
 
 [Gaussians/FourierTransform](FourierTransform.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FourierTransform.lean](FourierTransform.lean#L27) at line 27
+## Statement of `sign_mul_self₃`
 
-~~~lean
-theorem main : St_rc → GaussianIsSchwartz → WeightedGaussianFourier := by
-~~~
+In this directory, [Gaussians.FourierTransform](FourierTransform.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZetaIntegral.lean](ZetaIntegral.lean#L10) at line 10
+- $( i : \mathbb{Z} )$
 
-~~~lean
-theorem main : St_rc → ModulusCharacterKernelRules → St_pol → GaussianTateIntegral := by
-~~~
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace i \cdot \mathsf{sg} \thinspace i = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sign_mul_self₃
+    (i : ℤ) :
+    sg i * sg i = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MomentIntegrals"]
+    m1["FourierTransform"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Gaussians.MomentIntegrals](MomentIntegrals.lean) · [Gaussians.FourierTransform](FourierTransform.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArchimedeanModels | 2 | [Gaussians/SchwartzProperty](SchwartzProperty.lean) → [LocalZetaEquation/FourierSchwartz](../../ArchimedeanModels/LFunctions/LocalZetaEquation/FourierSchwartz.lean) |
 | EveryPlace | 2 | [Gaussians/FourierTransform](FourierTransform.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

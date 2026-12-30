@@ -16,17 +16,47 @@ One exit from this directory is [Sum](Sum.lean), imported by [Effective/Numerica
 
 [NodeFibers/Sum](Sum.lean) → [NumericalConstants/Remainder](../../../../NumberFields/Effective/NumericalConstants/Remainder.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sum.lean](Sum.lean#L71) at line 71
+## Statement of `ht_nonneg`
 
-~~~lean
-theorem node_bounds {C₀ C : ℝ} (h₀ : 0 ≤ C₀) (gam : d.GamRedLaw C₀) (hC : 16 * C₀ + 416 ≤ C)
-~~~
+In this directory, [NodeFibers.Level](Level.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L82) at line 82
+- $( p : \mathbb{Z} \times \mathbb{Z} )$
 
-~~~lean
-theorem track_step {C : ℝ} (hC : d.GamRedLaw C) {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2) {j : ℕ} (hj : j < 2 * E.RR) :
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{ht} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_nonneg
+    (p : ℤ × ℤ) :
+    0 ≤ ht p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvaluationWord"]
+    m1["Level"]
+    m2["LinearWords"]
+    m3["RelativeLengthBasic"]
+    m4["Sum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NodeFibers.EvaluationWord](EvaluationWord.lean) · [NodeFibers.Level](Level.lean) · [NodeFibers.LinearWords](LinearWords.lean) · [DefinableSubmodules.RelativeLengthBasic](../../../Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [NodeFibers.Sum](Sum.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodeFibers.lean | 1 | [NodeFibers/Sum](Sum.lean) → [FiberBounds/NodeFibers](../NodeFibers.lean) |
 | NumberFields | 1 | [NodeFibers/Sum](Sum.lean) → [NumericalConstants/Remainder](../../../../NumberFields/Effective/NumericalConstants/Remainder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

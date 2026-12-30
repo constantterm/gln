@@ -16,17 +16,44 @@ One exit from this directory is [Proportionality](Proportionality.lean), importe
 
 [PadicLinearRelations/Proportionality](Proportionality.lean) → [TwistedCohomology/WedgeRelation](../../GaussFieldsAbelConverse/TwistedCohomology/WedgeRelation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Proportionality.lean](Proportionality.lean#L31) at line 31
+## Statement of `padicLineProportionality_thm`
 
-~~~lean
-theorem padicLineVanishing_thm : padicLineVanishing := by
-~~~
+In this directory, [PadicLinearRelations.Proportionality](Proportionality.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `padicLineProportionality`.
 
-~~~lean
-def padicLineProportionality : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicLineProportionality_thm :
+    padicLineProportionality
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Proportionality"]
+    m2["WedgeRelation"]
+    m3["AbelRelation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PadicLinearRelations.Statement](Statement.lean) · [PadicLinearRelations.Proportionality](Proportionality.lean) · [TwistedCohomology.WedgeRelation](../../GaussFieldsAbelConverse/TwistedCohomology/WedgeRelation.lean) · [TwistedCohomology.AbelRelation](../../GaussFieldsAbelConverse/TwistedCohomology/AbelRelation.lean)
 
 ## Files here
 
@@ -44,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaussFieldsAbelConverse | 1 | [PadicLinearRelations/Proportionality](Proportionality.lean) → [TwistedCohomology/WedgeRelation](../../GaussFieldsAbelConverse/TwistedCohomology/WedgeRelation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

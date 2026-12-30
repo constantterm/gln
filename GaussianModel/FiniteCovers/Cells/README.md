@@ -16,17 +16,49 @@ One exit from this directory is [LinearFlows](LinearFlows.lean), imported by [Fi
 
 [Cells/LinearFlows](LinearFlows.lean) → [Assembly/LinearQuotients](../Assembly/LinearQuotients.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LinearFlows.lean](LinearFlows.lean#L246) at line 246
+## Statement of `dist_conj`
 
-~~~lean
-theorem lipschitz_units [Linear Z] (ι : ℂˣ →ₜ* Z) : ∃ C ≥ 1, ∀ u, ‖u.1 - 1‖ ≤ 2⁻¹ → dist (ι u) 1 ≤ C * ‖u.1 - 1‖ := by
-~~~
+In this directory, [Cells.LinearFlows](LinearFlows.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BallVolumes.lean](BallVolumes.lean#L126) at line 126
+- $( g \thinspace z : Z )$
 
-~~~lean
-theorem exists_radius : ∃ C : ℝ, ∀ r > 0, ∃ s ∈ Ioo r (2 * r), ∀ η > 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( g \cdot z \cdot g^{-1} ) \thinspace 1 = \mathsf{dist} \thinspace z \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_conj
+    (g z : Z) :
+    dist (g * z * g⁻¹) 1 = dist z 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LinearFlows"]
+    m2["Constructions"]
+    m3["PeterWeyl"]
+    m4["BallVolumes"]
+    m5["LinearQuotients"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FiniteCovers.Defs](../Defs.lean) · [Cells.LinearFlows](LinearFlows.lean) · [Flow.Constructions](../../Foundations/Flow/Constructions.lean) · [CompactGroups.PeterWeyl](../../Foundations/Galois/CompactGroups/PeterWeyl.lean) · [Cells.BallVolumes](BallVolumes.lean) · [Assembly.LinearQuotients](../Assembly/LinearQuotients.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averages | 4 | [Cells/BallVolumes](BallVolumes.lean) → [Values/Cells](../Averages/Values/Cells.lean) |
 | Diffusion | 4 | [Cells/BallVolumes](BallVolumes.lean) → [Diffusion/SteepMarginals](../Diffusion/SteepMarginals.lean) |
 | Rigidity | 3 | [Cells/LinearFlows](LinearFlows.lean) → [Rigidity/Frames](../Rigidity/Frames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

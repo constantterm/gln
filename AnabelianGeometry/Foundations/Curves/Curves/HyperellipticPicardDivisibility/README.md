@@ -16,17 +16,46 @@ One exit from this directory is [TorsionInjection](TorsionInjection.lean), impor
 
 [HyperellipticPicardDivisibility/TorsionInjection](TorsionInjection.lean) → [TorsionClasses/MultiplicityCount](../../../OrdinaryCovers/TorsionClasses/MultiplicityCount.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TorsionInjection.lean](TorsionInjection.lean#L221) at line 221
+## Statement of `j_res`
 
-~~~lean
-theorem picZero_nTorsion_finite : PadicSections.K.S1DivJ.{0} := by
-~~~
+In this directory, [HyperellipticPicardDivisibility.AlgebraicResidueField](AlgebraicResidueField.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisible.lean](Divisible.lean#L156) at line 156
+- $( z : O )$
 
-~~~lean
-theorem hyperellipticPicZeroDivisible_clean : PadicSections.K.HyperellipticPicZeroDivisible := by
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace ( z : \mathsf{Om} ) )$
+
+The conclusion is
+
+$$
+j \thinspace O \thinspace \mathsf{h1} \thinspace \mathsf{h2} \thinspace ( \mathsf{IsLocalRing} . \mathsf{residue} \thinspace O \thinspace z ) = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_res
+    (z : O)
+    (hz : IsAlgebraic ℚ (z : Om)) :
+    j O h1 h2 (IsLocalRing.residue O z) = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicResidueField"]
+    m1["GoodReductionModel"]
+    m2["TorsionAtAlgebraicPoints"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[HyperellipticPicardDivisibility.AlgebraicResidueField](AlgebraicResidueField.lean) · [HyperellipticPicardDivisibility.GoodReductionModel](GoodReductionModel.lean) · [HyperellipticPicardDivisibility.TorsionAtAlgebraicPoints](TorsionAtAlgebraicPoints.lean)
 
 ## Files here
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisorSpecialisation | 1 | [HyperellipticPicardDivisibility/ExtensionOfPlaces](ExtensionOfPlaces.lean) → [DivisorSpecialisation/AlgebraicPoint](../../DivisorSpecialisation/AlgebraicPoint.lean) |
 | OrdinaryCovers | 1 | [HyperellipticPicardDivisibility/TorsionInjection](TorsionInjection.lean) → [TorsionClasses/MultiplicityCount](../../../OrdinaryCovers/TorsionClasses/MultiplicityCount.lean) |
 | PicardTorsion | 1 | [HyperellipticPicardDivisibility/Divisible](Divisible.lean) → [PicardTorsion/CharacteristicZero](../PicardTorsion/CharacteristicZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

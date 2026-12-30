@@ -16,17 +16,50 @@ One exit from this directory is [Constants](Constants.lean), imported by [Number
 
 [VojtaDual/Constants](Constants.lean) → [AlgebraicPoints/VojtaDualInequality](../VojtaDualInequality.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Constants.lean](Constants.lean#L125) at line 125
+## Statement of `mul_tower_le`
 
-~~~lean
-theorem numbers_le (hFL : PolyDominatingIterateLaws) {g m : ℕ} (hm : m ≤ g) :
-~~~
+In this directory, [VojtaDual.Constants](Constants.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedLevels.lean](FixedLevels.lean#L33) at line 33
+- $\lbrace c \thinspace Y : \mathbb{N} \rbrace$
 
-~~~lean
-theorem vojtaDual_of_levels (hsum : SumOverPlaces) (hcount : CountOverPlaces) {a : ℕ} {G E : ℕ → ℕ} {C g : ℕ}
-~~~
+- $( \mathsf{hc} : c \le \mathsf{tower} \thinspace 2 \thinspace Y )$
+
+The conclusion is
+
+$$
+c \cdot \mathsf{tower} \thinspace 3 \thinspace Y \le \mathsf{tower} \thinspace 3 \thinspace ( Y + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_tower_le
+    {c Y : ℕ}
+    (hc : c ≤ tower 2 Y) :
+    c * tower 3 Y ≤ tower 3 (Y + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PairStatements"]
+    m1["Constants"]
+    m2["VojtaDualInequality"]
+    m3["Assembly"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AlgebraicPoints.PairStatements](../PairStatements.lean) · [VojtaDual.Constants](Constants.lean) · [AlgebraicPoints.VojtaDualInequality](../VojtaDualInequality.lean) · [AlgebraicPoints.Assembly](../Assembly.lean) · [AlgebraicPoints.Main](../Main.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VojtaDualInequality.lean | 3 | [VojtaDual/Constants](Constants.lean) → [AlgebraicPoints/VojtaDualInequality](../VojtaDualInequality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

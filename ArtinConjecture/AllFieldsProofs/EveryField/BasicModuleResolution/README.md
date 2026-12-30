@@ -16,17 +16,48 @@ One exit from this directory is [AdelicPowers](AdelicPowers.lean), imported by [
 
 [BasicModuleResolution/AdelicPowers](AdelicPowers.lean) → [BlockStep/Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicPowers.lean](AdelicPowers.lean#L174) at line 174
+## Statement of `gfp_step`
 
-~~~lean
-theorem exists_Q : ∃ Q : ℕ, (∃ e, Q = p ^ (e + 1)) ∧
-~~~
+In this directory, [BasicModuleResolution.ResolvedModules](ResolvedModules.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InflatedInduction.lean](InflatedInduction.lean#L310) at line 310
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem rho_idem_pi (oL : IsOpen (PreimageLevelSubgroup κ J : Set G₁)) (idem : ∀ x, κ (κ x) = κ x) (e : π ≅ compactInductionAlong κ J W) (x : G₁) :
-~~~
+- $\lbrace \mathsf{Lv} \thinspace \mathsf{Bs} : \mathsf{Rep} . \lbrace 0 \rbrace \thinspace R \thinspace G \to \mathsf{Prop} \rbrace$
+
+The conclusion is
+
+$$
+\forall V \in \mathsf{gfp} \thinspace p \thinspace \mathsf{Lv} \thinspace \mathsf{Bs} , \mathsf{Step} \thinspace p \thinspace \mathsf{Lv} \thinspace \mathsf{Bs} \thinspace ( \mathsf{gfp} \thinspace p \thinspace \mathsf{Lv} \thinspace \mathsf{Bs} ) \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gfp_step
+    {p : ℕ}
+    {Lv Bs : Rep.{0} R G → Prop} :
+    ∀ V ∈ gfp p Lv Bs, Step p Lv Bs (gfp p Lv Bs) V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ResolvedModules"]
+    m2["InflatedInduction"]
+    m3["Resolution"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BasicModuleResolution.Basic](Basic.lean) · [BasicModuleResolution.ResolvedModules](ResolvedModules.lean) · [BasicModuleResolution.InflatedInduction](InflatedInduction.lean) · [BlockStep.Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [BasicModuleResolution/AdelicPowers](AdelicPowers.lean) → [BlockStep/Resolution](../../../AllFields/EveryField/BlockStep/Resolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

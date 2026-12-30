@@ -16,11 +16,52 @@ One exit from this directory is [LocalComponents](LocalComponents.lean), importe
 
 [DefiniteTransfer/LocalComponents](LocalComponents.lean) → [Count/BaseChangeTransfer](../../RankInduction/AutomorphicCount/Count/BaseChangeTransfer.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalComponents.lean](LocalComponents.lean#L50) at line 50
+## Statement of `inert_orb`
 
-~~~lean
-theorem inf_wt {K : Type} [Field K] [NumberField K] {b : ℕ} {a : (K →+* ℂ) → Fin (2 * b + 1) → ℤ}
-~~~
+In this directory, [DefiniteTransfer.LocalComponents](LocalComponents.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace v : \mathsf{Pl} \thinspace E \rbrace$
+
+- $( \mathsf{hw} : \mathsf{UnitaryLift} . \mathsf{cP} \thinspace v = v )$
+
+Here $\mathbf{N1}$ denotes `chosenPlaceAbove`.
+
+The conclusion is
+
+$$
+\neg \mathsf{UnitaryLift} . \mathsf{Split} \thinspace ( \mathsf{UnitaryLift} . \mathsf{orb} \thinspace v ) \land ( \mathsf{UnitaryLift} . \mathbf{N1}_{2} \thinspace ( \mathsf{UnitaryLift} . \mathsf{orb} \thinspace v ) ) . 1 = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inert_orb
+    {v : Pl E}
+    (hw : UnitaryLift.cP v = v) :
+    ¬ UnitaryLift.Split (UnitaryLift.orb v) ∧ (UnitaryLift.chosenPlaceAbove₂ (UnitaryLift.orb v)).1 = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lift"]
+    m1["LocalComponents"]
+    m2["FiniteComponents"]
+    m3["Main"]
+    m4["BaseChangeTransfer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryBaseChange.Lift](../../../../Functoriality/SmallRank/TraceFormula/UnitaryBaseChange/Lift.lean) · [DefiniteTransfer.LocalComponents](LocalComponents.lean) · [MatrixLatticeDatum.FiniteComponents](../../../../Functoriality/SmallRank/TraceFormula/MatrixLatticeDatum/FiniteComponents.lean) · [UnitaryTransfer.Main](../../../GaloisFields/AutomorphicForms/UnitaryTransfer/Main.lean) · [Count.BaseChangeTransfer](../../RankInduction/AutomorphicCount/Count/BaseChangeTransfer.lean)
 
 ## Files here
 
@@ -46,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [DefiniteTransfer/LocalComponents](LocalComponents.lean) → [Count/BaseChangeTransfer](../../RankInduction/AutomorphicCount/Count/BaseChangeTransfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

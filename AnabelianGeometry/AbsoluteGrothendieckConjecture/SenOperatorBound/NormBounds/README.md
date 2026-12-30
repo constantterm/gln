@@ -16,17 +16,52 @@ One exit from this directory is [IntegralEntries](IntegralEntries.lean), importe
 
 [NormBounds/IntegralEntries](IntegralEntries.lean) → [WeightOneNotAlone/DeepSubgroupEstimate](../../HomologyCharacter/WeightOneNotAlone/DeepSubgroupEstimate.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegralEntries.lean](IntegralEntries.lean#L63) at line 63
+## Statement of `derivativeNaturality_holds`
 
-~~~lean
-theorem norm_padicIntToComplexPadic_le_one (z : ℤ_[p]) : ‖padicIntToComplexPadic p z‖ ≤ 1 :=
-~~~
+In this directory, [NormBounds.Naturality](Naturality.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EntryBound.lean](EntryBound.lean#L8) at line 8
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem boundFromParts_holds (p : ℕ) [Fact p.Prime] : BoundFromParts₂ p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `DerivativeNaturalityBoundedMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivativeNaturality_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    DerivativeNaturalityBoundedMap p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntertwiningDerivative"]
+    m1["Naturality"]
+    m2["DerivativeDerivation"]
+    m3["Defs"]
+    m4["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormBounds.IntertwiningDerivative](IntertwiningDerivative.lean) · [NormBounds.Naturality](Naturality.lean) · [MagnusExpansion.DerivativeDerivation](../../DepthTwo/MagnusExpansion/DerivativeDerivation.lean) · [SenOperatorBound.Defs](../Defs.lean) · [SenOperatorBound.Bound](../Bound.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 1 | [NormBounds/IntegralEntries](IntegralEntries.lean) → [WeightOneNotAlone/DeepSubgroupEstimate](../../HomologyCharacter/WeightOneNotAlone/DeepSubgroupEstimate.lean) |
 | InnerNilpotentPart | 1 | [NormBounds/IntegralEntries](IntegralEntries.lean) → [Transfer/ConjugationInvariance](../../InnerNilpotentPart/Transfer/ConjugationInvariance.lean) |
 | SenOperatorOnFunctions | 1 | [NormBounds/IntegralEntries](IntegralEntries.lean) → [NormBounds/MagnusHomomorphismBound](../../SenOperatorOnFunctions/NormBounds/MagnusHomomorphismBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

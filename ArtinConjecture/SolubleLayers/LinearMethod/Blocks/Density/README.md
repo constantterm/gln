@@ -16,17 +16,45 @@ One exit from this directory is [ArtinianBlocks](ArtinianBlocks.lean), imported 
 
 [Density/ArtinianBlocks](ArtinianBlocks.lean) → [Blocks/Density](../Density.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArtinianBlocks.lean](ArtinianBlocks.lean#L69) at line 69
+## Statement of `isUnit_mat`
 
-~~~lean
-theorem reduce (F : ∀ v, Frame (K v)) {η : ∀ v, ι v → (K v)ˣ →ₜ* Aˣ} {η' : ∀ v, ι v → Chars (K v)ˣ C} (sp : ∀ v i, Spec (f : A →+* C) (η v i) (η' v i))
-~~~
+In this directory, [Density.LocalExponentialMatrix](LocalExponentialMatrix.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArtinianPolynomials.lean](ArtinianPolynomials.lean#L133) at line 133
+- $\lbrace A : \iota \to \mathsf{Matrix} \thinspace n \thinspace n \thinspace C \rbrace$
 
-~~~lean
-theorem IsPolyAt.comb (hU : Affinoid U) (h : IsPolyAt δ P U Z χ) (k : IsPolyAt δ Q U Z χ) (a b c : A) {R : ∀ x, (∀ a, H (δ a x)) → A}
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace A \leftrightarrow \forall i , ( A \thinspace i ) . \mathsf{det} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnit_mat
+    {A : ι → Matrix n n C} :
+    IsUnit A ↔ ∀ i, (A i).det ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LieAlgebras"]
+    m1["LocalExponentialMatrix"]
+    m2["TameFunctions"]
+    m3["MatrixSystems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Density.LieAlgebras](LieAlgebras.lean) · [Density.LocalExponentialMatrix](LocalExponentialMatrix.lean) · [Density.TameFunctions](TameFunctions.lean) · [Density.MatrixSystems](MatrixSystems.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 1 | [Density/Tori](Tori.lean) → [Crystalline/LocalCollisions](../../Crystalline/LocalCollisions.lean) |
 | Density.lean | 1 | [Density/ArtinianBlocks](ArtinianBlocks.lean) → [Blocks/Density](../Density.lean) |
 | DensityOnBall.lean | 1 | [Density/Main](Main.lean) → [Blocks/DensityOnBall](../DensityOnBall.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

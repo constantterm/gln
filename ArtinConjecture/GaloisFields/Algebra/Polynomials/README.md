@@ -16,11 +16,56 @@ One exit from this directory is [PowerRoots](PowerRoots.lean), imported by [LFun
 
 [Polynomials/PowerRoots](PowerRoots.lean) → [EulerPolynomials/BaseChange](../../LFunctions/EulerPolynomials/BaseChange.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerRoots.lean](PowerRoots.lean#L126) at line 126
+## Statement of `natDegree_ofRoots`
 
-~~~lean
-theorem powPolyN_holds : ArtinGalois.ZW.PowPolyN := by
-~~~
+In this directory, [Polynomials.PowerRoots](PowerRoots.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( r : \mathsf{Multiset} \thinspace k )$
+
+- $( \mathsf{hr} : \forall x \in r , x \ne 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{ofRoots} \thinspace r ) . \mathsf{natDegree} = \mathsf{Multiset} . \mathsf{card} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_ofRoots
+    {k : Type}
+    [Field k]
+    (r : Multiset k)
+    (hr : ∀ x ∈ r, x ≠ 0) :
+    (ofRoots r).natDegree = Multiset.card r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SliceTheoremFamilies"]
+    m1["PowerRoots"]
+    m2["BaseChange"]
+    m3["WeightShiftZero"]
+    m4["BaseChangeFamilies"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HidaSlices.SliceTheoremFamilies](../../Statements/HidaSlices/SliceTheoremFamilies.lean) · [Polynomials.PowerRoots](PowerRoots.lean) · [EulerPolynomials.BaseChange](../../LFunctions/EulerPolynomials/BaseChange.lean) · [CyclicBaseChange.WeightShiftZero](../../AutomorphicForms/CyclicBaseChange/WeightShiftZero.lean) · [HidaSlices.BaseChangeFamilies](../../Statements/HidaSlices/BaseChangeFamilies.lean)
 
 ## Files here
 
@@ -45,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LFunctions | 1 | [Polynomials/PowerRoots](PowerRoots.lean) → [EulerPolynomials/BaseChange](../../LFunctions/EulerPolynomials/BaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

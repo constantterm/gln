@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalNoninvariance/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `gen_pow`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.locNonInv_holds : ArtinGalois.AutomorphyLiftingGlobalData.LocNonInv := ArtinGaloisProofs.LocalNonInvariantCharacter.main
-~~~
+In this directory, [LocalNoninvariance.CommutatorClosure](CommutatorClosure.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootOfUnityNorm.lean](RootOfUnityNorm.lean#L48) at line 48
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem localNorm_rootOfUnity_eq_one (R : WeilDeligneTheory.T.Rec) (x y : Pt) (hle : x.IsLocalExtension y) (hab : x.Ab y) {p : ℕ} [Fact p.Prime]
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( x \thinspace y : \mathsf{Multiplicative} \thinspace ( \mathsf{ZMod} \thinspace p ) )$
+
+- $( \mathsf{hx} : x \ne 1 )$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{N} , y = x^{j}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gen_pow
+    {p : ℕ}
+    [Fact p.Prime]
+    (x y : Multiplicative (ZMod p))
+    (hx : x ≠ 1) :
+    ∃ j : ℕ, y = x ^ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["CommutatorClosure"]
+    m2["RootOfUnityNorm"]
+    m3["LocalNoninvariance.Main"]
+    m4["Conditional.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [LocalNoninvariance.CommutatorClosure](CommutatorClosure.lean) · [LocalNoninvariance.RootOfUnityNorm](RootOfUnityNorm.lean) · [LocalNoninvariance.Main](Main.lean) · [Conditional.Main](../../../../Reciprocity/FontaineMazur/Automorphy/Conditional/Main.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [LocalNoninvariance/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [AutomorphicCou
 
 [LinkedRepresentations/Basic](Basic.lean) → [Count/PlaceConventions](../../RankInduction/AutomorphicCount/Count/PlaceConventions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L18) at line 18
+## Statement of `root_cases`
 
-~~~lean
-theorem toAbsoluteGalois_decomposition_base (B : L.Base p) (g : 𝔾 p) (s : PadicAbsoluteGaloisGroup₂ p) :
-~~~
+In a related module on the import path, [LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( g : \mathsf{GQ} )$
+
+The conclusion is
+
+$$
+g \thinspace B . \mathsf{root} = B . \mathsf{root} \lor g \thinspace B . \mathsf{root} = - B . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_cases
+    (g : GQ) :
+    g B.root = B.root ∨ g B.root = -B.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitFieldLemmas"]
+    m1["Basic"]
+    m2["TowerConditions"]
+    m3["InitialFormSlopes"]
+    m4["PlaceConventions"]
+    m5["MemLp"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[LinearMethod.LimitFieldLemmas](../../../SolubleLayers/LinearMethod/LimitFieldLemmas.lean) · [LinkedRepresentations.Basic](Basic.lean) · [Count.TowerConditions](../../RankInduction/AutomorphicCount/Count/TowerConditions.lean) · [BoundaryData.InitialFormSlopes](../../../SolubleLayers/Main/BoundaryData/InitialFormSlopes.lean) · [Count.PlaceConventions](../../RankInduction/AutomorphicCount/Count/PlaceConventions.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean)
 
 ## Files here
 
@@ -46,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 1 | [LinkedRepresentations/Basic](Basic.lean) → [Count/PlaceConventions](../../RankInduction/AutomorphicCount/Count/PlaceConventions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

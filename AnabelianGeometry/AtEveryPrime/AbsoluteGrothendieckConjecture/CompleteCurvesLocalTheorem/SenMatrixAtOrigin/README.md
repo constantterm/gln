@@ -16,17 +16,59 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [SenMatrixAtOrigin/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `constantCoeff_D_cusp_eq_zero_atEveryPrime`
 
-~~~lean
-theorem senMatrixAtOrigin_of_senOperatorHypotheses_atEveryPrime (p : ℕ) [Fact p.Prime] (hB : SenOperatorHypothesesAtEveryPrime p) : Org_Cut_atEveryPrime p := by
-~~~
+In this directory, [SenMatrixAtOrigin.CuspVector](CuspVector.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Idempotent.lean](Idempotent.lean#L40) at line 40
+- $\lbrace g : \mathbb{N} \rbrace$
 
-~~~lean
-theorem senMatrixAtOrigin_recovered_from_image_atEveryPrime (hn : X.P.n = 1) (hV : M.V = ⊤)
-~~~
+- $\lbrace \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to M . V \rbrace$
+
+- $\lbrace y : \mathsf{Fin} \thinspace 1 \to M . V \rbrace$
+
+- $( h : \mathsf{rel} \thinspace \alpha \thinspace \beta \thinspace y = 1 )$
+
+- $( r : \mathsf{Fin} \thinspace M . R )$
+
+The conclusion is
+
+$$
+\mathsf{MvPowerSeries} . \mathsf{constantCoeff} \thinspace ( M . D \thinspace ( y \thinspace 0 ) \thinspace r ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantCoeff_D_cusp_eq_zero_atEveryPrime
+    {g : ℕ}
+    {α β : Fin g → M.V}
+    {y : Fin 1 → M.V}
+    (h : rel α β y = 1)
+    (r : Fin M.R) :
+    MvPowerSeries.constantCoeff (M.D (y 0) r) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CompleteCurvesLocalTheorem.SenMatrixAtOrigin.CuspVector"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.SenMatrixAtOrigin.CuspVector"]
+    m2["Statement"]
+    m3["StatementNotation"]
+    m4["Idempotent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SenMatrixAtOrigin.CuspVector](../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/SenMatrixAtOrigin/CuspVector.lean) · [SenMatrixAtOrigin.CuspVector](CuspVector.lean) · [SenOperator.Statement](../../ClosedGroupsModuloCusps/SenOperator/Statement.lean) · [ConstantClasses.StatementNotation](../FreeCover/ConstantClasses/StatementNotation.lean) · [SenMatrixAtOrigin.Idempotent](Idempotent.lean)
 
 ## Files here
 
@@ -57,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [SenMatrixAtOrigin/Main](Main.lean) → [CompleteCurvesLocalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

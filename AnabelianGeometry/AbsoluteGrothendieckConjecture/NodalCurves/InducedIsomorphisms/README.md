@@ -16,17 +16,49 @@ One exit from this directory is [InnerAutomorphisms](InnerAutomorphisms.lean), i
 
 [InducedIsomorphisms/InnerAutomorphisms](InnerAutomorphisms.lean) → [Curves/Part03](../../../ProPGrothendieckConjecture/SurfaceGroupActions/OnePuncture/Curves/Part03.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InnerAutomorphisms.lean](InnerAutomorphisms.lean#L62) at line 62
+## Statement of `as_E1`
 
-~~~lean
-theorem as_inj : Inj_Cut p := by
-~~~
+In this directory, [InducedIsomorphisms.FlagAction](FlagAction.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlagAction.lean](FlagAction.lean#L98) at line 98
+- $( e : E )$
 
-~~~lean
-theorem as_E1_open [CompactSpace E] (hπ : Continuous π) (hcl : ∀ v, IsClosed (G.D v : Set π.ker))
-~~~
+Here $\mathbf{N1}$ denotes `as_C`.
+
+The conclusion is
+
+$$
+e \in \mathsf{E1} \thinspace G \leftrightarrow \forall b : \mathsf{GraphFlag} \thinspace k \thinspace n , \mathbf{N1} \thinspace G \thinspace e \thinspace b \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem as_E1
+    (e : E) :
+    e ∈ E1 G ↔ ∀ b : GraphFlag k n, as_C G e b b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisersFlags"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>NodalCurves.InducedIsomorphisms.FlagAction"]
+    m2["Stabilisers"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>NodalCurves.InducedIsomorphisms.FlagAction"]
+    m4["ActionOnGraph"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[InducedIsomorphisms.NormalisersFlags](NormalisersFlags.lean) · [InducedIsomorphisms.FlagAction](FlagAction.lean) · [InducedIsomorphisms.Stabilisers](Stabilisers.lean) · [InducedIsomorphisms.FlagAction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalCurves/InducedIsomorphisms/FlagAction.lean) · [GraphFunctoriality.ActionOnGraph](../../NodalDataProfiniteIntegers/GraphFunctoriality/ActionOnGraph.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 7 | [InducedIsomorphisms/FlagAction](FlagAction.lean) → [InducedIsomorphisms/FlagAction](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalCurves/InducedIsomorphisms/FlagAction.lean) |
 | DoubleFunctoriality | 4 | [InducedIsomorphisms/NormalisersFlags](NormalisersFlags.lean) → [DoubleFunctoriality/DoubleEdgeClasses](../DoubleFunctoriality/DoubleEdgeClasses.lean) |
 | EquivariantIsomorphisms | 4 | [InducedIsomorphisms/LocalIsomorphismsConjugation](LocalIsomorphismsConjugation.lean) → [EquivariantIsomorphisms/CurveTransport](../EquivariantIsomorphisms/CurveTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

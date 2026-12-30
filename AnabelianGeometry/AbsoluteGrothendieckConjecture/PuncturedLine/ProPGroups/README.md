@@ -16,17 +16,46 @@ One exit from this directory is [MarkedSystems](MarkedSystems.lean), imported by
 
 [ProPGroups/MarkedSystems](MarkedSystems.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedSystems.lean](MarkedSystems.lean#L88) at line 88
+## Statement of `isPGroup_multiplicative_zmod₇`
 
-~~~lean
-theorem markSys_of_freeSys_of_prod_eq_one : ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] (m : ℕ) (α β : Fin 0 → F)
-~~~
+In this directory, [ProPGroups.FreeFinitelyGenerated](FreeFinitelyGenerated.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [ProjectiveLifts.lean](ProjectiveLifts.lean#L95) at line 95
+The conclusion is
 
-~~~lean
-theorem projective_freeness_holds : FreenessStatement p := by
-~~~
+$$
+\mathsf{IsPGroup} \thinspace p \thinspace ( \mathsf{Multiplicative} \thinspace ( \mathsf{ZMod} \thinspace p ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isPGroup_multiplicative_zmod₇ :
+    IsPGroup p (Multiplicative (ZMod p))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPGenerators"]
+    m1["FreeFinitelyGenerated"]
+    m2["InertiaKummerStatement"]
+    m3["ConjugateGenerators"]
+    m4["ProjectiveFree"]
+    m5["ClosedSubgroups<br/>Projective"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.ProPGenerators](../../FunctionFields/ProPGenerators.lean) · [ProPGroups.FreeFinitelyGenerated](FreeFinitelyGenerated.lean) · [PuncturedLine.InertiaKummerStatement](../InertiaKummerStatement.lean) · [ProPGroups.ConjugateGenerators](ConjugateGenerators.lean) · [ProPGroups.ProjectiveFree](ProjectiveFree.lean) · [VertexGroupInjectivity.ClosedSubgroupsProjective](../../NodalDataConverse/VertexGroupInjectivity/ClosedSubgroupsProjective.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelComparison | 3 | [ProPGroups/PadicPowers](PadicPowers.lean) → [Levels/Marking](../../LevelComparison/Levels/Marking.lean) |
 | GenusZeroGluing | 2 | [ProPGroups/FreeFinitelyGenerated](FreeFinitelyGenerated.lean) → [FreeProLGroups/HomomorphismCount](../../GenusZeroGluing/FreeProLGroups/HomomorphismCount.lean) |
 | ProPCurveGroup | 2 | [ProPGroups/CommutatorsAndCharacters](CommutatorsAndCharacters.lean) → [SurfaceGroupMarking/ProPMarking](../../ProPCurveGroup/SurfaceGroupMarking/ProPMarking.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

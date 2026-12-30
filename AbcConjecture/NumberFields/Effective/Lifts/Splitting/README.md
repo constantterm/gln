@@ -16,17 +16,52 @@ One exit from this directory is [NumericalBounds](NumericalBounds.lean), importe
 
 [Splitting/NumericalBounds](NumericalBounds.lean) → [Lifts/LocalStep](../LocalStep.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NumericalBounds.lean](NumericalBounds.lean#L121) at line 121
+## Statement of `inRange_iff`
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.ev_rise (a : ℕ)
-~~~
+In a related module on the import path, [Operations.Clipping](../Operations/Clipping.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Local.lean](Local.lean#L84) at line 84
+- $\lbrace z : \mathsf{Fil} \thinspace L \rbrace$
 
-~~~lean
-theorem _root_.AbcNumberFields.Lifts.eventually_hiN_mul_dist_clip_le : ∀ᶠ s : Sc in AbcNumberFields.Lifts.adm, ∀ {L : Type} [RkLat L] (x : Fil L) (a : ℝ≥0), HasSubGaussianMoments x → (a : ℝ) ≤ s.lam ^ 2 →
-~~~
+- $\lbrace R : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{InRange} \thinspace z \thinspace R \leftrightarrow z . \mathsf{Within} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inRange_iff
+    {z : Fil L}
+    {R : ℝ} :
+    InRange z R ↔ z.Within R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Clipping"]
+    m1["Local"]
+    m2["NumericalBounds"]
+    m3["Averaging"]
+    m4["LevelZeroCurves"]
+    m5["LocalStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Operations.Clipping](../Operations/Clipping.lean) · [Splitting.Local](Local.lean) · [Splitting.NumericalBounds](NumericalBounds.lean) · [Lifts.Averaging](../../../../Foundations/JetTheory/Lifts/Averaging.lean) · [Lifts.LevelZeroCurves](../../../../Foundations/JetTheory/Lifts/LevelZeroCurves.lean) · [Lifts.LocalStep](../LocalStep.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LocalStep.lean | 3 | [Splitting/Local](Local.lean) → [Lifts/LocalStep](../LocalStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

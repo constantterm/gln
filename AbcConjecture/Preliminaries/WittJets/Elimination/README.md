@@ -16,17 +16,50 @@ One exit from this directory is [DegreeInequality](DegreeInequality.lean), impor
 
 [Elimination/DegreeInequality](DegreeInequality.lean) → [WittJets/Elimination](../Elimination.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeInequality.lean](DegreeInequality.lean#L9) at line 9
+## Statement of `natDegree_th`
 
-~~~lean
-theorem num_aux {δ W s M N : ℕ} (hδ : 0 < δ) (hW : 0 < W) (hs : 0 < s) (hN : N ≤ M * s)
-~~~
+In this directory, [Elimination.UnivariateEquiv](UnivariateEquiv.lean#L136) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Resultant.lean](Resultant.lean#L104) at line 104
+- $( y : \sigma )$
 
-~~~lean
-theorem res_ne_zero {B : Type*} [CommRing B] [IsDomain B] [UniqueFactorizationMonoid B]
-~~~
+- $( P : \mathsf{MvPolynomial} \thinspace \sigma \thinspace k )$
+
+The conclusion is
+
+$$
+( \mathsf{th} \thinspace y \thinspace P ) . \mathsf{natDegree} = ( \mathsf{eY} \thinspace y \thinspace P ) . \mathsf{natDegree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_th
+    (y : σ)
+    (P : MvPolynomial σ k) :
+    (th y P).natDegree = (eY y P).natDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightFiltration"]
+    m1["UnivariateEquiv"]
+    m2["Elimination"]
+    m3["BoundedDegree"]
+    m4["Carry"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WittJets.WeightFiltration](../WeightFiltration.lean) · [Elimination.UnivariateEquiv](UnivariateEquiv.lean) · [WittJets.Elimination](../Elimination.lean) · [WittJets.BoundedDegree](../BoundedDegree.lean) · [WittJets.Carry](../Carry.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Elimination.lean | 3 | [Elimination/DegreeInequality](DegreeInequality.lean) → [WittJets/Elimination](../Elimination.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

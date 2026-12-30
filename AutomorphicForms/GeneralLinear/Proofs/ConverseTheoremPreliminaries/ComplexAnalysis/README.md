@@ -16,17 +16,50 @@ One exit from this directory is [Divisibility](Divisibility.lean), imported by [
 
 [ComplexAnalysis/Divisibility](Divisibility.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Divisibility.lean](Divisibility.lean#L32) at line 32
+## Statement of `mapDomain_toFinsupp`
 
-~~~lean
-theorem main : ShiftedImagesDivisorLemma := by
-~~~
+In this directory, [ComplexAnalysis.MultisetFinsupp](MultisetFinsupp.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisibilityCorollary.lean](DivisibilityCorollary.lean#L7) at line 7
+- $( \varphi : B \to C )$
 
-~~~lean
-theorem main : DivisorSupportSeparatedPoints := by
-~~~
+- $( a : \mathsf{Multiset} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{mapDomain} \thinspace \varphi \thinspace ( \mathsf{toF} \thinspace a ) = \mathsf{toF} \thinspace ( a . \mathsf{map} \thinspace \varphi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapDomain_toFinsupp
+    (φ : B → C)
+    (a : Multiset B) :
+    mapDomain φ (toF a) = toF (a.map φ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterLists"]
+    m1["MultisetFinsupp"]
+    m2["Divisibility"]
+    m3["Simplicity"]
+    m4["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConverseTheoremPreliminaries.ParameterLists](../../../ConverseTheoremPreliminaries/ParameterLists.lean) · [ComplexAnalysis.MultisetFinsupp](MultisetFinsupp.lean) · [ComplexAnalysis.Divisibility](Divisibility.lean) · [SpectralTheory.Simplicity](../SpectralTheory/Simplicity.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 8 | [ComplexAnalysis/Divisibility](Divisibility.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | SelbergMembership | 3 | [ComplexAnalysis/FiniteOrderLemmas](FiniteOrderLemmas.lean) → [SelbergMembership/FiniteOrder](../../SelbergMembership/FiniteOrder.lean) |
 | ArchimedeanWhittakerIntegrals | 1 | [ComplexAnalysis/FiniteOrderLemmas](FiniteOrderLemmas.lean) → [GammaFactors/PolynomialFactorisation](../../ArchimedeanWhittakerIntegrals/GammaFactors/PolynomialFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

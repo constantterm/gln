@@ -16,17 +16,45 @@ One exit from this directory is [HigherDegreeReducedBasis](HigherDegreeReducedBa
 
 [PlaneBasis/HigherDegreeReducedBasis](HigherDegreeReducedBasis.lean) → [Degree/PlaneBasis](../PlaneBasis.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HigherDegreeReducedBasis.lean](HigherDegreeReducedBasis.lean#L34) at line 34
+## Statement of `traceForm_comm`
 
-~~~lean
-theorem exists_isPlaneBasis_of_two_le (wide : ExistsWideShear) (reduced : ReducedBasis) (hd : 2 ≤ finrank ℚ F) :
-~~~
+In this directory, [PlaneBasis.DualShearLattice](DualShearLattice.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalField.lean](RationalField.lean#L20) at line 20
+- $( u \thinspace v : \mathsf{mixedSpace} \thinspace F )$
 
-~~~lean
-theorem exists_isPlaneBasis_of_finrank_eq_one (h : finrank ℚ F = 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{traceForm} \thinspace F \thinspace u \thinspace v = \mathsf{traceForm} \thinspace F \thinspace v \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem traceForm_comm
+    (u v : mixedSpace F) :
+    traceForm F u v = traceForm F v u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDual"]
+    m1["DualShearLattice"]
+    m2["HigherDegreeReducedBasis"]
+    m3["PlaneBasis"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PlaneBasis.TraceDual](TraceDual.lean) · [PlaneBasis.DualShearLattice](DualShearLattice.lean) · [PlaneBasis.HigherDegreeReducedBasis](HigherDegreeReducedBasis.lean) · [Degree.PlaneBasis](../PlaneBasis.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlaneBasis.lean | 2 | [PlaneBasis/HigherDegreeReducedBasis](HigherDegreeReducedBasis.lean) → [Degree/PlaneBasis](../PlaneBasis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

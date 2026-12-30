@@ -16,17 +16,50 @@ One exit from this directory is [CuspidalityInverseTranspose](CuspidalityInverse
 
 [ConstantTerms/CuspidalityInverseTranspose](CuspidalityInverseTranspose.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspidalityInverseTranspose.lean](CuspidalityInverseTranspose.lean#L10) at line 10
+## Statement of `constantTerm_zero₃`
 
-~~~lean
-theorem main : GeneralLinearForms.ConverseTheoremPreliminaries.St_base → GeneralLinearForms.ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → GeneralLinearForms.GodementJacquet.St_iota := by
-~~~
+In this directory, [ConstantTerms.ConstantTermMap](ConstantTermMap.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductionOnRank.lean](InductionOnRank.lean#L52) at line 52
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_up → St_down → St_end := by
-~~~
+- $( i : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ct} \thinspace i \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantTerm_zero₃
+    {n : ℕ}
+    (i : ℕ) :
+    ct i (0 : G k n → ℂ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockCuspidality"]
+    m1["ConstantTermMap"]
+    m2["ZetaCommutation"]
+    m3["EisensteinLinearity"]
+    m4["Finiteness"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ConstantTerms.BlockCuspidality](BlockCuspidality.lean) · [ConstantTerms.ConstantTermMap](ConstantTermMap.lean) · [ConstantTerms.ZetaCommutation](ZetaCommutation.lean) · [InductionStep.EisensteinLinearity](../../LocalZetaFunction/InductionStep/EisensteinLinearity.lean) · [ConstantTerms.Finiteness](Finiteness.lean)
 
 ## Files here
 
@@ -73,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 2 | [ConstantTerms/Finiteness](Finiteness.lean) → [LanglandsLemma/ConstantTerm](../../../NumberFields/AutomorphicForms/LanglandsLemma/ConstantTerm.lean) |
 | GlobalArchimedeanVectors | 1 | [ConstantTerms/Basic](Basic.lean) → [GlobalArchimedeanVectors/ClassData](../../GlobalArchimedeanVectors/ClassData.lean) |
 | IwahoriForms | 1 | [ConstantTerms/UniformizerIdele](UniformizerIdele.lean) → [Twists/CentralDiagonal](../../IwahoriForms/Twists/CentralDiagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

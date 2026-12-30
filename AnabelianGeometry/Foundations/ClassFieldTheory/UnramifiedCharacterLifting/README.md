@@ -16,17 +16,52 @@ One exit from this directory is [PicardDivisible](PicardDivisible.lean), importe
 
 [UnramifiedCharacterLifting/PicardDivisible](PicardDivisible.lean) → [SpecializationIsomorphism/Injective](../../FundamentalGroups/SpecializationIsomorphism/Injective.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PicardDivisible.lean](PicardDivisible.lean#L41) at line 41
+## Statement of `fixedFieldOfAut_mem`
 
-~~~lean
-theorem closureConstantField_isAlgebraicOverFiniteField (hp : p.Prime) [CharP (HE.Cl E) p] :
-~~~
+In this directory, [UnramifiedCharacterLifting.GeometricAutomorphisms](GeometricAutomorphisms.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L59) at line 59
+- $\lbrace g : \mathbf{N1} \thinspace E \thinspace A \rbrace$
 
-~~~lean
-theorem valuation_eq_one_of_isFrobeniusPeriodicConstant {W : ValuationSubring A} (a : A) (ha : a ≠ 0) (hc : IsFrobeniusPeriodicConstant p A a)
-~~~
+- $\lbrace a : A \rbrace$
+
+Here $\mathbf{N1}$ denotes `GaloisClosureAutGroup`, $\mathbf{N2}$ denotes `FixedFieldOfAut`.
+
+The conclusion is
+
+$$
+a \in \mathbf{N2} \thinspace g \leftrightarrow g \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedFieldOfAut_mem
+    {g : GaloisClosureAutGroup E A}
+    {a : A} :
+    a ∈ FixedFieldOfAut g ↔ g a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransportStatements"]
+    m1["GeometricAutomorphisms"]
+    m2["GeometricGroup"]
+    m3["InvariantField"]
+    m4["PicardDivisible"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[UnramifiedCharacterLifting.TransportStatements](TransportStatements.lean) · [UnramifiedCharacterLifting.GeometricAutomorphisms](GeometricAutomorphisms.lean) · [UnramifiedCharacterLifting.GeometricGroup](GeometricGroup.lean) · [UnramifiedCharacterBound.InvariantField](../UnramifiedCharacterBound/InvariantField.lean) · [UnramifiedCharacterLifting.PicardDivisible](PicardDivisible.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 3 | [UnramifiedCharacterLifting/PicardDivisible](PicardDivisible.lean) → [SpecializationIsomorphism/Injective](../../FundamentalGroups/SpecializationIsomorphism/Injective.lean) |
 | FieldTheory | 1 | [UnramifiedCharacterLifting/TransportStatements](TransportStatements.lean) → [TransportOfStructure/Lifting](../../FieldTheory/TransportOfStructure/Lifting.lean) |
 | TwistedConjugation | 1 | [UnramifiedCharacterLifting/AtAlgebraicClosure](AtAlgebraicClosure.lean) → [TwistedConjugation/UnramifiedFiniteness](../TwistedConjugation/UnramifiedFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

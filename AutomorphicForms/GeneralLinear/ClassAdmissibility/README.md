@@ -16,17 +16,54 @@ One exit from this directory is [ClassInnerProduct](ClassInnerProduct.lean), imp
 
 [ClassAdmissibility/ClassInnerProduct](ClassInnerProduct.lean) → [ClassAdmissibility/AdjointAdmissibility](../Proofs/ClassAdmissibility/AdjointAdmissibility.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ClassInnerProduct.lean](ClassInnerProduct.lean#L12) at line 12
+## Statement of `innerProduct_zero_left₂`
 
-~~~lean
-def ad {H : Type} [Group H] (μ : H →₀ ℂ) : H →₀ ℂ := (μ.mapDomain (·⁻¹)).mapRange conj (map_zero _)
-~~~
+In a related module on the import path, [ClassAdmissibility.AdjointIdempotent](../Proofs/ClassAdmissibility/AdjointIdempotent.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateVectorLocalFactor.lean](ConjugateVectorLocalFactor.lean#L11) at line 11
+- $[ \mathbf{N1} \thinspace k ]$
 
-~~~lean
-def ConjugateVectorParameters : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (n : ℕ) (c : k) (η : (Ad k)ˣ →* ℂ) (S : Set (Pl k)) (A : Sys k) (w : AdelicBoundedContinuous k …
-~~~
+- $( F : G \thinspace k \thinspace n \to \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `AdeleTopologyProperties`.
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace ( 0 : G \thinspace k \thinspace n \to \mathbb{C} ) \thinspace F = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem innerProduct_zero_left₂
+    [AdeleTopologyProperties k]
+    (F : G k n → ℂ) :
+    ip (0 : G k n → ℂ) F = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassInnerProduct"]
+    m1["AdjointIdempotent"]
+    m2["SphericalSquareEstimates"]
+    m3["SmoothingKernels"]
+    m4["Statement"]
+    m5["ConvolutionEigenspaces"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[ClassAdmissibility.ClassInnerProduct](ClassInnerProduct.lean) · [ClassAdmissibility.AdjointIdempotent](../Proofs/ClassAdmissibility/AdjointIdempotent.lean) · [GodementJacquet.SphericalSquareEstimates](../GodementJacquet/SphericalSquareEstimates.lean) · [KernelsHeckeCharacters.SmoothingKernels](../KernelsHeckeCharacters/SmoothingKernels.lean) · [WhittakerRays.Statement](../WhittakerRays/Statement.lean) · [ClassAdmissibility.ConvolutionEigenspaces](ConvolutionEigenspaces.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalZetaFunction | 2 | [ClassAdmissibility/ClassInnerProduct](ClassInnerProduct.lean) → [LocalZetaFunction/ModuliAndShifts](../LocalZetaFunction/ModuliAndShifts.lean) |
 | ArchimedeanModels | 1 | [ClassAdmissibility/ClassInnerProduct](ClassInnerProduct.lean) → [ArchimedeanModels/KernelOperatorDefs](../ArchimedeanModels/KernelOperatorDefs.lean) |
 | RecurrencesAndSeparation | 1 | [ClassAdmissibility/ClassInnerProduct](ClassInnerProduct.lean) → [RecurrencesAndSeparation/WhittakerRecurrences](../RecurrencesAndSeparation/WhittakerRecurrences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FlagLayers](FlagLayers.lean), imported by [Wild
 
 [Tiles/FlagLayers](FlagLayers.lean) → [Base/BoxCells](../Wild/Base/BoxCells.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FlagLayers.lean](FlagLayers.lean#L69) at line 69
+## Statement of `lo_zero`
 
-~~~lean
-theorem sum_cells_le {r : ℕ} {b : ℝ≥0∞} (h : ∀ j, cone G c (Q j) (Q (j + r)) ≤ b) (m : ℕ) :
-~~~
+In this directory, [Tiles.BoxSpans](BoxSpans.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxSpans.lean](BoxSpans.lean#L209) at line 209
+- $( n )$
 
-~~~lean
-theorem Grid.IsTame.exists_fills (t : 𝔹.IsTame A) (pos : 0 < δ) : ∃ n : ℕ, ∀ ⦃B : Box 𝔹⦄ ⦃b e Z⦄, n ≤ b → n ≤ e * B.m → B.Lat Z → B.lo b e ≤ Z →
-~~~
+The conclusion is
+
+$$
+B . \mathsf{lo} \thinspace n \thinspace 0 = B . \mathsf{hi} \land B . \mathsf{lo} \thinspace 0 \thinspace n = B . \mathsf{hi}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lo_zero
+    (n) :
+    B.lo n 0 = B.hi ∧ B.lo 0 n = B.hi
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BezoutGenerator"]
+    m1["BoxSpans"]
+    m2["TiledFamilyComparison"]
+    m3["Twist"]
+    m4["Bundle"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Tiles.BezoutGenerator](BezoutGenerator.lean) · [Tiles.BoxSpans](BoxSpans.lean) · [Tiles.TiledFamilyComparison](TiledFamilyComparison.lean) · [Base.Twist](../Wild/Base/Twist.lean) · [Boxes.Bundle](../Local/Subquotient/Boxes/Bundle.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Local | 3 | [Tiles/BoxSpans](BoxSpans.lean) → [Boxes/Bundle](../Local/Subquotient/Boxes/Bundle.lean) |
 | Cone | 2 | [Tiles/TiledFamilyComparison](TiledFamilyComparison.lean) → [Cone/Gauge](../Cone/Gauge.lean) |
 | LongSheaves | 1 | [Tiles/Defs](Defs.lean) → [GlobalPolarisation/LatticeChainInjection](../LongSheaves/GlobalPolarisation/LatticeChainInjection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

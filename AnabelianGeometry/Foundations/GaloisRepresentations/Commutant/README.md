@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [PadicHodgeTheory
 
 [Commutant/Main](Main.lean) → [PeriodVanishing/Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `psi_root`
 
-~~~lean
-theorem sizeBounds_of_parts (hCT : DimensionCount₃) (hAI : IrreducibleMatrixSetStatement) (hC3 : C3) (hBd : Bd) (hG4 : G4) (hPk : EquivariantMapCountLatticeHypotheses) (hU4 : U4) (hK1 : K1) :
-~~~
+In this directory, [Commutant.AdjoinRootAction](AdjoinRootAction.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Reduction.lean](Reduction.lean#L16) at line 16
+- $\lbrace K \thinspace V : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem sizeBounds_of_galoisActionCommutes (hCT : DimensionCount₃) (hAI : IrreducibleMatrixSetStatement) (hC3 : C3) (hBd : Bd) (hG4 : G4) (hPk : EquivariantMapCountLatticeHypotheses) (hEq : GaloisAction…
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{AddCommGroup} \thinspace V ]$
+
+- $[ \mathsf{Module} \thinspace K \thinspace V ]$
+
+- $( q : \mathsf{Polynomial} \thinspace K )$
+
+- $( a : \mathsf{Module} . \mathsf{End} \thinspace K \thinspace V )$
+
+- $( h : \mathsf{Polynomial} . \mathsf{aeval} \thinspace a \thinspace q = 0 )$
+
+The conclusion is
+
+$$
+\mathsf{psi} \thinspace q \thinspace a \thinspace h \thinspace ( \mathsf{AdjoinRoot} . \mathsf{root} \thinspace q ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psi_root
+    {K V : Type}
+    [Field K]
+    [AddCommGroup V]
+    [Module K V]
+    (q : Polynomial K)
+    (a : Module.End K V)
+    (h : Polynomial.aeval a q = 0) :
+    psi q a h (AdjoinRoot.root q) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjoinRootAction"]
+    m1["EndomorphismGeneration"]
+    m2["StableSubspaceDimension"]
+    m3["Reduction"]
+    m4["NoHalfDimensional<br/>Subspace"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[Commutant.AdjoinRootAction](AdjoinRootAction.lean) · [Commutant.EndomorphismGeneration](EndomorphismGeneration.lean) · [Commutant.StableSubspaceDimension](StableSubspaceDimension.lean) · [Commutant.Reduction](Reduction.lean) · [Commutant.NoHalfDimensionalSubspace](NoHalfDimensionalSubspace.lean)
 
 ## Files here
 
@@ -65,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 1 | [Commutant/Main](Main.lean) → [PeriodVanishing/Main](../../PadicHodgeTheory/PeriodVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

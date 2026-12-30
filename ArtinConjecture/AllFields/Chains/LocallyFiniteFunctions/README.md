@@ -16,17 +16,47 @@ One exit from this directory is [FundamentalFamilies](FundamentalFamilies.lean),
 
 [LocallyFiniteFunctions/FundamentalFamilies](FundamentalFamilies.lean) → [Conjugation/Pullback](../../Complexes/OrdinaryChains/Conjugation/Pullback.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalFamilies.lean](FundamentalFamilies.lean#L138) at line 138
+## Statement of `inc_ne`
 
-~~~lean
-theorem Fib.IsFund.glue {α' : G →* Equiv.Perm 𝒜'} {good' f'} (h : 𝔉.IsFund D α good f) (h' : 𝔉.IsFund D α' good' f')
-~~~
+In this directory, [LocallyFiniteFunctions.Basic](Basic.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TopHomology.lean](TopHomology.lean#L266) at line 266
+- $( h : \mathsf{inc} \thinspace t \thinspace u \ne 0 )$
 
-~~~lean
-theorem IsFam.cls_congr (h : 𝔉.IsFam D α good f) (s : IsSoft α good ρ mv S ℓ) (s' : IsSoft α good ρ mv S ℓ') (hu : IsSection α ρ S ℓ u) :
-~~~
+The conclusion is
+
+$$
+t \subseteq u \land t . \mathsf{length} + 1 = u . \mathsf{length}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inc_ne
+    (h : inc t u ≠ 0) :
+    t ⊆ u ∧ t.length + 1 = u.length
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalChainDefs"]
+    m1["Basic"]
+    m2["EquivariantFunctions"]
+    m3["StaircaseDefs"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Chains.FundamentalChainDefs](../FundamentalChainDefs.lean) · [LocallyFiniteFunctions.Basic](Basic.lean) · [LocallyFiniteFunctions.EquivariantFunctions](EquivariantFunctions.lean) · [BrauerQuotient.StaircaseDefs](../../SphereSpectrum/BrauerQuotient/StaircaseDefs.lean) · [FundamentalFamily.Defs](../../SphereSpectrum/BrauerQuotient/FundamentalFamily/Defs.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PoincareDuality | 2 | [LocallyFiniteFunctions/FundamentalFamilies](FundamentalFamilies.lean) → [PoincareDuality/Main](../PoincareDuality/Main.lean) |
 | Cuts | 1 | [LocallyFiniteFunctions/EquivariantFunctions](EquivariantFunctions.lean) → [Cuts/PeriodicDuality](../Cuts/PeriodicDuality.lean) |
 | FundamentalFamily.lean | 1 | [LocallyFiniteFunctions/TopHomology](TopHomology.lean) → [Chains/FundamentalFamily](../FundamentalFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

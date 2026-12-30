@@ -16,17 +16,47 @@ One exit from this directory is [PolynomialAction](PolynomialAction.lean), impor
 
 [MonomialRestriction/PolynomialAction](PolynomialAction.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PolynomialAction.lean](PolynomialAction.lean#L7) at line 7
+## Statement of `le_exp_iff`
 
-~~~lean
-theorem ArtinGalois.Fam.faithfulActionOfAffineWeyl_holds : ArtinGalois.Fam.FaithfulActionOfAffineWeyl := by
-~~~
+In this directory, [MonomialRestriction.LocalGroup](LocalGroup.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductConvolution.lean](ProductConvolution.lean#L173) at line 173
+- $( a : \mathsf{WithZero} \thinspace ( \mathsf{Multiplicative} \thinspace \mathbb{Z} ) )$
 
-~~~lean
-theorem ArtinGalois.Fam.heckeProductOfLocalBijection_holds : ArtinGalois.Fam.HeckeProductOfLocalBijection := by
-~~~
+The conclusion is
+
+$$
+a \le \mathsf{WithZero} . \mathsf{exp} \thinspace ( - ( ( 1 : \mathbb{N} ) : \mathbb{Z} ) ) \leftrightarrow a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_exp_iff
+    (a : WithZero (Multiplicative ℤ)) :
+    a ≤ WithZero.exp (-((1 : ℕ) : ℤ)) ↔ a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilDeligneComparison"]
+    m1["LocalGroup"]
+    m2["CyclicChains"]
+    m3["LocalDegree"]
+    m4["Reindexing"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalLanglands.WeilDeligneComparison](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/WeilDeligneComparison.lean) · [MonomialRestriction.LocalGroup](LocalGroup.lean) · [CMBaseChange.CyclicChains](../../../../Functoriality/SmallRank/AutomorphicForms/CMBaseChange/CyclicChains.lean) · [Completions.LocalDegree](../../LocalFields/Completions/LocalDegree.lean) · [MonomialRestriction.Reindexing](Reindexing.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 12 | [MonomialRestriction/PolynomialAction](PolynomialAction.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

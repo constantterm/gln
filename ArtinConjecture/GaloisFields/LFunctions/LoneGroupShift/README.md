@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [LoneGroupShift/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L26) at line 26
+## Statement of `exists_small_of_large_parameter`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.loneGroupFirstReduction_holds : ArtinGalois.MeanValueTheory.LoneGroupFirstReduction := by
-~~~
+In this directory, [LoneGroupShift.ContourContinuity](ContourContinuity.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedTermBound.lean](ShiftedTermBound.lean#L39) at line 39
+- $( W : \mathbf{N1} \thinspace B )$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.loneGroupSecondReduction_holds : ArtinGalois.MeanValueTheory.LoneGroupSecondReduction := by
-~~~
+- $( c : \mathsf{Consts} )$
+
+Here $\mathbf{N1}$ denotes `TowerWithFamilies`.
+
+The conclusion is
+
+$$
+\exists T_{0} , \forall i , T_{0} \le W . T \thinspace i \to \mathsf{Sm} \thinspace W \thinspace c \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_small_of_large_parameter
+    (W : TowerWithFamilies B)
+    (c : Consts) :
+    ∃ T₀, ∀ i, T₀ ≤ W.T i → Sm W c i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineWeightIntegral"]
+    m1["ContourContinuity"]
+    m2["RegularPairFactor"]
+    m3["PairFactorBounded"]
+    m4["WeightIntegrability"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LoneGroupShift.LineWeightIntegral](LineWeightIntegral.lean) · [LoneGroupShift.ContourContinuity](ContourContinuity.lean) · [LoneGroupShift.RegularPairFactor](RegularPairFactor.lean) · [Matchings.PairFactorBounded](../Matchings/PairFactorBounded.lean) · [IntegrandExpansion.WeightIntegrability](../IntegrandExpansion/WeightIntegrability.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegrandExpansion | 2 | [LoneGroupShift/ContourContinuity](ContourContinuity.lean) → [IntegrandExpansion/WeightIntegrability](../IntegrandExpansion/WeightIntegrability.lean) |
 | MeanValueAssembly | 2 | [LoneGroupShift/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | DiagramSum | 1 | [LoneGroupShift/SumOverKinds](SumOverKinds.lean) → [DiagramSum/BoundedMeasurable](../DiagramSum/BoundedMeasurable.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

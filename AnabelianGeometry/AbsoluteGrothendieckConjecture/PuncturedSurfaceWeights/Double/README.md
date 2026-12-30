@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [DeterminantFacto
 
 [Double/Main](Main.lean) → [SurfaceGroups/CentralizersNormalizers](../../DeterminantFactorization/SurfaceGroups/CentralizersNormalizers.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L70) at line 70
+## Statement of `dbl_l_conj`
 
-~~~lean
-theorem dbl_main : ExistsSurfaceDouble p := by
-~~~
+In this directory, [Double.IntersectionForm](IntersectionForm.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneRelatorUniversalProperty.lean](OneRelatorUniversalProperty.lean#L234) at line 234
+- $( \mathsf{hl} : \forall a \thinspace b , l \thinspace ( a \cdot b ) = l \thinspace a + l \thinspace b )$
 
-~~~lean
-theorem dbl_surfUniq (A B : Fin G → (⊤ : Subgroup D)) (hS : SurfSys p ⊤ G A B)
-~~~
+- $( a \thinspace b : D )$
+
+The conclusion is
+
+$$
+l \thinspace ( a \cdot b \cdot a^{-1} ) = l \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dbl_l_conj
+    (hl : ∀ a b, l (a * b) = l a + l b)
+    (a b : D) :
+    l (a * b * a⁻¹) = l b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelatorSplitting"]
+    m1["IntersectionForm"]
+    m2["UniversalProperty"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Double.RelatorSplitting](RelatorSplitting.lean) · [Double.IntersectionForm](IntersectionForm.lean) · [Double.UniversalProperty](UniversalProperty.lean) · [Double.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroAndOpenSubgroups | 4 | [Double/Main](Main.lean) → [FreeSystems/CuspClassRelation](../../GenusZeroAndOpenSubgroups/FreeSystems/CuspClassRelation.lean) |
 | TowersAndLogarithmicForms | 4 | [Double/Main](Main.lean) → [CuspsOfOpenSubgroups/MarkingAndOrbits](../../TowersAndLogarithmicForms/CuspsOfOpenSubgroups/MarkingAndOrbits.lean) |
 | DeterminantFactorization | 3 | [Double/Main](Main.lean) → [SurfaceGroups/CentralizersNormalizers](../../DeterminantFactorization/SurfaceGroups/CentralizersNormalizers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

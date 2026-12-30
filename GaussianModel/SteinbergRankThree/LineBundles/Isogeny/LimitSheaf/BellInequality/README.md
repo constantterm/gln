@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LimitSheaf/Piece
 
 [BellInequality/Main](Main.lean) → [PieceSelection/NearlyFlatFamily](../PieceSelection/NearlyFlatFamily.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `exists_multiple`
 
-~~~lean
-theorem exists_bell_tests (e : Bool ↪ ι) : ∃ (C : ℝ) (𝒮 : Finset (ι → ℤ)), ∀ η > (0 : ℝ), ∃ m > (0 : ℕ), ∃ 𝒯 : Finset (Test τ),
-~~~
+In this directory, [BellInequality.FiniteTests](FiniteTests.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Comparison.lean](Comparison.lean#L8) at line 8
+- $\lbrace u \thinspace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem sum_value_le (W : ∀ i, S.Piece P i) (e : Bool ↪ ι) {T : ℕ} {y : Bool → Pt → ℂ} (le : P ≤ Q) (hT : 0 < T) (card : Fintype.card Pt = 8 * T)
-~~~
+- $( \mathsf{hu} : 0 \lt u )$
+
+- $( \mathsf{hx} : 0 \le x )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , x \le u \cdot n \land u \cdot n \le x + u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_multiple
+    {u x : ℝ}
+    (hu : 0 < u)
+    (hx : 0 ≤ x) :
+    ∃ n : ℕ, x ≤ u * n ∧ u * n ≤ x + u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteTests"]
+    m2["Main"]
+    m3["Mixture"]
+    m4["NearlyFlatFamily"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BellInequality.Defs](Defs.lean) · [BellInequality.FiniteTests](FiniteTests.lean) · [BellInequality.Main](Main.lean) · [BellInequality.Mixture](Mixture.lean) · [PieceSelection.NearlyFlatFamily](../PieceSelection/NearlyFlatFamily.lean)
 
 ## Subdirectories
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PieceSelection | 1 | [BellInequality/Main](Main.lean) → [PieceSelection/NearlyFlatFamily](../PieceSelection/NearlyFlatFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

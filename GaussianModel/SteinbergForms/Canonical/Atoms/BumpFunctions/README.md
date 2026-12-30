@@ -16,17 +16,45 @@ One exit from this directory is [Centre](Centre.lean), imported by [Definite/For
 
 [BumpFunctions/Centre](Centre.lean) → [Forms/TestFunctionAction](../../../Definite/Forms/TestFunctionAction.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Centre.lean](Centre.lean#L50) at line 50
+## Statement of `IsTile.area_pos`
 
-~~~lean
-theorem null_fibre {A : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [LocallyCompactSpace A] [SecondCountableTopology A] [MeasurableSpace A] [BorelSpace A]
-~~~
+In this directory, [BumpFunctions.UniformAtom](UniformAtom.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L74) at line 74
+- $\lbrace \psi : \mathsf{Cell} \thinspace H \rbrace$
 
-~~~lean
-theorem Rules.atoms (h : Rules (𝓝[>] 0) j act l F M) (op : (𝓝 1).map act = 𝓝 1) (f : Forgets j Γ φ act μ) (big : (10 * n) ^ 6 ≤ ℓ)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsTile} \thinspace \psi \to 0 \lt \psi . \mathsf{area}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTile.area_pos
+    {ψ : Cell H} :
+    IsTile ψ → 0 < ψ.area
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tile"]
+    m1["UniformAtom"]
+    m2["GaussUnits.Main"]
+    m3["BumpFunctions.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BumpFunctions.Tile](Tile.lean) · [BumpFunctions.UniformAtom](UniformAtom.lean) · [GaussUnits.Main](../../../HodgeMetric/GaussUnits/Main.lean) · [BumpFunctions.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Definite | 4 | [BumpFunctions/Centre](Centre.lean) → [Forms/TestFunctionAction](../../../Definite/Forms/TestFunctionAction.lean) |
 | Main.lean | 2 | [BumpFunctions/Centre](Centre.lean) → [Atoms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

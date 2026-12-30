@@ -16,17 +16,53 @@ One exit from this directory is [PadicLogarithm](PadicLogarithm.lean), imported 
 
 [WeightSpace/PadicLogarithm](PadicLogarithm.lean) → [DeRhamFamilies/AllPrimes](../DeRhamFamilies/AllPrimes.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PadicLogarithm.lean](PadicLogarithm.lean#L10) at line 10
+## Statement of `plog_one_add_coord_of_isOfFinOrder`
 
-~~~lean
-def PadicLogMulPrincipalUnits : Prop := ∀ x y : Qp p, ‖x - 1‖ < 1 → ‖y - 1‖ < 1 → padicLogarithm (x * y) = padicLogarithm x + padicLogarithm y
-~~~
+In this directory, [WeightSpace.FiniteOrderCountable](FiniteOrderCountable.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Connectedness.lean](Connectedness.lean#L9) at line 9
+- $\lbrace \theta : \mathsf{Chars} \thinspace p \thinspace \sigma \rbrace$
 
-~~~lean
-def WtLog : Prop := ∀ (σ : Type) [Fintype σ] (π : Γ p → σ → ℤ_[p]) (H : Subgroup (Γ p)) (χ : Chars p σ) (s : Γ p),
-~~~
+- $( h : \mathsf{IsOfFinOrder} \thinspace \theta )$
+
+- $( i : \sigma )$
+
+The conclusion is
+
+$$
+\mathsf{padicLogarithm} \thinspace ( 1 + \mathsf{coord} \thinspace \theta \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plog_one_add_coord_of_isOfFinOrder
+    {θ : Chars p σ}
+    (h : IsOfFinOrder θ)
+    (i : σ) :
+    padicLogarithm (1 + coord θ i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdentityTheorem<br/>Conjugates"]
+    m1["FiniteOrderCountable"]
+    m2["PolydiscCharacters"]
+    m3["Weights"]
+    m4["TranslateSeries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightSpace.IdentityTheoremConjugates](IdentityTheoremConjugates.lean) · [WeightSpace.FiniteOrderCountable](FiniteOrderCountable.lean) · [PadicPeriods.PolydiscCharacters](../../../SolubleLayers/PadicPeriods/PolydiscCharacters.lean) · [PadicPeriods.Weights](../../../SolubleLayers/PadicPeriods/Weights.lean) · [WeightSpace.TranslateSeries](TranslateSeries.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [WeightSpace/Connectedness](Connectedness.lean) → [TwistFamilies/IdentityTheorem](../../../SolubleLayers/AutomorphicForms/TwistFamilies/IdentityTheorem.lean) |
 | Characters | 1 | [WeightSpace/Connectedness](Connectedness.lean) → [Characters/CharacterBalls](../Characters/CharacterBalls.lean) |
 | DeRhamFamilies | 1 | [WeightSpace/PadicLogarithm](PadicLogarithm.lean) → [DeRhamFamilies/AllPrimes](../DeRhamFamilies/AllPrimes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

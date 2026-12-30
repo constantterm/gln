@@ -16,17 +16,46 @@ One exit from this directory is [GaloisRepresentations](GaloisRepresentations.le
 
 [UnitaryGroups/GaloisRepresentations](GaloisRepresentations.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisRepresentations.lean](GaloisRepresentations.lean#L31) at line 31
+## Statement of `galois_dual_and_conj`
 
-~~~lean
-theorem galWeakTR : GaloisRepSelfDualTotallyReal := galWeakTR_of (galoisTotallyRealSelfDual₂ s)
-~~~
+In this directory, [UnitaryGroups.DefiniteGroup](DefiniteGroup.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConvergenceNonvanishing.lean](ConvergenceNonvanishing.lean#L18) at line 18
+Here $\mathbf{N1}$ denotes `GaloisRepresentationsOfDefiniteForms`, $\mathbf{N2}$ denotes `GaloisRepresentationsOfCuspForms`.
 
-~~~lean
-theorem nonVanU (h : UnitaryBaseChange.ULiftK) (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) : AutomorphicTensorProduct.NonVan := nonVan I F UnitaryLift.tUnrE
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \land \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_dual_and_conj :
+    GaloisRepresentationsOfDefiniteForms ∧ GaloisRepresentationsOfCuspForms
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSide"]
+    m1["DefiniteGroup"]
+    m2["FrobeniusElements"]
+    m3["HeckePolynomialLimits"]
+    m4["GaloisRepresentations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[UnitaryGroups.GeometricSide](GeometricSide.lean) · [UnitaryGroups.DefiniteGroup](DefiniteGroup.lean) · [ConjugateSelfDual.FrobeniusElements](../../GaloisRepresentations/ConjugateSelfDual/FrobeniusElements.lean) · [ConjugateSelfDual.HeckePolynomialLimits](../../GaloisRepresentations/ConjugateSelfDual/HeckePolynomialLimits.lean) · [UnitaryGroups.GaloisRepresentations](GaloisRepresentations.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProduct | 2 | [UnitaryGroups/ConvergenceNonvanishing](ConvergenceNonvanishing.lean) → [TensorProduct/FromCohomology](../TensorProduct/FromCohomology.lean) |
 | AutomorphicForms | 1 | [UnitaryGroups/GaloisRepresentations](GaloisRepresentations.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
 | BaseChangeAndInduction | 1 | [UnitaryGroups/ConvergenceNonvanishing](ConvergenceNonvanishing.lean) → [BaseChangeAndInduction/CMFields](../BaseChangeAndInduction/CMFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

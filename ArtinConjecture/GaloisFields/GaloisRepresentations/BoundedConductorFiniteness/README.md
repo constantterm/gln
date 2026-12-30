@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Epsil
 
 [BoundedConductorFiniteness/Main](Main.lean) → [EpsilonStability/Main](../../LFunctions/EpsilonStability/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `one_ex`
 
-~~~lean
-theorem ArtinGalois.ConditionalReductions.nFinCond_holds : ArtinGalois.ConditionalReductions.NFinCond := by
-~~~
+In this directory, [BoundedConductorFiniteness.ProjectionFormula](ProjectionFormula.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedTwist.lean](UnramifiedTwist.lean#L53) at line 53
+- $( \mathsf{hB} : \mathsf{WDb} )$
 
-~~~lean
-theorem unramifiedTwist_of_twist_trace_eq (hA : WDa) {x : LocalCorrespondence.LF} {d m : ℕ} (P : WD x d) (U : WD x m) (hP : P.N = 0) (hU : U.N = 0) (z : ℂ)
-~~~
+- $( x : \mathbf{N1} . \mathsf{LF} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists o : \mathsf{WD} \thinspace x \thinspace 1 , o . N = 0 \land o . \mathsf{tr} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_ex
+    (hB : WDb)
+    (x : LocalCorrespondence.LF) :
+    ∃ o : WD x 1, o.N = 0 ∧ o.tr = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EpsilonExponent"]
+    m1["ProjectionFormula"]
+    m2["ConjugateRestrictions"]
+    m3["UnramifiedTwist"]
+    m4["EpsilonInductivity"]
+    m5["UpperBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[BoundedConductorFiniteness.EpsilonExponent](EpsilonExponent.lean) · [BoundedConductorFiniteness.ProjectionFormula](ProjectionFormula.lean) · [WeilDeligne.ConjugateRestrictions](../WeilDeligne/ConjugateRestrictions.lean) · [BoundedConductorFiniteness.UnramifiedTwist](UnramifiedTwist.lean) · [BoundedConductorFiniteness.EpsilonInductivity](EpsilonInductivity.lean) · [ConductorRestriction.UpperBound](../ConductorRestriction/UpperBound.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConductorRestriction | 4 | [BoundedConductorFiniteness/EpsilonInductivity](EpsilonInductivity.lean) → [ConductorRestriction/UpperBound](../ConductorRestriction/UpperBound.lean) |
 | LFunctions | 2 | [BoundedConductorFiniteness/Main](Main.lean) → [EpsilonStability/Main](../../LFunctions/EpsilonStability/Main.lean) |
 | DepthRestriction | 1 | [BoundedConductorFiniteness/EpsilonInductivity](EpsilonInductivity.lean) → [DepthRestriction/ConjugateCharacters](../DepthRestriction/ConjugateCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

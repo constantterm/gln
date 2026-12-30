@@ -16,11 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [GeneralLinear/Pa
 
 [LogarithmicDerivatives/Defs](Defs.lean) → [PairGroupings/Statement](../PairGroupings/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L12) at line 12
+## Statement of `mem_multisetTensor_iff`
 
-~~~lean
-def nl (H : ℂ → ℂ) (u : ℝ) (m : ℕ) (s : ℂ) : ℂ := m / (s - 1 - u * I) - logDeriv H s
-~~~
+In a related module on the import path, [PairGroupings.TensorMembership](../Proofs/PairGroupings/TensorMembership.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
+
+- $\lbrace z : \mathbb{C} \rbrace$
+
+The conclusion is
+
+$$
+z \in \mathsf{ten} \thinspace a \thinspace b \leftrightarrow \exists x \in a , \exists y \in b , x \cdot y = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_multisetTensor_iff
+    {a b : Multiset ℂ}
+    {z : ℂ} :
+    z ∈ ten a b ↔ ∃ x ∈ a, ∃ y ∈ b, x * y = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["TensorMembership"]
+    m2["Defs"]
+    m3["ClosedFamilyPoleOrders"]
+    m4["PartialLFunctions"]
+    m5["PairContinuationPole"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m5 --> m2
+```
+
+[PairGroupings.Statement](../PairGroupings/Statement.lean) · [PairGroupings.TensorMembership](../Proofs/PairGroupings/TensorMembership.lean) · [LogarithmicDerivatives.Defs](Defs.lean) · [EulerProductPoles.ClosedFamilyPoleOrders](../EulerProductPoles/ClosedFamilyPoleOrders.lean) · [RankinSelbergIntegrals.PartialLFunctions](../RankinSelbergIntegrals/PartialLFunctions.lean) · [Background.PairContinuationPole](../Background/PairContinuationPole.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PairGroupings | 1 | [LogarithmicDerivatives/Defs](Defs.lean) → [PairGroupings/Statement](../PairGroupings/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

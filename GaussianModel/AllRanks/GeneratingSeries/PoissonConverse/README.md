@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [AllRanks/Lab
 
 [PoissonConverse/Lemmas](Lemmas.lean) → [LabelsAndSlopes/ArrivalTimes](../../LabelsAndSlopes/ArrivalTimes.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L144) at line 144
+## Statement of `expTwoPiI_eq_one`
 
-~~~lean
-theorem integral_expTwoPiI {N : ℝ} (p : 0 < N) (m : ι → ℤ) :
-~~~
+In this directory, [PoissonConverse.Lemmas](Lemmas.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L27) at line 27
+- $\lbrace x : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_atoms (hb : 2 ≤ b) {H R : α → ℝ} (r : Bounded H R) {w : α → Bool → (ι → ℝ) → ℝ} (wt : ∀ a s, Weight (R a) (w a s))
-~~~
+The conclusion is
+
+$$
+\mathsf{ee} \thinspace x = 1 \leftrightarrow \exists m : \mathbb{Z} , x = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expTwoPiI_eq_one
+    {x : ℝ} :
+    ee x = 1 ↔ ∃ m : ℤ, x = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AtomicDistributions"]
+    m2["ArrivalTimes"]
+    m3["CosetProducts"]
+    m4["ConcaveTimes"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[PoissonConverse.Lemmas](Lemmas.lean) · [PoissonConverse.AtomicDistributions](AtomicDistributions.lean) · [LabelsAndSlopes.ArrivalTimes](../../LabelsAndSlopes/ArrivalTimes.lean) · [GeneratingSeries.CosetProducts](../CosetProducts.lean) · [LabelsAndSlopes.ConcaveTimes](../../LabelsAndSlopes/ConcaveTimes.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CosetProducts.lean | 1 | [PoissonConverse/AtomicDistributions](AtomicDistributions.lean) → [GeneratingSeries/CosetProducts](../CosetProducts.lean) |
 | LabelsAndSlopes | 1 | [PoissonConverse/Lemmas](Lemmas.lean) → [LabelsAndSlopes/ArrivalTimes](../../LabelsAndSlopes/ArrivalTimes.lean) |
 | RiemannSums.lean | 1 | [PoissonConverse/Main](Main.lean) → [GeneratingSeries/RiemannSums](../RiemannSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

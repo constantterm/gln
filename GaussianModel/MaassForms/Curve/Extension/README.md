@@ -16,17 +16,47 @@ One exit from this directory is [Ultraproduct](Ultraproduct.lean), imported by [
 
 [Extension/Ultraproduct](Ultraproduct.lean) → [Curve/Extension](../Extension.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultraproduct.lean](Ultraproduct.lean#L145) at line 145
+## Statement of `exists_lifts`
 
-~~~lean
-theorem Curve.exists_uprod (C : ∀ i, Curve (K i) G P) {c V} (b : ∀ i, (C i).bound = c ∧ (C i).nhd = V)
-~~~
+In this directory, [Extension.PointUltrapower](PointUltrapower.lean#L205) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Descent.lean](Descent.lean#L23) at line 23
+- $( E^{\prime} : \mathsf{Divisor} \thinspace G \thinspace P^{\prime} )$
 
-~~~lean
-theorem Ground.exists_curve {C : Curve Ω G P} (F : C.Ground) :
-~~~
+The conclusion is
+
+$$
+\exists E , \Lambda . \mathsf{Lifts} \thinspace E \thinspace E^{\prime} \land \forall i , ( E \thinspace i ) . \mathsf{mass} = E^{\prime} . \mathsf{mass}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_lifts
+    (E' : Divisor G P') :
+    ∃ E, Λ.Lifts E E' ∧ ∀ i, (E i).mass = E'.mass
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Frames"]
+    m1["PointUltrapower"]
+    m2["Ultraproduct"]
+    m3["Extension"]
+    m4["GenericPoints"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Curve.Frames](../Frames.lean) · [Extension.PointUltrapower](PointUltrapower.lean) · [Extension.Ultraproduct](Ultraproduct.lean) · [Curve.Extension](../Extension.lean) · [GroundField.GenericPoints](../GroundField/GenericPoints.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Extension.lean | 1 | [Extension/Ultraproduct](Ultraproduct.lean) → [Curve/Extension](../Extension.lean) |
 | Slopes | 1 | [Extension/Descent](Descent.lean) → [Slopes/FullFunctionField](../Slopes/FullFunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

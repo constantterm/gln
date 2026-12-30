@@ -16,17 +16,47 @@ One exit from this directory is [SectionOne/Part04](SectionOne/Part04.lean), imp
 
 [SectionOne/Part04](SectionOne/Part04.lean) → [Lemmas/Part07](../Part20/Lemmas/Part07.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SectionOne/Part04.lean](SectionOne/Part04.lean#L122) at line 122
+## Statement of `cj`
 
-~~~lean
-theorem c1_of : C1 := c1_holds
-~~~
+In this subtree, [LemmasPart11.Part08](LemmasPart11/Part08.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionOne/Part02.lean](SectionOne/Part02.lean#L114) at line 114
+- $\lbrace x \thinspace y : Z . O \rbrace$
 
-~~~lean
-theorem c0_tail (h : G.Good p x 1) (k0 : k ≠ 0) (z : ¬ ∀ v, G.gv v = 0) : ∃ e i i', i < i' ∧ ∀ l, l = i ∨ l = i' → ∀ H : Subgroup Q, H.Normal → IsClosed (H : Set Q) → (∀ j ≠ l, x j ∈ H) → G.c e ∈ H → x …
-~~~
+The conclusion is
+
+$$
+\mathsf{ActionSendsTo} \thinspace X \thinspace e \thinspace x \thinspace y \leftrightarrow y = \kappa \thinspace h \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cj
+    {x y : Z.O} :
+    ActionSendsTo X e x y ↔ y = κ h x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart11.Part11"]
+    m1["Part08"]
+    m2["LemmasPart12.Part11"]
+    m3["InvariantCharacter"]
+    m4["Part09"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LemmasPart11.Part11](LemmasPart11/Part11.lean) · [LemmasPart11.Part08](LemmasPart11/Part08.lean) · [LemmasPart12.Part11](LemmasPart12/Part11.lean) · [CharacterTransfer.InvariantCharacter](../../AbsoluteGenusZero/CharacterTransfer/InvariantCharacter.lean) · [LemmasPart11.Part09](LemmasPart11/Part09.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ theorem c0_tail (h : G.Good p x 1) (k0 : k ≠ 0) (z : ¬ ∀ v, G.gv v = 0) : �
 | Part21 | 21 | [LemmasPart11/Part03](LemmasPart11/Part03.lean) → [Main/Part03](../Part21/Main/Part03.lean) |
 | Part20 | 7 | [SectionOne/Part04](SectionOne/Part04.lean) → [Lemmas/Part07](../Part20/Lemmas/Part07.lean) |
 | Part23 | 2 | [LemmasPart12/Part02](LemmasPart12/Part02.lean) → [Lemmas/Part20](../Part23/Lemmas/Part20.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

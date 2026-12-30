@@ -16,17 +16,47 @@ One exit from this directory is [KatzMeasureDefs](KatzMeasureDefs.lean), importe
 
 [KroneckerClass/KatzMeasureDefs](KatzMeasureDefs.lean) → [PatchedChains/Defs](../../PatchedComplexes/PatchedChains/Defs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KatzMeasureDefs.lean](KatzMeasureDefs.lean#L16) at line 16
+## Statement of `punct_unit`
 
-~~~lean
-structure IsPow (m : Set (J → Af E) → A) : Prop where
-~~~
+In this subtree, [KatzMeasure.Existence](KatzMeasure/Existence.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace y : \mathsf{Unit} \to \mathsf{Af} \thinspace E \rbrace$
 
-~~~lean
-structure Site (V X A : Type) where
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{punct} \thinspace P \leftrightarrow y \thinspace ( ) \in \mathsf{punct} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem punct_unit
+    {y : Unit → Af E} :
+    y ∈ punct P ↔ y () ∈ punct P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Distributions"]
+    m1["Existence"]
+    m2["Action"]
+    m3["ThetaCocycle"]
+    m4["SczechRelation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Basic.Distributions](Basic/Distributions.lean) · [KatzMeasure.Existence](KatzMeasure/Existence.lean) · [Basic.Action](Basic/Action.lean) · [KatzMeasure.ThetaCocycle](KatzMeasure/ThetaCocycle.lean) · [KatzMeasure.SczechRelation](KatzMeasure/SczechRelation.lean)
 
 ## Subdirectories
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryField | 11 | [Basic/KuhnCube](Basic/KuhnCube.lean) → [KernelFaces/DistributionFamilies](../../EveryField/Operators/KernelFaces/DistributionFamilies.lean) |
 | OrdinaryChains | 11 | [KroneckerClass/Defs](Defs.lean) → [OrdinaryChains/TransferDefs](../OrdinaryChains/TransferDefs.lean) |
 | Boundary | 7 | [Monic/TorusCycle](Affine/Monic/TorusCycle.lean) → [Locality/AbstractLocality](../Boundary/Locality/AbstractLocality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

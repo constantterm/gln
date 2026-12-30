@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [DivisorSpecialisation/Statement](Statement.lean) → [ConstantReduction/DivisorReduction02](../ConstantReduction/DivisorReduction02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `place_valuation_algebraMap_le_one₅`
 
-~~~lean
-def IsRationalValuationSubring {k K : Type} [Field k] [Field K] [Algebra k K] (V : ValuationSubring K) : Prop :=
-~~~
+In this directory, [DivisorSpecialisation.Values](Values.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L141) at line 141
+- $( R : \mathsf{HPlace} \thinspace K \thinspace L )$
 
-~~~lean
-theorem placesSeparateUnderReduction : PlacesSeparateUnderReduction₂ := by
-~~~
+- $( a : K )$
+
+The conclusion is
+
+$$
+R . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace L \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem place_valuation_algebraMap_le_one₅
+    (R : HPlace K L)
+    (a : K) :
+    R.1.valuation (algebraMap K L a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Values"]
+    m2["Residues"]
+    m3["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DivisorSpecialisation.Statement](Statement.lean) · [DivisorSpecialisation.Values](Values.lean) · [ConstantFieldExtension.Residues](../ConstantFieldExtension/Residues.lean) · [DivisorSpecialisation.Part01](Part01.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardFrobenius | 3 | [DivisorSpecialisation/PrincipalOfReductions](PrincipalOfReductions.lean) → [PicardFrobenius/DegreeZero](../PicardFrobenius/DegreeZero.lean) |
 | ConstantReduction | 1 | [DivisorSpecialisation/Statement](Statement.lean) → [ConstantReduction/DivisorReduction02](../ConstantReduction/DivisorReduction02.lean) |
 | Correspondences | 1 | [DivisorSpecialisation/Part01](Part01.lean) → [Correspondences/BaseDivisorFamily](../Correspondences/BaseDivisorFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

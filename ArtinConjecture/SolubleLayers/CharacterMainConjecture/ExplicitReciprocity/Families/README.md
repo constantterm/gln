@@ -16,17 +16,54 @@ One exit from this directory is [Hartogs](Hartogs.lean), imported by [ExplicitRe
 
 [Families/Hartogs](Hartogs.lean) → [ClassFieldTheory/ProPCompletion](../ClassFieldTheory/ProPCompletion.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Hartogs.lean](Hartogs.lean#L210) at line 210
+## Statement of `exists_ne_one`
 
-~~~lean
-theorem exists_projector [IsDiscreteValuationRing R] {S : M p ι →L[ℂ_[p]] M p ι} (hS : M.IsOver R S)
-~~~
+In a related module on the import path, [Unit.Main](../Unit/Main.lean#L197) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( w : \mathbf{N1} \thinspace ( \chi . \mathsf{on} \thinspace A . \mathsf{art} ) \thinspace k )$
 
-~~~lean
-abbrev Char : Type := 𝒢 →ₜ* (PadicAlgCl p)ˣ
-~~~
+- $( \mathsf{hk} : \forall \tau , 1 \le k \thinspace \tau )$
+
+Here $\mathbf{N1}$ denotes `HasIntegerWeights`.
+
+The conclusion is
+
+$$
+\exists a , \chi . \mathsf{toC} \thinspace a \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne_one
+    (w : HasIntegerWeights (χ.on A.art) k)
+    (hk : ∀ τ, 1 ≤ k τ) :
+    ∃ a, χ.toC a ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hartogs"]
+    m1["Main"]
+    m2["Values"]
+    m3["TransformationLaw"]
+    m4["Operators"]
+    m5["ProPCompletion"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Families.Hartogs](Hartogs.lean) · [Unit.Main](../Unit/Main.lean) · [Families.Values](Values.lean) · [Symbols.TransformationLaw](../Symbols/TransformationLaw.lean) · [Families.Operators](Operators.lean) · [ClassFieldTheory.ProPCompletion](../ClassFieldTheory/ProPCompletion.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Unit | 2 | [Families/Hartogs](Hartogs.lean) → [Unit/Main](../Unit/Main.lean) |
 | Zeta | 2 | [Families/Hartogs](Hartogs.lean) → [FlippedTypes/Coinvariants](../../Zeta/FlippedTypes/Coinvariants.lean) |
 | ClassFieldTheory | 1 | [Families/Hartogs](Hartogs.lean) → [ClassFieldTheory/ProPCompletion](../ClassFieldTheory/ProPCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

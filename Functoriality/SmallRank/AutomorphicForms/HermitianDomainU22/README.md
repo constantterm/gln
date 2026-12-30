@@ -16,17 +16,49 @@ One exit from this directory is [BorelElements](BorelElements.lean), imported by
 
 [HermitianDomainU22/BorelElements](BorelElements.lean) → [HermitianMatrices/MatrixInequalities](../../../../Reciprocity/RegularWeight/Analysis/HermitianMatrices/MatrixInequalities.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BorelElements.lean](BorelElements.lean#L1438) at line 1438
+## Statement of `eq_opp_iff`
 
-~~~lean
-theorem eisenstein_moderateGrowth_of_analytic (hC : EisensteinHermitianForm.TermsLocallySummableBound F) (hG : EisensteinHermitianForm.PGrowth F) : EisensteinModerateGrowth₂ F :=
-~~~
+In this directory, [HermitianDomainU22.DiscDecay](DiscDecay.lean#L335) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscDecay.lean](DiscDecay.lean#L1389) at line 1389
+- $( i \thinspace k : \mathsf{RankFourIndex} )$
 
-~~~lean
-theorem exists_family_of_series_products (F : Type) [Field F] [NumberField F] [IsCMField F] :
-~~~
+The conclusion is
+
+$$
+i = \mathsf{dualIndex} \thinspace k \leftrightarrow k = \mathsf{dualIndex} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eq_opp_iff
+    (i k : RankFourIndex) :
+    i = dualIndex k ↔ k = dualIndex i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BorelElements"]
+    m1["DiscDecay"]
+    m2["Defs"]
+    m3["MajorantNorms"]
+    m4["MonodromySquareZero"]
+    m5["ArcFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HermitianDomainU22.BorelElements](BorelElements.lean) · [HermitianDomainU22.DiscDecay](DiscDecay.lean) · [HermitianDomainU22.Defs](Defs.lean) · [HermitianDomainU22.MajorantNorms](MajorantNorms.lean) · [HermitianDomainU22.MonodromySquareZero](MonodromySquareZero.lean) · [HermitianDomainU22.ArcFrames](ArcFrames.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 10 | [HermitianDomainU22/BorelElements](BorelElements.lean) → [HermitianMatrices/MatrixInequalities](../../../../Reciprocity/RegularWeight/Analysis/HermitianMatrices/MatrixInequalities.lean) |
 | Analysis | 6 | [HermitianDomainU22/BorelElements](BorelElements.lean) → [SeveralComplexVariables/BoundedHolomorphicLimits](../../Analysis/SeveralComplexVariables/BoundedHolomorphicLimits.lean) |
 | Lattices | 1 | [HermitianDomainU22/Defs](Defs.lean) → [Minkowski/CovolumeNoShortVectors](../../Lattices/Minkowski/CovolumeNoShortVectors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

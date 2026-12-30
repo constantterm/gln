@@ -16,17 +16,55 @@ One exit from this directory is [Volumes](Volumes.lean), imported by [Model/Fibr
 
 [TotalSpace/Volumes](Volumes.lean) → [FibreSquare/FibrePower](../../MainTheorem/Model/FibreSquare/FibrePower.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Volumes.lean](Volumes.lean#L160) at line 160
+## Statement of `excess_le_diag`
 
-~~~lean
-theorem num_add_eq (e : 𝓢.D = d) (inside : ∀ A : F.Sub Unit, k (L.σ A)) {P T} (p : IsPolytope P) (t : IsPolytope T) (p0 : 0 ≤ P) (t0 : 0 ≤ T) :
-~~~
+In this directory, [TotalSpace.Maps](Maps.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fraction.lean](Fraction.lean#L97) at line 97
+- $\lbrace V : \mathsf{Set} \thinspace F \rbrace$
 
-~~~lean
-theorem map_mem {B : Pads K E'} (b : B.Axioms) (h : X.Axioms) (i : B.F →ₒ X.F) (const : ∀ a, i (emb K _ a) = emb K _ a) {g : E' →+ E}
-~~~
+- $( \mathsf{fin} : V . \mathsf{Finite} )$
+
+- $( q : 0 \lt \Lambda )$
+
+The conclusion is
+
+$$
+\mathsf{excess} \thinspace K \thinspace \Lambda \thinspace V \thinspace \varnothing \le \mathsf{excess} \thinspace ( \mathsf{UltraPower} \thinspace K \thinspace \mathsf{late} ) \thinspace \Lambda \thinspace ( \mathsf{UltraPower} . \mathsf{diag} \thinspace \mathsf{late} \thinspace^{\prime \prime} \thinspace V ) \thinspace \varnothing
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_le_diag
+    {V : Set F}
+    (fin : V.Finite)
+    (q : 0 < Λ) :
+    excess K Λ V ∅ ≤ excess (UltraPower K late) Λ (UltraPower.diag late '' V) ∅
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fraction"]
+    m1["Maps"]
+    m2["Independence"]
+    m3["Main"]
+    m4["CompositumCharts"]
+    m5["CompositumVarieties"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotalSpace.Fraction](Fraction.lean) · [TotalSpace.Maps](Maps.lean) · [TotalSpace.Independence](Independence.lean) · [TotalSpace.Main](Main.lean) · [TotalSpace.CompositumCharts](../../MainTheorem/Model/TotalSpace/CompositumCharts.lean) · [SectionAlgebra.CompositumVarieties](../../Cover/Model/SectionAlgebra/CompositumVarieties.lean)
 
 ## Files here
 
@@ -65,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Cover | 2 | [TotalSpace/Independence](Independence.lean) → [SectionAlgebra/Scalars](../../Cover/Model/SectionAlgebra/Scalars.lean) |
 | JointVariety | 1 | [TotalSpace/Volumes](Volumes.lean) → [JointVariety/Numbers](../JointVariety/Numbers.lean) |
 | Points | 1 | [TotalSpace/Main](Main.lean) → [Points/Fibration](../Points/Fibration.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

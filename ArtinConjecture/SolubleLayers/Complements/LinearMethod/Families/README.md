@@ -16,17 +16,49 @@ One exit from this directory is [ThetaLimits](ThetaLimits.lean), imported by [Li
 
 [Families/ThetaLimits](ThetaLimits.lean) → [FixedPrimes/Main](../FixedPrimes/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaLimits.lean](ThetaLimits.lean#L72) at line 72
+## Statement of `IsBasic.coeff_zero`
 
-~~~lean
-theorem prim (hV : Input M.setting V V₁) : Prim M.setting V (M.lims hF).forms := by
-~~~
+In this directory, [Families.AutomorphicTwists](AutomorphicTwists.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws.lean](Laws.lean#L10) at line 10
+- $( v : \mathsf{QPlace} )$
 
-~~~lean
-theorem Source.laws (𝔰 : Source B) (hW : 0 < W.κ) : (𝔰.values W).Laws :=
-~~~
+The conclusion is
+
+$$
+( \pi . H \thinspace B . \iota \thinspace v ) . \mathsf{coeff} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsBasic.coeff_zero
+    (v : QPlace) :
+    (π.H B.ι v).coeff 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicCharacters"]
+    m1["AutomorphicTwists"]
+    m2["LocalExactness"]
+    m3["OneForm"]
+    m4["Induced"]
+    m5["Norm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LimitFields.AlgebraicCharacters](../../../LinearMethod/Families/LimitFields/AlgebraicCharacters.lean) · [Families.AutomorphicTwists](AutomorphicTwists.lean) · [Assembly.LocalExactness](../Assembly/LocalExactness.lean) · [Families.OneForm](OneForm.lean) · [Axis.Induced](Axis/Induced.lean) · [Families.Norm](Norm.lean)
 
 ## Subdirectories
 
@@ -101,5 +133,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 13 | [Families/Norm](Norm.lean) → [Model/Point](../Purity/Model/Point.lean) |
 | GaloisRepresentations | 11 | [Families/Laws](Laws.lean) → [GaloisRepresentations/Main](../GaloisRepresentations/Main.lean) |
 | Slice | 9 | [Families/Norm](Norm.lean) → [Slice/MeasureOfLayers](../Slice/MeasureOfLayers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

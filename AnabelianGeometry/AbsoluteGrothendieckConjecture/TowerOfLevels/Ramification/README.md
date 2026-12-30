@@ -16,17 +16,60 @@ One exit from this directory is [CentreExistence](CentreExistence.lean), importe
 
 [Ramification/CentreExistence](CentreExistence.lean) → [FiniteCentres/FixedCentre](../FiniteCentres/FixedCentre.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentreExistence.lean](CentreExistence.lean#L56) at line 56
+## Statement of `ramification_lt_one_iff`
 
-~~~lean
-theorem rm_existsCentre (hI : In p) : everyPlaceHasCentre p := by
-~~~
+In this directory, [Ramification.CentreExistence02](CentreExistence02.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteRamification.lean](FiniteRamification.lean#L9) at line 9
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem branchPointsFinite_of_finiteRamifiedCentres (hI : In p) (hF : finiteRamifiedCentres p) : RamificationLocusFinite p :=
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( B : \mathbf{N1} \thinspace K )$
+
+- $( a : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+B . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow a = 0 \lor a^{-1} \notin B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ramification_lt_one_iff
+    {K : Type}
+    [Field K]
+    (B : ValuationSubring K)
+    (a : K) :
+    B.valuation a < 1 ↔ a = 0 ∨ a⁻¹ ∉ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main02"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Ramification.CentreExistence02"]
+    m2["Values"]
+    m3["FiniteZeros02"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.Ramification.CentreExistence02"]
+    m5["FixedCentre02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ramification.Main02](Main02.lean) · [Ramification.CentreExistence02](CentreExistence02.lean) · [Residues.Values](../../ResiduesAndForms/Foundations/Residues/Values.lean) · [Ramification.FiniteZeros02](FiniteZeros02.lean) · [Ramification.CentreExistence02](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/Ramification/CentreExistence02.lean) · [FiniteCentres.FixedCentre02](../FiniteCentres/FixedCentre02.lean)
 
 ## Files here
 
@@ -70,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CoordinateLowerBound | 1 | [Ramification/FormBoundStatement02](FormBoundStatement02.lean) → [CoordinateLowerBound/Main](../CoordinateLowerBound/Main.lean) |
 | DiagonalCoordinateBound | 1 | [Ramification/FormBoundStatement](FormBoundStatement.lean) → [DiagonalCoordinateBound/Main](../DiagonalCoordinateBound/Main.lean) |
 | Main02.lean | 1 | [Ramification/FromFiniteCentres](FromFiniteCentres.lean) → [TowerOfLevels/Main02](../Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

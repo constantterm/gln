@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [CrystalLimit/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `adic`
 
-~~~lean
-theorem det_frob_pow {p : ℕ} [Fact p.Prime] {T : Framed ℤ_[p] ι κ m b} (Φ : Crystal T.toSys) {n : ℕ} (hn : 0 < n) {α : ℂ_[p]} (hα : α ∈ T.points n) :
-~~~
+In this directory, [CrystalLimit.Compactness](Compactness.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Wronskian.lean](Wronskian.lean#L55) at line 55
+Here $\mathbf{N1}$ denotes `_`.
 
-~~~lean
-theorem det_pow {f : R →+* K} (hf : Function.Injective f) {T : Framed R ι κ m b} {g : Matrix ι ι R⟦X⟧}
-~~~
+The conclusion is
+
+$$
+\mathsf{Adic} \thinspace \mathbb{Z} \mathbf{N1} [ p ] \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adic :
+    Adic ℤ_[p] p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Compactness"]
+    m2["Divisibility"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Frobenius.Defs](../Defs.lean) · [CrystalLimit.Compactness](Compactness.lean) · [Frobenius.Divisibility](../Divisibility.lean) · [CrystalLimit.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitRoots.lean | 1 | [CrystalLimit/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

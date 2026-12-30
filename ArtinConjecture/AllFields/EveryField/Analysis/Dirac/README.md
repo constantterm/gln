@@ -16,17 +16,48 @@ One exit from this directory is [DistributionDefs](DistributionDefs.lean), impor
 
 [Dirac/DistributionDefs](DistributionDefs.lean) → [ThreeCircles/Main](../ThreeCircles/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [DistributionDefs.lean](DistributionDefs.lean#L31) at line 31
+## Statement of `exists_eq_classicalFunction`
 
-~~~lean
-structure IsDirac (d : ℕ → GL (Fin N) K →₀ C.Rec.M p (F.Idx N)) : Prop where
-~~~
+In this directory, [Dirac.ClassicalFunctions](ClassicalFunctions.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DistributionRules.lean](DistributionRules.lean#L286) at line 286
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem tt_pol {Φ φ : GL (Fin N) K → ℂ_[p]} (hΦ : IsCc Φ) (f : Emb p K → MvPolynomial (Fin N × Fin N) ℂ_[p]) {k : Emb p K → ℤ} (hk : ∀ σ ∈ cmType K s, N ≤ k σ)
-~~~
+- $( \mathsf{hf} : f \in \mathsf{doms} \thinspace N \thinspace K \thinspace s \thinspace h )$
+
+The conclusion is
+
+$$
+\exists \Psi \thinspace g \thinspace Q , \mathsf{IsCc} \thinspace \Psi \land f = \mathsf{cfn} \thinspace F \thinspace s \thinspace \Psi \thinspace g \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_classicalFunction
+    {f}
+    (hf : f ∈ doms N K s h) :
+    ∃ Ψ g Q, IsCc Ψ ∧ f = cfn F s Ψ g Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DistributionDefs"]
+    m1["ClassicalFunctions"]
+    m2["Properties"]
+    m3["DistributionRules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Dirac.DistributionDefs](DistributionDefs.lean) · [Dirac.ClassicalFunctions](ClassicalFunctions.lean) · [LocalModel.Properties](../../../../SolubleLayers/LinearMethod/LocalModel/Properties.lean) · [Dirac.DistributionRules](DistributionRules.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Continuation | 1 | [Dirac/DistributionDefs](DistributionDefs.lean) → [Continuation/Defs](../Continuation/Defs.lean) |
 | ThreeCircles | 1 | [Dirac/DistributionDefs](DistributionDefs.lean) → [ThreeCircles/Main](../ThreeCircles/Main.lean) |
 | TrivialZeros | 1 | [Dirac/DistributionRules](DistributionRules.lean) → [TrivialZeros/Coordinates](../TrivialZeros/Coordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

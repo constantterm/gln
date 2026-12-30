@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Four
 
 [LargeSieve/Main](Main.lean) → [FourthMoment/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L204) at line 204
+## Statement of `cis_add`
 
-~~~lean
-theorem _root_.Automorphic.Fourth.sieve : Sieve F := by
-~~~
+In this directory, [LargeSieve.BesselAdditiveLargeSieve](BesselAdditiveLargeSieve.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BesselAdditiveLargeSieve.lean](BesselAdditiveLargeSieve.lean#L100) at line 100
+- $( x \thinspace y )$
 
-~~~lean
-theorem additive (κ : Type) [Fintype κ] : ∃ C ≥ (0 : ℝ), ∀ {ι J : Type} {s : Finset ι} {t : Finset J} (L : ℕ) [NeZero L] (x : ι → κ → ℝ) (v : J → κ → ℤ),
-~~~
+The conclusion is
+
+$$
+\mathsf{cis} \thinspace ( x + y ) = \mathsf{cis} \thinspace x \cdot \mathsf{cis} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cis_add
+    (x y) :
+    cis (x + y) = cis x * cis y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BesselAdditiveLargeSieve"]
+    m1["GaussSums"]
+    m2["Fourier"]
+    m3["GallagherLemma"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[LargeSieve.BesselAdditiveLargeSieve](BesselAdditiveLargeSieve.lean) · [LargeSieve.GaussSums](GaussSums.lean) · [LargeSieve.Fourier](../../../../SteinbergRankThree/Automorphic/LargeSieve/Fourier.lean) · [Hybrid.GallagherLemma](../../../../SteinbergRankThree/Automorphic/LargeSieve/Hybrid/GallagherLemma.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 3 | [LargeSieve/BesselAdditiveLargeSieve](BesselAdditiveLargeSieve.lean) → [LargeSieve/Fourier](../../../../SteinbergRankThree/Automorphic/LargeSieve/Fourier.lean) |
 | Main.lean | 1 | [LargeSieve/Main](Main.lean) → [FourthMoment/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

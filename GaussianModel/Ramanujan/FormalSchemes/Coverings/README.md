@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [FormalSchemes/Co
 
 [Coverings/Main](Main.lean) → [Completion/Main](../Completion/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `exists_le_pt`
 
-~~~lean
-theorem Full.isCarrier (full : 𝔛.Full) (M : 𝔛.GoodModel) (C : M.X.Covering Γ) (e : C.I = M.I) (small : C.Small) : C.IsCarrier :=
-~~~
+In this directory, [Coverings.Fractions](Fractions.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fractions.lean](Fractions.lean#L70) at line 70
+- $( z : \xi \in M . X . \mathsf{zeros} \thinspace M . I )$
 
-~~~lean
-theorem exists_algebraic (w : M.X.WeakLefschetz₃ M.I) {c : 𝔛.O ⊤} (hc : c ∈ 𝔛.deg ⊤ (M.weight g)) (x : 𝔛.Z) :
-~~~
+The conclusion is
+
+$$
+\exists x , \xi \le M . \mathsf{pt} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_le_pt
+    (z : ξ ∈ M.X.zeros M.I) :
+    ∃ x, ξ ≤ M.pt x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Fractions"]
+    m2["Ample"]
+    m3["Germs"]
+    m4["TaylorSeries"]
+    m5["Sections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lefschetz.Basic](../../Variety/Lefschetz/Basic.lean) · [Coverings.Fractions](Fractions.lean) · [Points.Ample](../../Variety/Points/Ample.lean) · [FormalSchemes.Germs](../Germs.lean) · [Coverings.TaylorSeries](TaylorSeries.lean) · [ProjectiveModel.Sections](../ProjectiveModel/Sections.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Completion | 1 | [Coverings/Main](Main.lean) → [Completion/Main](../Completion/Main.lean) |
 | ProjectiveModel | 1 | [Coverings/Fractions](Fractions.lean) → [ProjectiveModel/Sections](../ProjectiveModel/Sections.lean) |
 | Tube | 1 | [Coverings/Main](Main.lean) → [Tube/Main](../../Tube/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

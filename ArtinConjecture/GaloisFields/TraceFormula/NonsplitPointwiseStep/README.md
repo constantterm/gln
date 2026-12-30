@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [NonsplitPointwiseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `elementaryShear_neg_elementaryShear`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.yStab2_holds : ArtinGalois.EllipticWhittakerLocal.YStab2 := by
-~~~
+In this directory, [NonsplitPointwiseStep.ElementaryShear](ElementaryShear.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabiliserOfInvariance.lean](StabiliserOfInvariance.lean#L21) at line 21
+- $( s : Q . x . K )$
 
-~~~lean
-theorem stab_of_leftCol (h : LeftColSt (F := F) (k := k)) : StabYSt (F := F) (k := k) := by
-~~~
+- $( \mathsf{yk} : \mathsf{TYk} \thinspace n \thinspace r \thinspace ( j - 1 ) \to Q . x . K )$
+
+The conclusion is
+
+$$
+\mathsf{ykS} \thinspace Q \thinspace ( - s ) \thinspace ( \mathsf{ykS} \thinspace Q \thinspace s \thinspace \mathsf{yk} ) = \mathsf{yk}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem elementaryShear_neg_elementaryShear
+    (s : Q.x.K)
+    (yk : TYk n r (j - 1) → Q.x.K) :
+    ykS Q (-s) (ykS Q s yk) = yk
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitalIntegralTranslate"]
+    m1["ElementaryShear"]
+    m2["MemLp"]
+    m3["StabiliserOfInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NonsplitPointwiseStep.OrbitalIntegralTranslate](OrbitalIntegralTranslate.lean) · [NonsplitPointwiseStep.ElementaryShear](ElementaryShear.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [NonsplitPointwiseStep.StabiliserOfInvariance](StabiliserOfInvariance.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [NonsplitPointwiseStep/Main](Main.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

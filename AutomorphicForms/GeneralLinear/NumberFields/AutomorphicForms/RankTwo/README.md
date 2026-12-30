@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Compl
 
 [RankTwo/Main](Main.lean) → [Complements/Transfers](../../Statements/Complements/Transfers.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `exists_unitary`
 
-~~~lean
-theorem two : St_two K := two_of (NoTransfers.automorphyOverRat_of_twisted TwistedTrace.twisted) (low K) (s_curve K) (s_artin K)
-~~~
+In this directory, [RankTwo.ArtinRepresentations](ArtinRepresentations.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LowRank.lean](LowRank.lean#L92) at line 92
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem two_of (aut : AutomorphyOverRat) (low : St_low K) (cu : St_curve K) (ar : St_artin K) : St_two K := by
-~~~
+- $( H : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C} ) )$
+
+- $[ \mathsf{Fintype} \thinspace H ]$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C} , \forall g \in H , ( B \cdot g \cdot B^{-1} ) . \mathsf{val} \in \mathsf{unitaryGroup} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unitary
+    {d : ℕ}
+    (H : Subgroup (GL (Fin d) ℂ))
+    [Fintype H] :
+    ∃ B : GL (Fin d) ℂ, ∀ g ∈ H, (B * g * B⁻¹).val ∈ unitaryGroup (Fin d) ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Steps"]
+    m1["ArtinRepresentations"]
+    m2["MainTheoremPart01"]
+    m3["GaloisArtin<br/>RepresentationParameters"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankTwo.Steps](Steps.lean) · [RankTwo.ArtinRepresentations](ArtinRepresentations.lean) · [FiniteCovers.MainTheoremPart01](../../../../../GaussianModel/FiniteCovers/MainTheoremPart01.lean) · [InfinitePlaces.GaloisArtinRepresentationParameters](../InfinitePlaces/GaloisArtinRepresentationParameters.lean) · [RankTwo.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Statements | 2 | [RankTwo/Main](Main.lean) → [Complements/Transfers](../../Statements/Complements/Transfers.lean) |
 | Parts | 1 | [RankTwo/Main](Main.lean) → [Parts/Footing](../../Parts/Footing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

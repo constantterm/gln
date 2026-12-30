@@ -16,17 +16,49 @@ One exit from this directory is [RankinSelbergData/NonvanishingRightOfHalf](Rank
 
 [RankinSelbergData/NonvanishingRightOfHalf](RankinSelbergData/NonvanishingRightOfHalf.lean) → [Conjugates/Main](../../../Reciprocity/LocalLanglands/Conjugates/Main.lean) → [RankTwo/ClozelConjugation](../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankinSelbergData/NonvanishingRightOfHalf.lean](RankinSelbergData/NonvanishingRightOfHalf.lean#L882) at line 882
+## Statement of `mem_iff_iT_mem`
 
-~~~lean
-theorem twC (h : RankinSelbergTheory.H2) : TwistComponentsAgree := BaseChangeAndInduction.twC h glob
-~~~
+In this subtree, [RankinSelbergUnfolding.InverseTranspose](RankinSelbergUnfolding/InverseTranspose.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Asai/Statement.lean](Asai/Statement.lean#L1293) at line 1293
+- $( x : G \thinspace K \thinspace n )$
 
-~~~lean
-theorem asaiLocalIntegralAnyPlace_holds (hC : Cmp) : AsaiLocalIntegralAnyPlace := by
-~~~
+The conclusion is
+
+$$
+x \in \Gamma R \thinspace K \thinspace n \thinspace n \leftrightarrow \mathsf{iT} \thinspace x \in \Gamma R \thinspace K \thinspace n \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff_iT_mem
+    (x : G K n) :
+    x ∈ ΓR K n n ↔ iT x ∈ ΓR K n n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["InverseTranspose"]
+    m2["FundamentalDomains"]
+    m3["DensityTheorem"]
+    m4["AdditiveEulerProduct"]
+    m5["LocalKernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.Lemmas](../../../ForMathlib/Compatibility/Lemmas.lean) · [RankinSelbergUnfolding.InverseTranspose](RankinSelbergUnfolding/InverseTranspose.lean) · [QuotientMeasures.FundamentalDomains](../MeasureTheory/QuotientMeasures/FundamentalDomains.lean) · [RankinSelberg.DensityTheorem](RankinSelberg/DensityTheorem.lean) · [EulerProducts.AdditiveEulerProduct](EulerProducts/AdditiveEulerProduct.lean) · [GodementJacquet.LocalKernels](GodementJacquet/LocalKernels.lean)
 
 ## Subdirectories
 
@@ -110,5 +142,3 @@ theorem asaiLocalIntegralAnyPlace_holds (hC : Cmp) : AsaiLocalIntegralAnyPlace :
 | Statements | 156 | [ArtinConjecture/IntermediateStatements](ArtinConjecture/IntermediateStatements.lean) → [ArtinLFunctions/DirichletCharacter](../../Statements/LFunctions/ArtinLFunctions/DirichletCharacter.lean) |
 | PadicGroups | 111 | [EpsilonFactors/UnramifiedTwist](EpsilonFactors/UnramifiedTwist.lean) → [LocalLanglands/Twists](../PadicGroups/LocalLanglands/Twists.lean) |
 | Reciprocity | 102 | [LocalRankinSelberg/LocalConverseTheorem](LocalRankinSelberg/LocalConverseTheorem.lean) → [Conjugates/RankinSelbergPairs](../../../Reciprocity/LocalLanglands/Conjugates/RankinSelbergPairs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

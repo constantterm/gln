@@ -16,17 +16,49 @@ One exit from this directory is [PowerSums/CoefficientVanishing](PowerSums/Coeff
 
 [PowerSums/CoefficientVanishing](PowerSums/CoefficientVanishing.lean) → [LocalSystems/Roots](../EtaleCohomology/LocalSystems/Roots.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PowerSums/CoefficientVanishing.lean](PowerSums/CoefficientVanishing.lean#L35) at line 35
+## Statement of `exists_add_eq_and_mul_eq_of_isAlgClosed`
 
-~~~lean
-theorem e1_holds : E1 := by
-~~~
+In this subtree, [FiniteOrderGL2.NilpotentPowers](FiniteOrderGL2/NilpotentPowers.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZarhinTrick/Main.lean](ZarhinTrick/Main.lean#L10) at line 10
+- $[ \mathsf{IsAlgClosed} \thinspace K ]$
 
-~~~lean
-theorem tk2_holds : ZarhinTrickStatement := by
-~~~
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $( t \thinspace d : K )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b : K , a + b = t \land a \cdot b = d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_add_eq_and_mul_eq_of_isAlgClosed
+    [IsAlgClosed K]
+    [CharZero K]
+    (t d : K) :
+    ∃ a b : K, a + b = t ∧ a * b = d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NilpotentPowers"]
+    m1["Scalar"]
+    m2["Diagonalization"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FiniteOrderGL2.NilpotentPowers](FiniteOrderGL2/NilpotentPowers.lean) · [FiniteOrderGL2.Scalar](FiniteOrderGL2/Scalar.lean) · [FiniteOrderGL2.Diagonalization](FiniteOrderGL2/Diagonalization.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ theorem tk2_holds : ZarhinTrickStatement := by
 | Lattices | 11 | [CharacteristicPolynomial/ConstantRankPowers](CharacteristicPolynomial/ConstantRankPowers.lean) → [MinimalRank/Bound](../Lattices/MinimalRank/Bound.lean) |
 | Combinatorics | 10 | [WordOperators/LevelReduction](WordOperators/LevelReduction.lean) → [CutWords/OneStreamBlock](../Combinatorics/CutWords/OneStreamBlock.lean) |
 | Curves | 9 | [SemilinearMaps/TensorProduct](SemilinearMaps/TensorProduct.lean) → [CartierCompatibility/TensorProduct](../Curves/CartierCompatibility/TensorProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

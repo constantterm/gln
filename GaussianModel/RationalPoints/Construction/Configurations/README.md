@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Construction/Fla
 
 [Configurations/Defs](Defs.lean) → [FlatPieces/Positions](../FlatPieces/Positions.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L48) at line 48
+## Statement of `exists_insert`
 
-~~~lean
-theorem det_mem_forms {s : Finset I} {i} (m : i ∈ s) (M) :
-~~~
+In this directory, [Configurations.Determinant](Determinant.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bonds.lean](Bonds.lean#L166) at line 166
+- $( h : c \in s )$
 
-~~~lean
-theorem chern_real [Fintype I] (h : N.Minimal π e) {t : ℝ} (q : b.cls = t • e) (k : m.Closed s) :
-~~~
+The conclusion is
+
+$$
+\exists t , c \notin t \land \mathsf{insert} \thinspace c \thinspace t = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_insert
+    (h : c ∈ s) :
+    ∃ t, c ∉ t ∧ insert c t = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceDeterminant"]
+    m1["Determinant"]
+    m2["Defs"]
+    m3["CycleExpansion"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThetaDivisor.TraceDeterminant](../../../Foundations/Zeros/ThetaDivisor/TraceDeterminant.lean) · [Configurations.Determinant](Determinant.lean) · [Configurations.Defs](Defs.lean) · [Configurations.CycleExpansion](CycleExpansion.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FlatPieces | 4 | [Configurations/Defs](Defs.lean) → [FlatPieces/Positions](../FlatPieces/Positions.lean) |
 | RegularSheaves | 4 | [Configurations/Defs](Defs.lean) → [RegularSheaves/Defs](../RegularSheaves/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

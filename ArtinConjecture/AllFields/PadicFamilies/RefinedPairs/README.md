@@ -16,17 +16,49 @@ One exit from this directory is [Characters/Lemmas](Characters/Lemmas.lean), imp
 
 [Characters/Lemmas](Characters/Lemmas.lean) → [CyclotomicUnramifiedTwists/Character](../../../AllFieldsProofs/CrystallineLifting/CyclotomicUnramifiedTwists/Character.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Characters/Lemmas.lean](Characters/Lemmas.lean#L325) at line 325
+## Statement of `Base.exists_base`
 
-~~~lean
-theorem exists_discAlgebra : ∃ 𝒜 : Subalgebra (Qp p) ({s : Qp p // ‖s‖ ≤ 1} → ℂ_[p]), IsDomain 𝒜 ∧
-~~~
+In this subtree, [Characters.Lemmas](Characters/Lemmas.lean#L212) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Characters/Basic.lean](Characters/Basic.lean#L260) at line 260
+- $( \mathsf{hH} : \mathsf{IsOpen} \thinspace ( H : \mathsf{Set} \thinspace ( \Gamma \thinspace p ) ) )$
 
-~~~lean
-theorem exists_isCrysChar (ha : ∀ γ, ∀ g ∈ F.H, a (γ * g) = a γ) : ∃ χ x, F.IsCrysChar χ a x := by
-~~~
+The conclusion is
+
+$$
+\exists F : \mathsf{Base} \thinspace p , F . H = H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Base.exists_base
+    (hH : IsOpen (H : Set (Γ p))) :
+    ∃ F : Base p, F.H = H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Lemmas"]
+    m2["CharacterPeriods"]
+    m3["SuccessiveApproximation"]
+    m4["Basic"]
+    m5["Character"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RefinedPairs.Defs](Defs.lean) · [Characters.Lemmas](Characters/Lemmas.lean) · [LocallyAlgebraic.CharacterPeriods](../../../../Functoriality/SmallRank/ClassFieldTheory/LocallyAlgebraic/CharacterPeriods.lean) · [TateSen.SuccessiveApproximation](../../../../Reciprocity/RegularWeight/PadicHodgeTheory/TateSen/SuccessiveApproximation.lean) · [Characters.Basic](Characters/Basic.lean) · [CyclotomicUnramifiedTwists.Character](../../../AllFieldsProofs/CrystallineLifting/CyclotomicUnramifiedTwists/Character.lean)
 
 ## Subdirectories
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFieldsProofs | 4 | [Characters/Lemmas](Characters/Lemmas.lean) → [CyclotomicUnramifiedTwists/Character](../../../AllFieldsProofs/CrystallineLifting/CyclotomicUnramifiedTwists/Character.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

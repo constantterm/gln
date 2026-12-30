@@ -16,17 +16,59 @@ One exit from this directory is [Bound](Bound.lean), imported by [Assembly/WordO
 
 [MinimalRank/Bound](Bound.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L42) at line 42
+## Statement of `src_id`
 
-~~~lean
-theorem hBMinBd_of (hc : Hzk.R1c) : MinimalRankBound := by
-~~~
+In this directory, [MinimalRank.WittMatrices](WittMatrices.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L58) at line 58
+- $\lbrace M : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem minimalRankIdempotent_of_minimalRankBound (hc : Hzk.R1c) (hB : MinimalRankBound) : MinimalRankIdempotent := by
-~~~
+- $[ \mathsf{Monoid} \thinspace M ]$
+
+- $( e \thinspace \mathsf{ep} : M )$
+
+- $( \mathsf{h1} : e \cdot e = e )$
+
+- $( \mathsf{h2} : e \cdot \mathsf{ep} \cdot e = \mathsf{ep} )$
+
+The conclusion is
+
+$$
+e \cdot \mathsf{ep} = \mathsf{ep} \land \mathsf{ep} \cdot e = \mathsf{ep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem src_id
+    {M : Type}
+    [Monoid M]
+    (e ep : M)
+    (h1 : e * e = e)
+    (h2 : e * ep * e = ep) :
+    e * ep = ep ∧ ep * e = ep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelAgreement"]
+    m1["WittMatrices"]
+    m2["Trace"]
+    m3["Bound"]
+    m4["BoundFromOneStream"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[MinimalRank.LevelAgreement](LevelAgreement.lean) · [MinimalRank.WittMatrices](WittMatrices.lean) · [IdempotentTower.Trace](../../Families/IdempotentTower/Trace.lean) · [MinimalRank.Bound](Bound.lean) · [CutWords.BoundFromOneStream](../../Combinatorics/CutWords/BoundFromOneStream.lean)
 
 ## Files here
 
@@ -66,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [MinimalRank/Bound](Bound.lean) → [WordOperators/FixedFromValuationBound](../../Assembly/WordOperators/FixedFromValuationBound.lean) |
 | Combinatorics | 1 | [MinimalRank/WittMatrices](WittMatrices.lean) → [CutWords/BoundFromOneStream](../../Combinatorics/CutWords/BoundFromOneStream.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

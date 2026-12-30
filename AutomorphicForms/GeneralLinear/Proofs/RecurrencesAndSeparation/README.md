@@ -16,17 +16,47 @@ One exit from this directory is [Separation/PrimePowerMeans](Separation/PrimePow
 
 [Separation/PrimePowerMeans](Separation/PrimePowerMeans.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Separation/PrimePowerMeans.lean](Separation/PrimePowerMeans.lean#L53) at line 53
+## Statement of `unit_tri`
 
-~~~lean
-theorem main : GeneralLinearForms.SatakeSystems.SatakeSystemAnalyticProperties → GeneralLinearForms.PrimePowerSums.LogNormSeriesDiverges → GeneralLinearForms.PrimePowerMeans.PlaceNormIsPrimePower → Gene…
-~~~
+In this subtree, [UnipotentIntegral.TriangularCoordinates](UnipotentIntegral/TriangularCoordinates.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicExtensions/CompositumSpan.lean](CyclotomicExtensions/CompositumSpan.lean#L30) at line 30
+- $( b : \mathsf{Tri} \thinspace n \to K )$
 
-~~~lean
-theorem main : St_sq1 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace ( \mathsf{tri} \thinspace b ) \leftrightarrow \forall i , b \thinspace ( \mathsf{dgT} \thinspace i ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_tri
+    (b : Tri n → K) :
+    IsUnit (tri b) ↔ ∀ i, b (dgT i) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCutoff"]
+    m1["TriangularCoordinates"]
+    m2["TestFunction"]
+    m3["Measurability"]
+    m4["SatakeParameters"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[RecurrencesAndSeparation.WhittakerCutoff](../../RecurrencesAndSeparation/WhittakerCutoff.lean) · [UnipotentIntegral.TriangularCoordinates](UnipotentIntegral/TriangularCoordinates.lean) · [UnipotentIntegral.TestFunction](UnipotentIntegral/TestFunction.lean) · [UnipotentIntegral.Measurability](UnipotentIntegral/Measurability.lean) · [InverseTranspose.SatakeParameters](../GammaMultiplicativity/InverseTranspose/SatakeParameters.lean)
 
 ## Subdirectories
 
@@ -67,5 +97,3 @@ theorem main : St_sq1 := by
 | ClassAdmissibility | 9 | [LocalGroups/CongruenceSubgroup](LocalGroups/CongruenceSubgroup.lean) → [ClassAdmissibility/LevelIdempotent](../ClassAdmissibility/LevelIdempotent.lean) |
 | IwahoriForms | 9 | [Newforms/IntegralRootGroup](Newforms/IntegralRootGroup.lean) → [IwahoriSubgroup/Admissibility](../IwahoriForms/IwahoriSubgroup/Admissibility.lean) |
 | EigenvectorFromZeros | 4 | [LocalGroups/OpenStabilisers](LocalGroups/OpenStabilisers.lean) → [TestVector/Existence](../EigenvectorFromZeros/TestVector/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Statements](Statements.lean), imported by [LFun
 
 [OrdinaryPlaces/Statements](Statements.lean) → [Vanishing/PadicBound](../../LFunctions/Vanishing/PadicBound.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L12) at line 12
+## Statement of `rd_tc_eq_self`
 
-~~~lean
-abbrev EllAdicAlgClosure (l : ℕ) [Fact l.Prime] : Type := PadicAlgCl l
-~~~
+In this directory, [OrdinaryPlaces.Reduction](Reduction.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CaseTwo.lean](CaseTwo.lean#L12) at line 12
+- $( a : k )$
 
-~~~lean
-def IsGaloisSubfieldIdentification {F : Type} [Field F] (T : IntermediateField (RatFunc F) (HE.Cl (RatFunc F)))
-~~~
+The conclusion is
+
+$$
+\mathsf{rd} \thinspace p \thinspace E \thinspace \mathsf{h3} \thinspace \mathsf{h4} \thinspace ( \mathsf{tc} \thinspace p \thinspace E \thinspace a ) = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rd_tc_eq_self
+    (a : k) :
+    rd p E h3 h4 (tc p E a) = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Digits"]
+    m1["Reduction"]
+    m2["Main"]
+    m3["CohenRingReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RamifiedWittVectors.Digits](../../Algebra/RamifiedWittVectors/Digits.lean) · [OrdinaryPlaces.Reduction](Reduction.lean) · [OrdinaryPlaces.Main](Main.lean) · [OrdinaryPlaces.CohenRingReduction](CohenRingReduction.lean)
 
 ## Files here
 
@@ -70,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceApproximation | 2 | [OrdinaryPlaces/Statements](Statements.lean) → [TraceApproximation/IntegralNorm](../TraceApproximation/IntegralNorm.lean) |
 | Valuations | 2 | [OrdinaryPlaces/CaseTwo](CaseTwo.lean) → [FunctionFieldPlaces/ComapNeTop](../../Valuations/FunctionFieldPlaces/ComapNeTop.lean) |
 | DeterminantSquareRoot | 1 | [OrdinaryPlaces/Statements](Statements.lean) → [DeterminantSquareRoot/NormOfPrime](../DeterminantSquareRoot/NormOfPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

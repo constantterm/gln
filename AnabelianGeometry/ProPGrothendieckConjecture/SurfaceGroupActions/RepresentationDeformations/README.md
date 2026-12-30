@@ -16,17 +16,45 @@ One exit from this directory is [UniformAction/BasePoint](UniformAction/BasePoin
 
 [UniformAction/BasePoint](UniformAction/BasePoint.lean) → [LemmasPart07/Part01](../../Monodromy/LemmasPart07/Part01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformAction/BasePoint.lean](UniformAction/BasePoint.lean#L259) at line 259
+## Statement of `rep_mul_rep_inv`
 
-~~~lean
-theorem limit_tower_property_of_base_point : BasePointGroupDescription → LayerCohomology → InvariantHomomorphismsExtend → SenEigenvectors → SenTheoryOnInertia → WW → NoFixedCyclicClass → SurfaceActionLi…
-~~~
+In this subtree, [CupProduct.TraceFormula](CupProduct/TraceFormula.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Assembly/Part03.lean](Assembly/Part03.lean#L38) at line 38
+- $( x : G )$
 
-~~~lean
-theorem uf_of_an_of_op_of_se : LogarithmConvergenceBounds → InducedOperatorExists → SenTheoryOnInertia → UniformSenWeights := fun _ _ se => uniformSenWeights_of_senEigenvectors layerCohomology_holds inv…
-~~~
+The conclusion is
+
+$$
+r \thinspace x \cdot r \thinspace x^{-1} = 1 \land r \thinspace x^{-1} \cdot r \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rep_mul_rep_inv
+    (x : G) :
+    r x * r x⁻¹ = 1 ∧ r x⁻¹ * r x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugationInvariance"]
+    m1["TraceFormula"]
+    m2["Properties"]
+    m3["OpenImagePart01"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CupProduct.ConjugationInvariance](CupProduct/ConjugationInvariance.lean) · [CupProduct.TraceFormula](CupProduct/TraceFormula.lean) · [CupProduct.Properties](CupProduct/Properties.lean) · [Assembly.OpenImagePart01](Assembly/OpenImagePart01.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ theorem uf_of_an_of_op_of_se : LogarithmConvergenceBounds → InducedOperatorExi
 | OnePuncture | 45 | [CupProduct/StableLevelsDefs](CupProduct/StableLevelsDefs.lean) → [Assembly/Defs](../OnePuncture/Assembly/Defs.lean) |
 | AtEveryPrime | 33 | [Assembly/OpenImageReduction](Assembly/OpenImageReduction.lean) → [Assembly/OpenImageReduction](../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/Assembly/OpenImageReduction.lean) |
 | GenusZero | 20 | [UniformAction/SumOfConjugates](UniformAction/SumOfConjugates.lean) → [GenusZero/WeightSpan](../GenusZero/WeightSpan.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

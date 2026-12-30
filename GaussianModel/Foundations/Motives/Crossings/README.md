@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Sta
 
 [Crossings/Main](Main.lean) → [Statement/NoDiffusion](../../../FiniteCovers/Statement/NoDiffusion.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L170) at line 170
+## Statement of `exists_gt_crossTail`
 
-~~~lean
-theorem Curve.Arithmetic.primeCrossings {Z : Flow} {L : Lin} [World L] [Sheaves L] [Places L] {c : Curve L Z} [MovingDivisors c] [Graphs c]
-~~~
+In this directory, [Crossings.ProfileOrders](ProfileOrders.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L60) at line 60
+- $( h : 0 \lt c . \mathsf{crossTail} \thinspace B \thinspace C \thinspace v \thinspace a )$
 
-~~~lean
-theorem width_factor {w : ℕ} (p : 0 < w) : (c.factor w).width = w := by
-~~~
+The conclusion is
+
+$$
+\exists b \gt a , 0 \lt c . \mathsf{crossTail} \thinspace B \thinspace C \thinspace v \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gt_crossTail
+    (h : 0 < c.crossTail B C v a) :
+    ∃ b > a, 0 < c.crossTail B C v b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Twist"]
+    m1["ProfileOrders"]
+    m2["Width"]
+    m3["Translation"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Crossings.Twist](Twist.lean) · [Crossings.ProfileOrders](ProfileOrders.lean) · [Crossings.Width](Width.lean) · [Crossings.Translation](Translation.lean) · [Curves.Basic](../../SlidingFunctions/Curves/Basic.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormsAsCovers | 4 | [Crossings/Main](Main.lean) → [RankOneUnits/ConstantOnClosedOrbits](../../../FormsAsCovers/ShtukaGraph/RankOneUnits/ConstantOnClosedOrbits.lean) |
 | RankTwo | 4 | [Crossings/Main](Main.lean) → [WeilGroup/LieQuotients](../../../RankTwo/Automorphic/Covers/WeilGroup/LieQuotients.lean) |
 | MaassForms | 3 | [Crossings/Main](Main.lean) → [FixedLeg/ConstantOnOrbits](../../../MaassForms/TwoLegs/FixedLeg/ConstantOnOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

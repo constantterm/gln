@@ -16,17 +16,70 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VertexGroupInjectivity/Main](Main.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `exists_freeSys_of_markSys`
 
-~~~lean
-theorem vertexGroups_injective : ClosedProPSurfaceNodal.Inj_Cut p := by
-~~~
+In this directory, [VertexGroupInjectivity.Main](Main.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFormOnFlows.lean](LinearFormOnFlows.lean#L42) at line 42
+- $\lbrace D : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem linearForm_eq_zero_of_sum_eq_zero (hS : IsStableConnectedLegless S) (v : Fin (S.r + 1)) (c : Fin (S.nv v) → K)
-~~~
+- $[ \mathsf{Group} \thinspace D ]$
+
+- $[ \mathbf{N1} \thinspace D ]$
+
+- $[ \mathbf{N2} \thinspace D ]$
+
+- $\lbrace g \thinspace m : \mathbb{N} \rbrace$
+
+- $\lbrace \alpha \thinspace \beta : \mathsf{Fin} \thinspace g \to D \rbrace$
+
+- $\lbrace z : \mathsf{Fin} \thinspace m \to D \rbrace$
+
+- $( \mathsf{hM} : \mathsf{MarkSys} \thinspace p \thinspace \alpha \thinspace \beta \thinspace z )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `IsTopologicalGroup`.
+
+The conclusion is
+
+$$
+\exists ( h : \mathbb{N} ) \thinspace ( x : \mathsf{Fin} \thinspace h \to ( \top : \mathsf{Subgroup} \thinspace D ) ) , \mathsf{FreeSys} \thinspace p \thinspace \top \thinspace h \thinspace x \land h + 1 = 2 \cdot g + m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_freeSys_of_markSys
+    {D : Type}
+    [Group D]
+    [TopologicalSpace D]
+    [IsTopologicalGroup D]
+    {g m : ℕ}
+    {α β : Fin g → D}
+    {z : Fin m → D}
+    (hM : MarkSys p α β z) :
+    ∃ (h : ℕ) (x : Fin h → (⊤ : Subgroup D)), FreeSys p ⊤ h x ∧ h + 1 = 2 * g + m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InfiniteIndexProjective"]
+    m1["Main"]
+    m2["LinearFormOnFlows"]
+    m3["IntermediateStatements"]
+    m4["ConverseFixedGraph"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VertexGroupInjectivity.InfiniteIndexProjective](InfiniteIndexProjective.lean) · [VertexGroupInjectivity.Main](Main.lean) · [VertexGroupInjectivity.LinearFormOnFlows](LinearFormOnFlows.lean) · [ClosedProPNodal.IntermediateStatements](../IntermediateStatements.lean) · [ClosedProPNodal.ConverseFixedGraph](../ConverseFixedGraph.lean)
 
 ## Files here
 
@@ -59,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConverseFixedGraph.lean | 1 | [VertexGroupInjectivity/Main](Main.lean) → [ClosedProPNodal/ConverseFixedGraph](../ConverseFixedGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

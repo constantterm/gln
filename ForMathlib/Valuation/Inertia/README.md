@@ -16,17 +16,44 @@ One exit from this directory is [Lift](Lift.lean), imported by [Padic/Place/Basi
 
 [Inertia/Lift](Lift.lean) → [Place/Basic](../../Padic/Place/Basic.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L47) at line 47
+## Statement of `exists_valuation_eq_of_forall_inertia`
 
-~~~lean
-theorem exists_mem_inertia_extension {F : Type*} [Field F] [Algebra F K] [Algebra F Ω]
-~~~
+In this directory, [Inertia.Field](Field.lean#L175) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem valuation_map_eq_of_forall_map_mem [MulArchimedean O.ValueGroup] {p : ℕ} [NeZero (p : Ω)]
-~~~
+$$
+\exists a : E , O . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace E \thinspace \Omega \thinspace a ) = O . \mathsf{valuation} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_eq_of_forall_inertia :
+    ∃ a : E, O.valuation (algebraMap E Ω a) = O.valuation y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lift"]
+    m1["Field"]
+    m2["Basic"]
+    m3["TraceDual"]
+    m4["Inertia"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Inertia.Lift](Lift.lean) · [Inertia.Field](Field.lean) · [AbsoluteValue.Basic](../AbsoluteValue/Basic.lean) · [FiniteExtension.TraceDual](../../Field/FiniteExtension/TraceDual.lean) · [Galois.Inertia](../../NumberField/Galois/Inertia.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Modular | 1 | [Inertia/Basic](Basic.lean) → [Functions/Legendre](../../Modular/Functions/Legendre.lean) |
 | Padic | 1 | [Inertia/Lift](Lift.lean) → [Place/Basic](../../Padic/Place/Basic.lean) |
 | Place | 1 | [Inertia/Basic](Basic.lean) → [Place/Conjugate](../Place/Conjugate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

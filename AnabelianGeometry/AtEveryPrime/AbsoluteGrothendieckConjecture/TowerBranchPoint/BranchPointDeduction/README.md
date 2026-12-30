@@ -16,17 +16,51 @@ One exit from this directory is [PlaceCase](PlaceCase.lean), imported by [Absolu
 
 [BranchPointDeduction/PlaceCase](PlaceCase.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceCase.lean](PlaceCase.lean#L15) at line 15
+## Statement of `classesOverCappedCusp_of_hypotheses_atEveryPrime`
 
-~~~lean
-theorem tendsto_coordinates_zero_and_valuation_lt_atEveryPrime (h : InAtEveryPrime p) (T : PreAtEveryPrime A) {M M' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryP…
-~~~
+In this directory, [BranchPointDeduction.LargerGroup](LargerGroup.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BranchPoint.lean](BranchPoint.lean#L12) at line 12
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
 
-~~~lean
-theorem towerHasBranchPoint_of_statements_atEveryPrime (h : InAtEveryPrime p) (hch : ChainOpenNormalCofinalAtEveryPrime p) (h2 : PlaceOverCuspClassAtEveryPrime p) (h3 : ExhaustionAtOneLevelAtEveryPrime …
-~~~
+Here $\mathbf{N1}$ denotes `ClassesOverCappedCuspAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classesOverCappedCusp_of_hypotheses_atEveryPrime
+    (h : InAtEveryPrime p) :
+    ClassesOverCappedCuspAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.BranchPointDeduction.LargerGroup"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowerBranchPoint.BranchPointDeduction.LargerGroup"]
+    m3["FormKillingGenerator"]
+    m4["BranchPoint"]
+    m5["NearCuspidalPlace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TowerBranchPoint.Statement](../Statement.lean) · [BranchPointDeduction.LargerGroup](LargerGroup.lean) · [BranchPointDeduction.LargerGroup](../../../../AbsoluteGrothendieckConjecture/TowerBranchPoint/BranchPointDeduction/LargerGroup.lean) · [CuspClasses.FormKillingGenerator](../../TowersToLine/CuspClasses/FormKillingGenerator.lean) · [BranchPointDeduction.BranchPoint](BranchPoint.lean) · [TowerBranchPoint.NearCuspidalPlace](../NearCuspidalPlace.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearCuspidalPlace.lean | 1 | [BranchPointDeduction/LargerGroup](LargerGroup.lean) → [TowerBranchPoint/NearCuspidalPlace](../NearCuspidalPlace.lean) |
 | UnramifiedTowers | 1 | [BranchPointDeduction/PlaceCase](PlaceCase.lean) → [SimpleZeros/LimitsOfZeros](../../UnramifiedTowers/SimpleZeros/LimitsOfZeros.lean) |
 | ZerosNearCusps | 1 | [BranchPointDeduction/LargerGroup](LargerGroup.lean) → [ZerosNearCusps/ConjugateTowerZeros](../ZerosNearCusps/ConjugateTowerZeros.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

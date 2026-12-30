@@ -16,17 +16,48 @@ One exit from this directory is [UnipotentOrbits](UnipotentOrbits.lean), importe
 
 [WhittakerInduction/UnipotentOrbits](UnipotentOrbits.lean) → [UnitHalves/FrameMeasures](../UnitHalves/FrameMeasures.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnipotentOrbits.lean](UnipotentOrbits.lean#L157) at line 157
+## Statement of `comb_add`
 
-~~~lean
-theorem average_cons (g : AdelicVector n → ℂ) (w : Frame n (j + 1) → ℂ) (Λ : Frame n (j + 2)) :
-~~~
+In this directory, [WhittakerInduction.UnipotentOrbits](UnipotentOrbits.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( x \thinspace y )$
 
-~~~lean
-structure IsWeight {X V : Type*} [TopologicalSpace X] [TopologicalSpace V] [Zero V] (K : Set X) (w : X → V) : Prop where
-~~~
+- $( \Lambda : \mathsf{Frame} \thinspace n \thinspace j )$
+
+The conclusion is
+
+$$
+\mathsf{comb} \thinspace ( x + y ) \thinspace \Lambda = \mathsf{comb} \thinspace x \thinspace \Lambda + \mathsf{comb} \thinspace y \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comb_add
+    (x y)
+    (Λ : Frame n j) :
+    comb (x + y) Λ = comb x Λ + comb y Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["UnipotentOrbits"]
+    m2["SmallBump"]
+    m3["FrameMeasures"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[WhittakerInduction.Defs](Defs.lean) · [WhittakerInduction.UnipotentOrbits](UnipotentOrbits.lean) · [WhittakerInduction.SmallBump](SmallBump.lean) · [UnitHalves.FrameMeasures](../UnitHalves/FrameMeasures.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnitHalves | 3 | [WhittakerInduction/UnipotentOrbits](UnipotentOrbits.lean) → [UnitHalves/FrameMeasures](../UnitHalves/FrameMeasures.lean) |
 | Whittaker | 3 | [WhittakerInduction/Main](Main.lean) → [Whittaker/AdelicMeasure](../Whittaker/AdelicMeasure.lean) |
 | FormalSheaves | 1 | [WhittakerInduction/RadonMeasures](RadonMeasures.lean) → [FormalSheaves/EffectiveDivisors](../FormalSheaves/EffectiveDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

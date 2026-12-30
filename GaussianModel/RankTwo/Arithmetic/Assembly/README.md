@@ -16,17 +16,52 @@ One exit from this directory is [ReducedMeans](ReducedMeans.lean), imported by [
 
 [Assembly/ReducedMeans](ReducedMeans.lean) → [Series/GluedTranslates](../../Lift/NearModule/Series/GluedTranslates.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReducedMeans.lean](ReducedMeans.lean#L43) at line 43
+## Statement of `conjugate`
 
-~~~lean
-theorem tendsto_means {𝒰 : Ultrafilter I} {𝒱 : Ultrafilter J} {v a} {x : Point (FieldUltrapower 𝒰 L) Ω} (r : IsReduction v a (𝓝[>] 0) x) (p : ∀ᶠ i in 𝒰, 0 ≤ a i)
-~~~
+In this directory, [Assembly.GaloisClasses](GaloisClasses.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BaseFields.lean](BaseFields.lean#L56) at line 56
+- $\lbrace \sigma \thinspace \tau : G . \mathsf{Hom} \thinspace A \rbrace$
 
-~~~lean
-theorem incl_f (l : Λ.base Q Θ.field ≤ P) (X : S.const.lin.Sub ι) : P.incl ((coeff R Q Λ l).f X) = R.atLegs (Legs.generic Λ.tendsto_legs) (S.const.incl X) :=
-~~~
+- $( e : \tau . \mathsf{comp} \thinspace i = \sigma . \mathsf{comp} \thinspace i )$
+
+The conclusion is
+
+$$
+\exists g : G . \mathsf{Hom} \thinspace G , g . \mathsf{comp} \thinspace i = i \land \tau = \sigma . \mathsf{comp} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conjugate
+    {σ τ : G.Hom A}
+    (e : τ.comp i = σ.comp i) :
+    ∃ g : G.Hom G, g.comp i = i ∧ τ = σ.comp g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedFields"]
+    m1["GaloisClasses"]
+    m2["Defs"]
+    m3["CoefficientFields"]
+    m4["ResidueFields"]
+    m5["UniformAlgebraicClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Closure.ClosedFields](../Closure/ClosedFields.lean) · [Assembly.GaloisClasses](GaloisClasses.lean) · [Algebraicity.Defs](../../Algebraicity/Defs.lean) · [Descent.CoefficientFields](../../Descent/CoefficientFields.lean) · [Assembly.ResidueFields](ResidueFields.lean) · [Assembly.UniformAlgebraicClass](UniformAlgebraicClass.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HybridCorrelationCriterion | 5 | [Assembly/GaloisClasses](GaloisClasses.lean) → [EigenvalueCorrelation/Defs](../../HybridCorrelationCriterion/EigenvalueCorrelation/Defs.lean) |
 | Lift | 4 | [Assembly/ReducedMeans](ReducedMeans.lean) → [Series/GluedTranslates](../../Lift/NearModule/Series/GluedTranslates.lean) |
 | Congruence | 2 | [Assembly/Points](Points.lean) → [FibreToQuadrics/AlongPath](../../Congruence/FibreToQuadrics/AlongPath.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

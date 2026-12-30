@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FunctionFieldBaseChange/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `Tr.mem`
 
-~~~lean
-theorem functionFieldBaseChange_of_fundamentalIdentity : ProductFormulaTraceTheory.E1 → ProductFormulaTraceTheory.FieldOfCoverExists → InducedMatrixStatement → LC → K0 → Z1 → Z2 → BaseChangeAndInduction…
-~~~
+In this directory, [FunctionFieldBaseChange.ClosureIdentification](ClosureIdentification.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonElement.lean](CommonElement.lean#L102) at line 102
+- $( s \thinspace x )$
 
-~~~lean
-theorem common (k0 : K0) (z1 : Z1) [Finite ka] (hK : B.IsFunField ka K) (hl : (l : ka) ≠ 0) {ι : Type} [Finite ι] (σ : ι → Gal K l r)
-~~~
+The conclusion is
+
+$$
+x \in T . \mathsf{cm} \thinspace s \leftrightarrow T . j \thinspace x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Tr.mem
+    (s x) :
+    x ∈ T.cm s ↔ T.j x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CommonElement"]
+    m1["ClosureIdentification"]
+    m2["Integrality"]
+    m3["Main"]
+    m4["ConjugateElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldBaseChange.CommonElement](CommonElement.lean) · [FunctionFieldBaseChange.ClosureIdentification](ClosureIdentification.lean) · [Derivations.Integrality](../../FieldTheory/Derivations/Integrality.lean) · [RankOneTwists.Main](../../LFunctions/RankOneTwists/Main.lean) · [FunctionFieldBaseChange.ConjugateElement](ConjugateElement.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 3 | [FunctionFieldBaseChange/Main](Main.lean) → [Purity/MainTheorems](../Purity/MainTheorems.lean) |
 | FunctionField | 1 | [FunctionFieldBaseChange/CommonElement](CommonElement.lean) → [FunctionField/Part03](../FunctionField/Part03.lean) |
 | LFunctions | 1 | [FunctionFieldBaseChange/CommonElement](CommonElement.lean) → [FunctionFieldPoleBound/Poles](../../LFunctions/FunctionFieldPoleBound/Poles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

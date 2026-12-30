@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LocalFunctionalEquation/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `eq_one`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.rankinSelbergEquationOfShift_holds : ArtinGalois.EllipticWhittakerLocal.RankinSelbergEquationOfShift := by
-~~~
+In this directory, [LocalFunctionalEquation.LaurentPolynomialOne](LaurentPolynomialOne.lean#L87) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L17) at line 17
+- $\lbrace e : \mathbb{C} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.fac_holds : ArtinGalois.EllipticWhittakerLocal.Fac := by
-~~~
+- $( \mathsf{he} : \mathbf{N1} \thinspace x \thinspace e )$
+
+- $( h : \exists c : \mathbb{R} , \forall s : \mathbb{C} , c \lt s . \mathsf{re} \to e \thinspace s = 1 )$
+
+Here $\mathbf{N1}$ denotes `IsLaurentPolynomialInQPow`.
+
+The conclusion is
+
+$$
+\forall s , e \thinspace s = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one
+    {e : ℂ → ℂ}
+    (he : IsLaurentPolynomialInQPow x e)
+    (h : ∃ c : ℝ, ∀ s : ℂ, c < s.re → e s = 1) :
+    ∀ s, e s = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LaurentPolynomialOne"]
+    m2["EpsilonMonomial"]
+    m3["Factorization"]
+    m4["InductionAndRestriction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalLanglands.Statement](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/Statement.lean) · [LocalFunctionalEquation.LaurentPolynomialOne](LaurentPolynomialOne.lean) · [LocalFunctionalEquation.EpsilonMonomial](EpsilonMonomial.lean) · [LocalFunctionalEquation.Factorization](Factorization.lean) · [LocalLanglands.InductionAndRestriction](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/InductionAndRestriction.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EpsilonFactors | 1 | [LocalFunctionalEquation/Factorization](Factorization.lean) → [EpsilonFactors/SumOfTwists](../EpsilonFactors/SumOfTwists.lean) |
 | NonsplitZetaIntegrand | 1 | [LocalFunctionalEquation/ZetaIntegral](ZetaIntegral.lean) → [NonsplitZetaIntegrand/Equivariance](../NonsplitZetaIntegrand/Equivariance.lean) |
 | PadicGroups | 1 | [LocalFunctionalEquation/DeterminantOnCells](DeterminantOnCells.lean) → [OrbitalIntegralFubini/SectionBound](../../PadicGroups/OrbitalIntegralFubini/SectionBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

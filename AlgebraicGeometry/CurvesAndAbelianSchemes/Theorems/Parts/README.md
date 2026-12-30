@@ -16,11 +16,46 @@ One exit from this directory is [TateCurvePoint](TateCurvePoint.lean), imported 
 
 [Parts/TateCurvePoint](TateCurvePoint.lean) → [TateCurve/Uniformisation](../../../../Reciprocity/FontaineMazur/Local/Periods/TateCurve/Uniformisation.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TateCurvePoint.lean](TateCurvePoint.lean#L7) at line 7
+## Statement of `diffHyp_iff_addDefectDiff_eq_zero`
 
-~~~lean
-theorem TateCurve.pointY_inv {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) (hu : ∀ n : ℤ, q ^ n * u ≠ 1) : pointY …
-~~~
+In a related module on the import path, [TateCurveAddition.HalfLatticeAddition](../../Proofs/TateCurveAddition/HalfLatticeAddition.lean#L276) gives the following lemma. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{DiffHyp} \thinspace q \leftrightarrow \forall u \thinspace v : K , \mathsf{AddParams} \thinspace q \thinspace u \thinspace v \to \mathsf{addDefectDiff} \thinspace q \thinspace u \thinspace v = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma diffHyp_iff_addDefectDiff_eq_zero :
+    DiffHyp q ↔ ∀ u v : K, AddParams q u v → addDefectDiff q u v = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems.Parts.<br/>TateCurvePoint"]
+    m1["HalfLatticeAddition"]
+    m2["OpenCommand"]
+    m3["PointSeries"]
+    m4["Proofs.Parts.<br/>TateCurvePoint"]
+    m5["Uniformisation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Parts.TateCurvePoint](TateCurvePoint.lean) · [TateCurveAddition.HalfLatticeAddition](../../Proofs/TateCurveAddition/HalfLatticeAddition.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [TateCurve.PointSeries](../../Definitions/TateCurve/PointSeries.lean) · [Parts.TateCurvePoint](../../Proofs/Parts/TateCurvePoint.lean) · [TateCurve.Uniformisation](../../../../Reciprocity/FontaineMazur/Local/Periods/TateCurve/Uniformisation.lean)
 
 ## Files here
 
@@ -48,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 6 | [Parts/TateCurvePoint](TateCurvePoint.lean) → [TateCurveAddition/CoefficientUniqueness](../../Proofs/TateCurveAddition/CoefficientUniqueness.lean) |
 | Definitions | 1 | [Parts/TateCurvePoint](TateCurvePoint.lean) → [TateCurve/SymmetricAdditionDistinctPoints](../../Definitions/TateCurve/SymmetricAdditionDistinctPoints.lean) |
 | Reciprocity | 1 | [Parts/TateCurvePoint](TateCurvePoint.lean) → [TateCurve/Uniformisation](../../../../Reciprocity/FontaineMazur/Local/Periods/TateCurve/Uniformisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

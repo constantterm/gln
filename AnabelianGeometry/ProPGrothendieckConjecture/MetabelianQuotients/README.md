@@ -16,17 +16,55 @@ One exit from this directory is [Lemmas/Part03](Lemmas/Part03.lean), imported by
 
 [Lemmas/Part03](Lemmas/Part03.lean) → [FreeQuotientExamples/PuncturedLine](../FreeQuotientExamples/PuncturedLine.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L52) at line 52
+## Statement of `tw_m`
 
-~~~lean
-theorem sourceTargetTowersExist_holds : SourceTargetTowersExist := by
-~~~
+In this directory, [MetabelianQuotients.Towers](Towers.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedQuotientTower.lean](UnramifiedQuotientTower.lean#L9) at line 9
+- $( c : \mathsf{IsClosed} \thinspace ( V : \mathsf{Set} \thinspace G ) )$
 
-~~~lean
-theorem exists_full_tower_of_unramified_quotient (π : GaM M →* Q) (hc : Continuous π) (hs : Function.Surjective π)
-~~~
+- $\lbrace d \rbrace$
+
+- $( h : \forall z : \mathsf{fx} \thinspace k \thinspace T . \mathsf{af} \thinspace V , T . \mathsf{af} \thinspace d \thinspace z = z )$
+
+The conclusion is
+
+$$
+d \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_m
+    (c : IsClosed (V : Set G))
+    {d}
+    (h : ∀ z : fx k T.af V, T.af d z = z) :
+    d ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantMapExtension"]
+    m1["Towers"]
+    m2["Reduction"]
+    m3["Part02"]
+    m4["Stability"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[MetabelianQuotients.EquivariantMapExtension](EquivariantMapExtension.lean) · [MetabelianQuotients.Towers](Towers.lean) · [WeightOneInjectivity.Reduction](../../AbsoluteGrothendieckConjecture/CompleteCurvesLocal/WeightOneInjectivity/Reduction.lean) · [Assembly.Part02](Assembly/Part02.lean) · [FreeGroupTowers.Stability](../FreeGroupTowers/Stability.lean) · [Part04.Part05](../Curves/Part04/Part05.lean)
 
 ## Subdirectories
 
@@ -90,5 +128,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedLine | 2 | [MetabelianQuotients/GaussFieldPoints](GaussFieldPoints.lean) → [MarkedLine/KummerLogarithmicDerivative](../MarkedLine/KummerLogarithmicDerivative.lean) |
 | FreeQuotientExamples | 1 | [Lemmas/Part03](Lemmas/Part03.lean) → [FreeQuotientExamples/PuncturedLine](../FreeQuotientExamples/PuncturedLine.lean) |
 | HyperbolicCurves | 1 | [MetabelianQuotients/CofinalOpenSubgroups](CofinalOpenSubgroups.lean) → [BaseChange/Main](../HyperbolicCurves/NormalizedGraphs/BaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

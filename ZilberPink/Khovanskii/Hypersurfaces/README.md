@@ -16,17 +16,46 @@ One exit from this directory is [Hypersurface](Hypersurface.lean), imported by [
 
 [Hypersurfaces/Hypersurface](Hypersurface.lean) → [Khovanskii/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Hypersurface.lean](Hypersurface.lean#L30) at line 30
+## Statement of `reg_holds`
 
-~~~lean
-theorem hyp_holds : PfaffianCalculusFacts → LowDimApproximation → RationalVectorsInHyperplane → RegularCriticalPointLimit → BombieriPilaHypersurface := by
-~~~
+In this directory, [Hypersurfaces.Regular](Regular.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [Regular.lean](Regular.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `RegularCriticalPointLimit`.
 
-~~~lean
-theorem reg_holds : RegularCriticalPointLimit := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reg_holds :
+    RegularCriticalPointLimit
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IndexedPointStatements"]
+    m1["Regular"]
+    m2["Main"]
+    m3["ModularChains"]
+    m4["Chains"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Khovanskii.IndexedPointStatements](../IndexedPointStatements.lean) · [Hypersurfaces.Regular](Regular.lean) · [Khovanskii.Main](../Main.lean) · [Khovanskii.ModularChains](../../ModularCurvesEffective/Khovanskii/ModularChains.lean) · [RegularZeros.Chains](../../SiegelEffective/RegularZeros/Chains.lean)
 
 ## Files here
 
@@ -52,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Hypersurfaces/Hypersurface](Hypersurface.lean) → [Khovanskii/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

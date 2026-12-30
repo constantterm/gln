@@ -16,17 +16,52 @@ One exit from this directory is [WeightZeroForms](WeightZeroForms.lean), importe
 
 [Persistence/WeightZeroForms](WeightZeroForms.lean) → [Tower/Main](../Tower/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [WeightZeroForms.lean](WeightZeroForms.lean#L219) at line 219
+## Statement of `conj_conj_inv_apply`
 
-~~~lean
-theorem weightZeroFormsKillEta_of_hypotheses (hI : In p) (hyy : LimitPointProperties p) (hcnt : OrbitCountBound p) (hqw : TowerStabiliserGroup p) : Pp.CrossedWeightZeroFormsKillEta p := by
-~~~
+In this directory, [Persistence.WeightZeroForms](WeightZeroForms.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( e : \mathsf{CrossedProduct} \thinspace A )$
 
-~~~lean
-theorem crossedTowerPersistence_of_hypotheses (hI : In p) (hdec : WeightZeroOneDecomposition p) (hnl : LevelMatricesCocycle p) (hpr : PairsPermuteClasses p) (hb0 : AncestorLimitsBaseLevel p)
-~~~
+- $( v : X . F )$
+
+The conclusion is
+
+$$
+\mathsf{cj} \thinspace e \thinspace ( \mathsf{cj} \thinspace e^{-1} \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_conj_inv_apply
+    (e : CrossedProduct A)
+    (v : X.F) :
+    cj e (cj e⁻¹ v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Persistence.Statements"]
+    m1["WeightZeroForms"]
+    m2["Defs"]
+    m3["Classes.Statements"]
+    m4["Persistence.Main"]
+    m5["Tower.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Persistence.Statements](Statements.lean) · [Persistence.WeightZeroForms](WeightZeroForms.lean) · [CompleteCurveTowers.Defs](../../../NonsplitCompleteCurves/CrossedProductTowers/CompleteCurveTowers/Defs.lean) · [Classes.Statements](../Classes/Statements.lean) · [Persistence.Main](Main.lean) · [Tower.Main](../Tower/Main.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 2 | [Persistence/Main](Main.lean) → [Tower/Main](../Tower/Main.lean) |
 | Stabilisers | 1 | [Persistence/WeightZeroForms](WeightZeroForms.lean) → [Stabilisers/FormNormBound](../Stabilisers/FormNormBound.lean) |
 | TowerClasses | 1 | [Persistence/WeightZeroForms](WeightZeroForms.lean) → [TowerClasses/EtaLowerBound](../TowerClasses/EtaLowerBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

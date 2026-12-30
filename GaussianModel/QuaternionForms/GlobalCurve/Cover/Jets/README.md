@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GlobalCurve/Cove
 
 [Jets/Main](Main.lean) → [Cover/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `excess_map₆`
 
-~~~lean
-theorem Model.rules_thin {a : L} {ε : ℝ} (b : a ∈ (M.kernels p).tame) (o : a ⫫ M.frame) (e : 0 < ε) : ∀ᶠ β : Profile Z in Profile.thin 1,
-~~~
+In this directory, [Jets.ThinJets](ThinJets.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinJets.lean](ThinJets.lean#L64) at line 64
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem Model.thin_values [Large Λ] (x : M.tame X) (o : M.Off X) {ε : ℝ} (h : 0 < ε) : ∀ᶠ β : Profile Z in Profile.thin 1, ∀ k (S : Λ.Sub (Fin k × ι)),
-~~~
+- $( X : \Lambda . \mathsf{Sub} \thinspace \iota )$
+
+- $( Y )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace ( X . \mathsf{map} \thinspace f ) \thinspace Y = \mathsf{exc} \thinspace X \thinspace ( Y . \mathsf{comap} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_map₆
+    (f : Mat ι κ)
+    (X : Λ.Sub ι)
+    (Y) :
+    exc (X.map f) Y = exc X (Y.comap f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetRank"]
+    m1["ThinJets"]
+    m2["Jets.Main"]
+    m3["Cover.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.JetRank](JetRank.lean) · [Jets.ThinJets](ThinJets.lean) · [Jets.Main](Main.lean) · [Cover.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HiddenLength | 1 | [Jets/Main](Main.lean) → [HiddenLength/DensePlaces](../HiddenLength/DensePlaces.lean) |
 | Main.lean | 1 | [Jets/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

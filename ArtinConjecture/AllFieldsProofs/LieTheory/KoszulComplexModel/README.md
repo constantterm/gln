@@ -16,17 +16,50 @@ One exit from this directory is [CoordinateChangeDifferential](CoordinateChangeD
 
 [KoszulComplexModel/CoordinateChangeDifferential](CoordinateChangeDifferential.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoordinateChangeDifferential.lean](CoordinateChangeDifferential.lean#L155) at line 155
+## Statement of `gE_zero`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.koszulDifferentialChangeBasis_holds : ArtinAllFieldsProofs.P3_11.KoszulDifferentialChangeBasis := by
-~~~
+In this directory, [KoszulComplexModel.LeviDerivative](LeviDerivative.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionCommutation.lean](ActionCommutation.lean#L193) at line 193
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.rcComm_holds : ArtinAllFieldsProofs.P3_11.RcComm := by
-~~~
+- $( k \thinspace k^{\prime} : \mathsf{Fin} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{gE} \thinspace k \thinspace k^{\prime} \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gE_zero
+    {n : ℕ}
+    (k k' : Fin n) :
+    gE k k' 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LeviDerivative"]
+    m2["Convolution"]
+    m3["DerivativeConjugation"]
+    m4["BalancedEigensystem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KoszulComplexModel.Defs](Defs.lean) · [KoszulComplexModel.LeviDerivative](LeviDerivative.lean) · [ChainMapKernels.Convolution](../../../../Functoriality/SmallRank/RealGroups/ChainMapKernels/Convolution.lean) · [AlgebraicRepresentations.DerivativeConjugation](../../RepresentationTheory/AlgebraicRepresentations/DerivativeConjugation.lean) · [Classicality.BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 10 | [KoszulComplexModel/ActionCommutation](ActionCommutation.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) |
 | RepresentationTheory | 7 | [KoszulComplexModel/Defs](Defs.lean) → [AlgebraicRepresentations/CompleteReducibility](../../RepresentationTheory/AlgebraicRepresentations/CompleteReducibility.lean) |
 | AutomorphicForms | 6 | [KoszulComplexModel/LeviDataDefs](LeviDataDefs.lean) → [BalancedParabolicStep/AlgebraicModelStatement](../../AutomorphicForms/BalancedParabolicStep/AlgebraicModelStatement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

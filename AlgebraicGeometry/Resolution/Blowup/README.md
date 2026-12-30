@@ -16,17 +16,49 @@ One exit from this directory is [Transforms](Transforms.lean), imported by [Reso
 
 [Blowup/Transforms](Transforms.lean) → [Charts/BlowupSmoothness](../Charts/BlowupSmoothness.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Transforms.lean](Transforms.lean#L187) at line 187
+## Statement of `exists_length_le_retained`
 
-~~~lean
-theorem le_strictTransform_of_isControlledTransform {X X₁ : Scheme.{u}} (p : X₁ ⟶ X)
-~~~
+In this directory, [Blowup.Prune](Prune.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlowupBasic.lean](BlowupBasic.lean#L147) at line 147
+- $( s : \mathsf{BlowupSeq} \thinspace X )$
 
-~~~lean
-theorem IsBlowup.comp_iso {X X' X'' : Scheme.{u}} {π : X' ⟶ X} {I : X.IdealSheafData}
-~~~
+The conclusion is
+
+$$
+\exists j , s . \mathsf{length} \le s . \mathsf{retained} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_length_le_retained
+    (s : BlowupSeq X) :
+    ∃ j, s.length ≤ s.retained j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlowupBasic"]
+    m1["Prune"]
+    m2["Sequence"]
+    m3["Statement"]
+    m4["PruneCompare"]
+    m5["ChartLocality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Blowup.BlowupBasic](BlowupBasic.lean) · [Blowup.Prune](Prune.lean) · [Blowup.Sequence](Sequence.lean) · [Resolution.Statement](../Statement.lean) · [Blowup.PruneCompare](PruneCompare.lean) · [Descent.ChartLocality](../Descent/ChartLocality.lean)
 
 ## Files here
 
@@ -83,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Resolution | 66 | [Blowup/BlowupProper](BlowupProper.lean) → [Resolution/KollarPrincipalization](../Resolution/KollarPrincipalization.lean) |
 | Charts | 60 | [Blowup/BlowupIsoOffCenter](BlowupIsoOffCenter.lean) → [Charts/BlowupSmoothness](../Charts/BlowupSmoothness.lean) |
 | Isolation | 14 | [Blowup/BlowupProperties](BlowupProperties.lean) → [Isolation/ChartInputs](../Isolation/ChartInputs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

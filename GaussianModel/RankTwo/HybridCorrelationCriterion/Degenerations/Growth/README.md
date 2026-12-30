@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Degenerations/Mo
 
 [Growth/Main](Main.lean) → [Monotonicity/Main](../Monotonicity/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `le_vol_add`
 
-~~~lean
-theorem curve_le_of_hull (top : Tendsto u (hyperfilter ℕ) atTop) {p : P.Hom B} {p' : P.Hom B'} {X X' Γ} (x : (B.scaled u n).Rational X) (x' : (B'.scaled u n).Rational X')
-~~~
+In this directory, [Growth.VolumeDerivative](VolumeDerivative.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionComparison.lean](ExtensionComparison.lean#L51) at line 51
+- $( x : \xi . \mathsf{Nef} )$
 
-~~~lean
-theorem inter_le : (B'.scaled u n).inter ((B'.line u (p'.sys Z)).toChow ^ (2 * n - 1) * (B'.scaled u n).cls X') ≤
-~~~
+- $( y : \eta . \mathsf{Nef} )$
+
+The conclusion is
+
+$$
+\mathsf{slope} \thinspace \xi \thinspace \eta \le ( \xi + \eta ) . \mathsf{vol} - \xi . \mathsf{vol}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_vol_add
+    (x : ξ.Nef)
+    (y : η.Nef) :
+    slope ξ η ≤ (ξ + η).vol - ξ.vol
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["VolumeDerivative"]
+    m2["Main"]
+    m3["RiemannRochBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[NumericalClasses.Basic](../../Tower/NumericalClasses/Basic.lean) · [Growth.VolumeDerivative](VolumeDerivative.lean) · [Volume.Main](../../../../MaassForms/Variety/Volume/Main.lean) · [Growth.RiemannRochBound](RiemannRochBound.lean)
 
 ## Files here
 
@@ -61,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 2 | [Growth/FixedSystems](FixedSystems.lean) → [ProductGrowth/Main](../../../../SteinbergRankThree/Descent/Tower/Boxes/ProductGrowth/Main.lean) |
 | Tower | 2 | [Growth/ExtensionComparison](ExtensionComparison.lean) → [Balls/BallClassLimit](../../Tower/Balls/BallClassLimit.lean) |
 | Monotonicity | 1 | [Growth/Main](Main.lean) → [Monotonicity/Main](../Monotonicity/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

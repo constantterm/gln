@@ -16,17 +16,49 @@ One exit from this directory is [IsobaricSums](IsobaricSums.lean), imported by [
 
 [ProductsFromTransfers/IsobaricSums](IsobaricSums.lean) → [ProductsFromTransfers/IsobaricSumsRestriction](../Proofs/ProductsFromTransfers/IsobaricSumsRestriction.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IsobaricSums.lean](IsobaricSums.lean#L10) at line 10
+## Statement of `multisetTensor_add_left₂`
 
-~~~lean
-def St_a0 : Prop := ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)) (γ : Sys k), Aut S γ ↔ ∃ Y : RealIsobaricSum k, ∀ v ∉ S, Y.HasIsobaricSatakeParameters v (γ v)
-~~~
+In a related module on the import path, [ProductsFromTransfers.IsobaricProduct](../Proofs/ProductsFromTransfers/IsobaricProduct.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductsOverExtensions.lean](ProductsOverExtensions.lean#L10) at line 10
+- $( a \thinspace a^{\prime} \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-def St_7a : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] (N : ℕ) (S₀ : Finset (Pl F)) (S : Finset (Pl K)) (c : Sys K) (D₀ : Sys F), Tri F K → OvN N S₀ → OvN N…
-~~~
+The conclusion is
+
+$$
+\mathsf{ten} \thinspace ( a + a^{\prime} ) \thinspace b = \mathsf{ten} \thinspace a \thinspace b + \mathsf{ten} \thinspace a^{\prime} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetTensor_add_left₂
+    (a a' b : Multiset ℂ) :
+    ten (a + a') b = ten a b + ten a' b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IsobaricSums"]
+    m1["IsobaricProduct"]
+    m2["Defs"]
+    m3["FiniteFibres"]
+    m4["IsobaricSumsRestriction"]
+    m5["IsobaricInduction"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[ProductsFromTransfers.IsobaricSums](IsobaricSums.lean) · [ProductsFromTransfers.IsobaricProduct](../Proofs/ProductsFromTransfers/IsobaricProduct.lean) · [ProductsFromTransfers.Defs](Defs.lean) · [ProductsFromTransfers.FiniteFibres](FiniteFibres.lean) · [ProductsFromTransfers.IsobaricSumsRestriction](../Proofs/ProductsFromTransfers/IsobaricSumsRestriction.lean) · [ProductsFromTransfers.IsobaricInduction](../Proofs/ProductsFromTransfers/IsobaricInduction.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 2 | [ProductsFromTransfers/Defs](Defs.lean) → [EisensteinSums/PowerSumIndependence](../EisensteinSums/PowerSumIndependence.lean) |
 | AllFields | 1 | [ProductsFromTransfers/ProductsOverExtensions](ProductsOverExtensions.lean) → [AllFields/DegreeOneFieldStatement](../AllFields/DegreeOneFieldStatement.lean) |
 | Assembly | 1 | [ProductsFromTransfers/ProductsOverExtensions](ProductsOverExtensions.lean) → [Statements/GaussianFieldTowers](../Assembly/Statements/GaussianFieldTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

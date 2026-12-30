@@ -16,17 +16,49 @@ One exit from this directory is [BerkovichPoints](BerkovichPoints.lean), importe
 
 [PerfectoidPolydiscs/BerkovichPoints](BerkovichPoints.lean) → [Construction/ScalarToMultivector](../Multivectors/Construction/ScalarToMultivector.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BerkovichPoints.lean](BerkovichPoints.lean#L215) at line 215
+## Statement of `ev_eq_zero`
 
-~~~lean
-theorem exists_isTube (h : D.IsZeros z v) {Ψ : V → ℂ_[p]} (h1 : IsLocallyConstant Ψ) (h2 : HasCompactSupport Ψ) :
-~~~
+In this directory, [PerfectoidPolydiscs.ResidueField](ResidueField.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MultivectorExistence.lean](MultivectorExistence.lean#L8) at line 8
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_multivector (Λ : Legs F) (hp : p ≠ 2) : ∃ Fr : Blk.Frame K, IsFrame Λ Fr ∧ ∀ (N : ℕ) (𝒱 : Weight N), HasMultivector F 𝒱 Fr := by
-~~~
+The conclusion is
+
+$$
+x . \mathsf{ev} \thinspace a = 0 \leftrightarrow x \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_eq_zero
+    {a} :
+    x.ev a = 0 ↔ x a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BerkovichSpectrum"]
+    m1["ResidueField"]
+    m2["IsometryExtension"]
+    m3["NullstellensatzLattice"]
+    m4["GermValue"]
+    m5["FibreFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PerfectoidPolydiscs.BerkovichSpectrum](BerkovichSpectrum.lean) · [PerfectoidPolydiscs.ResidueField](ResidueField.lean) · [Boundary.IsometryExtension](../../PadicPeriods/Boundary/IsometryExtension.lean) · [Points.NullstellensatzLattice](Points/NullstellensatzLattice.lean) · [Kunneth.GermValue](Kunneth/GermValue.lean) · [Kunneth.FibreFunctions](Kunneth/FibreFunctions.lean)
 
 ## Subdirectories
 
@@ -141,5 +173,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Multivectors | 5 | [PerfectoidPolydiscs/BerkovichPoints](BerkovichPoints.lean) → [Construction/ScalarToMultivector](../Multivectors/Construction/ScalarToMultivector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

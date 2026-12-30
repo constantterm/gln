@@ -16,17 +16,49 @@ One exit from this directory is [FunctionalEquationHypotheses](FunctionalEquatio
 
 [GammaFactors/FunctionalEquationHypotheses](FunctionalEquationHypotheses.lean) → [FamilyFunctionalEquation/GammaHolomorphic](../../LFunctions/FamilyFunctionalEquation/GammaHolomorphic.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FunctionalEquationHypotheses.lean](FunctionalEquationHypotheses.lean#L10) at line 10
+## Statement of `deg_bar`
 
-~~~lean
-def FunctionalEquationPremises : Prop := ArtinGalois.AutomorphicAnalyticInputs.Tree ∧ ArtinGalois.LocalGlobalCompatibilityInputs.CompTw ∧ SatakeBoundAndDual ∧ ArtinGalois.AutomorphicAnalyticInputs.Tenso…
-~~~
+In a related module on the import path, [FamilyEulerProduct.ConjugateSymmetry](../../LFunctions/FamilyEulerProduct/ConjugateSymmetry.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GammaIdentity.lean](GammaIdentity.lean#L11) at line 11
+- $( p : B . P )$
 
-~~~lean
-def GamId2 : Prop := FunctionalEquationPremises → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ (Tw : Tower2 k) n π, Tw.N = 2 * n + 1 →
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mathsf{bar} \thinspace p ) = \mathsf{deg} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_bar
+    (p : B.P) :
+    deg (bar p) = deg p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functional<br/>EquationHypotheses"]
+    m1["ConjugateSymmetry"]
+    m2["EllipticParameterShape"]
+    m3["GammaIdentity"]
+    m4["GammaHolomorphic"]
+    m5["EpsilonMember<br/>Independence"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[GammaFactors.FunctionalEquationHypotheses](FunctionalEquationHypotheses.lean) · [FamilyEulerProduct.ConjugateSymmetry](../../LFunctions/FamilyEulerProduct/ConjugateSymmetry.lean) · [ThetaSystems.EllipticParameterShape](../ThetaSystems/EllipticParameterShape.lean) · [GammaFactors.GammaIdentity](GammaIdentity.lean) · [FamilyFunctionalEquation.GammaHolomorphic](../../LFunctions/FamilyFunctionalEquation/GammaHolomorphic.lean) · [FamilyFunctionalEquation.EpsilonMemberIndependence](../../LFunctions/FamilyFunctionalEquation/EpsilonMemberIndependence.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EpsilonFactors | 4 | [GammaFactors/GammaFromParameter](GammaFromParameter.lean) → [EpsilonFactors/ParameterTransport](../EpsilonFactors/ParameterTransport.lean) |
 | AdelicMeasures | 1 | [GammaFactors/CapelliHypotheses](CapelliHypotheses.lean) → [AdelicMeasures/AdelicFubini](../AdelicMeasures/AdelicFubini.lean) |
 | ConditionalForms | 1 | [GammaFactors/FunctionalEquationHypotheses](FunctionalEquationHypotheses.lean) → [ConditionalForms/Part04](../ConditionalForms/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

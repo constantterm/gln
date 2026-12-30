@@ -16,17 +16,54 @@ One exit from this directory is [NonconstantHasPlace](NonconstantHasPlace.lean),
 
 [GaloisSymmetry/NonconstantHasPlace](NonconstantHasPlace.lean) → [DecompositionGroups/Discrete](../../Valuations/DecompositionGroups/Discrete.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonconstantHasPlace.lean](NonconstantHasPlace.lean#L61) at line 61
+## Statement of `exists_valuation_ne_one_of_cusp`
 
-~~~lean
-theorem exists_valuation_ne_one_of_notMem_range (hL : IsFunField k L) (x : L) (hx : x ∉ Set.range (algebraMap k L)) :
-~~~
+In this directory, [GaloisSymmetry.NonunitPlace](NonunitPlace.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( v : \mathbf{N1} \thinspace \mathsf{Kt} )$
 
-~~~lean
-theorem digitWordLemmaFieldPart_holds : DigitWordLemmaFieldPart := digitWordLemmaFieldPart_of_galoisModelSubmodule galoisModelSubmoduleStatement_holds
-~~~
+- $( \mathsf{hv} : \mathbf{N2} \thinspace X \thinspace \mathsf{Kt} \thinspace \mathsf{yt} \thinspace \mathsf{Fs} \thinspace \mathsf{ht} \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`, $\mathbf{N2}$ denotes `IsCuspValuation`.
+
+The conclusion is
+
+$$
+\exists i , v . \mathsf{valuation} \thinspace ( \mathsf{ht} \thinspace i ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_ne_one_of_cusp
+    (v : ValuationSubring Kt)
+    (hv : IsCuspValuation X Kt yt Fs ht v) :
+    ∃ i, v.valuation (ht i) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantProduct"]
+    m1["NonunitPlace"]
+    m2["LetterDifferencesSpan"]
+    m3["Defs"]
+    m4["LinearForms"]
+    m5["DigitWordNondivisibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisSymmetry.InvariantProduct](InvariantProduct.lean) · [GaloisSymmetry.NonunitPlace](NonunitPlace.lean) · [GaloisSymmetry.LetterDifferencesSpan](LetterDifferencesSpan.lean) · [ConstantExtension.Defs](../../FieldTheory/ConstantExtension/Defs.lean) · [GaloisSymmetry.LinearForms](LinearForms.lean) · [GaloisSymmetry.DigitWordNondivisibility](DigitWordNondivisibility.lean)
 
 ## Files here
 
@@ -86,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Parts | 2 | [GaloisSymmetry/PsiEquivariance](PsiEquivariance.lean) → [Parts/Part03](../../Parts/Part03.lean) |
 | Assembly | 1 | [GaloisSymmetry/Main](Main.lean) → [WordOperators/CornerMonoidTheorem](../../Assembly/WordOperators/CornerMonoidTheorem.lean) |
 | Valuations | 1 | [GaloisSymmetry/NonconstantHasPlace](NonconstantHasPlace.lean) → [DecompositionGroups/Discrete](../../Valuations/DecompositionGroups/Discrete.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

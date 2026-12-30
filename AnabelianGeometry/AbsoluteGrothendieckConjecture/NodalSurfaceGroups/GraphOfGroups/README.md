@@ -16,17 +16,66 @@ One exit from this directory is [Nodes](Nodes.lean), imported by [AbsoluteGrothe
 
 [GraphOfGroups/Nodes](Nodes.lean) → [NodalSurfaceGroups/TreeAndCurves](../TreeAndCurves.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nodes.lean](Nodes.lean#L10) at line 10
+## Statement of `locallyConstant_mul_procyclic_invariant`
 
-~~~lean
-theorem nodes_main : AbsoluteGrothendieck.NodalSurfaceGroup.Nodes_Cut p := by
-~~~
+In this directory, [GraphOfGroups.TreeActionPresentation](TreeActionPresentation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NodeGraph.lean](NodeGraph.lean#L14) at line 14
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem pre_main : AbsoluteGrothendieck.NodalSurfaceGroup.Pre_Cut p := by
-~~~
+- $( J : F \to X )$
+
+- $( \mathsf{hJ} : \mathbf{N1} \thinspace J )$
+
+- $( c : F )$
+
+- $( h : \forall f , J \thinspace ( f \cdot c ) = J \thinspace f )$
+
+- $( f : F )$
+
+Here $\mathbf{N1}$ denotes `IsLocallyConstant`.
+
+The conclusion is
+
+$$
+\forall d \in \mathsf{Cyc} \thinspace c , J \thinspace ( f \cdot d ) = J \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem locallyConstant_mul_procyclic_invariant
+    {X : Type}
+    (J : F → X)
+    (hJ : IsLocallyConstant J)
+    (c : F)
+    (h : ∀ f, J (f * c) = J f)
+    (f : F) :
+    ∀ d ∈ Cyc c, J (f * d) = J f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EquivariantFunctions"]
+    m1["TreeActionPresentation"]
+    m2["CentralCocycle"]
+    m3["ConnectedUniqueness"]
+    m4["TreeAndCurves"]
+    m5["BivalentVertices"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GraphOfGroups.EquivariantFunctions](EquivariantFunctions.lean) · [GraphOfGroups.TreeActionPresentation](TreeActionPresentation.lean) · [Presentation.CentralCocycle](../../NodalCurves/Presentation/CentralCocycle.lean) · [Presentation.ConnectedUniqueness](../../NodalCurves/Presentation/ConnectedUniqueness.lean) · [NodalSurfaceGroups.TreeAndCurves](../TreeAndCurves.lean) · [GraphContraction.BivalentVertices](../../ClosedSurfaceLevels/GraphContraction/BivalentVertices.lean)
 
 ## Files here
 
@@ -64,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProPNodal | 1 | [GraphOfGroups/InertiaSection](InertiaSection.lean) → [Weights/InertiaEigenvectors](../../ClosedProPNodal/Weights/InertiaEigenvectors.lean) |
 | ClosedSurfaceLevels | 1 | [GraphOfGroups/TreeActionPresentation](TreeActionPresentation.lean) → [GraphContraction/BivalentVertices](../../ClosedSurfaceLevels/GraphContraction/BivalentVertices.lean) |
 | HomologyCharacter | 1 | [GraphOfGroups/Nodes](Nodes.lean) → [InertiaLocalTheorem/InertiaHypotheses](../../HomologyCharacter/InertiaLocalTheorem/InertiaHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

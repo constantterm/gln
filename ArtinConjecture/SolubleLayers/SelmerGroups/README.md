@@ -16,17 +16,49 @@ One exit from this directory is [AuxiliaryPrimes](AuxiliaryPrimes.lean), importe
 
 [SelmerGroups/AuxiliaryPrimes](AuxiliaryPrimes.lean) → [GrunwaldWang/WangCharacter](../../AllFields/EveryField/LocalAtP/AuxiliaryFields/GrunwaldWang/WangCharacter.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AuxiliaryPrimes.lean](AuxiliaryPrimes.lean#L121) at line 121
+## Statement of `exists_on_le`
 
-~~~lean
-theorem grunwald_wang (hp : p ≠ 2) (hK : TotallyComplex K.toSubgroup) (hT : IsLevel K T) (n : ℕ)
-~~~
+In this subtree, [PoitouTate.HomomorphismsFromLimitFields](PoitouTate/HomomorphismsFromLimitFields.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitFields/Measures.lean](LimitFields/Measures.lean#L308) at line 308
+- $( N : \mathsf{LimitField} \thinspace p )$
 
-~~~lean
-theorem push_measure (Y : FixedSeq L T) (hK : K ≤ L) (hS : T ⊆ S) (φ : ∀ m, X.Cl' m →ₜ* Y.Cl' m)
-~~~
+The conclusion is
+
+$$
+\exists V : \mathsf{GaloisSeq} \thinspace p , V . \mathsf{field} \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_on_le
+    (N : LimitField p) :
+    ∃ V : GaloisSeq p, V.field ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CochainTransfer"]
+    m1["Homomorphisms<br/>FromLimitFields"]
+    m2["RelaxedConditions"]
+    m3["PoitouTate"]
+    m4["LocalDuality"]
+    m5["Places"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoitouTate.CochainTransfer](PoitouTate/CochainTransfer.lean) · [PoitouTate.HomomorphismsFromLimitFields](PoitouTate/HomomorphismsFromLimitFields.lean) · [PoitouTate.RelaxedConditions](PoitouTate/RelaxedConditions.lean) · [ClassicalTheorems.PoitouTate](../ClassicalTheorems/PoitouTate.lean) · [PoitouTate.LocalDuality](PoitouTate/LocalDuality.lean) · [Stages.Places](../../AllFields/Complexes/OrdinaryChains/Stages/Places.lean)
 
 ## Subdirectories
 
@@ -85,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FittingIdeals | 89 | [LimitFields/Main](LimitFields/Main.lean) → [Complexes/Axis](../FittingIdeals/Complexes/Axis.lean) |
 | LinearMethod | 71 | [Kurihara/FreeLevels](Kurihara/FreeLevels.lean) → [LinearMethod/LimitFieldLemmas](../LinearMethod/LimitFieldLemmas.lean) |
 | GaloisFields | 53 | [Chebotarev/CyclotomicFields](Chebotarev/CyclotomicFields.lean) → [AuxiliaryData/QuadraticFieldsProperties](../../GaloisFields/NumberFields/AuxiliaryData/QuadraticFieldsProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

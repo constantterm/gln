@@ -16,17 +16,45 @@ One exit from this directory is [ShortDirectionMarks](ShortDirectionMarks.lean),
 
 [ShortVectors/ShortDirectionMarks](ShortDirectionMarks.lean) → [Descent/GenericSolutionCount](../../Descent/GenericSolutionCount.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortDirectionMarks.lean](ShortDirectionMarks.lean#L51) at line 51
+## Statement of `degree_rebase_le`
 
-~~~lean
-theorem exists_short_marks (n : ℕ) (μ : ℝ) {ε : ℝ} (e : 0 < ε) : ∃ C : ℝ, ∀ {τ : Scale} {L : Lin} [World L] {W : AllFields τ L} {Q : Width τ} [Q.Linear]
-~~~
+In this directory, [ShortVectors.PolynomialBasis](PolynomialBasis.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortLinearDirections.lean](ShortLinearDirections.lean#L20) at line 20
+- $( p )$
 
-~~~lean
-theorem exists_short_linear : ∃ C : ℝ, 1 ≤ C ∧ ∀ {f : (Fin n → Qbar) → ℝ} {ν ε : ℝ}, 1 ≤ ν → (Steady ν ε fun β => f (linDir n β)) →
-~~~
+The conclusion is
+
+$$
+( \mathsf{rebase} \thinspace B \thinspace r \thinspace c \thinspace p ) . \mathsf{degree} \le p . \mathsf{degree}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_rebase_le
+    (p) :
+    (rebase B r c p).degree ≤ p.degree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameIndependence"]
+    m1["PolynomialBasis"]
+    m2["LucasCongruence"]
+    m3["IntegralJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AmbientModel.FrameIndependence](../../AmbientModel/FrameIndependence.lean) · [ShortVectors.PolynomialBasis](PolynomialBasis.lean) · [AmbientModel.LucasCongruence](../../AmbientModel/LucasCongruence.lean) · [ShortVectors.IntegralJets](IntegralJets.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 1 | [ShortVectors/ShortDirectionMarks](ShortDirectionMarks.lean) → [Descent/GenericSolutionCount](../../Descent/GenericSolutionCount.lean) |
 | FormsAsCovers | 1 | [ShortVectors/IntegralJets](IntegralJets.lean) → [ClassField/SmallHeightModel](../../../FormsAsCovers/Cover/ClassField/SmallHeightModel.lean) |
 | MirrorAutomorphism | 1 | [ShortVectors/ShortLinearDirections](ShortLinearDirections.lean) → [MirrorAutomorphism/ShortDirections](../../MirrorAutomorphism/ShortDirections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

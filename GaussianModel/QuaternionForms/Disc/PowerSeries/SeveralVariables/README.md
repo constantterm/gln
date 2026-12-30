@@ -16,17 +16,47 @@ One exit from this directory is [Ranks](Ranks.lean), imported by [Disc/PowerSeri
 
 [SeveralVariables/Ranks](Ranks.lean) → [PowerSeries/SubstitutionCalculus02](../SubstitutionCalculus02.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Ranks.lean](Ranks.lean#L144) at line 144
+## Statement of `mem_img_iff_expand`
 
-~~~lean
-theorem SeriesSpace.rk_subst [VComplete F] (h : Colattice K) {J} (k : K ≤ J) {i j : Fin 2} (d : i ≠ j) (I s) :
-~~~
+In this directory, [SeveralVariables.Expansion](Expansion.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VariableReplacement.lean](VariableReplacement.lean#L71) at line 71
+- $( h : w \in \mathsf{without} \thinspace i )$
 
-~~~lean
-theorem spread_mem_sup_iff (h : T.IsKernel K) (k : T.IsKernel K') (d : Fin m ↪ Fin n) (r : ∀ j, l ≠ d j) {i j : Fin m} (ne : i ≠ j)
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{img} \thinspace w \leftrightarrow \forall n , \mathsf{coeff} \thinspace n \thinspace ( \mathsf{expand} \thinspace i \thinspace z ) \in \mathsf{img} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_img_iff_expand
+    (h : w ∈ without i) :
+    z ∈ img w ↔ ∀ n, coeff n (expand i z) ∈ img w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Expansion"]
+    m2["Division"]
+    m3["SecondSubstitution"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Weierstrass.Main](../../../Rings/Weierstrass/Main.lean) · [SeveralVariables.Expansion](Expansion.lean) · [SeveralVariables.Division](Division.lean) · [SeveralVariables.SecondSubstitution](SecondSubstitution.lean) · [Disc.Defs](../../Defs.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SubstitutionCalculus02.lean | 2 | [SeveralVariables/Ranks](Ranks.lean) → [PowerSeries/SubstitutionCalculus02](../SubstitutionCalculus02.lean) |
 | Theorems.lean | 2 | [SeveralVariables/Continuity](Continuity.lean) → [PowerSeries/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

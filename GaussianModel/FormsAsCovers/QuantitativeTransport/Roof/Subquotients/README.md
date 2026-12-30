@@ -16,17 +16,45 @@ One exit from this directory is [Vandermonde](Vandermonde.lean), imported by [Tr
 
 [Subquotients/Vandermonde](Vandermonde.lean) → [ThinSheafRoofs/Digits](../../../MainTheorem/Transport/ThinSheafRoofs/Digits.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Vandermonde.lean](Vandermonde.lean#L21) at line 21
+## Statement of `ofReal_dim`
 
-~~~lean
-theorem mem_of_powers {W : Sub K V} {v : Fin I → V} (h : ∀ n < I, ∑ i : Fin I, (2 ^ i.1) ^ n • v i ∈ W) (i) : v i ∈ W := by
-~~~
+In this directory, [Subquotients.Petridis](Petridis.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Petridis.lean](Petridis.lean#L113) at line 113
+- $( X \thinspace Y : \mathsf{Sub} \thinspace K \thinspace V )$
 
-~~~lean
-theorem exists_digits [DecidableEq κ] (γ : κ → A) {t : ℕ} {a : κ → ℕ} (h : ∀ i, a i < 2 ^ t) :
-~~~
+The conclusion is
+
+$$
+. \mathsf{ofReal} \thinspace ( \mathsf{dim} \thinspace X \thinspace Y ) = \mathsf{Rk} \thinspace X \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofReal_dim
+    (X Y : Sub K V) :
+    .ofReal (dim X Y) = Rk X Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Petridis"]
+    m2["Vandermonde"]
+    m3["Digits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Subquotients.Defs](Defs.lean) · [Subquotients.Petridis](Petridis.lean) · [Subquotients.Vandermonde](Vandermonde.lean) · [ThinSheafRoofs.Digits](../../../MainTheorem/Transport/ThinSheafRoofs/Digits.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MainTheorem | 1 | [Subquotients/Vandermonde](Vandermonde.lean) → [ThinSheafRoofs/Digits](../../../MainTheorem/Transport/ThinSheafRoofs/Digits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

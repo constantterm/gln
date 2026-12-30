@@ -16,17 +16,49 @@ One exit from this directory is [Field](Field.lean), imported by [Results/Defini
 
 [Pascal/Field](Field.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Field.lean](Field.lean#L86) at line 86
+## Statement of `lies_iff`
 
-~~~lean
-theorem onOps_const (z x) : onOps (act z) (act_mem z) (const x) = const x :=
-~~~
+In this directory, [Pascal.Basic](Basic.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $\lbrace x : F \rbrace$
 
-~~~lean
-theorem exists_giant {P : L.Place × Z → Prop} (h : ∀ᶠ x in good, P x) : ∃ v t, IsLargePrimePlace v t ∧ t < 1 ∧ (∀ d ≠ 0, ActsAt v (away d)) ∧ P (v, 1) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace x \leftrightarrow \mathsf{On} \thinspace S \thinspace ( \mathsf{graphIn} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    {x : F} :
+    Lies S x ↔ On S (graphIn x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["Main"]
+    m3["Rank"]
+    m4["Action"]
+    m5["BasicFormula"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Pascal.Defs](Defs.lean) · [Pascal.Basic](Basic.lean) · [Converse.Main](../../Foundations/Laurent/OperatorCorrespondence/Converse/Main.lean) · [Matrices.Rank](../../RankTwo/Planes/Matrices/Rank.lean) · [Pascal.Action](Action.lean) · [Pascal.BasicFormula](BasicFormula.lean)
 
 ## Files here
 
@@ -88,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Contraction | 3 | [Pascal/LargePlaceTypeLimit](LargePlaceTypeLimit.lean) → [IntegralPlaces/LargePlaces](../Contraction/IntegralPlaces/LargePlaces.lean) |
 | PCurvature | 3 | [Pascal/Existence](Existence.lean) → [Unit/Main](../../../PCurvature/Hull/Unit/Main.lean) |
 | AutomorphicForms | 2 | [Pascal/Existence](Existence.lean) → [VarietiesOverRationals/AbsoluteCover](../../../AutomorphicForms/GeneralLinear/NumberFields/Motives/VarietiesOverRationals/AbsoluteCover.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

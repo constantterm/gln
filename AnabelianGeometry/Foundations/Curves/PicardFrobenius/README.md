@@ -16,17 +16,61 @@ One exit from this directory is [ActionOfPowers](ActionOfPowers.lean), imported 
 
 [PicardFrobenius/ActionOfPowers](ActionOfPowers.lean) → [FrobeniusTorsion/Coordinates](../FrobeniusTorsion/Coordinates.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ActionOfPowers.lean](ActionOfPowers.lean#L78) at line 78
+## Statement of `valuation_lt_one_iff_inv_not_mem₈`
 
-~~~lean
-theorem pow_orb (s : ConstantPreservingAut₃ k F)
-~~~
+In this directory, [PicardFrobenius.IteratesLieOver](IteratesLieOver.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $\lbrace E : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem picard_frobenius_of_hypotheses (hE2 : E2) (hE3 : E3) (hX1 : X1) (hIz : H.PointMapFibreStatement) (hPG : H.DegreeParallelogramLaw) (hB2 : B2) (hTB : ArtinSchreierPicard.PicardTorsionBasisExists) …
-~~~
+- $[ \mathsf{Field} \thinspace E ]$
+
+- $( A : \mathbf{N1} \thinspace E )$
+
+- $\lbrace x : E \rbrace$
+
+- $( \mathsf{hx} : x \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_inv_not_mem₈
+    {E : Type}
+    [Field E]
+    (A : ValuationSubring E)
+    {x : E}
+    (hx : x ≠ 0) :
+    A.valuation x < 1 ↔ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReductionOfDivisors"]
+    m1["IteratesLieOver"]
+    m2["ActionOnDiscPoints"]
+    m3["Pushforward"]
+    m4["ExplicitDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PicardFrobenius.ReductionOfDivisors](ReductionOfDivisors.lean) · [PicardFrobenius.IteratesLieOver](IteratesLieOver.lean) · [FrobeniusLifts.ActionOnDiscPoints](../../PadicHodgeTheory/FrobeniusLifts/ActionOnDiscPoints.lean) · [ConstantExtension.Pushforward](../../EllipticCurves/ConstantExtension/Pushforward.lean) · [PicardFrobenius.ExplicitDivisor](ExplicitDivisor.lean)
 
 ## Files here
 
@@ -103,5 +147,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FieldTheory | 2 | [PicardFrobenius/PowersOnTorsion](PowersOnTorsion.lean) → [FunctionFieldGaloisGroup/Main](../../FieldTheory/FunctionFieldGaloisGroup/Main.lean) |
 | Assembly | 1 | [PicardFrobenius/Main](Main.lean) → [CurveModels/Part11](../../Assembly/CurveModels/Part11.lean) |
 | FrobeniusTorsion | 1 | [PicardFrobenius/ActionOfPowers](ActionOfPowers.lean) → [FrobeniusTorsion/Coordinates](../FrobeniusTorsion/Coordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

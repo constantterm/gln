@@ -16,17 +16,51 @@ One exit from this directory is [GeneratorDensity](GeneratorDensity.lean), impor
 
 [LocalEigenvalues/GeneratorDensity](GeneratorDensity.lean) → [GaloisPoints/Restriction](../../../AllFields/GaloisPoints/Restriction.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorDensity.lean](GeneratorDensity.lean#L49) at line 49
+## Statement of `gmul_mem_tri_and_diag`
 
-~~~lean
-theorem existsUnique_chart {n : ℕ} {c : R[X]} {η : Fin (n + 1) → R}
-~~~
+In this directory, [LocalEigenvalues.TriangularConjugation](TriangularConjugation.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicPowers.lean](PadicPowers.lean#L102) at line 102
+- $\lbrace g \thinspace h : \mathsf{El} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem exists_eigenHom (hp : (p : R) ∈ maximalIdeal R) (hc : c.Monic) (hc1 : c.map (residue R) = (X - 1) ^ (n + 1))
-~~~
+- $( \mathsf{hg} : g . y \in \mathsf{tri} \thinspace n \thinspace R \thinspace \mathsf{up} )$
+
+- $( \mathsf{hh} : h . y \in \mathsf{tri} \thinspace n \thinspace R \thinspace \mathsf{up} )$
+
+The conclusion is
+
+$$
+( \mathsf{groupLaw}_{2} \thinspace t \thinspace g \thinspace h ) . y \in \mathsf{tri} \thinspace n \thinspace R \thinspace \mathsf{up} \land \forall i , ( \mathsf{groupLaw}_{2} \thinspace t \thinspace g \thinspace h ) . y \thinspace i \thinspace i = g . y \thinspace i \thinspace i \cdot h . y \thinspace i \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gmul_mem_tri_and_diag
+    {g h : El n R}
+    (hg : g.y ∈ tri n R up)
+    (hh : h.y ∈ tri n R up) :
+    (groupLaw₂ t g h).y ∈ tri n R up ∧ ∀ i, (groupLaw₂ t g h).y i i = g.y i i * h.y i i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["TriangularConjugation"]
+    m2["Representability"]
+    m3["Restriction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisPoints.GroupIdentities](../../../AllFields/GaloisPoints/GroupIdentities.lean) · [LocalEigenvalues.TriangularConjugation](TriangularConjugation.lean) · [GaloisPoints.Representability](../../../AllFields/GaloisPoints/Representability.lean) · [GaloisPoints.Restriction](../../../AllFields/GaloisPoints/Restriction.lean)
 
 ## Files here
 
@@ -56,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 5 | [LocalEigenvalues/EigenvalueHomomorphism](EigenvalueHomomorphism.lean) → [GaloisPoints/Restriction](../../../AllFields/GaloisPoints/Restriction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

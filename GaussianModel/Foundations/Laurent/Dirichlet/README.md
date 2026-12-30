@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Laurent/Poisson/
 
 [Dirichlet/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L22) at line 22
+## Statement of `mem`
 
-~~~lean
-theorem Cover.Tame.exists_towers [Residue] [IsLie G] {Y : Cover (Ser F) G} (tame : Y.Tame) (strong : Y.StronglyConnected)
-~~~
+In this directory, [Dirichlet.OuterFunctions](OuterFunctions.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Fourier.lean](Fourier.lean#L75) at line 75
+- $( s )$
 
-~~~lean
-theorem exists_exponent (κ : ℕ → ℕ → ℂ) (mul : ∀ {n m k}, 0 < k → k < m → m < n → κ n k = κ n m * κ m k)
-~~~
+The conclusion is
+
+$$
+\exists r , \Theta \thinspace s \in \mathsf{Val}_{2} \thinspace 0 \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem
+    (s) :
+    ∃ r, Θ s ∈ Val₂ 0 r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["OuterFunctions"]
+    m2["HarmonicMeasure"]
+    m3["Sheets"]
+    m4["AnalyticFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Dirichlet.Defs](Defs.lean) · [Dirichlet.OuterFunctions](OuterFunctions.lean) · [Dirichlet.HarmonicMeasure](HarmonicMeasure.lean) · [Dirichlet.Sheets](Sheets.lean) · [Towers.AnalyticFunctions](../Towers/AnalyticFunctions.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 3 | [Dirichlet/Defs](Defs.lean) → [Towers/States](../Towers/States.lean) |
 | Poisson | 2 | [Dirichlet/Main](Main.lean) → [Poisson/Main](../Poisson/Main.lean) |
 | Statement | 1 | [Dirichlet/HarmonicMeasure](HarmonicMeasure.lean) → [Statement/Poisson](../../Statement/Poisson.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

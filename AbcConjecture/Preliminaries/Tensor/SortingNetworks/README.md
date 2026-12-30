@@ -16,17 +16,45 @@ One exit from this directory is [Statements](Statements.lean), imported by [Tens
 
 [SortingNetworks/Statements](Statements.lean) → [SpectralPoints/RoutingNetwork](../SpectralPoints/RoutingNetwork.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L11) at line 11
+## Statement of `sz_mul`
 
-~~~lean
-def cmpStep {α : Type} [LinearOrder α] {u : ℕ} (l : Bits u × Fin u) (it : Bits u → α) (p : Bits u) : α :=
-~~~
+In this directory, [SortingNetworks.UniformFamilies](UniformFamilies.lean#L29) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoverTowers.lean](CoverTowers.lean#L49) at line 49
+- $( n )$
 
-~~~lean
-lemma unfold {F : Type} [AddCommGroup F] [Module (ZMod 2) F] [Finite F] {n s : ℕ} [Nonempty X]
-~~~
+The conclusion is
+
+$$
+n \cdot \Gamma . \mathsf{sz} \thinspace c \le \Gamma . \mathsf{sz} \thinspace ( n + c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma sz_mul
+    (n) :
+    n * Γ.sz c ≤ Γ.sz (n + c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightedNetworks"]
+    m1["UniformFamilies"]
+    m2["NormalizedStates"]
+    m3["Saturation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SortingNetworks.WeightedNetworks](WeightedNetworks.lean) · [SortingNetworks.UniformFamilies](UniformFamilies.lean) · [SortingNetworks.NormalizedStates](NormalizedStates.lean) · [SpectralMetrics.Saturation](../SpectralMetrics/Saturation.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CatZero | 1 | [SortingNetworks/CoverTowers](CoverTowers.lean) → [CatZero/CrossPolytopeFlat](../CatZero/CrossPolytopeFlat.lean) |
 | FiniteFieldNets | 1 | [SortingNetworks/CoverTowers](CoverTowers.lean) → [FiniteFieldNets/BitVariables](../FiniteFieldNets/BitVariables.lean) |
 | Foundations | 1 | [SortingNetworks/CoverTowers](CoverTowers.lean) → [DiagonalArgument/Indicators](../../../Foundations/DiagonalArgument/Indicators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

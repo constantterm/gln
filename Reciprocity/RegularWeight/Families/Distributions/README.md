@@ -16,17 +16,51 @@ One exit from this directory is [TorsionCokernel](TorsionCokernel.lean), importe
 
 [Distributions/TorsionCokernel](TorsionCokernel.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionCokernel.lean](TorsionCokernel.lean#L357) at line 357
+## Statement of `mem_vanishingDistributions`
 
-~~~lean
-theorem isDistributionModule_quotient_vanishingSubmodule (hK : Ker A Δ ϖ 𝔪 B J deg K) (hM : IsDistributionModule ϖ 𝔪 deg K M ε)
-~~~
+In this directory, [Distributions.WeightedDivisibility](WeightedDivisibility.lean#L564) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdicSums.lean](AdicSums.lean#L761) at line 761
+- $( x : M . X )$
 
-~~~lean
-theorem chainK : ChainK := by
-~~~
+Here $\mathbf{N1}$ denotes `vanishingDistributions`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace M \thinspace \varepsilon \thinspace P \leftrightarrow \forall j , P \thinspace j \to \varepsilon \thinspace x \thinspace j = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_vanishingDistributions
+    (x : M.X) :
+    x ∈ vanishingDistributions M ε P ↔ ∀ j, P j → ε x j = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProductSums"]
+    m1["WeightedDivisibility"]
+    m2["KernelDefs"]
+    m3["IdentityTheorem"]
+    m4["TorsionCokernel"]
+    m5["PartialWeights"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Distributions.ProductSums](ProductSums.lean) · [Distributions.WeightedDivisibility](WeightedDivisibility.lean) · [DistributionModules.KernelDefs](../DistributionModules/KernelDefs.lean) · [TateSeries.IdentityTheorem](../../RigidGeometry/TateSeries/IdentityTheorem.lean) · [Distributions.TorsionCokernel](TorsionCokernel.lean) · [Classicality.PartialWeights](../Classicality/PartialWeights.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeightFlag | 5 | [Distributions/AdicSums](AdicSums.lean) → [WeightFlag/CoordinateDerivatives](../WeightFlag/CoordinateDerivatives.lean) |
 | ClassicalModules | 3 | [Distributions/ConcretePoints](ConcretePoints.lean) → [ClassicalModules/LatticeFiniteness](../ClassicalModules/LatticeFiniteness.lean) |
 | Analysis | 2 | [Distributions/TorsionCokernel](TorsionCokernel.lean) → [BinomialWeights/LeftInverseOverPID](../../Analysis/BinomialWeights/LeftInverseOverPID.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

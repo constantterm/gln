@@ -16,17 +16,47 @@ One exit from this directory is [LocalForms](LocalForms.lean), imported by [Ever
 
 [Transfer/LocalForms](LocalForms.lean) → [MainConjecture/Transfer](../Transfer.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LocalForms.lean](LocalForms.lean#L84) at line 84
+## Statement of `supp_iff`
 
-~~~lean
-theorem sim_xi (h : Small T x) (π : T.LevelClassGroup →ₜ* G) (hN : localIn (π.comp T.toCl) (pPlaces p) ≤ N) (c : Conds B K ι (𝔸 R G)) (supp : ∀ v i a, Supp N (c v i a))
-~~~
+In this directory, [Transfer.Support](Support.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Support.lean](Support.lean#L105) at line 105
+- $[ \mathbf{N1} \thinspace p \thinspace N ]$
 
-~~~lean
-theorem exists_lift_ring {T : Type} [CommRing T] [IsCNL A] (f : T →+* A) (C : Subring A) (l : A →+ A) (lin : ∀ b ∈ C, ∀ x, l (b * x) = b * l x) (J : Ideal T)
-~~~
+Here $\mathbf{N1}$ denotes `IsFiniteZpModule`.
+
+The conclusion is
+
+$$
+\mathsf{Supp} \thinspace N \thinspace \theta \leftrightarrow \exists b , \mathsf{push} \thinspace A \thinspace ( \mathsf{incl} \thinspace N ) \thinspace b = \theta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supp_iff
+    [IsFiniteZpModule p N] :
+    Supp N θ ↔ ∃ b, push A (incl N) b = θ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Support"]
+    m2["Ring"]
+    m3["LocalForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [Transfer.Support](Support.lean) · [MainConjecture.Ring](../Ring.lean) · [Transfer.LocalForms](LocalForms.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 2 | [Transfer/LocalForms](LocalForms.lean) → [TwistDerivativesAtP/ExactSequenceMultiplicativity](../../../../AllFieldsProofs/EveryField/TwistDerivativesAtP/ExactSequenceMultiplicativity.lean) |
 | Transfer.lean | 1 | [Transfer/LocalForms](LocalForms.lean) → [MainConjecture/Transfer](../Transfer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

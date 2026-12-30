@@ -16,17 +16,57 @@ One exit from this directory is [LocalFixedSpaces](LocalFixedSpaces.lean), impor
 
 [FlathDecomposition/LocalFixedSpaces](LocalFixedSpaces.lean) → [CompactInduction/InvariantPairingMap](../../PadicGroups/CompactInduction/InvariantPairingMap.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalFixedSpaces.lean](LocalFixedSpaces.lean#L128) at line 128
+## Statement of `mem_fix`
 
-~~~lean
-theorem ArtinGalois.CuspidalCohomologyInputs.flathOpenLevel_holds : ArtinGalois.CuspidalCohomologyInputs.FlathOpenLevel := by
-~~~
+In this directory, [FlathDecomposition.LocalFixedSpaces](LocalFixedSpaces.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalComponents.lean](LocalComponents.lean#L39) at line 39
+- $( \sigma : \mathbf{N1} . \mathsf{Irr} \thinspace ( \mathbf{N1} . \mathsf{lf} \thinspace w ) \thinspace n )$
 
-~~~lean
-theorem cmp_prod {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ} (f : ∀ w : AdelicSymplecticBasics.Pl E, GL (Fin N) (AdelicSymplecticBasics.Fv E w))
-~~~
+- $( U : \mathsf{Subgroup} \thinspace ( \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( w . \mathsf{adicCompletion} \thinspace K ) ) )$
+
+- $( y : \sigma . V )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`, $\mathbf{N2}$ denotes `CohomologicalHeckeSystems`.
+
+The conclusion is
+
+$$
+y \in \mathsf{ArtinGalois} . \mathbf{N2} . \mathsf{Fix} \thinspace \sigma \thinspace U \leftrightarrow \forall g \in U , \sigma . \pi \thinspace g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fix
+    (σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) n)
+    (U : Subgroup (GL (Fin n) (w.adicCompletion K)))
+    (y : σ.V) :
+    y ∈ ArtinGalois.CohomologicalHeckeSystems.Fix σ U ↔ ∀ g ∈ U, σ.π g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteVectors"]
+    m1["LocalFixedSpaces"]
+    m2["LocalHeckeOperators"]
+    m3["Converse"]
+    m4["InvariantPairingMap"]
+    m5["GlobalToLocal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspFormVectors.FiniteVectors](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/FiniteVectors.lean) · [FlathDecomposition.LocalFixedSpaces](LocalFixedSpaces.lean) · [CuspFormVectors.LocalHeckeOperators](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/LocalHeckeOperators.lean) · [JacquetExponents.Converse](../../../../Functoriality/SmallRank/PadicGroups/JacquetExponents/Converse.lean) · [CompactInduction.InvariantPairingMap](../../PadicGroups/CompactInduction/InvariantPairingMap.lean) · [FixedVectors.GlobalToLocal](../../AutomorphicForms/FixedVectors/GlobalToLocal.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicGroups | 3 | [FlathDecomposition/LocalFixedSpaces](LocalFixedSpaces.lean) → [CompactInduction/InvariantPairingMap](../../PadicGroups/CompactInduction/InvariantPairingMap.lean) |
 | AllFieldsProofs | 2 | [FlathDecomposition/LocalComponents](LocalComponents.lean) → [HarmonicCochains/LevelInvariants](../../../AllFieldsProofs/AutomorphicForms/HarmonicCochains/LevelInvariants.lean) |
 | Families | 1 | [FlathDecomposition/LocalFixedSpaces](LocalFixedSpaces.lean) → [EigenspaceCount/CuspForms](../../Families/EigenspaceCount/CuspForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ColumnMaps](ColumnMaps.lean), imported by [Foun
 
 [TileLaws/ColumnMaps](ColumnMaps.lean) → [Tiling/TileLimitLaws](../TileLimitLaws.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ColumnMaps.lean](ColumnMaps.lean#L143) at line 143
+## Statement of `exists_base_bound`
 
-~~~lean
-theorem tileWeightedValue_mulCol (ha : a ≠ 0)
-~~~
+In this directory, [TileLaws.Limit](Limit.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L93) at line 93
+- $( \mathsf{hE} : \forall e \in E , 0 \lt e )$
 
-~~~lean
-theorem expand_sum {G L K b b' t t' c a : ℝ} (hL : 0 < L) (hG : L ≤ G) (hK : K ≤ L) (hb : 1 ≤ b) (hb' : 1 ≤ b')
-~~~
+The conclusion is
+
+$$
+\exists K : \mathbb{R} , \forall p : \mathbb{N} \times \mathbb{N} , ( \Phi . \Phi \thinspace p ) . g \thinspace ( \mathsf{base} \thinspace E ) \le K \cdot \mathsf{wd} \thinspace p . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_base_bound
+    (hE : ∀ e ∈ E, 0 < e) :
+    ∃ K : ℝ, ∀ p : ℕ × ℕ, (Φ.Φ p).g (base E) ≤ K * wd p.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSum"]
+    m1["Limit"]
+    m2["TileLimitLaws"]
+    m3["TileLimitContext"]
+    m4["Primes"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GeneralizedTiles.DirectSum](../GeneralizedTiles/DirectSum.lean) · [TileLaws.Limit](Limit.lean) · [Tiling.TileLimitLaws](../TileLimitLaws.lean) · [Tiling.TileLimitContext](../TileLimitContext.lean) · [Tiling.Primes](../Primes.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | TileLimitLaws.lean | 2 | [TileLaws/ColumnMaps](ColumnMaps.lean) → [Tiling/TileLimitLaws](../TileLimitLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

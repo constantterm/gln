@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [RigidGeometry/Ch
 
 [SeriesFactorization/Main](Main.lean) → [ChordDivisor/Main](../ChordDivisor/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `coeff_pt_eq_zero_of_eq`
 
-~~~lean
-theorem chordClassEqSumOfZeros_of_seriesRoot (hWr : SeriesHasRootInOpenDisc) : ChordClassEqSumOfZeros := by
-~~~
+In this directory, [SeriesFactorization.PointProduct](PointProduct.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeriesRoot.lean](SeriesRoot.lean#L7) at line 7
+- $( j \thinspace j^{\prime} : \mathsf{Fin} \thinspace ( r + 1 ) )$
 
-~~~lean
-theorem seriesHasRootInOpenDisc_holds : SeriesHasRootInOpenDisc := by
-~~~
+- $( z : S )$
+
+- $( h : j^{\prime} = j )$
+
+The conclusion is
+
+$$
+\forall i \lt - ( ( 1 : \mathbb{N} ) : \mathbb{Z} ) , L . \mathsf{co} \thinspace ( L . \mathsf{pt} \thinspace j \thinspace z ) \thinspace j^{\prime} \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coeff_pt_eq_zero_of_eq
+    (j j' : Fin (r + 1))
+    (z : S)
+    (h : j' = j) :
+    ∀ i < -((1 : ℕ) : ℤ), L.co (L.pt j z) j' i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedSeries"]
+    m1["PointProduct"]
+    m2["FrobeniusCommutation.<br/>ClassOfProduct"]
+    m3["SeriesFactorization.<br/>ClassOfProduct"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SeriesFactorization.ShiftedSeries](ShiftedSeries.lean) · [SeriesFactorization.PointProduct](PointProduct.lean) · [FrobeniusCommutation.ClassOfProduct](../../EllipticCurves/FrobeniusCommutation/ClassOfProduct.lean) · [SeriesFactorization.ClassOfProduct](ClassOfProduct.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChordDivisor | 2 | [SeriesFactorization/Main](Main.lean) → [ChordDivisor/Main](../ChordDivisor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

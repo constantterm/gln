@@ -16,17 +16,52 @@ One exit from this directory is [Growth](Growth.lean), imported by [ForMathlib/H
 
 [Norm/Growth](Growth.lean) → [Height/Roots](../../Height/Roots.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Growth.lean](Growth.lean#L59) at line 59
+## Statement of `_root_.AlgebraicIndependent.exists_aeval_eq_of_isIntegral`
 
-~~~lean
-theorem totalDegree_le_of_norm_eval_le {P : MvPolynomial σ ℂ} {B : ℝ} {d : ℕ}
-~~~
+In a related module on the import path, [Integral.Growth](../../Elimination/Integral/Growth.lean#L385) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootBound.lean](RootBound.lean#L54) at line 54
+- $( \mathsf{integral} : \mathsf{IsIntegral} \thinspace ( \mathsf{Algebra} . \mathsf{adjoin} \thinspace \mathbb{Z} \thinspace ( \mathsf{range} \thinspace t ) ) \thinspace a )$
 
-~~~lean
-theorem Monic.exists_isRoot_norm_sub_lt (monic : p.Monic) (hε : 0 ≤ ε)
-~~~
+- $( \mathsf{mem} : a \in \mathsf{adjoin} \thinspace \mathbb{Q} \thinspace ( \mathsf{range} \thinspace t ) )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{MvPolynomial} \thinspace \iota \thinspace \mathbb{Z} , \mathsf{aeval} \thinspace t \thinspace P = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AlgebraicIndependent.exists_aeval_eq_of_isIntegral
+    (integral : IsIntegral (Algebra.adjoin ℤ (range t)) a)
+    (mem : a ∈ adjoin ℚ (range t)) :
+    ∃ P : MvPolynomial ι ℤ, aeval t P = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norm.Growth"]
+    m1["Integral.Growth"]
+    m2["RootBound"]
+    m3["Cauchy"]
+    m4["TotalDegree"]
+    m5["Roots"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[Norm.Growth](Growth.lean) · [Integral.Growth](../../Elimination/Integral/Growth.lean) · [Norm.RootBound](RootBound.lean) · [Holomorphic.Cauchy](../../Complex/Holomorphic/Cauchy.lean) · [Multivariate.TotalDegree](../Multivariate/TotalDegree.lean) · [Height.Roots](../../Height/Roots.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Elimination | 2 | [Norm/Growth](Growth.lean) → [Integral/Growth](../../Elimination/Integral/Growth.lean) |
 | Height | 1 | [Norm/Growth](Growth.lean) → [Height/Roots](../../Height/Roots.lean) |
 | NumberField | 1 | [Norm/Growth](Growth.lean) → [Galois/AdjoinDegree](../../NumberField/Galois/AdjoinDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

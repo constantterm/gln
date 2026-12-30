@@ -16,17 +16,49 @@ One exit from this directory is [Purity/FiniteImage](Purity/FiniteImage.lean), i
 
 [Purity/FiniteImage](Purity/FiniteImage.lean) → [FiniteCovers/MainTheoremPart01](../MainTheoremPart01.lean) → [FiniteCovers/MainTheoremPart03](../MainTheoremPart03.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Purity/FiniteImage.lean](Purity/FiniteImage.lean#L15) at line 15
+## Statement of `weilAt_comap`
 
-~~~lean
-theorem exists_plane {ι} (i : IsInfinite S.E.toCover ι) (q : Z.Hom Z') : ∃ (L' : Lin) (_ : World L') (_ : Sheaves L') (_ : Places L') (P : Plane L' Z'),
-~~~
+In this directory, [Assembly.LinearQuotients](LinearQuotients.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L45) at line 45
+- $\lbrace E \thinspace z \rbrace$
 
-~~~lean
-theorem galoisRepresentations (k : Covers.Compatible) : GaloisRepresentations := fun F _ _ _ a h =>
-~~~
+The conclusion is
+
+$$
+\mathsf{WeilAt} \thinspace ( \mathsf{comap} \thinspace R \thinspace q ) \thinspace E \thinspace z \leftrightarrow \mathsf{WeilAt} \thinspace R \thinspace E \thinspace ( q \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weilAt_comap
+    {E z} :
+    WeilAt (comap R q) E z ↔ WeilAt R E (q z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LinearQuotients"]
+    m2["RealRepresentations"]
+    m3["LinearFlows"]
+    m4["PurityTheorem"]
+    m5["UnramifiedPlanes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Assembly.Defs](Defs.lean) · [Assembly.LinearQuotients](LinearQuotients.lean) · [Assembly.RealRepresentations](RealRepresentations.lean) · [Cells.LinearFlows](../Cells/LinearFlows.lean) · [Purity.PurityTheorem](Purity/PurityTheorem.lean) · [Purity.UnramifiedPlanes](Purity/UnramifiedPlanes.lean)
 
 ## Subdirectories
 
@@ -79,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspForms | 2 | [Assembly/GaloisNumberFieldEmbedding](GaloisNumberFieldEmbedding.lean) → [Classical/ParityComplexConjugationDeterminant](../CuspForms/Classical/ParityComplexConjugationDeterminant.lean) |
 | Hodge | 2 | [Assembly/CuspForms](CuspForms.lean) → [Exponents/ConjugateIndices](../Hodge/Exponents/ConjugateIndices.lean) |
 | Main.lean | 2 | [Assembly/CentralScalars](CentralScalars.lean) → [FiniteCovers/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

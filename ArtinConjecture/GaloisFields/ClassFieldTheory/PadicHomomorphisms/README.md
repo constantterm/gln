@@ -16,17 +16,47 @@ One exit from this directory is [IndexTwoExtension](IndexTwoExtension.lean), imp
 
 [PadicHomomorphisms/IndexTwoExtension](IndexTwoExtension.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndexTwoExtension.lean](IndexTwoExtension.lean#L91) at line 91
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.BNodes21.nonInvariantOfIndependent_holds : ArtinGalois.BNodes21.NonInvariantOfIndependent := by
-~~~
+In this directory, [PadicHomomorphisms.RationalReciprocity](RationalReciprocity.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IndependentPair.lean](IndependentPair.lean#L49) at line 49
+- $( g : G )$
 
-~~~lean
-theorem ArtinGalois.BNodes21.indep2_holds : ArtinGalois.BNodes21.Indep2 := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace \mathsf{K0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    (g : G) :
+    g ∈ Gal K0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitsSurjection"]
+    m1["RationalReciprocity"]
+    m2["GroupTheoryStatements"]
+    m3["ZpExtensions"]
+    m4["VanishingAtP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PadicHomomorphisms.UnitsSurjection](UnitsSurjection.lean) · [PadicHomomorphisms.RationalReciprocity](RationalReciprocity.lean) · [DworkMonodromy.GroupTheoryStatements](../../../../Functoriality/SmallRank/GaloisRepresentations/DworkMonodromy/GroupTheoryStatements.lean) · [ClassFieldTheory.ZpExtensions](../../../SolubleLayers/ClassicalTheorems/ClassFieldTheory/ZpExtensions.lean) · [PadicHomomorphisms.VanishingAtP](VanishingAtP.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 3 | [PadicHomomorphisms/IndependentPair](IndependentPair.lean) → [AuxiliaryPrimes/ImaginaryQuadratic](../../GaloisRepresentations/AuxiliaryPrimes/ImaginaryQuadratic.lean) |
 | Anticyclotomic | 1 | [PadicHomomorphisms/IndexTwoExtension](IndexTwoExtension.lean) → [Anticyclotomic/ConjugateDifference](../Anticyclotomic/ConjugateDifference.lean) |
 | Families | 1 | [PadicHomomorphisms/QuadraticSubgroup](QuadraticSubgroup.lean) → [LinkSpecialisation/CyclicChain](../../Families/LinkSpecialisation/CyclicChain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

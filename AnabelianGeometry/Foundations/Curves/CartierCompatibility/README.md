@@ -16,17 +16,51 @@ One exit from this directory is [FormsHalf](FormsHalf.lean), imported by [Assemb
 
 [CartierCompatibility/FormsHalf](FormsHalf.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormsHalf.lean](FormsHalf.lean#L15) at line 15
+## Statement of `tensorDifferentialAuxiliaryA_of_cartierOperator`
 
-~~~lean
-theorem formMapCommutesWithCartier_of (hKa : KodairaSpencerStatement) (hAv : LocalEquationExistence₂) (hRs : ResidueStatement) : FormMapCommutesWithCartier :=
-~~~
+In this directory, [CartierCompatibility.TensorProduct](TensorProduct.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{hCa} : \mathbf{N1} )$
 
-~~~lean
-theorem cartierCompatibility_of_forms_of_adeles (ha : FormMapCommutesWithCartier) (hb : CartierCompatibilityAdeles) : SrE := by
-~~~
+Here $\mathbf{N1}$ denotes `CartierOperatorStatement`, $\mathbf{N2}$ denotes `TensorDifferentialAuxiliaryA`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensorDifferentialAuxiliaryA_of_cartierOperator
+    (hCa : CartierOperatorStatement) :
+    TensorDifferentialAuxiliaryA
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["CartierCompatibility.<br/>TensorProduct"]
+    m2["Part09"]
+    m3["SemilinearMaps.<br/>TensorProduct"]
+    m4["TensorEvaluation"]
+    m5["RationalSpanReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurvesAndJacobians.Part01](../../Statements/CurvesAndJacobians/Part01.lean) · [CartierCompatibility.TensorProduct](TensorProduct.lean) · [CurvesAndJacobians.Part09](../../Statements/CurvesAndJacobians/Part09.lean) · [SemilinearMaps.TensorProduct](../../LinearAlgebra/SemilinearMaps/TensorProduct.lean) · [CartierOnProduct.TensorEvaluation](../CartierOnProduct/TensorEvaluation.lean) · [CartierThetaSections.RationalSpanReduction](../../AbelianVarieties/CartierThetaSections/RationalSpanReduction.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [CartierCompatibility/TensorProduct](TensorProduct.lean) → [CartierThetaSections/RationalSpanReduction](../../AbelianVarieties/CartierThetaSections/RationalSpanReduction.lean) |
 | CartierOnProduct | 1 | [CartierCompatibility/TensorProduct](TensorProduct.lean) → [CartierOnProduct/TensorEvaluation](../CartierOnProduct/TensorEvaluation.lean) |
 | ResiduePairingSpecialization | 1 | [CartierCompatibility/AdelesHalf](AdelesHalf.lean) → [ResiduePairingSpecialization/Corollaries](../ResiduePairingSpecialization/Corollaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

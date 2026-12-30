@@ -16,17 +16,45 @@ One exit from this directory is [VectorFields](VectorFields.lean), imported by [
 
 [Gradient/VectorFields](VectorFields.lean) → [Variety/Poisson](../Variety/Poisson.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VectorFields.lean](VectorFields.lean#L137) at line 137
+## Statement of `op_apply`
 
-~~~lean
-theorem solves (inv : Inverts D G π) : letI := c.calculus; Solves D C := by
-~~~
+In this directory, [Gradient.VectorFields](VectorFields.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreProduct.lean](FibreProduct.lean#L219) at line 219
+- $( s \thinspace f \thinspace a )$
 
-~~~lean
-theorem rigid (k : IsCompact K) (k' : IsCompact K') (s : K' ⊆ clear P K) :
-~~~
+The conclusion is
+
+$$
+( c . \mathsf{op} \thinspace s \thinspace f ) . 1 \thinspace a = \mathsf{part} \thinspace s \thinspace ( c . \mathsf{grad} \thinspace f \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem op_apply
+    (s f a) :
+    (c.op s f).1 a = part s (c.grad f a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HigherGradients"]
+    m1["VectorFields"]
+    m2["Poisson"]
+    m3["Charts"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Gradient.HigherGradients](HigherGradients.lean) · [Gradient.VectorFields](VectorFields.lean) · [Variety.Poisson](../Variety/Poisson.lean) · [Position.Charts](../Charts.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Variety | 4 | [Gradient/VectorFields](VectorFields.lean) → [Variety/Poisson](../Variety/Poisson.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [AcyclicResolution](AcyclicResolution.lean), imp
 
 [CoefficientSystems/AcyclicResolution](AcyclicResolution.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AcyclicResolution.lean](AcyclicResolution.lean#L29) at line 29
+## Statement of `rootIndexMap_fst_of_mem_type`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.resN_holds : ArtinGalois.HarmonicFormComparison.NaturalClassMapExists := by
-~~~
+In this directory, [CoefficientSystems.EmbeddingPermutation](EmbeddingPermutation.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EmbeddingPermutation.lean](EmbeddingPermutation.lean#L135) at line 135
+$$
+( p : \mathbf{N1}_{2} \thinspace D \thinspace j )
+$$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.resGam_holds : ArtinGalois.HarmonicFormComparison.ResGam := by
-~~~
+- $( h : \mathsf{Phi} \thinspace D \thinspace j \thinspace ( \mathsf{bk} \thinspace D \thinspace \mathsf{gK} \thinspace p . 1 . 1 ) )$
+
+Here $\mathbf{N1}$ denotes `PositiveRootIndex`.
+
+The conclusion is
+
+$$
+( \mathsf{qq} \thinspace D \thinspace j \thinspace \mathsf{gK} \thinspace p ) . 1 = ( \mathsf{bk} \thinspace D \thinspace \mathsf{gK} \thinspace p . 1 . 1 , p . 1 . 2 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootIndexMap_fst_of_mem_type
+    (p : PositiveRootIndex₂ D j)
+    (h : Phi D j (bk D gK p.1.1)) :
+    (qq D j gK p).1 = (bk D gK p.1.1, p.1.2)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PositiveRootCount"]
+    m1["EmbeddingPermutation"]
+    m2["HeckeStability<br/>Restriction"]
+    m3["FixedPrimesPreliminaries"]
+    m4["FromHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KTypes.PositiveRootCount](../../RealGroups/KTypes/PositiveRootCount.lean) · [CoefficientSystems.EmbeddingPermutation](EmbeddingPermutation.lean) · [CochainModel.HeckeStabilityRestriction](../../Statements/CochainModel/HeckeStabilityRestriction.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) · [SignLemma.FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean)
 
 ## Files here
 
@@ -59,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 3 | [CoefficientSystems/AcyclicResolution](AcyclicResolution.lean) → [SignLemma/FromHypotheses](../../AutomorphicForms/SignLemma/FromHypotheses.lean) |
 | SolubleLayers | 3 | [CoefficientSystems/AcyclicResolution](AcyclicResolution.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

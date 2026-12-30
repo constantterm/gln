@@ -16,17 +16,52 @@ One exit from this directory is [PlaceBelow](PlaceBelow.lean), imported by [Clas
 
 [InertiaFixedRoots/PlaceBelow](PlaceBelow.lean) → [ReciprocityPrimePower/Stabilizer](../../ClassFieldTheory/ReciprocityPrimePower/Stabilizer.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaceBelow.lean](PlaceBelow.lean#L29) at line 29
+## Statement of `isAlgebraic_closure_over_subfield`
 
-~~~lean
-theorem placeBelowValuation_val (p : ℕ) (hp : p.Prime) [CharP (Cl K) p] (L : Subfield (Cl K))
-~~~
+In this directory, [InertiaFixedRoots.PlaceBelow](PlaceBelow.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedField.lean](FixedField.lean#L10) at line 10
+- $( L : \mathsf{Subfield} \thinspace ( \mathsf{Cl} \thinspace K ) )$
 
-~~~lean
-theorem geomFixedRootMemField_holds : GeomFixedRootMemField := by
-~~~
+- $( \mathsf{hK} : \forall a : K , \mathsf{algebraMap} \thinspace K \thinspace ( \mathsf{Cl} \thinspace K ) \thinspace a \in L )$
+
+The conclusion is
+
+$$
+\mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace L \thinspace ( \mathsf{Cl} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAlgebraic_closure_over_subfield
+    (L : Subfield (Cl K))
+    (hK : ∀ a : K, algebraMap K (Cl K) a ∈ L) :
+    Algebra.IsAlgebraic L (Cl K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantValuation"]
+    m1["PlaceBelow"]
+    m2["ValuationExtension"]
+    m3["TameInertiaElement"]
+    m4["FixedOfDivisible"]
+    m5["Stabilizer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[InertiaFixedRoots.ConstantValuation](ConstantValuation.lean) · [InertiaFixedRoots.PlaceBelow](PlaceBelow.lean) · [TowerPlaces.ValuationExtension](../../FundamentalGroups/TowerPlaces/ValuationExtension.lean) · [InertiaFixedRoots.TameInertiaElement](TameInertiaElement.lean) · [InertiaFixedRoots.FixedOfDivisible](FixedOfDivisible.lean) · [ReciprocityPrimePower.Stabilizer](../../ClassFieldTheory/ReciprocityPrimePower/Stabilizer.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KummerPicardTorsion | 5 | [InertiaFixedRoots/Automorphism](Automorphism.lean) → [KummerPicardTorsion/Main](../KummerPicardTorsion/Main.lean) |
 | FieldTheory | 1 | [InertiaFixedRoots/Main](Main.lean) → [FunctionFieldGaloisGroup/FromFrobeniusPower](../../FieldTheory/FunctionFieldGaloisGroup/FromFrobeniusPower.lean) |
 | GaloisCohomology | 1 | [InertiaFixedRoots/FixedOfDivisible](FixedOfDivisible.lean) → [KummerTheory/KummerField](../../GaloisCohomology/KummerTheory/KummerField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

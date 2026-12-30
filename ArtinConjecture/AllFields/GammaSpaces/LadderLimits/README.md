@@ -16,17 +16,54 @@ One exit from this directory is [Basic](Basic.lean), imported by [SphereSpectrum
 
 [LadderLimits/Basic](Basic.lean) → [Towers/FirstTermTower](../../SphereSpectrum/Towers/FirstTermTower.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L193) at line 193
+## Statement of `isMod_iff`
 
-~~~lean
-lemma Mover.linked_tw {C α : Type} [Group C] (c : Nat.card C = p) {u : α → SingleObj C ⥤ I}
-~~~
+In this directory, [LadderLimits.Basic](Basic.lean#L93) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Colimit.lean](Colimit.lean#L61) at line 61
+- $\lbrace X \thinspace Y : \mathsf{KSp} \thinspace \kappa \thinspace I \rbrace$
 
-~~~lean
-theorem exists_colim (L : Ladders S p κ n) : ∃ (L' : Ladder S p κ n) (u : ∀ k c, L.obj k c ⟶ L'.obj k), ∀ k,
-~~~
+- $( h : \mathbf{N1} \thinspace p \thinspace N \thinspace X \thinspace Y )$
+
+Here $\mathbf{N1}$ denotes `IsHomologyShift`.
+
+The conclusion is
+
+$$
+\mathsf{IsMod} \thinspace p \thinspace X \leftrightarrow \mathsf{IsMod} \thinspace p \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma isMod_iff
+    {X Y : KSp κ I}
+    (h : IsHomologyShift p N X Y) :
+    IsMod p X ↔ IsMod p Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectSystemDefs"]
+    m1["Basic"]
+    m2["Cones"]
+    m3["Properties"]
+    m4["LevelShift"]
+    m5["HomotopyUltraproduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicTower.DirectSystemDefs](../CyclicTower/DirectSystemDefs.lean) · [LadderLimits.Basic](Basic.lean) · [FiniteProjectiveDimension.Cones](../FiniteProjectiveDimension/Cones.lean) · [StableHomology.Properties](../StableHomology/Properties.lean) · [LadderLimits.LevelShift](LevelShift.lean) · [LadderLimits.HomotopyUltraproduct](HomotopyUltraproduct.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SphereSpectrum | 3 | [LadderLimits/Basic](Basic.lean) → [Towers/FirstTermTower](../../SphereSpectrum/Towers/FirstTermTower.lean) |
 | Equivariant | 1 | [LadderLimits/Basic](Basic.lean) → [Equivariant/RepresentationSphereDefs](../Equivariant/RepresentationSphereDefs.lean) |
 | Straightening | 1 | [LadderLimits/Basic](Basic.lean) → [Straightening/SuspensionShift](../Straightening/SuspensionShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

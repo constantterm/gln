@@ -16,17 +16,52 @@ One exit from this directory is [LevelIndependence](LevelIndependence.lean), imp
 
 [FamilyBaseChange/LevelIndependence](LevelIndependence.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelIndependence.lean](LevelIndependence.lean#L163) at line 163
+## Statement of `reach_le`
 
-~~~lean
-theorem ArtinGalois.Fam.levelIndependenceImplication_holds : ArtinGalois.Fam.LevelIndependenceImplication := fun hUp hS hFk hRec => ArtinGaloisProofs.FamilyLevelIndependence.main hUp hS hFk hRec
-~~~
+In this directory, [FamilyBaseChange.BasePoint](BasePoint.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryFamily.lean](AuxiliaryFamily.lean#L35) at line 35
+- $\lbrace K \thinspace K^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.F9_one.existsBaseChangeFamily_holds : ArtinGalois.Fam.F9_one.ExistsBaseChangeFamily := by
-~~~
+- $( h : \mathsf{Reach} \thinspace K \thinspace K^{\prime} )$
+
+The conclusion is
+
+$$
+K \le K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reach_le
+    {K K' : Fld}
+    (h : Reach K K') :
+    K ≤ K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelIndependence"]
+    m1["BasePoint"]
+    m2["Statements"]
+    m3["SatakeAndInfinity"]
+    m4["FirstConclusion"]
+    m5["FixedPrimesPreliminaries"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FamilyBaseChange.LevelIndependence](LevelIndependence.lean) · [FamilyBaseChange.BasePoint](BasePoint.lean) · [FamilyBaseChange.Statements](Statements.lean) · [Rationality.SatakeAndInfinity](../../AutomorphicForms/Rationality/SatakeAndInfinity.lean) · [HidaFamilies.FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) · [Assembly.FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean)
 
 ## Files here
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicAction | 2 | [FamilyBaseChange/LevelIndependence](LevelIndependence.lean) → [CyclicAction/ActionOnQuotient](../CyclicAction/ActionOnQuotient.lean) |
 | DescendedForm | 2 | [FamilyBaseChange/EigensystemUniqueness](EigensystemUniqueness.lean) → [DescendedForm/PrimeDegreeStep](../DescendedForm/PrimeDegreeStep.lean) |
 | HidaSeparation | 2 | [FamilyBaseChange/LevelIndependence](LevelIndependence.lean) → [HidaSeparation/Part03](../HidaSeparation/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

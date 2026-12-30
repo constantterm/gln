@@ -16,17 +16,52 @@ One exit from this directory is [DualParameters](DualParameters.lean), imported 
 
 [LocalDuality/DualParameters](DualParameters.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DualParameters.lean](DualParameters.lean#L51) at line 51
+## Statement of `tilde_ne`
 
-~~~lean
-theorem ArtinGalois.ZZ.genLocN_holds : ArtinGalois.ZZ.GenLocN := fun hL => ArtinGaloisProofs.LocalDualCompatibility.genLoc hL
-~~~
+In this directory, [LocalDuality.TwoFunctionalEquations](TwoFunctionalEquations.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EpsilonProduct.lean](EpsilonProduct.lean#L8) at line 8
+- $\lbrace W : x . G \thinspace n \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem ArtinGalois.ZZ.epsDualN_holds : ArtinGalois.ZZ.EpsDualN := by
-~~~
+- $( h : W \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{tilde} \thinspace W \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tilde_ne
+    {W : x.G n → ℂ}
+    (h : W ≠ 0) :
+    LocalCorrespondence.tilde W ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixFourierInversion"]
+    m1["TwoFunctionalEquations"]
+    m2["FamilyFactors"]
+    m3["TensorDualSum"]
+    m4["EpsilonProduct"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalDuality.MatrixFourierInversion](MatrixFourierInversion.lean) · [LocalDuality.TwoFunctionalEquations](TwoFunctionalEquations.lean) · [FactorComparison.FamilyFactors](../FactorComparison/FamilyFactors.lean) · [OperationsExistence.TensorDualSum](../../GaloisRepresentations/OperationsExistence/TensorDualSum.lean) · [LocalDuality.EpsilonProduct](EpsilonProduct.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [LocalDuality/DualParameters](DualParameters.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

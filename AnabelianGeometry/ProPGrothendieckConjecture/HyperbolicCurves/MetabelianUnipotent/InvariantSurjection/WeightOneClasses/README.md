@@ -16,17 +16,57 @@ One exit from this directory is [Surjectivity](Surjectivity.lean), imported by [
 
 [WeightOneClasses/Surjectivity](Surjectivity.lean) → [OpenCurves/FormsWithCusps](../../OpenCurves/FormsWithCusps.lean) → … 5 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Surjectivity.lean](Surjectivity.lean#L75) at line 75
+## Statement of `weight_one_class_eq_zero_of_form`
 
-~~~lean
-theorem z5b_of (zg : Z5G) : Z5B := by
-~~~
+In this directory, [WeightOneClasses.WeightOneInjective](WeightOneInjective.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericForms.lean](GenericForms.lean#L12) at line 12
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem z5l_of (zb : Z5B) : Z5L := by
-~~~
+$$
+( w : A . \mathsf{HasWeight}_{2} \thinspace \top \thinspace 1 \thinspace c )
+$$
+
+- $( z : A . \mathsf{bz} \thinspace 1 \thinspace c = 0 )$
+
+The conclusion is
+
+$$
+c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem weight_one_class_eq_zero_of_form
+    {c}
+    (w : A.HasWeight₂ ⊤ 1 c)
+    (z : A.bz 1 c = 0) :
+    c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaces"]
+    m1["WeightOneInjective"]
+    m2["Eigenvectors"]
+    m3["PullbackUpToFactor"]
+    m4["Main"]
+    m5["WeightOneBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightOneClasses.FinitePlaces](FinitePlaces.lean) · [WeightOneClasses.WeightOneInjective](WeightOneInjective.lean) · [Forms.Eigenvectors](../../Forms/Eigenvectors.lean) · [GenericForms.PullbackUpToFactor](../../GenericForms/PullbackUpToFactor.lean) · [WeightOneClasses.Main](Main.lean) · [WeightOneBases.WeightOneBasis](../../OpenCurves/WeightOneBases/WeightOneBasis.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | OpenCurves | 7 | [WeightOneClasses/GenericForms](GenericForms.lean) → [WeightOneBases/WeightOneBasis](../../OpenCurves/WeightOneBases/WeightOneBasis.lean) |
 | Assembly | 1 | [WeightOneClasses/Main](Main.lean) → [Linear/Part01](../../../Assembly/Linear/Part01.lean) |
 | Propositions | 1 | [WeightOneClasses/Defs](Defs.lean) → [Propositions/CohomologyCoordinates](../../Propositions/CohomologyCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

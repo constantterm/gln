@@ -16,17 +16,54 @@ One exit from this directory is [AdjoinedVector](AdjoinedVector.lean), imported 
 
 [DistanceToSpan/AdjoinedVector](AdjoinedVector.lean) → [AlmostOrthogonalBases/FamilyInductionLemmas](../FamilyInductionLemmas.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdjoinedVector.lean](AdjoinedVector.lean#L45) at line 45
+## Statement of `vectorSpectralNorm_nonneg₂`
 
-~~~lean
-theorem adjoinedVectorBound_holds : adjoinedVectorBound := by
-~~~
+In this directory, [DistanceToSpan.MaxNorm](MaxNorm.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CommonDenominator.lean](CommonDenominator.lean#L24) at line 24
+- $\lbrace q : \mathbb{N} \rbrace$
 
-~~~lean
-theorem commonDenominatorSpan_holds : commonDenominatorSpan := by
-~~~
+- $( v : \mathsf{Fin} \thinspace q \to S . \mathsf{Ainf} )$
+
+Here $\mathbf{N1}$ denotes `vectorSpectralNorm`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace S \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vectorSpectralNorm_nonneg₂
+    {q : ℕ}
+    (v : Fin q → S.Ainf) :
+    0 ≤ vectorSpectralNorm S v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SupNorm"]
+    m1["MaxNorm"]
+    m2["SpectralNormProperties"]
+    m3["Statement"]
+    m4["CombinationNorms"]
+    m5["LowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Invariants.SupNorm](../../PadicPeriodAnalysis/Invariants/SupNorm.lean) · [DistanceToSpan.MaxNorm](MaxNorm.lean) · [FixedLevel.SpectralNormProperties](../../PadicPeriodAnalysis/ComponentDecomposition/FixedLevel/SpectralNormProperties.lean) · [ConnectionBounds.Statement](../ConnectionBounds/Statement.lean) · [DistanceToSpan.CombinationNorms](CombinationNorms.lean) · [DistanceToSpan.LowerBound](LowerBound.lean)
 
 ## Files here
 
@@ -61,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FamilyInductionLemmas.lean | 2 | [DistanceToSpan/AdjoinedVector](AdjoinedVector.lean) → [AlmostOrthogonalBases/FamilyInductionLemmas](../FamilyInductionLemmas.lean) |
 | AlmostOrthogonalFamily | 1 | [DistanceToSpan/CommonDenominator](CommonDenominator.lean) → [AlmostOrthogonalFamily/FromIteration](../AlmostOrthogonalFamily/FromIteration.lean) |
 | PartialSums.lean | 1 | [DistanceToSpan/MaxNorm](MaxNorm.lean) → [AlmostOrthogonalBases/PartialSums](../PartialSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

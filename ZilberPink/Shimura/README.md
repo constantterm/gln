@@ -16,17 +16,45 @@ One exit from this directory is [SiegelSpace/UnimodularLatticeEmbedding](SiegelS
 
 [SiegelSpace/UnimodularLatticeEmbedding](SiegelSpace/UnimodularLatticeEmbedding.lean) → [Isogenies/SubgroupLattice](../../AbelianVarieties/UniformBounds/Isogenies/SubgroupLattice.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [SiegelSpace/UnimodularLatticeEmbedding.lean](SiegelSpace/UnimodularLatticeEmbedding.lean#L142) at line 142
+## Statement of `xi_mem_complexSpan_iff`
 
-~~~lean
-theorem lat (O : Submodule ℤ (ι → ℤ)) (N : ℕ) (h : ∀ x, N • x ∈ O) : ∃ (n : ℕ) (B : Matrix ι (Fin n) ℤ)
-~~~
+In this subtree, [HermitianDomains.SlicesIrreducibility](HermitianDomains/SlicesIrreducibility.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SiegelSpace/DiagonalPowers.lean](SiegelSpace/DiagonalPowers.lean#L138) at line 138
+- $( h : D . \mathsf{Nor} \thinspace U \thinspace y )$
 
-~~~lean
-theorem tight_pow (l4 : L4) (k : SymplecticIndex g → κ) {τ : Pt g} {𝔩 : Lie g} (h : Tight 𝔩 τ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Lie} . \mathsf{xi} \thinspace D . L \thinspace y \thinspace b \in \mathsf{cs} \thinspace U \leftrightarrow b \in \mathsf{rs} \thinspace U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem xi_mem_complexSpan_iff
+    (h : D.Nor U y) :
+    Lie.xi D.L y b ∈ cs U ↔ b ∈ rs U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialPoints"]
+    m1["SlicesIrreducibility"]
+    m2["UnipotentAutomorphisms"]
+    m3["MumfordTateSize"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HermitianDomains.SpecialPoints](HermitianDomains/SpecialPoints.lean) · [HermitianDomains.SlicesIrreducibility](HermitianDomains/SlicesIrreducibility.lean) · [HermitianDomains.UnipotentAutomorphisms](HermitianDomains/UnipotentAutomorphisms.lean) · [GaloisOrbits.MumfordTateSize](../ShimuraEffective/GaloisOrbits/MumfordTateSize.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShimuraEffective | 9 | [CanonicalModels/SpanProjector](CanonicalModels/SpanProjector.lean) → [GaloisOrbits/MumfordTateSize](../ShimuraEffective/GaloisOrbits/MumfordTateSize.lean) |
 | AbelianVarieties | 5 | [SiegelSpace/DiagonalPowers](SiegelSpace/DiagonalPowers.lean) → [Markings/IsogeniesAndPowers](../../AbelianVarieties/UniformBounds/Markings/IsogeniesAndPowers.lean) |
 | AbelianType | 1 | [Shimura/Statement](Statement.lean) → [Statements/ZilberPink](../AbelianType/Statements/ZilberPink.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

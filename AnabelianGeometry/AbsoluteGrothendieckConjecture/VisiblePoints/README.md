@@ -16,17 +16,50 @@ One exit from this directory is [MultiplicityStatements](MultiplicityStatements.
 
 [VisiblePoints/MultiplicityStatements](MultiplicityStatements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MultiplicityStatements.lean](MultiplicityStatements.lean#L9) at line 9
+## Statement of `exists_mem_level_ab_eq`
 
-~~~lean
-def CurveUniqueness : Prop := ∀ (X : Ctx p) (M : Mod X) (d e : ℕ) (ab : X.F → Fin (d + 1 + e) → ℤ_[p])
-~~~
+In this subtree, [Visibility.Commutation](Visibility/Commutation.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L11) at line 11
+- $( M : \mathsf{Mod} \thinspace X )$
 
-~~~lean
-def CommutingEndomorphismKillsPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (x : z.G.CC) (e : M.B →ₗ[ℤ_[p]] M.B)
-~~~
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_level_ab_eq
+    (M : Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.VisiblePoints.Visibility.Commutation"]
+    m2["Cocycle"]
+    m3["Congruences"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.Visibility.Commutation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LevelSubgroups.Lemmas](LevelSubgroups/Lemmas.lean) · [Visibility.Commutation](Visibility/Commutation.lean) · [Pairs.Cocycle](Pairs/Cocycle.lean) · [Visibility.Congruences](Visibility/Congruences.lean) · [Visibility.Commutation](../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/Visibility/Commutation.lean)
 
 ## Subdirectories
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusBound | 3 | [VisiblePoints/MultiplicityStatements](MultiplicityStatements.lean) → [GenusBound/Statement](../GenusBound/Statement.lean) |
 | ClosedSurfaceGroups | 2 | [Pairs/TwistedInvariants](Pairs/TwistedInvariants.lean) → [PeriodMapRank/Isotropy](../ClosedSurfaceGroups/PeriodMapRank/Isotropy.lean) |
 | CompleteCurvesLocalTheorem | 2 | [Pairs/TwistedInvariants](Pairs/TwistedInvariants.lean) → [PeriodMapRank/IsotropicForms](../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/IsotropicForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

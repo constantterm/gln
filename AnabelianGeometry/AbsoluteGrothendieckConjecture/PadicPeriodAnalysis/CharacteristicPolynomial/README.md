@@ -16,17 +16,45 @@ One exit from this directory is [GaussField/Completion](GaussField/Completion.le
 
 [GaussField/Completion](GaussField/Completion.lean) → [GaussPoint/Main](../../ConstantClasses/GaussPoint/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussField/Completion.lean](GaussField/Completion.lean#L36) at line 36
+## Statement of `mem_V`
 
-~~~lean
-theorem valuedFieldCompletionHom_norm (x : K) : ‖valuedFieldCompletionHom K x‖ = ‖x‖ := norm_coe x
-~~~
+In this subtree, [StableLattice.Lattice](StableLattice/Lattice.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Coefficients/NagataSubstitution.lean](Coefficients/NagataSubstitution.lean#L319) at line 319
+- $\lbrace v : \mathsf{Fin} \thinspace n \to \mathsf{tateGaussField} \thinspace C^{\prime} \thinspace g \thinspace \rho \rbrace$
 
-~~~lean
-theorem tateNagataSubstitution_thm : tateNagataSubstitution := by
-~~~
+The conclusion is
+
+$$
+v \in X . V \leftrightarrow X . \mathsf{eK} . \mathsf{mulVec} \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_V
+    {v : Fin n → tateGaussField C' g ρ} :
+    v ∈ X.V ↔ X.eK.mulVec v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lattice"]
+    m2["LatticeIndependence"]
+    m3["Operator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussField.Basic](GaussField/Basic.lean) · [StableLattice.Lattice](StableLattice/Lattice.lean) · [StableLattice.LatticeIndependence](StableLattice/LatticeIndependence.lean) · [LatticeDescent.Operator](LatticeDescent/Operator.lean)
 
 ## Subdirectories
 
@@ -65,5 +93,3 @@ theorem tateNagataSubstitution_thm : tateNagataSubstitution := by
 | ConstantClasses | 3 | [GaussField/Completion](GaussField/Completion.lean) → [GaussPoint/Main](../../ConstantClasses/GaussPoint/Main.lean) |
 | Splitting | 3 | [Assembly/FromCoefficients](Assembly/FromCoefficients.lean) → [Splitting/SplittingTheorem](../Splitting/SplittingTheorem.lean) |
 | GaussPointSenTheory | 2 | [GaussField/Basic](GaussField/Basic.lean) → [GaussField/Existence](../../GaussPointSenTheory/GaussPointBase/GaussField/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

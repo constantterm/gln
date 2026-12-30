@@ -16,17 +16,49 @@ One exit from this directory is [RankOneFactorization](RankOneFactorization.lean
 
 [Theta/RankOneFactorization](RankOneFactorization.lean) → [Duality/RankOne](../../Duality/RankOne.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [RankOneFactorization.lean](RankOneFactorization.lean#L189) at line 189
+## Statement of `operatorMass_eq_mass_act`
 
-~~~lean
-theorem rank_one [Algebra (OO W) R] {g : RankInduction₂.𝕋 (OO W) F 0 →ₐ[OO W] R} [IsLocalHom g] {Θ} (v : IsOpChar 𝔣 𝔫 g.toRingHom θ)
-~~~
+In this directory, [Theta.RankOneMass](RankOneMass.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FaceUnit.lean](FaceUnit.lean#L212) at line 212
+- $( T : \mathsf{Oper} \thinspace 1 \thinspace R \thinspace X \thinspace S )$
 
-~~~lean
-theorem reads_unit [IsCNL C] [IsArtinianRing C] [PComplete p C] (nil : IsNilpotent (p : A)) (τ : 𝔬.Cyc A) (φ : A →+* R) (md : Mod 𝔬.X T) (U : OpenSubgroup T.LevelClassGroup)
-~~~
+The conclusion is
+
+$$
+\mathsf{ms} \thinspace T = \mathsf{mass} \thinspace R \thinspace X \thinspace S \thinspace ( \mathsf{act} \thinspace 1 \thinspace T \thinspace ( \mathsf{gen} \thinspace X \thinspace S \thinspace 1 \thinspace 1 \thinspace [ \mathsf{default} ] ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem operatorMass_eq_mass_act
+    (T : Oper 1 R X S) :
+    ms T = mass R X S (act 1 T (gen X S 1 1 [default]))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneCyclic"]
+    m1["RankOneMass"]
+    m2["Stage"]
+    m3["RankOneHecke"]
+    m4["EigenvalueSystem"]
+    m5["Masses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.RankOneCyclic](RankOneCyclic.lean) · [Theta.RankOneMass](RankOneMass.lean) · [Theta.Stage](../../Theta/Stage.lean) · [Theta.RankOneHecke](RankOneHecke.lean) · [RankOneMainConjecture.EigenvalueSystem](../../../Operators/RankOneMainConjecture/EigenvalueSystem.lean) · [UnitCube.Masses](../../../Operators/RankOneMainConjecture/UnitCube/Masses.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theta.lean | 3 | [Theta/Eisenstein](Eisenstein.lean) → [Propagation/Theta](../Theta.lean) |
 | Compressions | 2 | [Theta/RankOneCyclic](RankOneCyclic.lean) → [Rigidity/MassAverage](../../../Compressions/Rigidity/MassAverage.lean) |
 | Duality | 2 | [Theta/RankOneFactorization](RankOneFactorization.lean) → [Duality/RankOne](../../Duality/RankOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

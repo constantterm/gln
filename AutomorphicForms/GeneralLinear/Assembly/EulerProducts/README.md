@@ -16,17 +16,48 @@ One exit from this directory is [GammaNonvanishing](GammaNonvanishing.lean), imp
 
 [EulerProducts/GammaNonvanishing](GammaNonvanishing.lean) → [RiemannHypothesis/CriticalLine](../../NumberFields/LFunctions/RiemannHypothesis/CriticalLine.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GammaNonvanishing.lean](GammaNonvanishing.lean#L36) at line 36
+## Statement of `FiniteSetEulerFactors.fac_add`
 
-~~~lean
-theorem s_nz : St_nz := by
-~~~
+In this directory, [EulerProducts.FiniteProducts](FiniteProducts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EntireCancellation.lean](EntireCancellation.lean#L22) at line 22
+- $( e \thinspace e^{\prime} : \mathsf{Multiset} \thinspace ( \mathsf{Nat} . \mathsf{Primes} \times \mathbb{C} ) )$
 
-~~~lean
-theorem s_cmp : St_cmp := by
-~~~
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{fac} \thinspace ( e + e^{\prime} ) \thinspace s = \mathsf{fac} \thinspace e \thinspace s \cdot \mathsf{fac} \thinspace e^{\prime} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FiniteSetEulerFactors.fac_add
+    (e e' : Multiset (Nat.Primes × ℂ))
+    (s : ℂ) :
+    fac (e + e') s = fac e s * fac e' s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["FiniteProducts"]
+    m2["NumeratorDenominator"]
+    m3["FactorsAtFiniteSet"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Statements.RationalField](../Statements/RationalField.lean) · [EulerProducts.FiniteProducts](FiniteProducts.lean) · [EulerProducts.NumeratorDenominator](NumeratorDenominator.lean) · [EulerProducts.FactorsAtFiniteSet](FactorsAtFiniteSet.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems | 7 | [EulerProducts/EntireCancellation](EntireCancellation.lean) → [Theorems/RationalField](../Theorems/RationalField.lean) |
 | NumberFields | 6 | [EulerProducts/GammaNonvanishing](GammaNonvanishing.lean) → [RiemannHypothesis/CriticalLine](../../NumberFields/LFunctions/RiemannHypothesis/CriticalLine.lean) |
 | Artin | 5 | [EulerProducts/EntireCancellation](EntireCancellation.lean) → [Artin/GammaShifts](../Artin/GammaShifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [RankBound](RankBound.lean), imported by [Linear
 
 [Specialization/RankBound](RankBound.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RankBound.lean](RankBound.lean#L4) at line 4
+## Statement of `ArtinGalois.Fam.specFreeTC_holds`
 
-~~~lean
-theorem ArtinGalois.Fam.rankBound_holds : ArtinGalois.Fam.RankBoundOfLevelZeroSummand := by
-~~~
+In this directory, [Specialization.FreenessCorollary](FreenessCorollary.lean#L33) gives the following theorem. Section variables and instances remain in scope.
 
-From [FreenessCorollary.lean](FreenessCorollary.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-theorem ArtinGalois.Fam.specFreeTC_holds : ArtinGalois.Fam.SpecFreeTC := by
-~~~
+$$
+\mathsf{ArtinGalois} . \mathsf{Fam} . \mathsf{SpecFreeTC}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.Fam.specFreeTC_holds :
+    ArtinGalois.Fam.SpecFreeTC
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Freeness"]
+    m1["FreenessCorollary"]
+    m2["Openness"]
+    m3["Uniformiser<br/>ScalarRelation"]
+    m4["AuxiliaryHeckeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Specialization.Freeness](Freeness.lean) · [Specialization.FreenessCorollary](FreenessCorollary.lean) · [Specialization.Openness](Openness.lean) · [Cochains.UniformiserScalarRelation](../Cochains/UniformiserScalarRelation.lean) · [Assembly.AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [Specialization/FreenessCorollary](FreenessCorollary.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

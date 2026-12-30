@@ -16,17 +16,58 @@ One exit from this directory is [Defs](Defs.lean), imported by [GaussPoints/Mult
 
 [Values/Defs](Defs.lean) → [Multiplicity/PartialPointExtension](../../Multiplicity/PartialPointExtension.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L18) at line 18
+## Statement of `Extends.exists_pt`
 
-~~~lean
-theorem Extends.exists_pt (e : B.Extends) {A : I → F.Sub Unit} {Y} (h : B.IsPartial A Y) : ∃ z : B.Pt, ∀ i, z.x (A i) = z.j (Y i) := by
-~~~
+In this directory, [Values.Defs](Defs.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L52) at line 52
+- $( e : B . \mathsf{Extends} )$
 
-~~~lean
-theorem exists_values : ∃ V : ValuedExt L, ∀ y, 𝓜.v.Rational y → 𝓞.HasPoint V.emb y := by
-~~~
+- $\lbrace A : I \to F . \mathsf{Sub} \thinspace \mathsf{Unit} \rbrace$
+
+- $\lbrace Y \rbrace$
+
+- $( h : B . \mathsf{IsPartial} \thinspace A \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists z : B . \mathsf{Pt} , \forall i , z . x \thinspace ( A \thinspace i ) = z . j \thinspace ( Y \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Extends.exists_pt
+    (e : B.Extends)
+    {A : I → F.Sub Unit}
+    {Y}
+    (h : B.IsPartial A Y) :
+    ∃ z : B.Pt, ∀ i, z.x (A i) = z.j (Y i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Defs"]
+    m2["Variety"]
+    m3["SpecialisationExtension"]
+    m4["PartialPointExtension"]
+    m5["RankSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointTypes.Basic](../../PointTypes/Basic.lean) · [Values.Defs](Defs.lean) · [Surface.Variety](../../../Surface/Variety.lean) · [Values.SpecialisationExtension](SpecialisationExtension.lean) · [Multiplicity.PartialPointExtension](../../Multiplicity/PartialPointExtension.lean) · [Ideals.RankSpecialisation](../../Multiplicity/Ideals/RankSpecialisation.lean)
 
 ## Files here
 
@@ -57,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Multiplicity | 2 | [Values/Defs](Defs.lean) → [Multiplicity/PartialPointExtension](../../Multiplicity/PartialPointExtension.lean) |
 | Main.lean | 1 | [Values/Main](Main.lean) → [Place/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

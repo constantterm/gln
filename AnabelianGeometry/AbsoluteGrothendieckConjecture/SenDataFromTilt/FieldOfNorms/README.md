@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [FieldOfNorms/Main](Main.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `le_of_isCyclicQuotientBy_chain`
 
-~~~lean
-theorem faithful_of_solv (TP : PreTiltData p Cb) (hp2 : p ≠ 2) (hS : existsSolvableQuotient p)
-~~~
+In this directory, [FieldOfNorms.FaithfulnessFromChain](FaithfulnessFromChain.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TiltFaithfulness.lean](TiltFaithfulness.lean#L14) at line 14
+- $( \mathsf{hc} : \forall i \lt k , \mathbf{N1} \thinspace p \thinspace ( H \thinspace i ) \thinspace ( H \thinspace ( i + 1 ) ) \thinspace ( \sigma \thinspace i ) \thinspace ( m \thinspace i ) )$
 
-~~~lean
-theorem isFaithfulTiltAction_of_hasSharpApproxModP (TP : PreTiltData p Cb) (hp2 : p ≠ 2) (hP0 : hasSharpApproxModP TP (cyclotomicCharKer p)) :
-~~~
+Here $\mathbf{N1}$ denotes `isCyclicQuotientBy`.
+
+The conclusion is
+
+$$
+\forall i \thinspace j , i \le j \to j \le k \to H \thinspace j \le H \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_of_isCyclicQuotientBy_chain
+    (hc : ∀ i < k, isCyclicQuotientBy p (H i) (H (i + 1)) (σ i) (m i)) :
+    ∀ i j, i ≤ j → j ≤ k → H j ≤ H i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.FieldOfNorms.FaithfulnessFromChain"]
+    m2["StepPrimeToP"]
+    m3["ChainToFixer"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.FieldOfNorms.FaithfulnessFromChain"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FieldOfNorms.Statement](Statement.lean) · [FieldOfNorms.FaithfulnessFromChain](FaithfulnessFromChain.lean) · [FieldOfNorms.StepPrimeToP](StepPrimeToP.lean) · [FieldOfNorms.ChainToFixer](ChainToFixer.lean) · [FieldOfNorms.FaithfulnessFromChain](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/FieldOfNorms/FaithfulnessFromChain.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclotomicKernelFixedField | 1 | [FieldOfNorms/Statement](Statement.lean) → [CyclotomicKernelFixedField/Main](../CyclotomicKernelFixedField/Main.lean) |
 | RankOneSenTheory | 1 | [FieldOfNorms/Eigenvectors](Eigenvectors.lean) → [PowerSeriesLift/RootOfUnityPoints](../../RankOneSenTheory/TwoTateTwists/PowerSeriesLift/RootOfUnityPoints.lean) |
 | SolvableQuotient | 1 | [FieldOfNorms/SolvableQuotient](SolvableQuotient.lean) → [SolvableQuotient/Main](../SolvableQuotient/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

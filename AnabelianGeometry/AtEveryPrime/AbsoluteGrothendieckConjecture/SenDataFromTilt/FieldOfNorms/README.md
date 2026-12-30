@@ -16,17 +16,47 @@ One exit from this directory is [TiltFaithfulness](TiltFaithfulness.lean), impor
 
 [FieldOfNorms/TiltFaithfulness](TiltFaithfulness.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TiltFaithfulness.lean](TiltFaithfulness.lean#L12) at line 12
+## Statement of `faithful_of_cyclic_chain_atEveryPrime`
 
-~~~lean
-theorem isFaithfulTiltAction_of_hasSharpApproxModP_atEveryPrime (TP : PreTiltData p Cb) (hp2 : 2 ≤ p) (hP0 : hasSharpApproxModP TP (cyclotomicCharKer p)) :
-~~~
+In this directory, [FieldOfNorms.FaithfulnessFromChain](FaithfulnessFromChain.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( \mathsf{TP} : \mathsf{PreTiltData} \thinspace p \thinspace \mathsf{Cb} )$
 
-~~~lean
-theorem isFaithfulTiltAction_of_existsSolvableQuotient_atEveryPrime (TP : PreTiltData p Cb) (hp2 : 2 ≤ p) (hS : existsSolvableQuotient p)
-~~~
+Here $\mathbf{N1}$ denotes `faithfulOfCyclicChainAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{TP}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem faithful_of_cyclic_chain_atEveryPrime
+    (TP : PreTiltData p Cb) :
+    faithfulOfCyclicChainAtEveryPrime TP
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>DataFromTilt.FieldOfNorms.FaithfulnessFromChain"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenDataFromTilt.FieldOfNorms.FaithfulnessFromChain"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FieldOfNorms.Statement](Statement.lean) · [FieldOfNorms.FaithfulnessFromChain](FaithfulnessFromChain.lean) · [FieldOfNorms.FaithfulnessFromChain](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/FieldOfNorms/FaithfulnessFromChain.lean) · [FieldOfNorms.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [FieldOfNorms/TiltFaithfulness](TiltFaithfulness.lean) → [SenDataFromTilt/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

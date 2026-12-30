@@ -16,17 +16,50 @@ One exit from this directory is [Substitution](Substitution.lean), imported by [
 
 [Admissibility/Substitution](Substitution.lean) → [Points/Admissible](../Points/Admissible.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Substitution.lean](Substitution.lean#L80) at line 80
+## Statement of `locPoly_perm`
 
-~~~lean
-theorem subst (H : IsReal Pa Th) (sm : a.Smooth s) (iff : ∀ (m : ℕ) b, s.φ b ∈ s.𝔪 ^ m ↔ a.f b ∈ a.X (n + 2) ⊔ a.𝔧 ^ m) {m : ℕ} {w : Fin m → Place p} {i φ}
-~~~
+In this directory, [Admissibility.Substitution](Substitution.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalSubstitution.lean](RationalSubstitution.lean#L50) at line 50
+- $( x : \mathsf{Pt} \thinspace O \thinspace ( S . \mathsf{Tor} \thinspace N ) \thinspace R )$
 
-~~~lean
-theorem exists_frac (M : Submonoid B) {K : Ideal B} (hp : (p : B) ∈ K) (u : P p r →+* B) (d : Fin r → M) (b : Fin r → B) (h : ∀ k, d k * u (.X k) - b k ∈ K) (m : ℕ) (x) :
-~~~
+- $( v \thinspace \tau \thinspace w \thinspace g )$
+
+The conclusion is
+
+$$
+S . \mathsf{locPoly} \thinspace ( x . \mathsf{pull} \thinspace ( S . \mathsf{perm} \thinspace v \thinspace \tau ) ) \thinspace w \thinspace g = S . \mathsf{locPoly} \thinspace x \thinspace w \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem locPoly_perm
+    (x : Pt O (S.Tor N) R)
+    (v τ w g) :
+    S.locPoly (x.pull (S.perm v τ)) w g = S.locPoly x w g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalSubstitution"]
+    m1["Substitution"]
+    m2["SpecialPointDefs"]
+    m3["Sheet"]
+    m4["Admissible"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Admissibility.RationalSubstitution](RationalSubstitution.lean) · [Admissibility.Substitution](Substitution.lean) · [Points.SpecialPointDefs](../Points/SpecialPointDefs.lean) · [Continuation.Sheet](../../EisensteinDivisor/Continuation/Sheet.lean) · [Points.Admissible](../Points/Admissible.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Points | 1 | [Admissibility/Substitution](Substitution.lean) → [Points/Admissible](../Points/Admissible.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

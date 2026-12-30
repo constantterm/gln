@@ -16,17 +16,50 @@ One exit from this directory is [Theorem](Theorem.lean), imported by [PadicGroup
 
 [SolubleFields/Theorem](Theorem.lean) → [LocalLanglandsCorrespondence/EveryPadicField](../../PadicGroups/LocalLanglandsCorrespondence/EveryPadicField.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Theorem.lean](Theorem.lean#L7) at line 7
+## Statement of `half`
 
-~~~lean
-theorem GeneralLinearForms.Soluble.final : GeneralLinearForms.Soluble.EndSoluble := @GeneralLinearForms.Soluble.finalOf GeneralLinearForms.Footing.free
-~~~
+In this directory, [SolubleFields.ExponentLists](ExponentLists.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SolubleGaloisClosure.lean](SolubleGaloisClosure.lean#L13) at line 13
+- $\lbrace z : \mathbb{C} \rbrace$
 
-~~~lean
-theorem good₃ : GoodResult ∧ GoodFieldComplements ∧ GoodSoluble := ⟨good₂.1, good₂.2, goodSoluble⟩
-~~~
+- $( h : \mathsf{ex} \thinspace z \thinspace ( 2 \cdot \mathsf{Real} . \mathsf{pi} \cdot I ) = 1 )$
+
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , 2 \cdot z . \mathsf{re} = m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half
+    {z : ℂ}
+    (h : ex z (2 * Real.pi * I) = 1) :
+    ∃ m : ℤ, 2 * z.re = m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedSystem"]
+    m1["ExponentLists"]
+    m2["Automorphy"]
+    m3["CuspFormExponents"]
+    m4["GammaShifts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SolubleFields.InducedSystem](InducedSystem.lean) · [SolubleFields.ExponentLists](ExponentLists.lean) · [SolubleFields.Automorphy](Automorphy.lean) · [SolubleFields.CuspFormExponents](CuspFormExponents.lean) · [SolubleFields.GammaShifts](GammaShifts.lean)
 
 ## Files here
 
@@ -124,5 +157,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGroups | 2 | [SolubleFields/SolubleGaloisClosure](SolubleGaloisClosure.lean) → [LocalLanglandsCorrespondence/EveryPadicField](../../PadicGroups/LocalLanglandsCorrespondence/EveryPadicField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

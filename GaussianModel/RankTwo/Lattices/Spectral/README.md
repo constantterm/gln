@@ -16,17 +16,47 @@ One exit from this directory is [HilbertOperatorNorm](HilbertOperatorNorm.lean),
 
 [Spectral/HilbertOperatorNorm](HilbertOperatorNorm.lean) → [Lattices/SpectralGap](../SpectralGap.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HilbertOperatorNorm.lean](HilbertOperatorNorm.lean#L180) at line 180
+## Statement of `red_eq_zero`
 
-~~~lean
-theorem exists_series : ∃ M, Series Γ M univ := by
-~~~
+In this directory, [Spectral.HyperbolaUnfolding](HyperbolaUnfolding.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoincareSeries.lean](PoincareSeries.lean#L183) at line 183
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem Period.isSteady (P : Period H M) {f : G ⧸ H → ℝ} (i : Integrable f) (o : ∀ φ, Seed φ → ∀ k ≠ 0, ∫ g, twist M (-k) φ g * f g = 0) {φ} (h : Seed φ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{red} \thinspace q \thinspace a = 0 \leftrightarrow \exists n \in \mathsf{datum} . N , q \cdot n = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero
+    {a} :
+    red q a = 0 ↔ ∃ n ∈ datum.N, q * n = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisorCounts"]
+    m1["HyperbolaUnfolding"]
+    m2["Kloosterman"]
+    m3["AngleTorus"]
+    m4["BigCellSum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Spectral.DivisorCounts](DivisorCounts.lean) · [Spectral.HyperbolaUnfolding](HyperbolaUnfolding.lean) · [Spectral.Kloosterman](Kloosterman.lean) · [Lattices.AngleTorus](../AngleTorus.lean) · [Spectral.BigCellSum](BigCellSum.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SpectralGap.lean | 1 | [Spectral/HilbertOperatorNorm](HilbertOperatorNorm.lean) → [Lattices/SpectralGap](../SpectralGap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [Corollary](Corollary.lean), imported by [Assemb
 
 [FamilyOfTwoForms/Corollary](Corollary.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Corollary.lean](Corollary.lean#L8) at line 8
+## Statement of `IntegerMultipleMorphism.thetaFieldOfDefinition_zero`
 
-~~~lean
-theorem thE_of (hSt5 : BicanonicalAuxiliaryD) (hE6 : E6) : ThE := by
-~~~
+In this directory, [FamilyOfTwoForms.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L81) at line 81
+- $\lbrace p \thinspace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem IntegerMultipleMorphism.st5_of_ss_of_famU (hSS : CurveJacobianStatementD) (hF : IntegerMultipleMorphismFamily.ExistsScaledTwoFormFamily) : BicanonicalAuxiliaryD := by
-~~~
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
+
+- $( \mathsf{hT} : T . \mathsf{IsThetaVariety} \thinspace p \thinspace k \thinspace h )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`.
+
+The conclusion is
+
+$$
+T . \mathsf{fl} \thinspace 0 = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IntegerMultipleMorphism.thetaFieldOfDefinition_zero
+    {p h : ℕ}
+    {T : ThetaVarietyData K Ω}
+    (hT : T.IsThetaVariety p k h) :
+    T.fl 0 = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ScalingStatement"]
+    m1["Main"]
+    m2["GenericPointData"]
+    m3["ExistenceOfPoints"]
+    m4["KummerDivisorMultiples"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[FamilyOfTwoForms.ScalingStatement](ScalingStatement.lean) · [FamilyOfTwoForms.Main](Main.lean) · [FamilyOfTwoForms.GenericPointData](GenericPointData.lean) · [SumOfTwoCurves.ExistenceOfPoints](../SumOfTwoCurves/ExistenceOfPoints.lean) · [CoverOrdinarity.KummerDivisorMultiples](../../Curves/CoverOrdinarity/KummerDivisorMultiples.lean)
 
 ## Files here
 
@@ -63,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EquivariantJacobianMaps | 2 | [FamilyOfTwoForms/GenericPointData](GenericPointData.lean) → [EquivariantJacobianMaps/MorphismSums](../EquivariantJacobianMaps/MorphismSums.lean) |
 | Assembly | 1 | [FamilyOfTwoForms/Corollary](Corollary.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | SumOfTwoCurves | 1 | [FamilyOfTwoForms/Main](Main.lean) → [SumOfTwoCurves/ExistenceOfPoints](../SumOfTwoCurves/ExistenceOfPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

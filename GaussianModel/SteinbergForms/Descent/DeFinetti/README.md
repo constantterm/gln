@@ -16,17 +16,49 @@ One exit from this directory is [FormulasOnCopies](FormulasOnCopies.lean), impor
 
 [DeFinetti/FormulasOnCopies](FormulasOnCopies.lean) → [Descent/Langton](../Langton.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FormulasOnCopies.lean](FormulasOnCopies.lean#L99) at line 99
+## Statement of `mk_eq`
 
-~~~lean
-theorem Diagram.tendsto_rank (D : Diagram F J) (C : ℕ → Matrix J J (Op F)) :
-~~~
+In this directory, [DeFinetti.Operators](Operators.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L108) at line 108
+- $\lbrace s \thinspace t \rbrace$
 
-~~~lean
-theorem hom_mem {X : J → Ω.Sub D.ι} (m : Monotone X) (o : ∀ j, On (U j) (X j)) {C} (c : C ∈ adm U) (x) (h : x ∈ Lin.Sub.pi X) : D.hom C x ∈ Lin.Sub.pi X := by
-~~~
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace S \thinspace s = \mathsf{mk} \thinspace S \thinspace t \leftrightarrow s . 1 - t . 1 \in S . \mathsf{bot}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mk_eq
+    {s t} :
+    mk S s = mk S t ↔ s.1 - t.1 ∈ S.bot
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Operators"]
+    m2["Subquotient"]
+    m3["OperatorMatrices"]
+    m4["Defs"]
+    m5["FlatModule"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Flat.Main](../../../Foundations/Nullstellensatz/Flat/Main.lean) · [DeFinetti.Operators](Operators.lean) · [DeFinetti.Subquotient](../../../Foundations/Nullstellensatz/DeFinetti/Subquotient.lean) · [LineBundles.OperatorMatrices](../../Cycles/LineBundles/OperatorMatrices.lean) · [DeFinetti.Defs](Defs.lean) · [DeFinetti.FlatModule](FlatModule.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Samples | 3 | [DeFinetti/Defs](Defs.lean) → [Samples/Defs](../Samples/Defs.lean) |
 | Langton.lean | 1 | [DeFinetti/FormulasOnCopies](FormulasOnCopies.lean) → [Descent/Langton](../Langton.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

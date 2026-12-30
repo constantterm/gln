@@ -16,17 +16,49 @@ One exit from this directory is [TotalWeight](TotalWeight.lean), imported by [LF
 
 [WeightFamilies/TotalWeight](TotalWeight.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotalWeight.lean](TotalWeight.lean#L226) at line 226
+## Statement of `E_add`
 
-~~~lean
-theorem weightIntegralOfSelection_holds : WeightIntegralOfSelection := fun hTo hS B c Y p _ hY _ => by
-~~~
+In this directory, [WeightFamilies.ExponentialSelection](ExponentialSelection.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialSelection.lean](ExponentialSelection.lean#L141) at line 141
+- $( c \thinspace e \thinspace e^{\prime} \thinspace t : \mathsf{LineParameters} \thinspace h )$
 
-~~~lean
-theorem sel (hS : ArtinGalois.SelectionFamilyTruncation.Select) (hM : ArtinGalois.MeanValueSeriesProperties.Mono) (hP : P.HasBoundedNormMultiplicity) {H r : ℕ} (c : LineParameters h) {ζ : ℝ → ℂ} {η : Fi…
-~~~
+The conclusion is
+
+$$
+E \thinspace c \thinspace ( e + e^{\prime} ) \thinspace t = E \thinspace c \thinspace e \thinspace t \cdot E \thinspace c \thinspace e^{\prime} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem E_add
+    (c e e' t : LineParameters h) :
+    E c (e + e') t = E c e t * E c e' t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CutoffContourIntegral"]
+    m1["ExponentialSelection"]
+    m2["FactorizationPieces"]
+    m3["LineShift"]
+    m4["ExponentialSums"]
+    m5["MeanUnderIntegral"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ContourShifts.CutoffContourIntegral](../../Analysis/ContourShifts/CutoffContourIntegral.lean) · [WeightFamilies.ExponentialSelection](ExponentialSelection.lean) · [MeanValueTheory.FactorizationPieces](../../Statements/MeanValueTheory/FactorizationPieces.lean) · [IntegralEstimates.LineShift](../../Analysis/IntegralEstimates/LineShift.lean) · [WeightFamilies.ExponentialSums](ExponentialSums.lean) · [MeanValues.MeanUnderIntegral](../MeanValues/MeanUnderIntegral.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeanValueAssembly | 1 | [WeightFamilies/TotalWeight](TotalWeight.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
 | MeanValues | 1 | [WeightFamilies/ExponentialSelection](ExponentialSelection.lean) → [MeanValues/MeanUnderIntegral](../MeanValues/MeanUnderIntegral.lean) |
 | WeightFactorization | 1 | [WeightFamilies/TotalWeight](TotalWeight.lean) → [WeightFactorization/ElementaryExponentials](../WeightFactorization/ElementaryExponentials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

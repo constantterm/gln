@@ -16,17 +16,42 @@ One exit from this directory is [EventualRowBlocks](EventualRowBlocks.lean), imp
 
 [Block/EventualRowBlocks](EventualRowBlocks.lean) → [Types/MirrorBlocks](../../FibreToQuadrics/Types/MirrorBlocks.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EventualRowBlocks.lean](EventualRowBlocks.lean#L37) at line 37
+## Statement of `norm_lt_one`
 
-~~~lean
-theorem typical_isRow {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (Φ : Frame W (.N τ)) (off : Disjoint Φ.sites Y.sites) :
-~~~
+In this directory, [Block.MobiusCoordinate](MobiusCoordinate.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem typical_rowBlock {Y : Coordinate W} (u : Line.UnitDegree Y.toRules) (Φ : Frame W (.N τ))
-~~~
+$$
+p . \mathsf{abv} \thinspace w \lt 1 \leftrightarrow p . \mathsf{abv} \thinspace w \le ( p : \mathbb{R} )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem norm_lt_one :
+    p.abv w < 1 ↔ p.abv w ≤ (p : ℝ)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MobiusCoordinate"]
+    m2["SlopeClasses"]
+    m3["InnerClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Block.Defs](Defs.lean) · [Block.MobiusCoordinate](MobiusCoordinate.lean) · [MarkedPoints.SlopeClasses](../MarkedPoints/SlopeClasses.lean) · [Block.InnerClasses](InnerClasses.lean)
 
 ## Subdirectories
 
@@ -76,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreToQuadrics | 5 | [Block/EventualRowBlocks](EventualRowBlocks.lean) → [Types/MirrorBlocks](../../FibreToQuadrics/Types/MirrorBlocks.lean) |
 | Fibre | 1 | [Block/Main](Main.lean) → [WindowFilling/Main](../../Fibre/GaussFibre/Lines/WindowFilling/Main.lean) |
 | Leaf | 1 | [Block/RandomPoints](RandomPoints.lean) → [Limits/MarkedPointConvergence](../../../Leaf/ColumnBlocks/Limits/MarkedPointConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

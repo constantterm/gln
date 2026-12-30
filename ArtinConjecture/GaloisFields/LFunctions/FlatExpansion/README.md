@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/MeanV
 
 [FlatExpansion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `one_len`
 
-~~~lean
-theorem ArtinGalois.NestingAssembly.unnestingOfPointRNest_holds : ArtinGalois.NestingAssembly.UnnestingOfPointRNest := by
-~~~
+In this directory, [FlatExpansion.PointwiseMeasurable](PointwiseMeasurable.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [PointwiseIdentity.lean](PointwiseIdentity.lean#L45) at line 45
+The conclusion is
 
-~~~lean
-theorem pointR_holds : ArtinGalois.NestingAssembly.PointR := by
-~~~
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_len :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalLabelling"]
+    m1["PointwiseMeasurable"]
+    m2["PointwiseBound"]
+    m3["IntegrandFormula"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FlatExpansion.CanonicalLabelling](CanonicalLabelling.lean) · [FlatExpansion.PointwiseMeasurable](PointwiseMeasurable.lean) · [FlatExpansion.PointwiseBound](PointwiseBound.lean) · [FlatExpansion.IntegrandFormula](IntegrandFormula.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MeanValueAssembly | 2 | [FlatExpansion/Main](Main.lean) → [MeanValueAssembly/ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

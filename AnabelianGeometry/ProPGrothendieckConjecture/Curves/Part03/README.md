@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/P
 
 [Part03/Main](Main.lean) → [Prym/Separation](../../../ReciprocityLaw/Prym/Separation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `comp_symm_mem_iff`
 
-~~~lean
-theorem and_retractionRigidBallConclusion_holds : CurveOfCurveAtOnePlace ∧ RetractionRigidBallConclusion := by
-~~~
+In this directory, [Part03.Part07](Part07.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L194) at line 194
+- $\lbrace c : V^{\prime} \to R \rbrace$
 
-~~~lean
-theorem isOpen_ker_of_eq_primitiveRoot_pow_appr {V : Type} [Group V] [TopologicalSpace V] [IsTopologicalGroup V] {l : V →* Multiplicative ℤ_[p]} (hl : Continuous l) {m : ℕ} {θ : ℂ_[p]} {ψ : V →* ℂ_[p]}
-~~~
+Here $\mathbf{N1}$ denotes `TwistedCoboundaries`.
+
+The conclusion is
+
+$$
+c \thinspace \circ e . \mathsf{symm} \in \mathbf{N1} \thinspace \psi \leftrightarrow c \in \mathbf{N1} \thinspace \psi^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_symm_mem_iff
+    {c : V' → R} :
+    c ∘ e.symm ∈ TwistedCoboundaries ψ ↔ c ∈ TwistedCoboundaries ψ'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AffineCocycle"]
+    m1["Part07"]
+    m2["SmallAdditiveMap"]
+    m3["QuotientsThroughProP"]
+    m4["Main"]
+    m5["SeparationTorus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeightCriterion.AffineCocycle](../../SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) · [Part03.Part07](Part07.lean) · [AbsoluteGenusZero.SmallAdditiveMap](../../AbsoluteGenusZero/SmallAdditiveMap.lean) · [CurvesBelowTowers.QuotientsThroughProP](../../CurvesBelowTowers/QuotientsThroughProP.lean) · [Part03.Main](Main.lean) · [Prym.SeparationTorus](../../../ReciprocityLaw/Prym/SeparationTorus.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 6 | [Part03/Main](Main.lean) → [Prym/Separation](../../../ReciprocityLaw/Prym/Separation.lean) |
 | Part07 | 4 | [Part03/Part03](Part03.lean) → [Part07/Part02](../Part07/Part02.lean) |
 | LemmasTwenty | 1 | [Part03/Part09](Part09.lean) → [Section21/Part06](../LemmasTwenty/Section21/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [KummerCombination](KummerCombination.lean), imp
 
 [InertiaSpecialisation/KummerCombination](KummerCombination.lean) → [Specialisation/FromReducedPlace](../Specialisation/FromReducedPlace.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [KummerCombination.lean](KummerCombination.lean#L16) at line 16
+## Statement of `algebraMap_eq_cM`
 
-~~~lean
-theorem inertiaTrivialCharacterDecomposition_of (hKb : ChainFixerCharacterKummerPrimePow) (hCi : NormalisedChainInTower) : InertiaTrivialCharacterDecomposition := by
-~~~
+In this directory, [InertiaSpecialisation.LinearValues](LinearValues.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupCriterion.lean](GroupCriterion.lean#L72) at line 72
+- $\lbrace l \thinspace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem chainTraceStableMemInertia_of (hAI : TowerLeChainFieldNormalised) (hCi : ChainMemTower) (hPl : DeckIsProL) (hFz : ChainFixerFreeProL)
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace n \to \mathsf{Option} \thinspace k \rbrace$
+
+- $( c : k )$
+
+Here $\mathbf{N1}$ denotes `MarkedLineTower`.
+
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace k \thinspace ( \mathbf{N1} \thinspace l \thinspace a ) \thinspace c = \mathsf{cM} \thinspace l \thinspace a \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_eq_cM
+    {l n : ℕ}
+    {a : Fin n → Option k}
+    (c : k) :
+    algebraMap k (MarkedLineTower l a) c = cM l a c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KummerRootOfUniformizer"]
+    m1["LinearValues"]
+    m2["Statement"]
+    m3["KummerCharacters"]
+    m4["KummerCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertiaSpecialisation.KummerRootOfUniformizer](KummerRootOfUniformizer.lean) · [InertiaSpecialisation.LinearValues](LinearValues.lean) · [KummerChains.Statement](../../Curves/KummerChains/Statement.lean) · [ChainFixers.KummerCharacters](../ChainFixers/KummerCharacters.lean) · [InertiaSpecialisation.KummerCombination](KummerCombination.lean)
 
 ## Files here
 
@@ -76,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Specialisation | 5 | [InertiaSpecialisation/KummerCombination](KummerCombination.lean) → [Specialisation/FromReducedPlace](../Specialisation/FromReducedPlace.lean) |
 | Valuations | 3 | [InertiaSpecialisation/KummerRootOfUniformizer](KummerRootOfUniformizer.lean) → [ReducedPlace/PlaceFromValue](../../Valuations/ReducedPlace/PlaceFromValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

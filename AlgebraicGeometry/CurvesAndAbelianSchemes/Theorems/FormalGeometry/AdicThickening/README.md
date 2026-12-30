@@ -16,17 +16,50 @@ One exit from this directory is [MorphismAlgebraization](MorphismAlgebraization.
 
 [AdicThickening/MorphismAlgebraization](MorphismAlgebraization.lean) → [GroupLawExistence/JacobianAlgebraizationOfGroupLaw](../../AbelianVarieties/GroupLawExistence/JacobianAlgebraizationOfGroupLaw.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MorphismAlgebraization.lean](MorphismAlgebraization.lean#L1809) at line 1809
+## Statement of `mem_N`
 
-~~~lean
-theorem AlgebraicGeometry.existsUnique_hom_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj
-~~~
+In this directory, [AdicThickening.MorphismAlgebraization](MorphismAlgebraization.lean#L778) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MorphismUniqueness.lean](MorphismUniqueness.lean#L140) at line 140
+- $\lbrace U : X . \mathsf{affineOpens} \rbrace$
 
-~~~lean
-theorem AlgebraicGeometry.eq_of_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj
-~~~
+- $\lbrace g : G . \mathsf{obj} \thinspace U . 1 \rbrace$
+
+The conclusion is
+
+$$
+g \in N \thinspace \varphi \thinspace U \leftrightarrow \exists x , \varphi . \mathsf{app} \thinspace U \thinspace x = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_N
+    {U : X.affineOpens}
+    {g : G.obj U.1} :
+    g ∈ N φ U ↔ ∃ x, φ.app U x = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MorphismUniqueness"]
+    m1["MorphismAlgebraization"]
+    m2["OpenCommand"]
+    m3["Basic"]
+    m4["JacobianAlgebraization<br/>OfGroupLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicThickening.MorphismUniqueness](MorphismUniqueness.lean) · [AdicThickening.MorphismAlgebraization](MorphismAlgebraization.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [GroupLawExistence.JacobianAlgebraizationOfGroupLaw](../../AbelianVarieties/GroupLawExistence/JacobianAlgebraizationOfGroupLaw.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 2 | [AdicThickening/MorphismAlgebraization](MorphismAlgebraization.lean) → [GroupLawExistence/JacobianAlgebraizationOfGroupLaw](../../AbelianVarieties/GroupLawExistence/JacobianAlgebraizationOfGroupLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

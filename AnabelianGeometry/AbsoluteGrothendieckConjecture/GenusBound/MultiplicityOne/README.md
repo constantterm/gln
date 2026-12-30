@@ -16,17 +16,54 @@ One exit from this directory is [GenusUpperBound](GenusUpperBound.lean), importe
 
 [MultiplicityOne/GenusUpperBound](GenusUpperBound.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenusUpperBound.lean](GenusUpperBound.lean#L24) at line 24
+## Statement of `exists_pos_forall_lt_imp_eq_zero`
 
-~~~lean
-theorem towerGenusLe_of_hyperplaneSpan_of_clifford (h : In p) (hOne : One_Cut p) (hT : T3_Cut p) (hC2 : CuspClassesSpanDimAndRelations p) (hPr : KernelOrthogonalToCuspSpan p) (hRH : TowerRiemannHurwitz p)
-~~~
+In this directory, [MultiplicityOne.UniqueClass](UniqueClass.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L80) at line 80
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem cusp_class_multiplicity_one_of_hypotheses (h : In p) (hT : T3_Cut p) (hFx : Fix_Cut p) (hL : ExistsSingleClassLevel p) (hD : Dis_Cut p)
-~~~
+- $( S : \mathsf{Finset} \thinspace \iota )$
+
+- $( f : \iota \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall i , 0 \le f \thinspace i )$
+
+The conclusion is
+
+$$
+\exists \delta : \mathbb{R} , 0 \lt \delta \land \forall i \in S , f \thinspace i \lt \delta \to f \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pos_forall_lt_imp_eq_zero
+    {ι : Type}
+    (S : Finset ι)
+    (f : ι → ℝ)
+    (hf : ∀ i, 0 ≤ f i) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ S, f i < δ → f i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeightOneCoordinates"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.GenusBound.MultiplicityOne.UniqueClass"]
+    m2["PointsNearCusp"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.MultiplicityOne.UniqueClass"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MultiplicityOne.WeightOneCoordinates](WeightOneCoordinates.lean) · [MultiplicityOne.UniqueClass](UniqueClass.lean) · [MultiplicityOne.PointsNearCusp](PointsNearCusp.lean) · [MultiplicityOne.UniqueClass](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/MultiplicityOne/UniqueClass.lean)
 
 ## Subdirectories
 
@@ -71,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompleteCurvesLocal | 2 | [MultiplicityOne/WeightOneCoordinates](WeightOneCoordinates.lean) → [NoNode/RamifiedTowerPoints](../../CompleteCurvesLocal/NoNode/RamifiedTowerPoints.lean) |
 | Hypotheses.lean | 2 | [Preliminaries/Part01](Preliminaries/Part01.lean) → [GenusBound/Hypotheses](../Hypotheses.lean) |
 | CompleteCurvesLocalTheorem | 1 | [MultiplicityOne/WeightOneCoordinates](WeightOneCoordinates.lean) → [TowerPoints/Main](../../CompleteCurvesLocalTheorem/TowerPoints/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

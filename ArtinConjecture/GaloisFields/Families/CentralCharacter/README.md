@@ -16,17 +16,45 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Assemb
 
 [CentralCharacter/Frobenius](Frobenius.lean) → [HidaFamilies/FirstConclusion](../../Assembly/HidaFamilies/FirstConclusion.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L51) at line 51
+## Statement of `Good.mem_ker`
 
-~~~lean
-theorem ArtinGalois.Fam.F8_cen.n_Frob_holds : ArtinGalois.Fam.F8_cen.N_Frob := by
-~~~
+In this directory, [CentralCharacter.AvatarKernels](AvatarKernels.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Chebotarev.lean](Chebotarev.lean#L8) at line 8
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.F8_cen.cheb_holds : ArtinGalois.Fam.F8_cen.Cheb := by
-~~~
+The conclusion is
+
+$$
+g \in h . \mathsf{ker} \thinspace \mathsf{hM} \leftrightarrow g \in G \land c \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Good.mem_ker
+    {g : AbsGaloisRat} :
+    g ∈ h.ker hM ↔ g ∈ G ∧ c g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["AvatarKernels"]
+    m2["LimitFunction"]
+    m3["LimitCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CentralCharacter.RootsOfUnity](RootsOfUnity.lean) · [CentralCharacter.AvatarKernels](AvatarKernels.lean) · [CentralCharacter.LimitFunction](LimitFunction.lean) · [CentralCharacter.LimitCharacter](LimitCharacter.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AuxiliaryFamilyModel | 2 | [CentralCharacter/ClassicalPoints](ClassicalPoints.lean) → [AuxiliaryFamilyModel/LocalExtension](../AuxiliaryFamilyModel/LocalExtension.lean) |
 | GaloisRepresentations | 2 | [CentralCharacter/ChebotarevSequences](ChebotarevSequences.lean) → [AxisChebotarev/ChebotarevAtLevel](../../GaloisRepresentations/AxisChebotarev/ChebotarevAtLevel.lean) |
 | Approximants | 1 | [CentralCharacter/LimitCharacterUnramified](LimitCharacterUnramified.lean) → [Approximants/EulerPolynomialConvergence](../Approximants/EulerPolynomialConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Classes/LineBund
 
 [Sheaf/Main](Main.lean) → [LineBundles/ProductWithSpace](../LineBundles/ProductWithSpace.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L31) at line 31
+## Statement of `isSheaf_twist`
 
-~~~lean
-theorem generated_pol : X.Generated X.pol := .of_forms X.coordinates.mem X.coordinates.irr_le
-~~~
+In this directory, [Sheaf.CohomologyInDegree](CohomologyInDegree.lean#L150) gives the following theorem. Section variables and instances remain in scope.
 
-From [Regular.lean](Regular.lean#L192) at line 192
+The conclusion is
 
-~~~lean
-theorem isSheaf_of_resolution (s : ∀ j, (K (j + 1)).Short (L j) (K j)) (l : ∀ j, (L j).IsSheaf) (j : ℕ) : (K j).IsSheaf :=
-~~~
+$$
+( E . \mathsf{twist} \thinspace g ) . \mathsf{IsSheaf} \leftrightarrow E . \mathsf{IsSheaf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isSheaf_twist :
+    (E.twist g).IsSheaf ↔ E.IsSheaf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExactSequences"]
+    m1["CohomologyInDegree"]
+    m2["Regular"]
+    m3["GradedDimension"]
+    m4["FiniteCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Sheaf.ExactSequences](ExactSequences.lean) · [Sheaf.CohomologyInDegree](CohomologyInDegree.lean) · [Sheaf.Regular](Regular.lean) · [CycleClasses.GradedDimension](../../../Varieties/CycleClasses/GradedDimension.lean) · [BaseChange.FiniteCoefficients](../BaseChange/FiniteCoefficients.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Family | 3 | [Sheaf/Main](Main.lean) → [Smooth/Free](../../Family/Smooth/Free.lean) |
 | Basic.lean | 2 | [Sheaf/AdditiveExtension](AdditiveExtension.lean) → [Classes/Basic](../Basic.lean) |
 | CartesianSquares | 1 | [Sheaf/Defs](Defs.lean) → [CartesianSquares/DimensionShifting](../CartesianSquares/DimensionShifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

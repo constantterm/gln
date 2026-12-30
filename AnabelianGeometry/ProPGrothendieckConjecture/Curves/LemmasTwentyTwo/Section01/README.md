@@ -16,17 +16,56 @@ One exit from this directory is [Part14](Part14.lean), imported by [Part02/Lemma
 
 [Section01/Part14](Part14.lean) → [Lemmas/Part28](../../../LemmasTwo/Part26/Part02/Lemmas/Part28.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part14.lean](Part14.lean#L11) at line 11
+## Statement of `e2_ex`
 
-~~~lean
-theorem hyperellipticOrbitLemma_of (fr : TowerFrameLemma) (sp : S.ConstantFormsAreLeadingTerms) (xa : F.LeadingTermsFormGroup₂) (fl : HyperellipticLayerLemma) (mb : TwoTowerLeadingTermExists) (br : TwoT…
-~~~
+In this directory, [Section01.Part10](Part10.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L80) at line 80
+- $( \mathsf{fn} : W . \mathbf{N1} )$
 
-~~~lean
-theorem e2_holds : E2 := e2_of K.lu_holds₂ (W.fn_of K.lu_holds₂)
-~~~
+- $\lbrace I : \mathsf{Subgroup} \thinspace Y . Q \rbrace$
+
+- $( \mathsf{hI} : ( I : \mathsf{Set} \thinspace Y . Q ) = \mathbf{N2} \thinspace T \thinspace v )$
+
+- $( \mathsf{cI} : \mathsf{IsClosed} \thinspace ( I : \mathsf{Set} \thinspace Y . Q ) )$
+
+Here $\mathbf{N1}$ denotes `NormFormsOnRadicialLayer`, $\mathbf{N2}$ denotes `DistinguishedElements`.
+
+The conclusion is
+
+$$
+\exists d : V . \mathsf{toSubgroup} , d . 1 \in I \land \chi \thinspace d = \mathsf{ofAdd} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e2_ex
+    (fn : W.NormFormsOnRadicialLayer)
+    {I : Subgroup Y.Q}
+    (hI : (I : Set Y.Q) = DistinguishedElements T v)
+    (cI : IsClosed (I : Set Y.Q)) :
+    ∃ d : V.toSubgroup, d.1 ∈ I ∧ χ d = ofAdd 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part09"]
+    m1["Part10"]
+    m2["Part07"]
+    m3["Part13"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Section01.Part09](Part09.lean) · [Section01.Part10](Part10.lean) · [Section01.Part07](Part07.lean) · [Lemmas.Part13](../../../LemmasTwo/Part26/Part02/Lemmas/Part13.lean)
 
 ## Files here
 
@@ -71,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part06 | 5 | [Section01/Part07](Part07.lean) → [Part06/Part03](../../Part06/Part03.lean) |
 | LemmasTwo | 4 | [Section01/Part14](Part14.lean) → [Lemmas/Part28](../../../LemmasTwo/Part26/Part02/Lemmas/Part28.lean) |
 | Part07.lean | 1 | [Section01/Part03](Part03.lean) → [LemmasTwentyTwo/Part07](../Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

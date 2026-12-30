@@ -16,17 +16,50 @@ One exit from this directory is [FockSpaceCalculus](FockSpaceCalculus.lean), imp
 
 [RelativeLieCohomology/FockSpaceCalculus](FockSpaceCalculus.lean) → [ComplexPlace/ExteriorContraction](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/ExteriorContraction.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FockSpaceCalculus.lean](FockSpaceCalculus.lean#L413) at line 413
+## Statement of `r_inv`
 
-~~~lean
-theorem star_core (ι : Type) [Fintype ι] [LinearOrder ι] :
-~~~
+In this directory, [RelativeLieCohomology.GelfandInvariants](GelfandInvariants.lean#L378) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HarmonicCochain.lean](HarmonicCochain.lean#L156) at line 156
+- $( g : G )$
 
-~~~lean
-theorem archCoch_holds : ArchimedeanCentralAction.ArchCoch := by
-~~~
+- $( w : I )$
+
+The conclusion is
+
+$$
+S . r \thinspace g \thinspace w \cdot S . r \thinspace g^{-1} \thinspace w = 1 \land S . r \thinspace g^{-1} \thinspace w \cdot S . r \thinspace g \thinspace w = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r_inv
+    (g : G)
+    (w : I) :
+    S.r g w * S.r g⁻¹ w = 1 ∧ S.r g⁻¹ w * S.r g w = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GelfandInvariants"]
+    m2["LocalCalculus"]
+    m3["GelfandInvariants<br/>PrincipalSeries"]
+    m4["TotallyComplexField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LanglandsClassification.Statement](../LanglandsClassification/Statement.lean) · [RelativeLieCohomology.GelfandInvariants](GelfandInvariants.lean) · [EulerPoincareKernels.LocalCalculus](../EulerPoincareKernels/LocalCalculus.lean) · [ComplexGLnCohomology.GelfandInvariantsPrincipalSeries](../ComplexGLnCohomology/GelfandInvariantsPrincipalSeries.lean) · [StrongApproximation.TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocallySymmetricDeRham | 2 | [RelativeLieCohomology/FockSpaceCalculus](FockSpaceCalculus.lean) → [LocallySymmetricDeRham/Duality](../LocallySymmetricDeRham/Duality.lean) |
 | Adeles | 1 | [RelativeLieCohomology/GelfandInvariants](GelfandInvariants.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) |
 | GaloisRepresentations | 1 | [RelativeLieCohomology/HarmonicCochain](HarmonicCochain.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../../GaloisRepresentations/LiftingOverCMFields/LevelCommutativeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

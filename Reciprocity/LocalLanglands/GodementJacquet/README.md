@@ -16,17 +16,58 @@ One exit from this directory is [RankinSelbergFactors](RankinSelbergFactors.lean
 
 [GodementJacquet/RankinSelbergFactors](RankinSelbergFactors.lean) → [MainTheorems/AllTheoremsAndComplements](../../AllWeights/Assembly/MainTheorems/AllTheoremsAndComplements.lean) → [RankTwo/SupplementaryTheorems](../../../GaussianModel/RankTwo/SupplementaryTheorems.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [RankinSelbergFactors.lean](RankinSelbergFactors.lean#L14) at line 14
+## Statement of `snd_eq_zero_of_mem_tenP`
 
-~~~lean
-theorem pairFactors_of_claim (h : GeneralLinearForms.CompletedLFunctionComparison.Claim) : PairFactors := let ⟨⟨D, k, _⟩, _⟩ := ofClaim h; pairFactors D k
-~~~
+In this directory, [GodementJacquet.TensorCharacter](TensorCharacter.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterFactors.lean](ParameterFactors.lean#L48) at line 48
+- $\lbrace x : \mathsf{Pt} \rbrace$
 
-~~~lean
-theorem pairs_of (recs : IsRecs rec') (gj : GodementJacquetRec) (product : J_product) : PairFactors := fun k _ π π' u u' => by
-~~~
+- $\lbrace \varphi \thinspace \varphi^{\prime} : \mathsf{Par} \thinspace x \rbrace$
+
+- $( h : \forall a \in \varphi , a . 2 = 0 )$
+
+- $( h^{\prime} : \forall a \in \varphi^{\prime} , a . 2 = 0 )$
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{tenP} \thinspace \varphi \thinspace \varphi^{\prime} , a . 2 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem snd_eq_zero_of_mem_tenP
+    {x : Pt}
+    {φ φ' : Par x}
+    (h : ∀ a ∈ φ, a.2 = 0)
+    (h' : ∀ a ∈ φ', a.2 = 0) :
+    ∀ a ∈ tenP φ φ', a.2 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Propositions"]
+    m1["TensorCharacter"]
+    m2["GlobalCorrespondence"]
+    m3["Tensor"]
+    m4["FinitePlaces"]
+    m5["SpecialRepresentation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GodementJacquet.Propositions](Propositions.lean) · [GodementJacquet.TensorCharacter](TensorCharacter.lean) · [Consequences.GlobalCorrespondence](../Consequences/GlobalCorrespondence.lean) · [GodementJacquet.Tensor](Tensor.lean) · [Transfer.FinitePlaces](../../../Results/Clauses/AutomorphicForms/Transfer/FinitePlaces.lean) · [LanglandsParameters.SpecialRepresentation](../../../Results/Clauses/AutomorphicForms/LanglandsParameters/SpecialRepresentation.lean)
 
 ## Files here
 
@@ -78,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 9 | [GodementJacquet/ParameterFactors](ParameterFactors.lean) → [RankinSelberg/RiemannHypothesis](../../../Results/Clauses/LFunctions/RankinSelberg/RiemannHypothesis.lean) |
 | LocalFactors | 4 | [GodementJacquet/Measure](Measure.lean) → [LocalFactors/SelfDualMeasure](../LocalFactors/SelfDualMeasure.lean) |
 | AllWeights | 1 | [GodementJacquet/RankinSelbergFactors](RankinSelbergFactors.lean) → [MainTheorems/AllTheoremsAndComplements](../../AllWeights/Assembly/MainTheorems/AllTheoremsAndComplements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

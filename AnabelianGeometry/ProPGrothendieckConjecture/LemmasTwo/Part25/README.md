@@ -16,17 +16,47 @@ One exit from this directory is [Lemmas/Part03](Lemmas/Part03.lean), imported by
 
 [Lemmas/Part03](Lemmas/Part03.lean) → [Main/Part03](../Part21/Main/Part03.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lemmas/Part03.lean](Lemmas/Part03.lean#L26) at line 26
+## Statement of `t3_inv`
 
-~~~lean
-theorem noPairEquivariantMap_of_first_power {p : ℕ} [Fact p.Prime] {E V : Type} [AddCommGroup E] [Module ℚ_[p] E] [AddCommGroup V] [Module ℚ_[p] V] {G : Set (End ℚ_[p] E × End ℚ_[p] V)} {d : End ℚ_[p] V}
-~~~
+In this subtree, [Lemmas.Part07](Lemmas/Part07.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas/Part04.lean](Lemmas/Part04.lean#L153) at line 153
+- $( h : \delta \in C . I )$
 
-~~~lean
-theorem first_aux_extension_statement_holds : OfS' := local_aux_statement_of_previous
-~~~
+The conclusion is
+
+$$
+C . t \thinspace \delta \cdot C . t \thinspace \delta^{-1} = 1 \land C . t \thinspace \delta^{-1} \cdot C . t \thinspace \delta = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t3_inv
+    (h : δ ∈ C.I) :
+    C.t δ * C.t δ⁻¹ = 1 ∧ C.t δ⁻¹ * C.t δ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearFunctional"]
+    m1["Part07"]
+    m2["OperatorCoordinates"]
+    m3["EquivariantMapsBound"]
+    m4["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoveringCorrespondences.LinearFunctional](../../AbsoluteGenusZero/CoveringCorrespondences/LinearFunctional.lean) · [Lemmas.Part07](Lemmas/Part07.lean) · [CoveringCorrespondences.OperatorCoordinates](../../AbsoluteGenusZero/CoveringCorrespondences/OperatorCoordinates.lean) · [CoveringCorrespondences.EquivariantMapsBound](../../AbsoluteGenusZero/CoveringCorrespondences/EquivariantMapsBound.lean) · [Main.Part03](../Part21/Main/Part03.lean)
 
 ## Subdirectories
 
@@ -52,5 +82,3 @@ theorem first_aux_extension_statement_holds : OfS' := local_aux_statement_of_pre
 | --- | ---: | --- |
 | Part21 | 6 | [Lemmas/Part03](Lemmas/Part03.lean) → [Main/Part03](../Part21/Main/Part03.lean) |
 | Part20 | 1 | [Lemmas/Part05](Lemmas/Part05.lean) → [Lemmas/Part23](../Part20/Part01/Lemmas/Part23.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

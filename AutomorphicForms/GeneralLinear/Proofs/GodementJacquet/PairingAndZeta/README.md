@@ -16,17 +16,50 @@ One exit from this directory is [BothBlocks](BothBlocks.lean), imported by [Gene
 
 [PairingAndZeta/BothBlocks](BothBlocks.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BothBlocks.lean](BothBlocks.lean#L10) at line 10
+## Statement of `sz_ge`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → St_ht → AllBlockMatrixIdentities → ZetaIntegralParabolicReduction → ZetaIntegralModerateGrowth → ConstantTermPairingProperties → FirstBlockZetaInteg…
-~~~
+In this directory, [PairingAndZeta.DoubleIntegral](DoubleIntegral.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstBlock.lean](FirstBlock.lean#L11) at line 11
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.InverseTransposeLongWeylRules → St_ht → St_ht2 → AllBlockMatrixIdentities → St_lin → ZetaIntegrandIntegrable → BandVolu…
-~~~
+- $( u : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `HasEntriesBoundedBy`.
+
+The conclusion is
+
+$$
+1 \le \mathsf{sz} \thinspace u \land \mathbf{N1} \thinspace ( \mathsf{sz} \thinspace u ) \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_ge
+    {n : ℕ}
+    (u : GL (Fin n) K) :
+    1 ≤ sz u ∧ HasEntriesBoundedBy (sz u) u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondBlockBound"]
+    m1["DoubleIntegral"]
+    m2["SecondBlock"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PairingAndZeta.SecondBlockBound](SecondBlockBound.lean) · [PairingAndZeta.DoubleIntegral](DoubleIntegral.lean) · [PairingAndZeta.SecondBlock](SecondBlock.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 3 | [PairingAndZeta/BothBlocks](BothBlocks.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanParameters | 1 | [PairingAndZeta/SecondBlockBound](SecondBlockBound.lean) → [GodementJacquet/EmbeddingContinuity](../../ArchimedeanParameters/GodementJacquet/EmbeddingContinuity.lean) |
 | LocalZetaFunction | 1 | [PairingAndZeta/FirstBlockBound](FirstBlockBound.lean) → [WhittakerFunctional/InvariantMeanUniqueness](../../LocalZetaFunction/WhittakerFunctional/InvariantMeanUniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

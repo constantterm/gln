@@ -16,17 +16,67 @@ One exit from this directory is [DegreeOnePlaces](DegreeOnePlaces.lean), importe
 
 [LargeConstantExtension/DegreeOnePlaces](DegreeOnePlaces.lean) → [PPartGrowth/DegreeOnePlace](../PPartGrowth/DegreeOnePlace.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePlaces.lean](DegreeOnePlaces.lean#L32) at line 32
+## Statement of `mem_valuationSubring_of_pow_eq_self₅`
 
-~~~lean
-theorem sepConstExtExistsDegreeOnePlace_holds : SepConstExtExistsDegreeOnePlace := by
-~~~
+In this directory, [LargeConstantExtension.FrobeniusPower](FrobeniusPower.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteLevels.lean](FiniteLevels.lean#L55) at line 55
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_forall_mem_constantExtension_of_dvd (p : ℕ) (hp : p.Prime) (ka K : Type) [Field ka] [Finite ka] [CharP ka p]
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( w : \mathbf{N1} \thinspace L )$
+
+- $( Q : \mathbb{N} )$
+
+- $( \mathsf{hQ} : 2 \le Q )$
+
+- $( c : L )$
+
+- $( \mathsf{hc} : c^{Q} = c )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+c \in w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_valuationSubring_of_pow_eq_self₅
+    {L : Type}
+    [Field L]
+    (w : ValuationSubring L)
+    (Q : ℕ)
+    (hQ : 2 ≤ Q)
+    (c : L)
+    (hc : c ^ Q = c) :
+    c ∈ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparableStatements"]
+    m1["FrobeniusPower"]
+    m2["AlgebraicClosure"]
+    m3["PlaceRestriction"]
+    m4["DegreeOneCriterion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LargeConstantExtension.SeparableStatements](SeparableStatements.lean) · [LargeConstantExtension.FrobeniusPower](FrobeniusPower.lean) · [FrobeniusExistence.AlgebraicClosure](../../Valuations/FrobeniusExistence/AlgebraicClosure.lean) · [FunctionFieldTower.PlaceRestriction](../../Curves/FunctionFieldTower/PlaceRestriction.lean) · [LargeConstantExtension.DegreeOneCriterion](DegreeOneCriterion.lean)
 
 ## Files here
 
@@ -65,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PPartGrowth | 2 | [LargeConstantExtension/DegreeOnePlaces](DegreeOnePlaces.lean) → [PPartGrowth/DegreeOnePlace](../PPartGrowth/DegreeOnePlace.lean) |
 | Assembly | 1 | [LargeConstantExtension/Main](Main.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

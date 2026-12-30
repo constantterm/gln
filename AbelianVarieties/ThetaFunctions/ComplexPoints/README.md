@@ -16,17 +16,50 @@ One exit from this directory is [Compact](Compact.lean), imported by [ThetaFunct
 
 [ComplexPoints/Compact](Compact.lean) → [Exponential/EtaleChart](../Exponential/EtaleChart.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Compact.lean](Compact.lean#L162) at line 162
+## Statement of `analyticAt_polynomial_eval`
 
-~~~lean
-theorem compact [IsProper X.hom] : CompactSpace (sO F ℂ ⟶ X) := by
-~~~
+In this directory, [ComplexPoints.EtaleChart](EtaleChart.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChartDefs.lean](ChartDefs.lean#L7) at line 7
+- $( q : ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace F ) [ X ] )$
 
-~~~lean
-structure IsChart {G : Type} [CommGroup G] [TopologicalSpace G] {g : ℕ}
-~~~
+- $( z : ( \mathsf{Fin} \thinspace n \to \mathbb{C} ) \times \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{AnalyticAt} \thinspace \mathbb{C} \thinspace ( \mathsf{ev} \thinspace q ) \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem analyticAt_polynomial_eval
+    (q : (MvPolynomial (Fin n) F)[X])
+    (z : (Fin n → ℂ) × ℂ) :
+    AnalyticAt ℂ (ev q) z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointwiseConvergence"]
+    m1["EtaleChart"]
+    m2["Main"]
+    m3["Differentials"]
+    m4["All"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexPoints.PointwiseConvergence](PointwiseConvergence.lean) · [ComplexPoints.EtaleChart](EtaleChart.lean) · [ComplexPoints.Main](Main.lean) · [Exponential.Differentials](../Exponential/Differentials.lean) · [Assembly.All](../Assembly/All.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Exponential | 8 | [ComplexPoints/Compact](Compact.lean) → [Exponential/EtaleChart](../Exponential/EtaleChart.lean) |
 | Algebraization | 1 | [ComplexPoints/GeometricallyIntegral](GeometricallyIntegral.lean) → [Algebraization/ProjectivePoints](../Algebraization/ProjectivePoints.lean) |
 | ConjugateTorus | 1 | [ComplexPoints/Main](Main.lean) → [ConjugateTorus/UniformizationLemmas](../ConjugateTorus/UniformizationLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

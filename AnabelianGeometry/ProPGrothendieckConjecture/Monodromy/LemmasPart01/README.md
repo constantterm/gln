@@ -16,17 +16,63 @@ One exit from this directory is [Part06](Part06.lean), imported by [Monodromy/Le
 
 [LemmasPart01/Part06](Part06.lean) → [LemmasPart01/Part06](../../../AtEveryPrime/ProPGrothendieckConjecture/Monodromy/LemmasPart01/Part06.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L42) at line 42
+## Statement of `exists_valuationSubring_ne_top_superset`
 
-~~~lean
-theorem characterNorm_of_normToRationals (kk : NormToRationals) (te : MonodromyTensorLemmas.E.B.LayerRootLemma1) (ep : MonodromyTensorLemmas.E.B.LayerRootLemma2) : B.NormOfCharacter := by
-~~~
+In this directory, [LemmasPart01.Part03](Part03.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part04.lean](Part04.lean#L25) at line 25
+- $\lbrace \kappa : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem hs_holds : B.HS := by
-~~~
+- $[ \mathsf{Field} \thinspace \kappa ]$
+
+- $[ \mathsf{CharZero} \thinspace \kappa ]$
+
+- $[ \mathsf{Algebra} . \mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace \kappa ]$
+
+- $( c : \mathsf{Finset} \thinspace \kappa )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists A \ne ( \top : \mathbf{N1} \thinspace \kappa ) , \uparrow c \subseteq ( A : \mathsf{Set} \thinspace \kappa )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuationSubring_ne_top_superset
+    {κ : Type}
+    [Field κ]
+    [CharZero κ]
+    [Algebra.IsAlgebraic ℚ κ]
+    (c : Finset κ) :
+    ∃ A ≠ (⊤ : ValuationSubring κ), ↑c ⊆ (A : Set κ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["LemmasPart01.Part03"]
+    m2["LemmasPart03.Part03"]
+    m3["TangentMaps"]
+    m4["Part06"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart01.Lemmas](Lemmas.lean) · [LemmasPart01.Part03](Part03.lean) · [LemmasPart03.Part03](../LemmasPart03/Part03.lean) · [LieAlgebra.TangentMaps](../../MarkedExtensions/UnipotentPart/LieAlgebra/TangentMaps.lean) · [LemmasPart01.Part06](Part06.lean) · [LemmasPart01.Part02](Part02.lean)
 
 ## Files here
 
@@ -68,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasPart09 | 3 | [LemmasPart01/Lemmas](Lemmas.lean) → [LemmasPart09/Part06](../LemmasPart09/Part06.lean) |
 | BigImage | 1 | [LemmasPart01/Part09](Part09.lean) → [BigImage/BigImageTheorems](../../BigImage/BigImageTheorems.lean) |
 | LemmasPart05 | 1 | [LemmasPart01/Part09](Part09.lean) → [LemmasPart05/Main](../LemmasPart05/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

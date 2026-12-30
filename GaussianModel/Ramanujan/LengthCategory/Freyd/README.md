@@ -16,17 +16,44 @@ One exit from this directory is [UniversalProperty](UniversalProperty.lean), imp
 
 [Freyd/UniversalProperty](UniversalProperty.lean) → [LargeCoefficients/Main](../LargeCoefficients/Main.lean) → … 9 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalProperty.lean](UniversalProperty.lean#L213) at line 213
+## Statement of `positive_iff`
 
-~~~lean
-theorem exists_subquotient (A : Formula P) : ∃ (B : Formula P) (Q : P) (p : B ⟶ A) (i : B ⟶ (of P).obj Q), IsKernel B ∧ Epi p ∧ Mono i := by
-~~~
+In this directory, [Freyd.PositiveObjects](PositiveObjects.lean#L77) gives the following theorem. Section variables and instances remain in scope.
 
-From [SmallValues.lean](SmallValues.lean#L132) at line 132
+The conclusion is
 
-~~~lean
-theorem exists_lenCat (C : Type*) [Category C] [Abelian C] [SemiLength C] [Linear K C] [EssentiallySmall.{0} C] :
-~~~
+$$
+\mathsf{NuPositive} \thinspace \nu \thinspace X \leftrightarrow \mathsf{nuMinus} \thinspace \nu \thinspace X = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem positive_iff :
+    NuPositive ν X ↔ nuMinus ν X = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["PositiveObjects"]
+    m2["Sections"]
+    m3["Product"]
+    m4["EulerTorsionSections"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LengthCategory.Basic](../Basic.lean) · [Freyd.PositiveObjects](PositiveObjects.lean) · [Freyd.Sections](Sections.lean) · [LengthCategory.Product](../Product.lean) · [Pairing.EulerTorsionSections](../../Pairing/EulerTorsionSections.lean)
 
 ## Files here
 
@@ -61,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Varieties | 3 | [Freyd/AdditiveFunctions](AdditiveFunctions.lean) → [IntegralPlaces/SylvesterRank](../../../Varieties/Contraction/IntegralPlaces/SylvesterRank.lean) |
 | AllRanks | 1 | [Freyd/SmallValues](SmallValues.lean) → [Transport/LengthCategory](../../../AllRanks/Transport/LengthCategory.lean) |
 | LargeCoefficients | 1 | [Freyd/UniversalProperty](UniversalProperty.lean) → [LargeCoefficients/Main](../LargeCoefficients/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

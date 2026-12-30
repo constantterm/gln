@@ -16,17 +16,44 @@ One exit from this directory is [HomotopyCategory](HomotopyCategory.lean), impor
 
 [Products/HomotopyCategory](HomotopyCategory.lean) → [HomotopyCategory/EilenbergMacLane](../HomotopyCategory/EilenbergMacLane.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HomotopyCategory.lean](HomotopyCategory.lean#L103) at line 103
+## Statement of `homotopical_toHo`
 
-~~~lean
-theorem preserves_homotopyChains : PreservesLimitsOfShape (Discrete J) (homotopyChains p I) :=
-~~~
+In this directory, [Products.HomotopyCategory](HomotopyCategory.lean#L95) gives the following theorem. Section variables and instances remain in scope.
 
-From [StableCategory.lean](StableCategory.lean#L35) at line 35
+The conclusion is
 
-~~~lean
-theorem family (_ : HasProductsOfShape J (HomotopyCategoryOfSpectra p I)) (_ : PreservesLimitsOfShape (Discrete J) (homotopyChains p I)) (A : J → S.T) (n : ℤ)
-~~~
+$$
+\mathsf{Homotopical} \thinspace ( \mathsf{toHo} \thinspace p \thinspace I ) \thinspace \mathsf{Fib} \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homotopical_toHo :
+    Homotopical (toHo p I) Fib J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CategoryOfFractions"]
+    m1["HomotopyCategory"]
+    m2["ModuleDiagrams"]
+    m3["SpecialGroups"]
+    m4["EilenbergMacLane"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Products.CategoryOfFractions](CategoryOfFractions.lean) · [Products.HomotopyCategory](HomotopyCategory.lean) · [Products.ModuleDiagrams](ModuleDiagrams.lean) · [FibrantReplacement.SpecialGroups](../FibrantReplacement/SpecialGroups.lean) · [HomotopyCategory.EilenbergMacLane](../HomotopyCategory/EilenbergMacLane.lean)
 
 ## Files here
 
@@ -58,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HomotopyCategory | 1 | [Products/HomotopyCategory](HomotopyCategory.lean) → [HomotopyCategory/EilenbergMacLane](../HomotopyCategory/EilenbergMacLane.lean) |
 | StableCategory | 1 | [Products/StableCategory](StableCategory.lean) → [StableCategory/Existence](../StableCategory/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GammaSpaces/Fini
 
 [ProjectiveDimension/Main](Main.lean) → [FiniteProjectiveDimension/Cones](../FiniteProjectiveDimension/Cones.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L180) at line 180
+## Statement of `mem_high`
 
-~~~lean
-lemma injDim_lat (p : ℕ) [Fact p.Prime] (S : Type) [Finite S] (a n : ℕ) [NeZero a] (u : Multiplicative (ZMod (p ^ n)) →* Multiplicative (ZMod a)) :
-~~~
+In this directory, [ProjectiveDimension.BorelHomotopyOrbits](BorelHomotopyOrbits.lean#L71) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Triangles.lean](Triangles.lean#L100) at line 100
+- $\lbrace n \thinspace x \rbrace$
 
-~~~lean
-theorem derivedConeFiniteProjDim_triangle (hT : T ∈ distTriang _) (hT' : T' ∈ distTriang _) (u : T ⟶ T') :
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{high} \thinspace K \thinspace n \leftrightarrow \forall i \le n , x \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_high
+    {n x} :
+    x ∈ high K n ↔ ∀ i ≤ n, x i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrimePowerGroups"]
+    m1["BorelHomotopyOrbits"]
+    m2["Main"]
+    m3["Cones"]
+    m4["PermutationLattice"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ProjectiveDimension.PrimePowerGroups](PrimePowerGroups.lean) · [ProjectiveDimension.BorelHomotopyOrbits](BorelHomotopyOrbits.lean) · [ProjectiveDimension.Main](Main.lean) · [FiniteProjectiveDimension.Cones](../FiniteProjectiveDimension/Cones.lean) · [ProjectiveDimension.PermutationLattice](PermutationLattice.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteProjectiveDimension | 2 | [ProjectiveDimension/Main](Main.lean) → [FiniteProjectiveDimension/Cones](../FiniteProjectiveDimension/Cones.lean) |
 | CellAttachment | 1 | [ProjectiveDimension/Triangles](Triangles.lean) → [CellAttachment/ExtIsomorphisms](../CellAttachment/ExtIsomorphisms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

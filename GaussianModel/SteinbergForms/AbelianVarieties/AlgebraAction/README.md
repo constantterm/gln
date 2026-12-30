@@ -16,17 +16,45 @@ One exit from this directory is [Polarisations](Polarisations.lean), imported by
 
 [AlgebraAction/Polarisations](Polarisations.lean) → [AbelianVarieties/Main](../Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Polarisations.lean](Polarisations.lean#L171) at line 171
+## Statement of `exists_hom`
 
-~~~lean
-theorem positive {Λ : Submodule ℤ D} [Λ.IsLattice ℚ] {Z : Model (point {c}) Λ P} {I : Type} [Fintype I] {L : I → Submodule ℤ D} [∀ i, (L i).IsLattice ℚ]
-~~~
+In this directory, [AlgebraAction.ActionUpToIsogeny](ActionUpToIsogeny.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionUpToIsogeny.lean](ActionUpToIsogeny.lean#L131) at line 131
+- $( \alpha : G . \mathsf{ring} )$
 
-~~~lean
-theorem eq_zero_of_real {z : Fin (n ^ 2) → Mats} (e : ∀ a, ∑ k, z k * a * realMat (G.rep (basisD D' k)) = 0) : z = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists k \gt 0 , \exists \varphi , \mathsf{Times} \thinspace h \thinspace X \thinspace \varphi \thinspace k \thinspace \alpha
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hom
+    (α : G.ring) :
+    ∃ k > 0, ∃ φ, Times h X φ k α
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Generator"]
+    m1["ActionUpToIsogeny"]
+    m2["Polarisations"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AlgebraAction.Generator](Generator.lean) · [AlgebraAction.ActionUpToIsogeny](ActionUpToIsogeny.lean) · [AlgebraAction.Polarisations](Polarisations.lean) · [AbelianVarieties.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [AlgebraAction/Polarisations](Polarisations.lean) → [AbelianVarieties/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

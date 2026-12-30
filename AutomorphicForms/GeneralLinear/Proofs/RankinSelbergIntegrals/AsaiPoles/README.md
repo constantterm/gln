@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/In
 
 [AsaiPoles/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `qs_nat_mul_eq_pow`
 
-~~~lean
-theorem main : GeneralLinearForms.NumberFieldPlaces.St_q1 → GeneralLinearForms.NumberFieldPlaces.St_up → GeneralLinearForms.EulerProductPoles.St_eul → GeneralLinearForms.EulerProductPoles.AllFieldsEuler…
-~~~
+In this directory, [AsaiPoles.MultisetShifts](MultisetShifts.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPlaces.lean](SplitPlaces.lean#L60) at line 60
+- $( v : \mathsf{Pl} \thinspace K )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_up → TwistsAndConjugates.UniformiserAndDetCompatibility → IsobaricUniqueness.St_ord → IsobaricUniqueness.St_split → RankinSelbergIntegrals.St_alpha := fun hup hpl hor…
-~~~
+- $( n : \mathbb{N} )$
+
+- $( s : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace ( n \cdot s ) = \mathsf{qs} \thinspace v \thinspace s^{n}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qs_nat_mul_eq_pow
+    (v : Pl K)
+    (n : ℕ)
+    (s : ℂ) :
+    qs v (n * s) = qs v s ^ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerFactorNonvanishing"]
+    m1["MultisetShifts"]
+    m2["PartialLFunctions"]
+    m3["TwistPole"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EulerProductPoles.EulerFactorNonvanishing](../../EulerProductPoles/EulerFactorNonvanishing.lean) · [AsaiPoles.MultisetShifts](MultisetShifts.lean) · [RankinSelbergIntegrals.PartialLFunctions](../../../RankinSelbergIntegrals/PartialLFunctions.lean) · [AsaiPoles.TwistPole](TwistPole.lean)
 
 ## Files here
 
@@ -59,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InducedSystems | 2 | [AsaiPoles/Main](Main.lean) → [InducedSystems/Main](../../../InducedSystems/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

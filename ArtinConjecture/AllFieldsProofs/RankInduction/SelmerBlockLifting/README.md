@@ -16,17 +16,47 @@ One exit from this directory is [LocalLifting](LocalLifting.lean), imported by [
 
 [SelmerBlockLifting/LocalLifting](LocalLifting.lean) → [SelmerFromLinking/Forward](../SelmerFromLinking/Forward.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalLifting.lean](LocalLifting.lean#L34) at line 34
+## Statement of `qB_section_apply`
 
-~~~lean
-theorem exists_tame_conj_place [𝔶.IsPrime] (h : IsBase A 𝔶) {S : D.K.Lev} (hs : sols O n S ≤ 𝔶) (hS : D.IsLevel A.set S)
-~~~
+In this directory, [SelmerBlockLifting.EquivariantSection](EquivariantSection.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedCocycle.lean](UnramifiedCocycle.lean#L163) at line 163
+- $( v : \mathsf{IxB} \thinspace C \to k )$
 
-~~~lean
-theorem isCont_lin (ρ : MatRep G ι k) (hρ : MatRep.Cont A₀ ρ) (v : ι → k) : IsCont A₀ fun g => ρ.lin g v := by
-~~~
+Here $\mathbf{N1}$ denotes `twoBlockCoordMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace C \thinspace ( \mathsf{sect}_{0} \thinspace C \thinspace v ) = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qB_section_apply
+    (v : IxB C → k) :
+    twoBlockCoordMap C (sect₀ C v) = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisRepresentation"]
+    m1["EquivariantSection"]
+    m2["LocalLifting"]
+    m3["Coordinates"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Linking.GaloisRepresentation](../Linking/GaloisRepresentation.lean) · [SelmerBlockLifting.EquivariantSection](EquivariantSection.lean) · [SelmerBlockLifting.LocalLifting](LocalLifting.lean) · [SelmerBlockLifting.Coordinates](Coordinates.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SelmerFromLinking | 2 | [SelmerBlockLifting/LocalLifting](LocalLifting.lean) → [SelmerFromLinking/Forward](../SelmerFromLinking/Forward.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

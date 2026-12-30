@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/Shafarevi
 
 [NormalityGenus/Main](Main.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L18) at line 18
+## Statement of `valuationSubring_valuation_const_le_one`
 
-~~~lean
-theorem table_normality_lemma : MulTableNormalityLemma.{0} := by
-~~~
+In this directory, [NormalityGenus.PolynomialValues](PolynomialValues.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleExists.lean](PoleExists.lean#L8) at line 8
+- $( \mathsf{hK} : \forall a : K , \mathsf{algebraMap} \thinspace K \thinspace F \thinspace a \in V )$
 
-~~~lean
-theorem exists_valuationSubring_notMem_of_transcendental {K F : Type*} [Field K] [Field F] [Algebra K F] {x : F}
-~~~
+- $( a : K )$
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace K \thinspace F \thinspace a ) \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuationSubring_valuation_const_le_one
+    (hK : ∀ a : K, algebraMap K F a ∈ V)
+    (a : K) :
+    V.valuation (algebraMap K F a) ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialValues"]
+    m1["BasisIntegrality"]
+    m2["BasisValuesAtPole"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[NormalityGenus.PolynomialValues](PolynomialValues.lean) · [NormalityGenus.BasisIntegrality](BasisIntegrality.lean) · [NormalityGenus.BasisValuesAtPole](BasisValuesAtPole.lean)
 
 ## Files here
 
@@ -67,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CorrespondencePeriods | 1 | [NormalityGenus/PoleExists](PoleExists.lean) → [CorrespondencePeriods/PrescribedPoles](../../CorrespondencePeriods/PrescribedPoles.lean) |
 | Shafarevich | 1 | [NormalityGenus/Main](Main.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [FrattiniAutomorphisms](FrattiniAutomorphisms.le
 
 [ProPAutomorphisms/FrattiniAutomorphisms](FrattiniAutomorphisms.lean) → [FunctionFields/ProPGenerators](../../FunctionFields/ProPGenerators.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrattiniAutomorphisms.lean](FrattiniAutomorphisms.lean#L147) at line 147
+## Statement of `iInf_ker_zmod_le_frattini`
 
-~~~lean
-theorem burnside_exists_pow_prime_pow_eq_one [Finite Q] (hQ : IsPGroup p Q) (α : MulAut Q)
-~~~
+In this directory, [ProPAutomorphisms.FrattiniAutomorphisms](FrattiniAutomorphisms.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Continuity.lean](Continuity.lean#L132) at line 132
+- $[ \mathsf{Finite} \thinspace Q ]$
 
-~~~lean
-theorem pro_main : AbsoluteGrothendieck.SenOperatorFreeProP.ActionContinuousProP p := by
-~~~
+- $( \mathsf{hQ} : \mathsf{IsPGroup} \thinspace p \thinspace Q )$
+
+The conclusion is
+
+$$
+\mathsf{pfR} \thinspace p \thinspace Q \le \mathsf{frattini} \thinspace Q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iInf_ker_zmod_le_frattini
+    [Finite Q]
+    (hQ : IsPGroup p Q) :
+    pfR p Q ≤ frattini Q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrattiniAutomorphisms"]
+    m1["Continuity"]
+    m2["ProPGenerators"]
+    m3["FunctionFieldTheorems"]
+    m4["ConditionalTheorem"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[ProPAutomorphisms.FrattiniAutomorphisms](FrattiniAutomorphisms.lean) · [ProPAutomorphisms.Continuity](Continuity.lean) · [FunctionFields.ProPGenerators](../../FunctionFields/ProPGenerators.lean) · [AbsoluteGrothendieckConjecture.FunctionFieldTheorems](../../FunctionFieldTheorems.lean) · [SenOperatorFreeGroup.ConditionalTheorem](../ConditionalTheorem.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 1 | [ProPAutomorphisms/FrattiniAutomorphisms](FrattiniAutomorphisms.lean) → [FunctionFields/ProPGenerators](../../FunctionFields/ProPGenerators.lean) |
 | InertiaProjectivity | 1 | [ProPAutomorphisms/Continuity](Continuity.lean) → [SurfaceGroupLift/FreeProPEndomorphisms](../../InertiaProjectivity/SurfaceGroupLift/FreeProPEndomorphisms.lean) |
 | ProPGrothendieckConjecture | 1 | [ProPAutomorphisms/Continuity](Continuity.lean) → [AdditiveFunctions/Part01](../../../ProPGrothendieckConjecture/IrreducibleLayers/InertiaAction/AdditiveFunctions/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

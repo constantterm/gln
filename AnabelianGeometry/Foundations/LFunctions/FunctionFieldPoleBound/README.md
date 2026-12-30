@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [FunctionFieldPoleBound/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `inv`
 
-~~~lean
-theorem functionFieldPoleBound_of_traceFormula : ProductFormulaTraceTheory.LFunctionRationality → ProductFormulaTraceTheory.E1 → ProductFormulaTraceTheory.E2 → ProductFormulaTraceTheory.FieldOfCoverExis…
-~~~
+In this directory, [FunctionFieldPoleBound.LocalTerm](LocalTerm.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Poles.lean](Poles.lean#L65) at line 65
+- $( a : \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem poles (wg : LFunctionRootPoleBounds) [Finite ka] (hB : IsFunctionFieldCharPrimeToEll l p ka K) (hr : Nat.card ka = p ^ f) (hl : (l : ka) ≠ 0) {sq : ProductFormulaTraceTheory.PadicAlgClosure₃ l} …
-~~~
+The conclusion is
+
+$$
+\mathsf{ps} \thinspace p \thinspace N \thinspace n \thinspace y \thinspace Z \thinspace ( \mathsf{act} \thinspace a \thinspace s ) = \mathsf{ps} \thinspace p \thinspace N \thinspace n \thinspace y \thinspace Z \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv
+    (a : GK K) :
+    ps p N n y Z (act a s) = ps p N n y Z s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusClasses"]
+    m1["LocalTerm"]
+    m2["Main"]
+    m3["MainTheorems"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusSums.FrobeniusClasses](../FrobeniusSums/FrobeniusClasses.lean) · [FunctionFieldPoleBound.LocalTerm](LocalTerm.lean) · [FunctionFieldPoleBound.Main](Main.lean) · [Purity.MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 2 | [FunctionFieldPoleBound/Main](Main.lean) → [Purity/MainTheorems](../../GaloisRepresentations/Purity/MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

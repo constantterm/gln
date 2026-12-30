@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [TraceFormula/Nuc
 
 [Dwork/Main](Main.lean) → [Nuclear/Compress](../Nuclear/Compress.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L31) at line 31
+## Statement of `vec_mem_rows`
 
-~~~lean
-theorem tendsto_cartierTrace [IsUltrametricDist K] [CompleteSpace K] [CharZero K] [IsAlgClosed K] {q : K[X]} {Q : ℕ} {g : K⟦X⟧}
-~~~
+In a related module on the import path, [Nuclear.Compress](../Nuclear/Compress.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TeichmullerPoints.lean](TeichmullerPoints.lean#L62) at line 62
+- $( \mathsf{hq} : \mathsf{Unital} \thinspace q )$
 
-~~~lean
-theorem tendsto_numer_zero (hq : Unital q) (hα : ‖α‖ ≤ 1) (hu : ‖q.eval α‖ ≠ 1) (hf : Over q f) :
-~~~
+- $( a )$
+
+The conclusion is
+
+$$
+\mathsf{vec} \thinspace q \thinspace n \thinspace a \in \mathsf{rows} \thinspace q \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vec_mem_rows
+    (hq : Unital q)
+    (a) :
+    vec q n a ∈ rows q ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Dwork.Main"]
+    m1["Compress"]
+    m2["TeichmullerPoints"]
+    m3["Euler"]
+    m4["Extend"]
+    m5["Nuclear.Main"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Dwork.Main](Main.lean) · [Nuclear.Compress](../Nuclear/Compress.lean) · [Dwork.TeichmullerPoints](TeichmullerPoints.lean) · [Nuclear.Euler](../Nuclear/Euler.lean) · [Nuclear.Extend](../Nuclear/Extend.lean) · [Nuclear.Main](../Nuclear/Main.lean)
 
 ## Files here
 
@@ -52,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nuclear | 1 | [Dwork/Main](Main.lean) → [Nuclear/Compress](../Nuclear/Compress.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

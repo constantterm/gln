@@ -16,17 +16,47 @@ One exit from this directory is [FixedFieldsValuations/Part02](FixedFieldsValuat
 
 [FixedFieldsValuations/Part02](FixedFieldsValuations/Part02.lean) → [GaloisAction/Assembly](../Statements/GaloisAction/Assembly.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FixedFieldsValuations/Part02.lean](FixedFieldsValuations/Part02.lean#L28) at line 28
+## Statement of `mem_range_iff_eq_zero_or_one`
 
-~~~lean
-theorem fixedFieldValuationFact4_holds : FixedFieldValuationFact4 := fun w => by
-~~~
+In this subtree, [AlgebraicClosure.Part16](AlgebraicClosure/Part16.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedFieldsValuations/Part15.lean](FixedFieldsValuations/Part15.lean#L119) at line 119
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem ringHomsConjugateOfAgree_of (a3 : FixedFieldValuationFact3) (g1 : FixedElementQuotientFact1) (g2 : FixedElementQuotientFact2) (t1 : TransitivityLemmaFirst) (t2 : TransitivityLemmaSecond) : RingH…
-~~~
+The conclusion is
+
+$$
+z \in \mathsf{Set} . \mathsf{range} \thinspace \mathsf{a01} . 1 \leftrightarrow z = 0 \lor z = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_range_iff_eq_zero_or_one
+    (z : ℂ) :
+    z ∈ Set.range a01.1 ↔ z = 0 ∨ z = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Algebra"]
+    m1["Part16"]
+    m2["Assembly"]
+    m3["Statement"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GaloisAction.Algebra](../Statements/GaloisAction/Algebra.lean) · [AlgebraicClosure.Part16](AlgebraicClosure/Part16.lean) · [GaloisAction.Assembly](../Statements/GaloisAction/Assembly.lean) · [Marking.Statement](../FundamentalGroups/Marking/Statement.lean) · [GrothendieckTeichmuller.Main](../Assembly/GrothendieckTeichmuller/Main.lean)
 
 ## Subdirectories
 
@@ -53,5 +83,3 @@ theorem ringHomsConjugateOfAgree_of (a3 : FixedFieldValuationFact3) (g1 : FixedE
 | --- | ---: | --- |
 | Statements | 53 | [AlgebraicClosure/KummerPart17](AlgebraicClosure/KummerPart17.lean) → [GaloisAction/Assembly](../Statements/GaloisAction/Assembly.lean) |
 | FundamentalGroups | 2 | [FixedFieldsValuations/Statement](FixedFieldsValuations/Statement.lean) → [Marking/Uniqueness](../FundamentalGroups/Marking/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

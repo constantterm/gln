@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Families/MarkedC
 
 [Markings/Main](Main.lean) → [MarkedCurves/Main](../../Families/MarkedCurves/Main.lean) → … 25 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L39) at line 39
+## Statement of `cuspClassesInvariant_holds`
 
-~~~lean
-theorem cuspClassesInvariant_holds : CuspClassesInvariant := by
-~~~
+In this directory, [Markings.Main](Main.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [FrobeniusCuspClasses.lean](FrobeniusCuspClasses.lean#L52) at line 52
+Here $\mathbf{N1}$ denotes `CuspClassesInvariant`.
 
-~~~lean
-theorem keep (hB : twBase k L A l) {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] {F : Subgroup E}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cuspClassesInvariant_holds :
+    CuspClassesInvariant
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusCuspClasses"]
+    m1["Markings.Main"]
+    m2["GenusZeroDecomposition"]
+    m3["OuterFrobenius"]
+    m4["MarkedCurves.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Markings.FrobeniusCuspClasses](FrobeniusCuspClasses.lean) · [Markings.Main](Main.lean) · [Statements.GenusZeroDecomposition](../../Families/Statements/GenusZeroDecomposition.lean) · [ConstantCusps.OuterFrobenius](../ConstantCusps/OuterFrobenius.lean) · [MarkedCurves.Main](../../Families/MarkedCurves/Main.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Families | 1 | [Markings/Main](Main.lean) → [MarkedCurves/Main](../../Families/MarkedCurves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

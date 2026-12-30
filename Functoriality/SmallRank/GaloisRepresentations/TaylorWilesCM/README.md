@@ -16,17 +16,48 @@ One exit from this directory is [FrobeniusDensityDiscreteLogarithms](FrobeniusDe
 
 [TaylorWilesCM/FrobeniusDensityDiscreteLogarithms](FrobeniusDensityDiscreteLogarithms.lean) → [LiftingOverCMFields/LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusDensityDiscreteLogarithms.lean](FrobeniusDensityDiscreteLogarithms.lean#L97) at line 97
+## Statement of `anti_ne`
 
-~~~lean
-theorem G.discreteLog_character_exists : G.DiscreteLogarithmsExist := by
-~~~
+In this directory, [TaylorWilesCM.EnormousImageCocycles](EnormousImageCocycles.lean#L176) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AdjointRepresentation.lean](AdjointRepresentation.lean#L384) at line 384
+- $( x : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace 2 ) \thinspace K )$
 
-~~~lean
-lemma comm_ev (h2 : (2 : k) ≠ 0) (M : GL (Fin 2) k) (hM : HasDistinctEigenvalues M) (X : sl2 k) (hc : M.val * X.1 = X.1 * M.val) :
-~~~
+- $( \mathsf{b0} : x . \mathsf{val} \thinspace 0 \thinspace 0 = 0 )$
+
+The conclusion is
+
+$$
+x . \mathsf{val} \thinspace 0 \thinspace 1 \ne 0 \land x . \mathsf{val} \thinspace 1 \thinspace 0 \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma anti_ne
+    (x : GL (Fin 2) K)
+    (b0 : x.val 0 0 = 0) :
+    x.val 0 1 ≠ 0 ∧ x.val 1 0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallExtensions"]
+    m1["EnormousImageCocycles"]
+    m2["InjectiveModulesPID"]
+    m3["LevelCommutativeAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PolarisedDeformations.SmallExtensions](../PolarisedDeformations/SmallExtensions.lean) · [TaylorWilesCM.EnormousImageCocycles](EnormousImageCocycles.lean) · [DerivedPatching.InjectiveModulesPID](../../HomologicalAlgebra/DerivedPatching/InjectiveModulesPID.lean) · [LiftingOverCMFields.LevelCommutativeAlgebra](../LiftingOverCMFields/LevelCommutativeAlgebra.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalGlobalTorsion | 2 | [TaylorWilesCM/EnormousImageCommutator](EnormousImageCommutator.lean) → [LocalGlobalTorsion/HeckeData](../LocalGlobalTorsion/HeckeData.lean) |
 | Reciprocity | 2 | [TaylorWilesCM/AdjointRepresentation](AdjointRepresentation.lean) → [RayClassCharacters/UnramifiedPlaces](../../../../Reciprocity/RegularWeight/ClassFieldTheory/RayClassCharacters/UnramifiedPlaces.lean) |
 | WeightZeroForms | 2 | [TaylorWilesCM/FrobeniusDensityDiscreteLogarithms](FrobeniusDensityDiscreteLogarithms.lean) → [WeightZeroForms/Existence](../WeightZeroForms/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [AdelicIdentification](AdelicIdentification.lean
 
 [FormTransport/AdelicIdentification](AdelicIdentification.lean) → [HarmonicForms/Main](../HarmonicForms/Main.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicIdentification.lean](AdelicIdentification.lean#L178) at line 178
+## Statement of `bracket_centralVector`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.standardIdentificationExists_holds : ArtinGalois.HarmonicFormComparison.StandardIdentificationExists := by
-~~~
+In this directory, [FormTransport.CentralDirectionExponent](CentralDirectionExponent.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Injective.lean](Injective.lean#L58) at line 58
+- $( Z : \mathbf{N1} \thinspace D )$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.formTransportInjective_holds : ArtinGalois.HarmonicFormComparison.FormTransportInjective := by
-~~~
+Here $\mathbf{N1}$ denotes `ComplexLieAlgebraCoordinates`, $\mathbf{N2}$ denotes `complexLieBracket`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace D \thinspace ( \mathsf{zV} \thinspace D \thinspace j ) \thinspace Z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bracket_centralVector
+    (Z : ComplexLieAlgebraCoordinates D) :
+    complexLieBracket D (zV D j) Z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIdentification"]
+    m1["CentralDirectionExponent"]
+    m2["AdelicGroup"]
+    m3["Main"]
+    m4["HeckeEquivariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormTransport.AdelicIdentification](AdelicIdentification.lean) · [FormTransport.CentralDirectionExponent](CentralDirectionExponent.lean) · [CuspidalBasics.AdelicGroup](../../../../Functoriality/SmallRank/AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [DeterminantTwist.Main](../DeterminantTwist/Main.lean) · [FormTransport.HeckeEquivariance](HeckeEquivariance.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TransportSurjective | 4 | [FormTransport/Injective](Injective.lean) → [TransportSurjective/CochainFromFrame](../TransportSurjective/CochainFromFrame.lean) |
 | CentralRepresentative | 3 | [FormTransport/AdelicIdentification](AdelicIdentification.lean) → [CentralRepresentative/StandardIdentification](../CentralRepresentative/StandardIdentification.lean) |
 | RepresentativeIndependence | 2 | [FormTransport/LieAlgebraDecomposition](LieAlgebraDecomposition.lean) → [RepresentativeIndependence/CompactCoordinates](../RepresentativeIndependence/CompactCoordinates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

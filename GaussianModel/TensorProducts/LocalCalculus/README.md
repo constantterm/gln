@@ -16,17 +16,45 @@ One exit from this directory is [Rules](Rules.lean), imported by [TensorProducts
 
 [LocalCalculus/Rules](Rules.lean) → [Base/GoodBands](../Base/GoodBands.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Rules.lean](Rules.lean#L12) at line 12
+## Statement of `area_mul`
 
-~~~lean
-theorem Theory.Label.slim {w} (a : 𝒯.Label U w) : 𝒯.Slim U := a.isTest.slim
-~~~
+In this directory, [LocalCalculus.LabelTransfer](LabelTransfer.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NegligibleClasses.lean](NegligibleClasses.lean#L449) at line 449
+- $( h : \forall s , Y \thinspace p \thinspace s = \mathsf{lab} \thinspace w \thinspace p \thinspace s )$
 
-~~~lean
-theorem kill_cl (h : Err R G B x) (k : Normed R u) (o : Over R G u) : IsNegligibleClass R fun i => cl (u i) * x i :=
-~~~
+The conclusion is
+
+$$
+\mathsf{area} \thinspace p \thinspace ( X \cdot Y ) = w \thinspace p \cdot \mathsf{area} \thinspace p \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem area_mul
+    (h : ∀ s, Y p s = lab w p s) :
+    area p (X * Y) = w p * area p X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bilinear"]
+    m1["LabelTransfer"]
+    m2["Global"]
+    m3["AbstractStatement"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LocalCalculus.Bilinear](Bilinear.lean) · [LocalCalculus.LabelTransfer](LabelTransfer.lean) · [LocalCalculus.Global](Global.lean) · [Polarisation.AbstractStatement](../Polarisation/AbstractStatement.lean)
 
 ## Files here
 
@@ -85,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CutsAndConvexity | 3 | [LocalCalculus/Defs](Defs.lean) → [CutsAndConvexity/Defs](../CutsAndConvexity/Defs.lean) |
 | Base | 2 | [LocalCalculus/Rules](Rules.lean) → [Base/GoodBands](../Base/GoodBands.lean) |
 | Cycles | 2 | [LocalCalculus/Rules](Rules.lean) → [Tube/ExactCut](../Cycles/Tube/ExactCut.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

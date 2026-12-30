@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [MainTheorem/Mo
 
 [Heart/Basic](Basic.lean) → [Model/Defs](../../MainTheorem/Model/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L101) at line 101
+## Statement of `length_whole`
 
-~~~lean
-theorem finer (i) : ∃ n : ℕ, (A.axes p).x i ^ n ∈ Ideal.span (.range 𝔸.x) := A.irrelevant c p _ (A.coords_mem p i)
-~~~
+In this directory, [Heart.StructureSheaf](StructureSheaf.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistClass.lean](TwistClass.lean#L112) at line 112
+- $( D )$
 
-~~~lean
-theorem regular {A : Rich 𝔸} (Λ : Angles A.divisible) (b : ℕ) : ∀ᶠ q : ℚ in 𝓝 0, ∀ (p : (0 : ℝ) < q) c X, (Λ.τ c).Between (θ - 1) (θ + 1) X →
-~~~
+The conclusion is
+
+$$
+\mathsf{length} \thinspace T . \mathsf{wholeMod} \thinspace \mathsf{Rk} \thinspace D = \mathsf{Rk} \thinspace ( T . \Gamma \thinspace \mathsf{id} \thinspace D ) \thinspace \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem length_whole
+    (D) :
+    length T.wholeMod Rk D = Rk (T.Γ id D) ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionSequences"]
+    m1["StructureSheaf"]
+    m2["Variety"]
+    m3["NarrowSections"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Heart.SectionSequences](SectionSequences.lean) · [Heart.StructureSheaf](StructureSheaf.lean) · [Heart.Variety](Variety.lean) · [ThickComplexes.NarrowSections](../ThickComplexes/NarrowSections.lean) · [Rank.Main](../../MainTheorem/Fibres/Refinement/Rank/Main.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 4 | [Heart/Basic](Basic.lean) → [Model/Defs](../../MainTheorem/Model/Defs.lean) |
 | QuantitativeTransport | 3 | [Heart/TwistClass](TwistClass.lean) → [QuantitativeTransport/Defs](../../QuantitativeTransport/Defs.lean) |
 | ThickComplexes | 1 | [Heart/StructureSheaf](StructureSheaf.lean) → [ThickComplexes/NarrowSections](../ThickComplexes/NarrowSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

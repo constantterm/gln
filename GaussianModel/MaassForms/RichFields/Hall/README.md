@@ -16,17 +16,49 @@ One exit from this directory is [BidiagonalBlock](BidiagonalBlock.lean), importe
 
 [Hall/BidiagonalBlock](BidiagonalBlock.lean) → [HallLemma/ExchangeableFamilies](../../../RankTwo/Foundations/LangtonValuedLattices/HallLemma/ExchangeableFamilies.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BidiagonalBlock.lean](BidiagonalBlock.lean#L90) at line 90
+## Statement of `exists_emb`
 
-~~~lean
-theorem IsMap.block {Λ : L.Sub (κ ⊕ Unit)} (h : IsMap Λ) (H : L.Sub κ) (G : L.Sub Unit) : ∃ (Λ' : L.Sub (Option κ ⊕ Unit)) (H' : L.Sub (Option κ)),
-~~~
+In this directory, [Hall.BidiagonalBlock](BidiagonalBlock.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlternatingPaths.lean](AlternatingPaths.lean#L150) at line 150
+- $( h : \mathsf{IsPacking} \thinspace \Theta )$
 
-~~~lean
-theorem good (s : S.Countable) (t0 : 0 ≤ t) (t1 : t ≤ 1) (d : 0 < δ) : Good k S A t δ := by
-~~~
+The conclusion is
+
+$$
+\exists \varphi : \mathsf{Emb} \thinspace L \thinspace L , \forall \lbrace \iota : \mathsf{Type} \rbrace \thinspace [ \mathsf{Finite} \thinspace \iota ] \thinspace ( X : L . \mathsf{Sub} \thinspace \iota ) , \mathsf{turn} \thinspace \Theta \thinspace X = \varphi \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_emb
+    (h : IsPacking Θ) :
+    ∃ φ : Emb L L, ∀ {ι : Type} [Finite ι] (X : L.Sub ι), turn Θ X = φ X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complement"]
+    m1["BidiagonalBlock"]
+    m2["HallStatement"]
+    m3["AlternatingPaths"]
+    m4["ExchangeableFamilies"]
+    m5["GeneralSubspace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[RichFields.Complement](../Complement.lean) · [Hall.BidiagonalBlock](BidiagonalBlock.lean) · [RichFields.HallStatement](../HallStatement.lean) · [Hall.AlternatingPaths](AlternatingPaths.lean) · [HallLemma.ExchangeableFamilies](../../../RankTwo/Foundations/LangtonValuedLattices/HallLemma/ExchangeableFamilies.lean) · [Exponents.GeneralSubspace](../../../RankTwo/Heights/Exponents/GeneralSubspace.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 6 | [Hall/BidiagonalBlock](BidiagonalBlock.lean) → [Fibres/BlockPermutations](../../../SteinbergForms/Crossing/Fibres/BlockPermutations.lean) |
 | RankTwo | 4 | [Hall/BidiagonalBlock](BidiagonalBlock.lean) → [HallLemma/ExchangeableFamilies](../../../RankTwo/Foundations/LangtonValuedLattices/HallLemma/ExchangeableFamilies.lean) |
 | Hall.lean | 1 | [Hall/AlternatingPaths](AlternatingPaths.lean) → [RichFields/Hall](../Hall.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

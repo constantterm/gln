@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [BaseProperties/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L55) at line 55
+## Statement of `latticeAction_eq_one_of_mem_delta₂`
 
-~~~lean
-theorem baseProperties_of_tateBound (p : ℕ) [Fact p.Prime] : Axg_Cut → TateBoundNoTwistedInvariants₃ p → ConstantClassBaseProperties p := by
-~~~
+In this directory, [BaseProperties.Main](Main.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearFormNorms.lean](LinearFormNorms.lean#L61) at line 61
+- $\lbrace \sigma : s . \Gamma \rbrace$
 
-~~~lean
-theorem eq_zero_of_beta_eq_zero₃ (a : M.B) (ha : s.β a = 0) : a = 0 := by
-~~~
+- $( h \sigma : \sigma \in s . S . \mathsf{De} )$
+
+The conclusion is
+
+$$
+s . \mathsf{actB} \thinspace \sigma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem latticeAction_eq_one_of_mem_delta₂
+    {σ : s.Γ}
+    (hσ : σ ∈ s.S.De) :
+    s.actB σ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlgebraicDensity"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.BaseProperties.Main"]
+    m2["DistinctResidueUnits"]
+    m3["LinearFormNorms"]
+    m4["NoPersistentClass"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BaseProperties.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseProperties.AlgebraicDensity](AlgebraicDensity.lean) · [BaseProperties.Main](Main.lean) · [BaseProperties.DistinctResidueUnits](DistinctResidueUnits.lean) · [BaseProperties.LinearFormNorms](LinearFormNorms.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) · [BaseProperties.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/BaseProperties/Main.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 2 | [BaseProperties/Main](Main.lean) → [BaseProperties/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ConstantClasses/BaseProperties/Main.lean) |
 | Nonpersistence | 1 | [BaseProperties/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Sizes](Sizes.lean), imported by [NumberFields/R
 
 [DescentStep/Sizes](Sizes.lean) → [RelativeDiscriminant/DescentStep](../DescentStep.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Sizes.lean](Sizes.lean#L131) at line 131
+## Statement of `six_le_symbolSize`
 
-~~~lean
-theorem le_pow_pow (Q M : ℕ) : M ≤ (Q + 2) ^ 2 ^ 2 ^ M :=
-~~~
+In this directory, [DescentStep.Sizes](Sizes.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+6 \le \mathsf{symbolSize} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem six_le_symbolSize
+    (d : ℕ) :
+    6 ≤ symbolSize d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Descent"]
+    m1["Sizes"]
+    m2["DescentStep"]
+    m3["Assembly"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RelativeDiscriminant.Descent](../Descent.lean) · [DescentStep.Sizes](Sizes.lean) · [RelativeDiscriminant.DescentStep](../DescentStep.lean) · [RelativeDiscriminant.Assembly](../Assembly.lean) · [RelativeDiscriminant.Main](../Main.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DescentStep.lean | 1 | [DescentStep/Sizes](Sizes.lean) → [RelativeDiscriminant/DescentStep](../DescentStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

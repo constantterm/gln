@@ -16,11 +16,44 @@ One exit from this directory is [StableSubspaces](StableSubspaces.lean), importe
 
 [WeylCharacterFormula/StableSubspaces](StableSubspaces.lean) → [ParabolicDescent/Resultant](../../TraceFormula/ParabolicDescent/Resultant.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableSubspaces.lean](StableSubspaces.lean#L907) at line 907
+## Statement of `mon_zero`
 
-~~~lean
-theorem main_det (h : DefiniteUnitaryGroup.IsHighestWeightRep l ξ) (g : GL (Fin n) ℂ) (y : Fin n → ℂ) (eg : g.val = diagonal y) :
-~~~
+In this directory, [WeylCharacterFormula.StableSubspaces](StableSubspaces.lean#L312) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{mon} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{Z} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mon_zero :
+    mon (0 : Fin n → ℤ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GelfandInvariants<br/>PrincipalSeries"]
+    m1["StableSubspaces"]
+    m2["Resultant"]
+    m3["AdjointCompatibility"]
+    m4["CasimirOperator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ComplexGLnCohomology.GelfandInvariantsPrincipalSeries](../../RealGroups/ComplexGLnCohomology/GelfandInvariantsPrincipalSeries.lean) · [WeylCharacterFormula.StableSubspaces](StableSubspaces.lean) · [ParabolicDescent.Resultant](../../TraceFormula/ParabolicDescent/Resultant.lean) · [HighestWeight.AdjointCompatibility](../../../../Reciprocity/RegularWeight/RepresentationTheory/HighestWeight/AdjointCompatibility.lean) · [HarmonicForms.CasimirOperator](../../../../Reciprocity/RegularWeight/AutomorphicForms/HarmonicForms/CasimirOperator.lean)
 
 ## Files here
 
@@ -47,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [WeylCharacterFormula/StableSubspaces](StableSubspaces.lean) → [AlgebraicRepresentations/DerivativeIrreducible](../../../../ArtinConjecture/AllFieldsProofs/RepresentationTheory/AlgebraicRepresentations/DerivativeIrreducible.lean) |
 | Reciprocity | 2 | [WeylCharacterFormula/StableSubspaces](StableSubspaces.lean) → [HighestWeight/AdjointCompatibility](../../../../Reciprocity/RegularWeight/RepresentationTheory/HighestWeight/AdjointCompatibility.lean) |
 | TraceFormula | 1 | [WeylCharacterFormula/StableSubspaces](StableSubspaces.lean) → [ParabolicDescent/Resultant](../../TraceFormula/ParabolicDescent/Resultant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ThetaFunctionSmooth](ThetaFunctionSmooth.lean),
 
 [Bicone/ThetaFunctionSmooth](ThetaFunctionSmooth.lean) → [Statements/Main](../Statements/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ThetaFunctionSmooth.lean](ThetaFunctionSmooth.lean#L480) at line 480
+## Statement of `card_siegelIndex_eq`
 
-~~~lean
-theorem thetaFunctionSmooth_holds : ThetaFunctionSmooth := by
-~~~
+In this directory, [Bicone.Image](Image.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Closedness.lean](Closedness.lean#L520) at line 520
+- $( g : \mathbb{N} )$
 
-~~~lean
-public theorem thetaBiconeClosedOffOf_holds : ThetaBiconeClosedOffOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( \mathsf{SiegelIndex} \thinspace g ) = g \cdot ( g + 1 ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_siegelIndex_eq
+    (g : ℕ) :
+    Fintype.card (SiegelIndex g) = g * (g + 1) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Image"]
+    m2["Main"]
+    m3["ThetaFunctionSmooth"]
+    m4["JacobiReduction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Bicone.Statement](Statement.lean) · [Bicone.Image](Image.lean) · [Statements.Main](../Statements/Main.lean) · [Bicone.ThetaFunctionSmooth](ThetaFunctionSmooth.lean) · [ThetaHeightExplicit.JacobiReduction](../../../../../ZilberPink/Siegel/ThetaHeightExplicit/JacobiReduction.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FaltingsThetaComparison | 2 | [Bicone/Statement](Statement.lean) → [Presentations/Conjugate](../../FaltingsThetaComparison/Presentations/Conjugate.lean) |
 | ThetaBicone | 2 | [Bicone/ThetaFunctionSmooth](ThetaFunctionSmooth.lean) → [Bicone/ParametrisationContinuous](../../ThetaBicone/Bicone/ParametrisationContinuous.lean) |
 | Torus | 2 | [Bicone/ThetaFunctionSmooth](ThetaFunctionSmooth.lean) → [Torus/ThetaPresentations](../../Torus/ThetaPresentations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

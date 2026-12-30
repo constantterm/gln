@@ -16,17 +16,52 @@ One exit from this directory is [FixedVectors](FixedVectors.lean), imported by [
 
 [ParahoricVectors/FixedVectors](FixedVectors.lean) → [ParahoricLevel/GoodLevel](../../HeckeAlgebras/ParahoricLevel/GoodLevel.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectors.lean](FixedVectors.lean#L124) at line 124
+## Statement of `prime_under`
 
-~~~lean
-theorem par_open {L : Fld} [NumberField L] {n : ℕ} (v : Pl L) (β : SymplecticTransfer.Blocks n) :
-~~~
+In this directory, [ParahoricVectors.UnipotentInertia](UnipotentInertia.lean#L200) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaleRyser.lean](GaleRyser.lean#L72) at line 72
+- $\lbrace P : \mathsf{Ideal} \thinspace \mathsf{Zb} \rbrace$
 
-~~~lean
-theorem ineq_iff {r : ℕ} (l : Fin r → ℕ) (lam : Multiset ℕ) (hs : ∑ j, l j = lam.sum) :
-~~~
+- $( \mathsf{hP} : P . \mathsf{IsMaximal} )$
+
+The conclusion is
+
+$$
+\exists l : \mathbb{N} , l . \mathsf{Prime} \land ( l : \mathsf{Zb} ) \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem prime_under
+    {P : Ideal Zb}
+    (hP : P.IsMaximal) :
+    ∃ l : ℕ, l.Prime ∧ (l : Zb) ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FixedVectors"]
+    m1["UnipotentInertia"]
+    m2["NilpotentExpLog"]
+    m3["Twists"]
+    m4["LevelChoice"]
+    m5["Genericity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ParahoricVectors.FixedVectors](FixedVectors.lean) · [ParahoricVectors.UnipotentInertia](UnipotentInertia.lean) · [WeilGroup.NilpotentExpLog](../../../../Functoriality/SmallRank/LocalFields/WeilGroup/NilpotentExpLog.lean) · [LocalLanglands.Twists](../../../../Functoriality/SmallRank/PadicGroups/LocalLanglands/Twists.lean) · [ParahoricVectors.LevelChoice](LevelChoice.lean) · [LocalGlobalAtP.Genericity](../../GaloisRepresentations/LocalGlobalAtP/Genericity.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 3 | [ParahoricVectors/FixedVectors](FixedVectors.lean) → [ParahoricLevel/GoodLevel](../../HeckeAlgebras/ParahoricLevel/GoodLevel.lean) |
 | GaloisRepresentations | 2 | [ParahoricVectors/GaleRyser](GaleRyser.lean) → [LocalGlobalAtP/Statements](../../GaloisRepresentations/LocalGlobalAtP/Statements.lean) |
 | Assembly | 1 | [ParahoricVectors/LevelChoice](LevelChoice.lean) → [Reciprocity/SemistableDegreeShifting](../../Assembly/Reciprocity/SemistableDegreeShifting.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

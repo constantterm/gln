@@ -16,17 +16,51 @@ One exit from this directory is [MonomialMoves/FramesAndShears](MonomialMoves/Fr
 
 [MonomialMoves/FramesAndShears](MonomialMoves/FramesAndShears.lean) → [EqualityCaseToChain/Chain](../Heights/EqualityCaseToChain/Chain.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MonomialMoves/FramesAndShears.lean](MonomialMoves/FramesAndShears.lean#L100) at line 100
+## Statement of `binomialMatrix_zero_of_ne`
 
-~~~lean
-theorem tens_map (f : S →+* S') : Aff.map f (tens t u : Aff (LtJ g δ J) C S) = tens (t.map f) (f u) := Aff.ext (by
-~~~
+In this subtree, [Nodes.BinomialMatrices](Nodes/BinomialMatrices.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonomialMoves/MatricesOfFunctions.lean](MonomialMoves/MatricesOfFunctions.lean#L140) at line 140
+- $\lbrace w : \mathbb{N} \rbrace$
 
-~~~lean
-theorem Rep.up {t : Mat c.cov.S ι ι} {θ} (r : Rep e t θ) (r' : Rep e' t θ) (G : c.cov.Good e') (f : Fam e y) {o} (q : c.S.AsymptoticMatrixCondition (upM (ι.mul c.β) e' e (blk _ e o))) :
-~~~
+- $\lbrace \alpha \thinspace \beta \rbrace$
+
+- $( e : \alpha \ne \beta )$
+
+The conclusion is
+
+$$
+\mathsf{bn} \thinspace w \thinspace ( 0 : I \to R ) \thinspace \alpha \thinspace \beta = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem binomialMatrix_zero_of_ne
+    {w : ℕ}
+    {α β}
+    (e : α ≠ β) :
+    bn w (0 : I → R) α β = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AmbientsPlaces"]
+    m1["BinomialMatrices"]
+    m2["MapsOfJetRows"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Levels.AmbientsPlaces](../../JetModuleSystems/Levels/AmbientsPlaces.lean) · [Nodes.BinomialMatrices](Nodes/BinomialMatrices.lean) · [Nodes.MapsOfJetRows](Nodes/MapsOfJetRows.lean) · [StablePoints.Main](../Families/StablePoints/Main.lean)
 
 ## Subdirectories
 
@@ -58,5 +92,3 @@ theorem Rep.up {t : Mat c.cov.S ι ι} {θ} (r : Rep e t θ) (r' : Rep e' t θ) 
 | Families | 10 | [Nodes/Main](Nodes/Main.lean) → [StablePoints/HigherJets](../Families/StablePoints/HigherJets.lean) |
 | Algebra | 4 | [MonomialMoves/CentralMaps](MonomialMoves/CentralMaps.lean) → [AdditionLaw/Main](../Algebra/AdditionLaw/Main.lean) |
 | FormalGeometry | 3 | [MonomialMoves/FramesAndShears](MonomialMoves/FramesAndShears.lean) → [NodeJets/ScalingComplement](../FormalGeometry/NodeJets/ScalingComplement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

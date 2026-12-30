@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Cocycle/Main](Main.lean) → [SenOperatorBound/Bound](../Bound.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `wordMatrixIntegralCocycle_holds_atEveryPrime`
 
-~~~lean
-theorem wordMatrixIntegralCocycle_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : WordMatrixIntegralCocycleAtEveryPrime p := by
-~~~
+In this directory, [Cocycle.Main](Main.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TiltComparison.lean](TiltComparison.lean#L32) at line 32
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem wordDerivativeNormBound_holds₂_atEveryPrime (p : ℕ) [Fact p.Prime] : WordDerivativeNormBoundAtEveryPrime p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `WordMatrixIntegralCocycleAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wordMatrixIntegralCocycle_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    WordMatrixIntegralCocycleAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.SenOperatorBound.Cocycle.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.SenOperatorBound.Cocycle.Main"]
+    m2["Defs"]
+    m3["Bound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Cocycle.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorBound/Cocycle/Main.lean) · [Cocycle.Main](Main.lean) · [SenOperatorBound.Defs](../Defs.lean) · [SenOperatorBound.Bound](../Bound.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bound.lean | 2 | [Cocycle/Main](Main.lean) → [SenOperatorBound/Bound](../Bound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

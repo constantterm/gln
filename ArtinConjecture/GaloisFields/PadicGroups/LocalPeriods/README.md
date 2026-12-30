@@ -16,17 +16,45 @@ One exit from this directory is [InvarianceByReplacement](InvarianceByReplacemen
 
 [LocalPeriods/InvarianceByReplacement](InvarianceByReplacement.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvarianceByReplacement.lean](InvarianceByReplacement.lean#L15) at line 15
+## Statement of `val_baseChangeGL`
 
-~~~lean
-theorem period_invariance_of_inertWhittakerModelsAgree (hP2 : Per2Y) (hG : ArtinGalois.AutomorphicHeckeAnalysis.PeriodInvariancePremises.GlobalPeriodNonvanishing) (hR : ArtinGalois.AutomorphicHeckeAnaly…
-~~~
+In this directory, [LocalPeriods.TorusSumTerms](TorusSumTerms.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SphericalLine.lean](SphericalLine.lean#L7) at line 7
+- $( h : Q . y . G \thinspace m )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodKirillovAdditivity.sphLine2_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertPeriodKirillovAdditivity.SphLine2 := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{upG} \thinspace Q \thinspace h ) . \mathsf{val} = Q . \mathsf{up} \thinspace h . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_baseChangeGL
+    (h : Q.y.G m) :
+    (upG Q h).val = Q.up h.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CasselmanShalikaValue"]
+    m1["TorusSumTerms"]
+    m2["AsaiPeriodSum"]
+    m3["TorusSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[KirillovPairing.CasselmanShalikaValue](../KirillovPairing/CasselmanShalikaValue.lean) · [LocalPeriods.TorusSumTerms](TorusSumTerms.lean) · [UnramifiedComputations.AsaiPeriodSum](../../Statements/UnramifiedComputations/AsaiPeriodSum.lean) · [LocalPeriods.TorusSum](TorusSum.lean)
 
 ## Files here
 
@@ -66,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 4 | [LocalPeriods/InvarianceByReplacement](InvarianceByReplacement.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
 | AutomorphicForms | 1 | [LocalPeriods/Invariance](Invariance.lean) → [Distinction/MatchingForm](../../AutomorphicForms/Distinction/MatchingForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [BaseChangePeriods/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `char_eq_p`
 
-~~~lean
-theorem n_K_l6_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_l6 := by
-~~~
+In this directory, [BaseChangePeriods.PrimeUnderTamePlace](PrimeUnderTamePlace.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedCoefficients.lean](FixedCoefficients.lean#L60) at line 60
+- $\lbrace v : \mathsf{QPlace} \rbrace$
 
-~~~lean
-theorem period_baseChange (hB : FamilyBaseChangeExistsUnique) (fin : FIn) (hg : BelongsToGroundField Δ A) (hs : ArtinGalois.Fam.Seed A c φ0)
-~~~
+The conclusion is
+
+$$
+( B . p : \mathsf{DworkFamily} . \mathsf{St} . \mathsf{Zb} ) \in v . \mathsf{ideal} \leftrightarrow v . \mathsf{char} = B . p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem char_eq_p
+    {v : QPlace} :
+    (B.p : DworkFamily.St.Zb) ∈ v.ideal ↔ v.char = B.p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PlacesBelow"]
+    m1["PrimeUnderTamePlace"]
+    m2["HeckePolynomial"]
+    m3["Conclusion"]
+    m4["HeckeCombination"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormBaseChange.PlacesBelow](../FormBaseChange/PlacesBelow.lean) · [BaseChangePeriods.PrimeUnderTamePlace](PrimeUnderTamePlace.lean) · [InertPlaces.HeckePolynomial](../InertPlaces/HeckePolynomial.lean) · [DihedralFamily.Conclusion](../DihedralFamily/Conclusion.lean) · [BaseChangePeriods.HeckeCombination](HeckeCombination.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [BaseChangePeriods/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

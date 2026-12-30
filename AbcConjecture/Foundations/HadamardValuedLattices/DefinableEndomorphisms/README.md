@@ -16,17 +16,47 @@ One exit from this directory is [CellIdempotents](CellIdempotents.lean), importe
 
 [DefinableEndomorphisms/CellIdempotents](CellIdempotents.lean) → [HadamardValuedLattices/FiniteLengthEndomorphisms](../FiniteLengthEndomorphisms.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CellIdempotents.lean](CellIdempotents.lean#L76) at line 76
+## Statement of `mapEnd_top_eq_bot`
 
-~~~lean
-theorem keepsSub_iff_idem (S : M.Sub Unit) : C.KeepsSub S ↔ ∀ E, MeasurableSet E → Sub.mapEnd (e E) S ≤ S :=
-~~~
+In this directory, [DefinableEndomorphisms.Rank](Rank.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Powers.lean](Powers.lean#L77) at line 77
+- $\lbrace f : M . \mathsf{defEnd} \rbrace$
 
-~~~lean
-theorem keepsSub_word {x x' : M.F} (h : Fil.Opp x x') {𝒰 : Set (M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, Fil.KeepsSub x x' U)
-~~~
+The conclusion is
+
+$$
+( \top : M . \mathsf{Sub} \thinspace \mathsf{Unit} ) . \mathsf{mapEnd} \thinspace f = \bot \leftrightarrow f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mapEnd_top_eq_bot
+    {f : M.defEnd} :
+    (⊤ : M.Sub Unit).mapEnd f = ⊥ ↔ f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RelativeLengthBasic"]
+    m1["Rank"]
+    m2["CellIdempotents"]
+    m3["Powers"]
+    m4["Subquotient"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[DefinableSubmodules.RelativeLengthBasic](../../Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [DefinableEndomorphisms.Rank](Rank.lean) · [DefinableEndomorphisms.CellIdempotents](CellIdempotents.lean) · [DefinableEndomorphisms.Powers](Powers.lean) · [LengthDimension.Subquotient](../../WittJets/LengthDimension/Subquotient.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FiniteLengthEndomorphisms.lean | 2 | [DefinableEndomorphisms/CellIdempotents](CellIdempotents.lean) → [HadamardValuedLattices/FiniteLengthEndomorphisms](../FiniteLengthEndomorphisms.lean) |
 | WittJets | 1 | [DefinableEndomorphisms/Rank](Rank.lean) → [LengthDimension/Subquotient](../../WittJets/LengthDimension/Subquotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

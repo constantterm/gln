@@ -16,17 +16,52 @@ One exit from this directory is [FibreDegree](FibreDegree.lean), imported by [De
 
 [BlowUp/FibreDegree](FibreDegree.lean) → [HyperplaneSection/ImageDimension](../../../ArthurParameters/Degeneration/HyperplaneSection/ImageDimension.lean) → … 4 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreDegree.lean](FibreDegree.lean#L70) at line 70
+## Statement of `le_pt`
 
-~~~lean
-theorem total_pull {p : ℕ} [CharP k p] [Fact p.Prime] [C.Smooth] [D.Smooth] [X.Integral] [Y.Integral] (f : D.Hom C) [f.Linear] {e : ℕ}
-~~~
+In this directory, [BlowUp.Defs](Defs.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveBundle.lean](ProjectiveBundle.lean#L81) at line 81
+- $( h : \pi . \mathsf{Exceptional} \thinspace z \thinspace f )$
 
-~~~lean
-theorem below_le_of_conical {p : ℕ} [CharP k p] [hp : Fact p.Prime] [IsAlgClosed k] [X.Integral] [Y.Integral] [D.Smooth] (fl : q.FlatOn .univ)
-~~~
+- $\lbrace w : W . \mathsf{Point} \rbrace$
+
+The conclusion is
+
+$$
+z \le \pi . \mathsf{pt} \thinspace w \leftrightarrow f . \mathsf{val} \in w . \mathsf{ideal}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_pt
+    (h : π.Exceptional z f)
+    {w : W.Point} :
+    z ≤ π.pt w ↔ f.val ∈ w.ideal
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatMaps"]
+    m1["Defs"]
+    m2["JacobianCriterion"]
+    m3["ProjectiveBundle"]
+    m4["UniversalProperty"]
+    m5["Transversal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Dimension.FlatMaps](../../Variety/Dimension/FlatMaps.lean) · [BlowUp.Defs](Defs.lean) · [Charts.JacobianCriterion](../../Variety/Smooth/Charts/JacobianCriterion.lean) · [BlowUp.ProjectiveBundle](ProjectiveBundle.lean) · [Rees.UniversalProperty](Rees/UniversalProperty.lean) · [HodgeSign.Transversal](../../HodgeSign/Transversal.lean)
 
 ## Subdirectories
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeSign | 4 | [BlowUp/Defs](Defs.lean) → [HodgeSign/Transversal](../../HodgeSign/Transversal.lean) |
 | ArthurParameters | 1 | [BlowUp/FibreDegree](FibreDegree.lean) → [HyperplaneSection/ImageDimension](../../../ArthurParameters/Degeneration/HyperplaneSection/ImageDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

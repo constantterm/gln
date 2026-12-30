@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [BellInequality/G
 
 [Comparison/Main](Main.lean) → [GradedSheaves/MeanValue](../GradedSheaves/MeanValue.lean) → … 2 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `origin_open`
 
-~~~lean
-theorem IsGr.exists_compares {gr B₀ B B' F₀ F F' γ g x v e l₀ l} (h : D.IsGr Λ₀ Λ gr) (flat₀ : W₀.IsFlat 𝒰 B₀) (flat : W.IsFlat 𝒰 B) (G₀ : Λ₀.Gives F₀)
-~~~
+In this directory, [Comparison.RoundedCentres](RoundedCentres.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RoundedCentres.lean](RoundedCentres.lean#L122) at line 122
+- $\lbrace B : \mathsf{Set} \thinspace \mathsf{Chern} \rbrace$
 
-~~~lean
-theorem Stages.CommonGrading.Strict.compares {D : CommonGrading V W₀ W} (s : D.Strict) {τ : PolesAndGrids c V.sites} (mem : ∀ (f : Form U) v, f.kappa x v ∈ N) {f₀ f gr}
-~~~
+- $( o : \mathsf{IsOpen} \thinspace B )$
+
+- $( m : 0 \in B )$
+
+The conclusion is
+
+$$
+\mathsf{origin} \thinspace K \thinspace B = \top \land ( \mathsf{origin} \thinspace K ) . \mathsf{law} \thinspace ( \mathsf{frontier} \thinspace B ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem origin_open
+    {B : Set Chern}
+    (o : IsOpen B)
+    (m : 0 ∈ B) :
+    origin K B = ⊤ ∧ (origin K).law (frontier B) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Limit"]
+    m1["Comparison.<br/>RoundedCentres"]
+    m2["StrictGradings"]
+    m3["Sections.RoundedCentres"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Comparison.Limit](Limit.lean) · [Comparison.RoundedCentres](RoundedCentres.lean) · [Comparison.StrictGradings](StrictGradings.lean) · [Sections.RoundedCentres](../../FlatSheaf/Sections/RoundedCentres.lean) · [Comparison.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedSheaves | 4 | [Comparison/Main](Main.lean) → [Grading/Main](../GradedSheaves/Grading/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [FunctionalEquation](FunctionalEquation.lean), i
 
 [PeelingInduction/FunctionalEquation](FunctionalEquation.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L53) at line 53
+## Statement of `differentiable_multisetFunction`
 
-~~~lean
-theorem main : ArchimedeanWhittakerIntegrals.ModulusCharacterKernelRules → ArchimedeanWhittakerIntegrals.UnitsIntegralIsHaar → ArchimedeanWhittakerIntegrals.ModerateGrowthTranslateBound → ArchimedeanWhi…
-~~~
+In this directory, [PeelingInduction.ShiftRelation](ShiftRelation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacter.lean](InfinitesimalCharacter.lean#L15) at line 15
+- $( p : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : FunctionalCoefficientsSmooth → CapelliOperatorOnVectors → DominatedFunctionalCoefficients := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Differentiable} \thinspace \mathbb{C} \thinspace ( \mathsf{pq} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem differentiable_multisetFunction
+    (p : Multiset ℂ) :
+    Differentiable ℂ (pq p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowVectorFields"]
+    m1["ShiftRelation"]
+    m2["ReciprocalGamma"]
+    m3["EntireQuotient"]
+    m4["FirstRow"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeelingInduction.RowVectorFields](RowVectorFields.lean) · [PeelingInduction.ShiftRelation](ShiftRelation.lean) · [MellinTransform.ReciprocalGamma](../MellinTransform/ReciprocalGamma.lean) · [GodementJacquet.EntireQuotient](../../../ArchimedeanParameters/GodementJacquet/EntireQuotient.lean) · [PeelingInduction.FirstRow](FirstRow.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MellinTransform | 2 | [PeelingInduction/RankOneEigenvalues](RankOneEigenvalues.lean) → [MellinTransform/LeibnizRule](../MellinTransform/LeibnizRule.lean) |
 | CapelliOperator | 1 | [PeelingInduction/RankOne](RankOne.lean) → [CapelliOperator/CharacterDerivative](../CapelliOperator/CharacterDerivative.lean) |
 | HarmonicAnalysis | 1 | [PeelingInduction/WeightedDomination](WeightedDomination.lean) → [MatrixFourierTransform/FourierKernel](../../HarmonicAnalysis/MatrixFourierTransform/FourierKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

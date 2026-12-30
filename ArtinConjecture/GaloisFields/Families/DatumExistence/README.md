@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DatumExistence/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.Fam.f0_join_holds : ArtinGalois.Fam.F0_join := by
-~~~
+In this directory, [DatumExistence.RootsOfUnity](RootsOfUnity.lean#L7) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RootsOfUnity.lean](RootsOfUnity.lean#L220) at line 220
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.muInf_holds : ArtinGalois.Fam.MuInf := by
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal
+    {k : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AxisStatement"]
+    m1["RootsOfUnity"]
+    m2["Main"]
+    m3["FieldInclusions"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DatumExistence.AxisStatement](AxisStatement.lean) · [DatumExistence.RootsOfUnity](RootsOfUnity.lean) · [DatumExistence.Main](Main.lean) · [DatumPrimes.FieldInclusions](../DatumPrimes/FieldInclusions.lean)
 
 ## Files here
 
@@ -72,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [DatumExistence/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) |
 | Statements | 2 | [DatumExistence/AxisStatement](AxisStatement.lean) → [FamilyAssembly/BaseComposition](../../Statements/FamilyAssembly/BaseComposition.lean) |
 | DatumExtension | 1 | [DatumExistence/GroundField](GroundField.lean) → [DatumExtension/IntegerRingMap](../DatumExtension/IntegerRingMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

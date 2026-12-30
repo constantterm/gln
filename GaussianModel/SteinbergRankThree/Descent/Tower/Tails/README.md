@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Construction/Jet
 
 [Tails/Main](Main.lean) → [JetTails/Main](../Construction/JetTails/Main.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `const_large`
 
-~~~lean
-theorem _root_.RankTwoForms.Origin₃.eventually_hasTails {δ : ℝ} (d : 0 < δ) :
-~~~
+In this directory, [Tails.GenericPointTails](GenericPointTails.lean#L121) gives the following theorem. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L60) at line 60
+The conclusion is
 
-~~~lean
-theorem eventually_rigid (z : T.Serves Z) (g : (K.scaled u).Over fun n => sys (N n) (A n)) (h : (K.scaled u).Over fun n => sys (N n) (E n))
-~~~
+$$
+1 \le \varepsilon \cdot \mathsf{phaseConst} \thinspace \varepsilon \thinspace M \land 64 \le \mathsf{phaseConst} \thinspace \varepsilon \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_large :
+    1 ≤ ε * phaseConst ε M ∧ 64 ≤ phaseConst ε M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Transport"]
+    m1["GenericPointTails"]
+    m2["RigidSum"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tails.Transport](Transport.lean) · [Tails.GenericPointTails](GenericPointTails.lean) · [Tails.RigidSum](../../../../RankTwo/Multipliers/Tails/RigidSum.lean) · [Tails.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Construction | 1 | [Tails/Main](Main.lean) → [JetTails/Main](../Construction/JetTails/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

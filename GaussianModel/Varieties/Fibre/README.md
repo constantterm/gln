@@ -16,17 +16,47 @@ One exit from this directory is [TraceFormula](TraceFormula.lean), imported by [
 
 [Fibre/TraceFormula](TraceFormula.lean) → [PointCounts/Main](../PointCounts/Main.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TraceFormula.lean](TraceFormula.lean#L23) at line 23
+## Statement of `change_unit`
 
-~~~lean
-theorem trace_formula (X : Factor) {m : ℕ} (pos : 0 < m) (c : Equiv.Perm (Fin m) → ℝ) {b : (PrimePlace L × Z) × ℕ → ℝ}
-~~~
+In this directory, [Fibre.ReductionModPrime](ReductionModPrime.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( u )$
 
-~~~lean
-theorem perms_eq_zero (X : Factor) (i : ℕ) {m : ℕ} (c : Equiv.Perm (Fin m) → ℝ) (h : perms (scaled germs) (Λ.mult (Λ.ω (S := X.blocks) (base X).var germs () ^ i)) c = 0) :
-~~~
+The conclusion is
+
+$$
+( e . \mathsf{change} \thinspace e^{\prime} ) . \mathsf{deg} \thinspace ( e . \mathsf{unit} \thinspace u ) = e^{\prime} . \mathsf{unit} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem change_unit
+    (u) :
+    (e.change e').deg (e.unit u) = e'.unit u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets.Defs"]
+    m1["ReductionModPrime"]
+    m2["Fibre.Defs"]
+    m3["Transversality"]
+    m4["GradedRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Jets.Defs](../Jets/Defs.lean) · [Fibre.ReductionModPrime](ReductionModPrime.lean) · [Fibre.Defs](Defs.lean) · [FrobeniusGraph.Transversality](FrobeniusGraph/Transversality.lean) · [Contraction.GradedRepresentation](../Contraction/GradedRepresentation.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WeilCohomology | 2 | [Fibre/Main](Main.lean) → [WeilCohomology/Main](../WeilCohomology/Main.lean) |
 | PointCounts | 1 | [Fibre/TraceFormula](TraceFormula.lean) → [PointCounts/Main](../PointCounts/Main.lean) |
 | Transfer | 1 | [Fibre/ReductionModPrime](ReductionModPrime.lean) → [Transfer/SolutionKernel](../Transfer/SolutionKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [SliceSquareIntegrability/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `blockSwapIndex_blockSwapIndex`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Sv.j2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Sv.J2 := ArtinGaloisProofs.SliceL2Bound.j2_of_l1 ArtinGaloisProofs.SliceL2Bound.adelicWeightL1Bound_holds
-~~~
+In this directory, [SliceSquareIntegrability.NonvanishingPoint](NonvanishingPoint.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingPoint.lean](NonvanishingPoint.lean#L89) at line 89
+- $\lbrace n \thinspace r \thinspace i : \mathbb{N} \rbrace$
 
-~~~lean
-theorem sliceIntegrandPoint_mem_symmetricSpace (g : GlobalChoices k) (hc : ∀ x, g.c (g.c x) = x) {N r : ℕ} (h2 : 2 * r ≤ N) (a : RamanujanSelberg.G k r)
-~~~
+- $( h : 2 \cdot r \le n )$
+
+- $( \mathsf{hi} : i \lt n )$
+
+The conclusion is
+
+$$
+\mathsf{sg} \thinspace n \thinspace r \thinspace ( \mathsf{sg} \thinspace n \thinspace r \thinspace i ) = i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blockSwapIndex_blockSwapIndex
+    {n r i : ℕ}
+    (h : 2 * r ≤ n)
+    (hi : i < n) :
+    sg n r (sg n r i) = i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteComponents"]
+    m1["NonvanishingPoint"]
+    m2["WeightTranslation"]
+    m3["ArchimedeanNeighbourhood"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SliceSquareIntegrability.FiniteComponents](FiniteComponents.lean) · [SliceSquareIntegrability.NonvanishingPoint](NonvanishingPoint.lean) · [SliceSquareIntegrability.WeightTranslation](WeightTranslation.lean) · [IntegrandMajorant.ArchimedeanNeighbourhood](../../Adeles/IntegrandMajorant/ArchimedeanNeighbourhood.lean)
 
 ## Files here
 
@@ -71,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Adeles | 1 | [SliceSquareIntegrability/NonvanishingPoint](NonvanishingPoint.lean) → [IntegrandMajorant/ArchimedeanNeighbourhood](../../Adeles/IntegrandMajorant/ArchimedeanNeighbourhood.lean) |
 | SolubleLayers | 1 | [SliceSquareIntegrability/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

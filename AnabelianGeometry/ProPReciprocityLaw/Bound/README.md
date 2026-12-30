@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AnabelianGeometr
 
 [Bound/Main](Main.lean) → [ProPReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `natDegree_specialize_le`
 
-~~~lean
-theorem periodBound : PeriodBound :=
-~~~
+In this subtree, [Approximate.Liouville](Approximate/Liouville.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Approximate/Main.lean](Approximate/Main.lean#L66) at line 66
+- $( \mathsf{hP} : \mathsf{SizeLE} \thinspace a \thinspace P )$
 
-~~~lean
-theorem existsApproximation : ExistsApproximation := by
-~~~
+The conclusion is
+
+$$
+( \mathsf{specialize} \thinspace t \thinspace P ) . \mathsf{natDegree} \le a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_specialize_le
+    (hP : SizeLE a P) :
+    (specialize t P).natDegree ≤ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Newton"]
+    m1["Liouville"]
+    m2["Size"]
+    m3["Gelfond"]
+    m4["Point"]
+    m5["SimpleRoots"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Approximate.Newton](Approximate/Newton.lean) · [Approximate.Liouville](Approximate/Liouville.lean) · [Approximate.Size](Approximate/Size.lean) · [Approximate.Gelfond](Approximate/Gelfond.lean) · [Nearby.Point](Nearby/Point.lean) · [Taylor.SimpleRoots](../Index/Taylor/SimpleRoots.lean)
 
 ## Subdirectories
 
@@ -74,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenforms | 2 | [Approximate/Main](Approximate/Main.lean) → [AbelianSummands/BigMembersNotNodal](../Eigenforms/AbelianSummands/BigMembersNotNodal.lean) |
 | PrimeTwo | 2 | [Approximate/Main](Approximate/Main.lean) → [PeriodBound/SmallDiscFromDyadicFamilies](../PrimeTwo/PeriodBound/SmallDiscFromDyadicFamilies.lean) |
 | Assembly.lean | 1 | [Approximate/Main](Approximate/Main.lean) → [ProPReciprocityLaw/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

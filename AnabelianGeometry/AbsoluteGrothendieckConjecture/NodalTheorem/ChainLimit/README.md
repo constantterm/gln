@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ChainLimit/Main](Main.lean) → [NodalTheorem/Theorems](../Theorems.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `flagGroup_le_vertexGroup_of_level`
 
-~~~lean
-theorem lm_lim (p : ℕ) [Fact p.Prime] (hC : ProfiniteSurfaceGroupLocal.TowerChainUnion p) : Lim_Cut p := by
-~~~
+In this directory, [ChainLimit.LimitGroups](LimitGroups.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerTransport.lean](TowerTransport.lean#L94) at line 94
+- $\lbrace L : \mathsf{Lev} \thinspace \pi \thinspace S \rbrace$
 
-~~~lean
-theorem lm_cor_iso [CompactSpace G] [T2Space G'] (hc : Continuous κ) (hb : Function.Bijective κ)
-~~~
+- $( h : L . \mathsf{IsGroupData} \thinspace x )$
+
+- $( b : \mathsf{GraphFlag} \thinspace k \thinspace n )$
+
+The conclusion is
+
+$$
+L . J \thinspace b \le L . D \thinspace ( S . \mathsf{vx} \thinspace b )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem flagGroup_le_vertexGroup_of_level
+    {L : Lev π S}
+    (h : L.IsGroupData x)
+    (b : GraphFlag k n) :
+    L.J b ≤ L.D (S.vx b)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecreasingChains"]
+    m1["LimitGroups"]
+    m2["LimitGraphOfGroups"]
+    m3["LimitFields"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ChainLimit.DecreasingChains](DecreasingChains.lean) · [ChainLimit.LimitGroups](LimitGroups.lean) · [ChainLimit.LimitGraphOfGroups](LimitGraphOfGroups.lean) · [ChainLimit.LimitFields](LimitFields.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelChain | 1 | [ChainLimit/TowerTransport](TowerTransport.lean) → [LevelChain/LevelFields](../LevelChain/LevelFields.lean) |
 | Theorems.lean | 1 | [ChainLimit/Main](Main.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
 | VertexCurve | 1 | [ChainLimit/TowerTransport](TowerTransport.lean) → [VertexCurve/KernelTransport](../VertexCurve/KernelTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [MainPart02](MainPart02.lean), imported by [Lemm
 
 [ConstantExtensionStabilizers/MainPart02](MainPart02.lean) → [SectionOne/Part34](../../LemmasTwo/SectionOne/Part34.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [MainPart02.lean](MainPart02.lean#L11) at line 11
+## Statement of `markedGroupConstantExtension_holds_atEveryPrime`
 
-~~~lean
-theorem markedGroupConstantExtension_holds_atEveryPrime : MarkedGroupConstantExtensionAtEveryPrime := by
-~~~
+In this directory, [ConstantExtensionStabilizers.MainPart02](MainPart02.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `MarkedGroupConstantExtensionAtEveryPrime`.
 
-~~~lean
-theorem type_and_stabilizers_constant_extension_atEveryPrime {p : ℕ} [Fact p.Prime] {k k' Q : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field k'] [CharZero k'] [IsAlgClosed k']
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markedGroupConstantExtension_holds_atEveryPrime :
+    MarkedGroupConstantExtensionAtEveryPrime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["MainPart02"]
+    m2["CappedLevelSteps"]
+    m3["CurveTower"]
+    m4["Part34"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantExtensionStabilizers.Main](Main.lean) · [ConstantExtensionStabilizers.MainPart02](MainPart02.lean) · [AbsoluteGenusZero.CappedLevelSteps](../CappedLevelSteps.lean) · [CurveTowers.CurveTower](../../SurfaceGroupActions/CurveTowers/CurveTower.lean) · [SectionOne.Part34](../../LemmasTwo/SectionOne/Part34.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LemmasTwo | 1 | [ConstantExtensionStabilizers/MainPart02](MainPart02.lean) → [SectionOne/Part34](../../LemmasTwo/SectionOne/Part34.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

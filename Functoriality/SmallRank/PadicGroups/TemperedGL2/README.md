@@ -16,17 +16,50 @@ One exit from this directory is [LocalField](LocalField.lean), imported by [Auto
 
 [TemperedGL2/LocalField](LocalField.lean) → [FieldTransport/Completions](../../AutomorphicForms/FieldTransport/Completions.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalField.lean](LocalField.lean#L99) at line 99
+## Statement of `rightRegular_apply₃`
 
-~~~lean
-theorem locF : LocF := fun K _ _ v => ⟨fun _ _ _ h => Loc.reps_card h, fun ϖ => ⟨Loc.unif_iff ϖ, Loc.unif_iff' ϖ⟩,
-~~~
+In this directory, [TemperedGL2.AtkinOperatorPrincipalSeries](AtkinOperatorPrincipalSeries.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InvariantForm.lean](InvariantForm.lean#L54) at line 54
+- $( h : \mathsf{G2} \thinspace k )$
 
-~~~lean
-theorem rep_form {ρ : Representation ℂ H Y} (ha : SymplecticTransfer.Admis ρ) {J : Subgroup H} (hJo : IsOpen (J : Set H))
-~~~
+- $( f : \mathsf{G2} \thinspace k \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+( \mathsf{Rt} \thinspace k ) . \pi \thinspace h \thinspace f = \mathsf{rt} \thinspace h \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightRegular_apply₃
+    (h : G2 k)
+    (f : G2 k → ℂ) :
+    (Rt k).π h f = rt h f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AtkinOperator<br/>PrincipalSeries"]
+    m2["ContractingOperator"]
+    m3["LocalVector"]
+    m4["Unramified<br/>PrincipalSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RamanujanSelbergGL2.Defs](../../AutomorphicForms/RamanujanSelbergGL2/Defs.lean) · [TemperedGL2.AtkinOperatorPrincipalSeries](AtkinOperatorPrincipalSeries.lean) · [JacquetExponents.ContractingOperator](../JacquetExponents/ContractingOperator.lean) · [RamanujanSelbergGL2.LocalVector](../../AutomorphicForms/RamanujanSelbergGL2/LocalVector.lean) · [HilbertModularForms.UnramifiedPrincipalSeries](../../GaloisRepresentations/HilbertModularForms/UnramifiedPrincipalSeries.lean)
 
 ## Files here
 
@@ -65,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 4 | [TemperedGL2/LocalField](LocalField.lean) → [Conductor/NewVectorStatements](../../EllipticCurves/Conductor/NewVectorStatements.lean) |
 | JacquetExponents | 2 | [TemperedGL2/AtkinOperatorPrincipalSeries](AtkinOperatorPrincipalSeries.lean) → [JacquetExponents/ContractingOperator](../JacquetExponents/ContractingOperator.lean) |
 | ArtinConjecture | 1 | [TemperedGL2/LocalField](LocalField.lean) → [CoefficientLattice/WeightSum](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/CoefficientLattice/WeightSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

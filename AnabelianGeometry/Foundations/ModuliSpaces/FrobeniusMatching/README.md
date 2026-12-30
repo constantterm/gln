@@ -16,17 +16,44 @@ One exit from this directory is [LevelKernel](LevelKernel.lean), imported by [Fu
 
 [FrobeniusMatching/LevelKernel](LevelKernel.lean) → [DrinfeldLemma/ConjugatePoints](../../FundamentalGroups/DrinfeldLemma/ConjugatePoints.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelKernel.lean](LevelKernel.lean#L163) at line 163
+## Statement of `levelQuotientKernelLe_holds`
 
-~~~lean
-theorem levelQuotientKernelLe_holds : LevelQuotientKernelLe := by
-~~~
+In this directory, [FrobeniusMatching.LevelKernel](LevelKernel.lean#L163) gives the following theorem. Section variables and instances remain in scope.
 
-From [PlaceAbove.lean](PlaceAbove.lean#L10) at line 10
+Here $\mathbf{N1}$ denotes `LevelQuotientKernelLe`.
 
-~~~lean
-def Up {k k' : Type} [Field k] [Field k'] {n : ℕ} (X : Cu k n) (X' : Cu k' n) (θ : X.L →+* X'.L)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelQuotientKernelLe_holds :
+    LevelQuotientKernelLe
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AddedMarkedPlaces"]
+    m1["LevelKernel"]
+    m2["ConjugatePoints"]
+    m3["TensorProductLift"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusMatching.AddedMarkedPlaces](AddedMarkedPlaces.lean) · [FrobeniusMatching.LevelKernel](LevelKernel.lean) · [DrinfeldLemma.ConjugatePoints](../../FundamentalGroups/DrinfeldLemma/ConjugatePoints.lean) · [DrinfeldLemma.TensorProductLift](../../FundamentalGroups/DrinfeldLemma/TensorProductLift.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AdditionalMarkings | 1 | [FrobeniusMatching/PlaceAbove](PlaceAbove.lean) → [AdditionalMarkings/Part01](../AdditionalMarkings/Part01.lean) |
 | FundamentalGroups | 1 | [FrobeniusMatching/LevelKernel](LevelKernel.lean) → [DrinfeldLemma/ConjugatePoints](../../FundamentalGroups/DrinfeldLemma/ConjugatePoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

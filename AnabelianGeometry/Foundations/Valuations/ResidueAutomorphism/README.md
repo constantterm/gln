@@ -16,17 +16,51 @@ One exit from this directory is [Basic](Basic.lean), imported by [FundamentalGro
 
 [ResidueAutomorphism/Basic](Basic.lean) → [TowerSpecialization/GaloisGroup](../../FundamentalGroups/TowerSpecialization/GaloisGroup.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L38) at line 38
+## Statement of `residueActionRingHom_one`
 
-~~~lean
-theorem residueFieldAutHom_r (σ : M ≃ₐ[F] M) (b : B) :
-~~~
+In a related module on the import path, [TowerReductionGalois.ResidueActionHomomorphism](../../FundamentalGroups/TowerReductionGalois/ResidueActionHomomorphism.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( t : T )$
 
-~~~lean
-theorem residue_automorphism_main (B : ValuationSubring M) (r : B →+* T)
-~~~
+Here $\mathbf{N1}$ denotes `ResidueActionRingHom`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace B \thinspace r \thinspace \mathsf{hB} \thinspace \mathsf{hr} \thinspace \mathsf{hrs} \thinspace 1 \thinspace t = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueActionRingHom_one
+    (t : T) :
+    ResidueActionRingHom B r hB hr hrs 1 t = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueAction<br/>Homomorphism"]
+    m1["Basic"]
+    m2["GaloisGroup"]
+    m3["ResidueAction"]
+    m4["Main"]
+    m5["ResidueFieldAction"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[TowerReductionGalois.ResidueActionHomomorphism](../../FundamentalGroups/TowerReductionGalois/ResidueActionHomomorphism.lean) · [ResidueAutomorphism.Basic](Basic.lean) · [TowerSpecialization.GaloisGroup](../../FundamentalGroups/TowerSpecialization/GaloisGroup.lean) · [TowerReductionGalois.ResidueAction](../../FundamentalGroups/TowerReductionGalois/ResidueAction.lean) · [TowerReductionGalois.Main](../../FundamentalGroups/TowerReductionGalois/Main.lean) · [TowerReduction.ResidueFieldAction](../../Curves/TowerReduction/ResidueFieldAction.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 2 | [ResidueAutomorphism/Basic](Basic.lean) → [TowerSpecialization/GaloisGroup](../../FundamentalGroups/TowerSpecialization/GaloisGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

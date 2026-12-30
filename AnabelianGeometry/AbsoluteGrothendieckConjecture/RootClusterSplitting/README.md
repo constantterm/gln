@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DifferentialModu
 
 [RootClusterSplitting/Main](Main.lean) → [GrowthSpaceSplitting/Intertwining](../DifferentialModules/GrowthSpaceSplitting/Intertwining.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L351) at line 351
+## Statement of `diagOperatorTwo_apply`
 
-~~~lean
-theorem twoClusterExample_holds : twoClusterExample := twoClusterExample_of_diagonal_operators
-~~~
+In this directory, [RootClusterSplitting.DiagonalOperators](DiagonalOperators.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiagonalOperators.lean](DiagonalOperators.lean#L150) at line 150
+- $( d \thinspace x : \mathsf{Fin} \thinspace 2 \to K )$
 
-~~~lean
-theorem twoClusterExample_of_diagonal_operators : twoClusterExample := by
-~~~
+- $( i : \mathsf{Fin} \thinspace 2 )$
+
+Here $\mathbf{N1}$ denotes `diagOperatorTwo`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace d \thinspace x \thinspace i = d \thinspace i \cdot x \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem diagOperatorTwo_apply
+    (d x : Fin 2 → K)
+    (i : Fin 2) :
+    diagOperatorTwo d x i = d i * x i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Decomposition"]
+    m1["DiagonalOperators"]
+    m2["Main"]
+    m3["Intertwining"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RootClusterSplitting.Decomposition](Decomposition.lean) · [RootClusterSplitting.DiagonalOperators](DiagonalOperators.lean) · [RootClusterSplitting.Main](Main.lean) · [GrowthSpaceSplitting.Intertwining](../DifferentialModules/GrowthSpaceSplitting/Intertwining.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicPeriodAnalysis | 2 | [RootClusterSplitting/Main](Main.lean) → [Splitting/DescentDecomposition](../PadicPeriodAnalysis/Splitting/DescentDecomposition.lean) |
 | DifferentialModules | 1 | [RootClusterSplitting/Main](Main.lean) → [GrowthSpaceSplitting/Intertwining](../DifferentialModules/GrowthSpaceSplitting/Intertwining.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

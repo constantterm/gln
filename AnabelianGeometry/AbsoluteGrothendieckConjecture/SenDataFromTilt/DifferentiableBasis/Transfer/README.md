@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [SenDataFromTilt/
 
 [Transfer/Main](Main.lean) → [DifferentiableBasis/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `sharpRoot_one`
 
-~~~lean
-theorem untiltTransfer_of_three_le (hp3 : 3 ≤ p) (TD : CyclotomicTiltData p Cb) : untiltTransfer p TD := by
-~~~
+In this directory, [Transfer.IntegralMatrix](IntegralMatrix.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralMatrix.lean](IntegralMatrix.lean#L115) at line 115
+- $( \mathsf{TD} : \mathbf{N1} \thinspace p \thinspace \mathsf{Cb} )$
 
-~~~lean
-theorem exists_integral_inv_of_matrixSupNorm_sub_one_lt {I : Type} [Nonempty I] {A : I → I → ℂ_[p]} (hA : isNullColMatrix A)
-~~~
+- $( N : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `CyclotomicTiltData`.
+
+The conclusion is
+
+$$
+\mathsf{sharpRoot} \thinspace p \thinspace \mathsf{TD} \thinspace N \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sharpRoot_one
+    (TD : CyclotomicTiltData p Cb)
+    (N : ℕ) :
+    sharpRoot p TD N 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GramBasis"]
+    m1["IntegralMatrix"]
+    m2["UnitDescent"]
+    m3["MatrixAlgebra"]
+    m4["GramDeterminant"]
+    m5["InvertibleColumns"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DifferentiableBasis.GramBasis](../GramBasis.lean) · [Transfer.IntegralMatrix](IntegralMatrix.lean) · [TateDecomposition.UnitDescent](../../../TateDecomposition/UnitDescent.lean) · [BoundedMatrices.MatrixAlgebra](../../../PadicPeriodAnalysis/BoundedMatrices/MatrixAlgebra.lean) · [Transfer.GramDeterminant](GramDeterminant.lean) · [Frame.InvertibleColumns](../Frame/InvertibleColumns.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 2 | [Transfer/Continuity](Continuity.lean) → [Transfer/Continuity](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/Transfer/Continuity.lean) |
 | HodgeTateWeightsFreeProP | 1 | [Transfer/Continuity](Continuity.lean) → [SenMatrix/DerivativeFromBasis](../../../HodgeTateWeightsFreeProP/SenMatrix/DerivativeFromBasis.lean) |
 | Main.lean | 1 | [Transfer/Main](Main.lean) → [DifferentiableBasis/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

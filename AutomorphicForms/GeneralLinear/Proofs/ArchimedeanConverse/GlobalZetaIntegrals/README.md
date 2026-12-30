@@ -16,17 +16,53 @@ One exit from this directory is [CrudeBound](CrudeBound.lean), imported by [Gene
 
 [GlobalZetaIntegrals/CrudeBound](CrudeBound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CrudeBound.lean](CrudeBound.lean#L10) at line 10
+## Statement of `unipotentIntegral_mul_right_iff`
 
-~~~lean
-theorem main : RankinSelbergIntegrals.SatakeParameterPowerBound → RankinSelbergIntegrals.St_herm → SatakeParameterCrudeBound := by
-~~~
+In this directory, [GlobalZetaIntegrals.SumOverClasses](SumOverClasses.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualLevel.lean](DualLevel.lean#L11) at line 11
+- $( u : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LevelOfDualFunction := by
-~~~
+- $( g \thinspace \sigma : G \thinspace k \thinspace m )$
+
+- $( h : \mathsf{gv} \thinspace u \thinspace \sigma \in \mathsf{KO} \thinspace u \thinspace m )$
+
+The conclusion is
+
+$$
+\mathsf{NK} \thinspace u \thinspace ( g \cdot \sigma ) \leftrightarrow \mathsf{NK} \thinspace u \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unipotentIntegral_mul_right_iff
+    (u : Pl k)
+    (g σ : G k m)
+    (h : gv u σ ∈ KO u m) :
+    NK u (g * σ) ↔ NK u g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassIndicators"]
+    m1["SumOverClasses"]
+    m2["IntegrandLevel"]
+    m3["FiniteSupport"]
+    m4["DirichletPolynomial"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[GlobalZetaIntegrals.ClassIndicators](ClassIndicators.lean) · [GlobalZetaIntegrals.SumOverClasses](SumOverClasses.lean) · [GlobalZetaIntegrals.IntegrandLevel](IntegrandLevel.lean) · [GlobalZetaIntegrals.FiniteSupport](FiniteSupport.lean) · [GlobalZetaIntegrals.DirichletPolynomial](DirichletPolynomial.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelCuts | 3 | [GlobalZetaIntegrals/FiniteParts](FiniteParts.lean) → [LevelCuts/ZetaFunctionalEquation](../../LevelCuts/ZetaFunctionalEquation.lean) |
 | ConverseData | 1 | [GlobalZetaIntegrals/FiniteParts](FiniteParts.lean) → [ConverseData/DiagonalSigns](../ConverseData/DiagonalSigns.lean) |
 | GammaPoleCount | 1 | [GlobalZetaIntegrals/Integrand](Integrand.lean) → [GammaPoleCount/RankinSelbergFactorisation](../../GammaPoleCount/RankinSelbergFactorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

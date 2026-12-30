@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [VirtualCharacters/Main](Main.lean) → [VirtualSections/ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `inner_emb`
 
-~~~lean
-theorem integralityCriterion_holds : IntegralityStatement := X.int_of irreducibleCharactersOrthonormal_holds virtualCharacterConstituents_holds irreducibleCharactersComplete_holds
-~~~
+In this subtree, [ClassFunctions.BesselInequality](ClassFunctions/BesselInequality.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterDefs.lean](CharacterDefs.lean#L7) at line 7
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-def IsMatrixRepCharacter {G : Type} [Group G] (θ : G → ℂ) : Prop :=
-~~~
+- $[ \mathsf{Fintype} \thinspace G ]$
+
+- $( f \thinspace e : G \to \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{inner} \thinspace \mathbb{C} \thinspace ( \mathsf{emb} \thinspace e ) \thinspace ( \mathsf{emb} \thinspace f ) = \mathsf{ip} \thinspace f \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_emb
+    {G : Type}
+    [Fintype G]
+    (f e : G → ℂ) :
+    inner ℂ (emb e) (emb f) = ip f e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["BesselInequality"]
+    m2["SchurLemmaCoverings"]
+    m3["Completeness"]
+    m4["NormOne"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ClassFunctions.Statement](ClassFunctions/Statement.lean) · [ClassFunctions.BesselInequality](ClassFunctions/BesselInequality.lean) · [CompactGroups.SchurLemmaCoverings](CompactGroups/SchurLemmaCoverings.lean) · [ClassFunctions.Completeness](ClassFunctions/Completeness.lean) · [ClassFunctions.NormOne](ClassFunctions/NormOne.lean)
 
 ## Subdirectories
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassMaps | 1 | [ClassFunctions/Statement](ClassFunctions/Statement.lean) → [ClassMaps/Statement](../ClassMaps/Statement.lean) |
 | LegendreCurvesDensity | 1 | [VirtualCharacters/CharacterDefs](CharacterDefs.lean) → [LegendreCurvesDensity/Statement](../LegendreCurvesDensity/Statement.lean) |
 | VirtualSections | 1 | [VirtualCharacters/Main](Main.lean) → [VirtualSections/ProfiniteCharacters](../VirtualSections/ProfiniteCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

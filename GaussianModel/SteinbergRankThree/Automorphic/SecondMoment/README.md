@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [SteinbergRankThr
 
 [SecondMoment/Main](Main.lean) → [Automorphic/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `transform_eq`
 
-~~~lean
-theorem energy_le (p : 0 < δ) : ∃ C > (0 : ℝ), ∃ M : ℕ, ∀ ψ : Hecke F, ψ.Primitive → ∀ Q : ℝ, ψ.𝔪.absNorm ≤ Q → ∀ T,
-~~~
+In this directory, [SecondMoment.CriticalLineIntegral](CriticalLineIntegral.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalLineIntegral.lean](CriticalLineIntegral.lean#L131) at line 131
+- $( \xi : \mathbb{R} )$
 
-~~~lean
-theorem Series.block_scale (A : Series S) (p : ψ.Primitive) (d : ContDiff ℝ ∞ W) (c : HasCompactSupport W) (r : 0 < R) (t : ℝ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{transform} \thinspace W \thinspace \xi = \mathsf{lap} \thinspace W \thinspace ( \xi \cdot I ) / ( 2 \cdot \pi )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transform_eq
+    (ξ : ℝ) :
+    transform W ξ = lap W (ξ * I) / (2 * π)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CriticalLineIntegral"]
+    m2["StripGrowth"]
+    m3["Counting"]
+    m4["HilbertTransform"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SecondMoment.Defs](Defs.lean) · [SecondMoment.CriticalLineIntegral](CriticalLineIntegral.lean) · [Twists.StripGrowth](../../../RankTwo/Automorphic/Twists/StripGrowth.lean) · [Ideals.Counting](../../../RankTwo/Automorphic/Ideals/Counting.lean) · [SecondMoment.HilbertTransform](HilbertTransform.lean) · [Blocks.Main](../Blocks/Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinBound | 2 | [SecondMoment/DyadicMoments](DyadicMoments.lean) → [RankinBound/DivisorSwitching](../RankinBound/DivisorSwitching.lean) |
 | LargeValues | 1 | [SecondMoment/CriticalLineIntegral](CriticalLineIntegral.lean) → [LargeValues/PositiveDirichletSeries](../LargeValues/PositiveDirichletSeries.lean) |
 | Main.lean | 1 | [SecondMoment/Main](Main.lean) → [Automorphic/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

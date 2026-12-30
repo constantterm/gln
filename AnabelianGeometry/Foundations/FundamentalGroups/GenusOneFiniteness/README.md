@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [Curves
 
 [GenusOneFiniteness/Statement](Statement.lean) → [Shafarevich/Statement](../../Curves/Shafarevich/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `rho_one_iff`
 
-~~~lean
-def Fin1.GenusFrobeniusHypotheses (l g₀ : ℕ) {n : ℕ} {K : Type} [Field K] (S : Set (ValuationSubring K)) {E : Type} [Group E] [TopologicalSpace E]
-~~~
+In this directory, [GenusOneFiniteness.OpenSubgroupGalois](OpenSubgroupGalois.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MatchingDefs.lean](MatchingDefs.lean#L20) at line 20
+- $( x : H . \mathsf{comap} \thinspace \pi )$
 
-~~~lean
-def W1 (π : E →* G) (c : Fin n → π.ker) (C : Cv l) (lab : Fin n → HPlace C.k C.L) (Q : ℕ)
-~~~
+The conclusion is
+
+$$
+\mathsf{rho} \thinspace H \thinspace \mathsf{hO} \thinspace j \thinspace \pi \thinspace x = 1 \leftrightarrow \pi \thinspace x = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_one_iff
+    (x : H.comap π) :
+    rho H hO j π x = 1 ↔ π x = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatchingDefs"]
+    m1["OpenSubgroupGalois"]
+    m2["ResidueNormPower"]
+    m3["AlgebraicClosure"]
+    m4["Integrality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GenusOneFiniteness.MatchingDefs](MatchingDefs.lean) · [GenusOneFiniteness.OpenSubgroupGalois](OpenSubgroupGalois.lean) · [GenusZeroFrobeniusCriterion.ResidueNormPower](../GenusZeroFrobeniusCriterion/ResidueNormPower.lean) · [OpenSubgroupField.AlgebraicClosure](../OpenSubgroupField/AlgebraicClosure.lean) · [Derivations.Integrality](../../FieldTheory/Derivations/Integrality.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CyclicCovers | 2 | [GenusOneFiniteness/FillingQuotients](FillingQuotients.lean) → [CyclicCovers/AddingCusp](../CyclicCovers/AddingCusp.lean) |
 | Curves | 1 | [GenusOneFiniteness/Statement](Statement.lean) → [Shafarevich/Statement](../../Curves/Shafarevich/Statement.lean) |
 | FieldTheory | 1 | [GenusOneFiniteness/OpenSubgroupGalois](OpenSubgroupGalois.lean) → [Derivations/Integrality](../../FieldTheory/Derivations/Integrality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [LinkSpecialisation/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L60) at line 60
+## Statement of `exists_enum`
 
-~~~lean
-theorem ArtinGalois.BNodes34.linkOfTamePieces_holds : ArtinGalois.BNodes34.LinkOfTamePieces := by
-~~~
+In this directory, [LinkSpecialisation.PowerPolynomial](PowerPolynomial.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Point.lean](Point.lean#L23) at line 23
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ArtinGaloisProofs.CompletedRingCrystallineJets.charpolyPointOfCompletedRing_holds : ArtinGaloisProofs.CompletedRingCrystallineJets.CharpolyPointOfCompletedRing := by
-~~~
+- $\lbrace d : \mathbb{N} \rbrace$
+
+- $( s : \mathsf{Multiset} \thinspace K )$
+
+- $( \mathsf{hs} : \mathsf{Multiset} . \mathsf{card} \thinspace s = d )$
+
+The conclusion is
+
+$$
+\exists l : \mathsf{Fin} \thinspace d \to K , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace l = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_enum
+    {K : Type}
+    {d : ℕ}
+    (s : Multiset K)
+    (hs : Multiset.card s = d) :
+    ∃ l : Fin d → K, Finset.univ.val.map l = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GermHypotheses"]
+    m1["PowerPolynomial"]
+    m2["PowersInOpenSubgroup"]
+    m3["PointFrom<br/>CharpolyIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Rigidity.GermHypotheses](../../Statements/Rigidity/GermHypotheses.lean) · [LinkSpecialisation.PowerPolynomial](PowerPolynomial.lean) · [Slopes.PowersInOpenSubgroup](../../PadicHodgeTheory/Slopes/PowersInOpenSubgroup.lean) · [LinkSpecialisation.PointFromCharpolyIdentity](PointFromCharpolyIdentity.lean)
 
 ## Files here
 
@@ -66,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [LinkSpecialisation/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

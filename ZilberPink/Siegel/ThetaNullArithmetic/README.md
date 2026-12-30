@@ -16,17 +16,49 @@ One exit from this directory is [DiscriminantBound](DiscriminantBound.lean), imp
 
 [ThetaNullArithmetic/DiscriminantBound](DiscriminantBound.lean) → [EffectiveHeightBound/Part01](../../SiegelEffective/EffectiveHeightBound/Part01.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DiscriminantBound.lean](DiscriminantBound.lean#L260) at line 260
+## Statement of `res_zero`
 
-~~~lean
-theorem SiegelZilberPink.ThetaNullArithmetic.dsc : SiegelZilberPink.SiegelHeightBound.DiscriminantRamifiedPrimesBound := ⟨2, fun k _ _ => SiegelZilberPink.ThetaNullArithmetic.DiscriminantBound₂.P.P7 k⟩
-~~~
+In this subtree, [Valuation.LargestNull](Valuation/LargestNull.lean#L140) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DiscriminantSize.lean](DiscriminantSize.lean#L106) at line 106
+- $( x : v . \mathbf{N1} )$
 
-~~~lean
-theorem dsz (H : P3) (H3' : H3) : DerivationSizeBound := by
-~~~
+Here $\mathbf{N1}$ denotes `valuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{IsLocalRing} . \mathsf{residue} \thinspace v . \mathbf{N1} \thinspace x = 0 \leftrightarrow v \thinspace ( x : F ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma res_zero
+    (x : v.valuationSubring) :
+    IsLocalRing.residue v.valuationSubring x = 0 ↔ v (x : F) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["LargestNull"]
+    m2["ComplexAutomorphisms"]
+    m3["DistinctEmbeddings"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Valuation.Part02](Valuation/Part02.lean) · [Valuation.LargestNull](Valuation/LargestNull.lean) · [NumberField.ComplexAutomorphisms](NumberField/ComplexAutomorphisms.lean) · [GenusDoubling.DistinctEmbeddings](../GenusDoubling/DistinctEmbeddings.lean) · [Branches.Basic](../HeightBound/Branches/Basic.lean)
 
 ## Subdirectories
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelEffective | 2 | [ThetaNullArithmetic/DiscriminantBound](DiscriminantBound.lean) → [EffectiveHeightBound/Part01](../../SiegelEffective/EffectiveHeightBound/Part01.lean) |
 | Assembly | 1 | [ThetaNullArithmetic/Main](Main.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | AuxiliaryFunction | 1 | [ThetaNullArithmetic/DiscriminantSize](DiscriminantSize.lean) → [AuxiliaryFunction/Main](../AuxiliaryFunction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

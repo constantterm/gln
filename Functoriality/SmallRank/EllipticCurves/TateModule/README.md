@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [EllipticCurves/C
 
 [TateModule/Main](Main.lean) → [Conductor/StatementComparison](../Conductor/StatementComparison.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `mem_Gal`
 
-~~~lean
-theorem ordinaryUnramifiedQuotient_holds : T.OrdinaryUnramifiedQuotient := EllipticTateModule.ordinaryUnramifiedQuotient_of_reduction pm red n1 n2 ord ta existenceProperty
-~~~
+In this directory, [TateModule.TorsionFields](TorsionFields.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionFields.lean](TorsionFields.lean#L985) at line 985
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem n2s (hP : T.PointMapAdditive) (hG : T.FormalGroupFirstOrder) (hR : T.ReductionIsHom) (hC : T.FunctionFieldPlacesExist) (hD : T.DegreeIsQuadraticForm) : T.N2s := by
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gal
+    {K : Fld} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TateModule.Defs"]
+    m1["TorsionFields"]
+    m2["ParallelogramLaw"]
+    m3["Statement"]
+    m4["Main"]
+    m5["GaloisImage.Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateModule.Defs](Defs.lean) · [TateModule.TorsionFields](TorsionFields.lean) · [TateModule.ParallelogramLaw](ParallelogramLaw.lean) · [TotallyRealModularity.Statement](../TotallyRealModularity/Statement.lean) · [TateModule.Main](Main.lean) · [GaloisImage.Defs](../GaloisImage/Defs.lean)
 
 ## Files here
 
@@ -71,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedModularCurve | 24 | [TateModule/Main](Main.lean) → [TwistedModularCurve/UniformBigImage](../TwistedModularCurve/UniformBigImage.lean) |
 | ComplexMultiplication | 19 | [TateModule/TorsionFields](TorsionFields.lean) → [ComplexMultiplication/Main](../ComplexMultiplication/Main.lean) |
 | BadReduction | 14 | [TateModule/Defs](Defs.lean) → [BadReduction/VariableChange](../BadReduction/VariableChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

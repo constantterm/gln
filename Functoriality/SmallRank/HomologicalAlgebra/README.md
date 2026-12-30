@@ -16,17 +16,49 @@ One exit from this directory is [FunctorCohomology/SemisimplicialFunctors](Funct
 
 [FunctorCohomology/SemisimplicialFunctors](FunctorCohomology/SemisimplicialFunctors.lean) → [CrystallineComparison/Statement](../PadicHodgeTheory/CrystallineComparison/Statement.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FunctorCohomology/SemisimplicialFunctors.lean](FunctorCohomology/SemisimplicialFunctors.lean#L492) at line 492
+## Statement of `koszulHomotopy_zero`
 
-~~~lean
-theorem Cl.ref (a : Cl u hu F d φ x) {k₀ : C ⥤ Type} (v : k₀ ⟶ h) (hv) (s : k₀ ⟶ h₀) (e : v = s ≫ u) :
-~~~
+In this subtree, [FunctorCohomology.Statement](FunctorCohomology/Statement.lean#L898) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctorCohomology/Statement.lean](FunctorCohomology/Statement.lean#L1717) at line 1717
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace d ) )$
 
-~~~lean
-theorem torsion_cok_pow_smul_eq_zero (N : Sm.{u} R (Fin d → ℤ_[p])) (n : ℕ) (h : ∀ x : N.N, p ^ n • x = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{hk} \thinspace u \thinspace ( 0 : \mathsf{Finset} \thinspace ( \mathsf{Fin} \thinspace d ) \to N ) \thinspace S = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszulHomotopy_zero
+    (S : Finset (Fin d)) :
+    hk u (0 : Finset (Fin d) → N) S = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemisimplicialFunctors"]
+    m1["Statement"]
+    m2["EdgeMap"]
+    m3["AcyclicModels"]
+    m4["KoszulComplexes"]
+    m5["ProjectiveResolutions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctorCohomology.SemisimplicialFunctors](FunctorCohomology/SemisimplicialFunctors.lean) · [FunctorCohomology.Statement](FunctorCohomology/Statement.lean) · [FunctorCohomology.EdgeMap](FunctorCohomology/EdgeMap.lean) · [FunctorCohomology.AcyclicModels](FunctorCohomology/AcyclicModels.lean) · [FunctorCohomology.KoszulComplexes](FunctorCohomology/KoszulComplexes.lean) · [FunctorCohomology.ProjectiveResolutions](FunctorCohomology/ProjectiveResolutions.lean)
 
 ## Subdirectories
 
@@ -61,5 +93,3 @@ theorem torsion_cok_pow_smul_eq_zero (N : Sm.{u} R (Fin d → ℤ_[p])) (n : ℕ
 | GaloisRepresentations | 26 | [DerivedPatching/InjectiveModulesPID](DerivedPatching/InjectiveModulesPID.lean) → [LiftingOverCMFields/LiftingTheorem](../GaloisRepresentations/LiftingOverCMFields/LiftingTheorem.lean) |
 | AutomorphicForms | 22 | [ArithmeticGroupCohomology/Defs](ArithmeticGroupCohomology/Defs.lean) → [UnitaryU22/Defs](../AutomorphicForms/UnitaryU22/Defs.lean) |
 | ClassFieldTheory | 7 | [ArithmeticGroupCohomology/CoboundaryAntisymmetrisation](ArithmeticGroupCohomology/CoboundaryAntisymmetrisation.lean) → [ChevalleyCongruence/DegreeOneModuli](../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

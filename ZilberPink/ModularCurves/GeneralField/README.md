@@ -16,17 +16,57 @@ One exit from this directory is [DescentMain](DescentMain.lean), imported by [Mo
 
 [GeneralField/DescentMain](DescentMain.lean) → [Reduction/Arcs](../../Modular/Reduction/Arcs.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [DescentMain.lean](DescentMain.lean#L11) at line 11
+## Statement of `exists_alg_near`
 
-~~~lean
-theorem C3_holds : ZilberPinkModularCurves.C.C3 :=
-~~~
+In this directory, [GeneralField.Descent](Descent.lean#L183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Algebraicity.lean](Algebraicity.lean#L10) at line 10
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem modularRelSelfAlgebraic_holds : ZilberPinkModularCurves.C.ModularRelSelfAlgebraic :=
-~~~
+- $( \varepsilon : \mathbb{R} )$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\exists w : \mathbb{C} , w \in \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C} \land \mathsf{dist} \thinspace w \thinspace z \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_alg_near
+    (z : ℂ)
+    (ε : ℝ)
+    (hε : 0 < ε) :
+    ∃ w : ℂ, w ∈ algebraicClosure ℚ ℂ ∧ dist w z < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Descent"]
+    m2["Surjectivity"]
+    m3["LatticeJInvariant"]
+    m4["DescentMain"]
+    m5["ModularRelationAlgebraic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneralField.Statements](Statements.lean) · [GeneralField.Descent](Descent.lean) · [JInvariant.Surjectivity](../JInvariant/Surjectivity.lean) · [JInvariant.LatticeJInvariant](../JInvariant/LatticeJInvariant.lean) · [GeneralField.DescentMain](DescentMain.lean) · [GeneralField.ModularRelationAlgebraic](ModularRelationAlgebraic.lean)
 
 ## Files here
 
@@ -73,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModularCurvesEffective | 3 | [GeneralField/ReductionStatements](ReductionStatements.lean) → [ModularCurvesEffective/Defs](../../ModularCurvesEffective/Defs.lean) |
 | Main.lean | 2 | [GeneralField/LargeOrbits](LargeOrbits.lean) → [ModularCurves/Main](../Main.lean) |
 | ModularEffective | 2 | [GeneralField/CoreImplication](CoreImplication.lean) → [Complexity/DegreeBound](../../ModularEffective/Complexity/DegreeBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

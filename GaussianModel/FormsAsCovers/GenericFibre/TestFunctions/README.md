@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Transport/Stabil
 
 [TestFunctions/Main](Main.lean) → [StabilityConditions/SubquotientDefect](../../MainTheorem/Transport/StabilityConditions/SubquotientDefect.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L138) at line 138
+## Statement of `copies`
 
-~~~lean
-theorem exists_onModules_eq {A C : Type*} [Category.{0} A] [Abelian A] [Linear ℚ A] [SemiLength A] [Category C] [Abelian C] [Length C] {P : Generators A}
-~~~
+In this directory, [TestFunctions.CrossingNumbers](CrossingNumbers.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L90) at line 90
+- $( c : \mathsf{Copies} \thinspace T \thinspace N \thinspace n \thinspace M )$
 
-~~~lean
-theorem exists_rowTest.{u, v} (𝔸 : Axes 𝒜 r) [Grand.FineAxes 𝔸] : ∃ b L, ∀ {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {u : 𝔸.Mod R → ℝ}, IsTest u →
-~~~
+- $( e : \forall M , \mathsf{Twisted} \thinspace T \thinspace N \thinspace M \to t \thinspace M = t \thinspace N )$
+
+The conclusion is
+
+$$
+t \thinspace M = n \cdot t \thinspace N \land ( n = 0 \to \mathsf{IsZero} \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem copies
+    (c : Copies T N n M)
+    (e : ∀ M, Twisted T N M → t M = t N) :
+    t M = n * t N ∧ (n = 0 → IsZero M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CrossingNumbers"]
+    m2["NearlyExactCohomology"]
+    m3["OrdinaryCohomology"]
+    m4["HeartCrossingNumbers"]
+    m5["ApproximateModules"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TestFunctions.Defs](Defs.lean) · [TestFunctions.CrossingNumbers](CrossingNumbers.lean) · [TestFunctions.NearlyExactCohomology](NearlyExactCohomology.lean) · [Band.OrdinaryCohomology](../Band/OrdinaryCohomology.lean) · [TestFunctions.HeartCrossingNumbers](HeartCrossingNumbers.lean) · [PresentedModules.ApproximateModules](../../PresentedModules/ApproximateModules.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PresentedModules | 4 | [TestFunctions/HeartCrossingNumbers](HeartCrossingNumbers.lean) → [Heart/TwistClass](../../PresentedModules/Heart/TwistClass.lean) |
 | MainTheorem | 2 | [TestFunctions/Main](Main.lean) → [StabilityConditions/SubquotientDefect](../../MainTheorem/Transport/StabilityConditions/SubquotientDefect.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

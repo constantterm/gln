@@ -16,17 +16,47 @@ One exit from this directory is [IterationData](IterationData.lean), imported by
 
 [Multiplicity/IterationData](IterationData.lean) → [IntersectionForm/VanishingSubsystems](../IntersectionForm/VanishingSubsystems.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IterationData.lean](IterationData.lean#L135) at line 135
+## Statement of `positiveOrderDefect_eq_defect`
 
-~~~lean
-theorem IsCut.copy (c : R.IsCut T N A A' Z σ g ρ) (p : Equiv.Perm Site) :
-~~~
+In this directory, [Multiplicity.IterationData](IterationData.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L66) at line 66
+- $( p : 0 \lt s )$
 
-~~~lean
-theorem saves_pow_of_small_codim {θ : ℝ} (p : 0 < θ) (l : θ < 1) : ∃ γ > 0, ∀ δ > 0, ∀ᶠ r : ℕ in atTop, ∃ M ≥ 1, ∀ᶠ n : ℕ in atTop, ∀ ε > 0, ∃ Λ ≥ 0,
-~~~
+The conclusion is
+
+$$
+\mathsf{flaw} \thinspace P \thinspace s \thinspace A \thinspace Z = P . \mathsf{defect} \thinspace s \thinspace A \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem positiveOrderDefect_eq_defect
+    (p : 0 < s) :
+    flaw P s A Z = P.defect s A Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeanRadius"]
+    m1["IterationData"]
+    m2["CuttingFamilies"]
+    m3["Words"]
+    m4["VanishingSubsystems"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Multiplicity.MeanRadius](MeanRadius.lean) · [Multiplicity.IterationData](IterationData.lean) · [Multiplicity.CuttingFamilies](CuttingFamilies.lean) · [Multiplicity.Words](Words.lean) · [IntersectionForm.VanishingSubsystems](../IntersectionForm/VanishingSubsystems.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntersectionForm | 1 | [Multiplicity/IterationData](IterationData.lean) → [IntersectionForm/VanishingSubsystems](../IntersectionForm/VanishingSubsystems.lean) |
 | PointWeightCost | 1 | [Multiplicity/Main](Main.lean) → [PointWeightCost/SharpBound](../PointWeightCost/SharpBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

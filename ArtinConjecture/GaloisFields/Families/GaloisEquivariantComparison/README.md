@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [GaloisEquivariantComparison/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `res_res`
 
-~~~lean
-theorem ArtinGalois.Fam.complexGaloisComparisonOfExtension_holds : ArtinGalois.Fam.ComplexGaloisComparisonOfExtension := by
-~~~
+In this directory, [GaloisEquivariantComparison.ActionOnCoefficients](ActionOnCoefficients.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivariance.lean](Equivariance.lean#L43) at line 43
+- $( \gamma : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem e_gal (Φ : FuR D (LevelSubgroup D n cc) (twistedLevelRepAtPoint₂ W0 f cc) ⟶ Rep.of (DiagonalInvariantFunctionsRep D U' σp))
-~~~
+- $( h \gamma : \mathsf{GalK} \thinspace D \thinspace \gamma )$
+
+- $( h \gamma^{\prime} : \mathsf{GalK} \thinspace D \thinspace \gamma^{-1} )$
+
+- $( x : D . K )$
+
+The conclusion is
+
+$$
+\mathsf{gRes} \thinspace D \thinspace \gamma \thinspace h \gamma \thinspace ( \mathsf{gRes} \thinspace D \thinspace \gamma^{-1} \thinspace h \gamma^{\prime} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_res
+    (γ : AbsGaloisRat)
+    (hγ : GalK D γ)
+    (hγ' : GalK D γ⁻¹)
+    (x : D.K) :
+    gRes D γ hγ (gRes D γ⁻¹ hγ' x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicExtension"]
+    m1["ActionOnCoefficients"]
+    m2["AdelicGaloisExtension"]
+    m3["LatticeStability"]
+    m4["OperatorOnFunctions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologyComparison.AdelicExtension](../CohomologyComparison/AdelicExtension.lean) · [GaloisEquivariantComparison.ActionOnCoefficients](ActionOnCoefficients.lean) · [CohomologyComparison.AdelicGaloisExtension](../../Statements/CohomologyComparison/AdelicGaloisExtension.lean) · [FactorPermutation.LatticeStability](../FactorPermutation/LatticeStability.lean) · [GaloisEquivariantComparison.OperatorOnFunctions](OperatorOnFunctions.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 3 | [GaloisEquivariantComparison/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

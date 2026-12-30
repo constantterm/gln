@@ -16,17 +16,55 @@ One exit from this directory is [ConjugatePoints](ConjugatePoints.lean), importe
 
 [Algebraization/ConjugatePoints](ConjugatePoints.lean) → [Variety/Existence](../../EffectiveTheta/Variety/Existence.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ConjugatePoints.lean](ConjugatePoints.lean#L54) at line 54
+## Statement of `cnt`
 
-~~~lean
-theorem btw_comm (h : Tor e Λ f) {T : E →L[ℂ] E} (hT : ∀ z ∈ Λ, T z ∈ Λ) {g : RingAut Qb}
-~~~
+In this directory, [Algebraization.UniformizationExponential](UniformizationExponential.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Torus.lean](Torus.lean#L307) at line 307
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem Tor.exists_abVar_isUniformization (h : Tor e Λ f) (K : Fld)
-~~~
+- $[ \mathsf{Countable} \thinspace X ]$
+
+- $( g : \mathbb{C} \to X )$
+
+The conclusion is
+
+$$
+\exists s \thinspace t , s \ne t \land g \thinspace s = g \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cnt
+    {X : Type}
+    [Countable X]
+    (g : ℂ → X) :
+    ∃ s t, s ≠ t ∧ g s = g t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates"]
+    m1["Uniformization<br/>Exponential"]
+    m2["LawPart02"]
+    m3["PolynomialContinuity"]
+    m4["Existence"]
+    m5["Lemmas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Algebraization.Coordinates](Coordinates.lean) · [Algebraization.UniformizationExponential](UniformizationExponential.lean) · [Algebraization.LawPart02](LawPart02.lean) · [Algebraization.PolynomialContinuity](PolynomialContinuity.lean) · [Variety.Existence](../../EffectiveTheta/Variety/Existence.lean) · [Assembly.Lemmas](../Assembly/Lemmas.lean)
 
 ## Files here
 
@@ -84,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EmbeddedTorus | 7 | [Algebraization/HolomorphicRegular](HolomorphicRegular.lean) → [EmbeddedTorus/Part02](../EmbeddedTorus/Part02.lean) |
 | FieldEmbeddings | 6 | [Algebraization/LawPart02](LawPart02.lean) → [FieldEmbeddings/ExtendAutomorphism](../FieldEmbeddings/ExtendAutomorphism.lean) |
 | Uniformization | 4 | [Algebraization/Multiplication](Multiplication.lean) → [Uniformization/LevelEightFixer](../Uniformization/LevelEightFixer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

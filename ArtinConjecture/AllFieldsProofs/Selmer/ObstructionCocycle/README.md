@@ -16,17 +16,51 @@ One exit from this directory is [DefectObstruction](DefectObstruction.lean), imp
 
 [ObstructionCocycle/DefectObstruction](DefectObstruction.lean) → [LiftingObstruction/DefectOfLift](../LiftingObstruction/DefectOfLift.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DefectObstruction.lean](DefectObstruction.lean#L81) at line 81
+## Statement of `mem_mul_left`
 
-~~~lean
-theorem isObs {D : Setting p} {j : ℕ} {y : Arc p n} {A : D.Cls} (S₀ : A.Level) {S : D.K.Lev} (hN : ¬ p ∣ n + 1)
-~~~
+In this directory, [ObstructionCocycle.DefectObstruction](DefectObstruction.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CorrectedLift.lean](CorrectedLift.lean#L251) at line 251
+- $\lbrace M : \mathsf{Mat} \thinspace n \thinspace R \rbrace$
 
-~~~lean
-theorem exists_sol (L : Dom E) (c : Cmp F n L) (hc : ∀ v, IsLift (c v)) (S : F.Lev) [ArtinSoluble.CA.IsCNL (U c S)]
-~~~
+- $( N : \mathsf{Mat} \thinspace n \thinspace R )$
+
+- $( \mathsf{hM} : \forall i \thinspace k , M \thinspace i \thinspace k \in K )$
+
+The conclusion is
+
+$$
+\forall i \thinspace k , ( M \cdot N ) \thinspace i \thinspace k \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_mul_left
+    {M : Mat n R}
+    (N : Mat n R)
+    (hM : ∀ i k, M i k ∈ K) :
+    ∀ i k, (M * N) i k ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TameTriviality"]
+    m1["DefectObstruction"]
+    m2["ScalarParts"]
+    m3["DefectOfLift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ObstructionCocycle.TameTriviality](TameTriviality.lean) · [ObstructionCocycle.DefectObstruction](DefectObstruction.lean) · [ObstructionCocycle.ScalarParts](ScalarParts.lean) · [LiftingObstruction.DefectOfLift](../LiftingObstruction/DefectOfLift.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TameLift | 2 | [ObstructionCocycle/SetTheoreticLift](SetTheoreticLift.lean) → [TameLift/DeepPrimeLift](../TameLift/DeepPrimeLift.lean) |
 | ChartLift | 1 | [ObstructionCocycle/SetTheoreticLift](SetTheoreticLift.lean) → [ChartLift/Lemmas](../ChartLift/Lemmas.lean) |
 | SquareZeroExtension | 1 | [ObstructionCocycle/SetTheoreticLift](SetTheoreticLift.lean) → [SquareZeroExtension/Continuity](../SquareZeroExtension/Continuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

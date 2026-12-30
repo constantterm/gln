@@ -16,17 +16,52 @@ One exit from this directory is [Generation](Generation.lean), imported by [Clos
 
 [MultiplicationMatrices/Generation](Generation.lean) → [GradedMatrixComparison/Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generation.lean](Generation.lean#L42) at line 42
+## Statement of `generation_expConvergenceRadius_pos`
 
-~~~lean
-theorem gen_main (p : ℕ) [Fact p.Prime] : GenerationReduction p := by
-~~~
+In this directory, [MultiplicationMatrices.Generation](Generation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L8) at line 8
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem mult_main (p : ℕ) [Fact p.Prime] : MultiplicationMatrixReduction p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `expConvergenceRadius`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem generation_expConvergenceRadius_pos
+    (p : ℕ)
+    [Fact p.Prime] :
+    0 < expConvergenceRadius p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedSeries"]
+    m1["Generation"]
+    m2["ExponentialBound"]
+    m3["Main"]
+    m4["ClassesOnSublattice"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[TorsionTranslateInvariance.BoundedSeries](../BoundedSeries.lean) · [MultiplicationMatrices.Generation](Generation.lean) · [MultiplicationMatrices.ExponentialBound](ExponentialBound.lean) · [GradedMatrixComparison.Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) · [TorsionTranslateInvariance.ClassesOnSublattice](../ClassesOnSublattice.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 2 | [MultiplicationMatrices/Generation](Generation.lean) → [GradedMatrixComparison/Main](../../ClosedGroupsModuloCusps/GradedMatrixComparison/Main.lean) |
 | ClassesOnSublattice.lean | 1 | [MultiplicationMatrices/Generation](Generation.lean) → [TorsionTranslateInvariance/ClassesOnSublattice](../ClassesOnSublattice.lean) |
 | NearPointComparison.lean | 1 | [MultiplicationMatrices/Main](Main.lean) → [TorsionTranslateInvariance/NearPointComparison](../NearPointComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

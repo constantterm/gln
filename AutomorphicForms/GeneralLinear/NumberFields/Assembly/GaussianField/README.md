@@ -16,17 +16,46 @@ One exit from this directory is [Unconditional](Unconditional.lean), imported by
 
 [GaussianField/Unconditional](Unconditional.lean) → [AdmissibleFields/ExistenceOverOneField](../../../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceOverOneField.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Unconditional.lean](Unconditional.lean#L8) at line 8
+## Statement of `end_potential`
 
-~~~lean
-theorem end_core : Descent.Core := (gauss TwistedTrace.twisted s_growth).2.2
-~~~
+In this directory, [GaussianField.Unconditional](Unconditional.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [UnconditionalSteps.lean](UnconditionalSteps.lean#L16) at line 16
+The conclusion is
 
-~~~lean
-def nrm (y : M) : ℕ → M
-~~~
+$$
+\mathsf{Descent} . \mathsf{Potential}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem end_potential :
+    Descent.Potential
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianField.Theorem"]
+    m1["Unconditional"]
+    m2["ConductorGrowth.Theorem"]
+    m3["Main"]
+    m4["ExistenceOverOneField"]
+    m5["SolubleTowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussianField.Theorem](../../AutomorphicForms/GaussianField/Theorem.lean) · [GaussianField.Unconditional](Unconditional.lean) · [ConductorGrowth.Theorem](../../LFunctions/ConductorGrowth/Theorem.lean) · [TwistedTraceFormula.Main](../../TraceFormula/TwistedTraceFormula/Main.lean) · [AdmissibleFields.ExistenceOverOneField](../../../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceOverOneField.lean) · [GoodField.SolubleTowers](../../AutomorphicForms/GoodField/SolubleTowers.lean)
 
 ## Files here
 
@@ -59,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 1 | [GaussianField/Unconditional](Unconditional.lean) → [AdmissibleFields/ExistenceOverOneField](../../../../../Reciprocity/AllWeights/AutomorphicForms/AdmissibleFields/ExistenceOverOneField.lean) |
 | TraceFormula | 1 | [GaussianField/UnconditionalSteps](UnconditionalSteps.lean) → [TwistedTraceFormula/AbstractSteps](../../TraceFormula/TwistedTraceFormula/AbstractSteps.lean) |
 | UnramifiedPlaces | 1 | [GaussianField/UnconditionalSteps](UnconditionalSteps.lean) → [Assembly/Automorphy](../../../../UnramifiedPlaces/PotentialAutomorphy/Assembly/Automorphy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [FinitePoles](FinitePoles.lean), imported by [Mo
 
 [PointsOverFiniteFields/FinitePoles](FinitePoles.lean) → [LabelledCurves/PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FinitePoles.lean](FinitePoles.lean#L62) at line 62
+## Statement of `valuation_lt_one_iff_eq_zero_or_inv_notMem₁₈`
 
-~~~lean
-theorem ncard_poles_le_degree [IsAlgClosed k] (hF : IsFunField k F) (x : F) :
-~~~
+In this directory, [PointsOverFiniteFields.FinitePoles](FinitePoles.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantExtensionLemmas.lean](ConstantExtensionLemmas.lean#L39) at line 39
+- $( A : \mathbf{N1} \thinspace F )$
 
-~~~lean
-theorem memQ (y th : HE.Cl K) (kQ k0 : Subfield (HE.Cl K)) [Finite kQ] (h : kQ ≤ k0)
-~~~
+- $( x : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_eq_zero_or_inv_notMem₁₈
+    (A : ValuationSubring F)
+    (x : F) :
+    A.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["FinitePoles"]
+    m2["DegreeZeroClasses"]
+    m3["Part01"]
+    m4["PoleNumbers"]
+    m5["MultidegreeZero"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [PointsOverFiniteFields.FinitePoles](FinitePoles.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [Poles.Part01](../Poles/Part01.lean) · [LabelledCurves.PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) · [PicardReduction.MultidegreeZero](../PicardReduction/MultidegreeZero.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 1 | [PointsOverFiniteFields/FrobeniusElements](FrobeniusElements.lean) → [TestFunctions/InertiaClusterPoint](../../EtaleCohomology/TestFunctions/InertiaClusterPoint.lean) |
 | ModuliSpaces | 1 | [PointsOverFiniteFields/FinitePoles](FinitePoles.lean) → [LabelledCurves/PoleNumbers](../../ModuliSpaces/LabelledCurves/PoleNumbers.lean) |
 | PicardReduction | 1 | [PointsOverFiniteFields/FinitePoles](FinitePoles.lean) → [PicardReduction/MultidegreeZero](../PicardReduction/MultidegreeZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

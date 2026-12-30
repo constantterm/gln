@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ExteriorAlgebra/Main](Main.lean) → [FiniteLevelDuality/Main](../../Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L180) at line 180
+## Statement of `orderedProd_empty`
 
-~~~lean
-theorem koszulDivisibility_of_descent : KoszulDescent p → KoszulDivisibility p := by
-~~~
+In this directory, [ExteriorAlgebra.AnticommutingOperators](AnticommutingOperators.lean#L223) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterSeparation.lean](CharacterSeparation.lean#L22) at line 22
+- $( b : \mathsf{Fin} \thinspace t \to M )$
 
-~~~lean
-theorem koszulGroupRing_eq_zero_of_forall_algHom {t k : ℕ} (r : KoszulGroupRing p t k)
-~~~
+Here $\mathbf{N1}$ denotes `sortedSubsetProd`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace b \thinspace \varnothing = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderedProd_empty
+    (b : Fin t → M) :
+    sortedSubsetProd b ∅ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["AnticommutingOperators"]
+    m2["ExteriorAlgebra.Main"]
+    m3["Statements"]
+    m4["FiniteLevelDuality.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KoszulComplex.Defs](../Defs.lean) · [ExteriorAlgebra.AnticommutingOperators](AnticommutingOperators.lean) · [ExteriorAlgebra.Main](Main.lean) · [KoszulComplex.Statements](../Statements.lean) · [FiniteLevelDuality.Main](../../Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [ExteriorAlgebra/Main](Main.lean) → [FiniteLevelDuality/Main](../../Main.lean) |
 | WeightMultiplicities | 1 | [ExteriorAlgebra/CharacterSeparation](CharacterSeparation.lean) → [OrderOneMatrices/FourierInversion](../../../WeightMultiplicities/OrderOneMatrices/FourierInversion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

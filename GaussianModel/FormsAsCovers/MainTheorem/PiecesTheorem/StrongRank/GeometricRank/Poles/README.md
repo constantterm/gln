@@ -16,17 +16,50 @@ One exit from this directory is [OpenDivisor](OpenDivisor.lean), imported by [St
 
 [Poles/OpenDivisor](OpenDivisor.lean) → [GeometricRank/BaseDivisorRoot](../BaseDivisorRoot.lean) → … 9 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [OpenDivisor.lean](OpenDivisor.lean#L21) at line 21
+## Statement of `exists_tidy`
 
-~~~lean
-theorem isOpen_of_hasNarrowDenominator (bed : IsBaseLattice R) (k : IsLoose 𝓑 (Sites.inner R) G) (cZ : Cvx Z.1) (pos : 0 ≤ Z.1) (positive : IsPositive N u) (mem : ∀ j : ℕ, Z.1 ⊓ j • u⁺ ∈ Deg H)
-~~~
+In this directory, [Poles.ShortestVectorDeterminesLattice](ShortestVectorDeterminesLattice.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L97) at line 97
+- $[ \mathsf{NeZero} \thinspace d ]$
 
-~~~lean
-theorem eventually_cancels (vol : X₀.vol = Tests.volume) (diff : IsDiff u) {w : P₀ → ℝ} (unit : w ∈ units P₀) {g E : P → ℝ} (more : (w - u)⁺ ∘ π ≤ g)
-~~~
+- $( \varphi : \mathsf{Test} \thinspace ( \mathsf{Fin} \thinspace d ) \thinspace \mathbb{R} )$
+
+The conclusion is
+
+$$
+\exists \psi , \mathsf{IsTidy} \thinspace \psi \land \forall c : \mathsf{Chain} \thinspace d , c . G \thinspace \psi = c . G \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tidy
+    [NeZero d]
+    (φ : Test (Fin d) ℝ) :
+    ∃ ψ, IsTidy ψ ∧ ∀ c : Chain d, c.G ψ = c.G φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GreenFunctionLatticeSum"]
+    m1["ShortestVector<br/>DeterminesLattice"]
+    m2["Main"]
+    m3["PolytopalDivisorPrimes"]
+    m4["DeterminantThetaUnits"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Poles.GreenFunctionLatticeSum](GreenFunctionLatticeSum.lean) · [Poles.ShortestVectorDeterminesLattice](ShortestVectorDeterminesLattice.lean) · [Poles.Main](Main.lean) · [Poles.PolytopalDivisorPrimes](PolytopalDivisorPrimes.lean) · [GeometricRank.DeterminantThetaUnits](../DeterminantThetaUnits.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantThetaUnits.lean | 1 | [Poles/Main](Main.lean) → [GeometricRank/DeterminantThetaUnits](../DeterminantThetaUnits.lean) |
 | RayContainsDivisor.lean | 1 | [Poles/MixedPolytopes](MixedPolytopes.lean) → [GeometricRank/RayContainsDivisor](../RayContainsDivisor.lean) |
 | SubBand.lean | 1 | [Poles/PolytopalDivisorPrimes](PolytopalDivisorPrimes.lean) → [GeometricRank/SubBand](../SubBand.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

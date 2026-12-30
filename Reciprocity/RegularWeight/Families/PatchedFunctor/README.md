@@ -16,17 +16,49 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [PatchedFunctor/Construction](Construction.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L204) at line 204
+## Statement of `hlS`
 
-~~~lean
-theorem toPatched_holds : Classicality.T.PatchedFunctorExists := by
-~~~
+In this directory, [PatchedFunctor.RegularSequences](RegularSequences.lean#L664) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L19) at line 19
+- $( i : \mathbb{N} )$
 
-~~~lean
-structure IsPatchedFunctor {A Γ 𝒢 Δ Tp Y : Type} [CommRing A] [Group Γ] [Group 𝒢] [Monoid Δ] [One Tp] [MulAction Γ Y] {U : Ultrafilter ℕ}
-~~~
+The conclusion is
+
+$$
+\forall l \lt \mathsf{kS} \thinspace D \thinspace i , \tau E \thinspace D \thinspace l \thinspace ( \tau I \thinspace D \thinspace i ) \le \mathsf{iS} \thinspace D \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hlS
+    (i : ℕ) :
+    ∀ l < kS D i, τE D l (τI D i) ≤ iS D i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PassageToFibre"]
+    m1["RegularSequences"]
+    m2["MatrixDivisibility"]
+    m3["ChainMapsAndCones"]
+    m4["VariableIdeals"]
+    m5["SiegelTowerCone"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PatchedFunctor.PassageToFibre](PassageToFibre.lean) · [PatchedFunctor.RegularSequences](RegularSequences.lean) · [CoefficientRings.MatrixDivisibility](../CoefficientRings/MatrixDivisibility.lean) · [CochainTowers.ChainMapsAndCones](../../HomologicalAlgebra/CochainTowers/ChainMapsAndCones.lean) · [PatchedFunctor.VariableIdeals](VariableIdeals.lean) · [BoundaryCohomology.SiegelTowerCone](../../AutomorphicForms/BoundaryCohomology/SiegelTowerCone.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 6 | [PatchedFunctor/Defs](Defs.lean) → [Refinements/InducedFunctionInclusion](../../HeckeAlgebras/Refinements/InducedFunctionInclusion.lean) |
 | Assembly | 3 | [PatchedFunctor/Construction](Construction.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) |
 | CoefficientRings | 3 | [PatchedFunctor/Defs](Defs.lean) → [CoefficientRings/MatrixDivisibility](../CoefficientRings/MatrixDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [IdempotentImageFree](IdempotentImageFree.lean),
 
 [TateAlgebraModules/IdempotentImageFree](IdempotentImageFree.lean) → [TwoVariableSeries/TateAlgebraIdeals](../../../ConstantClasses/TwoVariableSeries/TateAlgebraIdeals.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [IdempotentImageFree.lean](IdempotentImageFree.lean#L62) at line 62
+## Statement of `rho_lt_one`
 
-~~~lean
-theorem tateAlgebra_idempotent_matrix_image_free (c : F) {ρ : ℝ} (hc : ‖c‖ = ρ) (hρ : 0 < ρ) {m : ℕ}
-~~~
+In a related module on the import path, [FormalGroupOperator.CyclotomicRadii](../../../SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RescaleRadius.lean](RescaleRadius.lean#L72) at line 72
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_norm_eq_levelRadius (p : ℕ) [Fact p.Prime] (k : ℕ) : ∃ z : ℂ_[p], ‖z‖ = AbsoluteGrothendieck.SenDataFromTilt.Stmt.torsionPointRadius p k := by
-~~~
+Here $\mathbf{N1}$ denotes `torsionPointRadius`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace n \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rho_lt_one
+    (n : ℕ) :
+    torsionPointRadius p n < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclotomicRadii"]
+    m1["RescaleRadius"]
+    m2["GaussNorm"]
+    m3["PadicComplexField"]
+    m4["IdempotentImageFree"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[FormalGroupOperator.CyclotomicRadii](../../../SenDataFromTilt/FormalGroupOperator/CyclotomicRadii.lean) · [TateAlgebraModules.RescaleRadius](RescaleRadius.lean) · [TateAlgebra.GaussNorm](../../../PadicPeriodAnalysis/TateAlgebra/GaussNorm.lean) · [Example.PadicComplexField](../../../LeafBundles/Example/PadicComplexField.lean) · [TateAlgebraModules.IdempotentImageFree](IdempotentImageFree.lean) · [FormalGroupOperator.Statement](../../../SenDataFromTilt/FormalGroupOperator/Statement.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConstantClasses | 1 | [TateAlgebraModules/IdempotentImageFree](IdempotentImageFree.lean) → [TwoVariableSeries/TateAlgebraIdeals](../../../ConstantClasses/TwoVariableSeries/TateAlgebraIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

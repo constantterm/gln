@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Coordinates/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L116) at line 116
+## Statement of `tw_surj`
 
-~~~lean
-theorem blockCoordinatesExist_holds : BlockCoordinatesExist p := by
-~~~
+In this directory, [Coordinates.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightFormula.lean](WeightFormula.lean#L118) at line 118
+- $( j : L . \mathsf{Iso} )$
 
-~~~lean
-theorem weightNumberNu_holds : WeightNumberNu := fun _ _ _ _ _ w wt b =>
-~~~
+- $( g : \mathsf{PS} \thinspace 1 \thinspace \mathsf{CC} )$
+
+The conclusion is
+
+$$
+\exists g^{\prime} : \mathsf{PS} \thinspace 1 \thinspace \mathsf{CC} , j . \gamma K \thinspace ( \mathsf{ik} \thinspace g^{\prime} ) = \mathsf{ik} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tw_surj
+    (j : L.Iso)
+    (g : PS 1 CC) :
+    ∃ g' : PS 1 CC, j.γK (ik g') = ik g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Independence"]
+    m1["Coordinates.Main"]
+    m2["WeightFormula"]
+    m3["BlocksAndHolonomy.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Coordinates.Independence](Independence.lean) · [Coordinates.Main](Main.lean) · [Coordinates.WeightFormula](WeightFormula.lean) · [BlocksAndHolonomy.Main](../Main.lean)
 
 ## Files here
 
@@ -55,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Coordinates/Main](Main.lean) → [BlocksAndHolonomy/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

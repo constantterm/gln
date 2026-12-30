@@ -16,17 +16,48 @@ One exit from this directory is [PositiveDegreeSpan](PositiveDegreeSpan.lean), i
 
 [FiniteLevel/PositiveDegreeSpan](PositiveDegreeSpan.lean) → [TraceMeans/Part06](../../EtaleCohomology/TraceMeans/Part06.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PositiveDegreeSpan.lean](PositiveDegreeSpan.lean#L6) at line 6
+## Statement of `main`
 
-~~~lean
-def PositiveDegreeSpanStatement : Prop := ForAllAffineCharts fun ka _ _ _ _ l _ A _ _ _ _ _ _ => ∀ R : FunctionFieldLanglands.LocalSystemEquidistribution.LadicGaloisSystem l A, R.Simple → Submodule.span…
-~~~
+In a related module on the import path, [TraceMeans.Part03](../../EtaleCohomology/TraceMeans/Part03.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [PointsToLevel.lean](PointsToLevel.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `HomSystemPurityStatement`.
 
-~~~lean
-def ForAllAffineCharts (P : ∀ (ka kb : Type) [Field ka] [Field kb] [Algebra ka kb] (l : ℕ) [Fact l.Prime] (A : Type) [CommRing A] [IsDomain A] [Algebra ka A], A → ℕ → (PadicAlgCl l →+* ℂ) → Prop) : Prop :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Pts} \to \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    Pts → HomSystemPurityStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointsToLevel"]
+    m1["Part03"]
+    m2["PlacesAndPoints"]
+    m3["Constructible"]
+    m4["PrimeDivisibility"]
+    m5["PositiveDegreeSpan"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[FiniteLevel.PointsToLevel](PointsToLevel.lean) · [TraceMeans.Part03](../../EtaleCohomology/TraceMeans/Part03.lean) · [PurityGLn.PlacesAndPoints](../PurityGLn/PlacesAndPoints.lean) · [FrobeniusCounts.Constructible](../../Families/FrobeniusCounts/Constructible.lean) · [FrobeniusCounts.PrimeDivisibility](../../Families/FrobeniusCounts/PrimeDivisibility.lean) · [FiniteLevel.PositiveDegreeSpan](PositiveDegreeSpan.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EtaleCohomology | 4 | [FiniteLevel/PointsToLevel](PointsToLevel.lean) → [TraceMeans/Part03](../../EtaleCohomology/TraceMeans/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

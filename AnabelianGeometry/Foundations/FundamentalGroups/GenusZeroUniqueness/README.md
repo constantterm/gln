@@ -16,17 +16,58 @@ One exit from this directory is [CuspStabilizers](CuspStabilizers.lean), importe
 
 [GenusZeroUniqueness/CuspStabilizers](CuspStabilizers.lean) → [ProEllQuotient/Part03](../ProEllQuotient/Part03.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspStabilizers.lean](CuspStabilizers.lean#L157) at line 157
+## Statement of `lt_one_iff`
 
-~~~lean
-theorem cuspStabilizersDistinctCharP_holds : CuspStabilizersDistinctCharP := by
-~~~
+In this directory, [GenusZeroUniqueness.ResiduesOfRoots](ResiduesOfRoots.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerCharacterContinuity.lean](KummerCharacterContinuity.lean#L64) at line 64
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem isOpen_ker_kummer_toZModPow [Fact l.Prime] {m : ℕ} {ζ : k'} (hζ : IsPrimitiveRoot ζ (l ^ m)) (r : HR.MarkedLineTower l a)
-~~~
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $( W : \mathbf{N1} \thinspace F )$
+
+- $( z : F )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace z \lt 1 \leftrightarrow z \in W \land ( z \ne 0 \to z^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lt_one_iff
+    {F : Type}
+    [Field F]
+    (W : ValuationSubring F)
+    (z : F) :
+    W.valuation z < 1 ↔ z ∈ W ∧ (z ≠ 0 → z⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootsOfUnity"]
+    m1["ResiduesOfRoots"]
+    m2["CrossRatio"]
+    m3["LiftFixingPlace"]
+    m4["RamifiedInertia"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GenusZeroUniqueness.RootsOfUnity](RootsOfUnity.lean) · [GenusZeroUniqueness.ResiduesOfRoots](ResiduesOfRoots.lean) · [GenusZeroUniqueness.CrossRatio](CrossRatio.lean) · [GenusZeroUniqueness.LiftFixingPlace](LiftFixingPlace.lean) · [KummerCharacters.RamifiedInertia](../KummerCharacters/RamifiedInertia.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KummerCharacters | 6 | [GenusZeroUniqueness/KummerCharacterContinuity](KummerCharacterContinuity.lean) → [KummerCharacters/Abelianization](../KummerCharacters/Abelianization.lean) |
 | ProEllQuotient | 1 | [GenusZeroUniqueness/CuspStabilizers](CuspStabilizers.lean) → [ProEllQuotient/Part03](../ProEllQuotient/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

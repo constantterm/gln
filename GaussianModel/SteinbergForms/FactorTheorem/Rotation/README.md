@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [TowerProperties/
 
 [Rotation/Main](Main.lean) → [Rotations/Limits](../../Model/RationalFrames/TowerProperties/Rotations/Limits.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mem_low`
 
-~~~lean
-theorem _root_.SteinbergForms.Rotation.exists_turns : ∃ W : Set LeafGroup, IsOpen W ∧ IsCompact (closure W) ∧ W.Nonempty ∧ ∃ V ∈ 𝓝 (1 : 𝔾), ∃ C : ℝ,
-~~~
+In this directory, [Rotation.HermiteInterpolation](HermiteInterpolation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace d \rbrace$
 
-~~~lean
-def Cell.HasBox (ψ φ : Cell G) (t : Width := φ.peak) : Prop := ∀ u ∈ φ.supp, (u, t) ∈ ψ
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{low} \thinspace m \thinspace n \leftrightarrow d . \mathsf{degree} \lt n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_low
+    {d} :
+    d ∈ low m n ↔ d.degree < n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafFunctionRing"]
+    m1["Rotation.Hermite<br/>Interpolation"]
+    m2["Defs"]
+    m3["Leaves.Hermite<br/>Interpolation"]
+    m4["PartialLinearOperators"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rotation.LeafFunctionRing](LeafFunctionRing.lean) · [Rotation.HermiteInterpolation](HermiteInterpolation.lean) · [HalfSpace.Defs](../../HalfSpace/Defs.lean) · [Leaves.HermiteInterpolation](../../../SteinbergRankThree/Labels/Leaves/HermiteInterpolation.lean) · [Rotation.PartialLinearOperators](PartialLinearOperators.lean)
 
 ## Files here
 
@@ -71,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 2 | [Rotation/Main](Main.lean) → [Rotations/Limits](../../Model/RationalFrames/TowerProperties/Rotations/Limits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

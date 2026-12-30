@@ -16,11 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Mar
 
 [Part02/Main](Main.lean) → [MarkedCurveFamilies/PullbackOpenSubgroups](../MarkedCurveFamilies/PullbackOpenSubgroups.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `markParam_mem_procyclic_mark`
 
-~~~lean
-theorem geometricOfCurveFibre_of_inputs (cn : DoubleOfMapProperties) (ls : ClosedGroupLawOverCoverings) : GeometricOfCurveFibre := by
-~~~
+In this directory, [Part02.Main](Main.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace p : \mathbb{N} \rbrace$
+
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( M : \mathbf{N1} \thinspace p )$
+
+- $( c )$
+
+- $( v : \mathbb{Z} \mathbf{N2} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `MarkedGroupWithDouble`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+M . u \thinspace c \thinspace ( . \mathsf{ofAdd} \thinspace v ) \in \mathsf{Cyc} \thinspace ( M . x \thinspace c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem markParam_mem_procyclic_mark
+    {p : ℕ}
+    [Fact p.Prime]
+    (M : MarkedGroupWithDouble p)
+    (c)
+    (v : ℤ_[p]) :
+    M.u c (.ofAdd v) ∈ Cyc (M.x c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FamilyAssembly"]
+    m1["Main"]
+    m2["Embedding"]
+    m3["DoubleDefs"]
+    m4["PullbackOpenSubgroups"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurveTowers.FamilyAssembly](../../SurfaceGroupActions/CurveTowers/FamilyAssembly.lean) · [Part02.Main](Main.lean) · [CurvesBelowTowers.Embedding](../../CurvesBelowTowers/Embedding.lean) · [MarkedGroups.DoubleDefs](../DoubleDefs.lean) · [MarkedCurveFamilies.PullbackOpenSubgroups](../MarkedCurveFamilies/PullbackOpenSubgroups.lean) · [Lemmas.Part05](../../LemmasTwo/Part20/Lemmas/Part05.lean)
 
 ## Files here
 
@@ -50,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedCurveFamilies | 2 | [Part02/Main](Main.lean) → [MarkedCurveFamilies/PullbackOpenSubgroups](../MarkedCurveFamilies/PullbackOpenSubgroups.lean) |
 | FramesAndDerivations | 1 | [Part02/Main](Main.lean) → [FramesAndDerivations/Main](../FramesAndDerivations/Main.lean) |
 | LemmasTwo | 1 | [Part02/Main](Main.lean) → [Lemmas/Part05](../../LemmasTwo/Part20/Lemmas/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

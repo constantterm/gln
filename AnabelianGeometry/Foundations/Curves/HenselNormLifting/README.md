@@ -16,17 +16,58 @@ One exit from this directory is [RiemannRochLargeDegree](RiemannRochLargeDegree.
 
 [HenselNormLifting/RiemannRochLargeDegree](RiemannRochLargeDegree.lean) → [GapCount/PolarFunctions](../GapCount/PolarFunctions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochLargeDegree.lean](RiemannRochLargeDegree.lean#L37) at line 37
+## Statement of `goodRed_red_add`
 
-~~~lean
-theorem riemannRoch_of_two_genus_sub_one_le_deg (hRR : RiemannRochAlgClosed.{0}) {k K : Type} [Field k] [IsAlgClosed k] [Field K]
-~~~
+In this directory, [HenselNormLifting.HenselEquations](HenselEquations.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormDivisor.lean](NormDivisor.lean#L12) at line 12
+- $( G : \mathsf{GoodRed} \thinspace E \thinspace O \thinspace F \thinspace \mathsf{Fb} )$
 
-~~~lean
-theorem isDivOf_norm {K F' F : Type} [Field K] [IsAlgClosed K] [Field F'] [Field F]
-~~~
+- $\lbrace x \thinspace y : F \rbrace$
+
+- $( \mathsf{hx} : x \in G . A )$
+
+- $( \mathsf{hy} : y \in G . A )$
+
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace ( x + y ) = G . \mathsf{red} \thinspace x + G . \mathsf{red} \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem goodRed_red_add
+    (G : GoodRed E O F Fb)
+    {x y : F}
+    (hx : x ∈ G.A)
+    (hy : y ∈ G.A) :
+    G.red (x + y) = G.red x + G.red y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountStatement<br/>EqualDegree"]
+    m1["HenselEquations"]
+    m2["HasseDerivatives"]
+    m3["Main"]
+    m4["PointsFromHensel"]
+    m5["FibreReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[HenselNormLifting.CountStatementEqualDegree](CountStatementEqualDegree.lean) · [HenselNormLifting.HenselEquations](HenselEquations.lean) · [HenselNormLifting.HasseDerivatives](HasseDerivatives.lean) · [MultivariateHensel.Main](../../Valuations/MultivariateHensel/Main.lean) · [HenselNormLifting.PointsFromHensel](PointsFromHensel.lean) · [HenselNormLifting.FibreReduction](FibreReduction.lean)
 
 ## Files here
 
@@ -79,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericPlaceEvaluation | 3 | [HenselNormLifting/DivisorCount](DivisorCount.lean) → [GenericPlaceEvaluation/DivisorClassDivisible](../GenericPlaceEvaluation/DivisorClassDivisible.lean) |
 | NormJacobian | 3 | [HenselNormLifting/NormDivisor](NormDivisor.lean) → [NormJacobian/NormVanishingOrder](../NormJacobian/NormVanishingOrder.lean) |
 | ResidueDiscCount | 2 | [HenselNormLifting/ZeroDivisorDegree](ZeroDivisorDegree.lean) → [ResidueDiscCount/Part01](../ResidueDiscCount/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

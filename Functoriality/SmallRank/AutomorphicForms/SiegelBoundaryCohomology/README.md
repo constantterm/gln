@@ -16,17 +16,48 @@ One exit from this directory is [CupProductCocycles](CupProductCocycles.lean), i
 
 [SiegelBoundaryCohomology/CupProductCocycles](CupProductCocycles.lean) → [ArithmeticGroupCohomology/CoboundaryAntisymmetrisation](../../HomologicalAlgebra/ArithmeticGroupCohomology/CoboundaryAntisymmetrisation.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CupProductCocycles.lean](CupProductCocycles.lean#L607) at line 607
+## Statement of `blkOf_zero_inj`
 
-~~~lean
-theorem cupInj (h1 : GrpInj) (h2 : CompTest) : CupInj := CupProductInjectivity₂.cupInj_aux h1 h2
-~~~
+In this directory, [SiegelBoundaryCohomology.BlockData](BlockData.lean#L417) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectingMap.lean](ConnectingMap.lean#L78) at line 78
+- $\lbrace a \thinspace b \thinspace a^{\prime} \thinspace b^{\prime} : \mathsf{Fin} \thinspace 2 \rbrace$
 
-~~~lean
-theorem emb (h1 : CupMap) (h2 : CupInj) : Emb := by
-~~~
+- $( h : \mathsf{blkOf} \thinspace ( 0 : \mathsf{Fin} \thinspace ( k + 1 ) ) \thinspace a^{\prime} \thinspace b^{\prime} = \mathsf{blkOf} \thinspace 0 \thinspace a \thinspace b )$
+
+The conclusion is
+
+$$
+a^{\prime} = a \land b^{\prime} = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem blkOf_zero_inj
+    {a b a' b' : Fin 2}
+    (h : blkOf (0 : Fin (k + 1)) a' b' = blkOf 0 a b) :
+    a' = a ∧ b' = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingStatements"]
+    m1["BlockData"]
+    m2["Main"]
+    m3["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SiegelBoundaryCohomology.EmbeddingStatements](EmbeddingStatements.lean) · [SiegelBoundaryCohomology.BlockData](BlockData.lean) · [SiegelBoundaryCohomology.Main](Main.lean) · [DegreeShiftingUnramified.Defs](../../HeckeAlgebras/DegreeShiftingUnramified/Defs.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 2 | [SiegelBoundaryCohomology/EmbeddingIntegrality](EmbeddingIntegrality.lean) → [BoundaryAnnihilator/IwahoriLevel](../../../../Reciprocity/RegularWeight/AutomorphicForms/BoundaryAnnihilator/IwahoriLevel.lean) |
 | Adeles | 1 | [SiegelBoundaryCohomology/EmbeddingStatements](EmbeddingStatements.lean) → [UnitaryU22/SkewLatticeBounds](../../Adeles/UnitaryU22/SkewLatticeBounds.lean) |
 | ClassFieldTheory | 1 | [SiegelBoundaryCohomology/Main](Main.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

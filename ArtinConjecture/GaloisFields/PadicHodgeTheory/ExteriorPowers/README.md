@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Automor
 
 [ExteriorPowers/Main](Main.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `exists_eq_mul_of_mem_stepWeights`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.exteriorTwistWeilDeligne_holds : ArtinGalois.AutomorphyLiftingGlobalData.ExteriorTwistWeilDeligne := by
-~~~
+In this directory, [ExteriorPowers.LargestWeights](LargestWeights.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeilDeligneExistence.lean](WeilDeligneExistence.lean#L9) at line 9
+- $\lbrace b \thinspace \kappa : \mathbb{N} \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.potCrystallineHasWeilDeligne_holds : ArtinGalois.AutomorphyLiftingGlobalData.PotCrystallineHasWeilDeligne := by
-~~~
+- $\lbrace x : \mathbb{Z} \rbrace$
+
+- $( h : x \in \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{stepWeights} \thinspace b \thinspace \kappa )$
+
+The conclusion is
+
+$$
+\exists j : \mathbb{Z} , - ( b : \mathbb{Z} ) \le j \land j \le b \land x = j \cdot \kappa
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eq_mul_of_mem_stepWeights
+    {b κ : ℕ}
+    {x : ℤ}
+    (h : x ∈ ArtinGalois.Data.stepWeights b κ) :
+    ∃ j : ℤ, -(b : ℤ) ≤ j ∧ j ≤ b ∧ x = j * κ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopesAndUnitCriterion"]
+    m1["LargestWeights"]
+    m2["Weights"]
+    m3["UnramifiedQuotientBound"]
+    m4["PowersInOpenSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SlopesAndWeights.SlopesAndUnitCriterion](../../Statements/SlopesAndWeights/SlopesAndUnitCriterion.lean) · [ExteriorPowers.LargestWeights](LargestWeights.lean) · [ExteriorPowers.Weights](Weights.lean) · [ExteriorPowers.UnramifiedQuotientBound](UnramifiedQuotientBound.lean) · [Slopes.PowersInOpenSubgroup](../Slopes/PowersInOpenSubgroup.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [ExteriorPowers/Main](Main.lean) → [LiftsInTowers/BreaksTransfer](../../GaloisRepresentations/LiftsInTowers/BreaksTransfer.lean) |
 | SameBreaks | 2 | [ExteriorPowers/Main](Main.lean) → [SameBreaks/Main](../SameBreaks/Main.lean) |
 | Breaks | 1 | [ExteriorPowers/Main](Main.lean) → [Breaks/IrreducibleNoBreak](../Breaks/IrreducibleNoBreak.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

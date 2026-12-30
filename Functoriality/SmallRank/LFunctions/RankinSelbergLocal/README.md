@@ -16,17 +16,51 @@ One exit from this directory is [UnramifiedFactors](UnramifiedFactors.lean), imp
 
 [RankinSelbergLocal/UnramifiedFactors](UnramifiedFactors.lean) → [LocalGlobalCompatibility/FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnramifiedFactors.lean](UnramifiedFactors.lean#L347) at line 347
+## Statement of `IsIrreducibleGeneric₂.one`
 
-~~~lean
-theorem hecke_ex (g : ρ.Good) (s : ρ.Sph) : ∃ α, HeckeM ρ α := by
-~~~
+In this directory, [RankinSelbergLocal.LocalFunctionalEquation](LocalFunctionalEquation.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFunctionalEquation.lean](LocalFunctionalEquation.lean#L242) at line 242
+$$
+( S : \mathbf{N1}_{2} \thinspace \rho \thinspace \psi )
+$$
 
-~~~lean
-theorem quot_ent {P Ψ e} (h : Quot v P Ψ e) : Differentiable ℂ e ∧ Poly e :=
-~~~
+Here $\mathbf{N1}$ denotes `IsIrreducibleGeneric`.
+
+The conclusion is
+
+$$
+\exists W \in \mathsf{Wh} \thinspace \rho \thinspace \psi , W \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsIrreducibleGeneric₂.one
+    (S : IsIrreducibleGeneric₂ ρ ψ) :
+    ∃ W ∈ Wh ρ ψ, W 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SphericalWhittaker"]
+    m1["LocalFunctionalEquation"]
+    m2["UnramifiedFactors"]
+    m3["ChangeOfAdditive<br/>Character"]
+    m4["FiniteFourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WhittakerFunctions.SphericalWhittaker](../../AutomorphicForms/WhittakerFunctions/SphericalWhittaker.lean) · [RankinSelbergLocal.LocalFunctionalEquation](LocalFunctionalEquation.lean) · [RankinSelbergLocal.UnramifiedFactors](UnramifiedFactors.lean) · [LocalLanglands.ChangeOfAdditiveCharacter](../../PadicGroups/LocalLanglands/ChangeOfAdditiveCharacter.lean) · [ThetaSums.FiniteFourierTransform](../../Adeles/ThetaSums/FiniteFourierTransform.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 4 | [RankinSelbergLocal/UnramifiedFactors](UnramifiedFactors.lean) → [AttachedRepresentations/ClozelConjugation](../../GaloisRepresentations/AttachedRepresentations/ClozelConjugation.lean) |
 | PadicGroups | 4 | [RankinSelbergLocal/LocalFunctionalEquation](LocalFunctionalEquation.lean) → [LocalLanglands/ChangeOfAdditiveCharacter](../../PadicGroups/LocalLanglands/ChangeOfAdditiveCharacter.lean) |
 | Reciprocity | 4 | [RankinSelbergLocal/UnramifiedFactors](UnramifiedFactors.lean) → [LocalGlobalCompatibility/FormParameters](../../../../Reciprocity/AllWeights/PadicHodgeTheory/LocalGlobalCompatibility/FormParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

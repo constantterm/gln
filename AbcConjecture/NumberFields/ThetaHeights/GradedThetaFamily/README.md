@@ -16,17 +16,55 @@ One exit from this directory is [Family](Family.lean), imported by [ThetaHeights
 
 [GradedThetaFamily/Family](Family.lean) → [ThetaCone/Statement](../ThetaCone/Statement.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Family.lean](Family.lean#L101) at line 101
+## Statement of `denominator_ne_zero`
 
-~~~lean
-theorem exists_isFamily (hS : Cech.SerreVanishing) (hM : 0 < M) (h2 : 2 ∣ M) (ht : ModularTranscendence g M) :
-~~~
+In this directory, [GradedThetaFamily.Base](Base.lean#L196) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L308) at line 308
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_smoothCharts (hM : 0 < M) (h2 : 2 ∣ M) (ht : ModularTranscendence g M) :
-~~~
+- $( \mathsf{hN} : 0 \lt N )$
+
+- $( k : \mathsf{Fin} \thinspace T . r )$
+
+The conclusion is
+
+$$
+T . \mathsf{denominator} \thinspace N \thinspace k \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem denominator_ne_zero
+    {N : ℕ}
+    (hN : 0 < N)
+    (k : Fin T.r) :
+    T.denominator N k ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Base"]
+    m2["RationalHull"]
+    m3["SplittingForms"]
+    m4["Smooth"]
+    m5["PoleOrder"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaCone.Defs](../ThetaCone/Defs.lean) · [GradedThetaFamily.Base](Base.lean) · [Projective.RationalHull](../../Preliminaries/Projective/RationalHull.lean) · [Atlas.SplittingForms](../Atlas/SplittingForms.lean) · [GradedThetaFamily.Smooth](Smooth.lean) · [GradedThetaFamily.PoleOrder](PoleOrder.lean)
 
 ## Files here
 
@@ -57,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaCone | 1 | [GradedThetaFamily/Family](Family.lean) → [ThetaCone/Statement](../ThetaCone/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

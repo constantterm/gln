@@ -16,17 +16,50 @@ One exit from this directory is [OpenClosedFunctors](OpenClosedFunctors.lean), i
 
 [Mixed/OpenClosedFunctors](OpenClosedFunctors.lean) → [SmoothProper/Main](../SmoothProper/Main.lean) → [SmoothProper/LFunctionMain](../SmoothProper/LFunctionMain.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [OpenClosedFunctors.lean](OpenClosedFunctors.lean#L170) at line 170
+## Statement of `small_iff`
 
-~~~lean
-theorem subs : OpenClosedFunctorLaws := fun Λ _ =>
-~~~
+In this directory, [Mixed.BaseChange](BaseChange.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseLimits.lean](InverseLimits.lean#L157) at line 157
+- $( T : \mathsf{Set} \thinspace X )$
 
-~~~lean
-theorem towerLimitLaws_holds (hF : St_Filt) : TowerLimitLaws := fun _ ℓ _ =>
-~~~
+- $( d : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{IsSmall} \thinspace f \thinspace T \thinspace d \leftrightarrow \forall x \in T , \mathsf{td} \thinspace f \thinspace x \lt d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_iff
+    (T : Set X)
+    (d : ℕ) :
+    IsSmall f T d ↔ ∀ x ∈ T, td f x < d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSteps"]
+    m1["BaseChange"]
+    m2["LFunctionFromSummand"]
+    m3["PoincareDuality"]
+    m4["EulerLefschetzNumbers"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Mixed.GeometricSteps](GeometricSteps.lean) · [Mixed.BaseChange](BaseChange.lean) · [SmoothProper.LFunctionFromSummand](../SmoothProper/LFunctionFromSummand.lean) · [ProperCorrespondences.PoincareDuality](../../../AllFields/ProperCorrespondences/PoincareDuality.lean) · [ProperMotives.EulerLefschetzNumbers](../../../AllFields/ProperMotives/EulerLefschetzNumbers.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 72 | [Mixed/BaseChange](BaseChange.lean) → [ProperCorrespondences/PoincareDuality](../../../AllFields/ProperCorrespondences/PoincareDuality.lean) |
 | SmoothProper | 21 | [Mixed/BaseChange](BaseChange.lean) → [SmoothProper/LFunctionFromSummand](../SmoothProper/LFunctionFromSummand.lean) |
 | Schemes | 1 | [Mixed/GeometricSteps](GeometricSteps.lean) → [Modifications/OpenInSmoothProjective](../../Schemes/Modifications/OpenInSmoothProjective.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

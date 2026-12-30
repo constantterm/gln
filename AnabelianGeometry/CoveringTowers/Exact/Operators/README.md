@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Exact/Irreducibl
 
 [Operators/Main](Main.lean) → [Irreducible/Dichotomy](../Irreducible/Dichotomy.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `reduceAt_eq_zero`
 
-~~~lean
-theorem operatorsStep (h : Setting ρ Φ) : OperatorsStep Φ :=
-~~~
+In this directory, [Operators.LevelIdeal](LevelIdeal.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Codimension.lean](Codimension.lean#L130) at line 130
+- $\lbrace a : \mathsf{Iwasawa} \thinspace p \thinspace T \rbrace$
 
-~~~lean
-theorem hasBoundedCodimension (h : Setting ρ Φ) : HasBoundedCodimension (translation Φ) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{reduceAt} \thinspace p \thinspace L \thinspace a = 0 \leftrightarrow a \in \mathsf{levelIdeal} \thinspace p \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduceAt_eq_zero
+    {a : Iwasawa p T} :
+    reduceAt p L a = 0 ↔ a ∈ levelIdeal p L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeModule"]
+    m1["LevelIdeal"]
+    m2["Regular"]
+    m3["Codimension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Iwasawa.FreeModule](../../Iwasawa/FreeModule.lean) · [Operators.LevelIdeal](LevelIdeal.lean) · [Iwasawa.Regular](../../Iwasawa/Regular.lean) · [Operators.Codimension](Codimension.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Irreducible | 1 | [Operators/Main](Main.lean) → [Irreducible/Dichotomy](../Irreducible/Dichotomy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

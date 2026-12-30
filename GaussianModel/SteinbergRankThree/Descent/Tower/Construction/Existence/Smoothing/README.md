@@ -16,17 +16,52 @@ One exit from this directory is [Approximation](Approximation.lean), imported by
 
 [Smoothing/Approximation](Approximation.lean) → [Factor/Main](../Sections/Factor/Main.lean) → … 13 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Approximation.lean](Approximation.lean#L9) at line 9
+## Statement of `exists_changes`
 
-~~~lean
-theorem exists_smooth₃ {F : Ground} (O : Origin₃ F) {D : F.S.Prim} {ε : ℝ} (n : Nef (1 / 2, D)) (n' : Nef (1 / 2, -D)) (e : 0 < ε) :
-~~~
+In a related module on the import path, [Nagata.TermClasses](../../../../../../RankTwo/Multipliers/Nagata/TermClasses.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedTerm.lean](FixedTerm.lean#L41) at line 41
+- $( f : K . \mathsf{Hom} \thinspace L )$
 
-~~~lean
-theorem exists_seed₃ {D : K.S.Prim} (n : Nef (1 / 2, D)) (n' : Nef (1 / 2, -D)) (p : 0 < δ) : ∀ᶠ E in atTop, ∃ C : ℕ, 0 < C ∧ ∀ᶠ k : ℕ in atTop, ∀ Z ⊆ Icc C k,
-~~~
+- $( u )$
+
+The conclusion is
+
+$$
+\exists e : \mathsf{Changes} \thinspace ( \mathsf{fam} \thinspace K \thinspace u ) \thinspace ( \mathsf{fam} \thinspace L \thinspace u ) , e . \mathsf{sys} = \mathsf{up} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_changes
+    (f : K.Hom L)
+    (u) :
+    ∃ e : Changes (fam K u) (fam L u), e.sys = up f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermClasses"]
+    m1["Smoothing.Defs"]
+    m2["Multipliers.Balls.Defs"]
+    m3["Construction.Balls.Defs"]
+    m4["Approximation"]
+    m5["GroundField"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Nagata.TermClasses](../../../../../../RankTwo/Multipliers/Nagata/TermClasses.lean) · [Smoothing.Defs](Defs.lean) · [Balls.Defs](../../../../../../RankTwo/Multipliers/Balls/Defs.lean) · [Balls.Defs](../../Balls/Defs.lean) · [Smoothing.Approximation](Approximation.lean) · [BaseChange.GroundField](../../../../../../RankTwo/BaseChange/GroundField.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Sections | 1 | [Smoothing/Approximation](Approximation.lean) → [Factor/Main](../Sections/Factor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

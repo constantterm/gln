@@ -16,17 +16,42 @@ One exit from this directory is [Triangularity](Triangularity.lean), imported by
 
 [WeightFlag/Triangularity](Triangularity.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Triangularity.lean](Triangularity.lean#L331) at line 331
+## Statement of `wt_off`
 
-~~~lean
-theorem vGauge : VGauge := by
-~~~
+In this directory, [WeightFlag.BlockTriangularForm](BlockTriangularForm.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [MonomialSpan.lean](MonomialSpan.lean#L1152) at line 1152
+The conclusion is
 
-~~~lean
-theorem decomp {Q : MvPolynomial (D × UnipotentCoordinates.PositiveRoot L.m) O} (hQ : Q ∈ spanV D lam O) :
-~~~
+$$
+\forall e , e \notin D \to \mathsf{pieceW} \thinspace L \thinspace S \thinspace D \thinspace i \thinspace \mu \thinspace K . 1 \thinspace e = i \thinspace e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_off :
+    ∀ e, e ∉ D → pieceW L S D i μ K.1 e = i e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PieceOrder"]
+    m1["BlockTriangularForm"]
+    m2["ClassicalityFromGauge"]
+    m3["WeightStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeightFlag.PieceOrder](PieceOrder.lean) · [WeightFlag.BlockTriangularForm](BlockTriangularForm.lean) · [Classicality.ClassicalityFromGauge](../Classicality/ClassicalityFromGauge.lean) · [Reciprocity.WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Classicality | 7 | [WeightFlag/BlockTriangularForm](BlockTriangularForm.lean) → [Classicality/ClassicalityFromGauge](../Classicality/ClassicalityFromGauge.lean) |
 | Assembly | 1 | [WeightFlag/Triangularity](Triangularity.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

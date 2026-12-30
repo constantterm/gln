@@ -16,11 +16,44 @@ One exit from this directory is [Marks](Marks.lean), imported by [DeformationCom
 
 [RootSizes/Marks](Marks.lean) → [Corollary/Control](../../DeformationComponents/Corollary/Control.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Marks.lean](Marks.lean#L41) at line 41
+## Statement of `p_ne`
 
-~~~lean
-theorem size_eq (C : Const p) (𝒦 : PField p) (w : ℕ) (z : Fin C.N → PadicAlgCl p) (a : PadicAlgCl p)
-~~~
+In this directory, [RootSizes.Marks](Marks.lean#L31) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( p : \mathsf{PadicAlgCl} \thinspace p ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem p_ne :
+    (p : PadicAlgCl p) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Families.Statements"]
+    m1["Marks"]
+    m2["Control"]
+    m3["Main"]
+    m4["WeightChoice.Statements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Families.Statements](../../DeformationComponents/Families/Statements.lean) · [RootSizes.Marks](Marks.lean) · [Corollary.Control](../../DeformationComponents/Corollary/Control.lean) · [Corollary.Main](../../DeformationComponents/Corollary/Main.lean) · [WeightChoice.Statements](../../DeformationComponents/WeightChoice/Statements.lean)
 
 ## Files here
 
@@ -45,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RootSizes/Marks](Marks.lean) → [Corollary/Control](../../DeformationComponents/Corollary/Control.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

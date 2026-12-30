@@ -16,17 +16,48 @@ One exit from this directory is [Canonical](Canonical.lean), imported by [PadicS
 
 [Covers/Canonical](Canonical.lean) → [MiddleConvolution/RiemannRoch](../MiddleConvolution/RiemannRoch.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Canonical.lean](Canonical.lean#L97) at line 97
+## Statement of `exists_apply_eq_add`
 
-~~~lean
-theorem canonicalStep : CanonicalStep := by
-~~~
+In this directory, [Covers.RankBound](RankBound.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L37) at line 37
+- $( c : Q \to \mathbb{N} )$
 
-~~~lean
-theorem exists_heisenbergCover {p : ℕ} [Fact p.Prime] {X : Curve p} {z : ValuationSubring X.Ω}
-~~~
+- $( \mathsf{hc} : \forall q \thinspace r , ( c \thinspace ( q \cdot r ) : R ) = c \thinspace q + c \thinspace r )$
+
+The conclusion is
+
+$$
+\exists y \in P , \forall q , \mathsf{act} \thinspace q \thinspace y = y + c \thinspace q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_apply_eq_add
+    (c : Q → ℕ)
+    (hc : ∀ q r, (c (q * r) : R) = c q + c r) :
+    ∃ y ∈ P, ∀ q, act q y = y + c q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Canonical"]
+    m1["RankBound"]
+    m2["Basic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Covers.Canonical](Canonical.lean) · [Covers.RankBound](RankBound.lean) · [Covers.Basic](Basic.lean) · [Covers.Main](Main.lean)
 
 ## Subdirectories
 
@@ -88,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateForms | 3 | [Covers/Main](Main.lean) → [HodgeTateForms/Main](../HodgeTateForms/Main.lean) |
 | Excision | 1 | [Covers/Canonical](Canonical.lean) → [Excision/KummerCoversPositiveCharacteristic](../Excision/KummerCoversPositiveCharacteristic.lean) |
 | MiddleConvolution | 1 | [Covers/Canonical](Canonical.lean) → [MiddleConvolution/RiemannRoch](../MiddleConvolution/RiemannRoch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

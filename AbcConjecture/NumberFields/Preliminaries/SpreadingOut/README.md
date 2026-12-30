@@ -16,17 +16,48 @@ One exit from this directory is [GenericRegular](GenericRegular.lean), imported 
 
 [SpreadingOut/GenericRegular](GenericRegular.lean) → [ThetaConstantRing/Main](../../ThetaHeights/ThetaConstantRing/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericRegular.lean](GenericRegular.lean#L77) at line 77
+## Statement of `totalDegree_genericFactor_le`
 
-~~~lean
-theorem exists_forall_isWeaklyRegular_tmul {rs : List R}
-~~~
+In this directory, [SpreadingOut.AbsolutelyIrreducible](AbsolutelyIrreducible.lean#L55) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralFibres.lean](IntegralFibres.lean#L35) at line 35
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem exists_forall_isDomain_fibre (A B R Ω : Type*) [CommRing A] [CharZero A] [Countable A]
-~~~
+- $( \mathsf{side} : \mathsf{monomialsLE} \thinspace \sigma \thinspace n \to \mathsf{FactorVars} \thinspace \sigma \thinspace n )$
+
+The conclusion is
+
+$$
+( \mathsf{genericFactor} \thinspace A \thinspace \sigma \thinspace n \thinspace \mathsf{side} ) . \mathsf{totalDegree} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma totalDegree_genericFactor_le
+    (n : ℕ)
+    (side : monomialsLE σ n → FactorVars σ n) :
+    (genericFactor A σ n side).totalDegree ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericEmpty"]
+    m1["AbsolutelyIrreducible"]
+    m2["HypersurfaceDomain"]
+    m3["GenericIntegral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SpreadingOut.GenericEmpty](GenericEmpty.lean) · [SpreadingOut.AbsolutelyIrreducible](AbsolutelyIrreducible.lean) · [SpreadingOut.HypersurfaceDomain](HypersurfaceDomain.lean) · [SpreadingOut.GenericIntegral](GenericIntegral.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ThetaHeights | 5 | [SpreadingOut/GenericRegular](GenericRegular.lean) → [ThetaConstantRing/Main](../../ThetaHeights/ThetaConstantRing/Main.lean) |
 | Projective | 1 | [SpreadingOut/Smoothness](Smoothness.lean) → [Projective/Localisation](../Projective/Localisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

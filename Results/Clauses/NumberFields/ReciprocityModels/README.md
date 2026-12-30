@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Results/Main](..
 
 [ReciprocityModels/Main](Main.lean) → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `algebraic_iff`
 
-~~~lean
-theorem MainClauses.ArithmeticGeometry.modelsAdic : MainClauses.ArithmeticGeometry.ModelsAdic := ⟨MainClauses.ArithmeticGeometry.models, fun _ _ _ L F _ _ ℓ r _ ι => adic inputs (s_forms inputs) L F ℓ r ι⟩
-~~~
+In this directory, [ReciprocityModels.AdicReciprocity](AdicReciprocity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CuspForms.lean](CuspForms.lean#L147) at line 147
+- $( e : \mathsf{Transfer} . \mathsf{Embeddings} )$
 
-~~~lean
-theorem s_forms : St_forms := fun H a ε rec L k _ F _ _ σ => by
-~~~
+- $( h : \mathsf{Has} \thinspace \sigma \thinspace \psi \thinspace A )$
+
+The conclusion is
+
+$$
+\mathsf{Algebraic} \thinspace \psi \leftrightarrow \mathsf{IsLAlgebraic} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraic_iff
+    (e : Transfer.Embeddings)
+    (h : Has σ ψ A) :
+    Algebraic ψ ↔ IsLAlgebraic A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdicStatement"]
+    m1["AdicReciprocity"]
+    m2["AdicTransport"]
+    m3["SymmetricPowerTwists"]
+    m4["Main"]
+    m5["SatakeTransport"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityModels.AdicStatement](AdicStatement.lean) · [ReciprocityModels.AdicReciprocity](AdicReciprocity.lean) · [ReciprocityModels.AdicTransport](AdicTransport.lean) · [LocalGlobal.SymmetricPowerTwists](../../../../Functoriality/Statements/Assembly/LocalGlobal/SymmetricPowerTwists.lean) · [ReciprocityModels.Main](Main.lean) · [AbelianVarieties.SatakeTransport](../../../AllFields/AbelianVarieties/SatakeTransport.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [ReciprocityModels/FiniteGroupUnitary](FiniteGroupUnitary.lean) → [Eigenforms/ArtinRepresentations](../../AutomorphicForms/Eigenforms/ArtinRepresentations.lean) |
 | AbelianVarieties | 1 | [ReciprocityModels/AdicTransport](AdicTransport.lean) → [AbstractNumberField/TateModuleTransport](../../AbelianVarieties/AbstractNumberField/TateModuleTransport.lean) |
 | GaloisRepresentations | 1 | [ReciprocityModels/FiniteGroupUnitary](FiniteGroupUnitary.lean) → [ArtinFormalism/FiniteImage](../../GaloisRepresentations/ArtinFormalism/FiniteImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

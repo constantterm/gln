@@ -16,17 +16,49 @@ One exit from this directory is [ValuedFields](ValuedFields.lean), imported by [
 
 [Modules/ValuedFields](ValuedFields.lean) → [Congruence/Defs](../../Congruence/Defs.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ValuedFields.lean](ValuedFields.lean#L172) at line 172
+## Statement of `layerAt_redMod`
 
-~~~lean
-theorem hasHull {γ : ℝ} (μ0 : 0 < μ) (dim : 𝒱.Above τ 0 (Y.unit * μ) (Y.unit * ν))
-~~~
+In this directory, [Modules.ThinLayers](ThinLayers.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeReduction.lean](LatticeReduction.lean#L108) at line 108
+- $( X : K . \mathsf{Sub} \thinspace \iota )$
 
-~~~lean
-theorem redMod_frame_bound_of_samp [w.IsMean] {T R : Set Site} {α μ η e κ ρ r : ℝ} (C : Samp K P) (cT : T.Countable) (cR : R.Countable) (d : Disjoint T R)
-~~~
+The conclusion is
+
+$$
+\mathsf{layerAt} \thinspace ( \mathsf{redMod} \thinspace \theta \thinspace X ) \thinspace s \thinspace t = \mathsf{redMod} \thinspace s \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerAt_redMod
+    (X : K.Sub ι) :
+    layerAt (redMod θ X) s t = redMod s X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeReduction"]
+    m1["ThinLayers"]
+    m2["CommutationWithReduction"]
+    m3["SmallerDepth"]
+    m4["FibreRelationLaw"]
+    m5["NetLaw"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modules.LatticeReduction](LatticeReduction.lean) · [Modules.ThinLayers](ThinLayers.lean) · [LatticeBases.CommutationWithReduction](../../Foundations/LatticeBases/CommutationWithReduction.lean) · [Modules.SmallerDepth](SmallerDepth.lean) · [Modules.FibreRelationLaw](FibreRelationLaw.lean) · [Series.NetLaw](../../Lift/NearModule/Series/NetLaw.lean)
 
 ## Files here
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DirectImage | 2 | [Modules/Basic](Basic.lean) → [DirectImage/Basic](../DirectImage/Basic.lean) |
 | Heights | 2 | [Modules/ValuedFields](ValuedFields.lean) → [Modules/LatticeLimit](../../Heights/CompleteSystems/Modules/LatticeLimit.lean) |
 | Pairing | 2 | [Modules/Basic](Basic.lean) → [Pairing/Defs](../Pairing/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

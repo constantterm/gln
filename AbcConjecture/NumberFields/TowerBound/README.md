@@ -16,17 +16,45 @@ One exit from this directory is [Bounds](Bounds.lean), imported by [AllDegrees/T
 
 [TowerBound/Bounds](Bounds.lean) → [TwoParameters/Defs](../AllDegrees/TwoParameters/Defs.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Bounds.lean](Bounds.lean#L10) at line 10
+## Statement of `mOf_succ_bounds`
 
-~~~lean
-def templateSize (a k : ℕ) : ℕ := (2 * k + 2) ^ 3 ^ (a ^ 2 + a + 8)
-~~~
+In this directory, [TowerBound.SizeBound](SizeBound.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SizeBound.lean](SizeBound.lean#L55) at line 55
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem sizesBelow : SizesBelow := by
-~~~
+The conclusion is
+
+$$
+l \le \mathsf{Cert} . \mathsf{mOf} \thinspace l + 1 \land \mathsf{Cert} . \mathsf{mOf} \thinspace l + 1 \le 2^{( l + 7 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mOf_succ_bounds
+    (l : ℕ) :
+    l ≤ Cert.mOf l + 1 ∧ Cert.mOf l + 1 ≤ 2 ^ (l + 7)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bounds"]
+    m1["SizeBound"]
+    m2["Effective.TowerBound"]
+    m3["TripleExponential.<br/>TowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowerBound.Bounds](Bounds.lean) · [TowerBound.SizeBound](SizeBound.lean) · [Effective.TowerBound](../Effective/TowerBound.lean) · [TripleExponential.TowerBound](../TripleExponential/TowerBound.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllDegrees | 2 | [TowerBound/Bounds](Bounds.lean) → [TwoParameters/Defs](../AllDegrees/TwoParameters/Defs.lean) |
 | TripleExponential | 2 | [TowerBound/SizeBound](SizeBound.lean) → [TripleExponential/TowerBound](../TripleExponential/TowerBound.lean) |
 | SizeFunction | 1 | [TowerBound/Bounds](Bounds.lean) → [SizeFunction/TowerSize](../SizeFunction/TowerSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

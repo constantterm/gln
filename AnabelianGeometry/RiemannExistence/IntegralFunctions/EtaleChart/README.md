@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RiemannExistence
 
 [EtaleChart/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `etaleChart_lemma8`
 
-~~~lean
-theorem chart (A : Type) [CommRing A] [Algebra ℂ A] [Algebra.Smooth ℂ A] (x : Pts A) :
-~~~
+In this directory, [EtaleChart.Part02](Part02.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L88) at line 88
+- $( h : \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem core {f g : Polynomial (MvPolynomial (Fin n) ℂ)} (hfm : f.Monic)
-~~~
+The conclusion is
+
+$$
+\mathsf{evp} \thinspace 0 \thinspace 0 \thinspace ( \mathsf{Polynomial} . C \thinspace h ) = \mathsf{MvPolynomial} . \mathsf{eval} \thinspace 0 \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem etaleChart_lemma8
+    (h : MvPolynomial (Fin n) ℂ) :
+    evp 0 0 (Polynomial.C h) = MvPolynomial.eval 0 h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part02"]
+    m2["Main"]
+    m3["ChartAndCompletion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[EtaleChart.Part01](Part01.lean) · [EtaleChart.Part02](Part02.lean) · [EtaleChart.Main](Main.lean) · [Assembly.ChartAndCompletion](../../Assembly/ChartAndCompletion.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [EtaleChart/Main](Main.lean) → [Assembly/ChartAndCompletion](../../Assembly/ChartAndCompletion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

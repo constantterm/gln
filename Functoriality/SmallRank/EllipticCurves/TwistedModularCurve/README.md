@@ -16,17 +16,52 @@ One exit from this directory is [UniformBigImage](UniformBigImage.lean), importe
 
 [TwistedModularCurve/UniformBigImage](UniformBigImage.lean) → [HasseWeil/Main](../HasseWeil/Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformBigImage.lean](UniformBigImage.lean#L211) at line 211
+## Statement of `mem_Gal`
 
-~~~lean
-lemma reduction_pointMap_eq_of_reduction_eq {A B : WeierstrassCurve K} {W' : WeierstrassCurve K'} (hA : Gd v π A W') (hB : Gd v π B W')
-~~~
+In this directory, [TwistedModularCurve.Completions](Completions.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Completions.lean](Completions.lean#L1000) at line 1000
+- $\lbrace k : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem twistedModularCurvePoint_of (pm : EllipticTateModule.T.PointMapAdditive) (n1 : EllipticTateModule.T.N1) (existenceProperty : EllipticTateModule.T.TateModuleExistence) (tdet : EllipticTateModule.…
-~~~
+- $\lbrace g : G \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace k \leftrightarrow \forall x \in k , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_Gal
+    {k : Fld}
+    {g : G} :
+    g ∈ Gal k ↔ ∀ x ∈ k, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalReduction"]
+    m1["Completions"]
+    m2["TorsionFields"]
+    m3["UniformBigImage"]
+    m4["Main02"]
+    m5["LocalPointsDefs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedModularCurve.NodalReduction](NodalReduction.lean) · [TwistedModularCurve.Completions](Completions.lean) · [TateModule.TorsionFields](../TateModule/TorsionFields.lean) · [TwistedModularCurve.UniformBigImage](UniformBigImage.lean) · [TwistedModularCurve.Main02](Main02.lean) · [TwistedModularCurve.LocalPointsDefs](LocalPointsDefs.lean)
 
 ## Files here
 
@@ -95,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 9 | [TwistedModularCurve/Completions](Completions.lean) → [MoretBailly/LocalFields](../../Curves/MoretBailly/LocalFields.lean) |
 | AutomorphicForms | 4 | [TwistedModularCurve/MonodromyDeterminant](MonodromyDeterminant.lean) → [AbelianSurfaceModularity/FrobeniusPowerSums](../../AutomorphicForms/AbelianSurfaceModularity/FrobeniusPowerSums.lean) |
 | ModularityOverCMFields | 3 | [TwistedModularCurve/BigImageStatements](BigImageStatements.lean) → [ModularityOverCMFields/LiftingWithBounds](../ModularityOverCMFields/LiftingWithBounds.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

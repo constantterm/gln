@@ -16,17 +16,58 @@ One exit from this directory is [Equivariance](Equivariance.lean), imported by [
 
 [ValuesOnCycles/Equivariance](Equivariance.lean) → [Operators/BoundaryTwistKernel](../BoundaryTwistKernel.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Equivariance.lean](Equivariance.lean#L57) at line 57
+## Statement of `nontrivial_dim`
 
-~~~lean
-theorem isPre_ker : τ.IsPre (ArtinAllFieldsProofs.TestSetAtoms.ker τ N) where
-~~~
+In this directory, [ValuesOnCycles.Main](Main.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L145) at line 145
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem onCycles (root : ∃ ζ : K, IsPrimitiveRoot ζ p) {w : Witt p}
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $( \mathsf{root} : \exists \zeta : K , \mathbf{N1} \thinspace \zeta \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`.
+
+The conclusion is
+
+$$
+\mathsf{Nontrivial} \thinspace ( \mathsf{Fin} \thinspace ( \mathsf{dimX} \thinspace K \thinspace N ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nontrivial_dim
+    {K : Type}
+    [Field K]
+    [NumberField K]
+    (root : ∃ ζ : K, IsPrimitiveRoot ζ p) :
+    Nontrivial (Fin (dimX K N))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TermOnBoxes"]
+    m1["Main"]
+    m2["Basic"]
+    m3["Assembly"]
+    m4["BoundaryTwistKernel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ValuesOnCycles.TermOnBoxes](TermOnBoxes.lean) · [ValuesOnCycles.Main](Main.lean) · [PreKernel.Basic](../../../../AllFieldsProofs/Operators/PreKernel/Basic.lean) · [PreKernelLift.Assembly](../../../../AllFieldsProofs/Operators/PreKernelLift/Assembly.lean) · [Operators.BoundaryTwistKernel](../BoundaryTwistKernel.lean)
 
 ## Files here
 
@@ -58,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BoundaryTwistKernel.lean | 2 | [ValuesOnCycles/Equivariance](Equivariance.lean) → [Operators/BoundaryTwistKernel](../BoundaryTwistKernel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

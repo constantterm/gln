@@ -16,17 +16,49 @@ One exit from this directory is [Conductor](Conductor.lean), imported by [DeRham
 
 [Zeros/Conductor](Conductor.lean) → [FiniteGeneration/Main](../DeRham/FiniteGeneration/Main.lean) → [DeRham/Main](../DeRham/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Conductor.lean](Conductor.lean#L79) at line 79
+## Statement of `outer_one`
 
-~~~lean
-theorem Ground.HasCurve.hasConductor (h : G.HasCurve V Q) {γ : ℝ} (two : 2 ≤ γ) (le : NumberField.logRootDiscr F ≤ γ) :
-~~~
+In this directory, [Zeros.CoverPairingOnProducts](CoverPairingOnProducts.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisPairingConductor.lean](GaloisPairingConductor.lean#L66) at line 66
+- $( D : \mathbb{R} \to \mathbb{R} )$
 
-~~~lean
-theorem conductorLE_of_atOne [Finite K] (h : SeesPrimes Q law)
-~~~
+The conclusion is
+
+$$
+\mathsf{outer} \thinspace D \thinspace ( 1 : K \to \mathbb{R} ) = \mathsf{base} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem outer_one
+    (D : ℝ → ℝ) :
+    outer D (1 : K → ℝ) = base D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CoverPairingOnProducts"]
+    m2["ContinuousSpectrum"]
+    m3["GaloisPairingConductor"]
+    m4["PairingInvolution"]
+    m5["Projector"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cover.Defs](../Cover/Defs.lean) · [Zeros.CoverPairingOnProducts](CoverPairingOnProducts.lean) · [Conductor.ContinuousSpectrum](../WeilPairing/Conductor/ContinuousSpectrum.lean) · [Zeros.GaloisPairingConductor](GaloisPairingConductor.lean) · [Zeros.PairingInvolution](PairingInvolution.lean) · [Spectrum.Projector](Spectrum/Projector.lean)
 
 ## Subdirectories
 
@@ -75,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphy | 3 | [Spectrum/TestFunctions](Spectrum/TestFunctions.lean) → [Completion/Phase](../Automorphy/Completion/Phase.lean) |
 | Character | 3 | [Zeros/Conductor](Conductor.lean) → [Character/Continuation](../Character/Continuation.lean) |
 | CurvesAndFibres.lean | 1 | [Zeros/Conductor](Conductor.lean) → [FontaineMazur/CurvesAndFibres](../CurvesAndFibres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

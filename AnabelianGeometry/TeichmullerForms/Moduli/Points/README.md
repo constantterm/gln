@@ -16,17 +16,49 @@ One exit from this directory is [Fibres](Fibres.lean), imported by [TeichmullerF
 
 [Points/Fibres](Fibres.lean) → [Hecke/PrymAtlas](../../Hecke/PrymAtlas.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Fibres.lean](Fibres.lean#L166) at line 166
+## Statement of `reduce_eq_zero_iff`
 
-~~~lean
-theorem exists_hasFrame (hg : 2 ≤ g) (ht : t S.boundary ≠ 0) (j : C₀.Presentation (S.fibre t)) {C : Curve g}
-~~~
+In this directory, [Points.Fibres](Fibres.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Components.lean](Components.lean#L195) at line 195
+- $\lbrace f : V \rbrace$
 
-~~~lean
-theorem exists_components : ∃ (r : ℕ) (𝒳 : Fin r → GenericCurve g P), ∀ 𝒴 : GenericCurve g P,
-~~~
+The conclusion is
+
+$$
+\rho \thinspace f = 0 \leftrightarrow f . 1 = 0 \lor f . 1^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduce_eq_zero_iff
+    {f : V} :
+    ρ f = 0 ↔ f.1 = 0 ∨ f.1⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedCurves"]
+    m1["Fibres"]
+    m2["SliceExistence"]
+    m3["Specialization"]
+    m4["UnionOfGoodReductions"]
+    m5["PrymAtlas"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Moduli.MarkedCurves](../MarkedCurves.lean) · [Points.Fibres](Fibres.lean) · [Moduli.SliceExistence](../SliceExistence.lean) · [Moduli.Specialization](../Specialization.lean) · [Points.UnionOfGoodReductions](UnionOfGoodReductions.lean) · [Hecke.PrymAtlas](../../Hecke/PrymAtlas.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Hecke | 1 | [Points/Fibres](Fibres.lean) → [Hecke/PrymAtlas](../../Hecke/PrymAtlas.lean) |
 | PluricanonicalForms | 1 | [Points/UnionOfGoodReductions](UnionOfGoodReductions.lean) → [PluricanonicalForms/Frames](../PluricanonicalForms/Frames.lean) |
 | Points.lean | 1 | [Points/Components](Components.lean) → [Moduli/Points](../Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

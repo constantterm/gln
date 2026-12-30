@@ -16,17 +16,50 @@ One exit from this directory is [CircleDivisible](CircleDivisible.lean), importe
 
 [CharacterExtension/CircleDivisible](CircleDivisible.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CircleDivisible.lean](CircleDivisible.lean#L18) at line 18
+## Statement of `placeCoord_mul`
 
-~~~lean
-theorem main : UnitaryCharacterExtension₂ := by
-~~~
+In this directory, [CharacterExtension.IdeleLemmas](IdeleLemmas.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L40) at line 40
+- $( w : \mathsf{InfinitePlace} \thinspace k )$
 
-~~~lean
-theorem main : St_base → UnitaryCharacterExtension₂ → ExistsCharacterWithLocalComponents := by
-~~~
+- $( x \thinspace y : \mathsf{EE} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{cz} \thinspace w \thinspace ( x \cdot y ) = \mathsf{cz} \thinspace w \thinspace x \cdot \mathsf{cz} \thinspace w \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeCoord_mul
+    (w : InfinitePlace k)
+    (x y : EE k) :
+    cz w (x * y) = cz w x * cz w y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdeleClassCharacters"]
+    m1["IdeleLemmas"]
+    m2["IdeleOrder"]
+    m3["CongruenceIdeles"]
+    m4["UnitCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.IdeleClassCharacters](../../../ConverseTheoremPreliminaries/IdeleClassCharacters.lean) · [CharacterExtension.IdeleLemmas](IdeleLemmas.lean) · [IsobaricUniqueness.IdeleOrder](../../IsobaricUniqueness/IdeleOrder.lean) · [CharacterExtension.CongruenceIdeles](CongruenceIdeles.lean) · [HeckeCharacters.UnitCharacter](../../GodementJacquet/HeckeCharacters/UnitCharacter.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanParameters | 1 | [CharacterExtension/Main](Main.lean) → [QuadraticInduction/HeckeCharacterExtension](../../ArchimedeanParameters/QuadraticInduction/HeckeCharacterExtension.lean) |
 | EveryPlace | 1 | [CharacterExtension/CircleDivisible](CircleDivisible.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | KernelsHeckeCharacters | 1 | [CharacterExtension/Main](Main.lean) → [KernelsHeckeCharacters/IdeleComponents](../../KernelsHeckeCharacters/IdeleComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

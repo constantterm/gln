@@ -16,17 +16,54 @@ One exit from this directory is [FibreMaps](FibreMaps.lean), imported by [Unrami
 
 [WithPoints/FibreMaps](FibreMaps.lean) → [BasedRings/Defs](../Defs.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreMaps.lean](FibreMaps.lean#L80) at line 80
+## Statement of `Iso.mem`
 
-~~~lean
-theorem Bas.iso {f W} (a : P.Iso α f W) {x} (e : ∀ i, P.φ i x = pu (α i) f) (u) : b.repr x u = W.count u := by
-~~~
+In this directory, [WithPoints.FibreMaps](FibreMaps.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BasisExistence.lean](BasisExistence.lean#L23) at line 23
+- $\lbrace f \thinspace W \thinspace u \rbrace$
 
-~~~lean
-theorem Pre.bas (P : Pre) : ∃ b s σ, P.Bas b s σ := by
-~~~
+- $( a : P . \mathsf{Iso} \thinspace \alpha \thinspace f \thinspace W )$
+
+- $( m : u \in W )$
+
+- $( i \thinspace j )$
+
+The conclusion is
+
+$$
+\exists t \in f . \mathsf{coeff} . \mathsf{support} , \mathsf{mon} \thinspace ( \alpha \thinspace i ) \thinspace t = P . y \thinspace i \thinspace u \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Iso.mem
+    {f W u}
+    (a : P.Iso α f W)
+    (m : u ∈ W)
+    (i j) :
+    ∃ t ∈ f.coeff.support, mon (α i) t = P.y i u j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasisExistence"]
+    m1["FibreMaps"]
+    m2["SymmetricGroup"]
+    m3["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WithPoints.BasisExistence](BasisExistence.lean) · [WithPoints.FibreMaps](FibreMaps.lean) · [Chamber.SymmetricGroup](../Chamber/SymmetricGroup.lean) · [BasedRings.Defs](../Defs.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Defs.lean | 1 | [WithPoints/FibreMaps](FibreMaps.lean) → [BasedRings/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

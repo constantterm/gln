@@ -16,17 +16,45 @@ One exit from this directory is [ClosedFamilies](ClosedFamilies.lean), imported 
 
 [EulerProductPoles/ClosedFamilies](ClosedFamilies.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClosedFamilies.lean](ClosedFamilies.lean#L10) at line 10
+## Statement of `eqc`
 
-~~~lean
-theorem main : GeneralLinearForms.EulerProductPoles.CuspSystemInClosedFamily := by
-~~~
+In this directory, [EulerProductPoles.AnalyticOrderLemmas](AnalyticOrderLemmas.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Heights.lean](Heights.lean#L11) at line 11
+- $( w \thinspace y \thinspace v : \mathbb{R} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → ClosedFamilyHeightsConstant := by
-~~~
+The conclusion is
+
+$$
+( ( 1 : \mathbb{C} ) + ( w : \mathbb{C} ) = 1 + ( y : \mathbb{C} ) + ( v : \mathbb{C} ) \cdot I ) \leftrightarrow ( w - y = 0 \land v = 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eqc
+    (w y v : ℝ) :
+    ((1 : ℂ) + (w : ℂ) = 1 + (y : ℂ) + (v : ℂ) * I) ↔ (w - y = 0 ∧ v = 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosedFamilyPoleOrders"]
+    m1["AnalyticOrderLemmas"]
+    m2["Statement"]
+    m3["AnalyticOrderSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[EulerProductPoles.ClosedFamilyPoleOrders](../../EulerProductPoles/ClosedFamilyPoleOrders.lean) · [EulerProductPoles.AnalyticOrderLemmas](AnalyticOrderLemmas.lean) · [TwistsAndConjugates.Statement](../../TwistsAndConjugates/Statement.lean) · [EulerProductPoles.AnalyticOrderSum](AnalyticOrderSum.lean)
 
 ## Files here
 
@@ -94,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RankinSelbergIntegrals | 6 | [EulerProductPoles/ResidueCardinalityPowers](ResidueCardinalityPowers.lean) → [EulerProducts/PositiveCoefficients](../RankinSelbergIntegrals/EulerProducts/PositiveCoefficients.lean) |
 | FinitePlaces | 2 | [EulerProductPoles/EulerFactorNonvanishing](EulerFactorNonvanishing.lean) → [FinitePlaces/PartialEulerProduct](../FinitePlaces/PartialEulerProduct.lean) |
 | GodementJacquet | 2 | [EulerProductPoles/ShiftsAndLevels](ShiftsAndLevels.lean) → [IsobaricShifts/NoShift](../GodementJacquet/IsobaricShifts/NoShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

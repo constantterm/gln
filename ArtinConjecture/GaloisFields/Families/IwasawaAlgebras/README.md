@@ -16,17 +16,54 @@ One exit from this directory is [FiniteOrderPointsCountable](FiniteOrderPointsCo
 
 [IwasawaAlgebras/FiniteOrderPointsCountable](FiniteOrderPointsCountable.lean) → [Assembly/Tower](../../../SolubleLayers/LinearMethod/Assembly/Tower.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOrderPointsCountable.lean](FiniteOrderPointsCountable.lean#L40) at line 40
+## Statement of `isMulTorsionFree_weightGroup₂`
 
-~~~lean
-theorem ArtinGalois.ZX.finiteOrderCountableAll_holds : ArtinGalois.ZX.FiniteOrderCountableAll := by
-~~~
+In this directory, [IwasawaAlgebras.NoetherianNormal](NoetherianNormal.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightAlgebrasNormal.lean](WeightAlgebrasNormal.lean#L6) at line 6
+- $( B : \mathsf{Base} )$
 
-~~~lean
-theorem normFin_holds : ArtinGalois.HidaTowerFiniteness.NormFin := by
-~~~
+- $( D : \mathsf{Datum} \thinspace B )$
+
+Here $\mathbf{N1}$ denotes `IsMulTorsionFree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \mathsf{WeightGroup} \thinspace D )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isMulTorsionFree_weightGroup₂
+    (B : Base)
+    (D : Datum B) :
+    IsMulTorsionFree (WeightGroup D)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IwasawaAlgebra.Main"]
+    m1["NoetherianNormal"]
+    m2["WeightGroup"]
+    m3["CoefficientRings.Main"]
+    m4["WeightAlgebrasNormal"]
+    m5["Normal"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwasawaAlgebra.Main](../../../SolubleLayers/Algebra/IwasawaAlgebra/Main.lean) · [IwasawaAlgebras.NoetherianNormal](NoetherianNormal.lean) · [IwasawaAlgebra.WeightGroup](../IwasawaAlgebra/WeightGroup.lean) · [CoefficientRings.Main](../../LocalFields/CoefficientRings/Main.lean) · [IwasawaAlgebras.WeightAlgebrasNormal](WeightAlgebrasNormal.lean) · [HidaFamilies.Normal](../../../SolubleLayers/AutomorphicForms/ChainsOfForms/HidaFamilies/Normal.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [IwasawaAlgebras/WeightAlgebrasNormal](WeightAlgebrasNormal.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
 | HidaTowers | 2 | [IwasawaAlgebras/Finiteness](Finiteness.lean) → [HidaTowers/PushforwardFinite](../HidaTowers/PushforwardFinite.lean) |
 | HidaPoints | 1 | [IwasawaAlgebras/FiniteOrderFactorization](FiniteOrderFactorization.lean) → [HidaPoints/UnderlyingPoint](../HidaPoints/UnderlyingPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

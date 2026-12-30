@@ -16,17 +16,52 @@ One exit from this directory is [Shape/RationalRepresentation](Shape/RationalRep
 
 [Shape/RationalRepresentation](Shape/RationalRepresentation.lean) → [Transport/FarBoxes](../Transport/FarBoxes.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Shape/RationalRepresentation.lean](Shape/RationalRepresentation.lean#L90) at line 90
+## Statement of `dist_bary_le`
 
-~~~lean
-theorem nonempty_far_real (conductor : T.LogConductor) {τ} (emb : B.embedding τ = σ.comp B.j) : Nonempty (Far (h.realRep hU) τ True) := by
-~~~
+In this directory, [Lattice.BarycentreLaws](BarycentreLaws.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RepresentationBoxes.lean](RepresentationBoxes.lean#L168) at line 168
+- $( \mathsf{pos} : 0 \le e )$
 
-~~~lean
-theorem eq_zero_of_inner {δ : ℕ → Λ} (E : Elements S (P := fun _ => G.points) fun k => G.pairingAt (δ k)) (far : ∀ k, 3 * F.far k ≤ (x k).u)
-~~~
+- $( \mathsf{le} : \forall k , \mathsf{dist} \thinspace ( z \thinspace k ) \thinspace ( z^{\prime} \thinspace k ) \le e )$
+
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace ( \mathsf{bary} \thinspace h \thinspace z ) \thinspace ( \mathsf{bary} \thinspace h \thinspace z^{\prime} ) \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_bary_le
+    (pos : 0 ≤ e)
+    (le : ∀ k, dist (z k) (z' k) ≤ e) :
+    dist (bary h z) (bary h z') ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalisedBarycentre"]
+    m1["BarycentreLaws"]
+    m2["Shear"]
+    m3["ApproximateAutomorphism"]
+    m4["Defs"]
+    m5["Barycentres"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lattice.NormalisedBarycentre](NormalisedBarycentre.lean) · [Lattice.BarycentreLaws](BarycentreLaws.lean) · [CrudeSubgroups.Shear](../../FineMarks/CrudeSubgroups/Shear.lean) · [Lattice.ApproximateAutomorphism](ApproximateAutomorphism.lean) · [NoPoles.Defs](../Infinity/NoPoles/Defs.lean) · [Windows.Barycentres](../Infinity/Windows/Barycentres.lean)
 
 ## Subdirectories
 
@@ -82,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Infinity | 20 | [Shape/RationalRepresentation](Shape/RationalRepresentation.lean) → [Sign/Main](../Infinity/Sign/Main.lean) |
 | Transport | 2 | [Shape/RationalRepresentation](Shape/RationalRepresentation.lean) → [Transport/FarBoxes](../Transport/FarBoxes.lean) |
 | Fibres | 1 | [Lattice/NormalisedBarycentre](NormalisedBarycentre.lean) → [SharpCells/PolynomialSize](../Fibres/SharpCells/PolynomialSize.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

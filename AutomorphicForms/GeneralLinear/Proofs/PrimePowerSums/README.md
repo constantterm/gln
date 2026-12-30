@@ -16,17 +16,62 @@ One exit from this directory is [Divergence](Divergence.lean), imported by [Gene
 
 [PrimePowerSums/Divergence](Divergence.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Divergence.lean](Divergence.lean#L10) at line 10
+## Statement of `bound`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → EulerProductPoles.St_pair → PrimePowerMeans.PrimePowerMeanLinearCombination → PrimePowerMeans.PrimePowerMeanOfSummable → PrimePowerMeans.HigherPrimePowersMeanZer…
-~~~
+In this directory, [PrimePowerSums.UniformBound](UniformBound.lean#L10) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformBound.lean](UniformBound.lean#L63) at line 63
+- $( Q \thinspace \tau \thinspace a : \mathbb{R} )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_q2 → PrimePowerLogSumsConverge := by
-~~~
+- $( n \thinspace j : \mathbb{N} )$
+
+- $( \mathsf{hQ} : 2 \le Q )$
+
+- $( h \tau : 0 \lt \tau )$
+
+- $( \mathsf{ha} : a \le n \cdot \tau )$
+
+- $( \mathsf{hj} : n \le j )$
+
+The conclusion is
+
+$$
+( Q^{j} )^{( - \tau )} \le Q^{( - a )} \cdot ( 2^{( n \cdot \tau )} \cdot ( 2^{( - \tau )} )^{j} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma bound
+    (Q τ a : ℝ)
+    (n j : ℕ)
+    (hQ : 2 ≤ Q)
+    (hτ : 0 < τ)
+    (ha : a ≤ n * τ)
+    (hj : n ≤ j) :
+    (Q ^ j) ^ (-τ) ≤ Q ^ (-a) * (2 ^ (n * τ) * (2 ^ (-τ)) ^ j)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["UniformBound"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["Divergence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[PrimePowerSums.Statement](../../PrimePowerSums/Statement.lean) · [PrimePowerSums.UniformBound](UniformBound.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [PrimePowerSums.Divergence](Divergence.lean)
 
 ## Files here
 
@@ -52,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 2 | [PrimePowerSums/Divergence](Divergence.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Ultrapower](Ultrapower.lean), imported by [Rati
 
 [ClosedConstants/Ultrapower](Ultrapower.lean) → [Curves/Main](../Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Ultrapower.lean](Ultrapower.lean#L43) at line 43
+## Statement of `neutral_iff`
 
-~~~lean
-theorem solvesCocycles_strict {C : Constants L} (s : C.HasSwaps) (h : C.SolvesCocycles) : (Λ.cls fun _ => C.toClass).SolvesCocycles := by
-~~~
+In this directory, [ClosedConstants.StepClosedField](StepClosedField.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [CoverBaseChange.lean](CoverBaseChange.lean#L47) at line 47
+The conclusion is
 
-~~~lean
-theorem exists_large_extension_with_probes (fin : FiniteHeight (N.act · A)) (inj : Function.Injective (N.act · A)) :
-~~~
+$$
+\mathsf{Neutral} \thinspace ( e \thinspace X ) \leftrightarrow \mathsf{Neutral} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem neutral_iff :
+    Neutral (e X) ↔ Neutral X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["StepClosedField"]
+    m2["Main"]
+    m3["LimitSections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Integers.Basic](../../../Foundations/Integers/Basic.lean) · [ClosedConstants.StepClosedField](StepClosedField.lean) · [RiemannRoch.Main](../../../Foundations/RiemannRoch/Main.lean) · [ClosedConstants.LimitSections](LimitSections.lean)
 
 ## Files here
 
@@ -57,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 3 | [ClosedConstants/CoverBaseChange](CoverBaseChange.lean) → [Curves/Main](../Main.lean) |
 | Isotropic | 1 | [ClosedConstants/Ultrapower](Ultrapower.lean) → [Isotropic/UltrafilterField](../../Isotropic/UltrafilterField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

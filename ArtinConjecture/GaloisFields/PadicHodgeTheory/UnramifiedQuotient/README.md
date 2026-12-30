@@ -16,17 +16,52 @@ One exit from this directory is [ConstantOnComponents](ConstantOnComponents.lean
 
 [UnramifiedQuotient/ConstantOnComponents](ConstantOnComponents.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstantOnComponents.lean](ConstantOnComponents.lean#L177) at line 177
+## Statement of `unr_le`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.unramifiedOnComponentOfKisin_holds : ArtinGalois.AutomorphyLiftingGlobalData.UnramifiedOnComponentOfKisin := ArtinGaloisProofs.UnramifiedQuotientOnCompone…
-~~~
+In this directory, [UnramifiedQuotient.RankBound](RankBound.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankBound.lean](RankBound.lean#L48) at line 48
+- $( H : \mathsf{Subgroup} \thinspace ( \Gamma \thinspace p ) )$
 
-~~~lean
-theorem unr_lower (H : Subgroup (Γ p)) (W : LocalGaloisMatrixFunction p n) (r : ℕ)
-~~~
+- $( W : \mathbf{N1} \thinspace p \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `LocalGaloisMatrixFunction`.
+
+The conclusion is
+
+$$
+\mathsf{UnrQuot} \thinspace H \thinspace W \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unr_le
+    (H : Subgroup (Γ p))
+    (W : LocalGaloisMatrixFunction p n) :
+    UnrQuot H W ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlopesAndUnitCriterion"]
+    m1["RankBound"]
+    m2["ConstantOnComponents"]
+    m3["Part01"]
+    m4["PowersInOpenSubgroup"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SlopesAndWeights.SlopesAndUnitCriterion](../../Statements/SlopesAndWeights/SlopesAndUnitCriterion.lean) · [UnramifiedQuotient.RankBound](RankBound.lean) · [UnramifiedQuotient.ConstantOnComponents](ConstantOnComponents.lean) · [AutomorphyLifting.Part01](../../Assembly/AutomorphyLifting/Part01.lean) · [Slopes.PowersInOpenSubgroup](../Slopes/PowersInOpenSubgroup.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [UnramifiedQuotient/ConstantOnComponents](ConstantOnComponents.lean) → [AutomorphyLifting/Part01](../../Assembly/AutomorphyLifting/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

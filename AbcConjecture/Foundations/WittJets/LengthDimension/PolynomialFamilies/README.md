@@ -16,11 +16,48 @@ One exit from this directory is [SubquotientAction](SubquotientAction.lean), imp
 
 [PolynomialFamilies/SubquotientAction](SubquotientAction.lean) → [LengthDimension/Subquotient](../Subquotient.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SubquotientAction.lean](SubquotientAction.lean#L107) at line 107
+## Statement of `act_mul`
 
-~~~lean
-theorem exists_poly {M : FiniteLengthSystem.{0} (PrimeFieldClosure₂ p)} {ι : Type} (G : Grd M ι) (F : WittPolynomials.Pt p B (PrimeFieldClosure₂ p) → M.toPP.defEnd)
-~~~
+In this directory, [PolynomialFamilies.SubquotientAction](SubquotientAction.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hf} : f \in \mathsf{keepAlg} \thinspace b \thinspace a )$
+
+- $( \mathsf{hg} : g \in \mathsf{keepAlg} \thinspace b \thinspace a )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace h \thinspace ( f \cdot g ) = \mathsf{act} \thinspace h \thinspace f \cdot \mathsf{act} \thinspace h \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mul
+    (hf : f ∈ keepAlg b a)
+    (hg : g ∈ keepAlg b a) :
+    act h (f * g) = act h f * act h g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Calculus"]
+    m1["SubquotientAction"]
+    m2["ConjugateTranslation"]
+    m3["Subquotient"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DefinableSubmodules.Calculus](../../../Preliminaries/DefinableSubmodules/Calculus.lean) · [PolynomialFamilies.SubquotientAction](SubquotientAction.lean) · [LengthDimension.ConjugateTranslation](../ConjugateTranslation.lean) · [LengthDimension.Subquotient](../Subquotient.lean)
 
 ## Files here
 
@@ -46,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Subquotient.lean | 1 | [PolynomialFamilies/SubquotientAction](SubquotientAction.lean) → [LengthDimension/Subquotient](../Subquotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

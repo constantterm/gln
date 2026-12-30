@@ -16,17 +16,47 @@ One exit from this directory is [Jets/JetsAtReading](Jets/JetsAtReading.lean), i
 
 [Jets/JetsAtReading](Jets/JetsAtReading.lean) → [LocalValues/NearModulesEnv](../Families/LocalValues/NearModulesEnv.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Jets/JetsAtReading.lean](Jets/JetsAtReading.lean#L45) at line 45
+## Statement of `spareCopy_notMem`
 
-~~~lean
-theorem jetHom_C (r : S) : jH e (.C r) = r • 1 := by
-~~~
+In this subtree, [Carriers.SmallerModulus](Carriers/SmallerModulus.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets/Main.lean](Jets/Main.lean#L178) at line 178
+- $( o : \forall x \in X^{\prime} , x \lt b )$
 
-~~~lean
-theorem jetProperty_holds : JetProperty := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e h => Cx.jets (e ▸ h)
-~~~
+The conclusion is
+
+$$
+\forall x \in X , \mathsf{sp} \thinspace b \thinspace a \thinspace x \notin X^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spareCopy_notMem
+    (o : ∀ x ∈ X', x < b) :
+    ∀ x ∈ X, sp b a x ∉ X'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowLemmas"]
+    m1["SmallerModulus"]
+    m2["Freeness"]
+    m3["InnerProductUpward"]
+    m4["LongMap"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Carriers.RowLemmas](Carriers/RowLemmas.lean) · [Carriers.SmallerModulus](Carriers/SmallerModulus.lean) · [Carriers.Freeness](Carriers/Freeness.lean) · [Carriers.InnerProductUpward](Carriers/InnerProductUpward.lean) · [PeriodBound.LongMap](../Statements/PeriodBound/LongMap.lean)
 
 ## Subdirectories
 
@@ -60,5 +90,3 @@ theorem jetProperty_holds : JetProperty := fun _ _ _ _ _ => .of_forall fun _ _ _
 | Assembly | 7 | [Carriers/CellsAndAtoms](Carriers/CellsAndAtoms.lean) → [PeriodBound/Ties](../Assembly/PeriodBound/Ties.lean) |
 | Statements | 6 | [Jets/JetsOnBranches](Jets/JetsOnBranches.lean) → [PeriodBound/NodeJets](../Statements/PeriodBound/NodeJets.lean) |
 | RigidGeometry | 5 | [Carriers/CellsAndAtoms](Carriers/CellsAndAtoms.lean) → [NodeToDisc/Rays](../RigidGeometry/NodeToDisc/Rays.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

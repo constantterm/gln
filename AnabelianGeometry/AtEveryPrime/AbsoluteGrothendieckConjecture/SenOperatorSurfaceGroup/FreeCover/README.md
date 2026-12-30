@@ -16,17 +16,44 @@ One exit from this directory is [InterpolationStatements](InterpolationStatement
 
 [FreeCover/InterpolationStatements](InterpolationStatements.lean) → [WeightMultiplicities/IntermediateStatements](../../WeightMultiplicities/IntermediateStatements.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InterpolationStatements.lean](InterpolationStatements.lean#L12) at line 12
+## Statement of `specialLift_conj_cyclotomic_scaling_atEveryPrime`
 
-~~~lean
-def FreeCoverSenDerivativeDataAtEveryPrime {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this directory, [FreeCover.SpecialLiftConjugates](SpecialLiftConjugates.lean#L10) gives the following theorem. Section variables and instances remain in scope.
 
-From [ColumnIdentity.lean](ColumnIdentity.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `ColLift_Cut_atEveryPrime`.
 
-~~~lean
-theorem columnIdentity_holds_atEveryPrime : Col_Cut_atEveryPrime p :=
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specialLift_conj_cyclotomic_scaling_atEveryPrime :
+    ColLift_Cut_atEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ColumnGroupStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.FreeCover.SpecialLiftConjugates"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.FreeCover.SpecialLiftConjugates"]
+    m3["ColumnIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FreeCover.ColumnGroupStatements](ColumnGroupStatements.lean) · [FreeCover.SpecialLiftConjugates](SpecialLiftConjugates.lean) · [FreeCover.SpecialLiftConjugates](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/FreeCover/SpecialLiftConjugates.lean) · [FreeCover.ColumnIdentity](ColumnIdentity.lean)
 
 ## Files here
 
@@ -71,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [FreeCover/ColumnIdentity](ColumnIdentity.lean) → [SenOperatorSurfaceGroup/Main](../Main.lean) |
 | WeightIdentity | 1 | [FreeCover/Statement](Statement.lean) → [WeightIdentity/Main](../WeightIdentity/Main.lean) |
 | WeightMultiplicities | 1 | [FreeCover/InterpolationStatements](InterpolationStatements.lean) → [WeightMultiplicities/IntermediateStatements](../../WeightMultiplicities/IntermediateStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

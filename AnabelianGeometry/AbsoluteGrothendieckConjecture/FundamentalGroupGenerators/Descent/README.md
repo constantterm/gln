@@ -16,17 +16,49 @@ One exit from this directory is [FiniteQuotients](FiniteQuotients.lean), importe
 
 [Descent/FiniteQuotients](FiniteQuotients.lean) → [FundamentalGroupGenerators/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteQuotients.lean](FiniteQuotients.lean#L9) at line 9
+## Statement of `exists_transcendental_single_pole`
 
-~~~lean
-theorem finite_quotient_descends_to_galois_extension : Desc_Cut := by
-~~~
+In this directory, [Descent.SinglePoleFunction](SinglePoleFunction.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SinglePoleCoordinate.lean](SinglePoleCoordinate.lean#L28) at line 28
+- $( P : \mathsf{Place} \thinspace k \thinspace M )$
 
-~~~lean
-theorem exists_coordinate_single_pole : Rec_Cut := by
-~~~
+The conclusion is
+
+$$
+\exists u : M , \mathsf{Transcendental} \thinspace k \thinspace u \land \forall V : \mathsf{Place} \thinspace k \thinspace M , V \ne P \to 0 \le \mathsf{ord} \thinspace V \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_transcendental_single_pole
+    (P : Place k M) :
+    ∃ u : M, Transcendental k u ∧ ∀ V : Place k M, V ≠ P → 0 ≤ ord V u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRoch"]
+    m1["SinglePoleFunction"]
+    m2["RiemannHurwitz"]
+    m3["Divisors"]
+    m4["SinglePoleCoordinate"]
+    m5["SemilinearGenus"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FunctionFields.RiemannRoch](../../FunctionFields/RiemannRoch.lean) · [Descent.SinglePoleFunction](SinglePoleFunction.lean) · [FunctionFields.RiemannHurwitz](../../FunctionFields/RiemannHurwitz.lean) · [FunctionFields.Divisors](../../FunctionFields/Divisors.lean) · [Descent.SinglePoleCoordinate](SinglePoleCoordinate.lean) · [FieldIsomorphism.SemilinearGenus](../../CurveGroupIsomorphisms/FieldIsomorphism/SemilinearGenus.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CurveGroupIsomorphisms | 2 | [Descent/AutomorphismLifting](AutomorphismLifting.lean) → [FieldIsomorphism/PointsEquivariance](../../CurveGroupIsomorphisms/FieldIsomorphism/PointsEquivariance.lean) |
 | Main.lean | 2 | [Descent/FiniteQuotients](FiniteQuotients.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | PuncturedLine | 1 | [Descent/AutomorphismLifting](AutomorphismLifting.lean) → [Inertia/Places](../../PuncturedLine/Inertia/Places.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

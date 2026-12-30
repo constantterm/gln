@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TruncatedExpansions/Main](Main.lean) → [InvariantCentralSubgroup/ProLSurfaceGroups](../ProLSurfaceGroups.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L52) at line 52
+## Statement of `conj_mem_der`
 
-~~~lean
-theorem TauH_of (hSig : TwistSubOneRaisesOrder l) (hDel : GroupLikeDeformedCoproduct l) (hPsi : FilteredAlgebraMapExists l)
-~~~
+In this directory, [TruncatedExpansions.LocallyConstantMaps](LocallyConstantMaps.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelRepresentation.lean](LevelRepresentation.lean#L123) at line 123
+- $( x : G )$
 
-~~~lean
-theorem exists_algHom_psiEq_of_continuous_endomorphism (hPsi : FilteredAlgebraMapExists l) (D : LevelRepresentationData l A B x c n) (h : IsHNNPresentation l A B x c) (φ : G →* G)
-~~~
+The conclusion is
+
+$$
+\forall g \in \mathsf{Der} \thinspace G , x \cdot g \cdot x^{-1} \in \mathsf{Der} \thinspace G
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem_der
+    (x : G) :
+    ∀ g ∈ Der G, x * g * x⁻¹ ∈ Der G
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LocallyConstantMaps"]
+    m2["IntermediateStatements"]
+    m3["EndomorphismMonoid"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TruncatedExpansions.LocallyConstantMaps](LocallyConstantMaps.lean) · [InvariantCentralSubgroup.IntermediateStatements](../IntermediateStatements.lean) · [TruncatedExpansions.EndomorphismMonoid](EndomorphismMonoid.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProLSurfaceGroups.lean | 1 | [TruncatedExpansions/Main](Main.lean) → [InvariantCentralSubgroup/ProLSurfaceGroups](../ProLSurfaceGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

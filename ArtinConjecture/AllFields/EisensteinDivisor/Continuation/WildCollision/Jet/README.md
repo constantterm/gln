@@ -16,17 +16,50 @@ One exit from this directory is [GeneralPoint](GeneralPoint.lean), imported by [
 
 [Jet/GeneralPoint](GeneralPoint.lean) → [WildCollision/CharacterJet](../CharacterJet.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [GeneralPoint.lean](GeneralPoint.lean#L41) at line 41
+## Statement of `exists_U₀`
 
-~~~lean
-theorem exists_coll [CharP z.k p] {α : Root F n} (cl : RootClean b S α) (hz : z.ker = (upt n b S).rootIdeal α ⊔ I0 n b S) :
-~~~
+In this directory, [Jet.Units](Units.lean#L94) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L69) at line 69
+- $\lbrace \eta \rbrace$
 
-~~~lean
-theorem Two.isJet (mv : Moves S A X) {w : P} (w0 : o w ≠ 0) {s : k} (s0 : s ≠ 0) {M : P → (F.G → ZMod p) → k} (M1 : ∀ μ, M μ 1 = o μ)
-~~~
+- $( h : \eta \in S . \mathsf{homs} \thinspace \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists a \in S . U_{0} , S . \mathsf{kummerClass} \thinspace a = \mathsf{bar} \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_U₀
+    {η}
+    (h : η ∈ S.homs ℤ_[p]) :
+    ∃ a ∈ S.U₀, S.kummerClass a = bar η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalInvariants"]
+    m1["Units"]
+    m2["InitialPointLemmas"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Jet.LocalInvariants](LocalInvariants.lean) · [Jet.Units](Units.lean) · [Monodromy.InitialPointLemmas](../../../../Monodromy/InitialPointLemmas.lean) · [Jet.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CharacterJet.lean | 3 | [Jet/GeneralPoint](GeneralPoint.lean) → [WildCollision/CharacterJet](../CharacterJet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

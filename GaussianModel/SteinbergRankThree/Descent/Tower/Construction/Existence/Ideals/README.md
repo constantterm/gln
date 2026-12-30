@@ -16,11 +16,52 @@ One exit from this directory is [SchwarzLemma](SchwarzLemma.lean), imported by [
 
 [Ideals/SchwarzLemma](SchwarzLemma.lean) → [Sections/StaircaseVanishing](../Sections/StaircaseVanishing.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [SchwarzLemma.lean](SchwarzLemma.lean#L83) at line 83
+## Statement of `pow_le₃`
 
-~~~lean
-theorem hamming_coprime_of_orthogonal (h : O.Small B) (h' : O.Small B') {z z' : RankTwoForms.Centre K L} (e : z.toHom = z'.toHom) (top : Tendsto u (hyperfilter ℕ) atTop) (p : 0 < l) (p' : 0 < l')
-~~~
+In this directory, [Ideals.SchwarzLemma](SchwarzLemma.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( p : 0 \lt l )$
+
+- $( n )$
+
+The conclusion is
+
+$$
+O . \mathsf{ham} \thinspace z \thinspace B \thinspace n^{l} \le O . \mathsf{ham} \thinspace z \thinspace B \thinspace ( l \cdot n )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_le₃
+    (p : 0 < l)
+    (n) :
+    O.ham z B n ^ l ≤ O.ham z B (l * n)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower.Ideals.<br/>SchwarzLemma"]
+    m1["Existence.Ideals.<br/>SchwarzLemma"]
+    m2["HammingIdeal"]
+    m3["StaircaseVanishing"]
+    m4["BallIdeals"]
+    m5["BallMass"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ideals.SchwarzLemma](../../../../../../RankTwo/HybridCorrelationCriterion/Tower/Ideals/SchwarzLemma.lean) · [Ideals.SchwarzLemma](SchwarzLemma.lean) · [Nagata.HammingIdeal](../../Nagata/HammingIdeal.lean) · [Sections.StaircaseVanishing](../Sections/StaircaseVanishing.lean) · [Sections.BallIdeals](../Sections/BallIdeals.lean) · [ProductBalls.BallMass](../ProductBalls/BallMass.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProductBalls | 2 | [Ideals/SchwarzLemma](SchwarzLemma.lean) → [ProductBalls/BallMass](../ProductBalls/BallMass.lean) |
 | Sections | 2 | [Ideals/SchwarzLemma](SchwarzLemma.lean) → [Sections/BallIdeals](../Sections/BallIdeals.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

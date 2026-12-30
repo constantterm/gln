@@ -16,17 +16,44 @@ One exit from this directory is [Part01](Part01.lean), imported by [Curves/Part0
 
 [Part05/Part01](Part01.lean) → [Part06/Part05](../../Part06/Part05.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L11) at line 11
+## Statement of `ordinaryIndexIsPrimePower_holds`
 
-~~~lean
-theorem discOfPole_of_padicSubfieldFreeCriterion (fr : TowerFrameLemma) (fl : V.HyperellipticLayerLemma) : DiscOfPole := by
-~~~
+In this directory, [Part05.Part02](Part02.lean#L8) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L8) at line 8
+Here $\mathbf{N1}$ denotes `OrdinaryIndexIsPrimePower`.
 
-~~~lean
-theorem ordinaryIndexIsPrimePower_holds : OrdinaryIndexIsPrimePower := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ordinaryIndexIsPrimePower_holds :
+    OrdinaryIndexIsPrimePower
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part04"]
+    m1["Part02"]
+    m2["Lemmas.Part05"]
+    m3["Part06.Part05"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Section20.Part04](../../LemmasTwentyTwo/Section20/Part04.lean) · [Part05.Part02](Part02.lean) · [Lemmas.Part05](../Lemmas/Part05.lean) · [Part06.Part05](../../Part06/Part05.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part06 | 2 | [Part05/Part01](Part01.lean) → [Part06/Part05](../../Part06/Part05.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

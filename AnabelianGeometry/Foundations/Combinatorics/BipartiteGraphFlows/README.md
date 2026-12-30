@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [BipartiteGraphFlows/Main](Main.lean) → [CurveModels/Part19](../../Assembly/CurveModels/Part19.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `twoLe`
 
-~~~lean
-theorem bipartiteGraphFlows_holds : GraphFlowStatement := by
-~~~
+In this directory, [BipartiteGraphFlows.Leaves](Leaves.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Leaves.lean](Leaves.lean#L96) at line 96
+- $\lbrace X : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem hasLeaf (p : ℕ) [Fact p.Prime] (a : E → V) (a' : E → V')
-~~~
+- $( b : E \to X )$
+
+- $( F : \mathsf{Finset} \thinspace E )$
+
+- $( h : \forall \mathsf{e0} \in F , \exists e \in F , b \thinspace e = b \thinspace \mathsf{e0} \land e \ne \mathsf{e0} )$
+
+The conclusion is
+
+$$
+2 \cdot ( F . \mathsf{image} \thinspace b ) . \mathsf{card} \le F . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem twoLe
+    {X : Type}
+    (b : E → X)
+    (F : Finset E)
+    (h : ∀ e0 ∈ F, ∃ e ∈ F, b e = b e0 ∧ e ≠ e0) :
+    2 * (F.image b).card ≤ F.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Leaves"]
+    m1["Main"]
+    m2["Part19"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BipartiteGraphFlows.Leaves](Leaves.lean) · [BipartiteGraphFlows.Main](Main.lean) · [CurveModels.Part19](../../Assembly/CurveModels/Part19.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 2 | [BipartiteGraphFlows/Main](Main.lean) → [CurveModels/Part18](../../Assembly/CurveModels/Part18.lean) |
 | Curves | 2 | [BipartiteGraphFlows/Main](Main.lean) → [PrimePowerClasses/Main](../../Curves/PrimePowerClasses/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

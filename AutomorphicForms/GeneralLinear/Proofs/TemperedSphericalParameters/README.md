@@ -16,17 +16,56 @@ One exit from this directory is [Global/Main](Global/Main.lean), imported by [Ge
 
 [Global/Main](Global/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Global/Main.lean](Global/Main.lean#L10) at line 10
+## Statement of `zero`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → AdelicAnalysis.CharacterWeakApproximation → ReductionTheory.St_sl → ConverseTheoremPreliminaries.SliceMeasureIntegration → ClassAdmissibility.St_no …
-~~~
+In this directory, [TemperedSphericalParameters.SphericalTemperedness](SphericalTemperedness.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Integrability/Main.lean](Integrability/Main.lean#L68) at line 68
+- $( l \thinspace l^{\prime} : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → ArchimedeanRankinSelberg.St_lin → ArchimedeanWhittakerIntegrals.St_sc → TemperedSphericalParameters.St_int …
-~~~
+- $( h : \forall z \in l , 0 \le z . \mathsf{re} )$
+
+- $( h^{\prime} : \forall z \in l^{\prime} , 0 \le z . \mathsf{re} )$
+
+- $( e : ( l + l^{\prime} ) . \mathsf{sum} . \mathsf{re} = 0 )$
+
+The conclusion is
+
+$$
+\forall z \in l , z . \mathsf{re} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zero
+    (l l' : Multiset ℂ)
+    (h : ∀ z ∈ l, 0 ≤ z.re)
+    (h' : ∀ z ∈ l', 0 ≤ z.re)
+    (e : (l + l').sum.re = 0) :
+    ∀ z ∈ l, z.re = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Infinitesimal<br/>CharacterSpace"]
+    m1["SphericalTemperedness"]
+    m2["ClassData"]
+    m3["UnitaryConjugation"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ExactTransfers.InfinitesimalCharacterSpace](../ExactTransfers/InfinitesimalCharacterSpace.lean) · [TemperedSphericalParameters.SphericalTemperedness](SphericalTemperedness.lean) · [GlobalArchimedeanVectors.ClassData](../GlobalArchimedeanVectors/ClassData.lean) · [Archimedean.UnitaryConjugation](../SphericalVectors/Archimedean/UnitaryConjugation.lean) · [EveryPlace.Assembly](../../EveryPlace/Assembly.lean)
 
 ## Subdirectories
 
@@ -69,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 4 | [Global/Main](Global/Main.lean) → [EveryPlace/Assembly](../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

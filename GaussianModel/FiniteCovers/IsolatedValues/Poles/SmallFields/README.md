@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [IsolatedValues/P
 
 [SmallFields/Main](Main.lean) → [Poles/Algebraicity](../Algebraicity.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L50) at line 50
+## Statement of `bound_pos`
 
-~~~lean
-theorem exists_scales (x : ℝ) : ∃ (K : Type) (_ : Field K) (_ : Algebra ℝ K) (k : Subfield K), Uncountable k ∧ (∃ l, HasScales k l) ∧
-~~~
+In this directory, [SmallFields.Fields](Fields.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Scales.lean](Scales.lean#L41) at line 41
+- $( \kappa \thinspace \Lambda : \mathbb{N} )$
 
-~~~lean
-theorem hasScales : HasScales F.k F.scales where
-~~~
+The conclusion is
+
+$$
+0 \lt \mathsf{bound} \thinspace \kappa \thinspace \Lambda
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bound_pos
+    (κ Λ : ℕ) :
+    0 < bound κ Λ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fields"]
+    m1["IndependentLists"]
+    m2["Scales"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[SmallFields.Fields](Fields.lean) · [SmallFields.IndependentLists](IndependentLists.lean) · [SmallFields.Scales](Scales.lean)
 
 ## Files here
 
@@ -57,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Algebraicity.lean | 1 | [SmallFields/Main](Main.lean) → [Poles/Algebraicity](../Algebraicity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

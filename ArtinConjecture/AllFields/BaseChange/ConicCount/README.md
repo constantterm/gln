@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [BaseChange/Artin
 
 [ConicCount/Main](Main.lean) → [Artin/Unique](../Artin/Unique.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `mul_mem`
 
-~~~lean
-theorem dvdAt_of_links (hF : IsFrame S 𝓝 ψ υ) (hθ : IsSystem S 𝓝 υ 1 θ) (hΘ : IsSystem S 𝓝 υ m Θ) (hi : IsInertPow S 𝓝 ψ m θ Θ)
-~~~
+In this directory, [ConicCount.IwasawaDerivations](IwasawaDerivations.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L17) at line 17
+- $[ \mathsf{pr} : P . \mathsf{IsPrime} ]$
 
-~~~lean
-structure IsFrame (𝓝 : Set (Ideal S.Λ)) (ψ : F.G → ℤ_[p]) (υ : ∀ T : F.Lev, Iwasawa A T.LevelClassGroup) : Prop where
-~~~
+- $( \mathsf{hP} : \mathsf{fib} \thinspace T \thinspace W \le P )$
+
+- $( \mathsf{hx} : x \in P )$
+
+The conclusion is
+
+$$
+h . D \thinspace ( x \cdot y ) \in P \leftrightarrow h . D \thinspace x \in P \lor y \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_mem
+    [pr : P.IsPrime]
+    (hP : fib T W ≤ P)
+    (hx : x ∈ P) :
+    h.D (x * y) ∈ P ↔ h.D x ∈ P ∨ y ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IwasawaDerivations"]
+    m2["MemLp"]
+    m3["Lemmas"]
+    m4["AuxiliaryPrime"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConicCount.Defs](Defs.lean) · [ConicCount.IwasawaDerivations](IwasawaDerivations.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [Monodromy.Lemmas](../../Monodromy/Lemmas.lean) · [ConicCount.AuxiliaryPrime](AuxiliaryPrime.lean) · [TriplePole.Main](../../EisensteinDivisor/Ladder/TriplePole/Main.lean)
 
 ## Files here
 
@@ -68,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FormalExpansion | 4 | [ConicCount/Defs](Defs.lean) → [FormalExpansion/Components](../FormalExpansion/Components.lean) |
 | Artin | 2 | [ConicCount/Main](Main.lean) → [Artin/Main](../Artin/Main.lean) |
 | EisensteinDivisor | 2 | [ConicCount/IwasawaDerivations](IwasawaDerivations.lean) → [TriplePole/Main](../../EisensteinDivisor/Ladder/TriplePole/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

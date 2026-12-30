@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [HassePolynomial/Main](Main.lean) → [CurveModels/Part06](../../Assembly/CurveModels/Part06.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `degree_hassePolynomial_ne_zero`
 
-~~~lean
-theorem Hs_holds : PadicSections.G.LocalCurveModels.H.HasseRootNoTorsionStatement := by
-~~~
+In this directory, [HassePolynomial.Root](Root.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Root.lean](Root.lean#L56) at line 56
+- $( h : \mathbb{N} )$
 
-~~~lean
-theorem root [IsAlgClosed κ] (p : ℕ) [hp : Fact p.Prime] [CharP κ p] (h2 : p ≠ 2) :
-~~~
+- $( \mathsf{hh} : 1 \le h )$
+
+Here $\mathbf{N1}$ denotes `HassePolynomial`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace \kappa \thinspace h ) . \mathsf{degree} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem degree_hassePolynomial_ne_zero
+    (h : ℕ)
+    (hh : 1 ≤ h) :
+    (HassePolynomial κ h).degree ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPoint"]
+    m1["Root"]
+    m2["Main"]
+    m3["Part06"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[CurveModels.GenericPoint](../../Statements/CurveModels/GenericPoint.lean) · [HassePolynomial.Root](Root.lean) · [HassePolynomial.Main](Main.lean) · [CurveModels.Part06](../../Assembly/CurveModels/Part06.lean) · [CyclotomicCharacter.Steps](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Steps.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [HassePolynomial/Main](Main.lean) → [CurveModels/Part06](../../Assembly/CurveModels/Part06.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

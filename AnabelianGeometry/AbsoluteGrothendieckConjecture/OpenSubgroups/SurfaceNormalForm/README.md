@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceWei
 
 [SurfaceNormalForm/Main](Main.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `zmodCharacterValue_inv`
 
-~~~lean
-theorem surfaceSystemNormalForm_holds (p : ℕ) [Fact p.Prime] : SurfaceSystemNormalForm p := by
-~~~
+In this directory, [SurfaceNormalForm.NormalForm](NormalForm.lean#L42) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SurfaceSystem.lean](SurfaceSystem.lean#L84) at line 84
+- $( x : G )$
 
-~~~lean
-lemma om_eq_pairListForm_ofFn (U : Subgroup F) {g : ℕ} (a b : Fin g → U) (lam lam' : F → ℤ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `zmodCharacterValue`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace \mathsf{ch} \thinspace x^{-1} = - \mathbf{N1} \thinspace \mathsf{ch} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma zmodCharacterValue_inv
+    (x : G) :
+    zmodCharacterValue ch x⁻¹ = - zmodCharacterValue ch x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Moves"]
+    m1["NormalForm"]
+    m2["NormalFormInduction"]
+    m3["SurfaceSystem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SurfaceNormalForm.Moves](Moves.lean) · [SurfaceNormalForm.NormalForm](NormalForm.lean) · [SurfaceNormalForm.NormalFormInduction](NormalFormInduction.lean) · [SurfaceNormalForm.SurfaceSystem](SurfaceSystem.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceWeights | 2 | [SurfaceNormalForm/Main](Main.lean) → [UniformWeights/OpenSubgroupRank](../../ClosedSurfaceWeights/UniformWeights/OpenSubgroupRank.lean) |
 | Main.lean | 1 | [SurfaceNormalForm/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

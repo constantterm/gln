@@ -16,17 +16,58 @@ One exit from this directory is [PlaneCubicPointCounts](PlaneCubicPointCounts.le
 
 [CMBase/PlaneCubicPointCounts](PlaneCubicPointCounts.lean) → [TensorInduction/RepeatedBlocks](../../GaloisRepresentations/TensorInduction/RepeatedBlocks.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PlaneCubicPointCounts.lean](PlaneCubicPointCounts.lean#L1396) at line 1396
+## Statement of `conj_mem`
 
-~~~lean
-theorem coIrr_holds : CoIrr := by
-~~~
+In this directory, [CMBase.PlaneCubicPointCounts](PlaneCubicPointCounts.lean#L371) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoundedMatrixGroups.lean](BoundedMatrixGroups.lean#L1247) at line 1247
+- $\lbrace L \thinspace M : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem curveModularityBaseChange_of_modE (h : CurveModularityPolarisation.EllipticCurveModularWeightTwo) : CurveModularityBaseChange :=
-~~~
+- $( \mathsf{hG} : \mathsf{GalOver} \thinspace L \thinspace M )$
+
+- $\lbrace s : G \rbrace$
+
+- $( \mathsf{hs} : s \in \mathsf{Gal} \thinspace L )$
+
+The conclusion is
+
+$$
+\forall g , g \in \mathsf{Gal} \thinspace M \leftrightarrow s^{-1} \cdot g \cdot s \in \mathsf{Gal} \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_mem
+    {L M : Fld}
+    (hG : GalOver L M)
+    {s : G}
+    (hs : s ∈ Gal L) :
+    ∀ g, g ∈ Gal M ↔ s⁻¹ * g * s ∈ Gal M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SymmetricPowerStatements"]
+    m1["PlaneCubicPointCounts"]
+    m2["TraceDifference"]
+    m3["Statements"]
+    m4["CurveExistence"]
+    m5["RepeatedBlocks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transfer.SymmetricPowerStatements](../../AutomorphicForms/Transfer/SymmetricPowerStatements.lean) · [CMBase.PlaneCubicPointCounts](PlaneCubicPointCounts.lean) · [RankTwoBlocks.TraceDifference](../../GaloisRepresentations/RankTwoBlocks/TraceDifference.lean) · [RankTwoBlocks.Statements](../../GaloisRepresentations/RankTwoBlocks/Statements.lean) · [CMBase.CurveExistence](CurveExistence.lean) · [TensorInduction.RepeatedBlocks](../../GaloisRepresentations/TensorInduction/RepeatedBlocks.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 2 | [CMBase/FrobeniusPurity](FrobeniusPurity.lean) → [WeightChangeAtP/CrystallineRankTwo](../../PadicHodgeTheory/WeightChangeAtP/CrystallineRankTwo.lean) |
 | AutomorphicForms | 1 | [CMBase/BoundedMatrixGroups](BoundedMatrixGroups.lean) → [AutomorphyLifting/ComparisonPlaces](../../AutomorphicForms/AutomorphyLifting/ComparisonPlaces.lean) |
 | Families | 1 | [CMBase/BoundedMatrixGroups](BoundedMatrixGroups.lean) → [ChangeOfWeight/NonPolarisedBaseChange](../../Families/ChangeOfWeight/NonPolarisedBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

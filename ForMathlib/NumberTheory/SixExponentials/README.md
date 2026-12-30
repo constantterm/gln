@@ -16,17 +16,54 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Boxes/Me
 
 [SixExponentials/Theorems](Theorems.lean) → [Mean/BoundedRecurrences](../../../Reciprocity/FontaineMazur/Boxes/Mean/BoundedRecurrences.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Theorems.lean](Theorems.lean#L160) at line 160
+## Statement of `exists_step`
 
-~~~lean
-theorem exists_transcendental_exp_mul {ι κ : Type*} [Fintype ι] [Fintype κ]
-~~~
+In this directory, [SixExponentials.Theorems](Theorems.lean#L8) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Schwarz.lean](Schwarz.lean#L28) at line 28
+- $\lbrace P : \mathbb{N} \to \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem norm_le_of_forall_eq_zero {f : ℂ → ℂ} (hf : Differentiable ℂ f) (S : Finset ℂ)
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( \mathsf{hN} : P \thinspace N )$
+
+- $( h : \exists M , N \le M \land \neg P \thinspace M )$
+
+The conclusion is
+
+$$
+\exists M , N \le M \land P \thinspace M \land \neg P \thinspace ( M + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_step
+    {P : ℕ → Prop}
+    {N : ℕ}
+    (hN : P N)
+    (h : ∃ M, N ≤ M ∧ ¬ P M) :
+    ∃ M, N ≤ M ∧ P M ∧ ¬ P (M + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Arithmetic"]
+    m1["Theorems"]
+    m2["Schwarz"]
+    m3["BoundedRecurrences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SixExponentials.Arithmetic](Arithmetic.lean) · [SixExponentials.Theorems](Theorems.lean) · [SixExponentials.Schwarz](Schwarz.lean) · [Mean.BoundedRecurrences](../../../Reciprocity/FontaineMazur/Boxes/Mean/BoundedRecurrences.lean)
 
 ## Files here
 
@@ -53,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reciprocity | 1 | [SixExponentials/Theorems](Theorems.lean) → [Mean/BoundedRecurrences](../../../Reciprocity/FontaineMazur/Boxes/Mean/BoundedRecurrences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

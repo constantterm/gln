@@ -16,17 +16,59 @@ One exit from this directory is [VariableFiltrations](VariableFiltrations.lean),
 
 [PartyGradings/VariableFiltrations](VariableFiltrations.lean) → [JetTheory/BlockGradings](../BlockGradings.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VariableFiltrations.lean](VariableFiltrations.lean#L88) at line 88
+## Statement of `exists_word_near`
 
-~~~lean
-theorem g_opp (g : Ren) {n n' : W.M.F} (h : Fil.Opp n n') : Fil.Opp (g • n) (g • n') := by
-~~~
+In this directory, [PartyGradings.DisjointSupport](DisjointSupport.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DisjointSupport.lean](DisjointSupport.lean#L129) at line 129
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem LivesOn.off {I I' : Finset Name} {y : W.M.F} (h : LivesOn I y) (hd : Disjoint I' I) :
-~~~
+- $[ \mathsf{Fintype} \thinspace \iota ]$
+
+- $( S : W . M . \mathsf{Sub} \thinspace \iota )$
+
+- $\lbrace \varepsilon : \mathbb{R} \rbrace$
+
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists T , \mathsf{PP} . \mathsf{Word} \thinspace W . \mathsf{steps} \thinspace \iota \thinspace T \land \mathsf{ValLat} . \mathsf{d1} \thinspace S \thinspace T \lt \varepsilon
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_word_near
+    {ι : Type}
+    [Fintype ι]
+    (S : W.M.Sub ι)
+    {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ T, PP.Word W.steps ι T ∧ ValLat.d1 S T < ε
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VariableFiltrations"]
+    m1["DisjointSupport"]
+    m2["Support"]
+    m3["Endomorphisms"]
+    m4["BlockGradings"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PartyGradings.VariableFiltrations](VariableFiltrations.lean) · [PartyGradings.DisjointSupport](DisjointSupport.lean) · [ProbabilityLemmas.Support](../../Preliminaries/ProbabilityLemmas/Support.lean) · [DefinableSubmodules.Endomorphisms](../../Preliminaries/DefinableSubmodules/Endomorphisms.lean) · [JetTheory.BlockGradings](../BlockGradings.lean)
 
 ## Files here
 
@@ -55,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Heights | 3 | [PartyGradings/VariableFiltrations](VariableFiltrations.lean) → [Transfer/HarderNarasimhanProperties](../../Heights/Transfer/HarderNarasimhanProperties.lean) |
 | BlockGradings.lean | 2 | [PartyGradings/DisjointSupport](DisjointSupport.lean) → [JetTheory/BlockGradings](../BlockGradings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

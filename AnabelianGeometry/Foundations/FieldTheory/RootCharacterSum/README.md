@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Reconst
 
 [RootCharacterSum/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `isConstantsIsomorphism_map_zero`
 
-~~~lean
-theorem rootCharacterSum_holds : PadicSections.G.RootC2 :=
-~~~
+In this directory, [RootCharacterSum.MapsOnConstants](MapsOnConstants.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantRootsStatement.lean](ConstantRootsStatement.lean#L9) at line 9
+- $\lbrace j : \mathsf{HE} . \mathsf{Cl} \thinspace K_{1} \to \mathsf{HE} . \mathsf{Cl} \thinspace K_{2} \rbrace$
 
-~~~lean
-def Rc2RedA2 : Prop :=
-~~~
+- $( \mathsf{hj} : \mathbf{N1} \thinspace K_{1} \thinspace K_{2} \thinspace p \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `IsConstantsIsomorphism`.
+
+The conclusion is
+
+$$
+j \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConstantsIsomorphism_map_zero
+    {j : HE.Cl K₁ → HE.Cl K₂}
+    (hj : IsConstantsIsomorphism K₁ K₂ p j) :
+    j 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["MapsOnConstants"]
+    m2["ConstantLemmas"]
+    m3["Reduction"]
+    m4["SumAtPair"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../../Statements/ProLReconstruction/AbsoluteGaloisGroup.lean) · [RootCharacterSum.MapsOnConstants](MapsOnConstants.lean) · [FrobeniusDegree.ConstantLemmas](../../Valuations/FrobeniusDegree/ConstantLemmas.lean) · [RootCharacterSum.Reduction](Reduction.lean) · [RootCharacterSum.SumAtPair](SumAtPair.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 5 | [RootCharacterSum/ConstantRootsStatement](ConstantRootsStatement.lean) → [RootReduction/Main](../../Valuations/RootReduction/Main.lean) |
 | Assembly | 1 | [RootCharacterSum/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

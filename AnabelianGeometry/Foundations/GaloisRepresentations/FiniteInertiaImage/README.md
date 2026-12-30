@@ -16,17 +16,47 @@ One exit from this directory is [InertiaGroups](InertiaGroups.lean), imported by
 
 [FiniteInertiaImage/InertiaGroups](InertiaGroups.lean) → [Cusps/InertiaLemmas](../../FundamentalGroups/Cusps/InertiaLemmas.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaGroups.lean](InertiaGroups.lean#L91) at line 91
+## Statement of `valuation_lt_one_iff_mem_and_inv_notMem₆`
 
-~~~lean
-theorem conj_mem_wildInertiaSubgroupAt (g : HE.GK C) (hg : g ∈ inertiaSubgroupAt w) (π : HE.GK C) (hπ : π ∈ wildInertiaSubgroupAt w) :
-~~~
+In this directory, [FiniteInertiaImage.InertiaGroups](InertiaGroups.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonscalarCase.lean](NonscalarCase.lean#L37) at line 37
+- $( y : \mathsf{HE} . \mathsf{Cl} \thinspace C )$
 
-~~~lean
-theorem finiteInertiaImage_nonscalar_case (l p : ℕ) [Fact l.Prime] (hp : p.Prime) (F : Type) [Field F] [Finite F]
-~~~
+The conclusion is
+
+$$
+w . \mathsf{valuation} \thinspace y \lt 1 \leftrightarrow y \in w \land ( y \ne 0 \to y^{-1} \notin w )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_inv_notMem₆
+    (y : HE.Cl C) :
+    w.valuation y < 1 ↔ y ∈ w ∧ (y ≠ 0 → y⁻¹ ∉ w)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InertiaGroups"]
+    m2["NonscalarCase"]
+    m3["PlaceExistence"]
+    m4["PolynomialUnits"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WildInertia.Defs](../WildInertia/Defs.lean) · [FiniteInertiaImage.InertiaGroups](InertiaGroups.lean) · [FiniteInertiaImage.NonscalarCase](NonscalarCase.lean) · [FiniteInertiaImage.PlaceExistence](PlaceExistence.lean) · [FiniteInertiaImage.PolynomialUnits](PolynomialUnits.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [FiniteInertiaImage/NonscalarCase](NonscalarCase.lean) → [ArtinSchreierCharTwo/FiniteInertiaImage](../../Families/ArtinSchreierCharTwo/FiniteInertiaImage.lean) |
 | Curves | 1 | [FiniteInertiaImage/Main](Main.lean) → [ArtinSchreierFamily/OfGoodReduction](../../Curves/ArtinSchreierFamily/OfGoodReduction.lean) |
 | FundamentalGroups | 1 | [FiniteInertiaImage/InertiaGroups](InertiaGroups.lean) → [Cusps/InertiaLemmas](../../FundamentalGroups/Cusps/InertiaLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

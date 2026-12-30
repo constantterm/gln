@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [HardSubspaceWidth/Main](Main.lean) → [Degenerations/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `pow`
 
-~~~lean
-theorem exists_inv_le : ∃ C : ℝ, ∀ {A₀ A : Multi} {base : A₀.Hom A} {n} [NeZero n] {lam : ∀ j : Fin n, (A.S j).SystemClass₂} {η Λ θ} (𝓗 : HardSubspace₂.HardSubspace A₀.k 2)
-~~~
+In this directory, [HardSubspaceWidth.CostFunction](CostFunction.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CostMonotonicity.lean](CostMonotonicity.lean#L101) at line 101
+- $( a : F \thinspace A )$
 
-~~~lean
-theorem pack_le {Z : Ω.Sub κ} {Φ Ψ} (r : Reaches K Y Z) (y : P Y) (p : IsPacking Φ) (q : IsPacking Ψ) (k : K Φ) (d : K Ψ) (i : Indep Y Φ) (j : Indep Z Ψ) :
-~~~
+The conclusion is
+
+$$
+c \thinspace ( A . \mathsf{pow} \thinspace \iota ) = \mathsf{Nat} . \mathsf{card} \thinspace \iota \cdot c . \mathsf{unit} \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow
+    (a : F A) :
+    c (A.pow ι) = Nat.card ι * c.unit A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CostMonotonicity"]
+    m1["CostFunction"]
+    m2["TwistedCost"]
+    m3["CostLimit"]
+    m4["SectionRatio"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[HardSubspaceWidth.CostMonotonicity](CostMonotonicity.lean) · [HardSubspaceWidth.CostFunction](CostFunction.lean) · [HardSubspaceWidth.TwistedCost](TwistedCost.lean) · [HardSubspaceWidth.CostLimit](CostLimit.lean) · [HardSubspaceWidth.SectionRatio](SectionRatio.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 2 | [HardSubspaceWidth/CostMonotonicity](CostMonotonicity.lean) → [Heights/Poles](../../../../SteinbergRankThree/Descent/RuledSurface/Heights/Poles.lean) |
 | Main.lean | 1 | [HardSubspaceWidth/Main](Main.lean) → [Degenerations/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

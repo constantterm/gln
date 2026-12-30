@@ -16,17 +16,49 @@ One exit from this directory is [EulerFactors](EulerFactors.lean), imported by [
 
 [AutomorphicInduction/EulerFactors](EulerFactors.lean) → [SolubleTransfers/TowerTransfers](../SolubleTransfers/TowerTransfers.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EulerFactors.lean](EulerFactors.lean#L105) at line 105
+## Statement of `mem_gal_conjugateField_iff`
 
-~~~lean
-theorem eulerFactor_eq_finprod_expand_nonsplit (glob : Glob) (η : Hecke k) {d : ℕ} (b : CF k') (A : Isob k) (v : AutomorphicTensorProduct.Pl k) (w0 : AutomorphicTensorProduct.Pl k')
-~~~
+In this directory, [AutomorphicInduction.Conjugates](Conjugates.lean#L134) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericClasses.lean](GenericClasses.lean#L247) at line 247
+- $\lbrace y : G \rbrace$
 
-~~~lean
-theorem out_ex (glob : Glob) (C : CycExt k k' d s σ η) (hd : d.Prime) (b : CF k') (A : Isob k) (S : Finset (AutomorphicTensorProduct.Pl k))
-~~~
+The conclusion is
+
+$$
+y \in \mathsf{Gal} \thinspace ( \mathsf{cF} \thinspace g \thinspace K ) \leftrightarrow g^{-1} \cdot y \cdot g \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_gal_conjugateField_iff
+    {y : G} :
+    y ∈ Gal (cF g K) ↔ g⁻¹ * y * g ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ResidueDegrees"]
+    m1["Conjugates"]
+    m2["ConverseTheorem"]
+    m3["IsobaricSums"]
+    m4["LocalSupports"]
+    m5["GlobalInducedFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PlacesInExtensions.ResidueDegrees](../../NumberFields/PlacesInExtensions/ResidueDegrees.lean) · [AutomorphicInduction.Conjugates](Conjugates.lean) · [BaseChangeAndInduction.ConverseTheorem](../../Statements/BaseChangeAndInduction/ConverseTheorem.lean) · [LocalComponents.IsobaricSums](../LocalComponents/IsobaricSums.lean) · [AutomorphicInduction.LocalSupports](LocalSupports.lean) · [LocalLanglands.GlobalInducedFamily](../../PadicGroups/LocalLanglands/GlobalInducedFamily.lean)
 
 ## Files here
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 14 | [AutomorphicInduction/GenericClasses](GenericClasses.lean) → [SolubleArtin/DescentFrobeniusTraces](../../GaloisRepresentations/SolubleArtin/DescentFrobeniusTraces.lean) |
 | LFunctions | 13 | [AutomorphicInduction/SplitPlaceIdentity](SplitPlaceIdentity.lean) → [Asai/DualsAndTwists](../../LFunctions/Asai/DualsAndTwists.lean) |
 | CMBaseChange | 11 | [AutomorphicInduction/FunctionalEquation](FunctionalEquation.lean) → [CMBaseChange/SphericalBaseChange](../CMBaseChange/SphericalBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

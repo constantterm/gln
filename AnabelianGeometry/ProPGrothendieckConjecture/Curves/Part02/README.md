@@ -16,17 +16,45 @@ One exit from this directory is [Part15](Part15.lean), imported by [Part13/Auxil
 
 [Part02/Part15](Part15.lean) → [AuxiliaryLemmas/Part02](../../LemmasTwo/Part26/Part13/AuxiliaryLemmas/Part02.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part15.lean](Part15.lean#L246) at line 246
+## Statement of `valuation_eq_one_iff_mem_inv_mem₅`
 
-~~~lean
-theorem exists_invariant_mul_mem_regularAtPlacesSubring₂ (e : T.KK) : ∃ β ∈ regularAtPlacesSubring P, (∀ d, T.af d β = β) ∧ v β = 1 ∧ β * e ∈ regularAtPlacesSubring P := by
-~~~
+In this directory, [Part02.Part18](Part18.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L53) at line 53
+- $( o : a \ne 0 )$
 
-~~~lean
-theorem c1_of (ds : G.ResidueDiscLemma) (_ : G.TowerFrameLemma) (a1 : G.A1) (_ : O.DiscPointsLemma) (_ : O.SheetsOfOneRadius₂) (_ : O.PoleRemovalLemma) (_ : O.KummerRootsExist₂) (_ : O.DiscEquivariance)…
-~~~
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace a = 1 \leftrightarrow a \in V \land a^{-1} \in V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_inv_mem₅
+    (o : a ≠ 0) :
+    V.valuation a = 1 ↔ a ∈ V ∧ a⁻¹ ∈ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part17"]
+    m1["Part18"]
+    m2["Part19"]
+    m3["Part16"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Part02.Part17](Part17.lean) · [Part02.Part18](Part18.lean) · [Part02.Part19](Part19.lean) · [Part02.Part16](Part16.lean)
 
 ## Files here
 
@@ -86,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwentyTwo | 7 | [Part02/Part09](Part09.lean) → [Section20/Part02](../LemmasTwentyTwo/Section20/Part02.lean) |
 | LemmasTwo | 5 | [Part02/Part01](Part01.lean) → [Lemmas/Part04](../../LemmasTwo/Part26/Part05/Lemmas/Part04.lean) |
 | LemmasTwentyOne | 3 | [Part02/Part08](Part08.lean) → [Section23/Part02](../LemmasTwentyOne/Section23/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

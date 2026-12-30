@@ -16,17 +16,45 @@ One exit from this directory is [IndependentLatticeOrders](IndependentLatticeOrd
 
 [Ideal/IndependentLatticeOrders](IndependentLatticeOrders.lean) → [Orders/SmithSheafOrder](../Orders/SmithSheafOrder.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IndependentLatticeOrders.lean](IndependentLatticeOrders.lean#L157) at line 157
+## Statement of `mem_grid`
 
-~~~lean
-theorem exists_thin {α : Type*} (x : α → Λ) {s : α → Spot Λ → ℝ} (c : ∀ a, Continuous (s a)) (e : ∀ a, ∀ᵐ v, tails (rand (x a)) v 0 = s a v)
-~~~
+In this directory, [Ideal.LatticeOrder](LatticeOrder.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L150) at line 150
+- $\lbrace u \thinspace a \rbrace$
 
-~~~lean
-theorem add_le (J : IdealMonoid₂ Λ) (h : K ≤ E) : J + K ≤ J + E := le_iff.2 ((le_iff.1 h).imp fun _ e => by rw [e, add_assoc])
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{grid} \thinspace u \leftrightarrow a . \mathsf{toReal} \in \mathsf{zmultiples} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_grid
+    {u a} :
+    a ∈ grid u ↔ a.toReal ∈ zmultiples u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IdealsToPlaces"]
+    m1["LatticeOrder"]
+    m2["Length"]
+    m3["IndependentLatticeOrders"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Ideal.IdealsToPlaces](IdealsToPlaces.lean) · [Ideal.LatticeOrder](LatticeOrder.lean) · [Places.Length](../Length.lean) · [Ideal.IndependentLatticeOrders](IndependentLatticeOrders.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lattice | 1 | [Ideal/Basic](Basic.lean) → [Lattice/Limit](../Lattice/Limit.lean) |
 | Orders | 1 | [Ideal/IndependentLatticeOrders](IndependentLatticeOrders.lean) → [Orders/SmithSheafOrder](../Orders/SmithSheafOrder.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

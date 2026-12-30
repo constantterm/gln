@@ -16,17 +16,56 @@ One exit from this directory is [InductionOnPlaces](InductionOnPlaces.lean), imp
 
 [GodementJacquet/InductionOnPlaces](InductionOnPlaces.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InductionOnPlaces.lean](InductionOnPlaces.lean#L103) at line 103
+## Statement of `evV`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → LocalZetaFunction.LevelIffLocalLevel → LocalZetaFunction.St_side → ZetaIntegralSeveralPlaces := by
-~~~
+In this directory, [GodementJacquet.NonvanishingPoint](NonvanishingPoint.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SeveralPlaces.lean](SeveralPlaces.lean#L24) at line 24
+- $\lbrace \iota : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → GodementJacquetDirichletTwist → RootMultiplicityCompMonomial → WhittakerExponentBound.GodementJacquetFunctionalEquationAtP := by
-~~~
+- $( V : \mathsf{Finset} \thinspace \iota )$
+
+- $( p : \iota \to \mathbb{C} \to \mathsf{Prop} )$
+
+- $( h : \forall u \in V , \exists \sigma : \mathbb{R} , \forall s : \mathbb{C} , \sigma \lt s . \mathsf{re} \to p \thinspace u \thinspace s )$
+
+The conclusion is
+
+$$
+\exists \sigma : \mathbb{R} , \forall s : \mathbb{C} , \sigma \lt s . \mathsf{re} \to \forall u \in V , p \thinspace u \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evV
+    {ι : Type}
+    (V : Finset ι)
+    (p : ι → ℂ → Prop)
+    (h : ∀ u ∈ V, ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → p u s) :
+    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → ∀ u ∈ V, p u s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GodementJacquet<br/>SeveralPlaces"]
+    m1["NonvanishingPoint"]
+    m2["DualEulerProduct"]
+    m3["LocalMatrix"]
+    m4["Comparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GammaMultiplicativity.GodementJacquetSeveralPlaces](../../../GammaMultiplicativity/GodementJacquetSeveralPlaces.lean) · [GodementJacquet.NonvanishingPoint](NonvanishingPoint.lean) · [GodementJacquet.DualEulerProduct](../../LocalZetaFunction/GodementJacquet/DualEulerProduct.lean) · [ZetaIntegral.LocalMatrix](../../LocalZetaFunction/ZetaIntegral/LocalMatrix.lean) · [GodementJacquet.Comparison](Comparison.lean)
 
 ## Files here
 
@@ -67,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionalEquationLevel | 2 | [GodementJacquet/RestrictedIntegral](RestrictedIntegral.lean) → [FunctionalEquationLevel/RightZetaIntegral](../../FunctionalEquationLevel/RightZetaIntegral.lean) |
 | CayleyRelation | 1 | [GodementJacquet/Data](Data.lean) → [CayleyRelation/GodementJacquetEquation](../../CayleyRelation/GodementJacquetEquation.lean) |
 | LiftsWithoutProducts | 1 | [GodementJacquet/Shift](Shift.lean) → [LiftsWithoutProducts/BoundedParameters](../../LiftsWithoutProducts/BoundedParameters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

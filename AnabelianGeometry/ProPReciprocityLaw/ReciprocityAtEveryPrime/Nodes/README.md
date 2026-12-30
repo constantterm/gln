@@ -16,17 +16,54 @@ One exit from this directory is [LocalLawWithNode](LocalLawWithNode.lean), impor
 
 [Nodes/LocalLawWithNode](LocalLawWithNode.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalLawWithNode.lean](LocalLawWithNode.lean#L17) at line 17
+## Statement of `coe_mem_procyclicSubgroup`
 
-~~~lean
-theorem nodeGivesGraphOfPuncturedCurves (framed : Dyadic.Weights.WeilIsFramed p) : NodeGivesGraphOfPuncturedCurves₂ p :=
-~~~
+In this directory, [Nodes.PuncturedSurfaceGroups](PuncturedSurfaceGroups.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NodeSplitsMembersAtTwo.lean](NodeSplitsMembersAtTwo.lean#L14) at line 14
+- $\lbrace H : \mathsf{Subgroup} \thinspace D \rbrace$
 
-~~~lean
-theorem nodeSplitsMembers [Forms.Rigidity.RiemannExistence] (tate : AnabelianReciprocityLaw.DeRham.AxSenTate 2) (graph : NodeGivesGraphOfPuncturedCurves₂ 2) :
-~~~
+- $\lbrace x \thinspace y : H \rbrace$
+
+Here $\mathbf{N1}$ denotes `procyclicSubgroup`.
+
+The conclusion is
+
+$$
+y . 1 \in \mathbf{N1} \thinspace x . 1 \leftrightarrow y \in \mathbf{N1} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem coe_mem_procyclicSubgroup
+    {H : Subgroup D}
+    {x y : H} :
+    y.1 ∈ procyclicSubgroup x.1 ↔ y ∈ procyclicSubgroup x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPGroups"]
+    m1["PuncturedSurfaceGroups"]
+    m2["Wreath"]
+    m3["FillingInCusps"]
+    m4["GenericCharacters"]
+    m5["StableLines"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Nodes.FreeProPGroups](FreeProPGroups.lean) · [Nodes.PuncturedSurfaceGroups](PuncturedSurfaceGroups.lean) · [Cusps.Wreath](../../Cusps/Wreath.lean) · [Nodes.FillingInCusps](FillingInCusps.lean) · [Nodes.GenericCharacters](GenericCharacters.lean) · [Nodes.StableLines](StableLines.lean)
 
 ## Subdirectories
 
@@ -80,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPReciprocityAtEveryPrime.lean | 2 | [Nodes/LocalLawWithNode](LocalLawWithNode.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../ProPReciprocityAtEveryPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

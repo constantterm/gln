@@ -16,17 +16,45 @@ One exit from this directory is [ConstantExtensionDegree](ConstantExtensionDegre
 
 [VisiblePoints/ConstantExtensionDegree](ConstantExtensionDegree.lean) → [GaloisTheoryOfTower/GaussPoints](../../../TowersAndLogarithmicForms/GaloisTheoryOfTower/GaussPoints.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConstantExtensionDegree.lean](ConstantExtensionDegree.lean#L33) at line 33
+## Statement of `algebraMap_X_sub_C_ne_zero₂`
 
-~~~lean
-theorem t1e_finrank_thm (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (k0 : Type) [Field k0]
-~~~
+In this directory, [VisiblePoints.PrincipalParts](PrincipalParts.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalResidueStatement.lean](LocalResidueStatement.lean#L10) at line 10
+- $( a : k_{0} )$
 
-~~~lean
-def sameVanishingIdeal (k : Type) [Field k] {Ω : Type} [Field Ω] [Algebra k Ω] {n : ℕ}
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace k_{0} [ X ] \thinspace ( \mathsf{RatFunc} \thinspace k_{0} ) \thinspace ( X - C \thinspace a ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_X_sub_C_ne_zero₂
+    (a : k₀) :
+    algebraMap k₀[X] (RatFunc k₀) (X - C a) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalPointResidues"]
+    m1["VisiblePoints.<br/>PrincipalParts"]
+    m2["Residues.PrincipalParts"]
+    m3["TraceIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residues.RationalPointResidues](../Residues/RationalPointResidues.lean) · [VisiblePoints.PrincipalParts](PrincipalParts.lean) · [Residues.PrincipalParts](../Residues/PrincipalParts.lean) · [LocalResidues.TraceIdentity](../../ResidueFormulas/LocalResidues/TraceIdentity.lean)
 
 ## Files here
 
@@ -87,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerOfLevels | 2 | [VisiblePoints/GeometricComponents](GeometricComponents.lean) → [TowerPoints/FixedPlace](../../../TowerOfLevels/TowerPoints/FixedPlace.lean) |
 | GaussFields | 1 | [VisiblePoints/Statement](Statement.lean) → [OneFormCoordinates/Statement](../../../GaussFields/OneFormCoordinates/Statement.lean) |
 | HodgeTateWeights | 1 | [VisiblePoints/ConstantExtensionDegree](ConstantExtensionDegree.lean) → [GaloisTheory/GaussPoints](../../../HodgeTateWeights/SemilinearTower/GaloisTheory/GaussPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

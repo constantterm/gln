@@ -16,17 +16,42 @@ One exit from this directory is [PowerLemmas](PowerLemmas.lean), imported by [Cu
 
 [FrobeniusSlopes/PowerLemmas](PowerLemmas.lean) → [PlacesInCover/PullbackCount](../PlacesInCover/PullbackCount.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PowerLemmas.lean](PowerLemmas.lean#L58) at line 58
+## Statement of `qPw_exists_small`
 
-~~~lean
-theorem inL_of_mem_riemannRochSpace₃ {D : PadicSections.B.HDiv K F} {s : F} (hs : s ∈ PadicSections.B.LSp D) : PadicSections.B.InL D s := by
-~~~
+In this directory, [FrobeniusSlopes.PowerLemmas](PowerLemmas.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [PowerStatement.lean](PowerStatement.lean#L10) at line 10
+The conclusion is
 
-~~~lean
-def FrobeniusSlopesDef2 : Prop := ForallLineCoverData fun O k R E W Z _ _ _ _ _ _ _ _ _ Λ c => ∃ C : ℕ, Cu.HasPoleBoundsOnCover Λ c ∅ 0 0 1 ∧
-~~~
+$$
+\exists a : F , a \ne 0 \land V . 1 . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qPw_exists_small :
+    ∃ a : F, a ≠ 0 ∧ V.1.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerStatement"]
+    m1["PowerLemmas"]
+    m2["PullbackCount"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusSlopes.PowerStatement](PowerStatement.lean) · [FrobeniusSlopes.PowerLemmas](PowerLemmas.lean) · [PlacesInCover.PullbackCount](../PlacesInCover/PullbackCount.lean) · [PlacesInCover.Main](../PlacesInCover/Main.lean)
 
 ## Files here
 
@@ -64,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PlacesInCover | 1 | [FrobeniusSlopes/PowerLemmas](PowerLemmas.lean) → [PlacesInCover/PullbackCount](../PlacesInCover/PullbackCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

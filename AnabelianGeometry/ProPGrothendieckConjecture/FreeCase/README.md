@@ -16,17 +16,52 @@ One exit from this directory is [Part02](Part02.lean), imported by [ThirdPart/Pa
 
 [FreeCase/Part02](Part02.lean) → [Part05/Part03](../LemmasTwo/ThirdPart/Part05/Part03.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L6) at line 6
+## Statement of `up_p`
 
-~~~lean
-def TorsionBasesCyclotomicTwist : Prop := ∀ (p : ℕ) [Fact p.Prime] (k F : Type) [Field k] [CharZero k] [IsAlgClosed k] [Field F] [Algebra k F] [IsAlgClosed F] (C : IntermediateField k F) (B : ∀ w, ((Fin…
-~~~
+In this directory, [FreeCase.Part04](Part04.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L13) at line 13
+- $( h : \mathsf{Up} \thinspace e \thinspace U )$
 
-~~~lean
-def ModelGaloisEndomorphisms (J : Fin r → Finset F) (A : Finset k) : Set (End ℚ_[p] (∀ i, PadicH1OfSubfield p (C i))) := {M | ∃ g : RingAut k, (∀ c ∈ A, g c = c) ∧ ∀ i, ∃ a : ConstantPreservingAutomorph…
-~~~
+- $( y \thinspace x )$
+
+The conclusion is
+
+$$
+\mathsf{FW} . \mathsf{Ph} \thinspace e \thinspace y \thinspace x \leftrightarrow x . 1 = U \thinspace y . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up_p
+    (h : Up e U)
+    (y x) :
+    FW.Ph e y x ↔ x.1 = U y.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part04"]
+    m2["MemLp"]
+    m3["Transfers"]
+    m4["AbelianWeightsCurves"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[FreeCase.Part03](Part03.lean) · [FreeCase.Part04](Part04.lean) · [Compatibility.MemLp](../../../ForMathlib/Compatibility/MemLp.lean) · [Motives.Transfers](../../ReciprocityLaw/Motives/Transfers.lean) · [HodgeTateWeights.AbelianWeightsCurves](../../ReciprocityLaw/HodgeTateWeights/AbelianWeightsCurves.lean) · [Part05.Part02](../LemmasTwo/ThirdPart/Part05/Part02.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 5 | [FreeCase/Part01](Part01.lean) → [Motives/Cohomology](../../ReciprocityLaw/Motives/Cohomology.lean) |
 | LemmasTwo | 3 | [FreeCase/Part02](Part02.lean) → [Part05/Part03](../LemmasTwo/ThirdPart/Part05/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

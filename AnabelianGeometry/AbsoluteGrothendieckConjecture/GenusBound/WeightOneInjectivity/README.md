@@ -16,17 +16,67 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [WeightOneInjectivity/Main](Main.lean) → [GenusBound/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L142) at line 142
+## Statement of `le_genus_fixedField_top`
 
-~~~lean
-theorem differentialInjective_of_span_of_clifford (h : In p) (hOne : One_Cut p) (hT : T3_Cut p) (hC2 : CuspClassesSpanDimAndRelations p) (hPr : KernelOrthogonalToCuspSpan p) (hRH : TowerRiemannHurwitz p)
-~~~
+In this directory, [WeightOneInjectivity.GenusLowerBound](GenusLowerBound.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormVanishing.lean](FormVanishing.lean#L11) at line 11
+- $( h : \mathsf{In} \thinspace p )$
 
-~~~lean
-theorem form_eq_zero_of_vanishing_on_classes (h : In p) (z : Pt M) (hd : 0 < M.d) (a : Fin (M.d + 1) → ℂ_[p])
-~~~
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
+
+- $\lbrace A : \mathsf{Arith} \thinspace X \rbrace$
+
+- $( T : \mathsf{Pre} \thinspace A )$
+
+- $[ \mathbf{N1} \thinspace ( \mathsf{RatFunc} \thinspace ( \mathsf{Qb} \thinspace p ) ) \thinspace ( T . M \thinspace \top ) ]$
+
+- $( \mathsf{hn} : 2 \le X . n )$
+
+- $( \mathsf{hF} : T . \mathsf{Full} )$
+
+Here $\mathbf{N1}$ denotes `FiniteDimensional`, $\mathbf{N2}$ denotes `FunctionFieldAdelesRiemannRoch`.
+
+The conclusion is
+
+$$
+X . g \le \mathbf{N2} . \mathsf{gen} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace ( T . M \thinspace \top )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_genus_fixedField_top
+    (h : In p)
+    {X : Ctx p}
+    {A : Arith X}
+    (T : Pre A)
+    [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)]
+    (hn : 2 ≤ X.n)
+    (hF : T.Full) :
+    X.g ≤ FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TowersToLine.Main"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>GenusBound.WeightOneInjectivity.GenusLowerBound"]
+    m2["FreeSystem"]
+    m3["WeightOne<br/>Injectivity.Main"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>GenusBound.WeightOneInjectivity.GenusLowerBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[TowersToLine.Main](../../TowersToLine/Main.lean) · [WeightOneInjectivity.GenusLowerBound](GenusLowerBound.lean) · [Conclusion.FreeSystem](../Conclusion/FreeSystem.lean) · [WeightOneInjectivity.Main](Main.lean) · [WeightOneInjectivity.GenusLowerBound](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/WeightOneInjectivity/GenusLowerBound.lean)
 
 ## Files here
 
@@ -59,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [WeightOneInjectivity/Main](Main.lean) → [WeightOneInjectivity/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/GenusBound/WeightOneInjectivity/Main.lean) |
 | Main.lean | 1 | [WeightOneInjectivity/Main](Main.lean) → [GenusBound/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

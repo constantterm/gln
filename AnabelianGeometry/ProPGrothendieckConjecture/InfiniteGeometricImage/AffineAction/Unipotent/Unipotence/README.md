@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [InfiniteGeometri
 
 [Unipotence/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `additive_eq_zero_on_geometric_of_ker`
 
-~~~lean
-theorem rw_of (rh : RootsAreHomomorphisms) : RootWeightsAmongGenerators := fun p _ Y G s q U mo ju sm ss hq nm fl cr => W.rw_c G s U mo.1 (bracketOfLogarithms_of_Ju ju fun k m => (sm k m).1) (fun k m =>…
-~~~
+In this directory, [Unipotence.OpenNormalSubgroup](OpenNormalSubgroup.lean#L139) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenNormalSubgroup.lean](OpenNormalSubgroup.lean#L305) at line 305
+- $( a : \forall x \in P , \forall y \in P , f \thinspace ( x \cdot y ) = f \thinspace x + f \thinspace y )$
 
-~~~lean
-theorem longWordsVanishAndFlags_holds : LongWordsVanishAndFlags := fun _ _ _ _ _ _ sw so _ => ⟨fun _ c => (exists_flag_and_long_log_words_vanish sw so c).elim fun _ h => h.2.2.2, fun s _ c => (exists_fl…
-~~~
+- $( z : \forall e \in P , \rho \thinspace e = 1 \to f \thinspace e = 0 )$
+
+The conclusion is
+
+$$
+\forall e \in D_{0} , e \in P \to f \thinspace e = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem additive_eq_zero_on_geometric_of_ker
+    (a : ∀ x ∈ P, ∀ y ∈ P, f (x * y) = f x + f y)
+    (z : ∀ e ∈ P, ρ e = 1 → f e = 0) :
+    ∀ e ∈ D₀, e ∈ P → f e = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupStatements"]
+    m1["OpenNormalSubgroup"]
+    m2["VirtualUnipotence"]
+    m3["Part01"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AffineAction.GroupStatements](../../GroupStatements.lean) · [Unipotence.OpenNormalSubgroup](OpenNormalSubgroup.lean) · [CyclotomicWeights.VirtualUnipotence](../../../CyclotomicWeights/VirtualUnipotence.lean) · [Weights.Part01](../../../WeightsOfLogarithms/Weights/Part01.lean) · [Assembly.Main](../Assembly/Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [Unipotence/OpenNormalSubgroup](OpenNormalSubgroup.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | Lemmas.lean | 1 | [Unipotence/Main](Main.lean) → [AffineAction/Lemmas](../../Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

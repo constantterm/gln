@@ -16,17 +16,51 @@ One exit from this directory is [ConjugationForms](ConjugationForms.lean), impor
 
 [TransportsAndPairs/ConjugationForms](ConjugationForms.lean) → [ConstantClasses/ModuleTransport](../../CompleteCurvesLocalTheorem/ConstantClasses/ModuleTransport.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationForms.lean](ConjugationForms.lean#L69) at line 69
+## Statement of `th_zero_eq_one`
 
-~~~lean
-theorem additive_apply_inv_mul_mul {F : Type} [Group F] {V : Subgroup F} {φ : V → ℂ_[p]}
-~~~
+In this directory, [TransportsAndPairs.CentralElements](CentralElements.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationSymmetry.lean](ConjugationSymmetry.lean#L51) at line 51
+- $\lbrace h : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_symmetry_conj_of_normalizes (X : Ctx p) (M : Mod X) (v : X.F) (hF : M.IsFull)
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{th} \thinspace p \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem th_zero_eq_one
+    {h : ℕ} :
+    th p (0 : Fin h → ℤ_[p]) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["CentralElements"]
+    m2["GroupElements"]
+    m3["BasisImages"]
+    m4["TwistCocycle"]
+    m5["OpenSubgroupCentralizer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TransportsAndPairs.Basic](Basic.lean) · [TransportsAndPairs.CentralElements](CentralElements.lean) · [IntegralLogarithm.GroupElements](../../DeterminantFactorization/IntegralLogarithm/GroupElements.lean) · [FoxCalculus.BasisImages](../../OpenGroupSplitting/FoxCalculus/BasisImages.lean) · [TransportsAndPairs.TwistCocycle](TwistCocycle.lean) · [TransportsAndPairs.OpenSubgroupCentralizer](OpenSubgroupCentralizer.lean)
 
 ## Files here
 
@@ -78,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeisenbergCoverOperators | 2 | [TransportsAndPairs/CentralElements](CentralElements.lean) → [HeisenbergCoverOperators/FoxMatrixConjugation](../HeisenbergCoverOperators/FoxMatrixConjugation.lean) |
 | ClosedGroupsModuloCusps | 1 | [TransportsAndPairs/TransportFromSymmetry](TransportFromSymmetry.lean) → [CuspClasses/CuspCocycles](../../ClosedGroupsModuloCusps/CuspClasses/CuspCocycles.lean) |
 | CompleteCurvesLocalTheorem | 1 | [TransportsAndPairs/ConjugationForms](ConjugationForms.lean) → [ConstantClasses/ModuleTransport](../../CompleteCurvesLocalTheorem/ConstantClasses/ModuleTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

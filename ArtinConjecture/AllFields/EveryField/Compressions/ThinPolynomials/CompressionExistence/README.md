@@ -16,17 +16,47 @@ One exit from this directory is [ComplexSystems](ComplexSystems.lean), imported 
 
 [CompressionExistence/ComplexSystems](ComplexSystems.lean) → [ThinPolynomials/CompressionExistence](../CompressionExistence.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ComplexSystems.lean](ComplexSystems.lean#L80) at line 80
+## Statement of `rank_ext`
 
-~~~lean
-theorem exists_true [IsLocalRing A] [IsLocalRing R] (art : IsArtinianRing A) {x : U →+* A} {y : U →+* R} {𝔥} (e : (maximalIdeal R).comap y = 𝔥) (le : (maximalIdeal A).comap x ≤ 𝔥)
-~~~
+In this directory, [CompressionExistence.PolynomialProjector](PolynomialProjector.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectorDescent.lean](ProjectorDescent.lean#L111) at line 111
+- $\lbrace T \thinspace i \thinspace r \rbrace$
 
-~~~lean
-theorem Cut.cuts {Y : ArtinAllFields.OperatorCalculus.Cx A} {j u} {x : A →+* k} {w : End Y} (h : Cut j ((tens x).cx.map w)) (pf : Sh.Perf u Y) (hu : IsUnit u) : ArtinAllFields.OperatorCalculus.Cuts x w …
-~~~
+The conclusion is
+
+$$
+\mathsf{RankAt} \thinspace ( . \mathsf{id} \thinspace R ) \thinspace ( b \thinspace T ) \thinspace i \thinspace r \leftrightarrow \mathsf{RankAt} \thinspace ( . \mathsf{id} \thinspace R ) \thinspace ( ( \mathsf{tens} \thinspace \varphi ) . \mathsf{cx} . \mathsf{map} \thinspace ( a \thinspace T ) ) \thinspace i \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rank_ext
+    {T i r} :
+    RankAt (.id R) (b T) i r ↔ RankAt (.id R) ((tens φ).cx.map (a T)) i r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneElements"]
+    m1["PolynomialProjector"]
+    m2["EigenlineSplitting"]
+    m3["ResolvingSummand"]
+    m4["ComplexSystems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ThinPolynomials.RankOneElements](../RankOneElements.lean) · [CompressionExistence.PolynomialProjector](PolynomialProjector.lean) · [RegularCompressions.EigenlineSplitting](../../../ParallelLoci/RegularCompressions/EigenlineSplitting.lean) · [AutomorphicLocus.ResolvingSummand](../../../PatchedComplexes/AutomorphicLocus/ResolvingSummand.lean) · [CompressionExistence.ComplexSystems](ComplexSystems.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CompressionExistence.lean | 1 | [CompressionExistence/ComplexSystems](ComplexSystems.lean) → [ThinPolynomials/CompressionExistence](../CompressionExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

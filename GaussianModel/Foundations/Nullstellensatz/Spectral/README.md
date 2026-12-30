@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [Nullstellensatz/
 
 [Spectral/Defs](Defs.lean) → [Imaginaries/TwoImitations](../Imaginaries/TwoImitations.lean) → … 5 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L57) at line 57
+## Statement of `centre_isCompl`
 
-~~~lean
-theorem tight_of_member (h : IsCommutative ∅ @𝒜) {ι : Type} [Finite ι] {X : N.Sub ι} (x : 𝒜 X) : Tight @𝒜 X :=
-~~~
+In this directory, [Spectral.Stone](Stone.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L149) at line 149
+- $\lbrace Z \thinspace W : \mathsf{centre} \thinspace L \rbrace$
 
-~~~lean
-theorem exists_submodules {i : SitedFieldEmbedding K N} {𝒜 : ∀ {ι : Type} [Finite ι], N.Sub ι → Prop} (h : IsModule i @𝒜) :
-~~~
+The conclusion is
+
+$$
+\mathsf{IsCompl} \thinspace Z \thinspace W \leftrightarrow \mathsf{IsCompl} \thinspace Z . 1 \thinspace W . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem centre_isCompl
+    {Z W : centre L} :
+    IsCompl Z W ↔ IsCompl Z.1 W.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Stone"]
+    m2["Extension"]
+    m3["IndependentProducts"]
+    m4["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Flag.Main](../../Flag/Main.lean) · [Spectral.Stone](Stone.lean) · [Label.Extension](../../Galois/Label/Extension.lean) · [Label.IndependentProducts](../../Galois/Label/IndependentProducts.lean) · [Spectral.Points](Points.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Imaginaries | 2 | [Spectral/Defs](Defs.lean) → [Imaginaries/TwoImitations](../Imaginaries/TwoImitations.lean) |
 | RankTwo | 2 | [Spectral/Measure](Measure.lean) → [Blinding/Defs](../../../RankTwo/Algebraicity/Blinding/Defs.lean) |
 | FormsAsCovers | 1 | [Spectral/Packings](Packings.lean) → [LimitField/Basic](../../../FormsAsCovers/RankModules/WildModules/LimitField/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

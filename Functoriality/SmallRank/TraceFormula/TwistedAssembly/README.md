@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [TwistedAssembly/Main](Main.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L1530) at line 1530
+## Statement of `perp_bot`
 
-~~~lean
-theorem spec : TwistedTraceIdentityCMField := twistedTraceIdentity_of_cochainTrace c4b
-~~~
+In this directory, [TwistedAssembly.TruncationFunction](TruncationFunction.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [LevelSubgroup.lean](LevelSubgroup.lean#L38) at line 38
+Here $\mathbf{N1}$ denotes `antidiagonalPerp`.
 
-~~~lean
-theorem regularSemisimple_of_testFn_ne_zero {J : ∀ w : Pl E, Subgroup (GLv (Fin (n + 1)) w)} {u : Pl E} {φ : SimpleTraceFormula.GF E (n + 1) → ℂ} (hφ : TestFn J u φ)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( \bot : \mathsf{Submodule} \thinspace E \thinspace ( \mathsf{Fin} \thinspace N \to E ) ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perp_bot :
+    antidiagonalPerp (⊥ : Submodule E (Fin N → E)) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConeHomotopy"]
+    m1["TruncationFunction"]
+    m2["TraceIdentity"]
+    m3["NormalisedPolygon"]
+    m4["SpectralLocalisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EulerPoincareKernels.ConeHomotopy](../../RealGroups/EulerPoincareKernels/ConeHomotopy.lean) · [TwistedAssembly.TruncationFunction](TruncationFunction.lean) · [GlobalCochains.TraceIdentity](../GlobalCochains/TraceIdentity.lean) · [TwistedTruncation.NormalisedPolygon](../TwistedTruncation/NormalisedPolygon.lean) · [TwistedSpectralSide.SpectralLocalisation](../TwistedSpectralSide/SpectralLocalisation.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedSpectralSide | 2 | [TwistedAssembly/TruncationFunction](TruncationFunction.lean) → [TwistedSpectralSide/SpectralLocalisation](../TwistedSpectralSide/SpectralLocalisation.lean) |
 | AutomorphicForms | 1 | [TwistedAssembly/LevelSubgroup](LevelSubgroup.lean) → [CohomologyGL2/Main](../../AutomorphicForms/CohomologyGL2/Main.lean) |
 | HarmonicAnalysis | 1 | [TwistedAssembly/LevelSubgroup](LevelSubgroup.lean) → [Regularity/Smoothing](../../HarmonicAnalysis/Regularity/Smoothing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BoundedSlopes](BoundedSlopes.lean), imported by
 
 [Product/BoundedSlopes](BoundedSlopes.lean) → [Cover/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedSlopes.lean](BoundedSlopes.lean#L11) at line 11
+## Statement of `relVal_le_of_dist`
 
-~~~lean
-theorem SmallAreFree.hasBoundedSlopes (h : SmallAreFree G V) : HasBoundedSlopes G V := by
-~~~
+In this directory, [Product.Lattice](Lattice.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FreeDivisors.lean](FreeDivisors.lean#L120) at line 120
+- $( h : \mathsf{dist} \thinspace A \thinspace B \le e )$
 
-~~~lean
-theorem exists_isFree_base (hc : Weil.IsSmooth c) (h0 : 0 ≤ c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{relVal} \thinspace A \thinspace B \le e \land \mathsf{relVal} \thinspace B \thinspace A \le e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem relVal_le_of_dist
+    (h : dist A B ≤ e) :
+    relVal A B ≤ e ∧ relVal B A ≤ e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Semicontinuity"]
+    m1["Lattice"]
+    m2["Diagonal"]
+    m3["DivisionCofactor"]
+    m4["Embedding"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Slope.Semicontinuity](../../Ground/Slope/Semicontinuity.lean) · [Product.Lattice](Lattice.lean) · [Product.Diagonal](Diagonal.lean) · [Product.DivisionCofactor](DivisionCofactor.lean) · [Pairing.Embedding](../../Ground/Pairing/Embedding.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FreeDivisor | 1 | [Product/FreeDivisors](FreeDivisors.lean) → [FreeDivisor/Basic](../FreeDivisor/Basic.lean) |
 | Main.lean | 1 | [Product/BoundedSlopes](BoundedSlopes.lean) → [Cover/Main](../Main.lean) |
 | Square | 1 | [Product/DivisionCofactor](DivisionCofactor.lean) → [Square/Diagonal](../Square/Diagonal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

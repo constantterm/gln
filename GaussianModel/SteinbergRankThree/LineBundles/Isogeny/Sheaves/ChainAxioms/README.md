@@ -16,17 +16,55 @@ One exit from this directory is [Mixing](Mixing.lean), imported by [Isogeny/Shea
 
 [ChainAxioms/Mixing](Mixing.lean) → [Sheaves/ChainAxioms](../ChainAxioms.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Mixing.lean](Mixing.lean#L46) at line 46
+## Statement of `spread_ne_top_and_sigma_le_sigma`
 
-~~~lean
-theorem mixing_le [Nonempty ι] (h : C ≤ C') (Z Z' : Cls ν) :
-~~~
+In this directory, [ChainAxioms.Instability](Instability.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Refinement.lean](Refinement.lean#L28) at line 28
+- $( z : Z . \mathsf{Nonneg} )$
 
-~~~lean
-theorem exists_refine [Complete K] [Nonempty ι] {Z : Cls ν} (z : Z.Pos) (n : C.spread Z ≠ ⊤) {ε : ℝ} (p : 0 < ε) :
-~~~
+- $( n : C^{\prime} . \mathsf{spread} \thinspace Z \ne \top )$
+
+- $( h : C . \mathbf{N1} \thinspace Z \le C^{\prime} . \mathbf{N1} \thinspace Z )$
+
+Here $\mathbf{N1}$ denotes `slopeSqIntegral`.
+
+The conclusion is
+
+$$
+C . \mathsf{spread} \thinspace Z \ne \top \land C . \sigma \thinspace Z \le C^{\prime} . \sigma \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem spread_ne_top_and_sigma_le_sigma
+    (z : Z.Nonneg)
+    (n : C'.spread Z ≠ ⊤)
+    (h : C.slopeSqIntegral Z ≤ C'.slopeSqIntegral Z) :
+    C.spread Z ≠ ⊤ ∧ C.σ Z ≤ C'.σ Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Energy"]
+    m1["Instability"]
+    m2["Chain"]
+    m3["TemperedBogomolov"]
+    m4["JointLaw"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ChainAxioms.Energy](Energy.lean) · [ChainAxioms.Instability](Instability.lean) · [Sheaves.Chain](../Chain.lean) · [ChainAxioms.TemperedBogomolov](TemperedBogomolov.lean) · [ChainAxioms.JointLaw](JointLaw.lean)
 
 ## Files here
 
@@ -60,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ChainAxioms.lean | 3 | [ChainAxioms/Mixing](Mixing.lean) → [Sheaves/ChainAxioms](../ChainAxioms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

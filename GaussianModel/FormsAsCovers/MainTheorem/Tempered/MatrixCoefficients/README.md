@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Tempered/Means/M
 
 [MatrixCoefficients/Main](Main.lean) → [Means/Main](../Means/Main.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L79) at line 79
+## Statement of `levi_mem`
 
-~~~lean
-theorem ActsAsBlockOperators.block_exponent_le (χ : A →ₐ[ℂ] ℂ) (big : 2 * k + 2 ≤ K) (zero : ∀ a, Vanishes σ μ K (ρ a) → χ a = 0) {ν : ℂ} (root : ν ^ 2 - (χ (t false) - 1) * ν + χ (d false) = 0) :
-~~~
+In this directory, [MatrixCoefficients.BlockCentre](BlockCentre.lean#L71) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L154) at line 154
+- $( e )$
 
-~~~lean
-theorem translate_mem (t : GL (Fin n) ℂ) : Capelli.translate t 1 ∈ finiteOrder σ μ := fun N =>
-~~~
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace e \in \mathsf{levi} \thinspace k \land \mathsf{block} \thinspace ( \mathsf{rightF} \thinspace e ) \thinspace 0 \in \mathsf{levi} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levi_mem
+    (e) :
+    tr e ∈ levi k ∧ block (rightF e) 0 ∈ levi k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BlockCentre"]
+    m2["Integrality"]
+    m3["FirstBlock"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MatrixCoefficients.Defs](Defs.lean) · [MatrixCoefficients.BlockCentre](BlockCentre.lean) · [MatrixCoefficients.Integrality](Integrality.lean) · [MatrixCoefficients.FirstBlock](FirstBlock.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Means | 2 | [MatrixCoefficients/Main](Main.lean) → [Means/Main](../Means/Main.lean) |
 | NewtonSeries | 1 | [MatrixCoefficients/Basic](Basic.lean) → [NewtonSeries/RightDerivatives](../NewtonSeries/RightDerivatives.lean) |
 | Projector | 1 | [MatrixCoefficients/BoundedTranslations](BoundedTranslations.lean) → [Projector/FixedPeriods](../Projector/FixedPeriods.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

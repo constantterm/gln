@@ -16,17 +16,55 @@ One exit from this directory is [Places](Places.lean), imported by [GaloisRepres
 
 [AdmissibleCharacters/Places](Places.lean) → [TraceLimits/LeviLimit](../../../../Reciprocity/RegularWeight/GaloisRepresentations/TraceLimits/LeviLimit.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L875) at line 875
+## Statement of `ram_fin`
 
-~~~lean
-theorem hk0 {v : Pl F} {a : ℕ} {Y : Type} [AddCommGroup Y] [Module ℂ Y]
-~~~
+In this directory, [AdmissibleCharacters.Places](Places.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L9) at line 9
+- $\lbrace A : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem admEx_of_chr (hchr : Chr) (_hcft : RayClassGaloisCharacters) (_hcheb : CharactersWithLocalConditions.Chebotarev) : AdmEx :=
-~~~
+- $[ \mathsf{CommRing} \thinspace A ]$
+
+- $( \theta : \mathsf{RC} \thinspace F \thinspace A )$
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace F ) , \forall w \notin S , \theta . \mathsf{Unr} \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ram_fin
+    {A : Type}
+    [CommRing A]
+    (θ : RC F A) :
+    ∃ S : Finset (Pl F), ∀ w ∉ S, θ.Unr w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteAdeles"]
+    m1["Places"]
+    m2["UnramifiedExtension"]
+    m3["NonSplitPlaces"]
+    m4["Existence"]
+    m5["UnramifiedTheta"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.FiniteAdeles](../../AutomorphicForms/CuspidalBasics/FiniteAdeles.lean) · [AdmissibleCharacters.Places](Places.lean) · [CMHeckeCharacters.UnramifiedExtension](../CMHeckeCharacters/UnramifiedExtension.lean) · [ConjugateSelfDual.NonSplitPlaces](../../GaloisRepresentations/ConjugateSelfDual/NonSplitPlaces.lean) · [AdmissibleCharacters.Existence](Existence.lean) · [AdmissibleCharacters.UnramifiedTheta](UnramifiedTheta.lean)
 
 ## Files here
 
@@ -62,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 7 | [AdmissibleCharacters/Places](Places.lean) → [LocalGlobalTorsion/TameCharacters](../../GaloisRepresentations/LocalGlobalTorsion/TameCharacters.lean) |
 | HeckeAlgebras | 4 | [AdmissibleCharacters/Places](Places.lean) → [DegreeShiftingUnramified/OperatorExistence](../../HeckeAlgebras/DegreeShiftingUnramified/OperatorExistence.lean) |
 | Reciprocity | 1 | [AdmissibleCharacters/Places](Places.lean) → [TraceLimits/LeviLimit](../../../../Reciprocity/RegularWeight/GaloisRepresentations/TraceLimits/LeviLimit.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

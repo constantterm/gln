@@ -16,17 +16,47 @@ One exit from this directory is [CanonicalFormsSeparatePoints](CanonicalFormsSep
 
 [SmoothFibreTowers/CanonicalFormsSeparatePoints](CanonicalFormsSeparatePoints.lean) → [Reduction/Part01](../../../AtEveryPrime/ProPGrothendieckConjecture/LemmasTwo/Part26/Part11/Reduction/Part01.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalFormsSeparatePoints.lean](CanonicalFormsSeparatePoints.lean#L197) at line 197
+## Statement of `exists_valuation_sub_const_ne_one`
 
-~~~lean
-theorem not_zr_imp_three_points {X : NodalCurve k} (hg : ∀ v, 2 ≤ X.G.g v) (z z1 z2 : X.Pt) (n : z ∉ Set.range X.nd) (n1 : z1 ∉ Set.range X.nd) (n2 : z2 ∉ Set.range X.nd)
-~~~
+In this directory, [SmoothFibreTowers.DerivativeOne](DerivativeOne.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MaximalFamilyReduction.lean](MaximalFamilyReduction.lean#L86) at line 86
+- $( t : X . \Omega )$
 
-~~~lean
-theorem periodMatrixExists_of_pullbacks : NormalisedPullbacksExist → SenTheoryCharts.PlaceValuesAndConjugacy → PadicSimpsonCocycles.CornerIsLinearForm → PadicSimpsonCocycles.CocycleSpanRankAndBound → Su…
-~~~
+The conclusion is
+
+$$
+\exists a , W . \mathsf{valuation} \thinspace ( t - X . c \thinspace a ) \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_sub_const_ne_one
+    (t : X.Ω) :
+    ∃ a, W.valuation (t - X.c a) ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["DerivativeOne"]
+    m2["Evaluation"]
+    m3["PlaceConjugacy"]
+    m4["SmoothFibreTower"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FunctionFieldTowers.Main](../../FunctionFieldTowers/Main.lean) · [SmoothFibreTowers.DerivativeOne](DerivativeOne.lean) · [Basic.Evaluation](../SenTheory/Basic/Evaluation.lean) · [WeightCriterion.PlaceConjugacy](../WeightCriterion/PlaceConjugacy.lean) · [SmoothFibreTowers.SmoothFibreTower](SmoothFibreTower.lean)
 
 ## Files here
 
@@ -87,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HigherDimensionalBase | 2 | [SmoothFibreTowers/EquivariantDescent](EquivariantDescent.lean) → [HigherDimensionalBase/EquivariantDescent](../HigherDimensionalBase/EquivariantDescent.lean) |
 | MarkedGroups | 2 | [SmoothFibreTowers/MaximalFamilyReduction](MaximalFamilyReduction.lean) → [InertiaPreservation/ExponentWeight](../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
 | NodalFibres | 2 | [SmoothFibreTowers/TowerAssembly](TowerAssembly.lean) → [NodalFibres/Assembly](../NodalFibres/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

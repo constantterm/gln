@@ -16,17 +16,45 @@ One exit from this directory is [Nonemptiness](Nonemptiness.lean), imported by [
 
 [GeometricIsomorphism/Nonemptiness](Nonemptiness.lean) → [Nonvacuity/QuadraticCharacter](../../CurvesOverTowers/TowerFieldMaps/Nonvacuity/QuadraticCharacter.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Nonemptiness.lean](Nonemptiness.lean#L75) at line 75
+## Statement of `fixingFieldRelation_right_unique`
 
-~~~lean
-theorem metabelianQuotients_holds : ProPGrothendieck.Birational₂.TowerExamplesInEveryDimension := by
-~~~
+In this directory, [GeometricIsomorphism.FixingField](FixingField.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenImage.lean](OpenImage.lean#L59) at line 59
+- $\lbrace s \thinspace s^{\prime} \thinspace s^{\prime \prime} \rbrace$
 
-~~~lean
-theorem statement_of_hypotheses (ex : ValuationRefinementAndExistence) (kn : NormalSubgroupsOfOpenImage) (vd : InertiaMapsToGeometricGroup) (bi : GenericFibreGroupsFiniteIndex) (bk : GenericFibreGroupIm…
-~~~
+The conclusion is
+
+$$
+\mathsf{A0R} \thinspace \alpha \thinspace \varphi \thinspace s \thinspace s^{\prime} \to \mathsf{A0R} \thinspace \alpha \thinspace \varphi \thinspace s \thinspace s^{\prime \prime} \to s^{\prime} = s^{\prime \prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixingFieldRelation_right_unique
+    {s s' s''} :
+    A0R α φ s s' → A0R α φ s s'' → s' = s''
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LineAutomorphism<br/>Statements"]
+    m1["FixingField"]
+    m2["CharacterExtension"]
+    m3["GeometricIsomorphism"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Birational.LineAutomorphismStatements](../LineAutomorphismStatements.lean) · [GeometricIsomorphism.FixingField](FixingField.lean) · [RestrictedRamification.CharacterExtension](../../RestrictedRamification/CharacterExtension.lean) · [Assembly.GeometricIsomorphism](../Assembly/GeometricIsomorphism.lean)
 
 ## Files here
 
@@ -79,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicCurves | 2 | [GeometricIsomorphism/LargerConstants](LargerConstants.lean) → [PadicCurves/ImageOnConstants](../PadicCurves/ImageOnConstants.lean) |
 | CurvesOverTowers | 1 | [GeometricIsomorphism/Nonemptiness](Nonemptiness.lean) → [Nonvacuity/QuadraticCharacter](../../CurvesOverTowers/TowerFieldMaps/Nonvacuity/QuadraticCharacter.lean) |
 | InfiniteGeometricImage | 1 | [GeometricIsomorphism/LocallyGeometric](LocallyGeometric.lean) → [CyclotomicWeights/LocalOpenImage](../../InfiniteGeometricImage/CyclotomicWeights/LocalOpenImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

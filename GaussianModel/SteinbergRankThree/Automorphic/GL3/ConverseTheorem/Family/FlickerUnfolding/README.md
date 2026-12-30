@@ -16,17 +16,48 @@ One exit from this directory is [LastRowSum](LastRowSum.lean), imported by [Conv
 
 [FlickerUnfolding/LastRowSum](LastRowSum.lean) → [Family/FlickerUnfolding](../FlickerUnfolding.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [LastRowSum.lean](LastRowSum.lean#L53) at line 53
+## Statement of `exists_hasRow`
 
-~~~lean
-theorem integral_orbitSum_top (hn : 0 < n) (hδ : ∀ x : ℚ, δ ≠ x) (per : IsPeriodic F) (mF : Measurable F)
-~~~
+In this directory, [FlickerUnfolding.LastRows](LastRows.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Unfolding.lean](Unfolding.lean#L58) at line 58
+- $\lbrace v : \mathsf{Fin} \thinspace n \to k \rbrace$
 
-~~~lean
-theorem exists_integral_eq_flickerIntegral₂ (hψ : IsChar p₀ ψ) : ∃ c : ℝ, 0 < c ∧ ∀ F : G k n → ℂ, IsWhittaker ψ F → Continuous F →
-~~~
+- $( \mathsf{hv} : v \ne 0 )$
+
+The conclusion is
+
+$$
+\exists \gamma \in \mathsf{global} \thinspace k \thinspace n , \mathsf{HasRow} \thinspace \gamma \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hasRow
+    {v : Fin n → k}
+    (hv : v ≠ 0) :
+    ∃ γ ∈ global k n, HasRow γ v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LastRows"]
+    m2["AdelicGroup"]
+    m3["LastRowSum"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FlickerUnfolding.Defs](Defs.lean) · [FlickerUnfolding.LastRows](LastRows.lean) · [Family.AdelicGroup](../AdelicGroup.lean) · [FlickerUnfolding.LastRowSum](LastRowSum.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FlickerUnfolding.lean | 2 | [FlickerUnfolding/LastRowSum](LastRowSum.lean) → [Family/FlickerUnfolding](../FlickerUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

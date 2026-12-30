@@ -16,11 +16,60 @@ One exit from this directory is [VandermondeBound](VandermondeBound.lean), impor
 
 [PowerSums/VandermondeBound](VandermondeBound.lean) → [CyclicBaseChange/RankinSelbergExponents](../../AutomorphicForms/CyclicBaseChange/RankinSelbergExponents.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VandermondeBound.lean](VandermondeBound.lean#L26) at line 26
+## Statement of `sat_nz`
 
-~~~lean
-theorem lower : ∃ c > 0, ∃ R : ℝ, ∀ (t : Multiset ℂ) (r : ℝ), t.card ≤ 5 → DirichletSeriesPositivity.Stable t →
-~~~
+In a related module on the import path, [CyclicBaseChange.RankinSelbergExponents](../../AutomorphicForms/CyclicBaseChange/RankinSelbergExponents.lean#L362) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( I : \mathsf{In} )$
+
+- $\lbrace X : \mathsf{Isob} \thinspace k \rbrace$
+
+- $\lbrace v : \mathbf{N1} . \mathsf{Pl} \thinspace k \rbrace$
+
+- $( s : \mathsf{SphI} \thinspace X \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `AutomorphicTensorProduct`.
+
+The conclusion is
+
+$$
+\forall a \in \mathsf{satI} \thinspace X \thinspace v , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sat_nz
+    (I : In)
+    {X : Isob k}
+    {v : AutomorphicTensorProduct.Pl k}
+    (s : SphI X v) :
+    ∀ a ∈ satI X v, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VandermondeBound"]
+    m1["RankinSelbergExponents"]
+    m2["Places"]
+    m3["EulerFactors"]
+    m4["HeckeCharacterComponents"]
+    m5["AlmostEverywhereTempered"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[PowerSums.VandermondeBound](VandermondeBound.lean) · [CyclicBaseChange.RankinSelbergExponents](../../AutomorphicForms/CyclicBaseChange/RankinSelbergExponents.lean) · [DirichletSeriesPositivity.Places](../../LFunctions/DirichletSeriesPositivity/Places.lean) · [AutomorphicInduction.EulerFactors](../../AutomorphicForms/AutomorphicInduction/EulerFactors.lean) · [PlacesInExtensions.HeckeCharacterComponents](../../NumberFields/PlacesInExtensions/HeckeCharacterComponents.lean) · [SolubleTransfers.AlmostEverywhereTempered](../../AutomorphicForms/SolubleTransfers/AlmostEverywhereTempered.lean)
 
 ## Files here
 
@@ -45,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [PowerSums/VandermondeBound](VandermondeBound.lean) → [CyclicBaseChange/RankinSelbergExponents](../../AutomorphicForms/CyclicBaseChange/RankinSelbergExponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

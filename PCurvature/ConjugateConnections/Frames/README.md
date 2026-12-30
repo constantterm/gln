@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Conju
 
 [Frames/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `Close.upTo_le`
 
-~~~lean
-theorem Approximable.framed (h : Approximable e q y) (hq : q.eval 0 ≠ 0) (hR : Rigid y)
-~~~
+In this directory, [Frames.Norms](Norms.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallIntegerVectors.lean](SmallIntegerVectors.lean#L58) at line 58
+- $( h : \mathsf{Close} \thinspace r \thinspace W \thinspace y \thinspace z )$
 
-~~~lean
-theorem rank_le (e : F →+* ℂ) (a : ℝ) (w : ℕ) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ L : ℝ in atTop, ∀ᶠ N : ℕ in atTop,
-~~~
+The conclusion is
+
+$$
+\mathsf{upTo} \thinspace W \thinspace ( y - z ) \le W \cdot r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Close.upTo_le
+    (h : Close r W y z) :
+    upTo W (y - z) ≤ W * r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Norms"]
+    m2["ExchangeLemma"]
+    m3["SmallIntegerVectors"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ConjugateConnections.Basic](../Basic.lean) · [Frames.Norms](Norms.lean) · [Frames.ExchangeLemma](ExchangeLemma.lean) · [Frames.SmallIntegerVectors](SmallIntegerVectors.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ConjugateMonodromy.lean | 1 | [Frames/Main](Main.lean) → [ConjugateConnections/ConjugateMonodromy](../ConjugateMonodromy.lean) |
 | Relations | 1 | [Frames/SmallIntegerVectors](SmallIntegerVectors.lean) → [Relations/SiegelLemma](../Relations/SiegelLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

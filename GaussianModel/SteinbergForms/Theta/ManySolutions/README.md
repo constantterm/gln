@@ -16,17 +16,47 @@ One exit from this directory is [AdelicFarPoint](AdelicFarPoint.lean), imported 
 
 [ManySolutions/AdelicFarPoint](AdelicFarPoint.lean) → [Faithful/RatioAdele](../Faithful/RatioAdele.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AdelicFarPoint.lean](AdelicFarPoint.lean#L35) at line 35
+## Statement of `house_le_iff`
 
-~~~lean
-theorem many_solutions {τ : Scale} {L : Lin} [World L] [GaussianFoundations.Motives.HasReadings L] (W : AllFields τ L) [HasAdic W] {w ϱ : ℝ} (pw : 0 < w) (r : 0 < ϱ) :
-~~~
+In this directory, [ManySolutions.LiouvilleInfinite](LiouvilleInfinite.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L55) at line 55
+- $\lbrace a : K \rbrace$
 
-~~~lean
-theorem many_solutions (pσ : 0 < σ) (r : 0 < ϱ) : ∃ s > 0, ∀ δ > 0, ∀ p₁ : ℕ, ∀ᶠ q : ℕ in atTop, ∀ [NeZero q], (∀ p, p.Prime → p ∣ q → p ≤ p₁) →
-~~~
+The conclusion is
+
+$$
+\mathsf{house} \thinspace a \le x \leftrightarrow \forall w : \mathsf{InfinitePlace} \thinspace K , w \thinspace a \le x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem house_le_iff
+    {a : K} :
+    house a ≤ x ↔ ∀ w : InfinitePlace K, w a ≤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LiouvilleSolutions"]
+    m1["LiouvilleInfinite"]
+    m2["SpanningRows"]
+    m3["BoundedMatrices"]
+    m4["Blocks"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ManySolutions.LiouvilleSolutions](LiouvilleSolutions.lean) · [ManySolutions.LiouvilleInfinite](LiouvilleInfinite.lean) · [ManySolutions.SpanningRows](SpanningRows.lean) · [AdicConstants.BoundedMatrices](../../../MaassForms/AdicConstants/BoundedMatrices.lean) · [ManySolutions.Blocks](Blocks.lean)
 
 ## Files here
 
@@ -75,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Faithful | 1 | [ManySolutions/AdelicFarPoint](AdelicFarPoint.lean) → [Faithful/RatioAdele](../Faithful/RatioAdele.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

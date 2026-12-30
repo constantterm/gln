@@ -16,17 +16,49 @@ One exit from this directory is [AllNumberFields](AllNumberFields.lean), importe
 
 [LargeMatrices/AllNumberFields](AllNumberFields.lean) → [Models/Defs](../../../LanglandsGroup/Models/Defs.lean) → [FormsAsCovers/Statement](../../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AllNumberFields.lean](AllNumberFields.lean#L121) at line 121
+## Statement of `mem_placesAbove₂`
 
-~~~lean
-theorem exists_of_layers (Λ : ModelUltralimit 𝒰 L c L') (W : ∀ n, Wide τ (layer n) (L n)) (hc : ∀ n, c n = finrank ℚ (layer n) * (W n).unit) :
-~~~
+In this directory, [LargeMatrices.Size](Size.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L218) at line 218
+- $\lbrace u \thinspace v \rbrace$
 
-~~~lean
-theorem extends_stretch {M : ∀ n, Wide τ F (L n)} (h') {f : K →+* F} (x : ∀ᶠ n in 𝒰, (M n).Extends (W n).toMatrices f) :
-~~~
+The conclusion is
+
+$$
+v \in \mathsf{placesAbove}_{2} \thinspace f \thinspace u \leftrightarrow v . \mathsf{map} \thinspace ( \mathsf{under} \thinspace f ) = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_placesAbove₂
+    {u v} :
+    v ∈ placesAbove₂ f u ↔ v.map (under f) = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Size"]
+    m2["SubfieldMatrices"]
+    m3["Basic"]
+    m4["CoordinateRanks"]
+    m5["AdmissibleBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LargeMatrices.Defs](Defs.lean) · [LargeMatrices.Size](Size.lean) · [Embedding.SubfieldMatrices](../../../Foundations/Motives/NumberFields/Embedding/SubfieldMatrices.lean) · [LargeMatrices.Basic](Basic.lean) · [ExactSolutions.CoordinateRanks](../../TwoLegs/ExactSolutions/CoordinateRanks.lean) · [Frames.AdmissibleBasis](../../Line/Frames/AdmissibleBasis.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwoLegs | 4 | [LargeMatrices/AllNumberFields](AllNumberFields.lean) → [Theta/Main](../../TwoLegs/Theta/Main.lean) |
 | RankTwo | 3 | [LargeMatrices/Main](Main.lean) → [Existence/NumberFieldCodesDefs](../../../RankTwo/BaseField/Existence/NumberFieldCodesDefs.lean) |
 | HardSubspace | 2 | [LargeMatrices/Main](Main.lean) → [SeparatingFlags/Defs](../../HardSubspace/SeparatingFlags/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

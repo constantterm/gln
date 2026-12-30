@@ -16,17 +16,47 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Disc/Cha
 
 [Curve/Theorems](Theorems.lean) → [ChangeOfGroup/GenericPoints](../ChangeOfGroup/GenericPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GreenCoordinates.lean](GreenCoordinates.lean#L100) at line 100
+## Statement of `variety_spaces`
 
-~~~lean
-theorem Disc.coord_var {i j} (h : i ≠ j) : (Δ.variety V).Coord y (Δ.GAt P (V.var i) (V.var j)) := by
-~~~
+In this directory, [Curve.Variety](Variety.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Variety.lean](Variety.lean#L125) at line 125
+- $( K )$
 
-~~~lean
-theorem gauss_scale (h : 0 < s) (k : 0 < s') : T.gauss V (y.scale s') (s' * s) = (T.gauss V y s).map (Pt.scale s') := by
-~~~
+The conclusion is
+
+$$
+( T . \mathsf{variety} \thinspace V ) . \mathsf{spaces} \thinspace K = V . \mathsf{spaces} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem variety_spaces
+    (K) :
+    (T.variety V).spaces K = V.spaces K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Configurations.Theorems"]
+    m1["Variety"]
+    m2["Variables"]
+    m3["PowerSeries.Theorems"]
+    m4["GreenCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Configurations.Theorems](../Configurations/Theorems.lean) · [Curve.Variety](Variety.lean) · [Potential.Variables](../Potential/Variables.lean) · [PowerSeries.Theorems](../PowerSeries/Theorems.lean) · [Curve.GreenCoordinates](GreenCoordinates.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChangeOfGroup | 1 | [Curve/Theorems](Theorems.lean) → [ChangeOfGroup/GenericPoints](../ChangeOfGroup/GenericPoints.lean) |
 | Potential | 1 | [Curve/Theorems](Theorems.lean) → [Potential/Defs](../Potential/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

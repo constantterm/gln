@@ -16,17 +16,51 @@ One exit from this directory is [Eigenvalue](Eigenvalue.lean), imported by [Line
 
 [Spectrum/Eigenvalue](Eigenvalue.lean) → [Nilpotent/Basic](../Nilpotent/Basic.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Eigenvalue.lean](Eigenvalue.lean#L10) at line 10
+## Statement of `IsDiagonalizable.exists_eq_conjDiagonal`
 
-~~~lean
-theorem exists_aeval_X_pow_mul_eq_zero (M : Matrix ι ι ℤ) {B : ℕ} (pos : 0 < B)
-~~~
+In this directory, [Spectrum.Diagonalizable](Diagonalizable.lean#L141) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalDegree.lean](MinimalDegree.lean#L142) at line 142
+- $( \mathsf{hT} : T . \mathbf{N1} \thinspace S )$
 
-~~~lean
-theorem mem_adjoin_of_minpolyDegree_smul_add_le (hA : End.IsSemisimple A.mulVecLin)
-~~~
+Here $\mathbf{N1}$ denotes `IsDiagonalizable`.
+
+The conclusion is
+
+$$
+\exists ( P : \mathsf{GL} \thinspace \iota \thinspace K ) \thinspace ( d : \iota \to K ) , T = \mathsf{conjDiagonal} \thinspace P \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsDiagonalizable.exists_eq_conjDiagonal
+    (hT : T.IsDiagonalizable S) :
+    ∃ (P : GL ι K) (d : ι → K), T = conjDiagonal P d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MatrixPolynomial"]
+    m1["Diagonalizable"]
+    m2["Basic"]
+    m3["MaximalDeterminantBasis"]
+    m4["MinimalDegree"]
+    m5["Real"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearAlgebra.MatrixPolynomial](../MatrixPolynomial.lean) · [Spectrum.Diagonalizable](Diagonalizable.lean) · [Rank.Basic](../Rank/Basic.lean) · [Determinant.MaximalDeterminantBasis](../Determinant/MaximalDeterminantBasis.lean) · [Spectrum.MinimalDegree](MinimalDegree.lean) · [Spectrum.Real](Real.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Congruence | 1 | [Spectrum/Real](Real.lean) → [Congruence/AlmostIsometry](../Congruence/AlmostIsometry.lean) |
 | Nilpotent | 1 | [Spectrum/Eigenvalue](Eigenvalue.lean) → [Nilpotent/Basic](../Nilpotent/Basic.lean) |
 | Rank | 1 | [Spectrum/Eigenvalue](Eigenvalue.lean) → [Rank/Factorisation](../Rank/Factorisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

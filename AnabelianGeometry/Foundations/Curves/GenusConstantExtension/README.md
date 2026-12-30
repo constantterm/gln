@@ -16,17 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [Valuations/Resid
 
 [GenusConstantExtension/Main](Main.lean) → [ResidueDiscs/GoodReduction](../../Valuations/ResidueDiscs/GoodReduction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `pole_nonneg`
 
-~~~lean
-theorem genusInvariantUnderConstantExtension_main : GenusInvariantUnderConstantExtension := by
-~~~
+In this directory, [GenusConstantExtension.PoleDegree](PoleDegree.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NoPolesConstant.lean](NoPolesConstant.lean#L19) at line 19
+- $\lbrace K \thinspace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_const_of_poleDivisorPart_eq_zero {K F : Type} [Field K] [IsAlgClosed K] [Field F] [Algebra K F]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{Field} \thinspace F ]$
+
+- $[ \mathsf{Algebra} \thinspace K \thinspace F ]$
+
+- $( D : \mathsf{HDiv} \thinspace K \thinspace F )$
+
+- $( V : \mathsf{HPlace} \thinspace K \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `PoleDivisorPart`.
+
+The conclusion is
+
+$$
+0 \le \mathbf{N1} \thinspace D \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pole_nonneg
+    {K F : Type}
+    [Field K]
+    [Field F]
+    [Algebra K F]
+    (D : HDiv K F)
+    (V : HPlace K F) :
+    0 ≤ PoleDivisorPart D V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisor"]
+    m1["PoleDegree"]
+    m2["MovingLemma"]
+    m3["NoPolesConstant"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusConstantExtension.PoleDivisor](PoleDivisor.lean) · [GenusConstantExtension.PoleDegree](PoleDegree.lean) · [Curves.MovingLemma](../../CurvesGoodReduction/Curves/MovingLemma.lean) · [GenusConstantExtension.NoPolesConstant](NoPolesConstant.lean)
 
 ## Files here
 
@@ -74,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantReduction | 2 | [GenusConstantExtension/Main](Main.lean) → [ConstantReduction/GoodReduction02](../ConstantReduction/GoodReduction02.lean) |
 | Parts | 2 | [GenusConstantExtension/Nullstellensatz](Nullstellensatz.lean) → [Parts/Const02](../../Parts/Const02.lean) |
 | ConstantPlaces | 1 | [GenusConstantExtension/Main](Main.lean) → [ConstantPlaces/TorsionClassesDescend](../ConstantPlaces/TorsionClassesDescend.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

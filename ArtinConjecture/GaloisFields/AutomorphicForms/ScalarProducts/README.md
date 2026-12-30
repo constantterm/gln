@@ -16,17 +16,63 @@ One exit from this directory is [CompositumFormula](CompositumFormula.lean), imp
 
 [ScalarProducts/CompositumFormula](CompositumFormula.lean) → [ArchimedeanParameters/MultisetOccurrence](../../LFunctions/ArchimedeanParameters/MultisetOccurrence.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompositumFormula.lean](CompositumFormula.lean#L142) at line 142
+## Statement of `inner_ind_left_eq_inner_res`
 
-~~~lean
-theorem sum_sub {K : Type} [Field K] [Algebra F K] [Algebra K K₁] [Algebra K K₂] [IsScalarTower F K K₁]
-~~~
+In this directory, [ScalarProducts.Adjointness](Adjointness.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Adjointness.lean](Adjointness.lean#L94) at line 94
+- $( \mathsf{hI} : \mathbf{N1} )$
 
-~~~lean
-theorem ip_ind_ind_eq_ip_ind (hI : IsSemidefiniteInnerProduct) [Field M] [NumberField M] [Algebra F M] [Algebra K M] [IsScalarTower F K M] {b : Dat M}
-~~~
+- $\lbrace a : \mathsf{Dat} \thinspace F \rbrace$
+
+- $\lbrace b : \mathsf{Dat} \thinspace K \rbrace$
+
+- $( \mathsf{ha} : G \thinspace a )$
+
+- $( \mathsf{hb} : G \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `IsSemidefiniteInnerProduct`.
+
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace ( \mathsf{ind} \thinspace F \thinspace b ) \thinspace a = \mathsf{ip} \thinspace b \thinspace ( \mathsf{res} \thinspace K \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inner_ind_left_eq_inner_res
+    (hI : IsSemidefiniteInnerProduct)
+    {a : Dat F}
+    {b : Dat K}
+    (ha : G a)
+    (hb : G b) :
+    ip (ind F b) a = ip b (res K a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneForms"]
+    m1["Adjointness"]
+    m2["ProjectionFormula"]
+    m3["CompositumFormula"]
+    m4["RestrictedCharacters"]
+    m5["SolubleExtensions"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterInduction.RankOneForms](../CharacterInduction/RankOneForms.lean) · [ScalarProducts.Adjointness](Adjointness.lean) · [InductionAdjunction.ProjectionFormula](../../LFunctions/InductionAdjunction/ProjectionFormula.lean) · [ScalarProducts.CompositumFormula](CompositumFormula.lean) · [LayerMultiplicities.RestrictedCharacters](../../GaloisRepresentations/LayerMultiplicities/RestrictedCharacters.lean) · [ArchimedeanParameters.SolubleExtensions](../../LFunctions/ArchimedeanParameters/SolubleExtensions.lean)
 
 ## Files here
 
@@ -59,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [ScalarProducts/CompositumFormula](CompositumFormula.lean) → [ArchimedeanParameters/MultisetOccurrence](../../LFunctions/ArchimedeanParameters/MultisetOccurrence.lean) |
 | GaloisRepresentations | 1 | [ScalarProducts/Adjointness](Adjointness.lean) → [LayerMultiplicities/RestrictedCharacters](../../GaloisRepresentations/LayerMultiplicities/RestrictedCharacters.lean) |
 | NumberFields | 1 | [ScalarProducts/DegreeOnePlaces](DegreeOnePlaces.lean) → [DecompositionGroups/AlgebraicClosurePlace](../../NumberFields/DecompositionGroups/AlgebraicClosurePlace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [UniformPeriodApproximation/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `exists_tensorCoord_eq`
 
-~~~lean
-theorem main (N m β : ℕ) (hm : 1 ≤ m) : ∃ c : ℕ, ∀ (E : ArtinSoluble.L.PField p) [FiniteDimensional ℚ_[p] E]
-~~~
+In this directory, [UniformPeriodApproximation.BaseChange](BaseChange.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Spans.lean](Spans.lean#L122) at line 122
+- $( f : \kappa \to X )$
 
-~~~lean
-theorem exists_beTensorMap_eq_of_mem_beSpan {x : E ⊗[ℤ_[p]] BdR p} (h : x ∈ BeS E) : ∃ z, beA E z = x := by
-~~~
+Here $\mathbf{N1}$ denotes `tensorBasisCoord`.
+
+The conclusion is
+
+$$
+\exists x , \forall i , \mathbf{N1} \thinspace b \thinspace X \thinspace x \thinspace i = f \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_tensorCoord_eq
+    (f : κ → X) :
+    ∃ x, ∀ i, tensorBasisCoord b X x i = f i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeformedFamily"]
+    m1["BaseChange"]
+    m2["FrobeniusInvariants"]
+    m3["LatticeEmbedding"]
+    m4["PeriodRings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BreuilKisinModules.DeformedFamily](../../../../Functoriality/SmallRank/PadicHodgeTheory/BreuilKisinModules/DeformedFamily.lean) · [UniformPeriodApproximation.BaseChange](BaseChange.lean) · [PeriodRings.FrobeniusInvariants](../../../SolubleLayers/PadicPeriods/PeriodRings/FrobeniusInvariants.lean) · [UniformPeriodApproximation.LatticeEmbedding](LatticeEmbedding.lean) · [UniformPeriodApproximation.PeriodRings](PeriodRings.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [UniformPeriodApproximation/Main](Main.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

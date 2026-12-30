@@ -16,17 +16,51 @@ One exit from this directory is [ChartConditions](ChartConditions.lean), importe
 
 [TateSen/ChartConditions](ChartConditions.lean) → [WeightCriterion/ShapiroIsomorphism](../../WeightCriterion/ShapiroIsomorphism.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ChartConditions.lean](ChartConditions.lean#L24) at line 24
+## Statement of `exists_mem_openSubgroup_iff_apply_eq`
 
-~~~lean
-theorem ch_of_ku_cp_tx_ab_ti_uc : KummerTowerGroup → TateSenCompletion → TateSenMatrices → AbhyankarTameRoots → ChartRingLevels → UnramifiedContinuity → ChartBasisAndOperators := by
-~~~
+In this directory, [TateSen.FiniteExtension](FiniteExtension.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtension.lean](FiniteExtension.lean#L154) at line 154
+- $( U : \mathsf{OpenSubgroup} \thinspace ( \mathbf{N1} \thinspace p ) )$
 
-~~~lean
-theorem tb_holds₃ : TateBound₃ := by
-~~~
+Here $\mathbf{N1}$ denotes `padicAbsGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists a : \mathsf{PadicAlgCl} \thinspace p , \forall s , s \in U . 1 \leftrightarrow s \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_openSubgroup_iff_apply_eq
+    (U : OpenSubgroup (padicAbsGaloisGroup p)) :
+    ∃ a : PadicAlgCl p, ∀ s, s ∈ U.1 ↔ s a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TraceOneStatements"]
+    m1["FiniteExtension"]
+    m2["TwistedOperator"]
+    m3["Main"]
+    m4["BasePoint"]
+    m5["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SurfaceGroupActions.TraceOneStatements](../../TraceOneStatements.lean) · [TateSen.FiniteExtension](FiniteExtension.lean) · [TwistedCohomology.TwistedOperator](../../../../AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/TwistedCohomology/TwistedOperator.lean) · [NormalizedTraces.Main](../../../../AbsoluteGrothendieckConjecture/SenDataFromTilt/NormalizedTraces/Main.lean) · [UniformAction.BasePoint](../../RepresentationDeformations/UniformAction/BasePoint.lean) · [Lemmas.Part06](../../../HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 11 | [TateSen/Exponential](Exponential.lean) → [TateSen/Exponential](../../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/SenTheory/TateSen/Exponential.lean) |
 | Assembly | 10 | [TateSen/ChartConditions](ChartConditions.lean) → [Assembly/Main](../Assembly/Main.lean) |
 | SenOperator | 8 | [TateSen/Exponential](Exponential.lean) → [SenOperator/Uniqueness](../SenOperator/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

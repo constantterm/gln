@@ -16,17 +16,64 @@ One exit from this directory is [Kernel](Kernel.lean), imported by [DeformationC
 
 [DualExponential/Kernel](Kernel.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Kernel.lean](Kernel.lean#L96) at line 96
+## Statement of `cp_mul_of_fixing_coefficients`
 
-~~~lean
-theorem exp_line (odd : p ≠ 2) {K : ArtinSoluble.L.PField p} (hE : IsExt 2 K.fixingSubgroup) (idx : K.fixingSubgroup.index = 2)
-~~~
+In this directory, [DualExponential.Kernel](Kernel.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticFieldWeights.lean](QuadraticFieldWeights.lean#L67) at line 67
+- $\lbrace K : \mathsf{ArtinSoluble} . L . \mathsf{PField} \thinspace p \rbrace$
 
-~~~lean
-theorem eta_facts (ho : IsOpen (H : Set (Γ p))) (idx : H.index = 2) {χ u₀ u₁ η : Γ p → (Qp p)ˣ} {s₁ : Γ p}
-~~~
+- $\lbrace g : \Gamma \thinspace p \rbrace$
+
+- $( \mathsf{hg} : g \in K . \mathsf{fixingSubgroup} )$
+
+- $( s : \Gamma \thinspace p )$
+
+- $\lbrace x : \mathsf{ArtinSoluble} . P . \mathbf{N1} \thinspace p \rbrace$
+
+- $( \mathsf{hx} : \mathsf{Coef} \thinspace K \thinspace x )$
+
+Here $\mathbf{N1}$ denotes `BdRScalarExtension`.
+
+The conclusion is
+
+$$
+\mathsf{cp} \thinspace ( g \cdot s ) \thinspace x = \sigma D \thinspace g \thinspace ( \mathsf{cp} \thinspace s \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cp_mul_of_fixing_coefficients
+    {K : ArtinSoluble.L.PField p}
+    {g : Γ p}
+    (hg : g ∈ K.fixingSubgroup)
+    (s : Γ p)
+    {x : ArtinSoluble.P.BdRScalarExtension p}
+    (hx : Coef K x) :
+    cp (g * s) x = σD g (cp s x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerCharacteristic"]
+    m1["Kernel"]
+    m2["Weights"]
+    m3["PolydiscCharacters"]
+    m4["LeavingOrdinaryComponent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DualExponential.EulerCharacteristic](EulerCharacteristic.lean) · [DualExponential.Kernel](Kernel.lean) · [LinearMethod.Weights](../../../SolubleLayers/LinearMethod/Weights.lean) · [PadicPeriods.PolydiscCharacters](../../../SolubleLayers/PadicPeriods/PolydiscCharacters.lean) · [Statements.LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean)
 
 ## Files here
 
@@ -54,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 2 | [DualExponential/Kernel](Kernel.lean) → [Statements/LeavingOrdinaryComponent](../../DeformationComponents/Statements/LeavingOrdinaryComponent.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

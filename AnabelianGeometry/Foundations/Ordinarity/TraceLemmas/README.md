@@ -16,17 +16,48 @@ One exit from this directory is [PushforwardPower](PushforwardPower.lean), impor
 
 [TraceLemmas/PushforwardPower](PushforwardPower.lean) → [PicardTorsionFiniteField/EffectiveInvariantDivisors](../../Curves/Curves/PicardTorsionFiniteField/EffectiveInvariantDivisors.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PushforwardPower.lean](PushforwardPower.lean#L17) at line 17
+## Statement of `mem_LSp`
 
-~~~lean
-theorem placeActionPow_holds (q : ℕ) : PlaceActionPow.{u} q := by
-~~~
+In this directory, [TraceLemmas.NonPrincipalVanishing](NonPrincipalVanishing.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValueNonzero.lean](ValueNonzero.lean#L25) at line 25
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem placeValueNeZeroOffDivisor_holds (q : ℕ) : PlaceValueNeZeroOffDivisor.{u} q := by
-~~~
+- $( f : F )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_LSp
+    (D : HDiv k F)
+    (f : F) :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["NonPrincipalVanishing"]
+    m2["FromCharacterProperties"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TraceFormula.Statements](../TraceFormula/Statements.lean) · [TraceLemmas.NonPrincipalVanishing](NonPrincipalVanishing.lean) · [TraceFormula.FromCharacterProperties](../TraceFormula/FromCharacterProperties.lean) · [TraceFormula.Main](../TraceFormula/Main.lean)
 
 ## Files here
 
@@ -88,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 66 | [TraceLemmas/CartierCeiling](CartierCeiling.lean) → [TraceFormula/FromCharacterProperties](../TraceFormula/FromCharacterProperties.lean) |
 | Curves | 2 | [TraceLemmas/PushforwardPower](PushforwardPower.lean) → [PicardTorsionFiniteField/EffectiveInvariantDivisors](../../Curves/Curves/PicardTorsionFiniteField/EffectiveInvariantDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [EveryF
 
 [CrystallineFrobenius/Statement](Statement.lean) → [Automorphy/PotentialDiagonalisabilityDefs](../../../../ArtinConjecture/AllFields/EveryField/Automorphy/PotentialDiagonalisabilityDefs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L302) at line 302
+## Statement of `nondeg`
 
-~~~lean
-theorem span : Span p := fun n d H ρ f E s T P Q ho hr hPQ hP hk x hx => by
-~~~
+In this directory, [CrystallineFrobenius.WeilGroupMatrixIdentity](WeilGroupMatrixIdentity.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FontaineMinimalRelation.lean](FontaineMinimalRelation.lean#L406) at line 406
+- $\lbrace x : R \rbrace$
 
-~~~lean
-theorem Piece.exists_completeOrthogonalIdempotents_of_piece (h : Piece Q 1) : ∃ (k : ℕ) (e : Fin k → A), CompleteOrthogonalIdempotents e ∧ ∀ r, Q (e r) := by
-~~~
+- $( \mathsf{hx} : x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists y , \mathsf{Algebra} . \mathsf{trace} \thinspace F \thinspace R \thinspace ( x \cdot y ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nondeg
+    {x : R}
+    (hx : x ≠ 0) :
+    ∃ y, Algebra.trace F R (x * y) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilGroupMatrixIdentity"]
+    m1["SymmetricPowerPurity"]
+    m2["ParahoricLifting"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[CrystallineFrobenius.WeilGroupMatrixIdentity](WeilGroupMatrixIdentity.lean) · [SemistableFamilies.SymmetricPowerPurity](../SemistableFamilies/SymmetricPowerPurity.lean) · [Reciprocity.ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean)
 
 ## Files here
 
@@ -69,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystallineClasses | 4 | [CrystallineFrobenius/Statement](Statement.lean) → [CrystallineClasses/Statement](../CrystallineClasses/Statement.lean) |
 | PeriodModules | 4 | [CrystallineFrobenius/FrobeniusOnPeriodRings](FrobeniusOnPeriodRings.lean) → [PeriodModules/BlockDiagonal](../PeriodModules/BlockDiagonal.lean) |
 | RefinedPoints | 4 | [CrystallineFrobenius/FrobeniusOnPeriodRings](FrobeniusOnPeriodRings.lean) → [RefinedPoints/ContinuousFamilies](../RefinedPoints/ContinuousFamilies.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

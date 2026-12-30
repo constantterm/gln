@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Fun
 
 [Residue/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L206) at line 206
+## Statement of `V_mono`
 
-~~~lean
-theorem _root_.FiniteCoverTheory.DivisibilityMarkings.residueTheorem : ResidueTheorem := by
-~~~
+In this directory, [Residue.Main](Main.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisibilityMarkings.lean](DivisibilityMarkings.lean#L202) at line 202
+- $( \mathsf{le} : t \le t^{\prime} )$
 
-~~~lean
-theorem generates (E : L.Efficient T) (hu : 100⁻¹ < u) : ∀ᶠ p in (PrimeSet.window L.P).family.ae,
-~~~
+- $( \mathsf{lt} : u \lt u^{\prime} )$
+
+The conclusion is
+
+$$
+G . V \thinspace t \thinspace \xi \thinspace u \le G . V \thinspace t^{\prime} \thinspace \xi \thinspace u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem V_mono
+    (le : t ≤ t')
+    (lt : u < u') :
+    G.V t ξ u ≤ G.V t' ξ u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DivisibilityMarkings"]
+    m1["Residue.Main"]
+    m2["Defs"]
+    m3["FunctionWithPoles.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Residue.DivisibilityMarkings](DivisibilityMarkings.lean) · [Residue.Main](Main.lean) · [FunctionWithPoles.Defs](../Defs.lean) · [FunctionWithPoles.Main](../Main.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Residue/Main](Main.lean) → [FunctionWithPoles/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

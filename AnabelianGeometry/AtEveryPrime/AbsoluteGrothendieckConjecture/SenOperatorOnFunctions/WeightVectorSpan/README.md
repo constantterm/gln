@@ -16,17 +16,49 @@ One exit from this directory is [CovectorKernel](CovectorKernel.lean), imported 
 
 [WeightVectorSpan/CovectorKernel](CovectorKernel.lean) → [SenOperator/Main](../../HodgeTateWeights/SenOperator/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CovectorKernel.lean](CovectorKernel.lean#L16) at line 16
+## Statement of `eigenSpan_spanned_by_weight_vectors_of_atEveryPrime`
 
-~~~lean
-theorem left_eigenvector_eq_sum_weight_covectors_atEveryPrime (hp : 2 ≤ p) {I : Type} [Fintype I] [DecidableEq I] (H1 : Subgroup (padicInertiaSubgroup p))
-~~~
+In this directory, [WeightVectorSpan.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( \mathsf{hR} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem eigenSpan_spanned_by_weight_vectors_of_atEveryPrime (hR : ReductionProperty p) : EigenSpanSpannedByWeightVectorsAtEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `ReductionProperty`, $\mathbf{N2}$ denotes `EigenSpanSpannedByWeightVectorsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eigenSpan_spanned_by_weight_vectors_of_atEveryPrime
+    (hR : ReductionProperty p) :
+    EigenSpanSpannedByWeightVectorsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Eigenvectors"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.WeightVectorSpan.Main"]
+    m2["DerivativeOnFunctions"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorOnFunctions.WeightVectorSpan.Main"]
+    m4["Part01"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeightVectorSpan.Eigenvectors](Eigenvectors.lean) · [WeightVectorSpan.Main](Main.lean) · [SenOperatorOnFunctions.DerivativeOnFunctions](../DerivativeOnFunctions.lean) · [WeightVectorSpan.Main](../../../../AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/WeightVectorSpan/Main.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WeightVectorSpan/Main](Main.lean) → [Assembly/Part01](../Assembly/Part01.lean) |
 | DeterminantFactorization | 1 | [WeightVectorSpan/CovectorKernel](CovectorKernel.lean) → [SenWeights/Coboundary](../../DeterminantFactorization/SenWeights/Coboundary.lean) |
 | HodgeTateWeights | 1 | [WeightVectorSpan/CovectorKernel](CovectorKernel.lean) → [SenOperator/Main](../../HodgeTateWeights/SenOperator/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Part02](Part02.lean), imported by [Part20/Lemma
 
 [Reduction/Part02](Part02.lean) → [Lemmas/Part07](../Lemmas/Part07.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L13) at line 13
+## Statement of `membersOnDeepLayers_of_tails`
 
-~~~lean
-theorem motivesGiveCurveAtPlaces_of (sq : SubquotientClaim) (lq : SecondCurveClaim) (vq : LocalDataTransfer) (wq : G.FifthTripodClaim) (wi : WeightsAtEachPlace) (di : CurveOrPreservedClass) (ca : Closed…
-~~~
+In this directory, [Reduction.Part08](Part08.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L10) at line 10
+- $( \mathsf{tv} : \mathsf{TailsOnBall} )$
 
-~~~lean
-def MotivesGiveCurveAtPlaces : Prop := ForallMarkedExtensions fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ X => LocalExtensionCondition X → ∀ ι, IsLocalCurveAction X ι (CuspGroups₄ X.S) id
-~~~
+- $( \mathsf{se} : \mathbf{N1} )$
+
+Here $\mathbf{N1}$ denotes `TailsAndMotivesGiveMember`, $\mathbf{N2}$ denotes `MembersOnDeepLayers`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem membersOnDeepLayers_of_tails
+    (tv : TailsOnBall)
+    (se : TailsAndMotivesGiveMember) :
+    MembersOnDeepLayers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part20.Reduction.Part01"]
+    m1["Part08"]
+    m2["ProPKernelStatements"]
+    m3["Part09"]
+    m4["Part02.Reduction.Part01"]
+    m5["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reduction.Part01](Part01.lean) · [Reduction.Part08](Part08.lean) · [OpenMaps.ProPKernelStatements](../../../CurvesOverTowers/OpenMaps/ProPKernelStatements.lean) · [Reduction.Part09](Part09.lean) · [Reduction.Part01](../Part02/Reduction/Part01.lean) · [Lemmas.Part02](../Lemmas/Part02.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part02 | 2 | [Reduction/Part09](Part09.lean) → [Lemmas/Part36](../Part02/Lemmas/Part36.lean) |
 | LemmasOne | 1 | [Reduction/Part04](Part04.lean) → [SectionNine/Part07](../../../LemmasOne/SectionNine/Part07.lean) |
 | Part03 | 1 | [Reduction/Part02](Part02.lean) → [Part03/StatementPart01](../Part03/StatementPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

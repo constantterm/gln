@@ -16,17 +16,46 @@ One exit from this directory is [TowerDefs](TowerDefs.lean), imported by [Comple
 
 [Statements/TowerDefs](TowerDefs.lean) → [ClassesAtPoint/ClassCocycle](../../../ClassesAtPoint/ClassCocycle.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TowerDefs.lean](TowerDefs.lean#L13) at line 13
+## Statement of `tower_subgroup_add_le`
 
-~~~lean
-structure Sc {X : Ctx p} (A : Arith X.toBase) where
-~~~
+In a related module on the import path, [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [Tower.lean](Tower.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-structure In : Prop where
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_subgroup_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["CongruentCosets"]
+    m2["BranchPointExistence"]
+    m3["PairOfClosedGroup"]
+    m4["GaussPointClasses"]
+    m5["ChowForm"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Notation](Notation.lean) · [Stabilisers.CongruentCosets](../Stabilisers/CongruentCosets.lean) · [TowerBranchPoint.BranchPointExistence](../../../../TowerBranchPoint/BranchPointExistence.lean) · [ClosedSurfaceGroups.PairOfClosedGroup](../../PairOfClosedGroup.lean) · [Statements.GaussPointClasses](GaussPointClasses.lean) · [AbelConverse.ChowForm](../AbelConverse/ChowForm.lean)
 
 ## Files here
 
@@ -60,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Tower | 12 | [Statements/Notation](Notation.lean) → [Tower/Main](../Tower/Main.lean) |
 | Stabilisers | 10 | [Statements/Notation](Notation.lean) → [Stabilisers/ConjugationWeight](../Stabilisers/ConjugationWeight.lean) |
 | TowerClasses | 10 | [Statements/Notation](Notation.lean) → [TowerClasses/ClassFromTower](../TowerClasses/ClassFromTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

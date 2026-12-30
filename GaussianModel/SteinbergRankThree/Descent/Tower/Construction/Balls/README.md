@@ -16,17 +16,49 @@ One exit from this directory is [Defs](Defs.lean), imported by [Existence/Smooth
 
 [Balls/Defs](Defs.lean) → [Smoothing/Defs](../Existence/Smoothing/Defs.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L31) at line 31
+## Statement of `proper_map`
 
-~~~lean
-structure IsGeneric : Prop where
-~~~
+In this directory, [Balls.VanishingAtCentre](VanishingAtCentre.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmallBalls/Main.lean](SmallBalls/Main.lean#L20) at line 20
+- $( f : K . \mathsf{Hom} \thinspace K^{\prime} )$
 
-~~~lean
-theorem error_hamming (l : B' ≤ B) {m : ℕ} (p : 0 < m) : O.error z B u (fun n => O.ham z B' (m * u n)) = 0 := by
-~~~
+The conclusion is
+
+$$
+( O . \mathsf{map} \thinspace f ) . \mathsf{Proper} \thinspace B \leftrightarrow O . \mathsf{Proper} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proper_map
+    (f : K.Hom K') :
+    (O.map f).Proper B ↔ O.Proper B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["VanishingAtCentre"]
+    m2["Centre"]
+    m3["Pointwise"]
+    m4["Main"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Balls.Defs](Defs.lean) · [Balls.VanishingAtCentre](VanishingAtCentre.lean) · [Balls.Centre](../../../../../RankTwo/Multipliers/Balls/Centre.lean) · [GaussianFlags.Pointwise](GaussianFlags/Pointwise.lean) · [Divisor.Main](Divisor/Main.lean) · [Taylor.Basic](../Jets/Taylor/Basic.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Nagata | 5 | [SmallBalls/Main](SmallBalls/Main.lean) → [Nagata/ConditionCount](../Nagata/ConditionCount.lean) |
 | CommonClass | 2 | [Balls/Defs](Defs.lean) → [CommonClass/Defs](../CommonClass/Defs.lean) |
 | JetTails | 1 | [Generic/Main](Generic/Main.lean) → [JetTails/Defs](../JetTails/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

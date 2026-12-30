@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [LogarithmCancellation/Main](Main.lean) → [CurveModels/Part05](../../Assembly/CurveModels/Part05.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L154) at line 154
+## Statement of `gapPart_eq_zero_of_mem_A`
 
-~~~lean
-theorem logarithm_cancellation (hN3 : N3) (hL0 : L0) (hL1 : L1) (hL2 : L2) (hL3 : L3) : O5 :=
-~~~
+In this directory, [LogarithmCancellation.LogarithmVanishing](LogarithmVanishing.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogarithmVanishing.lean](LogarithmVanishing.lean#L38) at line 38
+- $\lbrace x : K \rbrace$
 
-~~~lean
-theorem gapPart_log_eq_zero_of_factorization (hN3 : N3) (hL3 : L3) (hQl : C.toCe.IsScaledPrimeInvertible l) {a β βi w : K} {ρ' : ℝ} (hρ : ρ' < 1)
-~~~
+- $( \mathsf{hx} : x \in C . A )$
+
+The conclusion is
+
+$$
+C . h \thinspace x = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gapPart_eq_zero_of_mem_A
+    {x : K}
+    (hx : x ∈ C.A) :
+    C.h x = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeOfLogarithm"]
+    m1["LogarithmVanishing"]
+    m2["CoefficientSubring"]
+    m3["NormBounds"]
+    m4["Main"]
+    m5["LogarithmOfPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LogarithmicDerivative.DerivativeOfLogarithm](../LogarithmicDerivative/DerivativeOfLogarithm.lean) · [LogarithmCancellation.LogarithmVanishing](LogarithmVanishing.lean) · [LaurentSeries.CoefficientSubring](../LaurentSeries/CoefficientSubring.lean) · [ChordModules.NormBounds](../../EllipticCurves/ChordModules/NormBounds.lean) · [LogarithmCancellation.Main](Main.lean) · [CorrespondencePeriods.LogarithmOfPowers](../../Curves/CorrespondencePeriods/LogarithmOfPowers.lean)
 
 ## Files here
 
@@ -64,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 1 | [LogarithmCancellation/LogarithmVanishing](LogarithmVanishing.lean) → [CorrespondencePeriods/LogarithmOfPowers](../../Curves/CorrespondencePeriods/LogarithmOfPowers.lean) |
 | GaloisRepresentations | 1 | [LogarithmCancellation/Part05](Part05.lean) → [EquivariantCorrespondence/Independence](../../GaloisRepresentations/EquivariantCorrespondence/Independence.lean) |
 | ResidueFormula | 1 | [LogarithmCancellation/Part05](Part05.lean) → [ResidueFormula/EvaluationNearCentre](../ResidueFormula/EvaluationNearCentre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

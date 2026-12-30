@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Rows/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `orderedProduct_univ`
 
-~~~lean
-theorem main : GeneralLinearForms.SpinorGroup.St_rel → GeneralLinearForms.SpinorGroup.St_row := by
-~~~
+In this directory, [Rows.Determinant](Determinant.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L56) at line 56
+- $( \gamma^{\prime} : \mathsf{Fin} \thinspace n \to \mathsf{SpinorMatrix} \thinspace R \thinspace n )$
 
-~~~lean
-theorem det_proj (γ : Fin n → SpinorMatrix R n) (hγ : ∀ i j, γ i * γ j + γ j * γ i = 0 ∧ γ i * γ i = 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{pr} \thinspace \gamma^{\prime} \thinspace \mathsf{Finset} . \mathsf{univ} = ( \mathsf{List} . \mathsf{ofFn} \thinspace \gamma^{\prime} ) . \mathsf{prod}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderedProduct_univ
+    (γ' : Fin n → SpinorMatrix R n) :
+    pr γ' Finset.univ = (List.ofFn γ').prod
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Anticommutation"]
+    m1["Determinant"]
+    m2["Main"]
+    m3["Assembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Rows.Anticommutation](Anticommutation.lean) · [Rows.Determinant](Determinant.lean) · [Rows.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Rows/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

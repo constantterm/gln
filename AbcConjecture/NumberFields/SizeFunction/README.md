@@ -16,17 +16,50 @@ One exit from this directory is [LargeSize](LargeSize.lean), imported by [Number
 
 [SizeFunction/LargeSize](LargeSize.lean) → [SharpBound/LocalizedCalculus](../SharpBound/LocalizedCalculus.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LargeSize.lean](LargeSize.lean#L90) at line 90
+## Statement of `depth_le`
 
-~~~lean
-theorem largeOf : LargeOf := by
-~~~
+In this directory, [SizeFunction.GridTerms](GridTerms.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GridTerms.lean](GridTerms.lean#L162) at line 162
+- $\lbrace \iota \thinspace \kappa \thinspace \varphi : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem taylorExpansionAtCopy_holds₃ : TaylorExpansionAtCopy := by
-~~~
+- $\lbrace m \thinspace s : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+\forall t , \mathsf{templateDepth} \thinspace \iota \thinspace \kappa \thinspace \varphi \thinspace ( m + 1 ) \thinspace s \thinspace t \le m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem depth_le
+    {ι κ φ : Type}
+    {m s : ℕ} :
+    ∀ t, templateDepth ι κ φ (m + 1) s t ≤ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["SizeFunction.GridTerms"]
+    m2["PlaceFormPowers"]
+    m3["TaylorExpansion<br/>ModuloGrid"]
+    m4["GridTemplates.GridTerms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SizeFunction.Statements](Statements.lean) · [SizeFunction.GridTerms](GridTerms.lean) · [Calculus.PlaceFormPowers](../Calculus/PlaceFormPowers.lean) · [Calculus.TaylorExpansionModuloGrid](../Calculus/TaylorExpansionModuloGrid.lean) · [GridTemplates.GridTerms](../GridTemplates/GridTerms.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GridTemplates | 1 | [SizeFunction/GridTerms](GridTerms.lean) → [GridTemplates/GridTerms](../GridTemplates/GridTerms.lean) |
 | SharpBound | 1 | [SizeFunction/LargeSize](LargeSize.lean) → [SharpBound/LocalizedCalculus](../SharpBound/LocalizedCalculus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [TensorProducts/F
 
 [HodgeSign/Main](Main.lean) → [FibreProduct/Limits](../FibreProduct/Limits.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L171) at line 171
+## Statement of `widen_mono`
 
-~~~lean
-theorem exists_signed (Λ : M.Limits) (pos : 0 < N) (powers : HasPowers Y) (steady : IsSteady Y) {deg : Cls P →ₗ[ℂ] ℂ}
-~~~
+In this directory, [HodgeSign.BlowUpAlgebra](BlowUpAlgebra.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L33) at line 33
+- $\lbrace T \rbrace$
 
-~~~lean
-theorem Signed.pull {deg : Cls P' →ₗ[ℂ] ℂ} (h : Signed N c deg) {f : P' → P} (k : IsMap f) : Signed N c (deg ∘ₗ k.pull.toLinearMap) := by
-~~~
+- $( h : S \subseteq T )$
+
+The conclusion is
+
+$$
+\mathsf{widen} \thinspace S \thinspace y \subseteq \mathsf{widen} \thinspace T \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem widen_mono
+    {T}
+    (h : S ⊆ T) :
+    widen S y ⊆ widen T y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lines"]
+    m1["BlowUpAlgebra"]
+    m2["Toric"]
+    m3["Main02"]
+    m4["ToricClassesCost"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[HodgeSign.Lines](../../AllRanks/HodgeSign/Lines.lean) · [HodgeSign.BlowUpAlgebra](BlowUpAlgebra.lean) · [HodgeSign.Toric](Toric.lean) · [HodgeSign.Main02](../../AllRanks/HodgeSign/Main02.lean) · [HodgeSign.ToricClassesCost](ToricClassesCost.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FibreProduct | 1 | [HodgeSign/Main](Main.lean) → [FibreProduct/Limits](../FibreProduct/Limits.lean) |
 | FibreProductData.lean | 1 | [HodgeSign/Defs](Defs.lean) → [TensorProducts/FibreProductData](../FibreProductData.lean) |
 | Polarisation | 1 | [HodgeSign/Defs](Defs.lean) → [Polarisation/DominatedProducts](../Polarisation/DominatedProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

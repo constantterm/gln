@@ -16,17 +16,49 @@ One exit from this directory is [Statement](Statement.lean), imported by [Linear
 
 [Purity/Statement](Statement.lean) → [Bundles/AmplePure](../Bundles/AmplePure.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L13) at line 13
+## Statement of `H_ne`
 
-~~~lean
-theorem pure (h : SliceTheory.Inst.Hyp 𝒯 (𝔰.values _)) (am : (SliceTheory.Meas.of 𝒯 (𝔰.values _)).Ample) : (SliceTheory.Meas.of 𝒯 (𝔰.values _)).Pure ∧ LagrangianBundles.Pure 𝒯 (𝔰.values _) :=
-~~~
+In this subtree, [Model.Norm](Model/Norm.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model/Main.lean](Model/Main.lean#L13) at line 13
+- $( L \thinspace w )$
 
-~~~lean
-@[reducible] def sys : Sys p C where
-~~~
+The conclusion is
+
+$$
+( P . H \thinspace L \thinspace w ) . \mathsf{map} \thinspace \iota \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem H_ne
+    (L w) :
+    (P.H L w).map ι ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerLimit"]
+    m1["Model.Norm"]
+    m2["Families.Norm"]
+    m3["NormRelations"]
+    m4["Main"]
+    m5["Descent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Model.EulerLimit](Model/EulerLimit.lean) · [Model.Norm](Model/Norm.lean) · [Families.Norm](../Families/Norm.lean) · [Model.NormRelations](../../../LinearMethod/Purity/Model/NormRelations.lean) · [Model.Main](Model/Main.lean) · [Transfer.Descent](Transfer/Descent.lean)
 
 ## Subdirectories
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Slice | 9 | [Model/Main](Model/Main.lean) → [Slice/PurityTransfer](../Slice/PurityTransfer.lean) |
 | Bundles | 1 | [Purity/Statement](Statement.lean) → [Bundles/AmplePure](../Bundles/AmplePure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

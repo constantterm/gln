@@ -16,17 +16,47 @@ One exit from this directory is [AllDegrees/Vojta/ExplicitBounds/Statement](AllD
 
 [ExplicitBounds/Statement](AllDegrees/Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) → … 2 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [AllDegrees/Vojta/ExplicitBounds/Statement.lean](AllDegrees/Vojta/ExplicitBounds/Statement.lean#L11) at line 11
+## Statement of `deg_nonneg_one`
 
-~~~lean
-def FramesWith : Prop :=
-~~~
+In this subtree, [SectionFormula.MonomialFamily](Vojta/TripleExponential/SectionFormula/MonomialFamily.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AlgebraicPoints/Main.lean](AlgebraicPoints/Main.lean#L27) at line 27
+- $( a : \mathsf{Mon} \thinspace \mathsf{dep} )$
 
-~~~lean
-theorem allPointsTower : AllPointsTower :=
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{deg} \thinspace p \thinspace ( 1 : \iota \to \mathbb{R} ) \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deg_nonneg_one
+    (a : Mon dep) :
+    0 ≤ deg p (1 : ι → ℝ) a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SectionFormula"]
+    m1["MonomialFamily"]
+    m2["Assembly"]
+    m3["Main"]
+    m4["SectionFormulaAssembly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TripleExponential.SectionFormula](Vojta/TripleExponential/SectionFormula.lean) · [SectionFormula.MonomialFamily](Vojta/TripleExponential/SectionFormula/MonomialFamily.lean) · [RelativeDiscriminant.Assembly](RelativeDiscriminant/Assembly.lean) · [RelativeDiscriminant.Main](RelativeDiscriminant/Main.lean) · [TripleExponential.SectionFormulaAssembly](Vojta/TripleExponential/SectionFormulaAssembly.lean)
 
 ## Subdirectories
 
@@ -106,5 +136,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 20 | [AlgebraicPoints/Main](AlgebraicPoints/Main.lean) → [ThetaHeight/GaussMapHeight](../../AbelianVarieties/ThetaHeight/GaussMapHeight.lean) |
 | AnabelianGeometry | 19 | [Jacobian/Main](Torelli/Jacobian/Main.lean) → [Prym/TorsionClasses](../../AnabelianGeometry/TeichmullerForms/Prym/TorsionClasses.lean) |
 | Motives | 2 | [ExplicitBounds/Statement](AllDegrees/Vojta/ExplicitBounds/Statement.lean) → [CanonicalLifts/VojtaGaussMap](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalLifts/VojtaGaussMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

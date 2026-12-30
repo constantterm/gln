@@ -16,17 +16,51 @@ One exit from this directory is [ContinuousAutomorphismTrace](ContinuousAutomorp
 
 [Layers/ContinuousAutomorphismTrace](ContinuousAutomorphismTrace.lean) → [Lemmas/Part14](../../LemmasTwo/Part23/Lemmas/Part14.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContinuousAutomorphismTrace.lean](ContinuousAutomorphismTrace.lean#L150) at line 150
+## Statement of `valuation_lt_one_iff_constantCoeff_eq_zero`
 
-~~~lean
-theorem tr (L : LayerMatrixData p O) (k) {J t δ} (j : IsSurfaceCohomologyMatrix L.x L.χ (rt c k) J t δ) : (L.ρ k⁻¹).1.trace = ge p _ t := by
-~~~
+In this directory, [Layers.ContinuousAutomorphismTrace](ContinuousAutomorphismTrace.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L61) at line 61
+- $( a : \mathbf{N1} \thinspace p \thinspace h )$
 
-~~~lean
-theorem _root_.ProPGrothendieck.PowerSeriesLayers.layer_statement_of_proSigmaHomLevels (le : LayerMatrixDataExists) (kl : IR.SurfaceDirectionsInSeriesRing) (t2 : IR.T2) (t3 : IR.T3) : FT := by
-~~~
+Here $\mathbf{N1}$ denotes `SurfacePowerSeriesRing`.
+
+The conclusion is
+
+$$
+\Phi . R . \mathsf{valuation} \thinspace ( \mathsf{ge} \thinspace p \thinspace h \thinspace a ) \lt 1 \leftrightarrow \mathsf{constantCoeff} \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_constantCoeff_eq_zero
+    (a : SurfacePowerSeriesRing p h) :
+    Φ.R.valuation (ge p h a) < 1 ↔ constantCoeff a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneFiniteOrder"]
+    m1["Continuous<br/>AutomorphismTrace"]
+    m2["PadicPowers"]
+    m3["LayerScalar"]
+    m4["Part04"]
+    m5["EqualMinors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FrattiniLayer.RankOneFiniteOrder](../../IrreducibleLayers/FrattiniLayer/RankOneFiniteOrder.lean) · [Layers.ContinuousAutomorphismTrace](ContinuousAutomorphismTrace.lean) · [Lemmas.PadicPowers](../../IrreducibleLayers/SurfaceGroupCase/Lemmas/PadicPowers.lean) · [Automorphisms.LayerScalar](../../IrreducibleLayers/Automorphisms/LayerScalar.lean) · [Layers.Part04](Part04.lean) · [Layers.EqualMinors](EqualMinors.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | VirtuallySolubleAction | 5 | [Layers/Part02](Part02.lean) → [FiniteOrbits/ScalarOnLayer](../../VirtuallySolubleAction/FiniteOrbits/ScalarOnLayer.lean) |
 | InfiniteGeometricImage | 2 | [Layers/ContinuousAutomorphismTrace](ContinuousAutomorphismTrace.lean) → [SecondOperator/SymplecticFrame](../../InfiniteGeometricImage/AffineAction/Unipotent/SecondOperator/SymplecticFrame.lean) |
 | LemmasTwo | 1 | [Layers/ContinuousAutomorphismTrace](ContinuousAutomorphismTrace.lean) → [Lemmas/Part14](../../LemmasTwo/Part23/Lemmas/Part14.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

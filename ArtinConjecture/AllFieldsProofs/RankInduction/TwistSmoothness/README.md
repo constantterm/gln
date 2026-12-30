@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [RankInduction/Li
 
 [TwistSmoothness/Main](Main.lean) → [LinkingSourceSmooth/RankOneTwists](../LinkingSourceSmooth/RankOneTwists.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L535) at line 535
+## Statement of `φψ`
 
-~~~lean
-theorem smooth (A : D.Cls) (X : Finset D.K.Prime) : ∀ᶠ S in far A,
-~~~
+In this directory, [TwistSmoothness.Main](Main.lean#L312) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassGroupTorsionFree.lean](ClassGroupTorsionFree.lean#L14) at line 14
+- $( x : \mathsf{Iwasawa} \thinspace O \thinspace ( \mathsf{T2} \thinspace p \thinspace ( r + k ) ) )$
 
-~~~lean
-theorem torsionFree (A : D.Cls) (X : Finset D.K.Prime) : ∀ᶠ S in far A, IsMulTorsionFree (S.LevelClassGroup ⧸ old S X) := by
-~~~
+The conclusion is
+
+$$
+\varphi 0 \thinspace O \thinspace e \thinspace \mathsf{wk} \thinspace ( \psi 0 \thinspace O \thinspace e \thinspace \mathsf{wk} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem φψ
+    (x : Iwasawa O (T2 p (r + k))) :
+    φ0 O e wk (ψ0 O e wk x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassGroupTorsionFree"]
+    m1["Main"]
+    m2["Defs"]
+    m3["RankOneTwists"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TwistSmoothness.ClassGroupTorsionFree](ClassGroupTorsionFree.lean) · [TwistSmoothness.Main](Main.lean) · [Linking.Defs](../Linking/Defs.lean) · [LinkingSourceSmooth.RankOneTwists](../LinkingSourceSmooth/RankOneTwists.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinkingSourceSmooth | 1 | [TwistSmoothness/Main](Main.lean) → [LinkingSourceSmooth/RankOneTwists](../LinkingSourceSmooth/RankOneTwists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

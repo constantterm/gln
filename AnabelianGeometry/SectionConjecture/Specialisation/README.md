@@ -16,17 +16,52 @@ One exit from this directory is [InfiniteExtensions](InfiniteExtensions.lean), i
 
 [Specialisation/InfiniteExtensions](InfiniteExtensions.lean) → [Statement/Composition](../Statement/Composition.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InfiniteExtensions.lean](InfiniteExtensions.lean#L201) at line 201
+## Statement of `exists_ord`
 
-~~~lean
-theorem specialisation_infinite_of_finite (hB : Basics) (h : R2) : R3 := by
-~~~
+In this directory, [Specialisation.OrdersAndResidueAction](OrdersAndResidueAction.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OneBranchPoint.lean](OneBranchPoint.lean#L160) at line 160
+- $( h : \mathbf{N1} \thinspace w )$
 
-~~~lean
-theorem r2 (hRR : RiemannRochStatement) (hHu : Hurwitz) (hB : Basics) (hBe : Bertini) (h0 : I0) (h1 : I1) (hR1 : R1) : R2 := by
-~~~
+- $( n : \mathbb{Z} )$
+
+Here $\mathbf{N1}$ denotes `IsDiscreteValuationRing`.
+
+The conclusion is
+
+$$
+\exists f : F , f \ne 0 \land \mathsf{ord} \thinspace w \thinspace f = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ord
+    (h : IsDiscreteValuationRing w)
+    (n : ℤ) :
+    ∃ f : F, f ≠ 0 ∧ ord w f = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantReduction"]
+    m1["OrdersAndResidueAction"]
+    m2["StabilisersKummerCovers"]
+    m3["KummerCoverGoodReduction"]
+    m4["FromHypotheses"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Statement.ConstantReduction](../Statement/ConstantReduction.lean) · [Specialisation.OrdersAndResidueAction](OrdersAndResidueAction.lean) · [Specialisation.StabilisersKummerCovers](StabilisersKummerCovers.lean) · [Specialisation.KummerCoverGoodReduction](KummerCoverGoodReduction.lean) · [RiemannRoch.FromHypotheses](../RiemannRoch/FromHypotheses.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 3 | [Specialisation/InfiniteExtensions](InfiniteExtensions.lean) → [MiddleConvolution/ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean) |
 | Statement | 3 | [Specialisation/InfiniteExtensions](InfiniteExtensions.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

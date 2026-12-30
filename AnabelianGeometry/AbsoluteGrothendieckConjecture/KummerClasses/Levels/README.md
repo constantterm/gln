@@ -16,11 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Levels/Main](Main.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L92) at line 92
+## Statement of `b1_main`
 
-~~~lean
-theorem b1_main : B1_Cut := by
-~~~
+In this directory, [Levels.Main](Main.lean#L92) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `B1_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem b1_main :
+    B1_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointClasses"]
+    m1["Levels.Main"]
+    m2["KummerClasses.Main"]
+    m3["Defs"]
+    m4["IntegralValuations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KummerClasses.PointClasses](../PointClasses.lean) · [Levels.Main](Main.lean) · [KummerClasses.Main](../Main.lean) · [MarkedLineExtensions.Defs](../../MarkedLineExtensions/Defs.lean) · [LineQuotient.IntegralValuations](../../MarkedLineExtensions/LineQuotient/IntegralValuations.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Levels/Main](Main.lean) → [KummerClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

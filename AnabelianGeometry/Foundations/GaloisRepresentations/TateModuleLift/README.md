@@ -16,17 +16,52 @@ One exit from this directory is [Intertwiners](Intertwiners.lean), imported by [
 
 [TateModuleLift/Intertwiners](Intertwiners.lean) → [CyclotomicCharacter/FullSpaceImage](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Intertwiners.lean](Intertwiners.lean#L42) at line 42
+## Statement of `cover_point_ext_of_levels`
 
-~~~lean
-theorem pic_push_injective_of_torsion_basis (hTM : ArtinSchreierPicard.TM) (T : PicardTorsionBasis l Ω F) (s : ConstantPreservingAut₃ Ω F) : Function.Injective (Pic.push s) := by
-~~~
+In this directory, [TateModuleLift.LevelPoints](LevelPoints.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StableActions.lean](StableActions.lean#L74) at line 74
+- $( x \thinspace y : S . Z )$
 
-~~~lean
-theorem galoisAndEndomorphismAction_mem_liftableThetaPart (hTM : ArtinSchreierPicard.TM) (hyp252 : SemilinearAutPreservesPicSubgroup) {k : FinitePadicSubfield l} {a : κ} (T : PicardTorsionBasis l Ω F) (…
-~~~
+- $( h : \forall n , S . \mathsf{at} \thinspace x \thinspace n = S . \mathsf{at} \thinspace y \thinspace n )$
+
+The conclusion is
+
+$$
+x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cover_point_ext_of_levels
+    (x y : S.Z)
+    (h : ∀ n, S.at x n = S.at y n) :
+    x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitBall"]
+    m1["LevelPoints"]
+    m2["MemLp"]
+    m3["Subspace"]
+    m4["LiftExistence"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateModuleLift.UnitBall](UnitBall.lean) · [TateModuleLift.LevelPoints](LevelPoints.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TateModuleLift.Subspace](Subspace.lean) · [LatticeTransfer.LiftExistence](../LatticeTransfer/LiftExistence.lean) · [DoubleDifferences.Defs](../DoubleDifferences/Defs.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 2 | [TateModuleLift/Intertwiners](Intertwiners.lean) → [CyclotomicCharacter/FullSpaceImage](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/FullSpaceImage.lean) |
 | RigidGeometry | 2 | [TateModuleLift/UnitBall](UnitBall.lean) → [PicardGaloisEquivariance/Part01](../../RigidGeometry/PicardGaloisEquivariance/Part01.lean) |
 | Curves | 1 | [TateModuleLift/UnitBall](UnitBall.lean) → [ReadingComparison/DiscPairSums](../../Curves/ReadingComparison/DiscPairSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

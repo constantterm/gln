@@ -16,17 +16,48 @@ One exit from this directory is [FiniteOfFinitelyGenerated](FiniteOfFinitelyGene
 
 [FrattiniOpenness/FiniteOfFinitelyGenerated](FiniteOfFinitelyGenerated.lean) → [TorsionRationality/BoundedDegree](../../AbelianVarieties/TorsionRationality/BoundedDegree.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FiniteOfFinitelyGenerated.lean](FiniteOfFinitelyGenerated.lean#L9) at line 9
+## Statement of `layerIsFunctionField₂_of`
 
-~~~lean
-theorem fin_of_fg {K F M : Type} [Field K] [Field F] [Field M] [Algebra K F] [Algebra F M]
-~~~
+In this directory, [FrattiniOpenness.LayerFunctionField](LayerFunctionField.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [KummerInduction.lean](KummerInduction.lean#L27) at line 27
+Here $\mathbf{N1}$ denotes `LayerGenusAndTorsion`, $\mathbf{N2}$ denotes `LayerIsFunctionField`.
 
-~~~lean
-theorem frattiniSeriesIsOpen_of_towerKummerTheory (hK1 : UltralimitFunctionField.TowerGaloisKummerGenerated) (hPA : UltralimitFunctionField.PicAll) (hK : TowerKummerTheory) : FrattiniOpenness.FrattiniSe…
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2}_{2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem layerIsFunctionField₂_of :
+    LayerGenusAndTorsion.LayerIsFunctionField₂
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["LayerFunctionField"]
+    m2["FunctionField"]
+    m3["FiniteExtension"]
+    m4["BackAndForth"]
+    m5["PicardTorsionCount"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [FrattiniOpenness.LayerFunctionField](LayerFunctionField.lean) · [FieldTransport.FunctionField](../../FinitenessOfRationalPoints/FieldTransport/FunctionField.lean) · [GenericPoint.FiniteExtension](../../Curves/GenericPoint/FiniteExtension.lean) · [FiniteClasses.BackAndForth](../../Assembly/FiniteClasses/BackAndForth.lean) · [UnramifiedCharacters.PicardTorsionCount](../../Curves/UnramifiedCharacters/PicardTorsionCount.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 1 | [FrattiniOpenness/FiniteOfFinitelyGenerated](FiniteOfFinitelyGenerated.lean) → [TorsionRationality/BoundedDegree](../../AbelianVarieties/TorsionRationality/BoundedDegree.lean) |
 | Curves | 1 | [FrattiniOpenness/LayerFunctionField](LayerFunctionField.lean) → [UnramifiedCharacters/PicardTorsionCount](../../Curves/UnramifiedCharacters/PicardTorsionCount.lean) |
 | Families | 1 | [FrattiniOpenness/Statement](Statement.lean) → [BackAndForthArgument/Points](../../Families/BackAndForthArgument/Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

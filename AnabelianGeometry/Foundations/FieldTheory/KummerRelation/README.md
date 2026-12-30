@@ -16,17 +16,59 @@ One exit from this directory is [Galois](Galois.lean), imported by [FundamentalG
 
 [KummerRelation/Galois](Galois.lean) → [AbsoluteProL/GaloisFrobeniusLift](../../FundamentalGroups/AbsoluteProL/GaloisFrobeniusLift.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galois.lean](Galois.lean#L125) at line 125
+## Statement of `mem_geometricSubgroup_iff_actsAs_zero`
 
-~~~lean
-theorem ksGalois : MaxProLIsGalois := by
-~~~
+In this directory, [KummerRelation.GeometricSubgroup](GeometricSubgroup.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusOnConstants.lean](FrobeniusOnConstants.lean#L82) at line 82
+- $\lbrace \mathsf{ka} \thinspace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem ksCycFrob : TowerFrobeniusLiftExists := by
-~~~
+- $[ \mathsf{Finite} \thinspace \mathsf{ka} ]$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $\lbrace l : \mathbb{N} \rbrace$
+
+- $( g : \mathsf{Gal} \thinspace \mathsf{ka} \thinspace K \thinspace l )$
+
+The conclusion is
+
+$$
+g \in \mathsf{Delta} \thinspace \mathsf{ka} \thinspace K \thinspace l \leftrightarrow \mathsf{ActsAs} \thinspace \mathsf{ka} \thinspace K \thinspace l \thinspace g \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_geometricSubgroup_iff_actsAs_zero
+    {ka K : Type}
+    [Finite ka]
+    [Field K]
+    {l : ℕ}
+    (g : Gal ka K l) :
+    g ∈ Delta ka K l ↔ ActsAs ka K l g 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["GeometricSubgroup"]
+    m2["CharacterTransport"]
+    m3["PlaceStatements"]
+    m4["Total"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FunctionFieldReconstruction.Part01](../../Assembly/FunctionFieldReconstruction/Part01.lean) · [KummerRelation.GeometricSubgroup](GeometricSubgroup.lean) · [KummerRelation.CharacterTransport](CharacterTransport.lean) · [FunctionFieldTower.PlaceStatements](../../Curves/FunctionFieldTower/PlaceStatements.lean) · [KummerRelation.Total](Total.lean)
 
 ## Files here
 
@@ -72,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisDescent | 6 | [KummerRelation/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [GaloisDescent/FrobeniusLift](../GaloisDescent/FrobeniusLift.lean) |
 | ClassFieldTheory | 1 | [KummerRelation/Galois](Galois.lean) → [PicardTorsionBound/DivisorPullback](../../ClassFieldTheory/PicardTorsionBound/DivisorPullback.lean) |
 | GaloisCohomology | 1 | [KummerRelation/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [CharacterPullback/FrobeniusLift](../../GaloisCohomology/CharacterPullback/FrobeniusLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

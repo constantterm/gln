@@ -16,17 +16,52 @@ One exit from this directory is [ProductFormula](ProductFormula.lean), imported 
 
 [TrivialZeros/ProductFormula](ProductFormula.lean) → [ParallelLoci/Critical](../../ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ProductFormula.lean](ProductFormula.lean#L20) at line 20
+## Statement of `Test.np`
 
-~~~lean
-theorem Real.isProd : ∀ᶠ S in high A, (ζ).IsProd S := TrivialZeroProductFormula.isProd X 𝔬 H.X_eq H.inp H.ctx.under f
-~~~
+In this directory, [TrivialZeros.WeightSum](WeightSum.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VanishingOrder.lean](VanishingOrder.lean#L47) at line 47
+- $( c : \mathsf{Test} \thinspace \sigma \thinspace P \thinspace i \thinspace b )$
 
-~~~lean
-theorem Real.eventually_mostly_tests_operator : ∀ᶠ S in high A, CriticalPoints₂.Mostly fun v₀ : _ →ₐ[OO W] C => (ζ).HasTestPoints S X.B X.V v₀ := TrivialZeros₂.eventually_mostly_tests_zeta H.toOk (H.aut…
-~~~
+- $( h : D . h \thinspace 0 + 2 \le b )$
+
+The conclusion is
+
+$$
+\exists x \thinspace y , c . m \thinspace x \ne c . m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Test.np
+    (c : Test σ P i b)
+    (h : D.h 0 + 2 ≤ b) :
+    ∃ x y, c.m x ≠ c.m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["WeightSum"]
+    m2["Points"]
+    m3["Characters"]
+    m4["Main"]
+    m5["Centre"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TrivialZeros.Defs](Defs.lean) · [TrivialZeros.WeightSum](WeightSum.lean) · [ParallelSolutions.Points](../../LocalAtP/ParallelSolutions/Points.lean) · [Rank.Characters](../../../../SolubleLayers/LinearMethod/Blocks/Rank/Characters.lean) · [CentreOrder.Main](CentreOrder/Main.lean) · [GreenLemma.Centre](GreenLemma/Centre.lean)
 
 ## Subdirectories
 
@@ -85,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 2 | [TrivialZeros/ProductFormula](ProductFormula.lean) → [CriticalRatio/CriticalRatio](../../../../AllFieldsProofs/EveryField/CriticalRatio/CriticalRatio.lean) |
 | Companions | 2 | [FaceUnit/GlobalUnit](FaceUnit/GlobalUnit.lean) → [Companions/SumsOfCharacters](../../Companions/SumsOfCharacters.lean) |
 | Compressions | 2 | [GenericTwists/RiemannIntegral](GenericTwists/RiemannIntegral.lean) → [Faces/UniversalRoot](../../Compressions/Faces/UniversalRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

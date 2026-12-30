@@ -16,11 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EdgelessLevel/Main](Main.lean) → [NodalTheorem/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `noNodeLevelHasNoEdge_of_nodeGivesBranchPoint`
 
-~~~lean
-theorem noNodeLevelHasNoEdge_of_nodeGivesBranchPoint (hW : ProfiniteSurfaceGroupLocal.WeakStatement p) (hN : MarkedGraphOfGroups.NodalStatement p) : NoNodeLevelHasNoEdge p := by
-~~~
+In this directory, [EdgelessLevel.Main](Main.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( \mathsf{hW} : \mathbf{N1} . \mathsf{WeakStatement} \thinspace p )$
+
+- $( \mathsf{hN} : \mathbf{N2} . \mathsf{NodalStatement} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `ProfiniteSurfaceGroupLocal`, $\mathbf{N2}$ denotes `MarkedGraphOfGroups`, $\mathbf{N3}$ denotes `NoNodeLevelHasNoEdge`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem noNodeLevelHasNoEdge_of_nodeGivesBranchPoint
+    (hW : ProfiniteSurfaceGroupLocal.WeakStatement p)
+    (hN : MarkedGraphOfGroups.NodalStatement p) :
+    NoNodeLevelHasNoEdge p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPExtension"]
+    m1["EdgelessLevel.Main"]
+    m2["CompactGroupQuotient"]
+    m3["GraphOfGroupsStatements"]
+    m4["NodalTheorem.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KummerTheory.MaximalProPExtension](../../ProPCurveGroup/KummerTheory/MaximalProPExtension.lean) · [EdgelessLevel.Main](Main.lean) · [ProLQuotients.CompactGroupQuotient](../../ProfiniteSurfaceGroup/ProLQuotients/CompactGroupQuotient.lean) · [NodalTheorem.GraphOfGroupsStatements](../GraphOfGroupsStatements.lean) · [NodalTheorem.Main](../Main.lean)
 
 ## Files here
 
@@ -47,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [EdgelessLevel/Main](Main.lean) → [NodalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

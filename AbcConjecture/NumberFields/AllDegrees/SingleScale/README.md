@@ -16,17 +16,45 @@ One exit from this directory is [ApproximateBox](ApproximateBox.lean), imported 
 
 [SingleScale/ApproximateBox](ApproximateBox.lean) → [RootDiscriminantBound/Main](../../RootDiscriminantBound/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ApproximateBox.lean](ApproximateBox.lean#L147) at line 147
+## Statement of `log_max_one_le_iff`
 
-~~~lean
-theorem scaleBoxOf : ScaleBoxOf := by
-~~~
+In this directory, [SingleScale.NormsAndHouses](NormsAndHouses.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BusemannConcavity.lean](BusemannConcavity.lean#L68) at line 68
+- $( t \thinspace X : \mathbb{R} )$
 
-~~~lean
-theorem midpointOf : MidpointOf := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{log} \thinspace ( \mathsf{max} \thinspace 1 \thinspace t ) \le X \leftrightarrow \mathsf{max} \thinspace 1 \thinspace t \le \mathsf{Real} . \mathsf{exp} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_max_one_le_iff
+    (t X : ℝ) :
+    Real.log (max 1 t) ≤ X ↔ max 1 t ≤ Real.exp X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Implications"]
+    m1["NormsAndHouses"]
+    m2["UnitArithmetic"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SingleScale.Implications](Implications.lean) · [SingleScale.NormsAndHouses](NormsAndHouses.lean) · [SingleScale.UnitArithmetic](UnitArithmetic.lean) · [RootDiscriminantBound.Main](../../RootDiscriminantBound/Main.lean)
 
 ## Files here
 
@@ -90,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RootDiscriminantBound | 26 | [SingleScale/ApproximateBox](ApproximateBox.lean) → [RootDiscriminantBound/Main](../../RootDiscriminantBound/Main.lean) |
 | Laws | 4 | [SingleScale/Laws](Laws.lean) → [Laws/CurveStatement](../Laws/CurveStatement.lean) |
 | Slope | 2 | [SingleScale/Implications](Implications.lean) → [Slope/ExactPoints](../Slope/ExactPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

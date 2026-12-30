@@ -16,17 +16,44 @@ One exit from this directory is [Combination](Combination.lean), imported by [He
 
 [Height/Combination](Combination.lean) → [CanonicalThetaHeight/WeilHeights](../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalThetaHeight/WeilHeights.lean) → … 3 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Combination.lean](Combination.lean#L187) at line 187
+## Statement of `absLogHeight_zero`
 
-~~~lean
-theorem absLogHeight₁_sub_le (x y : K) :
-~~~
+In this directory, [Height.Absolute](Absolute.lean#L250) gives the following theorem. Section variables and instances remain in scope.
 
-From [Absolute.lean](Absolute.lean#L465) at line 465
+The conclusion is
 
-~~~lean
-theorem exists_numberField_map_eq₂ (x : ι → K) (y : κ → K) :
-~~~
+$$
+\mathsf{absLogHeight} \thinspace ( 0 : \iota \to K ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem absLogHeight_zero :
+    absLogHeight (0 : ι → K) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Average"]
+    m1["Absolute"]
+    m2["Combination"]
+    m3["ThetaNullPointHouseShort"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Place.Average](../NumberField/Place/Average.lean) · [Height.Absolute](Absolute.lean) · [Height.Combination](Combination.lean) · [PeriodTheorem.ThetaNullPointHouseShort](../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/PeriodTheorem/ThetaNullPointHouseShort.lean) · [Place.Basic](../Padic/Place/Basic.lean)
 
 ## Files here
 
@@ -66,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberField | 3 | [Height/House](House.lean) → [Adelic/Norm](../NumberField/Adelic/Norm.lean) |
 | Elimination | 2 | [Height/Northcott](Northcott.lean) → [Arithmetic/Height](../Elimination/Arithmetic/Height.lean) |
 | Reciprocity | 2 | [Height/Discriminant](Discriminant.lean) → [Roots/SimpleRootsModPrime](../../Reciprocity/FontaineMazur/DeRham/Algebraic/Roots/SimpleRootsModPrime.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

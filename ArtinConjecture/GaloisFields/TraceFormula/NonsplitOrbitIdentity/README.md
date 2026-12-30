@@ -16,17 +16,50 @@ One exit from this directory is [Integrability](Integrability.lean), imported by
 
 [NonsplitOrbitIdentity/Integrability](Integrability.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Integrability.lean](Integrability.lean#L7) at line 7
+## Statement of `nRow_det`
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.orbitUnionIntegrableAllFields_holds : ArtinGalois.EllipticWhittakerLocal.OrbitUnionIntegrableAllFields := by
-~~~
+In this directory, [NonsplitOrbitIdentity.LowerLeftBlock](LowerLeftBlock.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $( \mathsf{hrj} : r \lt j )$
 
-~~~lean
-theorem ArtinGalois.EllipticWhittakerLocal.orbitIdentityPosOfMatching_holds : ArtinGalois.EllipticWhittakerLocal.OrbitIdentityPosOfMatching := by
-~~~
+- $( x : \mathsf{Fin} \thinspace r \to Q . x . K )$
+
+The conclusion is
+
+$$
+( Q . \mathsf{nRow} \thinspace n \thinspace r \thinspace j \thinspace x ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nRow_det
+    (hrj : r < j)
+    (x : Fin r → Q.x.K) :
+    (Q.nRow n r j x).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitriangularRecovery"]
+    m1["LowerLeftBlock"]
+    m2["OrbitIdentity"]
+    m3["BlockEquations"]
+    m4["LeftInverse"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonsplitOrbitIdentity.UnitriangularRecovery](UnitriangularRecovery.lean) · [NonsplitOrbitIdentity.LowerLeftBlock](LowerLeftBlock.lean) · [InertOrbitalIntegrals.OrbitIdentity](../InertOrbitalIntegrals/OrbitIdentity.lean) · [NonsplitOrbitalConvergence.BlockEquations](../NonsplitOrbitalConvergence/BlockEquations.lean) · [NonsplitOrbitIdentity.LeftInverse](LeftInverse.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 2 | [NonsplitOrbitIdentity/Integrability](Integrability.lean) → [AutomorphicFamilies/LocalIdentity](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/LocalIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

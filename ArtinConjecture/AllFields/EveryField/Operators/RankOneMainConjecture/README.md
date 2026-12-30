@@ -16,17 +16,47 @@ One exit from this directory is [ExplicitUnit/FormulaExistence](ExplicitUnit/For
 
 [ExplicitUnit/FormulaExistence](ExplicitUnit/FormulaExistence.lean) → [Companions/RankOneExactFormula](../../Companions/RankOneExactFormula.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExplicitUnit/FormulaExistence.lean](ExplicitUnit/FormulaExistence.lean#L31) at line 31
+## Statement of `perp_mul_uniformizerPow_iff`
 
-~~~lean
-theorem nonempty_formula [Algebra (Z2 p) O] (z2 : ∀ z : Z2 p, Ints.e (algebraMap _ O z) = ((z : PadicAlgCl p) : ℂ_[p]))
-~~~
+In this subtree, [TateIntegral.GeometricTail](TateIntegral/GeometricTail.lean#L100) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExplicitUnit/TwistRetraction.lean](ExplicitUnit/TwistRetraction.lean#L129) at line 129
+- $\lbrace n \rbrace$
 
-~~~lean
-theorem retr_xi {χ : F.G →* Rˣ} (s : Small T (.ofChar χ)) (good : Det.Good t (j.comp (CharacterCase.CharacterBoundary.unr u.K)) (1 : MatRep F.G Unit R) c) (r : Retr 𝒯 X T) {Φ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Perp} \thinspace e \thinspace ( j \cdot D . \mathsf{pw} \thinspace n ) \leftrightarrow D . \mathsf{lo} \le n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem perp_mul_uniformizerPow_iff
+    {n} :
+    Perp e (j * D.pw n) ↔ D.lo ≤ n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["GeometricTail"]
+    m2["RiemannSums"]
+    m3["EulerProduct"]
+    m4["FourierTransform"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[TateIntegral.Defs](TateIntegral/Defs.lean) · [TateIntegral.GeometricTail](TateIntegral/GeometricTail.lean) · [TateIntegral.RiemannSums](TateIntegral/RiemannSums.lean) · [TateIntegral.EulerProduct](TateIntegral/EulerProduct.lean) · [TateIntegral.FourierTransform](TateIntegral/FourierTransform.lean)
 
 ## Subdirectories
 
@@ -73,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainConjecture | 3 | [RankOneMainConjecture/EigenvalueSystem](EigenvalueSystem.lean) → [Theta/RankOneValue](../../MainConjecture/Propagation/Theta/RankOneValue.lean) |
 | Companions | 2 | [ExplicitUnit/FormulaExistence](ExplicitUnit/FormulaExistence.lean) → [Companions/RankOneExactFormula](../../Companions/RankOneExactFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

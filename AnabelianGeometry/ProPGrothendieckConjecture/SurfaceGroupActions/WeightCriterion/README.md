@@ -16,17 +16,51 @@ One exit from this directory is [AffineCocycle](AffineCocycle.lean), imported by
 
 [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [BigMonodromy/BigImageOnDeepLevels](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/BigImageOnDeepLevels.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AffineCocycle.lean](AffineCocycle.lean#L94) at line 94
+## Statement of `exists_mem_transcendental_of_gn`
 
-~~~lean
-theorem systemsCocyclesSecondHomology_holds : SystemsCocyclesSecondHomology := by
-~~~
+In this directory, [WeightCriterion.PlaceConjugacyCriterion](PlaceConjugacyCriterion.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantsProjection.lean](ConstantsProjection.lean#L41) at line 41
+- $( \mathsf{hL} : \mathbf{N1} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace L \thinspace n )$
 
-~~~lean
-theorem pr_eq_res_pi (W : UnramifiedBaseExtension Z) (e : Z.E) : Z.pr e = W.X.res (W.π e) := DFunLike.congr_fun W.rng.2.2 e
-~~~
+Here $\mathbf{N1}$ denotes `IsFunctionFieldOfGenus`.
+
+The conclusion is
+
+$$
+\exists t \in L , \mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_transcendental_of_gn
+    (hL : IsFunctionFieldOfGenus (Qb p) L n) :
+    ∃ t ∈ L, Transcendental (Qb p) t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricGroupComparison"]
+    m1["PlaceConjugacyCriterion"]
+    m2["SurfaceGroup"]
+    m3["Evaluation"]
+    m4["PlaceConjugacy"]
+    m5["FlagInvariance"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CurvesBelowTowers.GeometricGroupComparison](../../CurvesBelowTowers/GeometricGroupComparison.lean) · [WeightCriterion.PlaceConjugacyCriterion](PlaceConjugacyCriterion.lean) · [Statements.SurfaceGroup](../Statements/SurfaceGroup.lean) · [Basic.Evaluation](../SenTheory/Basic/Evaluation.lean) · [WeightCriterion.PlaceConjugacy](PlaceConjugacy.lean) · [WeightCriterion.FlagInvariance](FlagInvariance.lean)
 
 ## Files here
 
@@ -116,5 +150,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IrreducibleLayers | 19 | [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [Jets/PolynomialDegree](../../IrreducibleLayers/SurfaceGroupCase/Jets/PolynomialDegree.lean) |
 | AtEveryPrime | 18 | [WeightCriterion/AffineCocycle](AffineCocycle.lean) → [WeightCriterion/AffineCocycle](../../../AtEveryPrime/ProPGrothendieckConjecture/SurfaceGroupActions/WeightCriterion/AffineCocycle.lean) |
 | LemmasTwo | 16 | [WeightCriterion/BadPlacesOverConstants](BadPlacesOverConstants.lean) → [SectionOne/Part39](../../LemmasTwo/SectionOne/Part39.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

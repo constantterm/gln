@@ -16,17 +16,50 @@ One exit from this directory is [Products](Products.lean), imported by [Foundati
 
 [PencilProducts/Products](Products.lean) → [Tiling/Cuts](../Cuts.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Products.lean](Products.lean#L81) at line 81
+## Statement of `plain_T`
 
-~~~lean
-theorem le_ex_pencil_pi {P : Type} [Fintype P] [DecidableEq P] (hG : 0 < G) (t : End A) (a : ι → End A) :
-~~~
+In this directory, [PencilProducts.Contraction](Contraction.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleRowCut.lean](SingleRowCut.lean#L142) at line 142
+- $( \omega : A )$
 
-~~~lean
-theorem ex_pencil_row_cut {r r' : End A} {Y : WeightedPlacedTensor} (h : r'.Img (beside r Y)) (hY : Y.T ≠ 0) (hR : 0 ≤ R)
-~~~
+- $( z )$
+
+The conclusion is
+
+$$
+( \mathsf{plain} \thinspace A ) . T \thinspace \omega \thinspace z = \mathsf{chi} \thinspace ( z \thinspace ( ) = \omega )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem plain_T
+    (ω : A)
+    (z) :
+    (plain A).T ω z = chi (z () = ω)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinkProducts"]
+    m1["Contraction"]
+    m2["SingleRowCut"]
+    m3["SharedLegs"]
+    m4["Cuts"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PencilProducts.LinkProducts](LinkProducts.lean) · [PencilProducts.Contraction](Contraction.lean) · [PencilProducts.SingleRowCut](SingleRowCut.lean) · [PencilProducts.SharedLegs](SharedLegs.lean) · [Tiling.Cuts](../Cuts.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Cuts.lean | 2 | [PencilProducts/Products](Products.lean) → [Tiling/Cuts](../Cuts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

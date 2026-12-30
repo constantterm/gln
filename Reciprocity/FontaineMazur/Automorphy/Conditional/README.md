@@ -16,17 +16,63 @@ One exit from this directory is [Main](Main.lean), imported by [FontaineMazur/Co
 
 [Conditional/Main](Main.lean) → [Conclusions/Automorphy](../../Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L195) at line 195
+## Statement of `apply_pow_eq`
 
-~~~lean
-theorem automorphic_of_inductionCriterion [Automorphy.Borrowed] (F : Type) [Field F] [NumberField F]
-~~~
+In this directory, [Conditional.Main](Main.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hypothesis.lean](Hypothesis.lean#L9) at line 9
+- $( h : \mathsf{IsPureTrace} \thinspace \mathsf{bad} \thinspace ( \mathsf{inclusion} \thinspace \Omega \thinspace F ) . \mathsf{range} \thinspace w \thinspace \tau )$
 
-~~~lean
-def HasFrobeniusValue (ψ : Gal(Ω/F) →* ℂˣ) (w : HeightOneSpectrum (𝓞 F)) (c : ℂ) : Prop :=
-~~~
+- $( \mathsf{good} : v . \mathsf{residueChar} \notin \mathsf{bad} )$
+
+- $( h \varphi : \mathbf{N1} \thinspace v \thinspace \varphi )$
+
+- $( h \varphi^{\prime} : \mathbf{N1} \thinspace v \thinspace \varphi^{\prime} )$
+
+- $( i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `IsFrobeniusOver`.
+
+The conclusion is
+
+$$
+\tau \thinspace ( \varphi^{i} ) = \tau \thinspace ( ( \varphi^{\prime} )^{i} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_pow_eq
+    (h : IsPureTrace bad (inclusion Ω F).range w τ)
+    (good : v.residueChar ∉ bad)
+    (hφ : IsFrobeniusOver v φ)
+    (hφ' : IsFrobeniusOver v φ')
+    (i : ℕ) :
+    τ (φ ^ i) = τ (φ' ^ i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypothesis"]
+    m1["Conditional.Main"]
+    m2["MemLp"]
+    m3["GoodPrimes.Main"]
+    m4["Automorphy"]
+    m5["MainTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Conditional.Hypothesis](Hypothesis.lean) · [Conditional.Main](Main.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [GoodPrimes.Main](../GoodPrimes/Main.lean) · [Conclusions.Automorphy](../../Conclusions/Automorphy.lean) · [Automorphy.MainTheorems](../MainTheorems.lean)
 
 ## Files here
 
@@ -56,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusions | 1 | [Conditional/Main](Main.lean) → [Conclusions/Automorphy](../../Conclusions/Automorphy.lean) |
 | EllipticTwists | 1 | [Conditional/Main](Main.lean) → [EllipticTwists/Defs](../EllipticTwists/Defs.lean) |
 | MainTheorems.lean | 1 | [Conditional/Main](Main.lean) → [Automorphy/MainTheorems](../MainTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

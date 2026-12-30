@@ -16,17 +16,55 @@ One exit from this directory is [EmbeddedAlgorithm](EmbeddedAlgorithm.lean), imp
 
 [Descent/EmbeddedAlgorithm](EmbeddedAlgorithm.lean) → [Resolution/KollarPrincipalization](../Resolution/KollarPrincipalization.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [EmbeddedAlgorithm.lean](EmbeddedAlgorithm.lean#L202) at line 202
+## Statement of `apply_lt_apply_of_lt_succ`
 
-~~~lean
-theorem EmbeddedRule.toAffineRule_apply (R : EmbeddedRule.{u}) (S : EmbeddedSelection.{u})
-~~~
+In this directory, [Descent.ChartFlatCompare](ChartFlatCompare.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatBaseChangeSeq.lean](FlatBaseChangeSeq.lean#L166) at line 166
+- $\lbrace \sigma : \mathbb{N} \to \mathbb{N} \rbrace$
 
-~~~lean
-theorem isStrictPullbackSeq_baseChangeSeq {X X' : Scheme.{u}} (s : BlowupSeq X) (φ : X' ⟶ X)
-~~~
+- $\lbrace N : \mathbb{N} \rbrace$
+
+- $( h : \forall j , j \lt N \to \sigma \thinspace j \lt \sigma \thinspace ( j + 1 ) )$
+
+The conclusion is
+
+$$
+\forall j , j \le N \to \forall i , i \lt j \to \sigma \thinspace i \lt \sigma \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem apply_lt_apply_of_lt_succ
+    {σ : ℕ → ℕ}
+    {N : ℕ}
+    (h : ∀ j, j < N → σ j < σ (j + 1)) :
+    ∀ j, j ≤ N → ∀ i, i < j → σ i < σ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PullbackSeqLevels"]
+    m1["ChartFlatCompare"]
+    m2["Sequence"]
+    m3["MarkedSeq"]
+    m4["ChartLocality"]
+    m5["ChartExtractFlat"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.PullbackSeqLevels](PullbackSeqLevels.lean) · [Descent.ChartFlatCompare](ChartFlatCompare.lean) · [Blowup.Sequence](../Blowup/Sequence.lean) · [Seq.MarkedSeq](../Principalization/Seq/MarkedSeq.lean) · [Descent.ChartLocality](ChartLocality.lean) · [Descent.ChartExtractFlat](ChartExtractFlat.lean)
 
 ## Files here
 
@@ -129,5 +167,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Isolation | 5 | [Descent/EmbeddedAlgorithm](EmbeddedAlgorithm.lean) → [Isolation/ChartInputs](../Isolation/ChartInputs.lean) |
 | Blowup | 1 | [Descent/AffineRule](AffineRule.lean) → [Blowup/NoetherianBlowup](../Blowup/NoetherianBlowup.lean) |
 | Coordinates | 1 | [Descent/FlatTopology](FlatTopology.lean) → [Coordinates/OpenRestrict](../Coordinates/OpenRestrict.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

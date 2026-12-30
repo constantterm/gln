@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceLev
 
 [TowerComparison/Main](Main.lean) → [TowerComparison/Main](../../ClosedSurfaceLevels/TowerComparison/Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `cE_nz_comm`
 
-~~~lean
-theorem towerComparison_of_levelKernelGroups (hT : towerTransportTwoGroups p) (hNod : MarkedGraphOfGroups.NodalStatement p) (hPl : ProPCurveIsomorphisms.Plc_Cut p) (hQ : Quo_Cut p) (hL : LevelTrees p)
-~~~
+In this directory, [TowerComparison.TowerEmbedding](TowerEmbedding.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KernelComparison.lean](KernelComparison.lean#L27) at line 27
+- $( e : E )$
 
-~~~lean
-theorem kernelComparison_of_towerComparison (hL : LevelTrees p) (h1 : OneCaseStatement p) (hT : TwistedConjugationAction p) (hI : Id_Cut p) (hC : TowerComparison p) : VertexOverVertexKernelGroups p := by
-~~~
+- $( Y : \mathsf{Subgroup} \thinspace \pi . \mathsf{ker} )$
+
+The conclusion is
+
+$$
+\mathsf{cE} \thinspace \pi \thinspace e \thinspace ( \mathsf{nz} \thinspace Y ) = \mathsf{nz} \thinspace ( \mathsf{cE} \thinspace \pi \thinspace e \thinspace Y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cE_nz_comm
+    (e : E)
+    (Y : Subgroup π.ker) :
+    cE π e (nz Y) = nz (cE π e Y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientAction"]
+    m1["TowerEmbedding"]
+    m2["LevelPairs"]
+    m3["ConjugateTowers"]
+    m4["VertexTowers"]
+    m5["Core"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Transport.QuotientAction](../../ProfiniteSurfaceGroup/Transport/QuotientAction.lean) · [TowerComparison.TowerEmbedding](TowerEmbedding.lean) · [LevelGraphIdentification.LevelPairs](../LevelGraphIdentification/LevelPairs.lean) · [Towers.ConjugateTowers](../Towers/ConjugateTowers.lean) · [TowerComparison.VertexTowers](VertexTowers.lean) · [TowerComparison.Core](../../ClosedSurfaceLevels/TowerComparison/Core.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceLevels | 4 | [TowerComparison/Main](Main.lean) → [TowerComparison/Main](../../ClosedSurfaceLevels/TowerComparison/Main.lean) |
 | TreeComparison.lean | 1 | [TowerComparison/Main](Main.lean) → [LevelComparison/TreeComparison](../TreeComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [ZetaIntegralRecursion](ZetaIntegralRecursion.le
 
 [CayleyRelation/ZetaIntegralRecursion](ZetaIntegralRecursion.lean) → [CayleyRelation/EmbeddingExistence](../Proofs/CayleyRelation/EmbeddingExistence.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ZetaIntegralRecursion.lean](ZetaIntegralRecursion.lean#L12) at line 12
+## Statement of `div_fp`
 
-~~~lean
-def AtR {k : Type} [Field k] [NumberField k] (σ : k →+* ℂ) (Q : ∀ (𝕜 : Type) [RCLike 𝕜], Prop) : Prop := ((InfinitePlace.mk σ).IsReal → Q ℝ) ∧ (¬ (InfinitePlace.mk σ).IsReal → Q ℂ)
-~~~
+In a related module on the import path, [CayleyRelation.LinearPart](../Proofs/CayleyRelation/LinearPart.lean#L82) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RelationUniqueness.lean](RelationUniqueness.lean#L9) at line 9
+- $( r \thinspace c : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-def CayleyRelationCongrFarRight : Prop := ∀ (H H' J J' : ℂ → ℂ) (m : Multiset ℂ) (σ₁ : ℝ), (∀ s : ℂ, σ₁ < s.re → H s = J s ∧ H' s = J' s) → CayleyShiftRelation H H' m → CayleyShiftRelation J J' m
-~~~
+Here $\mathbf{N1}$ denotes `finProdFinEquiv`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace ( r , c ) ) . \mathsf{divNat} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem div_fp
+    (r c : Fin n) :
+    (finProdFinEquiv (r, c)).divNat = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaIntegralRecursion"]
+    m1["LinearPart"]
+    m2["EmbeddingDefs"]
+    m3["SchwartzAndHaar"]
+    m4["DerivativeLemmas"]
+    m5["FourierTransformRelation"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[CayleyRelation.ZetaIntegralRecursion](ZetaIntegralRecursion.lean) · [CayleyRelation.LinearPart](../Proofs/CayleyRelation/LinearPart.lean) · [CayleyRelation.EmbeddingDefs](EmbeddingDefs.lean) · [ArchimedeanWhittakerIntegrals.SchwartzAndHaar](../ArchimedeanWhittakerIntegrals/SchwartzAndHaar.lean) · [DeterminantOperators.DerivativeLemmas](../DeterminantOperators/DerivativeLemmas.lean) · [CayleyRelation.FourierTransformRelation](FourierTransformRelation.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [CayleyRelation/Defs](Defs.lean) → [Statements/RationalField](../Assembly/Statements/RationalField.lean) |
 | SolubleTowers | 1 | [CayleyRelation/PlacesEulerProducts](PlacesEulerProducts.lean) → [SolubleTowers/IsobaricSums](../SolubleTowers/IsobaricSums.lean) |
 | TemperedEverywhere | 1 | [CayleyRelation/ZetaIntegralRecursion](ZetaIntegralRecursion.lean) → [TemperedEverywhere/Defs](../TemperedEverywhere/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

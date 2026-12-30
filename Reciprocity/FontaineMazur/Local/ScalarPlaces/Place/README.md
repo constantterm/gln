@@ -16,17 +16,45 @@ One exit from this directory is [Bundle](Bundle.lean), imported by [Local/Scalar
 
 [Place/Bundle](Bundle.lean) → [ScalarPlaces/RayExtension](../RayExtension.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bundle.lean](Bundle.lean#L211) at line 211
+## Statement of `le_iff`
 
-~~~lean
-theorem slopesLE_iff (Y : D.Lat) {S' S : G.Sub} {a : ℝ} :
-~~~
+In this directory, [Place.RayTwist](RayTwist.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeProduct.lean](LatticeProduct.lean#L128) at line 128
+- $\lbrace a \thinspace b : \mathsf{Drop} \rbrace$
 
-~~~lean
-theorem slopesLE_mul {Y Z : G.Lat} {x y : D.New} {S' T' : G.Sub} {a b : ℝ} (hS : SlopesLE (fun X => Y.deg X + vol x X) S' S a)
-~~~
+The conclusion is
+
+$$
+a \le b \leftrightarrow b . \mathsf{amount} \le a . \mathsf{amount}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_iff
+    {a b : Drop} :
+    a ≤ b ↔ b.amount ≤ a.amount
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RayTwist"]
+    m2["CompletedFractions"]
+    m3["Lattices"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ScalarPlaces.Basic](../Basic.lean) · [Place.RayTwist](RayTwist.lean) · [Scalars.CompletedFractions](../../../Extension/Scalars/CompletedFractions.lean) · [Place.Lattices](Lattices.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RayExtension.lean | 2 | [Place/Bundle](Bundle.lean) → [ScalarPlaces/RayExtension](../RayExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

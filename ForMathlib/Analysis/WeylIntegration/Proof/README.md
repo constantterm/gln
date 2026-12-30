@@ -16,11 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [Analysis/WeylInt
 
 [Proof/Defs](Defs.lean) → [WeylIntegration/Coords](../Coords.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L136) at line 136
+## Statement of `ofMat_toMat`
 
-~~~lean
-theorem norm_det_one_add (H : Herm n) :
-~~~
+In this directory, [Proof.Defs](Defs.lean#L64) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( x : \mathsf{Coords} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{ofMat} \thinspace ( \mathsf{toMat} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofMat_toMat
+    (x : Coords n) :
+    ofMat (toMat x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeylIntegration.Defs"]
+    m1["Proof.Defs"]
+    m2["CayleyTransform.Defs"]
+    m3["Coords"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WeylIntegration.Defs](../Defs.lean) · [Proof.Defs](Defs.lean) · [CayleyTransform.Defs](../../../LinearAlgebra/CayleyTransform/Defs.lean) · [WeylIntegration.Coords](../Coords.lean)
 
 ## Files here
 
@@ -46,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Coords.lean | 1 | [Proof/Defs](Defs.lean) → [WeylIntegration/Coords](../Coords.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

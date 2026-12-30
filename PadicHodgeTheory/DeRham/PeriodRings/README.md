@@ -16,17 +16,51 @@ One exit from this directory is [GaloisDescentLattices](GaloisDescentLattices.le
 
 [PeriodRings/GaloisDescentLattices](GaloisDescentLattices.lean) → [CompatibleSystems/InducedDeRham](../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/InducedDeRham.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GaloisDescentLattices.lean](GaloisDescentLattices.lean#L149) at line 149
+## Statement of `exists_thetaI_fP`
 
-~~~lean
-theorem exists_associated {t : B} [IsHausdorff (Ideal.span {t}) B] (unit : ∀ x, ¬ t ∣ x → IsUnit x) (x : B)
-~~~
+In this directory, [PeriodRings.DeRhamPeriodRing](DeRhamPeriodRing.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeightsNontrivial.lean](WeightsNontrivial.lean#L44) at line 44
+- $( c : \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem hasWeightsIn_chiRep_iff (k : ℤ) (w : ℕ) : HasWeightsIn (chiRep (p := p) k) w ↔ 0 ≤ -k ∧ -k ≤ w := by
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{thetaI} \thinspace p \thinspace ( \mathsf{fP} \thinspace p \thinspace x ) = c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_thetaI_fP
+    (c : ℂ_[p]) :
+    ∃ x, thetaI p (fP p x) = c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalCompletion"]
+    m1["DeRhamPeriodRing"]
+    m2["CyclotomicPeriod"]
+    m3["Descent"]
+    m4["DeRhamRingComparison"]
+    m5["DeRhamEndomorphisms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PeriodRings.PrincipalCompletion](PrincipalCompletion.lean) · [PeriodRings.DeRhamPeriodRing](DeRhamPeriodRing.lean) · [PeriodRings.CyclotomicPeriod](CyclotomicPeriod.lean) · [PeriodRings.Descent](Descent.lean) · [DeRhamComparison.DeRhamRingComparison](../../../Reciprocity/AllWeights/PadicHodgeTheory/DeRhamComparison/DeRhamRingComparison.lean) · [LocalToGlobal.DeRhamEndomorphisms](../LocalToGlobal/DeRhamEndomorphisms.lean)
 
 ## Files here
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalToGlobal | 3 | [PeriodRings/WeightsNontrivial](WeightsNontrivial.lean) → [LocalToGlobal/Main](../LocalToGlobal/Main.lean) |
 | SenTheory | 2 | [PeriodRings/Descent](Descent.lean) → [SenTheory/SenPolynomial](../SenTheory/SenPolynomial.lean) |
 | LocalIdentity | 1 | [PeriodRings/CyclotomicPeriod](CyclotomicPeriod.lean) → [LocalIdentity/ElementaryModifications](../LocalIdentity/ElementaryModifications.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

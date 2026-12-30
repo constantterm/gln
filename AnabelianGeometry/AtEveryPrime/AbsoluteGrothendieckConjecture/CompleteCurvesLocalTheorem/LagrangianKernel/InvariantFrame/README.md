@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CompleteCurvesLo
 
 [InvariantFrame/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `kappa_mul_cocycle₂_atEveryPrime`
 
-~~~lean
-theorem invariantFrame_of_freeness_of_jetTrivial_atEveryPrime (p : ℕ) [Fact p.Prime] :
-~~~
+In this directory, [InvariantFrame.TwistedAction](TwistedAction.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormalisedCocycle.lean](NormalisedCocycle.lean#L11) at line 11
+- $( \sigma \thinspace \tau : D . \Gamma )$
 
-~~~lean
-theorem exists_frame_normalised_cocycle_atEveryPrime (hO : Orth_Cut) (hL : TateAlgebraModuleAlmostOrthonormalBasisLattice) (hJ : twistedCocycleJetTrivialAtEveryPrime p) : ∃ M : ℝ, 1 ≤ M ∧
-~~~
+The conclusion is
+
+$$
+D . \kappa \thinspace ( \sigma \cdot \tau ) = D . \kappa \thinspace \sigma + D . \mathsf{act} \thinspace \sigma \thinspace ( D . \kappa \thinspace \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kappa_mul_cocycle₂_atEveryPrime
+    (σ τ : D.Γ) :
+    D.κ (σ * τ) = D.κ σ + D.act σ (D.κ τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WedgeVanishing"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.LagrangianKernel.InvariantFrame.TwistedAction"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.LagrangianKernel.InvariantFrame.TwistedAction"]
+    m3["HorizontalCycles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LagrangianKernel.WedgeVanishing](../WedgeVanishing.lean) · [InvariantFrame.TwistedAction](TwistedAction.lean) · [InvariantFrame.TwistedAction](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/LagrangianKernel/InvariantFrame/TwistedAction.lean) · [InvariantFrame.HorizontalCycles](HorizontalCycles.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [InvariantFrame/Main](Main.lean) → [LagrangianKernel/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

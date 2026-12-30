@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [ExponentialGerms/Main](Main.lean) → [Assembly/Part04](../../Assembly/Part04.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L114) at line 114
+## Statement of `corner_zero_eq_form`
 
-~~~lean
-theorem g6_of (da : ProPGrothendieck.HyperbolicCurves.RowDerivativeAnalytic) (d2p : ProPGrothendieck.HyperbolicCurves.D2') : ProPGrothendieck.HyperbolicCurves.G6 := by
-~~~
+In this directory, [ExponentialGerms.TwistedCorner](TwistedCorner.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParallelRows.lean](ParallelRows.lean#L48) at line 48
+$$
+( h : \mathbf{N1}_{2} \thinspace \psi \thinspace m \thinspace 0 \thinspace e )
+$$
 
-~~~lean
-theorem row_parallel_row_at_first_zero (x0 : l (x i₀) ≠ 0) (k : ℕ) {Λ : ℂ_[p] → (Y.Q → ℂ_[p]) → ℂ_[p]} (F0 : ∀ z, ‖z‖ < (p : ℝ)⁻¹ → p3F ⊤ (Ψ z).1 (Λ z))
-~~~
+Here $\mathbf{N1}$ denotes `IsFirstOrderDeformation`.
+
+The conclusion is
+
+$$
+A . \mathsf{co} \thinspace \psi \thinspace m \thinspace 0 \thinspace e \thinspace V = A . \mathsf{bz} \thinspace \psi \thinspace e \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem corner_zero_eq_form
+    (h : IsFirstOrderDeformation₂ ψ m 0 e) :
+    A.co ψ m 0 e V = A.bz ψ e V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldContinuity"]
+    m1["TwistedCorner"]
+    m2["ParallelRows"]
+    m3["ContinuityAt<br/>Homomorphisms"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExponentialGerms.FieldContinuity](FieldContinuity.lean) · [ExponentialGerms.TwistedCorner](TwistedCorner.lean) · [ExponentialGerms.ParallelRows](ParallelRows.lean) · [ExponentialGerms.ContinuityAtHomomorphisms](ContinuityAtHomomorphisms.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ExponentialGerms/Main](Main.lean) → [Assembly/Part04](../../Assembly/Part04.lean) |
 | InvariantSurjection | 1 | [ExponentialGerms/FieldContinuity](FieldContinuity.lean) → [InvariantSurjection/CornerJets](../InvariantSurjection/CornerJets.lean) |
 | Jets | 1 | [ExponentialGerms/ParallelRows](ParallelRows.lean) → [Jets/NearbyPlaces](../Jets/NearbyPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

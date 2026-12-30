@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ZeroCount/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `transcendental_tower_x_atEveryPrime`
 
-~~~lean
-theorem all_classes_are_zeros_atEveryPrime (p : ℕ) [Fact p.Prime] (hS : AbsoluteGrothendieck.UnramifiedTowerOpen.Sep_Cut_atEveryPrime p) : AbsoluteGrothendieck.UnramifiedTowerOpen.All_Cut_atEveryPrime p…
-~~~
+In this directory, [ZeroCount.ZerosOfPoint](ZerosOfPoint.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ZerosOfPoint.lean](ZerosOfPoint.lean#L83) at line 83
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem zeros_of_point_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.UnramifiedTowerOpen.Zer_Cut_atEveryPrime p := by
-~~~
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathsf{Transcendental} \thinspace ( \mathsf{Qb} \thinspace p ) \thinspace T . x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem transcendental_tower_x_atEveryPrime
+    (T : Pre0AtEveryPrime A) :
+    Transcendental (Qb p) T.x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroCount.ZerosOfPoint"]
+    m2["FreeQuotientStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>UnramifiedTowers.ZeroCount.ZerosOfPoint"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TowerBranchPoint.Hypotheses](../../TowerBranchPoint/Hypotheses.lean) · [ZeroCount.ZerosOfPoint](ZerosOfPoint.lean) · [UnramifiedTowers.FreeQuotientStatements](../FreeQuotientStatements.lean) · [ZeroCount.ZerosOfPoint](../../../../AbsoluteGrothendieckConjecture/UnramifiedTowers/ZeroCount/ZerosOfPoint.lean) · [ZeroCount.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Openness.lean | 1 | [ZeroCount/Main](Main.lean) → [UnramifiedTowers/Openness](../Openness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

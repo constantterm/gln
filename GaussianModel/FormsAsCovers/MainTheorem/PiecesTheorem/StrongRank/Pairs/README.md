@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [QuotientComparis
 
 [Pairs/Main](Main.lean) → [Moduli/UniformOverCells](../../../Robustness/QuotientComparison/Moduli/UniformOverCells.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L85) at line 85
+## Statement of `ideals_eq`
 
-~~~lean
-theorem fg_sub (X) (q : Cvx a.1) : (rowOf (S.sub O X m) q).FG := by
-~~~
+In this directory, [Pairs.Relation](Relation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Relation.lean](Relation.lean#L109) at line 109
+- $( x : \iota \to K )$
 
-~~~lean
-theorem eventually_relates [DecidableEq κ] [Finite J] {B : Ground} [∀ (c : B.Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {c : B.Cell tripleUltrafilter} {a : J → κ ⊕ κ → ∀ m, Op (c.Λ m).L} {X Y …
-~~~
+The conclusion is
+
+$$
+\mathsf{ideals} \thinspace x = \mathsf{Mx} . \mathsf{img} \thinspace ( \mathsf{diagonal} \thinspace x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ideals_eq
+    (x : ι → K) :
+    ideals x = Mx.img (diagonal x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubquotientBrackets"]
+    m1["Relation"]
+    m2["TwoQuotients"]
+    m3["NumeratorDenominator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Cells.SubquotientBrackets](../Cells/SubquotientBrackets.lean) · [Pairs.Relation](Relation.lean) · [Pairs.TwoQuotients](TwoQuotients.lean) · [Fractions.NumeratorDenominator](../../../Robustness/QuotientComparison/Fractions/NumeratorDenominator.lean)
 
 ## Files here
 
@@ -55,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Robustness | 7 | [Pairs/Main](Main.lean) → [Moduli/UniformOverCells](../../../Robustness/QuotientComparison/Moduli/UniformOverCells.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroups/Ine
 
 [NodalGraph/Main](Main.lean) → [InertiaAndFiniteOrbits/LevelEdgesTheorem](../InertiaAndFiniteOrbits/LevelEdgesTheorem.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `Ml_eq_Iz_vertex`
 
-~~~lean
-theorem nodalCurveReduction_holds₄ : LocalGraphExists := by
-~~~
+In this directory, [NodalGraph.Vertices](Vertices.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L49) at line 49
+- $( G : \mathbf{N1} \thinspace Q \thinspace k \thinspace n )$
 
-~~~lean
-theorem pn_of (na : ProPGrothendieck.MarkedSurfaceGroups.ProfiniteNormalFormSameField) (sl : ProPGrothendieck.MarkedSurfaceGroups.SL) (lg : ProPGrothendieck.MarkedSurfaceGroups.LocalGraphExists) (pa : P…
-~~~
+- $( v )$
+
+Here $\mathbf{N1}$ denotes `CuspidalGraphOfGroups`, $\mathbf{N2}$ denotes `VertexEdgeMarkGroups`, $\mathbf{N3}$ denotes `MarkInertiaGroups`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace G \thinspace v = \mathbf{N3} \thinspace ( \mathsf{yG} \thinspace G \thinspace v )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Ml_eq_Iz_vertex
+    (G : CuspidalGraphOfGroups Q k n)
+    (v) :
+    VertexEdgeMarkGroups G v = MarkInertiaGroups (yG G v)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeakMarkings.Main"]
+    m1["Vertices"]
+    m2["Part03"]
+    m3["FundamentalGroup"]
+    m4["NodalGraph.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[WeakMarkings.Main](../../../AbsoluteGrothendieckConjecture/WeakMarkings/Main.lean) · [NodalGraph.Vertices](Vertices.lean) · [Curves.Part03](../../SurfaceGroupActions/OnePuncture/Curves/Part03.lean) · [Curves.FundamentalGroup](../../SurfaceGroupActions/OnePuncture/Curves/FundamentalGroup.lean) · [NodalGraph.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ReciprocityLaw | 2 | [NodalGraph/Lemmas](Lemmas.lean) → [SurfaceGroupCuts/LocalPeriodic](../../../ReciprocityLaw/SurfaceGroupCuts/LocalPeriodic.lean) |
 | InertiaAndFiniteOrbits | 1 | [NodalGraph/Main](Main.lean) → [InertiaAndFiniteOrbits/LevelEdgesTheorem](../InertiaAndFiniteOrbits/LevelEdgesTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

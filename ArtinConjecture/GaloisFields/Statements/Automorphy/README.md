@@ -16,17 +16,49 @@ One exit from this directory is [MainTheoremsDescent](MainTheoremsDescent.lean),
 
 [Automorphy/MainTheoremsDescent](MainTheoremsDescent.lean) → [WeakBaseChange/CyclicBaseChange](../../AutomorphicForms/WeakBaseChange/CyclicBaseChange.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainTheoremsDescent.lean](MainTheoremsDescent.lean#L15) at line 15
+## Statement of `exists_neg`
 
-~~~lean
-def Sol (K0 L : Fld) : Prop := K0 ≤ L ∧ ∃ m, (derivedSeries (Gal K0) m).map (Gal K0).subtype ≤ Gal L
-~~~
+In a related module on the import path, [InitialLift.Projectors](../../GaloisRepresentations/InitialLift/Projectors.lean#L286) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FormsCorrespondence.lean](FormsCorrespondence.lean#L28) at line 28
+- $( h : \mathsf{Ok} \thinspace \delta \thinspace s \thinspace F )$
 
-~~~lean
-structure BasePointRepresentation {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1} (d3 : I3 p d1 d2) (κ : ℕ) (r : Rep p p) (B : Finset (Ideal Zb)) : Prop where
-~~~
+The conclusion is
+
+$$
+\exists g \in \mathsf{Gal} \thinspace ( \mathsf{kF} \thinspace \delta \thinspace F ) , g \thinspace s \ne s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_neg
+    (h : Ok δ s F) :
+    ∃ g ∈ Gal (kF δ F), g s ≠ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["Projectors"]
+    m2["Statement"]
+    m3["NewtonPolygonLifts"]
+    m4["Main"]
+    m5["Irreducibility"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Automorphy.IntermediateStatements](IntermediateStatements.lean) · [InitialLift.Projectors](../../GaloisRepresentations/InitialLift/Projectors.lean) · [PotentialDiagonalisability.Statement](../../PadicHodgeTheory/PotentialDiagonalisability/Statement.lean) · [GaloisDeformations.NewtonPolygonLifts](../GaloisDeformations/NewtonPolygonLifts.lean) · [InitialLift.Main](../../GaloisRepresentations/InitialLift/Main.lean) · [PolydiscRing.Irreducibility](../../RigidGeometry/PolydiscRing/Irreducibility.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphyLifting | 6 | [Automorphy/CharacterGlobalLocal](CharacterGlobalLocal.lean) → [AutomorphyLifting/Main](../AutomorphyLifting/Main.lean) |
 | AllFieldsProofs | 5 | [Automorphy/MainTheoremsDescent](MainTheoremsDescent.lean) → [AutomorphicCount/Statement](../../../AllFieldsProofs/RankInduction/AutomorphicCount/Statement.lean) |
 | PadicHodgeTheory | 5 | [Automorphy/PositiveWeight](PositiveWeight.lean) → [CharacterSumConnection/Main](../../PadicHodgeTheory/CharacterSumConnection/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

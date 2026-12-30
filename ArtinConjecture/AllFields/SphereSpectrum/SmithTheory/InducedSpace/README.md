@@ -16,17 +16,50 @@ One exit from this directory is [FixedLocus](FixedLocus.lean), imported by [Sphe
 
 [InducedSpace/FixedLocus](FixedLocus.lean) → [SmithTheory/LatticeSpace](../LatticeSpace.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FixedLocus.lean](FixedLocus.lean#L83) at line 83
+## Statement of `mem_supp`
 
-~~~lean
-theorem range_eq (h : IsFix X T Y S i σ θ₀ θ m n) (z : Space Y S θ) :
-~~~
+In this directory, [InducedSpace.Sections](Sections.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L94) at line 94
+- $( \mathsf{hf} : f \in \mathbf{N1} \thinspace X \thinspace S \thinspace \theta \thinspace \chi )$
 
-~~~lean
-theorem mem_inducedCoefficientModule_one_iff (sm : Smooth S θ) : f ∈ inducedCoefficientModule X S θ (1 : _ →* Rˣ) ↔
-~~~
+- $( a \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `inducedCoefficientModule`.
+
+The conclusion is
+
+$$
+\mathsf{mk} \thinspace X \thinspace S \thinspace \theta \thinspace a \thinspace q \in \mathsf{supp} \thinspace X \thinspace S \thinspace \theta \thinspace f \leftrightarrow f \thinspace a \thinspace q \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_supp
+    (hf : f ∈ inducedCoefficientModule X S θ χ)
+    (a q) :
+    mk X S θ a q ∈ supp X S θ f ↔ f a q ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Sections"]
+    m2["LatticeSpace"]
+    m3["Existence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[InducedSpace.Basic](Basic.lean) · [InducedSpace.Sections](Sections.lean) · [SmithTheory.LatticeSpace](../LatticeSpace.lean) · [TubeChains.Existence](../TubeChains/Existence.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TubeChains | 2 | [InducedSpace/FixedLocus](FixedLocus.lean) → [TubeChains/Existence](../TubeChains/Existence.lean) |
 | LatticeStabiliserDimension.lean | 1 | [InducedSpace/CohomologicalDimension](CohomologicalDimension.lean) → [SmithTheory/LatticeStabiliserDimension](../LatticeStabiliserDimension.lean) |
 | PermutationModules | 1 | [InducedSpace/Basic](Basic.lean) → [PermutationModules/FreeCoefficients](../PermutationModules/FreeCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [Step](Step.lean), imported by [Assembly/BaseCha
 
 [ZetaTower/Step](Step.lean) → [BaseChange/ParametersAllPlaces](../BaseChange/ParametersAllPlaces.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Step.lean](Step.lean#L9) at line 9
+## Statement of `zStep_holds`
 
-~~~lean
-theorem zStep_holds : ArtinGalois.ArchimedeanStandardDatum.ZStep := by
-~~~
+In this directory, [ZetaTower.Step](Step.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [FamilyLattice.lean](FamilyLattice.lean#L7) at line 7
+Here $\mathbf{N1}$ denotes `ArchimedeanStandardDatum`.
 
-~~~lean
-theorem ArtinGalois.ZZ.familyLattice_latFM_holds : ArtinGalois.ZZ.CommensurableLatticeOfWeights :=
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{ZStep}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zStep_holds :
+    ArtinGalois.ArchimedeanStandardDatum.ZStep
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspidalCohomology"]
+    m1["Step"]
+    m2["ExteriorContraction"]
+    m3["ParametersAllPlaces"]
+    m4["HypothesesHold"]
+    m5["Franke"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[TotallyComplexFields.CuspidalCohomology](../../Statements/TotallyComplexFields/CuspidalCohomology.lean) · [ZetaTower.Step](Step.lean) · [ComplexPlace.ExteriorContraction](../../../../Reciprocity/RegularWeight/RealGroups/ComplexPlace/ExteriorContraction.lean) · [BaseChange.ParametersAllPlaces](../BaseChange/ParametersAllPlaces.lean) · [TensorDecomposition.HypothesesHold](../../AutomorphicForms/TensorDecomposition/HypothesesHold.lean) · [ClozelRationality.Franke](../../../SolubleLayers/AutomorphicForms/ClozelRationality/Franke.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 4 | [ZetaTower/Step](Step.lean) → [ClozelRationality/Franke](../../../SolubleLayers/AutomorphicForms/ClozelRationality/Franke.lean) |
 | BaseChange | 1 | [ZetaTower/Step](Step.lean) → [BaseChange/ParametersAllPlaces](../BaseChange/ParametersAllPlaces.lean) |
 | HidaFamilies | 1 | [ZetaTower/Step](Step.lean) → [HidaFamilies/AutomorphicHypotheses02](../HidaFamilies/AutomorphicHypotheses02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [BaseChange](BaseChange.lean), imported by [Falt
 
 [Wronskian/BaseChange](BaseChange.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BaseChange.lean](BaseChange.lean#L51) at line 51
+## Statement of `exists_universalBracketIntegral`
 
-~~~lean
-theorem wronskianBaseChange_holds : WronskianBaseChange := by
-~~~
+In this directory, [Wronskian.UniversalIntegralEquation](UniversalIntegralEquation.lean#L94) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ContinuousOnBicone.lean](ContinuousOnBicone.lean#L208) at line 208
+- $\lbrace g \thinspace M : \mathbb{N} \rbrace$
 
-~~~lean
-public theorem wronskianContinuousOnBicone_holds (hsv : WronskianSingleValued)
-~~~
+- $( \mathsf{hF} : \mathbf{N1} \thinspace g \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `FibreJacobianIntegral`, $\mathbf{N2}$ denotes `UniversalBracketIntegral`.
+
+The conclusion is
+
+$$
+\exists N_{1} : \mathbb{N} , 0 \lt N_{1} \land \mathbf{N2} \thinspace g \thinspace M \thinspace N_{1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_universalBracketIntegral
+    {g M : ℕ}
+    (hF : FibreJacobianIntegral g M) :
+    ∃ N₁ : ℕ, 0 < N₁ ∧ UniversalBracketIntegral g M N₁
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Presentations.<br/>BracketIntegral"]
+    m1["Universal<br/>IntegralEquation"]
+    m2["Main"]
+    m3["CanonicalForm.<br/>BracketIntegral"]
+    m4["ThetaPresentations"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Presentations.BracketIntegral](../../FaltingsThetaComparison/Presentations/BracketIntegral.lean) · [Wronskian.UniversalIntegralEquation](UniversalIntegralEquation.lean) · [Presentations.Main](../../FaltingsThetaComparison/Presentations/Main.lean) · [CanonicalForm.BracketIntegral](../CanonicalForm/BracketIntegral.lean) · [Torus.ThetaPresentations](../../Torus/ThetaPresentations.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FaltingsThetaComparison | 6 | [Wronskian/BaseChange](BaseChange.lean) → [Presentations/Main](../../FaltingsThetaComparison/Presentations/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [TensorWithLattice](TensorWithLattice.lean), imp
 
 [SemistableLattices/TensorWithLattice](TensorWithLattice.lean) → [SemistableBase/BasePoint](../SemistableBase/BasePoint.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorWithLattice.lean](TensorWithLattice.lean#L1107) at line 1107
+## Statement of `nilRk`
 
-~~~lean
-theorem chain2 (hA : T.AttachedDatumLaws p) (hR : T.OrbitConnectedBasicLaws p) (hT : T.DatumTensorProducts p) (hM : T.Move p) (hW : T.TwoFactorSwap p) (hMo : T.MonodromyTypeBasicLaws p)
-~~~
+In this directory, [SemistableLattices.TensorWithLattice](TensorWithLattice.lean#L257) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusFlagSummand.lean](FrobeniusFlagSummand.lean#L574) at line 574
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem tens (hL : PadicHodge.T.HodgeTateDeRhamProperties p) (hN : T.SemistableRepLaws p) (hD : T.WeilDeligneLaws p) {J : Matrix (Fin n) (Fin n) ℤ}
-~~~
+- $( J : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{IsNilpotent} \thinspace J \leftrightarrow \exists i , \mathsf{rkJ} \thinspace J \thinspace i = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nilRk
+    (n : ℕ)
+    (J : Matrix (Fin n) (Fin n) ℤ) :
+    IsNilpotent J ↔ ∃ i, rkJ J i = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusFlagSummand"]
+    m1["TensorWithLattice"]
+    m2["Main02"]
+    m3["WittIdempotents"]
+    m4["ChangeOfWeightLifting"]
+    m5["LatticeDatum"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemistableLattices.FrobeniusFlagSummand](FrobeniusFlagSummand.lean) · [SemistableLattices.TensorWithLattice](TensorWithLattice.lean) · [PotentialDiagonalisability.Main02](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/Main02.lean) · [AdmissibleRepresentations.WittIdempotents](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/WittIdempotents.lean) · [SemistableLattices.ChangeOfWeightLifting](ChangeOfWeightLifting.lean) · [SemistableLattices.LatticeDatum](LatticeDatum.lean)
 
 ## Files here
 
@@ -68,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 7 | [SemistableLattices/ChangeOfWeightLifting](ChangeOfWeightLifting.lean) → [ParahoricLevel/GenericTuples](../../HeckeAlgebras/ParahoricLevel/GenericTuples.lean) |
 | EllipticCurves | 5 | [SemistableLattices/ChangeOfWeightLifting](ChangeOfWeightLifting.lean) → [MonodromyOverP/Statements](../../EllipticCurves/MonodromyOverP/Statements.lean) |
 | WeightChangeAtP | 4 | [SemistableLattices/ChangeOfWeightLifting](ChangeOfWeightLifting.lean) → [WeightChangeAtP/NormalisedFrobeniusValue](../WeightChangeAtP/NormalisedFrobeniusValue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

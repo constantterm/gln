@@ -16,17 +16,50 @@ One exit from this directory is [IndependentForms](IndependentForms.lean), impor
 
 [InteriorLemmas/IndependentForms](IndependentForms.lean) → [Purity/Interior](../Interior.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [IndependentForms.lean](IndependentForms.lean#L342) at line 342
+## Statement of `exists_inv`
 
-~~~lean
-theorem far_jump : ∀ᶠ S in far A, ∀ (R : Type) [CommRing R] [IsLocalRing R] (f : 𝒰 O D.K n →+* R) (d : ∀ v : S.primes, Dec v.1 → _), RingHom.ker ((residue R).comp f) ≤ 𝔶 →
-~~~
+In this directory, [InteriorLemmas.TriangularMinors](TriangularMinors.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepPrimeRelations.lean](DeepPrimeRelations.lean#L180) at line 180
+- $\lbrace a \rbrace$
 
-~~~lean
-theorem exists_val {Λ U M : Type} [CommRing Λ] [CommRing U] [CommRing M] [Algebra Λ M] [Algebra.IsIntegral Λ M] (α : Λ →+* U) {𝔭 𝔶 : Ideal U} [𝔭.IsPrime] [𝔶.IsPrime]
-~~~
+- $( h : f \thinspace a \ne 0 )$
+
+The conclusion is
+
+$$
+\exists b , a \cdot b = 1 \land f \thinspace b = ( f \thinspace a )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_inv
+    {a}
+    (h : f a ≠ 0) :
+    ∃ b, a * b = 1 ∧ f b = (f a)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupIdentities"]
+    m1["TriangularMinors"]
+    m2["IndependentForms"]
+    m3["Interior"]
+    m4["Flag"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[GaloisPoints.GroupIdentities](../../../../GaloisPoints/GroupIdentities.lean) · [InteriorLemmas.TriangularMinors](TriangularMinors.lean) · [InteriorLemmas.IndependentForms](IndependentForms.lean) · [Purity.Interior](../Interior.lean) · [ParallelLoci.Flag](../../../LocalAtP/ParallelLoci/Flag.lean)
 
 ## Files here
 
@@ -57,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Interior.lean | 1 | [InteriorLemmas/IndependentForms](IndependentForms.lean) → [Purity/Interior](../Interior.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

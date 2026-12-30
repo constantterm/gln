@@ -16,17 +16,55 @@ One exit from this directory is [SumIntersectionRanks](SumIntersectionRanks.lean
 
 [Subobjects/SumIntersectionRanks](SumIntersectionRanks.lean) → [OrdinaryConstructions/CloseConditions](../OrdinaryConstructions/CloseConditions.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SumIntersectionRanks.lean](SumIntersectionRanks.lean#L83) at line 83
+## Statement of `up`
 
-~~~lean
-theorem eq_zero_of_rank {u : N ⟶ Q} (h : σ.below a N) (k : σ.above (θ - π / 2) Q) (l : θ - π / 2 ≤ a) (l' : a < θ + π / 2)
-~~~
+In a related module on the import path, [Straightening.OptimalSubobject](../../../../Ramanujan/Stability/Straightening/OptimalSubobject.lean#L83) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfiniteSumsIntersections.lean](InfiniteSumsIntersections.lean#L112) at line 112
+- $( t : \mathsf{IsExt} \thinspace X \thinspace x . B \thinspace Y )$
 
-~~~lean
-theorem exists_cokernel (c : σ.Complete σ.mass) (l : θ - π / 2 ≤ t) (l' : t < θ + π / 2) {S : Type} (y : S → (Y ⟶ X)) (h : σ.below t Y)
-~~~
+- $( p : W . P \thinspace X )$
+
+- $( q : W . Q \thinspace Y )$
+
+The conclusion is
+
+$$
+\exists y , x \le y \land \mathsf{IsExt} \thinspace x . A \thinspace y . A \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem up
+    (t : IsExt X x.B Y)
+    (p : W.P X)
+    (q : W.Q Y) :
+    ∃ y, x ≤ y ∧ IsExt x.A y.A X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OptimalSubobject"]
+    m1["InfiniteSums<br/>Intersections"]
+    m2["SumIntersectionRanks"]
+    m3["MaximalQuotient"]
+    m4["Defs"]
+    m5["StabilityCondition"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m4 --> m0
+    m0 --> m5
+```
+
+[Straightening.OptimalSubobject](../../../../Ramanujan/Stability/Straightening/OptimalSubobject.lean) · [Subobjects.InfiniteSumsIntersections](InfiniteSumsIntersections.lean) · [Subobjects.SumIntersectionRanks](SumIntersectionRanks.lean) · [Lift.MaximalQuotient](../../../MainTheorem/FarBound/Lift/MaximalQuotient.lean) · [Straightening.Defs](../../../../Ramanujan/Stability/Straightening/Defs.lean) · [Straightening.StabilityCondition](../../../../Ramanujan/Stability/Straightening/StabilityCondition.lean)
 
 ## Files here
 
@@ -55,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Regular | 2 | [Subobjects/SumIntersectionRanks](SumIntersectionRanks.lean) → [Regular/HalfPlaneCentralCharge](../Regular/HalfPlaneCentralCharge.lean) |
 | MainTheorem | 1 | [Subobjects/InfiniteSumsIntersections](InfiniteSumsIntersections.lean) → [Lift/MaximalQuotient](../../../MainTheorem/FarBound/Lift/MaximalQuotient.lean) |
 | OrdinaryConstructions | 1 | [Subobjects/SumIntersectionRanks](SumIntersectionRanks.lean) → [OrdinaryConstructions/CloseConditions](../OrdinaryConstructions/CloseConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

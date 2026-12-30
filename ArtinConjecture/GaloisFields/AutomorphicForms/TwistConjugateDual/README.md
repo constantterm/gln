@@ -16,17 +16,47 @@ One exit from this directory is [Dual](Dual.lean), imported by [AutomorphicForms
 
 [TwistConjugateDual/Dual](Dual.lean) → [RankinSelberg/ConjugatePolarised](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatePolarised.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L74) at line 74
+## Statement of `localTransport_localTransportInv`
 
-~~~lean
-theorem exists_finiteParameter_isDual (h : IsAlmostSphericalCuspForm φ) (h' : IsAlmostSphericalCuspForm φ') (t : IsContragredientForm φ φ') {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorresponde…
-~~~
+In this directory, [TwistConjugateDual.ConjugateParameters](ConjugateParameters.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugateLocal.lean](ConjugateLocal.lean#L51) at line 51
+- $( g : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( u . \mathsf{adicCompletion} \thinspace F ) )$
 
-~~~lean
-theorem exists_localParameter_isRes_of_conjugate (hL : LocalCorrespondence.LLC) (hs : ∀ x : K, (s x : Qb) = g x) (h : IsAlmostSphericalCuspForm φ) (h' : IsAlmostSphericalCuspForm φ') (t : IsGaloisConjug…
-~~~
+Here $\mathbf{N1}$ denotes `localTransportInv`.
+
+The conclusion is
+
+$$
+\mathsf{lT} \thinspace \sigma \thinspace u \thinspace ( \mathbf{N1} \thinspace \sigma \thinspace u \thinspace g ) = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localTransport_localTransportInv
+    (g : GL (Fin n) (u.adicCompletion F)) :
+    lT σ u (localTransportInv σ u g) = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldAutomorphism"]
+    m1["ConjugateParameters"]
+    m2["Conjugate"]
+    m3["PolarisedParameters"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TwistConjugateDual.FieldAutomorphism](FieldAutomorphism.lean) · [TwistConjugateDual.ConjugateParameters](ConjugateParameters.lean) · [TwistConjugateDual.Conjugate](Conjugate.lean) · [SplitLocalConstants.PolarisedParameters](../../LFunctions/SplitLocalConstants/PolarisedParameters.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [TwistConjugateDual/ConjugateLocal](ConjugateLocal.lean) → [RankinSelberg/ConjugatePolarised](../../../SolubleLayers/AutomorphicForms/RankinSelberg/ConjugatePolarised.lean) |
 | CuspidalSupport | 1 | [TwistConjugateDual/DualParameters](DualParameters.lean) → [CuspidalSupport/Assembly](../CuspidalSupport/Assembly.lean) |
 | Cuspidality | 1 | [TwistConjugateDual/InverseTranspose](InverseTranspose.lean) → [Cuspidality/AdelicTransport](../Cuspidality/AdelicTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

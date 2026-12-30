@@ -16,17 +16,52 @@ One exit from this directory is [InertiaConjugation](InertiaConjugation.lean), i
 
 [ResidueNorm/InertiaConjugation](InertiaConjugation.lean) → [ArtinSchreierTwist/InertiaValues](../../EtaleCohomology/ArtinSchreierTwist/InertiaValues.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaConjugation.lean](InertiaConjugation.lean#L51) at line 51
+## Statement of `act_inv_act`
 
-~~~lean
-theorem val_le_one_of_pow {F : Type} [Field F] (s : ValuationSubring F) (c : F) (n : ℕ)
-~~~
+In this directory, [ResidueNorm.EmbeddingFrobeniusPower](EmbeddingFrobeniusPower.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part06.lean](Part06.lean#L12) at line 12
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace K )$
 
-~~~lean
-theorem normResidueCongruence_holds : NormResidueCongruence := by
-~~~
+- $( w : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace K ) )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{act} \thinspace g \thinspace ( \mathsf{HE} . \mathsf{act} \thinspace g^{-1} \thinspace w ) = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_inv_act
+    (g : HE.GK K)
+    (w : ValuationSubring (HE.Cl K)) :
+    HE.act g (HE.act g⁻¹ w) = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaConjugation"]
+    m1["EmbeddingFrobeniusPower"]
+    m2["Conjugacy"]
+    m3["FibreCriterion"]
+    m4["FrobeniusPowerFixed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ResidueNorm.InertiaConjugation](InertiaConjugation.lean) · [ResidueNorm.EmbeddingFrobeniusPower](EmbeddingFrobeniusPower.lean) · [PlacesAboveCount.Conjugacy](../PlacesAboveCount/Conjugacy.lean) · [PlacesAbove.FibreCriterion](../../LFunctions/PlacesAbove/FibreCriterion.lean) · [ResidueNorm.FrobeniusPowerFixed](FrobeniusPowerFixed.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ResidueNorm/Part06](Part06.lean) → [FunctionalEquation/Part05](../../Assembly/FunctionalEquation/Part05.lean) |
 | EtaleCohomology | 1 | [ResidueNorm/InertiaConjugation](InertiaConjugation.lean) → [ArtinSchreierTwist/InertiaValues](../../EtaleCohomology/ArtinSchreierTwist/InertiaValues.lean) |
 | FundamentalGroups | 1 | [ResidueNorm/InertiaConjugation](InertiaConjugation.lean) → [Cusps/InertiaLemmas](../../FundamentalGroups/Cusps/InertiaLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

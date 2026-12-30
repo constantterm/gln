@@ -16,17 +16,49 @@ One exit from this directory is [SeparatedLabels](SeparatedLabels.lean), importe
 
 [Separation/SeparatedLabels](SeparatedLabels.lean) → [Vectors/NullSetChange](../../Crossing/Vectors/NullSetChange.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SeparatedLabels.lean](SeparatedLabels.lean#L90) at line 90
+## Statement of `le_img`
 
-~~~lean
-theorem FilledFibreOverMultiple.separates {J U} (tubular : Cover.Points.Tubular A.Y J) (atom : Filling.FilledFibreOverMultiple.HasAtom A.toModel)
-~~~
+In this directory, [Separation.ToricFrames](ToricFrames.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SingleFibre.lean](SingleFibre.lean#L43) at line 43
+- $( l : E \le \Omega )$
 
-~~~lean
-theorem separates (atom : ∀ m > 0, ∃ g > 0, F.kernels.Atom g m) (h : ∀ B ∈ [A, Aᶜ], Recognised 𝒯 B k φ ∧ ∃ e b c, IsLabel 𝒯 B e b c) :
-~~~
+The conclusion is
+
+$$
+\mathsf{img} \thinspace Y \thinspace D \thinspace \Omega \thinspace a \le \mathsf{img} \thinspace Y \thinspace E \thinspace \Omega \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_img
+    (l : E ≤ Ω) :
+    img Y D Ω a ≤ img Y E Ω 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PiecewiseFunctions"]
+    m1["ToricFrames"]
+    m2["VarietyAxioms"]
+    m3["RungeIdeal"]
+    m4["IdealsFromTests"]
+    m5["EquivariantLimitTypes"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Separation.PiecewiseFunctions](PiecewiseFunctions.lean) · [Separation.ToricFrames](ToricFrames.lean) · [Lengths.VarietyAxioms](../../HodgeMetric/Lengths/VarietyAxioms.lean) · [Points.RungeIdeal](../../HodgeMetric/Points/RungeIdeal.lean) · [Separation.IdealsFromTests](IdealsFromTests.lean) · [Separation.EquivariantLimitTypes](EquivariantLimitTypes.lean)
 
 ## Files here
 
@@ -81,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitComparison | 2 | [Separation/LimitFibre](LimitFibre.lean) → [LimitComparison/Charts](../LimitComparison/Charts.lean) |
 | Atoms | 1 | [Separation/AtomsInFibre](AtomsInFibre.lean) → [Atoms/Main](../Atoms/Main.lean) |
 | Purity | 1 | [Separation/FibreVanishing](FibreVanishing.lean) → [Cores/Lines](../Purity/Cores/Lines.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

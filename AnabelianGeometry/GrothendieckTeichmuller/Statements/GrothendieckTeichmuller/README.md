@@ -16,17 +16,51 @@ One exit from this directory is [Properties](Properties.lean), imported by [Stat
 
 [GrothendieckTeichmuller/Properties](Properties.lean) → [GaloisAction/Part03](../GaloisAction/Part03.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Properties.lean](Properties.lean#L19) at line 19
+## Statement of `mul_zp₂`
 
-~~~lean
-theorem PuncturedLineFamily.up_cont : Continuous (fun (w : PuncturedLineFamily τ) (o : Option I) => o.elim w.1.2 (τ w.1.1).1) := by
-~~~
+In a related module on the import path, [InverseLimits.Part04](../../ProfiniteGroups/InverseLimits/Part04.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L65) at line 65
+$$
+( \mathsf{a1} \thinspace \mathsf{a2} \thinspace b : \mathsf{ProfiniteInt}_{3} )
+$$
 
-~~~lean
-theorem main_of (h1 : TeichmullerClauseA) (h2 : GrothendieckTeichmullerFact1) (h3 : TeichmullerRationalClause) (h4 : TeichmullerClauseB) (h5 : InductionStep₂) (h6 : ZornStep) (h7 : EndomorphismStatement)
-~~~
+The conclusion is
+
+$$
+\mathsf{zp} \thinspace ( \mathsf{a1} \cdot \mathsf{a2} ) \thinspace b = \mathsf{zp} \thinspace \mathsf{a1} \thinspace b \cdot \mathsf{zp} \thinspace \mathsf{a2} \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_zp₂
+    (a1 a2 b : ProfiniteInt₃) :
+    zp (a1 * a2) b = zp a1 b * zp a2 b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Properties"]
+    m1["Part04"]
+    m2["Basic"]
+    m3["Part03"]
+    m4["Part02"]
+    m5["Part05"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[GrothendieckTeichmuller.Properties](Properties.lean) · [InverseLimits.Part04](../../ProfiniteGroups/InverseLimits/Part04.lean) · [GrothendieckTeichmuller.Basic](../../FundamentalGroups/GrothendieckTeichmuller/Basic.lean) · [GaloisAction.Part03](../GaloisAction/Part03.lean) · [ProfiniteCompletion.Part02](../../ProfiniteGroups/ProfiniteCompletion/Part02.lean) · [GaloisActionLemmas.Part05](../../FundamentalGroups/GaloisActionLemmas/Part05.lean)
 
 ## Files here
 
@@ -54,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProfiniteGroups | 11 | [GrothendieckTeichmuller/Properties](Properties.lean) → [ProfiniteCompletion/Part02](../../ProfiniteGroups/ProfiniteCompletion/Part02.lean) |
 | FundamentalGroups | 2 | [GrothendieckTeichmuller/Properties](Properties.lean) → [GaloisActionLemmas/Part05](../../FundamentalGroups/GaloisActionLemmas/Part05.lean) |
 | GaloisAction | 2 | [GrothendieckTeichmuller/Properties](Properties.lean) → [GaloisAction/Part03](../GaloisAction/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

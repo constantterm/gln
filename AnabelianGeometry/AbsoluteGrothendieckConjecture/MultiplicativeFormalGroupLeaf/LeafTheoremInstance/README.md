@@ -16,17 +16,57 @@ One exit from this directory is [GaloisHypotheses](GaloisHypotheses.lean), impor
 
 [LeafTheoremInstance/GaloisHypotheses](GaloisHypotheses.lean) → [CyclotomicTower/Statement](../../PadicGaloisTowers/CyclotomicTower/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaloisHypotheses.lean](GaloisHypotheses.lean#L24) at line 24
+## Statement of `inertiaGaloisHypotheses.toTail2`
 
-~~~lean
-theorem exists_leafBundleDecomposes_of_inertiaGaloisHypotheses {p : ℕ} [Fact p.Prime] (T : inertiaGaloisHypotheses p) (hp3 : 3 ≤ p)
-~~~
+In this directory, [LeafTheoremInstance.GaloisHypotheses](GaloisHypotheses.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Instance.lean](Instance.lean#L8) at line 8
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_rank_two_leafBundleDecomposes {p : ℕ} [Fact p.Prime] (T2 : unramifiedDiscreteProps p) (hp3 : 3 ≤ p)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( T : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `inertiaGaloisHypotheses`, $\mathbf{N2}$ denotes `unramifiedDiscreteProps`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inertiaGaloisHypotheses.toTail2
+    {p : ℕ}
+    [Fact p.Prime]
+    (T : inertiaGaloisHypotheses p) :
+    unramifiedDiscreteProps p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Instance"]
+    m1["GaloisHypotheses"]
+    m2["FiniteResidues"]
+    m3["Norm"]
+    m4["Cyclotomic<br/>Tower.Statement"]
+    m5["GaloisAutomorphisms.<br/>Statement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LeafTheoremInstance.Instance](Instance.lean) · [LeafTheoremInstance.GaloisHypotheses](GaloisHypotheses.lean) · [ResidueField.FiniteResidues](../ResidueField/FiniteResidues.lean) · [MaximalUnramifiedNorm.Norm](../MaximalUnramifiedNorm/Norm.lean) · [CyclotomicTower.Statement](../../PadicGaloisTowers/CyclotomicTower/Statement.lean) · [GaloisAutomorphisms.Statement](../../PadicGaloisTowers/GaloisAutomorphisms/Statement.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicGaloisTowers | 5 | [LeafTheoremInstance/GaloisHypotheses](GaloisHypotheses.lean) → [CyclotomicTower/Statement](../../PadicGaloisTowers/CyclotomicTower/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

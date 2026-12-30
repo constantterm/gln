@@ -16,17 +16,43 @@ One exit from this directory is [CycleProducts](CycleProducts.lean), imported by
 
 [YoungSymmetricGroup/CycleProducts](CycleProducts.lean) → [PointCounts/FrobeniusFixedPoints](../PointCounts/FrobeniusFixedPoints.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CycleProducts.lean](CycleProducts.lean#L70) at line 70
+## Statement of `sign_comm`
 
-~~~lean
-theorem cyc_power [Algebra ℝ R] (x : ι → R) (σ : Perm α) : cyc (power w x) σ = ∑ f : α → ι, sign w f σ • ∏ k, (-1) ^ w (f k) * x (f k) := by
-~~~
+In this directory, [YoungSymmetricGroup.SuperWords](SuperWords.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L115) at line 115
+- $( h : \forall k , f \thinspace ( \tau \thinspace k ) = f \thinspace k )$
 
-~~~lean
-theorem eventually_eq (T : ∀ e : J → ℕ, (∀ j, 0 < e j) → Traces w (fun j => ρ j ^ e j) l (fun j i => x j i ^ e j) fun j n => N j (e j * n)) :
-~~~
+The conclusion is
+
+$$
+\mathsf{sign} \thinspace w \thinspace f \thinspace ( \tau \cdot \sigma ) = \mathsf{sign} \thinspace w \thinspace f \thinspace ( \sigma \cdot \tau )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sign_comm
+    (h : ∀ k, f (τ k) = f k) :
+    sign w f (τ * σ) = sign w f (σ * τ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuperWords"]
+    m1["CycleProducts"]
+    m2["FrobeniusFixedPoints"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[YoungSymmetricGroup.SuperWords](SuperWords.lean) · [YoungSymmetricGroup.CycleProducts](CycleProducts.lean) · [PointCounts.FrobeniusFixedPoints](../PointCounts/FrobeniusFixedPoints.lean)
 
 ## Files here
 
@@ -51,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PointCounts | 2 | [YoungSymmetricGroup/CycleProducts](CycleProducts.lean) → [PointCounts/FrobeniusFixedPoints](../PointCounts/FrobeniusFixedPoints.lean) |
 | WeilCohomology | 1 | [YoungSymmetricGroup/SuperDimension](SuperDimension.lean) → [WeilCohomology/PermutationTrace](../WeilCohomology/PermutationTrace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

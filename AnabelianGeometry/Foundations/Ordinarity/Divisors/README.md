@@ -16,17 +16,47 @@ One exit from this directory is [ZerosFinite](ZerosFinite.lean), imported by [Or
 
 [Divisors/ZerosFinite](ZerosFinite.lean) → [OrdinaryCover/Main](../OrdinaryCover/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZerosFinite.lean](ZerosFinite.lean#L102) at line 102
+## Statement of `divisor_deg_add₁₈`
 
-~~~lean
-theorem nonzeroFunctionZerosFinite_holds : NonzeroFunctionZerosFinite.{u} := by
-~~~
+In this directory, [Divisors.DegreeZeroClasses](DegreeZeroClasses.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlaceExistence.lean](PlaceExistence.lean#L10) at line 10
+- $( D \thinspace E : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem functionFieldHasPlace_holds : FunctionFieldHasPlace₂.{u} := by
-~~~
+The conclusion is
+
+$$
+( D + E ) . \mathsf{deg} = D . \mathsf{deg} + E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add₁₈
+    (D E : HDiv k F) :
+    (D + E).deg = D.deg + E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPairingCharacters"]
+    m1["DegreeZeroClasses"]
+    m2["CharacterSumCoefficient"]
+    m3["Assembly"]
+    m4["AutomorphismPowers"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Characters.WeilPairingCharacters](../Characters/WeilPairingCharacters.lean) · [Divisors.DegreeZeroClasses](DegreeZeroClasses.lean) · [Characters.CharacterSumCoefficient](../Characters/CharacterSumCoefficient.lean) · [Characters.Assembly](../Characters/Assembly.lean) · [Existence.AutomorphismPowers](../Existence/AutomorphismPowers.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WildCovers | 3 | [Divisors/ZerosAndSubfield](ZerosAndSubfield.lean) → [ZeroDivisorDegree/ExistenceOfZero](../../WildCovers/ZeroDivisorDegree/ExistenceOfZero.lean) |
 | FunctionFields | 2 | [Divisors/PlaceExistence](PlaceExistence.lean) → [FunctionFields/UniformizerNotPower](../FunctionFields/UniformizerNotPower.lean) |
 | Characters | 1 | [Divisors/DegreeZeroClasses](DegreeZeroClasses.lean) → [Characters/CharacterSumCoefficient](../Characters/CharacterSumCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

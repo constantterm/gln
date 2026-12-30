@@ -16,17 +16,50 @@ One exit from this directory is [Superharmonic](Superharmonic.lean), imported by
 
 [Hodge/Superharmonic](Superharmonic.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Superharmonic.lean](Superharmonic.lean#L10) at line 10
+## Statement of `shear_mul`
 
-~~~lean
-theorem gramSuperharmonic : GramSuperharmonic := by
-~~~
+In this directory, [Hodge.Siegel](Siegel.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rigidity.lean](Rigidity.lean#L97) at line 97
+- $( X : \mathsf{Mat} \thinspace g \thinspace \mathbb{R} )$
 
-~~~lean
-theorem rigidity_of (harnack : HarnackInequality) : Rigidity := by
-~~~
+- $( B \thinspace C )$
+
+The conclusion is
+
+$$
+\mathsf{shear} \thinspace X \thinspace B \cdot \mathsf{shear} \thinspace X \thinspace C = \mathsf{shear} \thinspace X \thinspace ( B \cdot C )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem shear_mul
+    (X : Mat g ℝ)
+    (B C) :
+    shear X B * shear X C = shear X (B * C)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Form"]
+    m1["Siegel"]
+    m2["Trace"]
+    m3["Variation"]
+    m4["Superharmonic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Hodge.Form](Form.lean) · [Hodge.Siegel](Siegel.lean) · [Hodge.Trace](Trace.lean) · [Hodge.Variation](Variation.lean) · [Hodge.Superharmonic](Superharmonic.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Hodge/Rigidity](Rigidity.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

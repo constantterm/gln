@@ -16,17 +16,47 @@ One exit from this directory is [VertexFieldOfDefinition](VertexFieldOfDefinitio
 
 [NodalFibres/VertexFieldOfDefinition](VertexFieldOfDefinition.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VertexFieldOfDefinition.lean](VertexFieldOfDefinition.lean#L13) at line 13
+## Statement of `exists_pl_not_mk_atEveryPrime`
 
-~~~lean
-theorem exists_vertex_field_of_definition_atEveryPrime : SurfaceActionWeightCriterion.AAAtEveryPrime fun p _ _ Z A => ∀ S w, Z.IsVertexArithmeticGroupNearOne A S → ∃ (k : IntermediateField ℚ_[p] (Qb p))…
-~~~
+In this directory, [NodalFibres.VertexModel](VertexModel.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VertexModel.lean](VertexModel.lean#L20) at line 20
+- $( w : \mathsf{Fin} \thinspace ( S . r + 1 ) )$
 
-~~~lean
-theorem exists_pl_not_mk_atEveryPrime (w : Fin (S.r + 1)) : ∃ V, IsPlaceTrivialOnConstants ℚ_[p] V ∧ ¬ S.IsMarkedPlaceAtVertex w V := by
-~~~
+Here $\mathbf{N1}$ denotes `IsPlaceTrivialOnConstants`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `IsMarkedPlaceAtVertex`.
+
+The conclusion is
+
+$$
+\exists V , \mathbf{N1} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace V \land \neg S . \mathbf{N3} \thinspace w \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pl_not_mk_atEveryPrime
+    (w : Fin (S.r + 1)) :
+    ∃ V, IsPlaceTrivialOnConstants ℚ_[p] V ∧ ¬ S.IsMarkedPlaceAtVertex w V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SurfaceGroup"]
+    m1["AtEveryPrime.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.NodalFibres.VertexModel"]
+    m2["AnabelianGeometry.ProPGrothendieckConjecture.<br/>SurfaceGroupActions.NodalFibres.VertexModel"]
+    m3["MaximalCyclicOrbits"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Statements.SurfaceGroup](../Statements/SurfaceGroup.lean) · [NodalFibres.VertexModel](VertexModel.lean) · [NodalFibres.VertexModel](../../../../ProPGrothendieckConjecture/SurfaceGroupActions/NodalFibres/VertexModel.lean) · [InertiaAndFiniteOrbits.MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MarkedGroups | 2 | [NodalFibres/VertexFieldOfDefinition](VertexFieldOfDefinition.lean) → [InertiaAndFiniteOrbits/MaximalCyclicOrbits](../../MarkedGroups/InertiaAndFiniteOrbits/MaximalCyclicOrbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

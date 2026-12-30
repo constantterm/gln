@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [LaurentExpansion/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L78) at line 78
+## Statement of `ev_add`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_cmp → AdelicAnalysis.St_psi → AdelicAnalysis.St_dif → ReductionTheory.St_mat → ReductionTheory.ReductionTheoryDef5 → SymmetricFunctions.LocalIwas…
-~~~
+In this directory, [LaurentExpansion.IwasawaEntryBound](IwasawaEntryBound.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeterminantUnit.lean](DeterminantUnit.lean#L68) at line 68
+- $( u : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem norm_det_eq_one_of_mem_maximalCompact₆ (hb : St_bas) (u : Pl k) {κ : GL (Fin m) (u.adicCompletion k)} (hκ : κ ∈ KO u m) : ‖(GeneralLinearGroup.det κ).val‖ = 1 := by
-~~~
+- $( x \thinspace y : u . \mathsf{adicCompletion} \thinspace k )$
+
+The conclusion is
+
+$$
+\mathsf{ev} \thinspace u \thinspace ( x + y ) = \mathsf{ev} \thinspace u \thinspace x + \mathsf{ev} \thinspace u \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_add
+    (u : Pl k)
+    (x y : u.adicCompletion k) :
+    ev u (x + y) = ev u x + ev u y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitePlaceLemmas"]
+    m1["IwasawaEntryBound"]
+    m2["ConeInvariance"]
+    m3["DeterminantExpansion"]
+    m4["Translation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[GammaMultiplicativity.FinitePlaceLemmas](../../../GammaMultiplicativity/FinitePlaceLemmas.lean) · [LaurentExpansion.IwasawaEntryBound](IwasawaEntryBound.lean) · [LaurentExpansion.ConeInvariance](ConeInvariance.lean) · [GaussSums.DeterminantExpansion](../../LocalZetaFunction/GaussSums/DeterminantExpansion.lean) · [GluingTwoPlaces.Translation](../../ArchimedeanConverse/GluingTwoPlaces/Translation.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IwahoriForms | 2 | [LaurentExpansion/ConeInvariance](ConeInvariance.lean) → [PrincipalSeriesEmbedding/DiagonalUnits](../../IwahoriForms/PrincipalSeriesEmbedding/DiagonalUnits.lean) |
 | LocalIntertwining | 2 | [LaurentExpansion/DeterminantUnit](DeterminantUnit.lean) → [LocalIntertwining/CompactGroupMean](../../LocalIntertwining/CompactGroupMean.lean) |
 | LocalSeries | 2 | [LaurentExpansion/DeterminantUnit](DeterminantUnit.lean) → [LocalSeries/CompactAverageFiniteSum](../LocalSeries/CompactAverageFiniteSum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

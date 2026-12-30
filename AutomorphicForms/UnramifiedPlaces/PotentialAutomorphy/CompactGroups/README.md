@@ -16,17 +16,47 @@ One exit from this directory is [FewEigenvalues](FewEigenvalues.lean), imported 
 
 [CompactGroups/FewEigenvalues](FewEigenvalues.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FewEigenvalues.lean](FewEigenvalues.lean#L188) at line 188
+## Statement of `disc_zero_iff`
 
-~~~lean
-theorem fewEigenvalues_holds : CompactGroupFewEigenvalues := by
-~~~
+In this directory, [CompactGroups.SimpleEigenvalues](SimpleEigenvalues.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ParameterCharacters.lean](ParameterCharacters.lean#L132) at line 132
+- $( M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} )$
 
-~~~lean
-theorem s_count (law : St_law) : St_count := by
-~~~
+The conclusion is
+
+$$
+\mathsf{disc} \thinspace M = 0 \leftrightarrow \neg M . \mathsf{charpoly} . \mathsf{roots} . \mathsf{Nodup}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma disc_zero_iff
+    (M : Matrix (Fin n) (Fin n) ℂ) :
+    disc M = 0 ↔ ¬ M.charpoly.roots.Nodup
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeTheoremDefs"]
+    m1["SimpleEigenvalues"]
+    m2["FromLatticeTheorem"]
+    m3["WithLatticeTheorem"]
+    m4["NewtonPolytopeWidths"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BasedRings.LatticeTheoremDefs](../BasedRings/LatticeTheoremDefs.lean) · [CompactGroups.SimpleEigenvalues](SimpleEigenvalues.lean) · [Assembly.FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) · [Assembly.WithLatticeTheorem](../Assembly/WithLatticeTheorem.lean) · [BasedRings.NewtonPolytopeWidths](../BasedRings/NewtonPolytopeWidths.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [CompactGroups/FewEigenvalues](FewEigenvalues.lean) → [Assembly/FromLatticeTheorem](../Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

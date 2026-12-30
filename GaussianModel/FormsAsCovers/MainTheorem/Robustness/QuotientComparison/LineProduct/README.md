@@ -16,17 +16,47 @@ One exit from this directory is [MapsAndRelations](MapsAndRelations.lean), impor
 
 [LineProduct/MapsAndRelations](MapsAndRelations.lean) → [RankDescent/AlmostIsomorphicModules](../../../PiecesTheorem/StrongRank/RankDescent/AlmostIsomorphicModules.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [MapsAndRelations.lean](MapsAndRelations.lean#L58) at line 58
+## Statement of `mem_comb`
 
-~~~lean
-theorem PolarisedCircleProduct.const_rel {c} (h : ∀ v ∈ R (T.mid a), Over.mul (total M) _ _ (Y.const (ev <| c ·)) v ∈ R (T.mid a)) : ∀ v ∈ T.rel R a, Over.mul _ a a (Y.line.const c) v ∈ T.rel R a :=
-~~~
+In this directory, [LineProduct.GroundFieldShifts](GroundFieldShifts.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearlyRegular.lean](NearlyRegular.lean#L151) at line 151
+- $\lbrace a \thinspace c \thinspace x \rbrace$
 
-~~~lean
-theorem exists_kos (k r m : ℕ) : ∃ n : ℕ, ∀ {P : Type} [Divisors P] {d} {X : Summit.Model P d} {Y : X.Over} {H H'} (T : PolarisedCircleProduct Y H H') {M : Y.Mod H} {a Q g e : Deg H'} {t : ℚ} {η : ℝ}
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{comb} \thinspace a \thinspace c \leftrightarrow \exists i : \mathbb{Z} , ( c \cdot a \le i \land i \lt a \cdot a - c \cdot a ) \land ( i / a : \mathbb{Q} ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_comb
+    {a c x} :
+    x ∈ comb a c ↔ ∃ i : ℤ, (c * a ≤ i ∧ i < a * a - c * a) ∧ (i / a : ℚ) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConstantShift"]
+    m1["GroundFieldShifts"]
+    m2["MapsAndRelations"]
+    m3["GroundSection<br/>Substitution"]
+    m4["Descent"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LineProduct.ConstantShift](ConstantShift.lean) · [LineProduct.GroundFieldShifts](GroundFieldShifts.lean) · [LineProduct.MapsAndRelations](MapsAndRelations.lean) · [RankDescent.GroundSectionSubstitution](../../../PiecesTheorem/StrongRank/RankDescent/GroundSectionSubstitution.lean) · [ProductWithLine.Descent](../../../FarBound/TorsionSheavesShort/ProductWithLine/Descent.lean)
 
 ## Files here
 
@@ -72,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conversion | 3 | [LineProduct/SubspacesOfCover](SubspacesOfCover.lean) → [Conversion/LengthsAndScalars](../Conversion/LengthsAndScalars.lean) |
 | Relations | 2 | [LineProduct/NearlyRegular](NearlyRegular.lean) → [Relations/PolytopeVertices](../Relations/PolytopeVertices.lean) |
 | Comparison | 1 | [LineProduct/InheritedRows](InheritedRows.lean) → [Comparison/FreeSheafQuotients](../Comparison/FreeSheafQuotients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,60 @@ One exit from this directory is [EtaBound](EtaBound.lean), imported by [FreeModu
 
 [PointsAndTransports/EtaBound](EtaBound.lean) → [PointsAndTransports/EtaBound](../../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/FreeModules/PointsAndTransports/EtaBound.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EtaBound.lean](EtaBound.lean#L137) at line 137
+## Statement of `exists_basisBoundaryValue_ne_zero`
 
-~~~lean
-theorem etaComponentsExtensionBound_of_derivations (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensionBound p :=
-~~~
+In this directory, [PointsAndTransports.PairingSenOperatorDuality](PairingSenOperatorDuality.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L27) at line 27
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem ex_of (h1 : CleanPairModuleExists p) (h3 : Rk_Cut p) (h4 : Dim_Cut p)
-~~~
+- $( M : \mathsf{Mod} \thinspace X )$
+
+- $\lbrace \mathsf{act} : \mathbf{N1} \thinspace p \thinspace M . h \rbrace$
+
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace X . \rho \thinspace M . V \thinspace \mathsf{act} \thinspace M . \mathsf{ab} )$
+
+Here $\mathbf{N1}$ denotes `OpenInertiaAction`, $\mathbf{N2}$ denotes `basisBoundaryValue`.
+
+The conclusion is
+
+$$
+\exists r , \mathbf{N2} \thinspace M \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basisBoundaryValue_ne_zero
+    {X : Ctx p}
+    (M : Mod X)
+    {act : OpenInertiaAction p M.h}
+    (hP : Pair p X.ρ M.V act M.ab) :
+    ∃ r, basisBoundaryValue M r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrixSurjective"]
+    m1["PairingSen<br/>OperatorDuality"]
+    m2["PointMapFoxDerivatives"]
+    m3["CyclePairingEquivariance"]
+    m4["GaussFieldTheorems"]
+    m5["PlaneForm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PointsAndTransports.FoxMatrixSurjective](FoxMatrixSurjective.lean) · [PointsAndTransports.PairingSenOperatorDuality](PairingSenOperatorDuality.lean) · [PointsAndTransports.PointMapFoxDerivatives](PointMapFoxDerivatives.lean) · [PointsAndTransports.CyclePairingEquivariance](CyclePairingEquivariance.lean) · [PointsAndTransports.GaussFieldTheorems](GaussFieldTheorems.lean) · [Duality.PlaneForm](../../Duality/PlaneForm.lean)
 
 ## Files here
 
@@ -87,5 +130,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 4 | [PointsAndTransports/AbelRelationTheorems](AbelRelationTheorems.lean) → [FreeModules/Main](../Main.lean) |
 | ConstantClasses | 2 | [PointsAndTransports/PointMapFoxDerivatives](PointMapFoxDerivatives.lean) → [ConstantClasses/BaseExistence](../ConstantClasses/BaseExistence.lean) |
 | AbelRelation | 1 | [PointsAndTransports/Statement](Statement.lean) → [AbelRelation/DeterminantParts](../../AbelRelation/DeterminantParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [MarkedCurveGeneral](MarkedCurveGeneral.lean), i
 
 [FixedFieldModel/MarkedCurveGeneral](MarkedCurveGeneral.lean) → [FrobeniusUniqueness/Statement](../../FundamentalGroups/FrobeniusUniqueness/Statement.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedCurveGeneral.lean](MarkedCurveGeneral.lean#L17) at line 17
+## Statement of `exists_trPl_eq`
 
-~~~lean
-def IsMarkedCurveAnyCusps (p l g : ℕ) {n : ℕ} (S : Fin n → HPlace K L) (F : Subgroup E) (c : Fin n → F)
-~~~
+In a related module on the import path, [LimitField.IsomorphismTransport](../LimitField/IsomorphismTransport.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MarkedCurve.lean](MarkedCurve.lean#L19) at line 19
+- $( W : \mathsf{HPlace} \thinspace k \thinspace N^{\prime} )$
 
-~~~lean
-def IsMarkedCurve (p l g : ℕ) {n : ℕ} (S : Fin n → HPlace K L) (F : Subgroup E) (c : Fin n → F)
-~~~
+Here $\mathbf{N1}$ denotes `placeMapAlgEquiv`.
+
+The conclusion is
+
+$$
+\exists V , \mathbf{N1}_{2} \thinspace e \thinspace V = W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_trPl_eq
+    (W : HPlace k N') :
+    ∃ V, placeMapAlgEquiv₂ e V = W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InvariantSpan"]
+    m1["IsomorphismTransport"]
+    m2["TorsionDivisors"]
+    m3["EchelonBasis"]
+    m4["LevelData"]
+    m5["Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FixedFieldModel.InvariantSpan](InvariantSpan.lean) · [LimitField.IsomorphismTransport](../LimitField/IsomorphismTransport.lean) · [FixedFieldModel.TorsionDivisors](TorsionDivisors.lean) · [FixedFieldModel.EchelonBasis](EchelonBasis.lean) · [FixedFieldModel.LevelData](LevelData.lean) · [FixedFieldModel.Statement](Statement.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [FixedFieldModel/MarkedCurveGeneral](MarkedCurveGeneral.lean) → [FrobeniusUniqueness/Statement](../../FundamentalGroups/FrobeniusUniqueness/Statement.lean) |
 | PlaceTransport | 1 | [FixedFieldModel/TorsionDivisors](TorsionDivisors.lean) → [PlaceTransport/Places](../PlaceTransport/Places.lean) |
 | ReducedDivisors | 1 | [FixedFieldModel/TorsionDivisors](TorsionDivisors.lean) → [ReducedDivisors/Uniqueness](../ReducedDivisors/Uniqueness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

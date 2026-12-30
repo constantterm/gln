@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ShellIntegrals/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `psiL_cons_eq_last`
 
-~~~lean
-theorem ArtinGalois.ShellFunctionIntegrals.equivariantShellOfSwap_holds : ArtinGalois.ShellFunctionIntegrals.EquivariantShellOfSwap := by
-~~~
+In this directory, [ShellIntegrals.Coordinates](Coordinates.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IteratedIntegral.lean](IteratedIntegral.lean#L54) at line 54
+- $( D : \mathsf{Ms} \thinspace x )$
 
-~~~lean
-theorem shellIntegralUnfolding_main {D : Ms x} {W : x.G (k + 2) → ℂ} {f : x.K → ℂ} {m : ℕ} {Φ : Fn x (k + 2)} (s : ℂ)
-~~~
+- $( t : x . K )$
+
+- $( v : \mathsf{Fin} \thinspace ( k + 1 ) \to x . K )$
+
+The conclusion is
+
+$$
+\mathsf{psiL} \thinspace D \thinspace ( \mathsf{Fin} . \mathsf{cons} \thinspace t \thinspace v : \mathsf{Fin} \thinspace ( k + 2 ) \to x . K ) = ( D . \psi \thinspace ( v \thinspace ( \mathsf{Fin} . \mathsf{last} \thinspace k ) ) : \mathbb{C} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem psiL_cons_eq_last
+    (D : Ms x)
+    (t : x.K)
+    (v : Fin (k + 1) → x.K) :
+    psiL D (Fin.cons t v : Fin (k + 2) → x.K) = (D.ψ (v (Fin.last k)) : ℂ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["Coordinates"]
+    m2["SupportBound"]
+    m3["IntegrandBound"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShellIntegrals.Continuity](Continuity.lean) · [ShellIntegrals.Coordinates](Coordinates.lean) · [ShellIntegrals.SupportBound](SupportBound.lean) · [ShellIntegrals.IntegrandBound](IntegrandBound.lean)
 
 ## Files here
 
@@ -61,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ShellIntegrals/Main](Main.lean) → [ZetaCocycle/GodementJacquetGeneric](../../Assembly/ZetaCocycle/GodementJacquetGeneric.lean) |
 | SolubleLayers | 1 | [ShellIntegrals/Main](Main.lean) → [Assembly/GodementJacquet](../../../SolubleLayers/LinearMethod/Assembly/GodementJacquet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

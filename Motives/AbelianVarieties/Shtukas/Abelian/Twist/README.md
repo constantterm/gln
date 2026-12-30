@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [Shtukas/Abelian/
 
 [Twist/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) → … 4 modules … → [Results/Definitions](../../../../../Results/Definitions.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L182) at line 182
+## Statement of `eq_zero_of_trace`
 
-~~~lean
-theorem WeightOne.Glued.occurs [Chebotarev] {V : WeightOne ℓ} {M : Moduli ℓ} (gl : V.Glued M) (N : Hodge ℓ)
-~~~
+In this directory, [Twist.Motive](Motive.lean#L137) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L110) at line 110
+- $\lbrace \nu : \mathsf{Matrix} \thinspace \kappa \thinspace \kappa \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem isWeil {p v σ} (hv : IsPrimeOver p v) (hp : p ∉ S) (m : σ ∈ H) (f : IsFrob v p σ) :
-~~~
+- $( h : \nu \cdot \nu = \nu )$
+
+- $( t : \nu . \mathsf{trace} . \mathsf{re} \le 0 )$
+
+The conclusion is
+
+$$
+\nu = 0 \land \nu . \mathsf{trace} . \mathsf{re} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_trace
+    {ν : Matrix κ κ ℂ}
+    (h : ν * ν = ν)
+    (t : ν.trace.re ≤ 0) :
+    ν = 0 ∧ ν.trace.re = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Motive"]
+    m2["Descent"]
+    m3["Main"]
+    m4["ApproximateSummand"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Twist.Defs](Defs.lean) · [Twist.Motive](Motive.lean) · [Twist.Descent](Descent.lean) · [Twist.Main](Main.lean) · [Twist.ApproximateSummand](ApproximateSummand.lean)
 
 ## Files here
 
@@ -64,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassicalResults | 2 | [Twist/Main](Main.lean) → [Untwisting/Defs](../../../ClassicalResults/Motives/Untwisting/Defs.lean) |
 | WeightOneOccurrence.lean | 1 | [Twist/Main](Main.lean) → [Abelian/WeightOneOccurrence](../WeightOneOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

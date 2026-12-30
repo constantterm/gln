@@ -16,17 +16,53 @@ One exit from this directory is [CompletedRing](CompletedRing.lean), imported by
 
 [AdicCompletion/CompletedRing](CompletedRing.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompletedRing.lean](CompletedRing.lean#L191) at line 191
+## Statement of `exists_mem_gaugeSet_lt`
 
-~~~lean
-theorem hatRow_of : HatRow := by
-~~~
+In this directory, [AdicCompletion.Existence](Existence.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusLift.lean](FrobeniusLift.lean#L134) at line 134
+- $\lbrace s : \mathsf{Lat} \thinspace q \thinspace R \rbrace$
 
-~~~lean
-theorem liftRow_of : LiftRow := by
-~~~
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $( h : \mathsf{nm} \thinspace s \lt r )$
+
+The conclusion is
+
+$$
+\exists a \in \mathsf{gs} \thinspace s , a \lt r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_gaugeSet_lt
+    {s : Lat q R}
+    {r : ℝ}
+    (h : nm s < r) :
+    ∃ a ∈ gs s, a < r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Rows"]
+    m1["Existence"]
+    m2["Extension"]
+    m3["Saturation"]
+    m4["Steps"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SiegelFamilies.Rows](../Rows.lean) · [AdicCompletion.Existence](Existence.lean) · [AdicCompletion.Extension](Extension.lean) · [AdicCompletion.Saturation](Saturation.lean) · [Family.Steps](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Steps.lean)
 
 ## Files here
 
@@ -67,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 4 | [AdicCompletion/CompletedRing](CompletedRing.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) |
 | CechCohomology | 1 | [AdicCompletion/DerivationKernel](DerivationKernel.lean) → [CechCohomology/ReductionModPrime](../CechCohomology/ReductionModPrime.lean) |
 | DegreeBounds | 1 | [AdicCompletion/FrobeniusLift](FrobeniusLift.lean) → [DegreeBounds/FrobeniusLifts](../DegreeBounds/FrobeniusLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

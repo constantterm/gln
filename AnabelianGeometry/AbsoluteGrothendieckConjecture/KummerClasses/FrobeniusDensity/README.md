@@ -16,17 +16,48 @@ One exit from this directory is [CyclicSubgroups](CyclicSubgroups.lean), importe
 
 [FrobeniusDensity/CyclicSubgroups](CyclicSubgroups.lean) → [KummerClasses/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclicSubgroups.lean](CyclicSubgroups.lean#L7) at line 7
+## Statement of `fr_pow_eq`
 
-~~~lean
-theorem fr_grp : CyclicSubgroupOfIndex := by
-~~~
+In this directory, [FrobeniusDensity.FixedFieldPrimes](FixedFieldPrimes.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace a \thinspace f : \mathbb{N} \rbrace$
 
-~~~lean
-theorem fr_main_of (h1 : DegreeOnePrimesOffThinEstimate) (h0 : ThinSetClosureProperties) (hZ : Z_Cut) (hR : UnramifiedOffFiniteNorms)
-~~~
+- $( \mathsf{ha} : 2 \le a )$
+
+The conclusion is
+
+$$
+a^{f} = a \leftrightarrow f = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fr_pow_eq
+    {a f : ℕ}
+    (ha : 2 ≤ a) :
+    a ^ f = a ↔ f = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["FixedFieldPrimes"]
+    m2["SplittingData"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusDensity.DecompositionGroup](DecompositionGroup.lean) · [FrobeniusDensity.FixedFieldPrimes](FixedFieldPrimes.lean) · [FrobeniusDensity.SplittingData](SplittingData.lean) · [FrobeniusDensity.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 4 | [FrobeniusDensity/CyclicSubgroups](CyclicSubgroups.lean) → [KummerClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

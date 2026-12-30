@@ -16,17 +16,68 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaSectionsFinite/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `span_per`
 
-~~~lean
-theorem jacobianThirteenthClause_of (hJh : PlaceDivisorSeventhStatement) (hLd : PlaceDivisorFourthStatement) (hJhL : JhL) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) (hXt : PlaceD…
-~~~
+In this directory, [ThetaSectionsFinite.SpanPeriodicity](SpanPeriodicity.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion.lean](Conclusion.lean#L12) at line 12
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem main (hJh : PlaceDivisorSeventhStatement) (hLd : PlaceDivisorFourthStatement) (hJhL : JhL) (hGv : GenericValuesStatement) (hPv : PlaceDivisorSecondStatement) (hXt : PlaceDivisorEleventhStatement…
-~~~
+- $( L : \mathbf{N2} \thinspace K \thinspace \Omega )$
+
+- $( S : \mathsf{Set} \thinspace ( T . M \to \Omega ) )$
+
+- $( \mathsf{x1} \thinspace \mathsf{x2} : T . M )$
+
+- $( \mathsf{d1} \thinspace \mathsf{d2} : \Omega )$
+
+- $( M : \mathbf{N2} \thinspace K \thinspace \Omega )$
+
+- $( \mathsf{hLM} : L \le M )$
+
+- $( \mathsf{hS} : \forall f \in S , f \thinspace \mathsf{x1} / \mathsf{d1} = f \thinspace \mathsf{x2} / \mathsf{d2} \land f \thinspace \mathsf{x2} / \mathsf{d2} \in M )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\forall f \in \mathsf{Submodule} . \mathsf{span} \thinspace L \thinspace S , f \thinspace \mathsf{x1} / \mathsf{d1} = f \thinspace \mathsf{x2} / \mathsf{d2} \land f \thinspace \mathsf{x2} / \mathsf{d2} \in M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem span_per
+    {T : ThetaVarietyData K Ω}
+    (L : IntermediateField K Ω)
+    (S : Set (T.M → Ω))
+    (x1 x2 : T.M)
+    (d1 d2 : Ω)
+    (M : IntermediateField K Ω)
+    (hLM : L ≤ M)
+    (hS : ∀ f ∈ S, f x1 / d1 = f x2 / d2 ∧ f x2 / d2 ∈ M) :
+    ∀ f ∈ Submodule.span L S, f x1 / d1 = f x2 / d2 ∧ f x2 / d2 ∈ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EffectiveDivisors"]
+    m1["SpanPeriodicity"]
+    m2["VanishingOnGrid"]
+    m3["Conclusion"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaSectionsFinite.EffectiveDivisors](EffectiveDivisors.lean) · [ThetaSectionsFinite.SpanPeriodicity](SpanPeriodicity.lean) · [ThetaSectionsFinite.VanishingOnGrid](VanishingOnGrid.lean) · [ThetaSectionsFinite.Conclusion](Conclusion.lean)
 
 ## Files here
 
@@ -58,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaSectionsFinite/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

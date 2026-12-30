@@ -16,11 +16,49 @@ One exit from this directory is [CriticalRatio](CriticalRatio.lean), imported by
 
 [CriticalRatio/CriticalRatio](CriticalRatio.lean) → [ParallelLoci/Critical](../../../AllFields/EveryField/ParallelLoci/Critical.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CriticalRatio.lean](CriticalRatio.lean#L27) at line 27
+## Statement of `Roots.exists_bases`
 
-~~~lean
-theorem ratio {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {W : Type} [CommRing W] [IsScal p W] [Algebra ℤ_[p] W]
-~~~
+In a related module on the import path, [AnticyclotomicBase.Roots](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/Roots.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( r : \mathsf{Roots} \thinspace O \thinspace A )$
+
+The conclusion is
+
+$$
+\exists B : \mathsf{Bases} \thinspace O \thinspace A , B . \mathsf{toRoots} = r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Roots.exists_bases
+    (r : Roots O A) :
+    ∃ B : Bases O A, B.toRoots = r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["CriticalRatio"]
+    m2["Determinant"]
+    m3["Main"]
+    m4["ProductFormula"]
+    m5["Critical"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[AnticyclotomicBase.Roots](../../../AllFields/EveryField/LocalAtP/AnticyclotomicBase/Roots.lean) · [CriticalRatio.CriticalRatio](CriticalRatio.lean) · [CriticalPoints.Determinant](../../../AllFields/EveryField/Automorphy/CriticalPoints/Determinant.lean) · [CriticalPoints.Main](../../../AllFields/EveryField/Automorphy/CriticalPoints/Main.lean) · [TrivialZeros.ProductFormula](../../../AllFields/EveryField/Automorphy/TrivialZeros/ProductFormula.lean) · [ParallelLoci.Critical](../../../AllFields/EveryField/ParallelLoci/Critical.lean)
 
 ## Files here
 
@@ -45,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CriticalRatio/CriticalRatio](CriticalRatio.lean) → [ParallelLoci/Critical](../../../AllFields/EveryField/ParallelLoci/Critical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

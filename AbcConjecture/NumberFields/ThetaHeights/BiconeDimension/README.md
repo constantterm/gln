@@ -16,11 +16,46 @@ One exit from this directory is [SiegelBound](SiegelBound.lean), imported by [Si
 
 [BiconeDimension/SiegelBound](SiegelBound.lean) → [ThetaHeightComparison/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SiegelBound.lean](SiegelBound.lean#L16) at line 16
+## Statement of `siegelDimensionBound_proved`
 
-~~~lean
-theorem siegelDimensionBound_proved : SiegelDimensionBound :=
-~~~
+In this directory, [BiconeDimension.SiegelBound](SiegelBound.lean#L16) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `SiegelDimensionBound`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem siegelDimensionBound_proved :
+    SiegelDimensionBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["SiegelBound"]
+    m2["Imaginary<br/>DeterminantMaximum"]
+    m3["MinkowskiReduction"]
+    m4["GoodLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Statements.Main](../SiegelRelations/Statements/Main.lean) · [BiconeDimension.SiegelBound](SiegelBound.lean) · [Reduction.ImaginaryDeterminantMaximum](../ThetaImage/Reduction/ImaginaryDeterminantMaximum.lean) · [Reduction.MinkowskiReduction](../ThetaImage/Reduction/MinkowskiReduction.lean) · [ThetaHeightComparison.GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZilberPink | 1 | [BiconeDimension/SiegelBound](SiegelBound.lean) → [ThetaHeightComparison/GoodLevel](../../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

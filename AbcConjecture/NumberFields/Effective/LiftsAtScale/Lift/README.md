@@ -16,17 +16,52 @@ One exit from this directory is [GroupAverage](GroupAverage.lean), imported by [
 
 [Lift/GroupAverage](GroupAverage.lean) → [LiftsAtScale/Lift](../Lift.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GroupAverage.lean](GroupAverage.lean#L28) at line 28
+## Statement of `_root_.AbcNumberFields.LiftsT.thetaNNReal_le_two_mul_lam`
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.op_mean (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ)
-~~~
+In this directory, [Lift.Word](Word.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Word.lean](Word.lean#L24) at line 24
+- $\lbrace s : \mathsf{Sc} \rbrace$
 
-~~~lean
-theorem _root_.AbcNumberFields.LiftsT.op_six_neg (hA : HeightLaws d C) (h₀ : 10 ≤ C₀) (c : ℕ)
-~~~
+- $( h : 0 \le s . \mathsf{lam} )$
+
+Here $\mathbf{N1}$ denotes `AbcNumberFields`.
+
+The conclusion is
+
+$$
+( \mathsf{thetaNNReal} \thinspace ( \mathbf{N1} . \mathsf{LiftsT} . \mathsf{eta} \thinspace s ) \thinspace s . \mathsf{lam} : \mathbb{R} ) \le 2 \cdot s . \mathsf{lam}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.AbcNumberFields.LiftsT.thetaNNReal_le_two_mul_lam
+    {s : Sc}
+    (h : 0 ≤ s.lam) :
+    (thetaNNReal (AbcNumberFields.LiftsT.eta s) s.lam : ℝ) ≤ 2 * s.lam
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lift.FiberAtSix"]
+    m1["Word"]
+    m2["ShiftedFiber"]
+    m3["Averaging.FiberAtSix"]
+    m4["Lift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Lift.FiberAtSix](FiberAtSix.lean) · [Lift.Word](Word.lean) · [Averaging.ShiftedFiber](../../../../Foundations/JetTheory/Lifts/Averaging/ShiftedFiber.lean) · [Averaging.FiberAtSix](../../../../Foundations/JetTheory/Lifts/Averaging/FiberAtSix.lean) · [LiftsAtScale.Lift](../Lift.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Lift.lean | 2 | [Lift/GroupAverage](GroupAverage.lean) → [LiftsAtScale/Lift](../Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

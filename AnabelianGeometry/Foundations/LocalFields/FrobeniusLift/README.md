@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [FrobeniusLift/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `cyclotomicLevel_pos`
 
-~~~lean
-theorem frobeniusLift_fb_of_g0 (hG0 : PadicSections.G.SectionDatumSenTheory.G0) : FrobeniusLiftExists₂ := FrobeniusLiftReduction.glue ResidueTorsion.rs (OnRootsOfUnity.fu hG0)
-~~~
+In this directory, [FrobeniusLift.CyclotomicLevel](CyclotomicLevel.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueTorsion.lean](ResidueTorsion.lean#L36) at line 36
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem rs : UnitHasCoprimePowerCongruentOne := by
-~~~
+Here $\mathbf{N1}$ denotes `PrimeToFactorial`.
+
+The conclusion is
+
+$$
+0 \lt \mathbf{N1} \thinspace l \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyclotomicLevel_pos
+    (n : ℕ) :
+    0 < PrimeToFactorial l n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RootOfUnityConjugate"]
+    m1["CyclotomicLevel"]
+    m2["CyclotomicUnion"]
+    m3["OnRootsOfUnity"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FrobeniusLift.RootOfUnityConjugate](RootOfUnityConjugate.lean) · [FrobeniusLift.CyclotomicLevel](CyclotomicLevel.lean) · [FrobeniusLift.CyclotomicUnion](CyclotomicUnion.lean) · [FrobeniusLift.OnRootsOfUnity](OnRootsOfUnity.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 5 | [FrobeniusLift/RootOfUnityConjugate](RootOfUnityConjugate.lean) → [WeilGroupCommutator/FrobeniusOnRootsOfUnity](../../GaloisRepresentations/WeilGroupCommutator/FrobeniusOnRootsOfUnity.lean) |
 | Assembly | 1 | [FrobeniusLift/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) |
 | FrobeniusElement | 1 | [FrobeniusLift/RootOfUnityConjugate](RootOfUnityConjugate.lean) → [FrobeniusElement/ConjugateRootOfUnity](../FrobeniusElement/ConjugateRootOfUnity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [BoundaryTwistMeasure](BoundaryTwistMeasure.lean
 
 [PartialKernel/BoundaryTwistMeasure](BoundaryTwistMeasure.lean) → [ThetaKernelChangeOfRings/Vector](../../../../../AllFieldsProofs/Operators/ThetaKernelChangeOfRings/Vector.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [BoundaryTwistMeasure.lean](BoundaryTwistMeasure.lean#L86) at line 86
+## Statement of `mem_invOn`
 
-~~~lean
-theorem map_setMeasure {𝔠 : Op.Bd Λ A' L} {χ' : Lˣ →* A'ˣ} (hχ' : ∀ u : Lˣ, ‖u.val‖ = 1 → χ' u = 𝔠.char u) (f : A →ₐ[Λ] A') (e : ∀ x, f (χ x) = χ' x)
-~~~
+In this directory, [PartialKernel.BoxDistributions](BoxDistributions.lean#L31) gives the following theorem. Section variables and instances remain in scope.
 
-From [TensorAction.lean](TensorAction.lean#L117) at line 117
+The conclusion is
 
-~~~lean
-theorem tensorValue_act (𝔰 : Stage Q K F) (γ D) : tn Λ (𝔰.act γ D) w =
-~~~
+$$
+y \in \mathsf{invOn} \thinspace N \thinspace S \leftrightarrow \forall w \in S , \mathsf{IsUnit} \thinspace ( \mathsf{cp} \thinspace w \thinspace y )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invOn :
+    y ∈ invOn N S ↔ ∀ w ∈ S, IsUnit (cp w y)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Existence"]
+    m1["BoxDistributions"]
+    m2["TestVectorDefs"]
+    m3["PointsLattices"]
+    m4["Main"]
+    m5["FiniteValues"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalMeasure.Existence](../../LocalMeasure/Existence.lean) · [PartialKernel.BoxDistributions](BoxDistributions.lean) · [Operators.TestVectorDefs](../../TestVectorDefs.lean) · [TestVectors.PointsLattices](../PointsLattices.lean) · [PartialKernel.Main](Main.lean) · [BoundedChains.FiniteValues](../../BoundedChains/FiniteValues.lean)
 
 ## Files here
 
@@ -64,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BoundedChains | 1 | [PartialKernel/BoxDistributions](BoxDistributions.lean) → [BoundedChains/FiniteValues](../../BoundedChains/FiniteValues.lean) |
 | FormFamilies.lean | 1 | [PartialKernel/Main](Main.lean) → [TestVectors/FormFamilies](../FormFamilies.lean) |
 | PoleBound.lean | 1 | [PartialKernel/Main](Main.lean) → [TestVectors/PoleBound](../PoleBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [Statem
 
 [MiddleDegreeVanishing/Vanishing](Vanishing.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L13) at line 13
+## Statement of `ne_and_ne_succ_of_mem_stepsOffAdjacentPair`
 
-~~~lean
-def genericHeckeElement₂ {T : Type} [CommRing T] (ℓ : ℕ) (t : ℕ → T) : T :=
-~~~
+In a related module on the import path, [OrdinaryCount.Degrees](../../HeckeAlgebras/OrdinaryCount/Degrees.lean#L935) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComparisonTheorem.lean](ComparisonTheorem.lean#L6) at line 6
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-def MainZ : Prop := ∀ (Λ : Type) [CommRing Λ] (p k : ℕ) [Coef Λ p k] (d : ℕ) (X Xb : SmallScheme₂) (j : X ⟶ Xb) [IsOpenImmersion j]
-~~~
+- $\lbrace b : \mathsf{Ixh} \rbrace$
+
+- $( h : b \in \mathbf{N1} \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `stepsOffAdjacentPair`.
+
+The conclusion is
+
+$$
+b . \mathsf{val} \ne m \land b . \mathsf{val} \ne m + 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_and_ne_succ_of_mem_stepsOffAdjacentPair
+    {m : ℕ}
+    {b : Ixh}
+    (h : b ∈ stepsOffAdjacentPair m) :
+    b.val ≠ m ∧ b.val ≠ m + 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vanishing"]
+    m1["Degrees"]
+    m2["Statement"]
+    m3["Defs"]
+    m4["GroupCohomologyStatement"]
+    m5["HeckeRingsGaloisPoints"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[MiddleDegreeVanishing.Vanishing](Vanishing.lean) · [OrdinaryCount.Degrees](../../HeckeAlgebras/OrdinaryCount/Degrees.lean) · [VanishingBelowMiddleDegree.Statement](../../../../Functoriality/SmallRank/Statements/VanishingBelowMiddleDegree/Statement.lean) · [UnitaryGroup.Defs](../../Adeles/UnitaryGroup/Defs.lean) · [UnitaryVanishing.GroupCohomologyStatement](../../EtaleCohomology/UnitaryVanishing/GroupCohomologyStatement.lean) · [LocalGlobalCompatibility.HeckeRingsGaloisPoints](../LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean)
 
 ## Files here
 
@@ -57,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 2 | [MiddleDegreeVanishing/Vanishing](Vanishing.lean) → [OrdinaryCount/CorrespondenceCounts](../../HeckeAlgebras/OrdinaryCount/CorrespondenceCounts.lean) |
 | HomologicalAlgebra | 1 | [MiddleDegreeVanishing/ComparisonTheorem](ComparisonTheorem.lean) → [GroupCohomology/SelfInjectiveDuality](../../HomologicalAlgebra/GroupCohomology/SelfInjectiveDuality.lean) |
 | LocalGlobalCompatibility | 1 | [MiddleDegreeVanishing/Vanishing](Vanishing.lean) → [LocalGlobalCompatibility/HeckeRingsGaloisPoints](../LocalGlobalCompatibility/HeckeRingsGaloisPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

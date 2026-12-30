@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Rank
 
 [Tate/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L44) at line 44
+## Statement of `Spread.nonneg`
 
-~~~lean
-theorem exists_continuation (h k : 𝓢(mixedSpace F, ℂ)) (C : ℕ → ℝ) (A : ℕ) : ∃ D, ∀ {H : GA F → ℂ} {χ : Class F →ₜ* Circle} {τ : ℝ} {a b : Idele F},
-~~~
+In this directory, [Tate.PlaneMoments](PlaneMoments.lean#L64) gives the following theorem. Section variables and instances remain in scope.
 
-From [MellinTransform.lean](MellinTransform.lean#L147) at line 147
+The conclusion is
 
-~~~lean
-theorem integrable_pairing (l : 1 < s.re) (r : Tate.Rapid Φ) : Integrable fun y => Φ y * zeta H χ s (ofRow y) := by
-~~~
+$$
+\mathsf{Spread} \thinspace \Phi \thinspace A \thinspace M \to 0 \le M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Spread.nonneg :
+    Spread Φ A M → 0 ≤ M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralNotation"]
+    m1["PlaneMoments"]
+    m2["MellinTransform"]
+    m3["EulerProducts"]
+    m4["IdeleClassContinuation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[RankinSelberg.IntegralNotation](../IntegralNotation.lean) · [Tate.PlaneMoments](PlaneMoments.lean) · [Tate.MellinTransform](MellinTransform.lean) · [RankinSelberg.EulerProducts](../EulerProducts.lean) · [Tate.IdeleClassContinuation](IdeleClassContinuation.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PointMass | 2 | [Tate/MellinTransform](MellinTransform.lean) → [PointMass/MellinDifferences](../PointMass/MellinDifferences.lean) |
 | LocalContinuation.lean | 1 | [Tate/Main](Main.lean) → [RankinSelberg/LocalContinuation](../LocalContinuation.lean) |
 | TestVectors | 1 | [Tate/MellinTransform](MellinTransform.lean) → [TestVectors/EulerUnramifiedComputation](../TestVectors/EulerUnramifiedComputation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

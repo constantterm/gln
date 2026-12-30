@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [ClosedSurfaceGro
 
 [TorsionPointFibre/Main](Main.lean) → [AbelRelation/Main](../AbelRelation/Main.lean) → … 7 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `torsion_fibre_mod_values_atEveryPrime`
 
-~~~lean
-theorem torsion_fibre_mod_values_atEveryPrime : FibreCoordinatesModuloSpanExistAtEveryPrime p := by
-~~~
+In this directory, [TorsionPointFibre.Main](Main.lean#L16) gives the following theorem. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+Here $\mathbf{N1}$ denotes `FibreCoordinatesModuloSpanExistAtEveryPrime`.
 
-~~~lean
-def FibreCoordinatesModuloSpanExistAtEveryPrime : Prop := 2 ≤ p → ∀ (d e R : ℕ) act c up U T δ S lam, IsFreeSenModuleWithJetCondition p d e R act c up U T δ S lam →
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsion_fibre_mod_values_atEveryPrime :
+    FibreCoordinatesModuloSpanExistAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coordinates<br/>ModuloSubspace"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurves<br/>LocalTheorem.ClosedSurfaceGroups.TorsionPointFibre.Main"]
+    m2["Statement"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Complete<br/>CurvesLocalTheorem.ClosedSurfaceGroups.TorsionPointFibre.Main"]
+    m4["StableLines"]
+    m5["AbelRelation.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TorsionPointFibre.CoordinatesModuloSubspace](CoordinatesModuloSubspace.lean) · [TorsionPointFibre.Main](Main.lean) · [TorsionPointFibre.Statement](Statement.lean) · [TorsionPointFibre.Main](../../../../../AbsoluteGrothendieckConjecture/CompleteCurvesLocalTheorem/ClosedSurfaceGroups/TorsionPointFibre/Main.lean) · [TorsionPointFibre.StableLines](StableLines.lean) · [AbelRelation.Main](../AbelRelation/Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HomologyCharacter | 2 | [TorsionPointFibre/Main](Main.lean) → [AbelRelation/Relation](../../../HomologyCharacter/ClosedSurfaceGroups/AbelRelation/Relation.lean) |
 | FlatConnection | 1 | [TorsionPointFibre/StableLines](StableLines.lean) → [FlatConnection/Main](../FlatConnection/Main.lean) |
 | UniversalNorms | 1 | [TorsionPointFibre/StableLines](StableLines.lean) → [UniversalNorms/WeightZeroValues](../UniversalNorms/WeightZeroValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [LevelOfFunction](LevelOfFunction.lean), importe
 
 [Filtration/LevelOfFunction](LevelOfFunction.lean) → [Cocycles/Count](../Cocycles/Count.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LevelOfFunction.lean](LevelOfFunction.lean#L24) at line 24
+## Statement of `filtration_pr_inv₂`
 
-~~~lean
-theorem levelOfFunction_FY_of_MZ : ScaledMeasureLemma → FilteredGroupLemma1 := by
-~~~
+In this directory, [Filtration.Antisymmetry](Antisymmetry.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L43) at line 43
+- $( j \thinspace k \thinspace \varphi )$
 
-~~~lean
-theorem TH_of : FreeActionEquivariantMap := by
-~~~
+- $( f )$
+
+- $( \mathsf{hf} : f \in \Lambda . H \thinspace j )$
+
+The conclusion is
+
+$$
+\Lambda . \mathsf{pr} \thinspace j \thinspace f^{-1} \thinspace k \thinspace \varphi = - \Lambda . \mathsf{pr} \thinspace j \thinspace f \thinspace k \thinspace \varphi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem filtration_pr_inv₂
+    (j k φ)
+    (f)
+    (hf : f ∈ Λ.H j) :
+    Λ.pr j f⁻¹ k φ = - Λ.pr j f k φ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseGenerators"]
+    m1["Antisymmetry"]
+    m2["LinearFormOnWords"]
+    m3["UniquenessReduction"]
+    m4["ShuffleSums"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SurfaceGroups.DenseGenerators](../SurfaceGroups/DenseGenerators.lean) · [Filtration.Antisymmetry](Antisymmetry.lean) · [Filtration.LinearFormOnWords](LinearFormOnWords.lean) · [Assembly.UniquenessReduction](../Assembly/UniquenessReduction.lean) · [CuspAutomorphisms.ShuffleSums](../CuspAutomorphisms/ShuffleSums.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspConjugacy | 2 | [Filtration/LevelOfFunction](LevelOfFunction.lean) → [CuspConjugacy/Part01](../CuspConjugacy/Part01.lean) |
 | Obstruction | 2 | [Filtration/Part03](Part03.lean) → [Obstruction/LocalCharacter](../Obstruction/LocalCharacter.lean) |
 | Cocycles | 1 | [Filtration/LevelOfFunction](LevelOfFunction.lean) → [Cocycles/Count](../Cocycles/Count.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

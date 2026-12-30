@@ -16,17 +16,55 @@ One exit from this directory is [ClassFromTower](ClassFromTower.lean), imported 
 
 [TowerClasses/ClassFromTower](ClassFromTower.lean) → [ClosedSurfaceGroups/TowerExistence](../../TowerExistence.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ClassFromTower.lean](ClassFromTower.lean#L90) at line 90
+## Statement of `exists_mem_ab_eq₃`
 
-~~~lean
-theorem visibleClassFromTower_holds₇ (hI : In p) : TowerAuxiliary.VisibleClassFromTower p := by
-~~~
+In this directory, [TowerClasses.FormRelations](FormRelations.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassesAtPoint.lean](ClassesAtPoint.lean#L198) at line 198
+- $\lbrace X : \mathsf{Ctx} \thinspace p \rbrace$
 
-~~~lean
-theorem cl_B0 (hI : In p) (hD : WeightZeroOneDecomposition p) : AncestorLimitsBaseLevel p := by
-~~~
+- $( M : \mathsf{L0} . \mathsf{Mod} \thinspace X )$
+
+- $( a : M . B )$
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_ab_eq₃
+    {X : Ctx p}
+    (M : L0.Mod X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tower"]
+    m1["FormRelations"]
+    m2["Notation"]
+    m3["WeightBases"]
+    m4["Main"]
+    m5["DetectingSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Tower](../Statements/Tower.lean) · [TowerClasses.FormRelations](FormRelations.lean) · [Statements.Notation](../Statements/Notation.lean) · [ClosedSurfaceGroups.WeightBases](../../WeightBases.lean) · [Tower.Main](../Tower/Main.lean) · [Steps.DetectingSubgroup](../Steps/DetectingSubgroup.lean)
 
 ## Files here
 
@@ -64,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LimitForm | 2 | [TowerClasses/ClassesAtPoint](ClassesAtPoint.lean) → [LimitForm/ConjugatePoints](../LimitForm/ConjugatePoints.lean) |
 | Stabilisers | 1 | [TowerClasses/EtaLowerBound](EtaLowerBound.lean) → [Stabilisers/ProcyclicStabiliser](../Stabilisers/ProcyclicStabiliser.lean) |
 | Steps | 1 | [TowerClasses/FormRelations](FormRelations.lean) → [Steps/DetectingSubgroup](../Steps/DetectingSubgroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

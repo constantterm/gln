@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [BlockStep/Discre
 
 [ResidueClosure/Main](Main.lean) → [DiscreteValuationExtension/AlgebraicallyClosedResidue](../AlgebraicallyClosedResidue.lean) → … 18 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L82) at line 82
+## Statement of `exists_maximal`
 
-~~~lean
-theorem exists_algClosed_aux (V : Type) [CommRing V] [IsDomain V] [IsDiscreteValuationRing V] :
-~~~
+In this directory, [ResidueClosure.Main](Main.lean#L17) gives the following lemma. Section variables and instances remain in scope.
 
-From [IntermediateField.lean](IntermediateField.lean#L131) at line 131
+Here $\mathbf{N1}$ denotes `IntermediateField`.
 
-~~~lean
-theorem sameValues_adjoin (hF : SameValues O F) (p : (tr O F)[X])
-~~~
+The conclusion is
+
+$$
+\exists F : \mathbf{N1} \thinspace K \thinspace \Omega , \mathsf{SameValues} \thinspace O \thinspace F \land \forall F^{\prime} : \mathbf{N1} \thinspace K \thinspace \Omega , \mathsf{SameValues} \thinspace O \thinspace F^{\prime} \to F \le F^{\prime} \to F^{\prime} \le F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exists_maximal :
+    ∃ F : IntermediateField K Ω, SameValues O F ∧ ∀ F' : IntermediateField K Ω, SameValues O F' → F ≤ F' → F' ≤ F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateField"]
+    m1["Main"]
+    m2["Algebraically<br/>ClosedResidue"]
+    m3["ResidueExtension"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ResidueClosure.IntermediateField](IntermediateField.lean) · [ResidueClosure.Main](Main.lean) · [DiscreteValuationExtension.AlgebraicallyClosedResidue](../AlgebraicallyClosedResidue.lean) · [DiscreteValuationExtension.ResidueExtension](../ResidueExtension.lean)
 
 ## Files here
 
@@ -44,5 +71,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicallyClosedResidue.lean | 1 | [ResidueClosure/Main](Main.lean) → [DiscreteValuationExtension/AlgebraicallyClosedResidue](../AlgebraicallyClosedResidue.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

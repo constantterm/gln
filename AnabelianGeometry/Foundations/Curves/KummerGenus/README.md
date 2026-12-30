@@ -16,17 +16,54 @@ One exit from this directory is [StepGenus](StepGenus.lean), imported by [Curves
 
 [KummerGenus/StepGenus](StepGenus.lean) → [AbelianHurwitz/Statements](../AbelianHurwitz/Statements.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StepGenus.lean](StepGenus.lean#L13) at line 13
+## Statement of `valuation_lt_one_iff_mem_and_eq_zero_or_inv_notMem`
 
-~~~lean
-theorem isGenus_unramified_kummer_step {k F E : Type} [Field k] [Field F] [Algebra k F] [Field E] [Algebra F E]
-~~~
+In this directory, [KummerGenus.ValuationAutomorphism](ValuationAutomorphism.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L15) at line 15
+- $\lbrace T : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem unramifiedLayerHurwitz_holds : UnramifiedLayerHurwitz := unramifiedLayerHurwitz_of_picTorsion_of_kummer_roots exists_kummer_basis_picTorsion kummerRootsGenerateUnramifiedLayer_holds
-~~~
+- $[ \mathsf{Field} \thinspace T ]$
+
+- $( W : \mathbf{N1} \thinspace T )$
+
+- $( b : T )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace b \lt 1 \leftrightarrow b \in W \land ( b = 0 \lor b^{-1} \notin W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_lt_one_iff_mem_and_eq_zero_or_inv_notMem
+    {T : Type}
+    [Field T]
+    (W : ValuationSubring T)
+    (b : T) :
+    W.valuation b < 1 ↔ b ∈ W ∧ (b = 0 ∨ b⁻¹ ∉ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationAutomorphism"]
+    m1["RootsFixedLemmas"]
+    m2["RootsFixed"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[KummerGenus.ValuationAutomorphism](ValuationAutomorphism.lean) · [KummerGenus.RootsFixedLemmas](RootsFixedLemmas.lean) · [KummerGenus.RootsFixed](RootsFixed.lean)
 
 ## Files here
 
@@ -81,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianHurwitz | 2 | [KummerGenus/StepGenus](StepGenus.lean) → [AbelianHurwitz/Statements](../AbelianHurwitz/Statements.lean) |
 | UnramifiedKummerCovers | 2 | [KummerGenus/PicardTorsionBasis](PicardTorsionBasis.lean) → [UnramifiedKummerCovers/Count](../UnramifiedKummerCovers/Count.lean) |
 | Assembly | 1 | [KummerGenus/Main](Main.lean) → [GoodReductionRankOne/Part04](../../Assembly/GoodReductionRankOne/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

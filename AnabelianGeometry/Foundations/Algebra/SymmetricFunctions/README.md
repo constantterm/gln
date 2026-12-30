@@ -16,17 +16,53 @@ One exit from this directory is [Algebraicity](Algebraicity.lean), imported by [
 
 [SymmetricFunctions/Algebraicity](Algebraicity.lean) → [Purity/Part04](../../GaloisRepresentations/Purity/Part04.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebraicity.lean](Algebraicity.lean#L5) at line 5
+## Statement of `dom`
 
-~~~lean
-theorem algebraicity_holds : AlgebraicOfNormOneEmbeddings := by
-~~~
+In this directory, [SymmetricFunctions.CauchyIdentity](CauchyIdentity.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SchurExistence.lean](SchurExistence.lean#L44) at line 44
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem schurFunctionExistsUnique_holds : SchurFunctionExistsUnique := by
-~~~
+- $\lbrace a : \mathsf{Fin} \thinspace k \to \mathbb{Z} \rbrace$
+
+- $( h : 0 \le a )$
+
+The conclusion is
+
+$$
+\mathsf{Dom} \thinspace ( \mathsf{Fin} . \mathsf{append} \thinspace a \thinspace ( 0 : \mathsf{Fin} \thinspace m \to \mathbb{Z} ) ) \leftrightarrow \mathsf{Dom} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dom
+    {m : ℕ}
+    {a : Fin k → ℤ}
+    (h : 0 ≤ a) :
+    Dom (Fin.append a (0 : Fin m → ℤ)) ↔ Dom a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CauchyDeterminant"]
+    m1["CauchyIdentity"]
+    m2["Part04"]
+    m3["Part05"]
+    m4["CauchyIdentityLemmas"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SymmetricFunctions.CauchyDeterminant](CauchyDeterminant.lean) · [SymmetricFunctions.CauchyIdentity](CauchyIdentity.lean) · [UnramifiedCorrespondence.Part04](../../Assembly/UnramifiedCorrespondence/Part04.lean) · [CuspFormsGLn.Part05](../../Assembly/CuspFormsGLn/Part05.lean) · [ConverseTheorem.CauchyIdentityLemmas](../../AutomorphicForms/ConverseTheorem/CauchyIdentityLemmas.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 2 | [SymmetricFunctions/Algebraicity](Algebraicity.lean) → [Purity/Part04](../../GaloisRepresentations/Purity/Part04.lean) |
 | Combinatorics | 1 | [SymmetricFunctions/Part02](Part02.lean) → [SubmoduleMobius/IntervalSum](../../Combinatorics/SubmoduleMobius/IntervalSum.lean) |
 | LFunctions | 1 | [SymmetricFunctions/Slope](Slope.lean) → [Dwork/SlopeTheorem](../../LFunctions/Dwork/SlopeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

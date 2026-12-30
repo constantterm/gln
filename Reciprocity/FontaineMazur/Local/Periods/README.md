@@ -16,17 +16,44 @@ One exit from this directory is [PeriodRing](PeriodRing.lean), imported by [Para
 
 [Periods/PeriodRing](PeriodRing.lean) → [AtEll/Decomposition](../Parameters/AtEll/Decomposition.lean) → [SenTheory/Main](../../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeriodRing.lean](PeriodRing.lean#L261) at line 261
+## Statement of `mem_periodSpace`
 
-~~~lean
-@[simp] theorem cyclo_restrict [IsAlgClosed Ω] (g : GalK ℚ_[ℓ]) : cyclo ℓ (restrict e g) = cyclo ℓ g := by
-~~~
+In this directory, [Periods.Finite](Finite.lean#L50) gives the following theorem. Section variables and instances remain in scope.
 
-From [TateCurve/Basis.lean](TateCurve/Basis.lean#L184) at line 184
+The conclusion is
 
-~~~lean
-theorem exists_descent (card' : ∀ n, Nat.card {x : N // ℓ ^ n • x = 0} = (ℓ ^ n) ^ 2) {f : N →+ M}
-~~~
+$$
+\Psi \in \mathsf{periodSpace} \thinspace \rho \thinspace w \leftrightarrow \mathsf{IsPeriod} \thinspace \rho \thinspace w \thinspace \Psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_periodSpace :
+    Ψ ∈ periodSpace ρ w ↔ IsPeriod ρ w Ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Bezout"]
+    m1["Finite"]
+    m2["Invariants"]
+    m3["LatticeNoPoles"]
+    m4["Local"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Periods.Bezout](Bezout.lean) · [Periods.Finite](Finite.lean) · [Periods.Invariants](Invariants.lean) · [Periods.LatticeNoPoles](LatticeNoPoles.lean) · [HodgeTate.Local](../../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean)
 
 ## Subdirectories
 
@@ -83,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PadicHodgeTheory | 4 | [Periods/PeriodRing](PeriodRing.lean) → [Global/DeRhamOfAdmissible](../../../../PadicHodgeTheory/DeRham/Global/DeRhamOfAdmissible.lean) |
 | Automorphy | 2 | [Periods/Finite](Finite.lean) → [HodgeTate/Local](../../Automorphy/HasseWeil/SerreGammaFactor/HodgeTate/Local.lean) |
 | Conclusions | 2 | [TateCurve/Basis](TateCurve/Basis.lean) → [Conclusions/EllipticCurves](../../Conclusions/EllipticCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

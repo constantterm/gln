@@ -16,17 +16,45 @@ One exit from this directory is [GeneratorValues](GeneratorValues.lean), importe
 
 [LocalPresentation/GeneratorValues](GeneratorValues.lean) → [EquationCountObstructions/LocalDataLift](../EquationCountObstructions/LocalDataLift.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GeneratorValues.lean](GeneratorValues.lean#L161) at line 161
+## Statement of `across_singleton`
 
-~~~lean
-theorem char_eq (hp : (p : B) ∈ maximalIdeal B) (sep : IsHausdorff (maximalIdeal B) B) (L : LocBasis v)
-~~~
+In this directory, [LocalPresentation.Basic](Basic.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ErasingSubstitution.lean](ErasingSubstitution.lean#L46) at line 46
+- $\lbrace j \thinspace i \thinspace k : \mathbb{N} \rbrace$
 
-~~~lean
-theorem eraseLoc_map_hom (Z : WildPrime F → Set ℕ) : (uL O F n).map ((eraseLoc O n Z).hom O) = eraseLoc O n Z :=
-~~~
+The conclusion is
+
+$$
+\mathsf{Across} \thinspace \lbrace j \rbrace \thinspace i \thinspace k \leftrightarrow ( i \le j \leftrightarrow j \lt k )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem across_singleton
+    {j i k : ℕ} :
+    Across {j} i k ↔ (i ≤ j ↔ j < k)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Representability"]
+    m1["Basic"]
+    m2["ErasingSubstitution"]
+    m3["AllowedMatrices"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RankInduction.Representability](../../../AllFields/EveryField/RankInduction/Representability.lean) · [LocalPresentation.Basic](Basic.lean) · [LocalPresentation.ErasingSubstitution](ErasingSubstitution.lean) · [EquationCountObstructions.AllowedMatrices](../EquationCountObstructions/AllowedMatrices.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalErasing | 5 | [LocalPresentation/ErasingSubstitution](ErasingSubstitution.lean) → [LocalErasing/ExistenceStatement](../LocalErasing/ExistenceStatement.lean) |
 | EquationCountObstructions | 2 | [LocalPresentation/GeneratorValues](GeneratorValues.lean) → [EquationCountObstructions/LocalDataLift](../EquationCountObstructions/LocalDataLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

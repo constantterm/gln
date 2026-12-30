@@ -16,17 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [PatchedComplexes
 
 [CoefficientExtension/Main](Main.lean) → [RegularPoints/Link](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Link.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `triple_pKer`
 
-~~~lean
-theorem far_link {p : ℕ} [Fact p.Prime] {D : Setting p} {A : D.Cls} {S : D.K.Lev} {𝔭 : Ideal S.Λ} (lev : D.IsLevel A.set S) (hS : S.Large)
-~~~
+In this directory, [CoefficientExtension.Main](Main.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dual.lean](Dual.lean#L42) at line 42
+- $( t : \mathsf{Triple} \thinspace S \thinspace A \thinspace ( \mathsf{chi} \thinspace x ) \thinspace b \thinspace c \thinspace e )$
 
-~~~lean
-theorem isCont_coord [TopologicalSpace T] [CommRing A] [Algebra A R] [Algebra A Ω] (h : IsDual L)
-~~~
+- $\lbrace z : F . G \rbrace$
+
+- $( \mathsf{hz} : \uparrow z \in \mathbf{N1} . \mathsf{pKer} \thinspace S )$
+
+Here $\mathbf{N1}$ denotes `EisensteinLadder`.
+
+The conclusion is
+
+$$
+b \thinspace z = 0 \land c \thinspace z = 0 \land e \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem triple_pKer
+    (t : Triple S A (chi x) b c e)
+    {z : F.G}
+    (hz : ↑z ∈ EisensteinLadder.pKer S) :
+    b z = 0 ∧ c z = 0 ∧ e z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coefficients"]
+    m1["Main"]
+    m2["Dual"]
+    m3["Extension"]
+    m4["Link"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CoefficientExtension.Coefficients](Coefficients.lean) · [CoefficientExtension.Main](Main.lean) · [CoefficientExtension.Dual](Dual.lean) · [CoefficientExtension.Extension](Extension.lean) · [RegularPoints.Link](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Link.lean)
 
 ## Files here
 
@@ -54,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CoefficientExtension/Main](Main.lean) → [RegularPoints/Link](../../../AllFields/EveryField/PatchedComplexes/RegularPoints/Link.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

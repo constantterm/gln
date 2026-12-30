@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [JetExtension/Main](Main.lean) → [AllJets/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L45) at line 45
+## Statement of `vanishing_succ_le`
 
-~~~lean
-theorem jetExtensionToWholeModule_holds : JetExtensionToWholeModule p := by
-~~~
+In this directory, [JetExtension.UniformVector](UniformVector.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformVector.lean](UniformVector.lean#L45) at line 45
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem exists_uniform_vector_nilpotentPart {G : Type} [Group G] {c : Fin R → G}
-~~~
+Here $\mathbf{N1}$ denotes `as_Z`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace S \thinspace \zeta \thinspace ( k + 1 ) \le \mathbf{N1} \thinspace S \thinspace \zeta \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vanishing_succ_le
+    (k : ℕ) :
+    as_Z S ζ (k + 1) ≤ as_Z S ζ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxDerivatives"]
+    m1["UniformVector"]
+    m2["SeriesLinearity"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetExtension.FoxDerivatives](FoxDerivatives.lean) · [JetExtension.UniformVector](UniformVector.lean) · [JetExtension.SeriesLinearity](SeriesLinearity.lean) · [JetExtension.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 1 | [JetExtension/Main](Main.lean) → [JetExtension/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/AllJets/JetExtension/Main.lean) |
 | Main.lean | 1 | [JetExtension/Main](Main.lean) → [AllJets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Values](Values.lean), imported by [EveryField/R
 
 [HeckeRelations/Values](Values.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Values.lean](Values.lean#L287) at line 287
+## Statement of `mat_mul`
 
-~~~lean
-theorem btri_le_cond_all (𝔠 : Cond D.K) : blockTriangularIdeal O D n b S ≤ 𝔠.all O n S := by
-~~~
+In this directory, [HeckeRelations.Values](Values.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSum.lean](PowerSum.lean#L193) at line 193
+- $( \mathsf{hP} : \mathsf{IsSol} \thinspace S \thinspace P )$
 
-~~~lean
-theorem sum_coeff_charpoly (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (q : R[X]) :
-~~~
+- $( g \thinspace h : F . G )$
+
+The conclusion is
+
+$$
+P . \mathsf{mat} \thinspace ( g \cdot h ) = P . \mathsf{mat} \thinspace g \cdot P . \mathsf{mat} \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mat_mul
+    (hP : IsSol S P)
+    (g h : F.G) :
+    P.mat (g * h) = P.mat g * P.mat h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowerSum"]
+    m1["Values"]
+    m2["ProPGroup"]
+    m3["Pseudocharacters"]
+    m4["GaloisDerivations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HeckeRelations.PowerSum](PowerSum.lean) · [HeckeRelations.Values](Values.lean) · [Ladder.ProPGroup](../../../AllFields/EisensteinDivisor/Ladder/ProPGroup.lean) · [RankInduction.Pseudocharacters](../../../AllFields/EveryField/RankInduction/Pseudocharacters.lean) · [RankInduction.GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean)
 
 ## Files here
 
@@ -52,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [HeckeRelations/Values](Values.lean) → [RankInduction/GaloisDerivations](../../../AllFields/EveryField/RankInduction/GaloisDerivations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

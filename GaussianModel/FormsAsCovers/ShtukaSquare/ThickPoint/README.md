@@ -16,17 +16,45 @@ One exit from this directory is [Embedding/GeneratedSquare](Embedding/GeneratedS
 
 [Embedding/GeneratedSquare](Embedding/GeneratedSquare.lean) → [ModuleRanks/SideConditions](../ModuleRanks/SideConditions.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embedding/GeneratedSquare.lean](Embedding/GeneratedSquare.lean#L23) at line 23
+## Statement of `mem_pow_iff`
 
-~~~lean
-theorem exists_isGenerated (le : 𝔾 ≤ special n) : ∃ Q : HodgeSquare M, Q.IsGenerated := by
-~~~
+In this subtree, [ReductionRules.Excesses](ReductionRules/Excesses.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $\lbrace x : \iota \to E \rbrace$
 
-~~~lean
-theorem isThick_mono {S : Diagonal.Square L n} {β' : Set (Diagonal.Label n)} (l : β ⊆ β') : S.IsThick β → S.IsThick β'
-~~~
+The conclusion is
+
+$$
+x \in B . \mathsf{pow} \thinspace \iota \leftrightarrow \forall i , \mathsf{ran} \thinspace ( x \thinspace i ) \le B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_pow_iff
+    {x : ι → E} :
+    x ∈ B.pow ι ↔ ∀ i, ran (x i) ≤ B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateVanishing"]
+    m1["Excesses"]
+    m2["PrimitiveRows"]
+    m3["TensorPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ReductionRules.ApproximateVanishing](ReductionRules/ApproximateVanishing.lean) · [ReductionRules.Excesses](ReductionRules/Excesses.lean) · [ReductionRules.PrimitiveRows](ReductionRules/PrimitiveRows.lean) · [ReductionRules.TensorPowers](ReductionRules/TensorPowers.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 7 | [Embedding/Main](Embedding/Main.lean) → [Layers/TorusFrames](../../MainTheorem/Diagonal/Layers/TorusFrames.lean) |
 | ModuleRanks | 1 | [Embedding/GeneratedSquare](Embedding/GeneratedSquare.lean) → [ModuleRanks/SideConditions](../ModuleRanks/SideConditions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

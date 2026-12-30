@@ -16,17 +16,52 @@ One exit from this directory is [TotalSpace](TotalSpace.lean), imported by [Main
 
 [ExactTests/TotalSpace](TotalSpace.lean) → [MainTheorem/Defs](../MainTheorem/Defs.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TotalSpace.lean](TotalSpace.lean#L171) at line 171
+## Statement of `isTest_raise`
 
-~~~lean
-theorem exists_graph (family : Infinity.True.IsFamily (T.moved k)) {A : TubeFamily N (T.moved k) ε} {V} (band : A.IsBand o ψ V) (cont : Continuous ψ) (mem : ψ ∈ Set.Icc 0 1)
-~~~
+In this directory, [ExactTests.Existence](Existence.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StripCover.lean](StripCover.lean#L125) at line 125
+- $\lbrace l : T . C \le C \rbrace$
 
-~~~lean
-theorem TubeFamily.IsBand.exists_strip (h : IsFamily pr) (β : ℂ) {w : ℝ} (pos : 0 < w) {l : ℕ} (deep : 1 ≤ l) :
-~~~
+- $\lbrace S \thinspace c \thinspace \chi \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{raise} \thinspace T \thinspace l ) . \mathsf{IsTest} \thinspace S \thinspace c \thinspace \chi \leftrightarrow T . \mathsf{IsTest} \thinspace S \thinspace c \thinspace \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isTest_raise
+    {l : T.C ≤ C}
+    {S c χ} :
+    (raise T l).IsTest S c χ ↔ T.IsTest S c χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Existence"]
+    m2["ThickComplexes"]
+    m3["ThickAlongDivisor"]
+    m4["StripCover"]
+    m5["FiniteNorm"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ExactTests.Main](Main.lean) · [ExactTests.Existence](Existence.lean) · [ExactTests.ThickComplexes](ThickComplexes.lean) · [Model.ThickAlongDivisor](../Model/ThickAlongDivisor.lean) · [ExactTests.StripCover](StripCover.lean) · [FarTests.FiniteNorm](../Fibres/FarTests/FiniteNorm.lean)
 
 ## Subdirectories
 
@@ -104,5 +139,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Boundary | 3 | [ExactTests/BaseMajorant](BaseMajorant.lean) → [Boundary/UnitBands](../Boundary/UnitBands.lean) |
 | NearSheaf | 3 | [ExactTests/Basic](Basic.lean) → [Nodes/GlobalTestSum](../NearSheaf/Nodes/GlobalTestSum.lean) |
 | PiecesTheorem | 2 | [ExactTests/BaseMajorant](BaseMajorant.lean) → [Divisors/DeterminantDivisors](../PiecesTheorem/Comparison/Divisors/DeterminantDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

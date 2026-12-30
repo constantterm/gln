@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [AutomorphismRestriction/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `exists_finset_closure_eq_top`
 
-~~~lean
-theorem towerPairFourthStep_of : TowerPairFourthStep := by
-~~~
+In this directory, [AutomorphismRestriction.AgreementOnGenerators](AgreementOnGenerators.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AgreementOnGenerators.lean](AgreementOnGenerators.lean#L70) at line 70
+- $( Z : \mathbf{N1} \thinspace k \thinspace T )$
 
-~~~lean
-theorem ringHom_eq_of_eq_on_generators (Z : IntermediateField k T) (S : Set Z)
-~~~
+- $( h : ( \top : \mathbf{N1} \thinspace k \thinspace Z ) . \mathsf{FG} )$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+\exists S : \mathsf{Finset} \thinspace Z , \mathsf{Subfield} . \mathsf{closure} \thinspace ( \mathsf{Set} . \mathsf{range} \thinspace ( \mathsf{algebraMap} \thinspace k \thinspace Z ) \cup ( S : \mathsf{Set} \thinspace Z ) ) = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finset_closure_eq_top
+    (Z : IntermediateField k T)
+    (h : (⊤ : IntermediateField k Z).FG) :
+    ∃ S : Finset Z, Subfield.closure (Set.range (algebraMap k Z) ∪ (S : Set Z)) = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["AgreementOnGenerators"]
+    m2["Main"]
+    m3["Part07"]
+    m4["DivisorOfProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [AutomorphismRestriction.AgreementOnGenerators](AgreementOnGenerators.lean) · [AutomorphismRestriction.Main](Main.lean) · [Implications.Part07](../../Assembly/Implications/Part07.lean) · [DivisorClasses.DivisorOfProduct](../../FinitenessOfRationalPoints/DivisorClasses/DivisorOfProduct.lean)
 
 ## Files here
 
@@ -53,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [AutomorphismRestriction/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Minors/Diagonal/
 
 [Norms/Main](Main.lean) → [Diagonal/GraphClass](../GraphClass.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L189) at line 189
+## Statement of `len_sub_eq`
 
-~~~lean
-theorem finite_euler (u) : {t | euler ∉ Corner.nulls ![t, u]}.Finite := by
-~~~
+In this directory, [Norms.Basic](Basic.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L177) at line 177
+- $( h : \mathsf{len} \thinspace z \thinspace \eta \lt \mathsf{len} \thinspace z \thinspace \xi )$
 
-~~~lean
-theorem trop_len_vec (i j : ι) : Trop fun z => Real.logb ℓ (len (z j) (z i).vec) :=
-~~~
+The conclusion is
+
+$$
+\mathsf{len} \thinspace z \thinspace ( \xi - \eta ) = \mathsf{len} \thinspace z \thinspace \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_sub_eq
+    (h : len z η < len z ξ) :
+    len z (ξ - η) = len z ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LogarithmicGap"]
+    m1["Basic"]
+    m2["TropicalFunctions"]
+    m3["Main"]
+    m4["ProjectiveBundle"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[IntersectionForm.LogarithmicGap](../../../../LineBundles/IntersectionForm/LogarithmicGap.lean) · [Norms.Basic](Basic.lean) · [Diagonal.TropicalFunctions](../TropicalFunctions.lean) · [Norms.Main](Main.lean) · [Diagonal.ProjectiveBundle](../ProjectiveBundle.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GraphClass.lean | 1 | [Norms/Main](Main.lean) → [Diagonal/GraphClass](../GraphClass.lean) |
 | InvariantChoice | 1 | [Norms/Main](Main.lean) → [InvariantChoice/Main](../InvariantChoice/Main.lean) |
 | ProjectiveBundle.lean | 1 | [Norms/Basic](Basic.lean) → [Diagonal/ProjectiveBundle](../ProjectiveBundle.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [JetRelations](JetRelations.lean), imported by [
 
 [TorsionPointNormalForm/JetRelations](JetRelations.lean) → [HodgeTateJets/GenericStepLemmas](../../SenDataFromTilt/HodgeTateJets/GenericStepLemmas.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [JetRelations.lean](JetRelations.lean#L92) at line 92
+## Statement of `normalFormRecCoeff_zero`
 
-~~~lean
-theorem rel_of_lim (hlim : diffQuotLimitAtPoint) : torsionPointRelations := by
-~~~
+In this directory, [TorsionPointNormalForm.NormalForm](NormalForm.lean#L144) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L45) at line 45
+- $( A : \mathbb{N} \to \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace ( \mathsf{Fin} \thinspace R ) \thinspace K )$
 
-~~~lean
-theorem torsion_normal_form_exists : torsionNormalFormExists := torsion_normal_form_of_norm_convergence AbsoluteGrothendieck.SenOperatorRankOne.DifferenceQuotients.diffQuotNormConvergence_holds
-~~~
+Here $\mathbf{N1}$ denotes `normalFormRecCoeff`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace A \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem normalFormRecCoeff_zero
+    (A : ℕ → Matrix (Fin R) (Fin R) K) :
+    normalFormRecCoeff A 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NormalForm"]
+    m1["TorsionPoint<br/>NormalForm.Main"]
+    m2["TaylorCoefficients"]
+    m3["HodgeTateJets.Main"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[TorsionPointNormalForm.NormalForm](NormalForm.lean) · [TorsionPointNormalForm.Main](Main.lean) · [TorsionPointNormalForm.TaylorCoefficients](TaylorCoefficients.lean) · [HodgeTateJets.Main](../../SenDataFromTilt/HodgeTateJets/Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaModules | 2 | [TorsionPointNormalForm/Statement](Statement.lean) → [GammaModules/PointLimits](../GammaModules/PointLimits.lean) |
 | AllJets | 1 | [TorsionPointNormalForm/JetRelations](JetRelations.lean) → [Generators/CommutatorGeneration](../../AllJets/Generators/CommutatorGeneration.lean) |
 | SingleWeightOne | 1 | [TorsionPointNormalForm/TaylorCoefficients](TaylorCoefficients.lean) → [Jets/RadiiAndCharacters](../../SingleWeightOne/Jets/RadiiAndCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

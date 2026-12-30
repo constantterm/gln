@@ -16,17 +16,48 @@ One exit from this directory is [ConjugationInvariance](ConjugationInvariance.le
 
 [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugationInvariance.lean](ConjugationInvariance.lean#L46) at line 46
+## Statement of `surfaceTraceIdentity_holds_atEveryPrime`
 
-~~~lean
-theorem inv_main_atEveryPrime (hTH : SurfaceSenOperatorExistsAtEveryPrime p) : SurfaceMomentInvarianceAtEveryPrime p := by
-~~~
+In a related module on the import path, [SenOperatorSurfaceGroup.ConditionalTheorem](../ConditionalTheorem.lean#L26) gives the following theorem. Section variables and instances remain in scope.
 
-From [Distribution.lean](Distribution.lean#L148) at line 148
+Here $\mathbf{N1}$ denotes `SurfaceTraceIdentityAtEveryPrime`.
 
-~~~lean
-theorem momentDistributionExists_of_senOperator_atEveryPrime (hTH : SurfaceSenOperatorExistsAtEveryPrime p) : SurfaceMomentDistributionExistsAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surfaceTraceIdentity_holds_atEveryPrime :
+    SurfaceTraceIdentityAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.Moments.ConjugationInvariance"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.ConditionalTheorem"]
+    m2["Distribution"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.Sen<br/>OperatorSurfaceGroup.Moments.ConjugationInvariance"]
+    m4["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>SenOperatorSurfaceGroup.ConditionalTheorem"]
+    m5["Assembly"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m5 --> m1
+```
+
+[Moments.ConjugationInvariance](ConjugationInvariance.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../ConditionalTheorem.lean) · [Moments.Distribution](Distribution.lean) · [Moments.ConjugationInvariance](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/Moments/ConjugationInvariance.lean) · [SenOperatorSurfaceGroup.ConditionalTheorem](../../../../AbsoluteGrothendieckConjecture/SenOperatorSurfaceGroup/ConditionalTheorem.lean) · [SenOperatorSurfaceGroup.Assembly](../Assembly.lean)
 
 ## Files here
 
@@ -53,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ConditionalTheorem.lean | 1 | [Moments/ConjugationInvariance](ConjugationInvariance.lean) → [SenOperatorSurfaceGroup/ConditionalTheorem](../ConditionalTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [ProfiniteLimits](ProfiniteLimits.lean), importe
 
 [MarkedLine/ProfiniteLimits](ProfiniteLimits.lean) → [Lemmas/Part24](../LemmasTwo/Part26/Part11/Lemmas/Part24.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ProfiniteLimits.lean](ProfiniteLimits.lean#L23) at line 23
+## Statement of `ev_zero`
 
-~~~lean
-theorem exists_continuous_lift_of_compatible_quotients {T : Type} [TopologicalSpace T] (f : ∀ N : OpenNormalSubgroup G, T → G ⧸ N.toSubgroup) (hf : ∀ N, IsLocallyConstant (f N))
-~~~
+In this directory, [MarkedLine.Evaluation](Evaluation.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TameInertia.lean](TameInertia.lean#L42) at line 42
+- $( b : \mathsf{Fin} \thinspace n \to B )$
 
-~~~lean
-theorem kummerCharactersInertiaOnLine_of_padicPowers : PW → CompatibleRootsOfUnityExist₃ → KummerCharactersInertiaOnLine := by
-~~~
+- $( N : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\forall f \in J \thinspace p \thinspace n \thinspace N , \mathsf{evE} \thinspace b \thinspace N \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ev_zero
+    (b : Fin n → B)
+    (N : ℕ) :
+    ∀ f ∈ J p n N, evE b N f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Evaluation"]
+    m2["Combined"]
+    m3["CyclotomicActionOnCusps"]
+    m4["ProfiniteLimits"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MarkedLine.Statements](Statements.lean) · [MarkedLine.Evaluation](Evaluation.lean) · [MarkedLine.Combined](Combined.lean) · [PuncturedLine.CyclotomicActionOnCusps](../CuspidalExtensions/PuncturedLine/CyclotomicActionOnCusps.lean) · [MarkedLine.ProfiniteLimits](ProfiniteLimits.lean)
 
 ## Files here
 
@@ -116,5 +149,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteGenusZero | 7 | [MarkedLine/OuterActionHomomorphism](OuterActionHomomorphism.lean) → [Induction/Main](../AbsoluteGenusZero/Induction/Main.lean) |
 | CuspidalExtensions | 6 | [MarkedLine/Combined](Combined.lean) → [PuncturedLine/CyclotomicActionOnCusps](../CuspidalExtensions/PuncturedLine/CyclotomicActionOnCusps.lean) |
 | Curves | 5 | [MarkedLine/IntegerRing](IntegerRing.lean) → [Section02/Part13](../Curves/LemmasTwenty/Section02/Part13.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

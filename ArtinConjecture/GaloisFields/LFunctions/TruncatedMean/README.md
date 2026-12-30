@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [TruncatedMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `one_mem_lengthFiltration_one`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Pt.xMeanCut_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pt.XMeanCut := by
-~~~
+In this directory, [TruncatedMean.LengthFiltration](LengthFiltration.lean#L54) gives the following theorem. Section variables and instances remain in scope.
 
-From [IntegralIdentity.lean](IntegralIdentity.lean#L22) at line 22
+The conclusion is
 
-~~~lean
-theorem core {m m' : ℕ} (π : Fin m → B.Form) (π' : Fin m' → B.Form) {θ Kd : ℝ} (hC : Cv W π θ Kd)
-~~~
+$$
+( 1 : W . K \to \mathbb{C} ) \in W . \mathsf{LenK} \thinspace i \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_mem_lengthFiltration_one :
+    (1 : W.K → ℂ) ∈ W.LenK i 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["LengthFiltration"]
+    m2["MeanHolomorphy"]
+    m3["TracePowerBound"]
+    m4["MeanLinear"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TruncatedMean.LengthFiltration](LengthFiltration.lean) · [MeanValues.MeanHolomorphy](../MeanValues/MeanHolomorphy.lean) · [CauchySchwarzBound.TracePowerBound](../../HarmonicAnalysis/CauchySchwarzBound/TracePowerBound.lean) · [TruncatedMean.MeanLinear](MeanLinear.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 1 | [TruncatedMean/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

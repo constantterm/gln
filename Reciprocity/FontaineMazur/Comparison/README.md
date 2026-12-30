@@ -16,17 +16,47 @@ One exit from this directory is [Ramification/Examples](Ramification/Examples.le
 
 [Ramification/Examples](Ramification/Examples.lean) → [SenTheory/Main](../../../Results/AllFields/SenTheory/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Ramification/Examples.lean](Ramification/Examples.lean#L123) at line 123
+## Statement of `fil_eq_zero`
 
-~~~lean
-theorem cyclotomic_example : ∃ (K : Type) (_ : Field K) (_ : NumberField K)
-~~~
+In this subtree, [HodgeTate.Filtration](HodgeTate/Filtration.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeRham/Examples.lean](DeRham/Examples.lean#L177) at line 177
+- $\lbrace m : \mathbb{Z} \rbrace$
 
-~~~lean
-theorem exists_not_deRham : ∃ ρ : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (PadicAlgCl ℓ),
-~~~
+The conclusion is
+
+$$
+\mathsf{Fil} \thinspace e \thinspace \rho \thinspace m = \lbrace 0 \rbrace \leftrightarrow \forall d \in \mathsf{Fil} \thinspace e \thinspace \rho \thinspace m , d = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_eq_zero
+    {m : ℤ} :
+    Fil e ρ m = {0} ↔ ∀ d ∈ Fil e ρ m, d = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebra"]
+    m1["Filtration"]
+    m2["Examples"]
+    m3["Statement"]
+    m4["Reformulation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HodgeTate.LinearAlgebra](HodgeTate/LinearAlgebra.lean) · [HodgeTate.Filtration](HodgeTate/Filtration.lean) · [NonnegativeWeights.Examples](NonnegativeWeights/Examples.lean) · [HodgeTateRange.Statement](../Local/Periods/HodgeTateRange/Statement.lean) · [HodgeTate.Reformulation](HodgeTate/Reformulation.lean)
 
 ## Subdirectories
 
@@ -61,5 +91,3 @@ theorem exists_not_deRham : ∃ ρ : Gal(AlgebraicClosure F/F) →* GL (Fin 1) (
 | AllWeights | 4 | [DeRham/Fontaine](DeRham/Fontaine.lean) → [PeriodRingComparison/DeRham](../../AllWeights/PadicHodgeTheory/PeriodRingComparison/DeRham.lean) |
 | Automorphy | 1 | [HasseWeil/Weights](HasseWeil/Weights.lean) → [Weights/SignedWeights](../Automorphy/Weights/SignedWeights.lean) |
 | Local | 1 | [DeRham/Examples](DeRham/Examples.lean) → [Parameters/TateTwist](../Local/Parameters/TateTwist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

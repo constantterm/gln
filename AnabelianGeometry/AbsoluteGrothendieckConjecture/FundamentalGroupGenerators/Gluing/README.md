@@ -16,17 +16,48 @@ One exit from this directory is [AbstractCount](AbstractCount.lean), imported by
 
 [Gluing/AbstractCount](AbstractCount.lean) → [FundamentalGroupGenerators/Main](../Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AbstractCount.lean](AbstractCount.lean#L88) at line 88
+## Statement of `glL_avoid`
 
-~~~lean
-theorem gl_abs : Glue_Cut → Sym_Cut → Ine_Cut → Abs_Cut := by
-~~~
+In this directory, [Gluing.HalfPlanes](HalfPlanes.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L36) at line 36
+- $( D : \mathsf{Finset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem gl_glue : Uniq_Cut → Conv_Cut → Glue_Cut := by
-~~~
+- $( b : \mathbb{R} )$
+
+The conclusion is
+
+$$
+\forall u \in \mathsf{glL} \thinspace D \thinspace b , u \notin D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem glL_avoid
+    (D : Finset ℂ)
+    (b : ℝ) :
+    ∀ u ∈ glL D b, u ∉ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["HalfPlanes"]
+    m2["SectionsAroundPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FundamentalGroupGenerators.Defs](../Defs.lean) · [Gluing.HalfPlanes](HalfPlanes.lean) · [Gluing.SectionsAroundPoint](SectionsAroundPoint.lean) · [RootMonodromy.Main](../../PuncturedLine/RootMonodromy/Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [Gluing/AbstractCount](AbstractCount.lean) → [FundamentalGroupGenerators/Main](../Main.lean) |
 | PuncturedLine | 2 | [Gluing/Continuation](Continuation.lean) → [AnalyticContinuation/InductiveStep](../../PuncturedLine/AnalyticContinuation/InductiveStep.lean) |
 | RiemannExistence | 1 | [Gluing/AbstractCount](AbstractCount.lean) → [FunctionRing/RingExistence](../../RiemannExistence/FunctionRing/RingExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [AutomorphicFamilies/WeilTraceSum](AutomorphicFa
 
 [AutomorphicFamilies/WeilTraceSum](AutomorphicFamilies/WeilTraceSum.lean) → [Assembly/ArtinTheorems](../../AllFields/EveryField/Assembly/ArtinTheorems.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AutomorphicFamilies/WeilTraceSum.lean](AutomorphicFamilies/WeilTraceSum.lean#L246) at line 246
+## Statement of `cmType_conjEmbedding_iff`
 
-~~~lean
-theorem singleFormBaseChangeReduction_holds : ArtinGalois.LocalConstantInductionReductions.SingleFormBaseChangeReduction := fun _ M B O => let ⟨_, _, _, L⟩ := M.llc.2.2.1; WeilTraceSum.main B M O L
-~~~
+In this subtree, [StarAlgebraForms.ArchimedeanCoordinates](PoincareLemma/StarAlgebraForms/ArchimedeanCoordinates.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlacesAboveP/DoubleCosets.lean](PlacesAboveP/DoubleCosets.lean#L131) at line 131
+- $( \iota )$
 
-~~~lean
-theorem cyc_loc {u : 𝒦ˣ} {s : 𝒦.fixingSubgroup} (h : L.artin 𝒦 u = QuotientGroup.mk s) (n : ‖u.1‖ = 1) :
-~~~
+The conclusion is
+
+$$
+\mathsf{Phi} \thinspace D \thinspace j \thinspace ( \mathsf{cj} \thinspace D \thinspace \iota ) \leftrightarrow \neg \mathsf{Phi} \thinspace D \thinspace j \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cmType_conjEmbedding_iff
+    (ι) :
+    Phi D j (cj D ι) ↔ ¬ Phi D j ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cone"]
+    m1["ArchimedeanCoordinates"]
+    m2["DeRhamResolution"]
+    m3["ScalarForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[StarAlgebraForms.Cone](PoincareLemma/StarAlgebraForms/Cone.lean) · [StarAlgebraForms.ArchimedeanCoordinates](PoincareLemma/StarAlgebraForms/ArchimedeanCoordinates.lean) · [CochainModel.DeRhamResolution](../../GaloisFields/Statements/CochainModel/DeRhamResolution.lean) · [PoincareLemma.ScalarForms](PoincareLemma/ScalarForms.lean)
 
 ## Subdirectories
 
@@ -81,5 +109,3 @@ theorem cyc_loc {u : 𝒦ˣ} {s : 𝒦.fixingSubgroup} (h : L.artin 𝒦 u = Quo
 | GaloisFields | 11 | [Chebotarev/ClassicalStatements](Chebotarev/ClassicalStatements.lean) → [LocalFactors/TemperedGeneric](../../GaloisFields/LFunctions/LocalFactors/TemperedGeneric.lean) |
 | AllFields | 9 | [AutomorphicFamilies/WeilTraceSum](AutomorphicFamilies/WeilTraceSum.lean) → [Assembly/ArtinTheorems](../../AllFields/EveryField/Assembly/ArtinTheorems.lean) |
 | PadicPeriods | 2 | [TwistFamilies/Family](TwistFamilies/Family.lean) → [PadicPeriods/CriterionTheorems](../PadicPeriods/CriterionTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

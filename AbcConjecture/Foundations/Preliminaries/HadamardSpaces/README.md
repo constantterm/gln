@@ -16,17 +16,49 @@ One exit from this directory is [CentralLevels](CentralLevels.lean), imported by
 
 [HadamardSpaces/CentralLevels](CentralLevels.lean) → [JetSums/Norms](../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/JetSums/Norms.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentralLevels.lean](CentralLevels.lean#L119) at line 119
+## Statement of `busemann_base`
 
-~~~lean
-theorem box_box (h : IsLevel P x φ) (h' : IsLevel P y ψ) (hu : u ∈ P) (hu' : u' ∈ P) :
-~~~
+In this directory, [HadamardSpaces.Busemann](Busemann.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Busemann.lean](Busemann.lean#L131) at line 131
+$$
+( \gamma : \mathbb{R}_{\ge 0} \to X )
+$$
 
-~~~lean
-theorem IsRay.busemann_comp_mul (h : IsRay γ c) (ξ : ℝ≥0) (n : X) : auxiliaryFunction₃ (fun t => γ (t * ξ)) n = ξ * auxiliaryFunction₃ γ n := by
-~~~
+Here $\mathbf{N1}$ denotes `auxiliaryFunction`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{3} \thinspace \gamma \thinspace ( \gamma \thinspace 0 ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem busemann_base
+    (γ : ℝ≥0 → X) :
+    auxiliaryFunction₃ γ (γ 0) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeodesicLemmas"]
+    m1["HadamardSpaces.Busemann"]
+    m2["RayIntegralFormula"]
+    m3["CatInequalities.Busemann"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[HadamardValuedLattices.GeodesicLemmas](../../HadamardValuedLattices/GeodesicLemmas.lean) · [HadamardSpaces.Busemann](Busemann.lean) · [Place.RayIntegralFormula](../../Places/Place/RayIntegralFormula.lean) · [CatInequalities.Busemann](../../HadamardValuedLattices/CatInequalities/Busemann.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HadamardValuedLattices | 1 | [HadamardSpaces/Busemann](Busemann.lean) → [CatInequalities/Busemann](../../HadamardValuedLattices/CatInequalities/Busemann.lean) |
 | Heights | 1 | [HadamardSpaces/ProductFixedPoints](ProductFixedPoints.lean) → [PlaceTransfer/FixedPoints](../../Heights/PlaceTransfer/FixedPoints.lean) |
 | Places | 1 | [HadamardSpaces/Busemann](Busemann.lean) → [Place/RayIntegralFormula](../../Places/Place/RayIntegralFormula.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

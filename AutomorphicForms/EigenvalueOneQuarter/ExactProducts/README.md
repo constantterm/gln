@@ -16,11 +16,51 @@ One exit from this directory is [Basic/Main](Basic/Main.lean), imported by [Eige
 
 [Basic/Main](Basic/Main.lean) → [Model/InvariantHeightModelPrice](../Model/InvariantHeightModelPrice.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic/Main.lean](Basic/Main.lean#L126) at line 126
+## Statement of `tail_global`
 
-~~~lean
-theorem exists_model (K : Type) [Field K] [NumberField K] :
-~~~
+In this subtree, [Rotation.UpperBound](Rotation/UpperBound.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathbf{N1} \thinspace J \thinspace \Delta )$
+
+Here $\mathbf{N1}$ denotes `IsLocalDegreeFamily`.
+
+The conclusion is
+
+$$
+\forall g \thinspace a , \mathsf{pairDegree} \thinspace J \thinspace ( \mathsf{frame} \thinspace g \thinspace a ) \thinspace 0 \le \mathsf{laplace} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tail_global
+    (h : IsLocalDegreeFamily J Δ) :
+    ∀ g a, pairDegree J (frame g a) 0 ≤ laplace a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Continuity"]
+    m1["UpperBound"]
+    m2["Realization"]
+    m3["Defs"]
+    m4["ConvexDegreeLimits"]
+    m5["PairDegree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankModule.Continuity](../../../GaussianModel/AbcAndZeta/Foundations/RankModule/Continuity.lean) · [Rotation.UpperBound](Rotation/UpperBound.lean) · [Degree.Realization](../../../GaussianModel/AbcAndZeta/Model/Gaussian/Degree/Realization.lean) · [ProductFormula.Defs](../../../GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/Defs.lean) · [Selection.ConvexDegreeLimits](Selection/ConvexDegreeLimits.lean) · [Twists.PairDegree](Twists/PairDegree.lean)
 
 ## Subdirectories
 
@@ -50,5 +90,3 @@ theorem exists_model (K : Type) [Field K] [NumberField K] :
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Model | 1 | [Basic/Main](Basic/Main.lean) → [Model/InvariantHeightModelPrice](../Model/InvariantHeightModelPrice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

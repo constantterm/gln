@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [Lattices/Main](Main.lean) → [Assembly/Families](../Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `ops`
 
-~~~lean
-theorem twistedCohomologyEmbedding_holds : ArtinGalois.Fam.TwistedCohomologyEmbedding := twistedCohomologyEmbedding_of nebentypusDataPinnedPositiveLevel_holds PinMatch_holds (finiteCochainModelOfParts_h…
-~~~
+In this directory, [Lattices.LevelLowering](LevelLowering.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelLowering.lean](LevelLowering.lean#L71) at line 71
+- $( \mathsf{hc} : \mathsf{cc} \le c^{\prime} )$
 
-~~~lean
-theorem lower [Finite R] (pos : 1 ≤ cc) (hc : cc ≤ c') (h : MatchAt C W εA πU φR c') : MatchAt C W εA πU φR cc := by
-~~~
+Here $\mathbf{N1}$ denotes `IsHeckeOpsTwistedLattice`.
+
+The conclusion is
+
+$$
+\exists \psi T \thinspace \psi U , \mathbf{N1} \thinspace W \thinspace \varepsilon A \thinspace R \thinspace \varphi R \thinspace c^{\prime} \thinspace \pi U \thinspace \psi T \thinspace \psi U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ops
+    (hc : cc ≤ c') :
+    ∃ ψT ψU, IsHeckeOpsTwistedLattice W εA R φR c' πU ψT ψU
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorCoefficients"]
+    m1["LevelLowering"]
+    m2["Main02"]
+    m3["SuccessiveLevels"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CohomologyFiniteness.TensorCoefficients](../../../GaloisFields/Families/CohomologyFiniteness/TensorCoefficients.lean) · [Lattices.LevelLowering](LevelLowering.lean) · [FibreComparison.Main02](../../../GaloisFields/Families/FibreComparison/Main02.lean) · [LevelChange.SuccessiveLevels](../../../GaloisFields/Families/LevelChange/SuccessiveLevels.lean) · [Lattices.Main](Main.lean)
 
 ## Files here
 
@@ -54,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [Lattices/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

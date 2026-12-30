@@ -16,17 +16,48 @@ One exit from this directory is [InertTestFunctions/Unfolding](InertTestFunction
 
 [InertTestFunctions/Unfolding](InertTestFunctions/Unfolding.lean) → [Assembly/Part01](../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [InertTestFunctions/Unfolding.lean](InertTestFunctions/Unfolding.lean#L5) at line 5
+## Statement of `bo_eq_zero_or_one_or_two`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.inertUnfoldingOfInvariantMeasure_holds : ArtinGalois.AutomorphicHeckeAnalysis.InertUnfoldingInvariantMeasure.InertUnfoldingOfI…
-~~~
+In this subtree, [RankOrbits.BlockUnitriangular](RankOrbits/BlockUnitriangular.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SliceIntegrand/Integrability.lean](SliceIntegrand/Integrability.lean#L11) at line 11
+- $( r : \mathbb{N} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.xInt_holds : ArtinGalois.AutomorphicHeckeAnalysis.SD.MajorantIntegralOfFubini := by
-~~~
+- $( i : \mathsf{Fin} \thinspace N )$
+
+The conclusion is
+
+$$
+\mathsf{bo} \thinspace N \thinspace r \thinspace i = 0 \lor \mathsf{bo} \thinspace N \thinspace r \thinspace i = 1 \lor \mathsf{bo} \thinspace N \thinspace r \thinspace i = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bo_eq_zero_or_one_or_two
+    (r : ℕ)
+    (i : Fin N) :
+    bo N r i = 0 ∨ bo N r i = 1 ∨ bo N r i = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockIndex"]
+    m1["BlockUnitriangular"]
+    m2["ActionSurjective"]
+    m3["RepresentativeMembership"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RankOrbits.BlockIndex](RankOrbits/BlockIndex.lean) · [RankOrbits.BlockUnitriangular](RankOrbits/BlockUnitriangular.lean) · [RankOrbits.ActionSurjective](RankOrbits/ActionSurjective.lean) · [RankOrbits.RepresentativeMembership](RankOrbits/RepresentativeMembership.lean)
 
 ## Subdirectories
 
@@ -137,5 +168,3 @@ theorem ArtinGalois.AutomorphicHeckeAnalysis.SD.xInt_holds : ArtinGalois.Automor
 | PadicGroups | 17 | [InertOrbitalIntegrals/JointIntegrability](InertOrbitalIntegrals/JointIntegrability.lean) → [LocalIdentity/Main](../PadicGroups/LocalIdentity/Main.lean) |
 | AutomorphicForms | 13 | [KernelUnfolding/Assembly](KernelUnfolding/Assembly.lean) → [ThetaComponents/PeterssonUnfolding](../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) |
 | Assembly | 5 | [OrbitVanishing/Main](OrbitVanishing/Main.lean) → [HidaFamilies/Vanishing](../Assembly/HidaFamilies/Vanishing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,57 @@ One exit from this directory is [DivisorLemmas](DivisorLemmas.lean), imported by
 
 [UltraproductPicard/DivisorLemmas](DivisorLemmas.lean) → [FormChainPoints/RationalEffectiveDivisor](../FormChainPoints/RationalEffectiveDivisor.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DivisorLemmas.lean](DivisorLemmas.lean#L69) at line 69
+## Statement of `hasInj_of_card`
 
-~~~lean
-theorem eff_decomp : ∀ (m : ℕ) (E : HDiv K F), (∀ V, 0 ≤ E V) → E.sum (fun _ n => n) = m →
-~~~
+In this directory, [UltraproductPicard.AbelianGroups](AbelianGroups.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DivisorLift.lean](DivisorLift.lean#L112) at line 112
+- $( X : \mathsf{Type} )$
 
-~~~lean
-theorem eventually_liftDivisor_divLim_eq_divAt (hs : Function.Surjective pl) (h3 : A3 S pl) {r : ℕ}
-~~~
+- $[ \mathsf{Nonempty} \thinspace X ]$
+
+- $( c : \mathbb{N} )$
+
+- $( h : \mathsf{Nat} . \mathsf{card} \thinspace X = c )$
+
+- $( m : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{HasInj} \thinspace X \thinspace m \leftrightarrow ( c = 0 \lor m \le c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hasInj_of_card
+    (X : Type)
+    [Nonempty X]
+    (c : ℕ)
+    (h : Nat.card X = c)
+    (m : ℕ) :
+    HasInj X m ↔ (c = 0 ∨ m ≤ c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianGroups"]
+    m1["Main"]
+    m2["Representatives"]
+    m3["LimitFunctionField"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+```
+
+[UltraproductPicard.AbelianGroups](AbelianGroups.lean) · [UltraproductPicard.Main](Main.lean) · [UltraproductPicard.Representatives](Representatives.lean) · [Ultraproduct.LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean)
 
 ## Files here
 
@@ -66,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [UltraproductPicard/Main](Main.lean) → [Ultraproduct/LimitFunctionField](../../Assembly/Ultraproduct/LimitFunctionField.lean) |
 | SClassGroup | 2 | [UltraproductPicard/DivisorLemmas](DivisorLemmas.lean) → [SClassGroup/RiemannRochZeroDivisor](../SClassGroup/RiemannRochZeroDivisor.lean) |
 | ArtinSchreierGenus | 1 | [UltraproductPicard/DivisorLemmas](DivisorLemmas.lean) → [ArtinSchreierGenus/GenusBound](../ArtinSchreierGenus/GenusBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

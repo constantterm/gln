@@ -16,17 +16,65 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [PadicRootEstimates/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `nthRootsFinset_val_eq_nthRoots`
 
-~~~lean
-theorem wd_member : ∃ (L : IntermediateField ℚ_[3] (PadicAlgCl 3)) (_ : FiniteDimensional ℚ_[3] L) (t : PadicAlgCl 3) (t₀ : ℤ),
-~~~
+In this directory, [PadicRootEstimates.BinomialSum](BinomialSum.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InterpolationNorm.lean](InterpolationNorm.lean#L113) at line 113
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem norm_interpolation_sum_key {p : ℕ} (j : ℕ) {e z : K} (b : ℕ → ℤ) (he : ‖e - 1‖ < 1) (hz : ‖z - 1‖ < 1)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $[ \mathsf{CharZero} \thinspace K ]$
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $\lbrace t : K \rbrace$
+
+- $( \mathsf{ht} : t \ne 0 )$
+
+The conclusion is
+
+$$
+( \mathsf{nthRootsFinset} \thinspace n \thinspace t ) . \mathsf{val} = \mathsf{nthRoots} \thinspace n \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nthRootsFinset_val_eq_nthRoots
+    {K : Type}
+    [Field K]
+    [CharZero K]
+    {n : ℕ}
+    (hn : 0 < n)
+    {t : K}
+    (ht : t ≠ 0) :
+    (nthRootsFinset n t).val = nthRoots n t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["BinomialSum"]
+    m2["DistinctRoots"]
+    m3["Assembly"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PadicRootEstimates.Defs](Defs.lean) · [PadicRootEstimates.BinomialSum](BinomialSum.lean) · [PadicRootEstimates.DistinctRoots](DistinctRoots.lean) · [PadicRootEstimates.Assembly](Assembly.lean) · [PadicRootEstimates.Main](Main.lean)
 
 ## Files here
 
@@ -66,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly.lean | 1 | [PadicRootEstimates/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
 | FourPuncturedLine | 1 | [PadicRootEstimates/InterpolationNorm](InterpolationNorm.lean) → [Eigenvalues/EigenvaluesNearOne](../../FourPuncturedLine/Eigenvalues/EigenvaluesNearOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

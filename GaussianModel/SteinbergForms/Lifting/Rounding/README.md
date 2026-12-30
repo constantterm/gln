@@ -16,17 +16,48 @@ One exit from this directory is [LargeCategory](LargeCategory.lean), imported by
 
 [Rounding/LargeCategory](LargeCategory.lean) → [Sections/ClassVanishing](../Sections/ClassVanishing.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LargeCategory.lean](LargeCategory.lean#L60) at line 60
+## Statement of `abs_proj_le_mass`
 
-~~~lean
-theorem nonempty_rounding {J : Type} {r w : ℕ} {K : ℝ} {c : ℕ → ℝ} {A : Levels J r} {C : LenCat ℚ} {N : A.Mod C} (T : (poly r).Mod C ⥤ H) [T.Additive]
-~~~
+In this directory, [Rounding.SmallObstruction](SmallObstruction.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NarrowObjectRegular.lean](NarrowObjectRegular.lean#L78) at line 78
+- $( \sigma : \mathsf{Stability} \thinspace D )$
 
-~~~lean
-theorem regular {γ n} {y : Fin n → A.B} (h : A.IsNet γ y) : (E.inHeart w).homology γ y = 0 := by
-~~~
+- $( \theta \thinspace Z )$
+
+The conclusion is
+
+$$
+- \sigma . \mathsf{mass} \thinspace Z \le \sigma . \mathsf{proj} \thinspace \theta \thinspace Z \land \sigma . \mathsf{proj} \thinspace \theta \thinspace Z \le \sigma . \mathsf{mass} \thinspace Z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem abs_proj_le_mass
+    (σ : Stability D)
+    (θ Z) :
+    -σ.mass Z ≤ σ.proj θ Z ∧ σ.proj θ Z ≤ σ.mass Z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MapsToTwists"]
+    m1["SmallObstruction"]
+    m2["NearlyRegularModule"]
+    m3["FiltrationExactness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Rounding.MapsToTwists](MapsToTwists.lean) · [Rounding.SmallObstruction](SmallObstruction.lean) · [Rounding.NearlyRegularModule](NearlyRegularModule.lean) · [Sections.FiltrationExactness](../Sections/FiltrationExactness.lean)
 
 ## Files here
 
@@ -74,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Sections | 7 | [Rounding/LargeCategory](LargeCategory.lean) → [Sections/ClassVanishing](../Sections/ClassVanishing.lean) |
 | Toric | 2 | [Rounding/Main](Main.lean) → [Toric/RegularPieces](../Toric/RegularPieces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

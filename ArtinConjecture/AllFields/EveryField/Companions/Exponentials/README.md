@@ -16,17 +16,47 @@ One exit from this directory is [AffinoidBanachRing](AffinoidBanachRing.lean), i
 
 [Exponentials/AffinoidBanachRing](AffinoidBanachRing.lean) → [Companions/RigidExponentials](../RigidExponentials.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AffinoidBanachRing.lean](AffinoidBanachRing.lean#L115) at line 115
+## Statement of `surj`
 
-~~~lean
-theorem glue {d : Chars G C → Γ → Matrix ν ν C} (hd : ∀ g i k, Hol (d · g i k)) {w : ν → ℤ} (inj : w.Injective) (tri : ∀ χ g i k, w i < w k → d χ g i k = 0)
-~~~
+In this directory, [Exponentials.PolarParts](PolarParts.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DualNumbers.lean](DualNumbers.lean#L98) at line 98
+- $( x )$
 
-~~~lean
-theorem dual {f δ} {z : T → _ → _ → MaxNormDualNumber C} (h : Fam F f δ k z) (o : T) (det : ∀ g : Option T → _, ((mat f z).submatrix g id).det = 0) (u) : im (δ u).1 = 0 := by
-~~~
+The conclusion is
+
+$$
+\exists z \in \mathsf{cocycles} \thinspace r , \mathsf{ofGal} \thinspace \rho \thinspace z = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem surj
+    (x) :
+    ∃ z ∈ cocycles r, ofGal ρ z = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["PolarParts"]
+    m2["Basic"]
+    m3["SingleTwist"]
+    m4["DualNumbers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Blocks.Galois](../../../../SolubleLayers/LinearMethod/Blocks/Galois.lean) · [Exponentials.PolarParts](PolarParts.lean) · [PositionSections.Basic](../../LocalAtP/GoodPosition/PositionSections/Basic.lean) · [Exponentials.SingleTwist](SingleTwist.lean) · [Exponentials.DualNumbers](DualNumbers.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RigidExponentials.lean | 3 | [Exponentials/AffinoidBanachRing](AffinoidBanachRing.lean) → [Companions/RigidExponentials](../RigidExponentials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

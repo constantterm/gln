@@ -16,17 +16,44 @@ One exit from this directory is [Part00](Part00.lean), imported by [GaussFieldsA
 
 [Limits/Part00](Part00.lean) → [HiggsField/CoefficientVector](../../../GaussFieldsAbelConverse/HiggsField/CoefficientVector.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part00.lean](Part00.lean#L103) at line 103
+## Statement of `logDerivLimitLinearRelation_thm`
 
-~~~lean
-theorem logDerivLimitExists_thm : logDerivLimitExists := by
-~~~
+In this directory, [Limits.Part02](Part02.lean#L64) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L64) at line 64
+Here $\mathbf{N1}$ denotes `logDerivLimitLinearRelation`.
 
-~~~lean
-theorem logDerivLimitLinearRelation_thm : logDerivLimitLinearRelation := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem logDerivLimitLinearRelation_thm :
+    logDerivLimitLinearRelation
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part00"]
+    m1["Part02"]
+    m2["Part03"]
+    m3["ClosedForm"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Limits.Part00](Part00.lean) · [Limits.Part02](Part02.lean) · [Limits.Part03](Part03.lean) · [LogDerivativeLimits.ClosedForm](../ClosedForm.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedForm.lean | 2 | [Limits/Part01](Part01.lean) → [LogDerivativeLimits/ClosedForm](../ClosedForm.lean) |
 | GaussFieldsAbelConverse | 1 | [Limits/Part00](Part00.lean) → [HiggsField/CoefficientVector](../../../GaussFieldsAbelConverse/HiggsField/CoefficientVector.lean) |
 | Main.lean | 1 | [Limits/Part03](Part03.lean) → [LogDerivativeLimits/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

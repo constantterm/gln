@@ -16,17 +16,42 @@ One exit from this directory is [GenericCells](GenericCells.lean), imported by [
 
 [Jets/GenericCells](GenericCells.lean) → [RationalFrames/Generation](../RationalFrames/Generation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericCells.lean](GenericCells.lean#L118) at line 118
+## Statement of `sub_le_comm`
 
-~~~lean
-theorem exists_le_excess_grid (s : E.supp ⊆ S.nhd) : ∃ C > 0, ∃ w, ∀ T ∈ v.frames, w ≤ T.width.least → S.Fits T E ∧
-~~~
+In this directory, [Jets.VanishingOrders](VanishingOrders.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConstantJets.lean](ConstantJets.lean#L98) at line 98
+The conclusion is
 
-~~~lean
-theorem excess_mark_kernel : exc (T.mark x E A) ((T.K x E).pow ι) = T.unit * E.area * rk A := by
-~~~
+$$
+C - A \le B \leftrightarrow C - B \le A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sub_le_comm :
+    C - A ≤ B ↔ C - B ≤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Operations"]
+    m1["VanishingOrders"]
+    m2["FatAndThinCells"]
+    m3["Jets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Jets.Operations](Operations.lean) · [Jets.VanishingOrders](VanishingOrders.lean) · [Jets.FatAndThinCells](FatAndThinCells.lean) · [Variety.Jets](../Jets.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeMetric | 1 | [Jets/ConstantJets](ConstantJets.lean) → [FiniteDegreeVote/GenericPointFamily](../../HodgeMetric/FiniteDegreeVote/GenericPointFamily.lean) |
 | Jets.lean | 1 | [Jets/FatAndThinCells](FatAndThinCells.lean) → [Variety/Jets](../Jets.lean) |
 | RationalFrames | 1 | [Jets/GenericCells](GenericCells.lean) → [RationalFrames/Generation](../RationalFrames/Generation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

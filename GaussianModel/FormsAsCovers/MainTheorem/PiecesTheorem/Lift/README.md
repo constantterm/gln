@@ -16,17 +16,45 @@ One exit from this directory is [LiftData/TermData](LiftData/TermData.lean), imp
 
 [LiftData/TermData](LiftData/TermData.lean) → [MainTheorem/CommonData](../../MainTheorem/CommonData.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LiftData/TermData.lean](LiftData/TermData.lean#L55) at line 55
+## Statement of `onto_unit`
 
-~~~lean
-theorem Job.Data.exists_setting (T : J.Data z count apart inf κ θ γ D α b n Φ) (eq : J.g = g + e ∧ e .slow = 0) (r : Presented ((E.pow ν').pow ν)) (same : J.N₀ = relations r s t) {j : ℕ}
-~~~
+In this subtree, [Splitting.PolytopeRows](Splitting/PolytopeRows.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Conclusion/ErrorBounds.lean](Conclusion/ErrorBounds.lean#L36) at line 36
+- $( l : \mathsf{IsLinear} \thinspace u )$
 
-~~~lean
-theorem lifts_of {z s Q} {K ε B : ℝ} {f g : flow (towerLevels j).labels → ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{Onto} \thinspace U \thinspace w \thinspace ( a + u ) \thinspace \delta \leftrightarrow \mathsf{Onto} \thinspace U \thinspace w \thinspace a \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onto_unit
+    (l : IsLinear u) :
+    Onto U w (a + u) δ ↔ Onto U w a δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyRegularInterior"]
+    m1["PolytopeRows"]
+    m2["PolytopeToPolarisation"]
+    m3["SectionAction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Splitting.NearlyRegularInterior](Splitting/NearlyRegularInterior.lean) · [Splitting.PolytopeRows](Splitting/PolytopeRows.lean) · [ThinSheafRoofs.PolytopeToPolarisation](../../Transport/ThinSheafRoofs/PolytopeToPolarisation.lean) · [Interior.SectionAction](Interior/SectionAction.lean)
 
 ## Subdirectories
 
@@ -67,5 +95,3 @@ theorem lifts_of {z s Q} {K ε B : ℝ} {f g : flow (towerLevels j).labels → �
 | MainTheorem | 7 | [Conclusion/ErrorBounds](Conclusion/ErrorBounds.lean) → [MainTheorem/LiftRates](../../MainTheorem/LiftRates.lean) |
 | Terms | 6 | [LiftData/FactorDivisors](LiftData/FactorDivisors.lean) → [Terms/CommonChoices](../Terms/CommonChoices.lean) |
 | Fibres | 3 | [Interior/Main](Interior/Main.lean) → [Interior/Faces](../../Fibres/Refinement/Interior/Faces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

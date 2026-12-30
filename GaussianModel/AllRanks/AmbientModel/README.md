@@ -16,17 +16,52 @@ One exit from this directory is [MonomialModel](MonomialModel.lean), imported by
 
 [AmbientModel/MonomialModel](MonomialModel.lean) → [ShtukaField/FarPoints](../ShtukaField/FarPoints.lean) → [Shtukas/OverIntegers](../../../Results/Clauses/Shtukas/OverIntegers.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [MonomialModel.lean](MonomialModel.lean#L221) at line 221
+## Statement of `Width.len_max`
 
-~~~lean
-theorem Levels.on_model [World L] {W : AllFields τ L} (Λ : Levels W) {l} : On Λ.sites ((Λ.frame l).model w S s ψ) :=
-~~~
+In this directory, [AmbientModel.MonomialModel](MonomialModel.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $( Q : \mathsf{Width} \thinspace \tau )$
 
-~~~lean
-class Arith (L : Lin) [World L] where
-~~~
+- $( r \thinspace i )$
+
+The conclusion is
+
+$$
+Q . \mathsf{len} \thinspace ( \mathsf{max} \thinspace r \thinspace 0 ) \thinspace i = Q . \mathsf{len} \thinspace r \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Width.len_max
+    (Q : Width τ)
+    (r i) :
+    Q.len (max r 0) i = Q.len r i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["MonomialModel"]
+    m2["Main"]
+    m3["LucasCongruence"]
+    m4["OrdinaryMatrices"]
+    m5["FarPoints"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[AmbientModel.Defs](Defs.lean) · [AmbientModel.MonomialModel](MonomialModel.lean) · [Polynomials.Main](../../RankTwo/Planes/Polynomials/Main.lean) · [AmbientModel.LucasCongruence](LucasCongruence.lean) · [AmbientModel.OrdinaryMatrices](OrdinaryMatrices.lean) · [ShtukaField.FarPoints](../ShtukaField/FarPoints.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaField | 9 | [AmbientModel/MonomialModel](MonomialModel.lean) → [ShtukaField/FarPoints](../ShtukaField/FarPoints.lean) |
 | MirrorAutomorphism | 6 | [AmbientModel/FrameIndependence](FrameIndependence.lean) → [MirrorAutomorphism/ResiduePrimeFieldModels](../MirrorAutomorphism/ResiduePrimeFieldModels.lean) |
 | Growth | 5 | [AmbientModel/ErrorTermRules](ErrorTermRules.lean) → [Growth/ModelInvariants](../Growth/ModelInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

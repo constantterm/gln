@@ -16,17 +16,58 @@ One exit from this directory is [FoxMatrixSurjective](FoxMatrixSurjective.lean),
 
 [DualityForm/FoxMatrixSurjective](FoxMatrixSurjective.lean) → [PlaneDuality/MarkedSystem](../../ConstantClasses/PlaneDuality/MarkedSystem.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FoxMatrixSurjective.lean](FoxMatrixSurjective.lean#L129) at line 129
+## Statement of `exists_basisBoundary_ne_zero_atEveryPrime`
 
-~~~lean
-theorem foxMatrix_mul_rho_eq_zero_atEveryPrime (hL : ProPSurfaceGroupDuality.LinkStatement p) (hF : ProPSurfaceGroupDuality.FormStatement) (hC : ProPSurfaceGroupDuality.CoefficientProperties p) {X : Ctx…
-~~~
+In this directory, [DualityForm.Main](Main.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HorizontalForm.lean](HorizontalForm.lean#L12) at line 12
+- $\lbrace X : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem horizontal_of_equivariant_form_atEveryPrime (hJ : ThetaEigenvalueOnJetsAtEveryPrime p) (hFJ : EulerEigenvalueOnFunctionJetsAtEveryPrime p) (hp : 2 ≤ p) {d e R : ℕ} {act : OpenInertiaAction p (d …
-~~~
+- $( M : \mathbf{N2} \thinspace X )$
+
+- $\lbrace \mathsf{act} : \mathbf{N3} \thinspace p \thinspace M . h \rbrace$
+
+- $( \mathsf{hP} : \mathsf{Pair} \thinspace p \thinspace X . \rho \thinspace M . V \thinspace \mathsf{act} \thinspace M . \mathsf{ab} )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `ModAtEveryPrime`, $\mathbf{N3}$ denotes `OpenInertiaAction`, $\mathbf{N4}$ denotes `basisBoundaryAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists r , \mathbf{N4} \thinspace M \thinspace r \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_basisBoundary_ne_zero_atEveryPrime
+    {X : CtxAtEveryPrime p}
+    (M : ModAtEveryPrime X)
+    {act : OpenInertiaAction p M.h}
+    (hP : Pair p X.ρ M.V act M.ab) :
+    ∃ r, basisBoundaryAtEveryPrime M r ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoxMatrixSurjective"]
+    m1["Main"]
+    m2["HorizontalForm"]
+    m3["FormEquivariance"]
+    m4["Duality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DualityForm.FoxMatrixSurjective](FoxMatrixSurjective.lean) · [DualityForm.Main](Main.lean) · [DualityForm.HorizontalForm](HorizontalForm.lean) · [DualityForm.FormEquivariance](FormEquivariance.lean) · [SenDataSplitting.Duality](../Duality.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 1 | [DualityForm/HorizontalForm](HorizontalForm.lean) → [FreeModules/Notation](../../ClosedSurfaceGroups/FreeModules/Notation.lean) |
 | CompleteCurvesLocalTheorem | 1 | [DualityForm/HorizontalForm](HorizontalForm.lean) → [FreeCover/Notation](../../CompleteCurvesLocalTheorem/FreeCover/Notation.lean) |
 | Duality.lean | 1 | [DualityForm/Main](Main.lean) → [SenDataSplitting/Duality](../Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

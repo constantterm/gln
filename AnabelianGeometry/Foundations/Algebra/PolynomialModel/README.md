@@ -16,17 +16,46 @@ One exit from this directory is [Statements](Statements.lean), imported by [Asse
 
 [PolynomialModel/Statements](Statements.lean) → [WordOperators/TargetExistence](../../Assembly/WordOperators/TargetExistence.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L31) at line 31
+## Statement of `mem_degreeLT_succ_iff_natDegree_le`
 
-~~~lean
-theorem tgtFacts_of (hA : TgtAx2) (h1 : PolynomialModelLevelOne) (h2 : PolynomialModelWordCompression) : TgtFacts := by
-~~~
+In this directory, [PolynomialModel.FrobeniusLift](FrobeniusLift.lean#L53) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Axioms.lean](Axioms.lean#L12) at line 12
+- $( P : R [ X ] )$
 
-~~~lean
-theorem TgtAx2_holds : TgtAx2 := by
-~~~
+- $( D : \mathbb{N} )$
+
+The conclusion is
+
+$$
+P \in \mathsf{degreeLT} \thinspace R \thinspace ( D + 1 ) \leftrightarrow P . \mathsf{natDegree} \le D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_degreeLT_succ_iff_natDegree_le
+    (P : R[X])
+    (D : ℕ) :
+    P ∈ degreeLT R (D + 1) ↔ P.natDegree ≤ D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusLift"]
+    m1["LetterPolynomial"]
+    m2["LongWords"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PolynomialModel.FrobeniusLift](FrobeniusLift.lean) · [PolynomialModel.LetterPolynomial](LetterPolynomial.lean) · [PolynomialModel.LongWords](LongWords.lean)
 
 ## Files here
 
@@ -68,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | WordCompression | 2 | [PolynomialModel/Statements](Statements.lean) → [WordCompression/Conclusion](../WordCompression/Conclusion.lean) |
 | LocalFields | 1 | [PolynomialModel/Defs](Defs.lean) → [WittRing/PrimeNotUnit](../../LocalFields/WittRing/PrimeNotUnit.lean) |
 | PolynomialContraction | 1 | [PolynomialModel/Defs](Defs.lean) → [PolynomialContraction/TeichmullerConstant](../PolynomialContraction/TeichmullerConstant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

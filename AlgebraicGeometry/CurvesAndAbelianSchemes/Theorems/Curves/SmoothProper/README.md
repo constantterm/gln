@@ -16,17 +16,55 @@ One exit from this directory is [ConnectingPointsProper](ConnectingPointsProper.
 
 [SmoothProper/ConnectingPointsProper](ConnectingPointsProper.lean) → [InvertibleSheaf/CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConnectingPointsProper.lean](ConnectingPointsProper.lean#L686) at line 686
+## Statement of `ringKrullDim_mvPolynomial_fin`
 
-~~~lean
-theorem AlgebraicGeometry.mem_of_isProper_of_forall_smoothProperCurve_mem
-~~~
+In this directory, [SmoothProper.ConnectingPointsProper](ConnectingPointsProper.lean#L297) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConnectingPointsSeparated.lean](ConnectingPointsSeparated.lean#L933) at line 933
+- $( k : \mathsf{Type} \thinspace u )$
 
-~~~lean
-theorem AlgebraicGeometry.mem_of_isSeparated_of_forall_smoothProperCurve_opens_mem
-~~~
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( s : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{ringKrullDim} \thinspace ( \mathsf{MvPolynomial} \thinspace ( \mathsf{Fin} \thinspace s ) \thinspace k ) = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ringKrullDim_mvPolynomial_fin
+    (k : Type u)
+    [Field k]
+    (s : ℕ) :
+    ringKrullDim (MvPolynomial (Fin s) k) = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["ConnectingPointsProper"]
+    m2["OpenCommand"]
+    m3["ExistenceOver<br/>PerfectField"]
+    m4["CubePullbackFormula"]
+    m5["TheoremOfTheCube"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../../ForMathlib/Compatibility/MemLp.lean) · [SmoothProper.ConnectingPointsProper](ConnectingPointsProper.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CurveModel.ExistenceOverPerfectField](../CurveModel/ExistenceOverPerfectField.lean) · [InvertibleSheaf.CubePullbackFormula](../../AbelianVarieties/InvertibleSheaf/CubePullbackFormula.lean) · [InvertibleSheaf.TheoremOfTheCube](../../AbelianVarieties/InvertibleSheaf/TheoremOfTheCube.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InvertibleSheaf | 1 | [SmoothProper/NotAffine](NotAffine.lean) → [InvertibleSheaf/SectionsFromEulerCharacteristic](../InvertibleSheaf/SectionsFromEulerCharacteristic.lean) |
 | LineBundles | 1 | [SmoothProper/NotAffine](NotAffine.lean) → [LineBundles/PresentationsLinearlyEquivalent](../LineBundles/PresentationsLinearlyEquivalent.lean) |
 | Schemes | 1 | [SmoothProper/NotAffine](NotAffine.lean) → [TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed](../../Schemes/TwoAffineOpenCover/CechDifferentialRankAlgebraicallyClosed.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

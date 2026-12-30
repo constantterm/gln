@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [ValuedField/Resi
 
 [Splitting/Main](Main.lean) → [Residue/Main](../Residue/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Splittings.lean](Splittings.lean#L231) at line 231
+## Statement of `Valued.Basic.exists_int_inv`
 
-~~~lean
-theorem Splits.rks_rest (h : Splits s a b) (r : ℝ) : rks r (a - a * b * a) = rks (max r s) a - rks s a := by
-~~~
+In this directory, [Splitting.Divisibility](Divisibility.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SmithForm.lean](SmithForm.lean#L146) at line 146
+- $( h : \mathsf{Within} \thinspace 0 \thinspace 0 \thinspace a )$
 
-~~~lean
-theorem exists_smith (S : Finset ℝ) (a : E) : ∃ (g g' : E) (e : ℝ → E), Within 0 0 g ∧ Within 0 0 g' ∧ (∀ s, e s ∈ consts E) ∧
-~~~
+The conclusion is
+
+$$
+\exists b , a \cdot b = 1 \land b \cdot a = 1 \land 0 \le v \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Valued.Basic.exists_int_inv
+    (h : Within 0 0 a) :
+    ∃ b, a * b = 1 ∧ b * a = 1 ∧ 0 ≤ v b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Divisibility"]
+    m2["Field"]
+    m3["Splittings"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ValuedField.Defs](../Defs.lean) · [Splitting.Divisibility](Divisibility.lean) · [ValuedField.Field](../Field.lean) · [Splitting.Splittings](Splittings.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Law | 1 | [Splitting/Results](Results.lean) → [Law/Level](../Law/Level.lean) |
 | Plane | 1 | [Splitting/Results](Results.lean) → [Basic/ScalarsAndSpots](../../Plane/Basic/ScalarsAndSpots.lean) |
 | Row | 1 | [Splitting/Results](Results.lean) → [Row/Reduction](../Row/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

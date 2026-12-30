@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/ArtinSchr
 
 [CharTwoPointCount/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `tr_01`
 
-~~~lean
-theorem kloostermanCount_holds : KloostermanCount :=
-~~~
+In this directory, [CharTwoPointCount.Trace](Trace.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPointSum.lean](FixedPointSum.lean#L106) at line 106
+- $( \mathsf{hq} : \mathsf{Fintype} . \mathsf{card} \thinspace F = 64 )$
 
-~~~lean
-theorem kloostermanFixedPointFormula_holds : KloostermanFixedPointFormula := by
-~~~
+- $( v : F )$
+
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace v = 0 \lor \mathsf{tr} \thinspace v = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma tr_01
+    (hq : Fintype.card F = 64)
+    (v : F) :
+    tr v = 0 ∨ tr v = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OddPrimes"]
+    m1["Trace"]
+    m2["AdditiveCharacter"]
+    m3["TraceCondition"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ArtinSchreier.OddPrimes](../../Families/ArtinSchreier/OddPrimes.lean) · [CharTwoPointCount.Trace](Trace.lean) · [CharTwoPointCount.AdditiveCharacter](AdditiveCharacter.lean) · [CharTwoPointCount.TraceCondition](TraceCondition.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArtinSchreierCharTwo | 1 | [CharTwoPointCount/Main](Main.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

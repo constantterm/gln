@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [QuadraticRankTwo/Main](Main.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `finrank_sqrtField_le_two₂`
 
-~~~lean
-theorem ArtinGalois.BNodes21.quadraticRankTwo_holds : ArtinGalois.BNodes21.Rank2 :=
-~~~
+In this directory, [QuadraticRankTwo.FromLocalUnits](FromLocalUnits.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromLocalUnits.lean](FromLocalUnits.lean#L28) at line 28
+- $( a : \mathbb{Q} )$
 
-~~~lean
-theorem quadraticRankTwo_of_local_units (hoff : UnitsOff) (hat : UnitsAt) : ArtinGalois.BNodes21.Rank2 := by
-~~~
+The conclusion is
+
+$$
+\mathsf{Module} . \mathsf{finrank} \thinspace \mathbb{Q} \thinspace ( \mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{sqrtF} \thinspace a ) \le 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem finrank_sqrtField_le_two₂
+    (a : ℚ) :
+    Module.finrank ℚ (ArtinGalois.Data.sqrtF a) ≤ 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Vanishing"]
+    m1["FromLocalUnits"]
+    m2["Main"]
+    m3["Gluing"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[QuadraticRankTwo.Vanishing](Vanishing.lean) · [QuadraticRankTwo.FromLocalUnits](FromLocalUnits.lean) · [QuadraticRankTwo.Main](Main.lean) · [AutomorphicFamilies.Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [QuadraticRankTwo/Main](Main.lean) → [PartnerRepresentation/Properties](../../Assembly/PartnerRepresentation/Properties.lean) |
 | SolubleLayers | 1 | [QuadraticRankTwo/Main](Main.lean) → [AutomorphicFamilies/Gluing](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/Gluing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

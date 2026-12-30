@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [EtaleNeighbourhood/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `ExtensionCoordinates₂.coordVector_zero`
 
-~~~lean
-theorem ArtinGalois.Fam.etaleComponentOfUnibranch_holds : ArtinGalois.Fam.EtaleComponentOfUnibranch := by
-~~~
+In this directory, [EtaleNeighbourhood.FieldExtensionCoordinates](FieldExtensionCoordinates.lean#L68) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OccurringPoints.lean](OccurringPoints.lean#L45) at line 45
+- $( j : C . J )$
 
-~~~lean
-theorem etale_open (A A' X : Type) [CommRing A] [CommRing A'] [CommRing X] [Algebra A A'] [Algebra.Etale A A']
-~~~
+- $\lbrace n : \mathbb{N} \rbrace$
+
+The conclusion is
+
+$$
+C . \mathsf{cv} \thinspace j \thinspace ( 0 : \mathsf{Fin} \thinspace n \to L^{\prime} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ExtensionCoordinates₂.coordVector_zero
+    (j : C.J)
+    {n : ℕ} :
+    C.cv j (0 : Fin n → L') = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldExtension<br/>Coordinates"]
+    m1["CohomologyAtPoint"]
+    m2["SimplicityInvariance"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[EtaleNeighbourhood.FieldExtensionCoordinates](FieldExtensionCoordinates.lean) · [EtaleNeighbourhood.CohomologyAtPoint](CohomologyAtPoint.lean) · [EtaleNeighbourhood.SimplicityInvariance](SimplicityInvariance.lean)
 
 ## Files here
 
@@ -74,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DescentComponent | 1 | [EtaleNeighbourhood/NormalBases](NormalBases.lean) → [DescentComponent/NoetherianQuotient](../DescentComponent/NoetherianQuotient.lean) |
 | HidaNeighbourhood | 1 | [EtaleNeighbourhood/OccurringPoints](OccurringPoints.lean) → [HidaNeighbourhood/Separation](../HidaNeighbourhood/Separation.lean) |
 | HidaUniqueness | 1 | [EtaleNeighbourhood/OccurringPoints](OccurringPoints.lean) → [HidaUniqueness/TensorQuotient](../HidaUniqueness/TensorQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

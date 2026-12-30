@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SlidingFunctions
 
 [RationalRelations/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) → … 4 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L128) at line 128
+## Statement of `basis_mem`
 
-~~~lean
-theorem main (box : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ∃ (R : Digits L ℓ) (c : Lead R), ∀ M : Coefs ℓ, M.Integral → ∀ B : Frame M, Box T c B) : Relations :=
-~~~
+In this directory, [RationalRelations.RationalCentralElements](RationalCentralElements.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Automorphisms.lean](Automorphisms.lean#L24) at line 24
+- $( j )$
 
-~~~lean
-theorem exists_automorphism_root {z z' : ℂ} (h : z' ∈ (minpoly ℚ z).aroots ℂ) : ∃ τ : ℂ ≃+* ℂ, τ z = z' := by
-~~~
+The conclusion is
+
+$$
+\mathsf{basis} \thinspace S \thinspace \iota \thinspace j \in \mathsf{rat} \thinspace S \thinspace \iota
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem basis_mem
+    (j) :
+    basis S ι j ∈ rat S ι
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Classes"]
+    m1["RationalCentralElements"]
+    m2["Conjugates"]
+    m3["ClassFunctionModule"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RationalRelations.Classes](Classes.lean) · [RationalRelations.RationalCentralElements](RationalCentralElements.lean) · [RationalRelations.Conjugates](Conjugates.lean) · [VirtualSystems.ClassFunctionModule](../../../FiniteCovers/Companions/VirtualSystems/ClassFunctionModule.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Purity | 2 | [RationalRelations/Automorphisms](Automorphisms.lean) → [Purity/ConjugationClosed](../Purity/ConjugationClosed.lean) |
 | QuaternionForms | 2 | [RationalRelations/Automorphisms](Automorphisms.lean) → [Galois/Valuations](../../../QuaternionForms/ModularCurves/Galois/Valuations.lean) |
 | Assembly | 1 | [RationalRelations/Main](Main.lean) → [Assembly/Tower](../Assembly/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

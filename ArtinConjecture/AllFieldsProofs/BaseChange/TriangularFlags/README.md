@@ -16,17 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [EisensteinDivi
 
 [TriangularFlags/Basic](Basic.lean) → [Ladder/Order](../../../AllFields/EisensteinDivisor/Ladder/Order.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L158) at line 158
+## Statement of `side_symm_lt_iff`
 
-~~~lean
-theorem eq_side' {D : Type} {Ω : Type} [Field Ω] {up : Bool} (t : Fin n → Ω) (y : D → Mat n Ω)
-~~~
+In this directory, [TriangularFlags.Basic](Basic.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LagrangeIdempotents.lean](LagrangeIdempotents.lean#L103) at line 103
+- $\lbrace \mathsf{up} : \mathsf{Bool} \rbrace$
 
-~~~lean
-theorem of_normal' {Ω D : Type} [Field Ω] [Group D] (ρ : D →* Mat n Ω) (δ : Fin (n + 1) → D →* Ω)
-~~~
+- $\lbrace l \thinspace k : \mathsf{Fin} \thinspace ( n + 1 ) \rbrace$
+
+The conclusion is
+
+$$
+( \mathsf{side} \thinspace \mathsf{up} ) . \mathsf{symm} \thinspace k \lt ( \mathsf{side} \thinspace \mathsf{up} ) . \mathsf{symm} \thinspace l \leftrightarrow \mathsf{Out} \thinspace \mathsf{up} \thinspace l \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem side_symm_lt_iff
+    {up : Bool}
+    {l k : Fin (n + 1)} :
+    (side up).symm k < (side up).symm l ↔ Out up l k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlagDefs"]
+    m1["Basic"]
+    m2["FlagExistence"]
+    m3["LagrangeIdempotents"]
+    m4["UnipotentConjugation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Ladder.FlagDefs](../../../AllFields/EisensteinDivisor/Ladder/FlagDefs.lean) · [TriangularFlags.Basic](Basic.lean) · [TriangularFlags.FlagExistence](FlagExistence.lean) · [TriangularFlags.LagrangeIdempotents](LagrangeIdempotents.lean) · [TriangularFlags.UnipotentConjugation](UnipotentConjugation.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 4 | [TriangularFlags/Basic](Basic.lean) → [Ladder/Order](../../../AllFields/EisensteinDivisor/Ladder/Order.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

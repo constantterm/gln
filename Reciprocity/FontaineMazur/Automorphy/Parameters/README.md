@@ -16,17 +16,44 @@ One exit from this directory is [LocalGlobalCompatibility](LocalGlobalCompatibil
 
 [Parameters/LocalGlobalCompatibility](LocalGlobalCompatibility.lean) → [Conclusions/Parameters](../../Conclusions/Parameters.lean) → [Conclusions/EveryField](../../Conclusions/EveryField.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalGlobalCompatibility.lean](LocalGlobalCompatibility.lean#L9) at line 9
+## Statement of `isUnramified_iff`
 
-~~~lean
-theorem geometricRepresentationsHaveTheirForms [Automorphy.Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] :
-~~~
+In this directory, [Parameters.Blocks](Blocks.lean#L130) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L19) at line 19
+The conclusion is
 
-~~~lean
-theorem exists_isLocalLanglands [Modularity] :
-~~~
+$$
+P . \mathsf{IsUnramified} \thinspace p \leftrightarrow \mathsf{Unr} \thinspace ( \varphi . \mathsf{fin} \thinspace ( \mathsf{placeAt} \thinspace p ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isUnramified_iff :
+    P.IsUnramified p ↔ Unr (φ.fin (placeAt p))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Places"]
+    m1["Blocks"]
+    m2["EpsilonExponent"]
+    m3["Reduction"]
+    m4["Tensor"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Parameters.Places](Places.lean) · [Parameters.Blocks](Blocks.lean) · [Parameters.EpsilonExponent](EpsilonExponent.lean) · [Parameters.Reduction](Reduction.lean) · [Parameters.Tensor](Tensor.lean)
 
 ## Subdirectories
 
@@ -80,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Conclusions | 1 | [Parameters/LocalGlobalCompatibility](LocalGlobalCompatibility.lean) → [Conclusions/Parameters](../../Conclusions/Parameters.lean) |
 | MainTheorems.lean | 1 | [Parameters/LocalGlobalCompatibility](LocalGlobalCompatibility.lean) → [Automorphy/MainTheorems](../MainTheorems.lean) |
 | NumberFields | 1 | [Parameters/Defs](Defs.lean) → [NumberFields/Statement](../NumberFields/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

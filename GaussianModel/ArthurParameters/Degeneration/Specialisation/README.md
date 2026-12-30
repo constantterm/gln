@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Degeneration/Ree
 
 [Specialisation/Main](Main.lean) → [ReesDegeneration/Main](../ReesDegeneration/Main.lean) → … 2 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L29) at line 29
+## Statement of `exists_bound`
 
-~~~lean
-theorem nonempty_special (good : R.rees.Good) (c : 𝒦.Sites) : Nonempty (R.rees.Special c) := have := Fact.mk good; ⟨(R.leads c).special⟩
-~~~
+In this directory, [Specialisation.CoreSubvariety](CoreSubvariety.lean#L156) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Degree.lean](Degree.lean#L151) at line 151
+- $( h : f \in \mathsf{sec} \thinspace X \thinspace g )$
 
-~~~lean
-theorem moduleKClass_core {w : R.M.Point} (o : R.Over w ((𝒦.chart c.2).pt y.base)) : moduleKClass _ (L.map.pull w.sheaf) = KGroup.of _ y.up.sheaf := by
-~~~
+The conclusion is
+
+$$
+\exists N , \forall n \ge N , P . q \thinspace ( \psi . \mathsf{coeff} \thinspace n \thinspace f ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (h : f ∈ sec X g) :
+    ∃ N, ∀ n ≥ N, P.q (ψ.coeff n f) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdditiveFunctions"]
+    m1["CoreSubvariety"]
+    m2["ThickeningEmbedding"]
+    m3["LeadingTerm"]
+    m4["DivisorKTheory"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Specialisation.AdditiveFunctions](AdditiveFunctions.lean) · [Specialisation.CoreSubvariety](CoreSubvariety.lean) · [FormalChart.ThickeningEmbedding](../FormalChart/ThickeningEmbedding.lean) · [FormalChart.LeadingTerm](../FormalChart/LeadingTerm.lean) · [Specialisation.DivisorKTheory](DivisorKTheory.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FormalChart | 1 | [Specialisation/Main](Main.lean) → [FormalChart/SpecialisationDegree](../FormalChart/SpecialisationDegree.lean) |
 | ReesDegeneration | 1 | [Specialisation/Main](Main.lean) → [ReesDegeneration/Main](../ReesDegeneration/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

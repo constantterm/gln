@@ -16,17 +16,65 @@ One exit from this directory is [CupProductCoboundary](CupProductCoboundary.lean
 
 [PeriodMapRank/CupProductCoboundary](CupProductCoboundary.lean) → [PeriodMapRank/CupProductModuloPrimePower](../../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/CupProductModuloPrimePower.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [CupProductCoboundary.lean](CupProductCoboundary.lean#L17) at line 17
+## Statement of `eq_zero_of_forms_vanish_atEveryPrime`
 
-~~~lean
-theorem cupIsCoboundaryModPow_periodMap_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (hC : ClassesOfPointAtEveryPrime p) (hE : GaussFieldAbelConverse.ExtensionStatement) (hD : EigenvalueShiftOp…
-~~~
+In this directory, [PeriodMapRank.FormsSpan](FormsSpan.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankAtLeastTwo.lean](RankAtLeastTwo.lean#L11) at line 11
+- $( \mathsf{hEx} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_linearIndependent_periods₃_atEveryPrime (hH : EtaExistsUnique p) (hC : ClassesOfPointAtEveryPrime p) {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (hl : z.Level)
-~~~
+- $\lbrace X : \mathbf{N2} \thinspace p \rbrace$
+
+- $\lbrace M : \mathbf{N3} \thinspace X \rbrace$
+
+- $( z : \mathsf{PtAtEveryPrime} \thinspace M )$
+
+- $( y : \mathsf{Fin} \thinspace M . h \to z . G . \mathsf{CC} )$
+
+- $( \mathsf{h1} : \forall j , z . G . \mathsf{frm} \thinspace ( z . c \thinspace j ) \thinspace y = 0 )$
+
+- $( \mathsf{h0} : \forall c : \mathsf{Fin} \thinspace M . h \to \mathbb{C} \mathbf{N4} [ p ] , M . \mathsf{FormHasWeight} \thinspace 0 \thinspace c \to z . G . \mathsf{frm} \thinspace c \thinspace y = 0 )$
+
+Here $\mathbf{N1}$ denotes `GenusZeroDataExistAtEveryPrime`, $\mathbf{N2}$ denotes `CtxAtEveryPrime`, $\mathbf{N3}$ denotes `ModAtEveryPrime`, $\mathbf{N4}$ denotes `_`.
+
+The conclusion is
+
+$$
+y = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_zero_of_forms_vanish_atEveryPrime
+    (hEx : GenusZeroDataExistAtEveryPrime p)
+    {X : CtxAtEveryPrime p}
+    {M : ModAtEveryPrime X}
+    (z : PtAtEveryPrime M)
+    (y : Fin M.h → z.G.CC)
+    (h1 : ∀ j, z.G.frm (z.c j) y = 0)
+    (h0 : ∀ c : Fin M.h → ℂ_[p], M.FormHasWeight 0 c → z.G.frm c y = 0) :
+    y = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Transport<br/>RankOne.TorsionTranslates.PeriodMapRank.FormsSpan"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TransportRankOne.TorsionTranslates.PeriodMapRank.FormsSpan"]
+    m3["RankOneForm"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GenusZero.Statements](../../../GenusZero/Statements.lean) · [PeriodMapRank.FormsSpan](FormsSpan.lean) · [PeriodMapRank.FormsSpan](../../../../../AbsoluteGrothendieckConjecture/TransportRankOne/TorsionTranslates/PeriodMapRank/FormsSpan.lean) · [PeriodMapRank.RankOneForm](RankOneForm.lean)
 
 ## Files here
 
@@ -58,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PeriodMapRank.lean | 2 | [PeriodMapRank/RankAtLeastTwo](RankAtLeastTwo.lean) → [TorsionTranslates/PeriodMapRank](../PeriodMapRank.lean) |
 | CompleteCurvesLocalTheorem | 1 | [PeriodMapRank/CupProductCoboundary](CupProductCoboundary.lean) → [PeriodMapRank/CupProductModuloPrimePower](../../../CompleteCurvesLocalTheorem/ClosedSurfaceGroups/PeriodMapRank/CupProductModuloPrimePower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

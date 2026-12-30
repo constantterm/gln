@@ -16,17 +16,47 @@ One exit from this directory is [Polynomials/Main](Polynomials/Main.lean), impor
 
 [Polynomials/Main](Polynomials/Main.lean) → [AmbientModel/MonomialModel](../../AllRanks/AmbientModel/MonomialModel.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Polynomials/Main.lean](Polynomials/Main.lean#L104) at line 104
+## Statement of `column_le`
 
-~~~lean
-theorem Levels.exists_fresh {S : Set Site} (c : S.Countable) : ∃ Λ : Levels W, Disjoint S Λ.sites := by
-~~~
+In this directory, [Planes.Equivalences](Equivalences.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices/Frame.lean](Matrices/Frame.lean#L195) at line 195
+- $( g )$
 
-~~~lean
-theorem stable_mod {Y : (Red V).Sub μ} (h : RedOn V F.sitesᶜ Y) : (F.mod V).Stable Y := by
-~~~
+The conclusion is
+
+$$
+\forall j , \mathsf{column} \thinspace g \thinspace j \le \mathsf{size} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem column_le
+    (g) :
+    ∀ j, column g j ≤ size g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Problem"]
+    m1["Equivalences"]
+    m2["Basic"]
+    m3["ColouredBoxValues"]
+    m4["BalancedDenominators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Planes.Problem](Problem.lean) · [Planes.Equivalences](Equivalences.lean) · [Planes.Basic](Basic.lean) · [Codes.ColouredBoxValues](Codes/ColouredBoxValues.lean) · [Planes.BalancedDenominators](BalancedDenominators.lean)
 
 ## Subdirectories
 
@@ -88,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenericSurface | 18 | [Degree/LineValues](Degree/LineValues.lean) → [Degree/MeanDegree](../GenericSurface/Degree/MeanDegree.lean) |
 | AllRanks | 9 | [Polynomials/Main](Polynomials/Main.lean) → [AmbientModel/MonomialModel](../../AllRanks/AmbientModel/MonomialModel.lean) |
 | Leaf | 5 | [Matrices/Frame](Matrices/Frame.lean) → [Heights/Basic](../Leaf/Heights/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [SchemeDimension](SchemeDimension.lean), importe
 
 [ChowGeometry/SchemeDimension](SchemeDimension.lean) → [SmoothProper/Resolution](../../EtaleCohomology/SmoothProper/Resolution.lean) → … 2 modules … → [Results/Main](../../../Main.lean) → [Results/All](../../../All.lean)
 
-From [SchemeDimension.lean](SchemeDimension.lean#L99) at line 99
+## Statement of `exists_ringKrullDim_eq_trdeg`
 
-~~~lean
-theorem exists_dense_smooth [PerfectField k] [IsIntegral X] [LocallyOfFiniteType f] (d : ℕ) (h : topologicalKrullDim X = d) :
-~~~
+In this directory, [ChowGeometry.KrullDimension](KrullDimension.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOnFibre.lean](DegreeOnFibre.lean#L150) at line 150
+- $[ \mathsf{IsDomain} \thinspace A ]$
 
-~~~lean
-theorem st_degreeAt : St_degreeAt := by
-~~~
+- $[ \mathsf{Algebra} . \mathsf{FiniteType} \thinspace k \thinspace A ]$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , \mathsf{ringKrullDim} \thinspace A = n \land \mathsf{Algebra} . \mathsf{trdeg} \thinspace k \thinspace A = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ringKrullDim_eq_trdeg
+    [IsDomain A]
+    [Algebra.FiniteType k A] :
+    ∃ n : ℕ, ringKrullDim A = n ∧ Algebra.trdeg k A = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KrullDimension"]
+    m1["SchemeDimension"]
+    m2["Resolution"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[ChowGeometry.KrullDimension](KrullDimension.lean) · [ChowGeometry.SchemeDimension](SchemeDimension.lean) · [SmoothProper.Resolution](../../EtaleCohomology/SmoothProper/Resolution.lean)
 
 ## Files here
 
@@ -72,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EtaleCohomology | 2 | [ChowGeometry/SchemeDimension](SchemeDimension.lean) → [SmoothProper/Dimension](../../EtaleCohomology/SmoothProper/Dimension.lean) |
 | ChowCohomology | 1 | [ChowGeometry/StandardChart](StandardChart.lean) → [ChowCohomology/LocalClass](../ChowCohomology/LocalClass.lean) |
 | Schemes | 1 | [ChowGeometry/SchemeDimension](SchemeDimension.lean) → [ProjectiveSpace/GenericSmoothness](../../Schemes/ProjectiveSpace/GenericSmoothness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

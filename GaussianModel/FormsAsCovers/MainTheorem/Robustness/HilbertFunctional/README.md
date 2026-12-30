@@ -16,17 +16,42 @@ One exit from this directory is [TranslationDirectImage](TranslationDirectImage.
 
 [HilbertFunctional/TranslationDirectImage](TranslationDirectImage.lean) → [TotalSpace/AtlasTranslates](../Assembly/TotalSpace/AtlasTranslates.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TranslationDirectImage.lean](TranslationDirectImage.lean#L89) at line 89
+## Statement of `const_hom`
 
-~~~lean
-theorem deep (m : ∀ i, SameDegrees (H i) (H i) ρ) (maps : ∀ i, ∀ z ∈ Z i, 0 ≤ z ∧ z ∘ ρ ∈ Z' i) (h : HasDeep X₀ l p Z t a) :
-~~~
+In this directory, [HilbertFunctional.CountableGroupAtlas](CountableGroupAtlas.lean#L56) gives the following theorem. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L70) at line 70
+The conclusion is
 
-~~~lean
-theorem HasDeep.on {W} (h : HasDeep X l p (fun i => insert W (Z i)) t Δ) {ι : Type} {𝒰 : Filter ι} {s : ι → I} (lim : Tendsto s 𝒰 l) (R : ι → Type) [∀ i, Ring (R i)]
-~~~
+$$
+\forall k \thinspace a , ( h . \mathsf{hom} . \mathsf{change} \thinspace k ) . j \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_hom :
+    ∀ k a, (h.hom.change k).j a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TranslationDirectImage"]
+    m1["CountableGroupAtlas"]
+    m2["TranslatedComplex"]
+    m3["AtlasRefinement"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[HilbertFunctional.TranslationDirectImage](TranslationDirectImage.lean) · [HilbertFunctional.CountableGroupAtlas](CountableGroupAtlas.lean) · [HodgeBound.TranslatedComplex](../HodgeBound/TranslatedComplex.lean) · [TestProducts.AtlasRefinement](../../FarBound/Wild/Square/TestProducts/AtlasRefinement.lean)
 
 ## Files here
 
@@ -65,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Covers | 2 | [HilbertFunctional/Defs](Defs.lean) → [Covers/Defs](../Covers/Defs.lean) |
 | Diagonal | 1 | [HilbertFunctional/TranslationDirectImage](TranslationDirectImage.lean) → [LatticeTranslates/LatticeNorms](../../Diagonal/LatticeTranslates/LatticeNorms.lean) |
 | FineSheaves | 1 | [HilbertFunctional/TranslationDirectImage](TranslationDirectImage.lean) → [FineSheaves/FullNorm](../FineSheaves/FullNorm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Integrality](Integrality.lean), imported by [Ef
 
 [ModularCone/Integrality](Integrality.lean) → [Tangent/Main](../Tangent/Main.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Integrality.lean](Integrality.lean#L25) at line 25
+## Statement of `exists_conjugate`
 
-~~~lean
-theorem heightTransfer : HeightTransfer := heightTransfer_of integrality
-~~~
+In this directory, [ModularCone.Charts](Charts.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L20) at line 20
+- $\lbrace p : \mathsf{Option} \thinspace \kappa \to \mathbb{C} \rbrace$
 
-~~~lean
-structure System (σ ι S : Type) [Fintype σ] [Fintype ι] [Fintype S] (B : ℕ) where
-~~~
+- $( \mathsf{hp} : p \in X . \mathsf{subcone} \thinspace y \thinspace f )$
+
+- $( s^{\prime} : S )$
+
+The conclusion is
+
+$$
+\exists x : \mathbb{C} \times ( \sigma \to \mathbb{C} ) , x . 2 \in X . \mathsf{domain} \land \mathsf{chart} \thinspace X \thinspace y \thinspace f \thinspace s^{\prime} \thinspace x = p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_conjugate
+    {p : Option κ → ℂ}
+    (hp : p ∈ X.subcone y f)
+    (s' : S) :
+    ∃ x : ℂ × (σ → ℂ), x.2 ∈ X.domain ∧ chart X y f s' x = p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Charts"]
+    m2["Integrality"]
+    m3["Main"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[ModularCone.Statement](Statement.lean) · [ModularCone.Charts](Charts.lean) · [ModularCone.Integrality](Integrality.lean) · [Tangent.Main](../Tangent/Main.lean) · [Tangent.Defs](../Tangent/Defs.lean)
 
 ## Files here
 
@@ -60,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Fourier | 2 | [ModularCone/Statement](Statement.lean) → [Fourier/RootsOfUnitySums](../Fourier/RootsOfUnitySums.lean) |
 | Tangent | 2 | [ModularCone/Integrality](Integrality.lean) → [Tangent/Main](../Tangent/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

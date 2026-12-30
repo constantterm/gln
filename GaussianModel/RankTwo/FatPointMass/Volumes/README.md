@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/FatPoint
 
 [Volumes/Main](Main.lean) → [FatPointMass/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L28) at line 28
+## Statement of `fixed_member`
 
-~~~lean
-theorem HasDrop.hasMass : S.HasMass := by
-~~~
+In this directory, [Volumes.PositiveVolumePair](PositiveVolumePair.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HammingBinomialProportion.lean](HammingBinomialProportion.lean#L29) at line 29
+- $( m )$
 
-~~~lean
-theorem tendsto_share (r : rk A < 1) (p : 0 ≤ β) (l : β * (1 - rk A) < exc Z A) : Tendsto (fun n : ℕ =>
-~~~
+The conclusion is
+
+$$
+T . \mathsf{Fixed} \thinspace ( e . \mathsf{sys} \thinspace ( S . \mathsf{sys} \thinspace m ) ) \land \forall i , ( T . \mathsf{cls} \thinspace ( e . \mathsf{sys} \thinspace ( S . \mathsf{sys} \thinspace m ) ) ) . 1 \thinspace i = m . \mathsf{scale} \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_member
+    (m) :
+    T.Fixed (e.sys (S.sys m)) ∧ ∀ i, (T.cls (e.sys (S.sys m))).1 i = m.scale i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PositiveVolumePair"]
+    m2["Family"]
+    m3["NefClasses"]
+    m4["IdealHullGap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FatPointMass.Defs](../Defs.lean) · [Volumes.PositiveVolumePair](PositiveVolumePair.lean) · [ClassCalculus.Family](../../BaseChange/ClassCalculus/Family.lean) · [ClassCalculus.NefClasses](../../BaseChange/ClassCalculus/NefClasses.lean) · [Volumes.IdealHullGap](IdealHullGap.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FatDiagonals | 1 | [Volumes/Main](Main.lean) → [FatDiagonals/Colength](../FatDiagonals/Colength.lean) |
 | Main.lean | 1 | [Volumes/Main](Main.lean) → [FatPointMass/Main](../Main.lean) |
 | SteinbergRankThree | 1 | [Volumes/HammingBinomialProportion](HammingBinomialProportion.lean) → [LoomisWhitney/TensorPower](../../../SteinbergRankThree/GaussPoints/Multiplicity/LoomisWhitney/TensorPower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

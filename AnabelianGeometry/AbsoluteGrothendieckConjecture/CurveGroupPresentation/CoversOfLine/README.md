@@ -16,17 +16,47 @@ One exit from this directory is [OpenSubgroupOfLine](OpenSubgroupOfLine.lean), i
 
 [CoversOfLine/OpenSubgroupOfLine](OpenSubgroupOfLine.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OpenSubgroupOfLine.lean](OpenSubgroupOfLine.lean#L21) at line 21
+## Statement of `algebraMap_X_sub_C_ratFunc`
 
-~~~lean
-theorem openSubgroupOfLine_statement : Cov_Cut := by
-~~~
+In this directory, [CoversOfLine.UnbranchedInertia](UnbranchedInertia.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenCurveQuotient.lean](OpenCurveQuotient.lean#L17) at line 17
+- $( a : k )$
 
-~~~lean
-theorem openCurveCuspQuotient_statement : OpenCurveCuspQuotient := by
-~~~
+The conclusion is
+
+$$
+\mathsf{algebraMap} \thinspace k [ X ] \thinspace ( \mathsf{RatFunc} \thinspace k ) \thinspace ( X - C \thinspace a ) = \mathsf{RatFunc} . X - \mathsf{RatFunc} . C \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem algebraMap_X_sub_C_ratFunc
+    (a : k) :
+    algebraMap k[X] (RatFunc k) (X - C a) = RatFunc.X - RatFunc.C a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["UnbranchedInertia"]
+    m2["FiniteExtension<br/>Restriction"]
+    m3["InertiaImages"]
+    m4["InertiaOutsidePoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveGroupPresentation.Statement](../Statement.lean) · [CoversOfLine.UnbranchedInertia](UnbranchedInertia.lean) · [Assembly.FiniteExtensionRestriction](../../ProPCurveGroup/Assembly/FiniteExtensionRestriction.lean) · [KummerTheory.InertiaImages](../../ProPCurveGroup/KummerTheory/InertiaImages.lean) · [CoversOfLine.InertiaOutsidePoints](InertiaOutsidePoints.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Theorems.lean | 2 | [CoversOfLine/OpenCurveQuotient](OpenCurveQuotient.lean) → [CurveGroupPresentation/Theorems](../Theorems.lean) |
 | CoverRootsOfUnity | 1 | [CoversOfLine/InertiaOutsidePoints](InertiaOutsidePoints.lean) → [CoverRootsOfUnity/Main](../CoverRootsOfUnity/Main.lean) |
 | ReciprocityLaw | 1 | [CoversOfLine/OpenSubgroupOfLine](OpenSubgroupOfLine.lean) → [Skeleta/CurvePlaces](../../../ReciprocityLaw/Degeneration/Skeleta/CurvePlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

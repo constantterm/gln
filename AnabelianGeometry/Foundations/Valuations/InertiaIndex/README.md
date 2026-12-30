@@ -16,17 +16,57 @@ One exit from this directory is [MainKummer](MainKummer.lean), imported by [Fund
 
 [InertiaIndex/MainKummer](MainKummer.lean) → [GenericTower/Reduction](../../FundamentalGroups/GenericTower/Reduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MainKummer.lean](MainKummer.lean#L12) at line 12
+## Statement of `tower_restrictNormalHom_eq_one_iff`
 
-~~~lean
-theorem kummerRamificationIndex_holds : KummerRamificationIndex := by
-~~~
+In this directory, [InertiaIndex.PlaceBelowKummer](PlaceBelowKummer.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteGaloisLayersKummer.lean](FiniteGaloisLayersKummer.lean#L42) at line 42
+- $( M : \mathbf{N1} \thinspace L \thinspace ( \mathsf{twT} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S ) )$
 
-~~~lean
-theorem card_aut_fixedField_eq_index_tower (N : Subgroup (towerGaloisGroup₂ k L A l S)) [N.Normal]
-~~~
+- $[ \mathsf{Normal} \thinspace L \thinspace M ]$
+
+$$
+( g : \mathbf{N2}_{2} \thinspace k \thinspace L \thinspace A \thinspace l \thinspace S )
+$$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `towerGaloisGroup`, $\mathbf{N3}$ denotes `restrictNormalHom`.
+
+The conclusion is
+
+$$
+\mathsf{AlgEquiv} . \mathbf{N3} \thinspace M \thinspace g = 1 \leftrightarrow \forall y \in M , g \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tower_restrictNormalHom_eq_one_iff
+    (M : IntermediateField L (twT k L A l S))
+    [Normal L M]
+    (g : towerGaloisGroup₂ k L A l S) :
+    AlgEquiv.restrictNormalHom M g = 1 ↔ ∀ y ∈ M, g y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteGaloisLayersKummer"]
+    m1["PlaceBelowKummer"]
+    m2["Iterated<br/>CongruencesKummer"]
+    m3["DegreeZeroClasses"]
+    m4["StabiliserCyclicKummer"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertiaIndex.FiniteGaloisLayersKummer](FiniteGaloisLayersKummer.lean) · [InertiaIndex.PlaceBelowKummer](PlaceBelowKummer.lean) · [InertiaIndex.IteratedCongruencesKummer](IteratedCongruencesKummer.lean) · [DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [InertiaIndex.StabiliserCyclicKummer](StabiliserCyclicKummer.lean)
 
 ## Files here
 
@@ -63,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [InertiaIndex/MainKummer](MainKummer.lean) → [GenericTower/Reduction](../../FundamentalGroups/GenericTower/Reduction.lean) |
 | GaloisCohomology | 2 | [InertiaIndex/IteratedCongruencesKummer](IteratedCongruencesKummer.lean) → [KummerTheory/Transport](../../GaloisCohomology/KummerTheory/Transport.lean) |
 | Curves | 1 | [InertiaIndex/FiniteGaloisLayersKummer](FiniteGaloisLayersKummer.lean) → [UnramifiedCharacters/InertiaMovesRoot](../../Curves/UnramifiedCharacters/InertiaMovesRoot.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

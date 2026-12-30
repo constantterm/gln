@@ -16,17 +16,49 @@ One exit from this directory is [ConjugationInvariance](ConjugationInvariance.le
 
 [SingleFactorLifting/ConjugationInvariance](ConjugationInvariance.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConjugationInvariance.lean](ConjugationInvariance.lean#L1960) at line 1960
+## Statement of `Three.inj`
 
-~~~lean
-theorem bMain (c : UnitaryBaseChange.ClozelU) : B.Main := B.main X.single_factor_transfer_holds X.bHs (X.bCore c) X.bDe B.dn B.tw X.htw H.p92
-~~~
+In this directory, [SingleFactorLifting.ConjugationInvariance](ConjugationInvariance.lean#L1183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalExactness.lean](LocalExactness.lean#L557) at line 557
+- $( \mathsf{th} : \mathsf{Three} \thinspace c \thinspace k \thinspace D \thinspace A \thinspace B \thinspace w \thinspace q \thinspace t \thinspace \theta \thinspace b )$
 
-~~~lean
-theorem baseChangeForTwists_of_out (out : B.Out) : TensorProductLocalParameters.BaseChangeForTwists := by
-~~~
+The conclusion is
+
+$$
+\forall i \thinspace j , q \thinspace i = q \thinspace j \to i = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Three.inj
+    (th : Three c k D A B w q t θ b) :
+    ∀ i j, q i = q j → i = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfTypes"]
+    m1["ConjugationInvariance"]
+    m2["HarrisTrick"]
+    m3["KillingTameCharacters"]
+    m4["FromCohomology"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SingleFactorLifting.ChangeOfTypes](ChangeOfTypes.lean) · [SingleFactorLifting.ConjugationInvariance](ConjugationInvariance.lean) · [SingleFactorLifting.HarrisTrick](HarrisTrick.lean) · [SingleFactorLifting.KillingTameCharacters](KillingTameCharacters.lean) · [TensorProduct.FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) · [TensorProductLifting.Main](../TensorProductLifting/Main.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TensorProductLifting | 2 | [SingleFactorLifting/ConjugationInvariance](ConjugationInvariance.lean) → [TensorProductLifting/Main](../TensorProductLifting/Main.lean) |
 | Assembly | 1 | [SingleFactorLifting/ConjugationInvariance](ConjugationInvariance.lean) → [TensorProduct/FromCohomology](../../Assembly/TensorProduct/FromCohomology.lean) |
 | Crystallinity | 1 | [SingleFactorLifting/QuadraticStep](QuadraticStep.lean) → [Crystallinity/ResidualFields](../Crystallinity/ResidualFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

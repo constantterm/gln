@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [Eigenforms/Nodes
 
 [RootsOnCover/Main](Main.lean) → [Nodes/Curves](../../../../../ProPReciprocityLaw/Eigenforms/Nodes/Curves.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `form_and_eq_zero_of_mem_longestWordImages`
 
-~~~lean
-theorem rk_holds : BoundedRankOnLayersAbelian := by
-~~~
+In this directory, [RootsOnCover.Basic](Basic.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L111) at line 111
+- $( \mathsf{mx} : \mathsf{Mx} \thinspace D \thinspace k )$
 
-~~~lean
-theorem rk_tr (rt : UnipotentRoots) (ro : RootsMapOntoRoots) (le : U ≤ O) (m : t ∈ D) (e : IsOpenInvariant t U) (e' : IsOpenInvariant t O) (g : ∃ N, IsUnipotentLogarithm U t N) : (∃ (r : ℕ) (c : Fin r →…
-~~~
+- $\lbrace f \rbrace$
+
+- $( m : f \in \mathbf{N1} \thinspace D \thinspace k \thinspace U )$
+
+Here $\mathbf{N1}$ denotes `LongestWordImages`, $\mathbf{N2}$ denotes `IsZeroExtendedHom`, $\mathbf{N3}$ denotes `SaturatedLogarithmImage`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace U \thinspace f \land \forall b \in \mathbf{N3} \thinspace D \thinspace U , f \thinspace b = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_and_eq_zero_of_mem_longestWordImages
+    (mx : Mx D k)
+    {f}
+    (m : f ∈ LongestWordImages D k U) :
+    IsZeroExtendedHom U f ∧ ∀ b ∈ SaturatedLogarithmImage D U, f b = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TransferStatements"]
+    m1["Basic"]
+    m2["ClassStabilizer"]
+    m3["FrattiniQuotient"]
+    m4["Ascent"]
+    m5["Words"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AffineAction.TransferStatements](../../TransferStatements.lean) · [RootsOnCover.Basic](Basic.lean) · [UniversalNorms.ClassStabilizer](../../../UniversalNorms/ClassStabilizer.lean) · [DerivedGroup.FrattiniQuotient](../../../WeightsOfLogarithms/DerivedGroup/FrattiniQuotient.lean) · [RootsOnCover.Ascent](Ascent.lean) · [BoundedCoefficients.Words](../../Unipotent/BoundedCoefficients/Words.lean)
 
 ## Files here
 
@@ -60,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Towers | 2 | [RootsOnCover/Basic](Basic.lean) → [Multiplier/FormsOnRoots](../../Towers/Multiplier/FormsOnRoots.lean) |
 | IntegralWords | 1 | [RootsOnCover/Basic](Basic.lean) → [IntegralWords/Main](../IntegralWords/Main.lean) |
 | Nondegeneracy.lean | 1 | [RootsOnCover/Main](Main.lean) → [UniversalNorms/Nondegeneracy](../Nondegeneracy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

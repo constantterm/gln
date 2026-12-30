@@ -16,17 +16,56 @@ One exit from this directory is [AnalyticBounds](AnalyticBounds.lean), imported 
 
 [CommutatorFunctionals/AnalyticBounds](AnalyticBounds.lean) → [AllJets/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AnalyticBounds.lean](AnalyticBounds.lean#L19) at line 19
+## Statement of `hom_mem_boundedLipschitzAlgebra_atEveryPrime`
 
-~~~lean
-theorem analyticBounds_of_lowDegreeFormRelations_atEveryPrime (p : ℕ) [Fact p.Prime] (hT : TensorStep) : CommutatorFunctionalAnalyticBoundsAtEveryPrime p := by
-~~~
+In this directory, [CommutatorFunctionals.LipschitzFunctions](LipschitzFunctions.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Measures.lean](Measures.lean#L72) at line 72
+- $( \mathsf{hC} : \mathbf{N1} \thinspace p \thinspace \rho )$
 
-~~~lean
-theorem exists_limit_measure_translation_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hV : IsOpen (V : Set F)) (hb : FunctionalHasOrder ρ L a b) (hv : FunctionalVanishesToOrder ρ L a b) {h : V → ℂ_[p]}
-~~~
+- $( \mathsf{hV} : \mathsf{IsOpen} \thinspace ( V : \mathsf{Set} \thinspace F ) )$
+
+- $\lbrace \varphi : V \to \mathbb{C} \mathbf{N2} [ p ] \rbrace$
+
+- $( h : \varphi \in \mathbf{N3} \thinspace p \thinspace V )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`, $\mathbf{N2}$ denotes `_`, $\mathbf{N3}$ denotes `HomsKillingCusps`, $\mathbf{N4}$ denotes `boundedLipschitzAlgebra`.
+
+The conclusion is
+
+$$
+\varphi \in \mathbf{N4} \thinspace p \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hom_mem_boundedLipschitzAlgebra_atEveryPrime
+    (hC : CtxAtEveryPrime p ρ)
+    (hV : IsOpen (V : Set F))
+    {φ : V → ℂ_[p]}
+    (h : φ ∈ HomsKillingCusps p V) :
+    φ ∈ boundedLipschitzAlgebra p V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>AllJets.CommutatorFunctionals.LipschitzFunctions"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.All<br/>Jets.CommutatorFunctionals.LipschitzFunctions"]
+    m2["Main"]
+    m3["Measures"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CommutatorFunctionals.LipschitzFunctions](../../../../AbsoluteGrothendieckConjecture/AllJets/CommutatorFunctionals/LipschitzFunctions.lean) · [CommutatorFunctionals.LipschitzFunctions](LipschitzFunctions.lean) · [InductionSteps.Main](../../FirstOrderJets/InductionSteps/Main.lean) · [CommutatorFunctionals.Measures](Measures.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CommutatorFunctionals/AnalyticBounds](AnalyticBounds.lean) → [AllJets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

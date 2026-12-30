@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [GenusOneOnePunct
 
 [Commutant/Main](Main.lean) → [LeadingTerms/Centraliser](../../GenusOneOnePuncture/LeadingTerms/Centraliser.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L40) at line 40
+## Statement of `IsUniversalCharacterData.universal_cocycle_apply_one`
 
-~~~lean
-theorem onePunctureCommutant_RC_of_AN_K0 : LogarithmConvergenceBounds₂ → K0 → CommutantIndependentOfCentre := fun an _ p _ X σ _ V y ch ch' c c' u u' h => by
-~~~
+In this directory, [Commutant.GrowthBound](GrowthBound.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L26) at line 26
+- $( k )$
 
-~~~lean
-theorem universalCharacter_of_RP (_ : FamiliesFromGenerators₂) : UniversalCharacterExists₂ := by
-~~~
+The conclusion is
+
+$$
+c \thinspace k \thinspace 1 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsUniversalCharacterData.universal_cocycle_apply_one
+    (k) :
+    c k 1 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeriesLinearity"]
+    m1["GrowthBound"]
+    m2["OnePuncture<br/>FrameStatements"]
+    m3["Reduction"]
+    m4["Main"]
+    m5["TwoCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IntegralFamilies.SeriesLinearity](../../RepresentationDeformations/IntegralFamilies/SeriesLinearity.lean) · [Commutant.GrowthBound](GrowthBound.lean) · [SurfaceGroupActions.OnePunctureFrameStatements](../../OnePunctureFrameStatements.lean) · [Rows.Reduction](../../PadicSimpson/Rows/Reduction.lean) · [Commutant.Main](Main.lean) · [ScalarCommutant.TwoCharacters](../../ScalarCommutant/TwoCharacters.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusOneOnePuncture | 3 | [Commutant/Main](Main.lean) → [LeadingTerms/Centraliser](../../GenusOneOnePuncture/LeadingTerms/Centraliser.lean) |
 | Assembly | 2 | [Commutant/Main](Main.lean) → [Assembly/Reduction](../Assembly/Reduction.lean) |
 | ScalarCommutant | 1 | [Commutant/GrowthBound](GrowthBound.lean) → [ScalarCommutant/TwoCharacters](../../ScalarCommutant/TwoCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

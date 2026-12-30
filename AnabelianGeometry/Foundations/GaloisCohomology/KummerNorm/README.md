@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Constan
 
 [KummerNorm/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) → … 22 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `zz_ne_zero₂`
 
-~~~lean
-theorem conclusionNormDescent_proof : ConclusionNormDescent := by
-~~~
+In this directory, [KummerNorm.KummerCharacter](KummerCharacter.lean#L35) gives the following theorem. Section variables and instances remain in scope.
 
-From [Transfer.lean](Transfer.lean#L43) at line 43
+Here $\mathbf{N1}$ denotes `ratFuncVariableInClosure`.
 
-~~~lean
-theorem normDescent_psi (hp : p.Prime) {n : ℕ} (hn : ¬ p ∣ n) {f w : Cl K'} (hw : w ^ n = f)
-~~~
+The conclusion is
+
+$$
+( \mathbf{N1} : \mathsf{Cl} \thinspace ( \mathsf{RatFunc} \thinspace F ) ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem zz_ne_zero₂ :
+    (ratFuncVariableInClosure : Cl (RatFunc F)) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetRepresentatives"]
+    m1["KummerCharacter"]
+    m2["FixedElements"]
+    m3["Main"]
+    m4["Transfer"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KummerNorm.CosetRepresentatives](CosetRepresentatives.lean) · [KummerNorm.KummerCharacter](KummerCharacter.lean) · [KummerNorm.FixedElements](FixedElements.lean) · [KummerNorm.Main](Main.lean) · [KummerNorm.Transfer](Transfer.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [KummerNorm/Main](Main.lean) → [ConstantBaseChange/FromChoice](../../Assembly/ConstantBaseChange/FromChoice.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

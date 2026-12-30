@@ -16,17 +16,47 @@ One exit from this directory is [TowerLaws/PrimitiveLevel](TowerLaws/PrimitiveLe
 
 [TowerLaws/PrimitiveLevel](TowerLaws/PrimitiveLevel.lean) → [Systems/Specialisation](../GaloisRepresentations/Systems/Specialisation.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TowerLaws/PrimitiveLevel.lean](TowerLaws/PrimitiveLevel.lean#L59) at line 59
+## Statement of `quadraticCharacter_eq_one_or_mul_sigma`
 
-~~~lean
-theorem Cong.trans (h : Cong p Λ P Q n) (h' : Cong p Λ Q F m) : Cong p Λ P F (m * n) := by
-~~~
+In this subtree, [Exponent.Characters](Exponent/Characters.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerDefs.lean](TowerDefs.lean#L9) at line 9
+- $( g )$
 
-~~~lean
-theorem SliceTheory.Fld.z (L : SliceTheory.Fld D) : Z.Reached D.toR L.U := by
-~~~
+The conclusion is
+
+$$
+\mathsf{omG} \thinspace O \thinspace L \thinspace g = 1 \lor \mathsf{omG} \thinspace O \thinspace L \thinspace ( g \cdot \mathsf{sg} \thinspace L ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem quadraticCharacter_eq_one_or_mul_sigma
+    (g) :
+    omG O L g = 1 ∨ omG O L (g * sg L) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Characters"]
+    m2["AuxiliaryCharacter"]
+    m3["SeparationArc"]
+    m4["Zeros"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Slice.Defs](Defs.lean) · [Exponent.Characters](Exponent/Characters.lean) · [AbelianLayers.AuxiliaryCharacter](../../TwistPolynomials/CanonicalMatrices/AbelianLayers/AuxiliaryCharacter.lean) · [Slice.SeparationArc](SeparationArc.lean) · [Exponent.Zeros](Exponent/Zeros.lean)
 
 ## Subdirectories
 
@@ -108,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Bundles | 5 | [Slice/TowerDefs](TowerDefs.lean) → [Bundles/AnalyticTower](../Bundles/AnalyticTower.lean) |
 | GaloisRepresentations | 2 | [Slice/GaloisSlices](GaloisSlices.lean) → [Assembly/Bundles](../GaloisRepresentations/Assembly/Bundles.lean) |
 | LeadingForms | 2 | [Slice/Main](Main.lean) → [LeadingForms/Compatibility](../LeadingForms/Compatibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

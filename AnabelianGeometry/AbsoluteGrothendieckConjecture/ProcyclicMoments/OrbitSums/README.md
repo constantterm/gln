@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [OrbitSums/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L9) at line 9
+## Statement of `int_coeff_int`
 
-~~~lean
-theorem scalarOrbitSumBound_holds (p : ℕ) [Fact p.Prime] : ScalarOrbitSumBound p :=
-~~~
+In this directory, [OrbitSums.IntegralExpansion](IntegralExpansion.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L8) at line 8
+- $( i \thinspace j : \mathbb{N} )$
 
-~~~lean
-def ScalarOrbitSumBound : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists c : \mathbb{Z} , ( ( X - C \thinspace ( 1 : \mathbb{Q} \mathbf{N1} [ p ] ) )^{i} ) . \mathsf{coeff} \thinspace j = ( c : \mathbb{Q} \mathbf{N1} [ p ] )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem int_coeff_int
+    (i j : ℕ) :
+    ∃ c : ℤ, ((X - C (1 : ℚ_[p])) ^ i).coeff j = (c : ℚ_[p])
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralCoordinates"]
+    m1["IntegralExpansion"]
+    m2["OrbitSums.Main"]
+    m3["ProcyclicMoments.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OrbitSums.IntegralCoordinates](IntegralCoordinates.lean) · [OrbitSums.IntegralExpansion](IntegralExpansion.lean) · [OrbitSums.Main](Main.lean) · [ProcyclicMoments.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LatticeSliceGrowth | 2 | [OrbitSums/Main](Main.lean) → [LatticeSliceGrowth/Theorem](../LatticeSliceGrowth/Theorem.lean) |
 | Main.lean | 1 | [OrbitSums/Main](Main.lean) → [ProcyclicMoments/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

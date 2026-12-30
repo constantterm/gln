@@ -16,17 +16,47 @@ One exit from this directory is [PeterWeyl](PeterWeyl.lean), imported by [Finite
 
 [CompactGroups/PeterWeyl](PeterWeyl.lean) → [Cells/LinearFlows](../../../FiniteCovers/Cells/LinearFlows.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PeterWeyl.lean](PeterWeyl.lean#L66) at line 66
+## Statement of `exists_centralizes`
 
-~~~lean
-theorem exists_rep [T2Space G] {V : Set G} (n : V ∈ 𝓝 1) :
-~~~
+In this directory, [CompactGroups.SplitExtension](SplitExtension.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitExtension.lean](SplitExtension.lean#L112) at line 112
+- $( t )$
 
-~~~lean
-theorem exists_section {Z : Type} [Group Z] [TopologicalSpace Z] [IsTopologicalGroup Z] [T2Space Z] (p : Z →* Multiplicative ℝ)
-~~~
+The conclusion is
+
+$$
+\exists z , p \thinspace z = t \land \forall g , p \thinspace g = 1 \to \mathsf{Commute} \thinspace z \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_centralizes
+    (t) :
+    ∃ z, p z = t ∧ ∀ g, p g = 1 → Commute z g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearlyInnerAutomorphisms"]
+    m1["SplitExtension"]
+    m2["CompactDual"]
+    m3["Main"]
+    m4["Group"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactGroups.NearlyInnerAutomorphisms](NearlyInnerAutomorphisms.lean) · [CompactGroups.SplitExtension](SplitExtension.lean) · [Hecke.CompactDual](../../Hecke/CompactDual.lean) · [CompactGroups.Main](Main.lean) · [Symmetry.Group](../../CodesAndCurves/Symmetry/Group.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergRankThree | 3 | [CompactGroups/PeterWeyl](PeterWeyl.lean) → [CompactImage/PeterWeyl](../../../SteinbergRankThree/Automorphic/CompactImage/PeterWeyl.lean) |
 | CodesAndCurves | 1 | [CompactGroups/SplitExtension](SplitExtension.lean) → [Symmetry/Group](../../CodesAndCurves/Symmetry/Group.lean) |
 | CompactLieGroups | 1 | [CompactGroups/Main](Main.lean) → [CompactLieGroups/Defs](../../CompactLieGroups/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [EventualLattices](EventualLattices.lean), impor
 
 [Modules/EventualLattices](EventualLattices.lean) → [FarClasses/LimitSolutions](../../../SignComparison/FarClasses/LimitSolutions.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [EventualLattices.lean](EventualLattices.lean#L129) at line 129
+## Statement of `lat_move`
 
-~~~lean
-theorem exists_pads_off_sites : ∃ (Θ : ℕ → ℝ) (𝒴 : ℕ → Set _), (∀ i, 0 < Θ i) ∧ (∀ k, 𝒴 k ∈ 𝓕.complete (c.kind k)) ∧ ∀ y : ℕ → _, (∀ k, y k ∈ 𝒴 k) →
-~~~
+In this directory, [Modules.PresentationBasis](PresentationBasis.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L76) at line 76
+- $( N : \mathsf{Space} \thinspace K \thinspace P )$
 
-~~~lean
-theorem hasModules [HasCopies L] [Imitations Q] [Q.HasMembers C] [ValuedLimits] [Counted F.surface] (w : (𝒜.withFrames 𝓕).Q.IsGeneric F.surface.w)
-~~~
+The conclusion is
+
+$$
+( N . \mathsf{move} \thinspace g ) . \mathsf{lat} = \mathsf{move} \thinspace g \thinspace N . \mathsf{lat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lat_move
+    (N : Space K P) :
+    (N.move g).lat = move g N.lat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["PresentationBasis"]
+    m2["Basis"]
+    m3["LatticeMaps"]
+    m4["EventualLattices"]
+    m5["SmallerDepthRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Modules.Defs](Defs.lean) · [Modules.PresentationBasis](PresentationBasis.lean) · [Modules.Basis](Basis.lean) · [Modules.LatticeMaps](LatticeMaps.lean) · [Modules.EventualLattices](EventualLattices.lean) · [Modules.SmallerDepthRelations](SmallerDepthRelations.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HasPresentations.lean | 1 | [Modules/Defs](Defs.lean) → [CompleteSystems/HasPresentations](../HasPresentations.lean) |
 | Main.lean | 1 | [Modules/Main](Main.lean) → [CompleteSystems/Main](../Main.lean) |
 | SteinbergForms | 1 | [Modules/LatticeMaps](LatticeMaps.lean) → [Purity/FibresToLists](../../../../SteinbergForms/HodgeMetric/Purity/FibresToLists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

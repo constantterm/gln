@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ShtukaField/Refi
 
 [Clusters/Main](Main.lean) → [Refinements/ClusterCentres](../../ShtukaField/Refinements/ClusterCentres.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `near_X`
 
-~~~lean
-theorem RankTwoForms.Planes.Frame.clusters (F : Frame W Q) (F' : Frame W Q') (p : Nat.Primes) (power : ∃ n, q = (p : ℕ) ^ n) (pos : 0 < Q.scale)
-~~~
+In this directory, [Clusters.Interpolation](Interpolation.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Blocks.lean](Blocks.lean#L80) at line 80
+- $( \eta \thinspace c )$
 
-~~~lean
-theorem LikeJets.mem (H : LikeJets 𝒜 (δ * ε) c w Ω y) (h : Centres R c δ) (p : Powers R ε) (n : ε ≠ 0) (kills : 𝒜.Kills fun i => ε ^ Q.len θ i)
-~~~
+The conclusion is
+
+$$
+\mathsf{near} \thinspace \eta \thinspace c \thinspace X = C \thinspace \eta \cdot X + C \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem near_X
+    (η c) :
+    near η c X = C η * X + C c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LucasCongruence"]
+    m1["Interpolation"]
+    m2["Blocks"]
+    m3["Main"]
+    m4["SmallDirections"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[AmbientModel.LucasCongruence](../LucasCongruence.lean) · [Clusters.Interpolation](Interpolation.lean) · [Clusters.Blocks](Blocks.lean) · [Clusters.Main](Main.lean) · [FarHeight.SmallDirections](../../Heights/FarHeight/SmallDirections.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ShtukaField | 1 | [Clusters/Main](Main.lean) → [Refinements/ClusterCentres](../../ShtukaField/Refinements/ClusterCentres.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

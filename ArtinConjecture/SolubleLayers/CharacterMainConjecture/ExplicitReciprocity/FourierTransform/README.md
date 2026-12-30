@@ -16,17 +16,47 @@ One exit from this directory is [NormalisedPairing](NormalisedPairing.lean), imp
 
 [FourierTransform/NormalisedPairing](NormalisedPairing.lean) → [Covers/Fourier](../Covers/Fourier.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalisedPairing.lean](NormalisedPairing.lean#L67) at line 67
+## Statement of `root`
 
-~~~lean
-theorem act_eq (U : Unif p K) {F : M p ι →L[ℂ_[p]] M p κ} {C : ℂ_[p]} (hF : ∀ Ψ, IsSchwartz Ψ → F (A.S Ψ) = C • B.S (fourier z Ψ))
-~~~
+In this directory, [FourierTransform.FrobeniusNorm](FrobeniusNorm.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BoxVolume.lean](BoxVolume.lean#L116) at line 116
+- $( \mathsf{hg} : g \in D . \mathsf{int} )$
 
-~~~lean
-theorem fourier_shift (z : P.Roots p) {Ψ : K → ℂ_[p]} (h : IsSchwartz Ψ) (c y : K) :
-~~~
+The conclusion is
+
+$$
+\exists r \in D . \mathsf{int} , \forall x , ( r \thinspace x , g \thinspace x ) \in \mathsf{graph} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root
+    (hg : g ∈ D.int) :
+    ∃ r ∈ D.int, ∀ x, (r x, g x) ∈ graph p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeromorphicFractions"]
+    m1["FrobeniusNorm"]
+    m2["Lattice"]
+    m3["Isometry"]
+    m4["Fractions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[LocalModel.MeromorphicFractions](../../../LinearMethod/LocalModel/MeromorphicFractions.lean) · [FourierTransform.FrobeniusNorm](FrobeniusNorm.lean) · [FourierTransform.Lattice](Lattice.lean) · [FourierTransform.Isometry](Isometry.lean) · [LocalModel.Fractions](../../../LinearMethod/LocalModel/Fractions.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Covers | 1 | [FourierTransform/NormalisedPairing](NormalisedPairing.lean) → [Covers/Fourier](../Covers/Fourier.lean) |
 | LinearMethod | 1 | [FourierTransform/BoxVolume](BoxVolume.lean) → [Characters/GaussGammaFactor](../../../LinearMethod/Characters/GaussGammaFactor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

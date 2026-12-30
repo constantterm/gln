@@ -16,17 +16,45 @@ One exit from this directory is [Cover](Cover.lean), imported by [ProPReciprocit
 
 [Weil/Cover](Cover.lean) → [Descent/Weil](../Weil.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cover.lean](Cover.lean#L101) at line 101
+## Statement of `exists_mem_finiteOrbits`
 
-~~~lean
-theorem exists_universalCover [T1Space P] (hp : 0 < p) (deck : ∀ γ : P, ∃ g : G, ∀ y : Y.E, g • y = γ • y)
-~~~
+In this directory, [Weil.FiniteOrbits](FiniteOrbits.lean#L213) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOrbits.lean](FiniteOrbits.lean#L233) at line 233
+- $( h : V \ne \bot )$
 
-~~~lean
-theorem adjoin_finiteOrbits : adjoin k (finiteOrbits G F : Set F) = ⊤ := by
-~~~
+The conclusion is
+
+$$
+\exists f \in V , f \ne 0 \land f \in \mathsf{finiteOrbits} \thinspace G \thinspace F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_finiteOrbits
+    (h : V ≠ ⊥) :
+    ∃ f ∈ V, f ≠ 0 ∧ f ∈ finiteOrbits G F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weierstrass"]
+    m1["FiniteOrbits"]
+    m2["Cover"]
+    m3["Weil"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Moduli.Weierstrass](../../../TeichmullerForms/Moduli/Weierstrass.lean) · [Weil.FiniteOrbits](FiniteOrbits.lean) · [Weil.Cover](Cover.lean) · [Descent.Weil](../Weil.lean)
 
 ## Files here
 
@@ -54,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Cusps | 1 | [Weil/Cover](Cover.lean) → [Weil/Cover](../../Cusps/Weil/Cover.lean) |
 | Weil.lean | 1 | [Weil/Cover](Cover.lean) → [Descent/Weil](../Weil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

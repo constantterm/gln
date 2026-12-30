@@ -16,17 +16,52 @@ One exit from this directory is [CompleteTower](CompleteTower.lean), imported by
 
 [GeometricAutomorphisms/CompleteTower](CompleteTower.lean) → [Assembly/InnerElements](../Assembly/InnerElements.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CompleteTower.lean](CompleteTower.lean#L98) at line 98
+## Statement of `index_In_eq_zero_of_fgD`
 
-~~~lean
-theorem x0_of (gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) : ProPGrothendieck.HyperbolicCurves.X0 := (fun …
-~~~
+In this subtree, [Centralizer.LinearityOverConstants](Centralizer/LinearityOverConstants.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerActionNearIdentity.lean](InnerActionNearIdentity.lean#L81) at line 81
+- $( \mathsf{x0} : \mathsf{X0} )$
 
-~~~lean
-theorem x1_of (_gs : SubPadicGaloisFieldClass) (_sm : TrivialCentraliserInfiniteImageUp) (x3 : X3) (nbg : NBg) : X1 := by
-~~~
+- $( H : \mathsf{fgD} \thinspace p \thinspace P \thinspace C \thinspace j )$
+
+Here $\mathbf{N1}$ denotes `InnerActingElements`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace p \thinspace L \thinspace C ) . \mathsf{index} = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem index_In_eq_zero_of_fgD
+    (x0 : X0)
+    (H : fgD p P C j) :
+    (InnerActingElements p L C).index = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelAndConstants"]
+    m1["LinearityOverConstants"]
+    m2["Geometric<br/>Automorphism.Main"]
+    m3["LinearMapsModInner"]
+    m4["Centralizer.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ProSigmaHomConjecture.KernelAndConstants](../../ProSigmaHomConjecture/KernelAndConstants.lean) · [Centralizer.LinearityOverConstants](Centralizer/LinearityOverConstants.lean) · [GeometricAutomorphism.Main](../SubPadicFields/GeometricAutomorphism/Main.lean) · [Reductions.LinearMapsModInner](../Reductions/LinearMapsModInner.lean) · [Centralizer.Main](Centralizer/Main.lean)
 
 ## Subdirectories
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 9 | [GeometricAutomorphisms/AutomorphismsFixCurve](AutomorphismsFixCurve.lean) → [Assembly/InnerElements](../Assembly/InnerElements.lean) |
 | FieldMaps | 3 | [GeometricAutomorphisms/InnerActionNearIdentity](InnerActionNearIdentity.lean) → [FieldMaps/SubPadicClosure](../FieldMaps/SubPadicClosure.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

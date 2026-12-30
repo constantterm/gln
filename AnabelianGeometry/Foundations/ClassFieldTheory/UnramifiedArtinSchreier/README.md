@@ -16,17 +16,54 @@ One exit from this directory is [Main](Main.lean), imported by [ClassFieldTheory
 
 [UnramifiedArtinSchreier/Main](Main.lean) → [ExistenceTheorem/TameAndPPart](../ExistenceTheorem/TameAndPPart.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `exists_valuation_sub_const_lt_one_of_deg_one`
 
-~~~lean
-theorem p1_holds : ArtinSchreierClassesFiniteTorsion := p1_holds_of_set (constantExtensionFrobeniusData_of_without_place constClosure_frobenius_data_holds)
-~~~
+In this directory, [UnramifiedArtinSchreier.PolesAndResidues](PolesAndResidues.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L13) at line 13
+- $( \mathsf{x0} : \mathsf{HPlace} \thinspace k \thinspace N )$
 
-~~~lean
-def ArtinSchreierClassesConstClosure : Prop :=
-~~~
+- $( \mathsf{hdeg} : \mathsf{x0} . \mathsf{deg} = 1 )$
+
+- $( z : N )$
+
+- $( \mathsf{hz} : z \in \mathsf{x0} . 1 )$
+
+The conclusion is
+
+$$
+\exists c : k , \mathsf{x0} . 1 . \mathsf{valuation} \thinspace ( z - \mathsf{algebraMap} \thinspace k \thinspace N \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_valuation_sub_const_lt_one_of_deg_one
+    (x0 : HPlace k N)
+    (hdeg : x0.deg = 1)
+    (z : N)
+    (hz : z ∈ x0.1) :
+    ∃ c : k, x0.1.valuation (z - algebraMap k N c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbstractData"]
+    m1["PolesAndResidues"]
+    m2["ResidueFieldEmbeddings"]
+    m3["LinearSection"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnramifiedArtinSchreier.AbstractData](AbstractData.lean) · [UnramifiedArtinSchreier.PolesAndResidues](PolesAndResidues.lean) · [ConstantExtensionPlaces.ResidueFieldEmbeddings](../../Valuations/ConstantExtensionPlaces/ResidueFieldEmbeddings.lean) · [UnramifiedArtinSchreier.LinearSection](LinearSection.lean)
 
 ## Files here
 
@@ -73,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ExistenceTheorem | 1 | [UnramifiedArtinSchreier/Main](Main.lean) → [ExistenceTheorem/TameAndPPart](../ExistenceTheorem/TameAndPPart.lean) |
 | LFunctions | 1 | [UnramifiedArtinSchreier/AbstractData](AbstractData.lean) → [UnitRootZeta/StableRankFactorization](../../LFunctions/UnitRootZeta/StableRankFactorization.lean) |
 | PPartGrowth | 1 | [UnramifiedArtinSchreier/Statement](Statement.lean) → [PPartGrowth/Statements](../PPartGrowth/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

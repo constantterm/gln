@@ -16,17 +16,45 @@ One exit from this directory is [Assembly/Conclusion](Assembly/Conclusion.lean),
 
 [Assembly/Conclusion](Assembly/Conclusion.lean) → [MainTheorem/TermEstimates](../../MainTheorem/TermEstimates.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Assembly/Conclusion.lean](Assembly/Conclusion.lean#L38) at line 38
+## Statement of `toMod_zero`
 
-~~~lean
-theorem Internal.decides_of (G : Given)
-~~~
+In this subtree, [Summands.ModuloTorsion](Summands/ModuloTorsion.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformModulus/ExactEventualTerms.lean](UniformModulus/ExactEventualTerms.lean#L114) at line 114
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem Job.eventually_polar {E : Products.Lat.Stage F.frame} {κ₀} (𝒮 : Settled (groundConsts f) κ₀ E) {h : Ends.Ready 𝒮.stage} {ν ν'} (J : Job h ν ν')
-~~~
+The conclusion is
+
+$$
+\mathsf{toMod} \thinspace Y \thinspace X \thinspace v = 0 \leftrightarrow v . 1 \in X . \mathsf{row} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toMod_zero
+    {v} :
+    toMod Y X v = 0 ↔ v.1 ∈ X.row a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TorsionFree"]
+    m1["ModuloTorsion"]
+    m2["RoundingApproximation"]
+    m3["EventualTorsion"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Summands.TorsionFree](Summands/TorsionFree.lean) · [Summands.ModuloTorsion](Summands/ModuloTorsion.lean) · [Modules.RoundingApproximation](Modules/RoundingApproximation.lean) · [Summands.EventualTorsion](Summands/EventualTorsion.lean)
 
 ## Subdirectories
 
@@ -71,5 +99,3 @@ theorem Job.eventually_polar {E : Products.Lat.Stage F.frame} {κ₀} (𝒮 : Se
 | GoodTest | 3 | [Moduli/SmallSlopeNorms](Moduli/SmallSlopeNorms.lean) → [GoodTest/UniformDepth](../GoodTest/UniformDepth.lean) |
 | ExactRegularisation | 1 | [Relations/PolytopeVertices](Relations/PolytopeVertices.lean) → [ExactRegularisation/PolytopeRegularisation](../ExactRegularisation/PolytopeRegularisation.lean) |
 | Fibres | 1 | [TestFunctional/WideComplex](TestFunctional/WideComplex.lean) → [Refinement/GermRoundings](../../Fibres/Refinement/GermRoundings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

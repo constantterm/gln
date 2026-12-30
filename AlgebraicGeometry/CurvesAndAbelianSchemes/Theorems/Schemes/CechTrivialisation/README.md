@@ -16,17 +16,46 @@ One exit from this directory is [Existence](Existence.lean), imported by [Abelia
 
 [CechTrivialisation/Existence](Existence.lean) → [AbelianSchemes/UnramifiedAlgebraPoints](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/UnramifiedAlgebraPoints.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L105) at line 105
+## Statement of `unitIsoSection_eq`
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.exists_orderedAffineCover_nonempty_cechTrivialisation_comap_of_isInvertible
-~~~
+In this directory, [CechTrivialisation.TrivialOfUnitTransitions](TrivialOfUnitTransitions.lean#L197) gives the following theorem. Section variables and instances remain in scope.
 
-From [TransitionPullback.lean](TransitionPullback.lean#L416) at line 416
+The conclusion is
 
-~~~lean
-theorem AlgebraicGeometry.Scheme.Modules.CechTrivialisation.comap_transition
-~~~
+$$
+\mathsf{unitIsoSection} \thinspace W \thinspace E = W . \mathsf{topIso} . \mathsf{hom} . \mathsf{hom} \thinspace ( \mathsf{unitEndApp} \thinspace W \thinspace E \thinspace 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unitIsoSection_eq :
+    unitIsoSection W E = W.topIso.hom.hom (unitEndApp W E 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Functor"]
+    m1["TrivialOfUnitTransitions"]
+    m2["OpenCommand"]
+    m3["CoverComap"]
+    m4["IsomorphismOf<br/>EqualTransitions"]
+    m5["JacobianIsomorphism<br/>OverSquareZeroExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RelativePicard.Functor](../../../Definitions/RelativePicard/Functor.lean) · [CechTrivialisation.TrivialOfUnitTransitions](TrivialOfUnitTransitions.lean) · [Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [CechCohomology.CoverComap](../../../Definitions/CechCohomology/CoverComap.lean) · [CechTrivialisation.IsomorphismOfEqualTransitions](IsomorphismOfEqualTransitions.lean) · [LineBundles.JacobianIsomorphismOverSquareZeroExtension](../../AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 4 | [CechTrivialisation/Existence](Existence.lean) → [LineBundles/JacobianIsomorphismOverSquareZeroExtension](../../AbelianVarieties/LineBundles/JacobianIsomorphismOverSquareZeroExtension.lean) |
 | Functoriality | 4 | [CechTrivialisation/Existence](Existence.lean) → [AbelianSchemes/UnramifiedAlgebraPoints](../../../../../Functoriality/SmallRank/AbelianVarieties/AbelianSchemes/UnramifiedAlgebraPoints.lean) |
 | SmallExtension | 1 | [CechTrivialisation/TransitionCocycle](TransitionCocycle.lean) → [SmallExtension/PicardDeformationCocyclePullback](../SmallExtension/PicardDeformationCocyclePullback.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

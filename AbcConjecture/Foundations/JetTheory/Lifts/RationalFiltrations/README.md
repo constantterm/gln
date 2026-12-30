@@ -16,17 +16,52 @@ One exit from this directory is [LatticeMaps](LatticeMaps.lean), imported by [Je
 
 [RationalFiltrations/LatticeMaps](LatticeMaps.lean) → [JetSums/Norms](../../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/JetSums/Norms.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeMaps.lean](LatticeMaps.lean#L152) at line 152
+## Statement of `inRange_iff`
 
-~~~lean
-theorem g_step_range {K : Type} [Field K] {W : LeveledPartitionPartyModel K} (g : Ren) {u : W.M.F} {δ R : ℝ} :
-~~~
+In this directory, [RationalFiltrations.LatticeMaps](LatticeMaps.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rounding.lean](Rounding.lean#L104) at line 104
+- $\lbrace z : \mathsf{Fil} \thinspace L \rbrace$
 
-~~~lean
-theorem round_pair (hA : HeightLaws d C) {y z : A.M.F} {R R' B B' δ S : ℝ} (hy : IsRat d y R B) (hz : IsRat d z R' B')
-~~~
+- $\lbrace R : \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{InRange} \thinspace z \thinspace R \leftrightarrow z . \mathsf{Within} \thinspace R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inRange_iff
+    {z : Fil L}
+    {R : ℝ} :
+    InRange z R ↔ z.Within R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Associativity"]
+    m1["LatticeMaps"]
+    m2["Centering"]
+    m3["BlockGradings"]
+    m4["Rounding"]
+    m5["Norms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Filtrations.Associativity](../../../Preliminaries/Filtrations/Associativity.lean) · [RationalFiltrations.LatticeMaps](LatticeMaps.lean) · [Filtrations.Centering](../../../Preliminaries/Filtrations/Centering.lean) · [JetTheory.BlockGradings](../../BlockGradings.lean) · [RationalFiltrations.Rounding](Rounding.lean) · [JetSums.Norms](../../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/JetSums/Norms.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbelianVarieties | 4 | [RationalFiltrations/LatticeMaps](LatticeMaps.lean) → [JetSums/Norms](../../../../../AbelianVarieties/PadicPeriodBound/JetModuleSystems/JetSums/Norms.lean) |
 | NumberFields | 4 | [RationalFiltrations/Rounding](Rounding.lean) → [Lifts/Operations](../../../../NumberFields/Effective/Lifts/Operations.lean) |
 | RationalFiltrations.lean | 1 | [RationalFiltrations/Rounding](Rounding.lean) → [Lifts/RationalFiltrations](../RationalFiltrations.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

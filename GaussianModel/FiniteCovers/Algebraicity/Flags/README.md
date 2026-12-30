@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Algebraicity/Sec
 
 [Flags/Main](Main.lean) → [Sections/LatticeCount](../Sections/LatticeCount.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeValuations.lean](LatticeValuations.lean#L127) at line 127
+## Statement of `len_eq_total`
 
-~~~lean
-theorem d1_sup_le : dist₁ (x ⊔ y) (z ⊔ w) ≤ dist₁ x z + dist₁ y w := by
-~~~
+In this directory, [Flags.LatticeValuations](LatticeValuations.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Steps.lean](Steps.lean#L136) at line 136
+- $\lbrace X : L \rbrace$
 
-~~~lean
-theorem inCap : Flag.reg g h.tame ∈ Set.Icc (Flag.const a) (Flag.const b) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace X = \mathsf{rk} \thinspace ( \top : L ) \leftrightarrow X = \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_eq_total
+    {X : L} :
+    rk X = rk (⊤ : L) ↔ X = ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Flags.Defs"]
+    m1["LatticeValuations"]
+    m2["Notation"]
+    m3["GenericPointFibres"]
+    m4["Curve.Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Flags.Defs](Defs.lean) · [Flags.LatticeValuations](LatticeValuations.lean) · [Flags.Notation](Notation.lean) · [Systems.GenericPointFibres](../Systems/GenericPointFibres.lean) · [Curve.Defs](../../../../Motives/AbelianVarieties/Covers/Curve/Defs.lean)
 
 ## Files here
 
@@ -66,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Averages | 1 | [Flags/Main](Main.lean) → [Averages/LocalTerms](../Averages/LocalTerms.lean) |
 | CoverLaws | 1 | [Flags/Main](Main.lean) → [CoverLaws/TensorPowerTails](../CoverLaws/TensorPowerTails.lean) |
 | Sections | 1 | [Flags/Main](Main.lean) → [Sections/LatticeCount](../Sections/LatticeCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

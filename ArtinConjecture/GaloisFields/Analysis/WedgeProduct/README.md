@@ -16,17 +16,46 @@ One exit from this directory is [Leibniz](Leibniz.lean), imported by [Topology/C
 
 [WedgeProduct/Leibniz](Leibniz.lean) → [ConeHomotopy/DualCapProduct](../../Topology/ConeHomotopy/DualCapProduct.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Leibniz.lean](Leibniz.lean#L132) at line 132
+## Statement of `ArtinGalois.StokesWedgeAlexanderWhitney.wedgeLeibnizRule_holds`
 
-~~~lean
-theorem ArtinGalois.StokesWedgeAlexanderWhitney.wedgeLeibnizRule_holds : ArtinGalois.StokesWedgeAlexanderWhitney.WedgeLeibnizRule := by
-~~~
+In this directory, [WedgeProduct.Leibniz](Leibniz.lean#L132) gives the following theorem. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L131) at line 131
+Here $\mathbf{N1}$ denotes `StokesWedgeAlexanderWhitney`, $\mathbf{N2}$ denotes `WedgeLeibnizRule`.
 
-~~~lean
-theorem wedge_apply {p r : ℕ} (a : E [⋀^Fin p]→L[ℝ] V) (c : E [⋀^Fin r]→L[ℝ] W) (w : Fin (p + r) → E) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.StokesWedgeAlexanderWhitney.wedgeLeibnizRule_holds :
+    ArtinGalois.StokesWedgeAlexanderWhitney.WedgeLeibnizRule
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Leibniz"]
+    m2["DualCapProduct"]
+    m3["PointHomotopy"]
+    m4["JacobiFormula"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[WedgeProduct.Basic](Basic.lean) · [WedgeProduct.Leibniz](Leibniz.lean) · [ConeHomotopy.DualCapProduct](../../Topology/ConeHomotopy/DualCapProduct.lean) · [LocallySymmetricSpaces.PointHomotopy](../../Assembly/LocallySymmetricSpaces/PointHomotopy.lean) · [StokesOnQuotient.JacobiFormula](../../AutomorphicForms/StokesOnQuotient/JacobiFormula.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [WedgeProduct/Leibniz](Leibniz.lean) → [LocallySymmetricSpaces/PointHomotopy](../../Assembly/LocallySymmetricSpaces/PointHomotopy.lean) |
 | AutomorphicForms | 1 | [WedgeProduct/Leibniz](Leibniz.lean) → [StokesOnQuotient/JacobiFormula](../../AutomorphicForms/StokesOnQuotient/JacobiFormula.lean) |
 | Topology | 1 | [WedgeProduct/Leibniz](Leibniz.lean) → [ConeHomotopy/DualCapProduct](../../Topology/ConeHomotopy/DualCapProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

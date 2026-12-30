@@ -16,17 +16,43 @@ One exit from this directory is [LinearAlgebra](LinearAlgebra.lean), imported by
 
 [FrameAlgebra/LinearAlgebra](LinearAlgebra.lean) → [Bands/FinitaryGroup](../FinitaryGroup.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LinearAlgebra.lean](LinearAlgebra.lean#L83) at line 83
+## Statement of `wedge_rep_eq_zero`
 
-~~~lean
-theorem exists_vecs (φ : ι → Module.Dual K V) (hφ : LinearIndependent K φ) :
-~~~
+In this directory, [FrameAlgebra.ProjectiveLine](ProjectiveLine.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProjectiveLine.lean](ProjectiveLine.lean#L83) at line 83
+- $\lbrace s \thinspace t : \mathsf{OnePoint} \thinspace K \rbrace$
 
-~~~lean
-theorem exists_triple {s t u s' t' u' : OnePoint K} (h₁ : s ≠ t) (h₂ : s ≠ u) (h₃ : t ≠ u)
-~~~
+The conclusion is
+
+$$
+\mathsf{wedge} \thinspace ( \mathsf{rep} \thinspace s ) \thinspace ( \mathsf{rep} \thinspace t ) = 0 \leftrightarrow s = t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wedge_rep_eq_zero
+    {s t : OnePoint K} :
+    wedge (rep s) (rep t) = 0 ↔ s = t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectiveLine"]
+    m1["FinitaryGroup"]
+    m2["DiagonalAction"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FrameAlgebra.ProjectiveLine](ProjectiveLine.lean) · [Bands.FinitaryGroup](../FinitaryGroup.lean) · [PowerMap.DiagonalAction](../../PowerMap/DiagonalAction.lean)
 
 ## Files here
 
@@ -44,5 +70,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FinitaryGroup.lean | 2 | [FrameAlgebra/LinearAlgebra](LinearAlgebra.lean) → [Bands/FinitaryGroup](../FinitaryGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

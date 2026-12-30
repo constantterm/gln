@@ -16,17 +16,50 @@ One exit from this directory is [Evaluation](Evaluation.lean), imported by [Elli
 
 [ApproximateAddition/Evaluation](Evaluation.lean) → [LegendreCurve/SpecializationFunctorial](../LegendreCurve/SpecializationFunctorial.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Evaluation.lean](Evaluation.lean#L65) at line 65
+## Statement of `j_ne`
 
-~~~lean
-theorem discValues_of (h2 : M2) (h3 : M3) : DiscValuesOffFinite := by
-~~~
+In this directory, [ApproximateAddition.Reduction](Reduction.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L186) at line 186
+- $( c : b . O )$
 
-~~~lean
-theorem approximate_addition_of_model_facts (_hND : NoDefect₂) (h1 : M1) (h2 : M2) (h3 : M3) : SumsOfMapsOnDiscsStatement :=
-~~~
+- $( h : \mathbf{N1} \thinspace ( b . r \thinspace c ) )$
+
+Here $\mathbf{N1}$ denotes `IsLegendreParameter`.
+
+The conclusion is
+
+$$
+b . j \thinspace c \ne 0 \land b . j \thinspace c \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_ne
+    (c : b.O)
+    (h : IsLegendreParameter (b.r c)) :
+    b.j c ≠ 0 ∧ b.j c ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LegendreChord"]
+    m1["Reduction"]
+    m2["SmallValues"]
+    m3["Units"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ApproximateAddition.LegendreChord](LegendreChord.lean) · [ApproximateAddition.Reduction](Reduction.lean) · [ApproximateAddition.SmallValues](SmallValues.lean) · [ApproximateAddition.Units](Units.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [ApproximateAddition/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) |
 | DualBases | 1 | [ApproximateAddition/Evaluation](Evaluation.lean) → [DualBases/Part01](../DualBases/Part01.lean) |
 | LegendreCurve | 1 | [ApproximateAddition/Evaluation](Evaluation.lean) → [LegendreCurve/SpecializationFunctorial](../LegendreCurve/SpecializationFunctorial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

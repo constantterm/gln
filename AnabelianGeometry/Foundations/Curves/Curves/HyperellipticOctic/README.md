@@ -16,17 +16,50 @@ One exit from this directory is [PlaceValuations](PlaceValuations.lean), importe
 
 [HyperellipticOctic/PlaceValuations](PlaceValuations.lean) → [ArtinSchreierCurve/FrobeniusOnPlaces](../../../FunctionFields/ArtinSchreierCurve/FrobeniusOnPlaces.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PlaceValuations.lean](PlaceValuations.lean#L82) at line 82
+## Statement of `x_sub_algebraMap_ne_zero`
 
-~~~lean
-theorem valuation_aeval_sub_const_eval_lt_one (V : B.HPlace K F) {z : F} {a : K} (hz : V.1.valuation (z - algebraMap K F a) < 1)
-~~~
+In this directory, [HyperellipticOctic.LocalUnits](LocalUnits.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassMapEquivariance.lean](ClassMapEquivariance.lean#L62) at line 62
+- $( C : \mathsf{KCurve} \thinspace K \thinspace F \thinspace f )$
 
-~~~lean
-theorem kTEquiv_of (h : ∀ T : OcticCurveData, KPtUniq T.C) : OcticClassMapEquivariant := by
-~~~
+- $( a : K )$
+
+The conclusion is
+
+$$
+C . x - \mathsf{algebraMap} \thinspace K \thinspace F \thinspace a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem x_sub_algebraMap_ne_zero
+    (C : KCurve K F f)
+    (a : K) :
+    C.x - algebraMap K F a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoordinateIndependence"]
+    m1["LocalUnits"]
+    m2["AffineValues"]
+    m3["PolynomialUnit<br/>Decomposition"]
+    m4["ClassMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[HyperellipticOctic.CoordinateIndependence](CoordinateIndependence.lean) · [HyperellipticOctic.LocalUnits](LocalUnits.lean) · [HyperellipticOctic.AffineValues](AffineValues.lean) · [HyperellipticOctic.PolynomialUnitDecomposition](PolynomialUnitDecomposition.lean) · [BaseChange.ClassMap](../../../HyperellipticJacobian/BaseChange/ClassMap.lean)
 
 ## Files here
 
@@ -70,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FunctionFields | 2 | [HyperellipticOctic/ClassMapEquivariance](ClassMapEquivariance.lean) → [ArtinSchreierCurve/FrobeniusOnPlaces](../../../FunctionFields/ArtinSchreierCurve/FrobeniusOnPlaces.lean) |
 | HyperellipticJacobian | 2 | [HyperellipticOctic/ChartAtInfinity](ChartAtInfinity.lean) → [BaseChange/ClassMap](../../../HyperellipticJacobian/BaseChange/ClassMap.lean) |
 | HyperellipticConstantFunctions | 1 | [HyperellipticOctic/QuadraticFunctionField](QuadraticFunctionField.lean) → [HyperellipticConstantFunctions/Involution](../HyperellipticConstantFunctions/Involution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

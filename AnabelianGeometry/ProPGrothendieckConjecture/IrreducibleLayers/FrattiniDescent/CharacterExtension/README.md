@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [CocyclePaths/Cha
 
 [CharacterExtension/Main](Main.lean) → [CharacterExtension/Part01](../../../VirtuallySolubleAction/CocyclePaths/CharacterExtension/Part01.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `t2_inj`
 
-~~~lean
-theorem t2_of (ud : CompleteDVRSeriesStatement) (r1 : R1) : T2 := by
-~~~
+In this directory, [CharacterExtension.Main](Main.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Extension.lean](Extension.lean#L20) at line 20
+Here $\mathbf{N1}$ denotes `rootsOfUnityCoeHom`.
 
-~~~lean
-theorem t2_core (ud : CompleteDVRSeriesStatement) [O.Normal] [Fintype (rootsOfUnity p ℂ_[p])] (pp : ProP p Q) (u : IsUniversalSurfaceCharacter x χ) (f1 : ∀ y, ∃ α, IsSurfaceFoxVector x χ y α ∧ ∑ i, α i …
-~~~
+The conclusion is
+
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathbf{N1} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem t2_inj :
+    Function.Injective (rootsOfUnityCoeHom p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["CharacterExtension.Main"]
+    m2["Part01"]
+    m3["ScalarOnLayer"]
+    m4["FrattiniDescent.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CharacterExtension.Extension](Extension.lean) · [CharacterExtension.Main](Main.lean) · [CharacterExtension.Part01](../../../VirtuallySolubleAction/CocyclePaths/CharacterExtension/Part01.lean) · [FiniteOrbits.ScalarOnLayer](../../../VirtuallySolubleAction/FiniteOrbits/ScalarOnLayer.lean) · [FrattiniDescent.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Automorphisms | 1 | [CharacterExtension/CyclotomicIntegers](CyclotomicIntegers.lean) → [Automorphisms/FiniteOrderValues](../../Automorphisms/FiniteOrderValues.lean) |
 | IrreducibleLayer | 1 | [CharacterExtension/Main](Main.lean) → [Normalizer/Part02](../../IrreducibleLayer/Normalizer/Part02.lean) |
 | Main.lean | 1 | [CharacterExtension/Main](Main.lean) → [FrattiniDescent/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

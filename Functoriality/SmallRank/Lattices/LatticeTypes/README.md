@@ -16,17 +16,44 @@ One exit from this directory is [ReductionOfSubspaces](ReductionOfSubspaces.lean
 
 [LatticeTypes/ReductionOfSubspaces](ReductionOfSubspaces.lean) → [UnitaryGroup/FixedPoints](../../../../Reciprocity/RegularWeight/Adeles/UnitaryGroup/FixedPoints.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ReductionOfSubspaces.lean](ReductionOfSubspaces.lean#L229) at line 229
+## Statement of `reduceVector_zero₃`
 
-~~~lean
-theorem key {U : Submodule (Ew E w) (Fin 4 → Ew E w)} {P : Submodule (kw w) (Fin 4 → kw w)}
-~~~
+In this directory, [LatticeTypes.ReductionOfSubspaces](ReductionOfSubspaces.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L488) at line 488
+The conclusion is
 
-~~~lean
-theorem reductionSystemEq_of_heckeTypeLattices (hR : ReductionSystemSubspaces₂) (hP : IsogenyDeterminedByKernelPoints) (hF : FrobeniusAtPlaceRecognition) (hL : HeckeTypeLattices) : RSysEq := by
-~~~
+$$
+\mathsf{residueVector}_{2} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathsf{Ew} \thinspace E \thinspace w ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem reduceVector_zero₃ :
+    residueVector₂ (0 : Fin n → Ew E w) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SubspaceProjections"]
+    m1["ReductionOfSubspaces"]
+    m2["Main"]
+    m3["FixedPoints"]
+    m4["GL4Generation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[UnitarySimilitude.SubspaceProjections](../../HeckeAlgebras/UnitarySimilitude/SubspaceProjections.lean) · [LatticeTypes.ReductionOfSubspaces](ReductionOfSubspaces.lean) · [LatticeTypes.Main](Main.lean) · [UnitaryGroup.FixedPoints](../../../../Reciprocity/RegularWeight/Adeles/UnitaryGroup/FixedPoints.lean) · [Correspondences.GL4Generation](../../../../Reciprocity/RegularWeight/ModuliSpaces/Correspondences/GL4Generation.lean)
 
 ## Files here
 
@@ -55,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 2 | [LatticeTypes/Main](Main.lean) → [PELLocalTheory/SpecialisationMaps](../../ModuliSpaces/PELLocalTheory/SpecialisationMaps.lean) |
 | Reciprocity | 2 | [LatticeTypes/ReductionOfSubspaces](ReductionOfSubspaces.lean) → [UnitaryGroup/FixedPoints](../../../../Reciprocity/RegularWeight/Adeles/UnitaryGroup/FixedPoints.lean) |
 | EtaleCohomology | 1 | [LatticeTypes/Main](Main.lean) → [HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity](../../EtaleCohomology/HeckeOperatorsOnStrata/FrobeniusPolynomialIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [Part01](Part01.lean), imported by [ReciprocityL
 
 [Lemmas/Part01](Part01.lean) → [Prym/Rigid](../../../../../ReciprocityLaw/Prym/Rigid.lean) → … 3 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L152) at line 152
+## Statement of `exists_pPower_index_subgroup_subset_of_isOpen`
 
-~~~lean
-theorem tailsGiveRigidCharacters_of : CenterlessWithSurfaceGroupLayers → ProPQuotientCocyclesPass → CurveTowers.M.LC → TailsGiveRigidCharacters₂ := E.ci_of
-~~~
+In this directory, [Lemmas.Part08](Part08.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L104) at line 104
+- $\lbrace W : \mathsf{Set} \thinspace V \rbrace$
 
-~~~lean
-theorem p_sq_dvd_character_act_sub_near_one {A : Type} [TopologicalSpace A] (a₀ : A) (s : A → Y.Q → Y.Q) (cs : Continuous fun z : A × Y.Q => s z.1 z.2) (s0 : ∀ y, s a₀ y = y) :
-~~~
+- $( o : \mathsf{IsOpen} \thinspace W )$
+
+- $( h : ( ( \mathsf{sInf} \thinspace ( \mathsf{pcS} \thinspace p \thinspace V ) : \mathsf{Subgroup} \thinspace V ) : \mathsf{Set} \thinspace V ) \subseteq W )$
+
+The conclusion is
+
+$$
+\exists U \in \mathsf{pcS} \thinspace p \thinspace V , ( U : \mathsf{Set} \thinspace V ) \subseteq W
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_pPower_index_subgroup_subset_of_isOpen
+    {W : Set V}
+    (o : IsOpen W)
+    (h : ((sInf (pcS p V) : Subgroup V) : Set V) ⊆ W) :
+    ∃ U ∈ pcS p V, (U : Set V) ⊆ W
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part08"]
+    m2["Part10"]
+    m3["SeparationPart"]
+    m4["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.Part05](../../Reduction/Part05.lean) · [Lemmas.Part08](Part08.lean) · [Lemmas.Part10](Part10.lean) · [Prym.SeparationPart](../../../../../ReciprocityLaw/Prym/SeparationPart.lean) · [Main.Part02](../../Main/Part02.lean)
 
 ## Files here
 
@@ -72,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityLaw | 7 | [Lemmas/Part01](Part01.lean) → [Prym/Rigid](../../../../../ReciprocityLaw/Prym/Rigid.lean) |
 | Main.lean | 6 | [Lemmas/Part03](Part03.lean) → [Part05/Main](../Main.lean) |
 | Main | 5 | [Lemmas/Part01](Part01.lean) → [Main/Part02](../../Main/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

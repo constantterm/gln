@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [FilledFibre/Affi
 
 [SharpSchwarz/Main](Main.lean) → [AffinoidFractions/SharpSections](../../AffinoidFractions/SharpSections.lean) → … 22 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `exists_ball`
 
-~~~lean
-theorem diagonal_sharp (two : 2 ≤ m) (L : Setting K (m + 1) Γ G) (v : Leaf.Vertex m) (A₀ : Leaf.Annulus) {V₀ : Finset Rim} (ne : V₀.Nonempty) {W}
-~~~
+In this directory, [SharpSchwarz.ProductReadings](ProductReadings.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProductReadings.lean](ProductReadings.lean#L142) at line 142
+- $( i : z \in \mathsf{above} \thinspace A \thinspace B_{1} )$
 
-~~~lean
-theorem low_core {s} {x : G × Pt (m + 1)} {R : Rows (x.1 • P.leaves.core) s (Φ.pair sw)} {h : Work P D B₁ 𝒞 A Ψ μ θ R} (k : h.Holds Z (above A Y) b a) (port : h.Port x.2)
-~~~
+The conclusion is
+
+$$
+\exists V \subseteq \mathsf{above} \thinspace \Phi . A^{\prime} \thinspace B , \mathsf{Affinoid} \thinspace V \land P . \mathsf{ball} \thinspace z \thinspace S . \mathsf{wide} \subseteq V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ball
+    (i : z ∈ above A B₁) :
+    ∃ V ⊆ above Φ.A' B, Affinoid V ∧ P.ball z S.wide ⊆ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LeafSchwarz"]
+    m1["SharpSchwarz.<br/>ProductReadings"]
+    m2["DiagonalSchwarz.<br/>ProductReadings"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SharpSchwarz.LeafSchwarz](LeafSchwarz.lean) · [SharpSchwarz.ProductReadings](ProductReadings.lean) · [DiagonalSchwarz.ProductReadings](../DiagonalSchwarz/ProductReadings.lean) · [SharpSchwarz.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AffinoidFractions | 1 | [SharpSchwarz/Main](Main.lean) → [AffinoidFractions/SharpSections](../../AffinoidFractions/SharpSections.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

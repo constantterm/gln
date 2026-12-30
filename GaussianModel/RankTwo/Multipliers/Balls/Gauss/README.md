@@ -16,17 +16,52 @@ One exit from this directory is [GaussianStack](GaussianStack.lean), imported by
 
 [Gauss/GaussianStack](GaussianStack.lean) → [RetractionInequality/GaussianStackCost](../../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/GaussianStackCost.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussianStack.lean](GaussianStack.lean#L83) at line 83
+## Statement of `exists_sys_top`
 
-~~~lean
-theorem rk_ind_le (p : 0 < d) (r : 1 ≤ ρ) : rk G ≤ 11 / 12 := by
-~~~
+In this directory, [Gauss.PointwiseVariation](PointwiseVariation.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointwiseVariation.lean](PointwiseVariation.lean#L89) at line 89
+- $( O : \mathsf{Origin} \thinspace K )$
 
-~~~lean
-theorem eventually_share_gauss (O : Origin K) {Y : (Fun K.k).Sub Unit} {ε : ℝ} (y : K.S.V.field Y) (e : 0 < ε) : ∀ᶠ B : Ball in atTop,
-~~~
+- $( s )$
+
+The conclusion is
+
+$$
+\exists A , K . S . V . \mathsf{field} \thinspace A \land \mathsf{rk} \thinspace A \lt 1 \land \mathsf{sys} \thinspace \top \thinspace A = O . \mathsf{prod} \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sys_top
+    (O : Origin K)
+    (s) :
+    ∃ A, K.S.V.field A ∧ rk A < 1 ∧ sys ⊤ A = O.prod s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Drift"]
+    m1["PointwiseVariation"]
+    m2["Centre"]
+    m3["Main"]
+    m4["NefClasses"]
+    m5["SubsheafSumLevel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Gauss.Drift](Drift.lean) · [Gauss.PointwiseVariation](PointwiseVariation.lean) · [Balls.Centre](../Centre.lean) · [Gauss.Main](Main.lean) · [Gauss.NefClasses](NefClasses.lean) · [Smoothing.SubsheafSumLevel](../../../HybridCorrelationCriterion/Tower/Smoothing/SubsheafSumLevel.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Generic | 1 | [Gauss/NefClasses](NefClasses.lean) → [Generic/Separation](../Generic/Separation.lean) |
 | Main.lean | 1 | [Gauss/Main](Main.lean) → [Balls/Main](../Main.lean) |
 | SecondReduction | 1 | [Gauss/GaussianStack](GaussianStack.lean) → [RetractionInequality/GaussianStackCost](../../../SecondReduction/TwoPrimes/ValuationExtension/RetractionInequality/GaussianStackCost.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

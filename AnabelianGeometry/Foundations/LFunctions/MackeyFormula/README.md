@@ -16,17 +16,47 @@ One exit from this directory is [InducedTraces](InducedTraces.lean), imported by
 
 [MackeyFormula/InducedTraces](InducedTraces.lean) → [ArtinInduction/Main](../ArtinInduction/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedTraces.lean](InducedTraces.lean#L38) at line 38
+## Statement of `mackeyFormulaAtFrobeniusPowers_of`
 
-~~~lean
-theorem artinInductionPowerSumFormula_of (hBase : Base) (hFin : FunctionFieldDivisorFiniteness) (hBel : ExistsPlaceBelow) (hMack : MackeyFormulaAtFrobeniusPowers) : ArtinInductionPowerSumFormula := by
-~~~
+In this directory, [MackeyFormula.FrobeniusPowers](FrobeniusPowers.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( \mathsf{hDC} : \mathbf{N1} )$
 
-~~~lean
-def ExistsPlaceBelow : Prop :=
-~~~
+Here $\mathbf{N1}$ denotes `PlacesOverAsDoubleCosets`, $\mathbf{N2}$ denotes `MackeyFormulaAtFrobeniusPowers`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mackeyFormulaAtFrobeniusPowers_of
+    (hDC : PlacesOverAsDoubleCosets) :
+    MackeyFormulaAtFrobeniusPowers
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PowersOfElement"]
+    m1["FrobeniusPowers"]
+    m2["DoubleCosetStatement"]
+    m3["Part07"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MackeyFormula.PowersOfElement](PowersOfElement.lean) · [MackeyFormula.FrobeniusPowers](FrobeniusPowers.lean) · [PlacesAbove.DoubleCosetStatement](../PlacesAbove/DoubleCosetStatement.lean) · [FunctionalEquation.Part07](../../Assembly/FunctionalEquation/Part07.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PlacesAbove | 2 | [MackeyFormula/Statement](Statement.lean) → [PlacesAbove/PlaceBelow](../PlacesAbove/PlaceBelow.lean) |
 | ArtinInduction | 1 | [MackeyFormula/InducedTraces](InducedTraces.lean) → [ArtinInduction/Main](../ArtinInduction/Main.lean) |
 | Assembly | 1 | [MackeyFormula/FrobeniusPowers](FrobeniusPowers.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

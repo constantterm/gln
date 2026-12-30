@@ -16,11 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [AllFields/Rigi
 
 [RegularSequences/Basic](Basic.lean) → [RigidSpaces/CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L497) at line 497
+## Statement of `ofList_le`
 
-~~~lean
-theorem of_quotient [IsNoetherianRing A] [IsLocalRing A] {l : List A} (h : IsRegular A l)
-~~~
+In this directory, [RegularSequences.Basic](Basic.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace z : \mathsf{List} \thinspace A \rbrace$
+
+- $\lbrace I : \mathsf{Ideal} \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{Ideal} . \mathsf{ofList} \thinspace z \le I \leftrightarrow \forall a \in z , a \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ofList_le
+    {z : List A}
+    {I : Ideal A} :
+    Ideal.ofList z ≤ I ↔ ∀ a ∈ z, a ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["CohenMacaulay"]
+    m3["RegularLocalRings"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RigidSpaces.Defs](../../../AllFields/RigidSpaces/Defs.lean) · [RegularSequences.Basic](Basic.lean) · [RigidSpaces.CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) · [RigidSpaces.RegularLocalRings](../../../AllFields/RigidSpaces/RegularLocalRings.lean)
 
 ## Files here
 
@@ -45,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [RegularSequences/Basic](Basic.lean) → [RigidSpaces/CohenMacaulay](../../../AllFields/RigidSpaces/CohenMacaulay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

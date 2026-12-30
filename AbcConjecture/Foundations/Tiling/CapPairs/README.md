@@ -16,17 +16,45 @@ One exit from this directory is [ExposedPoints](ExposedPoints.lean), imported by
 
 [CapPairs/ExposedPoints](ExposedPoints.lean) → [Tiling/Caps](../Caps.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExposedPoints.lean](ExposedPoints.lean#L136) at line 136
+## Statement of `exists_dirForm`
 
-~~~lean
-theorem Caps.exists_vertices {K : B → Set E2} {ε r γ₀ : ℝ} {P : B → Finset E2} (h : Caps K ε P r γ₀)
-~~~
+In this directory, [CapPairs.ExposedPoints](ExposedPoints.lean#L46) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Pairs.lean](Pairs.lean#L186) at line 186
+- $( a \thinspace b : \mathbb{R} )$
 
-~~~lean
-theorem lin [DecidableEq B] (t : Pair node capOf capNode → ℝ) (b : B) :
-~~~
+The conclusion is
+
+$$
+\exists \rho \thinspace \theta : \mathbb{R} , 0 \le \rho \land \forall q : \mathsf{E2} , \rho \cdot \mathsf{dirForm} \thinspace \theta \thinspace q = a \cdot q \thinspace 0 + b \cdot q \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_dirForm
+    (a b : ℝ) :
+    ∃ ρ θ : ℝ, 0 ≤ ρ ∧ ∀ q : E2, ρ * dirForm θ q = a * q 0 + b * q 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Plane"]
+    m1["ExposedPoints"]
+    m2["CircleIntegrals"]
+    m3["Caps"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tiling.Plane](../Plane.lean) · [CapPairs.ExposedPoints](ExposedPoints.lean) · [SupportFunction.CircleIntegrals](../SupportFunction/CircleIntegrals.lean) · [Tiling.Caps](../Caps.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Caps.lean | 2 | [CapPairs/ExposedPoints](ExposedPoints.lean) → [Tiling/Caps](../Caps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

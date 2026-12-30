@@ -16,17 +16,47 @@ One exit from this directory is [Transvections](Transvections.lean), imported by
 
 [Symplectic/Transvections](Transvections.lean) → [LemmasPart06/Part03](../../../Monodromy/LemmasPart06/Part03.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Transvections.lean](Transvections.lean#L60) at line 60
+## Statement of `sz_main`
 
-~~~lean
-theorem sz_T_mulVec (c : F) (v y : Fin g ⊕ Fin g → F) : (1 + c • tv v) *ᵥ y = y + (c * mu v y) • v := by
-~~~
+In this directory, [Symplectic.Substitution](Substitution.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Substitution.lean](Substitution.lean#L32) at line 32
+- $( \mathsf{sp} : \mathbf{N1} )$
 
-~~~lean
-theorem sz_main (sp : HandleSymplecticLieAlgebra) : NeighbourhoodOrbitsDense := by
-~~~
+Here $\mathbf{N1}$ denotes `HandleSymplecticLieAlgebra`, $\mathbf{N2}$ denotes `NeighbourhoodOrbitsDense`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sz_main
+    (sp : HandleSymplecticLieAlgebra) :
+    NeighbourhoodOrbitsDense
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalPoints"]
+    m1["Substitution"]
+    m2["OpenImagePart01"]
+    m3["Part01"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Symplectic.RationalPoints](RationalPoints.lean) · [Symplectic.Substitution](Substitution.lean) · [Assembly.OpenImagePart01](../Assembly/OpenImagePart01.lean) · [Assembly.Part01](../Assembly/Part01.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Monodromy | 2 | [Symplectic/Transvections](Transvections.lean) → [LemmasPart06/Part03](../../../Monodromy/LemmasPart06/Part03.lean) |
 | LeadingTerms | 1 | [Symplectic/Form](Form.lean) → [LeadingTerms/MatrixSubalgebraGraph](../LeadingTerms/MatrixSubalgebraGraph.lean) |
 | MarkedGroups | 1 | [Symplectic/DualBasis](DualBasis.lean) → [FramesAndDerivations/CoordinateVector](../../../MarkedGroups/FramesAndDerivations/CoordinateVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

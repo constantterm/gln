@@ -16,17 +16,53 @@ One exit from this directory is [BasicEstimates](BasicEstimates.lean), imported 
 
 [MeanValues/BasicEstimates](BasicEstimates.lean) → [AsaiMeanBound/BoundedMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound/BoundedMean.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BasicEstimates.lean](BasicEstimates.lean#L14) at line 14
+## Statement of `mem_clr_iff_dec_pmul`
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.basicEstimates_holds : ArtinGalois.MeanValueTheory.BasicEstimatesConjunction :=
-~~~
+In this directory, [MeanValues.UniformDecay](UniformDecay.lean#L72) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShiftedNormBound.lean](ShiftedNormBound.lean#L263) at line 263
+- $\lbrace g : \mathbb{R} \rbrace$
 
-~~~lean
-theorem ArtinGalois.MeanValueTheory.shortFunctionEstimateReduction_holds : ArtinGalois.MeanValueTheory.ShortFunctionEstimateReduction := fun tl hm _ => ArtinGaloisProofs.A6Mass.e52 tl hm
-~~~
+- $\lbrace F : \mathbb{N} \to \mathbb{C} \rbrace$
+
+- $\lbrace p : \mathbb{C} [ X ] \rbrace$
+
+The conclusion is
+
+$$
+p \in \mathsf{clr} \thinspace g \thinspace F \leftrightarrow \mathsf{Dec} \thinspace g \thinspace ( \mathsf{pmul} \thinspace p \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_clr_iff_dec_pmul
+    {g : ℝ}
+    {F : ℕ → ℂ}
+    {p : ℂ[X]} :
+    p ∈ clr g F ↔ Dec g (pmul p F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicEstimates"]
+    m1["UniformDecay"]
+    m2["ReductionToHighRank"]
+    m3["Main"]
+    m4["Monomials"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MeanValueTheory.BasicEstimates](../../Statements/MeanValueTheory/BasicEstimates.lean) · [MeanValues.UniformDecay](UniformDecay.lean) · [MeanValueAssembly.ReductionToHighRank](../MeanValueAssembly/ReductionToHighRank.lean) · [MeanValueAssembly.Main](../MeanValueAssembly/Main.lean) · [ExponentialSeries.Monomials](../ExponentialSeries/Monomials.lean)
 
 ## Files here
 
@@ -66,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Insertion | 2 | [MeanValues/BasicEstimates](BasicEstimates.lean) → [Insertion/TruncatedSeries](../Insertion/TruncatedSeries.lean) |
 | IntegralInterchange | 2 | [MeanValues/BasicEstimates](BasicEstimates.lean) → [IntegralInterchange/Main](../IntegralInterchange/Main.lean) |
 | SolubleLayers | 2 | [MeanValues/BasicEstimates](BasicEstimates.lean) → [AsaiMeanBound/BoundedMean](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/AsaiMeanBound/BoundedMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

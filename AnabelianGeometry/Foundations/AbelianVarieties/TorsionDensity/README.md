@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [TorsionDensity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `eq_univ_of_stabilizer_eq_univ`
 
-~~~lean
-theorem torsionDensity_of_premises (hBo : TorsionCosetCoverProperty) (hAn : AnnihilatorProperty) (hNo : JacobianGaloisConjunction) (hRk : PadicSections.G.ZarhinThetaJacobians.HomFinitelyGeneratedIntegra…
-~~~
+In this directory, [TorsionDensity.Stabilizer](Stabilizer.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L31) at line 31
+- $\lbrace T : \mathbf{N1} \thinspace K \thinspace \Omega \rbrace$
 
-~~~lean
-theorem gdn_of_homVanish_nonzeroMatrixIntegralRow (hE : HomVanishOfMatrixCombination) (hF : NonzeroMatrixIntegralRow) (hBo : TorsionCosetCoverProperty) (hAn : AnnihilatorProperty) (hNo : JacobianGaloisC…
-~~~
+- $\lbrace W : \mathsf{Set} \thinspace ( \mathbf{N2} \thinspace T ) \rbrace$
+
+- $( \mathsf{hne} : W . \mathsf{Nonempty} )$
+
+- $( h : \mathsf{Sbw} \thinspace W = \mathsf{Set} . \mathsf{univ} )$
+
+Here $\mathbf{N1}$ denotes `ThetaVarietyData`, $\mathbf{N2}$ denotes `ThetaQuotientGroup`.
+
+The conclusion is
+
+$$
+W = \mathsf{Set} . \mathsf{univ}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_univ_of_stabilizer_eq_univ
+    {T : ThetaVarietyData K Ω}
+    {W : Set (ThetaQuotientGroup T)}
+    (hne : W.Nonempty)
+    (h : Sbw W = Set.univ) :
+    W = Set.univ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisActionOnJacobian"]
+    m1["Stabilizer"]
+    m2["Statements"]
+    m3["Induction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[CurvesAndJacobians.GaloisActionOnJacobian](../../Statements/CurvesAndJacobians/GaloisActionOnJacobian.lean) · [TorsionDensity.Stabilizer](Stabilizer.lean) · [TorsionDensity.Statements](Statements.lean) · [TorsionCosetCover.Induction](../TorsionCosetCover/Induction.lean)
 
 ## Files here
 
@@ -62,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 4 | [TorsionDensity/MatrixLemmas](MatrixLemmas.lean) → [FrameExistence/EquivarianceForSubfields](../../Curves/FrameExistence/EquivarianceForSubfields.lean) |
 | TorsionCosetCover | 2 | [TorsionDensity/Stabilizer](Stabilizer.lean) → [TorsionCosetCover/Induction](../TorsionCosetCover/Induction.lean) |
 | Assembly | 1 | [TorsionDensity/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

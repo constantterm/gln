@@ -16,17 +16,54 @@ One exit from this directory is [Defect](Defect.lean), imported by [Foundations/
 
 [DefectBound/Defect](Defect.lean) → [Tiling/DefectBound](../DefectBound.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defect.lean](Defect.lean#L144) at line 144
+## Statement of `card_side_neg`
 
-~~~lean
-theorem Oriented.sum_deficit_le (C : LiouvilleClass) [Nonempty V] {T : (∀ v, X v) → ℚ} (hT : Integral T)
-~~~
+In this directory, [DefectBound.Orientation](Orientation.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Orientation.lean](Orientation.lean#L167) at line 167
+- $\lbrace p : \mathsf{Prop} \rbrace$
 
-~~~lean
-theorem oriented_of_rows (hord : Function.Injective ord) {t : V} (ht : ∀ v ≠ t, ord t < ord v) (A : Finset (X t))
-~~~
+- $( h : \neg p )$
+
+- $( M : \mathsf{Type} )$
+
+- $[ \mathsf{Fintype} \thinspace M ]$
+
+The conclusion is
+
+$$
+\mathsf{Fintype} . \mathsf{card} \thinspace ( p \to M ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem card_side_neg
+    {p : Prop}
+    (h : ¬p)
+    (M : Type)
+    [Fintype M] :
+    Fintype.card (p → M) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionalLaws"]
+    m1["Orientation"]
+    m2["ClosedArrays"]
+    m3["Defect"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Tiling.FunctionalLaws](../FunctionalLaws.lean) · [DefectBound.Orientation](Orientation.lean) · [Tiling.ClosedArrays](../ClosedArrays.lean) · [DefectBound.Defect](Defect.lean)
 
 ## Files here
 
@@ -54,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DefectBound.lean | 1 | [DefectBound/Defect](Defect.lean) → [Tiling/DefectBound](../DefectBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

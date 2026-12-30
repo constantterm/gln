@@ -16,17 +16,46 @@ One exit from this directory is [ExactRankLimits](ExactRankLimits.lean), importe
 
 [Similarity/ExactRankLimits](ExactRankLimits.lean) → [Variety/Similarity](../Similarity.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExactRankLimits.lean](ExactRankLimits.lean#L96) at line 96
+## Statement of `rk_eq`
 
-~~~lean
-theorem Variety.full_like : S.full.Like S := S.full_likeAt _
-~~~
+In this directory, [Similarity.ExactRankLimits](ExactRankLimits.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [LimitAxioms.lean](LimitAxioms.lean#L134) at line 134
+The conclusion is
 
-~~~lean
-theorem boxes {w w' ε} {A B : I → Cell G} (H : S.Boxes w w' ψ ε A B) : R.Boxes w w' ψ ε A B := by
-~~~
+$$
+\mathsf{Linked} \thinspace a \thinspace b \thinspace X \thinspace Y \to \mathsf{rk} \thinspace X = \mathsf{rk} \thinspace Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_eq :
+    Linked a b X Y → rk X = rk Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankLimits"]
+    m1["ExactRankLimits"]
+    m2["Copies"]
+    m3["Similarity"]
+    m4["Ultraproduct"]
+    m5["Rescaling"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Similarity.RankLimits](RankLimits.lean) · [Similarity.ExactRankLimits](ExactRankLimits.lean) · [Variety.Copies](../Copies.lean) · [Variety.Similarity](../Similarity.lean) · [Extension.Ultraproduct](../Extension/Ultraproduct.lean) · [Variety.Rescaling](../Rescaling.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Extension | 3 | [Similarity/ExactRankLimits](ExactRankLimits.lean) → [Extension/Ultraproduct](../Extension/Ultraproduct.lean) |
 | Rescaling.lean | 2 | [Similarity/ExactRankLimits](ExactRankLimits.lean) → [Variety/Rescaling](../Rescaling.lean) |
 | Similarity.lean | 2 | [Similarity/ExactRankLimits](ExactRankLimits.lean) → [Variety/Similarity](../Similarity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

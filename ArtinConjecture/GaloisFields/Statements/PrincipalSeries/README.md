@@ -16,17 +16,52 @@ One exit from this directory is [Basic](Basic.lean), imported by [PadicGroups/Pr
 
 [PrincipalSeries/Basic](Basic.lean) → [PrincipalSeries/IrreducibleMonodromyZero](../../PadicGroups/PrincipalSeries/IrreducibleMonodromyZero.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L12) at line 12
+## Statement of `exists_digit_valuation_sub_lt_one`
 
-~~~lean
-def rr : Representation ℂ (GL (Fin n) x.K) (GL (Fin n) x.K → ℂ) where
-~~~
+In a related module on the import path, [BorelCoinvariants.DigitsMonomialUnipotentMatrices](../../PadicGroups/BorelCoinvariants/DigitsMonomialUnipotentMatrices.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeneralisedEigenspace.lean](GeneralisedEigenspace.lean#L11) at line 11
+- $\lbrace z : x . K \rbrace$
 
-~~~lean
-def UnipotentCoinvariantKernel (i : ℕ) : Submodule ℂ V :=
-~~~
+- $( h : \mathsf{Valued} . v \thinspace z \le 1 )$
+
+The conclusion is
+
+$$
+\exists c : \kappa \thinspace x , \mathsf{Valued} . v \thinspace ( z - \mathsf{dig} \thinspace c ) \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_digit_valuation_sub_lt_one
+    {z : x.K}
+    (h : Valued.v z ≤ 1) :
+    ∃ c : κ x, Valued.v (z - dig c) < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrincipalSeries.<br/>SphericalEmbedding"]
+    m1["DigitsMonomial<br/>UnipotentMatrices"]
+    m2["Basic"]
+    m3["GenericSpherical"]
+    m4["BorelCoinvariants.<br/>SphericalEmbedding"]
+    m5["LocalField"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[PrincipalSeries.SphericalEmbedding](SphericalEmbedding.lean) · [BorelCoinvariants.DigitsMonomialUnipotentMatrices](../../PadicGroups/BorelCoinvariants/DigitsMonomialUnipotentMatrices.lean) · [PrincipalSeries.Basic](Basic.lean) · [PrincipalSeries.GenericSpherical](../../PadicGroups/PrincipalSeries/GenericSpherical.lean) · [BorelCoinvariants.SphericalEmbedding](../../PadicGroups/BorelCoinvariants/SphericalEmbedding.lean) · [AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 1 | [PrincipalSeries/Main](Main.lean) → [HidaControl/AdmissibleLoci](../../Families/HidaControl/AdmissibleLoci.lean) |
 | HeckeAlgebras | 1 | [PrincipalSeries/Basic](Basic.lean) → [BernsteinTypes/PrincipalCongruenceTypes](../../HeckeAlgebras/BernsteinTypes/PrincipalCongruenceTypes.lean) |
 | SolubleLayers | 1 | [PrincipalSeries/Basic](Basic.lean) → [CharacterFamilies/SumOfCharacters](../../../SolubleLayers/AutomorphicForms/PrincipalBlocks/CharacterFamilies/SumOfCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

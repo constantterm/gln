@@ -16,17 +16,48 @@ One exit from this directory is [AbelianCoverDefs](AbelianCoverDefs.lean), impor
 
 [MarkedLineExtensions/AbelianCoverDefs](AbelianCoverDefs.lean) → [Statements/FunctionFields](../../ProPGrothendieckConjecture/CuspidalExtensions/Statements/FunctionFields.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbelianCoverDefs.lean](AbelianCoverDefs.lean#L80) at line 80
+## Statement of `ge_alg_mem`
 
-~~~lean
-structure IsGaloisFieldOverLine : Prop where
-~~~
+In this subtree, [LineInertia.GroupComparison](LineInertia/GroupComparison.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LineQuotient/DecompositionSurjective.lean](LineQuotient/DecompositionSurjective.lean#L72) at line 72
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem on_main (h : LineCuspData y ε O ν OI νI) : ∀ (σ : AbsGaloisGroup₂ K) (c : Fin (m + 3)),
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace K \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c : \mathsf{AA} \thinspace K \thinspace \Omega , \mathsf{algebraMap} \thinspace ( \mathsf{AA} \thinspace K \thinspace \Omega ) \thinspace \Omega \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ge_alg_mem
+    {z : Ω}
+    (hz : IsAlgebraic K z) :
+    ∃ c : AA K Ω, algebraMap (AA K Ω) Ω c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["GroupComparison"]
+    m2["Topology"]
+    m3["PolynomialInvariants"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[LineInertia.Basic](LineInertia/Basic.lean) · [LineInertia.GroupComparison](LineInertia/GroupComparison.lean) · [LineInertia.Topology](LineInertia/Topology.lean) · [CuspExponent.PolynomialInvariants](CuspExponent/PolynomialInvariants.lean)
 
 ## Subdirectories
 
@@ -83,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GenusZeroGluing | 11 | [LineInertia/Main](LineInertia/Main.lean) → [ConstantExtension/CanonicalGeneratorLemmas](../GenusZeroGluing/ConstantExtension/CanonicalGeneratorLemmas.lean) |
 | ProPGrothendieckConjecture | 7 | [MarkedLineExtensions/AbelianCoverDefs](AbelianCoverDefs.lean) → [Statements/FunctionFields](../../ProPGrothendieckConjecture/CuspidalExtensions/Statements/FunctionFields.lean) |
 | ThricePuncturedLine | 3 | [MarkedLineExtensions/AbelianCoverDefs](AbelianCoverDefs.lean) → [ThricePuncturedLine/Statement](../ThricePuncturedLine/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,42 @@ One exit from this directory is [Algebra](Algebra.lean), imported by [RankInduct
 
 [CharacterLinearization/Algebra](Algebra.lean) → [ArtinianLifting/Characters](../ArtinianLifting/Characters.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Algebra.lean](Algebra.lean#L218) at line 218
+## Statement of `toUnits_one`
 
-~~~lean
-theorem exists_factor {q : ℕ} [NeZero q] {A B : Type} [AddCommGroup A] [AddCommGroup B] (hB : ∀ b : B, q • b = 0)
-~~~
+In this directory, [CharacterLinearization.Algebra](Algebra.lean#L163) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\mathsf{toUnits} \thinspace ( 1 : \mathsf{Fin} \thinspace ( n + 1 ) \to C ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toUnits_one :
+    toUnits (1 : Fin (n + 1) → C) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Reciprocity"]
+    m1["Algebra"]
+    m2["DescendedObstruction"]
+    m3["Characters"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Selmer.Reciprocity](../../../SolubleLayers/SelmerGroups/Selmer/Reciprocity.lean) · [CharacterLinearization.Algebra](Algebra.lean) · [ArtinianLifting.DescendedObstruction](../ArtinianLifting/DescendedObstruction.lean) · [ArtinianLifting.Characters](../ArtinianLifting/Characters.lean)
 
 ## Files here
 
@@ -46,5 +77,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ArtinianLifting | 1 | [CharacterLinearization/Algebra](Algebra.lean) → [ArtinianLifting/Characters](../ArtinianLifting/Characters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

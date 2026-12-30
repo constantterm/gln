@@ -16,17 +16,48 @@ One exit from this directory is [DividedLattices](DividedLattices.lean), importe
 
 [DepthZeroSteps/DividedLattices](DividedLattices.lean) → [DepthZeroSteps/DividedLattices](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/DepthZeroSteps/DividedLattices.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DividedLattices.lean](DividedLattices.lean#L111) at line 111
+## Statement of `step0_main`
 
-~~~lean
-theorem mpr_mod (hEx : GenusZeroDataExist p) (M MA M1 : Mod X) {k : ℕ} (hV : MA.IsModPowerKernel k M1.V) (hle : M1.V ≤ M.V)
-~~~
+In this directory, [DepthZeroSteps.Main](Main.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L26) at line 26
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem step0_main (p : ℕ) [Fact p.Prime] : BStep0 p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+The conclusion is
+
+$$
+\mathsf{BStep0} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step0_main
+    (p : ℕ)
+    [Fact p.Prime] :
+    BStep0 p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuotientLatticePoint"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.VisiblePoints.DepthZeroSteps.Main"]
+    m2["StepsAndIndependence"]
+    m3["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.VisiblePoints.DepthZeroSteps.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DepthZeroSteps.QuotientLatticePoint](QuotientLatticePoint.lean) · [DepthZeroSteps.Main](Main.lean) · [VisiblePoints.StepsAndIndependence](../StepsAndIndependence.lean) · [DepthZeroSteps.Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/VisiblePoints/DepthZeroSteps/Main.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TowerBranchPoint | 2 | [DepthZeroSteps/DividedLattices](DividedLattices.lean) → [Multiplicities/ChainStep](../../TowerBranchPoint/Multiplicities/ChainStep.lean) |
 | StepsAndIndependence.lean | 1 | [DepthZeroSteps/Main](Main.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
 | UnramifiedTowers | 1 | [DepthZeroSteps/QuotientLatticePoint](QuotientLatticePoint.lean) → [FormLattice/ModuleAlgebraicPoint](../../UnramifiedTowers/FormLattice/ModuleAlgebraicPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [GelfandWords](GelfandWords.lean), imported by [
 
 [PerelomovPopov/GelfandWords](GelfandWords.lean) → [TwistedSpectralSide/SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GelfandWords.lean](GelfandWords.lean#L1658) at line 1658
+## Statement of `cS_congr`
 
-~~~lean
-theorem levelE : LevelE := by
-~~~
+In this directory, [PerelomovPopov.GeneratingIdentity](GeneratingIdentity.lean#L412) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LeviCentre.lean](LeviCentre.lean#L1704) at line 1704
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem aT_conj (T) (y q) (h : UnitaryConverseTheorem.HasLeviComponent₂ l y q) : UnitaryConverseTheorem.HasLeviComponent₂ l y (aT (K := K) l T * q * (aT l T)⁻¹) := by
-~~~
+- $\lbrace g \thinspace g^{\prime} : \mathbb{N} \to \mathbb{C} \rbrace$
+
+- $\lbrace K : \mathbb{N} \rbrace$
+
+- $( h : \forall k \le K , g \thinspace k = g^{\prime} \thinspace k )$
+
+The conclusion is
+
+$$
+\forall k \le K , \mathsf{cS} \thinspace N \thinspace g \thinspace k = \mathsf{cS} \thinspace N \thinspace g^{\prime} \thinspace k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cS_congr
+    {N : ℕ}
+    {g g' : ℕ → ℂ}
+    {K : ℕ}
+    (h : ∀ k ≤ K, g k = g' k) :
+    ∀ k ≤ K, cS N g k = cS N g' k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Injectivity"]
+    m1["GeneratingIdentity"]
+    m2["LeviCentre"]
+    m3["IsotypicModules"]
+    m4["GelfandWords"]
+    m5["SpectralLocalisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PerelomovPopov.Injectivity](Injectivity.lean) · [PerelomovPopov.GeneratingIdentity](GeneratingIdentity.lean) · [PerelomovPopov.LeviCentre](LeviCentre.lean) · [LocalComponents.IsotypicModules](../../AutomorphicForms/LocalComponents/IsotypicModules.lean) · [PerelomovPopov.GelfandWords](GelfandWords.lean) · [TwistedSpectralSide.SpectralLocalisation](../../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 6 | [PerelomovPopov/GeneratingIdentity](GeneratingIdentity.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) |
 | ArtinConjecture | 1 | [PerelomovPopov/EmptyWord](EmptyWord.lean) → [ModerateGrowth/IsobaricData](../../../../ArtinConjecture/GaloisFields/AutomorphicForms/ModerateGrowth/IsobaricData.lean) |
 | HarmonicAnalysis | 1 | [PerelomovPopov/EmptyWord](EmptyWord.lean) → [Regularity/Smoothing](../../HarmonicAnalysis/Regularity/Smoothing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

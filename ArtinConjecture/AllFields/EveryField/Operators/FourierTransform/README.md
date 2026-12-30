@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Opera
 
 [FourierTransform/Main](Main.lean) → [Operators/Fourier](../Fourier.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L72) at line 72
+## Statement of `toAdelic_mem_adelicBall_iff`
 
-~~~lean
-theorem term_four : ∃ c : Wˣ, ∀ (a b : ℕ) [NeZero a] [NeZero b] Y, IsTest (dom p j K (a + b)) Y → ∀ᶠ n : ℕ in big p, ∀ l,
-~~~
+In this directory, [FourierTransform.TestSet](TestSet.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConstantTerm.lean](ConstantTerm.lean#L85) at line 85
+- $\lbrace x : \mathsf{Mx} \thinspace K \thinspace a \thinspace b \rbrace$
 
-~~~lean
-theorem isSch_tameTerm (t : IsTest (dom p j K _) Y) : (IsSch (dom p j K a) fun x y => tameTerm p n Y (x, y)) ∧ ∀ x, IsSch (dom p j K b) fun y => tameTerm p n Y (x, y) := by
-~~~
+The conclusion is
+
+$$
+\mathsf{al} \thinspace x \in \mathsf{adelicBall} \thinspace T \thinspace r \leftrightarrow x \in \mathsf{ball} \thinspace T \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem toAdelic_mem_adelicBall_iff
+    {x : Mx K a b} :
+    al x ∈ adelicBall T r ↔ x ∈ ball T r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedMatrices"]
+    m1["TestSet"]
+    m2["GoodSets"]
+    m3["ConstantTerm"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FourierTransform.BoundedMatrices](BoundedMatrices.lean) · [FourierTransform.TestSet](TestSet.lean) · [FourierTransform.GoodSets](GoodSets.lean) · [FourierTransform.ConstantTerm](ConstantTerm.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Fourier.lean | 1 | [FourierTransform/Main](Main.lean) → [Operators/Fourier](../Fourier.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

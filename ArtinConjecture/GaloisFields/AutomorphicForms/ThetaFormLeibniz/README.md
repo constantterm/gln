@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [ThetaFormLeibniz/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `zero_lt_cN`
 
-~~~lean
-theorem ArtinGalois.ThetaKernelLeibniz.omegaLeibnizOfKernel_holds : ArtinGalois.ThetaKernelLeibniz.OmegaLeibnizOfKernel := by
-~~~
+In this directory, [ThetaFormLeibniz.PrimitiveValue](PrimitiveValue.lean#L13) gives the following lemma. Section variables and instances remain in scope.
 
-From [PrimitiveDerivative.lean](PrimitiveDerivative.lean#L37) at line 37
+The conclusion is
 
-~~~lean
-lemma β_ident (hΩs : ∀ a', ContDiffOn ℝ ∞ (Ω a') (X.cone ×ˢ X.cone))
-~~~
+$$
+0 \lt \mathsf{cN} \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma zero_lt_cN :
+    0 < cN X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondProjectionPullback"]
+    m1["PrimitiveValue"]
+    m2["PrimitiveSupport"]
+    m3["PrimitiveDecay"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ThetaFormLeibniz.SecondProjectionPullback](SecondProjectionPullback.lean) · [ThetaFormLeibniz.PrimitiveValue](PrimitiveValue.lean) · [ThetaFormLeibniz.PrimitiveSupport](PrimitiveSupport.lean) · [ThetaFormLeibniz.PrimitiveDecay](PrimitiveDecay.lean)
 
 ## Files here
 
@@ -58,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ThetaFormLeibniz/Main](Main.lean) → [ZetaCocycle/KernelFormIntegral](../../Assembly/ZetaCocycle/KernelFormIntegral.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

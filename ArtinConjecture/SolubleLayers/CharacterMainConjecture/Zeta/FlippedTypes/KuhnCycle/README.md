@@ -16,17 +16,47 @@ One exit from this directory is [TestTransform](TestTransform.lean), imported by
 
 [KuhnCycle/TestTransform](TestTransform.lean) → [ThetaClass/ThetaConvergence](../ThetaClass/ThetaConvergence.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [TestTransform.lean](TestTransform.lean#L124) at line 124
+## Statement of `nu_mul`
 
-~~~lean
-theorem adm_mul (hΦ : Bijective (Sum.elim Φ fun i => ComplexEmbedding.conjugate (Φ i))) (ne : V.Nonempty) (h : IsTest V ∅ 0 φ)
-~~~
+In this directory, [KuhnCycle.Hecke](Hecke.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaDecay.lean](ThetaDecay.lean#L148) at line 148
+- $( x \thinspace y )$
 
-~~~lean
-theorem Adm.mellin [Countable A] (a : Adm z f) : IntegrableOn (fun t => theta z e k f (t ᵥ* V)) (orth _) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{nu} \thinspace \Phi \thinspace ( x \cdot y ) = \mathsf{nu} \thinspace \Phi \thinspace x \cdot \mathsf{nu} \thinspace \Phi \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_mul
+    (x y) :
+    nu Φ (x * y) = nu Φ x * nu Φ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaDecay"]
+    m1["Hecke"]
+    m2["HeckeSeries"]
+    m3["TestTransform"]
+    m4["FundamentalDomain"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[KuhnCycle.ThetaDecay](ThetaDecay.lean) · [KuhnCycle.Hecke](Hecke.lean) · [FlippedTypes.HeckeSeries](../HeckeSeries.lean) · [KuhnCycle.TestTransform](TestTransform.lean) · [KuhnCycle.FundamentalDomain](FundamentalDomain.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | IntegralCycle.lean | 2 | [KuhnCycle/FundamentalDomain](FundamentalDomain.lean) → [FlippedTypes/IntegralCycle](../IntegralCycle.lean) |
 | ThetaClass | 2 | [KuhnCycle/TestTransform](TestTransform.lean) → [ThetaClass/ThetaConvergence](../ThetaClass/ThetaConvergence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

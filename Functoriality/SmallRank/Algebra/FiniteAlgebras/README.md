@@ -16,17 +16,49 @@ One exit from this directory is [IdealsProductZero](IdealsProductZero.lean), imp
 
 [FiniteAlgebras/IdealsProductZero](IdealsProductZero.lean) → [CohomologyGL2/Statements](../../AutomorphicForms/CohomologyGL2/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IdealsProductZero.lean](IdealsProductZero.lean#L1438) at line 1438
+## Statement of `Dir.rc`
 
-~~~lean
-theorem partN_holds : UnipotentPartitionOfUnity := by
-~~~
+In this directory, [FiniteAlgebras.IdealsProductZero](IdealsProductZero.lean#L673) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AnnihilatorsIdempotents.lean](AnnihilatorsIdempotents.lean#L1472) at line 1472
+- $( d : \mathsf{Dir} \thinspace S \thinspace \Gamma \thinspace L \thinspace n \thinspace Y \thinspace m )$
 
-~~~lean
-theorem ArithmeticGroupCohomology.subQTor : ArithmeticGroupCohomology.SubQTor := by
-~~~
+The conclusion is
+
+$$
+\forall \gamma \in \Gamma , S . r \thinspace \gamma . 1 \cdot Y . 1 = Y . 1 \cdot S . r \thinspace \gamma . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Dir.rc
+    (d : Dir S Γ L n Y m) :
+    ∀ γ ∈ Γ, S.r γ.1 * Y.1 = Y.1 * S.r γ.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["IdealsProductZero"]
+    m2["Parameters"]
+    m3["FirstInequality"]
+    m4["Statements"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [FiniteAlgebras.IdealsProductZero](IdealsProductZero.lean) · [HeckeCharacters.Parameters](../../ClassFieldTheory/HeckeCharacters/Parameters.lean) · [Reciprocity.FirstInequality](../../ClassFieldTheory/Reciprocity/FirstInequality.lean) · [CohomologyGL2.Statements](../../AutomorphicForms/CohomologyGL2/Statements.lean) · [CohomologyGL2.Main](../../AutomorphicForms/CohomologyGL2/Main.lean)
 
 ## Files here
 
@@ -61,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 2 | [FiniteAlgebras/AnnihilatorsIdempotents](AnnihilatorsIdempotents.lean) → [ChevalleyCongruence/DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) |
 | Analysis | 1 | [FiniteAlgebras/IdealsProductZero](IdealsProductZero.lean) → [ParametricIntegrals/LocallyConstantParameter](../../Analysis/ParametricIntegrals/LocallyConstantParameter.lean) |
 | Assembly | 1 | [FiniteAlgebras/AnnihilatorsIdempotents](AnnihilatorsIdempotents.lean) → [VanishingBelowMiddleDegree/TrivialCharacter](../../Assembly/VanishingBelowMiddleDegree/TrivialCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

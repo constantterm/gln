@@ -16,17 +16,51 @@ One exit from this directory is [AlgebraicFunctionExpansion](AlgebraicFunctionEx
 
 [DiscCover/AlgebraicFunctionExpansion](AlgebraicFunctionExpansion.lean) → [LocalConstancy/AlgebraicPoint](../../PadicHodgeTheory/LocalConstancy/AlgebraicPoint.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicFunctionExpansion.lean](AlgebraicFunctionExpansion.lean#L171) at line 171
+## Statement of `exists_over`
 
-~~~lean
-theorem exists_expansion (ι : Ω →+* 𝕂) {τ : Ω} {τ₀ : ℚ_[p]} (rational : ι τ = algebraMap ℚ_[p] 𝕂 τ₀) (out : τ ∉ Set.range (algebraMap k Ω))
-~~~
+In this directory, [DiscCover.DeckGroup](DeckGroup.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L257) at line 257
+$$
+( g : \mathbf{N1}_{3} \thinspace p )
+$$
 
-~~~lean
-theorem exists_cover : ∃ 𝒞 : Cover p (TateIntegralClosure₂ p) (Deck p), (∀ h, 𝒞.gal h = h.1.2) ∧ 𝒞.T 0 = algebraMap _ _ (Tate.T p) := by
-~~~
+Here $\mathbf{N1}$ denotes `PadicAbsoluteGaloisGroup`.
+
+The conclusion is
+
+$$
+\exists h : \mathsf{Deck} \thinspace p , h . 1 . 2 = g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (g : PadicAbsoluteGaloisGroup₃ p) :
+    ∃ h : Deck p, h.1.2 = g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralClosure"]
+    m1["DeckGroup"]
+    m2["MemLp"]
+    m3["RootTower"]
+    m4["KummerRamification"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[DiscCover.IntegralClosure](IntegralClosure.lean) · [DiscCover.DeckGroup](DeckGroup.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [DiscCover.RootTower](RootTower.lean) · [DiscCover.KummerRamification](KummerRamification.lean)
 
 ## Files here
 
@@ -69,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PadicHodgeTheory | 5 | [DiscCover/AlgebraicFunctionExpansion](AlgebraicFunctionExpansion.lean) → [LocalConstancy/AlgebraicPoint](../../PadicHodgeTheory/LocalConstancy/AlgebraicPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

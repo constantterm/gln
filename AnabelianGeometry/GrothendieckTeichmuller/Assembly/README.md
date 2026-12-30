@@ -16,17 +16,53 @@ One exit from this directory is [GrothendieckTeichmuller/Main](GrothendieckTeich
 
 [GrothendieckTeichmuller/Main](GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [GrothendieckTeichmuller/Main.lean](GrothendieckTeichmuller/Main.lean#L187) at line 187
+## Statement of `cl_singleton_le_iff`
 
-~~~lean
-theorem iso : Iso := Final.all.2.2
-~~~
+In this subtree, [LemmasGamma.Part03](LemmasGamma/Part03.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GrothendieckTeichmuller/Combination.lean](GrothendieckTeichmuller/Combination.lean#L39) at line 39
+- $( K : \mathsf{Subgroup} \thinspace P )$
 
-~~~lean
-theorem final_of (l : BaseFacts) (dr : TeichmullerClauseA) (db : GrothendieckTeichmullerFact1) (ra : R.WeierstrassCoordinateProperties) (rb : R.ModularLambdaProperties) (rc : R.PillowcaseMapIsQuotient) …
-~~~
+- $( \mathsf{hK} : \mathsf{IsClosed} \thinspace ( K : \mathsf{Set} \thinspace P ) )$
+
+- $( g : P )$
+
+The conclusion is
+
+$$
+\mathsf{cl} \thinspace \lbrace g \rbrace \le K \leftrightarrow g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cl_singleton_le_iff
+    (K : Subgroup P)
+    (hK : IsClosed (K : Set P))
+    (g : P) :
+    cl {g} ≤ K ↔ g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part05"]
+    m1["Part03"]
+    m2["Part08"]
+    m3["Part02"]
+    m4["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[LemmasGamma.Part05](LemmasGamma/Part05.lean) · [LemmasGamma.Part03](LemmasGamma/Part03.lean) · [LemmasGamma.Part08](LemmasGamma/Part08.lean) · [LemmasGamma.Part02](LemmasGamma/Part02.lean) · [LemmasGamma.Part04](LemmasGamma/Part04.lean)
 
 ## Subdirectories
 
@@ -64,5 +100,3 @@ theorem final_of (l : BaseFacts) (dr : TeichmullerClauseA) (db : GrothendieckTei
 | FundamentalGroups | 6 | [LemmasDelta/Part01](LemmasDelta/Part01.lean) → [GaloisActionLemmas/Part06](../FundamentalGroups/GaloisActionLemmas/Part06.lean) |
 | EllipticCurves | 2 | [LemmasTau/Part01](LemmasTau/Part01.lean) → [Uniformization/Part07](../EllipticCurves/Uniformization/Part07.lean) |
 | TeichmullerForms | 1 | [GrothendieckTeichmuller/Main](GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

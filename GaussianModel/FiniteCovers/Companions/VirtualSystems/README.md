@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [FiniteCovers/Com
 
 [VirtualSystems/Main](Main.lean) → [Companions/RealTraces](../RealTraces.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L139) at line 139
+## Statement of `BelongsToCentralElement.rational`
 
-~~~lean
-theorem mem_motives (ι : ℚ_[ℓ] →+* ℂ) : ι ∘ χ ∈ motives ι := by
-~~~
+In this directory, [VirtualSystems.ComplexMultiplicities](ComplexMultiplicities.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComplexMultiplicities.lean](ComplexMultiplicities.lean#L233) at line 233
+- $( h : S . \mathbf{N1} \thinspace x \thinspace a )$
 
-~~~lean
-theorem isMotive (i) : IsMotive ι ⊤ (S.u i) := by
-~~~
+Here $\mathbf{N1}$ denotes `BelongsToCentralElement`.
+
+The conclusion is
+
+$$
+\mathsf{Rational} \thinspace \chi \thinspace x \leftrightarrow a \in S . \mathsf{rat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem BelongsToCentralElement.rational
+    (h : S.BelongsToCentralElement x a) :
+    Rational χ x ↔ a ∈ S.rat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassFunctionModule"]
+    m1["ComplexMultiplicities"]
+    m2["Conjugates"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[VirtualSystems.ClassFunctionModule](ClassFunctionModule.lean) · [VirtualSystems.ComplexMultiplicities](ComplexMultiplicities.lean) · [RationalRelations.Conjugates](../../../Foundations/SlidingFunctions/RationalRelations/Conjugates.lean) · [VirtualSystems.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RealTraces.lean | 1 | [VirtualSystems/Main](Main.lean) → [Companions/RealTraces](../RealTraces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

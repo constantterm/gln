@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [LeafSplitting/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L14) at line 14
+## Statement of `leafWithCorrection_d_r0_ne_zero_atEveryPrime`
 
-~~~lean
-theorem s_main_atEveryPrime : S_Cut_atEveryPrime p :=
-~~~
+In this directory, [LeafSplitting.LeafComparison](LeafComparison.lean#L39) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConnectionMatrixBound.lean](ConnectionMatrixBound.lean#L149) at line 149
+The conclusion is
 
-~~~lean
-theorem levelZeroModuleExists_holds_atEveryPrime : LevelZeroModuleExistsAtEveryPrime p := fun _ _ _ _ hd =>
-~~~
+$$
+( \mathsf{LcAtEveryPrime} \thinspace Z \thinspace \mathsf{lam} \thinspace \zeta \thinspace a ) . d \thinspace Z . \mathsf{r0} \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leafWithCorrection_d_r0_ne_zero_atEveryPrime :
+    (LcAtEveryPrime Z lam ζ a).d Z.r0 ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelZeroMatrices"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.LeafSplitting.LeafComparison"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.LeafSplitting.LeafComparison"]
+    m3["LevelZeroComparison"]
+    m4["FractionFieldModule"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeafSplitting.LevelZeroMatrices](LevelZeroMatrices.lean) · [LeafSplitting.LeafComparison](LeafComparison.lean) · [LeafSplitting.LeafComparison](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LeafSplitting/LeafComparison.lean) · [LeafSplitting.LevelZeroComparison](LevelZeroComparison.lean) · [LeafSplitting.FractionFieldModule](FractionFieldModule.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeafLattices | 3 | [LeafSplitting/Statement](Statement.lean) → [LeafLattices/LineBasis](../LeafLattices/LineBasis.lean) |
 | SmallPolynomials | 3 | [LeafSplitting/ConnectionMatrixBound](ConnectionMatrixBound.lean) → [SmallPolynomials/LeafSplitting](../SmallPolynomials/LeafSplitting.lean) |
 | ClassTheorems.lean | 1 | [LeafSplitting/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

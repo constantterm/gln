@@ -16,11 +16,55 @@ One exit from this directory is [Lemmas](Lemmas.lean), imported by [ThirdPart/Pa
 
 [Part02/Lemmas](Lemmas.lean) → [Part05/StatementsPart02](../Part05/StatementsPart02.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Lemmas.lean](Lemmas.lean#L9) at line 9
+## Statement of `principalDivisor_mul_eq_add`
 
-~~~lean
-def CarriesPlaceTo (s : G) (V V' : Place k F) : Prop := ∀ a, ρ s a ∈ V'.1 ↔ a ∈ V.1
-~~~
+In a related module on the import path, [FiniteFieldRank.ActionOnPlaces](../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/FiniteFieldRank/ActionOnPlaces.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace y \thinspace z : F \rbrace$
+
+- $( \mathsf{hy} : y \ne 0 )$
+
+- $( \mathsf{hz} : z \ne 0 )$
+
+The conclusion is
+
+$$
+C . \mathsf{dv} \thinspace k \thinspace ( y \cdot z ) = C . \mathsf{dv} \thinspace k \thinspace y + C . \mathsf{dv} \thinspace k \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem principalDivisor_mul_eq_add
+    {y z : F}
+    (hy : y ≠ 0)
+    (hz : z ≠ 0) :
+    C.dv k (y * z) = C.dv k y + C.dv k z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ActionOnPlaces"]
+    m1["Lemmas"]
+    m2["StatementsPart02"]
+    m3["Main"]
+    m4["Part06"]
+    m5["Divisibility<br/>TorsionPairing"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[FiniteFieldRank.ActionOnPlaces](../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/FiniteFieldRank/ActionOnPlaces.lean) · [Part02.Lemmas](Lemmas.lean) · [Part05.StatementsPart02](../Part05/StatementsPart02.lean) · [RiemannInequality.Main](../../../../AbsoluteGrothendieckConjecture/ClassGroupTorsion/RiemannInequality/Main.lean) · [Reduction.Part06](../../Part26/Reduction/Part06.lean) · [PicardTorsionPairing.DivisibilityTorsionPairing](../../../../AbsoluteGrothendieckConjecture/PicardTorsionPairing/DivisibilityTorsionPairing.lean)
 
 ## Files here
 
@@ -45,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part05 | 1 | [Part02/Lemmas](Lemmas.lean) → [Part05/StatementsPart02](../Part05/StatementsPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

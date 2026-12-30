@@ -16,11 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ConstantClasses/
 
 [BaseExistence/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `two_le_prime_of_ctx_atEveryPrime`
 
-~~~lean
-theorem baseExistence_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : ConstantClassBaseExistsAtEveryPrime p := by
-~~~
+In a related module on the import path, [EigensectionClasses.BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( X : \mathbf{N1} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `CtxAtEveryPrime`.
+
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_ctx_atEveryPrime
+    (X : CtxAtEveryPrime p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.EigensectionClasses.BasisMultiplicitiesAction"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ConstantClasses.BaseExistence.Main"]
+    m2["StepStatements"]
+    m3["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.ConstantClasses.BaseExistence.Main"]
+    m4["NoPersistentClass"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.SenData<br/>Splitting.EigensectionClasses.BasisMultiplicitiesAction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[EigensectionClasses.BasisMultiplicitiesAction](../../SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean) · [BaseExistence.Main](Main.lean) · [ConstantClasses.StepStatements](../StepStatements.lean) · [BaseExistence.Main](../../../../AbsoluteGrothendieckConjecture/ConstantClasses/BaseExistence/Main.lean) · [Nonpersistence.NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) · [EigensectionClasses.BasisMultiplicitiesAction](../../../../AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionClasses/BasisMultiplicitiesAction.lean)
 
 ## Files here
 
@@ -47,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Nonpersistence | 1 | [BaseExistence/Main](Main.lean) → [Nonpersistence/NoPersistentClass](../Nonpersistence/NoPersistentClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

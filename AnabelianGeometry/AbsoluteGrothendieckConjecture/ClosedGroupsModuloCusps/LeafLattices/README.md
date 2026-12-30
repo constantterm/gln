@@ -16,17 +16,49 @@ One exit from this directory is [DiscLatticeBasis](DiscLatticeBasis.lean), impor
 
 [LeafLattices/DiscLatticeBasis](DiscLatticeBasis.lean) → [LeafSplitting/Main](../LeafSplitting/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscLatticeBasis.lean](DiscLatticeBasis.lean#L10) at line 10
+## Statement of `lc_top_eq_degeneratePlaneSplitting`
 
-~~~lean
-theorem directImageBasis_of_comparisonStatement (p : ℕ) [Fact p.Prime] (hC : ComparisonStatement p) : DirectImageBasisLattice p := by
-~~~
+In this directory, [LeafLattices.LineBasis](LineBasis.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L67) at line 67
+- $( \mathsf{hS} : \mathbf{N1} \thinspace Z \thinspace \mathsf{lam} \thinspace \zeta )$
 
-~~~lean
-theorem leafSplittingAssembly_holds : LeafSplittingAssembly p := by
-~~~
+Here $\mathbf{N1}$ denotes `IsFixedTorsionPoint`, $\mathbf{N2}$ denotes `LeafWithoutCorrection`.
+
+The conclusion is
+
+$$
+\mathsf{Lc} \thinspace Z \thinspace \mathsf{lam} \thinspace \zeta \thinspace \top = \mathbf{N2} \thinspace Z \thinspace \zeta \thinspace \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lc_top_eq_degeneratePlaneSplitting
+    (hS : IsFixedTorsionPoint Z lam ζ) :
+    Lc Z lam ζ ⊤ = LeafWithoutCorrection Z ζ ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.LeafLattices.LineBasis"]
+    m2["LevelFractions"]
+    m3["DiscLatticeBasis"]
+    m4["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.LeafLattices.LineBasis"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[LeafSplitting.Statement](../LeafSplitting/Statement.lean) · [LeafLattices.LineBasis](LineBasis.lean) · [DiscBasis.LevelFractions](../../LeafConnection/DiscBasis/LevelFractions.lean) · [LeafLattices.DiscLatticeBasis](DiscLatticeBasis.lean) · [LeafLattices.LineBasis](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LeafLattices/LineBasis.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 7 | [LeafLattices/DiscLatticeBasis](DiscLatticeBasis.lean) → [LeafLattices/DiscLatticeBasis](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/LeafLattices/DiscLatticeBasis.lean) |
 | LeafSplitting | 2 | [LeafLattices/DiscLatticeBasis](DiscLatticeBasis.lean) → [LeafSplitting/Main](../LeafSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

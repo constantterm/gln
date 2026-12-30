@@ -16,17 +16,42 @@ One exit from this directory is [Definitions/Notation](Definitions/Notation.lean
 
 [Definitions/Notation](Definitions/Notation.lean) → [Definitions/Notation](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/TowerOfLevels/Definitions/Notation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Generators/OpenStabiliser.lean](Generators/OpenStabiliser.lean#L10) at line 10
+## Statement of `family_V_add_le`
 
-~~~lean
-theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
-~~~
+In this subtree, [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean#L51) gives the following theorem. Section variables and instances remain in scope.
 
-From [AbelConverse/LevelData.lean](AbelConverse/LevelData.lean#L219) at line 219
+The conclusion is
 
-~~~lean
-theorem chowFormAnyGenus_of_abelRelation (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hR : LevelEtaRankOne p) (h0 : AbelRelation p) : L1.ChowFormAnyGenus p := by
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem family_V_add_le :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["CongruentCosets"]
+    m2["TowerStatements"]
+    m3["FreeChainStabiliser"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Definitions.Notation](Definitions/Notation.lean) · [Stabilisers.CongruentCosets](Stabilisers/CongruentCosets.lean) · [Definitions.TowerStatements](Definitions/TowerStatements.lean) · [Stabilisers.FreeChainStabiliser](Stabilisers/FreeChainStabiliser.lean)
 
 ## Subdirectories
 
@@ -66,5 +91,3 @@ theorem chowFormAnyGenus_of_abelRelation (hC : InC p) (hG : GaussFieldCocycleHyp
 | UniversalNorms | 3 | [Classes/Cofinality](Classes/Cofinality.lean) → [UniversalNorms/CofinalityAndRank](../UniversalNorms/CofinalityAndRank.lean) |
 | PointBlocks | 1 | [Classes/ClassesOfPoint](Classes/ClassesOfPoint.lean) → [PointBlocks/AbelianisedHomomorphism](../PointBlocks/AbelianisedHomomorphism.lean) |
 | SurfaceGroupStatements.lean | 1 | [Definitions/VisiblePoints](Definitions/VisiblePoints.lean) → [ClosedSurfaceGroups/SurfaceGroupStatements](../SurfaceGroupStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [SatoTate/Main](SatoTate/Main.lean), imported by
 
 [SatoTate/Main](SatoTate/Main.lean) → [JointSatoTate/Main](../AutomorphicForms/JointSatoTate/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [SatoTate/Main.lean](SatoTate/Main.lean#L17) at line 17
+## Statement of `exists_unit`
 
-~~~lean
-theorem result : Result ∧ Words :=
-~~~
+In this subtree, [SatoTate.CompactSubgroupsSL2](SatoTate/CompactSubgroupsSL2.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SatoTate/CompactSubgroupsSL2.lean](SatoTate/CompactSubgroupsSL2.lean#L371) at line 371
+- $\lbrace a \thinspace a^{\prime} : \mathbb{C} \rbrace$
 
-~~~lean
-theorem st_group : St_group := by
-~~~
+- $( h : \mathsf{normSq} \thinspace a^{\prime} = \mathsf{normSq} \thinspace a )$
+
+The conclusion is
+
+$$
+\exists u , \mathsf{normSq} \thinspace u = 1 \land a^{\prime} = u \cdot a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_unit
+    {a a' : ℂ}
+    (h : normSq a' = normSq a) :
+    ∃ u, normSq u = 1 ∧ a' = u * a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureSteps"]
+    m1["CompactSubgroupsSL2"]
+    m2["HaarMean"]
+    m3["Main"]
+    m4["FullImageCriterion"]
+    m5["CompactUnitaryGroups"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SatoTate.MeasureSteps](SatoTate/MeasureSteps.lean) · [SatoTate.CompactSubgroupsSL2](SatoTate/CompactSubgroupsSL2.lean) · [MaximalCompactSubgroups.HaarMean](../LieTheory/MaximalCompactSubgroups/HaarMean.lean) · [SatoTate.Main](SatoTate/Main.lean) · [JointSatoTate.FullImageCriterion](../AutomorphicForms/JointSatoTate/FullImageCriterion.lean) · [JointSatoTate.CompactUnitaryGroups](../AutomorphicForms/JointSatoTate/CompactUnitaryGroups.lean)
 
 ## Subdirectories
 
@@ -58,5 +93,3 @@ theorem st_group : St_group := by
 | AbelianVarieties | 2 | [Modularity/Main](Modularity/Main.lean) → [Modularity/Main](../AbelianVarieties/Modularity/Main.lean) |
 | LFunctions | 2 | [Modularity/Main](Modularity/Main.lean) → [Growth/Families](../LFunctions/Growth/Families.lean) |
 | AnabelianGeometry | 1 | [Modularity/IrreducibilityLemmas](Modularity/IrreducibilityLemmas.lean) → [LFunctions/HasseWeil](../../../AnabelianGeometry/ReciprocityLaw/LFunctions/HasseWeil.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

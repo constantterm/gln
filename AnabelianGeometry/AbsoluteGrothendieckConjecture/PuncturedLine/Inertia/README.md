@@ -16,17 +16,52 @@ One exit from this directory is [ComplexLimit](ComplexLimit.lean), imported by [
 
 [Inertia/ComplexLimit](ComplexLimit.lean) → [PuncturedLine/FreenessMarkingDescent](../FreenessMarkingDescent.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexLimit.lean](ComplexLimit.lean#L73) at line 73
+## Statement of `in_cst`
 
-~~~lean
-theorem in_sumCharTensor (hA : AnalyticStatement) : ComplexGeneratorTuple := by
-~~~
+In this directory, [Inertia.Places](Places.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MonodromyAtInfinity.lean](MonodromyAtInfinity.lean#L16) at line 16
+- $\lbrace z : \Omega \rbrace$
 
-~~~lean
-theorem in_inertiaAtInfty : LargeCircleInertiaAtInfinity := by
-~~~
+- $( \mathsf{hz} : \mathsf{IsAlgebraic} \thinspace \mathbb{C} \thinspace z )$
+
+The conclusion is
+
+$$
+\exists c : \mathbb{C} , \mathsf{algebraMap} \thinspace \mathbb{C} \thinspace \Omega \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem in_cst
+    {z : Ω}
+    (hz : IsAlgebraic ℂ z) :
+    ∃ c : ℂ, algebraMap ℂ Ω c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Places"]
+    m2["AutomorphismLifting"]
+    m3["Main"]
+    m4["ComplexQuotients"]
+    m5["InertiaClosed"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[PuncturedLine.Statement](../Statement.lean) · [Inertia.Places](Places.lean) · [Descent.AutomorphismLifting](../../FundamentalGroupGenerators/Descent/AutomorphismLifting.lean) · [LineInertia.Main](../../MarkedLineExtensions/LineInertia/Main.lean) · [Inertia.ComplexQuotients](ComplexQuotients.lean) · [Inertia.InertiaClosed](InertiaClosed.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 3 | [Inertia/ComplexLimit](ComplexLimit.lean) → [PuncturedLine/Main](../Main.lean) |
 | TsenAndLineGroup.lean | 3 | [Inertia/FiniteRamification](FiniteRamification.lean) → [PuncturedLine/TsenAndLineGroup](../TsenAndLineGroup.lean) |
 | CanonicalGenerators | 1 | [Inertia/ComplexLimit](ComplexLimit.lean) → [CanonicalGenerators/FiniteLevels](../CanonicalGenerators/FiniteLevels.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

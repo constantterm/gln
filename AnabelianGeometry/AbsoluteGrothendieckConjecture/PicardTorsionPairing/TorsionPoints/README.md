@@ -16,17 +16,45 @@ One exit from this directory is [CharZeroCountTheorem](CharZeroCountTheorem.lean
 
 [TorsionPoints/CharZeroCountTheorem](CharZeroCountTheorem.lean) → [Index/Sylow](../../../PadicSection/Index/Sylow.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharZeroCountTheorem.lean](CharZeroCountTheorem.lean#L8) at line 8
+## Statement of `cg_anti`
 
-~~~lean
-theorem picZeroTorsionCountCharZero_holds : PicZeroTheorems.PicZeroTorsionCountCharZero₂ := DimZ_of ReductionOfPlaces.divisibleOrderFunctionsLeContinuum_holds picTorsionPairing_Dic torsion_count_of_prim…
-~~~
+In this directory, [TorsionPoints.RankFromFixedPoints](RankFromFixedPoints.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L47) at line 47
+- $( l \thinspace i \thinspace t : \mathbb{N} )$
 
-~~~lean
-theorem torsionPoints_lemma3 (hR : RiemannRochFunctionField) (hZ : ClassNumbersFromZetaFunction) (hH : FrobeniusFixedClassCount) (hP : Pad_Cut) (hG : Grp_Cut) : PicZeroDivisiblePrimeToP := by
-~~~
+The conclusion is
+
+$$
+\mathsf{cgC} \thinspace A \thinspace l \thinspace ( i + t ) \le \mathsf{cgC} \thinspace A \thinspace l \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cg_anti
+    (l i t : ℕ) :
+    cgC A l (i + t) ≤ cgC A l i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndomorphismFixedPoints"]
+    m1["RankFromFixedPoints"]
+    m2["KummerCoversPositive<br/>Characteristic"]
+    m3["Genus"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[TorsionPoints.EndomorphismFixedPoints](EndomorphismFixedPoints.lean) · [TorsionPoints.RankFromFixedPoints](RankFromFixedPoints.lean) · [Excision.KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) · [Excision.Genus](../../../PadicSection/Excision/Genus.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicSection | 6 | [TorsionPoints/CharZeroCountTheorem](CharZeroCountTheorem.lean) → [Index/Sylow](../../../PadicSection/Index/Sylow.lean) |
 | MattuckTheorem | 1 | [TorsionPoints/CharZeroCountTheorem](CharZeroCountTheorem.lean) → [MattuckTheorem/Main](../../MattuckTheorem/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

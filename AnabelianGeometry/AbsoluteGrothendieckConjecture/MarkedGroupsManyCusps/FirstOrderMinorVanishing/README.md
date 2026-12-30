@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [FirstOrderMinorVanishing/Main](Main.lean) → [ProjectorDerivativeVanishing/Main](../ProjectorDerivativeVanishing/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `fn_main`
 
-~~~lean
-theorem fn_main : FN_Cut := by
-~~~
+In this directory, [FirstOrderMinorVanishing.Main](Main.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FN_Cut`.
+
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fn_main :
+    FN_Cut
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["FirstOrderMinor<br/>Vanishing.Main"]
+    m2["CauchyBinetVanishing"]
+    m3["ProjectorDerivative<br/>Vanishing.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[MarkedGroupsManyCusps.IntermediateStatements](../IntermediateStatements.lean) · [FirstOrderMinorVanishing.Main](Main.lean) · [CuspRelations.CauchyBinetVanishing](../../DepthTwo/CuspRelations/CauchyBinetVanishing.lean) · [ProjectorDerivativeVanishing.Main](../ProjectorDerivativeVanishing/Main.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProjectorDerivativeVanishing | 1 | [FirstOrderMinorVanishing/Main](Main.lean) → [ProjectorDerivativeVanishing/Main](../ProjectorDerivativeVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

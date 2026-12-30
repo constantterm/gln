@@ -16,17 +16,54 @@ One exit from this directory is [LocalCharacters](LocalCharacters.lean), importe
 
 [BaseChangeGL1/LocalCharacters](LocalCharacters.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalCharacters.lean](LocalCharacters.lean#L147) at line 147
+## Statement of `One.sph`
 
-~~~lean
-theorem One.hecke {ρ : Rp (GLv (Fin 1) v)} (h : One ρ c) (hc : Continuous c) (t) :
-~~~
+In this directory, [BaseChangeGL1.LocalCharacters](LocalCharacters.lean#L124) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NormLift.lean](NormLift.lean#L560) at line 560
+- $\lbrace \rho : \mathsf{Rp} \thinspace ( \mathsf{GLv} \thinspace ( \mathsf{Fin} \thinspace 1 ) \thinspace v ) \rbrace$
 
-~~~lean
-theorem strongBaseChangeRank_one : StrongBaseChangeRank 1 := fun k k' _ _ d s σ η C _ π Q _ _ W => by
-~~~
+- $( h : \mathsf{One} \thinspace \rho \thinspace c )$
+
+Here $\mathbf{N1}$ denotes `IsUnramifiedLocalChar`.
+
+The conclusion is
+
+$$
+\rho . \mathsf{Sph} \leftrightarrow \mathbf{N1} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem One.sph
+    {ρ : Rp (GLv (Fin 1) v)}
+    (h : One ρ c) :
+    ρ.Sph ↔ IsUnramifiedLocalChar c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalCharacters"]
+    m2["Twists"]
+    m3["Main"]
+    m4["StrongMultiplicityOne"]
+    m5["CasselmanNewVector"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BaseChangeGL1.Defs](Defs.lean) · [BaseChangeGL1.LocalCharacters](LocalCharacters.lean) · [LocalLanglands.Twists](../../PadicGroups/LocalLanglands/Twists.lean) · [LanglandsClassification.Main](../../RealGroups/LanglandsClassification/Main.lean) · [BaseChangeGL1.StrongMultiplicityOne](StrongMultiplicityOne.lean) · [Conductor.CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean)
 
 ## Files here
 
@@ -62,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 4 | [BaseChangeGL1/NormLift](NormLift.lean) → [NormCharacter/AdelicAutomorphisms](../../../../ArtinConjecture/GaloisFields/ClassFieldTheory/NormCharacter/AdelicAutomorphisms.lean) |
 | Reciprocity | 4 | [BaseChangeGL1/NormLift](NormLift.lean) → [Reciprocity/GaloisRepresentations](../../../../Reciprocity/RegularWeight/Assembly/Reciprocity/GaloisRepresentations.lean) |
 | EllipticCurves | 3 | [BaseChangeGL1/LocalCharacters](LocalCharacters.lean) → [Conductor/CasselmanNewVector](../../EllipticCurves/Conductor/CasselmanNewVector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

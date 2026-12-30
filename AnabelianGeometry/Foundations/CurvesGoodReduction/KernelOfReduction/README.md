@@ -16,17 +16,48 @@ One exit from this directory is [RiemannRochSpaces](RiemannRochSpaces.lean), imp
 
 [KernelOfReduction/RiemannRochSpaces](RiemannRochSpaces.lean) → [ReductionOfPlaces/MinimalDivisorIsPoleDivisor](../../Curves/Curves/ReductionOfPlaces/MinimalDivisorIsPoleDivisor.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRochSpaces.lean](RiemannRochSpaces.lean#L105) at line 105
+## Statement of `red_eq_zero_iff_valuation_lt_one`
 
-~~~lean
-theorem InL_of_le {f : F} {P D : HDiv K F} (hP : IsDivOf K F f P) (hle : 0 ≤ P + D) :
-~~~
+In this directory, [KernelOfReduction.LocalEstimate](LocalEstimate.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonSpecialPlaces.lean](NonSpecialPlaces.lean#L166) at line 166
+- $\lbrace a : F \rbrace$
 
-~~~lean
-theorem LocCh_choose (hG : GenusExists) (hD : SpecialDivisorAddPlaceDim) : NonspecialDegreeOnePlacesExist := by
-~~~
+- $( \mathsf{ha} : a \in G . A )$
+
+The conclusion is
+
+$$
+G . \mathsf{red} \thinspace a = 0 \leftrightarrow G . A . \mathsf{valuation} \thinspace a \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem red_eq_zero_iff_valuation_lt_one
+    {a : F}
+    (ha : a ∈ G.A) :
+    G.red a = 0 ↔ G.A.valuation a < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankOneStatements"]
+    m1["LocalEstimate"]
+    m2["CurvesGoodReduction.Kernel<br/>OfReduction.RegularReduction"]
+    m3["Curves.KernelOfReduction.<br/>RegularReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KernelOfReduction.RankOneStatements](RankOneStatements.lean) · [KernelOfReduction.LocalEstimate](LocalEstimate.lean) · [KernelOfReduction.RegularReduction](RegularReduction.lean) · [KernelOfReduction.RegularReduction](../../Curves/KernelOfReduction/RegularReduction.lean)
 
 ## Files here
 
@@ -71,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Ordinarity | 3 | [KernelOfReduction/RiemannRochSpaces](RiemannRochSpaces.lean) → [Divisors/ZeroDivisorConstant](../../Ordinarity/Divisors/ZeroDivisorConstant.lean) |
 | TowerKummer | 3 | [KernelOfReduction/LinearEstimateStatement](LinearEstimateStatement.lean) → [TowerKummer/FixedDivisibleClasses](../TowerKummer/FixedDivisibleClasses.lean) |
 | LFunctions | 2 | [KernelOfReduction/RiemannRochSpaces](RiemannRochSpaces.lean) → [CharacterSumVanishing/ConstantFunctions](../../LFunctions/CharacterSumVanishing/ConstantFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

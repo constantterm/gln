@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Vojta/
 
 [LangVojta/Statement](Statement.lean) → [TripleExponential/Fibre](../../TripleExponential/Fibre.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L45) at line 45
+## Statement of `exponent_le`
 
-~~~lean
-theorem heightOfSections_of (size : SizePart) (height : QuotHeightOf) (point : Field.PointWithOf) (root : RootHeightOf)
-~~~
+In a related module on the import path, [Fibre.FactorHeight](../../../HeightInequalities/Towers/Fibre/FactorHeight.lean#L117) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace Q : \mathsf{MvPolynomial} \thinspace \iota \thinspace F \rbrace$
+
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hQ} : Q . \mathsf{totalDegree} \le g )$
+
+The conclusion is
+
+$$
+\forall m \in Q . \mathsf{support} , \forall i , m \thinspace i \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exponent_le
+    {Q : MvPolynomial ι F}
+    {g : ℕ}
+    (hQ : Q.totalDegree ≤ g) :
+    ∀ m ∈ Q.support, ∀ i, m i ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["FactorHeight"]
+    m2["LangVojta.Statement"]
+    m3["Assembly"]
+    m4["EffectiveSharp.Statement"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m2
+    m4 --> m2
+    m2 --> m5
+```
+
+[TripleExponential.Fibre](../../TripleExponential/Fibre.lean) · [Fibre.FactorHeight](../../../HeightInequalities/Towers/Fibre/FactorHeight.lean) · [LangVojta.Statement](Statement.lean) · [Effective.Assembly](../Assembly.lean) · [EffectiveSharp.Statement](../../EffectiveSharp/Statement.lean) · [ExplicitBounds.Defs](../../StrongLangVojta/ExplicitBounds/Defs.lean)
 
 ## Files here
 
@@ -47,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | StrongLangVojta | 1 | [LangVojta/Statement](Statement.lean) → [ExplicitBounds/Defs](../../StrongLangVojta/ExplicitBounds/Defs.lean) |
 | TripleExponential | 1 | [LangVojta/Statement](Statement.lean) → [TripleExponential/Fibre](../../TripleExponential/Fibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

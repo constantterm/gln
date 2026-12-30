@@ -16,17 +16,48 @@ One exit from this directory is [AxisData](AxisData.lean), imported by [Assembly
 
 [PadicCharacterModule/AxisData](AxisData.lean) → [PartnerRepresentation/Existence](../../Assembly/PartnerRepresentation/Existence.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AxisData.lean](AxisData.lean#L7) at line 7
+## Statement of `memGal`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.c_axis_holds : ArtinGalois.AutomorphyLiftingGlobalData.C_axis := by
-~~~
+In this directory, [PadicCharacterModule.CosetRepresentatives](CosetRepresentatives.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HermiteFiniteness.lean](HermiteFiniteness.lean#L84) at line 84
+- $\lbrace K : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem exists_isW (G Gv : Fld) (hG : FiniteDimensional ℚ G) (c : AbsGaloisRat) (Pv : Ideal Zb) (hPv : Over p Pv) :
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace K \leftrightarrow \forall x \in K , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem memGal
+    {K : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal K ↔ ∀ x ∈ K, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldConditions"]
+    m1["CosetRepresentatives"]
+    m2["RestrictionSurjective"]
+    m3["AxisData"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DeformationData.FieldConditions](../../GaloisRepresentations/DeformationData/FieldConditions.lean) · [PadicCharacterModule.CosetRepresentatives](CosetRepresentatives.lean) · [LargeField.RestrictionSurjective](../../NumberFields/LargeField/RestrictionSurjective.lean) · [PadicCharacterModule.AxisData](AxisData.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [PadicCharacterModule/AxisData](AxisData.lean) → [PartnerRepresentation/Existence](../../Assembly/PartnerRepresentation/Existence.lean) |
 | Families | 1 | [PadicCharacterModule/HermiteFiniteness](HermiteFiniteness.lean) → [DatumExistence/AxisGroup](../../Families/DatumExistence/AxisGroup.lean) |
 | SolubleLayers | 1 | [PadicCharacterModule/AxisData](AxisData.lean) → [Main/AxisExistence](../../../SolubleLayers/Main/AxisExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

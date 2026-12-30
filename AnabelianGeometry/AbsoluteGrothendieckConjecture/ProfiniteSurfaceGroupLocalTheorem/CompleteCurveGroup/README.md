@@ -16,17 +16,53 @@ One exit from this directory is [QuotientsOfSameType](QuotientsOfSameType.lean),
 
 [CompleteCurveGroup/QuotientsOfSameType](QuotientsOfSameType.lean) → [Assembly/ChainOfTowers](../Assembly/ChainOfTowers.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [QuotientsOfSameType.lean](QuotientsOfSameType.lean#L40) at line 40
+## Statement of `sameGenusQuotientIsWhole_of_typeTheorem`
 
-~~~lean
-theorem sameGenusQuotientIsWhole_of_typeTheorem (hT : CurveGroupType.TypeTheorem) (hX : CurveGroupType.Ex_Cut p) (hM : CurveGroupType.Mod_Cut p) : SameGenusQuotientIsWhole p := by
-~~~
+In this directory, [CompleteCurveGroup.QuotientsOfSameType](QuotientsOfSameType.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedQuotient.lean](UnramifiedQuotient.lean#L16) at line 16
+- $( \mathsf{hT} : \mathsf{CurveGroupType} . \mathsf{TypeTheorem} )$
 
-~~~lean
-theorem exists_unramified_quotient_of_complete_curve (hCur : ProfiniteSurfaceGroupLocal.Cur_Cut) {g : ℕ} {KK : Type} [Field KK] [Algebra (Qb p) KK] {ac : E →* RingAut KK}
-~~~
+- $( \mathsf{hX} : \mathsf{CurveGroupType} . \mathbf{N1} \thinspace p )$
+
+- $( \mathsf{hM} : \mathsf{CurveGroupType} . \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `Ex_Cut`, $\mathbf{N2}$ denotes `Mod_Cut`, $\mathbf{N3}$ denotes `SameGenusQuotientIsWhole`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sameGenusQuotientIsWhole_of_typeTheorem
+    (hT : CurveGroupType.TypeTheorem)
+    (hX : CurveGroupType.Ex_Cut p)
+    (hM : CurveGroupType.Mod_Cut p) :
+    SameGenusQuotientIsWhole p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedQuotient"]
+    m1["QuotientsOfSameType"]
+    m2["ArithmeticGroup"]
+    m3["ChainOfTowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CompleteCurveGroup.UnramifiedQuotient](UnramifiedQuotient.lean) · [CompleteCurveGroup.QuotientsOfSameType](QuotientsOfSameType.lean) · [SurfaceGroupStructure.ArithmeticGroup](../../CurveGroupPresentation/SurfaceGroupStructure/ArithmeticGroup.lean) · [Assembly.ChainOfTowers](../Assembly/ChainOfTowers.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [CompleteCurveGroup/QuotientsOfSameType](QuotientsOfSameType.lean) → [Assembly/ChainOfTowers](../Assembly/ChainOfTowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

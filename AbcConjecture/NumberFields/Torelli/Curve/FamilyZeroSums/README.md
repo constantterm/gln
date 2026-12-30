@@ -16,17 +16,51 @@ One exit from this directory is [ArgumentPrinciple](ArgumentPrinciple.lean), imp
 
 [FamilyZeroSums/ArgumentPrinciple](ArgumentPrinciple.lean) → [Curve/FamilyZeroSums](../FamilyZeroSums.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ArgumentPrinciple.lean](ArgumentPrinciple.lean#L8) at line 8
+## Statement of `multisetDivisor_degree`
 
-~~~lean
-theorem exists_multiset_zeros {φ : ℂ → ℂ} {c : ℂ} {r ε : ℝ} (hr : 0 < r) (hrε : r < ε)
-~~~
+In a related module on the import path, [Curve.Corollaries](../Corollaries.lean#L99) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LogDerivative.lean](LogDerivative.lean#L54) at line 54
+- $[ \mathsf{kit} : \mathbf{N1} ]$
 
-~~~lean
-theorem circleIntegral_mul_deriv {h g : ℂ → ℂ} {c : ℂ} {r : ℝ} (hr : 0 < r)
-~~~
+Here $\mathbf{N1}$ denotes `MultisetDivisorLemmas`, $\mathbf{N2}$ denotes `divisorOfMultiset`.
+
+The conclusion is
+
+$$
+\forall \lbrace X : \mathsf{Type} \rbrace \thinspace ( T : \mathsf{Multiset} \thinspace X ) , ( \mathbf{N2} \thinspace T ) . \mathsf{degree} = T . \mathsf{card}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem multisetDivisor_degree
+    [kit : MultisetDivisorLemmas] :
+    ∀ {X : Type} (T : Multiset X), (divisorOfMultiset T).degree = T.card
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corollaries"]
+    m1["ArgumentPrinciple"]
+    m2["FamilyZeroSums"]
+    m3["Integral"]
+    m4["CauchyTransform"]
+    m5["StatementGroups"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[Curve.Corollaries](../Corollaries.lean) · [FamilyZeroSums.ArgumentPrinciple](ArgumentPrinciple.lean) · [Curve.FamilyZeroSums](../FamilyZeroSums.lean) · [Curve.Integral](../Integral.lean) · [Plane.CauchyTransform](../Plane/CauchyTransform.lean) · [Curve.StatementGroups](../StatementGroups.lean)
 
 ## Files here
 
@@ -52,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FamilyZeroSums.lean | 2 | [FamilyZeroSums/ArgumentPrinciple](ArgumentPrinciple.lean) → [Curve/FamilyZeroSums](../FamilyZeroSums.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

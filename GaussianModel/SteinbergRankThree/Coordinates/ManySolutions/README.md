@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Frames/ReaderFie
 
 [ManySolutions/Main](Main.lean) → [ReaderField/Basic](../../Frames/ReaderField/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L75) at line 75
+## Statement of `exists_window`
 
-~~~lean
-theorem manySolutions (h : ∀ X : L.Sub Unit, Neutral X → P (𝔇.hat (udiag 𝒱 L X))) : ManySolutions P :=
-~~~
+In this directory, [ManySolutions.LeafChange](LeafChange.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L10) at line 10
+- $[ \mathsf{Finite} \thinspace \alpha ]$
 
-~~~lean
-def ManySolutions (P : Class K) : Prop := ∀ A, IsThickness A → ∀ w > 0, ∀ ρ > 0, ∃ c > 0, ∀ δ > 0,
-~~~
+- $( h : \forall a , \mathsf{IsThickness} \thinspace ( A \thinspace a ) )$
+
+The conclusion is
+
+$$
+\exists V \thinspace H , \mathsf{IsCompact} \thinspace V \land 0 \le H \land \mathsf{Window} \thinspace V \thinspace H \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_window
+    [Finite α]
+    (h : ∀ a, IsThickness (A a)) :
+    ∃ V H, IsCompact V ∧ 0 ≤ H ∧ Window V H A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PointTests"]
+    m1["LeafChange"]
+    m2["Cosets"]
+    m3["Independence"]
+    m4["FundamentalDomain"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ManySolutions.PointTests](PointTests.lean) · [ManySolutions.LeafChange](LeafChange.lean) · [Counts.Cosets](../Counts/Cosets.lean) · [Interpolation.Independence](../Interpolation/Independence.lean) · [ManySolutions.FundamentalDomain](FundamentalDomain.lean) · [ThinJets.Main](../Algebraic/ThinJets/Main.lean)
 
 ## Subdirectories
 
@@ -75,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [ManySolutions/Main](Main.lean) → [ReaderField/Basic](../../Frames/ReaderField/Basic.lean) |
 | Labels.lean | 1 | [ManySolutions/Main](Main.lean) → [Coordinates/Labels](../Labels.lean) |
 | Separation | 1 | [ManySolutions/Defs](Defs.lean) → [Separation/Basic](../Separation/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

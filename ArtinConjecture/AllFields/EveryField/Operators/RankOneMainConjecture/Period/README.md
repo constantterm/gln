@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [RankOneMainConje
 
 [Period/Main](Main.lean) → [XiValues/CharacterMainConjecture](../XiValues/CharacterMainConjecture.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `isParam`
 
-~~~lean
-theorem exists_typ_val_eq_gam_mul (md : Mod 𝔬.X S) : ∀ (x : OneSidedWeightCharacter k 𝔨 S W) n ζ χ, x.IsAt n ζ χ → ∃ (ψ : Z.Twist F.K) (S' ψ' : _),
-~~~
+In this directory, [Period.Eisenstein](Eisenstein.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EulerProduct.lean](EulerProduct.lean#L117) at line 117
+- $( E^{\prime} : Q . \mathsf{IsEis} \thinspace s \thinspace \Omega^{\prime} \thinspace \mu^{\prime} )$
 
-~~~lean
-theorem of_isAt {x : OneSidedWeightCharacter k 𝔨 S W} {n ζ} (h : x.IsAt n ζ χ) : (∀ c, IsIntegral (PadicAlgCl p) (χ c).1) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{IsParam} \thinspace Q \thinspace s \thinspace \Omega^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isParam
+    (E' : Q.IsEis s Ω' μ') :
+    IsParam Q s Ω'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SeparationModP"]
+    m1["Eisenstein"]
+    m2["EulerProduct"]
+    m3["EisensteinDifferentials"]
+    m4["TestFunction"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DifferentialsThirdKind.SeparationModP](../../DifferentialsThirdKind/SeparationModP.lean) · [Period.Eisenstein](Eisenstein.lean) · [Period.EulerProduct](EulerProduct.lean) · [Operators.EisensteinDifferentials](../../EisensteinDifferentials.lean) · [HeckeSeries.TestFunction](../HeckeSeries/TestFunction.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HeckeSeries | 1 | [Period/EulerProduct](EulerProduct.lean) → [HeckeSeries/TestFunction](../HeckeSeries/TestFunction.lean) |
 | XiValues | 1 | [Period/Main](Main.lean) → [XiValues/CharacterMainConjecture](../XiValues/CharacterMainConjecture.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

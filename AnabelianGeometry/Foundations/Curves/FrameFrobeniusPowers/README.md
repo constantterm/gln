@@ -16,17 +16,58 @@ One exit from this directory is [ThetaDivisorMultiples](ThetaDivisorMultiples.le
 
 [FrameFrobeniusPowers/ThetaDivisorMultiples](ThetaDivisorMultiples.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ThetaDivisorMultiples.lean](ThetaDivisorMultiples.lean#L17) at line 17
+## Statement of `const_val`
 
-~~~lean
-theorem thetaPullback_multiples_of_hypotheses (hKta : Kta) (hKtb : Ktb) (hKtc : Ktc) (hKtd : Ktd) (hKtf : Ktf) : KcN := by
-~~~
+In this directory, [FrameFrobeniusPowers.RootField](RootField.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ActionCondition.lean](ActionCondition.lean#L28) at line 28
+- $( C : \mathsf{Cv} \thinspace K \thinspace \Omega )$
 
-~~~lean
-theorem frobeniusPowerFrameAutomorphismClause_of_hypotheses (hEx2 : CurveMapExistence) (hMp0 : FunctionFieldMapProperties) (hTwP : TwP) : FrobeniusPowerFrameAutomorphismClause := by
-~~~
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
+
+- $( a : \Omega )$
+
+- $( \mathsf{ha} : a \ne 0 )$
+
+The conclusion is
+
+$$
+V . 1 . \mathsf{valuation} \thinspace ( \mathsf{algebraMap} \thinspace \Omega \thinspace C . F \thinspace a ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const_val
+    (C : Cv K Ω)
+    (V : C.CurvePlace₂)
+    (a : Ω)
+    (ha : a ≠ 0) :
+    V.1.valuation (algebraMap Ω C.F a) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameDefs"]
+    m1["RootField"]
+    m2["Existence"]
+    m3["GenericInjectivity"]
+    m4["MorphismDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FrameFrobeniusPowers.FrameDefs](FrameDefs.lean) · [FrameFrobeniusPowers.RootField](RootField.lean) · [MorphismConstruction.Existence](../../AbelianVarieties/MorphismConstruction/Existence.lean) · [FrameFrobeniusTwist.GenericInjectivity](../FrameFrobeniusTwist/GenericInjectivity.lean) · [FrameFrobeniusPowers.MorphismDescent](MorphismDescent.lean)
 
 ## Files here
 
@@ -66,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 7 | [FrameFrobeniusPowers/ActionCondition](ActionCondition.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

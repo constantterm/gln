@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Robustness/Polyt
 
 [Volume/Main](Main.lean) → [Polytopes/GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L107) at line 107
+## Statement of `of_fibre_pos`
 
-~~~lean
-theorem finite_volume (two : 2 ≤ frank n) (zero : φ₀ 0 = 1) (mass : ∫ x, φ₀ x = 1) : ∃ Q₀, IsPolytope Q₀ ∧ 0 ≤ Q₀ ∧ ∀ Q, IsPolytope Q → Q₀ ≤ Q →
-~~~
+In this directory, [Volume.Main](Main.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntersectionNumbers.lean](IntersectionNumbers.lean#L71) at line 71
+- $( h : p . \mathsf{Prime} )$
 
-~~~lean
-theorem exists_pos (dim : d = m + 2) {e : Fin d → E} {i j} (ne : i ≠ j) (pos : 0 < vol Y (cube e)) :
-~~~
+- $( \mathsf{pos} : 0 \lt c . \mathsf{val} \thinspace ( \mathsf{fibre} \thinspace n \thinspace p ) )$
+
+The conclusion is
+
+$$
+c . \mathsf{leg} = p \land 0 \lt c . \mathsf{zFin} \thinspace c . \mathsf{prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_fibre_pos
+    (h : p.Prime)
+    (pos : 0 < c.val (fibre n p)) :
+    c.leg = p ∧ 0 < c.zFin c.prime
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundingPolytope"]
+    m1["Main"]
+    m2["IntersectionNumbers"]
+    m3["Lattices"]
+    m4["GenericPlaces"]
+    m5["Saturation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Volume.BoundingPolytope](BoundingPolytope.lean) · [Volume.Main](Main.lean) · [Volume.IntersectionNumbers](IntersectionNumbers.lean) · [VarietyProperties.Lattices](../../../AllRanks/VarietyProperties/Lattices.lean) · [Polytopes.GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) · [Towers.Saturation](../Towers/Saturation.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [Volume/Main](Main.lean) → [Polytopes/GenericPlaces](../../MainTheorem/Robustness/Polytopes/GenericPlaces.lean) |
 | Equation | 1 | [Volume/BoundingPolytope](BoundingPolytope.lean) → [Equation/Generic](../Equation/Generic.lean) |
 | GenericFibre | 1 | [Volume/IntersectionNumbers](IntersectionNumbers.lean) → [GenericFibre/Monomials](../GenericFibre/Monomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

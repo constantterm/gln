@@ -16,17 +16,53 @@ One exit from this directory is [PatchLemma](PatchLemma.lean), imported by [NonT
 
 [Uncrossing/PatchLemma](PatchLemma.lean) → [VertexReduction/PatchReplacement](../VertexReduction/PatchReplacement.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PatchLemma.lean](PatchLemma.lean#L278) at line 278
+## Statement of `exists_ofFn_eq`
 
-~~~lean
-theorem eventually_isSumOfPlanarCounts {O : Type} [Tensor.NormedDomain O]
-~~~
+In this directory, [Uncrossing.PlanarTensorNetwork](PlanarTensorNetwork.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PlanarTensorNetwork.lean](PlanarTensorNetwork.lean#L44) at line 44
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem step {T : List D → List D → R} (h : IsPlanarContraction 𝓥 n (i + j + k) F)
-~~~
+- $\lbrace s : \mathsf{List} \thinspace \alpha \rbrace$
+
+- $( h : s . \mathsf{length} = n )$
+
+The conclusion is
+
+$$
+\exists x : \mathsf{Fin} \thinspace n \to \alpha , . \mathsf{ofFn} \thinspace x = s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ofFn_eq
+    {α : Type}
+    {s : List α}
+    (h : s.length = n) :
+    ∃ x : Fin n → α, .ofFn x = s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Substitution"]
+    m1["PlanarTensorNetwork"]
+    m2["Tree"]
+    m3["Grid"]
+    m4["DegreeReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[PlaneGraphs.Substitution](../PlaneGraphs/Substitution.lean) · [Uncrossing.PlanarTensorNetwork](PlanarTensorNetwork.lean) · [Uncrossing.Tree](Tree.lean) · [Uncrossing.Grid](Grid.lean) · [VertexReduction.DegreeReduction](../VertexReduction/DegreeReduction.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | VertexReduction | 3 | [Uncrossing/PatchLemma](PatchLemma.lean) → [VertexReduction/PatchReplacement](../VertexReduction/PatchReplacement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

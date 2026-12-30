@@ -16,17 +16,52 @@ One exit from this directory is [MarkedOrderReduction/PullbackCompare](MarkedOrd
 
 [MarkedOrderReduction/PullbackCompare](MarkedOrderReduction/PullbackCompare.lean) → [ProperMotives/EquivariantModification](../../../Results/AllFields/ProperMotives/EquivariantModification.lean) → [ProperMotives/Main](../../../Results/AllFields/ProperMotives/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MarkedOrderReduction/PullbackCompare.lean](MarkedOrderReduction/PullbackCompare.lean#L1262) at line 1262
+## Statement of `exists_nat_bound`
 
-~~~lean
-theorem isPullbackSeq_concat_marked_two {k k' : Type u} [Field k] [Field k']
-~~~
+In this directory, [Principalization.DimFinite](DimFinite.lean#L103) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Seq/MarkedSeq.lean](Seq/MarkedSeq.lean#L129) at line 129
+- $\lbrace a : \mathsf{WithBot} \thinspace \mathbb{N} \infty \rbrace$
 
-~~~lean
-theorem resolves_iff (s : MarkedSeq p I E) : s.Resolves ↔ s.finalIdeal = ⊤ := Iff.rfl
-~~~
+- $( h : a \lt \top )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , a \le ( ( n : \mathbb{N} ) : \mathsf{WithBot} \thinspace \mathbb{N} \infty )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_nat_bound
+    {a : WithBot ℕ∞}
+    (h : a < ⊤) :
+    ∃ n : ℕ, a ≤ ((n : ℕ) : WithBot ℕ∞)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedSeq"]
+    m1["DimFinite"]
+    m2["MarkedTriple"]
+    m3["DimDrop"]
+    m4["ClosedEmbeddingBasic"]
+    m5["DivisorRedStepEasy"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Seq.MarkedSeq](Seq/MarkedSeq.lean) · [Principalization.DimFinite](DimFinite.lean) · [Seq.MarkedTriple](Seq/MarkedTriple.lean) · [Principalization.DimDrop](DimDrop.lean) · [ClosedEmbedding.ClosedEmbeddingBasic](ClosedEmbedding/ClosedEmbeddingBasic.lean) · [DivisorReduction.DivisorRedStepEasy](DivisorReduction/DivisorRedStepEasy.lean)
 
 ## Subdirectories
 
@@ -84,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent | 37 | [Principalization/PrincipalizationSpec](PrincipalizationSpec.lean) → [Descent/ChartLocality](../Descent/ChartLocality.lean) |
 | Charts | 11 | [Principalization/DimFinite](DimFinite.lean) → [Charts/BlowupDim](../Charts/BlowupDim.lean) |
 | Derivations | 5 | [Seq/BlowupData](Seq/BlowupData.lean) → [Derivations/MarkedOrderMonotone](../Derivations/MarkedOrderMonotone.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

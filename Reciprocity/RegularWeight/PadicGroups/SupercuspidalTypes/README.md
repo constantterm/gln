@@ -16,17 +16,49 @@ One exit from this directory is [LatticeFiltration](LatticeFiltration.lean), imp
 
 [SupercuspidalTypes/LatticeFiltration](LatticeFiltration.lean) → [HighestWeight/AdjointCompatibility](../../RepresentationTheory/HighestWeight/AdjointCompatibility.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeFiltration.lean](LatticeFiltration.lean#L806) at line 806
+## Statement of `val_succ_eq_iff_pos_succ_eq`
 
-~~~lean
-theorem isHighestWeight_comp_involution {a : Fin n → ℤ} {ξ : GL (Fin n) ℂ →* WeilDeligneTheory.Mat d ℂ} (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) :
-~~~
+In this directory, [SupercuspidalTypes.LatticeFiltration](LatticeFiltration.lean#L171) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L432) at line 432
+- $( a : \mathsf{Fin} \thinspace ( 2 \cdot n ) )$
 
-~~~lean
-theorem ex_ext [IsCMField E] (p : ℕ) [Fact p.Prime] (w : Pl E) (t : E →+* Ql p)
-~~~
+The conclusion is
+
+$$
+a . \mathsf{val} + 1 = 2 \cdot n \leftrightarrow \mathsf{pos} \thinspace n \thinspace a + 1 = 2 \cdot n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_succ_eq_iff_pos_succ_eq
+    (a : Fin (2 * n)) :
+    a.val + 1 = 2 * n ↔ pos n a + 1 = 2 * n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalField"]
+    m1["LatticeFiltration"]
+    m2["LocalStatement"]
+    m3["AlgebraicFormsDefs"]
+    m4["Statements"]
+    m5["AdjointCompatibility"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AdelicGroups.LocalField](../../../../Functoriality/SmallRank/Adeles/AdelicGroups/LocalField.lean) · [SupercuspidalTypes.LatticeFiltration](LatticeFiltration.lean) · [AutomorphicComparison.LocalStatement](../../../../Functoriality/SmallRank/Assembly/AutomorphicComparison/LocalStatement.lean) · [DefiniteUnitaryGroups.AlgebraicFormsDefs](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/AlgebraicFormsDefs.lean) · [SupercuspidalTypes.Statements](Statements.lean) · [HighestWeight.AdjointCompatibility](../../RepresentationTheory/HighestWeight/AdjointCompatibility.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 4 | [SupercuspidalTypes/LatticeFiltration](LatticeFiltration.lean) → [HighestWeight/AdjointCompatibility](../../RepresentationTheory/HighestWeight/AdjointCompatibility.lean) |
 | ArtinConjecture | 1 | [SupercuspidalTypes/LatticeFiltration](LatticeFiltration.lean) → [CuspidalCohomology/ListWeight](../../../../ArtinConjecture/SolubleLayers/AutomorphicForms/CuspidalCohomology/ListWeight.lean) |
 | Families | 1 | [SupercuspidalTypes/Statements](Statements.lean) → [RefinedPoints/ConjugateDecompositionGroups](../../Families/RefinedPoints/ConjugateDecompositionGroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Isogeny/Realisation/ReadingsChargedBits](Isogen
 
 [Realisation/ReadingsChargedBits](Isogeny/Realisation/ReadingsChargedBits.lean) → [Models/MatrixModel](../../LanglandsGroup/Models/MatrixModel.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Isogeny/Realisation/ReadingsChargedBits.lean](Isogeny/Realisation/ReadingsChargedBits.lean#L8) at line 8
+## Statement of `Sec.bounded`
 
-~~~lean
-theorem hasCharges (L : Lin) [World L] [h : HasReadings L] : Theta.Marks.HasCharges L (∫ x, x ^ 4 ∂ProbabilityTheory.gaussianReal 0 1) := fun β _ site inj => by
-~~~
+In this subtree, [ThetaFunctions.Liouville](Isogeny/ThetaFunctions/Liouville.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Isogeny/Twist/Main.lean](Isogeny/Twist/Main.lean#L155) at line 155
+- $( h : f \in \mathsf{Sec} \thinspace \tau \thinspace d \thinspace c )$
 
-~~~lean
-theorem exact : D.toTwist.Exact := fun _ _ _ I _ _ _ _ _ _ _ _ L X => by
-~~~
+The conclusion is
+
+$$
+\exists C , \forall y , \mathsf{secNorm} \thinspace \tau \thinspace d \thinspace c \thinspace f \thinspace y \le C
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Sec.bounded
+    (h : f ∈ Sec τ d c) :
+    ∃ C, ∀ y, secNorm τ d c f y ≤ C
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EntireFunctions"]
+    m1["Liouville"]
+    m2["JacobiProduct"]
+    m3["EntireFunctionProducts"]
+    m4["OddTheta"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[ThetaFunctions.EntireFunctions](Isogeny/ThetaFunctions/EntireFunctions.lean) · [ThetaFunctions.Liouville](Isogeny/ThetaFunctions/Liouville.lean) · [ThetaFunctions.JacobiProduct](Isogeny/ThetaFunctions/JacobiProduct.lean) · [SectionCounts.EntireFunctionProducts](Isogeny/FlatSheaves/SectionCounts/EntireFunctionProducts.lean) · [ThetaFunctions.OddTheta](Isogeny/ThetaFunctions/OddTheta.lean)
 
 ## Subdirectories
 
@@ -63,5 +93,3 @@ theorem exact : D.toTwist.Exact := fun _ _ _ I _ _ _ _ _ _ _ _ L X => by
 | Ramanujan | 6 | [WildField/DeFinetti](WildField/DeFinetti.lean) → [DeFinetti/SymmetricSystemField](../../Ramanujan/Field/DeFinetti/SymmetricSystemField.lean) |
 | LanglandsGroup | 3 | [Realisation/ReadingsChargedBits](Isogeny/Realisation/ReadingsChargedBits.lean) → [Models/MatrixModel](../../LanglandsGroup/Models/MatrixModel.lean) |
 | Congruence | 2 | [Isogeny/Main](Isogeny/Main.lean) → [Congruence/SteinbergForms](../Congruence/SteinbergForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

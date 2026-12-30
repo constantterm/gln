@@ -16,17 +16,45 @@ One exit from this directory is [Brauer](Brauer.lean), imported by [Character/Co
 
 [Representation/Brauer](Brauer.lean) → [Compact/PerfectGroup](../../Reciprocity/FontaineMazur/Character/Compact/PerfectGroup.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Brauer.lean](Brauer.lean#L182) at line 182
+## Statement of `fixedSpace_anti`
 
-~~~lean
-theorem brauer_induction : ρ.character ∈
-~~~
+In this directory, [Representation.Character](Character.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Character.lean](Character.lean#L221) at line 221
+- $( \mathsf{le} : H \le H^{\prime} )$
 
-~~~lean
-theorem expect_inducedClassFun_one_mul_character (H : Subgroup G) :
-~~~
+The conclusion is
+
+$$
+\rho . \mathsf{fixedSpace} \thinspace H^{\prime} \le \rho . \mathsf{fixedSpace} \thinspace H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedSpace_anti
+    (le : H ≤ H') :
+    ρ.fixedSpace H' ≤ ρ.fixedSpace H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Zeta"]
+    m1["Character"]
+    m2["Brauer"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Compatibility02.Zeta](../Compatibility02/Zeta.lean) · [Representation.Character](Character.lean) · [Representation.Brauer](Brauer.lean) · [Artin.Basic](../LFunction/Artin/Basic.lean)
 
 ## Files here
 
@@ -53,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunction | 1 | [Representation/Character](Character.lean) → [Artin/Basic](../LFunction/Artin/Basic.lean) |
 | Reciprocity | 1 | [Representation/Brauer](Brauer.lean) → [Compact/PerfectGroup](../../Reciprocity/FontaineMazur/Character/Compact/PerfectGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

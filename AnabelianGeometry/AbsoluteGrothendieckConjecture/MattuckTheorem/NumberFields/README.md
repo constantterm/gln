@@ -16,17 +16,47 @@ One exit from this directory is [DecompositionGroup](DecompositionGroup.lean), i
 
 [NumberFields/DecompositionGroup](DecompositionGroup.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DecompositionGroup.lean](DecompositionGroup.lean#L44) at line 44
+## Statement of `mattuck_numberField_of_descentTheorem`
 
-~~~lean
-theorem mattuck_numberField_of_descentTheorem (hD : DescentTheorem) : AbsoluteGrothendieck.CurvePicardCorrespondences.Mat := by
-~~~
+In this directory, [NumberFields.DecompositionGroup](DecompositionGroup.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PadicClosure.lean](PadicClosure.lean#L7) at line 7
+- $( \mathsf{hD} : \mathsf{DescentTheorem} )$
 
-~~~lean
-theorem mattuck_padicClosure_of_descentTheorem (hD : DescentTheorem) : AbsoluteGrothendieck.CurveSpreadingOut.MattuckTheoremPadic := by
-~~~
+Here $\mathbf{N1}$ denotes `AbsoluteGrothendieck`, $\mathbf{N2}$ denotes `CurvePicardCorrespondences`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathsf{Mat}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mattuck_numberField_of_descentTheorem
+    (hD : DescentTheorem) :
+    AbsoluteGrothendieck.CurvePicardCorrespondences.Mat
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisOrbits"]
+    m1["DecompositionGroup"]
+    m2["FromDivisibility"]
+    m3["MattuckArcs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NumberFields.GaloisOrbits](GaloisOrbits.lean) · [NumberFields.DecompositionGroup](DecompositionGroup.lean) · [MattuckTheorem.FromDivisibility](../FromDivisibility.lean) · [Index.MattuckArcs](../../../PadicSection/Index/MattuckArcs.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FromDivisibility.lean | 1 | [NumberFields/DecompositionGroup](DecompositionGroup.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
 | Main.lean | 1 | [NumberFields/PadicClosure](PadicClosure.lean) → [MattuckTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

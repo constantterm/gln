@@ -16,17 +16,47 @@ One exit from this directory is [CoveringClass](CoveringClass.lean), imported by
 
 [ProjectiveBundle/CoveringClass](CoveringClass.lean) → [HyperplaneSection/Degree](../HyperplaneSection/Degree.lean) → … 3 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoveringClass.lean](CoveringClass.lean#L117) at line 117
+## Statement of `Lies.cone`
 
-~~~lean
-theorem exists_pencil {P : D.W.Point} (deep : D.Deep P) :
-~~~
+In this directory, [ProjectiveBundle.Defs](Defs.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L214) at line 214
+- $( h : D . \mathsf{Lies} \thinspace P \thinspace y )$
 
-~~~lean
-theorem omega_stable {P : D.W.Point} (z : D.proj.pt P ∈ D.R.Z) : D.ω ∈ stable P := by
-~~~
+The conclusion is
+
+$$
+g \in y . \mathsf{cone} \to \mathsf{inl} \thinspace D . d \thinspace \theta \thinspace g \in P . \mathsf{cone}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Lies.cone
+    (h : D.Lies P y) :
+    g ∈ y.cone → inl D.d θ g ∈ P.cone
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SemistablePart"]
+    m1["Defs"]
+    m2["Covering"]
+    m3["CoveringClass"]
+    m4["DetectingSubvariety"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ProjectiveBundle.SemistablePart](SemistablePart.lean) · [ProjectiveBundle.Defs](Defs.lean) · [Gluing.Covering](../Gluing/Covering.lean) · [ProjectiveBundle.CoveringClass](CoveringClass.lean) · [HyperplaneSection.DetectingSubvariety](../HyperplaneSection/DetectingSubvariety.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HyperplaneSection | 2 | [ProjectiveBundle/CoveringClass](CoveringClass.lean) → [HyperplaneSection/Degree](../HyperplaneSection/Degree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

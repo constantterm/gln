@@ -16,17 +16,47 @@ One exit from this directory is [ProductOfTubes](ProductOfTubes.lean), imported 
 
 [TriangularMatrices/ProductOfTubes](ProductOfTubes.lean) → [DeterminantResidueClass/TriangularPart](../TriangularPart.lean) → … 22 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ProductOfTubes.lean](ProductOfTubes.lean#L117) at line 117
+## Statement of `tube_supp`
 
-~~~lean
-theorem exact_omega_sub_prod {c : ℂ_[p]} (hc : ∀ᶠ r in 𝓝[>] 0, deRhamComplex.Exact (spec _) (2 * Fintype.card (Up N F)) (cl 𝔈 s u r - c • AlexanderSpanierDeRhamCochain.topOf _)) :
-~~~
+In this directory, [TriangularMatrices.CohomologousCocycles](CohomologousCocycles.lean#L189) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologousCocycles.lean](CohomologousCocycles.lean#L207) at line 207
+- $( h : \mathsf{IsTube} \thinspace Z \thinspace z \thinspace v \thinspace \Psi \thinspace g )$
 
-~~~lean
-theorem thin_eq (h : IsTube Z z v Ψ g) {T} (hT : IsClosed T) (hA : A ⊆ Z) (cA : IsCompact A) (n : ∀ x ∈ Z ∩ T, g' x ≠ 0 → x ∈ A)
-~~~
+The conclusion is
+
+$$
+\exists A \subseteq Z , \mathsf{IsCompact} \thinspace A \land \forall x \in Z , g \thinspace x \ne 0 \to x \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tube_supp
+    (h : IsTube Z z v Ψ g) :
+    ∃ A ⊆ Z, IsCompact A ∧ ∀ x ∈ Z, g x ≠ 0 → x ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClassCalculus"]
+    m1["CohomologousCocycles"]
+    m2["CompactSupportCohomology"]
+    m3["LowestCompactCohomology"]
+    m4["PolarPartOnTube"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PerfectoidPolydiscs.ClassCalculus](../../ClassCalculus.lean) · [TriangularMatrices.CohomologousCocycles](CohomologousCocycles.lean) · [PerfectoidPolydiscs.CompactSupportCohomology](../../CompactSupportCohomology.lean) · [TriangularMatrices.LowestCompactCohomology](LowestCompactCohomology.lean) · [DeterminantResidueClass.PolarPartOnTube](../PolarPartOnTube.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolarPartOnTube.lean | 1 | [TriangularMatrices/CohomologousCocycles](CohomologousCocycles.lean) → [DeterminantResidueClass/PolarPartOnTube](../PolarPartOnTube.lean) |
 | TopClass | 1 | [TriangularMatrices/NewtonDominantTerm](NewtonDominantTerm.lean) → [TopClass/AffineAction](../../TopClass/AffineAction.lean) |
 | TriangularPart.lean | 1 | [TriangularMatrices/ProductOfTubes](ProductOfTubes.lean) → [DeterminantResidueClass/TriangularPart](../TriangularPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

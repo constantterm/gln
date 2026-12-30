@@ -16,17 +16,44 @@ One exit from this directory is [Representation](Representation.lean), imported 
 
 [Motives/Representation](Representation.lean) → [Assembly/StageGroups](../../../FiniteCovers/Assembly/StageGroups.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Representation.lean](Representation.lean#L53) at line 53
+## Statement of `exists_fixesFields`
 
-~~~lean
-theorem represents [CountablyMany] : Represents G.Θ α := by
-~~~
+In this directory, [Motives.FixedField](FixedField.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [BaseOverCover.lean](BaseOverCover.lean#L79) at line 79
+The conclusion is
 
-~~~lean
-theorem exists_ground [HasReadings L] (s : Spread Θ D) {M₀ : Cover Θ (.prod GalQ)} (t : TrueFrobenius M₀) : ∃ Θ' F, ∃ same : SameField Θ Θ',
-~~~
+$$
+\exists M , \mathsf{TrueFrobenius} \thinspace M \land \mathsf{FixesFields} \thinspace G \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fixesFields :
+    ∃ M, TrueFrobenius M ∧ FixesFields G M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecompositionGroup"]
+    m1["FixedField"]
+    m2["FrobeniusOfPlace"]
+    m3["Main"]
+    m4["Representation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Motives.DecompositionGroup](DecompositionGroup.lean) · [Motives.FixedField](FixedField.lean) · [Motives.FrobeniusOfPlace](FrobeniusOfPlace.lean) · [WeilGroup.Main](../../../SteinbergRankThree/Shimura/WeilGroup/Main.lean) · [Motives.Representation](Representation.lean)
 
 ## Files here
 
@@ -64,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 2 | [Motives/BaseOverCover](BaseOverCover.lean) → [Assembly/GroundField](../../../FiniteCovers/Assembly/GroundField.lean) |
 | Corollaries | 1 | [Motives/Representation](Representation.lean) → [Galois/FrobeniusElements](../../../Corollaries/Galois/FrobeniusElements.lean) |
 | Models | 1 | [Motives/Main](Main.lean) → [Models/Main](../../Models/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

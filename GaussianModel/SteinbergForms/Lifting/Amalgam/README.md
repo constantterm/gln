@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Lifting/Function
 
 [Amalgam/Main](Main.lean) → [Functionals/LargerCoefficients](../Functionals/LargerCoefficients.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L109) at line 109
+## Statement of `len_eq`
 
-~~~lean
-theorem exists_amalgam_of_sameRanks {F : P ⥤ D} {G : P ⥤ D'} [F.Additive] [G.Additive] (h : SameRanks F G) :
-~~~
+In this directory, [Amalgam.Subquotients](Subquotients.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankRings.lean](RankRings.lean#L153) at line 153
+- $( E : \mathsf{Obj} \thinspace N )$
 
-~~~lean
-theorem Big.exists_factor {R : Type} [OpField R] (b : Big R) (ρ : R →+* Op N) {r s : Op N} (c : ∀ a, Commute r (ρ a)) (d : ∀ a, Commute s (ρ a))
-~~~
+The conclusion is
+
+$$
+\mathsf{len} \thinspace E = \mathsf{rk} \thinspace E . \mathsf{top} - \mathsf{rk} \thinspace E . \mathsf{bot}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem len_eq
+    (E : Obj N) :
+    len E = rk E.top - rk E.bot
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearAlgebraOfObject"]
+    m1["Amalgam.Subquotients"]
+    m2["ExactClasses"]
+    m3["AbelianModel.<br/>Subquotients"]
+    m4["RankRings"]
+    m5["PermutationConjugation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Brackets.LinearAlgebraOfObject](../../../Ramanujan/Field/Brackets/LinearAlgebraOfObject.lean) · [Amalgam.Subquotients](Subquotients.lean) · [WildField.ExactClasses](../../../SteinbergRankThree/LineBundles/WildField/ExactClasses.lean) · [AbelianModel.Subquotients](../../../SteinbergRankThree/Picard/Slices/Heart/Complexes/AbelianModel/Subquotients.lean) · [Amalgam.RankRings](RankRings.lean) · [Realisation.PermutationConjugation](../../../FormsAsCovers/Bounds/FieldMixtures/Realisation/PermutationConjugation.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteField | 2 | [Amalgam/RankRings](RankRings.lean) → [AbsoluteField/Criterion](../AbsoluteField/Criterion.lean) |
 | FormsAsCovers | 1 | [Amalgam/Subquotients](Subquotients.lean) → [Realisation/PermutationConjugation](../../../FormsAsCovers/Bounds/FieldMixtures/Realisation/PermutationConjugation.lean) |
 | Functionals | 1 | [Amalgam/Main](Main.lean) → [Functionals/LargerCoefficients](../Functionals/LargerCoefficients.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ExponentIndependence](ExponentIndependence.lean
 
 [GeneralPosition/ExponentIndependence](ExponentIndependence.lean) → [FramesAndDerivations/InnerDuality](../../../MarkedGroups/FramesAndDerivations/InnerDuality.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExponentIndependence.lean](ExponentIndependence.lean#L102) at line 102
+## Statement of `vl_toHomUnits_generators_eq`
 
-~~~lean
-theorem le_C4 : C4 := by
-~~~
+In this directory, [GeneralPosition.Lifting](Lifting.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstOrderVanishingLemmas.lean](FirstOrderVanishingLemmas.lean#L31) at line 31
+- $( i )$
 
-~~~lean
-theorem snd_form_sum_smul_eq_zero {p : ℕ} [Fact p.Prime] {n : Type} [Fintype n] [DecidableEq n] {η : ℝ} (hη : 0 < η) {N : ℕ} (hN : N ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{vl} \thinspace ( \rho . \mathsf{toHomUnits} \thinspace \circ M . z \thinspace \circ . \mathsf{inl} ) \thinspace ( \rho . \mathsf{toHomUnits} \thinspace \circ M . z \thinspace \circ . \mathsf{inr} ) \thinspace i = \rho \thinspace ( M . z \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vl_toHomUnits_generators_eq
+    (i) :
+    vl (ρ.toHomUnits ∘ M.z ∘ .inl) (ρ.toHomUnits ∘ M.z ∘ .inr) i = ρ (M.z i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Nodes"]
+    m1["GeneralPosition.Lifting"]
+    m2["Main"]
+    m3["Families.Lifting"]
+    m4["FirstReduction"]
+    m5["SecondReduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.Nodes](../../Statements/Nodes.lean) · [GeneralPosition.Lifting](Lifting.lean) · [UnipotentFunctions.Main](../../UnipotentFunctions/Main.lean) · [Families.Lifting](../../OnePuncture/Families/Lifting.lean) · [Assembly.FirstReduction](../Assembly/FirstReduction.lean) · [Assembly.SecondReduction](../Assembly/SecondReduction.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 20 | [GeneralPosition/DeterminantVanishing](DeterminantVanishing.lean) → [Assembly/FirstReduction](../Assembly/FirstReduction.lean) |
 | MarkedGroups | 2 | [GeneralPosition/ExponentIndependence](ExponentIndependence.lean) → [FramesAndDerivations/InnerDuality](../../../MarkedGroups/FramesAndDerivations/InnerDuality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

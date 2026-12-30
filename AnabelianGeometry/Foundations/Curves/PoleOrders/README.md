@@ -16,17 +16,51 @@ One exit from this directory is [PoleDivisorDegree](PoleDivisorDegree.lean), imp
 
 [PoleOrders/PoleDivisorDegree](PoleDivisorDegree.lean) → [Shafarevich/NoDefect](../Shafarevich/NoDefect.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PoleDivisorDegree.lean](PoleDivisorDegree.lean#L11) at line 11
+## Statement of `exists_fin_intCast_zmod_eq`
 
-~~~lean
-theorem degreeEqPoleDivisorDegree_holds : DegreeEqPoleDivisorDegree := by
-~~~
+In this directory, [PoleOrders.Generation](Generation.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoleDivisorDegreeStatement.lean](PoleDivisorDegreeStatement.lean#L9) at line 9
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-def DegreeEqPoleDivisorDegree : Prop := ∀ (k L : Type) [Field k] [IsAlgClosed k] [Field L] [Algebra k L], IsFunField k L →
-~~~
+- $( \mathsf{hm} : 1 \le m )$
+
+- $( N : \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\exists i : \mathsf{Fin} \thinspace m , ( N : \mathsf{ZMod} \thinspace m ) = ( ( i : \mathbb{N} ) : \mathsf{ZMod} \thinspace m )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fin_intCast_zmod_eq
+    {m : ℕ}
+    (hm : 1 ≤ m)
+    (N : ℤ) :
+    ∃ i : Fin m, (N : ZMod m) = ((i : ℕ) : ZMod m)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PrescribedPole"]
+    m1["Generation"]
+    m2["GenericFibreCount"]
+    m3["ConstantFunctions"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[PoleOrders.PrescribedPole](PrescribedPole.lean) · [PoleOrders.Generation](Generation.lean) · [SeparatingFunctionFibres.GenericFibreCount](../SeparatingFunctionFibres/GenericFibreCount.lean) · [FrobeniusRankSpecialisation.ConstantFunctions](../../Families/FrobeniusRankSpecialisation/ConstantFunctions.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusStableRank | 2 | [PoleOrders/Statements](Statements.lean) → [FrobeniusStableRank/Statements](../FrobeniusStableRank/Statements.lean) |
 | ChartChange | 1 | [PoleOrders/PoleDivisorDegree](PoleDivisorDegree.lean) → [ChartChange/OrderLemmas](../ChartChange/OrderLemmas.lean) |
 | EllipticCurves | 1 | [PoleOrders/PoleDivisorDegree](PoleDivisorDegree.lean) → [ParallelogramLaw/FinitePoles](../../EllipticCurves/ParallelogramLaw/FinitePoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [BinomialPowers](BinomialPowers.lean), imported 
 
 [Hasse/BinomialPowers](BinomialPowers.lean) → [TaylorSeries/Evaluation](../../../TaylorSeries/Evaluation.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BinomialPowers.lean](BinomialPowers.lean#L58) at line 58
+## Statement of `mvHasseDerivCommRing_zero`
 
-~~~lean
-theorem mvHasseDeriv_onePlusVarPow (i : Fin S.g) (c : ℤ_[p]) (I : Fin S.g →₀ ℕ) :
-~~~
+In this directory, [Hasse.Linearity](Linearity.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralSeries.lean](IntegralSeries.lean#L73) at line 73
+- $( f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
 
-~~~lean
-theorem integralMulTaylorHom_thm : groupLawTaylorExists S hgh := fun _ =>
-~~~
+Here $\mathbf{N1}$ denotes `mvHasseDerivCommRing`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace 0 \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mvHasseDerivCommRing_zero
+    (f : MvPowerSeries (Fin n) R) :
+    mvHasseDerivCommRing 0 f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Derivatives"]
+    m1["Linearity"]
+    m2["TaylorMap"]
+    m3["InvariantDerivations"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Hasse.Derivatives](Derivatives.lean) · [Hasse.Linearity](Linearity.lean) · [Hasse.TaylorMap](TaylorMap.lean) · [Hasse.InvariantDerivations](InvariantDerivations.lean)
 
 ## Files here
 
@@ -64,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeterminantFactorization | 1 | [Hasse/BinomialPowers](BinomialPowers.lean) → [IntegralLogarithm/LinearTerms](../../../DeterminantFactorization/IntegralLogarithm/LinearTerms.lean) |
 | TaylorMaps | 1 | [Hasse/Units](Units.lean) → [TaylorMaps/Defs](../TaylorMaps/Defs.lean) |
 | TaylorSeries | 1 | [Hasse/BinomialPowers](BinomialPowers.lean) → [TaylorSeries/Evaluation](../../../TaylorSeries/Evaluation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

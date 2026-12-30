@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [RootDiscriminant
 
 [Representatives/Main](Main.lean) → [Lifts/BaseIntegerLifts](../../RootDiscriminantBound/Lifts/BaseIntegerLifts.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `most_exists`
 
-~~~lean
-theorem repNum : RepNum :=
-~~~
+In this directory, [Representatives.NormAndDistance](NormAndDistance.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StatementPrerequisites.lean](StatementPrerequisites.lean#L7) at line 7
+- $\lbrace m : \mathbb{R} \rbrace$
 
-~~~lean
-def FamilyOfConfigurationOf : Prop := VarTop → SetupLemmas → FamilyOfConfiguration
-~~~
+- $\lbrace q : \mathsf{Nat} . \mathsf{Primes} \to \mathsf{Prop} \rbrace$
+
+- $( h : S . \mathsf{Most} \thinspace m \thinspace q )$
+
+- $( \mathsf{hlt} : m \lt S . W . \mathsf{card} )$
+
+The conclusion is
+
+$$
+\exists P \in S . W , q \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem most_exists
+    {m : ℝ}
+    {q : Nat.Primes → Prop}
+    (h : S.Most m q)
+    (hlt : m < S.W.card) :
+    ∃ P ∈ S.W, q P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementPrerequisites"]
+    m1["NormAndDistance"]
+    m2["ConeLemmas"]
+    m3["Words"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Representatives.StatementPrerequisites](StatementPrerequisites.lean) · [Representatives.NormAndDistance](NormAndDistance.lean) · [HadamardValuedLattices.ConeLemmas](../../../Foundations/HadamardValuedLattices/ConeLemmas.lean) · [Places.Words](../../../Foundations/Places/Words.lean) · [Representatives.Main](Main.lean)
 
 ## Files here
 
@@ -78,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Scale | 2 | [Representatives/Main](Main.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | SymmetryLemma | 2 | [Representatives/Statement](Statement.lean) → [SymmetryLemma/StatementPrerequisites](../SymmetryLemma/StatementPrerequisites.lean) |
 | RootDiscriminantBound | 1 | [Representatives/Main](Main.lean) → [Lifts/BaseIntegerLifts](../../RootDiscriminantBound/Lifts/BaseIntegerLifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

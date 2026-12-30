@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/ZetaCoc
 
 [DivergenceTheorem/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `chi_nonneg`
 
-~~~lean
-theorem ArtinGalois.QuotientStokesForms.divergenceOfQuotient_holds : ArtinGalois.QuotientStokesForms.DivergenceOfQuotient := by
-~~~
+In this directory, [DivergenceTheorem.Rays](Rays.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FundamentalDomainStokes.lean](FundamentalDomainStokes.lean#L80) at line 80
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem main (D : Set X.Z) {n : ℕ} (o : Fin (n + 1) ≃ X.ι) (β : X.H → FiniteAdelicGeneralLinear₂ K N → X.H [⋀^Fin n]→L[ℝ] ℂ)
-~~~
+The conclusion is
+
+$$
+0 \le \mathsf{chi} \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem chi_nonneg
+    (t : ℝ) :
+    0 ≤ chi t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FundamentalDomainSlab"]
+    m1["Rays"]
+    m2["ConeGeometry"]
+    m3["EuclideanStokes"]
+    m4["LocallyFinite"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConeQuotientIntegration.FundamentalDomainSlab](../ConeQuotientIntegration/FundamentalDomainSlab.lean) · [DivergenceTheorem.Rays](Rays.lean) · [ConeQuotientIntegration.ConeGeometry](../ConeQuotientIntegration/ConeGeometry.lean) · [DivergenceTheorem.EuclideanStokes](EuclideanStokes.lean) · [DivergenceTheorem.LocallyFinite](LocallyFinite.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DivergenceTheorem/Main](Main.lean) → [ZetaCocycle/Conclusion](../../Assembly/ZetaCocycle/Conclusion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [LatticeBases](LatticeBases.lean), imported by [
 
 [Exact/LatticeBases](LatticeBases.lean) → [BoundedDegreeSystems/Main](../../../Lift/BoundedDegreeSystems/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LatticeBases.lean](LatticeBases.lean#L112) at line 112
+## Statement of `Exact.exists_mul_mem`
 
-~~~lean
-theorem Legs.hasExactFrames [Complete E] [IsRich E] {𝓛 : Legs S j} {𝓢} (F : 𝓛.Fits 𝓢) : 𝓛.HasExactFrames 𝓢 := fun P h z p => by
-~~~
+In this directory, [Exact.LatticeBases](LatticeBases.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L13) at line 13
+- $( d : 0 \lt \delta )$
 
-~~~lean
-structure Huge.Fits (ℋ : Huge S j) (𝓢 : Surface ℋ.K ℋ.Q.P) : Prop where
-~~~
+- $( p : 0 \le a )$
+
+- $( l : \delta \le b - a )$
+
+The conclusion is
+
+$$
+\exists n : \mathbb{N} , n \cdot \delta \in \mathsf{Icc} \thinspace a \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Exact.exists_mul_mem
+    (d : 0 < δ)
+    (p : 0 ≤ a)
+    (l : δ ≤ b - a) :
+    ∃ n : ℕ, n * δ ∈ Icc a b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LangtonLattices"]
+    m1["LatticeBases"]
+    m2["ProportionComparison"]
+    m3["Absorption"]
+    m4["Main"]
+    m5["ComponentFrames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Exact.LangtonLattices](LangtonLattices.lean) · [Exact.LatticeBases](LatticeBases.lean) · [Exact.ProportionComparison](ProportionComparison.lean) · [Frames.Absorption](../../../MainComponent/Frames/Absorption.lean) · [Exact.Main](Main.lean) · [Filters.ComponentFrames](Filters/ComponentFrames.lean)
 
 ## Subdirectories
 
@@ -72,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lift | 3 | [Exact/LatticeBases](LatticeBases.lean) → [BoundedDegreeSystems/Main](../../../Lift/BoundedDegreeSystems/Main.lean) |
 | CompleteSystems | 2 | [Filters/Main](Filters/Main.lean) → [CompleteSystems/Main](../../CompleteSystems/Main.lean) |
 | MainComponent | 2 | [Filters/Main](Filters/Main.lean) → [Ruzsa/ExactFrames](../../../MainComponent/Ruzsa/ExactFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

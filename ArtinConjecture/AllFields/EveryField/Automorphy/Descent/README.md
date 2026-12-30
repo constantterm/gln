@@ -16,17 +16,49 @@ One exit from this directory is [CyclicDescent](CyclicDescent.lean), imported by
 
 [Descent/CyclicDescent](CyclicDescent.lean) → [Automorphy/Descent](../Descent.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CyclicDescent.lean](CyclicDescent.lean#L112) at line 112
+## Statement of `mem_fld`
 
-~~~lean
-theorem descend [IsTotallyComplex k] (pu : Pure ι k r) (KF : ofField p K ≤ F) (h : ∀ T, p ∉ T → ∀ᶠ T' in Filter.atTop, ∃ F',
-~~~
+In this directory, [Descent.RealSubfield](RealSubfield.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerDatum.lean](TowerDatum.lean#L148) at line 148
+- $\lbrace s \rbrace$
 
-~~~lean
-theorem fits {D : Setting p} {r} (hk : IsGround D.toConst k) (el : Eligible D.toConst k w r) (hP : IsPlus k P) (FP : D.F ≤ P)
-~~~
+The conclusion is
+
+$$
+s \in ( B . \mathsf{fld} \thinspace P \thinspace g ) . \mathsf{fixingSubgroup} \leftrightarrow B . \mathsf{dec} \thinspace g \thinspace s \in P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fld
+    {s} :
+    s ∈ (B.fld P g).fixingSubgroup ↔ B.dec g s ∈ P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["RealSubfield"]
+    m2["RealTowers"]
+    m3["CountDefs"]
+    m4["TowerDatum"]
+    m5["PlacesAboveP"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Descent.Basic](Basic.lean) · [Descent.RealSubfield](RealSubfield.lean) · [Automorphy.RealTowers](../RealTowers.lean) · [Automorphy.CountDefs](../CountDefs.lean) · [Descent.TowerDatum](TowerDatum.lean) · [CountingPlaces.PlacesAboveP](../../../../AllFieldsProofs/AdelicLevels/CountingPlaces/PlacesAboveP.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Descent.lean | 2 | [Descent/CyclicDescent](CyclicDescent.lean) → [Automorphy/Descent](../Descent.lean) |
 | MainConjecture | 2 | [Descent/Basic](Basic.lean) → [Finiteness/Main](../../MainConjecture/Finiteness/Main.lean) |
 | LocalAtP | 1 | [Descent/Basic](Basic.lean) → [Root/Unramified](../../LocalAtP/BasePointConstruction/Root/Unramified.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

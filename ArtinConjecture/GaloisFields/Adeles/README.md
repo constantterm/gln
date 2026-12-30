@@ -16,17 +16,47 @@ One exit from this directory is [HeckeCharacters/FormOfCharacter](HeckeCharacter
 
 [HeckeCharacters/FormOfCharacter](HeckeCharacters/FormOfCharacter.lean) → [Layers/Assembly](../../SolubleLayers/Main/Layers/Assembly.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [HeckeCharacters/FormOfCharacter.lean](HeckeCharacters/FormOfCharacter.lean#L155) at line 155
+## Statement of `mem_lie`
 
-~~~lean
-theorem ArtinGalois.LocalGlobalCompatibilityInputs.hkForm_holds : ArtinGalois.LocalGlobalCompatibilityInputs.HeckeCharacterRankOneForm := by
-~~~
+In this subtree, [UnipotentStabilizer.LieAlgebraAction](UnipotentStabilizer/LieAlgebraAction.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeCharacterDensity/Main.lean](HeckeCharacterDensity/Main.lean#L6) at line 6
+$$
+\lbrace X : \mathsf{AdelicMatrix}_{4} \thinspace k \thinspace N \rbrace
+$$
 
-~~~lean
-theorem ArtinGalois.EN.nDens_holds : ArtinGalois.EN.DensityOfCharacterExtension := by
-~~~
+The conclusion is
+
+$$
+X \in \mathsf{Lie} \thinspace c \thinspace S \leftrightarrow \mathsf{SU} \thinspace X \land S \cdot \mathsf{cm} \thinspace c \thinspace X = X \cdot S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lie
+    {X : AdelicMatrix₄ k N} :
+    X ∈ Lie c S ↔ SU X ∧ S * cm c X = X * S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StrictlyUpperTriangular"]
+    m1["LieAlgebraAction"]
+    m2["ModulusPolynomialGrowth"]
+    m3["UnipotentGrowth"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnipotentStabilizer.StrictlyUpperTriangular](UnipotentStabilizer/StrictlyUpperTriangular.lean) · [UnipotentStabilizer.LieAlgebraAction](UnipotentStabilizer/LieAlgebraAction.lean) · [UnipotentStabilizer.ModulusPolynomialGrowth](UnipotentStabilizer/ModulusPolynomialGrowth.lean) · [UnipotentStabilizer.UnipotentGrowth](UnipotentStabilizer/UnipotentGrowth.lean)
 
 ## Subdirectories
 
@@ -84,5 +114,3 @@ theorem ArtinGalois.EN.nDens_holds : ArtinGalois.EN.DensityOfCharacterExtension 
 | TraceFormula | 26 | [DeterminantTopology/CornerEmbedding](DeterminantTopology/CornerEmbedding.lean) → [SliceIntegrand/PointwiseBound](../TraceFormula/SliceIntegrand/PointwiseBound.lean) |
 | ClassFieldTheory | 13 | [HeckeCharacters/FormOfCharacter](HeckeCharacters/FormOfCharacter.lean) → [AdaptedCharacters/IdeleNormCharacters](../ClassFieldTheory/AdaptedCharacters/IdeleNormCharacters.lean) |
 | Assembly | 12 | [HeckeCharacterApproximation/Main](HeckeCharacterApproximation/Main.lean) → [InductionBaseChange/Main](../Assembly/InductionBaseChange/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

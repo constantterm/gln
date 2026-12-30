@@ -16,17 +16,42 @@ One exit from this directory is [NonzeroMinor](NonzeroMinor.lean), imported by [
 
 [ChainCounting/NonzeroMinor](NonzeroMinor.lean) → [ChainCounting/NonzeroMinor](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/NonzeroMinor.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [NonzeroMinor.lean](NonzeroMinor.lean#L86) at line 86
+## Statement of `levelSubgroup_add_le₄`
 
-~~~lean
-theorem exists_forall_hasNonzeroMinorMod (hI : In p) (hM : M.IsFull) (hz : z.Level) (c : ℕ) (hc : c ≠ 0) :
-~~~
+In this directory, [ChainCounting.Cosets](Cosets.lean#L12) gives the following theorem. Section variables and instances remain in scope.
 
-From [FreenessCriterion.lean](FreenessCriterion.lean#L33) at line 33
+The conclusion is
 
-~~~lean
-theorem freeness_of_procyclic_trivial₅ (hNL : LevelMatricesCocycle p) (hE : limitSubgroupInProcyclic p hNL) (hD : procyclicLimitSubgroupTrivial p hNL) : FreenessStatement p := by
-~~~
+$$
+\forall ( e \thinspace j : \mathbb{N} ) , \Phi . V \thinspace ( j + e ) \le \Phi . V \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelSubgroup_add_le₄ :
+    ∀ (e j : ℕ), Φ.V (j + e) ≤ Φ.V j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ancestors"]
+    m1["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.TowerOfLevels.ChainCounting.Cosets"]
+    m2["Pairs"]
+    m3["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowerOfLevels.ChainCounting.Cosets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ChainCounting.Ancestors](Ancestors.lean) · [ChainCounting.Cosets](Cosets.lean) · [ChainCounting.Pairs](Pairs.lean) · [ChainCounting.Cosets](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/Cosets.lean)
 
 ## Files here
 
@@ -89,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProcyclicStabiliser | 2 | [ChainCounting/FreenessReduction](FreenessReduction.lean) → [ProcyclicStabiliser/IndexLowerBound](../ProcyclicStabiliser/IndexLowerBound.lean) |
 | Results.lean | 2 | [ChainCounting/Count](Count.lean) → [TowerOfLevels/Results](../Results.lean) |
 | StabilizerIndex | 2 | [ChainCounting/FreenessCriterion](FreenessCriterion.lean) → [StabilizerIndex/WeightOneDivisibility](../StabilizerIndex/WeightOneDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

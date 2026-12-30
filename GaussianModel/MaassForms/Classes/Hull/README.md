@@ -16,17 +16,48 @@ One exit from this directory is [StableHulls](StableHulls.lean), imported by [Cl
 
 [Hull/StableHulls](StableHulls.lean) → [Invariance/VolumeInvariance](../Invariance/VolumeInvariance.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableHulls.lean](StableHulls.lean#L195) at line 195
+## Statement of `Hull.exists_rep`
 
-~~~lean
-theorem tendsto_hull_pow (x : V.Fixed X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) :
-~~~
+In this directory, [Hull.DirectImages](DirectImages.lean#L113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Boxes.lean](Boxes.lean#L120) at line 120
+- $\lbrace F : \mathsf{SubField} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem eventually_hull_le (x : X.Over V.const V.field) (l : 0 ≤ Λ) (e : 0 < ε) :
-~~~
+- $( x : X . \mathsf{Over} \thinspace V . \mathsf{const} \thinspace F )$
+
+The conclusion is
+
+$$
+\exists N \thinspace A , \mathsf{sys} \thinspace N \thinspace A = X \land V . \mathsf{const} \thinspace N \land F \thinspace A \land 0 \lt \mathsf{exc} \thinspace N \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Hull.exists_rep
+    {F : SubField Ω}
+    (x : X.Over V.const F) :
+    ∃ N A, sys N A = X ∧ V.const N ∧ F A ∧ 0 < exc N A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HilbertFunctions"]
+    m1["DirectImages"]
+    m2["Transport"]
+    m3["BoundedSlopes"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Hull.HilbertFunctions](HilbertFunctions.lean) · [Hull.DirectImages](DirectImages.lean) · [Hull.Transport](Transport.lean) · [Hull.BoundedSlopes](BoundedSlopes.lean)
 
 ## Files here
 
@@ -67,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Invariance | 3 | [Hull/StableHulls](StableHulls.lean) → [Invariance/VolumeInvariance](../Invariance/VolumeInvariance.lean) |
 | Variety.lean | 1 | [Hull/Absorption](Absorption.lean) → [Classes/Variety](../Variety.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

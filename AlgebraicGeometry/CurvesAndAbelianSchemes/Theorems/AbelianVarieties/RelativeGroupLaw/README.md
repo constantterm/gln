@@ -16,17 +16,49 @@ One exit from this directory is [JacobianMultiplicationSurjectiveOfFlat](Jacobia
 
 [RelativeGroupLaw/JacobianMultiplicationSurjectiveOfFlat](JacobianMultiplicationSurjectiveOfFlat.lean) → [AbelianVarieties/MultiplicationCochains](../../../../../Results/AllFields/AbelianVarieties/MultiplicationCochains.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [JacobianMultiplicationSurjectiveOfFlat.lean](JacobianMultiplicationSurjectiveOfFlat.lean#L439) at line 439
+## Statement of `half_sq_sub`
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.surjective_schemeNsmul_of_flat_of_field
-~~~
+In this directory, [RelativeGroupLaw.JacobianMultiplicationPullbackLineBundle](JacobianMultiplicationPullbackLineBundle.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JacobianKrullTorsionPointsCardinality.lean](JacobianKrullTorsionPointsCardinality.lean#L247) at line 247
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem GoodReductionJacobian.RelativeGroupLaw.natCard_torsionBy_algPoints_eq_pow_of_topologicalKrullDim_eq
-~~~
+The conclusion is
+
+$$
+n \cdot ( n - 1 ) / 2 = ( n \cdot n - n ) / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_sq_sub
+    (n : ℤ) :
+    n * (n - 1) / 2 = (n * n - n) / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupObject"]
+    m1["JacobianMultiplication<br/>PullbackLineBundle"]
+    m2["RelativeGroupLaw"]
+    m3["RelativePicardZero"]
+    m4["JacobianEuler<br/>CharacteristicOfTensorPower"]
+    m5["RatioOfSections"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[AbelianSchemes.GroupObject](../../../Definitions/AbelianSchemes/GroupObject.lean) · [RelativeGroupLaw.JacobianMultiplicationPullbackLineBundle](JacobianMultiplicationPullbackLineBundle.lean) · [AbelianSchemes.RelativeGroupLaw](../../../Definitions/AbelianSchemes/RelativeGroupLaw.lean) · [GoodReductionJacobian.RelativePicardZero](../../../Definitions/GoodReductionJacobian/RelativePicardZero.lean) · [RiemannRoch.JacobianEulerCharacteristicOfTensorPower](../RiemannRoch/JacobianEulerCharacteristicOfTensorPower.lean) · [ComplexUniformisation.RatioOfSections](../../../../../Functoriality/SmallRank/ModuliSpaces/ComplexUniformisation/RatioOfSections.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicationMap | 5 | [RelativeGroupLaw/JacobianEigenSheafTensorIso](JacobianEigenSheafTensorIso.lean) → [MultiplicationMap/JacobianPushforwardFiltration](../MultiplicationMap/JacobianPushforwardFiltration.lean) |
 | RiemannForm | 5 | [RelativeGroupLaw/JacobianMultiplicationSurjectiveOfFlat](JacobianMultiplicationSurjectiveOfFlat.lean) → [RiemannForm/LevelPairingKernel](../RiemannForm/LevelPairingKernel.lean) |
 | Results | 4 | [RelativeGroupLaw/JacobianMultiplicationSurjectiveOfFlat](JacobianMultiplicationSurjectiveOfFlat.lean) → [AbelianVarieties/MultiplicationCochains](../../../../../Results/AllFields/AbelianVarieties/MultiplicationCochains.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

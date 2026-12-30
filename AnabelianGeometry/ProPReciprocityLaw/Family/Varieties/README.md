@@ -16,17 +16,47 @@ One exit from this directory is [Frames](Frames.lean), imported by [AnabelianGeo
 
 [Varieties/Frames](Frames.lean) → [ProPReciprocityLaw/Assembly](../../Assembly.lean) → [ProPReciprocityLaw/Main](../../Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frames.lean](Frames.lean#L81) at line 81
+## Statement of `rc_zero`
 
-~~~lean
-theorem transportsAreFrames {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* ℂ_[p])
-~~~
+In this directory, [Varieties.Traces](Traces.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Centre.lean](Centre.lean#L29) at line 29
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem centreExists (ι : ℂ ≃+* ℂ_[p]) : CentreExists ι := by
-~~~
+The conclusion is
+
+$$
+\mathsf{rc} \thinspace ( 0 : \mathsf{Fin} \thinspace n \to \mathbb{R} ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rc_zero
+    {n : ℕ} :
+    rc (0 : Fin n → ℝ) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Conjugates"]
+    m1["Traces"]
+    m2["Disc"]
+    m3["RingsAndSystems"]
+    m4["Frames"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Varieties.Conjugates](Conjugates.lean) · [Varieties.Traces](Traces.lean) · [Varieties.Disc](Disc.lean) · [Assembly.RingsAndSystems](../../../../AbelianVarieties/PadicPeriodBound/SiegelFamilies/Assembly/RingsAndSystems.lean) · [Varieties.Frames](Frames.lean)
 
 ## Subdirectories
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Index | 6 | [Varieties/Tate](Tate.lean) → [Specialise/Varieties](../../Index/Specialise/Varieties.lean) |
 | Comparison | 4 | [Varieties/Inertia](Inertia.lean) → [Fontaine/Main](../../Comparison/Fontaine/Main.lean) |
 | Eigenforms | 3 | [Varieties/Centre](Centre.lean) → [AbelianSummands/BigMembersNotNodal](../../Eigenforms/AbelianSummands/BigMembersNotNodal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

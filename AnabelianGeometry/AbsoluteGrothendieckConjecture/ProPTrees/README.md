@@ -16,17 +16,49 @@ One exit from this directory is [Assembly/Main](Assembly/Main.lean), imported by
 
 [Assembly/Main](Assembly/Main.lean) → [GraphOfGroups/NodeGraph](../NodalSurfaceGroups/GraphOfGroups/NodeGraph.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Assembly/Main.lean](Assembly/Main.lean#L20) at line 20
+## Statement of `mem_cyc_conj_iff₂`
 
-~~~lean
-theorem graphOfGroupsVertexTheorem_holds : GraphOfGroupsVertexTheorem p := z1v_of p (graphOfGroupsPairedFlags_holds p)
-~~~
+In this subtree, [CrossedMapsCoboundaries.InducedEdgeMap](CrossedMapsCoboundaries/InducedEdgeMap.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProfiniteTree/TwoFixedVertices.lean](ProfiniteTree/TwoFixedVertices.lean#L18) at line 18
+- $( t \thinspace c \thinspace d : F )$
 
-~~~lean
-theorem tr_star_main : FixesTwoVerticesFixesEdge p := by
-~~~
+The conclusion is
+
+$$
+d \in \mathsf{Cyc} \thinspace ( t \cdot c \cdot t^{-1} ) \leftrightarrow t^{-1} \cdot d \cdot t \in \mathsf{Cyc} \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cyc_conj_iff₂
+    (t c d : F) :
+    d ∈ Cyc (t * c * t⁻¹) ↔ t⁻¹ * d * t ∈ Cyc c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeasureParts"]
+    m1["InducedEdgeMap"]
+    m2["ProcyclicSubgroups"]
+    m3["StabiliserTransport"]
+    m4["InvariantMeasuresVanish"]
+    m5["InducedClassMap"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedMapsCoboundaries.MeasureParts](CrossedMapsCoboundaries/MeasureParts.lean) · [CrossedMapsCoboundaries.InducedEdgeMap](CrossedMapsCoboundaries/InducedEdgeMap.lean) · [CuspGroups.ProcyclicSubgroups](../PuncturedSurfaceWeights/CuspGroups/ProcyclicSubgroups.lean) · [CrossedMapsCoboundaries.StabiliserTransport](CrossedMapsCoboundaries/StabiliserTransport.lean) · [CrossedMapsCoboundaries.InvariantMeasuresVanish](CrossedMapsCoboundaries/InvariantMeasuresVanish.lean) · [DoubleFunctoriality.InducedClassMap](../NodalCurves/DoubleFunctoriality/InducedClassMap.lean)
 
 ## Subdirectories
 
@@ -84,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedSurfaceGroups | 12 | [Assembly/Main](Assembly/Main.lean) → [ClosedSurfaceGroups/Assembly](../ClosedSurfaceGroups/Assembly.lean) |
 | LevelComparison | 6 | [Double/MaximalProcyclicSubgroups](Double/MaximalProcyclicSubgroups.lean) → [MaximalProPQuotient/KernelGroup](../LevelComparison/MaximalProPQuotient/KernelGroup.lean) |
 | UniformWeights | 6 | [OpenSubgroupClasses/OpenRetract](OpenSubgroupClasses/OpenRetract.lean) → [EigenformRestriction/Main](../UniformWeights/EigenformRestriction/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

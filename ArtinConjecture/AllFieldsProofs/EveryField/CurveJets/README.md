@@ -16,11 +16,42 @@ One exit from this directory is [Basic](Basic.lean), imported by [EveryField/Com
 
 [CurveJets/Basic](Basic.lean) → [Companions/HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L175) at line 175
+## Statement of `pt_zero`
 
-~~~lean
-theorem jet_le [CompleteSpace A] : ∃ U ⊆ 𝒯.hyp t C m, Chars.Affinoid U ∧ ∃ c : ℝ, ∀ (f : Chars 𝒯.G C → A) M,
-~~~
+In this directory, [CurveJets.Basic](Basic.lean#L106) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+\gamma . \mathsf{pt} \thinspace 0 = \gamma . \chi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_zero :
+    γ.pt 0 = γ.χ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalTorus"]
+    m1["Basic"]
+    m2["IdentityPrinciple"]
+    m3["HyperplaneJets"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Companions.LocalTorus](../../../AllFields/EveryField/Companions/LocalTorus.lean) · [CurveJets.Basic](Basic.lean) · [Continuation.IdentityPrinciple](../../../AllFields/EveryField/Analysis/Continuation/IdentityPrinciple.lean) · [Companions.HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean)
 
 ## Files here
 
@@ -45,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [CurveJets/Basic](Basic.lean) → [Companions/HyperplaneJets](../../../AllFields/EveryField/Companions/HyperplaneJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

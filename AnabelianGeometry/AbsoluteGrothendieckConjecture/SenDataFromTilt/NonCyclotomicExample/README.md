@@ -16,17 +16,52 @@ One exit from this directory is [Module](Module.lean), imported by [HodgeTateRan
 
 [NonCyclotomicExample/Module](Module.lean) → [TwistedRankOneModule/CocycleGaloisData](../../HodgeTateRankTwoLattice/TwistedRankOneModule/CocycleGaloisData.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Module.lean](Module.lean#L171) at line 171
+## Statement of `rootPermutationMatrix_fix`
 
-~~~lean
-theorem nonCyclotomicGaloisDataExample_holds : NonCyclotomicGaloisDataExample := by
-~~~
+In this directory, [NonCyclotomicExample.Module](Module.lean#L104) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MovingRootOfP.lean](MovingRootOfP.lean#L215) at line 215
+- $( \sigma : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem exists_cyclotomicChar_eq_one_and_smul_root_ne (hp3 : 3 ≤ p) (π : ℂ_[p]) (hπ : π ^ p = p) :
-~~~
+- $( h \sigma : \sigma \in \mathbf{N2} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `padicInertiaSubgroup`, $\mathbf{N2}$ denotes `pthRootsFixingSubgroup`, $\mathbf{N3}$ denotes `rootPermutationMatrix`.
+
+The conclusion is
+
+$$
+\mathbf{N3} \thinspace p \thinspace \sigma = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rootPermutationMatrix_fix
+    (σ : padicInertiaSubgroup p)
+    (hσ : σ ∈ pthRootsFixingSubgroup p) :
+    rootPermutationMatrix p σ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MovingRootOfP"]
+    m1["Module"]
+    m2["Defs"]
+    m3["Action"]
+    m4["CocycleGaloisData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NonCyclotomicExample.MovingRootOfP](MovingRootOfP.lean) · [NonCyclotomicExample.Module](Module.lean) · [SenData.Defs](../SenData/Defs.lean) · [GammaModules.Action](../../SenOperatorRankOne/GammaModules/Action.lean) · [TwistedRankOneModule.CocycleGaloisData](../../HodgeTateRankTwoLattice/TwistedRankOneModule/CocycleGaloisData.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | HodgeTateRankTwoLattice | 1 | [NonCyclotomicExample/Module](Module.lean) → [TwistedRankOneModule/CocycleGaloisData](../../HodgeTateRankTwoLattice/TwistedRankOneModule/CocycleGaloisData.lean) |
 | KummerCocycle | 1 | [NonCyclotomicExample/MovingRootOfP](MovingRootOfP.lean) → [KummerCocycle/GaloisData](../KummerCocycle/GaloisData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

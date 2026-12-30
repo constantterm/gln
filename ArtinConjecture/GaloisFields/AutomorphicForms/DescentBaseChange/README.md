@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/HidaFam
 
 [DescentBaseChange/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L122) at line 122
+## Statement of `mem_gal`
 
-~~~lean
-theorem ArtinGalois.Fam.DescentsExistUnique.descentBaseChangeReduction_holds : ArtinGalois.Fam.DescentsExistUnique.DescentBaseChangeReduction := by
-~~~
+In this directory, [DescentBaseChange.PrimeDegreeSteps](PrimeDegreeSteps.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InducedRepresentation.lean](InducedRepresentation.lean#L162) at line 162
+- $\lbrace X : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem step_ne {K K' : Fld} (hK : A.Mid K) (hK' : A.Mid K') {l : ℕ}
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace X \leftrightarrow \forall x \in X , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {X : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal X ↔ ∀ x ∈ X, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["PrimeDegreeSteps"]
+    m2["Matching"]
+    m3["InducedHodgeTate"]
+    m4["InducedRepresentation"]
+    m5["BasePoint<br/>CentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.IntermediateStatements](../../Families/Statements/IntermediateStatements.lean) · [DescentBaseChange.PrimeDegreeSteps](PrimeDegreeSteps.lean) · [CyclicDescent.Matching](../CyclicDescent/Matching.lean) · [BasePoint.InducedHodgeTate](../../GaloisRepresentations/BasePoint/InducedHodgeTate.lean) · [DescentBaseChange.InducedRepresentation](InducedRepresentation.lean) · [AxisConstruction.BasePointCentralCharacter](../../Families/AxisConstruction/BasePointCentralCharacter.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParametersAboveP | 2 | [DescentBaseChange/InducedRepresentation](InducedRepresentation.lean) → [ParametersAboveP/HeckeCharacter](../ParametersAboveP/HeckeCharacter.lean) |
 | Assembly | 1 | [DescentBaseChange/Main](Main.lean) → [HidaFamilies/HypothesisFreePart](../../Assembly/HidaFamilies/HypothesisFreePart.lean) |
 | CyclicBaseChange | 1 | [DescentBaseChange/ReverseCharpoly](ReverseCharpoly.lean) → [CyclicBaseChange/UnramifiedRoots](../CyclicBaseChange/UnramifiedRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

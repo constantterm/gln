@@ -16,17 +16,50 @@ One exit from this directory is [ExtendedDepths](ExtendedDepths.lean), imported 
 
 [Scalars/ExtendedDepths](ExtendedDepths.lean) → [Extension/Scalars](../Scalars.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ExtendedDepths.lean](ExtendedDepths.lean#L166) at line 166
+## Statement of `cut_mono`
 
-~~~lean
-theorem splitPlaces : (ground G).SplitPlaces :=
-~~~
+In this directory, [Scalars.TwistedLattices](TwistedLattices.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletedFractions.lean](CompletedFractions.lean#L326) at line 326
+- $\lbrace S \thinspace T : G . \mathsf{Sub} \rbrace$
 
-~~~lean
-theorem norm_eq_valHom (δ : Frac M M) : ‖δ‖ = valHom M |δ| := by
-~~~
+- $( h : S \le T )$
+
+The conclusion is
+
+$$
+\forall x \thinspace y , \mathsf{cut} \thinspace S \thinspace x \thinspace y \le \mathsf{cut} \thinspace T \thinspace x \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cut_mono
+    {S T : G.Sub}
+    (h : S ≤ T) :
+    ∀ x y, cut S x y ≤ cut T x y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Depths"]
+    m1["TwistedLattices"]
+    m2["Degree"]
+    m3["Tensor"]
+    m4["ExtendedDepths"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Scalars.Depths](Depths.lean) · [Scalars.TwistedLattices](TwistedLattices.lean) · [Lattice.Degree](../../Ground/Lattice/Degree.lean) · [Slope.Tensor](../../Ground/Slope/Tensor.lean) · [Scalars.ExtendedDepths](ExtendedDepths.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Local | 1 | [Scalars/CompletedFractions](CompletedFractions.lean) → [Place/RayTwist](../../Local/ScalarPlaces/Place/RayTwist.lean) |
 | Scalars.lean | 1 | [Scalars/ExtendedDepths](ExtendedDepths.lean) → [Extension/Scalars](../Scalars.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

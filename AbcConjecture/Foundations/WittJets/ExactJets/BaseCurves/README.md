@@ -16,17 +16,45 @@ One exit from this directory is [NormBound](NormBound.lean), imported by [WittJe
 
 [BaseCurves/NormBound](NormBound.lean) → [ExactJets/BaseCurves](../BaseCurves.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormBound.lean](NormBound.lean#L82) at line 82
+## Statement of `slopeSubmodule_le_plane`
 
-~~~lean
-theorem nrm_curve_zero :
-~~~
+In this directory, [BaseCurves.NormBound](NormBound.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TileCurves.lean](TileCurves.lean#L53) at line 53
+- $( s )$
 
-~~~lean
-theorem pip_gam_mul_le_inner_of_passes_tile_tests {U : Set ℝ} (hU : IsOpen U) (hI : U ⊆ WindowInterval p)
-~~~
+The conclusion is
+
+$$
+\mathsf{slopeSubmodule} \thinspace g \thinspace s \le \mathsf{plane} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem slopeSubmodule_le_plane
+    (s) :
+    slopeSubmodule g s ≤ plane g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThreeNodeCurves"]
+    m1["NormBound"]
+    m2["Gradings"]
+    m3["BaseCurves"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[BaseCurves.ThreeNodeCurves](ThreeNodeCurves.lean) · [BaseCurves.NormBound](NormBound.lean) · [ExactJets.Gradings](../Gradings.lean) · [ExactJets.BaseCurves](../BaseCurves.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BaseCurves.lean | 2 | [BaseCurves/NormBound](NormBound.lean) → [ExactJets/BaseCurves](../BaseCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

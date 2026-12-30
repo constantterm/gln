@@ -16,17 +16,49 @@ One exit from this directory is [IntegersModuloPrimePower](IntegersModuloPrimePo
 
 [LargeGroupOfPairs/IntegersModuloPrimePower](IntegersModuloPrimePower.lean) → [AllIsomorphisms/CyclotomicClass](../AllIsomorphisms/CyclotomicClass.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntegersModuloPrimePower.lean](IntegersModuloPrimePower.lean#L88) at line 88
+## Statement of `res_eq_one_iff_mem_geometric`
 
-~~~lean
-theorem fixedUnitClasses_holds : FixedUnitClasses := by
-~~~
+In this directory, [LargeGroupOfPairs.Main](Main.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L90) at line 90
+- $( g )$
 
-~~~lean
-theorem geometricIsomorphismTheorem_of_closedGraphConjugate (tq : ClosedGraphConjugate) : GeometricIsomorphismTheorem := by
-~~~
+The conclusion is
+
+$$
+Z . \mathsf{res} \thinspace ( \iota \thinspace g ) = 1 \leftrightarrow g \in \mathsf{Ge} \thinspace X . F
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem res_eq_one_iff_mem_geometric
+    (g) :
+    Z.res (ι g) = 1 ↔ g ∈ Ge X.F
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DifferenceSizes"]
+    m1["Main"]
+    m2["Conjugacy"]
+    m3["MainStatements.<br/>GeometricIsomorphisms"]
+    m4["MainTheorems.<br/>GeometricIsomorphisms"]
+    m5["FiniteIndex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Statements.DifferenceSizes](../Statements/DifferenceSizes.lean) · [LargeGroupOfPairs.Main](Main.lean) · [PadicSeriesOnSheets.Conjugacy](../PadicSeriesOnSheets/Conjugacy.lean) · [MainStatements.GeometricIsomorphisms](../MainStatements/GeometricIsomorphisms.lean) · [MainTheorems.GeometricIsomorphisms](../MainTheorems/GeometricIsomorphisms.lean) · [Kernel.FiniteIndex](../AllIsomorphisms/Kernel/FiniteIndex.lean)
 
 ## Files here
 
@@ -67,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 9 | [LargeGroupOfPairs/IndexBound](IndexBound.lean) → [MainTheorems/GeometricIsomorphisms](../MainTheorems/GeometricIsomorphisms.lean) |
 | AllIsomorphisms | 4 | [LargeGroupOfPairs/IntegersModuloPrimePower](IntegersModuloPrimePower.lean) → [AllIsomorphisms/CyclotomicClass](../AllIsomorphisms/CyclotomicClass.lean) |
 | GraphsAndZeros | 3 | [LargeGroupOfPairs/Part03](Part03.lean) → [GraphsAndZeros/PullbackOfGraph](../GraphsAndZeros/PullbackOfGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

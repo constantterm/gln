@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Ladder/Links/Nor
 
 [PrimeDescent/Main](Main.lean) → [Links/Normality](../../../AllFields/EisensteinDivisor/Ladder/Links/Normality.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L333) at line 333
+## Statement of `mem_wild`
 
-~~~lean
-theorem eventually_normal_top (hp : IsPlain (Gal.wildLev F) 𝔭) :
-~~~
+In this directory, [PrimeDescent.Main](Main.lean#L183) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullLevels.lean](FullLevels.lean#L133) at line 133
+- $\lbrace w : \mathsf{Place} \thinspace p \rbrace$
 
-~~~lean
-theorem wild_height (hT : T.Full) {w : Place p} (hw : w ∈ pPlaces p) (hF : F.F1) (big : 4 ≤ w.locDeg F.G)
-~~~
+The conclusion is
+
+$$
+w \in \mathsf{Gal} . \mathsf{wildLev} \thinspace F \leftrightarrow w \in \mathsf{pPlaces} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_wild
+    {w : Place p} :
+    w ∈ Gal.wildLev F ↔ w ∈ pPlaces p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FullLevels"]
+    m1["Main"]
+    m2["LargeLevels"]
+    m3["InitialPointLemmas"]
+    m4["Normality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PrimeDescent.FullLevels](FullLevels.lean) · [PrimeDescent.Main](Main.lean) · [GaloisPoints.LargeLevels](../../../AllFields/GaloisPoints/LargeLevels.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [Links.Normality](../../../AllFields/EisensteinDivisor/Ladder/Links/Normality.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PrimeDescent/Main](Main.lean) → [Links/Normality](../../../AllFields/EisensteinDivisor/Ladder/Links/Normality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Rules](Rules.lean), imported by [Lift/Height/Li
 
 [FullNorm/Rules](Rules.lean) → [Height/Lipschitz](../Height/Lipschitz.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rules.lean](Rules.lean#L349) at line 349
+## Statement of `column_mono`
 
-~~~lean
-theorem coneAdd_digitPoint_add_smul (r : Λ) :
-~~~
+In this directory, [FullNorm.Main](Main.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Interpolation.lean](Interpolation.lean#L124) at line 124
+- $( \mathsf{le} : \gamma \le \delta )$
 
-~~~lean
-theorem HasFullNorm.harderNarasimhanFibre_eq_digitPoint {γ} (full : A.HasFullNorm (fun _ => γ) W)
-~~~
+The conclusion is
+
+$$
+\mathsf{column} \thinspace d \thinspace \mathsf{lo} \thinspace \mathsf{hi} \thinspace \gamma \le \mathsf{column} \thinspace d \thinspace \mathsf{lo} \thinspace \mathsf{hi} \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem column_mono
+    (le : γ ≤ δ) :
+    column d lo hi γ ≤ column d lo hi δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Criterion"]
+    m1["Main"]
+    m2["StepApproximation"]
+    m3["Rules"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FullNorm.Criterion](Criterion.lean) · [FullNorm.Main](Main.lean) · [Integral.StepApproximation](../../../../ForMathlib/Analysis/Integral/StepApproximation.lean) · [FullNorm.Rules](Rules.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 3 | [FullNorm/Rules](Rules.lean) → [Windows/DigitProfiles](../../../../Reciprocity/FontaineMazur/Windows/DigitProfiles.lean) |
 | WittVanishing | 3 | [FullNorm/ShearSwap](ShearSwap.lean) → [DigitHeight/DigitInduction](../../WittVanishing/DigitHeight/DigitInduction.lean) |
 | Height | 1 | [FullNorm/Rules](Rules.lean) → [Height/Lipschitz](../Height/Lipschitz.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

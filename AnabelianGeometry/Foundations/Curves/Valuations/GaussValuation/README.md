@@ -16,17 +16,50 @@ One exit from this directory is [ResidueMap](ResidueMap.lean), imported by [Curv
 
 [GaussValuation/ResidueMap](ResidueMap.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueMap.lean](ResidueMap.lean#L65) at line 65
+## Statement of `val_psi`
 
-~~~lean
-theorem table_gauss_valuation : MulTableGaussValuation.{u} := by
-~~~
+In this directory, [GaussValuation.ValuationRing](ValuationRing.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniqueExtension.lean](UniqueExtension.lean#L209) at line 209
+- $( r : \mathsf{MulTableRing} \thinspace O \thinspace D . m \thinspace D . c )$
 
-~~~lean
-theorem uniqueExtension_holds : PadicSections.V.GaussValuationUniqueExtension.{u} := by
-~~~
+- $( \mathsf{hr} : \rho \thinspace r \ne 0 )$
+
+The conclusion is
+
+$$
+D . A . \mathsf{valuation} \thinspace ( \psi \thinspace r ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_psi
+    (r : MulTableRing O D.m D.c)
+    (hr : ρ r ≠ 0) :
+    D.A.valuation (ψ r) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FractionRepresentation"]
+    m1["ValuationRing"]
+    m2["MonomialSpan"]
+    m3["PrimitiveElements"]
+    m4["ResidueMap"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GaussValuation.FractionRepresentation](FractionRepresentation.lean) · [GaussValuation.ValuationRing](ValuationRing.lean) · [GaussValuation.MonomialSpan](MonomialSpan.lean) · [GaussValuation.PrimitiveElements](PrimitiveElements.lean) · [GaussValuation.ResidueMap](ResidueMap.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Valuations | 2 | [GaussValuation/UniqueExtension](UniqueExtension.lean) → [GaussValuation/PolynomialValue](../../../Valuations/GaussValuation/PolynomialValue.lean) |
 | Shafarevich | 1 | [GaussValuation/ResidueMap](ResidueMap.lean) → [Shafarevich/Part02](../../Shafarevich/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

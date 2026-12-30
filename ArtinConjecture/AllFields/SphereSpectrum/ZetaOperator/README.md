@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AllFields/Sphere
 
 [ZetaOperator/Main](Main.lean) → [SphereSpectrum/ZetaOperator](../ZetaOperator.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L191) at line 191
+## Statement of `fib_null`
 
-~~~lean
-theorem isSphZeta [NumberField.IsTotallyComplex K] {k : Type} [Field k] [CharP k p] [PerfectRing k p] [Algebra (ZMod p) k] [StableData p] [Stable p] {f} {e : EqKer N K k G} (hf : IsEqFund X f)
-~~~
+In this directory, [ZetaOperator.CorrespondenceFibre](CorrespondenceFibre.lean#L110) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PushforwardCocycle.lean](PushforwardCocycle.lean#L102) at line 102
+- $\lbrace s \thinspace \psi \rbrace$
 
-~~~lean
-theorem exists_push {k Z : Type} [Field k] [CharP k p] [PerfectRing k p] [Module (ZMod p) k] (ι : k →+* R) (mι : ∀ j, IsMean₂ p fun (a : k) (w : W j) => ι a • w)
-~~~
+The conclusion is
+
+$$
+\psi \in ( \mathsf{fibSys} \thinspace N \thinspace X \thinspace S ) . \mathsf{null} \thinspace s \leftrightarrow ( \mathsf{tits} \thinspace K \thinspace N ) . \mathsf{bd} \thinspace s \lor \psi = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fib_null
+    {s ψ} :
+    ψ ∈ (fibSys N X S).null s ↔ (tits K N).bd s ∨ ψ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeSummands"]
+    m1["CorrespondenceFibre"]
+    m2["Flags"]
+    m3["ZetaLattices"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaOperator.LatticeSummands](LatticeSummands.lean) · [ZetaOperator.CorrespondenceFibre](CorrespondenceFibre.lean) · [Cuts.Flags](../../Chains/Cuts/Flags.lean) · [OrdinaryChains.ZetaLattices](../../Complexes/OrdinaryChains/ZetaLattices.lean) · [ZetaOperator.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ZetaOperator.lean | 1 | [ZetaOperator/Main](Main.lean) → [SphereSpectrum/ZetaOperator](../ZetaOperator.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

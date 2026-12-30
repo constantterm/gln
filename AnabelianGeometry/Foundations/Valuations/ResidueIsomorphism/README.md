@@ -16,17 +16,46 @@ One exit from this directory is [Assembly](Assembly.lean), imported by [Fundamen
 
 [ResidueIsomorphism/Assembly](Assembly.lean) → [CuspGroups/EqualGeneraAssembly](../../FundamentalGroups/CuspGroups/EqualGeneraAssembly.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Assembly.lean](Assembly.lean#L12) at line 12
+## Statement of `galoisLayerResidueSurjective_holds`
 
-~~~lean
-theorem layerResidueFieldIso_of_galois_of_averaging (hGal : GaloisLayerResidueSurjective) (hAvg : ResidueAveraging)
-~~~
+In this directory, [ResidueIsomorphism.GaloisLayers](GaloisLayers.lean#L14) gives the following theorem. Section variables and instances remain in scope.
 
-From [Averaging.lean](Averaging.lean#L13) at line 13
+Here $\mathbf{N1}$ denotes `GaloisLayerResidueSurjective`.
 
-~~~lean
-theorem residueAveraging_holds : ResidueAveraging := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galoisLayerResidueSurjective_holds :
+    GaloisLayerResidueSurjective
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["GaloisLayers"]
+    m2["Profinite"]
+    m3["FaithfulOnResidues"]
+    m4["EqualGeneraAssembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ResidueIsomorphism.Statements](Statements.lean) · [ResidueIsomorphism.GaloisLayers](GaloisLayers.lean) · [TowerGaloisGroup.Profinite](../../FundamentalGroups/TowerGaloisGroup/Profinite.lean) · [SpecializationMap.FaithfulOnResidues](../../FundamentalGroups/SpecializationMap/FaithfulOnResidues.lean) · [CuspGroups.EqualGeneraAssembly](../../FundamentalGroups/CuspGroups/EqualGeneraAssembly.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FundamentalGroups | 4 | [ResidueIsomorphism/Assembly](Assembly.lean) → [CuspGroups/EqualGeneraAssembly](../../FundamentalGroups/CuspGroups/EqualGeneraAssembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

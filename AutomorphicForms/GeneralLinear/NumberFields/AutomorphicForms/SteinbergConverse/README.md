@@ -16,17 +16,47 @@ One exit from this directory is [BumpFunction](BumpFunction.lean), imported by [
 
 [SteinbergConverse/BumpFunction](BumpFunction.lean) → [TwistedMatching/AdelicMatching](../../TraceFormula/TwistedMatching/AdelicMatching.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BumpFunction.lean](BumpFunction.lean#L120) at line 120
+## Statement of `lg`
 
-~~~lean
-theorem s_bump (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] : St_bump k := by
-~~~
+In this directory, [SteinbergConverse.LimitLemmas](LimitLemmas.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChoiceOfPlaces.lean](ChoiceOfPlaces.lean#L46) at line 46
+- $( p : G \thinspace k \thinspace n )$
 
-~~~lean
-theorem s_places (k : Type) [Field k] [NumberField k] : St_places k := by
-~~~
+The conclusion is
+
+$$
+1 \le \mathsf{hh} \thinspace p \land 0 \le \mathsf{Real} . \mathsf{log} \thinspace ( \mathsf{hh} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lg
+    (p : G k n) :
+    1 ≤ hh p ∧ 0 ≤ Real.log (hh p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspHeights"]
+    m1["LimitLemmas"]
+    m2["Limit"]
+    m3["LowerBlockOperators"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[SteinbergConverse.CuspHeights](CuspHeights.lean) · [SteinbergConverse.LimitLemmas](LimitLemmas.lean) · [SteinbergConverse.Limit](Limit.lean) · [SteinbergConverse.LowerBlockOperators](../../HeckeAlgebras/SteinbergConverse/LowerBlockOperators.lean) · [SteinbergConverse.Main](Main.lean)
 
 ## Files here
 
@@ -91,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergConverseBounds | 6 | [SteinbergConverse/Basic](Basic.lean) → [SteinbergConverseBounds/FirstSupremumBound](../SteinbergConverseBounds/FirstSupremumBound.lean) |
 | SteinbergPoincareSeries | 4 | [SteinbergConverse/Basic](Basic.lean) → [SteinbergPoincareSeries/Kernel](../SteinbergPoincareSeries/Kernel.lean) |
 | GaussianField | 3 | [SteinbergConverse/ChoiceOfPlaces](ChoiceOfPlaces.lean) → [GaussianField/GrowthCondition](../GaussianField/GrowthCondition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

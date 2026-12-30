@@ -16,17 +16,45 @@ One exit from this directory is [FieldOfState](FieldOfState.lean), imported by [
 
 [ExplicitBounds/FieldOfState](FieldOfState.lean) → [Chevalley/SmallSolutionNumberField](../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldOfState.lean](FieldOfState.lean#L203) at line 203
+## Statement of `expTower_le_add`
 
-~~~lean
-theorem stateFieldExplicitOf_holds : StateFieldExplicitOf := by
-~~~
+In this directory, [ExplicitBounds.FieldOfState](FieldOfState.lean#L184) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WittHenselJets.lean](WittHenselJets.lean#L431) at line 431
+- $( k \thinspace j \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem wittHenselJets : WittHenselJets := by
-~~~
+The conclusion is
+
+$$
+\mathsf{expTower} \thinspace k \thinspace b \le \mathsf{expTower} \thinspace ( k + j ) \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expTower_le_add
+    (k j b : ℕ) :
+    expTower k b ≤ expTower (k + j) b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StateStatements"]
+    m1["FieldOfState"]
+    m2["SmallSolutionNumberField"]
+    m3["SmallSolutionOfRank"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExplicitBounds.StateStatements](StateStatements.lean) · [ExplicitBounds.FieldOfState](FieldOfState.lean) · [Chevalley.SmallSolutionNumberField](../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) · [Chevalley.SmallSolutionOfRank](../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionOfRank.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BinaryForm | 1 | [ExplicitBounds/WittHenselJets](WittHenselJets.lean) → [AlgebraAtPrime/WittDegree](../../BinaryForm/AlgebraAtPrime/WittDegree.lean) |
 | HeightInequalities | 1 | [ExplicitBounds/FieldOfState](FieldOfState.lean) → [Chevalley/SmallSolutionNumberField](../../HeightInequalities/Towers/NormalFields/Chevalley/SmallSolutionNumberField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

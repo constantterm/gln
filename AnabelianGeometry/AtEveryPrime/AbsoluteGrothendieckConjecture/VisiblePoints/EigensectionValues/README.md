@@ -16,17 +16,52 @@ One exit from this directory is [ClusterLimit](ClusterLimit.lean), imported by [
 
 [EigensectionValues/ClusterLimit](ClusterLimit.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClusterLimit.lean](ClusterLimit.lean#L12) at line 12
+## Statement of `same_main_atEveryPrime`
 
-~~~lean
-theorem eigenbasisSplittingReduction_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : EigenbasisSplittingReductionAtEveryPrime p := by
-~~~
+In this directory, [EigensectionValues.LatticeMatricesAgree](LatticeMatricesAgree.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentsOfEta.lean](ComponentsOfEta.lean#L12) at line 12
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem eigensectionValuesAtZero_of_hypotheses_atEveryPrime (p : ℕ) [Fact p.Prime] (hEx : GenusZeroDataExistAtEveryPrime p) (hF : FunAuxiliaryStatement p) (hO : RestrictionToSigmaRingHom p) (hC : Classe…
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `CurveUniquenessReductionAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem same_main_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    CurveUniquenessReductionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityStatements"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Visible<br/>Points.EigensectionValues.LatticeMatricesAgree"]
+    m2["DeterminantOperator"]
+    m3["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>VisiblePoints.EigensectionValues.LatticeMatricesAgree"]
+    m4["StepsAndIndependence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VisiblePoints.MultiplicityStatements](../MultiplicityStatements.lean) · [EigensectionValues.LatticeMatricesAgree](LatticeMatricesAgree.lean) · [Assembly.DeterminantOperator](../../OpenGroupSplitting/Assembly/DeterminantOperator.lean) · [EigensectionValues.LatticeMatricesAgree](../../../../AbsoluteGrothendieckConjecture/VisiblePoints/EigensectionValues/LatticeMatricesAgree.lean) · [VisiblePoints.StepsAndIndependence](../StepsAndIndependence.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | StepsAndIndependence.lean | 3 | [EigensectionValues/ClusterLimit](ClusterLimit.lean) → [VisiblePoints/StepsAndIndependence](../StepsAndIndependence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

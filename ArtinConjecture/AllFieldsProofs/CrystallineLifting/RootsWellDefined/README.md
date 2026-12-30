@@ -16,11 +16,62 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [RootsWellDefined/Main](Main.lean) → [Components/Roots](../../DeformationComponents/Components/Roots.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `charpoly_eq`
 
-~~~lean
-theorem main : ST.frobeniusRootsUniqueUpToOrder (p := p) := by
-~~~
+In this directory, [RootsWellDefined.Main](Main.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace n : \mathbb{N} \rbrace$
+
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( X : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R )$
+
+- $\lbrace A \thinspace A^{\prime} : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \rbrace$
+
+- $( h : A^{\prime} \cdot X . \mathsf{val} = X . \mathsf{val} \cdot A )$
+
+The conclusion is
+
+$$
+A^{\prime} . \mathsf{charpoly} = A . \mathsf{charpoly}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem charpoly_eq
+    {n : ℕ}
+    {R : Type}
+    [CommRing R]
+    (X : GL (Fin n) R)
+    {A A' : Matrix (Fin n) (Fin n) R}
+    (h : A' * X.val = X.val * A) :
+    A'.charpoly = A.charpoly
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DomainFamilies"]
+    m1["Main"]
+    m2["LocalClassFieldTheory"]
+    m3["ComponentExistence"]
+    m4["Roots"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Automorphy.DomainFamilies](../../../AllFields/EveryField/Automorphy/DomainFamilies.lean) · [RootsWellDefined.Main](Main.lean) · [LinearMethod.LocalClassFieldTheory](../../../SolubleLayers/LinearMethod/LocalClassFieldTheory.lean) · [Statements.ComponentExistence](../../DeformationComponents/Statements/ComponentExistence.lean) · [Components.Roots](../../DeformationComponents/Components/Roots.lean)
 
 ## Files here
 
@@ -48,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [RootsWellDefined/Main](Main.lean) → [Components/Roots](../../DeformationComponents/Components/Roots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,44 @@ One exit from this directory is [ReproducingKernel](ReproducingKernel.lean), imp
 
 [UnitaryGroup/ReproducingKernel](ReproducingKernel.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [ReproducingKernel.lean](ReproducingKernel.lean#L42) at line 42
+## Statement of `main`
 
-~~~lean
-theorem main : St_rk := by
-~~~
+In this directory, [UnitaryGroup.ReproducingKernel](ReproducingKernel.lean#L42) gives the following theorem. Section variables and instances remain in scope.
 
-From [OrthonormalExpansion.lean](OrthonormalExpansion.lean#L21) at line 21
+Here $\mathbf{N1}$ denotes `St_rk`.
 
-~~~lean
-theorem exists_orthonormal_expansion_unitary (hν : NuK ν) (𝒮 : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)) [FiniteDimensional ℂ 𝒮] (hc : ∀ θ ∈ 𝒮, Continuous θ) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    St_rk
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalExpansion"]
+    m1["ReproducingKernel"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnitaryGroup.OrthonormalExpansion](OrthonormalExpansion.lean) · [UnitaryGroup.ReproducingKernel](ReproducingKernel.lean) · [EveryPlace.Assembly](../../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -54,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [UnitaryGroup/ReproducingKernel](ReproducingKernel.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

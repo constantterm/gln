@@ -16,17 +16,45 @@ One exit from this directory is [Iterates](Iterates.lean), imported by [Units/Ei
 
 [Overconvergent/Iterates](Iterates.lean) → [Eigenvalues/Main](../../Units/Eigenvalues/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Iterates.lean](Iterates.lean#L110) at line 110
+## Statement of `iter_mul_iterInv`
 
-~~~lean
-theorem frob_at_zero (n : ℕ) : Φ.frob n 0 = (Φ.g.map fun f => algebraMap ℤ_[p] ℂ_[p] f.constantCoeff) ^ n := by
-~~~
+In this directory, [Overconvergent.Iterates](Iterates.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPoint.lean](FixedPoint.lean#L134) at line 134
+- $( n : \mathbb{N} )$
 
-~~~lean
-theorem normLe_inv_fund (h : Inside T.q α) (n0 : 0 < n) (e : α ^ p ^ n = α) (a b) : NormLe 1 ((T.near h).fund⁻¹ a b) := by
-~~~
+The conclusion is
+
+$$
+\Phi . \mathsf{iter} \thinspace n \cdot \Phi . \mathsf{iterInv} \thinspace n = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iter_mul_iterInv
+    (n : ℕ) :
+    Φ.iter n * Φ.iterInv n = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TaylorExpansion"]
+    m1["Iterates"]
+    m2["FixedPoint"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Overconvergent.TaylorExpansion](TaylorExpansion.lean) · [Overconvergent.Iterates](Iterates.lean) · [Overconvergent.FixedPoint](FixedPoint.lean) · [Eigenvalues.Main](../../Units/Eigenvalues/Main.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CrystalLimit | 1 | [Overconvergent/Main](Main.lean) → [CrystalLimit/Main](../CrystalLimit/Main.lean) |
 | Kronecker | 1 | [Overconvergent/Main](Main.lean) → [Kronecker/ResidueField](../Kronecker/ResidueField.lean) |
 | Lengths | 1 | [Overconvergent/FixedPoint](FixedPoint.lean) → [Lengths/IteratedFrobenius](../Lengths/IteratedFrobenius.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [GenericCompression](GenericCompression.lean), i
 
 [ThinOperatorProducts/GenericCompression](GenericCompression.lean) → [Compressions/ThinPolynomialHartogs](../../../AllFields/EveryField/Compressions/ThinPolynomialHartogs.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericCompression.lean](GenericCompression.lean#L36) at line 36
+## Statement of `_root_.ArtinAllFieldsProofs.ThinOperatorProduct.codim_self`
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.ThinOperatorProduct.gen_nonempty {𝔭 : Ideal (PlainUniversalRingEmpty (OO W) D n)} (hs : X.Smooth n b S 𝔭)
-~~~
+In this directory, [ThinOperatorProducts.GenericCompression](GenericCompression.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThinProduct.lean](ThinProduct.lean#L17) at line 17
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.ThinOperatorProduct.thin_mul_of (hl : (X.𝔱.fr n S).IsLine X.𝔱.𝔫 (RankInduction₂.hecke (X.Y n b S)))
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
+
+- $( h : I . \mathsf{IsPrime} )$
+
+The conclusion is
+
+$$
+\mathsf{codim} \thinspace I \thinspace I \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.ArtinAllFieldsProofs.ThinOperatorProduct.codim_self
+    {R : Type}
+    [CommRing R]
+    {I : Ideal R}
+    (h : I.IsPrime) :
+    codim I I ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlatRibbon"]
+    m1["GenericCompression"]
+    m2["UniversalSolutionMap"]
+    m3["ThinProduct"]
+    m4["ThinPolynomialHartogs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compressions.FlatRibbon](../../../AllFields/EveryField/Compressions/FlatRibbon.lean) · [ThinOperatorProducts.GenericCompression](GenericCompression.lean) · [RibbonSmoothness.UniversalSolutionMap](../RibbonSmoothness/UniversalSolutionMap.lean) · [ThinOperatorProducts.ThinProduct](ThinProduct.lean) · [Compressions.ThinPolynomialHartogs](../../../AllFields/EveryField/Compressions/ThinPolynomialHartogs.lean)
 
 ## Files here
 
@@ -55,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [ThinOperatorProducts/GenericCompression](GenericCompression.lean) → [Compressions/ThinPolynomialHartogs](../../../AllFields/EveryField/Compressions/ThinPolynomialHartogs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

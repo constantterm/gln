@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [HybridCorrelatio
 
 [Values/Main](Main.lean) → [EigenvalueCorrelation/Main](../../../HybridCorrelationCriterion/EigenvalueCorrelation/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L100) at line 100
+## Statement of `position_pi_eq_zero`
 
-~~~lean
-theorem exists_cover (C : Closure Θ) (s : Finset C.Test) {V : Set C.G} (e : 0 < ε) (n : V ∈ 𝓝 1) :
-~~~
+In this directory, [Values.LieCovers](LieCovers.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusCongruence.lean](FrobeniusCongruence.lean#L69) at line 69
+- $( g )$
 
-~~~lean
-theorem exists_crossing (N : Cover Θ Z) (b : N.field B) (p : 0 < θ) (e : 0 < ε) : ∃ s, ∀ z, N.posn z = (s, 0) → ∀ᶠ x in most Θ.primes,
-~~~
+The conclusion is
+
+$$
+N . \mathsf{posn} \thinspace ( \pi \thinspace g ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem position_pi_eq_zero
+    (g) :
+    N.posn (π g) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseField.Basic"]
+    m1["LieCovers"]
+    m2["Closure.Basic"]
+    m3["Main"]
+    m4["Covers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseField.Basic](../../../BaseField/Basic.lean) · [Values.LieCovers](LieCovers.lean) · [Closure.Basic](../../Closure/Basic.lean) · [Values.Main](Main.lean) · [Places.Covers](../../../SignComparison/Places/Covers.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HybridCorrelationCriterion | 2 | [Values/Main](Main.lean) → [EigenvalueCorrelation/Main](../../../HybridCorrelationCriterion/EigenvalueCorrelation/Main.lean) |
 | SignComparison | 2 | [Values/FrobeniusCongruence](FrobeniusCongruence.lean) → [Places/FrobeniusLimit](../../../SignComparison/Places/FrobeniusLimit.lean) |
 | Assembly | 1 | [Values/Local](Local.lean) → [Assembly/BaseFields](../../Assembly/BaseFields.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

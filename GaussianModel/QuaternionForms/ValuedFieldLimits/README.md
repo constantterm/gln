@@ -16,17 +16,49 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [Quaterni
 
 [ValuedFieldLimits/Theorems](Theorems.lean) → [Cover/SymmetryLifts](../Cover/SymmetryLifts.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Basic/TightFamilies.lean](Basic/TightFamilies.lean#L145) at line 145
+## Statement of `lies_iff`
 
-~~~lean
-protected theorem congr (h : Tight l a) (e : ∀ᶠ i in l, a i = b i) (k : Lies univ b := by exact Nominal.lies _) : Tight l b :=
-~~~
+In this directory, [ValuedFieldLimits.Defs](Defs.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Laws/LawsDetermineValuation.lean](Laws/LawsDetermineValuation.lean#L203) at line 203
+- $[ \mathsf{Countable} \thinspace \kappa ]$
 
-~~~lean
-theorem CSubring.v_map_of_laws (R : CSubring E) (φ : E →ₒ F) (t : ConstSubfield.adjoin (R : Set E) = ⊤) (p : ∀ a ∈ R, pole a ≠ ∞)
-~~~
+The conclusion is
+
+$$
+\mathsf{Lies} \thinspace S \thinspace x \leftrightarrow \forall i , \mathsf{Lies} \thinspace S \thinspace ( x \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lies_iff
+    [Countable κ] :
+    Lies S x ↔ ∀ i, Lies S (x i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Diagonal"]
+    m1["Defs"]
+    m2["ValuedField"]
+    m3["TightFamilies"]
+    m4["Letters"]
+    m5["Lelong"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Ultralimits.Diagonal](../../Foundations/Ultralimits/Diagonal.lean) · [ValuedFieldLimits.Defs](Defs.lean) · [Foundations.ValuedField](../Foundations/ValuedField.lean) · [Basic.TightFamilies](Basic/TightFamilies.lean) · [Weight.Letters](../../AllRanks/Weight/Letters.lean) · [Weight.Lelong](../../AllRanks/Weight/Lelong.lean)
 
 ## Subdirectories
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Spectral | 4 | [Puiseux/Theorems](Puiseux/Theorems.lean) → [Unvalued/Measure](../Spectral/Unvalued/Measure.lean) |
 | FormsAsCovers | 3 | [Rescaling/Main](Rescaling/Main.lean) → [ThickDiagonal/Equations](../../FormsAsCovers/ShtukaSquare/ThickDiagonal/Equations.lean) |
 | Arakelov | 2 | [Completion/Main](Completion/Main.lean) → [InfinitePlaces/ValuedSpecialisation](../../Arakelov/InfinitePlaces/ValuedSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbelianVarieties
 
 [TranslationStabilizer/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `specializesTo_unique₂`
 
-~~~lean
-theorem s1_of (hS0a : S0a) (hS0b : S0b) (hS0c : S0c) (hS0d : S0d) (hDv : Dv) (hS3 : S3)
-~~~
+In this directory, [TranslationStabilizer.RationalNonvanishingPoint](RationalNonvanishingPoint.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonvanishingTranslates.lean](NonvanishingTranslates.lean#L57) at line 57
+- $\lbrace s : \mathsf{Sp} \thinspace \Omega \rbrace$
 
-~~~lean
-theorem exists_prod_translates_ne_zero (hS0b : S0b) (hS0c : S0c) (hp : p.Prime) (hU : IsUniversalDomain p K k Ω) (T : ThetaVarietyData K Ω)
-~~~
+- $\lbrace a \thinspace b \thinspace b^{\prime} : \Omega \rbrace$
+
+$$
+( \mathsf{h1} : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b )
+$$
+
+$$
+( \mathsf{h2} : s . \mathsf{SpecializesTo}_{2} \thinspace a \thinspace b^{\prime} )
+$$
+
+The conclusion is
+
+$$
+b = b^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem specializesTo_unique₂
+    {s : Sp Ω}
+    {a b b' : Ω}
+    (h1 : s.SpecializesTo₂ a b)
+    (h2 : s.SpecializesTo₂ a b') :
+    b = b'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldEnlargement"]
+    m1["Rational<br/>NonvanishingPoint"]
+    m2["PlaceDivisors"]
+    m3["ConstantFieldPoint"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TranslationStabilizer.FieldEnlargement](FieldEnlargement.lean) · [TranslationStabilizer.RationalNonvanishingPoint](RationalNonvanishingPoint.lean) · [CurveWithForm.PlaceDivisors](../../Curves/CurveWithForm/PlaceDivisors.lean) · [TranslationStabilizer.ConstantFieldPoint](ConstantFieldPoint.lean)
 
 ## Files here
 
@@ -65,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 1 | [TranslationStabilizer/Main](Main.lean) → [ThetaFunctions/Products](../../Assembly/ThetaFunctions/Products.lean) |
 | LevelImages | 1 | [TranslationStabilizer/Main](Main.lean) → [LevelImages/Main](../LevelImages/Main.lean) |
 | ThetaZeroFiniteness | 1 | [TranslationStabilizer/NonvanishingTranslates](NonvanishingTranslates.lean) → [ThetaZeroFiniteness/FieldOfDefinition](../ThetaZeroFiniteness/FieldOfDefinition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

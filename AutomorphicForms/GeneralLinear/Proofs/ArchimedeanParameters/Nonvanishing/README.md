@@ -16,17 +16,54 @@ One exit from this directory is [BigCell](BigCell.lean), imported by [GeneralLin
 
 [Nonvanishing/BigCell](BigCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BigCell.lean](BigCell.lean#L10) at line 10
+## Statement of `exε`
 
-~~~lean
-theorem main : St_cell → ArchimedeanWhittaker.St_lam → ArchimedeanWhittakerIntegrals.UnipotentCoordinatesHaarInvariant → WhittakerAtOneNonvanishing := by
-~~~
+In this directory, [Nonvanishing.SmoothVector](SmoothVector.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L6) at line 6
+- $\lbrace \alpha : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem main : WhittakerAtOneNonvanishing → ArchimedeanParameters.St_nz := fun h 𝕜 _ _ _ μ hμ n c L hc _ => h 𝕜 μ hμ n c L hc
-~~~
+- $( S : \mathsf{Finset} \thinspace \alpha )$
+
+- $( f : \alpha \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall u \in S , 0 \lt f \thinspace u )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \forall u \in S , \varepsilon \le f \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exε
+    {α : Type}
+    (S : Finset α)
+    (f : α → ℝ)
+    (hf : ∀ u ∈ S, 0 < f u) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ u ∈ S, ε ≤ f u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnitaryWeakLifts"]
+    m1["SmoothVector"]
+    m2["Uniqueness"]
+    m3["UnitaryShift"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ArchimedeanParameters.UnitaryWeakLifts](../../../ArchimedeanParameters/UnitaryWeakLifts.lean) · [Nonvanishing.SmoothVector](SmoothVector.lean) · [LocalParameter.Uniqueness](../LocalParameter/Uniqueness.lean) · [TemperedLift.UnitaryShift](../TemperedLift/UnitaryShift.lean)
 
 ## Files here
 
@@ -56,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 2 | [Nonvanishing/BigCell](BigCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | TemperedLift | 1 | [Nonvanishing/SmoothVector](SmoothVector.lean) → [TemperedLift/UnitaryShift](../TemperedLift/UnitaryShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

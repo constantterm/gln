@@ -16,17 +16,49 @@ One exit from this directory is [LocalModel/WeightRepresentationProperties](Loca
 
 [LocalModel/WeightRepresentationProperties](LocalModel/WeightRepresentationProperties.lean) → [Automorphy/Supports](../../AllFields/EveryField/Automorphy/Supports.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalModel/WeightRepresentationProperties.lean](LocalModel/WeightRepresentationProperties.lean#L74) at line 74
+## Statement of `root_cases`
 
-~~~lean
-theorem span_loc [Algebra (PadicAlgCl p) R] [TopologicalSpace R] (χ : Kˣ →ₜ* Rˣ) {U : Set (GL (Fin N) K)} (hU : IsOpen U)
-~~~
+In this directory, [LinearMethod.LimitFieldLemmas](LimitFieldLemmas.lean#L79) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitFieldLemmas.lean](LimitFieldLemmas.lean#L296) at line 296
+- $( g : \mathsf{GQ} )$
 
-~~~lean
-@[simp] theorem edge_D : (B.edge π).D = unitsIn π (pPlaces p) := rfl
-~~~
+The conclusion is
+
+$$
+g \thinspace B . \mathsf{root} = B . \mathsf{root} \lor g \thinspace B . \mathsf{root} = - B . \mathsf{root}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem root_cases
+    (g : GQ) :
+    g B.root = B.root ∨ g B.root = -B.root
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LimitField"]
+    m1["LimitFieldLemmas"]
+    m2["LocalLemmas"]
+    m3["Twists"]
+    m4["ReciprocityComparison"]
+    m5["HeckeCharacters"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LinearMethod.LimitField](LimitField.lean) · [LinearMethod.LimitFieldLemmas](LimitFieldLemmas.lean) · [LinearMethod.LocalLemmas](LocalLemmas.lean) · [LinearMethod.Twists](Twists.lean) · [GlobalRankOne.ReciprocityComparison](Characters/GlobalRankOne/ReciprocityComparison.lean) · [LimitFields.HeckeCharacters](Families/LimitFields/HeckeCharacters.lean)
 
 ## Subdirectories
 
@@ -106,5 +138,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFieldsProofs | 177 | [LimitFields/HeckeCharacters](Families/LimitFields/HeckeCharacters.lean) → [ArithmeticHypotheses/TotallyComplex](../../AllFieldsProofs/EveryField/Automorphy/ArithmeticHypotheses/TotallyComplex.lean) |
 | AutomorphicForms | 17 | [ZetaOperator/ArtinMap](ZetaOperator/ArtinMap.lean) → [PlacesAboveP/DoubleCosets](../AutomorphicForms/PlacesAboveP/DoubleCosets.lean) |
 | GaloisFields | 11 | [LinearMethod/LinearConditions](LinearConditions.lean) → [GlobalData/LinearData](../../GaloisFields/Statements/GlobalData/LinearData.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [IntegralTransforms/GammaVerticalStrips](Integra
 
 [IntegralTransforms/GammaVerticalStrips](IntegralTransforms/GammaVerticalStrips.lean) → [CuspFormVectors/FiniteVectors](../AutomorphicForms/CuspFormVectors/FiniteVectors.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IntegralTransforms/GammaVerticalStrips.lean](IntegralTransforms/GammaVerticalStrips.lean#L1465) at line 1465
+## Statement of `expPoly_killed`
 
-~~~lean
-theorem functionalEquationData_shift_product {ρ : Cusp K (Fin N)} {χ : Cusp K (Fin 1)} (D : Dat ρ χ) (hN : 2 < N) {P₁ Pd₁ : Pl K → ℂ[X]}
-~~~
+In this subtree, [ExponentialPolynomials.ShiftEquations](ExponentialPolynomials/ShiftEquations.lean#L242) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SpectralTheory/CommutingNormalOperators.lean](SpectralTheory/CommutingNormalOperators.lean#L1373) at line 1373
+- $( t : \mathbb{R} )$
 
-~~~lean
-theorem bump_ne (hF : IsJointFunctionalCalculus N Ψ) {x : Fin m → ℂ} (hx : x ∈ JointApproxPointSpectrum₂ N) {r : ℝ} (hr : 0 < r) :
-~~~
+- $\lbrace g : \mathbb{R} \to \mathbb{C} \rbrace$
+
+- $( \mathsf{hg} : g \in \mathsf{expPoly} )$
+
+The conclusion is
+
+$$
+\exists R : \mathbb{C} [ X ] , R \ne 0 \land \mathsf{aeval} \thinspace ( \mathsf{tr} \thinspace t ) \thinspace R \thinspace g = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma expPoly_killed
+    (t : ℝ)
+    {g : ℝ → ℂ}
+    (hg : g ∈ expPoly) :
+    ∃ R : ℂ[X], R ≠ 0 ∧ aeval (tr t) R g = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["ShiftEquations"]
+    m2["HeckeHeights.Main"]
+    m3["ConstantTerms.Main"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ExponentialPolynomials.Statement](ExponentialPolynomials/Statement.lean) · [ExponentialPolynomials.ShiftEquations](ExponentialPolynomials/ShiftEquations.lean) · [HeckeHeights.Main](../Lattices/HeckeHeights/Main.lean) · [ConstantTerms.Main](../AutomorphicForms/ConstantTerms/Main.lean)
 
 ## Subdirectories
 
@@ -64,5 +98,3 @@ theorem bump_ne (hF : IsJointFunctionalCalculus N Ψ) {x : Fin m → ℂ} (hx : 
 | Reciprocity | 10 | [IntegralTransforms/GammaVerticalStrips](IntegralTransforms/GammaVerticalStrips.lean) → [AutomorphicToGalois/TateTwist](../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/TateTwist.lean) |
 | ArtinConjecture | 9 | [IntegralTransforms/LandauLemma](IntegralTransforms/LandauLemma.lean) → [Periods/KirillovConvergence](../../../ArtinConjecture/SolubleLayers/AutomorphicForms/RankinSelberg/Periods/KirillovConvergence.lean) |
 | TraceFormula | 9 | [SpectralTheory/CommutingNormalOperators](SpectralTheory/CommutingNormalOperators.lean) → [TwistedSpectralSide/SpectralLocalisation](../TraceFormula/TwistedSpectralSide/SpectralLocalisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

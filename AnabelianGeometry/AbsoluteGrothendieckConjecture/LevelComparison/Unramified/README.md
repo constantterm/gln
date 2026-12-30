@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Unramified/Main](Main.lean) → [LevelComparison/Main](../Main.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `Rk_unique₂`
 
-~~~lean
-theorem unramifiedOfTrivialVertexKernels_of_riemannHurwitz (hL : LevelTrees p) (hO : OneCaseStatement p) (hK : LevelKernelGroupsProperty p) (hD : InvertedEdgeVanishes p) (hI : Id_Cut p)
-~~~
+In this directory, [Unramified.RanksUnderConjugation](RanksUnderConjugation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannHurwitz.lean](RiemannHurwitz.lean#L9) at line 9
+- $\lbrace O \thinspace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem riemannHurwitzFormula_of_levelTrees (hL : LevelTrees p) (hO : OneCaseStatement p) (hT : TwistedConjugationAction p) (hF : Fld_Cut p) (hE : Eq_Cut p) : RiemannHurwitzFormula p := by
-~~~
+- $\lbrace a \thinspace b : \mathbb{N} \rbrace$
+
+- $( h : \mathbf{N1} \thinspace p \thinspace O \thinspace V \thinspace a )$
+
+- $( h^{\prime} : \mathbf{N1} \thinspace p \thinspace O \thinspace V \thinspace b )$
+
+Here $\mathbf{N1}$ denotes `HasCharacterRank`.
+
+The conclusion is
+
+$$
+a = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rk_unique₂
+    {O V : Subgroup F}
+    {a b : ℕ}
+    (h : HasCharacterRank p O V a)
+    (h' : HasCharacterRank p O V b) :
+    a = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProPResidual"]
+    m1["RanksUnderConjugation"]
+    m2["Main"]
+    m3["RiemannHurwitz"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Subgroups.ProPResidual](../Subgroups/ProPResidual.lean) · [Unramified.RanksUnderConjugation](RanksUnderConjugation.lean) · [Unramified.Main](Main.lean) · [Unramified.RiemannHurwitz](RiemannHurwitz.lean)
 
 ## Files here
 
@@ -56,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedSurfaceLevels | 2 | [Unramified/RiemannHurwitz](RiemannHurwitz.lean) → [Unramified/RiemannHurwitz](../../ClosedSurfaceLevels/Unramified/RiemannHurwitz.lean) |
 | Main.lean | 2 | [Unramified/Main](Main.lean) → [LevelComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

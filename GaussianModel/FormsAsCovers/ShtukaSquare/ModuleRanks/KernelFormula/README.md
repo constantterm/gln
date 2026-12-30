@@ -16,17 +16,47 @@ One exit from this directory is [LargeSubrings](LargeSubrings.lean), imported by
 
 [KernelFormula/LargeSubrings](LargeSubrings.lean) → [ModuleRanks/GenericFibreSheaves](../GenericFibreSheaves.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LargeSubrings.lean](LargeSubrings.lean#L16) at line 16
+## Statement of `exists_bound`
 
-~~~lean
-theorem eventually_large {P : Graded 𝔻 R → Prop} : (∀ᶠ 𝓡 in 𝓐.large, P 𝓡) ↔ ∃ F ⊆ 𝓐.all, F.Countable ∧ ∀ 𝓡, F ⊆ 𝓡.all → P 𝓡 := by
-~~~
+In this directory, [KernelFormula.Homogeneity](Homogeneity.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $( x : \mathbb{R} )$
 
-~~~lean
-structure Formula where
-~~~
+The conclusion is
+
+$$
+\exists k : \mathbb{Q} , x \le k \land 1 \le k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_bound
+    (x : ℝ) :
+    ∃ k : ℚ, x ≤ k ∧ 1 ≤ k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Hypotheses"]
+    m1["Homogeneity"]
+    m2["DirectImageRing"]
+    m3["HomogeneousBounds"]
+    m4["Lengths"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[KernelFormula.Hypotheses](Hypotheses.lean) · [KernelFormula.Homogeneity](Homogeneity.lean) · [KernelFormula.DirectImageRing](DirectImageRing.lean) · [KernelFormula.HomogeneousBounds](HomogeneousBounds.lean) · [KernelFormula.Lengths](Lengths.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorem | 2 | [KernelFormula/Main](Main.lean) → [FormalSheaves/ThetaPowerPartition](../../../MainTheorem/Robustness/FormalSheaves/ThetaPowerPartition.lean) |
 | GenericFibreSheaves.lean | 1 | [KernelFormula/LargeSubrings](LargeSubrings.lean) → [ModuleRanks/GenericFibreSheaves](../GenericFibreSheaves.lean) |
 | Scale.lean | 1 | [KernelFormula/Hypotheses](Hypotheses.lean) → [ModuleRanks/Scale](../Scale.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

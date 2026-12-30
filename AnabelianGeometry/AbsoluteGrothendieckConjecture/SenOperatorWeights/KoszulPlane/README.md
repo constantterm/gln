@@ -16,17 +16,50 @@ One exit from this directory is [FibreLinearAlgebra](FibreLinearAlgebra.lean), i
 
 [KoszulPlane/FibreLinearAlgebra](FibreLinearAlgebra.lean) → [LineEigenbases/CyclesToEigenbasis](../../ClosedGroupsModuloCusps/LineEigenbases/CyclesToEigenbasis.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreLinearAlgebra.lean](FibreLinearAlgebra.lean#L87) at line 87
+## Statement of `koszul_syzygy_two_variables`
 
-~~~lean
-theorem k2_inv {κ : Type} [Fintype κ] [DecidableEq κ] (G : κ → Fin R → PS m CC) (hc : Fintype.card κ = R)
-~~~
+In this directory, [KoszulPlane.RegularPairs](RegularPairs.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( a \thinspace b : \mathsf{PS} \thinspace 1 \thinspace \mathsf{CC} )$
 
-~~~lean
-theorem exists_eigenbasis_weight_plane : KoszulWeightMultiplicityOfSemisimpleJets p := by
-~~~
+- $( h : a \cdot X \thinspace 0 + b \cdot X \thinspace 1 = 0 )$
+
+The conclusion is
+
+$$
+\exists t , a = t \cdot X \thinspace 1 \land b = - ( t \cdot X \thinspace 0 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszul_syzygy_two_variables
+    (a b : PS 1 CC)
+    (h : a * X 0 + b * X 1 = 0) :
+    ∃ t, a = t * X 1 ∧ b = -(t * X 0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedKernel"]
+    m1["RegularPairs"]
+    m2["KoszulSteps"]
+    m3["RowsAndColumns"]
+    m4["CoverThroughIdentity"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[KoszulPlane.GradedKernel](GradedKernel.lean) · [KoszulPlane.RegularPairs](RegularPairs.lean) · [KoszulPlane.KoszulSteps](KoszulSteps.lean) · [KoszulPlane.RowsAndColumns](RowsAndColumns.lean) · [KoszulPlane.CoverThroughIdentity](CoverThroughIdentity.lean)
 
 ## Files here
 
@@ -67,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | KoszulLine | 2 | [KoszulPlane/CoverThroughIdentity](CoverThroughIdentity.lean) → [KoszulLine/Main](../KoszulLine/Main.lean) |
 | ClosedGroupsModuloCusps | 1 | [KoszulPlane/FibreLinearAlgebra](FibreLinearAlgebra.lean) → [LineEigenbases/CyclesToEigenbasis](../../ClosedGroupsModuloCusps/LineEigenbases/CyclesToEigenbasis.lean) |
 | Main.lean | 1 | [KoszulPlane/Main](Main.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

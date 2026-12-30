@@ -16,17 +16,52 @@ One exit from this directory is [TheoremFromChain](TheoremFromChain.lean), impor
 
 [GraphOfGroupsAssembly/TheoremFromChain](TheoremFromChain.lean) → [Assembly/OpenSubgroupLevels](../../ClosedProfiniteNodal/Assembly/OpenSubgroupLevels.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TheoremFromChain.lean](TheoremFromChain.lean#L76) at line 76
+## Statement of `mem_procyclic_subtype_iff`
 
-~~~lean
-theorem nodalTheoremProfinite_of_chain (hCh : ChainStatement p) (hTy : TypeTheorem p) (hCur : ProfiniteSurfaceGroupLocal.Cur_Cut) (hF : ProfiniteSurfaceGroupLocal.Fr_Cut) (hLim : Lim_Cut p)
-~~~
+In a related module on the import path, [TreeMatching.ProcyclicSubgroups](../TreeMatching/ProcyclicSubgroups.lean#L51) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GraphOfGroupsLevels.lean](GraphOfGroupsLevels.lean#L67) at line 67
+- $\lbrace V : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem nodalTheoremWithLevels_of_graphOfGroups {p : ℕ} [Fact p.Prime] (hI : In p) (malnormal_quotientKernel : ProfiniteSurfaceGroupLocal.Mal_Cut p) (hCo : ProfiniteSurfaceGroupLocal.TowerChainUnion p) …
-~~~
+- $( a \thinspace b : V )$
+
+The conclusion is
+
+$$
+a \in \mathsf{Cyc} \thinspace b \leftrightarrow ( a : F ) \in \mathsf{Cyc} \thinspace ( b : F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_procyclic_subtype_iff
+    {V : Subgroup F}
+    (a b : V) :
+    a ∈ Cyc b ↔ (a : F) ∈ Cyc (b : F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProcyclicSubgroups"]
+    m1["GeneratorSystems"]
+    m2["Statement"]
+    m3["FiniteQuotientsDensity"]
+    m4["Existence"]
+    m5["Theorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[TreeMatching.ProcyclicSubgroups](../TreeMatching/ProcyclicSubgroups.lean) · [GraphOfGroupsAssembly.GeneratorSystems](GeneratorSystems.lean) · [CurveGroupPresentation.Statement](../../CurveGroupPresentation/Statement.lean) · [VertexGroupPresentation.FiniteQuotientsDensity](../VertexGroupPresentation/FiniteQuotientsDensity.lean) · [FundamentalGroup.Existence](../../PuncturedLine/FundamentalGroup/Existence.lean) · [NodalTheorem.Theorems](../Theorems.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedProfiniteNodal | 3 | [GraphOfGroupsAssembly/GraphOfGroupsLevels](GraphOfGroupsLevels.lean) → [Assembly/GraphOfGroupsLevels](../../ClosedProfiniteNodal/Assembly/GraphOfGroupsLevels.lean) |
 | Theorems.lean | 2 | [GraphOfGroupsAssembly/GeneratorSystems](GeneratorSystems.lean) → [NodalTheorem/Theorems](../Theorems.lean) |
 | Main.lean | 1 | [GraphOfGroupsAssembly/GraphOfGroupsLevels](GraphOfGroupsLevels.lean) → [NodalTheorem/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

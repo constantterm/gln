@@ -16,17 +16,58 @@ One exit from this directory is [GroupDeterminant](GroupDeterminant.lean), impor
 
 [GaloisForms/GroupDeterminant](GroupDeterminant.lean) → [Determinant/Basic](../../../AllFields/EveryField/MainConjecture/Determinant/Basic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GroupDeterminant.lean](GroupDeterminant.lean#L119) at line 119
+## Statement of `num_ne_iff`
 
-~~~lean
-theorem core (hz : z ∈ Z) (circ : ∀ β a b, reg β 1 (a⁻¹ * b) = reg β a b) {χ : σ → σ →* O} (hχ : Function.Injective χ) (φ : O →+* R)
-~~~
+In this directory, [GaloisForms.LinesChart](LinesChart.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinesDual.lean](LinesDual.lean#L165) at line 165
+- $( P : \mathsf{Point} \thinspace A \thinspace \rho \thinspace S \thinspace Z \thinspace z \thinspace c \thinspace Q )$
 
-~~~lean
-theorem exists_dual (P : Point A ρ S Z z c Q) (J X : Finset σ)
-~~~
+- $\lbrace \Delta \rbrace$
+
+- $( h : \mathsf{IsGal} \thinspace A \thinspace \rho \thinspace ( S \cup \mathsf{primes} \thinspace K \thinspace Q ) \thinspace Z \thinspace z \thinspace \Delta )$
+
+- $( J )$
+
+The conclusion is
+
+$$
+\mathsf{num} \thinspace \Delta \thinspace c \thinspace Q \thinspace J \ne 0 \leftrightarrow \mathsf{Triv} \thinspace A \thinspace \rho \thinspace S \thinspace Z \thinspace c \thinspace Q \thinspace J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem num_ne_iff
+    (P : Point A ρ S Z z c Q)
+    {Δ}
+    (h : IsGal A ρ (S ∪ primes K Q) Z z Δ)
+    (J) :
+    num Δ c Q J ≠ 0 ↔ Triv A ρ S Z c Q J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinesDual"]
+    m1["LinesChart"]
+    m2["Plucker"]
+    m3["GaloisForms"]
+    m4["Lines"]
+    m5["LocalRelations"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisForms.LinesDual](LinesDual.lean) · [GaloisForms.LinesChart](LinesChart.lean) · [GaloisForms.Plucker](Plucker.lean) · [CharacterMainConjecture.GaloisForms](../GaloisForms.lean) · [GaloisForms.Lines](Lines.lean) · [HolomorphicIdentity.LocalRelations](../HolomorphicIdentity/LocalRelations.lean)
 
 ## Files here
 
@@ -68,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllFields | 4 | [GaloisForms/GroupDeterminant](GroupDeterminant.lean) → [Determinant/Basic](../../../AllFields/EveryField/MainConjecture/Determinant/Basic.lean) |
 | HolomorphicIdentity | 4 | [GaloisForms/PoleDeterminantForm](PoleDeterminantForm.lean) → [HolomorphicIdentity/CyclotomicPoints](../HolomorphicIdentity/CyclotomicPoints.lean) |
 | BoundaryPoints | 1 | [GaloisForms/Plucker](Plucker.lean) → [Charts/Chart](../../BoundaryPoints/Charts/Chart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Comparison/Singl
 
 [Rank/Main](Main.lean) → [SingleCell/Defs](../../../PiecesTheorem/Comparison/SingleCell/Defs.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L76) at line 76
+## Statement of `IsRay.le_iff`
 
-~~~lean
-theorem isMeasure {ray : IsRay 𝒰 m p} (k : bed.IsDensity q τ ray a ν) (pos : 0 < a) (ε) : Prime.Strong.IsMeasure 𝔹 (c.IsGood J 𝔹.h) (measureCount d q) ε (c.measure J bed ν · · · / a) := by
-~~~
+In this directory, [Rank.GenericLengths](GenericLengths.lean#L56) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DensityMeasure.lean](DensityMeasure.lean#L146) at line 146
+- $\lbrace i \rbrace$
 
-~~~lean
-theorem exists_measure (one : 1 ≤ q) {𝒯 U} (norm : Strong.HasNorm 𝕏 𝒯 U ∅ b a) (a0 : 0 < a) (nb : IsConvex b.1) (r0 : 0 < r) {n : ι → ℝ} (top : Tendsto n 𝒰 atTop)
-~~~
+The conclusion is
+
+$$
+\mathsf{ray} . \mathsf{weight} \thinspace i \cdot r \le s \leftrightarrow r \le s \cdot ( p \thinspace i \cdot m \thinspace i )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsRay.le_iff
+    {i} :
+    ray.weight i * r ≤ s ↔ r ≤ s * (p i * m i)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DensityBrackets"]
+    m1["GenericLengths"]
+    m2["JetAction"]
+    m3["BoxRanks"]
+    m4["LengthComparison"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Rank.DensityBrackets](DensityBrackets.lean) · [Rank.GenericLengths](GenericLengths.lean) · [Subquotient.JetAction](../Subquotient/JetAction.lean) · [Refinement.BoxRanks](../BoxRanks.lean) · [Rank.LengthComparison](LengthComparison.lean)
 
 ## Files here
 
@@ -65,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PiecesTheorem | 6 | [Rank/Main](Main.lean) → [SingleCell/Defs](../../../PiecesTheorem/Comparison/SingleCell/Defs.lean) |
 | Interior | 1 | [Rank/DensityMeasure](DensityMeasure.lean) → [Interior/SubmoduleLimit](../Interior/SubmoduleLimit.lean) |
 | SubquotientRounding.lean | 1 | [Rank/DensityMeasure](DensityMeasure.lean) → [Refinement/SubquotientRounding](../SubquotientRounding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

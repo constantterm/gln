@@ -16,17 +16,47 @@ One exit from this directory is [CartierFixedForms](CartierFixedForms.lean), imp
 
 [PRank/CartierFixedForms](CartierFixedForms.lean) → [LinearEquivalence/HalfCanonicalDivisor](../LinearEquivalence/HalfCanonicalDivisor.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CartierFixedForms.lean](CartierFixedForms.lean#L24) at line 24
+## Statement of `rhZ_zero`
 
-~~~lean
-theorem rhZ_zero (l : ℕ) : rhZ l 0 = 0 := by
-~~~
+In this directory, [PRank.CartierFixedForms](CartierFixedForms.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteFieldModel.lean](FiniteFieldModel.lean#L29) at line 29
+- $( l : \mathbb{N} )$
 
-~~~lean
-theorem BTr3Ax_tors (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
-~~~
+The conclusion is
+
+$$
+\mathsf{rhZ} \thinspace l \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rhZ_zero
+    (l : ℕ) :
+    rhZ l 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FormsCartierOperator"]
+    m1["CartierFixedForms"]
+    m2["RegularForms"]
+    m3["HalfCanonicalDivisor"]
+    m4["LocalCoefficients"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrdinaryCover.FormsCartierOperator](../../Ordinarity/OrdinaryCover/FormsCartierOperator.lean) · [PRank.CartierFixedForms](CartierFixedForms.lean) · [PRank.RegularForms](RegularForms.lean) · [LinearEquivalence.HalfCanonicalDivisor](../LinearEquivalence/HalfCanonicalDivisor.lean) · [CartierInjectivity.LocalCoefficients](../CartierInjectivity/LocalCoefficients.lean)
 
 ## Files here
 
@@ -77,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CartierOperator | 3 | [PRank/CartierFixedForms](CartierFixedForms.lean) → [CartierOperator/OrderBoundOfRegular](../CartierOperator/OrderBoundOfRegular.lean) |
 | CartierInjectivity | 2 | [PRank/CartierFixedForms](CartierFixedForms.lean) → [CartierInjectivity/LocalCoefficients](../CartierInjectivity/LocalCoefficients.lean) |
 | FunctionFieldTower | 2 | [PRank/CartierFixedForms](CartierFixedForms.lean) → [FunctionFieldTower/PlaceStatements](../FunctionFieldTower/PlaceStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

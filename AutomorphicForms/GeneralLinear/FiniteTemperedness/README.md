@@ -16,11 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [FiniteTemperedness/Statement](Statement.lean) → [FiniteTemperedness/Semisimplicity](../Proofs/FiniteTemperedness/Semisimplicity.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L10) at line 10
+## Statement of `exists_polynomial_le_const_mul_exponential`
 
-~~~lean
-def St_alg : Prop := ∀ r I : ℕ, ∃ d : ℕ, ∀ (E : Type) [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E] (U : Fin r → Module.End ℂ E) (κ : Fin I → Module.End ℂ E), (∀ a b, Commute (U a) (U b)) →
-~~~
+In a related module on the import path, [AdaptedVector.PolynomialExponentialBound](../Proofs/FiniteTemperedness/AdaptedVector/PolynomialExponentialBound.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( N : \mathbb{N} )$
+
+- $\lbrace r : \mathbb{R} \rbrace$
+
+- $( \mathsf{hr} : 1 \lt r )$
+
+The conclusion is
+
+$$
+\exists C : \mathbb{R} , 0 \le C \land \forall j : \mathbb{N} , ( ( j : \mathbb{R} ) + 1 )^{N} \le C \cdot r^{j}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_polynomial_le_const_mul_exponential
+    (N : ℕ)
+    {r : ℝ}
+    (hr : 1 < r) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ, ((j : ℝ) + 1) ^ N ≤ C * r ^ j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteTemperedness.<br/>Statement"]
+    m1["Polynomial<br/>ExponentialBound"]
+    m2["Defs"]
+    m3["Semisimplicity"]
+    m4["IntertwiningMaps"]
+    m5["TemperedEverywhere.<br/>Statement"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[FiniteTemperedness.Statement](Statement.lean) · [AdaptedVector.PolynomialExponentialBound](../Proofs/FiniteTemperedness/AdaptedVector/PolynomialExponentialBound.lean) · [TemperedEverywhere.Defs](../TemperedEverywhere/Defs.lean) · [FiniteTemperedness.Semisimplicity](../Proofs/FiniteTemperedness/Semisimplicity.lean) · [FiniteTemperedness.IntertwiningMaps](../Proofs/FiniteTemperedness/IntertwiningMaps.lean) · [TemperedEverywhere.Statement](../TemperedEverywhere/Statement.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 9 | [FiniteTemperedness/Statement](Statement.lean) → [FiniteTemperedness/Semisimplicity](../Proofs/FiniteTemperedness/Semisimplicity.lean) |
 | TemperedEverywhere | 1 | [FiniteTemperedness/Statement](Statement.lean) → [TemperedEverywhere/Statement](../TemperedEverywhere/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

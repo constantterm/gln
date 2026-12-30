@@ -16,17 +16,47 @@ One exit from this directory is [UniversalCover](UniversalCover.lean), imported 
 
 [HondaFormalModule/UniversalCover](UniversalCover.lean) → [ClassicalTheorems/LubinTate](../../ClassicalTheorems/LubinTate.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniversalCover.lean](UniversalCover.lean#L143) at line 143
+## Statement of `exists_cover`
 
-~~~lean
-theorem exists_cover (h7 : 7 ≤ p) : ∃ L : Cover B f κ, L.τ₀ = D.τ₀ := by
-~~~
+In this directory, [HondaFormalModule.UniversalCover](UniversalCover.lean#L143) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Logarithm.lean](Logarithm.lean#L131) at line 131
+- $( \mathsf{h7} : 7 \le p )$
 
-~~~lean
-theorem Mixed.nonempty_tower [IsAlgClosed K] (h : Mixed p f K) (E : IntegralType p f R K) : Nonempty (Tower E) := by
-~~~
+The conclusion is
+
+$$
+\exists L : \mathsf{Cover} \thinspace B \thinspace f \thinspace \kappa , L . \tau_{0} = D . \tau_{0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cover
+    (h7 : 7 ≤ p) :
+    ∃ L : Cover B f κ, L.τ₀ = D.τ₀
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tilt"]
+    m1["UniversalCover"]
+    m2["Weil"]
+    m3["MemLp"]
+    m4["LubinTate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[HondaFormalModule.Tilt](Tilt.lean) · [HondaFormalModule.UniversalCover](UniversalCover.lean) · [HondaFormalModule.Weil](Weil.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ClassicalTheorems.LubinTate](../../ClassicalTheorems/LubinTate.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearMethod | 3 | [HondaFormalModule/Logarithm](Logarithm.lean) → [EllipticFunctions/PowerSeriesConvergence](../../LinearMethod/ZetaOperator/EllipticFunctions/PowerSeriesConvergence.lean) |
 | CharacterMainConjecture | 1 | [HondaFormalModule/Logarithm](Logarithm.lean) → [Tower/Tilt](../../CharacterMainConjecture/ExplicitReciprocity/Tower/Tilt.lean) |
 | ClassicalTheorems | 1 | [HondaFormalModule/UniversalCover](UniversalCover.lean) → [ClassicalTheorems/LubinTate](../../ClassicalTheorems/LubinTate.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [TorsionFree](TorsionFree.lean), imported by [Si
 
 [CechCohomology/TorsionFree](TorsionFree.lean) → [Assembly/RingsAndSystems](../Assembly/RingsAndSystems.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TorsionFree.lean](TorsionFree.lean#L79) at line 79
+## Statement of `mem_L`
 
-~~~lean
-theorem tfRow_of (hF : FieldRow) (hD : DerRow) (hQ : SiegelFamiliesDef3) : TfRow := by
-~~~
+In this directory, [CechCohomology.FunctionRings](FunctionRings.lean#L38) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NumberField.lean](NumberField.lean#L95) at line 95
+- $\lbrace x : A \rbrace$
 
-~~~lean
-theorem hqRow_of (hK : Stk) (hB : BrgRow) (hD : DerRow) (hR : RelRow) (hL : FlRow) (h1 : SiegelFamiliesDef1) (h2 : SiegelFamiliesDef2) : SiegelFamiliesDef3 := by
-~~~
+The conclusion is
+
+$$
+x \in X . L \leftrightarrow x . 1 \in \mathsf{LL} \thinspace \Phi \thinspace S \thinspace O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_L
+    {x : A} :
+    x ∈ X.L ↔ x.1 ∈ LL Φ S O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfRing"]
+    m1["FunctionRings"]
+    m2["ChowMembership"]
+    m3["HeatEquation"]
+    m4["NumberField"]
+    m5["TorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CechCohomology.ChangeOfRing](ChangeOfRing.lean) · [CechCohomology.FunctionRings](FunctionRings.lean) · [Conclusion.ChowMembership](../Conclusion/ChowMembership.lean) · [Derivations.HeatEquation](../Derivations/HeatEquation.lean) · [CechCohomology.NumberField](NumberField.lean) · [CechCohomology.TorsionFree](TorsionFree.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeBounds | 2 | [CechCohomology/TorsionFree](TorsionFree.lean) → [DegreeBounds/FilteredModel](../DegreeBounds/FilteredModel.lean) |
 | Smoothness | 1 | [CechCohomology/TorsionFree](TorsionFree.lean) → [Smoothness/SmoothCharts](../Smoothness/SmoothCharts.lean) |
 | ThetaEmbedding | 1 | [CechCohomology/FunctionRings](FunctionRings.lean) → [ThetaEmbedding/Flatness](../ThetaEmbedding/Flatness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

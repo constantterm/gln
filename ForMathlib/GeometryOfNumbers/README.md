@@ -16,17 +16,52 @@ One exit from this directory is [Transference](Transference.lean), imported by [
 
 [GeometryOfNumbers/Transference](Transference.lean) → [Adelic/Duality](../NumberField/Adelic/Duality.lean) → … 10 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Transference.lean](Transference.lean#L142) at line 142
+## Statement of `_root_.GrowthScale.dim_le_dim_or_lt`
 
-~~~lean
-theorem AddMonoidHom.exists_norm_sub_add_intCast_le {G ι : Type} [AddCommGroup G]
-~~~
+In a related module on the import path, [Elimination.DegreeHeightBounds](../Elimination/DegreeHeightBounds.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Minkowski.lean](Minkowski.lean#L90) at line 90
+- $( \sigma : \mathsf{GrowthScale} )$
 
-~~~lean
-theorem PosSemidef.exists_zsmul_mem_span (hA : A.PosSemidef)
-~~~
+- $( s \thinspace t : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\sigma . \mathsf{dim} \thinspace s \le \sigma . \mathsf{dim} \thinspace t \lor t \lt s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.GrowthScale.dim_le_dim_or_lt
+    (σ : GrowthScale)
+    (s t : ℕ) :
+    σ.dim s ≤ σ.dim t ∨ t < s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeHeightBounds"]
+    m1["SmallKernel"]
+    m2["Avoidance"]
+    m3["Derivation"]
+    m4["WeaklyReduced"]
+    m5["Ackermann"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[Elimination.DegreeHeightBounds](../Elimination/DegreeHeightBounds.lean) · [GeometryOfNumbers.SmallKernel](SmallKernel.lean) · [Subspace.Avoidance](../LinearAlgebra/Subspace/Avoidance.lean) · [Transcendence.Derivation](../Field/Transcendence/Derivation.lean) · [PositiveForm.WeaklyReduced](../LinearAlgebra/PositiveForm/WeaklyReduced.lean) · [Growth.Ackermann](../Growth/Ackermann.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LinearAlgebra | 1 | [GeometryOfNumbers/SmallKernel](SmallKernel.lean) → [PositiveForm/WeaklyReduced](../LinearAlgebra/PositiveForm/WeaklyReduced.lean) |
 | NumberField | 1 | [GeometryOfNumbers/Transference](Transference.lean) → [Adelic/Duality](../NumberField/Adelic/Duality.lean) |
 | Reciprocity | 1 | [GeometryOfNumbers/Minkowski](Minkowski.lean) → [FourPoints/MinkowskiSecond](../../Reciprocity/FontaineMazur/Heights/FourPoints/MinkowskiSecond.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [OneLevelTrees](OneLevelTrees.lean), imported by
 
 [Chains/OneLevelTrees](OneLevelTrees.lean) → [DistinguishedOperator/Main](../DistinguishedOperator/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OneLevelTrees.lean](OneLevelTrees.lean#L16) at line 16
+## Statement of `oneAndTwoLevelProperties_holds`
 
-~~~lean
-theorem extension_trees_one_level [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (h1 : ClosedGroupLevels.LevelTrees p)
-~~~
+In this directory, [Chains.TwoLevelTrees](TwoLevelTrees.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionToKernel.lean](ExtensionToKernel.lean#L27) at line 27
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem ch0_F (hF : GraphSystemTheoremWithoutLegs p) (hA : OperatorActionAndEdges p) (hR : ReturnPathsExist p) (hL : PrimeOrderCountFormula p) (hS : Res_Cut p)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `OneAndTwoLevelProperties`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem oneAndTwoLevelProperties_holds
+    (p : ℕ)
+    [Fact p.Prime] :
+    OneAndTwoLevelProperties p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ConjugateChains"]
+    m1["TwoLevelTrees"]
+    m2["GroupsAndGraphSystems"]
+    m3["ClosedNodalFromLevels"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Chains.ConjugateChains](ConjugateChains.lean) · [Chains.TwoLevelTrees](TwoLevelTrees.lean) · [VertexKernelTriviality.GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) · [VertexKernelTriviality.ClosedNodalFromLevels](../ClosedNodalFromLevels.lean)
 
 ## Subdirectories
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GroupsAndGraphSystems.lean | 5 | [Chains/ExtensionToKernel](ExtensionToKernel.lean) → [VertexKernelTriviality/GroupsAndGraphSystems](../GroupsAndGraphSystems.lean) |
 | DistinguishedOperator | 1 | [Chains/OneLevelTrees](OneLevelTrees.lean) → [DistinguishedOperator/Main](../DistinguishedOperator/Main.lean) |
 | PrimeOrderCount | 1 | [Chains/OneLevelTrees](OneLevelTrees.lean) → [PrimeOrderCount/Orbits](../PrimeOrderCount/Orbits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

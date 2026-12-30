@@ -16,17 +16,46 @@ One exit from this directory is [Part03](Part03.lean), imported by [Towers/Tower
 
 [Characters/Part03](Part03.lean) → [TowerModule/Main](../../AffineAction/Towers/TowerModule/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L7) at line 7
+## Statement of `r3_holds`
 
-~~~lean
-theorem r3_holds : R3 := r3_of (U.rootsOfFiniteOrder_of VirtuallySolubleAction.sectionsFoxVectorsFibres_holds (VirtuallySolubleAction.boundedFunctionRingProperties_of_noetherianFactorial VirtuallySolubl…
-~~~
+In this directory, [Characters.Part03](Part03.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L68) at line 68
+The conclusion is
 
-~~~lean
-theorem exists_character_congr_one_add_prime_pow_mul {n : ℕ} (n0 : n ≠ 0) : ∃ κ : Multiplicative ℤ_[p] →* ℤ_[p], Continuous κ ∧ ∀ s, (p : ℤ_[p]) ^ (n + n) ∣ κ (ofAdd s) - 1 - p ^ n * s := by
-~~~
+$$
+\mathsf{R3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem r3_holds :
+    R3
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part03"]
+    m2["BoundedFunctionRing"]
+    m3["KernelDomain"]
+    m4["TowerModule.Main"]
+    m5["InfiniteGeometric<br/>Image.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Characters.Part02](Part02.lean) · [Characters.Part03](Part03.lean) · [Cocycles.BoundedFunctionRing](../../../VirtuallySolubleAction/BoundedFunctions/Cocycles/BoundedFunctionRing.lean) · [FiniteOrderCharacters.KernelDomain](../../../VirtuallySolubleAction/FiniteOrderCharacters/KernelDomain.lean) · [TowerModule.Main](../../AffineAction/Towers/TowerModule/Main.lean) · [InfiniteGeometricImage.Main](../../Main.lean)
 
 ## Files here
 
@@ -58,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AffineAction | 2 | [Characters/Part03](Part03.lean) → [TowerModule/Main](../../AffineAction/Towers/TowerModule/Main.lean) |
 | Main.lean | 1 | [Characters/Part03](Part03.lean) → [InfiniteGeometricImage/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

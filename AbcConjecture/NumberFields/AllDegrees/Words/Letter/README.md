@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Words
 
 [Letter/Main](Main.lean) → [Words/Main](../Main.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `movedLetterOf`
 
-~~~lean
-theorem movedLetter_of_estimates : AbcNumberFields.DegreeFree.MovedLetterOf := AbcNumberFields.DegreeFree.movedLetterOf
-~~~
+In this directory, [Letter.MovedLetter](MovedLetter.lean#L97) gives the following theorem. Section variables and instances remain in scope.
 
-From [MovedLetter.lean](MovedLetter.lean#L97) at line 97
+The conclusion is
 
-~~~lean
-theorem movedLetterOf : MovedLetterOf := by
-~~~
+$$
+\mathsf{MovedLetterOf}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem movedLetterOf :
+    MovedLetterOf
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WittPointCorrespondence"]
+    m1["MovedLetter"]
+    m2["Letter.Main"]
+    m3["Correspondence"]
+    m4["Words.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[AllDegrees.WittPointCorrespondence](../../WittPointCorrespondence.lean) · [Letter.MovedLetter](MovedLetter.lean) · [Letter.Main](Main.lean) · [TwoParameters.Correspondence](../../TwoParameters/Correspondence.lean) · [Words.Main](../Main.lean)
 
 ## Files here
 
@@ -52,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Letter/Main](Main.lean) → [Words/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

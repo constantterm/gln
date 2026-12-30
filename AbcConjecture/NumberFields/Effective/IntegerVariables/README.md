@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AllDegrees/Singl
 
 [IntegerVariables/Main](Main.lean) → [SingleScale/RepresentativeMoves](../../AllDegrees/SingleScale/RepresentativeMoves.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `joinAt_splitAt`
 
-~~~lean
-theorem varTop : VarTop :=
-~~~
+In this directory, [IntegerVariables.AddBoundedFunction](AddBoundedFunction.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L10) at line 10
+- $( \alpha : \sigma )$
 
-~~~lean
-def ConfigurationRestrict : Prop := ∀ {σ τ : Type} [Fintype σ] [Fintype τ] (Z : σ → IVar) (z : σ → ℝ) (π : ℝ),
-~~~
+- $( x : \sigma \to \mathbb{Z} )$
+
+The conclusion is
+
+$$
+\mathsf{joinAt} \thinspace \alpha \thinspace ( \mathsf{splitAt} \thinspace \alpha \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem joinAt_splitAt
+    (α : σ)
+    (x : σ → ℤ) :
+    joinAt α (splitAt α x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["AddBoundedFunction"]
+    m2["Statement"]
+    m3["Probability"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[IntegerVariables.Basic](Basic.lean) · [IntegerVariables.AddBoundedFunction](AddBoundedFunction.lean) · [IntegerVariables.Statement](Statement.lean) · [FiniteVariables.Probability](../../../Foundations/JetTheory/FiniteVariables/Probability.lean) · [IntegerVariables.Main](Main.lean)
 
 ## Files here
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Representatives | 3 | [IntegerVariables/Main](Main.lean) → [Representatives/Main](../Representatives/Main.lean) |
 | Scale | 2 | [IntegerVariables/Main](Main.lean) → [Scale/Lemmas](../Scale/Lemmas.lean) |
 | ScaleStructure | 1 | [IntegerVariables/Defs](Defs.lean) → [ScaleStructure/LevelDefs](../ScaleStructure/LevelDefs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

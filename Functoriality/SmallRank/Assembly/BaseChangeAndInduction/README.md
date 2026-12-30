@@ -16,17 +16,48 @@ One exit from this directory is [CMFields](CMFields.lean), imported by [Assembly
 
 [BaseChangeAndInduction/CMFields](CMFields.lean) → [TensorProduct/FromCohomology](../TensorProduct/FromCohomology.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CMFields.lean](CMFields.lean#L12) at line 12
+## Statement of `cm`
 
-~~~lean
-theorem locBC2' : LocBC2 := locBC2 classConverseTheorem_holds
-~~~
+In this directory, [BaseChangeAndInduction.ConverseForInduction](ConverseForInduction.lean#L119) gives the following theorem. Section variables and instances remain in scope.
 
-From [ConverseForInduction.lean](ConverseForInduction.lean#L121) at line 121
+Here $\mathbf{N1}$ denotes `WeakLiftSplitExactness`.
 
-~~~lean
-theorem localBaseChange_holds : LocalBaseChangeOfSupports := BaseChangeAndInduction.localBaseChange_of_gammaComparison gammaComparisonOverExtensions_holds glob wOps p1 AutomorphicTensorProduct.places su…
-~~~
+The conclusion is
+
+$$
+\mathsf{BCw} \land \mathsf{AIw} \land \mathsf{Desc} \land \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cm :
+    BCw ∧ AIw ∧ Desc ∧ WeakLiftSplitExactness
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingRightOfHalf"]
+    m1["ConverseForInduction"]
+    m2["CentralCharacter"]
+    m3["BoundedExponents"]
+    m4["CMFields"]
+    m5["GL2"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergData.NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [BaseChangeAndInduction.ConverseForInduction](ConverseForInduction.lean) · [CuspidalBasics.CentralCharacter](../../AutomorphicForms/CuspidalBasics/CentralCharacter.lean) · [CyclicBaseChange.BoundedExponents](../../AutomorphicForms/CyclicBaseChange/BoundedExponents.lean) · [BaseChangeAndInduction.CMFields](CMFields.lean) · [BaseChangeAndInduction.GL2](GL2.lean)
 
 ## Files here
 
@@ -63,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CMFields | 2 | [BaseChangeAndInduction/ConverseForInduction](ConverseForInduction.lean) → [CMFields/Functoriality](../CMFields/Functoriality.lean) |
 | Reciprocity | 2 | [BaseChangeAndInduction/CMFields](CMFields.lean) → [IwahoriTower/QuadraticSteps](../../../../Reciprocity/RegularWeight/AutomorphicForms/IwahoriTower/QuadraticSteps.lean) |
 | ArtinConjecture | 1 | [BaseChangeAndInduction/Main](Main.lean) → [TowerBaseChange/SplitPlaceSupport](../../../../ArtinConjecture/GaloisFields/Families/TowerBaseChange/SplitPlaceSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

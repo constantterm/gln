@@ -16,17 +16,49 @@ One exit from this directory is [ConstructionFromData](ConstructionFromData.lean
 
 [GroundFields/ConstructionFromData](ConstructionFromData.lean) → [Main/AxisData](../../Main/AxisData.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConstructionFromData.lean](ConstructionFromData.lean#L189) at line 189
+## Statement of `mem_k`
 
-~~~lean
-theorem setting_ξ {x} (hx : toAbsoluteGalois p x ∈ Gal (Kf d7 F)) (h0 : d6.c (toAbsoluteGalois p x) = 0) :
-~~~
+In this directory, [GroundFields.FiniteExtensions](FiniteExtensions.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteExtensions.lean](FiniteExtensions.lean#L176) at line 176
+- $( h : g \in \mathsf{Gal} \thinspace \mathsf{d2} . \mathsf{kp} )$
 
-~~~lean
-theorem exists_c : ∃ c ∈ Gal F, c ∈ Gal d1.L ∧ quadChar (-(d2.q1 : ℚ)) c = -1 ∧ epsBar p c = -1 ∧ d6.c c = 0 ∧
-~~~
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace \mathsf{d2} . k \leftrightarrow \mathsf{quadChar} \thinspace ( - ( \mathsf{d2} . \mathsf{q1} : \mathbb{Q} ) ) \thinspace g = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_k
+    (h : g ∈ Gal d2.kp) :
+    g ∈ Gal d2.k ↔ quadChar (-(d2.q1 : ℚ)) g = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FiniteExtensions"]
+    m2["DataSlopesBreaks"]
+    m3["ConstructionFromData"]
+    m4["LimitFormsBaseChange"]
+    m5["TwoGroundFields"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[GroundFields.Defs](Defs.lean) · [GroundFields.FiniteExtensions](FiniteExtensions.lean) · [Families.DataSlopesBreaks](../../../GaloisFields/Statements/Families/DataSlopesBreaks.lean) · [GroundFields.ConstructionFromData](ConstructionFromData.lean) · [FixedPrimes.LimitFormsBaseChange](../../LinearMethod/FixedPrimes/LimitFormsBaseChange.lean) · [GroundFieldChange.TwoGroundFields](../../../GaloisFields/Families/GroundFieldChange/TwoGroundFields.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisFields | 1 | [GroundFields/FiniteExtensions](FiniteExtensions.lean) → [GroundFieldChange/TwoGroundFields](../../../GaloisFields/Families/GroundFieldChange/TwoGroundFields.lean) |
 | Lagrangians | 1 | [GroundFields/ProPKernel](ProPKernel.lean) → [KatzSeries/OverLayer](../../Lagrangians/KatzSeries/OverLayer.lean) |
 | LinearMethod | 1 | [GroundFields/FiniteExtensions](FiniteExtensions.lean) → [FixedPrimes/LimitFormsBaseChange](../../LinearMethod/FixedPrimes/LimitFormsBaseChange.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [PerfectScalars](PerfectScalars.lean), imported 
 
 [Examples/PerfectScalars](PerfectScalars.lean) → [Universes/Existence](../Universes/Existence.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PerfectScalars.lean](PerfectScalars.lean#L26) at line 26
+## Statement of `onSites_surjective`
 
-~~~lean
-theorem exists_perfect (h : p = 0 ∨ p.Prime) : ∃ (F : Type) (_ : OpField F), Perfect F p := by
-~~~
+In this directory, [Examples.Matrices](Matrices.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Matrices.lean](Matrices.lean#L166) at line 166
+- $( x : \mathbf{N1} \thinspace K )$
 
-~~~lean
-theorem ofNumbers_surjective [IsAlgClosed K] : Surjective (ofNumbers (K := K)) := fun s => by
-~~~
+Here $\mathbf{N1}$ denotes `FiniteSiteMatrices`.
+
+The conclusion is
+
+$$
+\exists S \thinspace m , \mathsf{onSites} \thinspace S \thinspace m = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem onSites_surjective
+    (x : FiniteSiteMatrices K) :
+    ∃ S m, onSites S m = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Matrices"]
+    m2["TensorPower"]
+    m3["UltrapowerScalars"]
+    m4["PerfectScalars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[OperatorCorrespondence.Basic](../OperatorCorrespondence/Basic.lean) · [Examples.Matrices](Matrices.lean) · [PolynomialModel.TensorPower](../../Lines/PolynomialModel/TensorPower.lean) · [Limits.UltrapowerScalars](../Limits/UltrapowerScalars.lean) · [Examples.PerfectScalars](PerfectScalars.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Universes | 1 | [Examples/PerfectScalars](PerfectScalars.lean) → [Universes/Existence](../Universes/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

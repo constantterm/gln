@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaussPoints/Peri
 
 [Lagrange/Main](Main.lean) → [PeriodicPointCount/SharpIdeal](../SharpIdeal.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `least_le`
 
-~~~lean
-theorem exists_lagrange (v : S.Var) {H : Subgroup G} (o : IsOpen (H : Set G)) {y : P} (r : v.Rational y)
-~~~
+In this directory, [Lagrange.IndependentTranslates](IndependentTranslates.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L24) at line 24
+- $( z )$
 
-~~~lean
-theorem excess_sub_mul_area_le_excess_sections (a : v.BoundedDeficitClass A) (p : 0 < ε) : ∀ᶠ T in v.fresh, ∀ᶠ β in Maass.thin G, ∀ B, On T.sitesᶜ B →
-~~~
+The conclusion is
+
+$$
+\mathsf{least} \thinspace T \thinspace \psi \le \mathsf{rk} \thinspace ( \mathsf{kern} \thinspace T \thinspace \psi \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem least_le
+    (z) :
+    least T ψ ≤ rk (kern T ψ z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FatPointVanishing"]
+    m1["IndependentTranslates"]
+    m2["Main"]
+    m3["SharpIdeal"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Surface.FatPointVanishing](../../../Surface/FatPointVanishing.lean) · [Lagrange.IndependentTranslates](IndependentTranslates.lean) · [Lagrange.Main](Main.lean) · [PeriodicPointCount.SharpIdeal](../SharpIdeal.lean) · [Cells.Defs](../../Cells/Defs.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SharpIdeal.lean | 1 | [Lagrange/Main](Main.lean) → [PeriodicPointCount/SharpIdeal](../SharpIdeal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

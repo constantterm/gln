@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Statements/Spect
 
 [BorelJacquet/Main](Main.lean) → [Spectrum/CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L51) at line 51
+## Statement of `log_prod`
 
-~~~lean
-theorem borelJacquet : End := fun k _ _ n η hn hη => by
-~~~
+In this directory, [BorelJacquet.ExponentialsGenerate](ExponentialsGenerate.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteDimension.lean](FiniteDimension.lean#L156) at line 156
+- $( y : \mathsf{Lie} \thinspace k \thinspace n )$
 
-~~~lean
-theorem borelJacquet_finite_dimension (b : Base η μ U J) (he : IsCasimirFamily e) (h2 : St_gen k n) (h3 : St_lie k n) (h4 : St_env e) (h10 : ApproximateIdentityExists n η) (h12 : SmoothVectorSpaceProper…
-~~~
+- $( h : \mathsf{IsUnit} \thinspace y )$
+
+The conclusion is
+
+$$
+\exists X , \mathsf{star} \thinspace X = X \land \mathsf{exp} \thinspace X = \mathsf{star} \thinspace y \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem log_prod
+    (y : Lie k n)
+    (h : IsUnit y) :
+    ∃ X, star X = X ∧ exp X = star y * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["ExponentialsGenerate"]
+    m2["Main"]
+    m3["CasimirBasis"]
+    m4["CuspidalSpectrum"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[BorelJacquet.Basic](Basic.lean) · [BorelJacquet.ExponentialsGenerate](ExponentialsGenerate.lean) · [BorelJacquet.Main](Main.lean) · [BorelJacquet.CasimirBasis](CasimirBasis.lean) · [Spectrum.CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Statements | 1 | [BorelJacquet/Main](Main.lean) → [Spectrum/CuspidalSpectrum](../../Statements/Spectrum/CuspidalSpectrum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

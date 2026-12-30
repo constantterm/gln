@@ -16,17 +16,45 @@ One exit from this directory is [Defs](Defs.lean), imported by [SheafTests/FlatC
 
 [Tubes/Defs](Defs.lean) → [FlatCoordinates/Defs](../FlatCoordinates/Defs.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L80) at line 80
+## Statement of `mem_points`
 
-~~~lean
-theorem exists_selfDual : ∃ t : 𝓞 (Fld n) →ₗ[ℤ] ℤ, Function.Surjective ((LinearMap.mul ℤ (𝓞 (Fld n))).compr₂ t) := by
-~~~
+In this directory, [Tubes.Basic](Basic.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenFunction.lean](GreenFunction.lean#L216) at line 216
+- $( z : v \ne 0 )$
 
-~~~lean
-theorem G_eq (l : φ.level ∣ 1) : c.G φ = start c * φ 0 + start c.mirror * (∫ x, φ x) + duration c * ∑' v, φ (diag v) +
-~~~
+The conclusion is
+
+$$
+\iota \thinspace v \in \mathsf{points} \thinspace c \thinspace t \leftrightarrow \mathsf{start} \thinspace c - \mathsf{age} \thinspace c \thinspace v \le t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_points
+    (z : v ≠ 0) :
+    ι v ∈ points c t ↔ start c - age c v ≤ t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["GreenFunction"]
+    m3["Count"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Tubes.Defs](Defs.lean) · [Tubes.Basic](Basic.lean) · [Tubes.GreenFunction](GreenFunction.lean) · [Period.Count](../../../TensorProducts/Windows/Period/Count.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ShtukaGraph | 8 | [Tubes/Main](Main.lean) → [Bands/RankOneFrames](../../ShtukaGraph/Bands/RankOneFrames.lean) |
 | FlatCoordinates | 3 | [Tubes/Defs](Defs.lean) → [FlatCoordinates/Defs](../FlatCoordinates/Defs.lean) |
 | CrossingNumbers | 2 | [Tubes/NestedLattices](NestedLattices.lean) → [CrossingNumbers/SublatticeFrames](../CrossingNumbers/SublatticeFrames.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

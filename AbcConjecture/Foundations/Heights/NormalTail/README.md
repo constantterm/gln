@@ -16,11 +16,47 @@ One exit from this directory is [Tail](Tail.lean), imported by [Heights/Transfer
 
 [NormalTail/Tail](Tail.lean) → [Transfer/HarderNarasimhanProperties](../Transfer/HarderNarasimhanProperties.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Tail.lean](Tail.lean#L49) at line 49
+## Statement of `pow_four_le`
 
-~~~lean
-theorem dist_clip_le {L : Type*} [RkLat L] {x : Fil L} {σ : ℝ} (law : x.law = (gaussianReal 0 1).map fun z => σ * z)
-~~~
+In this directory, [NormalTail.Tail](Tail.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( z : \mathbb{R} )$
+
+The conclusion is
+
+$$
+z^{4} \le 3 / 2 \cdot ( \mathsf{Real} . \mathsf{exp} \thinspace ( 2 \cdot z ) + \mathsf{Real} . \mathsf{exp} \thinspace ( - 2 \cdot z ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pow_four_le
+    (z : ℝ) :
+    z ^ 4 ≤ 3 / 2 * (Real.exp (2 * z) + Real.exp (-2 * z))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HadamardValuedLattices"]
+    m1["Tail"]
+    m2["HarderNarasimhan<br/>Properties"]
+    m3["FiltrationModel"]
+    m4["TilingLaws"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Foundations.HadamardValuedLattices](../../HadamardValuedLattices.lean) · [NormalTail.Tail](Tail.lean) · [Transfer.HarderNarasimhanProperties](../Transfer/HarderNarasimhanProperties.lean) · [Models.FiltrationModel](../../Models/FiltrationModel.lean) · [Transfer.TilingLaws](../Transfer/TilingLaws.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Transfer | 1 | [NormalTail/Tail](Tail.lean) → [Transfer/HarderNarasimhanProperties](../Transfer/HarderNarasimhanProperties.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

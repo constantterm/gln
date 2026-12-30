@@ -16,17 +16,50 @@ One exit from this directory is [RelativeDimension](RelativeDimension.lean), imp
 
 [Definitions/RelativeDimension](RelativeDimension.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RelativeDimension.lean](RelativeDimension.lean#L10) at line 10
+## Statement of `all_atom`
 
-~~~lean
-def pointOfZModPoint (p : ℕ) [Fact p.Prime] (K : Type) [CommRing K] {n : ℕ} (z : Pt (ZMod (p ^ n))) : WittPolynomials.Pt p (Fin 7) K :=
-~~~
+In this directory, [Definitions.Word](Word.lean#L43) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LimitStructures.lean](LimitStructures.lean#L29) at line 29
+- $( q : \alpha \to \mathsf{Prop} )$
 
-~~~lean
-structure Cst where
-~~~
+- $( a : \alpha )$
+
+The conclusion is
+
+$$
+( \mathsf{atom} \thinspace a ) . \mathsf{All} \thinspace q \leftrightarrow q \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem all_atom
+    (q : α → Prop)
+    (a : α) :
+    (atom a).All q ↔ q a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZetaCone"]
+    m1["Word"]
+    m2["LimitStructures"]
+    m3["LatticeMaps"]
+    m4["Defs"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Transfer.ZetaCone](../../Heights/Transfer/ZetaCone.lean) · [Definitions.Word](Word.lean) · [Definitions.LimitStructures](LimitStructures.lean) · [LengthDimension.LatticeMaps](../LengthDimension/LatticeMaps.lean) · [FiltrationSteps.Defs](../../../NumberFields/Effective/FiltrationSteps/Defs.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LevelOperators | 6 | [Definitions/WittAction](WittAction.lean) → [LevelOperators/Main](../LevelOperators/Main.lean) |
 | NumberFields | 6 | [Definitions/RelativeDimension](RelativeDimension.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) |
 | LiouvillePoints | 3 | [Definitions/LimitStructures](LimitStructures.lean) → [LiouvillePoints/ExactSystems](../LiouvillePoints/ExactSystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

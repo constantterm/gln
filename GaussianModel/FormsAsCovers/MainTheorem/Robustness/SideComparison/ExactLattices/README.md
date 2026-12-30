@@ -16,17 +16,53 @@ One exit from this directory is [InteriorComparison](InteriorComparison.lean), i
 
 [ExactLattices/InteriorComparison](InteriorComparison.lean) → [RankReadings/RowPlane](../../../FarBound/Wild/Square/RankReadings/RowPlane.lean) → … 9 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [InteriorComparison.lean](InteriorComparison.lean#L130) at line 130
+## Statement of `broad_mul'`
 
-~~~lean
-theorem exists_shows : ∃ Λ : ℝ≥0, ∀ {N far k c T 𝓣 ε H} {E : Middle.Scene 𝔠 X N far} {A : Setting E H c T k 𝓣 ε} {W j ϑ K' w x ξ b} {δ : ℝ≥0} {a t : ℚ} {α D : E.I × ℕ → Deg H},
-~~~
+In this directory, [ExactLattices.Lattices](Lattices.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslatedRay.lean](TranslatedRay.lean#L81) at line 81
+- $\lbrace w \thinspace D \thinspace s \thinspace t \rbrace$
 
-~~~lean
-theorem exists_under : ∃ β ∈ D.small, ∀ x > (0 : ℝ), ∀ᶠ j in atTop, ∀ {H} (p : PolarisationData D H), p.j = j → IsLarge p.h.1 → ∀ᶠ ξ : ℝ in 𝓝[>] 0,
-~~~
+- $( k : Y . \mathsf{IsBroad} \thinspace w \thinspace s )$
+
+- $( m : t \in Y . \mathsf{all} . \mathsf{sec} \thinspace D )$
+
+The conclusion is
+
+$$
+t = 0 \lor Y . \mathsf{IsBroad} \thinspace ( w + D ) \thinspace ( s \cdot t )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem broad_mul'
+    {w D s t}
+    (k : Y.IsBroad w s)
+    (m : t ∈ Y.all.sec D) :
+    t = 0 ∨ Y.IsBroad (w + D) (s * t)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KernelCover"]
+    m1["Lattices"]
+    m2["FreeLattice"]
+    m3["FreeCoverRounding"]
+    m4["LatticeCover"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Covers.KernelCover](../../Covers/KernelCover.lean) · [ExactLattices.Lattices](Lattices.lean) · [ExactLattices.FreeLattice](FreeLattice.lean) · [ProductWithLine.FreeCoverRounding](../../../FarBound/TorsionSheavesShort/ProductWithLine/FreeCoverRounding.lean) · [ExactLattices.LatticeCover](LatticeCover.lean)
 
 ## Files here
 
@@ -73,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FarBound | 4 | [ExactLattices/InteriorComparison](InteriorComparison.lean) → [RankReadings/RowPlane](../../../FarBound/Wild/Square/RankReadings/RowPlane.lean) |
 | Main.lean | 1 | [ExactLattices/Main](Main.lean) → [SideComparison/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

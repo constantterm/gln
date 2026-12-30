@@ -16,17 +16,55 @@ One exit from this directory is [PoitouTate/CohomologyModPrimePower](PoitouTate/
 
 [PoitouTate/CohomologyModPrimePower](PoitouTate/CohomologyModPrimePower.lean) → [DiagonalPoints/DeRhamRestriction](../PadicHodgeTheory/DiagonalPoints/DeRhamRestriction.lean) → … 14 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [PoitouTate/CohomologyModPrimePower.lean](PoitouTate/CohomologyModPrimePower.lean#L940) at line 940
+## Statement of `conj_stable`
 
-~~~lean
-theorem exists_zmod_character_ne_zero {L : ℕ} [NeZero L] {W : Type} [AddCommGroup W] (hW : ∀ w : W, L • w = 0) {w : W}
-~~~
+In this subtree, [CentralExtensions.GaloisFixedElement](CentralExtensions/GaloisFixedElement.lean#L1390) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GreenbergWiles/LocalExistence.lean](GreenbergWiles/LocalExistence.lean#L611) at line 611
+- $( K : \mathsf{Fld} )$
 
-~~~lean
-theorem good_decompositionGroup (l : ℕ) [Fact l.Prime] (F : Fld) (T : Finset (Ideal Zb)) (c : InfinitePlace F → Gal F)
-~~~
+- $[ h : \mathsf{Normal} \thinspace \mathbb{Q} \thinspace K ]$
+
+- $( g : G )$
+
+The conclusion is
+
+$$
+\forall k \in \mathsf{Gal} \thinspace K , g \cdot k \cdot g^{-1} \in \mathsf{Gal} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_stable
+    (K : Fld)
+    [h : Normal ℚ K]
+    (g : G) :
+    ∀ k ∈ Gal K, g * k * g⁻¹ ∈ Gal K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Approximation"]
+    m1["GaloisFixedElement"]
+    m2["HassePrinciple"]
+    m3["ReciprocityStatements"]
+    m4["Realisation"]
+    m5["Scalars"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GreenbergWiles.Approximation](GreenbergWiles/Approximation.lean) · [CentralExtensions.GaloisFixedElement](CentralExtensions/GaloisFixedElement.lean) · [CentralExtensions.HassePrinciple](CentralExtensions/HassePrinciple.lean) · [ArtinMap.ReciprocityStatements](../../../Functoriality/SmallRank/ClassFieldTheory/ArtinMap/ReciprocityStatements.lean) · [CentralExtensions.Realisation](CentralExtensions/Realisation.lean) · [LinearPaths.Scalars](../GaloisRepresentations/LinearPaths/Scalars.lean)
 
 ## Subdirectories
 
@@ -59,5 +97,3 @@ theorem good_decompositionGroup (l : ℕ) [Fact l.Prime] (F : Fld) (T : Finset (
 | Statements | 3 | [PoitouTate/CohomologyModPrimePower](PoitouTate/CohomologyModPrimePower.lean) → [WeightChange/RefinedLimits](../Statements/WeightChange/RefinedLimits.lean) |
 | AutomorphicForms | 1 | [PoitouTate/CohomologyModPrimePower](PoitouTate/CohomologyModPrimePower.lean) → [BoundaryCohomology/LevelDescent](../AutomorphicForms/BoundaryCohomology/LevelDescent.lean) |
 | Families | 1 | [GreenbergWiles/LocalExistence](GreenbergWiles/LocalExistence.lean) → [WeightSteps/StepRing](../Families/WeightSteps/StepRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [WeilIntegration/Main](Main.lean) → [ThetaComponents/PeterssonUnfolding](../../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `Ex_cover`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Wl.xWeil_holds : ArtinGalois.AutomorphicHeckeAnalysis.Wl.WeilFormulaCutoffClaim := by
-~~~
+In this directory, [WeilIntegration.BumpFunction](BumpFunction.lean#L36) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BumpFunction.lean](BumpFunction.lean#L47) at line 47
+- $( K : \mathbf{N1} \thinspace G )$
 
-~~~lean
-theorem bump_exists (H : Subgroup G) (hH : IsClosed (H : Set G)) :
-~~~
+- $( g : G )$
+
+Here $\mathbf{N1}$ denotes `CompactExhaustion`, $\mathbf{N2}$ denotes `ShiftedExhaustion`.
+
+The conclusion is
+
+$$
+\exists n , g \in \mathbf{N2} \thinspace K \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma Ex_cover
+    (K : CompactExhaustion G)
+    (g : G) :
+    ∃ n, g ∈ ShiftedExhaustion K n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BumpFunction"]
+    m1["CutoffFunction"]
+    m2["CutoffInGroup"]
+    m3["Formula"]
+    m4["GlobalCutoff"]
+    m0 --> m1
+    m0 --> m2
+    m1 --> m3
+    m2 --> m4
+```
+
+[WeilIntegration.BumpFunction](BumpFunction.lean) · [WeilIntegration.CutoffFunction](CutoffFunction.lean) · [LocalIntegrals.CutoffInGroup](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/CutoffInGroup.lean) · [WeilIntegration.Formula](Formula.lean) · [LocalIntegrals.GlobalCutoff](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/GlobalCutoff.lean)
 
 ## Files here
 
@@ -56,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 3 | [WeilIntegration/Main](Main.lean) → [ThetaComponents/PeterssonUnfolding](../../AutomorphicForms/ThetaComponents/PeterssonUnfolding.lean) |
 | SolubleLayers | 1 | [WeilIntegration/BumpFunction](BumpFunction.lean) → [LocalIntegrals/CutoffInGroup](../../../SolubleLayers/AutomorphicForms/RankinSelberg/LocalIntegrals/CutoffInGroup.lean) |
 | TraceFormula | 1 | [WeilIntegration/Main](Main.lean) → [OrbitVanishing/Main](../../TraceFormula/OrbitVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

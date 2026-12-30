@@ -16,17 +16,58 @@ One exit from this directory is [MarkedGroup](MarkedGroup.lean), imported by [Ab
 
 [OneCuspCover/MarkedGroup](MarkedGroup.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MarkedGroup.lean](MarkedGroup.lean#L97) at line 97
+## Statement of `eq_one_of_mem_closedCentralSeries`
 
-~~~lean
-theorem exists_one_cusp_marked_group : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CapEx_Cut p := by
-~~~
+In this directory, [OneCuspCover.CommutatorEquation](CommutatorEquation.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L78) at line 78
+- $( \mathsf{hP} : \mathsf{ProP} \thinspace p \thinspace G )$
 
-~~~lean
-theorem goodOfJetsHodgeTate_holds : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.GoodOfJetsHodgeTate p := fun _ c hT =>
-~~~
+- $( R : \mathsf{Subgroup} \thinspace G )$
+
+- $( y : G )$
+
+- $( \mathsf{hy} : \forall k , y \in \mathbf{N1} \thinspace R \thinspace k )$
+
+Here $\mathbf{N1}$ denotes `closedCentralSeries`.
+
+The conclusion is
+
+$$
+y = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_one_of_mem_closedCentralSeries
+    (hP : ProP p G)
+    (R : Subgroup G)
+    (y : G)
+    (hy : ∀ k, y ∈ closedCentralSeries R k) :
+    y = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaProjectivity.Main"]
+    m1["CommutatorEquation"]
+    m2["LiftedAction"]
+    m3["MarkedGroup"]
+    m4["FreeCoverLift.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[InertiaProjectivity.Main](../../InertiaProjectivity/Main.lean) · [OneCuspCover.CommutatorEquation](CommutatorEquation.lean) · [OneCuspCover.LiftedAction](LiftedAction.lean) · [OneCuspCover.MarkedGroup](MarkedGroup.lean) · [FreeCoverLift.Main](../../HomologyCharacter/FreeCoverLift/Main.lean)
 
 ## Files here
 
@@ -61,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CycleJets | 2 | [OneCuspCover/Main](Main.lean) → [CycleJets/OneCusp](../CycleJets/OneCusp.lean) |
 | FromExistence.lean | 2 | [OneCuspCover/Main](Main.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
 | ClosedGroupsModuloCusps | 1 | [OneCuspCover/MarkedGroup](MarkedGroup.lean) → [SenOperator/Existence](../../ClosedGroupsModuloCusps/SenOperator/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

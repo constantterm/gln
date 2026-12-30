@@ -16,17 +16,45 @@ One exit from this directory is [CayleyHamilton](CayleyHamilton.lean), imported 
 
 [StableLattice/CayleyHamilton](CayleyHamilton.lean) → [Coefficients/TwoRadiiStatement](../Coefficients/TwoRadiiStatement.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CayleyHamilton.lean](CayleyHamilton.lean#L233) at line 233
+## Statement of `mem_V`
 
-~~~lean
-theorem cayleyHamilton_mem_scaledLattice (Q : Polynomial (tateGaussField C' g ρ)) (hQ1 : ∀ k, ‖Q.coeff k‖ ≤ 1)
-~~~
+In this directory, [StableLattice.Lattice](Lattice.lean#L88) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeIndependence.lean](LatticeIndependence.lean#L48) at line 48
+- $\lbrace v : \mathsf{Fin} \thinspace n \to \mathsf{tateGaussField} \thinspace C^{\prime} \thinspace g \thinspace \rho \rbrace$
 
-~~~lean
-theorem indep (ε : NNReal) (hε : X.ε0 ≤ ε)
-~~~
+The conclusion is
+
+$$
+v \in X . V \leftrightarrow X . \mathsf{eK} . \mathsf{mulVec} \thinspace v = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_V
+    {v : Fin n → tateGaussField C' g ρ} :
+    v ∈ X.V ↔ X.eK.mulVec v = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Lattice"]
+    m2["LatticeIndependence"]
+    m3["Operator"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[GaussField.Basic](../GaussField/Basic.lean) · [StableLattice.Lattice](Lattice.lean) · [StableLattice.LatticeIndependence](LatticeIndependence.lean) · [LatticeDescent.Operator](../LatticeDescent/Operator.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Equivariance | 2 | [StableLattice/PowerDecay](PowerDecay.lean) → [Equivariance/DerivationTwist](../Equivariance/DerivationTwist.lean) |
 | LatticeDescent | 2 | [StableLattice/LatticeIndependence](LatticeIndependence.lean) → [LatticeDescent/SubspaceIndependence](../LatticeDescent/SubspaceIndependence.lean) |
 | Assembly | 1 | [StableLattice/IntegralSections](IntegralSections.lean) → [Assembly/Main](../Assembly/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

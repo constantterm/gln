@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [EigenvectorExpansion/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L73) at line 73
+## Statement of `continuous_Eu`
 
-~~~lean
-theorem eigenvectorExpansionOfFiniteGeneration_holds (p : ℕ) [Fact p.Prime] : EigenvectorExpansionOfFiniteGeneration p := by
-~~~
+In this directory, [EigenvectorExpansion.HolomorphicLimits](HolomorphicLimits.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExponentialSeriesInversion.lean](ExponentialSeriesInversion.lean#L87) at line 87
+- $( w : \mathsf{Fin} \thinspace ( m + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-theorem hasSum_exp_series_inversion [CompleteSpace CC] {y w : ℕ → PS m CC}
-~~~
+Here $\mathbf{N1}$ denotes `WeightedEulerOperator`.
+
+The conclusion is
+
+$$
+\mathsf{Continuous} \thinspace ( \mathbf{N1} \thinspace w : \mathsf{PS} \thinspace m \thinspace \mathsf{CC} \to \mathsf{PS} \thinspace m \thinspace \mathsf{CC} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem continuous_Eu
+    (w : Fin (m + 1) → ℤ) :
+    Continuous (WeightedEulerOperator w : PS m CC → PS m CC)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Completeness"]
+    m1["HolomorphicLimits"]
+    m2["HolomorphicParts"]
+    m3["FractionFieldNorm"]
+    m4["DiscProjectors"]
+    m5["Exponential<br/>SeriesInversion"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThickLeafFunctions.Completeness](../../SenOperatorWeights/ThickLeafFunctions/Completeness.lean) · [EigenvectorExpansion.HolomorphicLimits](HolomorphicLimits.lean) · [ComponentNorms.HolomorphicParts](../../DiscClasses/ComponentNorms/HolomorphicParts.lean) · [ThickLeafFunctions.FractionFieldNorm](../../SenOperatorWeights/ThickLeafFunctions/FractionFieldNorm.lean) · [EigenvectorExpansion.DiscProjectors](DiscProjectors.lean) · [EigenvectorExpansion.ExponentialSeriesInversion](ExponentialSeriesInversion.lean)
 
 ## Files here
 
@@ -57,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassTheorems.lean | 1 | [EigenvectorExpansion/Main](Main.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

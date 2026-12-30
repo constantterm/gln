@@ -16,17 +16,45 @@ One exit from this directory is [InductiveStep](InductiveStep.lean), imported by
 
 [LayerInduction/InductiveStep](InductiveStep.lean) → [TwistPolynomials/Ample](../Ample.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductiveStep.lean](InductiveStep.lean#L141) at line 141
+## Statement of `skew_iff`
 
-~~~lean
-theorem step_up (Q : Gal D L L' Δ) (am : C.Ample L) (am' : C.Ample L') (hv : Lines D L v c) (sp : ∀ i, (v i).Split D.K L')
-~~~
+In this directory, [LayerInduction.MovingDifference](MovingDifference.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaugeFixing.lean](GaugeFixing.lean#L241) at line 241
+- $\lbrace M : \mathsf{Matrix} \thinspace P \thinspace P \thinspace F \rbrace$
 
-~~~lean
-theorem Normal.unique [CharZero F] {G} {cB : B → B} (hG : Normal (Prod.fst : B × Δ → B) (Fintype.card Δ : F) g G) (h : Generic g)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsSkew} \thinspace c \thinspace M \leftrightarrow \mathsf{adj} \thinspace c \thinspace M = - M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem skew_iff
+    {M : Matrix P P F} :
+    IsSkew c M ↔ adj c M = -M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ZariskiClosure"]
+    m1["MovingDifference"]
+    m2["SkewPairs"]
+    m3["RankAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LayerInduction.ZariskiClosure](ZariskiClosure.lean) · [LayerInduction.MovingDifference](MovingDifference.lean) · [TwistPolynomials.SkewPairs](../SkewPairs.lean) · [LayerInduction.RankAlgebra](RankAlgebra.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Ample.lean | 1 | [LayerInduction/InductiveStep](InductiveStep.lean) → [TwistPolynomials/Ample](../Ample.lean) |
 | LinearMethod | 1 | [LayerInduction/GaugeFixing](GaugeFixing.lean) → [Rigidity/GaugeFixing](../../LinearMethod/Rigidity/GaugeFixing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

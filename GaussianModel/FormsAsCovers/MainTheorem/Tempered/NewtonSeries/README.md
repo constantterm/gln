@@ -16,17 +16,45 @@ One exit from this directory is [AllEigenforms](AllEigenforms.lean), imported by
 
 [NewtonSeries/AllEigenforms](AllEigenforms.lean) → [Tempered/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AllEigenforms.lean](AllEigenforms.lean#L13) at line 13
+## Statement of `leibniz_conv`
 
-~~~lean
-theorem isAllowed (projects : ∀ k, ∀ σ ∈ Set.Ico 0 4⁻¹, ∀ μ, Projects (k := k) σ μ) (H : KnownAtInfinity) (two : Module.finrank ℚ E = 2)
-~~~
+In this directory, [NewtonSeries.Leibniz](Leibniz.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projection.lean](Projection.lean#L161) at line 161
+- $( k : \mathsf{Kernel} \thinspace n \thinspace \Omega )$
 
-~~~lean
-theorem nonempty_projectedNewtonOperators (n) (one : Q.evalEval 0 0 = 1) : Nonempty (ProjectedNewtonOperators n Q) := by
-~~~
+The conclusion is
+
+$$
+\exists T^{\prime} \in \mathsf{mild} \thinspace n , \mathsf{Leibniz} \thinspace ( \mathsf{conv} \thinspace k ) \thinspace T^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem leibniz_conv
+    (k : Kernel n Ω) :
+    ∃ T' ∈ mild n, Leibniz (conv k) T'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EulerDerivative"]
+    m1["Leibniz"]
+    m2["Projection"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[NewtonSeries.EulerDerivative](EulerDerivative.lean) · [NewtonSeries.Leibniz](Leibniz.lean) · [NewtonSeries.Projection](Projection.lean) · [Projector.Main](../Projector/Main.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Projector | 2 | [NewtonSeries/Projection](Projection.lean) → [Projector/Main](../Projector/Main.lean) |
 | Main.lean | 1 | [NewtonSeries/AllEigenforms](AllEigenforms.lean) → [Tempered/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

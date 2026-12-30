@@ -16,17 +16,45 @@ One exit from this directory is [Uniformization/Assembly](Uniformization/Assembl
 
 [Uniformization/Assembly](Uniformization/Assembly.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) → [Ihara/IharaIsomorphism](../../TeichmullerForms/Ihara/IharaIsomorphism.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Uniformization/Assembly.lean](Uniformization/Assembly.lean#L4) at line 4
+## Statement of `hol_iff_chart`
 
-~~~lean
-theorem step_of (l : BaseFacts) (el : InverseLimitImplication) (qd : TeichmullerClauseB) (a1 : ProfiniteLoopLemmas.A1) (a3 : ProfiniteLoopLemmas.A3) (a4 : ProfiniteLoopLemmas.LoopLemmaImplication) (xc :…
-~~~
+In this subtree, [PlaneCubicComplement.Statement](PlaneCubicComplement/Statement.lean#L128) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Uniformization/Part08.lean](Uniformization/Part08.lean#L9) at line 9
+- $( f : X \thinspace P \to X \thinspace P )$
 
-~~~lean
-theorem forgetOuterInjectiveOnFixed_of_moduliFrame (h3 : ModuliFrameLemmas.All) : ForgetOuterInjectiveOnFixed := by
-~~~
+Here $\mathbf{N1}$ denotes `IsHolomorphicSelfMap`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \leftrightarrow \mathsf{HolChart} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hol_iff_chart
+    (f : X P → X P) :
+    IsHolomorphicSelfMap f ↔ HolChart f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Defs"]
+    m2["Weierstrass<br/>Uniformisation"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PlaneCubicComplement.Statement](PlaneCubicComplement/Statement.lean) · [PlaneCubicComplement.Defs](PlaneCubicComplement/Defs.lean) · [PlaneCubicComplement.WeierstrassUniformisation](PlaneCubicComplement/WeierstrassUniformisation.lean)
 
 ## Subdirectories
 
@@ -57,5 +85,3 @@ theorem forgetOuterInjectiveOnFixed_of_moduliFrame (h3 : ModuliFrameLemmas.All) 
 | Assembly | 7 | [Uniformization/Assembly](Uniformization/Assembly.lean) → [GrothendieckTeichmuller/Main](../Assembly/GrothendieckTeichmuller/Main.lean) |
 | ModuliSpaces | 3 | [Uniformization/MainStatements](Uniformization/MainStatements.lean) → [ModularCovering/Connected](../ModuliSpaces/ModularCovering/Connected.lean) |
 | ProfiniteGroups | 1 | [Uniformization/Assembly](Uniformization/Assembly.lean) → [ProfiniteCompletion/AssemblyPart01](../ProfiniteGroups/ProfiniteCompletion/AssemblyPart01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

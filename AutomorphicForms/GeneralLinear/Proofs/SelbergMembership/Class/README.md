@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Class/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `strip`
 
-~~~lean
-theorem main : WhittakerExponentBound.St_cL → RecurrencesAndSeparation.St_fs → RationalPlaces.RationalPlacesAndJacobiSymbol → EulerProductPoles.St_eul → SelbergMembership.FiniteOrderOfFiniteOrderInStrip…
-~~~
+In this directory, [Class.Main](Main.lean#L27) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DirichletSeries.lean](DirichletSeries.lean#L39) at line 39
+- $( G : \mathbb{C} \to \mathbb{C} )$
 
-~~~lean
-theorem dir (D : ℕ) : ∀ γ : Nat.Primes → Multiset ℂ, (∀ p, (γ p).card ≤ D) → (∀ p, ∀ z ∈ γ p, ‖z‖ ≤ 1) →
-~~~
+- $( \mathsf{hd} : \mathsf{Differentiable} \thinspace \mathbb{C} \thinspace G )$
+
+- $( \mathsf{h3} : G \thinspace 3 \ne 0 )$
+
+The conclusion is
+
+$$
+\exists s : \mathbb{C} , 0 \lt s . \mathsf{re} \land s . \mathsf{re} \lt 1 \land G \thinspace s \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma strip
+    (G : ℂ → ℂ)
+    (hd : Differentiable ℂ G)
+    (h3 : G 3 ≠ 0) :
+    ∃ s : ℂ, 0 < s.re ∧ s.re < 1 ∧ G s ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirichletSeries"]
+    m1["Main"]
+    m2["EulerProductOverPrimes"]
+    m3["FunctionalEquation"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Class.DirichletSeries](DirichletSeries.lean) · [Class.Main](Main.lean) · [Class.EulerProductOverPrimes](EulerProductOverPrimes.lean) · [Class.FunctionalEquation](FunctionalEquation.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Class/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

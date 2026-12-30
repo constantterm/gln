@@ -16,17 +16,48 @@ One exit from this directory is [VanishingLimit](VanishingLimit.lean), imported 
 
 [UniversalSymmetry/VanishingLimit](VanishingLimit.lean) → [CoefficientValues/UniversalSymmetry](../UniversalSymmetry.lean) → … 15 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [VanishingLimit.lean](VanishingLimit.lean#L12) at line 12
+## Statement of `hi_mem_coefs`
 
-~~~lean
-theorem lim_zero (P : Par N) (f : Crit K P.s P.𝒱) (F : AffinoidPoint K N → ℂ_[p]) (T : ℕ → Finset (GL (Fin N) K × (NormalClosureIntegers K)[X]))
-~~~
+In this directory, [UniversalSymmetry.DiracConvergence](DiracConvergence.lean#L289) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientLift.lean](CoefficientLift.lean#L10) at line 10
+- $( P : \mathsf{Par} \thinspace N )$
 
-~~~lean
-theorem coef_lift (P : Par N) (w : ℕ) (f : Crit K P.s P.𝒱) (ω : AffinoidPoint K N) (hw : ω.w = w) (x : GL (Fin N) K)
-~~~
+- $( \omega : \mathsf{AffinoidPoint} \thinspace K \thinspace N )$
+
+The conclusion is
+
+$$
+P . \mathsf{hi} \thinspace \omega . w \in P . \mathsf{coefs} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hi_mem_coefs
+    (P : Par N)
+    (ω : AffinoidPoint K N) :
+    P.hi ω.w ∈ P.coefs K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DiracMeasureEstimates"]
+    m1["DiracConvergence"]
+    m2["DiracIntegralValues"]
+    m3["DiracSums"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UniversalSymmetry.DiracMeasureEstimates](DiracMeasureEstimates.lean) · [UniversalSymmetry.DiracConvergence](DiracConvergence.lean) · [UniversalSymmetry.DiracIntegralValues](DiracIntegralValues.lean) · [UniversalSymmetry.DiracSums](DiracSums.lean)
 
 ## Files here
 
@@ -78,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UniversalSymmetry.lean | 6 | [UniversalSymmetry/CoefficientLift](CoefficientLift.lean) → [CoefficientValues/UniversalSymmetry](../UniversalSymmetry.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

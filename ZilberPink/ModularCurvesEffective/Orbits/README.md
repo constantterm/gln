@@ -16,11 +16,50 @@ One exit from this directory is [OrbitBound](OrbitBound.lean), imported by [Modu
 
 [Orbits/OrbitBound](OrbitBound.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [OrbitBound.lean](OrbitBound.lean#L415) at line 415
+## Statement of `one_le_V`
 
-~~~lean
-theorem largeGaloisOrbitBound_of (hW : W0) : LargeGaloisOrbitBound := by
-~~~
+In this directory, [Orbits.OrbitBound](OrbitBound.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace V : \mathbb{R} \rbrace$
+
+- $( \mathsf{hV} : 2 \le V )$
+
+The conclusion is
+
+$$
+1 \le V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_le_V
+    {V : ℝ}
+    (hV : 2 ≤ V) :
+    1 ≤ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CountingOrbitStatements"]
+    m1["OrbitBound"]
+    m2["Defs"]
+    m3["Statement"]
+    m4["Reduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ModularCurvesEffective.CountingOrbitStatements](../CountingOrbitStatements.lean) · [Orbits.OrbitBound](OrbitBound.lean) · [ModularCurvesEffective.Defs](../Defs.lean) · [ModularCurvesEffective.Statement](../Statement.lean) · [Assembly.Reduction](../../ModularEffective/Assembly/Reduction.lean)
 
 ## Files here
 
@@ -49,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ModularEffective | 1 | [Orbits/OrbitBound](OrbitBound.lean) → [Assembly/Reduction](../../ModularEffective/Assembly/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

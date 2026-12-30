@@ -16,17 +16,47 @@ One exit from this directory is [CoefficientRing](CoefficientRing.lean), importe
 
 [AdicCompletion/CoefficientRing](CoefficientRing.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoefficientRing.lean](CoefficientRing.lean#L51) at line 51
+## Statement of `mem_P`
 
-~~~lean
-theorem ArtinGalois.TorVanishingStrictness.qFactsC_holds : ArtinGalois.TorVanishingStrictness.QFactsC := by
-~~~
+In this directory, [AdicCompletion.LeftInverse](LeftInverse.lean#L102) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorTorsionFree.lean](TensorTorsionFree.lean#L47) at line 47
+- $( q : Q \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.annulusXTorsionFreeCompleteAllPrimes_holds : ArtinGalois.PadicHodgeTateDualityStatements.AnnulusXTorsionFreeCompleteAllPrimes := by
-~~~
+The conclusion is
+
+$$
+q \in P \thinspace p \leftrightarrow \exists b , ( p : Q \thinspace p ) \cdot b = q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma mem_P
+    (q : Q p) :
+    q ∈ P p ↔ ∃ b, (p : Q p) * b = q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoefficientRing"]
+    m1["LeftInverse"]
+    m2["Cocycles"]
+    m3["SeriesOrders"]
+    m4["TensorTorsionFree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdicCompletion.CoefficientRing](CoefficientRing.lean) · [AdicCompletion.LeftInverse](LeftInverse.lean) · [FrobeniusAnnulus.Cocycles](../../PadicHodgeTheory/FrobeniusAnnulus/Cocycles.lean) · [NeumannSeries.SeriesOrders](../../PadicHodgeTheory/NeumannSeries/SeriesOrders.lean) · [AdicCompletion.TensorTorsionFree](TensorTorsionFree.lean)
 
 ## Files here
 
@@ -55,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [AdicCompletion/CoefficientRing](CoefficientRing.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
 | PadicHodgeTheory | 1 | [AdicCompletion/CoefficientRing](CoefficientRing.lean) → [CompletionSplitting/Main](../../PadicHodgeTheory/CompletionSplitting/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

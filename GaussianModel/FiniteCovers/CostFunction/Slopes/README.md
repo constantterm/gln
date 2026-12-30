@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [CostFunction/Loc
 
 [Slopes/Main](Main.lean) → [Locality/Main](../Locality/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L146) at line 146
+## Statement of `exists_silent`
 
-~~~lean
-theorem exists_target {P : Plane L Z} (G : P.Gauss) (d : HasNoDiffusionPart P.energy P.ι) (r : HasRate P.D P.θ) : ∃ T : Target P, T.toGauss = G := by
-~~~
+In this directory, [Slopes.EnergyCancellation](EnergyCancellation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EnergyCancellation.lean](EnergyCancellation.lean#L114) at line 114
+- $( s : \mathsf{ContDiff} \thinspace \mathbb{R} \thinspace \infty \thinspace A )$
 
-~~~lean
-theorem exists_fills (s : ContDiff ℝ ∞ A) (n : 0 ≤ A) (z : Function.support A = Ioo (-1 / 20) (11 / 20)) :
-~~~
+- $( n : 0 \le A )$
+
+- $( z : \mathsf{Function} . \mathsf{support} \thinspace A = \mathsf{Ioo} \thinspace ( - 1 / 20 ) \thinspace ( 11 / 20 ) )$
+
+The conclusion is
+
+$$
+\exists \Phi , \mathsf{Silent} \thinspace \Phi \land \forall \xi \ge - 1 / 10 , \Phi \thinspace \xi = A \thinspace \xi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_silent
+    (s : ContDiff ℝ ∞ A)
+    (n : 0 ≤ A)
+    (z : Function.support A = Ioo (-1 / 20) (11 / 20)) :
+    ∃ Φ, Silent Φ ∧ ∀ ξ ≥ -1 / 10, Φ ξ = A ξ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Combs"]
+    m1["EnergyCancellation"]
+    m2["Slopes.Main"]
+    m3["Locality.Main"]
+    m4["NarrowProfiles"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[Binomial.Combs](../../../Foundations/Zeros/Binomial/Combs.lean) · [Slopes.EnergyCancellation](EnergyCancellation.lean) · [Slopes.Main](Main.lean) · [Locality.Main](../Locality/Main.lean) · [Binomial.NarrowProfiles](../../../Foundations/Zeros/Binomial/NarrowProfiles.lean)
 
 ## Files here
 
@@ -54,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Locality | 1 | [Slopes/Main](Main.lean) → [Locality/Main](../Locality/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

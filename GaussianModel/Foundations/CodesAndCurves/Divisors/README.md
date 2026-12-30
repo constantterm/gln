@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CodesAndCurves/S
 
 [Divisors/Main](Main.lean) → [Symmetry/Main](../Symmetry/Main.lean) → … 3 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L16) at line 16
+## Statement of `miss_mem`
 
-~~~lean
-structure Cuts (L L' : Lin) [World L] [Sheaves L] [Places L] [World L'] where
-~~~
+In this directory, [Divisors.MeasurableOffsets](MeasurableOffsets.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Refinement.lean](Refinement.lean#L136) at line 136
+- $( c \thinspace z \thinspace P \thinspace a \thinspace \sigma \thinspace v )$
 
-~~~lean
-theorem depth_part {V : L.Div} {E : Set L.Place} (p : 0 ≤ V) (h : Visible E) : ∀ᵐ v, depth (part V E) v = E.indicator (order V) v :=
-~~~
+The conclusion is
+
+$$
+\mathsf{miss} \thinspace S \thinspace c \thinspace z \thinspace P \thinspace a \thinspace \sigma \thinspace v \in \mathsf{Icc} \thinspace 0 \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem miss_mem
+    (c z P a σ v) :
+    miss S c z P a σ v ∈ Icc 0 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["VisibleOffsets"]
+    m1["MeasurableOffsets"]
+    m2["Divisors.Main"]
+    m3["Symmetry.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Divisors.VisibleOffsets](VisibleOffsets.lean) · [Divisors.MeasurableOffsets](MeasurableOffsets.lean) · [Divisors.Main](Main.lean) · [Symmetry.Main](../Symmetry/Main.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 3 | [Divisors/Length](Length.lean) → [Twists/FunctionsOnPlaces](../../../SteinbergRankThree/ConstantExtension/Twists/FunctionsOnPlaces.lean) |
 | Symmetry | 2 | [Divisors/Defs](Defs.lean) → [Symmetry/RichCodes](../Symmetry/RichCodes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

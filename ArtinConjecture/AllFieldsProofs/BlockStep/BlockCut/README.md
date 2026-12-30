@@ -16,17 +16,49 @@ One exit from this directory is [Vanishing](Vanishing.lean), imported by [EveryF
 
 [BlockCut/Vanishing](Vanishing.lean) → [BlockStep/Basic](../../../AllFields/EveryField/BlockStep/Basic.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Vanishing.lean](Vanishing.lean#L89) at line 89
+## Statement of `inj_deg_append`
 
-~~~lean
-theorem cut_vanish (t : Table p ι₀ ι k O) {π : A →+* O} {ϖ : A} {f : k → A} {Y : BoundarySequence A} {Φ : Maps r Y} {g : ℤ}
-~~~
+In this directory, [BlockCut.Injectivity](Injectivity.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Idempotents.lean](Idempotents.lean#L40) at line 40
+- $( \mu \thinspace \nu : \mathsf{List} \thinspace ( \mathsf{Cap} \thinspace r ) )$
 
-~~~lean
-theorem cut_idem (t : Table p ι₀ ι k O) {π : A →+* O} {ϖ : A} {f : k → A} {Y : BoundarySequence A} {op : ι → Y.SequenceOperator}
-~~~
+The conclusion is
+
+$$
+\mathsf{deg} \thinspace ( \mu + + \nu ) = \mathsf{deg} \thinspace \mu + \mathsf{deg} \thinspace \nu
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inj_deg_append
+    (μ ν : List (Cap r)) :
+    deg (μ ++ ν) = deg μ + deg ν
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Idempotents"]
+    m1["Injectivity"]
+    m2["Vanishing"]
+    m3["ComponentRelations"]
+    m4["CycleComponents"]
+    m5["Basic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[BlockCut.Idempotents](Idempotents.lean) · [BlockCut.Injectivity](Injectivity.lean) · [BlockCut.Vanishing](Vanishing.lean) · [BlockCut.ComponentRelations](ComponentRelations.lean) · [BlockCut.CycleComponents](CycleComponents.lean) · [BlockStep.Basic](../../../AllFields/EveryField/BlockStep/Basic.lean)
 
 ## Files here
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 6 | [BlockCut/Annihilation](Annihilation.lean) → [BlockStep/Basic](../../../AllFields/EveryField/BlockStep/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

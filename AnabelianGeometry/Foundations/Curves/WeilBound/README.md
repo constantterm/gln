@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [WeilBound/Main](Main.lean) → [CurveModels/Main](../../Assembly/CurveModels/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `mem_riemannRochSpace_iff_inL₉`
 
-~~~lean
-theorem w1_holds : G.HR.WeilSchmidtFrobenius := G.w1_fin G.FrobeniusTraceFormula.traceFormulaModPrimePower_holds
-~~~
+In this directory, [WeilBound.PoleOrderBasis](PoleOrderBasis.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromTraceFormula.lean](FromTraceFormula.lean#L26) at line 26
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem w1_fin (hTF : FrobeniusTraceFormula.TraceFormulaModPrimePower) : HR.WeilSchmidtFrobenius :=
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₉
+    {D : HDiv k F}
+    {f : F} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BasicProperties"]
+    m1["PoleOrderBasis"]
+    m2["LaurentExpansion"]
+    m3["DivisorSums"]
+    m4["DominantTerm"]
+    m5["GluedRiemannRochSpace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Curves.BasicProperties](../../CurvesGoodReduction/Curves/BasicProperties.lean) · [WeilBound.PoleOrderBasis](PoleOrderBasis.lean) · [ExactForms.LaurentExpansion](../ExactForms/LaurentExpansion.lean) · [UltraproductGenus.DivisorSums](../UltraproductGenus/DivisorSums.lean) · [WeilBound.DominantTerm](DominantTerm.lean) · [GenusOfReduction.GluedRiemannRochSpace](../GenusOfReduction/GluedRiemannRochSpace.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FrobeniusTorsion | 2 | [WeilBound/Defs](Defs.lean) → [FrobeniusTorsion/ReversePolynomial](../FrobeniusTorsion/ReversePolynomial.lean) |
 | LFunctions | 2 | [WeilBound/Defs](Defs.lean) → [OrdinaryCharacters/KummerWords](../../LFunctions/OrdinaryCharacters/KummerWords.lean) |
 | ZetaFunction | 2 | [WeilBound/Defs](Defs.lean) → [ZetaFunction/Counts](../ZetaFunction/Counts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Existence](Existence.lean), imported by [Modula
 
 [Uniformisation/Existence](Existence.lean) → [JInvariant/Surjectivity](../../../../ZilberPink/ModularCurves/JInvariant/Surjectivity.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L422) at line 422
+## Statement of `mem_alg`
 
-~~~lean
-theorem legendreUniformisation_holds : IsogenyEstimate.TranscendenceArgument.U.LegendreUniformisation₂ := legendreUniformisation_aux
-~~~
+In this directory, [Uniformisation.ComplexMultiplication](ComplexMultiplication.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WeierstrassParametrisation.lean](WeierstrassParametrisation.lean#L939) at line 939
+- $( z : \mathbb{C} )$
 
-~~~lean
-theorem U2_holds : IsogenyEstimate.TranscendenceArgument.U.U2 := fun L c =>
-~~~
+Here $\mathbf{N1}$ denotes `algebraicClosure`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \thinspace z \leftrightarrow z \in \mathbf{N1} \thinspace \mathbb{Q} \thinspace \mathbb{C}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_alg
+    (z : ℂ) :
+    IsAlgebraic ℚ z ↔ z ∈ algebraicClosure ℚ ℂ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["ComplexMultiplication"]
+    m2["ScaledLattice"]
+    m3["FieldMapOnPoints"]
+    m4["IsogenyEstimate"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Uniformisation.Part02](Part02.lean) · [Uniformisation.ComplexMultiplication](ComplexMultiplication.lean) · [Uniformisation.ScaledLattice](ScaledLattice.lean) · [LegendreCurve.FieldMapOnPoints](../../LegendreCurve/FieldMapOnPoints.lean) · [MainTheorems.IsogenyEstimate](../../MainTheorems/IsogenyEstimate.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZeroEstimate | 3 | [Uniformisation/WeierstrassParametrisation](WeierstrassParametrisation.lean) → [ZeroEstimate/Main](../ZeroEstimate/Main.lean) |
 | LatticeBounds.lean | 2 | [Uniformisation/Statements](Statements.lean) → [IsogenyEstimate/LatticeBounds](../LatticeBounds.lean) |
 | RootHeightsReduction.lean | 2 | [Uniformisation/Part01](Part01.lean) → [IsogenyEstimate/RootHeightsReduction](../RootHeightsReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

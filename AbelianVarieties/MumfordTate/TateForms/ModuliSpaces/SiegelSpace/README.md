@@ -16,17 +16,48 @@ One exit from this directory is [RationalReductionCred](RationalReductionCred.le
 
 [SiegelSpace/RationalReductionCred](RationalReductionCred.lean) → [AuxiliaryFunction/ZerosCongruence](../../Heights/AuxiliaryFunction/ZerosCongruence.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RationalReductionCred.lean](RationalReductionCred.lean#L93) at line 93
+## Statement of `cred_cx_sub`
 
-~~~lean
-theorem exists_rational_near (g p : ℕ) (hp : p ≠ 0) {ε : ℝ} (hε : 0 < ε) : ∃ C : ℕ,
-~~~
+In this directory, [SiegelSpace.ApproximationErrorCred](ApproximationErrorCred.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickPart.lean](ThickPart.lean#L73) at line 73
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem exists_thick (hF : Facts g) (hg : 0 < g) {k₀ : Mat ℝ (g + g)} (hk : IsSymplecticMatrix k₀) :
-~~~
+- $( A \thinspace B : \mathsf{Mat} \thinspace \mathbb{R} \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{cx} \thinspace ( A - B ) = \mathsf{cx} \thinspace A - \mathsf{cx} \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cred_cx_sub
+    {n : ℕ}
+    (A B : Mat ℝ n) :
+    cx (A - B) = cx A - cx B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RoundingDenominatorsCred"]
+    m1["ApproximationErrorCred"]
+    m2["RationalReductionCred"]
+    m3["ZerosCongruence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SiegelSpace.RoundingDenominatorsCred](RoundingDenominatorsCred.lean) · [SiegelSpace.ApproximationErrorCred](ApproximationErrorCred.lean) · [SiegelSpace.RationalReductionCred](RationalReductionCred.lean) · [AuxiliaryFunction.ZerosCongruence](../../Heights/AuxiliaryFunction/ZerosCongruence.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Heights | 2 | [SiegelSpace/RationalReductionCred](RationalReductionCred.lean) → [AuxiliaryFunction/ZerosCongruence](../../Heights/AuxiliaryFunction/ZerosCongruence.lean) |
 | RealGroups | 2 | [SiegelSpace/ThickPart](ThickPart.lean) → [StabilizerOrbits/ManyRationalPoints](../../RealGroups/StabilizerOrbits/ManyRationalPoints.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

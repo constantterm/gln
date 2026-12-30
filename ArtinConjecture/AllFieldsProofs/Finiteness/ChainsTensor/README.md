@@ -16,11 +16,50 @@ One exit from this directory is [Basic](Basic.lean), imported by [PatchedComplex
 
 [ChainsTensor/Basic](Basic.lean) → [ChartFiniteness/ChainsTensor](../../PatchedComplexes/ChartFiniteness/ChainsTensor.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L179) at line 179
+## Statement of `tmulRightHom_add`
 
-~~~lean
-theorem inv_square {𝒟 : Type*} [Category 𝒟] {a b a' b' : 𝒟} (i : a ≅ b) (i' : a' ≅ b') {f : a ⟶ a'} {g : b ⟶ b'}
-~~~
+In this directory, [ChainsTensor.Basic](Basic.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( V : \mathsf{Rep} . \lbrace 0 \rbrace \thinspace R \thinspace ( \mathsf{GA} \thinspace K \thinspace N ) )$
+
+- $( m \thinspace m^{\prime} : M )$
+
+The conclusion is
+
+$$
+\mathsf{io} \thinspace M \thinspace V \thinspace ( m + m^{\prime} ) = \mathsf{io} \thinspace M \thinspace V \thinspace m + \mathsf{io} \thinspace M \thinspace V \thinspace m^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tmulRightHom_add
+    (V : Rep.{0} R (GA K N))
+    (m m' : M) :
+    io M V (m + m') = io M V m + io M V m'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModules"]
+    m1["Basic"]
+    m2["ChainsTensor"]
+    m3["CompactInduction"]
+    m4["SemilinearTensor"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [ChainsTensor.Basic](Basic.lean) · [ChartFiniteness.ChainsTensor](../../PatchedComplexes/ChartFiniteness/ChainsTensor.lean) · [AlgebraicModule.CompactInduction](../../EveryField/Automorphy/AlgebraicModule/CompactInduction.lean) · [ClosedFibre.SemilinearTensor](../ClosedFibre/SemilinearTensor.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [ChainsTensor/Basic](Basic.lean) → [ChartFiniteness/ChainsTensor](../../PatchedComplexes/ChartFiniteness/ChainsTensor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

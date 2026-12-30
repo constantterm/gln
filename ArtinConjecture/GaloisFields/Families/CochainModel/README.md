@@ -16,17 +16,48 @@ One exit from this directory is [LatticeBasis](LatticeBasis.lean), imported by [
 
 [CochainModel/LatticeBasis](LatticeBasis.lean) → [MinimalModels/ReductionOfCochains](../MinimalModels/ReductionOfCochains.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeBasis.lean](LatticeBasis.lean#L77) at line 77
+## Statement of `qS_hom_apply`
 
-~~~lean
-theorem repr_latticeQuotientMap {𝔞 𝔟 : Ideal (LevelWeightDiamondAlgebra D c n)} (h : 𝔞 ≤ 𝔟) (x : LatticeCoefficientModule D c W0 n 𝔞)
-~~~
+In this directory, [CochainModel.Reduction](Reduction.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $( i : \mathsf{Fin} \thinspace r )$
 
-~~~lean
-theorem ArtinGalois.Fam.ccModelInN_holds : ArtinGalois.Fam.CcModelInN := by
-~~~
+- $( m : M )$
+
+The conclusion is
+
+$$
+( \mathsf{qS} \thinspace \rho \thinspace \rho^{\prime} \thinspace \mathsf{qq} \thinspace \mathsf{hq} \thinspace g \thinspace i ) . \mathsf{hom} \thinspace m = \mathsf{qq} \thinspace m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem qS_hom_apply
+    (i : Fin r)
+    (m : M) :
+    (qS ρ ρ' qq hq g i).hom m = qq m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HomotopyEquivalence"]
+    m1["Reduction"]
+    m2["Differentials"]
+    m3["MatrixComplex"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CochainModel.HomotopyEquivalence](HomotopyEquivalence.lean) · [CochainModel.Reduction](Reduction.lean) · [CochainModel.Differentials](Differentials.lean) · [CochainModel.MatrixComplex](MatrixComplex.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 2 | [CochainModel/Main](Main.lean) → [Ordinary/CochainBaseChange](../../../SolubleLayers/LinearMethod/PatchedFamilies/Ordinary/CochainBaseChange.lean) |
 | MinimalModels | 1 | [CochainModel/LatticeBasis](LatticeBasis.lean) → [MinimalModels/ReductionOfCochains](../MinimalModels/ReductionOfCochains.lean) |
 | Specialization | 1 | [CochainModel/Main](Main.lean) → [Specialization/FreenessCorollary](../Specialization/FreenessCorollary.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

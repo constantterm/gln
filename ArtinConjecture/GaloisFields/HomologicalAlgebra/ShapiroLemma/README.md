@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Families/Natural
 
 [ShapiroLemma/Main](Main.lean) → [NaturalModels/Naturality](../../Families/NaturalModels/Naturality.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `bL_aL_eq_self`
 
-~~~lean
-theorem ArtinGalois.Fam.naturalShapiro_holds : ArtinGalois.Fam.NaturalShapiro := by
-~~~
+In this directory, [ShapiroLemma.ChainMaps](ChainMaps.lean#L57) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DoubleCosetCochains.lean](DoubleCosetCochains.lean#L99) at line 99
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-lemma prod_cochains (hA : IsRep (U := U) A) (n : ℕ) (X : ModuleCat.{0} R)
-~~~
+- $( x : ( \mathsf{Fin} \thinspace n \to S ) \to M )$
+
+The conclusion is
+
+$$
+\mathsf{bL} \thinspace S \thinspace A \thinspace n \thinspace ( \mathsf{aL} \thinspace S \thinspace A \thinspace n \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma bL_aL_eq_self
+    {n : ℕ}
+    (x : (Fin n → S) → M) :
+    bL S A n (aL S A n x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetSection"]
+    m1["ChainMaps"]
+    m2["Homotopy"]
+    m3["ProductComplex"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ShapiroLemma.CosetSection](CosetSection.lean) · [ShapiroLemma.ChainMaps](ChainMaps.lean) · [ShapiroLemma.Homotopy](Homotopy.lean) · [ShapiroLemma.ProductComplex](ProductComplex.lean)
 
 ## Files here
 
@@ -64,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [ShapiroLemma/Main](Main.lean) → [NaturalModels/Naturality](../../Families/NaturalModels/Naturality.lean) |
 | HeckeAlgebras | 1 | [ShapiroLemma/DoubleCosetCochains](DoubleCosetCochains.lean) → [CochainOperators/UnramifiedPlace](../../HeckeAlgebras/CochainOperators/UnramifiedPlace.lean) |
 | SolubleLayers | 1 | [ShapiroLemma/Main](Main.lean) → [Assembly/HidaTower](../../../SolubleLayers/LinearMethod/Assembly/HidaTower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

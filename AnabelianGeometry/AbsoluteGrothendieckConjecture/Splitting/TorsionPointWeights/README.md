@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TorsionPointWeights/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L94) at line 94
+## Statement of `exists_boundary_minor_ne_zero`
 
-~~~lean
-theorem torsionPointWeights_of_tower_of_duality : UniformWeightSurfaceGroups.SubAuxiliaryStatement p → UniformWeightSurfaceGroups.TowerProperty p → FloorSatisfiesDuality p → TorsionPointWeightsExist p :…
-~~~
+In this directory, [TorsionPointWeights.RelationBoundaryDuality](RelationBoundaryDuality.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RowsAsCrossedHoms.lean](RowsAsCrossedHoms.lean#L100) at line 100
+- $( A : \mathsf{ChainFormData} \thinspace p )$
 
-~~~lean
-theorem isCoc_eq_of_eq_on_generators₂ {W : Subgroup F} (hWo : IsOpen (W : Set F)) (hPW : AbsoluteGrothendieck.SecondMomentDistributions.ProP p W) {g h : ℕ}
-~~~
+- $( \mathsf{hA} : A . \mathsf{Ok} )$
+
+- $\lbrace i \thinspace j : \mathsf{Fin} \thinspace A . h \rbrace$
+
+- $( \mathsf{hij} : i \ne j )$
+
+The conclusion is
+
+$$
+\exists a \thinspace b , A . \delta \thinspace a \thinspace i \cdot A . \delta \thinspace b \thinspace j - A . \delta \thinspace b \thinspace i \cdot A . \delta \thinspace a \thinspace j \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_boundary_minor_ne_zero
+    (A : ChainFormData p)
+    (hA : A.Ok)
+    {i j : Fin A.h}
+    (hij : i ≠ j) :
+    ∃ a b, A.δ a i * A.δ b j - A.δ b i * A.δ a j ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulVectors"]
+    m1["RelationBoundaryDuality"]
+    m2["LinearTerms<br/>TrivialCharacter"]
+    m3["Basic"]
+    m4["ValuesOnChains"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TorsionPointWeights.KoszulVectors](KoszulVectors.lean) · [TorsionPointWeights.RelationBoundaryDuality](RelationBoundaryDuality.lean) · [TorsionPointWeights.LinearTermsTrivialCharacter](LinearTermsTrivialCharacter.lean) · [ChainComplexLemmas.Basic](../ChainComplexLemmas/Basic.lean) · [TorsionPointWeights.ValuesOnChains](ValuesOnChains.lean)
 
 ## Files here
 
@@ -68,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CharacterSplitting | 2 | [TorsionPointWeights/ValuesOnChains](ValuesOnChains.lean) → [CharacterSplitting/IsotypicParts](../CharacterSplitting/IsotypicParts.lean) |
 | ChainAction | 1 | [TorsionPointWeights/RowsAsCrossedHoms](RowsAsCrossedHoms.lean) → [ChainAction/ChainExistence](../ChainAction/ChainExistence.lean) |
 | TransferStatements.lean | 1 | [TorsionPointWeights/Main](Main.lean) → [Splitting/TransferStatements](../TransferStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

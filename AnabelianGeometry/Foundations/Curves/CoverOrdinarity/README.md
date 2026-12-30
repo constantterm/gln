@@ -16,17 +16,52 @@ One exit from this directory is [CharacterPartsFiniteGroup](CharacterPartsFinite
 
 [CoverOrdinarity/CharacterPartsFiniteGroup](CharacterPartsFiniteGroup.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterPartsFiniteGroup.lean](CharacterPartsFiniteGroup.lean#L9) at line 9
+## Statement of `ordinarity_glue`
 
-~~~lean
-theorem ramanujanPartCartierDecomposition_of (hAu0 : CurveAutomorphismProperties) (hCa0 : CartierOperatorStatement) : RamanujanPartCartierDecomposition := by
-~~~
+In this directory, [CoverOrdinarity.Main](Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterPartsStatement.lean](CharacterPartsStatement.lean#L22) at line 22
+- $( \mathsf{hC} : \mathsf{OdC} )$
 
-~~~lean
-theorem exists_orderOf_apply_eq_orderOf {Ω G : Type} [Field Ω] [Group G] [Fintype G] (χ : G →* Ωˣ) :
-~~~
+- $( \mathsf{hB} : \mathsf{OdB} )$
+
+The conclusion is
+
+$$
+\mathsf{OdL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ordinarity_glue
+    (hC : OdC)
+    (hB : OdB) :
+    OdL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RamanujanIdempotent"]
+    m1["CoverOrdinarity.Main"]
+    m2["Statement"]
+    m3["Part01"]
+    m4["CoverEigenforms.Main"]
+    m5["CoverPairing.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CoverOrdinarity.RamanujanIdempotent](RamanujanIdempotent.lean) · [CoverOrdinarity.Main](Main.lean) · [CoverOrdinarity.Statement](Statement.lean) · [CoverEigenforms.Part01](../CoverEigenforms/Part01.lean) · [CoverEigenforms.Main](../CoverEigenforms/Main.lean) · [CoverPairing.Main](../CoverPairing/Main.lean)
 
 ## Files here
 
@@ -71,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IsotypicPicard | 3 | [CoverOrdinarity/CharacterPartsStatement](CharacterPartsStatement.lean) → [IsotypicPicard/CartierInjectiveCoverStatement](../IsotypicPicard/CartierInjectiveCoverStatement.lean) |
 | OrdinaryCharacters | 2 | [CoverOrdinarity/KummerDivisorMultiples](KummerDivisorMultiples.lean) → [OrdinaryCharacters/GenericClass](../OrdinaryCharacters/GenericClass.lean) |
 | Assembly | 1 | [CoverOrdinarity/CharacterPartsFiniteGroup](CharacterPartsFiniteGroup.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

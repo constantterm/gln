@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CMField
 
 [LiftingOverCMFields/Main](Main.lean) → [CMFields/FontaineMazurFromComparison](../CMFields/FontaineMazurFromComparison.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `localGlobal_at_p_of_vanishing`
 
-~~~lean
-theorem lifting_local_global_galois_rep_all_hold : ModularityOverCMFields.ModularityLiftingOnePlaceBound ∧ ModularityOverCMFields.LGp ∧ ModularityOverCMFields.Lift ∧ ModularityOverCMFields.Lift1U ∧ Modu…
-~~~
+In this directory, [LiftingOverCMFields.FromVanishing](FromVanishing.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FromVanishing.lean](FromVanishing.lean#L8) at line 8
+- $( \mathsf{hV} : \mathbf{N1} . \mathsf{Van} )$
 
-~~~lean
-theorem crystalline_galois_rep_of_vanishing (hV : MiddleDegreeVanishing.Van) (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep := crystalline_galois_rep_of_degree…
-~~~
+Here $\mathbf{N1}$ denotes `MiddleDegreeVanishing`, $\mathbf{N2}$ denotes `ModularityOverCMFields`.
+
+The conclusion is
+
+$$
+\mathbf{N2} . \mathsf{LGp}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localGlobal_at_p_of_vanishing
+    (hV : MiddleDegreeVanishing.Van) :
+    ModularityOverCMFields.LGp
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromDegreeShifting"]
+    m1["FromVanishing"]
+    m2["DegreeOneModuli"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LiftingOverCMFields.FromDegreeShifting](FromDegreeShifting.lean) · [LiftingOverCMFields.FromVanishing](FromVanishing.lean) · [ChevalleyCongruence.DegreeOneModuli](../../ClassFieldTheory/ChevalleyCongruence/DegreeOneModuli.lean) · [LiftingOverCMFields.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CMFields | 1 | [LiftingOverCMFields/Main](Main.lean) → [CMFields/FontaineMazurFromComparison](../CMFields/FontaineMazurFromComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

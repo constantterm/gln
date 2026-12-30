@@ -16,17 +16,47 @@ One exit from this directory is [WeightOneCharacter](WeightOneCharacter.lean), i
 
 [CyclotomicCharacterPeriods/WeightOneCharacter](WeightOneCharacter.lean) → [DeterminantFactorization/AssociativityTheorem](../DeterminantFactorization/AssociativityTheorem.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [WeightOneCharacter.lean](WeightOneCharacter.lean#L21) at line 21
+## Statement of `frobeniusIterate_zero₂`
 
-~~~lean
-theorem lubinTatePeriods_holds (p : ℕ) [Fact p.Prime] : LubinTatePeriods p := lubinTatePeriods_of_periodsPointwise (periodsPointwise_holds p)
-~~~
+In this directory, [CyclotomicCharacterPeriods.ThetaFrobeniusIterates](ThetaFrobeniusIterates.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L9) at line 9
+- $( a : \mathbf{N1} \thinspace p \thinspace k )$
 
-~~~lean
-def LubinTatePeriods : Prop := ∀ (n : ℕ) (ζ : PadicAlgCl p), 0 < n → IsPrimitiveRoot ζ (p ^ n) →
-~~~
+Here $\mathbf{N1}$ denotes `cyclotomicWittRing`, $\mathbf{N2}$ denotes `frobeniusIterate`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace k \thinspace 0 \thinspace a = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frobeniusIterate_zero₂
+    (a : cyclotomicWittRing p k) :
+    frobeniusIterate p k 0 a = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaSolution<br/>Nonvanishing"]
+    m1["ThetaFrobeniusIterates"]
+    m2["ThetaValues"]
+    m3["WeightOneCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CyclotomicCharacterPeriods.ThetaSolutionNonvanishing](ThetaSolutionNonvanishing.lean) · [CyclotomicCharacterPeriods.ThetaFrobeniusIterates](ThetaFrobeniusIterates.lean) · [CyclotomicCharacterPeriods.ThetaValues](ThetaValues.lean) · [CyclotomicCharacterPeriods.WeightOneCharacter](WeightOneCharacter.lean)
 
 ## Files here
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeterminantFactorization | 2 | [CyclotomicCharacterPeriods/WeightOneCharacter](WeightOneCharacter.lean) → [DeterminantFactorization/AssociativityTheorem](../DeterminantFactorization/AssociativityTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

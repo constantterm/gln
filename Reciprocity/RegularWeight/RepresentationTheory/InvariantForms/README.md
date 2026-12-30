@@ -16,17 +16,52 @@ One exit from this directory is [TruncatedExponential](TruncatedExponential.lean
 
 [InvariantForms/TruncatedExponential](TruncatedExponential.lean) → [CompatibleSystems/KroneckerProduct](../../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/KroneckerProduct.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TruncatedExponential.lean](TruncatedExponential.lean#L481) at line 481
+## Statement of `rightTranslation_mul`
 
-~~~lean
-theorem charpoly_free (σ : G →* GL m K) (g : G)
-~~~
+In this directory, [InvariantForms.RightTranslation](RightTranslation.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProductIrreducibility.lean](TensorProductIrreducibility.lean#L830) at line 830
+- $( g \thinspace h : \mathsf{Matrix} \thinspace \iota \thinspace \iota \thinspace F )$
 
-~~~lean
-theorem grothendieckMonodromyUnipotent_holds : GrothendieckMonodromyUnipotent := DeRhamReciprocity.GrothendieckMonodromy.mono
-~~~
+- $( f : \mathsf{MvPolynomial} \thinspace ( \iota \times \iota ) \thinspace F )$
+
+The conclusion is
+
+$$
+\mathsf{rT} \thinspace ( g \cdot h ) \thinspace f = \mathsf{rT} \thinspace g \thinspace ( \mathsf{rT} \thinspace h \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rightTranslation_mul
+    (g h : Matrix ι ι F)
+    (f : MvPolynomial (ι × ι) F) :
+    rT (g * h) f = rT g (rT h f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TruncatedExponential"]
+    m1["RightTranslation"]
+    m2["Defs"]
+    m3["BlockSumField"]
+    m4["FormsOnIsotypicSums"]
+    m5["NilpotentElements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[InvariantForms.TruncatedExponential](TruncatedExponential.lean) · [InvariantForms.RightTranslation](RightTranslation.lean) · [PolarisedPair.Defs](../../GaloisRepresentations/PolarisedPair/Defs.lean) · [PolarisedPair.BlockSumField](../../GaloisRepresentations/PolarisedPair/BlockSumField.lean) · [InvariantForms.FormsOnIsotypicSums](FormsOnIsotypicSums.lean) · [PolarisedPair.NilpotentElements](../../GaloisRepresentations/PolarisedPair/NilpotentElements.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 1 | [InvariantForms/FormsOnIsotypicSums](FormsOnIsotypicSums.lean) → [Refinements/SphericalGeneration](../../HeckeAlgebras/Refinements/SphericalGeneration.lean) |
 | PadicHodgeTheory | 1 | [InvariantForms/TruncatedExponential](TruncatedExponential.lean) → [BlockWeights/GluingWeights](../../PadicHodgeTheory/BlockWeights/GluingWeights.lean) |
 | Results | 1 | [InvariantForms/TruncatedExponential](TruncatedExponential.lean) → [CompatibleSystems/KroneckerProduct](../../../../Results/Clauses/GaloisRepresentations/CompatibleSystems/KroneckerProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

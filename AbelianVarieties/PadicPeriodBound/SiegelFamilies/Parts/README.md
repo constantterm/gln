@@ -16,17 +16,47 @@ One exit from this directory is [Rows](Rows.lean), imported by [Family/Varieties
 
 [Parts/Rows](Rows.lean) → [Varieties/Steps](../../../../AnabelianGeometry/ProPReciprocityLaw/Family/Varieties/Steps.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Rows.lean](Rows.lean#L93) at line 93
+## Statement of `parts_lemma13`
 
-~~~lean
-theorem head4_of (H : Head3) (h : Degree 1) (a : MoveStmt) (b : PartsDef4) (w : PowStmt) (o : OneJoin) : Head4 :=
-~~~
+In this directory, [Parts.Part02Law](Part02Law.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L40) at line 40
+- $( a \thinspace b : \mathsf{Fin} \thinspace ( g + g ) \to \mathbb{Z} )$
 
-~~~lean
-theorem powStmt_of (hS : Stk) (hL : LawRow) (hP : PreRow) (hB : BrgRow) (hK : KleinRow) (hA : ApartRow) : PowStmt := by
-~~~
+Here $\mathbf{N1}$ denotes `IntegralBilinearForm`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace a \thinspace b = - \mathbf{N1} \thinspace b \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem parts_lemma13
+    (a b : Fin (g + g) → ℤ) :
+    IntegralBilinearForm a b = -IntegralBilinearForm b a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part03"]
+    m1["Part02Law"]
+    m2["NullValues"]
+    m3["One"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Parts.Part03](Part03.lean) · [Parts.Part02Law](Part02Law.lean) · [Discs.NullValues](../Discs/NullValues.lean) · [SiegelFamilies.One](../One.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Endomorphisms | 2 | [Parts/Rows](Rows.lean) → [Endomorphisms/ShiftLaws](../Endomorphisms/ShiftLaws.lean) |
 | PowerOfFamily | 2 | [Parts/Rows](Rows.lean) → [PowerOfFamily/BlockMatrices](../PowerOfFamily/BlockMatrices.lean) |
 | Tensors | 2 | [Parts/Rows](Rows.lean) → [Tensors/WeightZero](../Tensors/WeightZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

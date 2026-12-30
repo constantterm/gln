@@ -16,17 +16,52 @@ One exit from this directory is [SphericalLine](SphericalLine.lean), imported by
 
 [UnitaryAscent/SphericalLine](SphericalLine.lean) → [Conjugates/NewVector](../../../../Reciprocity/LocalLanglands/Conjugates/NewVector.lean) → [RankTwo/ClozelConjugation](../../../../GaussianModel/RankTwo/ClozelConjugation.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SphericalLine.lean](SphericalLine.lean#L26) at line 26
+## Statement of `mem_fx_iff₂`
 
-~~~lean
-theorem sph_le_one (ρ : Rp (GLv (Fin N) w)) (g : ρ.Good) : Module.finrank ℂ (fx ρ (SymplecticTransfer.IntegralGLSubgroup w (Fin N))) ≤ 1 := by
-~~~
+In this directory, [UnitaryAscent.InertExponentBound](InertExponentBound.lean#L343) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertExponentBound.lean](InertExponentBound.lean#L820) at line 820
+- $\lbrace J : \mathsf{Subgroup} \thinspace G \rbrace$
 
-~~~lean
-theorem Lift.gen (hv : Fin' Jv) {s : X → Γ} {y} (hy : y ∈ up M i (⊤ : Submodule ℂ σ.Y)) :
-~~~
+- $\lbrace y : M . Y \rbrace$
+
+The conclusion is
+
+$$
+y \in \mathsf{fx} \thinspace M \thinspace J \leftrightarrow \forall k \in J , M . \pi \thinspace k \thinspace y = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_fx_iff₂
+    {J : Subgroup G}
+    {y : M.Y} :
+    y ∈ fx M J ↔ ∀ k ∈ J, M.π k y = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertHeckeOperators"]
+    m1["InertExponentBound"]
+    m2["ConvolutionOperators"]
+    m3["PositiveForms"]
+    m4["Lemmas"]
+    m5["SplitPlaceLevels"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryBaseChange.InertHeckeOperators](../UnitaryBaseChange/InertHeckeOperators.lean) · [UnitaryAscent.InertExponentBound](InertExponentBound.lean) · [Characters.ConvolutionOperators](../../PadicGroups/Characters/ConvolutionOperators.lean) · [UnitaryRepresentations.PositiveForms](../../RepresentationTheory/UnitaryRepresentations/PositiveForms.lean) · [UnitaryAscent.Lemmas](Lemmas.lean) · [DefiniteUnitary.SplitPlaceLevels](../../AutomorphicForms/DefiniteUnitary/SplitPlaceLevels.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 9 | [UnitaryAscent/LocalComponents](LocalComponents.lean) → [TypeMultiplicity/IsotypicVectors](../../../../ArtinConjecture/AllFieldsProofs/AdelicLevels/TypeMultiplicity/IsotypicVectors.lean) |
 | Reciprocity | 7 | [UnitaryAscent/SphericalLine](SphericalLine.lean) → [Conjugates/NewVector](../../../../Reciprocity/LocalLanglands/Conjugates/NewVector.lean) |
 | Assembly | 2 | [UnitaryAscent/Main](Main.lean) → [UnitaryBaseChange/ConditionalLift](../../Assembly/UnitaryBaseChange/ConditionalLift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

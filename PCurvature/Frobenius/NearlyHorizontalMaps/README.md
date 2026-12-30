@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Frobe
 
 [NearlyHorizontalMaps/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `derivative_ser`
 
-~~~lean
-theorem exists_rough {V : (F ≃ₐ[ℚ] F) → Sys F ι} (hV : Conjugates V) (𝓜 : Model V) :
-~~~
+In this directory, [NearlyHorizontalMaps.PrimitiveRationalMap](PrimitiveRationalMap.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetBounds.lean](JetBounds.lean#L73) at line 73
+- $( f : O [ X ] )$
 
-~~~lean
-theorem eventually_stable_bound (hG : S.IsG) (hI : S.Irred) : ∀ᶠ w : ℕ in atTop, ∀ (K : Type) [Field K] (v : Valuation K ℝ≥0), Usual v → ∀ j : F →+* K, ∀ n ≠ 0,
-~~~
+The conclusion is
+
+$$
+( \mathsf{ser} \thinspace K \thinspace f ) . \mathsf{derivative} = \mathsf{ser} \thinspace K \thinspace f . \mathsf{derivative}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem derivative_ser
+    (f : O[X]) :
+    (ser K f).derivative = ser K f.derivative
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussNorm"]
+    m1["PrimitiveRationalMap"]
+    m2["Operations"]
+    m3["Divisibility"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NearlyHorizontalMaps.GaussNorm](GaussNorm.lean) · [NearlyHorizontalMaps.PrimitiveRationalMap](PrimitiveRationalMap.lean) · [Basic.Operations](../../Basic/Operations.lean) · [Frobenius.Divisibility](../Divisibility.lean) · [NearlyHorizontalMaps.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | UnitRoots.lean | 1 | [NearlyHorizontalMaps/Main](Main.lean) → [Frobenius/UnitRoots](../UnitRoots.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

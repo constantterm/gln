@@ -16,17 +16,49 @@ One exit from this directory is [FieldMapOnPoints](FieldMapOnPoints.lean), impor
 
 [LegendreCurve/FieldMapOnPoints](FieldMapOnPoints.lean) → [GaloisOrbits/Statements](../../../ZilberPink/ModularCurves/GaloisOrbits/Statements.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FieldMapOnPoints.lean](FieldMapOnPoints.lean#L13) at line 13
+## Statement of `wt_cases`
 
-~~~lean
-theorem legendre_fieldMap_injective_addHom : IsogenyEstimate.C.C1a := by
-~~~
+In this directory, [LegendreCurve.UnitSubgroup](UnitSubgroup.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statements.lean](Statements.lean#L16) at line 16
+- $( a : \mathsf{WithTop} \thinspace \mathbb{Z} )$
 
-~~~lean
-def C1a : Prop :=
-~~~
+The conclusion is
+
+$$
+a = \top \lor \exists n : \mathbb{Z} , a = ( n : \mathsf{WithTop} \thinspace \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem wt_cases
+    (a : WithTop ℤ) :
+    a = ⊤ ∨ ∃ n : ℤ, a = (n : WithTop ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["UnitSubgroup"]
+    m2["ValuationBound"]
+    m3["AdditionFormulas"]
+    m4["FunctionField"]
+    m5["PlaceBoundDescent"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LegendreCurve.Statements](Statements.lean) · [LegendreCurve.UnitSubgroup](UnitSubgroup.lean) · [LegendreCurve.ValuationBound](ValuationBound.lean) · [LegendreCurve.AdditionFormulas](AdditionFormulas.lean) · [Lifting.FunctionField](../Lifting/FunctionField.lean) · [Assembly.PlaceBoundDescent](../Assembly/PlaceBoundDescent.lean)
 
 ## Files here
 
@@ -72,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifting | 7 | [LegendreCurve/FieldMapOnPoints](FieldMapOnPoints.lean) → [Lifting/FunctionField](../Lifting/FunctionField.lean) |
 | Velu | 5 | [LegendreCurve/ComplexBound](ComplexBound.lean) → [Velu/VeluHeight](../Velu/VeluHeight.lean) |
 | ZilberPink | 3 | [LegendreCurve/FieldMapOnPoints](FieldMapOnPoints.lean) → [GaloisOrbits/Statements](../../../ZilberPink/ModularCurves/GaloisOrbits/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

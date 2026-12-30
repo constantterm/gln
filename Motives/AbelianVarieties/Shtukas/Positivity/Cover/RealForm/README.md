@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [Positivity/Cover
 
 [RealForm/Main](Main.lean) → [Cover/Main](../Main.lean) → … 4 modules … → [Results/Definitions](../../../../../../Results/Definitions.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `exists_charpoly`
 
-~~~lean
-theorem exists_cover (F : Fit Zn c γ) (m : Motive) : ∃ (G : QGroup) (π₀ : Onto 𝒵 (Z.flow G)) (r : URep G),
-~~~
+In this directory, [RealForm.WeilMatrices](WeilMatrices.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnitaryToReal.lean](UnitaryToReal.lean#L38) at line 38
+- $\lbrace P : \mathbb{Z} [ X ] \rbrace$
 
-~~~lean
-theorem Form.exists_real {m : Motive} {I : 𝒲.In S} {X : Colours 𝒲} {π₀ : Onto 𝒵 (Z.flow X.G)} (F : Form c γ m π₀) (t : Tied Zn c γ)
-~~~
+- $( h : P . \mathsf{Monic} )$
+
+- $( e : P . \mathsf{natDegree} = \mathsf{Fintype} . \mathsf{card} \thinspace n )$
+
+The conclusion is
+
+$$
+\exists M : \mathsf{Matrix} \thinspace n \thinspace n \thinspace \mathbb{Z} , M . \mathsf{charpoly} = P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_charpoly
+    {P : ℤ[X]}
+    (h : P.Monic)
+    (e : P.natDegree = Fintype.card n) :
+    ∃ M : Matrix n n ℤ, M.charpoly = P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeilPolynomial"]
+    m1["WeilMatrices"]
+    m2["UnitaryToReal"]
+    m3["UnitaryRepresentation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RealForm.WeilPolynomial](WeilPolynomial.lean) · [RealForm.WeilMatrices](WeilMatrices.lean) · [RealForm.UnitaryToReal](UnitaryToReal.lean) · [RealForm.UnitaryRepresentation](UnitaryRepresentation.lean)
 
 ## Files here
 
@@ -63,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [RealForm/Main](Main.lean) → [Cover/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [StableData](StableData.lean), imported by [Gamm
 
 [SphericalLifts/StableData](StableData.lean) → [StableCategory/Instance](../StableCategory/Instance.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [StableData.lean](StableData.lean#L35) at line 35
+## Statement of `exists_diff`
 
-~~~lean
-theorem wittLaws : WittLaws p I J where
-~~~
+In this directory, [SphericalLifts.SuspensionRoofs](SuspensionRoofs.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Picard.lean](Picard.lean#L79) at line 79
+- $( e : \mathbb{Z} )$
 
-~~~lean
-theorem smashProductLift_sqrt (hp : p ≠ 2) (β : U.Tens U U) (a) (h : GSph (smashProductLift β a a) (sphericalWittLift o.toMeans) 0 fun _ z => z) : GSph a (sphericalWittLift o.toMeans) 0 fun _ z => z := by
-~~~
+The conclusion is
+
+$$
+\exists m \thinspace n : \mathbb{N} , m = n + e
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_diff
+    (e : ℤ) :
+    ∃ m n : ℕ, m = n + e
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SuspensionChains"]
+    m1["SuspensionRoofs"]
+    m2["Comparison"]
+    m3["Links"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[SphericalLifts.SuspensionChains](SuspensionChains.lean) · [SphericalLifts.SuspensionRoofs](SuspensionRoofs.lean) · [SphericalLifts.Comparison](Comparison.lean) · [Ladders.Links](../../SphereSpectrum/Patching/Ladders/Links.lean)
 
 ## Files here
 
@@ -74,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IntegralLifts | 3 | [SphericalLifts/StableData](StableData.lean) → [IntegralLifts/ChainData](../IntegralLifts/ChainData.lean) |
 | SphericalWittVectors | 2 | [SphericalLifts/Comparison](Comparison.lean) → [SphericalWittVectors/RigidLift](../SphericalWittVectors/RigidLift.lean) |
 | StableCategory | 2 | [SphericalLifts/Picard](Picard.lean) → [StableCategory/Instance](../StableCategory/Instance.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

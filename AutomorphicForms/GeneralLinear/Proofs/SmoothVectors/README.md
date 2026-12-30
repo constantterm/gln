@@ -16,17 +16,51 @@ One exit from this directory is [CongruenceNeighbourhoods](CongruenceNeighbourho
 
 [SmoothVectors/CongruenceNeighbourhoods](CongruenceNeighbourhoods.lean) → [Twists/UnramifiedCharacter](../IwahoriForms/Twists/UnramifiedCharacter.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CongruenceNeighbourhoods.lean](CongruenceNeighbourhoods.lean#L29) at line 29
+## Statement of `smooth_iff_orbit_smooth`
 
-~~~lean
-theorem near_inv (C : AdelicGLComponentProperties k n) {S : Set (Pl k)} {M} {x : G k n} (h : Near S 0 M x) : Near S 0 M x⁻¹ :=
-~~~
+In this directory, [SmoothVectors.TranslateDifferenceBound](TranslateDifferenceBound.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TranslateDifferenceBound.lean](TranslateDifferenceBound.lean#L91) at line 91
+- $\lbrace w : \mathbf{N1} \thinspace k \thinspace n \rbrace$
 
-~~~lean
-theorem coefficient_rightTranslate [AdeleTopologyProperties k] {c : k} (h : CoefficientOperatorProperties k n c) (p y) (w : AdelicBoundedContinuous k n) (g) : co c p (RightTranslationOperator₂ y w) g = …
-~~~
+Here $\mathbf{N1}$ denotes `AdelicBoundedContinuous`, $\mathbf{N2}$ denotes `SmoothVectorOrbitMap`.
+
+The conclusion is
+
+$$
+\mathsf{IsSmoothVector}_{3} \thinspace w \leftrightarrow \mathbf{N2} . \mathsf{IsSmoothVector}_{2} \thinspace ( \mathsf{pE} \thinspace k \thinspace n ) \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem smooth_iff_orbit_smooth
+    {w : AdelicBoundedContinuous k n} :
+    IsSmoothVector₃ w ↔ SmoothVectorOrbitMap.IsSmoothVector₂ (pE k n) w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GardingDensity"]
+    m1["TranslateDifferenceBound"]
+    m2["Statement"]
+    m3["CongruenceNeighbourhoods"]
+    m4["Kirillov<br/>ArchimedeanSupport"]
+    m5["RightTranslation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymmetricFunctions.GardingDensity](../SymmetricFunctions/GardingDensity.lean) · [SmoothVectors.TranslateDifferenceBound](TranslateDifferenceBound.lean) · [SmoothVectors.Statement](../../SmoothVectors/Statement.lean) · [SmoothVectors.CongruenceNeighbourhoods](CongruenceNeighbourhoods.lean) · [SmoothVectors.KirillovArchimedeanSupport](KirillovArchimedeanSupport.lean) · [SmoothVectors.RightTranslation](RightTranslation.lean)
 
 ## Files here
 
@@ -70,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EisensteinSums | 5 | [SmoothVectors/CongruenceNeighbourhoods](CongruenceNeighbourhoods.lean) → [TranslateSums/Main](../EisensteinSums/TranslateSums/Main.lean) |
 | ArchimedeanModels | 3 | [SmoothVectors/TranslateDifferenceBound](TranslateDifferenceBound.lean) → [ConvolutionOperators/Smoothness](../ArchimedeanModels/RealGroups/ConvolutionOperators/Smoothness.lean) |
 | ArchimedeanParameters | 3 | [SmoothVectors/Smoothing](Smoothing.lean) → [Level/CentralCharacter](../ArchimedeanParameters/Level/CentralCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,56 @@ One exit from this directory is [LowDegreeVanishing](LowDegreeVanishing.lean), i
 
 [CochainModel/LowDegreeVanishing](LowDegreeVanishing.lean) → [SignLemma/Main](../SignLemma/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowDegreeVanishing.lean](LowDegreeVanishing.lean#L17) at line 17
+## Statement of `isFin_iff`
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.cochLowB_holds : ArtinGalois.HarmonicFormComparison.CochLowB := by
-~~~
+In this directory, [CochainModel.HeckeStability](HeckeStability.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckeStability.lean](HeckeStability.lean#L109) at line 109
+$$
+\lbrace u : \mathsf{FiniteAdelicGL}_{11} \thinspace D \rbrace
+$$
 
-~~~lean
-theorem ArtinGalois.HarmonicFormComparison.cochainModelHeckeStable_holds : ArtinGalois.HarmonicFormComparison.CochainModelHeckeStable := by
-~~~
+- $\lbrace h : \mathbf{N1} . G \thinspace D . K \thinspace D . N \rbrace$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\mathsf{IsFinPartA} \thinspace D \thinspace u \thinspace h \leftrightarrow ( \mathsf{pI} \thinspace D ) . \mathsf{mapMatrix} \thinspace h . \mathsf{val} = 1 \land ( \mathsf{pF} \thinspace D ) . \mathsf{mapMatrix} \thinspace h . \mathsf{val} = u . \mathsf{val}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isFin_iff
+    {u : FiniteAdelicGL₁₁ D}
+    {h : RamanujanSelberg.G D.K D.N} :
+    IsFinPartA D u h ↔ (pI D).mapMatrix h.val = 1 ∧ (pF D).mapMatrix h.val = u.val
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RightTranslates"]
+    m1["HeckeStability"]
+    m2["GlobalOperatorExistence"]
+    m3["HeckeStability<br/>Restriction"]
+    m4["FactorisedWhittaker"]
+    m5["FromHypotheses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[EllipticConjugatePlace.RightTranslates](../EllipticConjugatePlace/RightTranslates.lean) · [CochainModel.HeckeStability](HeckeStability.lean) · [SelectedVectors.GlobalOperatorExistence](../../HeckeAlgebras/SelectedVectors/GlobalOperatorExistence.lean) · [CochainModel.HeckeStabilityRestriction](../../Statements/CochainModel/HeckeStabilityRestriction.lean) · [LocalComponents.FactorisedWhittaker](../LocalComponents/FactorisedWhittaker.lean) · [SignLemma.FromHypotheses](../SignLemma/FromHypotheses.lean)
 
 ## Files here
 
@@ -63,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 3 | [CochainModel/Cochains](Cochains.lean) → [Assembly/FixedPrimesPreliminaries](../../../SolubleLayers/LinearMethod/Assembly/FixedPrimesPreliminaries.lean) |
 | HarmonicForms | 1 | [CochainModel/HeckeStability](HeckeStability.lean) → [HarmonicForms/TranslationDifferential](../HarmonicForms/TranslationDifferential.lean) |
 | LocalComponents | 1 | [CochainModel/HeckeStability](HeckeStability.lean) → [LocalComponents/FactorisedWhittaker](../LocalComponents/FactorisedWhittaker.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

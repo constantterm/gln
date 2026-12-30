@@ -16,17 +16,49 @@ One exit from this directory is [InducedBound](InducedBound.lean), imported by [
 
 [ClosedSpan/InducedBound](InducedBound.lean) → [LocalParameters/ExtensionComposition](../../GaloisRepresentations/LocalParameters/ExtensionComposition.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InducedBound.lean](InducedBound.lean#L117) at line 117
+## Statement of `ind_add`
 
-~~~lean
-theorem bd_ind {ϑ : ℝ} {b : Dat K} (hb : Bd ϑ b) : Bd ϑ (ind F b) := by
-~~~
+In this directory, [ClosedSpan.FiniteNorm](FiniteNorm.lean#L121) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NearSatake.lean](NearSatake.lean#L164) at line 164
+- $( a \thinspace b : \mathsf{Dat} \thinspace K )$
 
-~~~lean
-theorem sat_near (hM : ArtinGalois.LocalGlobalCompatibilityInputs.Main) (hBa : Base) (f : RamanujanSelberg.Form F) (hf : Sph f.φ) :
-~~~
+The conclusion is
+
+$$
+\mathsf{ind} \thinspace F \thinspace ( a + b ) = \mathsf{ind} \thinspace F \thinspace a + \mathsf{ind} \thinspace F \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ind_add
+    (a b : Dat K) :
+    ind F (a + b) = ind F a + ind F b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateOrthogonality"]
+    m1["FiniteNorm"]
+    m2["NumberTheoreticLemmas"]
+    m3["IntermediateStatements"]
+    m4["IntegralScalarProducts"]
+    m5["Approximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedSpan.ApproximateOrthogonality](ApproximateOrthogonality.lean) · [ClosedSpan.FiniteNorm](FiniteNorm.lean) · [CuspFormVectors.NumberTheoreticLemmas](../../../../Functoriality/SmallRank/AutomorphicForms/CuspFormVectors/NumberTheoreticLemmas.lean) · [BaseChange.IntermediateStatements](../../Statements/BaseChange/IntermediateStatements.lean) · [ClosedSpan.IntegralScalarProducts](IntegralScalarProducts.lean) · [ClosedSpan.Approximation](Approximation.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassFieldTheory | 1 | [ClosedSpan/TrivialBaseChange](TrivialBaseChange.lean) → [SmallPlaceValues/ArtinRestriction](../../ClassFieldTheory/SmallPlaceValues/ArtinRestriction.lean) |
 | Families | 1 | [ClosedSpan/GaloisConjugation](GaloisConjugation.lean) → [FamilyModel/InvariantRamification](../../Families/FamilyModel/InvariantRamification.lean) |
 | LFunctions | 1 | [ClosedSpan/NearSatake](NearSatake.lean) → [ArchimedeanParameters/FiniteOrderCharacters](../../LFunctions/ArchimedeanParameters/FiniteOrderCharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

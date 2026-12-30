@@ -16,17 +16,53 @@ One exit from this directory is [FirstOrderPoints](FirstOrderPoints.lean), impor
 
 [LevelStructures/FirstOrderPoints](FirstOrderPoints.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstOrderPoints.lean](FirstOrderPoints.lean#L882) at line 882
+## Statement of `mem_squareZeroIdeal_iff`
 
-~~~lean
-theorem smE (K : IwahoriModel.LocalIsogenyCalculus) (rk : IwahoriModel.RkCalc) (hF : FrCalc) (hT : StepTypeClassification) (hB : StepTypeBaseChange) (hD : DeformationDataExists) (hK : SmK) (hC : SmC) :
-~~~
+In this directory, [LevelStructures.FirstOrderPoints](FirstOrderPoints.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Similarity.lean](Similarity.lean#L480) at line 480
+$$
+( c : \mathbf{N1}_{3} \thinspace J )
+$$
 
-~~~lean
-theorem similarity_of_hypotheses (h : ModuliProblemHypotheses) (hd : DK) (hm : ModelSchemeHypotheses) (hh : LocalHeckeResults) (hw : InfiniteLevelSubspacesExist) (hv : VertexIsogeniesAreReductions) (hk …
-~~~
+Here $\mathbf{N1}$ denotes `SquareZeroExtension`, $\mathbf{N2}$ denotes `SquareZeroIdeal`.
+
+The conclusion is
+
+$$
+c \in \mathbf{N2} \thinspace J \leftrightarrow \mathsf{squareZeroFst} \thinspace J \thinspace c = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_squareZeroIdeal_iff
+    (c : SquareZeroExtension₃ J) :
+    c ∈ SquareZeroIdeal J ↔ squareZeroFst J c = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjugateCorankOne"]
+    m1["FirstOrderPoints"]
+    m2["MovingMarkings"]
+    m3["OrderLemma"]
+    m4["Main"]
+    m5["MarkedPoints"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LevelStructures.AdjugateCorankOne](AdjugateCorankOne.lean) · [LevelStructures.FirstOrderPoints](FirstOrderPoints.lean) · [LevelStructures.MovingMarkings](MovingMarkings.lean) · [MonogenicSubgroups.OrderLemma](../MonogenicSubgroups/OrderLemma.lean) · [IwahoriModels.Main](../../ModuliSpaces/IwahoriModels/Main.lean) · [MonogenicSubgroups.MarkedPoints](../MonogenicSubgroups/MarkedPoints.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 7 | [LevelStructures/FirstOrderPoints](FirstOrderPoints.lean) → [IwahoriModels/Main](../../ModuliSpaces/IwahoriModels/Main.lean) |
 | IsogenyChains | 3 | [LevelStructures/AdjugateCorankOne](AdjugateCorankOne.lean) → [IsogenyChains/Transversality](../IsogenyChains/Transversality.lean) |
 | MonogenicSubgroups | 2 | [LevelStructures/AdjugateCorankOne](AdjugateCorankOne.lean) → [MonogenicSubgroups/OrderLemma](../MonogenicSubgroups/OrderLemma.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

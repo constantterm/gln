@@ -16,17 +16,48 @@ One exit from this directory is [Multilinearity](Multilinearity.lean), imported 
 
 [PluckerVectors/Multilinearity](Multilinearity.lean) → [PluckerCone/GaloisForms](../PluckerCone/GaloisForms.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Multilinearity.lean](Multilinearity.lean#L145) at line 145
+## Statement of `moduleMulVec_zero`
 
-~~~lean
-theorem regular_map {W : MatRep K.toSubgroup ν k} (h : Regular A W S) (f : k →+* k')
-~~~
+In this directory, [PluckerVectors.LocalFreeness](LocalFreeness.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalFreeness.lean](LocalFreeness.lean#L158) at line 158
+- $[ \mathsf{Fintype} \thinspace n ]$
 
-~~~lean
-theorem exists_formula {e : Fin (2 * half K ν) → Chain K R ν} (he : Indep A W e) (hw : w ∈ pPlaces p) :
-~~~
+- $( B : \mathsf{Matrix} \thinspace m \thinspace n \thinspace R )$
+
+The conclusion is
+
+$$
+\mathsf{mvec} \thinspace B \thinspace ( 0 : n \to E ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem moduleMulVec_zero
+    [Fintype n]
+    (B : Matrix m n R) :
+    mvec B (0 : n → E) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LocalFreeness"]
+    m2["KernelFrame"]
+    m3["Multilinearity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GaloisForms.Defs](../GaloisForms/Defs.lean) · [PluckerVectors.LocalFreeness](LocalFreeness.lean) · [LinearAlgebra.KernelFrame](../../../Algebra/LinearAlgebra/KernelFrame.lean) · [PluckerVectors.Multilinearity](Multilinearity.lean)
 
 ## Files here
 
@@ -56,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Plucker | 1 | [PluckerVectors/Multilinearity](Multilinearity.lean) → [Plucker/Vector](../Plucker/Vector.lean) |
 | PluckerCone | 1 | [PluckerVectors/Multilinearity](Multilinearity.lean) → [PluckerCone/GaloisForms](../PluckerCone/GaloisForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [BanachBoundaryRing](BanachBoundaryRing.lean), i
 
 [Halves/BanachBoundaryRing](BanachBoundaryRing.lean) → [Pole/Edge](../../../../AllFields/EveryField/MainConjecture/Pole/Edge.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BanachBoundaryRing.lean](BanachBoundaryRing.lean#L108) at line 108
+## Statement of `mem_co`
 
-~~~lean
-theorem continuous_point {B : Type} [NormedCommRing B] [t : TopologicalSpace Λ] (adic : IsAdic (maximalIdeal Λ)) {ι : Λ →+* B} (h : IsPoint ι) :
-~~~
+In this directory, [Halves.BoundedSeries](BoundedSeries.lean#L47) gives the following theorem. Section variables and instances remain in scope.
 
-From [BoundedSeries.lean](BoundedSeries.lean#L113) at line 113
+Here $\mathbf{N1}$ denotes `CharacterCocycles`.
 
-~~~lean
-theorem exists_values (hΦ : IsFrob Φ) (weak : Weak (δ (recip Φ) - 1 : R)) {γ : weil K} (un : IsUnit (δ (recip γ) - 1 : R)) (h : H δ) :
-~~~
+The conclusion is
+
+$$
+y \in \mathbf{N1}_{4} \thinspace \chi \leftrightarrow \mathsf{Continuous} \thinspace y \land \forall g \thinspace h , y \thinspace ( g \cdot h ) = y \thinspace g + \chi \thinspace g \cdot y \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_co :
+    y ∈ CharacterCocycles₄ χ ↔ Continuous y ∧ ∀ g h, y (g * h) = y g + χ g * y h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Galois"]
+    m1["Halves.BoundedSeries"]
+    m2["BanachBoundaryRing"]
+    m3["Cramer"]
+    m4["AdaptedLiftMap.<br/>BoundedSeries"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Blocks.Galois](../../Blocks/Galois.lean) · [Halves.BoundedSeries](BoundedSeries.lean) · [Halves.BanachBoundaryRing](BanachBoundaryRing.lean) · [Halves.Cramer](Cramer.lean) · [AdaptedLiftMap.BoundedSeries](../../Crystalline/AdaptedLiftMap/BoundedSeries.lean)
 
 ## Files here
 
@@ -57,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Crystalline | 2 | [Halves/BanachBoundaryRing](BanachBoundaryRing.lean) → [AdaptedLiftMap/BoundaryTwists](../../Crystalline/AdaptedLiftMap/BoundaryTwists.lean) |
 | Halves.lean | 2 | [Halves/BanachBoundaryRing](BanachBoundaryRing.lean) → [Characters/Halves](../Halves.lean) |
 | AllFields | 1 | [Halves/BanachBoundaryRing](BanachBoundaryRing.lean) → [Pole/Edge](../../../../AllFields/EveryField/MainConjecture/Pole/Edge.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

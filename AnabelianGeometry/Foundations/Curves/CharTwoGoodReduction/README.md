@@ -16,17 +16,56 @@ One exit from this directory is [FibreExistence](FibreExistence.lean), imported 
 
 [CharTwoGoodReduction/FibreExistence](FibreExistence.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) → … 19 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FibreExistence.lean](FibreExistence.lean#L14) at line 14
+## Statement of `natDegree_kloostermanPlaneModelPoly`
 
-~~~lean
-theorem kloostermanFibreExists_holds : KloostermanFibreExists := by
-~~~
+In this directory, [CharTwoGoodReduction.Quotients](Quotients.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace R : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem kloostermanGoodReduction_of_degreeGenus (hGen : KloostermanCurveDegreeGenus) (hFib : KloostermanFibreExists)
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathsf{Nontrivial} \thinspace R ]$
+
+- $( \alpha : R )$
+
+Here $\mathbf{N1}$ denotes `KloostermanPlaneModelPoly`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace \alpha ) . \mathsf{natDegree} = 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem natDegree_kloostermanPlaneModelPoly
+    {R : Type}
+    [CommRing R]
+    [Nontrivial R]
+    (α : R) :
+    (KloostermanPlaneModelPoly α).natDegree = 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusStatement"]
+    m1["Quotients"]
+    m2["GaussRingValueGroup"]
+    m3["OfGenus"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CharTwoGoodReduction.GenusStatement](GenusStatement.lean) · [CharTwoGoodReduction.Quotients](Quotients.lean) · [ArtinSchreierReduction.GaussRingValueGroup](../ArtinSchreierReduction/GaussRingValueGroup.lean) · [CharTwoGoodReduction.OfGenus](OfGenus.lean)
 
 ## Files here
 
@@ -64,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinSchreierCharTwo | 2 | [CharTwoGoodReduction/FibreExistence](FibreExistence.lean) → [ArtinSchreierCharTwo/FromHurwitz](../ArtinSchreierCharTwo/FromHurwitz.lean) |
 | CharTwoGenus | 1 | [CharTwoGoodReduction/GenusStatement](GenusStatement.lean) → [CharTwoGenus/Main](../CharTwoGenus/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

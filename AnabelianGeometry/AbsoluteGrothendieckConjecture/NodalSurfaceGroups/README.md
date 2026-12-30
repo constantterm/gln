@@ -16,17 +16,49 @@ One exit from this directory is [TreeAndCurves](TreeAndCurves.lean), imported by
 
 [NodalSurfaceGroups/TreeAndCurves](TreeAndCurves.lean) → [NodalSurfaceGroups/TreeAndCurves](../../AtEveryPrime/AbsoluteGrothendieckConjecture/NodalSurfaceGroups/TreeAndCurves.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [TreeAndCurves.lean](TreeAndCurves.lean#L29) at line 29
+## Statement of `not_mem_cusp_nl`
 
-~~~lean
-theorem nodalTheoremClosed_holds : NodalTheoremClosed p := nodalTheoremClosed_of_tree (treeWithCharacterAction_holds p) (nodal_stabiliser_theorem p) (vertexStabilisersAreCurveGroups_holds p)
-~~~
+In this directory, [NodalSurfaceGroups.MaximalProcyclicSubgroups](MaximalProcyclicSubgroups.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $( z : F )$
 
-~~~lean
-abbrev nl (F : Type) : Fin 0 → F := Fin.elim0
-~~~
+The conclusion is
+
+$$
+z \notin \mathsf{Cusp} \thinspace ( \mathsf{nl} \thinspace F )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_mem_cusp_nl
+    (z : F) :
+    z ∉ Cusp (nl F)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntermediateStatements"]
+    m1["MaximalProcyclic<br/>Subgroups"]
+    m2["FlagAction"]
+    m3["Rigidity"]
+    m4["GraphBijection"]
+    m5["Functoriality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalSurfaceGroups.IntermediateStatements](IntermediateStatements.lean) · [NodalSurfaceGroups.MaximalProcyclicSubgroups](MaximalProcyclicSubgroups.lean) · [InducedIsomorphisms.FlagAction](../NodalCurves/InducedIsomorphisms/FlagAction.lean) · [Functoriality.Rigidity](Functoriality/Rigidity.lean) · [Functoriality.GraphBijection](Functoriality/GraphBijection.lean) · [NodalData.Functoriality](NodalData/Functoriality.lean)
 
 ## Subdirectories
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 15 | [NodalSurfaceGroups/MaximalProcyclicSubgroups](MaximalProcyclicSubgroups.lean) → [Lemmas/Part07](../../ProPGrothendieckConjecture/LemmasTwo/Part20/Part01/Lemmas/Part07.lean) |
 | ClosedSurfaceLevels | 11 | [Functoriality/Rigidity](Functoriality/Rigidity.lean) → [GraphContraction/BivalentVertices](../ClosedSurfaceLevels/GraphContraction/BivalentVertices.lean) |
 | ClosedProfiniteNodal | 6 | [NodalSurfaceGroups/TreeAndCurves](TreeAndCurves.lean) → [ProPCompletion/ProPQuotient](../ClosedProfiniteNodal/ProPCompletion/ProPQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

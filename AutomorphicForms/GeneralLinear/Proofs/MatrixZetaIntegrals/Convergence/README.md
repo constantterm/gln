@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Convergence/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `dm`
 
-~~~lean
-theorem main : AdelicAnalysis.St_bas → AdelicAnalysis.St_box → AdelicAnalysis.St_mu → AdelicAnalysis.AllIdeleLogNormProperties → AdelicAnalysis.St_scal → AdelicAnalysis.St_z1 → ReductionTheory.St_mat → …
-~~~
+In this directory, [Convergence.WeightLowerBound](WeightLowerBound.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointwiseBound.lean](PointwiseBound.lean#L25) at line 25
+- $( i \thinspace j : \mathsf{Fin} \thinspace n )$
 
-~~~lean
-theorem pt (B : AdeleComponentProperties k) (hl : IdeleLogNormProperties k) (hm : MatApi (Ad k) n) (ho : OmApi k n) (C : ℝ) (hC : 1 ≤ C) (P₁ P₂ : ℕ) (τ : ℝ)
-~~~
+Here $\mathbf{N1}$ denotes `finProdFinEquiv`.
+
+The conclusion is
+
+$$
+( \mathbf{N1} \thinspace ( i , j ) ) . \mathsf{divNat} = i \land ( \mathbf{N1} \thinspace ( i , j ) ) . \mathsf{modNat} = j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dm
+    (i j : Fin n) :
+    (finProdFinEquiv (i, j)).divNat = i ∧ (finProdFinEquiv (i, j)).modNat = j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RealWeight"]
+    m1["WeightLowerBound"]
+    m2["PointwiseBound"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Convergence.RealWeight](RealWeight.lean) · [Convergence.WeightLowerBound](WeightLowerBound.lean) · [Convergence.PointwiseBound](PointwiseBound.lean) · [Convergence.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Convergence/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

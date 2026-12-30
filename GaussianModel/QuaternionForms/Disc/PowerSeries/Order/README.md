@@ -16,17 +16,52 @@ One exit from this directory is [Theorems](Theorems.lean), imported by [PowerSer
 
 [Order/Theorems](Theorems.lean) → [Measure/Lattice](../Measure/Lattice.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [OrderFiltration.lean](OrderFiltration.lean#L111) at line 111
+## Statement of `exists_free`
 
-~~~lean
-theorem isKernel_top : T.IsKernel ⊤ := by simpa [orderOver, T.order_of_nonpos] using T.isKernel_orderOver 0
-~~~
+In this directory, [Order.SaturatedIdeals](SaturatedIdeals.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfVariable.lean](ChangeOfVariable.lean#L55) at line 55
+- $( h : \mathsf{IsBasisMod} \thinspace C \thinspace I \thinspace e \thinspace \iota )$
 
-~~~lean
-theorem SeriesSpace.exists_near (T : SeriesSpace F) {ε : ℝ} (h : 0 < ε) : ∃ T' : SeriesSpace F, ∀ (a : 𝒪 F) (n : ℕ), a ⫫ T'.frame →
-~~~
+- $( r : \mathsf{Rk} . \mathsf{along} \thinspace C \thinspace \top \thinspace I = 1 )$
+
+The conclusion is
+
+$$
+\exists u , ( \forall f , \exists a , f - u \cdot C \thinspace a \in I ) \land \forall a , u \cdot C \thinspace a \in I \to a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_free
+    (h : IsBasisMod C I e ι)
+    (r : Rk.along C ⊤ I = 1) :
+    ∃ u, (∀ f, ∃ a, f - u * C a ∈ I) ∧ ∀ a, u * C a ∈ I → a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Theorems"]
+    m1["SaturatedIdeals"]
+    m2["PowerSeries.Main"]
+    m3["Weierstrass.Main"]
+    m4["OrderFiltration"]
+    m5["ChangeOfVariable"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Length.Theorems](../../../Length/Theorems.lean) · [Order.SaturatedIdeals](SaturatedIdeals.lean) · [PowerSeries.Main](../../../Rings/PowerSeries/Main.lean) · [Weierstrass.Main](../../../Rings/Weierstrass/Main.lean) · [Order.OrderFiltration](OrderFiltration.lean) · [Order.ChangeOfVariable](ChangeOfVariable.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Measure | 2 | [Order/Theorems](Theorems.lean) → [Measure/Lattice](../Measure/Lattice.lean) |
 | SeveralVariables | 1 | [Order/Theorems](Theorems.lean) → [SeveralVariables/SecondSubstitution](../SeveralVariables/SecondSubstitution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

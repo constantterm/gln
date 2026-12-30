@@ -16,17 +16,49 @@ One exit from this directory is [CircleInSU2](CircleInSU2.lean), imported by [Ga
 
 [Weights/CircleInSU2](CircleInSU2.lean) → [Artin/Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) → [Artin/Main](../../../Results/Clauses/GaloisRepresentations/Artin/Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [CircleInSU2.lean](CircleInSU2.lean#L95) at line 95
+## Statement of `conj_diag`
 
-~~~lean
-theorem s_circle : St_circle := by
-~~~
+In this directory, [Weights.CircleInSU2](CircleInSU2.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricPowerTrace.lean](SymmetricPowerTrace.lean#L56) at line 56
+- $( c : \mathsf{SU2} )$
 
-~~~lean
-theorem tr_diag (k : ℕ) (c : SU2) (t : ℂ) (h : Diag c t) (ht : ‖t‖ = 1) :
-~~~
+The conclusion is
+
+$$
+\exists b \thinspace d \thinspace t , \mathsf{Diag} \thinspace d \thinspace t \land c = b \cdot d \cdot b^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_diag
+    (c : SU2) :
+    ∃ b d t, Diag d t ∧ c = b * d * b⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CircleWeights"]
+    m1["CircleInSU2"]
+    m2["GroupPropositions"]
+    m3["Conductor"]
+    m4["ArtinFactor"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Weights.CircleWeights](CircleWeights.lean) · [Weights.CircleInSU2](CircleInSU2.lean) · [Compatibility.GroupPropositions](../Compatibility/GroupPropositions.lean) · [Artin.Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) · [LanglandsLifts.ArtinFactor](../../../Results/Clauses/LFunctions/LanglandsLifts/ArtinFactor.lean) · [Compatibility.Main](../Compatibility/Main.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Results | 3 | [Weights/CircleInSU2](CircleInSU2.lean) → [Artin/Conductor](../../../Results/Clauses/GaloisRepresentations/Artin/Conductor.lean) |
 | Compatibility | 2 | [Weights/CircleInSU2](CircleInSU2.lean) → [Compatibility/Main](../Compatibility/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [CorrespondingFlag](CorrespondingFlag.lean), imp
 
 [GraphBijection/CorrespondingFlag](CorrespondingFlag.lean) → [Functoriality/GraphBijection](../../NodalSurfaceGroups/Functoriality/GraphBijection.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CorrespondingFlag.lean](CorrespondingFlag.lean#L12) at line 12
+## Statement of `inducedGraphBijection_proof_atEveryPrime`
 
-~~~lean
-theorem flagsCorrespond_unique_atEveryPrime [CompactSpace F'] [T2Space F'] [TotallyDisconnectedSpace F'] (hp : 2 ≤ p) (hP : ProP p F')
-~~~
+In this directory, [GraphBijection.Main](Main.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+Here $\mathbf{N1}$ denotes `InducedGraphBijectionAtEveryPrime`.
 
-~~~lean
-theorem inducedGraphBijection_proof_atEveryPrime : InducedGraphBijectionAtEveryPrime p := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inducedGraphBijection_proof_atEveryPrime :
+    InducedGraphBijectionAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CorrespondingFlag"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.GraphBijection.Main"]
+    m2["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.NodalCurves.GraphBijection.Main"]
+    m3["FunctorialityStatements"]
+    m4["TreeAndVertexCurves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[GraphBijection.CorrespondingFlag](CorrespondingFlag.lean) · [GraphBijection.Main](Main.lean) · [GraphBijection.Main](../../../../AbsoluteGrothendieckConjecture/NodalCurves/GraphBijection/Main.lean) · [NodalCurves.FunctorialityStatements](../FunctorialityStatements.lean) · [NodalCurves.TreeAndVertexCurves](../TreeAndVertexCurves.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalSurfaceGroups | 1 | [GraphBijection/CorrespondingFlag](CorrespondingFlag.lean) → [Functoriality/GraphBijection](../../NodalSurfaceGroups/Functoriality/GraphBijection.lean) |
 | TreeAndVertexCurves.lean | 1 | [GraphBijection/Main](Main.lean) → [NodalCurves/TreeAndVertexCurves](../TreeAndVertexCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

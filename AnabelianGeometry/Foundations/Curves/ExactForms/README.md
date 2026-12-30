@@ -16,17 +16,52 @@ One exit from this directory is [CartierOperatorKernel](CartierOperatorKernel.le
 
 [ExactForms/CartierOperatorKernel](CartierOperatorKernel.lean) → [CartierOperator/KernelAndOrders](../CartierOperator/KernelAndOrders.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CartierOperatorKernel.lean](CartierOperatorKernel.lean#L11) at line 11
+## Statement of `mem_riemannRochSpace_iff_inL₃`
 
-~~~lean
-theorem differential_primitive_term {k F : Type} [Field k] [Field F] [Algebra k F] (p : ℕ) [CharP F p]
-~~~
+In this directory, [ExactForms.LaurentExpansion](LaurentExpansion.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentExpansion.lean](LaurentExpansion.lean#L59) at line 59
+- $\lbrace D : \mathsf{HDiv} \thinspace k \thinspace F \rbrace$
 
-~~~lean
-theorem valuation_sub_coeff_zero_lt_one {V : HPlace k F} {t : F} {φ : F →ₐ[k] LaurentSeries k}
-~~~
+- $\lbrace f : F \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D \leftrightarrow \mathsf{InL} \thinspace D \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₃
+    {D : HDiv k F}
+    {f : F} :
+    f ∈ LSp D ↔ InL D f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Residues.<br/>LaurentExpansion"]
+    m1["ExactForms.<br/>LaurentExpansion"]
+    m2["RiemannInequality"]
+    m3["Statements"]
+    m4["PoleDivisibility"]
+    m5["SinglePole"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Residues.LaurentExpansion](../Curves/Residues/LaurentExpansion.lean) · [ExactForms.LaurentExpansion](LaurentExpansion.lean) · [RiemannRoch.RiemannInequality](../Curves/RiemannRoch/RiemannInequality.lean) · [ThetaSetProper.Statements](../ThetaSetProper/Statements.lean) · [ExactForms.PoleDivisibility](PoleDivisibility.lean) · [FundamentalIdentity.SinglePole](../../Valuations/FundamentalIdentity/SinglePole.lean)
 
 ## Files here
 
@@ -102,5 +137,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DegreeZeroClasses | 6 | [ExactForms/LaurentExpansion](LaurentExpansion.lean) → [DegreeZeroClasses/BasePoint](../DegreeZeroClasses/BasePoint.lean) |
 | ExactFormsMovingPoints | 4 | [ExactForms/Statement](Statement.lean) → [ExactFormsMovingPoints/Statement](../ExactFormsMovingPoints/Statement.lean) |
 | GoodTriples | 4 | [ExactForms/Statement](Statement.lean) → [GoodTriples/MovingLemmas](../GoodTriples/MovingLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

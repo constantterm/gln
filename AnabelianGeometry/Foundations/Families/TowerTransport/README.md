@@ -16,17 +16,56 @@ One exit from this directory is [RationalFunctionField](RationalFunctionField.le
 
 [TowerTransport/RationalFunctionField](RationalFunctionField.lean) → [CanonicalInertiaGenerators/TowerTransport](../../FundamentalGroups/CanonicalInertiaGenerators/TowerTransport.lean) → … 20 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RationalFunctionField.lean](RationalFunctionField.lean#L58) at line 58
+## Statement of `one_lt_iff`
 
-~~~lean
-theorem place (σ : k ≃+* k) (τ : RatFunc k ≃+* RatFunc k) (hX : τ RatFunc.X = RatFunc.X)
-~~~
+In this directory, [TowerTransport.ValuationComap](ValuationComap.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuationComap.lean](ValuationComap.lean#L23) at line 23
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem comap_ne_top {K L : Type} [Field K] [Field L] (A : ValuationSubring L) (f : K ≃+* L)
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+1 \lt A . \mathsf{valuation} \thinspace x \leftrightarrow x \notin A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_lt_iff
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (x : K) :
+    1 < A.valuation x ↔ x ∉ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuationComap"]
+    m1["RationalFunctionField"]
+    m2["ImageField"]
+    m3["Layer"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+```
+
+[TowerTransport.ValuationComap](ValuationComap.lean) · [TowerTransport.RationalFunctionField](RationalFunctionField.lean) · [TowerTransport.ImageField](ImageField.lean) · [ResidueExtension.Layer](../../Valuations/ResidueExtension/Layer.lean)
 
 ## Files here
 
@@ -59,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [TowerTransport/RationalFunctionField](RationalFunctionField.lean) → [CanonicalInertiaGenerators/TowerTransport](../../FundamentalGroups/CanonicalInertiaGenerators/TowerTransport.lean) |
 | MarkedCurves | 2 | [TowerTransport/EqualFieldsGaloisGroups](EqualFieldsGaloisGroups.lean) → [MarkedCurves/TwistedMarking](../MarkedCurves/TwistedMarking.lean) |
 | Valuations | 1 | [TowerTransport/ValuationComap](ValuationComap.lean) → [ResidueExtension/Layer](../../Valuations/ResidueExtension/Layer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

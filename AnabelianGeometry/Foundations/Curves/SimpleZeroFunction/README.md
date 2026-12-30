@@ -16,17 +16,47 @@ One exit from this directory is [DiscCriterion](DiscCriterion.lean), imported by
 
 [SimpleZeroFunction/DiscCriterion](DiscCriterion.lean) → [CurveModels/Part28](../../Assembly/CurveModels/Part28.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DiscCriterion.lean](DiscCriterion.lean#L78) at line 78
+## Statement of `sup_ex`
 
-~~~lean
-theorem Sq_of (hM0 : M0) (hM1 : M1) (hM2 : M2) (hCn : ModelConstantsStatement) (hDm : GaussModelUnitStatement) (hT : GaloisFixedSimpleZeroExists) : GaussModelSubfieldStatementA := by
-~~~
+In this directory, [SimpleZeroFunction.RestrictedEmbedding](RestrictedEmbedding.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisFixedFunction.lean](GaloisFixedFunction.lean#L28) at line 28
+- $( k \thinspace k^{\prime} : \mathbf{N1} \thinspace l )$
 
-~~~lean
-theorem galoisFixedSimpleZeroExists_holds : GaloisFixedSimpleZeroExists := by
-~~~
+Here $\mathbf{N1}$ denotes `FinitePadicSubfield`.
+
+The conclusion is
+
+$$
+\exists k^{\prime \prime} : \mathbf{N1} \thinspace l , k . 1 \le k^{\prime \prime} . 1 \land k^{\prime} . 1 \le k^{\prime \prime} . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sup_ex
+    (k k' : FinitePadicSubfield l) :
+    ∃ k'' : FinitePadicSubfield l, k.1 ≤ k''.1 ∧ k'.1 ≤ k''.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Interpolation"]
+    m1["RestrictedEmbedding"]
+    m2["Statement"]
+    m3["OrderOfImage"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SimpleZeroFunction.Interpolation](Interpolation.lean) · [SimpleZeroFunction.RestrictedEmbedding](RestrictedEmbedding.lean) · [SimpleZeroFunction.Statement](Statement.lean) · [SimpleZeroFunction.OrderOfImage](OrderOfImage.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 3 | [SimpleZeroFunction/DiscCriterion](DiscCriterion.lean) → [CurveModels/Part17](../../Assembly/CurveModels/Part17.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

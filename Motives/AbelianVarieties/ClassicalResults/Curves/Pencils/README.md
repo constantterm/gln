@@ -16,17 +16,53 @@ One exit from this directory is [FiniteProjection](FiniteProjection.lean), impor
 
 [Pencils/FiniteProjection](FiniteProjection.lean) → [InAbelianSchemes/Main](../InAbelianSchemes/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FiniteProjection.lean](FiniteProjection.lean#L150) at line 150
+## Statement of `self_mem_tangent`
 
-~~~lean
-theorem pencilFinite_of (hM : M.IsModel g) (hN : HomogeneousNullstellensatzInFamily) (hB : RepBasic M) : PencilFinite M g := by
-~~~
+In this directory, [Pencils.Etale](Etale.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Etale.lean](Etale.lean#L210) at line 210
+- $( \mathsf{hM} : M . \mathsf{IsModel} \thinspace g )$
 
-~~~lean
-theorem pencilEtale_of (hM : M.IsModel g) (hJ : LJacobi) (hB : RepBasic M) (hS : RepSmooth M) : PencilEtale M g := by
-~~~
+- $\lbrace p : V \thinspace n \thinspace S \rbrace$
+
+- $( \mathsf{hp} : M . \mathsf{IsOnCone} \thinspace \varphi \thinspace p )$
+
+The conclusion is
+
+$$
+p \in M . \mathsf{tangent} \thinspace \varphi \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem self_mem_tangent
+    (hM : M.IsModel g)
+    {p : V n S}
+    (hp : M.IsOnCone φ p) :
+    p ∈ M.tangent φ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["Etale"]
+    m2["Main"]
+    m3["RepresentingRings"]
+    m4["Moduli"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InAbelianSchemes.Basic](../InAbelianSchemes/Basic.lean) · [Pencils.Etale](Etale.lean) · [InAbelianSchemes.Main](../InAbelianSchemes/Main.lean) · [InAbelianSchemes.RepresentingRings](../InAbelianSchemes/RepresentingRings.lean) · [MainTheorems.Moduli](../../Assembly/MainTheorems/Moduli.lean)
 
 ## Files here
 
@@ -55,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InAbelianSchemes | 6 | [Pencils/Etale](Etale.lean) → [InAbelianSchemes/Main](../InAbelianSchemes/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

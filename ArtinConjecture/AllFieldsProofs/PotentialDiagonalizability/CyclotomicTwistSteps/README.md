@@ -16,17 +16,50 @@ One exit from this directory is [ComponentFibres](ComponentFibres.lean), importe
 
 [CyclotomicTwistSteps/ComponentFibres](ComponentFibres.lean) → [Connection/UnbrokenSameClassProof](../../RankInduction/PotentialDiagonalizability/Connection/UnbrokenSameClassProof.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComponentFibres.lean](ComponentFibres.lean#L11) at line 11
+## Statement of `epsPow_inv_eq`
 
-~~~lean
-theorem fib_nonempty {𝒦 E : PadicCoeffField p} [FiniteDimensional ℚ_[p] 𝒦] [FiniteDimensional ℚ_[p] E] (X : DistinguishedElementData 𝒦 E)
-~~~
+In this directory, [CyclotomicTwistSteps.TwistCrystalline](TwistCrystalline.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CyclotomicCharacterNorm.lean](CyclotomicCharacterNorm.lean#L37) at line 37
+- $( k : \mathbb{N} )$
 
-~~~lean
-theorem scalar_mul_res {n : ℕ} (c : PadicHodge.Qp p) (hc : ‖c - 1‖ < 1) (A : Matrix (Fin n) (Fin n) (PadicHodge.Qp p))
-~~~
+- $( g : \mathsf{PadicHodge} . \Gamma \thinspace p )$
+
+The conclusion is
+
+$$
+( \mathsf{epsPow} \thinspace k \thinspace g )^{-1} = \mathsf{PadicHodge} . \mathsf{epsL} \thinspace g^{( - ( k : \mathbb{Z} ) )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem epsPow_inv_eq
+    (k : ℕ)
+    (g : PadicHodge.Γ p) :
+    (epsPow k g)⁻¹ = PadicHodge.epsL g ^ (-(k : ℤ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnramifiedCrystalline"]
+    m1["TwistCrystalline"]
+    m2["Twist"]
+    m3["CyclotomicPower"]
+    m4["UnbrokenSameClassProof"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdmissibleRepresentations.UnramifiedCrystalline](../../../../Functoriality/SmallRank/PadicHodgeTheory/AdmissibleRepresentations/UnramifiedCrystalline.lean) · [CyclotomicTwistSteps.TwistCrystalline](TwistCrystalline.lean) · [Connection.Twist](../../RankInduction/PotentialDiagonalizability/Connection/Twist.lean) · [Unbroken.CyclotomicPower](../../RankInduction/PotentialDiagonalizability/Unbroken/CyclotomicPower.lean) · [Connection.UnbrokenSameClassProof](../../RankInduction/PotentialDiagonalizability/Connection/UnbrokenSameClassProof.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 4 | [CyclotomicTwistSteps/ComponentFibres](ComponentFibres.lean) → [Connection/UnbrokenSameClassProof](../../RankInduction/PotentialDiagonalizability/Connection/UnbrokenSameClassProof.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

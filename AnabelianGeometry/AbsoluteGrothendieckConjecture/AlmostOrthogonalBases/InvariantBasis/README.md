@@ -16,17 +16,50 @@ One exit from this directory is [InductionStep](InductionStep.lean), imported by
 
 [InvariantBasis/InductionStep](InductionStep.lean) → [AlmostOrthogonalBases/InvariantBasisInduction](../InvariantBasisInduction.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InductionStep.lean](InductionStep.lean#L9) at line 9
+## Statement of `T_act_iff`
 
-~~~lean
-theorem induction_step_of_uniform_coboundary_bound (hC1 : uniformCoboundaryBound) : almostOrthogonalInductionStep := by
-~~~
+In this directory, [InvariantBasis.ClassComponents](ClassComponents.lean#L108) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassDecomposition.lean](ClassDecomposition.lean#L164) at line 164
+- $( \sigma : G )$
 
-~~~lean
-theorem almostInvariantConst_mono {M R : ℝ} (hM : 1 ≤ M) (hR : 0 ≤ R) {k l : ℕ} (hkl : k ≤ l) :
-~~~
+- $( a : \mathbf{N1} \thinspace p \thinspace S . h )$
+
+Here $\mathbf{N1}$ denotes `padicRationalSpace`.
+
+The conclusion is
+
+$$
+S . \mathsf{act} \thinspace \sigma \thinspace a \in S . T \leftrightarrow a \in S . T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem T_act_iff
+    (σ : G)
+    (a : padicRationalSpace p S.h) :
+    S.act σ a ∈ S.T ↔ a ∈ S.T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Norms"]
+    m1["ClassComponents"]
+    m2["CoefficientDensity"]
+    m3["TriangularBases"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InvariantBasis.Norms](Norms.lean) · [InvariantBasis.ClassComponents](ClassComponents.lean) · [Invariants.CoefficientDensity](../../PadicPeriodAnalysis/Invariants/CoefficientDensity.lean) · [InvariantBasis.TriangularBases](TriangularBases.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | InvariantBasisInduction.lean | 1 | [InvariantBasis/InductionStep](InductionStep.lean) → [AlmostOrthogonalBases/InvariantBasisInduction](../InvariantBasisInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

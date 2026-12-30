@@ -16,17 +16,49 @@ One exit from this directory is [Balls/Main](Balls/Main.lean), imported by [Stei
 
 [Balls/Main](Balls/Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Balls/Main.lean](Balls/Main.lean#L22) at line 22
+## Statement of `jetVar_nonneg`
 
-~~~lean
-theorem hasBalls : HasBalls 𝔾 := by
-~~~
+In this directory, [TightSystems.Entropy](Entropy.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L51) at line 51
+- $( E \thinspace X )$
 
-~~~lean
-theorem Setting.nearFrames_of_reaches (R : v.Setting Φ) (h : R.ThickPointsRational) (f : R.HasFractions) (k : v.Corrects) (b : HasBalls G)
-~~~
+The conclusion is
+
+$$
+0 \le v . \mathsf{jetVar} \thinspace E \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetVar_nonneg
+    (E X) :
+    0 ≤ v.jetVar E X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrameHulls"]
+    m1["Entropy"]
+    m2["JetInclusions"]
+    m3["ProductDistribution"]
+    m4["Powers"]
+    m5["HolderPowers"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Entropy.FrameHulls](Entropy/FrameHulls.lean) · [TightSystems.Entropy](Entropy.lean) · [Entropy.JetInclusions](Entropy/JetInclusions.lean) · [Degree.ProductDistribution](../../../MaassForms/Variety/Degree/ProductDistribution.lean) · [TightSystems.Powers](Powers.lean) · [Smoothing.HolderPowers](../PolynomialGrowth/Smoothing/HolderPowers.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PolynomialGrowth | 3 | [Balls/Main](Balls/Main.lean) → [PolynomialGrowth/Main](../PolynomialGrowth/Main.lean) |
 | ApproximateRationality.lean | 2 | [Balls/Main](Balls/Main.lean) → [Frames/ApproximateRationality](../ApproximateRationality.lean) |
 | Conjugates.lean | 1 | [TightSystems/Defs](Defs.lean) → [Frames/Conjugates](../Conjugates.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

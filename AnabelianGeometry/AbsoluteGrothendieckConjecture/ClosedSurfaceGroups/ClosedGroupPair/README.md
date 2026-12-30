@@ -16,17 +16,49 @@ One exit from this directory is [Basic](Basic.lean), imported by [ClosedSurfaceG
 
 [ClosedGroupPair/Basic](Basic.lean) → [ClosedGroupPair/Basic](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ClosedGroupPair/Basic.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L51) at line 51
+## Statement of `three_le_prime_of_closedGroup`
 
-~~~lean
-theorem ap_cen (M : Mod X) (act : OpenInertiaAction p M.h) (hP : Pair p X.ρ M.V act M.ab) (k : ℕ) {κ : X.F} (hκ : κ ∈ M.V)
-~~~
+In this directory, [ClosedGroupPair.ArithmeticSymmetries](ArithmeticSymmetries.lean#L119) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisConjugationTwist.lean](GaloisConjugationTwist.lean#L211) at line 211
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem Hw_one_comp_twistedConj (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem three_le_prime_of_closedGroup
+    (X : Ctx p) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisConjugationTwist"]
+    m1["ArithmeticSymmetries"]
+    m2["ConjugationSymmetry"]
+    m3["NormaliserConjugation"]
+    m4["TransportClusters"]
+    m5["TransportLatticeError"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedGroupPair.GaloisConjugationTwist](GaloisConjugationTwist.lean) · [ClosedGroupPair.ArithmeticSymmetries](ArithmeticSymmetries.lean) · [ClosedGroupPair.ConjugationSymmetry](ConjugationSymmetry.lean) · [ClosedGroupPair.NormaliserConjugation](NormaliserConjugation.lean) · [ClosedGroupPair.TransportClusters](TransportClusters.lean) · [ClosedGroupPair.TransportLatticeError](TransportLatticeError.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 11 | [ClosedGroupPair/Basic](Basic.lean) → [ClosedGroupPair/Basic](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceGroups/ClosedGroupPair/Basic.lean) |
 | FromExistence.lean | 2 | [ClosedGroupPair/StepExistence](StepExistence.lean) → [ClosedSurfaceGroups/FromExistence](../FromExistence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

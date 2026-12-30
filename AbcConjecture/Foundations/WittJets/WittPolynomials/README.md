@@ -16,17 +16,52 @@ One exit from this directory is [Elimination](Elimination.lean), imported by [Nu
 
 [WittPolynomials/Elimination](Elimination.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Elimination.lean](Elimination.lean#L156) at line 156
+## Statement of `support_mul_add`
 
-~~~lean
-theorem mem_span_cofactor_degree_le_of_mem_DI {c γ δ : ℝ} {Q R : O K dep} (hQ : Q ∈ dEq p dep K 1 γ) (hR : R ∈ dEq p dep K 1 δ)
-~~~
+In this directory, [WittPolynomials.Filtrations](Filtrations.lean#L96) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Filtrations.lean](Filtrations.lean#L425) at line 425
+- $\lbrace a : \mathsf{Mon} \thinspace \mathsf{dep} \rbrace$
 
-~~~lean
-theorem indGt_of_mul [DecidableEq ι] {y : Pt p ι K} {F Q : O K dep} {γ : ℝ} (hF : ev K dep y F ≠ 0)
-~~~
+- $( \mathsf{ha} : a \in ( Q \cdot R ) . \mathsf{support} )$
+
+The conclusion is
+
+$$
+\exists b \in Q . \mathsf{support} , \exists c \in R . \mathsf{support} , a = b + c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem support_mul_add
+    {a : Mon dep}
+    (ha : a ∈ (Q * R).support) :
+    ∃ b ∈ Q.support, ∃ c ∈ R.support, a = b + c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HopfTaylorExpansion"]
+    m1["Filtrations"]
+    m2["Truncation"]
+    m3["MonomialCount"]
+    m4["Polynomial<br/>Representations"]
+    m5["IntegerGrid"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[WittPolynomials.HopfTaylorExpansion](HopfTaylorExpansion.lean) · [WittPolynomials.Filtrations](Filtrations.lean) · [WittJets.Truncation](../../../Preliminaries/WittJets/Truncation.lean) · [WittPolynomials.MonomialCount](MonomialCount.lean) · [WittPolynomials.PolynomialRepresentations](PolynomialRepresentations.lean) · [GridVanishing.IntegerGrid](GridVanishing/IntegerGrid.lean)
 
 ## Subdirectories
 
@@ -88,5 +123,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NumberFields | 98 | [WittPolynomials/Elimination](Elimination.lean) → [Foundations/LiouvilleRule](../../../NumberFields/Foundations/LiouvilleRule.lean) |
 | LengthDimension | 8 | [WittPolynomials/DistributionDefs](DistributionDefs.lean) → [LengthDimension/BlockMonomialAction](../LengthDimension/BlockMonomialAction.lean) |
 | Definitions | 1 | [WittPolynomials/Defs](Defs.lean) → [Definitions/RelativeDimension](../Definitions/RelativeDimension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

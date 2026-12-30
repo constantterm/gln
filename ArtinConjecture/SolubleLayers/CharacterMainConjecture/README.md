@@ -16,17 +16,52 @@ One exit from this directory is [SelmerDeterminant](SelmerDeterminant.lean), imp
 
 [CharacterMainConjecture/SelmerDeterminant](SelmerDeterminant.lean) → [KatzMeasure/SelmerDeterminant](../../AllFields/Complexes/ZetaOperator/KatzMeasure/SelmerDeterminant.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SelmerDeterminant.lean](SelmerDeterminant.lean#L186) at line 186
+## Statement of `factor`
 
-~~~lean
-theorem lead_lineForm (hT : IsLevel K T) (f : Iwasawa W (Cl K.toSubgroup T) →ₐ[W] R)
-~~~
+In this directory, [CharacterMainConjecture.GaloisForms](GaloisForms.lean#L74) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Zeta/FunctionalEquation/Avatar.lean](Zeta/FunctionalEquation/Avatar.lean#L162) at line 162
+- $( h : \mathsf{IsDet} \thinspace F \thinspace e \thinspace \Delta )$
 
-~~~lean
-theorem sign_mem : ∀ v, (fun η => (lo η v (-1) : ℂ)) ∈ mono B S k F := (place_surjective_of_field F).forall.2 fun v => by
-~~~
+- $( h^{\prime} : \mathsf{IsDet} \thinspace F \thinspace e \thinspace \Delta^{\prime} )$
+
+The conclusion is
+
+$$
+\exists r , \forall g , \Delta^{\prime} \thinspace g = r \cdot \Delta \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem factor
+    (h : IsDet F e Δ)
+    (h' : IsDet F e Δ') :
+    ∃ r, ∀ g, Δ' g = r * Δ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisFormsDefs"]
+    m1["GaloisForms"]
+    m2["GaloisNumbers"]
+    m3["Dimensions"]
+    m4["Koszul"]
+    m5["LinesChart"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CharacterMainConjecture.GaloisFormsDefs](GaloisFormsDefs.lean) · [CharacterMainConjecture.GaloisForms](GaloisForms.lean) · [Lines.GaloisNumbers](../SelmerGroups/Lines/GaloisNumbers.lean) · [Selmer.Dimensions](../SelmerGroups/Selmer/Dimensions.lean) · [GaloisForms.Koszul](GaloisForms/Koszul.lean) · [GaloisForms.LinesChart](GaloisForms/LinesChart.lean)
 
 ## Subdirectories
 
@@ -110,5 +145,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZetaCocycles | 43 | [Zeta/ArtinReciprocityProof](Zeta/ArtinReciprocityProof.lean) → [ZetaCocycles/PadicHeckeCharacter](../ZetaCocycles/PadicHeckeCharacter.lean) |
 | AllFieldsProofs | 42 | [Levels/Homomorphisms](Levels/Homomorphisms.lean) → [NormalField/InertiaElement](../../AllFieldsProofs/RankInduction/NormalField/InertiaElement.lean) |
 | AutomorphicForms | 9 | [Zeta/AlgebraicCharacters](Zeta/AlgebraicCharacters.lean) → [LocalFactors/TwistsExist](../AutomorphicForms/LocalFactors/TwistsExist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

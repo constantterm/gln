@@ -16,17 +16,59 @@ One exit from this directory is [InjectiveLevelTwo](InjectiveLevelTwo.lean), imp
 
 [ThetaMap/InjectiveLevelTwo](InjectiveLevelTwo.lean) → [ThetaHeightComparison/Torelli](../../../../ZilberPink/Siegel/ThetaHeightComparison/Torelli.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InjectiveLevelTwo.lean](InjectiveLevelTwo.lean#L20) at line 20
+## Statement of `exists_per_eq`
 
-~~~lean
-theorem thetaMapInjectiveTwo : ThetaMapInjectiveTwo := by
-~~~
+In this directory, [ThetaMap.EvenLevels](EvenLevels.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [EvenLevels.lean](EvenLevels.lean#L241) at line 241
+- $\lbrace \Omega : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-theorem thetaTorsionDenseEven : ThetaTorsionDenseEven := by
-~~~
+$$
+( h : \mathbf{N1}_{2} \thinspace \Omega )
+$$
+
+- $( z : \mathsf{Fin} \thinspace g \to \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `InSiegelHalfSpace`.
+
+The conclusion is
+
+$$
+\exists a : V \thinspace ( \mathsf{Fin} \thinspace g ) , \mathsf{per} \thinspace \Omega \thinspace a = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_per_eq
+    {Ω : Matrix (Fin g) (Fin g) ℂ}
+    (h : InSiegelHalfSpace₂ Ω)
+    (z : Fin g → ℂ) :
+    ∃ a : V (Fin g), per Ω a = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["EvenLevels"]
+    m2["Dense"]
+    m3["Sections"]
+    m4["InjectiveLevelTwo"]
+    m5["ProjectiveNormality"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ThetaCone.Statement](../ThetaImage/ThetaCone/Statement.lean) · [ThetaMap.EvenLevels](EvenLevels.lean) · [Torsion.Dense](../../../../AbelianVarieties/EffectiveTheta/Torsion/Dense.lean) · [Torsion.Sections](../../../../AbelianVarieties/EffectiveTheta/Torsion/Sections.lean) · [ThetaMap.InjectiveLevelTwo](InjectiveLevelTwo.lean) · [ThetaHeightComparison.ProjectiveNormality](../../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean)
 
 ## Files here
 
@@ -56,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ZilberPink | 2 | [ThetaMap/InjectiveLevelTwo](InjectiveLevelTwo.lean) → [ThetaHeightComparison/Torelli](../../../../ZilberPink/Siegel/ThetaHeightComparison/Torelli.lean) |
 | AbelianVarieties | 1 | [ThetaMap/EvenLevels](EvenLevels.lean) → [ThetaSpan/TorsionPointsDense](../../../../AbelianVarieties/ThetaSpan/TorsionPointsDense.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

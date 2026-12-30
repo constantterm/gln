@@ -16,17 +16,47 @@ One exit from this directory is [Uniformizer](Uniformizer.lean), imported by [Cu
 
 [BasePoints/Uniformizer](Uniformizer.lean) → [PlacesAndDivisors/UniformizerLemmas](../../Curves/PlacesAndDivisors/UniformizerLemmas.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Uniformizer.lean](Uniformizer.lean#L34) at line 34
+## Statement of `divisor_deg_neg`
 
-~~~lean
-theorem exists_isUnif_of_isFunField₆ (hF : PadicSections.B.IsFunField k F) (V : PadicSections.B.HPlace k F) :
-~~~
+In this directory, [BasePoints.NegativeDegree](NegativeDegree.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteOverRationalField.lean](FiniteOverRationalField.lean#L9) at line 9
+- $( D : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem Fin_fd {k F : Type u} [Field k] [Field F] [Algebra k F]
-~~~
+The conclusion is
+
+$$
+\mathsf{HDiv} . \mathsf{deg} \thinspace ( - D ) = - \mathsf{HDiv} . \mathsf{deg} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_neg
+    (D : HDiv k F) :
+    HDiv.deg (-D) = - HDiv.deg D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RiemannRochSpace"]
+    m1["NegativeDegree"]
+    m2["NonPrincipalDegreeZero"]
+    m3["BasePoint"]
+    m4["TraceFirstPower"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[BasePoints.RiemannRochSpace](RiemannRochSpace.lean) · [BasePoints.NegativeDegree](NegativeDegree.lean) · [BasePoints.NonPrincipalDegreeZero](NonPrincipalDegreeZero.lean) · [DegreeZeroClasses.BasePoint](../../Curves/DegreeZeroClasses/BasePoint.lean) · [TraceLemmas.TraceFirstPower](../../Ordinarity/TraceLemmas/TraceFirstPower.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 4 | [BasePoints/Uniformizer](Uniformizer.lean) → [PicardTorsion/Gluing](../../TraceFormula/PicardTorsion/Gluing.lean) |
 | ClassFieldTheory | 3 | [BasePoints/Uniformizer](Uniformizer.lean) → [ReciprocityGlobal/ValueUniqueness](../../ClassFieldTheory/ReciprocityGlobal/ValueUniqueness.lean) |
 | NonTorsion | 3 | [BasePoints/Statement](Statement.lean) → [NonTorsion/GeometricStages](../NonTorsion/GeometricStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

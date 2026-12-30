@@ -16,17 +16,47 @@ One exit from this directory is [FractionField](FractionField.lean), imported by
 
 [Denominator/FractionField](FractionField.lean) → [RankModule/Hom](../../../GaussianModel/AbcAndZeta/Foundations/RankModule/Hom.lean) → … 12 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [FractionField.lean](FractionField.lean#L24) at line 24
+## Statement of `_root_.Submodule.piBaseChange_self`
 
-~~~lean
-theorem Matrix.exists_mapAlgebraMap_eq_algebraMap_smul [IsDomain O] [IsFractionRing O K]
-~~~
+In this directory, [Denominator.Projector](Projector.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Projector.lean](Projector.lean#L341) at line 341
+- $( U : \mathsf{Submodule} \thinspace \mathbb{Q} \thinspace ( \iota \to \mathbb{Q} ) )$
 
-~~~lean
-theorem mulVec_mem_of_isometry {Q'} (hU' : G.SharesOrthogonalComplement Q' U) {g : GL ι ℤ} {L : ℕ}
-~~~
+The conclusion is
+
+$$
+U . \mathsf{piBaseChange} \thinspace \mathbb{Q} = U
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem _root_.Submodule.piBaseChange_self
+    (U : Submodule ℚ (ι → ℚ)) :
+    U.piBaseChange ℚ = U
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LemmasPart02"]
+    m1["Projector"]
+    m2["MatrixPolynomial"]
+    m3["Factorisation"]
+    m4["Adjoint"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Compatibility02.LemmasPart02](../../Compatibility02/LemmasPart02.lean) · [Denominator.Projector](Projector.lean) · [LinearAlgebra.MatrixPolynomial](../MatrixPolynomial.lean) · [Rank.Factorisation](../Rank/Factorisation.lean) · [PositiveForm.Adjoint](../PositiveForm/Adjoint.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaussianModel | 2 | [Denominator/FractionField](FractionField.lean) → [RankModule/Hom](../../../GaussianModel/AbcAndZeta/Foundations/RankModule/Hom.lean) |
 | PositiveForm | 2 | [Denominator/Projector](Projector.lean) → [PositiveForm/Adjoint](../PositiveForm/Adjoint.lean) |
 | Integral | 1 | [Denominator/Basic](Basic.lean) → [Integral/Projection](../Integral/Projection.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

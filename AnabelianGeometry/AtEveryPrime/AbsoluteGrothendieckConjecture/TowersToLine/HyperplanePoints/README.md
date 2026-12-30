@@ -16,17 +16,53 @@ One exit from this directory is [Generators](Generators.lean), imported by [Abso
 
 [HyperplanePoints/Generators](Generators.lean) → [TowersToLine/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Generators.lean](Generators.lean#L9) at line 9
+## Statement of `pt_Gens_atEveryPrime`
 
-~~~lean
-theorem pt_Gens_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : GeneratorsOpenStabiliserAtEveryPrime p := by
-~~~
+In this directory, [HyperplanePoints.Generators](Generators.lean#L9) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TwistedFiniteOrbit.lean](TwistedFiniteOrbit.lean#L9) at line 9
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem pt_Tw_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : TwistedActionFiniteOrbitEqZeroAtEveryPrime₂ p := by
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+- $( h : \mathsf{InAtEveryPrime} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `GeneratorsOpenStabiliserAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pt_Gens_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime]
+    (h : InAtEveryPrime p) :
+    GeneratorsOpenStabiliserAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>TowersToLine.HyperplanePoints.Generators"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>TowersToLine.HyperplanePoints.Generators"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TowersToLine.Statement](../Statement.lean) · [HyperplanePoints.Generators](Generators.lean) · [HyperplanePoints.Generators](../../../../AbsoluteGrothendieckConjecture/TowersToLine/HyperplanePoints/Generators.lean) · [TowersToLine.Main](../Main.lean)
 
 ## Files here
 
@@ -62,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CuspClasses | 3 | [HyperplanePoints/AlgebraicOverFixedConstants](AlgebraicOverFixedConstants.lean) → [CuspClasses/PointClass](../CuspClasses/PointClass.lean) |
 | Main.lean | 2 | [HyperplanePoints/Generators](Generators.lean) → [TowersToLine/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [UnramifiedCompatibility/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L33) at line 33
+## Statement of `det_one_sub_nil`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.satakeCompatibilityOfDictionary_holds : ArtinGalois.AutomorphyLiftingGlobalData.SatakeCompatibilityOfDictionary := by
-~~~
+In this directory, [UnramifiedCompatibility.UnipotentCharpoly](UnipotentCharpoly.lean#L7) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ComponentTransfer.lean](ComponentTransfer.lean#L24) at line 24
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem spSph : ArtinGalois.AutomorphyLiftingGlobalData.SphericalVectorCuspForm := by
-~~~
+- $\lbrace M : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{C} \rbrace$
+
+- $( h : \mathsf{IsNilpotent} \thinspace M )$
+
+The conclusion is
+
+$$
+( 1 - M ) . \mathsf{det} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem det_one_sub_nil
+    {n : ℕ}
+    {M : Matrix (Fin n) (Fin n) ℂ}
+    (h : IsNilpotent M) :
+    (1 - M).det = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentCharpoly"]
+    m1["AwayFromP"]
+    m2["WeilGroupDensity"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[UnramifiedCompatibility.UnipotentCharpoly](UnipotentCharpoly.lean) · [UnramifiedCompatibility.AwayFromP](AwayFromP.lean) · [DihedralAutomorphy.WeilGroupDensity](../DihedralAutomorphy/WeilGroupDensity.lean)
 
 ## Files here
 
@@ -63,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DihedralAutomorphy | 1 | [UnramifiedCompatibility/AwayFromP](AwayFromP.lean) → [DihedralAutomorphy/WeilGroupDensity](../DihedralAutomorphy/WeilGroupDensity.lean) |
 | SolubleLayers | 1 | [UnramifiedCompatibility/Main](Main.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
 | WeakBaseChange | 1 | [UnramifiedCompatibility/ComponentTransfer](ComponentTransfer.lean) → [WeakBaseChange/FrobeniusPowers](../WeakBaseChange/FrobeniusPowers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

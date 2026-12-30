@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [ZetaCocycles/Kro
 
 [AlgebraicClass/Main](Main.lean) → [KroneckerCocycle/AlgebraicClass](../AlgebraicClass.lean) → … 14 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L176) at line 176
+## Statement of `mem_null`
 
-~~~lean
-theorem exists_rep : ∃ c : List I → Frac J →ₗ[ℂ] (J → ℂ) → ℂ,
-~~~
+In this directory, [AlgebraicClass.CechComplexes](CechComplexes.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Presentations.lean](Presentations.lean#L167) at line 167
+- $\lbrace X : \mathsf{Set} \thinspace T \rbrace$
 
-~~~lean
-theorem exists_pres : ∃ (X : _) (a : Fin d → _), IsAff A.L X ∧ A.Z ⊆ X ∧ (∀ i, IsReg A.L X (a i)) ∧ (∀ z ∈ A.Z, ∀ i, a i z = 0) ∧
-~~~
+- $\lbrace f \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{null} \thinspace X \leftrightarrow \forall z \in X , f \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {X : Set T}
+    {f} :
+    f ∈ null X ↔ ∀ z ∈ X, f z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Equivariant"]
+    m1["CechComplexes"]
+    m2["LeadingCoefficients"]
+    m3["DepthAcyclicity"]
+    m4["Coboundary"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[KroneckerCocycle.Equivariant](../Equivariant.lean) · [AlgebraicClass.CechComplexes](CechComplexes.lean) · [AlgebraicClass.LeadingCoefficients](LeadingCoefficients.lean) · [AlgebraicClass.DepthAcyclicity](DepthAcyclicity.lean) · [Kernel.Coboundary](../../../LinearMethod/ZetaOperator/Kernel/Coboundary.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AlgebraicClass.lean | 1 | [AlgebraicClass/Main](Main.lean) → [KroneckerCocycle/AlgebraicClass](../AlgebraicClass.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

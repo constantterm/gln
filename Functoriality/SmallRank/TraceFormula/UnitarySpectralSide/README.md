@@ -16,17 +16,49 @@ One exit from this directory is [FromTwistedTraceFormula](FromTwistedTraceFormul
 
 [UnitarySpectralSide/FromTwistedTraceFormula](FromTwistedTraceFormula.lean) → [Polarisable/Main](../../GaloisRepresentations/Polarisable/Main.lean) → [Conclusions/Automorphy](../../../../Reciprocity/FontaineMazur/Conclusions/Automorphy.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FromTwistedTraceFormula.lean](FromTwistedTraceFormula.lean#L38) at line 38
+## Statement of `cases3`
 
-~~~lean
-theorem spec_of : TwistedTraceFormula.TwistedTraceIdentityCMField → TwistedSpectralExpansion := fun H E _ _ n hU hC l => by
-~~~
+In this directory, [UnitarySpectralSide.RestrictedProduct](RestrictedProduct.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalOperators.lean](LocalOperators.lean#L1260) at line 1260
+- $( v : \mathsf{Pl} \thinspace E )$
 
-~~~lean
-theorem decomp_all (lg : LocalHarmonicAnalysis.HasCompactOpenSubgroupBasis (FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)))) (fa : FiniteLevelHarmonicStatement) (l : AlgebraicWeight₂ (A0 E n)) (…
-~~~
+The conclusion is
+
+$$
+\mathsf{cP} \thinspace v = v \lor v \in W . W \lor \exists u \in W . W , \mathsf{cP} \thinspace u = v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cases3
+    (v : Pl E) :
+    cP v = v ∨ v ∈ W.W ∨ ∃ u ∈ W.W, cP u = v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteRankTraces"]
+    m1["UnitarySpectralSide.<br/>RestrictedProduct"]
+    m2["GeneralLinearGroup"]
+    m3["GeneralLinearGroup.<br/>RestrictedProduct"]
+    m4["DefiniteGroup"]
+    m5["TrivialWeight"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitarySpectralSide.FiniteRankTraces](FiniteRankTraces.lean) · [UnitarySpectralSide.RestrictedProduct](RestrictedProduct.lean) · [Characters.GeneralLinearGroup](../../PadicGroups/Characters/GeneralLinearGroup.lean) · [GeneralLinearGroup.RestrictedProduct](../../Adeles/GeneralLinearGroup/RestrictedProduct.lean) · [UnitaryGroups.DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) · [CohomologyU22.TrivialWeight](../../AutomorphicForms/CohomologyU22/TrivialWeight.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 6 | [UnitarySpectralSide/FiniteRankTraces](FiniteRankTraces.lean) → [DefiniteUnitary/EllAdicCoefficients](../../AutomorphicForms/DefiniteUnitary/EllAdicCoefficients.lean) |
 | Assembly | 4 | [UnitarySpectralSide/InvariantDistribution](InvariantDistribution.lean) → [UnitaryGroups/DefiniteGroup](../../Assembly/UnitaryGroups/DefiniteGroup.lean) |
 | Adeles | 1 | [UnitarySpectralSide/LocalOperators](LocalOperators.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

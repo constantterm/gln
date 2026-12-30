@@ -16,11 +16,55 @@ One exit from this directory is [Mellin](Mellin.lean), imported by [NumberTheory
 
 [Quadratic/Mellin](Mellin.lean) → [ExplicitFormula/Growth](../../ExplicitFormula/Growth.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Mellin.lean](Mellin.lean#L185) at line 185
+## Statement of `real_Gamma_le`
 
-~~~lean
-theorem exists_psi_eq_integral {σ : ℝ} (h0 : 0 < σ) (h1 : σ < 1) : ∃ ρ : ℝ → ℂ, MeasureTheory.Integrable ρ ∧
-~~~
+In a related module on the import path, [ExplicitFormula.Growth](../../ExplicitFormula/Growth.lean#L39) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
+
+- $( \mathsf{hx} : 1 / 4 \le x )$
+
+- $( \mathsf{hy} : x + 2 \le y )$
+
+The conclusion is
+
+$$
+\mathsf{Real} . \mathsf{Gamma} \thinspace x \le 4 \cdot \mathsf{Real} . \mathsf{exp} \thinspace ( 4 \cdot y^{( 5 / 4 : \mathbb{R} )} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma real_Gamma_le
+    {x y : ℝ}
+    (hx : 1 / 4 ≤ x)
+    (hy : x + 2 ≤ y) :
+    Real.Gamma x ≤ 4 * Real.exp (4 * y ^ (5 / 4 : ℝ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Mellin"]
+    m1["Growth"]
+    m2["Quadratic.Proof.Defs"]
+    m3["GammaNorm"]
+    m4["ExplicitFormula.<br/>Proof.Defs"]
+    m5["CompletionFactors"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m1
+    m1 --> m5
+```
+
+[Quadratic.Mellin](Mellin.lean) · [ExplicitFormula.Growth](../../ExplicitFormula/Growth.lean) · [Proof.Defs](Proof/Defs.lean) · [Analysis.GammaNorm](../../../Analysis/GammaNorm.lean) · [Proof.Defs](../../ExplicitFormula/Proof/Defs.lean) · [Parameters.CompletionFactors](../../../../Reciprocity/FontaineMazur/Local/Parameters/CompletionFactors.lean)
 
 ## Subdirectories
 
@@ -52,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ExplicitFormula | 1 | [Quadratic/Mellin](Mellin.lean) → [ExplicitFormula/Growth](../../ExplicitFormula/Growth.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

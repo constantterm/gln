@@ -16,17 +16,52 @@ One exit from this directory is [MumfordTateSize](MumfordTateSize.lean), importe
 
 [GaloisOrbits/MumfordTateSize](MumfordTateSize.lean) → [MumfordTate/TraceRelationsLemmas](../../../AbelianVarieties/UniformBounds/MumfordTate/TraceRelationsLemmas.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [MumfordTateSize.lean](MumfordTateSize.lean#L162) at line 162
+## Statement of `ker_g`
 
-~~~lean
-theorem mumfordTateSpan : ShimuraEffective.G.MumfordTateSizeBound := fun D κ bg sm => by
-~~~
+In this directory, [GaloisOrbits.RationalSubspaceSize](RationalSubspaceSize.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lemmas.lean](Lemmas.lean#L9) at line 9
+- $( g : \mathsf{Big} \thinspace R )$
 
-~~~lean
-def MumfordTateSizeBound : Prop := ∀ (D : LieLatticeDatum) R, Big R → Small D.L R → ∀ U y X, D.Adm U y → D.md U y ≤ D.sd y → GaloisOrbits.Spn U X →
-~~~
+- $( l : n \le R )$
+
+Here $\mathbf{N1}$ denotes `CutToSpanSizeExponent`.
+
+The conclusion is
+
+$$
+\exists c \le A \thinspace 1 \thinspace R , \mathbf{N1} \thinspace n \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ker_g
+    (g : Big R)
+    (l : n ≤ R) :
+    ∃ c ≤ A 1 R, CutToSpanSizeExponent n c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalMatrixSpaces"]
+    m1["ShimuraEffective.Galois<br/>Orbits.RationalSubspaceSize"]
+    m2["Shimura.GaloisOrbits.<br/>RationalSubspaceSize"]
+    m3["Defs"]
+    m4["MumfordTateSize"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EffectiveComplexity.RationalMatrixSpaces](../../SiegelEffective/EffectiveComplexity/RationalMatrixSpaces.lean) · [GaloisOrbits.RationalSubspaceSize](RationalSubspaceSize.lean) · [GaloisOrbits.RationalSubspaceSize](../../Shimura/GaloisOrbits/RationalSubspaceSize.lean) · [ShimuraEffective.Defs](../Defs.lean) · [GaloisOrbits.MumfordTateSize](MumfordTateSize.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AbelianVarieties | 1 | [GaloisOrbits/MumfordTateSize](MumfordTateSize.lean) → [MumfordTate/TraceRelationsLemmas](../../../AbelianVarieties/UniformBounds/MumfordTate/TraceRelationsLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Curves](Curves.lean), imported by [HybridCorrel
 
 [Fibre/Curves](Curves.lean) → [ProductOfSurfaces/Lemmas](../Lemmas.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Curves.lean](Curves.lean#L83) at line 83
+## Statement of `exists_adjoint`
 
-~~~lean
-theorem slot_mem (p : ∀ i, 0 < u i) (a : Nef α) : slot u j α ∈ A.curves u n := by
-~~~
+In this directory, [Fibre.WeakLimit](WeakLimit.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UltrapowerClasses.lean](UltrapowerClasses.lean#L105) at line 105
+- $( h : S . \mathsf{IsChange} \thinspace T \thinspace f )$
 
-~~~lean
-theorem exists_down {β : (A.upow 𝒰).S.SystemClass₂} (n : Nef β) : ∃ q, Nef q ∧ q.1 = β.1 ∧ ∀ {B : Ground} (g : A.Hom B) γ, dot ((B.diag 𝒰).cl γ) ((g.upow 𝒰).cl β) = dot γ (g.cl q) := by
-~~~
+- $( \gamma )$
+
+The conclusion is
+
+$$
+\exists \delta , \forall \beta , \mathsf{dot} \thinspace \gamma \thinspace ( h . \mathsf{cl} \thinspace \beta ) = \mathsf{dot} \thinspace \delta \thinspace \beta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_adjoint
+    (h : S.IsChange T f)
+    (γ) :
+    ∃ δ, ∀ β, dot γ (h.cl β) = dot δ β
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["WeakLimit"]
+    m2["UniformlyTameTerms"]
+    m3["Main"]
+    m4["FixedClassBundles"]
+    m5["UltrapowerClasses"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GenericSurface.Basic](../../../GenericSurface/Basic.lean) · [Fibre.WeakLimit](WeakLimit.lean) · [Limit.UniformlyTameTerms](../../../TameSystems/Limit/UniformlyTameTerms.lean) · [BaseChange.Main](../../../BaseChange/Main.lean) · [Fibre.FixedClassBundles](FixedClassBundles.lean) · [Fibre.UltrapowerClasses](UltrapowerClasses.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Lemmas.lean | 1 | [Fibre/Curves](Curves.lean) → [ProductOfSurfaces/Lemmas](../Lemmas.lean) |
 | SteinbergRankThree | 1 | [Fibre/UltrapowerClasses](UltrapowerClasses.lean) → [HeightDescent/ExchangeOfLimits](../../../../SteinbergRankThree/Descent/Walls/HeightDescent/ExchangeOfLimits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

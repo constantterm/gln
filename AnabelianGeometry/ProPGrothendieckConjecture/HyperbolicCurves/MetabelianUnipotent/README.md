@@ -16,17 +16,49 @@ One exit from this directory is [InvariantSurjection/DerivedGroupClosure](Invari
 
 [InvariantSurjection/DerivedGroupClosure](InvariantSurjection/DerivedGroupClosure.lean) → [Density/Background](../../../ProPReciprocityLaw/Density/Background.lean) → [ProPReciprocityLaw/Main](../../../ProPReciprocityLaw/Main.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InvariantSurjection/DerivedGroupClosure.lean](InvariantSurjection/DerivedGroupClosure.lean#L58) at line 58
+## Statement of `homForm_basis_eq_zero_iff`
 
-~~~lean
-theorem nonhyperellipticGaloisAction_of_bigGroupZariskiDense (zd : BigGroupZariskiDense) : NonhyperellipticGaloisAction := by
-~~~
+In this subtree, [Hyperplanes.ScalarOnForms](Hyperplanes/ScalarOnForms.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Propositions/IsolatedRows.lean](Propositions/IsolatedRows.lean#L11) at line 11
+- $( a )$
 
-~~~lean
-def Cu.HasIsolatedRows {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → Ix h) (l : Q → ℂ_[p]) (V : Fin r → A.P) (T : Set (Fin r)) (R : Matrix (Fin r) (Fin r) ℂ_[p]⟦X⟧) (f : Fin r → ℂ_[p]⟦X⟧) : Prop := (…
-~~~
+The conclusion is
+
+$$
+A . \mathsf{bz} \thinspace 1 \thinspace ( E \thinspace a ) = 0 \leftrightarrow \forall i , a \thinspace ( . \mathsf{inr} \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem homForm_basis_eq_zero_iff
+    (a) :
+    A.bz 1 (E a) = 0 ↔ ∀ i, a (.inr i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallRepresentations"]
+    m1["ScalarOnForms"]
+    m2["TwistedCanonical"]
+    m3["ThreePoints"]
+    m4["DegreeOne"]
+    m5["Degrees"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Propositions.SmallRepresentations](Propositions/SmallRepresentations.lean) · [Hyperplanes.ScalarOnForms](Hyperplanes/ScalarOnForms.lean) · [Forms.TwistedCanonical](Forms/TwistedCanonical.lean) · [Assembly.ThreePoints](../Assembly/ThreePoints.lean) · [Hyperplanes.DegreeOne](Hyperplanes/DegreeOne.lean) · [Hyperplanes.Degrees](Hyperplanes/Degrees.lean)
 
 ## Subdirectories
 
@@ -78,5 +110,3 @@ def Cu.HasIsolatedRows {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → Ix
 | Curves | 6 | [CharacterDisc/MatchedRows](CharacterDisc/MatchedRows.lean) → [Part03/Main](../../Curves/Part03/Main.lean) |
 | CurvesOverTowers | 1 | [OpenCurves/GroupMapContinuity](OpenCurves/GroupMapContinuity.lean) → [RankBound/Part02](../../CurvesOverTowers/PadicSeriesOnSheets/RankBound/Part02.lean) |
 | MultiplicityOne | 1 | [PrymTorelli/TraceStatements](PrymTorelli/TraceStatements.lean) → [MultiplicityOne/TraceMatchingStatements](../../MultiplicityOne/TraceMatchingStatements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

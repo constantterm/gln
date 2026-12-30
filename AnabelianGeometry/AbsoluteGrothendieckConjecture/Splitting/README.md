@@ -16,17 +16,47 @@ One exit from this directory is [SurfaceGroupQuotient](SurfaceGroupQuotient.lean
 
 [Splitting/SurfaceGroupQuotient](SurfaceGroupQuotient.lean) → [AbsoluteGrothendieckConjecture/HodgeTateJetWeights](../HodgeTateJetWeights.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SurfaceGroupQuotient.lean](SurfaceGroupQuotient.lean#L17) at line 17
+## Statement of `orderAtLeast_one_iff`
 
-~~~lean
-theorem demushkin_allQuotientsSurfaceGroups_of_freeQuotient (h : UniformWeights.FreeQuotientIsSurfaceGroup p) : UniformWeights.DemushkinAllQuotientsSurfaceGroups p :=
-~~~
+In this subtree, [LocalisedRelation.OrderFiltration](LocalisedRelation/OrderFiltration.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PowerSeriesFactorial/PrimeP.lean](PowerSeriesFactorial/PrimeP.lean#L63) at line 63
+- $\lbrace f : \mathsf{MvPowerSeries} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace K \rbrace$
 
-~~~lean
-theorem seriesFactorial_primePowerFactor {n : ℕ} {f : MvPowerSeries (Fin n) ℤ_[p]} (hf : f ≠ 0) :
-~~~
+The conclusion is
+
+$$
+\mathsf{OrderAtLeast}_{2} \thinspace 1 \thinspace f \leftrightarrow \mathsf{constantCoeff} \thinspace f = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem orderAtLeast_one_iff
+    {f : MvPowerSeries (Fin n) K} :
+    OrderAtLeast₂ 1 f ↔ constantCoeff f = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrderFiltration"]
+    m1["FixedVector"]
+    m2["Descent"]
+    m3["StableJets"]
+    m4["TrivialCharacterWeights"]
+    m0 --> m1
+    m0 --> m2
+    m2 --> m3
+    m1 --> m4
+```
+
+[LocalisedRelation.OrderFiltration](LocalisedRelation/OrderFiltration.lean) · [LocalisedRelation.FixedVector](LocalisedRelation/FixedVector.lean) · [LocalisedRelation.Descent](LocalisedRelation/Descent.lean) · [LocalisedRelation.StableJets](LocalisedRelation/StableJets.lean) · [LocalisedRelation.TrivialCharacterWeights](LocalisedRelation/TrivialCharacterWeights.lean)
 
 ## Subdirectories
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 1 | [OpenSubgroups/UniformWeights](OpenSubgroups/UniformWeights.lean) → [OpenSubgroups/UniformWeights](../../AtEveryPrime/AbsoluteGrothendieckConjecture/Splitting/OpenSubgroups/UniformWeights.lean) |
 | ClosedGroupsModuloCusps | 1 | [OpenSubgroups/UniformWeights](OpenSubgroups/UniformWeights.lean) → [SenOperator/SurfaceOpenSubgroups](../ClosedGroupsModuloCusps/SenOperator/SurfaceOpenSubgroups.lean) |
 | ClosedSurfaceGroups | 1 | [OpenSubgroups/CharacterOnH2](OpenSubgroups/CharacterOnH2.lean) → [CycleJets/OpenSubgroups](../ClosedSurfaceGroups/CycleJets/OpenSubgroups.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

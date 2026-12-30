@@ -16,17 +16,48 @@ One exit from this directory is [Statement](Statement.lean), imported by [DepthT
 
 [Minors/Statement](Statement.lean) → [CuspRelations/Statement](../CuspRelations/Statement.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L9) at line 9
+## Statement of `firstOrderMinorKernelIdentitySum_holds`
 
-~~~lean
-def sortedMinor {S : Type*} [CommRing S] {R : ℕ} (m : ℕ) (B : Matrix (Fin R) (Fin R) S)
-~~~
+In this directory, [Minors.Main](Main.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [MinorIdentity.lean](MinorIdentity.lean#L102) at line 102
+Here $\mathbf{N1}$ denotes `firstOrderMinorKernelIdentitySum`.
 
-~~~lean
-theorem minor_eq_zero_of_ker_rank : minorsVanishOfKerRank := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem firstOrderMinorKernelIdentitySum_holds :
+    firstOrderMinorKernelIdentitySum
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MinorIdentity"]
+    m1["Main"]
+    m2["DualNumbers"]
+    m3["CauchyBinetVanishing"]
+    m4["Theorem"]
+    m5["FirstOrderMinors"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Minors.MinorIdentity](MinorIdentity.lean) · [Minors.Main](Main.lean) · [Minors.DualNumbers](DualNumbers.lean) · [CuspRelations.CauchyBinetVanishing](../CuspRelations/CauchyBinetVanishing.lean) · [CuspRelations.Theorem](../CuspRelations/Theorem.lean) · [ProjectorDerivativeVanishing.FirstOrderMinors](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/FirstOrderMinors.lean)
 
 ## Files here
 
@@ -48,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CuspRelations | 4 | [Minors/Statement](Statement.lean) → [CuspRelations/Statement](../CuspRelations/Statement.lean) |
 | MarkedGroupsManyCusps | 3 | [Minors/Main](Main.lean) → [ProjectorDerivativeVanishing/FirstOrderMinors](../../MarkedGroupsManyCusps/ProjectorDerivativeVanishing/FirstOrderMinors.lean) |
 | InnerNilpotentPart | 1 | [Minors/MinorIdentity](MinorIdentity.lean) → [LinearAlgebra/SeriesMinors](../../InnerNilpotentPart/LinearAlgebra/SeriesMinors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

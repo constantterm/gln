@@ -16,17 +16,55 @@ One exit from this directory is [Statement](Statement.lean), imported by [Zeta/F
 
 [Covers/Statement](Statement.lean) → [FlippedTypes/Local](../../Zeta/FlippedTypes/Local.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L65) at line 65
+## Statement of `of_rad`
 
-~~~lean
-theorem IsBase.frac_fourier (z : P.Roots p) (h : G.IsBase I v) (hχ : HasIntegerWeights χ k) (hk : ∀ τ, 1 ≤ k τ ↔ τ ∈ Set.range I)
-~~~
+In this directory, [Covers.TateModules](TateModules.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L7) at line 7
+- $\lbrace r : \mathbb{R} \rbrace$
 
-~~~lean
-structure Cover (ι : Type) [Fintype ι] where
-~~~
+- $( h : 0 \lt r )$
+
+- $( \mathsf{h1} : r \lt 1 )$
+
+The conclusion is
+
+$$
+\exists s \gt 0 , \forall x , G . \mathsf{size} \thinspace x \le s \leftrightarrow G . D . \mathsf{rad} \thinspace x \le r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_rad
+    {r : ℝ}
+    (h : 0 < r)
+    (h1 : r < 1) :
+    ∃ s > 0, ∀ x, G.size x ≤ s ↔ G.D.rad x ≤ r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QuasiLogarithmZeros"]
+    m1["TateModules"]
+    m2["MultiplicativeGroup.Main"]
+    m3["Cover"]
+    m4["Unit.Main"]
+    m5["OneLegForms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Covers.QuasiLogarithmZeros](QuasiLogarithmZeros.lean) · [Covers.TateModules](TateModules.lean) · [MultiplicativeGroup.Main](../MultiplicativeGroup/Main.lean) · [LocalModel.Cover](../../../LinearMethod/LocalModel/Cover.lean) · [Unit.Main](../Unit/Main.lean) · [Reciprocity.OneLegForms](../Reciprocity/OneLegForms.lean)
 
 ## Files here
 
@@ -66,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Reciprocity | 4 | [Covers/Fourier](Fourier.lean) → [Reciprocity/Main](../Reciprocity/Main.lean) |
 | ZetaCocycles | 4 | [Covers/Defs](Defs.lean) → [ResidueDiscCovers/Defs](../../../ZetaCocycles/KroneckerCocycle/ResidueDiscCovers/Defs.lean) |
 | Fractions | 2 | [Covers/Statement](Statement.lean) → [Fractions/DenseShear](../Fractions/DenseShear.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,55 @@ One exit from this directory is [CentreMap](CentreMap.lean), imported by [GroupT
 
 [GaloisComparison/CentreMap](CentreMap.lean) → [LarsenPink/TypeAStatement](../../GroupTheory/LarsenPink/TypeAStatement.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CentreMap.lean](CentreMap.lean#L188) at line 188
+## Statement of `exists_third`
 
-~~~lean
-theorem bigImageOfResidualStructure_holds : BigImageOfResidualStructure := by
-~~~
+In this directory, [GaloisComparison.AdequacyIrreducibility](AdequacyIrreducibility.lean#L81) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [NonScalarImage.lean](NonScalarImage.lean#L64) at line 64
+- $\lbrace m : \mathbb{N} \rbrace$
 
-~~~lean
-theorem galoisComparisonOfSerre_holds : AuxiliaryPropertyOfSerre := by
-~~~
+- $( \mathsf{hm} : 3 \le m )$
+
+- $( a \thinspace b : \mathsf{Fin} \thinspace m )$
+
+The conclusion is
+
+$$
+\exists e , e \ne a \land e \ne b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_third
+    {m : ℕ}
+    (hm : 3 ≤ m)
+    (a b : Fin m) :
+    ∃ e, e ≠ a ∧ e ≠ b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedHypotheses"]
+    m1["AdequacyIrreducibility"]
+    m2["SteinbergLocus"]
+    m3["AdjointStatement"]
+    m4["CentreMap"]
+    m5["WeierstrassScheme"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisComparison.ReducedHypotheses](ReducedHypotheses.lean) · [GaloisComparison.AdequacyIrreducibility](AdequacyIrreducibility.lean) · [LiftingRings.SteinbergLocus](../../GaloisRepresentations/LiftingRings/SteinbergLocus.lean) · [ResidualImage.AdjointStatement](../../GroupTheory/ResidualImage/AdjointStatement.lean) · [GaloisComparison.CentreMap](CentreMap.lean) · [TateModule.WeierstrassScheme](../../EllipticCurves/TateModule/WeierstrassScheme.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EllipticCurves | 3 | [GaloisComparison/SteinbergCondition](SteinbergCondition.lean) → [GaloisImage/Defs](../../EllipticCurves/GaloisImage/Defs.lean) |
 | NumberFields | 2 | [GaloisComparison/Consistency](Consistency.lean) → [Towers/SplittingPrescribedPlaces](../../NumberFields/Towers/SplittingPrescribedPlaces.lean) |
 | PadicHodgeTheory | 2 | [GaloisComparison/NonScalarImage](NonScalarImage.lean) → [HodgeTate/Subcharacters](../../PadicHodgeTheory/HodgeTate/Subcharacters.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

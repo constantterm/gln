@@ -16,17 +16,45 @@ One exit from this directory is [SuccessiveMinima](SuccessiveMinima.lean), impor
 
 [PoincareDuality/SuccessiveMinima](SuccessiveMinima.lean) → [FiniteGeneration/DegreeShift](../../EveryField/PatchedComplexes/FiniteGeneration/DegreeShift.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [SuccessiveMinima.lean](SuccessiveMinima.lean#L204) at line 204
+## Statement of `mem_van`
 
-~~~lean
-theorem ev_good [CharZero K] (m) (s : List (FibreVertex₂ K N)) : ∀ᶠ t in atTop, ∀ γ : Δ, Good h Λ m t (s.map (γ • ·)) := by
-~~~
+In this directory, [PoincareDuality.ConvexSupports](ConvexSupports.lean#L52) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L83) at line 83
+- $\lbrace \alpha \rbrace$
 
-~~~lean
-theorem exists_fund_fib {𝒜 : Type} (m : ℕ) [NeZero m] (α : GeneralLinearOver K N →* Equiv.Perm 𝒜) : ∃ f, (fib K N m).IsFund (dimX K N) α {a | IsNeat (stab α [a])} f := by
-~~~
+The conclusion is
+
+$$
+\alpha \in \mathsf{van} \thinspace N \leftrightarrow \forall s , N \thinspace s \to \alpha \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_van
+    {α} :
+    α ∈ van N ↔ ∀ s, N s → α s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chains"]
+    m1["ConvexSupports"]
+    m2["CompactSupports"]
+    m3["ReductionTheory"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[FiniteDomination.Chains](../../../SolubleLayers/LinearMethod/ZetaOperator/FiniteDomination/Chains.lean) · [PoincareDuality.ConvexSupports](ConvexSupports.lean) · [PoincareDuality.CompactSupports](CompactSupports.lean) · [ConeGeometry.ReductionTheory](../../SphereSpectrum/PoincareDuality/ConeGeometry/ReductionTheory.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Complexes | 1 | [PoincareDuality/ArithmeticLattices](ArithmeticLattices.lean) → [PoleLemma/NeatStabilisers](../../Complexes/ZetaOperator/PoleLemma/NeatStabilisers.lean) |
 | Cuts | 1 | [PoincareDuality/Main](Main.lean) → [Cuts/Main](../Cuts/Main.lean) |
 | Duality.lean | 1 | [PoincareDuality/Main](Main.lean) → [Chains/Duality](../Duality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

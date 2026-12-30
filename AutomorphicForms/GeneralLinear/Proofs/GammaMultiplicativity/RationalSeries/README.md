@@ -16,17 +16,50 @@ One exit from this directory is [Extension](Extension.lean), imported by [Genera
 
 [RationalSeries/Extension](Extension.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Extension.lean](Extension.lean#L44) at line 44
+## Statement of `F_zero`
 
-~~~lean
-theorem main : St_ext := by
-~~~
+In this directory, [RationalSeries.LaurentPolynomials](LaurentPolynomials.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LaurentPolynomials.lean](LaurentPolynomials.lean#L108) at line 108
+- $( P : \mathbb{C} [ X ] )$
 
-~~~lean
-theorem t_lp (P : Fin n → ℂ[X]) (lam : ℂ) (A : ℕ → (Fin n → ℂ) → ℂ) (hA : ∀ ν, LPf (A ν)) (ν : ℕ) :
-~~~
+- $( b : \mathbb{C} )$
+
+The conclusion is
+
+$$
+( F \thinspace P \thinspace b ) . \mathsf{coeff} \thinspace 0 = P . \mathsf{leadingCoeff} \cdot b^{P . \mathsf{natDegree}}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem F_zero
+    (P : ℂ[X])
+    (b : ℂ) :
+    (F P b).coeff 0 = P.leadingCoeff * b ^ P.natDegree
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Coefficients"]
+    m1["LaurentPolynomials"]
+    m2["PowerSeriesIdentity"]
+    m3["LocallyConstant"]
+    m4["LaurentProducts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RationalSeries.Coefficients](Coefficients.lean) · [RationalSeries.LaurentPolynomials](LaurentPolynomials.lean) · [RationalSeries.PowerSeriesIdentity](PowerSeriesIdentity.lean) · [LocalSeries.LocallyConstant](../LocalSeries/LocallyConstant.lean) · [Polynomials.LaurentProducts](../../SphericalVectors/Polynomials/LaurentProducts.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 1 | [RationalSeries/Extension](Extension.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LocalLevelBound | 1 | [RationalSeries/Coefficients](Coefficients.lean) → [Polarisation/RationalRepresentation](../../LocalLevelBound/Polarisation/RationalRepresentation.lean) |
 | LocalSeries | 1 | [RationalSeries/LaurentPolynomials](LaurentPolynomials.lean) → [LocalSeries/LocallyConstant](../LocalSeries/LocallyConstant.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,54 @@ One exit from this directory is [Descent](Descent.lean), imported by [PatchedCom
 
 [Continuation/Descent](Descent.lean) → [Points/MovedPoints](../Points/MovedPoints.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Descent.lean](Descent.lean#L61) at line 61
+## Statement of `exists_frac`
 
-~~~lean
-theorem _root_.ArtinAllFields.CyclicPatchedModules.At.descend_there (hb : s.φ b ∈ s.𝔪 ^ m ⊔ 𝔞.map s.φ) : ∃ d, s.φ d ∉ s.𝔪 ∧ ∃ y ∈ 𝔞, s.φ (d * b - y) ∈ s.𝔪 ^ m := by
-~~~
+In this directory, [Continuation.Hecke](Hecke.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ColonIdeals.lean](ColonIdeals.lean#L203) at line 203
+- $( P : \mathsf{Ideal} \thinspace \sigma . B )$
 
-~~~lean
-theorem primary_of_regular [IsLocalRing R] [IsNoetherianRing R] {X J : Ideal R} [IsRegularLocalRing (R ⧸ X)]
-~~~
+- $[ P . \mathsf{IsPrime} ]$
+
+- $( M : \mathbb{N} )$
+
+- $( r )$
+
+The conclusion is
+
+$$
+\exists d \notin P , \exists b , \mathsf{toLoc} \thinspace \sigma \thinspace P \thinspace M \thinspace d \cdot r = \mathsf{toLoc} \thinspace \sigma \thinspace P \thinspace M \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_frac
+    (P : Ideal σ.B)
+    [P.IsPrime]
+    (M : ℕ)
+    (r) :
+    ∃ d ∉ P, ∃ b, toLoc σ P M d * r = toLoc σ P M b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenericPoint"]
+    m1["Hecke"]
+    m2["AllOperators"]
+    m3["Continuation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Continuation.GenericPoint](GenericPoint.lean) · [Continuation.Hecke](Hecke.lean) · [Continuation.AllOperators](AllOperators.lean) · [Points.Continuation](../Points/Continuation.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureSequences | 3 | [Continuation/AllOperators](AllOperators.lean) → [MeasureSequences/Continuation](../MeasureSequences/Continuation.lean) |
 | DeepPrimes | 1 | [Continuation/ColonIdeals](ColonIdeals.lean) → [DeepPrimes/DivisionAndAveraging](../DeepPrimes/DivisionAndAveraging.lean) |
 | TangentVariation | 1 | [Continuation/ColonIdeals](ColonIdeals.lean) → [TangentVariation/Main](../TangentVariation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

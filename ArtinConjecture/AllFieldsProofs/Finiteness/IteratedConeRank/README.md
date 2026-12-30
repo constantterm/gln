@@ -16,11 +16,61 @@ One exit from this directory is [Cones](Cones.lean), imported by [PatchedComplex
 
 [IteratedConeRank/Cones](Cones.lean) → [ChartFiniteness/KoszulStages](../../PatchedComplexes/ChartFiniteness/KoszulStages.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cones.lean](Cones.lean#L34) at line 34
+## Statement of `Hom.unique`
 
-~~~lean
-theorem rankAt_cones {ι : Type} {R : ℕ → Type} [∀ j, CommRing (R j)] {P : Filter StageIndex₂}
-~~~
+In a related module on the import path, [PatchedComplexes.TotalComplexCone](../../../AllFields/EveryField/PatchedComplexes/TotalComplexCone.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a^{\prime} \thinspace b^{\prime} \thinspace g^{\prime} \rbrace$
+
+- $( h : c . \mathsf{Hom} \thinspace c^{\prime} \thinspace a \thinspace b \thinspace g )$
+
+- $( h^{\prime} : c . \mathsf{Hom} \thinspace c^{\prime} \thinspace a^{\prime} \thinspace b^{\prime} \thinspace g^{\prime} )$
+
+- $( \mathsf{ea} : a = a^{\prime} )$
+
+- $( \mathsf{eb} : b = b^{\prime} )$
+
+The conclusion is
+
+$$
+g = g^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Hom.unique
+    {a' b' g'}
+    (h : c.Hom c' a b g)
+    (h' : c.Hom c' a' b' g')
+    (ea : a = a')
+    (eb : b = b') :
+    g = g'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TotalComplexCone"]
+    m1["Cones"]
+    m2["FixedFieldDefs"]
+    m3["TotalComplexRank"]
+    m4["KoszulStages"]
+    m5["TotalComplex"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[PatchedComplexes.TotalComplexCone](../../../AllFields/EveryField/PatchedComplexes/TotalComplexCone.lean) · [IteratedConeRank.Cones](Cones.lean) · [PatchedComplexes.FixedFieldDefs](../../../AllFields/EveryField/PatchedComplexes/FixedFieldDefs.lean) · [PatchedComplexes.TotalComplexRank](../../../AllFields/EveryField/PatchedComplexes/TotalComplexRank.lean) · [ChartFiniteness.KoszulStages](../../PatchedComplexes/ChartFiniteness/KoszulStages.lean) · [PatchedComplexes.TotalComplex](../../../AllFields/EveryField/PatchedComplexes/TotalComplex.lean)
 
 ## Files here
 
@@ -46,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PatchedComplexes | 1 | [IteratedConeRank/Cones](Cones.lean) → [ChartFiniteness/KoszulStages](../../PatchedComplexes/ChartFiniteness/KoszulStages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

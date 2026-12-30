@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Complexes/Ordina
 
 [Control/Main](Main.lean) → [OrdinaryChains/Bounded](../Bounded.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `exists_compl`
 
-~~~lean
-theorem exactAt_high_flagged_res {δ : Fin n → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ)
-~~~
+In this directory, [Control.Reflections](Reflections.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FibreRetract.lean](FibreRetract.lean#L76) at line 76
+- $( \mathsf{st} : \forall g , \iota \thinspace g \in \mathsf{par} \thinspace l )$
 
-~~~lean
-theorem acyclic_fibre (lev : IsLev p S) (nil : IsNilpotent (p : R)) (pg : IsPGroup p G) (κ : G →* hb p n S)
-~~~
+The conclusion is
+
+$$
+\exists V , \mathsf{IsCompl} \thinspace l \thinspace V \land \forall g , \iota \thinspace g \in \mathsf{par} \thinspace V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compl
+    (st : ∀ g, ι g ∈ par l) :
+    ∃ V, IsCompl l V ∧ ∀ g, ι g ∈ par V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitSubspaces"]
+    m1["Reflections"]
+    m2["Blocks"]
+    m3["OneFibre"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Control.SplitSubspaces](SplitSubspaces.lean) · [Control.Reflections](Reflections.lean) · [Local.Blocks](../Local/Blocks.lean) · [Control.OneFibre](OneFibre.lean)
 
 ## Files here
 
@@ -61,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Bounded.lean | 1 | [Control/Main](Main.lean) → [OrdinaryChains/Bounded](../Bounded.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

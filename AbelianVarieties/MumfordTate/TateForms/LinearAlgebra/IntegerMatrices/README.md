@@ -16,11 +16,50 @@ One exit from this directory is [CharpolyCongruence](CharpolyCongruence.lean), i
 
 [IntegerMatrices/CharpolyCongruence](CharpolyCongruence.lean) → [ThetaModels/SpecialPointGaloisLaw](../../../ThetaModels/SpecialPointGaloisLaw.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharpolyCongruence.lean](CharpolyCongruence.lean#L156) at line 156
+## Statement of `eq_I_or_neg_I_of_mul_self`
 
-~~~lean
-theorem charpoly_eq_of_congr {α α' : Mat ℤ n} (h : ∀ N : ℕ, N ≠ 0 → ∃ U : Mat ℤ n,
-~~~
+In this directory, [IntegerMatrices.CharpolyCongruence](CharpolyCongruence.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+- $( h : a \cdot a = - 1 )$
+
+The conclusion is
+
+$$
+a = I \lor a = - I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eq_I_or_neg_I_of_mul_self
+    {a : ℂ}
+    (h : a * a = -1) :
+    a = I ∨ a = -I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["CharpolyCongruence"]
+    m2["FiniteFamilies"]
+    m3["Existence"]
+    m4["SpecialPointGaloisLaw"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AuxiliaryFunctions.Defs](../../AbelianVarieties/AuxiliaryFunctions/Defs.lean) · [IntegerMatrices.CharpolyCongruence](CharpolyCongruence.lean) · [SmallAlgebraicIntegers.FiniteFamilies](../../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [SymplecticFrames.Existence](../../RealGroups/SymplecticFrames/Existence.lean) · [ThetaModels.SpecialPointGaloisLaw](../../../ThetaModels/SpecialPointGaloisLaw.lean)
 
 ## Files here
 
@@ -47,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ThetaModels | 1 | [IntegerMatrices/CharpolyCongruence](CharpolyCongruence.lean) → [ThetaModels/SpecialPointGaloisLaw](../../../ThetaModels/SpecialPointGaloisLaw.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

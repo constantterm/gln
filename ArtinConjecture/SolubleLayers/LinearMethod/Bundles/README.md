@@ -16,17 +16,49 @@ One exit from this directory is [AnalyticTower](AnalyticTower.lean), imported by
 
 [Bundles/AnalyticTower](AnalyticTower.lean) → [Assembly/Bundles](../GaloisRepresentations/Assembly/Bundles.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AnalyticTower.lean](AnalyticTower.lean#L95) at line 95
+## Statement of `exists_ne`
 
-~~~lean
-theorem eventually_extends (s : L.Safe) (k : L.Splits Q) : ∀ᶠ S : Lev D in atTop,
-~~~
+In this directory, [Bundles.Flags](Flags.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalExtension.lean](PrincipalExtension.lean#L12) at line 12
+- $( t )$
 
-~~~lean
-theorem imports {M : SliceTheory.Meas X₀} (hM : M.Layers) (E : X₀.Ext X) (inj : Injective E.f) (hl : hM.tower.Liftable) (ha : hM.tower.Analytic)
-~~~
+The conclusion is
+
+$$
+\exists J , w \thinspace L \thinspace Q \thinspace t \thinspace ( \mathsf{sel} \thinspace J ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_ne
+    (t) :
+    ∃ J, w L Q t (sel J) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShortestGauge"]
+    m1["Flags"]
+    m2["Specialisation"]
+    m3["LayersAndProbes"]
+    m4["OrbitSums"]
+    m5["AnticyclotomicSystem"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Bundles.ShortestGauge](ShortestGauge.lean) · [Bundles.Flags](Flags.lean) · [Bundles.Specialisation](Specialisation.lean) · [BasicData.LayersAndProbes](../../FittingIdeals/BasicData/LayersAndProbes.lean) · [Bundles.OrbitSums](OrbitSums.lean) · [Signs.AnticyclotomicSystem](Signs/AnticyclotomicSystem.lean)
 
 ## Subdirectories
 
@@ -116,5 +148,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LeadingForms | 4 | [Bundles/AnticyclotomicTori](AnticyclotomicTori.lean) → [LeadingForms/GoodPrimes](../LeadingForms/GoodPrimes.lean) |
 | Purity | 4 | [Bundles/Places](Places.lean) → [SliceTransfer/LevelDescent](../Purity/SliceTransfer/LevelDescent.lean) |
 | Complements | 3 | [Bundles/AnalyticTower](AnalyticTower.lean) → [Bundles/AnalyticPoint](../../Complements/LinearMethod/Bundles/AnalyticPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [BasePoints](BasePoints.lean), imported by [Loca
 
 [Lifting/BasePoints](BasePoints.lean) → [AnticyclotomicBase/Roots](../AnticyclotomicBase/Roots.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasePoints.lean](BasePoints.lean#L175) at line 175
+## Statement of `f_avoids`
 
-~~~lean
-theorem pakin (B : Bases O A) (lt : a + n < 3 * D.N) : IsParallelAkin 0 A (B.pt a n) (B.pt 0 n) .univ := by
-~~~
+In this directory, [Lifting.Polydisc](Polydisc.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Polydisc.lean](Polydisc.lean#L219) at line 219
+- $\lbrace I : \mathsf{Ideal} \thinspace R \rbrace$
 
-~~~lean
-theorem Based.nice (h : Based S) (U : IsUnobstructed₃ 𝔶 S) (v : 𝔠.Valid n) (q : 𝔞.IsPrime) (g : Good S 𝔞) (ge : conditionSolutionIdeal O 0 D.K.G 𝔠 S ≤ 𝔞) (q' : 𝔭.IsPrime) (l : 𝔞 ≤ 𝔭)
-~~~
+The conclusion is
+
+$$
+( \mathsf{uP} \thinspace O \thinspace D \thinspace \mathsf{Empty} \thinspace n ) . \mathsf{Avoids} \thinspace O \thinspace 1 \thinspace ( I . \mathsf{comap} \thinspace f ) \leftrightarrow P . \mathsf{Avoids} \thinspace O \thinspace 1 \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem f_avoids
+    {I : Ideal R} :
+    (uP O D Empty n).Avoids O 1 (I.comap f) ↔ P.Avoids O 1 I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FlaggedSolutions"]
+    m1["Polydisc"]
+    m2["Loci"]
+    m3["SummandsAndTwists"]
+    m4["BasePoints"]
+    m5["InductiveData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lifting.FlaggedSolutions](FlaggedSolutions.lean) · [Lifting.Polydisc](Polydisc.lean) · [RankInduction.Loci](../../RankInduction/Loci.lean) · [RankInduction.SummandsAndTwists](../../RankInduction/SummandsAndTwists.lean) · [Lifting.BasePoints](BasePoints.lean) · [ParallelLoci.InductiveData](../../ParallelLoci/InductiveData.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Compressions | 3 | [Lifting/Polydisc](Polydisc.lean) → [MeasureDivisibility/GenericLift](../../Compressions/MeasureDivisibility/GenericLift.lean) |
 | AllFieldsProofs | 2 | [Lifting/FlaggedSolutions](FlaggedSolutions.lean) → [SmoothnessAtP/LiftingAssembly](../../../../AllFieldsProofs/EveryField/SmoothnessAtP/LiftingAssembly.lean) |
 | Lift.lean | 2 | [Lifting/BasePoints](BasePoints.lean) → [LocalAtP/Lift](../Lift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

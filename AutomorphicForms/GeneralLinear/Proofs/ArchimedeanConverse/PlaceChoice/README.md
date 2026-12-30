@@ -16,17 +16,45 @@ One exit from this directory is [ConjugateEmbeddings](ConjugateEmbeddings.lean),
 
 [PlaceChoice/ConjugateEmbeddings](ConjugateEmbeddings.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConjugateEmbeddings.lean](ConjugateEmbeddings.lean#L66) at line 66
+## Statement of `fst_nonneg_of_mem_bL`
 
-~~~lean
-theorem main : ThetaForRealParameters := by
-~~~
+In this directory, [PlaceChoice.AwayFromPlace](AwayFromPlace.lean#L101) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AwayFromPlace.lean](AwayFromPlace.lean#L101) at line 101
+- $( L : \mathsf{List} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem fst_nonneg_of_mem_bL (L : List (ℤ × ℂ)) : ∀ x ∈ bL L, 0 ≤ x.1 := by
-~~~
+The conclusion is
+
+$$
+\forall x \in \mathsf{bL} \thinspace L , 0 \le x . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fst_nonneg_of_mem_bL
+    (L : List (ℤ × ℂ)) :
+    ∀ x ∈ bL L, 0 ≤ x.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ParameterLists"]
+    m1["AwayFromPlace"]
+    m2["OnePlace"]
+    m3["ConverseStep"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PlaceChoice.ParameterLists](ParameterLists.lean) · [PlaceChoice.AwayFromPlace](AwayFromPlace.lean) · [Convolution.OnePlace](../Convolution/OnePlace.lean) · [GammaPoleCount.ConverseStep](../../GammaPoleCount/ConverseStep.lean)
 
 ## Files here
 
@@ -60,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Convolution | 1 | [PlaceChoice/AwayFromPlace](AwayFromPlace.lean) → [Convolution/OnePlace](../Convolution/OnePlace.lean) |
 | EveryPlace | 1 | [PlaceChoice/ConjugateEmbeddings](ConjugateEmbeddings.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GammaPoleCount | 1 | [PlaceChoice/AwayFromPlace](AwayFromPlace.lean) → [GammaPoleCount/ConverseStep](../../GammaPoleCount/ConverseStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

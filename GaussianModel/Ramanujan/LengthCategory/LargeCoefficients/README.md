@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Pairing/TorsionF
 
 [LargeCoefficients/Main](Main.lean) → [TorsionFunctor/Defs](../../Pairing/TorsionFunctor/Defs.lean) → … 8 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L81) at line 81
+## Statement of `le_total`
 
-~~~lean
-theorem nonempty_enlargement {K : Type} [Field K] (C : LenCat K) : Nonempty (Enlargement C) := by
-~~~
+In this directory, [LargeCoefficients.CoefficientRing](CoefficientRing.lean#L115) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TowerDiagonal.lean](TowerDiagonal.lean#L81) at line 81
+- $( b : \mathbb{N} \to \iota )$
 
-~~~lean
-theorem total_limOne_le (M : ℕ → ModuleCat.{0} (Alg K P)) (f : ∀ n, M (n + 1) →ₗ[Alg K P] M n) (A : Submodule (Alg K P) (∀ n, M n))
-~~~
+- $( x : M )$
+
+The conclusion is
+
+$$
+\mathsf{order} \thinspace K \thinspace P \thinspace b \thinspace x \le \mathsf{total} \thinspace K \thinspace P \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_total
+    (b : ℕ → ι)
+    (x : M) :
+    order K P b x ≤ total K P M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Corank"]
+    m1["CoefficientRing"]
+    m2["ModuleLength"]
+    m3["TowerDiagonal"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LargeCoefficients.Corank](Corank.lean) · [LargeCoefficients.CoefficientRing](CoefficientRing.lean) · [LengthCategory.ModuleLength](../ModuleLength.lean) · [LargeCoefficients.TowerDiagonal](TowerDiagonal.lean)
 
 ## Files here
 
@@ -60,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 1 | [LargeCoefficients/Main](Main.lean) → [TorsionFunctor/Defs](../../Pairing/TorsionFunctor/Defs.lean) |
 | SteinbergForms | 1 | [LargeCoefficients/Main](Main.lean) → [Rounding/Existence](../../../SteinbergForms/Lifting/Rounding/Existence.lean) |
 | Varieties | 1 | [LargeCoefficients/Main](Main.lean) → [Rounding/NearlyAdditiveWeight](../../../Varieties/Rounding/NearlyAdditiveWeight.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

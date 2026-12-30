@@ -16,17 +16,55 @@ One exit from this directory is [BasicData](BasicData.lean), imported by [Genera
 
 [Preliminaries/BasicData](BasicData.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BasicData.lean](BasicData.lean#L15) at line 15
+## Statement of `eps`
 
-~~~lean
-theorem main : AdelicBasicFactsHold → TranslateSumsKeepGrowth → TranslateSumOnSetLevel → St_decay → EigenvectorFromZeros.TranslateSumWeightVector → WhittakerSumExpansion → EigenvectorFromZeros.St_bas := by
-~~~
+In this directory, [Preliminaries.Level](Level.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChoiceOfPlaces.lean](ChoiceOfPlaces.lean#L54) at line 54
+- $( S : \mathsf{Finset} \thinspace ( \mathsf{Pl} \thinspace k ) )$
 
-~~~lean
-theorem main : AdelicBasicFactsHold → NumberFieldPlaces.St_q3 → EigenvectorFromZeros.St_two → St_disc → St_pi2 → ExistsPlacePolynomialChoice := by
-~~~
+- $( f : \mathsf{Pl} \thinspace k \to \mathbb{R} )$
+
+- $( \mathsf{hf} : \forall u , 0 \lt f \thinspace u )$
+
+The conclusion is
+
+$$
+\exists \varepsilon : \mathbb{R} , 0 \lt \varepsilon \land \varepsilon \lt 1 \land \forall u \in S , \varepsilon \le f \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eps
+    (S : Finset (Pl k))
+    (f : Pl k → ℝ)
+    (hf : ∀ u, 0 < f u) :
+    ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ∀ u ∈ S, ε ≤ f u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ClosureUnderTranslates"]
+    m1["Level"]
+    m2["ClosureUnderAction"]
+    m3["MirabolicDecomposition"]
+    m4["LevelLemmas"]
+    m5["Approximation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Preliminaries.ClosureUnderTranslates](ClosureUnderTranslates.lean) · [Preliminaries.Level](Level.lean) · [ClassAdmissibility.ClosureUnderAction](../../ClassAdmissibility/ClosureUnderAction.lean) · [WhittakerSums.MirabolicDecomposition](../../ConverseTheoremPreliminaries/WhittakerSums/MirabolicDecomposition.lean) · [Preliminaries.LevelLemmas](LevelLemmas.lean) · [Gluing.Approximation](../Gluing/Approximation.lean)
 
 ## Files here
 
@@ -69,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TestVector | 3 | [Preliminaries/ClosureUnderTranslates](ClosureUnderTranslates.lean) → [TestVector/Existence](../TestVector/Existence.lean) |
 | Decay | 2 | [Preliminaries/ClosureUnderTranslates](ClosureUnderTranslates.lean) → [Decay/Lemmas](../Decay/Lemmas.lean) |
 | Gluing | 2 | [Preliminaries/Level](Level.lean) → [Gluing/Approximation](../Gluing/Approximation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

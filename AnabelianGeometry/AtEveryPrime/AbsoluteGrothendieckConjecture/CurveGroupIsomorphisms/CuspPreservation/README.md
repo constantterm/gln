@@ -16,17 +16,46 @@ One exit from this directory is [CuspsAndType](CuspsAndType.lean), imported by [
 
 [CuspPreservation/CuspsAndType](CuspsAndType.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CuspsAndType.lean](CuspsAndType.lean#L59) at line 59
+## Statement of `isoPreservesCuspClasses_holds_atEveryPrime`
 
-~~~lean
-theorem isoPreservesCuspClasses_holds_atEveryPrime : IsoPreservesCuspClassesAtEveryPrime p := by
-~~~
+In this directory, [CuspPreservation.CuspsAndType](CuspsAndType.lean#L59) gives the following theorem. Section variables and instances remain in scope.
 
-From [CuspGroupClasses.lean](CuspGroupClasses.lean#L15) at line 15
+Here $\mathbf{N1}$ denotes `IsoPreservesCuspClassesAtEveryPrime`.
 
-~~~lean
-theorem cusp_count_le_of_cusp_groups_conj_atEveryPrime (hp : 2 ≤ p) (hP : ProP p F) {g n n' : ℕ} {α β : Fin g → F} {x y : Fin n → F}
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isoPreservesCuspClasses_holds_atEveryPrime :
+    IsoPreservesCuspClassesAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspGroupClasses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Curve<br/>GroupIsomorphisms.CuspPreservation.CuspsAndType"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>CurveGroupIsomorphisms.CuspPreservation.CuspsAndType"]
+    m3["TreeAndVertexCurves"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CuspPreservation.CuspGroupClasses](CuspGroupClasses.lean) · [CuspPreservation.CuspsAndType](CuspsAndType.lean) · [CuspPreservation.CuspsAndType](../../../../AbsoluteGrothendieckConjecture/CurveGroupIsomorphisms/CuspPreservation/CuspsAndType.lean) · [NodalCurves.TreeAndVertexCurves](../../NodalCurves/TreeAndVertexCurves.lean) · [CurveGroupIsomorphisms.Main](../Main.lean)
 
 ## Files here
 
@@ -56,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [CuspPreservation/CuspsAndType](CuspsAndType.lean) → [CurveGroupIsomorphisms/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

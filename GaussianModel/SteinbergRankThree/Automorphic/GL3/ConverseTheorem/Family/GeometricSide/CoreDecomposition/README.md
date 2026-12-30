@@ -16,17 +16,50 @@ One exit from this directory is [CoreDimension](CoreDimension.lean), imported by
 
 [CoreDecomposition/CoreDimension](CoreDimension.lean) → [GeometricSide/CoreDecomposition](../CoreDecomposition.lean) → … 14 modules … → [Results/Main](../../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../../Results/All.lean)
 
-From [CoreDimension.lean](CoreDimension.lean#L81) at line 81
+## Statement of `move_eq_iff`
 
-~~~lean
-theorem indicator_compl_long (hn : 1 ≤ n) (hℓ : Monotone ℓ) (Φ : G k n → ℂ) (g) : (long k n (ℓ 0))ᶜ.indicator Φ g =
-~~~
+In this directory, [CoreDecomposition.Stabiliser](Stabiliser.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ShortDirectionsVolume.lean](ShortDirectionsVolume.lean#L101) at line 101
+- $\lbrace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace \mathbb{Q} \rbrace$
 
-~~~lean
-theorem exists_stab_le {A : ℝ} (hA : 0 ≤ A) : ∃ f, Moderate f ∧ ∀ X ≥ 2, ∀ ε ≥ 0, ∀ Φ : G k n → ℂ, Measurable Φ →
-~~~
+- $\lbrace S \thinspace T \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{move} \thinspace \gamma \thinspace S = T \leftrightarrow S = \mathsf{move} \thinspace \gamma^{-1} \thinspace T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem move_eq_iff
+    {γ : GL (Fin n) ℚ}
+    {S T} :
+    move γ S = T ↔ S = move γ⁻¹ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["Stabiliser"]
+    m2["Haar.Defs"]
+    m3["GeometricSide.Defs"]
+    m4["IwasawaCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Family.AdelicGroup](../../AdelicGroup.lean) · [CoreDecomposition.Stabiliser](Stabiliser.lean) · [Haar.Defs](../../Haar/Defs.lean) · [GeometricSide.Defs](../Defs.lean) · [CoreDecomposition.IwasawaCoordinates](IwasawaCoordinates.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CoreDecomposition.lean | 1 | [CoreDecomposition/CoreDimension](CoreDimension.lean) → [GeometricSide/CoreDecomposition](../CoreDecomposition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

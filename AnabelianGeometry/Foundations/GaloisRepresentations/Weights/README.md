@@ -16,17 +16,50 @@ One exit from this directory is [Part06](Part06.lean), imported by [MarkedExtens
 
 [Weights/Part06](Part06.lean) → [Assembly/Lemmas](../../../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Lemmas.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L23) at line 23
+## Statement of `mS`
 
-~~~lean
-theorem completeLFunctionSymmetry_of_traceFormula : ProductFormulaTraceTheory.LFunctionRationality → ProductFormulaTraceTheory.LFunctionDuality → ProductFormulaTraceTheory.E1 → K0 → LocalEigenvaluesNorm…
-~~~
+In this directory, [Weights.LocalFactorRoots](LocalFactorRoots.lean#L86) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceLinearity.lean](TraceLinearity.lean#L32) at line 32
+- $\lbrace T : \mathsf{Finset} \thinspace ( P \thinspace \mathsf{ka} \thinspace K ) \rbrace$
 
-~~~lean
-theorem _root_.PadicSections.G.FunctionFieldLanglands.LocalSystemEquidistribution.lin_holds : Lin := by
-~~~
+- $\lbrace x : P \thinspace \mathsf{ka} \thinspace K \rbrace$
+
+The conclusion is
+
+$$
+x . 1 \in \mathsf{B2} . \mathsf{sS} \thinspace T \leftrightarrow x \in T
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mS
+    {T : Finset (P ka K)}
+    {x : P ka K} :
+    x.1 ∈ B2.sS T ↔ x ∈ T
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Roots"]
+    m1["LocalFactorRoots"]
+    m2["RootsAtPlace"]
+    m3["PureRoots"]
+    m4["Part06"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LocalSystems.Roots](../../EtaleCohomology/LocalSystems/Roots.lean) · [Weights.LocalFactorRoots](LocalFactorRoots.lean) · [ProductFormula.RootsAtPlace](../../LFunctions/ProductFormula/RootsAtPlace.lean) · [PurityGLn.PureRoots](../../Statements/PurityGLn/PureRoots.lean) · [Weights.Part06](Part06.lean)
 
 ## Files here
 
@@ -76,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteDeterminantTwist | 1 | [Weights/TraceLinearity](TraceLinearity.lean) → [FiniteDeterminantTwist/Degree](../FiniteDeterminantTwist/Degree.lean) |
 | LFunctions | 1 | [Weights/Part06](Part06.lean) → [FunctionFieldPoleBound/Poles](../../LFunctions/FunctionFieldPoleBound/Poles.lean) |
 | ProPGrothendieckConjecture | 1 | [Weights/Part06](Part06.lean) → [Assembly/Lemmas](../../../ProPGrothendieckConjecture/MarkedExtensions/Assembly/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Statement](Statement.lean), imported by [LFunct
 
 [CuspidalDensity/Statement](Statement.lean) → [UnitaryZetaIntegrals/Statements](../../LFunctions/UnitaryZetaIntegrals/Statements.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L515) at line 515
+## Statement of `hS_ne`
 
-~~~lean
-theorem uni_split (m : ℕ) : ∀ x : GL ι (AdeleRingProduct E), x ∈ AdelicMaximalCompact₂ E ι → th u x = x⁻¹ →
-~~~
+In this directory, [CuspidalDensity.Main](Main.lean#L403) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L450) at line 450
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem cuspidalDensityOnTori : CuspidalDensityOnTori₂ := by
-~~~
+- $( h : \mathsf{hS} \thinspace \mathsf{Kf} \thinspace \mathsf{co} \thinspace \mathsf{hf} \thinspace x \ne 0 )$
+
+The conclusion is
+
+$$
+\exists k \in \mathsf{Kf} , \forall v , \mathsf{hf} \thinspace k \thinspace v \thinspace ( x \thinspace v ) \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hS_ne
+    {x}
+    (h : hS Kf co hf x ≠ 0) :
+    ∃ k ∈ Kf, ∀ v, hf k v (x v) ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Main"]
+    m2["GenericComponents"]
+    m3["ProductIntegral"]
+    m4["ConditionalZeta<br/>IntegralTheorems"]
+    m5["HeckeCosets"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalDensity.Statement](Statement.lean) · [CuspidalDensity.Main](Main.lean) · [CuspidalDensity.GenericComponents](GenericComponents.lean) · [CuspidalDensity.ProductIntegral](ProductIntegral.lean) · [UnitaryBaseChange.ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) · [GL2.HeckeCosets](../../PadicGroups/GL2/HeckeCosets.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 2 | [CuspidalDensity/Statement](Statement.lean) → [UnitaryGroups/TraceOneNormOne](../../Adeles/UnitaryGroups/TraceOneNormOne.lean) |
 | Reciprocity | 2 | [CuspidalDensity/Statement](Statement.lean) → [Twists/Defs](../../../../Reciprocity/FontaineMazur/Automorphy/Twists/Defs.lean) |
 | Assembly | 1 | [CuspidalDensity/Main](Main.lean) → [UnitaryBaseChange/ConditionalZetaIntegralTheorems](../../Assembly/UnitaryBaseChange/ConditionalZetaIntegralTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

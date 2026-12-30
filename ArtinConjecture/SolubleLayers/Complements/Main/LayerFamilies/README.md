@@ -16,11 +16,46 @@ One exit from this directory is [CoherentLayers](CoherentLayers.lean), imported 
 
 [LayerFamilies/CoherentLayers](CoherentLayers.lean) → [RootTower/Tower](../../LinearMethod/Crystalline/RootTower/Tower.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CoherentLayers.lean](CoherentLayers.lean#L15) at line 15
+## Statement of `fixedPlaces_eq`
 
-~~~lean
-theorem _root_.ArtinSoluble.Main.Partner.coherent (G : Ground Δ c) (low : G.D.F = Δ.d9.F) : ∃ (I : Type) (E : I → Datum B), (∀ i, DatumOf Δ.d11 (E i)) ∧
-~~~
+In a related module on the import path, [Jets.Tower](../../../LinearMethod/Crystalline/Jets/Tower.lean#L37) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+M^{\prime} . S . \mathsf{pR} = M . S . \mathsf{pR}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixedPlaces_eq :
+    M'.S.pR = M.S.pR
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Jets.Tower"]
+    m1["RootTower.Tower"]
+    m2["CoherentLayers"]
+    m3["FixedPrimes"]
+    m4["Layers"]
+    m5["GroundFieldData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m2
+    m4 --> m2
+    m5 --> m0
+```
+
+[Jets.Tower](../../../LinearMethod/Crystalline/Jets/Tower.lean) · [RootTower.Tower](../../LinearMethod/Crystalline/RootTower/Tower.lean) · [LayerFamilies.CoherentLayers](CoherentLayers.lean) · [Assembly.FixedPrimes](../../LinearMethod/Assembly/FixedPrimes.lean) · [LayerFamilies.Layers](../../../Main/LayerFamilies/Layers.lean) · [LinearMethod.GroundFieldData](../../../LinearMethod/GroundFieldData.lean)
 
 ## Files here
 
@@ -46,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 1 | [LayerFamilies/CoherentLayers](CoherentLayers.lean) → [RootTower/Tower](../../LinearMethod/Crystalline/RootTower/Tower.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

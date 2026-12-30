@@ -16,17 +16,46 @@ One exit from this directory is [LemmasPart01/Part06](LemmasPart01/Part06.lean),
 
 [LemmasPart01/Part06](LemmasPart01/Part06.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) → [ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/ProPReciprocityAtEveryPrime.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LemmasPart01/Part06.lean](LemmasPart01/Part06.lean#L36) at line 36
+## Statement of `FdAtEveryPrime.l0`
 
-~~~lean
-theorem characterNorm_of_normToRationals_atEveryPrime (kk : NormToRationalsAtEveryPrime) (te : MonodromyTensorLemmas.E.B.LayerRootLemma1AtEveryPrime) (ep : MonodromyTensorLemmas.E.B.LayerRootLemma2AtEve…
-~~~
+In this subtree, [LemmasPart02.Part05](LemmasPart02/Part05.lean#L144) gives the following theorem. Section variables and instances remain in scope.
 
-From [LemmasPart01/Part04.lean](LemmasPart01/Part04.lean#L11) at line 11
+The conclusion is
 
-~~~lean
-theorem hs_holds_atEveryPrime : B.HSAtEveryPrime := by
-~~~
+$$
+\mathsf{IsPointOfLevel} \thinspace \mathsf{ev} \thinspace 0 \leftrightarrow \mathsf{ev} \thinspace \circ X . \rho = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FdAtEveryPrime.l0 :
+    IsPointOfLevel ev 0 ↔ ev ∘ X.ρ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StatementPart02"]
+    m1["AtEveryPrime.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart02.Part05"]
+    m2["AnabelianGeometry.ProPGrothendieck<br/>Conjecture.Monodromy.LemmasPart02.Part05"]
+    m3["Part08"]
+    m4["SecondDiscWithSplitMaps"]
+    m5["MagnusRepresentation<br/>OverIwasawaAlgebra"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[LemmasPart02.StatementPart02](LemmasPart02/StatementPart02.lean) · [LemmasPart02.Part05](LemmasPart02/Part05.lean) · [LemmasPart02.Part05](../../../ProPGrothendieckConjecture/Monodromy/LemmasPart02/Part05.lean) · [LemmasPart02.Part08](LemmasPart02/Part08.lean) · [BigImage.SecondDiscWithSplitMaps](../BigImage/SecondDiscWithSplitMaps.lean) · [BigMonodromy.MagnusRepresentationOverIwasawaAlgebra](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/BigMonodromy/MagnusRepresentationOverIwasawaAlgebra.lean)
 
 ## Subdirectories
 
@@ -70,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ProPReciprocityLaw | 20 | [LemmasPart01/Part04](LemmasPart01/Part04.lean) → [Weights/WeightsAndLocalLaw](../../../ProPReciprocityLaw/ReciprocityAtEveryPrime/Weights/WeightsAndLocalLaw.lean) |
 | BigImage | 12 | [LemmasPart02/Part05](LemmasPart02/Part05.lean) → [BigImage/SecondDiscWithSplitMaps](../BigImage/SecondDiscWithSplitMaps.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/Trace
 
 [DeterminantalWeights/Main](Main.lean) → [TraceFormula/RankinPurity](../RankinPurity.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L64) at line 64
+## Statement of `tensor_inverse`
 
-~~~lean
-theorem invariant_weight {K ι : Type*} {J : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J]
-~~~
+In this directory, [DeterminantalWeights.JordanDecomposition](JordanDecomposition.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorStabiliser.lean](TensorStabiliser.lean#L153) at line 153
+- $( h : \forall j , U \thinspace j \cdot V \thinspace j = 1 )$
 
-~~~lean
-theorem Spans.trace_eq (h : g.Spans) (hc : c ≠ 0) {χ : K} (hy : c ᵥ* tensorSum y = χ • c) : ∑ j, (y j).trace = Fintype.card ι * χ := by
-~~~
+The conclusion is
+
+$$
+\mathsf{tensor} \thinspace U \cdot \mathsf{tensor} \thinspace V = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tensor_inverse
+    (h : ∀ j, U j * V j = 1) :
+    tensor U * tensor V = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorProduct"]
+    m1["JordanDecomposition"]
+    m2["TensorStabiliser"]
+    m3["Main"]
+    m4["Iterates"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusPowers.TensorProduct](../FrobeniusPowers/TensorProduct.lean) · [DeterminantalWeights.JordanDecomposition](JordanDecomposition.lean) · [DeterminantalWeights.TensorStabiliser](TensorStabiliser.lean) · [DeterminantalWeights.Main](Main.lean) · [FrobeniusPowers.Iterates](../FrobeniusPowers/Iterates.lean)
 
 ## Files here
 
@@ -53,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankinPurity.lean | 1 | [DeterminantalWeights/Main](Main.lean) → [TraceFormula/RankinPurity](../RankinPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

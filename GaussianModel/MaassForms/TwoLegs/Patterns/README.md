@@ -16,17 +16,47 @@ One exit from this directory is [Existence](Existence.lean), imported by [MaassF
 
 [Patterns/Existence](Existence.lean) → [HardSubspace/Existence](../../HardSubspace/Existence.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L118) at line 118
+## Statement of `exists_half`
 
-~~~lean
-theorem hasPatterns_of_hasReadings [Motives.HasReadings L] (φ : Emb L L') (n : ∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) : HasPatterns L' :=
-~~~
+In this directory, [Patterns.FiniteModel](FiniteModel.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DigitReading.lean](DigitReading.lean#L116) at line 116
+- $( X : L . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem eventually_factor (R : ℕ) {δ : ℝ} (p : 0 < δ) : ∀ᶠ n in atTop, ∀ m ≥ 3 * n, ∀ a b c : ℝ, ∃ Q : Sample n m → Fin (2 ^ (4 * n)), Uniform Q ∧
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{Neutral} \thinspace Y \land \mathsf{rk} \thinspace Y = 1 / 2 \land ( \mathsf{Neutral} \thinspace X \to \mathsf{dist} \thinspace X \thinspace Y = \mathsf{dist} \thinspace ( \mathsf{rk} \thinspace X ) \thinspace ( 1 / 2 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_half
+    (X : L.Sub Unit) :
+    ∃ Y, Neutral Y ∧ rk Y = 1 / 2 ∧ (Neutral X → dist X Y = dist (rk X) (1 / 2))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaussianModelDigits"]
+    m1["FiniteModel"]
+    m2["PermutationStableClasses"]
+    m3["Existence"]
+    m4["GaussianModel"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Patterns.GaussianModelDigits](GaussianModelDigits.lean) · [Patterns.FiniteModel](FiniteModel.lean) · [Sites.PermutationStableClasses](../../../Foundations/Sites/PermutationStableClasses.lean) · [Patterns.Existence](Existence.lean) · [BalancedPatterns.GaussianModel](../../../SteinbergRankThree/Line/BalancedPatterns/GaussianModel.lean)
 
 ## Files here
 
@@ -62,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [Patterns/SolutionCount](SolutionCount.lean) → [Descent/ResidueClassSolutions](../../../AllRanks/Descent/ResidueClassSolutions.lean) |
 | HardSubspace | 1 | [Patterns/Existence](Existence.lean) → [HardSubspace/Existence](../../HardSubspace/Existence.lean) |
 | RankTwo | 1 | [Patterns/GaussianModelDigits](GaussianModelDigits.lean) → [Markings/GaussianTails](../../../RankTwo/Planes/Markings/GaussianTails.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

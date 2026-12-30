@@ -16,17 +16,53 @@ One exit from this directory is [RowAtoms](RowAtoms.lean), imported by [Assembly
 
 [EqualityCaseOverField/RowAtoms](RowAtoms.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RowAtoms.lean](RowAtoms.lean#L189) at line 189
+## Statement of `le_ceilPow_and_ceilPow_le_mul`
 
-~~~lean
-theorem eXsStmt_of (r : PartsDef34) : TieOverFieldFourthPart := fun k A dg 𝒮 𝒮₁ => by
-~~~
+In this directory, [EqualityCaseOverField.ThinCarrier](ThinCarrier.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CarrierChartLaws.lean](CarrierChartLaws.lean#L107) at line 107
+- $( h : 1 \lt l )$
 
-~~~lean
-theorem eDxStmt_of (r : PartsDef34) (D : DeepLevelStatement) : TieOverFieldSecondPart := fun k A dg 𝒮 𝒮₁ => by
-~~~
+- $\lbrace x : \mathbb{N} \rbrace$
+
+- $( p : 0 \lt x )$
+
+The conclusion is
+
+$$
+x \le \mathsf{cp} \thinspace l \thinspace x \land \mathsf{cp} \thinspace l \thinspace x \le l \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_ceilPow_and_ceilPow_le_mul
+    (h : 1 < l)
+    {x : ℕ}
+    (p : 0 < x) :
+    x ≤ cp l x ∧ cp l x ≤ l * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EndpointAtPrime"]
+    m1["ThinCarrier"]
+    m2["CentralMaps"]
+    m3["LowFamiliesEnv"]
+    m4["LevelThree"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ShortVariables.EndpointAtPrime](../../../JetModuleSystems/ShortVariables/EndpointAtPrime.lean) · [EqualityCaseOverField.ThinCarrier](ThinCarrier.lean) · [Carriers.CentralMaps](../../Analysis/Carriers/CentralMaps.lean) · [LocalValues.LowFamiliesEnv](../../Families/LocalValues/LowFamiliesEnv.lean) · [LegendreFamily.LevelThree](../../Assembly/LegendreFamily/LevelThree.lean)
 
 ## Files here
 
@@ -76,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 10 | [EqualityCaseOverField/CarrierChartLaws](CarrierChartLaws.lean) → [LegendreFamily/LevelThree](../../Assembly/LegendreFamily/LevelThree.lean) |
 | Families | 1 | [EqualityCaseOverField/RowAtoms](RowAtoms.lean) → [BranchTransfer/Main](../../Families/BranchTransfer/Main.lean) |
 | Parts | 1 | [EqualityCaseOverField/CarrierOrthogonality](CarrierOrthogonality.lean) → [Parts/Part12](../../Parts/Part12.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

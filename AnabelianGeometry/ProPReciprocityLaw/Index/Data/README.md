@@ -16,17 +16,56 @@ One exit from this directory is [Main](Main.lean), imported by [ProPReciprocityL
 
 [Data/Main](Main.lean) → [Index/Main](../Main.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L113) at line 113
+## Statement of `isVarietyOver_iff_of_product`
 
-~~~lean
-theorem monodromyExists_of (small : ConstantFieldIsSmall ι) (large : MonodromyIsLarge ι) :
-~~~
+In this directory, [Data.Factors](Factors.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Groups.lean](Groups.lean#L69) at line 69
+- $( P : \mathsf{Product} \thinspace \Omega \thinspace A \thinspace B )$
 
-~~~lean
-theorem shift_tate_mul_hom (hl : l ≠ 2) (h : IsPeriodMatrix Ω) (hA : IsVarietyOver ∅ A) {φ}
-~~~
+- $( h : \mathsf{IsPeriodMatrix} \thinspace \Omega )$
+
+- $( \mathsf{hA} : \mathsf{IsVarietyOver} \thinspace \varnothing \thinspace A )$
+
+- $( \mathsf{hB} : \mathsf{IsPeriodMatrix} \thinspace B )$
+
+The conclusion is
+
+$$
+\mathsf{IsVarietyOver} \thinspace S \thinspace \Omega \leftrightarrow \mathsf{IsVarietyOver} \thinspace S \thinspace B
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isVarietyOver_iff_of_product
+    (P : Product Ω A B)
+    (h : IsPeriodMatrix Ω)
+    (hA : IsVarietyOver ∅ A)
+    (hB : IsPeriodMatrix B) :
+    IsVarietyOver S Ω ↔ IsVarietyOver S B
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fields"]
+    m1["Factors"]
+    m2["Tate"]
+    m3["Countable"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Data.Fields](Fields.lean) · [Data.Factors](Factors.lean) · [Varieties.Tate](../../Family/Varieties/Tate.lean) · [Motives.Countable](../../Motives/Countable.lean) · [Data.Main](Main.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Large | 2 | [Data/Groups](Groups.lean) → [Large/Fibres](../Large/Fibres.lean) |
 | Count | 1 | [Data/Groups](Groups.lean) → [Periods/Power](../../Count/Periods/Power.lean) |
 | Main.lean | 1 | [Data/Main](Main.lean) → [Index/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

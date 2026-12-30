@@ -16,17 +16,48 @@ One exit from this directory is [LocalArtinMap/ArtinAsReciprocity](LocalArtinMap
 
 [LocalArtinMap/ArtinAsReciprocity](LocalArtinMap/ArtinAsReciprocity.lean) → [Assembly/ArtinMap](../../AllFields/Assembly/ArtinMap.lean) → … 8 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [LocalArtinMap/ArtinAsReciprocity.lean](LocalArtinMap/ArtinAsReciprocity.lean#L5) at line 5
+## Statement of `fix_iff`
 
-~~~lean
-theorem ArtinAllFieldsProofs.SatoTateObjects.artinReciprocityReduction_holds : ArtinAllFieldsProofs.SatoTateObjects.ArtinReciprocityReduction := by
-~~~
+In this subtree, [AlgebraicHeckeCharacters.Criticality](AlgebraicHeckeCharacters/Criticality.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalArtinMap/LocalExistence.lean](LocalArtinMap/LocalExistence.lean#L42) at line 42
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.SatoTateObjects.localExistenceTheorem_holds : ArtinAllFieldsProofs.SatoTateObjects.LocalExistenceTheorem := ArtinAllFieldsLemmas.LocalNormGroupExistence.main
-~~~
+- $( g : \mathsf{GQ} )$
+
+The conclusion is
+
+$$
+( \forall x \in \mathsf{fieldE} \thinspace B , g \thinspace x = x ) \leftrightarrow g \in B . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fix_iff
+    (B : Base p)
+    (g : GQ) :
+    (∀ x ∈ fieldE B, g x = x) ↔ g ∈ B.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComplexEmbeddings"]
+    m1["Criticality"]
+    m2["AllPrimesStatements"]
+    m3["AdelicComparison"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[AlgebraicHeckeCharacters.ComplexEmbeddings](AlgebraicHeckeCharacters/ComplexEmbeddings.lean) · [AlgebraicHeckeCharacters.Criticality](AlgebraicHeckeCharacters/Criticality.lean) · [AlgebraicHeckeCharacters.AllPrimesStatements](AlgebraicHeckeCharacters/AllPrimesStatements.lean) · [RankOne.AdelicComparison](../../AllFields/RankOne/AdelicComparison.lean)
 
 ## Subdirectories
 
@@ -56,5 +87,3 @@ theorem ArtinAllFieldsProofs.SatoTateObjects.localExistenceTheorem_holds : Artin
 | --- | ---: | --- |
 | LFunctions | 41 | [AlgebraicHeckeCharacters/Algebraicity](AlgebraicHeckeCharacters/Algebraicity.lean) → [GaloisKatzMeasure/GammaFactors](../LFunctions/GaloisKatzMeasure/GammaFactors.lean) |
 | AllFields | 21 | [LocalArtinMap/ArtinAsReciprocity](LocalArtinMap/ArtinAsReciprocity.lean) → [Assembly/ArtinMap](../../AllFields/Assembly/ArtinMap.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

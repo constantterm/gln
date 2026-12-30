@@ -16,17 +16,46 @@ One exit from this directory is [HeckeOperators](HeckeOperators.lean), imported 
 
 [CohomologyComparison/HeckeOperators](HeckeOperators.lean) → [CohomologyComparison/HeckeComparison](../../Families/CohomologyComparison/HeckeComparison.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HeckeOperators.lean](HeckeOperators.lean#L13) at line 13
+## Statement of `vv_injective`
 
-~~~lean
-def IsHeckeElementOperator (U' : Subgroup (FiniteAdelicGL₁₁ D)) (σ : Representation R (GL (Fin D.N) D.K) M) (s : c.O → R) (hh : RamifiedHeckeFunction D c W0)
-~~~
+In this directory, [CohomologyComparison.IntegralCohomologyLattice](IntegralCohomologyLattice.lean#L25) gives the following lemma. Section variables and instances remain in scope.
 
-From [AdelicGaloisExtension.lean](AdelicGaloisExtension.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-def GalKInv : Prop := ∀ (B : Base) (D : Datum B) (γ : DworkFamily.St.AbsGaloisRat), GalK D γ → GalK D γ⁻¹
-~~~
+$$
+\mathsf{Function} . \mathsf{Injective} \thinspace ( \mathsf{vv} \thinspace \mathsf{W0} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma vv_injective :
+    Function.Injective (vv W0)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularAlgebraicWeight"]
+    m1["Integral<br/>CohomologyLattice"]
+    m2["CoefficientStability"]
+    m3["IntegralStability"]
+    m4["SignPositivity"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CohomologyComparison.RegularAlgebraicWeight](RegularAlgebraicWeight.lean) · [CohomologyComparison.IntegralCohomologyLattice](IntegralCohomologyLattice.lean) · [LevelComparison.CoefficientStability](../../Families/LevelComparison/CoefficientStability.lean) · [CoefficientLattice.IntegralStability](../../Families/CoefficientLattice/IntegralStability.lean) · [CohomologyComparison.SignPositivity](SignPositivity.lean) · [CohomologyLattice.Main](../../Families/CohomologyLattice/Main.lean)
 
 ## Files here
 
@@ -89,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 10 | [CohomologyComparison/HeckeOperators](HeckeOperators.lean) → [TransposeInverse/Integrality](../../AutomorphicForms/TransposeInverse/Integrality.lean) |
 | FamilyHypotheses | 6 | [CohomologyComparison/CountOperators](CountOperators.lean) → [FamilyHypotheses/HypothesisImplications](../FamilyHypotheses/HypothesisImplications.lean) |
 | SolubleLayers | 6 | [CohomologyComparison/FiniteModelGalois](FiniteModelGalois.lean) → [AutomorphicFamilies/FiniteModelHecke](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/FiniteModelHecke.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

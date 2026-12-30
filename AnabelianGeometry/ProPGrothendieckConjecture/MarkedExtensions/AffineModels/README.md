@@ -16,17 +16,56 @@ One exit from this directory is [TameInertia](TameInertia.lean), imported by [Pa
 
 [AffineModels/TameInertia](TameInertia.lean) → [Lemmas/Part30](../../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TameInertia.lean](TameInertia.lean#L111) at line 111
+## Statement of `residue_eq_zero_iff_valuation_lt_one₄`
 
-~~~lean
-theorem uniqueGaussPointNoInertia_of (ga : GaussPoints₂) (gu : PowerBasisAtGaussPoints) : UniqueGaussPointNoInertia := by
-~~~
+In this directory, [AffineModels.Part06](Part06.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part05.lean](Part05.lean#L59) at line 59
+- $\lbrace L : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gaussPoints_holds : GaussPoints₂ := fun K L _ _ _ _ x t O => ⟨exists_gaussPoint t O, fun R G => ⟨fun f => by
-~~~
+- $[ \mathsf{Field} \thinspace L ]$
+
+- $( R : \mathbf{N1} \thinspace L )$
+
+- $( y : R )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\mathsf{residue} \thinspace R \thinspace y = 0 \leftrightarrow R . \mathsf{valuation} \thinspace y \lt 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residue_eq_zero_iff_valuation_lt_one₄
+    {L : Type}
+    [Field L]
+    (R : ValuationSubring L)
+    (y : R) :
+    residue R y = 0 ↔ R.valuation y < 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DenseActionStatements"]
+    m1["Part06"]
+    m2["Main"]
+    m3["Part30"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MarkedExtensions.DenseActionStatements](../DenseActionStatements.lean) · [AffineModels.Part06](Part06.lean) · [AffineModels.Main](Main.lean) · [Lemmas.Part30](../../LemmasTwo/Part26/Part11/Lemmas/Part30.lean)
 
 ## Subdirectories
 
@@ -77,5 +116,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LemmasTwo | 6 | [AffineModels/BoundedMonicPolynomials](BoundedMonicPolynomials.lean) → [Lemmas/Part30](../../LemmasTwo/Part26/Part11/Lemmas/Part30.lean) |
 | FourPuncturedLine | 4 | [AffineModels/Part05](Part05.lean) → [Tower/PointInLayer](../../FourPuncturedLine/Tower/PointInLayer.lean) |
 | Monodromy | 2 | [AffineModels/Part03](Part03.lean) → [LemmasPart03/Part07](../../Monodromy/LemmasPart03/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

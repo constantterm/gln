@@ -16,17 +16,54 @@ One exit from this directory is [IntermediateStatements](IntermediateStatements.
 
 [MovingPoint/IntermediateStatements](IntermediateStatements.lean) → [DivisorPullback/PlaceBelow02](../DivisorPullback/PlaceBelow02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [IntermediateStatements.lean](IntermediateStatements.lean#L98) at line 98
+## Statement of `mem_riemannRochSpace_of_div_add_nonneg`
 
-~~~lean
-theorem vBlock_of_leaves (h1 : OneMovingPointExists) (g2 : PullbackRelationOfLemmas₂) (g3 : ClassFinitenessOfLemmas)
-~~~
+In this directory, [MovingPoint.ReducedDivisors](ReducedDivisors.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement02.lean](Statement02.lean#L71) at line 71
+- $( f : F )$
 
-~~~lean
-theorem vBlock_of (h1 : OneMovingPointExists) (h2 : MovingPointPullbackRelation₂) (h3 : MovingPointClassFiniteness) : VBlockOut := by
-~~~
+- $( E \thinspace D : \mathsf{HDiv} \thinspace k \thinspace F )$
+
+- $( \mathsf{hE} : \mathsf{IsDivOf} \thinspace k \thinspace F \thinspace f \thinspace E )$
+
+- $( \mathsf{hpos} : \forall V , 0 \le E \thinspace V + D \thinspace V )$
+
+The conclusion is
+
+$$
+f \in \mathsf{LSp} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_of_div_add_nonneg
+    (f : F)
+    (E D : HDiv k F)
+    (hE : IsDivOf k F f E)
+    (hpos : ∀ V, 0 ≤ E V + D V) :
+    f ∈ LSp D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroClasses"]
+    m1["ReducedDivisors"]
+    m2["AvoidingFiniteSets"]
+    m3["Pointwise"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[DivisorClasses.DegreeZeroClasses](../../FinitenessOfRationalPoints/DivisorClasses/DegreeZeroClasses.lean) · [MovingPoint.ReducedDivisors](ReducedDivisors.lean) · [MovingPoint.AvoidingFiniteSets](AvoidingFiniteSets.lean) · [MovingPoint.Pointwise](Pointwise.lean)
 
 ## Files here
 
@@ -89,5 +126,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 6 | [MovingPoint/Reduction](Reduction.lean) → [FibreDifference/Main](../../Assembly/FibreDifference/Main.lean) |
 | GenericPoint | 2 | [MovingPoint/SplittingOffFiniteSet](SplittingOffFiniteSet.lean) → [GenericPoint/PointwiseToGeneric](../GenericPoint/PointwiseToGeneric.lean) |
 | DivisorNorm | 1 | [MovingPoint/IntermediateStatements](IntermediateStatements.lean) → [DivisorNorm/FinitenessLemmas](../DivisorNorm/FinitenessLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

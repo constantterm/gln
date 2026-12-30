@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Visibility/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_mem_level_ab_eq_atEveryPrime`
 
-~~~lean
-theorem visibilityReduction_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : VisibilityReductionAtEveryPrime p := by
-~~~
+In this directory, [Visibility.Commutation](Commutation.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [VisibilityAlongStep.lean](VisibilityAlongStep.lean#L68) at line 68
+- $( M : \mathbf{N1} \thinspace X )$
 
-~~~lean
-theorem visible_along_step_of_eta_eq_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hO : ClosedFormWeightSeparationAtEveryPrime p) (hX : z.Reps XX) (hμ : 0 < μ) (hN : s.Fine μ C)
-~~~
+- $( a : M . B )$
+
+Here $\mathbf{N1}$ denotes `ModAtEveryPrime`.
+
+The conclusion is
+
+$$
+\exists v \in M . V , M . \mathsf{ab} \thinspace v = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_level_ab_eq_atEveryPrime
+    (M : ModAtEveryPrime X)
+    (a : M.B) :
+    ∃ v ∈ M.V, M.ab v = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Commutation"]
+    m2["Lemmas"]
+    m3["Cocycle"]
+    m4["Congruences"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[VisiblePoints.Statement](../Statement.lean) · [Visibility.Commutation](Commutation.lean) · [LevelSubgroups.Lemmas](../LevelSubgroups/Lemmas.lean) · [Pairs.Cocycle](../Pairs/Cocycle.lean) · [Visibility.Congruences](Congruences.lean)
 
 ## Files here
 
@@ -59,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [Visibility/Main](Main.lean) → [VisiblePoints/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

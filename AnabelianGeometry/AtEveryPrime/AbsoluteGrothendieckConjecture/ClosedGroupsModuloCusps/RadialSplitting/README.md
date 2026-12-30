@@ -16,17 +16,52 @@ One exit from this directory is [GaussPointLine](GaussPointLine.lean), imported 
 
 [RadialSplitting/GaussPointLine](GaussPointLine.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GaussPointLine.lean](GaussPointLine.lean#L11) at line 11
+## Statement of `gaussLineGradedMatrixImplication_holds_atEveryPrime`
 
-~~~lean
-theorem gaussLineGradedMatrixImplication_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : GaussLineGradedMatrixImplicationAtEveryPrime p := by
-~~~
+In this directory, [RadialSplitting.GaussPointLine](GaussPointLine.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CubicDivisibility.lean](CubicDivisibility.lean#L15) at line 15
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem e1_cube_atEveryPrime (hS : Stab_Cut_atEveryPrime p) (H : IsCuspSplittingDataAtEveryPrime p n act N U T δ ρ lam) (hN : IsNonzeroWeightOneForm io N β) (hζ : IsPrimePowerTorsionPoint p ζ)
-~~~
+- $[ \mathsf{Fact} \thinspace p . \mathsf{Prime} ]$
+
+Here $\mathbf{N1}$ denotes `GaussLineGradedMatrixImplicationAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gaussLineGradedMatrixImplication_holds_atEveryPrime
+    (p : ℕ)
+    [Fact p.Prime] :
+    GaussLineGradedMatrixImplicationAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CubicDivisibility"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>GroupsModuloCusps.RadialSplitting.GaussPointLine"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedGroupsModuloCusps.RadialSplitting.GaussPointLine"]
+    m3["LeafForms"]
+    m4["ClassTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RadialSplitting.CubicDivisibility](CubicDivisibility.lean) · [RadialSplitting.GaussPointLine](GaussPointLine.lean) · [RadialSplitting.GaussPointLine](../../../../AbsoluteGrothendieckConjecture/ClosedGroupsModuloCusps/RadialSplitting/GaussPointLine.lean) · [EulerOperator.LeafForms](../../SenOperatorWeights/EulerOperator/LeafForms.lean) · [ClosedGroupsModuloCusps.ClassTheorems](../ClassTheorems.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassTheorems.lean | 1 | [RadialSplitting/GaussPointLine](GaussPointLine.lean) → [ClosedGroupsModuloCusps/ClassTheorems](../ClassTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Galois](Galois.lean), imported by [Sheets/Galoi
 
 [Splitting/Galois](Galois.lean) → [GaloisClosure/DiagonalBranches](../GaloisClosure/DiagonalBranches.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Galois.lean](Galois.lean#L64) at line 64
+## Statement of `eval_le`
 
-~~~lean
-theorem excess_eq_of_forall_le [Complete Ω] [Complete Ω'] (x : PartialFieldEmb N.field Ω) (y : Maass.PPoint N.field Ω') {K : Lin} [Ranked K] (i : Spec K Ω) (j : Spec K Ω')
-~~~
+In this directory, [Splitting.Hensel](Hensel.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L196) at line 196
+- $( A : \mathsf{Matrix} \thinspace \alpha \thinspace \beta \thinspace ( \mathsf{Form} \thinspace K ) )$
 
-~~~lean
-theorem order (m : N.field X) (Y) (p : 0 < ε) : ∃ C > 0, ∀ᶠ M in atTop, ∀ (P : Power K 𝒦) (F : Fibre P), F.OnCircle M →
-~~~
+The conclusion is
+
+$$
+( \mathsf{eval} \thinspace F \thinspace A ) . \mathsf{act} \thinspace ( \mathsf{ball} \thinspace 0 ) \le \mathsf{ball} \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eval_le
+    (A : Matrix α β (Form K)) :
+    (eval F A).act (ball 0) ≤ ball 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["Hensel"]
+    m2["BoundedLattices"]
+    m3["OperatorMatrices"]
+    m4["DiagonalArgument"]
+    m5["LineSpecialisation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ValuedLimits.Extension](../../../RankTwo/Foundations/ValuedLimits/Extension.lean) · [Splitting.Hensel](Hensel.lean) · [Length.BoundedLattices](../../../SteinbergRankThree/LineBundles/Product/Length/BoundedLattices.lean) · [Leaves.OperatorMatrices](../../../SteinbergRankThree/Labels/Leaves/OperatorMatrices.lean) · [Splitting.DiagonalArgument](DiagonalArgument.lean) · [SpecialPoints.LineSpecialisation](../../Local/SpecialPoints/LineSpecialisation.lean)
 
 ## Files here
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 1 | [Splitting/Main](Main.lean) → [Sheets/Main](../Main.lean) |
 | Tightness | 1 | [Splitting/Hensel](Hensel.lean) → [Tightness/Limit](../Tightness/Limit.lean) |
 | ZeroEstimates | 1 | [Splitting/Galois](Galois.lean) → [ZeroEstimates/DirectImageMean](../ZeroEstimates/DirectImageMean.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

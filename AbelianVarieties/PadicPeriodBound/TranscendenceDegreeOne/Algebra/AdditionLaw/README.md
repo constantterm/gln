@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Analysis/Jets/Mo
 
 [AdditionLaw/Main](Main.lean) → [Jets/MoveLaws](../../Analysis/Jets/MoveLaws.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `torsionPoint_combination_eq_add`
 
-~~~lean
-theorem addition_law_for_moves {e s} (i : c.WindowInRange v) (T : Thin v e s) (m m' m'' : SignedMove) (ε : ℤˣ) (D y) (o : m.IsAdmissibleMove δ) (o' : m'.IsAdmissibleMove δ) (o'' : m''.IsAdmissibleMove δ)
-~~~
+In this directory, [AdditionLaw.AtOneLevel](AtOneLevel.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPoints.lean](FixedPoints.lean#L32) at line 32
+- $( d )$
 
-~~~lean
-theorem add_of {e D y} (o : m.IsAdmissibleMove δ) (o' : m'.IsAdmissibleMove δ) (h : ∀ x ∈ m ++ m', ∀ x' ∈ m ++ m', x.2.2 ≠ x'.2.1) (fr : ∃ x ∈ m', ∀ x' ∈ m, x.2 ≠ x'.2)
-~~~
+- $( p : ( \mathsf{Fin} \thinspace s \to \mathsf{ZMod} \thinspace N ) \times ( \mathsf{Fin} \thinspace s \to \mathsf{ZMod} \thinspace N ) )$
+
+The conclusion is
+
+$$
+\exists l , \mathsf{tpt} \thinspace ( \mathsf{cb} \thinspace d \thinspace p ) = \mathsf{cb} \thinspace d \thinspace ( \mathsf{tpt} \thinspace p . 1 , \mathsf{tpt} \thinspace p . 2 ) + \mathsf{zc} \thinspace l
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionPoint_combination_eq_add
+    (d)
+    (p : (Fin s → ZMod N) × (Fin s → ZMod N)) :
+    ∃ l, tpt (cb d p) = cb d (tpt p.1, tpt p.2) + zc l
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnalyticGerms"]
+    m1["AtOneLevel"]
+    m2["DividedPowerSeries"]
+    m3["GoodPoint"]
+    m4["NumeratorsOnCover"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AdditionLaw.AnalyticGerms](AnalyticGerms.lean) · [AdditionLaw.AtOneLevel](AtOneLevel.lean) · [MonomialMoves.DividedPowerSeries](../../LinearAlgebra/MonomialMoves/DividedPowerSeries.lean) · [TorsionPoints.GoodPoint](../../../../MumfordTate/TateForms/AbelianVarieties/TorsionPoints/GoodPoint.lean) · [AdditionLaw.NumeratorsOnCover](NumeratorsOnCover.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Analysis | 1 | [AdditionLaw/Main](Main.lean) → [Jets/MoveLaws](../../Analysis/Jets/MoveLaws.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

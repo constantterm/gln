@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [TiltFrame/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MuElements.lean](MuElements.lean#L88) at line 88
+## Statement of `ac_sharp_zero`
 
-~~~lean
-theorem ac_mu_frob (T : Tilt p K E) [CharP E p] (j : ℕ) :
-~~~
+In this directory, [TiltFrame.ApproximateRoots](ApproximateRoots.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [XiElement.lean](XiElement.lean#L81) at line 81
+- $( T : \mathsf{Tilt} \thinspace p \thinspace K \thinspace E )$
 
-~~~lean
-theorem ac_xi_sub_p (T : Tilt p K E) (n : ℕ) :
-~~~
+The conclusion is
+
+$$
+T . \mathsf{sharp} \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ac_sharp_zero
+    (T : Tilt p K E) :
+    T.sharp 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CurveStatements"]
+    m1["ApproximateRoots"]
+    m2["ApproximatePowerRoots"]
+    m3["Reductions"]
+    m4["AlgebraicallyClosed"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LeafFromCurves.CurveStatements](../CurveStatements.lean) · [TiltFrame.ApproximateRoots](ApproximateRoots.lean) · [TiltFrame.ApproximatePowerRoots](ApproximatePowerRoots.lean) · [LeafFromCurves.Reductions](../Reductions.lean) · [TiltFrame.AlgebraicallyClosed](AlgebraicallyClosed.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ArtinHasseDecomposition | 2 | [TiltFrame/MuElements](MuElements.lean) → [ArtinHasseDecomposition/RootsOfUnityLimit](../ArtinHasseDecomposition/RootsOfUnityLimit.lean) |
 | Main.lean | 1 | [TiltFrame/Main](Main.lean) → [LeafFromCurves/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

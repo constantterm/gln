@@ -16,17 +16,49 @@ One exit from this directory is [Extensions](Extensions.lean), imported by [Asse
 
 [Completions/Extensions](Extensions.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Extensions.lean](Extensions.lean#L1218) at line 1218
+## Statement of `exists_over`
 
-~~~lean
-theorem lf : AdelicGroupProperties → LF := by
-~~~
+In this directory, [Completions.Extensions](Extensions.lean#L222) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocalDegreeAndNorms.lean](LocalDegreeAndNorms.lean#L289) at line 289
+- $( u : \mathsf{Pl} \thinspace F )$
 
-~~~lean
-theorem loc_case (C : CycExt k k' d s σ η) (hd : d.Prime) {v : Pl k} {w : Pl k'} (hw : und C.le w = v)
-~~~
+The conclusion is
+
+$$
+\exists x : \mathsf{Pl} \thinspace L , \mathsf{dn} \thinspace x = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_over
+    (u : Pl F) :
+    ∃ x : Pl L, dn x = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicGroup"]
+    m1["Extensions"]
+    m2["FieldIsomorphism<br/>Transport"]
+    m3["StandardAdditive<br/>Character"]
+    m4["LocalDegreeAndNorms"]
+    m5["BaseChangeIdentity"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CuspidalBasics.AdelicGroup](../../AutomorphicForms/CuspidalBasics/AdelicGroup.lean) · [Completions.Extensions](Extensions.lean) · [CuspidalBasics.FieldIsomorphismTransport](../../AutomorphicForms/CuspidalBasics/FieldIsomorphismTransport.lean) · [ArtinMap.StandardAdditiveCharacter](../../ClassFieldTheory/ArtinMap/StandardAdditiveCharacter.lean) · [Completions.LocalDegreeAndNorms](LocalDegreeAndNorms.lean) · [SimpleTraceFormula.BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [Completions/Extensions](Extensions.lean) → [SimpleTraceFormula/BaseChangeIdentity](../../Assembly/SimpleTraceFormula/BaseChangeIdentity.lean) |
 | TraceFormula | 2 | [Completions/Extensions](Extensions.lean) → [CMBaseChange/InfinitePlaces](../../TraceFormula/CMBaseChange/InfinitePlaces.lean) |
 | EllipticCurves | 1 | [Completions/LocalDegreeAndNorms](LocalDegreeAndNorms.lean) → [RealJInvariant/AutomorphicInduction](../../EllipticCurves/RealJInvariant/AutomorphicInduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

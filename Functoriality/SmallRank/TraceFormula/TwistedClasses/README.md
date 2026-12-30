@@ -16,17 +16,54 @@ One exit from this directory is [HermitianSigns](HermitianSigns.lean), imported 
 
 [TwistedClasses/HermitianSigns](HermitianSigns.lean) → [UnitaryClasses/SignPatterns](../UnitaryClasses/SignPatterns.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [HermitianSigns.lean](HermitianSigns.lean#L1112) at line 1112
+## Statement of `cond_and_exists_norm_of_Fv_ne_zero`
 
-~~~lean
-theorem count (hS : Soft) : Count := by
-~~~
+In this directory, [TwistedClasses.HermitianSigns](HermitianSigns.lean#L850) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SimultaneousDiagonalisation.lean](SimultaneousDiagonalisation.lean#L167) at line 167
+- $\lbrace p \rbrace$
 
-~~~lean
-theorem exEig (hN : 0 < N) (hg : Algebra.adjoin E {g} = ⊤) (hd : Module.finrank E K = N) (i : A.I) :
-~~~
+- $( h : \mathbf{N1} \thinspace A \thinspace \mu \thinspace J \thinspace f \thinspace \chi \thinspace p \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `TwistedPairTerm`.
+
+The conclusion is
+
+$$
+\mathsf{Cond} \thinspace A \thinspace p \land \exists x , p . 2 = \mathsf{star} \thinspace x \cdot x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cond_and_exists_norm_of_Fv_ne_zero
+    {p}
+    (h : TwistedPairTerm A μ J f χ p ≠ 0) :
+    Cond A p ∧ ∃ x, p.2 = star x * x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Simultaneous<br/>Diagonalisation"]
+    m1["HermitianSigns"]
+    m2["ArtinMap"]
+    m3["UnimodularBinaryForms"]
+    m4["SignPatterns"]
+    m5["LevelSubgroup"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TwistedClasses.SimultaneousDiagonalisation](SimultaneousDiagonalisation.lean) · [TwistedClasses.HermitianSigns](HermitianSigns.lean) · [CMExtension.ArtinMap](../../ClassFieldTheory/CMExtension/ArtinMap.lean) · [Landherr.UnimodularBinaryForms](../../NumberFields/Landherr/UnimodularBinaryForms.lean) · [UnitaryClasses.SignPatterns](../UnitaryClasses/SignPatterns.lean) · [TwistedAssembly.LevelSubgroup](../TwistedAssembly/LevelSubgroup.lean)
 
 ## Files here
 
@@ -64,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [TwistedClasses/SimultaneousDiagonalisation](SimultaneousDiagonalisation.lean) → [UnitaryDefinitions/AscentDescent](../../AutomorphicForms/UnitaryDefinitions/AscentDescent.lean) |
 | TwistedAssembly | 2 | [TwistedClasses/HermitianSigns](HermitianSigns.lean) → [TwistedAssembly/LevelSubgroup](../TwistedAssembly/LevelSubgroup.lean) |
 | UnitaryGeometricSide | 2 | [TwistedClasses/HermitianSigns](HermitianSigns.lean) → [UnitaryGeometricSide/MinimalPolynomialFiniteness](../UnitaryGeometricSide/MinimalPolynomialFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,61 @@ One exit from this directory is [InnerAutomorphisms](InnerAutomorphisms.lean), i
 
 [InducedIsomorphisms/InnerAutomorphisms](InnerAutomorphisms.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InnerAutomorphisms.lean](InnerAutomorphisms.lean#L46) at line 46
+## Statement of `cyc_self_normalizing_of_cyc_eq`
 
-~~~lean
-theorem inner_of_inner_on_stabilisers : Inj_Cut p := by
-~~~
+In this directory, [InducedIsomorphisms.UnitScaling](UnitScaling.lean#L66) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StabiliserGluing.lean](StabiliserGluing.lean#L121) at line 121
+- $\lbrace y \thinspace z : F \rbrace$
 
-~~~lean
-theorem stabiliser_isomorphisms_extend : Ext_Cut p := by
-~~~
+- $( e : \mathsf{Cyc} \thinspace z = \mathsf{Cyc} \thinspace y )$
+
+- $( \mathsf{hN} : \forall f : F , f^{-1} \cdot y \cdot f \in \mathsf{Cyc} \thinspace y \to f \in \mathsf{Cyc} \thinspace y )$
+
+- $( f : F )$
+
+- $( h : f^{-1} \cdot z \cdot f \in \mathsf{Cyc} \thinspace z )$
+
+The conclusion is
+
+$$
+f \in \mathsf{Cyc} \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cyc_self_normalizing_of_cyc_eq
+    {y z : F}
+    (e : Cyc z = Cyc y)
+    (hN : ∀ f : F, f⁻¹ * y * f ∈ Cyc y → f ∈ Cyc y)
+    (f : F)
+    (h : f⁻¹ * z * f ∈ Cyc z) :
+    f ∈ Cyc z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NodalDataIntermediate<br/>Statements"]
+    m1["UnitScaling"]
+    m2["GluingBijective"]
+    m3["InducedIsomorphisms.<br/>Surjectivity"]
+    m4["StabiliserGluing"]
+    m5["EquivariantIsomorphisms.<br/>Surjectivity"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ClosedProfiniteNodal.NodalDataIntermediateStatements](../NodalDataIntermediateStatements.lean) · [InducedIsomorphisms.UnitScaling](UnitScaling.lean) · [InducedIsomorphisms.GluingBijective](../../NodalDataProfiniteIntegers/InducedIsomorphisms/GluingBijective.lean) · [InducedIsomorphisms.Surjectivity](Surjectivity.lean) · [InducedIsomorphisms.StabiliserGluing](StabiliserGluing.lean) · [EquivariantIsomorphisms.Surjectivity](../EquivariantIsomorphisms/Surjectivity.lean)
 
 ## Files here
 
@@ -67,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NodalData.lean | 3 | [InducedIsomorphisms/InnerAutomorphisms](InnerAutomorphisms.lean) → [ClosedProfiniteNodal/NodalData](../NodalData.lean) |
 | Classification | 1 | [InducedIsomorphisms/VertexCurve](VertexCurve.lean) → [Classification/DatumExistence](../Classification/DatumExistence.lean) |
 | Existence | 1 | [InducedIsomorphisms/VertexCurve](VertexCurve.lean) → [Existence/GluedDatum](../Existence/GluedDatum.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

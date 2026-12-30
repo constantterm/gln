@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Points/HardSubsp
 
 [OrthogonalCopies/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) → … 2 modules … → [Results/Definitions](../../../../Results/Definitions.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GradedStar.lean](GradedStar.lean#L23) at line 23
+## Statement of `repeated_iff`
 
-~~~lean
-theorem IsStar.nearly [Complete L] {P : Class L} {T : Letters ι} {c l ε : ℝ} {k : ℕ} {M : GaussianFoundations.Flag (L.Sub α)} {a : I → _}
-~~~
+In this directory, [OrthogonalCopies.NearestSumOfCopies](NearestSumOfCopies.lean#L47) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L8) at line 8
+- $\lbrace X : L . \mathsf{Sub} \thinspace ( \iota \times \alpha ) \rbrace$
 
-~~~lean
-structure Copies (H : Heights K L) (T : Letters ι) (D : ℝ) where
-~~~
+The conclusion is
+
+$$
+\mathsf{Repeated} \thinspace X \leftrightarrow \mathsf{repeats} \thinspace \iota \thinspace ( \mathsf{diagonal} \thinspace X ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem repeated_iff
+    {X : L.Sub (ι × α)} :
+    Repeated X ↔ repeats ι (diagonal X) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NearestFlag"]
+    m1["NearestSumOfCopies"]
+    m2["MeshGrading"]
+    m3["NearlySemistable"]
+    m4["SiteProjections"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[OrthogonalCopies.NearestFlag](NearestFlag.lean) · [OrthogonalCopies.NearestSumOfCopies](NearestSumOfCopies.lean) · [OrthogonalCopies.MeshGrading](MeshGrading.lean) · [OrthogonalCopies.NearlySemistable](NearlySemistable.lean) · [OrthogonalCopies.SiteProjections](SiteProjections.lean)
 
 ## Subdirectories
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 1 | [OrthogonalCopies/NearestFlag](NearestFlag.lean) → [Code/NearestFlag](../../../AllRanks/Code/NearestFlag.lean) |
 | Arakelov | 1 | [OrthogonalCopies/Main](Main.lean) → [HardSubspaces/Main](../../../Arakelov/Spectrum/Points/HardSubspaces/Main.lean) |
 | Conditioning | 1 | [OrthogonalCopies/Defs](Defs.lean) → [Conditioning/Main](../Conditioning/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

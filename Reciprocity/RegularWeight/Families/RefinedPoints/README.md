@@ -16,17 +16,52 @@ One exit from this directory is [LocalLimitInvariance](LocalLimitInvariance.lean
 
 [RefinedPoints/LocalLimitInvariance](LocalLimitInvariance.lean) → [GaloisDeformations/StepRingGenerators](../GaloisDeformations/StepRingGenerators.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalLimitInvariance.lean](LocalLimitInvariance.lean#L366) at line 366
+## Statement of `mem_firstBlock_iff`
 
-~~~lean
-theorem identLoc_of (h : PeriodModule.IdentL p) : ChangeOfWeight.T.IdentLoc p := by
-~~~
+In this directory, [RefinedPoints.FrobeniusElements](FrobeniusElements.lean#L59) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ConjugationConditions.lean](ConjugationConditions.lean#L259) at line 259
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem unit_gap {E : Cf l} {N p : ℕ} (hp : p.Prime) (hpl : p ≠ l) (hc : N.Coprime p) (a b c d : (OE E)ˣ)
-~~~
+- $( a : \mathsf{Fin} \thinspace ( 2 \cdot m ) )$
+
+The conclusion is
+
+$$
+a \in \mathsf{firstBlock} \thinspace m \leftrightarrow a . \mathsf{val} \lt m
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_firstBlock_iff
+    (m : ℕ)
+    (a : Fin (2 * m)) :
+    a ∈ firstBlock m ↔ a.val < m
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UltrafilterLemmas"]
+    m1["FrobeniusElements"]
+    m2["SmallIwahoriLevels"]
+    m3["DecompositionGroups"]
+    m4["TwistedDeterminant"]
+    m5["CMNormExistence"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RefinedPoints.UltrafilterLemmas](UltrafilterLemmas.lean) · [RefinedPoints.FrobeniusElements](FrobeniusElements.lean) · [DefiniteUnitaryGroups.SmallIwahoriLevels](../../../../Functoriality/SmallRank/AutomorphicForms/DefiniteUnitaryGroups/SmallIwahoriLevels.lean) · [CMBaseChange.DecompositionGroups](../../../../Functoriality/SmallRank/AutomorphicForms/CMBaseChange/DecompositionGroups.lean) · [TorsionLimits.TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean) · [TwistingCharacter.CMNormExistence](../../ClassFieldTheory/TwistingCharacter/CMNormExistence.lean)
 
 ## Files here
 
@@ -73,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InitialPoint | 7 | [RefinedPoints/ClassicalAccumulation](ClassicalAccumulation.lean) → [InitialPoint/Main](../InitialPoint/Main.lean) |
 | GaloisRepresentations | 5 | [RefinedPoints/FrobeniusElements](FrobeniusElements.lean) → [TorsionLimits/TwistedDeterminant](../../GaloisRepresentations/TorsionLimits/TwistedDeterminant.lean) |
 | AutomorphicForms | 2 | [RefinedPoints/UltrafilterLemmas](UltrafilterLemmas.lean) → [IwahoriCompatibility/LocalEmbeddings](../../AutomorphicForms/IwahoriCompatibility/LocalEmbeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

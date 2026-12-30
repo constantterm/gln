@@ -16,17 +16,67 @@ One exit from this directory is [Statements](Statements.lean), imported by [Stat
 
 [DigitWords/Statements](Statements.lean) → [DigitWordLemma/WordCharacter](../../Statements/DigitWordLemma/WordCharacter.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L9) at line 9
+## Statement of `getD_apply_lt_of_digit_lt`
 
-~~~lean
-def digitWordIntValue {I : Type} (q : ℕ) (w : List (I → ℕ)) (i : I) : ℤ :=
-~~~
+In this directory, [DigitWords.ListBlocks](ListBlocks.lean#L54) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace I : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem K4_holds : K4 := by
-~~~
+- $( q : \mathbb{N} )$
+
+- $( \mathsf{hq} : 0 \lt q )$
+
+- $( \mathsf{Sl} : \mathsf{Finset} \thinspace ( I \to \mathbb{N} ) )$
+
+- $( \mathsf{hSl} : \forall d \in \mathsf{Sl} , \forall i , d \thinspace i \lt q )$
+
+- $( w : \mathsf{List} \thinspace ( I \to \mathbb{N} ) )$
+
+- $( \mathsf{hw} : \forall d \in w , d \in \mathsf{Sl} )$
+
+- $( j : \mathbb{N} )$
+
+- $( i : I )$
+
+The conclusion is
+
+$$
+( w . \mathsf{getD} \thinspace j \thinspace 0 ) \thinspace i \lt q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem getD_apply_lt_of_digit_lt
+    {I : Type}
+    (q : ℕ)
+    (hq : 0 < q)
+    (Sl : Finset (I → ℕ))
+    (hSl : ∀ d ∈ Sl, ∀ i, d i < q)
+    (w : List (I → ℕ))
+    (hw : ∀ d ∈ w, d ∈ Sl)
+    (j : ℕ)
+    (i : I) :
+    (w.getD j 0) i < q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ListBlocks"]
+    m1["Main"]
+    m2["NonunitPlace"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[DigitWords.ListBlocks](ListBlocks.lean) · [DigitWords.Main](Main.lean) · [GaloisSymmetry.NonunitPlace](../../Curves/GaloisSymmetry/NonunitPlace.lean)
 
 ## Files here
 
@@ -49,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RepresentationTheory | 3 | [DigitWords/Statements](Statements.lean) → [CommutatorSubmodule/GroupAlgebraMatrices](../../RepresentationTheory/CommutatorSubmodule/GroupAlgebraMatrices.lean) |
 | Curves | 2 | [DigitWords/Main](Main.lean) → [GaloisSymmetry/NonunitPlace](../../Curves/GaloisSymmetry/NonunitPlace.lean) |
 | Statements | 1 | [DigitWords/Statements](Statements.lean) → [DigitWordLemma/WordCharacter](../../Statements/DigitWordLemma/WordCharacter.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

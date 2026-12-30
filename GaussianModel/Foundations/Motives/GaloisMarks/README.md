@@ -16,17 +16,52 @@ One exit from this directory is [BoundedMarking](BoundedMarking.lean), imported 
 
 [GaloisMarks/BoundedMarking](BoundedMarking.lean) → [ReducedFlags/Main](../../SlidingFunctions/Values/ReducedFlags/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedMarking.lean](BoundedMarking.lean#L167) at line 167
+## Statement of `mem_of_load`
 
-~~~lean
-theorem d2_avg (e : A.x = A.y) : d2 (A.Y ξ 1) (m.avg F A.ι A.t ξ) ≤ 3 / M := by simpa [e] using h.d2_le f
-~~~
+In this directory, [GaloisMarks.MarkingAverages](MarkingAverages.lean#L98) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L18) at line 18
+- $\lbrace p \rbrace$
 
-~~~lean
-structure Marking where
-~~~
+- $( h : A . \mathsf{load} \thinspace \xi \thinspace p \ne 0 )$
+
+The conclusion is
+
+$$
+\xi \le \mathsf{log} \thinspace p \land \mathsf{log} \thinspace p \lt \xi + 1 / 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_load
+    {p}
+    (h : A.load ξ p ≠ 0) :
+    ξ ≤ log p ∧ log p < ξ + 1 / 2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LipschitzAverages"]
+    m1["MarkingAverages"]
+    m2["Strips"]
+    m3["Automorphisms"]
+    m4["BoundedMarking"]
+    m5["StripProfiles"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaloisMarks.LipschitzAverages](LipschitzAverages.lean) · [GaloisMarks.MarkingAverages](MarkingAverages.lean) · [GaloisMarks.Strips](Strips.lean) · [Reductions.Automorphisms](../Reductions/Automorphisms.lean) · [GaloisMarks.BoundedMarking](BoundedMarking.lean) · [GaloisMarks.StripProfiles](StripProfiles.lean)
 
 ## Files here
 
@@ -72,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 7 | [GaloisMarks/LipschitzAverages](LipschitzAverages.lean) → [Fan/DispersionLiouville](../../../FiniteCovers/Algebraicity/Fan/DispersionLiouville.lean) |
 | Boxes | 4 | [GaloisMarks/Asymptotics](Asymptotics.lean) → [Boxes/LevelErrors](../Boxes/LevelErrors.lean) |
 | FlagCodes | 1 | [GaloisMarks/Defs](Defs.lean) → [FlagCodes/HighProbability](../FlagCodes/HighProbability.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

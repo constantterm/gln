@@ -16,17 +16,52 @@ One exit from this directory is [BoxLengths](BoxLengths.lean), imported by [Effe
 
 [GeneratorCell/BoxLengths](BoxLengths.lean) → [Correspondence/Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [BoxLengths.lean](BoxLengths.lean#L151) at line 151
+## Statement of `mem_cube`
 
-~~~lean
-theorem le_length_box (ha : 2 * S.P.Δ ≤ a) (ha' : a + S.P.Δ ≤ 2 * S.P.N) :
-~~~
+In this directory, [GeneratorCell.BoxLengths](BoxLengths.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CellCounts.lean](CellCounts.lean#L93) at line 93
+- $\lbrace x \thinspace y : \mathbb{R} \rbrace$
 
-~~~lean
-theorem exists_good {α : Type} {T₁ T₂ : Finset α} {m k : α → ℝ} {V r η ε : ℝ} (hV : 0 < V) (hr : 0 < r)
-~~~
+- $\lbrace v : B \to \mathbb{R} \rbrace$
+
+The conclusion is
+
+$$
+v \in \mathsf{cube} \thinspace B \thinspace x \thinspace y \leftrightarrow \forall \beta , x \le v \thinspace \beta \land v \thinspace \beta \le y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_cube
+    {x y : ℝ}
+    {v : B → ℝ} :
+    v ∈ cube B x y ↔ ∀ β, x ≤ v β ∧ v β ≤ y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CellCounts"]
+    m1["BoxLengths"]
+    m2["RelativeLengthBasic"]
+    m3["Kernel"]
+    m4["Psi"]
+    m5["GeneratorCell"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GeneratorCell.CellCounts](CellCounts.lean) · [GeneratorCell.BoxLengths](BoxLengths.lean) · [DefinableSubmodules.RelativeLengthBasic](../../../Preliminaries/DefinableSubmodules/RelativeLengthBasic.lean) · [LengthDimension.Kernel](../Kernel.lean) · [Correspondence.Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean) · [LengthDimension.GeneratorCell](../GeneratorCell.lean)
 
 ## Files here
 
@@ -54,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GeneratorCell.lean | 1 | [GeneratorCell/BoxLengths](BoxLengths.lean) → [LengthDimension/GeneratorCell](../GeneratorCell.lean) |
 | NumberFields | 1 | [GeneratorCell/BoxLengths](BoxLengths.lean) → [Correspondence/Psi](../../../../NumberFields/Effective/Correspondence/Psi.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

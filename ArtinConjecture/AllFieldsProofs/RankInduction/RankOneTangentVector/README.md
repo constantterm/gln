@@ -16,11 +16,59 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [RankOneTangentVector/Basic](Basic.lean) → [Linking/Statements](../Linking/Statements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L376) at line 376
+## Statement of `comp_X_add`
 
-~~~lean
-theorem main {A : D.Cls} {𝔶 : Ideal (𝒰 O D.K n)} (h : IsBase A 𝔶) (C : Cut n) (X : Finset D.K.Prime) (S : D.K.Lev)
-~~~
+In this directory, [RankOneTangentVector.Basic](Basic.lean#L155) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace R : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $( P : R [ X ] )$
+
+- $\lbrace y : R [ X ] \rbrace$
+
+- $( \mathsf{hy} : y^{2} = 0 )$
+
+The conclusion is
+
+$$
+P . \mathsf{comp} \thinspace ( X + y ) = P + \mathsf{derivative} \thinspace P \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comp_X_add
+    {R : Type}
+    [CommRing R]
+    (P : R[X])
+    {y : R[X]}
+    (hy : y ^ 2 = 0) :
+    P.comp (X + y) = P + derivative P * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unobstructedness"]
+    m1["Basic"]
+    m2["Twist"]
+    m3["Coordinates"]
+    m4["Statements"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[RankInduction.Unobstructedness](../../../AllFields/EveryField/RankInduction/Unobstructedness.lean) · [RankOneTangentVector.Basic](Basic.lean) · [Summands.Twist](../../../AllFields/EveryField/RankInduction/Summands/Twist.lean) · [Linking.Coordinates](../Linking/Coordinates.lean) · [Linking.Statements](../Linking/Statements.lean)
 
 ## Files here
 
@@ -46,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Linking | 1 | [RankOneTangentVector/Basic](Basic.lean) → [Linking/Statements](../Linking/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [NodalDataProfini
 
 [GluedExtension/Main](Main.lean) → [Amalgamation/AmalgamatedExtension](../../NodalDataProfiniteIntegers/Amalgamation/AmalgamatedExtension.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `am_sl_inv`
 
-~~~lean
-theorem am_main (p : ℕ) [Fact p.Prime] : AmalgamationOfVertexExtensions p := by
-~~~
+In this directory, [GluedExtension.ExtensionFromAction](ExtensionFromAction.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExtensionFromAction.lean](ExtensionFromAction.lean#L35) at line 35
+- $( a : \mathbf{N1} \thinspace \rho )$
 
-~~~lean
-theorem am_ext {H F Γ : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [T2Space H]
-~~~
+Here $\mathbf{N1}$ denotes `galoisSemidirect`, $\mathbf{N2}$ denotes `galoisSemidirectLeft`, $\mathbf{N3}$ denotes `galoisSemidirectRight`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace \rho \thinspace a^{-1} = \rho \thinspace ( \mathbf{N3} \thinspace \rho \thinspace a )^{-1} \thinspace ( \mathbf{N2} \thinspace \rho \thinspace a )^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem am_sl_inv
+    (a : galoisSemidirect ρ) :
+    galoisSemidirectLeft ρ a⁻¹ = ρ (galoisSemidirectRight ρ a)⁻¹ (galoisSemidirectLeft ρ a)⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MaximalProPExtension"]
+    m1["ExtensionFromAction"]
+    m2["NormalizingSection"]
+    m3["IntermediateStatements"]
+    m4["Gluing"]
+    m5["GluedExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[KummerTheory.MaximalProPExtension](../../ProPCurveGroup/KummerTheory/MaximalProPExtension.lean) · [GluedExtension.ExtensionFromAction](ExtensionFromAction.lean) · [VertexGaloisAction.NormalizingSection](../../ClosedSurfaceGroups/VertexGaloisAction/NormalizingSection.lean) · [NodalDataConverse.IntermediateStatements](../IntermediateStatements.lean) · [GluedExtension.Gluing](Gluing.lean) · [Amalgamation.GluedExtension](../../NodalDataProfiniteIntegers/Amalgamation/GluedExtension.lean)
 
 ## Files here
 
@@ -60,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NodalDataProfiniteIntegers | 5 | [GluedExtension/Main](Main.lean) → [Amalgamation/AmalgamatedExtension](../../NodalDataProfiniteIntegers/Amalgamation/AmalgamatedExtension.lean) |
 | GraphFundamentalGroup.lean | 1 | [GluedExtension/Main](Main.lean) → [NodalDataConverse/GraphFundamentalGroup](../GraphFundamentalGroup.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

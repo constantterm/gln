@@ -16,17 +16,55 @@ One exit from this directory is [Genus](Genus.lean), imported by [ReciprocityLaw
 
 [ProPQuotientInvariants/Genus](Genus.lean) → [UnrestrictedRamification/FrobeniusWeightGraph](../../../ReciprocityLaw/UnrestrictedRamification/FrobeniusWeightGraph.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Genus.lean](Genus.lean#L115) at line 115
+## Statement of `nu_mono`
 
-~~~lean
-theorem nu_rk : OpenSubgroupRank p := by
-~~~
+In this directory, [ProPQuotientInvariants.ProcyclicSubgroups](ProcyclicSubgroups.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProcyclicSubgroups.lean](ProcyclicSubgroups.lean#L45) at line 45
+- $\lbrace N \thinspace N^{\prime} : \mathsf{Subgroup} \thinspace F \rbrace$
 
-~~~lean
-theorem nu_below (hNum : QuotientGenusAndHomologyAction p) (hD : LevelNodeIffTree p) (hO : OneCaseStatement p) (hV : Alv_Cut p) (hL : AliveEdgeGivesNode p) :
-~~~
+- $( \mathsf{hN}^{\prime} : \mathsf{IsOpen} \thinspace ( N^{\prime} : \mathsf{Set} \thinspace F ) )$
+
+- $( \mathsf{hle} : N^{\prime} \le N )$
+
+The conclusion is
+
+$$
+\mathsf{Op} \thinspace p \thinspace N^{\prime} \le \mathsf{Op} \thinspace p \thinspace N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu_mono
+    {N N' : Subgroup F}
+    (hN' : IsOpen (N' : Set F))
+    (hle : N' ≤ N) :
+    Op p N' ≤ Op p N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TreeAndCurves"]
+    m1["ProcyclicSubgroups"]
+    m2["IntermediateTheorems"]
+    m3["IntermediateStatements"]
+    m4["SurvivingEdge"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[NodalSurfaceGroups.TreeAndCurves](../../NodalSurfaceGroups/TreeAndCurves.lean) · [ProPQuotientInvariants.ProcyclicSubgroups](ProcyclicSubgroups.lean) · [ProfiniteSurfaceGroup.IntermediateTheorems](../../ProfiniteSurfaceGroup/IntermediateTheorems.lean) · [ClosedSurfaceLevels.IntermediateStatements](../IntermediateStatements.lean) · [ProPQuotientInvariants.SurvivingEdge](SurvivingEdge.lean) · [ClosedSurfaceLevels.Main](../Main.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 5 | [ProPQuotientInvariants/CirclesWithSection](CirclesWithSection.lean) → [ClosedSurfaceLevels/Main](../Main.lean) |
 | ProPExtension | 1 | [ProPQuotientInvariants/Genus](Genus.lean) → [ProPExtension/Main](../ProPExtension/Main.lean) |
 | ReciprocityLaw | 1 | [ProPQuotientInvariants/Genus](Genus.lean) → [UnrestrictedRamification/FrobeniusWeightGraph](../../../ReciprocityLaw/UnrestrictedRamification/FrobeniusWeightGraph.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

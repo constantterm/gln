@@ -16,17 +16,52 @@ One exit from this directory is [Existence](Existence.lean), imported by [TraceF
 
 [LatticeDatum/Existence](Existence.lean) → [UnitarySpectralSide/FromTwistedTraceFormula](../../TraceFormula/UnitarySpectralSide/FromTwistedTraceFormula.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L70) at line 70
+## Statement of `adelicInvolution_mem_lattice_iff`
 
-~~~lean
-theorem smooth_of_contDiff_chart (S : Sym (A0 E n).ArchimedeanGLProduct A' ι κ)
-~~~
+In this directory, [LatticeDatum.Defs](Defs.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L167) at line 167
+- $( c : \mathbb{R} )$
 
-~~~lean
-theorem aut : Aut (Gam E (n + 1) (Real.log 2)) (AdelicUnipotentRadicals E (n + 1)) d.μ (thH E n) := by
-~~~
+- $( x : \mathsf{GA} \thinspace E \thinspace ( \mathsf{Fin} \thinspace ( n + 1 ) ) )$
+
+The conclusion is
+
+$$
+\mathsf{thH} \thinspace E \thinspace n \thinspace x \in \mathsf{Gam} \thinspace E \thinspace ( n + 1 ) \thinspace c \leftrightarrow x \in \mathsf{Gam} \thinspace E \thinspace ( n + 1 ) \thinspace c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem adelicInvolution_mem_lattice_iff
+    (c : ℝ)
+    (x : GA E (Fin (n + 1))) :
+    thH E n x ∈ Gam E (n + 1) c ↔ x ∈ Gam E (n + 1) c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GeometricSums"]
+    m1["Defs"]
+    m2["TwistingAutomorphism"]
+    m3["Existence"]
+    m4["SpectralComparison"]
+    m5["PadicWeight"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[UnitaryDefinitions.GeometricSums](../UnitaryDefinitions/GeometricSums.lean) · [LatticeDatum.Defs](Defs.lean) · [MatrixLatticeDatum.TwistingAutomorphism](../../TraceFormula/MatrixLatticeDatum/TwistingAutomorphism.lean) · [LatticeDatum.Existence](Existence.lean) · [LatticeDatum.SpectralComparison](SpectralComparison.lean) · [SupercuspidalCongruences.PadicWeight](../../PadicGroups/SupercuspidalCongruences/PadicWeight.lean)
 
 ## Files here
 
@@ -65,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CohomologyGL2 | 3 | [LatticeDatum/Existence](Existence.lean) → [CohomologyGL2/ThreeTermRecurrence](../CohomologyGL2/ThreeTermRecurrence.lean) |
 | Reciprocity | 3 | [LatticeDatum/Existence](Existence.lean) → [QuasiSplitUnitary/ParabolicSubgroups](../../../../Reciprocity/RegularWeight/AutomorphicForms/QuasiSplitUnitary/ParabolicSubgroups.lean) |
 | Adeles | 2 | [LatticeDatum/Existence](Existence.lean) → [StrongApproximation/TotallyComplexField](../../Adeles/StrongApproximation/TotallyComplexField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

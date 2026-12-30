@@ -16,17 +16,46 @@ One exit from this directory is [Schanuel](Schanuel.lean), imported by [RigidSpa
 
 [FiniteFreeResolutions/Schanuel](Schanuel.lean) → [RegularityDescent/FlatDescent](../RigidSpaces/RegularityDescent/FlatDescent.lean) → … 9 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Schanuel.lean](Schanuel.lean#L185) at line 185
+## Statement of `maximalIdeal_eq_bot_of_free`
 
-~~~lean
-theorem HasFiniteFreeResolution₂.ker_of_surjective {n : ℕ} {M : Type} [AddCommGroup M] [Module A M] (h : HasFiniteFreeResolution₂ A M (n + 1))
-~~~
+In this directory, [FiniteFreeResolutions.SerreRegularLocalLemmas](SerreRegularLocalLemmas.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SerreCriterion.lean](SerreCriterion.lean#L32) at line 32
+- $[ \mathsf{IsLocalRing} \thinspace A ]$
 
-~~~lean
-theorem serre {A : Type} [CommRing A] [IsNoetherianRing A] [IsLocalRing A] {n : ℕ}
-~~~
+- $( h : \mathsf{Module} . \mathsf{Free} \thinspace A \thinspace ( \mathsf{ResidueField} \thinspace A ) )$
+
+The conclusion is
+
+$$
+\mathsf{maximalIdeal} \thinspace A = \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem maximalIdeal_eq_bot_of_free
+    [IsLocalRing A]
+    (h : Module.Free A (ResidueField A)) :
+    maximalIdeal A = ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SerreRegularLocalLemmas"]
+    m1["SerreCriterion"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[FiniteFreeResolutions.SerreRegularLocalLemmas](SerreRegularLocalLemmas.lean) · [FiniteFreeResolutions.SerreCriterion](SerreCriterion.lean) · [RegularLocalization.Main](../RigidSpaces/RegularLocalization/Main.lean)
 
 ## Files here
 
@@ -51,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RigidSpaces | 6 | [FiniteFreeResolutions/GlobalBound](GlobalBound.lean) → [RegularLocalization/Main](../RigidSpaces/RegularLocalization/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

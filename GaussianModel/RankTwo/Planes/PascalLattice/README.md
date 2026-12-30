@@ -16,17 +16,48 @@ One exit from this directory is [Congruences](Congruences.lean), imported by [Pl
 
 [PascalLattice/Congruences](Congruences.lean) → [Codes/Main](../Codes/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Congruences.lean](Congruences.lean#L271) at line 271
+## Statement of `mem_triangle_iff_weight`
 
-~~~lean
-theorem exists_modulus (𝔭 : HeightOneSpectrum (𝓞 F)) {D : ℝ} (h : 0 ≤ D) : ∃ π : 𝓞 F, π ≠ 0 ∧ (∀ 𝔮 ≠ 𝔭, adicAbv F 𝔮 π = 1) ∧
-~~~
+In this directory, [PascalLattice.PowerSeries](PowerSeries.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L31) at line 31
+- $( \mathsf{hS} : 0 \lt S )$
 
-~~~lean
-theorem tendsto_card_triangle {s w : ℝ} (p : 0 < s) (q : 0 < w) :
-~~~
+- $( \mathsf{hW} : 0 \lt W )$
+
+The conclusion is
+
+$$
+m \in \mathsf{triangle} \thinspace S \thinspace W \leftrightarrow \mathsf{weight} \thinspace S \thinspace W \thinspace m \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_triangle_iff_weight
+    (hS : 0 < S)
+    (hW : 0 < W) :
+    m ∈ triangle S W ↔ weight S W m ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolynomialBases"]
+    m1["PowerSeries"]
+    m2["Congruences"]
+    m3["CoefficientReduction"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[PascalLattice.PolynomialBases](PolynomialBases.lean) · [PascalLattice.PowerSeries](PowerSeries.lean) · [PascalLattice.Congruences](Congruences.lean) · [Heights.CoefficientReduction](Heights/CoefficientReduction.lean)
 
 ## Subdirectories
 
@@ -70,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Codes | 7 | [PascalLattice/Basic](Basic.lean) → [Codes/Main](../Codes/Main.lean) |
 | BoundedLines | 1 | [PascalLattice/MixedLattice](MixedLattice.lean) → [BoundedLines/Binomials](../BoundedLines/Binomials.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

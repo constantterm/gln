@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [HyperbolicCurves
 
 [FieldMapGluing/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `completeTargetForStructures_of_formMap`
 
-~~~lean
-theorem completeTargetForStructures_of_formMap (bz : FormMapOverConstants) (i3 : I3) : CompleteTargetForStructures := by
-~~~
+In this directory, [FieldMapGluing.Main](Main.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ExhaustingSubfields.lean](ExhaustingSubfields.lean#L97) at line 97
+- $( \mathsf{bz} : \mathbf{N1} )$
 
-~~~lean
-theorem glued_fieldMap_equivariant {k K Ω : Type} [Field k] [Field K] [Field Ω] [Algebra k K] [Algebra k Ω] {h : ℕ → ℕ} (w : ∀ l, Fin (h l) → K)
-~~~
+- $( \mathsf{i3} : \mathsf{I3} )$
+
+Here $\mathbf{N1}$ denotes `FormMapOverConstants`, $\mathbf{N2}$ denotes `CompleteTargetForStructures`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeTargetForStructures_of_formMap
+    (bz : FormMapOverConstants)
+    (i3 : I3) :
+    CompleteTargetForStructures
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExhaustingSubfields"]
+    m1["FieldMapGluing.Main"]
+    m2["Statement"]
+    m3["Part03.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FieldMapGluing.ExhaustingSubfields](ExhaustingSubfields.lean) · [FieldMapGluing.Main](Main.lean) · [HomTheorem.Statement](../HomTheorem/Statement.lean) · [Part03.Main](../../Curves/Part03/Main.lean)
 
 ## Files here
 
@@ -53,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomTheorem | 1 | [FieldMapGluing/Main](Main.lean) → [HomTheorem/Statement](../HomTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

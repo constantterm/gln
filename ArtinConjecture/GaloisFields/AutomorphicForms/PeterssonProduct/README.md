@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [PeterssonProduct/Main](Main.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L5) at line 5
+## Statement of `exists_univ_map_eq_multiset`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.xVol_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.MassChainVolumeHeckeOrthogonality := ArtinGaloisProofs.PeterssonFiniteVolume₂.xVol_of ArtinGaloisProo…
-~~~
+In this directory, [PeterssonProduct.HeckeAdjointness](HeckeAdjointness.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RightInvariance.lean](RightInvariance.lean#L147) at line 147
+- $\lbrace N : \mathbb{N} \rbrace$
 
-~~~lean
-theorem petersson_right_invariance_holds : ArtinGalois.AutomorphicHeckeAnalysis.PtR2.PeterssonRightInvariant := by
-~~~
+- $( a : \mathsf{Multiset} \thinspace \mathbb{C} )$
+
+- $( h : a . \mathsf{card} = N )$
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Fin} \thinspace N \to \mathbb{C} , \mathsf{Finset} . \mathsf{univ} . \mathsf{val} . \mathsf{map} \thinspace t = a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_univ_map_eq_multiset
+    {N : ℕ}
+    (a : Multiset ℂ)
+    (h : a.card = N) :
+    ∃ t : Fin N → ℂ, Finset.univ.val.map t = a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SlabMeasure"]
+    m1["HeckeAdjointness"]
+    m2["PeterssonSesquilinear"]
+    m3["OperatorsCommute"]
+    m4["Separation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PeterssonProduct.SlabMeasure](SlabMeasure.lean) · [PeterssonProduct.HeckeAdjointness](HeckeAdjointness.lean) · [SpectralIdentity.PeterssonSesquilinear](../SpectralIdentity/PeterssonSesquilinear.lean) · [SpectralMeasure.OperatorsCommute](../../HeckeAlgebras/SpectralMeasure/OperatorsCommute.lean) · [PeterssonProduct.Separation](Separation.lean)
 
 ## Files here
 
@@ -75,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FlickerPeriods | 2 | [PeterssonProduct/SlabMeasure](SlabMeasure.lean) → [FlickerPeriods/FiniteVolume](../FlickerPeriods/FiniteVolume.lean) |
 | PeterssonNorm | 2 | [PeterssonProduct/Separation](Separation.lean) → [PeterssonNorm/FiniteVolume](../PeterssonNorm/FiniteVolume.lean) |
 | ThetaComponents | 2 | [PeterssonProduct/FiniteVolumeStatement](FiniteVolumeStatement.lean) → [ThetaComponents/PeterssonUnfolding](../ThetaComponents/PeterssonUnfolding.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

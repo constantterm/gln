@@ -16,11 +16,44 @@ One exit from this directory is [Passage](Passage.lean), imported by [Operators/
 
 [GammaKernelPassage/Passage](Passage.lean) → [GammaKernelRetraction/Retraction](../GammaKernelRetraction/Retraction.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Passage.lean](Passage.lean#L10) at line 10
+## Statement of `nodePassage`
 
-~~~lean
-theorem nodePassage : ArtinAllFieldsProofs.WittBasisExpansion.NullVectorPassageStatement := by
-~~~
+In this directory, [GammaKernelPassage.Passage](Passage.lean#L10) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `ArtinAllFieldsProofs`, $\mathbf{N2}$ denotes `WittBasisExpansion`, $\mathbf{N3}$ denotes `NullVectorPassageStatement`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathbf{N2} . \mathbf{N3}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nodePassage :
+    ArtinAllFieldsProofs.WittBasisExpansion.NullVectorPassageStatement
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PassageStatement"]
+    m1["Passage"]
+    m2["HahnBanach"]
+    m3["Retraction"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GammaKernelRetraction.PassageStatement](../GammaKernelRetraction/PassageStatement.lean) · [GammaKernelPassage.Passage](Passage.lean) · [PadicKroneckerClass.HahnBanach](../../../SolubleLayers/ZetaCocycles/KroneckerCocycle/PadicKroneckerClass/HahnBanach.lean) · [GammaKernelRetraction.Retraction](../GammaKernelRetraction/Retraction.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GammaKernelRetraction | 1 | [GammaKernelPassage/Passage](Passage.lean) → [GammaKernelRetraction/Retraction](../GammaKernelRetraction/Retraction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

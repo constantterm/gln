@@ -16,17 +16,53 @@ One exit from this directory is [TensorPowerTrick](TensorPowerTrick.lean), impor
 
 [Analysis/TensorPowerTrick](TensorPowerTrick.lean) → [Family/Entropy](../../GaussianModel/AbcAndZeta/ModuloPrime/Family/Entropy.lean) → … 5 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [TensorPowerTrick.lean](TensorPowerTrick.lean#L62) at line 62
+## Statement of `one_add_le_mul_exp`
 
-~~~lean
-theorem Real.le_of_forall_lt_exp {a b : ℝ} (hb : 0 ≤ b) (h : ∀ x, b < exp x → a ≤ exp x) : a ≤ b :=
-~~~
+In this directory, [Analysis.SumBounds](SumBounds.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Digamma/Gauss.lean](Digamma/Gauss.lean#L85) at line 85
+- $\lbrace \varepsilon \thinspace t : \mathbb{R} \rbrace$
 
-~~~lean
-theorem digamma_eq_integral {s : ℂ} (hs : 0 < s.re) :
-~~~
+- $( h \varepsilon : 0 \lt \varepsilon )$
+
+- $( \mathsf{ht} : 0 \le t )$
+
+The conclusion is
+
+$$
+1 + t \le ( 1 + \varepsilon^{-1} ) \cdot \mathsf{exp} \thinspace ( t \cdot \varepsilon )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem one_add_le_mul_exp
+    {ε t : ℝ}
+    (hε : 0 < ε)
+    (ht : 0 ≤ t) :
+    1 + t ≤ (1 + ε⁻¹) * exp (t * ε)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Lemmas"]
+    m1["SumBounds"]
+    m2["GaussianSum"]
+    m3["Basic"]
+    m4["Weight"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Compatibility02.Lemmas](../Compatibility02/Lemmas.lean) · [Analysis.SumBounds](SumBounds.lean) · [Fourier.GaussianSum](Fourier/GaussianSum.lean) · [Entropy.Basic](../Entropy/Basic.lean) · [AbelProblem.Weight](../../GaussianModel/AbcAndZeta/Corollaries/SerreUniformity/AbelProblem/Weight.lean)
 
 ## Subdirectories
 
@@ -82,5 +118,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunction | 4 | [Mellin/Laplace](Mellin/Laplace.lean) → [LFunction/PrimeError](../LFunction/PrimeError.lean) |
 | Operators | 3 | [WeylIntegration/Spectral](WeylIntegration/Spectral.lean) → [QuantumControl/UnitaryGroups](../Operators/QuantumControl/UnitaryGroups.lean) |
 | Combinatorics | 2 | [Analysis/SumBounds](SumBounds.lean) → [Combinatorics/CreationAnnihilationOperators](../Combinatorics/CreationAnnihilationOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

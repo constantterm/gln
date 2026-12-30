@@ -16,17 +16,47 @@ One exit from this directory is [Statement](Statement.lean), imported by [AllFie
 
 [NormalCone/Statement](Statement.lean) → [OpenVarieties/Geometric](../OpenVarieties/Geometric.lean) → [OpenVarieties/Main](../OpenVarieties/Main.lean) → [Results/Main](../../Main.lean) → [Results/All](../../All.lean)
 
-From [Statement.lean](Statement.lean#L43) at line 43
+## Statement of `unit_iff`
 
-~~~lean
-structure St_Deform : Prop where
-~~~
+In this directory, [NormalCone.Restriction](Restriction.lean#L48) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReductionToSmooth.lean](ReductionToSmooth.lean#L64) at line 64
+- $( r : \Gamma ( W , \top ) )$
 
-~~~lean
-theorem toSmooth (aff : St_Aff) (emb : St_Embed) (shift : St_Shift) (cross : St_Crossing) (ex : St_DeformExists) (law : St_Deform) (step : St_Step)
-~~~
+The conclusion is
+
+$$
+\mathsf{IsUnit} \thinspace r \leftrightarrow \forall y , y \notin \mathsf{SectionZeroSet} \thinspace r
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem unit_iff
+    (r : Γ(W, ⊤)) :
+    IsUnit r ↔ ∀ y, y ∉ SectionZeroSet r
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Restriction"]
+    m2["Vanishing"]
+    m3["AffineSpace"]
+    m4["Kisin"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[NormalCone.Statement](Statement.lean) · [NormalCone.Restriction](Restriction.lean) · [NormalCone.Vanishing](Vanishing.lean) · [ProperBaseChange.AffineSpace](../../../Functoriality/SmallRank/EtaleCohomology/ProperBaseChange/AffineSpace.lean) · [DeRham.Kisin](../DeRham/Kisin.lean)
 
 ## Files here
 
@@ -70,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MultiplicativeGroup | 2 | [NormalCone/Statement](Statement.lean) → [MultiplicativeGroup/Main](../MultiplicativeGroup/Main.lean) |
 | NormalCrossings | 1 | [NormalCone/Statement](Statement.lean) → [NormalCrossings/Resolution](../NormalCrossings/Resolution.lean) |
 | OpenVarieties | 1 | [NormalCone/Statement](Statement.lean) → [OpenVarieties/Geometric](../OpenVarieties/Geometric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

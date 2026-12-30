@@ -16,17 +16,48 @@ One exit from this directory is [AbelianFromCurves](AbelianFromCurves.lean), imp
 
 [Motives/AbelianFromCurves](AbelianFromCurves.lean) → [ReciprocityLaw/Main](../Main.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AbelianFromCurves.lean](AbelianFromCurves.lean#L70) at line 70
+## Statement of `mem_comapPlace`
 
-~~~lean
-theorem abelianFromCurves (hJ : QuotientOfJacobian) : Step.AbelianFromCurves := by
-~~~
+In this directory, [Motives.Embedding](Embedding.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L9) at line 9
+- $( V : \mathsf{Pl} \thinspace k \thinspace F^{\prime} )$
 
-~~~lean
-def QuotientOfJacobian : Prop :=
-~~~
+- $( x : F )$
+
+The conclusion is
+
+$$
+x \in ( \mathsf{comapPlace} \thinspace e \thinspace V ) . 1 \leftrightarrow e \thinspace x \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_comapPlace
+    (V : Pl k F')
+    (x : F) :
+    x ∈ (comapPlace e V).1 ↔ e x ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Embedding"]
+    m2["CohomologyTrace"]
+    m3["AbelianWeightsFamily"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Motives.Defs](Defs.lean) · [Motives.Embedding](Embedding.lean) · [Motives.CohomologyTrace](CohomologyTrace.lean) · [HodgeTateWeights.AbelianWeightsFamily](../HodgeTateWeights/AbelianWeightsFamily.lean)
 
 ## Files here
 
@@ -73,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPReciprocityLaw | 3 | [Motives/AbelianFromCurves](AbelianFromCurves.lean) → [Eigenforms/ProPReciprocityTheorem](../../ProPReciprocityLaw/Eigenforms/ProPReciprocityTheorem.lean) |
 | CoveringTowers | 1 | [Motives/WeilTrace](WeilTrace.lean) → [Weil/Correspondence](../../CoveringTowers/Forms/Weil/Correspondence.lean) |
 | DeRham | 1 | [Motives/Rational](Rational.lean) → [DeRham/Semisimple](../DeRham/Semisimple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

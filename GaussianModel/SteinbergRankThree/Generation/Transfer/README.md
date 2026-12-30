@@ -16,17 +16,50 @@ One exit from this directory is [Points](Points.lean), imported by [Separation/O
 
 [Transfer/Points](Points.lean) → [Orbit/Lamination](../../Separation/Orbit/Lamination.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Points.lean](Points.lean#L67) at line 67
+## Statement of `exists_gamma_of_shift`
 
-~~~lean
-theorem exists_isolates (R W) : ∃ (m : ℕ) (t : Fin m → Test 𝔾) (E : Profile 𝔾), (∀ i, (t i).IsLarge (Set.range G.toGt) W) ∧
-~~~
+In this subtree, [TestChoice.Grids](TestChoice/Grids.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericPoints/TestTransfer.lean](GenericPoints/TestTransfer.lean#L99) at line 99
+- $\lbrace g \thinspace g^{\prime} \thinspace g^{\prime \prime} \thinspace \delta \rbrace$
 
-~~~lean
-theorem HasTests.copies [IsRich Ω] (h : HasTests F H x) (move : ∀ T ∈ F, ∀ g, T.move g ∈ F) (l : ∀ U ∈ F', ∃ T ∈ F, T.IsCopy U) :
-~~~
+- $( h : \mathsf{shift} \thinspace g \thinspace g^{\prime} \thinspace \delta \cdot ( G . \mathsf{toGt} \thinspace g^{\prime \prime} )^{-1} \in \mathsf{range} \thinspace G . \mathsf{toGt} )$
+
+The conclusion is
+
+$$
+\exists \gamma : \Gamma , \gamma . 1 = \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_gamma_of_shift
+    {g g' g'' δ}
+    (h : shift g g' δ * (G.toGt g'')⁻¹ ∈ range G.toGt) :
+    ∃ γ : Γ, γ.1 = δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SparseWeights"]
+    m1["Grids"]
+    m2["PairOrbits"]
+    m3["GridTests.Main"]
+    m4["TestChoice.Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[TestChoice.SparseWeights](TestChoice/SparseWeights.lean) · [TestChoice.Grids](TestChoice/Grids.lean) · [ArithmeticGroup.PairOrbits](../../ArithmeticGroup/PairOrbits.lean) · [GridTests.Main](../GridTests/Main.lean) · [TestChoice.Main](TestChoice/Main.lean)
 
 ## Subdirectories
 
@@ -69,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Separation | 3 | [Transfer/Points](Points.lean) → [Orbit/Lamination](../../Separation/Orbit/Lamination.lean) |
 | Main.lean | 1 | [Transfer/Main](Main.lean) → [Generation/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

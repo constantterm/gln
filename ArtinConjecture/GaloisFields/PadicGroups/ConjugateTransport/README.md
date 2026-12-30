@@ -16,17 +16,47 @@ One exit from this directory is [WhittakerModels](WhittakerModels.lean), importe
 
 [ConjugateTransport/WhittakerModels](WhittakerModels.lean) → [EpsilonTransport/TransportUniqueness](../../LFunctions/EpsilonTransport/TransportUniqueness.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WhittakerModels.lean](WhittakerModels.lean#L157) at line 157
+## Statement of `cc_cc`
 
-~~~lean
-theorem isIsomorphicIrrep_transport (w : RamanujanSelberg.Pl k) {r : ℕ} (σb : LocalCorrespondence.Irr (LocalCorrespondence.lf (ArtinGalois.PW.conjOf w)) r) (σ₂ : LocalCorrespondence.Irr (LocalCorrespond…
-~~~
+In this directory, [ConjugateTransport.CompletionIsomorphism](CompletionIsomorphism.lean#L85) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompletionIsomorphism.lean](CompletionIsomorphism.lean#L108) at line 108
+- $( x : k )$
 
-~~~lean
-theorem E_uniq (w : RamanujanSelberg.Pl k) (e : (ArtinGalois.PW.conjOf w).adicCompletion k ≃+* w.adicCompletion k) (he : Continuous e)
-~~~
+The conclusion is
+
+$$
+\mathsf{cc} \thinspace ( \mathsf{cc} \thinspace x ) = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cc_cc
+    (x : k) :
+    cc (cc x) = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Involution"]
+    m1["CompletionIsomorphism"]
+    m2["ActionOnPlaces"]
+    m3["WhittakerModels"]
+    m4["ConjugatePlace"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Conjugation.Involution](../../Adeles/Conjugation/Involution.lean) · [ConjugateTransport.CompletionIsomorphism](CompletionIsomorphism.lean) · [FactorPermutation.ActionOnPlaces](../../Families/FactorPermutation/ActionOnPlaces.lean) · [ConjugateTransport.WhittakerModels](WhittakerModels.lean) · [AdditiveCharacter.ConjugatePlace](../../Adeles/AdditiveCharacter/ConjugatePlace.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Adeles | 1 | [ConjugateTransport/CompletionIsomorphism](CompletionIsomorphism.lean) → [AdditiveCharacter/ConjugatePlace](../../Adeles/AdditiveCharacter/ConjugatePlace.lean) |
 | AutomorphicForms | 1 | [ConjugateTransport/Main](Main.lean) → [LocalComponents/UnitarySum](../../AutomorphicForms/LocalComponents/UnitarySum.lean) |
 | TraceFormula | 1 | [ConjugateTransport/WhittakerModels](WhittakerModels.lean) → [TranslationKernel/ConjugateTransport](../../TraceFormula/TranslationKernel/ConjugateTransport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

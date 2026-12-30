@@ -16,17 +16,49 @@ One exit from this directory is [ReframeExists](ReframeExists.lean), imported by
 
 [FramedPolarised/ReframeExists](ReframeExists.lean) → [CanonicalThetaHeight/Slices](../../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalThetaHeight/Slices.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ReframeExists.lean](ReframeExists.lean#L147) at line 147
+## Statement of `cst_mul`
 
-~~~lean
-theorem AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_isChangeOfFrame
-~~~
+In this directory, [FramedPolarised.ReframeExists](ReframeExists.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PullbackExists.lean](PullbackExists.lean#L200) at line 200
+- $( s \thinspace s^{\prime} : S )$
 
-~~~lean
-theorem AlgebraicGeometry.FramedPolarisedAbelianScheme.exists_framedPolarised_isPullback
-~~~
+The conclusion is
+
+$$
+\mathsf{cst} \thinspace X \thinspace ( s \cdot s^{\prime} ) = \mathsf{cst} \thinspace X \thinspace s \cdot \mathsf{cst} \thinspace X \thinspace s^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cst_mul
+    (s s' : S) :
+    cst X (s * s') = cst X s * cst X s'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["ReframeExists"]
+    m2["MorphismFromSections"]
+    m3["Basic"]
+    m4["LocalReframeThetaAdapted"]
+    m5["IdealOfTheta<br/>AdaptedPullback"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FramedPolarised.ReframeExists](ReframeExists.lean) · [ProjectiveEmbeddings.MorphismFromSections](../../Schemes/ProjectiveEmbeddings/MorphismFromSections.lean) · [ProjectiveSpace.Basic](../../../Definitions/ProjectiveSpace/Basic.lean) · [FramedPolarised.LocalReframeThetaAdapted](LocalReframeThetaAdapted.lean) · [FramedPolarised.IdealOfThetaAdaptedPullback](IdealOfThetaAdaptedPullback.lean)
 
 ## Files here
 
@@ -82,5 +114,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModuliSpaces | 13 | [FramedPolarised/IsoOfProjectiveEmbedding](IsoOfProjectiveEmbedding.lean) → [PolarisedAbelianSchemes/ThetaModuliQuasiProjective](../../ModuliSpaces/PolarisedAbelianSchemes/ThetaModuliQuasiProjective.lean) |
 | Motives | 11 | [FramedPolarised/ReframeExists](ReframeExists.lean) → [CanonicalThetaHeight/Slices](../../../../../Motives/AbelianVarieties/ClassicalResults/Heights/CanonicalThetaHeight/Slices.lean) |
 | ThetaGroup | 1 | [FramedPolarised/FrameBasis](FrameBasis.lean) → [ThetaGroup/LocalThetaStructureOfSymmetric](../ThetaGroup/LocalThetaStructureOfSymmetric.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,68 @@ One exit from this directory is [AlgebraicCuspForms](AlgebraicCuspForms.lean), i
 
 [GaloisRepresentations/AlgebraicCuspForms](AlgebraicCuspForms.lean) → [Assembly/FromLatticeTheorem](../PotentialAutomorphy/Assembly/FromLatticeTheorem.lean) → … 6 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlgebraicCuspForms.lean](AlgebraicCuspForms.lean#L34) at line 34
+## Statement of `exists_mul`
 
-~~~lean
-theorem existence_of_potential (t : AdelicTransferComparison.Transfers) (pot : Descent.Potential) (F : Type) [Field F] [NumberField F] :
-~~~
+In this directory, [GaloisRepresentations.TensorPowerTrick](TensorPowerTrick.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RationalCase.lean](RationalCase.lean#L190) at line 190
+- $( T : \forall n , \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem _root_.UnramifiedPlaces.automorphy_rat_of_potential [RamH] (pre : St_pre) (wi : ∀ (K : Type) [Field K] [NumberField K], WeakInduction ℚ K)
-~~~
+- $( \mathsf{pr} : \mathbf{N2} \thinspace S )$
+
+- $( \mathsf{hf} : \mathsf{Par} \thinspace f \thinspace S \thinspace a )$
+
+- $( \mathsf{hg} : \mathsf{Par} \thinspace g \thinspace S \thinspace b )$
+
+- $( o : v \notin S )$
+
+- $\lbrace x \thinspace y : \mathbb{C} \rbrace$
+
+- $( \mathsf{hx} : x \in a \thinspace v )$
+
+- $( \mathsf{hy} : y \in b \thinspace v )$
+
+Here $\mathbf{N1}$ denotes `TemperedAlmostEverywhereInRank`, $\mathbf{N2}$ denotes `ProductsExactOff`.
+
+The conclusion is
+
+$$
+\exists ( h : \mathsf{Form} \thinspace k ) \thinspace ( c : \mathsf{Sys} \thinspace k ) , \mathsf{Par} \thinspace h \thinspace S \thinspace c \land x \cdot y \in c \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mul
+    (T : ∀ n, TemperedAlmostEverywhereInRank k n)
+    (pr : ProductsExactOff S)
+    (hf : Par f S a)
+    (hg : Par g S b)
+    (o : v ∉ S)
+    {x y : ℂ}
+    (hx : x ∈ a v)
+    (hy : y ∈ b v) :
+    ∃ (h : Form k) (c : Sys k), Par h S c ∧ x * y ∈ c v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ramanujan"]
+    m1["TensorPowerTrick"]
+    m2["AlgebraicCuspForms"]
+    m3["FromLatticeTheorem"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedPlaces.Ramanujan](../Ramanujan.lean) · [GaloisRepresentations.TensorPowerTrick](TensorPowerTrick.lean) · [GaloisRepresentations.AlgebraicCuspForms](AlgebraicCuspForms.lean) · [Assembly.FromLatticeTheorem](../PotentialAutomorphy/Assembly/FromLatticeTheorem.lean)
 
 ## Files here
 
@@ -57,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PotentialAutomorphy | 1 | [GaloisRepresentations/AlgebraicCuspForms](AlgebraicCuspForms.lean) → [Assembly/FromLatticeTheorem](../PotentialAutomorphy/Assembly/FromLatticeTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

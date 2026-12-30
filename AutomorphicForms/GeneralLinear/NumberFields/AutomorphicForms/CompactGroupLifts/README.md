@@ -16,17 +16,50 @@ One exit from this directory is [ExteriorSymmetricPowers](ExteriorSymmetricPower
 
 [CompactGroupLifts/ExteriorSymmetricPowers](ExteriorSymmetricPowers.lean) → [Representations/RamanujanSelberg](../../Statements/Representations/RamanujanSelberg.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExteriorSymmetricPowers.lean](ExteriorSymmetricPowers.lean#L34) at line 34
+## Statement of `uniq`
 
-~~~lean
-theorem ExactLifts.powers (h : ExactLifts k) (f : Form k) (hf : Eigen f) (m : ℕ) :
-~~~
+In this directory, [CompactGroupLifts.InverseRoots](InverseRoots.lean#L75) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InverseRootsTwistInduction.lean](InverseRootsTwistInduction.lean#L96) at line 96
+- $\lbrace \gamma : \mathsf{Sys} \thinspace k \rbrace$
 
-~~~lean
-theorem inverseRootsTwistInduction_holds : InverseRootsTwistInduction := fun _ _ _ => ⟨LocalRootsTwistInduction.localSum_induced_eq, fun B => ⟨LocalRootsTwistInduction.twist B, LocalRootsTwistInduction.…
-~~~
+- $\lbrace v \thinspace \beta \thinspace \beta^{\prime} \rbrace$
+
+The conclusion is
+
+$$
+\mathsf{IsLr} \thinspace \gamma \thinspace v \thinspace \beta \to \mathsf{IsLr} \thinspace \gamma \thinspace v \thinspace \beta^{\prime} \to \beta = \beta^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem uniq
+    {γ : Sys k}
+    {v β β'} :
+    IsLr γ v β → IsLr γ v β' → β = β'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StepStatements"]
+    m1["InverseRoots"]
+    m2["InverseRoots<br/>TwistInduction"]
+    m3["ExactLifts"]
+    m4["RealPlace"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[CompactGroupLifts.StepStatements](StepStatements.lean) · [CompactGroupLifts.InverseRoots](InverseRoots.lean) · [CompactGroupLifts.InverseRootsTwistInduction](InverseRootsTwistInduction.lean) · [CompactGroupLifts.ExactLifts](ExactLifts.lean) · [ArchimedeanParameters.RealPlace](../ArchimedeanParameters/RealPlace.lean)
 
 ## Files here
 
@@ -77,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | UnramifiedPlaces | 9 | [CompactGroupLifts/InverseRoots](InverseRoots.lean) → [Parameters/LFunctionLemmas](../../../../UnramifiedPlaces/PotentialAutomorphy/Parameters/LFunctionLemmas.lean) |
 | ArchimedeanParameters | 6 | [CompactGroupLifts/InverseRoots](InverseRoots.lean) → [ArchimedeanParameters/RealPlace](../ArchimedeanParameters/RealPlace.lean) |
 | PotentialAutomorphy | 5 | [CompactGroupLifts/SlicesAtOnePrime](SlicesAtOnePrime.lean) → [PotentialAutomorphy/Preliminaries](../PotentialAutomorphy/Preliminaries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

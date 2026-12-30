@@ -16,17 +16,47 @@ One exit from this directory is [ContactInequality](ContactInequality.lean), imp
 
 [CurveGradedFiber/ContactInequality](ContactInequality.lean) → [HarderNarasimhan/GradedFiber](../GradedFiber.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ContactInequality.lean](ContactInequality.lean#L72) at line 72
+## Statement of `cst`
 
-~~~lean
-theorem con_sub_le (y : M.F) (ξ : CurveFiltration Λ M) : CurveFiltration.con s y ξ - CurveFiltration.con s ((Λ.Q j)⁻¹ • c.z) ξ ≤
-~~~
+In this directory, [CurveGradedFiber.Extension](Extension.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiberPreservingGradings.lean](FiberPreservingGradings.lean#L55) at line 55
+- $( S : M . \mathsf{Sub} \thinspace \mathsf{Unit} )$
 
-~~~lean
-theorem keeps_of_keeps {n n' : M.F} (hn : Fil.Opp n n') (hz : Fil.Keeps n n' c.z) (hz' : Fil.Keeps n n' c.z')
-~~~
+The conclusion is
+
+$$
+F \thinspace ( \mathsf{Cv} . \mathsf{cst} \thinspace \Lambda \thinspace S ) = c . \mathsf{grSub} \thinspace \mathsf{Unit} \thinspace S
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem cst
+    (S : M.Sub Unit) :
+    F (Cv.cst Λ S) = c.grSub Unit S
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Subbundles"]
+    m1["Extension"]
+    m2["LatticeCompleteness"]
+    m3["MonotoneExtension"]
+    m4["Laws"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[CurveGradedFiber.Subbundles](Subbundles.lean) · [CurveGradedFiber.Extension](Extension.lean) · [HarderNarasimhan.LatticeCompleteness](../LatticeCompleteness.lean) · [ValuedLattices.MonotoneExtension](../../Preliminaries/ValuedLattices/MonotoneExtension.lean) · [CurveGradedFiber.Laws](Laws.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GradedFiber.lean | 2 | [CurveGradedFiber/ContactInequality](ContactInequality.lean) → [HarderNarasimhan/GradedFiber](../GradedFiber.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

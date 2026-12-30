@@ -16,17 +16,54 @@ One exit from this directory is [InterpolationBound](InterpolationBound.lean), i
 
 [SecondMoment/InterpolationBound](InterpolationBound.lean) → [Interpolation/Statement](../../SenOperatorFreeGroup/Interpolation/Statement.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InterpolationBound.lean](InterpolationBound.lean#L70) at line 70
+## Statement of `evalCpPowerSeries_one`
 
-~~~lean
-theorem secondMoment_norm_le_of_interpolation {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-~~~
+In this directory, [SecondMoment.GaussNormTrace](GaussNormTrace.lean#L63) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TorsionPointStabilizer.lean](TorsionPointStabilizer.lean#L110) at line 110
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem smul_root_eq_of_dvd_cyclotomicChar_sub_one {n : ℕ} {ζ : ℂ_[p]} (hζ : ζ ^ (p ^ n) = 1) (σ : padicInertiaSubgroup p)
-~~~
+- $( z : \mathsf{Fin} \thinspace d \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `evalCpPowerSeries`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p \thinspace z \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem evalCpPowerSeries_one
+    {d : ℕ}
+    (z : Fin d → ℂ_[p]) :
+    evalCpPowerSeries p z 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["SecondMoment.<br/>GaussNormTrace"]
+    m2["Statement"]
+    m3["LeibnizRule"]
+    m4["SenMatrixBound"]
+    m5["Interpolation.<br/>GaussNormTrace"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [SecondMoment.GaussNormTrace](GaussNormTrace.lean) · [SenMatrix.Statement](../SenMatrix/Statement.lean) · [MultiplicativeLeafOperator.LeibnizRule](../../SingleWeightOne/MultiplicativeLeafOperator/LeibnizRule.lean) · [SecondMoment.SenMatrixBound](SenMatrixBound.lean) · [Interpolation.GaussNormTrace](../../SenOperatorFreeGroup/Interpolation/GaussNormTrace.lean)
 
 ## Files here
 
@@ -72,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenOperatorSurfaceGroup | 2 | [SecondMoment/Equivariance](Equivariance.lean) → [GaloisTransport/MomentTransport](../../SenOperatorSurfaceGroup/GaloisTransport/MomentTransport.lean) |
 | AtEveryPrime | 1 | [SecondMoment/WeightRowsDerivative](WeightRowsDerivative.lean) → [SecondMoment/WeightRowsDerivative](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/SecondMoment/WeightRowsDerivative.lean) |
 | DepthThree | 1 | [SecondMoment/FourierInversion](FourierInversion.lean) → [HigherOrderDivision/Main](../../DepthThree/HigherOrderDivision/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [DegreeOnePlaces](DegreeOnePlaces.lean), importe
 
 [CyclicBaseChange/DegreeOnePlaces](DegreeOnePlaces.lean) → [RankinSelbergData/NonvanishingRightOfHalf](../../LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePlaces.lean](DegreeOnePlaces.lean#L309) at line 309
+## Statement of `big`
 
-~~~lean
-theorem bcc (hAI : AIc) (hB0 : BC0) (hF : CyclicLiftsFromCuspidalCase) (hP : PatchI) (hQ : QEx) (hL : WeakLiftNonSplitProperties) (hW : WeakLiftFormalProperties) (hG : Glob) (hE : LocalExponentBounds)
-~~~
+In this directory, [CyclicBaseChange.InductionParameters](InductionParameters.lean#L125) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MackeyIdentity.lean](MackeyIdentity.lean#L463) at line 463
+- $( M : \mathsf{Multiset} \thinspace ( \mathbb{Z} \times \mathbb{C} ) )$
 
-~~~lean
-theorem aic (hAI0 : InductionExistsSplitOrSpherical) (hBC0 : BC0) (hF : CyclicLiftsFromCuspidalCase) (hPa : PatchI) (hQ : QEx) (hL : WeakLiftNonSplitProperties) (hW : WeakLiftFormalProperties) (hG : Glo…
-~~~
+The conclusion is
+
+$$
+\exists L : \mathbb{Z} , \forall a \in M , 0 \lt a . 1 + L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem big
+    (M : Multiset (ℤ × ℂ)) :
+    ∃ L : ℤ, ∀ a ∈ M, 0 < a.1 + L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Archimedean<br/>MixedSignature"]
+    m1["InductionParameters"]
+    m2["Statement"]
+    m3["TateFactorIdentities"]
+    m4["BaseChangeInduction"]
+    m5["CentralCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[CyclicBaseChange.ArchimedeanMixedSignature](ArchimedeanMixedSignature.lean) · [CyclicBaseChange.InductionParameters](InductionParameters.lean) · [CyclicBaseChange.Statement](Statement.lean) · [ArchimedeanZetaIntegrals.TateFactorIdentities](../../RealGroups/ArchimedeanZetaIntegrals/TateFactorIdentities.lean) · [SolubleTransfers.BaseChangeInduction](../../Assembly/SolubleTransfers/BaseChangeInduction.lean) · [RamanujanExtensions.CentralCharacter](../RamanujanExtensions/CentralCharacter.lean)
 
 ## Files here
 
@@ -103,5 +135,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 13 | [CyclicBaseChange/BoundedExponents](BoundedExponents.lean) → [BaseChangeAndInduction/ConverseForInduction](../../Assembly/BaseChangeAndInduction/ConverseForInduction.lean) |
 | TensorProducts | 10 | [CyclicBaseChange/InductionDatum](InductionDatum.lean) → [GlobalIntegral/Assembly](../../../TensorProducts/GlobalIntegral/Assembly.lean) |
 | QuadraticInduction | 8 | [CyclicBaseChange/DegreeOnePlaces](DegreeOnePlaces.lean) → [QuadraticInduction/ConverseTheorem](../QuadraticInduction/ConverseTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

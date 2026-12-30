@@ -16,17 +16,55 @@ One exit from this directory is [Part05](Part05.lean), imported by [Part02/Lemma
 
 [LemmasTwentyTwo/Part05](Part05.lean) → [Lemmas/Part28](../../LemmasTwo/Part26/Part02/Lemmas/Part28.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part05.lean](Part05.lean#L9) at line 9
+## Statement of `v2_g`
 
-~~~lean
-theorem hyperellipticLayerLemma_holds : HyperellipticLayerLemma := by
-~~~
+In this subtree, [Section20.Part10](Section20/Part10.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Section01/Part14.lean](Section01/Part14.lean#L11) at line 11
+- $( N : \mathsf{Subfield} \thinspace ( \mathsf{Qb} \thinspace p ) )$
 
-~~~lean
-theorem hyperellipticOrbitLemma_of (fr : TowerFrameLemma) (sp : S.ConstantFormsAreLeadingTerms) (xa : F.LeadingTermsFormGroup₂) (fl : HyperellipticLayerLemma) (mb : TwoTowerLeadingTermExists) (br : TwoT…
-~~~
+- $( h : \forall i , ( f . \mathsf{coeff} \thinspace i ) . 1 \in N )$
+
+- $( x : F )$
+
+The conclusion is
+
+$$
+\exists g : N [ X ] , \mathsf{aeval} \thinspace x \thinspace f = \mathsf{aeval} \thinspace x \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem v2_g
+    (N : Subfield (Qb p))
+    (h : ∀ i, (f.coeff i).1 ∈ N)
+    (x : F) :
+    ∃ g : N[X], aeval x f = aeval x g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Section20.Part02"]
+    m1["Part10"]
+    m2["Part08"]
+    m3["Part09"]
+    m4["Lemmas.Part02"]
+    m5["Part03"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Section20.Part02](Section20/Part02.lean) · [Section20.Part10](Section20/Part10.lean) · [Part07.Part08](../Part07/Part08.lean) · [Section20.Part09](Section20/Part09.lean) · [Lemmas.Part02](../../LemmasTwo/Part26/Lemmas/Part02.lean) · [Part04.Part03](../Part24/Part04/Part03.lean)
 
 ## Subdirectories
 
@@ -73,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Part24 | 30 | [LemmasTwentyTwo/Part02](Part02.lean) → [Lemmas/Part01](../Part24/Lemmas/Part01.lean) |
 | Part06 | 14 | [Section01/Part07](Section01/Part07.lean) → [Part06/Part03](../Part06/Part03.lean) |
 | LemmasTwo | 9 | [LemmasTwentyTwo/Part05](Part05.lean) → [Lemmas/Part28](../../LemmasTwo/Part26/Part02/Lemmas/Part28.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

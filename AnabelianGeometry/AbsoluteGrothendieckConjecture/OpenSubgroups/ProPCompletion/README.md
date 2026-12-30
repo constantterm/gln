@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [ProPCompletion/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L77) at line 77
+## Statement of `co_diag_mem`
 
-~~~lean
-theorem co_exS : SurfaceProPGroupExists p := fun g hg =>
-~~~
+In this directory, [ProPCompletion.Construction](Construction.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Construction.lean](Construction.lean#L181) at line 181
+- $( g : \mathsf{Ga} )$
 
-~~~lean
-theorem co_topUnique {P : Type} [Group P] (t1 t2 : (⊤ : Subgroup (co_F p Ga)) →* P)
-~~~
+Here $\mathbf{N1}$ denotes `co_diag`, $\mathbf{N2}$ denotes `co_F`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace \mathsf{Ga} \thinspace g \in \mathbf{N2} \thinspace p \thinspace \mathsf{Ga}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem co_diag_mem
+    (g : Ga) :
+    co_diag p Ga g ∈ co_F p Ga
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["Construction"]
+    m2["ProPCompletion.Main"]
+    m3["OpenSubgroups.Main"]
+    m4["IntermediateStatements"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[OpenSubgroups.Statement](../Statement.lean) · [ProPCompletion.Construction](Construction.lean) · [ProPCompletion.Main](Main.lean) · [OpenSubgroups.Main](../Main.lean) · [OpenSubgroups.IntermediateStatements](../IntermediateStatements.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InertiaProjectivity | 1 | [ProPCompletion/Main](Main.lean) → [SurfaceGroupLift/FreeProPEndomorphisms](../../InertiaProjectivity/SurfaceGroupLift/FreeProPEndomorphisms.lean) |
 | InvariantCentralSubgroup | 1 | [ProPCompletion/Main](Main.lean) → [InvariantCentralSubgroup/Reductions](../../InvariantCentralSubgroup/Reductions.lean) |
 | Main.lean | 1 | [ProPCompletion/Main](Main.lean) → [OpenSubgroups/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

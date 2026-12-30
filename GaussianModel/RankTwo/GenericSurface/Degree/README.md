@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [RankTwo/GenericS
 
 [Degree/Main](Main.lean) → [GenericSurface/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L61) at line 61
+## Statement of `ht_jets`
 
-~~~lean
-theorem exists_hasDegree (h : S.Formula X) : ∃ d, R.HasDegree X d := by
-~~~
+In this directory, [Degree.FinitelyManyDirections](FinitelyManyDirections.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MeanDegree.lean](MeanDegree.lean#L75) at line 75
+- $( p : 0 \le n )$
 
-~~~lean
-theorem mean_le {φ : Lattices.Lat → ℝ} (c : Continuous φ) (int : Integrable φ) (l : 0 < Λ) (o : 0 < ε) : ∃ Λ' > 0, ∀ (f : Family Y ι) (β : Lattices.Lat → G), (∀ x, β x = x) →
-~~~
+- $( a : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists C , \forall \zeta : \mathbb{N} , 0 \lt \zeta \to ( \zeta : \mathbb{Z} ) \notin Z \to \mathsf{letI} \thinspace I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ht_jets
+    (p : 0 ≤ n)
+    (a : ℕ) :
+    ∃ C, ∀ ζ : ℕ, 0 < ζ → (ζ : ℤ) ∉ Z → letI I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RankModuloDivisor"]
+    m1["FinitelyManyDirections"]
+    m2["TiltedHeight"]
+    m3["BezoutBound"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Degree.RankModuloDivisor](RankModuloDivisor.lean) · [Degree.FinitelyManyDirections](FinitelyManyDirections.lean) · [Degree.TiltedHeight](../../../MaassForms/Variety/Degree/TiltedHeight.lean) · [Degree.BezoutBound](BezoutBound.lean)
 
 ## Files here
 
@@ -69,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SecondReduction | 2 | [Degree/LiouvilleInequality](LiouvilleInequality.lean) → [GenericDegree/IntegralJets](../../SecondReduction/Orbits/LargePrime/GenericDegree/IntegralJets.lean) |
 | Main.lean | 1 | [Degree/Main](Main.lean) → [GenericSurface/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

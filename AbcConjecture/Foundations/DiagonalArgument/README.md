@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [AbcConjecture/Fo
 
 [DiagonalArgument/Main](Main.lean) → [Foundations/DiagonalArgument](../DiagonalArgument.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L19) at line 19
+## Statement of `ind_mul`
 
-~~~lean
-theorem diagonal (h₁ : RatedCrossingExpansion) (h₂ : RatedCayleyRouting) : False := by
-~~~
+In this directory, [DiagonalArgument.Indicators](Indicators.lean#L18) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RatedStatements.lean](RatedStatements.lean#L11) at line 11
+- $( p \thinspace q : \mathsf{Prop} )$
 
-~~~lean
-abbrev F2 := ZMod 2
-~~~
+The conclusion is
+
+$$
+( \mathsf{ind} \thinspace p \cdot \mathsf{ind} \thinspace q : K ) = \mathsf{ind} \thinspace ( p \land q )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma ind_mul
+    (p q : Prop) :
+    (ind p * ind q : K) = ind (p ∧ q)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Weights"]
+    m1["Indicators"]
+    m2["CoverTowers"]
+    m3["RingSystems"]
+    m4["WeightAlgebraDigits"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[DiagonalArgument.Weights](Weights.lean) · [DiagonalArgument.Indicators](Indicators.lean) · [SortingNetworks.CoverTowers](../../Preliminaries/Tensor/SortingNetworks/CoverTowers.lean) · [ParityComputable.RingSystems](../../Preliminaries/Tensor/ParityComputable/RingSystems.lean) · [DiagonalArgument.WeightAlgebraDigits](WeightAlgebraDigits.lean) · [Nets.Defs](Nets/Defs.lean)
 
 ## Subdirectories
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Spectral | 6 | [DiagonalArgument/RatedStatements](RatedStatements.lean) → [Spectral/RingIdentity](../Spectral/RingIdentity.lean) |
 | DiagonalArgument.lean | 1 | [DiagonalArgument/Main](Main.lean) → [Foundations/DiagonalArgument](../DiagonalArgument.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [LemmasFour/Part02](LemmasFour/Part02.lean), imp
 
 [LemmasFour/Part02](LemmasFour/Part02.lean) → [Prym/OrbitTameCharts](../../../../ReciprocityLaw/Prym/OrbitTameCharts.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LemmasFour/Part02.lean](LemmasFour/Part02.lean#L60) at line 60
+## Statement of `levelReduction_div`
 
-~~~lean
-theorem layersOverTameLayer_of_layerLevelsStatement (km : Z.TowerLayersStatement) (ly : LayerLevelsStatement) (_ : CurvesPositiveChar.U0) (ug : CurvesPositiveChar.UnramifiedCoveringsAreGood) : LayersOve…
-~~~
+In this subtree, [FirstLemmas.Part20](FirstLemmas/Part20.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FirstLemmas/Part02.lean](FirstLemmas/Part02.lean#L61) at line 61
+- $( \mathsf{b1} : X . v \thinspace b = 1 )$
 
-~~~lean
-theorem EF_of_KM_TL_RC_RK_VB (km : Z.TowerLayersStatement) (tl : LayersOverTameLayer) (_ : LayerLevelsStatement) (rC : CurvesPositiveChar.ReductionBasicStatement) (_ : CurvesPositiveChar.ReductionExists…
-~~~
+The conclusion is
+
+$$
+X . v \thinspace ( a / b ) \le 1 \land r \thinspace ( a / b ) = r \thinspace a / r \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelReduction_div
+    (b1 : X.v b = 1) :
+    X.v (a / b) ≤ 1 ∧ r (a / b) = r a / r b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SecondLemmas.Part03"]
+    m1["Part20"]
+    m2["Lemmas.Part03"]
+    m3["Part05"]
+    m4["Main.Part03"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SecondLemmas.Part03](SecondLemmas/Part03.lean) · [FirstLemmas.Part20](FirstLemmas/Part20.lean) · [Lemmas.Part03](../Lemmas/Part03.lean) · [AuxiliaryLemmas.Part05](../Part13/AuxiliaryLemmas/Part05.lean) · [Main.Part03](../Main/Part03.lean)
 
 ## Subdirectories
 
@@ -61,5 +91,3 @@ theorem EF_of_KM_TL_RC_RK_VB (km : Z.TowerLayersStatement) (tl : LayersOverTameL
 | Part01 | 2 | [FirstLemmas/Part02](FirstLemmas/Part02.lean) → [Lemmas/Part02](../Part01/Lemmas/Part02.lean) |
 | Part07 | 2 | [SecondLemmas/Part16](SecondLemmas/Part16.lean) → [Lemmas/Part04](../Part07/Lemmas/Part04.lean) |
 | Part26 | 2 | [FirstLemmas/Part12](FirstLemmas/Part12.lean) → [Part26/PreliminariesPart02](../Part26/PreliminariesPart02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Defs](Defs.lean), imported by [PadicHodgeTheory
 
 [SheavesToFunctors/Defs](Defs.lean) → [CrystallineComparison/EtaleCohomology](../../PadicHodgeTheory/CrystallineComparison/EtaleCohomology.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L98) at line 98
+## Statement of `vx_single_one_eq_one`
 
-~~~lean
-theorem pHom_comp {c c' c'' : TestObjectOverScheme ι f} (a : c ⟶ c') (b : c' ⟶ c'') :
-~~~
+In this directory, [SheavesToFunctors.FreeSheaves](FreeSheaves.lean#L1113) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LocallyConstantFunctions.lean](LocallyConstantFunctions.lean#L1037) at line 1037
+- $( j : \mathsf{Fin} \thinspace ( d + 1 ) )$
 
-~~~lean
-theorem alpha_isCompatibleComparison : IsCompatibleComparison (alpha (p := p)) where
-~~~
+The conclusion is
+
+$$
+\mathsf{vx} \thinspace P \thinspace j \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace j \thinspace 1 ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vx_single_one_eq_one
+    (j : Fin (d + 1)) :
+    vx P j (Pi.single j 1) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["FreeSheaves"]
+    m2["FiniteLimits"]
+    m3["ProjectiveResolutions"]
+    m4["TopClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SheavesToFunctors.Statement](Statement.lean) · [SheavesToFunctors.FreeSheaves](FreeSheaves.lean) · [SheavesToFunctors.FiniteLimits](FiniteLimits.lean) · [FunctorCohomology.ProjectiveResolutions](../../HomologicalAlgebra/FunctorCohomology/ProjectiveResolutions.lean) · [CrystallineComparison.TopClass](../../PadicHodgeTheory/CrystallineComparison/TopClass.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Reciprocity | 12 | [SheavesToFunctors/LocallyConstantFunctions](LocallyConstantFunctions.lean) → [PeriodSheaf/ComparisonMap](../../../../Reciprocity/AllWeights/PadicHodgeTheory/PeriodSheaf/ComparisonMap.lean) |
 | PadicHodgeTheory | 3 | [SheavesToFunctors/Defs](Defs.lean) → [CrystallineComparison/EtaleCohomology](../../PadicHodgeTheory/CrystallineComparison/EtaleCohomology.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

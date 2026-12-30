@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Tower
 
 [HassePrinciple/Main](Main.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L4) at line 4
+## Statement of `galois_sqrtNegOne_eq_or_eq_neg`
 
-~~~lean
-theorem ArtinGalois.BNodes9.hasse2_holds : ArtinGalois.BNodes9.Hasse2 := by
-~~~
+In this directory, [HassePrinciple.Cochains](Cochains.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Hilbert90.lean](Hilbert90.lean#L68) at line 68
+- $( g : \mathsf{AbsGaloisRat} )$
 
-~~~lean
-theorem main (F : Fld) [FiniteDimensional ℚ F] (z : AbsGaloisRat → AbsGaloisRat → A1) (hz : IsContinuousTwoCocycle (d := 1) (fun _ => 1) F z)
-~~~
+The conclusion is
+
+$$
+g \thinspace \mathsf{ii} = \mathsf{ii} \lor g \thinspace \mathsf{ii} = - \mathsf{ii}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_sqrtNegOne_eq_or_eq_neg
+    (g : AbsGaloisRat) :
+    g ii = ii ∨ g ii = -ii
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BrauerHassePrinciple"]
+    m1["Cochains"]
+    m2["OddPrime"]
+    m3["HasseNormTheorem"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GlobalData.BrauerHassePrinciple](../../Statements/GlobalData/BrauerHassePrinciple.lean) · [HassePrinciple.Cochains](Cochains.lean) · [HassePrincipleH2.OddPrime](../HassePrincipleH2/OddPrime.lean) · [HassePrinciple.HasseNormTheorem](HasseNormTheorem.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFieldsProofs | 1 | [HassePrinciple/Main](Main.lean) → [TowerCompletions/AbsoluteGaloisGroup](../../../AllFieldsProofs/EveryField/TowerCompletions/AbsoluteGaloisGroup.lean) |
 | AutomorphicForms | 1 | [HassePrinciple/Main](Main.lean) → [Towers/FieldLemmas](../../AutomorphicForms/Towers/FieldLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

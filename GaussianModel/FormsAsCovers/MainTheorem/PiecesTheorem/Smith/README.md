@@ -16,17 +16,47 @@ One exit from this directory is [LayerWeights](LayerWeights.lean), imported by [
 
 [Smith/LayerWeights](LayerWeights.lean) → [UnitsOnBand/BoxQuotient](../Base/UnitsOnBand/BoxQuotient.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [LayerWeights.lean](LayerWeights.lean#L86) at line 86
+## Statement of `exists_drop`
 
-~~~lean
-theorem exists_weights {ℓ : ℕ → Measure Z} (anti : ∀ i, ℓ (i + 1) ≤ ℓ i) {c : ℝ≥0} (le : ∀ i, ℓ i ≤ c • B.μ) (n) (p : 0 < ε) :
-~~~
+In this directory, [Smith.TorsionLengths](TorsionLengths.lean#L159) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BalancedBoxes.lean](BalancedBoxes.lean#L99) at line 99
+- $( t \thinspace s \thinspace \delta )$
 
-~~~lean
-theorem Below.exists_balanced {r₀} (h : B.Below r₀ m (‖M.ρ ·‖)) (diffuse : B.IsAtomless U) (large : 2 * r₀ ≤ r) (p : 0 < ε) :
-~~~
+Here $\mathbf{N1}$ denotes `IsFiniteMeasure`.
+
+The conclusion is
+
+$$
+\exists \nu : \mathsf{Measure} \thinspace Z , \mathbf{N1} \thinspace \nu \land \nu + M . \mathsf{layer} \thinspace ( t + s ) \thinspace \delta = M . \mathsf{layer} \thinspace t \thinspace \delta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_drop
+    (t s δ) :
+    ∃ ν : Measure Z, IsFiniteMeasure ν ∧ ν + M.layer (t + s) δ = M.layer t δ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GradedLayers"]
+    m1["TorsionLengths"]
+    m2["CellOfPiece"]
+    m3["Ranks"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Lengths.GradedLayers](../Lengths/GradedLayers.lean) · [Smith.TorsionLengths](TorsionLengths.lean) · [Lengths.CellOfPiece](../Lengths/CellOfPiece.lean) · [Smith.Ranks](Ranks.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Base | 1 | [Smith/LayerWeights](LayerWeights.lean) → [UnitsOnBand/BoxQuotient](../Base/UnitsOnBand/BoxQuotient.lean) |
 | Comparison | 1 | [Smith/BalancedBoxes](BalancedBoxes.lean) → [AllCovers/InvariantBoxes](../Comparison/AllCovers/InvariantBoxes.lean) |
 | Exhaustion.lean | 1 | [Smith/BalancedBoxes](BalancedBoxes.lean) → [PiecesTheorem/Exhaustion](../Exhaustion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

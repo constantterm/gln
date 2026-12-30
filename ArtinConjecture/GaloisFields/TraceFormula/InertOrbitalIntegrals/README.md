@@ -16,17 +16,52 @@ One exit from this directory is [FoldingSteps](FoldingSteps.lean), imported by [
 
 [InertOrbitalIntegrals/FoldingSteps](FoldingSteps.lean) → [NonsplitZetaIntegrand/LocalConstancy](../../LFunctions/NonsplitZetaIntegrand/LocalConstancy.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FoldingSteps.lean](FoldingSteps.lean#L12) at line 12
+## Statement of `mem_stab`
 
-~~~lean
-def IntNAbs {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {m : ℕ} (f : x.G m → ℂ) : Prop :=
-~~~
+In a related module on the import path, [NonsplitFolding.DoubleCosets](../../LFunctions/NonsplitFolding/DoubleCosets.lean#L123) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JointIntegrability.lean](JointIntegrability.lean#L12) at line 12
+- $\lbrace g : G \rbrace$
 
-~~~lean
-def InertOrbitalJointIntegrable : Prop := ∀ (G : Glob F k) (m r' : ℕ), 2 * (r' + 1) < m + 1 → ∀ (Q : QL G) (ω : Q.x.Kˣ →* ℂˣ)
-~~~
+- $\lbrace h : H \rbrace$
+
+The conclusion is
+
+$$
+h \in \mathsf{stab} \thinspace i \thinspace K \thinspace g \leftrightarrow g^{-1} \cdot i \thinspace h \cdot g \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_stab
+    {g : G}
+    {h : H} :
+    h ∈ stab i K g ↔ g⁻¹ * i h * g ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FoldingSteps"]
+    m1["DoubleCosets"]
+    m2["FoldingCompactSupport"]
+    m3["InertMean"]
+    m4["Section"]
+    m5["LocalConstancy"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[InertOrbitalIntegrals.FoldingSteps](FoldingSteps.lean) · [NonsplitFolding.DoubleCosets](../../LFunctions/NonsplitFolding/DoubleCosets.lean) · [InertOrbitalIntegrals.FoldingCompactSupport](FoldingCompactSupport.lean) · [LocalIdentity.InertMean](../../PadicGroups/LocalIdentity/InertMean.lean) · [InertOrbitalIntegrals.Section](Section.lean) · [NonsplitZetaIntegrand.LocalConstancy](../../LFunctions/NonsplitZetaIntegrand/LocalConstancy.lean)
 
 ## Files here
 
@@ -69,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NonsplitOrbitIdentity | 5 | [InertOrbitalIntegrals/ChangeOfCoordinates](ChangeOfCoordinates.lean) → [NonsplitOrbitIdentity/FromChangeOfVariables](../NonsplitOrbitIdentity/FromChangeOfVariables.lean) |
 | NonsplitLeftTranslation | 4 | [InertOrbitalIntegrals/ChangeOfCoordinates](ChangeOfCoordinates.lean) → [NonsplitLeftTranslation/Main](../NonsplitLeftTranslation/Main.lean) |
 | NonsplitPointwiseStep | 4 | [InertOrbitalIntegrals/ChangeOfCoordinates](ChangeOfCoordinates.lean) → [NonsplitPointwiseStep/Main](../NonsplitPointwiseStep/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

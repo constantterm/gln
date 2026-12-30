@@ -16,17 +16,47 @@ One exit from this directory is [One](One.lean), imported by [Hull/Boxes/Main](.
 
 [Parts/One](One.lean) → [Boxes/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [One.lean](One.lean#L46) at line 46
+## Statement of `house_conj_le`
 
-~~~lean
-theorem partOne [Nonempty σ] (hι : ¬ComplexEmbedding.IsReal ι) (H : ∀ 𝒰 : Ultrafilter ℕ, (𝒰 : Filter ℕ) ≤ atTop → WordsOne F m σ 𝒰 ι) :
-~~~
+In this directory, [Parts.Conj](Conj.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Three.lean](Three.lean#L60) at line 60
+- $( x : F )$
 
-~~~lean
-theorem partThree [Fintype m] [Nonempty σ] (hι : ¬ComplexEmbedding.IsReal ι)
-~~~
+The conclusion is
+
+$$
+\mathsf{house} \thinspace ( \tau \thinspace x ) \le \mathsf{house} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem house_conj_le
+    (x : F) :
+    house (τ x) ≤ house x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Conj"]
+    m2["Length"]
+    m3["Runs"]
+    m4["One"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Boxes.Defs](../Defs.lean) · [Parts.Conj](Conj.lean) · [Parts.Length](Length.lean) · [Parts.Runs](Runs.lean) · [Parts.One](One.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 2 | [Parts/One](One.lean) → [Boxes/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

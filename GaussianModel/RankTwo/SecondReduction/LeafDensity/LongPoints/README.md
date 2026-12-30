@@ -16,17 +16,49 @@ One exit from this directory is [Chart](Chart.lean), imported by [SecondReductio
 
 [LongPoints/Chart](Chart.lean) → [TwoPrimes/Leaves](../../TwoPrimes/Leaves.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Chart.lean](Chart.lean#L11) at line 11
+## Statement of `exists_below`
 
-~~~lean
-theorem eventually_integral_boxLaw_le (u : F.HasUnit Q c) (d : Disjoint P.low.sites Y.sites) (pt : ∀ k i, x.pt k i = k * intEmb (F.p i.1).gen / P.c i.1) (m : Member) (n : ℕ) (e : 0 < η) :
-~~~
+In this directory, [LongPoints.GenericRankBound](GenericRankBound.lean#L97) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericRankBound.lean](GenericRankBound.lean#L125) at line 125
+- $( e : 0 \lt \delta )$
 
-~~~lean
-theorem exists_cross (o : 0 < δ) : ∃ e, Small δ e ∧ ∀ g, coord g 1 1 ≠ 0 → ∀ C, S.const C → (F.slope fun x =>
-~~~
+The conclusion is
+
+$$
+\exists \xi \gt 0 , \forall z , \mathsf{Mild} \thinspace F \thinspace Y . \mathsf{toRules} \thinspace m \thinspace \xi \thinspace z \to \mathsf{Below} \thinspace Y \thinspace m \thinspace f \thinspace p \thinspace \delta \thinspace z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_below
+    (e : 0 < δ) :
+    ∃ ξ > 0, ∀ z, Mild F Y.toRules m ξ z → Below Y m f p δ z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateConstancy"]
+    m1["GenericRankBound"]
+    m2["Excess"]
+    m3["SmallExcess"]
+    m4["LatticeChart"]
+    m5["FramesAtLargePrime"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LongPoints.ApproximateConstancy](ApproximateConstancy.lean) · [LongPoints.GenericRankBound](GenericRankBound.lean) · [LongPoints.Excess](Excess.lean) · [LongPoints.SmallExcess](SmallExcess.lean) · [LeafDensity.LatticeChart](../LatticeChart.lean) · [Frames.FramesAtLargePrime](../../Frames/FramesAtLargePrime.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Frames | 1 | [LongPoints/GenericRankBound](GenericRankBound.lean) → [Frames/FramesAtLargePrime](../../Frames/FramesAtLargePrime.lean) |
 | LatticeChart.lean | 1 | [LongPoints/GenericRankBound](GenericRankBound.lean) → [LeafDensity/LatticeChart](../LatticeChart.lean) |
 | Orbits | 1 | [LongPoints/ApproximateConstancy](ApproximateConstancy.lean) → [AngleSeparation/DistinctJets](../../Orbits/LargePrime/AngleSeparation/DistinctJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

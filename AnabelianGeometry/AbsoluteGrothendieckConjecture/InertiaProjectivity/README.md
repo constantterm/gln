@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [HomologyCharacte
 
 [InertiaProjectivity/Main](Main.lean) → [FreeCoverLift/Main](../HomologyCharacter/FreeCoverLift/Main.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L21) at line 21
+## Statement of `fin_two_eq_zero_or_one`
 
-~~~lean
-theorem markedExtensionGenusZero_of_marked_actions (hG0 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroStatement p) (hDZ : AbsoluteGrothendieck.MagnusFoxCusps.ConditionDOfWCuspidal p) : Marke…
-~~~
+In this subtree, [SurfaceGroupLift.SurfaceGroupPresentation](SurfaceGroupLift/SurfaceGroupPresentation.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SectionStatements.lean](SectionStatements.lean#L9) at line 9
+- $( j : \mathsf{Fin} \thinspace 2 )$
 
-~~~lean
-def FromExt {H0 : Subgroup (padicInertiaSubgroup p)} {E : Type} [Group E] [TopologicalSpace E] (π : E →* H0)
-~~~
+The conclusion is
+
+$$
+j = 0 \lor j = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fin_two_eq_zero_or_one
+    (j : Fin 2) :
+    j = 0 ∨ j = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FreeProPEndomorphisms"]
+    m1["SurfaceGroupPresentation"]
+    m2["Main"]
+    m3["Generators"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[SurfaceGroupLift.FreeProPEndomorphisms](SurfaceGroupLift/FreeProPEndomorphisms.lean) · [SurfaceGroupLift.SurfaceGroupPresentation](SurfaceGroupLift/SurfaceGroupPresentation.lean) · [SurfaceGroupLift.Main](SurfaceGroupLift/Main.lean) · [FreeCover.Generators](../SurfaceQuotient/FreeCover/Generators.lean)
 
 ## Subdirectories
 
@@ -75,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ProPGrothendieckConjecture | 6 | [InertiaProjectivity/Main](Main.lean) → [UniformAction/BasePoint](../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/UniformAction/BasePoint.lean) |
 | CuspSections | 5 | [InertiaProjectivity/Main](Main.lean) → [Sections/CocycleTwist](../CuspSections/Sections/CocycleTwist.lean) |
 | WeightMultiplicities | 5 | [InertiaProjectivity/SectionStatements](SectionStatements.lean) → [WeightMultiplicities/Statement](../WeightMultiplicities/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

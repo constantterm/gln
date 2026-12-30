@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [Reflection/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L42) at line 42
+## Statement of `exists_function_separating_places`
 
-~~~lean
-theorem nonspecialDivisorReflection_holds (X : Cv C) : NonspecialDivisorReflection X := by
-~~~
+In this directory, [Reflection.PrescribedZeros](PrescribedZeros.lean#L65) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClassVanishing.lean](ClassVanishing.lean#L15) at line 15
+- $\lbrace Z \thinspace Z^{\prime} : \mathsf{Place} \thinspace k \thinspace X . F \rbrace$
 
-~~~lean
-theorem sum_class_eq_zero_iff_forall_value_eq_zero [DecidableEq A] {Z P : A ⊕ B → Place k X.F} {ψ : X.F} {H : Dv k X.F} {e : A → X.F} (h0 : ψ ≠ 0)
-~~~
+- $( h : Z \ne Z^{\prime} )$
+
+The conclusion is
+
+$$
+\exists f : X . F , f \in Z . 1 \land f \in Z^{\prime} . 1 \land \mathsf{vl} \thinspace Z \thinspace f \ne \mathsf{vl} \thinspace Z^{\prime} \thinspace f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_function_separating_places
+    {Z Z' : Place k X.F}
+    (h : Z ≠ Z') :
+    ∃ f : X.F, f ∈ Z.1 ∧ f ∈ Z'.1 ∧ vl Z f ≠ vl Z' f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ValuesAndClasses"]
+    m1["PrescribedZeros"]
+    m2["AdaptedLinearSystem"]
+    m3["ClassVanishing"]
+    m4["Action"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[MattuckTheorem.ValuesAndClasses](../ValuesAndClasses.lean) · [Reflection.PrescribedZeros](PrescribedZeros.lean) · [Reflection.AdaptedLinearSystem](AdaptedLinearSystem.lean) · [Reflection.ClassVanishing](ClassVanishing.lean) · [Index.Action](../../../PadicSection/Index/Action.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | FromDivisibility.lean | 1 | [Reflection/Main](Main.lean) → [MattuckTheorem/FromDivisibility](../FromDivisibility.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

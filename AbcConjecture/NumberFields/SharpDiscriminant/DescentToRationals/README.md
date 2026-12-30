@@ -16,17 +16,50 @@ One exit from this directory is [PrimeIdentity](PrimeIdentity.lean), imported by
 
 [DescentToRationals/PrimeIdentity](PrimeIdentity.lean) → [EffectiveDescent/PrimeIdentity](../EffectiveDescent/PrimeIdentity.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrimeIdentity.lean](PrimeIdentity.lean#L32) at line 32
+## Statement of `proj_ofFun`
 
-~~~lean
-theorem primeClsOf : PrimeClsOf := by
-~~~
+In this directory, [DescentToRationals.SplitPointIdentity](SplitPointIdentity.lean#L274) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SplitPointIdentity.lean](SplitPointIdentity.lean#L334) at line 334
+- $( w : A \to \mathsf{WittVector} \thinspace p \thinspace \Omega )$
 
-~~~lean
-theorem splitPointIdentityOf_alt : SplitPointIdentityOf := by
-~~~
+- $( a : A )$
+
+The conclusion is
+
+$$
+\mathsf{proj} \thinspace a \thinspace ( \mathsf{ofFun} \thinspace w ) = w \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem proj_ofFun
+    (w : A → WittVector p Ω)
+    (a : A) :
+    proj a (ofFun w) = w a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DescentToRationals.<br/>Statements"]
+    m1["SplitPointIdentity"]
+    m2["PrimeIdentity"]
+    m3["EffectiveDescent.<br/>Statements"]
+    m4["RootJets"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[DescentToRationals.Statements](Statements.lean) · [DescentToRationals.SplitPointIdentity](SplitPointIdentity.lean) · [EffectiveDescent.PrimeIdentity](../EffectiveDescent/PrimeIdentity.lean) · [EffectiveDescent.Statements](../EffectiveDescent/Statements.lean) · [ProductFormula.RootJets](../../Vojta/TripleExponential/ProductFormula/RootJets.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EffectiveDescent | 3 | [DescentToRationals/PrimeIdentity](PrimeIdentity.lean) → [EffectiveDescent/PrimeIdentity](../EffectiveDescent/PrimeIdentity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

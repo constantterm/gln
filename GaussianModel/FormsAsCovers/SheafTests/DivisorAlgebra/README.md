@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [CuspFormClass/Li
 
 [DivisorAlgebra/Main](Main.lean) → [Line/FinitePlaces](../../FormsAtInfinity/CuspFormClass/Line/FinitePlaces.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L127) at line 127
+## Statement of `Has.eq_zero`
 
-~~~lean
-theorem exists_algebra_convex_divisors_act {A : Set P} {Y : Space A} (lift : ∀ v ∈ Y.Convex, ∃ u : P → ℝ, IsConvex u ∧ v = u ∘ (↑)) {Q : Sheaves A → Prop} (h : ∀ᶠ T in Y.rich, Q T)
-~~~
+In this directory, [DivisorAlgebra.CompletionAction](CompletionAction.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PolytopeLimits.lean](PolytopeLimits.lean#L129) at line 129
+- $( p : W . \mathsf{Has} \thinspace D \thinspace x \thinspace v )$
 
-~~~lean
-theorem exists_near (h : IsConvex u) : ∃ s ⊆ (units P : Set (P → ℝ)), s.Countable ∧ ∀ S : ℕ → Stage K P, (∀ v ∈ s, ∀ᶠ n in late, (S n).Has v) → ∃ Q, Near S u Q := by
-~~~
+The conclusion is
+
+$$
+x = 0 \leftrightarrow v \in W . N \thinspace ( a - D . g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Has.eq_zero
+    (p : W.Has D x v) :
+    x = 0 ↔ v ∈ W.N (a - D.g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FibreCompletion"]
+    m1["CompletionAction"]
+    m2["GradedModule"]
+    m3["FormalSheaf"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[DivisorAlgebra.FibreCompletion](FibreCompletion.lean) · [DivisorAlgebra.CompletionAction](CompletionAction.lean) · [DivisorAlgebra.GradedModule](GradedModule.lean) · [DivisorAlgebra.FormalSheaf](FormalSheaf.lean)
 
 ## Files here
 
@@ -78,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | NearClass | 4 | [DivisorAlgebra/Main](Main.lean) → [ProductWithLine/CentralChargeLift](../../NearClass/ProductWithLine/CentralChargeLift.lean) |
 | Period | 4 | [DivisorAlgebra/Main](Main.lean) → [Local/FibreComplexes](../../Period/Local/FibreComplexes.lean) |
 | PresentedModules | 4 | [DivisorAlgebra/ReesAlgebra](ReesAlgebra.lean) → [Heart/Basic](../../PresentedModules/Heart/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

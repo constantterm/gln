@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/CurveMo
 
 [ResidueDescent/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `valuation_eq_one_iff_mem_and_inv_mem₅`
 
-~~~lean
-theorem tcr_of_m0_of_m7 (hM0 : M0) (hM7 : M7) : TCr := tcr_of_residueApproximation hM0 hM7 (residueApproximation_of_m0 hM0)
-~~~
+In this directory, [ResidueDescent.GaussValuationComap](GaussValuationComap.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PointDescent.lean](PointDescent.lean#L54) at line 54
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_lt_of_lt_map (hM7 : M7) {F F'' : Type} [Field F] [Field F''] [Algebra Ω F] [Algebra Ω F'']
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( A : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+A . \mathsf{valuation} \thinspace x = 1 \leftrightarrow x \ne 0 \land x \in A \land x^{-1} \in A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valuation_eq_one_iff_mem_and_inv_mem₅
+    {K : Type}
+    [Field K]
+    (A : ValuationSubring K)
+    (x : K) :
+    A.valuation x = 1 ↔ x ≠ 0 ∧ x ∈ A ∧ x⁻¹ ∈ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["GaussValuationComap"]
+    m2["PointPushforward"]
+    m3["PointDescent"]
+    m4["PlaceComap"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[TraceAlongCover.Statement](../../EllipticCurves/TraceAlongCover/Statement.lean) · [ResidueDescent.GaussValuationComap](GaussValuationComap.lean) · [ResidueDescent.PointPushforward](PointPushforward.lean) · [ResidueDescent.PointDescent](PointDescent.lean) · [TraceAlongCover.PlaceComap](../../EllipticCurves/TraceAlongCover/PlaceComap.lean)
 
 ## Files here
 
@@ -63,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ChartChange | 4 | [ResidueDescent/PointDescent](PointDescent.lean) → [ChartChange/Part02](../ChartChange/Part02.lean) |
 | Assembly | 1 | [ResidueDescent/Main](Main.lean) → [CurveModels/Part03](../../Assembly/CurveModels/Part03.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

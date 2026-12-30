@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [OneParameterConjugacy/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L131) at line 131
+## Statement of `top_mul_le_and_mul_top_le`
 
-~~~lean
-theorem tangentIntegration : TangentIntegration₂ := tangentIntegration_holds
-~~~
+In this directory, [OneParameterConjugacy.Filtration](Filtration.lean#L21) gives the following theorem. Section variables and instances remain in scope.
 
-From [Deviation.lean](Deviation.lean#L111) at line 111
+The conclusion is
 
-~~~lean
-theorem isBoundedSequence.mul {B : Type} [Ring B] [Algebra ℤ_[p] B] {f g : ℕ → B} (h : isBoundedSequence p f) (k : isBoundedSequence p g) : isBoundedSequence p fun n => f n * g n := h.elim fun A a => k.…
-~~~
+$$
+\top \cdot N \le N \land N \cdot \top \le N
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem top_mul_le_and_mul_top_le :
+    ⊤ * N ≤ N ∧ N * ⊤ ≤ N
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Deviation"]
+    m1["Filtration"]
+    m2["OneParameter<br/>Conjugacy.Main"]
+    m3["VirtuallySoluble<br/>Action.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OneParameterConjugacy.Deviation](Deviation.lean) · [OneParameterConjugacy.Filtration](Filtration.lean) · [OneParameterConjugacy.Main](Main.lean) · [VirtuallySolubleAction.Main](../../Main.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | InfiniteGeometricImage | 5 | [OneParameterConjugacy/Main](Main.lean) → [InfiniteGeometricImage/Main](../../../InfiniteGeometricImage/Main.lean) |
 | Main.lean | 1 | [OneParameterConjugacy/Main](Main.lean) → [VirtuallySolubleAction/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

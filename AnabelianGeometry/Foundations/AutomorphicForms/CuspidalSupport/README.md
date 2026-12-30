@@ -16,17 +16,48 @@ One exit from this directory is [EigenvalueSplitting](EigenvalueSplitting.lean),
 
 [CuspidalSupport/EigenvalueSplitting](EigenvalueSplitting.lean) → [Eigenforms/Diagonalization](../../HeckeAlgebras/Eigenforms/Diagonalization.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EigenvalueSplitting.lean](EigenvalueSplitting.lean#L48) at line 48
+## Statement of `satake_twist_twist`
 
-~~~lean
-theorem satake_splitting_integralCosetSum_eq (zm : Lo.ZMu) (g1 : G1) (fr : IsGlobalCharacterFrame ka K Om gen K0 om ψ) {S : Finset (P ka K)} {A₁ A : Sat ka K Om} {G : ℤ → Fam ka K k → Om}
-~~~
+In this directory, [CuspidalSupport.Main](Main.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L11) at line 11
+- $( A : \mathsf{Sat} \thinspace \mathsf{ka} \thinspace K \thinspace \mathsf{Om} )$
 
-~~~lean
-theorem cuspidal_support_holds : Lo.ZMu → G0 → G1 → F1 → C0 → CuspFormsFiniteSupport → B0 → ConstantTermHeckeFormula → FiniteCuspDataOfLevel → CuspFormTwistsAndAdjoints → LocalZetaHeckeIdentity → CSup :…
-~~~
+- $( c \thinspace c^{\prime} : \mathsf{Om} )$
+
+The conclusion is
+
+$$
+( A . \mathsf{tw} \thinspace c ) . \mathsf{tw} \thinspace c^{\prime} = A . \mathsf{tw} \thinspace ( c^{\prime} \cdot c )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem satake_twist_twist
+    (A : Sat ka K Om)
+    (c c' : Om) :
+    (A.tw c).tw c' = A.tw (c' * c)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Relation"]
+    m1["Main"]
+    m2["HoweMean"]
+    m3["CountingStatements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[CuspidalSupport.Relation](Relation.lean) · [CuspidalSupport.Main](Main.lean) · [CuspFormsGLn.HoweMean](../../Statements/CuspFormsGLn/HoweMean.lean) · [UnramifiedCorrespondence.CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HeckeAlgebras | 2 | [CuspidalSupport/EigenvalueSplitting](EigenvalueSplitting.lean) → [Eigenforms/Diagonalization](../../HeckeAlgebras/Eigenforms/Diagonalization.lean) |
 | Assembly | 1 | [CuspidalSupport/Main](Main.lean) → [UnramifiedCorrespondence/CountingStatements](../../Assembly/UnramifiedCorrespondence/CountingStatements.lean) |
 | CuspFormsGLn | 1 | [CuspidalSupport/EigenvalueSplitting](EigenvalueSplitting.lean) → [CuspFormsGLn/Part13](../CuspFormsGLn/Part13.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

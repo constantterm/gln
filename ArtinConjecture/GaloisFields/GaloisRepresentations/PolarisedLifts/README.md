@@ -16,17 +16,52 @@ One exit from this directory is [ComplexConjugation](ComplexConjugation.lean), i
 
 [PolarisedLifts/ComplexConjugation](ComplexConjugation.lean) → [LevelCocycles/ContinuousUltralimit](../../GaloisCohomology/LevelCocycles/ContinuousUltralimit.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexConjugation.lean](ComplexConjugation.lean#L134) at line 134
+## Statement of `mem_gal`
 
-~~~lean
-theorem smallV (d8 : I8 d7) : SmallV d8 d8.Pv := by
-~~~
+In this directory, [PolarisedLifts.ComplexConjugation](ComplexConjugation.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharpolyPowers.lean](CharpolyPowers.lean#L104) at line 104
+- $\lbrace F : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem charpoly_pow_congr {K A : Type} [Field K] [CharZero K] [CommRing A] [Nontrivial A] [Algebra K A]
-~~~
+- $\lbrace g : \mathsf{AbsGaloisRat} \rbrace$
+
+The conclusion is
+
+$$
+g \in \mathsf{Gal} \thinspace F \leftrightarrow \forall x \in F , g \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_gal
+    {F : Fld}
+    {g : AbsGaloisRat} :
+    g ∈ Gal F ↔ ∀ x ∈ F, g x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ChangeOfField"]
+    m1["ComplexConjugation"]
+    m2["Basic"]
+    m3["ConjugateSelfDual"]
+    m4["LimitExistence"]
+    m5["ContinuousUltralimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilGroup.ChangeOfField](../../../../Functoriality/SmallRank/LocalFields/WeilGroup/ChangeOfField.lean) · [PolarisedLifts.ComplexConjugation](ComplexConjugation.lean) · [GlobalData.Basic](../../Statements/GlobalData/Basic.lean) · [BasePoint.ConjugateSelfDual](../BasePoint/ConjugateSelfDual.lean) · [PolarisedLifts.LimitExistence](LimitExistence.lean) · [LevelCocycles.ContinuousUltralimit](../../GaloisCohomology/LevelCocycles/ContinuousUltralimit.lean)
 
 ## Files here
 
@@ -66,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [PolarisedLifts/LimitExistence](LimitExistence.lean) → [Lifts/PolarizedExtension](../../Assembly/Lifts/PolarizedExtension.lean) |
 | GaloisCohomology | 2 | [PolarisedLifts/ComplexConjugation](ComplexConjugation.lean) → [LevelCocycles/ContinuousUltralimit](../../GaloisCohomology/LevelCocycles/ContinuousUltralimit.lean) |
 | JetDeformations | 2 | [PolarisedLifts/SpanningValues](SpanningValues.lean) → [JetDeformations/FiniteQuotient](../JetDeformations/FiniteQuotient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

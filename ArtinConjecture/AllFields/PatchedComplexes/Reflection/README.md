@@ -16,17 +16,50 @@ One exit from this directory is [Consequences](Consequences.lean), imported by [
 
 [Reflection/Consequences](Consequences.lean) → [CurveWithParameters/RankStep](../CurveWithParameters/RankStep.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Consequences.lean](Consequences.lean#L45) at line 45
+## Statement of `comm_twistPowerMat`
 
-~~~lean
-theorem isKatz {𝔰 : Ideal (S.𝔸 O (n + 1))} {θ : S.BoundedMeasures 𝔰} (h : D.theory.IsKatz θ) : Th.IsKatz θ where
-~~~
+In this directory, [Reflection.Twist](Twist.lean#L129) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StalkReflection.lean](StalkReflection.lean#L39) at line 39
+- $( n : \mathbb{Z} )$
 
-~~~lean
-theorem reflection {y : (ℕ → S.𝔸 O N) →+* R} (st : ArtinAllFields.IsStalk p (base y) (residue R)) (hp : (p : R) ∈ maximalIdeal R)
-~~~
+- $( M : \mathsf{Mat} \thinspace X \thinspace ( ( \mathsf{twist} \thinspace \varphi ) . \mathsf{obj} \thinspace X^{\prime} ) )$
+
+The conclusion is
+
+$$
+\mathsf{comm} \thinspace n \thinspace ( \mathsf{pm} \thinspace \varphi \thinspace M ) = \mathsf{pm} \thinspace \varphi \thinspace ( \mathsf{comm} \thinspace n \thinspace M )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem comm_twistPowerMat
+    (n : ℤ)
+    (M : Mat X ((twist φ).obj X')) :
+    comm n (pm φ M) = pm φ (comm n M)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HypothesisDefs"]
+    m1["Twist"]
+    m2["Summand"]
+    m3["Compression"]
+    m4["SemilinearFamily"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Frames.HypothesisDefs](../Frames/HypothesisDefs.lean) · [Reflection.Twist](Twist.lean) · [RigidSpaces.Summand](../../RigidSpaces/Summand.lean) · [Frames.Compression](../Frames/Compression.lean) · [Reflection.SemilinearFamily](SemilinearFamily.lean)
 
 ## Files here
 
@@ -66,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MeasureSequences | 1 | [Reflection/Consequences](Consequences.lean) → [MeasureSequences/Katz](../MeasureSequences/Katz.lean) |
 | SpecialPoints | 1 | [Reflection/Main](Main.lean) → [SpecialPoints/Main](../SpecialPoints/Main.lean) |
 | TangentVariation | 1 | [Reflection/StalkReflection](StalkReflection.lean) → [TangentVariation/Torus](../TangentVariation/Torus.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

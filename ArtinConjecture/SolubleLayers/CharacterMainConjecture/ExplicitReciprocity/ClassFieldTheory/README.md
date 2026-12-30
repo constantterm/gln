@@ -16,17 +16,49 @@ One exit from this directory is [TateWeightFormula](TateWeightFormula.lean), imp
 
 [ClassFieldTheory/TateWeightFormula](TateWeightFormula.lean) → [LimitFields/HeckeCharacters](../../../LinearMethod/Families/LimitFields/HeckeCharacters.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TateWeightFormula.lean](TateWeightFormula.lean#L115) at line 115
+## Statement of `mem_of_isSymbol`
 
-~~~lean
-theorem eventually_eq_algebraicCharacterUnits_iff {μ : Γ p → (Qp p)ˣ} (h : P.IsChar K.fixingSubgroup μ) {r : Kˣ →ₜ* (Qp p)ˣ} (hr : ∀ g a, (g, a) ∈ X.R → r a = μ g)
-~~~
+In this directory, [ClassFieldTheory.ReciprocityMap](ReciprocityMap.lean#L229) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ProPCompletion.lean](ProPCompletion.lean#L111) at line 111
+- $( h : \mathsf{IsSymbol} \thinspace U \thinspace g )$
 
-~~~lean
-theorem ClassFieldTheory₂.exists_two (h : 2 ≤ Module.finrank ℚ_[p] K) : ∃ (γ δ : K.fixingSubgroup) (π ρ : K.fixingSubgroup →ₜ* Multiplicative ℤ_[p]),
-~~~
+The conclusion is
+
+$$
+( g , . \mathsf{mk0} \thinspace U . \pi \thinspace U . \mathsf{ne} ) \in X . R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_of_isSymbol
+    (h : IsSymbol U g) :
+    (g, .mk0 U.π U.ne) ∈ X.R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["ReciprocityMap"]
+    m2["Main"]
+    m3["Defs"]
+    m4["TateWeightFormula"]
+    m5["CyclotomicCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[LocalGlobalTorsion.Statements](../../../../../Functoriality/SmallRank/GaloisRepresentations/LocalGlobalTorsion/Statements.lean) · [ClassFieldTheory.ReciprocityMap](ReciprocityMap.lean) · [LocalFields.Main](../LocalFields/Main.lean) · [Galois.Defs](../Galois/Defs.lean) · [ClassFieldTheory.TateWeightFormula](TateWeightFormula.lean) · [ClassFieldTheory.CyclotomicCharacter](CyclotomicCharacter.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LubinTate | 2 | [ClassFieldTheory/ProPCompletion](ProPCompletion.lean) → [LubinTate/TateModuleAction](../LubinTate/TateModuleAction.lean) |
 | AllFields | 1 | [ClassFieldTheory/ProPCompletion](ProPCompletion.lean) → [LineChoice/Primitivity](../../../../AllFields/EveryField/Automorphy/TrivialZeros/LineChoice/Primitivity.lean) |
 | Galois | 1 | [ClassFieldTheory/ProPCompletion](ProPCompletion.lean) → [Galois/LocalClassFieldTheory](../Galois/LocalClassFieldTheory.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

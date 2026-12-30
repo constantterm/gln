@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [MobiusNormalization/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `lb_alg`
 
-~~~lean
-theorem lb_main (l : ℕ) [Fact l.Prime] : MobiusThreePointNormalization l := by
-~~~
+In this directory, [MobiusNormalization.CoordinateProperties](CoordinateProperties.lean#L8) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionFieldClosure.lean](FunctionFieldClosure.lean#L89) at line 89
+- $\lbrace z : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem lb_phi_cont (hd : Function.Injective d) (h : lb_Mob d (algebraMap (RatFunc ℚ_[p]) (RatFuncAlgClosure p) RatFunc.X)) :
-~~~
+Here $\mathbf{N1}$ denotes `RatFuncAlgClosure`, $\mathbf{N2}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{IsAlgebraic} \thinspace \mathbb{Q} \mathbf{N2} [ p ] \thinspace z \leftrightarrow \exists c : \mathsf{Qb} \thinspace p , \mathsf{cst} \thinspace p \thinspace c = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lb_alg
+    {z : RatFuncAlgClosure p} :
+    IsAlgebraic ℚ_[p] z ↔ ∃ c : Qb p, cst p c = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MobiusCoordinate"]
+    m1["CoordinateProperties"]
+    m2["FunctionFieldClosure"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MobiusNormalization.MobiusCoordinate](MobiusCoordinate.lean) · [MobiusNormalization.CoordinateProperties](CoordinateProperties.lean) · [MobiusNormalization.FunctionFieldClosure](FunctionFieldClosure.lean) · [MobiusNormalization.Main](Main.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems.lean | 1 | [MobiusNormalization/Main](Main.lean) → [ThricePuncturedLine/Theorems](../Theorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

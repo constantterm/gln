@@ -16,17 +16,47 @@ One exit from this directory is [GlobalStatements](GlobalStatements.lean), impor
 
 [RelativeTraceFormula/GlobalStatements](GlobalStatements.lean) → [AutomorphicFamilies/RankZero](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/RankZero.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GlobalStatements.lean](GlobalStatements.lean#L52) at line 52
+## Statement of `supercuspidalTowerBound_of_familyMassCauchySchwarz`
 
-~~~lean
-structure ConfigurationMeasure (k : Fld) [NumberField k] [IsCMField k] where
-~~~
+In this directory, [RelativeTraceFormula.AsaiMasses](AsaiMasses.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GeometricSide.lean](GeometricSide.lean#L18) at line 18
+- $( h : \mathbf{N1} )$
 
-~~~lean
-structure GlobalChoices where
-~~~
+Here $\mathbf{N1}$ denotes `FamilyMassCauchySchwarz`, $\mathbf{N2}$ denotes `PrimeRankSupercuspidalTowerBound`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem supercuspidalTowerBound_of_familyMassCauchySchwarz
+    (h : FamilyMassCauchySchwarz) :
+    PrimeRankSupercuspidalTowerBound
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InductionStep"]
+    m1["AsaiMasses"]
+    m2["FamilyCount"]
+    m3["GlobalChoices"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RelativeTraceFormula.InductionStep](InductionStep.lean) · [RelativeTraceFormula.AsaiMasses](AsaiMasses.lean) · [ConverseTheorem.FamilyCount](../../Statements/ConverseTheorem/FamilyCount.lean) · [RankinSelberg.GlobalChoices](../../../SolubleLayers/AutomorphicForms/RankinSelberg/GlobalChoices.lean)
 
 ## Files here
 
@@ -61,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [RelativeTraceFormula/AsaiMasses](AsaiMasses.lean) → [ConverseTheorem/FamilyCount](../../Statements/ConverseTheorem/FamilyCount.lean) |
 | AutomorphicForms | 2 | [RelativeTraceFormula/GeometricSide](GeometricSide.lean) → [Slices/MinorOnSupport](../../AutomorphicForms/Slices/MinorOnSupport.lean) |
 | SolubleLayers | 2 | [RelativeTraceFormula/GlobalStatements](GlobalStatements.lean) → [AutomorphicFamilies/RankZero](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/RankZero.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

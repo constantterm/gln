@@ -16,17 +16,55 @@ One exit from this directory is [DeterminantTwist](DeterminantTwist.lean), impor
 
 [IwahoriTower/DeterminantTwist](DeterminantTwist.lean) → [WeightChangeAtP/SatakeParameters](../../PadicHodgeTheory/WeightChangeAtP/SatakeParameters.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DeterminantTwist.lean](DeterminantTwist.lean#L249) at line 249
+## Statement of `step_ne`
 
-~~~lean
-theorem regularAlgebraicBaseChange_false_of_laws (h : WorldLaws W0) : RegularAlgebraicBaseChange False := by
-~~~
+In this directory, [IwahoriTower.QuadraticSteps](QuadraticSteps.lean#L330) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TraceFieldTower.lean](TraceFieldTower.lean#L214) at line 214
+- $\lbrace d : \mathbb{N} \rbrace$
 
-~~~lean
-theorem tower (K : Fld) [NumberField K] [IsCMField K] (hK : Fd K) {Pi : Cusp K (Fin (n + 1))}
-~~~
+- $\lbrace K \thinspace K^{\prime} : \mathsf{Fld} \rbrace$
+
+- $( \mathsf{st} : \mathsf{Step} \thinspace d \thinspace K \thinspace K^{\prime} )$
+
+The conclusion is
+
+$$
+\exists s \in \mathsf{Gal} \thinspace K , s \notin \mathsf{Gal} \thinspace K^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem step_ne
+    {d : ℕ}
+    {K K' : Fld}
+    (st : Step d K K') :
+    ∃ s ∈ Gal K, s ∉ Gal K'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["NonvanishingRightOfHalf"]
+    m1["QuadraticSteps"]
+    m2["CMFields"]
+    m3["Main"]
+    m4["DeterminantTwist"]
+    m5["BaseChangeEigenvectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[RankinSelbergData.NonvanishingRightOfHalf](../../../../Functoriality/SmallRank/LFunctions/RankinSelbergData/NonvanishingRightOfHalf.lean) · [IwahoriTower.QuadraticSteps](QuadraticSteps.lean) · [BaseChangeAndInduction.CMFields](../../../../Functoriality/SmallRank/Assembly/BaseChangeAndInduction/CMFields.lean) · [BaseChangeAndInduction.Main](../../../../Functoriality/SmallRank/Assembly/BaseChangeAndInduction/Main.lean) · [IwahoriTower.DeterminantTwist](DeterminantTwist.lean) · [IwahoriTower.BaseChangeEigenvectors](BaseChangeEigenvectors.lean)
 
 ## Files here
 
@@ -61,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicHodgeTheory | 6 | [IwahoriTower/BaseChangeEigenvectors](BaseChangeEigenvectors.lean) → [NewtonHodge/OneFactor](../../PadicHodgeTheory/NewtonHodge/OneFactor.lean) |
 | Assembly | 4 | [IwahoriTower/BaseChangeEigenvectors](BaseChangeEigenvectors.lean) → [RegularAlgebraic/HeckeValuesRationality](../../Assembly/RegularAlgebraic/HeckeValuesRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

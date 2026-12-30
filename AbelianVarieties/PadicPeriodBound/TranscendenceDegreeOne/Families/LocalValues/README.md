@@ -16,17 +16,51 @@ One exit from this directory is [NearModulesEnv](NearModulesEnv.lean), imported 
 
 [LocalValues/NearModulesEnv](NearModulesEnv.lean) → [Nearby/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Nearby/Main.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NearModulesEnv.lean](NearModulesEnv.lean#L156) at line 156
+## Statement of `whole_and_eq_bar_of_value`
 
-~~~lean
-theorem FamilyByValues.Has.smul {θ : Matrix ι σ S} {x} (h : F.Has θ x) (f : S) : F.Has (f • θ) x := fun _ _ _ ψ => by
-~~~
+In this directory, [LocalValues.IsometryEnv](IsometryEnv.lean#L117) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImageEnv.lean](ImageEnv.lean#L27) at line 27
+- $( U : \mathsf{Cx} . \mathsf{Up} \thinspace u \thinspace u^{\prime} )$
 
-~~~lean
-theorem whole_jets_are_images : WholeJetsAreImages := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ R _ _ _ _ _ X l d _ f =>
-~~~
+- $( X : \Lambda . \mathsf{LocalJetData} \thinspace e^{\prime} )$
+
+- $( h : \Lambda . \mathsf{Val} \thinspace u^{\prime} \thinspace z )$
+
+The conclusion is
+
+$$
+\mathsf{WholeJets} \thinspace \Lambda \thinspace e \land z = \Lambda . \mathsf{bar} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whole_and_eq_bar_of_value
+    (U : Cx.Up u u')
+    (X : Λ.LocalJetData e')
+    (h : Λ.Val u' z) :
+    WholeJets Λ e ∧ z = Λ.bar u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["JetsOfGeneratorsEnv"]
+    m1["IsometryEnv"]
+    m2["ProjectionsInCone"]
+    m3["MainEnv"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalValues.JetsOfGeneratorsEnv](JetsOfGeneratorsEnv.lean) · [LocalValues.IsometryEnv](IsometryEnv.lean) · [Carriers.ProjectionsInCone](../../Analysis/Carriers/ProjectionsInCone.lean) · [LocalValues.MainEnv](MainEnv.lean)
 
 ## Files here
 
@@ -76,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Heights | 6 | [LocalValues/CancellationEnv](CancellationEnv.lean) → [EqualityCaseToChain/ClassSheets](../../Heights/EqualityCaseToChain/ClassSheets.lean) |
 | SmallJets | 4 | [LocalValues/NearModulesEnv](NearModulesEnv.lean) → [SmallJets/Reduction](../SmallJets/Reduction.lean) |
 | AnabelianGeometry | 2 | [LocalValues/NearModulesEnv](NearModulesEnv.lean) → [Nearby/Main](../../../../../AnabelianGeometry/ProPReciprocityLaw/Bound/Nearby/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

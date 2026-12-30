@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Multivectors/Ini
 
 [InducedComparison/Main](Main.lean) → [InitialGaloisForm/FamilyComparison](../FamilyComparison.lean) → … 12 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L69) at line 69
+## Statement of `half_eq`
 
-~~~lean
-theorem exists_form (i : Λ →+* A) [IsLocalHom i] (η : Cl (RotationKernelField D).toSubgroup T.S →* Aˣ) (hη : ∀ g, (η g : A) - 1 ∈ maximalIdeal A)
-~~~
+In this directory, [InducedComparison.EvenTransport](EvenTransport.lean#L36) gives the following theorem. Section variables and instances remain in scope.
 
-From [ResidualPointRing.lean](ResidualPointRing.lean#L17) at line 17
+The conclusion is
 
-~~~lean
-theorem exists_image (E : Edge p G) [CA.IsCNL Λ] [PComplete p Λ] [IsLocalRing U] [IsNoetherianRing U] [PComplete p U] [NormedField C] [NormedAlgebra ℚ_[p] C]
-~~~
+$$
+\mathsf{half} \thinspace K^{\prime} = \mathsf{half} \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem half_eq :
+    half K' = half K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Shapiro"]
+    m1["EvenTransport"]
+    m2["Analytic"]
+    m3["CommutatorForms"]
+    m4["CocycleCoordinates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Blocks.Shapiro](../../../Blocks/Shapiro.lean) · [InducedComparison.EvenTransport](EvenTransport.lean) · [Boundary.Analytic](../../Boundary/Analytic.lean) · [LocalDensity.CommutatorForms](../../../Characters/LocalDensity/CommutatorForms.lean) · [InducedComparison.CocycleCoordinates](CocycleCoordinates.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | FamilyComparison.lean | 2 | [InducedComparison/Main](Main.lean) → [InitialGaloisForm/FamilyComparison](../FamilyComparison.lean) |
 | Complements | 1 | [InducedComparison/Main](Main.lean) → [InitialForms/Main](../../../../Complements/LinearMethod/Multivectors/InitialForms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [JetTransfer/Line
 
 [Points/Main](Main.lean) → [Line/LimitsOfFamilies](../../JetTransfer/Line/LimitsOfFamilies.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L36) at line 36
+## Statement of `dist_eq`
 
-~~~lean
-theorem point_ofConst {y : X.M.Filtration} {y' : RealFiltration E.Sub}
-~~~
+In this directory, [Points.Limit](Limit.lean#L135) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L12) at line 12
+- $( \mathsf{hy} : \pi . \mathsf{Converges} \thinspace \eta \thinspace y )$
 
-~~~lean
-structure ReceivesFamilies (E : Bundle Λ) (V : FieldDepths P F) (X : AdelicModel F) where
-~~~
+The conclusion is
+
+$$
+\mathsf{dist} \thinspace x \thinspace y = \mathsf{dist} \thinspace \xi \thinspace \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem dist_eq
+    (hy : π.Converges η y) :
+    dist x y = dist ξ η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Limit"]
+    m2["Height"]
+    m3["Pairing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Points.Defs](Defs.lean) · [Points.Limit](Limit.lean) · [Points.Height](Height.lean) · [Points.Pairing](Pairing.lean)
 
 ## Files here
 
@@ -62,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GrowingRank | 1 | [Points/Defs](Defs.lean) → [GrowingRank/Defs](../../GrowingRank/Defs.lean) |
 | JetTransfer | 1 | [Points/Main](Main.lean) → [Line/LimitsOfFamilies](../../JetTransfer/Line/LimitsOfFamilies.lean) |
 | Realisation.lean | 1 | [Points/Main](Main.lean) → [Model/Realisation](../Realisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

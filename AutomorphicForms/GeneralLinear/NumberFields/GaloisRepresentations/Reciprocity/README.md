@@ -16,17 +16,55 @@ One exit from this directory is [Existence](Existence.lean), imported by [Result
 
 [Reciprocity/Existence](Existence.lean) → [Clauses/SecondPart](../../../../../Results/Clauses/SecondPart.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L4) at line 4
+## Statement of `frob_iff`
 
-~~~lean
-theorem GeneralLinearForms.Reciprocity.infinitesimalCharacterClaim_of_transfers : GeneralLinearForms.AdelicTransferComparison.Transfers → GeneralLinearForms.InfinitesimalCharacterComparison.Claim := fun…
-~~~
+In this directory, [Reciprocity.MotiveRepresentation](MotiveRepresentation.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L18) at line 18
+- $( h : \mathsf{Identifies} \thinspace e \thinspace g )$
 
-~~~lean
-theorem almostEverywhere : AdelicTransferComparison.Transfers → AlmostEverywhere := fun t K _ _ =>
-~~~
+- $( v : \mathsf{Pl} \thinspace K )$
+
+- $( \sigma )$
+
+Here $\mathbf{N1}$ denotes `IsArithmeticFrobenius`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace v \thinspace \sigma \leftrightarrow \mathsf{IsFrobAt} \thinspace ( \mathsf{under} \thinspace e \thinspace v ) \thinspace ( g \thinspace \sigma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem frob_iff
+    (h : Identifies e g)
+    (v : Pl K)
+    (σ) :
+    IsArithmeticFrobenius v σ ↔ IsFrobAt (under e v) (g σ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AlmostAllPlaces"]
+    m1["MotiveRepresentation"]
+    m2["Defs"]
+    m3["Main"]
+    m4["AlgebraicConstituents"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reciprocity.AlmostAllPlaces](AlmostAllPlaces.lean) · [Reciprocity.MotiveRepresentation](MotiveRepresentation.lean) · [Reciprocity.Defs](Defs.lean) · [Reciprocity.Main](Main.lean) · [Reciprocity.AlgebraicConstituents](AlgebraicConstituents.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 2 | [Reciprocity/Existence](Existence.lean) → [Clauses/SecondPart](../../../../../Results/Clauses/SecondPart.lean) |
 | HarmonicAnalysis | 1 | [Reciprocity/Main](Main.lean) → [KunzeStein/Main](../../HarmonicAnalysis/KunzeStein/Main.lean) |
 | Reciprocity | 1 | [Reciprocity/AlgebraicToUnitary](AlgebraicToUnitary.lean) → [AutomorphicToGalois/Existence](../../../../../Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/Existence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

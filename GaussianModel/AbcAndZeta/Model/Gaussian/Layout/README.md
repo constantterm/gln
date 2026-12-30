@@ -16,17 +16,45 @@ One exit from this directory is [Sums](Sums.lean), imported by [Gaussian/Rank/Th
 
 [Layout/Sums](Sums.lean) → [Rank/ThinTriangleSegments](../Rank/ThinTriangleSegments.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Sums.lean](Sums.lean#L126) at line 126
+## Statement of `partitionAt_pow`
 
-~~~lean
-theorem rpow_sum_le_size_of_triangular {c c' : Ω → ι} {p q : Plane} (hc : L.partitionAt p ≤ .ker c)
-~~~
+In this directory, [Layout.Basic](Basic.lean#L72) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RateAdditivity.lean](RateAdditivity.lean#L61) at line 61
+- $\lbrace n \thinspace s \thinspace t \rbrace$
 
-~~~lean
-theorem _root_.Gaussian.Layout.size_refineByFibres_le_of_convex {Ω M : Type} [Fintype Ω] [Fintype M]
-~~~
+The conclusion is
+
+$$
+( L . \mathsf{pow} \thinspace n ) . \mathsf{partitionAt} \thinspace p \thinspace s \thinspace t \leftrightarrow \forall l , L . \mathsf{partitionAt} \thinspace p \thinspace ( s \thinspace l ) \thinspace ( t \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partitionAt_pow
+    {n s t} :
+    (L.pow n).partitionAt p s t ↔ ∀ l, L.partitionAt p (s l) (t l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GreenbergerHorne<br/>ZeilingerRate"]
+    m1["Basic"]
+    m2["Size"]
+    m3["TwistedProduct"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Layout.GreenbergerHorneZeilingerRate](GreenbergerHorneZeilingerRate.lean) · [Layout.Basic](Basic.lean) · [Layout.Size](Size.lean) · [Layout.TwistedProduct](TwistedProduct.lean)
 
 ## Files here
 
@@ -58,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Rank | 1 | [Layout/Sums](Sums.lean) → [Rank/ThinTriangleSegments](../Rank/ThinTriangleSegments.lean) |
 | Spreading | 1 | [Layout/Sums](Sums.lean) → [Spreading/Basic](../Spreading/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

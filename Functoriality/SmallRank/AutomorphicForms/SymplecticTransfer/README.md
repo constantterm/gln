@@ -16,17 +16,49 @@ One exit from this directory is [GenericTransfer](GenericTransfer.lean), importe
 
 [SymplecticTransfer/GenericTransfer](GenericTransfer.lean) → [SymplecticLocalCoefficients/EqualityUpToMonomials](../../PadicGroups/SymplecticLocalCoefficients/EqualityUpToMonomials.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericTransfer.lean](GenericTransfer.lean#L209) at line 209
+## Statement of `e_last`
 
-~~~lean
-theorem symplecticFunctoriality_of_clauses (A : AutomorphicLFunctionHypotheses) (w : WaldspurgerTemperedEmbedding) (ro : RodierHeredity) (mu : GenericEqFullInducedSymplectic) : SymplecticFunctorialityCl…
-~~~
+In this directory, [SymplecticTransfer.WhittakerHeredity](WhittakerHeredity.lean#L676) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [WhittakerHeredity.lean](WhittakerHeredity.lean#L736) at line 736
+- $( i )$
 
-~~~lean
-theorem rodierHeredity_holds : AutomorphicRepresentationsGL.Sp.RodierHeredity := by
-~~~
+The conclusion is
+
+$$
+( D . e \thinspace i : \mathbb{N} ) + 1 = n \leftrightarrow ( i : \mathbb{N} ) + 1 = D . \mathsf{n0}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem e_last
+    (i) :
+    (D.e i : ℕ) + 1 = n ↔ (i : ℕ) + 1 = D.n0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BlockEmbeddings"]
+    m1["WhittakerHeredity"]
+    m2["Statement"]
+    m3["Twists"]
+    m4["GenericTransfer"]
+    m5["SimpleReflection"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SymplecticTransfer.BlockEmbeddings](BlockEmbeddings.lean) · [SymplecticTransfer.WhittakerHeredity](WhittakerHeredity.lean) · [SymplecticTransfer.Statement](Statement.lean) · [LocalLanglands.Twists](../../PadicGroups/LocalLanglands/Twists.lean) · [SymplecticTransfer.GenericTransfer](GenericTransfer.lean) · [SymplecticLocalCoefficients.SimpleReflection](../../PadicGroups/SymplecticLocalCoefficients/SimpleReflection.lean)
 
 ## Files here
 
@@ -60,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGroups | 4 | [SymplecticTransfer/GenericTransfer](GenericTransfer.lean) → [SymplecticLocalCoefficients/EqualityUpToMonomials](../../PadicGroups/SymplecticLocalCoefficients/EqualityUpToMonomials.lean) |
 | GenericTransfer | 1 | [SymplecticTransfer/Statement](Statement.lean) → [GenericTransfer/ShahidiLocalCoefficient](../GenericTransfer/ShahidiLocalCoefficient.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

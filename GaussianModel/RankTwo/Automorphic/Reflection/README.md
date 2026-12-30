@@ -16,17 +16,46 @@ One exit from this directory is [Main](Main.lean), imported by [Automorphic/Prim
 
 [Reflection/Main](Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L183) at line 183
+## Statement of `act_mul`
 
-~~~lean
-theorem exists_rankinSelbergContinues [HasStandard] [HasSaving] (f : Eigenform F) : ∃ (ψ : Hecke F) (g : Eigenform F),
-~~~
+In this directory, [Reflection.GroupAlgebra](GroupAlgebra.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Parameters.lean](Parameters.lean#L108) at line 108
+- $( r \thinspace s )$
 
-~~~lean
-theorem exists_fits (d : Diagonal b) (small : ∀ n : ℕ, ∀ᶠ t : ℝ in atTop, Small a b (t ^ n) t) (rough : RoughTwists a') (smooth : SmoothTwists b')
-~~~
+- $( l : G \to V )$
+
+The conclusion is
+
+$$
+\mathsf{act} \thinspace ( r \cdot s ) \thinspace l = \mathsf{act} \thinspace r \thinspace ( \mathsf{act} \thinspace s \thinspace l )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem act_mul
+    (r s)
+    (l : G → V) :
+    act (r * s) l = act r (act s l)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GroupAlgebra"]
+    m1["Means"]
+    m2["LongMeans"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Reflection.GroupAlgebra](GroupAlgebra.lean) · [Reflection.Means](Means.lean) · [Reflection.LongMeans](LongMeans.lean)
 
 ## Files here
 
@@ -61,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Primes | 1 | [Reflection/Main](Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

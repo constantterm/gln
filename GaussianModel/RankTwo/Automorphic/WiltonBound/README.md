@@ -16,17 +16,42 @@ One exit from this directory is [WhittakerModel](WhittakerModel.lean), imported 
 
 [WiltonBound/WhittakerModel](WhittakerModel.lean) → [Eigenforms/NormalisedTranslate](../Eigenforms/NormalisedTranslate.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WhittakerModel.lean](WhittakerModel.lean#L53) at line 53
+## Statement of `Model.exists_level`
 
-~~~lean
-theorem nonempty_model : Nonempty (Model f) := by
-~~~
+In this directory, [WiltonBound.Main](Main.lean#L18) gives the following theorem. Section variables and instances remain in scope.
 
-From [AdditiveCharacter.lean](AdditiveCharacter.lean#L13) at line 13
+The conclusion is
 
-~~~lean
-theorem eventually_unramified {ψ : AddChar (Adele F) Circle} (c : Continuous ψ) (triv : ∀ a : F, ψ (algebraMap F _ a) = 1) (ne : ∃ z, ψ z ≠ 1) :
-~~~
+$$
+\exists N \ne 0 , \forall u \in \mathsf{level} \thinspace F \thinspace N , \forall y , M . w \thinspace g \thinspace ( y \cdot u ) = M . w \thinspace g \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.exists_level :
+    ∃ N ≠ 0, ∀ u ∈ level F N, ∀ y, M.w g (y * u) = M.w g y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerModel"]
+    m1["Main"]
+    m2["Basic"]
+    m3["Correlation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[WiltonBound.WhittakerModel](WhittakerModel.lean) · [WiltonBound.Main](Main.lean) · [Ideals.Basic](../Ideals/Basic.lean) · [Primes.Correlation](../Primes/Correlation.lean)
 
 ## Files here
 
@@ -59,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Eigenforms | 2 | [WiltonBound/WhittakerModel](WhittakerModel.lean) → [Eigenforms/NormalisedTranslate](../Eigenforms/NormalisedTranslate.lean) |
 | Measure | 1 | [WiltonBound/AdditiveCharacter](AdditiveCharacter.lean) → [Poisson/StandardCharacter](../Measure/Poisson/StandardCharacter.lean) |
 | Primes | 1 | [WiltonBound/Main](Main.lean) → [Primes/Correlation](../Primes/Correlation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

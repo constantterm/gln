@@ -16,17 +16,49 @@ One exit from this directory is [SectionOverOpenSubgroup](SectionOverOpenSubgrou
 
 [InertiaLocalTheorem/SectionOverOpenSubgroup](SectionOverOpenSubgroup.lean) → [HomologyCharacter/CompleteCurves](../CompleteCurves.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SectionOverOpenSubgroup.lean](SectionOverOpenSubgroup.lean#L90) at line 90
+## Statement of `completeCurveLocalTheorem_of_inertiaChiOnH2Iff_atEveryPrime`
 
-~~~lean
-theorem completeCurveLocalTheorem_of_inertiaChiOnH2Iff_atEveryPrime (hI : InertiaChiOnH2IffAtEveryPrime p) : CompleteCurveLocalTheoremFromWeightsAtEveryPrime p := by
-~~~
+In this directory, [InertiaLocalTheorem.SectionOverOpenSubgroup](SectionOverOpenSubgroup.lean#L90) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaHypotheses.lean](InertiaHypotheses.lean#L37) at line 37
+- $( \mathsf{hI} : \mathbf{N1} \thinspace p )$
 
-~~~lean
-theorem noStableProcyclicClass_inertia_atEveryPrime (hp : 2 ≤ p) (hH : IsInertiaCyclotomicSurfaceExtension p π a b) (hNS : NoStableNoncuspidalClassInExtension p π (Fin.elim0 : Fin 0 → π.ker))
-~~~
+Here $\mathbf{N1}$ denotes `InertiaChiOnH2IffAtEveryPrime`, $\mathbf{N2}$ denotes `CompleteCurveLocalTheoremFromWeightsAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem completeCurveLocalTheorem_of_inertiaChiOnH2Iff_atEveryPrime
+    (hI : InertiaChiOnH2IffAtEveryPrime p) :
+    CompleteCurveLocalTheoremFromWeightsAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaHypotheses"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.Homology<br/>Character.InertiaLocalTheorem.SectionOverOpenSubgroup"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.Homology<br/>Character.InertiaLocalTheorem.SectionOverOpenSubgroup"]
+    m3["LocalTheoremFromWeights"]
+    m4["CompleteCurves"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[InertiaLocalTheorem.InertiaHypotheses](InertiaHypotheses.lean) · [InertiaLocalTheorem.SectionOverOpenSubgroup](SectionOverOpenSubgroup.lean) · [InertiaLocalTheorem.SectionOverOpenSubgroup](../../../../AbsoluteGrothendieckConjecture/HomologyCharacter/InertiaLocalTheorem/SectionOverOpenSubgroup.lean) · [CompleteCurves.LocalTheoremFromWeights](../ClosedSurfaceGroups/CompleteCurves/LocalTheoremFromWeights.lean) · [HomologyCharacter.CompleteCurves](../CompleteCurves.lean)
 
 ## Files here
 
@@ -56,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CompleteCurves.lean | 1 | [InertiaLocalTheorem/SectionOverOpenSubgroup](SectionOverOpenSubgroup.lean) → [HomologyCharacter/CompleteCurves](../CompleteCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

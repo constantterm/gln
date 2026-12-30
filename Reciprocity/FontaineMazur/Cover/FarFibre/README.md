@@ -16,17 +16,49 @@ One exit from this directory is [RiemannRoch](RiemannRoch.lean), imported by [Fo
 
 [FarFibre/RiemannRoch](RiemannRoch.lean) → [Cover/Curve](../Curve.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RiemannRoch.lean](RiemannRoch.lean#L210) at line 210
+## Statement of `val_eq`
 
-~~~lean
-theorem eventually_dist_generated_le (hD : IsDivisor D) (lt : deg D < d) {δ : X.farDepths Λ} (le : X.farDepth V D ≤ δ)
-~~~
+In this directory, [FarFibre.RiemannRoch](RiemannRoch.lean#L127) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L95) at line 95
+- $( \mathsf{hD} : \mathsf{IsDivisor} \thinspace D )$
 
-~~~lean
-theorem farSections_right (t : Tensor W E T) (hF : IsDivisor F) :
-~~~
+The conclusion is
+
+$$
+d \cdot \mathsf{val} \thinspace ( S \thinspace D ) = \mathsf{max} \thinspace ( d - \mathsf{deg} \thinspace D ) \thinspace 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem val_eq
+    (hD : IsDivisor D) :
+    d * val (S D) = max (d - deg D) 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["RiemannRoch"]
+    m2["Specialisation"]
+    m3["Vanishing"]
+    m4["Rank"]
+    m5["Curve"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FarFibre.Fibre](Fibre.lean) · [FarFibre.RiemannRoch](RiemannRoch.lean) · [FarFibre.Specialisation](Specialisation.lean) · [FarFibre.Vanishing](Vanishing.lean) · [FarFibre.Rank](Rank.lean) · [Cover.Curve](../Curve.lean)
 
 ## Files here
 
@@ -66,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DeRham | 2 | [FarFibre/Chart](Chart.lean) → [RiemannRoch/IntegrableDivisors](../../DeRham/Sections/RiemannRoch/IntegrableDivisors.lean) |
 | Defect | 2 | [FarFibre/Defs](Defs.lean) → [Defect/Defs](../Defect/Defs.lean) |
 | Ideal | 2 | [FarFibre/RiemannRoch](RiemannRoch.lean) → [Ideal/FreeDivisor](../Ideal/FreeDivisor.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

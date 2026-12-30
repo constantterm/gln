@@ -16,17 +16,52 @@ One exit from this directory is [Degree](Degree.lean), imported by [DeformationC
 
 [AuxiliaryField/Degree](Degree.lean) → [Families/Main](../Families/Main.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L9) at line 9
+## Statement of `IsQuot.down`
 
-~~~lean
-theorem l7_d : ST.splittingComponentIsFamily (p := p) := ArtinAllFieldsProofs.PointDescent.main
-~~~
+In a related module on the import path, [AdjoiningFrobeniusRoot.AdjoinRoot](../../CrystallineLifting/AdjoiningFrobeniusRoot/AdjoinRoot.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Dilation.lean](Dilation.lean#L9) at line 9
+- $( q : \mathsf{IsQuot} \thinspace X \thinspace Z \thinspace \iota \thinspace \theta \thinspace P )$
 
-~~~lean
-theorem l7_dil : ST.splittingComponentDeepDilation (p := p) := ArtinAllFieldsProofs.DeepDilation.main
-~~~
+- $( z : Z . \mathsf{Pt} )$
+
+The conclusion is
+
+$$
+\exists x : X . \mathsf{Pt} , z . f . \mathsf{comp} \thinspace \iota = x . f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsQuot.down
+    (q : IsQuot X Z ι θ P)
+    (z : Z.Pt) :
+    ∃ x : X.Pt, z.f.comp ι = x.f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdjoinRoot"]
+    m1["Root"]
+    m2["RootIndependence"]
+    m3["Families"]
+    m4["Main"]
+    m5["ScalarExtension"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[AdjoiningFrobeniusRoot.AdjoinRoot](../../CrystallineLifting/AdjoiningFrobeniusRoot/AdjoinRoot.lean) · [AuxiliaryField.Root](Root.lean) · [AdjoiningFrobeniusRoot.RootIndependence](../../CrystallineLifting/AdjoiningFrobeniusRoot/RootIndependence.lean) · [Statements.Families](../Statements/Families.lean) · [Families.Main](../Families/Main.lean) · [AdjoiningFrobeniusRoot.ScalarExtension](../../CrystallineLifting/AdjoiningFrobeniusRoot/ScalarExtension.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 6 | [AuxiliaryField/Degree](Degree.lean) → [Families/Main](../Families/Main.lean) |
 | CrystallineLifting | 1 | [AuxiliaryField/Main](Main.lean) → [BasePointFamily/Main](../../CrystallineLifting/BasePointFamily/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

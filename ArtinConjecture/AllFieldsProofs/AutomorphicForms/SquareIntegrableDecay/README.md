@@ -16,17 +16,53 @@ One exit from this directory is [BalancedIsobaricExponent](BalancedIsobaricExpon
 
 [SquareIntegrableDecay/BalancedIsobaricExponent](BalancedIsobaricExponent.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BalancedIsobaricExponent.lean](BalancedIsobaricExponent.lean#L112) at line 112
+## Statement of `conj_eq`
 
-~~~lean
-theorem ArtinAllFieldsProofs.P3_11.balancedIsobaricSumExponent_holds : ArtinAllFieldsProofs.P3_11.BalancedIsobaricSumExponent := by
-~~~
+In this directory, [SquareIntegrableDecay.LatticePointCount](LatticePointCount.lean#L106) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CentralExponents.lean](CentralExponents.lean#L76) at line 76
+- $\lbrace G : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exponentExpansionWithDecay_holds : ArtinAllFieldsProofs.P3_11.ExponentExpansionWithDecay := by
-~~~
+- $[ \mathsf{Group} \thinspace G ]$
+
+- $( s \thinspace g : G )$
+
+The conclusion is
+
+$$
+g = s \cdot ( s^{-1} \cdot g \cdot s ) \cdot s^{-1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_eq
+    {G : Type}
+    [Group G]
+    (s g : G) :
+    g = s * (s⁻¹ * g * s) * s⁻¹
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DecayStatements"]
+    m1["LatticePointCount"]
+    m2["MemLp"]
+    m3["EntryBounds"]
+    m4["FinitelyManyTranslates"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SquareIntegrableDecay.DecayStatements](DecayStatements.lean) · [SquareIntegrableDecay.LatticePointCount](LatticePointCount.lean) · [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [ModerateGrowth.EntryBounds](../../../GaloisFields/AutomorphicForms/ModerateGrowth/EntryBounds.lean) · [SquareIntegrableDecay.FinitelyManyTranslates](FinitelyManyTranslates.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AllFields | 8 | [SquareIntegrableDecay/BalancedIsobaricExponent](BalancedIsobaricExponent.lean) → [Classicality/BalancedEigensystem](../../../AllFields/Lifts/Classicality/BalancedEigensystem.lean) |
 | BalancedEigensystems | 2 | [SquareIntegrableDecay/BalancedIsobaricExponent](BalancedIsobaricExponent.lean) → [BalancedEigensystems/CuspFormPurity](../BalancedEigensystems/CuspFormPurity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

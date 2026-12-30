@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [GaloisRepresenta
 
 [MonomialAxis/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L32) at line 32
+## Statement of `monomialCocycle_one`
 
-~~~lean
-theorem ArtinGalois.ReciprocityTheoremAssembly.n_K_ax_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_ax := by
-~~~
+In this directory, [MonomialAxis.Characters](Characters.lean#L62) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HeckePolynomial.lean](HeckePolynomial.lean#L19) at line 19
+- $( b : \mathsf{ZMod} \thinspace B . p )$
 
-~~~lean
-theorem f2_holds (hF : FIn) (hS : SIn) {B : Base} {Δ : ArtinGalois.ReciprocityTheoremAssembly.FamilySystemData B} (x : Pt Δ) (hv : x.A.ValIn x.c)
-~~~
+Here $\mathbf{N1}$ denotes `monomialCocycle`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace A \thinspace k \thinspace \mathsf{hk} \thinspace \mathsf{hv} \thinspace b \thinspace 1 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem monomialCocycle_one
+    (b : ZMod B.p) :
+    monomialCocycle₂ A k hk hv b 1 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetRepresentatives"]
+    m1["Characters"]
+    m2["MonomialRepresentation"]
+    m3["InducedCharpoly"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[MonomialAxis.CosetRepresentatives](CosetRepresentatives.lean) · [MonomialAxis.Characters](Characters.lean) · [MonomialAxis.MonomialRepresentation](MonomialRepresentation.lean) · [MonomialAxis.InducedCharpoly](InducedCharpoly.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | GaloisRepresentations | 1 | [MonomialAxis/Main](Main.lean) → [FamilyReciprocity/FamilyHypothesis](../../GaloisRepresentations/FamilyReciprocity/FamilyHypothesis.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

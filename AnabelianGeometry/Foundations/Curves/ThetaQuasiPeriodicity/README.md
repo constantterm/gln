@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Implica
 
 [ThetaQuasiPeriodicity/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `signExponentForm_add_right`
 
-~~~lean
-theorem j2_of (hJh : PlaceDivisorSeventhStatement) (hUq : PlaceDivisorEighthStatement) : J2 := by
-~~~
+In this directory, [ThetaQuasiPeriodicity.SignSymmetry](SignSymmetry.lean#L33) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PrincipalDegree.lean](PrincipalDegree.lean#L55) at line 55
+- $( \Phi : C . \mathsf{Frm} )$
 
-~~~lean
-theorem deg_eq_zero_of_isDivOf₇ (hΩ : IsAlgClosed Ω) (hC : C.IsCurveModel) {f : C.F} (hf : f ≠ 0) {Df : C.Dv}
-~~~
+- $( \mathsf{Df} \thinspace D \thinspace D^{\prime} : C . \mathsf{Dv} )$
+
+The conclusion is
+
+$$
+\beta Z \thinspace \Phi \thinspace \mathsf{Df} \thinspace ( D + D^{\prime} ) = \beta Z \thinspace \Phi \thinspace \mathsf{Df} \thinspace D + \beta Z \thinspace \Phi \thinspace \mathsf{Df} \thinspace D^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem signExponentForm_add_right
+    (Φ : C.Frm)
+    (Df D D' : C.Dv) :
+    βZ Φ Df (D + D') = βZ Φ Df D + βZ Φ Df D'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOne"]
+    m1["SignSymmetry"]
+    m2["PlaceDivisors"]
+    m3["Part01"]
+    m4["DivisorCharacter"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CoefficientDeterminant.DegreeOne](../CoefficientDeterminant/DegreeOne.lean) · [ThetaQuasiPeriodicity.SignSymmetry](SignSymmetry.lean) · [CurveWithForm.PlaceDivisors](../CurveWithForm/PlaceDivisors.lean) · [ThetaQuasiPeriodicity.Part01](Part01.lean) · [ThetaQuasiPeriodicity.DivisorCharacter](DivisorCharacter.lean)
 
 ## Files here
 
@@ -64,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [ThetaQuasiPeriodicity/Main](Main.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) |
 | EffectiveDivisors | 2 | [ThetaQuasiPeriodicity/PrincipalDegree](PrincipalDegree.lean) → [EffectiveDivisors/Part04](../EffectiveDivisors/Part04.lean) |
 | DivisorPair | 1 | [ThetaQuasiPeriodicity/PrincipalDegree](PrincipalDegree.lean) → [DivisorPair/PrincipalDivisors](../DivisorPair/PrincipalDivisors.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

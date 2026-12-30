@@ -16,17 +16,62 @@ One exit from this directory is [FixedVectorCount](FixedVectorCount.lean), impor
 
 [SemilinearMaps/FixedVectorCount](FixedVectorCount.lean) → [DrinfeldLemma/FixedElements](../../FundamentalGroups/DrinfeldLemma/FixedElements.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FixedVectorCount.lean](FixedVectorCount.lean#L131) at line 131
+## Statement of `deriv0`
 
-~~~lean
-theorem count (q : ℕ) {k W : Type} [Field k] [AddCommGroup W] [Module k W]
-~~~
+In this directory, [SemilinearMaps.FixedVectors](FixedVectors.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TensorProduct.lean](TensorProduct.lean#L7) at line 7
+- $( q : \mathbb{N} )$
 
-~~~lean
-theorem ex {R M N : Type} [CommRing R] [AddCommGroup M] [AddCommGroup N] [Module R M]
-~~~
+- $\lbrace k : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{Field} \thinspace k ]$
+
+- $( \mathsf{hq0} : ( q : k ) = 0 )$
+
+- $( a : \mathbb{N} \to k )$
+
+- $( i : \mathbb{N} )$
+
+Here $\mathbf{N1}$ denotes `cyclicChainPolynomial`.
+
+The conclusion is
+
+$$
+\mathsf{derivative} \thinspace ( \mathsf{PadicSections} . K . \mathbf{N1} \thinspace q \thinspace a \thinspace i ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem deriv0
+    (q : ℕ)
+    {k : Type}
+    [Field k]
+    (hq0 : (q : k) = 0)
+    (a : ℕ → k)
+    (i : ℕ) :
+    derivative (PadicSections.K.cyclicChainPolynomial q a i) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CyclicChain"]
+    m1["FixedVectors"]
+    m2["Polynomials"]
+    m3["FixedVectorCount"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[SemilinearFixedVectors.CyclicChain](../../Curves/LinearAlgebra/SemilinearFixedVectors/CyclicChain.lean) · [SemilinearMaps.FixedVectors](FixedVectors.lean) · [SemilinearFixedVectors.Polynomials](../../Curves/LinearAlgebra/SemilinearFixedVectors/Polynomials.lean) · [SemilinearMaps.FixedVectorCount](FixedVectorCount.lean)
 
 ## Files here
 
@@ -54,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Curves | 1 | [SemilinearMaps/TensorProduct](TensorProduct.lean) → [CartierCompatibility/TensorProduct](../../Curves/CartierCompatibility/TensorProduct.lean) |
 | FundamentalGroups | 1 | [SemilinearMaps/FixedVectorCount](FixedVectorCount.lean) → [DrinfeldLemma/FixedElements](../../FundamentalGroups/DrinfeldLemma/FixedElements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,43 @@ One exit from this directory is [VanishingIdealSums](VanishingIdealSums.lean), i
 
 [Branching/VanishingIdealSums](VanishingIdealSums.lean) → [ExactWeights/SenOperatorBound](../../PadicHodgeTheory/ExactWeights/SenOperatorBound.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VanishingIdealSums.lean](VanishingIdealSums.lean#L984) at line 984
+## Statement of `bruhat`
 
-~~~lean
-theorem assemble {Γ Λ : Type} [Group Γ] [Group Λ] (rel : Γ → Λ → Prop) (W0 : Γ →* Matrix δ δ (Ol p))
-~~~
+In this directory, [Branching.BruhatDecomposition](BruhatDecomposition.lean#L39) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [BlockLevels.lean](BlockLevels.lean#L125) at line 125
+- $( h : \mathsf{IsUnit} \thinspace M . \mathsf{det} )$
 
-~~~lean
-theorem branching_holds : NonPolarizableAndCovers.J.Brn := NonPolarizableAndCovers.J.LeviBranching.branching_main
-~~~
+The conclusion is
+
+$$
+\exists u \thinspace s \thinspace u^{\prime} \thinspace \sigma , \mathsf{Uni} \thinspace u \land \mathsf{Uni} \thinspace u^{\prime} \land \mathsf{Mon} \thinspace s \thinspace \sigma \land M = u \cdot s \cdot u^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bruhat
+    (h : IsUnit M.det) :
+    ∃ u s u' σ, Uni u ∧ Uni u' ∧ Mon s σ ∧ M = u * s * u'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BruhatDecomposition"]
+    m1["ReductionAndFlags"]
+    m2["Main"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Branching.BruhatDecomposition](BruhatDecomposition.lean) · [Branching.ReductionAndFlags](ReductionAndFlags.lean) · [NonPolarizable.Main](../../AutomorphicForms/NonPolarizable/Main.lean)
 
 ## Files here
 
@@ -61,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 4 | [Branching/BlockLevels](BlockLevels.lean) → [NonPolarizable/Main](../../AutomorphicForms/NonPolarizable/Main.lean) |
 | PadicHodgeTheory | 1 | [Branching/VanishingIdealSums](VanishingIdealSums.lean) → [ExactWeights/SenOperatorBound](../../PadicHodgeTheory/ExactWeights/SenOperatorBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

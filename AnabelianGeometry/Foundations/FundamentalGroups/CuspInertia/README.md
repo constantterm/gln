@@ -16,11 +16,54 @@ One exit from this directory is [CanonicalCuspElements](CanonicalCuspElements.le
 
 [CuspInertia/CanonicalCuspElements](CanonicalCuspElements.lean) → [GenusZero/InstanceFromSpecialisation](../GenusZero/InstanceFromSpecialisation.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CanonicalCuspElements.lean](CanonicalCuspElements.lean#L33) at line 33
+## Statement of `fixed_a3`
 
-~~~lean
-theorem exists_canonical_cusp_elements : ExistsCanonicalCuspElements := by
-~~~
+In a related module on the import path, [GenusZeroFrobeniusCriterion.TripodExample](../GenusZeroFrobeniusCriterion/TripodExample.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( K : \mathsf{Type} )$
+
+- $[ \mathsf{Field} \thinspace K ]$
+
+Here $\mathbf{N1}$ denotes `GenusZeroFrobeniusCriterion`.
+
+The conclusion is
+
+$$
+\mathsf{Fixed} \thinspace ( \mathbf{N1} . \mathsf{a3} \thinspace K )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fixed_a3
+    (K : Type)
+    [Field K] :
+    Fixed (GenusZeroFrobeniusCriterion.a3 K)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalCuspElements"]
+    m1["TripodExample"]
+    m2["NumberFieldInstance"]
+    m3["CuspsAndInertia"]
+    m4["InstanceFrom<br/>Specialisation"]
+    m5["LocalCriterion"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[CuspInertia.CanonicalCuspElements](CanonicalCuspElements.lean) · [GenusZeroFrobeniusCriterion.TripodExample](../GenusZeroFrobeniusCriterion/TripodExample.lean) · [GenusZero.NumberFieldInstance](../GenusZero/NumberFieldInstance.lean) · [GroupOfPairs.CuspsAndInertia](../GroupOfPairs/CuspsAndInertia.lean) · [GenusZero.InstanceFromSpecialisation](../GenusZero/InstanceFromSpecialisation.lean) · [GenusZeroFrobeniusCriterion.LocalCriterion](../GenusZeroFrobeniusCriterion/LocalCriterion.lean)
 
 ## Files here
 
@@ -47,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | GenusZeroFrobeniusCriterion | 2 | [CuspInertia/CanonicalCuspElements](CanonicalCuspElements.lean) → [GenusZeroFrobeniusCriterion/TripodExample](../GenusZeroFrobeniusCriterion/TripodExample.lean) |
 | GenusZero | 1 | [CuspInertia/CanonicalCuspElements](CanonicalCuspElements.lean) → [GenusZero/InstanceFromSpecialisation](../GenusZero/InstanceFromSpecialisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

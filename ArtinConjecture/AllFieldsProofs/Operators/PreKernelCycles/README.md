@@ -16,11 +16,50 @@ One exit from this directory is [CoboundaryCycles](CoboundaryCycles.lean), impor
 
 [PreKernelCycles/CoboundaryCycles](CoboundaryCycles.lean) → [ValuesOnCycles/Main](../../../AllFields/EveryField/Operators/ValuesOnCycles/Main.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CoboundaryCycles.lean](CoboundaryCycles.lean#L172) at line 172
+## Statement of `above_mono`
 
-~~~lean
-theorem cycle_congr {L : Type} [Fintype L] [Nontrivial L] (e : L → SquareMatrix₁₃ a K × SquareMatrix₁₃ b K) {Y : Set (Mat K (a + b) (a + b))} (f : Fits p j k e Y)
-~~~
+In this directory, [PreKernelCycles.CoboundaryCycles](CoboundaryCycles.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+\lbrace E \thinspace E^{\prime} : \mathsf{Set} \thinspace ( \mathsf{SquareMatrix}_{13} \thinspace a \thinspace K \times \mathsf{SquareMatrix}_{13} \thinspace b \thinspace K ) \rbrace
+$$
+
+- $( h : E \subseteq E^{\prime} )$
+
+The conclusion is
+
+$$
+\mathsf{above} \thinspace k \thinspace E \le \mathsf{above} \thinspace k \thinspace E^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above_mono
+    {E E' : Set (SquareMatrix₁₃ a K × SquareMatrix₁₃ b K)}
+    (h : E ⊆ E') :
+    above k E ≤ above k E'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cycle"]
+    m1["CoboundaryCycles"]
+    m2["KernelFaces.Main"]
+    m3["ValuesOnCycles.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Operators.Cycle](../../../AllFields/EveryField/Operators/Cycle.lean) · [PreKernelCycles.CoboundaryCycles](CoboundaryCycles.lean) · [KernelFaces.Main](../../../AllFields/EveryField/Operators/KernelFaces/Main.lean) · [ValuesOnCycles.Main](../../../AllFields/EveryField/Operators/ValuesOnCycles/Main.lean)
 
 ## Files here
 
@@ -45,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PreKernelCycles/CoboundaryCycles](CoboundaryCycles.lean) → [ValuesOnCycles/Main](../../../AllFields/EveryField/Operators/ValuesOnCycles/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

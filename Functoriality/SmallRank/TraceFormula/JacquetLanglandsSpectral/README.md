@@ -16,17 +16,49 @@ One exit from this directory is [ConvolutionOperators](ConvolutionOperators.lean
 
 [JacquetLanglandsSpectral/ConvolutionOperators](ConvolutionOperators.lean) → [LocalLanglands/FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ConvolutionOperators.lean](ConvolutionOperators.lean#L659) at line 659
+## Statement of `hol_gam`
 
-~~~lean
-theorem massConvolution_of_abelTransform (hS : RealGL2BasicProperties) (hE : AbelTransformEquality) (hJ : AbelInjectivity) (hU : AbelSurjectivity) (hM : AbelMultiplicativity) : MassConvolution :=
-~~~
+In this directory, [JacquetLanglandsSpectral.IteratedIntegration](IteratedIntegration.lean#L874) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L1887) at line 1887
+- $( h : \mathsf{Hol} \thinspace \varphi )$
 
-~~~lean
-theorem cuspidalKernelTraceIdentity_of_cocompactLattice (hX : CompatibleMeasuresExist) (hMC : MassConvolution) (hSep : ProductGroupSeparation) (hLV : KernelCuspidality) (hP : TensorFunctionCalculus) (hS…
-~~~
+The conclusion is
+
+$$
+\forall \gamma \in \Gamma A \thinspace F , \forall g , \varphi \thinspace ( \gamma \cdot g ) = \varphi \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem hol_gam
+    (h : Hol φ) :
+    ∀ γ ∈ ΓA F, ∀ g, φ (γ * g) = φ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["IteratedIntegration"]
+    m2["Main"]
+    m3["UnitaryReduction"]
+    m4["TraceIdentity"]
+    m5["TotallyRealFields"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[JacquetLanglandsSpectral.Statement](Statement.lean) · [JacquetLanglandsSpectral.IteratedIntegration](IteratedIntegration.lean) · [FlathNumberField.Main](../../AutomorphicForms/FlathNumberField/Main.lean) · [StrongMultiplicityOne.UnitaryReduction](../../AutomorphicForms/StrongMultiplicityOne/UnitaryReduction.lean) · [JacquetLanglands.TraceIdentity](../../AutomorphicForms/JacquetLanglands/TraceIdentity.lean) · [JacquetLanglands.TotallyRealFields](../../Statements/JacquetLanglands/TotallyRealFields.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 3 | [JacquetLanglandsSpectral/ConvolutionOperators](ConvolutionOperators.lean) → [JacquetLanglands/TotallyRealFields](../../Statements/JacquetLanglands/TotallyRealFields.lean) |
 | ArtinConjecture | 2 | [JacquetLanglandsSpectral/ConvolutionOperators](ConvolutionOperators.lean) → [NewVector/MirabolicDecomposition](../../../../ArtinConjecture/GaloisFields/PadicGroups/NewVector/MirabolicDecomposition.lean) |
 | Reciprocity | 1 | [JacquetLanglandsSpectral/ConvolutionOperators](ConvolutionOperators.lean) → [LocalLanglands/FiniteExtensions](../../../../Reciprocity/RegularWeight/PadicGroups/LocalLanglands/FiniteExtensions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

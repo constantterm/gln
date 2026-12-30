@@ -16,17 +16,55 @@ One exit from this directory is [CommutingElements](CommutingElements.lean), imp
 
 [TestFunctions/CommutingElements](CommutingElements.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CommutingElements.lean](CommutingElements.lean#L18) at line 18
+## Statement of `st_mul`
 
-~~~lean
-theorem main : AdelicAnalysis.St_cmp → RecurrencesAndSeparation.CoefficientTranslationLinearity → EisensteinSums.ArchimedeanKernelConvolution → OperatorsPassToComplementaryFactor := by
-~~~
+In this directory, [TestFunctions.ComponentRemoval](ComponentRemoval.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CompactSet.lean](CompactSet.lean#L8) at line 8
+- $( C : \mathbf{N1} \thinspace k \thinspace n )$
 
-~~~lean
-theorem main : GeneralLinearForms.AdelicAnalysis.St_bas → GeneralLinearForms.AdelicAnalysis.St_cmp → BallOfRadiusHalfInclusion := by
-~~~
+- $( v : \mathsf{Pl} \thinspace k )$
+
+- $( g \thinspace h : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `AdelicGLComponentProperties`.
+
+The conclusion is
+
+$$
+\mathsf{st} \thinspace v \thinspace ( g \cdot h ) = \mathsf{st} \thinspace v \thinspace g \cdot \mathsf{st} \thinspace v \thinspace h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem st_mul
+    (C : AdelicGLComponentProperties k n)
+    (v : Pl k)
+    (g h : G k n) :
+    st v (g * h) = st v g * st v h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerCoefficient"]
+    m1["ComponentRemoval"]
+    m2["FactorOffPlace"]
+    m3["LocalEmbeddingContinuity"]
+    m4["Assembly"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[EisensteinSums.WhittakerCoefficient](../../../EisensteinSums/WhittakerCoefficient.lean) · [TestFunctions.ComponentRemoval](ComponentRemoval.lean) · [GammaMultiplicativity.FactorOffPlace](../../../GammaMultiplicativity/FactorOffPlace.lean) · [PeriodLemmas.LocalEmbeddingContinuity](../../PeriodLemmas/LocalEmbeddingContinuity.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean)
 
 ## Files here
 
@@ -77,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalMaassForms | 1 | [TestFunctions/ProductDichotomy](ProductDichotomy.lean) → [ClassicalMaassForms/CompactMean](../../ClassicalMaassForms/CompactMean.lean) |
 | EulerFactorization | 1 | [TestFunctions/UnipotentProduct](UnipotentProduct.lean) → [EulerFactorization/UnipotentCharacter](../EulerFactorization/UnipotentCharacter.lean) |
 | LevelCuts | 1 | [TestFunctions/ProductDichotomy](ProductDichotomy.lean) → [LevelCuts/DeterminantCharacterValues](../../LevelCuts/DeterminantCharacterValues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

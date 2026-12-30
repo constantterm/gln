@@ -16,17 +16,47 @@ One exit from this directory is [Twist](Twist.lean), imported by [Families/Value
 
 [SingleForm/Twist](Twist.lean) → [Values/OneForm](../../Families/Values/OneForm.lean) → … 13 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Twist.lean](Twist.lean#L32) at line 32
+## Statement of `mp_apply`
 
-~~~lean
-theorem twist_twist_eq (h : HasWt B π.G χ k) : twist B (twist B π ν) χ = twist B π (ν * χ) := by
-~~~
+In this directory, [SingleForm.IntegralEigenvalue](IntegralEigenvalue.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Level.lean](Level.lean#L44) at line 44
+- $( s \thinspace a )$
 
-~~~lean
-theorem Fine.exists_isInt [Nonempty P] (hJ : Fine Q 𝒱 e J) (sum : ∑ i, 𝒱.wt i = 0) {M} (lat : IsLat (𝒦 := 𝒦) (𝒱 := 𝒱) M) {C : Fam.Coef p}
-~~~
+The conclusion is
+
+$$
+\mathsf{mp} \thinspace l \thinspace \eta \thinspace s \thinspace a = l \thinspace ( \eta \thinspace s \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mp_apply
+    (s a) :
+    mp l η s a = l (η s a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ArtinMapLemmas"]
+    m1["IntegralEigenvalue"]
+    m2["CohomologyClasses"]
+    m3["ComplexModel"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaOperator.ArtinMapLemmas](../ArtinMapLemmas.lean) · [SingleForm.IntegralEigenvalue](IntegralEigenvalue.lean) · [ZetaOperator.CohomologyClasses](../CohomologyClasses.lean) · [CohomologyClasses.ComplexModel](../CohomologyClasses/ComplexModel.lean) · [SingleForm.Level](Level.lean)
 
 ## Files here
 
@@ -59,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Families | 2 | [SingleForm/Level](Level.lean) → [Values/OneForm](../../Families/Values/OneForm.lean) |
 | Complements | 1 | [SingleForm/Twist](Twist.lean) → [Sign/Twist](../../../Complements/LinearMethod/ZetaOperator/Sign/Twist.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

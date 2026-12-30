@@ -16,17 +16,46 @@ One exit from this directory is [Statements](Statements.lean), imported by [Wild
 
 [FormalResidue/Statements](Statements.lean) → [LaurentExpansion/Main](../LaurentExpansion/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statements.lean](Statements.lean#L8) at line 8
+## Statement of `discPrimitiveValues_holds`
 
-~~~lean
-def IsAdicSeriesValue {O : Type u} [CommRing O] (π : O) (f : PowerSeries O) (a c : O) : Prop :=
-~~~
+In this directory, [FormalResidue.Value](Value.lean#L9) gives the following theorem. Section variables and instances remain in scope.
 
-From [Completeness.lean](Completeness.lean#L117) at line 117
+Here $\mathbf{N1}$ denotes `DiscPrimitiveValues`.
 
-~~~lean
-theorem padicComplexInt_isAdicComplete : PadicSections.Y.PadicComplexIntAdicComplete := by
-~~~
+The conclusion is
+
+$$
+\mathsf{PadicSections} . Y . \mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem discPrimitiveValues_holds :
+    PadicSections.Y.DiscPrimitiveValues
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements"]
+    m1["Value"]
+    m2["ValueDerivative"]
+    m3["ValueMul"]
+    m4["FromGeometricStatement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FormalResidue.Statements](Statements.lean) · [FormalResidue.Value](Value.lean) · [FormalResidue.ValueDerivative](ValueDerivative.lean) · [FormalResidue.ValueMul](ValueMul.lean) · [NonTorsion.FromGeometricStatement](../NonTorsion/FromGeometricStatement.lean)
 
 ## Files here
 
@@ -66,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | NonTorsion | 11 | [FormalResidue/Statements](Statements.lean) → [NonTorsion/GeometricStages](../NonTorsion/GeometricStages.lean) |
 | LaurentExpansion | 1 | [FormalResidue/Statements](Statements.lean) → [LaurentExpansion/Main](../LaurentExpansion/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

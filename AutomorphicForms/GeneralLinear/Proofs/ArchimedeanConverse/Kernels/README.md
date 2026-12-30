@@ -16,17 +16,45 @@ One exit from this directory is [Dual](Dual.lean), imported by [GeneralLinear/Ev
 
 [Kernels/Dual](Dual.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Dual.lean](Dual.lean#L27) at line 27
+## Statement of `conj_additiveChar_eq_neg`
 
-~~~lean
-theorem main : RealKernelWithBumpAndCutoff → ConvolvedWhittakerFunctionBound → GodementJacquetEquationOfConvolution → RealPlaceWhittakerKernels := by
-~~~
+In this directory, [Kernels.Dual](Dual.lean#L20) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L11) at line 11
+- $( x : \mathbb{R} )$
 
-~~~lean
-theorem main : ArchimedeanParameters.TotallyRealArchimedeanIdentification → EisensteinSums.ArchimedeanHaarUnimodular → EisensteinSums.St_kern → ArchimedeanWhittakerIntegrals.St_hg → RealKernelWithBumpAn…
-~~~
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace ( \mathsf{ek} \thinspace x ) = \mathsf{ek} \thinspace ( - x )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_additiveChar_eq_neg
+    (x : ℝ) :
+    conj (ek x) = ek (-x)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CentralCharacterBound"]
+    m1["Dual"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Kernels.CentralCharacterBound](CentralCharacterBound.lean) · [Kernels.Dual](Dual.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -69,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 5 | [Kernels/Dual](Dual.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

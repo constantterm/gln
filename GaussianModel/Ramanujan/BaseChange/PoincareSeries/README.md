@@ -16,17 +16,49 @@ One exit from this directory is [FundamentalDomain](FundamentalDomain.lean), imp
 
 [PoincareSeries/FundamentalDomain](FundamentalDomain.lean) → [PoincareSeries/Series](../../../../AutomorphicForms/UnramifiedPlaces/Rigidity/PoincareSeries/Series.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FundamentalDomain.lean](FundamentalDomain.lean#L85) at line 85
+## Statement of `mem_unipotents`
 
-~~~lean
-theorem exists_subset_slab_of_isCompact₂ (c : IsCompact C) : ∃ T, C ⊆ boundedDeterminantSet₂ n E T := c.exists_bound_of_continuousOn continuous_detPos.continuousOn
-~~~
+In this directory, [PoincareSeries.UnipotentDomain](UnipotentDomain.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L133) at line 133
+- $\lbrace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace E \rbrace$
 
-~~~lean
-theorem IsSeed.dense (s : IsSeed a F) (u : IsUnramified v F) (p : 0 < ε) :
-~~~
+The conclusion is
+
+$$
+\gamma \in \mathsf{unipotents} \thinspace n \thinspace E \leftrightarrow \exists y , \mathsf{upper} \thinspace y = \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_unipotents
+    {γ : GL (Fin n) E} :
+    γ ∈ unipotents n E ↔ ∃ y, upper y = γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentGroup"]
+    m1["UnipotentDomain"]
+    m2["Defs"]
+    m3["CuspVolume"]
+    m4["GlobalCoefficient"]
+    m5["Unfolding"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[PoincareSeries.UnipotentGroup](UnipotentGroup.lean) · [PoincareSeries.UnipotentDomain](UnipotentDomain.lean) · [BaseChange.Defs](../Defs.lean) · [PoincareSeries.CuspVolume](CuspVolume.lean) · [Whittaker.GlobalCoefficient](../Whittaker/GlobalCoefficient.lean) · [KuznetsovComparison.Unfolding](../KuznetsovComparison/Unfolding.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SpectralTheory | 4 | [PoincareSeries/Main](Main.lean) → [SpectralTheory/Main](../SpectralTheory/Main.lean) |
 | Whittaker | 3 | [PoincareSeries/UnipotentDomain](UnipotentDomain.lean) → [Whittaker/GlobalCoefficient](../Whittaker/GlobalCoefficient.lean) |
 | AllRanks | 2 | [PoincareSeries/WhittakerRepresentation](WhittakerRepresentation.lean) → [ThetaLift/WhittakerSupport](../../../AllRanks/ThetaLift/WhittakerSupport.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

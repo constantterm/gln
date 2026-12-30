@@ -16,17 +16,52 @@ One exit from this directory is [LocalQuadraticNorms](LocalQuadraticNorms.lean),
 
 [QuaternionComparison/LocalQuadraticNorms](LocalQuadraticNorms.lean) → [JacquetLanglands/Main](../../AutomorphicForms/JacquetLanglands/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LocalQuadraticNorms.lean](LocalQuadraticNorms.lean#L434) at line 434
+## Statement of `h90`
 
-~~~lean
-theorem HilbertGaloisRepresentation.exists_quaternion_parameters : HilbertGaloisRepresentation.QuaternionParametersExist := HilbertGaloisRepresentation.LocalQuadraticNorms.quaternionParametersExist_holds
-~~~
+In this directory, [QuaternionComparison.MainInvolution](MainInvolution.lean#L652) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QuadraticEmbeddings.lean](QuadraticEmbeddings.lean#L781) at line 781
+- $\lbrace u : d . K \rbrace$
 
-~~~lean
-theorem reducedNorm_pos_of_neg (φ : d.K →+* ℂ) {a b : d.F} (ha : reF d φ a < 0) (hb : reF d φ b < 0) (x : ℍ[d.F,a,0,b])
-~~~
+- $( h : \mathsf{star} \thinspace u \cdot u = 1 )$
+
+The conclusion is
+
+$$
+\exists z : d . K , z \ne 0 \land \mathsf{star} \thinspace z = u \cdot z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem h90
+    {u : d.K}
+    (h : star u * u = 1) :
+    ∃ z : d.K, z ≠ 0 ∧ star z = u * z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimilitudeGroups"]
+    m1["MainInvolution"]
+    m2["Main"]
+    m3["SimilitudeFactor"]
+    m4["QuadraticEmbeddings"]
+    m5["TorusElement"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[QuaternionComparison.SimilitudeGroups](SimilitudeGroups.lean) · [QuaternionComparison.MainInvolution](MainInvolution.lean) · [UnitarySimilitudeGroup.Main](../../Adeles/UnitarySimilitudeGroup/Main.lean) · [UnitarySimilitudeGroup.SimilitudeFactor](../../Adeles/UnitarySimilitudeGroup/SimilitudeFactor.lean) · [QuaternionComparison.QuadraticEmbeddings](QuadraticEmbeddings.lean) · [QuaternionComparison.TorusElement](TorusElement.lean)
 
 ## Files here
 
@@ -67,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GaloisRepresentations | 9 | [QuaternionComparison/AbstractComparison](AbstractComparison.lean) → [ShimuraCurve/Main](../../GaloisRepresentations/ShimuraCurve/Main.lean) |
 | AutomorphicForms | 4 | [QuaternionComparison/LocalQuadraticNorms](LocalQuadraticNorms.lean) → [JacquetLanglands/Main](../../AutomorphicForms/JacquetLanglands/Main.lean) |
 | LocalMatchingGL2 | 2 | [QuaternionComparison/WeightedOrbitSums](WeightedOrbitSums.lean) → [LocalMatchingGL2/EulerPoincareFunction](../LocalMatchingGL2/EulerPoincareFunction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,62 @@ One exit from this directory is [RootsOfUnityDifferences](RootsOfUnityDifference
 
 [RootsOfUnityReduction/RootsOfUnityDifferences](RootsOfUnityDifferences.lean) → [FixedFieldValuation/PthRootNearOne](../../InertiaProjectivity/FixedFieldValuation/PthRootNearOne.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsOfUnityDifferences.lean](RootsOfUnityDifferences.lean#L47) at line 47
+## Statement of `exists_eval_eq_of_mem_levelRootsIntegralSpan`
 
-~~~lean
-theorem norm_sub_rootsOfUnity_eq_one {M : ℕ} (hpM : ¬ p ∣ M) {u v : PadicAlgCl p} (hu : u ^ M = 1)
-~~~
+In this directory, [RootsOfUnityReduction.MinimalPolynomial](MinimalPolynomial.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [MinimalPolynomial.lean](MinimalPolynomial.lean#L73) at line 73
+- $\lbrace M : \mathbb{N} \rbrace$
 
-~~~lean
-theorem K0_discrete_of_Irr (h : residuePowersIndependent p) :
-~~~
+- $[ \mathsf{NeZero} \thinspace M ]$
+
+- $\lbrace \zeta : \mathsf{PadicAlgCl} \thinspace p \rbrace$
+
+- $( h \zeta : \mathbf{N1} \thinspace \zeta \thinspace M )$
+
+- $\lbrace b : \mathsf{PadicAlgCl} \thinspace p \rbrace$
+
+- $( \mathsf{hb} : b \in \mathbf{N2} \thinspace p \thinspace M )$
+
+Here $\mathbf{N1}$ denotes `IsPrimitiveRoot`, $\mathbf{N2}$ denotes `levelRootsIntegralSpan`, $\mathbf{N3}$ denotes `_`, $\mathbf{N4}$ denotes `padicIntToAlgClosure`.
+
+The conclusion is
+
+$$
+\exists q : \mathsf{Polynomial} \thinspace \mathbb{Z} \mathbf{N3} [ p ] , b = q . \mathsf{eval}_{2} \thinspace ( \mathbf{N4} \thinspace p ) \thinspace \zeta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_eval_eq_of_mem_levelRootsIntegralSpan
+    {M : ℕ}
+    [NeZero M]
+    {ζ : PadicAlgCl p}
+    (hζ : IsPrimitiveRoot ζ M)
+    {b : PadicAlgCl p}
+    (hb : b ∈ levelRootsIntegralSpan p M) :
+    ∃ q : Polynomial ℤ_[p], b = q.eval₂ (padicIntToAlgClosure p) ζ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteLevel"]
+    m1["MinimalPolynomial"]
+    m2["IrreducibleReduction"]
+    m3["Lemmas"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[RootsOfUnityReduction.FiniteLevel](FiniteLevel.lean) · [RootsOfUnityReduction.MinimalPolynomial](MinimalPolynomial.lean) · [CyclotomicReduction.IrreducibleReduction](../../PadicGaloisTowers/CyclotomicReduction/IrreducibleReduction.lean) · [AffineCurveAndLocalFields.Lemmas](../../../ProPGrothendieckConjecture/CurvesOverTowers/AffineCurveAndLocalFields/Lemmas.lean)
 
 ## Files here
 
@@ -54,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicGaloisTowers | 2 | [RootsOfUnityReduction/MinimalPolynomial](MinimalPolynomial.lean) → [CyclotomicReduction/IrreducibleReduction](../../PadicGaloisTowers/CyclotomicReduction/IrreducibleReduction.lean) |
 | InertiaProjectivity | 1 | [RootsOfUnityReduction/RootsOfUnityDifferences](RootsOfUnityDifferences.lean) → [FixedFieldValuation/PthRootNearOne](../../InertiaProjectivity/FixedFieldValuation/PthRootNearOne.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,46 @@ One exit from this directory is [Saturation](Saturation.lean), imported by [Patc
 
 [SpecialPointSaturation/Saturation](Saturation.lean) → [Points/Sheet](../../../AllFields/PatchedComplexes/Points/Sheet.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Saturation.lean](Saturation.lean#L317) at line 317
+## Statement of `exists_side`
 
-~~~lean
-theorem at_sat (a : At Pa σ 𝔤 c) (sp : σ.IsReflectionTransition v i ρ) (off : σ.Off (j + 1) (𝔤.comap σ.π)) (coll : σ.coll v i ≤ 𝔤.comap σ.π) {e : ℕ → Bool}
-~~~
+In this directory, [SpecialPointSaturation.Saturation](Saturation.lean#L153) gives the following theorem. Section variables and instances remain in scope.
+
+The conclusion is
+
+$$
+( \exists u : S . \mathsf{primes} , u . 1 . \mathsf{place} \in E . P ) \land \exists u : S . \mathsf{primes} , u . 1 . \mathsf{place} \notin E . P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_side :
+    (∃ u : S.primes, u.1.place ∈ E.P) ∧ ∃ u : S.primes, u.1.place ∉ E.P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SpecialPointDefs"]
+    m1["Saturation"]
+    m2["InitialPointLemmas"]
+    m3["PointsAndMoments"]
+    m4["Sheet"]
+    m5["ReflectedModules"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.SpecialPointDefs](../../../AllFields/PatchedComplexes/Points/SpecialPointDefs.lean) · [SpecialPointSaturation.Saturation](Saturation.lean) · [Monodromy.InitialPointLemmas](../../../AllFields/Monodromy/InitialPointLemmas.lean) · [Monodromy.PointsAndMoments](../../../AllFields/Monodromy/PointsAndMoments.lean) · [Points.Sheet](../../../AllFields/PatchedComplexes/Points/Sheet.lean) · [SmoothCrossing.ReflectedModules](../../../AllFields/PatchedComplexes/SmoothCrossing/ReflectedModules.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 2 | [SpecialPointSaturation/Saturation](Saturation.lean) → [Points/Sheet](../../../AllFields/PatchedComplexes/Points/Sheet.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

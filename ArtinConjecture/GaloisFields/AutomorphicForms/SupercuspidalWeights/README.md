@@ -16,17 +16,57 @@ One exit from this directory is [ChoiceIndependence](ChoiceIndependence.lean), i
 
 [SupercuspidalWeights/ChoiceIndependence](ChoiceIndependence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ChoiceIndependence.lean](ChoiceIndependence.lean#L7) at line 7
+## Statement of `whittakerModel_congr_iso`
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mt.localValueUniqueClaim_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mt.LocalValueUniqueClaim := by
-~~~
+In this directory, [SupercuspidalWeights.WhittakerUniqueness](WhittakerUniqueness.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L5) at line 5
+- $\lbrace \sigma \thinspace \tau : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace n \rbrace$
 
-~~~lean
-theorem ArtinGalois.AutomorphicHeckeAnalysis.Mz.ramifiedPlacesOfEllipticParameter_holds : ArtinGalois.AutomorphicHeckeAnalysis.Mz.RamifiedPlacesOfEllipticParameter := by
-~~~
+- $( h : \sigma . \mathsf{Iso} \thinspace \tau )$
+
+- $( \psi : \mathsf{AddChar} \thinspace x . K \thinspace \mathsf{Circle} )$
+
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\sigma . \mathsf{Wh} \thinspace \psi = \tau . \mathsf{Wh} \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem whittakerModel_congr_iso
+    {σ τ : LocalCorrespondence.Irr x n}
+    (h : σ.Iso τ)
+    (ψ : AddChar x.K Circle) :
+    σ.Wh ψ = τ.Wh ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KirillovProducts"]
+    m1["WhittakerUniqueness"]
+    m2["Main"]
+    m3["NewtonUniqueness"]
+    m4["ChoiceIndependence"]
+    m5["ConjugateDual02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SupercuspidalWeights.KirillovProducts](KirillovProducts.lean) · [SupercuspidalWeights.WhittakerUniqueness](WhittakerUniqueness.lean) · [AutomorphicRepresentations.Main](../../../../Functoriality/Statements/Assembly/AutomorphicRepresentations/Main.lean) · [SatakeData.NewtonUniqueness](../../HeckeAlgebras/SatakeData/NewtonUniqueness.lean) · [SupercuspidalWeights.ChoiceIndependence](ChoiceIndependence.lean) · [LocalComponents.ConjugateDual02](../LocalComponents/ConjugateDual02.lean)
 
 ## Files here
 
@@ -67,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalComponents | 4 | [SupercuspidalWeights/IsomorphismInvariance](IsomorphismInvariance.lean) → [LocalComponents/SupercuspidalWhittaker](../LocalComponents/SupercuspidalWhittaker.lean) |
 | LFunctions | 2 | [SupercuspidalWeights/IsomorphismInvariance](IsomorphismInvariance.lean) → [SupercuspidalPlaces/FamilyMember](../../LFunctions/SupercuspidalPlaces/FamilyMember.lean) |
 | SolubleLayers | 2 | [SupercuspidalWeights/ChoiceIndependence](ChoiceIndependence.lean) → [Assembly/Part01](../../../SolubleLayers/LinearMethod/Assembly/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

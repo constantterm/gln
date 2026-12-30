@@ -16,17 +16,53 @@ One exit from this directory is [UniformBound](UniformBound.lean), imported by [
 
 [Growth/UniformBound](UniformBound.lean) → [Polarisation/Volumes](../../MainTheorem/Boundary/Polarisation/Volumes.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UniformBound.lean](UniformBound.lean#L102) at line 102
+## Statement of `exists_fits`
 
-~~~lean
-theorem Legs.hasGraphs [RamanujanBound.IsHard (lin K)] : letI T := l.tower S fast; HasGraphs T.ρ T.Pos atTop T.h T.pencil :=
-~~~
+In this directory, [Growth.InductionStep](InductionStep.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RayPowers.lean](RayPowers.lean#L109) at line 109
+- $( v : 0 \lt X . \mathsf{vol} \thinspace D )$
 
-~~~lean
-theorem exists_amplify (e : ℕ) (z : 0 < η) (one : η ≤ 1) (p : 0 < δ) : ∃ A > 0, ∀ {K F : Type} [OpField K] [OpField F] [Consts K F] [Serves K F] (W : Ray K F 0 1 0), ∀ μ > 0,
-~~~
+- $( \chi : E )$
+
+- $( M : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists a , \mathsf{Fits} \thinspace X \thinspace D \thinspace \chi \thinspace a \land ( a \lt M \to \neg \mathsf{Fits} \thinspace X \thinspace D \thinspace \chi \thinspace ( a + 1 ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_fits
+    (v : 0 < X.vol D)
+    (χ : E)
+    (M : ℕ) :
+    ∃ a, Fits X D χ a ∧ (a < M → ¬Fits X D χ (a + 1))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RayPowers"]
+    m1["InductionStep"]
+    m2["Growth"]
+    m3["Main"]
+    m4["UniformBound"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Growth.RayPowers](RayPowers.lean) · [Growth.InductionStep](InductionStep.lean) · [Pigeonhole.Growth](../Pigeonhole/Growth.lean) · [Pigeonhole.Main](../Pigeonhole/Main.lean) · [Growth.UniformBound](UniformBound.lean)
 
 ## Files here
 
@@ -58,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | MainTheorem | 3 | [Growth/UniformBound](UniformBound.lean) → [Polarisation/Volumes](../../MainTheorem/Boundary/Polarisation/Volumes.lean) |
 | QuantitativeTransport | 2 | [Growth/UniformBound](UniformBound.lean) → [Growth/Defs](../../QuantitativeTransport/Growth/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

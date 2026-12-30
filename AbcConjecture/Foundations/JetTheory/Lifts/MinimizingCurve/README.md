@@ -16,17 +16,50 @@ One exit from this directory is [Degree](Degree.lean), imported by [JetTheory/Li
 
 [MinimizingCurve/Degree](Degree.lean) → [Lifts/MinimizingCurve](../MinimizingCurve.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Degree.lean](Degree.lean#L202) at line 202
+## Statement of `defect_bot`
 
-~~~lean
-theorem exists_harderNarasimhan_filtration (hν : Spread ν π) (hϑ : 0 < ϑ) (hR : 0 ≤ R) (hπ : 2 * R * π ≤ ϑ) (hz : ∀ i, InRange (z i) R) :
-~~~
+In this directory, [MinimizingCurve.ValuedLatticeIncrements](ValuedLatticeIncrements.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ValuedLatticeIncrements.lean](ValuedLatticeIncrements.lean#L111) at line 111
+- $( \mathsf{hg} : \mathsf{Incr} \thinspace R \thinspace g )$
 
-~~~lean
-theorem inRange (hg : Incr R g) {h : Fil L} (htop : g ⊤ ≤ ip (ind ⊤) h)
-~~~
+- $( V : L )$
+
+The conclusion is
+
+$$
+\mathsf{defect} \thinspace R \thinspace g \thinspace V \thinspace \bot = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem defect_bot
+    (hg : Incr R g)
+    (V : L) :
+    defect R g V ⊥ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedRange"]
+    m1["ValuedLatticeIncrements"]
+    m2["Degree"]
+    m3["LatticeSubmodular<br/>Regularization"]
+    m4["MinimizingCurve"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[MinimizingCurve.BoundedRange](BoundedRange.lean) · [MinimizingCurve.ValuedLatticeIncrements](ValuedLatticeIncrements.lean) · [MinimizingCurve.Degree](Degree.lean) · [MinimizingCurve.LatticeSubmodularRegularization](LatticeSubmodularRegularization.lean) · [Lifts.MinimizingCurve](../MinimizingCurve.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MinimizingCurve.lean | 1 | [MinimizingCurve/Degree](Degree.lean) → [Lifts/MinimizingCurve](../MinimizingCurve.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

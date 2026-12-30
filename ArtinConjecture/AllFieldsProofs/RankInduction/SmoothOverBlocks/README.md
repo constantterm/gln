@@ -16,17 +16,46 @@ One exit from this directory is [GenericPoint](GenericPoint.lean), imported by [
 
 [SmoothOverBlocks/GenericPoint](GenericPoint.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GenericPoint.lean](GenericPoint.lean#L184) at line 184
+## Statement of `exists_off`
 
-~~~lean
-theorem p_notMem {S : D.K.Lev} {𝔶 : Ideal (𝒰 O D.K (2 * D.b))} (U : IsUnobstructed₃ 𝔶 S) {𝔠 : Cond D.K} (h : 𝔠.At 𝔶) (h0 : ¬ 𝔠.modp) :
-~~~
+In this directory, [SmoothOverBlocks.Lift](Lift.lean#L114) gives the following theorem. Section variables and instances remain in scope.
 
-From [Smooth.lean](Smooth.lean#L18) at line 18
+Here $\mathbf{N1}$ denotes `DistinguishedWildPrimes`.
 
-~~~lean
-theorem smoothAt_local_over_triangularBlocks {𝔭 : Ideal (𝕃 O D.K (2 * D.b))} (q : 𝔭.IsPrime) (l : (blk D 0).loc O (2 * D.b) ≤ 𝔭)
-~~~
+The conclusion is
+
+$$
+\exists v : \mathsf{WildPrime} \thinspace D . K , v \notin \mathbf{N1} \thinspace D
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_off :
+    ∃ v : WildPrime D.K, v ∉ DistinguishedWildPrimes D
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Replacement"]
+    m1["Lift"]
+    m2["BaseField"]
+    m3["Loci"]
+    m4["Smooth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[SmoothOverBlocks.Replacement](Replacement.lean) · [SmoothOverBlocks.Lift](Lift.lean) · [EveryField.BaseField](../../../AllFields/EveryField/BaseField.lean) · [RankInduction.Loci](../../../AllFields/EveryField/RankInduction/Loci.lean) · [SmoothOverBlocks.Smooth](Smooth.lean)
 
 ## Files here
 
@@ -54,5 +83,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [SmoothOverBlocks/GenericPoint](GenericPoint.lean) → [RankInduction/BlockSpace](../../../AllFields/EveryField/RankInduction/BlockSpace.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

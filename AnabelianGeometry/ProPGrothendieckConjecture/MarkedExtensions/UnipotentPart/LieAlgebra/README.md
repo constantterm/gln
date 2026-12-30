@@ -16,17 +16,42 @@ One exit from this directory is [Logarithm](Logarithm.lean), imported by [Monodr
 
 [LieAlgebra/Logarithm](Logarithm.lean) → [LemmasPart01/Part05](../../../Monodromy/LemmasPart01/Part05.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Logarithm.lean](Logarithm.lean#L112) at line 112
+## Statement of `inv_prime_pos_and_le_half`
 
-~~~lean
-theorem sub_one_mem_of_log_mem (S : NonUnitalSubalgebra ℚ_[p] M) (h : ‖u - 1‖ ≤ (p : ℝ)⁻¹ ^ 2) (a : laL p u A) (k : A ∈ S) : u - 1 ∈ S := by
-~~~
+In this directory, [LieAlgebra.Logarithm](Logarithm.lean#L7) gives the following theorem. Section variables and instances remain in scope.
 
-From [TangentMaps.lean](TangentMaps.lean#L137) at line 137
+The conclusion is
 
-~~~lean
-theorem tangentMaps_statement_holds : LA := by
-~~~
+$$
+0 \lt ( p : \mathbb{R} )^{-1} \land ( p : \mathbb{R} )^{-1} \le 2^{-1} \land p \cdot ( p : \mathbb{R} )^{-1} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem inv_prime_pos_and_le_half :
+    0 < (p : ℝ)⁻¹ ∧ (p : ℝ)⁻¹ ≤ 2⁻¹ ∧ p * (p : ℝ)⁻¹ = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["UnipotentPartStatements"]
+    m1["Logarithm"]
+    m2["TangentMaps"]
+    m3["Part05"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[MarkedExtensions.UnipotentPartStatements](../../UnipotentPartStatements.lean) · [LieAlgebra.Logarithm](Logarithm.lean) · [LieAlgebra.TangentMaps](TangentMaps.lean) · [LemmasPart01.Part05](../../../Monodromy/LemmasPart01/Part05.lean)
 
 ## Files here
 
@@ -62,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | InfiniteGeometricImage | 3 | [LieAlgebra/TangentMaps](TangentMaps.lean) → [Weights/Part01](../../../InfiniteGeometricImage/WeightsOfLogarithms/Weights/Part01.lean) |
 | Monodromy | 2 | [LieAlgebra/Logarithm](Logarithm.lean) → [LemmasPart01/Part05](../../../Monodromy/LemmasPart01/Part05.lean) |
 | VirtuallySolubleAction | 1 | [LieAlgebra/TangentMaps](TangentMaps.lean) → [MatrixLogarithm/LieAlgebra](../../../VirtuallySolubleAction/Logarithms/MatrixLogarithm/LieAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

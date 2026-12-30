@@ -16,17 +16,54 @@ One exit from this directory is [WeilSchmidt](WeilSchmidt.lean), imported by [Cu
 
 [MarkedCurves/WeilSchmidt](WeilSchmidt.lean) → [WeilBound/Reformulation](../../Curves/WeilBound/Reformulation.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeilSchmidt.lean](WeilSchmidt.lean#L14) at line 14
+## Statement of `den_iff_isDensePlaceSet`
 
-~~~lean
-def pic0Set (k L : Type) [Field k] [Field L] [Algebra k L] : Set (Pic k L) :=
-~~~
+In this directory, [MarkedCurves.GenusZero](GenusZero.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenusZero.lean](GenusZero.lean#L76) at line 76
+- $( p : \mathbb{N} )$
 
-~~~lean
-theorem den_iff_isDensePlaceSet (p : ℕ) (D : HE.Datum K) : HE.Den p D ↔ IsDensePlaceSet p D.PL := Iff.rfl
-~~~
+- $( D : \mathsf{HE} . \mathsf{Datum} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `IsDensePlaceSet`.
+
+The conclusion is
+
+$$
+\mathsf{HE} . \mathsf{Den} \thinspace p \thinspace D \leftrightarrow \mathbf{N1} \thinspace p \thinspace D . \mathsf{PL}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem den_iff_isDensePlaceSet
+    (p : ℕ)
+    (D : HE.Datum K) :
+    HE.Den p D ↔ IsDensePlaceSet p D.PL
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbsoluteGaloisGroup"]
+    m1["GenusZero"]
+    m2["Basic"]
+    m3["GenusByGenus"]
+    m4["GenusZeroReduction"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ProLReconstruction.AbsoluteGaloisGroup](../ProLReconstruction/AbsoluteGaloisGroup.lean) · [MarkedCurves.GenusZero](GenusZero.lean) · [GenericTower.Basic](../../FundamentalGroups/GenericTower/Basic.lean) · [MarkedCurves.GenusByGenus](GenusByGenus.lean) · [MarkedCurves.GenusZeroReduction](GenusZeroReduction.lean) · [GenusZero.Defs](../../FundamentalGroups/GenusZero/Defs.lean)
 
 ## Files here
 
@@ -78,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 19 | [MarkedCurves/WeilSchmidt](WeilSchmidt.lean) → [WeilBound/Reformulation](../../Curves/WeilBound/Reformulation.lean) |
 | ModuliSpaces | 8 | [MarkedCurves/AllGeneraReduction](AllGeneraReduction.lean) → [TowerGroups/PairStatements](../../ModuliSpaces/TowerGroups/PairStatements.lean) |
 | GaloisRepresentations | 7 | [MarkedCurves/GroupRingFunctions](GroupRingFunctions.lean) → [EigenvalueRatio/LFunctionRationality](../../GaloisRepresentations/EigenvalueRatio/LFunctionRationality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Asse
 
 [Theta/Main](Main.lean) → [Assembly/RiemannHypothesis](../Assembly/RiemannHypothesis.lean) → [Foundations/RiemannHypothesisAndCodes](../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `exists_class`
 
-~~~lean
-theorem weilBound [CodesGiveWeil] : WeilBound K := weilBound_of_flows fun N n => by
-~~~
+In this directory, [Theta.FaithfulCodes](FaithfulCodes.lean#L89) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Rational.lean](Rational.lean#L24) at line 24
+- $[ \mathsf{PrimeFacts} \thinspace K ]$
 
-~~~lean
-theorem finite_ker (lie : Z.Lie) : Finite Z.ker := by
-~~~
+The conclusion is
+
+$$
+\exists u : \mathsf{Ideles} . \mathsf{Class} \thinspace K , \mathsf{pos} \thinspace u = 0 \land u \ne 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_class
+    [PrimeFacts K] :
+    ∃ u : Ideles.Class K, pos u = 0 ∧ u ≠ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ThetaCode"]
+    m1["FaithfulCodes"]
+    m2["Primes"]
+    m3["WeilInequality"]
+    m4["Rational"]
+    m5["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Theta.ThetaCode](ThetaCode.lean) · [Theta.FaithfulCodes](FaithfulCodes.lean) · [Reduction.Primes](../Sheaves/Reduction/Primes.lean) · [Theta.WeilInequality](WeilInequality.lean) · [Theta.Rational](Rational.lean) · [RayClass.Defs](../../RankTwo/BaseField/RayClass/Defs.lean)
 
 ## Subdirectories
 
@@ -80,5 +112,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PCurvature | 9 | [Marks/Main](Marks/Main.lean) → [Code/Marks](../../../PCurvature/Hull/Unit/Code/Marks.lean) |
 | MaassForms | 7 | [Marks/Bits](Marks/Bits.lean) → [LargeMatrices/Rescaling](../../MaassForms/AdicConstants/LargeMatrices/Rescaling.lean) |
 | RankTwo | 5 | [Theta/FaithfulCodes](FaithfulCodes.lean) → [RayClass/Defs](../../RankTwo/BaseField/RayClass/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

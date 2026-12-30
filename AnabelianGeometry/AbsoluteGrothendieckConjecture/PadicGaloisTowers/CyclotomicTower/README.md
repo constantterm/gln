@@ -16,17 +16,58 @@ One exit from this directory is [CyclotomicCharacterSurjective](CyclotomicCharac
 
 [CyclotomicTower/CyclotomicCharacterSurjective](CyclotomicCharacterSurjective.lean) → [MetabelianRigidity/CyclotomicCharacter](../../JacobiSumWeights/MetabelianRigidity/CyclotomicCharacter.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CyclotomicCharacterSurjective.lean](CyclotomicCharacterSurjective.lean#L29) at line 29
+## Statement of `aeval_cyclotomic_primitiveRoot_eq_zero`
 
-~~~lean
-theorem cyclotomicCharacterSurjectiveMod_of_galoisAut (galK : AbsoluteGrothendieck.PadicGaloisTowers.Gal.galoisAutInducedByInertia p) : cyclotomicCharacterSurjectiveMod p := by
-~~~
+In this directory, [CyclotomicTower.Level](Level.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Norm.lean](Norm.lean#L35) at line 35
+- $\lbrace n : \mathbb{N} \rbrace$
 
-~~~lean
-theorem normRootOfUnitySubOne_holds : normRootOfUnitySubOne p := by
-~~~
+- $( \mathsf{hn} : 0 \lt n )$
+
+- $\lbrace \zeta : \mathbb{C} \mathbf{N1} [ p ] \rbrace$
+
+- $( h \zeta : \mathbf{N2} \thinspace \zeta \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `_`, $\mathbf{N2}$ denotes `IsPrimitiveRoot`, $\mathbf{N3}$ denotes `completedMaxUnramified`.
+
+The conclusion is
+
+$$
+\mathsf{aeval} \thinspace \zeta \thinspace ( \mathsf{cyclotomic} \thinspace n \thinspace ( \mathbf{N3} \thinspace p ) ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem aeval_cyclotomic_primitiveRoot_eq_zero
+    {n : ℕ}
+    (hn : 0 < n)
+    {ζ : ℂ_[p]}
+    (hζ : IsPrimitiveRoot ζ n) :
+    aeval ζ (cyclotomic n (completedMaxUnramified p)) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShiftedPolynomials"]
+    m1["Level"]
+    m2["IrreducibleReduction"]
+    m3["Coefficients"]
+    m4["SuccessiveApproximation"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[CyclotomicTower.ShiftedPolynomials](ShiftedPolynomials.lean) · [CyclotomicTower.Level](Level.lean) · [CyclotomicReduction.IrreducibleReduction](../CyclotomicReduction/IrreducibleReduction.lean) · [CyclotomicTower.Coefficients](Coefficients.lean) · [SenTheory.SuccessiveApproximation](../../../ProPGrothendieckConjecture/SurfaceGroupActions/RepresentationDeformations/SenTheory/SuccessiveApproximation.lean)
 
 ## Files here
 
@@ -64,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataFromTilt | 3 | [CyclotomicTower/Main](Main.lean) → [CharacteristicP/OpenSubgroups](../../SenDataFromTilt/CharacteristicP/OpenSubgroups.lean) |
 | DeterminantFactorization | 1 | [CyclotomicTower/Norm](Norm.lean) → [Periods/CyclotomicUnitExpansionKey](../../DeterminantFactorization/Periods/CyclotomicUnitExpansionKey.lean) |
 | HodgeTateWeightsFreeProP | 1 | [CyclotomicTower/CyclotomicCharacterSurjective](CyclotomicCharacterSurjective.lean) → [RankOne/RankThreeLemmas](../../HodgeTateWeightsFreeProP/RankOne/RankThreeLemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,46 @@ One exit from this directory is [Part01](Part01.lean), imported by [SenTheory/Le
 
 [Statements/Part01](Part01.lean) → [Lemmas/Part01](../SenTheory/Lemmas/Part01.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L10) at line 10
+## Statement of `on_V`
 
-~~~lean
-abbrev cx (s : X.Au) : Matrix (Fin n) (Fin n) ℂ_[p] := (ρ s).map (zC p)
-~~~
+In a related module on the import path, [Lemmas.Part12](../SenTheory/Lemmas/Part12.lean#L62) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L7) at line 7
+The conclusion is
 
-~~~lean
-def AV (R : ∀ (p : ℕ) [Fact p.Prime] (X : ClosedCurveField p), X.Ω → Set (Qb p) → AbsoluteValue X.Ω ℝ → Set X.Ω → Subgroup X.Au → Prop) : Prop := SenTheoryCharts.ForAllClosedCurveFields fun p _ X => ∀ t…
-~~~
+$$
+\exists V : X . \mathsf{ValuationRings} , \forall a , ( a \in V \leftrightarrow w \thinspace a \le 1 ) \land ( V . \mathsf{valuation} \thinspace a \lt 1 \leftrightarrow w \thinspace a \lt 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem on_V :
+    ∃ V : X.ValuationRings, ∀ a, (a ∈ V ↔ w a ≤ 1) ∧ (V.valuation a < 1 ↔ w a < 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statements.Part01"]
+    m1["Part12"]
+    m2["Reduction<br/>StatementsPart01"]
+    m3["Part06"]
+    m4["Part02"]
+    m5["Lemmas.Part01"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m0 --> m4
+    m0 --> m5
+```
+
+[Statements.Part01](Part01.lean) · [Lemmas.Part12](../SenTheory/Lemmas/Part12.lean) · [SurfaceGroupActions.ReductionStatementsPart01](../../SurfaceGroupActions/ReductionStatementsPart01.lean) · [LemmasTwenty.Part06](../../Curves/LemmasTwenty/Part06.lean) · [Statements.Part02](Part02.lean) · [Lemmas.Part01](../SenTheory/Lemmas/Part01.lean)
 
 ## Files here
 
@@ -53,5 +82,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SenTheory | 5 | [Statements/Part01](Part01.lean) → [Lemmas/Part01](../SenTheory/Lemmas/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

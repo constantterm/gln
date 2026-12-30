@@ -16,17 +16,44 @@ One exit from this directory is [Part03](Part03.lean), imported by [LemmasTwo/Pa
 
 [Main/Part03](Part03.lean) → [Part23/Main](../../Part23/Main.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part03.lean](Part03.lean#L41) at line 41
+## Statement of `nl_one`
 
-~~~lean
-theorem m1_holds : M1 := m1_of openCurveMarkedExtension_holds CurveTowers.T.gm_holds
-~~~
+In this directory, [Main.Part03](Part03.lean#L40) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L14) at line 14
+The conclusion is
 
-~~~lean
-theorem puncturedLineSectionCriterion_holds : PuncturedLineSectionCriterion := puncturedLineSectionCriterion_of_case_zero n2_zero
-~~~
+$$
+\mathsf{N0} \thinspace 1 \land \mathsf{N1} \thinspace 1 \land \mathsf{N2} \thinspace 1 \land \mathsf{N3} \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nl_one :
+    N0 1 ∧ N1 1 ∧ N2 1 ∧ N3 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part02"]
+    m1["Part03"]
+    m2["Part04"]
+    m3["Part07"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Main.Part02](Part02.lean) · [Main.Part03](Part03.lean) · [SectionOne.Part04](../../SectionTwo/SectionOne/Part04.lean) · [Part06.Part07](../../../Curves/Part06/Part07.lean) · [Part23.Main](../../Part23/Main.lean)
 
 ## Files here
 
@@ -57,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Part23 | 1 | [Main/Part03](Part03.lean) → [Part23/Main](../../Part23/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

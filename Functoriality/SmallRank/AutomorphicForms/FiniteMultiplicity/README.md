@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/SimpleT
 
 [FiniteMultiplicity/Main](Main.lean) → [SimpleTraceFormula/JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `j_mul_jS_comm`
 
-~~~lean
-theorem finb (_ : AdelicGroupProperties) (hs : DivisionIdeleGroupProperties) (hd : DivisionAlgebraUnitsProperties) (ho : BoundedConductorFiniteness.FourierOperatorIdentity) : FiniteMultiplicityAwayFromS :=
-~~~
+In this directory, [FiniteMultiplicity.MultiplicitySpaceAction](MultiplicitySpaceAction.lean#L677) gives the following theorem. Section variables and instances remain in scope.
 
-From [MinimalInvariantSubspaces.lean](MinimalInvariantSubspaces.lean#L128) at line 128
+The conclusion is
 
-~~~lean
-theorem shellOperator_scalar {ν : Measure Kw} [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant] {φ : Kw → ℂ}
-~~~
+$$
+\forall a \thinspace b , f . j \thinspace a \cdot \mathsf{jS} \thinspace f \thinspace b = \mathsf{jS} \thinspace f \thinspace b \cdot f . j \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem j_mul_jS_comm :
+    ∀ a b, f.j a * jS f b = jS f b * f.j a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedConductor"]
+    m1["MultiplicitySpaceAction"]
+    m2["OnePlace"]
+    m3["ShellOperatorMatrix"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[FiniteMultiplicity.BoundedConductor](BoundedConductor.lean) · [FiniteMultiplicity.MultiplicitySpaceAction](MultiplicitySpaceAction.lean) · [FiniteMultiplicity.OnePlace](OnePlace.lean) · [FiniteMultiplicity.ShellOperatorMatrix](ShellOperatorMatrix.lean) · [FiniteMultiplicity.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | TraceFormula | 3 | [FiniteMultiplicity/MinimalInvariantSubspaces](MinimalInvariantSubspaces.lean) → [SpectralSeparation/IsotypicTrace](../../TraceFormula/SpectralSeparation/IsotypicTrace.lean) |
 | Assembly | 1 | [FiniteMultiplicity/Main](Main.lean) → [SimpleTraceFormula/JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

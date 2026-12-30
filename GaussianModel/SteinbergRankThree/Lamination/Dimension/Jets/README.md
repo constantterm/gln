@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Lamination/Dimen
 
 [Jets/Main](Main.lean) → [Dimension/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormDetection.lean](NormDetection.lean#L122) at line 122
+## Statement of `jets_apply`
 
-~~~lean
-theorem exists_detect [Nonempty (Var P)] (m : x ∈ region P 0) (k : 𝕜.Has x) {t : σ → Finset (P → Cl)} {r : ℝ}
-~~~
+In this directory, [Jets.Ordinary](Ordinary.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Range.lean](Range.lean#L130) at line 130
+- $( S \thinspace i \thinspace f \thinspace w )$
 
-~~~lean
-theorem dim_iSup_range {Z : κ → Set H} (m : ∀ k, MeasurableSet (Z k)) (d : Pairwise (Disjoint on Z)) {A : κ → σ → (P → Cl) → P → Cl} {r : κ → ℝ}
-~~~
+The conclusion is
+
+$$
+\mathsf{jets} \thinspace J \thinspace S \thinspace i \thinspace f \thinspace w = \mathsf{jet} \thinspace J \thinspace i \thinspace w . 1 \thinspace f \thinspace w . 2
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jets_apply
+    (S i f w) :
+    jets J S i f w = jet J i w.1 f w.2
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Jets.Ordinary"]
+    m2["ThreeCircles"]
+    m3["Adic.Ordinary"]
+    m4["NormDetection"]
+    m5["DualBasis"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Lamination.Defs](../../Defs.lean) · [Jets.Ordinary](Ordinary.lean) · [PadicHalfSpace.ThreeCircles](../../../PadicHalfSpace/ThreeCircles.lean) · [Adic.Ordinary](../../../Adic/Ordinary.lean) · [Jets.NormDetection](NormDetection.lean) · [Jets.DualBasis](DualBasis.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SteinbergForms | 2 | [Jets/NormDetection](NormDetection.lean) → [Lists/TaylorPolynomials](../../../../SteinbergForms/Lamination/Lists/TaylorPolynomials.lean) |
 | Frames | 1 | [Jets/Range](Range.lean) → [Wronskians/LocalGeneration](../../../Frames/Forms/Wronskians/LocalGeneration.lean) |
 | Main.lean | 1 | [Jets/Main](Main.lean) → [Dimension/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

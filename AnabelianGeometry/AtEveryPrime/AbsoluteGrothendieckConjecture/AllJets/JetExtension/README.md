@@ -16,11 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [JetExtension/Main](Main.lean) → [AllJets/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L15) at line 15
+## Statement of `jetExtensionToWholeModule_holds_atEveryPrime`
 
-~~~lean
-theorem jetExtensionToWholeModule_holds_atEveryPrime : JetExtensionToWholeModuleAtEveryPrime p := by
-~~~
+In this directory, [JetExtension.Main](Main.lean#L15) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `JetExtensionToWholeModuleAtEveryPrime`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem jetExtensionToWholeModule_holds_atEveryPrime :
+    JetExtensionToWholeModuleAtEveryPrime p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AnabelianGeometry.AbsoluteGrothendieck<br/>Conjecture.AllJets.JetExtension.Main"]
+    m1["AtEveryPrime.AbsoluteGrothendieck<br/>Conjecture.AllJets.JetExtension.Main"]
+    m2["JetStatements"]
+    m3["AllJets.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[JetExtension.Main](../../../../AbsoluteGrothendieckConjecture/AllJets/JetExtension/Main.lean) · [JetExtension.Main](Main.lean) · [AllJets.JetStatements](../JetStatements.lean) · [AllJets.Main](../Main.lean)
 
 ## Files here
 
@@ -46,5 +79,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 1 | [JetExtension/Main](Main.lean) → [AllJets/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

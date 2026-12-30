@@ -16,17 +16,60 @@ One exit from this directory is [FirstMomentDescent](FirstMomentDescent.lean), i
 
 [SenOperatorTrace/FirstMomentDescent](FirstMomentDescent.lean) → [ClosedSurfaceWeights/Main](../Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstMomentDescent.lean](FirstMomentDescent.lean#L34) at line 34
+## Statement of `gt_delta_apply`
 
-~~~lean
-theorem galois_senOperatorTraceEqOne_of_interpolation (hHaar : existsHaarDistribution p) (hI : gt_InterpT_Cut p) : GaloisSenOperatorTraceEqOne p :=
-~~~
+In this directory, [SenOperatorTrace.HaarDistribution](HaarDistribution.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HaarDistribution.lean](HaarDistribution.lean#L98) at line 98
+- $\lbrace F : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem galois_senOperatorTraceEqOne_of_lefschetzTraceEqTwo (hLef : LefschetzTraceEqTwo p) (hBT : firstMomentSubHaarOrderOne p) : GaloisSenOperatorTraceEqOne p :=
-~~~
+- $[ \mathsf{Group} \thinspace F ]$
+
+- $[ \mathbf{N1} \thinspace F ]$
+
+- $( f : \mathbf{N2} \thinspace F \thinspace \mathbb{C} \mathbf{N3} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `TopologicalSpace`, $\mathbf{N2}$ denotes `LocallyConstant`, $\mathbf{N3}$ denotes `_`, $\mathbf{N4}$ denotes `gt_delta`.
+
+The conclusion is
+
+$$
+\mathbf{N4} \thinspace p \thinspace F \thinspace f = f \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gt_delta_apply
+    {F : Type}
+    [Group F]
+    [TopologicalSpace F]
+    (f : LocallyConstant F ℂ_[p]) :
+    gt_delta p F f = f 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Assembly"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>ClosedSurfaceWeights.SenOperatorTrace.HaarDistribution"]
+    m2["OpenSubgroupRank"]
+    m3["ZerothMoment"]
+    m4["Main"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.Closed<br/>SurfaceWeights.SenOperatorTrace.HaarDistribution"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[SenOperatorTrace.Assembly](Assembly.lean) · [SenOperatorTrace.HaarDistribution](HaarDistribution.lean) · [UniformWeights.OpenSubgroupRank](../UniformWeights/OpenSubgroupRank.lean) · [SenOperatorTrace.ZerothMoment](ZerothMoment.lean) · [ClosedSurfaceWeights.Main](../Main.lean) · [SenOperatorTrace.HaarDistribution](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/SenOperatorTrace/HaarDistribution.lean)
 
 ## Files here
 
@@ -65,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 8 | [SenOperatorTrace/Main](Main.lean) → [SenOperatorTrace/Main](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/ClosedSurfaceWeights/SenOperatorTrace/Main.lean) |
 | Main.lean | 3 | [SenOperatorTrace/FirstMomentDescent](FirstMomentDescent.lean) → [ClosedSurfaceWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

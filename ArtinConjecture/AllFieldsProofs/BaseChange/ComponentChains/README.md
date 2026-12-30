@@ -16,17 +16,47 @@ One exit from this directory is [Height](Height.lean), imported by [BaseChange/C
 
 [ComponentChains/Height](Height.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Height.lean](Height.lean#L220) at line 220
+## Statement of `σ_mem`
 
-~~~lean
-theorem height_comap_coef_le {p : ℕ} [Fact p.Prime] {A G : Type} [CommRing A] [CA.IsCNL A] [PComplete p A] [CommGroup G]
-~~~
+In this directory, [ComponentChains.LevelChain](LevelChain.lean#L32) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FrobeniusGenerator.lean](FrobeniusGenerator.lean#L41) at line 41
+- $( S : F . \mathsf{Lev} )$
 
-~~~lean
-theorem exists_kills (hT : T.Full) : ∃ (g : Fin 5 → F.G) (η : Fin 5 → F.G → ℤ_[p]),
-~~~
+The conclusion is
+
+$$
+F . \sigma \in S . \mathsf{homs} \thinspace ( \mathsf{ZMod} \thinspace p )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem σ_mem
+    (S : F.Lev) :
+    F.σ ∈ S.homs (ZMod p)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FrobeniusGenerator"]
+    m1["LevelChain"]
+    m2["Height"]
+    m3["ClosedFibreComponents"]
+    m4["Simple"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ComponentChains.FrobeniusGenerator](FrobeniusGenerator.lean) · [ComponentChains.LevelChain](LevelChain.lean) · [ComponentChains.Height](Height.lean) · [ComponentChains.ClosedFibreComponents](ClosedFibreComponents.lean) · [ConicCount.Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean)
 
 ## Files here
 
@@ -56,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [ComponentChains/FrobeniusGenerator](FrobeniusGenerator.lean) → [ConicCount/Simple](../../../AllFields/BaseChange/ConicCount/Simple.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

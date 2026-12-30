@@ -16,17 +16,48 @@ One exit from this directory is [Finiteness](Finiteness.lean), imported by [Teic
 
 [Covers/Finiteness](Finiteness.lean) → [Moduli/CoverBasic](../CoverBasic.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Finiteness.lean](Finiteness.lean#L140) at line 140
+## Statement of `mem_seriesOver`
 
-~~~lean
-theorem exists_ideal_map_eq (W' : Cover G n A) : ∃ I : Ideal A, I.FG ∧
-~~~
+In this directory, [Covers.Finiteness](Finiteness.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpennessOfStability.lean](OpennessOfStability.lean#L247) at line 247
+- $\lbrace R : \mathsf{Subring} \thinspace A \rbrace$
 
-~~~lean
-theorem exists_isStable_of_isLocalHom (t : A →+* K) [IsLocalHom t] {Δ₀ : K[X]}
-~~~
+- $\lbrace f : \mathsf{Series} \thinspace G \thinspace n \thinspace A \rbrace$
+
+The conclusion is
+
+$$
+f \in \mathsf{seriesOver} \thinspace R \leftrightarrow \forall i \thinspace j , \mathsf{coeff} \thinspace i \thinspace j \thinspace f \in R
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_seriesOver
+    {R : Subring A}
+    {f : Series G n A} :
+    f ∈ seriesOver R ↔ ∀ i j, coeff i j f ∈ R
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Finiteness"]
+    m2["CoverBasic"]
+    m3["TransportOfStructure"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Covers.BaseChange](BaseChange.lean) · [Covers.Finiteness](Finiteness.lean) · [Moduli.CoverBasic](../CoverBasic.lean) · [Moduli.TransportOfStructure](../TransportOfStructure.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Kobayashi | 1 | [Covers/Admissible](Admissible.lean) → [Kobayashi/Equations](../Kobayashi/Equations.lean) |
 | PluricanonicalForms | 1 | [Covers/Admissible](Admissible.lean) → [PluricanonicalForms/EtaleLocus](../PluricanonicalForms/EtaleLocus.lean) |
 | Slices | 1 | [Covers/Admissible](Admissible.lean) → [Slices/Lifts](../Slices/Lifts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

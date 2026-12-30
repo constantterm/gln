@@ -16,17 +16,57 @@ One exit from this directory is [PrincipalDivisorDegree](PrincipalDivisorDegree.
 
 [Reciprocity/PrincipalDivisorDegree](PrincipalDivisorDegree.lean) → [ProductFormula/CongruenceComparison](../../LFunctions/ProductFormula/CongruenceComparison.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PrincipalDivisorDegree.lean](PrincipalDivisorDegree.lean#L71) at line 71
+## Statement of `constantExtensionPlacesOverFinite_L`
 
-~~~lean
-theorem deg_eq_zero_of_isDivOf₃ (hK : B.IsFunField ka K) {a : K} (ha : a ≠ 0) {D : B.HDiv ka K}
-~~~
+In this directory, [Reciprocity.FinitePlacesAbove](FinitePlacesAbove.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L10) at line 10
+- $\lbrace p : \mathbb{N} \rbrace$
 
-~~~lean
-theorem reciprocity_holds₂ : GaloisCharacterReciprocity := reciprocity_of_separableCover separableCoverExists_holds separableCoverNormOrder_holds
-~~~
+- $( \mathsf{hp} : p . \mathsf{Prime} )$
+
+- $[ \mathsf{CharP} \thinspace \mathsf{ka} \thinspace p ]$
+
+Here $\mathbf{N1}$ denotes `ConstantFieldCompositum`, $\mathbf{N2}$ denotes `constantExtensionSubfield`.
+
+The conclusion is
+
+$$
+( \mathbf{N1}_{3} \thinspace \mathsf{ka} \thinspace K ) . \mathsf{toSubfield} = \mathbf{N2} \thinspace p \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem constantExtensionPlacesOverFinite_L
+    {p : ℕ}
+    (hp : p.Prime)
+    [CharP ka p] :
+    (ConstantFieldCompositum₃ ka K).toSubfield = constantExtensionSubfield p K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["FinitePlacesAbove"]
+    m2["PlaceFibres"]
+    m3["Reduction"]
+    m4["ConstantExtension<br/>Uniformizer"]
+    m5["Units"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[ReciprocityTame.Defs](../ReciprocityTame/Defs.lean) · [Reciprocity.FinitePlacesAbove](FinitePlacesAbove.lean) · [GeometricTower.PlaceFibres](../../LFunctions/GeometricTower/PlaceFibres.lean) · [ReciprocityPrimePower.Reduction](../ReciprocityPrimePower/Reduction.lean) · [ReciprocityGlobal.ConstantExtensionUniformizer](../ReciprocityGlobal/ConstantExtensionUniformizer.lean) · [ReciprocityTame.Units](../ReciprocityTame/Units.lean)
 
 ## Files here
 
@@ -64,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ReciprocityGlobal | 3 | [Reciprocity/FrobeniusReduction](FrobeniusReduction.lean) → [ReciprocityGlobal/ValueUniqueness](../ReciprocityGlobal/ValueUniqueness.lean) |
 | Assembly | 2 | [Reciprocity/Main](Main.lean) → [FunctionalEquation/Part07](../../Assembly/FunctionalEquation/Part07.lean) |
 | ExistenceTheorem | 2 | [Reciprocity/Main](Main.lean) → [ExistenceTheorem/TameAndPPart](../ExistenceTheorem/TameAndPPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

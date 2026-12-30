@@ -16,17 +16,53 @@ One exit from this directory is [InertiaClosure](InertiaClosure.lean), imported 
 
 [InertiaElements/InertiaClosure](InertiaClosure.lean) → [ExponentOne/KummerExtensionAction](../../FundamentalGroups/ExponentOne/KummerExtensionAction.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InertiaClosure.lean](InertiaClosure.lean#L87) at line 87
+## Statement of `mem_act_iff_symm_mem`
 
-~~~lean
-theorem inertialPairEquivariant_holds : InertialPairEquivariant := by
-~~~
+In this directory, [InertiaElements.InertiaClosure](InertiaClosure.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InertiaClosed.lean](InertiaClosed.lean#L77) at line 77
+- $( g : \mathsf{HE} . \mathsf{GK} \thinspace C )$
 
-~~~lean
-theorem inertiaGroupClosed_holds : InertiaGroupClosed := by
-~~~
+- $( u : \mathbf{N1} \thinspace ( \mathsf{HE} . \mathsf{Cl} \thinspace C ) )$
+
+- $( a : \mathsf{HE} . \mathsf{Cl} \thinspace C )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+a \in \mathsf{HE} . \mathsf{act} \thinspace g \thinspace u \leftrightarrow g . \mathsf{symm} \thinspace a \in u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_act_iff_symm_mem
+    (g : HE.GK C)
+    (u : ValuationSubring (HE.Cl C))
+    (a : HE.Cl C) :
+    a ∈ HE.act g u ↔ g.symm a ∈ u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InertiaCorrespondence"]
+    m1["InertiaClosure"]
+    m2["KummerExtensionAction"]
+    m3["LocalFromParts"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ProjectiveLineHomomorphism.InertiaCorrespondence](../../FundamentalGroups/ProjectiveLineHomomorphism/InertiaCorrespondence.lean) · [InertiaElements.InertiaClosure](InertiaClosure.lean) · [ExponentOne.KummerExtensionAction](../../FundamentalGroups/ExponentOne/KummerExtensionAction.lean) · [FunctionFieldHomomorphisms.LocalFromParts](../../Assembly/FunctionFieldHomomorphisms/LocalFromParts.lean)
 
 ## Files here
 
@@ -70,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TameInertia | 4 | [InertiaElements/CentraliserReduction](CentraliserReduction.lean) → [TameInertia/Commutation](../TameInertia/Commutation.lean) |
 | FundamentalGroups | 2 | [InertiaElements/InertiaClosure](InertiaClosure.lean) → [ExponentOne/KummerExtensionAction](../../FundamentalGroups/ExponentOne/KummerExtensionAction.lean) |
 | FieldTheory | 1 | [InertiaElements/CentraliserStatements](CentraliserStatements.lean) → [RationalFunctionField/IsFunctionField](../../FieldTheory/RationalFunctionField/IsFunctionField.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

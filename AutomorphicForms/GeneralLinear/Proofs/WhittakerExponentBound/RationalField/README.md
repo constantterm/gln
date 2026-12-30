@@ -16,17 +16,47 @@ One exit from this directory is [Bound](Bound.lean), imported by [GeneralLinear/
 
 [RationalField/Bound](Bound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L11) at line 11
+## Statement of `iv_res_eq_res_iv`
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → NumberFieldPlaces.St_up → NumberFieldPlaces.St_real → NumberFieldPlaces.St_sqrt → NumberFieldPlaces.St_chrT → AdelicAnalysis.AdelesLocallyCompact → TwistsAndConj…
-~~~
+In this directory, [RationalField.PoleOrderComparison](PoleOrderComparison.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GodementJacquetIsobaric.lean](GodementJacquetIsobaric.lean#L90) at line 90
+- $( \beta : \mathsf{Sys} \thinspace k )$
 
-~~~lean
-theorem main : NumberFieldPlaces.St_q1 → WhittakerExponentBound.GodementJacquetForDirichletTwists → WhittakerExponentBound.GodementJacquetTwistsIsobaric := by
-~~~
+The conclusion is
+
+$$
+\mathsf{iv} \thinspace ( \mathsf{res} \thinspace K \thinspace \beta ) = \mathsf{res} \thinspace K \thinspace ( \mathsf{iv} \thinspace \beta )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iv_res_eq_res_iv
+    (β : Sys k) :
+    iv (res K β) = res K (iv β)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RationalField"]
+    m1["RationalField.Pole<br/>OrderComparison"]
+    m2["Induction.Pole<br/>OrderComparison"]
+    m3["Assembly"]
+    m4["ResidueRepresentatives"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WhittakerExponentBound.RationalField](../../../WhittakerExponentBound/RationalField.lean) · [RationalField.PoleOrderComparison](PoleOrderComparison.lean) · [Induction.PoleOrderComparison](../Induction/PoleOrderComparison.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [LocalField.ResidueRepresentatives](../../IwahoriForms/LocalField/ResidueRepresentatives.lean)
 
 ## Files here
 
@@ -60,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | EveryPlace | 5 | [RationalField/Bound](Bound.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | Induction | 2 | [RationalField/PlaceSets](PlaceSets.lean) → [Induction/PlaceSets](../Induction/PlaceSets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

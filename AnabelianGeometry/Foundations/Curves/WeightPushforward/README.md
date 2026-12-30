@@ -16,17 +16,47 @@ One exit from this directory is [Value](Value.lean), imported by [LFunctions/Uni
 
 [WeightPushforward/Value](Value.lean) → [UnitRootZeta/RootMultisets](../../LFunctions/UnitRootZeta/RootMultisets.lean) → … 21 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Value.lean](Value.lean#L50) at line 50
+## Statement of `u_one`
 
-~~~lean
-theorem val (hO : VcTowOutG T) (hC : CcGEightD.FixedPlaceCountFormula T) (hF : CcGEightD.FrobeniusStabilizesPlaceOverFixed T) (hp : p ≠ 0)
-~~~
+In this directory, [WeightPushforward.Effectivity](Effectivity.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedPlaces.lean](FixedPlaces.lean#L116) at line 116
+- $( \mathsf{PP} : \mathbf{N1} \thinspace \mathsf{Qb} )$
 
-~~~lean
-theorem fixedPlaces_off_cusps_formula (s : ConstantPreservingAut₃ K F) (Sf : Finset (HPlace K F)) (hK : SUnitsModPowers.Keeps s Sf) (Q : ℕ)
-~~~
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+\exists c , \mathsf{uMap} \thinspace \mathsf{PP} \thinspace 1 = \mathsf{MonoidAlgebra} . \mathsf{single} \thinspace c \thinspace ( 1 : \mathbb{Z} )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem u_one
+    (PP : ValuationSubring Qb) :
+    ∃ c, uMap PP 1 = MonoidAlgebra.single c (1 : ℤ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Value"]
+    m1["Effectivity"]
+    m2["RootPowerSums"]
+    m3["RootMultisets"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeightPushforward.Value](Value.lean) · [WeightPushforward.Effectivity](Effectivity.lean) · [WeightPushforward.RootPowerSums](RootPowerSums.lean) · [UnitRootZeta.RootMultisets](../../LFunctions/UnitRootZeta/RootMultisets.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LFunctions | 3 | [WeightPushforward/FixedPlaces](FixedPlaces.lean) → [UnitRootZeta/RootMultisets](../../LFunctions/UnitRootZeta/RootMultisets.lean) |
 | PlaceCount | 2 | [WeightPushforward/FrobeniusOnConstants](FrobeniusOnConstants.lean) → [PlaceCount/FrobeniusFixedPlaces](../PlaceCount/FrobeniusFixedPlaces.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

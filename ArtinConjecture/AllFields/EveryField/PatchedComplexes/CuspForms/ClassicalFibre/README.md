@@ -16,17 +16,47 @@ One exit from this directory is [WildLevel](WildLevel.lean), imported by [Patche
 
 [ClassicalFibre/WildLevel](WildLevel.lean) → [CuspForms/ClassicalFibre](../ClassicalFibre.lean) → … 11 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [WildLevel.lean](WildLevel.lean#L77) at line 77
+## Statement of `bezout`
 
-~~~lean
-theorem mult_wild [Module.Finite ℤ_[p] O] [IsEmpty (Tame S)] {e : Eig N S O} (dp : S.IsDeep) (sm : e.Small) {T B : Set (Pl 𝔫.K)} (hT : T = wild p 𝔫.K) (le : T ⊆ B)
-~~~
+In this directory, [ClassicalFibre.PatchedReductions](PatchedReductions.lean#L45) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PatchedReductions.lean](PatchedReductions.lean#L131) at line 131
+- $( a \thinspace b : O )$
 
-~~~lean
-theorem mu_le [IsAdicComplete (IsLocalRing.maximalIdeal O) O] (hom : ∀ a, IsHom 0 (τ a)) (q : κ → O) (k) :
-~~~
+The conclusion is
+
+$$
+\exists u \thinspace v \thinspace c \thinspace e : O , ( u \cdot a + v \cdot b ) \cdot c = a \land ( u \cdot a + v \cdot b ) \cdot e = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem bezout
+    (a b : O) :
+    ∃ u v c e : O, (u * a + v * b) * c = a ∧ (u * a + v * b) * e = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MultiplicityBound"]
+    m1["PatchedReductions"]
+    m2["PatchedElements"]
+    m3["TorsionFreeComplex"]
+    m4["WildLevel"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ClassicalFibre.MultiplicityBound](MultiplicityBound.lean) · [ClassicalFibre.PatchedReductions](PatchedReductions.lean) · [Kunneth.PatchedElements](../../Kunneth/PatchedElements.lean) · [HidaTheory.TorsionFreeComplex](../../../Operators/EulerCycles/HidaTheory/TorsionFreeComplex.lean) · [ClassicalFibre.WildLevel](WildLevel.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ClassicalFibre.lean | 1 | [ClassicalFibre/WildLevel](WildLevel.lean) → [CuspForms/ClassicalFibre](../ClassicalFibre.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

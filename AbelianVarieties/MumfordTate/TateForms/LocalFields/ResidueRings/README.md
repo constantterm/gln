@@ -16,17 +16,44 @@ One exit from this directory is [Idempotent](Idempotent.lean), imported by [Numb
 
 [ResidueRings/Idempotent](Idempotent.lean) → [Window/AtFixedPlace](../../../../PadicPeriodBound/TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Idempotent.lean](Idempotent.lean#L212) at line 212
+## Statement of `padicNormPrime_ne_bot`
 
-~~~lean
-theorem exists_near_one_p_pow_dvd_mul (r : ℕ) : ∃ j : 𝓞 L, ‖io (j - 1)‖ ≤ ((p : ℝ) ^ r)⁻¹ ∧ ∀ a : 𝓞 L, ‖io a‖ ≤ ((p : ℝ) ^ r)⁻¹ → ((p ^ r : ℕ) : 𝓞 L) ∣ j * a := by
-~~~
+In this directory, [ResidueRings.Idempotent](Idempotent.lean#L85) gives the following theorem. Section variables and instances remain in scope.
 
-From [Freeness.lean](Freeness.lean#L199) at line 199
+The conclusion is
 
-~~~lean
-theorem exists_spanning_independent_residue_family {p : ℕ} [Fact p.Prime] {k : IntermediateField ℚ_[p] ℂ_[p]} {r : ℕ} {V : Subring ℂ_[p]} {O : Type} [CommRing O] [Finite O] {π : V →+* O}
-~~~
+$$
+\mathsf{padicNormPrime} \thinspace \mathsf{io} \ne \bot
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicNormPrime_ne_bot :
+    padicNormPrime io ≠ ⊥
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Idempotent"]
+    m2["Eigenvector"]
+    m3["AtFixedPlace"]
+    m4["QuotientCardinality"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ResidueRings.Defs](Defs.lean) · [ResidueRings.Idempotent](Idempotent.lean) · [ResidueRings.Eigenvector](Eigenvector.lean) · [Window.AtFixedPlace](../../../../PadicPeriodBound/TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) · [PadicPoints.QuotientCardinality](../PadicPoints/QuotientCardinality.lean)
 
 ## Files here
 
@@ -49,5 +76,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | PadicPeriodBound | 7 | [ResidueRings/Eigenvector](Eigenvector.lean) → [Window/AtFixedPlace](../../../../PadicPeriodBound/TranscendenceDegreeOne/NumberFields/Window/AtFixedPlace.lean) |
 | PadicPoints | 4 | [ResidueRings/Freeness](Freeness.lean) → [PadicPoints/QuotientCardinality](../PadicPoints/QuotientCardinality.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

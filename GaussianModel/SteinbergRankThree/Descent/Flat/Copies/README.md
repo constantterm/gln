@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Descent/Flat/Mai
 
 [Copies/Main](Main.lean) → [Flat/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L38) at line 38
+## Statement of `var_const`
 
-~~~lean
-theorem Twist.exists_flat_class (t : Twist F 𝓕) {Y : t.lim.Ω.Sub Unit} {Z : ℕ → F.Ω.Sub Unit} (y : t.lim.V.Finite (sys ⊤ Y))
-~~~
+In this directory, [Copies.Values](Values.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Growth/Petridis.lean](Growth/Petridis.lean#L160) at line 160
+- $\lbrace K : C . \Omega . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem exists_grows {L : ℕ} (o : T.Over k ⊤) (x : X.Over k ⊤) (l : 0 < Λ) (t1 : 1 < t) (a0 : 0 ≤ a) (a1 : a < 1) (s0 : 0 < s) (p : 0 < θ)
-~~~
+The conclusion is
+
+$$
+f . \mathsf{var} . \mathsf{const} \thinspace K \leftrightarrow \exists X , B . v . \mathsf{const} \thinspace X \land f . \mathsf{fn} . \mathsf{emb} \thinspace X = K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem var_const
+    {K : C.Ω.Sub ι} :
+    f.var.const K ↔ ∃ X, B.v.const X ∧ f.fn.emb X = K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FieldMaps"]
+    m1["Values"]
+    m2["HullComparison"]
+    m3["NaturalTests"]
+    m4["Intersections"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[BaseChange.FieldMaps](../../BaseChange/FieldMaps.lean) · [Copies.Values](Values.lean) · [Copies.HullComparison](HullComparison.lean) · [Copies.NaturalTests](NaturalTests.lean) · [Dense.Intersections](Dense/Intersections.lean)
 
 ## Subdirectories
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Jets | 2 | [Growth/Petridis](Growth/Petridis.lean) → [Relations/WideBaseGrowth](../Jets/Relations/WideBaseGrowth.lean) |
 | Main.lean | 1 | [Copies/Main](Main.lean) → [Flat/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

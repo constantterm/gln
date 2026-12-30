@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [Foundations/Cate
 
 [Completion/Main](Main.lean) → [Categories/Main](../Main.lean) → [Foundations/RiemannHypothesisAndCodes](../../RiemannHypothesisAndCodes.lean) → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L54) at line 54
+## Statement of `exists_sat`
 
-~~~lean
-theorem completionsAreSolved : CompletionsAreSolved := by
-~~~
+In this directory, [Completion.Basic](Basic.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L220) at line 220
+- $( h : K . \mathsf{Has} \thinspace l \thinspace Y )$
 
-~~~lean
-theorem ht_chart (s) (h : Spectator W) {X : SumSubobject W ι} (x : Sat X ⊤) : ht (K.chart s h X) = -dgr X :=
-~~~
+The conclusion is
+
+$$
+\exists d \thinspace X , \mathsf{Sat} \thinspace X \thinspace \top \land K . \varphi \thinspace l \thinspace d \thinspace X = Y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_sat
+    (h : K.Has l Y) :
+    ∃ d X, Sat X ⊤ ∧ K.φ l d X = Y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Extension"]
+    m1["Basic"]
+    m2["Defs"]
+    m3["MapsOfConstants"]
+    m4["VaryingDiagonalArgument"]
+    m5["Kernels"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Classes.Extension](../../Classes/Extension.lean) · [Completion.Basic](Basic.lean) · [Categories.Defs](../Defs.lean) · [Completion.MapsOfConstants](MapsOfConstants.lean) · [FirstLimit.VaryingDiagonalArgument](../FirstLimit/VaryingDiagonalArgument.lean) · [RescaledCodes.Kernels](../RescaledCodes/Kernels.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FirstLimit | 1 | [Completion/Basic](Basic.lean) → [FirstLimit/VaryingDiagonalArgument](../FirstLimit/VaryingDiagonalArgument.lean) |
 | Frames | 1 | [Completion/Basic](Basic.lean) → [Frames/Words](../Frames/Words.lean) |
 | Main.lean | 1 | [Completion/Main](Main.lean) → [Categories/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [Wild/Square/Rela
 
 [LargerConstants/Main](Main.lean) → [Square/RelativeVolumes](../RelativeVolumes.lean) → … 12 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L34) at line 34
+## Statement of `exists_wide`
 
-~~~lean
-theorem Half.reflects {π : (P → ℝ) →ₗ[ℝ] P' → ℝ} (h : Half X X' π) (Z : h.B.Seed) {f g : X'.F →ₒ X'.F} (inv : ∀ a, g (f a) = a)
-~~~
+In this directory, [LargerConstants.PreservedFrames](PreservedFrames.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L110) at line 110
+- $( \mathsf{cv} : \mathsf{IsConvex} \thinspace D )$
 
-~~~lean
-theorem injects (k : IsCombination Y j s c) (m : ∀ l, ∃ a, ∃ u ∈ S.gens, S.x (od (od a)) • u = v l) {ρ : Y.flat.Fn →+* Module.End R N} {mul : S.U →+ N →ₗ[R] V}
-~~~
+- $( p : 0 \lt \varepsilon )$
+
+The conclusion is
+
+$$
+\exists R , \mathsf{IsConvex} \thinspace R \land X . \mathsf{vol} \thinspace ( D + R ) + 2 \lt ( 1 + \varepsilon ) \cdot ( X . \mathsf{vol} \thinspace R - 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_wide
+    (cv : IsConvex D)
+    (p : 0 < ε) :
+    ∃ R, IsConvex R ∧ X.vol (D + R) + 2 < (1 + ε) * (X.vol R - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ExcessVolume"]
+    m1["PreservedFrames"]
+    m2["LatticeSlopes"]
+    m3["SingleVector"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Polytopes.ExcessVolume](../../../../Robustness/Polytopes/ExcessVolume.lean) · [LargerConstants.PreservedFrames](PreservedFrames.lean) · [RelativeFreeModule.LatticeSlopes](../../../../Diagonal/RelativeFreeModule/LatticeSlopes.lean) · [ShtukaModels.SingleVector](../../../../Diagonal/ShtukaModels/SingleVector.lean) · [LargerConstants.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Diagonal | 2 | [LargerConstants/Defs](Defs.lean) → [Diagonal/Statement](../../../../Diagonal/Statement.lean) |
 | RelativeVolumes.lean | 1 | [LargerConstants/Main](Main.lean) → [Square/RelativeVolumes](../RelativeVolumes.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

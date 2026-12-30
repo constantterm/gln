@@ -16,17 +16,52 @@ One exit from this directory is [Defs](Defs.lean), imported by [MultiplicativeFo
 
 [FormalGroupTaylorMap/Defs](Defs.lean) → [HasseDerivatives/TaylorMapComparison](../HasseDerivatives/TaylorMapComparison.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Defs.lean](Defs.lean#L143) at line 143
+## Statement of `vanishesBelowDegree_iff`
 
-~~~lean
-theorem mulTaylorMap_C (c : R) : mulTaylorMap R (C c) = C (C c) := by
-~~~
+In this directory, [FormalGroupTaylorMap.InvariantDerivation](InvariantDerivation.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegralCoefficients.lean](IntegralCoefficients.lean#L121) at line 121
+- $( N : \mathbb{N} )$
 
-~~~lean
-theorem baseTaylorMap_lin (P : discreteValuedGaloisData p Cp G) (c : Cp) (f g : (rankOneBase P).integralPowerSeries)
-~~~
+- $( F : \mathsf{MvPowerSeries} \thinspace \sigma \thinspace R )$
+
+Here $\mathbf{N1}$ denotes `vanishesBelowDegree`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace N \thinspace F \leftrightarrow ( N : \mathbb{N} \infty ) \le F . \mathsf{order}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem vanishesBelowDegree_iff
+    (N : ℕ)
+    (F : MvPowerSeries σ R) :
+    vanishesBelowDegree N F ↔ (N : ℕ∞) ≤ F.order
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["InvariantDerivation"]
+    m2["Part01"]
+    m3["TaylorMapComparison"]
+    m4["BaseInvariantDerivation"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FormalGroupTaylorMap.Defs](Defs.lean) · [FormalGroupTaylorMap.InvariantDerivation](InvariantDerivation.lean) · [FormalGroupTaylorMap.Part01](Part01.lean) · [HasseDerivatives.TaylorMapComparison](../HasseDerivatives/TaylorMapComparison.lean) · [FormalGroupTaylorMap.BaseInvariantDerivation](BaseInvariantDerivation.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeafWitness | 4 | [FormalGroupTaylorMap/BaseInvariantDerivation](BaseInvariantDerivation.lean) → [LeafWitness/LeafFunctions](../LeafWitness/LeafFunctions.lean) |
 | HasseDerivatives | 1 | [FormalGroupTaylorMap/Defs](Defs.lean) → [HasseDerivatives/TaylorMapComparison](../HasseDerivatives/TaylorMapComparison.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

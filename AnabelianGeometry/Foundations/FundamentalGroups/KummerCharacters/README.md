@@ -16,17 +16,48 @@ One exit from this directory is [RootsInTower](RootsInTower.lean), imported by [
 
 [KummerCharacters/RootsInTower](RootsInTower.lean) → [GroupOfPairs/CuspsAndInertia](../GroupOfPairs/CuspsAndInertia.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [RootsInTower.lean](RootsInTower.lean#L104) at line 104
+## Statement of `const`
 
-~~~lean
-theorem exists_compatible_roots_coordinate_sub_cusp {l n : ℕ} [Fact l.Prime] (hl0 : (l : k') ≠ 0) (hn : 3 ≤ n)
-~~~
+In this directory, [KummerCharacters.ConstantRationalFunctions](ConstantRationalFunctions.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L17) at line 17
+- $( g : \mathsf{RatFunc} \thinspace k )$
 
-~~~lean
-theorem kummerCharactersOfPuncturedLine_holds : kummerCharactersOfPuncturedLine := by
-~~~
+- $( h : \forall b : k , \mathsf{wv} \thinspace ( \mathsf{some} \thinspace ( \mathsf{ue} \thinspace b ) ) \thinspace g = 1 )$
+
+The conclusion is
+
+$$
+\exists \gamma : k , g = \mathsf{algebraMap} \thinspace k \thinspace ( \mathsf{RatFunc} \thinspace k ) \thinspace \gamma
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem const
+    (g : RatFunc k)
+    (h : ∀ b : k, wv (some (ue b)) g = 1) :
+    ∃ γ : k, g = algebraMap k (RatFunc k) γ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LinearPrimes"]
+    m1["ConstantRational<br/>Functions"]
+    m2["GenusZero"]
+    m3["Factorization<br/>ModuloPowers"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ProjectiveLine.LinearPrimes](../../Curves/ProjectiveLine/LinearPrimes.lean) · [KummerCharacters.ConstantRationalFunctions](ConstantRationalFunctions.lean) · [ProjectiveLine.GenusZero](../../Curves/ProjectiveLine/GenusZero.lean) · [KummerCharacters.FactorizationModuloPowers](FactorizationModuloPowers.lean)
 
 ## Files here
 
@@ -89,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Curves | 3 | [KummerCharacters/CompatibleSystemMain](CompatibleSystemMain.lean) → [LogarithmicForms/Reduction](../../Curves/LogarithmicForms/Reduction.lean) |
 | GaloisCohomology | 3 | [KummerCharacters/CompatibleSystem](CompatibleSystem.lean) → [KummerDatum/KernelCriterion](../../GaloisCohomology/KummerDatum/KernelCriterion.lean) |
 | Specialisation | 3 | [KummerCharacters/Main](Main.lean) → [Specialisation/Free](../Specialisation/Free.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,11 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [ProPGrothendieck
 
 [LayerVanishing/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L148) at line 148
+## Statement of `l1_gm`
 
-~~~lean
-theorem l1_of (_fp : FreeMapsToProP) (fb : FreeBasisChange) : L1 := fun _ _ _ _ _ _ _ _ _ g => layerProperties_of_isGenusZeroSubgroup fb g
-~~~
+In this directory, [LayerVanishing.Main](Main.lean#L60) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+$$
+( a : \mathsf{Cusp}_{2} \thinspace S )
+$$
+
+The conclusion is
+
+$$
+\mathsf{gn} \thinspace O \thinspace a \in O
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem l1_gm
+    (a : Cusp₂ S) :
+    gn O a ∈ O
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Homomorphisms"]
+    m1["Main"]
+    m2["Assembly"]
+    m3["Part07"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbsoluteGenusZero.Homomorphisms](../Homomorphisms.lean) · [LayerVanishing.Main](Main.lean) · [AbsoluteGenusZero.Assembly](../Assembly.lean) · [SectionOne.Part07](../../LemmasTwo/SectionOne/Part07.lean)
 
 ## Files here
 
@@ -45,5 +81,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly.lean | 1 | [LayerVanishing/Main](Main.lean) → [AbsoluteGenusZero/Assembly](../Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,50 @@ One exit from this directory is [Part02](Part02.lean), imported by [Assembly/Bas
 
 [TwistedConjugacy/Part02](Part02.lean) → [BaseChange/Part05](../../Assembly/BaseChange/Part05.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L15) at line 15
+## Statement of `partialNorm_succ_left`
 
-~~~lean
-theorem commutantBound_of_hilbertNinety : E0 → ClosureApproximationDescent → AdjoinRingOverPlace → HilbertNinetyModulo → MatrixToTensorAlgebra → CommutantBoundUniformInElement := by
-~~~
+In this directory, [TwistedConjugacy.CyclicCover](CyclicCover.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part01.lean](Part01.lean#L26) at line 26
+- $( \varepsilon : S )$
 
-~~~lean
-theorem twistedConjugacy_of_hilbertNinety : E0 → ClosureApproximationDescent → TwistedClassNorms → AdjoinRingOverPlace → HilbertNinetyModulo → CloseNormsCloseTwistedClasses := by
-~~~
+- $( a : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{nm} \thinspace \theta \thinspace ( a + 1 ) \thinspace \varepsilon = \varepsilon \cdot \theta \thinspace ( \mathsf{nm} \thinspace \theta \thinspace a \thinspace \varepsilon )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem partialNorm_succ_left
+    (ε : S)
+    (a : ℕ) :
+    nm θ (a + 1) ε = ε * θ (nm θ a ε)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeepCommutantLattices"]
+    m1["CyclicCover"]
+    m2["Hilbert90"]
+    m3["Trace"]
+    m4["TwistMap"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[OrbitalIntegrals.DeepCommutantLattices](../OrbitalIntegrals/DeepCommutantLattices.lean) · [TwistedConjugacy.CyclicCover](CyclicCover.lean) · [TwistedConjugacy.Hilbert90](Hilbert90.lean) · [ConstantExtension.Trace](../../Curves/ConstantExtension/Trace.lean) · [TwistedConjugacy.TwistMap](TwistMap.lean)
 
 ## Files here
 
@@ -62,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 3 | [TwistedConjugacy/Part02](Part02.lean) → [BaseChange/Part05](../../Assembly/BaseChange/Part05.lean) |
 | ConstantFieldExtension | 2 | [TwistedConjugacy/Part02](Part02.lean) → [ConstantFieldExtension/UnitNorms](../ConstantFieldExtension/UnitNorms.lean) |
 | OrbitalIntegrals | 2 | [TwistedConjugacy/CommutantTensorProduct](CommutantTensorProduct.lean) → [OrbitalIntegrals/Finiteness](../OrbitalIntegrals/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

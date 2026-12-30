@@ -16,17 +16,51 @@ One exit from this directory is [OperatorProducts](OperatorProducts.lean), impor
 
 [SemisimpleJets/OperatorProducts](OperatorProducts.lean) → [LineEigenbases/TorsionPointData](../../ClosedGroupsModuloCusps/LineEigenbases/TorsionPointData.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OperatorProducts.lean](OperatorProducts.lean#L68) at line 68
+## Statement of `torsionJet_eq_zero_iff`
 
-~~~lean
-theorem euler_mem_seriesOrderGeIdeal (N : Matrix (Fin h) (Fin h) ℂ_[p]) {j : ℕ} {f : padicComplexPowerSeries p h} (hf : f ∈ seriesOrderGeIdeal₂ p h j) :
-~~~
+In this directory, [SemisimpleJets.TorsionPointJets](TorsionPointJets.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [JetAction.lean](JetAction.lean#L46) at line 46
+- $\lbrace x : \mathsf{Fin} \thinspace R \to \mathbf{N1} \thinspace p \thinspace h \rbrace$
 
-~~~lean
-theorem senOperatorAt_sub_smul_mem_of_weightVector (hS : Sen p M.act M.N M.U M.T) : ∃ K : Subgroup (padicInertiaSubgroup p), IsOpen (K : Set (padicInertiaSubgroup p)) ∧
-~~~
+Here $\mathbf{N1}$ denotes `padicComplexPowerSeries`, $\mathbf{N2}$ denotes `seriesOrderGeIdeal`.
+
+The conclusion is
+
+$$
+\mathsf{torsionJet} \thinspace R \thinspace \zeta \thinspace k \thinspace x = 0 \leftrightarrow \forall r , x \thinspace r \in \mathbf{N2}_{2} \thinspace p \thinspace h \thinspace ( k + 1 )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem torsionJet_eq_zero_iff
+    {x : Fin R → padicComplexPowerSeries p h} :
+    torsionJet R ζ k x = 0 ↔ ∀ r, x r ∈ seriesOrderGeIdeal₂ p h (k + 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorProducts"]
+    m1["TorsionPointJets"]
+    m2["ScalarModule"]
+    m3["TorsionSubstitution"]
+    m4["JetAction"]
+    m5["TranslatedVectors"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[SemisimpleJets.OperatorProducts](OperatorProducts.lean) · [SemisimpleJets.TorsionPointJets](TorsionPointJets.lean) · [FoxCalculus.ScalarModule](../../OpenGroupSplitting/FoxCalculus/ScalarModule.lean) · [TorsionTranslateSplitting.TorsionSubstitution](../../SenDataSplitting/TorsionTranslateSplitting/TorsionSubstitution.lean) · [SemisimpleJets.JetAction](JetAction.lean) · [TorsionPointJets.TranslatedVectors](../../AllJets/TorsionPointJets/TranslatedVectors.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [SemisimpleJets/OperatorProducts](OperatorProducts.lean) → [LineEigenbases/TorsionPointData](../../ClosedGroupsModuloCusps/LineEigenbases/TorsionPointData.lean) |
 | JetFunctionals | 1 | [SemisimpleJets/Statement](Statement.lean) → [JetFunctionals/GroupFunctionals](../JetFunctionals/GroupFunctionals.lean) |
 | Main.lean | 1 | [SemisimpleJets/WeightEigenvectors](WeightEigenvectors.lean) → [SenOperatorWeights/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

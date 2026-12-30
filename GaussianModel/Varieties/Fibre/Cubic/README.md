@@ -16,17 +16,49 @@ One exit from this directory is [BoundedFamily](BoundedFamily.lean), imported by
 
 [Cubic/BoundedFamily](BoundedFamily.lean) → [FormalJets/Main](../FormalJets/Main.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BoundedFamily.lean](BoundedFamily.lean#L190) at line 190
+## Statement of `Short.len`
 
-~~~lean
-theorem IsTest.tendsto {ν : Fam x Λ 𝒰 → ℝ} {L : ℕ} (T : IsTest ν L) {E F G : Fam x Λ 𝒰} (s : E.Short F G) (a : Tendsto E.defect atTop (𝓝 0))
-~~~
+In this directory, [Cubic.Defect](Defect.lean#L180) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defect.lean](Defect.lean#L265) at line 265
+- $( h : \mathsf{Short} \thinspace E \thinspace F \thinspace G )$
 
-~~~lean
-theorem Short.len_succ_le (h : Short E F G) :
-~~~
+The conclusion is
+
+$$
+\mathsf{len} \thinspace x \thinspace F \thinspace b = \mathsf{len} \thinspace x \thinspace E \thinspace b + \mathsf{len} \thinspace x \thinspace G \thinspace b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Short.len
+    (h : Short E F G) :
+    len x F b = len x E b + len x G b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Constructions"]
+    m1["Cubic.Defect"]
+    m2["FreeComplex"]
+    m3["ModuleProduct"]
+    m4["BoundedFamily"]
+    m5["Contraction.Defect"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Variety.Constructions](../../../Ramanujan/Variety/Constructions.lean) · [Cubic.Defect](Defect.lean) · [Jets.FreeComplex](../../Jets/FreeComplex.lean) · [Classes.ModuleProduct](../../../Cohomology/Classes/ModuleProduct.lean) · [Cubic.BoundedFamily](BoundedFamily.lean) · [Contraction.Defect](../../Contraction/Defect.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Contraction | 5 | [Cubic/Defect](Defect.lean) → [Contraction/Defect](../../Contraction/Defect.lean) |
 | FormalJets | 1 | [Cubic/BoundedFamily](BoundedFamily.lean) → [FormalJets/Main](../FormalJets/Main.lean) |
 | Value | 1 | [Cubic/Defect](Defect.lean) → [Value/SubmoduleProduct](../Value/SubmoduleProduct.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

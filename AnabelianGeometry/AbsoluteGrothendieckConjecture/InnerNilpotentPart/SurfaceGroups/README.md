@@ -16,17 +16,49 @@ One exit from this directory is [Levels](Levels.lean), imported by [AllJets/Gene
 
 [SurfaceGroups/Levels](Levels.lean) → [Generators/Main](../../AllJets/Generators/Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Levels.lean](Levels.lean#L50) at line 50
+## Statement of `exists_cap_one_cusp_genus_eq`
 
-~~~lean
-theorem levelsExist_surfaceGroup : LevelProperties p := by
-~~~
+In this directory, [SurfaceGroups.OpenSubgroups](OpenSubgroups.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroupSurface.lean](OpenSubgroupSurface.lean#L101) at line 101
+- $( B : \mathsf{Base} \thinspace p )$
 
-~~~lean
-theorem surfaceGroup_Q12 (hB : BasicProperties₂ p) (hT : TwistedClassesClosedGroup p) (hR : NilpotentPartRankLeTwo p) (hQ : Q1_Cut p) : Q12_Cut p := by
-~~~
+The conclusion is
+
+$$
+\exists c : \mathsf{Cap} \thinspace p \thinspace B , \mathsf{One} \thinspace c \land c . g = B . g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_cap_one_cusp_genus_eq
+    (B : Base p) :
+    ∃ c : Cap p B, One c ∧ c.g = B.g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MarkedGroup"]
+    m1["SurfaceGroups.<br/>OpenSubgroups"]
+    m2["CycleJets.OpenSubgroups"]
+    m3["GroupStatements"]
+    m4["FreeGroup"]
+    m5["FreeGroupOverImage"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[OneCuspCover.MarkedGroup](../../ClosedSurfaceGroups/OneCuspCover/MarkedGroup.lean) · [SurfaceGroups.OpenSubgroups](OpenSubgroups.lean) · [CycleJets.OpenSubgroups](../../ClosedSurfaceGroups/CycleJets/OpenSubgroups.lean) · [InnerNilpotentPart.GroupStatements](../GroupStatements.lean) · [SurfaceGroups.FreeGroup](FreeGroup.lean) · [SurfaceGroups.FreeGroupOverImage](FreeGroupOverImage.lean)
 
 ## Files here
 
@@ -65,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [SurfaceGroups/Levels](Levels.lean) → [SurfaceGroups/Levels](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/InnerNilpotentPart/SurfaceGroups/Levels.lean) |
 | AllJets | 2 | [SurfaceGroups/Levels](Levels.lean) → [Generators/Main](../../AllJets/Generators/Main.lean) |
 | AuxiliaryTheorems.lean | 2 | [SurfaceGroups/Levels](Levels.lean) → [InnerNilpotentPart/AuxiliaryTheorems](../AuxiliaryTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

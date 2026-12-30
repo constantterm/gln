@@ -16,17 +16,50 @@ One exit from this directory is [NormalSubgroup](NormalSubgroup.lean), imported 
 
 [DimensionShifting/NormalSubgroup](NormalSubgroup.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [NormalSubgroup.lean](NormalSubgroup.lean#L13) at line 13
+## Statement of `kS_mul_eq_inv_mul`
 
-~~~lean
-theorem finite_of_normal {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} {A : Set (Pos K)} (hA : A = ∅ ∨ A = .univ)
-~~~
+In this directory, [DimensionShifting.SumMapLift](SumMapLift.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InductiveStep.lean](InductiveStep.lean#L32) at line 32
+- $( g : \mathsf{GA} \thinspace K \thinspace N )$
 
-~~~lean
-theorem step_fin {R : Type} [CommRing R] [IsNoetherianRing R] {S : Set (Pl K)} {A : Set (Pos K)} (hA : A = ∅ ∨ A = .univ)
-~~~
+- $( j : J )$
+
+The conclusion is
+
+$$
+\mathsf{kS} \thinspace J \thinspace ( g \cdot j ) = j^{-1} \cdot \mathsf{kS} \thinspace J \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kS_mul_eq_inv_mul
+    (g : GA K N)
+    (j : J) :
+    kS J (g * j) = j⁻¹ * kS J g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ShapiroMap"]
+    m1["SumMapLift"]
+    m2["ChainsExact"]
+    m3["Defs"]
+    m4["InductiveStep"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DimensionShifting.ShapiroMap](ShapiroMap.lean) · [DimensionShifting.SumMapLift](SumMapLift.lean) · [PatchedComplexes.ChainsExact](../../../../AllFields/EveryField/PatchedComplexes/ChainsExact.lean) · [CompactInduction.Defs](../CompactInduction/Defs.lean) · [DimensionShifting.InductiveStep](InductiveStep.lean)
 
 ## Files here
 
@@ -58,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | CompactInduction | 1 | [DimensionShifting/NormalSubgroup](NormalSubgroup.lean) → [CompactInduction/Finiteness](../CompactInduction/Finiteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [SignComparison/T
 
 [LocalBound/Main](Main.lean) → [Twist/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L48) at line 48
+## Statement of `thin_le`
 
-~~~lean
-theorem HasWidths.hasLocal {l} (h : HasWidths Q 𝓕 l) (le : ∀ {a b}, 0 < a → 0 < b → l a b ≤ 𝓕.late a b) (sep : Q.Separates 𝓢.w 𝓢.plane)
-~~~
+In this directory, [LocalBound.ThinLayer](ThinLayer.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnscaledSides.lean](UnscaledSides.lean#L23) at line 23
+- $( s : \mathsf{Set} \thinspace P )$
 
-~~~lean
-theorem bridge (good : F.IsGood R f) {ξ : LogLeg} (s : 1 ≤ exp ξ.1) : ∃ low : Multiset Member → Multiset Member, (∀ t, Member.total (low t) ≤ (1 + |ξ.1|) * Member.total t) ∧
-~~~
+The conclusion is
+
+$$
+\mathsf{thin} \thinspace K \thinspace w \le \mathsf{thin} \thinspace K \thinspace ( w . \mathsf{restrict} \thinspace s )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem thin_le
+    (s : Set P) :
+    thin K w ≤ thin K (w.restrict s)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LatticeProductHull"]
+    m1["ThinLayer"]
+    m2["SampledSystems"]
+    m3["NewtonInequality"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[LocalBound.LatticeProductHull](LatticeProductHull.lean) · [LocalBound.ThinLayer](ThinLayer.lean) · [LangtonValuedLattices.SampledSystems](../../../Foundations/LangtonValuedLattices/SampledSystems.lean) · [LocalBound.NewtonInequality](NewtonInequality.lean)
 
 ## Files here
 
@@ -64,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Main.lean | 2 | [LocalBound/Main](Main.lean) → [Twist/Main](../Main.lean) |
 | Width | 2 | [LocalBound/Defs](Defs.lean) → [Width/Main](../Width/Main.lean) |
 | MainComponentPart.lean | 1 | [LocalBound/LatticeProductHull](LatticeProductHull.lean) → [Twist/MainComponentPart](../MainComponentPart.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

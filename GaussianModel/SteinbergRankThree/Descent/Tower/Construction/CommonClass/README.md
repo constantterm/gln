@@ -16,17 +16,44 @@ One exit from this directory is [Main](Main.lean), imported by [Existence/Smooth
 
 [CommonClass/Main](Main.lean) → [Smoothing/FixedTerm](../Existence/Smoothing/FixedTerm.lean) → … 15 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L30) at line 30
+## Statement of `eta_pos`
 
-~~~lean
-theorem exists_shared₃ (e : K.Hom F) {a D} {δ : ℝ} (n : Nef (a, D)) (n' : Nef (a, -D)) (p : 0 < δ) :
-~~~
+In this directory, [CommonClass.HighPowerJets](HighPowerJets.lean#L57) gives the following theorem. Section variables and instances remain in scope.
 
-From [ResidueFieldJets.lean](ResidueFieldJets.lean#L21) at line 21
+The conclusion is
 
-~~~lean
-theorem exists_near_terms₃ {e : K.Hom F} (Q : Residue e) {A k : ℕ} {η θ c : ℝ} {X X'} (small : O.Small B) (stage : ∀ {L} (f : K.Hom L), (O.map f).Stage B A η k θ)
-~~~
+$$
+0 \lt \eta
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem eta_pos :
+    0 < η
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["HighPowerJets"]
+    m2["LineBundleJets"]
+    m3["JetComparison"]
+    m4["TameJetClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Tails.Main](../../../../../RankTwo/Multipliers/Tails/Main.lean) · [CommonClass.HighPowerJets](HighPowerJets.lean) · [Jets.LineBundleJets](../../../../../RankTwo/Multipliers/Jets/LineBundleJets.lean) · [Jets.JetComparison](../../../../../RankTwo/Multipliers/Jets/JetComparison.lean) · [CommonClass.TameJetClass](TameJetClass.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Existence | 1 | [CommonClass/Main](Main.lean) → [Smoothing/FixedTerm](../Existence/Smoothing/FixedTerm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

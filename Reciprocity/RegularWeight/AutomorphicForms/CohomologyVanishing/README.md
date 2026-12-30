@@ -16,17 +16,54 @@ One exit from this directory is [TopDegree](TopDegree.lean), imported by [Assemb
 
 [CohomologyVanishing/TopDegree](TopDegree.lean) → [Reciprocity/ParahoricLifting](../../Assembly/Reciprocity/ParahoricLifting.lean) → … 13 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TopDegree.lean](TopDegree.lean#L6) at line 6
+## Statement of `mem_prodGL`
 
-~~~lean
-theorem top_degree_vanishing : Classicality.T.VanishingAboveDimension₂ := topG_of indBd packG
-~~~
+In this directory, [CohomologyVanishing.TowerVanishing](TowerVanishing.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [IntegersDiscreteValuation.lean](IntegersDiscreteValuation.lean#L338) at line 338
+- $( J : \mathsf{LvJ} \thinspace L \thinspace m )$
 
-~~~lean
-theorem scalG : Classicality.ScalarExtensionStatements.CoeffIntegersEmbeddings := by
-~~~
+- $( g : \mathsf{GLa} \thinspace L \thinspace m )$
+
+Here $\mathbf{N1}$ denotes `localComponentGL`.
+
+The conclusion is
+
+$$
+g \in \mathsf{prodGL} \thinspace J \leftrightarrow \forall v , \mathbf{N1} \thinspace v \thinspace g \in J \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_prodGL
+    (J : LvJ L m)
+    (g : GLa L m) :
+    g ∈ prodGL J ↔ ∀ v, localComponentGL v g ∈ J v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CosetRepresentatives"]
+    m1["TowerVanishing"]
+    m2["KernelMapStatements"]
+    m3["Devissage"]
+    m4["AboveDimension"]
+    m5["VanishingForNorms"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[IwahoriHecke.CosetRepresentatives](../../HeckeAlgebras/IwahoriHecke/CosetRepresentatives.lean) · [CohomologyVanishing.TowerVanishing](TowerVanishing.lean) · [SiegelParabolic.KernelMapStatements](../SiegelParabolic/KernelMapStatements.lean) · [CohomologyBounds.Devissage](../../HomologicalAlgebra/CohomologyBounds/Devissage.lean) · [CohomologyVanishing.AboveDimension](AboveDimension.lean) · [UnitaryLevels.VanishingForNorms](../UnitaryLevels/VanishingForNorms.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SiegelParabolic | 4 | [CohomologyVanishing/BoundedTowerCohomology](BoundedTowerCohomology.lean) → [SiegelParabolic/ResiduesOfRoots](../SiegelParabolic/ResiduesOfRoots.lean) |
 | BoundaryCohomology | 1 | [CohomologyVanishing/IntegersDiscreteValuation](IntegersDiscreteValuation.lean) → [BoundaryCohomology/TorsionCogenerator](../BoundaryCohomology/TorsionCogenerator.lean) |
 | Families | 1 | [CohomologyVanishing/IntegersDiscreteValuation](IntegersDiscreteValuation.lean) → [CoefficientBaseChange/GenericClassicalPolynomial](../../Families/CoefficientBaseChange/GenericClassicalPolynomial.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

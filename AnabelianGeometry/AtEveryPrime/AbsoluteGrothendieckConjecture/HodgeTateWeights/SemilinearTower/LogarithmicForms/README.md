@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [HodgeTateWeights
 
 [LogarithmicForms/Main](Main.lean) → [SemilinearTower/Main](../Main.lean) → … 10 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `towerAction_one₄_atEveryPrime`
 
-~~~lean
-theorem logarithmic_forms_of_homomorphisms_atEveryPrime (hHy : EtaExistsUnique p) (hFld : EtaBoundByIndex p) (hGal : GaloisTheoryStatementAtEveryPrime p)
-~~~
+In this directory, [LogarithmicForms.PlaceExtension](PlaceExtension.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerStatement.lean](KummerStatement.lean#L11) at line 11
+- $( T : \mathbf{N1} \thinspace A )$
 
-~~~lean
-def kummerFunctionsExistAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
-~~~
+- $( z : T . \mathsf{KK} )$
+
+Here $\mathbf{N1}$ denotes `Pre0AtEveryPrime`.
+
+The conclusion is
+
+$$
+T . a \thinspace 1 \thinspace z = z
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem towerAction_one₄_atEveryPrime
+    (T : Pre0AtEveryPrime A)
+    (z : T.KK) :
+    T.a 1 z = z
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTate<br/>Weights.SemilinearTower.LogarithmicForms.PlaceExtension"]
+    m3["Logarithmic<br/>DerivativeAtPoint"]
+    m4["BranchPlaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SemilinearTower.Statement](../Statement.lean) · [LogarithmicForms.PlaceExtension](PlaceExtension.lean) · [LogarithmicForms.PlaceExtension](../../../../../AbsoluteGrothendieckConjecture/HodgeTateWeights/SemilinearTower/LogarithmicForms/PlaceExtension.lean) · [LogarithmicForms.LogarithmicDerivativeAtPoint](LogarithmicDerivativeAtPoint.lean) · [LogarithmicForms.BranchPlaces](BranchPlaces.lean)
 
 ## Files here
 
@@ -61,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | KummerOrders | 1 | [LogarithmicForms/KummerStatement](KummerStatement.lean) → [KummerOrders/Main](../KummerOrders/Main.lean) |
 | Main.lean | 1 | [LogarithmicForms/Main](Main.lean) → [SemilinearTower/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

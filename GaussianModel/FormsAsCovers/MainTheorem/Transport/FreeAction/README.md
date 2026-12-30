@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Products/Corresp
 
 [FreeAction/Main](Main.lean) → [Correspondences/SingleRow](../../Products/Correspondences/SingleRow.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L156) at line 156
+## Statement of `always_mem`
 
-~~~lean
-theorem HasCompanionCharts.hasLimits {p} (h : HasCompanionCharts X n₀ p) : ∃ e, HasLimits X n₀ (676 * 676) (p · e) := h.hasLimits' (by norm_num) flatIsExact
-~~~
+In this directory, [FreeAction.KoszulExactness](KoszulExactness.lean#L34) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GenericAtlasGradingVariables.lean](GenericAtlasGradingVariables.lean#L115) at line 115
+- $\lbrace z \rbrace$
 
-~~~lean
-theorem eventually_hasCompanionCharts {ι : Type} [Countable ι] {p : ι → ∀ {V : Submodule ℚ W.E}, Chart W.K W.F V (d + 1) → ℕ → Prop}
-~~~
+The conclusion is
+
+$$
+z \in Y . \mathsf{secs} \thinspace g \to \mathsf{always} \thinspace Y \thinspace z \in Y . \mathsf{wide} . \mathsf{sec} \thinspace g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem always_mem
+    {z} :
+    z ∈ Y.secs g → always Y z ∈ Y.wide.sec g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwistedGrading"]
+    m1["KoszulExactness"]
+    m2["AmpleDegreeAxes"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FreeAction.TwistedGrading](TwistedGrading.lean) · [FreeAction.KoszulExactness](KoszulExactness.lean) · [Modules.AmpleDegreeAxes](../Modules/AmpleDegreeAxes.lean) · [FreeAction.Main](Main.lean)
 
 ## Files here
 
@@ -72,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ThinSheafRoofs | 5 | [FreeAction/GenericAtlasGradingVariables](GenericAtlasGradingVariables.lean) → [ThinSheafRoofs/GenericAtlas](../ThinSheafRoofs/GenericAtlas.lean) |
 | Diagonal | 4 | [FreeAction/Main](Main.lean) → [RelativeFreeModule/BaseSections](../../Diagonal/RelativeFreeModule/BaseSections.lean) |
 | FarBound | 3 | [FreeAction/GenericAtlasGradingVariables](GenericAtlasGradingVariables.lean) → [Shifts/Product](../../FarBound/Local/Line/Shifts/Product.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

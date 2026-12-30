@@ -16,17 +16,52 @@ One exit from this directory is [Places](Places.lean), imported by [CurvesOverTo
 
 [Reduction/Places](Places.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L65) at line 65
+## Statement of `nu`
 
-~~~lean
-theorem s4_holds : S4 := by
-~~~
+In this directory, [Reduction.Places](Places.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ReducedDivisors.lean](ReducedDivisors.lean#L176) at line 176
+- $\lbrace g \rbrace$
 
-~~~lean
-theorem s2_holds : S2 := fun _ _ _ hp _ _ _ _ _ _ _ _ _ _ _ hm le ke _ _ vx _ i rd => (s2_mk hp hm le ke (vx i).1 rd).elim fun _ h => ⟨fun _ _ w0 j => h.pr w0 j, h.su⟩
-~~~
+- $( i : \mathbf{N1} \thinspace A \thinspace \chi \thinspace g )$
+
+Here $\mathbf{N1}$ denotes `IsInertiaFixingCharacter`.
+
+The conclusion is
+
+$$
+g^{-1} \cdot s \cdot g \in U . J \leftrightarrow s \in U . J
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nu
+    {g}
+    (i : IsInertiaFixingCharacter A χ g) :
+    g⁻¹ * s * g ∈ U.J ↔ s ∈ U.J
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedDivisors"]
+    m1["Places"]
+    m2["Reduction"]
+    m3["ResidueAction"]
+    m4["AllCurves"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Reduction.ReducedDivisors](ReducedDivisors.lean) · [Reduction.Places](Places.lean) · [MainTheorems.Reduction](../../MainTheorems/Reduction.lean) · [Frobenius.ResidueAction](../../AllIsomorphisms/Frobenius/ResidueAction.lean) · [FiniteKernel.AllCurves](../../PadicSeriesOnSheets/FiniteKernel/AllCurves.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MainTheorems | 2 | [Reduction/Places](Places.lean) → [MainTheorems/Reduction](../../MainTheorems/Reduction.lean) |
 | LemmasTwo | 1 | [Reduction/ReducedDivisors](ReducedDivisors.lean) → [Lemmas/Part03](../../../LemmasTwo/Part20/Part01/Lemmas/Part03.lean) |
 | PadicSeriesOnSheets | 1 | [Reduction/Places](Places.lean) → [FiniteKernel/AllCurves](../../PadicSeriesOnSheets/FiniteKernel/AllCurves.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

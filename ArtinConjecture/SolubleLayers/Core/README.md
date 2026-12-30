@@ -16,11 +16,48 @@ One exit from this directory is [Chain](Chain.lean), imported by [LinearMethod/A
 
 [Core/Chain](Chain.lean) → [Assembly/Part01](../LinearMethod/Assembly/Part01.lean) → … 10 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Chain.lean](Chain.lean#L5) at line 5
+## Statement of `ArtinSoluble.L.Nodes.FamilyThroughAnchor.auxMainStatement_holds`
 
-~~~lean
-structure St where
-~~~
+In a related module on the import path, [Assembly.AuxiliaryHeckeAlgebra](../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean#L237) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `TransferCuspidality`.
+
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Main}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinSoluble.L.Nodes.FamilyThroughAnchor.auxMainStatement_holds :
+    TransferCuspidality.Main
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Chain"]
+    m1["AuxiliaryHeckeAlgebra"]
+    m2["Part01"]
+    m3["Families"]
+    m4["Part02"]
+    m5["DirichletCharacter"]
+    m0 --> m1
+    m0 --> m2
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[Core.Chain](Chain.lean) · [Assembly.AuxiliaryHeckeAlgebra](../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) · [Assembly.Part01](../LinearMethod/Assembly/Part01.lean) · [Assembly.Families](../LinearMethod/Assembly/Families.lean) · [Assembly.Part02](../LinearMethod/Assembly/Part02.lean) · [ArtinLFunctions.DirichletCharacter](../../../Functoriality/Statements/LFunctions/ArtinLFunctions/DirichletCharacter.lean)
 
 ## Files here
 
@@ -37,5 +74,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinearMethod | 12 | [Core/Chain](Chain.lean) → [Assembly/AuxiliaryHeckeAlgebra](../LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

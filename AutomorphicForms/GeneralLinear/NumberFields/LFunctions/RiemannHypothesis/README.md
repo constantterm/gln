@@ -16,17 +16,48 @@ One exit from this directory is [CompletionZeros](CompletionZeros.lean), importe
 
 [RiemannHypothesis/CompletionZeros](CompletionZeros.lean) → [Examples/DiscriminantSatoTate](../../AutomorphicForms/Examples/DiscriminantSatoTate.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CompletionZeros.lean](CompletionZeros.lean#L160) at line 160
+## Statement of `residueCardPow_add₃`
 
-~~~lean
-theorem joinLineAll : JoinLineAll := fun rh r1 c w K _ _ =>
-~~~
+In this directory, [RiemannHypothesis.Completions](Completions.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CriticalLine.lean](CriticalLine.lean#L171) at line 171
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem Critical.all : Critical S a → AllCompletions S a := by
-~~~
+- $( s \thinspace t : \mathbb{C} )$
+
+The conclusion is
+
+$$
+\mathsf{qs} \thinspace v \thinspace ( s + t ) = \mathsf{qs} \thinspace v \thinspace s \cdot \mathsf{qs} \thinspace v \thinspace t
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem residueCardPow_add₃
+    (v : Pl k)
+    (s t : ℂ) :
+    qs v (s + t) = qs v s * qs v t
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Tempered<br/>FunctionalEquation"]
+    m1["Completions"]
+    m2["GrandRiemannHypothesis"]
+    m3["ArchimedeanShift"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannHypothesis.TemperedFunctionalEquation](TemperedFunctionalEquation.lean) · [RiemannHypothesis.Completions](Completions.lean) · [RiemannHypothesis.GrandRiemannHypothesis](GrandRiemannHypothesis.lean) · [ConductorGrowth.ArchimedeanShift](../ConductorGrowth/ArchimedeanShift.lean)
 
 ## Files here
 
@@ -66,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompletedRiemannHypothesis | 2 | [RiemannHypothesis/GrandRiemannHypothesisStatement](GrandRiemannHypothesisStatement.lean) → [CompletedRiemannHypothesis/Statement](../CompletedRiemannHypothesis/Statement.lean) |
 | Conductor | 1 | [RiemannHypothesis/CriticalLine](CriticalLine.lean) → [Conductor/LocalFactorsAgree](../Conductor/LocalFactorsAgree.lean) |
 | ConductorGrowth | 1 | [RiemannHypothesis/Completions](Completions.lean) → [ConductorGrowth/ArchimedeanShift](../ConductorGrowth/ArchimedeanShift.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

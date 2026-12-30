@@ -16,17 +16,56 @@ One exit from this directory is [Embeddings](Embeddings.lean), imported by [Four
 
 [AbsoluteForm/Embeddings](Embeddings.lean) → [Tower/ValuationRingLocalisation](../../FourPuncturedLine/Tower/ValuationRingLocalisation.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Embeddings.lean](Embeddings.lean#L190) at line 190
+## Statement of `em_lt`
 
-~~~lean
-theorem em_of (de : CharacterOverDisc) : SplitModelLargePrimes := by
-~~~
+In this directory, [AbsoluteForm.Embeddings](Embeddings.lean#L78) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacterNormalisedAtPlace.lean](CharacterNormalisedAtPlace.lean#L96) at line 96
+- $\lbrace \Omega : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_character_trivial_on_stabilizer (f : F.FG) (d : Algebra.trdeg ℚ F = 1) (v : IsPlaceTrivialOnConstants ℚ V) (H : ∀ s : Ω ≃ₐ[F] Ω, ∃ e, e * s⁻¹ ∈ Ge F ∧ ∀ x, e x ∈ V ↔ x ∈ V)
-~~~
+- $[ \mathsf{Field} \thinspace \Omega ]$
+
+- $( V : \mathbf{N1} \thinspace \Omega )$
+
+- $( x : \Omega )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+V . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x = 0 \lor x^{-1} \notin V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem em_lt
+    {Ω : Type}
+    [Field Ω]
+    (V : ValuationSubring Ω)
+    (x : Ω) :
+    V.valuation x < 1 ↔ x = 0 ∨ x⁻¹ ∉ V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EmbeddingFixedElements"]
+    m1["Embeddings"]
+    m2["ValuationRing<br/>Localisation"]
+    m3["PlaceOverPrime"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[AbsoluteForm.EmbeddingFixedElements](EmbeddingFixedElements.lean) · [AbsoluteForm.Embeddings](Embeddings.lean) · [Tower.ValuationRingLocalisation](../../FourPuncturedLine/Tower/ValuationRingLocalisation.lean) · [ConstantFieldExtension.PlaceOverPrime](../../FourPuncturedLine/ConstantFieldExtension/PlaceOverPrime.lean)
 
 ## Files here
 
@@ -61,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AbsoluteProP | 1 | [AbsoluteForm/CharacterNormalisedAtPlace](CharacterNormalisedAtPlace.lean) → [Families/ManyRoots](../../AbsoluteProP/Families/ManyRoots.lean) |
 | Curves | 1 | [AbsoluteForm/CharacterNormalisedAtPlace](CharacterNormalisedAtPlace.lean) → [Part02/Part08](../../Curves/Part02/Part08.lean) |
 | InfiniteGeometricImage | 1 | [AbsoluteForm/CharacterNormalisedAtPlace](CharacterNormalisedAtPlace.lean) → [CyclotomicWeights/LocalOpenImage](../../InfiniteGeometricImage/CyclotomicWeights/LocalOpenImage.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

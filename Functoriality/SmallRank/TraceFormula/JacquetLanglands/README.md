@@ -16,17 +16,53 @@ One exit from this directory is [OrbitalIntegralComparison](OrbitalIntegralCompa
 
 [JacquetLanglands/OrbitalIntegralComparison](OrbitalIntegralComparison.lean) → [SimpleTraceFormula/LocalJacquetLanglands](../../Assembly/SimpleTraceFormula/LocalJacquetLanglands.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrbitalIntegralComparison.lean](OrbitalIntegralComparison.lean#L580) at line 580
+## Statement of `ex2`
 
-~~~lean
-theorem jacquetLanglands_geometric_sides (hsoft : AdelicGroupProperties) (hap : AdelicToriProperties) (hdiv : DivisionAlgebraUnitsProperties) (habhn : AlbertBrauerHasseNoether) (hsfb : DivisionIdeleGrou…
-~~~
+In this directory, [JacquetLanglands.LocalCorrespondence](LocalCorrespondence.lean#L169) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ApproximateIdentities.lean](ApproximateIdentities.lean#L598) at line 598
+- $\lbrace X : \iota \to \mathsf{Type} \rbrace$
 
-~~~lean
-theorem all_P {m : ℕ} (P : Fin (m + 1) → E →L[ℂ] E) (W : E →L[ℂ] E) (cm : ∀ k k', Commute (P k) (P k'))
-~~~
+- $( a : X \thinspace i )$
+
+- $( b : X \thinspace j )$
+
+The conclusion is
+
+$$
+\exists x : \forall k , X \thinspace k , x \thinspace i = a \land x \thinspace j = b
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ex2
+    {X : ι → Type}
+    (a : X i)
+    (b : X j) :
+    ∃ x : ∀ k, X k, x i = a ∧ x j = b
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ApproximateIdentities"]
+    m1["LocalCorrespondence"]
+    m2["LocalMatching"]
+    m3["Lemmas"]
+    m4["JacquetLanglands<br/>Reductions"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[JacquetLanglands.ApproximateIdentities](ApproximateIdentities.lean) · [JacquetLanglands.LocalCorrespondence](LocalCorrespondence.lean) · [JacquetLanglands.LocalMatching](LocalMatching.lean) · [FlathSymplectic.Lemmas](../../AutomorphicForms/FlathSymplectic/Lemmas.lean) · [SimpleTraceFormula.JacquetLanglandsReductions](../../Assembly/SimpleTraceFormula/JacquetLanglandsReductions.lean)
 
 ## Files here
 
@@ -69,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | DivisionAlgebraLattices | 2 | [JacquetLanglands/ApproximateIdentities](ApproximateIdentities.lean) → [DivisionAlgebraLattices/CocompactLatticeData](../DivisionAlgebraLattices/CocompactLatticeData.lean) |
 | JacquetLanglandsGeometric | 1 | [JacquetLanglands/ConjugacyFiniteness](ConjugacyFiniteness.lean) → [JacquetLanglandsGeometric/TorusHeights](../JacquetLanglandsGeometric/TorusHeights.lean) |
 | LocalMatchingGL2 | 1 | [JacquetLanglands/LocalMatching](LocalMatching.lean) → [LocalMatchingGL2/NormOneUnits](../LocalMatchingGL2/NormOneUnits.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

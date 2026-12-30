@@ -16,17 +16,57 @@ One exit from this directory is [CuspFormsGLn](CuspFormsGLn.lean), imported by [
 
 [IndependentRestatements/CuspFormsGLn](CuspFormsGLn.lean) → [Ramanujan/Main](../../AutomorphicForms/Ramanujan/Main.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspFormsGLn.lean](CuspFormsGLn.lean#L9) at line 9
+## Statement of `mem_s2`
 
-~~~lean
-def Eig (f : Form F) : Prop := ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a
-~~~
+In a related module on the import path, [PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean#L1431) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Temperedness.lean](Temperedness.lean#L9) at line 9
+- $\lbrace a : \mathsf{Multiset} \thinspace \mathbb{C} \rbrace$
 
-~~~lean
-def Irr (f : Form F) : Prop := ∀ᶠ v in cofinite, ∃ a, Sat v f.φ a
-~~~
+- $\lbrace z : \mathbb{C} \rbrace$
+
+- $( h : z \in \mathbf{N1} . \mathsf{sym2} \thinspace a )$
+
+Here $\mathbf{N1}$ denotes `CuspFormTheorems`.
+
+The conclusion is
+
+$$
+\exists x \in a , \exists y \in a , z = x \cdot y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_s2
+    {a : Multiset ℂ}
+    {z : ℂ}
+    (h : z ∈ CuspFormTheorems.sym2 a) :
+    ∃ x ∈ a, ∃ y ∈ a, z = x * y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CuspFormsGLn"]
+    m1["SingleMember"]
+    m2["Statement"]
+    m3["Main"]
+    m4["SignOfPole"]
+    m5["Temperedness"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m5 --> m1
+```
+
+[IndependentRestatements.CuspFormsGLn](CuspFormsGLn.lean) · [PrimeRankBaseChange.SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) · [CuspForms.Statement](../CuspForms/Statement.lean) · [Ramanujan.Main](../../AutomorphicForms/Ramanujan/Main.lean) · [RamanujanExtensions.SignOfPole](../../AutomorphicForms/RamanujanExtensions/SignOfPole.lean) · [IndependentRestatements.Temperedness](Temperedness.lean)
 
 ## Files here
 
@@ -53,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 7 | [IndependentRestatements/CuspFormsGLn](CuspFormsGLn.lean) → [PrimeRankBaseChange/SingleMember](../../AutomorphicForms/PrimeRankBaseChange/SingleMember.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

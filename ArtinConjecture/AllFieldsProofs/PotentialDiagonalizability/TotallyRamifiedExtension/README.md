@@ -16,17 +16,50 @@ One exit from this directory is [Residues](Residues.lean), imported by [Potentia
 
 [TotallyRamifiedExtension/Residues](Residues.lean) → [AuxiliaryFields/RamifiedExtension](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedExtension.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Residues.lean](Residues.lean#L451) at line 451
+## Statement of `mem_integersOfSubfield`
 
-~~~lean
-theorem deg_adj (K : PadicCoeffField p) [FiniteDimensional ℚ_[p] K] {ζ : Qp p} {N : ℕ} (hN : 0 < N) (hpN : ¬ p ∣ N)
-~~~
+In this directory, [TotallyRamifiedExtension.Residues](Residues.lean#L412) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformiserRoot.lean](UniformiserRoot.lean#L35) at line 35
+- $\lbrace K : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem norm_le_of_mem_adjoinOverSubfield (U : PadicCoeffField p) {ϖ β : Qp p} {m : ℕ} (hϖ : IsUnif U ϖ) (hβ : β ^ m = ϖ) (hm : 0 < m)
-~~~
+- $\lbrace x : O \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `integersOfSubfield`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N2} \thinspace K \leftrightarrow ( x : \mathsf{Qp} \thinspace p ) \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_integersOfSubfield
+    {K : PadicCoeffField p}
+    {x : O p} :
+    x ∈ integersOfSubfield K ↔ (x : Qp p) ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["Residues"]
+    m2["Plainness"]
+    m3["RamifiedExtension"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [TotallyRamifiedExtension.Residues](Residues.lean) · [UnramifiedBaseChange.Plainness](../UnramifiedBaseChange/Plainness.lean) · [AuxiliaryFields.RamifiedExtension](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedExtension.lean)
 
 ## Files here
 
@@ -54,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | RankInduction | 2 | [TotallyRamifiedExtension/Residues](Residues.lean) → [AuxiliaryFields/RamifiedExtension](../../RankInduction/PotentialDiagonalizability/AuxiliaryFields/RamifiedExtension.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

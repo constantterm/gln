@@ -16,17 +16,43 @@ One exit from this directory is [Main](Main.lean), imported by [MainTheorem/Exac
 
 [Height/Main](Main.lean) → [ExactTests/Main](../Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L16) at line 16
+## Statement of `of_eq_of`
 
-~~~lean
-theorem eventually_hasHeight {t l} (hi : i * i = -1) (two : fdeg n = 2) (bases : Near.Copy.IsBases i K t l) (family : True.IsFamily pr) (rank : 2 ≤ frank n) :
-~~~
+In this subtree, [NegligibleClasses.Complexification](NegligibleClasses/Complexification.lean#L44) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Statement.lean](Statement.lean#L12) at line 12
+- $\lbrace a \thinspace b \rbrace$
 
-~~~lean
-def Tames (κ : TheoryConstantsCost) (z W H F : P → ℝ) (θ : Tests.Poly P) (R ε : ℝ) : Prop := ∀ᶠ T in (whole P).rich, Fit κ T → R • T.H - H ∈ T.Nef →
-~~~
+The conclusion is
+
+$$
+\mathsf{of} \thinspace K \thinspace a = \mathsf{of} \thinspace K \thinspace b \leftrightarrow a - b \in K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_eq_of
+    {a b} :
+    of K a = of K b ↔ a - b ∈ K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Complexification"]
+    m1["QuotientRing"]
+    m2["GreenChainRule"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[NegligibleClasses.Complexification](NegligibleClasses/Complexification.lean) · [NegligibleClasses.QuotientRing](NegligibleClasses/QuotientRing.lean) · [NegligibleClasses.GreenChainRule](NegligibleClasses/GreenChainRule.lean)
 
 ## Subdirectories
 
@@ -68,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Height/Main](Main.lean) → [ExactTests/Main](../Main.lean) |
 | Purity | 1 | [Height/Statement](Statement.lean) → [Purity/Patch](../Purity/Patch.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

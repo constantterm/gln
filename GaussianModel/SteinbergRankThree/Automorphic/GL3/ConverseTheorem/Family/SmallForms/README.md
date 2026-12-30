@@ -16,17 +16,44 @@ One exit from this directory is [Level](Level.lean), imported by [ConverseTheore
 
 [SmallForms/Level](Level.lean) → [Family/SmallForms](../SmallForms.lean) → … 13 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Level.lean](Level.lean#L89) at line 89
+## Statement of `invTranspose_mem_low`
 
-~~~lean
-theorem norm_act_le [IsImaginaryQuadratic k] (hF : F.ImaginaryQuadraticCuspFormHypotheses) (hV : Adelic.AdelicCuspFormHypotheses F V) (hr : 1 ≤ r) {θ a c : ℝ}
-~~~
+In this directory, [SmallForms.Sobolev](Sobolev.lean#L52) gives the following theorem. Section variables and instances remain in scope.
 
-From [WhittakerDecay.lean](WhittakerDecay.lean#L61) at line 61
+The conclusion is
 
-~~~lean
-theorem whittaker_decay (hψ : IsChar p₀ ψ) : ∃ C > (0 : ℝ), ∀ (d : ℕ) (A : ℝ) (W : G k n → ℂ), IsWhittaker ψ W → Tame d A W →
-~~~
+$$
+g \in \mathsf{low} \thinspace k \thinspace r \thinspace X \to \mathsf{invTranspose}_{3} \thinspace g \in \mathsf{low} \thinspace k \thinspace r \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem invTranspose_mem_low :
+    g ∈ low k r X → invTranspose₃ g ∈ low k r X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Haar"]
+    m1["Sobolev"]
+    m2["Smooth"]
+    m3["AdelicGroup"]
+    m4["Level"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Family.Haar](../Haar.lean) · [SmallForms.Sobolev](Sobolev.lean) · [Family.Smooth](../Smooth.lean) · [Family.AdelicGroup](../AdelicGroup.lean) · [SmallForms.Level](Level.lean)
 
 ## Files here
 
@@ -59,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SmallForms.lean | 2 | [SmallForms/Level](Level.lean) → [Family/SmallForms](../SmallForms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

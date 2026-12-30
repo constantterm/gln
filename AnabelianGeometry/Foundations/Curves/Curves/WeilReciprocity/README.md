@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Curves/WeilPairi
 
 [WeilReciprocity/Main](Main.lean) → [WeilPairing/Main](../WeilPairing/Main.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L8) at line 8
+## Statement of `mem_riemannRochSpace_iff_inL₇`
 
-~~~lean
-theorem weil_reciprocity_algClosed : PadicSections.V.WeilReciprocity₂.{0} := weil_reciprocity_of_determinant weil_determinant_step
-~~~
+In this directory, [WeilReciprocity.Basic](Basic.lean#L26) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L134) at line 134
+- $( X : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem exists_value_on_divisor_of_unit : ExistsValueOnDivisor.{0} := fun k F _ _ _ _ hF f D hD =>
-~~~
+- $( a : F )$
+
+The conclusion is
+
+$$
+a \in \mathsf{LSp} \thinspace X \leftrightarrow \mathsf{InL} \thinspace X \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_riemannRochSpace_iff_inL₇
+    (X : HDiv k F)
+    (a : F) :
+    a ∈ LSp X ↔ InL X a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["BasicProperties"]
+    m3["Statements"]
+    m4["Determinant"]
+    m5["NonspecialDivisor"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[WeilReciprocity.Defs](Defs.lean) · [WeilReciprocity.Basic](Basic.lean) · [Curves.BasicProperties](../../../CurvesGoodReduction/Curves/BasicProperties.lean) · [WeilPairing.Statements](../../../CurvesGoodReduction/WeilPairing/Statements.lean) · [WeilReciprocity.Determinant](Determinant.lean) · [WeilReciprocity.NonspecialDivisor](NonspecialDivisor.lean)
 
 ## Files here
 
@@ -63,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | RiemannRoch | 2 | [WeilReciprocity/Basic](Basic.lean) → [RiemannRoch/NonspecialDivisor](../RiemannRoch/NonspecialDivisor.lean) |
 | WeilPairingPerfect | 2 | [WeilReciprocity/Main](Main.lean) → [WeilPairingPerfect/Main](../WeilPairingPerfect/Main.lean) |
 | ClassFieldTheory | 1 | [WeilReciprocity/Main](Main.lean) → [ReciprocityGlobal/Reduction](../../../ClassFieldTheory/ReciprocityGlobal/Reduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

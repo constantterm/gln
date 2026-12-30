@@ -16,17 +16,48 @@ One exit from this directory is [Part02](Part02.lean), imported by [EllipticCurv
 
 [UniformizationLemmas/Part02](Part02.lean) → [Uniformization/Part04](../Uniformization/Part04.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part02.lean](Part02.lean#L28) at line 28
+## Statement of `valueMap_circle_pi_add`
 
-~~~lean
-theorem sd_of : CurveSubdivision := by
-~~~
+In this directory, [UniformizationLemmas.Part03](Part03.lean#L29) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L36) at line 36
+- $( e : \mathsf{El} )$
 
-~~~lean
-theorem sh_of : TurnIsTwoHalfTurns := by
-~~~
+- $( \theta : \mathbb{R} )$
+
+The conclusion is
+
+$$
+e . \mathsf{Wm} \thinspace \mathsf{Unit} \thinspace ( \mathsf{cv} \thinspace \theta ) = e . \mathsf{Wm} \thinspace \mathsf{Unit} \thinspace ( \mathsf{cv} \thinspace ( \mathsf{Real} . \mathsf{pi} + \theta ) )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem valueMap_circle_pi_add
+    (e : El)
+    (θ : ℝ) :
+    e.Wm Unit (cv θ) = e.Wm Unit (cv (Real.pi + θ))
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part01"]
+    m1["Part03"]
+    m2["Lemmas"]
+    m3["Part04"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UniformizationLemmas.Part01](Part01.lean) · [UniformizationLemmas.Part03](Part03.lean) · [GrothendieckTeichmuller.Lemmas](../../FundamentalGroups/GrothendieckTeichmuller/Lemmas.lean) · [Uniformization.Part04](../Uniformization/Part04.lean)
 
 ## Files here
 
@@ -62,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Uniformization | 9 | [UniformizationLemmas/Part02](Part02.lean) → [Uniformization/Part04](../Uniformization/Part04.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

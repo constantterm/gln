@@ -16,17 +16,54 @@ One exit from this directory is [FrobeniusTwist](FrobeniusTwist.lean), imported 
 
 [Forms/FrobeniusTwist](FrobeniusTwist.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FrobeniusTwist.lean](FrobeniusTwist.lean#L43) at line 43
+## Statement of `mem_transportedPlace_iff`
 
-~~~lean
-theorem curveFormOfPairProperty_holds : CurveFormOfPairProperty := by
-~~~
+In this directory, [Forms.Transport](Transport.lean#L67) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Existence.lean](Existence.lean#L41) at line 41
+$$
+( V : C . \mathsf{CurvePlace}_{2} )
+$$
 
-~~~lean
-theorem curveForm_existence_of_curveMapExistence (hGx : PadicSections.G.ZarhinThetaJacobians.FunctionFieldBecomesCurve) (hEx2 : CurveMapExistence) (hUpJ : UpJ) (hGnB : GnB) : FmE := by
-~~~
+- $( x : C_{1} . F )$
+
+Here $\mathbf{N1}$ denotes `placeComapAlong`.
+
+The conclusion is
+
+$$
+x \in ( \mathbf{N1} \thinspace C \thinspace C_{1} \thinspace q \thinspace \psi \thinspace h \psi \Omega \thinspace V ) . 1 \leftrightarrow \psi \thinspace x \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_transportedPlace_iff
+    (V : C.CurvePlace₂)
+    (x : C₁.F) :
+    x ∈ (placeComapAlong C C₁ q ψ hψΩ V).1 ↔ ψ x ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BaseChange"]
+    m1["Transport"]
+    m2["LiftFixesFunctions"]
+    m3["FixedFunctions"]
+    m4["FrobeniusTwist"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Forms.BaseChange](BaseChange.lean) · [Forms.Transport](Transport.lean) · [ConstantModel.LiftFixesFunctions](../ConstantModel/LiftFixesFunctions.lean) · [ConstantModel.FixedFunctions](../ConstantModel/FixedFunctions.lean) · [Forms.FrobeniusTwist](FrobeniusTwist.lean)
 
 ## Files here
 
@@ -63,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 2 | [Forms/Existence](Existence.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

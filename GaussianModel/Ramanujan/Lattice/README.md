@@ -16,17 +16,47 @@ One exit from this directory is [ArithmeticGroup/Main](ArithmeticGroup/Main.lean
 
 [ArithmeticGroup/Main](ArithmeticGroup/Main.lean) → [Arithmetic/LatticePair](../../ArthurParameters/Arithmetic/LatticePair.lean) → … 5 modules … → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [ArithmeticGroup/Main.lean](ArithmeticGroup/Main.lean#L90) at line 90
+## Statement of `exists_mem_sub`
 
-~~~lean
-theorem exists_cocompact (p : ℕ) [Fact p.Prime] (O K : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Finite (ResidueField O)]
-~~~
+In this directory, [Lattice.Families](Families.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L9) at line 9
+- $( x : \mathsf{Fin} \thinspace n \to K )$
 
-~~~lean
-theorem exists_smallLattice (F : Local) (n : ℕ) : ∃ Γ : Subgroup SL(n, F.K), Γ.FG ∧ (∀ γ ∈ Γ, ∀ i j, IsAlgebraic ℤ (γ i j)) ∧ IsSmallLattice Γ :=
-~~~
+The conclusion is
+
+$$
+\exists A : \mathsf{Lat} \thinspace O \thinspace K \thinspace n , x \in A . \mathsf{sub}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_mem_sub
+    (x : Fin n → K) :
+    ∃ A : Lat O K n, x ∈ A.sub
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Pairs"]
+    m1["Families"]
+    m2["WittDigits"]
+    m3["FiniteTypeDescent"]
+    m4["Forms"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Lattice.Pairs](Pairs.lean) · [Lattice.Families](Families.lean) · [Lattice.WittDigits](WittDigits.lean) · [Lattice.FiniteTypeDescent](FiniteTypeDescent.lean) · [Lattice.Forms](Forms.lean)
 
 ## Subdirectories
 
@@ -85,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GramIntersectionMatrix | 2 | [Lattice/Main](Main.lean) → [GramIntersectionMatrix/Main](../GramIntersectionMatrix/Main.lean) |
 | Primitive | 2 | [Lattice/Pairs](Pairs.lean) → [Primitive/PlueckerZeros](../Primitive/PlueckerZeros.lean) |
 | HodgeSign | 1 | [Lattice/Main](Main.lean) → [HodgeSign/ProjectiveSpaceLoop](../HodgeSign/ProjectiveSpaceLoop.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

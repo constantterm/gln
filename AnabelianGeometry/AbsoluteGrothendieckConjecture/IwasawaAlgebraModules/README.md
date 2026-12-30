@@ -16,17 +16,52 @@ One exit from this directory is [IdealsAndModules](IdealsAndModules.lean), impor
 
 [IwasawaAlgebraModules/IdealsAndModules](IdealsAndModules.lean) → [SenOperatorOnFunctions/DerivativeOnFunctions](../SenOperatorOnFunctions/DerivativeOnFunctions.lean) → … 5 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [IdealsAndModules.lean](IdealsAndModules.lean#L9) at line 9
+## Statement of `fil_surj`
 
-~~~lean
-def om (h n : ℕ) (i : Fin h) : padicIntMvPowerSeries p h := (1 + X i) ^ (p ^ n) - 1
-~~~
+In this subtree, [Filtration.CoordinateMap](Filtration/CoordinateMap.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Lattice/Main.lean](Lattice/Main.lean#L7) at line 7
+- $( \mathsf{hs} : \mathsf{Function} . \mathsf{Surjective} \thinspace \pi )$
 
-~~~lean
-theorem lat_main : LatticeCoordinatesExist p :=
-~~~
+- $( y : \mathsf{Fin} \thinspace R \times \mathsf{Fin} \thinspace m \to \mathbb{Z} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\exists x , \mathsf{pc} \thinspace p \thinspace \pi \thinspace x = y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem fil_surj
+    (hs : Function.Surjective π)
+    (y : Fin R × Fin m → ℤ_[p]) :
+    ∃ x, pc p π x = y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianizationKernel"]
+    m1["CoordinateMap"]
+    m2["Span"]
+    m3["JetMap"]
+    m4["ActionModuloSaturation"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[OpenSubgroups.AbelianizationKernel](OpenSubgroups/AbelianizationKernel.lean) · [Filtration.CoordinateMap](Filtration/CoordinateMap.lean) · [WeightLinearAlgebra.Span](../OpenGroupSplitting/WeightLinearAlgebra/Span.lean) · [JetCoordinates.JetMap](../AllJets/JetCoordinates/JetMap.lean) · [WeightLinearAlgebra.ActionModuloSaturation](../OpenGroupSplitting/WeightLinearAlgebra/ActionModuloSaturation.lean)
 
 ## Subdirectories
 
@@ -76,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SenDataSplitting | 4 | [BinomialSeries/Main](BinomialSeries/Main.lean) → [DualityForm/FoxMatrixSurjective](../SenDataSplitting/DualityForm/FoxMatrixSurjective.lean) |
 | AtEveryPrime | 3 | [Cusps/Main](Cusps/Main.lean) → [Cusps/Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/Cusps/Main.lean) |
 | SenOperatorOnFunctions | 3 | [IwasawaAlgebraModules/IdealsAndModules](IdealsAndModules.lean) → [SenOperatorOnFunctions/DerivativeOnFunctions](../SenOperatorOnFunctions/DerivativeOnFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

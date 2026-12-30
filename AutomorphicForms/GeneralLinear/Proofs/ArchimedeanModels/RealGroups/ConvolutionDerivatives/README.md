@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [ConvolutionDerivatives/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L102) at line 102
+## Statement of `main`
 
-~~~lean
-theorem main : ArchimedeanRankinSelberg.GroupIntegralTranslationInvariant → SmoothVectorsStableUnderDerivatives → St_int → KernelOperatorPreservesSmoothVectors := by
-~~~
+In a related module on the import path, [SmoothTopology.DerivativeStability](../SmoothTopology/DerivativeStability.lean#L44) gives the following theorem. Section variables and instances remain in scope.
 
-From [DistinctPlaces.lean](DistinctPlaces.lean#L79) at line 79
+Here $\mathbf{N1}$ denotes `AllRightTranslationProperties`, $\mathbf{N2}$ denotes `SmoothVectorsStableUnderDerivatives`.
 
-~~~lean
-theorem fieldOther (htop : SmoothVectorsStableUnderDerivatives) (hint : St_int) {b i : ι} (hb : b ≠ i) (p : Fin f.n × Fin f.n × Bool) {F : GL (Fin f.n) 𝕜 → ℂ} (hF : Cpt (ex0 F))
-~~~
+The conclusion is
+
+$$
+\mathsf{SmoothVectors}_{3} . \mathbf{N1} \to \mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem main :
+    SmoothVectors₃.AllRightTranslationProperties → SmoothVectorsStableUnderDerivatives
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DerivativeStability"]
+    m1["DistinctPlaces"]
+    m2["KernelBound"]
+    m3["BlockMeasures"]
+    m4["Main"]
+    m5["TranslateSmooth"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[SmoothTopology.DerivativeStability](../SmoothTopology/DerivativeStability.lean) · [ConvolutionDerivatives.DistinctPlaces](DistinctPlaces.lean) · [ConvolutionDerivatives.KernelBound](KernelBound.lean) · [ArchimedeanRankinSelberg.BlockMeasures](../../../../ArchimedeanRankinSelberg/BlockMeasures.lean) · [ConvolutionDerivatives.Main](Main.lean) · [SmoothTopology.TranslateSmooth](../SmoothTopology/TranslateSmooth.lean)
 
 ## Files here
 
@@ -58,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [ConvolutionDerivatives/Main](Main.lean) → [EveryPlace/Assembly](../../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

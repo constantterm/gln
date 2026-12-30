@@ -16,17 +16,45 @@ One exit from this directory is [Frobenius](Frobenius.lean), imported by [Quater
 
 [Algebra/Frobenius](Frobenius.lean) → [Threefold/Main](../Main.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Frobenius.lean](Frobenius.lean#L176) at line 176
+## Statement of `Part.empty`
 
-~~~lean
-theorem exists_automorphism (S : Set (ℍ × ℍ)) (mul : ∀ p ∈ S, ∀ q ∈ S, p * q ∈ S) (re : ∀ p ∈ S, p.1.re = p.2.re) :
-~~~
+In this directory, [Algebra.ProductOfCuts](ProductOfCuts.lean#L70) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Determinant.lean](Determinant.lean#L203) at line 203
+- $[ \mathsf{HasConst} \thinspace B ]$
 
-~~~lean
-theorem inter_moore {f : Fin n → ∀ j, (Z j).space y → ℝ} (k : ∀ j, (c j).card + 1 = Fintype.card (I j)) (t : ∀ j, Tests ((Z j).coords y) (φ j) (c j))
-~~~
+The conclusion is
+
+$$
+\exists P \thinspace p , \mathsf{Part} \thinspace F \thinspace \varnothing \thinspace P \thinspace p \thinspace 1 \thinspace 0 \land P . I \thinspace 1 \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Part.empty
+    [HasConst B] :
+    ∃ P p, Part F ∅ P p 1 0 ∧ P.I 1 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Products"]
+    m1["ProductOfCuts"]
+    m2["Stars"]
+    m3["Determinant"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Algebra.Products](Products.lean) · [Algebra.ProductOfCuts](ProductOfCuts.lean) · [Algebra.Stars](Stars.lean) · [Algebra.Determinant](Determinant.lean)
 
 ## Files here
 
@@ -67,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Main.lean | 1 | [Algebra/Frobenius](Frobenius.lean) → [Threefold/Main](../Main.lean) |
 | Results.lean | 1 | [Algebra/Main](Main.lean) → [Threefold/Results](../Results.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

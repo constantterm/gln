@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [KroneckerCocycle
 
 [PolarParts/Main](Main.lean) → [ResidueDiscCovers/PolarParts](../PolarParts.lean) → … 14 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L198) at line 198
+## Statement of `mem_iff`
 
-~~~lean
-theorem per_eq (e : n → (k →+* ℂ) → ℕ) : (∏ j : n × X.Φ, lam X j.2 ^ (e j.1 j.2 + 1)) * ∏ j : n × X.Φ, ((e j.1 j.2).factorial : ℂ_[p]) =
-~~~
+In this directory, [PolarParts.SymbolFractions](SymbolFractions.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Jets.lean](Jets.lean#L185) at line 185
+- $( h : D . \mathsf{IsSys} \thinspace P )$
 
-~~~lean
-theorem zco_mem_avatar_ideal (c : Ch X V U) (h0 : 0 ∈ U) (rb : ∀ i, Reg X V (b i)) (sy : (𝔾.ProductDisc n).IsSys fun i => ev n (X.padicAvatar₂ (b i)))
-~~~
+- $( \mathsf{hg} : g \in D . \mathsf{hol} )$
+
+The conclusion is
+
+$$
+g \in D . \mathsf{ideal} \thinspace P \leftrightarrow D . \mathsf{mul} \thinspace g \thinspace ( D . \mathsf{inv} \thinspace P ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (h : D.IsSys P)
+    (hg : g ∈ D.hol) :
+    g ∈ D.ideal P ↔ D.mul g (D.inv P) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MeromorphicFractions"]
+    m1["SymbolFractions"]
+    m2["Jets"]
+    m3["Fractions"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[LocalModel.MeromorphicFractions](../../../../LinearMethod/LocalModel/MeromorphicFractions.lean) · [PolarParts.SymbolFractions](SymbolFractions.lean) · [PolarParts.Jets](Jets.lean) · [LocalModel.Fractions](../../../../LinearMethod/LocalModel/Fractions.lean) · [PolarParts.Main](Main.lean)
 
 ## Files here
 
@@ -60,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PolarParts.lean | 1 | [PolarParts/Main](Main.lean) → [ResidueDiscCovers/PolarParts](../PolarParts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

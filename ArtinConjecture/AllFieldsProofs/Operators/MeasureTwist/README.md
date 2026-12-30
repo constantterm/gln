@@ -16,17 +16,51 @@ One exit from this directory is [TwistTheorem](TwistTheorem.lean), imported by [
 
 [MeasureTwist/TwistTheorem](TwistTheorem.lean) → [Operators/MeasureTwist](../../../AllFields/EveryField/Operators/MeasureTwist.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TwistTheorem.lean](TwistTheorem.lean#L24) at line 24
+## Statement of `MemLp.and`
 
-~~~lean
-theorem exists_twist (η : G →* Λˣ) (hη : ∀ g, (η g : Λ) - 1 ∈ maximalIdeal Λ) : ∃ v : Set (Z2 p)ˣ → E.𝔸 Λ, IsUnitDist v ∧
-~~~
+In a related module on the import path, [Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniversalCharacter.lean](UniversalCharacter.lean#L29) at line 29
+- $( h : \mathsf{MemLp} \thinspace f \thinspace p \thinspace \mu )$
 
-~~~lean
-theorem exists_lift [IsLocalRing (UnivRing (p := p) G)] (Λ : Type) [CommRing Λ] [IsLocalRing Λ]
-~~~
+Here $\mathbf{N1}$ denotes `AEStronglyMeasurable`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace f \thinspace \mu \land \mathsf{eLpNorm} \thinspace f \thinspace p \thinspace \mu \lt \top
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem MemLp.and
+    (h : MemLp f p μ) :
+    AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["MemLp"]
+    m1["UniversalCharacter"]
+    m2["Measure"]
+    m3["Main"]
+    m4["BoundaryRingFlat"]
+    m5["Proportionality<br/>FiniteOrder"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Compatibility.MemLp](../../../../ForMathlib/Compatibility/MemLp.lean) · [MeasureTwist.UniversalCharacter](UniversalCharacter.lean) · [Operators.Measure](../../../AllFields/EveryField/Operators/Measure.lean) · [MeasureTwist.Main](Main.lean) · [MeasureTwist.BoundaryRingFlat](BoundaryRingFlat.lean) · [MeasureTwist.ProportionalityFiniteOrder](ProportionalityFiniteOrder.lean)
 
 ## Files here
 
@@ -88,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TwistedMapValue | 3 | [MeasureTwist/EigenfunctionValue](EigenfunctionValue.lean) → [TwistedMapValue/Lemmas](../TwistedMapValue/Lemmas.lean) |
 | DeterminantTwistValue | 2 | [MeasureTwist/EigenfunctionValue](EigenfunctionValue.lean) → [DeterminantTwistValue/Basic](../DeterminantTwistValue/Basic.lean) |
 | FiniteOrderSeparation | 2 | [MeasureTwist/TwoMaps](TwoMaps.lean) → [FiniteOrderSeparation/Main](../FiniteOrderSeparation/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

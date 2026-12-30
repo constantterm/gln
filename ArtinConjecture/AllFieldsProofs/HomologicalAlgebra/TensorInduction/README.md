@@ -16,17 +16,46 @@ One exit from this directory is [Statement](Statement.lean), imported by [Homolo
 
 [TensorInduction/Statement](Statement.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L42) at line 42
+## Statement of `koszulSign_eq_one_or_neg_one`
 
-~~~lean
-theorem of_nodes' (hM : MackeyInd) (hOI : OfInjOfMackey) (hF : FlatToFree)
-~~~
+In this directory, [TensorInduction.KoszulSigns](KoszulSigns.lean#L36) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FlatToFree.lean](FlatToFree.lean#L185) at line 185
+- $( \sigma : \mathsf{Equiv} . \mathsf{Perm} \thinspace ( \mathsf{Fin} \thinspace k ) )$
 
-~~~lean
-theorem ArtinAllFieldsProofs.Dim.flatToFree_holds : ArtinAllFieldsProofs.Dim.FlatToFree := by
-~~~
+- $( w : \mathsf{Fin} \thinspace k \to \mathbb{N} )$
+
+The conclusion is
+
+$$
+\mathsf{koszulSign}_{4} \thinspace \sigma \thinspace w = 1 \lor \mathsf{koszulSign}_{4} \thinspace \sigma \thinspace w = - 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem koszulSign_eq_one_or_neg_one
+    (σ : Equiv.Perm (Fin k))
+    (w : Fin k → ℕ) :
+    koszulSign₄ σ w = 1 ∨ koszulSign₄ σ w = -1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["KoszulSigns"]
+    m1["TensorPowers"]
+    m2["ContractingHomotopy"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[TensorInduction.KoszulSigns](KoszulSigns.lean) · [TensorInduction.TensorPowers](TensorPowers.lean) · [TensorInduction.ContractingHomotopy](ContractingHomotopy.lean)
 
 ## Files here
 
@@ -65,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HomologicalDimension | 4 | [TensorInduction/FlatToFree](FlatToFree.lean) → [HomologicalDimension/Main](../HomologicalDimension/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

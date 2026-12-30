@@ -16,17 +16,49 @@ One exit from this directory is [Code](Code.lean), imported by [Results/Definiti
 
 [Defs/Code](Code.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Code.lean](Code.lean#L9) at line 9
+## Statement of `exists_countable`
 
-~~~lean
-structure Primes (Z : Flow) where
-~~~
+In a related module on the import path, [Sites.Supports](../Sites/Supports.lean#L130) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FactorExchange.lean](FactorExchange.lean#L6) at line 6
+- $( \mathsf{hX} : \mathsf{On} \thinspace S \thinspace X )$
 
-~~~lean
-def Class.HasSwaps {L : Lin} [Sited L] (P : Class L) : Prop :=
-~~~
+The conclusion is
+
+$$
+\exists T \subseteq S , T . \mathsf{Countable} \land \mathsf{On} \thinspace T \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_countable
+    (hX : On S X) :
+    ∃ T ⊆ S, T.Countable ∧ On T X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSubobjectAxioms"]
+    m1["Supports"]
+    m2["Homomorphisms"]
+    m3["Code"]
+    m4["FactorExchange"]
+    m5["Definitions"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[Defs.TensorSubobjectAxioms](TensorSubobjectAxioms.lean) · [Sites.Supports](../Sites/Supports.lean) · [LinearAlgebra.Homomorphisms](../LinearAlgebra/Homomorphisms.lean) · [Defs.Code](Code.lean) · [Defs.FactorExchange](FactorExchange.lean) · [Results.Definitions](../../../Results/Definitions.lean)
 
 ## Files here
 
@@ -59,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statement | 4 | [Defs/Code](Code.lean) → [Statement/Codes](../Statement/Codes.lean) |
 | CategoriesAndStructures | 2 | [Defs/Code](Code.lean) → [CategoriesAndStructures/Defs](../CategoriesAndStructures/Defs.lean) |
 | ChargedBits | 2 | [Defs/FactorExchange](FactorExchange.lean) → [ChargedBits/Defs](../ChargedBits/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

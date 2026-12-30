@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [PCurvature/ZeroE
 
 [FrobeniusAntecedent/Main](Main.lean) → [ZeroEstimate/Main](../Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L24) at line 24
+## Statement of `image_eq_zero`
 
-~~~lean
-theorem exact_estimate (flat : S.Flat) (irred : S.Irred) (tame : S.Tame) (eff : Effective S B) {n : ℕ} (hn : 0 < n) :
-~~~
+In this directory, [FrobeniusAntecedent.Reduction](Reduction.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HasseDerivatives.lean](HasseDerivatives.lean#L84) at line 84
+- $\lbrace x : \Lambda \rbrace$
 
-~~~lean
-theorem expand_psi (y : R⟦X⟧) : expand p hp (psi p y) = ∑ i ∈ range p, (-X) ^ i * hasse i y := by
-~~~
+The conclusion is
+
+$$
+\mathsf{image} \thinspace \Lambda \thinspace I \thinspace x = 0 \leftrightarrow x . 1 \in I
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem image_eq_zero
+    {x : Λ} :
+    image Λ I x = 0 ↔ x.1 ∈ I
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Order.Main"]
+    m1["Reduction"]
+    m2["Family"]
+    m3["FrobeniusAntecedent.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Order.Main](../Order/Main.lean) · [FrobeniusAntecedent.Reduction](Reduction.lean) · [FrobeniusAntecedent.Family](Family.lean) · [FrobeniusAntecedent.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Exponents | 1 | [FrobeniusAntecedent/HasseDerivatives](HasseDerivatives.lean) → [Exponents/LocalExponents](../Exponents/LocalExponents.lean) |
 | Main.lean | 1 | [FrobeniusAntecedent/Main](Main.lean) → [ZeroEstimate/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [Main](Main.lean), imported by [MarkedGroupsMany
 
 [ProjectorDerivativeVanishing/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L101) at line 101
+## Statement of `two_le_prime_of_two_le_atEveryPrime`
 
-~~~lean
-theorem proj_deriv_proj_eq_zero_of_projector_of_cusp_relations_atEveryPrime (hExistsTypeProjector : ProjectorIdempotentKernelBoundAtEveryPrime p) (hCuspTorsionRelations : CuspRelationsAtTorsionPointsAtE…
-~~~
+In a related module on the import path, [CuspRelations.JetDetermination](../../DepthTwo/CuspRelations/JetDetermination.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LevelIndependence.lean](LevelIndependence.lean#L12) at line 12
+- $( \mathsf{hp2} : 2 \le p )$
 
-~~~lean
-theorem projector_and_derivative_eq_of_level_atEveryPrime (hp2 : 2 ≤ p) {h R : ℕ} {H : Subgroup (padicInertiaSubgroup p)}
-~~~
+The conclusion is
+
+$$
+2 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem two_le_prime_of_two_le_atEveryPrime
+    (hp2 : 2 ≤ p) :
+    2 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AtEveryPrime.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m1["AtEveryPrime.AbsoluteGrothendieckConjecture.MarkedGroups<br/>ManyCusps.ProjectorDerivativeVanishing.LevelIndependence"]
+    m2["AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroups<br/>ManyCusps.ProjectorDerivativeVanishing.LevelIndependence"]
+    m3["Main"]
+    m4["FoxModuleRank"]
+    m5["AnabelianGeometry.AbsoluteGrothendieckConjecture.<br/>DepthTwo.CuspRelations.JetDetermination"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m5 --> m0
+```
+
+[CuspRelations.JetDetermination](../../DepthTwo/CuspRelations/JetDetermination.lean) · [ProjectorDerivativeVanishing.LevelIndependence](LevelIndependence.lean) · [ProjectorDerivativeVanishing.LevelIndependence](../../../../AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/ProjectorDerivativeVanishing/LevelIndependence.lean) · [ProjectorDerivativeVanishing.Main](Main.lean) · [RankBound.FoxModuleRank](../../InnerNilpotentPart/RankBound/FoxModuleRank.lean) · [CuspRelations.JetDetermination](../../../../AbsoluteGrothendieckConjecture/DepthTwo/CuspRelations/JetDetermination.lean)
 
 ## Files here
 
@@ -57,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 1 | [ProjectorDerivativeVanishing/Main](Main.lean) → [Assembly/ProvedStatements](../Assembly/ProvedStatements.lean) |
 | InnerNilpotentPart | 1 | [ProjectorDerivativeVanishing/LevelIndependence](LevelIndependence.lean) → [RankBound/FoxModuleRank](../../InnerNilpotentPart/RankBound/FoxModuleRank.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

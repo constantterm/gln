@@ -16,17 +16,45 @@ One exit from this directory is [SimplicialKHomology](SimplicialKHomology.lean),
 
 [KTheory/SimplicialKHomology](SimplicialKHomology.lean) → [CharacteristicClass/Main](../CharacteristicClass/Main.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SimplicialKHomology.lean](SimplicialKHomology.lean#L6) at line 6
+## Statement of `exists_compl`
 
-~~~lean
-theorem exists_theory (p : ℕ) [Fact p.Prime] :
-~~~
+In this directory, [KTheory.IdempotentSemiring](IdempotentSemiring.lean#L114) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Basic.lean](Basic.lean#L71) at line 71
+- $( a : V \thinspace R )$
 
-~~~lean
-theorem prod_eq_zero {ι : Type} [Fintype ι] (A : ι → Set X) (hA : ∀ i, IsClosed (A i)) (hX : ∀ x, ∃ i, x ∈ A i) (ξ : ι → K X)
-~~~
+The conclusion is
+
+$$
+\exists ( b : V \thinspace R ) \thinspace ( n : \mathbb{N} ) , a + b = n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_compl
+    (a : V R) :
+    ∃ (b : V R) (n : ℕ), a + b = n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["IdempotentSemiring"]
+    m2["CocycleLineBundles"]
+    m3["MilnorSquares"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[KTheory.Defs](Defs.lean) · [KTheory.IdempotentSemiring](IdempotentSemiring.lean) · [KTheory.CocycleLineBundles](CocycleLineBundles.lean) · [KTheory.MilnorSquares](MilnorSquares.lean)
 
 ## Files here
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | IndexCongruence | 3 | [KTheory/Defs](Defs.lean) → [IndexCongruence/CechDescent](../IndexCongruence/CechDescent.lean) |
 | SimplicialKTheory | 3 | [KTheory/CohomologyTheory](CohomologyTheory.lean) → [SimplicialKTheory/FiniteSimplicialSets](../SimplicialKTheory/FiniteSimplicialSets.lean) |
 | BottPeriodicity | 2 | [KTheory/Basic](Basic.lean) → [BottPeriodicity/MatrixFunctions](../BottPeriodicity/MatrixFunctions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

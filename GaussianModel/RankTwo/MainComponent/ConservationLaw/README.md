@@ -16,17 +16,47 @@ One exit from this directory is [LatticeInPiece](LatticeInPiece.lean), imported 
 
 [ConservationLaw/LatticeInPiece](LatticeInPiece.lean) → [TwoPrimes/Algebraic](../../SecondReduction/TwoPrimes/Algebraic.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LatticeInPiece.lean](LatticeInPiece.lean#L37) at line 37
+## Statement of `mem_deep`
 
-~~~lean
-theorem randomBezout_piece {g} (d : Disjoint P.low.sites ((levels W).move g).sites) (e : F.Embeds R f) (generic : (F.sample R f).IsGeneric F.w) (N : Piece S)
-~~~
+In this directory, [ConservationLaw.Jets](Jets.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ChangeOfBasis.lean](ChangeOfBasis.lean#L92) at line 92
+- $\lbrace F \rbrace$
 
-~~~lean
-theorem Mesh.rank_map [Fintype γ] {ρ' : Type} {s w} (H : Mesh E ρ' γ n ε) (G : Mesh E ρ γ n ε) (e : ρ' ↪ ρ) (h : H = ⟨G.π, (G.y <| e ·), G.x, (G.A <| e ·)⟩) :
-~~~
+The conclusion is
+
+$$
+F \in \mathsf{deep} \thinspace Z \thinspace V \thinspace L \thinspace k \leftrightarrow \forall l : \mathsf{Fin} \thinspace L , l \lt k \to F \thinspace l = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_deep
+    {F} :
+    F ∈ deep Z V L k ↔ ∀ l : Fin L, l < k → F l = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TwoVariablePolynomials"]
+    m1["Jets"]
+    m2["LocalRingMatrices"]
+    m3["Defs"]
+    m4["ExplicitRing"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConservationLaw.TwoVariablePolynomials](TwoVariablePolynomials.lean) · [ConservationLaw.Jets](Jets.lean) · [Action.LocalRingMatrices](../../Points/Grid/Action/LocalRingMatrices.lean) · [ConservationLaw.Defs](Defs.lean) · [ConservationLaw.ExplicitRing](ExplicitRing.lean)
 
 ## Files here
 
@@ -76,5 +106,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SecondReduction | 12 | [ConservationLaw/LatticeInPiece](LatticeInPiece.lean) → [TwoPrimes/Algebraic](../../SecondReduction/TwoPrimes/Algebraic.lean) |
 | Congruence | 9 | [ConservationLaw/Main](Main.lean) → [Lines/Main](../../Congruence/Fibre/GaussFibre/Lines/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

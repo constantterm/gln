@@ -16,17 +16,51 @@ One exit from this directory is [Main](Main.lean), imported by [ReciprocityLaw/H
 
 [WeakMarkings/Main](Main.lean) → [HodgeTateWeights/Main](../../ReciprocityLaw/HodgeTateWeights/Main.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L25) at line 25
+## Statement of `mem_conjActingGroup_iff`
 
-~~~lean
-theorem smoothXorGraphFromWeights_holds : CharacterOnH2FromWeights.SmoothXorGraphFromWeights p := NodalSurfaceGroups.smoothXorGraphFromWeights_of_nodeGivesChiOnH2 (nodeGivesChiOnH2_holds p)
-~~~
+In this subtree, [CappedGroups.CoordinateChange](CrossedProducts/Towers/CappedGroups/CoordinateChange.lean#L221) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CrossedProductReduction/Main.lean](CrossedProductReduction/Main.lean#L44) at line 44
+- $( x : \mathbf{N1} \thinspace A )$
 
-~~~lean
-theorem weakHypothesesSuffice_of_local_section (hL : AbsoluteGrothendieck.WeakMarkings.U.CyclotomicNearOneOfManyCusps p 1) : AbsoluteGrothendieck.WeakMarkings.WeakStatement p := by
-~~~
+Here $\mathbf{N1}$ denotes `CrossedProductGroup`.
+
+The conclusion is
+
+$$
+x \in \mathsf{omE} \thinspace T \thinspace f \leftrightarrow f^{-1} \cdot x \cdot f \in T . E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_conjActingGroup_iff
+    (x : CrossedProductGroup A) :
+    x ∈ omE T f ↔ f⁻¹ * x * f ∈ T.E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Notation"]
+    m1["AnabelianGeometry.AbsoluteGrothendieckConjecture.Weak<br/>Markings.CrossedProducts.Towers.CappedGroups.CoordinateChange"]
+    m2["GaussPointClasses"]
+    m3["Theorems"]
+    m4["ConjugateTower"]
+    m5["AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.<br/>CrossedProducts.Towers.CappedGroups.CoordinateChange"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[CrossedProducts.Notation](CrossedProducts/Notation.lean) · [CappedGroups.CoordinateChange](CrossedProducts/Towers/CappedGroups/CoordinateChange.lean) · [GaussFields.GaussPointClasses](CrossedProducts/Towers/GaussFields/GaussPointClasses.lean) · [CappedGroups.Theorems](CrossedProducts/Towers/CappedGroups/Theorems.lean) · [CappedGroups.ConjugateTower](CrossedProducts/Towers/CappedGroups/ConjugateTower.lean) · [CappedGroups.CoordinateChange](../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/CrossedProducts/Towers/CappedGroups/CoordinateChange.lean)
 
 ## Subdirectories
 
@@ -68,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 122 | [WeakMarkings/Main](Main.lean) → [WeakMarkings/Main](../../AtEveryPrime/AbsoluteGrothendieckConjecture/WeakMarkings/Main.lean) |
 | ReciprocityLaw | 5 | [WeakMarkings/Main](Main.lean) → [HodgeTateWeights/Main](../../ReciprocityLaw/HodgeTateWeights/Main.lean) |
 | ProPGrothendieckConjecture | 2 | [WeakMarkings/Main](Main.lean) → [InertiaAndFiniteOrbits/ExactCase](../../ProPGrothendieckConjecture/MarkedGroups/InertiaAndFiniteOrbits/ExactCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

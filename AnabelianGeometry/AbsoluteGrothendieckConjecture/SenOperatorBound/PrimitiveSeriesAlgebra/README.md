@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [PrimitiveSeriesAlgebra/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L23) at line 23
+## Statement of `rt_sub₂`
 
-~~~lean
-theorem innerNilpotentAlgebraStep_holds₃ (p : ℕ) [Fact p.Prime] : AlgebraicStep p := by
-~~~
+In this directory, [PrimitiveSeriesAlgebra.LinearForms](LinearForms.lean#L84) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LinearForms.lean](LinearForms.lean#L98) at line 98
+- $( \Theta : \mathsf{W0} \thinspace R \thinspace 4 \to \mathsf{W0} \thinspace R \thinspace 4 \to \mathbb{C} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem sum_mul_eq_sum_length_three (t y : W0 R 4 → ℂ_[p]) (ht : ∀ w : W0 R 4, w.1.length = 4 → t w = 0) (hy : Low p 3 y) :
-~~~
+- $( \varphi \thinspace \psi : \mathsf{Fin} \thinspace R \to \mathbb{C} \mathbf{N1} [ p ] )$
+
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{rt} \thinspace p \thinspace \Theta \thinspace ( \varphi - \psi ) = \mathsf{rt} \thinspace p \thinspace \Theta \thinspace \varphi - \mathsf{rt} \thinspace p \thinspace \Theta \thinspace \psi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rt_sub₂
+    (Θ : W0 R 4 → W0 R 4 → ℂ_[p])
+    (φ ψ : Fin R → ℂ_[p]) :
+    rt p Θ (φ - ψ) = rt p Θ φ - rt p Θ ψ
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["LinearForms"]
+    m2["MagnusTruncation"]
+    m3["SymmetryRelation"]
+    m4["LongDifferences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SenOperatorBound.Defs](../Defs.lean) · [PrimitiveSeriesAlgebra.LinearForms](LinearForms.lean) · [TruncatedSeries.MagnusTruncation](../../CuspSections/TruncatedSeries/MagnusTruncation.lean) · [PrimitiveSeriesAlgebra.SymmetryRelation](SymmetryRelation.lean) · [SenOperatorBound.LongDifferences](../LongDifferences.lean)
 
 ## Files here
 
@@ -55,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | DepthFour.lean | 1 | [PrimitiveSeriesAlgebra/Main](Main.lean) → [SenOperatorBound/DepthFour](../DepthFour.lean) |
 | LongDifferences.lean | 1 | [PrimitiveSeriesAlgebra/LinearForms](LinearForms.lean) → [SenOperatorBound/LongDifferences](../LongDifferences.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

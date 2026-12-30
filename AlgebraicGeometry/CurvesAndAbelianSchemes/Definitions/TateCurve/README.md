@@ -16,17 +16,49 @@ One exit from this directory is [PointSeries](PointSeries.lean), imported by [El
 
 [TateCurve/PointSeries](PointSeries.lean) → [TateCurveAddition/ParametrizationAdditive](../../Theorems/EllipticCurves/TateCurveAddition/ParametrizationAdditive.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PointSeries.lean](PointSeries.lean#L185) at line 185
+## Statement of `pointX_q_inv_mul`
 
-~~~lean
-theorem nnnorm_s₁_le (hq : ‖q‖₊ < 1) : ‖s₁ q‖₊ ≤ ‖q‖₊ :=
-~~~
+In this directory, [TateCurve.XCoordinateMultiplicativeStructure](XCoordinateMultiplicativeStructure.lean#L183) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [QSeries.lean](QSeries.lean#L199) at line 199
+- $( \mathsf{hq0} : q \ne 0 )$
 
-~~~lean
-theorem curve_c₄ : (curve q).c₄ = 1 - 48 * a₄ q := by
-~~~
+The conclusion is
+
+$$
+\mathsf{pointX} \thinspace q \thinspace ( q^{-1} \cdot w ) = \mathsf{pointX} \thinspace q \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma pointX_q_inv_mul
+    (hq0 : q ≠ 0) :
+    pointX q (q⁻¹ * w) = pointX q w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["QShift"]
+    m1["XCoordinate<br/>MultiplicativeStructure"]
+    m2["XCoordinateInverse"]
+    m3["XCoordinate<br/>PeriodicPowers"]
+    m4["SymmetricAdditionLaw"]
+    m5["SymmetricAddition<br/>Identities"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[TateCurve.QShift](QShift.lean) · [TateCurve.XCoordinateMultiplicativeStructure](XCoordinateMultiplicativeStructure.lean) · [TateCurve.XCoordinateInverse](../../Theorems/EllipticCurves/TateCurve/XCoordinateInverse.lean) · [TateCurve.XCoordinatePeriodicPowers](../../Theorems/EllipticCurves/TateCurve/XCoordinatePeriodicPowers.lean) · [TateCurve.SymmetricAdditionLaw](SymmetricAdditionLaw.lean) · [TateCurve.SymmetricAdditionIdentities](SymmetricAdditionIdentities.lean)
 
 ## Files here
 
@@ -70,5 +102,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Proofs | 68 | [TateCurve/QSeries](QSeries.lean) → [TateUniformization/WeierstrassTateParameter](../../Proofs/TateUniformization/WeierstrassTateParameter.lean) |
 | Theorems | 57 | [TateCurve/PointSeries](PointSeries.lean) → [TateCurveAddition/ParametrizationAdditive](../../Theorems/EllipticCurves/TateCurveAddition/ParametrizationAdditive.lean) |
 | WeierstrassCurve | 1 | [TateCurve/SymmetricAdditionLaw](SymmetricAdditionLaw.lean) → [WeierstrassCurve/DivisionPolynomialMultiplication](../WeierstrassCurve/DivisionPolynomialMultiplication.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

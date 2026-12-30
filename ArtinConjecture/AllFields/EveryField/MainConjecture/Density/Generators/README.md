@@ -16,17 +16,42 @@ One exit from this directory is [Construction](Construction.lean), imported by [
 
 [Generators/Construction](Construction.lean) → [Density/Generators](../Generators.lean) → … 13 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Construction.lean](Construction.lean#L230) at line 230
+## Statement of `conj_sq`
 
-~~~lean
-theorem exists_gens' {S : D.K.Lev} {A : D.Cls} (lev : D.IsLevel A.set S) (h : S.L1) (M : Mark D S) :
-~~~
+In this directory, [Generators.Construction](Construction.lean#L11) gives the following theorem. Section variables and instances remain in scope.
 
-From [DualBases.lean](DualBases.lean#L118) at line 118
+The conclusion is
 
-~~~lean
-theorem exists_ofSeq_values {ι : Type} [Finite ι] {T : Set (Place p)} (e : ι → ↥(D.k : Subgroup (𝔾 p)) → ZMod p)
-~~~
+$$
+\mathsf{Qb} . \mathsf{conj} \cdot \mathsf{Qb} . \mathsf{conj} = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_sq :
+    Qb.conj * Qb.conj = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DualBases"]
+    m1["Construction"]
+    m2["Generators"]
+    m3["Equation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[Generators.DualBases](DualBases.lean) · [Generators.Construction](Construction.lean) · [Density.Generators](../Generators.lean) · [Density.Equation](../Equation.lean)
 
 ## Files here
 
@@ -55,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Generators.lean | 1 | [Generators/Construction](Construction.lean) → [Density/Generators](../Generators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

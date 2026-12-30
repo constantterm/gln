@@ -16,17 +16,46 @@ One exit from this directory is [ClassNumbersFromZeta](ClassNumbersFromZeta.lean
 
 [ZetaFunction/ClassNumbersFromZeta](ClassNumbersFromZeta.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) → … 5 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ClassNumbersFromZeta.lean](ClassNumbersFromZeta.lean#L25) at line 25
+## Statement of `classNumbersFromZeta_holds`
 
-~~~lean
-theorem classNumbersFromZeta_holds : ClassNumbersFromZetaFunction := by
-~~~
+In this directory, [ZetaFunction.ClassNumbersFromZeta](ClassNumbersFromZeta.lean#L25) gives the following theorem. Section variables and instances remain in scope.
 
-From [CanonicalDegreeDivisors.lean](CanonicalDegreeDivisors.lean#L31) at line 31
+Here $\mathbf{N1}$ denotes `ClassNumbersFromZetaFunction`.
 
-~~~lean
-theorem ncard_effective_mul_eq_card_classes_mul_add [Finite (InvariantDegreeZeroClasses τ Pr)] (hP : τ P0 = P0) (hPr : ∀ E ∈ Pr, dg E = 0) (n : ℕ) (hF : (Eff τ n).Finite)
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem classNumbersFromZeta_holds :
+    ClassNumbersFromZetaFunction
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CanonicalDegreeDivisors"]
+    m1["ClassNumbersFromZeta"]
+    m2["NumeratorFactorisation"]
+    m3["Divisibility<br/>TorsionPairing"]
+    m4["KummerCoversPositive<br/>Characteristic"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ZetaFunction.CanonicalDegreeDivisors](CanonicalDegreeDivisors.lean) · [ZetaFunction.ClassNumbersFromZeta](ClassNumbersFromZeta.lean) · [ZetaFunction.NumeratorFactorisation](NumeratorFactorisation.lean) · [PicardTorsionPairing.DivisibilityTorsionPairing](../DivisibilityTorsionPairing.lean) · [Excision.KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean)
 
 ## Files here
 
@@ -55,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Foundations | 1 | [ZetaFunction/CanonicalDegreeDivisors](CanonicalDegreeDivisors.lean) → [FiniteFieldCounts/CanonicalDegreeCount](../../../Foundations/Curves/Curves/FiniteFieldCounts/CanonicalDegreeCount.lean) |
 | PadicSection | 1 | [ZetaFunction/ClassNumbersFromZeta](ClassNumbersFromZeta.lean) → [Excision/KummerCoversPositiveCharacteristic](../../../PadicSection/Excision/KummerCoversPositiveCharacteristic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

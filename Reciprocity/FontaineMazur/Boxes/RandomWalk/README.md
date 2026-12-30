@@ -16,17 +16,45 @@ One exit from this directory is [FirstVariation](FirstVariation.lean), imported 
 
 [RandomWalk/FirstVariation](FirstVariation.lean) → [Ground/FirstVariation](../Ground/FirstVariation.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FirstVariation.lean](FirstVariation.lean#L12) at line 12
+## Statement of `mem_window_exp`
 
-~~~lean
-def HasMeanGain (f : ℕ → ℝ → ℝ) (X ε G : ℝ) : Prop :=
-~~~
+In this directory, [RandomWalk.Average](Average.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L11) at line 11
+- $\lbrace y : \mathbb{R} \rbrace$
 
-~~~lean
-structure IsKernel (K : ℝ) (κ : ℝ → ℂ) : Prop where
-~~~
+The conclusion is
+
+$$
+p \in \mathsf{window} \thinspace w \thinspace ( \mathsf{exp} \thinspace y ) \leftrightarrow p . \mathsf{Prime} \land y \le \mathsf{log} \thinspace p \land \mathsf{log} \thinspace p \lt y + w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_window_exp
+    {y : ℝ} :
+    p ∈ window w (exp y) ↔ p.Prime ∧ y ≤ log p ∧ log p < y + w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstVariation"]
+    m1["Average"]
+    m2["PrimesInIntervals"]
+    m3["MarkingValue"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RandomWalk.FirstVariation](FirstVariation.lean) · [RandomWalk.Average](Average.lean) · [Traces.PrimesInIntervals](../../Traces/PrimesInIntervals.lean) · [RandomWalk.MarkingValue](MarkingValue.lean)
 
 ## Files here
 
@@ -65,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Mean | 4 | [RandomWalk/Defs](Defs.lean) → [Mean/TateLattice](../Mean/TateLattice.lean) |
 | Ground | 1 | [RandomWalk/FirstVariation](FirstVariation.lean) → [Ground/FirstVariation](../Ground/FirstVariation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

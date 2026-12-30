@@ -16,17 +16,49 @@ One exit from this directory is [GaussianTheta](GaussianTheta.lean), imported by
 
 [Hecke/GaussianTheta](GaussianTheta.lean) → [Reciprocity/Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GaussianTheta.lean](GaussianTheta.lean#L793) at line 793
+## Statement of `unr_iff`
 
-~~~lean
-theorem theta : T.Theta := by
-~~~
+In this directory, [Hecke.FunctionalEquation](FunctionalEquation.lean#L112) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquation.lean](FunctionalEquation.lean#L411) at line 411
+- $\lbrace v \rbrace$
 
-~~~lean
-theorem hfe (hT : T.Theta) : T.HeckeFunctionalEquation₃ := fun k _ ω h => by
-~~~
+The conclusion is
+
+$$
+\mathsf{cond} \thinspace ( \mathsf{ptV} \thinspace k \thinspace v ) \thinspace ( \mathsf{lc} \thinspace \omega \thinspace v ) = 0 \leftrightarrow \mathsf{UnrAt} \thinspace \omega \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma unr_iff
+    {v} :
+    cond (ptV k v) (lc ω v) = 0 ↔ UnrAt ω v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FirstInequality"]
+    m1["FunctionalEquation"]
+    m2["Statement"]
+    m3["RelationTheorem"]
+    m4["Chebotarev"]
+    m5["Discriminant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Reciprocity.FirstInequality](../../ClassFieldTheory/Reciprocity/FirstInequality.lean) · [Hecke.FunctionalEquation](FunctionalEquation.lean) · [EpsilonFactors.Statement](../EpsilonFactors/Statement.lean) · [EpsilonFactors.RelationTheorem](../EpsilonFactors/RelationTheorem.lean) · [Reciprocity.Chebotarev](../../ClassFieldTheory/Reciprocity/Chebotarev.lean) · [Conductor.Discriminant](../../EllipticCurves/Conductor/Discriminant.lean)
 
 ## Files here
 
@@ -58,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 2 | [Hecke/FunctionalEquation](FunctionalEquation.lean) → [CharacterFromUnits/IdeleCharacter](../../../../ArtinConjecture/GaloisFields/ClassFieldTheory/CharacterFromUnits/IdeleCharacter.lean) |
 | EllipticCurves | 2 | [Hecke/FunctionalEquation](FunctionalEquation.lean) → [Conductor/Discriminant](../../EllipticCurves/Conductor/Discriminant.lean) |
 | SolubleConverseTheorem | 2 | [Hecke/GaussianTheta](GaussianTheta.lean) → [SolubleConverseTheorem/Statement](../SolubleConverseTheorem/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,75 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Coefficients/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L10) at line 10
+## Statement of `Wl_ne_zero_of_ne_zero`
 
-~~~lean
-theorem main : PoincareParseval.AllPlaceFactorProperties → PoincareParseval.FinitePlaceFactorExists → ReductionTheory.St_mat → MirabolicExpansion.St_co1 → MirabolicExpansion.St_co2 → MirabolicExpansion.…
-~~~
+In this directory, [Coefficients.OpenStabilizer](OpenStabilizer.lean#L38) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Bound.lean](Bound.lean#L11) at line 11
+- $( \mathsf{clsp} : \mathbf{N1} . \mathbf{N2} )$
 
-~~~lean
-theorem core (co1 : MirabolicExpansion.St_co1) (co4 : MirabolicExpansion.CoefficientFourierRelation) (cusp : AdelicAnalysis.St_cusp) (bas : AdelicAnalysis.St_bas) (cmp : AdelicAnalysis.St_cmp) (levj : L…
-~~~
+- $( \mathsf{co1} : \mathbf{N3} . \mathbf{N4} )$
+
+- $( \mathsf{co4} : \mathbf{N3} . \mathbf{N5} )$
+
+- $( \mathsf{cusp} : \mathsf{AdelicAnalysis} . \mathbf{N6} )$
+
+- $\lbrace f : \mathsf{Form} \thinspace k \rbrace$
+
+- $\lbrace \psi \rbrace$
+
+- $( h \psi : \mathbf{N7} \thinspace f \thinspace \psi )$
+
+- $( u : \mathsf{spn} \thinspace \lbrace v \rbrace \thinspace \psi )$
+
+- $( \mathsf{hu} : u \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `LocalZetaFunction`, $\mathbf{N2}$ denotes `ClassClosedUnderSpan`, $\mathbf{N3}$ denotes `MirabolicExpansion`, $\mathbf{N4}$ denotes `St_co1`, $\mathbf{N5}$ denotes `CoefficientFourierRelation`, $\mathbf{N6}$ denotes `St_cusp`, $\mathbf{N7}$ denotes `InCuspidalClass`, $\mathbf{N8}$ denotes `WhittakerLinearMap`.
+
+The conclusion is
+
+$$
+\mathbf{N8} \thinspace \mathsf{clsp} \thinspace \mathsf{co1} \thinspace v \thinspace h \psi \thinspace u \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Wl_ne_zero_of_ne_zero
+    (clsp : LocalZetaFunction.ClassClosedUnderSpan)
+    (co1 : MirabolicExpansion.St_co1)
+    (co4 : MirabolicExpansion.CoefficientFourierRelation)
+    (cusp : AdelicAnalysis.St_cusp)
+    {f : Form k}
+    {ψ}
+    (hψ : InCuspidalClass f ψ)
+    (u : spn {v} ψ)
+    (hu : u ≠ 0) :
+    WhittakerLinearMap clsp co1 v hψ u ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallCongruenceSubgroups"]
+    m1["OpenStabilizer"]
+    m2["Statement"]
+    m3["ColumnAverage<br/>Equivariance"]
+    m4["Bound"]
+    m5["LocalMatrixCoefficient"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Coefficients.SmallCongruenceSubgroups](SmallCongruenceSubgroups.lean) · [Coefficients.OpenStabilizer](OpenStabilizer.lean) · [PoincareParseval.Statement](../../../PoincareParseval/Statement.lean) · [TestVector.ColumnAverageEquivariance](../../EigenvectorFromZeros/TestVector/ColumnAverageEquivariance.lean) · [Coefficients.Bound](Bound.lean) · [BoundedCoefficients.LocalMatrixCoefficient](../../BoundedCoefficients/LocalMatrixCoefficient.lean)
 
 ## Files here
 
@@ -59,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | BoundedCoefficients | 2 | [Coefficients/Bound](Bound.lean) → [BoundedCoefficients/MatrixCoefficientBound](../../BoundedCoefficients/MatrixCoefficientBound.lean) |
 | EveryPlace | 1 | [Coefficients/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,42 @@ One exit from this directory is [Main](Main.lean), imported by [Square/Inductive
 
 [Kernels/Main](Main.lean) → [InductiveStep/BothFactors](../../Wild/Square/InductiveStep/BothFactors.lean) → … 8 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L137) at line 137
+## Statement of `isConvex_iff`
 
-~~~lean
-theorem nonempty_kernels : ∀ᶠ C : Choices G in Main.choices G, Nonempty (Kernels C (C.smallChart ∅)) :=
-~~~
+In this directory, [Kernels.PartialMapProduct](PartialMapProduct.lean#L79) gives the following theorem. Section variables and instances remain in scope.
 
-From [ModelExistence.lean](ModelExistence.lean#L107) at line 107
+The conclusion is
 
-~~~lean
-theorem HasSquare.eventually_polarisationWithoutLines (k : T.HasSquare) (large : IsLargeOrder o k.full) (C : J → k.full.source.Small) : ∀ᶠ B in k.counted.aligned, ∀ ⦃A⦄ (above : k.Above A B) j,
-~~~
+$$
+\mathsf{IsConvex} \thinspace u \leftrightarrow \mathsf{IsConvex} \thinspace ( u \thinspace \circ \mathsf{old} ) \land \mathsf{Tends} \thinspace u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConvex_iff :
+    IsConvex u ↔ IsConvex (u ∘ old) ∧ Tends u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DirectImage"]
+    m1["PartialMapProduct"]
+    m2["Main"]
+    m3["BaseAfterLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Model.DirectImage](../../../Model/DirectImage.lean) · [Kernels.PartialMapProduct](PartialMapProduct.lean) · [Line.Main](../../../Model/Line/Main.lean) · [Kernels.BaseAfterLine](BaseAfterLine.lean)
 
 ## Files here
 
@@ -69,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LocalComparison | 3 | [Kernels/KernelFlow](KernelFlow.lean) → [LocalComparison/TorusMonomials](../LocalComparison/TorusMonomials.lean) |
 | PiecesTheorem | 3 | [Kernels/DeterminantBound](DeterminantBound.lean) → [GeometricRank/SubBand](../../../PiecesTheorem/StrongRank/GeometricRank/SubBand.lean) |
 | Diagonal | 1 | [Kernels/Defs](Defs.lean) → [Diagonal/ExactForm](../../../Diagonal/ExactForm.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

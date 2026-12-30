@@ -16,17 +16,52 @@ One exit from this directory is [PresheavesOfModules/LocalIsomorphismsMonoidal](
 
 [PresheavesOfModules/LocalIsomorphismsMonoidal](PresheavesOfModules/LocalIsomorphismsMonoidal.lean) → [SheafOfModules/Monoidal](../../Definitions/SheafOfModules/Monoidal.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [PresheavesOfModules/LocalIsomorphismsMonoidal.lean](PresheavesOfModules/LocalIsomorphismsMonoidal.lean#L115) at line 115
+## Statement of `_root_.AlgebraicGeometry.Scheme.IdealSheafData.mem_sectionsIdeal_iff`
 
-~~~lean
-theorem PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf
-~~~
+In a related module on the import path, [InvertibleIdealSheaves.ModuleInvertible](../Schemes/InvertibleIdealSheaves/ModuleInvertible.lean#L35) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PresheavesOfModules/InternalHomSheaf.lean](PresheavesOfModules/InternalHomSheaf.lean#L137) at line 137
+- $\lbrace U : X . \mathsf{Opens} \rbrace$
 
-~~~lean
-theorem PresheafOfModules.isSheaf_ihomObj {C : Type u} [Category.{u} C]
-~~~
+- $( s : \Gamma ( X , U ) )$
+
+The conclusion is
+
+$$
+s \in I . \mathsf{sectionsIdeal} \thinspace U \leftrightarrow I . \mathsf{subscheme} \iota . \mathsf{app} \thinspace U \thinspace s = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma _root_.AlgebraicGeometry.Scheme.IdealSheafData.mem_sectionsIdeal_iff
+    {U : X.Opens}
+    (s : Γ(X, U)) :
+    s ∈ I.sectionsIdeal U ↔ I.subschemeι.app U s = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LocalIsomorphisms<br/>Monoidal"]
+    m1["ModuleInvertible"]
+    m2["InternalHomSheaf"]
+    m3["OpenCommand"]
+    m4["PresheafInternalHom"]
+    m5["Monoidal"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[PresheavesOfModules.LocalIsomorphismsMonoidal](PresheavesOfModules/LocalIsomorphismsMonoidal.lean) · [InvertibleIdealSheaves.ModuleInvertible](../Schemes/InvertibleIdealSheaves/ModuleInvertible.lean) · [PresheavesOfModules.InternalHomSheaf](PresheavesOfModules/InternalHomSheaf.lean) · [Proofs.OpenCommand](../../Proofs/OpenCommand.lean) · [SheafOfModules.PresheafInternalHom](../../Definitions/SheafOfModules/PresheafInternalHom.lean) · [SheafOfModules.Monoidal](../../Definitions/SheafOfModules/Monoidal.lean)
 
 ## Subdirectories
 
@@ -55,5 +90,3 @@ theorem PresheafOfModules.isSheaf_ihomObj {C : Type u} [Category.{u} C]
 | Curves | 4 | [MorphismProperty/WidePullbackBase](MorphismProperty/WidePullbackBase.lean) → [RelativePicard/PicardZeroProperConnected](../Curves/RelativePicard/PicardZeroProperConnected.lean) |
 | AbelianVarieties | 2 | [PresheavesOfModules/LocalIsomorphismsMonoidal](PresheavesOfModules/LocalIsomorphismsMonoidal.lean) → [LineBundles/CubeSectionSupport](../AbelianVarieties/LineBundles/CubeSectionSupport.lean) |
 | Definitions | 2 | [PresheavesOfModules/LocalIsomorphismsMonoidal](PresheavesOfModules/LocalIsomorphismsMonoidal.lean) → [SheafOfModules/Monoidal](../../Definitions/SheafOfModules/Monoidal.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

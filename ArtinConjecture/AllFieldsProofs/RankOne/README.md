@@ -16,17 +16,45 @@ One exit from this directory is [ContinuationAlongCurve/JetContinuation](Continu
 
 [ContinuationAlongCurve/JetContinuation](ContinuationAlongCurve/JetContinuation.lean) → [Companions/CharacterCase](../../AllFields/EveryField/Companions/CharacterCase.lean) → … 11 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ContinuationAlongCurve/JetContinuation.lean](ContinuationAlongCurve/JetContinuation.lean#L28) at line 28
+## Statement of `mem_topSub`
 
-~~~lean
-theorem _root_.ArtinAllFieldsProofs.RankOneLaplace.cont_jet {χ : F.G →* Rˣ} (h : Good X S (.ofChar χ)) {δ : 𝒯.G →* (𝕆 R)ˣ}
-~~~
+In this subtree, [LaplaceSumSmithForm.SmithForm](LaplaceSumSmithForm/SmithForm.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RankOneCapProduct/SignCommutation.lean](RankOneCapProduct/SignCommutation.lean#L11) at line 11
+- $( k : \mathsf{Fin} \thinspace ( 2 \cdot h ) )$
 
-~~~lean
-theorem cap_comm_one (ch : (p : R) = 0) (pow : ∃ e, q = p ^ (e + 1)) (cy : IsCyc R q) {τ τ' : Chr q K} (ok : RankOneChains.Ok p S (univ R τ))
-~~~
+The conclusion is
+
+$$
+k \in ( \mathsf{topSub} \thinspace h ) . 1 \leftrightarrow ( k : \mathbb{N} ) \lt h
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_topSub
+    (k : Fin (2 * h)) :
+    k ∈ (topSub h).1 ↔ (k : ℕ) < h
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RowOperations"]
+    m1["SmithForm"]
+    m2["LaplaceSumSmithForm"]
+    m3["JetContinuation"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[LaplaceSumSmithForm.RowOperations](LaplaceSumSmithForm/RowOperations.lean) · [LaplaceSumSmithForm.SmithForm](LaplaceSumSmithForm/SmithForm.lean) · [ContinuationAlongCurve.LaplaceSumSmithForm](ContinuationAlongCurve/LaplaceSumSmithForm.lean) · [ContinuationAlongCurve.JetContinuation](ContinuationAlongCurve/JetContinuation.lean)
 
 ## Subdirectories
 
@@ -59,5 +87,3 @@ theorem cap_comm_one (ch : (p : R) = 0) (pow : ∃ e, q = p ^ (e + 1)) (cy : IsC
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 3 | [ContinuationAlongCurve/JetContinuation](ContinuationAlongCurve/JetContinuation.lean) → [Companions/CharacterCase](../../AllFields/EveryField/Companions/CharacterCase.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

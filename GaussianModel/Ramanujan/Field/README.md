@@ -16,17 +16,49 @@ One exit from this directory is [Spaces/Rank](Spaces/Rank.lean), imported by [Co
 
 [Spaces/Rank](Spaces/Rank.lean) → [Field/Defs](../../Cohomology/Field/Defs.lean) → … 2 modules … → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [Spaces/Rank.lean](Spaces/Rank.lean#L83) at line 83
+## Statement of `le_def`
 
-~~~lean
-theorem exists_action_lim {I : Type} {A : Type*} [Ring A] {𝒰 : Ultrafilter I} {L : I → Lin} [∀ i, Ranked (L i)] {P : Families L} (Λ : UltraOn 𝒰 P N)
-~~~
+In this directory, [Field.Defs](Defs.lean#L57) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LengthCategories.lean](LengthCategories.lean#L126) at line 126
+- $\lbrace F \thinspace F^{\prime} : \mathsf{Fld} \thinspace p \rbrace$
 
-~~~lean
-theorem exists_action (h : C.Over F) : ∃ (D : LenCat K) (J : LenFunctor K C D 1) (ρ : Op F.L →+* End J.toFunctor), D.Over F ∧
-~~~
+Here $\mathbf{N1}$ denotes `SitedFieldEmbedding`.
+
+The conclusion is
+
+$$
+F \le F^{\prime} \leftrightarrow \mathsf{Nonempty} \thinspace ( \mathbf{N1} \thinspace F . L \thinspace F^{\prime} . L )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem le_def
+    {F F' : Fld p} :
+    F ≤ F' ↔ Nonempty (SitedFieldEmbedding F.L F'.L)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Ultraproduct"]
+    m1["Field.Defs"]
+    m2["OverField"]
+    m3["Witness.Defs"]
+    m4["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[RichFields.Ultraproduct](../../MaassForms/RichFields/Ultraproduct.lean) · [Field.Defs](Defs.lean) · [DeFinetti.OverField](DeFinetti/OverField.lean) · [Witness.Defs](../HardFields/Witness/Defs.lean) · [HardFields.Basic](../HardFields/Basic.lean)
 
 ## Subdirectories
 
@@ -68,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AllRanks | 4 | [Field/ScalarExtension](ScalarExtension.lean) → [Transport/UltrafilterLimit](../../AllRanks/Transport/UltrafilterLimit.lean) |
 | Laminations | 4 | [Field/LengthCategories](LengthCategories.lean) → [Laminations/Defs](../Laminations/Defs.lean) |
 | SteinbergForms | 3 | [DeFinetti/OverField](DeFinetti/OverField.lean) → [AbsoluteField/Criterion](../../SteinbergForms/Lifting/AbsoluteField/Criterion.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

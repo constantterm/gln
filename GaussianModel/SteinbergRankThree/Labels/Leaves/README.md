@@ -16,17 +16,50 @@ One exit from this directory is [MeromorphicAction](MeromorphicAction.lean), imp
 
 [Leaves/MeromorphicAction](MeromorphicAction.lean) → [Approximate/Operators](../Approximate/Operators.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [MeromorphicAction.lean](MeromorphicAction.lean#L103) at line 103
+## Statement of `exists_disc`
 
-~~~lean
-theorem Formula.eventually_tame {n : ℕ} (p : 0 < n) : ∃ δ > 0, ∀ F : Formula (Unit ⊕ Unit) P K,
-~~~
+In this directory, [Leaves.UpperBound](UpperBound.lean#L58) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Trace.lean](Trace.lean#L69) at line 69
+- $( h : a . \mathsf{IsSlow} )$
 
-~~~lean
-theorem Acts.smallOn (h : Acts μ) (l : ∀ᶠ i in σ.𝒰, ∀ f ∈ Integral ⊥ (region P ρ), ∀ u v, ‖μ i f u v‖ ≤ (ℓ : ℝ) ^ (-θ * σ.N i)) :
-~~~
+- $( l : r \lt ( a . \mathsf{value} \thinspace z ) . \mathsf{rank} )$
+
+The conclusion is
+
+$$
+\exists \delta \gt 0 , \forall y \in \mathsf{disc} \thinspace z \thinspace \delta , r \lt ( a . \mathsf{value} \thinspace y ) . \mathsf{rank}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_disc
+    (h : a.IsSlow)
+    (l : r < (a.value z).rank) :
+    ∃ δ > 0, ∀ y ∈ disc z δ, r < (a.value y).rank
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GridRank"]
+    m1["UpperBound"]
+    m2["LowerBound"]
+    m3["StableLattice<br/>Denominators"]
+    m4["GenericRank"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Leaves.GridRank](GridRank.lean) · [Leaves.UpperBound](UpperBound.lean) · [Leaves.LowerBound](LowerBound.lean) · [Leaves.StableLatticeDenominators](StableLatticeDenominators.lean) · [Leaves.GenericRank](GenericRank.lean)
 
 ## Files here
 
@@ -84,5 +117,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Approximate | 2 | [Leaves/MeromorphicAction](MeromorphicAction.lean) → [Approximate/Operators](../Approximate/Operators.lean) |
 | Coordinates | 1 | [Leaves/GenericRank](GenericRank.lean) → [Separation/GenericPeriods](../../Coordinates/Separation/GenericPeriods.lean) |
 | Formulas | 1 | [Leaves/Defs](Defs.lean) → [Formulas/Basic](../Formulas/Basic.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

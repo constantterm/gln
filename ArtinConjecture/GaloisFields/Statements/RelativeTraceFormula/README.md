@@ -16,17 +16,51 @@ One exit from this directory is [WeylIntegration](WeylIntegration.lean), importe
 
 [RelativeTraceFormula/WeylIntegration](WeylIntegration.lean) → [AutomorphicFamilies/CoefficientBounds](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CoefficientBounds.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeylIntegration.lean](WeylIntegration.lean#L9) at line 9
+## Statement of `isConstantWeight_iff`
 
-~~~lean
-def TracePolynomials (n : ℕ) (sp : Prop) : Subalgebra ℂ (grp n sp → ℂ) :=
-~~~
+In a related module on the import path, [WeylIntegrationSpecialUnitary.ConstantTerm](../../LieTheory/WeylIntegrationSpecialUnitary/ConstantTerm.lean#L112) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionalEquationWeights.lean](FunctionalEquationWeights.lean#L8) at line 8
+- $( w : \mathsf{Fin} \thinspace ( 2 \cdot n + 1 ) \to \mathbb{Z} )$
 
-~~~lean
-def FamilySystemOfTrivialForm : Prop := ArtinGalois.LocalGlobalCompatibilityInputs.One → FamilySystemReduction
-~~~
+Here $\mathbf{N1}$ denotes `IsConstantWeight`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace w \leftrightarrow \exists j , w = \mathsf{cst} \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isConstantWeight_iff
+    (w : Fin (2 * n + 1) → ℤ) :
+    IsConstantWeight w ↔ ∃ j, w = cst j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WeylIntegration"]
+    m1["ConstantTerm"]
+    m2["FamilyCount"]
+    m3["Functional<br/>EquationWeights"]
+    m4["CoefficientBounds"]
+    m5["Main"]
+    m0 --> m1
+    m2 --> m0
+    m0 --> m3
+    m0 --> m4
+    m0 --> m5
+```
+
+[RelativeTraceFormula.WeylIntegration](WeylIntegration.lean) · [WeylIntegrationSpecialUnitary.ConstantTerm](../../LieTheory/WeylIntegrationSpecialUnitary/ConstantTerm.lean) · [ConverseTheorem.FamilyCount](../ConverseTheorem/FamilyCount.lean) · [RelativeTraceFormula.FunctionalEquationWeights](FunctionalEquationWeights.lean) · [AutomorphicFamilies.CoefficientBounds](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/CoefficientBounds.lean) · [WeylIntegrationSpecialUnitary.Main](../../LieTheory/WeylIntegrationSpecialUnitary/Main.lean)
 
 ## Files here
 
@@ -62,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Families | 2 | [RelativeTraceFormula/WeylIntegration](WeylIntegration.lean) → [WeightEstimate/SmallBallStatement](../../Families/WeightEstimate/SmallBallStatement.lean) |
 | LFunctions | 2 | [RelativeTraceFormula/FunctionalEquationWeights](FunctionalEquationWeights.lean) → [EpsilonGammaBounds/Main](../../LFunctions/EpsilonGammaBounds/Main.lean) |
 | Parts | 2 | [RelativeTraceFormula/FunctionalEquationWeights](FunctionalEquationWeights.lean) → [Parts/Part10](../../Parts/Part10.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

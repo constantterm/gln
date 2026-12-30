@@ -16,17 +16,53 @@ One exit from this directory is [ExceptionalLattices](ExceptionalLattices.lean),
 
 [SmallDirections/ExceptionalLattices](ExceptionalLattices.lean) → [ModeratePlaces/Exceptional](../ModeratePlaces/Exceptional.lean) → … 7 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [ExceptionalLattices.lean](ExceptionalLattices.lean#L136) at line 136
+## Statement of `mem_openBall`
 
-~~~lean
-theorem exists_exceptional (n : ℕ) [NeZero n] (C : ℝ) : ∃ M ≥ (1 : ℝ), ∀ᶠ X : ℝ in atTop, ∀ {K : Type} [Field K] [NumberField K] (S : SmallDir n C X K),
-~~~
+In this directory, [SmallDirections.BumpFunctions](BumpFunctions.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Convolution.lean](Convolution.lean#L214) at line 214
+- $\lbrace c \rbrace$
 
-~~~lean
-theorem Exponent.exists_cutoff [NeZero n] (φ : Exponent n) (l : φ.level ∣ N) (z : N ≠ 0) (e : 0 < ε) :
-~~~
+- $( p : 0 \lt c )$
+
+- $\lbrace x \rbrace$
+
+The conclusion is
+
+$$
+x \in \mathsf{openBall} \thinspace \mathsf{ultra} \thinspace p \leftrightarrow v \thinspace x \lt c
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_openBall
+    {c}
+    (p : 0 < c)
+    {x} :
+    x ∈ openBall ultra p ↔ v x < c
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["IntegralBasis"]
+    m1["BumpFunctions"]
+    m2["SubfieldValuations"]
+    m3["Local"]
+    m4["DirectionEquations"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[SmallDirections.IntegralBasis](IntegralBasis.lean) · [SmallDirections.BumpFunctions](BumpFunctions.lean) · [SmallDirections.SubfieldValuations](SubfieldValuations.lean) · [SmallDirections.Local](Local.lean) · [SmallDirections.DirectionEquations](DirectionEquations.lean)
 
 ## Files here
 
@@ -85,5 +121,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ModeratePlaces | 5 | [SmallDirections/ExceptionalLattices](ExceptionalLattices.lean) → [ModeratePlaces/Exceptional](../ModeratePlaces/Exceptional.lean) |
 | Units | 2 | [SmallDirections/Convolution](Convolution.lean) → [Units/SmoothCells](../Units/SmoothCells.lean) |
 | FormsAsCovers | 1 | [SmallDirections/TranslationNorm](TranslationNorm.lean) → [Equation/UnitInequalities](../../FormsAsCovers/ShtukaSquare/Equation/UnitInequalities.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

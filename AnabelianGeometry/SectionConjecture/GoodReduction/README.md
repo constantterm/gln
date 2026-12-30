@@ -16,17 +16,45 @@ One exit from this directory is [AlmostAllValuations](AlmostAllValuations.lean),
 
 [GoodReduction/AlmostAllValuations](AlmostAllValuations.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [AlmostAllValuations.lean](AlmostAllValuations.lean#L124) at line 124
+## Statement of `mem_iff`
 
-~~~lean
-theorem good_reduction_almost_all_valuations (hRR : RiemannRochStatement) (hB : Basics) (h0 : I0) (h1 : I1) (hC : ConstExt) : G := by
-~~~
+In this directory, [GoodReduction.OrdersAndDegrees](OrdersAndDegrees.lean#L24) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OrdersAndDegrees.lean](OrdersAndDegrees.lean#L190) at line 190
+- $( x : F )$
 
-~~~lean
-theorem spread [IsAlgClosed k] [CharZero k] (hF : IsCurve k F) (rr : RiemannRochForCurve k F) (g : ℕ) (hg : genus k F = g)
-~~~
+The conclusion is
+
+$$
+x \in w \leftrightarrow 0 \le \mathsf{ord} \thinspace w \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_iff
+    (x : F) :
+    x ∈ w ↔ 0 ≤ ord w x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RegularDifferentials"]
+    m1["OrdersAndDegrees"]
+    m2["AlmostAllValuations"]
+    m3["GoodReduction"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[GoodReduction.RegularDifferentials](RegularDifferentials.lean) · [GoodReduction.OrdersAndDegrees](OrdersAndDegrees.lean) · [GoodReduction.AlmostAllValuations](AlmostAllValuations.lean) · [CompletionReduction.GoodReduction](../CompletionReduction/GoodReduction.lean)
 
 ## Files here
 
@@ -56,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | CompletionReduction | 1 | [GoodReduction/AlmostAllValuations](AlmostAllValuations.lean) → [CompletionReduction/GoodReduction](../CompletionReduction/GoodReduction.lean) |
 | PadicSection | 1 | [GoodReduction/AlmostAllValuations](AlmostAllValuations.lean) → [MiddleConvolution/ClassicalTheorems](../../PadicSection/MiddleConvolution/ClassicalTheorems.lean) |
 | Statement | 1 | [GoodReduction/AlmostAllValuations](AlmostAllValuations.lean) → [Statement/Composition](../Statement/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

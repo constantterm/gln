@@ -16,17 +16,55 @@ One exit from this directory is [Part12](Part12.lean), imported by [EllipticCurv
 
 [RationalComparison/Part12](Part12.lean) → [Uniformization/Part07](../../EllipticCurves/Uniformization/Part07.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part12.lean](Part12.lean#L97) at line 97
+## Statement of `exists_int_mul_eq_one`
 
-~~~lean
-theorem uniformizationLemma19_holds : UniformizationLemma19 := by
-~~~
+In this directory, [RationalComparison.Part19](Part19.lean#L10) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part07.lean](Part07.lean#L107) at line 107
+- $\lbrace q : \mathbb{Q} \rbrace$
 
-~~~lean
-theorem rc_l9 : L9 := by
-~~~
+- $( h : \mathbf{N1} \thinspace q )$
+
+- $( \mathsf{h0} : q \ne 0 )$
+
+Here $\mathbf{N1}$ denotes `RationalScalarCondition`.
+
+The conclusion is
+
+$$
+\exists m : \mathbb{Z} , ( m : \mathbb{R} ) \cdot ( q : \mathbb{R} ) = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_int_mul_eq_one
+    {q : ℚ}
+    (h : RationalScalarCondition q)
+    (h0 : q ≠ 0) :
+    ∃ m : ℤ, (m : ℝ) * (q : ℝ) = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Cut"]
+    m1["Part19"]
+    m2["Part07"]
+    m3["Combination"]
+    m4["Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[Uniformization.Cut](../../EllipticCurves/Uniformization/Cut.lean) · [RationalComparison.Part19](Part19.lean) · [Uniformization.Part07](../../EllipticCurves/Uniformization/Part07.lean) · [GrothendieckTeichmuller.Combination](../../Assembly/GrothendieckTeichmuller/Combination.lean) · [RationalDeckGroup.Main](../RationalDeckGroup/Main.lean)
 
 ## Files here
 
@@ -75,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EllipticCurves | 15 | [RationalComparison/Part05](Part05.lean) → [Uniformization/Part07](../../EllipticCurves/Uniformization/Part07.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

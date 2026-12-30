@@ -16,11 +16,56 @@ One exit from this directory is [Bound](Bound.lean), imported by [DeformationCom
 
 [Perturbation/Bound](Bound.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Bound.lean](Bound.lean#L179) at line 179
+## Statement of `small_deRham_mono`
 
-~~~lean
-theorem perturb {N : ℕ} {κ C B b₀ ck m₀ : ℕ} (ι : PadicHodge.BmaxPlusWithCoefficients p A →+* PadicHodge.BdRPlusWithCoefficients p A) (hι : PadicHodge.IsIota p A ι)
-~~~
+In this directory, [Perturbation.Bound](Bound.lean#L107) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace \kappa \thinspace m \thinspace m^{\prime} : \mathbb{N} \rbrace$
+
+- $\lbrace y : \mathsf{PadicHodge} . \mathbf{N1} \thinspace p \thinspace A \rbrace$
+
+- $( h : \mathsf{PadicHodge} . \mathbf{N2} \thinspace p \thinspace A \thinspace \kappa \thinspace m^{\prime} \thinspace y )$
+
+- $( \mathsf{hm} : m \le m^{\prime} )$
+
+Here $\mathbf{N1}$ denotes `BdRPlusWithCoefficients`, $\mathbf{N2}$ denotes `IsSmallInDeRham`.
+
+The conclusion is
+
+$$
+\mathsf{PadicHodge} . \mathbf{N2} \thinspace p \thinspace A \thinspace \kappa \thinspace m \thinspace y
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem small_deRham_mono
+    {κ m m' : ℕ}
+    {y : PadicHodge.BdRPlusWithCoefficients p A}
+    (h : PadicHodge.IsSmallInDeRham p A κ m' y)
+    (hm : m ≤ m') :
+    PadicHodge.IsSmallInDeRham p A κ m y
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DeRhamCoefficients"]
+    m1["Bound"]
+    m2["BreuilKisin<br/>CrystallineLattices"]
+    m3["FrobeniusOccurrence"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[PeriodRings.DeRhamCoefficients](../../../../Functoriality/SmallRank/PadicHodgeTheory/PeriodRings/DeRhamCoefficients.lean) · [Perturbation.Bound](Bound.lean) · [PotentialDiagonalisability.BreuilKisinCrystallineLattices](../../../../Functoriality/SmallRank/PadicHodgeTheory/PotentialDiagonalisability/BreuilKisinCrystallineLattices.lean) · [Statements.FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean)
 
 ## Files here
 
@@ -45,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [Perturbation/Bound](Bound.lean) → [Statements/FrobeniusOccurrence](../../DeformationComponents/Statements/FrobeniusOccurrence.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

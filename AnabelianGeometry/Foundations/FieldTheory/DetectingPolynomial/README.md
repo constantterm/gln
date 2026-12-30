@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Reconst
 
 [DetectingPolynomial/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L12) at line 12
+## Statement of `exists_finite_adjoin_eq_of_finiteDimensional`
 
-~~~lean
-theorem detectingPolynomialExists_holds : PadicSections.G.DetectingPolynomialExists := by
-~~~
+In this directory, [DetectingPolynomial.OpenSubgroup](OpenSubgroup.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [OpenSubgroup.lean](OpenSubgroup.lean#L25) at line 25
+- $( E : \mathbf{N1} \thinspace F \thinspace A )$
 
-~~~lean
-theorem isOpen_map_fixingSubgroupEquiv [IsAlgClosed A] [Algebra.IsAlgebraic F A] (Fb : IntermediateField F A)
-~~~
+- $[ \mathbf{N2} \thinspace F \thinspace E ]$
+
+Here $\mathbf{N1}$ denotes `IntermediateField`, $\mathbf{N2}$ denotes `FiniteDimensional`.
+
+The conclusion is
+
+$$
+\exists t : \mathsf{Set} \thinspace A , t . \mathsf{Finite} \land \mathsf{adjoin} \thinspace F \thinspace t = E
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_finite_adjoin_eq_of_finiteDimensional
+    (E : IntermediateField F A)
+    [FiniteDimensional F E] :
+    ∃ t : Set A, t.Finite ∧ adjoin F t = E
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenSubgroupStabilizer"]
+    m1["OpenSubgroup"]
+    m2["Main"]
+    m3["ConditionalMain"]
+    m4["KummerStep"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FixedRootCount.OpenSubgroupStabilizer](../../FundamentalGroups/FixedRootCount/OpenSubgroupStabilizer.lean) · [DetectingPolynomial.OpenSubgroup](OpenSubgroup.lean) · [DetectingPolynomial.Main](Main.lean) · [ReconstructionThirdStep.ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) · [InducedCharacter.KummerStep](../../FundamentalGroups/InducedCharacter/KummerStep.lean)
 
 ## Files here
 
@@ -58,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [DetectingPolynomial/Main](Main.lean) → [ReconstructionThirdStep/ConditionalMain](../../Assembly/ReconstructionThirdStep/ConditionalMain.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

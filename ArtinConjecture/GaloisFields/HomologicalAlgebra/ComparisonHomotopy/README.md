@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [Assembly/Locally
 
 [ComparisonHomotopy/Main](Main.lean) → [LocallySymmetricSpaces/ComparisonHomotopy](../../Assembly/LocallySymmetricSpaces/ComparisonHomotopy.lean) → … 17 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L66) at line 66
+## Statement of `ptγ_mul`
 
-~~~lean
-theorem ArtinGalois.GaussianPrismHomotopy.compHomJ_holds : ArtinGalois.GaussianPrismHomotopy.CompHomJ := by
-~~~
+In this directory, [ComparisonHomotopy.LabelEquivariance](LabelEquivariance.lean#L151) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InnerFaces.lean](InnerFaces.lean#L118) at line 118
+- $( X : \mathsf{Setup} \thinspace K \thinspace N )$
 
-~~~lean
-theorem sum_prismInner_right_eq_zero (hy : Hy X P φ) (o : X.ι ≃ Fin (X.q + X.q' + 1)) (L : X.Z → GL (Fin N) K) (hL : IsLabelling₂ X L)
-~~~
+- $( g \thinspace \gamma : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace N ) \thinspace K )$
+
+The conclusion is
+
+$$
+\mathsf{pt} \gamma \thinspace X \thinspace ( g \cdot \gamma ) = X . \mathsf{act} \thinspace g \thinspace ( \mathsf{pt} \gamma \thinspace X \thinspace \gamma )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ptγ_mul
+    (X : Setup K N)
+    (g γ : GL (Fin N) K) :
+    ptγ X (g * γ) = X.act g (ptγ X γ)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EilenbergZilber"]
+    m1["LabelEquivariance"]
+    m2["ThetaSummand"]
+    m3["CycleFaces"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ComparisonHomotopy.EilenbergZilber](EilenbergZilber.lean) · [ComparisonHomotopy.LabelEquivariance](LabelEquivariance.lean) · [ThetaPullback.ThetaSummand](../../AutomorphicForms/ThetaPullback/ThetaSummand.lean) · [ComparisonHomotopy.CycleFaces](CycleFaces.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Assembly | 1 | [ComparisonHomotopy/Main](Main.lean) → [LocallySymmetricSpaces/ComparisonHomotopy](../../Assembly/LocallySymmetricSpaces/ComparisonHomotopy.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

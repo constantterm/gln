@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [Exchange/Unipote
 
 [Annihilation/Main](Main.lean) → [UnipotentRadical/BoundaryAnnihilation](../BoundaryAnnihilation.lean) → … 14 modules … → [Results/Main](../../../../../../../Results/Main.lean) → [Results/All](../../../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L147) at line 147
+## Statement of `not_big`
 
-~~~lean
-theorem descend [Algebra ℤ_[p] R] {δ δ' : Fin N → (Af K)ˣ →* Rˣ} (ch : IsChar p (wild p K) δ) {π₀ π π' : Rep.{0} R (GA K M)} {𝔟 : Ideal R} {q : π₀ ⟶ π} (sm : IsSmoothRep π₀)
-~~~
+In this directory, [Annihilation.Main](Main.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [StalkScalars.lean](StalkScalars.lean#L158) at line 158
+- $\lbrace g : \mathsf{GA} \thinspace K \thinspace N \rbrace$
 
-~~~lean
-theorem Deep.rel_big (d : Deep p e m K) {B' δ'} (hB : Halves p B B') (sw : UnipotentRadical₂.IsSwap p B B' δ δ') (hv : v ∈ B.V) (y : (v.adicCompletion K)ˣ) :
-~~~
+The conclusion is
+
+$$
+\neg \mathsf{Big} \thinspace B \thinspace g \leftrightarrow \exists v \in B . V , \mathsf{Small} \thinspace ( \mathsf{evG} \thinspace v \thinspace g )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem not_big
+    {g : GA K N} :
+    ¬ Big B g ↔ ∃ v ∈ B.V, Small (evG v g)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ModularAnnihilation"]
+    m1["Main"]
+    m2["StalkScalars"]
+    m3["FrobeniusReciprocity"]
+    m4["BoundaryAnnihilation"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Annihilation.ModularAnnihilation](ModularAnnihilation.lean) · [Annihilation.Main](Main.lean) · [Annihilation.StalkScalars](StalkScalars.lean) · [BigCell.FrobeniusReciprocity](../BigCell/FrobeniusReciprocity.lean) · [UnipotentRadical.BoundaryAnnihilation](../BoundaryAnnihilation.lean)
 
 ## Files here
 
@@ -63,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | BoundaryAnnihilation.lean | 1 | [Annihilation/Main](Main.lean) → [UnipotentRadical/BoundaryAnnihilation](../BoundaryAnnihilation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

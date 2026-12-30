@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [GaussianModel/Ar
 
 [Spectrum/Main](Main.lean) → [ArthurParameters/Main](../Main.lean) → [Results/Beyond](../../../Results/Beyond.lean) → [Results/All](../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L7) at line 7
+## Statement of `exists_integral`
 
-~~~lean
-theorem theoremA_of_higher_rank (h : ∀ {ι n : Type} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n] {C : Cartan ι} (G : Chevalley C n),
-~~~
+In this directory, [Spectrum.HeckeDoubleCosetSum](HeckeDoubleCosetSum.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Induction/Main.lean](Induction/Main.lean#L66) at line 66
+- $\lbrace D : \mathsf{Disc} \thinspace ( v . \mathbf{N1} \thinspace E ) \thinspace ( v . \mathsf{adicCompletion} \thinspace E ) \rbrace$
 
-~~~lean
-theorem inSpectrum_of_tempered (h : ∀ i, ‖(g i : ℂ)‖ = 1) : G.InSpectrum v g := by
-~~~
+- $\lbrace k \rbrace$
+
+- $( h : k \in G . \mathsf{hyper} \thinspace D )$
+
+Here $\mathbf{N1}$ denotes `adicCompletionIntegers`.
+
+The conclusion is
+
+$$
+\exists x \in G . \mathsf{integral} \thinspace v , x . 1 = k
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_integral
+    {D : Disc (v.adicCompletionIntegers E) (v.adicCompletion E)}
+    {k}
+    (h : k ∈ G.hyper D) :
+    ∃ x ∈ G.integral v, x.1 = k
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AutomorphicSpace"]
+    m1["HeckeDoubleCosetSum"]
+    m2["Defs"]
+    m3["HeckeNormCriterion"]
+    m4["PlaneWave"]
+    m5["Product"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Arithmetic.AutomorphicSpace](../Arithmetic/AutomorphicSpace.lean) · [Spectrum.HeckeDoubleCosetSum](HeckeDoubleCosetSum.lean) · [ChevalleyGroup.Defs](../ChevalleyGroup/Defs.lean) · [Induction.HeckeNormCriterion](Induction/HeckeNormCriterion.lean) · [Induction.PlaneWave](Induction/PlaneWave.lean) · [Spectrum.Product](Product.lean)
 
 ## Subdirectories
 
@@ -70,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Results | 5 | [Induction/HeckeNormCriterion](Induction/HeckeNormCriterion.lean) → [SplitGroups/FreeActionBound](../../../Results/AllFields/SplitGroups/FreeActionBound.lean) |
 | TraceBound | 4 | [Spectrum/Eigenvector](Eigenvector.lean) → [TraceBound/SpectralGap](../TraceBound/SpectralGap.lean) |
 | Satake | 2 | [Spectrum/Eigenvector](Eigenvector.lean) → [Satake/Spherical](../Satake/Spherical.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,48 @@ One exit from this directory is [UnipotentUnitMaps](UnipotentUnitMaps.lean), imp
 
 [OrderFiltration/UnipotentUnitMaps](UnipotentUnitMaps.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [UnipotentUnitMaps.lean](UnipotentUnitMaps.lean#L113) at line 113
+## Statement of `expansion_one_sub_one_mem`
 
-~~~lean
-theorem filteredAlgebraMapsAgree_holds (l : ℕ) [Fact l.Prime] : FilteredAlgebraMapsAgree l := by
-~~~
+In this directory, [OrderFiltration.LeadingForms](LeadingForms.lean#L21) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeformedCoproduct.lean](DeformedCoproduct.lean#L95) at line 95
+- $( h : \mathsf{Tau} \thinspace l \thinspace \mathsf{wt} \thinspace \tau )$
 
-~~~lean
-theorem groupLikeDeformedCoproduct_holds (l : ℕ) [Fact l.Prime] : GroupLikeDeformedCoproduct l := by
-~~~
+- $( n : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\tau \thinspace n \thinspace 1 - 1 \in J \thinspace l \thinspace \mathsf{wt} \thinspace n
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem expansion_one_sub_one_mem
+    (h : Tau l wt τ)
+    (n : ℕ) :
+    τ n 1 - 1 ∈ J l wt n
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TensorSquare"]
+    m1["LeadingForms"]
+    m2["Reductions"]
+    m3["ProLSurfaceGroups"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[OrderFiltration.TensorSquare](TensorSquare.lean) · [OrderFiltration.LeadingForms](LeadingForms.lean) · [InvariantCentralSubgroup.Reductions](../Reductions.lean) · [InvariantCentralSubgroup.ProLSurfaceGroups](../ProLSurfaceGroups.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Reductions.lean | 3 | [OrderFiltration/DeformedCoproduct](DeformedCoproduct.lean) → [InvariantCentralSubgroup/Reductions](../Reductions.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

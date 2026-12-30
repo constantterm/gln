@@ -16,17 +16,45 @@ One exit from this directory is [InertiaInvariants](InertiaInvariants.lean), imp
 
 [UnitQuaternionRepresentations/InertiaInvariants](InertiaInvariants.lean) → [ParameterConductorBound/InverseRoots](../../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/InverseRoots.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InertiaInvariants.lean](InertiaInvariants.lean#L95) at line 95
+## Statement of `map_eq_one`
 
-~~~lean
-theorem exists_waves_fixed (u : IsUnitaryRep π) : ∃ (b : Basis (Fin (finrank ℂ (Representation.invariants (π.comp (inertia G).subtype)))) ℂ _) (β : _ → ℝ),
-~~~
+In this directory, [UnitQuaternionRepresentations.Complex](Complex.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Complex.lean](Complex.lean#L83) at line 83
+- $\lbrace \sigma \rbrace$
 
-~~~lean
-theorem complex (im : Y.image (inertia _) = pin) : ∃ (F D : Type) (_ : VField F) (_ : VComplete F) (_ : Group D) (_ : TopologicalSpace D) (_ : MeasurableSpace D) (_ : Scaled D)
-~~~
+The conclusion is
+
+$$
+Q . \pi \thinspace \sigma = 1 \leftrightarrow \mathsf{pos} \thinspace \sigma = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem map_eq_one
+    {σ} :
+    Q.π σ = 1 ↔ pos σ = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Compositum"]
+    m1["Complex"]
+    m2["ComplexPlace"]
+    m3["LocalTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[UnitQuaternionRepresentations.Compositum](Compositum.lean) · [UnitQuaternionRepresentations.Complex](Complex.lean) · [Cone.ComplexPlace](../../../Cone/ComplexPlace.lean) · [Statements.LocalTheorems](../../../LocalFactors/Statements/LocalTheorems.lean)
 
 ## Files here
 
@@ -57,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [UnitQuaternionRepresentations/InertiaInvariants](InertiaInvariants.lean) → [ParameterConductorBound/InverseRoots](../../../../../AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/InverseRoots.lean) |
 | LocalFactors | 1 | [UnitQuaternionRepresentations/Complex](Complex.lean) → [Statements/LocalTheorems](../../../LocalFactors/Statements/LocalTheorems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

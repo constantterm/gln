@@ -16,17 +16,51 @@ One exit from this directory is [CharacteristicEquationOnPoints](CharacteristicE
 
 [FrobeniusEndomorphism/CharacteristicEquationOnPoints](CharacteristicEquationOnPoints.lean) → [WeierstrassTorsion/FrobeniusCayleyHamilton](../../../Proofs/WeierstrassTorsion/FrobeniusCayleyHamilton.lean) → … 7 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [CharacteristicEquationOnPoints.lean](CharacteristicEquationOnPoints.lean#L11) at line 11
+## Statement of `FrobeniusEndo.exists_prime_gt_and_quadratic_root`
 
-~~~lean
-theorem FrobeniusEndo.frobCharEqOnPoints_of_frobenius {R : Type*} [CommRing R] {F : Type*} [Field F] [Fintype F] {k : Type*} [Field k] [DecidableEq k] [Algebra R F] [Algebra R k] [Algebra F k] [IsScalar…
-~~~
+In this directory, [FrobeniusEndomorphism.PrimesWithQuadraticRoot](PrimesWithQuadraticRoot.lean#L5) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CharacteristicEquationOfLine.lean](CharacteristicEquationOfLine.lean#L8) at line 8
+- $( a \thinspace q : \mathbb{Z} )$
 
-~~~lean
-theorem FrobeniusEndo.frobCharEqOnPoints_of_line {R : Type*} [CommRing R] {F : Type*} [Field F] [Fintype F] {k : Type*} [Field k] [DecidableEq k] [Algebra R F] [Algebra R k] [Algebra F k] [IsScalarTower…
-~~~
+- $( \mathsf{hq} : 1 \le q )$
+
+- $( N : \mathbb{N} )$
+
+The conclusion is
+
+$$
+\exists r : \mathbb{N} , N \lt r \land r . \mathsf{Prime} \land \exists c : \mathsf{ZMod} \thinspace r , c^{2} - ( a : \mathsf{ZMod} \thinspace r ) \cdot c + ( q : \mathsf{ZMod} \thinspace r ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem FrobeniusEndo.exists_prime_gt_and_quadratic_root
+    (a q : ℤ)
+    (hq : 1 ≤ q)
+    (N : ℕ) :
+    ∃ r : ℕ, N < r ∧ r.Prime ∧ ∃ c : ZMod r, c ^ 2 - (a : ZMod r) * c + (q : ZMod r) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["EllipticCurves.Frobenius<br/>Endomorphism.PrimesWithQuadraticRoot"]
+    m2["Proofs.FrobeniusEndomorphism.<br/>PrimesWithQuadraticRoot"]
+    m3["Characteristic<br/>EquationOfLine"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [FrobeniusEndomorphism.PrimesWithQuadraticRoot](PrimesWithQuadraticRoot.lean) · [FrobeniusEndomorphism.PrimesWithQuadraticRoot](../../../Proofs/FrobeniusEndomorphism/PrimesWithQuadraticRoot.lean) · [FrobeniusEndomorphism.CharacteristicEquationOfLine](../../../Proofs/FrobeniusEndomorphism/CharacteristicEquationOfLine.lean)
 
 ## Files here
 
@@ -66,5 +100,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 17 | [FrobeniusEndomorphism/CharacteristicEquationOnPoints](CharacteristicEquationOnPoints.lean) → [WeierstrassTorsion/FrobeniusCayleyHamilton](../../../Proofs/WeierstrassTorsion/FrobeniusCayleyHamilton.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

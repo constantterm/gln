@@ -16,17 +16,47 @@ One exit from this directory is [Smooth](Smooth.lean), imported by [GaussianMode
 
 [Geometry/Smooth](Smooth.lean) → [Varieties/BlockProducts](../../../Varieties/BlockProducts.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Smooth.lean](Smooth.lean#L42) at line 42
+## Statement of `Model.pure_iff`
 
-~~~lean
-theorem Smooth.prod (a : X.Smooth) (b : Y.Smooth) : (X ⊠ Y).Smooth :=
-~~~
+In this directory, [Geometry.Smooth](Smooth.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Model.lean](Model.lean#L153) at line 153
+- $( m : X . \mathsf{Model} \thinspace V )$
 
-~~~lean
-theorem prodMap {f f'} {g : Map U V} {g' : Map S W} [g.Linear] [g'.Linear] (a : Lifts m p f g) (b : Lifts n q f' g') :
-~~~
+Here $\mathbf{N1}$ denotes `IsPureDimensional`.
+
+The conclusion is
+
+$$
+X . \mathbf{N1} \thinspace d \leftrightarrow V . \mathsf{PureDim} \thinspace d
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Model.pure_iff
+    (m : X.Model V) :
+    X.IsPureDimensional d ↔ V.PureDim d
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Model"]
+    m1["Geometry.Smooth"]
+    m2["Variety.Smooth"]
+    m3["BlockProducts"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Geometry.Model](Model.lean) · [Geometry.Smooth](Smooth.lean) · [Variety.Smooth](../../Variety/Smooth.lean) · [Varieties.BlockProducts](../../../Varieties/BlockProducts.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Varieties | 1 | [Geometry/Smooth](Smooth.lean) → [Varieties/BlockProducts](../../../Varieties/BlockProducts.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

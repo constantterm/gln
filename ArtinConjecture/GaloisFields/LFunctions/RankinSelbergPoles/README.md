@@ -16,17 +16,52 @@ One exit from this directory is [Main](Main.lean), imported by [AutomorphicForms
 
 [RankinSelbergPoles/Main](Main.lean) → [WeakInduction/Main02](../../AutomorphicForms/WeakInduction/Main02.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `ae_cut`
 
-~~~lean
-theorem ArtinGalois.TemperedRankinSelbergFiniteness.nClaim_holds : ArtinGalois.TemperedRankinSelbergFiniteness.NClaim := by
-~~~
+In this directory, [RankinSelbergPoles.LocalFactor](LocalFactor.lean#L138) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Factorization.lean](Factorization.lean#L48) at line 48
+- $( B : \mathsf{Finset} \thinspace ( \mathbf{N1} . \mathsf{Pl} \thinspace F ) )$
 
-~~~lean
-theorem factor (B : Finset (RamanujanSelberg.Pl F)) {a b c0 : Dat F} (π'' : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum F)
-~~~
+- $( a : \mathsf{Dat} \thinspace F )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `EqAtAlmostAllPlaces`.
+
+The conclusion is
+
+$$
+\mathbf{N2} \thinspace a \thinspace ( \mathsf{cut} \thinspace B \thinspace a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ae_cut
+    (B : Finset (RamanujanSelberg.Pl F))
+    (a : Dat F) :
+    EqAtAlmostAllPlaces a (cut B a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ProjectionFormula"]
+    m1["LocalFactor"]
+    m2["Factorization"]
+    m3["InductionAdjunction.Main"]
+    m4["RankinSelbergPoles.Main"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[InductionAdjunction.ProjectionFormula](../InductionAdjunction/ProjectionFormula.lean) · [RankinSelbergPoles.LocalFactor](LocalFactor.lean) · [RankinSelbergPoles.Factorization](Factorization.lean) · [InductionAdjunction.Main](../InductionAdjunction/Main.lean) · [RankinSelbergPoles.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AutomorphicForms | 1 | [RankinSelbergPoles/Main](Main.lean) → [WeakInduction/Main02](../../AutomorphicForms/WeakInduction/Main02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

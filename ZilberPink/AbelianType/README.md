@@ -16,17 +16,46 @@ One exit from this directory is [Statements/ZilberPink](Statements/ZilberPink.le
 
 [Statements/ZilberPink](Statements/ZilberPink.lean) → [LieTheory/Statements](../Shimura/LieTheory/Statements.lean) → … 6 modules … → [Results/Main](../../Results/Main.lean) → [Results/All](../../Results/All.lean)
 
-From [Statements/ZilberPink.lean](Statements/ZilberPink.lean#L12) at line 12
+## Statement of `Num.automorphyFactor_ne_zero₂`
 
-~~~lean
-structure Cover (g m : ℕ) where
-~~~
+In this subtree, [PoincareSeries.Numerator](PoincareSeries/Numerator.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PoincareSeries/Numerator.lean](PoincareSeries/Numerator.lean#L97) at line 97
+- $( \gamma : G )$
 
-~~~lean
-theorem Num.ne (hx : x ∈ X) (h0 : h x ≠ 0) (hz : ∀ γ, μ x ≤ μ (a γ x) → a γ x ≠ x → h (a γ x) = 0) :
-~~~
+- $( \mathsf{hx} : x \in X )$
+
+The conclusion is
+
+$$
+j \thinspace \gamma \thinspace x \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Num.automorphyFactor_ne_zero₂
+    (γ : G)
+    (hx : x ∈ X) :
+    j γ x ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Numerator"]
+    m1["Structure.Statements"]
+    m2["LevelReduction.<br/>Statements"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[PoincareSeries.Numerator](PoincareSeries/Numerator.lean) · [Structure.Statements](../Shimura/Structure/Statements.lean) · [LevelReduction.Statements](../ShimuraEffective/LevelReduction/Statements.lean)
 
 ## Subdirectories
 
@@ -51,5 +80,3 @@ theorem Num.ne (hx : x ∈ X) (h0 : h x ≠ 0) (hz : ∀ γ, μ x ≤ μ (a γ x
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Shimura | 2 | [Statements/ZilberPink](Statements/ZilberPink.lean) → [LieTheory/Statements](../Shimura/LieTheory/Statements.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

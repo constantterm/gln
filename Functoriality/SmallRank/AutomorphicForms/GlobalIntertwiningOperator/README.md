@@ -16,17 +16,54 @@ One exit from this directory is [GodementConvergence](GodementConvergence.lean),
 
 [GlobalIntertwiningOperator/GodementConvergence](GodementConvergence.lean) → [EisensteinContinuation/MetaplecticBasic](../EisensteinContinuation/MetaplecticBasic.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [GodementConvergence.lean](GodementConvergence.lean#L370) at line 370
+## Statement of `sec_zero`
 
-~~~lean
-theorem inputsEis_of {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
-~~~
+In this directory, [GlobalIntertwiningOperator.Main](Main.lean#L596) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [PureTensors.lean](PureTensors.lean#L78) at line 78
+- $( \rho : \mathsf{Submodule} \thinspace \mathbb{C} \thinspace ( \mathbf{N1} \thinspace F \thinspace \mathsf{S0} \thinspace n \to \mathbb{C} ) )$
 
-~~~lean
-theorem sph_red {V ι : Type} [Fintype ι] [DecidableEq V] {X : V → Type} (a : ι → ∀ v, X v → ℂ)
-~~~
+- $( \mathsf{du} )$
+
+Here $\mathbf{N1}$ denotes `NormOneAdelicGL`.
+
+The conclusion is
+
+$$
+\mathsf{Sec} \thinspace C \thinspace M \thinspace \rho \thinspace \mathsf{du} \thinspace 0 \land \mathsf{Wh} \thinspace C \thinspace M \thinspace l \thinspace 0 = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sec_zero
+    (ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ))
+    (du) :
+    Sec C M ρ du 0 ∧ Wh C M l 0 = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["WhittakerContinuity"]
+    m1["Main"]
+    m2["UnipotentCharacter"]
+    m3["SphericalData"]
+    m4["ReducedHypotheses"]
+    m5["LocalData"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GlobalIntertwiningOperator.WhittakerContinuity](WhittakerContinuity.lean) · [GlobalIntertwiningOperator.Main](Main.lean) · [GlobalIntertwiningOperator.UnipotentCharacter](UnipotentCharacter.lean) · [GlobalIntertwiningOperator.SphericalData](SphericalData.lean) · [SymplecticTransfer.ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) · [TemperedForms.LocalData](../TemperedForms/LocalData.lean)
 
 ## Files here
 
@@ -67,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [GlobalIntertwiningOperator/GodementConvergence](GodementConvergence.lean) → [SymplecticTransfer/ReducedHypotheses](../../Assembly/SymplecticTransfer/ReducedHypotheses.lean) |
 | SiegelEisenstein | 2 | [GlobalIntertwiningOperator/GodementMeasureLemmas](GodementMeasureLemmas.lean) → [SiegelEisenstein/ConditionalContinuation](../SiegelEisenstein/ConditionalContinuation.lean) |
 | Adeles | 1 | [GlobalIntertwiningOperator/GodementConvergence](GodementConvergence.lean) → [ReductionTheory/SymplecticFiniteVolume](../../Adeles/ReductionTheory/SymplecticFiniteVolume.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

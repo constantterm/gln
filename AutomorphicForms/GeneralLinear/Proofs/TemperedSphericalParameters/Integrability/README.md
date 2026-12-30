@@ -16,17 +16,48 @@ One exit from this directory is [Main](Main.lean), imported by [GeneralLinear/Ev
 
 [Integrability/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L68) at line 68
+## Statement of `everyPlace_mkch_holds`
 
-~~~lean
-theorem main : ReductionTheory.St_mat → ArchimedeanRankinSelberg.IwasawaDecompositionBounds₂ → ArchimedeanRankinSelberg.St_lin → ArchimedeanWhittakerIntegrals.St_sc → TemperedSphericalParameters.St_int …
-~~~
+In a related module on the import path, [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean#L2222) gives the following theorem. Section variables and instances remain in scope.
 
-From [LpBound.lean](LpBound.lean#L56) at line 56
+Here $\mathbf{N1}$ denotes `GeneralLinearForms`.
 
-~~~lean
-theorem ph_lp_bound (hmat : ReductionTheory.St_mat) {μ Kp} (L : LF (K := 𝕜) μ (dd 𝕜) Kp) (b p : ℝ) (hb : dd 𝕜 * m / 2 ≤ b) (hp : 2 < p) (ν : Measure (SL (m + 1) 𝕜)) (hν : ν.IsHaarMeasure) :
-~~~
+The conclusion is
+
+$$
+\mathbf{N1} . \mathsf{Rq} . \mathsf{Group01Def1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem everyPlace_mkch_holds :
+    GeneralLinearForms.Rq.Group01Def1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["Assembly"]
+    m2["LpBound"]
+    m3["Additivity"]
+    m4["Conclusion"]
+    m5["Dihedral"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m1
+    m4 --> m1
+    m1 --> m5
+```
+
+[Integrability.Main](Main.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [Integrability.LpBound](LpBound.lean) · [AdditiveExponents.Additivity](../../AdditiveExponents/Additivity.lean) · [AdditiveExponents.Conclusion](../../AdditiveExponents/Conclusion.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | EveryPlace | 1 | [Integrability/Main](Main.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

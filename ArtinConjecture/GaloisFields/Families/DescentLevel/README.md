@@ -16,17 +16,61 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [DescentLevel/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L6) at line 6
+## Statement of `above`
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentLevel.n_join_holds : ArtinGalois.Fam.CyclicDescentLevel.N_join :=
-~~~
+In this directory, [DescentLevel.CharactersAwayFromP](CharactersAwayFromP.lean#L27) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UniformExponent.lean](UniformExponent.lean#L109) at line 109
+- $\lbrace K \thinspace K^{\prime} : \mathsf{Fld} \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.CyclicDescentLevel.qLev_holds : ArtinGalois.Fam.CyclicDescentLevel.DescentFixedVectorLevel := by
-~~~
+- $[ \mathsf{NumberField} \thinspace K ]$
+
+- $[ \mathsf{NumberField} \thinspace K^{\prime} ]$
+
+- $( h : K \le K^{\prime} )$
+
+- $( w : \mathbf{N1} . \mathsf{Pl} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`.
+
+The conclusion is
+
+$$
+\exists ( P : \mathsf{Ideal} \thinspace \mathsf{Zb} ) \thinspace ( w^{\prime} : \mathbf{N1} . \mathsf{Pl} \thinspace K^{\prime} ) , \mathsf{Lies} \thinspace P \thinspace w^{\prime} \land \mathsf{pu} \thinspace h \thinspace w^{\prime} = w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem above
+    {K K' : Fld}
+    [NumberField K]
+    [NumberField K']
+    (h : K ≤ K')
+    (w : RamanujanSelberg.Pl K) :
+    ∃ (P : Ideal Zb) (w' : RamanujanSelberg.Pl K'), Lies P w' ∧ pu h w' = w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["CharactersAwayFromP"]
+    m2["ToralDescent"]
+    m3["ArtinRestriction"]
+    m4["ToralEverywhere"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[DescentLevel.Statement](Statement.lean) · [DescentLevel.CharactersAwayFromP](CharactersAwayFromP.lean) · [DescentLevel.ToralDescent](ToralDescent.lean) · [LocalConstants.ArtinRestriction](../../LFunctions/LocalConstants/ArtinRestriction.lean) · [DescentLevel.ToralEverywhere](ToralEverywhere.lean)
 
 ## Files here
 
@@ -67,5 +111,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [DescentLevel/Main](Main.lean) → [HidaFamilies/SecondConclusion](../../Assembly/HidaFamilies/SecondConclusion.lean) |
 | OrdinaryDescent | 1 | [DescentLevel/Statement](Statement.lean) → [OrdinaryDescent/Statement](../OrdinaryDescent/Statement.lean) |
 | Statements | 1 | [DescentLevel/Statement](Statement.lean) → [FamilyAssembly/SecondHypotheses](../../Statements/FamilyAssembly/SecondHypotheses.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

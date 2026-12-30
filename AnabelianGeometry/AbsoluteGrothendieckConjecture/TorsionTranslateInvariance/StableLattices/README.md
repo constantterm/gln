@@ -16,17 +16,47 @@ One exit from this directory is [AlgebraicStableLattices](AlgebraicStableLattice
 
 [StableLattices/AlgebraicStableLattices](AlgebraicStableLattices.lean) → [DepthZeroSteps/DividedLattices](../../VisiblePoints/DepthZeroSteps/DividedLattices.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [AlgebraicStableLattices.lean](AlgebraicStableLattices.lean#L33) at line 33
+## Statement of `form_zero_left₂`
 
-~~~lean
-theorem chi_padicAbsGaloisGroup_one : chi p (1 : padicAbsGaloisGroup p) = 1 := by
-~~~
+In this directory, [StableLattices.LatticeForms](LatticeForms.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LatticeConjugation.lean](LatticeConjugation.lean#L84) at line 84
+- $( a : \mathsf{Fin} \thinspace h \to \mathbb{Z} \mathbf{N1} [ p ] )$
 
-~~~lean
-theorem conjQuotientFormAction_mk (v : V) (c : Fin M'.h → ℂ_[p]) :
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{form} \thinspace ( 0 : \mathsf{Fin} \thinspace h \to \mathbb{C} \mathbf{N1} [ p ] ) \thinspace a = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem form_zero_left₂
+    (a : Fin h → ℤ_[p]) :
+    form (0 : Fin h → ℂ_[p]) a = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Statement"]
+    m1["LatticeForms"]
+    m2["LatticeConjugation"]
+    m3["LatticeMapStepExistence"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[TorsionTranslateInvariance.Statement](../Statement.lean) · [StableLattices.LatticeForms](LatticeForms.lean) · [StableLattices.LatticeConjugation](LatticeConjugation.lean) · [InductiveStep.LatticeMapStepExistence](../../ClosedGroupsModuloCusps/InductiveStep/LatticeMapStepExistence.lean)
 
 ## Files here
 
@@ -67,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClosedGroupsModuloCusps | 1 | [StableLattices/LatticeForms](LatticeForms.lean) → [InductiveStep/LatticeMapStepExistence](../../ClosedGroupsModuloCusps/InductiveStep/LatticeMapStepExistence.lean) |
 | NearPointExistence.lean | 1 | [StableLattices/Main](Main.lean) → [TorsionTranslateInvariance/NearPointExistence](../NearPointExistence.lean) |
 | TowerBranchPoint | 1 | [StableLattices/LatticeConjugation](LatticeConjugation.lean) → [Multiplicities/KernelIndex](../../TowerBranchPoint/Multiplicities/KernelIndex.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

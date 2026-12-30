@@ -16,17 +16,47 @@ One exit from this directory is [Part01](Part01.lean), imported by [LinearMethod
 
 [AutomorphyLifting/Part01](Part01.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Part01.lean](Part01.lean#L16) at line 16
+## Statement of `sq_mem`
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.slopeBreakOfCharacterSums_holds : ArtinGalois.AutomorphyLiftingGlobalData.SlopeBreakOfCharacterSums := by
-~~~
+In this directory, [AutomorphyLifting.Part03](Part03.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Part02.lean](Part02.lean#L15) at line 15
+- $( a : \mathbb{Q} )$
 
-~~~lean
-theorem ArtinGalois.AutomorphyLiftingGlobalData.liftingTheoremOfShaDuality_holds : ArtinGalois.AutomorphyLiftingGlobalData.LiftingTheoremOfShaDuality := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathsf{Data} . \mathsf{sq} \thinspace a \in \mathsf{sqrtF} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_mem
+    (a : ℚ) :
+    ArtinGalois.Data.sq a ∈ sqrtF a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PolarizationCharacters"]
+    m1["Part03"]
+    m2["GaloisGroups"]
+    m3["AxisData"]
+    m4["Part02"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[PotentialAutomorphy.PolarizationCharacters](../../../../Functoriality/SmallRank/GaloisRepresentations/PotentialAutomorphy/PolarizationCharacters.lean) · [AutomorphyLifting.Part03](Part03.lean) · [QuadraticCMExtensions.GaloisGroups](../../../../Functoriality/SmallRank/NumberFields/QuadraticCMExtensions/GaloisGroups.lean) · [GlobalData.AxisData](../../Statements/GlobalData/AxisData.lean) · [Assembly.Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean)
 
 ## Files here
 
@@ -58,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | SolubleLayers | 4 | [AutomorphyLifting/Part01](Part01.lean) → [Assembly/Part02](../../../SolubleLayers/LinearMethod/Assembly/Part02.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

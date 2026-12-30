@@ -16,17 +16,52 @@ One exit from this directory is [PureForms](PureForms.lean), imported by [Genera
 
 [Translates/PureForms](PureForms.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [PureForms.lean](PureForms.lean#L10) at line 10
+## Statement of `localComponent_det₄`
 
-~~~lean
-theorem main : St_base → St_pure := by
-~~~
+In this directory, [Translates.SlabLemmas](SlabLemmas.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SlabLemmas.lean](SlabLemmas.lean#L73) at line 73
+- $( v : \mathsf{Pl} \thinspace k )$
 
-~~~lean
-theorem itg (S : Set (G k m)) (D φ : G k m → ℂ) (hD : IntegrableOn D S (qm k m m)) (hφ : IsCuspForm φ) (z : G k m) :
-~~~
+- $( g : G \thinspace k \thinspace n )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearGroup`.
+
+The conclusion is
+
+$$
+\mathsf{pv} \thinspace v \thinspace ( \mathbf{N1} . \mathsf{det} \thinspace g ) . \mathsf{val} = ( ( \mathsf{gv} \thinspace v \thinspace g ) . \mathsf{val} ) . \mathsf{det}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem localComponent_det₄
+    (v : Pl k)
+    (g : G k n) :
+    pv v (GeneralLinearGroup.det g).val = ((gv v g).val).det
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SimpleSupercuspidalTypes"]
+    m1["SlabLemmas"]
+    m2["IntegralVanishing"]
+    m3["FinitePlace"]
+    m4["LevelAveraging"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[ConverseTheoremPreliminaries.SimpleSupercuspidalTypes](../../../ConverseTheoremPreliminaries/SimpleSupercuspidalTypes.lean) · [Translates.SlabLemmas](SlabLemmas.lean) · [Translates.IntegralVanishing](IntegralVanishing.lean) · [LocalEmbeddings.FinitePlace](../../GodementJacquet/LocalEmbeddings/FinitePlace.lean) · [CuspidalSubspaces.LevelAveraging](../../ArchimedeanConverse/CuspidalSubspaces/LevelAveraging.lean)
 
 ## Files here
 
@@ -60,5 +95,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArchimedeanConverse | 2 | [Translates/SlabLemmas](SlabLemmas.lean) → [CuspidalSubspaces/LevelAveraging](../../ArchimedeanConverse/CuspidalSubspaces/LevelAveraging.lean) |
 | ArchimedeanModels | 1 | [Translates/FiniteSums](FiniteSums.lean) → [ClassPreservation/SatakeParameters](../../ArchimedeanModels/RealGroups/ClassPreservation/SatakeParameters.lean) |
 | Counting | 1 | [Translates/SlabLemmas](SlabLemmas.lean) → [Counting/DeterminantBound](../Counting/DeterminantBound.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

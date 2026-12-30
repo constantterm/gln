@@ -16,17 +16,48 @@ One exit from this directory is [ZeroBound](ZeroBound.lean), imported by [Curves
 
 [FrobeniusDifferenceZeros/ZeroBound](ZeroBound.lean) → [ConverseTheorem/ZerosAndPoles](../ConverseTheorem/ZerosAndPoles.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ZeroBound.lean](ZeroBound.lean#L110) at line 110
+## Statement of `exists_effective_divisor_mem_riemannRochSpace`
 
-~~~lean
-theorem u3_zero_holds : FrobeniusDifferenceZeroBound := by
-~~~
+In this directory, [FrobeniusDifferenceZeros.ZeroBound](ZeroBound.lean#L15) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Divisors.lean](Divisors.lean#L29) at line 29
+- $( \mathsf{hF} : \mathsf{IsFunField} \thinspace \mathsf{ka} \thinspace K )$
 
-~~~lean
-theorem exists_principal_divisor (hF : IsFunField ka K) {f : K} (hf : f ≠ 0) :
-~~~
+- $( x : K )$
+
+The conclusion is
+
+$$
+\exists P : \mathsf{HDiv} \thinspace \mathsf{ka} \thinspace K , 0 \le P \land \mathsf{InL} \thinspace P \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_effective_divisor_mem_riemannRochSpace
+    (hF : IsFunField ka K)
+    (x : K) :
+    ∃ P : HDiv ka K, 0 ≤ P ∧ InL P x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Divisors"]
+    m1["ZeroBound"]
+    m2["Finite"]
+    m3["ZerosAndPoles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[FrobeniusDifferenceZeros.Divisors](Divisors.lean) · [FrobeniusDifferenceZeros.ZeroBound](ZeroBound.lean) · [SClassGroup.Finite](../SClassGroup/Finite.lean) · [ConverseTheorem.ZerosAndPoles](../ConverseTheorem/ZerosAndPoles.lean)
 
 ## Files here
 
@@ -57,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClassFieldTheory | 1 | [FrobeniusDifferenceZeros/Divisors](Divisors.lean) → [HeckeCharacterPullback/Main](../../ClassFieldTheory/HeckeCharacterPullback/Main.lean) |
 | ConverseTheorem | 1 | [FrobeniusDifferenceZeros/ZeroBound](ZeroBound.lean) → [ConverseTheorem/ZerosAndPoles](../ConverseTheorem/ZerosAndPoles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

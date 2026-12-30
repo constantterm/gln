@@ -16,17 +16,49 @@ One exit from this directory is [TensorFractionField](TensorFractionField.lean),
 
 [ConstantFieldExtension/TensorFractionField](TensorFractionField.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [TensorFractionField.lean](TensorFractionField.lean#L21) at line 21
+## Statement of `divisor_deg_add`
 
-~~~lean
-theorem ext_holds : PadicSections.G.FieldMapExtensionStatement.Ext := by
-~~~
+In this directory, [ConstantFieldExtension.DimensionBound](DimensionBound.lean#L19) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L12) at line 12
+- $( D \thinspace E : \mathsf{HDiv} \thinspace k \thinspace F )$
 
-~~~lean
-theorem ex2_holds : CurveMapExistence :=
-~~~
+The conclusion is
+
+$$
+( D + E ) . \mathsf{deg} = D . \mathsf{deg} + E . \mathsf{deg}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem divisor_deg_add
+    (D E : HDiv k F) :
+    (D + E).deg = D.deg + E.deg
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GenusStatements"]
+    m1["DimensionBound"]
+    m2["Main"]
+    m3["SimplePole"]
+    m4["GenusComparison"]
+    m5["Part10"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[ConstantFieldExtension.GenusStatements](GenusStatements.lean) · [ConstantFieldExtension.DimensionBound](DimensionBound.lean) · [ResidueFieldFinite.Main](../../Valuations/ResidueFieldFinite/Main.lean) · [DifferentialForms.SimplePole](../DifferentialForms/SimplePole.lean) · [ConstantFieldExtension.GenusComparison](GenusComparison.lean) · [CuspFormsGLn.Part10](../../AutomorphicForms/CuspFormsGLn/Part10.lean)
 
 ## Files here
 
@@ -112,5 +144,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | TraceFormula | 6 | [ConstantFieldExtension/Existence](Existence.lean) → [ConstantFieldExtension/Existence](../../TraceFormula/ConstantFieldExtension/Existence.lean) |
 | Assembly | 2 | [ConstantFieldExtension/Main](Main.lean) → [Implications/Part07](../../Assembly/Implications/Part07.lean) |
 | DivisorSpecialisation | 2 | [ConstantFieldExtension/Residues](Residues.lean) → [DivisorSpecialisation/Values](../DivisorSpecialisation/Values.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

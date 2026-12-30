@@ -16,17 +16,45 @@ One exit from this directory is [LargeMatrices/AllNumberFields](LargeMatrices/Al
 
 [LargeMatrices/AllNumberFields](LargeMatrices/AllNumberFields.lean) → [Models/Defs](../../LanglandsGroup/Models/Defs.lean) → [FormsAsCovers/Statement](../../FormsAsCovers/Statement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [LargeMatrices/AllNumberFields.lean](LargeMatrices/AllNumberFields.lean#L121) at line 121
+## Statement of `IsCond.exists_dim_eq`
 
-~~~lean
-theorem exists_of_layers (Λ : ModelUltralimit 𝒰 L c L') (W : ∀ n, Wide τ (layer n) (L n)) (hc : ∀ n, c n = finrank ℚ (layer n) * (W n).unit) :
-~~~
+In this directory, [AdicConstants.Conditions](Conditions.lean#L105) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [LargeMatrices/Limit.lean](LargeMatrices/Limit.lean#L218) at line 218
+- $( h : \mathsf{IsCond} \thinspace P )$
 
-~~~lean
-theorem extends_stretch {M : ∀ n, Wide τ F (L n)} (h') {f : K →+* F} (x : ∀ᶠ n in 𝒰, (M n).Extends (W n).toMatrices f) :
-~~~
+The conclusion is
+
+$$
+\exists Y , \mathsf{Within} \thinspace Y \thinspace P \land \mathsf{dim} \thinspace Y = \mathsf{share} \thinspace P
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsCond.exists_dim_eq
+    (h : IsCond P) :
+    ∃ Y, Within Y P ∧ dim Y = share P
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmithNormalForm"]
+    m1["Conditions"]
+    m2["BoundedMatrices"]
+    m3["PolynomialSequences"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[AdicConstants.SmithNormalForm](SmithNormalForm.lean) · [AdicConstants.Conditions](Conditions.lean) · [AdicConstants.BoundedMatrices](BoundedMatrices.lean) · [Interpolation.PolynomialSequences](../../SteinbergRankThree/Coordinates/Interpolation/PolynomialSequences.lean)
 
 ## Subdirectories
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HardSubspace | 7 | [OneNumberField/Main](OneNumberField/Main.lean) → [Conditioning/Main](../HardSubspace/Conditioning/Main.lean) |
 | TwoLegs | 6 | [AdicConstants/BoundedMatrices](BoundedMatrices.lean) → [ExactSolutions/CoordinateRanks](../TwoLegs/ExactSolutions/CoordinateRanks.lean) |
 | Line | 5 | [LargeMatrices/Basic](LargeMatrices/Basic.lean) → [Frames/ExactReduction](../Line/Frames/ExactReduction.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

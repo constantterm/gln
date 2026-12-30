@@ -16,11 +16,55 @@ One exit from this directory is [Main](Main.lean), imported by [EveryField/Patch
 
 [PatchedComplexFiniteness/Main](Main.lean) → [PatchedComplexes/ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L120) at line 120
+## Statement of `IsTest.isTower`
 
-~~~lean
-theorem perf_join (hu : ∃ e : ℕ, u = p ^ e) (hs : (∃ (k : ℕ) (r : ℤ → ℕ), ∀ᶠ i in StageUltrafilter₃, ∀ n, ArtinAllFields.OperatorCalculus.RankAt (.id (R i.1))
-~~~
+In a related module on the import path, [PatchedComplexes.ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean#L17) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace T \rbrace$
+
+- $\lbrace \pi : \mathsf{Tower} \thinspace M \thinspace D . K \thinspace R \rbrace$
+
+- $( h : \mathsf{IsTest} \thinspace p \thinspace T \thinspace \pi )$
+
+The conclusion is
+
+$$
+\mathsf{IsTower} \thinspace T \thinspace \pi
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsTest.isTower
+    {T}
+    {π : Tower M D.K R}
+    (h : IsTest p T π) :
+    IsTower T π
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["ChartFiniteness"]
+    m2["Patching"]
+    m3["FixedFieldDefs"]
+    m4["BlockStages"]
+    m5["Towers"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m5 --> m1
+```
+
+[PatchedComplexFiniteness.Main](Main.lean) · [PatchedComplexes.ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) · [PatchedComplexes.Patching](../../../AllFields/EveryField/PatchedComplexes/Patching.lean) · [PatchedComplexes.FixedFieldDefs](../../../AllFields/EveryField/PatchedComplexes/FixedFieldDefs.lean) · [ChartFiniteness.BlockStages](../../PatchedComplexes/ChartFiniteness/BlockStages.lean) · [WildTowers.Towers](../WildTowers/Towers.lean)
 
 ## Files here
 
@@ -46,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | AllFields | 1 | [PatchedComplexFiniteness/Main](Main.lean) → [PatchedComplexes/ChartFiniteness](../../../AllFields/EveryField/PatchedComplexes/ChartFiniteness.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

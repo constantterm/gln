@@ -16,11 +16,64 @@ One exit from this directory is [Statement](Statement.lean), imported by [Proofs
 
 [TemperedProducts/Statement](Statement.lean) → [TemperedProducts/Main](../Proofs/TemperedProducts/Main.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Statement.lean](Statement.lean#L15) at line 15
+## Statement of `mul_self_le_one_of_mul_le_of_mul_le`
 
-~~~lean
-def St_h0 : Prop := ∀ Θ : CuspFormTheory, Θ.Ok → ∀ (k : Type) [Field k] [NumberField k] (S : Finset (Pl k)) a b m, ProdOff Θ S → Θ.Cusp S a → Θ.Cusp S b → Tm Θ S a b m → (∀ v ∉ S, ∀ z ∈ b v, ‖z‖ = 1) → …
-~~~
+In a related module on the import path, [TemperedProducts.Main](../Proofs/TemperedProducts/Main.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( A \thinspace R \thinspace P : \mathbb{R} )$
+
+- $( \mathsf{hA} : 0 \lt A )$
+
+- $( \mathsf{hR} : 0 \lt R )$
+
+- $( \mathsf{hP} : 0 \le P )$
+
+- $( \mathsf{h1} : R \cdot P \le A )$
+
+- $( \mathsf{h2} : A \cdot P \le R )$
+
+The conclusion is
+
+$$
+P \cdot P \le 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mul_self_le_one_of_mul_le_of_mul_le
+    (A R P : ℝ)
+    (hA : 0 < A)
+    (hR : 0 < R)
+    (hP : 0 ≤ P)
+    (h1 : R * P ≤ A)
+    (h2 : A * P ≤ R) :
+    P * P ≤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["TemperedProducts.<br/>Statement"]
+    m1["Main"]
+    m2["RealQuadraticExtension"]
+    m3["Continuation"]
+    m4["SphericalAtRealPlace"]
+    m5["TraceMeans.Statement"]
+    m0 --> m1
+    m2 --> m0
+    m3 --> m0
+    m4 --> m0
+    m0 --> m5
+```
+
+[TemperedProducts.Statement](Statement.lean) · [TemperedProducts.Main](../Proofs/TemperedProducts/Main.lean) · [ArchimedeanConverse.RealQuadraticExtension](../ArchimedeanConverse/RealQuadraticExtension.lean) · [ArchimedeanRankinSelberg.Continuation](../ArchimedeanRankinSelberg/Continuation.lean) · [Background.SphericalAtRealPlace](../Background/SphericalAtRealPlace.lean) · [TraceMeans.Statement](../TraceMeans/Statement.lean)
 
 ## Files here
 
@@ -50,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Proofs | 1 | [TemperedProducts/Statement](Statement.lean) → [TemperedProducts/Main](../Proofs/TemperedProducts/Main.lean) |
 | TraceMeans | 1 | [TemperedProducts/Statement](Statement.lean) → [TraceMeans/Statement](../TraceMeans/Statement.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

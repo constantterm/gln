@@ -16,17 +16,44 @@ One exit from this directory is [Part06](Part06.lean), imported by [MarkedGroups
 
 [Lemmas/Part06](Part06.lean) → [InertiaPreservation/ExponentWeight](../../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Part06.lean](Part06.lean#L12) at line 12
+## Statement of `kl_holds`
 
-~~~lean
-theorem tt_holds : TT := by
-~~~
+In this directory, [Lemmas.Part03](Part03.lean#L6) gives the following theorem. Section variables and instances remain in scope.
 
-From [Part03.lean](Part03.lean#L6) at line 6
+Here $\mathbf{N1}$ denotes `StableSubspacesSplitAlongLines`.
 
-~~~lean
-theorem kl_holds : StableSubspacesSplitAlongLines := by
-~~~
+The conclusion is
+
+$$
+\mathbf{N1}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kl_holds :
+    StableSubspacesSplitAlongLines
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Characters"]
+    m1["Part03"]
+    m2["ExponentWeight"]
+    m3["Part02"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reductions.Characters](../../Reductions/Characters.lean) · [Lemmas.Part03](Part03.lean) · [InertiaPreservation.ExponentWeight](../../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) · [Assembly.Part02](../../Assembly/Part02.lean)
 
 ## Files here
 
@@ -60,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | MarkedGroups | 4 | [Lemmas/Part03](Part03.lean) → [InertiaPreservation/ExponentWeight](../../../MarkedGroups/InertiaPreservation/ExponentWeight.lean) |
 | AtEveryPrime | 1 | [Lemmas/Part06](Part06.lean) → [Lemmas/Part06](../../../../AtEveryPrime/ProPGrothendieckConjecture/HyperbolicCurves/AnalyticCharacters/Lemmas/Part06.lean) |
 | DiscBounds | 1 | [Lemmas/Part06](Part06.lean) → [DiscBounds/FormInjectivity](../../DiscBounds/FormInjectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

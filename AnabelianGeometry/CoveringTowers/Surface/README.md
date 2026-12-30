@@ -16,17 +16,47 @@ One exit from this directory is [OuterStatement](OuterStatement.lean), imported 
 
 [Surface/OuterStatement](OuterStatement.lean) → [Results/Definitions](../../../Results/Definitions.lean) → [Results/All](../../../Results/All.lean)
 
-From [OuterStatement.lean](OuterStatement.lean#L56) at line 56
+## Statement of `exponents_eq_zero_iff`
 
-~~~lean
-structure ExtensionsAreOuterActions : Prop where
-~~~
+In this directory, [Surface.Quadratic](Quadratic.lean#L50) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Example.lean](Example.lean#L98) at line 98
+- $( u : \mathsf{FreeProP} \thinspace p \thinspace \kappa )$
 
-~~~lean
-theorem exampleTheorem : ExampleTheorem := fun p g _ hg => by
-~~~
+The conclusion is
+
+$$
+\mathsf{exponents} \thinspace u = 0 \leftrightarrow u \in \mathsf{derived} \thinspace \top \thinspace 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exponents_eq_zero_iff
+    (u : FreeProP p κ) :
+    exponents u = 0 ↔ u ∈ derived ⊤ 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Surface.Fox"]
+    m1["Quadratic"]
+    m2["Integral"]
+    m3["Demushkin"]
+    m4["Lefschetz.Fox"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[Surface.Fox](Fox.lean) · [Surface.Quadratic](Quadratic.lean) · [Iwasawa.Integral](../Iwasawa/Integral.lean) · [Surface.Demushkin](Demushkin.lean) · [Lefschetz.Fox](../Lefschetz/Fox.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Lifts | 6 | [Surface/Layers](Layers.lean) → [Lifts/Descent](../Lifts/Descent.lean) |
 | Lefschetz | 5 | [Surface/Alexander](Alexander.lean) → [Lefschetz/Member](../Lefschetz/Member.lean) |
 | Generic | 2 | [Surface/Main](Main.lean) → [Generic/Members](../Generic/Members.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

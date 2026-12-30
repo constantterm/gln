@@ -16,11 +16,46 @@ One exit from this directory is [Cardinality](Cardinality.lean), imported by [To
 
 [CMTypes/Cardinality](Cardinality.lean) → [RelativeHomology/IntegralFunctional](../../Topology/RelativeHomology/IntegralFunctional.lean) → … 18 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Cardinality.lean](Cardinality.lean#L31) at line 31
+## Statement of `ArtinGalois.FundamentalChainRealization.topCard_holds`
 
-~~~lean
-theorem ArtinGalois.FundamentalChainRealization.topCard_holds : ArtinGalois.FundamentalChainRealization.TopCard := by
-~~~
+In this directory, [CMTypes.Cardinality](Cardinality.lean#L31) gives the following theorem. Section variables and instances remain in scope.
+
+Here $\mathbf{N1}$ denotes `FundamentalChainRealization`.
+
+The conclusion is
+
+$$
+\mathsf{ArtinGalois} . \mathbf{N1} . \mathsf{TopCard}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ArtinGalois.FundamentalChainRealization.topCard_holds :
+    ArtinGalois.FundamentalChainRealization.TopCard
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Realisation"]
+    m1["Cardinality"]
+    m2["IntegralFunctional"]
+    m3["ConjugateNeat"]
+    m4["RelativeVanishing"]
+    m0 --> m1
+    m1 --> m2
+    m0 --> m3
+    m2 --> m4
+```
+
+[FundamentalChain.Realisation](../../Statements/FundamentalChain/Realisation.lean) · [CMTypes.Cardinality](Cardinality.lean) · [RelativeHomology.IntegralFunctional](../../Topology/RelativeHomology/IntegralFunctional.lean) · [LevelSubgroups.ConjugateNeat](../../Adeles/LevelSubgroups/ConjugateNeat.lean) · [RelativeChains.RelativeVanishing](../../Topology/RelativeChains/RelativeVanishing.lean)
 
 ## Files here
 
@@ -45,5 +80,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Topology | 1 | [CMTypes/Cardinality](Cardinality.lean) → [RelativeHomology/IntegralFunctional](../../Topology/RelativeHomology/IntegralFunctional.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

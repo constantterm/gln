@@ -16,17 +16,47 @@ One exit from this directory is [SiegelReduction/Defs](SiegelReduction/Defs.lean
 
 [SiegelReduction/Defs](SiegelReduction/Defs.lean) → [ThetaHeightComparison/GoodLevel](../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) → … 3 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [SiegelReduction/Defs.lean](SiegelReduction/Defs.lean#L36) at line 36
+## Statement of `map_intCast_int`
 
-~~~lean
-theorem coneMap_none (act : Matrix (Fin g) (Fin g) ℂ → Matrix (Fin g) (Fin g) ℂ)
-~~~
+In this subtree, [SmoothThetaFamily.SiegelTrivialStabilizer](SmoothThetaFamily/SiegelTrivialStabilizer.lean#L106) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThetaImage/Statements/Main.lean](ThetaImage/Statements/Main.lean#L112) at line 112
+- $( A : \mathsf{Matrix} \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace ( \mathsf{Fin} \thinspace g ) \thinspace \mathbb{Z} )$
 
-~~~lean
-theorem thetaImageClosed (h : ThetaImageCutOut) : ThetaImageClosed :=
-~~~
+The conclusion is
+
+$$
+A . \mathsf{map} \thinspace ( \mathsf{Int} . \mathsf{cast} : \mathbb{Z} \to \mathbb{Z} ) = A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma map_intCast_int
+    (A : Matrix (Fin g) (Fin g) ℤ) :
+    A.map (Int.cast : ℤ → ℤ) = A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["StabilizerOrbits"]
+    m1["SiegelTrivialStabilizer"]
+    m2["Main"]
+    m3["ProjectiveNormality"]
+    m4["Proportional<br/>ThetaConstants"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[SmoothThetaFamily.StabilizerOrbits](SmoothThetaFamily/StabilizerOrbits.lean) · [SmoothThetaFamily.SiegelTrivialStabilizer](SmoothThetaFamily/SiegelTrivialStabilizer.lean) · [SmoothThetaFamily.Main](SmoothThetaFamily/Main.lean) · [ThetaHeightComparison.ProjectiveNormality](../../../ZilberPink/Siegel/ThetaHeightComparison/ProjectiveNormality.lean) · [SmoothThetaFamily.ProportionalThetaConstants](SmoothThetaFamily/ProportionalThetaConstants.lean)
 
 ## Subdirectories
 
@@ -90,5 +120,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ZilberPink | 21 | [BiconeDimension/SiegelBound](BiconeDimension/SiegelBound.lean) → [ThetaHeightComparison/GoodLevel](../../../ZilberPink/Siegel/ThetaHeightComparison/GoodLevel.lean) |
 | AbelianVarieties | 13 | [Levels/Image](EffectiveFaltingsHeight/Levels/Image.lean) → [ThetaSpan/ConeClosed](../../../AbelianVarieties/ThetaSpan/ConeClosed.lean) |
 | Preliminaries | 1 | [JetSections/SmoothFamilies](JetSections/SmoothFamilies.lean) → [Smooth/WeakFrameOfCramer](../Preliminaries/Smooth/WeakFrameOfCramer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

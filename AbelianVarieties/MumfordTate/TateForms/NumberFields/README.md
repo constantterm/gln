@@ -16,17 +16,49 @@ One exit from this directory is [DegreeOnePrimes/IdealCounting](DegreeOnePrimes/
 
 [DegreeOnePrimes/IdealCounting](DegreeOnePrimes/IdealCounting.lean) → [AbelianFamily/ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [DegreeOnePrimes/IdealCounting.lean](DegreeOnePrimes/IdealCounting.lean#L311) at line 311
+## Statement of `lmC5_int_iff`
 
-~~~lean
-theorem idealData (K : Type) [Field K] [NumberField K] : ∃ (a Λ : ℕ → ℝ) (ρ : ℝ), 0 < ρ ∧ (∀ n, 0 ≤ a n) ∧ (∀ n, 0 ≤ Λ n) ∧
-~~~
+In this subtree, [Inertia.PrimeOfEmbedding](Inertia/PrimeOfEmbedding.lean#L61) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeOnePrimes/MertensEstimate.lean](DegreeOnePrimes/MertensEstimate.lean#L205) at line 205
+- $( x : \mathsf{Qb} )$
 
-~~~lean
-theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 0 ≤ a n) (hΛ : ∀ n, 0 ≤ Λ n)
-~~~
+Here $\mathbf{N1}$ denotes `integralClosure`.
+
+The conclusion is
+
+$$
+x \in \mathbf{N1} \thinspace \mathbb{Z} \thinspace \mathsf{Qb} \leftrightarrow \mathsf{IsIntegral} \thinspace \mathbb{Z} \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem lmC5_int_iff
+    (x : Qb) :
+    x ∈ integralClosure ℤ Qb ↔ IsIntegral ℤ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FiniteFamilies"]
+    m1["PrimeOfEmbedding"]
+    m2["Defs"]
+    m3["ResidueAutomorphismLift"]
+    m4["ValuationRing<br/>Localization"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[SmallAlgebraicIntegers.FiniteFamilies](../Heights/SmallAlgebraicIntegers/FiniteFamilies.lean) · [Inertia.PrimeOfEmbedding](Inertia/PrimeOfEmbedding.lean) · [HodgeTensors.Defs](../Motives/HodgeTensors/Defs.lean) · [Inertia.ResidueAutomorphismLift](Inertia/ResidueAutomorphismLift.lean) · [Inertia.ValuationRingLocalization](Inertia/ValuationRingLocalization.lean)
 
 ## Subdirectories
 
@@ -62,5 +94,3 @@ theorem mertensOf (a Λ : ℕ → ℝ) (ρ C : ℝ) (hρ : 0 < ρ) (ha : ∀ n, 
 | Assembly | 3 | [DegreeOnePrimes/IdealCounting](DegreeOnePrimes/IdealCounting.lean) → [AbelianFamily/ArithmeticLemmas](../Assembly/AbelianFamily/ArithmeticLemmas.lean) |
 | GaloisRepresentations | 3 | [SplitPrimes/Main](SplitPrimes/Main.lean) → [ComplexMultiplication/TateIffHodge](../GaloisRepresentations/ComplexMultiplication/TateIffHodge.lean) |
 | LinearAlgebra | 2 | [PrimeSets/Defs](PrimeSets/Defs.lean) → [RankEstimates/Defs](../LinearAlgebra/RankEstimates/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

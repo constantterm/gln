@@ -16,17 +16,50 @@ One exit from this directory is [FieldExtension](FieldExtension.lean), imported 
 
 [GrowthDecomposition/FieldExtension](FieldExtension.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [FieldExtension.lean](FieldExtension.lean#L8) at line 8
+## Statement of `nablaContinuous_apply`
 
-~~~lean
-theorem dec_ext (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+In this directory, [GrowthDecomposition.BoundedOperator](BoundedOperator.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L14) at line 14
+- $( y : \mathsf{Point} \thinspace \mathsf{CC} \thinspace \mu 0 \thinspace r )$
 
-~~~lean
-theorem dec_main (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-~~~
+- $( v : \mathsf{Fin} \thinspace r \to y . \Psi )$
+
+Here $\mathbf{N1}$ denotes `nablaContinuous`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace y \thinspace v = y . \mathsf{na} \thinspace v
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nablaContinuous_apply
+    (y : Point CC μ0 r)
+    (v : Fin r → y.Ψ) :
+    nablaContinuous y v = y.na v
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["RungeTheorem.Main"]
+    m1["BoundedOperator"]
+    m2["Statement"]
+    m3["GrowthDecomposition.Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[RungeTheorem.Main](../../PadicPeriodAnalysis/RungeTheorem/Main.lean) · [GrowthDecomposition.BoundedOperator](BoundedOperator.lean) · [DifferentialModules.Statement](../Statement.lean) · [GrowthDecomposition.Main](Main.lean)
 
 ## Files here
 
@@ -55,5 +88,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | PointFamily.lean | 1 | [GrowthDecomposition/FieldExtension](FieldExtension.lean) → [DifferentialModules/PointFamily](../PointFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,52 @@ One exit from this directory is [Places](Places.lean), imported by [GaussianMode
 
 [GaloisCurves/Places](Places.lean) → [FiniteCovers/AmbientClosure](../../../FiniteCovers/AmbientClosure.lean) → … 3 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Places.lean](Places.lean#L46) at line 46
+## Statement of `Rel.eq`
 
-~~~lean
-theorem exists_spread [AllCrossings] {L₀ : Lin} [World L₀] (Θ : Integers.Theta L₀) (s : (Neutral : Class L₀).HasSwaps) :
-~~~
+In this directory, [GaloisCurves.HeightPreservingCopies](HeightPreservingCopies.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ArithmeticCurve.lean](ArithmeticCurve.lean#L69) at line 69
+- $\lbrace Y : L^{\prime} . \mathsf{Sub} \thinspace \iota \rbrace$
 
-~~~lean
-theorem matches_of_true {M : Cover Θ (.prod GalQ)} (t : TrueFrobenius M) {q} (r : Restricts N M q) : Conductors.Matches ((Flow.snd GalQ).comp q.hom) R.curve := by
-~~~
+- $\lbrace X \rbrace$
+
+The conclusion is
+
+$$
+s . \mathsf{Rel} \thinspace Y \thinspace X \to s . j \thinspace ( s . \mathsf{inv} \thinspace Y ) = X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Rel.eq
+    {Y : L'.Sub ι}
+    {X} :
+    s.Rel Y X → s.j (s.inv Y) = X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CoverAsCurve"]
+    m1["HeightPreservingCopies"]
+    m2["Extensions"]
+    m3["PlaceLimits"]
+    m4["DivisorsOnCover"]
+    m5["Subbundles"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Integers.CoverAsCurve](../../Integers/CoverAsCurve.lean) · [GaloisCurves.HeightPreservingCopies](HeightPreservingCopies.lean) · [Limit.Extensions](../../Limit/Extensions.lean) · [GaloisCurves.PlaceLimits](PlaceLimits.lean) · [PrimeDivisors.DivisorsOnCover](../../../LanglandsGroup/PrimeDivisors/DivisorsOnCover.lean) · [SlopeSteps.Subbundles](../../../LanglandsGroup/SlopeSteps/Subbundles.lean)
 
 ## Files here
 
@@ -80,5 +115,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FiniteCovers | 8 | [GaloisCurves/Places](Places.lean) → [FiniteCovers/AmbientClosure](../../../FiniteCovers/AmbientClosure.lean) |
 | SlidingFunctions | 6 | [GaloisCurves/Main](Main.lean) → [Curves/Generation](../../SlidingFunctions/Curves/Generation.lean) |
 | Motives | 5 | [GaloisCurves/DivisorCopies](DivisorCopies.lean) → [BaseExistence/SaturatedRealisation](../../../../Motives/AbelianVarieties/BaseExistence/SaturatedRealisation.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

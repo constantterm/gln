@@ -16,17 +16,49 @@ One exit from this directory is [ResidueTraceCompletionCommute](ResidueTraceComp
 
 [Residues/ResidueTraceCompletionCommute](ResidueTraceCompletionCommute.lean) → [AlgebraicCurves/ResidueTheorem](../../../Proofs/AlgebraicCurves/ResidueTheorem.lean) → … 3 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ResidueTraceCompletionCommute.lean](ResidueTraceCompletionCommute.lean#L2372) at line 2372
+## Statement of `projector_fixes_range`
 
-~~~lean
-theorem AlgebraicCurve.residueTraceCompletionCommute
-~~~
+In this directory, [Residues.TateResidueTraceCompatibility](TateResidueTraceCompatibility.lean#L1819) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateResidueAgreement.lean](TateResidueAgreement.lean#L4823) at line 4823
+- $( h : \mathbf{N1} \thinspace \mathsf{pA} \thinspace \mathsf{pA}^{\prime} )$
 
-~~~lean
-theorem AlgebraicCurve.tateAgreement
-~~~
+Here $\mathbf{N1}$ denotes `SameRangeProjectors`.
+
+The conclusion is
+
+$$
+\forall x \in \mathsf{LinearMap} . \mathsf{range} \thinspace \mathsf{pA} , \mathsf{pA} \thinspace x = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem projector_fixes_range
+    (h : SameRangeProjectors pA pA') :
+    ∀ x ∈ LinearMap.range pA, pA x = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AdelicIndex"]
+    m1["TateResidueTrace<br/>Compatibility"]
+    m2["CanonicalDivisor"]
+    m3["DivisorClassGroup"]
+    m4["ResidueTrace<br/>CompletionCommute"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[AlgebraicCurve.AdelicIndex](../../../Definitions/AlgebraicCurve/AdelicIndex.lean) · [Residues.TateResidueTraceCompatibility](TateResidueTraceCompatibility.lean) · [AlgebraicCurve.CanonicalDivisor](../../../Definitions/AlgebraicCurve/CanonicalDivisor.lean) · [AlgebraicCurve.DivisorClassGroup](../../../Definitions/AlgebraicCurve/DivisorClassGroup.lean) · [Residues.ResidueTraceCompletionCommute](ResidueTraceCompletionCommute.lean)
 
 ## Files here
 
@@ -55,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Proofs | 1 | [Residues/ResidueTraceCompletionCommute](ResidueTraceCompletionCommute.lean) → [AlgebraicCurves/ResidueTheorem](../../../Proofs/AlgebraicCurves/ResidueTheorem.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

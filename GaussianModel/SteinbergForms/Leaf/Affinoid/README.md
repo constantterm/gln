@@ -16,17 +16,49 @@ One exit from this directory is [LogarithmExponential](LogarithmExponential.lean
 
 [Affinoid/LogarithmExponential](LogarithmExponential.lean) → [Sheets/GenericPointOffGraphs](../../Sheets/GenericPointOffGraphs.lean) → … 16 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LogarithmExponential.lean](LogarithmExponential.lean#L104) at line 104
+## Statement of `mem_null`
 
-~~~lean
-theorem exp_mem (m : (fun z => log (w z)) ∈ hull Y A) (l : ∀ z ∈ Y, ‖w z 1 - 1‖ ≤ (ℓ : ℝ)⁻¹ ^ 2) : (w · 1) ∈ hull Y A := by
-~~~
+In this directory, [Affinoid.AlgebraicModels](AlgebraicModels.lean#L23) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L47) at line 47
+- $\lbrace a \rbrace$
 
-~~~lean
-structure Affinoid (Y : Set (Pt n)) : Prop where
-~~~
+The conclusion is
+
+$$
+a \in \mathsf{null} \thinspace Y \thinspace A \leftrightarrow \forall z \in Y , a . 1 \thinspace z = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_null
+    {a} :
+    a ∈ null Y A ↔ ∀ z ∈ Y, a.1 z = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["BoundedDenominators"]
+    m1["AlgebraicModels"]
+    m2["JetsNearBase"]
+    m3["AlgebraicLevels"]
+    m4["MaximumPrinciple"]
+    m5["PowerSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Affinoid.BoundedDenominators](BoundedDenominators.lean) · [Affinoid.AlgebraicModels](AlgebraicModels.lean) · [Residue.JetsNearBase](../../Local/Residue/JetsNearBase.lean) · [Affinoid.AlgebraicLevels](AlgebraicLevels.lean) · [Affinoid.MaximumPrinciple](MaximumPrinciple.lean) · [Affinoid.PowerSeries](PowerSeries.lean)
 
 ## Files here
 
@@ -76,5 +108,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Morse | 3 | [Affinoid/Dimension](Dimension.lean) → [Morse/BumpSupport](../Morse/BumpSupport.lean) |
 | Weight | 3 | [Affinoid/Defs](Defs.lean) → [Weight/Defs](../Weight/Defs.lean) |
 | PotentialTheory | 2 | [Affinoid/Dimension](Dimension.lean) → [PotentialTheory/SmallComponents](../PotentialTheory/SmallComponents.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

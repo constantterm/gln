@@ -16,11 +16,52 @@ One exit from this directory is [TestTransfer](TestTransfer.lean), imported by [
 
 [GenericPoints/TestTransfer](TestTransfer.lean) → [Orbit/Transport](../../../Separation/Orbit/Transport.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [TestTransfer.lean](TestTransfer.lean#L99) at line 99
+## Statement of `anti`
 
-~~~lean
-theorem HasTests.copies [IsRich Ω] (h : HasTests F H x) (move : ∀ T ∈ F, ∀ g, T.move g ∈ F) (l : ∀ U ∈ F', ∃ T ∈ F, T.IsCopy U) :
-~~~
+In this directory, [GenericPoints.TestTransfer](TestTransfer.lean#L73) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( h : \mathsf{Isolates} \thinspace t \thinspace F \thinspace x \thinspace E \thinspace j \thinspace w )$
+
+- $( l : F^{\prime} \subseteq F )$
+
+The conclusion is
+
+$$
+\mathsf{Isolates} \thinspace t \thinspace F^{\prime} \thinspace x \thinspace E \thinspace j \thinspace w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem anti
+    (h : Isolates t F x E j w)
+    (l : F' ⊆ F) :
+    Isolates t F' x E j w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Basic"]
+    m1["TestTransfer"]
+    m2["Defs"]
+    m3["Copies"]
+    m4["Transport"]
+    m5["Points"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Extension.Basic](../../../Surface/Extension/Basic.lean) · [GenericPoints.TestTransfer](TestTransfer.lean) · [Generation.Defs](../../Defs.lean) · [Surface.Copies](../../../Surface/Copies.lean) · [Orbit.Transport](../../../Separation/Orbit/Transport.lean) · [Transfer.Points](../Points.lean)
 
 ## Files here
 
@@ -48,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Separation | 2 | [GenericPoints/TestTransfer](TestTransfer.lean) → [Orbit/Transport](../../../Separation/Orbit/Transport.lean) |
 | Main.lean | 1 | [GenericPoints/TestTransfer](TestTransfer.lean) → [Transfer/Main](../Main.lean) |
 | Points.lean | 1 | [GenericPoints/TestTransfer](TestTransfer.lean) → [Transfer/Points](../Points.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

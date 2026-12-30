@@ -16,17 +16,53 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [FittingDecomposition/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L87) at line 87
+## Statement of `decomp`
 
-~~~lean
-theorem ArtinGalois.Fam.fittingDecompositionAssembly_holds : ArtinGalois.Fam.ResCorIdentityOfNormalized := by
-~~~
+In this directory, [FittingDecomposition.CommutingFamily](CommutingFamily.lean#L49) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CohomologyParts.lean](CohomologyParts.lean#L58) at line 58
+- $\lbrace B \thinspace B^{\prime} : \mathsf{Submodule} \thinspace R \thinspace M \rbrace$
 
-~~~lean
-lemma homologyMap_mem_operatorAlgebra (j) : (HomologicalComplex.homologyMap (N3 D c W0 n (bI D c n 𝔞) cc ψP ψM j) i).hom ∈ GeneratedOperatorAlgebra₂ ψU ψP ψM i := by
-~~~
+- $( \mathsf{hc} : \mathsf{IsCompl} \thinspace B \thinspace B^{\prime} )$
+
+- $( x : M )$
+
+The conclusion is
+
+$$
+\exists b \in B , \exists b^{\prime} \in B^{\prime} , b + b^{\prime} = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma decomp
+    {B B' : Submodule R M}
+    (hc : IsCompl B B')
+    (x : M) :
+    ∃ b ∈ B, ∃ b' ∈ B', b + b' = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HidaComplexes.<br/>MatrixComplexes"]
+    m1["CommutingFamily"]
+    m2["Complement"]
+    m3["AbstractIdentity"]
+    m4["MinimalModels.<br/>MatrixComplexes"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[HidaComplexes.MatrixComplexes](../../Statements/HidaComplexes/MatrixComplexes.lean) · [FittingDecomposition.CommutingFamily](CommutingFamily.lean) · [FittingDecomposition.Complement](Complement.lean) · [FittingDecomposition.AbstractIdentity](AbstractIdentity.lean) · [MinimalModels.MatrixComplexes](../MinimalModels/MatrixComplexes.lean)
 
 ## Files here
 
@@ -57,5 +93,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 3 | [FittingDecomposition/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | HeckeAlgebras | 2 | [FittingDecomposition/CohomologyParts](CohomologyParts.lean) → [LocalOperators/Injectivity](../../HeckeAlgebras/LocalOperators/Injectivity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

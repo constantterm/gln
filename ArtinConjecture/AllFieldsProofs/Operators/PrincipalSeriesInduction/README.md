@@ -16,11 +16,52 @@ One exit from this directory is [Isomorphism](Isomorphism.lean), imported by [Op
 
 [PrincipalSeriesInduction/Isomorphism](Isomorphism.lean) → [HidaResolution/PrincipalSeries](../HidaResolution/PrincipalSeries.lean) → … 12 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Isomorphism.lean](Isomorphism.lean#L35) at line 35
+## Statement of `Oper.over_iff`
 
-~~~lean
-theorem ps_iso_aux (X : Side p K) (T : Set (Pl K)) (δ : Fin N → (Af K)ˣ →* Rˣ) (h : ∀ v : Pl K, (fun _ : Pl K => 0) v + 0 ≤ N) :
-~~~
+In a related module on the import path, [PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean#L95) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( Z : \mathsf{Oper} \thinspace N \thinspace R \thinspace X \thinspace S )$
+
+- $( Z^{\prime} : \mathsf{Oper} \thinspace N \thinspace R^{\prime} \thinspace X \thinspace T )$
+
+The conclusion is
+
+$$
+Z . \mathsf{Over} \thinspace \varphi \thinspace Z^{\prime} \leftrightarrow Z . \mathsf{push} \thinspace \varphi \thinspace T = Z^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem Oper.over_iff
+    (Z : Oper N R X S)
+    (Z' : Oper N R' X T) :
+    Z.Over φ Z' ↔ Z.push φ T = Z'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedModules"]
+    m1["Isomorphism"]
+    m2["PrincipalSeries"]
+    m3["ChartDefs"]
+    m4["PatchingDefs"]
+    m5["ChainsExact"]
+    m0 --> m1
+    m1 --> m2
+    m3 --> m0
+    m4 --> m0
+    m5 --> m0
+```
+
+[PatchedComplexes.InducedModules](../../../AllFields/EveryField/PatchedComplexes/InducedModules.lean) · [PrincipalSeriesInduction.Isomorphism](Isomorphism.lean) · [HidaResolution.PrincipalSeries](../HidaResolution/PrincipalSeries.lean) · [PatchedComplexes.ChartDefs](../../../AllFields/EveryField/PatchedComplexes/ChartDefs.lean) · [PatchedComplexes.PatchingDefs](../../../AllFields/EveryField/PatchedComplexes/PatchingDefs.lean) · [PatchedComplexes.ChainsExact](../../../AllFields/EveryField/PatchedComplexes/ChainsExact.lean)
 
 ## Files here
 
@@ -45,5 +86,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | HidaResolution | 1 | [PrincipalSeriesInduction/Isomorphism](Isomorphism.lean) → [HidaResolution/PrincipalSeries](../HidaResolution/PrincipalSeries.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

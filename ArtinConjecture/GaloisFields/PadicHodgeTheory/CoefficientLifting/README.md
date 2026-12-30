@@ -16,17 +16,50 @@ One exit from this directory is [Lift](Lift.lean), imported by [AutomorphicForms
 
 [CoefficientLifting/Lift](Lift.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) → … 23 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Lift.lean](Lift.lean#L4) at line 4
+## Statement of `iota_single`
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.lift178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Lift178C := by
-~~~
+In this directory, [CoefficientLifting.TensorExpansion](TensorExpansion.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Limit.lean](Limit.lean#L75) at line 75
+- $( e : \iota \to \mathsf{Qp} \thinspace p )$
 
-~~~lean
-theorem ArtinGalois.PadicHodgeTateDualityStatements.lim178C_holds : ArtinGalois.PadicHodgeTateDualityStatements.Lim178C := by
-~~~
+- $( i : \iota )$
+
+The conclusion is
+
+$$
+\mathsf{iota} \thinspace e \thinspace ( \mathsf{Pi} . \mathsf{single} \thinspace i \thinspace 1 ) = e \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem iota_single
+    (e : ι → Qp p)
+    (i : ι) :
+    iota e (Pi.single i 1) = e i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["LevelMaps"]
+    m1["TensorExpansion"]
+    m2["DeRhamCompleteness"]
+    m3["Limit"]
+    m4["LevelMapsAndLimit"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[FrobeniusAnnulus.LevelMaps](../FrobeniusAnnulus/LevelMaps.lean) · [CoefficientLifting.TensorExpansion](TensorExpansion.lean) · [CoefficientLifting.DeRhamCompleteness](DeRhamCompleteness.lean) · [CoefficientLifting.Limit](Limit.lean) · [DeRhamPeriods.LevelMapsAndLimit](../DeRhamPeriods/LevelMapsAndLimit.lean)
 
 ## Files here
 
@@ -61,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 2 | [CoefficientLifting/Lift](Lift.lean) → [TwistFamilies/BoundaryValueHypotheses](../../../SolubleLayers/AutomorphicForms/TwistFamilies/BoundaryValueHypotheses.lean) |
 | SeriesDivisibility | 1 | [CoefficientLifting/LinearCombination](LinearCombination.lean) → [SeriesDivisibility/KernelStep](../SeriesDivisibility/KernelStep.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

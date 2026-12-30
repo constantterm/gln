@@ -16,17 +16,43 @@ One exit from this directory is [BinomialSeries](BinomialSeries.lean), imported 
 
 [BinomialWeights/BinomialSeries](BinomialSeries.lean) → [WeightChange/StepData](../../Families/WeightChange/StepData.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BinomialSeries.lean](BinomialSeries.lean#L210) at line 210
+## Statement of `prodCoef_zero_right`
 
-~~~lean
-theorem kap_special (p e c1 d : ℕ) (ϖ u : O) (ε : J → G →* Oˣ) (ν0 δ : J → ℤ)
-~~~
+In this directory, [BinomialWeights.FallingFactorials](FallingFactorials.lean#L30) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CoefficientRing.lean](CoefficientRing.lean#L1180) at line 1180
+- $( a \thinspace b : \mathbb{N} )$
 
-~~~lean
-theorem binWeight_mod_eq_kapPow (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e ϖ uB) (hϖ : ϖ ≠ 0)
-~~~
+The conclusion is
+
+$$
+\mathsf{prodCoef} \thinspace a \thinspace b \thinspace 0 = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma prodCoef_zero_right
+    (a b : ℕ) :
+    prodCoef a b 0 = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FallingFactorials"]
+    m1["AdicLimits"]
+    m2["BinomialSeries"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[BinomialWeights.FallingFactorials](FallingFactorials.lean) · [BinomialWeights.AdicLimits](AdicLimits.lean) · [BinomialWeights.BinomialSeries](BinomialSeries.lean)
 
 ## Files here
 
@@ -61,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Assembly | 2 | [BinomialWeights/CoefficientRing](CoefficientRing.lean) → [Reciprocity/WeightStatements](../../Assembly/Reciprocity/WeightStatements.lean) |
 | PowerSeries | 1 | [BinomialWeights/BinomialSeries](BinomialSeries.lean) → [PowerSeries/DecayInterpolation](../PowerSeries/DecayInterpolation.lean) |
 | Statements | 1 | [BinomialWeights/BinomialSeries](BinomialSeries.lean) → [WeightChange/LocalFamily](../../Statements/WeightChange/LocalFamily.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

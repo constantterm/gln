@@ -16,17 +16,57 @@ One exit from this directory is [ComplexPlace](ComplexPlace.lean), imported by [
 
 [CentralCharacter/ComplexPlace](ComplexPlace.lean) → [AutomorphicFamilies/EpsilonChangeOfCharacter](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/EpsilonChangeOfCharacter.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexPlace.lean](ComplexPlace.lean#L78) at line 78
+## Statement of `ode`
 
-~~~lean
-theorem ArtinGalois.BaseChangeLemmaOfInputs.nCenInf_holds : ArtinGalois.BaseChangeLemmaOfInputs.NCenInf := by
-~~~
+In this directory, [CentralCharacter.ComplexCharacters](ComplexCharacters.lean#L6) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [InfinitesimalCharacterTrace.lean](InfinitesimalCharacterTrace.lean#L71) at line 71
+- $\lbrace g : \mathbb{R} \to \mathbb{C} \rbrace$
 
-~~~lean
-theorem inf_der {F : Type} [Field F] [NumberField F] (hn : 0 < n) {w : NumberField.InfinitePlace F}
-~~~
+- $( \mathsf{hm} : \forall s \thinspace t , g \thinspace ( s + t ) = g \thinspace s \cdot g \thinspace t )$
+
+- $( \mathsf{h0} : g \thinspace 0 = 1 )$
+
+- $\lbrace a : \mathbb{C} \rbrace$
+
+- $( \mathsf{hd} : \mathsf{HasDerivAt} \thinspace g \thinspace a \thinspace 0 )$
+
+The conclusion is
+
+$$
+\forall t , g \thinspace t = \mathsf{Complex} . \mathsf{exp} \thinspace ( t \cdot a )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ode
+    {g : ℝ → ℂ}
+    (hm : ∀ s t, g (s + t) = g s * g t)
+    (h0 : g 0 = 1)
+    {a : ℂ}
+    (hd : HasDerivAt g a 0) :
+    ∀ t, g t = Complex.exp (t * a)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Infinitesimal<br/>CharacterTrace"]
+    m1["ComplexCharacters"]
+    m2["ComplexPlace"]
+    m3["EpsilonChangeOfCharacter"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CentralCharacter.InfinitesimalCharacterTrace](InfinitesimalCharacterTrace.lean) · [CentralCharacter.ComplexCharacters](ComplexCharacters.lean) · [CentralCharacter.ComplexPlace](ComplexPlace.lean) · [AutomorphicFamilies.EpsilonChangeOfCharacter](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/EpsilonChangeOfCharacter.lean)
 
 ## Files here
 
@@ -65,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | SolubleLayers | 1 | [CentralCharacter/ComplexPlace](ComplexPlace.lean) → [AutomorphicFamilies/EpsilonChangeOfCharacter](../../../SolubleLayers/AutomorphicForms/AutomorphicFamilies/EpsilonChangeOfCharacter.lean) |
 | SystemCentralCharacter | 1 | [CentralCharacter/ComplexPlace](ComplexPlace.lean) → [SystemCentralCharacter/Assembly](../SystemCentralCharacter/Assembly.lean) |
 | ThetaConvergence | 1 | [CentralCharacter/Norm](Norm.lean) → [ThetaConvergence/ClassGroupRepresentatives](../ThetaConvergence/ClassGroupRepresentatives.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

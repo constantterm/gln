@@ -16,17 +16,49 @@ One exit from this directory is [Structure](Structure.lean), imported by [Curves
 
 [KummerClasses/Structure](Structure.lean) → [ConstantExtension/RescalingDefs](../../Curves/ConstantExtension/RescalingDefs.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Structure.lean](Structure.lean#L89) at line 89
+## Statement of `of_pic`
 
-~~~lean
-theorem existsKummerSourceFiniteExt_of (h1 : KummerClassesOfSUnits) (hA : ExistsAdaptedBasis) (hC : RadicalCoverSource) : ExistsKummerSourceFiniteExt := by
-~~~
+In this directory, [KummerClasses.FromClassGroupExponent](FromClassGroupExponent.lean#L14) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Gluing.lean](Gluing.lean#L51) at line 51
+- $( \mathsf{hP} : \mathbf{N1} )$
 
-~~~lean
-theorem kummerSourceDichotomy_of_normDescent (hS : ExistsKummerSourceFiniteExt) (hL : LocalConclusionOfSource) (hN : ConclusionNormDescent) : KummerSourceDichotomy := by
-~~~
+Here $\mathbf{N1}$ denotes `PicardSClassGroupExponent`, $\mathbf{N2}$ denotes `KummerSourceDichotomy`.
+
+The conclusion is
+
+$$
+\mathbf{N2}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem of_pic
+    (hP : PicardSClassGroupExponent) :
+    KummerSourceDichotomy
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FromChoice"]
+    m1["FromClassGroupExponent"]
+    m2["Basis"]
+    m3["RootMain"]
+    m4["Main"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[ConstantBaseChange.FromChoice](../ConstantBaseChange/FromChoice.lean) · [KummerClasses.FromClassGroupExponent](FromClassGroupExponent.lean) · [SUnits.Basis](../../Curves/SUnits/Basis.lean) · [FourPuncturedLine.RootMain](../../FundamentalGroups/FourPuncturedLine/RootMain.lean) · [KummerClasses.Main](Main.lean)
 
 ## Files here
 
@@ -62,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ConstantBaseChange | 1 | [KummerClasses/Main](Main.lean) → [ConstantBaseChange/Main](../ConstantBaseChange/Main.lean) |
 | FieldTheory | 1 | [KummerClasses/Gluing](Gluing.lean) → [CompatibleExponents/Main](../../FieldTheory/CompatibleExponents/Main.lean) |
 | GaloisCohomology | 1 | [KummerClasses/Gluing](Gluing.lean) → [KummerNorm/Main](../../GaloisCohomology/KummerNorm/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

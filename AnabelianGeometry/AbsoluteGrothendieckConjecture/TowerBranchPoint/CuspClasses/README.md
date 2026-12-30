@@ -16,17 +16,49 @@ One exit from this directory is [CuspClassLemmas](CuspClassLemmas.lean), importe
 
 [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [WeightOneConstantTerms/Main](../../GenusBound/WeightOneConstantTerms/Main.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CuspClassLemmas.lean](CuspClassLemmas.lean#L65) at line 65
+## Statement of `ctx_three_le_prime`
 
-~~~lean
-theorem absGalois_smul_sub (u : padicAbsGaloisGroup p) (a b : ℂ_[p]) : u • (a - b) = u • a - u • b :=
-~~~
+In this directory, [CuspClasses.CuspClassLemmas](CuspClassLemmas.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FullLatticeStep.lean](FullLatticeStep.lean#L22) at line 22
+- $( X : \mathsf{Ctx} \thinspace p )$
 
-~~~lean
-theorem depthZeroStepCuspValues_of_in₂ (h : In p) : DepthZeroStepCuspValues p := by
-~~~
+The conclusion is
+
+$$
+3 \le p
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ctx_three_le_prime
+    (X : Ctx p) :
+    3 ≤ p
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Main"]
+    m1["CuspClassLemmas"]
+    m2["Statement"]
+    m3["CappedDerivation"]
+    m4["PointsOverBase"]
+    m5["CuspClass"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[FoxCalculus.Main](../../TorsionTranslateInvariance/FoxCalculus/Main.lean) · [CuspClasses.CuspClassLemmas](CuspClassLemmas.lean) · [TowerBranchPoint.Statement](../Statement.lean) · [CuspClasses.CappedDerivation](../../TowersToLine/CuspClasses/CappedDerivation.lean) · [CuspClasses.PointsOverBase](PointsOverBase.lean) · [CuspClasses.CuspClass](CuspClass.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AtEveryPrime | 8 | [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [CuspClasses/CuspClassLemmas](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/TowerBranchPoint/CuspClasses/CuspClassLemmas.lean) |
 | BranchPointFromStatements.lean | 3 | [CuspClasses/FullLatticeStep](FullLatticeStep.lean) → [TowerBranchPoint/BranchPointFromStatements](../BranchPointFromStatements.lean) |
 | GenusBound | 1 | [CuspClasses/CuspClassLemmas](CuspClassLemmas.lean) → [WeightOneConstantTerms/Main](../../GenusBound/WeightOneConstantTerms/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

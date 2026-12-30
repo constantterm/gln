@@ -16,11 +16,46 @@ One exit from this directory is [Simplex](Simplex.lean), imported by [WittJets/W
 
 [MonomialCount/Simplex](Simplex.lean) → [WittPolynomials/MonomialCount](../MonomialCount.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Simplex.lean](Simplex.lean#L118) at line 118
+## Statement of `pts_empty`
 
-~~~lean
-theorem count_le_pow (hw : ∀ v, 0 < w v) (s : Finset σ) : ∀ T : ℝ, 0 ≤ T →
-~~~
+In this directory, [MonomialCount.Simplex](Simplex.lean#L40) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $\lbrace P : \mathbb{R} \to \mathsf{Prop} \rbrace$
+
+- $( h : P \thinspace 0 )$
+
+The conclusion is
+
+$$
+\mathsf{pts} \thinspace w \thinspace \varnothing \thinspace P = \lbrace 0 \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem pts_empty
+    {P : ℝ → Prop}
+    (h : P 0) :
+    pts w ∅ P = {0}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Simplex"]
+    m1["MonomialCount"]
+    m2["PowerInBase"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[MonomialCount.Simplex](Simplex.lean) · [WittPolynomials.MonomialCount](../MonomialCount.lean) · [Elimination.PowerInBase](../../../../NumberFields/Elimination/PowerInBase.lean)
 
 ## Files here
 
@@ -37,5 +72,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | MonomialCount.lean | 1 | [MonomialCount/Simplex](Simplex.lean) → [WittPolynomials/MonomialCount](../MonomialCount.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

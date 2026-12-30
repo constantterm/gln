@@ -16,17 +16,51 @@ One exit from this directory is [GenericPoint](GenericPoint.lean), imported by [
 
 [Fibre/GenericPoint](GenericPoint.lean) → [RelativeDiscriminant/ArcsOrRelation](../../../RelativeDiscriminant/ArcsOrRelation.lean) → … 6 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [GenericPoint.lean](GenericPoint.lean#L119) at line 119
+## Statement of `exponent_le`
 
-~~~lean
-theorem genericPointOver : GenericPointOver := by
-~~~
+In this directory, [Fibre.FactorHeight](FactorHeight.lean#L117) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ModelAtGenericPoint.lean](ModelAtGenericPoint.lean#L243) at line 243
+- $\lbrace Q : \mathsf{MvPolynomial} \thinspace \iota \thinspace F \rbrace$
 
-~~~lean
-theorem genericModelOf : GenericModelOf := by
-~~~
+- $\lbrace g : \mathbb{N} \rbrace$
+
+- $( \mathsf{hQ} : Q . \mathsf{totalDegree} \le g )$
+
+The conclusion is
+
+$$
+\forall m \in Q . \mathsf{support} , \forall i , m \thinspace i \le g
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma exponent_le
+    {Q : MvPolynomial ι F}
+    {g : ℕ}
+    (hQ : Q.totalDegree ≤ g) :
+    ∀ m ∈ Q.support, ∀ i, m i ≤ g
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Fibre"]
+    m1["FactorHeight"]
+    m2["HeightBaseChange"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[TripleExponential.Fibre](../../../Vojta/TripleExponential/Fibre.lean) · [Fibre.FactorHeight](FactorHeight.lean) · [GeometryOfNumbers.HeightBaseChange](../../../Roth/SubspaceTheorem/GeometryOfNumbers/HeightBaseChange.lean) · [Fibre.Main](Main.lean)
 
 ## Files here
 
@@ -73,5 +107,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RelativeDiscriminant | 4 | [Fibre/GenericPoint](GenericPoint.lean) → [RelativeDiscriminant/ArcsOrRelation](../../../RelativeDiscriminant/ArcsOrRelation.lean) |
 | NormalFields | 1 | [Fibre/ModelAtGenericPoint](ModelAtGenericPoint.lean) → [NormalFields/SpanningSpreads](../NormalFields/SpanningSpreads.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

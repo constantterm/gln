@@ -16,17 +16,57 @@ One exit from this directory is [Main](Main.lean), imported by [LinearMethod/Ass
 
 [CommutingOperators/Main](Main.lean) → [Assembly/Families](../../../SolubleLayers/LinearMethod/Assembly/Families.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L125) at line 125
+## Statement of `ne_P_R`
 
-~~~lean
-theorem ArtinGalois.Fam.sum3N3_holds : ArtinGalois.Fam.Sum3N3 := by
-~~~
+In this directory, [CommutingOperators.LocalOperators](LocalOperators.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [AuxiliaryPlace.lean](AuxiliaryPlace.lean#L5) at line 5
+- $\lbrace w \thinspace w^{\prime} : \mathbf{N1} . \mathsf{Pl} \thinspace D . K \rbrace$
 
-~~~lean
-theorem ArtinGalois.Fam.rnComm_holds : ArtinGalois.Fam.RnComm :=
-~~~
+$$
+( \mathsf{hw} : D . \mathbf{N2}_{2} \thinspace D . P \thinspace w )
+$$
+
+$$
+( \mathsf{hw}^{\prime} : D . \mathbf{N2}_{2} \thinspace ( D . \mathbf{N3}_{2} \thinspace n ) \thinspace w^{\prime} )
+$$
+
+Here $\mathbf{N1}$ denotes `RamanujanSelberg`, $\mathbf{N2}$ denotes `LiesAbovePlaceSet`, $\mathbf{N3}$ denotes `AuxiliaryPlaceSet`.
+
+The conclusion is
+
+$$
+w^{\prime} \ne w
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ne_P_R
+    {w w' : RamanujanSelberg.Pl D.K}
+    (hw : D.LiesAbovePlaceSet₂ D.P w)
+    (hw' : D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w') :
+    w' ≠ w
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OperatorFamily"]
+    m1["LocalOperators"]
+    m2["Conjugation"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[CommutingOperators.OperatorFamily](OperatorFamily.lean) · [CommutingOperators.LocalOperators](LocalOperators.lean) · [CommutingOperators.Conjugation](Conjugation.lean) · [CommutingOperators.Main](Main.lean)
 
 ## Files here
 
@@ -58,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SolubleLayers | 4 | [CommutingOperators/Main](Main.lean) → [Assembly/AuxiliaryHeckeAlgebra](../../../SolubleLayers/LinearMethod/Assembly/AuxiliaryHeckeAlgebra.lean) |
 | Families | 2 | [CommutingOperators/AuxiliaryPlace](AuxiliaryPlace.lean) → [MinimalModels/CommutingOperators](../../Families/MinimalModels/CommutingOperators.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [HullPreservation/RuzsaBound](HullPreservation/R
 
 [HullPreservation/RuzsaBound](HullPreservation/RuzsaBound.lean) → [Fibre/FarSubsystems](../FarSubsystems.lean) → … 8 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [HullPreservation/RuzsaBound.lean](HullPreservation/RuzsaBound.lean#L9) at line 9
+## Statement of `down_sub`
 
-~~~lean
-theorem padded [Counted 𝓢] (alg : 𝓕.Algebraic Q) (R : Near.Rules Q 𝓢) (keep : Q.KeepsShares 𝓢.g) (B : 𝓕.Blocks) (both : 𝓕.AbsorbsBoth Q) : Padded Q 𝓕 := by
-~~~
+In this directory, [GaussFibre.Charts](Charts.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [HullPreservation/UniformFrameSequence.lean](HullPreservation/UniformFrameSequence.lean#L32) at line 32
+- $( z )$
 
-~~~lean
-theorem Padded.absorbs [Heights.Complete.Counted 𝓢] (h : ∀ t, Padded (Q.turn t) 𝓕) (g : Q.IsGeneric 𝓢.g) : Fibre.Absorbs Q 𝓕 := by
-~~~
+The conclusion is
+
+$$
+c . \mathsf{down} \thinspace ( \mathsf{sub} \thinspace ( A \thinspace z ) ) = \mathsf{sub} \thinspace ( c . \mathsf{ker} \thinspace A \thinspace z )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down_sub
+    (z) :
+    c.down (sub (A z)) = sub (c.ker A z)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Charts"]
+    m2["Lift"]
+    m3["Subsystems"]
+    m4["HullComparison"]
+    m5["PieceLift"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[GaussFibre.Defs](Defs.lean) · [GaussFibre.Charts](Charts.lean) · [ValuedFields.Lift](../../../Foundations/ValuedFields/Lift.lean) · [Sheaves.Subsystems](../../../../MaassForms/AnchoredMultipliers/Sheaves/Subsystems.lean) · [HullPreservation.HullComparison](HullPreservation/HullComparison.lean) · [Twist.PieceLift](Twist/PieceLift.lean)
 
 ## Subdirectories
 
@@ -69,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LeadingTerms | 9 | [GaussFibre/Defs](Defs.lean) → [LeadingTerms/UpperBounds](../LeadingTerms/UpperBounds.lean) |
 | FarSubsystems.lean | 3 | [HullPreservation/RuzsaBound](HullPreservation/RuzsaBound.lean) → [Fibre/FarSubsystems](../FarSubsystems.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

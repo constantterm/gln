@@ -16,17 +16,47 @@ One exit from this directory is [OrdinaryCohomology](OrdinaryCohomology.lean), i
 
 [Large/OrdinaryCohomology](OrdinaryCohomology.lean) → [FlatModules/FlatExtension](../../Pairing/FlatModules/FlatExtension.lean) → … 7 modules … → [Results/Beyond](../../../../Results/Beyond.lean) → [Results/All](../../../../Results/All.lean)
 
-From [OrdinaryCohomology.lean](OrdinaryCohomology.lean#L105) at line 105
+## Statement of `isZero_q`
 
-~~~lean
-theorem cohomologyLength_of_good_degree (h : M.Good g) (j) : ((𝔸.of R).obj N).hl (d g) j = if j = 0 then elen (N.obj (d g)) else 0 := Large.cohomologyLength_of_good₂ ((E.good_iff g).2 h) j
-~~~
+In this directory, [Large.SerreQuotient](SerreQuotient.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Affine.lean](Affine.lean#L115) at line 115
+- $\lbrace X : A \rbrace$
 
-~~~lean
-theorem exists_over (c : R) (f : N ⟶ N') : ∃ u : M ⟶ M', E.Over E' c f u.hom := by
-~~~
+The conclusion is
+
+$$
+\mathsf{IsZero} \thinspace ( ( q \thinspace P ) . \mathsf{obj} \thinspace X ) \leftrightarrow P \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isZero_q
+    {X : A} :
+    IsZero ((q P).obj X) ↔ P X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Triangle"]
+    m1["SerreQuotient"]
+    m2["Cech"]
+    m3["ExactSums"]
+    m4["FiniteLengthModules"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[Stability.Triangle](../../Stability/Triangle.lean) · [Large.SerreQuotient](SerreQuotient.lean) · [Large.Cech](Cech.lean) · [Large.ExactSums](ExactSums.lean) · [RationalHeart.FiniteLengthModules](../../../FormsAsCovers/GenericFibre/RationalHeart/FiniteLengthModules.lean)
 
 ## Files here
 
@@ -80,5 +110,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Pairing | 5 | [Large/OrdinaryCohomology](OrdinaryCohomology.lean) → [FlatModules/FlatExtension](../../Pairing/FlatModules/FlatExtension.lean) |
 | Descent | 2 | [Large/OrdinaryCohomology](OrdinaryCohomology.lean) → [Descent/Main](../../Descent/Main.lean) |
 | SteinbergForms | 2 | [Large/Koszul](Koszul.lean) → [Rounding/ProductSector](../../../SteinbergForms/Lifting/Rounding/ProductSector.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

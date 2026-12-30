@@ -16,17 +16,48 @@ One exit from this directory is [LowDegrees](LowDegrees.lean), imported by [Selm
 
 [Cohomology/LowDegrees](LowDegrees.lean) → [LocalCohomology/UnramifiedComplex](../LocalCohomology/UnramifiedComplex.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [LowDegrees.lean](LowDegrees.lean#L191) at line 191
+## Statement of `IsSemi.finite_range`
 
-~~~lean
-theorem mem_B_two_iff (hρ : Smooth ρ) {c : (cx ρ H ⊥).X 2} (d : (cx ρ H ⊥).d 2 c = 0) :
-~~~
+In this directory, [Cohomology.Exactness](Exactness.lean#L37) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Vanishing.lean](Vanishing.lean#L87) at line 87
+- $\lbrace a : P \to \mathsf{Fn} \thinspace G \thinspace M \thinspace k \rbrace$
 
-~~~lean
-theorem isCochain_comp (l : K' ≤ K) (l' : K ⊓ H ≤ K') {f : Fn G M k} :
-~~~
+- $( h : \mathsf{IsSemi} \thinspace \rho \thinspace H \thinspace S \thinspace T \thinspace a )$
+
+The conclusion is
+
+$$
+\exists s : \mathsf{Set} \thinspace M , s . \mathsf{Finite} \land \forall w \thinspace x , a \thinspace w \thinspace x \in s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem IsSemi.finite_range
+    {a : P → Fn G M k}
+    (h : IsSemi ρ H S T a) :
+    ∃ s : Set M, s.Finite ∧ ∀ w x, a w x ∈ s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SelmerComplex"]
+    m1["Exactness"]
+    m2["LowDegrees"]
+    m3["Vanishing"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Cochains.SelmerComplex](../Cochains/SelmerComplex.lean) · [Cohomology.Exactness](Exactness.lean) · [Cohomology.LowDegrees](LowDegrees.lean) · [Cohomology.Vanishing](Vanishing.lean)
 
 ## Files here
 
@@ -54,5 +85,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | LocalCohomology | 2 | [Cohomology/LowDegrees](LowDegrees.lean) → [LocalCohomology/UnramifiedComplex](../LocalCohomology/UnramifiedComplex.lean) |
 | PoitouTate | 1 | [Cohomology/LowDegrees](LowDegrees.lean) → [PoitouTate/HomogeneousCocycles](../PoitouTate/HomogeneousCocycles.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [Implications](Implications.lean), imported by [
 
 [BridgeGalois/Implications](Implications.lean) → [Clauses/RankinSelbergFromTransfers](../../../Results/Clauses/RankinSelbergFromTransfers.lean) → … 2 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [Implications.lean](Implications.lean#L9) at line 9
+## Statement of `down_surj`
 
-~~~lean
-theorem algebraic_forms_have_representations_of_claim (h : Claim) : ∀ (F : Type) [Field F] [NumberField F], ReciprocityAllWeights.GaloisAwayFromEll.AlgebraicFormsHaveRepresentations F := ofClaim AdelicT…
-~~~
+In this directory, [BridgeGalois.InfinitesimalCharacterComparison](InfinitesimalCharacterComparison.lean#L77) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Equivalence.lean](Equivalence.lean#L69) at line 69
+- $( f : \mathsf{GL} \thinspace ( \mathsf{Fin} \thinspace n ) \thinspace R \to \mathbb{C} )$
 
-~~~lean
-theorem toClaim (c : Cusps) (g : St_galTo) (h : Existence) : Claim := by
-~~~
+The conclusion is
+
+$$
+\exists \psi : \mathsf{Mat} \thinspace n \thinspace T \to C , \mathsf{down} \thinspace \Psi \thinspace \Phi \thinspace \psi = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem down_surj
+    (f : GL (Fin n) R → ℂ) :
+    ∃ ψ : Mat n T → C, down Ψ Φ ψ = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliDeterminant"]
+    m1["Infinitesimal<br/>CharacterComparison"]
+    m2["InfinitePlaces"]
+    m3["Equivalence"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[BridgeGalois.CapelliDeterminant](CapelliDeterminant.lean) · [BridgeGalois.InfinitesimalCharacterComparison](InfinitesimalCharacterComparison.lean) · [BridgeGalois.InfinitePlaces](InfinitePlaces.lean) · [BridgeGalois.Equivalence](Equivalence.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | BridgeLanglandsGroup | 2 | [BridgeGalois/Equivalence](Equivalence.lean) → [BridgeLanglandsGroup/Basic](../BridgeLanglandsGroup/Basic.lean) |
 | NumberFields | 1 | [BridgeGalois/Implications](Implications.lean) → [Reciprocity/Existence](../NumberFields/GaloisRepresentations/Reciprocity/Existence.lean) |
 | Results | 1 | [BridgeGalois/Implications](Implications.lean) → [Clauses/RankinSelbergFromTransfers](../../../Results/Clauses/RankinSelbergFromTransfers.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

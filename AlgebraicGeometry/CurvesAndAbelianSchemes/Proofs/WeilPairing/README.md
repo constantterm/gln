@@ -16,17 +16,44 @@ One exit from this directory is [WeierstrassExistsPairingOnTorsion](WeierstrassE
 
 [WeilPairing/WeierstrassExistsPairingOnTorsion](WeierstrassExistsPairingOnTorsion.lean) → [WeilPairing/WeierstrassTorsionPairingExists](../../Theorems/EllipticCurves/WeilPairing/WeierstrassTorsionPairingExists.lean) → … 10 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [WeierstrassExistsPairingOnTorsion.lean](WeierstrassExistsPairingOnTorsion.lean#L67) at line 67
+## Statement of `gal_genericX`
 
-~~~lean
-theorem solution {F K : Type*} [Field F] [Field K] [Algebra F K] [IsAlgClosed K] [DecidableEq K] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hnK : (n : K) ≠ 0) : ∃ e : Submodule.torsionBy ℤ (W⁄K).P…
-~~~
+In this directory, [WeilPairing.WeierstrassGaloisEquivariance](WeierstrassGaloisEquivariance.lean#L115) gives the following theorem. Section variables and instances remain in scope.
 
-From [WeierstrassAddLeft.lean](WeierstrassAddLeft.lean#L32) at line 32
+The conclusion is
 
-~~~lean
-theorem solution {F : Type*} {K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K] [IsAlgClosed K] (W : WeierstrassCurve F) [W.IsElliptic] [IsDedekindDomain (W⁄K).CoordinateRing] {n : ℕ} (hn : (…
-~~~
+$$
+\Phi \thinspace ( \mathsf{genericX} \thinspace W \thinspace K ) = \mathsf{genericX} \thinspace W \thinspace K
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gal_genericX :
+    Φ (genericX W K) = genericX W K
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["WeierstrassGalois<br/>Equivariance"]
+    m2["TorsionGalois<br/>Irreducibility"]
+    m3["WeierstrassWeil<br/>FunctionTranslation"]
+    m4["WeierstrassWeilPairing<br/>GaloisEquivariant"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Proofs.OpenCommand](../OpenCommand.lean) · [WeilPairing.WeierstrassGaloisEquivariance](WeierstrassGaloisEquivariance.lean) · [FreyCurve.TorsionGaloisIrreducibility](../../Definitions/FreyCurve/TorsionGaloisIrreducibility.lean) · [WeilPairing.WeierstrassWeilFunctionTranslation](../../Theorems/EllipticCurves/WeilPairing/WeierstrassWeilFunctionTranslation.lean) · [WeilPairing.WeierstrassWeilPairingGaloisEquivariant](../../Theorems/EllipticCurves/WeilPairing/WeierstrassWeilPairingGaloisEquivariant.lean)
 
 ## Files here
 
@@ -65,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Theorems | 13 | [WeilPairing/WeierstrassExistsPairingOnTorsion](WeierstrassExistsPairingOnTorsion.lean) → [WeilPairing/WeierstrassTorsionPairingExists](../../Theorems/EllipticCurves/WeilPairing/WeierstrassTorsionPairingExists.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

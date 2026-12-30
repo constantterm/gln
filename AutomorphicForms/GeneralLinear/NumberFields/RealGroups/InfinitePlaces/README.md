@@ -16,17 +16,45 @@ One exit from this directory is [InducedTraces](InducedTraces.lean), imported by
 
 [InfinitePlaces/InducedTraces](InducedTraces.lean) → [SatoTateGroup/Composition](../../GaloisRepresentations/SatoTateGroup/Composition.lean) → … 5 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [InducedTraces.lean](InducedTraces.lean#L41) at line 41
+## Statement of `ip_zero_left₂`
 
-~~~lean
-theorem s_ind : St_ind := by
-~~~
+In this directory, [InfinitePlaces.CowlingHaagerupHowe](CowlingHaagerupHowe.lean#L91) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Composition.lean](Composition.lean#L148) at line 148
+- $( w : G \thinspace k \thinspace n \to \mathbb{C} )$
 
-~~~lean
-theorem glue (hG : Geo) (hA : Alw) (tinf : InfinitePlaceStep) (ind : St_ind) : WithoutList := by
-~~~
+The conclusion is
+
+$$
+\mathsf{ip} \thinspace 0 \thinspace w = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ip_zero_left₂
+    (w : G k n → ℂ) :
+    ip 0 w = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HarishChandraBoundSteps"]
+    m1["CowlingHaagerupHowe"]
+    m2["OperatorNormFromPowers"]
+    m3["ConditionalTheorems"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[InfinitePlaces.HarishChandraBoundSteps](HarishChandraBoundSteps.lean) · [InfinitePlaces.CowlingHaagerupHowe](CowlingHaagerupHowe.lean) · [InfinitePlaces.OperatorNormFromPowers](OperatorNormFromPowers.lean) · [InfinitePlaces.ConditionalTheorems](ConditionalTheorems.lean)
 
 ## Files here
 
@@ -76,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Statements | 2 | [InfinitePlaces/InducedTraces](InducedTraces.lean) → [Corollaries/EveryNumberField](../../Statements/Corollaries/EveryNumberField.lean) |
 | GaloisRepresentations | 1 | [InfinitePlaces/InducedTraces](InducedTraces.lean) → [SatoTateGroup/Composition](../../GaloisRepresentations/SatoTateGroup/Composition.lean) |
 | LFunctions | 1 | [InfinitePlaces/InducedTraces](InducedTraces.lean) → [Poles/Composition](../../LFunctions/Poles/Composition.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [ComplexMaximalSubmodule](ComplexMaximalSubmodul
 
 [PrincipalSeries/ComplexMaximalSubmodule](ComplexMaximalSubmodule.lean) → [LanglandsQuotients/Uniqueness](../LanglandsQuotients/Uniqueness.lean) → … 2 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ComplexMaximalSubmodule.lean](ComplexMaximalSubmodule.lean#L129) at line 129
+## Statement of `ab`
 
-~~~lean
-theorem complex_principalSeries_unique_maximal : ComplexUniqueMaximalSubmodule := by
-~~~
+In this directory, [PrincipalSeries.FourierCoefficientsGL2](FourierCoefficientsGL2.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ImagesFinitelyGenerated.lean](ImagesFinitelyGenerated.lean#L192) at line 192
+- $( p : \mathsf{Adj} \thinspace 2 )$
 
-~~~lean
-theorem InducedModule.infinitePlaceImplication_holds : InducedModule.InfinitePlaceImplication := by
-~~~
+The conclusion is
+
+$$
+p . a = 0 \land p . b = 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ab
+    (p : Adj 2) :
+    p.a = 0 ∧ p.b = 1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FinitelyGenerated"]
+    m1["FourierCoefficientsGL2"]
+    m2["RealExistence"]
+    m3["UnitaryIrreducible"]
+    m4["RepeatedDiscreteSeries"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[PrincipalSeries.FinitelyGenerated](FinitelyGenerated.lean) · [PrincipalSeries.FourierCoefficientsGL2](FourierCoefficientsGL2.lean) · [LanglandsClassification.RealExistence](../../../SmallRank/RealGroups/LanglandsClassification/RealExistence.lean) · [PrincipalSeries.UnitaryIrreducible](UnitaryIrreducible.lean) · [LanglandsQuotients.RepeatedDiscreteSeries](../LanglandsQuotients/RepeatedDiscreteSeries.lean)
 
 ## Files here
 
@@ -68,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | AutomorphicForms | 2 | [PrincipalSeries/ImagesFinitelyGenerated](ImagesFinitelyGenerated.lean) → [Parameters/FinitePlaces](../../AutomorphicForms/Parameters/FinitePlaces.lean) |
 | StandardModules | 2 | [PrincipalSeries/UnitaryIrreducible](UnitaryIrreducible.lean) → [StandardModules/HermitianDual](../StandardModules/HermitianDual.lean) |
 | AutomorphicRepresentations | 1 | [PrincipalSeries/HermitianDual](HermitianDual.lean) → [AutomorphicRepresentations/StableSumOfImages](../../AutomorphicRepresentations/StableSumOfImages.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

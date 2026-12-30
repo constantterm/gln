@@ -16,17 +16,45 @@ One exit from this directory is [CharacterOrthogonality](CharacterOrthogonality.
 
 [FiniteOrderTranslations/CharacterOrthogonality](CharacterOrthogonality.lean) → [NoPole/TranslateDivisibility](../../ClosedGroupsModuloCusps/NoPole/TranslateDivisibility.lean) → … 8 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [CharacterOrthogonality.lean](CharacterOrthogonality.lean#L25) at line 25
+## Statement of `radii_nonneg_of_additiveBoundedGenericRadii`
 
-~~~lean
-theorem exists_orthogonal_quotient_addChars {A : Type} [AddCommGroup A] (T : AddSubgroup A) (Ξ : Finset A)
-~~~
+In this directory, [FiniteOrderTranslations.LocalizedTranslation](LocalizedTranslation.lean#L25) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L63) at line 63
+- $( \mathsf{hR} : \mathsf{Rg} \thinspace \beta \thinspace r )$
 
-~~~lean
-theorem finite_order_translation_properties (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.TranslationOfUniqueness p := by
-~~~
+The conclusion is
+
+$$
+\forall i , 0 \le r \thinspace i
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem radii_nonneg_of_additiveBoundedGenericRadii
+    (hR : Rg β r) :
+    ∀ i, 0 ≤ r i
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FourierInversion"]
+    m1["LocalizedTranslation"]
+    m2["FiniteOrder<br/>Translations.Main"]
+    m3["DiscClasses.Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[FiniteOrderTranslations.FourierInversion](FourierInversion.lean) · [FiniteOrderTranslations.LocalizedTranslation](LocalizedTranslation.lean) · [FiniteOrderTranslations.Main](Main.lean) · [DiscClasses.Main](../Main.lean)
 
 ## Files here
 
@@ -59,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | ClosedGroupsModuloCusps | 2 | [FiniteOrderTranslations/CharacterOrthogonality](CharacterOrthogonality.lean) → [NoPole/TranslateDivisibility](../../ClosedGroupsModuloCusps/NoPole/TranslateDivisibility.lean) |
 | Main.lean | 1 | [FiniteOrderTranslations/Main](Main.lean) → [DiscClasses/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,45 @@ One exit from this directory is [UnramifiedProPExtension/ValuationRings](Unramif
 
 [UnramifiedProPExtension/ValuationRings](UnramifiedProPExtension/ValuationRings.lean) → [KummerTheory/InertiaImages](../ProPCurveGroup/KummerTheory/InertiaImages.lean) → … 4 modules … → [Results/Main](../../../Results/Main.lean) → [Results/All](../../../Results/All.lean)
 
-From [UnramifiedProPExtension/ValuationRings.lean](UnramifiedProPExtension/ValuationRings.lean#L55) at line 55
+## Statement of `max_zero_neg_ne_zero_iff₂`
 
-~~~lean
-theorem valuation_conj_eq_of_mem_adjoin {O : ValuationSubring Ω} {V : Place k M} (hO : O.comap (algebraMap M Ω) = V.1) {r : Ω}
-~~~
+In this subtree, [RiemannInequality.NegativeDegree](RiemannInequality/NegativeDegree.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [RiemannInequality/PlacesAboveFinite.lean](RiemannInequality/PlacesAboveFinite.lean#L349) at line 349
+- $( z : \mathbb{Z} )$
 
-~~~lean
-theorem cutex_finite_comap (V : Place k F) :
-~~~
+The conclusion is
+
+$$
+\mathsf{max} \thinspace 0 \thinspace ( - z ) \ne 0 \leftrightarrow z \lt 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem max_zero_neg_ne_zero_iff₂
+    (z : ℤ) :
+    max 0 (-z) ≠ 0 ↔ z < 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["PoleDivisorDegree"]
+    m1["NegativeDegree"]
+    m2["GenusExistence"]
+    m3["PoleDegree"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[RiemannInequality.PoleDivisorDegree](RiemannInequality/PoleDivisorDegree.lean) · [RiemannInequality.NegativeDegree](RiemannInequality/NegativeDegree.lean) · [RiemannInequality.GenusExistence](RiemannInequality/GenusExistence.lean) · [RiemannRoch.PoleDegree](../../Foundations/Curves/Curves/RiemannRoch/PoleDegree.lean)
 
 ## Subdirectories
 
@@ -73,5 +101,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | PicardTorsionPairing | 12 | [FiniteFieldRank/ActionOnPlaces](FiniteFieldRank/ActionOnPlaces.lean) → [PicardTorsionPairing/DivisibilityTorsionPairing](../PicardTorsionPairing/DivisibilityTorsionPairing.lean) |
 | ClassGroupPTorsion.lean | 8 | [CharacteristicZero/Main](CharacteristicZero/Main.lean) → [AbsoluteGrothendieckConjecture/ClassGroupPTorsion](../ClassGroupPTorsion.lean) |
 | GoodReduction | 8 | [UnramifiedProPExtension/CharacterCount](UnramifiedProPExtension/CharacterCount.lean) → [GoodReduction/DivisibleOrders](../GoodReduction/DivisibleOrders.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

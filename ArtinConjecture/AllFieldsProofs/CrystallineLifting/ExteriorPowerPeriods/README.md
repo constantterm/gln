@@ -16,17 +16,50 @@ One exit from this directory is [Main](Main.lean), imported by [DeformationCompo
 
 [ExteriorPowerPeriods/Main](Main.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L11) at line 11
+## Statement of `galois_algebraMap_period`
 
-~~~lean
-theorem mkDat (C : Const p) (𝒦 : PField p) [FiniteDimensional ℚ_[p] 𝒦] (E : PField p) [FiniteDimensional ℚ_[p] E]
-~~~
+In this directory, [ExteriorPowerPeriods.DiagonalFrobenius](DiagonalFrobenius.lean#L18) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ResidueDegreesAndPeriods.lean](ResidueDegreesAndPeriods.lean#L335) at line 335
+- $( g : \Gamma \thinspace p )$
 
-~~~lean
-theorem unit_ex (E : PadicCoeffField p) (x : (Qp p)ˣ) (hE : (x : Qp p) ∈ E) (h : ‖(x : Qp p)‖ = 1) :
-~~~
+- $( a : \mathsf{Qp} \thinspace p )$
+
+Here $\mathbf{N1}$ denotes `TensorGaloisAction`.
+
+The conclusion is
+
+$$
+\mathbf{N1}_{2} \thinspace g \thinspace ( \mathsf{aQ} \thinspace a ) = \mathsf{aQ} \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem galois_algebraMap_period
+    (g : Γ p)
+    (a : Qp p) :
+    TensorGaloisAction₂ g (aQ a) = aQ a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ComparisonMap"]
+    m1["DiagonalFrobenius"]
+    m2["ResidueDegreesAndPeriods"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[ExteriorPowerPeriods.ComparisonMap](ComparisonMap.lean) · [ExteriorPowerPeriods.DiagonalFrobenius](DiagonalFrobenius.lean) · [ExteriorPowerPeriods.ResidueDegreesAndPeriods](ResidueDegreesAndPeriods.lean) · [ExteriorPowerPeriods.Main](Main.lean)
 
 ## Files here
 
@@ -56,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | DeformationComponents | 1 | [ExteriorPowerPeriods/Main](Main.lean) → [Statements/UniversalRing](../../DeformationComponents/Statements/UniversalRing.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

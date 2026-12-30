@@ -16,17 +16,49 @@ One exit from this directory is [SharpHeight](SharpHeight.lean), imported by [De
 
 [Points/SharpHeight](SharpHeight.lean) → [Sections/Main](../../../Deformation/Sections/Main.lean) → … 12 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SharpHeight.lean](SharpHeight.lean#L94) at line 94
+## Statement of `mem_long`
 
-~~~lean
-theorem reduces_sharp {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) [HasAdic W] (a : α → D × ℝ) (x : CM.Special) (g) (p : 0 < w) :
-~~~
+In this directory, [Points.Basic](Basic.lean#L49) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L7) at line 7
+- $\lbrace i \rbrace$
 
-~~~lean
-instance claims [Datum] {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) [HasAdic W] : Claims W where
-~~~
+The conclusion is
+
+$$
+i \in \mathsf{long} \leftrightarrow i . 1 = \mathsf{column}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_long
+    {i} :
+    i ∈ long ↔ i.1 = column
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeOnePrimes"]
+    m1["Heights.Points.Basic"]
+    m2["Legs.Points.Basic"]
+    m3["FlagIdeals"]
+    m4["ConjugatingIdeleClasses"]
+    m5["FarNeighbours"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Points.DegreeOnePrimes](DegreeOnePrimes.lean) · [Points.Basic](Basic.lean) · [Points.Basic](../../Points/Basic.lean) · [Points.FlagIdeals](../../Points/FlagIdeals.lean) · [Points.ConjugatingIdeleClasses](ConjugatingIdeleClasses.lean) · [Points.FarNeighbours](FarNeighbours.lean)
 
 ## Files here
 
@@ -64,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Deformation | 2 | [Points/SharpHeight](SharpHeight.lean) → [Sections/Main](../../../Deformation/Sections/Main.lean) |
 | Crossing | 1 | [Points/SharpHeight](SharpHeight.lean) → [Fibres/CentralTranslates](../../../Crossing/Fibres/CentralTranslates.lean) |
 | Main.lean | 1 | [Points/Main](Main.lean) → [Legs/Main](../../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

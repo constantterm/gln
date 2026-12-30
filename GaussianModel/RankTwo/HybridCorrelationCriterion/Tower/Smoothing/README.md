@@ -16,17 +16,50 @@ One exit from this directory is [Existence](Existence.lean), imported by [Sectio
 
 [Smoothing/Existence](Existence.lean) → [Factor/Main](../Sections/Factor/Main.lean) → … 9 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Existence.lean](Existence.lean#L7) at line 7
+## Statement of `sq_of_above`
 
-~~~lean
-theorem exists_smooth {F : Ground} (O : Origin F) {D : F.S.Prim} {ε : ℝ} (n : Nef (1 / 2, D)) (n' : Nef (1 / 2, -D)) (e : 0 < ε) :
-~~~
+In this directory, [Smoothing.SlopeVariance](SlopeVariance.lean#L30) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FixedTerm.lean](FixedTerm.lean#L79) at line 79
+- $( s : \mathbf{N1} \thinspace B \thinspace N )$
 
-~~~lean
-theorem exists_seed {D : K.S.Prim} (n : Nef (1 / 2, D)) (n' : Nef (1 / 2, -D)) (p : 0 < δ) : ∀ᶠ E in atTop, ∃ C : ℕ, 0 < C ∧ ∀ᶠ k : ℕ in atTop, ∀ Z ⊆ Icc C k,
-~~~
+- $( h : \mathsf{Above} \thinspace ( \mathsf{wings} \thinspace B \thinspace N \thinspace 0 ) \thinspace 0 \thinspace q )$
+
+Here $\mathbf{N1}$ denotes `IsSubbundlePair`.
+
+The conclusion is
+
+$$
+\mathsf{Sq} \thinspace B \thinspace N \land \mathsf{sqs} \thinspace B \thinspace N \le q
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem sq_of_above
+    (s : IsSubbundlePair B N)
+    (h : Above (wings B N 0) 0 q) :
+    Sq B N ∧ sqs B N ≤ q
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Words"]
+    m1["SlopeVariance"]
+    m2["SecondMoment"]
+    m3["LevelClasses"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Sites.Words](../../../../Foundations/Sites/Words.lean) · [Smoothing.SlopeVariance](SlopeVariance.lean) · [Norm.SecondMoment](../../../TameSystems/Norm/SecondMoment.lean) · [Smoothing.LevelClasses](LevelClasses.lean)
 
 ## Files here
 
@@ -63,5 +96,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | SteinbergRankThree | 6 | [Smoothing/Existence](Existence.lean) → [Factor/Main](../../../../SteinbergRankThree/Descent/Tower/Construction/Existence/Sections/Factor/Main.lean) |
 | Sections | 1 | [Smoothing/Existence](Existence.lean) → [Factor/Main](../Sections/Factor/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

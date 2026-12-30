@@ -16,17 +16,47 @@ One exit from this directory is [FactorisationDistinctCentres](FactorisationDist
 
 [MovingPoints/FactorisationDistinctCentres](FactorisationDistinctCentres.lean) → [Assembly/Part03](../Assembly/Part03.lean) → … 6 modules … → [Results/Main](../../../../../../Results/Main.lean) → [Results/All](../../../../../../Results/All.lean)
 
-From [FactorisationDistinctCentres.lean](FactorisationDistinctCentres.lean#L45) at line 45
+## Statement of `ord_ge_zero_iff_mem`
 
-~~~lean
-theorem wd_of (hs : HS) (_ : CurvePullbackStatement) (lf : LF) : DeterminantVanishesWhereGraphsMeet := by
-~~~
+In this directory, [MovingPoints.LocalFactorisation](LocalFactorisation.lean#L109) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Sections.lean](Sections.lean#L79) at line 79
+- $( a : Y . F )$
 
-~~~lean
-theorem singleMinorStatement_of_curvePullback (hs : HS) (pb : CurvePullbackStatement) (lf : LF) : SingleMinorStatement := by
-~~~
+Here $\mathbf{N1}$ denotes `OrderAtPlaceBound`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace V \thinspace 0 \thinspace a \leftrightarrow a \in V . 1
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem ord_ge_zero_iff_mem
+    (a : Y.F) :
+    OrderAtPlaceBound V 0 a ↔ a ∈ V.1
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Part06"]
+    m1["LocalFactorisation"]
+    m2["Part03"]
+    m3["Part04"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Reduction.Part06](../../Reduction/Part06.lean) · [MovingPoints.LocalFactorisation](LocalFactorisation.lean) · [Assembly.Part03](../Assembly/Part03.lean) · [Assembly.Part04](../Assembly/Part04.lean)
 
 ## Files here
 
@@ -69,5 +99,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Assembly | 23 | [MovingPoints/AlgebraicSeparable](AlgebraicSeparable.lean) → [Assembly/Part03](../Assembly/Part03.lean) |
 | BasePoints | 1 | [MovingPoints/Sections](Sections.lean) → [BasePoints/NoBasePoint](../BasePoints/NoBasePoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

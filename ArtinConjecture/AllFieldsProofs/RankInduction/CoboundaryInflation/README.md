@@ -16,17 +16,47 @@ One exit from this directory is [Basic](Basic.lean), imported by [RankInduction/
 
 [CoboundaryInflation/Basic](Basic.lean) → [LinkingOverField/DualSelmer](../LinkingOverField/DualSelmer.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L78) at line 78
+## Statement of `mem_hMod_iff_hasZeroBlockPart`
 
-~~~lean
-theorem inv_core (hspan : Submodule.span k (Set.range X) = ⊤) (v : IxH C → k)
-~~~
+In this directory, [CoboundaryInflation.Diagonalisation](Diagonalisation.lean#L102) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisImage.lean](GaloisImage.lean#L129) at line 129
+- $\lbrace a : \mathbf{N1} \thinspace n \thinspace k \rbrace$
 
-~~~lean
-theorem exists_frob (h : IsBase A 𝔶) {S : D.K.Lev} (hs : sols O n S ≤ 𝔶) :
-~~~
+Here $\mathbf{N1}$ denotes `MatrixVectorAlgebra`, $\mathbf{N2}$ denotes `HasZeroBlockPart`.
+
+The conclusion is
+
+$$
+( a , ( 0 : k ) ) \in \mathsf{hMod} \thinspace C \thinspace k \leftrightarrow \mathbf{N2} \thinspace C \thinspace a
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_hMod_iff_hasZeroBlockPart
+    {a : MatrixVectorAlgebra n k} :
+    (a, (0 : k)) ∈ hMod C k ↔ HasZeroBlockPart C a
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["GaloisRepresentation"]
+    m1["Diagonalisation"]
+    m2["GaloisImage"]
+    m3["Basic"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Linking.GaloisRepresentation](../Linking/GaloisRepresentation.lean) · [CoboundaryInflation.Diagonalisation](Diagonalisation.lean) · [CoboundaryInflation.GaloisImage](GaloisImage.lean) · [CoboundaryInflation.Basic](Basic.lean)
 
 ## Files here
 
@@ -54,5 +84,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | LinkingOverField | 2 | [CoboundaryInflation/Basic](Basic.lean) → [LinkingOverField/DualSelmer](../LinkingOverField/DualSelmer.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

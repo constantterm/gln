@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [LFunctions/Epsil
 
 [CharacterFiniteness/Main](Main.lean) → [EpsilonStability/Main](../../LFunctions/EpsilonStability/Main.lean) → … 11 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L56) at line 56
+## Statement of `nontriv`
 
-~~~lean
-theorem ArtinGalois.BoundedConductorCharacters.nChrFin_holds : ArtinGalois.BoundedConductorCharacters.NChrFin := by
-~~~
+In this directory, [CharacterFiniteness.FixedVectorsGL1](FixedVectorsGL1.lean#L55) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [UnramifiedTwists.lean](UnramifiedTwists.lean#L92) at line 92
+- $( \sigma : \mathbf{N1} . \mathsf{Irr} \thinspace x \thinspace 1 )$
 
-~~~lean
-theorem unramifiedTwist_of_eq_on_units {a : LocalCorrespondence.ArtinMapFamily} (ha : LocalCorrespondence.IsArt a) (V U : WD x 1) (ω ω' : x.Kˣ →* ℂˣ) (Φ : x.W)
-~~~
+Here $\mathbf{N1}$ denotes `LocalCorrespondence`.
+
+The conclusion is
+
+$$
+\exists a : \sigma . V , a \ne 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nontriv
+    (σ : LocalCorrespondence.Irr x 1) :
+    ∃ a : σ.V, a ≠ 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrbitsConvolution"]
+    m1["FixedVectorsGL1"]
+    m2["BoundedConductor<br/>Characters"]
+    m3["MaximalCompactGL1"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[ModuloQMinusOne.OrbitsConvolution](../../HeckeAlgebras/ModuloQMinusOne/OrbitsConvolution.lean) · [CharacterFiniteness.FixedVectorsGL1](FixedVectorsGL1.lean) · [BaseChange.BoundedConductorCharacters](../../Statements/BaseChange/BoundedConductorCharacters.lean) · [CharacterFiniteness.MaximalCompactGL1](MaximalCompactGL1.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | LFunctions | 2 | [CharacterFiniteness/Main](Main.lean) → [EpsilonStability/Main](../../LFunctions/EpsilonStability/Main.lean) |
 | Adeles | 1 | [CharacterFiniteness/Main](Main.lean) → [HeckeCharacterExtension/WeilGroupCharacter](../../Adeles/HeckeCharacterExtension/WeilGroupCharacter.lean) |
 | PadicGroups | 1 | [CharacterFiniteness/Main](Main.lean) → [SupercuspidalFiniteness/CentralCharacterLevel](../../PadicGroups/SupercuspidalFiniteness/CentralCharacterLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

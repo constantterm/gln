@@ -16,17 +16,45 @@ One exit from this directory is [FineSheafDeepModule](FineSheafDeepModule.lean),
 
 [Covers/FineSheafDeepModule](FineSheafDeepModule.lean) → [FineSheaves/WildCokernelBound](../../FarBound/Wild/Square/FineSheaves/WildCokernelBound.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [FineSheafDeepModule.lean](FineSheafDeepModule.lean#L189) at line 189
+## Statement of `mem_lim`
 
-~~~lean
-theorem exists_deep (z : 0 ≤ K) : ∀ᶠ K' : ℝ in atTop, ∀ {Y : X.Over} {H} {p : Deg H} {𝒵 ω s} {E : Y.Cx H}, X.IsBig H → IsAmple (Y.all.rich H) p → Transport.IsFine 𝒵 (K' • p) E →
-~~~
+In this directory, [Covers.Ultrapower](Ultrapower.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DeepModules.lean](DeepModules.lean#L207) at line 207
+- $\lbrace x \rbrace$
 
-~~~lean
-theorem IsDeep.total {M : Bool → Y.Mod H} (h : ∀ j, IsDeep p (26 * K) ω 𝒵 (M j) s) (am : IsAmple (Y.all.rich H) p) (z : 0 < K) : IsDeep p K (2 * ω ·) ∅ (total M) (2 * s) := by
-~~~
+The conclusion is
+
+$$
+x \in \mathsf{lim} \thinspace A \leftrightarrow \exists v , ( \forall q , v \thinspace q \in A ) \land \mathsf{mk} \thinspace K \thinspace v = x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_lim
+    {x} :
+    x ∈ lim A ↔ ∃ v, (∀ q, v q ∈ A) ∧ mk K v = x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["EvenSites"]
+    m1["Ultrapower"]
+    m2["Sheaf"]
+    m3["AmbientFunctor"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Free.EvenSites](../../Model/Free/EvenSites.lean) · [Covers.Ultrapower](Ultrapower.lean) · [Flat.Sheaf](../../Model/Flat/Sheaf.lean) · [Covers.AmbientFunctor](AmbientFunctor.lean)
 
 ## Files here
 
@@ -94,5 +122,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | QuotientComparison | 5 | [Covers/DeepModules](DeepModules.lean) → [Relations/PolytopeVertices](../QuotientComparison/Relations/PolytopeVertices.lean) |
 | SideComparison | 5 | [Covers/EmbeddingHypotheses](EmbeddingHypotheses.lean) → [ShortLattice/HypothesesHold](../SideComparison/ShortLattice/HypothesesHold.lean) |
 | ExactRegularisation | 4 | [Covers/Defs](Defs.lean) → [ExactRegularisation/ProductAtLevel](../ExactRegularisation/ProductAtLevel.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

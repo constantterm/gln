@@ -16,17 +16,47 @@ One exit from this directory is [Primes/Main](Primes/Main.lean), imported by [St
 
 [Primes/Main](Primes/Main.lean) → [Congruence/AlgebraicClasses](../../Congruence/AlgebraicClasses.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Primes/Main.lean](Primes/Main.lean#L67) at line 67
+## Statement of `rk_map_eq`
 
-~~~lean
-theorem exhausts {div} (h : (W.artin embE).IsTrue N div) : Frobenius.Exhausts N div (map Place.toPrime (sound W σ)) := by
-~~~
+In this directory, [Place.ValuationFromLattices](ValuationFromLattices.lean#L122) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Defs.lean](Defs.lean#L108) at line 108
+- $( f : \mathsf{Mat} \thinspace \iota \thinspace \kappa )$
 
-~~~lean
-theorem _root_.SteinbergRankThree.Gauss.Place.frob_zero (x : Place W σ) {ι : Type} [Finite ι] (X : x.L.Sub ι) : x.frob 0 X = X :=
-~~~
+The conclusion is
+
+$$
+\mathsf{rk} \thinspace ( ( z . x \thinspace A ) . \mathsf{map} \thinspace f ) = \mathsf{rk} \thinspace ( ( z^{\prime} . x \thinspace A ) . \mathsf{map} \thinspace f )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem rk_map_eq
+    (f : Mat ι κ) :
+    rk ((z.x A).map f) = rk ((z'.x A).map f)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["ReducedTests"]
+    m1["ValuationFromLattices"]
+    m2["LeadingTerms"]
+    m3["Extension"]
+    m4["ValuedLimit"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[LatticeBases.ReducedTests](../../../RankTwo/Foundations/LatticeBases/ReducedTests.lean) · [Place.ValuationFromLattices](ValuationFromLattices.lean) · [LatticeBases.LeadingTerms](../../../RankTwo/Foundations/LatticeBases/LeadingTerms.lean) · [ValuedLimits.Extension](../../../RankTwo/Foundations/ValuedLimits/Extension.lean) · [Place.ValuedLimit](ValuedLimit.lean)
 
 ## Subdirectories
 
@@ -74,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ParabolicStabiliser | 2 | [Place/ValuedLimit](ValuedLimit.lean) → [ParabolicStabiliser/Main](../ParabolicStabiliser/Main.lean) |
 | Uniqueness | 2 | [Place/Basic](Basic.lean) → [Uniqueness/Main](../Uniqueness/Main.lean) |
 | Cells | 1 | [Place/Basic](Basic.lean) → [Cells/Embeddings](../Cells/Embeddings.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

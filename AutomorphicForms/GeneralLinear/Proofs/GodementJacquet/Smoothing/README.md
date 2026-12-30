@@ -16,17 +16,51 @@ One exit from this directory is [ConvolutionBounds](ConvolutionBounds.lean), imp
 
 [Smoothing/ConvolutionBounds](ConvolutionBounds.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ConvolutionBounds.lean](ConvolutionBounds.lean#L30) at line 30
+## Statement of `kc_apply_one`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → ConverseTheoremPreliminaries.St_r1 → St_lcR → St_lin → DifferentiationUnderIntegralGL → RealPlaceAdelicEmbedding → RealConvolutionSobolevSmoothing :…
-~~~
+In this directory, [Smoothing.ConvolutionEigenfunctions](ConvolutionEigenfunctions.lean#L16) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [CapelliConvolution.lean](CapelliConvolution.lean#L89) at line 89
+- $( c : \mathbb{C} )$
 
-~~~lean
-theorem cap_convolution (hdui : DifferentiationUnderIntegralGL) (hc : CapelliCommutesRightTranslation) (hi : CapelliAsIteratedDerivatives) (u l : ℂ) (he : ∀ x, capelli (MonoidHom.id _) u f x = l * f x)
-~~~
+- $( \kappa : V \thinspace n \to \mathbb{C} )$
+
+- $( x : V \thinspace n )$
+
+The conclusion is
+
+$$
+\mathsf{kc} \thinspace c \thinspace \kappa \thinspace x \thinspace 1 = c \cdot \kappa \thinspace x
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem kc_apply_one
+    (c : ℂ)
+    (κ : V n → ℂ)
+    (x : V n) :
+    kc c κ x 1 = c * κ x
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["CapelliConvolution"]
+    m1["Convolution<br/>Eigenfunctions"]
+    m2["ReductionToRealGroup"]
+    m3["ConvolutionBounds"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Smoothing.CapelliConvolution](CapelliConvolution.lean) · [Smoothing.ConvolutionEigenfunctions](ConvolutionEigenfunctions.lean) · [CapelliTwists.ReductionToRealGroup](../CapelliTwists/ReductionToRealGroup.lean) · [Smoothing.ConvolutionBounds](ConvolutionBounds.lean)
 
 ## Files here
 
@@ -64,5 +98,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ClassicalMaassForms | 1 | [Smoothing/AdelicConvolution](AdelicConvolution.lean) → [ClassicalMaassForms/SmoothingInvariance](../../ClassicalMaassForms/SmoothingInvariance.lean) |
 | EveryPlace | 1 | [Smoothing/ConvolutionBounds](ConvolutionBounds.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | LaplaceEigenvalues | 1 | [Smoothing/CapelliConvolution](CapelliConvolution.lean) → [LaplaceEigenvalues/CasimirConvolution](../../LaplaceEigenvalues/CasimirConvolution.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,47 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGenusZer
 
 [WeilPairing/Main](Main.lean) → [CyclotomicCharacter/Lemmas](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) → … 6 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L27) at line 27
+## Statement of `phi_ps`
 
-~~~lean
-theorem WP_of (hTM : TM) (hPairStatement : PadicSections.V.WeilPairingExists₂.{0}) (hLev : PadicSections.V.WeilPairingLevelCompat.{0})
-~~~
+In this directory, [WeilPairing.Part01](Part01.lean#L69) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Perfect.lean](Perfect.lean#L11) at line 11
+- $( u : \mathsf{Fin} \thinspace T . w \to \mathbb{Z} \mathbf{N1} [ l ] )$
 
-~~~lean
-theorem pairingPerfectCharZeroOrFinite_holds : PadicSections.V.PairingPerfectCharZeroOrAlgOverFinite :=
-~~~
+Here $\mathbf{N1}$ denotes `_`.
+
+The conclusion is
+
+$$
+\mathsf{phi} \thinspace \mathsf{hDeg} \thinspace \mathsf{hF} \thinspace T \thinspace ( \mathsf{ps} \thinspace \mathsf{hDeg} \thinspace \mathsf{hF} \thinspace T \thinspace u ) = u
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem phi_ps
+    (u : Fin T.w → ℤ_[l]) :
+    phi hDeg hF T (ps hDeg hF T u) = u
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["DegreeZeroInclusion"]
+    m1["Part01"]
+    m2["SkewSymmetric"]
+    m3["Main"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[WeilPairing.DegreeZeroInclusion](DegreeZeroInclusion.lean) · [WeilPairing.Part01](Part01.lean) · [WeilPairing.SkewSymmetric](SkewSymmetric.lean) · [WeilPairing.Main](Main.lean)
 
 ## Files here
 
@@ -57,5 +87,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | ProPGrothendieckConjecture | 2 | [WeilPairing/Main](Main.lean) → [CyclotomicCharacter/Lemmas](../../../ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/Lemmas.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

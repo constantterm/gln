@@ -16,17 +16,49 @@ One exit from this directory is [BinomialSeries](BinomialSeries.lean), imported 
 
 [MultiplicativeLeafOperator/BinomialSeries](BinomialSeries.lean) → [MagnusExpansion/DerivativeExists](../../DepthTwo/MagnusExpansion/DerivativeExists.lean) → … 7 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [BinomialSeries.lean](BinomialSeries.lean#L283) at line 283
+## Statement of `padicBinomialPow_one_eq_one_add_X`
 
-~~~lean
-theorem galoisSubst_ringHom (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p]) (σ : padicInertiaSubgroup p) :
-~~~
+In this directory, [MultiplicativeLeafOperator.SubstitutionNearIdentity](SubstitutionNearIdentity.lean#L31) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [TateAlgebraIsomorphism.lean](TateAlgebraIsomorphism.lean#L109) at line 109
+- $( j : \mathsf{Fin} \thinspace h )$
 
-~~~lean
-theorem sequenceToTateSeries_onto (c : ℂ_[p]) (hc : c ≠ 0) (f : Fin R → MvPowerSeries (Fin g) ℂ_[p])
-~~~
+Here $\mathbf{N1}$ denotes `onePlusXPadicPow`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace p \thinspace j \thinspace 1 = 1 + X \thinspace j
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem padicBinomialPow_one_eq_one_add_X
+    (j : Fin h) :
+    onePlusXPadicPow p j 1 = 1 + X j
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SmallSeriesIdeals"]
+    m1["SubstitutionNearIdentity"]
+    m2["CocycleLemma"]
+    m3["Defs"]
+    m4["PowerSeriesRank"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MultiplicativeLeafOperator.SmallSeriesIdeals](SmallSeriesIdeals.lean) · [MultiplicativeLeafOperator.SubstitutionNearIdentity](SubstitutionNearIdentity.lean) · [MultiplicativeLeafOperator.CocycleLemma](CocycleLemma.lean) · [Logarithm.Defs](../../RankOneSenTheory/AbelRelation/Logarithm/Defs.lean) · [RankDivisibility.PowerSeriesRank](../../SurfaceQuotient/RankDivisibility/PowerSeriesRank.lean)
 
 ## Files here
 
@@ -87,5 +119,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | HodgeTateWeightsFreeProP | 5 | [MultiplicativeLeafOperator/CocycleLemma](CocycleLemma.lean) → [SenMatrix/Statement](../../HodgeTateWeightsFreeProP/SenMatrix/Statement.lean) |
 | RankOneSenTheory | 5 | [MultiplicativeLeafOperator/LatticeActionMatrix](LatticeActionMatrix.lean) → [Shapiro/Action](../../RankOneSenTheory/AbelRelation/Shapiro/Action.lean) |
 | OpenGroupSplitting | 3 | [MultiplicativeLeafOperator/LatticeActionMatrix](LatticeActionMatrix.lean) → [SenOperator/ActionMatrixContinuity](../../OpenGroupSplitting/SenOperator/ActionMatrixContinuity.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

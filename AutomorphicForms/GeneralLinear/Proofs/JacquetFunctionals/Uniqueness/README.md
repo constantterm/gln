@@ -16,17 +16,54 @@ One exit from this directory is [ClosedCell](ClosedCell.lean), imported by [Gene
 
 [Uniqueness/ClosedCell](ClosedCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ClosedCell.lean](ClosedCell.lean#L12) at line 12
+## Statement of `nr_self`
 
-~~~lean
-theorem main : St_k1 → ExponentListShiftRules → PartitionOfUnityLeibnizRule → LoweringOperatorIterate → WhittakerTypeLieAction → MultiplicationByCoordinatePower → St_u1 := by
-~~~
+In this directory, [Uniqueness.TranslatedFamilyContinuity](TranslatedFamilyContinuity.lean#L42) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ClosedCellLemma.lean](ClosedCellLemma.lean#L12) at line 12
+- $( m : \mathbb{N} )$
 
-~~~lean
-theorem main : St_k1 → ExponentListShiftRules → PartitionOfUnityLeibnizRule → RestrictionOfDerivative → MultiplicationByCoordinatePower := by
-~~~
+- $( L : \mathsf{List} \thinspace \mathsf{CharacterEntry} )$
+
+Here $\mathbf{N1}$ denotes `IsNearExponentList`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace m \thinspace L \thinspace 0 \thinspace L
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem nr_self
+    (m : ℕ)
+    (L : List CharacterEntry) :
+    IsNearExponentList m L 0 L
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Convolution"]
+    m1["Translated<br/>FamilyContinuity"]
+    m2["TaylorBound"]
+    m3["Main"]
+    m4["FunctionalOfConvolution"]
+    m5["BruhatDecomposition"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m1 --> m5
+```
+
+[Uniqueness.Convolution](Convolution.lean) · [Uniqueness.TranslatedFamilyContinuity](TranslatedFamilyContinuity.lean) · [Estimates.TaylorBound](../Estimates/TaylorBound.lean) · [CellBounds.Main](../CellBounds/Main.lean) · [Uniqueness.FunctionalOfConvolution](FunctionalOfConvolution.lean) · [RankTwo.BruhatDecomposition](../../ArchimedeanRankinSelberg/RankTwo/BruhatDecomposition.lean)
 
 ## Files here
 
@@ -68,5 +105,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 6 | [Uniqueness/ClosedCell](ClosedCell.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | ArchimedeanRankinSelberg | 3 | [Uniqueness/TranslatedFamilyContinuity](TranslatedFamilyContinuity.lean) → [InductionInStages/SecondBlockDerivatives](../../ArchimedeanRankinSelberg/InductionInStages/SecondBlockDerivatives.lean) |
 | Restriction | 1 | [Uniqueness/ConvolutionPointwise](ConvolutionPointwise.lean) → [Restriction/UnitaryPoint](../Restriction/UnitaryPoint.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,53 @@ One exit from this directory is [SiegelSet](SiegelSet.lean), imported by [Genera
 
 [GrowthBounds/SiegelSet](SiegelSet.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [SiegelSet.lean](SiegelSet.lean#L11) at line 11
+## Statement of `exists_hh_le_of_isCompact`
 
-~~~lean
-theorem main : ConverseTheoremPreliminaries.St_base → SmoothVectors₃.SiegelSetReduction → ConverseTheoremPreliminaries.ConvolutionLevelProperties → St_ht → St_ht2 → ConvolutionGrowthAndCuspidalDecay := by
-~~~
+In this directory, [GrowthBounds.CompactIntegral](CompactIntegral.lean#L76) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteIwasawa.lean](FiniteIwasawa.lean#L64) at line 64
+- $( \mathsf{Ht} : \mathbf{N1} \thinspace k \thinspace m )$
 
-~~~lean
-theorem exists_finset_iwasawa_exponents (hiwa : GeneralLinearForms.SymmetricFunctions.LocalIwasawaDecomposition₃) (hf1 : GeneralLinearForms.ConverseTheoremPreliminaries.St_f1) (v : Pl k) (n : ℕ) (ϖ : (v…
-~~~
+- $\lbrace K : \mathsf{Set} \thinspace ( G \thinspace k \thinspace m ) \rbrace$
+
+- $( \mathsf{cK} : \mathsf{IsCompact} \thinspace K )$
+
+Here $\mathbf{N1}$ denotes `AdelicHeightRules`.
+
+The conclusion is
+
+$$
+\exists H : \mathbb{R} , 1 \le H \land \forall y \in K , \mathsf{hh} \thinspace y \le H
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem exists_hh_le_of_isCompact
+    (Ht : AdelicHeightRules k m)
+    {K : Set (G k m)}
+    (cK : IsCompact K) :
+    ∃ H : ℝ, 1 ≤ H ∧ ∀ y ∈ K, hh y ≤ H
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["HeightsConstantTerms"]
+    m1["CompactIntegral"]
+    m2["GodementBound"]
+    m3["SiegelSet"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[GodementJacquet.HeightsConstantTerms](../../../GodementJacquet/HeightsConstantTerms.lean) · [GrowthBounds.CompactIntegral](CompactIntegral.lean) · [Convolution.GodementBound](../../ConverseTheoremPreliminaries/Convolution/GodementBound.lean) · [GrowthBounds.SiegelSet](SiegelSet.lean)
 
 ## Files here
 
@@ -68,5 +104,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | GammaPoleCount | 2 | [GrowthBounds/FiniteIwasawa](FiniteIwasawa.lean) → [GammaPoleCount/TranslateBound](../../GammaPoleCount/TranslateBound.lean) |
 | EveryPlace | 1 | [GrowthBounds/SiegelSet](SiegelSet.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | NumberFields | 1 | [GrowthBounds/SiegelSet](SiegelSet.lean) → [LanglandsLemma/RapidDecay](../../../NumberFields/AutomorphicForms/LanglandsLemma/RapidDecay.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

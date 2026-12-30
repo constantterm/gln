@@ -16,17 +16,52 @@ One exit from this directory is [ExtensionField](ExtensionField.lean), imported 
 
 [Induction/ExtensionField](ExtensionField.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) → … 2 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [ExtensionField.lean](ExtensionField.lean#L6) at line 6
+## Statement of `eul_add`
 
-~~~lean
-theorem main : GeneralLinearForms.WhittakerExponentBound.CMFieldQuadraticOverTotallyReal := by
-~~~
+In this directory, [Induction.LocalFactors](LocalFactors.lean#L41) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GaloisExtensionField.lean](GaloisExtensionField.lean#L7) at line 7
+- $( a \thinspace b : \mathsf{Multiset} \thinspace \mathbb{C} )$
 
-~~~lean
-theorem main : GeneralLinearForms.WhittakerExponentBound.CMFieldQuadraticOverTotallyReal → GeneralLinearForms.WhittakerExponentBound.CMFieldGaloisOverTotallyReal := by
-~~~
+- $( X : \mathbb{C} )$
+
+Here $\mathbf{N1}$ denotes `eulerFactorPolynomial`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace ( a + b ) \thinspace X = \mathbf{N1} \thinspace a \thinspace X \cdot \mathbf{N1} \thinspace b \thinspace X
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma eul_add
+    (a b : Multiset ℂ)
+    (X : ℂ) :
+    eulerFactorPolynomial (a + b) X = eulerFactorPolynomial a X * eulerFactorPolynomial b X
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["InducedParameters"]
+    m1["LocalFactors"]
+    m2["Assembly"]
+    m3["Dihedral"]
+    m4["ExtensionField"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+    m0 --> m4
+```
+
+[WhittakerExponentBound.InducedParameters](../../../WhittakerExponentBound/InducedParameters.lean) · [Induction.LocalFactors](LocalFactors.lean) · [EveryPlace.Assembly](../../../EveryPlace/Assembly.lean) · [EigenvalueQuarter.Dihedral](../../../../../Results/AllFields/EigenvalueQuarter/Dihedral.lean) · [Induction.ExtensionField](ExtensionField.lean)
 
 ## Files here
 
@@ -62,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | EveryPlace | 6 | [Induction/ExtensionField](ExtensionField.lean) → [EveryPlace/Assembly](../../../EveryPlace/Assembly.lean) |
 | GlobalArchimedeanVectors | 1 | [Induction/InducedParameters](InducedParameters.lean) → [GlobalArchimedeanVectors/EulerSums](../../GlobalArchimedeanVectors/EulerSums.lean) |
 | TemperedEverywhere | 1 | [Induction/InducedParameters](InducedParameters.lean) → [TemperedEverywhere/Part01](../../TemperedEverywhere/Part01.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

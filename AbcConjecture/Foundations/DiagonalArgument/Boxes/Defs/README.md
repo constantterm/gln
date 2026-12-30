@@ -16,11 +16,53 @@ One exit from this directory is [Faces](Faces.lean), imported by [DiagonalArgume
 
 [Defs/Faces](Faces.lean) → [Boxes/Defs](../Defs.lean) → … 11 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Faces.lean](Faces.lean#L60) at line 60
+## Statement of `card_copies`
 
-~~~lean
-lemma sign (H : RewritesAtCenter Fr h i k c Φ Φ') (r : Z' → Z) {M : Z' → WeightRing} (hM : ∀ z, IsSignOrZero (M z)) :
-~~~
+In this directory, [Defs.Faces](Faces.lean#L26) gives the following lemma. The inputs below follow source order. Section variables and instances remain in scope.
+
+- $( T : \mathbb{N} )$
+
+- $( A : \mathsf{Type} )$
+
+- $[ \mathsf{Fintype} \thinspace A ]$
+
+The conclusion is
+
+$$
+\mathsf{card} \thinspace ( \mathsf{Bits} \thinspace T \to A \to F ) = 2^{( \mathsf{card} \thinspace A \cdot 2^{T} )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+lemma card_copies
+    (T : ℕ)
+    (A : Type)
+    [Fintype A] :
+    card (Bits T → A → F) = 2 ^ (card A * 2 ^ T)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Size"]
+    m1["Faces"]
+    m2["Pushforward"]
+    m3["Rewriting"]
+    m4["Defs"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+```
+
+[Nets.Size](../../Nets/Size.lean) · [Defs.Faces](Faces.lean) · [Rewriting.Pushforward](../../Rewriting/Pushforward.lean) · [DiagonalArgument.Rewriting](../../Rewriting.lean) · [Boxes.Defs](../Defs.lean)
 
 ## Files here
 
@@ -47,5 +89,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Defs.lean | 1 | [Defs/Faces](Faces.lean) → [Boxes/Defs](../Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

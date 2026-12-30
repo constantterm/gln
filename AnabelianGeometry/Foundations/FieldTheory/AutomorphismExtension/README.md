@@ -16,17 +16,58 @@ One exit from this directory is [Main02](Main02.lean), imported by [Assembly/Imp
 
 [AutomorphismExtension/Main02](Main02.lean) → [Implications/Part02](../../Assembly/Implications/Part02.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main02.lean](Main02.lean#L11) at line 11
+## Statement of `placeComapAut_lt`
 
-~~~lean
-theorem placeDivisorTenthStatement_holds : PlaceDivisorTenthStatement := by
-~~~
+In this directory, [AutomorphismExtension.Places](Places.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FunctionField.lean](FunctionField.lean#L14) at line 14
+- $\lbrace K : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem exists_functionField_aut_of_closure_aut {k L A F : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A]
-~~~
+- $[ \mathsf{Field} \thinspace K ]$
+
+- $( W : \mathbf{N1} \thinspace K )$
+
+- $( x : K )$
+
+Here $\mathbf{N1}$ denotes `ValuationSubring`.
+
+The conclusion is
+
+$$
+W . \mathsf{valuation} \thinspace x \lt 1 \leftrightarrow x \in W \land \neg ( x \ne 0 \land x^{-1} \in W )
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem placeComapAut_lt
+    {K : Type}
+    [Field K]
+    (W : ValuationSubring K)
+    (x : K) :
+    W.valuation x < 1 ↔ x ∈ W ∧ ¬ (x ≠ 0 ∧ x⁻¹ ∈ W)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["FunctionFieldStatement"]
+    m1["Places"]
+    m2["PlacesPreserved"]
+    m3["InversePreservesPlaces"]
+    m4["FrobeniusGraphNotGeneric"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+    m1 --> m4
+```
+
+[MainTheorem.FunctionFieldStatement](../../FinitenessOfRationalPoints/MainTheorem/FunctionFieldStatement.lean) · [AutomorphismExtension.Places](Places.lean) · [AutomorphismExtension.PlacesPreserved](PlacesPreserved.lean) · [AutomorphismExtension.InversePreservesPlaces](InversePreservesPlaces.lean) · [LiftSections.FrobeniusGraphNotGeneric](../../FundamentalGroups/LiftSections/FrobeniusGraphNotGeneric.lean)
 
 ## Files here
 
@@ -72,5 +113,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | FundamentalGroups | 2 | [AutomorphismExtension/Places](Places.lean) → [LiftSections/FrobeniusGraphNotGeneric](../../FundamentalGroups/LiftSections/FrobeniusGraphNotGeneric.lean) |
 | AbelianVarieties | 1 | [AutomorphismExtension/Main02](Main02.lean) → [LevelImages/Main](../../AbelianVarieties/LevelImages/Main.lean) |
 | Embeddings | 1 | [AutomorphismExtension/Main02](Main02.lean) → [Embeddings/FiniteTranscendenceDegree](../Embeddings/FiniteTranscendenceDegree.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

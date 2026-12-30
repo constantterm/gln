@@ -16,17 +16,58 @@ One exit from this directory is [Main](Main.lean), imported by [AbsoluteGrothend
 
 [GaussFieldGalois/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L46) at line 46
+## Statement of `gl_isAlg`
 
-~~~lean
-theorem constantIndependentOfOpenSubgroup_holds (p : ℕ) [Fact p.Prime] : ConstantIndependentOfOpenSubgroup p := by
-~~~
+In this directory, [GaussFieldGalois.OpenImages](OpenImages.lean#L12) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [GroupExistence.lean](GroupExistence.lean#L29) at line 29
+- $\lbrace \mathsf{CC} : \mathsf{Type} \rbrace$
 
-~~~lean
-theorem gl_gal (p : ℕ) [Fact p.Prime] : GaloisTheoryStatement p := by
-~~~
+- $[ \mathsf{Field} \thinspace \mathsf{CC} ]$
+
+- $( K : \mathsf{Subfield} \thinspace \mathsf{CC} )$
+
+- $( s : \mathsf{CC} )$
+
+Here $\mathbf{N1}$ denotes `isAlgebraicOverSubfield`.
+
+The conclusion is
+
+$$
+\mathbf{N1} \thinspace K \thinspace s \leftrightarrow \mathsf{IsAlgebraic} \thinspace K \thinspace s
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem gl_isAlg
+    {CC : Type}
+    [Field CC]
+    (K : Subfield CC)
+    (s : CC) :
+    isAlgebraicOverSubfield K s ↔ IsAlgebraic K s
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Unconditional"]
+    m1["OpenImages"]
+    m2["ValueGroup"]
+    m3["GaloisCorrespondence"]
+    m4["MovedElements"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+```
+
+[GaussFieldBase.Unconditional](../../SenDataSplitting/GaussFieldBase/Unconditional.lean) · [GaussFieldGalois.OpenImages](OpenImages.lean) · [LogDerivative.ValueGroup](../../GaussFields/HyodoTheorem/LogDerivative/ValueGroup.lean) · [GaussFieldGalois.GaloisCorrespondence](GaloisCorrespondence.lean) · [GaussFieldGalois.MovedElements](MovedElements.lean)
 
 ## Files here
 
@@ -62,5 +103,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | AtEveryPrime | 4 | [GaussFieldGalois/GroupExistence](GroupExistence.lean) → [GaussFieldGalois/GroupExistence](../../../AtEveryPrime/AbsoluteGrothendieckConjecture/LeafConnection/GaussFieldGalois/GroupExistence.lean) |
 | CoordinatesAndNorms.lean | 1 | [GaussFieldGalois/Main](Main.lean) → [LeafConnection/CoordinatesAndNorms](../CoordinatesAndNorms.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

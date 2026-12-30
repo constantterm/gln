@@ -16,17 +16,48 @@ One exit from this directory is [Basic](Basic.lean), imported by [ThickPoints/Ra
 
 [IsolatingEquations/Basic](Basic.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) → … 17 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [Basic.lean](Basic.lean#L91) at line 91
+## Statement of `excess_top_perm`
 
-~~~lean
-theorem sup [IsRich Ω] (h : v.Isolates δ w ψ β Y A) (a : v.field A') (i : Indep Y A') (j : Indep A A') : v.Isolates δ w ψ β Y (A ⊔ A') := by
-~~~
+In this directory, [IsolatingEquations.Basic](Basic.lean#L41) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L22) at line 22
+- $( g )$
 
-~~~lean
-theorem Functions.Family.hasIsolation [IsRich E] (R : 𝓕.Family) (rates : ∀ i, (R.ρ i).HasRates 𝒯) (balls : HasBalls G) (p : t.Pos) (e : R.HasEquations t) :
-~~~
+- $( A : \Omega . \mathsf{Sub} \thinspace \mathsf{Unit} )$
+
+The conclusion is
+
+$$
+\mathsf{exc} \thinspace \top \thinspace ( \mathsf{perm} \thinspace g \thinspace A ) = \mathsf{exc} \thinspace \top \thinspace A
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem excess_top_perm
+    (g)
+    (A : Ω.Sub Unit) :
+    exc ⊤ (perm g A) = exc ⊤ A
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basic"]
+    m2["CoarseEquations"]
+    m3["RationalJets"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[ThickPoints.Defs](../Defs.lean) · [IsolatingEquations.Basic](Basic.lean) · [IsolatingEquations.CoarseEquations](CoarseEquations.lean) · [RationalFormula.RationalJets](../RationalFormula/RationalJets.lean)
 
 ## Files here
 
@@ -59,5 +90,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | Equations | 1 | [IsolatingEquations/Main](Main.lean) → [Equations/RationalVariation](../Equations/RationalVariation.lean) |
 | RationalFormula | 1 | [IsolatingEquations/Basic](Basic.lean) → [RationalFormula/RationalJets](../RationalFormula/RationalJets.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

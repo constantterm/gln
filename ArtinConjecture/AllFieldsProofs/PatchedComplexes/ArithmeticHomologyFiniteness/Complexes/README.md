@@ -16,17 +16,60 @@ One exit from this directory is [RankOfRetract](RankOfRetract.lean), imported by
 
 [Complexes/RankOfRetract](RankOfRetract.lean) → [HighDegreeVanishing/Main](../HighDegreeVanishing/Main.lean) → … 10 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [RankOfRetract.lean](RankOfRetract.lean#L10) at line 10
+## Statement of `tr_zero`
 
-~~~lean
-theorem rankAt_retract {R : Type} [CommRing R] {Y Y' : ArtinAllFields.OperatorCalculus.Cx R} (inc : Y ⟶ Y') (tr : Y' ⟶ Y) (u q : R) (hu : IsUnit u)
-~~~
+In a related module on the import path, [CompactInduction.SplitSequences](../CompactInduction/SplitSequences.lean#L131) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [ThickModuleFiniteHomology.lean](ThickModuleFiniteHomology.lean#L17) at line 17
+- $( X : \mathsf{Side} \thinspace p \thinspace K )$
 
-~~~lean
-theorem finite_of_thick
-~~~
+- $\lbrace W : \mathsf{Type} \rbrace$
+
+- $[ \mathsf{AddCommGroup} \thinspace W ]$
+
+- $( \gamma : \mathbf{N1} \thinspace K \thinspace N )$
+
+Here $\mathbf{N1}$ denotes `GeneralLinearOver`.
+
+The conclusion is
+
+$$
+\mathsf{tr} \thinspace X \thinspace \gamma \thinspace ( 0 : \mathsf{GA} \thinspace K \thinspace N \to W ) = 0
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem tr_zero
+    (X : Side p K)
+    {W : Type}
+    [AddCommGroup W]
+    (γ : GeneralLinearOver K N) :
+    tr X γ (0 : GA K N → W) = 0
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["SplitSequences"]
+    m1["ThickModule<br/>FiniteHomology"]
+    m2["ChainsExact"]
+    m3["Defs"]
+    m4["HidaParabolicFiniteness"]
+    m5["ChainsInduction"]
+    m0 --> m1
+    m2 --> m1
+    m3 --> m1
+    m1 --> m4
+    m5 --> m0
+```
+
+[CompactInduction.SplitSequences](../CompactInduction/SplitSequences.lean) · [Complexes.ThickModuleFiniteHomology](ThickModuleFiniteHomology.lean) · [PatchedComplexes.ChainsExact](../../../../AllFields/EveryField/PatchedComplexes/ChainsExact.lean) · [BlockPoles.Defs](../../../../AllFields/EveryField/Operators/BlockPoles/Defs.lean) · [CompactInduction.HidaParabolicFiniteness](../CompactInduction/HidaParabolicFiniteness.lean) · [PatchedComplexes.ChainsInduction](../../../../AllFields/EveryField/PatchedComplexes/ChainsInduction.lean)
 
 ## Files here
 
@@ -54,5 +97,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | CompactInduction | 1 | [Complexes/ThickModuleFiniteHomology](ThickModuleFiniteHomology.lean) → [CompactInduction/HidaParabolicFiniteness](../CompactInduction/HidaParabolicFiniteness.lean) |
 | HighDegreeVanishing | 1 | [Complexes/RankOfRetract](RankOfRetract.lean) → [HighDegreeVanishing/Main](../HighDegreeVanishing/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

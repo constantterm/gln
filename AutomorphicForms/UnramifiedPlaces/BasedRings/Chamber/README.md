@@ -16,17 +16,43 @@ One exit from this directory is [VandermondeAlternant](VandermondeAlternant.lean
 
 [Chamber/VandermondeAlternant](VandermondeAlternant.lean) → [Lattice/SpanOverInvariants](../Lattice/SpanOverInvariants.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [VandermondeAlternant.lean](VandermondeAlternant.lean#L7) at line 7
+## Statement of `mem_invariants_iff`
 
-~~~lean
-theorem gl_alt : van n = alt (rho n) ∧ van n ≠ 0 ∧ ∀ w : Equiv.Perm (Fin n), (gl n).act w (van n) = (w.sign : ℤ) • van n := by
-~~~
+In this directory, [Chamber.Defs](Defs.lean#L35) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [SymmetricGroup.lean](SymmetricGroup.lean#L37) at line 37
+- $\lbrace f \rbrace$
 
-~~~lean
-theorem d4_d {η : WeightLattice 2} (a : 0 ≤ η 1) (b : η 1 ≤ η 0) : (∀ w, (d4 w).mulVec η 0 ≤ η 0) ∧ ∀ w, (d4 w).mulVec η 0 + (d4 w).mulVec η 1 ≤ η 0 + η 1 :=
-~~~
+The conclusion is
+
+$$
+f \in y . \mathsf{R0} \leftrightarrow \forall w , y . \mathsf{act} \thinspace w \thinspace f = f
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_invariants_iff
+    {f} :
+    f ∈ y.R0 ↔ ∀ w, y.act w f = f
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Basis"]
+    m2["PositivePoint"]
+    m0 --> m1
+    m1 --> m2
+```
+
+[Chamber.Defs](Defs.lean) · [Chamber.Basis](Basis.lean) · [Kronecker.PositivePoint](../Kronecker/PositivePoint.lean)
 
 ## Files here
 
@@ -52,5 +78,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Density | 1 | [Chamber/VandermondeAlternant](VandermondeAlternant.lean) → [Density/FourierCoefficients](../Density/FourierCoefficients.lean) |
 | Kronecker | 1 | [Chamber/Basis](Basis.lean) → [Kronecker/PositivePoint](../Kronecker/PositivePoint.lean) |
 | Lattice | 1 | [Chamber/VandermondeAlternant](VandermondeAlternant.lean) → [Lattice/SpanOverInvariants](../Lattice/SpanOverInvariants.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

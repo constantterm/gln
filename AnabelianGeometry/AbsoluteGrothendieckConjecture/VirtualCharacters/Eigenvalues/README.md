@@ -16,17 +16,54 @@ One exit from this directory is [InverseConjugate](InverseConjugate.lean), impor
 
 [Eigenvalues/InverseConjugate](InverseConjugate.lean) → [VirtualCharacters/Main](../Main.lean) → … 15 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [InverseConjugate.lean](InverseConjugate.lean#L8) at line 8
+## Statement of `conj_root`
 
-~~~lean
-theorem conj_main : CharacterInvEqConj := by
-~~~
+In this directory, [Eigenvalues.TracePowers](TracePowers.lean#L28) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [DegreeDividesOrder.lean](DegreeDividesOrder.lean#L42) at line 42
+- $\lbrace e : \mathbb{N} \rbrace$
 
-~~~lean
-theorem deg_of (hS : SchurLemmaMatrix) (hO : IrreducibleCharactersOrthonormal) : IrreducibleDegreeDvdCard := by
-~~~
+- $( \mathsf{he} : 0 \lt e )$
+
+- $\lbrace w : \mathbb{C} \rbrace$
+
+- $( \mathsf{hw} : w^{e} = 1 )$
+
+The conclusion is
+
+$$
+\mathsf{conj} \thinspace w = w^{( e - 1 )}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem conj_root
+    {e : ℕ}
+    (he : 0 < e)
+    {w : ℂ}
+    (hw : w ^ e = 1) :
+    conj w = w ^ (e - 1)
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Diagonalisable"]
+    m1["TracePowers"]
+    m2["InverseConjugate"]
+    m3["TraceBound"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Eigenvalues.Diagonalisable](Diagonalisable.lean) · [Eigenvalues.TracePowers](TracePowers.lean) · [Eigenvalues.InverseConjugate](InverseConjugate.lean) · [Eigenvalues.TraceBound](TraceBound.lean)
 
 ## Files here
 
@@ -57,5 +94,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Main.lean | 3 | [Eigenvalues/DegreeDividesOrder](DegreeDividesOrder.lean) → [VirtualCharacters/Main](../Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

@@ -16,17 +16,49 @@ One exit from this directory is [ShortDirections/Main](ShortDirections/Main.lean
 
 [ShortDirections/Main](ShortDirections/Main.lean) → [Points/TypicalPrime](../TypicalPrime.lean) → … 9 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [ShortDirections/Main.lean](ShortDirections/Main.lean#L122) at line 122
+## Statement of `samp_top_kernel`
 
-~~~lean
-theorem blocksFill : BlocksFill Y.toRules where
-~~~
+In this directory, [Cuts.Chains](Chains.lean#L80) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Main.lean](Main.lean#L13) at line 13
+- $( h : V . \mathsf{size} = 1 )$
 
-~~~lean
-theorem typical_sharp (R : S.Realises Y) (rate : Blocks.HasRate Y.toRules) :
-~~~
+The conclusion is
+
+$$
+\mathsf{sampledSystem}_{2} \thinspace \top \thinspace V . \mathsf{kernel} = V
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem samp_top_kernel
+    (h : V.size = 1) :
+    sampledSystem₂ ⊤ V.kernel = V
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["Defs"]
+    m1["Chains"]
+    m2["Basic"]
+    m3["EvaluationCode"]
+    m4["Yomdin"]
+    m5["Subsequences"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+    m1 --> m4
+    m1 --> m5
+```
+
+[Cuts.Defs](Defs.lean) · [Cuts.Chains](Chains.lean) · [SampledSystems.Basic](../../Foundations/SampledSystems/Basic.lean) · [Cuts.EvaluationCode](EvaluationCode.lean) · [Cuts.Yomdin](Yomdin.lean) · [FrameBounds.Subsequences](../../Congruence/Fibre/GaussFibre/FrameBounds/Subsequences.lean)
 
 ## Subdirectories
 
@@ -77,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Leaf | 5 | [Cuts/Defs](Defs.lean) → [Spans/Defs](../../Leaf/ColumnBlocks/Spans/Defs.lean) |
 | Balance | 4 | [Cuts/RowDegree](RowDegree.lean) → [Frames/LimitNets](../Balance/Frames/LimitNets.lean) |
 | MainComponent | 2 | [Cuts/RowFibreFilling](RowFibreFilling.lean) → [Frames/Defs](../../MainComponent/Frames/Defs.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

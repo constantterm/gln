@@ -16,17 +16,45 @@ One exit from this directory is [Main](Main.lean), imported by [Theta/Leaves/Mai
 
 [Volume/Main](Main.lean) → [Leaves/Main](../Leaves/Main.lean) → … 4 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [Main.lean](Main.lean#L13) at line 13
+## Statement of `levelField_mono`
 
-~~~lean
-theorem IsPureComponent.ratiosDependent (hF : IsPureComponent δ F) (hδ : IsWeilUnit δ)
-~~~
+In this directory, [Volume.KummerTower](KummerTower.lean#L22) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [KummerTower.lean](KummerTower.lean#L84) at line 84
+- $( h : r \le r^{\prime} )$
 
-~~~lean
-theorem trdeg_cubeField_le (F0 : F ≠ 0) (hK : IsAbelianField F.cubeField) {δ : ℚ_[p]} {s : ℚ} (hs : |s| < 2)
-~~~
+The conclusion is
+
+$$
+\mathsf{levelField} \thinspace F \thinspace r \le \mathsf{levelField} \thinspace F \thinspace r^{\prime}
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem levelField_mono
+    (h : r ≤ r') :
+    levelField F r ≤ levelField F r'
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["AbelianFunctions"]
+    m1["KummerTower"]
+    m2["Field"]
+    m3["Main"]
+    m0 --> m1
+    m2 --> m1
+    m1 --> m3
+```
+
+[Volume.AbelianFunctions](AbelianFunctions.lean) · [Volume.KummerTower](KummerTower.lean) · [TheoremOfTheCube.Field](../TheoremOfTheCube/Field.lean) · [Volume.Main](Main.lean)
 
 ## Files here
 
@@ -63,5 +91,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | Other branch | Edges | Example · imported module → importer |
 | --- | ---: | --- |
 | Leaves | 1 | [Volume/Main](Main.lean) → [Leaves/Main](../Leaves/Main.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

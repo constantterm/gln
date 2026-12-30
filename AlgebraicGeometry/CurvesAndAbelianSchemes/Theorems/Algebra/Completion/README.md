@@ -16,17 +16,71 @@ One exit from this directory is [AdicCompletionFaithfullyFlat](AdicCompletionFai
 
 [Completion/AdicCompletionFaithfullyFlat](AdicCompletionFaithfullyFlat.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) → … 4 modules … → [Results/Main](../../../../../Results/Main.lean) → [Results/All](../../../../../Results/All.lean)
 
-From [AdicCompletionFaithfullyFlat.lean](AdicCompletionFaithfullyFlat.lean#L32) at line 32
+## Statement of `isAdicComplete_of_finite_aux`
 
-~~~lean
-theorem IsLocalRing.faithfullyFlat_adicCompletion_maximalIdeal
-~~~
+In this directory, [Completion.FiniteModuleAdicComplete](FiniteModuleAdicComplete.lean#L13) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [FiniteModuleAdicComplete.lean](FiniteModuleAdicComplete.lean#L64) at line 64
+- $\lbrace R : \mathsf{Type} \thinspace u \rbrace$
 
-~~~lean
-theorem IsAdicComplete.of_finite_of_isNoetherianRing
-~~~
+- $[ \mathsf{CommRing} \thinspace R ]$
+
+- $[ \mathbf{N1} \thinspace R ]$
+
+- $( I : \mathsf{Ideal} \thinspace R )$
+
+- $[ \mathsf{IsAdicComplete} \thinspace I \thinspace R ]$
+
+- $( M : \mathsf{Type} \thinspace u )$
+
+- $[ \mathsf{AddCommGroup} \thinspace M ]$
+
+- $[ \mathsf{Module} \thinspace R \thinspace M ]$
+
+- $[ \mathsf{Module} . \mathsf{Finite} \thinspace R \thinspace M ]$
+
+Here $\mathbf{N1}$ denotes `IsNoetherianRing`.
+
+The conclusion is
+
+$$
+\mathsf{IsAdicComplete} \thinspace I \thinspace M
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem isAdicComplete_of_finite_aux
+    {R : Type u}
+    [CommRing R]
+    [IsNoetherianRing R]
+    (I : Ideal R)
+    [IsAdicComplete I R]
+    (M : Type u)
+    [AddCommGroup M]
+    [Module R M]
+    [Module.Finite R M] :
+    IsAdicComplete I M
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OpenCommand"]
+    m1["FiniteModuleAdicComplete"]
+    m2["JacobianAbelianSchemeOf<br/>ProperIdentityComponent"]
+    m3["UniqueLiftOfHomomorphism"]
+    m0 --> m1
+    m1 --> m2
+    m1 --> m3
+```
+
+[Proofs.OpenCommand](../../../Proofs/OpenCommand.lean) · [Completion.FiniteModuleAdicComplete](FiniteModuleAdicComplete.lean) · [NeronModels.JacobianAbelianSchemeOfProperIdentityComponent](../../AbelianVarieties/NeronModels/JacobianAbelianSchemeOfProperIdentityComponent.lean) · [FormalFunctions.UniqueLiftOfHomomorphism](../../Schemes/FormalFunctions/UniqueLiftOfHomomorphism.lean)
 
 ## Files here
 
@@ -55,5 +109,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | ArtinConjecture | 1 | [Completion/AdicCompletionFaithfullyFlat](AdicCompletionFaithfullyFlat.lean) → [RegularPowerSeries/CompletionQuotient](../../../../../ArtinConjecture/GaloisFields/Algebra/RegularPowerSeries/CompletionQuotient.lean) |
 | Motives | 1 | [Completion/AdicCompletionFaithfullyFlat](AdicCompletionFaithfullyFlat.lean) → [NeronOggShafarevich/CompletionIntegralClosure](../../../../../Motives/AbelianVarieties/ClassicalResults/AbelianVarieties/NeronOggShafarevich/CompletionIntegralClosure.lean) |
 | Schemes | 1 | [Completion/FiniteModuleAdicComplete](FiniteModuleAdicComplete.lean) → [FormalFunctions/UniqueLiftOfHomomorphism](../../Schemes/FormalFunctions/UniqueLiftOfHomomorphism.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.

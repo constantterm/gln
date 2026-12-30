@@ -16,17 +16,50 @@ One exit from this directory is [EmbeddingList](EmbeddingList.lean), imported by
 
 [UnramifiedBaseChange/EmbeddingList](EmbeddingList.lean) → [DiagonalEnds/UnramifiedFields](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedFields.lean) → … 14 modules … → [Results/Main](../../../../Results/Main.lean) → [Results/All](../../../../Results/All.lean)
 
-From [EmbeddingList.lean](EmbeddingList.lean#L9) at line 9
+## Statement of `mem_adj`
 
-~~~lean
-theorem exists_b (K E : PadicCoeffField p) [FiniteDimensional ℚ_[p] K] {ζ : Qp p} {N : ℕ} (hζ : IsPrimitiveRoot ζ N)
-~~~
+In this directory, [UnramifiedBaseChange.Basic](Basic.lean#L11) gives the following theorem. The inputs below follow source order. Section variables and instances remain in scope.
 
-From [Plainness.lean](Plainness.lean#L84) at line 84
+- $\lbrace F : \mathbf{N1} \thinspace p \rbrace$
 
-~~~lean
-theorem tower_adjoin {A B : PadicCoeffField p} (h : IsGaloisTower₂ A B) (ζ : Qp p) : IsGaloisTower₂ (adj A ζ) (adj B ζ) := by
-~~~
+- $\lbrace \zeta \thinspace y : \mathsf{Qp} \thinspace p \rbrace$
+
+Here $\mathbf{N1}$ denotes `PadicCoeffField`, $\mathbf{N2}$ denotes `IntermediateField`.
+
+The conclusion is
+
+$$
+y \in \mathsf{adj} \thinspace F \thinspace \zeta \leftrightarrow y \in \mathbf{N2} . \mathsf{adjoin} \thinspace F \thinspace \lbrace \zeta \rbrace
+$$
+
+<details>
+<summary>Lean signature with local names</summary>
+
+```lean
+theorem mem_adj
+    {F : PadicCoeffField p}
+    {ζ y : Qp p} :
+    y ∈ adj F ζ ↔ y ∈ IntermediateField.adjoin F {ζ}
+```
+
+</details>
+
+## Import map
+
+An arrow runs from a prerequisite to a file that imports it directly. The diagram shows selected edges around the declaration.
+
+```mermaid
+flowchart TD
+    m0["OrthonormalBasis"]
+    m1["Basic"]
+    m2["Norm"]
+    m3["Plainness"]
+    m0 --> m1
+    m1 --> m2
+    m2 --> m3
+```
+
+[UnramifiedBaseChange.OrthonormalBasis](OrthonormalBasis.lean) · [UnramifiedBaseChange.Basic](Basic.lean) · [UnramifiedBaseChange.Norm](Norm.lean) · [UnramifiedBaseChange.Plainness](Plainness.lean)
 
 ## Files here
 
@@ -59,5 +92,3 @@ Imports precede their local users. The last column gives one local dependency wh
 | --- | ---: | --- |
 | RankInduction | 1 | [UnramifiedBaseChange/EmbeddingList](EmbeddingList.lean) → [DiagonalEnds/UnramifiedFields](../../RankInduction/PotentialDiagonalizability/DiagonalEnds/UnramifiedFields.lean) |
 | TotallyRamifiedExtension | 1 | [UnramifiedBaseChange/Plainness](Plainness.lean) → [TotallyRamifiedExtension/Residues](../TotallyRamifiedExtension/Residues.lean) |
-
-Source map only. Examples show individual lines, sometimes partial. Import edges record availability. Check the full statements and proof terms before transferring a result.
